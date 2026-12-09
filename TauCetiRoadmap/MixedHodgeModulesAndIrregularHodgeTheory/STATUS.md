@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MixedHodgeModulesAndIrregularHodgeTheory","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"4.1 for good filtrations of D-modules, side change, filtered de Rham and compatible filtrations; 4.2 to 4.7 not begun","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","remaining":"Newton nondegeneracy and the de Rham identification in 10.4; Kouchnirenko acyclicity 10.5, Adolphson-Sperber 10.6, and 10.1-10.3, 10.7-10.9","state":"partial"}],"readme_sha":"42bcaab07593b15a39f0f855f312eb0d6b51847a0b270b50714f27e411c09451","roadmap":"MixedHodgeModulesAndIrregularHodgeTheory","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: MixedHodgeModulesAndIrregularHodgeTheory
+
+This file documents the status of the MixedHodgeModulesAndIrregularHodgeTheory roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** No major layer is done. Work so far sits at the two ends of the roadmap. In Layer 10 the torus side of the Adolphson–Sperber theorem has begun, through the twisted de Rham complex, the Newton filtration and the case φ = x. In Layer 4 the Rees-module part of §4.1 is in place for plain filtered modules. The Hodge-module theory proper has not begun. That covers the Betti side, the exponential operations, Hodge modules, the projector Π and the Deligne filtration.
+
+### Named results
+
+- **The twisted de Rham cohomology of (G_m, e^x) is a line**: over a field of characteristic zero, the top cohomology of the twisted de Rham complex of the one-dimensional torus with φ = x is one-dimensional. This is the roadmap's first check in §10.4, and the volume formula's answer 1! · vol[0, 1] = 1 ([`finrank_quotient_koszulCoboundaries_twistedEuler_X`](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/Laurent/EulerDerivation.html#TauCeti.LaurentRing.finrank_quotient_koszulCoboundaries_twistedEuler_X)).
+- **Top Koszul cohomology is the cokernel**: for a commuting family of endomorphisms indexed by a finite type, the top cohomology of its Koszul complex is M modulo the sum of their images. This is how the degree-n twisted de Rham cohomology becomes a quotient of the Laurent ring ([`koszulTopCohomologyEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/KoszulComplex/Commuting.html#TauCeti.koszulTopCohomologyEquiv)).
+- **The twisted differential preserves the Newton filtration**: each step F^c of the Newton filtration on forms is a subcomplex of the twisted de Rham complex d + dφ∧ of the torus ([`koszulCochainDifferential_twistedEuler_mem_newtonFormFiltration`](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/Laurent/TwistedDeRham.html#TauCeti.LaurentRing.koszulCochainDifferential_twistedEuler_mem_newtonFormFiltration)).
+- **The graded twisted differential**: on F^c, the twisted differential agrees modulo F^(c+1) with dφ∧, the Koszul differential of multiplication by the θ_i(φ). This is the graded complex whose acyclicity §10.5 asks for ([`koszulCochainDifferential_twistedEuler_sub_mem_newtonFormFiltration`](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/Laurent/TwistedDeRham.html#TauCeti.LaurentRing.koszulCochainDifferential_twistedEuler_sub_mem_newtonFormFiltration)).
+- **Strictness through the Rees module**: a filtered map is strict exactly when the cokernel of its Rees map has no z-torsion. This is the §4.1 criterion, stated for ℤ-filtered modules ([`isStrict_iff_injective_mapQ_shift`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/Filtration/Rees.html#TauCeti.ReesModule.isStrict_iff_injective_mapQ_shift)).
+
+### Notable definitions and infrastructure
+
+- **The Koszul differential of a commuting family** ([`koszulCochainDifferential`](https://taucetiproject.org/docs/TauCeti/RingTheory/KoszulComplex/Commuting.html#TauCeti.koszulCochainDifferential)): a single construction gives both the twisted de Rham differential, from the twisted Euler operators, and its graded version, from multiplications.
+- **The Newton filtration** ([`newtonFiltration`](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/Laurent/NewtonPolytope.html#TauCeti.LaurentRing.newtonFiltration)): the filtration of the Laurent ring by the gauge of the [Newton polytope](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/Laurent/NewtonPolytope.html#TauCeti.LaurentRing.newtonPolytope) on its cone. It is a multiplicative ℝ-indexed ring filtration that exhausts the cone algebra. Its extension to forms is [`newtonFormFiltration`](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/Laurent/TwistedDeRham.html#TauCeti.LaurentRing.newtonFormFiltration), the filtration whose image on cohomology §10.7 compares with the irregular Hodge filtration.
+- **Strict filtered maps** ([`LinearMap.IsStrict`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/Filtration/Basic.html#LinearMap.IsStrict)): defined together with the Rees module's specialisations to M at z = 1 and to gr M at z = 0.
+
+### Roadmap coverage
+
+Layer 10 is partial, and only §10.4 has been started. It already has Euler and twisted Euler derivations, the Koszul form of the twisted complex with d² = 0, top-degree cohomology as a cokernel, the Newton polytope and the Newton filtrations on functions and on forms. Still missing from §10.4 are Newton nondegeneracy, the identification of the dlog-basis complex with Ω^•(T), and the comparison with toric sections. §§10.1–10.3 and 10.5–10.9 are untouched. Layer 4 is partial: §4.1 has the Rees module, its specialisations, the strictness criterion and exactness checked on Rees maps, but only for ℤ-filtered modules. Good filtrations of D-modules, side change, the filtered de Rham complex and compatibility of several filtrations are absent, as are §§4.2–4.7. Layers 1, 2, 3, 5, 6, 7, 8 and 9 are untouched.
+
+## The frontier
+
+- **Newton nondegeneracy and the rest of §10.4**: define the face Euler evaluations and `IsNewtonNondegenerate`, and identify the dlog-basis Koszul complex with the algebraic de Rham complex of the torus. The toric-section identity waits on gap:toric-normal-fan from AnalyticToricGeometryPartII.
+- **Kouchnirenko's graded acyclicity (§10.5)**: the graded differential is now in hand. What remains is the associated graded cone algebra, its Cohen–Macaulay property, and the fact that the leading forms of the θ_i(φ) are a regular sequence. This is blocked on gap:normal-semigroup-cohen-macaulay, which is Hochster's theorem.
+- **The Adolphson–Sperber theorem (§10.6)**: concentration in degree n and dimension n! · vol(Δ(φ)). It needs §10.5 and the lattice-point count. Only the case φ = x is proved.
+- **The rest of §4.1**: Rees modules over the Rees ring of D_X for good filtrations, side change, the filtered de Rham complex, and compatible families of filtrations, where pairwise compatibility is not enough. These need SpringerResolutionAndCharacteristicCycles §§8.1–8.4.
+- **Layer 1, the Betti side**: constructible complexes with six operations, perverse sheaves, nearby cycles and regular Riemann–Hilbert. Everything in Layers 4–9 rests on it, and it draws on EnhancedDerivedSheaves and ComplexComparisonPartII.

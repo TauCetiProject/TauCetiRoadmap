@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 import Mathlib
 import TauCeti.Algebra.TypeAHeckeAlgebra.Finite
-import TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace
+import TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Basic
 import TauCeti.Algebra.TypeAHeckeAlgebra.SignedCheckedR
 import TauCeti.Algebra.TypeAHeckeAlgebra.Star
 import TauCeti.Algebra.TypeAHeckeAlgebra.UnitaryStar

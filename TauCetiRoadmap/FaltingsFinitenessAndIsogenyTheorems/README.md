@@ -656,7 +656,7 @@ trivially and `D_i` through a finite quotient, so `U ⊗ C_i ≅ C_i^{h − h_i}
 image becomes trivial after `⊗ C_i`). Determinants are multiplicative in `0 → W_i → V_l(G) → U → 0`.
 
 *Needs:* R28.2.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.19 `BarsottiTate.hodgeTate` (with
-the determinant consequence: `det V_p(G) ⊗ C ≅ C(dim G)`); PadicPeriodRings §2 `tateSen_character`
+the determinant consequence: `det V_p(G) ⊗ C ≅ C(dim G)`); PadicPeriodRings §2.8 `tateSen_character`
 (Tate's theorems on `C(ψ)` and the Hodge–Tate decomposition: a representation with finite image on
 inertia is `C`-trivial); Mathlib `cyclotomicCharacter`.
 
@@ -709,7 +709,7 @@ on `L` is `χ_0^{Σ m_i d_i}` times a character with finite image on inertia, wh
 
 *Needs:* R28.2.5; ArithmeticGaloisRepresentations §1.3 “The Mackey decomposition” (`Rep.mackeyDecomposition`,
 the continuous Mackey decomposition target), “The determinant of an induced representation”, §7.1
-`ContinuousRep.extPower`; PadicPeriodRings §2 `tateSen_character`;
+`ContinuousRep.extPower`; PadicPeriodRings §2.8 `tateSen_character`;
 Mathlib `Representation.ind`, `MonoidHom.transfer`, `cyclotomicCharacter`.
 
 **Checks.**
@@ -764,7 +764,7 @@ order on all of `π̃`. Then for almost all `p`, `χ(F_p) = ζ·p^{Σ m_i d_i}` 
 and R28.2.8 gives `|χ(F_p)| = p^{mh/2}`; so `Σ m_i d_i = mh/2`. The local statement at `l` gives finiteness on
 inertia only; the global form of `χ` is what extends it to a character of finite order.
 
-*Needs:* R28.2.5–R28.2.8; PadicPeriodRings §2 `tateSen_character`;
+*Needs:* R28.2.5–R28.2.8; PadicPeriodRings §2.8 `tateSen_character`;
 ArithmeticGaloisRepresentations §1.3; Mathlib `cyclotomicCharacter`.
 
 **Checks.**
@@ -789,7 +789,7 @@ ArithmeticGaloisRepresentations §1.3; Mathlib `cyclotomicCharacter`.
 Mathlib (number fields, induced representations, transfer, cyclotomic characters); TauCetiRoadmap
 ClassFieldTheory (Layer 13); AbelianSchemesAndArithmeticModuli A3, A6; NeronModelsAndSemistableAbelianVarieties
 Layers 2, 3, 5, 6; ArithmeticGaloisRepresentations Layers 1, 6, 7; WeightsInEtaleCohomology R34.2;
-DeligneWeightsAndPurity DWP.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; PadicPeriodRings §2;
+DeligneWeightsAndPurity DWP.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; PadicPeriodRings §2.8;
 ArakelovGeometryAndAbelianHeights §2.0 and §§4.1–4.5; Layer R28.1.
 
 ## Layer R28.3: The erratum and the stationarity of heights
@@ -1642,7 +1642,7 @@ there is a finite set of stable lattices such that every stable lattice is `g(Λ
 constructions*).
 
 Define `isStableLattice ρ Λ` to mean that `Λ : Submodule ℤ_[l] V` satisfies
-Mathlib's `Submodule.IsLattice ℚ_[l] Λ` and `ρ(γ)(Λ) ⊆ Λ` for every `γ ∈ Γ`.
+Mathlib's `Submodule.IsFullLattice ℚ_[l] Λ` and `ρ(γ)(Λ) ⊆ Λ` for every `γ ∈ Γ`.
 The `ℤ_l`-module structure on `V` and scalar tower `ℤ_l → ℚ_l → V` are explicit;
 semisimplicity means that the associated group-algebra module is semisimple.
 
@@ -1675,7 +1675,7 @@ finitely many orbits of stable lattices under `Aut_B(V) = Aut_Γ(V)`.
 
 *Needs:* ArithmeticStatisticsPartI Layer 0, *Supporting constructions* (local order orbit
 finiteness); ClassicalArithmeticCompletion §§7.4 (orders) and 7.56 (containing maximal order);
-Mathlib `IsSemisimpleModule`, `IsSemisimpleRing`, `Algebra.traceForm`, `Submodule.IsLattice`
+Mathlib `IsSemisimpleModule`, `IsSemisimpleRing`, `Algebra.traceForm`, `Submodule.IsFullLattice`
 (Tau Ceti `Submodule.finrank_eq_finrank` and
 `LinearEquiv.extendOfIsLattice` in `TauCeti.Algebra.Module.Lattice`), `PadicInt`.
 
@@ -2380,7 +2380,7 @@ This roadmap does not own, and cites:
   (Néron models, semistable reduction, the monodromy criterion, Néron–Ogg–Shafarevich),
   ArithmeticGaloisRepresentations (Tate modules with their Frobenius polynomials, induction and
   determinants), WeightsInEtaleCohomology (the Weil bound), FiniteFlatGroupsAndIntegralPadicHodgeTheory
-  (`p`-divisible groups, Tate's and Raynaud's local theorems), PadicPeriodRings §2 (Tate–Sen),
+  (`p`-divisible groups, Tate's and Raynaud's local theorems), PadicPeriodRings §2.8 (Tate–Sen),
   PELModuli (level rigidity and the classification of forms), ArakelovGeometryAndAbelianHeights
   (semiabelian families, the Hodge line and its metric, the arithmetic degree, relative and stable
   heights, isogeny variation and heights along divisible towers, and the finiteness of principally
@@ -2418,7 +2418,7 @@ supplier states, the additional statement is part of that target here.
   `LinearMap.BilinForm.finrank_add_finrank_orthogonal`, `LinearMap.det`, `LinearMap.trace`, `Matrix`,
   `Polynomial` (with `Polynomial.roots` and Vieta's formulas), `Polynomial.finite_mahlerMeasure_le`
   (bounded degree and Mahler measure over `ℤ`),
-  `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`, `Submodule.IsLattice`, Nakayama's lemma.
+  `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`, `Submodule.IsFullLattice`, Nakayama's lemma.
 - Galois theory and representations: `Field.absoluteGaloisGroup`, `cyclotomicCharacter`,
   `modularCyclotomicCharacter`, `Representation.ind`, the transfer `MonoidHom.transfer` with
   `MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot`.
@@ -2543,7 +2543,7 @@ The Weierstrass Hom modules are `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny
   powers).
 - *PELModuli*: M2.1 `rigidity`; M6.7 `descentObstruction` (`K`-forms
   split by `K'` ↔ `H^1(Gal(K'/K), Aut_{K'})`).
-- *PadicPeriodRings*: §2 `tateSen` and `tateSen_character` (Tate's theorems on `C(ψ)`: `C(ψ) ≅ C` exactly when `ψ` has finite
+- *PadicPeriodRings*: §2.8, the Tate–Sen theorem (`tateSen_H0`, `tateSen_H1`) and `tateSen_character` (Tate's theorems on `C(ψ)`: `C(ψ) ≅ C` exactly when `ψ` has finite
   image on inertia; representations with finite image on inertia are `C`-trivial).
 - *ArakelovGeometryAndAbelianHeights*: §2.0 (semi-abelian families, the smooth separated
   commutative group schemes of finite presentation whose geometric fibres are extensions of abelian

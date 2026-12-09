@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"GraphColouring","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"define IsOddCycle; prove Brooks' theorem colorable_maxDegree_of_connected and the characterization chromaticNumber_eq_maxDegree_add_one_iff","state":"untouched"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"Vizing's theorem on the line graph (both bounds) and chromatic index d + 1 for d-regular graphs of odd order","state":"untouched"}],"readme_sha":"852f912b6f2dff96ac67955ab892162e1136a7f48fc4e688c83c3b75fca235a0","roadmap":"GraphColouring","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: GraphColouring
+
+This file documents the status of the GraphColouring roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Three of the five layers are done: the degree and independence bounds, the theorem of Gallai, Roy and Vitaver with its sharpness, and Mycielski's construction. Brooks' theorem and edge colourings, including Vizing's theorem, have not begun.
+
+### Named results
+
+- **The theorem of Gallai, Roy and Vitaver** — if some orientation of a graph has no directed path with `k` arcs, the graph is `k`-colourable. Consequently, every orientation of a graph colourable with finitely many colours has a directed path through at least `χ(G)` vertices ([`colorable_of_forall_length_lt`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Orientation.html#SimpleGraph.colorable_of_forall_length_lt), [`exists_path_chromaticNumber_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Orientation.html#SimpleGraph.exists_path_chromaticNumber_le)).
+- **Sharpness of Gallai–Roy–Vitaver** — every `k`-colourable graph has an acyclic orientation whose directed paths all have fewer than `k` arcs. So `χ(G)` is the least, over all orientations, of the number of vertices on a longest directed path ([`exists_isAcyclic_orientation_of_colorable`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Orientation.html#SimpleGraph.exists_isAcyclic_orientation_of_colorable)).
+- **Mycielski's theorem** — for every `k` there is a finite triangle-free graph with chromatic number `k`. So the clique bound `ω(G) ≤ χ(G)` can be arbitrarily far from equality ([`exists_cliqueFree_three_chromaticNumber_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Mycielskian.html#TauCeti.exists_cliqueFree_three_chromaticNumber_eq)).
+- **The Nordhaus–Gaddum inequalities** — a finite graph on `n` vertices and its complement satisfy `χ(G) + χ(Gᶜ) ≤ n + 1` and `n ≤ χ(G) · χ(Gᶜ)` ([`chromaticNumber_add_chromaticNumber_compl_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Compl.html#SimpleGraph.chromaticNumber_add_chromaticNumber_compl_le), [`card_le_chromaticNumber_mul_chromaticNumber_compl`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Compl.html#SimpleGraph.card_le_chromaticNumber_mul_chromaticNumber_compl)).
+- **The Szekeres–Wilf bound** — if every nonempty finite set of vertices contains a vertex with at most `k` neighbours inside it, the graph is `(k + 1)`-colourable. The bound `χ ≤ Δ + 1` is a special case ([`colorable_succ_of_forall_exists_card_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Degeneracy.html#SimpleGraph.colorable_succ_of_forall_exists_card_le), [`colorable_maxDegree_add_one`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Degeneracy.html#SimpleGraph.colorable_maxDegree_add_one)).
+
+### Notable definitions and infrastructure
+
+- **The Mycielskian** ([`mycielskian`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Mycielskian.html#SimpleGraph.mycielskian)) — a graph on `V ⊕ V ⊕ Unit` with shadows and an apex. It [raises the chromatic number by exactly one](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Mycielskian.html#SimpleGraph.chromaticNumber_mycielskian), and for every `n ≥ 3` it [is free of cliques on `n` vertices exactly when the graph is](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Mycielskian.html#SimpleGraph.cliqueFree_mycielskian_iff). That equivalence is stronger than the triangle statement the roadmap set.
+- **The orientation of a colouring** ([`Coloring.orientation`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Coloring/Orientation.html#SimpleGraph.Coloring.orientation)) — it directs each edge from smaller to larger colour. Colours increase strictly along its directed paths, which is what gives the sharpness half of Gallai–Roy–Vitaver. For colourings by `Bool` it agrees with the library's existing source–sink orientation.
+- **Gallai–Roy–Vitaver for quivers** ([`Quiver.colorable_underlyingGraph_of_forall_length_lt`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Quiver/GallaiRoy.html#TauCeti.Quiver.colorable_underlyingGraph_of_forall_length_lt)) — the theorem stated for the simple graph underlying an arbitrary quiver. Orientations reach it through the identification of an oriented quiver's underlying graph with `G`, and pullback of orientations along graph homomorphisms supports this.
+
+### Roadmap coverage
+
+Layers 1, 3 and 4 are done, and every stated target in them has landed. Layer 1 has the degeneracy and `Δ + 1` bounds, `n ≤ χ(G) · α(G)`, and both Nordhaus–Gaddum inequalities. Layer 3 has Gallai–Roy–Vitaver, the long-path corollary and the acyclic-orientation sharpness. Layer 4 has the Mycielskian, its chromatic number, its clique-freeness, and triangle-free graphs of every chromatic number. Layers 2 (Brooks' theorem and the graphs needing `Δ + 1` colours) and 5 (Vizing's theorem and regular graphs of odd order) are untouched. Of the README's four headline theorems, Gallai–Roy–Vitaver and Mycielski are proved, and of Brooks' headline only its easy half, `χ ≤ Δ + 1`, is in place.
+
+## The frontier
+
+- **Brooks' theorem (2.1)** — still needed: the predicate `IsOddCycle` and the result that a connected finite graph that is neither complete nor an odd cycle is `Δ`-colourable. The route is the Kempe-chain exchange along two-coloured paths. The `Δ + 1` bound it sharpens is already available.
+- **Graphs that need `Δ + 1` colours (2.2)** — this follows quickly once 2.1 lands. The converse direction uses Mathlib's chromatic numbers of complete graphs and odd cycles, transported along isomorphisms.
+- **Vizing's theorem (5.1)** — `Δ ≤ χ'(G) ≤ Δ + 1` for the chromatic index, taken as the chromatic number of `SimpleGraph.lineGraph`. The lower bound is a one-step clique argument and could land on its own. The upper bound needs the fan-shifting and alternating-path argument. The README notes open Mathlib proposals for the same statement on the same carrier, which the roadmap follows in design but does not wait for.
+- **Regular graphs of odd order (5.2)** — for a `d`-regular graph of odd order with `d ≥ 1`, `d` colours are not enough, because each colour class is a matching that misses a vertex. This half needs no other result. The equality `χ' = d + 1` waits on the upper bound of 5.1.
