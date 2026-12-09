@@ -122,7 +122,7 @@ For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos (π / 2) = 0` un
 
 *Needs:* Layer 2 (`maxCurrent`, `tauStep`, 2.1).
 
-Layer 7 is the arithmetic consequence of 2.1, `tauStep t N = |a| / maxCurrent t a N`: the travel time `n * |a| / v` over `n` sites at a speed `0 < v ≤ maxCurrent t a N` is at least `n` step times, and the lattice spacing `a` drops out. That `maxCurrent t a N` is the speed limit of the chain, `|⟨J⟩| ≤ maxCurrent` in every state, is proved in physlib (`Current/SpeedLimit.lean`, `TightBindingChain.abs_expectation_current_le`; see the Conventions). No time evolution is stated here, and no light cone of Minkowski space; the many-body Lieb–Robinson bound is not stated in this roadmap.
+Layer 7 is the arithmetic consequence of 2.1 applied to `|a|`: for `a ≠ 0`, `tauStep t N = |a| / maxCurrent t a N`; the travel time `n * |a| / v` over `n` sites at a speed `0 < v ≤ maxCurrent t a N` is at least `n` step times, and the lattice spacing `a` drops out. That `maxCurrent t a N` is the speed limit of the chain, `|⟨J⟩| ≤ maxCurrent` in every state, is proved in physlib (`Current/SpeedLimit.lean`, `TightBindingChain.abs_expectation_current_le`; see the Conventions). No time evolution is stated here, and no light cone of Minkowski space; the many-body Lieb–Robinson bound is not stated in this roadmap.
 
 ### 7.1 The step bound (`natCast_mul_tauStep_le`)
 
