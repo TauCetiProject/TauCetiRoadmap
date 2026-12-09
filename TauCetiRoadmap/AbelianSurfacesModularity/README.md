@@ -572,7 +572,7 @@ Use the supplied abelian level moduli, pairings, polarized descent and B4.1 fine
 - The geometric product locus has dimension 1+1=2 inside the three-dimensional B. A product point is outside M₂, while each of its analytic neighbourhoods over a characteristic-zero local field meets M₂; density does not put the product point itself in the open.
 - For C:y²=x⁵−x in characteristic zero, the products of dx/y and x dx/y are (dx/y)², x(dx/y)² and x²(dx/y)², three independent quadratic differentials. The unmarked Torelli tangent map has rank 3, rather than merely a bijection on geometric points.
 
-*Needs:* §2.1; AbelianSchemesAndArithmeticModuli A3.7–A3.8; ShimuraVarieties §§1.2 and 5.0 and the prime-to-level monodromy contract; AlgebraicModuliForArithmeticGeometry §§3.5 and 5.2; InverseGaloisAndArithmeticFundamentalGroups IG.2.5; ArithmeticGaloisRepresentations §7.6; AbelianSchemesAndArithmeticModuliPartII B4.1 at g=2 and ℓ=3 (fine universal curve and geometric Torelli).
+*Needs:* §2.1; AbelianSchemesAndArithmeticModuli A3.7–A3.8; ShimuraVarieties §§1.2, 5.0 and 8.24; AlgebraicModuliForArithmeticGeometry §§3.5 and 5.2; InverseGaloisAndArithmeticFundamentalGroups IG.2.5; ArithmeticGaloisRepresentations §7.6; AbelianSchemesAndArithmeticModuliPartII B4.1 at g=2 and ℓ=3 (fine universal curve and geometric Torelli).
 
 ### 4.9 An explicit semistable point of class 6G
 
@@ -1217,7 +1217,7 @@ Consume §3.6, Modularity of abelian varieties of GL₂-type, for GL₂-type abe
 
 Consume §5.0 Rational polarized Siegel moduli, its fine integral charts with principal polarization and full level N≥3, universal families, and level-change maps. A level-two moduli problem alone has the automorphism −1 and supplies only the stated coarse quotient. Section 4.8 specializes the fine level-three chart before adding its level-two cover; generic genus-two torsion geometry is not reconstructed here.
 
-What ShimuraVarieties must provide (gap:siegel-prime-to-level-monodromy): For each g ≥ 1 and a connected fixed-pairing fine Siegel chart of level N ≥ 3 in characteristic zero, prove that adjoining symplectic level ℓ with prime ℓ not dividing N gives a geometrically connected cover with group Sp_(2g)(𝔽_ℓ), compatibly with the universal family and level change.
+Consume §8.24 Prime-to-level symplectic monodromy of fixed-pairing Siegel charts: for each g ≥ 1 and a connected fixed-pairing fine Siegel chart of level N ≥ 3 in characteristic zero, adjoining symplectic level ℓ with prime ℓ not dividing N gives a geometrically connected cover with group Sp_(2g)(𝔽_ℓ), compatibly with the universal family and level change.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 

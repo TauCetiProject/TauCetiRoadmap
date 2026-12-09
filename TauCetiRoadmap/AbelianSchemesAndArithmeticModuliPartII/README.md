@@ -1467,6 +1467,40 @@ domain in equal real dimension (used in [GH][GH], Theorem 5.1 proof, PDF p.29) a
 constant-rank theorem are prerequisites of the dimension argument, with constant
 maximal rank chosen on a neighbourhood before computing a fibre dimension.
 
+### B2.25 Block covering of rational points in definable families
+
+Fix an o-minimal expansion of the real field (ShimuraVarieties §3.4b); definable means
+definable in it, and dimension is that of ShimuraVarieties §3.4d. For Z⊆ℝⁿ×ℝᵐ and t∈ℝᵐ write
+Z_t={x∈ℝⁿ : (x,t)∈Z}. A rational number a/b in lowest terms with b>0 has height max(|a|,b),
+a point of ℚⁿ has the maximum height of its coordinates, and Z_t(ℚ,T) is the set of points of
+Z_t∩ℚⁿ of height at most T. A point x of A⊆ℝⁿ is regular of dimension κ in A when A is a C¹
+submanifold of ℝⁿ of dimension κ near x. A basic block of dimension κ in ℝⁿ is a connected
+definable set B of dimension κ, regular of dimension κ at each of its points, contained in a
+semialgebraic set A⊆ℝⁿ of dimension κ that is regular of dimension κ at each of its points; a
+basic block of dimension 0 is a point (Pila09, Definition 3.2, p.5, author copy).
+
+For every definable Z⊆ℝⁿ×ℝᵐ and every ε>0 there are finitely many definable
+W_j⊆ℝⁿ×(ℝᵐ×ℝ^(μ_j)) and a constant c=c(Z,ε)>0 such that every nonempty fibre W_(j,(t,η)) is a
+basic block contained in Z_t, and for every t∈ℝᵐ and every T≥1 the set Z_t(ℚ,T) is contained
+in the union of at most c·T^ε of the fibres W_(j,(t,η)) (Pila09, Theorem 3.5, p.6, author copy).
+This is the parameter-uniform block decomposition behind B2.6. It is stated as a target resting
+on Pila09 and is not derived in this unit.
+
+**Checks.**
+
+- For n=1 and Z=(0,1)×ℝᵐ, one family with every fibre (0,1), a basic block of dimension one
+  with A=(0,1), covers every Z_t(ℚ,T) by a single fibre.
+- For Z_t=(0,1), Z_t(ℚ,T) contains the ⌊T⌋−1 points 1/b with 2≤b≤T; for ε<1 their number
+  exceeds c·T^ε once T is large, so the covering cannot consist of blocks of dimension zero,
+  which are single points.
+- In R_exp the graph of exp on (0,1) is connected, definable, of dimension one and regular at
+  each point, but it is not a basic block of dimension one: a one-dimensional semialgebraic set
+  containing it lies in the zero set of a nonzero polynomial P(x,y), and P(x,eˣ)=0 on (0,1)
+  would make exp algebraic over ℝ(x). Every basic block contained in this graph is therefore a
+  point.
+
+*Needs:* ShimuraVarieties §§3.4b–3.4d (o-minimal structures, cell decomposition and definable dimension).
+
 ### Examples
 
 A constant genus-two curve inside its constant Jacobian is GH generically special but is not a torsion coset. The order-two circle subgroup has annihilator 2ℤ, which is not saturated (GH Definition 1.2 and §5).
@@ -1476,7 +1510,7 @@ A constant genus-two curve inside its constant Jacobian is GH generically specia
 The prerequisite interfaces for each target are the *Needs* clauses above. External inputs include AbelianSchemesAndArithmeticModuli, ShimuraVarieties §5.2,
 HeightsRationalPointsAndObstructions §§1.9–1.10,5.8, InverseGaloisAndArithmeticFundamentalGroups IG.3,
 LieGroupoidsPoisson G0.1 and
-SmoothBundlesConnections B6.0, with the exact contracts above. The order is the trace and uniform-family inputs, bounded-degree torsion and fixed parts, character separation and block counting, then the monodromy and specialness arguments. The abelian Ax target uses only the definition of Ax-type, and precedes its algebraic-subvariety application.
+SmoothBundlesConnections B6.0, with the exact contracts above. The order is the trace and uniform-family inputs, bounded-degree torsion and fixed parts, character separation and block counting, then the monodromy and specialness arguments. The abelian Ax target uses only the definition of Ax-type, and precedes its algebraic-subvariety application. B2.25 uses ShimuraVarieties §§3.4b–3.4d.
 
 ## Layer B3: Degeneracy loci and quotient criteria
 
@@ -3051,7 +3085,7 @@ The completed coefficient sheaves, moments and ordinary CM translations supply
 Eisenstein–Kronecker constructions. Intrinsic Betti ranks, degeneracy loci and curve-difference
 non-degeneracy supply height and Mordell–Lang applications. Finite-field realization and lattice
 classification supply polarized moduli, arithmetic point counting and integral isogeny arguments.
-All consumers use the complete maps and all-prime realization interfaces stated above.
+All consumers use the complete maps and all-prime realization interfaces stated above. LogicAndDefinabilityInNumberTheory §§6.14–6.16 use the block covering B2.25.
 
 ## Scope and ownership
 
@@ -3433,7 +3467,7 @@ Consume §§5.5–5.8 `TauCeti.Shimura.cm_number_field_model`,
 number-field definition and a Galois field containing all CM conjugates when
 using the last two; at a good prime of residue cardinality q₀ they give arithmetic
 q₀-Frobenius π₀ and ord_w(π₀)/ord_w(q₀)=#(Φ∩H_w)/#H_w, also at ramified primes.
-B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension.
+B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension. B2.25 consumes ShimuraVarieties §§3.4b–3.4d for o-minimal structures, cell decomposition and definable dimension.
 
 ### From TauCetiRoadmap.LieGroupoidsPoisson and SmoothBundlesConnections
 
@@ -3561,6 +3595,8 @@ misprint; F5 derives 1/2 from (39) rather than using the printed 1.
 - **Milne**: James S. Milne, *Extensions of abelian varieties defined over a finite field*. Inventiones Mathematicae 5(1968), 63–84; author-hosted published scan. [Milne][Milne].
 
 - **Gao–Survey**: Ziyang Gao, *Recent developments of the Uniform Mordell–Lang Conjecture*. arXiv:2104.03431v5. [Gao–Survey][Gao–Survey].
+
+- **Pila09**: Jonathan Pila, [*On the algebraic points of a definable set*](https://people.maths.ox.ac.uk/pila/Algebraic.pdf). Author copy dated 20080627; Selecta Mathematica 15 (2009), 151–170; author and journal pagination distinguished.
 [ConradTrace]: https://math.stanford.edu/~conrad/papers/Kktrace.pdf
 [Tits]: https://doi.org/10.1016/0021-8693(72)90058-0
 [Roby]: https://www.numdam.org/item/10.24033/asens.1124.pdf

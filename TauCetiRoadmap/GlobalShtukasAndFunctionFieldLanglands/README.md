@@ -754,6 +754,22 @@ Source: [VL](#references), §13, proof of Proposition 13.1, pp. 166–167; Theor
 
 *Needs:* [§1.5 *Fusion smallness and convolution*](#15-fusion-smallness-and-convolution); [§1.9 *Classical geometric Satake*](#19-classical-geometric-satake); [§1.10 *Central action on Satake sheaves*](#110-central-action-on-satake-sheaves); EtaleDualityAndPerverseSheaves Layer 2 (§2.4 the perverse t-structure, §2.10 intersection complexes, §2.12 small and semismall maps); ReductiveGroupsPartII §§RG2.5.1–RG2.5.2 (the dual group with its Galois action, and the L-group).
 
+### 1.22 The p-adic Newton bound for cuspidal Satake parameters
+
+Let G be split with its constant split model, N a level and Ξ a central lattice, and let p be the characteristic of F. Fix an algebraic closure Q̄_p of Q_p and a square root of q in Q̄_p. Let f ≠ 0 be a Q̄_p-valued cuspidal function of level N modulo Ξ ([§0.14 *Cuspidal functions and bundle functions*](#014-cuspidal-functions-and-bundle-functions) with coefficient field Q̄_p, in which p is invertible) that has a central character of finite order, and let v ∈ U∖|N| be a good place at which f is an eigenvector of the spherical Hecke algebra. The Satake parameter s_v of f at v is the semisimple conjugacy class in Ĝ(Q̄_p) whose trace in each irreducible representation V of Ĝ is the eigenvalue on f of the normalized spherical function `h_{V,v}` of [§1.12 *Normalized spherical Satake*](#112-normalized-spherical-satake), formed with the chosen square root of q. Let val_v be the additive valuation of Q̄_p normalized by val_v(q_v) = 1. For t ∈ T̂(Q̄_p) in the class s_v define ν(t) ∈ `X_*(T̂) ⊗ Q` by ⟨μ, ν(t)⟩ = val_v(μ(t)) for every μ ∈ `X^*(T̂)`, and let ν_v be the dominant element of the Weyl orbit of ν(t); it does not depend on t. Prove cuspidalSatake_newton_le_rho: ν_v ≤ ρ, that is, ρ − ν_v is a nonnegative rational combination of positive coroots of Ĝ, where ρ is half the sum of the positive coroots of Ĝ.
+
+The statement is V. Lafforgue's p-adic estimate for Hecke eigenvalues, taken from the source below; it is not derived in this section.
+
+**Checks.**
+
+- For G = G_m, ρ = 0 and the bound says ν_v = 0; a character of finite order has root-of-unity values. The Q̄_p-valued character a ↦ q^(deg a) has Satake parameter q_v^(±1) at v, hence ν_v = ±1; it has infinite order and is excluded.
+- For G = GL₂ and s_v = diag(α, β), the finite-order central character makes αβ a root of unity, and the bound reads val_v(α), val_v(β) ∈ [−1/2, 1/2]. For the standard V, `h_{V,v}` is q_v^(−1/2) times the characteristic function of the minuscule double coset (§1.12, Checks), whose eigenvalue on f is therefore a_v = q_v^(1/2)(α + β). Since q_v^(1/2)α and q_v^(1/2)β are the roots of T² − a_vT + q_vαβ, the bound holds exactly when val_v(a_v) ≥ 0.
+- The constant function on GL₂, which is not cuspidal, has a_v = q_v + 1 (FunctionFieldArithmetic §6.6, Checks), so {α, β} = {q_v^(1/2), q_v^(−1/2)} and ν_v = ρ. The class diag(q_v, q_v⁻¹) has ν_v = 2ρ and violates the bound.
+
+Source: [VL-Est](#references), Proposition 2.1.
+
+*Needs:* [§0.14 *Cuspidal functions and bundle functions*](#014-cuspidal-functions-and-bundle-functions); [§1.12 *Normalized spherical Satake*](#112-normalized-spherical-satake); SmoothRepresentationsOfLocalGroups §SR.4.1 (the Satake transform and isomorphism).
+
 ### Examples
 
 - *Tori.* For G = G_m the one-leg Grassmannian has the discrete set Z of geometric points, every Schubert variety is a point, convolution adds coweights, and the Satake category is the category of Z-graded vector spaces, matching Rep(G_m) = Rep(Ĝ).
@@ -1844,6 +1860,21 @@ Source: [VL](#references), §16, introduction, Lemmas 16.2 and 16.4 with proof, 
 
 *Needs:* [§5.9 *The global cuspidal decomposition*](#59-the-global-cuspidal-decomposition); AutomorphicLFunctionsAndLocalFactors §AL.3, the global GL_r correspondence (*Leveled shtukas and ramified rank induction*, with all-place pair factors and temperedness; *Function-field local factors, multiplicity one and converse theorem*; the unramified pure realization theorem); DeligneWeightsAndPurity DWP.7 (§7.8 weights of R^i f_!, §7.12 weight bounds and purity of the image, §7.15 purity for proper smooth varieties).
 
+### 6.6 Semisimple companions on open curves
+
+Let C be a smooth geometrically connected curve over F_q, not assumed proper, and L a semisimple lisse Q̄_ℓ-sheaf of rank r ≥ 1 on C, L ≅ `L_1^{m_1} ⊕ ⋯ ⊕ L_s^{m_s}` with L_1, …, L_s irreducible and pairwise nonisomorphic. Assume that at every closed point x of C the eigenvalues of Frob_x on L are algebraic numbers that are units at every finite place not above p; equivalently, each L_i is algebraic and p-plain in the sense of §§6.1–6.2. Write P_x(L) for the characteristic polynomial of Frob_x on L. Then there is a number field F_L ⊂ Q̄_ℓ containing the coefficients of P_x(L) for every closed point x. For every prime ℓ′ ≠ p and every field embedding ι : F_L → Q̄_ℓ′ there is a semisimple lisse Q̄_ℓ′-sheaf L′ on C, defined over a finite extension of Q_ℓ′ inside Q̄_ℓ′, with characteristic polynomial ι(P_x(L)) of Frob_x at every closed point x; one such sheaf is `L′_1^{m_1} ⊕ ⋯ ⊕ L′_s^{m_s}`, where L′_i is a companion of L_i from [§6.2 *Compatible systems on curves*](#62-compatible-systems-on-curves) transported along ι.
+
+*Proof.* Apply §6.2 to each L_i: it gives a number field E_i ⊂ Q̄_ℓ containing the coefficients of every P_x(L_i) and, for every place λ of E_i not above p, an irreducible λ-adic companion of L_i with the same polynomials, defined over a finite extension of the completion `E_{i,λ}`. Let F_L = E_1⋯E_s be the compositum in Q̄_ℓ; it contains the coefficients of `P_x(L) = ∏_i P_x(L_i)^{m_i}`. Given ι, the restriction of ι to E_i determines a place λ_i of E_i above ℓ′, hence not above p, and extends to a continuous embedding of `E_{i,λ_i}`, and then of the finite extension over which the companion is defined, into Q̄_ℓ′. Transporting the companion along it gives an irreducible lisse Q̄_ℓ′-sheaf L′_i with characteristic polynomials ι(P_x(L_i)). The compositum in Q̄_ℓ′ of the finitely many finite extensions of Q_ℓ′ involved is finite over Q_ℓ′, every L′_i is defined over it, and `⊕_i L′_i^{m_i}` is semisimple with characteristic polynomials `∏_i ι(P_x(L_i))^{m_i} = ι(P_x(L))`.
+
+**Checks.**
+
+- The hypothesis at every place away from p is needed: the constant rank-one Q̄_2-sheaf on A¹ over F_5 with geometric Frobenius 3 is semisimple and lisse, but a 3-adic companion would be a continuous character with Frobenius value 3, which is not a 3-adic unit.
+- For L = Q̄_ℓ ⊕ M with M the constant rank-one sheaf with geometric Frobenius −1, F_L = Q and P_x(L) = (T − 1)(T − (−1)^d) at a point of degree d; for every ℓ′ ≠ p the sum of the trivial character and the Q_ℓ′-valued character with Frobenius −1 is a companion.
+- Multiplicities are kept: for L = L_1 ⊕ L_1 the companion is L′_1 ⊕ L′_1, and a single companion of L_1 has half the rank.
+- Two constituents may need different finite extensions of Q_ℓ′; their companions are defined together over the compositum, which is still finite over Q_ℓ′.
+
+*Needs:* [§6.1 *Constant twists and coefficient fields*](#61-constant-twists-and-coefficient-fields); [§6.2 *Compatible systems on curves*](#62-compatible-systems-on-curves).
+
 ### Examples
 
 - *Rank one.* For r = 1 a lisse rank-one sheaf with algebraic, p-plain Frobenius eigenvalues is a constant twist of a finite-order character; its companions are the λ-adic characters with the same Frobenius values, given by class field theory.
@@ -2115,6 +2146,8 @@ The following points in the sources need care. Each is described in our own word
 - **KloostermanSheavesAndBesselIsocrystals** uses Bun_G, the Beilinson–Drinfeld Grassmannian and geometric Satake (Layers 0–1); **SheafTheoreticSmithTheory** compares its loop Grassmannian over an arbitrary field with the Beilinson–Drinfeld Grassmannian, Schubert supports and Hecke chains of §§1.1–1.3 over fields containing F_q, and uses the convolution, fusion signs and finite-extension integral Satake of §§1.5, 1.8–1.9 and 1.14 as inputs to its broader coefficient and field range; **CountingBundlesAndHallAlgebrasOfCurves** uses the bundle stacks and masses (Layer 0).
 - **DrinfeldModulesAndTModules** uses the shtuka stacks and the elliptic-sheaf comparison (Layer 2); **MetaplecticAutomorphicForms** uses the excursion operators and the excursion algebra (Layer 5); **HodgeStructuresPartII** uses the companions on curves (Layer 6).
 - Roadmaps that need the GL_r correspondence itself (for example GlobalGaloisDeformationsPartII and ShimuraVarietiesPartII) take it from AutomorphicLFunctionsAndLocalFactors §AL.3.
+- **KloostermanSheavesAndBesselIsocrystals** §5.2 uses the p-adic Newton bound for cuspidal Satake parameters of §1.22.
+- **ShimuraVarietiesPartII** §7.4 uses the semisimple companions on open curves of §6.6.
 
 ## Scope and ownership
 
@@ -2290,3 +2323,4 @@ Layer LPV.0: nearby and vanishing cycles over a henselian trait.
 - **[Sp]** Michael Spieß, *Twists of Drinfeld–Stuhler modular varieties*, Documenta Mathematica, Extra Volume Suslin (2010), 595–654. Locators refer to the [publisher PDF](https://ems.press/content/book-chapter-files/27506?nt=1).
 
 - **[Harder]** Günter Harder, *Chevalley groups over function fields and automorphic forms*, Ann. of Math. 100 (1974), 249–306. Locators refer to the [university-hosted article](https://campuscore.ariel.ac.il/wp/yuval-flicker/wp-content/uploads/sites/316/2026/03/HarderChevalleyGpsFunFields1974.pdf).
+- **[VL-Est]** V. Lafforgue, *Estimées pour les valuations p-adiques des valeurs propres des opérateurs de Hecke*, Bull. SMF 139 (2011), 455–477.

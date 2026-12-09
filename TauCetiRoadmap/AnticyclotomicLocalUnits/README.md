@@ -748,7 +748,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - At p=7, the Γ₀(32) structure eliminates the order-two obstruction at j=1728.
 - At p=5 the rational 6-torsion has a point of exact order 6; at p=7 the chosen level is 8 and φ(8)=4. Neither 6 nor 4 is divisible by its respective prime.
 
-*Needs:* §5.6; §5.7; §5.3; ModularCurves Layer 5; ModularCurves Layer 8; ModularCurves Layer 9; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3 (gap:mixed-level-disk-comparison).
+*Needs:* §5.6; §5.7; §5.3; ModularCurves Layer 5; ModularCurves Layer 8; ModularCurves Layer 9; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22.
 
 ### 5.9 A primitive formal CM point
 
@@ -780,7 +780,7 @@ At p=5 use the conductor-27 class: μ=36, exceptional fibre bound 12, different 
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7 (gap:integral-congruence-comparison); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3 (gap:mixed-level-disk-comparison); `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
+The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7 (gap:integral-congruence-comparison); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
 
 ## Layer 6: The optimal local trace system
 
@@ -843,13 +843,13 @@ Apply the neighboring-lattice theorem of LubinTateFormalModulesAndQuasiCanonical
 
 (BKO21, Proof of Theorem 5.5(ii), p.959; BKO21 line 753.)
 
-A proof route is as follows. Use the supplied inward/outward lattice orbits, transport their level structures through the genuine integral Hecke correspondence and then apply the quotient eigenrelation T_p=a_p(E). On a basis e₁=p^(−s)t, e₂=θt the outward lattices have generator (e₁+a e₂)/p; retaining θ is necessary to obtain the actual p-element orbit.
+A proof route is as follows. Use the supplied inward/outward lattice orbits, transport their level structures through the Hecke correspondence on characteristic-zero points of ModularCurvesPartII §17.11, applied to the generic points of the z_s, and then apply the quotient eigenrelation T_p=a_p(E). On a basis e₁=p^(−s)t, e₂=θt the outward lattices have generator (e₁+a e₂)/p; retaining θ is necessary to obtain the actual p-element orbit.
 
 **Checks.**
 
 - At p=5,s=1 the outward lines in 𝔽₅² are (1,0),(1,1),(1,2),(1,3),(1,4), with determinant b−a≠0 for a≠b, and the inward line is (0,1). Omitting θ makes all five scalar lattices equal.
 
-*Needs:* §6.1; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.7/lattice-neighbors; ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison).
+*Needs:* §6.1; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.7/lattice-neighbors; ModularCurvesPartII §§9.11, 17.11.
 
 ### 6.4 The optimal point trace relations
 
@@ -863,7 +863,7 @@ A proof route is as follows. Set a_p(E)=0 in §6.3. At level zero the tame neigh
 
 - At p=5, y=6Q, y_0=0, Tr_(1/0)y_1=−6Q and Tr_(2/1)y_2=0. The boundary −6Q is distinct from −y_0=0.
 
-*Needs:* §6.2; §6.3; ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison).
+*Needs:* §6.2; §6.3; ModularCurvesPartII §§9.11, 17.11.
 
 ### 6.5 Parity of the optimal points
 
@@ -885,7 +885,7 @@ At p=5 the primed degrees 1,6,30,150 give tame-fixed degrees 1,5,25. The first f
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.5–LT.8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.8–LT.9; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; LubinTateFormalModulesAndQuasiCanonicalLifts LT.7/lattice-neighbors; ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison); ModularCurvesPartII §9.11 (gap:good-model-hecke-comparison).
+The subsection *Needs:* lines give the internal dependencies. External inputs: ModularCurves Layer 8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.5–LT.8; LubinTateFormalModulesAndQuasiCanonicalLifts LT.8–LT.9; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; LubinTateFormalModulesAndQuasiCanonicalLifts LT.7/lattice-neighbors; ModularCurvesPartII §§9.11, 17.11; ModularCurvesPartII §§9.11, 17.11.
 
 ## Layer 7: Minus-point cohomology and freeness
 
@@ -1153,11 +1153,11 @@ What EllipticCurves must provide (gap:supersingular-trace-classes): Extend Layer
 
 Use ModularCurves Layer 5 for fine affine point-level moduli, Layer 8 for cyclic prime-to-p subgroups and transport, and Layer 9 for coarse stabilizers. Use ModularCurvesPartII §§3.2, 3.9, 5.2–5.3 for arbitrary composite-level proper coarse models and good-prime smoothness, §§9.9–9.11 and 13.2 for geometric and integral Hecke actions, §12.1 (`gammaZeroPrime_mass`) for the weighted supersingular mass and the exceptional-j criteria, §13.7 for integral weight-two differentials and §16.5 for the genuine trivial-character quotient of J₀(N). ModularForms Layer 10B supplies the genus/index formula. These apply at N=27,32 as well as squarefree N. For those levels μ=N∏_(l|N)(1+1/l) is 36,48 and g_N=1.
 
-What ModularCurvesPartII must provide (gap:mixed-level-disk-comparison): For arbitrary p∤NM with M≥6 and p∤φ(M), supply the mixed Γ₀(N),Γ₁(M) fine good model and the coarse-forgetful map on the chosen unramified locus, identifying completed local disks and their universal elliptic families compatibly with unramified coefficient extension and reduction, including the stabilizer-free loci at N=27,32.
+For p∤NM with M≥6, use ModularCurvesPartII §5.22 for the mixed Γ₀(N),Γ₁(M) fine good model and the coarse-forgetful map on the chosen unramified locus, identifying completed local disks and their universal elliptic families compatibly with unramified coefficient extension and reduction, including the stabilizer-free loci at N=27,32.
 
-What ModularCurvesPartII must provide (gap:good-model-hecke-comparison): Identify the integral T_p correspondence on these arbitrary composite-level good models with the geometric p+1 subgroup quotient correspondence, its transported prime-to-p marking and the Hecke action on the cusp-normalized modular quotient, compatibly with the tame/relative traces of its marked CM points.
+Use ModularCurvesPartII §17.11 for the T_p correspondence on characteristic-zero points of X₀(N), p∤N, as the geometric p+1 subgroup quotient correspondence with its transported prime-to-p marking, for the Hecke action on the cusp-normalized modular quotient and for its Galois-trace form. Section 6.3 identifies the marked CM points and their tame/relative traces with these quotients.
 
-What ModularCurvesPartII must provide (gap:integral-congruence-comparison): Extend §13.7 by the exact Néron-differential and q-expansion lattices, degree/congruence identity and p-unit cokernel comparison at p∤N used in AU96 Propositions 3.3–3.4 and Zagier’s Lemma 3.2, retaining optimality and integrality so that the good-prime Manin-unit theorem can be applied to every conductor N.
+What ModularCurvesPartII must provide (gap:integral-congruence-comparison): Extend §13.7 by the exact Néron-differential and q-expansion lattices, degree/congruence identity and p-unit cokernel comparison at p∤N used in AU96 Propositions 3.3–3.4 and Zagier’s Lemma 3.2, retaining optimality and integrality so that the good-prime Manin-unit theorem can be applied to every conductor N. GrossZagierAndArithmeticHeights §3.7 states that the Manin constant of an optimal parametrization is integral and is a p-adic unit at semistable primes p>2; this contract is for the rest: the degree and congruence identity and the lattice comparison that the route here takes from its source.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 

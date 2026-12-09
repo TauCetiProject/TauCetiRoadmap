@@ -878,7 +878,7 @@ At almost every place the reference vector is the compact indicator 1M₂(Ov)·1
 
 ## Layer 8: Theta multiplication and the automorphic algebra
 
-Work in A. Rational theta invariance yields a multiplication into unrestricted smooth quotient functions. The Poincaré map and Petersson unit identity identify the image of the Poincaré map with the determinant-pushforward kernel I, and the epimorphic unit forces compact multiplication, associativity and the ambient actions.
+Work in A. Rational theta invariance yields a multiplication into unrestricted smooth quotient functions. The Poincaré map and Petersson unit identity identify the image of the Poincaré map with the kernel I of the determinant pushforward, and the epimorphic unit forces compact multiplication, associativity and the ambient actions.
 
 ### 8.1 Triality theta functional
 
@@ -986,7 +986,7 @@ The required interface has the following properties.
 - A nonzero nonnegative locally constant function supported in a compact open subset of Γ\G has a nonzero determinant pushforward: it is not in I. A determinant pullback need not have compact quotient support and is not used as a test element of S. With unit fibre volume and a product indicator, the fibre integral is one on its determinant patch, giving a concrete nonmember.
 - In the Eisenstein summand IEis, choose a nonzero compact function with nonzero constant term; its determinant pushforward is nevertheless zero. Thus I is larger than the cuspidal constant-term kernel. Its constant term is nonzero while p = 0, separating the two kernels.
 
-*Needs:* §8.3; §8.4; FunctionFieldArithmetic §6.2 with gap:determinant-pushforward and §6.1 with gap:sl2-rational-unipotent-generation in Exact supplier contracts; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis.
+*Needs:* §8.3; §8.4; FunctionFieldArithmetic §§6.1–6.2 and 6.8–6.9; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis.
 
 ### 8.6 Automorphic commutative algebra
 
@@ -1040,7 +1040,7 @@ Choose disjoint compact open neighbourhoods U₁ and U₂ whose union meets the 
 
 ### Dependencies
 
-§7.1; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; MetaplecticAutomorphicForms §§4.1a, 4.3–4.4; §7.2; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; FunctionFieldArithmetic §6.2 with gap:determinant-pushforward and §6.1 with gap:sl2-rational-unipotent-generation in Exact supplier contracts; Mathlib `CategoryTheory.CommMon`; Mathlib `CategoryTheory.Mod`. The within-layer dependencies are the Needs lines above.
+§7.1; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; MetaplecticAutomorphicForms §§4.1a, 4.3–4.4; §7.2; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; FunctionFieldArithmetic §§6.1–6.2 and 6.8–6.9; Mathlib `CategoryTheory.CommMon`; Mathlib `CategoryTheory.Mod`. The within-layer dependencies are the Needs lines above.
 
 ## Layer 9: Automorphic module categories for GL₂ and the torus
 
@@ -1232,7 +1232,7 @@ Realization induces a bijection between irreducible objects of Modaut(G) and irr
 
 (Dor21, Theorem C.5.1 and Lemma C.5.2, pp. 53–54; Remark C.5.3, p. 54 (Dor21 line 2486).)
 
-A proof route is as follows. For Eisenstein components import automorphicity of all constituents of parabolic inductions from automorphic characters (FunctionFieldArithmetic §6.3 with gap:eisenstein-constituent-automorphicity in Exact supplier contracts). For cuspidal components use the local W-module lemma. In the Steinberg block compute products with both nonsplit extensions of 1G and St; identify all St-modules as sums of St. Use the component-centre action to reduce an irreducible to these cases. Agreement of the Bernstein centre alone is insufficient.
+A proof route is as follows. For Eisenstein components import automorphicity of all constituents of parabolic inductions from automorphic characters (FunctionFieldArithmetic §7.7). For cuspidal components use the local W-module lemma. In the Steinberg block compute products with both nonsplit extensions of 1G and St; identify all St-modules as sums of St. Use the component-centre action to reduce an irreducible to these cases. Agreement of the Bernstein centre alone is insufficient.
 
 **Checks.**
 
@@ -1240,7 +1240,7 @@ A proof route is as follows. For Eisenstein components import automorphicity of 
 - For a local Steinberg unit quotient, a Steinberg algebra module is a sum of Steinberg copies; a determinant character in the same Bernstein block is not such a module.
 - An automorphic determinant constituent of an induced torus character is included, although its nontrivial Whittaker quotient is zero.
 
-*Needs:* §10.4; §5.5; §9.2; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; FunctionFieldArithmetic §6.3 with gap:eisenstein-constituent-automorphicity in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
+*Needs:* §10.4; §5.5; §9.2; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; FunctionFieldArithmetic §§6.3 and 7.7; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
 
 ### 10.6 Finite-length automorphic restriction
 
@@ -1264,7 +1264,7 @@ For an idele ratio of degree −m, choose z of degree N so that N, N−m and 2N�
 
 ### Dependencies
 
-§9.4; §6.5; §9.2; AutomorphicFormsOnReductiveGroups §3.4, Restricted tensor products and finite corners; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; §6.1; FunctionFieldArithmetic §5.8; FunctionFieldArithmetic §§4.8–4.10; §8.6; FunctionFieldArithmetic §§6.3–6.4 with their central-lattice and fixed-central-degree conventions; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, with gap:function-field-cuspidal-multiplicity-one in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §5.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; FunctionFieldArithmetic §6.3 with gap:eisenstein-constituent-automorphicity in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations. The within-layer dependencies are the Needs lines above.
+§9.4; §6.5; §9.2; AutomorphicFormsOnReductiveGroups §3.4, Restricted tensor products and finite corners; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; §6.1; FunctionFieldArithmetic §5.8; FunctionFieldArithmetic §§4.8–4.10; §8.6; FunctionFieldArithmetic §§6.3–6.4 with their central-lattice and fixed-central-degree conventions; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, with gap:function-field-cuspidal-multiplicity-one in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §5.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; FunctionFieldArithmetic §§6.3 and 7.7; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations. The within-layer dependencies are the Needs lines above.
 
 ## Layer 11: Theta characteristics and spherical convolution
 
@@ -1291,7 +1291,7 @@ The required interface has the following properties.
 - At a place with an odd differential order there is no self-dual fractional O_v ideal, so the spin condition cannot be omitted. If ordv(ω) = 2k then Λv = π⁻ᵏO; an odd order such as one cannot have an integer half-lattice exponent.
 - For ω locally with conductor exponent zero, the self-dual fractional ideal is O_v. For s ↦ as, the new lattice is a⁻¹Λ, detecting the inverse direction.
 
-*Needs:* FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct`, `AlgebraicGeometry.Scheme.relativeDifferentials` and `TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`; FunctionFieldArithmetic §0.3 with the theta-characteristic contract in Exact supplier contracts.
+*Needs:* FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct`, `AlgebraicGeometry.Scheme.relativeDifferentials` and `TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`; FunctionFieldArithmetic §§0.3–0.4.
 
 ### 11.2 Global spherical coalgebra
 
@@ -1365,7 +1365,7 @@ On ℙ¹, L = O(−1) and Ω = O(−2). For dt at infinity, ord∞(dt) = −2 an
 
 ### Dependencies
 
-FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct`, `AlgebraicGeometry.Scheme.relativeDifferentials` and `TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`; FunctionFieldArithmetic §0.3 with the theta-characteristic contract in Exact supplier contracts; §7.1; §4.2; §5.1; AutomorphicFormsOnReductiveGroups §3.4, Restricted tensor products and finite corners; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; §8.6; §5.6; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts. The within-layer dependencies are the Needs lines above.
+FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct`, `AlgebraicGeometry.Scheme.relativeDifferentials` and `TauCeti.AlgebraicGeometry.relativeDifferentialsGenericStalkEquiv`; FunctionFieldArithmetic §§0.3–0.4; §7.1; §4.2; §5.1; AutomorphicFormsOnReductiveGroups §3.4, Restricted tensor products and finite corners; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; §8.6; §5.6; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts. The within-layer dependencies are the Needs lines above.
 
 ## Layer 12: Godement–Jacquet and Jacquet–Langlands zeta comparison
 
@@ -1476,13 +1476,13 @@ Consume §§0.15–0.18, 1.1, 1.3–1.4 for the smooth Schrödinger model and sc
 
 Consume §§0.1–0.3 for degrees, degree-one divisors and Picard points; §§2.1–2.3 for completed adelic divisor lattices, self-dual measure and lattice transforms; §§4.8–4.10 for finite degree-zero ray classes and ray class fields; §5.8 for quantitative Chebotarev in each admissible degree; §6.1 for the locally profinite adelic group and its closed discrete rational subgroup; §§6.2–6.4 for central-lattice automorphic modules, constant terms and cusp finiteness with their Ξ-quotient conventions. The compact-support carrier on Γ\G comes from SmoothRepresentationsOfLocalGroups §SR.1.1; the unrestricted carrier is its smooth function dual as in §7.2 above. Its exact supplier contracts for ArithmeticGaloisDuality §R02.3.2 and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis, carry the canonical idele and residue interfaces. A degree-one divisor may be a difference of effective divisors; it is not a rational point. Degrees 2 and 3 give the degree-one idele combination 3−2 = 1 without a degree-one place. For two opposite traced residues r and −r the product phase is e₀(r)e₀(−r) = 1. For ω of order 2k, the scalar lattice is π⁻ᵏO, equal to its annihilator.
 
-What FunctionFieldArithmetic must provide (gap:determinant-pushforward): Supply determinant pushforward C_c^∞(GL₂(F)\GL₂(A)) → C_c^∞(F×\A×) by integration on SL₂ quotient fibres, with compatible Haar disintegration.
+Consume §6.9 for the determinant pushforward C_c^∞(GL₂(F)\GL₂(A)) → C_c^∞(F×\A×) by integration on SL₂ quotient fibres, with compatible Haar disintegration.
 
-What FunctionFieldArithmetic must provide (gap:sl2-rational-unipotent-generation): Supply the inclusion SL₂(A) ⊆ ⟨U(A), GL₂(F)⟩ inside GL₂(A), where U is the upper unipotent subgroup and F is a global function field.
+Consume §6.8 for the inclusion SL₂(A) ⊆ ⟨U(A), GL₂(F)⟩ inside GL₂(A), where U is the upper unipotent subgroup, written N there, and F is a global function field.
 
-What FunctionFieldArithmetic must provide (gap:eisenstein-constituent-automorphicity): Supply classical automorphicity, as subquotients of unrestricted smooth functions on GL₂(F)\GL₂(A), of every irreducible constituent of global parabolic induction from a smooth character of T(F)\T(A).
+Consume §7.7 for classical automorphicity, as subquotients of unrestricted smooth functions on GL₂(F)\GL₂(A), of every irreducible constituent of global parabolic induction from a smooth character of T(F)\T(A). Its hypothesis p ≠ 2 holds in A, whose characteristic is odd.
 
-What FunctionFieldArithmetic must provide (gap:rational-theta-characteristic): Supply existence of a rational theta characteristic on a smooth proper geometrically connected curve over a finite field of odd characteristic, using the line-bundle tensor carriers of AlgebraicVectorBundles (Dor23, Remark A.2, p. 50, citing Armitage 1967, pp. 238–246; Dor23 line 2512).
+Consume §0.4 for existence of a rational theta characteristic on a smooth proper geometrically connected curve over a finite field of odd characteristic, as an invertible sheaf L with an isomorphism L⊗L ≅ ΩC (Dor23, Remark A.2, p. 50, citing Armitage 1967, pp. 238–246; Dor23 line 2512).
 
 ### From TauCetiRoadmap.GL2AutomorphicRepresentationsAndTransfer
 

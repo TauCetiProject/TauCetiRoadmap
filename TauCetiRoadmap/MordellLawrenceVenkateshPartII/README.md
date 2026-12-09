@@ -775,7 +775,7 @@ Zariski closure of a semisimple element, a torus) is unipotently conjugate into 
 
 In characteristic zero a closed subgroup `H ⊂ G` is G-completely reducible exactly when its identity
 component `H°` is reductive (LS, Lemma 5.37, p. 56, LS lines 2574–2577;
-gap:complete-reducibility-reductive-criterion); such an `H` is then linearly reductive (ReductiveGroups
+LanglandsParameterStacks §2.16); such an `H` is then linearly reductive (ReductiveGroups
 Layer 6), so for a faithful representation `G → GL_M` the composite of a G-completely reducible
 homomorphism with it is semisimple.
 
@@ -860,7 +860,7 @@ API:
   trivial, and its conjugates into `G` form one class, so the count cannot be read off `L°`; the
   double cosets are those of `G` and of the centralizer `Z = GL₂ × GL₂` of the image, three of them.
 
-*Needs:* LanglandsParameterStacks §§2.3–2.4 with gap:complete-reducibility-reductive-criterion;
+*Needs:* LanglandsParameterStacks §§2.3–2.4, 2.16;
 ArithmeticGaloisRepresentations §1.11, *Complete reducibility and closed tuples*; §2.11;
 `TauCeti.Cocharacter.parabolic`; ReductiveGroups Layers 3A, 6, 6A, 7, 7b.
 
@@ -1162,7 +1162,7 @@ parabolic `𝔾_m` and give different chains even with the indices forgotten.
 
 ### Dependencies
 
-Layers 0–1; ReductiveGroups Layers 3–7b; LanglandsParameterStacks §§2.3–2.4;
+Layers 0–1; ReductiveGroups Layers 3–7b; LanglandsParameterStacks §§2.3–2.4, 2.16;
 ArithmeticGaloisRepresentations §1.11, *Complete reducibility and closed tuples*;
 `TauCeti.Cocharacter.parabolic`;
 `TauCeti.Tannaka.fgPointTensorIsoEquiv`; `CategoryTheory.Sheaf.NonabelianH1`; MotivesAndAlgebraicCycles
@@ -3151,8 +3151,8 @@ It uses, and does not redevelop:
   (parabolics and Levis defined over that field and a rational representative of the geometric
   class), the finiteness of the classes of homomorphisms into `G` inside one linear class, the
   finiteness of rational classes over p-adic fields and continuity; the characteristic-zero criterion
-  that a subgroup is G-completely reducible exactly when its identity component is reductive is asked
-  of LanglandsParameterStacks §2.3 in the supplier contracts.
+  that a subgroup is G-completely reducible exactly when its identity component is reductive is
+  LanglandsParameterStacks §2.16.
 - **ReductiveGroupsPartII** §RG2.0.2 owns the analytic manifold structure on the points of a smooth
   group over a characteristic-zero local field; Layer 9 uses it for the Zariski density of open
   subgroups of `SO(E)(ℚ_ℓ)`.
@@ -3385,7 +3385,7 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
   §2.3, for the geometric finiteness inside a linear class; the layers together are consumed in
   Layers 2, 3, 4 and 5. Connected root theory is used only on identity
   components; complete reducibility for disconnected groups is imported from LanglandsParameterStacks
-  §§2.3–2.4, and the other disconnected-group statements are targets here.
+  §§2.3–2.4 and 2.16, and the other disconnected-group statements are targets here.
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
@@ -3413,7 +3413,11 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
   characteristic zero every finite component group is étale, so these apply to every group of
   Conventions with reductive identity component. Consumed in §§2.3 and 2.11, and through §2.3 in
   §§2.5, 2.9–2.10, 4.5, 5.2, 5.4–5.5, 5.7–5.8, 6.1, 7.2 and 7.5.
-- What LanglandsParameterStacks must provide (gap:complete-reducibility-reductive-criterion): for an algebraic group `G` over a field of characteristic zero whose identity component is reductive, a closed subgroup `H ⊂ G` is G-completely reducible, all R-parabolics of §2.3 being tested, exactly when its identity component `H°` is reductive (Serre for connected `G`; Bate–Martin–Röhrle for reductive identity component; LS, Lemma 5.37, p. 56, LS lines 2574–2577).
+- LanglandsParameterStacks §2.16: for an algebraic group `G` over a field of characteristic zero
+  whose identity component is reductive, a closed subgroup `H ⊂ G` is G-completely reducible, all
+  R-parabolics of §2.3 being tested, exactly when its identity component `H°` is reductive (Serre for
+  connected `G`; Bate–Martin–Röhrle for reductive identity component; LS, Lemma 5.37, p. 56, LS lines
+  2574–2577). Consumed in §2.3.
 
 ### From TauCetiRoadmap.RestrictedPowerSeries and TauCetiRoadmap.ComplexKahlerGeometry
 
