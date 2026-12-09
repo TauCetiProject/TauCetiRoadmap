@@ -133,11 +133,12 @@ still range over all of `V`.
 ### 2.1 Definitions
 
 Define `IsGood G η P` (Definition 5.2(1)): every vertex of `V` has a vote on `P` at tolerance `η`.
-Define `IsExcellent G ε A` (Definition 5.2(2) with `ε = ζ`): `A` is `ε`-good, and for every
-`ε`-good `B` there is `σ` such that fewer than `ε · #A` vertices `a ∈ A` fail to have vote `σ` on
-`B`. Define `IsUniformPair G ε A B` (Claim 5.6): for some `σ`, fewer than `ε · #A` vertices of `A`
-fail to have vote `σ` on `B`. Prove that an excellent `A` and a good `B` form a uniform pair
-(Claim 5.6), and that a singleton is excellent (Remark 5.3).
+Define `IsExcellent G ε A` (Definition 5.2(2) with `ε = ζ`): `A` is `ε`-good, and for every `ε`-good
+`B` there is `σ` such that fewer than `ε · #A` vertices `a ∈ A` fail to have vote `σ` on `B`. Define
+`IsUniformPair G ε A B` (Claim 5.6 with its two tolerances equal): for some `σ`, fewer than `ε · #A`
+vertices of `A` fail to have vote `σ` on `B`. Prove that an excellent `A` and a good `B` form a
+uniform pair (Claim 5.6 with its two tolerances equal), and that a singleton is excellent
+(Remark 5.3).
 
 *Needs:* Mathlib `Finset.filter`, `Finset.card`.
 
@@ -303,9 +304,10 @@ parameter calculation of §5.2.
 ### 6.1 Uniform pairs are regular
 
 If `(A, B)` is `(u, u)`-uniform and `u ≤ ε²/2`, then `A, B` is `ε`-uniform in Mathlib's sense
-(`SimpleGraph.IsUniform`), and every `A′ ⊆ A`, `B′ ⊆ B` with `#A′ ≥ ε #A`, `#B′ ≥ ε #B` has
-edge density below `ε` or at least `1 − ε` (Claim 5.17). Route: the disagreeing pairs number fewer
-than `2u · #A · #B`, and fewer than `(2u/ε) · #A′ · #B′` on `A′ × B′`; both densities lie within
+(`SimpleGraph.IsUniform`), and every `A′ ⊆ A`, `B′ ⊆ B` with `#A′ ≥ ε #A`, `#B′ ≥ ε #B` has edge
+density below `ε` or at least `1 − ε` (Claim 5.17(1)–(2), applied with both uniformity tolerances
+equal to `u` and the large-subset threshold `ξ = ε`). Route: the disagreeing pairs number fewer than
+`2u · #A · #B`, and fewer than `(2u/ε) · #A′ · #B′` on `A′ × B′`; both densities lie within
 `2u/ε ≤ ε` of the common vote.
 
 *Needs:* §2.1; Mathlib `SimpleGraph.IsUniform`, `SimpleGraph.edgeDensity`.
@@ -380,12 +382,12 @@ from those tails is not done there.
 | §0.1 order property | Malliaris–Shelah, Definition 2.3 |
 | §0.2 special trees, tree bound | Malliaris–Shelah, Definition 2.11; Notes, Fact 1.7(1); Hodges, Lemma 6.7.9 |
 | §1.1 trace bound | Malliaris–Shelah, Claim 2.6 |
-| §2.1 good, excellent, uniform | Malliaris–Shelah, Definition 5.2, Remark 5.3, Claim 5.6 |
+| §2.1 good, excellent, uniform | Malliaris–Shelah, Definition 5.2, Remark 5.3, Claim 5.6 (two tolerances equal) |
 | §2.2 bridge | A derived lemma of this roadmap |
 | §3.1 extraction | Malliaris–Shelah, Claim 5.4 (the tree argument, here delivering goodness) |
 | §§4.1–4.2 splitting | A derived replacement for Malliaris–Shelah, Claim 5.13(3), which is false as stated (§4.2 Checks) |
 | §§5.2–5.3 assembly and bound | Malliaris–Shelah, Theorem 5.18 (statement and bound); the route is this roadmap's |
-| §6.1 uniform implies regular | Malliaris–Shelah, Claim 5.17 |
+| §6.1 uniform implies regular | Malliaris–Shelah, Claim 5.17(1)–(2), with both tolerances `u` and `ξ = ε` |
 | §6.2 regular form | Malliaris–Shelah, Conclusion 5.19 |
 
 - M. Malliaris and S. Shelah, [*Regularity lemmas for stable graphs*](https://shelah.logic.at/files/95896/978.pdf),

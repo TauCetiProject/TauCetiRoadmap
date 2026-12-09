@@ -120,8 +120,8 @@ def disagree (P : Finset V) (b : V) (v : Bool) : Finset V :=
 def IsGood (η : ℝ) (P : Finset V) : Prop :=
   ∀ b : V, ∃ v : Bool, (#(disagree G P b v) : ℝ) < η * #P
 
-/-- §2.1, Malliaris–Shelah Claim 5.6: for some `σ`, fewer than `ε #A` vertices of `A` fail to have
-vote `σ` on `B` at tolerance `ε`. -/
+/-- §2.1, Malliaris–Shelah Claim 5.6 with `ε = ζ`: for some `σ`, fewer than `ε #A` vertices of `A`
+fail to have vote `σ` on `B` at tolerance `ε`. -/
 def IsUniformPair (ε : ℝ) (A B : Finset V) : Prop :=
   ∃ σ : Bool, (#(A.filter fun a => ¬ ((#(disagree G B a σ) : ℝ) < ε * #B)) : ℝ) < ε * #A
 
@@ -344,8 +344,9 @@ theorem exists_isEquipartition_isExcellent_card_lt (k t : ℕ) {ε : ℝ} (hε :
 
 /-! ## Layer 6: the regular form -/
 
-/-- §6.1, Malliaris–Shelah Claim 5.17: a `(u, u)`-uniform pair with `u ≤ ε² / 2` is `ε`-uniform in
-Mathlib's sense, and its large subsets have density below `ε` or at least `1 - ε`. -/
+/-- §6.1, Malliaris–Shelah Claim 5.17(1)–(2) with both tolerances `u` and `ξ = ε`: a
+`(u, u)`-uniform pair with `u ≤ ε² / 2` is `ε`-uniform in Mathlib's sense, and its large subsets
+have density below `ε` or at least `1 - ε`. -/
 theorem IsUniformPair.isUniform [DecidableEq V] {u ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 2)
     (hu : u ≤ ε ^ 2 / 2) {A B : Finset V} (hAB : IsUniformPair G u A B) :
     G.IsUniform ε A B ∧
