@@ -130,27 +130,31 @@ identities and their specified level-dependent exponents are hypotheses.
 They are not claimed consequences of NRWAdmissible. The Cauchy prime
 restriction is likewise already an assumed clause of NRWAdmissible.
 
-For a FullAdmissible datum of rank at most 12 and a lift of finite level n,
-restrict the symmetric irreducible-sum target to lifts whose irreducible
-constituents belong to an explicitly supplied finite family of candidate
-models. These are the particular models to be identified in the §3.2 lists;
-family membership is an additional hypothesis here, not a consequence of
-FullAdmissible. Define the candidate-family data and construct its symmetric
-bases here, before §3.2 uses this reduction. No list-completeness theorem from
-§3.2 is an input to this construction.
+Prove the following parameterized symmetric-sum lemma. For any finite level
+n>0, any finite-dimensional unitary representation ρ of SL₂(ℤ/n), and every
+finite family of irreducible models supplied in symmetric form (s symmetric,
+t diagonal), assume each irreducible constituent of ρ is equivalent to a
+member of that family. Construct a unitary U with ρ=U ρ_isum U† on both
+generators, where ρ_isum is an orthogonal direct sum of those models.
+Use complete reducibility, preservation of symmetric bases under direct sums
+(Ng–Wang–Wilson Remark2.2(ii)), and polar decomposition of the intertwiner.
+Neither rank≤12 nor FullAdmissible is needed for this lemma; its intended
+use is the lifts in §3.2. No symmetric basis is inferred merely from
+complete reducibility, and no classification of all irreducibles is used.
 
-For each such lift, prove its unitary representation of SL₂(ℤ/n) is unitarily
-equivalent to a direct sum ρ_isum of those models, with ρ_isum(t) diagonal and
-ρ_isum(s) symmetric. Construct a unitary U with ρ_α=U ρ_isum U† on both
-generators. Ordinary complete reducibility alone does not give these
-symmetric bases. For the candidate models, construct the needed prime-power
-Weil subspace bases using Ng–Wang–Wilson Lemma2.9, Proposition3.2 and
-Propositions4.9–4.11: choose orthonormal t-eigenvectors fixed by the specified
-antilinear involution. Own the CRT/product-group tensor-factor comparisons
-for these models, and the preservation of symmetric bases under tensor
-products and direct sums (Remark2.2(ii)). Verify the equivalences identifying
-the candidate irreducibles; their membership and list completeness remain
-separate §3.2 obligations.
+Keep the construction of particular models as a separate target. For a
+prime p, λ>0 and the admissible parameters of Ng–Wang–Wilson §§4.1–4.3,
+construct their standard, special and unary prime-power Weil subspace models
+and orthonormal t-eigenbases fixed by the specified antilinear involution,
+using Lemma2.9, Proposition3.2 and Propositions4.9–4.11. Prove preservation
+under the CRT tensor products and direct sums used here. The §3.2 candidate
+data must supply finite tuples of prime, exponent, model type and parameters,
+then verify the identifications of its irreducible constituents with these
+models or their specified tensor products. The table-to-tuple translation
+and these application-specific identifications remain targets; no already
+enumerated family is claimed. This model construction is separate from the
+lemma whose input models are already symmetric, and consumes no §3.2
+list-completeness theorem.
 
 Ng–Wang–Wilson Theorem2.10 proves the stronger symmetrizability of every
 finite-dimensional congruence representation. That general result is source
@@ -169,9 +173,10 @@ categorical theorems and is not supplied by the projective relation alone.
 *Needs:* 1.1–1.2; BraidedFusionAndModularData §3.2 for the SL₂(ℤ)
 presentation. This section owns the level, reduction to SL₂(ℤ/n), cyclotomic
 Galois actions and diagonal Galois matrices D_ρ(σ), under LiftConditions.
-The restricted symmetric-sum target additionally needs the supplied candidate
-family and constituent-membership hypothesis above; this section owns its
-model identifications, symmetric bases and CRT/direct-sum comparisons.
+The parameterized symmetric-sum lemma needs a finite family already in
+symmetric form and the constituent-membership hypothesis. The separate
+prime-power model/basis and CRT constructions are owned here; §3.2 supplies
+and verifies the finite application tuples before using the lemma.
 Source: Proposition II.4 items 1–13, equations (16)–(17)/(39),
 Definition II.5 and equation (41); §III describes the search strategy.
 The symmetric-basis and conjugation comparisons are owned proof targets.
