@@ -946,17 +946,20 @@ This uses Layer 0a; §0.16; `ModularCurvesPartII`, §§7.1–7.6, 13.1–13.6 an
 
 Take `p=2`, an odd tame level `N₀`, and `𝒪` the integers of a finite extension of `ℚ₂`. Use the full unit group `ℤ₂ˣ={±1}×(1+4ℤ₂)`, with `Λ₂=𝒪[[1+4ℤ₂]]` and `Λ₂^full=𝒪[[ℤ₂ˣ]]=Λ₂[{±1}]`. Construct the cuspidal divided-congruence completion and ordinary Hecke algebra from the same modular-curve tower, trace maps and ordinary projector as §0.17, now with full dyadic diamond action. Construct its Hecke-localized ordinary homology, étale cohomology and moment complexes on the actual modular curves. Use fine auxiliary level prime to 2 and descend by the supplied finite-group cochain comparison; when the descent group has even order do not replace derived invariants by exact invariants or average by its order.
 
-Prove finite generation and the torsion-free integral q-expansion model over `Λ₂`. After inverting 2, prove ordinary control and finite projectivity over `Λ₂[1/2]`, with the classical ordinary cuspidal specialization at every weight `k≥2` and finite-order character. Retain the full weight/diamond character and the classical parity relation `ε(−1)=(−1)^k`; record the normalization of the cohomological weight shift when comparing with the homology moment map. Work at levels `N₀2^r` with `r≥max(2,condExponent₂ ε)` so `1+4ℤ₂` is the torsion-free tower group, and prove the ordinary degeneracy comparison with the minimal classical level `r=max(1,condExponent₂ ε)` when that is smaller. Include weight two, new-quotient selection, first-coefficient duality, Hecke operators and flat coefficient change.
+Prove finite generation and the torsion-free integral q-expansion model over `Λ₂`. After inverting 2, prove ordinary control and finite projectivity over `Λ₂[1/2]`, with the classical ordinary cuspidal specialization at every weight `k≥2` and finite-order character. Write the classical nebentypus as `ψε₂`, with `ψ` the tame character modulo `N₀` and `ε₂` the finite-order character of `ℤ₂ˣ`. Retain the full weight/diamond character and impose the classical parity relation `ψ(−1)ε₂(−1)=(−1)^k`. Record the normalization of the cohomological weight shift when comparing with the homology moment map. Work at levels `N₀2^r` with `r≥max(2,condExponent₂ ε₂)` so `1+4ℤ₂` is the torsion-free tower group, and prove the ordinary degeneracy comparison with the minimal classical level `r=max(1,condExponent₂ ε₂)` when that is smaller. Include weight two, new-quotient selection, first-coefficient duality, Hecke operators and flat coefficient change.
 
 Keep the order-two diamond action, the cyclotomic torsion character and complex conjugation with their separate geometric meanings. In particular the integral cohomology carries complex conjugation without a claimed decomposition into a direct sum of its plus and minus eigenspaces. Only after inverting 2 use `(1±c)/2` for the relevant involution c. Prove the integral comparison with these rational eigenspaces using the actual kernels and cokernels of `1±c` and the norm `1+c`, rather than using the odd-prime signed-module assertion of §1.1. Construct the integral moment/control maps, derive their exact error sequences from the ordinary complexes and finite-group descent, and identify the 2-primary torsion at each arithmetic point. Record the actual annihilator/denominator ideals in period and congruence comparisons; a uniform exponent or integral freeness/perfectness is asserted only on a domain where it is proved. The rational specialization is an isomorphism, while the integral comparison retains its finite 2-primary kernels and cokernels on the finite coefficient lattices.
 
-This is a dyadic extension target: the odd-prime source statements for §0.17 do not themselves prove it. Follow their tower, ordinary-projector and moment-control proofs using the integral complexes of Layer 0a, retaining the order-two cohomology and lattice errors at every step. Supply the unsplit dyadic input to §§4.1–4.2 and the regulator comparison of §4.6; the higher-weight differential and reciprocity calculations are consumers in BeilinsonFlach §§4.1–5.1, never inputs to this control theorem.
+For the rational ordinary cuspidal Hecke algebra at odd `N₀>1`, use [Ghate–Kumar](#ghate-kumar), Theorem 8.1 (author PDF p. 12). It identifies specialization at `u↦u^k ε₂(u)` on `1+4ℤ₂` with the classical ordinary cuspidal Hecke algebra for the `Γ₁(4N₀)∩Γ₀(2^r)` presentation with the corresponding character, for `k≥2` and `r≥2`. Transport the Hecke action to the roadmap convention, then recover the classical `ψε₂` component using the tame diamonds and the order-two diamond after inverting 2. Use Ghate–Kumar Theorem 3.1 for cohomological control and [Kumar](#kumar-dyadic), Theorems 5.2–5.3, for ordinary homology coinvariants and freeness on the weight-two tower. For `N₀=1` keep the auxiliary-level descent target and use Ghate–Kumar Proposition 9.2 for the absence of tame-level-one ordinary families.
+
+Compare the actual tower and first-coefficient duality with these constructions. Prove the comparison with the weighted étale moment maps and compute the integral control errors using the complexes of Layer 0a, including the order-two cohomology and lattice errors. The Hecke algebra specialization alone does not identify these maps or their integral kernels and cokernels. Supply the unsplit dyadic input to §§4.1–4.2 and the regulator comparison of §4.6; the higher-weight differential and reciprocity calculations are consumers in BeilinsonFlach §§4.1–5.1, never inputs to this control theorem.
 
 **Checks.**
 
 - `−1∉1+4ℤ₂`: dropping the full order-two action loses finite characters, even though the remaining group is procyclic. A primitive character of conductor 8 requires level at least `8N₀`.
 - On the free lattice with c exchanging two basis vectors, the plus and minus eigenlattices have direct-sum quotient `𝒪/2𝒪` (index 2 over `ℤ₂`); they span after inverting 2. Thus a rational signed decomposition does not give an integral direct-sum decomposition or a unit period ratio.
-- For a normalized weight-two eigenform with odd `a₂`, verify its unit-root stabilization at level `2N₀` and its ordinary comparison at level `4N₀`. For 11a1, `a₂=−2` and the prime 2 is nonordinary: ordinary control must not manufacture a unit root for this curve.
+- The weight-two newform of 15a1 has `a₂=−1`. Verify its unit-root stabilization at level 30 and its ordinary comparison at level 60. For 11a1, `a₂=−2` and 2 is nonordinary.
+- The weight-three form `η(z)³η(7z)³` has `a₂=−3` and tame character `χ₋₇`. Its ordinary stabilization has `ε₂=1` and satisfies the parity relation because `χ₋₇(−1)=−1`.
 - For trivial finite character, the conductor comparison still uses a tower stage at least 2; an assertion that every cyclotomic layer has degree 2 from the first stage is not permitted.
 
 *Needs:* Layer 0a; §0.16; ModularCurvesPartII §§7.1–7.6, 13.1–13.6, 14.1–14.15; ModularForms §§8.0–8.2; EtaleCohomologyFoundations §§F.4.0–F.4.6; ProfiniteCohomology Layers 3 and 5; PadicMeasuresIwasawaAlgebras §§1.1–1.4, 5.2. Section 0.17 supplies the odd-prime comparison to be recovered, not a theorem invoked at p=2.
@@ -2378,7 +2381,7 @@ The modular-curve supplier provides the Jacobian and its ordinary special-fibre 
 
 See [Ochiai](#ochiai), §1, p. 116, basic properties 4)–5); [EPW](#epw), §2.3, Theorem 2.3.4(3), p. 13.
 
-At p=2 construct the ordinary filtration on §4.1's dyadic cohomological module from §0.18's tower and verify the same unramified quotient and arithmetic character formulas, with the full finite-order action retained. Saturation, rank-one projectivity and any freeness are proved on the specified non-Eisenstein, p-distinguished branch domain; retain the actual finite 2-primary control errors. This extends the existing filtration on its canonical module and introduces no separate dyadic representation carrier.
+At `p=2` construct the ordinary filtration on §4.1's dyadic cohomological module from §0.18's tower. Identify the unramified quotient on the covariant Tate module and apply §4.1's dual and Tate-twist comparison to obtain the unramified `α̃` submodule before the universal cyclotomic twist in the cohomological convention. Verify the same arithmetic character formulas with the full finite-order action. Saturation, rank-one projectivity and any freeness are proved on the specified non-Eisenstein, p-distinguished branch domain; retain the actual finite 2-primary control errors. This extends the existing filtration on its canonical module and introduces no separate dyadic representation carrier.
 
 This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §0.18 for the dyadic extension; §4.1; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module).
 
@@ -2473,7 +2476,7 @@ For odd `p`, let `M` be an unramified profinite `ℤ_p[G_{ℚ_p}]`-module (for t
 
 Define `N(M) = D(M)[[π]]` with `φ` and its left inverse `ψ`, use Fontaine's isomorphism `H¹(ℚ_p, M ⊗ Λ_Γ(−j)) ≅ (π⁻¹N(M))^{ψ=1}` and the exact sequence for `1 − φ`; `φ` is invertible on `D(M)`, so `N(M)^{ψ=0} = D(M) ⊗̂ Λ_Γ`. Both sides commute with inverse limits, so the case of finite `M` suffices.
 
-This roadmap constructs the KLZ unramified profinite-module regulator in its stated scope. Ochiai’s `Ξ` and the integral normalization/length comparison remain separate source inputs; the KLZ pole and `H⁰`-kernel prevent an automatic integral height-one isomorphism.
+For `p≥5` this is the unramified profinite-module regulator in [KLZ](#klz), Theorem 8.2.3. At `p=3` prove it by the same local argument, using Fontaine's `ψ=1` comparison and the `1−φ` sequence above. The statement in KLZ is subject to the standing `p≥5` hypothesis of §7.2. Ochiai’s `Ξ` and the integral normalization/length comparison remain separate source inputs; the KLZ pole and `H⁰`-kernel prevent an automatic integral height-one isomorphism.
 
 - `L_M` for an unramified profinite `M`.
 - `L_M` commutes with maps of unramified modules and with `End(M)`.
@@ -3097,6 +3100,14 @@ For the angular adapters use left character 1 at level one and right character `
 ### ochiai
 
 **Ochiai.** Tadashi Ochiai, [Euler system for Galois deformations](https://aif.centre-mersenne.org/item/10.5802/aif.2091.pdf). Ann. Inst. Fourier (Grenoble) 55 (2005), no. 1, 113–146; Centre Mersenne / Numdam open-access PDF (journal page = PDF page + 111).
+
+### ghate-kumar
+
+Eknath Ghate and Narasimha Kumar, [Control theorems for ordinary 2-adic families of modular forms](https://mathweb.tifr.res.in/~eghate/2adic.pdf), in *Automorphic Representations and L-Functions*, TIFR Studies in Mathematics 22 (2013), 231–261. Locators refer to the linked author PDF.
+
+### kumar-dyadic
+
+Narasimha Kumar, [A 2-adic control theorem for modular curves](https://arxiv.org/abs/1504.00746), Int. J. Number Theory 9 (2013), no. 6, 1605–1618. Theorems 5.2–5.3, arXiv PDF p. 8.
 
 ### klz
 
