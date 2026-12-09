@@ -147,7 +147,7 @@ Use ZerosOfLFunctions §§6.2–6.4 through §0.30. For `q,|t|≤T`, `log(q(|t|+
 - Trivial zeros (`Re ρ≤0`) satisfy the bound once `c≤log 2`, and Mathlib's totalized `riemannZeta 1=(γ−log(4π))/2≈−0.98` is not a zero, so the pole at 1 is not counted.
 - A zero on the critical line satisfies the bound once `c≤(log T)/2`; at `T=3` this asks `c≤0.549`, so the constant must be chosen below both thresholds.
 
-See [47][R47], §12 opening, p. 386; Bombieri §5 p.39; Iwaniec–Kowalski Theorem 5.26; [109], §1 and Theorem 1.
+See [47][R47], §12 opening, p. 386; Bombieri §6 p.39; Iwaniec–Kowalski Theorem 5.26; [109], §1 and Theorem 1.
 
 *Needs:* `DirichletCharacter.LFunction`; `DirichletCharacter.conductor`; §0.30; §0.34.
 
