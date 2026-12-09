@@ -101,6 +101,8 @@ builds McIntosh's functional calculus, and Layers 12 and 13 solve Kato's problem
 - **Fourier transform.** Mathlib's `𝓕f(ξ) = ∫ e^{−2πi⟨x, ξ⟩} f(x) dx`. The Riesz transform `R_j` has
   multiplier `−iξ_j/|ξ|` (PDE §2.3). Dilates are `φ_t(x) = t^{−n} φ(x/t)`. The Poisson kernel is
   `P_t(x) = c_n t (t² + |x|²)^{−(n+1)/2}` with `∫ P_t = 1`.
+  It is `TauCeti.halfSpacePoissonKernel (n + 1)` for the normal `e_{n+1}` at `(x, t)` and `(y, 0)`,
+  as `2/((n + 1)ω_{n+1}) = c_n`; `∫ P_t = 1` is `TauCeti.integral_halfSpacePoissonKernel`.
 - **Upper half-space.** `ℝⁿ⁺¹₊ = ℝⁿ × (0, ∞)` with points `(y, t)`. The cone at `x` is
   `Γ(x) = {(y, t) : |x − y| < t}`, the nontangential maximal function of `F` is
   `NF(x) = sup_{Γ(x)} |F|`, and the box over a ball `B = B(x, r)` is `S(B) = B × (0, r)`. In Lean a
@@ -239,8 +241,8 @@ such that
 - every `Q ∈ 𝒟_k` has a centre `z_Q` with `B(z_Q, c₀δ^k) ⊆ Q ⊆ B(z_Q, C₀δ^k)`;
 - for `l ≥ k`, every `Q′ ∈ 𝒟_l` lies in exactly one `Q ∈ 𝒟_k` (nestedness), and every `Q ∈ 𝒟_k`
   is the union of the `Q′ ∈ 𝒟_{k+1}` it contains, which are at most `N(D)` in number;
-- **small boundaries:** there are `κ > 0` and `C`, depending only on `D`, with
-  `μ({x ∈ Q : d(x, X ∖ Q) ≤ tδ^k}) ≤ C t^κ μ(Q)` for `Q ∈ 𝒟_k` and `0 < t ≤ 1`.
+- **small boundaries** (Christ (1990), Theorem 11): there are `κ > 0` and `C`, depending only on
+  `D`, with `μ({x ∈ Q : d(x, X ∖ Q) ≤ tδ^k}) ≤ C t^κ μ(Q)` for `Q ∈ 𝒟_k` and `0 < t ≤ 1`.
 
 Consequences: `μ(Q̂) ≤ C(D) μ(Q)` for the parent `Q̂` of `Q`; for each ball `B(x, r)` and the level
 `k` with `δ^{k+1} < r ≤ δ^k`, at most `N(D)` cubes of `𝒟_k` meet `B(x, r)`, each of measure
@@ -516,7 +518,11 @@ exactly when `f ∈ L¹` and `R_j f ∈ L¹` for `j = 1, …, n`, with
   `v ≥ 0` on `ℝⁿ⁺¹₊` that is bounded on `ℝⁿ × [ε, ∞)` satisfies `v(x, t + ε) ≤ P_t * v(·, ε)(x)`:
   apply Tau Ceti's comparison principle `TauCeti.SubharmonicOn.le_of_le_frontier` on the half-balls
   `{|(x, t)| < R, t > 0}` to `v(·, · + ε)` and the harmonic function
-  `P_t * v(·, ε) + η(t + P_t * log(2 + |·|))`, extended to `t = 0` by `v(·, ε) + η log(2 + |·|)`,
+  `P_t * v(·, ε) + η(t + P_t * log(2 + |·|))`, extended to `t = 0` by `v(·, ε) + η log(2 + |·|)`
+  (for the bounded continuous `v(·, ε) ≥ 0`, `P_t * v(·, ε)` is `TauCeti.halfSpacePoissonIntegral`,
+  harmonic, `≥ 0` and continuous up to `t = 0` by `TauCeti.harmonicOnNhd_halfSpacePoissonIntegral`,
+  `TauCeti.halfSpacePoissonIntegral_nonneg` and `TauCeti.tendsto_halfSpacePoissonIntegral`; for the
+  unbounded `log(2 + |·|)` the same proofs run with the bound `log(2 + |y|)`),
   then let `R → ∞` and `η → 0`.
 - **⇐.** The conjugate system `F = (P_t * f, P_t * R_1 f, …, P_t * R_n f)` satisfies these
   equations; take `r = (n − 1)/n` when `n ≥ 2` and `r = 1/2` when `n = 1`. By the previous bullet
@@ -525,7 +531,8 @@ exactly when `f ∈ L¹` and `R_j f ∈ L¹` for `j = 1, …, n`, with
   `ε → 0` and conclude by §3.1, item 4.
 
 *Needs:* for ⇒: §2.3 and PDE §2.3 (the Riesz transforms); for the subharmonicity: Tau Ceti
-`TauCeti.SubharmonicOn` and `TauCeti.SubharmonicOn.le_of_le_frontier`; for ⇐: §3.1 and PDE §2.1;
+`TauCeti.SubharmonicOn`, `TauCeti.SubharmonicOn.le_of_le_frontier` and
+`TauCeti.halfSpacePoissonIntegral` with its lemmas above; for ⇐: §3.1 and PDE §2.1;
 Mathlib's Fourier transform `𝓕` (`Real.fourier_eq`) and harmonic functions
 (`InnerProductSpace.HarmonicOnNhd`).
 
@@ -547,11 +554,13 @@ Prove:
 - **Lower semicontinuity.** If `f_k → f` in `L¹(ℝⁿ)`, then `‖f‖_{H¹} ≤ C(n) lim inf_k ‖f_k‖_{H¹}`.
   Here `φ_t * f_k → φ_t * f` pointwise, so `M_φ f ≤ lim inf_k M_φ f_k`; conclude by Fatou's lemma
   and §3.1.
-- **Finite atomic decompositions** (Meda–Sjögren–Vallarino (2008)). Fix `1 < q < ∞`. On the finite
+- **Finite atomic decompositions** (Meda–Sjögren–Vallarino (2008), Theorem 3.1 (i) and (ii)).
+  Fix `1 < q < ∞`. On the finite
   linear combinations of `(1, q)`-atoms, the norm `inf Σ |λ_j|` over finite decompositions is
   equivalent to `‖·‖_{H¹}`. The same holds for finite combinations of continuous `(1, ∞)`-atoms.
   Hence a linear map from finite combinations of `(1, q)`-atoms into a Banach space, uniformly
-  bounded on `(1, q)`-atoms, extends to a bounded operator on `H¹(ℝⁿ)`. Bownik's example (§2.3)
+  bounded on `(1, q)`-atoms, extends to a bounded operator on `H¹(ℝⁿ)` (their Corollary 3.4).
+  Bownik's example (§2.3)
   shows that continuity cannot be dropped at `q = ∞`.
 
 *Needs:* for the transforms on `H¹`: §2.3, §3.2 and PDE §2.3 (the Mihlin–Hörmander theorem); for the
@@ -765,7 +774,11 @@ equivalent, with constants depending on each other and on `D`:
 5. `sup_B (⨍_B w dμ) exp(−⨍_B log w dμ) < ∞`.
 
 Every `A_p` weight has `w dμ` doubling (§5.1), so this is a description of `A∞` among doubling
-weights. Then prove:
+weights. On `X` the proof runs on the cubes of §1.3, and item 2 passes to them. For `Q ∈ 𝒟_k`, let
+`B_Q = B(z_Q, c₀δ^k) ⊆ Q`, and let `C` and `C_w` bound `μ` and `w dμ` of `B(z_Q, C₀δ^k)` by those
+of `B_Q`. If `E ⊆ Q` and `μ(E) ≤ αC^{−1}μ(Q)`, then `μ(E ∩ B_Q) ≤ αμ(B_Q)`, so item 2 on `B_Q` gives
+`w(Q ∖ E) ≥ w(B_Q ∖ E) ≥ (1 − β)w(B_Q) ≥ (1 − β)C_w^{−1}w(Q)`: item 2 holds for cubes with
+`α′ = αC^{−1}` and `β′ = 1 − (1 − β)C_w^{−1} < 1`. Then prove:
 
 - `log w ∈ BMO(X)` for `w ∈ A_p`, with `‖log w‖_{BMO} ≤ C(D, p, [w]_{A_p})`. Conversely, for
   real-valued `b ∈ BMO(X)` and real `s` with `|s| ≤ s₀(D)/‖b‖_{BMO}`, `e^{sb} ∈ A₂`, by the
@@ -1082,6 +1095,8 @@ extends to a bounded operator on `L²(ℝⁿ)` exactly when it has the weak boun
 `T1, T*1 ∈ BMO`. Then `‖T‖ ≤ C(n, ε)(C_K + C_W + ‖T1‖_{BMO} + ‖T*1‖_{BMO})`, and `T` is a
 Calderón–Zygmund operator on `ℝⁿ` (§1.4, PDE §2.3), bounded on `Lᵖ` for `1 < p < ∞`, from `H¹` to
 `L¹` (§2.3), and on `Lᵖ(w)` for `w ∈ A_p` (§6.2).
+The Lean statement is the tempered case: `T` maps `𝒮(ℝⁿ)` to `𝒮′(ℝⁿ)`, as a separately
+continuous bilinear form on `𝒮(ℝⁿ) × 𝒮(ℝⁿ)`.
 
 The route: subtract the paraproducts. `S = T − Π_{T1} − (Π_{T*1})*` has a standard kernel, the weak
 boundedness property, and `S1 = S*1 = 0`. With the pieces
@@ -1126,7 +1141,8 @@ standard kernel in the sense that `⟨T(b₁f), b₂g⟩ = ∫∫ K(x, y) b₁(y
 Prove (McIntosh–Meyer (1985)): if `T` has the weak boundedness property and `Tb₁, T*b₂ ∈ BMO`, then
 `T` extends to a bounded operator on `L²(ℝⁿ)`. The bound is linear in
 `C_K + C_W + ‖Tb₁‖_{BMO} + ‖T*b₂‖_{BMO}` and polynomial in `‖b₁‖_∞`, `‖b₂‖_∞`, `δ₁^{−1}` and
-`δ₂^{−1}`. The route is the proof of §8.3, with the pieces `Δ_j` replaced by the adapted differences
+`δ₂^{−1}`. The Lean statement is the tempered case, for a form on `𝒮(ℝⁿ) × 𝒮(ℝⁿ)` as in §8.3.
+The route is the proof of §8.3, with the pieces `Δ_j` replaced by the adapted differences
 below for `b₁` and `b₂` and the paraproducts adapted in the same way, as in McIntosh–Meyer (1985)
 and David–Journé–Semmes (1985).
 
@@ -1356,8 +1372,10 @@ holomorphic `ψ` on `S⁰_μ` with `|ψ(z)| ≤ C min(|z|^s, |z|^{−s})` for so
   `f(T) = ρ(T)^{−1}(fρ)(T)` with `ρ(z) = z(1 + z)^{−2}`, a closed operator. `T` has a **bounded
   `H∞(S⁰_μ)` calculus** if `‖f(T)‖ ≤ C‖f‖_∞` for all `f ∈ H∞(S⁰_μ)`.
 - **Fractional powers.** For `0 < α < 1`, `T^α` is the closure of
-  `u ↦ (sin(απ)/π) ∫_0^∞ t^{α−1} T(t + T)^{−1}u dt` on `D(T)` (Balakrishnan's formula). It is the
-  regularized `f(T)` for `f(z) = z^α`, and `(T^{1/2})² = T`.
+  `u ↦ (sin(απ)/π) ∫_0^∞ t^{α−1} T(t + T)^{−1}u dt` on `D(T)` (Balakrishnan's formula).
+  For injective `T` and `λ > 0`, `(z^α(λ + z)^{−1})(T) = T^α(λ + T)^{−1}`, where the left side is
+  the calculus of the first bullet, since `z^α(λ + z)^{−1} ∈ Ψ(S⁰_μ)` with `s = min(α, 1 − α)`;
+  `(λ + T)^{−1}` commutes with `T^α`, and `(T^{1/2})² = T`.
 - **Rational functions.** For a rational `f` bounded on `S_ν` with poles outside `S_ν`, `ω < ν < π`,
   `f(T)` is the corresponding rational expression in `T` and its resolvents.
 - **Convergence lemma** (McIntosh (1986)). Let `T` be injective and sectorial of type `ω`,
@@ -1712,24 +1730,29 @@ off-diagonal estimates, and the solution of Kato's square root problem on `ℝ�
   form, which is not part of that roadmap.
 - **[OneParameterSemigroups](../../Completed/OneParameterSemigroups/README.md)** owns contraction
   semigroups, dissipative operators and the Lumer–Phillips theorem (Part A). Layer 11 uses no
-  semigroup theory; its maximal accretive operators are the negatives of the generators there. -
-  **[FiniteDifferenceStabilityAndMethodOfLines](../FiniteDifferenceStabilityAndMethodOfLines/README.md)**
+  semigroup theory; its maximal accretive operators are the negatives of the generators there.
+- **[FiniteDifferenceStabilityAndMethodOfLines](../FiniteDifferenceStabilityAndMethodOfLines/README.md)**
   leaves von Neumann's inequality for rational functions of operators with nonpositive numerical
   range outside its scope. §11.3 owns von Neumann's inequality and proves that form of it, for
-  bounded operators `A` with `Re⟨Au, u⟩ ≤ 0`. -
-  **[StiffStabilityDAEsAndGeometricIntegration](../StiffStabilityDAEsAndGeometricIntegration/README.md)**
+  bounded operators `A` with `Re⟨Au, u⟩ ≤ 0`.
+- **[StiffStabilityDAEsAndGeometricIntegration](../StiffStabilityDAEsAndGeometricIntegration/README.md)**
   owns negative fractional powers of exponentially stable generators (§6.1), under hypotheses
   different from those of §11.1.
 - **[YangMillsConnectionsAndCaloricGauge](../YangMillsConnectionsAndCaloricGauge/README.md)** owns
   the whole-space `Lᵖ` div–curl estimate and the interior regularity of the nonlinear div–curl
   system on balls (§4.3), and
-  **[GeometricWaveEquations](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4399)** owns
+  **GeometricWaveEquations** owns
   `L²`-based estimates for the Neumann problem and the div–curl system on balls of `ℝ³` (§11.1).
   Layer 10 is about products of such fields in `H¹`, not about solving the systems.
 - **[SchattenClassesAndSchurMultipliers](../SchattenClassesAndSchurMultipliers/README.md)** owns
   operator-valued and matrix `BMO` (Layer 10), and **[BanachAlgebras](../BanachAlgebras/README.md)**
   owns the holomorphic functional calculus of bounded elements (Layer 2). Layer 11 is for unbounded
   sectorial operators.
+- **FunctionSpacesOnDomainsAndBoundaries** states a Whitney decomposition in its §6.1, with closed
+  cubes, `diam Q_j ≤ dist(Q_j, ℝⁿ ∖ O) ≤ 4 diam Q_j` and `(1 + ε₀)Q_j`, `0 < ε₀ < 1/4`. §3.1 owns
+  it: its closed cubes have `2 diam Q_j ≤ dist(Q_j, ℝⁿ ∖ O) ≤ 6 diam Q_j` and `ε₀ = 1/8`, and §6.1
+  there can cite it. With `ω = e^{−iπ/4}`, `ϑ(s) = e^{√2}(πs)^{−1} Im exp(−√2ω(s − 1)^{1/4})`, and
+  Stein's `ψ` of its §6.2 is `ϑ` with `ω` and `e` in place of `√2ω` and `e^{√2}`.
 - **Prior formalization.** The [Carleson project](https://github.com/fpvandoorn/carleson)
   (van Doorn–Thiele) formalizes doubling metric measure spaces, maximal functions, dyadic grids and
   Calderón–Zygmund theory on them, for the Carleson–Hunt theorem; PDE's references cite it.
@@ -1839,6 +1862,11 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
   (`Analysis/InnerProductSpace/Harmonic/Subharmonic.lean`): continuous subharmonic functions, by the
   local sub-mean-value inequality, and their comparison principle with harmonic functions on bounded
   open sets, used in §3.2.
+- `TauCeti.halfSpacePoissonKernel` (`Analysis/PDE/GreenFunction/HalfSpace.lean`), the `P_t` of the
+  Conventions; `TauCeti.integral_halfSpacePoissonKernel`, `TauCeti.halfSpacePoissonIntegral`,
+  `TauCeti.harmonicOnNhd_halfSpacePoissonIntegral`, `TauCeti.halfSpacePoissonIntegral_nonneg` and
+  `TauCeti.tendsto_halfSpacePoissonIntegral` (`Analysis/PDE/PoissonIntegral/HalfSpace.lean`): its
+  mass one and the Poisson integral of bounded data, used in the Conventions and §3.2.
 - `IsCoercive.solutionOfFunctional` (`Analysis/InnerProductSpace/LaxMilgram.lean`): the Lax–Milgram
   solution map, used in §12.1.
 

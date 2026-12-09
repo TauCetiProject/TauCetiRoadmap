@@ -36,9 +36,11 @@ Fefferman–Stein decomposition in its dual form (§4.2); interpolation (§4.3);
 inequality, openness, and Muckenhoupt's theorem with its constant (§5.2); the equivalence of item 1
 of §5.3 with each of items 2–5; the weighted bound of Calderón–Zygmund operators (§6.2) and
 extrapolation from `p₀ > 1` (§6.3); the tent bound and Carleson's embedding (§7.1) and the Carleson
-measure of a `BMO` function (§7.2); the `T(1)` theorem in both directions, for operators from
+measure of a `BMO` function (§7.2); the pairing of tent spaces and the area-integral description
+of `H¹` (§7.3); the `T(1)` theorem in both directions, for operators from
 Schwartz functions to tempered distributions given as separately continuous bilinear forms (§8.1,
-§8.3); the uniform `L²` bounds of the truncated Cauchy integral on Lipschitz graphs (§9.2) and of
+§8.3); the accretive `T(b)` theorem (§9.1); the uniform `L²` bounds of the truncated Cauchy
+integral on Lipschitz graphs (§9.2) and of
 Calderón's commutators (§9.3); the div–curl lemma (§10.1), Jacobians of maps with weak gradient in
 `Lⁿ` (§10.2), and Wente's inequality for smooth compactly supported data (§10.3); and von Neumann's
 inequality (§11.3).
@@ -53,19 +55,17 @@ equivalent forms of the `BMO` seminorm, Lipschitz maps of `BMO` functions and `B
 Calderón–Zygmund operators on `L^∞` and the dual of `L¹(ℝⁿ)` (§4.2); the sharp maximal inequality
 (§4.3); the properties of `A_p` (§5.1); `log w ∈ BMO` and the Coifman–Rochberg theorem (§5.3); Layer
 6 apart from the two statements above; the Poisson test (§7.1); the Carleson measure of the Poisson
-extension (§7.2); the maps `π_ψ` and the converse of §7.2 (§7.3); Cotlar's inequality and the
+extension (§7.2); `T^∞₂` as the dual of `T¹₂`, the atoms of `T¹₂`, the maps `π_ψ` and the converse
+of §7.2 (§7.3); Cotlar's inequality and the
 identification of `T1` with the `Tφ` of §4.2 (§8.1), paraproducts (§8.2) and the consequences of the
 `T(1)` theorem (§8.3); the adapted averages (§9.1); the Cauchy integral for accretive `z′`, the
-convergence of the truncations and the bound of `C_Γ` on `L²(Γ)` (§9.2); the operators `T_F` (§9.3);
+convergence of the truncations and the bound of `C_Γ` on `L²(Γ)` (§9.2); the operators `T_F` (§9.3)
+and the kernels of the method of rotations (§9.4);
 and the extension of von Neumann's inequality to the disc algebra and its form for rational
 functions of operators with nonpositive numerical range (§11.3).
 
 Of the headline theorems, these are in the README only because their statements need objects this
-file does not define: the tent spaces, their duality and atoms, and the area-integral description of
-`H¹` (§7.3) need the area and Carleson functionals `A(F)` and `C(F)` of a function on the upper
-half-space; the accretive `T(b)` theorem (§9.1) needs forms on `b₁ C_c^∞ × b₂ C_c^∞`, whose elements
-are not Schwartz functions; the kernels of the method of rotations (§9.4) need `Ω ∈ L^∞(S^{n−1})` on
-the sphere and principal values on `ℝⁿ`; and Layers 11–13 apart from von Neumann's inequality
+file does not define: Layers 11–13 apart from von Neumann's inequality
 (sectorial operators, McIntosh's theorem, maximal accretive operators, and Kato's square root
 problem) need unbounded sectorial operators on complex Hilbert spaces with a functional calculus for
 them, and the operator of a complex accretive form on `W^{1,2}(ℝⁿ; ℂ)`.
@@ -686,6 +686,41 @@ theorem exists_carlesonNorm_squareFunctionMeasure_le (ψ : 𝓢(EuclideanSpace �
       carlesonNorm (squareFunctionMeasure ψ b) ≤ C * bmoSeminorm volume b ^ 2 := by
   sorry
 
+/-- The **area functional** `A(F)(x) = (∫∫_{Γ(x)} |F(y, t)|² dy dt/t^{n+1})^{1/2}` (§7.3). -/
+def areaFunctional (F : EuclideanSpace ℝ (Fin n) × ℝ → ℂ) (x : EuclideanSpace ℝ (Fin n)) : ℝ≥0∞ :=
+  (∫⁻ q in {q : EuclideanSpace ℝ (Fin n) × ℝ | 0 < q.2 ∧ dist x q.1 < q.2},
+    ‖F q‖ₑ ^ 2 / ENNReal.ofReal (q.2 ^ (n + 1))) ^ (1 / 2 : ℝ)
+
+/-- The **Carleson functional** `C(G)(x) = sup_{B ∋ x} (|B|^{−1} ∫∫_{S(B)} |G|² dy dt/t)^{1/2}`
+(§7.3). -/
+def carlesonFunctional (G : EuclideanSpace ℝ (Fin n) × ℝ → ℂ) (x : EuclideanSpace ℝ (Fin n)) :
+    ℝ≥0∞ :=
+  ⨆ (z : EuclideanSpace ℝ (Fin n)) (r : ℝ) (_ : x ∈ ball z r), ((volume (ball z r))⁻¹ *
+    ∫⁻ q in ball z r ×ˢ Ioo 0 r, ‖G q‖ₑ ^ 2 / ENNReal.ofReal q.2) ^ (1 / 2 : ℝ)
+
+/-- **The pairing of tent spaces** (§7.3; Coifman–Meyer–Stein (1985)):
+`∫∫ |FG| dy dt/t ≤ C(n) ∫ A(F)C(G) dx`. -/
+theorem exists_tent_pairing_le (n : ℕ) :
+    ∃ C : ℝ≥0, ∀ F G : EuclideanSpace ℝ (Fin n) × ℝ → ℂ, Measurable F → Measurable G →
+      ∫⁻ q in {q : EuclideanSpace ℝ (Fin n) × ℝ | 0 < q.2}, ‖F q‖ₑ * ‖G q‖ₑ / ENNReal.ofReal q.2 ≤
+        C * ∫⁻ x, areaFunctional F x * carlesonFunctional G x := by
+  sorry
+
+/-- `ψ_t * f(y)` as a function of `(y, t)` on the upper half-space (§7.3). -/
+def dilateConv (ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)) (f : EuclideanSpace ℝ (Fin n) → ℂ)
+    (q : EuclideanSpace ℝ (Fin n) × ℝ) : ℂ :=
+  ∫ x, (((q.2 ^ n)⁻¹ : ℝ) : ℂ) * ψ (q.2⁻¹ • (q.1 - x)) * f x
+
+/-- **The area integral** (§7.3): for real, radial, nonzero `ψ ∈ C_c^∞(B(0, 1))` with `∫ ψ = 0`,
+`‖f‖_{H¹} ≈ ‖A(ψ_t * f)‖₁` on `L¹`; §7.3's normalization of `ψ` only fixes the constant. -/
+theorem exists_atomicNorm_le_areaFunctional (ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ))
+    (hψ : tsupport ⇑ψ ⊆ ball 0 1) (hre : ∀ x, (ψ x).im = 0) (hrad : ∀ x y, ‖x‖ = ‖y‖ → ψ x = ψ y)
+    (hψ₀ : ψ ≠ 0) (hint : ∫ x, ψ x = 0) :
+    ∃ C : ℝ≥0, ∀ f : EuclideanSpace ℝ (Fin n) → ℂ, Integrable f →
+      atomicNorm volume ⊤ f ≤ C * ∫⁻ x, areaFunctional (dilateConv ψ f) x ∧
+        ∫⁻ x, areaFunctional (dilateConv ψ f) x ≤ C * atomicNorm volume ⊤ f := by
+  sorry
+
 end Layer7
 
 /-! ## Layer 8: the `T(1)` theorem -/
@@ -779,6 +814,41 @@ end Layer8
 /-! ## Layer 9: the Cauchy integral and Calderón's commutators -/
 
 section Layer9
+
+variable {n : ℕ}
+
+/-- **`Tb₁ ∈ BMO`** with constant `C₁` for `B(f, g) = ⟨T(b₁f), b₂g⟩` (§9.1): as `PairingOneBMO`,
+for `g` supported in `B(x₀, r)` with `∫ b₂g = 0`, with the bound `|⟨Tb₁, b₂g⟩| ≤ C₁‖b₂g‖_{H¹}`. -/
+def PairingBMO (B : 𝓢(EuclideanSpace ℝ (Fin n), ℂ) →ₗ[ℂ] 𝓢(EuclideanSpace ℝ (Fin n), ℂ) →ₗ[ℂ] ℂ)
+    (K : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℂ)
+    (b₁ b₂ : EuclideanSpace ℝ (Fin n) → ℂ) (C₁ : ℝ) : Prop :=
+  ∀ (x₀ : EuclideanSpace ℝ (Fin n)) (r : ℝ) (g η : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)), 0 < r →
+    tsupport ⇑g ⊆ ball x₀ r → ∫ x, b₂ x * g x = 0 → HasCompactSupport ⇑η →
+      (∀ y ∈ ball x₀ (2 * r), η y = 1) →
+        ‖B η g + ∫ x, ∫ y, (K x y - K x₀ y) * b₁ y * (1 - η y) * (b₂ x * g x)‖ ≤
+          C₁ * (atomicNorm volume ⊤ fun x => b₂ x * g x).toReal
+
+/-- **The accretive `T(b)` theorem** (§9.1; McIntosh–Meyer (1985)), for the form
+`B(f, g) = ⟨T(b₁f), b₂g⟩` on Schwartz pairs with kernel `b₂(x)K(x, y)b₁(y)`, `‖b_i‖_∞ ≤ M` and
+`Re b_i ≥ δ_i`: the bound is linear in `C_K + C_W + C₁ + C₁′`, polynomial in `M, δ₁⁻¹, δ₂⁻¹`. -/
+theorem exists_Tb (n : ℕ) :
+    ∃ N : ℕ, ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∃ (k : ℕ) (C : ℝ≥0),
+      ∀ (B : 𝓢(EuclideanSpace ℝ (Fin n), ℂ) →ₗ[ℂ] 𝓢(EuclideanSpace ℝ (Fin n), ℂ) →ₗ[ℂ] ℂ)
+        (K : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℂ)
+        (b₁ b₂ : EuclideanSpace ℝ (Fin n) → ℂ) (M δ₁ δ₂ CK CW C₁ C₁' : ℝ),
+        0 < δ₁ → 0 < δ₂ → 0 ≤ CK → 0 ≤ C₁ → 0 ≤ C₁' → Measurable b₁ → Measurable b₂ →
+        (∀ x, ‖b₁ x‖ ≤ M ∧ ‖b₂ x‖ ≤ M ∧ δ₁ ≤ (b₁ x).re ∧ δ₂ ≤ (b₂ x).re) →
+        (∀ g, Continuous fun f => B f g) → (∀ f, Continuous (B f)) → IsStandardKernel K CK ε →
+        HasKernel B (fun x y => b₂ x * K x y * b₁ y) → HasWeakBoundedness B N CW →
+        PairingBMO B K b₁ b₂ C₁ → PairingBMO B.flip (fun x y => K y x) b₂ b₁ C₁' →
+        ∃ S : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))) →L[ℂ]
+            Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n))),
+          ‖S‖ ≤ C * (M + δ₁⁻¹ + δ₂⁻¹) ^ k * (CK + CW + C₁ + C₁') ∧
+          ∀ (f g : 𝓢(EuclideanSpace ℝ (Fin n), ℂ))
+            (h : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin n)))),
+            (h : EuclideanSpace ℝ (Fin n) → ℂ) =ᵐ[volume] (fun x => b₁ x * f x) →
+              B f g = ∫ x, S h x * (b₂ x * g x) := by
+  sorry
 
 /-- **The Cauchy integral on Lipschitz graphs** (§9.2; Coifman–McIntosh–Meyer (1982)): for `h`
 Lipschitz with constant `L` and `z(x) = x + ih(x)`, the truncations
