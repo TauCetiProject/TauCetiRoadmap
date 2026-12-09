@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"K3BlochGroups","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the Steinberg plus space and the identification of K3(A) with third homology of the stable Steinberg group","state":"untouched"},{"id":"Layer 2","remaining":"injectivity of the Milnor map and the indecomposable quotient K3ind(F)","state":"untouched"},{"id":"Layer 3","remaining":"Matsumoto exactness, small-field calculations, sections 3.8-3.16 convention comparisons, refined cross-ratio and inverting-2 statements","state":"partial"},{"id":"Layer 4","remaining":"configuration homology, the Suslin map and the Bloch-Wigner sequences","state":"untouched"},{"id":"Layer 5","remaining":"finite-field indecomposables, the finite cross-ratio homomorphism and the finite Bloch sequence","state":"untouched"},{"id":"Layer 6","remaining":"five-term equality certificates, boundary certificates and coefficient comparisons","state":"untouched"}],"readme_sha":"9855344502d850416e6f17cee86833d7cbb3f4ce4d803e28c2795bc293cd70da","roadmap":"K3BlochGroups","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: K3BlochGroups
+
+This file documents the status of the K3BlochGroups roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The core of Layer 3 is in place for every commutative ring. That core is the pre-Bloch presentation, its boundary into the antisymmetric tensor cokernel, the Bloch group, and Suslin's torsion class, together with the projective cross-ratio and Hutchinson's refined module. Layer 3's convention comparisons, Matsumoto exactness and small-field calculations are still open. Layers 1, 2, 4, 5 and 6, which cover homological K₃, the indecomposable quotient, the Suslin sequence, finite fields and finite witnesses, have not begun.
+
+### Named results
+
+- **Suslin's torsion class has order dividing six** — over a field with at least four elements, the common value c of [x] + [1 − x] is a Bloch element with [6c = 0](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/InversionSymbol.html#TauCeti.six_nsmul_blochC), via [3c = ⟨−1⟩](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/InversionSymbol.html#TauCeti.three_nsmul_blochC). The sharper statements of Weibel VI.5.4 hold as well: 3c = 0 when −1 is a square or the characteristic is two, and 2c = 0 when t² − t + 1 has a root.
+- **The cross-ratio classifies ordered quadruples** — two quadruples of distinct points of the projective line [have the same cross-ratio exactly when a matrix in GL(2) carries one to the other](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Projectivization/CrossRatio.html#Projectivization.crossRatio_eq_crossRatio_iff). This rests on [3-transitivity of GL(2)](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Projectivization/MultipleTransitivity.html#Projectivization.instIsMultiplyPretransitiveGLThree) and on the stabilizer of three points being the centre.
+- **The projective five-term relation** — for five distinct points of the projective line, the [alternating sum of the symbols of the face cross-ratios vanishes](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/CrossRatio.html#TauCeti.preBlochSymbol_crossRatio_fiveTerm) in the pre-Bloch group.
+- **The diagonal sequence** — for an abelian group A, [0 → A/2A → antisymSquare ℤ A → ⋀²A → 0 is exact](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/TensorProduct/AntisymSquare.html#TauCeti.antisymSquare_diagonal_exact). It measures exactly the torsion that the boundary's target keeps and the exterior square loses.
+- **Refined coinvariants** — the coinvariants of Hutchinson's refined pre-Bloch module under the square classes of units are [identified with the pre-Bloch group](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/RefinedPreBloch.html#TauCeti.refinedPreBloch.coinvariantsEquiv) by the forgetful map.
+
+### Notable definitions and infrastructure
+
+- The [pre-Bloch group](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/PreBloch.html#TauCeti.preBloch) of a commutative ring has the unreduced presentation of §3.4, a universal property and functoriality. It also has an [isomorphism with the reduced presentation](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/PreBloch.html#TauCeti.preBlochEquivReduced) on the units x with 1 − x a unit.
+- The [Bloch group](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/Basic.html#TauCeti.blochGroup) is the kernel of the [boundary](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/Basic.html#TauCeti.preBloch.boundary) into the [antisymmetric tensor cokernel](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/TensorProduct/AntisymSquare.html#TauCeti.antisymSquare), with that cokernel's own universal property and exterior projection. Using this target rather than the exterior square gives B(F₅) order three instead of six.
+- The [refined pre-Bloch module](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/RefinedPreBloch.html#TauCeti.refinedPreBloch) is a module over the [integral group ring of square classes](https://taucetiproject.org/docs/TauCeti/Algebra/Group/ElementaryTwoQuotient/GroupRing.html#TauCeti.ElementaryTwoQuotientGroupRing). It has both refined boundaries, the kernel RP₁, and the [refined Bloch group](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/RefinedPreBloch.html#TauCeti.refinedBloch) It is the input to the finite-field refined edge map of Layer 5.
+
+### Roadmap coverage
+
+Layer 3 is partial. §3.2 (projective cross-ratio) and §3.6 (universal torsion and inversion symbols) are done. §3.4 is done. §3.3 is done except for the five-term certificates, and §3.5 is done except for Matsumoto exactness. §3.1 has the quotient, its universal property, the diagonal sequence and the 1 ∧ 1 ≠ 0 example. It lacks the comparison with antisymmetric tensors when 2 is invertible, the coinvariant and product descriptions, and the cyclic-group computations. §3.17 has RP, RP₁, RB, both boundaries, the forgetful maps and the coinvariant isomorphism. It lacks the statements after inverting 2 and the refined cross-ratio. §§3.7–3.16 are untouched: the small-field tables, the exterior-kernel group B̃, the lecture kernel and its obstruction, the generic and curve presentations, and the CGZ conventions with their comparison maps. Layers 1, 2, 4, 5 and 6 are untouched.
+
+## The frontier
+
+- **Matsumoto exactness (§3.5)** — prove 0 → B(F) → P(F) → antisymSquare → K₂(F) → 0 for every field. Only the identification of the cokernel remains, and it depends on the Matsumoto contract from K2SymbolsBrauer §7.2.
+- **Small-field calculations (§3.7)** — compute P and B over F₂, F₃, F₄, F₅ and F₇, for example P(F₅) ≅ ℤ/6 and B(F₅) ≅ ℤ/3. Everything they use is now defined.
+- **Finishing the refined module (§3.17)** — the refined cross-ratio ⟨r⟩[s/r] on quadruples, which can now use the landed cross-ratio and 3-transitivity. Also the coinvariant identifications of RP₁ and RB after inverting 2.
+- **Exterior-kernel group and convention maps (§§3.8, 3.13–3.16)** — define B̃(F) ⊇ B(F) and its exact sequence to Fˣ/Fˣ², then the CGZ presentations and the comparison maps κ_new and κ_old with their exact 2-primary kernels.
+- **Homological K₃ (Layer 1)** — the Steinberg plus space and the isomorphism K₃(A) ≅ H₃(St(A)). Nothing has landed here. It depends on the plus-construction suppliers in StableHomotopyKTheory.

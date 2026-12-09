@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SheafTheoreticSmithTheory","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"cyclic group-ring coefficients, admissible actions and fixed loci, equivariant and flat derived categories","state":"untouched"},{"id":"Layer 1","remaining":"sheaf Tate categories and their two-periodicity; needs enhanced equivariant etale carriers","state":"untouched"},{"id":"Layer 2","remaining":"the Smith operation and relative Smith localization","state":"untouched"},{"id":"Layer 3","remaining":"every 3.0 theorem (representability of Gr_H, orbits, affine flag, convolution, BD); only combinatorial and lattice groundwork so far; 3.1-3.5 open","state":"partial"},{"id":"Layer 4","remaining":"parity sheaves, integral Tate Hom and normalized lifting","state":"untouched"},{"id":"Layer 5","remaining":"cyclic convolution norm and the linear base change functor","state":"untouched"},{"id":"Layer 6","remaining":"constant terms and Feng's Satake base change theorem","state":"untouched"},{"id":"Layer 7","remaining":"exactness, Galois descent and the integral norm-image comparison","state":"untouched"},{"id":"Layer 8","remaining":"the algebra Tate diagonal and unique extension of Tate characters","state":"untouched"}],"readme_sha":"a99c029d4c6420bd01a3aedb66802ffc9bb6a85ee0fab1b5744399a1bd808894","roadmap":"SheafTheoreticSmithTheory","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: SheafTheoreticSmithTheory
+
+This file documents the status of the SheafTheoreticSmithTheory roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** No layer is done. The only work so far is preparatory infrastructure for Layer 3's §3.0, the loop Grassmannian and affine flag variety: affine and Iwahori–Weyl group combinatorics, lattices over power and Laurent series, Iwahori cosets and fppf homogeneous quotients. None of §3.0's stated theorems is proved yet. Nothing has landed for the sheaf-theoretic Smith theory of Layers 0–2, for parity, norm and base change in Layers 4–7, or for the Layer 8 Tate diagonal.
+
+### Named results
+
+- **The Iwahori–Matsumoto length formula** — for the Iwahori–Weyl group N ⋊ W of a reduced root datum, the length of an element is a sum over the roots, read off from how it moves the affine root functionals ([`iwahoriWeylLength_eq_sum_toNat`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/IwahoriWeyl/Length.html#RootPairing.Base.iwahoriWeylLength_eq_sum_toNat)). The same work shows that the length-zero elements are exactly the alcove stabilizer Ω ([`iwahoriWeylLength_eq_zero_iff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/IwahoriWeyl/Length.html#RootPairing.Base.iwahoriWeylLength_eq_zero_iff)).
+- **Length in the affine Weyl group counts separating hyperplanes** — the Coxeter length of an element equals the number of affine root hyperplanes separating a point of the fundamental alcove from its image ([`affineWeylCoxeterSystem_length`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/Affine/Coxeter.html#RootPairing.Base.affineWeylCoxeterSystem_length)).
+- **The Cartan decomposition for lattices** — over a discrete valuation ring, every lattice in Kⁿ is a GLₙ(R)-translate of diag(ϖ^a)Rⁿ for exactly one monotone exponent vector a ([`existsUnique_monotone_map_smul_diagonal_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/AffineGrassmannian/Lattice/Cartan.html#TauCeti.ProjectiveLattice.existsUnique_monotone_map_smul_diagonal_eq)).
+- **Bounded pole order of lattices** — every finite projective lattice in R((X))^ι lies between X^N R[[X]]^ι and X^(−N) R[[X]]^ι for some N, which reduces lattice questions to finite jets ([`exists_isBounded`](https://taucetiproject.org/docs/TauCeti/RingTheory/AffineGrassmannian/Lattice/Bounded.html#TauCeti.ProjectiveLattice.exists_isBounded)).
+- **Recognising an fppf homogeneous quotient** — a natural map from G to an fppf sheaf that is invariant under N, locally surjective and has the cosets of N as its fibres descends to an isomorphism G/N ≅ F ([`isIso_fppfHomogeneousQuotientHomEquiv_symm`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Fppf/Quotient/Homogeneous/Basic.html#CommHopfAlgCat.isIso_fppfHomogeneousQuotientHomEquiv_symm)).
+
+### Notable definitions and infrastructure
+
+- **The extended affine Weyl group as N ⋊ W** ([`cocharacterSemidirectMulEquiv`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/ExtendedAffine/Basic.html#RootPairing.cocharacterSemidirectMulEquiv)), with its Bruhat order ([`iwahoriWeylBruhatPartialOrder`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/IwahoriWeyl/Length.html#RootPairing.Base.iwahoriWeylBruhatPartialOrder)). This is the index set for the Iwahori orbits on Fl_H, and the length gives their dimensions.
+- **Iwahori cosets in the loop group** ([`IwahoriCoset`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AffineGrassmannian/IwahoriCoset.html#TauCeti.AffineGrassmannian.IwahoriCoset)), with fibre coordinates identifying the fibres over L⁺G-cosets with G/B. This is the pointwise shadow of the fibration Fl_H → Gr_H.
+- **Closed subschemes of stable submodules in Grassmannians**, given by a universal property ([`schemeStableLocus_le_ker_toSchemeHom_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Grassmannian/StableLocus/Basic.html#Module.Grassmannian.schemeStableLocus_le_ker_toSchemeHom_iff)), together with window transitions between bounded-lattice Grassmannians. These are the ingredients of the lattice charts that the README's proof route uses for Gr_GLₙ.
+
+### Roadmap coverage
+
+Layer 3 is partial only in the sense that groundwork for §3.0 exists. Every §3.0 milestone remains open: representability and ind-projectivity of Gr_H, the L⁺H-orbit classification, the Iwahori orbits and Demazure resolutions on Fl_H, convolution, and the Beilinson–Drinfeld and semi-infinite geometry. §§3.1–3.5, on modular Satake and tilting representations, are untouched. Layers 0, 1, 2, 4, 5, 6, 7 and 8 are untouched. The sheaf layers still lack the enhanced equivariant étale and Tate-quotient carriers that `Suggested.lean` lists as prerequisites. The Layer 8 algebra, however, is already statable.
+
+## The frontier
+
+- **The GLₙ loop Grassmannian (§3.0).** Bounded lattices, finite jets, window transitions and the Cartan decomposition are in place. What remains is to assemble them into an ind-scheme representing Gr_GLₙ, then deduce the orbit classification from the Cartan decomposition.
+- **Affine flag variety and Iwahori orbits (§3.0).** The Iwahori–Weyl group, its length and its Bruhat order exist. What remains is to show that the Iwahori orbits are affine spaces of dimension ℓ(w), make Fl_H → Gr_H a locally trivial H/B-fibration, and build the Demazure resolutions.
+- **The Tate diagonal (§8.1).** A unique unital ring map A → A^σ/Tr(A) sending a to the class of Nm(a). It is stated in `Suggested.lean`, needs no sheaf theory, and nothing towards it has landed.
+- **Cyclic group-ring coefficients (§§0.1, 0.4).** The identification k[C_p] ≅ k[u]/(uᵖ) and the flatness-implies-freeness input are purely algebraic, and both are open.
+- **Sheaf Tate categories (Layer 1).** This layer is blocked on the enhanced equivariant étale carriers supplied by EnhancedDerivedSheaves and EtaleCohomologyFoundations.
