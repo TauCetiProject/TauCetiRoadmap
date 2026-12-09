@@ -7,6 +7,8 @@ weights, modular Wronskians on the actual value span, and cofactor annihilators.
 Its general monic equations have meromorphic coefficients. Holomorphic
 coefficient equations require separate cancellation and cusp hypotheses.
 
+The Wronskian weight and nonzero theorem supply the modular differential input to the Mason-type lower-weight bound derived in Gannon §3.4, Lemma 3.2(c), equation (42). The holomorphic refinement describes his separately assumed cyclic monic class on p.21; irreducibility, cusp order and coefficient holomorphy remain independent hypotheses.
+
 The scalar Serre derivative and ordinary complex ODE theory are existing
 suppliers. The new work attaches their exact interfaces to modular carriers,
 weights, cusp expansions and determinant multipliers.
@@ -77,11 +79,11 @@ equation (15). For a subgroup, apply the native scalar slash covariance to each
 coordinate and combine the constant matrix coefficients using §1.1. The same
 proof applies to an arbitrary cusp representative without evaluating ρ(δ).
 
-If `-I ∈ Γ`, central compatibility on the actual value span is preserved because
+Consume central compatibility on the actual value span from VectorValuedModularFunctions §1.2. If `-I ∈ Γ`, the derivative preserves that compatibility because
 `(-1)^(k+2)=(-1)^k`. No compatibility condition is imposed on an unused ambient
 summand merely to establish this assertion about F.
 
-*Needs:* §1.1; Mathlib `Derivative.serreDerivative_slash_equivariant`;
+*Needs:* §1.1; VectorValuedModularFunctions §1.2 for the already-owned central/value-span compatibility; Mathlib `Derivative.serreDerivative_slash_equivariant`;
 QSeriesPartitionsAndMockModularForms §8.1 integral slash specialization.
 
 ### 1.3 Shifted coefficient rule and finite principal parts
@@ -120,8 +122,7 @@ For scalar bounded forms consume the native `serreDerivativeMF`, rather than
 reproving its scalar cusp theorem.
 
 *Needs:* §§1.1–1.2; QSeriesPartitionsAndMockModularForms §§8.1, 8.4a
-holomorphic semisimple specialization; Mathlib Taylor/Laurent termwise
-differentiation and normally convergent products;
+holomorphic semisimple specialization; Mathlib `Complex.hasSum_deriv_of_summable_norm` and `Complex.differentiableOn_tsum_of_summable_norm` on open sets with a summable uniform norm majorant. Separate the finite negative principal part, apply these native arbitrary-index sum theorems to the nonnegative tail on smaller open regions, and prove the finite-principal-part, gauge/coordinate chain-rule and product adapters here; these native names do not assert a general two-sided Laurent theorem;
 `EisensteinSeries.hasSum_qExpansion_E2` in
 `Mathlib/NumberTheory/ModularForms/EisensteinSeries/E2/Summable.lean`;
 `Derivative.serreDerivativeMF`, `Derivative.isBoundedAtImInfty_serreDerivative`.
@@ -156,24 +157,19 @@ iterate has no extra cusp condition or derivative. Native `∂₄E₄=-E₆/3` a
 
 ### 2.2 Actual value span
 
-Let `U=span_C{F(τ):τ∈ℍ}` with `s=dim_C U`. Prove it is ρ-stable and that
-every covariant derivative has values in U: annihilating coordinate functionals
-remain zero after differentiation. Restrict ρ to U, then choose a basis of U.
-Semisimplicity of each cusp translation restricts to U, so the same cusp
-expansion specialization remains available there.
-For s>0 the s component functions are linearly independent over C, by the
-annihilator criterion. Rank s, not ambient dimension dim V, is used below.
+Let `U=span_C{F(τ):τ∈ℍ}` with `s=dim_C U`. Consume ρ-stability and central compatibility from VectorValuedModularFunctions §1.2 for finite-index Γ. ModularFormsPartII §7.3 already owns the narrower full-group, central-trivial, semisimple-translation specialization. The new work here is closure under covariant derivatives, restriction of ρ and the cusp expansions to U, and independence of coordinates in a basis of U. Since finite-dimensional U is closed, difference quotients of F remain in U, as do their limits and multiplication by E₂. Semisimplicity of cusp translation restricts to U.
+For s>0 the s component functions are linearly independent over ℂ by the annihilator criterion. Rank s, not ambient dim V, is used below.
 
 If ρ on V is irreducible and F is nonzero, U=V; this is a sufficient condition
 for full rank, not a prerequisite for the construction. Finite image does not
 imply full value span. For s=0, F is zero; use the order-zero identity operator
 whose only solution is zero, and the empty Wronskian 1.
 
-*Needs:* §1.1; finite-dimensional linear algebra and differentiability of
+*Needs:* §1.1; VectorValuedModularFunctions §1.2 (open supplier); ModularFormsPartII §7.3 for its narrower existing specialization; finite-dimensional linear algebra and differentiability of
 constant linear functionals; QSeriesPartitionsAndMockModularForms §8.1.
 
 **Checks.** For `F=(1,0,0)` in `1⊕σ`, s=1 and its ambient rank-three Wronskian
-vanishes. A nonzero irreducible form has full rank without a finite-image
+vanishes; this control is already in ModularFormsPartII §§7.3, 7.13. A nonzero irreducible form has full rank without a finite-image
 assumption. Zero is handled without assuming a nonzero Wronskian of positive rank.
 
 ## Layer 3: modular Wronskians and annihilators
@@ -237,8 +233,7 @@ annihilates every component. State the same identity meromorphically with
 its domain convention. Zeros of W may be poles of b_l; no holomorphic coefficient
 theorem follows from independence alone.
 
-*Needs:* §3.2; scalar meromorphic quotient and identity principles; cusp Laurent
-division and determinant-multiplier cancellation.
+*Needs:* §3.2; a local meromorphic quotient/gluing and identity adapter proved here, with W not identically zero; native `TauCeti.UpperHalfPlane.laurentQExpansion_div` for cusp division, requiring both cusp functions meromorphic at zero in the same period; determinant-multiplier cancellation. No unqualified native quotient theorem is claimed.
 
 ### 3.4 Holomorphic refinement under cancellation hypotheses
 
@@ -254,7 +249,7 @@ cusp boundedness remains required. Gannon p.21's cyclic class separately
 assumes holomorphic scalar coefficients in the graded ring m. It is an example
 of the refined setting, not a universal conclusion of Lemma 2.2.
 
-*Needs:* §3.3; scalar removable-singularity and weak-form-to-modular-form
+*Needs:* §3.3; the specified local divisibility extensions and their gluing; native `Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt` only after matching its punctured differentiability and continuity inputs, or `Complex.differentiableOn_update_limUnder_of_bddAbove` after proving the chosen updated value equals the extension; weak-form-to-modular-form
 interfaces (`TauCeti.IsWeakForm` and `exists_modularForm_coe_eq_iff`); the stated local divisibility and all-cusp boundedness hypotheses.
 
 **Checks.** Division by a nonzero analytic function can introduce poles.
@@ -317,9 +312,7 @@ whose native indicial polynomial
 `TauCeti.regularSingular_solution` only after supplying their actual scalar
 series, radius, recursion and slit-domain hypotheses. The latter gives a
 local slit-disc solution; it does not give the prescribed global S-law.
-Repeated roots and integral differences need the existing logarithmic
-solution interfaces and their hypotheses, not an assertion that resonance
-is absent. For higher order, a convergence theorem remains a separate
+Repeated roots and integral differences consume native `TauCeti.regularSingular_log_solution` only with full-disc coefficient series, both log recurrences and the specified principal-power/log identity; `TauCeti.existsUnique_regularSingular_log_coeff` requires the full indicial factorization, integer root difference and its separate normalization cases. These second-order conclusions are on the specified slit disc, not arbitrary-order Frobenius theory or a global S-law. For higher order, a convergence theorem remains a separate
 supplier obligation; a second-order theorem is not used at arbitrary rank.
 
 The shifted q-expansion fixes local T-behavior. Its indicial roots or local
@@ -376,16 +369,17 @@ solution. A zero of W is excluded from the initial-point theorem.
 
 ## Ownership and dependency DAG
 
-| Supplier | Consumed contract | Boundary |
+| Supplier or ownership boundary | Contract / existing scope | Boundary |
 | --- | --- | --- |
+| VectorValuedModularFunctions §1.2 (open) and ModularFormsPartII §7.3 (main, narrower hypotheses) | Existing value-span stability and central compatibility | Derivative restriction and coordinate independence are new here |
 | QSeriesPartitionsAndMockModularForms §§8.1, 8.4a | Automorphic carriers and exact holomorphic cusp expansions | No second multiplier carrier or logarithmic expansion theorem |
 | Mathlib `NumberTheory/ModularForms/Derivative.lean` and `RamanujanFormula.lean` | Scalar Serre covariance, linearity, Leibniz, bounded scalar cusp preservation and explicit E₂/E₄/E₆ identities | Componentwise and weak vector cusp adapters only are new |
-| ModularFormsPartII §§7.6–7.8 | Weight-zero local system, component continuation span and minimal ordinary operator in x | No local-system descent, minimal ordinary operator or rationality claim added here |
-| ModularFormsPartII §§7.9–7.12 | Arithmetic descent, weight normalization and congruence conclusions under their stated arithmetic hypotheses | No arithmetic monodromy or congruence-kernel conclusion inferred from an MLDE |
+| ModularFormsPartII §§7.6–7.8 (ownership boundary, no prerequisite edge) | Weight-zero local system, component continuation span and minimal ordinary operator in x | No local-system descent, minimal ordinary operator or rationality claim added here |
+| ModularFormsPartII §§7.9–7.12 (ownership boundary, no prerequisite edge) | Arithmetic descent, weight normalization and congruence conclusions under their stated arithmetic hypotheses | No arithmetic monodromy or congruence-kernel conclusion inferred from an MLDE |
 | Tau Ceti complex linear ODE systems | Ordinary-point analytic existence and uniqueness | Only covariant-to-companion and jet adapters are owned here |
 | Tau Ceti `Analysis/ODE/Complex/RegularSingularPoint.lean` | Second-order scalar Frobenius convergence, slit-disc solutions and logarithmic solution interfaces under their exact hypotheses | §3.5 only transports the modular operator and its indicial polynomial; no new generic Frobenius theorem or arbitrary-rank inference |
 
-Build `1.1 → 1.2 → 1.3 → 2.1`; independently `1.1 → 2.2`.
+Build `1.1 → 1.2 → 1.3 → 2.1`; independently `1.1 + existing value-span stability → 2.2`.
 Then `2.1+2.2+1.2+1.3 → 3.1 → 3.2 → 3.3 → 3.4`.
 Layer 4 consumes `2.1+3.3` and the existing ordinary ODE supplier. Holomorphic
 refinement is not needed for regular-point uniqueness. No reverse edge uses
@@ -409,8 +403,7 @@ principal-part existence or the specified global transformation laws.
 | `mlde_cusp_indicial_leading` | Full-group exact monic operator with cusp-holomorphic coefficients and a nonzero leading shifted mode → I_L of its actual exponent is zero |
 | `mlde_secondOrder_frobenius_transport` | Exact q-coordinate conversion and the native scalar series/radius/recursion hypotheses → native slit-disc solution conclusions; no prescribed global representation law |
 
-These are mathematical interface specifications. Existing native declarations
-remain the suppliers; the new names describe the bounded adapters to implement.
+These are proposed mathematical interface names. `Suggested.lean` fixes the native Wronskian and cofactor headline signatures with `sorry`; the other rows remain proposed adapters. The bundled weak-form derivative map still needs the supplier carrier and cusp expansion adapters.
 
 ## References
 
@@ -422,15 +415,16 @@ remain the suppliers; the new names describe the bounded adapters to implement.
 - Geoffrey Mason, *Vector-valued modular forms and linear differential
   operators*, International Journal of Number Theory 3 (2007), 377–390,
   cited by Gannon as reference [24], is bibliographic background. This roadmap's
-  source statements use the directly read Gannon edition; no unchecked Mason
-  proof is treated as an implementation receipt.
+  source statements use the cited Gannon preprint; no claim relies on a theorem directly read in Mason’s original article.
 - Mathlib's scalar derivative and Ramanujan-formula sources, and the existing
   Tau Ceti complex linear-system source, supply the native interfaces named
   above. The determinant and cusp adapters are specified with explicit proof
-  routes, not treated as already formalized because their source gives a sketch.
+  routes, new implementation targets with explicit hypotheses; a source proof sketch is not a Lean proof.
   See the fixed Mathlib sources
   [Derivative.lean](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/NumberTheory/ModularForms/Derivative.lean),
   [RamanujanFormula.lean](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/NumberTheory/ModularForms/RamanujanFormula.lean),
   [E2/Summable.lean](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/NumberTheory/ModularForms/EisensteinSeries/E2/Summable.lean),
   and the Tau Ceti
-  [complex linear-system source](https://github.com/TauCetiProject/TauCeti/blob/a76c352bdc18d47c5e5c740c18f398d1015b675f/TauCeti/Analysis/ODE/Complex/LinearSystem.lean).
+  [complex linear-system source](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/ODE/Complex/LinearSystem.lean).
+
+Scope and authorship: Jin-Cheng Guu (@jcguu95), the original Sol 6.1 roadmap campaign, and current Codex drafting/source review, with the credited public texts.
