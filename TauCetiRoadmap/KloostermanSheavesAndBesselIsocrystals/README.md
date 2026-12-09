@@ -2424,10 +2424,10 @@ Frobenius classes at closed points.
   `z = λ^r x` with the transpose and sign rule for horizontal solutions, and the differential Galois
   groups `SL_r` (`r` odd) and `Sp_r` (`r` even).
 - §1.7 (Frobenius slopes): for every prime `p`, every rank `r ≥ 2` and every closed point `a` of `𝔾_m`
-  over `𝔽_q`, the Frobenius eigenvalues of the weight-zero Kloosterman sheaf at `a` (equivalently of its
-  `p`-adic companion, by §8.1), with `v(q^{deg a}) = 1`, have valuations `−(r−1)/2, −(r−3)/2, …, (r−1)/2`,
-  each once, with no condition relating `p` and `r` (Sperber 1980, Theorem (2.35), for `p > r + 2`;
-  Wan 1993, by the boundary decomposition, in general).
+  over `𝔽_q`, the Frobenius eigenvalues of the weight-zero Kloosterman sheaf at `a` (and so of its
+  `p`-adic companion, by §8.1 above), with `v(q^{deg a}) = 1`, have valuations `−(r−1)/2, −(r−3)/2, …, (r−1)/2`,
+  each once, with no condition relating `p` and `r` (Sperber 1980, Theorem (2.35), for `p ≥ r + 2`;
+  for every `p` by the proof sketch of KloostermanMomentsAndPotentialAutomorphy §1.7).
 
 ### From TauCetiRoadmap.GlobalShtukasAndFunctionFieldLanglands
 
