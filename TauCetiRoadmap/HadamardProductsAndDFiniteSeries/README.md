@@ -69,7 +69,7 @@ that this README states in prose, with their routes, are to be proved as well.
 Suggested home: `TauCeti/RingTheory/PowerSeries/Hadamard.lean` (Layer 1),
 `TauCeti/RingTheory/PowerSeries/Rational.lean` (Layer 2),
 `TauCeti/RingTheory/PowerSeries/Algebraic.lean` (Layers 3–4), and files beside
-`TauCeti/RingTheory/PowerSeries/DFinite.lean` for Layers 5–6.
+`TauCeti/RingTheory/PowerSeries/DFinite/Basic.lean` for Layers 5–6.
 
 ## Conventions
 
@@ -89,7 +89,7 @@ Suggested home: `TauCeti/RingTheory/PowerSeries/Hadamard.lean` (Layer 1),
 - **Algebraic series** are the `f : K⟦X⟧` with `IsAlgebraic K[X] f`; they form Mathlib's
   subalgebra `Subalgebra.algebraicClosure K[X] K⟦X⟧`.
 - **D-finite series** are Tau Ceti's `PowerSeries.IsDFinite k f`
-  (`TauCeti/RingTheory/PowerSeries/DFinite.lean`) for a field `k` and a commutative `k`-algebra
+  (`TauCeti/RingTheory/PowerSeries/DFinite/Basic.lean`) for a field `k` and a commutative `k`-algebra
   `K`: `∑ i ≤ n, pᵢ • f⁽ⁱ⁾ = 0` with `pᵢ ∈ k[X]` and `pₙ ≠ 0`. Such a family
   `p : Fin (n + 1) → k[X]` is an *equation of order `n`* for `f`; the order statements of 5.2 and
   6.2 assert the existence of an equation of order at most a bound, and no minimal order is
@@ -792,7 +792,7 @@ fields.
 
 ### From Tau Ceti
 
-At the pin, all in `TauCeti/RingTheory/PowerSeries/DFinite.lean`, for a field `k` and a
+At the pin, all in `TauCeti/RingTheory/PowerSeries/DFinite/Basic.lean`, for a field `k` and a
 commutative `k`-algebra `K`, unless another file is named:
 - `PowerSeries.IsDFinite`: `∑ i ≤ n, pᵢ • (d⁄dX)^[i] f = 0` with `pᵢ ∈ k[X]`, `pₙ ≠ 0`. Used
   throughout Layers 5–6.

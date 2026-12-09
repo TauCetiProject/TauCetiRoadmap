@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 public import TauCeti.LinearAlgebra.Matrix.Divisibility
+public import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 public import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
 public import TauCeti.Analysis.Bochner.BochnerTheorem
 

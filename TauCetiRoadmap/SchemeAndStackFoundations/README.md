@@ -377,7 +377,7 @@ with no hypothesis on `X`, and are Tau Ceti's
 `AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso` (with `G = j_*F`) and
 `AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent` (with `G'` equal to
 `G` over every open where the submodule is all of `j^*G`)
-(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension.lean:51`, `:62`). A finite-type
+(`TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Extension/Basic.lean:60`, `:71`). A finite-type
 quasi-coherent submodule of `j^*G` is `j^*G'`
 for a finite-type quasi-coherent submodule `G' ⊆ G` (Lemma 28.23.2 (01PF)); a finite-type
 quasi-coherent `F` extends to a finite-type quasi-coherent `G`, and a finitely presented `F` to a
@@ -946,7 +946,7 @@ Complete intersections with an explicit certificate. Fix `c ≤ n` and homogeneo
 intersection* `projectiveCompleteIntersection hF` is `Proj (R[X₀, …, Xₙ] ⧸ (F_1, …, F_c))`, graded by
 total degree; it is proper over `Spec R` (Tau Ceti's instance
 `IsProper (Proj I.quotientGrading ↘ Spec (.of R))`,
-`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean`), and its base change
+`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Quotient.lean`), and its base change
 along `R → k` is the scheme of the `F_a` mapped to `k` (Tau Ceti's `Proj.isPullback_baseChange`,
 §0.3, with `R[X] ⧸ (F) ⊗_R k ≅ k[X] ⧸ (F_k)`). The name records the intended case; no regularity
 is assumed in the definition. Write `Jac(F)` for the `c × (n + 1)` Jacobian matrix
@@ -2680,10 +2680,10 @@ GeometricSatakeAndFusion.
 ### 1.1 Descent of quasi-coherent modules and of sheaves
 
 The pseudofunctor `T ↦ QCoh(T)` with pullback and its coherence isomorphisms is Tau Ceti's
-`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor : SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf.lean:139`;
-Stacks, Lemma 17.10.4 (01BG)): the full sub-pseudofunctor of `Descent.modulesPseudofunctor` (`:66`)
-on the property `Descent.isQuasicoherent` (`:113`), with `qcohPseudofunctor_obj` (`:143`),
-`qcohPseudofunctor_map_toFunctor` (`:164`) and `qcohPseudofunctor_not_isGroupoid` (`:202`). Prove
+`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor : SchPseudofunctor` (`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Basic.lean:193`;
+Stacks, Lemma 17.10.4 (01BG)): the full sub-pseudofunctor of `Descent.modulesPseudofunctor` (`:73`)
+on the property `Descent.isQuasicoherent` (`:167`), with `qcohPseudofunctor_obj` (`:197`),
+`qcohPseudofunctor_map_toFunctor` (`:218`) and `qcohPseudofunctor_not_isGroupoid` (`:308`). Prove
 `qcoh_fpqc_descent`: it is a stack for
 Mathlib's `fpqcTopology` (descent data for quasi-coherent modules along an fpqc covering are
 effective and morphisms descend), by Mathlib's comonadicity of extension of scalars along a
@@ -2692,7 +2692,7 @@ faithfully flat ring map in the affine case and gluing in general (Stacks, Propo
 `U ↦ Sh(C/U, Ab)` (Stacks, Lemmas 7.26.1 (04TQ), 7.26.4 (04TR) for sheaves of sets; Lemma 7.26.5
 (04TS) makes `Sh(C/U)` equivalent to glueing data along a covering, compatibly with finite products,
 so the same holds for abelian group objects, which are the abelian sheaves). *Needs:* Tau Ceti
-`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf.lean`; Mathlib `Pseudofunctor`, `IsStack`,
+`TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Basic.lean`; Mathlib `Pseudofunctor`, `IsStack`,
 `DescentData`, `fpqcTopology`, `comonadicExtendScalars` (`Mathlib/Algebra/Category/ModuleCat/Descent.lean`).
 
 **Checks.**
@@ -2843,7 +2843,7 @@ Prove, for such `p` and `D : TauCeti.DescentDatum p X`:
 - The canonical datum on `X₀ ×_S S'` is effective with model `X₀`; the empty datum descends to the
   empty scheme.
 
-### 1.2 Fppf descent of quasi-finite morphisms and of algebraic spaces
+### 1.2 Fppf descent of quasi-finite morphisms
 
 Prove `quasiFiniteDescent`: for an fppf sheaf `F` with a map `f : F → h_S` and an fppf covering
 `{S_i → S}` such that every base change `F ×_S S_i → S_i` is representable by a separated locally
@@ -2862,15 +2862,7 @@ properties by Mathlib's `MorphismProperty.of_isPullback_of_descendsAlong` with t
 `LocallyOfFiniteType` (Mathlib), `IsSeparated` (§0.2a) and `LocallyQuasiFinite` (§1.1a), hence so
 do its base changes, which represent the base changes of `F → h_S` (Stacks, Lemmas 35.23.6 (02KU),
 35.23.26 (02VI); the argument of Bootstrap, Lemma 80.5.2 (046J)).
-Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
-algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
-every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
-holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
-Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
-algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
-set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)).
-*Needs:* §0.2a, §1.1a, §1.3; §1.17 `artinBootstrap` for `spaceFppfDescent` (both Lemma 80.11.1
-(04SK) and Lemma 80.11.3 (0ADV) are proved from Theorem 80.10.1 (04S6)); Tau Ceti
+*Needs:* §0.2a, §1.1a, §1.3; Tau Ceti
 `TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
 `MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
 `IsSeparated`, `Scheme.fppfTopology`.
@@ -2910,7 +2902,7 @@ Mathlib's `relativelyRepresentable.of_diag`, `diag_iff`, `respectsIso`, `Morphis
 representable diagonal admitting a family of representable étale maps `h_{U_j} → F`, indexed by a type
 of the universe of the site and jointly surjective after every base change to a scheme, is an algebraic
 space, with atlas `h_{∐ U_j} → F`; the argument of Stacks, Spaces, Lemma 65.8.4 (02WQ), used by
-§1.2). *Needs:* Tau Ceti
+§1.14a). *Needs:* Tau Ceti
 `TauCeti/AlgebraicGeometry/AlgebraicSpace/Basic.lean`; Mathlib `Functor.relativelyRepresentable`,
 `yoneda`, `MorphismProperty.presheaf`, `Etale`, `Surjective`, `Presheaf.IsSheaf`, `fppfTopology`.
 
@@ -3411,6 +3403,31 @@ Mathlib `IsGroupoid`, `pullback`.
 - For `μ_p` acting on `𝔸¹` by scaling in characteristic `p`, the
   stabilizer at the origin is `Spec k[λ]/(λ^p − 1) = Spec k[λ]/((λ − 1)^p)`, one nonreduced point.
 
+### 1.14a Artin's bootstrap and fppf descent of algebraic spaces
+
+Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
+from an algebraic space that is representable by algebraic spaces, flat, locally of finite
+presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
+Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)).
+*Needs:* for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
+`quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
+`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)), and not §1.15.
+
+Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
+algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
+every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
+holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
+Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
+algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
+set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)).
+*Needs:* §0.2a, §1.1a, §1.3; `artinBootstrap` for `spaceFppfDescent` (both Lemma 80.11.1
+(04SK) and Lemma 80.11.3 (0ADV) are proved from Theorem 80.10.1 (04S6)); Tau Ceti
+`TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
+`MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
+`IsSeparated`, `Scheme.fppfTopology`.
+
+*Lean:* `Groups.artinBootstrap`.
+
 ### 1.15 Torsors, torsor classes and the multiplicative group
 
 Define `IsTorsor G P` for a group space `G` over `S` and `P` over `h_S` with an action: `P` is an
@@ -3451,10 +3468,10 @@ sheaf `P` over `S` with an `h_G`-action that is a pseudo-torsor and trivial over
 of `S`, with no algebraicity assumed on `P`, is an algebraic space and a torsor in the sense of
 `IsTorsor`: it is fppf-locally the algebraic space `G ×_S S_i`, the coproduct of these pieces is the
 algebraic space `G ×_S ∐ S_i`, and with that coproduct hypothesis the algebraic-space predicate is
-fppf local (§1.2; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
+fppf local (§1.14a; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
 Theorem 6.5.10 (i), representability by a scheme, is the narrower case of an fppf group scheme `G`
 affine over a locally Noetherian `S`).
-*Needs:* §1.2, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
+*Needs:* §1.14a, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
 `LineBundleClass`, `CommHopfAlgCat.isPullback_fppfQuotientTorsor`.
 
 **Checks.**
@@ -3538,7 +3555,7 @@ forms it uses the same isomorphism relation (Poonen 2017, Theorem 4.5.2, §§5.1
   twisted by itself, the contracted product is `Spec K ⊔ Spec K`, with `K`-points, while the presheaf
   quotient has none.
 
-### 1.17 Categorical and geometric quotients, and Artin's bootstrap
+### 1.17 Categorical and geometric quotients
 
 For a pre-relation `s, t : R → U` of algebraic spaces over `B` (for instance the action groupoid),
 define `IsInvariant s t φ` (`s ≫ φ = t ≫ φ`) and `IsCategoricalQuotient s t φ`: `φ : U → X` is
@@ -3566,10 +3583,6 @@ pullback functor. The invariant
 sheaf is the native categorical equalizer of `pushforwardStructureSheafMap s` and
 `pushforwardStructureSheafMap t`; `structureSheafToInvariants` is its lift of
 `structureSheafMap φ` (Stacks, Definition 83.8.1 (04AA), Definition 83.10.1 (04AE)).
-Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
-from an algebraic space that is representable by algebraic spaces, flat, locally of finite
-presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
-Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)).
 
 Prove `finiteGroupQuotient_projective`: let `S` be a Noetherian scheme, `f : Y → S` projective, and
 `Γ` a finite group acting on `Y` by `S`-automorphisms; the action need not be free and `|Γ|` need
@@ -3592,9 +3605,7 @@ Proposition (4.7), case (B′), and its proof, pp. 20–22, Remark (4.9)(4), pp.
 Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base change on `S` only
 (Stacks, Lemma 15.112.7 (0BRH)). *Needs:* for the quotient predicates and
 `finiteGroupQuotient_projective`, §0.3, §1.7, §1.9, §1.10, §1.14, §1.15 and Tau Ceti
-`TauCeti.AffineInvariantQuotient`; for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
-`quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
-`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)), and not §1.15.
+`TauCeti.AffineInvariantQuotient`.
 
 **Checks.**
 - For `Y=S=ℙ¹_k`, `f=id`, `Γ=1`, and `L=O(−1)`,
@@ -3658,7 +3669,7 @@ Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base
   over `A_0` and not over `k`, `relativeProj A = Y` and `q` is the identity. The algebra is the one
   of §0.3's two-component projective-line Check.
 
-*Lean:* `Groups.artinBootstrap`. The invariant and categorical quotient predicates,
+The invariant and categorical quotient predicates,
 invariant sections, `IsGeometricQuotient`, *IsCategoricalQuotient.unique* and
 `finiteGroupQuotient_projective` are specified in this README only.
 
@@ -4494,17 +4505,17 @@ Mathlib `SpectralObject`, `HasSpectralSequence`, `Arrow.cechNerve`.
 ### 2.3 Torsors and the first cohomology: the carrier of torsor classes
 
 For a sheaf of groups `G` on a site `(C, J)`, torsors and their classes are Tau Ceti's
-(`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`, namespace `CategoryTheory.Sheaf`):
-`Torsor G` (`:61`; a sheaf of sets with a left `G`-action compatible with restriction that is
+(`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`, namespace `CategoryTheory.Sheaf`):
+`Torsor G` (`:91`; a sheaf of sets with a left `G`-action compatible with restriction that is
 locally nonempty, the objects over which it has a section covering the site in the sense of Mathlib's
 `GrothendieckTopology.CoversTop`, and on which `G` acts simply transitively, `(g, p) ↦ (g • p, p)`
-being a bijection on sections; Stacks, Definition 21.4.1 (03AH)) with `Torsor.trivial` (`:159`),
-`CategoryTheory.Sheaf.Torsor.isIso_hom` (`:136`; every morphism of torsors is an isomorphism, so
+being a bijection on sections; Stacks, Definition 21.4.1 (03AH)) with `Torsor.trivial` (`:341`),
+`CategoryTheory.Sheaf.Torsor.isIso_hom` (`:265`; every morphism of torsors is an isomorphism, so
 torsors form a groupoid)
-and `Torsor.trivialHomEquiv` (`:179`; morphisms from the trivial torsor are the global sections), and
-`NonabelianH1 G` (`:226`), the pointed set of isomorphism classes, with `NonabelianH1.mk` (`:234`),
-`NonabelianH1.mk_surjective` (`:248`), `NonabelianH1.mk_eq_mk_iff` (`:257`), `NonabelianH1.lift`
-(`:265`) and `NonabelianH1.mk_eq_one_iff` (`:276`; the base point iff `P` has a global section,
+and `Torsor.trivialHomEquiv` (`:361`; morphisms from the trivial torsor are the global sections), and
+`NonabelianH1 G` (`:634`), the pointed set of isomorphism classes, with `NonabelianH1.mk` (`:642`),
+`NonabelianH1.mk_surjective` (`:666`), `NonabelianH1.mk_eq_mk_iff` (`:675`), `NonabelianH1.lift`
+(`:683`) and `NonabelianH1.mk_eq_one_iff` (`:694`; the base point iff `P` has a global section,
 Stacks, Lemma 21.4.2 (03AI)). This is the **one carrier of torsor classes** of the roadmap: Layer 1's
 geometric torsor classes are `NonabelianH1` of the big fppf site over `S` with coefficients `h_G`
 (§1.15), and Layer 3's Picard torsors are its `𝔾_m`-instances. Prove the rest of its API: `map φ` for a
@@ -4517,7 +4528,7 @@ Sheaf.H G 1` sending `mk P` to the class of the extension `0 → G → P̃ → �
 compatible with `map`, `pullback` and `connecting` (the bijection itself is Stacks, Lemma 21.4.3
 (03AJ); `connecting`, `exact_sequence` and these compatibilities are targets of this roadmap, with no
 Stacks counterpart for sheaves of non-abelian groups). *Needs:* Tau Ceti
-`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`; Mathlib `Sheaf`, `GrpCat`, `Sheaf.H`. Čech refinement diagrams and their colimits are outside
+`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`; Mathlib `Sheaf`, `GrpCat`, `Sheaf.H`. Čech refinement diagrams and their colimits are outside
 the torsor-class interface here; an arbitrary family of objects is not a covering.
 
 **Checks.**
@@ -4564,9 +4575,9 @@ Stacks, Lemma 21.7.1 (03F3)). The Godement resolution of a sheaf `F` on a topolo
 with values in an abelian category `C` with products and colimits, with
 `G⁰(F) = ∏_x (i_x)_* F_x = f_* f^* F` for `f : ⨆_x {x} → X` and `G^{n+1}(F)` the Godement sheaf of
 the cokernel of the previous map, is Tau Ceti's
-`TauCeti.Topology.godementResolution C X` (`TauCeti/Topology/Sheaves/Godement.lean:365`) with the
-augmentation `toGodementResolution` (`:372`), `isFlasque_godementResolution_obj_X` (`:377`, every
-term flasque) and `quasiIso_toGodementResolution_app` (`:394`, the augmentation is a
+`TauCeti.Topology.godementResolution C X` (`TauCeti/Topology/Sheaves/Godement/Basic.lean:437`) with the
+augmentation `toGodementResolution` (`:444`), `isFlasque_godementResolution_obj_X` (`:449`, every
+term flasque) and `quasiIso_toGodementResolution_app` (`:466`, the augmentation is a
 quasi-isomorphism when `C` is concrete with a forgetful functor that preserves limits and filtered
 colimits and reflects isomorphisms, as for abelian groups and modules over a ring). Prove its
 remaining API: `_exact` (as a functor to complexes), `_restrict` (compatible with restriction to
@@ -7290,7 +7301,7 @@ is the quotient of `pr^* M` by its pulled-back `E`-power torsion (Stacks, Defini
 closure of `X ∩ U` in `S'`, the blow-up of `X` along `X ∩ C` in the blow-up case). *Needs:* §0.9,
 §2.7 (degree-zero supported sections); Tau Ceti `TauCeti/AlgebraicGeometry/Morphisms/Modification/`,
 `Scheme.IdealSheafData.ker_blowupBaseChangeHom` and `ker_blowupMap`
-(`TauCeti/AlgebraicGeometry/Blowup/StrictTransform.lean:76`, `:115`, the blow-up closures);
+(`TauCeti/AlgebraicGeometry/Blowup/StrictTransform/Basic.lean:83`, `:122`, the blow-up closures);
 Mathlib `IsProper`, `IsIntegral`, `Scheme.Birational`, `IdealSheafData`, scheme-theoretic closure;
 StableReduction Layer 4 (blow-ups and their strict transforms).
 
@@ -8193,7 +8204,7 @@ normal-crossings boundary (de Jong, §§4.22–4.28; the split resolution as in 
   asking for smooth `X̄_1` would need a non-birational alteration here.
 
 Projectivity over an affine base is Tau Ceti's `AlgebraicGeometry.Scheme.IsProjectiveOver R`
-(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveOver.lean:57`), for `X` with
+(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveOver/Basic.lean:57`), for `X` with
 `[X.Over (Spec R)]`: a closed immersion over `Spec R` into `Proj (Sym_R M)` for a finite `R`-module
 `M`. This is Hartshorne's projectivity, a closed subscheme over `R` of some `ℙⁿ_R` (*Algebraic
 Geometry*, II.4, p. 103): a finite `M` is a quotient of `R^{n+1}`, so the surjection

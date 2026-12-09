@@ -816,7 +816,7 @@ and Lorentzian forms with these explicit image and component qualifications.
 For a positive-dimensional
 nondegenerate real quadratic space, consume the native normalized full Clifford cover
 `CliffordAlgebra.cliffordFullCover Q` inside `lipschitzGroup Q`
-(`TauCeti/LinearAlgebra/CliffordAlgebra/Lipschitz/FullCover.lean`), with its action
+(`TauCeti/LinearAlgebra/CliffordAlgebra/Lipschitz/FullCover/Basic.lean`), with its action
 `cliffordFullCoverToOrthogonal` and the inclusion `spinToCliffordFullCover`: its elements
 are those whose unit-valued reverse norm `cliffordNorm Q x = reverse(x)·x` is `±1`. Since
 `star=reverse∘involute`, the norm `N(x)=x star(x)` agrees with it on even elements and is its
