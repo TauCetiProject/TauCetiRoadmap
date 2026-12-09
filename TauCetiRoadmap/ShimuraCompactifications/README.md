@@ -1123,7 +1123,7 @@ original p. 213). This last theorem alone does not give effective descent of arb
 `ToroidalCanonicalModel.unique` (two models with the given complex comparison and boundary
 identifications are uniquely isomorphic). *Needs:* 2.7, 2.8, 2.10; ShimuraVarieties §§8.1 and 8.8
 (canonical towers); ShimuraVarieties §4.12 (uniqueness of canonical models);
-SchemeAndStackFoundations §§1.1, 1.2 and 1.24 (descent);
+SchemeAndStackFoundations §§1.1, 1.2, 1.14a and 1.24 (descent);
 ComplexComparisonPartII C4.4.
 
 **Checks.**
@@ -2084,7 +2084,7 @@ connected-data, SV3 and type A/C hypotheses. The moduli compactification itself 
 (7-a). On principal Siegel data use ArakelovGeometryAndAbelianHeights §5.0a and identify this
 interface with its supplied specialization. *Needs:* ArakelovGeometryAndAbelianHeights §5.0a;
 0.10, 6.9, 7.2; PELModuli M2.8, M3.6, M4.3;
-SchemeAndStackFoundations §§1.2, 1.6, 1.20, 1.21 and 1.22 (descent of algebraic spaces, étale
+SchemeAndStackFoundations §§1.14a, 1.6, 1.20, 1.21 and 1.22 (descent of algebraic spaces, étale
 quotients, properties of stacks, quotient stacks, quasi-coherent modules on stacks).
 
 **Checks.**
@@ -4214,7 +4214,7 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   used directly in 0.8 and 0.21.
 - **SchemeAndStackFoundations.** §0.3 supplies general relative Proj; §0.6 supplies coherent Hartogs;
   §0.8 supplies étale coordinates; §0.17 supplies depth and Serre's conditions; §0.28 supplies
-  closed-subscheme ideal quotients; §0.29 supplies relative Frobenius. §§1.1–1.2 supply descent of
+  closed-subscheme ideal quotients; §0.29 supplies relative Frobenius. §§1.1–1.2 and 1.14a supply descent of
   quasi-coherent modules and algebraic spaces, §§1.3–1.9 algebraic spaces, étale presentations and étale-local properties,
   §§1.15–1.17 torsors, contracted products and quotients, and §§1.19–1.23 algebraic stacks,
   quotient stacks, coarse spaces and tameness. §§2.1–2.2 supply higher direct images, projection
