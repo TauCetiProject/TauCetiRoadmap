@@ -30,6 +30,19 @@ For odd `p`, put `Γ_w = 1 + pℤ_p` and `Λ_w = 𝒪[[Γ_w]]`. Choosing `γ_w =
 
 The cyclotomic variable is independent of the weight variable. Write `[z]_cyc` for the group element in `𝒪[[ℤ_p^×]]` and `D_ℓ` for the Hecke diamond in a family coefficient algebra. These are different elements even when both are denoted by angle brackets in a source. With right coefficient actions, transposed differentiation has its determinant twist, and an application of `Θ^{k+1}` shifts the `U_p`-slope by `k + 1`. A fixed-radius Banach dual, its completed scalar extension and the full continuous dual over the scalar-extended function algebra are distinguished.
 
+The notation X₁(Np^r), Y₁(Np^r), J₁(Np^r) in §§1.1, 1.3 and 4.1–4.2
+refers to the point model, its compactification and its Pic⁰. Use the point
+forgetful transitions (E,P)↦(E,pP) and the source adjoint cohomological
+Hecke action of IntegralIwasawaTheory §9.0. The covariant ordinary Tate
+quotient in §4.2 uses the lower (Albanese) operator (U_p)_* of
+ModularCurvesPartII §13.2, which under Kummer T_pJ=H¹(1) is the
+source cohomological π₂*π₁^* operator. This fixes
+the étale realization before the dual and universal-character comparison
+to Ochiai’s representation. Section 0.1’s multiplicative Igusa tower has its
+own canonical Tate marking. Compare finite levels by the specified W_N
+and operator adjoints; W_N takes point forgetful maps to quotient-by-α(μ_p)
+maps, so retain those transition maps in every family comparison.
+
 The homology tower uses trace maps. A family period is a coordinate map `θ^± : M^± ≅ 𝕋`; its inverse at 1 is the chosen basis. Thus `θ′ = uθ` multiplies the scalar measure by `u`, while its inverse basis is multiplied by `u⁻¹`. The saturated cohomological eigensymbol line is dual to a homology eigenquotient only after an integral pairing and control theorem, with the coefficient lattice specified. Rational Eichler–Shimura alone gives no assertion about an integral unit ratio.
 
 A refinement `f_β` has **critical slope** when `v_p(β) = k + 1` for weight `k + 2`. Criticality concerns failure of the classical specialisation on its eigenspace, and `θ`-criticality concerns the image of `Θ^{k+1}`. They are distinct definitions. Local assertions at a decent point refer to the local Hecke algebra and its actual ramification index, not to an arbitrary rank-one sheaf generator. In Galois applications, the EPW Hecke normalisation and Ochiai's cohomological normalisation are related only by the explicit dual, Tate, Teichmüller and universal-character comparison in Layer 4. Frobenius conventions are pinned there before Euler factors or local ordinary characters are compared.
@@ -572,7 +585,16 @@ The finite-set statements use Mathlib’s iterate, factorial, finite-module and 
 
 For a `p`-adic ring `A (A = lim A/pⁿA)` and `N = N₀pʳ` with `p ∤ N₀`, `V(N; A)` is the ring of functions on isomorphism classes of triples `(E, φ, i)` over `p`-adic `A`-algebras — `E` an elliptic curve, `φ : Ê ≅ Ĝ_m` a trivialisation, `i` a level structure compatible with `φ` — compatible with base change; `W(N; A) ⊂ V(N; A)` is the subring of functions whose values at the trivialised Tate curves lie in `A[ζ_{N₀}][[q^{1/N₀}]]`. Evaluation at the Tate curve embeds `V(N; A)` in the `p`-adic completion of `A((q))` with `A`-flat cokernel (the `q`-expansion principle), `V(N; A) = V(N₀; A)`, and classical forms embed via `ω = φ^*(dx/x)`.
 
-`p`-adic rings in Hida's sense; the ordinary Igusa tower of trivialised elliptic curves is constructed here over the level moduli supplied by ModularCurvesPartII §§3.1–3.5 and 5.17.
+`p`-adic rings in Hida's sense. At tame N₀ the base is the multiplicative level
+Y_μ(N₀) of ModularCurves §5.1a and ModularCurvesPartII §§3.8–3.9, 5.17,
+with i:μ_(N₀)↪E[N₀]; retain rigidifying descent when N₀≤3. Construct the ordinary
+Igusa tower of formal trivializations over this base. The p-power compatibility
+in i is determined by the formal trivialization as in (1.6), not by a chosen
+primitive tame root. On Tate(q), i is the canonical μ_(N₀) inclusion and the
+trivialization gives dt/t, so the standard expansion is over A((q)) completed
+p-adically. The all-cusp splitting cover adjoins ζ_(N₀) and q^(1/N₀), explaining
+the larger ring in W(N;A). The point-marked model would require a root already
+at the standard cusp and is not the base used in this q-expansion contract.
 
 Define `V(N; A)` functorially on trivialised triples; the Tate curve `Tate(q)` over `ℤ_p((q))^` carries the canonical trivialisation. `q`-expansion principle (1.8a–`c`): injectivity into `A((q))`, stability under change of `A` and `A`-flatness of the cokernel. The compatibility condition (1.6) makes a level-`N` structure on a trivialised curve equivalent to a level-`N₀` one, so `V(N; A) = V(N₀; A)`. Classical forms of weight `k` embed by evaluating on `(E, ω = φ^*(dx/x))` (1.11).
 
@@ -593,6 +615,8 @@ The `q`-expansion principle is stated with `A`-flat cokernel, not only injectivi
 See [Hida](#hida), §1, (1.6)–(1.9), pp. 238–239 (Numdam PDF pages 9–10; printed page = PDF page + 229); [Hida](#hida), §1, (1.8a–c), p. 239 (Numdam PDF page 10; printed page = PDF page + 229).
 
 This uses `ModularCurvesPartII`, §§3.1–3.5 and 5.17; `ModularCurvesPartII`, §§3.6–3.7 and 4.1–4.4; `ModularCurvesPartII`, §§7.1–7.6.
+
+*Needs for §0.1:* ModularCurves §5.1a; ModularCurvesPartII §§3.8–3.9, 5.17.
 
 ### 0.2 `p`-adic modular forms are limits of classical forms (Katz)
 
@@ -994,7 +1018,7 @@ Without `p`-distinguishedness `M^±_m` need not be free; the family period is th
 
 See [EPW](#epw), §4.1, Proposition 4.1.1, p. 28 (arXiv v1; printed page = PDF page).
 
-This uses §1.2; §1.1; §0.17; `ModularCurvesPartII`, §§13.1–13.6 and 14.13–14.15.
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §1.2; §1.1; §0.17; `ModularCurvesPartII`, §§13.1–13.6 and 14.13–14.15.
 
 ### 1.4 Family periods as trivialisations of an invertible module
 
@@ -2309,7 +2333,7 @@ This construction concerns ordinary elliptic modular families over `ℚ`. The un
 
 See [Ochiai](#ochiai), §1, pp. 114–116 (Hida's nearly ordinary Hecke algebra, condition (F) and the basic properties 1)–3) of the Hida deformation); [EPW](#epw), §2.3, Theorem 2.3.1, p. 10.
 
-This uses §0.17; §1.9; §1.1; §1.2; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module); `ModularCurvesPartII`, §17.2 (The Eichler–Shimura relation); `IntegralHeckeAndGaloisDeterminants`, §4.2 (finite-quotient witnesses and interpolation); `PadicMeasuresIwasawaAlgebras`, §§0.1 and 1 (measures and completed group algebras).
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §0.17; §1.9; §1.1; §1.2; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module); `ModularCurvesPartII`, §17.2 (The Eichler–Shimura relation); `IntegralHeckeAndGaloisDeterminants`, §4.2 (finite-quotient witnesses and interpolation); `PadicMeasuresIwasawaAlgebras`, §§0.1 and 1 (measures and completed group algebras).
 
 ### 4.2 The ordinary filtration of the big Galois representation at `p`
 
@@ -2333,7 +2357,7 @@ The modular-curve supplier provides the Jacobian and its ordinary special-fibre 
 
 See [Ochiai](#ochiai), §1, p. 116, basic properties 4)–5); [EPW](#epw), §2.3, Theorem 2.3.4(3), p. 13.
 
-This uses §4.1; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module).
+This uses ModularCurves §5.1a; ModularCurvesPartII §§13.2, 13.4; §4.1; `ModularCurvesPartII`, §13.5 (The modular Jacobian Tate module).
 
 ### 4.3 Greenberg and Bloch–Kato Selmer groups of the nearly ordinary deformation
 

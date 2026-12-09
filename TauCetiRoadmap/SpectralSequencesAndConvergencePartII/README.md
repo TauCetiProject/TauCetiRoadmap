@@ -1925,10 +1925,10 @@ dimension, and the resolutions of unbounded complexes with exact kernel or coker
 - `HomologicalComplex₂.rowFiltrationSpectralSequence`,
   `HomologicalComplex₂.columnFiltrationSpectralSequence`,
   `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso`
-  (`TauCeti/Algebra/Homology/SpectralSequence/Bicomplex.lean`), and
+  (`TauCeti/Algebra/Homology/SpectralSequence/Bicomplex/Basic.lean`), and
   `HomologicalComplex₂.quasiIso_total_map_of_rows`,
   `HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`
-  (`TauCeti/Algebra/Homology/TotalComplex.lean`): first-quadrant homological bicomplexes indexed by
+  (`TauCeti/Algebra/Homology/TotalComplex/Basic.lean`): first-quadrant homological bicomplexes indexed by
   `ℕ × ℕ` in an abelian category.
 - `TauCeti.ExactStructure.abelian` and `TauCeti.ExactStructure.abelian_conflation`
   (`TauCeti/CategoryTheory/Exact/Abelian.lean`): the exact structure of an abelian category whose
@@ -1960,7 +1960,7 @@ dimension, and the resolutions of unbounded complexes with exact kernel or coker
   `0 → ⊕_{p+q=m+1} H_p(K) ⊗ H_q(L) → H_{m+1}(K ⊗ L) → ⊕_{p+q=m} Tor₁(H_p K, H_q L) → 0`.
 - `CategoryTheory.ShortComplex.ShortExact.torOneIsoKernel` and
   `CategoryTheory.ShortComplex.ShortExact.isZero_Tor_add_two`
-  (`TauCeti/CategoryTheory/Monoidal/Tor.lean`): in a monoidal abelian category with
+  (`TauCeti/CategoryTheory/Monoidal/Tor/Basic.lean`): in a monoidal abelian category with
   `MonoidalPreadditive` and `HasProjectiveResolutions`, for a short exact sequence
   `0 → P₁ → P₀ → M → 0` with `P₁`, `P₀` projective, `Tor₁(X, M) ≅ ker(X ⊗ P₁ → X ⊗ P₀)` and
   `Tor_n(X, M) = 0` for `n ≥ 2`; the presentation is of the second variable, the one Mathlib's `Tor`
@@ -1976,7 +1976,7 @@ dimension, and the resolutions of unbounded complexes with exact kernel or coker
   `ℕᵒᵖ ⥤ C` whose transitions are epimorphisms, the projection to the first term of every limit
   cone is an epimorphism; an abelian replete category with countable products satisfies
   `CountableAB4Star`. `CategoryTheory.Functor.towerDifference`
-  (`TauCeti/CategoryTheory/Preadditive/TowerDifference.lean`): the map `1 − s` on `∏ Fₙ` whose
+  (`TauCeti/CategoryTheory/Preadditive/Tower/Difference.lean`): the map `1 − s` on `∏ Fₙ` whose
   cokernel is `lim¹`. Assumed: nothing beyond these; no instance of repleteness for `ModuleCat` is
   used from the pin, that being SpectralSequencesAndConvergence §7.2's.
 
