@@ -1,12 +1,12 @@
 # Roadmap: The dimensionless gap of the tight-binding discrete lattice alpha model
 
-**Summary.** This roadmap plans the formalization of ten connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`, and its identification with the Robertson ratio of discrete position `X` and transport `J = i (H X - X H)` in the fundamental mode on `ℂ^d`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`; (7) travel time on the lattice: crossing `n` sites at a speed `0 < v ≤ maxCurrent` takes at least `n` step times, with equality exactly at the speed limit; (8) the open cube `P_N □ P_N □ P_N`, its product sine eigenvectors, and the position–transport Robertson ratio `C_N(N)²` along each of its axes; (9) the parity sublattice of the open cube and the staggered cube, whose eigenvalues satisfy `|m| ≤ |E|`; and (10) the Z₂ lattice gauge field on a finite plaquette complex: the area law `⟨W(∂S)⟩ = tanh(β)^|S| = exp(-σ_β |S|)` with dimensionless string tension `σ_β = -log tanh β > 0` when there are no 3-cells, the high-temperature expansion, the `2 × 2` transfer matrix whose eigenvalue log-ratio is `σ_β`, and the uniform area law on the open box from a minimal-area bound. Every object is a finite discrete lattice: no continuum limit and no statement on `ℝ⁴` or Minkowski space is made, and the gaps are spectral gaps of finite matrices.
+**Summary.** This roadmap plans the formalization of ten connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`, and its identification with the Robertson ratio of discrete position `X` and transport `J = i (H X - X H)` in the fundamental mode on `ℂ^d`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; (6) the staggered mass `m S − t A_G` on a properly 2-coloured graph `G`, whose eigenvalues satisfy `|m| ≤ |E|`, with the open chain as an instance where equality is attained for odd `N`; (7) travel time on the lattice: crossing `n` sites at a speed `0 < v ≤ maxCurrent` takes at least `n` step times, with equality exactly at the speed limit; (8) the open cube `P_N □ P_N □ P_N`, its product sine eigenvectors, and the position–transport Robertson ratio `C_N(N)²` along each of its axes; (9) the parity sublattice of the open cube and the staggered cube, the second instance of the bound of (6); and (10) the Z₂ lattice gauge field on a finite plaquette complex: the area law `⟨W(∂S)⟩ = tanh(β)^|S| = exp(-σ_β |S|)` with dimensionless string tension `σ_β = -log tanh β > 0` when there are no 3-cells, the high-temperature expansion, the `2 × 2` transfer matrix whose eigenvalue log-ratio is `σ_β`, and the uniform area law on the open box from a minimal-area bound. Every object is a finite discrete lattice: no continuum limit and no statement on `ℝ⁴` or Minkowski space is made, and the gaps are spectral gaps of finite matrices.
 
 ## Conventions
 
 - **Open path chain, observables, and state.** On `ℓ²(Fin N)` (`EuclideanSpace ℝ (Fin N)`), `SimpleGraph.pathGraph N` is Mathlib's `N`-vertex path graph, `openChainAdj N = (SimpleGraph.pathGraph N).adjMatrix ℝ`, `openHamiltonian t N = (-t) • openChainAdj N`, `pathSinVec N j x = Real.sin (Real.pi * j / (N + 1) * (x + 1))`, `positionOp a N` is the diagonal multiplication operator `a (i + 1)`, `expectation A ψ = ⟪ψ, A ψ⟫`, `variance A ψ = expectation (A ^ 2) ψ - (expectation A ψ) ^ 2`, and `modeOneState N` is the normalized fundamental transport mode `pathSinVec N 1`.
 - **Tight-binding kinematics and velocity threshold.** For hopping `t : ℝ`, lattice spacing `a : ℝ`, and `N : ℕ` sites, `maxCurrent t a N = 2 * |a * t| * Real.cos (Real.pi / (N + 1))` (corresponding to `TightBindingChain.maxCurrent` in `PhyslibAlpha/CondensedMatter/TightBindingChain/Current/SpeedLimit.lean`), `tauStep t N = 1 / (2 * |t| * Real.cos (Real.pi / (N + 1)))`, and the band velocity threshold `TightBindingChain.threshold` is defined in `PhyslibAlpha/CondensedMatter/TightBindingChain/VelocityBand/Basic.lean`.
-- **Dimensionless constant `C_N(d)`.** `C_N(d)` is the energy–position uncertainty ratio of the maximal-current state on the `d`-site open chain, given here in closed form via `theta d = Real.pi / ((d : ℝ) + 1)`, `coherenceConstantSq d = 2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (((((d : ℝ) + 1) ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)`, and `coherenceConstant d = Real.sqrt (coherenceConstantSq d)`, together with `coherenceConstantInf = Real.sqrt (Real.pi ^ 2 / 3 - 2)`, `geometricGap d = coherenceConstant d - 1`, and `deltaInf = coherenceConstantInf - 1`.
+- **Dimensionless constant `C_N(d)`.** `C_N(d)` is given in closed form via `theta d = Real.pi / ((d : ℝ) + 1)`, `coherenceConstantSq d = 2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (((((d : ℝ) + 1) ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)`, and `coherenceConstant d = Real.sqrt (coherenceConstantSq d)`, together with `coherenceConstantInf = Real.sqrt (Real.pi ^ 2 / 3 - 2)`, `geometricGap d = coherenceConstant d - 1`, and `deltaInf = coherenceConstantInf - 1`. For `2 ≤ d`, 3.5 identifies `C_N(d)²` with the energy–position uncertainty ratio of the maximal-current state `maxCurrentVec d`.
 - **Lattice spectral gap, mass constant, and Mandelstam–Tamm ratio.** `mandelstamTammRatio d = 1 / coherenceConstantSq d`; `chainSpectralGap N = 2 * Real.cos (Real.pi / (N + 1)) - 2 * Real.cos (2 * Real.pi / (N + 1))`, `massConstantSq d = coherenceConstantSq d - 1`, and `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d)`.
 - **Staggered mass.** `pathSublattice N = Matrix.diagonal (fun x => (-1) ^ (x : ℕ))` is the sublattice sign of the path, and `staggeredPathHamiltonian t m N = m • pathSublattice N - t • openChainAdj N` is the open chain with staggered (Kogut–Susskind) mass `m`; for a Yukawa coupling `y` to a scalar field with vacuum expectation value `v`, `m = y * v`.
 
@@ -47,7 +47,7 @@ Define `stepTimeEnergyCost ħ τ = ħ / (2 * τ)` and `hoppingEnergyScale ħ t N
 
 ## Layer 3: Dimensionless constant `C_N(d)`, positivity for `d ≥ 4`, and asymptotic limit
 
-*Needs:* Layer 1 (`positionOp`, `modeOneState`, `variance`) and Mathlib (`Real.continuous_sinc`, `Real.pi_gt_three`).
+*Needs:* Layer 1 (`positionOp`, `modeOneState`, `variance`; 1.3 for 3.5), Layer 2 (`maxCurrent` for 3.4 and 3.5; 2.3 for 3.5) and Mathlib (`Real.continuous_sinc`, `Real.pi_gt_three`).
 
 ### 3.1 Saturation at `d = 2, 3`, mode-1 variance bridge, and closed form at `d = 4` (`coherenceConstantSq_two`, `coherenceConstantSq_three`, `coherenceConstantSq_four_eq`, `coherenceConstantSq_eq_variance`, `coherenceConstantSq_eq_one_iff`)
 
@@ -73,15 +73,15 @@ On `ℂ^d` let `x_d = X` be the position (`positionOpC a d`) and `p_d = J = i (H
 
 Prove:
 - `[X, J] = −i a² H`;
-- the Robertson relation in Dirac form, `⟨1|(ΔX)²|1⟩ ⟨1|(ΔJ)²|1⟩ ≥ ¼ |⟨1|[X, J]|1⟩|² = (a · maxCurrent t a d / 2)²`, using `H|1⟩ = −t λ₁(P_d)|1⟩` and `maxCurrent = |a t| λ₁(P_d)`;
+- for `2 ≤ d`, the Robertson relation in Dirac form, `⟨1|(ΔX)²|1⟩ ⟨1|(ΔJ)²|1⟩ ≥ ¼ |⟨1|[X, J]|1⟩|² = (a · maxCurrent t a d / 2)²`, using `H|1⟩ = −t λ₁(P_d)|1⟩` and `maxCurrent = |a t| λ₁(P_d)`;
 - for `2 ≤ d`, the ratio is the constant of 3.1–3.3: `⟨(ΔX)²⟩ ⟨(ΔJ)²⟩ = C_N(d)² · (a · maxCurrent / 2)²`.
 
-With 3.1, the Robertson bound is an equality exactly at `d = 2, 3`. This gives `C_N(d)` its meaning as the Robertson ratio of discrete position and transport in the fundamental mode. The general inequality is `QuantumFoundations` §4.2.
+With 3.1, for `a t ≠ 0` the Robertson bound is an equality exactly at `d = 2, 3` (at `a t = 0` both sides are `0` for every `d`). This gives `C_N(d)` its meaning as the Robertson ratio of discrete position and transport in the fundamental mode. The general inequality is `QuantumFoundations` §4.2.
 
 *Checks.*
 - `⟨1|J|1⟩ = 0`: a standing wave carries no current.
 - At `a = 1.3`, `t = 0.7`, the computed ratio `⟨(ΔX)²⟩⟨(ΔJ)²⟩ / ¼|⟨[X, J]⟩|²` matches the closed form `coherenceConstantSq d` to `10⁻¹⁴` for every `d = 2, …, 12`: `1, 1, (99 − 42√5)/5 = 1.017029…, 28/27 = 1.037037…, …`.
-- Sharpness: the bound is attained at `d = 2, 3` and strict for `d ≥ 4`.
+- Sharpness: for `a t ≠ 0`, the bound is attained at `d = 2, 3` and strict for `d ≥ 4`.
 - Exact values at `d = 4` in the fundamental mode of `ℂ⁴`, with `φ` the golden ratio of 1.3 (`√5 = 2φ − 1`, `φ² = φ + 1`):
   - `A(P_4)|1⟩ = φ|1⟩` and `⟨1|H|1⟩ = −φ t`;
   - `⟨1|X|1⟩ = 5a/2` and `⟨1|J|1⟩ = 0`;
@@ -89,20 +89,26 @@ With 3.1, the Robertson bound is an equality exactly at `d = 2, 3`. This gives `
   - `⟨(ΔX)²⟩ = a² (25 − 4√5)/20 = a² (29 − 8φ)/20` and `⟨(ΔJ)²⟩ = 3a² t² (5 − √5)/10 = 3a² t² (3 − φ)/5`;
   - the ratio is `(99 − 42√5)/5 = (141 − 84φ)/5 = coherenceConstantSq 4`, as in 3.1.
 - Negative control: `H X − X H` is real antisymmetric, so `⟨ψ|(H X − X H)|ψ⟩ = 0` for every real `ψ`. Only the factor `i` in `J = i (H X − X H)` makes the transport Hermitian, which is why the node is stated on `ℂ^d`.
+- Negative control: the bound needs `2 ≤ d`. At `d = 0` both variances are empty sums while `maxCurrent t a 0 = 2 |a t| cos π = −2 |a t|`, so at `a = t = 1` it reads `1 ≤ 0`. At `d = 1` it holds with both sides `0`.
 
-### 3.5 The velocity band of c (`uncertaintyDefect_pos_of_mem_velocityBand`, `velocityBand_eq_empty`, `maxCurrent_mem_velocityBand`, `three_div_two_mul_abs_le_speedThreshold`)
+*Source:* M. H. Al-Hashimi and U.-J. Wiese (2009), eq. (2.13) (`Δx Δv ≥ ½ |⟨∂²_p E⟩|`) and, for the lattice dispersion of eq. (3.10), eq. (3.11) (`Δx Δv ≥ (a²/2) |⟨E⟩|`): the position–velocity relation of `[X, J] = −i a² H` on the infinite lattice.
+
+### 3.5 The velocity band of c (`abs_diracExpect_currentOp_maxCurrentVec`, `diracVariance_mul_diracVariance_maxCurrentVec`, `uncertaintyDefect_pos_of_mem_velocityBand`, `velocityBand_eq_empty`, `maxCurrent_mem_velocityBand`, `three_div_two_mul_abs_le_speedThreshold`)
 
 On `ℂ^d`, write `u = H ψ − ⟨H⟩ ψ` and `w = X ψ − ⟨X⟩ ψ`. The uncertainty defect of energy and position in a unit vector `ψ` is the centered Gram defect `uncertaintyDefect t a d ψ = ‖u‖² ‖w‖² − |⟨u|w⟩|²`, which is `≥ 0` by Cauchy–Schwarz. It is zero exactly when the Robertson–Schrödinger relation of `H` and `X` is an equality.
 
 The unit vectors with zero defect form a compact set. Among them, the largest speed `|⟨ψ|J|ψ⟩|` is the threshold `v*` (`speedThreshold t a d`). The velocity band of `c`, the lattice speed limit `maxCurrent t a d`, is `velocityBand t a d = (v*, c]`.
 
+Write `maxCurrentVec d` for the maximal-current state `ψ_x = iˣ (modeOneVec d)_x`.
+
 Prove:
+- **The maximal-current state.** For `2 ≤ d`, `|⟨ψ|J|ψ⟩| = maxCurrent t a d` and `Var_ψ H · Var_ψ X = C_N(d)² · (a t cos θ_d)²` for `ψ = maxCurrentVec d`: this identifies `C_N(d)` with the energy–position uncertainty ratio of the maximal-current state, and so its defect is `(C_N(d)² − 1)(a t cos θ_d)²`. The third and fourth bullets rest on it.
 - **Entering the band forces a gap.** Every unit vector with `|⟨ψ|J|ψ⟩| ∈ velocityBand` has `0 < uncertaintyDefect`.
-- **No band at `d = 2, 3`.** There the maximal current state already has zero defect, so `velocityBand = ∅`: the speed limit is reached without a gap.
-- **The band opens at `d = 4`.** For `t ≠ 0`, `a ≠ 0` and `4 ≤ d`, `maxCurrent ∈ velocityBand`, that is `v* < c`.
+- **No band at `d = 2, 3`.** There the maximal-current state already has zero defect (by the first bullet and 3.1), so `velocityBand = ∅`: the speed limit is reached without a gap.
+- **The band opens at `d = 4`.** For `t ≠ 0`, `a ≠ 0` and `4 ≤ d`, `maxCurrent ∈ velocityBand`, that is `v* < c` (by the first bullet and 3.2).
 - **The golden-ratio window at `d = 4`.** `3/2 · |a t| ≤ v*`. With `c = φ |a t|` (1.3, 2.3), the band at `d = 4` lies in `(3/2 · |a t|, φ |a t|]`, of width at most `(φ − 3/2) |a t| ≈ 0.118 |a t|`.
 
-The band is the dynamical form of the gap of 3.1 and 5.2: it is empty exactly where `massConstantSq` vanishes (`d = 2, 3`) and non-empty from `d = 4` on.
+The band is the dynamical form of the gap of 3.1 and 5.2: for `2 ≤ d` and `t, a ≠ 0`, it is empty exactly where `massConstantSq` vanishes (`d = 2, 3`) and non-empty from `d = 4` on.
 
 *Checks.*
 - A site vector `|n⟩` has zero defect, since its position is sharp, and carries no current, so the zero-defect set is non-empty and `0 ≤ v*`.
@@ -155,15 +161,17 @@ With `mandelstamTammRatio d = 1 / coherenceConstantSq d`, the ratio `⟨J⟩² /
 
 ## Layer 6: Staggered mass and the Dirac gap
 
-*Needs:* 1.2 (at `j = (N + 1) / 2`, where `pathSinVec N j` is `1` at the vertex `0`), 6.1 (for 6.2 and 6.3), and Mathlib (`SimpleGraph.pathGraph_adj`, `SimpleGraph.transpose_adjMatrix`, `dotProduct_self_eq_zero`).
+*Needs:* `GraphSpectra` 1.1 (*Sign conjugation*, `signDiagonal_mul_lapMatrix_mul_signDiagonal`), 1.2 (at `j = (N + 1) / 2`, where `pathSinVec N j` is `1` at the vertex `0`), and Mathlib (`SimpleGraph.pathGraph_adj`, `SimpleGraph.transpose_adjMatrix`, `dotProduct_self_eq_zero`).
 
-### 6.1 Sublattice anticommutation (`pathSublattice_mul_self`, `pathSublattice_mul_adjMatrix`)
+For a finite simple graph `G` with a proper colouring `c : G.Coloring Bool`, `coloringSign c = Matrix.diagonal (fun x => if c x then -1 else 1)` is the sign matrix of `GraphSpectra` 1.1. The bound is stated once, for every such `G`; the open chain (here) and the open cube (Layer 9) are its two instances, at their parity colourings.
 
-Prove `pathSublattice N * pathSublattice N = 1` and `pathSublattice N * openChainAdj N = -(openChainAdj N * pathSublattice N)`: adjacent vertices of the path have opposite parity, so the chain is bipartite for every `N`.
+### 6.1 Sign anticommutation (`coloringSign_mul_adjMatrix`, `pathSublattice_mul_self`, `pathSublattice_mul_adjMatrix`)
 
-### 6.2 Gap bound (`staggeredPathHamiltonian_mulVec_dotProduct_self`, `abs_le_abs_of_staggeredPathHamiltonian_mulVec`)
+From `GraphSpectra` 1.1, `S L S = Q` with `S = coloringSign c`; since `S D S = D`, this is `S A_G S = −A_G`, that is `coloringSign c * G.adjMatrix ℝ = -(G.adjMatrix ℝ * coloringSign c)`. For the path, `pathSublattice N` is the sign matrix of the parity colouring, so `pathSublattice N * openChainAdj N = -(openChainAdj N * pathSublattice N)` is the instance; `pathSublattice N * pathSublattice N = 1` is a sanity check of the definitions.
 
-From 6.1, `‖staggeredPathHamiltonian t m N *ᵥ v‖² = m² ‖v‖² + t² ‖openChainAdj N *ᵥ v‖²`. Hence every eigenvalue `E` (with `v ≠ 0` and `staggeredPathHamiltonian t m N *ᵥ v = E • v`) satisfies `|m| ≤ |E|`: the open interval `(-|m|, |m|)` of width `2 |m|` carries no spectrum.
+### 6.2 Gap bound (`coloringSign_sub_adjMatrix_mulVec_dotProduct_self`, `abs_le_abs_of_coloringSign_sub_adjMatrix_mulVec`, `abs_le_abs_of_staggeredPathHamiltonian_mulVec`)
+
+From 6.1 and `S² = 1`, `(m S − t A_G)² = m² + t² A_G²`, so `‖(m S − t A_G) v‖² = m² ‖v‖² + t² ‖A_G v‖²`. Hence every eigenvalue `E` of `m • coloringSign c - t • G.adjMatrix ℝ` satisfies `|m| ≤ |E|`: the open interval `(-|m|, |m|)` of width `2 |m|` carries no spectrum. The bound for `staggeredPathHamiltonian t m N` is the instance at the parity colouring of `P_N`.
 
 ### 6.3 The bound `|m| ≤ |E|` is attained for odd `N` (`exists_staggeredPathHamiltonian_mulVec_abs_eq`)
 
@@ -187,7 +195,7 @@ For `1 ≤ n` and `0 < v ≤ maxCurrent t a N`, prove `n * tauStep t N = n * |a|
 
 ## Layer 8: The open cube as a Cartesian product of paths
 
-*Needs:* 1.2 and Mathlib (`SimpleGraph.boxProd`, `SimpleGraph.boxProd_adj`).
+*Needs:* 1.2, 3.4 (the operators `positionOpC`, `currentOp`, `modeOneVec` and the ratio, for 8.3) and Mathlib (`SimpleGraph.boxProd`, `SimpleGraph.boxProd_adj`).
 
 `openCubeGraph N = (P_N □ P_N) □ P_N` on `(Fin N × Fin N) × Fin N`, `openCubeAdj N` is its real adjacency matrix, and `cubeSinVec N i j k x = pathSinVec N i x₁ · pathSinVec N j x₂ · pathSinVec N k x₃`.
 
@@ -203,29 +211,31 @@ Prove `openCubeAdj 4 *ᵥ cubeSinVec 4 1 1 1 = (3 φ) • cubeSinVec 4 1 1 1` (s
 ### 8.3 Position and transport along the axes of the cube (`alongX_mul_alongY_comm`, `diracVariance_alongX_modeOne`)
 
 On `ℂ^(N³)`, put each chain operator on one axis: `alongX A = (A ⊗ 1) ⊗ 1`, and likewise `alongY` and `alongZ`. The cube's fundamental mode `cubeModeOneVec N` is the product of the three chain modes. Prove:
-- operators on different axes commute, so `x_d` and `p_d` of two different axes have no uncertainty relation;
+- operators on different axes commute, so `x_d` and `p_d` of two different axes have no uncertainty relation (`alongX_mul_alongY_comm`, a sanity check of the definitions);
 - along each axis, the cube's fundamental mode has the Robertson ratio `C_N(N)²` of 3.4.
 
 *Check:* at `N = 4` (Hilbert dimension `64`), `[alongX X, alongY J] = 0` and the ratio along `x` is `1.017029…`, the same as on the chain.
 
 ## Layer 9: Crystal sublattices of the open cube and the staggered cube
 
-*Needs:* Layer 8, and the argument of 6.1–6.2.
+*Needs:* Layer 8 and 6.1–6.2.
 
 `cubeSublattice N = Matrix.diagonal (fun x => (-1) ^ (x₁ + x₂ + x₃))` splits the cube into its even and odd sites, and `staggeredCubeHamiltonian t m N = m • cubeSublattice N - t • openCubeAdj N`.
 
 ### 9.1 Parity anticommutation (`cubeSublattice_mul_self`, `cubeSublattice_mul_openCubeAdj`)
 
-Prove `cubeSublattice N * cubeSublattice N = 1` (sanity check of the definitions) and `cubeSublattice N * openCubeAdj N = -(openCubeAdj N * cubeSublattice N)`: every edge of the cube changes one coordinate by `1`, so it changes the parity of `x₁ + x₂ + x₃`.
+`cubeSublattice N` is the sign matrix of the parity colouring of the cube: every edge of the cube changes one coordinate by `1`, so it changes the parity of `x₁ + x₂ + x₃`. Then `cubeSublattice N * openCubeAdj N = -(openCubeAdj N * cubeSublattice N)` is the instance of 6.1, and `cubeSublattice N * cubeSublattice N = 1` is a sanity check of the definitions.
 *Source:* Brouwer–Haemers (2012), §1.3.6 (*Bipartite graphs*): the spectrum of a bipartite graph is symmetric with respect to `0`; Proposition 3.4.1 gives the converse.
 
 ### 9.2 Bound for the staggered cube (`abs_le_abs_of_staggeredCubeHamiltonian_mulVec`)
 
-From 9.1, as in 6.2, prove that every eigenvalue `E` of `staggeredCubeHamiltonian t m N` satisfies `|m| ≤ |E|`.
+Every eigenvalue `E` of `staggeredCubeHamiltonian t m N` satisfies `|m| ≤ |E|`: the instance of 6.2 at the parity colouring of the cube.
 
 ## Layer 10: The Z₂ lattice gauge field on a finite plaquette complex
 
 *Needs:* nothing from Layers 1–9 except the transfer-matrix picture of Layer 4.
+
+*Source:* Wegner (1971) introduces the Z₂ lattice gauge model and Osterwalder–Seiler (1978) the area law at strong coupling; both are cited for the model only, without a locator. The statements of 10.1–10.4 are finite computations stated here.
 
 A finite plaquette complex is a pair of finite types `P` (plaquettes) and `L` (links) with an incidence `inc : P → L → ZMod 2`. A gauge configuration is `σ : L → ZMod 2`. Its plaquette variable is `plaqVar inc σ p = ∑ l, inc p l * σ l`. The Wilson weight is `z2Weight inc β σ = ∏ p, exp (β · (-1) ^ plaqVar inc σ p)`, with partition function `z2Partition inc β = ∑ σ, z2Weight inc β σ`. The boundary of a set of plaquettes `S` is `plaqBoundary inc S l = ∑ p ∈ S, inc p l`. The Wilson loop of `∂S` has expectation `⟨W(∂S)⟩_β = wilsonExpect inc β S`, and `stringTension β = -log (tanh β)`. Every object is a finite sum over a finite configuration space: no continuum limit is taken, and `stringTension β` is a dimensionless constant of the lattice.
 
@@ -235,7 +245,7 @@ If `σ ↦ plaqVar inc σ` is surjective, the plaquette variables are independen
 
 *Checks.*
 - Two plaquettes of a planar `2 × 1` rectangle (7 links, `plaqVar` surjective): `⟨W(∂S)⟩_β = tanh β` for one plaquette and `tanh(β)²` for both.
-- Negative control: on the six faces of a single cube, the product of the six plaquette variables is identically `0`, so `plaqVar` is not surjective. For `S` the six faces, `∂S = 0`, so `⟨W(∂S)⟩_β = 1 ≠ tanh(β)⁶`. Surjectivity is needed.
+- Negative control: on the six faces of a single cube, the sum of the six plaquette variables is identically `0` (each link lies in two faces), so `plaqVar` is not surjective. For `S` the six faces, `∂S = 0`, so `⟨W(∂S)⟩_β = 1 ≠ tanh(β)⁶`. Surjectivity is needed.
 
 ### 10.2 High-temperature expansion (`wilsonExpect_eq_highTempSum`)
 
@@ -263,9 +273,11 @@ On the open box `[0, A] × [0, B] × [0, C]`, prove:
 - every plaquette has at most `12` neighbours;
 - every `S` with the boundary of the flat `R × T` rectangle has `R T ≤ |S|`, by projecting chains to the plane, where `ZMod 2` 2-chains have no cycles.
 
-Hence the rectangular Wilson loop obeys `⟨W⟩_β ≤ (tanh β / t') ^ (R T) · (1 + a) ^ #{seeds}`, uniformly in the volume `A B C`.
+Hence the rectangular Wilson loop obeys `⟨W⟩_β ≤ (tanh β / t') ^ (R T) · (1 + a) ^ #{seeds}`, uniformly in the volume `A B C`. These three open-box statements are README targets only: `Suggested.lean` does not define the plaquette complex of the open box and states only the abstract bound `wilsonExpect_le_of_minArea`.
 
 ## Closing the model
+
+The *alpha model* of the title is the downstream roadmap `TightBindingAlphaModel`; this roadmap supplies its dimensionless gap.
 
 The model is closed by `TightBindingAlphaModel`, which consumes this roadmap and `HorizonThermodynamicsAndUnruh`; their objects are owned there and are not restated here.
 
@@ -276,21 +288,21 @@ The model is closed by `TightBindingAlphaModel`, which consumes this roadmap and
 
 ## Scope and ownership
 
-- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice, the Layer 5 objects `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, the Layer 6 staggered-mass chain (`pathSublattice`, `staggeredPathHamiltonian`), the 3.4 Dirac-form observables (`diracExpect`, `diracVariance`, `positionOpC`, `openHamiltonianC`, `currentOp`, `modeOneVec`), the 3.5 velocity band (`diracFluc`, `uncertaintyDefect`, `minUncertainty`, `speedThreshold`, `velocityBand`), the Layer 8 open cube (`openCubeGraph`, `openCubeAdj`, `cubeSinVec`, and the 8.3 axis embeddings `alongX`, `alongY`, `alongZ` with `cubeModeOneVec`) and the Layer 9 staggered cube (`cubeSublattice`, `staggeredCubeHamiltonian`).
-- 1.2 is the multiple by `-t` of the sine-eigenvector equation for the adjacency matrix of the path; `GraphSpectra` §2.6 derives `adjSpectrum_pathGraph` from those eigenvectors (`TauCeti.pathSinVec` and `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` in Tau Ceti's `PathGraph/AdjSpectrum.lean`).
+- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice, the Layer 5 objects `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, the Layer 6 staggered mass (`coloringSign`, `pathSublattice`, `staggeredPathHamiltonian`), the 3.4 Dirac-form observables (`diracExpect`, `diracVariance`, `positionOpC`, `openHamiltonianC`, `currentOp`, `modeOneVec`), the 3.5 maximal-current state `maxCurrentVec` and velocity band (`diracFluc`, `uncertaintyDefect`, `minUncertainty`, `speedThreshold`, `velocityBand`), the Layer 8 open cube (`openCubeGraph`, `openCubeAdj`, `cubeSinVec`, and the 8.3 axis embeddings `alongX`, `alongY`, `alongZ` with `cubeModeOneVec`) and the Layer 9 staggered cube (`cubeSublattice`, `staggeredCubeHamiltonian`).
+- 1.2 is the multiple by `-t` of the sine-eigenvector equation for the adjacency matrix of the path; `GraphSpectra` 2.6 plans those sine eigenvectors in its route to `adjSpectrum_pathGraph`.
 - Full operator-level velocity-band threshold (`TightBindingChain.threshold`), speed-limit (`TightBindingChain.maxCurrent`), Mandelstam–Tamm current bounds, and the prior formalization of `C_N(d)` are in `leanprover-community/physlib` under `PhyslibAlpha/CondensedMatter/TightBindingChain/`:
   - `VelocityBand/Basic.lean` (`TightBindingChain.threshold`)
   - `Current/SpeedLimit.lean` (`TightBindingChain.maxCurrent`)
   - `MaxCurrentState/MandelstamTamm.lean`
   - `MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`)
   - `MaxCurrentState/LongChainMonotonicity.lean` (`uncertaintyRatioSqForm_strictMonoOn`)
-  - `MaxCurrentState/LongChainLimit.lean` (`uncertaintyRatio_sq_eq_uncertaintyRatioSqForm` for `N ≥ 2` — external to this roadmap, identifying `C_N(d)` with the energy–position uncertainty ratio — `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)
+  - `MaxCurrentState/LongChainLimit.lean` (`uncertaintyRatio_sq_eq_uncertaintyRatioSqForm` for `N ≥ 2`, the prior formalization of the identification stated here in 3.5; `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)
 - This roadmap also owns the Layer 10 Z₂ objects (`z2Sign`, `plaqVar`, `plaqBoundary`, `z2Weight`, `z2Partition`, `wilsonExpect`, `stringTension`, `highTempSum`, `PlaqAdj`, `IsSeed`, `z2Transfer`). They are finite sums over finite configuration spaces; no continuum gauge theory is formalized.
 - *Consumers:* `TightBindingAlphaModel` 1.1 (its `CM` is `massConstantSq` of 5.2).
 
 ## References
 
-- M. H. Al-Hashimi and U.-J. Wiese, *Minimal position-velocity uncertainty wave packets in relativistic and non-relativistic quantum mechanics*, Ann. Phys. 324 (2009), no. 12, 2599–2621, DOI `10.1016/j.aop.2009.09.001` (minimal position–velocity uncertainty on the lattice, 3.5).
+- M. H. Al-Hashimi and U.-J. Wiese, *Minimal position-velocity uncertainty wave packets in relativistic and non-relativistic quantum mechanics*, Ann. Phys. 324 (2009), no. 12, 2599–2621, DOI `10.1016/j.aop.2009.09.001`, eqs. (2.13), (3.10), (3.11) (the position–velocity relation on the lattice, 3.4).
 - J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, DOI `10.1103/PhysRevD.11.395`.
 - F. J. Wegner, *Duality in generalized Ising models and phase transitions without local order parameters*, J. Math. Phys. 12 (1971), no. 10, 2259–2272, DOI `10.1063/1.1665530` (the Z₂ lattice gauge model of Layer 10).
 - K. Osterwalder and E. Seiler, *Gauge field theories on a lattice*, Ann. Phys. 110 (1978), no. 2, 440–471, DOI `10.1016/0003-4916(78)90039-8` (the area law at strong coupling, Layer 10).

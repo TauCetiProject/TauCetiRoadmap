@@ -7,6 +7,11 @@ public import Mathlib
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 definitions and theorems against Mathlib, with proofs left as `sorry`.
+
+The open-box statements of `README.md` 10.4 (at most `12` neighbours per plaquette, the minimal
+area `R T` of the flat rectangle, and the resulting uniform bound) are README targets only: the
+plaquette complex of the open box is not defined in this file, which states only the abstract
+bound `wilsonExpect_le_of_minArea`.
 -/
 
 @[expose] public section
@@ -228,8 +233,9 @@ theorem positionOpC_mul_currentOp_sub (t a : ℝ) (d : ℕ) :
   sorry
 
 /-- `README.md`, Layer 3, `3.4`: Robertson for discrete position and transport in the fundamental
-mode, `⟨(ΔX)²⟩ ⟨(ΔJ)²⟩ ≥ ¼ |⟨[X, J]⟩|² = (a · maxCurrent / 2)²`. -/
-theorem robertson_position_current_modeOne (t a : ℝ) (d : ℕ) :
+mode, `⟨(ΔX)²⟩ ⟨(ΔJ)²⟩ ≥ ¼ |⟨[X, J]⟩|² = (a · maxCurrent / 2)²`, for `2 ≤ d`. (At `d = 0` the
+right side is an empty sum while `maxCurrent t a 0 = -2 |a t|`, so the bound fails there.) -/
+theorem robertson_position_current_modeOne {d : ℕ} (hd : 2 ≤ d) (t a : ℝ) :
     (a * maxCurrent t a d / 2) ^ 2 ≤
       diracVariance (positionOpC a d) (modeOneVec d) *
         diracVariance (currentOp t a d) (modeOneVec d) := by
@@ -241,6 +247,24 @@ theorem diracVariance_mul_diracVariance_modeOne {d : ℕ} (hd : 2 ≤ d) (t a : 
     diracVariance (positionOpC a d) (modeOneVec d) *
         diracVariance (currentOp t a d) (modeOneVec d) =
       coherenceConstantSq d * (a * maxCurrent t a d / 2) ^ 2 := by
+  sorry
+
+/-- The maximal-current state `ψ_x = iˣ (modeOneVec d)_x` on `ℂ^d`. -/
+noncomputable def maxCurrentVec (d : ℕ) : Fin d → ℂ :=
+  fun x => Complex.I ^ (x : ℕ) * modeOneVec d x
+
+/-- `README.md`, Layer 3, `3.5`: the maximal-current state carries the lattice speed limit. -/
+theorem abs_diracExpect_currentOp_maxCurrentVec {d : ℕ} (hd : 2 ≤ d) (t a : ℝ) :
+    |(diracExpect (currentOp t a d) (maxCurrentVec d)).re| = maxCurrent t a d := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.5`: in the maximal-current state the energy–position variance
+product is `C_N(d)² · (a t cos θ_d)²`; this identifies `C_N(d)` with the energy–position
+uncertainty ratio of that state. -/
+theorem diracVariance_mul_diracVariance_maxCurrentVec {d : ℕ} (hd : 2 ≤ d) (t a : ℝ) :
+    diracVariance (openHamiltonianC t d) (maxCurrentVec d) *
+        diracVariance (positionOpC a d) (maxCurrentVec d) =
+      coherenceConstantSq d * (a * t * Real.cos (theta d)) ^ 2 := by
   sorry
 
 /-- The fluctuation `A ψ - ⟨ψ|A|ψ⟩ ψ` of an observable `A` in a vector `ψ`. -/
@@ -397,6 +421,37 @@ theorem one_sub_mandelstamTammRatio {d : ℕ} (hC : coherenceConstantSq d ≠ 0)
 
 /-! ## Layer 6: Staggered mass and the Dirac gap -/
 
+section Coloring
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+
+/-- The diagonal sign matrix of a proper `2`-colouring `c`, as in `GraphSpectra` 1.1. -/
+def coloringSign (c : G.Coloring Bool) : Matrix V V ℝ :=
+  Matrix.diagonal fun x => if c x then -1 else 1
+
+/-- `README.md`, Layer 6, `6.1`: the sign matrix of a proper `2`-colouring anticommutes with the
+adjacency matrix (from `GraphSpectra` 1.1, `signDiagonal_mul_lapMatrix_mul_signDiagonal`). -/
+theorem coloringSign_mul_adjMatrix (c : G.Coloring Bool) :
+    coloringSign c * G.adjMatrix ℝ = -(G.adjMatrix ℝ * coloringSign c) := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.2`: `‖(m S - t A) v‖² = m² ‖v‖² + t² ‖A v‖²`. -/
+theorem coloringSign_sub_adjMatrix_mulVec_dotProduct_self (c : G.Coloring Bool) (t m : ℝ)
+    (v : V → ℝ) :
+    ((m • coloringSign c - t • G.adjMatrix ℝ) *ᵥ v) ⬝ᵥ
+        ((m • coloringSign c - t • G.adjMatrix ℝ) *ᵥ v) =
+      m ^ 2 * (v ⬝ᵥ v) + t ^ 2 * ((G.adjMatrix ℝ *ᵥ v) ⬝ᵥ (G.adjMatrix ℝ *ᵥ v)) := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.2`: on a properly `2`-coloured graph, every eigenvalue `E` of the
+staggered Hamiltonian `m S - t A` satisfies `|m| ≤ |E|`. -/
+theorem abs_le_abs_of_coloringSign_sub_adjMatrix_mulVec (c : G.Coloring Bool) {t m E : ℝ}
+    {v : V → ℝ} (hv : v ≠ 0) (hE : (m • coloringSign c - t • G.adjMatrix ℝ) *ᵥ v = E • v) :
+    |m| ≤ |E| := by
+  sorry
+
+end Coloring
+
 /-- The sublattice sign matrix `diagonal ((-1) ^ x)` of the path. -/
 noncomputable def pathSublattice (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.diagonal fun x => (-1) ^ (x : ℕ)
@@ -405,22 +460,20 @@ noncomputable def pathSublattice (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
 noncomputable def staggeredPathHamiltonian (t m : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
   m • pathSublattice N - t • openChainAdj N
 
-/-- `README.md`, Layer 6, `6.1`: the sublattice sign squares to the identity. -/
+/-- `README.md`, Layer 6, `6.1` (sanity check of the definitions): the sublattice sign squares
+to the identity. -/
 theorem pathSublattice_mul_self (N : ℕ) : pathSublattice N * pathSublattice N = 1 := by
   sorry
 
-/-- `README.md`, Layer 6, `6.1`: the sublattice sign anticommutes with the path adjacency. -/
+/-- `README.md`, Layer 6, `6.1`: the sublattice sign anticommutes with the path adjacency (the
+instance of `coloringSign_mul_adjMatrix` at the parity colouring of `P_N`). -/
 theorem pathSublattice_mul_adjMatrix (N : ℕ) :
     pathSublattice N * openChainAdj N = -(openChainAdj N * pathSublattice N) := by
   sorry
 
-/-- `README.md`, Layer 6, `6.2`: `‖(m S - t A) v‖² = m² ‖v‖² + t² ‖A v‖²`. -/
-theorem staggeredPathHamiltonian_mulVec_dotProduct_self (t m : ℝ) (N : ℕ) (v : Fin N → ℝ) :
-    (staggeredPathHamiltonian t m N *ᵥ v) ⬝ᵥ (staggeredPathHamiltonian t m N *ᵥ v) =
-      m ^ 2 * (v ⬝ᵥ v) + t ^ 2 * ((openChainAdj N *ᵥ v) ⬝ᵥ (openChainAdj N *ᵥ v)) := by
-  sorry
-
-/-- `README.md`, Layer 6, `6.2`: every eigenvalue `E` satisfies `|m| ≤ |E|`. -/
+/-- `README.md`, Layer 6, `6.2`: every eigenvalue `E` of the staggered path satisfies
+`|m| ≤ |E|` (the instance of `abs_le_abs_of_coloringSign_sub_adjMatrix_mulVec` at the parity
+colouring of `P_N`). -/
 theorem abs_le_abs_of_staggeredPathHamiltonian_mulVec {t m E : ℝ} {N : ℕ} {v : Fin N → ℝ}
     (hv : v ≠ 0) (hE : staggeredPathHamiltonian t m N *ᵥ v = E • v) : |m| ≤ |E| := by
   sorry
@@ -500,7 +553,8 @@ noncomputable def alongZ {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) :
 noncomputable def cubeModeOneVec (N : ℕ) : (Fin N × Fin N) × Fin N → ℂ :=
   fun x => modeOneVec N x.1.1 * modeOneVec N x.1.2 * modeOneVec N x.2
 
-/-- `README.md`, Layer 8, `8.3`: operators on different axes of the cube commute. -/
+/-- `README.md`, Layer 8, `8.3` (sanity check of the definitions): operators on different axes
+of the cube commute. -/
 theorem alongX_mul_alongY_comm {N : ℕ} (A B : Matrix (Fin N) (Fin N) ℂ) :
     alongX A * alongY B = alongY B * alongX A := by
   sorry
@@ -531,13 +585,15 @@ theorem cubeSublattice_mul_self (N : ℕ) : cubeSublattice N * cubeSublattice N 
   sorry
 
 /-- `README.md`, Layer 9, `9.1`: every edge of the cube changes the parity of `x₁ + x₂ + x₃`, so
-the sublattice sign anticommutes with the cube adjacency. -/
+the sublattice sign anticommutes with the cube adjacency (the instance of
+`coloringSign_mul_adjMatrix` at the parity colouring of the cube). -/
 theorem cubeSublattice_mul_openCubeAdj (N : ℕ) :
     cubeSublattice N * openCubeAdj N = -(openCubeAdj N * cubeSublattice N) := by
   sorry
 
 /-- `README.md`, Layer 9, `9.2`: every eigenvalue `E` of the staggered cube satisfies
-`|m| ≤ |E|`. -/
+`|m| ≤ |E|` (the instance of `abs_le_abs_of_coloringSign_sub_adjMatrix_mulVec` at the parity
+colouring of the cube). -/
 theorem abs_le_abs_of_staggeredCubeHamiltonian_mulVec {t m E : ℝ} {N : ℕ}
     {v : (Fin N × Fin N) × Fin N → ℝ} (hv : v ≠ 0)
     (hE : staggeredCubeHamiltonian t m N *ᵥ v = E • v) : |m| ≤ |E| := by
