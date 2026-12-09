@@ -10,7 +10,7 @@ public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Orientation.Basic
 public import TauCeti.Topology.CWComplex.Classical.CWType
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
-public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar
+public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.GeometricStructure.Basic
 public import TauCeti.Geometry.Manifold.Instances.LensSpace
 public import TauCeti.Geometry.Manifold.ConnectedSum.Prime
