@@ -972,9 +972,18 @@ of infinite index, which do not cover `X_*(S°)`. Then `Z_G(S°)⊆Z_G(λ)`, bot
 `P_G(λ)`, hence connected reductive, so the two are equal. Closures commute with field extension
 because the ideal of functions vanishing on a set of `F`-points is defined over `F`, identity
 components because `S°` is geometrically connected, and centralizers because they are cut out by
-equations over `F`. *Needs:* §3.5; ReductiveGroups Layers 3, 4 and 7 (closed subgroup schemes and
-identity components, with their base change; diagonalizable groups `D(M)`; maximal tori, roots and
-the Levi subgroup `Z_G(λ)` of a cocharacter); Tau Ceti `TauCeti.HopfAlgebra.IsSemisimplePoint`.
+equations over `F`. (KMPS22 §2.1.5, pp.22–23, for a sufficiently divisible power of Frobenius; the
+exact exponent `e`, the groups `S_n` and the compatibility with field extension are not in the
+source.) *Needs:* §3.5; ReductiveGroups Layers 3, 4 and 7 (closed subgroup schemes and identity
+components, with their base change; diagonalizable groups `D(M)`; maximal tori, roots and the Levi
+subgroup `Z_G(λ)` of a cocharacter); Tau Ceti `TauCeti.HopfAlgebra.IsSemisimplePoint`, Cartier's
+theorem `TauCeti.smoothCommHopfAlgProperty_of_charZero`, the smoothness and Lie algebra of the
+centralizer of a diagonalizable subgroup
+(`BialgHom.smoothCommHopfAlgProperty_quotient_centralizerHopfIdeal`,
+`BialgHom.lieSubalgebra_centralizerHopfIdeal_toSubmodule`,
+`BialgHom.lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_toSubmodule`) and
+`BialgHom.leviDefiningHopfIdeal_eq_centralizerHopfIdeal` (the dynamic Levi `Z_G(λ)` is the
+centralizer of `λ`).
 
 **Checks.**
 
@@ -1791,6 +1800,20 @@ roadmap.
 - `TauCeti.splitTorusCommHopfAlgProperty` and `TauCeti.torusCommHopfAlgProperty`
   (`TauCeti/Algebra/AlgebraicGroup/Torus/Basic.lean`): split tori of finite rank, rank zero included,
   and tori as the finite-type Hopf algebras that become split over an algebraic closure.
+- `TauCeti.smoothCommHopfAlgProperty_of_charZero` (`TauCeti/Algebra/AlgebraicGroup/Smooth/CharZero.lean`):
+  Cartier's theorem, a finite-type commutative Hopf algebra over a field of characteristic zero is
+  smooth. `BialgHom.smoothCommHopfAlgProperty_quotient_centralizerHopfIdeal`
+  (`…/DiagonalizableGroup/Centralizer/Smooth.lean`): the centralizer of a diagonalizable subgroup
+  `D(X)` of a smooth affine group of finite type is smooth.
+  `BialgHom.lieSubalgebra_centralizerHopfIdeal_toSubmodule` and
+  `BialgHom.lieSubalgebra_centralizerHopfIdeal_mapDomainBialgHom_comp_toSubmodule`
+  (`…/DiagonalizableGroup/Centralizer/Tangent.lean`): when the cotangent space of `G` at the identity
+  is finite projective, the Lie algebra of the centralizer of `D(X)` is the trivial weight space of
+  `D(X)`, and for the composite `D(Y)→D(X)→G` given by `q : X→Y` it is the sum of the weight spaces
+  of `D(X)` over the kernel of `q`.
+  `BialgHom.leviDefiningHopfIdeal_eq_centralizerHopfIdeal` (`…/Dynamic/Levi/Centralizer.lean`): the
+  dynamic Levi `Z_G(λ)` of a cocharacter is the scheme-theoretic centralizer of `λ`. §3.9 uses them
+  for the smoothness and Lie-algebra steps of its route.
 - `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`
   (`TauCeti/Algebra/AlgebraicGroup/Representation/ExteriorStabilizer/Character.lean`): Chevalley's
   line-stabilizer theorem, used by ReductiveGroups Layer 10B and not restated here.
