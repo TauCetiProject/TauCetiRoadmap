@@ -14,7 +14,8 @@ states, each admitted with `sorry`, Brown's lemma and the saturation of the weak
 functors exist, are characterized on cofibrant objects and are absolute (§1.1.2), and a Quillen
 adjunction induces an adjunction of derived functors (§2.1.3); pushouts of weak equivalences between
 cofibrant objects along cofibrations, homotopy cocartesian pushout squares, and left properness when
-every object is cofibrant (§3.3.2); the accessibility of the weak equivalences (§4.1.3); Smith's
+every object is cofibrant (§3.3.2); the accessibility of the weak equivalences of a combinatorial
+model category (§4.1.3); Smith's
 theorem, with a small set generating the trivial cofibrations (§4.2.2); the acyclicity theorem for
 right- and left-induced structures (§5.1.2); and the projective and injective model structures
 (§6.1.2). It also states the equivalence of left and right Quillen functors in an adjunction
@@ -112,15 +113,21 @@ theorem isLeftDerivedFunctor_comp_of_isLeftQuillen (F : C ⥤ D) [IsLeftQuillen 
   sorry
 
 /-- A Quillen adjunction has a total left derived functor of its left adjoint and a total right
-derived functor of its right adjoint, and they are adjoint. (README §2.1.3; Cisinski, Thm 2.3.9;
-Hovey, Lemma 1.3.10.) -/
+derived functor of its right adjoint, and they are adjoint by an adjunction whose unit and counit
+are compatible with those of `adj`, as for Mathlib's `Adjunction.derived'`. (README §2.1.3;
+Cisinski, Thm 2.3.9; Hovey, Lemma 1.3.10.) -/
 theorem exists_derived_adjunction {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [IsLeftQuillen F]
     {HC : Type u''} [Category.{v''} HC] {HD : Type u'''} [Category.{v'''} HD] (LC : C ⥤ HC)
     [LC.IsLocalization (weakEquivalences C)] (LD : D ⥤ HD)
     [LD.IsLocalization (weakEquivalences D)] :
     ∃ (LF : HC ⥤ HD) (RG : HD ⥤ HC) (α : LC ⋙ LF ⟶ F ⋙ LD) (β : G ⋙ LC ⟶ LD ⋙ RG),
       LF.IsLeftDerivedFunctor α (weakEquivalences C) ∧
-        RG.IsRightDerivedFunctor β (weakEquivalences D) ∧ Nonempty (LF ⊣ RG) := by
+        RG.IsRightDerivedFunctor β (weakEquivalences D) ∧
+        ∃ adj' : LF ⊣ RG,
+          (∀ X : C, adj'.unit.app (LC.obj X) ≫ RG.map (α.app X) =
+            LC.map (adj.unit.app X) ≫ β.app (F.obj X)) ∧
+          ∀ Y : D, LF.map (β.app Y) ≫ adj'.counit.app (LD.obj Y) =
+            α.app (G.obj Y) ≫ LD.map (adj.counit.app Y) := by
   sorry
 
 end Quillen
@@ -217,16 +224,20 @@ variable (C : Type u) [Category.{v} C] [ModelCategory C]
 def weakEquivalencesArrow : ObjectProperty (CategoryTheory.Arrow C) := fun f ↦
   weakEquivalences C f.hom
 
-/-- In an accessible model category the weak equivalences form an accessible full subcategory of the
-arrow category. (README §4.1.3; Rosický, Rem. 5.2 (2); HTT, Cor. A.2.6.8.) -/
-theorem isAccessibleCategory_weakEquivalencesArrow [IsAccessibleModel.{w} C] :
+/-- In a combinatorial model category, with generating sets `I` and `J`, the weak equivalences form
+an accessible full subcategory of the arrow category. (README §4.1.3; HTT, Cor. A.2.6.8.) -/
+theorem isAccessibleCategory_weakEquivalencesArrow [IsLocallyPresentable.{w} C]
+    (I J : MorphismProperty C) [I.IsSmall.{w}] [J.IsSmall.{w}] (hI : cofibrations C = I.rlp.llp)
+    (hJ : trivialCofibrations C = J.rlp.llp) :
     IsAccessibleCategory.{w} (weakEquivalencesArrow C).FullSubcategory := by
   sorry
 
-/-- In an accessible model category the weak equivalences form an accessibly embedded full
-subcategory of the arrow category. (README §4.1.3; Rosický, Rem. 5.2 (2); HTT, Cor. A.2.6.8.) -/
+/-- In a combinatorial model category, with generating sets `I` and `J`, the weak equivalences form
+an accessibly embedded full subcategory of the arrow category. (README §4.1.3; HTT,
+Cor. A.2.6.8.) -/
 theorem exists_isClosedUnderCardinalFilteredColimits_weakEquivalencesArrow
-    [IsAccessibleModel.{w} C] :
+    [IsLocallyPresentable.{w} C] (I J : MorphismProperty C) [I.IsSmall.{w}] [J.IsSmall.{w}]
+    (hI : cofibrations C = I.rlp.llp) (hJ : trivialCofibrations C = J.rlp.llp) :
     ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular),
       (weakEquivalencesArrow C).IsClosedUnderCardinalFilteredColimits κ := by
   sorry
