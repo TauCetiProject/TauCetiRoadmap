@@ -1012,7 +1012,7 @@ g₀,₀=0 by ν↦−ν, whereas g₁/₆,₀ begins (1/6)exp(πiτ/36). The op
 
 ### 7.1 negative-cone and isotropic-boundary data
 
-Define negative-cone and isotropic-boundary data as follows. Let r≥1 and let A be an integral symmetric nonsingular r×r matrix with exactly one negative eigenvalue. Put Q(x)=xᵀAx/2 and B(x,y)=xᵀAy, and fix c₀ with Q(c₀)<0. A cone datum is either a real c with Q(c)<0 and B(c,c₀)<0, or a primitive integral c with Q(c)=0 and B(c,c₀)<0. Set R(c)=ℝʳ in the first case, and R(c)={a:B(c,a)∉ℤ} in the second. Positive rescaling of negative data and simultaneous integral isometry transport preserve admissibility; primitive boundary representatives are transported as integral vectors. (Zwegers2002, Definition 2.1 and preceding domains, pp. 25–27, lines 1275–1347; Zwegers2002 line 1275.)
+Define negative-cone and isotropic-boundary data as follows. Let r≥1 and let A be an integral symmetric nonsingular r×r matrix with exactly one negative eigenvalue. Put Q(x)=xᵀAx/2 and B(x,y)=xᵀAy, and fix c₀ with Q(c₀)<0. A cone datum is either a real c with Q(c)<0 and B(c,c₀)<0, or a primitive integral c with Q(c)=0 and B(c,c₀)<0. Set R(c)=ℝʳ in the first case, and R(c)={a:B(c,a)∉ℤ} in the second. Positive rescaling of negative data and simultaneous integral isometry transport preserve admissibility; primitive boundary representatives are transported as integral vectors. (Zwegers2002, Definition 2.1 and preceding domains, pp. 25–27.)
 
 The public laws are:
 
@@ -1034,7 +1034,7 @@ For the proof, use the signature to identify the two negative components through
 
 ### 7.2 the ordered indefinite theta kernel
 
-Define the ordered indefinite theta kernel as follows. For ordered cone data c₁,c₂, τ∈ℍ, a∈R(c₁)∩R(c₂), b∈ℝʳ, define ρ_c(ν;τ)=E(B(c,ν)√y/√(−Q(c))) for negative c and sgn(B(c,ν)) for boundary c. Put Θ^(c₁,c₂)_(a,b)=Σ_(ν∈a+ℤʳ)(ρ_c₁−ρ_c₂)(ν;τ)e(Q(ν)τ+B(ν,b)). Also define Θ_A(z;τ)=exp(−2πiQ(a)τ−2πiB(a,b))Θ_(a,b) for z=aτ+b, a,b real. These are analytic sums on the stated domain, not uncompleted divergent lattice series. (Zwegers2002, Definition 2.1, pp. 26–27, lines 1311–1347; Zwegers2002 line 1311.)
+Define the ordered indefinite theta kernel as follows. For ordered cone data c₁,c₂, τ∈ℍ, a∈R(c₁)∩R(c₂), b∈ℝʳ, define ρ_c(ν;τ)=E(B(c,ν)√y/√(−Q(c))) for negative c and sgn(B(c,ν)) for boundary c. Put Θ^(c₁,c₂)_(a,b)=Σ_(ν∈a+ℤʳ)(ρ_c₁−ρ_c₂)(ν;τ)e(Q(ν)τ+B(ν,b)). Also define Θ_A(z;τ)=exp(−2πiQ(a)τ−2πiB(a,b))Θ_(a,b) for z=aτ+b, a,b real. These are analytic sums on the stated domain, not uncompleted divergent lattice series. (Zwegers2002, Definition 2.1, pp. 26–27.)
 
 The public laws are:
 
@@ -1055,7 +1055,7 @@ For the proof, define the native sum of the displayed kernel. Reindexing and poi
 
 ### 7.3 convergence through the isotropic boundary
 
-Prove convergence through the isotropic boundary with the following hypotheses. The series in 7.2 is absolutely convergent on its full domain, including either or both primitive isotropic boundary data. On compact subsets staying inside that domain it has a summable majorant for the derivatives needed in τ and negative cone variables. For Q(c)<0 the form Q_c(ν)=Q(ν)−B(c,ν)²/(2Q(c)) is positive definite. For independent c₁,c₂ with Q(c₁)<0 and Q(c₂)<0 in the chosen component, Q⁺=Q+B(c₁,c₂)B(c₁,·)B(c₂,·)/(4Q(c₁)Q(c₂)−B(c₁,c₂)²) is positive definite. Boundary limits from negative vectors hold locally on the admissible characteristic domain. (Zwegers2002, Proposition 2.4, Lemmas 2.5–2.6, pp. 27–32, lines 1351–1632; Proposition 2.7(5), boundary limits; Zwegers2002 line 1351.)
+Prove convergence through the isotropic boundary with the following hypotheses. The series in 7.2 is absolutely convergent on its full domain, including either or both primitive isotropic boundary data. On compact subsets staying inside that domain it has a summable majorant for the derivatives needed in τ and negative cone variables. For Q(c)<0 the form Q_c(ν)=Q(ν)−B(c,ν)²/(2Q(c)) is positive definite. For independent c₁,c₂ with Q(c₁)<0 and Q(c₂)<0 in the chosen component, Q⁺=Q+B(c₁,c₂)B(c₁,·)B(c₂,·)/(4Q(c₁)Q(c₂)−B(c₁,c₂)²) is positive definite. Boundary limits from negative vectors hold locally on the admissible characteristic domain. (Zwegers2002, Proposition 2.4, Lemmas 2.5–2.6, pp. 27–32; Proposition 2.7(5), boundary limits.)
 
 The public laws are:
 
@@ -1076,7 +1076,7 @@ For the proof, split E into its sign term minus its β-tail. Positive definitene
 
 ### 7.4 characteristic transformation laws
 
-Prove characteristic transformation laws with the following hypotheses. For λ∈ℤʳ and μ∈A⁻¹ℤʳ, Θ_(a+λ,b)=Θ_(a,b), Θ_(a,b+μ)=e(B(a,μ))Θ_(a,b), and Θ_(−a,−b)=−Θ_(a,b). Write v=A⁻¹diag(A). Then Θ_(a,b)(τ+1)=exp(−2πiQ(a)−πiB(v,a))Θ_(a,a+b+v/2)(τ). If both a and b belong to R(c₁)∩R(c₂), Θ_(a,b)(−1/τ)=i(−iτ)^(r/2)e(B(a,b))/√(−det A)·Σ_(p∈A⁻¹ℤʳ/ℤʳ)Θ_(b+p,−a)(τ). These laws retain the diagonal correction for odd A. (Zwegers2002, Proposition 2.7 and Corollary 2.9, pp. 32–42, especially lines 2308–2317; Zwegers2002 line 2308.)
+Prove characteristic transformation laws with the following hypotheses. For λ∈ℤʳ and μ∈A⁻¹ℤʳ, Θ_(a+λ,b)=Θ_(a,b), Θ_(a,b+μ)=e(B(a,μ))Θ_(a,b), and Θ_(−a,−b)=−Θ_(a,b). Write v=A⁻¹diag(A). Then Θ_(a,b)(τ+1)=exp(−2πiQ(a)−πiB(v,a))Θ_(a,a+b+v/2)(τ). If both a and b belong to R(c₁)∩R(c₂), Θ_(a,b)(−1/τ)=i(−iτ)^(r/2)e(B(a,b))/√(−det A)·Σ_(p∈A⁻¹ℤʳ/ℤʳ)Θ_(b+p,−a)(τ). These laws retain the diagonal correction for odd A. (Zwegers2002, Proposition 2.7 and Corollary 2.9, pp. 32–42.)
 
 The public laws are:
 
@@ -1097,7 +1097,7 @@ For the proof, reindex for shifts and use nᵀAn≡diag(A)·n modulo 2 for T. Fo
 
 ### 7.5 finite orthogonal factorization of corrections
 
-Prove finite orthogonal factorization of corrections with the following hypotheses. For any integral c with Q(c)<0, split a+ℤʳ into cosets μ₀+ξ+nc, where ξ∈c⊥∩ℤʳ and 0≤B(c,μ₀)/(2Q(c))<1. There are finitely many representatives μ₀ modulo ℤc+(c⊥∩ℤʳ). The signed β-correction Σ_(ν∈a+ℤʳ)sgn(B(c,ν))β(B(c,ν)²y/(−Q(c)))e(Q(ν)τ+B(ν,b)) equals −Σ_(μ₀)C(B(c,μ₀)/(2Q(c)),−B(c,b);−2Q(c)τ)·Σ_(ξ∈μ₀⊥+(c⊥∩ℤʳ))e(Q(ξ)τ+B(ξ,b⊥)), where w⊥=w−B(c,w)c/(2Q(c)). The result is independent of the chosen representatives. Zwegers states the proposition for primitive c; the finite-index decomposition and orthogonal regrouping below need only Q(c)≠0, and correction nonprimitive witnesses the nonprimitive case. (Zwegers2002, Proposition 4.3, pp. 66–67, lines 3603–3693; Zwegers2002 line 3603.)
+Prove finite orthogonal factorization of corrections with the following hypotheses. For any integral c with Q(c)<0, split a+ℤʳ into cosets μ₀+ξ+nc, where ξ∈c⊥∩ℤʳ and 0≤B(c,μ₀)/(2Q(c))<1. There are finitely many representatives μ₀ modulo ℤc+(c⊥∩ℤʳ). The signed β-correction Σ_(ν∈a+ℤʳ)sgn(B(c,ν))β(B(c,ν)²y/(−Q(c)))e(Q(ν)τ+B(ν,b)) equals −Σ_(μ₀)C(B(c,μ₀)/(2Q(c)),−B(c,b);−2Q(c)τ)·Σ_(ξ∈μ₀⊥+(c⊥∩ℤʳ))e(Q(ξ)τ+B(ξ,b⊥)), where w⊥=w−B(c,w)c/(2Q(c)). The result is independent of the chosen representatives. Zwegers states the proposition for primitive c; the finite-index decomposition and orthogonal regrouping below need only Q(c)≠0, and correction nonprimitive witnesses the nonprimitive case. (Zwegers2002, Proposition 4.3, pp. 66–67.)
 
 The public laws are:
 
@@ -1329,7 +1329,7 @@ For the explicit differential expression, ξ_k(y^(1−k))=1−k and Δ_k(y^(1−
 
 ### 9.1 classical theta-component coordinates
 
-Construct classical theta-component coordinates as follows. For m≥1 and l∈ℤ/(2m), identify θ_m,l(z;τ)=Σ_(n≡l (mod 2m))exp(πin²τ/(2m)+2πinz) with exp(πil²τ/(2m)+2πilz)jacobiTheta₂(2mz+lτ,2mτ). Transport the positive-index theta decomposition of MetaplecticAutomorphicForms §6.20 through its classical-coordinate specialization: fix integral weight k, positive index m, trivial finite multiplier, the rank-one elliptic lattice and normal Fourier convergence, and impose holomorphy and cusp growth when comparing the holomorphic subspaces. Include the finite Weil convention. (Zwegers2002, (3.1)–(3.4), pp. 49–50, lines 2673–2696; Zwegers2002 line 2673.)
+Construct classical theta-component coordinates as follows. For m≥1 and l∈ℤ/(2m), identify θ_m,l(z;τ)=Σ_(n≡l (mod 2m))exp(πin²τ/(2m)+2πinz) with exp(πil²τ/(2m)+2πilz)jacobiTheta₂(2mz+lτ,2mτ). Transport the positive-index theta decomposition of MetaplecticAutomorphicForms §6.20 through its classical-coordinate specialization: fix integral weight k, positive index m, trivial finite multiplier, the rank-one elliptic lattice and normal Fourier convergence, and impose holomorphy and cusp growth when comparing the holomorphic subspaces. Include the finite Weil convention. (Zwegers2002, (3.1)–(3.4), pp. 49–50.)
 
 The public laws are:
 
@@ -1349,7 +1349,7 @@ For the proof, write n=l+2mj and complete its exponent to the native jacobiTheta
 
 ### 9.2 meromorphic Jacobi data
 
-Define meromorphic Jacobi data as follows. For positive integral m and integral k, a meromorphic elliptic datum is a function φ(z;τ) meromorphic in z for each τ∈ℍ, with φ(z+λτ+μ;τ)=exp(−2πim(λ²τ+2λz))φ(z;τ) for every pair of integers λ,μ off its poles. Define its modular subspace by φ(z/(cτ+d);γτ)=(cτ+d)^k exp(2πimcz²/(cτ+d))φ(z;τ). Pole sets, Laurent orders and principal parts use the native meromorphic germ carrier. Poles modulo Λτ form a finite set; no regularity in τ beyond what an individual analytic corollary needs is hidden in this pointwise decomposition datum. (Zwegers2002, §3.1 conditions (E),(M), p. 49, lines 2660–2668; Theorem 3.9, line 3101; Zwegers2002 line 2660.)
+Define meromorphic Jacobi data as follows. For positive integral m and integral k, a meromorphic elliptic datum is a function φ(z;τ) meromorphic in z for each τ∈ℍ, with φ(z+λτ+μ;τ)=exp(−2πim(λ²τ+2λz))φ(z;τ) for every pair of integers λ,μ off its poles. Define its modular subspace by φ(z/(cτ+d);γτ)=(cτ+d)^k exp(2πimcz²/(cτ+d))φ(z;τ). Pole sets, Laurent orders and principal parts use the native meromorphic germ carrier. Poles modulo Λτ form a finite set; no regularity in τ beyond what an individual analytic corollary needs is hidden in this pointwise decomposition datum. (Zwegers2002, §3.1 conditions (E),(M), p. 49; Theorem 3.9, p. 57.)
 
 The public laws are:
 
@@ -1371,7 +1371,7 @@ For the proof, the elliptic multiplier is entire and never zero, so translates h
 
 ### 9.3 mixed real-analytic residues
 
-Define mixed real-analytic residues as follows. For a meromorphic germ g at u with pole order at most s≥1, and a real-analytic germ f, define Res^RA_u(fg)=(1/(s−1)!)∂_v^(s−1)[f(v)(v−u)^s g(v)] at u. Equivalently this is the coefficient of (v−u)^(−1)conj(v−u)^0 in the mixed Laurent–Taylor expansion. Prove independence of s and affine coordinate covariance of the 1-form f(v)g(v)dv, including its Jacobian factor, for the coordinate changes used by Jacobi transformations. For holomorphic f it equals the ordinary residue. (Zwegers2002, Definition 3.8, pp. 56–57, lines 3082–3099; Zwegers2002 line 3082.)
+Define mixed real-analytic residues as follows. For a meromorphic germ g at u with pole order at most s≥1, and a real-analytic germ f, define Res^RA_u(fg)=(1/(s−1)!)∂_v^(s−1)[f(v)(v−u)^s g(v)] at u. Equivalently this is the coefficient of (v−u)^(−1)conj(v−u)^0 in the mixed Laurent–Taylor expansion. Prove independence of s and affine coordinate covariance of the 1-form f(v)g(v)dv, including its Jacobian factor, for the coordinate changes used by Jacobi transformations. For holomorphic f it equals the ordinary residue. (Zwegers2002, Definition 3.8, pp. 56–57.)
 
 The public laws are:
 
@@ -1392,7 +1392,7 @@ For the proof, expand the analytic regularization and real-analytic f in mixed T
 
 ### 9.4 the completed Jacobi polar kernel
 
-Define the completed Jacobi polar kernel as follows. For m≥1, τ∈ℍ and z−u∉Λτ define f_m,u(z;τ)=Σ_(λ∈ℤ)exp(2πimλ²τ+4πimλz)/(1−e(λτ+z−u)). Define R_m,l(u;τ)=Σ_(λ≡l (mod 2m))[sgn(λ+1/2)−E((λ+2m Im(u)/y)√(y/m))]exp(−πiλ²τ/(2m)−2πiλu), and fHat=f−(1/2)Σ_l R_m,l(u)θ_m,l(z). Prove normal convergence and smoothness off the poles. As a function of z, fHat is meromorphic with residue −1/(2πi) at z=u and satisfies the index-m elliptic law. Its u-shift is fHat_(u+λτ+μ)=exp(2πim(λ²τ+2λu))fHat_u. Under γ, fHat_(u/(cτ+d))(z/(cτ+d);γτ)=(cτ+d)exp(2πimc(z²−u²)/(cτ+d))fHat_u(z;τ). (Zwegers2002, Definition 3.2, Proposition 3.3, Definition 3.4 and Proposition 3.5, pp. 51–55, lines 2745–3018; Zwegers2002 line 2745.)
+Define the completed Jacobi polar kernel as follows. For m≥1, τ∈ℍ and z−u∉Λτ define f_m,u(z;τ)=Σ_(λ∈ℤ)exp(2πimλ²τ+4πimλz)/(1−e(λτ+z−u)). Define R_m,l(u;τ)=Σ_(λ≡l (mod 2m))[sgn(λ+1/2)−E((λ+2m Im(u)/y)√(y/m))]exp(−πiλ²τ/(2m)−2πiλu), and fHat=f−(1/2)Σ_l R_m,l(u)θ_m,l(z). Prove normal convergence and smoothness off the poles. As a function of z, fHat is meromorphic with residue −1/(2πi) at z=u and satisfies the index-m elliptic law. Its u-shift is fHat_(u+λτ+μ)=exp(2πim(λ²τ+2λu))fHat_u. Under γ, fHat_(u/(cτ+d))(z/(cτ+d);γτ)=(cτ+d)exp(2πimc(z²−u²)/(cτ+d))fHat_u(z;τ). (Zwegers2002, Definition 3.2, Proposition 3.3, Definition 3.4 and Proposition 3.5, pp. 51–55.)
 
 The public laws are:
 
@@ -1413,7 +1413,7 @@ For the proof, gaussian bounds prove the f and R series convergence. Expand the 
 
 ### 9.5 meromorphic Jacobi decomposition
 
-Prove meromorphic Jacobi decomposition with the following hypotheses. For every datum φ of 9.2 and every τ∈ℍ, choose p whose parallelogram P_p=p+(0,1)τ+(0,1) has no boundary poles. Put h_l(τ)=exp(−πil²τ/(2m))∫_p^(p+1)φ(v;τ)exp(−2πilv)dv−πiΣ_(u∈P_p∩poles)Res^RA_(v=u)[R_m,l(v;τ)φ(v;τ)]. These h_l are independent of p. For z outside the poles, φ(z;τ)=Σ_(l mod 2m)h_l(τ)θ_m,l(z;τ)−2πiΣ_(u mod Λτ)Res^RA_(v=u)[fHat_m,v(z;τ)φ(v;τ)]. If φ obeys the modular law of weight k, then h_l(τ+1)=exp(−πil²/(2m))h_l(τ) and h_l(−1/τ)=τ^k/(√(−iτ)√(2m))Σ_(ν mod 2m)exp(πilν/m)h_ν(τ). (Zwegers2002, Theorem 3.9, pp. 57–59, lines 3101–3238; (3.3)–(3.4), lines 2691–2696; Zwegers2002 line 3101.)
+Prove meromorphic Jacobi decomposition with the following hypotheses. For every datum φ of 9.2 and every τ∈ℍ, choose p whose parallelogram P_p=p+(0,1)τ+(0,1) has no boundary poles. Put h_l(τ)=exp(−πil²τ/(2m))∫_p^(p+1)φ(v;τ)exp(−2πilv)dv−πiΣ_(u∈P_p∩poles)Res^RA_(v=u)[R_m,l(v;τ)φ(v;τ)]. These h_l are independent of p. For z outside the poles, φ(z;τ)=Σ_(l mod 2m)h_l(τ)θ_m,l(z;τ)−2πiΣ_(u mod Λτ)Res^RA_(v=u)[fHat_m,v(z;τ)φ(v;τ)]. If φ obeys the modular law of weight k, then h_l(τ+1)=exp(−πil²/(2m))h_l(τ) and h_l(−1/τ)=τ^k/(√(−iτ)√(2m))Σ_(ν mod 2m)exp(πilν/m)h_ν(τ). (Zwegers2002, Theorem 3.9, pp. 57–59; (3.3)–(3.4), p. 50.)
 
 The public laws are:
 
@@ -1444,7 +1444,7 @@ Mathlib `jacobiTheta₂`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 6.
 
 ### 10.1 third-order unilateral functions
 
-Define the third-order mock theta functions as follows. For |q|<1 define f(q)=Σ_(n≥0)q^(n²)/Pₙ(−q;q)², ω(q)=Σ_(n≥0)q^(2n²+2n)/Pₙ₊₁(q;q²)², φ(q)=Σ_(n≥0)(−q)^(n²)/Pₙ(−q²;q²), and ψ(q)=Σ_(n≥1)(−q)^(n²)/Pₙ(−q;q²). Each has an absolutely convergent analytic and coefficientwise integral formal version. For τ∈ℍ put F₃=(q^(−1/24)f(q),2q^(1/3)ω(q^(1/2)),2q^(1/3)ω(−q^(1/2))), where fractional q-powers mean exp(2πirτ). (BringmannOno2006, (2.1)–(2.2), pp. 5–6, lines 270–278; Zagier2009 §1, pp. 986–03–04, third-order definitions; BringmannOno2006 line 270.)
+Define the third-order mock theta functions as follows. For |q|<1 define f(q)=Σ_(n≥0)q^(n²)/Pₙ(−q;q)², ω(q)=Σ_(n≥0)q^(2n²+2n)/Pₙ₊₁(q;q²)², φ(q)=Σ_(n≥0)(−q)^(n²)/Pₙ(−q²;q²), and ψ(q)=Σ_(n≥1)(−q)^(n²)/Pₙ(−q;q²). Each has an absolutely convergent analytic and coefficientwise integral formal version. For τ∈ℍ put F₃=(q^(−1/24)f(q),2q^(1/3)ω(q^(1/2)),2q^(1/3)ω(−q^(1/2))), where fractional q-powers mean exp(2πirτ). (BringmannOno2006, (2.1)–(2.2), pp. 5–6; Zagier2009 §1, pp. 986–03–04, third-order definitions.)
 
 The public laws are:
 
@@ -1467,7 +1467,7 @@ For the proof, apply product bounds and the quadratic exponent for convergence. 
 
 ### 10.1a bilateral bridges for rank, f and omega
 
-Prove the bilateral rank identity with the following hypotheses. For 0<|q|<1 and z≠0 with 1−zqⁿ≠0 for every n∈ℤ, R_rank(z;q)=(1−z)/P(q;q)·Σ_(n∈ℤ)(−1)^n q^(n(3n+1)/2)/(1−zqⁿ). At z=1 the right side has a removable singularity and equals Π(q). Here R_rank is the meromorphic Durfee-square expression of §4.3; equality with the series of rank counts is used in its absolute-convergence annulus, including |z|=1. The bilateral sum is absolutely convergent. The equality holds formally coefficientwise in the domains where each geometric expansion is locally finite, rather than as an unrestricted formal Laurent series in q. (Zagier2009, Proof of Theorem 7.1, p. 986–17, lines 937–945; Zagier2009 line 937.)
+Prove the bilateral rank identity with the following hypotheses. For 0<|q|<1 and z≠0 with 1−zqⁿ≠0 for every n∈ℤ, R_rank(z;q)=(1−z)/P(q;q)·Σ_(n∈ℤ)(−1)^n q^(n(3n+1)/2)/(1−zqⁿ). At z=1 the right side has a removable singularity and equals Π(q). Here R_rank is the meromorphic Durfee-square expression of §4.3; equality with the series of rank counts is used in its absolute-convergence annulus, including |z|=1. The bilateral sum is absolutely convergent. The equality holds formally coefficientwise in the domains where each geometric expansion is locally finite, rather than as an unrestricted formal Laurent series in q. (Zagier2009, Proof of Theorem 7.1, p. 986–17.)
 
 The public laws are:
 
@@ -1477,7 +1477,7 @@ The public laws are:
 For the proof, apply the binomial theorem to the Durfee-square formula and regroup using the imported single-denominator Appell–Lerch identity; absolute summability justifies the bilateral expression. Isolate n=0 to prove the removable value at z=1.
 
 Prove that for 0<|q|<1,
-P(q²;q²)ω(q)=Σ_(n∈ℤ)(−1)^n q^(3n(n+1))/(1−q^(2n+1)), absolutely. This bridge is the author’s q-binomial derivation from the unilateral definition (BringmannOno2006, (2.1), p. 5, BringmannOno2006 line 270; q-binomial input Gasper1995, (1.2.8), Gasper1995 line 135). The source locator specifies ω’s definition, not a bilateral theorem. Expand the reciprocal odd products by §2.4, telescope the finite q-Pascal kernels of §2.7, and then pass to the limit using the quadratic majorants. Pair n with −n−1 to obtain the nonnegative sum Σ_(n≥0)(−1)^n q^(3n(n+1))(1+q^(2n+1))/(1−q^(2n+1)). The displayed paired form extends to q=0 with value 1. No odd exponent 2n+1 is zero, and |q|<1 excludes every denominator zero on the punctured disc.
+P(q²;q²)ω(q)=Σ_(n∈ℤ)(−1)^n q^(3n(n+1))/(1−q^(2n+1)), absolutely. This bridge is the author’s q-binomial derivation from the unilateral definition (BringmannOno2006, (2.1), p. 5; q-binomial input Gasper1995, (1.2.8), p. 3). The source locator specifies ω’s definition, not a bilateral theorem. Expand the reciprocal odd products by §2.4, telescope the finite q-Pascal kernels of §2.7, and then pass to the limit using the quadratic majorants. Pair n with −n−1 to obtain the nonnegative sum Σ_(n≥0)(−1)^n q^(3n(n+1))(1+q^(2n+1))/(1−q^(2n+1)). The displayed paired form extends to q=0 with value 1. No odd exponent 2n+1 is zero, and |q|<1 excludes every denominator zero on the punctured disc.
 
 The bilateral rank identity has sum P(q;q)R_rank(z;q)/(1−z), and the bilateral omega identity uses the actual unilateral definition of ω. Neither bilateral series is evaluated termwise at q=0.
 
@@ -1491,7 +1491,7 @@ The bilateral rank identity has sum P(q;q)R_rank(z;q)/(1−z), and the bilateral
 
 ### 10.2 the third-order completed vector
 
-Prove the third-order completed vector with the following hypotheses. Put g₀(τ)=Σ_(n∈ℤ)(−1)^n(n+1/3)exp(3πi(n+1/3)²τ), g₁(τ)=−Σ_(n∈ℤ)(n+1/6)exp(3πi(n+1/6)²τ), g₂(τ)=Σ_(n∈ℤ)(n+1/3)exp(3πi(n+1/3)²τ) (`thirdOrderG0`, `thirdOrderG1`, `thirdOrderG2`). Define G₃=2i√3∫_(−conj τ)^(i∞)(g₁,g₀,−g₂)(z)/√(−i(z+τ))dz and H₃=F₃−G₃, where F₃ is the vector of §10.1 (`thirdOrderVector`). The integral is taken along the vertical ray z=−conj τ+it, t>0, on which −i(z+τ)=2 Im τ+t is a positive real and the root is the real one; `rayPeriod` is this ray integral of a given function, `thirdOrderCorrection` is G₃ and `thirdOrderCompletion` is H₃. Then H₃(τ+1)=T₃H₃(τ), H₃(−1/τ)=√(−iτ)S₃H₃(τ), with T₃=[[ζ₂₄⁻¹,0,0],[0,0,ζ₃],[0,ζ₃,0]] and S₃=[[0,1,0],[1,0,0],[0,0,−1]] and the principal root of the Conventions. It is harmonic of weight 1/2, has all-cusp exponential growth, and ξH₃=−2√6·conj((g₁,g₀,−g₂)(−conj τ)). G₃ is bounded on vertical approach to every rational cusp. (BringmannOno2006, (2.3)–(2.5), Theorem 2.1, pp. 5–6, lines 279–337; Zwegers2002 §4.5 lines 5104–5121; BringmannOno2006 line 279.)
+Prove the third-order completed vector with the following hypotheses. Put g₀(τ)=Σ_(n∈ℤ)(−1)^n(n+1/3)exp(3πi(n+1/3)²τ), g₁(τ)=−Σ_(n∈ℤ)(n+1/6)exp(3πi(n+1/6)²τ), g₂(τ)=Σ_(n∈ℤ)(n+1/3)exp(3πi(n+1/3)²τ) (`thirdOrderG0`, `thirdOrderG1`, `thirdOrderG2`). Define G₃=2i√3∫_(−conj τ)^(i∞)(g₁,g₀,−g₂)(z)/√(−i(z+τ))dz and H₃=F₃−G₃, where F₃ is the vector of §10.1 (`thirdOrderVector`). The integral is taken along the vertical ray z=−conj τ+it, t>0, on which −i(z+τ)=2 Im τ+t is a positive real and the root is the real one; `rayPeriod` is this ray integral of a given function, `thirdOrderCorrection` is G₃ and `thirdOrderCompletion` is H₃. Then H₃(τ+1)=T₃H₃(τ), H₃(−1/τ)=√(−iτ)S₃H₃(τ), with T₃=[[ζ₂₄⁻¹,0,0],[0,0,ζ₃],[0,ζ₃,0]] and S₃=[[0,1,0],[1,0,0],[0,0,−1]] and the principal root of the Conventions. It is harmonic of weight 1/2, has all-cusp exponential growth, and ξH₃=−2√6·conj((g₁,g₀,−g₂)(−conj τ)). G₃ is bounded on vertical approach to every rational cusp. (BringmannOno2006, (2.3)–(2.5), Theorem 2.1, pp. 5–6; Zwegers2002 §4.5, p. 84.)
 
 The public laws are:
 
@@ -1517,7 +1517,7 @@ For the proof, use the bilateral rank identity at z=−1 and the bilateral omega
 
 ### 10.3 fifth- and seventh-order unilateral functions
 
-Define fifth- and seventh-order unilateral functions as follows. For |q|<1 and s=0,1 define f_s=Σ q^(n²+sn)/Pₙ(−q;q), F_s=Σ q^(2n²+2sn)/Pₙ₊ₛ(q;q²), φ_s=Σ q^((n+s)²)Pₙ(−q;q²), ψ₀=Σ q^((n+1)(n+2)/2)Pₙ(−q;q), ψ₁=Σ q^(n(n+1)/2)Pₙ(−q;q), χ_s=Σ qⁿ/Pₙ₊ₛ(q^(n+1);q). The ψ₁ sum starts n=0; the other displayed sums start n=0. Define the seventh-order series A₀=Σ_(n≥0)q^(n²)/Pₙ(q^(n+1);q), A₁=Σ_(n≥1)q^(n²)/Pₙ(qⁿ;q), A₂=Σ_(n≥1)q^(n(n−1))/Pₙ(qⁿ;q). All have integral formal expansions and absolutely convergent analytic realizations. (Zagier2009, §1, pp. 986–04–05, lines 163–243; Zwegers2002 §4.4 lines 4081–4124; ψ₁ indexing uses the thesis convention; Zagier2009 line 163.)
+Define fifth- and seventh-order unilateral functions as follows. For |q|<1 and s=0,1 define f_s=Σ q^(n²+sn)/Pₙ(−q;q), F_s=Σ q^(2n²+2sn)/Pₙ₊ₛ(q;q²), φ_s=Σ q^((n+s)²)Pₙ(−q;q²), ψ₀=Σ q^((n+1)(n+2)/2)Pₙ(−q;q), ψ₁=Σ q^(n(n+1)/2)Pₙ(−q;q), χ_s=Σ qⁿ/Pₙ₊ₛ(q^(n+1);q). The ψ₁ sum starts n=0; the other displayed sums start n=0. Define the seventh-order series A₀=Σ_(n≥0)q^(n²)/Pₙ(q^(n+1);q), A₁=Σ_(n≥1)q^(n²)/Pₙ(qⁿ;q), A₂=Σ_(n≥1)q^(n(n−1))/Pₙ(qⁿ;q). All have integral formal expansions and absolutely convergent analytic realizations. (Zagier2009, §1, pp. 986–04–05; Zwegers2002 §4.4, pp. 72–73; ψ₁ indexing uses the thesis convention.)
 
 The public laws are:
 
@@ -1538,9 +1538,7 @@ For the proof, use finite product factors and quadratic exponent bounds. The two
 
 ### 10.3a unilateral-to-Hecke identities
 
-Prove unilateral-to-Hecke identities with the following hypotheses. For |q|<1, prove the eight fifth-order and three seventh-order identities for the actual unilateral functions of §10.3. Precisely for s=0,1: P(q;q)f_s=Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+(2s+1)n)/2−j²)(1−q^((4−2s)n+2−s)); P(q²;q²)F_s=Σ_(n≥0,0≤j≤2n)(−1)^n q^(5n²+(2s+2)n−j(j+1)/2)(1+q^((6−4s)n+3−2s)); φ_s=q^s P(−q;q²)/P(q²;q²)·Σ_(n≥0,|j|≤n)(−1)^j q^(5n²+(2s+2)n−3j²−j)(1−q^((6−4s)n+3−2s)); ψ₁=P(−q;q)/P(q;q)·Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+3n−3j²−j)/2)(1−q^(2n+1)); and 1+2ψ₀=P(−q;q)/P(q;q)·[1+2Σ_(n≥1)(−1)^n q^(n²+n)−2Σ_(n≥1,|j|<n)(−1)^j q^((5n²−n−3j²−j)/2)(1−qⁿ)]. For A_s, put L_s=1,5,3 and e_s=0,1,0 respectively; then P(q;q)A_s=(Σ_(r,t≥0)−Σ_(r,t<0))(−1)^(r+t)q^((3r²+8rt+3t²+L_s(r+t))/2+e_s). The ψ₁ convention includes n=0 and constant 1; the seventh-order dictionary is F₀,F₁,F₂=A₀,A₁,A₂. The two χ series are then covered by §10.3’s explicit linear identities. All double sums converge absolutely. The third and eighth fifth-order formulas use the corrected expressions recorded by Zwegers, including 1+2ψ₀ and the factor q in φ₁. (Andrews1986, Theorems 3–4, 9, 13, pp. 118–119, 125, 132–133, lines 241, 266, 450, 698; Hickerson1988 pp. 665–666; corrected identities Zwegers2002 lines 3697–3720, 4085–4124.)
-
-A source locator is Andrews1986 line 241.
+Prove unilateral-to-Hecke identities with the following hypotheses. For |q|<1, prove the eight fifth-order and three seventh-order identities for the actual unilateral functions of §10.3. Precisely for s=0,1: P(q;q)f_s=Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+(2s+1)n)/2−j²)(1−q^((4−2s)n+2−s)); P(q²;q²)F_s=Σ_(n≥0,0≤j≤2n)(−1)^n q^(5n²+(2s+2)n−j(j+1)/2)(1+q^((6−4s)n+3−2s)); φ_s=q^s P(−q;q²)/P(q²;q²)·Σ_(n≥0,|j|≤n)(−1)^j q^(5n²+(2s+2)n−3j²−j)(1−q^((6−4s)n+3−2s)); ψ₁=P(−q;q)/P(q;q)·Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+3n−3j²−j)/2)(1−q^(2n+1)); and 1+2ψ₀=P(−q;q)/P(q;q)·[1+2Σ_(n≥1)(−1)^n q^(n²+n)−2Σ_(n≥1,|j|<n)(−1)^j q^((5n²−n−3j²−j)/2)(1−qⁿ)]. For A_s, put L_s=1,5,3 and e_s=0,1,0 respectively; then P(q;q)A_s=(Σ_(r,t≥0)−Σ_(r,t<0))(−1)^(r+t)q^((3r²+8rt+3t²+L_s(r+t))/2+e_s). The ψ₁ convention includes n=0 and constant 1; the seventh-order dictionary is F₀,F₁,F₂=A₀,A₁,A₂. The two χ series are then covered by §10.3’s explicit linear identities. All double sums converge absolutely. The third and eighth fifth-order formulas use the corrected expressions recorded by Zwegers, including 1+2ψ₀ and the factor q in φ₁. (Andrews1986, Theorems 3–4, 9, 13, pp. 118–119, 125, 132–133; Hickerson1988 pp. 665–666; corrected identities Zwegers2002 §4.3, p. 67, and §4.4, pp. 72–73.)
 
 The public laws are:
 
@@ -1561,7 +1559,7 @@ For the proof, prove the explicit finite Bailey-pair inputs and apply the limits
 
 ### 10.4 cone-theta identifications
 
-Prove cone-theta identifications with the following hypotheses. For the actual series in §10.3 with the Hecke identities of §10.3a, prove the cone-theta identifications in Zwegers Lemmas 4.8 and 4.11.  (Zwegers2002, §4.3 lines 3694–3744; §4.4 lines 4081–4124; Lemmas 4.8 and 4.11, lines 4126–4248 and 4550–4685; Zwegers2002 line 3694.)
+Prove cone-theta identifications with the following hypotheses. For the actual series in §10.3 with the Hecke identities of §10.3a, prove the cone-theta identifications in Zwegers Lemmas 4.8 and 4.11.  (Zwegers2002, §4.3, p. 67; §4.4, pp. 72–73; Lemma 4.8, p. 73, and Lemma 4.11, pp. 77–78.)
 
 The public laws are:
 
@@ -1579,7 +1577,7 @@ For the proof, apply §10.3a’s equalities to the unilateral series, then split
 
 ### 10.5 the fifth-order correction vectors
 
-Construct the fifth-order correction vectors as follows. Set F₅,₁=(q^(−1/60)f₀,q^(11/60)f₁,q^(−1/240)(F₀(q^(1/2))−1),q^(71/240)F₁(q^(1/2)),q^(−1/240)(F₀(−q^(1/2))−1),q^(71/240)F₁(−q^(1/2))). Set F₅,₂=(2q^(−1/60)ψ₀,2q^(11/60)ψ₁,q^(−1/240)φ₀(−q^(1/2)),−q^(−49/240)φ₁(−q^(1/2)),q^(−1/240)φ₀(q^(1/2)),q^(−49/240)φ₁(q^(1/2))). Let C_ab mean 6.1’s C(a,b;30τ). Define G₅,₁ as half the vector (2ζ₁₂C_(1/30,5/2)+2ζ₁₂⁻¹C_(11/30,5/2), 2ζ₁₂C_(13/30,5/2)+2ζ₁₂⁻¹C_(23/30,5/2), −C_(19/60,0)−C_(29/60,0)+C_(49/60,0)+C_(59/60,0), −C_(13/60,0)−C_(23/60,0)+C_(43/60,0)+C_(53/60,0), ζ₂₄⁻⁵C_(19/60,5/2)+ζ₂₄⁵C_(29/60,5/2)+ζ₂₄C_(49/60,5/2)+ζ₂₄⁻¹C_(59/60,5/2), ζ₂₄C_(13/60,5/2)+ζ₂₄⁻¹C_(23/60,5/2)+ζ₂₄⁻⁵C_(43/60,5/2)+ζ₂₄⁵C_(53/60,5/2)). Put G₅,₂=−G₅,₁ and H₅,j=F₅,j−G₅,j. (Zwegers2002, F₅,₁ lines 4329–4414; F₅,₂ lines 4770–4856, pp. 74–80; Zwegers2002 line 4329.)
+Construct the fifth-order correction vectors as follows. Set F₅,₁=(q^(−1/60)f₀,q^(11/60)f₁,q^(−1/240)(F₀(q^(1/2))−1),q^(71/240)F₁(q^(1/2)),q^(−1/240)(F₀(−q^(1/2))−1),q^(71/240)F₁(−q^(1/2))). Set F₅,₂=(2q^(−1/60)ψ₀,2q^(11/60)ψ₁,q^(−1/240)φ₀(−q^(1/2)),−q^(−49/240)φ₁(−q^(1/2)),q^(−1/240)φ₀(q^(1/2)),q^(−49/240)φ₁(q^(1/2))). Let C_ab mean 6.1’s C(a,b;30τ). Define G₅,₁ as half the vector (2ζ₁₂C_(1/30,5/2)+2ζ₁₂⁻¹C_(11/30,5/2), 2ζ₁₂C_(13/30,5/2)+2ζ₁₂⁻¹C_(23/30,5/2), −C_(19/60,0)−C_(29/60,0)+C_(49/60,0)+C_(59/60,0), −C_(13/60,0)−C_(23/60,0)+C_(43/60,0)+C_(53/60,0), ζ₂₄⁻⁵C_(19/60,5/2)+ζ₂₄⁵C_(29/60,5/2)+ζ₂₄C_(49/60,5/2)+ζ₂₄⁻¹C_(59/60,5/2), ζ₂₄C_(13/60,5/2)+ζ₂₄⁻¹C_(23/60,5/2)+ζ₂₄⁻⁵C_(43/60,5/2)+ζ₂₄⁵C_(53/60,5/2)). Put G₅,₂=−G₅,₁ and H₅,j=F₅,j−G₅,j. (Zwegers2002, §4.4, F₅,₁ on pp. 74–75 and F₅,₂ on pp. 79–80.)
 
 The public laws are:
 
@@ -1599,7 +1597,7 @@ For the proof, apply the finite orthogonal-direction factorization 7.5 to each c
 
 ### 10.6 fifth-order transformation laws
 
-Prove fifth-order transformation laws with the following hypotheses. For j=1,2, H₅,j(τ+1)=T₅H₅,j(τ), where T₅ has nonzero entries (1,1)=ζ₆₀⁻¹,(2,2)=ζ₆₀¹¹,(3,5)=(5,3)=ζ₂₄₀⁻¹,(4,6)=(6,4)=ζ₂₄₀⁷¹. Put a=sin(π/5), b=sin(2π/5); M₅ has rows (0,0,√2a,√2b,0,0), (0,0,√2b,−√2a,0,0), (a/√2,b/√2,0,0,0,0), (b/√2,−a/√2,0,0,0,0), (0,0,0,0,b,a), (0,0,0,0,a,−b). Then H₅,j(−1/τ)=√(−iτ)(2/√5)M₅H₅,j(τ). The vectors are harmonic with shadows specified in 10.5 and corrections bounded at every vertical rational cusp. Their sum F₅,₁+F₅,₂ has zero correction and is weakly holomorphic with the same matrices. Write F₅,j,i, G₅,j,i and H₅,j,i for the i-th components. By 10.3’s two linear relations, q^(−1/120)(χ₀(q)−2)=2F₅,₁,₃(2τ)−F₅,₂,₃(2τ) and q^(71/120)χ₁(q)=2F₅,₁,₄(2τ)−F₅,₂,₄(2τ); their completions are 2H₅,₁,₃(2τ)−H₅,₂,₃(2τ) and 2H₅,₁,₄(2τ)−H₅,₂,₄(2τ), that is, the holomorphic parts minus 3G₅,₁,₃(2τ) and 3G₅,₁,₄(2τ) respectively, since G₅,₂=−G₅,₁. (Zwegers2002, Propositions 4.10, 4.13–4.14, pp. 75–83, lines 4415–4456, 4857–4883, 5029–5052; Zwegers2002 line 4415.)
+Prove fifth-order transformation laws with the following hypotheses. For j=1,2, H₅,j(τ+1)=T₅H₅,j(τ), where T₅ has nonzero entries (1,1)=ζ₆₀⁻¹,(2,2)=ζ₆₀¹¹,(3,5)=(5,3)=ζ₂₄₀⁻¹,(4,6)=(6,4)=ζ₂₄₀⁷¹. Put a=sin(π/5), b=sin(2π/5); M₅ has rows (0,0,√2a,√2b,0,0), (0,0,√2b,−√2a,0,0), (a/√2,b/√2,0,0,0,0), (b/√2,−a/√2,0,0,0,0), (0,0,0,0,b,a), (0,0,0,0,a,−b). Then H₅,j(−1/τ)=√(−iτ)(2/√5)M₅H₅,j(τ). The vectors are harmonic with shadows specified in 10.5 and corrections bounded at every vertical rational cusp. Their sum F₅,₁+F₅,₂ has zero correction and is weakly holomorphic with the same matrices. Write F₅,j,i, G₅,j,i and H₅,j,i for the i-th components. By 10.3’s two linear relations, q^(−1/120)(χ₀(q)−2)=2F₅,₁,₃(2τ)−F₅,₂,₃(2τ) and q^(71/120)χ₁(q)=2F₅,₁,₄(2τ)−F₅,₂,₄(2τ); their completions are 2H₅,₁,₃(2τ)−H₅,₂,₃(2τ) and 2H₅,₁,₄(2τ)−H₅,₂,₄(2τ), that is, the holomorphic parts minus 3G₅,₁,₃(2τ) and 3G₅,₁,₄(2τ) respectively, since G₅,₂=−G₅,₁. (Zwegers2002, Propositions 4.10, 4.13–4.14, pp. 75–83.)
 
 The public laws are:
 
@@ -1621,7 +1619,7 @@ For the proof, use 7.4’s full characteristic transforms on the cone models and
 
 ### 10.7 the seventh-order correction vector
 
-Construct the seventh-order correction vector as follows. Put F₇=(q^(−1/168)A₀,q^(47/168)A₂,q^(−25/168)A₁). Define G₇ as the negative of (ζ₈₄⁻¹³C(13/42,−1/2)+ζ₈₄C(41/42,−1/2), ζ₈₄²⁹C(11/42,−5/2)+ζ₈₄⁻⁴¹C(25/42,−5/2), ζ₂₈⁵C(23/42,−3/2)+ζ₂₈⁻⁹C(37/42,−3/2)), all C evaluated at 21τ. Put H₇=F₇−G₇. Identify it with ζ₁₄⁻¹/(2η(τ)) times the cone-theta vector with characteristics (a,b)=((1,1)/14,(1,1)/14), (3(1,1)/14,5(1,1)/14), (5(1,1)/14,3(1,1)/14), on A=[[3,4],[4,3]], c₁=(−3,4),c₂=(−4,3). (Zwegers2002, §4.3 and Proposition 4.5, pp. 67–68, lines 3694–3783; Zwegers2002 line 3694.)
+Construct the seventh-order correction vector as follows. Put F₇=(q^(−1/168)A₀,q^(47/168)A₂,q^(−25/168)A₁). Define G₇ as the negative of (ζ₈₄⁻¹³C(13/42,−1/2)+ζ₈₄C(41/42,−1/2), ζ₈₄²⁹C(11/42,−5/2)+ζ₈₄⁻⁴¹C(25/42,−5/2), ζ₂₈⁵C(23/42,−3/2)+ζ₂₈⁻⁹C(37/42,−3/2)), all C evaluated at 21τ. Put H₇=F₇−G₇. Identify it with ζ₁₄⁻¹/(2η(τ)) times the cone-theta vector with characteristics (a,b)=((1,1)/14,(1,1)/14), (3(1,1)/14,5(1,1)/14), (5(1,1)/14,3(1,1)/14), on A=[[3,4],[4,3]], c₁=(−3,4),c₂=(−4,3). (Zwegers2002, §4.3 and Proposition 4.5, pp. 67–68.)
 
 The public laws are:
 
@@ -1641,7 +1639,7 @@ For the proof, rewrite the three Hecke identities in 10.4 in their stated charac
 
 ### 10.8 seventh-order transformation laws
 
-Prove seventh-order transformation laws with the following hypotheses. H₇(τ+1)=diag(ζ₁₆₈⁻¹,ζ₁₆₈⁴⁷,ζ₁₆₈⁻²⁵)H₇(τ), and H₇(−1/τ)=√(−iτ)M₇H₇(τ), where M₇=(2/√7)[[sin(π/7),sin(3π/7),sin(2π/7)],[sin(3π/7),−sin(2π/7),sin(π/7)],[sin(2π/7),sin(π/7),−sin(3π/7)]]. The vector is harmonic of weight 1/2 with the exact nonzero unary shadow of 10.7 and all-cusp exponential growth. G₇ is bounded on vertical approach to every rational cusp. The holomorphic S-defect is the corresponding unary period integral. (Zwegers2002, Proposition 4.5 and Corollary 4.6, pp. 68–72, lines 3781–3808 and 4018–4077; Zwegers2002 line 3781.)
+Prove seventh-order transformation laws with the following hypotheses. H₇(τ+1)=diag(ζ₁₆₈⁻¹,ζ₁₆₈⁴⁷,ζ₁₆₈⁻²⁵)H₇(τ), and H₇(−1/τ)=√(−iτ)M₇H₇(τ), where M₇=(2/√7)[[sin(π/7),sin(3π/7),sin(2π/7)],[sin(3π/7),−sin(2π/7),sin(π/7)],[sin(2π/7),sin(π/7),−sin(3π/7)]]. The vector is harmonic of weight 1/2 with the exact nonzero unary shadow of 10.7 and all-cusp exponential growth. G₇ is bounded on vertical approach to every rational cusp. The holomorphic S-defect is the corresponding unary period integral. (Zwegers2002, Proposition 4.5 and Corollary 4.6, pp. 68–72.)
 
 The public laws are:
 
@@ -1671,7 +1669,7 @@ The third-order T-matrix exchanges its last two entries with factor ζ₃, rathe
 
 ### 11.2 completion at nontrivial roots of unity
 
-Construct completion at nontrivial roots of unity as follows. For rational α∉ℤ, let ξ=e(α), D=exp(−πiα)−exp(πiα), q=e(τ), and hα=q^(−1/24)R_rank(ξ;q). Define Fα=hα−(D/2)q^(−1/6)[ξ⁻¹R(τ+3α;3τ)−ξR(−τ+3α;3τ)]. Equivalently, off the separate polar terms, Fα/D=−η(3τ)³/(η(τ)ϑ_Z(3α;3τ))+q^(−1/6)[ξ⁻¹μHat_Z(3α,−τ;3τ)−ξμHat_Z(3α,τ;3τ)], using the normalization comparison in 5.7. When 3α∈ℤ, prove cancellation of the principal parts in this combined expression before specialization; the defining correction expression itself remains regular. Here R_rank(w;q) is the complex evaluation of §4.3’s Durfee-square series, `rankGenFun`, and `rankCompletion` is α↦Fα, built with the correction R of §5.5. (Zagier2009, Theorem 7.1 and proof, lines 929–951; formula derived from line 937 with the 5.7 normalization; BringmannOno2006 Theorem 2.1 fixes the ξ=−1 witness; Zagier2009 line 929.)
+Construct completion at nontrivial roots of unity as follows. For rational α∉ℤ, let ξ=e(α), D=exp(−πiα)−exp(πiα), q=e(τ), and hα=q^(−1/24)R_rank(ξ;q). Define Fα=hα−(D/2)q^(−1/6)[ξ⁻¹R(τ+3α;3τ)−ξR(−τ+3α;3τ)]. Equivalently, off the separate polar terms, Fα/D=−η(3τ)³/(η(τ)ϑ_Z(3α;3τ))+q^(−1/6)[ξ⁻¹μHat_Z(3α,−τ;3τ)−ξμHat_Z(3α,τ;3τ)], using the normalization comparison in 5.7. When 3α∈ℤ, prove cancellation of the principal parts in this combined expression before specialization; the defining correction expression itself remains regular. Here R_rank(w;q) is the complex evaluation of §4.3’s Durfee-square series, `rankGenFun`, and `rankCompletion` is α↦Fα, built with the correction R of §5.5. (Zagier2009, Theorem 7.1 and proof, p. 986–17; formula derived from the identity that opens the proof, with the 5.7 normalization; BringmannOno2006 Theorem 2.1 fixes the ξ=−1 witness.)
 
 The public laws are:
 
@@ -1696,7 +1694,7 @@ For the proof, split the denominator in §10.1a by 1/(1−x)=(1+x+x²)/(1−x³)
 
 ### 11.3 mock modularity of rank-residue deviations
 
-Prove mock modularity of rank-residue deviations with the following hypotheses. For every t>0 and r∈ZMod t, the series Σ_(n≥0)(N(r,t,n)−p(n)/t)q^(n−1/24) is the holomorphic part of (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)F_(j/t). Its shadow is exactly the corresponding antilinear finite combination of 11.2’s shadows. It has weight 1/2 on the congruence subgroup Γ_t with the common scalar multiplier χ_t supplied by §11.2; induction also gives the full finite characteristic representation; all rational cusps are included. At t=1 take Γ₁=Mp₂(ℤ) and χ₁=ν_eta; the object and its shadow are zero. `rankResidueDeviation_mock` states, for t>0, the identification of the deviation series with (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)q^(−1/24)R_rank(ζ_t^j;q), with N(r,t,n) counted on native partitions by rank residue, and the weight-1/2 law of the filtered completion with a scalar multiplier on some Γ(N). (Zagier2009, Corollary following Theorem 7.1, pp. 986–17–18, lines 952–965; Zagier2009 line 952.)
+Prove mock modularity of rank-residue deviations with the following hypotheses. For every t>0 and r∈ZMod t, the series Σ_(n≥0)(N(r,t,n)−p(n)/t)q^(n−1/24) is the holomorphic part of (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)F_(j/t). Its shadow is exactly the corresponding antilinear finite combination of 11.2’s shadows. It has weight 1/2 on the congruence subgroup Γ_t with the common scalar multiplier χ_t supplied by §11.2; induction also gives the full finite characteristic representation; all rational cusps are included. At t=1 take Γ₁=Mp₂(ℤ) and χ₁=ν_eta; the object and its shadow are zero. `rankResidueDeviation_mock` states, for t>0, the identification of the deviation series with (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)q^(−1/24)R_rank(ζ_t^j;q), with N(r,t,n) counted on native partitions by rank residue, and the weight-1/2 law of the filtered completion with a scalar multiplier on some Γ(N). (Zagier2009, Corollary following Theorem 7.1, pp. 986–17–18.)
 
 The public laws are:
 
@@ -1744,7 +1742,7 @@ The two general upstream extensions are contracts for Part II of their respectiv
 
 ### From Mathlib
 
-Mathlib pin: `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`.
+Mathlib pin: `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
 
 | Declarations | File and exact use |
 | --- | --- |
@@ -1769,7 +1767,7 @@ Mathlib pin: `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`.
 
 ### From Tau Ceti
 
-Tau Ceti pin: `2fd255d997f47c0b5d834ee416c7015d55444ce5`. `TauCeti.CuspFormClass.eichlerIntegral_slash_apply` in `TauCeti/NumberTheory/ModularForms/EichlerIntegral/Transformation.lean` requires integral weight k=n+2, arithmetic level and positive strict periods; it fixes the boundary with the holomorphic integral-weight theory and is not a shadow-completion theorem.
+Tau Ceti pin: `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. `TauCeti.CuspFormClass.eichlerIntegral_slash_apply` in `TauCeti/NumberTheory/ModularForms/EichlerIntegral/Transformation.lean` requires integral weight k=n+2, arithmetic level and positive strict periods; it fixes the boundary with the holomorphic integral-weight theory and is not a shadow-completion theorem.
 
 The module `TauCeti.Analysis.SpecialFunctions.Erf.Basic` in `TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean` supplies `TauCeti.Real.erf`, `erfc`, `erf_zero`, `erfc_zero`, `erf_neg`, `hasDerivAt_erf`, `erf_pos`, `erf_lt_one` and `abs_erf_lt_one`. Its convention is erf(x)=(2/√π)∫₀ˣexp(−u²)du and erfc=1−erf. Section 5.3 uses the real adapters E(x)=erf(√π·x) and β(t)=erfc(√(πt)) for t≥0, including t=0.
 
