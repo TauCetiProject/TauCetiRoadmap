@@ -28,8 +28,8 @@ incidence/Möbius facts needed for the R/P families. Use `cs.BruhatLE` directly 
 Consume `CoxeterSystem.length`, `IsReduced`, `IsRightDescent` and their
 length laws. Consume `TauCeti.matsumoto` from Coxeter/Matsumoto, and
 `CoxeterSystem.exchangeCondition`, `strongExchange`, `deletionCondition`
-from Coxeter/StrongExchange. For `u<v`, prove the Eulerian identity
-`Σ_(u≤a≤v)(−1)^ℓ(a)=0`; derive it from Bruhat Möbius `μ(u,v)=(−1)^d(u,v)` (Björner–Brenti Corollary 2.7.10).
+from Coxeter/StrongExchange. The Eulerian/Möbius theorem is established in §1.2 after construction of R;
+finite intervals and lifting in this subsection precede it.
 
 *Needs:* TauCeti Coxeter Bruhat/subword/lifting declarations, Mathlib Coxeter
 systems, finite sublists and group products; the Matsumoto and strong
@@ -50,9 +50,26 @@ Prove that comparable R-polynomials are monic of degree `d(u,v)`, with
 constant coefficient `(-1)^d`. Check `R_(e,s)=q−1` and, in S₃,
 `R_(e,w₀)=q³−2q²+2q−1`.
 
+Prove the twisted-convolution identity
+Σ_(u≤a≤v)(−1)^d(u,a) R_(u,a)R_(a,v)=δ_(u,v)
+by constructing the semilinear Hecke bar involution and using bar²=id;
+prove reciprocal symmetry of R before clearing its Laurent powers.
+At q=0, the established R constant coefficients give the Eulerian identity
+Σ_(u≤a≤v)(−1)^ℓ(a)=0 for u<v. The incidence-algebra recursion then gives
+μ(u,v)=(−1)^d(u,v), rather than taking that equivalent formula as an input.
+Björner–Brenti Corollary 2.7.10 is a parabolic-quotient statement; specialize
+J=∅ (all intervals full), and Corollary 2.7.11 states the full-group
+Eulerian consequence. This algebraic route avoids new topology in §1.1.
+
 *Needs:* 1.1, integer polynomial arithmetic; `CoxeterSystem.heckeLeftMul`
-and `heckeRightMul` with their quadratic and braid relations in
-Coxeter/Hecke/Operator, and `TauCeti.matsumoto`. Source: Theorem 5.1.1 and
+and `heckeRightMul`; the actual supplied laws are
+`heckeLeftMul_mul_self`, `heckeRightMul_mul_self`,
+`prod_map_heckeLeftMul_braidWord`,
+`commute_heckeLeftMul_heckeRightMul` and
+`ext_of_commute_heckeRightMul` in Coxeter/Hecke/Operator.
+Prove the right-operator braid relation if used, by conjugating the left
+action with inversion of the group basis (or commuting/extensionality).
+Also consume `TauCeti.matsumoto`. Source: Theorem 5.1.1 and
 Proposition 5.1.3, pp. 132–133. Native: `RConditions`, `exists_unique_R`.
 
 ### 1.3 Kazhdan–Lusztig existence and uniqueness
@@ -65,12 +82,29 @@ coefficients satisfy the same reciprocal relation; merely computing the
 lower coefficients does not establish existence. Prove `P_(u,v)(0)=1`
 using the Eulerian Möbius identity for Bruhat intervals.
 
-Derive the right-descent recurrence of Theorem 5.1.7. Its μ-coefficient
-extracts degree `(ℓ(vs)-ℓ(z)-1)/2`; only the parity-compatible terms
-with nonzero μ contribute. Prove this before representing half-exponents
-as natural integers.
+For a right descent s of v, set c=1 if s is a right descent of u, and c=0
+otherwise. Prove the right-descent recurrence of Theorem 5.1.7:
+P_(u,v)=q^(1−c)P_(us,vs)+q^c P_(u,vs)
+−Σ_(u≤z≤vs, s right descent of z) μ(z,vs)q^((ℓ(v)−ℓ(z))/2)P_(u,z).
+Here μ(z,w) is the coefficient of q^((ℓ(w)−ℓ(z)−1)/2) when the length
+ difference is odd, and zero otherwise. Prove parity compatibility before
+representing the half-exponents by natural integers.
 
-*Needs:* 1.1–1.2, finite incidence convolution and polynomial truncation.
+For a finite Weyl group, compare this family with the KL polynomials of
+SpringerResolutionAndCharacteristicCycles §11.3. Write H_s for that owner's
+normalized generators, (H_s−v)(H_s+v⁻¹)=0, and T_x=v^ℓ(x)H_x for the
+unnormalized standard basis, with q=v² and (T_s−q)(T_s+1)=0. Prove
+C′_y=v^(−ℓ(y))Σ_(x≤y)P_(x,y)(v²)T_x
+=Σ_(x≤y)v^(ℓ(x)−ℓ(y))P_(x,y)(v²)H_x,
+and bar(T_y)=q^(−ℓ(y))Σ_(x≤y)(−1)^d(x,y)R_(x,y)(q)T_x.
+Uniqueness of the reciprocal/degree characterization identifies the two P
+families; the Hecke/KL basis and representation-theoretic applications of
+finite Weyl groups remain with that supplier. No second finite-Weyl basis
+or intersection-cohomology theorem is constructed here.
+
+*Needs:* 1.1–1.2, finite incidence convolution and polynomial truncation;
+SpringerResolutionAndCharacteristicCycles §11.3 only for the finite-Weyl
+basis comparison (the general Coxeter construction does not depend on it).
 Sources: Theorem 5.1.4, Proposition 5.1.5 and Theorem 5.1.7, pp. 133–136.
 Native: `Polynomial.reflect`, `intervalConvolution`, `PConditions`,
 `exists_unique_P`, `P_constant`.
@@ -94,8 +128,8 @@ Propositions 5.3.1–5.3.2, pp. 140–141.
 For a reduced word of length r, a mask selects either its simple reflection
 or the identity at each position. A mask is distinguished when every omitted
 reflection is not a right descent of the preceding selected product.
-For masks whose product is u, prove
-`R̃_(u,v)=Σ_mask q^(r-number_of_selected_positions)`.
+For the distinguished masks with product u, where v is the product of
+the reduced word, prove `R̃_(u,v)=Σ_mask q^(r-number_of_selected_positions)`.
 Selected positions are not the length of the resulting product: cancellation
 can occur. Prove the prefix bijections used by the descent recursion.
 In S₃ for s₁s₂s₁ and u=e, the distinguished masks are
@@ -118,12 +152,16 @@ The directed Bruhat graph has edges `x→xt` for reflections t with
 Prove `R̃_(u,v)=Σ_Δ q^length(Δ)` over increasing-label paths from u to v.
 Show independence from the reflection order by comparison with 2.1.
 Consume `CoxeterSystem.geometricRepresentation` and its simple-reflection
-and bilinear-form laws from Coxeter/Geometric. Construct positive roots,
-their reflection correspondence and the reflection-order interface here.
+and bilinear-form laws from Coxeter/Geometric. Consume the standard
+positive roots and sign/length criterion of RootSystems §§1.1–1.2.
+Construct here the positive-root/reflection bijection
+β=ρ(w)αᵢ ↦ w sᵢ w⁻¹, prove its well-definedness and bijectivity, then
+construct reflection orders and the labelled directed paths.
 For e to w₀ in S₃, an increasing reflection order has paths of lengths
 3 and 1, recovering q³+q; Hasse paths alone would omit q.
 
-*Needs:* 1.1, 2.1, positive-root/reflection comparison and finite paths.
+*Needs:* 1.1, 2.1, RootSystems §§1.1–1.2; the positive-root/reflection
+bijection and finite labelled paths constructed here.
 Sources: §5.2, pp. 137–139; Theorem 5.3.4, pp. 141–144;
 Dyer [D93] Proposition 2.3, Proposition 2.5 and Corollary 3.4
 (printed pp. 100–101,108). The decreasing label order of Corollary
@@ -150,6 +188,9 @@ and Corollary 5.5.3, pp. 152–154.
 
 ### 3.2 Lattice paths and descent compositions
 
+Write len(α) for the number of parts; α≼β means α refines β.
+The strict symbol ≺ on reflection labels denotes the chosen reflection order.
+
 For a composition α=(α₁,…,α_l) of n>0 put
 `T(α)={α_l, α_l+α_(l−1), …, α_l+⋯+α₂}⊆{1,…,n−1}`.
 Let L(n) consist of functions Γ:{0,…,n}→Z with Γ(0)=0 and
@@ -161,8 +202,8 @@ from N. Define H(S,n) by N⊇S and E(S,n) by N=S, and set
 `Υ_α(q)=(−1)^(n−l) Σ_(Γ∈E(T(α),n))(−q)^d⁺(Γ)`.
 
 For α refining β prove
-`Ψ_β=Σ_(α≼β)(−1)^ℓ(α)Υ_α` and
-`Υ_β=Σ_(α≼β)(−1)^ℓ(α)Ψ_α`. With α'=(α₂,…,α_l), prove
+`Ψ_β=Σ_(α≼β)(−1)^len(α)Υ_α` and
+`Υ_β=Σ_(α≼β)(−1)^len(α)Ψ_α`. With α'=(α₂,…,α_l), prove
 `Ψ_α=(q−1)^α₁ L_<(|α'|)/2(Ψ_α')` for l≥2, and
 `Ψ_(n)=(q−1)^n` for l=1.
 Fix a reflection order ≺ from §2.3. For each Bruhat path Δ take
@@ -189,8 +230,11 @@ of arbitrary intervals are not claimed as consequences of these formulas.
 
 ## Ownership, references and credits
 
-This roadmap owns R/P families, distinguished masks, positive-root
-reflection orders and path/lattice-path formulas. Representation-theoretic
+This roadmap owns general-Coxeter R/P families and their finite-Weyl
+comparison, distinguished masks, the positive-root/reflection bijection,
+reflection orders and path/lattice-path formulas. RootSystems §§1.1–1.2 owns
+positive roots and the sign criterion. SpringerResolutionAndCharacteristicCycles
+§11.3 owns the finite-Weyl Hecke algebra, KL basis and its applications. Representation-theoretic
 KL applications, cells and W-graphs are outside its scope. Mathlib
 `IncidenceAlgebra` and `IncidenceAlgebra.mu` supply incidence algebra;
 §1.1 supplies the `LocallyFiniteOrder` instance for
@@ -198,12 +242,7 @@ KL applications, cells and W-graphs are outside its scope. Mathlib
 listed in §§1.1–1.2,2.3 are consumed directly.
 
 Björner–Brenti, *Combinatorics of Coxeter Groups* (2005), Chapters 2 and 5,
-especially §§5.1–5.5. The signatures use actual Coxeter systems, Bruhat order, polynomial
-reflection and distinguished masks. The increasing-path formula requires
-positive-root/reflection orders and a finite directed-path type; the lattice
-formula additionally requires the composition/path polynomial carriers
-defined in §3.2. Those carriers are not constructed in this file.
-All `sorry` goals are unproved specifications.
+especially §§5.1–5.5.
 
 - [D93] M. J. Dyer, *Hecke algebras and shellings of Bruhat intervals*,
   Compositio Mathematica 89 (1993), 91–115,
@@ -220,5 +259,5 @@ All `sorry` goals are unproved specifications.
   Björner–Brenti locators above; these three original papers are
   bibliographic provenance, rather than additional theorem suppliers.
 
-Jin-Cheng Guu; the original sol 6.1-assisted roadmap campaign;
-AI-assisted follow-up; the Björner–Brenti textbook.
+Authorship: Jin-Cheng Guu, sol 6.1, and the Björner–Brenti textbook and
+mathematical sources credited above.
