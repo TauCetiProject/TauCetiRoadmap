@@ -1188,7 +1188,7 @@ three with weights `0, ±(k − 1)`, the adjoint `Sym²Δ_{k−1}` of an ellipti
 
 ### Dependencies
 
-ModularityAndLanglandsExtensions §§3.4, 3.8, 3.15, 3.17, 3.20–3.22 with its standing premises and the
+ModularityAndLanglandsExtensions §§3.4, 3.8, 3.15, 3.17, 3.20–3.22, 3.33 with its standing premises and the
 packet character requested from §3.22; AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 6.7–6.8; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
 Layer 1.
 
@@ -1846,7 +1846,7 @@ class `Δ₂₃,₁₅,₇` has parameter `I₇ + I₁₅ + I₂₃`, and `Δ₂
 ### Dependencies
 
 Layers 2 and 4 (§§2.4, 2.8, 2.16–2.18, 2.20, 3.16, 4.13, 4.14); ComputationalNumberTheory §§4.18 and 5.1;
-ModularityAndLanglandsExtensions §3.4 through §1.8.
+ModularityAndLanglandsExtensions §§3.4 and 3.33 through §1.8.
 
 ## Layer 6: Siegel forms at level one, lattice theta maps and first occurrence
 
@@ -2903,12 +2903,13 @@ It leaves to named roadmaps, by section:
 - Finite multiplicities of the discrete spectrum, the residual spectrum, Wallach's tempered
   cuspidality criterion, Euler–Poincaré functions and Arthur's `L²`-Lefschetz trace formula:
   AutomorphicSpectralTheory §§4.4, 4.5, 4.10, 6.9, 6.17, 6.19 and 6.20.
-- Global Arthur parameters, component groups, the epsilon character, local Arthur packets, the
-  multiplicity formula, Adams–Johnson packets and the Mœglin–Renard description of packets with a
+- Global Arthur parameters, component groups, the epsilon character, the root numbers of self-dual
+  cuspidal pairs of the same type, local Arthur packets, the multiplicity formula, Adams–Johnson
+  packets and the Mœglin–Renard description of packets with a
   scalar unitary lowest-weight module, with the packet character of that module requested from the same
   section (Exact supplier contracts), together with the standing premises under which they are
   stated: ModularityAndLanglandsExtensions, Exact supplier contracts, and §§3.4, 3.8, 3.15, 3.17,
-  3.20, 3.21 and 3.22.
+  3.20, 3.21, 3.22 and 3.33.
 - Classical automorphic forms on Shimura varieties, their cusp forms, Hecke operators and
   Fourier–Jacobi expansions: AutomorphicBundles §§11.1, 11.2, 11.9, 11.16, 12.10, 12.11, 12.13 and
   12.15.
