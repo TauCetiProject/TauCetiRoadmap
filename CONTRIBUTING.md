@@ -145,11 +145,11 @@ access by posting `awaiting-review` on its own line in a new PR comment; see
 against one another, so a change to one often needs changes to others: a statement that another
 roadmap should state and does not, citations that follow a renumbering, a boundary that moves
 between two roadmaps. Make those changes in the same pull request, and say in its description
-which roadmaps it touches and why. In particular, when your roadmap needs a statement that
-belongs in another roadmap, add it to that roadmap, where it belongs in its layers, and cite it
-from yours like any other section. Do not leave it as a request for someone else to fill (a
-`gap:` marker, or a line saying what the other roadmap "must provide"): nothing guarantees that
-anyone will.
+which roadmaps it touches and why. Put unrelated changes in separate PRs. In particular, when
+your roadmap needs a statement that belongs in another roadmap, add it to that roadmap, where it
+belongs in its layers, and cite it from yours like any other section. Do not leave it as a
+request for someone else to fill (a `gap:` marker, or a line saying what the other roadmap "must
+provide"): nothing guarantees that anyone will.
 
 **Leave the generated lists of roadmaps alone.** Four files
 list the roadmaps, and all four are derived from the set of directories that contain a
