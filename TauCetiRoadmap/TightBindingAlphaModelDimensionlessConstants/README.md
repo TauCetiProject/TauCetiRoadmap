@@ -81,7 +81,7 @@ With 3.1, the Robertson bound is an equality exactly at `d = 2, 3`. This gives `
 - `⟨1|J|1⟩ = 0`: a standing wave carries no current.
 - At `a = 1.3`, `t = 0.7`, the computed ratio `⟨(ΔX)²⟩⟨(ΔJ)²⟩ / ¼|⟨[X, J]⟩|²` matches the closed form `coherenceConstantSq d` to `10⁻¹⁴` for every `d = 2, …, 12`: `1, 1, (99 − 42√5)/5 = 1.017029…, 28/27 = 1.037037…, …`.
 - Sharpness: the bound is attained at `d = 2, 3` and strict for `d ≥ 4`.
-- Negative control: over `ℝ^d` the statement fails to say anything, since `J` has purely imaginary entries and is not a real matrix.
+- Negative control: `H X − X H` is real antisymmetric, so `⟨ψ|(H X − X H)|ψ⟩ = 0` for every real `ψ`. Only the factor `i` in `J = i (H X − X H)` makes the transport Hermitian, which is why the node is stated on `ℂ^d`.
 
 ## Layer 4: Transfer-matrix spectral gap prerequisite for correlation decay
 
@@ -108,6 +108,14 @@ By 1.2, for `t > 0` the two lowest eigenvalues of `openHamiltonian t N` are `-2 
 ### 5.2 Dimensionless mass constant (`massConstantSq_two`, `massConstantSq_three`, `massConstantSq_four_eq`, `massConstantSq_pos`, `massConstantSq_eq_zero_iff`)
 
 Prove `massConstantSq 2 = 0`, `massConstantSq 3 = 0`, `massConstantSq 4 = (94 - 42 * Real.sqrt 5) / 5`, `0 < massConstantSq d` for `4 ≤ d` (from `1 < coherenceConstantSq d`, 3.2), and, for `2 ≤ d`, `massConstantSq d = 0 ↔ d = 2 ∨ d = 3`.
+
+*The two gaps.*
+- **The first gap is dimensional.** At `d = 2, 3` the Robertson relation of 3.4 is saturated and `massConstantSq d = 0`. The gap opens in one step at `d = 4`, where the index of the path is the golden ratio, `λ₁(P_4) = φ` (1.3), and `massConstantSq 4 = (94 − 42√5)/5 = (136 − 84 φ)/5 ≈ 0.017`.
+- **The second gap comes from the velocity, from `d = 4` to the limit.** By 3.4, `⟨(ΔX)²⟩⟨(ΔJ)²⟩ = coherenceConstantSq d · (a · maxCurrent t a d / 2)²`. From `d = 4` on, both factors grow:
+  - the maximal velocity `maxCurrent = |a t| λ₁(P_d)` grows from `φ |a t|` towards `2 |a t|`;
+  - the excess `massConstantSq d` grows strictly (3.2) towards `π² / 3 − 3 ≈ 0.290` (3.3).
+
+  The limit is a limit of finite chains, not a chain at `d = ∞`.
 
 ### 5.3 Unified lattice gap (`latticeUnifiedGap_pos`, `latticeUnifiedGap_four_four`)
 
