@@ -132,7 +132,7 @@ restriction is likewise already an assumed clause of NRWAdmissible.
 
 Prove the following parameterized symmetric-sum lemma. For any finite level
 n>0, any finite-dimensional unitary representation ρ of SL₂(ℤ/n), and every
-finite family of irreducible models supplied in symmetric form (s symmetric,
+finite family of irreducible unitary models supplied in symmetric form (s symmetric,
 t diagonal), assume each irreducible constituent of ρ is equivalent to a
 member of that family. Construct a unitary U with ρ=U ρ_isum U† on both
 generators, where ρ_isum is an orthogonal direct sum of those models.
@@ -143,10 +143,18 @@ use is the lifts in §3.2. No symmetric basis is inferred merely from
 complete reducibility, and no classification of all irreducibles is used.
 
 Keep the construction of particular models as a separate target. For a
-prime p, λ>0 and the admissible parameters of Ng–Wang–Wilson §§4.1–4.3,
-construct their standard, special and unary prime-power Weil subspace models
+prime p, λ>0 and the admissible parameters of Ng–Wang–Wilson §§4.1–4.4,
+construct their standard, special (p=2 only) and unary (odd p only)
+prime-power Weil subspace models
 and orthonormal t-eigenbases fixed by the specified antilinear involution,
-using Lemma2.9, Proposition3.2 and Propositions4.9–4.11. Prove preservation
+using Lemma2.9, Proposition3.2 and Propositions4.9–4.11. As part of this
+construction, prove that every selected span is preserved by s and t and is
+a unitary subrepresentation; prove the irreducibility required by the §3.2
+constituent identifications for the selected models. These are owned targets,
+not supplied consequences of the basis-symmetrization lemmas. NWW cites
+Nobs–Wolfart Hauptsatz1 (its Theorem4.7) for the standard models, §6 for
+the special models and Satz8 for unary λ≥2; those original results have
+not been read or assumed as implemented inputs here. Prove preservation
 under the CRT tensor products and direct sums used here. The §3.2 candidate
 data must supply finite tuples of prime, exponent, model type and parameters,
 then verify the identifications of its irreducible constituents with these
@@ -173,7 +181,7 @@ categorical theorems and is not supplied by the projective relation alone.
 *Needs:* 1.1–1.2; BraidedFusionAndModularData §3.2 for the SL₂(ℤ)
 presentation. This section owns the level, reduction to SL₂(ℤ/n), cyclotomic
 Galois actions and diagonal Galois matrices D_ρ(σ), under LiftConditions.
-The parameterized symmetric-sum lemma needs a finite family already in
+The parameterized symmetric-sum lemma needs a finite family of unitary models already in
 symmetric form and the constituent-membership hypothesis. The separate
 prime-power model/basis and CRT constructions are owned here; §3.2 supplies
 and verifies the finite application tuples before using the lemma.
