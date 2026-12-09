@@ -40,8 +40,7 @@ noncomputable def w1pVanishingOnSubmodule (mu : Measure (EuclideanSpace ℝ (Fin
         HasCompactSupport φ ∧ Disjoint (tsupport φ) (closure Γ) ∧
         (W1p.value u : EuclideanSpace ℝ (Fin (n + 1)) → ℝ) =ᵐ[mu.restrict Ω] φ}
       zero_mem' := ⟨0, contDiff_const, HasCompactSupport.zero, by simp, by
-        rw [show W1p.value (0 : W1p mu Ω p) = 0 by
-          simpa using map_zero (W1p.valueL (mu := mu) (Omega := Ω) (p := p))]
+        rw [show W1p.value (0 : W1p mu Ω p) = 0 from map_zero _]
         exact Lp.coeFn_zero ..⟩
       add_mem' := by
         rintro u v ⟨φ, hφ, hφc, hφd, hφu⟩ ⟨ψ, hψ, hψc, hψd, hψv⟩
@@ -62,7 +61,7 @@ noncomputable def mixedEigenvalue (mu : Measure (EuclideanSpace ℝ (Fin (n + 1)
     [mu.IsAddHaarMeasure] (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1))))
     (Γ : Set (EuclideanSpace ℝ (Fin (n + 1)))) (k : ℕ) : ℝ :=
   sInf {C : ℝ | ∃ W : Submodule ℝ (w1pVanishingOnSubmodule mu Ω 2 Γ),
-    k + 1 ≤ Module.finrank ℝ (W.map ((W1p.valueL (mu := mu) (Omega := Ω) (p := 2)).toLinearMap ∘ₗ
+    k + 1 ≤ Module.finrank ℝ (W.map ((W1p.value (mu := mu) (Omega := Ω) (p := 2)).toLinearMap ∘ₗ
       (w1pVanishingOnSubmodule mu Ω 2 Γ).toSubmodule.subtype)) ∧
       ∀ v ∈ W, energyFormH1 (fun _ ↦ 1) 0 0 (v : W1p mu Ω 2) (v : W1p mu Ω 2) ≤
         C * ‖W1p.value (v : W1p mu Ω 2)‖ ^ 2}
@@ -151,7 +150,7 @@ theorem dirichlet_minMax_spectrum (Ω : Opens (EuclideanSpace ℝ (Fin (n + 1)))
       ∀ k : ℕ, IsLeast {C : ℝ | ∃ W : Submodule ℝ (w1pVanishingOnSubmodule volume Ω 2
           (frontier (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))),
         k + 1 ≤ Module.finrank ℝ (W.map
-          ((W1p.valueL (mu := volume) (Omega := Ω) (p := 2)).toLinearMap ∘ₗ
+          ((W1p.value (mu := volume) (Omega := Ω) (p := 2)).toLinearMap ∘ₗ
             (w1pVanishingOnSubmodule volume Ω 2
               (frontier (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))))).toSubmodule.subtype)) ∧
           ∀ v ∈ W, energyFormH1 (fun _ ↦ 1) 0 0 (v : W1p volume Ω 2) (v : W1p volume Ω 2) ≤

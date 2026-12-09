@@ -293,8 +293,8 @@ Fubini and integration by parts in each coordinate give
 identity extends to the closure `H¹_∅(Q)`. Orthonormality is Fubini. Completeness: in one
 dimension, a function on `(a, b]` orthogonal to every `cos(π m (x − a)/L)` has an even extension
 about `a` to `(a − L, b]` all of whose Fourier coefficients vanish, so it is `0` by Tau Ceti
-`ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`; the induction on `d` is as in 2.1. Only finitely
-many `κ_m` lie below any bound, so Convention 8 (b) with `Γ = ∅` gives the count.
+`IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`; the induction on `d` is as in 2.1.
+Only finitely many `κ_m` lie below any bound, so Convention 8 (b) with `Γ = ∅` gives the count.
 
 **Checks.**
 
@@ -303,9 +303,9 @@ many `κ_m` lie below any bound, so Convention 8 (b) with `Γ = ∅` gives the c
 - `μ₀(Q) = 0` with `c₀ = |Q|^(−1/2)`, and `μ₁` of the unit square is `π²`, with multiplicity `2`.
 - The normalization: `∫₀¹ cos²(πx) dx = 1/2` and `∫₀¹ 1 dx = 1`, so `ε = 2` and `ε = 1`.
 
-*Needs:* Tau Ceti `ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`, `W1p.ext_value`; Mathlib
-`intervalIntegral.integral_mul_deriv_eq_deriv_mul`; Convention 8. Source: Laugesen, p. 17 (Neumann
-eigenfunctions of the rectangle, `d = 2`). (Proved here.)
+*Needs:* Tau Ceti `IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`, `W1p.ext_value`;
+Mathlib `intervalIntegral.integral_mul_deriv_eq_deriv_mul`; Convention 8. Source: Laugesen, p. 17
+(Neumann eigenfunctions of the rectangle, `d = 2`). (Proved here.)
 
 ### 2.3 Bracketing from outside
 
@@ -404,8 +404,8 @@ Laugesen, Proposition 2.1, p. 18 (`d = 2`); Boulton–Levitin, §3.2.1 and Theor
 
 ### Dependencies
 
-Layer 1; Tau Ceti `Analysis/PDE/ClassicalSolution`, `Analysis/Fourier/SineSeries`,
-`Analysis/Sobolev/W1p/Restriction`; Mathlib's lattice-point counting
+Layer 1; Tau Ceti `Analysis/PDE/ClassicalSolution`, `Analysis/Fourier/SineCosineSeries`,
+`Analysis/Fourier/Uniqueness`, `Analysis/Sobolev/W1p/Restriction`; Mathlib's lattice-point counting
 (`Algebra/Module/ZLattice/Covolume`), convex sets and Haar measure.
 
 ## Layer 3: Weyl's law and Pólya's inequality
@@ -608,7 +608,7 @@ min–max values and are not taken from any of these.
   on a bounded open set, an orthonormal basis of `L²(Ω)` of Dirichlet eigenfunctions with
   positive eigenvalues, and compactness of the solution operator. No boundary regularity.
 - `TauCeti.PDE.isDirichletEigenvalue_laplacian_intervalDomain_iff`
-  (`Analysis/PDE/Spectrum/Interval.lean`): for `a < b`, the Dirichlet eigenvalues of `−Δ` on
+  (`Analysis/PDE/Spectrum/Interval/Basic.lean`): for `a < b`, the Dirichlet eigenvalues of `−Δ` on
   `(a, b)` are the `(kπ/(b − a))²`, `k ≥ 1`.
 - `TauCeti.PDE.exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq`
   (`Analysis/PDE/ClassicalSolution.lean`): on a bounded open set, a `C²` function continuous on
@@ -632,10 +632,12 @@ min–max values and are not taken from any of these.
   (`Analysis/Sobolev/W1p/ChangeOfVariables.lean`): precomposition with `Φ` differentiable and
   injective on `U`, mapping `U` into `V`, with `‖DΦ‖ ≤ L` and `c ≤ |det DΦ|`, `c > 0`.
 - `AffineIsometryEquiv.measurePreserving` (`MeasureTheory/Measure/Haar/InnerProductSpace.lean`).
-- `TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero` and
-  `TauCeti.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero` (`Analysis/Fourier/SineSeries.lean`):
-  completeness of the sines `sin(kπ(x − a)/(b − a))`, `k ≥ 1`, and of the Fourier system in
-  `L²(a, b]`.
+- `TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero` (`Analysis/Fourier/SineCosineSeries.lean`)
+  and `MeasureTheory.IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`
+  (`Analysis/Fourier/Uniqueness.lean`): a function integrable on `(a, b]` (in particular one in
+  `L²(a, b]`) is `0` almost everywhere there if it is orthogonal to every sine
+  `sin(kπ(x − a)/(b − a))`, `k ≥ 1`, respectively if all its Fourier coefficients on `[a, b]`
+  vanish.
 
 ### From TauCetiRoadmap.PDE
 
