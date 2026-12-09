@@ -17,7 +17,7 @@ use the full coordinate lattice `ℤ^P`, including the dimension-zero case.
 Write `Ω(P,m)` for the number of weakly increasing maps to `[m]`, and
 `e(P)` for the number of linear extensions. A natural labeling is an
 order-preserving bijection to `[n]`; descents refer to the label word of a
-linear extension. The main P-partition convention is weakly increasing;
+linear extension. The convention of SymmetricFunctions §5.2 is weakly increasing;
 Gessel's historical survey instead uses weakly decreasing maps, so its
 formulas are consumed through the opposite-poset adapter.
 
@@ -113,12 +113,12 @@ coordinate-volume generating function `Σ_(n≥0) vol(C(F_n)) z^n=sec(z)+tan(z)`
 by proving that the fence linear extensions correspond to alternating
 permutations, so `e(F_n)=E_n` and `vol(C(F_n))=E_n/n!`. Consume the Euler
 zigzag recurrence, enumeration and formal sec+tan identity from
-ClassicalArithmeticCompletion §§2.4,2.29–2.30; its §2.31 supplies the
-analytic interpretation. Those general Euler-number results are not proved
+ClassicalArithmeticCompletion §§2.4,2.29–2.30; its §2.49 supplies the
+analytic identity on |z|<π/2. Those general Euler-number results are not proved
 again here. For the fence `a<b>c`, check
 `vol(C)=∫_0^1(1−t)²dt=1/3=E_3/3!`.
 
-*Needs:* 2.1–2.2; ClassicalArithmeticCompletion §§2.4,2.29–2.31;
+*Needs:* 2.1–2.2; ClassicalArithmeticCompletion §§2.4,2.29–2.30,2.49;
 the fence/alternating-permutation bijection just specified.
 Source: Stanley, Example 4.3 and Corollaries 4.4–4.5, pp. 15–16.
 
@@ -128,7 +128,7 @@ SymmetricFunctions §§5.1–5.3 owns QSym, P-partitions and their
 linear-extension expansion. SymbolicMethodAndCombinatorialClasses owns
 general generating-function constructions. TopologicalCombinatorics
 owns the simplex-grid Kuhn subdivision; §2.2 owns its real unit-cube adapter.
-ClassicalArithmeticCompletion §§2.4,2.29–2.31 owns Euler-number recurrence,
+ClassicalArithmeticCompletion §§2.4,2.29–2.30,2.49 owns Euler-number recurrence,
 alternating-permutation enumeration and the formal/analytic sec+tan identities. EulerianPosetsAndCdIndex and
 MobiusFunctionsOfLattices own incidence zeta polynomials and Möbius
 invariants; their chain counts are different from the maps counted by
@@ -138,7 +138,7 @@ UnimodularTriangulationsAndKnudsenMumfordWaterman.
 The target signatures state both lattice counts, the order-polytope volume
 and equality of the two volumes, as well as the transfer identities on
 existing carriers. The descent-series identity is described in §2.1;
-its label-word and descent-polynomial adapters are not defined in this file.
+its label-word and descent-polynomial adapters are not defined in `Suggested.lean`.
 The real sorting-cell comparison is a construction target of §2.2. All `sorry`
 goals are unproved specifications.
 
