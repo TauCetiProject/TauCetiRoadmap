@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import TauCeti.Analysis.PDE.Ellipticity.Basic
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.PDE.GreenFunction.Ball
 public import TauCeti.Analysis.PDE.GreenFunction.HalfSpace
@@ -31,7 +32,8 @@ Stated here, with the README section of each: the local Riesz decomposition (§1
 for `n ≥ 3`, the symmetry of the Green function and the Green function of the unit ball for `n ≥ 3`
 (§2.1); the Riesz decomposition (§2.2); Frostman's equilibrium measure, the capacity of a ball in
 `ℝⁿ`, `n ≥ 3` (§3.2); capacitability of analytic sets (§3.3); polar sets as sets of outer capacity
-zero (§4.1); the removability of polar sets for bounded harmonic functions (§4.2); the Hausdorff
+zero (§4.1); the removability of polar sets for bounded harmonic functions and the planar Greenian
+sets (§4.2); the Hausdorff
 criteria (§4.3); Bôcher's theorem in the plane (§4.4); the fundamental convergence theorem (§5.1);
 Wiener's resolutivity theorem on Greenian sets (§5.2); harmonic measure and the Green function
 through it (§5.3); the balayage form of thinness (§6.1); the Kellogg–Evans theorem, regular points
@@ -39,7 +41,10 @@ by thinness, the regularity of points with a barrier and the agreement of the PW
 Ceti's Perron solution (§6.2); Wiener's criterion (§7.1);
 Keldysh's uniqueness theorem (§7.2); Walsh's theorem in the form of approximation by harmonic
 functions on the plane (§7.3); the polar sets as the null sets of the Sobolev capacity (§8.1);
-Hedberg's description of `H¹₀(Ω)` and the variational solution as the PWB solution (§9.2); Martin's
+`C_{1,2} = cap_{H¹}` and, for `n ≥ 3`, `Ṙ_{1,2} = cap*`, the `Ḣ¹` capacity in Riesz form (§8.2);
+quasi-continuous representatives and their uniqueness (§9.1); Hedberg's description of `H¹₀(Ω)`
+and the variational solution as the PWB solution (§9.2); the Grüter–Widman Green function with
+its upper bound (§10.1); Martin's
 representation theorem (§11.2); the positive harmonic functions of the half-space (§11.3); the
 exterior Dirichlet problem for `n ≥ 3` and `n = 2` (§12.1); and the Phragmén–Lindelöf theorems for
 bounded subharmonic functions and on the half-space (§12.2).
@@ -57,9 +62,9 @@ absolute continuity of harmonic measures (§5.3); the fine topology (§6.1); the
 regularity, bases and Kellogg's theorem (§6.2); the classical forms of Wiener's criterion (§7.1);
 Wiener's approximation and Keldysh's stability theorem (§7.2), and the Keldysh–Deny theorem
 (§7.3); the properties of the Sobolev, Bessel and Riesz capacities and their dual forms (Layer 8),
-beyond `sobolevCapacity_eq_zero_iff_isPolar`; quasi-continuous representatives, Lebesgue points and
-fine continuity (§9.1), and obstacle problems (§9.2); all of Layer 10, which needs Sobolev
-functions of `W^{1,1}_0` with a pole, the comparison of `L`- and Newtonian capacities and
+beyond the statements above; Lebesgue points and fine continuity (§9.1), and obstacle problems
+(§9.2); Layer 10 beyond the upper bound of §10.1, among them the theorem of Littman, Stampacchia and
+Weinberger and
 duality solutions with measure data; the Martin compactification and minimality (§11.1) beyond the
 definitions of `martinKernel`, `martinBoundary` and `IsMinimalHarmonic`; the ball (§11.3); the
 planar sectors (§12.2); and the non-divergence operators of §12.3, among them the boundary weak
@@ -248,6 +253,12 @@ theorem exists_harmonic_extension_of_isPolar (hn : 2 ≤ n) {Ω Z F : Set (Eucli
     {u : EuclideanSpace ℝ (Fin n) → ℝ} (hu : InnerProductSpace.HarmonicOnNhd u (Ω \ Z))
     (hbdd : ∀ z ∈ Z, ∃ W ∈ 𝓝 z, ∃ C : ℝ, ∀ y ∈ W \ Z, |u y| ≤ C) :
     ∃ v : EuclideanSpace ℝ (Fin n) → ℝ, InnerProductSpace.HarmonicOnNhd v Ω ∧ EqOn v u (Ω \ Z) := by
+  sorry
+
+/-- **Planar Greenian sets** (§4.2): a planar open set is Greenian exactly when its complement is
+not polar. -/
+theorem isGreenian_iff_not_isPolar_compl {Ω : Set (EuclideanSpace ℝ (Fin 2))} (hΩ : IsOpen Ω) :
+    IsGreenian Ω ↔ ¬ IsPolar Ωᶜ := by
   sorry
 
 /-- Sets of finite `(n − 2)`-dimensional Hausdorff measure are polar, `n ≥ 3` (§4.3). -/
@@ -480,6 +491,17 @@ def besselCapacity (n : ℕ) (α : ℝ) (A : Set (EuclideanSpace ℝ (Fin n))) :
 def rieszCapacity (n : ℕ) (α : ℝ) (A : Set (EuclideanSpace ℝ (Fin n))) : ℝ≥0∞ :=
   kernelCapacity (rieszKernel n α) A
 
+/-- The Bessel capacity `C_{1,2}` is the Sobolev capacity `cap_{H¹}` (§8.2). -/
+theorem besselCapacity_one_eq_sobolevCapacity (hn : 2 ≤ n) (A : Set (EuclideanSpace ℝ (Fin n))) :
+    besselCapacity n 1 A = sobolevCapacity A := by
+  sorry
+
+/-- For `n ≥ 3` the Riesz capacity `Ṙ_{1,2}`, the `Ḣ¹` capacity in Riesz form, is the outer
+Newtonian capacity `cap*` (§8.2). -/
+theorem rieszCapacity_one_eq_outerGreenCapacity (hn : 3 ≤ n) (A : Set (EuclideanSpace ℝ (Fin n))) :
+    rieszCapacity n 1 A = outerGreenCapacity Set.univ A := by
+  sorry
+
 /-! ### Layer 9: quasi-continuity and the space `H¹₀` -/
 
 /-- `u` is quasi-continuous when it is continuous outside open sets of arbitrarily small Sobolev
@@ -487,6 +509,18 @@ capacity (§9.1). -/
 def QuasiContinuous (u : EuclideanSpace ℝ (Fin n) → ℝ) : Prop :=
   ∀ ε > (0 : ℝ≥0∞), ∃ G : Set (EuclideanSpace ℝ (Fin n)), IsOpen G ∧ sobolevCapacity G < ε ∧
     ContinuousOn u Gᶜ
+
+/-- **Quasi-continuous representatives** (§9.1): every `u ∈ H¹(ℝⁿ)` has one. -/
+theorem exists_quasiContinuous_ae_eq (hn : 2 ≤ n) (u : H1 n) :
+    ∃ w : EuclideanSpace ℝ (Fin n) → ℝ, QuasiContinuous w ∧ w =ᵐ[volume] ⇑(W1p.value u) := by
+  sorry
+
+/-- **Uniqueness** (§9.1, Kilpeläinen): quasi-continuous functions that agree almost everywhere
+agree outside a set of Sobolev capacity zero. -/
+theorem sobolevCapacity_setOf_ne_eq_zero (hn : 2 ≤ n) {v w : EuclideanSpace ℝ (Fin n) → ℝ}
+    (hv : QuasiContinuous v) (hw : QuasiContinuous w) (h : v =ᵐ[volume] w) :
+    sobolevCapacity {x | v x ≠ w x} = 0 := by
+  sorry
 
 /-- **Hedberg's theorem** (§9.2): `u ∈ H¹(ℝⁿ)` is the extension by `0` of an element of `H¹₀(Ω)`
 exactly when a quasi-continuous representative vanishes quasi-everywhere outside `Ω`. -/
@@ -512,6 +546,28 @@ theorem eq_upperPWB_of_sub_mem_H10 (hn : 2 ≤ n) {Ω : Opens (EuclideanSpace �
     ∀ᵐ x ∂(volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n)))),
       ((F x + W1p.value (v : W1p volume Ω 2) x : ℝ) : EReal) =
         upperPWB Ω (fun y => (F y : EReal)) 0 x := by
+  sorry
+
+/-! ### Layer 10: divergence-form operators with bounded measurable coefficients -/
+
+/-- **The Grüter–Widman Green function** (§10.1): for `n ≥ 3`, bounded open `Ω` and measurable
+`a` with `λ|ξ|² ≤ a(x)ξ·ξ` and `|η·a(x)ξ| ≤ Λ|η||ξ|`, each `y ∈ Ω` is the pole of a Green
+function `g ∈ W^{1,1}_0(Ω)` of `−div(a∇·)` with `0 ≤ g(x) ≤ K|x − y|^{2−n}`, where `K` depends on
+`n`, `λ` and `Λ` only. -/
+theorem exists_ellipticGreenFunction_le (hn : 3 ≤ n) (lam Lam : ℝ) :
+    ∃ K : ℝ, ∀ (Ω : Opens (EuclideanSpace ℝ (Fin n)))
+      (a : EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ),
+      Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin n))) →
+      TauCeti.PDE.UniformlyEllipticOn (Ω : Set (EuclideanSpace ℝ (Fin n))) a lam Lam →
+      AEStronglyMeasurable a (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n)))) →
+      ∀ y ∈ Ω, ∃ g : W1p0 (volume : Measure (EuclideanSpace ℝ (Fin n))) Ω 1,
+        (∀ φ : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+          tsupport φ ⊆ Ω → ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
+            dotProduct (Matrix.mulVec (a x) (W1p.gradient (g : W1p volume Ω 1) x).ofLp)
+              (gradient φ x).ofLp = φ y) ∧
+        ∀ᵐ x ∂(volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n)))),
+          0 ≤ W1p.value (g : W1p volume Ω 1) x ∧
+            W1p.value (g : W1p volume Ω 1) x ≤ K * ‖x - y‖ ^ (2 - (n : ℝ)) := by
   sorry
 
 /-! ### Layer 11: the Martin boundary -/

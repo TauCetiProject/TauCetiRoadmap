@@ -122,7 +122,7 @@ boundary, and Layer 12 treats the exterior Dirichlet problem and Phragmén–Lin
   its inverse-coercive form by PDE §4.1's adapter, with constants depending on `λ` and `Λ` only),
   not necessarily symmetric unless stated, and `L* = −div(Aᵀ∇·)`. In Layer 12 `L = a^{ij}∂_{ij}`
   with `a` measurable and symmetric, `λ|ξ|² ≤ a(x)ξ·ξ ≤ Λ|ξ|²` (the hypotheses of PDE §5.5), acting
-  on strong solutions in `W^{2,n}_loc`. Bounds are written inline, never wrapped in a predicate.
+  on strong solutions in `W^{2,n}_loc`. Bounds are written inline (Lean: `PDE.UniformlyEllipticOn`).
 - **Reused letters.** `λ, Λ` are ellipticity constants, and `λ` is also a real level in §9.1; `K`
   is a compact set, and the Martin kernel in Layer 11; `ω` is harmonic measure, never the volume of
   the ball; `c` is a constant.
@@ -483,7 +483,8 @@ Prove:
 - **Extended minimum principle.** Let `Ω` be bounded, `s` superharmonic on `Ω` and bounded below,
   and `liminf_{x→ξ} s(x) ≥ 0` for every `ξ ∈ ∂Ω` outside a polar set. Then `s ≥ 0`. For `n = 2`
   the same holds for unbounded `Ω` whose complement is not polar, with no condition at infinity.
-- **Planar Greenian sets.** A planar open set is Greenian exactly when its complement is not polar.
+- **Planar Greenian sets.** A planar open set is Greenian exactly when its complement is not polar
+  (`isGreenian_iff_not_isPolar_compl`).
 
 For a single point and bounded functions these are the classical removable singularity theorems.
 
@@ -848,9 +849,10 @@ on `Ω̄`, harmonic on `Ω` and equal to `f` on `∂Ω`. Prove:
   `H_{F|∂Ω}` locally uniformly on `Ω`.
 - **Keldysh's stability theorem.** Call `Ω` **stable** when `ℝⁿ ∖ Ω` and `ℝⁿ ∖ Ω̄` are thin at the
   same points of `∂Ω`. Let `V_k ⊇ Ω̄` be bounded open with `V̄_{k+1} ⊆ V_k` and `⋂ V_k = Ω̄`. Then
-  `H^{V_k}_F → H^Ω_{F|∂Ω}` on `Ω` for every `F ∈ C(ℝⁿ)` exactly when `Ω` is stable. In general the
-  limit is `∫ F dε_x`, with `ε_x` the swept measure of `δ_x` onto `ℝⁿ ∖ Ω̄` (onto `B ∖ Ω̄` relative
-  to a ball `B ⊃ V̄₁` when `n = 2`).
+  `H^{V_k}_F → H^Ω_{F|∂Ω}` on `Ω` for every `F ∈ C(ℝⁿ)` exactly when no `ω_x`, `x ∈ Ω`, charges
+  the set `N` of points of `∂Ω` at which `ℝⁿ ∖ Ω̄` is thin. This holds when `Ω` is stable. In
+  general the limit is `∫ F dε_x`, with `ε_x` the swept measure of `δ_x` onto `ℝⁿ ∖ Ω̄` (onto
+  `B ∖ Ω̄` relative to a ball `B ⊃ V̄₁` when `n = 2`).
 
 The route of uniqueness: `T1 = 1`, so `|Tf| ≤ max |f|`. Write `Tf(x) = ∫ f dλ_x`
 (Riesz–Markov–Kakutani). Let `ξ ∈ ∂Ω` be regular and `λ` a weak limit of `λ_x` as `x → ξ`; then
@@ -863,11 +865,19 @@ thin at `ξ`, the equilibrium measure of `K_ρ = (ℝⁿ ∖ Ω) ∩ B̄(ξ, ρ)
 works with Green potentials relative to a disc containing `Ω̄`, and with `B(ξ, 2√ρ)` in place of
 `B(ξ, Rρ)`. Hence `Tf(x) → f(ξ)` at every regular `ξ`. Then `Tf − H_f` is bounded and harmonic and
 tends to `0` outside the polar set of irregular points (Kellogg's theorem, §6.2), so it vanishes by
-§4.2. Wiener's approximation is the route of §5.2. For stability, `ℝⁿ ∖ V_k` increases to `ℝⁿ ∖ Ω̄`,
-so the swept measures converge (§5.1). Two sets have the same balayages exactly when they are thin
-at the same points (§6.2).
+§4.2. Wiener's approximation is the route of §5.2. For stability, `ℝⁿ ∖ V_k` increases to
+`A = ℝⁿ ∖ Ω̄` (`B ∖ Ω̄` when `n = 2`, potentials being taken relative to `B`), so the swept measures
+converge to `ε_x` (§5.1). Let `s` be a continuous potential. By §5.1,
+`R̂^A_{R̂^A_s} = R̂^A_s = R̂^{ℝⁿ∖Ω}_{R̂^A_s}`; as `ω_x` is the swept measure of `δ_x` onto `ℝⁿ ∖ Ω`
+(§5.3), `∫ s dε_x = R̂^A_s(x) = ∫ R̂^A_s dω_x` and `∫ (s − R̂^A_s) dε_x = 0`. On `∂Ω ∖ N`,
+`R̂^A_s = s` by fine continuity (§6.1). Continuous potentials determine measures (test with `Gφ`,
+`φ ∈ C_c`, by Fubini and §§2.1–2.2), so `ε_x = ω_x` when `ω_x(N) = 0`. At `ξ ∈ N`, `R̂^A_s < s`
+for the equilibrium potential `s` of a small ball `B̄(q, ρ)` with rational `q` and `ρ` and
+`|q − ξ| < ρ`: split `A` at `B(q, 3ρ)` (at `B(q, √ρ)` in the plane) and use the balayage form of
+§6.1. These countably many `s` give `ε_x(N) = 0`, so `ε_x ≠ ω_x` when `ω_x(N) > 0`. If `Ω` is
+stable, `N` is the polar set of irregular points (§6.2), which `ω_x` does not charge (§5.3).
 
-*Needs:* §§5.1–5.3, 6.1–6.2, 4.1–4.2, 3.2; Mathlib `RealRMK.rieszMeasure`.
+*Needs:* §§5.1–5.3, 6.1–6.2, 4.1–4.2, 3.2, 2.1–2.2; Mathlib `RealRMK.rieszMeasure`.
 
 **Checks.**
 
@@ -883,6 +893,13 @@ at the same points (§6.2).
   `F = 1` on `D`, `H^{V_k}_F → 0` (the solution on the ball), while `H^Ω_F > 0`.
 - `Ω = B(0, 1) ∖ S` with `S` a segment in `ℝ³` is stable, `S` being polar, and
   `H^Ω_F = H^{B(0,1)}_F`.
+- The criterion is weaker than stability. In `ℝ³` choose, greedily along a dense sequence, pairwise
+  disjoint closed balls `B̄(c_j, r_j) ⊂ B(0, 1) ∖ {0}` with `r_j ≤ 4^{−j}|c_j|²` and union dense in
+  `B(0, 1)`, and let `Ω = ⋃_j B(c_j, r_j/2)`. In `B(0, 1)`, `ℝ³ ∖ Ω̄` lies in `U = ⋃_j B(c_j, r_j)`,
+  whose series of §7.1 at `0` is at most a constant times `Σ_j r_j/|c_j| < ∞`. So `U` and `ℝ³ ∖ Ω̄`
+  are thin at `0`, while `ℝ³ ∖ Ω ⊇ B(0, 1) ∖ U` is not, since `B(0, 1)` is not thin at `0` and
+  finite unions of thin sets are thin (§6.1): `Ω` is not stable. Yet each `ω_x` lives on a sphere
+  `S(c_j, r_j/2)`, where `ℝ³ ∖ Ω̄` is not thin, so `H^{V_k}_F → H^Ω_{F|∂Ω}` for every `F`.
 
 ### 7.3 Harmonic approximation
 
@@ -895,7 +912,8 @@ Let `K ⊂ ℝⁿ` be compact with interior `K°`. Prove:
   uniform limit on `K` of harmonic polynomials. `exists_harmonicOnNhd_univ_abs_sub_lt` states the
   approximation by functions harmonic on `ℝ²`, whose Taylor polynomials then converge on `K`.
 
-The route of Keldysh–Deny is Hahn–Banach and Riesz representation, following Gardiner, Chapter 1. A
+Keldysh–Deny is Deny's Théorème 5; its route is Hahn–Banach and Riesz representation, following
+Gardiner, Chapter 1. A
 signed measure `σ` on `K` annihilating the functions harmonic near `K` has `U^σ = 0` on `ℝⁿ ∖ K`.
 The thinness hypothesis carries this to the points of `∂K` and gives `∫ f dσ = 0`. For Walsh, a
 connected open set is not thin at any point of its closure in the plane (§6.1), so `ℝ² ∖ K` and
@@ -930,7 +948,8 @@ All capacities here are those of Hilbert spaces (`p = 2`).
 For `A ⊆ ℝⁿ`, let `cap_{H¹}(A)` be the infimum of `‖u‖²_{H¹}` over `u ∈ H¹(ℝⁿ)` with `u ≥ 1` almost
 everywhere on a neighbourhood of `A` (`sobolevCapacity`, with `H1` the space `H¹(ℝⁿ)`). For `n ≥ 3`,
 let `cap_{Ḣ¹}(A)` be the infimum of `∫|∇u|²` over the same `u`, with `u ∈ L^{2n/(n−2)}` and
-`∇u ∈ L²` in place of `u ∈ H¹`. Prove:
+`∇u ∈ L²` in place of `u ∈ H¹`, that is, over Tau Ceti's `D1p0 volume ⊤ 2`, whose elements
+`D1p0.sobolevEmbeddingL` maps into `L^{2n/(n−2)}` with `∇u` as weak gradient. Prove:
 
 - Both are outer, monotone, countably subadditive, continuous along increasing sequences, and
   capacitable for Borel sets (§3.3).
@@ -939,7 +958,8 @@ let `cap_{Ḣ¹}(A)` be the infimum of `∫|∇u|²` over the same `u`, with `u 
   with `C = C(n, R)`. Hence `cap_{H¹}(A) = 0` exactly when `A` is polar
   (`sobolevCapacity_eq_zero_iff_isPolar`).
 
-*Needs:* §§3.2–3.3, 4.1; Tau Ceti `TauCeti.W1p`.
+*Needs:* §§3.2–3.3, 4.1; Tau Ceti `TauCeti.W1p`, `TauCeti.D1p0`, `TauCeti.D1p0.sobolevEmbeddingL`,
+`TauCeti.D1p0.hasWeakFDerivOn_sobolevEmbeddingL`.
 
 **Checks.**
 
@@ -967,7 +987,8 @@ Define
   `I_{2α}`.
 - **Identifications.** `C_{1,2} = cap_{H¹}`, both having the dual form with
   `∫∫ G₂ dμ dμ = ‖μ‖²_{H^{−1}}` on compact sets, and both being outer. For `n ≥ 3`,
-  `Ṙ_{1,2} = cap*`, since `I₂ = Φ`.
+  `Ṙ_{1,2} = cap*`, since `I₂ = Φ` (`besselCapacity_one_eq_sobolevCapacity`,
+  `rieszCapacity_one_eq_outerGreenCapacity`).
 - **Hausdorff measure.** For `0 < 2α < n`, `μH[n − 2α](A) < ∞` gives `C_{α,2}(A) = 0`, and a compact
   `K` with `dimH K > n − 2α` has `C_{α,2}(K) > 0`. For `2α > n`, every point has positive capacity.
 
@@ -1005,11 +1026,13 @@ A function `u` defined q.e. on `ℝⁿ` is **quasi-continuous** when for every `
 `G` with `cap_{H¹}(G) < ε` such that `u` restricted to `ℝⁿ ∖ G` is continuous (`QuasiContinuous`).
 Prove:
 
-- **Existence.** Every `u ∈ H¹(ℝⁿ)` has a quasi-continuous representative `ũ`. For `λ > 0`,
+- **Existence.** Every `u ∈ H¹(ℝⁿ)` has a quasi-continuous representative `ũ`
+  (`exists_quasiContinuous_ae_eq`). For `λ > 0`,
   `cap_{H¹}({|ũ| > λ}) ≤ λ^{−2}‖u‖²_{H¹}`. If `u_k → u` in `H¹(ℝⁿ)`, a subsequence has
   `ũ_k → ũ` q.e., and uniformly outside open sets of arbitrarily small capacity.
 - **Uniqueness.** If `v, w` are quasi-continuous and `v ≤ w` almost everywhere on an open set `V`,
-  then `v ≤ w` q.e. on `V` (Kilpeläinen). So `ũ` is unique up to a polar set.
+  then `v ≤ w` q.e. on `V` (Kilpeläinen). So `ũ` is unique up to a polar set
+  (`sobolevCapacity_setOf_ne_eq_zero`).
 - **Fine continuity.** A quasi-continuous function is finely continuous (§6.1) outside a polar set.
 - **Lebesgue points.** For `u ∈ H¹(ℝⁿ)`, q.e. `x` has `⨍_{B(x,r)} |u − ũ(x)| → 0` as `r → 0`
   (Federer and Ziemer).
@@ -1116,7 +1139,8 @@ Prove (Grüter and Widman):
   `y ∈ Ω`, `G(·, y) ∈ W^{1,1}_0(Ω) ∩ H¹(Ω ∖ B(y, r))` for every `r > 0`, and
   `∫ A∇_x G(x, y)·∇φ(x) dx = φ(y)` for `φ ∈ C_c^∞(Ω)`.
 - **Pointwise bounds.** With `K = K(n, λ, Λ)`, `G(x, y) ≤ K|x − y|^{2−n}` for all `x ≠ y`, and
-  `G(x, y) ≥ K^{−1}|x − y|^{2−n}` when `|x − y| ≤ dist(y, ∂Ω)/2`.
+  `G(x, y) ≥ K^{−1}|x − y|^{2−n}` when `|x − y| ≤ dist(y, ∂Ω)/2`. Existence with the upper bound
+  is `exists_ellipticGreenFunction_le`.
 - **Integrability.** `G(·, y)` is in weak `L^{n/(n−2)}` and `∇_x G(·, y)` in weak `L^{n/(n−1)}`,
   with norms at most `K`. Hence `G(·, y) ∈ W^{1,q}_0(Ω)` for `1 ≤ q < n/(n − 1)`, with a bound
   depending on `q` and `|Ω|`.
@@ -1133,7 +1157,8 @@ testing `G` against `G*`.
 
 *Needs:* §2.1; PDE §4.2 (existence and uniqueness of weak solutions in `H¹₀`); PDE §5.4 (De
 Giorgi's local boundedness, the Hölder estimate and the Harnack inequality, with the inhomogeneous
-estimate); Tau Ceti `TauCeti.W1p0`.
+estimate); PDE §4.1 (the adapter of the conventions); Tau Ceti `TauCeti.W1p0`,
+`TauCeti.PDE.UniformlyEllipticOn`.
 
 **Checks.**
 
@@ -1166,13 +1191,14 @@ Let `A` be symmetric. For `F ∈ C_c^∞(ℝⁿ)` let `u_F ∈ F + H¹₀(Ω)` b
 - **Representation.** The `L`-capacitary potential of `K ⊂ B` is `∫ G^L_B(·, y) dμ(y)` for a
   measure `μ` on `K` of mass `cap_L(K)`.
 
-The route follows Littman, Stampacchia and Weinberger. The `L`-capacitary potential is the solution
+The Littman–Stampacchia–Weinberger theorem is their Corollary (9.1), the comparison of Green
+functions their Theorem (7.1), and the route is theirs. The `L`-capacitary potential is the solution
 of the obstacle problem of §9.2 with `A`. Its measure `μ` exists because the minimizer is an
 `L`-supersolution. The Green function bounds of §10.1 make the potential at `ξ` comparable to the
 partial sums of Wiener's series, and the proof of §7.1 goes through with constants.
 
 *Needs:* §§10.1, 9.2, 7.1, 6.2, 3.2; PDE §4.2 (weak solutions with data in `F + H¹₀(Ω)`); PDE §5.4
-(the Hölder estimate).
+(the Hölder estimate); PDE §4.1 (the adapter of the conventions).
 
 **Checks.**
 
@@ -1191,7 +1217,8 @@ Let `μ` be a finite signed Radon measure on `Ω`. A **duality solution** of `Lu
 `u ∈ L¹(Ω)` with `∫ u g = ∫ v_g dμ` for every `g ∈ L^∞(Ω)`, where `v_g ∈ H¹₀(Ω)` is the weak
 solution of `L*v_g = g`, which is continuous on `Ω` (Stampacchia). Prove:
 
-- There is exactly one duality solution, `u(x) = ∫ G(x, y) dμ(y)`, with `G` from §10.1.
+- There is exactly one duality solution, `u(x) = ∫ G(x, y) dμ(y)`, with `G` from §10.1
+  (Stampacchia, Définitions 9.1 and 9.2, Théorèmes 9.1 and 9.4).
 - `u ∈ W^{1,q}_0(Ω)` for `1 ≤ q < n/(n − 1)`, with `‖u‖_{W^{1,q}} ≤ C(n, λ, Λ, q, |Ω|)|μ|(Ω)`,
   and `u` is a weak solution in the sense of distributions: `∫ A∇u·∇φ = ∫ φ dμ` for
   `φ ∈ C_c^∞(Ω)`.
@@ -1204,7 +1231,7 @@ example), which is why the duality notion is used; uniqueness holds among soluti
 of the approximations of the last bullet.
 
 *Needs:* §§10.1, 9.1; PDE §4.2 (weak solutions in `H¹₀`); PDE §5.4 (the Hölder estimate, for the
-continuity of `v_g`).
+continuity of `v_g`); PDE §4.1 (the adapter of the conventions).
 
 **Checks.**
 
@@ -1217,7 +1244,8 @@ continuity of `v_g`).
 
 ### Dependencies
 
-Layers 2–3, 6–7 and 9; PDE §§4.2 and 5.4; Tau Ceti's Sobolev spaces.
+Layers 2–3, 6–7 and 9; PDE §§4.1, 4.2 and 5.4; Tau Ceti's Sobolev spaces and ellipticity
+predicate.
 
 ## Layer 11: the Martin boundary
 
@@ -1697,8 +1725,12 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
   (`Analysis/Sobolev/W1p/Extension.lean`): the spaces `H¹` and `H¹₀` of Layers 8–10, their
   representatives and gradients, and extension by zero.
 - `maximalFunction` and `eLpNorm_maximalFunction_le`
-  (`MeasureTheory/Integral/MaximalFunction.lean`): the Hardy–Littlewood maximal inequality, used in
-  §9.1.
+  (`MeasureTheory/Integral/MaximalFunction.lean`): the Hardy–Littlewood maximal inequality, used
+  in §9.1.
+- `D1p0`, `D1p0.sobolevEmbeddingL` and `D1p0.hasWeakFDerivOn_sobolevEmbeddingL`
+  (`Analysis/Sobolev/D1p0/Basic.lean`): the homogeneous space `Ḣ¹(ℝⁿ)` of §8.1.
+- `PDE.UniformlyEllipticOn` (`Analysis/PDE/Ellipticity/Basic.lean`): the coefficient hypotheses
+  of Layer 10, used in the Lean statement of §10.1.
 
 From revision `f98bd9c3c20` on, after the pin:
 
@@ -1722,6 +1754,8 @@ From revision `f98bd9c3c20` on, after the pin:
   barriers, consumed in §§1.1–1.2, 2.1, 3.1, 5.2–5.3, 6.2, 11.3, 12.2 and 12.3. Its exterior-cone
   barrier and Lebesgue's spine are the examples of §7.1.
 - §3.4a, added by PR 3027: the Riesz representation on balls, consumed in §1.3.
+- §4.1 (D16): the adapter between the operator-bound and inverse-coercive ellipticity predicates,
+  consumed in Layer 10.
 - §4.2 (D17): existence and uniqueness of weak solutions in `H¹₀(Ω)` for bounded coercive forms,
   with boundary data `u − g ∈ H¹₀(Ω)`, consumed in §3.2 and Layer 10.
 - §5.4 (E23): De Giorgi's local boundedness, the Hölder estimate and the Harnack inequality for
