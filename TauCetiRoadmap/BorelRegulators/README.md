@@ -274,7 +274,7 @@ The interface requires the following facts.
 - At degree a=1, D=F gives SL₁(F)={1}, of dimension 0; it is not absolutely almost simple and is excluded from gap:inner-type-a-structure. Degrees 2 and 3 give geometric groups SL₂ and SL₃ of dimensions 3 and 8.
 - The norm-one torus of ℚ(i)/ℚ has dimension 1 and geometric character lattice ℤ, whereas the degree-two central division input has norm-one group dimension 3 and character lattice 0. The torus is excluded from this theorem.
 
-*Needs:* §3.3; AdelicAlgebraicGroups §2.4 (gauge independence and τ(Res)=τ), §2.5 and §3.4; gap:inner-type-a-structure; EndoscopicTransferAndUnitaryTraceComparison §6.2.
+*Needs:* §3.3; AdelicAlgebraicGroups §2.4 (gauge independence and τ(Res)=τ), §2.5 and §3.4; ClassicalArithmeticCompletion §§7.26,7.44 (simple connectedness); gap:inner-type-a-structure; EndoscopicTransferAndUnitaryTraceComparison §6.2.
 
 ### 3.5 Every finite factor and the Euler product
 
@@ -318,7 +318,7 @@ The interface requires the following facts.
 - For D=M₂(ℚ), SL₂(ℝ)/SL₂(ℤ) has finite volume but is noncompact; this algebra is not division. Division is essential for compactness.
 - For F=ℚ(√5), a=2 the unscaled product volume is 5^(3/2) times Borel’s volume; dropping that factor changes a rational multiple of ζ_F(2) to a different normalization.
 
-*Needs:* §3.3; §3.4; §3.5; AdelicAlgebraicGroups §§2.2–2.4,3.4,4.2; gap:inner-type-a-structure.
+*Needs:* §3.3; §3.4; §3.5; AdelicAlgebraicGroups §§2.2–2.4,3.4,4.2; ClassicalArithmeticCompletion §§7.26,7.44 (simple connectedness); gap:inner-type-a-structure.
 
 ### Examples
 
@@ -326,7 +326,7 @@ Two finite invariants 1/a and -1/a give an algebra of degree a split at infinity
 
 ### Dependencies
 
-ClassFieldTheory Layers 5 and 10; SemisimpleAlgebras Layer 6 and gap:splitting-degree-index; ArithmeticGaloisDuality R02.4.5b–R02.4.6 with the local-degree contract; AdelicAlgebraicGroups §§1.4,2.2–2.5,2.8,3.4,4.2; LFunctions Layer 3. EndoscopicTransferAndUnitaryTraceComparison §6.2 supplies the numerical norm-one theorem independently of regulator values.
+ClassFieldTheory Layers 5 and 10; SemisimpleAlgebras Layer 6 and gap:splitting-degree-index; ArithmeticGaloisDuality R02.4.5b–R02.4.6 with the local-degree contract; AdelicAlgebraicGroups §§1.4,2.2–2.5,2.8,3.4,4.2; ClassicalArithmeticCompletion §§7.26,7.44; LFunctions Layer 3. EndoscopicTransferAndUnitaryTraceComparison §6.2 supplies the numerical norm-one theorem independently of regulator values.
 
 ## Layer 4: Invariant forms and primitive periods
 
