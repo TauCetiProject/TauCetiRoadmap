@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.RingTheory.Polynomial.Monic.Irreducible
-import TauCeti.RingTheory.Polynomial.Monic.OfCoeff
+import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 
 /-!
 # Riffle shuffles and finite-field polynomials: target signatures

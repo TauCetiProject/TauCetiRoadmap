@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Algebra.Module.Torsion.Basic
-import TauCeti.RingTheory.PowerSeries.DFinite
+import TauCeti.RingTheory.PowerSeries.DFinite.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 
 /-!

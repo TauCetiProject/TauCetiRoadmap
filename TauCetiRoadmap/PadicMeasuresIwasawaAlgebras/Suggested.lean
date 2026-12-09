@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.NumberTheory.Padics.RingHoms
-import TauCeti.NumberTheory.Padics.PadicIntegers
+import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.FittingIdeal.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.PowerSeries
 import TauCeti.Algebra.Module.AuslanderReiten.Transpose
