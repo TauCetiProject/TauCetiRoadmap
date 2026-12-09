@@ -14,9 +14,11 @@ excellent and uniform sets with the bridge lemma (§§2.1–2.2), prescribed-siz
 the sampling estimate and the splitting lemma (§§4.1–4.2), balanced redistribution (§5.1), the
 stable regularity lemma with its bound (§§5.2–5.3) and its regular form (§§6.1–6.2).
 
-Proved here: prescribed-size extraction (§3.1), the redistribution lemmas (§5.1), the uniformity of
-an excellent set against a good set (§2.1) and the order property of half-graphs (§0.1). The other
-statements are targets, admitted with `sorry`. The bounds of §5.3 and §6.2 are targets supported by
+Proved here: prescribed-size extraction (§3.1) and the redistribution lemmas (§5.1). Some proved
+declarations ask an implementer for nothing and are marked in their docstrings: the auxiliary steps
+of §3.1 and of the half-graph, which unfold one definition each, and two sanity checks of the
+definitions, `hasOrderProperty_halfGraph` and `IsExcellent.isUniformPair`. The other statements are
+targets, admitted with `sorry`. The bounds of §5.3 and §6.2 are targets supported by
 the parameter calculation of README §5.2.
 
 Not stated here: Malliaris–Shelah's Claim 5.13(3), which is false as stated (README §4.2, Checks);
@@ -49,13 +51,16 @@ def halfGraphRel (k : ℕ) : Fin k ⊕ Fin k → Fin k ⊕ Fin k → Prop
 /-- §0.1, the half-graph of size `k` on `Fin k ⊕ Fin k`: `inl i ~ inr j` exactly when `i < j`. -/
 def halfGraph (k : ℕ) : SimpleGraph (Fin k ⊕ Fin k) := SimpleGraph.fromRel (halfGraphRel k)
 
+/-- Adjacency in `halfGraph k` is decided classically. -/
 instance (k : ℕ) : DecidableRel (halfGraph k).Adj := Classical.decRel _
 
+/-- Auxiliary: across the two sides, `inl i ~ inr j` exactly when `i < j`. -/
 theorem halfGraph_adj_inl_inr {k : ℕ} {i j : Fin k} :
     (halfGraph k).Adj (.inl i) (.inr j) ↔ i < j := by
   simp [halfGraph, halfGraphRel]
 
-/-- §0.1, Check: the half-graph of size `k` has the `k`-order property. -/
+/-- §0.1, sanity check of the definitions (the first Check of §0.1): the half-graph of size `k` has
+the `k`-order property. -/
 theorem hasOrderProperty_halfGraph (k : ℕ) : HasOrderProperty (halfGraph k) k :=
   ⟨Sum.inl, Sum.inr, fun _ _ hij =>
     ⟨halfGraph_adj_inl_inr.2 hij, fun h => lt_asymm hij (halfGraph_adj_inl_inr.1 h)⟩⟩
@@ -78,6 +83,7 @@ def HasSpecialTree (t : ℕ) : Prop :=
     ∀ (η : Fin t → Bool) (i : Fin t), G.Adj (a η) (b (pre η i)) ↔ η i = true
 
 omit [DecidableRel G.Adj] in
+/-- Auxiliary: a special tree with leaves in `X` is a special tree. -/
 theorem HasSpecialTreeIn.hasSpecialTree {X : Finset V} {t : ℕ} (h : HasSpecialTreeIn G X t) :
     HasSpecialTree G t := by
   obtain ⟨a, b, -, h⟩ := h
@@ -124,7 +130,8 @@ with every `ε`-good set. -/
 def IsExcellent (ε : ℝ) (A : Finset V) : Prop :=
   IsGood G ε A ∧ ∀ B : Finset V, IsGood G ε B → IsUniformPair G ε A B
 
-/-- §2.1, Malliaris–Shelah Claim 5.6: an excellent set and a good set form a uniform pair. -/
+/-- §2.1, sanity check of the definitions (Malliaris–Shelah Claim 5.6 with `ε = ζ`): an excellent
+set and a good set form a uniform pair. It is a projection of `IsExcellent`. -/
 theorem IsExcellent.isUniformPair {ε : ℝ} {A B : Finset V} (hA : IsExcellent G ε A)
     (hB : IsGood G ε B) : IsUniformPair G ε A B :=
   hA.2 B hB
@@ -140,6 +147,8 @@ theorem IsGood.isExcellent [Nonempty V] {δ η : ℝ} (hδ : 0 < δ) (hδ' : δ 
 /-! ## Layer 3: extraction -/
 
 omit [DecidableRel G.Adj] in
+/-- Auxiliary step of §3.1: a set that is not `1/q`-good has a vertex disagreeing with either vote
+on at least a `1/q` fraction of it. -/
 theorem exists_sides_of_not_isGood [DecidableRel G.Adj] {q : ℕ} {X : Finset V}
     (h : ¬ IsGood G (1 / q) X) :
     ∃ b, ∀ v, (1 / (q : ℝ)) * #X ≤ #(disagree G X b v) := by
@@ -147,11 +156,13 @@ theorem exists_sides_of_not_isGood [DecidableRel G.Adj] {q : ℕ} {X : Finset V}
   push Not at h
   exact h
 
+/-- Auxiliary step of §3.1: the vertices disagreeing with vote `false` are adjacent to `b`. -/
 theorem mem_disagree_false {X : Finset V} {b a : V} (h : a ∈ disagree G X b false) :
     a ∈ X ∧ G.Adj a b := by
   simp only [disagree, mem_filter, ne_eq, decide_eq_false_iff_not, not_not] at h
   exact h
 
+/-- Auxiliary step of §3.1: the vertices disagreeing with vote `true` are not adjacent to `b`. -/
 theorem mem_disagree_true {X : Finset V} {b a : V} (h : a ∈ disagree G X b true) :
     a ∈ X ∧ ¬ G.Adj a b := by
   simp only [disagree, mem_filter, ne_eq, decide_eq_true_eq] at h
