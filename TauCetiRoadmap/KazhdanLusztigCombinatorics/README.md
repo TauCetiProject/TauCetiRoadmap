@@ -72,7 +72,8 @@ and `heckeRightMul`; the actual supplied laws are
 `ext_of_commute_heckeRightMul` in Coxeter/Hecke/Operator.
 For finite W consume `CoxeterSystem.prod_map_heckeRightMatrix_braidWord`
 in Coxeter/Hecke/Matrix, the matrix form in the rescaled normalization
-q=v². Its matrices are v times the normalized right operators at
+q=v². `CoxeterSystem.heckeRightMatrix_eq_toMatrix_heckeRightMul`
+supplies that its matrices are v times the normalized right operators at
 c=v−v⁻¹; homogeneity of the braid relation gives the operator form.
 Extend the right-operator braid relation to
 arbitrary W by conjugating the left action with inversion of the group basis.
