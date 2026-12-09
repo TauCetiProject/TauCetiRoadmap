@@ -140,14 +140,14 @@ Use AdelicAlgebraicGroups §5.2's number-field-congruence-levels subgroup for K�
 over ℚ, and prove the displayed inverse-image description. The finite stabilizers
 are ModularCurvesPartII §3.8's levelGamma1 and levelGamma1Mu, respectively;
 their inverse images are its point and multiplicative open levels. In the
-tautological representation K₁^{pt} fixes e₁ and K₁ fixes e₂ᵗ. Under ρ these
+tautological representation `K₁^{pt}` fixes e₁ and K₁ fixes e₂ᵗ. Under ρ these
 are the stabilizers of e₂ and e₁ᵗ; K₀ preserves the level line e₂, hence ⟨Q⟩.
-Prove compact openness, K(N)≤K₁^{pt}(N),K₁(N)≤K₀(N), and for N∣M the
-inclusions K₁^{pt}(M)≤K₁^{pt}(N) and K₁(M)≤K₁(N). Both inverse images in
-SL₂(ℤ) equal the discrete Γ₁(N). Prove det K₁^{pt}(N)=det K₁(N)=ℤ̂×,
+Prove compact openness, `K(N)≤K₁^{pt}(N)`, `K₁(N)≤K₀(N)`, and for N∣M the
+inclusions `K₁^{pt}(M)≤K₁^{pt}(N)` and `K₁(M)≤K₁(N)`. Both inverse images in
+SL₂(ℤ) equal the discrete Γ₁(N). Prove `det K₁^{pt}(N)=det K₁(N)=ℤ̂×`,
 with witnesses diag(1,u) and diag(u,1). AdelicAlgebraicGroups §5.2's component
 formula then gives connected curves with coordinate τ↦[τ,1] on Γ₁(N)\ℍ.
-For g_N=[[0,−1],[N,0]], prove g_N⁻¹K₁^{pt}(N)g_N=K₁(N).
+For `g_N=[[0,−1],[N,0]]`, prove `g_N⁻¹K₁^{pt}(N)g_N=K₁(N)`.
 
 **Checks.**
 
@@ -155,7 +155,7 @@ For g_N=[[0,−1],[N,0]], prove g_N⁻¹K₁^{pt}(N)g_N=K₁(N).
   ℓ_(τ+1)(ρ(T)(x,y))=x(τ+1)+(y−x)=ℓ_τ(x,y). Using T instead of ρ(T) fails.
 - GL₂ principal level N≥3 is rationally neat; N=2 retains −I.
 - At N=1 both groups are GL₂(ℤ̂). Modulo 5, diag(1,2) belongs only to
-  K₁^{pt}, and diag(2,1) only to K₁; g₅⁻¹diag(1,2)g₅=diag(2,1).
+  `K₁^{pt}`, and diag(2,1) only to K₁; g₅⁻¹diag(1,2)g₅=diag(2,1).
 - An infinite ineffective central kernel is removed before effective freeness.
 - The terminal genus-zero datum has one point and reflex field ℚ.
 
@@ -2911,7 +2911,7 @@ specified complex-point map of ModularForms §10D and the standard full frame
 retain the same elliptic curve, parameter τ and differential.
 
 For g_N=[[0,−1],[N,0]], right translation R_g_N is a ℚ-isomorphism
-from Sh_(K₁^{pt}(N)) to Sh_(K₁(N)), and prove the marked-family identity
+from `Sh_(K₁^{pt}(N))` to `Sh_(K₁(N))`, and prove the marked-family identity
 
 ```text
 mu_iso ∘ R_g_N = W_N ∘ gamma1_iso.
@@ -3098,7 +3098,7 @@ This uses [8.18 Reflex-field descent of the minimal compactification](#818-refle
 Prove `GL2Modular.cusp_tate_comparison` as follows. The `GL₂` minimal/modular compact comparison identifies the cusp subschemes, their residue fields and their formal neighborhoods with the generalized-elliptic/Tate charts of ModularCurvesPartII §§6.1–6.2 and 4.8 and ModularCurvesPartII §§8.3–8.5 and ModularCurvesPartII §§4.1–4.8, 5.11 and 6.3. At a chosen complex cusp of width `w`, the local analytic coordinate is `q_c=exp(2 π i z/w)`, with `q=exp(2 π i z)=q_c^w` after a chosen cusp representative. `Over` the supplier's cusp residue field, the completed local ring of the normal curve is `k(c)[[q_c]]`, using its chosen Tate parameter; changes of cusp representative introduce the specified roots of unity.
 
 At K₁(N), the infinity cusp has the canonical μ_N⊂Tate(q), width one and parameter
-q=exp(2πiτ), with differential dt/t=2πi du. Its cusp field is ℚ. At K₁^{pt}(N)
+q=exp(2πiτ), with differential dt/t=2πi du. Its cusp field is ℚ. At `K₁^{pt}(N)`
 the marked Tate point ζ_N needs the cyclotomic field, modulo the effective sign
 stabilizer on the coarse cusp. These statements include the multiplicative level
 in the compact comparison, with its stated coarse ranges at small N.
@@ -3122,11 +3122,11 @@ This uses [8.16 Minimal compactification of the full modular curve](#816-minimal
 
 ### 8.21 Compatibility of modular and canonical correspondences
 
-Prove `GL2Modular.tower_compatibility` as follows. The `ℚ`-isomorphisms for full, point K₁^{pt}, multiplicative K₁ and cyclic K₀ levels commute with all admissible level maps and the ordered Hecke isogeny correspondences, with the Weil-pairing component transport dictated by §8.13. Their compact extensions commute with the extended finite legs and the cusp/Tate charts. On coefficient sheaves, differential pullback and pull-push normalizations are precisely those of ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3.
+Prove `GL2Modular.tower_compatibility` as follows. The `ℚ`-isomorphisms for full, point `K₁^{pt}`, multiplicative `K₁` and cyclic `K₀` levels commute with all admissible level maps and the ordered Hecke isogeny correspondences, with the Weil-pairing component transport dictated by §8.13. Their compact extensions commute with the extended finite legs and the cusp/Tate charts. On coefficient sheaves, differential pullback and pull-push normalizations are precisely those of ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3.
 
 This includes Sh_(K(M))→Sh_(K₁(N))→Sh_(K₀(N)) for N∣M, whose second
 moduli map is (E,α)↦(E,α(μ_N)), and the point analogue; the inclusions
-K₁(M)≤K₁(N), K₁^{pt}(M)≤K₁^{pt}(N); both diamond actions; and the Hecke
+`K₁(M)≤K₁(N)`, `K₁^{pt}(M)≤K₁^{pt}(N)`; both diamond actions; and the Hecke
 isogeny spans at these levels. The algebraic and analytic μ-level inputs are the
 multiplicative versions of the cited ModularCurves and ModularCurvesPartII targets.
 
