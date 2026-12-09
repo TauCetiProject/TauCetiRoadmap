@@ -35,7 +35,7 @@ Consume maximum-weight bases and their existence from MatroidOptimization
 §1.1, and symmetric exchange from its §1.2. `InitialBase` is exactly that
 supplier's `IsMaxWeightBase` for integer weights on a finite type;
 `basisWeight` is its finite-sum specialization. They are repeated in the
-Lean file as construction interfaces to the supplier.
+Lean file because a roadmap’s declarations cannot be imported.
 This roadmap owns the exchange theorem for the maximizing family, its
 matroid M_w on the same ground set and constant-shift invariance.
 
@@ -166,8 +166,7 @@ For loopless M, prove here the two characteristic-polynomial identities
 where [r]_q=1+q+⋯+q^(r−1) and [0]_q=0.
 Derive the first from the flats formula of TuttePolynomialAndArrangements
 §2.1 and Mathlib incidence Möbius inversion, and the second by summing the
-same inversion identity over rank-one closures cl(e). These are zeta-specific
-owned consequences, not identities asserted supplied by the incidence API.
+same inversion identity over rank-one closures cl(e). This roadmap proves both.
 Source: [JKU] Proposition 2.2 and Corollaries 2.3–2.4.
 Use them to prove regularity at s=0, `Z_M^top(0)=1` and
 `(Z_M^top)'(0)=-|E|`. These are rational-function evaluation/derivative statements,
@@ -204,6 +203,8 @@ incidence-Möbius and arrangement theorems remain with their existing owners.
 - [JKU] D. Jensen, M. Kutler, J. Usatine, *The motivic zeta functions of a matroid*,
   [arXiv:1910.01291v1](https://arxiv.org/abs/1910.01291v1), Definitions 1.1, 2.5–2.8,
   Theorem 2.7 and Proposition 2.9, Theorems 1.6, 1.10–1.12, 3.1 and §7.
+  All locators refer to v1. The published JLMS version has DOI
+  10.1112/jlms.12386; its theorem numbering has not been checked.
 - [AHK] K. Adiprasito, J. Huh, E. Katz, *Hodge theory for combinatorial
   geometries*, Annals of Mathematics 188 (2018), 381–452;
   [arXiv:1511.02888v2](https://arxiv.org/abs/1511.02888v2), §6,
@@ -230,5 +231,6 @@ constructed before their full native statements. All goals marked
 
 ## Authorship and sources
 
-Authorship: Jin-Cheng Guu, sol 6.1, and the articles and explicitly
-qualified textbook citation above.
+Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
+campaign. Mathematical sources: the articles and explicitly qualified
+textbook citation above.
