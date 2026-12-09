@@ -2386,7 +2386,7 @@ EP, Proposition 3.1: For an affine group scheme `𝐆` of finite type over `ℤ_
 
 In the setting of §5.1, let `H ⊆ K` be a compact open subgroup, ξ an irreducible algebraic representation of `(Res_{F/ℚ_p} GL_n)_E` with a K-stable O-lattice ξ°, and V a finite-dimensional smooth representation of H over E with an H-stable O-lattice Θ. As in §5.2, put `M_{∞,H}(ξ°⊗Θ) = (Hom^cont_{O[[H]]}(M_∞, (ξ°⊗Θ)^d))^d`, with H acting diagonally on `ξ°⊗Θ`, and let `R_{∞,H}(ξ°⊗Θ)` be the quotient of `R_∞` acting faithfully on it. Write `r_p` for the local Langlands correspondence and `WD` for the Weil–Deligne representation of a potentially semistable representation, both normalised as in CEGGPS §1.8, the normalisation of `π_sm` in §5.2. Then: (1) `R_{∞,H}(ξ°⊗Θ)` is reduced and O-torsion free; (2) for every closed point y of `Spec R_{∞,H}(ξ°⊗Θ)[1/p]`, with image x in `Spec R^□_{r̄}[1/p]`, the representation `r_x` is potentially semistable of the Hodge type attached to ξ by the dictionary of §5.2 (source convention, `HT_src(ε)=−1`), and `WD(r_x)|_{I_F} ≅ r_p(π)|_{I_F}` for some irreducible smooth representation π of G with `Hom_H(V, π) ≠ 0`; (3) if `r_p(π)` has `N = 0` for every irreducible smooth representation π of G with `Hom_H(V, π) ≠ 0`, then `WD(r_x)` has `N = 0`.
 
-p ∤ 2n and the global choices of §5.1. The statement rests on CEGGPS Lemmas 4.17(1) and 4.18 and on the proof of EP Theorem 5.3, which applies part (1) of CEGGPS Lemma 4.17 to smooth tests on open subgroups of K; it is not derived in this section.
+p ∤ 2n and the global choices of §5.1. The statement rests on CEGGPS Lemmas 4.17(1) and 4.18 and on the proof of EP Theorem 5.3, which applies part (1) of CEGGPS Lemma 4.17 to smooth tests on open subgroups of K; it is not derived in this section. Lemma 4.17(1) obtains reducedness from the regularity of potentially crystalline generic fibres, and a potentially semistable generic fibre need not be regular; so when some π with `Hom_H(V, π) ≠ 0` has `N ≠ 0`, reducedness in (1) comes from the argument of CEGGPS Lemmas 4.30–4.32, given there for a type on an open subgroup of K: `M_{∞,H}(ξ°⊗Θ)` is free of finite rank over `S_∞`, hence maximal Cohen–Macaulay over the quotient of `R_∞` cut out by the potentially semistable conditions of (2), which is reduced (CEGGPS Corollary A.2) and has the dimension of `S_∞` (LocalGaloisDeformationRings §§3.4, 3.9), so every associated prime of the faithful quotient is a minimal prime of that reduced ring and the faithful quotient is reduced.
 
 **Checks.**
 
@@ -2394,9 +2394,11 @@ p ∤ 2n and the global choices of §5.1. The statement rests on CEGGPS Lemmas 4
 - For `H = K` and V the K-type `σ^{cr}(τ)` of an inertial type τ, every irreducible π containing V has `r_p(π)|_{I_F} ≅ τ` and `N = 0`, so (2)–(3) make every point potentially crystalline of type τ, as in §5.2(1).
 - For `n = 2`, the inflation V to K of the Steinberg representation of `GL_2(k_F)` occurs in the Steinberg representation of G, whose parameter has `N ≠ 0`; so (3) does not apply to V, and semistable non-crystalline points are not excluded.
 
-*Needs:* §5.1; §5.2; LocalGaloisDeformationRings §3.4 (pst deformation ring); SmoothRepresentationsOfLocalGroups §§SR.5.1–SR.5.3.
+*Needs:* §5.1; §5.2; LocalGaloisDeformationRings §3.4 (pst deformation ring); LocalGaloisDeformationRings §3.9 (pst generic fibre); SmoothRepresentationsOfLocalGroups §§SR.5.1–SR.5.3.
 
 CEGGPS, §1.8, pp. 12–14; Lemmas 4.17–4.18, pp. 62–66: The normalisations of `r_p` and of Weil–Deligne representations, and the reduced O-torsion-free faithful quotients of type-specialised patched modules with their pointwise description.
+
+CEGGPS, Lemmas 4.30–4.32, pp. 71–72; Corollary A.2, p. 83: For a type on an open subgroup of K with potentially semistable points, the type-specialised module is free over `S_∞` and its faithful quotient is reduced, by the Cohen–Macaulay argument; completed tensor products over O of rings with reduced generic fibres have reduced generic fibres.
 
 EP, proof of Theorem 5.3: The faithful quotients for smooth tests on open subgroups of K, obtained from part (1) of CEGGPS Lemma 4.17.
 
