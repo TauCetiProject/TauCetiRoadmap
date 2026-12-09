@@ -22,7 +22,7 @@ Unless a section explicitly uses the general base below, a local field K is a fi
 
 **General base for the Bloch–Kato maps.** In §§1.0–1.4 and 1.7, K may instead be any complete discretely
 valued field of characteristic zero with perfect residue field k of characteristic p, in the conventions of
-PadicPeriodRings §§2–4. No finiteness of k or of [K:ℚₚ] is assumed. Write K₀=W(k)[1/p] and
+PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. No finiteness of k or of [K:ℚₚ] is assumed. Write K₀=W(k)[1/p] and
 C_K=completion(K̄); use the period rings built from O_(C_K) and the continuous action of G_K=Gal(K̄/K).
 In particular this includes discretely valued closed subfields of ℂₚ, such as the completion of ℚₚ^ur.
 It does not include every closed subfield of ℂₚ: discreteness is a hypothesis, and C_K is not assumed to
@@ -48,7 +48,7 @@ Use t=log[ε], g(t)=χ(g)t, φ(t)=pt and FilⁱB_dR=tⁱB_dR⁺. The invariant T
 
 See Berger2003 §I.2, pp. 4–6; BNQD2002 §1.3, p. 646.
 
-*Needs:* PadicPeriodRings §§1.5,4.1–4.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5.
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5.
 
 **Checks.**
 
@@ -62,7 +62,7 @@ For ℚₚ(2), the de Rham quotient is Kd₂ and Frobenius is p⁻². For ℚₚ
 
 ### Dependencies
 
-PadicPeriodRings §§1.5,4.1–4.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5; SelmerIwasawaCohomology §4.7; PadicHodgeTheory Layers 0,3,6; FiniteFlatGroupsAndIntegralPadicHodgeTheory small-weight comparison.
+PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5; SelmerIwasawaCohomology §4.7; PadicHodgeTheory Layers 0,3,6; FiniteFlatGroupsAndIntegralPadicHodgeTheory small-weight comparison.
 
 ## Layer 1: Bloch–Kato exponential and logarithms
 
@@ -74,7 +74,7 @@ The constructions and identities below are additional implementation targets, ex
 
 Extend the finite-local-field period-boundary interface of NoncommutativeAndEquivariantIwasawa §F.6 to
 this layer's general base. Use the same period carriers, invariant functors and underlying fundamental
-sequence from PadicPeriodRings §§2–4. Construct continuous nonequivariant sections and the continuous
+sequence from PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4. Construct continuous nonequivariant sections and the continuous
 cochain long exact sequences after tensoring with V, for the fundamental sequence
 `0→ℚₚ→B_e→B_dR/B_dR⁺→0`, its pullback
 `0→ℚₚ→B_e⊕B_dR⁺→B_dR→0` and its crystalline companion
@@ -96,7 +96,7 @@ Include finite coefficient extensions throughout, keeping the period factors' K 
 Definition 1.2.4, p. 120, with proof in §1.2.7, p. 121 (cup-product comparison and dual exponential).
 Kato2004 §§9.1–9.3 gives the same field convention and direct dual map.
 
-*Needs:* PadicPeriodRings §§2–4; ArithmeticGaloisDuality §R02.1.2 and its supplier PerfectoidTowers §P9.0
+*Needs:* PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; ArithmeticGaloisDuality §R02.1.2 and its supplier PerfectoidTowers §P9.0
 for continuous cochains and inverse-limit comparisons on their stated domains; DerivedModuleAlgebra §1.T.1
 for the Milnor sequence of towers of complexes; NoncommutativeAndEquivariantIwasawa §F.6 for the finite-field
 specialization only. The cochain and limit machinery from ArithmeticGaloisDuality, PerfectoidTowers and
@@ -130,7 +130,7 @@ The names are blochKatoE, blochKatoF and blochKatoG. On finite K/ℚₚ, identif
 
 See BK1990 §3.7, equations (3.7.1)–(3.7.3), Proposition 3.8 and Corollary 3.8.4, pp. 353–355; Rubin2000 Remark I.3.6, p. 7.
 
-*Needs:* PadicPeriodRings §§4.1–4.3; PhiGammaModulesAndIwasawaCohomology §5.7 and SelmerIwasawaCohomology §4.9 for finite-field specialization. The checks below use K/ℚₚ finite.
+*Needs:* PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4; PhiGammaModulesAndIwasawaCohomology §5.7 and SelmerIwasawaCohomology §4.9 for finite-field specialization. The checks below use K/ℚₚ finite.
 
 **Checks.**
 
@@ -153,7 +153,7 @@ For a general base K and V a de Rham representation, use §1.0’s exponential, 
 
 See BK1990 §3.7, equations (3.7.1)–(3.7.3), Proposition 3.8 and Corollary 3.8.4, pp. 353–355; Berger2003 Introduction, p. 2 (finite-local-field specialization).
 
-*Needs:* §§1.0–1.1; PadicPeriodRings §§4.1–4.3. Finite-field compatibility uses NoncommutativeAndEquivariantIwasawa §F.6 and PhiGammaModulesAndIwasawaCohomology §5.7.
+*Needs:* §§1.0–1.1; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4. Finite-field compatibility uses NoncommutativeAndEquivariantIwasawa §F.6 and PhiGammaModulesAndIwasawaCohomology §5.7.
 
 **Checks.**
 
@@ -195,7 +195,7 @@ See HK2011 Remark 1.3.3, p. 9; HK2011 §1.3, p. 8.
 
 For a general base K and V de Rham, construct Kato's cup-product isomorphism
 `c⁺_{K,V}:Fil⁰D_dR(V)=H⁰(K,B_dR⁺⊗V) ≃ H¹(K,B_dR⁺⊗V)`,
-`x↦[g↦log χ_cyclo(g)·x]`. Prove it using PadicPeriodRings §2's general-base Tate–Sen calculation,
+`x↦[g↦log χ_cyclo(g)·x]`. Prove it using PadicPeriodRings §2.8's general-base Tate–Sen calculation,
 the graded pieces C_K(i), the de Rham comparison and the complete filtered period topology; justify passage
 to the inverse limits, including the required control of cohomology and lifts. This is a target here, not an
 assumed consequence of the finite-field comparison. Define
@@ -217,7 +217,7 @@ and prove the following ordered adjunction using finite local Tate duality. For 
 
 See Kato1993, Chapter II, Proposition 1.2.3, p. 119 (cup-product isomorphism), Definition 1.2.4 and §1.2.5, p. 120 (dual exponential and topology), and §§1.2.6–1.2.7, p. 121 (graded comparison and proof). The base convention is on p. 115; §1.4, p. 124 adds the finite-residue-field hypothesis for Theorem 1.4.1(4), the transpose/adjunction identification. Kato2004 §§9.1–9.3, pp. 186–188 gives the same direct definition. For the ordered finite-field adjunction also see Berger2003 Introduction, p. 2; Berger2003 §II, p. 13; LZ2014 §2.4, p.5; Theorem B.6 and proof, pp.39–40.
 
-*Needs:* §§1.0–1.2; PadicPeriodRings §§2,4.1–4.2; ArithmeticGaloisDuality §R02.1.2, PerfectoidTowers §P9.0 and DerivedModuleAlgebra §1.T.1 for the continuous-cochain and inverse-limit machinery, with the period-specific hypotheses proved here as in Kato1993 §1.2.7. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
+*Needs:* §§1.0–1.2; PadicPeriodRings §§2.8, 3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3; ArithmeticGaloisDuality §R02.1.2, PerfectoidTowers §P9.0 and DerivedModuleAlgebra §1.T.1 for the continuous-cochain and inverse-limit machinery, with the period-specific hypotheses proved here as in Kato1993 §1.2.7. Only the finite-field comparison and adjunction use NoncommutativeAndEquivariantIwasawa §F.6 and ArithmeticGaloisDuality local Tate duality.
 
 **Checks.**
 
@@ -2454,7 +2454,7 @@ This roadmap owns the normalization and comparison of regulators, the finite-res
 
 Submodule inverse images and preservation of dimension by linear equivalences use Mathlib `Submodule.comap` and `LinearEquiv.finrank_eq`; they are not separate transport constructions here. Reconstruction through a coordinate equivalence uses `LinearEquiv.symm_apply_apply`. The ordinary-to-indecomposable quotient and completed-to-inverse-limit identifications use KTheoryFiniteLocalFields §§3.5,6.2,6.8–6.10 together with K3BlochGroups §6.6. The regulator lattice theorem and its root-value normalization are the additional arithmetic assertions of Layer 5.
 
-PadicPeriodRings §§1.5,4.1–4.3 own the period rings, invariant functors and underlying fundamental sequence. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 supply finite-K comparison contracts, continuous sections and additional sequences. SelmerIwasawaCohomology §4.9 owns the finite Bloch–Kato condition on representations, lattices and discrete quotients, with its local duality. NoncommutativeAndEquivariantIwasawa §F.6 owns the normalized finite Bloch–Kato complex, its cohomology comparison, period boundaries, dual exponential, adjunction and functoriality; PhiGammaModulesAndIwasawaCohomology §5.7 reexports its exponential. Their finite-local-field constructions are consumed here. Sections 1.0–1.4 and 1.7 own the extension to complete discretely valued bases with arbitrary perfect residue field, the cup-product construction of exp*, and agreement with the supplied maps on finite K/ℚₚ. No general-base perfect local Tate pairing or absolute trace is assumed. The additional condition g, logarithm specializations and regulator-specific comparisons are the outputs here. SelmerIwasawaCohomology §4.26’s elliptic Kummer comparison is also consumed. The extension to abelian varieties of arbitrary reduction is stated for the functorial logarithm, without identifying a chosen differential with a minimal differential through an unproved scalar.
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 own the period rings, invariant functors and underlying fundamental sequence. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 supply finite-K comparison contracts, continuous sections and additional sequences. SelmerIwasawaCohomology §4.9 owns the finite Bloch–Kato condition on representations, lattices and discrete quotients, with its local duality. NoncommutativeAndEquivariantIwasawa §F.6 owns the normalized finite Bloch–Kato complex, its cohomology comparison, period boundaries, dual exponential, adjunction and functoriality; PhiGammaModulesAndIwasawaCohomology §5.7 reexports its exponential. Their finite-local-field constructions are consumed here. Sections 1.0–1.4 and 1.7 own the extension to complete discretely valued bases with arbitrary perfect residue field, the cup-product construction of exp*, and agreement with the supplied maps on finite K/ℚₚ. No general-base perfect local Tate pairing or absolute trace is assumed. The additional condition g, logarithm specializations and regulator-specific comparisons are the outputs here. SelmerIwasawaCohomology §4.26’s elliptic Kummer comparison is also consumed. The extension to abelian varieties of arbitrary reduction is stated for the functorial logarithm, without identifying a chosen differential with a minimal differential through an unproved scalar.
 
 PhiGammaModulesAndIwasawaCohomology §5 supplies Fontaine's integral Iwasawa comparison and its coefficient, character and generator compatibilities. Its §§5.7 and 6 supply the local exponential, H¹_e, ψ-fixed Wach containment and good Wach bases with integral congruence. The present roadmap adds regulator normalization, image formulas and particular Coleman coordinates. These exponentials, §5.6a's differential module and NoncommutativeAndEquivariantIwasawa §F.6's maps are stated only for Galois representations. This roadmap therefore owns, in §9.30a, the differential module N_rig(D) of an arbitrary de Rham (φ,Γ)-module over the Robba ring, together with its Bloch–Kato exponential and dual exponential, their étale comparison and their differential interpolation. These are built from PadicHodgeTheory §§4.2, 4.5 and 5.2 (localization, positive de Rham realization with its sign adapter, and Berger's modification) and from PhiGammaModulesAndIwasawaCohomology §§1.6, 3.1–3.2, 3.4–3.4a, 3.9 and 5.3 (equivariant B-pair realization, Herr complexes, rational torsion-convention and Herr–Galois comparisons, the equivariant cohomology comparison and the cyclotomic deformation). LocalGaloisGroups Layer 7 owns the completed multiplicative carrier, its Galois action and torsion/free quotient. The unit filtration, the convergence and continuity of the logarithm on principal units and the deep-unit logarithm `TauCeti.deepUnitExpLogEquiv` are already in the pinned Tau Ceti library; the full local unit-log kernel and semilocal norm–trace of §§3.5(a),3.6 extend that interface. IntegralIwasawaTheory §§2.2 and 4.1 own the global unit localization, `leopoldtDefect`, `LeopoldtConjecture`, `leopoldtLogMap`, the all-embeddings logarithm matrix and its full-rank criterion; §3.5(b) consumes them and adds only the rank abbreviation rr_p in the row convention.
 
@@ -2474,7 +2474,7 @@ Use `TauCeti.teichmuller 𝒪[K]`, `TauCeti.unitsMap_residue_teichmuller` and `T
 
 ### From TauCetiRoadmap.PadicPeriodRings and the local cohomology suppliers
 
-From PadicPeriodRings §§1.5,4.1–4.3 consume B_cris, B_dR, B_e, D_cris, D_dR and the underlying fundamental exact sequence. From FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 consume the finite-K comparison contracts, continuous nonequivariant sections and additional period sequences; continuous cohomology comes from ArithmeticGaloisDuality §R02.1.2, with PerfectoidTowers §P9.0 for cochains into inverse limits and DerivedModuleAlgebra §1.T.1 for the Milnor sequence, on their stated domains. Period-specific sections and limit hypotheses remain targets of §§1.0 and 1.4. From NoncommutativeAndEquivariantIwasawa §F.6 consume the normalized finite complex, its H⁰ and H¹_f comparisons, the exponential kernel sequence, dual exponential, ordered adjunction, coefficient change and restriction/corestriction functoriality. Its crystalline exact fragment is
+From PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 consume B_cris, B_dR, B_e, D_cris, D_dR and the underlying fundamental exact sequence. From FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 consume the finite-K comparison contracts, continuous nonequivariant sections and additional period sequences; continuous cohomology comes from ArithmeticGaloisDuality §R02.1.2, with PerfectoidTowers §P9.0 for cochains into inverse limits and DerivedModuleAlgebra §1.T.1 for the Milnor sequence, on their stated domains. Period-specific sections and limit hypotheses remain targets of §§1.0 and 1.4. From NoncommutativeAndEquivariantIwasawa §F.6 consume the normalized finite complex, its H⁰ and H¹_f comparisons, the exponential kernel sequence, dual exponential, ordered adjunction, coefficient change and restriction/corestriction functoriality. Its crystalline exact fragment is
 
 ```text
 0 → H⁰(K,V) → D_cris(V)
@@ -2540,7 +2540,7 @@ AlgebraicCurves Layers 0,3,6,9,12 supply function-field places, divisors, regula
 
 For finite K/ℚₚ use the supplied continuous sections and boundaries below. On the general base, §1.0 explicitly owns their extension; §1.4 owns the cup-product comparison defining exp*. PadicPeriodRings supplies the underlying period rings and fundamental sequence on that base, not these additional cohomological assertions.
 
-Consume the fundamental period sequences from PadicPeriodRings §4.3, with `B_e=B_cris^{φ=1}.` They are 0→ℚₚ→B_e→B_dR/B_dR⁺→0 and its equivalent presentation using B_e⊕B_dR⁺→B_dR. The crystalline presentation uses (1−φ, mod Fil⁰), consistently with the supplier contract. Fontaine's twisted sequence is 0→ℚₚ(r)→FilʳB_cris→B_cris→0 with arrow p⁻ʳφ−1, for integral r. Tensoring a rational sequence with V preserves exactness; taking invariants produces `D_cris(V)^{φ=1}` and D_dR(V)/Fil⁰ when V is de Rham. Integrally, the undivided period arrow is pʳ−φ and uses the modified Tate lattice; its bounded cokernel is part of the divided/undivided integral comparison supplier contracts, with its stated geometric and weight hypotheses. It is not an integral rescaling isomorphism.
+Consume the fundamental period sequences from PadicPeriodRings §7.4, with `B_e=B_cris^{φ=1}.` They are 0→ℚₚ→B_e→B_dR/B_dR⁺→0 and its equivalent presentation using B_e⊕B_dR⁺→B_dR. The crystalline presentation uses (1−φ, mod Fil⁰), consistently with the supplier contract. Fontaine's twisted sequence is 0→ℚₚ(r)→FilʳB_cris→B_cris→0 with arrow p⁻ʳφ−1, for integral r. Tensoring a rational sequence with V preserves exactness; taking invariants produces `D_cris(V)^{φ=1}` and D_dR(V)/Fil⁰ when V is de Rham. Integrally, the undivided period arrow is pʳ−φ and uses the modified Tate lattice; its bounded cokernel is part of the divided/undivided integral comparison supplier contracts, with its stated geometric and weight hypotheses. It is not an integral rescaling isomorphism.
 
 See FO, author-hosted 303-page version, Theorem 7.26(3), Theorem 7.28(4) and Remark 7.29, printed pp.169–171; CN2017 §2.4.3, p. 23.
 
