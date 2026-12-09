@@ -555,7 +555,7 @@ Pins: Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, Tau Ceti
   (`TauCeti/Probability/Distributions/VonMisesFisher/Basic.lean`);
   `integral_coe_vonMisesFisherMeasure`, `integral_coe_vonMisesFisherMeasure_zero` (`…/Moments.lean`)
   (Layer 1).
-- `Real.besselI`, `besselI_zero` (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`) (1.1).
+- `Real.besselI`, `besselI_zero` (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`) (1.1).
 - `TauCeti.klDiv_tilted_neg_add_ofReal_neg_log`
   (`TauCeti/InformationTheory/KullbackLeibler/Tilted.lean`) (1.2).
 - `stdGaussian_map_norm_sq` (`TauCeti/Probability/Distributions/Chi/Gaussian.lean`),

@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.SpecialFunctions.BesselI
+import TauCeti.Analysis.SpecialFunctions.Bessel.I
 import TauCeti.Analysis.Normed.Module.Normalize
 import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 
