@@ -11,8 +11,7 @@ import Mathlib
 The Layer 0 statements prototype the multivariate tower API, including closed uniform
 subgroups for arbitrary index types, open normal subgroups in finite rank, and scalar-tower
 existence theorems with no canonical choice of basis. The rank-one `TauCeti.ZpExtension`
-structure has landed upstream but is not available at this roadmap's pins; its conversions
-and additional API are specified in the README rather than introducing a duplicate structure.
+structure is not in the pinned Tau Ceti; its conversions and additional API are README targets.
 
 The remaining statements give the prime-power Hasse unit index (§1.5), the full and real
 circular-unit indices for every prime (§§1.5–1.6), class-number growth for every
@@ -91,8 +90,10 @@ def layerSubgroup (n : ℕ) : ClosedSubgroup Gal(L/K) where
       E.galEquiv.toMonoidHom
   isClosed' := by sorry
 
+/-- The uniform layer subgroup is normal in the whole Galois group. -/
 instance layerSubgroup_normal (n : ℕ) : (E.layerSubgroup n).toSubgroup.Normal := by
-  sorry
+  dsimp only [layerSubgroup]
+  infer_instance
 
 /-- For a finite index type, the same subgroup is open and normal. -/
 def layerOpenSubgroup [Finite ι] (n : ℕ) : OpenNormalSubgroup Gal(L/K) where
@@ -101,6 +102,9 @@ def layerOpenSubgroup [Finite ι] (n : ℕ) : OpenNormalSubgroup Gal(L/K) where
       isOpen' := by sorry }
   isNormal' := by infer_instance
 
+/-- Compatibility of the finite-rank open-normal-subgroup API with the general closed-subgroup
+API: forgetting to the underlying subgroup recovers the subgroup defining the layer. -/
+@[simp]
 theorem layerOpenSubgroup_toSubgroup [Finite ι] (n : ℕ) :
     (E.layerOpenSubgroup n).toSubgroup = (E.layerSubgroup n).toSubgroup := rfl
 
@@ -108,31 +112,39 @@ theorem layerOpenSubgroup_toSubgroup [Finite ι] (n : ℕ) :
 def layer (n : ℕ) : IntermediateField K L :=
   IntermediateField.fixedField (E.layerSubgroup n).toSubgroup
 
+/-- The ambient extension of a multivariate ℤₚ-extension is abelian Galois. -/
 theorem isAbelianGalois : IsAbelianGalois K L := by
   sorry
 
+/-- Every uniform layer is abelian Galois over the base, also in infinite rank. -/
 instance (n : ℕ) : IsAbelianGalois K (E.layer n) := by
   sorry
 
 /-- The uniform layer is independent of the choice of the realization `MvZpExtension`.
-Here we use the fact that if `[Nonempty ι]`, then the `p` and the cardinality of `ι` in
-`MvZpExtension p ι K L` are unique. -/
+The index cardinality is intrinsic and the prime is unique in nonzero rank; in rank zero
+every layer is the base field independently of the prime. -/
 theorem layer_eq {p' : ℕ} [Fact p'.Prime] {ι' : Type v} (E' : MvZpExtension p' ι' K L) (n : ℕ) :
     E.layer n = E'.layer n := by
   sorry
 
+/-- The zeroth uniform layer is the base field; the tower simplifies at index zero. -/
+@[simp]
 theorem layer_zero : E.layer 0 = ⊥ := by
   sorry
 
+/-- Uniform layers form an increasing sequence. -/
 theorem layer_mono : Monotone E.layer := by
   sorry
 
+/-- The supremum of the uniform layers is the whole extension, also in infinite rank. -/
 theorem iSup_layer : ⨆ n, E.layer n = ⊤ := by
   sorry
 
+/-- For a finite index type, every uniform layer is finite over the base. -/
 instance [Finite ι] (n : ℕ) : FiniteDimensional K (E.layer n) := by
   sorry
 
+/-- In rank d, the n-th uniform layer has degree p^(nd) over the base. -/
 theorem finrank_layer [Finite ι] (n : ℕ) :
     Module.finrank K (E.layer n) = p ^ (n * Nat.card ι) := by
   sorry

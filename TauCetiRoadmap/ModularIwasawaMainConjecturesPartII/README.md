@@ -23,14 +23,14 @@ Layer 0 fixes the CM ray group, its Iwasawa algebra, the regular/singular dichot
 
 ### 0.1 The ray group and its algebra
 
-Define the *CM ray group* of `(K, p, f)` as `G = Gal(K(p^∞f)/K)` with its profinite topology. Through the global Artin map it is `lim_n RayClassGroup(p^n f)` (ClassFieldTheory Layer 13, GlobalNumberFields Layer 2). Define its Iwasawa algebra as `R_O = TauCeti.completedGroupAlgebra O G`. Prove that the torsion subgroup `Δ` of `G` is finite. Prove that `G/Δ ≅ ℤ_p²` maps isomorphically onto the Galois group of the `ℤ_p²`-extension of `K`: the unit rank of `K` is zero, so there is no Leopoldt defect, and the `ℤ_p`-rank is `r₂ + 1 = 2`. Prove that a chosen complement gives `R_O ≅ O[Δ][[S, T]]`, a three-dimensional semilocal ring (Burungale–Tian, §2.1.1, p. 3, BT line 136; Kato, 15.1, p. 250; Johnson-Leung–Kings, §4.1, p. 19). *Needs:* ClassFieldTheory Layer 13; GlobalNumberFields Layer 2; SelmerIwasawaCohomology §3.0; ProfiniteProPGroups Layer 9, "The completed group algebra of the orientation image".
+Define the *CM ray group* of `(K, p, f)` as `G = Gal(K(p^∞f)/K)` with its profinite topology. Through the global Artin map it is `lim_n RayClassGroup(p^n f)` (ClassFieldTheory Layer 13, GlobalNumberFields Layer 2). Define its Iwasawa algebra as `R_O = TauCeti.completedGroupAlgebra O G`. Prove that the torsion subgroup `Δ` of `G` is finite. Prove that `G/Δ ≅ ℤ_p²` maps isomorphically onto the Galois group of the `ℤ_p²`-extension of `K`: the unit rank of `K` is zero, so there is no Leopoldt defect, and the `ℤ_p`-rank is `r₂ + 1 = 2`. Prove that a chosen complement gives `R_O ≅ O[Δ][[S, T]]`, a three-dimensional semilocal ring (Burungale–Tian, §2.1.1, p. 3, BT line 136; Kato, 15.1, p. 250; Johnson-Leung–Kings, §4.1, p. 19). *Needs:* ClassFieldTheory Layer 13; GlobalNumberFields Layer 2; IntegralIwasawaTheory §§0.2a–0.2b, 2.7a; SelmerIwasawaCohomology §3.0; ProfiniteProPGroups Layer 9, "The completed group algebra of the orientation image".
 
 - Define J = ker(R → ℤ_p) for the cyclotomic character. Its quotient is ℤ_p, of dimension one, so its height is two in the three-dimensional ray algebra. Section 2.4 identifies its elliptic-unit smoothing generators.
 - For `f ∣ f′` restriction `G_{p∞f′} → G_{p∞f}` is onto and induces a surjection of Iwasawa algebras, compatible with composition and the identity.
 - Restriction to `K(μ_{p^∞})` induces `R_O → O[[G_∞]]`. It is onto when `K ⊄ ℚ(μ_{p^∞})`. When `K ⊂ ℚ(μ_{p^∞})` it is onto `O[[G′_∞]]` with `G′_∞ = Gal(ℚ(μ_{p^∞})/K)`, of index two in `G_∞`.
 - `R_O` is a domain exactly when `Δ` is trivial. It is always reduced, since it is torsion-free and embeds in `O[[Γ]] ⊗ Frac(O)[Δ]`. When `O` contains the values of the characters of `Δ`, it is a finite product of normal domains exactly when `p ∤ #Δ`.
 
-The multivariate ℤ_p-extension structure, its finite-layer API, and the rank-two description of the maximal ℤ_p-extension of an imaginary quadratic field are supplied by IntegralIwasawaTheory §§0.2a–0.2b and 2.7a. The cyclotomic and anticyclotomic specializations and the arithmetic constructions specific to the imaginary quadratic setting remain targets here.
+The multivariate ℤ_p-extension structure, its finite-layer API, and the rank-two description of the maximal multivariate ℤ_p-extension of an imaginary quadratic field (the `ℤ_p²`-extension of the Conventions) are supplied by IntegralIwasawaTheory §§0.2a–0.2b and 2.7a. The cyclotomic restriction in §0.1 and the arithmetic constructions specific to the imaginary quadratic setting remain here; the anticyclotomic tower is used in §5.4.
 
 **Checks.**
 
@@ -60,7 +60,7 @@ For `K = ℚ(√−7)` and `p = 7`, `K ⊂ ℚ(μ_7)` and the cyclotomic quotien
 
 ### Dependencies
 
-ClassFieldTheory Layer 13; GlobalNumberFields Layer 2; ProfiniteProPGroups Layer 9, "The completed group algebra of the orientation image"; SelmerIwasawaCohomology §3.0; PadicMeasuresIwasawaAlgebras §§4.1, 4.6; Mathlib `Ideal.height`, `IsLocalization.AtPrime`, `Module.length`.
+ClassFieldTheory Layer 13; GlobalNumberFields Layer 2; IntegralIwasawaTheory §§0.2a–0.2b, 2.7a; ProfiniteProPGroups Layer 9, "The completed group algebra of the orientation image"; SelmerIwasawaCohomology §3.0; PadicMeasuresIwasawaAlgebras §§4.1, 4.6; Mathlib `Ideal.height`, `IsLocalization.AtPrime`, `Module.length`.
 
 ## Layer 1: tower cohomology, units and classes
 
@@ -871,7 +871,7 @@ Layer 1 supplies completed group rings and convolution, and Layer 4 Weierstrass 
 
 ### From IntegralIwasawaTheory
 
-§2.6 (weak Leopoldt in every cyclotomic tower), §7.1 (integral norm and interpolation on `O[[T]]` for unramified `O`), §7.2 (the normalized arithmetic Coleman map for odd `p`, whose factor `1 − Φ` the local Coleman measure of §5.1 follows) and §10.0 (compact coefficients, Shapiro and mapping fibres).
+§§0.2a–0.2b (the multivariate ℤ_p-extension structure and its uniform layers), §2.7a (the maximal multivariate ℤ_p-extension of an imaginary quadratic field has rank two), §2.6 (weak Leopoldt in every cyclotomic tower), §7.1 (integral norm and interpolation on `O[[T]]` for unramified `O`), §7.2 (the normalized arithmetic Coleman map for odd `p`, whose factor `1 − Φ` the local Coleman measure of §5.1 follows) and §10.0 (compact coefficients, Shapiro and mapping fibres).
 
 ### From EulerSystemsAndKolyvaginSystems
 
