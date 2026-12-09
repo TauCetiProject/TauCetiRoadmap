@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.SpecialFunctions.BesselI
+public import TauCeti.Analysis.SpecialFunctions.Bessel.I
 public import TauCeti.Probability.Quantile
 public import TauCeti.Probability.Distributions.Uniform.Basic
 

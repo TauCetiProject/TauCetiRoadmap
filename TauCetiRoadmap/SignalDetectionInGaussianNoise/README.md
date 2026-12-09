@@ -574,12 +574,12 @@ physlib.
   the quantile `u ↦ sInf {x | u ≤ F(x)}`, `u ≤ F(Q(u))` for `u < 1`, `μ(−∞, Q(u)) ≤ u`,
   `F(Q(u)) = u` without an atom at `Q(u)` or for continuous `F`, `x < Q(u) ↔ F(x) < u` for
   `u ∈ (0, 1)`, and measurability of `Q`.
-- `Real.hasDerivAt_erfInv` (`TauCeti/Analysis/SpecialFunctions/Erf.lean`): the derivative
+- `Real.hasDerivAt_erfInv` (`TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean`): the derivative
   `√π/2 · exp(erfInv(y)²)` on `(−1, 1)`.
 - `Real.besselI`, `Real.besselI_zero`, `Real.besselI_pos`, `Real.hasDerivAt_besselI`,
   `Real.continuous_besselI_natCast`,
   `Real.hasSum_besselI_natCast`, `Real.integral_exp_mul_cos_mul_cos`
-  (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`): `I_ν`, `I_ν(0)`, `I_ν > 0` on `(0, ∞)` for
+  (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`): `I_ν`, `I_ν(0)`, `I_ν > 0` on `(0, ∞)` for
   `ν > −1`, `I_ν' = I_(ν+1) + (ν/x) I_ν` for `x ≠ 0`, the power series of `I_n`, and
   `∫_{−π}^{π} exp(κ cos θ) cos(nθ) dθ = 2π I_n(κ)`, and continuity of `I_n` for natural `n`.
 - `TauCeti.Probability.uniformMeasure` (`TauCeti/Probability/Distributions/Uniform/Basic.lean`):
