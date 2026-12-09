@@ -46,9 +46,9 @@ Layer 3 simplicial and simple polytopes and the upper bound theorem.
   `faceDim = k`; so `faceNumber P (faceDim P) = 1` for nonempty `P`, and every face number of `∅`
   is `0`. `IsFacet P F`: `F` a nonempty face with `faceDim F + 1 = faceDim P`. The vertex count
   `n` is `(P.extremePoints ℝ).ncard`, and `f_{-1} = 1` counts the empty face.
-- **Face lattice.** `Face P` is the subtype of `faces P` ordered by inclusion;
-  `CombinatoriallyEquivalent P Q` is `Nonempty (Face P ≃o Face Q)`, for `P` and `Q` in possibly
-  different spaces.
+- **Face lattice.** `Face P` is the subtype of `faces P` ordered by inclusion. Two polytopes, in
+  possibly different spaces, are combinatorially equivalent when their face posets are order
+  isomorphic (`Face P ≃o Face Q`); no target here uses the notion.
 - **Simplicial and simple.** `IsSimplicialPolytope P`: a polytope whose every facet has affinely
   independent vertices. `IsSimplePolytope P`: a polytope each of whose vertices lies in exactly
   `faceDim P` edges (faces of dimension `1`). Both hold for `∅` and for a point; a segment and
@@ -65,8 +65,12 @@ Layer 3 simplicial and simple polytopes and the upper bound theorem.
   `F ⊆ {v}`); at a vertex of a polygon it is the angle between the two edges at `v`. The angle
   defect at a vertex `v` of a `3`-polytope `P` is `2π - ∑ interiorAngle F v` over the facets
   `F ∋ v`.
-- **Eulerian posets.** `IsEulerian` is the predicate of EulerianPosetsAndCdIndex 2.1, for a finite
-  bounded poset with a grading `grade ℕ`; for `Face P` the grading is required to be `faceRank`.
+- **Eulerian posets.** `IsEulerian` is the predicate of EulerianPosetsAndCdIndex, Conventions
+  (Eulerian), for a finite bounded poset with a grading `grade ℕ`; for `Face P` the grading is
+  required to be `faceRank`.
+- **Labels.** A target ends with [New.] when no Lean proof of it in an outside library is known,
+  and with [Upstreaming.] when one is, in PaperLib or atlas-lean (see Prior formalization); a
+  qualified label says which part.
 
 ## Layer 1: faces and the face lattice
 
@@ -262,7 +266,8 @@ exactly two facets (1.2), `∑_F k_F = 2 f_1`, so the total is `2π (f_0 - f_1 +
 
 ### Dependencies
 
-Layer 1; EulerianPosetsAndCdIndex 2.1 (the predicate `IsEulerian`, copied in `Suggested.lean`).
+Layer 1; EulerianPosetsAndCdIndex, Conventions (Eulerian) (the predicate `IsEulerian`, restated in
+`Suggested.lean` because a roadmap's module is not importable).
 
 ## Layer 3: simplicial and simple polytopes, and the upper bound theorem
 
@@ -418,11 +423,11 @@ Layers 1 and 2; EulerianPosetsAndCdIndex 2.2 (3.2).
 ## Scope and ownership
 
 This roadmap owns: convex polytopes as convex hulls of finite sets, with faces, face dimension and
-rank, face numbers, facets, the face poset and combinatorial equivalence; the face lattice
-(1.1–1.3); the Euler–Poincaré relation (2.1) and the Eulerian property of face lattices (2.2);
-face-number bounds and equality cases for `3`-polytopes (2.3); polygon angle sums (2.4) and
-Descartes' theorem (2.5); simplicial and simple polytopes, `h`-vectors and shellings (3.1–3.4);
-cyclic polytopes (3.5) and the upper bound theorem for simplicial polytopes (3.6).
+rank, face numbers, facets and the face poset; the face lattice (1.1–1.3); the Euler–Poincaré
+relation (2.1) and the Eulerian property of face lattices (2.2); face-number bounds and equality
+cases for `3`-polytopes (2.3); polygon angle sums (2.4) and Descartes' theorem (2.5); simplicial
+and simple polytopes, `h`-vectors and shellings (3.1–3.4); cyclic polytopes (3.5) and the upper
+bound theorem for simplicial polytopes (3.6).
 
 Already in the libraries and not restated: Mathlib's exposed and extreme sets, convex hulls,
 Krein–Milman, Carathéodory, finitely generated cones and faces of pointed cones; intersections of
@@ -432,21 +437,25 @@ half-spaces) and no faces of polytopes.
 
 Left to other roadmaps: ConvexAnalysisAndDuality 1.3 owns the Minkowski–Weyl theorem (bounded
 polyhedra are the convex hulls of finite sets); no route here needs it. EulerianPosetsAndCdIndex
-owns Eulerian posets and Dehn–Sommerville for Eulerian posets; 2.2 supplies it with the face
-lattices of polytopes, which it does not treat.
+owns Eulerian posets and Dehn–Sommerville for Eulerian posets, and lists "the face lattices of
+polytopes and the Euler relation (no face-lattice carrier is built)" as not treated there; 2.2
+states that the face posets of polytopes satisfy its `IsEulerian`.
 
-Consumers. RandomTessellations 3.1 owns the Euler relation for polytopes as a prose target: "Route
-for the first: the Euler relation for polytopes (Schneider–Weil, (14.63), p. 626), owned here as a
-prose target since IntegralGeometryOfConvexBodies places it beyond its scope". Its `faces K k`
-are the nonempty compact exposed subsets with `finrank` of the `vectorSpan` equal to `k`, so for a
-polytope `K` the number of elements of `faces K k` is `faceNumber K k`, and 2.1 is that relation.
-IntegralGeometryOfConvexBodies lists the "Euler relation for polytopes" beyond its scope.
-EulerianPosetsAndCdIndex states that "the face lattices of polytopes and the Euler relation (no
-face-lattice carrier is built)" are not treated there; 2.2 gives such lattices as instances of its
-`IsEulerian`. OrderAndChainPolytopes 1.1 asks to "prove full dimension `n`; the irredundant order
-facets come from minimal/maximal coordinates and cover relations, and the chain facets from
-coordinates and maximal chains", and notes that "equal vertex counts do not imply equal face
-lattices": `IsFacet`, `faceDim` and `CombinatoriallyEquivalent` on `P → ℝ` are those notions.
+RandomTessellations 3.1, on main, owns the Euler relation for polytopes in `Eucl d` as a prose
+target, a route input of its `incidenceNumber_euler` with no Lean statement there;
+IntegralGeometryOfConvexBodies lists the same relation under "Beyond this
+roadmap". 2.1 is a separate statement, kept because 2.2–2.5 route through it: it is for hulls of
+finite sets in any finite-dimensional real normed space, counted by `faceNumber`, with its own
+route (Hliněný's induction). It specialises to the Euclidean count: for a polytope `K` the
+nonempty exposed faces are compact, so the elements of RandomTessellations' `faces K k` (nonempty
+compact exposed subsets with `finrank` of the `vectorSpan` equal to `k`) correspond to the faces
+counted by `faceNumber K k`.
+
+OrderAndChainPolytopes 1.1 (an open pull request) asks to "prove full dimension `n`; the
+irredundant order facets come from minimal/maximal coordinates and cover relations, and the chain
+facets from coordinates and maximal chains", and notes that "equal vertex counts do not imply
+equal face lattices"; it names no supplier for facets, dimension or face lattices. On `P → ℝ` these
+are `IsFacet`, `faceDim` and order isomorphisms of `Face` here.
 
 Not treated here: sufficiency in Steinitz's characterization of `f`-vectors of `3`-polytopes;
 the upper bound theorem for polytopes that are not simplicial (it needs Klee's pulling reduction);
@@ -551,9 +560,9 @@ Nothing is used.
 
 ### From TauCetiRoadmap.EulerianPosetsAndCdIndex
 
-- 2.1 `IsEulerian P` for `[PartialOrder P] [Fintype P] [DecidableEq P] [LocallyFiniteOrder P]
+- Conventions (Eulerian), `IsEulerian P` for `[PartialOrder P] [Fintype P] [DecidableEq P] [LocallyFiniteOrder P]
   [BoundedOrder P] [GradeMinOrder ℕ P]`: `∀ s t : P, s ≤ t → mu ℤ s t = (-1) ^ (grade ℕ t - grade ℕ
-  s)`. Copied verbatim in `Suggested.lean`, to be replaced by that declaration.
+  s)`. Restated verbatim in `Suggested.lean`, because a roadmap's module is not importable.
 - 2.2 `dehnSommerville`: for `hP : IsEulerian P` and
   `hsimp : ∀ t : P, t ≠ ⊤ → Nonempty (Set.Icc (⊥ : P) t ≃o Finset (Fin (grade ℕ t)))`,
   `∑ i ∈ range (grade ℕ (⊤ : P)), (#{t : P | grade ℕ t = i} : ℤ[X]) * (X - 1) ^ i =
@@ -580,4 +589,4 @@ Nothing is used.
   179–184: pp. 181–183 (the `h`-numbers of neighbourly polytopes, the shelling count, and the proof
   of Lemma 3 for simplicial polytopes).
 - [P] I. Pak, *Lectures on Discrete and Polyhedral Geometry*, author's manuscript (2009),
-  `https://www.math.ucla.edu/~pak/geompol8.pdf`: Theorem 8.1, Theorems 25.1 and 25.3.
+  `https://www.math.ucla.edu/~pak/geompol8.pdf`: Theorems 8.1 and 25.3.

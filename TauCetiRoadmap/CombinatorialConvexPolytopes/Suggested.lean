@@ -54,11 +54,6 @@ def IsFacet (P F : Set E) : Prop :=
 abbrev Face (P : Set E) : Type _ :=
   {F : Set E // F ∈ faces P}
 
-/-- 1.2 Two sets are combinatorially equivalent when their face posets are order isomorphic. -/
-def CombinatoriallyEquivalent {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    (P : Set E) (Q : Set E') : Prop :=
-  Nonempty (Face P ≃o Face Q)
-
 /-- 3.1 A simplicial polytope: the vertices of every facet are affinely independent. -/
 def IsSimplicialPolytope (P : Set E) : Prop :=
   IsConvexPolytope P ∧
@@ -114,9 +109,9 @@ section EulerianCopy
 variable (P : Type*) [PartialOrder P] [Fintype P] [DecidableEq P] [LocallyFiniteOrder P]
   [BoundedOrder P] [GradeMinOrder ℕ P]
 
-/-- 2.2 Copied verbatim, with its section variables, from EulerianPosetsAndCdIndex §2.1, and to be
-replaced by that declaration: a finite bounded graded poset is Eulerian when
-`μ(s, t) = (-1)^(ρ(t) - ρ(s))` for all `s ≤ t`. -/
+/-- 2.2 The predicate `IsEulerian` of EulerianPosetsAndCdIndex (Conventions, Eulerian), restated
+verbatim with its section variables because a roadmap's module is not importable: a finite
+bounded graded poset is Eulerian when `μ(s, t) = (-1)^(ρ(t) - ρ(s))` for all `s ≤ t`. -/
 def IsEulerian : Prop :=
   ∀ s t : P, s ≤ t → mu ℤ s t = (-1) ^ (grade ℕ t - grade ℕ s)
 
