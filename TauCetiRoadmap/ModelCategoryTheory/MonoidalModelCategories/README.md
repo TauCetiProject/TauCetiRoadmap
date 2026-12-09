@@ -515,7 +515,7 @@ under filtered colimits. Then `M` is a simplicial model category exactly when th
 monomorphism of simplicial sets with a cofibration is a cofibration and `Δ[n] ⊙ X ⟶ X` is a weak equivalence
 for all `X` and `n`. (HTT, Prop. A.3.1.7.)
 
-*Needs:* §3.1.1, §5.1.1; Part ModelCategories §3.2.5, §3.3.1; Part KanQuillen §2.3.2.
+*Needs:* §3.1.1, §5.1.1; Part ModelCategories §3.3.1, §3.3.5; Part KanQuillen §2.3.2.
 
 **5.1.4.** Prove: in a simplicial model category the full simplicial subcategory of fibrant-cofibrant
 objects has Kan complexes as mapping spaces, and a map between fibrant-cofibrant objects is a weak
@@ -681,9 +681,10 @@ cotensored `V`-categories as closed actions), §4.2.2 (comparison maps of `V`-fu
 - Part AccessibleLimits §5.2.2 (local presentability of categories of algebras).
 - Part ModelCategories §1.1.1, §1.1.4 (K. Brown's lemma, saturation), §1.3.1 (derived bifunctors),
   §2.1.1–§2.1.3, §2.2.1 (Quillen adjunctions and equivalences, `Under` categories), §2.4.1 (left Quillen
-  bifunctors), §3.1.4, §3.2.5 (homotopy colimits, gluing lemma), §3.3.1 (properness), §4.1.1 (classes of
-  model categories), §5.1.3, §5.2.1 (induced structures), §6.1.1–§6.1.3 (products and projective
-  structures), §6.2.2, §6.2.6 (homotopy colimits, functor tensor products).
+  bifunctors), §3.1.4, §3.2.5 (homotopy colimits, gluing lemma for cofibrant spans), §3.3.1, §3.3.5
+  (properness, gluing lemma), §4.1.1 (classes of model categories), §5.1.3, §5.2.1 (induced structures),
+  §6.1.1–§6.1.3 (products and projective structures), §6.2.2, §6.2.6 (homotopy colimits, functor tensor
+  products).
 - Part ReedyCategories §4.1.3, §4.1.4, §4.2.1, §4.2.3, §5.2.2, §6.1.3, §6.1.4, §6.2.3 (strict Reedy
   structures, bifunctors, simplicial objects in presheaf categories; levelwise properties, projective and
   injective Reedy structures, homotopy invariance of weighted colimits).
