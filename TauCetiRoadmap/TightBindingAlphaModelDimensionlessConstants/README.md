@@ -82,6 +82,12 @@ With 3.1, the Robertson bound is an equality exactly at `d = 2, 3`. This gives `
 - `⟨1|J|1⟩ = 0`: a standing wave carries no current.
 - At `a = 1.3`, `t = 0.7`, the computed ratio `⟨(ΔX)²⟩⟨(ΔJ)²⟩ / ¼|⟨[X, J]⟩|²` matches the closed form `coherenceConstantSq d` to `10⁻¹⁴` for every `d = 2, …, 12`: `1, 1, (99 − 42√5)/5 = 1.017029…, 28/27 = 1.037037…, …`.
 - Sharpness: the bound is attained at `d = 2, 3` and strict for `d ≥ 4`.
+- Exact values at `d = 4` in the fundamental mode of `ℂ⁴`, with `φ` the golden ratio of 1.3 (`√5 = 2φ − 1`, `φ² = φ + 1`):
+  - `A(P_4)|1⟩ = φ|1⟩` and `⟨1|H|1⟩ = −φ t`;
+  - `⟨1|X|1⟩ = 5a/2` and `⟨1|J|1⟩ = 0`;
+  - `⟨1|[X, J]|1⟩ = i φ a² t`, so `¼|⟨1|[X, J]|1⟩|² = a⁴ t² φ² / 4 = (a · maxCurrent t a 4 / 2)²`;
+  - `⟨(ΔX)²⟩ = a² (25 − 4√5)/20 = a² (29 − 8φ)/20` and `⟨(ΔJ)²⟩ = 3a² t² (5 − √5)/10 = 3a² t² (3 − φ)/5`;
+  - the ratio is `(99 − 42√5)/5 = (141 − 84φ)/5 = coherenceConstantSq 4`, as in 3.1.
 - Negative control: `H X − X H` is real antisymmetric, so `⟨ψ|(H X − X H)|ψ⟩ = 0` for every real `ψ`. Only the factor `i` in `J = i (H X − X H)` makes the transport Hermitian, which is why the node is stated on `ℂ^d`.
 
 ## Layer 4: Transfer-matrix spectral gap prerequisite for correlation decay
