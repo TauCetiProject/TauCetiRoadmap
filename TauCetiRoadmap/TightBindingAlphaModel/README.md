@@ -50,6 +50,12 @@ For `0 ≤ κ` and `v : Fin N → ℝ`, prove `(darkRingTransfer N κ v).PosSemi
 *Needs:* Layer 3.1 (`0 < softCoupling κ` for `0 ≤ κ`).
 *Source:* New framework definition (`Tight-Binding Alpha Model`), proved directly over `Mathlib` (`Mathlib/LinearAlgebra/Matrix/PosDef.lean`).
 
+### 3.3 The soft coupling at the Planck scale (`gravitationalCoupling_pos`, `softCoupling_gravitationalCoupling_mem_Ioo`)
+
+The band `E(k) = E₀ - 2 t cos (k a)` of the chain has curvature `2 t a²` at `k = 0`, so its effective mass is `effMass t a = 1 / (2 * t * a ^ 2)` (`ħ = 1`). With the lattice speed limit `maxCurrent t a N` as the speed `c`, the gravitational coupling is `gravitationalCoupling G t a N = G * effMass t a ^ 2 / maxCurrent t a N`, that is `G m*² / (ħ c) = (m* / m_P)²`: the dimensionless coupling of the band mass at the Planck scale. For `0 < G`, `0 < t`, `a ≠ 0` and `2 ≤ N`, prove `0 < gravitationalCoupling G t a N` and `softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1`: the soft coupling of 3.1, fed with the Planck-scale coupling, is a strict attenuation.
+*Needs:* 3.1; `TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions (`maxCurrent`).
+*Source:* `naype888-cloud/Proper-Time-General-Relativity` (Apache 2.0), `Mass.lean` (`ProperTimeGR.effMass_eq`, `ProperTimeGR.gravitationalCoupling_pos`), formalized over Mathlib and Physlib `TightBindingChain`.
+
 ## Layer 4: The closing chain on the finite discrete lattice
 
 Every object of this layer is a finite matrix or a real number attached to a finite chain of `N` sites, a finite Hilbert space `ℂ^d`, or a finite plaquette complex. No continuum limit is taken and no statement on `ℝ⁴` or Minkowski space is made; `N → ∞` means `N` finite and as large as one likes.
@@ -68,23 +74,25 @@ Only the dimensional component has a floor uniform in `N` (4.1); `chainSpectralG
 
 ### 4.3 The closing chain (`tightBindingAlphaModel_closing`)
 
-For `0 < G, hbar, c, H`, `bitArea G hbar c ≤ A`, `2 ≤ N`, `4 ≤ d`, `0 < β` and `0 < v ≤ maxCurrent t a N`, prove the conjunction of:
+For `0 < G, hbar, c, H`, `bitArea G hbar c ≤ A`, `2 ≤ N`, `4 ≤ d`, `0 < β`, `0 < t`, `0 < v ≤ maxCurrent t a N`, a lattice spacing equal to the side of one bit, `a ^ 2 = 4 * ℓ ^ 2 * Real.log 2`, and a light sheet with `κs ≠ 0`, `As ≠ 0`, `l₀ ≠ 0`, prove the conjunction of:
 - the bit gate: `0 < CM d` and `1 ≤ bitsAvailable G hbar c d A`;
 - the horizon bit: `areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2` and `0 < horizonBitEnergy G hbar c H`;
 - the curvature limits: `sphereNormalCurvature → 0` and `sphereChordStep n a → a`, with `a` the lattice spacing;
 - the boundary-bit cosmological constant: `12 * Real.pi / cosmologicalConstantBits K ℓ = K * (4 * ℓ ^ 2 * Real.log 2)`;
 - the total lattice gap: `0 < latticeTotalGap N d β`;
 - the staggered (Kogut–Susskind) mass `m = y v` of a Yukawa coupling: every eigenvalue `E` of `staggeredPathHamiltonian t m N` has `|m| ≤ |E|`;
-- the step bound (the lattice speed limit, of Lieb–Robinson type): `n * tauStep t N ≤ n * |a| / v`.
+- the step bound (the lattice speed limit, of Lieb–Robinson type): `n * tauStep t N ≤ n * |a| / v`;
+- Einstein's coupling from the bit: `Clausius (bitEta a) κs Rkk Tkk As l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk`, with the same `ℓ` as in the cosmological constant;
+- the Planck-scale soft coupling: `softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1`.
 
 This is the statement that closes the model; each conjunct is a result of a supplier node or of Layers 1–2 and 4.2, and no conjunct is proved again here.
-*Needs:* Layers 1.1, 2.1, 2.2 and 4.2; `HorizonThermodynamicsAndUnruh` 3.1 and 3.3; `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §6.2 (`abs_le_abs_of_staggeredPathHamiltonian_mulVec`) and §7.1 (`natCast_mul_tauStep_le`).
+*Needs:* Layers 1.1, 2.1, 2.2, 3.3 and 4.2; `HorizonThermodynamicsAndUnruh` 3.1, 3.3 and 4.3; `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §6.2 (`abs_le_abs_of_staggeredPathHamiltonian_mulVec`) and §7.1 (`natCast_mul_tauStep_le`).
 *Source:* Combination proposed in this roadmap; every conjunct is cited above.
 
 ## Scope and ownership
 
-- This roadmap owns the *Tight-Binding Alpha Model* definitions and combined chain targets (`bitsAvailable`, `sphereNormalCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`, `latticeTotalGap`).
-- `theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `chainSpectralGap`, `stringTension`, `openChainAdj`, `pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent`, `tauStep`, `planckLengthSq`, `bitArea`, `areaEntropy`, and `horizonBitEnergy` are the suppliers' definitions (`TightBindingDiscreteLatticeAlphaModelDimensionlessGap` Conventions, §5.2 and Layer 10; `HorizonThermodynamicsAndUnruh` Conventions and Layer 3), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`; `Nreal` is a local abbreviation for `(d : ℝ) + 1`.
+- This roadmap owns the *Tight-Binding Alpha Model* definitions and combined chain targets (`bitsAvailable`, `sphereNormalCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`, `effMass`, `gravitationalCoupling`, `latticeTotalGap`).
+- `theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `chainSpectralGap`, `stringTension`, `openChainAdj`, `pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent`, `tauStep`, `planckLengthSq`, `bitArea`, `areaEntropy`, `horizonBitEnergy`, `unruhTemperature`, `areaChange`, `heat`, `Clausius`, and `bitEta` are the suppliers' definitions (`TightBindingDiscreteLatticeAlphaModelDimensionlessGap` Conventions, §5.2 and Layer 10; `HorizonThermodynamicsAndUnruh` Conventions and Layers 1, 3 and 4), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`; `Nreal` is a local abbreviation for `(d : ℝ) + 1`.
 - The identification `12 π / Λ = N (4 ℓ² log 2)` (`cosmologicalConstantBits`) is proposed in this roadmap (no external source); the bit area `4 ℓ² log 2` is supplied by `HorizonThermodynamicsAndUnruh`.
 
 ## References

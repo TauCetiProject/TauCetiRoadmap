@@ -109,6 +109,31 @@ theorem softCoupling_bounds {κ : ℝ} (hκ : 0 ≤ κ) :
     0 < softCoupling κ ∧ softCoupling κ ≤ 1 := by
   sorry
 
+/-- Maximal group velocity of the open chain (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
+noncomputable def maxCurrent (t a : ℝ) (N : ℕ) : ℝ :=
+  2 * |a * t| * Real.cos (Real.pi / ((N : ℝ) + 1))
+
+/-- Effective mass `m* = 1 / (2 t a²)` of the band at `k = 0` (`ħ = 1`). -/
+noncomputable def effMass (t a : ℝ) : ℝ := 1 / (2 * t * a ^ 2)
+
+/-- Gravitational coupling `α_G = G m*² / c` with `c = maxCurrent` (`ħ = 1`), that is
+`(m* / m_P)²`. -/
+noncomputable def gravitationalCoupling (G t a : ℝ) (N : ℕ) : ℝ :=
+  G * effMass t a ^ 2 / maxCurrent t a N
+
+/-- `README.md`, Layer 3, `3.3`: the Planck-scale coupling is positive. -/
+theorem gravitationalCoupling_pos {G t a : ℝ} {N : ℕ} (hG : 0 < G) (ht : 0 < t) (ha : a ≠ 0)
+    (hN : 2 ≤ N) : 0 < gravitationalCoupling G t a N := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.3`: the soft coupling of the Planck-scale coupling is a strict
+attenuation. -/
+theorem softCoupling_gravitationalCoupling_mem_Ioo {G t a : ℝ} {N : ℕ} (hG : 0 < G) (ht : 0 < t)
+    (ha : a ≠ 0) (hN : 2 ≤ N) :
+    softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1 := by
+  sorry
+
 /-- Symmetric `N × N` dark-ring transfer matrix `softCoupling κ • vecMulVec v v` on `Fin N`. -/
 noncomputable def darkRingTransfer (N : ℕ) (κ : ℝ) (v : Fin N → ℝ) : Matrix (Fin N) (Fin N) ℝ :=
   softCoupling κ • Matrix.vecMulVec v v
@@ -150,11 +175,6 @@ noncomputable def pathSublattice (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
 noncomputable def staggeredPathHamiltonian (t m : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
   m • pathSublattice N - t • openChainAdj N
 
-/-- Maximal group velocity of the open chain (supplier:
-`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
-noncomputable def maxCurrent (t a : ℝ) (N : ℕ) : ℝ :=
-  2 * |a * t| * Real.cos (Real.pi / ((N : ℝ) + 1))
-
 /-- Step time of the open chain (supplier:
 `TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
 noncomputable def tauStep (t : ℝ) (N : ℕ) : ℝ :=
@@ -166,6 +186,22 @@ noncomputable def areaEntropy (kB G hbar c A : ℝ) : ℝ := kB * c ^ 3 * A / (4
 /-- Energy `H c³ a₀ / (8 π G)` of one horizon bit (supplier: `HorizonThermodynamicsAndUnruh`). -/
 noncomputable def horizonBitEnergy (G hbar c H : ℝ) : ℝ :=
   H * c ^ 3 / (8 * Real.pi * G) * bitArea G hbar c
+
+/-- Unruh temperature `κ / (2π)` (supplier: `HorizonThermodynamicsAndUnruh`, 1.3). -/
+noncomputable def unruhTemperature (κ : ℝ) : ℝ := κ / (2 * Real.pi)
+
+/-- Area change of a light sheet (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
+noncomputable def areaChange (Rkk A l₀ : ℝ) : ℝ := ∫ l in l₀..0, (-Rkk * l) * A
+
+/-- Heat through a light sheet (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
+noncomputable def heat (κ Tkk A l₀ : ℝ) : ℝ := ∫ l in l₀..0, κ * (-l) * Tkk * A
+
+/-- Clausius relation on a light sheet (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
+def Clausius (η κ Rkk Tkk A l₀ : ℝ) : Prop :=
+  heat κ Tkk A l₀ = unruhTemperature κ * (η * areaChange Rkk A l₀)
+
+/-- Bit area law `log 2 / a²` (supplier: `HorizonThermodynamicsAndUnruh`, Layer 4). -/
+noncomputable def bitEta (a : ℝ) : ℝ := Real.log 2 / a ^ 2
 
 /-- `README.md`, Layer 4, `4.1`: for `4 ≤ d` the dimensional gap lies in
 `[(94 - 42 √5) / 5, π² / 3 - 3)`. -/
@@ -180,10 +216,12 @@ theorem latticeTotalGap_pos {N d : ℕ} (hN : 2 ≤ N) (hd : 4 ≤ d) {β : ℝ}
 
 /-- `README.md`, Layer 4, `4.3`: the closing chain of the model on the finite discrete
 lattice. -/
-theorem tightBindingAlphaModel_closing {kB G hbar c H A ℓ a t m v β : ℝ} {N d K n : ℕ}
+theorem tightBindingAlphaModel_closing
+    {kB G hbar c H A ℓ a t m v β κs Rkk Tkk As l₀ : ℝ} {N d K n : ℕ}
     (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c) (hH : 0 < H)
-    (hArea : bitArea G hbar c ≤ A) (hN : 2 ≤ N) (hd : 4 ≤ d) (hβ : 0 < β)
-    (hv : 0 < v) (hvc : v ≤ maxCurrent t a N) :
+    (hArea : bitArea G hbar c ≤ A) (hN : 2 ≤ N) (hd : 4 ≤ d) (hβ : 0 < β) (ht : 0 < t)
+    (hv : 0 < v) (hvc : v ≤ maxCurrent t a N) (ha : a ≠ 0)
+    (hbit : a ^ 2 = 4 * ℓ ^ 2 * Real.log 2) (hκs : κs ≠ 0) (hAs : As ≠ 0) (hl₀ : l₀ ≠ 0) :
     (0 < CM d ∧ 1 ≤ bitsAvailable G hbar c d A) ∧
     (areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2 ∧
       0 < horizonBitEnergy G hbar c H) ∧
@@ -193,7 +231,9 @@ theorem tightBindingAlphaModel_closing {kB G hbar c H A ℓ a t m v β : ℝ} {N
     0 < latticeTotalGap N d β ∧
     (∀ (E : ℝ) (w : Fin N → ℝ), w ≠ 0 →
       staggeredPathHamiltonian t m N *ᵥ w = E • w → |m| ≤ |E|) ∧
-    (n : ℝ) * tauStep t N ≤ n * |a| / v := by
+    (n : ℝ) * tauStep t N ≤ n * |a| / v ∧
+    (Clausius (bitEta a) κs Rkk Tkk As l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk) ∧
+    softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1 := by
   sorry
 
 end TauCetiRoadmap.TightBindingAlphaModel
