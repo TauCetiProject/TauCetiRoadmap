@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ResolutionOfSingularitiesCharacteristicZero","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871","ts":"2026-12-06T19:17:05Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"regular coordinates, scheme stalk order, SNC boundaries, permissible centres, controlled transforms, test equivalence, normalized orders; closed affine cosupport","state":"partial"},{"id":"Layer 2","remaining":"maximal contact, coefficient/residual presentations, finite-degree criterion, Samuel presentation/transform, semicoherence; closed-point Samuel jets","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"4475710d5731c9a130dda374a885a08fac84ca7fc260db10db9b4fe63e9d248f","roadmap":"ResolutionOfSingularitiesCharacteristicZero","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
+# Status: ResolutionOfSingularitiesCharacteristicZero
+
+This file documents the status of the ResolutionOfSingularitiesCharacteristicZero roadmap up until `c1b405a` (2026-12-06T19:17:05Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only the affine and formal algebra at the base of Layers 1 and 2 has landed. This covers ideal order and affine marked ideals, Hironaka's formal division, the Hilbert–Samuel function with completion invariance and lexicographic stabilization, derivative ideals at rational points, and the Samuel jet ideal in affine space. The scheme-level theory has not begun: marked ideal sheaves, SNC boundaries, transforms, test equivalence, maximal contact and Samuel presentations. Layers 3–7 have not begun either.
+
+### Named results
+
+- **Hironaka's formal division theorem** — every power series has a unique quotient-and-remainder decomposition against finitely many series with prescribed graded-lexicographic initial exponents. This is the roadmap's `formalDivision` target in its suggested form ([`TauCeti.formalDivision`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPowerSeries/FormalDivision.html#TauCeti.formalDivision)).
+- **Lexicographic Hilbert–Samuel stabilization** — in finitely many variables over a field, lexicographically nonincreasing Hilbert–Samuel functions of ideals of `K[[X]]` are eventually constant. This is the roadmap's `hsLexStabilization` target ([`exists_forall_ge_localQuotientHilbertSamuel_eq_of_antitone`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPowerSeries/HilbertSamuel.html#MvPowerSeries.exists_forall_ge_localQuotientHilbertSamuel_eq_of_antitone)).
+- **Completion invariance of the Hilbert–Samuel function** — for an ideal of a noetherian local ring, the extended ideal in the maximal-adic completion has the same Hilbert–Samuel function ([`localQuotientHilbertSamuel_map_algebraMap_adicCompletion`](https://taucetiproject.org/docs/TauCeti/RingTheory/LocalRing/HilbertSamuel.html#Ideal.localQuotientHilbertSamuel_map_algebraMap_adicCompletion)).
+- **The vanishing criterion for the Samuel jet ideal** — for a polynomial ideal over a field, the Samuel jet ideal of degree k at a vanishes at a rational point x exactly when the Hilbert–Samuel function at x dominates the one at a in every degree up to k ([`mem_zeroLocus_samuelJetIdeal_iff_le_localQuotientHilbertSamuel`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/SamuelJet/Ideal.html#Ideal.mem_zeroLocus_samuelJetIdeal_iff_le_localQuotientHilbertSamuel)).
+- **Order-one equations in iterated derivative ideals** — in characteristic zero, at a rational point where an ideal has finite positive order d, the (d−1)-st iterated derivative ideal contains a polynomial of order one there. This is the algebraic germ of maximal contact ([`exists_orderAt_eq_one_mem_derivativeIdeal_iterate`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Ideal/Derivative.html#Ideal.exists_orderAt_eq_one_mem_derivativeIdeal_iterate)).
+
+### Notable definitions and infrastructure
+
+- **Ideal order at a prime** ([`Ideal.orderAt`](https://taucetiproject.org/docs/TauCeti/RingTheory/Ideal/Order.html#Ideal.orderAt)) is the local algebraic order behind every cosupport. It agrees with formal order in power series charts and with Taylor order at rational points. It is multiplicative wherever the associated graded ring has no zero divisors, which covers regular local rings.
+- **The Samuel jet ideal** ([`Ideal.samuelJetIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/SamuelJet/Ideal.html#Ideal.samuelJetIdeal)) cuts out the Hilbert–Samuel comparison locus by determinantal equations in Hasse derivatives. Its minors [do not depend on the chosen generators](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/SamuelJet/Ideal.html#Ideal.samuelMinors_span_range).
+- **Affine marked ideals** ([`TauCeti.MarkedIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/MarkedIdeal.html#TauCeti.MarkedIdeal)) pair an ideal with a positive mark. Over a regular ring, rescaling preserves the cosupport, and the cosupport of a [marked sum](https://taucetiproject.org/docs/TauCeti/RingTheory/MarkedIdeal.html#TauCeti.MarkedIdeal.cosupport_sum) is the intersection of the two cosupports.
+
+### Roadmap coverage
+
+Layer 1 is partial. Its affine part, §1.10, is done apart from closedness of the cosupport on regular finite-type rings, and the formal-chart order formula of §1.2 is done. Everything geometric remains: regular coordinates, stalk order on schemes, birth-ordered SNC boundaries, permissible centres, controlled transforms, test equivalence and normalized orders. Layer 2 is partial. Initial diagrams (§2.5), formal division (§2.6), both forms of stabilization (§2.8) and derivative ideals at rational points (§2.15) are done. The Hilbert–Samuel function (§2.7) now has completion invariance but still lacks the closed-point scheme version. The Samuel jet ideal (§2.10) is done with all three of its API facts, but only for polynomial ideals at rational points of affine space. Maximal contact, the coefficient and residual presentations, the finite-degree criterion, the Samuel presentation identity, the Samuel transform and semicoherence are untouched. Layers 3–7 are untouched.
+
+## The frontier
+
+- **Closed cosupport** (§1.10) — the affine cosupport of a marked ideal is closed on a regular ring of finite type over a characteristic-zero field. This is the one affine Layer 1 item still open.
+- **Finite-degree criterion** (§2.9) — a spanning threshold for the supported-division families of a monotone diagram. It is purely combinatorial and feeds semicoherence.
+- **Samuel jet ideal in regular coordinates** (§§2.7, 2.10) — move the jet ideal and the Hilbert–Samuel function from rational points of affine space to closed points of a smooth chart, using the residue field as §2.7 requires. The Samuel presentation identity (§2.11) needs this and also the coefficient presentation of §2.2.
+- **Global marked ideals and controlled transforms** (§§1.2–1.6) — stalk order, labelled SNC boundaries and transforms under blowup on smooth schemes. These need the blowups of StableReduction Layer 4 and the presentation and marked-tower carriers, which the roadmap says are not yet available.
+- **Abstract field resolution** (`exists_resolution`, §§5.5, 7.8) — the summit statement for finite-type schemes over a characteristic-zero field. It needs all of Layers 1–5 and is far off.

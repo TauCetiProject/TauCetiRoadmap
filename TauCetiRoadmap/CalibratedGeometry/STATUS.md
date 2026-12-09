@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"CalibratedGeometry","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the smooth structure of the oriented Grassmannian (1.4): atlas, dimension, covering of the Grassmannian, comparison with finite carriers","state":"partial"},{"id":"Layer 2","remaining":"parallel forms in 2.1; integral smooth chains with mass and smoothing (2.3); ordered fundamental chains (2.4)","state":"partial"},{"id":"Layer 3","remaining":"the bounding-chain and integral-homology forms of 3.1; variations and stability (3.2); products (3.3)","state":"partial"},{"id":"Layer 4","remaining":"4.3 on complex manifolds: the Kähler-metric predicate, calibrated submanifolds as complex submanifolds, stability","state":"partial"},{"id":"Layer 5","remaining":"the oriented Lagrangian Grassmannian (5.2); phase, phase class, Maslov comparison and mean curvature of Lagrangians (5.3)","state":"partial"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"0d621a69fa9a64e74d27db5344245094e4609d9f889fa70e90a0085f2871e573","roadmap":"CalibratedGeometry","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
+# Status: CalibratedGeometry
+
+This file documents the status of the CalibratedGeometry roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The fundamental theorem of calibrations is proved for immersions with equal real periods, and it now applies to both classical families of calibrations. The Kähler powers come with volume minimization for pseudoholomorphic immersions, and the special Lagrangian forms come with gradient graphs. Layer 1 lacks only the smooth structure of the oriented Grassmannian. Still not begun: the chain-level form of the fundamental theorem, stability, the phase and Maslov theory of Lagrangians, and McLean's deformation theory.
+
+### Named results
+
+- **The fundamental theorem of calibrations**: an immersion calibrated by a smooth calibration has volume at most that of any compact oriented competitor with the same integrals against every smooth closed form of its degree, with equality exactly when the competitor is calibrated too ([`TauCeti.immersionVolume_le_of_isCalibratedImmersion`](https://taucetiproject.org/docs/TauCeti/Geometry/Calibrated/FundamentalTheorem.html#TauCeti.immersionVolume_le_of_isCalibratedImmersion), [`TauCeti.immersionVolume_eq_iff_isCalibratedImmersion`](https://taucetiproject.org/docs/TauCeti/Geometry/Calibrated/FundamentalTheorem.html#TauCeti.immersionVolume_eq_iff_isCalibratedImmersion)).
+- **The Wirtinger inequality**: for an orthogonal complex structure, ω^r/r! has comass at most one, and the frames it calibrates are exactly the positively oriented orthonormal frames of complex r-planes ([`TauCeti.AlmostComplexStructure.norm_kahlerPowerForm_le`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler/Power.html#TauCeti.AlmostComplexStructure.norm_kahlerPowerForm_le), [`TauCeti.AlmostComplexStructure.isCalibratedFrame_kahlerPowerForm_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler/Power.html#TauCeti.AlmostComplexStructure.isCalibratedFrame_kahlerPowerForm_iff)).
+- **Pseudoholomorphic immersions minimize volume**: on an almost complex manifold whose Kähler two-form is closed, a pseudoholomorphic immersion with its complex orientation has volume at most that of any compact oriented competitor with the same integrals of closed forms ([`TauCeti.SmoothAlmostComplexStructure.immersionVolume_le_of_isPseudoholomorphic`](https://taucetiproject.org/docs/TauCeti/Geometry/Calibrated/Kahler.html#TauCeti.SmoothAlmostComplexStructure.immersionVolume_le_of_isPseudoholomorphic)).
+- **Special Lagrangian calibrations**: for a metric-preserving almost complex structure and a normalized holomorphic volume form Ω, Re(e^(−iθ)Ω) is a calibration for every phase θ ([`TauCeti.isCalibration_specialLagrangianForm`](https://taucetiproject.org/docs/TauCeti/Geometry/Calibrated/HolomorphicVolume.html#TauCeti.isCalibration_specialLagrangianForm)).
+- **The special Lagrangian equation for gradient graphs**: the graph of ∇u is calibrated by the phase-θ form exactly when e^(−iθ)det(1 + iD²u) is real and positive. For a symmetric matrix, this is the phase-lift equation Σ arctan λⱼ = θ mod 2π ([`TauCeti.standardSpecialLagrangianForm_fderiv_gradientGraph_eq_norm_ιMulti_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/Calibrated/GradientGraph.html#TauCeti.standardSpecialLagrangianForm_fderiv_gradientGraph_eq_norm_ιMulti_iff)).
+
+### Notable definitions and infrastructure
+
+- **Smooth calibrations and calibrated immersions**: closed forms of pointwise comass at most one, and the oriented immersions on which they restrict to the volume form ([`TauCeti.IsCalibration`](https://taucetiproject.org/docs/TauCeti/Geometry/Calibrated/Basic.html#TauCeti.IsCalibration), [`TauCeti.IsCalibratedImmersion`](https://taucetiproject.org/docs/TauCeti/Geometry/Calibrated/Immersion.html#TauCeti.IsCalibratedImmersion)).
+- **The oriented Grassmannian**: oriented k-planes of a general inner product space, compact, carrying the quotient topology of orthonormal frames modulo SO(k) ([`TauCeti.OrientedGrassmannian`](https://taucetiproject.org/docs/TauCeti/Topology/Grassmannian/Oriented/InnerProductSpace.html#TauCeti.OrientedGrassmannian)). It carries the closed, compact equality locus of a form ([`ContinuousAlternatingMap.equalityLocus`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Stiefel/EqualityLocus.html#ContinuousAlternatingMap.equalityLocus)).
+- **External products of forms**: φ ⊠ ψ on E ⊕ F ([`ContinuousAlternatingMap.externalProduct`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Alternating/Wedge/ExternalProduct.html#ContinuousAlternatingMap.externalProduct)). It comes with the binomial comass bound and the product calibration theorem, which is the pointwise input to the Riemannian product calibrations of 3.3.
+
+### Roadmap coverage
+
+- **Layer 1** is partial. 1.1–1.3 and 1.5 are done. 1.6 is done for unit decomposable and top-degree factors. 1.4 is done only as a compact topological space. Its manifold structure, its dimension, the two-sheeted covering of the unoriented Grassmannian and the comparisons with the finite carriers remain.
+- **Layer 2** is partial. 2.2 is done. 2.1 lacks the parallel-form part, dφ = Alt(∇φ). 2.3 and 2.4, integral smooth chains and fundamental chains, are untouched.
+- **Layer 3** is partial. 3.1 holds only for closed sources with equal periods. 3.2 and 3.3 are untouched.
+- **Layer 4** is partial. 4.1 and 4.2 are done. In 4.3, the calibration and the volume bound hold for almost complex manifolds with a closed Kähler form. Still missing are the Kähler-metric predicate on complex manifolds, the identification of calibrated submanifolds with complex submanifolds, and stability.
+- **Layer 5** is partial. 5.1 and 5.4 are done. 5.3 has only its calibration statement, and 5.2 is untouched.
+- **Layer 6** is untouched.
+
+## The frontier
+
+- **Kähler manifolds proper (4.3)**: define the Kähler-metric predicate on complex manifolds and compare it with ComplexKahlerGeometry K6.0. Then specialize the pseudoholomorphic bound to holomorphic immersions, and identify calibrated embedded submanifolds with complex submanifolds through ComplexKahlerGeometry's holomorphic charts.
+- **The smooth oriented Grassmannian (1.4)**: the quotient atlas, the dimension k(n − k), the submersion from the Stiefel manifold, and the comparison with the finite oriented cover. These need SmoothBundlesConnections B1.4, GeneralizedCohomology G4.0b and CharacteristicClasses C1.1a, and they gate 5.2.
+- **Lagrangian phase and mean curvature (5.3)**: the U(1)-valued phase, the phase class and its Maslov comparison, and H = J grad θ. These need 5.2, ComplexKahlerGeometry K4, RiemannianGeometry R5a and AlgebraicTopology 6.3.
+- **Variations and stability (3.2)**: show that calibrated immersions are stable minimal immersions. This needs DifferentialGeometry 5.4 and 12.5 and RiemannianGeometry R5a and R5b. It is the last missing input for 3.3's product calibrations.
+- **Integral smooth chains and fundamental chains (2.3–2.4)**: these unlock the bounding-chain and integral-homology forms of 3.1. They need AlgebraicTopology Stages 2, 3.1 and 6.3, TangentialBordism B1.5 and GeometricTopology's collars.

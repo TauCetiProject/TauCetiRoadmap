@@ -1,0 +1,14 @@
+# Progress log: RegularSplittingsAndMMatrices
+
+An append-only record of what landed on the RegularSplittingsAndMMatrices roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"36f82ed28e06071f0b738b8700384770dc44b0f3","prs":[52934,52941,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#9681"],"roadmap":"RegularSplittingsAndMMatrices","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907"}-->
+## RegularSplittingsAndMMatrices: 2026-12-02 to 2026-12-05 (`36f82ed` to `68e6e89`)
+
+[Taussky's theorem](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/IrreduciblyDiagDominant.html#Matrix.det_ne_zero_of_isIrreduciblyDiagDominant) landed (TauCeti#52941): a matrix over a normed field whose matrix of norms is irreducible, whose rows are weakly diagonally dominant and one of whose rows is strictly dominant has nonzero determinant. It comes with the definition [`IsIrreduciblyDiagDominant`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/IrreduciblyDiagDominant.html#Matrix.IsIrreduciblyDiagDominant), stated by rows; the column form is the same statement for the transpose.
+
+The first layer, comparing spectral radii of nonnegative matrices, is now complete, built on Tau Ceti's Perron–Frobenius theorems. A matrix dominated entrywise in norm by a real matrix `B` has [spectral radius at most that of `B`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Comparison.html#Matrix.spectralRadius_le_spectralRadius_of_norm_le), with `A` over any normed field rather than only over ℂ, with [monotonicity for `0 ≤ A ≤ B`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Comparison.html#Matrix.spectralRadius_le_spectralRadius_of_nonneg_of_le) as a corollary. When `B` is irreducible and `0 ≤ A ≤ B`, the inequality [becomes strict](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Comparison.html#Matrix.spectralRadius_lt_spectralRadius_of_le_of_ne) as soon as `A ≠ B`. The supporting triangle-inequality bound on eigenvectors was generalised the same way. Finally, the [Neumann series criterion](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/NeumannSeries.html#Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg) says that a nonnegative `B` has spectral radius below one exactly when `1 − B` is invertible with nonnegative inverse.
+
+Nothing has yet landed for regular splittings, M-matrices or Stein–Rosenberg, though the Neumann criterion is the step they wait on. The Jacobi and Gauss–Seidel consequences of Taussky's theorem and the Householder–John theorem for Hermitian splittings haven't started either.

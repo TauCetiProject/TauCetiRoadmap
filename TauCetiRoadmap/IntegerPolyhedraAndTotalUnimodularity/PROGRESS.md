@@ -1,0 +1,14 @@
+# Progress log: IntegerPolyhedraAndTotalUnimodularity
+
+An append-only record of what landed on the IntegerPolyhedraAndTotalUnimodularity roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"3dc1d9abc42aeae5632dce40885714207d9470c7","prs":[53877,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#10321"],"roadmap":"IntegerPolyhedraAndTotalUnimodularity","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907"}-->
+## IntegerPolyhedraAndTotalUnimodularity: 2026-12-03 to 2026-12-05 (`3dc1d9a` to `68e6e89`)
+
+The Hoffman–Kruskal theorem is in: an integer matrix is totally unimodular exactly when, for every integer right-hand side `b`, every vertex of `{x | x ≥ 0, A x ≤ b}` has integer coordinates ([`Matrix.isTotallyUnimodular_iff_forall_extremePoints`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Polyhedron/HoffmanKruskal.html#Matrix.isTotallyUnimodular_iff_forall_extremePoints), TauCeti#53877). It is stated in the roadmap's vertex form. The converse direction works as the roadmap describes: a nonnegative point supported on the columns of a nonsingular square minor, with the matching rows tight, is a vertex ([`Matrix.mem_extremePoints_nonneg_of_isUnit_det_submatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Polyhedron/HoffmanKruskal.html#Matrix.mem_extremePoints_nonneg_of_isUnit_det_submatrix)), so integrality of every such vertex forces the minor to have determinant `±1`.
+
+Under it, all of Layer 1 landed. The vertex criterion says that a feasible point of `{x | A x ≤ b}` is a vertex exactly when no nonzero direction is annihilated by all the rows tight there ([`Matrix.mem_extremePoints_iff_forall_tight`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Polyhedron/IntegralVertex.html#Matrix.mem_extremePoints_iff_forall_tight)). From it follow integrality of vertices for a totally unimodular matrix and an integer right-hand side ([`Matrix.IsTotallyUnimodular.integral_of_mem_extremePoints`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Polyhedron/IntegralVertex.html#Matrix.IsTotallyUnimodular.integral_of_mem_extremePoints)) and integral optima: a linear function that attains its maximum on such a polyhedron also attains it at an integer point ([`Matrix.IsTotallyUnimodular.exists_integral_isMaxOn`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Polyhedron/IntegralVertex.html#Matrix.IsTotallyUnimodular.exists_integral_isMaxOn)). Supporting work includes the fact that a nonsingular square submatrix of a totally unimodular matrix has determinant `±1`.
+
+Still missing from Layer 2 are the equality form for matrices of full row rank and Ghouila-Houri's signing characterisation. Nothing has landed yet for the classes of totally unimodular matrices or the bipartite matching polytopes.

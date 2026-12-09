@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MathematicalStatisticsSemiparametric","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"the cross-fitting lemma (5.1), the one-step theorem with data splitting (5.2), adaptive estimation of a centre of symmetry (5.3)","state":"partial"},{"id":"Layer 6","remaining":"observed-data likelihood and ignorability (6.2), efficient influence function of a missing mean (6.4), cross-fitted estimation (6.5)","state":"partial"},{"id":"Layer 7","remaining":"Fisher's identity and Louis's formula (7.3); derivative of the EM map, fractions of missing information and the rate (7.4)","state":"partial"},{"id":"Layer 8","remaining":"Rubin's combining rules for vector estimands (integral_rubinTotalVariance_vector)","state":"partial"}],"readme_sha":"2508efd5e0bbb2c5e071289ef0b93ed26dbc128cd6305100e59668a1f4bba321","roadmap":"MathematicalStatisticsSemiparametric","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: MathematicalStatisticsSemiparametric
+
+This file documents the status of the MathematicalStatisticsSemiparametric roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1, the Hilbert geometry of scores, is done. The three missing-data layers are partial. Missingness at random and double robustness are proved, and so are the monotonicity of EM and the scalar form of Rubin's rules. Of the general theory beyond Layer 1, only the partially linear identification result is in. Layers 2–4 have not begun: differentiable paths, influence functions and the convolution and minimax lower bounds.
+
+### Named results
+
+- **Double robustness of augmented inverse probability weighting.** Suppose the response is missing at random. The augmented estimating function then has mean `E Y` whenever the propensity is correct, or the regression is correct and the propensity guess is bounded below. This is read off the mixed-bias identity `E φ_{m,π} − E Y = E[(π₀ − π)(m₀ − m)/π]`. ([`integral_aipwScore_eq`](https://taucetiproject.org/docs/TauCeti/Statistics/MissingData/AugmentedIPW.html#TauCeti.integral_aipwScore_eq), [`integral_aipwScore_sub`](https://taucetiproject.org/docs/TauCeti/Statistics/MissingData/AugmentedIPW.html#TauCeti.integral_aipwScore_sub))
+- **Missingness at random and conditional independence.** The set-function definition makes the propensity a version of `P(R = 1 | X)`, and it makes the indicator and the response conditionally independent given the covariates. ([`IsMissingAtRandom.condExp_and_condIndepFun`](https://taucetiproject.org/docs/TauCeti/Statistics/MissingData/MissingAtRandom.html#TauCeti.IsMissingAtRandom.condExp_and_condIndepFun))
+- **Monotonicity of EM (Little–Rubin, Theorem 8.1).** No EM step decreases the observed-data log-likelihood. At equality, the conditional laws of the missing part coincide. ([`obsLogLikelihood_le_of_isEMStep`](https://taucetiproject.org/docs/TauCeti/Statistics/MissingData/EM.html#MeasureTheory.Measure.obsLogLikelihood_le_of_isEMStep))
+- **Rubin's combining rules, exact form.** Take `D ≥ 2` imputations drawn from the posterior predictive law. The multiple-imputation estimate is unbiased for the posterior mean, and Rubin's total variance and the mean-square error share the expectation `Var(θ | Y_obs) + D⁻¹ B_∞`. ([`integral_rubinTotalVariance`](https://taucetiproject.org/docs/TauCeti/Statistics/MissingData/MultipleImputation.html#TauCeti.integral_rubinTotalVariance))
+- **Identification in partially linear regression.** If `E[Y | D, X] = Dᵀβ + g(X)` and the residual covariance `Q` is positive definite, then `β = Q⁻¹ E[V (Y − E[Y | X])]` with `V = D − E[D | X]`. ([`partiallyLinear_identification`](https://taucetiproject.org/docs/TauCeti/Statistics/Semiparametric/PartiallyLinear.html#TauCeti.partiallyLinear_identification))
+
+### Notable definitions and infrastructure
+
+- **Efficient scores and efficient information.** The efficient score is the residual after projecting onto the closed span of the nuisance scores. Its Gram matrix only decreases, in the Loewner order, as the nuisance set grows. Every later information bound is a norm computed here. ([`efficientScore`](https://taucetiproject.org/docs/TauCeti/Statistics/Semiparametric/ScoreSpace.html#MeasureTheory.Measure.efficientScore), [`posSemidef_efficientInformationMatrix_sub_of_subset`](https://taucetiproject.org/docs/TauCeti/Statistics/Semiparametric/ScoreSpace.html#MeasureTheory.Measure.posSemidef_efficientInformationMatrix_sub_of_subset))
+- **Conditional expectation as an operator.** It is the Hilbert adjoint of the `L²` pullback along a measurable map, and it agrees almost everywhere with the usual conditional expectation. The information-loss lemma of Layer 2 is designed around this form. ([`condExpOperator`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/ConditionalExpectation/Pullback.html#MeasureTheory.Measure.condExpOperator))
+- **The conditional law of the missing part and the EM criterion.** These give Layer 7 its setting at fixed observed data, which Fisher's identity, Louis's formula and the convergence rate will extend. ([`missingLaw`](https://taucetiproject.org/docs/TauCeti/Statistics/MissingData/EM.html#MeasureTheory.Measure.missingLaw))
+
+### Roadmap coverage
+
+Layer 1 is done: mean-zero `L²` with both density results, tangent spaces, efficient scores and information, and the conditional expectation and score operators. Layers 2, 3 and 4 are untouched. Layer 5 is partial: only the partially linear identification of 5.4 is in, and the cross-fitting lemma, the one-step theorem and adaptive estimation of a centre of symmetry are absent. Layer 6 is partial: 6.1 (missingness at random) and 6.3 (augmented weighting, the mixed-bias identity and the product bound) are done, while 6.2, 6.4 and 6.5 are absent. Layer 7 is partial: 7.1 and 7.2 are done, but stationarity assumes Fisher's identity rather than proving it, and 7.3–7.4 are absent. Layer 8 is partial: the laws of total variance, the posterior-as-mixture identity and the scalar combining rules are in, and the vector form is not.
+
+## The frontier
+
+- **Rubin's rules for vector estimands.** This is the last item of Layer 8. It is the same three identities with outer products and covariance matrices, done coordinatewise through the existing mixture covariance lemma.
+- **Fisher's identity and Louis's formula (7.3).** This means differentiating under the integral, using the `EMRegular` domination conditions. It would discharge the hypothesis that EM stationarity now assumes, and it gates 7.4: the fractions of missing information and the local geometric rate of EM.
+- **Observed-data likelihood and ignorability (6.2).** This needs the density of the observed law with respect to the mixed reference measure, and both the likelihood and the Bayesian ignorability theorems. It needs only 6.1 and Mathlib.
+- **Differentiable paths and local asymptotic normality along a path (Layer 2).** Everything asymptotic waits on it: Layers 3–4, the efficient influence function of a missing mean (6.4) and the cross-fitted estimators of 5.1–5.2 and 6.5.
+- **The semiparametric convolution bound (Layer 4).** It reduces to the convolution and local asymptotic minimax theorems of MathematicalStatisticsAsymptotic, so it waits on that roadmap as well as on Layers 2–3.
