@@ -1616,8 +1616,7 @@ The route of Esnault–Groechenig and Klevdal–Patrikis has five steps, with th
    (InverseGaloisAndArithmeticFundamentalGroups §IG.1.5) and transport them by the Betti–étale
    comparison (ComplexComparisonPartII
    §C6.3, `artinComparison`): they are `N = #S(G, h)` distinct members of `S(G, h)` with values in
-   `G(ℤ̄_{λ′})`, hence all of them, so every member is integral at `λ′` (Klevdal–Patrikis, §6.2,
-   KP20 line 761).
+   `G(ℤ̄_{λ′})`, hence all of them, so every member is integral at `λ′` (Klevdal–Patrikis, §6.2).
 
 *Needs:* §§1.4, 5.9, 5.9a; gap:curve-companions; InverseGaloisAndArithmeticFundamentalGroups §IG.1.5;
 InverseGaloisAndArithmeticFundamentalGroups §IG.1.3; DeligneWeightsAndPurity §§7.8, 8.14, 8.19;
@@ -3300,8 +3299,8 @@ carrying a section).
 specialization with a relative boundary*, in every relative dimension, the specialization
 homomorphism `π₁^ét(U_η̄) → π₁^t(U_s̄)` onto the tame fundamental group of the special fibre (for a
 relative curve the tame group of §IG.1.2) is surjective, compatibly with the prime-to-`p`
-identification (Klevdal–Patrikis, §5.2, footnote 3, KP20 line 549, and its use in §6.2, KP20 line
-761). In residue characteristic zero it is the identification itself; for an ordinary elliptic
+identification (Klevdal–Patrikis, §5.2, footnote 3, and its use in §6.2). In residue
+characteristic zero it is the identification itself; for an ordinary elliptic
 curve over `ℤ_p^{ur}` with `U = X` it is surjective but not injective on maximal pro-`p` quotients
 (`ℤ_p² → ℤ_p`).
 
