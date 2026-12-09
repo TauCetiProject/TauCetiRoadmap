@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SchemeKTheoryOperationsPartII","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"codimension and its Cohen-Macaulay formula, regular immersions, formal support of coherent modules, coherent Tor sheaves","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"a724c6b8a9025aca20d8d718fa31cb50fe91e1591b03e7635d309631e7a59d16","roadmap":"SchemeKTheoryOperationsPartII","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: SchemeKTheoryOperationsPartII
+
+This file documents the status of the SchemeKTheoryOperationsPartII roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only the local algebra at the base of Layer 0 has been built. This covers the stalk comparison on Spf A, dimension and pure dimension of formal schemes, and regular and Cohen–Macaulay formal schemes. Codimension, regular immersions, formal support and Tor sheaves, the rest of Layer 0, have not begun. Nothing from the K-groups of Layer 1 through the Euler pairings of Layer 4 has landed.
+
+### Named results
+
+- **Regularity and Cohen–Macaulayness of formal stalks** — for a noetherian adic ring A and an open prime 𝔭, the stalk of Spf A at 𝔭 is a regular local ring exactly when A_𝔭 is ([`isRegularLocalRing_stalk_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Spf/Stalk.html#TauCeti.FormalScheme.Spf.isRegularLocalRing_stalk_iff)), and likewise for the Cohen–Macaulay property ([`isCohenMacaulay_stalk_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Spf/Stalk.html#TauCeti.FormalScheme.Spf.isCohenMacaulay_stalk_iff)).
+- **Stalk dimension is height** — the stalk of Spf A at an open prime 𝔭 has Krull dimension the height of 𝔭 ([`ringKrullDim_stalk_eq_height`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Spf/Stalk.html#TauCeti.FormalScheme.Spf.ringKrullDim_stalk_eq_height)), which is why Spf ℤ_p⟦t⟧ has dimension 2 although it has one point.
+- **Faithful flatness of the completed localisation** — the stalk maps faithfully flatly onto the completed localisation Â_𝔭 ([`faithfullyFlat_stalkToCompletedAtPrime`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedAtPrime/Stalk.html#TauCeti.FormalScheme.Spf.faithfullyFlat_stalkToCompletedAtPrime)), and the two rings have the same dimension and are regular together ([`isRegularLocalRing_completedAtPrime_iff_stalk`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedAtPrime/Stalk.html#TauCeti.FormalScheme.Spf.isRegularLocalRing_completedAtPrime_iff_stalk)).
+- **Dimension of a formal spectrum** — for a noetherian adic ring A, the formal-scheme dimension of Spf A is the Krull dimension of A ([`dim_ofSpf`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Dimension.html#TauCeti.FormalScheme.dim_ofSpf)). On a noetherian formal scheme the supremum may be taken over closed points ([`dim_eq_iSup_isClosed`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Dimension.html#TauCeti.FormalScheme.dim_eq_iSup_isClosed)).
+- **Regularity of a formal spectrum** — Spf A is regular exactly when A is a regular ring ([`isRegular_ofSpf_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Regular.html#TauCeti.FormalScheme.isRegular_ofSpf_iff)), with the matching Cohen–Macaulay criterion through localisations at maximal ideals ([`isCohenMacaulay_ofSpf_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Regular.html#TauCeti.FormalScheme.isCohenMacaulay_ofSpf_iff)).
+
+### Notable definitions and infrastructure
+
+- **Dimension of a formal scheme** ([`FormalScheme.dim`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Dimension.html#TauCeti.FormalScheme.dim)) is measured by stalks rather than by the underlying space. It agrees with the usual dimension on ordinary schemes and cannot increase along open immersions. With [pure dimension](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Dimension.html#TauCeti.FormalScheme.HasPureDim), it is what the codimension formula of §0.4 and the filtration comparison of Layer 2 are stated against.
+- **Regular and Cohen–Macaulay formal schemes** ([`IsRegular`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Regular.html#TauCeti.FormalScheme.IsRegular), [`IsCohenMacaulay`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Regular.html#TauCeti.FormalScheme.IsCohenMacaulay)) are defined stalkwise. They agree with the scheme notions, restrict to open subschemes, and regular implies Cohen–Macaulay. These are the hypotheses of the regular comparison theorem and of expected-dimension Tor vanishing.
+- **The completed localisation** ([`CompletedAtPrime`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedAtPrime/Basic.html#TauCeti.FormalScheme.Spf.CompletedAtPrime)) is the third ring in the §0.1 comparison. It comes with its map from the stalk, which lets dimension and regularity be moved between A_𝔭, the stalk and the completion.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.1 is essentially done: the maps are flat and local, dimension and regularity agree across all three rings, and closed points are maximal ideals. Two pieces are not stated: the Cohen–Macaulay comparison with the completed localisation, and the explicit isomorphisms modulo Iⁿ. §0.2 is done for dimension, closed-point suprema, monotonicity under specialisation and pure dimension, but codimension is missing. §0.3 is done apart from the statement that regular stalks are domains. §§0.4–0.7 are untouched. These are the codimension formula, regular immersions and Cartier divisors, formal support with inverse images, and coherent Tor sheaves. Layers 1–4 are untouched.
+
+## The frontier
+
+- **Codimension of closed formal subschemes (§0.2)** — define local and global codimension of a closed immersion Z → X, prove that it decreases when Z is enlarged, and check the Spf ℤ_p⟦t⟧ examples. Closed formal subschemes with coherent ideal are the prerequisite, supplied by AdicSpacesPartIII §F0.4.
+- **Codimension formula on Cohen–Macaulay formal schemes (§0.4)** — prove that codimension is attained at closed points, equals the height of 𝔞 on Spf(A/𝔞) ⊆ Spf A, and equals d − dim Z in pure dimension d. This needs codimension together with the stalk comparison now in place.
+- **Formal support and inverse images (§0.6)** — define the Serre subcategory of coherent modules killed by a power of 𝒥, the affine criterion through Supp_A M ⊆ V(J), and flat pullback. This depends on the coherent formal modules and affine coherent equivalence of AdicSpacesPartIII §§F0.6–F0.8.
+- **Regular immersions and Cartier divisors (§0.5)** — regular-sequence stalk ideals, local constancy of the length, and the Koszul resolution. Its inputs are the faithful flatness of §0.1, now available, and the Koszul complex from DerivedModuleAlgebra §0.K.1.
+- **Coherent Tor sheaves (§0.7)** — glue Tor^A(M, N) over affine formal opens using flatness of completed localisations. This is the last Layer 0 input before the K-groups and products of Layer 1 can start.

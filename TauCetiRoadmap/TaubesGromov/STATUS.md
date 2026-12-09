@@ -1,59 +1,47 @@
-<!--tauceti-status:v1 {"roadmap":"TaubesGromov","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e","ts":"2026-11-19T18:22:01+11:00"}-->
+<!--tauceti-status:v1 {"roadmap":"TaubesGromov","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2","ts":"2026-12-08T23:35:00Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"orientation transport along δ_t to δ₀ and the harmonic model, Spinc conjugation and the convention comparison","state":"partial"},{"id":"Layer 1","remaining":"actual embedded normal operators, count-admissible J and geometric multiplicity restrictions","state":"partial"},{"id":"Layer 2","remaining":"four-twist determinant labels for actual curves and their cover comparisons beyond the torus model","state":"partial"},{"id":"Layer 3","remaining":"stable-map compactness adapter, generic inputs to the good-curve theorem, the fixed-J count and curve-path bifurcations","state":"partial"},{"id":"Layer 4","remaining":"comparison of smooth framed vortex orbits with the affine Sobolev model","state":"partial"},{"id":"Layer 5","remaining":"global canonical connection A₀, derivative bounds, the barrier remainder bound and the Hermitian theorem and monotonicity on compact families","state":"partial"},{"id":"Layer 6","remaining":"curve reconstruction, integral line recovery, bad-class vanishing and point cutdowns","state":"partial"},{"id":"Layer 7","remaining":"graft and confined-limit classification on the actual tube, all-frequency compressed inverse, uniform estimates and finite reduction","state":"partial"},{"id":"Layer 8","remaining":"exhaustiveness, constrained count, determinant comparison and universal divisor line","state":"partial"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","remaining":"product Spinc support, smooth integral pullback, empty neighbourhoods and full wall application","state":"partial"},{"id":"Layer 11","remaining":"actual orbit-torus normal operators, canonical-to-Wang orientation, block localization, deformation comparison for degenerate return maps","state":"partial"}],"readme_sha":"0744753e32eb7007baa54d3de40f6d393742de451aba57fd0552dcba1de0f5b3","roadmap":"TaubesGromov","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
 # Status: TaubesGromov
 
-This file documents the status of the TaubesGromov roadmap up until `b235000` (2026-11-19T18:22:01+11:00). There may have been subsequent updates.
+This file documents the status of the TaubesGromov roadmap up until `d5573ad` (2026-12-08T23:35:00Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Two results about plane vortices are proved: Taubes's classification, with moduli Sym^mℂ, and the Fredholm property of the deformation operator with index 2m. TG4 still lacks the smooth quotient and the compact-window families. Taubes's large-parameter estimates are proved, but only with the projected Weitzenböck inequalities as hypotheses. Nothing yet produces a large-r Seiberg–Witten solution, the count Gr_J, or SW = Gr.
+**At a glance.** Taubes's vortex theory is proved: classification, smooth moduli space and index theorem. So are his coarse bounds for solutions, the good-curve theorem under regularity hypotheses, and the block-J orbit-torus zeta identity. Layer 9, SW = Gr, is untouched. Every other layer is partial.
 
 ### Named results
 
-- **Taubes's classification of plane vortices.** Every effective divisor of degree m is the zero divisor of a smooth framed vortex ([`framedVortexDivisor_surjective`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/Existence.html#TauCeti.Vortex.framedVortexDivisor_surjective)), and the divisor determines the vortex up to framed gauge. The moduli space is therefore [Sym^mℂ as a set](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/Existence.html#TauCeti.Vortex.framedVortexModuliEquiv), and the same holds [on the Sobolev scale](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/FramedGauge/Moduli.html#TauCeti.Vortex.sobolevVortexModuliEquiv).
-- **Taubes's index theorem for plane vortices.** At a smooth framed degree-m vortex the gauge-fixed operator H¹ → L² is Fredholm and onto, and its kernel has dimension exactly 2m. Its [index is 2m](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/Index.html#TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul).
-- **Taubes's coarse pointwise bounds.** On a closed manifold, the projected Weitzenböck inequalities give [|α|² + |β|² ≤ 1 + O(1/r)](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/PointwiseBounds.html#TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div), |β|² ≤ (C/r)(1 − |α|²) + O(r⁻²) and the [gradient bound](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/GradientBound.html#TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le). Those inequalities are still hypotheses.
-- **Horizontal curves cover orbit tori.** A nonconstant pseudoholomorphic horizontal curve in S¹ × Y_φ lies over a closed orbit of φ and maps onto its orbit torus ([`exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Manifold/Suspension/Leaf.html#TauCeti.SmoothMappingTorus.exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt)).
-- **The closed orbits give the orbit zeta function.** For an area-preserving surface diffeomorphism nondegenerate in every period, the orbit-torus series labelled by the return maps multiply to the [orbit zeta function](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/OrbitTorus/ClosedOrbit.html#TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative). The labels come from dynamics, not yet from determinant signs.
+- **Taubes's classification of plane vortices** — framed degree-m vortices are classified by their zero divisors, and their moduli space is diffeomorphic to Sym^mℂ, collisions included ([`vortexModuliDiffeomorphSym`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/FramedGauge/SmoothDivisor.html#TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorphSym)).
+- **Taubes's index theorem for plane vortices** — the gauge-fixed deformation operator is Fredholm and onto, with real index 2m ([`index_sobolevGaugeFixedOperator_eq_two_mul`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/Index.html#TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul)).
+- **Taubes's coarse bounds for solutions** — on a closed manifold, solutions satisfy |χ|² ≤ 1 + O(1/r) and Taubes's curvature, L¹ defect and scaled L² bounds, under stated geometric hypotheses ([`mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/DefectBound.html#TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero)).
+- **The good-curve structure theorem** — a positive cycle in a good class through d(e)/2 points consists of embedded curves, and only tori repeat. This assumes that the curves are regular, meet nonnegatively and carry the right number of points ([`isGoodCycle_of_linearCombination_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/RawCycle.html#TauCeti.isGoodCycle_of_linearCombination_eq)).
+- **The orbit-torus count is the orbit zeta function** — for a block J on the suspension of a surface diffeomorphism nondegenerate at every period, the weighted count with return-map labels is the orbit zeta function ([`orbitZeta_eq_mapRingHom_configurationCountSeries_range_orbitTorus`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Manifold/Suspension/OrbitTorusCount.html#TauCeti.SmoothMappingTorus.orbitZeta_eq_mapRingHom_configurationCountSeries_range_orbitTorus)).
 
 ### Notable definitions and infrastructure
 
-- **The Sobolev gauge group as a manifold.** Through its [exponential charts](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/FramedGauge/Chart.html#TauCeti.Vortex.gaugeChart), G_s is an analytic Banach manifold, and the vortex equation is an [analytic map](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/EquationMap.html#TauCeti.Vortex.sobolevEquation) between Sobolev spaces. With the index theorem, they make slice charts possible.
-- **Taubes's complex-linear deformation operator** [`complexDeformationOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation.html#TauCeti.SeibergWitten.complexDeformationOperator) δ_ω. It is homotopic to δ₀ through operators with one elliptic symbol. The [naturality of orientation transport](https://taucetiproject.org/docs/TauCeti/Analysis/Fredholm/DeterminantLine/Naturality.html#TauCeti.detLineOrientationTransport_map_detLineCongr) for Fredholm families is the tool for carrying its complex orientation along that homotopy.
-- **The weighted counts** [`configurationCount`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/ConfigurationCount.html#TauCeti.configurationCount) and [`pointConfigurationCount`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/PointConfigurationCount.html#TauCeti.pointConfigurationCount). These are the finite sums Gr_J will be. Their candidates and weights are still inputs.
+- **The deformation path of Layer 0** — every δ_t from δ₀ to δ_ω has index b₁ − b₀ − b₂⁺ and a Hodge decomposition. That is the setting where the complex orientation of δ_ω is to be transported ([`index_deformationHomotopy`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/Index.html#TauCeti.SeibergWitten.index_deformationHomotopy)).
+- **Confined blow-ups are vortices** — rescaled limits of large-parameter solutions near confined zeros are pulled-back plane vortices up to gauge. This is Layer 7's classification step, so far on flat ℂ × ℂ ([`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/ZeroSet/ConfinedBlowUp.html#TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family)).
+- **Weak compactness of currents** — mass-bounded closed currents have weak limits. Layer 6 needs this to extract limiting cycles from curvature currents ([`isCompact_image_coe_mass_le_boundaryCLM_eq_zero`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Current/Mass/Compactness.html#TauCeti.Current.isCompact_image_coe_mass_le_boundaryCLM_eq_zero)).
 
 ### Roadmap coverage
 
-**TG4 is partial.** Done:
-
-- existence, uniqueness and the set-level and Sobolev moduli;
-- decay, the bootstrap and Fredholmness with index 2m;
-- gauge-group charts and the analytic equation map;
-- the translation and rotation laws, uniform decay over compact windows, and the weighted right inverse at one vortex.
-
-Missing: the smooth quotient, smooth compact-window families of kernel projections and right inverses, and the full cluster estimates.
-
-**TG5 is partial.** The pointwise, gradient, L², L¹-defect, mass, cone and monotonicity estimates are all conditional on the projected Weitzenböck inequalities. Only a pointwise identity D_{A₀}u₀ = 0 exists, and there is no global A₀.
-
-**Other started layers:**
-
-- TG6.1 has disc charges and density bounds, but no reconstruction.
-- TG0.1 has δ₀, δ_ω and general orientation transport, but no transport along the actual homotopy.
-- TG0.2 has only conjugate-linear sign laws.
-- TG1 has only the normal linearization.
-- TG2, TG3 and TG6.2 have the weight and count algebra, area bounds and fold and pitchfork models, but no compactness and no Gr_J.
-- TG7 and TG8 have only generic tools: a parametrised contraction lemma, the flat-limit identification with vortices, and homological local degree.
-- TG10.1 and TG10.4 have cohomological algebra and a large-r wall gap, and TG10.2 has energy identities.
-- TG11.1, TG11.2 and TG11.4 have the zeta assembly, normal-operator kernels, Wang torsion, twisted-ODE signs and Hamiltonian twists.
-
-**Untouched:** TG6.3, TG9, TG10.3 and TG11.3.
+- **Layers 0–8, 10 and 11 are partial.**
+  - **Layer 0** has the symbol algebra, the index and Hodge decomposition along the whole path δ_t, the Kähler calibration of δ_ω's complex orientation and the abstract transport across a regular crossing. The transport along δ_t is still missing.
+  - **Layers 1–3** have the weight and count algebra, adjunction, self-intersection as an Euler number and Gromov's finiteness. They also have the fold model, torus-model twist signs and the good-curve theorem from hypotheses. Missing are actual normal operators, count-admissible J, the compactness adapter and the fixed-J count.
+  - **Layer 4** lacks only the comparison of smooth vortex orbits with the affine Sobolev model.
+  - **Layer 5** has the coarse pointwise, L¹ and L² bounds, zero localization for solutions, the projected equations and the barrier identity at Dirac solutions. Still missing are the canonical connection A₀, the derivative bounds and the Hermitian theorem on compact families.
+  - **Layer 6** has charge limits, the area inequality, disc charges and current compactness, but no curve reconstruction.
+  - **Layers 7–8** have reduction tools, cone-defect estimates, the corrected moving-vortex model and flat-model graft and confined-limit results. They lack the physical graft, the uniform inverse and exhaustiveness.
+  - **Layer 10** has the suspension's canonical class, isotropic orbit tori and the intersection form, but no product support or wall application.
+  - **Layer 11** has the block-J count and invariance under [period doubling](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/OrbitTorus/PeriodDoubling.html#TauCeti.configurationCount_insert_eq_insert_insert_of_isPeriodDoubling) and, with a sign hypothesis, [saddle-node births](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/OrbitTorus/SaddleNode.html#TauCeti.configurationCount_insert_insert_of_isSaddleNode). It also has local nondegenerate perturbation and the perturbed zeta identity when H₁(Y_φ) ≅ ℤ. It lacks actual orbit-torus normal operators, the canonical-to-Wang comparison, block localization and the deformation argument for degenerate maps.
+- **Layer 9 is untouched.**
 
 ## The frontier
 
-- **Smooth vortex moduli (TG4).** Use the index theorem and the gauge-group charts to build slice charts. That makes the quotient a smooth 2m-manifold over Sym^mℂ. Then make kernel projections and right inverses smooth over compact divisor windows, collisions included.
-- **Coarse bounds from the equations (TG5).** Build A₀ globally and derive the projected Weitzenböck inequalities for actual solutions. This makes the conditional estimates unconditional, and needs the SeibergWittenTheory supplier.
-- **Canonical orientation (TG0.1).** Apply the new orientation-transport naturality to the homotopy from δ_ω to δ₀ and to the rescaling,.
-- **Four-twist labels from normal operators (TG2, TG11.1–TG11.2).** Show that the return-map labels in the zeta assembly agree with the determinant signs of the actual orbit-torus normal operators.
-- **Weighted count at fixed J (TG3).** Instantiate the configuration candidates from actual curves. This needs bounded-window compactness, AnalyticStableMaps and the TG1 normal operators.
+- **Vortex orbits in the affine model (Layer 4).** Put every smooth framed vortex orbit into the affine Sobolev model after a smooth gauge, handling the 1/|z| phase tail.
+- **Orientation transport (Layer 0).** Transport the complex orientation of δ_ω along δ_t to δ₀, and from there to the homology orientation. The index, the decompositions and the regular-crossing formula are in place.
+- **The fixed-J count (Layer 3).** Derive the good-curve hypotheses from a count-admissible J and generic points, prove the compactness adapter and define Gr_J.
+- **The Hermitian curvature theorem (Layer 5).** Bound the barrier remainder, run the barrier argument on compact families and build A₀.
+- **Orbit-torus labels (Layers 2 and 11).** Identify actual orbit-torus normal operators with the torus model. The zeta identity and both bifurcation invariances would then hold for determinant labels rather than return-map labels.

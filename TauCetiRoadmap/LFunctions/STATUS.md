@@ -1,65 +1,48 @@
-<!--tauceti-status:v1 {"roadmap":"LFunctions","to_sha":"d2083f0f1dd2136d02467ba36efbbe1af612e89c","ts":"2026-11-08T09:37:56Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","remaining":"the normalization theorem gaussianTheta_mellin_normalization, which needs the completed Dedekind zeta of Layer 3","state":"partial"},{"id":"Layer 2","remaining":"compatibility of partial zeta functions with change of modulus","state":"partial"},{"id":"Layer 3","remaining":"completed partial zeta functions, continuation and functional equation of zeta_K, residues, behaviour at s = 0, dedekindZetaData","state":"partial"},{"id":"Layer 4","remaining":"the cyclotomic factorizations of Dedekind zeta, primitive and imprimitive","state":"partial"},{"id":"Layer 5","remaining":"Gauss sums, completion, root number, heckeData, entirety and the functional equation","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","remaining":"specialize the 3-4-1 criterion to finite-order Hecke L-functions and prove nonvanishing on Re s = 1","state":"partial"},{"id":"Layer 8","remaining":"Mertens' product, the Dedekind, Hecke and Grossencharacter comparison cards, named log-derivative exports","state":"partial"}],"readme_sha":"7cf8410736e9541efb6bb1162e28128f47dadef8cfa77167f5b41f6016fc1a6c","roadmap":"LFunctions","to_sha":"d2083f0f1dd2136d02467ba36efbbe1af612e89c"}-->
+<!--tauceti-status:v1 {"roadmap":"LFunctions","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"a uniform L-series bound right of Re s = 1 + delta, and the growth bound for dedekindZetaData, heckeData and grossencharacterData","state":"partial"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"partialZeta half-plane identity, class sum and residue for nontrivial moduli, via orthogonality with continued Hecke L-functions","state":"partial"},{"id":"Layer 3","remaining":"Lambda_K(1 - s) = Lambda_K(s), completed zeta as a sum over classes, and dedekindZetaData (section 3.5)","state":"partial"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"presented series on the plane, orthogonality of continued functions, heckeData with completion, root number and functional equation","state":"partial"},{"id":"Layer 6","remaining":"Grossencharacter Mellin kernel, analytic cards, continuation and functional equation, finite-order case","state":"partial"},{"id":"Layer 7","remaining":"quadratic case at s = 1 of 7.1, Grossencharacter nonvanishing, angular characters, boundary data","state":"partial"},{"id":"Layer 8","remaining":"the comparison cards of 8.1","state":"partial"}],"readme_sha":"75b9c891cfac0d4076d2cb331a1349f3c32bc54b740208e26d25523b111648d7","roadmap":"LFunctions","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
 # Status: LFunctions
 
-This file documents the status of the LFunctions roadmap up until `d2083f0` (2026-11-08T09:37:56Z). There may have been subsequent updates.
+This file documents the status of the LFunctions roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The completed L-function record of Layer 0 is done. The theta and Mellin side of Hecke's method (Layer 1) is nearly complete, and partial zeta functions, Dirichlet cards and presented Hecke L-functions exist. The summit of the Dedekind layer has not been reached: ζ_K is not yet continued to the plane or given its functional equation. Grossencharacters have not begun.
+**At a glance.** Mertens' product is proved. Hecke's method now gives the continuation, residues and functional equation of every completed partial zeta function, and the behaviour of ζ_K at s = 0. The cyclotomic factorization is done. The functional equation of Λ_K and its card are not established in the supplied material. The completed Hecke and Grossencharacter L-functions and most of the nonvanishing layer have not begun.
 
 ### Named results
 
-- **Mertens' second theorem for a number field**: [∑_{N𝔭 ≤ x} 1/N𝔭 − log log x tends to a constant B_K](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Mertens.html#TauCeti.LFunctions.tendsto_primeSummatory_inv_absNorm_sub_log_log). It is proved from [Mertens' first theorem](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Mertens.html#TauCeti.LFunctions.isBigO_primeSummatory_log_absNorm_div_sub_log), ∑ log N𝔭 / N𝔭 = log x + O(1).
-- **Poisson summation over an ideal lattice**: [the sum of a Schwartz function over σ(I) equals the sum of its mixed-space Fourier transform over the Euclidean dual](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/CanonicalEmbedding/PoissonSummation.html#TauCeti.NumberField.mixedEmbedding.tsum_idealLattice_eq_tsum_mixedDual_mixedFourier). That dual is [the trace dual](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/CanonicalEmbedding/TraceDual.html#TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice) up to the factor 2 at complex places.
-- **The theta transformation with one parameter per infinite place**: [θ_L(y) = covol(L)⁻¹ N(y)^(−1/2) θ_{L^∨}(y⁻¹)](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Theta/Inversion.html#TauCeti.LFunctions.latticeTheta_inv), Neukirch VII (3.6) on the imaginary axis.
-- **The volume of a unit fundamental domain**: [every bounded fundamental domain for the units on the norm-one hypersurface has volume 2^(r−1) R / 2^r₂](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Theta/Surface/Volume.html#TauCeti.LFunctions.surfaceHaar_of_isUnitFundamentalDomain), Neukirch's (5.6) in this roadmap's normalization.
-- **The functional equation of a primitive Dirichlet L-function, as a card**: [Λ(χ, s) equals the Gauss-sum root number times Λ(χ̄, 1 − s), with the conductor power included](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Dirichlet/Basic.html#TauCeti.LFunctions.dirichletData_hasFunctionalEquation).
+- **Mertens' product over a number field**: [∏_{N𝔭 ≤ x} (1 − N𝔭⁻¹)⁻¹ ~ e^γ κ_K log x](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Mertens.html#TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_div_log), with κ_K the residue of ζ_K.
+- **Hecke's functional equation for partial zeta functions**: [Z(I, 1 − s) = Z(I^∨, s)](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/DedekindZeta/CompletedPartialZeta.html#TauCeti.LFunctions.completedPartialZeta_one_sub) for the completed partial zeta function of a fractional ideal and its trace dual, everywhere on ℂ, Neukirch VII (5.9).
+- **The leading term of ζ_K at s = 0**: [ζ_K(s) / s^r → −hR/w](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/DedekindZeta/LeadingTerm.html#TauCeti.LFunctions.tendsto_dedekindZetaC_div_pow_rank_zero), with r = r₁ + r₂ − 1 the unit rank, Neukirch VII (5.11).
+- **The cyclotomic factorization of ζ_K**: for ℚ(ζ_n), [the continued ζ_K is the product of the L-functions of the primitive characters](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/DedekindZeta/Cyclotomic.html#TauCeti.LFunctions.dedekindZetaC_eq_prod_LFunction_primitiveCharacter) inducing the characters modulo n, away from s = 1.
+- **Hecke's Fourier eigenfunction lemma**: [a harmonic polynomial times the archimedean Gaussian is an eigenfunction of the Fourier transform on the mixed space](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Theta/Harmonic.html#TauCeti.LFunctions.mixedFourier_harmonicFactor_mul_archGaussian), Neukirch VII (3.5)–(3.6). This is the analytic input to the Grossencharacter theta kernels.
 
 ### Notable definitions and infrastructure
 
-- [**Completed L-function data**](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Data/Basic.html#TauCeti.LFunctions.AnalyticLFunctionData) is the common record for every L-function in the roadmap. It comes with a dual, a [card built from a Dirichlet series](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Data/Series.html#TauCeti.LFunctions.AnalyticLFunctionData.ofSeries) by canonical continuation and the root number read off at s = 2, and an [exact translation between arithmetic and analytic normalizations](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Data/Normalization.html#TauCeti.LFunctions.NormalizationTranslation.hasFunctionalEquation_iff).
-- [**The Mellin kernel**](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Theta/MellinKernel.html#TauCeti.LFunctions.mellinKernel) averages the theta series over a unit fundamental domain, which is Neukirch's (5.5). It already has its [transformation law](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Theta/MellinKernel.html#TauCeti.LFunctions.mellinKernel_inv) and continuity, and the theta series has [stretched-exponential decay](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Theta/Decay.html#TauCeti.LFunctions.exists_norm_latticeTheta_surfaceScale_sub_one_le). Together with the [level version of Mathlib's functional-equation pairs](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/FEPairWithLevel.html#TauCeti.FEPairWithLevel), these are the inputs for continuing ζ_K.
-- [**The canonical meromorphic continuation**](https://taucetiproject.org/docs/TauCeti/Analysis/Meromorphic/Continuation.html#TauCeti.meromorphicContinuation) from a right half-plane, with uniqueness on the whole plane. Both the continued Dedekind zeta function and the [presented Hecke L-function](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Hecke/Basic.html#TauCeti.LFunctions.heckeLFunctionC) are defined through it.
+- [**The completed partial zeta function**](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/DedekindZeta/CompletedPartialZeta.html#TauCeti.LFunctions.completedPartialZeta) is identified with the Λ of Hecke's Mellin pair. It is the object from which the [partial zeta function of each ideal class](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/DedekindZeta/PartialZeta/Basic.html#TauCeti.LFunctions.partialZeta) is continued, and summing over classes recovers ζ_K.
+- [**Hecke's twisted theta series**](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Grossencharacter/Theta.html#TauCeti.LFunctions.Grossencharacter.heckeTheta) of a Grossencharacter converges absolutely and is invariant under units once weighted. With the [presentation conductor](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Grossencharacter/Conductor.html#TauCeti.LFunctions.Grossencharacter.conductor), it is what the Grossencharacter Mellin kernel will be built from.
+- [**The single-character cancellation package**](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/UnitaryCancelling.html#TauCeti.LFunctions.UnitaryCancelling) keeps the quadratic norm-twist branch explicit. It has a finite-family version, and it already yields [nonvanishing on Re s ≥ 1 for nontrivial ray class characters](https://taucetiproject.org/docs/TauCeti/NumberTheory/LFunctions/Hecke/Nonvanishing.html#TauCeti.GlobalNumberFields.RayClassCharacter.continuedLFunctionOfWeight_toUnitaryIdealWeight_ne_zero), except for quadratic characters at s = 1.
 
 ### Roadmap coverage
 
-- **Layer 0** is done.
-- **Layer 1** is done except for the single normalization theorem `gaussianTheta_mellin_normalization`, which needs Layer 3's completed zeta.
-- **Layer 2** has partial zeta functions as class-indicator series, with:
-  - convergence;
-  - the sum over classes against the finite Euler correction;
-  - the common residue;
-  - continuation to Re s > 1 − 1/[K:ℚ];
-  - the class-group case.
+**Layers 1 and 4 are done.** Layer 1 gained the named one-parameter Gaussian with its self-duality and theta transformation. Layer 4 has both the quadratic and the cyclotomic factorizations, in primitive and imprimitive form.
 
-  Compatibility with change of modulus is missing.
-- **Layer 3** has:
-  - the continued `dedekindZetaC`;
-  - the unit-quotient sums of Neukirch (5.3)–(5.4);
-  - both uniqueness theorems for meromorphic continuation;
-  - the Mellin kernel.
+**Layer 3** is done except for §3.5. Completed partial zeta functions, their continuation, residues and functional equation (§§3.2–3.4), the behaviour at s = 0 (§3.6) and the normalization theorem (§3.7) are in place. For §3.5, the evidence here does not establish Λ_K(1 − s) = Λ_K(s), the sum over classes for the completed functions, or `dedekindZetaData`.
 
-  The completed partial zeta functions, the functional equation, residues, behaviour at s = 0 and the Dedekind card are missing.
-- **Layer 4** has the Dirichlet cards and the quadratic factorization ζ_K = ζ · L(χ_D) for the continued function. The cyclotomic factorizations are missing.
-- **Layer 5** has:
-  - presented Hecke L-functions;
-  - primitive characters bundled with their conductor;
-  - Euler corrections for induced characters;
-  - orthogonality.
+**Layer 2** has `partialZeta` for every modulus, but its theorems so far cover only the trivial modulus.
 
-  Gauss sums, completions, root numbers and the card are missing.
-- **Layer 6** is untouched.
-- **Layer 7** has only the generic 3-4-1 criterion.
-- **Layer 8** has Mertens' first and second theorems and the boundary data for −ζ_K′/ζ_K. Mertens' product and most comparison cards are missing.
+**Layer 6** is partial. Presentations, the unit relation, the finite character, the harmonic polynomial, the conductor, primitive presentations, norm powers and the twisted theta series are in place. The Mellin kernel (§6.8), the cards (§6.6) and the functional equation (§§6.9–6.10) are missing.
+
+**Layer 5** has Gauss sums (§5.3) and lacks §§5.1, 5.2, 5.4 and 5.5. **Layer 7** has the cancellation packages (§7.2) and §7.1 apart from the quadratic case at s = 1, and lacks §§7.3–7.5.
+
+**Layers 0 and 8** are unchanged. Layer 0 lacks the uniform L-series bound and the Dedekind, Hecke and Grossencharacter growth cases. Layer 8 lacks the comparison cards.
 
 ## The frontier
 
-- **Completed partial zeta functions**: unfold the theta series over the cone above a unit fundamental domain to get Z(𝔎, s) as the Mellin transform of the kernel minus its constant term. Then build the Dedekind functional-equation pair, which gives continuation, Λ_K(1 − s) = Λ_K(s) and the residues. Still missing are the kernel's decay at infinity and its comparison with the trace-dual lattice.
-- **Mertens' product**: steps 3–4 of the README's route, through B_K = γ + log κ_K + ∑_𝔭(…). This needs the residue of `dedekindZetaC` in Layer 3's named form.
-- **Hecke completions**: Gauss sums with (6.4), the completed function, the root number and the Hecke card, plus entirety for nontrivial primitive characters. The Mellin presentation waits on the Grossencharacter kernel of Layer 6.
-- **Cyclotomic factorization of ζ_K**, in primitive and imprimitive form, on Re s > 1, as germs, and pointwise off s = 1.
-- **Grossencharacters**: untouched. They are needed for the Hecke Mellin presentation and the last comparison cards.
+- **The functional equation of Λ_K and `dedekindZetaData`** (§3.5): sum the completed partial zeta functions over a system of class representatives, then read off Λ_K(1 − s) = Λ_K(s), its residues and the card. Every ingredient is in place.
+- **The Grossencharacter Mellin kernel** (§6.8): the transformation law of the weighted twisted theta series and the unitary completion as a Mellin transform. Then come the functional-equation pair, continuation and functional equation of §6.9, and the finite-order case §6.10.
+- **The completed Hecke L-function** (§§5.1, 5.4): the card `heckeData`, its entirety, root number and functional equation. These wait on §6.10. The Gauss sums they need are done.
+- **Partial zeta functions of an arbitrary modulus** (§2.1): the half-plane identity, sum and residue for nontrivial moduli. The route is orthogonality with the continued Hecke L-functions, so these wait on §5.1.
+- **The exceptional quadratic case of §7.1**: L(1, χ) ≠ 0 for quadratic χ by Landau's argument, which needs §§5.1 and 5.4. After it come Grossencharacter nonvanishing and the angular characters of §§7.3–7.4.

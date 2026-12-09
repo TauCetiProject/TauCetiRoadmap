@@ -3123,7 +3123,7 @@ period `r` of a chain, with `period_eq_ncard` (`r` is the number of lattices `Λ
 1984], 1.1, p. 262, 1.4–1.5, pp. 263–264, 1.7–1.8, pp. 266–267, 1.9, p. 268, 1.17(i),
 pp. 273–274, 1.25, p. 277, 2.10–2.11, pp. 282–283, and 2.13–2.15, pp. 284–285; [Kisin–Pappas],
 §1.1.9, p. 130). The total lattice of a determining segment is the object of RG2.3
-*lattice-chain-stabilizer-schemes*. *Needs:* *building*; Mathlib `Submodule.IsLattice`.
+*lattice-chain-stabilizer-schemes*. *Needs:* *building*; Mathlib `Submodule.IsFullLattice`.
 
 The comparison `buildingEquiv n` uses the pinned coordinate Hopf algebra of `GL_n` and
 `standardData n`, whose torus is diagonal on every coefficient algebra (`standardData_torus`): it is
@@ -3360,7 +3360,7 @@ with `r = 1` (the valued root datum of `SL_2`)). `Vertex`, `Adj`, `tree`, `neigh
 use only the valuation ring and, for `neighborEquiv`, a uniformizer `ϖ`, so they are stated for any
 field with a valuation; `type` and the theorems assume
 `K` local. *Needs:* *gl-building-lattice-chains*; Mathlib `SimpleGraph.IsTree`; Mathlib
-`Submodule.IsLattice`.
+`Submodule.IsFullLattice`.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -3435,7 +3435,7 @@ RG2.1 (apartments, affine roots and filtrations, the valued root datum, the affi
 torus valuation map, the Frobenius action and the nonsplit torus example) and RG2.0a for the Weil
 restrictions; the Reductive groups roadmap, layers 6 and 7; the Local fields and ramification
 roadmap, layer 3, for tame descent; Tau Ceti `AlgHom.mapDomain`, `AlgHom.mapValue` and
-`AlgHom.baseChangePointsMulEquiv` for the maps on points; and Mathlib `Submodule.IsLattice`,
+`AlgHom.baseChangePointsMulEquiv` for the maps on points; and Mathlib `Submodule.IsFullLattice`,
 `SimpleGraph.IsTree`, `Monoid.PushoutI`, `ValuativeExtension` and
 `ValuationSubring.decompositionSubgroup`. The model comparisons in
 *weil-restriction-building* and the proof of *tame-descent-of-building* also use the
@@ -4368,7 +4368,7 @@ and 3.9, p. 289, and [Kisin–Pappas], §1.1.9, arXiv v3 pp. 8–9, for (a); [Ki
 and Lem. 2.3.1, arXiv v3 pp. 13–14, for (b); [Kisin–Pappas], §1.1.11, pp. 9–10, for (c), the memoir
 [Bruhat–Tits 1984] treating `GL` only). *Needs:* RG2.2 *gl-building-lattice-chains*; RG2.2
 *gsp-building-self-dual-chains*; *bruhat-tits-group-scheme*; *extension-principle*; Mathlib
-`Submodule.IsLattice`.
+`Submodule.IsFullLattice`.
 *Lean:* none (README-only).
 
 **Closed immersion of fixer schemes for minuscule embeddings.** (*hodge-type-fixer-immersion*) Let
@@ -5188,7 +5188,7 @@ Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap; RG2.4
 ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
 LocalFieldsRamification layer 3; Mathlib `AlgebraicGeometry.Scheme`,
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `QuotientGroup.comapMk'OrderIso`,
-`Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsLattice`; Tau Ceti
+`Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsFullLattice`; Tau Ceti
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
 `TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.GeneralLinear.genericMatrix`,
 `Derivation.adRepresentation` and `Derivation.coe_bracket`.
@@ -6263,7 +6263,9 @@ for `Q^∨(Σ)` inside the translation lattice; [Conrad RGS], Theorems 6.1.16(2)
 pp. 196–197, for the pinned group realizing the specified root datum). *Needs:*
 *dominant-coinvariant-cocharacters*; *iwahori-weyl-exact-sequences*; RG2.1
 *echelonnage-root-system*; *translation-length-formula*; *length-and-bruhat-order*;
-*admissible-set*; ReductiveGroups layers 7 and 9.
+*admissible-set*; ReductiveGroups layer 7; ReductiveGroups §§9B and 9B.3 (the pinned Chevalley
+construction and pinned diagram automorphisms); ReductiveGroups Layer 9D (forms of a split model,
+for the unramified descent).
 *Lean:* none (README-only).
 
 **Checks.**
@@ -6495,7 +6497,9 @@ subgroups) do not depend on that sign. Use `TauCeti.DiagonalizableGroup.pointsMu
 `dualRootSubgroup_conj` (`t x_{α^∨}(r) t⁻¹ = x_{α^∨}(α^∨(t) r)`), `dualGroup_smooth` (`Ĝ` is smooth
 over `ℤ`), `dualGroup_reductive_fibres` (`Ĝ_k` is connected reductive for every field `k`) and
 `dualGroup_torus_points` (for a torus, `Ĝ(R) ≃* Hom(X_*(T), R^×)`). *Needs:*
-*dual-based-root-datum*; ReductiveGroups layer 9; Mathlib `CommHopfAlgCat`; Tau Ceti
+*dual-based-root-datum*; ReductiveGroups §§9B, 9B.1 and 9B.3 (the Chevalley–Demazure construction,
+its root subgroups and torus; smoothness and reductive fibres from the integral charts; uniqueness
+of the pinned group); Mathlib `CommHopfAlgCat`; Tau Ceti
 `TauCeti.DiagonalizableGroup.pointsMulEquiv`, `AlgHom.mapValue`.
 ChevalleyGroups §C2 / Root subgroups for every root states the semisimple Chevalley special case
 of the closed root-immersion interface, to be reconciled after identifying its constructed datum
@@ -6506,7 +6510,7 @@ ChevalleyGroups §C2 / The torus also states the all-root conjugation equation i
 to be reconciled by matching its root characters with the flipped roots `α^∨` and its root
 coordinates with ours, with the non-simple sign cancelling in conjugation.
 ChevalleyGroups §C4 / Fibres and Generality states the semisimple smoothness and connected-fibre
-special case, to be reconciled through ReductiveGroups layer 9's identification of its construction
+special case, to be reconciled through ReductiveGroups §9B's identification of its construction
 before applying the abstract reductivity conclusions.
 *Lean:* none (README-only).
 
@@ -6552,7 +6556,9 @@ faithful on `Ĝ(R)` for `R` an infinite field, but not for every `R`: on `Ĝ(ℤ
 `Ĝ(F_2) = 1` for `Ĝ = G_m` the inversion acts trivially (`pinnedLift_exists`,
 `pinnedLift_injective`, `pinnedLift_not_injective`). The domain `basedAutomorphisms D` is Mathlib's
 `MulAction.stabilizer` of `D.base.support` for the action of `Aut(D.Ψ.flip)` on root indices; Weyl
-automorphisms are excluded. *Needs:* *langlands-dual-group*; ReductiveGroups layers 7 and 9;
+automorphisms are excluded. *Needs:* *langlands-dual-group*; ReductiveGroups layer 7;
+ReductiveGroups §§9B.2 and 9B.3 (the adjoint quotient; the pinned isomorphism theorem);
+ReductiveGroups Layer 9D (the automorphism sheaf with its inner/outer and pinned interfaces);
 Mathlib `MulAction.stabilizer`; Tau Ceti `TauCeti.Pinning`.
 *Lean:* none (README-only).
 
@@ -6691,7 +6697,7 @@ pinned isomorphism `Ĝ ≅ Ĝ'` is `Γ`-equivariant, so `^LG ≅ ^LG'` over `Γ`
 `Ĝ_k` (`k` algebraically closed) with lifts `μ̂`, `μ̂'` and `h ∈ Ĝ(k)` moving one pinning to the other,
 `μ̂' = Int(h)μ̂Int(h)⁻¹`, and `(g,γ) ↦ (hgh⁻¹,γ) : ^LG(k) ≅ ^LG'(k)` over `Γ` depends only on `h`
 modulo the centre ([Buzzard–Gee], §2.1, pp. 4–5). *Needs:* *l-group*; *pinned-automorphisms*;
-ReductiveGroups layer 9.
+ReductiveGroups §9B.3 (the unique pinned isomorphism).
 *Lean:* none (README-only).
 
 **Centre of the dual group and `π₁`.** (*dual-centre-and-fundamental-group*) Provides the semisimple
@@ -6767,7 +6773,8 @@ coroots of `G̃` map bijectively onto those of `G`, `π₁(G̃)` is torsion-free
 ([Springer], §2.15(b), (e), (f), p. 11, for the centre and the simply connected derived group
 through the root and coroot lattices); these are README-only statements about lattices.
 *Needs:* *l-group*; *dual-based-root-datum*; RG2.1 *z-extension*; RG2.1 *z-extension-existence*;
-ReductiveGroups layer 9; Tau Ceti `TauCeti.RootPairingIsogeny`,
+ReductiveGroups §§9B.2 and 9B.3 (the central isogeny of a lattice inclusion; pinned isomorphisms);
+Tau Ceti `TauCeti.RootPairingIsogeny`,
 `TauCeti.CommHopfAlgCat.IsCentralIsogeny`.
 *Lean:* none (README-only).
 
@@ -7072,7 +7079,7 @@ algebras (`Algebra.FiniteType`, `Algebra.FinitePresentation`, `Algebra.FormallyS
 `SemidirectProduct.mulEquivProd`), amalgamated products (`Monoid.PushoutI`), Haar measures
 (`MeasureTheory.Measure.haar`, `MeasureTheory.Measure.IsHaarMeasure`,
 `MeasureTheory.Measure.IsMulRightInvariant`), lattices in modules over a DVR
-(`Submodule.IsLattice`), Smith normal form (`Module.Basis.SmithNormalForm`), trees
+(`Submodule.IsFullLattice`), Smith normal form (`Module.Basis.SmithNormalForm`), trees
 (`SimpleGraph.IsTree`), absolute Galois groups (`Field.absoluteGaloisGroup`), and group cohomology
 with Hilbert 90 (`groupCohomology`, `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`).
 Each of these is assumed in its Mathlib form; the roadmap defines no copy of any of them.

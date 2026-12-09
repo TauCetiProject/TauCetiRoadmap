@@ -240,7 +240,7 @@ def DSPair : Type u := {p : A × A // IsUnit (1 - p.1 * p.2)}
 /-- The Dennis–Stein relations D1–D3 (modern convention, §13.2) among admissible pairs:
 `D(r,s) + D(s,r)`, `D(r,s) + D(r,t) - D(r, s + t - r s t)` and `D(r, s t) - D(r s, t) - D(r t, s)`,
 each imposed exactly when all displayed pairs are admissible. -/
-def dsRel : Set (FreeAbelianGroup (DSPair A)) :=
+def dsRel : Set (FreeAddCommGroup (DSPair A)) :=
   {x | (∃ p q : DSPair A, q.1 = p.1.swap ∧ x = .of p + .of q) ∨
     (∃ p q w : DSPair A, p.1.1 = q.1.1 ∧
       w.1 = (p.1.1, p.1.2 + q.1.2 - p.1.1 * p.1.2 * q.1.2) ∧ x = .of p + .of q - .of w) ∨
@@ -249,13 +249,13 @@ def dsRel : Set (FreeAbelianGroup (DSPair A)) :=
 
 /-- The Dennis–Stein group `D(A)`: the free abelian group on admissible pairs modulo D1–D3. -/
 abbrev DennisSteinGroup : Type u :=
-  FreeAbelianGroup (DSPair A) ⧸ AddSubgroup.closure (dsRel A)
+  FreeAddCommGroup (DSPair A) ⧸ AddSubgroup.closure (dsRel A)
 
 /-- **The field case of the Dennis–Stein presentation** (Weibel, III.5.11.1(a)): for a field,
 `D(F)` is the degree-two symbol group, with `D(r, s) ↦ {r, 1 - r s}` for a unit `r`. -/
 theorem dennisSteinGroup_equiv_symbolGroup (F : Type u) [Field F] :
     ∃ e : DennisSteinGroup F ≃+ SymbolGroup F, ∀ (r : Fˣ) (s : F) (h : IsUnit (1 - (r : F) * s)),
-      e (QuotientAddGroup.mk (FreeAbelianGroup.of ⟨((r : F), s), h⟩)) = symbol r h.unit := by
+      e (QuotientAddGroup.mk (FreeAddCommGroup.of ⟨((r : F), s), h⟩)) = symbol r h.unit := by
   sorry
 
 end DennisStein

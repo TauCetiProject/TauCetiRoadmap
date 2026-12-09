@@ -1,0 +1,39 @@
+<!--tauceti-status:v1 {"roadmap":"MatesDoubleCategories","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2","ts":"2026-12-08T23:35:00Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"M1","state":"done"},{"id":"M2","state":"done"},{"id":"M3","state":"done"},{"id":"M4","state":"done"}],"readme_sha":"f6e527de65b3cc468d3ef8726cfa96c5e7742886bdaa93ae60aad111db8a6f2a","roadmap":"MatesDoubleCategories","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+# Status: MatesDoubleCategories
+
+This file documents the status of the MatesDoubleCategories roadmap up until `d5573ad` (2026-12-08T23:35:00Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The summit is proved, and every milestone the earlier reports left open now has a corresponding result. In any bicategory, mates give a represented double isomorphism between left- and right-adjoint squares. In the strict case this is the Kelly–Street isomorphism, reached through both extraction and expansion. The walking adjunction has its universal property, its simplex models, and an assembled worked example. All four layers count as done. The facts for the latest window are truncated, though, so individual README checks have not each been matched to a declaration here.
+
+### Named results
+
+- **The mates double isomorphism**: for any bicategory, taking mates on every path boundary gives a strict double isomorphism from L(K) to R(K) ([`matesDoubleIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/Adjunction/Right/Basic.html#TauCeti.Bicategory.matesDoubleIso)). The isomorphism also preserves the chosen composites and comparison cells ([`representedMatesDoubleIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/Adjunction/Representation.html#TauCeti.Bicategory.representedMatesDoubleIso)).
+- **The Kelly–Street isomorphism as a specialization**: in a strict bicategory, extracting the represented mates isomorphism gives exactly the ordinary isomorphism of adjoint-square double categories ([`extract_mates_trans_extractOrdinaryIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/Adjunction/Comparison.html#TauCeti.Bicategory.extract_mates_trans_extractOrdinaryIso)). On the expansion side, the represented mates isomorphism commutes with the expanded ordinary comparisons. Both are equalities of full double isomorphisms ([`representedMates_trans_expandOrdinaryIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/Adjunction/Expansion.html#TauCeti.Bicategory.representedMates_trans_expandOrdinaryIso)).
+- **Expansion and extraction are inverse**: each round trip between strict double categories and represented implicit ones with strict derived bicategories returns a double-isomorphic structure, naturally in functors ([`extractExpandIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/Expansion/Comparison.html#TauCeti.StrictDoubleCategory.extractExpandIso), [`expandExtractIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/Expansion/Extraction.html#TauCeti.ImplicitDoubleCategory.Representation.expandExtractIso)).
+- **The universal property of the walking adjunction**: specified adjunctions in a strict 2-category correspond to strict 2-functors out of the walking adjunction ([`adjunctionEquiv`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/WalkingAdjunction/Universal.html#TauCeti.WalkingAdjunction.adjunctionEquiv)). For an arbitrary bicategory, they correspond to generator-preserving functors into its path presentation ([`pathsAdjunctionEquiv`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/WalkingAdjunction/Represented.html#TauCeti.WalkingAdjunction.pathsAdjunctionEquiv)).
+- **Simplex models of the walking adjunction**: the four hom-categories are strictly isomorphic to Δ₊, Δ₊ᵒᵖ (also Δ_∂), Δ_top and Δ_bot ([`botSimplexIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/WalkingAdjunction/Simplex/Bot.html#TauCeti.WalkingAdjunction.botSimplexIso), [`intervalSimplexIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/WalkingAdjunction/MinusSimplex/Interval.html#TauCeti.WalkingAdjunction.intervalSimplexIso)). Each of the eight horizontal composites is realized by a simplicial operation with its factors reversed: ordinal sum, endpoint gluing, interval gluing, or the [disjoint bottom/top ordinal sum](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/WalkingAdjunction/MinusSimplex/DisjointSum.html#TauCeti.WalkingAdjunction.botTopOrdinalSum_comp_uncut_comp_minusSimplex).
+
+### Notable definitions and infrastructure
+
+- **Represented implicit double categories** ([`ImplicitDoubleCategory`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/Implicit/Basic.html#TauCeti.ImplicitDoubleCategory)): cells sit on path boundaries, with chosen composites. This is what makes the weak mates structure a strict isomorphism. The presentation also handles the non-representable cases: the [walking adjunction](https://taucetiproject.org/docs/TauCeti/CategoryTheory/DoubleCategory/WalkingAdjunction/Path.html#TauCeti.WalkingAdjunctionQuiver.not_horizontallyRepresentable) and the [empty-quiver example](https://taucetiproject.org/docs/TauCeti/Examples/CategoryTheory/DoubleCategory/NonRepresentable.html#TauCeti.Examples.NonRepresentable.emptyQuiverDoubleCategory_not_representable).
+- **The 2-cell dual of a bicategory** ([`Co`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Bicategory/Co.html#TauCeti.Bicategory.Co)): it identifies the vertical globular cells of L(K) and R(K) with reversed conjugate pairs.
+- **The finite-ordinal dualities**: the cut duality Δ₊ᵒᵖ ≅ Δ_∂ ([`cutIsoCat`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/SimplexCategory/CutDuality.html#TauCeti.AugmentedSimplexCategory.cutIsoCat)) and the top/bottom duality Δ_topᵒᵖ ≅ Δ_bot ([`topBotIsoCat`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/SimplexCategory/TopBotDuality.html#TauCeti.SimplexCategory.topBotIsoCat)). Together they let every mixed composite be written as a gluing of ordinals.
+
+### Roadmap coverage
+
+All four layers are done.
+
+- **M2 and M3** were already complete.
+- **M1** is now complete too. The walking-adjunction example in types realizes g ◁ η and η ▷ f as the two endpoint maps [0] → [1], shows the two unit insertions stay distinct, and recovers the chosen unit and counit. It also proves non-representability while still constructing the unique implicit extension ([`implicitExt_unique`](https://taucetiproject.org/docs/TauCeti/Examples/CategoryTheory/DoubleCategory/WalkingAdjunction.html#TauCeti.Examples.WalkingAdjunction.implicitExt_unique)).
+- **M4** is now complete. The expansion-side compatibility has landed. So has the explicit Kelly–Street computation, on currying squares in `Cat` and their pastings, together with the check across independent universe levels ([`concrete_mates_ne`](https://taucetiproject.org/docs/TauCeti/Examples/CategoryTheory/DoubleCategory/KellyStreet.html#TauCeti.Examples.KellyStreet.concrete_mates_ne)).
+
+## The frontier
+
+- **A check-by-check audit**: no README milestone is visibly open. Because the latest facts are truncated, though, this record has not matched each listed check (for example the M4 strictness checks on parenthesized composite adjunctions) to a specific declaration. Confirming that coverage is the natural closing step.
+- **Pseudofunctorial universal property**: for a non-strict bicategory, the walking adjunction's universal property is stated through the strict path presentation, not as pseudofunctors into the bicategory itself. The README does not ask for more, so this is optional.

@@ -1,52 +1,54 @@
-<!--tauceti-status:v1 {"roadmap":"GeneralizedCohomology","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e","ts":"2026-11-19T18:22:01+11:00"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"G1.1 theory categories on CW complexes, the G1.2 quotient comparison and reduced/unreduced equivalence, and G1.3-G1.7","state":"partial"},{"id":"Layer 2","remaining":"assembled Kan-Quillen and level/stable model structures, Omega-spectra, the stable category, G2.4, G2.6, G2.8, G2.9","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"HP^n CW structure, quaternionic Grassmannians and bundle classification, G4.0b, and G4.1-G4.6","state":"partial"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"811e46d8a891df590094c74ebc35e8ea5ee7af6f711d54a940955a548576b335","roadmap":"GeneralizedCohomology","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e"}-->
+<!--tauceti-status:v1 {"roadmap":"GeneralizedCohomology","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871","ts":"2026-12-06T19:17:05Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"reduced homology and unreduced theories (G1.1), G1.2's quotient comparison and equivalence, the Puppe sequence and Mayer-Vietoris, and G1.4-G1.7","state":"partial"},{"id":"Layer 2","remaining":"Kan-Quillen, level and stable model structures, the stable category, G2.4, G2.6, G2.8, most of G2.9, and G2.11's Bergner/Joyal models and straightening","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"HP^n CW structure, quaternionic Grassmannians and bundle classification, G4.0b, and G4.1-G4.6","state":"partial"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"81d2675848964df4654629db66ea397f61095364b06b6ffccd7f5448453627c5","roadmap":"GeneralizedCohomology","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
 # Status: GeneralizedCohomology
 
-This file documents the status of the GeneralizedCohomology roadmap up until `b235000` (2026-11-19T18:22:01+11:00). There may have been subsequent updates.
+This file documents the status of the GeneralizedCohomology roadmap up until `c1b405a` (2026-12-06T19:17:05Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The point-set theory of symmetric spectra is nearly complete, and Layer 4 has started with the topology of the compact symplectic groups. The homotopy theory is partial: factorization systems and simplicial enrichment exist, but no model structure has been assembled. There is no stable category and no cohomology theory on CW complexes yet. Layer 3 and Layer 5 have not begun.
+**At a glance.** Reduced cohomology theories on pointed CW complexes are now defined. Symmetric spectra are nearly complete at the point-set level, and G2.11 has a broad quasicategorical foundation. Layers 1, 2 and 4 are partial. No model structure has been assembled, so there is no stable category and no theory represented by a spectrum. Layers 3 and 5 have not begun.
 
 ### Named results
 
-- **The first-column fibration of the symplectic groups.** Sending a quaternionic unitary matrix to its first column is a locally trivial Serre fibration `Sp(n) → Sp(n+1) → S^(4n+3)` ([`quaternionUnitaryFirstColumn_mem_serreFibrations`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Quaternion/Symplectic/FirstColumn.html#TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations)). It exhibits the sphere as `Sp(n+1)/Sp(n)`.
-- **Homotopy stability for `Sp(n)`.** The block inclusion `Sp(n) → Sp(n+1)` is `(4n+2)`-connected ([`isNConnected_unitaryOneBlockSucc_quaternion`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Quaternion/Symplectic/SimplyConnected.html#TauCeti.isNConnected_unitaryOneBlockSucc_quaternion)). It follows that every `Sp(n)` is simply connected and in fact 2-connected.
-- **Anodyne extensions are Kan–Quillen trivial cofibrations.** With weak equivalences defined through geometric realization, every anodyne extension is a weak equivalence ([`anodyneExtensions_le_trivialCofibrations`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence/Realization.html#SSet.modelCategoryQuillen.anodyneExtensions_le_trivialCofibrations)), and so is every trivial fibration.
-- **Projective cofibrations of symmetric spectra are free-cell complexes.** They are exactly the retracts of relative cell complexes built from free spectra on boundary inclusions ([`projectiveCofibrations_eq_retracts_transfiniteCompositions`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Spectra/LevelFactorization.html#TauCeti.SymmetricSpectrum.projectiveCofibrations_eq_retracts_transfiniteCompositions)).
-- **The homotopy fibre of a fibre inclusion is the loop space of the base.** For a Hurewicz fibration, this holds on every component ([`FiberInclusionPathFiber.loopHomotopyEquiv`](https://taucetiproject.org/docs/TauCeti/Topology/Homotopy/HurewiczFibration/FiberInclusion.html#TauCeti.FiberInclusionPathFiber.loopHomotopyEquiv)).
+- **The homotopy sequence of a Kan fibration** — a Kan fibration of simplicial sets has a connecting map from the homotopy groups of the base to those of the fibre ([`HomotopySequence.δ`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/SimplicialSet/KanComplex/HomotopySequence.html#SSet.KanComplex.HomotopySequence.δ)), and the long sequence is exact at the base, the total space and the fibre ([`δ_eq_one_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/SimplicialSet/KanComplex/HomotopySequence.html#SSet.KanComplex.HomotopySequence.δ_eq_one_iff)).
+- **The first-column fibration of the symplectic groups** — sending a quaternionic unitary matrix to its first column is a locally trivial Serre fibration `Sp(n) → Sp(n+1) → S^(4n+3)` ([`quaternionUnitaryFirstColumn_mem_serreFibrations`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Quaternion/Symplectic/FirstColumn.html#TauCeti.quaternionUnitaryFirstColumn_mem_serreFibrations)), so the block inclusion `Sp(n) → Sp(n+1)` is `(4n+2)`-connected ([`isNConnected_unitaryOneBlockSucc_quaternion`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Quaternion/Symplectic/SimplyConnected.html#TauCeti.isNConnected_unitaryOneBlockSucc_quaternion)).
+- **Anodyne extensions are Kan–Quillen trivial cofibrations** — with weak equivalences defined through geometric realization, every anodyne extension is a weak equivalence ([`anodyneExtensions_le_trivialCofibrations`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence/Realization.html#SSet.modelCategoryQuillen.anodyneExtensions_le_trivialCofibrations)).
+- **Joyal's characterization of equivalences** — an edge of a quasicategory is an equivalence exactly when every outer horn `Λ[n+2, 0]` beginning with it can be filled, as in HTT Proposition 1.2.4.3 ([`isEquivalence_iff_hornFilling_zero`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/OuterHorn/Basic.html#SSet.Edge.isEquivalence_iff_hornFilling_zero)).
+- **The mapping-space criterion for limits** — a cone in a quasicategory is a limit exactly when postcomposition induces weak equivalences of mapping spaces, as in HTT Lemma 4.2.4.3 ([`isLimit_iff_forall_isWeakHomotopyEquivalence_postcomp`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/Limit/MappingSpace.html#SSet.slice.isLimit_iff_forall_isWeakHomotopyEquivalence_postcomp)).
 
 ### Notable definitions and infrastructure
 
-- **Symmetric spectra as sphere modules** ([`SymmetricSpectrum`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Spectra/SymmetricSpectrum.html#TauCeti.SymmetricSpectrum)). Modules over a commutative monoid form a closed symmetric monoidal category, so the smash product over the sphere and function spectra come from general theory.
-- **Simplicial enrichment of spectra** ([`mappingSpaceBifunctor`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Spectra/Tensor.html#TauCeti.SymmetricSpectrum.mappingSpaceBifunctor)). Spectra have tensors, cotensors and mapping spaces, which satisfy the pushout-product and pullback-hom compatibilities with the level factorization systems ([`projectiveCofibrations_levelSmashBifunctor_pushoutObjObjι`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Spectra/PullbackHom.html#TauCeti.SymmetricSpectrum.projectiveCofibrations_levelSmashBifunctor_pushoutObjObjι)). This is the simplicial input that the level and stable model structures need.
-- **Eilenberg–MacLane spectra** ([`SymmetricSpectrum.eilenbergMacLane`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Spectra/EilenbergMacLane.html#TauCeti.SymmetricSpectrum.eilenbergMacLane)). The point-set `HR` and `HM` are the input for G2.7's ordinary theories, but their homotopy groups have not been computed.
+- **Reduced cohomology theories** ([`ReducedCohomologyTheory`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/GeneralizedCohomology/ReducedCohomologyTheory.html#TauCeti.ReducedCohomologyTheory)). These are integer-graded functors on the [pointed CW homotopy category](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Homotopy/PointedHomotopyCat/CWComplex.html#TauCeti.PointedCWHomotopyCat), with suspension isomorphisms, cofibre exactness on CW pairs, and wedges sent to products. They form a category whose morphisms commute with suspension. They give G1's axioms a precise form before any spectral model exists.
+- **Symmetric spectra as sphere modules** ([`SymmetricSpectrum`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Spectra/SymmetricSpectrum.html#TauCeti.SymmetricSpectrum)). The smash product and function spectra come from general module theory, and the simplicial enrichment is compatible with the level factorization systems. [Ω-spectra](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Spectra/OmegaSpectrum.html#TauCeti.SymmetricSpectrum.IsOmegaSpectrum), the intended fibrant objects of the stable structure, are characterized by mapping spaces.
+- **∞-operads over `N(Fin_*)`** ([`InfinityOperad`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad.html#SSet.InfinityOperad)). The nerve of the left-module category of operators is now [an ∞-operad](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Quasicategory/InfinityOperad/LM.html#TauCeti.LM.infinityOperad), and so is that of the associative operad. This is the setting for G2.11's `LM^⊗`-algebras.
 
 ### Roadmap coverage
 
-**Layer 1 is partial.** For homology pretheories it has the long exact sequence of a triple, `Hᵢ(X) ≅ H̃ᵢ(X₊)` and the split augmentation. Still missing are G1.1's theory categories on CW complexes, the quotient comparison and the reduced/unreduced equivalence of G1.2, and all of G1.3–G1.7.
+**Layer 1 is partial.**
+- G1.1 has the CW structure on wedges, the pointed CW homotopy category with wedges as coproducts, and reduced cohomology theories with their morphisms. Reduced homology theories, unreduced theories on CW pairs, and compatibility of morphisms with connecting maps are missing.
+- G1.2 has `Hᵢ(X) ≅ H̃ᵢ(X₊)` and the split augmentation for pretheories, but not the quotient comparison or the reduced/unreduced equivalence.
+- G1.3 has the reduced mapping cone, its exactness at the cone, and the identification of the next cofibre with `ΣX`, but no Puppe sequence or Mayer–Vietoris.
+- G1.4–G1.7 are untouched.
 
 **Layer 2 is partial.**
-- G2.2 is done except for the model-theoretic transfer theorems for the higher sphere monoids.
-- G2.1 has its carrier, factorization systems and weak-equivalence facts, but no assembled Kan–Quillen model category.
-- G2.3 has the level factorization systems, stabilization maps and simplicial enrichment, but no model structure and no Ω-spectra.
-- G2.10 has transport, relative lifting and the fibre/path-fibre comparison, but not k-ification, the derived-fibre comparison or the long exact sequence.
+- G2.2 is done except for the model-theoretic transfer.
+- G2.1, G2.3 and G2.10 have their factorization, enrichment and fibration pieces, but no model category.
 - G2.5 and G2.7 have only point-set pieces.
-- G2.4, G2.6, G2.8 and G2.9 are untouched, and G2.11 is not assessed here.
+- G2.9 has early bar-construction groundwork.
+- G2.11 has extensive quasicategorical theory but none of its model-categorical milestones.
+- G2.4, G2.6 and G2.8 are untouched.
 
-**Layer 3 is untouched.** Only the nonabelian `lim¹` it consumes exists.
+**Layer 4 is partial.** G4.0a has the topology of `Sp(n)`, its transitive action on `HPⁿ`, and `HP¹ ≅ S⁴`; the rest of G4.0 and G4.1–G4.6 are untouched.
 
-**Layer 4 is partial.** G4.0a has the first-column fibration and simple connectivity of `Sp(r)`, `Sp(1) ≅ S³ ≅ SU(2)`, and the transitive action of `Sp(n+1)` on `HPⁿ`. The rest of G4.0 and all of G4.1–G4.6 are untouched.
-
-**Layer 5 is untouched.**
+**Layers 3 and 5 are untouched.**
 
 ## The frontier
 
-- **The Kan–Quillen model structure.** The remaining axiom is that a monomorphism which is a weak equivalence is anodyne. After it come the pointed version and the realization ⊣ Sing Quillen equivalence.
-- **The level projective model structure on spectra.** The factorizations and the simplicial compatibilities are in place. What remains is to show that the projective cofibrations which are level equivalences are exactly the maps lifting against level fibrations. This needs Kan–Quillen.
-- **Ω-spectra and the stable model structure.** Define Ω-spectra by weak-equivalence adjoint structure maps, then localize to the stable projective structure.
-- **The rest of G4.0a.** Remaining are the CW structure on `HPⁿ` with Hopf attaching maps, quaternionic Grassmannians and the classification of quaternionic bundles, and the Spin homomorphism by covering lifting, now that `Sp(r)` is simply connected. Bundle classification needs G2.9's join classifier.
-- **G1 axiomatic theories on CW complexes.** Remaining are integer-graded reduced and unreduced theories with the wedge axiom, and their equivalence. The pretheory-level G1.2 comparisons are ready to be reused. None of this needs the spectral model.
+- **The Puppe sequence and the rest of G1.1.** With the cofibre of `Y → C_f` identified as `ΣX`, iterating gives the Puppe sequence and its long exact sequence for reduced theories. Reduced homology and unreduced theories on CW pairs still need definitions; none of this needs spectra.
+- **The Kan–Quillen model structure.** It remains to show that a monomorphism which is a weak equivalence is anodyne.
+- **The level and stable model structures on spectra.** The factorizations, enrichment and Ω-spectra are in place; the level projective structure needs Kan–Quillen, and the stable one is a localization of it.
+- **The rest of G4.0a.** What remains is the CW structure on `HPⁿ` with Hopf attaching maps, quaternionic Grassmannians, and the classification of quaternionic bundles. That classification needs G2.9's join classifier.
+- **G2.11's model categories.** The Bergner model on simplicially enriched categories and the Joyal model come next. Straightening and Cat∞ depend on them.
