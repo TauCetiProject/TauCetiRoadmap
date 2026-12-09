@@ -3110,7 +3110,7 @@ Conjecture 10.2.8 are not targets of this roadmap.
 - `IsFreeGroup.commute_iff_exists_common_zpow` (`TauCeti/GroupTheory/FreeGroup/Commuting.lean`): two
   elements of a free group commute exactly when both are integer powers of one element, used for the
   non-inversion property of peripheral loops in §0.2; `TauCeti.FreeGroup.nielsenMul`
-  (`TauCeti/GroupTheory/FreeGroup/Nielsen.lean`): the automorphism `a ↦ a bⁿ` of a free group fixing
+  (`TauCeti/GroupTheory/FreeGroup/Nielsen/Basic.lean`): the automorphism `a ↦ a bⁿ` of a free group fixing
   the other generators, the transvection among the Nielsen generators of §9.6. The generation
   theorem itself is not at the pin.
 - `ContRepresentation.IsUnitary.isSemisimpleRepresentation`

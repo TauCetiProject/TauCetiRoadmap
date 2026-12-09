@@ -334,9 +334,9 @@ Unlike Tau Ceti’s `FiniteBilinearModule`, this target does not assume a symmet
 
 ### 0.14 Symplectic transvections
 
-**Definition.** Let `(V, ω)` be a finite-dimensional symplectic space over any field `k` (`ω` nondegenerate alternating, written `⟨·,·⟩`). For `v ∈ V` and `r ∈ k, T_v^r : V → V` is `x ↦ x + r⟨v, x⟩v`, and `T_v := T_v^1`. It is the Mathlib transvection with linear form `r⟨v, ·⟩` and vector `v` (the form vanishes on `v`). It is the coordinate-free form, valued in `TauCeti.BilinForm.isometryGroup ω`, of the pinned `TauCeti.GLSymplecticFin.symplecticTransvection`: if `dim V = 2m` and `ω` has Gram matrix `JFin m k` in a basis, the coordinate isomorphism `V ≅ (Fin (m + m) → k)` carries `T_v^r` to `symplecticTransvection v r` with the same parameter, and the second to fifth facts below are that declaration's formula and laws in coordinates.
+**Definition.** Let `(V, ω)` be a finite-dimensional symplectic space over any field `k` (`ω` nondegenerate alternating, written `⟨·,·⟩`). For `v ∈ V` and `r ∈ k, T_v^r : V → V` is `x ↦ x + r⟨v, x⟩v`, and `T_v := T_v^1`. It is the Mathlib transvection with linear form `r⟨v, ·⟩` and vector `v` (the form vanishes on `v`). It is the coordinate-free form, valued in `LinearMap.isometryGroup ω`, of the pinned `TauCeti.GLSymplecticFin.symplecticTransvection`: if `dim V = 2m` and `ω` has Gram matrix `JFin m k` in a basis, the coordinate isomorphism `V ≅ (Fin (m + m) → k)` carries `T_v^r` to `symplecticTransvection v r` with the same parameter, and the second to fifth facts below are that declaration's formula and laws in coordinates.
 
-- `T_v^r ∈ Sp(V, ω)` (as an element of `TauCeti.BilinForm.isometryGroup ω`).
+- `T_v^r ∈ Sp(V, ω)` (as an element of `LinearMap.isometryGroup ω`).
 - `T_v^r x = x + r⟨v, x⟩ v`.
 - `T_v^r T_v^s = T_v^{r+s}`; `T_v^0 = 1`; `(T_v^r)⁻¹ = T_v^{−r}`.
 - `T_{cv}^r = T_v^{c² r}`.
@@ -349,7 +349,7 @@ Unlike Tau Ceti’s `FiniteBilinearModule`, this target does not assume a symmet
 - `T_v^r` preserves `ω: ω(T_v^r x, T_v^r y) = ω(x, y)`.
 - `(T_v^r − 1)² = 0`.
 
-*Construction.* Define `T_v^r := LinearMap.transvection (r·⟨v, ·⟩) v`; since `⟨v, v⟩ = 0` it is invertible with inverse `T_v^{−r}`. Check `⟨T_v^r x, T_v^r y⟩ = ⟨x, y⟩` using bilinearity and `⟨v, v⟩ = 0`. (LV20, §2.7, (2.4), p. 15.) *Needs:* Mathlib `LinearMap.transvection`; Tau Ceti `TauCeti.BilinForm.isometryGroup`; Mathlib `LinearEquiv.transvection`.
+*Construction.* Define `T_v^r := LinearMap.transvection (r·⟨v, ·⟩) v`; since `⟨v, v⟩ = 0` it is invertible with inverse `T_v^{−r}`. Check `⟨T_v^r x, T_v^r y⟩ = ⟨x, y⟩` using bilinearity and `⟨v, v⟩ = 0`. (LV20, §2.7, (2.4), p. 15.) *Needs:* Mathlib `LinearMap.transvection`; Tau Ceti `LinearMap.isometryGroup`; Mathlib `LinearEquiv.transvection`.
 
 **Checks.**
 
@@ -1046,7 +1046,7 @@ This field-independent algebraic target differs from the real-vector-space `Geom
 
 **Lemma.** Every isotropic subspace `L` of a `2d`-dimensional symplectic space has dimension at most `d`. It is Lagrangian `(L=L^⊥)` exactly when its dimension is `d`.
 
-*Proof sketch.* `(a) dim L + dim L^⊥ = 2d` for nondegenerate `ω`, and `L ⊆ L^⊥` for isotropic `L`. (Own linear-algebra derivation from the dimension formula; LV20, §6, Lemma 6.4, p. 33, uses this criterion.) *Needs:* Mathlib `LinearMap.BilinForm.IsAlt`; Mathlib `LinearMap.BilinForm.Nondegenerate`; Mathlib `LinearMap.BilinForm.orthogonal`; Mathlib `LinearMap.BilinForm.finrank_orthogonal`; Tau Ceti `TauCeti.BilinForm.isometryGroup`.
+*Proof sketch.* `(a) dim L + dim L^⊥ = 2d` for nondegenerate `ω`, and `L ⊆ L^⊥` for isotropic `L`. (Own linear-algebra derivation from the dimension formula; LV20, §6, Lemma 6.4, p. 33, uses this criterion.) *Needs:* Mathlib `LinearMap.BilinForm.IsAlt`; Mathlib `LinearMap.BilinForm.Nondegenerate`; Mathlib `LinearMap.BilinForm.orthogonal`; Mathlib `LinearMap.BilinForm.finrank_orthogonal`; Tau Ceti `LinearMap.isometryGroup`.
 
 **Checks.**
 
@@ -2280,7 +2280,7 @@ circle, where explicit curves are available.
 - `Mon_Z(T_e^{n_e})` is the multitwist `∏ T_{e_i}^{n_e/d_i}` on homology.
 - `q = 3, g = 2: 135` factors.
 
-*Construction.* Existence of a lift: `f` preserves the class of `Cov`, so the pullback covering is isomorphic to `Z`; composing gives a homeomorphism of `Z°` covering `f`, which extends over the point above `y` (Layer LV.5). Uniqueness: two lifts differ by a deck transformation, i.e. by an element of the centralizer of the monodromy group `Aff(q)` in `Sym(𝔽_q)`, which is trivial (Layer LV.0); the same argument applies to isotopies, so lifting is well defined on mapping classes and multiplicative. `Mon_Z` preserves the intersection form and the decomposition of primitive homology 9.2, so it lands in `Sp(H₁^Pr)`. The action of `Mod(Y ∖ {y})` on the finite set `{Z_i}` has a normal kernel of finite index; its preimage under the homomorphism `Push` is normal of finite index. A point-push is isotopic to the identity on `Y`, so it acts trivially on `H₁(Y ∖ {y}) = H₁(Y)`; by equivariance of the transfer its lift acts trivially on `π^*H₁(Y)`. (LV20, §8.2.1, p. 40; §8.2.2, p. 40.) *Needs:* 0.9; 5.20; 5.24; 5.25; 5.26; 9.1; 9.2; 9.3; Tau Ceti `TauCeti.BilinForm.isometryGroup`.
+*Construction.* Existence of a lift: `f` preserves the class of `Cov`, so the pullback covering is isomorphic to `Z`; composing gives a homeomorphism of `Z°` covering `f`, which extends over the point above `y` (Layer LV.5). Uniqueness: two lifts differ by a deck transformation, i.e. by an element of the centralizer of the monodromy group `Aff(q)` in `Sym(𝔽_q)`, which is trivial (Layer LV.0); the same argument applies to isotopies, so lifting is well defined on mapping classes and multiplicative. `Mon_Z` preserves the intersection form and the decomposition of primitive homology 9.2, so it lands in `Sp(H₁^Pr)`. The action of `Mod(Y ∖ {y})` on the finite set `{Z_i}` has a normal kernel of finite index; its preimage under the homomorphism `Push` is normal of finite index. A point-push is isotopic to the identity on `Y`, so it acts trivially on `H₁(Y ∖ {y}) = H₁(Y)`; by equivariance of the transfer its lift acts trivially on `π^*H₁(Y)`. (LV20, §8.2.1, p. 40; §8.2.2, p. 40.) *Needs:* 0.9; 5.20; 5.24; 5.25; 5.26; 9.1; 9.2; 9.3; Tau Ceti `LinearMap.isometryGroup`.
 
 **Checks.**
 
@@ -2709,7 +2709,7 @@ It leaves to other roadmaps:
 - Number fields: `NumberField.exists_isArithFrobAt`.
 - Representations and linear algebra: `Rep.mackeyDecomposition` (algebraic, no continuity; the continuous form is
   ArithmeticGaloisRepresentations §1.3), `TauCeti.nonempty_linearEquiv_of_finrank_linearMap_eq` (multiplicity criterion
-  over a semisimple algebra), `TauCeti.BilinForm.isometryGroup` (the group `Sp(V, ω)` of a nondegenerate alternating
+  over a semisimple algebra), `LinearMap.isometryGroup` (the group `Sp(V, ω)` of a nondegenerate alternating
   form) and `LinearMap.GeneralLinearGroup.IsUnipotent`.
 - Symplectic transvections in coordinates, for 0.14: `TauCeti.GLSymplecticFin.symplecticTransvection v c`, the element
   `x ↦ x + c·ω(v, x)·v` of the standard symplectic group of `ω(x, y) = xᵀ·JFin·y` on `Fin (m + m) → R` over a
@@ -2769,7 +2769,7 @@ It leaves to other roadmaps:
 - **LocalFieldsRamification** Layer 2: for `ℚ_p ⊆ K ⊆ L` finite unramified, `L/ℚ_p` is cyclic generated by arithmetic
   Frobenius, `σ^{[K:ℚ_p]}` generates `Gal(L/K)` with fixed field `K`; composita of unramified extensions are unramified;
   the residue correspondence.
-- **NumberFieldArithmetic** Layers 1.5, 2.3 and 5 (5.3 `semilocalEquiv`, 5.6 decomposition groups): unramified
+- **NumberFieldArithmetic** Layers 1.5, 2.3 and 5 (5.3 `adicCompletionSemilocalEquiv`, 5.6 decomposition groups): unramified
   primes in composita, Frobenius orders and residue degrees, `K_v ⊗_K L ≅ ∏_{w|v} L_w`.
 - **Chebotarev** Layer 10: every conjugacy class of a finite Galois group is the Frobenius class of infinitely many
   unramified primes, so of one outside any finite set.

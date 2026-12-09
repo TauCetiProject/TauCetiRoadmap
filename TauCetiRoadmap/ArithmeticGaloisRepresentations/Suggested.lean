@@ -1,9 +1,9 @@
 import Mathlib
 import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.SymmetricPower
-import TauCeti.RingTheory.LocalRing.RamificationGroup
+import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 
 /-!
 # Arithmetic Galois representations and conductors: target signatures
