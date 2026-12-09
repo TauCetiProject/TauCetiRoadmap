@@ -1,0 +1,113 @@
+import Mathlib
+
+/-! # Matroid Hodge theory: concrete quotient target signatures
+
+The proper-flat quotient and monomial-degree subspaces are construction
+interfaces to MatroidZetaFunctions §2.2, absent at the pinned libraries.
+That supplier owns their Chow-ring, degree and PD proofs. The targets below
+state HL, HR and intersection-number log-concavity on the actual quotient;
+no HR assumption or opaque candidate datum is used to define the quotient.
+The normalized degree map is supplied by §2.2. The characteristic-polynomial
+comparison and the full order-filter induction are README targets.
+Every `sorry` declaration is an unproved specification.
+-/
+namespace TauCetiRoadmap.MatroidHodgeTheory
+noncomputable section
+open scoped BigOperators
+variable {E : Type*} [Fintype E]
+
+/-- Nonempty proper flats of the actual native matroid. -/
+def ProperFlat (M : Matroid E) :=
+  {F : Set E // M.IsFlat F ∧ F.Nonempty ∧ F ≠ M.E}
+
+instance (M : Matroid E) : Fintype (ProperFlat M) := by
+  classical
+  unfold ProperFlat
+  infer_instance
+
+abbrev FlatPolynomial (M : Matroid E) := MvPolynomial (ProperFlat M) ℝ
+
+/-- Coordinate linear sums in the supplied Chow presentation. -/
+def coordinateSum (M : Matroid E) (i : E) : FlatPolynomial M := by
+  classical
+  exact ∑ F : ProperFlat M, if i ∈ F.1 then MvPolynomial.X F else 0
+
+/-- The incomparable products and equal coordinate sums generate the Chow ideal. -/
+def chowIdeal (M : Matroid E) : Ideal (FlatPolynomial M) :=
+  Ideal.span {p | (∃ F G : ProperFlat M, ¬ F.1 ⊆ G.1 ∧ ¬ G.1 ⊆ F.1 ∧
+    p = MvPolynomial.X F * MvPolynomial.X G) ∨
+    (∃ i ∈ M.E, ∃ j ∈ M.E, p = coordinateSum M i - coordinateSum M j)}
+
+abbrev Chow (M : Matroid E) := FlatPolynomial M ⧸ chowIdeal M
+
+/-- The image of the degree-one proper-flat generator. -/
+def flatClass (M : Matroid E) (F : ProperFlat M) : Chow M :=
+  Ideal.Quotient.mk (chowIdeal M) (MvPolynomial.X F)
+
+/-- The actual span of degree-q monomial classes, including degree zero. -/
+def piece (M : Matroid E) (q : ℕ) : Submodule ℝ (Chow M) :=
+  Submodule.span ℝ {a | ∃ d : ProperFlat M →₀ ℕ,
+    d.sum (fun _ n => n) = q ∧ a = Ideal.Quotient.mk (chowIdeal M)
+      (MvPolynomial.monomial d (1 : ℝ))}
+
+/-- Strict submodularity is imposed on subsets of the actual ground set. -/
+def StrictSubmodular (M : Matroid E) (c : Set E → ℝ) : Prop :=
+  c ∅ = 0 ∧ c M.E = 0 ∧ ∀ I ⊆ M.E, ∀ J ⊆ M.E,
+    ¬ I ⊆ J → ¬ J ⊆ I → c (I ∩ J) + c (I ∪ J) < c I + c J
+
+/-- The ample class attached to the strict set function. -/
+def ampleClass (M : Matroid E) (c : Set E → ℝ) : Chow M :=
+  ∑ F : ProperFlat M, c F.1 • flatClass M F
+
+/-- Supplied degree normalization on full flags, extended by zero off top degree. -/
+def NormalizedDegree (M : Matroid E) (r : ℕ) (deg : Chow M →ₗ[ℝ] ℝ) : Prop :=
+  (∀ q, q ≠ r → ∀ a ∈ piece M q, deg a = 0) ∧
+  ∀ flag : Fin r → ProperFlat M, StrictMono (fun i => (flag i).1) →
+    deg (∏ i, flatClass M (flag i)) = 1
+
+/-- Linear relations identify the classes α. -/
+def alpha (M : Matroid E) (i : E) : Chow M :=
+  Ideal.Quotient.mk (chowIdeal M) (coordinateSum M i)
+
+/-- The complementary flat sum defines β. -/
+def beta (M : Matroid E) (i : E) : Chow M := by
+  classical
+  exact ∑ F : ProperFlat M, if i ∈ F.1 then 0 else flatClass M F
+
+/-- The actual degree sequence, compared with characteristic coefficients in README §3.1. -/
+def intersectionCoeff (M : Matroid E) (r : ℕ) (deg : Chow M →ₗ[ℝ] ℝ)
+    (i : E) (k : ℕ) : ℝ := deg (alpha M i ^ (r - k) * beta M i ^ k)
+
+/-- α and β are independent of the chosen element of the ground set. -/
+theorem alpha_beta_independent (M : Matroid E) (i j : E)
+    (hi : i ∈ M.E) (hj : j ∈ M.E) :
+    alpha M i = alpha M j ∧ beta M i = beta M j := by
+  sorry
+
+/-- Hard Lefschetz acts between concrete homogeneous subspaces. -/
+theorem hard_lefschetz (M : Matroid E) (r q : ℕ)
+    (hM : ∀ i ∈ M.E, ¬ M.IsLoop i) (hr : M.eRank = (r + 1 : ℕ∞))
+    (c : Set E → ℝ) (hc : StrictSubmodular M c) (hq : 2 * q ≤ r) :
+    Set.BijOn (fun a : Chow M => ampleClass M c ^ (r - 2 * q) * a)
+      (piece M q : Set (Chow M)) (piece M (r - q) : Set (Chow M)) := by
+  sorry
+
+/-- The signed form is positive on every nonzero primitive homogeneous element. -/
+theorem hodge_riemann (M : Matroid E) (r q : ℕ)
+    (hM : ∀ i ∈ M.E, ¬ M.IsLoop i) (hr : M.eRank = (r + 1 : ℕ∞))
+    (c : Set E → ℝ) (hc : StrictSubmodular M c) (hq : 2 * q ≤ r)
+    (deg : Chow M →ₗ[ℝ] ℝ) (hd : NormalizedDegree M r deg) :
+    ∀ a ∈ piece M q, a ≠ 0 → ampleClass M c ^ (r - 2 * q + 1) * a = 0 →
+      0 < (-1 : ℝ) ^ q * deg (a * (ampleClass M c ^ (r - 2 * q) * a)) := by
+  sorry
+
+/-- Ordinary HR and the truncation bridge yield log-concavity of the degree sequence. -/
+theorem intersection_log_concave (M : Matroid E) (r : ℕ)
+    (hM : ∀ i ∈ M.E, ¬ M.IsLoop i) (hr : M.eRank = (r + 1 : ℕ∞))
+    (deg : Chow M →ₗ[ℝ] ℝ) (hd : NormalizedDegree M r deg)
+    (i : E) (hi : i ∈ M.E) (k : ℕ) (hk : 1 ≤ k) (hkr : k < r) :
+    intersectionCoeff M r deg i (k - 1) * intersectionCoeff M r deg i (k + 1) ≤
+      intersectionCoeff M r deg i k ^ 2 := by
+  sorry
+end
+end TauCetiRoadmap.MatroidHodgeTheory
