@@ -328,7 +328,7 @@ BHLMT, Remark 4.2, p. 7, restate it as `Σ_j π_j E_i τ_j ≥ (n − 1)/2`, wit
 from time `0`. The characterization of equality is proved here.
 
 Route. Every complex root `λ` of `χ_P` has `|λ| ≤ 1`: it is an eigenvalue of `P` over `ℂ`
-(`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_toLin'`,
+(`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_mulVecLin`,
 `Module.End.hasEigenvalue_iff_mem_spectrum`), and the Gershgorin disc of row `x`
 (`eigenvalue_mem_ball`) has centre `P(x, x) ≥ 0` and radius `1 − P(x, x)`. For `λ ≠ 1` with
 `|λ| ≤ 1`, writing `λ = a + b i`, the real part of `1/(1 − λ)` is `(1 − a)/((1 − a)² + b²)`, which
@@ -353,7 +353,7 @@ at `σ x`.
 - Irreducibility is needed: the identity kernel on two states gives `−1 < 1/2`.
 
 *Needs:* 3.2; HittingAndCoverTimes 2.3 (in a Check); Mathlib `eigenvalue_mem_ball`,
-`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_toLin'`,
+`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_mulVecLin`,
 `Module.End.hasEigenvalue_iff_mem_spectrum`. (Proved here, after Hunter.)
 
 ### 3.4 Lumping lowers Kemeny's constant
@@ -397,7 +397,7 @@ lumped, with the constants before and after.
 1.3, 1.4; MCMCAsymptoticVariance 1.1; MarkovChainsAndRenewal §3.2; HittingAndCoverTimes 2.3 (in a
 Check); Mathlib `Matrix.det_add_replicateCol_mul_replicateRow`, `Matrix.charpoly_monic`,
 `Matrix.charpoly_inv`, `Matrix.trace_eq_sum_roots_charpoly`,
-`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_toLin'`,
+`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_mulVecLin`,
 `Module.End.hasEigenvalue_iff_mem_spectrum`, `eigenvalue_mem_ball`, `Polynomial.roots_mul`,
 `Multiset.erase_add_left_pos`.
 
@@ -447,8 +447,8 @@ constant and its relation to the Kirchhoff index of graphs.
 - `Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean`: `Matrix.charpoly_units_conj`,
   `Matrix.charpoly_reindex`; `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean`:
   `Matrix.charpoly_monic`, `Matrix.charpoly_inv` (for a unit `A`, `A⁻¹.charpoly` is a constant
-  multiple of `A.charpolyRev`); `Matrix.spectrum_toLin'`,
-  `Module.End.hasEigenvalue_iff_mem_spectrum`.
+  multiple of `A.charpolyRev`); `Mathlib/LinearAlgebra/Eigenspace/Matrix.lean`:
+  `Matrix.spectrum_mulVecLin`; `Module.End.hasEigenvalue_iff_mem_spectrum`.
 - `Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean`: `Matrix.trace_eq_sum_roots_charpoly` (over an
   algebraically closed field), `Matrix.mem_spectrum_iff_isRoot_charpoly`.
 - `Mathlib/LinearAlgebra/Matrix/Gershgorin.lean`: `eigenvalue_mem_ball` (an eigenvalue lies in the
@@ -459,13 +459,13 @@ constant and its relation to the Kirchhoff index of graphs.
 ### From Tau Ceti
 
 - `TauCeti/Probability/Process/MarkovChain.lean`: `TauCeti.Probability.markovChainLaw`;
-  `markovChainLaw_map_prefix_apply_singleton` (for s-finite `ν`, the mass of the word `w_0, …, w_n`
-  is `ν {w_0} Π κ (w_i) {w_(i+1)}`); `hasLaw_markovChainLaw_iff_prefixLaw_singleton` (for a finite
-  `ν` and a countable state space, a process has the path law of the chain exactly when its prefix
-  laws are given by that formula); `Measure.markovChainLaw_map_eval` (the law at time `n` is
-  `(κ ^ n) ∘ₘ ν`).
-- `TauCeti/Probability/Kernel/Matrix.lean`: `Kernel.toMatrix`, `Kernel.coe_toMatrix_apply` (for a
-  finite kernel, the entry is `κ a {b}`).
+  `markovChainLaw_map_prefix_apply_singleton` (for every initial `ν`, the mass of the word
+  `w_0, …, w_n` is `ν {w_0} Π κ (w_i) {w_(i+1)}`);
+  `hasLaw_markovChainLaw_iff_prefixLaw_singleton` (for a finite `ν` and a countable state space, a
+  process has the path law of the chain exactly when its prefix laws are given by that formula);
+  `Measure.markovChainLaw_map_eval` (the law at time `n` is `(κ ^ n) ∘ₘ ν`).
+- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `Kernel.toMatrix`, `Kernel.coe_toMatrix_apply`
+  (for a finite kernel, the entry is `κ a {b}`).
 - `TauCeti/Probability/Kernel/Reachability.lean`: `Kernel.isIrreducible_count_iff_forall_reaches`,
   `Kernel.reaches_def` (`x` reaches `y` when `(κ ^ n) x {y} > 0` for some `n`).
 
