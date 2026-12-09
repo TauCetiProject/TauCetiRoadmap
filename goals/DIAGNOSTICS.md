@@ -10,8 +10,7 @@ FILE`.
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
 - `BordismFormalGroups.1.5` (TauCetiRoadmap/BordismFormalGroups/README.md:374): route choice BordismFormalGroups §F2 or BordismFormalGroups §F3. Goals: GRH.
-- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.4.3` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5234): unresolved reference LocalFieldsRamification Layer 3. Goals: GRH.
-- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.4.16` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5773): unresolved reference PadicPeriodRings §R07.P2. Goals: GRH.
+- `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.4.3` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5233): unresolved reference LocalFieldsRamification Layer 3. Goals: GRH.
 - `GeometryOfNumbersAndQuadraticArithmetic.3.3` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:841): unresolved reference GeometryOfNumbersAndQuadraticArithmetic §3.3.7. Goals: GRH.
 - `IntegralIwasawaTheory.7.1` (TauCetiRoadmap/IntegralIwasawaTheory/README.md:961): unresolved reference LocalFieldsRamification Layer 3. Goals: GRH.
 - `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:160): Dependencies line 182 names sections of the layer in more than one place. Goals: GRH.
@@ -28,8 +27,7 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for an item: the id
 names no unit of that roadmap, so the item is held until the README is corrected.
 
-- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5262: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5840: PadicPeriodRings §R07.P2: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5261: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:1026: GeometryOfNumbersAndQuadraticArithmetic §3.3.7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/IntegralIwasawaTheory/README.md:980: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/QuadraticFormInvariants/README.md:2169: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
