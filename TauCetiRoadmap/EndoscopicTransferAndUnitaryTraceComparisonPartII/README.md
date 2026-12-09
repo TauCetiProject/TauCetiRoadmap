@@ -563,9 +563,9 @@ A proof route: if A+B=A′+B′ then A−A′=B′−B lies in the intersection,
 
 Work in the unramified setting. Fix n≥1 and φ∈H_n,E. Suppose that BC_n(φ) and {φ∗e_0,0} match for the conjugation action of GL_(n−1)(F) on GL_n(F) against U(V_(n−1)) on the invertible part of Herm(V_(n−1)⊕Ee₀), in the block Jacquet–Rallis sense. Prove that then BC_n(φ)⊗1_(L_n) and {(φ∗e_0)⊗1_(Λ_n),0} are augmented Jacquet–Rallis transfers in rank n, the nonreference-form zero clause included (Leslie25, Proposition 5.2, pp. 42–43; BP21, §2, Lemma 1, pp. 4–5, and §3, Proposition 1 and its proof, pp. 5–8).
 
-*Needs:* §§2.1, 3.7; GeometryOfNumbersAndQuadraticArithmetic §2.7 (`IntegralHermitianLattice.ofCarrier`, `IntegralHermitianLattice.dual`); MetaplecticAutomorphicForms §§2.1 (`weilIndex`), 2.5 (`weil_generators`); Tau Ceti `TauCeti.map_normUnits_unitFiltration`; HermitianFormsAndLattices §§4.1, 4.2; gap:unramified-unit-vector-transitivity; gap:jr-weil-descent; gap:jr-local-comparison.
+*Needs:* §§2.1, 3.7; GeometryOfNumbersAndQuadraticArithmetic §2.7 (`IntegralHermitianLattice.ofCarrier`, `IntegralHermitianLattice.dual`); MetaplecticAutomorphicForms §§2.1 (`weilIndex`), 2.5 (`weil_generators`); Tau Ceti `TauCeti.map_normUnits_unitFiltration`; HermitianFormsAndLattices §§4.1, 4.2; gap:jr-weil-descent; gap:jr-local-comparison.
 
-A proof route: the lattice indicators vanish when |q(a)|>1. For |q(a)|=1, `TauCeti.map_normUnits_unitFiltration` at depth zero rescales to norm one, and gap:unramified-unit-vector-transitivity moves the vector to a fixed unit vector w. The projection v↦w·h(w,v)/h(w,w), whose denominator is a unit, splits off an integral unit-norm line; the complement is self-dual and of reference type by HermitianFormsAndLattices §4.2. This gives the rank-(n−1) reduction on both forms without division by 2. The lattice indicators are Fourier self-dual for the trace and hyperbolic pairings, so on the orbital-image sum of §3.7 the defect is fixed by the Weyl element; since the defect is supported where q(a)∈πO_F, every upper unipotent n(t) with t∈π⁻¹O_F fixes it; these elements and the Weyl element generate SL_2(F). For q(a)≠0, choosing t with ψ(tq(a))≠1 forces the defect to vanish there, and local constancy and density finish the proof.
+A proof route: the lattice indicators vanish when |q(a)|>1. For |q(a)|=1, `TauCeti.map_normUnits_unitFiltration` at depth zero rescales to norm one. For w∈Λ_n with h(w,w)=1, the projection v↦w·h(w,v)/h(w,w), whose denominator is a unit, splits off an integral unit-norm line: Λ_n=O_E w⊥M with M=Λ_n∩w^⊥, integral with unit Gram determinant, hence self-dual. HermitianFormsAndLattices §4.2(a) gives M an orthonormal basis m_2,…,m_n, so M is of reference type, and the isometry sending the standard basis of E^n to w,m_2,…,m_n lies in U(Λ_n); hence U(Λ_n) moves every norm-one vector of Λ_n to the first standard basis vector, for every n≥1 and in residue characteristic two as well. This gives the rank-(n−1) reduction on both forms without division by 2. The lattice indicators are Fourier self-dual for the trace and hyperbolic pairings, so on the orbital-image sum of §3.7 the defect is fixed by the Weyl element; since the defect is supported where q(a)∈πO_F, every upper unipotent n(t) with t∈π⁻¹O_F fixes it; these elements and the Weyl element generate SL_2(F). For q(a)≠0, choosing t with ψ(tq(a))≠1 forces the defect to vanish there, and local constancy and density finish the proof.
 
 **Checks.**
 
@@ -579,7 +579,7 @@ In unramified rank one with the augmented lattice unit 1_(O_F)⊗1_(L_1) and a u
 
 ### Dependencies
 
-§§1.4, 2.1, 2.2, 2.3; GeometryOfNumbersAndQuadraticArithmetic §2.7; MetaplecticAutomorphicForms §§2.1, 2.5; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; AutomorphicLFunctionsAndLocalFactors AL.1.1.2, AL.1.2.1, AL.1.2.3; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.14, 1.17, 2.1, 2.4, 2.9, 2.11; Tau Ceti `TauCeti.map_normUnits_unitFiltration`, `TauCeti.ClassFieldTheory.artinMap_norm`, `TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_fixes`, `TauCeti.index_normGroup_of_isCyclic`; HermitianFormsAndLattices §§2.1, 4.1, 4.2; gap:jr-local-comparison; gap:jr-weil-descent; gap:unitary-factor-all-quadratic; gap:unramified-unit-vector-transitivity.
+§§1.4, 2.1, 2.2, 2.3; GeometryOfNumbersAndQuadraticArithmetic §2.7; MetaplecticAutomorphicForms §§2.1, 2.5; SmoothRepresentationsOfLocalGroups §§SR.4.1, SR.4.3; AdelicAlgebraicGroups §2.2; AutomorphicLFunctionsAndLocalFactors AL.1.1.2, AL.1.2.1, AL.1.2.3; EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.14, 1.17, 2.1, 2.4, 2.9, 2.11; Tau Ceti `TauCeti.map_normUnits_unitFiltration`, `TauCeti.ClassFieldTheory.artinMap_norm`, `TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_fixes`, `TauCeti.index_normGroup_of_isCyclic`; HermitianFormsAndLattices §§2.1, 4.1, 4.2; gap:jr-local-comparison; gap:jr-weil-descent; gap:unitary-factor-all-quadratic.
 
 ## Layer 4: the unit fundamental lemma
 
@@ -883,15 +883,7 @@ What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:unitary-facto
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
-Consume §2.7 `IntegralHermitianLattice.ofCarrier` (integral Hermitian lattices in a finite space over a field with involution) and `IntegralHermitianLattice.dual` (the dual lattice over a Dedekind domain, integrality being L⊆L∨), §2.9 `SignedHermitianSpace` with `signedHermitianAdjoint`, `signedHermitianAdjoint_comp` and `signedHermitianAdjoint_involutive` (the carrier and the adjoint of an endomorphism of one space, with composition reversal and involutivity, over any commutative field with involution and finite-dimensional space; the adjoint between two different spaces is constructed from it in §0.1), and §3.2 (local Hermitian representation densities over an unramified quadratic extension, dyadic residue fields allowed). The classification theorems of §2.9 are stated for odd residue characteristic. Generic densities do not by themselves supply the congruence-orbit classification of HermitianFormsAndLattices §§4.1, 4.2 or the unit-vector transitivity contract below.
-
-What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:unramified-unit-vector-transitivity): For unramified quadratic E/F in every residue characteristic prove U(Λ_n) transitive on {w∈Λ_n:h(w,w)=1}, including n=1 and p=2, as used in BP21 §2, Lemma 1, pp. 4–5.
-
-**Checks.**
-
-- In rank one any norm-one unit w is taken to 1 by multiplication by w⁻¹∈U(Λ₁).
-- For h(w,w)=1 the integral projector p(v)=w·h(w,v) has p(w)=w and p²=p, in residue characteristic two as well.
-- The vector 0 has norm 0 and is excluded; enlarging the claim to all vectors would put 0 in the orbit of a unit vector, which is impossible.
+Consume §2.7 `IntegralHermitianLattice.ofCarrier` (integral Hermitian lattices in a finite space over a field with involution) and `IntegralHermitianLattice.dual` (the dual lattice over a Dedekind domain, integrality being L⊆L∨), §2.9 `SignedHermitianSpace` with `signedHermitianAdjoint`, `signedHermitianAdjoint_comp` and `signedHermitianAdjoint_involutive` (the carrier and the adjoint of an endomorphism of one space, with composition reversal and involutivity, over any commutative field with involution and finite-dimensional space; the adjoint between two different spaces is constructed from it in §0.1), and §3.2 (local Hermitian representation densities over an unramified quadratic extension, dyadic residue fields allowed). The classification theorems of §2.9 are stated for odd residue characteristic. Generic densities do not by themselves supply the congruence-orbit classification of HermitianFormsAndLattices §§4.1, 4.2 or the unit-vector transitivity derived from its §4.2(a) below.
 
 ### From TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.HermitianFormsAndLattices
 
@@ -904,13 +896,16 @@ Consume §2.1(a), (b): over every quadratic field extension E/F of nonarchimedea
 - At positive rank one, ⟨1⟩ and ⟨ε⟩ with ε∉N(E^×) have distinct discriminants in F^×/N(E^×), so they are not isometric even though their unitary groups are isomorphic.
 - Over F×F the norm (u,v)↦uv is onto and there is one Hermitian class in each rank; a two-class field statement does not apply there.
 
-Consume §4.1(a), (b) and §4.2(a): for unramified quadratic E/F in every residue characteristic, every lattice is an orthogonal sum of π^a-modular lattices whose Jordan type is an invariant, and every self-dual rank-n lattice is integrally isometric to O_E^n with Gram I_n. Applying §4.2(a) to each π^a-modular piece, with its form rescaled by π^(−a), gives the unique dominant-integral congruence representatives K_n,E∗π^λ of Leslie25 (3.7), p. 26.
+Consume §4.1(a), (b) and §4.2(a): for unramified quadratic E/F in every residue characteristic, every lattice is an orthogonal sum of π^a-modular lattices whose Jordan type is an invariant, and every self-dual rank-n lattice is integrally isometric to O_E^n with Gram I_n. Applying §4.2(a) to each π^a-modular piece, with its form rescaled by π^(−a), gives the unique dominant-integral congruence representatives K_n,E∗π^λ of Leslie25 (3.7), p. 26. Applied to the self-dual complement Λ_n∩w^⊥ of a vector w∈Λ_n with h(w,w)=1, §4.2(a) also makes U(Λ_n) transitive on such vectors, n=1 and residue characteristic two included, as used in BP21 §2, Lemma 1, pp. 4–5 (§3.8).
 
 **Checks.**
 
 - In rank one the classes π^jO_F^× for j=0,1,−1 have distinct valuations and none may be dropped.
 - A self-dual rank-one lattice has unit Gram determinant; Gram π has dual quotient of O_E-length 1 and is not self-dual.
 - At q=2, N(𝔽₄^×)=𝔽₂^× and Tr(𝔽₄/𝔽₂) is onto; division by 2 is unavailable integrally and is not used.
+- In rank one any norm-one unit w is taken to 1 by multiplication by w⁻¹∈U(Λ₁).
+- For h(w,w)=1 the integral projector p(v)=w·h(w,v) has p(w)=w and p²=p, in residue characteristic two as well.
+- The vector 0 has norm 0 and is excluded; enlarging the claim to all vectors would put 0 in the orbit of a unit vector, which is impossible.
 
 ### From TauCetiRoadmap.AdelicAlgebraicGroups
 
