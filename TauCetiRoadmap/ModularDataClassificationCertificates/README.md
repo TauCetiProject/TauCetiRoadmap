@@ -116,8 +116,9 @@ p⁺=D exp(2πic/8), define, for α=0,…,11,
 Prove ρ_α(s)²=(−1)^α C, ρ_α(s)⁴=I and
 (ρ_α(s)ρ_α(t))³=ρ_α(s)²; hence the supplied SL₂(ℤ) presentation
 constructs a linear representation. Native: `lift_relations`.
-Prove unitarity, symmetry and
-N|ord(ρ_α(t)), using T₀₀=1 for the last divisibility.
+For T of finite order `N=ord(T)>0`, prove unitarity, symmetry and
+`N|ord(ρ_α(t))`, using T₀₀=1 for the last divisibility. CoreConditions
+alone allows an arbitrary twist exponent and does not give this divisibility.
 The minus sign in ζ₄^(−α) is essential: source equations (16)–(17)
 print the opposite sign, whereas equation (39) has this consistent one.
 
@@ -135,7 +136,17 @@ sum ρ_isum of irreducible representations, with ρ_isum(t) diagonal and
 ρ_isum(s) symmetric. Construct a unitary U with
 ρ_α=U ρ_isum U† on both generators. Prove the symmetric-basis
 choice for the irreducible congruence representations used; ordinary complete
-reducibility alone does not assert this basis property. Every reconstructed
+reducibility alone does not assert this basis property. The mathematical source
+is Ng–Wang–Wilson Theorem 2.10: every finite-dimensional congruence
+representation is symmetrizable. Construct the needed prime-power Weil
+subspace bases using their Lemma2.9, Proposition3.2 and Propositions4.9–4.11:
+choose orthonormal t-eigenvectors fixed by the specified antilinear involution,
+then combine CRT tensor factors and direct sums. Verify the identifications
+of the particular irreducibles used in the rank≤12 lists; list completeness
+remains the separate §3.2 target. The source uses `s_NWW=s⁻¹`;
+inverting a symmetric matrix preserves symmetry and leaves the diagonal
+t-matrix unchanged. Obtain the unitary intertwiner from the equivalence of
+unitary representations by polar decomposition. Every reconstructed
 solution must still satisfy FullAdmissible. The forward implication from an MTC
 to all lift/Galois clauses requires additional categorical theorems and is
 not supplied by the projective relation alone.
@@ -146,6 +157,9 @@ Galois actions and diagonal Galois matrices D_ρ(σ), under LiftConditions.
 Source: Proposition II.4 items 1–13, equations (16)–(17)/(39),
 Definition II.5 and equation (41); §III describes the search strategy.
 The symmetric-basis and conjugation comparisons are owned proof targets.
+Additional source: Ng–Wang–Wilson, arXiv2203.15701v1, Definition2.1,
+Theorem2.10 and Proposition2.11 (p.5), Lemma2.9, Proposition3.2
+and Propositions4.9–4.11 (pp.4,6,10–12). These locators refer to v1.
 
 ### 2.2 Integral dimension types
 
@@ -293,5 +307,11 @@ generic categorical theorems retain their existing owners.
 - P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*
   (2015), Proposition 8.13.8 for the categorical balancing convention.
 
+- Siu-Hung Ng, Yilong Wang and Samuel Wilson, *On symmetric representations of
+  SL₂(ℤ)*, Proceedings of the American Mathematical Society (2023),
+  [DOI10.1090/proc/16205](https://doi.org/10.1090/proc/16205), with the
+  explicit construction locators above taken from
+  [arXiv2203.15701v1](https://arxiv.org/abs/2203.15701v1).
+
 Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
-campaign. Mathematical sources: the classification papers and textbook above.
+campaign. Mathematical sources: the papers and textbook above.
