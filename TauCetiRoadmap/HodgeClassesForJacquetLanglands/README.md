@@ -2761,7 +2761,7 @@ Kottwitz's conjecture: the all-`ℓ` statement is conditional on the explicit hy
   the identification of the Brauer group of central simple algebras over a field `K` with
   `H²(G_K, (Kˢ)ˣ)`, under which scalar extension to a finite separable `L/K` is restriction; through
   it the cohomological invariants of ClassFieldTheory are read on quaternion algebras (§§0.4, 10.2).
-- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower.lean`): the
+- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower/Basic.lean`): the
   `d`-th symmetric power of the standard representation of `GL n` over a commutative ring, used at
   `n = 2` for the factors `Sym^{k_v−2}` of `τ_k`.
 - `Orientation.barHodgeStar` and `Orientation.barHodgeStar_barHodgeStar`

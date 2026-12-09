@@ -11,7 +11,7 @@ import TauCeti.CategoryTheory.Semisimple.Basic
 import TauCeti.CategoryTheory.Semisimple.Rigid
 import TauCeti.CategoryTheory.Simple.Classes
 import TauCeti.CategoryTheory.Semisimple.FrobeniusPerron
-import TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur
+import TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur.Basic
 import TauCeti.CategoryTheory.Monoidal.Center.Simple
 import TauCeti.RepresentationTheory.FDRep.Pivotal
 

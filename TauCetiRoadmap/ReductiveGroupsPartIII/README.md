@@ -1759,7 +1759,7 @@ roadmap.
 
 - `TauCeti.HopfAlgebra.conjugationAlgHom`, `TauCeti.HopfAlgebra.productMap_comp_conjugationAlgHom`
   and `TauCeti.HopfAlgebra.tensorProduct_map_comp_conjugationAlgHom`
-  (`TauCeti/Algebra/AlgebraicGroup/Hopf/Conjugation.lean`): the coordinate map of left conjugation, its
+  (`TauCeti/Algebra/AlgebraicGroup/Hopf/Conjugation/Basic.lean`): the coordinate map of left conjugation, its
   evaluation `gxg⁻¹` at algebra-valued points, and its naturality for bialgebra maps.
 - `TauCeti.reductiveCommHopfAlgProperty` and `TauCeti.FiniteTypeCommHopfAlgCat`
   (`TauCeti/Algebra/AlgebraicGroup/Reductive/Basic.lean`, `…/FiniteType/CommHopfAlgCat.lean`): the

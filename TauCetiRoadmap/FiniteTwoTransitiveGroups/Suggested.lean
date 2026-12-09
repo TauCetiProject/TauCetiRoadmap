@@ -5,7 +5,7 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.Classification
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialUnitaryFrobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Simple
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Eleven
-public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Twelve
+public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Twelve.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Mathieu.TwentyFour.PermutationModel
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
