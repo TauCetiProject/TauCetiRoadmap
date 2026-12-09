@@ -4,10 +4,12 @@ import Mathlib
 
 The proper-flat quotient and monomial-degree subspaces are construction
 interfaces to MatroidZetaFunctions §2.2, absent at the pinned libraries.
-That supplier owns their Chow-ring, degree and PD proofs. The targets below
+That supplier owns their Chow-ring and PD proofs; README §3.1 owns
+the normalized degree construction and its order-filter comparisons. The targets below
 state HL, HR and intersection-number log-concavity on the actual quotient;
 no HR assumption or opaque candidate datum is used to define the quotient.
-The normalized degree map is supplied by §2.2. Whitney's characteristic
+README §3.1 constructs the normalized degree map before all Hodge forms,
+using AHK Proposition 5.8, Definition 5.9, Proposition 5.10 and Definition 6.9. Whitney's characteristic
 polynomial definition repeats TuttePolynomialAndArrangements §2.1 because
 roadmap files cannot import each other's declarations. The coefficient
 comparison and characteristic-coefficient log-concavity are stated below;
@@ -66,7 +68,8 @@ def StrictSubmodular (M : Matroid E) (c : Set E → ℝ) : Prop :=
 def ampleClass (M : Matroid E) (c : Set E → ℝ) : Chow M :=
   ∑ F : ProperFlat M, c F.1 • flatClass M F
 
-/-- Supplied degree normalization on full flags, extended by zero off top degree. -/
+/-- Full-flag normalization, whose existence/uniqueness is owned by README §3.1;
+extend the top-degree isomorphism by zero off top degree. -/
 def NormalizedDegree (M : Matroid E) (r : ℕ) (deg : Chow M →ₗ[ℝ] ℝ) : Prop :=
   (∀ q, q ≠ r → ∀ a ∈ piece M q, deg a = 0) ∧
   ∀ flag : Fin r → ProperFlat M, StrictMono (fun i => (flag i).1) →

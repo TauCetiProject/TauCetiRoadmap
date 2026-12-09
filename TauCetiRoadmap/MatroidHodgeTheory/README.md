@@ -13,6 +13,8 @@ Adiprasito–Huh–Katz (AHK) theorems, including nonrealizable matroids.
 | Submodular set functions and Lovász extension | MatroidOptimization §§4.1–4.4 |
 | Characteristic polynomial and broken-circuit counts | TuttePolynomialAndArrangements §§2.1–2.2 |
 | Integral Chow ring, order-filter rings, pullback/Gysin maps, flip decomposition and Poincaré duality | MatroidZetaFunctions §2.2 |
+| Maximal-flag normalization and order-filter degree maps | This roadmap §3.1, constructed before the Hodge forms |
+| Full-filter flag cones and unimodularity | MatroidZetaFunctions §1.1, with the quotient-lattice adapter in §1.1 below |
 | Integral lattices, finite regular fans, faces, products and subdivisions | AnalyticToricGeometry Layer 0; TauCeti/Geometry/Toric/Algebraic |
 | Weighted finite-path LGV identity | NonintersectingPathsAndLGV §§1.1–1.2 |
 | Real quadratic forms and signatures | Mathlib bilinear/positive-definite forms; QuadraticFormInvariants Layer 4 and TauCeti Witt/Signature |
@@ -28,7 +30,9 @@ Let E be finite and M loopless on E, with rank r+1 and r≥0. The degree-one
 variables x_F are indexed by nonempty proper flats. Use the supplied quotient
 `A*(M)=Z[x_F]/(x_F x_G for incomparable F,G;
 Σ_(i∈F)x_F−Σ_(j∈F)x_F for i,j∈E)`, then extend scalars to R.
-Its top degree is r, and deg(x_F1···x_Fr)=1 for every maximal flag.
+Its top degree is r. Construct in §3.1 the integral isomorphism
+deg:A^r(M)→Z with deg(x_F1···x_Fr)=1 for every maximal flag;
+this normalization is owned here and precedes all Hodge forms.
 The rank parameter of MatroidZetaFunctions is rk(M)=r+1; its top degree
 rk(M)−1 is r here. Do not substitute rk(M) for r in Lefschetz powers.
 The rank-one case has `A*`=R in degree zero and is retained.
@@ -36,9 +40,10 @@ The rank-one case has `A*`=R in degree zero and is retained.
 For a real set function c with c(∅)=c(E)=0, strict submodularity means
 c(I)+c(J)>c(I∩J)+c(I∪J) for incomparable subsets I,J of E.
 Write ℓ(c)=Σ_F c(F)x_F. The ample cone K consists of classes of strictly
-convex piecewise-linear functions on the matroid fan; nef means membership
-in its closure. Every such strictly submodular c gives an ample class.
-Convexity on incomplete fans is the local link condition of AHK Definition4.1,
+convex piecewise-linear functions on the matroid fan; the nef cone N consists
+of classes of convex piecewise-linear functions in AHK Definitions 4.1–4.2.
+The equality N=closure(K) is a theorem of §1.1, using nonemptiness of K. Every such strictly submodular c gives an ample class.
+Convexity on incomplete fans is the local link condition of AHK Definition 4.1,
 not an unspecified extension to the entire ambient vector space.
 
 ## Layer 1: matroid fans and real Poincaré-duality algebra
@@ -50,7 +55,10 @@ For an upward-closed collection P of nonempty proper flats, construct
 with I⊆min F, F a flag in P and cl_M(I) outside P∪{E}; for the
 empty flag set min F=E. Distinguish this fan
 from its reduced subfan, whose compatibility is |I|<rk(min F).
-Consume the generic fan carrier; prove these particular collections are
+At the full proper-flat filter, the cones of flags omitting E and their
+unimodularity are supplied by MatroidZetaFunctions §1.1, read modulo R·1.
+Own here the quotient-lattice comparison, the family over all order filters
+and the cones with element rays e_i. Consume the generic fan carrier; prove these particular collections are
 finite regular fans, with the reduced fan pure of dimension r. For the
 Boolean-filter fan sequence, start with a simplex and construct sufficiently
 small rational face cuts in filter order. Prove directly from the finite facet
@@ -73,11 +81,13 @@ For a singleton flat {i}, prove star(e_i,Σ_(M,P))≅Σ_(M/{i},P/{i}).
 The singleton condition matters: for a nonsimple matroid, element-ray stars
 need not have the smaller-fan product description. Prove the simplification
 isomorphisms of A^1 and ample cones, so the induction can first pass to the
-simple matroid. Extend the supplied Chow-ring comparison consistently.
+simple matroid. Extend the supplied Chow-ring comparison consistently using AHK
+Proposition 6.3 (p. 29).
 
 *Needs:* the foundations above and MatroidZetaFunctions §2.2 for the ring interfaces.
-Sources: AHK Proposition2.4, Definitions3.1–3.2, Propositions3.3–3.5; Definitions4.1–4.2,
-Propositions4.3–4.8, pp. 8–18. Proposition2.4 delegates the general
+Sources: AHK Proposition 2.4, Definitions 3.1–3.2, Propositions 3.3–3.5; Definitions 4.1–4.2,
+Propositions 4.3–4.5, Definition 4.6, Propositions 4.7–4.8, pp. 8–18;
+Proposition 6.3, p. 29. Proposition 2.4 delegates the general
 truncation fact to Ewald; the restricted finite-facet face-cut comparison
 is an owned proof obligation here. The proof constructs the matroid-specific
 stars and positive pullback classes; no toric variety realization is assumed.
@@ -96,8 +106,10 @@ continuous family of nonsingular symmetric forms. No new Witt-ring or
 Sylvester classification theorem is proposed.
 
 *Needs:* MatroidZetaFunctions §2.2 PD after scalar extension; Mathlib finite-dimensional
-linear algebra; supplied real signature theory. Source: AHK Definitions7.1,
-7.3–7.4 and Propositions7.2,7.5–7.6, pp. 39–41.
+linear algebra; supplied real signature theory. Source: AHK Definitions 7.1,
+7.3–7.4 and Propositions 7.2,7.5–7.6, pp. 39–41; HR implies HL is
+the unnumbered remark on p. 41 before Proposition 7.6. The signed degree
+used for the matroid specialization is constructed in §3.1 first.
 
 ### 1.3 Tensor products and local-to-global Lefschetz
 
@@ -113,10 +125,16 @@ The finite grid has 0≤x≤b and −q≤y≤a−q. Nonidentity types cross;
 the east-then-north identity hooks are disjoint, giving positive determinant.
 Row reversal contributes (−1)^(q(q+1)/2); the matrix of Q is (−1)^q A,
 whose determinant has the same sign as det A because q(q+1) is even.
-AHK Lemma7.8 gives a sketch; formalizing the specified grid/endpoints,
+AHK Lemma 7.8 gives a sketch; formalizing the specified grid/endpoints,
 reversal sign and disjoint-hook step remains work here, not a complete proof
-attributed to that lemma. Then prove the graded orthogonal block decomposition
-and its tensor compatibility (AHK Lemma7.11 and Proposition7.7).
+attributed to that lemma. For a<q≤(a+b)/2, the degree-a Lefschetz
+isomorphism ℓ^(b−a):R^a→R^b factors through every intermediate
+piece, all of dimension a+1. Each intervening multiplication map is
+therefore an isomorphism. In particular ℓ^(a+b−2q+1) is injective
+on R^q, so P^q=0; the Lefschetz maps are also isomorphisms in this
+range. This supplies the omitted Hilbert-function step of Lemma 7.8,
+including a=0,b=2,q=1. Then prove the graded orthogonal block decomposition
+and its tensor compatibility (AHK Lemma 7.11 and Proposition 7.7).
 
 For each ray e, construct the specialized Chow ring of its star:
 `A*(star(e,Σ_(M,P)))=Z[y_ρ]/(I_star+J_star)`, where `I_star`
@@ -138,7 +156,8 @@ tensors. Tensor-factor top degrees are `rk(F)−1` and
 `rk(M)−rk(F)−1`, whose sum is `r−1`. After real scalar extension,
 the product ample class is `ℓ1⊗1+1⊗ℓ2`; its two factors are the
 actual star restrictions of ℓ, not independently assumed ample inputs.
-The smaller-rank PD rings and degrees come from MatroidZetaFunctions §2.2;
+The smaller-rank PD rings come from MatroidZetaFunctions §2.2; their
+normalized degrees are constructed by §3.1 at each smaller rank;
 the star presentation, product and pullback comparisons are owned here.
 
 Construct the surjective graded pullback `p_e:A*(Σ)→A*(star(e,Σ))`
@@ -147,7 +166,7 @@ with `π_e∘p_e` equal to the quotient map. Prove its degree compatibility:
 `deg_star(b)=deg_Σ(x_e·a)` whenever π_e(b) is the class of a
 in top degree r−1. The right side is independent of the lift modulo
 `ann(x_e)`. First obtain PD of the star from the smaller-rank rings and
-the product degree. With ambient PD supplied, AHK Proposition7.13 then
+the product degree. With ambient PD supplied, AHK Proposition 7.13 then
 makes π_e an isomorphism; a generic star is not declared isomorphic to
 this quotient before the star-PD hypothesis is established.
 
@@ -159,10 +178,10 @@ class. These are the star-ring inputs used in §2.2's induction.
 
 *Needs:* §§1.1–1.2; MatroidZetaFunctions §2.2 for the smaller-rank
 order-filter rings and PD only; supplied LGV and generic fan/lattice
-carriers. Sources: AHK Proposition3.5, Definition5.4 and the three graded
+carriers. Sources: AHK Proposition 3.5, Definition 5.4 and the three graded
 pullback/product statements in §5.2 (pp. 20–21); the matroid-fan ring
-identification on p. 28; Proposition7.7, Lemmas7.8,7.11,
-Propositions7.13,7.15–7.16 (pp. 42–47). The star/product comparisons
+identification on p. 28; Proposition 7.7, Lemmas 7.8,7.11,
+Propositions 7.13,7.15–7.16 (pp. 42–47). The star/product comparisons
 and degree adapters above are new targets here.
 
 ## Layer 2: the Hodge theorem
@@ -190,8 +209,8 @@ q→q−1 cancel correctly in Q. Use finite-dimensional continuity and §1.2
 inertia constancy to conclude HR(ℓ_+(t)) for small t>0.
 
 *Needs:* Layer1 and MatroidZetaFunctions §2.2 flip decomposition/PD. Source: AHK
-Lemma8.1, Proposition8.2, Definitions8.3,8.4,8.6, Proposition8.5,
-Proposition8.7 and its
+Lemma 8.1, Proposition 8.2, Definitions 8.3,8.4,8.6, Proposition 8.5,
+Proposition 8.7 and its
 proof, pp. 48–54. Half-integral powers of positive real t are allowed;
 no formal specialization at t=0 of a singular scaling map is asserted.
 
@@ -216,9 +235,10 @@ These are unconditional theorems for finite loopless matroids;
 representability is not a hypothesis. Native targets: `hard_lefschetz`
 and `hodge_riemann`.
 
-*Needs:* §§1.1–1.3 and §2.1; MatroidZetaFunctions §2.2 for the degree normalization.
-Source: AHK Theorem8.8 with its full proof, pp. 54–55, and Theorem1.4,
-p. 4. Mixed Theorem8.9 is a separate strengthening whose proof the source
+*Needs:* §§1.1–1.3 and §2.1; the foundational degree construction of §3.1.
+MatroidZetaFunctions §2.2 supplies the ring/PD/flip interfaces only.
+Source: AHK Theorem 8.8 with its full proof, pp. 54–55, and Theorem 1.4,
+p. 4. Mixed Theorem 8.9 is a separate strengthening whose proof the source
 omits; it is not an input to the chosen log-concavity route.
 
 ## Layer 3: intersection numbers and combinatorial consequences
@@ -226,7 +246,29 @@ omits; it is not an input to the chosen log-concavity route.
 ### 3.1 Characteristic coefficients are degrees
 
 For any i∈E set α=Σ_(i∈F)x_F and β=Σ_(i∉F)x_F; prove independence
-from i using the supplied linear relations. Write
+from i using the supplied linear relations. Before §1.2 and all Hodge
+induction, construct the following foundational degree targets, without HL/HR:
+
+- For a flag F₁⊊⋯⊊F_k of nonempty proper flats, prove
+  x_F1⋯x_Fk α^(r−k)=α^r if rk(F_m)=m for every m≤k, and zero
+  otherwise (AHK Proposition 5.8, pp. 23–24). In particular all maximal-flag
+  monomials coincide with α^r and generate A^r(M).
+- Construct deg:A^r(M)→Z, sending every maximal-flag monomial and α^r
+  to 1, and prove it is an isomorphism, not an arbitrary PD functional.
+  AHK Definition 5.9 constructs it by capping with the constant top
+  Minkowski weight; Proposition 5.5 gives its flag values, and Proposition
+  5.10 proves the isomorphism (p. 24). The equivalent direct quotient
+  construction must prove well-definedness and that the flag generator
+  has infinite order. Extend scalars to R and extend by zero off degree r
+  to obtain existence and uniqueness of the native `NormalizedDegree`.
+- For every order filter P, construct deg_P=deg∘Φ_(P^c) on A^r(M,P),
+  using the supplied pullback to the full filter. Prove compatibility
+  with flips and with the normalized smaller-rank/product degrees in
+  §1.3. AHK Definition 6.9 (p. 32) fixes this pullback independently of
+  the chosen flip sequence; p. 49 fixes the resulting degrees.
+
+Only this foundational part of §3.1 precedes Layer 1; the coefficient
+comparison below follows Layer 2. No Hodge backedge is introduced. Write
 χ̄_M(t)=Σ_(k=0)^r(−1)^k μ_k(M)t^(r−k).
 Consume χ and the broken-circuit count from TuttePolynomialAndArrangements
 §§2.1–2.2; own the reduced-polynomial coefficient adapter and the flag
@@ -236,9 +278,12 @@ explicitly against the supplier's largest-element broken-circuit convention.
 This identifies the actual supplied polynomial, rather than defining a new
 polynomial by these degrees and calling it characteristic.
 
-*Needs:* MatroidZetaFunctions §2.2 ring relations/degree; TuttePolynomialAndArrangements
-§§2.1–2.2. Sources: AHK Lemmas9.3–9.4, Proposition9.5 and the proof on
-pp. 57–58, with the flag expansion in Lemma9.4. The degree/coefficient
+*Needs:* MatroidZetaFunctions §2.2 ring relations, grading and pullback interfaces;
+TuttePolynomialAndArrangements §§2.1–2.2 for the coefficient comparison.
+Sources: AHK Propositions 5.5,5.8, Definition 5.9 and Proposition 5.10
+(pp. 21,23–24), Definition 6.9 (p. 32), the degree convention on p. 49;
+Lemma 9.3, Lemma 9.4 and Proposition 5.8 combine to give Proposition 9.5 and its proof on
+pp. 57–58, with the flag expansion in Lemma 9.4. The degree/coefficient
 bridge is new here; native target: `reduced_charPoly_coeff_eq_intersection`.
 
 ### 3.2 Nef inequalities and log-concavity
@@ -252,7 +297,7 @@ primitive decomposition, the primitive quadratic term has the required
 nonpositive sign. Approximate a nef ℓ2 by ℓ2+εℓ for a fixed ample ℓ,
 and pass to the limit of the polynomial intersection numbers.
 For an interior index k, use the matroid truncation comparison in AHK
-§9.1 (p. 57, before Lemma9.3), as used in the proof of Proposition9.8,
+§9.1 (p. 57, before Lemma 9.3), as used in the proof of Proposition 9.8,
 to reduce the relevant μ_(k−1),μ_k,μ_(k+1) to this degree-one
 inequality in a smaller-rank matroid. Prove that comparison here; simply
 using a mixed HR theorem would hide the chosen proof step.
@@ -265,7 +310,7 @@ and `charPoly_log_concave`; the latter states the inequality on the actual
 Whitney polynomial for every finite matroid and every coefficient index k≥1.
 
 *Needs:* §2.2, §3.1, §1.1 nef closure and finite polynomial continuity.
-Sources: AHK Lemmas9.6–9.7, Proposition9.8 and Theorem9.9, pp. 58–60.
+Sources: AHK Lemmas 9.6–9.7, Proposition 9.8 and Theorem 9.9, pp. 58–60.
 This proves characteristic-coefficient log-concavity. It does not claim
 Mason's stronger ultra-log-concavity of independent-set numbers. Ordinary
 independent-set log-concavity via the separate Brylawski/Lenz construction
@@ -301,12 +346,13 @@ and the analytic signature adapters are the remaining construction targets.
 
 Karim Adiprasito, June Huh and Eric Katz, *Hodge theory for combinatorial
 geometries*, [arXiv:1511.02888v2](https://arxiv.org/abs/1511.02888v2),
-Theorem1.4; §§3–4; Definitions7.1–7.4, Proposition7.7, Lemma7.8,
-Definition5.4 and §5.2; Propositions7.13,7.15–7.16; Lemma8.1, Propositions8.2,8.5,8.7,
-Theorem8.8; Lemmas9.3–9.4, Proposition9.5, Lemmas9.6–9.7,
-Proposition9.8 and Theorem9.9. Lemma7.8 sketches the tensor determinant
+Theorem 1.4; §§3–4; Definitions 7.1–7.4, Proposition 7.7, Lemma 7.8,
+Definition 5.4 and §5.2; Propositions 5.5,5.8, Definition 5.9,
+Proposition 5.10 and Definition 6.9; Propositions 7.13,7.15–7.16; Lemma 8.1, Propositions 8.2,8.5,8.7,
+Theorem 8.8; Lemmas 9.3–9.4, Proposition 9.5, Lemmas 9.6–9.7,
+Proposition 9.8 and Theorem 9.9. Lemma 7.8 sketches the tensor determinant
 argument; §1.3 specifies its finite-grid and sign proof targets. Mixed
-Theorem8.9 is excluded from the chosen ordinary-HR route.
+Theorem 8.9 is excluded from the chosen ordinary-HR route.
 
 Authorship: **Jin-Cheng Guu**. Original drafting assistance: **sol 6.1**.
 The AHK paper and the named textbook/foundation sources supply the mathematics
