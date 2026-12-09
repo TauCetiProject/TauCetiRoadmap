@@ -1177,9 +1177,11 @@ Layers 3–7; GeometricTopology Layer 8; GeometricTopologyPartII §8.3.
 This roadmap owns:
 
 - the CW type of diffeomorphism groups of closed manifolds, of `Diff(Dⁿ, ∂)` and of the relative
-  groups, with the Fréchet form of Dugundji's theorem and Hanner's theorem (§1.1), including its
-  finite-dimensional case, that every finite-dimensional manifold is a metric ANR of CW type (the
-  statement FourManifolds asks of GeometricTopology for topological manifolds, owned here);
+  groups, with the Fréchet form of Dugundji's theorem and Hanner's theorem (§1.1), whose
+  finite-dimensional case, that every metrizable finite-dimensional manifold is a metric ANR of CW
+  type, §1.1 proves for this roadmap's own uses (compact Lie groups in §2.1, the representation
+  spaces of §7.2); FourManifolds assigns the form for topological manifolds to GeometricTopology
+  (FourManifolds, supplier contracts), not to this roadmap;
 - the relative restriction fibrations, the parametrized uniqueness of collars and linearization of
   germs, and the splitting `Diff(Sⁿ) ≃ O(n + 1) × Diff(Dⁿ, ∂)` with its consequences in every
   dimension (§§1.2–1.3);
