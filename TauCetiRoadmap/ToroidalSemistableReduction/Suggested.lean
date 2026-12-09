@@ -11,7 +11,7 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.Topology.KrullDimension
 import TauCeti.AlgebraicGeometry.Blowup.IdealSheaf
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 
 /-!
