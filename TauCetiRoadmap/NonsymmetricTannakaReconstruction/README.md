@@ -61,8 +61,9 @@ fiber functors with values in `Γ`-graded vector spaces, for an abelian group `�
 `ℤ²`, which correspond to bialgebra maps `Coend(ω) → k[Γ]`, together with Radford's projection
 theorem, for an arbitrary Hopf algebra through Yetter–Drinfeld modules, with the split graded case as
 a corollary; and the dictionary between subcategories and quotient categories on one
-side and sub- and quotient Hopf algebras on the other, including the criteria of Deligne–Milne,
-Proposition 2.21, for injective and surjective Hopf algebra maps, now without commutativity. A
+side and sub- and quotient Hopf algebras on the other, including the injectivity criterion of
+Deligne–Milne, Proposition 2.21, now without commutativity (Tau Ceti already proves the
+surjectivity criterion for arbitrary coalgebra maps). A
 consequence used in practice: a monoidal category with a fiber functor that is generated, under
 subquotients, by the image of `Rep(G)` for an affine group scheme `G` is `Rep` of a closed subgroup
 scheme of `G`, even if it was only known to be monoidal. The last layer compares two fiber functors
@@ -215,27 +216,24 @@ and `PreservesFiniteColimits` instances of Tau Ceti's `Finite/Abelian`. The Temp
 above through `ModuleCat.equivalenceSemimoduleCat`, and its faithfulness; and the strong monoidal
 structure, with identity structure maps, on `TauCeti.FGComoduleCat.corestrict f` along a bialgebra
 map `f : H →ₐc[k] H'`, compatible with the forgetful functors and with composition of bialgebra maps.
-This roadmap uses both throughout and does not build them again. TemperleyLieb §8.2 proves the
-`k`-linear structure only for commutative Hopf algebras; for those this roadmap uses its instances
-and the `k`-linearity of the forgetful functor at `R = k`, and the noncommutative reconstruction
-needs the remaining cases (§§1.2, 2.2, 2.6 and every monoidal fiber functor on a
-comodule category). This subsection adds: for every coalgebra `B` over `k` other than a commutative
-Hopf algebra, the instance `Linear k` on `FGComoduleCat k B`,
-with the scalar action on each Hom space that Tau Ceti already defines through the underlying linear
-maps (`TauCeti.FGComoduleCat.homModule`), so that composition is `k`-bilinear, together with
-`k`-linearity of `forget₂ (FGComoduleCat k B) (ModuleCat k)`; `k`-linearity of
-`TauCeti.FGComoduleCat.corestrict f` for every coalgebra map `f`; for every bialgebra `H` over `k`
-other than a commutative Hopf algebra (noncommutative, or without an antipode), the instances
-`MonoidalPreadditive` and `MonoidalLinear k` on
-`FGComoduleCat k H` (the tensor product of comodule maps is the tensor product of the underlying
-linear maps, hence `k`-bilinear); and, for every bialgebra `H` over `k`, that the forgetful functor
-`forget₂ (FGComoduleCat k H) (ModuleCat k)` reflects isomorphisms (over a field, a comodule map that
-is bijective on underlying spaces has a colinear inverse).
+This roadmap uses both throughout and does not build them again. The `k`-linear structure is
+Tau Ceti's, for every coalgebra, respectively bialgebra, over a commutative ring: the instance
+`TauCeti.FGComoduleCat.instLinear` on `FGComoduleCat R B`, built on the scalar action on Hom spaces
+`TauCeti.FGComoduleCat.homModule`, and the `R`-linearity of
+`forget₂ (FGComoduleCat R B) (ModuleCat R)` (`Finite/Preadditive`); and the instances `TauCeti.FGComoduleCat.instMonoidalPreadditive` and
+`TauCeti.FGComoduleCat.instMonoidalLinear` on `FGComoduleCat R H` for a bialgebra `H`
+(`Finite/FiberFunctor`). Over a field, `forget₂ (FGComoduleCat k H) (ModuleCat k)` reflects
+isomorphisms by instance search at the pins (Mathlib's `reflectsIsomorphisms_forget₂`).
+This roadmap uses these at `R = k` (§§1.2, 2.2, 2.6 and every monoidal fiber functor on a comodule
+category). This subsection adds only the `k`-linearity of `TauCeti.FGComoduleCat.corestrict f` for
+every coalgebra map `f`, which is not in Tau Ceti: corestriction acts as the identity on underlying
+linear maps, so it commutes with the scalar action.
 
 *Needs:* TemperleyLieb §8.2; Tau Ceti `FGComoduleCat` (`Finite/Basic`, `Finite/Preadditive`,
-`Finite/Monoidal`, `Finite/Corestrict`, `Finite/Abelian`); Mathlib `Linear`, `Functor.Linear`,
-`MonoidalPreadditive`, `MonoidalLinear`, `Monoidal.induced`, `Monoidal.fromInducedMonoidal`,
-`Functor.Monoidal`, `Functor.ReflectsIsomorphisms`, `ModuleCat.equivalenceSemimoduleCat`.
+`Finite/Monoidal`, `Finite/Corestrict/Basic`, `Finite/Abelian`, `Finite/FiberFunctor`); Mathlib
+`Linear`, `Functor.Linear`, `MonoidalPreadditive`, `MonoidalLinear`, `Monoidal.induced`,
+`Monoidal.fromInducedMonoidal`, `Functor.Monoidal`, `Functor.ReflectsIsomorphisms`,
+`ModuleCat.equivalenceSemimoduleCat`.
 
 **Checks.**
 
@@ -653,10 +651,12 @@ algebra, that every algebra map from `H` to a commutative algebra factors unique
 and hence that, when `C` has right duals (so that `Coend(ω)` is a Hopf algebra, §2.3), the group
 functor of tensor automorphisms of `ω` is represented by `Coend(ω)_ab`:
 `Aut^⊗(ω) = Spec(Coend(ω)_ab)`. Prove that
-corestriction along `H → H_ab` is surjective in the sense of the Conventions (§6.1), so that
+corestriction along `H → H_ab` is surjective in the sense of the Conventions (by Tau Ceti's
+`CoalgHom.surjective_iff_forall_exists_mono_epi`, §6.1), so that
 `Rep(Aut^⊗(ω))` is generated under subquotients by the image of `C`.
 
-*Needs:* §§2.3, 1.2; Tau Ceti `Representation/Tannaka/{Monoidal,Reconstruction,Equivalence,
+*Needs:* §§2.3, 1.2; Tau Ceti `Finite/Corestrict/Surjective`,
+`Representation/Tannaka/{Monoidal,Reconstruction,Equivalence,
 GroupFunctor}`, `TauCeti.HopfIdeal`; Mathlib `Ideal.IsHopfIdeal`, `HopfAlgebra.Quotient`.
 Joyal–Street, §8, Proposition 3.
 
@@ -1052,16 +1052,18 @@ decomposition and semidirect products.
 
 For a coalgebra map `f : B → B'` over `k`, prove `injective_iff_full_and_subobject_closed`:
 `f` is injective exactly when `corestrict f` is full and its image is closed under subobjects in the
-strong sense; and `surjective_iff_forall_subquotient`: `f` is surjective exactly when every finite
-`B'`-comodule is a subquotient of a corestricted one (EGNO, Exercise 1.9.6, with surjectivity in
-the sense of the Conventions; for commutative Hopf algebras, Deligne–Milne, Proposition 2.21(b)).
-Prove the image
+strong sense. The surjectivity criterion is Tau Ceti's
+`CoalgHom.surjective_iff_forall_exists_mono_epi` (`Finite/Corestrict/Surjective`): `f` is
+surjective exactly when every finite `B'`-comodule is a subquotient of a corestricted one, with
+surjectivity in the sense of the Conventions (EGNO, Exercise 1.9.6; for commutative Hopf algebras,
+Deligne–Milne, Proposition 2.21(b)); this roadmap uses it and does not reprove it. Prove the image
 factorization: `corestrict f` factors as a surjective functor onto `Im(corestrict f) =
 FGComoduleCat k f(B)` followed by an injective one, corresponding to `B ↠ f(B) ↪ B'` (EGNO,
 Definition 1.8.18 and §6.3). Transport these statements to morphisms of fibered categories via
 §1.2.
 
-*Needs:* §§0.3, 1.2. EGNO, Exercise 1.9.6, Definition 1.8.18; Deligne–Milne, Proposition 2.21.
+*Needs:* §§0.3, 1.2; Tau Ceti `Finite/Corestrict/Surjective`. EGNO, Exercise 1.9.6, Definition
+1.8.18; Deligne–Milne, Proposition 2.21.
 
 **Checks.**
 
@@ -1076,7 +1078,7 @@ Definition 1.8.18 and §6.3). Transport these statements to morphisms of fibered
   `corestrict f`, so `corestrict f` is surjective in the sense of EGNO, Definition 1.8.3; but the
   two-dimensional comodule with coaction `v₀ ↦ v₀ ⊗ g`, `v₁ ↦ v₀ ⊗ x + v₁ ⊗ g` is not a
   subquotient of a corestricted one, and `f` is not surjective. The Conventions' notion is the one
-  for which `surjective_iff_forall_subquotient` holds.
+  for which Tau Ceti's `CoalgHom.surjective_iff_forall_exists_mono_epi` holds.
 
 ### 6.2 Tensor subcategories and sub-bialgebras
 
@@ -1202,7 +1204,8 @@ symmetric fiber functors on a neutral Tannakian category, prove that the identif
 MotivesAndAlgebraicCycles §6.6 is multiplicative for the product above, so that, by its §6.8,
 `Coend(ω₁, ω₂)` is the coordinate algebra of the torsor of tensor isomorphisms.
 
-*Needs:* §§2.3, 2.5, 4.2; MotivesAndAlgebraicCycles §§6.5, 6.6, 6.8. Ulbrich 1989; Schauenburg 1996.
+*Needs:* §§2.3, 2.5, 2.6, 4.2; MotivesAndAlgebraicCycles §§6.5, 6.6, 6.8. Ulbrich 1989;
+Schauenburg 1996.
 
 **Checks.**
 
@@ -1327,10 +1330,12 @@ It does not own:
 - **Monoidal forgetful functor and monoidal corestriction.** TemperleyLieb §8.2 owns the strong
   monoidal structure on `forget₂ (FGComoduleCat R H) (ModuleCat R)` and on
   `TauCeti.FGComoduleCat.corestrict` along bialgebra maps, for every bialgebra; §0.1 here uses them.
-  It also proves `Linear R`, `MonoidalPreadditive` and `MonoidalLinear R` on `FGComoduleCat R H` for
-  a commutative Hopf algebra `H`, which §0.1 here uses at `R = k`; §0.1 owns, over `k`, the
-  remaining cases the noncommutative reconstruction needs, those of a coalgebra (`Linear k`) or a
-  bialgebra (the two monoidal instances) that is not a commutative Hopf algebra.
+- **Linear structure and the surjectivity criterion.** Tau Ceti proves `Linear R` on
+  `FGComoduleCat R B` for every coalgebra (`Finite/Preadditive`) and `MonoidalPreadditive` and
+  `MonoidalLinear R` for every bialgebra (`Finite/FiberFunctor`), and the surjectivity criterion
+  for coalgebra maps, `CoalgHom.surjective_iff_forall_exists_mono_epi`
+  (`Finite/Corestrict/Surjective`); §§0.1 and 6.1 here use them. §0.1 owns only the `k`-linearity
+  of corestriction, §6.1 the injectivity criterion and the image factorization.
 - **Temperley–Lieb categories and tilting modules.** TemperleyLieb owns `TL(k, δ)`, its
   presentation and its universal property; QuantumGroupsAtRootsOfUnity owns `Tilt_q(sl₂)` and its
   equivalence with the Karoubi envelope of `TL(k, −[2]_q)`. §§2.6 and 7.3 consume them.
@@ -1377,9 +1382,13 @@ Mathlib at the pin of this repository's Lake manifest.
 - Comodules: `TauCeti.Comodule`, `TauCeti.ComoduleCat`, `TauCeti.FGComoduleCat` with
   `Finite/Abelian` (abelian over a field, exact forgetful functor), `Finite/Monoidal`,
   `Finite/RightRigid` (right duals for any Hopf algebra), `Finite/Symmetric`, `Finite/Rigid`
-  (commutative case), `Finite/Corestrict` (`TauCeti.FGComoduleCat.corestrict`),
-  `Finite/Preadditive`, `TauCeti.FGComoduleCat.homModule` (`Finite/Basic`, the module structure on
-  Hom spaces that §0.1 makes `k`-linear), `TauCeti.FGComoduleCat.incl`, `TauCeti.Comodule.coact`,
+  (commutative case), `Finite/Corestrict/Basic` (`TauCeti.FGComoduleCat.corestrict`),
+  `Finite/Corestrict/Surjective` (`CoalgHom.surjective_iff_forall_exists_mono_epi`, the
+  surjectivity criterion of §6.1), `Finite/Preadditive` (`TauCeti.FGComoduleCat.instLinear` and
+  the linearity of the forgetful functor to `ModuleCat`, for every coalgebra), `Finite/FiberFunctor`
+  (`TauCeti.FGComoduleCat.instMonoidalPreadditive`, `TauCeti.FGComoduleCat.instMonoidalLinear`,
+  for every bialgebra), `TauCeti.FGComoduleCat.homModule` (`Finite/Basic`, the module structure on
+  Hom spaces underlying `instLinear`), `TauCeti.FGComoduleCat.incl`, `TauCeti.Comodule.coact`,
   `TauCeti.Comodule.tensor`, `TauCeti.Comodule.dual`, `Comodule/Limits`, `Comodule/Abelian`.
 - Coefficients and finiteness: `TauCeti.Comodule.matrixCoefficient`,
   `TauCeti.Comodule.matrixCoefficientSubmodule` with
@@ -1446,8 +1455,6 @@ Mathlib at the pin of this repository's Lake manifest.
   `forget₂ (FGComoduleCat R H) (SemimoduleCat R)`, and its faithfulness; for a bialgebra map
   `f : H →ₐc[R] H'`, the strong monoidal structure with identity structure maps on
   `TauCeti.FGComoduleCat.corestrict f`, compatible with the forgetful functors and with composition;
-  for a commutative Hopf algebra `H` over `R`, the instances `Linear R`, `MonoidalPreadditive` and
-  `MonoidalLinear R` on `FGComoduleCat R H` and the `R`-linearity of the forgetful functor.
   Used in §0.1 and from there in Layers 2, 5 and 6 at `R = k`.
 - §2.6: the presentation theorem (the Temperley–Lieb category is generated as a monoidal category by
   the cup and the cap, subject to the snake and circle relations); §3.1a: TLCat.lift, the `R`-linear

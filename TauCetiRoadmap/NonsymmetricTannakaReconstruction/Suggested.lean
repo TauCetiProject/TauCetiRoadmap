@@ -11,7 +11,9 @@ import TauCeti.Algebra.Coalgebra.Comodule.Finite.RightRigid
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is README.md.
 This file states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each
-with `sorry`, together with the one definition they need, `CoquasitriangularStructure`.
+with `sorry`, together with the one definition they need, `CoquasitriangularStructure`. The
+surjectivity criterion of README §6.1 is not restated: it is Tau Ceti's
+`CoalgHom.surjective_iff_forall_exists_mono_epi`.
 
 Conventions (README, Conventions). A *fiber functor* on an essentially small `k`-linear
 abelian category `C` is a `k`-linear functor `ω : C ⥤ FGModuleCat k` that is faithful and
@@ -254,21 +256,6 @@ theorem injective_iff_full_and_subobject_closed (B B' : Type u) [AddCommGroup B]
           ∃ (Z : TauCeti.FGComoduleCat.{u, u, u} k B) (j : Z ⟶ X) (_ : Mono j)
             (e : (TauCeti.FGComoduleCat.corestrict f).obj Z ≅ Y),
             e.hom ≫ i = (TauCeti.FGComoduleCat.corestrict f).map j := by
-  sorry
-
-/-- A coalgebra map is surjective exactly when every finite comodule of the target is a
-quotient of a subobject of a corestricted comodule. Every object, not only every simple one,
-is required to be such a subquotient (README, Conventions). README §6.1; EGNO, Exercise 1.9.6,
-in that form; Deligne–Milne, Proposition 2.21(b), for commutative Hopf algebras. -/
-theorem surjective_iff_forall_subquotient (B B' : Type u) [AddCommGroup B]
-    [Module k B] [Coalgebra k B] [AddCommGroup B'] [Module k B'] [Coalgebra k B']
-    (f : B →ₗc[k] B') :
-    Function.Surjective f ↔
-      ∀ Y : TauCeti.FGComoduleCat.{u, u, u} k B',
-        ∃ (X : TauCeti.FGComoduleCat.{u, u, u} k B)
-          (S : TauCeti.FGComoduleCat.{u, u, u} k B')
-          (i : S ⟶ (TauCeti.FGComoduleCat.corestrict f).obj X) (p : S ⟶ Y),
-          Mono i ∧ Epi p := by
   sorry
 
 /-- **Closed-subgroup theorem.** Let `H` be a commutative Hopf algebra over a field, `D` an
