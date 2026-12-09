@@ -186,7 +186,7 @@ entrywise maximum is 1.
 For a square complex system let an exact vector c satisfy Ac=b. The same
 perturbation-and-enclosure statement holds over every normed field and is
 stated in that generality in `Suggested.lean`; ℂ is the case used here.
-The vector and matrix norms retain their sup and induced row-sum conventions. Supply
+Supply
 exact approximations A₀,b₀,R,c̃ and nonnegative bounds a,β,η₀,δ₀,s in the
 complex infinity vector and induced row-sum matrix norms:
 
