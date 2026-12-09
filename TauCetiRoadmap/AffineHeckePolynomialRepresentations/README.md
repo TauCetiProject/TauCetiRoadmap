@@ -153,7 +153,7 @@ p-adic irreducibility criteria with their stated group and parameter
 hypotheses. Those specializations and the full singular criterion are
 not reproposed; this section proves the displayed sufficient generic GLₙ
 locus by the explicit weight/intertwiner argument.
-*Needs:* §§1.2–1.3; native tensor products / scalar extension.
+*Needs:* §§1.2–1.3; §2.1 (centrality of Δ); native tensor products / scalar extension.
 
 ## Ownership and source translation
 
@@ -165,10 +165,10 @@ Laurent action, localized intertwiners and generic affine principal-series model
 consumes §§1.1–1.3. There is no incoming Macdonald or DAHA dependency. The SR.1.5 generic
 construction is an incoming supplier, and is distinguished from its p-adic
 specialization; this roadmap does not import SR.4 spherical comparisons.
-The SR.1.5 affine quotient still needs construction at the pinned library.
+The SR.1.5 affine quotient is not a declaration of the pinned library.
 Faithfulness as its representation, centre, principal series and localized
 intertwiners are downstream of that carrier. The native polynomial operator
-goals use existing carriers; their `sorry` statements specify pending proofs.
+goals use existing carriers; their `sorry` statements specify unproved targets.
 
 Macdonald's 2003 notation H uses the affine group W and Y-lattice; the
 X-lattice here is obtained by his dual-root-data correspondence, followed by
@@ -189,5 +189,7 @@ literal GLₙ presentation without these adapters.
   p. 935, [institutional source](https://doi.org/10.15083/00039616).
 - Main TypeAHeckeAlgebras §1.1, the native finite normalization and basis.
 
+## Authorship and sources
+
 Jin-Cheng Guu; the sol 6.1-assisted original roadmap campaign;
-AI-assisted follow-up; the Macdonald textbook cited above.
+AI-assisted follow-up; the Macdonald textbook and Kato paper cited above.
