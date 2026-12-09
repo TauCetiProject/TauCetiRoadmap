@@ -1245,17 +1245,20 @@ Proof route: [§2.50](#250-residual-potential-ordinary-automorphy-over-cm-fields
 
 For every prime p, including `p=2`, finite `K/ℚ_p`, finite `E/ℚ_p` with integers O and residue field k, `n≥1`, continuous `ρ̄:G_K→GL_n(k)` and crystalline character `ψ:G_K→O^×` whose reduction is `det ρ̄`: there are a finite extension `E′/E`, with integers `O′` and residue field `k′`, containing the image of every embedding `τ:K↪ℚ̄_p`, and a continuous `ρ:G_K→GL_n(O′)` with reduction `ρ̄⊗_k k′`, such that `ρ[1/p]` is crystalline, `det ρ=ψ`, and at every τ the n labelled Hodge–Tate weights of ρ are pairwise distinct. No residual irreducibility, Fontaine–Laffaille interval or ramification bound on K is assumed. The statement asserts neither potential diagonalizability of ρ (§2.1) nor membership in a prescribed component of the crystalline lifting ring.
 
-This is Böckle–Iyengar–Paškūnas's Proposition 2.7. Its absolutely irreducible case is their Proposition 2.6, and its proof, by induction on the Jordan–Hölder length of ρ̄, uses Emerton–Gee's Theorem 6.3.2. The target rests on these sources and is not derived from other sections of this roadmap.
+This is Böckle–Iyengar–Paškūnas's Proposition 2.7. Its absolutely irreducible case is their Proposition 2.6. The general case is proved by induction on the Jordan–Hölder length of ρ̄: after a finite extension of E, a sub and an absolutely irreducible quotient of ρ̄ are lifted by induction with crystalline determinants whose product is ψ, the two lifts are twisted by powers of `ε^{p−1}`, which is trivial modulo the maximal ideal, until their weights satisfy the hypothesis of the lifting theorem for extensions below, that theorem lifts ρ̄, and a twist by an unramified character trivial modulo the maximal ideal restores the determinant ψ. The target rests on these sources and on that theorem.
+
+The lifting theorem for extensions is also a target of this section (Emerton–Gee, Theorem 6.3.2). Let E contain the image of every τ. Let `ρ̄₁:G_K→GL_{d₁}(k)` have a crystalline lift `ρ₁:G_K→GL_{d₁}(O)` of regular labelled Hodge–Tate weights λ, and let `ᾱ:G_K→GL_a(k)` be absolutely irreducible with a crystalline lift `α:G_K→GL_a(O)` of labelled weights μ such that, at every τ, each weight of μ is at least one more than each weight of λ, and at some τ at least two more. Then every extension `0→ρ̄₁→ρ̄₂→ᾱ→0` of `k[G_K]`-modules lifts, after a finite extension `E′/E`, to an extension `0→ρ₁′→ρ₂→α→0` of `O′[G_K]`-modules in which `ρ₁′` is a crystalline lift of `ρ̄₁` of weights λ lying on the same irreducible component as ρ₁ of the crystalline lifting ring of `ρ̄₁` of that Hodge type; `ρ₂[1/p]` is then crystalline. Emerton–Gee prove it on that lifting ring. The weight hypothesis confines `Ext²_{G_K}(α,−)` of the universal lift to the special fibre, and the locus where its fibre dimension is at least r has codimension at least r+1 (their Theorem 6.1.1). That bound comes from the dimension theory of their moduli stacks of étale (φ,Γ)-modules, and its dimension count is the one for a regular Hodge type, which is why λ is regular. Those stacks and that bound are part of this target.
 
 **Checks.**
 
 - For `n=1`, `ρ̄=det ρ̄` and `ρ=ψ` is the lift; regularity is vacuous.
 - For `K=ℚ_p`, `ρ̄=1⊕ω̄⁻¹` with `ω̄` the mod p cyclotomic character, and `ψ=ε⁻¹`, the lift `1⊕ε⁻¹` is crystalline with weights `{0,1}` (`HT(ε)=−1`), regular, of determinant `ε⁻¹`.
 - At each τ the weights of ρ sum to the weight of ψ at τ, since `D_dR(det ρ)=∧ⁿD_dR(ρ)` with its filtration. For `n=2` and weight 0 at τ, `{0,0}` is excluded and `{1,−1}` is allowed; for every integer w a pair of distinct integers with sum w exists, so regularity never conflicts with the prescribed determinant.
+- In the lifting theorem for extensions the order of the weights cannot be reversed. Take `p≥5`, `K=ℚ_p`, `ρ̄₁=ρ₁=1`, `ᾱ=ω̄²` and `α=ε²`, so that the weight −2 of α lies below the weight 0 of `ρ₁`. A non-split extension of ᾱ by 1 exists, since `H¹(G_{ℚ_p},ω̄⁻²)` has dimension `1+h⁰(ω̄⁻²)+h⁰(ω̄³)=1`. A crystalline lift of 1 of weight 0 is an unramified `χ≡1`, and `H¹_f(G_{ℚ_p},χε⁻²)=0` because `H⁰=0` and `D_dR/Fil⁰=0` in weight +2. So no lift of that extension has crystalline `ρ₂`.
 
-([Böckle–Iyengar–Paškūnas](#reference-bipd-2022), Propositions 2.6–2.7, pp. 6–7, Proposition 2.7 on p. 7; [Emerton–Gee](#reference-emerton-gee-2023), Theorem 6.3.2, p. 165.)
+([Böckle–Iyengar–Paškūnas](#reference-bipd-2022), Propositions 2.6–2.7, pp. 6–7, Proposition 2.7 on p. 7; [Emerton–Gee](#reference-emerton-gee-2023), Theorem 6.1.1, p. 160, Lemma 6.3.1 and Theorem 6.3.2, p. 165, and the proof of Theorem 6.3.2, pp. 165–167.)
 
-*Needs:* PadicHodgeTheory §§3.3–3.6.
+*Needs:* PadicHodgeTheory §§3.3–3.6; LocalGaloisDeformationRings §3.4 (crystalline lifting rings of a fixed Hodge type, for the lifting theorem for extensions).
 
 ### Examples
 
@@ -3467,11 +3470,11 @@ Unless marked journal/published or otherwise, locators use the linked edition be
 
 ### Reference: bipd-2022
 
-- Gebhard Böckle, Ashwin Iyengar and Vytautas Paškūnas, [Zariski density of crystalline points](https://arxiv.org/pdf/2206.06944v1), arXiv:2206.06944v1 (2022); published in Proc. Natl. Acad. Sci. USA 120 (2023). Propositions 2.6–2.7 and Corollary 2.8, pp. 6–7; Theorem 3.3, p. 8; proof of Theorem 4.2, p. 10; Lemma 5.1 and Corollary 5.2, p. 11. Cited in the arXiv numbering and pagination.
+- Gebhard Böckle, Ashwin Iyengar and Vytautas Paškūnas, [Zariski density of crystalline points](https://arxiv.org/pdf/2206.06944v1), arXiv:2206.06944v1 (2022); published in Proc. Natl. Acad. Sci. USA 120 (2023). Propositions 2.6–2.7, pp. 6–7. Cited in the arXiv numbering and pagination.
 
 ### Reference: emerton-gee-2023
 
-- Matthew Emerton and Toby Gee, [Moduli stacks of étale (phi, Gamma)-modules and the existence of crystalline lifts](https://www.math.uchicago.edu/~emerton/pdffiles/moduli.pdf), author copy of Annals of Mathematics Studies 215 (2023). Theorem 1.2.2, p. 3; Definition 6.4.2 and Theorem 6.4.4(1), pp. 168–169.
+- Matthew Emerton and Toby Gee, [Moduli stacks of étale (phi, Gamma)-modules and the existence of crystalline lifts](https://www.math.uchicago.edu/~emerton/pdffiles/moduli.pdf), author copy of Annals of Mathematics Studies 215 (2023). Theorem 6.1.1, p. 160; Lemma 6.3.1 and Theorem 6.3.2, p. 165, with the proof of Theorem 6.3.2, pp. 165–167.
 
 [§2.5]: #25-weight-zero-lifting-on-a-specified-crystalline-component
 [§2.6]: #26-rank-two-potentially-semistable-lifting-over-a-cm-field
