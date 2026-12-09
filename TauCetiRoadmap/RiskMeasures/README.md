@@ -41,7 +41,9 @@ simplex.
 Layer 1 below sets up the axioms and acceptance sets. Layer 2, which uses it, proves the dual
 representations on a finite set and treats the entropic risk measure. Layer 3 defines Value at
 Risk through the upper quantile, and Layer 4, which uses Layer 3, treats Average Value at Risk.
-Layers 3 and 4 do not use Layers 1 and 2.
+Layers 3 and 4 do not use Layers 1 and 2. Layer 5 joins the two parts on a finite set: Value at
+Risk and Average Value at Risk as risk measures in the sense of Layer 1, and the probability
+measures of zero penalty for Average Value at Risk.
 
 ## Conventions
 
@@ -50,11 +52,11 @@ Layers 3 and 4 do not use Layers 1 and 2.
   `ρ(X + m) = ρ(X) − m` and monotonicity reads `X ≤ Y ⇒ ρ(Y) ≤ ρ(X)`. A position is acceptable
   when `ρ(X) ≤ 0`. Losses `L = −X`, used by Rockafellar and Uryasev, are translated at each
   locator. Expected losses are written `E_Q[−X]`.
-- **Order.** In Layers 1 and 2 monotonicity is for the pointwise order on all functions
+- **Order.** In Layers 1, 2 and 5 monotonicity is for the pointwise order on all functions
   `Ω → ℝ`; no reference measure enters the axioms, so a probability measure that charges some
   points with mass zero plays no role there. In Layers 3 and 4 the statements use almost sure
   order under the probability measure `P`, which is weaker as a hypothesis.
-- **Finite sets.** Layers 1 and 2 state their theorems on a finite type `Ω` where they need it.
+- **Finite sets.** Layers 1, 2 and 5 state their theorems on a finite type `Ω` where they need it.
   Probability measures on `Ω` are Mathlib's `ProbabilityMeasure Ω` for the discrete σ-algebra
   (`DiscreteMeasurableSpace Ω`), so that every position is measurable and `E_Q[−X]` is the
   Bochner integral `∫ ω, -X ω ∂Q`, a finite sum. An empty `Ω` carries no monetary risk measure,
@@ -105,6 +107,8 @@ Schied allow the value `+∞`; here risk measures are real valued.
 - For a monetary `ρ`, `ρ(X) = inf {m | X + m ∈ acceptanceSet ρ}`, and the infimum is attained
   at `m = ρ(X)` (Föllmer–Schied, (3.1)).
 
+*Needs:* Mathlib `Antitone`, `ConvexOn`.
+
 **Checks.**
 - The worst-case measure `ρ(X) = −min_ω X(ω)` on a finite nonempty `Ω` is coherent. With the
   opposite sign convention `ρ(X + m) = ρ(X) + m` (losses), the same formula would fail:
@@ -115,8 +119,6 @@ Schied allow the value `+∞`; here risk measures are real valued.
 - `ρ(X) = E_P[−X] + σ_P(X)`, the mean-plus-standard-deviation rule, is cash invariant, convex and
   positively homogeneous but not monotone: with `P = (9/10, 1/10)`, `X = (0, 0) ≤ Y = (0, 10)`
   while `ρ(Y) = −1 + 3 = 2 > 0 = ρ(X)`.
-
-*Needs:* Mathlib `Antitone`, `ConvexOn`.
 
 ### 1.2 Convexity and homogeneity through the acceptance set
 
@@ -137,6 +139,8 @@ For the cone: homogeneity maps acceptable positions to acceptable ones. Converse
 1.1; for `t = 0`, the constant `ρ(0)` is acceptable, so is `2 ρ(0)`, hence `ρ(0) ≤ 2 ρ(0)`, and
 `0` is acceptable, hence `ρ(0) ≤ 0`; so `ρ(0) = 0`.
 
+*Needs:* 1.1; Mathlib `ConvexOn.convex_le`.
+
 **Checks.**
 - The monetary hypothesis is needed: on a one-point `Ω`, `ρ(x) = −x²` has acceptance set all of
   `ℝ`, which is convex, while `ρ` is not convex; and `ρ(x) = x³` has acceptance set `(−∞, 0]`,
@@ -144,8 +148,6 @@ For the cone: homogeneity maps acceptable positions to acceptable ones. Converse
 - Convexity does not give homogeneity: `ρ(X) = −min X − 1` is a convex risk measure whose
   acceptance set `{min X ≥ −1}` is convex but not a cone (it contains `(−1, −1)` and not
   `2 • (−1, −1)`), and `ρ(0) = −1 ≠ 0 = 0 · ρ(0)`.
-
-*Needs:* 1.1; Mathlib `ConvexOn.convex_le`.
 
 ### 1.3 The risk measure of an acceptance set
 
@@ -169,6 +171,8 @@ of points of `A`.
 - For a monetary `ρ`, `riskMeasureOf (acceptanceSet ρ) = ρ` by 1.1, and `acceptanceSet ρ`
   satisfies the three hypotheses.
 
+*Needs:* 1.1, 1.2; Mathlib `closure`, `Real.sInf_empty`, `csInf_le`, `le_csInf`.
+
 **Checks.**
 - Each hypothesis is needed. For `A = ∅` the set of `m` is empty and `sInf ∅ = 0`, so
   `riskMeasureOf A (X + 1) = 0 ≠ −1`. For `A` the set of all positions on a nonempty `Ω` the set
@@ -179,8 +183,6 @@ of points of `A`.
   `X(n) = −n` no constant makes `X + m ≥ 0`, so `riskMeasureOf A X = 0 = riskMeasureOf A (X + 1)`.
 - The closure is needed: on a one-point `Ω`, `A = (0, ∞)` gives `riskMeasureOf A = −x` and
   acceptance set `[0, ∞) ≠ A`.
-
-*Needs:* 1.1, 1.2; Mathlib `closure`, `Real.sInf_empty`, `csInf_le`, `le_csInf`.
 
 ### Examples
 
@@ -204,8 +206,9 @@ Define `minimalPenalty ρ Q` for `Q : ProbabilityMeasure Ω` as the supremum in 
 measure `ρ` and every position `X`, `ρ(X)` is the greatest element of the set of values
 `E_Q[−X] − minimalPenalty ρ Q`, `Q` ranging over all probability measures on `Ω`
 (Föllmer–Schied, the definition of the minimal penalty and (4.2) on p. 4, with the strong form
-(4.6) on p. 4 for bounded measurable functions, of which this is the case of a finite set with
-the discrete σ-algebra; proved here).
+(4.6) on p. 4, which the source gives for bounded measurable functions under continuity from
+below (4.5); on a finite set with the discrete σ-algebra that continuity follows from the
+Lipschitz bound of 1.1, since a pointwise monotone limit there is uniform; proved here).
 
 - For a monetary `ρ`, `minimalPenalty ρ Q` equals the supremum over all `X` of
   `E_Q[−X] − ρ(X)` (Föllmer–Schied, p. 4), by cash invariance; it is never `⊥` and at least
@@ -229,6 +232,10 @@ biconjugation: with the pairing `⟨Y, X⟩ = ∑ Y(ω) X(ω)`, the conjugate of
 is also Tau Ceti's Fenchel–Moreau theorem `TauCeti.fenchelConjugate_flip_fenchelConjugate_eq`
 read through that identification.
 
+*Needs:* 1.1; Mathlib `ProbabilityMeasure`, `DiscreteMeasurableSpace`,
+`ConvexOn.exists_affine_le_of_lt`, `Convexity.StdSimplex`, `Convexity.StdSimplex.compactSpace`,
+`UpperSemicontinuousOn.exists_isMaxOn`.
+
 **Checks.**
 - For `ρ(X) = E_P[−X]` the minimal penalty is `0` at `P` and `+∞` at every `Q ≠ P`: on two points
   with `P = (1/2, 1/2)` and `Q = (1/3, 2/3)`, `Y = (1, −1)` is acceptable and
@@ -240,10 +247,6 @@ read through that identification.
   while for `E_P[−X]` every `Q ≠ P` has penalty `+∞`. No real-valued `α` represents `E_P[−X]`:
   for `Q ≠ P` the representation would need `E_Q[−X] − E_P[−X] ≤ α(Q)` for every `X`, and the
   left side is unbounded (it is `c/3` for `X = cY` in the first Check).
-
-*Needs:* 1.1; Mathlib `ProbabilityMeasure`, `DiscreteMeasurableSpace`,
-`ConvexOn.exists_affine_le_of_lt`, `Convexity.StdSimplex`, `Convexity.StdSimplex.compactSpace`,
-`UpperSemicontinuousOn.exists_isMaxOn`.
 
 ### 2.2 Coherent risk measures
 
@@ -265,6 +268,8 @@ invariance, homogeneity and subadditivity pass through the supremum.
   set that represents `ρ`; it consists of the `Q` with `E_Q[−Y] ≤ ρ(Y)` for all `Y`, the set
   displayed in the proof of Artzner–Delbaen–Eber–Heath, Proposition 4.1.
 
+*Needs:* 1.1, 1.2, 2.1; Mathlib `csSup_le`, `le_csSup`.
+
 **Checks.**
 - The worst-case measure `−min X` is represented by all probability measures; it is not a
   function of the law under a `P` that charges a point with mass zero: with `P = (1, 0)`,
@@ -272,9 +277,6 @@ invariance, homogeneity and subadditivity pass through the supremum.
   here use the pointwise order, under which this is allowed.
 - Nonemptiness of `𝒬` is needed: for `𝒬 = ∅` the formula gives `sSup ∅ = 0` for every `X`, and
   `ρ(0 + 1) = 0 ≠ −1`.
-- For `𝒬 = {Q | t·Q ≤ P}` the formula is Average Value at Risk (4.3).
-
-*Needs:* 1.1, 1.2, 2.1; Mathlib `csSup_le`, `le_csSup`.
 
 ### 2.3 The entropic risk measure
 
@@ -295,6 +297,11 @@ every `Q`, with equality at the Gibbs measure `P.tilted (−βX)` by
 constant so that `βX ≥ 0`, using cash invariance) and `InformationTheory.klDiv_self`; so `ρ` is a
 supremum of affine functions of `X`.
 
+*Needs:* 1.1, 2.1; Mathlib `InformationTheory.klDiv`, `MeasureTheory.Measure.tilted`,
+`InformationTheory.klDiv_self`; Tau Ceti `TauCeti.klDiv_eq_iSup_integral_sub_log_integral_exp`,
+`TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`,
+`TauCeti.klDiv_tilted_neg_add_ofReal_neg_log`.
+
 **Checks.**
 - On `P = (1/2, 3/10, 1/5, 0)` with `β ∈ {1/2, 1, 3}`, the position `X* = −β⁻¹ log(Q/P)` on the
   first three points gives `E_Q[−X*] − ρ(X*) = KL(Q‖P)/β` for `Q = (1/4, 1/4, 1/2, 0)` and
@@ -312,15 +319,10 @@ supremum of affine functions of `X`.
 - Finiteness is needed: on `ℕ` with `P{n} = 2^(−n−1)` and `X(n) = −n`, `exp(−X)` is not
   integrable, the Bochner integral is `0` and `log 0 = 0`, so `ρ(X) = 0 = ρ(X + 1)`.
 
-*Needs:* 1.1, 2.1; Mathlib `InformationTheory.klDiv`, `MeasureTheory.Measure.tilted`,
-`InformationTheory.klDiv_self`; Tau Ceti `TauCeti.klDiv_eq_iSup_integral_sub_log_integral_exp`,
-`TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`,
-`TauCeti.klDiv_tilted_neg_add_ofReal_neg_log`.
-
 ### Examples
 
 The expectation, the worst-case measure and the entropic risk measure with their minimal
-penalties; Average Value at Risk on a finite set as the supremum over `{Q | t·Q ≤ P}`.
+penalties.
 
 ### Dependencies
 
@@ -339,18 +341,21 @@ Definition 3.3, which uses the upper quantile; Acerbi–Tasche, Definitions 2.1 
 Prove `valueAtRisk_monotone_cash_homogeneous`: for a probability measure `P` on any measurable
 space and `0 < t < 1`, on almost everywhere measurable positions, `X ≤ Y` almost surely implies
 `VaR_t(Y) ≤ VaR_t(X)`, `VaR_t(X + m) = VaR_t(X) − m`, and `VaR_t(cX) = c VaR_t(X)` for `c ≥ 0`
-(Artzner–Delbaen–Eber–Heath, the sentence after Definition 3.3; Föllmer–Schied, p. 3; proved
-here).
+(Artzner–Delbaen–Eber–Heath, the sentence after the two Remarks that follow Definition 3.3;
+Föllmer–Schied, p. 3; proved here).
 
-- For `0 < t < 1`, `valueAtRisk (P.map X) t = inf {m | P[X + m < 0] ≤ t}`, the form of
-  Föllmer–Schied, p. 3, by Tau Ceti's `MeasureTheory.Measure.le_upperQuantile_iff`.
-- On a finite `Ω` with the discrete σ-algebra the three properties say that
-  `X ↦ valueAtRisk (P.map X) t` is a monetary risk measure that is positively homogeneous.
+- For `0 < t < 1` and an almost everywhere measurable `X`,
+  `valueAtRisk (P.map X) t = inf {m | P[X + m < 0] ≤ t}`, the form of Föllmer–Schied, p. 3, by
+  Tau Ceti's `MeasureTheory.Measure.le_upperQuantile_iff`.
 
 Route: an almost sure inequality gives `P[Y < x] ≤ P[X < x]` for every `x`, and
 `le_upperQuantile_iff` turns it into the comparison of upper quantiles. Cash invariance and
 homogeneity for `c > 0` are Tau Ceti's `TauCeti.Probability.upperQuantile_map_affine_pos`; for
 `c = 0` the law is `δ_0` and both sides are `0`.
+
+*Needs:* Tau Ceti `MeasureTheory.Measure.upperQuantile`,
+`MeasureTheory.Measure.le_upperQuantile_iff`, `TauCeti.Probability.upperQuantile_map_affine_pos`;
+Mathlib `Measure.map`, `ProbabilityTheory.cdf`.
 
 **Checks.**
 - The upper quantile is the right one: for `X = ±1` with probability `1/2` each and `t = 1/2`,
@@ -363,10 +368,6 @@ homogeneity for `c > 0` are Tau Ceti's `TauCeti.Probability.upperQuantile_map_af
 - Measurability is needed: with the trivial σ-algebra on two points, `X = (0, 1)` is not
   measurable, `P.map X = 0`, the upper quantile of the zero measure at `t < 1` is `0`, and
   `VaR_t(X + m) = 0 ≠ −m`.
-
-*Needs:* Tau Ceti `MeasureTheory.Measure.upperQuantile`,
-`MeasureTheory.Measure.le_upperQuantile_iff`, `TauCeti.Probability.upperQuantile_map_affine_pos`;
-Mathlib `Measure.map`, `ProbabilityTheory.cdf`.
 
 ### 3.2 Value at Risk is not subadditive
 
@@ -381,13 +382,13 @@ Route: take `P` the product of two laws on `Fin 2` giving `1` the mass `t`, `X =
 likewise `VaR_t(Y) = 0`. For the sum, `F(−2) = t² < t < 2t − t² = F(−1)`, so the upper quantile
 is `−1` and `VaR_t(X + Y) = 1`.
 
+*Needs:* 3.1; Mathlib `Measure.prod`, `Measure.dirac`.
+
 **Checks.**
 - At `t = 1/4`: `F_{X+Y}(−2) = 1/16` and `F_{X+Y}(−1) = 7/16 > 1/4`, so `VaR(X + Y) = 1 > 0`.
 - `t > 0` is needed: at `t = 0` on a finite space Value at Risk is minus the least value taken
   with positive probability, which is subadditive.
 - `t < 1` is needed: for `t ≥ 1` Value at Risk is the junk value `0`.
-
-*Needs:* 3.1; Mathlib `Measure.prod`, `Measure.dirac`.
 
 ### Examples
 
@@ -405,8 +406,8 @@ Tau Ceti `MeasureTheory.Measure.upperQuantile`, `MeasureTheory.Measure.le_upperQ
 ### 4.1 Definition and the Rockafellar–Uryasev formula
 
 Define `averageValueAtRisk μ t = t⁻¹ ∫_(0, t) valueAtRisk μ s ds` (Föllmer–Schied, (2.1), p. 3;
-Acerbi–Tasche, Definition 2.6 and Proposition 3.2 with (3.3), pp. 5–6, where it is called
-Expected Shortfall). Prove `isLeast_averageValueAtRisk`: for a probability measure `μ` on `ℝ`
+Acerbi–Tasche, Definition 2.6, p. 5, and Proposition 3.2, p. 6, with (3.3), p. 7, where it is
+called Expected Shortfall). Prove `isLeast_averageValueAtRisk`: for a probability measure `μ` on `ℝ`
 with `x ↦ max(−x, 0)` integrable and `0 < t < 1`,
 
     averageValueAtRisk μ t = min_z (z + t⁻¹ ∫ max(−x − z, 0) dμ(x)),
@@ -421,8 +422,8 @@ which is all the route below uses, so it is wider than the proved statements of 
 - The two quantiles differ at countably many levels only, so the integral is unchanged with the
   lower quantile; with Tau Ceti's inverse transform sampling this gives
   `averageValueAtRisk μ 1 = −∫ x dμ` for an integrable law (`setIntegral_quantile_eq_integral`).
-- `valueAtRisk μ t ≤ averageValueAtRisk μ t`, since `s ↦ −q⁺(s)` is antitone
-  (Rockafellar–Uryasev, Corollary 7, p. 12).
+- For `0 < t < 1` and `x ↦ max(−x, 0)` integrable, `valueAtRisk μ t ≤ averageValueAtRisk μ t`,
+  since `s ↦ −q⁺(s)` is antitone on `(0, t]` (Rockafellar–Uryasev, Corollary 7, p. 12).
 
 Route: `g(z) = z + t⁻¹ E[(−X − z)⁺]` is finite and convex, with right derivative
 `1 − t⁻¹ P[X < −z]` and left derivative `1 − t⁻¹ P[X ≤ −z]`; it is minimal exactly where
@@ -433,6 +434,11 @@ transform sampling (`MeasureTheory.Measure.map_quantile_volume_Ioo`) writes
 over `(0, t)`. Only the negative part enters: `max(−x − z, 0) ≤ max(−x, 0) + |z|`, so `g` is
 finite, and on `(0, t)` the lower quantile is at most `q⁻(t)` while its negative part is
 integrable over `(0, 1)` by inverse transform sampling, so the level integral is finite.
+
+*Needs:* 3.1; Tau Ceti `MeasureTheory.Measure.quantile`, `MeasureTheory.Measure.quantile_le_iff`,
+`MeasureTheory.Measure.le_upperQuantile_iff`, `MeasureTheory.Measure.map_quantile_volume_Ioo`,
+`MeasureTheory.Measure.setIntegral_quantile_eq_integral`,
+`MeasureTheory.Measure.quantile_le_upperQuantile`.
 
 **Checks.**
 - For `X = ±1` with probability `1/2` and `t = 1/2`: `averageValueAtRisk = 1`, `g(z) = 1` on
@@ -448,11 +454,6 @@ integrable over `(0, 1)` by inverse transform sampling, so the level integral is
   weights in `{1, 2, 3}`, at the levels `i/12` and at every cumulative level, confirms the
   minimum, the interval of minimizers and `VaR ≤ AVaR` (9680 cases).
 
-*Needs:* 3.1; Tau Ceti `MeasureTheory.Measure.quantile`, `MeasureTheory.Measure.quantile_le_iff`,
-`MeasureTheory.Measure.le_upperQuantile_iff`, `MeasureTheory.Measure.map_quantile_volume_Ioo`,
-`MeasureTheory.Measure.setIntegral_quantile_eq_integral`,
-`MeasureTheory.Measure.quantile_le_upperQuantile`.
-
 ### 4.2 Average Value at Risk is coherent
 
 Prove `averageValueAtRisk_coherent`: for a probability measure `P` on any measurable space and
@@ -462,13 +463,12 @@ monotonicity, that of the smaller position, which bounds that of the larger),
 `c ≥ 0` and subadditive (Acerbi–Tasche, Proposition 3.1, p. 5, with its Appendix for
 subadditivity; Rockafellar–Uryasev, Corollary 12, p. 18; Föllmer–Schied, p. 3).
 
-- On a finite `Ω` with the discrete σ-algebra, `X ↦ averageValueAtRisk (P.map X) t` is a coherent
-  risk measure in the sense of 1.1 for `0 < t ≤ 1`; at `t = 1` it is `E_P[−X]`.
-
 Route: monotonicity and the affine rules come from 3.1 integrated over the levels. Subadditivity
 from 4.1: if `z₁` and `z₂` attain the minimum for `X` and `Y`, then
 `(−X − Y − z₁ − z₂)⁺ ≤ (−X − z₁)⁺ + (−Y − z₂)⁺`, so the objective for `X + Y` at `z₁ + z₂` is at
 most the sum.
+
+*Needs:* 3.1, 4.1.
 
 **Checks.**
 - Exact rational computation of `AVaR_t(X + Y) ≤ AVaR_t(X) + AVaR_t(Y)` for all positions with
@@ -481,8 +481,6 @@ most the sum.
   `(0, 1)` is not integrable, so `AVaR_1(X) = 0 = AVaR_1(X + 1)`. `t > 0` is needed since
   `AVaR_0 ≡ 0`. Measurability is needed as in 3.1, since `P.map X = 0` gives `AVaR_t = 0`.
 
-*Needs:* 3.1, 4.1.
-
 ### 4.3 The dual representation
 
 Prove `isGreatest_integral_averageValueAtRisk`: for a probability measure `P` on any measurable
@@ -491,11 +489,11 @@ greatest value of `E_Q[−X]` over the probability measures `Q` with `t·Q ≤ P
 (Föllmer–Schied, (5.5), p. 6, for bounded positions; proved here).
 
 Route: for such `Q`, `E_Q[−X] = z + E_Q[−X − z] ≤ z + t⁻¹ E_P[(−X − z)⁺]` for every `z`, and 4.1
-gives the bound for `t < 1`; for `t = 1`, `Q = P`. Equality holds at the `Q` with density
-`t⁻¹(1_{X < q} + κ 1_{X = q})` with respect to `P`, where `q = q⁺(t)` and
+gives the bound for `t < 1`; for `t = 1`, `Q = P`. For `t < 1`, equality holds at the `Q` with
+density `t⁻¹(1_{X < q} + κ 1_{X = q})` with respect to `P`, where `q = q⁺(t)` and
 `κ = (t − P[X < q]) / P[X = q]` when `P[X = q] > 0`, `κ = 0` otherwise.
 
-- On a finite `Ω`, 2.2 applies, and the set `{Q | t·Q ≤ P}` is the set of zero minimal penalty.
+*Needs:* 4.1; Mathlib `ProbabilityMeasure`, `Measure.withDensity`.
 
 **Checks.**
 - Exact computation on a three-point space, for every position with values in `{−2, −1, 0, 3}`,
@@ -509,8 +507,6 @@ gives the bound for `t < 1`; for `t = 1`, `Q = P`. Equality holds at the `Q` wit
   `E_P[X] = ∞`; `Q = P` qualifies at `t = 1/2`, its Bochner integral is the junk value `0`, and
   `0` exceeds `AVaR_(1/2)(X) ≤ −1`.
 
-*Needs:* 4.1; Mathlib `ProbabilityMeasure`, `Measure.withDensity`.
-
 ### Examples
 
 The symmetric two-point law and the exponential law of 4.1; the greedy maximizer of 4.3 on a
@@ -523,6 +519,64 @@ Layer 3; Tau Ceti `MeasureTheory.Measure.quantile`, `MeasureTheory.Measure.quant
 `MeasureTheory.Measure.setIntegral_quantile_eq_integral`,
 `MeasureTheory.Measure.quantile_le_upperQuantile`; Mathlib `ProbabilityMeasure`,
 `Measure.withDensity`.
+
+## Layer 5: risk measures of a law on a finite set
+
+Throughout, `Ω` is finite with `MeasurableSpace Ω` and `DiscreteMeasurableSpace Ω`, and `P` is a
+probability measure on `Ω`. Every position is then measurable, bounded and integrable, so the
+hypotheses of 3.1, 4.2 and 4.3 hold for every position, and the risk measures below are defined
+on all functions `Ω → ℝ`, as in Layer 1.
+
+### 5.1 Value at Risk and Average Value at Risk as risk measures
+
+- For `0 < t < 1`, `X ↦ valueAtRisk (P.map X) t` is a monetary risk measure in the sense of 1.1
+  that is positively homogeneous.
+- For `0 < t ≤ 1`, `X ↦ averageValueAtRisk (P.map X) t` is a coherent risk measure in the sense
+  of 1.1; at `t = 1` it is `X ↦ E_P[−X]`.
+- For `0 < t ≤ 1`, the probability measures `Q` on `Ω` with
+  `minimalPenalty (fun X => averageValueAtRisk (P.map X) t) Q ≤ 0` are exactly those with
+  `t·Q ≤ P`, so the representation of 2.2 for Average Value at Risk is the one of 4.3.
+
+Route: pointwise order implies almost sure order, so the three properties of 3.1 make Value at
+Risk monetary and positively homogeneous. For Average Value at Risk and `t < 1`, 4.2 gives a
+monetary, positively homogeneous and subadditive functional, which is coherent by 1.1. For every
+`0 < t ≤ 1`, 4.3 writes it as the supremum of `E_Q[−X]` over `{Q | t·Q ≤ P}`, a set that contains
+`P`, so `isCoherent_sSup_integral` (2.2) also gives coherence; at `t = 1` that set is `{P}`. For
+the third statement, a `Q` with `t·Q ≤ P` has `E_Q[−Y] ≤ averageValueAtRisk (P.map Y) t` for
+every `Y` by 4.3, hence minimal penalty at most `0` (2.2). Conversely, for a point `ω` with
+`p = P{ω}`, the law of `Y = −1_{ω}` gives `valueAtRisk (P.map Y) s = 1` for `0 < s < p` and `0`
+for `p ≤ s < 1`, so `averageValueAtRisk (P.map Y) t = min(p, t)/t`; a `Q` of minimal penalty at
+most `0` has `Q{ω} = E_Q[−Y] ≤ min(p, t)/t ≤ p/t`, which is `t·Q ≤ P`.
+
+*Needs:* §1.1, §2.1, §2.2, §3.1, §4.2, §4.3.
+
+**Checks.**
+- The ranges are needed. At `t = 1` the upper quantile is the junk value `0` (Conventions), so
+  `valueAtRisk (P.map X) 1 = 0` for every `X`, which is not cash invariant, while Average Value
+  at Risk at level `1` is `E_P[−X]`: for `X ≡ 1` they are `0` and `−1`. For
+  `𝒬 = {Q | t·Q ≤ P}`, the formula `X ↦ sSup {E_Q[−X] | Q ∈ 𝒬}` of 2.2 is Average Value at Risk
+  only for `0 < t ≤ 1`: at `t = 0` every `Q` qualifies and the formula is the worst-case measure,
+  `−1` at `X ≡ 1`, while `averageValueAtRisk (P.map X) 0 = 0`; at `t = 2` no `Q` qualifies and
+  the formula gives `sSup ∅ = 0`, while at `X ≡ 1`, where Value at Risk is `−1` at the levels
+  below `1` and `0` from `1` on, `averageValueAtRisk (P.map X) 2 = 2⁻¹ · (−1) = −1/2`.
+- On two points with `P = (1/2, 1/2)` and `t = 1/2`, every probability measure has `t·Q ≤ P`,
+  and Average Value at Risk is the worst-case measure: for `X = (a, b)` with `a ≤ b`,
+  `valueAtRisk (P.map X) s = −a` for `0 < s < 1/2`, so `averageValueAtRisk (P.map X) (1/2) = −a`.
+- On two points with `P = (1/4, 3/4)` and `t = 1/2`, the position `Y = (−1, 0)` has
+  `averageValueAtRisk (P.map Y) (1/2) = (1/4)/(1/2) = 1/2`, so a `Q` of minimal penalty at most
+  `0` has `Q{ω₁} ≤ 1/2`, which is `t·Q ≤ P` at the first point; at the second it holds for every
+  `Q`, since `3/4 ≥ 1/2`.
+
+### Examples
+
+Average Value at Risk on a finite set as the supremum over `{Q | t·Q ≤ P}`, and on the uniform
+two-point space at `t = 1/2` as the worst-case measure; Value at Risk as a monetary risk measure
+that is not coherent, by 3.2.
+
+### Dependencies
+
+Layer 1 (§1.1), Layer 2 (§§2.1–2.2), Layer 3 (§3.1) and Layer 4 (§§4.2–4.3); Mathlib
+`ProbabilityMeasure`, `DiscreteMeasurableSpace`.
 
 ## Scope and ownership
 
@@ -562,6 +616,14 @@ Boundaries with other roadmaps:
   laws is stated. MeansMajorizationAndDiscreteInequalities, Layer 6, owns
   the convex order on the line through stop-loss transforms; the stop-loss integrals of 4.1 are
   used here only inside the Rockafellar–Uryasev objective, and no order between laws is stated.
+- StochasticOrders, §4.1, owns the increasing convex order of integrable laws with its stop-loss
+  and quantile-integral forms. Its route uses, for an integrable law `ν`,
+  `∫_(p,1) Q_ν = min_w ((1 − p) w + ∫ max(y − w, 0) dν(y))`, with `Q_ν` the lower quantile.
+  Applied to the law of `−X` with `p = 1 − t`, whose lower quantile at `1 − s` is minus the upper
+  quantile of `X` at `s`, this is `t` times the value part of 4.1, for integrable laws. There it
+  is a step of a route, not a target; 4.1 states it for laws with integrable negative part,
+  together with the interval of minimizers, and no order between laws is stated here. Comonotone
+  sums are not treated here.
 - ConvexAnalysisAndDuality states in §2.1 the conjugacy of indicator and support functions on a
   real Hilbert space, and in §3.2 the max formula: on a real normed space, for a convex function
   finite and continuous at a point, the directional derivative there in a direction `d` is the
@@ -582,12 +644,12 @@ Boundaries with other roadmaps:
   indicator densities of 4.3. The statements here are for signed positions, any probability
   space and all densities, and are proved from Layer 3 and 4.1 without that roadmap.
 - UtilityRepresentationTheorems 4.1 defines certainty equivalents, `IsCertaintyEquivalent D u μ c`:
-  `c ∈ D` and `u c = ∫ x, u x ∂μ`. For a probability measure `P` on a finite `Ω`, `β > 0` and
-  every position `X`, `IsCertaintyEquivalent Set.univ (fun x => -Real.exp (-(β * x))) (P.map X) c`
-  holds exactly for `c = -entropicRisk P β X`, since `∫ exp(−βX) dP > 0`: the entropic risk
-  measure of 2.3 is minus the certainty equivalent of the law of `X` for the exponential utility
-  `x ↦ −exp(−βx)` on ℝ, which is unique as that utility is strictly increasing. Nothing of that
-  roadmap is used.
+  `c ∈ D` and `u c = ∫ x, u x ∂μ`. For a probability measure `P` on a finite `Ω` with the
+  discrete σ-algebra, `β > 0` and every position `X`,
+  `IsCertaintyEquivalent Set.univ (fun x => -Real.exp (-(β * x))) (P.map X) c` holds exactly
+  for `c = -entropicRisk P β X`, since `∫ exp(−βX) dP > 0`: the entropic risk measure of 2.3 is
+  minus the certainty equivalent of the law of `X` for the exponential utility `x ↦ −exp(−βx)`
+  on ℝ, which is unique as that utility is strictly increasing. Nothing of that roadmap is used.
 - DiscreteTimeFinance 3.2, `superhedging_duality`, states that on a finite `Ω` with measurable
   singletons, for a probability measure `P` and adapted discounted prices without arbitrage up to
   a horizon, the least superhedging price of a claim is the greatest of its means over the
@@ -655,13 +717,13 @@ Boundaries with other roadmaps:
 
 - Hans Föllmer and Alexander Schied, *Convex and coherent risk measures*, survey of October 8,
   2008, from the first author's page at Humboldt-Universität zu Berlin. Definitions 2.1–2.3,
-  equations (2.1), (3.1)–(3.5), (4.1)–(4.3), (4.6), (5.1), (5.5) and (5.6), with the page numbers
-  of that version. Its (5.5) is printed as an infimum of `E_Q[X]`; with (2.1) and (5.6) the
-  intended value is the supremum of `E_Q[−X]`, which is what 4.3 states.
+  equations (2.1), (3.1)–(3.5), (4.1)–(4.3), (4.5), (4.6), (5.1), (5.5) and (5.6), with the page
+  numbers of that version. Its (5.5) is printed as an infimum of `E_Q[X]`; with (2.1) and (5.6)
+  the intended value is the supremum of `E_Q[−X]`, which is what 4.3 states.
 - Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath, *Coherent measures of risk*,
   preprint of July 22, 1998, from the second author's page at ETH Zürich (published in
   Mathematical Finance 9, 1999). Axioms T, S, PH, M, Definitions 2.4 and 3.3, Propositions 2.1,
-  2.2 and 4.1, and the examples of §3.3, with the numbering of that preprint.
+  2.2, 3.1 and 4.1, and the examples of §3.3, with the numbering of that preprint.
 - Carlo Acerbi and Dirk Tasche, *On the coherence of Expected Shortfall*, arXiv:cond-mat/0104295,
   version 5 (May 2, 2002). Definitions 2.1, 2.2, 2.5 and 2.6, Propositions 3.1, 3.2 and 4.2,
   Corollary 4.3 and the remark after it, with the page numbers of that version.
