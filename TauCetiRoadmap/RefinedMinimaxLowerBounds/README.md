@@ -513,10 +513,10 @@ The definitions here are MathematicalStatisticsNonparametric's and this roadmap'
 - `TauCeti.klDiv_eq_sum_klFun_singleton`
   (`TauCeti/InformationTheory/KullbackLeibler/Finite.lean`): the divergence of finite measures
   on a finite space as a sum over points.
-- `MeasureTheory.etvDist_eq_two_mul_iSup_sub` (`TauCeti/MeasureTheory/Measure/TotalVariation.lean`):
+- `MeasureTheory.etvDist_eq_two_mul_iSup_sub` (`TauCeti/MeasureTheory/Measure/TotalVariation/Basic.lean`):
   for finite measures of equal mass, `etvDist μ ν = 2 * ⨆ A measurable, μ A - ν A`.
 - `TauCeti.Probability.categoricalMeasure`
-  (`TauCeti/Probability/Distributions/Categorical.lean`) on `StdSimplex ℝ≥0 ι`, with the
+  (`TauCeti/Probability/Distributions/Categorical/Basic.lean`) on `StdSimplex ℝ≥0 ι`, with the
   measurable structure `Convexity.StdSimplex.instMeasurableSpace`
   (`TauCeti/MeasureTheory/MeasurableSpace/StdSimplex.lean`).
 
