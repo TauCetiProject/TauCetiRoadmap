@@ -179,7 +179,8 @@ Paths are relative to the Mathlib repository at the pin.
 - `CategoryTheory.SimplicialCategory`, `CategoryTheory.EnrichedFunctor`, `CategoryTheory.GradedNatTrans`,
   `CategoryTheory.Center` (`Mathlib/CategoryTheory/Enriched/Basic.lean`, `…/Monoidal/Center.lean`),
   `CategoryTheory.EnrichedCategory.opposite`, `CategoryTheory.overEquivPresheafCostructuredArrow`, `Small`,
-  `Shrink`. **Check:** the simplicial natural transformations `F ⟶ G` are `GradedNatTrans (𝟙_ (Center SSet)) F G`;
+  `Shrink`. **Check:** the simplicial natural transformations `F ⟶ G` are `GradedNatTrans (𝟙_ (Center SSet)) F G`,
+  named `CenterUnitGradedNatTrans SSet F G` by EnrichedCategories §1.1.1;
   Mathlib's `EnrichedNatTrans F G` is a natural transformation `F.forget ⟶ G.forget` of the underlying ordinary
   functors, natural only on vertices of the morphism simplicial sets, and is not used.
 
@@ -239,6 +240,14 @@ statement with that label in its Part `P`.
   fibrant-cofibrant objects form a locally Kan simplicial category, and weak equivalences between them are
   simplicial homotopy equivalences (§2.1.10).
 - Part CylinderModelStructures, through Part CartesianFibrations Layer 4 only.
+
+### From EnrichedCategories
+
+The roadmap is [EnrichedCategories](../../EnrichedCategories/README.md); a citation `EnrichedCategories §X.Y.Z` is
+the statement with that label in it.
+
+- EnrichedCategories §1.1.1: `CenterUnitGradedNatTrans V F G`, the `V`-natural transformations, used for
+  `V = SSet` (§5.0).
 
 ### From earlier Parts
 
@@ -3251,8 +3260,9 @@ are Part LimitsAndKanExtensions Layer 8.
 ### 5.0 Prerequisites
 
 Simplicial categories are categories enriched over `SSet` (`CategoryTheory.SimplicialCategory`,
-`CategoryTheory.EnrichedFunctor SSet C D` for simplicial functors, `CategoryTheory.GradedNatTrans (𝟙_ (Center SSet))
-F G` for simplicial natural transformations `F ⟶ G`). Mathlib's `CategoryTheory.EnrichedNatTrans F G` is the
+`CategoryTheory.EnrichedFunctor SSet C D` for simplicial functors, `CenterUnitGradedNatTrans SSet F G`, that is
+`CategoryTheory.GradedNatTrans (𝟙_ (Center SSet)) F G` (EnrichedCategories §1.1.1), for simplicial natural
+transformations `F ⟶ G`). Mathlib's `CategoryTheory.EnrichedNatTrans F G` is the
 underlying ordinary natural transformation; passing to it is injective but not surjective, since `Δ[0]` does not
 separate simplicial sets. The homotopy coherent nerve `N^hc` in Kerodon's orientation, the conjugate `E^c` of a
 simplicial category `E` with `Hom_{E^c}(X, Y) = Hom_E(X, Y)ᵒᵖ`, its functoriality, the fact that `E^c` is locally
@@ -3280,7 +3290,8 @@ isomorphism, or if `E'` is a full simplicial subcategory of `QCat` and every `α
 between diagrams in an ∞-category that is an isomorphism at each vertex is an isomorphism of the functor ∞-category
 (Kerodon, Thm 4.4.4.4, tag 01DK).
 
-*Needs:* `CategoryTheory.GradedNatTrans`, `CategoryTheory.Center`; Part InfinityCategoryFoundations §1.0 (tags 00KS,
+*Needs:* `CategoryTheory.GradedNatTrans`, `CategoryTheory.Center`; EnrichedCategories §1.1.1; Part
+InfinityCategoryFoundations §1.0 (tags 00KS,
 00KZ, 00L4, 00LJ), §8.4 (tag 01DK).
 
 ### 5.1 The twisted arrow construction

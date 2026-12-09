@@ -1397,7 +1397,7 @@ source) a system of lifts exists by choice. The route: existence and uniqueness 
 property of `f̃_X`; functoriality by uniqueness.
 
 *Needs:* Mathlib `CategoryTheory.Functor.Fiber`, `CategoryTheory.Functor.IsStronglyCocartesian`,
-`CategoryTheory.IsHomLift`.
+`CategoryTheory.Functor.IsHomLift`.
 
 **2.2.2.** Prove that the transport functor of §2.2.1 does not depend on the system of lifts up to unique
 isomorphism (Kerodon, Warning 5.2.2.3, tag 01SC). If `{f̃_X}` and `{f̃′_X}` are two systems of strongly cocartesian

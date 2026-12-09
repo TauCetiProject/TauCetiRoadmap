@@ -30,7 +30,7 @@ Tau Ceti's `SSet.catInfty` by an isomorphism sending `C` to `Cᵒᵖ` (§2.0.1);
 Thin 2-simplices (Part InfinityCategoryFoundations §8.0), ∞-bicategories (§1.1.1) and the pith (§1.5.1) are
 prototyped here, with the Layer 1 headline §1.5.4.
 
-Not stated, because a carrier is absent from both Mathlib at the pin and Tau Ceti master:
+Not stated, because a carrier is absent from both Mathlib and Tau Ceti at the pins:
 * the homotopy coherent nerve in Kerodon's orientation and the conjugate of a simplicial category (Part
   InfinityCategoryFoundations §1.0), which is why `QC` and `QCObj` have `sorry` bodies; this blocks the
   ∞-bicategory `N^hc` of a simplicial category enriched in ∞-categories and its thin 2-simplices (§1.8.4, §1.8.6),
