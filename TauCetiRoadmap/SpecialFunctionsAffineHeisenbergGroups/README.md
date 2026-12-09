@@ -953,7 +953,7 @@ Boundaries:
 ### From Tau Ceti
 
 - `TauCeti.HeisenbergGroup` with `TauCeti.HeisenbergGroup.equivProd`
-  (`TauCeti/GroupTheory/SpecificGroups/Heisenberg.lean`): the Heisenberg group with
+  (`TauCeti/GroupTheory/SpecificGroups/Heisenberg/Basic.lean`): the Heisenberg group with
   `(x, y, z)(x', y', z') = (x + x', y + y', z + z' + x y')`. Used in 0.1, 0.2, 2.1, Layer 3.
 - `TauCeti.hermiteFunction`, `TauCeti.hermiteFunctionLp`, `TauCeti.hermiteHilbertBasis` and
   `TauCeti.coe_hermiteHilbertBasis` (`TauCeti/Analysis/SpecialFunctions/Hermite/Function/`): the

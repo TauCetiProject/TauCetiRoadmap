@@ -84,7 +84,7 @@ zero-counting tools of Layer 9: continuity of zeros in the parameters and the po
 the polynomials `M(−n, b, ·)`.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/Confluent/`, beside Tau Ceti's
-`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`, which this roadmap extends.
+`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean`, which this roadmap extends.
 
 ## How to read the build
 
@@ -1490,11 +1490,11 @@ The following are consumed with the hypotheses and conventions stated there.
 ### From Tau Ceti
 
 - **Regularized hypergeometric series.**
-  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean),
+  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean),
   the `HasSum` form of `𝐌`, and `Complex.regularizedHGFunCoeff_zero_singleton`.
 - **Real error function and lower incomplete Gamma function.** `TauCeti.Real.erf`,
-  `TauCeti.Real.erfc` (`TauCeti/Analysis/SpecialFunctions/Erf.lean`) and
-  `TauCeti.lowerIncompleteGamma` (`TauCeti/Analysis/SpecialFunctions/IncompleteGamma.lean`), the
+  `TauCeti.Real.erfc` (`TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean`) and
+  `TauCeti.lowerIncompleteGamma` (`TauCeti/Analysis/SpecialFunctions/IncompleteGamma/Basic.lean`), the
   real restrictions of the functions of SpecialFunctionsEiLiErfIncompleteGamma, for the real forms
   of 13.6.6 and 13.6.8 in 6.1.
 - **Residues.** The residue and the residue theorem

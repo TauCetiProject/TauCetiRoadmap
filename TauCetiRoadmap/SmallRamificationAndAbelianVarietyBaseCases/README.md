@@ -214,7 +214,9 @@ The normalized rational quantity in §1.1 is a specialization of these invariant
 Mathlib's `Representation.IsIrreducible`, composed with `Matrix.GeneralLinearGroup.toLin` on the
 natural module, supplies irreducibility. For `IsAbsolutelyIrreducible`, first extend the matrices
 through the native coefficient map to the algebraic closure, then apply this representation
-predicate.
+predicate. ArithmeticGaloisRepresentations §1.7 defines the same notion for a representation on a module,
+`ContinuousRep.IsAbsolutelyIrreducible`, in Burnside's form, with its equivalence with irreducibility
+over the algebraic closure.
 
 The group-scheme base-change functor is a functor on the existing finite locally free category. The
 exactness and point-action compatibilities needed by this roadmap are part of

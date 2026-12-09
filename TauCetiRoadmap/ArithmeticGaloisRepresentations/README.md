@@ -5347,7 +5347,7 @@ The following ownership boundaries locate the geometric and period-theoretic int
 | Serre's independence and Noot's specialization | NeronModelsAndSemistableAbelianVarieties §6.0 |
 | Finite-coefficient period functors, labelled Sen operators, character criteria, tensor-product strong irreducibility and Hodge–Tate lifts | FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.5 |
 | Finite-extension crystalline periods, fundamental sequences, fixed fields and realization predicates | FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a |
-| Completion, Galois action, normalized traces and topological period foundations | PadicPeriodRings §§1.1–1.5, 2, 4.1–4.3 |
+| Completion, Galois action, normalized traces and topological period foundations | PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 |
 
 Already in Mathlib, hence cited and not rebuilt: `Matrix.ProjectiveSpecialLinearGroup.rank_two_simple'`
 (simplicity of `PSL₂` over a field with more than three elements), `AlgHom.IsArithFrobAt` (arithmetic

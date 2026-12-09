@@ -2710,7 +2710,7 @@ both sides.
 ### 5.3 Period rings and the `p`-adic comparison at the residue prime
 
 Let `K` be a finite extension of `ℚ_p`, and `K₀` its maximal unramified subfield.
-Use PadicPeriodRings §§4.1–4.3's topological period carriers, invariant functors,
+Use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's topological period carriers, invariant functors,
 crystalline/semistable/de Rham predicates and canonical comparison maps.
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0's
 `finiteKPeriodComparison` identifies the finite-`K` crystalline/de Rham structures with
@@ -2741,7 +2741,7 @@ operator is `N_K = e_K N_p`. The additional comparisons are as follows.
   semilinear descent actions. The tensor ordering agrees through tensor symmetry and
   `finiteKPeriodComparison`; that comparison also identifies the crystalline/de Rham
   predicates and canonical maps used by `RaynaudPeriodComparison` and `PadicComparison`.
-  Use PadicPeriodRings §4.3's semistable predicate. Prove that this identification
+  Use PadicPeriodRings §7.3's semistable predicate. Prove that this identification
   respects §F.6's supplied tensor, dual, twist and filtered descent maps.
 - Identify the output with `FilteredPhiNModuleDD.weilDeligne` on those period modules,
   followed by the same transport of `N_p` to `N_K`. R07.4.27 states its interface for
@@ -2772,7 +2772,7 @@ The semilinear cancellation formula is the one in
 FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4.27 (Savitt 2005, §2.2, Definition 2.7,
 p. 6); its use on actual period modules here covers finite `K/ℚ_p` and all primes.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.6 (generic period-realization prefix);
-PadicPeriodRings §§4.1–4.3;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27;
 ArithmeticGaloisRepresentations §§2.4–2.5 (arithmetic adapters and local factors);
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`,
@@ -2907,7 +2907,7 @@ rather than dimension equalities. Prove naturality under finite extensions with
 `N = e N_p` and the corresponding logarithm branch, and descend the split comparison
 and admissibility through a finite unramified splitting extension as in Fontaine Exposé
 III §1.8.6, p. 135. *Needs:* `RaynaudFilteredRealization`; the shared period core and
-PadicPeriodRings §§4.1–4.3's `B_st`, `D_st`, predicates and canonical comparison maps;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's `B_st`, `D_st`, predicates and canonical comparison maps;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0's `finiteKPeriodComparison`;
 NoncommutativeAndEquivariantIwasawa §F.6's admissible tensor/dual and filtered descent
 comparisons, transported through `PadicWeilDeligneRealization`;
@@ -2959,7 +2959,7 @@ For the good abelian quotient `B`, retain the crystalline/de Rham bridge constru
 `RaynaudPeriodComparison`, including for ramified `K` and `p = 2`.
 *Needs:* 1.8, 1.10, 3.1, 3.10, 3.13, 3.14;
 `RaynaudFilteredRealization`, `RaynaudPeriodComparison`;
-PadicPeriodRings §§4.1–4.3 (period carriers, invariant functors and predicates);
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period carriers, invariant functors and predicates);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0;
 NoncommutativeAndEquivariantIwasawa §F.6 (admissible period-module comparisons and descent);
 `PadicWeilDeligneRealization` (normalization and filtered-module identification);
@@ -3322,7 +3322,7 @@ under the hypothesis; by the perfect pairing of 4.6 one may use `#Φ_A(k̄)` in 
 Layers 1, 3 and 4; ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
 §6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**;
 `AbelianSchemesAndArithmeticModuli:A3`, `A4.3`; EllipticCurves Layer 4;
-PadicPeriodRings §§4.1–4.3 (period rings, functors and predicates),
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period rings, functors and predicates),
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27,
 CrystallineCohomology CR.2.1, CR.2.3, CR.3.4 and
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`, for 5.3.
@@ -4355,7 +4355,7 @@ It leaves to other roadmaps, and consumes from them:
   comparison to global decomposition groups. Sections G.1–G.3 supply scheme compactifications,
   Nagata existence and common refinements (`Compactification`, `nagataCompactification`,
   `compactificationCommonRefinement`) for separated finite-type morphisms over qcqs bases.
-- **PadicPeriodRings**, §§1–2 and 4.1–4.3: completed algebraic closure with Galois action,
+- **PadicPeriodRings**, §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: completed algebraic closure with Galois action,
   Tate fixed points/twists, topological `B_cris`, `B_dR`, `B_st`, their invariant functors,
   canonical comparison maps, regularity and crystalline/semistable/de Rham predicates.
 - **NoncommutativeAndEquivariantIwasawa**, §F.6, generic period-realization prefix:
@@ -4528,7 +4528,7 @@ The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
 `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
-`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny.lean`, is the predicate that the underlying
+`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
 and 5.2 states `GoodIsogeny` for it.
 The model uniqueness and flat generic-fibre extensionality suppliers are in
@@ -4598,7 +4598,7 @@ a discrete valuation ring. All over an arbitrary discrete valuation ring unless 
 
 Layer 8's low-degree cup uses
 `TauCeti.ContCohomology.explicitCup11 : H1 G M →+ H1 G N →+ H2 G P` in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product.lean`.
+`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product/Basic.lean`.
 The input is a `G`-equivariant biadditive coefficient pairing `M →+ N →+ P`, with
 discrete coefficients in the Galois application. Section 4.12 uses it with the
 Weil pairing on `J[2]` and the class of `W[2]`; the target is the comparison with
@@ -4740,7 +4740,7 @@ These are mathematical dependency targets. Only the declarations in the Mathlib 
 Tau Ceti contracts above are asserted to exist at the pins; a carrier required from
 another roadmap is specified in this README and is not a Lean import or declaration.
 
-PadicPeriodRings §§1–2 and 4.1–4.3 supplies the completed algebraic closure, continuous
+PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supplies the completed algebraic closure, continuous
 Galois action, topological period carriers, invariant functors, canonical comparison maps,
 fixed fields, regularity and admissibility predicates. Here `B_cris`, `B_dR`, `B_st`,
 `D_cris`, `D_dR` and `D_st` denote those carriers and functors. Consume
