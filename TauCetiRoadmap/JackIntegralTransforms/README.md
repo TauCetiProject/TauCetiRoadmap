@@ -34,6 +34,11 @@ Prove polynomial cancellation, uniqueness, pairwise commutation and permutation
 equivariance. The commutation proof uses the rank-two reflection identities,
 not the commutation of ordinary partial derivatives alone. Construct the algebra
 map p↦p(D) from this commuting family and its symmetric-factor product rule.
+Extend the same formula to smooth functions on S_n-invariant open sets and
+to holomorphic functions on complex invariant open sets; the divided difference
+extends across x_i=x_j. Prove commutation and equivariance on these domains
+and the product rule for a symmetric factor. Laurent polynomials use the
+nonzero-coordinate domain; coordinate powers use the positive orthant.
 
 The native file defines `Poly`, `PolyFrac`, `embed`, `dunklFraction` and
 `DunklCondition` on existing carriers; `exists_unique_dunkl`, `dunkl_commute`
@@ -63,16 +68,16 @@ All denominators are positive. This roadmap owns these Jack-specific targets;
 the q,t Pieri theorem is not silently treated as a Jack theorem.
 
 Use J_λ=c_λP_λ and Stanley's norm/leading coefficient identities to adapt
-his one-row Pieri at r=1 (J_(1)=αp₁). Macdonald VI.10 gives the same
+his one-row Pieri at r=1 (J_(1)=p₁=e₁). Macdonald VI.10 gives the same
 hook norm/evaluation and normalization. Prove the monomial coefficients of
 P_λ are nonnegative for α>0 (Macdonald (10.15)); this positivity, together
 with the norm, gives the C-normalization and convergence bounds of §1.2.
 
 *Needs:* MacdonaldPolynomials §3 for the monic basis, regularity and positive
 pairing; finite partition arms/legs and symmetric-function specialization.
-Sources: Stanley1989 Theorems5.4,5.6,5.8,6.1 (printed94–98, with6.1's
+Sources: Stanley 1989 Theorems 5.4,5.6,5.8,6.1 (printed pp. 94–98, with6.1's
 proof following); Macdonald VI.10 (10.15)–(10.16),(10.20)–(10.22),
-printed379–381 (PDF390–392). Norm, evaluation and Pieri are owned here.
+printed pp. 379–381. Norm, evaluation and Pieri are owned here.
 
 ### 1.1b Nonsymmetric Jack proof inputs
 
@@ -91,23 +96,23 @@ Prove uniqueness and the following identities, extending to η∈ℤⁿ by shift
 - x_nD_n E_η=(η̄_n+k(n−1))E_η.
 - For η_i<η_(i+1), E_(s_iη)=d_i^η E_η+s_iE_η with the
   intertwiner scalar d_i^η=−k/(η̄_i−η̄_(i+1)). The gap is
-  nonzero under η_i<η_(i+1). Baker–Forrester Lemma2.1 writes the
+  nonzero under η_i<η_(i+1). Baker–Forrester Lemma 2.1 writes the
   eigenvalue gap δ_i,η at scale α=1/k; solving its lower-entry
-  formula gives precisely this sign. Their Lemma2.2 gives Φ.
+  formula gives precisely this sign. Their Lemma 2.2 gives Φ.
 - P_λ/P_λ(1)=1/n! Σ_σ E_η(σz)/E_η(1), for η⁺=λ.
 
 These are required proof inputs of §2.2, not an optional DAHA adapter.
 Every composition is generated from zero by Φ and increasing-entry swaps
-(Brennecken–Rösler Lemma3.4). This gives the induction for Theorem3.3.
+(Brennecken–Rösler Lemma 3.4). This gives the induction for Theorem 3.3.
 In its raising step η*=−η^R+p implies
 η̄*_n=p−η₁−k(n−j), where j−1=#{ℓ>1:η₁<η_ℓ}.
 Hence −μ−p+η̄*_n+k(n−1)=−(μ+η₁−k(j−1)), exactly the
 new Pochhammer factor. The printed p+η₁ on v2 page12 is a sign error;
-page11 also misprints k(n−1) as n−1 and calls Lemma3.1 a proposition.
+page11 also misprints k(n−1) as n−1 and calls Lemma 3.1 a proposition.
 
 *Needs:* 1.1,1.1a, composition dominance, permutation actions and Laurent
 polynomials. Source: Brennecken–Rösler v2 §3 definitions,(3.3),
-Lemma3.1, Lemma3.4, Theorem3.3 proof; Baker–Forrester1998 §2.
+Lemma 3.1, Lemma 3.4, Theorem 3.3 proof; Baker–Forrester 1998 §2.
 
 ### 1.2 Dunkl and Bessel kernels
 
@@ -121,6 +126,7 @@ Define J_k(z,x)=1/n! Σ_σ E_k(z,σx).
 
 For x in the positive orthant, a∈ℝⁿ and Re z≥a, prove
 |E_k(−z,x)|≤exp(−‖x‖₁ min_i a_i), also for J_k.
+Define L_k f(z)=∫_(0,∞)^n f(x)E_k(−z,x)ω_k(x)dx.
 For f locally integrable with respect to ω_k dx, if
 ∫|f(x)|E_k(−x,a)ω_k(x)dx<∞, prove L_k f is holomorphic on
 Re z>a and p(−D)L_k f=L_k(pf) for every polynomial p.
@@ -130,30 +136,35 @@ The local-integrability hypothesis excludes an uncontrolled singularity at 0.
 For Re μ>μ₀ and Re z_i>0, prove
 ∫ E_k(−z,x)Δ(x)^(μ−μ₀−1)ω_k(x)dx
 =Γ_n(k;μ·1)Δ(z)^(−μ).
-This general-z λ=0 formula is Rösler2020 Theorem5.2, not just its
+This general-z λ=0 formula is Rösler 2020 Theorem 5.2, not just its
 diagonal Laguerre specialization. Its proof uses the locally convergent Jack
 1F0 binomial formula Σ_λ[a]_λ^k C_λ(w)/|λ|!=Δ(1−w)^(−a),
-termwise integration near z=1, then holomorphic continuation. That binomial
-formula and domination estimate are explicit additional owned inputs here.
+termwise integration near z=1, then holomorphic continuation. The inserted Laguerre integral of §2.1a evaluates every Jack term; the
+binomial formula and domination estimate below justify the summation.
+The proof order is §2.1 → §2.1a → this transform → §2.2.
 Rösler's Γ_n omits d_n; the convention of this roadmap includes it.
 
 
-Construct the positive Dunkl pairing and the symmetric Jack expansion
+Define the real-polynomial Dunkl pairing [p,q]_k=(p(D)q)(0). Prove
+symmetry, positive definiteness for k>0 and Jack orthogonality of its
+S_n-invariant part (distinct partitions are orthogonal). This is distinct
+from the stable power-sum pairing of §1.1a. Prove the symmetric Jack expansion
 `J_k(z,x)=Σ_λ C_λ(z)C_λ(x)/(|λ|! C_λ(1^n))` with locally uniform convergence.
 The C-normalization is `Σ_(|λ|=m)C_λ(x)=p₁(x)^m`;
 `C_λ=u_λP_λ`, `u_λ=m!/∏_(s∈λ)(a(s)+1+k l(s))`.
 Prove this adapter from §1.1a and the supplied Jack basis, with positive nonzero
-C_λ(1^n). The coefficient of p₁^m in J_λ is1 (Macdonald (10.29));
+C_λ(1^n). The coefficient of p₁^m in J_λ is 1 (Macdonald (10.29));
 expanding p₁^m in the orthogonal basis with §1.1a's norm yields
 u_λ=α^m m!/c′_λ. Do not identify monic P, integral J and C normalizations.
 
 *Needs:* §1.1; MacdonaldPolynomials §3 for Jack polynomials, their positive
-specialization; §1.1a–1.1b; existing multivariate holomorphy and measure theory.
+specialization; §1.1a–1.1b; §2.1–2.1a for the general-z transform;
+existing multivariate holomorphy and measure theory.
 Kernel construction, bounds and Dunkl pairing are new obligations here.
-Sources: Opdam1993 Proposition6.7 for the normalized exponential kernel;
-Rösler1999 Theorems1.1–1.2, Proposition5.1, Corollary5.3
-for positivity/convex support; Rösler2020 §2, Lemma3.1, Lemma3.3,
-Example3.4 and Theorem5.2; Brennecken–Rösler Lemmas6.1–6.2.
+Sources: Opdam1993 Proposition 6.7 for the normalized exponential kernel;
+Rösler 1999 Theorems 1.1–1.2, Proposition 5.1, Corollary 5.3
+for positivity/convex support; Rösler 2020 §2, Lemma 3.1, Lemma 3.3,
+Example 3.4, Lemma 5.1 and Theorem 5.2; Brennecken–Rösler Lemmas 6.1–6.2.
 Use πx=x−(Σx_i/n)·1. Prove the type-A central adapter
 E_all(z,x)=exp((Σz_i)(Σx_i)/n)E_essential(πz,πx);
 the root/reflection part acts only on the sum-zero space.
@@ -168,7 +179,7 @@ choose A≥1 with A≥|a−k(j−1)| for all j; then |[a]_λ^k|≤(A)_d.
 The majorant Σ_d (A)_d/d! (Σ|w_i|)^d converges for Σ|w_i|<1.
 This supplies the binomial and domination inputs of the λ=0 transform.
 Source: Macdonald VI.10 Cauchy specialization (10.3)–(10.4),
-norm/evaluation (10.16),(10.20); Rösler2020 Theorem5.2 proof.
+norm/evaluation (10.16),(10.20); Rösler 2020 Theorem 5.2 proof.
 
 ## Layer 2: concrete integral-transform identities
 
@@ -180,14 +191,62 @@ For a,b∈ℂ with Re a>0, Re b>0, real k>0, and λ of length≤n, prove integra
 `=S_n(a,b,k) P_λ(1^n) [a+(n-1)k]_λ^k/[a+b+2(n-1)k]_λ^k`.
 
 Here S_n is the scalar Selberg product from SpecialFunctionsGamma §10.2.
-Prove the Jack insertion by its Pieri/differential recurrences and boundary
-estimates; the scalar λ=0 and column/Aomoto cases are consumed checks, not
-new foundations. The restriction k>0 gives a regular Jack index; the a,b domain is the
-complex holomorphic domain of the supplied Selberg formula. Source: Kadell's theorem as stated
-in Forrester–Warnaar (2.46), with Jack α=1/k.
+Use the following owned interlacing inputs for a dimension-induction proof;
+the one-box Pieri rule alone is not claimed to close the insertion argument.
+For 0<x₁<⋯<x_n and ℓ(λ)<n, put
+A_(λ,n,k)=∏_(i=1)^(n−1)Γ(λ_i+(n−i+1)k)/[Γ(λ_i+(n−i)k)Γ(k)].
+Prove the Okounkov–Olshanski formula
+P_λ(x)=A_(λ,n,k)∏_(i<j)(x_j−x_i)^(1−2k)
+·∫_(x₁<y₁<x₂<⋯<y_(n−1)<x_n)P_λ(y)
+  ∏_(i<j)(y_j−y_i)∏_(i,j)|y_i−x_j|^(k−1)dy.
+This is Warnaar Theorem 4, the q→1, t=q^k limit of Okounkov
+Theorem I (3.2); prove the limiting/intertwining and leading-coefficient
+argument here from the Jack characterization, with endpoint estimates.
+The normalization is the reciprocal beta product, not P_λ(1^n).
 
-*Needs:* supplied scalar Selberg/Aomoto and Gamma identities; supplied Jack
-basis; §1.1a for Jack Pieri/norm/evaluation; existing integrability and integration-by-parts APIs.
+Also prove the Dixon–Anderson interlacing integral for Re a_j>0:
+∫_(y≺x)∏_(i<j)(y_j−y_i)∏_(i,j)|y_i−x_j|^(a_j−1)dy
+=[∏_j Γ(a_j)/Γ(Σ_j a_j)]∏_(i<j)(x_j−x_i)^(a_i+a_j−1).
+A route is the positive-residue simplex change of variables for
+∏(z−y_i)/∏(z−x_j), its Vandermonde Jacobian and the Dirichlet integral.
+Apply it with outer points (0,y₁,…,y_(n−1),1) and exponents
+(a,k,…,k,b) after swapping the interlacing integrals. For the ordered
+chamber integral I_(λ,n), this gives the explicit dimension recurrence
+I_(λ,n)(a,b,k)=I_(λ,n−1)(a+k,b+k,k)
+·Γ(a)Γ(b)/Γ(a+b+(n−1)k)
+·∏_(i=1)^(n−1)Γ(λ_i+(n−i+1)k)/Γ(λ_i+(n−i)k).
+First remove λ_n by P_λ=Δ^λ_n P_(λ−λ_n·1) and shift a accordingly;
+then use the recurrence and the n=1 beta integral. Restore the chamber
+factor n! and §1.1a's principal evaluation to get the displayed formula.
+Prove absolute integrability/Fubini first, and continue in complex a,b.
+The scalar λ=0 and column/Aomoto cases are supplied checks. The restriction k>0 gives a regular Jack index; the a,b domain is the
+complex holomorphic domain of the supplied Selberg formula. Source: Kadell's theorem as stated
+in Forrester–Warnaar (2.46), with Jack α=1/k; Warnaar 2007
+Theorems 3–4 and the complete proof of Theorem 3; Okounkov 1997/1998
+§3, Theorem I (3.2) and Proposition 3.10 for the interlacing normalization.
+
+*Needs:* supplied scalar Selberg/Aomoto, Beta/Dirichlet and Gamma identities; supplied Jack
+basis; §1.1a for Jack norm/evaluation; the interlacing inputs constructed
+above; existing integrability, change-of-variables and Fubini APIs.
+
+### 2.1a Jack-inserted Laguerre integral
+
+For real k>0, Re μ>μ₀ and every partition λ with ℓ(λ)≤n, prove absolute
+convergence and
+∫_(0,∞)^n P_λ(x)e^(−Σx_i)Δ(x)^(μ−μ₀−1)ω_k(x)dx
+=Γ_n(k;μ·1)[μ]_λ^k P_λ(1^n).
+Deduce this from §2.1 with a=μ−μ₀ by y=x/b and real b→∞.
+Homogeneity contributes b^(−|λ|), the denominator Pochhammer is
+asymptotic to b^|λ|, and Gamma ratios satisfy Γ(b+x)/Γ(b+y)∼b^(x−y).
+Prove a uniform integrable majorant before dominated convergence, using
+(1−x/b)^(b−1)≤e^(−x/2) for b≥2 on 0≤x<b and a polynomial bound
+for P_λ; handle the Vandermonde and orthant boundary with Re μ>μ₀.
+The limiting scalar is d_n(k)∏_j Γ(μ−k(j−1)). This input precedes
+§1.2's general-z transform and does not use §2.2.
+
+*Needs:* §2.1; homogeneity of the supplied Jack basis; Gamma-ratio
+asymptotics, orthant integrability and dominated convergence.
+Source: Rösler 2020 Lemma 5.1 and its Kadell-to-Laguerre limit discussion.
 
 ### 2.2 Macdonald's Laplace-transform identity
 
@@ -203,12 +262,14 @@ use the required §1.1b composition induction, then §1.2's general-z
 This is Brennecken–Rösler Theorems 3.3 and 3.5, including the d_n factor.
 Macdonald's older manuscript calls it Conjecture (C); that manuscript supplies
 historical notation, while the 2022 paper supplies the proof. For n=1 the
-formula is the ordinary Gamma–Laplace integral, supplied by SpecialFunctionsGamma §10.3.
+formula is the ordinary Gamma–Laplace integral: SpecialFunctionsGamma
+§10.3 supplies z=1, real positive z follows by scaling, and complex Re z>0
+follows by §1.2 holomorphic continuation.
 
-*Needs:* Layer 1; supplied Gamma/Jack facts; full kernel bounds and dominated
+*Needs:* Layer 1, §2.1–2.1a; supplied Gamma/Jack facts; full kernel bounds and dominated
 convergence. The analytic kernel and operator action on coordinate powers
 are the required carriers for this headline. Kadell needs P_λ; Laplace
-needs both P_λ and E_k. These are absent in the pinned compiled libraries.
+needs both P_λ and E_k.
 
 ## Checks
 
@@ -222,33 +283,37 @@ Laguerre–Selberg integral; d_n(k)=∏Γ(1+jk)/Γ(1+k) is essential.
 No new scalar Selberg theorem, p-adic analysis, all-root-data Dunkl theory,
 Hankel inversion or full pFq convergence classification is included. These
 targets require substantive kernel and integrability development.
-The native polynomial operator statements use real existing carriers; the
-analytic headlines remain explicit constructions in this README, without an
-opaque kernel standing in for them. `sorry` declarations are unproved roadmap targets.
+
 
 - R. P. Stanley, *Some combinatorial properties of Jack symmetric functions*,
-  Adv. Math.77 (1989),76–115, Theorems5.4,5.6,5.8,6.1.
+  Adv. Math. 77 (1989), 76–115, Theorems 5.4,5.6,5.8,6.1.
 - I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,
-  VI.10 (10.15)–(10.22), printed379–381; owner's copy used.
+  VI.10 (10.15)–(10.22), printed pp. 379–381.
 - T. H. Baker, P. J. Forrester, *Nonsymmetric Jack polynomials and integral
-  kernels*, Duke Math. J.95 (1998),1–50, §2.
+  kernels*, Duke Math. J. 95 (1998), 1–50, §2.
 - E. M. Opdam, *Dunkl operators, Bessel functions and the discriminant
-  of a finite Coxeter group*, Compositio Math.85 (1993),333–373,
-  Definition6.1, Proposition6.7, PDF19–21.
-- M. Rösler, *Positivity of Dunkl's intertwining operator*, Duke Math. J.98
-  (1999),445–463, Theorems1.1–1.2, Proposition5.1, Corollary5.3.
+  of a finite Coxeter group*, Compositio Math. 85 (1993), 333–373,
+  Definition 6.1, Proposition 6.7, pp. 351–353.
+- M. Rösler, *Positivity of Dunkl's intertwining operator*, Duke Math. J. 98
+  (1999), 445–463, Theorems 1.1–1.2, Proposition 5.1, Corollary 5.3.
 - M. Rösler, *Riesz distributions and the Laplace transform in the Dunkl
   setting of type A*, J. Funct. Anal.278 (2020),108506; author's revised
-  January3,2020 version, Lemmas3.1,3.3, Theorem5.2,
+  January 3, 2020 version, Lemmas 3.1,3.3, Theorem 5.2,
   [public author PDF](https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG_Harmonische_Analysis/Publications_Roesler/Dunkl_Riesz_revised_mod.pdf).
 - P. J. Forrester and S. O. Warnaar, *The importance of the Selberg integral*,
   Bull. Amer. Math. Soc. 45 (2008), 489–534,
   [arXiv:0710.3981](https://arxiv.org/abs/0710.3981), (2.46).
+- S. O. Warnaar, *On the generalised Selberg integral of Richards and Zheng*,
+  [arXiv:0708.3107v1](https://arxiv.org/abs/0708.3107v1), Theorems 3–4
+  and proof of Theorem 3.
+- A. Okounkov, *(Shifted) Macdonald polynomials: q-integral representation
+  and combinatorial formula*, Compositio Math. 112 (1998), 147–182,
+  [arXiv:q-alg/9605013v2](https://arxiv.org/abs/q-alg/9605013v2),
+  §3 Theorem I (3.2), Proposition 3.10 and the Jack limiting adapter.
 - I. G. Macdonald, *Hypergeometric functions I*, manuscript of 1987–88 posted
   as [arXiv:1309.4568v1](https://arxiv.org/abs/1309.4568v1), Conjecture (C).
 - D. Brennecken and M. Rösler, *Dunkl-Laplace transform and Macdonald's
   hypergeometric series*, [arXiv:2202.12164v2](https://arxiv.org/abs/2202.12164v2),
   Theorems 3.3 and 3.5, Lemmas 6.1–6.2.
 
-Jin-Cheng Guu; the original sol 6.1-assisted roadmap campaign;
-AI-assisted follow-up; the cited mathematical authors and textbook suppliers.
+Authorship: Jin-Cheng Guu, sol 6.1, and the cited textbooks and mathematical sources.
