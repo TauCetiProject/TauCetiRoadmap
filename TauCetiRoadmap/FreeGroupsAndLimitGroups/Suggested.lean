@@ -91,6 +91,33 @@ theorem IsGrushkoDecomposition.unique {G : Type*} [Group G] {p q p' q' : ℕ}
       H' (σ i) = (H i).map (MulAut.conj g).toMonoidHom := by
   sorry
 
+/-! ## Layer 5: equations, radicals, and algebraic geometry over groups -/
+
+section layer5
+
+variable {G : Type*} [Group G]
+
+open TauCeti.GroupAlgGeom in
+/-- Isomorphism of algebraic sets is isomorphism of coordinate groups (§5.12 (4)), for an
+arbitrary coefficient homomorphism `ι`, empty algebraic sets included: the coordinate groups are
+isomorphic under `G` exactly when there are mutually inverse word maps between the algebraic
+sets. It follows from the anti-equivalence `Γ` of §5.12 (4), since a fully faithful functor
+reflects isomorphisms, and is stated on the Tau Ceti carriers of that route: `Γ` is full by
+`CoordGroup.exists_wordMap_representation`, faithful by `CoordGroup.homOfMapsToWordMap_eq_iff`,
+and turns substitution into composition by `CoordGroup.homOfMapsToWordMap_mk` and
+`CoordGroup.gHom_ext`. -/
+theorem coordGroup_iso_iff_wordMap_iso {X Y H : Type*} [Group H] (ι : G →* H)
+    (S : Set (TauCeti.GroupAlgGeom.GX G X)) (T : Set (TauCeti.GroupAlgGeom.GX G Y)) :
+    (∃ e : TauCeti.GroupAlgGeom.CoordGroup ι T ≃* TauCeti.GroupAlgGeom.CoordGroup ι S,
+        e.toMonoidHom.comp (CoordGroup.coeff ι T) = CoordGroup.coeff ι S) ↔
+      ∃ (w : Y → TauCeti.GroupAlgGeom.GX G X) (w' : X → TauCeti.GroupAlgGeom.GX G Y),
+        Set.MapsTo (wordMap ι w) (V ι S) (V ι T) ∧ Set.MapsTo (wordMap ι w') (V ι T) (V ι S) ∧
+        Set.EqOn (wordMap ι w' ∘ wordMap ι w) id (V ι S) ∧
+        Set.EqOn (wordMap ι w ∘ wordMap ι w') id (V ι T) := by
+  sorry
+
+end layer5
+
 /-! ## Layer 7: generalised equations, equation solving, and positive formal solutions -/
 
 /-- Satisfiability over free groups of finite rank is recursive (§7.7), uniformly in the rank `n`
