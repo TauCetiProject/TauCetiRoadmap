@@ -18,9 +18,10 @@ The headline theorems are these.
   measures agree on the information available at the horizon.
 - *Superhedging duality.* Without arbitrage, the least initial capital from which some strategy
   dominates a claim almost surely exists and equals the largest expectation of the claim over the
-  martingale measures absolutely continuous with respect to the reference measure; over the
-  equivalent ones it is only a supremum. The expectations over the equivalent martingale measures
-  form a single point, exactly when the claim is attainable, or an open interval.
+  martingale measures absolutely continuous with respect to the reference measure. Over the
+  equivalent ones it is a supremum, attained exactly when the claim is attainable. The
+  expectations over the equivalent martingale measures form a single point, exactly when the
+  claim is attainable, or an open interval.
 - *The optional decomposition.* Without arbitrage, an adapted process is a supermartingale under
   every equivalent martingale measure if and only if it is its initial value plus the gains of
   some strategy minus an adapted nondecreasing process.
@@ -325,8 +326,9 @@ contain a charged point, and identify `ℱ T`-measurable functions, up to null s
   iff `(ℝ·1 + K)^⊥ = 0`, iff `ℝ·1 + K = ℝ^m`, which is completeness.
 
 **Checks.**
-- The binomial tree of Layer 4 is complete (by 4.3 and this theorem); so is one period on two
-  points with increment `(1, −1)`.
+- The binomial tree of Layer 4 is complete under the hypotheses of 4.3 (by 4.3 and this
+  theorem), and so is one period on two points with increment `(1, −1)`. The tree with `a = −1`
+  of the second Check of 3.3 is not.
 - The trinomial market: three charged points, `ℱ 0` trivial, `ℱ 1` everything, `X 0 = 1`,
   `X 1 − X 0 = (1, 0, −1)`. The martingale measures are `(s, 1 − 2s, s)` for `0 ≤ s ≤ 1/2`, the
   equivalent ones those with `0 < s < 1/2`, and the market is not complete: `1`, `X 1 − X 0` span a
@@ -477,7 +479,10 @@ contains neither endpoint and has two points is an open interval.
 
 **Checks.**
 - The trinomial call: the interval `(0, 1/2)`.
-- In the binomial tree every claim is attainable, and the set is a point.
+- In the binomial tree, under the hypotheses of 4.3, every claim is attainable, and the set is a
+  point. They are needed: for `S₀ = 1`, `a = −1`, `b = 1/2` and `T = 2`, after a down move the
+  price stays at `0`, so the indicator of (down, up) is not attainable, and the equivalent
+  martingale measures of the first Check of 4.3 give it every mean in `(0, 1/3)`.
 - The hypotheses of 3.2 are needed for the same reasons: with `m0 = ⊥` and `f = 1_{ω₁}` the set is
   `{0}` but `f` is not almost surely `0`; for `P = 0` the set is empty.
 
@@ -587,7 +592,7 @@ needed, and the pasting step above turns it into the one-period holding.
 
 The trinomial market with the call `(X 1 − 1)⁺`: superhedging price `1/2`, price interval
 `(0, 1/2)`, the decomposition with a non-predictable `C`; the two-point market with an arbitrage;
-the binomial tree, where all of Layer 3 reduces to 1.3.
+the binomial tree under the hypotheses of 4.3, where all of Layer 3 reduces to 1.3.
 
 ### Dependencies
 
