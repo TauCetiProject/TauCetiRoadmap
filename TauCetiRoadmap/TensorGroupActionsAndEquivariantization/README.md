@@ -26,8 +26,7 @@ suppliers of VertexOperatorAlgebrasAndTensorCategories.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources. Subsequent revisions use AI assistance and retain
-these source attributions.
+mathematical sources.
 
 ## Conventions
 
@@ -90,7 +89,7 @@ the internal-Hom comparison follows by the representability in that supplier.
 ### 0.3 Commutative algebras and local tensor modules
 
 Take C to be a ℂ-linear semisimple abelian braided monoidal category,
-with finite-dimensional Hom spaces, finite-length objects and simple unit.
+with simple unit.
 There is no rigidity assumption or bound on the number of simple classes.
 Let A be a commutative associative unital algebra object.
 Haploid means `dim Hom_C(1,A)=1`; it is a separate property of A.
@@ -178,8 +177,8 @@ SheafTheoreticSmithTheory §7.3, comparing its action coherence to 0.1.
 Extend this existing category to `C^G` as a tensor category. Construct limits and colimits used
 for its abelian structure on the underlying category, then the tensor
 product and unit with equivariant structures, and duals when C has them.
-The abelian/monoidal/braided constructions also apply to the finite-length
-semisimple setting of 0.3 without finiteness of simple classes; the
+The abelian/monoidal/braided constructions also apply to the semisimple
+setting of 0.3 without finiteness of simple classes or finite-length objects; the
 finiteness and FP-dimension conclusions below retain finite tensor C. Prove
 that the forgetful functor U: C^G → C is exact, faithful and strong
 monoidal. Construct induction I(X)=⊕_g T_g(X) and both adjunctions with U,
