@@ -1,42 +1,57 @@
-<!--tauceti-status:v1 {"roadmap":"ScatteringDiagrams","to_sha":"d9fbe7bd6aedb5ed0ffb867836c3ed71aa7d28e5","ts":"2026-11-11T09:30:56+11:00"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the BCH element and groups, PBW equivalence, degree truncations, completed exponential and actions, ordered products","state":"partial"},{"id":"Layer 1","remaining":"homogenization and faces, rational Minkowski-Weyl, polyhedral complexes, generic paths, cochains and sweeps","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"wall groups and zeroDirectionLieWord in 3.1; directed walls, local scattering and completion in 3.2-3.4","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"2e41073226c212b8f09c64a724699e672e3abd004ae6d13772ca5adb3014edb1","roadmap":"ScatteringDiagrams","to_sha":"d9fbe7bd6aedb5ed0ffb867836c3ed71aa7d28e5"}-->
+<!--tauceti-status:v1 {"roadmap":"ScatteringDiagrams","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83","ts":"2026-12-09T12:27:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Dynkin's form, completed coproduct and group-likes, completed exp/log, changeDegreeEquiv (§§0.4-0.5)","state":"partial"},{"id":"Layer 1","remaining":"jointLoopGeneration and chamber adjacency, semilinear pullback and stratifications, d∘d=0, Stokes and the sweep identity, polyhedral bases","state":"partial"},{"id":"Layer 2","remaining":"FiniteWallDiagram and equivalence, completed KS diagrams, reconstruct and reconstructionEquiv, §2.4 change of coefficients","state":"partial"},{"id":"Layer 3","remaining":"equivalence, refinement and coordinate changes of directed diagrams (§3.2); local scattering and completion (§§3.3-3.4)","state":"partial"},{"id":"Layer 4","remaining":"function-wall actions and the tropical vertex, principal and quantum realizations; only the §4.4 slab normal form is in","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"covariance and descent (6.1-6.2) and focus-focus theta sections via broken lines; only the model product formula is in","state":"partial"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"76096618976ce13c974911afa72edd9343a64a8f8b1997c7879b32e6b1da27b0","roadmap":"ScatteringDiagrams","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83"}-->
 # Status: ScatteringDiagrams
 
-This file documents the status of the ScatteringDiagrams roadmap up until `d9fbe7b` (2026-11-11T09:30:56+11:00). There may have been subsequent updates.
+This file documents the status of the ScatteringDiagrams roadmap up until `e84b508` (2026-12-09T12:27:14Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The foundations of Layers 0 and 1 are partly built, and the first piece of Layer 3, its wall spaces, is in place. The Layer 0 summit is still open: the BCH group, the completed exponential and the PBW symmetrization equivalence are missing. No scattering diagram, broken line or theta function exists yet, so Layers 2 and 4–7 are untouched.
+**At a glance.** The algebraic base is mostly in place: PBW symmetrization, the BCH group and its completion, and now the action of the completed group on filtered completions. Polyhedral complexes are done too. Wall groups, directed diagrams and KS complexes now exist with path products and loop criteria for consistency, but reconstruction, equivalence of diagrams, consistent completion, broken lines and positivity have not started. The focus-focus product formula and the slab normal form stand as isolated instances outside the layered build.
 
 ### Named results
 
-- **The Minkowski–Weyl theorem** — a pointed cone in a finite-dimensional space over an ordered field is finitely generated exactly when it is cut out by finitely many halfspaces, lineality allowed ([`PointedCone.fg_iff_dualFG`](https://taucetiproject.org/docs/TauCeti/Geometry/Convex/Cone/MinkowskiWeyl.html#PointedCone.fg_iff_dualFG)). This is one of the `Suggested.lean` headlines; the rational form for lattice-rational cones is not yet stated.
-- **Faces of finitely generated cones are exposed** — each face is cut out by a functional that is nonnegative on the cone ([`PointedCone.IsFaceOf.isExposed_of_fg`](https://taucetiproject.org/docs/TauCeti/Geometry/Convex/Cone/Face/Exposed.html#PointedCone.IsFaceOf.isExposed_of_fg)).
-- **Density of the generic locus** — points avoiding countably many finite arrangements of proper affine subspaces form a dense set, the starting point for generic paths ([`ExceptionalArrangement.dense_iInter_isGeneric`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Affine/Generic.html#TauCeti.ExceptionalArrangement.dense_iInter_isGeneric)).
-- **Primitive elements of a symmetric algebra** — over a commutative rational algebra these are exactly the generators, the step that will identify completed primitives with the Lie algebra ([`SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/SymmetricAlgebra/Primitive.html#SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι)).
-- **Fiberwise limits over a Grothendieck construction** — the limit over the total category is the limit over the base of the limits on the fibers ([`limitFiberwiseLimitIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Limits/Shapes/Grothendieck.html#CategoryTheory.Limits.limitFiberwiseLimitIso)).
+- **The PBW symmetrization theorem** — over a commutative ℚ-algebra, symmetrization from the symmetric algebra of any Lie algebra to its enveloping algebra is a filtered coalgebra isomorphism. It needs no freeness or flatness assumption ([`exists_pbwSymmetrizationEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Symmetrization/Equiv.html#TauCeti.UniversalEnvelopingAlgebra.exists_pbwSymmetrizationEquiv)).
+- **The algebraic BCH group** — a unique element of the free nilpotent Lie algebra on `X`, `Y` has exponential `exp X · exp Y` ([`eq_bchElement_iff`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Free/BCH.html#TauCeti.FreeLieAlgebra.eq_bchElement_iff)). Its evaluation is an [associative product](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/BCHGroup.html#TauCeti.bch_assoc), which makes every nilpotent rational Lie algebra a group.
+- **Exponentiating derivation actions** — a filtration-raising Lie action by derivations integrates to an action of the completed BCH group on the completed algebra by algebra automorphisms. The action is unique given its finite orders, and faithful when the filtration detects the Lie action ([`completedBCHAction`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Filtered/BCH.html#TauCeti.AlgFiltration.completedBCHAction)). This is §0.6's *expDerivationAction_exists*.
+- **The focus-focus theta multiplication formula** — in `K[t, w^{±1}, x, y]/(t^{k+1}, xy − t(1+w))`, `ϑ_{n,b}ϑ_{m,c} = t^r Σ_j binom(r,j) ϑ_{n+m,b+c+j}` ([`modelTheta_mul`](https://taucetiproject.org/docs/TauCeti/Geometry/ScatteringDiagram/FocusFocus.html#TauCeti.FocusFocus.modelTheta_mul)). The formula is about explicit model elements. Theta functions built from broken lines do not exist yet.
+- **The Minkowski–Weyl theorem** — a pointed cone over an ordered field is finitely generated exactly when it is cut out by finitely many halfspaces ([`PointedCone.fg_iff_dualFG`](https://taucetiproject.org/docs/TauCeti/Geometry/Convex/Cone/MinkowskiWeyl.html#PointedCone.fg_iff_dualFG)).
 
 ### Notable definitions and infrastructure
 
-- **Positive degree data and their maps** ([`PositiveDegrees`](https://taucetiproject.org/docs/TauCeti/Algebra/PositiveDegrees/Basic.html#TauCeti.PositiveDegrees), [`PositiveDegreeMap`](https://taucetiproject.org/docs/TauCeti/Algebra/PositiveDegrees/Map.html#TauCeti.PositiveDegreeMap)) give the finite cutoffs and cutoff moduli that every truncation and completion in the roadmap is indexed by. They come with the decomposition of nonzero degrees into supported rays.
-- **Completions as inverse limits.** Filtered rings and algebras have [completions](https://taucetiproject.org/docs/TauCeti/RingTheory/FilteredAlgebra/Completion.html#TauCeti.AlgFiltration.completion) and group towers have [completed groups](https://taucetiproject.org/docs/TauCeti/GroupTheory/CompletedGroup/Basic.html#TauCeti.completedGroup), each with maps along cutoff moduli and identified with the categorical limit. This is where wall labels and their actions will live.
-- **Directed wall spaces** ([`DirectedWallSpaces`](https://taucetiproject.org/docs/TauCeti/Geometry/ScatteringDiagram/WallSpace/Basic.html#TauCeti.DirectedWallSpaces)) package the homogeneous wall submodules with their normal and bracket laws, and show that walls with proportional normals commute.
+- **The completed BCH group** ([`completedBCHGroup`](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Graded/CompletedBCHGroup.html#TauCeti.PositiveDegrees.completedBCHGroup)) is the group of wall labels. It now has a [sign factorization](https://taucetiproject.org/docs/TauCeti/Algebra/Lie/Graded/Sign/Completion.html#TauCeti.PositiveDegrees.completedSignFactorizationEquiv) into positive, zero and negative parts, the first step of Kontsevich–Soibelman reconstruction.
+- **Wall groups** ([`wallGroup`](https://taucetiproject.org/docs/TauCeti/Geometry/ScatteringDiagram/WallSpace/Group.html#TauCeti.DirectedWallSpaces.wallGroup)) are abelian subgroups of the completed group cut out by ray wall sums at every order. Wall groups with proportional normals commute. They are the label groups of [directed walls](https://taucetiproject.org/docs/TauCeti/Geometry/ScatteringDiagram/DirectedWall/Basic.html#TauCeti.DirectedWall).
+- **Diagrams with transport**: [directed diagrams](https://taucetiproject.org/docs/TauCeti/Geometry/ScatteringDiagram/DirectedDiagram/Basic.html#TauCeti.DirectedDiagram) and [KS complexes](https://taucetiproject.org/docs/TauCeti/Geometry/ScatteringDiagram/KS/Basic.html#TauCeti.KSComplex) both have order-`k` path products that respect concatenation, reversal and truncation. Each is consistent exactly when every admissible loop has trivial product.
 
 ### Roadmap coverage
 
-**Layer 0** is partial. §0.1 is done apart from the lattice-cone instances (`σ∩N` as positive degree data). §0.8's correspondences, transfers, degree-history expansions, finite recursion, graphs and matching families are in place. So are most of §0.7's limit comparisons, fiberwise limits and reindexing. §0.3 has ring, algebra and module-tower completions and the tensor filtration, but not the completed tensor map or *principalCompletionEquiv*. §0.5 has completed groups and their maps, but not ordered products, *completedMap* or *changeDegreeEquiv*. §0.2 has graded subalgebras, quotients and scalar change, but no degree ideals or truncations. §0.4 has only ingredients (free Lie grading, enveloping-algebra grading, PBW symmetrization map, Dynkin operator). §0.6 has only the induced action on a module limit.
-
-**Layer 1** is partial. It has rational polyhedra with integral-affine transport, Minkowski–Weyl over a field, exposed faces, generic loci, singular supports of wall families and the integral-affine structure groupoid. Homogenization and *finite_faces*, rational Minkowski–Weyl, finite polyhedral complexes, generic-path crossing, *jointLoopGeneration* and the §1.4 cochains are all missing.
-
-**Layer 3** is partial: §3.1's wall spaces exist with maps, scalar extension and coordinate changes, but wall groups and *zeroDirectionLieWord* are missing, and so is everything in §§3.2–3.4. **Layers 2, 4, 5, 6 and 7** are untouched.
+- **Layer 0** is partial.
+  - §§0.1–0.3 and §§0.6–0.8 look complete.
+  - §0.4 lacks Dynkin's form, the completed coproduct, group-like elements and the completed exponential.
+  - §0.5 lacks the group-like identification and *changeDegreeEquiv*.
+- **Layer 1** is partial.
+  - §1.1 is done.
+  - §1.2 has the perturbation lemmas and small isolating loops around joints. It lacks *jointLoopGeneration* and chamber adjacency.
+  - §1.3 lacks pullback and compatible stratifications.
+  - §1.4 has a coboundary on presentations and the sweep on transverse cochains. It lacks `d∘d = 0`, Stokes and the identity `dS_n + S_n d = −1`.
+  - §1.5 has no polyhedral bases or coefficient diagrams.
+- **Layer 2** is partial.
+  - §2.2 has KS complexes with path products and consistency, but no completed diagrams or equivalence.
+  - §2.3 has sign factorization and the cutoff arrangement complex, but not *reconstruct* or *reconstructionEquiv*.
+  - *FiniteWallDiagram* (§2.1) and all of §2.4 are missing.
+- **Layer 3** is partial.
+  - §3.1 now looks complete with wall groups.
+  - §3.2 has directed walls and diagrams with consistency, but lacks equivalence, refinement and coordinate changes.
+  - §§3.3–3.4 are untouched.
+- **Layers 4 and 6** remain partial only through the slab normal form and the focus-focus product formula.
+- **Layers 5 and 7** are untouched.
 
 ## The frontier
 
-- **The BCH element and BCH groups (§0.4)** — `comap_freeAugmentation_pow_ι` and `exists_bch_exp_mul_exp` remain, then *BCHGroup* and the truncated groups. The free Lie grading and its lower-central identification are ready for this.
-- **PBW symmetrization equivalence (§0.4)** — the symmetrization map is a surjective coalgebra map; injectivity and the filtered equivalence `exists_pbwSymmetrizationEquiv` remain.
-- **Degree ideals and truncations (§0.2)** — *degreeIdeal* and *truncatedLie* with their transition and induced maps, needed before §0.5's *completedMap* and the Layer 3 wall groups.
-- **Rational polyhedral geometry (§1.1)** — homogenization, *finite_faces*, the rational Minkowski–Weyl refinement and *FinitePolyhedralComplex*, which Layer 2 needs.
-- **Generic paths (§1.2)** — finite crossing and *jointLoopGeneration*, building on the generic-locus density and singular-support results already in place.
+- **Joint-loop generation (§1.2)**: the perturbation lemmas and the small isolating loops are both in place. What remains is the generic-homotopy argument showing that loop crossing words lie in the normal closure of the joint words, and then chamber adjacency.
+- **Kontsevich–Soibelman reconstruction (§§2.2–2.3)**: completed diagrams and their equivalence, then *reconstruct g* on the arrangement complex and *reconstructionEquiv*. The sign factorization and the arrangement complex are now available.
+- **Directed equivalence, then completion (§§3.2–3.3)**: order-`k` equivalence and refinements of directed diagrams, which unlock local scattering and the existence of consistent completions of incoming walls.
+- **Cochain identities (§1.4)**: `d∘d = 0`, the Stokes formula for the intersection pairing, and the sweep identity `dS_nC + S_n dC = −C`.
+- **Completed coproduct and change of degree (§§0.4–0.5)**: the completed coproduct, the completed exponential and logarithm, the group-like identification, and *changeDegreeEquiv*.

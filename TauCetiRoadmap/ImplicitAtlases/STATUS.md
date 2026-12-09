@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"ImplicitAtlases","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"compact-cover Čech hypercohomology and comparisons, the purity Čech formula A.5.4, closed-subset duality, pure gluing; parity normalization unconfirmed","state":"partial"},{"id":"Layer 1","remaining":"composition of relabellings and the orientation compatibility of coordinate changes","state":"partial"},{"id":"Layer 2","remaining":"the boundary cone and absolute complex, the corner-manifold dimension count and the orientation line of deformation spaces","state":"partial"},{"id":"Layer 3","remaining":"the virtual orientation sheaf, purity of the partial complexes, and the comparison H_vir with Čech cohomology of o_X","state":"partial"},{"id":"Layer 4","remaining":"the virtual class Φ_B and its independence of the finite subatlas, both waiting on the Čech comparison","state":"partial"},{"id":"Layer 5","remaining":"the boundary triangle and every law of the class; only shrinkings, subatlases and disjoint unions exist, as atlas constructions","state":"partial"},{"id":"Layer 6","remaining":"normal lines, the stratified virtual complex, the Čech Künneth map and the product class","state":"partial"},{"id":"Layer 7","remaining":"the deformation-pair inclusion, the supported Gysin map, the fiber-product identity and the application interface","state":"partial"}],"readme_sha":"f79e2fa2d27cff3aba58a7aa3f525d33e6d26324240564a9cf3d4c06489cc9d4","roadmap":"ImplicitAtlases","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: ImplicitAtlases
+
+This file documents the status of the ImplicitAtlases roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Every layer has started, but neither main theorem has: the Čech comparison H_vir ≅ Čech(X; o_X) and the virtual class are both missing. Built so far are the atlas axioms and their adapters, the relative virtual cochain complex with its global trace, and much of the K-sheaf machinery. Layers 5–7 have their atlas constructions but none of the laws of the class.
+
+### Named results
+
+- **The virtual cochain complex is a homotopy K-sheaf** — for a finite subatlas B, the flag total of the weighted partial virtual complexes satisfies Pardon's three homotopy K-sheaf axioms ([`isHomotopyKSheaf_virtualComplex`](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/VirtualComplex.html#TauCeti.ImplicitAtlas.Core.isHomotopyKSheaf_virtualComplex)). This is the non-orientable half of Layer 3's partial purity.
+- **The trace map τ_B** — the weighted obstruction pushforward induces a map from degree-d virtual cohomology to H^0 of the obstruction complex ([`globalTraceHomology`](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/Trace.html#TauCeti.ImplicitAtlas.Core.globalTraceHomology)). This is the τ_B in Pardon's definition of the class.
+- **Totals of homotopy K-sheaves** — the total of an interval diagram of homotopy K-sheaves is again one (Pardon, Lemma A.8.1; [`isHomotopyKSheaf_comp_intervalDiagramTotalFunctor_comp_extendFunctor`](https://taucetiproject.org/docs/TauCeti/Topology/Sheaves/KSheaf/IntervalDiagram.html#TopCat.KPresheaf.isHomotopyKSheaf_comp_intervalDiagramTotalFunctor_comp_extendFunctor)).
+- **Local chains form a homotopy K-sheaf** — K ↦ C_•(M, M∖K) satisfies the empty-set, Mayer–Vietoris and continuity axioms (Pardon, Lemma A.6.3; [`isHomotopyKSheaf_localChainKPresheaf`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/LocalHomology/HomotopyKSheaf.html#TauCeti.isHomotopyKSheaf_localChainKPresheaf)).
+- **The orientation sign law** — a linear automorphism acts on H_m(E, E∖0; ℤ) by the sign of its determinant ([`orientation_eq_sign_det_smul`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/LocalHomology/Orientation/Representation.html#Representation.orientation_eq_sign_det_smul)). With the [tensor identification](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/LocalHomology/Orientation/Tensor.html#TauCeti.LocalOrientation.tensorIso) and its exchange sign, this gives the sign witnesses of §0.2.
+
+### Notable definitions and infrastructure
+
+- **[Implicit atlases](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/Basic.html#TauCeti.ImplicitAtlas)** come with the adapters later layers compare through: [subatlases](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/Subatlas.html#TauCeti.ImplicitAtlas.restrict), [relabelling](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/Subatlas.html#TauCeti.ImplicitAtlas.relabel), [disjoint unions](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/Sum.html#TauCeti.ImplicitAtlas.sum) and smooth enhancement. The library also has boundary atlases with restriction to the boundary, shrinkings, products, cell-like stratifications and transverse fiber products. The test atlases include xᵐ, zᵐ, the reflection atlases and the ineffective point.
+- **[Partial virtual complexes](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/PartialComplex/Basic.html#TauCeti.ImplicitAtlas.Core.partialVirtualComplex)** are Γ_B-invariant relative chains of deformation pairs (D, D∖Z_K), with dual-orientation coefficients. Deformation spaces have [corner charts](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/DeformationSpace/Chart.html#TauCeti.ImplicitAtlas.exists_homeomorph_deformationSpace), which make them locally compact. Everything downstream of Layer 2 is built on these complexes.
+- **[Local orientability](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/LocallyOrientable/Basic.html#TauCeti.ImplicitAtlas.IsLocallyOrientable)** is the hypothesis behind the orientation sheaf and the class. The reflection atlas [fails it](https://taucetiproject.org/docs/TauCeti/Topology/ImplicitAtlas/LocallyOrientable/Examples.html#TauCeti.ImplicitAtlas.not_isLocallyOrientable_reflectionAtlas), and it is preserved by subatlases, shrinkings and products.
+
+### Roadmap coverage
+
+- **Layer 0** is partial. Done: finite-index products, orientation lines with the sign and tensor laws, the signed orbit basis of invariants, and the sheaf/K-sheaf equivalence. Homotopy K-sheaves have the extension, cone, pushforward and local-chain results, and purity has Lemma A.5.3. Missing: compact-cover Čech hypercohomology and its comparisons, the purity formula H^•F(X) ≅ Čech(X; H^0F), closed-subset duality and pure gluing. Parity normalization is not established here.
+- **Layer 1** is done except for composition of relabellings and the orientation compatibility of coordinate changes.
+- **Layer 2** has deformation spaces and the relative partial and virtual complexes. The boundary cone, the corner-manifold dimension count and the orientation-line identification of D are missing.
+- **Layer 3** has local orientability, the footprint conditions and the homotopy K-sheaf half of partial purity. The orientation sheaf, purity and the global comparison are untouched.
+- **Layer 4** has the obstruction complex, with H^0 free on [E_B], and the trace τ_B. The class Φ_B and its subatlas independence are missing.
+- **Layers 5–7** have shrinkings, disjoint unions, product, cell-like and fiber-product atlases. They have no boundary triangle, stratified complex, Künneth map, Gysin map or class law.
+
+## The frontier
+
+- **Purity of the partial complexes (§3.2)** — identify H^0(R_IJ) with the extension by zero of the orientation sheaf and prove the suspension isomorphism. This needs closed-subset duality (§0.10) and finite-quotient descent (§0.9).
+- **The virtual orientation sheaf (§3.1)** — construct o_X for a locally orientable atlas, with its identifications over regular zero sets. The definition and examples of local orientability are ready.
+- **Compact-cover Čech and pure gluing (§0.7, §0.8, §0.11)** — the compact-cover Čech groups, the purity formula of Proposition A.5.4 and the pure gluing of Lemma A.8.2. These are the remaining inputs to §3.4.
+- **The Čech comparison and the virtual class (§3.4, §4.3)** — H_vir^q(X; B) ≅ Čech^q(X; o_X), then Φ_B = ε_B ∘ τ_B ∘ κ_B⁻¹ and its independence of B. The trace side is already in place.
+- **The boundary side of Layer 2** — the absolute cone over the physical boundary ∂ₓD and the orientation line of D. The relative-to-boundary complexes and the boundary triangle of §5.1 need these.
