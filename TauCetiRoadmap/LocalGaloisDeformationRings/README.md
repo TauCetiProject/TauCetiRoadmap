@@ -1665,7 +1665,7 @@ Let `ψ` lift `det ρ̄` and `χ=ψ∘Art_K|_μ` on the selected local-Artin tor
 
 Let `F` be a CM field, `v` a real place of `F⁺` and `c_v` its complex conjugation, so that `G_{F⁺_v}={1,c_v}`. Use the group `𝒢_n=(GL_n×GL_1)⋊{1,j}` of `ArithmeticGaloisRepresentations` §7.4, with `j(g,μ)j⁻¹=(μg^{−T},μ)`, multiplier `ν(g,μ)=μ` and `ν(j)=−1`. Let `r̄:{1,c_v}→𝒢_n(k)` be a homomorphism with `r̄(c_v)∉𝒢_n⁰(k)` and `ν(r̄(c_v))=−1`. For `A∈C_𝒪` let `D_v(A)` be the set of homomorphisms `r:{1,c_v}→𝒢_n(A)` lifting `r̄` with `ν(r(c_v))=−1`. Every `p` is allowed, including `p=2`.
 
-Prove that `r̄(c_v)=(S̄,1)j` with `S̄∈GL_n(k)` symmetric, and that `r↦S`, where `r(c_v)=(S,1)j`, identifies `D_v(A)` with the set of symmetric `S∈GL_n(A)` reducing to `S̄`. For a symmetric `S₀∈M_n(𝒪)` lifting `S̄`, the functor `D_v` is represented by `R_v=𝒪[[x_{ij}:1≤i≤j≤n]]`, with universal lift `c_v↦(S₀+X,1)j`, where `X` is the symmetric matrix with entries `x_{ij}=x_{ji}`. Thus `R_v` is formally smooth over `𝒪` of relative dimension `n(n+1)/2`, and its tangent space `D_v(k[ε]/(ε²))` has dimension `n(n+1)/2`. No residual oddness hypothesis enters; at `p=2` the statement covers `r̄(c_v)` conjugate to `(1_n,1)j`.
+Prove that `r̄(c_v)=(S̄,1)j` with `S̄∈GL_n(k)` symmetric, and that `r↦S`, where `r(c_v)=(S,1)j`, identifies `D_v(A)` with the set of symmetric `S∈GL_n(A)` reducing to `S̄`. For a symmetric `S₀∈M_n(𝒪)` lifting `S̄`, the functor `D_v` is represented by `R_v=𝒪[[x_{ij}:1≤i≤j≤n]]`, with universal lift `c_v↦(S₀+X,1)j`, where `X` is the symmetric matrix with entries `x_{ij}=x_{ji}`. Thus `R_v` is formally smooth over `𝒪` of relative dimension `n(n+1)/2`, and its tangent space `D_v(k[ε]/(ε²))` has dimension `n(n+1)/2`. Beyond `ν(r̄(c_v))=−1`, which is oddness at `v` in the sense of `ArithmeticGaloisRepresentations` §7.4, no hypothesis on `S̄` enters; at `p=2` the statement covers `r̄(c_v)` conjugate to `(1_n,1)j`.
 
 The proof is the computation `((S,m)j)²=(mSS^{−T},m²)` and `ν((S,m)j)=−m` in `𝒢_n(A)`. The multiplier condition gives `m=1`, and `r(c_v)²=1` becomes `S=S^T`; a homomorphism from `{1,c_v}` is the choice of an element of square one, and `S` is invertible because `S̄` is. The residual assertion is the case `A=k`.
 
@@ -2299,7 +2299,7 @@ Let `ℓ≠p`, `p>d≥2` and `q≡1 mod p`. Let `ρ̄:G_K→GL_d(k)` be unramifi
 
 *Needs:* [2.16](#216-taylorwiles-local-conditions-in-rank-n-the-tangent-dimension); [2.6](#26-the-q-tame-group); [2.2](#22-unramified-lifts); [F.3.1](#f31-local-deformation-problems); [F.3.2](#f32-deformation-problems-are-invariant-ideals-of-the-lifting-ring); `ClassFieldTheory`, Layer 7 (the absolute local Artin map, its normalizations and conductors); `HenselianLocalRing` (Mathlib) with Tau Ceti `IsAdicComplete.henselianLocalRing`.
 
-(Sources: [CG18], §8.5.1, arXiv v2 pp. 81–82, for semisimple `ρ̄(φ)`.)
+(Sources: [CG18], §8.5.1, arXiv v2 pp. 81–82.)
 
 ### 2.34 Rank-two minimal conditions with Teichmüller determinant: invariant summands and vexing primes
 
