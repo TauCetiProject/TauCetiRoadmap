@@ -30,7 +30,7 @@ the symbol of a prime ℓ not dividing m sends `ζ_m` to `ζ_m^ℓ`. Every open 
 index in `C_K` is the norm group of exactly one finite abelian extension. The global theory is
 for number fields only.
 
-Most of this is proved in Tau Ceti; the open theorems are stated in `Suggested.lean`. The first
+Most of this is proved in Tau Ceti; the open headline theorems are stated in `Suggested.lean`. The first
 is the principal ideal theorem: every ideal of a number field's ring of integers becomes principal
 in that of its Hilbert class field. Tau Ceti has its class-formation form; the open step is its
 reading on ideals. In ℚ(√−5), with Hilbert class field ℚ(√−5, i), the nonprincipal ideal
@@ -40,7 +40,8 @@ characters of Gal(L/K). The relative discriminant is the product of their finite
 conductor of L/K is their lcm, real places included. For ℚ(ζ₈)/ℚ their exponents at 2 are
 0, 2, 3, 3: sum 8 for the discriminant, maximum 3 for the conductor (8)·∞.
 
-The other open theorems are local. For a finite abelian extension L/K of nonarchimedean local
+Apart from the conjugation equivariance of the Hilbert class field isomorphism, the other open
+theorems stated in `Suggested.lean` are local. For a finite abelian extension L/K of nonarchimedean local
 fields with compatible valuations, in either characteristic, reciprocity carries the unit group
 `U(K,n)` onto the upper ramification group `G^n` of Gal(L/K); an absolute form does the same for
 `Kˣ → G_K^ab`. In characteristic zero the local correspondence extends to every finite Galois
@@ -1454,7 +1455,7 @@ Let `F` be a number field, `H/F` a finite abelian extension and `K/F` a finite e
 inside a fixed algebraic closure of `F`, and `HK` their compositum. Then `HK/K` is finite abelian
 and restriction `σ ↦ σ|_H` is an injective homomorphism `Gal(HK/K) → Gal(H/F)`. Let `S` be a
 finite set of primes of `𝓞 F` containing every prime that ramifies in `H`, and `S_K` the set of
-primes of `𝓞 K` lying over a prime of `S`. Prove `artinHomAway_compositum_restrict`: every prime
+primes of `𝓞 K` lying over a prime of `S`. Prove: every prime
 of `𝓞 K` outside `S_K` is unramified in `HK`, so that `artinHomAway S_K` is defined for `HK/K`;
 the relative norm `N_{K/F}` of fractional ideals, the group homomorphism that extends Mathlib's
 `Ideal.relNorm` from the nonzero ideals of `𝓞 K` to the invertible fractional ideals, maps
@@ -1480,6 +1481,8 @@ The arithmetic Frobenius `φ` of `𝔔` over `K` satisfies `φ(x) ≡ x^(q^f) mo
 does the `f`-th power of the Frobenius of `𝔭` in the abelian extension `H/F`. Since `𝔭` is
 unramified in `H`, the decomposition group of `𝔔 ∩ H` maps injectively to the Galois group of its
 residue extension, so the two elements agree.
+Source: Milne, *Class Field Theory*, V Proposition 3.3, p. 157, for `K ⊆ H`; the route extends
+its residue-degree argument to the compositum.
 
 *Needs:* NumberFieldArithmetic §§2.4–2.5 (`artinHomAway`, `artinHomAway_apply_prime` and the
 functoriality of the Frobenius); Mathlib `AlgHom.IsArithFrobAt`, `Ideal.inertiaDeg` and `Ideal.relNorm`.
@@ -1870,26 +1873,27 @@ Let `L` be a number field, `p` a prime number and `f` a nonzero integral ideal o
 `p`; every modulus in this section has trivial infinite part. For `n ≥ 0` write `Cl_(f p^n)` for
 the ray class group `RayClassGroup (f p^n)` of GlobalNumberFields and `L(f p^n)` for
 `rayClassField (f p^n)` (§13.1), inside a fixed algebraic closure, with the Artin isomorphism
-`Art_n : Cl_(f p^n) ≃ Gal(L(f p^n)/L)` (§13.1, `gal_rayClassField_equiv_rayClassGroup`), which
-sends the class of a prime `𝔮 ∤ f p` to the arithmetic Frobenius at `𝔮`. Put `L(f p^∞) = ⋃_n L(f p^n)`,
-`G_f = Gal(L(f p^∞)/L)` with its Krull topology, `U_f = {ε ∈ 𝓞_L^× : ε ≡ 1 mod f}`, and
+`Art_n : Cl_(f p^n) ≃ Gal(L(f p^n)/L)` (§13.1, `rayClassArtinEquiv`), which sends the class of a
+prime `𝔮 ∤ f p` to the arithmetic Frobenius at `𝔮` (`isArithFrobAt_rayClassArtinMap_idealClass`).
+Put `L(f p^∞) = ⋃_n L(f p^n)`, `G_f = Gal(L(f p^∞)/L)` with its Krull topology,
+`U_f = {ε ∈ 𝓞_L^× : ε ≡ 1 mod f}`, and
 `(𝓞_L ⊗ ℤ_p)^× = ∏_(v | p) 𝓞_v^×`, into which `𝓞_L^×` embeds diagonally. Prove:
 
-- **transitions and the limit**, `rayClassTower_galEquiv`: for `m ≥ n`, `L(f p^n) ⊆ L(f p^m)`, and
+- **transitions and the limit**: for `m ≥ n`, `L(f p^n) ⊆ L(f p^m)`, and
   restriction `Gal(L(f p^m)/L) → Gal(L(f p^n)/L)` corresponds under `Art_m` and `Art_n` to the
   projection `classMap : Cl_(f p^m) → Cl_(f p^n)`; hence the `Art_n` assemble to an isomorphism
   of profinite groups `lim_n Cl_(f p^n) ≃ G_f`;
-- **the unit kernel at each level**, `rayClassTower_unitKernel`: the sequence
+- **the unit kernel at each level**: the sequence
   `1 → (𝓞_L/p^n)^×/(image of U_f) → Cl_(f p^n) → Cl_f → 1` is exact, the right map being
   `classMap` and the left map sending the class of `u` to the ray class of `(λ)` for any nonzero
   `λ ∈ 𝓞_L` with `λ ≡ 1 mod f` and `λ ≡ u mod p^n`; such `λ` exist, are prime to `f p^n`, and the
   class does not depend on the choice. These maps commute with the transition maps as `n` grows;
-- **the limit sequence**, `rayClassTower_exact`: the limit of the left maps, followed by the
+- **the limit sequence**: the limit of the left maps, followed by the
   isomorphism of the first item, is an injective continuous homomorphism
   `ι : (𝓞_L ⊗ ℤ_p)^×/closure(U_f) → G_f`, the closure being taken in `(𝓞_L ⊗ ℤ_p)^×`, and
   `1 → (𝓞_L ⊗ ℤ_p)^×/closure(U_f) → G_f → Gal(L(f)/L) → 1` is exact, the right map being
   restriction;
-- **the idelic description**, `rayClassTower_unitKernel_eq_inv_artin`: for `u ∈ (𝓞_L ⊗ ℤ_p)^×`
+- **the idelic description**: for `u ∈ (𝓞_L ⊗ ℤ_p)^×`
   let `u_p` be the idele equal to `u` at the places above `p` and to `1` at every other place;
   then for every `n` the restriction of `ι(u)` to `L(f p^n)` is `globalArtinMap(u_p)⁻¹`.
 
@@ -1905,10 +1909,13 @@ The idele `u_p λ⁻¹` is congruent to `1` modulo `f p^n` at the places dividin
 `rayClassQuotient` (GlobalNumberFields Layer 7) and the ray-class factorization of the global Artin
 map (Layer 12) its Artin symbol is `Art_n` of the ray class of `(λ)⁻¹`; and
 `globalArtinMap(u_p) = globalArtinMap(u_p λ⁻¹)` by `globalArtinMap_principal`.
+Source: Milne, *Class Field Theory*, V Theorem 1.7, p. 150, for the moduli `f p^n` and `f` (the
+kernel at each level), and I, Appendix A, Proposition A.8, p. 55 (the passage to the limit).
 
-*Needs:* §13.1 (`rayClassField`, `gal_rayClassField_equiv_rayClassGroup`); Layer 12
-(`rayClassArtinMap`); Layer 11 (`globalArtinMap_principal`, `globalArtinMap_ideal`);
-GlobalNumberFields Layers 2 and 7 (the ray-class exact sequence, `classMap`, `rayClassQuotient`).
+*Needs:* §13.1 (`rayClassField`, `rayClassArtinEquiv`); Layer 12
+(`rayClassArtinMap`, `isArithFrobAt_rayClassArtinMap_idealClass`); Layer 11
+(`globalArtinMap_principal`, `globalArtinMap_ideal`); GlobalNumberFields Layers 2 and 7 (the
+ray-class exact sequence, `classMap`, `rayClassQuotient`).
 
 **Checks.**
 
@@ -1927,8 +1934,7 @@ GlobalNumberFields Layers 2 and 7 (the ray-class exact sequence, `classMap`, `ra
 
 Let `F` be a totally real number field of degree `g`, `E/F` a quadratic extension with `E`
 totally imaginary, `Cl⁺(F)` the narrow class group, the ray class group of `narrowModulus`, and
-`H⁺ = narrowHilbertClassField F`, so that §13.1 gives `Cl⁺(F) ≃ Gal(H⁺/F)`. Prove
-`cmNorm_narrowClassGroup_range`:
+`H⁺ = narrowHilbertClassField F`, so that §13.1 gives `Cl⁺(F) ≃ Gal(H⁺/F)`. Prove:
 
 - the relative norm of fractional ideals induces a homomorphism `Nm : Cl(E) → Cl⁺(F)`: the norm
   of a principal ideal `(α)` is `(α ᾱ)`, and `α ᾱ` is totally positive;
@@ -1946,21 +1952,22 @@ infinite places because `E` has no real place, so `H⁺E ⊆ hilbertClassField E
 (`fieldRange_le_hilbertClassField_iff`) and `Cl(E) → Gal(H⁺E/E)` is onto. Restriction identifies
 `Gal(H⁺E/E)` with `Gal(H⁺/H⁺ ∩ E)`, so the image of `Nm` corresponds to `Gal(H⁺/H⁺ ∩ E)`. If no
 finite prime ramifies, each local norm group of `E/F` at a finite place contains the local units,
-so the norm subgroup of `E/F` contains the ray subgroup of `narrowModulus`, and `E ⊆ H⁺` by the
-correspondence of Layer 12; otherwise `H⁺ ∩ E = F`, since `H⁺/F` is unramified at every finite
-prime. For the parity, the principal idele `−1` has trivial Artin symbol in `E/F`
-(`globalArtinMap_principal`); by `globalArtinMap_local` that symbol is the product of the local
-symbols of `−1`, which are trivial at the finite places, where `−1` is a unit and `E/F` is
-unramified, and nontrivial at each of the `g` real places, where `E` becomes `ℂ` and `−1` is not a
-norm (`infiniteArtinAt`). So `(−1)^g = 1`.
+and at each real place the positive reals are the norms from `ℂ`, so the norm subgroup of `E/F`
+contains the ray subgroup of `narrowModulus`, and `E ⊆ H⁺` by the correspondence of Layer 12;
+otherwise `H⁺ ∩ E = F`, since `H⁺/F` is unramified at every finite prime. For the parity, the
+principal idele `−1` has trivial Artin symbol in `E/F` (`globalArtinMap_principal`); by
+`apply_globalArtinMap_eq_finsum`, read on the nontrivial character of `Gal(E/F)`, that symbol is
+the product of the local symbols of `−1`, which are trivial at the finite places, where `−1` is a
+unit and `E/F` is unramified, and nontrivial at each of the `g` real places, where `E` becomes `ℂ`
+and `−1` is not a norm (`infiniteArtinAt`). So `(−1)^g = 1`.
 Source: Andreatta, Goren, Howard and Madapusi Pera, *Faltings heights of abelian varieties with
-complex multiplication*, Proposition 9.5.2 and Lemmas 9.5.3–9.5.4, pp. 523–525.
+complex multiplication*, the proof of Proposition 9.5.2 (the norm map (9.5.4)) and Lemma 9.5.4.
 
 *Needs:* §11.2; §13.1 (`narrowHilbertClassField`, `hilbertClassField`,
-`gal_rayClassField_equiv_rayClassGroup`, `fieldRange_le_hilbertClassField_iff`,
+`rayClassArtinEquiv`, `fieldRange_le_hilbertClassField_iff`,
 `IsAdmissibleModulus.mem_support_of_ramified`); Layer 12 (the global correspondence); Layer 11
-(`globalArtinMap_principal`, `globalArtinMap_local`); Layer 10 (`infiniteArtinAt`); Layer 7 (the
-local norm groups of unramified extensions).
+(`globalArtinMap_principal`, `apply_globalArtinMap_eq_finsum`); Layer 10 (`infiniteArtinAt`);
+Layer 7 (the local norm groups of unramified extensions).
 
 **Checks.**
 
@@ -2265,9 +2272,12 @@ This roadmap specifies the following constructions and theorems. Tau Ceti implem
 at the pin; that material is consumed under Tau Ceti's names, listed in Exact supplier contracts and in the layer that
 specifies it, and is never rebuilt here. The **open targets** close the items that have them. The
 open headline theorems among them are stated in `Suggested.lean`. The comparison of
-extension of idele classes with extension of ideal classes (item 9, Layer 13) is an open target
-too, but it is a step of the principal ideal theorem's route rather than a headline, and it is
-stated in this README only.
+extension of idele classes with extension of ideal classes (item 9, Layer 13), the change of base
+field of the ideal-theoretic Artin map (item 7, §11.2), the ray class tower of a modulus `f·p^∞`
+(item 9, §13.2) and the norm from a CM quadratic extension to the narrow class group (item 9,
+§13.3) are open targets too, but not headlines, and they are stated in this README only: the
+first is a step of the principal ideal theorem's route, and the other three are what the roadmaps
+named in Downstream consumers above take from this one.
 
 1. The local Brauer group on the imported continuous carrier, its invariant map, and the
    cohomological local Hilbert symbol built from Kummer classes, the continuous cup product and
@@ -2307,7 +2317,8 @@ stated in this README only.
    map on the idele layers with its descent to the idele-class layers (Layer 10): Tau Ceti's.
 7. The global idele-class formation, whose invariant *is* the sum-of-local-invariants map of
    item 6, global Artin reciprocity, and its comparison with the ideal-theoretic Artin map of
-   `NumberFieldArithmetic` (Layer 11): Tau Ceti's.
+   `NumberFieldArithmetic` (Layer 11): Tau Ceti's. **Open target** (Layer 11): the change of base
+   field of the ideal-theoretic Artin map along a finite extension of the base (§11.2).
 8. Global existence for a finite **abelian** layer over a number field, uniqueness of that layer,
    the global class-field correspondence with its quotient isomorphism and degree equality, and
    the norm-index theorem (Layer 12): Tau Ceti's.
@@ -2320,7 +2331,9 @@ stated in this README only.
    route reads, and the conductor–discriminant formula,
    with the discriminant the **product** and the conductor the **lcm** of the character
    conductors, and the conjugation equivariance of the Hilbert class field isomorphism for a
-   Galois extension of the base.
+   Galois extension of the base; the ray class tower of a modulus `f·p^∞` with `f` prime to `p`
+   (§13.2); and the image of the norm from a CM quadratic extension to the narrow class group
+   (§13.3).
 10. Hilbert reciprocity, derived from item 6 (Layer 14): Tau Ceti's `hilbertProductFormula`.
     Quadratic reciprocity is Mathlib's `legendreSym.quadratic_reciprocity`; its derivation from
     Hilbert reciprocity is a worked example (W.7), not a second theorem.
@@ -2700,8 +2713,9 @@ assume the conclusion.
   and its Artin isomorphism is Galois-equivariant.
 - F. Andreatta, E. Z. Goren, B. Howard and K. Madapusi Pera, *Faltings heights of abelian
   varieties with complex multiplication*, Annals of Mathematics 187 (2018), 391–531,
-  <https://annals.math.princeton.edu/wp-content/uploads/annals-v187-n2-p03-p.pdf> (agmp):
-  Proposition 9.5.2 and Lemmas 9.5.3–9.5.4, pp. 523–525.
+  <https://annals.math.princeton.edu/wp-content/uploads/annals-v187-n2-p03-p.pdf>,
+  arXiv:1508.00178v3 (agmp): the proof of Proposition 9.5.2 (the norm map (9.5.4)) and
+  Lemma 9.5.4.
 
 The mathematical statements use these locators; library declarations use the pinned modules
 listed in the supplier contracts.
