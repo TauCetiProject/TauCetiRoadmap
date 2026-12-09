@@ -121,7 +121,7 @@ components of `Map(K ⊙ Y, G X)`, that is, the maps `K ⊙ Y ⟶ G X` in the ho
 the maps `F(K ⊙ Y) ⟶ X` in the homotopy category of `B`, naturally in `Y`; so `Map(Y', G X) ⟶ Map(Y, G X)`
 is an isomorphism in the homotopy category of simplicial sets.
 
-*Needs:* §1.1.1; Part ModelCategories §1.1.1, §1.1.4, §2.1.3, §2.4.1, §3.2.5, §3.2.6; Part
+*Needs:* §1.1.1; Part ModelCategories §1.1.1, §1.1.4, §2.1.3, §2.4.1, §3.2.6, §3.3.5; Part
 MonoidalModelCategories §3.1.1, §5.1.2; EnrichedCategories §4.2.1.
 
 ### Dependencies
@@ -400,9 +400,9 @@ cocompletion).
 
 §1.1.1, §1.1.4 (K. Brown's lemma, weak equivalences detected in the homotopy category), §2.1.1, §2.1.3,
 §2.1.4, §2.2.1 (Quillen adjunctions and equivalences), §2.3.2 (uniqueness of a model structure), §2.4.1
-(left Quillen bifunctors), §3.1.1, §3.1.4 (homotopy colimits), §3.2.5, §3.2.6 (gluing lemma and its
-transfinite form), §3.3.1 (properness), §4.1.1–§4.1.3, §4.2.1, §4.2.2 (combinatorial model categories,
-Smith's theorem), §6.1.2–§6.1.4, §6.2.2 (projective structures, homotopy colimits).
+(left Quillen bifunctors), §3.1.1, §3.1.4 (homotopy colimits), §3.2.6 (transfinite form of the gluing
+lemma), §3.3.1 (properness), §3.3.5 (gluing lemma), §4.1.1–§4.1.3, §4.2.1, §4.2.2 (combinatorial model
+categories, Smith's theorem), §6.1.2–§6.1.4, §6.2.2 (projective structures, homotopy colimits).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part ReedyCategories
 
