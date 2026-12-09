@@ -2,7 +2,7 @@
 
 For a finite poset, construct its two integral polytopes, Stanley's transfer
 map, their lattice-point generating functions and their linear-extension
-volume formula. Main SymmetricFunctions §5.2 already owns P-partitions and
+volume formula. SymmetricFunctions §5.2 already owns P-partitions and
 their fundamental theorem; those statements are inputs here.
 
 ## Conventions
@@ -57,10 +57,10 @@ Native targets: `transfer_mem`, `inverseTransfer_mem`,
 
 ### 1.3 Integral denominators and small checks
 
-For each positive integer `m`, prove that `mf` has integral coordinates
+For every integer `m≥0`, prove that `mf` has integral coordinates
 if and only if `mφ(f)` does; prove the reverse statement using `ψ`.
-The native target is `transfer_integral`. Handle `m=0` separately when
-counting dilates. For an antichain both maps are the identity. For a chain
+The target is `transfer_integral`; at `m=0` both sides hold with integer zero.
+For an antichain both maps are the identity. For a chain
 `x<y`, transfer is `(f(x),f(y)-f(x))`, and its inverse is partial summation.
 The empty poset has one point in each polytope.
 
@@ -72,27 +72,36 @@ The empty poset has one point in each polytope.
 
 Construct the lattice-point bijection and prove for every `m≥0`
 `L_O(P)(m)=L_C(P)(m)=Ω(P,m+1)`. Identify the right-hand count with the
-bounded specialization of main SymmetricFunctions §5.2. Derive, for any
+following finite set in SymmetricFunctions §5.2: for a natural labeling γ,
+`Ω(P,m)` counts `(P,γ)`-partitions with values below m. Its fundamental
+theorem splits that set over the linear extensions. Derive, for any
 natural labeling, the formal identity
 `Σ_(m≥0) L_O(P)(m) z^m = (Σ_(w∈LE(P)) z^des(w))/(1-z)^(n+1)`.
 The same numerator holds for the chain polytope; prove independence from
 the chosen natural labeling through the lattice count.
 
-*Needs:* 1.3, main SymmetricFunctions §5.2 and formal power series.
+*Needs:* 1.3, SymmetricFunctions §5.2 and formal power series.
 Sources: Stanley, Theorem 4.1, p. 15; Gessel's survey, §2 equations
 (2.1)–(2.3), with the opposite-poset/endpoint conventions above.
 
 ### 2.2 Coordinate cells and volume
 
-Select the unit-cube coordinate-order cells indexed by linear extensions,
-using main TopologicalCombinatorics §1.1's Kuhn cells. Prove they cover
-`O(P)` and overlap only on lower-dimensional boundaries. Their individual
-coordinate volumes are `1/n!`, so prove
+Choose an identification of P with Fin n. For each permutation word w
+define the unit-cube cell `0≤f(w_1)≤⋯≤f(w_n)≤1`. Own the sorting proof
+that these n! cells cover the cube, and select the words that are linear
+extensions to cover O(P). Prove that distinct selected cells meet only
+on null coordinate-equality hyperplanes. Own their coordinate volume
+`1/n!` and its determinant/finite-additivity argument. For comparison
+with TopologicalCombinatorics §1.1, take N=n in its partial-sum coordinates,
+base z=(0,1,…,n−1), and translate z_i to f_i=z_i−i: the n! cells in
+that translated cube are the sorting cells above. For n=0 both models
+are a singleton. This supplier gives finite grid cells; the real-cell
+comparison, cube cover and volumes are proved here. Hence prove
 `vol(O(P))=vol(C(P))=e(P)/n!`; transfer is unimodular on each selected
 cell. This is a specialized transfer/cell comparison, not another general
 triangulation or general Ehrhart theorem.
 
-*Needs:* 1.2, 2.1, main TopologicalCombinatorics §1.1, finite measure
+*Needs:* 1.2, 2.1, TopologicalCombinatorics §1.1, finite measure
 additivity and null hyperplanes. Source: Stanley, Corollary 4.2, p. 15.
 
 ### 2.3 Comparability invariants
@@ -101,28 +110,37 @@ Prove the chain polytope depends only on the comparability graph. Deduce
 that the order polynomial and linear-extension number agree for two
 posets with the same comparability graph. For the fence, derive the
 coordinate-volume generating function `Σ_(n≥0) vol(C(F_n)) z^n=sec(z)+tan(z)`
-from the Euler-number/linear-extension comparison. Construct the
-alternating-permutation recurrence used here; prove its formal
-differential equation and identify the solution with `sec(z)+tan(z)`.
-The analytic/formal series adapter is explicit.
+by proving that the fence linear extensions correspond to alternating
+permutations, so `e(F_n)=E_n` and `vol(C(F_n))=E_n/n!`. Consume the Euler
+zigzag recurrence, enumeration and formal sec+tan identity from
+ClassicalArithmeticCompletion §§2.4,2.29–2.30; its §2.31 supplies the
+analytic interpretation. Those general Euler-number results are not proved
+again here. For the fence `a<b>c`, check
+`vol(C)=∫_0^1(1−t)²dt=1/3=E_3/3!`.
 
-*Needs:* 2.1–2.2, finite permutation counts and formal differential equations.
+*Needs:* 2.1–2.2; ClassicalArithmeticCompletion §§2.4,2.29–2.31;
+the fence/alternating-permutation bijection just specified.
 Source: Stanley, Example 4.3 and Corollaries 4.4–4.5, pp. 15–16.
 
 ## Ownership and native boundaries
 
-Main SymmetricFunctions §§5.1–5.3 owns QSym, P-partitions and their
+SymmetricFunctions §§5.1–5.3 owns QSym, P-partitions and their
 linear-extension expansion. SymbolicMethodAndCombinatorialClasses owns
-general generating-function constructions. Main TopologicalCombinatorics
-owns the ambient Kuhn triangulation. EulerianPosetsAndCdIndex and
+general generating-function constructions. TopologicalCombinatorics
+owns the simplex-grid Kuhn subdivision; §2.2 owns its real unit-cube adapter.
+ClassicalArithmeticCompletion §§2.4,2.29–2.31 owns Euler-number recurrence,
+alternating-permutation enumeration and the formal/analytic sec+tan identities. EulerianPosetsAndCdIndex and
 MobiusFunctionsOfLattices own incidence zeta polynomials and Möbius
 invariants; their chain counts are different from the maps counted by
 `Ω(P,m)`. General lattice triangulation/index reduction remains with
-UnimodularTriangulationsAndKnudsenMumfordWaterman. None is reproposed.
+UnimodularTriangulationsAndKnudsenMumfordWaterman.
 
-The native file states the transfer headline on existing carriers.
-Lattice-count, triangulation and volume bridges remain constructions of
-Layer 2. Its `sorry` goals are specifications, not proofs.
+The target signatures state both lattice counts, the order-polytope volume
+and equality of the two volumes, as well as the transfer identities on
+existing carriers. The descent-series identity is described in §2.1;
+its label-word and descent-polynomial adapters are not defined in this file.
+The real sorting-cell comparison is a construction target of §2.2. All `sorry`
+goals are unproved specifications.
 
 ## References and credits
 
