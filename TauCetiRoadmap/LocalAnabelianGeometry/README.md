@@ -117,10 +117,10 @@ closure of `ℚ_p`. It restricts to an embedding of `K` with image an intermedia
 `K_ι ⊆ PadicAlgCl p`, and `σ ↦ ι σ ι⁻¹` is an isomorphism of topological groups
 `G_K ≃ₜ* K_ι.fixingSubgroup ≤ Gal(PadicAlgCl p/ℚ_p)`. Composed with
 `IntermediateField.fixingSubgroupEquiv` it lands in `PadicAlgCl p ≃ₐ[K_ι] PadicAlgCl p`, the `G_K`
-of PadicPeriodRings §1. Two choices of `ι` differ by an element of `Gal(PadicAlgCl p/ℚ_p)`, which
+of PadicPeriodRings §2.1. Two choices of `ι` differ by an element of `Gal(PadicAlgCl p/ℚ_p)`, which
 conjugates one model onto the other, so every dimension of invariants below is independent of `ι`.
 Through the model, `G_K` acts continuously on `ℂ_p` (PadicPeriodRings §1.1), and
-`localCyclotomicCharacter p K` is the cyclotomic character of PadicPeriodRings §1: both are
+`localCyclotomicCharacter p K` is the cyclotomic character of PadicPeriodRings §0.6: both are
 Mathlib's `cyclotomicCharacter` on roots of unity, which `ι` preserves.
 
 **Checks.**
@@ -565,20 +565,20 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1: `Σ_i d^i_K(V) = dim_K D
 
 - `V = ℚ_p(1) ⊕ ℚ_p`: `d^1 = d^0 = 1`, the sum is `2 = dim V`.
 - `V = ℚ_p^2` with `σ ↦ [[1, log χ_cyc(σ)], [0, 1]]`, a `1`-step solvable representation: `d^0 = 1`,
-  since `log χ_cyc` is a nonzero class in `H¹(G_K, ℂ_p)` (PadicPeriodRings §1.4), and `d^i = 0`
+  since `log χ_cyc` is a nonzero class in `H¹(G_K, ℂ_p)` (PadicPeriodRings §1.9), and `d^i = 0`
   for `i ≠ 0`. The sum is `1 < 2`: `V` is not Hodge–Tate.
 
-*Needs:* 0.1; PadicPeriodRings §§1.1, 1.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
+*Needs:* 0.1; PadicPeriodRings §§1.1, 1.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
 
 ### 4.2 Lines with coefficients
 
 For `E/ℚ_p` finite Galois with an embedding of `K`, and `V` an `E`-linear Hodge–Tate representation
 of `E`-dimension `1`, `d^i_K(V) = [E : K] · #{τ : K → E | HT_τ(V) = i}`: decompose
 `ℂ_p ⊗_{ℚ_p} V = ∏_{τ' : E → ℂ_p} ℂ_p ⊗_{E,τ'} V`, whose factors are permuted by `G_K` in
-`[K : ℚ_p]` orbits of size `[E : K]`, and use `tateSen_H0` (PadicPeriodRings §1.4)
+`[K : ℚ_p]` orbits of size `[E : K]`, and use `tateSen_H0` (PadicPeriodRings §1.9)
 [Serre, *Abelian ℓ-adic representations*, III, App. §5; Mochizuki 2012, Prop. 3.2].
 
-*Needs:* 4.1; PadicPeriodRings §1.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
+*Needs:* 4.1; PadicPeriodRings §1.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
 
 ### 4.3 Descent of invariants
 
@@ -663,7 +663,7 @@ characters with `d^{−1} = 1` are uniformizing.
 ### Dependencies
 
 Layer 0 (0.1–0.4); ClassFieldTheory Layer 7; FilteredLocalGaloisGroups §3.1; PadicPeriodRings
-§§1.1, 1.2 and 1.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1, R07.P7.3.
+§§1.1–1.2, 1.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1, R07.P7.3.
 
 ## Layer 5: geometricity criteria
 
@@ -949,11 +949,11 @@ kernel being exactly `μ_{p^∞}(K)` is not part of it.
 
 [PadicPeriodRings](../PadicPeriodRings/README.md):
 
-- §1.1: the continuous action of `G_K` on `ℂ_p = PadicComplex p`, for `K` a finite intermediate
+- §§1.1, 2.1: the continuous action of `G_K` on `ℂ_p = PadicComplex p`, for `K` a finite intermediate
   field of `PadicAlgCl p` (`completedGaloisAction`, `completedGaloisAction_continuous`).
 - §1.2: Ax–Sen–Tate, `padicComplex_fixed_eq` and `padicComplex_fixed_closure_eq` (the fixed points
   of a closed subgroup `H ≤ G_{ℚ_p}` are the closure of its fixed field).
-- §1.4: Tate's `tateSen_H0`, `ℂ_p(i)^{G_K} = 0` for `i ≠ 0` and `K` for `i = 0`, and the class of
+- §1.9: Tate's `tateSen_H0`, `ℂ_p(i)^{G_K} = 0` for `i ≠ 0` and `K` for `i = 0`, and the class of
   `log χ` in `H¹(G_K, ℂ_p)` from `tateSen_H1`.
 
 ### From FiniteFlatGroupsAndIntegralPadicHodgeTheory
