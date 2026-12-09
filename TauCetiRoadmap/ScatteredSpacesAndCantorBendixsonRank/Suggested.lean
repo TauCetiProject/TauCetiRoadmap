@@ -5,12 +5,13 @@ import Mathlib
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's theorems against
 the pinned Mathlib, each with `sorry`, using Mathlib's iterated derived sets
-`CantorBendixson.iteratedDerivedSet` (notation `sᵈ[a]`) and perfect kernel
-`CantorBendixson.perfectKernel`. Every headline theorem of the README is statable at the pins and
+`iteratedDerivedSet` (notation `sᵈ[a]`, scoped in `CantorBendixson`) and perfect kernel
+`perfectKernel`. Every headline theorem of the README is statable at the pins and
 is stated here.
 -/
 
-open Set Function Topology MeasureTheory CantorBendixson Ordinal
+open Set Function Topology MeasureTheory Ordinal
+open scoped CantorBendixson
 
 universe u
 

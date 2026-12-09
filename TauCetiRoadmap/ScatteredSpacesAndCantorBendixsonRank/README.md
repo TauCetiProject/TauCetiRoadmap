@@ -38,12 +38,11 @@ spaces. It sits beside BorelEquivalenceRelations, which leaves Cantor–Bendixso
 
 - `derivedSet s` is Mathlib's set of accumulation points of `s`. A point `x ∈ s` is isolated in
   `s` when `x ∉ derivedSet s`, equivalently when some open `U` has `U ∩ s = {x}`.
-- `sᵈ[a]` is Mathlib's `CantorBendixson.iteratedDerivedSet s a`, for an ordinal `a` in the
+- `sᵈ[a]` is Mathlib's `iteratedDerivedSet s a`, for an ordinal `a` in the
   universe of the space: `sᵈ[0] = s`, `sᵈ[a + 1] = derivedSet (sᵈ[a]) ∩ sᵈ[a]`, and the
   intersection of the earlier stages at a limit ordinal. For a closed `s` every stage is closed
-  and the successor step is `derivedSet (sᵈ[a])`. `perfectKernel s` is Mathlib's
-  `CantorBendixson.perfectKernel s`, the intersection of all stages. "The `a`-th derivative of
-  `X`" means `(univ : Set X)ᵈ[a]`.
+  and the successor step is `derivedSet (sᵈ[a])`. `perfectKernel s` is Mathlib's perfect kernel,
+  the intersection of all stages. "The `a`-th derivative of `X`" means `(univ : Set X)ᵈ[a]`.
 - Ordinals carry Mathlib's order topology, and an interval `[0, γ]` is `Set.Iic γ` with the
   subspace topology. `ω` is `Ordinal.omega0` and `ω₁` is Mathlib's first uncountable ordinal
   `Ordinal.omega 1`. "Countable ordinal" means an ordinal below `ω₁`.
@@ -422,10 +421,10 @@ Cantor–Bendixson ranks among the topics it leaves out; this roadmap states non
 
 - `derivedSet`, `relDerivedSet` (`Mathlib/Topology/DerivedSet.lean`): `derivedSet A` is the set of
   `x` with `AccPt x (𝓟 A)`; `relDerivedSet A = derivedSet A ∩ A`.
-- `CantorBendixson.iteratedDerivedSet`, notation `sᵈ[a]`, `iteratedDerivedSet_succ`,
+- `iteratedDerivedSet`, notation `sᵈ[a]` (scoped in `CantorBendixson`), `iteratedDerivedSet_succ`,
   `iteratedDerivedSet_limit` (for `Order.IsSuccLimit a`), `iteratedDerivedSet_antitone`,
   `isClosed_iteratedDerivedSet` (for closed `s`), `iteratedDerivedSet_mem_fixedPoints`,
-  `CantorBendixson.perfectKernel`, `perfectKernel_subset_iteratedDerivedSet`,
+  `perfectKernel`, `perfectKernel_subset_iteratedDerivedSet`,
   `perfectKernel_eq_iteratedDerivedSet_of_mem_fixedPoints`, `perfect_perfectKernel` (for closed
   `s`), `Perfect.subset_perfectKernel` (`Mathlib/Topology/CantorBendixson.lean`); no hypothesis on
   the space.
