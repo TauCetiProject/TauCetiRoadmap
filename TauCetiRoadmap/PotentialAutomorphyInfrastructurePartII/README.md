@@ -229,7 +229,7 @@ Fix `F` CM or totally real and a soluble Galois extension `M/F` of degree `m`, w
 
 *Route.* Reduce to `m` prime: for `F ⊂ F_1 ⊂ M` with `F_1/F` cyclic of prime degree, the restriction to `G_M` of the Hodge–Tate regular `Ind_{G_M}^{G_F} r` is the sum of the `Gal(M/F)`-conjugates of `r`, which are therefore pairwise non-isomorphic, so `Ind_{G_M}^{G_{F_1}} r` is irreducible (Mackey); apply the prime case and induct. For `m` prime, with `σ` generating `Gal(M/F)` and `κ` its character group, `r_{l,ι}(Π) ⊗ κ ≅ r_{l,ι}(Π)` gives `Π ⊗ (κ ∘ Art_F ∘ det) ≅ Π`, so there is a cuspidal `π` on `GL_n(𝔸_M)` with `π ⊞ π^σ ⊞ ⋯ ⊞ π^{σ^{m−1}}` the base change of `Π` (EndoscopicTransferAndUnitaryTraceComparison §6.26); `π ⊗ ‖det‖^{n(1−m)/2}` is regular algebraic. Polarization: `π^c ≅ (π^{σ^i})^∨ ⊗ (χ ∘ N_{M/F⁺} ∘ det)` for some `i`; the central character makes `π ⊗ ‖det‖^{−wt(χ)/4}` unitary with half-integral Harish-Chandra parameter at each `v | ∞`, so Lemma 2.2.3 gives `π_v^c ≅ π_v^∨ ⊗ |det|_v^{wt(χ)/2}`, and regularity of the base change forces `i = 0`. Finally `r_{l,ι}(Π)|G_M` is both `⊕_j r_{l,ι}(π ⊗ ‖det‖^{n(1−m)/2})^{σ^j}` and `⊕_j r^{σ^j}`, and irreducibility of `r` identifies `r` with one summand.
 
-*Needs:* §§0.3, 0.9; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.26 (cyclic base change and automorphic induction); ArithmeticGaloisRepresentations §1.3 (continuous induction from open subgroups, Frobenius reciprocity, the Mackey decomposition), §5.3 (recognition by Frobenius polynomials); AutomorphicFormsOnReductiveGroups Layer 2 (real reductive representations), with §2.26 for the archimedean statement.
+*Needs:* §§0.3, 0.9; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.26 (cyclic base change and automorphic induction); ArithmeticGaloisRepresentations §1.3 (continuous induction from open subgroups, Frobenius reciprocity, the Mackey decomposition), §5.3 (recognition by Frobenius polynomials); AutomorphicFormsOnReductiveGroups §2.26 (conjugate self-duality of unitary modules of `GL_n` with half-integral parameter).
 
 **Checks.**
 
@@ -264,7 +264,7 @@ Let `l` be a prime, `F` imaginary CM with maximal totally real subfield `F⁺`, 
 
 ### Dependencies
 
-PotentialAutomorphyInfrastructure §§2.3, 2.5, 3.44–3.47 (the parent: `ι`-ordinarity, the Steinberg criterion, soluble base change and auxiliary fields); AutomorphicGaloisRepresentationsPartII AG2.0, AG2.5–AG2.7; ArithmeticGaloisRepresentations §§1.3, 5.3, 7.4; LocalGaloisDeformationRings §§0.3, 1.7; PadicHodgeTheory §§3.4–3.6, 5.3; SmoothRepresentationsOfLocalGroups §§SR.2.2, SR.2.3, SR.5.2; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.26; PotentialModularityAndCompatibleSystems §2.15; AutomorphicFormsOnReductiveGroups Layer 2; ClassFieldTheory Layer 12.
+PotentialAutomorphyInfrastructure §§2.3, 2.5, 3.44–3.47 (the parent: `ι`-ordinarity, the Steinberg criterion, soluble base change and auxiliary fields); AutomorphicGaloisRepresentationsPartII AG2.0, AG2.5–AG2.7; ArithmeticGaloisRepresentations §§1.3, 5.3, 7.4; LocalGaloisDeformationRings §§0.3, 1.7; PadicHodgeTheory §§3.4–3.6, 5.3; SmoothRepresentationsOfLocalGroups §§SR.2.2, SR.2.3, SR.5.2; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.26; PotentialModularityAndCompatibleSystems §2.15; AutomorphicFormsOnReductiveGroups §2.26; ClassFieldTheory Layer 12.
 
 ## Layer 1: Component deformation problems and potential diagonalizability
 
