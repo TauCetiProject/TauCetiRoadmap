@@ -5,11 +5,11 @@ public import TauCeti.Analysis.PDE.Yamabe.ConformalLaplacian
 public import TauCeti.Analysis.PDE.Yamabe.Quotient
 public import TauCeti.Analysis.PDE.Yamabe.SphereConstant
 public import TauCeti.Analysis.Sobolev.D1p0.Basic
-public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ConformallyFlat
+public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ConformallyFlat.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Total
-public import TauCeti.Geometry.Manifold.Riemannian.WithMetric
+public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 
 /-!
 # The Yamabe problem and conformal scalar curvature: target signatures
