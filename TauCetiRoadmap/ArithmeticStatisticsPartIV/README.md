@@ -86,7 +86,7 @@ Required definitions and properties:
 
 Define `h_m(K)` as `Nat.card` of the subtype `{c : ClassGroup (𝓞 K) // c ^ m = 1}`; it is the kernel of the m-th power endomorphism of the finite abelian group `Cl(K)`. For a finite abelian group `A, #A[m] = #(A/mA) = #Hom(A, ℤ/mℤ)` (duality of finite abelian groups), and for `m = p` prime `#A[p] = p^{rk_p A}`. For coprime `m`, m': `A[mm'] ≅ A[m] × A[m']`, so `h_{mm'} = h_m h_{m'}`; and `h_m(K)` divides `h(K) = NumberField.classNumber K` by Lagrange.
 
-*Needs:* `ClassGroup` (Mathlib), `NumberField.RingOfIntegers` (Mathlib), `NumberField.classNumber` (Mathlib), `TauCeti.ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` (Tau Ceti).
+*Needs:* `ClassGroup` (Mathlib), `NumberField.RingOfIntegers` (Mathlib), `NumberField.classNumber` (Mathlib), `ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` (Tau Ceti).
 
 ([5], Theorem 2, p. 1; [5], Section 8.5, p. 26; [22], Section 1, p. 1.)
 
@@ -808,11 +808,11 @@ Required definitions and properties:
 - A group isomorphism preserves every prime-power rank.
 - Prime-power rank is additive on finite direct products.
 - For `k≥1, rk_{p^{k+1}}(A)≤rk_{p^k}(A)`.
-- For `p=2,k=1, 2^{rk₂(A)}` equals the cardinal of `A/A²`; for `A=Cl(K)`, use `TauCeti.ClassGroup.ElementaryTwoQuotient`.
+- For `p=2,k=1, 2^{rk₂(A)}` equals the cardinal of `A/A²`; for `A=Cl(K)`, use `ClassGroup.ElementaryTwoQuotient`.
 
 Take the image of the power homomorphism, then its p-torsion. Finite abelian group structure identifies the resulting cardinal with a power of p. Relate the cardinal to the adjacent quotient; the p-power factor decomposition gives the rank, and the existing elementary-two quotient supplies the `k=1` comparison.
 
-*Needs:* torsion count of class groups (§3.1), `NumberField.NarrowClassGroup` (Tau Ceti), `NumberField.NarrowClassGroup.instFinite` (Tau Ceti), `TauCeti.ClassGroup.ElementaryTwoQuotient` (Tau Ceti), `TauCeti.ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` (Tau Ceti).
+*Needs:* torsion count of class groups (§3.1), `NumberField.NarrowClassGroup` (Tau Ceti), `NumberField.NarrowClassGroup.instFinite` (Tau Ceti), `ClassGroup.ElementaryTwoQuotient` (Tau Ceti), `ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` (Tau Ceti).
 
 ([22], §1, p. 1; §3.2, Lemma 9, p. 11.)
 
@@ -1039,7 +1039,7 @@ Use `PMF`, `PMF.tsum_coe`, `ENNReal.tsum_add` and nonnegative infinite sums. Nor
 
 ### From Tau Ceti
 
-Use `TauCeti.ClassGroup.ElementaryTwoQuotient` and `TauCeti.ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` in `TauCeti.RingTheory.ClassGroup.ElementaryTwoQuotient`: for a finite class group, the square quotient and the two-torsion have equal cardinality. This gives the class-group specialization of the `p=2,k=1` rank comparison. Use `NumberField.NarrowClassGroup` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic` and its `instFinite` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite` when the input is `Cl⁺(K)`. No `narrow/wide` identification is assumed.
+Use `ClassGroup.ElementaryTwoQuotient` and `ClassGroup.card_elementaryTwoQuotient_eq_card_twoTorsion` in `TauCeti.RingTheory.ClassGroup.ElementaryTwoQuotient`: for a finite class group, the square quotient and the two-torsion have equal cardinality. This gives the class-group specialization of the `p=2,k=1` rank comparison. Use `NumberField.NarrowClassGroup` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic` and its `instFinite` from `TauCeti.NumberTheory.NumberField.NarrowClassGroup.Finite` when the input is `Cl⁺(K)`. No `narrow/wide` identification is assumed.
 
 ### From roadmaps on main
 
