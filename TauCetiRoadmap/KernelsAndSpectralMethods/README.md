@@ -1331,7 +1331,7 @@ are:
   `TauCeti.exists_finset_isCover_of_subset_closedBall`
   (`TauCeti/Analysis/Normed/Module/CoveringNumber.lean`).
 - `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences` (McDiarmid,
-  `TauCeti/Probability/McDiarmid.lean`).
+  `TauCeti/Probability/McDiarmid/Basic.lean`).
 - `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance.lean`) and
   `TauCeti.Probability.empiricalFiniteMeasure`
   (`TauCeti/Probability/Process/EmpiricalMeasure.lean`).
