@@ -119,4 +119,81 @@ theorem darkRingTransfer_posSemidef (N : ℕ) {κ : ℝ} (hκ : 0 ≤ κ) (v : F
     (darkRingTransfer N κ v).PosSemidef := by
   sorry
 
+/-! ## Layer 4: The closing chain on the finite discrete lattice -/
+
+/-- Spectral gap of the open chain in units of `|t|` (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, §5.1). -/
+noncomputable def chainSpectralGap (N : ℕ) : ℝ :=
+  2 * Real.cos (Real.pi / ((N : ℝ) + 1)) - 2 * Real.cos (2 * Real.pi / ((N : ℝ) + 1))
+
+/-- String tension `-log (tanh β)` of the Z₂ lattice gauge field (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, §10.1). -/
+noncomputable def stringTension (β : ℝ) : ℝ := -Real.log (Real.tanh β)
+
+/-- Total lattice gap: the minimum of the chain gap, the dimensional gap `CM d` and the
+string tension. -/
+noncomputable def latticeTotalGap (N d : ℕ) (β : ℝ) : ℝ :=
+  min (chainSpectralGap N) (min (CM d) (stringTension β))
+
+/-- Adjacency matrix of the open chain (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
+noncomputable def openChainAdj (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  (SimpleGraph.pathGraph N).adjMatrix ℝ
+
+/-- Sublattice sign `diagonal ((-1) ^ x)` of the path (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
+noncomputable def pathSublattice (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  Matrix.diagonal fun x => (-1) ^ (x : ℕ)
+
+/-- Open chain with staggered (Kogut–Susskind) mass `m` (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
+noncomputable def staggeredPathHamiltonian (t m : ℝ) (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
+  m • pathSublattice N - t • openChainAdj N
+
+/-- Maximal group velocity of the open chain (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
+noncomputable def maxCurrent (t a : ℝ) (N : ℕ) : ℝ :=
+  2 * |a * t| * Real.cos (Real.pi / ((N : ℝ) + 1))
+
+/-- Step time of the open chain (supplier:
+`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions). -/
+noncomputable def tauStep (t : ℝ) (N : ℕ) : ℝ :=
+  1 / (2 * |t| * Real.cos (Real.pi / ((N : ℝ) + 1)))
+
+/-- Area-law entropy `S(A) = k_B c³ A / (4 G ħ)` (supplier: `HorizonThermodynamicsAndUnruh`). -/
+noncomputable def areaEntropy (kB G hbar c A : ℝ) : ℝ := kB * c ^ 3 * A / (4 * G * hbar)
+
+/-- Energy `H c³ a₀ / (8 π G)` of one horizon bit (supplier: `HorizonThermodynamicsAndUnruh`). -/
+noncomputable def horizonBitEnergy (G hbar c H : ℝ) : ℝ :=
+  H * c ^ 3 / (8 * Real.pi * G) * bitArea G hbar c
+
+/-- `README.md`, Layer 4, `4.1`: for `4 ≤ d` the dimensional gap lies in
+`[(94 - 42 √5) / 5, π² / 3 - 3)`. -/
+theorem CM_mem_Ico {d : ℕ} (hd : 4 ≤ d) :
+    (94 - 42 * Real.sqrt 5) / 5 ≤ CM d ∧ CM d < Real.pi ^ 2 / 3 - 3 := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.2`: the total lattice gap is positive. -/
+theorem latticeTotalGap_pos {N d : ℕ} (hN : 2 ≤ N) (hd : 4 ≤ d) {β : ℝ} (hβ : 0 < β) :
+    0 < latticeTotalGap N d β := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.3`: the closing chain of the model on the finite discrete
+lattice. -/
+theorem tightBindingAlphaModel_closing {kB G hbar c H A ℓ a t m v β : ℝ} {N d K n : ℕ}
+    (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c) (hH : 0 < H)
+    (hArea : bitArea G hbar c ≤ A) (hN : 2 ≤ N) (hd : 4 ≤ d) (hβ : 0 < β)
+    (hv : 0 < v) (hvc : v ≤ maxCurrent t a N) :
+    (0 < CM d ∧ 1 ≤ bitsAvailable G hbar c d A) ∧
+    (areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2 ∧
+      0 < horizonBitEnergy G hbar c H) ∧
+    (Tendsto sphereNormalCurvature atTop (𝓝 0) ∧
+      Tendsto (fun k : ℕ => sphereChordStep k a) atTop (𝓝 a)) ∧
+    12 * Real.pi / cosmologicalConstantBits K ℓ = (K : ℝ) * (4 * ℓ ^ 2 * Real.log 2) ∧
+    0 < latticeTotalGap N d β ∧
+    (∀ (E : ℝ) (w : Fin N → ℝ), w ≠ 0 →
+      staggeredPathHamiltonian t m N *ᵥ w = E • w → |m| ≤ |E|) ∧
+    (n : ℝ) * tauStep t N ≤ n * |a| / v := by
+  sorry
+
 end TauCetiRoadmap.TightBindingAlphaModel

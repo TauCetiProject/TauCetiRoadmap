@@ -1,6 +1,6 @@
 # Roadmap: Tight-Binding Alpha Model (boundary bit threshold, curvature, and soft-coupling transfer)
 
-**Summary.** This roadmap formalizes the unified discrete-lattice interface of the *Tight-Binding Alpha Model* (downstream consumer of `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` and `HorizonThermodynamicsAndUnruh`, tying together the dimensional bit-gate, continuum curvature limits, boundary-bit cosmological constant, and soft-coupling transfer matrix): (1) the dimensional bit-gate `CM d = coherenceConstantSq d - 1` and available boundary-bit count `bitsAvailable`, restricted to `d ≥ 2`, which vanishes at `d = 2, 3` and opens at `d = 4` (`CM` is the supplier's `massConstantSq`, `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §5.2); (2) the sphere-diameter normal-curvature, Gaussian-curvature, and chord-step limits (`2 / n → 0`, `4 / n² → 0`, `n sin(a / n) → a`) and the boundary-bit cosmological constant `Λ = 3 π / (ℓ² N log 2)` matching the de Sitter horizon area `12 π / Λ = N a₀`; and (3) the dimensionless soft-coupling attenuation `softCoupling κ = 1 / (1 + κ)` and positive semidefinite dark-ring transfer matrix `darkRingTransfer N κ v`. Together, these layers provide a single discrete-lattice / semiclassical-horizon interface combining bit availability, large-diameter continuum convergence, and positive-semidefinite coupling.
+**Summary.** This roadmap formalizes the unified discrete-lattice interface of the *Tight-Binding Alpha Model* (downstream consumer of `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` and `HorizonThermodynamicsAndUnruh`, tying together the dimensional bit-gate, continuum curvature limits, boundary-bit cosmological constant, and soft-coupling transfer matrix): (1) the dimensional bit-gate `CM d = coherenceConstantSq d - 1` and available boundary-bit count `bitsAvailable`, restricted to `d ≥ 2`, which vanishes at `d = 2, 3` and opens at `d = 4` (`CM` is the supplier's `massConstantSq`, `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §5.2); (2) the sphere-diameter normal-curvature, Gaussian-curvature, and chord-step limits (`2 / n → 0`, `4 / n² → 0`, `n sin(a / n) → a`) and the boundary-bit cosmological constant `Λ = 3 π / (ℓ² N log 2)` matching the de Sitter horizon area `12 π / Λ = N a₀`; (3) the dimensionless soft-coupling attenuation `softCoupling κ = 1 / (1 + κ)` and positive semidefinite dark-ring transfer matrix `darkRingTransfer N κ v`; and (4) the closing chain on the finite discrete lattice: the uniform floor `(94 - 42√5) / 5 ≤ CM d < π² / 3 - 3` of the dimensional gap for every `d ≥ 4`, the total lattice gap `latticeTotalGap N d β = min (chainSpectralGap N) (min (CM d) (stringTension β)) > 0`, and one statement joining the bit gate, the horizon bit, the curvature limits, the boundary-bit cosmological constant, the total lattice gap, the staggered-mass bound and the step bound. Together, these layers provide a single discrete-lattice / semiclassical-horizon interface combining bit availability, large-diameter continuum convergence, and positive-semidefinite coupling.
 
 **Scope note on novelty.** Classical sphere curvature is used as background geometry. The combined framework (*Tight-Binding Alpha Model* / *Elemental Dimensional Uncertainty*) and its definitions (`bitsAvailable`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`) are **new definitions and results proposed by this roadmap**, formalized directly over `Mathlib`.
 
@@ -50,10 +50,41 @@ For `0 ≤ κ` and `v : Fin N → ℝ`, prove `(darkRingTransfer N κ v).PosSemi
 *Needs:* Layer 3.1 (`0 < softCoupling κ` for `0 ≤ κ`).
 *Source:* New framework definition (`Tight-Binding Alpha Model`), proved directly over `Mathlib` (`Mathlib/LinearAlgebra/Matrix/PosDef.lean`).
 
+## Layer 4: The closing chain on the finite discrete lattice
+
+Every object of this layer is a finite matrix or a real number attached to a finite chain of `N` sites, a finite Hilbert space `ℂ^d`, or a finite plaquette complex. No continuum limit is taken and no statement on `ℝ⁴` or Minkowski space is made; `N → ∞` means `N` finite and as large as one likes.
+
+### 4.1 Uniform floor of the dimensional gap (`CM_mem_Ico`)
+
+For `4 ≤ d`, prove `(94 - 42 * Real.sqrt 5) / 5 ≤ CM d ∧ CM d < Real.pi ^ 2 / 3 - 3`. The dimensional gap is algebraic and dimensionless: it vanishes at `d = 2, 3` (1.1), opens at `d = 4` with the value `CM 4 = (94 - 42√5) / 5 ≈ 0.017`, and for every larger `d` it stays at least `CM 4` and below `π² / 3 - 3 ≈ 0.290`, the value approached but never reached as `d` grows.
+*Needs:* `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §3.2 (`coherenceConstantSq_strictMonoOn`, `one_lt_coherenceConstantSq_lt`) and §5.2 (`massConstantSq_four_eq`).
+*Proof sketch:* `CM 4 ≤ CM d` by strict monotonicity on `{d | 3 ≤ d}`; the upper bound is `coherenceConstantSq d < π² / 3 - 2` minus `1`.
+
+### 4.2 The total lattice gap (`latticeTotalGap_pos`)
+
+Define `latticeTotalGap N d β = min (chainSpectralGap N) (min (CM d) (stringTension β))`: the spectral gap of the open chain (in units of `|t|`), the dimensional gap, and the string tension of the Z₂ lattice gauge field, which is the log-ratio of the two eigenvalues of its transfer matrix. For `2 ≤ N`, `4 ≤ d` and `0 < β`, prove `0 < latticeTotalGap N d β`.
+Only the dimensional component has a floor uniform in `N` (4.1); `chainSpectralGap N` tends to `0` as `N` grows.
+*Needs:* `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §5.1 (`chainSpectralGap_pos`), §5.2 (`massConstantSq_pos`) and §10.1, §10.3 (`stringTension_pos`, `log_cosh_div_sinh_eq_stringTension`).
+
+### 4.3 The closing chain (`tightBindingAlphaModel_closing`)
+
+For `0 < G, hbar, c, H`, `bitArea G hbar c ≤ A`, `2 ≤ N`, `4 ≤ d`, `0 < β` and `0 < v ≤ maxCurrent t a N`, prove the conjunction of:
+- the bit gate: `0 < CM d` and `1 ≤ bitsAvailable G hbar c d A`;
+- the horizon bit: `areaEntropy kB G hbar c (bitArea G hbar c) = kB * Real.log 2` and `0 < horizonBitEnergy G hbar c H`;
+- the curvature limits: `sphereNormalCurvature → 0` and `sphereChordStep n a → a`, with `a` the lattice spacing;
+- the boundary-bit cosmological constant: `12 * Real.pi / cosmologicalConstantBits K ℓ = K * (4 * ℓ ^ 2 * Real.log 2)`;
+- the total lattice gap: `0 < latticeTotalGap N d β`;
+- the staggered (Kogut–Susskind) mass `m = y v` of a Yukawa coupling: every eigenvalue `E` of `staggeredPathHamiltonian t m N` has `|m| ≤ |E|`;
+- the step bound (the lattice speed limit, of Lieb–Robinson type): `n * tauStep t N ≤ n * |a| / v`.
+
+This is the statement that closes the model; each conjunct is a result of a supplier node or of Layers 1–2 and 4.2, and no conjunct is proved again here.
+*Needs:* Layers 1.1, 2.1, 2.2 and 4.2; `HorizonThermodynamicsAndUnruh` 3.1 and 3.3; `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §6.2 (`abs_le_abs_of_staggeredPathHamiltonian_mulVec`) and §7.1 (`natCast_mul_tauStep_le`).
+*Source:* Combination proposed in this roadmap; every conjunct is cited above.
+
 ## Scope and ownership
 
-- This roadmap owns the *Tight-Binding Alpha Model* definitions and combined chain targets (`bitsAvailable`, `sphereNormalCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`).
-- `theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `planckLengthSq`, and `bitArea` are the suppliers' definitions (`TightBindingDiscreteLatticeAlphaModelDimensionlessGap` Conventions and §5.2; `HorizonThermodynamicsAndUnruh` Conventions and Layer 3), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`; `Nreal` is a local abbreviation for `(d : ℝ) + 1`.
+- This roadmap owns the *Tight-Binding Alpha Model* definitions and combined chain targets (`bitsAvailable`, `sphereNormalCurvature`, `sphereGaussianCurvature`, `sphereChordStep`, `cosmologicalConstantBits`, `softCoupling`, `darkRingTransfer`, `latticeTotalGap`).
+- `theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `chainSpectralGap`, `stringTension`, `openChainAdj`, `pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent`, `tauStep`, `planckLengthSq`, `bitArea`, `areaEntropy`, and `horizonBitEnergy` are the suppliers' definitions (`TightBindingDiscreteLatticeAlphaModelDimensionlessGap` Conventions, §5.2 and Layer 10; `HorizonThermodynamicsAndUnruh` Conventions and Layer 3), repeated in `Suggested.lean` solely so the statements elaborate against `Mathlib`; `Nreal` is a local abbreviation for `(d : ℝ) + 1`.
 - The identification `12 π / Λ = N (4 ℓ² log 2)` (`cosmologicalConstantBits`) is proposed in this roadmap (no external source); the bit area `4 ℓ² log 2` is supplied by `HorizonThermodynamicsAndUnruh`.
 
 ## References
