@@ -434,7 +434,7 @@ For the proof, transfer QuantumEnvelopingAlgebras §0.3’s quantum Lucas theore
 
 ### 3.7 Andrews–Gordon identities in Nahm normalization
 
-Prove the Andrews–Gordon identities with the following hypotheses. For r≥0 let A be the r×r matrix A_jl=2min(j,l), and for 1≤i≤r+1 let B^(i)∈ℤ^r have B^(i)_j=max(0,j−i+1), so that B^(r+1)=0. Then Σ_(n∈ℕ^r) q^(½nᵀAn+B^(i)·n)/∏_(j=1)^r P_(n_j)(q;q)=∏_(k≥1, k≢0,±i mod 2r+3)(1−q^k)⁻¹ for complex |q|<1, absolutely and locally uniformly, and for every commutative ring K the corresponding identity holds in K⟦X⟧ with the inverse of the constant-one product. (Andrews1976, Theorem 7.8; CGZ2017, §7.2, (45), p. 37, for i=r+1 in this normalization.) With N_j=n_j+⋯+n_r the exponent is N₁²+⋯+N_r²+N_i+⋯+N_r. At r=1 these are the two identities of 3.3: i=2 gives the first and i=1 the second. At r=0 the index set is one point and no k≥1 remains in the product, so both sides are 1.
+Prove the Andrews–Gordon identities with the following hypotheses. For r≥0 let A be the r×r matrix A_jl=2min(j,l), and for 1≤i≤r+1 let `B^(i)∈ℤ^r` have `B^(i)_j=max(0,j−i+1)`, so that `B^(r+1)=0`. Then Σ_(n∈ℕ^r) q^(½nᵀAn+B^(i)·n)/∏_(j=1)^r P_(n_j)(q;q)=∏_(k≥1, k≢0,±i mod 2r+3)(1−q^k)⁻¹ for complex |q|<1, absolutely and locally uniformly, and for every commutative ring K the corresponding identity holds in K⟦X⟧ with the inverse of the constant-one product. (Andrews1976, Theorem 7.8; CGZ2017, §7.2, (45), p. 37, for i=r+1 in this normalization.) With N_j=n_j+⋯+n_r the exponent is N₁²+⋯+N_r²+N_i+⋯+N_r. At r=1 these are the two identities of 3.3: i=2 gives the first and i=1 the second. At r=0 the index set is one point and no k≥1 remains in the product, so both sides are 1.
 
 The public laws are:
 
@@ -1793,7 +1793,7 @@ HabiroCyclotomicCompletions §1.1 states these objects without Lean names; they 
 
 ### From TauCetiRoadmap.QuantumEnvelopingAlgebras
 
-§0.3: the symmetric Gaussian binomial `gaussian n r` in ℤ[v,v⁻¹], its product law `gaussian n r`·∏_(j≤r)[j]_v·∏_(j≤n−r)[j]_v=∏_(j≤n)[j]_v with [j]_v=(v^j−v^(−j))/(v−v⁻¹), and its extension `signedGaussian m r` to m∈ℤ, equal to (−1)^r·`gaussian (a+r-1) r` at m=−a<0. `quantumLucas`: for a field K and a unit ζ∈K with ζ² a primitive l-th root of unity, l≥1, m∈ℤ and r≥0 written as m=m₁l+m₀ and r=r₁l+r₀ with 0≤m₀,r₀<l, the value of `signedGaussian m r` at ζ is ζ^(l(r₁m₀−m₁r₀)+(m₁+1)r₁l²) times the value of `gaussian` at (m₀,r₀) and ζ, times `Ring.choose` at (m₁,r₁). Section 3.6 uses it at K=ℂ and ζ=e(1/(2m)).
+§0.3: the symmetric Gaussian binomial `gaussian n r` in ℤ[v,v⁻¹], its product law `gaussian n r·∏_(j≤r)[j]_v·∏_(j≤n−r)[j]_v=∏_(j≤n)[j]_v` with `[j]_v=(v^j−v^(−j))/(v−v⁻¹)`, and its extension `signedGaussian m r` to m∈ℤ, equal to (−1)^r·`gaussian (a+r-1) r` at m=−a<0. `quantumLucas`: for a field K and a unit ζ∈K with ζ² a primitive l-th root of unity, l≥1, m∈ℤ and r≥0 written as m=m₁l+m₀ and r=r₁l+r₀ with 0≤m₀,r₀<l, the value of `signedGaussian m r` at ζ is ζ^(l(r₁m₀−m₁r₀)+(m₁+1)r₁l²) times the value of `gaussian` at (m₀,r₀) and ζ, times `Ring.choose` at (m₁,r₁). Section 3.6 uses it at K=ℂ and ζ=e(1/(2m)).
 
 ### From TauCetiRoadmap.PadicMeasuresIwasawaAlgebras
 

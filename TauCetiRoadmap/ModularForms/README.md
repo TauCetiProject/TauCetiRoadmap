@@ -1401,7 +1401,7 @@ E(nD). For a line bundle L on a connected C of genus g, any n with deg L+n·deg 
 
 For the proof, Serre duality for holomorphic vector bundles on a compact base, which allows
 varying rank and several components, identifies H¹(C;E(nD)) with the dual of
-H⁰(C;E*⊗K_C(−nD)). The latter is the subspace of the finite-dimensional H⁰(C;E*⊗K_C) of
+`H⁰(C;E*⊗K_C(−nD))`. The latter is the subspace of the finite-dimensional `H⁰(C;E*⊗K_C)` of
 sections vanishing to order at least n·mult_P(D) at every point P of D. These subspaces decrease
 with n, and a section lying in all of them vanishes to infinite order at a point of D on each
 component, so it is zero by the identity theorem, since D meets every component. A decreasing
