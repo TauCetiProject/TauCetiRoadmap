@@ -3426,8 +3426,8 @@ for primitive representations, and the volumes of stabilisers (Layer 6); Hermiti
 transformation laws and their genus averages (Layer 7). 2.1(a), (b) are the local classification that
 EndoscopicTransferAndUnitaryTraceComparisonPartII takes from this roadmap, and
 3.1–3.2 are the Hasse classification and existence of global Hermitian spaces that
-SelmerIwasawaCohomologyPartII and PELModuliPartII ask of AdelicAlgebraicGroups: those requests are met
-here.
+PELModuliPartII takes from this roadmap and SelmerIwasawaCohomologyPartII asks of AdelicAlgebraicGroups: that
+request is met here.
 
 **Consumed, not restated.**
 [GeometryOfNumbersAndQuadraticArithmetic](../../GeometryOfNumbersAndQuadraticArithmetic/README.md) owns the carrier
