@@ -305,16 +305,22 @@ homotopy colimit exactly when for some, equivalently every, weak equivalence `F'
 
 *Needs:* §1.1.4, §2.1.3, §3.1.3.
 
-**3.1.5.** Prove: a left Quillen functor `G : C ⥤ C'` between model categories that preserves colimits of
-shape `J` (for instance a left adjoint), in the presence of model structures as in §3.1.4 on `J ⥤ C` and
-`J ⥤ C'` for which postcomposition with `G` is left Quillen and whose cofibrant diagrams are levelwise
-cofibrant, as for the projective structures, sends a cocone with cofibrant point on a levelwise cofibrant
-diagram that exhibits a homotopy colimit to one that exhibits a homotopy colimit.
+**3.1.5.** Prove: a left Quillen functor `G : C ⥤ C'` between model categories that preserves the initial
+object and colimits of shape `J` (for instance a left adjoint), in the presence of model structures as in
+§3.1.4 on `J ⥤ C` and `J ⥤ C'` for which postcomposition with `G` is left Quillen and whose cofibrant
+diagrams are levelwise cofibrant, as for the projective structures, sends a cocone with cofibrant point `X`
+on a levelwise cofibrant diagram `F` that exhibits a homotopy colimit to one that exhibits a homotopy
+colimit.
 
-*Proof route.* For a weak equivalence `F' ⟶ F` with `F'` cofibrant, `G (colim F') ≅ colim (F' ⋙ G)` since
-`G` preserves colimits of shape `J`; then §1.1.3 and §3.1.4.
+*Proof route.* As `G` preserves the initial object, postcomposition with `G` preserves cofibrant objects,
+and so does `colim`, a left Quillen left adjoint. Take a weak equivalence `F' ⟶ F` with `F'` cofibrant.
+Then `F' ⋙ G` is cofibrant, and `F' ⋙ G ⟶ F ⋙ G` is a levelwise weak equivalence by §1.1.1, as `F'` and
+`F` are levelwise cofibrant. Up to the isomorphism `colim (F' ⋙ G) ≅ G (colim F')`, which holds
+because `G` preserves colimits of shape `J`, the induced map `colim (F' ⋙ G) ⟶ G X` is the image under `G`
+of `colim F' ⟶ X`. That map is a weak equivalence between cofibrant objects by §3.1.4, so its image is a
+weak equivalence by §1.1.1. Conclude by §3.1.4.
 
-*Needs:* §1.1.3, §3.1.4.
+*Needs:* §1.1.1, §3.1.4.
 
 **Checks.**
 
