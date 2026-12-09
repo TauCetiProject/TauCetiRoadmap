@@ -292,11 +292,13 @@ evaluate integral (5), using an orthogonal-matrix decomposition, led to his
 parameter-dependent invariant polynomials. His 1972 publisher synopsis
 identifies the 1970 §5 definition of pre-zonal polynomials by a surface integral.
 Koornwinder's 2010 review (p. 2) connects this work to multivariate statistics
-and integrals over matrix spaces. These historical accounts do not identify
-the original polynomials or their linear combinations with monic P, integral
-J or C without a normalization comparison. The original equation (5), surface
-domain, measure and normalization are not verified here; recovering them is
-a prerequisite for any additional original-Jack integral target. The concrete
+and integrals over matrix spaces, calling the family J_λ^(α). Like the two
+publisher synopses, it specifies no normalization or partitionwise comparison
+with Jack's original polynomials. These accounts alone do not identify the
+original polynomials with the monic P, integral J or C used here.
+The original equation (5), its domain, measure and normalization are outside
+this roadmap; an additional original-Jack integral target would require them.
+The concrete
 Dunkl–Laplace targets above retain their stated modern proof sources.
 
 
@@ -308,15 +310,15 @@ targets require substantive kernel and integrability development.
 - H. Jack, *A class of symmetric polynomials with a parameter*,
   Proc. Roy. Soc. Edinburgh A 69 (1970), 1–18,
   [DOI:10.1017/S0080454100008517](https://doi.org/10.1017/S0080454100008517),
-  public publisher synopsis only; the original integral (5)/§5 was not read.
+  cited for its publisher synopsis only.
 - H. Jack, *A Surface Integral and Symmetric Functions*,
   Proc. Roy. Soc. Edinburgh A 69 (1972), 347–364,
   [DOI:10.1017/S0080454100008815](https://doi.org/10.1017/S0080454100008815),
-  public publisher synopsis only; the full original paper was not read.
+  cited for its publisher synopsis only.
 - T. H. Koornwinder, *Review of “Jack, Hall-Littlewood and Macdonald
   polynomials”, V. B. Kuznetsov and S. Sahi (eds.)*,
   [public review](https://staff.fnwi.uva.nl/t.h.koornwinder/art/review/JackHallLittlewoodReview.pdf),
-  preprint March 5, 2010, pp. 1–2 for historical context; all four pages read.
+  preprint March 5, 2010, pp. 1–2 for historical context.
 - R. P. Stanley, *Some combinatorial properties of Jack symmetric functions*,
   Adv. Math. 77 (1989), 76–115, Theorems 5.4,5.6,5.8,6.1.
 - I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,
