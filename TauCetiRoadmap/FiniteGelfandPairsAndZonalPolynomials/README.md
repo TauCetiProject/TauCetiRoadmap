@@ -154,8 +154,9 @@ Define `ch'(f)=Σ_(g∈S_(2n)) f(g)p_(type(g))`, where type is the
 coset type of §2.1. Set `φ_μ=1_(H_n g_μ H_n)/|H_n g_μ H_n|`, so
 `ch'(φ_μ)=p_μ`. Prove the displayed Z equals `|H_n|⁻¹ch'(ω_λ)`;
 construct its graded induction product separately from fixed-degree
-convolution. Prove that `|H_n|⁻¹ch'` is an isometry for Macdonald’s counting pairing
-`Σ_g f(g)conj(h(g))`. For our probability pairing its squared norm is
+convolution. Prove that `|H_n|⁻¹ch'` is an isometry from Macdonald’s counting pairing
+`Σ_g f(g)conj(h(g))` onto degree n with target form
+`⟨p_μ,p_ν⟩_2=δ_(μν)2^(ℓ(μ))z_μ` (as in §3.2). For our probability pairing its squared norm is
 `(2n)!⟨f,f⟩_G`; keep this factor explicit. Never identify this induction
 product with ⋆. Prove rational spherical values and integral Z power-sum
 coefficients by the spherical eigenvalue/algebraic-integer argument.
