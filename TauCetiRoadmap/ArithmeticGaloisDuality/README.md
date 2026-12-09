@@ -2400,6 +2400,45 @@ ClassFieldTheory Layers 7, 12 and 13.
   `p` odd and `S` the set of all primes `ℓ ≡ 1 mod p`, the degree-`p` subfields of the `ℚ(ζ_ℓ)` give
   infinitely many independent cyclic `p`-extensions.
 
+### R02.3.6 The cyclic Hasse norm theorem for global function fields
+
+**The cyclic Hasse norm theorem for global function fields.** Let `F` be a global function field
+(§R02.3.2), `L ⊆ F^s` a finite cyclic extension of `F` with group `G = Gal(L/F)`, and for each place
+`v` of `F` fix a place `w | v` of `L`. Then `x ∈ Fˣ` lies in `N_{L/F}(Lˣ)` if and only if
+`x ∈ N_{L_w/F_v}(L_wˣ)` for every place `v` of `F`. The local norm group does not depend on the
+choice of `w`, the places above `v` being conjugate under `G`; equivalently, `x` is a norm from the
+étale algebra `F_v ⊗_F L ≅ ∏_{w|v} L_w`.
+
+*Proof sketch.* A global norm is a local norm: `N_{L/F}(y) = ∏_{w|v} N_{L_w/F_v}(y)` in `F_v`, and
+the factors lie in one local norm group. Conversely, let `x` be a local norm at every place and
+choose `y_v ∈ L_wˣ` with `N_{L_w/F_v}(y_v) = x`. At the almost all places where `x ∈ O_vˣ`,
+`y_v ∈ O_wˣ`, because `ord_v N_{L_w/F_v}(y) = f(w|v) · ord_w(y)`. So the idele `b ∈ J_L` with
+component `y_v` at the chosen `w` and `1` at the other places is defined, and its idelic norm
+`N_G(b) = ∏_{σ∈G} σ(b)`, whose `v`-component is `∏_{w′|v} N_{L_{w′}/F_v}(b_{w′})`, is the principal
+idele `x`. Thus the class of `x` vanishes in `Ĥ⁰(G, J_L) = J_F/N_G J_L`. The exact sequence
+`0 → Lˣ → J_L → C_L → 0` of `G`-modules gives the exact sequence
+`Ĥ^{−1}(G, C_L) → Ĥ⁰(G, Lˣ) → Ĥ⁰(G, J_L)`, and `Ĥ^{−1}(G, C_L) ≅ Ĥ¹(G, C_L) = H¹(G, C_L) = 0` by
+two-periodicity for the cyclic group `G` and the first class-formation axiom for the layer
+`G_L ⊴ G_F` (*The class formation of a global function field*). Hence the class of `x` in
+`Ĥ⁰(G, Lˣ) = Fˣ/N_{L/F}(Lˣ)` vanishes. (For number fields: Milne, *Class Field Theory* (version
+4.03), Chapter VIII, Theorem 3.1, p. 234, proved by the same exact sequence.) *Needs:*
+*Function-field places, ideles and `S`-units* and
+*The class formation of a global function field* (§R02.3.2); ClassFieldTheory Layer 0 (Tate
+cohomology, its long exact sequence, `Ĥ⁰(G, M) ≃ M^G/N_G M` and
+`Rep.FiniteCyclicGroup.periodicIso`); ClassFieldTheory Layer 2 (the class-formation axiom
+`H¹ = 0`).
+
+**Checks.**
+
+- For `L = F` every `x ∈ Fˣ` is a norm, globally and at every place.
+- For `F = 𝔽_q(t)` with `q` odd, `c ∈ 𝔽_qˣ` a nonsquare and `L = F(√t)`, the unit `c` is a local
+  norm at every place where `L` is unramified, but not at `t = 0` or `t = ∞`, where the local norm
+  group is `F_v^{×2} ∪ −t F_v^{×2}` (respectively its analogue for `1/t`); so `c` is not a global
+  norm, as the quaternion algebra `(t, c)` of §R02.3.2, ramified exactly at `0` and `∞`, predicts.
+- For the constant extension `L = 𝔽_{q²}F` of `F = 𝔽_q(t)`, every `c ∈ 𝔽_qˣ` is the norm of an
+  element of `𝔽_{q²}ˣ`, hence a global norm; consistently `L_w/F_v` is unramified everywhere and `c`
+  is a unit at every place.
+
 ### Examples
 
 - `K = ℚ`, `S = {∞}`: `K_S = ℚ` and `G_S = 1`, since every number field other than `ℚ` has a
@@ -2433,6 +2472,7 @@ ClassFieldTheory Layers 7, 12 and 13.
 - TauCetiRoadmap AlgebraicCurves: Layer 12, and TauCetiRoadmap ClassFieldTheory: Layers 3–5, for the
   global function-field targets of R02.3.2; Tau Ceti `TauCeti.Place`, `TauCeti.Place.degree` and Mathlib
   `FunctionField` there as well.
+- TauCetiRoadmap ClassFieldTheory: Layer 0 (Tate cohomology of cyclic groups), for §R02.3.6.
 
 ## Layer R02.4: Arithmetic duality and local–global obstruction groups
 
@@ -4308,6 +4348,65 @@ R02.3); ArithmeticGaloisRepresentations §5.13 / **Chebotarev for function field
   `Ш¹(F, M^D) = Ш²(F, M) = 0`. Yet `H²(F, ℤ/3) ≅ Br(F)[3]` is nonzero: the class with local
   invariants `1/3` at `t = 0` and `−1/3` at `∞` is global, and it has nonzero localizations.
 - For `M = 0` both kernels are zero and the statement is the triviality of the zero group.
+
+### R02.4.7 Cyclic extensions with prescribed local degrees
+
+**Cyclic extensions with full local degrees.** Let `F` be a number field, `a ≥ 1`, `S` a finite set
+of finite places of `F`, and `R` a set of real places of `F`, with `R = ∅` when `a` is odd. Then
+there is a cyclic extension `L/F` of degree `a` with `[L_w : F_v] = a` for every `v ∈ S` and every
+place `w | v` of `L`, in which every place of `R` is complex. The local extensions `L_w/F_v` are not
+prescribed: for a fixed local prescription the obstruction of *Grunwald–Wang with its exact dyadic
+obstruction* (§R02.4.6) can be nontrivial, as for the unramified extension of `ℚ₂` of degree eight.
+(For `S ≠ ∅`: Milne, *Class Field Theory* (version 4.03), Chapter VIII, Corollary 2.5, p. 232,
+with local degree `a` at `v ∈ S` and `2` at `v ∈ R`; Example 2.2, pp. 231–232, for the octic
+extension of `ℚ₂`.)
+
+*Proof sketch.* Adding a finite place to `S` strengthens the conclusion, so assume `S ≠ ∅`.
+Prescribe the sign character at each `v ∈ R` and a character `χ_v` of `F_vˣ` of exact order `a` at
+each `v ∈ S`; the least common multiple of the orders is `a`. Outside the special case of §R02.4.6
+take every `χ_v` unramified. In the special case (`F(μ_{2^{s+1}})/F` biquadratic, `v₂(a) > s` and
+`S ⊇ S_F`) put `b = 2 + η_s` and `a₀ = b^{a/2}`; the obstruction `∏_{v∈S_F} χ_v(a₀)` is `1` when
+`S_F = ∅`, and otherwise take `χ_v` unramified for `v ≠ v₀` and choose `χ_{v₀}` at one `v₀ ∈ S_F`
+by the lemma below so that the product is `1`. *Grunwald–Wang with its exact dyadic obstruction*
+then gives a finite-order idele class character `χ` of order `a` with `χ|_{F_vˣ} = χ_v` on `S ∪ R`.
+By ClassFieldTheory Layer 12 its kernel is the norm group of an abelian `L/F` with
+`Gal(L/F) ≅ C_F/ker χ`, cyclic of order `a`, and by the compatibility of the global Artin map with
+the local ones (ClassFieldTheory Layer 11) the decomposition group at `w | v` is the image of
+`F_vˣ`, whose order is that of `χ_v`: `a` for `v ∈ S` and `2` for `v ∈ R`.
+
+*Lemma.* In the special case let `v₀ ∈ S_F`, `K = F_{v₀}`, `d = [K : ℚ₂]` and `a = 2^k m` with `m`
+odd, so that `k > s ≥ 2`. (i) `a₀ ∉ K^{×a}`, while `a₀² ∈ K^{×a}`. Indeed `b = η_{s+1}²` with
+`η_{s+1} = ζ + ζ⁻¹` for a primitive `2^{s+1}`-th root of unity `ζ`; `Gal(K(ζ)/K)` fixes `η_s`, so it
+is contained in `{±1, 2^s ± 1} ⊆ (ℤ/2^{s+1})ˣ`, and it is all of this group because `K(ζ)/K` is
+biquadratic. Since `2^s + 1` sends `η_{s+1}` to `−η_{s+1}` and `−1` sends `√−1 = ζ^{2^{s−1}}` to
+`−√−1`, none of `√−1`, `η_{s+1}` and `√−1 · η_{s+1}` lies in `K`. If `a₀ = x^a`, then `b x^{−2}` is
+a root of unity of order dividing `a/2`, hence `±` a square in `K` (the `2`-power roots of unity of
+`K` are `±1`, and roots of unity of odd order are squares), and `b` or `−b` would be a square in
+`K`. (ii) For each `ε ∈ {±1}` there is a character of `Kˣ` of exact order `a` taking the value `ε`
+at `a₀`. Let `X` be the group of characters of `Kˣ/K^{×a}`; by (i), evaluation at `a₀` is a
+surjective homomorphism `X → {±1}`. For a uniformiser `π`, `X = ⟨χ_un⟩ × X₀` with `χ_un` unramified
+of order `a` and `X₀` the characters trivial on `π`, and every `χ_un θ` with `θ ∈ X₀` has exact
+order `a`. If evaluation at `a₀` is nontrivial on `X₀`, choose `θ` accordingly. Otherwise
+`χ_un(a₀) = −1`: take `χ_un` for `ε = −1`, and for `ε = 1` take `χ_un² ψ` with `ψ ∈ X₀` of order `2^k`, whose
+order is `lcm(a/2, 2^k) = a`. Such `ψ` exists because `O_Kˣ/O_K^{×2^k}` has exponent `2^k`: by
+Kummer theory and the local Euler characteristic (ClassFieldTheory Layer 5),
+`#Kˣ/K^{×2^j} = #μ_{2^j}(K) · #H²(K, μ_{2^j}) · 2^{jd} = 2^{1+j+jd}` for `j ≥ 1`, so `#O_Kˣ/O_K^{×2^j} = 2^{1+jd}`
+increases with `j`, whereas `O_K^{×2^{k−1}} = O_K^{×2^k}` would make the orders for `j = k − 1` and
+`j = k` equal. *Needs:* §R02.4.6 *Grunwald–Wang with its exact dyadic obstruction*; ClassFieldTheory
+Layers 5, 11 and 12.
+
+**Checks.**
+
+- `F = ℚ`, `a = 8`, `S = {2}`, `R = ∅`: here `s = 2`, `S_ℚ = {2}` and `a₀ = 16`, and the unramified
+  character of order `8` has value `−1` at `16` (§R02.4.6). Writing `ℚ₂ˣ = 2^ℤ × {±1} × 5^{ℤ₂}`, the
+  character with `2 ↦ √−1`, `−1 ↦ 1` and `5 ↦ e^{2πi/8}` has order `8` and value `1` at `16`. A
+  field with the required property is `ℚ(ζ₃₂)⁺`: `(ℤ/32)ˣ/{±1}` is cyclic of order `8`, generated by
+  the class of `5`, and `ℚ(ζ₃₂)` is totally ramified at `2`.
+- For `K = ℚ₂` (`d = 1`, `j = 1`) the count gives `#ℚ₂ˣ/ℚ₂^{×2} = 2³ = 8`, the classes of `±1`,
+  `±5`, `±2` and `±10`.
+- For odd `a` no real place can become complex: complex conjugation would give an element of order
+  `2` in the group `Gal(L/F)` of odd order `a`; hence `R = ∅` is required.
+- For `a = 1`, `L = F`.
 
 ### Examples
 
@@ -6323,6 +6422,64 @@ hypotheses.
 *Needs:* §R02.2.1 (*The Hochschild–Serre spectral sequence*); §R02.4.2 (*Unramified classes are
 exact annihilators*).
 
+### D7.8 Rational Euler characteristic of lattice cohomology
+
+**Euler characteristic and amplitude of lattice cohomology at every `p`.** Let `F` be a number field
+with `r₂` complex places, `p` any prime, `S` a finite set of places containing those above `p`, the
+infinite places and the ramification, and `T` a finite free `ℤ_p`-module of rank `d` with continuous
+`G_{F,S}`-action; put `V = T ⊗ ℚ_p`. For a real place `v` let `c_v` be a complex conjugation at `v`,
+`G_v = ⟨c_v⟩`, and `V^{c_v=±1}` the eigenspaces of `c_v` on `V`. The groups `H¹(G_v, T)` are finite
+and killed by `2`, and they are zero for `p` odd. Then:
+
+1. for every `n ≥ 1`, with `χ` as in *Tate's global Euler characteristic formula* (Layer R02.4),
+
+       χ(G_{F,S}, T/pⁿT) = p^{−n(Σ_{v real} dim V^{c_v=−1} + r₂ d)} · ∏_{v real} #H¹(G_v, T);
+
+2. `Hⁱ(G_{F,S}, T)` is a finitely generated `ℤ_p`-module for `i = 0, 1, 2`, and for `i ≥ 3` it is
+   isomorphic to `⊕_{v real} Hⁱ(G_v, T)`, finite and killed by `2`;
+3. `Hⁱ(G_{F,S}, V) = 0` for `i ≥ 3`, and
+
+       dim H⁰(G_{F,S}, V) − dim H¹(G_{F,S}, V) + dim H²(G_{F,S}, V) = −Σ_{v real} dim V^{c_v=−1} − r₂ d.
+
+For `F = ℚ` the right side is `−dim V^{c=−1}`. The real-place factor in (1) is the integral
+correction, a power of `2` when `p = 2`; it does not affect (3).
+
+*Proof sketch.* (1) At a real place, multiplication by `pⁿ` on `T` gives
+`0 → T^{c_v}/pⁿ → (T/pⁿT)^{c_v} → H¹(G_v, T)[pⁿ] → 0`; `T^{c_v}` is free of rank `dim V^{c_v=1}`,
+and `H¹(G_v, T)`, a finitely generated `ℤ_p`-module killed by `#G_v = 2`, is its own `pⁿ`-torsion.
+So `#H⁰(G_v, T/pⁿT) = p^{n dim V^{c_v=1}} · #H¹(G_v, T)`. For `M = T/pⁿT` a complex place contributes
+`#M/|#M|_v = p^{−nd}` and a real place `#H⁰(G_v, M)/p^{nd}` to Tate's formula, which gives (1).
+(2) By *Tate's inverse-limit theorem*, the levels being finite (*Finiteness of Galois cohomology
+with restricted ramification*), `Hⁱ(G_{F,S}, T) = lim_n Hⁱ(G_{F,S}, T/pⁿT)` is a pro-`p` group, and
+`Hⁱ(T)/p` embeds in the finite group `Hⁱ(G_{F,S}, T/pT)` by the long exact sequence of
+`0 → T → T → T/pT → 0`. Lifts of generators of `Hⁱ(T)/p` generate a closed submodule `Y` with
+`Y + pⁿHⁱ(T) = Hⁱ(T)` for every `n`, so `Y` is dense and equals `Hⁱ(T)`. For `i ≥ 3`, part (c) of
+*Poitou–Tate duality and the nine-term exact sequence* at each level and *Tate's inverse-limit
+theorem* for `G_v` give `Hⁱ(G_{F,S}, T) ≅ ⊕_{v real} Hⁱ(G_v, T)`, killed by `2`. (3) By
+*Rationalisation of lattice cohomology*, `Hⁱ(G_{F,S}, V) = Hⁱ(G_{F,S}, T) ⊗ ℚ_p`; it vanishes for
+`i ≥ 3` and has dimension `r_i = rank Hⁱ(G_{F,S}, T)` for `i ≤ 2`. The exact sequences
+`0 → Hⁱ(T)/pⁿ → Hⁱ(T/pⁿT) → H^{i+1}(T)[pⁿ] → 0` give `log_p #Hⁱ(G_{F,S}, T/pⁿT) = n r_i + O(1)`
+for `i = 0, 1, 2`, the torsion of the finitely generated `Hⁱ(T)` and of the finite `H³(T)` being
+bounded; comparing the coefficients of `n` in (1) gives (3). (Milne, *Arithmetic Duality Theorems*,
+Chapter I, §5, Theorem 5.1, p. 67, for `M = T/pⁿT` in (1); §4, Theorem 4.10(c), p. 57, at each
+level in degrees `i ≥ 3` of (2).) *Needs:* *Tate's global Euler
+characteristic formula*, *Finiteness of Galois cohomology with restricted ramification* and
+*Poitou–Tate duality and the nine-term exact sequence* (Layer R02.4); *Tate's inverse-limit
+theorem*, *Long exact sequences for continuous cohomology* and *Rationalisation of lattice
+cohomology* (Layer R02.1).
+
+**Checks.**
+
+- `F = ℚ`, `p = 2`, `S = {2, ∞}`, `T = ℤ₂(1)`: `c` acts by `−1`, `T^{c} = 0` and
+  `H¹(G_ℝ, T) = T/2T` has order `2`, so (1) gives `χ(G_S, μ_{2ⁿ}) = 2^{1−n}`; for `n = 1, 2` this is
+  `1` and `1/2`, the values `#H⁰(G_ℝ, μ_{2ⁿ})/2ⁿ` of Tate's formula. Without the real-place factor
+  the value for `n = 1` would be `1/2`.
+- With the same `F`, `p` and `S`, and `V = ℚ₂(1)`: `h⁰ = 0`; `h¹ = 1`, from the class of `2` in
+  `ℤ[1/2]ˣ`; and `h² = 0`, since `H²(G_S, μ_{2ⁿ}) ≅ Br(ℤ[1/2])[2ⁿ]` has order `2` for every `n`.
+  So `h⁰ − h¹ + h² = −1 = −dim V^{c=−1}`.
+- For `p` odd the real-place factor in (1) is `1`; for `F` totally imaginary the right side of (3)
+  is `−r₂ d = −[F : ℚ] d/2`.
+
 ### Examples
 
 - For `R = ℤ_p`, `T = ℤ_p(1)` and `K = ℚ_p`, derived local duality pairs `RΓ(ℚ_p, ℤ_p(1))` with
@@ -7203,6 +7360,12 @@ Brauer obstructions* (Layer R02.4); ClassFieldTheory Layers 7 and 12; Chebotarev
   sequences of R02.2 and the derived duality of D7.
 - **AnabelianGeometryAndNonabelianChabauty**: local duality over coefficient fields, using the
   carrier comparison supplied by PerfectoidTowers §P9.0.
+- **BorelRegulators**: its §3.1 consumes §R02.4.7, cyclic extensions with full local degrees and
+  prescribed complex real places.
+- **LogicAndDefinabilityInNumberTheoryPartII**: its §0.7 consumes §R02.3.6, the cyclic Hasse norm
+  theorem for global function fields.
+- **CMRankZeroConverse**: §D7.8, the Euler characteristic and amplitude of lattice cohomology of
+  `G_{F,S}` at every `p`, is the `G_{F,S}` part of what its §§1.2–1.3 need.
 
 ## Scope and ownership
 

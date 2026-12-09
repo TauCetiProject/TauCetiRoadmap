@@ -61,7 +61,7 @@ open scoped IsMulCommutative in
 `N` by `g ∈ G` inside `G` is the action of the coset of `g`. -/
 theorem quotientExtension_inducesAction (N : Subgroup G) [N.Normal] [IsMulCommutative N] :
     letI := quotientConjugationAction N
-    TauCeti.GroupExtension.InducesAction (quotientExtension N) := by
+    GroupExtension.InducesAction (quotientExtension N) := by
   let _ := quotientConjugationAction N
   refine (TauCeti.GroupExtension.inducesAction_iff_conjActOfSection_eq
     (quotientExtension N).surjInvRightHom).2 ?_

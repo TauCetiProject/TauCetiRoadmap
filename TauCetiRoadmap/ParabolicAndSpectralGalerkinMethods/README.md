@@ -716,7 +716,7 @@ used here; Gauss–Radau and Gauss–Lobatto quadrature errors are outside both.
 - **Energy forms** (`TauCeti/Analysis/PDE/`): `TauCeti.PDE.energyFormH1`,
   `TauCeti.PDE.energyFormH1L0`, `TauCeti.PDE.energyFormH1L0_apply`,
   `TauCeti.PDE.IsWeakSolutionDirichlet`.
-- **Parabolic Galerkin systems** (`TauCeti/Analysis/PDE/Parabolic/Galerkin.lean`):
+- **Parabolic Galerkin systems** (`TauCeti/Analysis/PDE/Parabolic/Galerkin/Basic.lean`):
   `TauCeti.PDE.existsUnique_galerkinSolution`, the unique global `C¹` solution of the projected
   equation for a finite-dimensional trial map injective into the pivot space (1.2).
 

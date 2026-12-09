@@ -2530,7 +2530,7 @@ structure to the actions, modules and bimodules, and CA6 uses that twist.
     a base point as characters `TauCeti.universalGradingGroup C →* kˣ`, for a finite
     semisimple abelian k-linear rigid category with simple unit over an
     algebraically closed field k;
-  - `TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur`:
+  - `TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur.Basic`:
     `TauCeti.frobeniusSchurIndicator k V n`, for a positive integer n the
     trace of Ng–Schauenburg's rotation operator on `𝟙_ C ⟶ V^⊗n` in a
     k-linear pivotal category, the indicator `ν_n(V)` whenever that space
