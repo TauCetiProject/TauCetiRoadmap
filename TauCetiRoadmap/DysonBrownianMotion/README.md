@@ -407,7 +407,7 @@ Owned elsewhere and consumed here:
 
 ### From Tau Ceti
 
-- `Matrix.spectralMeasure` (`TauCeti/Analysis/Matrix/SpectralMeasure.lean`), a
+- `Matrix.spectralMeasure` (`TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean`), a
   `ProbabilityMeasure ℝ` for a Hermitian matrix of positive size.
 - `TauCeti.Probability.semicircleReal`
   (`TauCeti/Probability/Distributions/Semicircle/LocationScale.lean`).
