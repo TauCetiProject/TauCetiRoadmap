@@ -1217,7 +1217,7 @@ Consume §3.6, Modularity of abelian varieties of GL₂-type, for GL₂-type abe
 
 Consume §5.0 Rational polarized Siegel moduli, its fine integral charts with principal polarization and full level N≥3, universal families, and level-change maps. A level-two moduli problem alone has the automorphism −1 and supplies only the stated coarse quotient. Section 4.8 specializes the fine level-three chart before adding its level-two cover; generic genus-two torsion geometry is not reconstructed here.
 
-Consume §8.24 Prime-to-level symplectic monodromy of fixed-pairing Siegel charts: for each g ≥ 1 and a connected fixed-pairing fine Siegel chart of level N ≥ 3 in characteristic zero, adjoining symplectic level ℓ with prime ℓ not dividing N gives a geometrically connected cover with group Sp_(2g)(𝔽_ℓ), compatibly with the universal family and level change.
+Consume §8.24 Prime-to-level symplectic monodromy of fixed-pairing Siegel charts: for each g ≥ 1 and a connected fixed-pairing fine Siegel chart of level N ≥ 3 in characteristic zero, with pairing value a primitive N-th root of unity ζ, adjoining symplectic level-ℓ structures with fixed Weil-pairing value a primitive ℓ-th root of unity ζ′, for a prime ℓ not dividing N, gives over ℚ(ζ, ζ′) a geometrically connected cover with group Sp_(2g)(𝔽_ℓ), compatibly with the universal family and level change.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
