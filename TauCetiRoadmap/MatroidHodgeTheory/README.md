@@ -14,7 +14,7 @@ Adiprasito–Huh–Katz (AHK) theorems, including nonrealizable matroids.
 | Characteristic polynomial and broken-circuit counts | TuttePolynomialAndArrangements §§2.1–2.2 |
 | Integral Chow ring, order-filter rings, pullback/Gysin maps, flip decomposition and Poincaré duality | MatroidZetaFunctions §2.2 |
 | Maximal-flag normalization and order-filter degree maps | This roadmap §3.1, constructed before the Hodge forms |
-| Full-filter flag cones and unimodularity | MatroidZetaFunctions §1.1, with the quotient-lattice adapter in §1.1 below |
+| Full-filter flag cones | MatroidZetaFunctions §1.1; quotient-lattice comparison and unimodularity are proved in §1.1 below |
 | Integral lattices, finite regular fans, faces, products and subdivisions | AnalyticToricGeometry Layer 0; TauCeti/Geometry/Toric/Algebraic |
 | Weighted finite-path LGV identity | NonintersectingPathsAndLGV §§1.1–1.2 |
 | Real quadratic forms and signatures | Mathlib bilinear/positive-definite forms; QuadraticFormInvariants Layer 4 and TauCeti Witt/Signature |
@@ -55,8 +55,14 @@ For an upward-closed collection P of nonempty proper flats, construct
 with I⊆min F, F a flag in P and cl_M(I) outside P∪{E}; for the
 empty flag set min F=E. Distinguish this fan
 from its reduced subfan, whose compatibility is |I|<rk(min F).
-At the full proper-flat filter, the cones of flags omitting E and their
-unimodularity are supplied by MatroidZetaFunctions §1.1, read modulo R·1.
+At the full proper-flat filter, the cones of flags omitting E are those of
+MatroidZetaFunctions §1.1. Their unimodularity modulo R·1 is part of the
+regularity proved here: the indicator vectors of a chain of proper flats,
+together with 1_E, extend to an integral basis. Choose one pivot in each
+nonempty successive difference and E minus the final flat; the chain
+indicators and singleton vectors at nonpivots give a unimodular basis.
+For an element-ray cone, choose the first pivot outside I, using the
+compatibility condition cl_M(I) outside P∪{E}.
 Own here the quotient-lattice comparison, the family over all order filters
 and the cones with element rays e_i. Consume the generic fan carrier; prove these particular collections are
 finite regular fans, with the reduced fan pure of dimension r. For the
@@ -107,7 +113,7 @@ Sylvester classification theorem is proposed.
 
 *Needs:* MatroidZetaFunctions §2.2 PD after scalar extension; Mathlib finite-dimensional
 linear algebra; supplied real signature theory. Source: AHK Definitions 7.1,
-7.3–7.4 and Propositions 7.2,7.5–7.6, pp. 39–41; HR implies HL is
+7.3–7.4 and Propositions 7.2, 7.5–7.6, pp. 39–41; HR implies HL is
 the unnumbered remark on p. 41 before Proposition 7.6. The signed degree
 used for the matroid specialization is constructed in §3.1 first.
 
@@ -180,7 +186,7 @@ class. These are the star-ring inputs used in §2.2's induction.
 order-filter rings and PD only; supplied LGV and generic fan/lattice
 carriers. Sources: AHK Proposition 3.5, Definition 5.4 and the three graded
 pullback/product statements in §5.2 (pp. 20–21); the matroid-fan ring
-identification on p. 28; Proposition 7.7, Lemmas 7.8,7.11,
+identification on p. 28; Proposition 7.7, Lemmas 7.8, 7.11,
 Propositions 7.13,7.15–7.16 (pp. 42–47). The star/product comparisons
 and degree adapters above are new targets here.
 
@@ -208,8 +214,8 @@ Prove both matrix limits: the rescaled PD pairing has a minus sign on
 q→q−1 cancel correctly in Q. Use finite-dimensional continuity and §1.2
 inertia constancy to conclude HR(ℓ_+(t)) for small t>0.
 
-*Needs:* Layer1 and MatroidZetaFunctions §2.2 flip decomposition/PD. Source: AHK
-Lemma 8.1, Proposition 8.2, Definitions 8.3,8.4,8.6, Proposition 8.5,
+*Needs:* Layer 1 and MatroidZetaFunctions §2.2 flip decomposition/PD. Source: AHK
+Lemma 8.1, Proposition 8.2, Definitions 8.3, 8.4, 8.6, Proposition 8.5,
 Proposition 8.7 and its
 proof, pp. 48–54. Half-integral powers of positive real t are allowed;
 no formal specialization at t=0 of a singular scaling map is asserted.
@@ -255,19 +261,27 @@ induction, construct the following foundational degree targets, without HL/HR:
   monomials coincide with α^r and generate A^r(M).
 - Construct deg:A^r(M)→Z, sending every maximal-flag monomial and α^r
   to 1, and prove it is an isomorphism, not an arbitrary PD functional.
-  AHK Definition 5.9 constructs it by capping with the constant top
-  Minkowski weight; Proposition 5.5 gives its flag values, and Proposition
-  5.10 proves the isomorphism (p. 24). The equivalent direct quotient
+  For the cap-product route, AHK Proposition 5.2 gives balancing of the
+  constant top weight (p. 19); Proposition 5.6 identifies balanced weights
+  with homomorphisms on A^r(M) (p. 22). Own the top-degree cap-product
+  well-definedness needed here, including the quotient-relation comparison,
+  rather than assume a general toric duality theorem is implemented.
+  Definition 5.9 gives value 1 on flag monomials by the cap-product definition.
+  Proposition 5.5 gives generation by flag monomials, hence uniqueness
+  (p. 21), and Proposition 5.10 proves the isomorphism (p. 24).
+  The equivalent direct quotient
   construction must prove well-definedness and that the flag generator
   has infinite order. Extend scalars to R and extend by zero off degree r
   to obtain existence and uniqueness of the native `NormalizedDegree`.
 - For every order filter P, construct deg_P=deg∘Φ_(P^c) on A^r(M,P),
-  using the supplied pullback to the full filter. Prove compatibility
-  with flips and with the normalized smaller-rank/product degrees in
-  §1.3. AHK Definition 6.9 (p. 32) fixes this pullback independently of
+  using the supplied pullback to the full filter. Prove independence of
+  flip sequence. Compatibility with the normalized smaller-rank/product
+  degrees is the target of §1.3 and is proved there after this construction.
+  AHK Definition 6.9 (p. 32) fixes this pullback independently of
   the chosen flip sequence; p. 49 fixes the resulting degrees.
 
-Only this foundational part of §3.1 precedes Layer 1; the coefficient
+Only this foundational part of §3.1 precedes §1.2; §1.1 needs no degree
+map. The star/product-degree compatibility is owned in §1.3. The coefficient
 comparison below follows Layer 2. No Hodge backedge is introduced. Write
 χ̄_M(t)=Σ_(k=0)^r(−1)^k μ_k(M)t^(r−k).
 Consume χ and the broken-circuit count from TuttePolynomialAndArrangements
@@ -278,10 +292,14 @@ explicitly against the supplier's largest-element broken-circuit convention.
 This identifies the actual supplied polynomial, rather than defining a new
 polynomial by these degrees and calling it characteristic.
 
-*Needs:* MatroidZetaFunctions §2.2 ring relations, grading and pullback interfaces;
-TuttePolynomialAndArrangements §§2.1–2.2 for the coefficient comparison.
-Sources: AHK Propositions 5.5,5.8, Definition 5.9 and Proposition 5.10
-(pp. 21,23–24), Definition 6.9 (p. 32), the degree convention on p. 49;
+*Needs:* For the degree construction, §1.1's regularity/lattice comparison
+and MatroidZetaFunctions §2.2 ring relations, grading and pullback interfaces;
+AHK Propositions 5.2, 5.5–5.6 supply the balancing/generation/quotient
+comparisons that are owned here. It needs neither Hodge theory nor §1.3.
+For the coefficient comparison, the constructed degree and
+TuttePolynomialAndArrangements §§2.1–2.2.
+Sources: AHK Propositions 5.2, 5.5–5.6, 5.8, Definition 5.9 and
+Proposition 5.10 (pp. 19, 21–24), Definition 6.9 (p. 32), the degree convention on p. 49;
 Lemma 9.3, Lemma 9.4 and Proposition 5.8 combine to give Proposition 9.5 and its proof on
 pp. 57–58, with the flag expansion in Lemma 9.4. The degree/coefficient
 bridge is new here; native target: `reduced_charPoly_coeff_eq_intersection`.
