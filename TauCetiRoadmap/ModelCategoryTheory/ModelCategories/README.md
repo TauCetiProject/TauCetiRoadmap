@@ -184,18 +184,14 @@ Rem. 2.3.8; Hovey, Def. 1.3.1, Lemma 1.3.4.)
 
 *Needs:* Mathlib `Adjunction.hasLiftingProperty_iff`.
 
-**2.1.2.** Prove: for an object `X` of a model category `C`, `Under X` is a model category whose weak
-equivalences, cofibrations and fibrations are the maps that the forgetful functor sends to such. Identities
-and composites of Quillen adjunctions are Quillen; the opposite of a Quillen adjunction is one; a Quillen
-adjunction induces Quillen adjunctions on `Over` and `Under` categories; for a map `x : X ⟶ X'`, pushout
-along `x` and composition with `x` form a Quillen adjunction between `Under X` and `Under X'`. (Standard.)
+**2.1.2.** Prove: identities and composites of Quillen adjunctions are Quillen; the opposite of a Quillen
+adjunction is one; a Quillen adjunction induces Quillen adjunctions on `Over` and `Under` categories; for a
+map `x : X ⟶ X'` of a model category `C`, pushout along `x` and composition with `x` form a Quillen
+adjunction between `Under X` and `Under X'`. Here `Over X` and `Under X` carry Mathlib's model structures
+`ModelCategory.over` and `ModelCategory.under`, whose weak equivalences, cofibrations and fibrations are the
+maps that the forgetful functor sends to such. (Standard.)
 
-*Proof route.* The structure on `Under X` is Mathlib's `ModelCategory.over` on `Over (op X)` in `Cᵒᵖ`,
-transported along `Over.opEquivOpUnder : Over (op X) ≌ (Under X)ᵒᵖ`, passed to `(Under X)ᵒᵖᵒᵖ` by the
-model structure on opposites, and transported along `opOpEquivalence`.
-
-*Needs:* §2.1.1; Mathlib `ModelCategory.over`, the model structure on `Cᵒᵖ`, `ModelCategory.transport`,
-`Over.opEquivOpUnder`, `opOpEquivalence`.
+*Needs:* §2.1.1; Mathlib `ModelCategory.over`, `ModelCategory.under`, the model structure on `Cᵒᵖ`.
 
 **2.1.3.** Prove: for a Quillen adjunction the total left derived functor of `F` and the total right derived
 functor of `G` exist and are adjoint, by an adjunction whose unit and counit are compatible with those of
@@ -406,7 +402,7 @@ dualized.)
 equivalence; and `IsRightProper` dually. Prove: `C` is right proper exactly when `Cᵒᵖ` is left proper;
 properness passes to `Over` and `Under` categories. (HTT, Def. A.2.4.1.)
 
-*Needs:* §2.1.2; Mathlib `ModelCategory.over`, the model structure on `Cᵒᵖ`.
+*Needs:* Mathlib `ModelCategory.over`, `ModelCategory.under`, the model structure on `Cᵒᵖ`.
 
 **3.3.2.** Prove: in any model category, the pushout of a weak equivalence between cofibrant objects along a
 cofibration is a weak equivalence, and every pushout square of a map between cofibrant objects along a
@@ -493,13 +489,21 @@ replacements `C ⥤ C`. (Standard.)
 fibrations form accessible, accessibly embedded replete full subcategories of the arrow category. (HTT,
 Cor. A.2.6.8.)
 
-*Proof route.* The fibrations and the trivial fibrations are the maps with the right lifting property
-against a small set, hence closed under filtered colimits of large enough rank and accessible. A map is a
-weak equivalence exactly when the second factor of its (trivial cofibration, fibration) factorization,
-chosen functorial with accessible factor functors (§4.1.2), is a trivial fibration, so the weak
-equivalences are the preimage of the trivial fibrations under an accessible functor.
+*Proof route.* A combinatorial model category `C` is locally presentable, so `Arrow C` is accessible and
+every object of `C` is presentable. The fibrations are the maps with the right lifting property against `J`,
+and the trivial fibrations against `I` (§4.1.1). A map `p : X ⟶ Y` has the right lifting property against
+`i : A ⟶ B` exactly when the map of sets `Hom(B, X) ⟶ Hom(B, Y) ×_{Hom(A, Y)} Hom(A, X)` is surjective. As
+`A` and `B` are presentable and pullbacks of sets commute with filtered colimits, the assignment of this map
+to `p` is an accessible functor `Arrow C ⥤ Arrow (Type w)`. The surjections form an accessible, accessibly
+embedded replete full subcategory of `Arrow (Type w)` (a Check of Part AccessibleLimits §6.2), so each class
+is the intersection, over `i` in the small set `J` or `I`, of preimages of the surjections under accessible
+functors, accessible and accessibly embedded by Part AccessibleLimits §6.2.1 and §6.2.2. A map is a weak
+equivalence exactly when the second factor of its (trivial cofibration, fibration) factorization, chosen
+functorial with accessible factor functors (§4.1.2), is a trivial fibration, so the weak equivalences are
+the preimage of the trivial fibrations under an accessible functor.
 
-*Needs:* §4.1.1, §4.1.2; Part AccessibleLimits §6.2.1.
+*Needs:* §4.1.1, §4.1.2; Part AccessibleLimits §6.2.1, §6.2.2, and the surjections of `Arrow (Type w)`
+(a Check of its §6.2); Mathlib `Comma.isCardinalAccessibleCategory` (the instance for `Arrow`).
 
 **4.1.4.** Prove the recognition theorem for cofibrantly generated model structures: for a category with
 small limits and colimits, a class `W` with two out of three and stable under retracts, and small sets `I`,
@@ -840,17 +844,17 @@ BousfieldLocalization uses §1.1.1, §1.1.4, §2.1.1, §2.1.3, §2.1.4, §2.2.1,
 ## Scope and ownership
 
 Already in the library, cited and not planned: Mathlib's `HomotopicalAlgebra.ModelCategory` with `mk'`, its
-model structures on `Cᵒᵖ` and `Over X` and its transport along equivalences; cylinders, path objects,
-homotopy relations and the fundamental lemma; the homotopy categories of cofibrant, fibrant and bifibrant
-objects; the left derivability structure of cofibrant objects and the right derivability structure of
-fibrant objects; Mathlib's localizer morphisms, derivability structures, pointwise and total derived
+model structures on `Cᵒᵖ`, `Over X` and `Under X` and its transport along equivalences; cylinders, path
+objects, homotopy relations and the fundamental lemma; the homotopy categories of cofibrant, fibrant and
+bifibrant objects; the left derivability structure of cofibrant objects and the right derivability structure
+of fibrant objects; Mathlib's localizer morphisms, derivability structures, pointwise and total derived
 functors, derived functors of bifunctors, derived adjunctions, Guitart exact squares; Tau Ceti's absoluteness
 of derived functors computed by a derivability structure (see "From Tau Ceti").
 
 The roadmap GeneralizedCohomology (stage G2) constructs the model structures it uses on pointed simplicial
-sets `Under Δ[0]` and on symmetric spectra, and owns those instances; §2.1.2 is the model structure on
-`Under X` for every model category, and §6.1.2 the projective and injective structures for every accessible
-model category.
+sets `Under Δ[0]` and on symmetric spectra, and owns those instances; Mathlib's `ModelCategory.under` is the
+model structure on `Under X` for every model category, and §6.1.2 the projective and injective structures for
+every accessible model category.
 
 Not in this roadmap: Reedy model structures (Part ReedyCategories); model structures built from cylinders
 (Part CylinderModelStructures); monoidal and enriched model categories (Part MonoidalModelCategories); left
@@ -863,14 +867,14 @@ Bousfield localization (Part BousfieldLocalization).
 - `AlgebraicTopology/ModelCategory/`: `ModelCategory`, `ModelCategory.mk'`, `CategoryWithCofibrations`,
   `CategoryWithFibrations`, `CategoryWithWeakEquivalences`, `cofibrations`, `fibrations`, `weakEquivalences`,
   `trivialCofibrations`, `trivialFibrations`, `IsCofibrant`, `IsFibrant`, `CofibrantObject`, `FibrantObject`,
-  `BifibrantObject`, `ModelCategory.over`, the instance on `Cᵒᵖ`, `ModelCategory.transport`; `Cylinder`,
-  `PathObject`, `LeftHomotopyRel`, `RightHomotopyRel`, `leftHomotopyRel_iff_rightHomotopyRel`;
-  `CofibrantBrownFactorization`, `FibrantBrownFactorization`; `bijective_leftHomotopyClassToHom`;
-  `BifibrantObject.HoCat`, `BifibrantObject.toHoCat` with `toHoCat.IsLocalization`;
-  `CofibrantObject.localizerMorphism` with its `IsLocalizedEquivalence` and `IsLeftDerivabilityStructure`
-  instances; `FibrantObject.localizerMorphism` with `IsRightDerivabilityStructure`;
-  `BifibrantObject.localizerMorphism` and the two inclusions of bifibrant objects with
-  `IsLocalizedEquivalence`.
+  `BifibrantObject`, `ModelCategory.over`, `ModelCategory.under`, the instance on `Cᵒᵖ`,
+  `ModelCategory.transport`; `Cylinder`, `PathObject`, `LeftHomotopyRel`, `RightHomotopyRel`,
+  `leftHomotopyRel_iff_rightHomotopyRel`; `CofibrantBrownFactorization`, `FibrantBrownFactorization`;
+  `bijective_leftHomotopyClassToHom`; `BifibrantObject.HoCat`, `BifibrantObject.toHoCat` with
+  `toHoCat.IsLocalization`; `CofibrantObject.localizerMorphism` with its `IsLocalizedEquivalence` and
+  `IsLeftDerivabilityStructure` instances; `FibrantObject.localizerMorphism` with
+  `IsRightDerivabilityStructure`; `BifibrantObject.localizerMorphism` and the two inclusions of bifibrant
+  objects with `IsLocalizedEquivalence`.
 - `CategoryTheory/Localization/`: `Functor.IsLocalization`, `LocalizerMorphism`,
   `LocalizerMorphism.localizedFunctor`, `IsLocalizedEquivalence`, `LeftResolution`, `RightResolution`,
   `IsLeftDerivabilityStructure`, `IsRightDerivabilityStructure`, `IsLeftDerivabilityStructure.mk'`,
@@ -887,11 +891,9 @@ Bousfield localization (Part BousfieldLocalization).
   `ParametrizedAdjunction.hasLiftingProperty_iff`.
   `CategoryTheory/Limits/Shapes/Pullback/PullbackObjObj.lean`: `Functor.PushoutObjObj`,
   `Functor.PullbackObjObj`. `CategoryTheory/Limits/Shapes/End.lean`: `coend`.
-  `CategoryTheory/Comma/Over/Basic.lean`: `Over.opEquivOpUnder`. `CategoryTheory/Opposites.lean`:
-  `opOpEquivalence`.
 - `CategoryTheory/Category/Cat/Colimit.lean`: colimits in `Cat`. `CategoryTheory/Presentable/`:
   `IsCardinalLocallyPresentable.iff_exists_isStrongGenerator`, the solution-set condition for accessible
-  functors (`SolutionSetCondition.lean`).
+  functors (`SolutionSetCondition.lean`), `Comma.isCardinalAccessibleCategory` with the instance for `Arrow`.
 - `CategoryTheory/MorphismProperty/`: `functorCategory`, `HasTwoOutOfThreeProperty`, and the contract of
   Part WeakFactorizationSystems.
 - `CategoryTheory/Functor/KanExtension/`: `Functor.lan`, `Functor.ran`, `lanAdjunction`, `ranAdjunction`,
@@ -910,8 +912,9 @@ Bousfield localization (Part BousfieldLocalization).
 ### From TauCetiRoadmap.ModelCategoryTheory, Part AccessibleLimits
 
 §3.2.1 (isofibrations), §5.2.1, §5.2.2 (accessibility of categories of coalgebras and algebras), §6.2.1
-(preimages of accessibly embedded subcategories), §7.1.1 (completeness), §7.1.3 (an accessible category is
-complete exactly when it is cocomplete), §7.1.4 (functor categories).
+(preimages of accessibly embedded subcategories), §6.2.2 (small intersections of them) with the accessibility
+of the surjections of `Arrow (Type w)` (a Check of §6.2), §7.1.1 (completeness), §7.1.3 (an accessible
+category is complete exactly when it is cocomplete), §7.1.4 (functor categories).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part WeakFactorizationSystems
 
