@@ -1,10 +1,10 @@
 import Mathlib
-import TauCeti.Analysis.BoundedVariation.ReducedBoundary
+import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Basic
 import TauCeti.Analysis.BoundedVariation.Space
 import TauCeti.Analysis.Contour.Winding.Number.Basic
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 import TauCeti.Geometry.MeasureTheory.Rectifiable.Basic
-import TauCeti.MeasureTheory.Covering.EssentialBoundary
+import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 import TauCeti.Topology.FilledHull
 import TauCeti.Topology.JordanCurve.Basic
 

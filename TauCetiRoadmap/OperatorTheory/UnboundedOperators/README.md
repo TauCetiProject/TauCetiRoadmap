@@ -1383,7 +1383,7 @@ the range of `cI−A` lies in `dom A†` with `A†y=conj(c)·y`; and von Neuman
 partial operator A for which `x↦Ax+ix` and `x↦Ax−ix` are surjective from `dom A` onto H is
 self-adjoint, density of `dom A` being derived from the first surjectivity
 (`LinearPMap.dense_domain_of_surjective_add_I`). Relative boundedness is `LinearPMap.IsRelativelyBounded V A a b`
-(`TauCeti/Analysis/Normed/Operator/LinearPMap/RelativeBound.lean`): `dom A⊆dom V` and
+(`TauCeti/Analysis/Normed/Operator/LinearPMap/Relative/Bound.lean`): `dom A⊆dom V` and
 `‖Vx‖≤a‖x‖+b‖Ax‖` on `dom A`, the coefficient of `‖Ax‖` written second. The Kato–Rellich theorem
 is `IsSelfAdjoint.add_of_isRelativelyBounded`
 (`TauCeti/Analysis/InnerProductSpace/LinearPMap/KatoRellich.lean`, SA-C55): for self-adjoint A,
@@ -1417,7 +1417,7 @@ star-algebra homomorphism on `TauCeti.BoundedBorelFunction X` (`ProjValMeasure/I
 SA-B44), with `TauCeti.ProjValMeasure.norm_sq_integral_apply` (SA-B52) and its continuity for the
 supremum norm on symbols, `TauCeti.ProjValMeasure.continuous_integral`, where simple symbols are
 dense (`TauCeti.BoundedBorelFunction.denseRange_ofSimpleFunc`,
-`TauCeti/MeasureTheory/Function/BoundedBorel.lean`); the polarized complex
+`TauCeti/MeasureTheory/Function/BoundedBorel/Basic.lean`); the polarized complex
 measures `TauCeti.ProjValMeasure.polarizedComplexMeasure`, with value `⟪ψ,P(B)ξ⟫` on `B`
 (`ProjValMeasure/Polarization.lean`, SA-B40), and
 `TauCeti.ProjValMeasure.integral_polarizedComplexMeasure_eq_inner_integral`, the matrix elements

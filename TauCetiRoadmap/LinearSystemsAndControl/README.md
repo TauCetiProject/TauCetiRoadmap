@@ -666,7 +666,7 @@ Already in the libraries and therefore not targets:
   and the bound `(α + β) ‖X‖ ≤ ‖A X + X B‖` when the real parts of the quadratic forms of `A`
   and `B` are bounded below by `α` and `β`, with no symmetry assumed
   (`ContinuousLinearMap.add_mul_norm_le_norm_comp_add_comp`,
-  `TauCeti/Analysis/InnerProductSpace/Sylvester.lean`), in Tau Ceti. Applied to `−Aᵀ` and `−A`
+  `TauCeti/Analysis/InnerProductSpace/Sylvester/Basic.lean`), in Tau Ceti. Applied to `−Aᵀ` and `−A`
   it bounds solutions of the Lyapunov equation when the form of `−A` is coercive; it does not
   characterize Hurwitz matrices, and Section 5.2 does not use it.
 

@@ -3386,9 +3386,9 @@ At Tau Ceti `2fd255d9`, import the following APIs rather than reproducing them.
 - `TauCeti.NumberTheory.ModularForms.LFunction.Basic`: `CuspForm.LSeries_qExpansion_coeff_eq`
   gives the convergent-domain width-one Mellin comparison for positive weight and the stated
   right-half-plane hypothesis. Analytic extension and transfer use their named targets below.
-- `TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower`: `TauCeti.symPowerRep` supplies
+- `TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic`: `TauCeti.symPowerRep` supplies
   the symmetric powers of the standard matrix action.
-  `TauCeti.RepresentationTheory.CharacterTwist`: `Representation.charTwist` supplies determinant
+  `TauCeti.RepresentationTheory.Character.Twist`: `Representation.charTwist` supplies determinant
   twists on the same module. The Hilbert weight factors specialize these APIs; they do not define
   a new symmetric-power or twisting construction.
 - `TauCeti.RepresentationTheory.Induction.Mackey.LinearCharacter`:

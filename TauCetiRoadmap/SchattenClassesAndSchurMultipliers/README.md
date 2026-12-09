@@ -2576,7 +2576,7 @@ distributions and assume a symbol of temperate growth.
 - `MeasureTheory.Lp.fourierMultiplierCLM`, `MeasureTheory.Lp.norm_fourierMultiplierCLM_le`,
   `MeasureTheory.Lp.fourierMultiplierCLM_compL_fourierMultiplierCLM`,
   `MeasureTheory.Lp.adjoint_fourierMultiplierCLM` and
-  `MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply` (`TauCeti/Analysis/Fourier/L2Multiplier.lean`):
+  `MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply` (`TauCeti/Analysis/Fourier/L2Multiplier/Basic.lean`):
   the Fourier multiplier `𝓕⁻¹(m · 𝓕 f)` on `L²(E; F)` for `m ∈ L^∞(E)` and a complex Hilbert space
   `F`, with norm at most `‖m‖_∞`, multiplicativity in the symbol, adjoint `T_{m̄}` and strong
   continuity under boundedly almost-everywhere convergent symbols.

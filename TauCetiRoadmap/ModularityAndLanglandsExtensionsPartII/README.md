@@ -883,14 +883,24 @@ quotient with Steinberg conditions at `T_{F_2} ∪ {v_2}`. The crystalline ordin
 the latter is non-zero (at `v | p`, `s̄` is trivial (§11.1) and `ζ_p ∈ F_{2,v}`, so
 `⊕_{i=0}^{n−1} ε^{−i}`, which reduces to `1_n`, is an ordinary lift), finite over `𝒪` and of Krull dimension at least one
 (PotentialAutomorphyInfrastructurePartII Layer 8, "Global lifts with prescribed local components
-(Schur form)"), so it has a characteristic-zero point. The auxiliary-place lifting theorem
-(gap:auxiliary-place-reducible-lifting, with `Π_2` as input) makes this point `r_{Π′_2,ι}` for an
-ι-ordinary RACSDC `Π′_2`, unramified outside `S_{F_2} ∪ {v_2}` and Steinberg at `T_{F_2} ∪ {v_2}`.
+(Schur form)"), so it has a characteristic-zero point `x`, with representation `ρ_x`. The
+auxiliary-place lifting theorem (PotentialAutomorphyInfrastructurePartII §8.18, with `Π_2` as input
+and `ṽ_2` as its Steinberg place) applies to the semisimplification `ρ_x^{ss}`: its hypotheses (4)–(9)
+see only `ρ̄_x^{ss}` and `(ρ_x|_{G_{K_{2,ṽ_2}}})^{ss}`, and (1)–(3) pass to `ρ_x^{ss}`, ordinarity of weight `0` because the flags
+induced on a subrepresentation and on its quotient merge into one with the same graded characters in
+the same order. It gives an ι-ordinary RACSDC `Π′_2` with `r_{Π′_2,ι} ≅ ρ_x^{ss}`. By local–global
+compatibility (AutomorphicGaloisRepresentationsPartII AG2.5, "Caraiani’s full away-prime
+compatibility") `Π′_2` is unramified outside `S_{F_2} ∪ {v_2}` and has at `T_{F_2} ∪ {v_2}` the cuspidal
+support of an unramified twist of Steinberg; its local components are generic
+(AutomorphicFormsOnReductiveGroups §4.3), so there they are these twists (SmoothRepresentationsOfLocalGroups
+SR.5.2, "Modular generic segments", in characteristic zero). The monodromy of `r_{Π′_2,ι}` at `ṽ_2` is
+then a single Jordan block, which no non-trivial direct sum has, so `ρ_x^{ss}` is irreducible and
+`ρ_x ≅ r_{Π′_2,ι}`.
 (4) With `Π′_2` as input, §8.16 with its Steinberg place in `T_{F_2}` makes finite the ring of `𝒮′_{F_2}`
 enlarged by `v_2` with the unrestricted condition there, of which `R_{𝒮′_{F_2}}` is the quotient by the
-unramified condition at `v_2`; a second characteristic-zero point and the same lifting theorem, with
-`Π′_2` as input, give `Π`. A single finiteness application does not suffice: the automorphic input of
-§8.16 must be Steinberg at the Steinberg place of the problem, and `Π_2` is Steinberg only at `ṽ_2`.
+unramified condition at `v_2`; a second characteristic-zero point, treated in the same way with `Π′_2`
+as input and a place above `T_{F_2}` as Steinberg place, gives `Π`. A single finiteness application
+does not suffice: the automorphic input of §8.16 must be Steinberg at the Steinberg place of the problem, and `Π_2` is Steinberg only at `ṽ_2`.
 
 **Checks.**
 
@@ -925,8 +935,11 @@ relaxed-adequate image"; "Characteristic-zero lifts from finiteness and the dime
 `H¹(H, ad)`"), Layer 7 ("Weak
 primitivity over a splitting coefficient field"), Layer 8 ("Finiteness of ordinary locally Steinberg
 deformation rings"; "Finiteness with an unobstructed auxiliary place"; "Global lifts with prescribed
-local components (Schur form)"; gap:auxiliary-place-reducible-lifting); LocalGaloisDeformationRings
-§2.26; ArithmeticGaloisRepresentations §§4.4, 7.9; Chebotarev Layer 10.
+local components (Schur form)"; "Automorphy lifting with an unobstructed auxiliary place",
+§8.18); LocalGaloisDeformationRings
+§2.26; ArithmeticGaloisRepresentations §§4.4, 7.9; AutomorphicGaloisRepresentationsPartII AG2.5
+("Caraiani’s full away-prime compatibility"); AutomorphicFormsOnReductiveGroups §4.3;
+SmoothRepresentationsOfLocalGroups SR.5.2 ("Modular generic segments"); Chebotarev Layer 10.
 
 ### 11.7 Generic primes on every component
 
@@ -1066,11 +1079,12 @@ change and descent of polarized automorphy"; "Automorphy of an induced represent
 Layer 6; GL2AutomorphicRepresentationsAndTransfer §R16.3.7; ArithmeticGaloisRepresentations §§4.4,
 7.8, 7.9; ArithmeticGaloisDuality §R02.3.5; ModularityAndLanglandsExtensions §§1.11, 1.12, 1.15, 2.13;
 PotentialAutomorphyInfrastructurePartII Layers 0, 1, 2, 3, 5, 7, 8
-(gap:auxiliary-place-reducible-lifting); PotentialAutomorphyInfrastructure §2.5;
+(including §8.18); PotentialAutomorphyInfrastructure §2.5;
 PotentialModularityAndCompatibleSystems §2.16; DeformationAndDerivedPatchingAlgebra §6.6;
 GlobalGaloisDeformations §8.1; LocalGaloisDeformationRings §§2.13, 2.18, 2.24, 2.26, 2.27;
 OrdinaryAutomorphicFormsAndModularityLifting §2.11; PotentialModularityAndCompatibleSystems §9.2;
-Chebotarev Layer 10.
+AutomorphicGaloisRepresentationsPartII AG2.5; AutomorphicFormsOnReductiveGroups §4.3;
+SmoothRepresentationsOfLocalGroups SR.5.2; Chebotarev Layer 10.
 
 ## Layer 12: functoriality lifting for tensor products
 
@@ -1778,7 +1792,7 @@ so that `Σ = σ_1 ⊞ σ_2` is regular algebraic, ι-ordinary of weight `0` and
 place above `v_1` with the same residual representation (its hypothesis (3) from an element `diag(t, t^{−1})`
 with `1, t², …, t^{2(p+r−1)}` distinct, which exists since `a ≥ 3`). Residually reducible ordinary
 lifting with a Steinberg place and an unobstructed auxiliary place
-(PotentialAutomorphyInfrastructurePartII, gap:auxiliary-place-reducible-lifting, which is th24
+(PotentialAutomorphyInfrastructurePartII §8.18, which is th24
 Theorem 7.5; the form of ModularityAndLanglandsExtensions §4.2 does not apply, since over the CM
 extension the cyclotomic field can lie in the field cut out by `ad r̄`, as a Check below shows) shows
 `Sym^{p+r−1} r_π` automorphic; descend. The auxiliary place `w ∤ p` is chosen by Chebotarev with
@@ -1810,7 +1824,8 @@ the absolute Galois group of the CM extension (th24 proof of Theorem 7.6, pp. 46
   base change restores the clause. The auxiliary place of the sketch still exists: `ε̄(σ) = −1` and the
   eigenvalues `−(α/β)^j` are never `1` (`j = 0` gives `−1`). For `n = 11`, §13.10 has only `p = 7`
   (`11/2 < p < 11`), so the choice of `p` does not avoid this case.
-- The cyclotomic hypothesis of gap:auxiliary-place-reducible-lifting holds in this application:
+- Hypothesis (9) of PotentialAutomorphyInfrastructurePartII §8.18, and with it the order-`p` clause of
+  its (7) (the image of `G_{F(ζ_p)}` has index prime to `p`), holds in this application:
   `r̄(G_{F(ζ_p)})` has index at most `p − 1 < 2p` in `r̄(G_F)`, so it contains a conjugate of
   `SL_2(𝔽_{p^a})`; after conjugation its projective image is `PSL_2(𝔽_{p^b})` or `PGL_2(𝔽_{p^b})` for
   some `b ≥ a`, and it lies between `SL_2(𝔽_{p^b})` and `k^× GL_2(𝔽_{p^b})` for a finite field
@@ -1830,7 +1845,7 @@ the absolute Galois group of the CM extension (th24 proof of Theorem 7.6, pp. 46
   scalars, so the argument applies unchanged over the CM extension.
 
 *Needs:* §6.9; PotentialAutomorphyInfrastructurePartII Layer 0, Layer 5, Layer 7 ("Weak primitivity
-over a splitting coefficient field"), Layer 8 (gap:auxiliary-place-reducible-lifting, the lifting form
+over a splitting coefficient field"), Layer 8 (§8.18, the lifting form
 beside "Finiteness with an unobstructed auxiliary place", §8.16); ArithmeticGaloisRepresentations
 §§4.4, 7.8, 7.9; Chebotarev Layer 10.
 
@@ -1926,7 +1941,7 @@ Layers 6, 11, 12; ArithmeticGaloisRepresentations §§4.4, 7.6, 7.8, 7.9; Arithm
 §R02.3.5; GL2AutomorphicRepresentationsAndTransfer §§R16.3.7, R16.3.8, R17.4.13, R17.4.16; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §R07.5.11; AutomorphicGaloisRepresentations §§3.10–3.14, 4.3–4.7, 7.4; AutomorphicGaloisRepresentationsPartII AG2.6;
 PotentialModularityAndCompatibleSystems §§9.2, 10.10; SerreWeightAndLevelOptimisation §6.11;
-PotentialAutomorphyInfrastructurePartII Layers 0, 1, 5–8 (gap:auxiliary-place-reducible-lifting); LocalGaloisDeformationRings §2.15; ModularityAndLanglandsExtensions §§1.12, 1.15, 2.1, 2.16, 2.25,
+PotentialAutomorphyInfrastructurePartII Layers 0, 1, 5–8 (including §8.18); LocalGaloisDeformationRings §2.15; ModularityAndLanglandsExtensions §§1.12, 1.15, 2.1, 2.16, 2.25,
 4.15, 4.22; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.26–6.29;
 AutomorphicLFunctionsAndLocalFactors AL.2.4.1; ClassFieldTheory Layers 12–14; Chebotarev Layer 10; Mathlib `NumberField.abs_discr_gt_two`,
 `Nat.exists_prime_lt_and_le_two_mul`.
@@ -2356,8 +2371,8 @@ here is a specialisation of §13.10.
   irreducible, `l ≥ 2(d + 1)`, and potentially diagonalizable local lifts with `n` distinct labelled
   weights above `l`; no residual automorphy is assumed), §2.13 (Moret–Bailly with prescribed local
   extensions), §4.1 (enormous image and adjoint Selmer vanishing), §4.2 (ordinary lifting with several
-  residual constituents, Allen–Newton–Thorne, the template of the auxiliary-place variant requested
-  from PotentialAutomorphyInfrastructurePartII below), §4.13 (symmetric powers of CM and weight-one
+  residual constituents, Allen–Newton–Thorne, the template of the auxiliary-place variant in
+  PotentialAutomorphyInfrastructurePartII §8.18), §4.13 (symmetric powers of CM and weight-one
   forms, the case that §14.2(2) excludes), §4.15 (one prime suffices), §4.17 (the completed
   `Λ(Sym^n E, s)` with the `Sym^n` Weil–Deligne factors at all primes, and its identity with the
   shifted all-place automorphic completion of `Sym^n π_E` when that lift exists, used in §14.6),
@@ -2417,7 +2432,7 @@ supplier's sections.
   and enormous cyclotomic image. Adjoint Selmer vanishing is imported from
   ModularityAndLanglandsExtensions §4.1.
 
-What PotentialAutomorphyInfrastructurePartII must provide (gap:auxiliary-place-reducible-lifting): in Layer 8, beside "Finiteness with an unobstructed auxiliary place" (§8.16), its lifting form, Thorne 2024 Theorem 7.5 (th24 p. 44; proof, p. 45). Let `F` be imaginary CM, `n ≥ 2`, `l > 3` a prime with `l ∤ n`, and `ρ : G_F → GL_n(ℚ̄_l)` continuous, semisimple, ramified at finitely many places, ordinary of some weight, with `ρ^c ≅ ρ^∨ε^{1−n}`. Assume the hypotheses of ModularityAndLanglandsExtensions §4.2: `ρ̄^{ss} ≅ ρ̄_1 ⊕ ⋯ ⊕ ρ̄_d` with the `ρ̄_i` absolutely irreducible, pairwise non-isomorphic and each with `ρ̄_i^c ≅ ρ̄_i^∨ε̄^{1−n}`; a place `v₀ ∤ l` at which `ρ|^{ss}_{G_{F_{v₀}}}` is an unramified twist of `⊕_{i=1}^{n} ε^{1−i}`; an ι-ordinary RACSDC `π` of `GL_n(𝔸_F)` with `r̄_ι(π)^{ss} ≅ ρ̄^{ss}` and `π_{v₀}` an unramified twist of Steinberg; `F ⊄ F⁺(ζ_l)`; the `ρ̄_i|_{G_{F(ζ_l)}}` absolutely irreducible and pairwise non-isomorphic; `ρ̄^{ss}` weakly primitive over `k̄`, with `ρ̄^{ss}(G_F)` without quotient of order `l`. Replace its clause `F(ζ_l) ⊄ F̄^{ker ad(ρ̄^{ss})}` by a place `w ∤ l` of `F` at which `ρ̄^{ss}` is unramified and `H⁰(G_{F_w}, ad ρ̄^{ss}(1)) = 0`, and add the hypothesis of §8.16 that `ρ̄^{ss}(G_{F(ζ_l)})` has no non-trivial quotient of `l`-power order. Then `ρ ≅ r_ι(Π)` for an ι-ordinary RACSDC `Π` of `GL_n(𝔸_F)`. The finiteness of §8.16 and the route of ModularityAndLanglandsExtensions §4.2 are its inputs.
+From Layer 8 use also "Automorphy lifting with an unobstructed auxiliary place" (§8.18), the lifting form beside "Finiteness with an unobstructed auxiliary place" (§8.16), Thorne 2024 Theorem 7.5 (th24 p. 44; proof, p. 45). Let `F` be imaginary CM, `n ≥ 2`, `l > 3` a prime with `l ∤ n`, and `ρ : G_F → GL_n(ℚ̄_l)` continuous, semisimple, ramified at finitely many places, ordinary of some weight, with `ρ^c ≅ ρ^∨ε^{1−n}`. Assume the hypotheses of ModularityAndLanglandsExtensions §4.2: `ρ̄^{ss} ≅ ρ̄_1 ⊕ ⋯ ⊕ ρ̄_d` with the `ρ̄_i` absolutely irreducible, pairwise non-isomorphic and each with `ρ̄_i^c ≅ ρ̄_i^∨ε̄^{1−n}`; a place `v₀ ∤ l` at which `ρ|^{ss}_{G_{F_{v₀}}}` is an unramified twist of `⊕_{i=1}^{n} ε^{1−i}`; an ι-ordinary RACSDC `π` of `GL_n(𝔸_F)` with `r̄_ι(π)^{ss} ≅ ρ̄^{ss}` and `π_{v₀}` an unramified twist of Steinberg; `F ⊄ F⁺(ζ_l)`; the `ρ̄_i|_{G_{F(ζ_l)}}` absolutely irreducible and pairwise non-isomorphic; `ρ̄^{ss}` weakly primitive over `k̄`, with `ρ̄^{ss}(G_F)` without quotient of order `l`. Its clause `F(ζ_l) ⊄ F̄^{ker ad(ρ̄^{ss})}` is replaced by a place `w ∤ l` of `F` at which `ρ̄^{ss}` is unramified and `H⁰(G_{F_w}, ad ρ̄^{ss}(1)) = 0`, and the hypothesis of §8.16 that `ρ̄^{ss}(G_{F(ζ_l)})` has no non-trivial quotient of `l`-power order is added. Then `ρ ≅ r_ι(Π)` for an ι-ordinary RACSDC `Π` of `GL_n(𝔸_F)`. The finiteness of §8.16 and the route of ModularityAndLanglandsExtensions §4.2 are its inputs.
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups and OrdinaryAutomorphicFormsAndModularityLiftingPartII
 
@@ -2438,6 +2453,9 @@ PotentialAutomorphyInfrastructurePartII, stated for odd `l`, do not apply.
   Layer 2 assumes that the CM extension is unramified at every finite place, that every place above
   `2` splits in it, and that `4 | n[F : ℚ]` for the totally real base `F`; §9.1 (reductions (6) and
   (11)) and §12.1 (reductions (11) and (14), with `n = 2r` even) arrange these.
+
+Also AutomorphicFormsOnReductiveGroups §4.3 (the local components of a cuspidal automorphic
+representation of `GL_n` are generic), used in §11.6, where `p ≥ 5`.
 
 ### From TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants
 
@@ -2546,6 +2564,11 @@ versus Langlands normalization and local-global compatibility for Hilbert modula
 image). AutomorphicGaloisRepresentationsPartII §§AG2.6.29, AG2.6.37 ("Complex and local coefficient conjugation";
 "Coefficient independence of tensor automorphy", for untwisted tensors of two RAESDC factors).
 
+AutomorphicGaloisRepresentationsPartII AG2.5 ("Caraiani’s full away-prime compatibility": for a
+regular algebraic conjugate self-dual cuspidal representation over a CM field, the
+Frobenius-semisimplified Weil–Deligne representation at each place prime to the coefficient prime,
+monodromy included, is the normalized local Langlands parameter), used in §11.6.
+
 ### From TauCetiRoadmap.GL2AutomorphicRepresentationsAndTransfer
 
 §R16.3.7 (tamely dihedral representations of prime order), §R16.3.8 (their supercuspidality),
@@ -2577,7 +2600,10 @@ twisted formulas) these are the base change inputs of §13.12.
 SR.1.4–SR.1.5 (Iwahori decompositions, Iwahori–Matsumoto and Bernstein presentations, stated for
 split groups), SR.2.1–SR.2.3 (smooth and compact induction, the irreducibility criterion for compact
 inductions, Jacquet functors, Iwahori invariants), SR.3.1–SR.3.4 (cuspidal support, the Bernstein
-decomposition, tempered representations, the Steinberg representation and the Iwahori block).
+decomposition, tempered representations, the Steinberg representation and the Iwahori block), and
+SR.5.2 ("Modular generic segments", in characteristic zero: an irreducible generic representation of
+`GL_n` over a finite extension of `ℚ_ℓ` is the product of the generalized Steinberg representations
+of a unique collection of pairwise unlinked segments), used in §11.6.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 

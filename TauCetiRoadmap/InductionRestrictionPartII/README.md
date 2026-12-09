@@ -137,8 +137,8 @@ M(E) --π_*--> M(G) --τ_S--> Additive A --(inl)ᵃᵇ--> Additive Eᵃᵇ --(π
 ```
 
 is exact, where `π_* = groupHomology.map S.rightHom` on trivial integral coefficients,
-`(inl)ᵃᵇ = (Abelianization.of.comp S.inl).toAdditive` and
-`(π)ᵃᵇ = (Abelianization.map S.rightHom).toAdditive`. The four exactness statements are separate
+`(inl)ᵃᵇ = (Group.Abelianization.of.comp S.inl).toAdditive` and
+`(π)ᵃᵇ = (Group.Abelianization.map S.rightHom).toAdditive`. The four exactness statements are separate
 theorems:
 
 - exactness at `M(G)`: `range π_* = ker τ_S`;
@@ -170,7 +170,7 @@ by the inclusion `T ∩ [F,F] ⊆ T`; its kernel is `((R ∩ [F,F])[F,T])/[F,T]`
 centrality. The only IG.3.4 inputs here are the section-cocycle class map and universal
 coefficients; neither the oriented Schur-cover comparison nor the reduced covers enter this
 argument. The stem-surjectivity corollary applies to arbitrary central stem extensions,
-including infinite ones. *Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Commutators of lifts and the class map of a central extension*; Mathlib `groupHomology.map`, `Abelianization`, `Abelianization.map`,
+including infinite ones. *Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *Commutators of lifts and the class map of a central extension*; Mathlib `groupHomology.map`, `Group.Abelianization`, `Group.Abelianization.map`,
 `commutator`.
 
 *Source.* Löh, *Group Cohomology*, Theorem 3.2.12 (Hochschild–Serre spectral sequence), p. 123,
@@ -853,7 +853,7 @@ Use `AddCommGroup.zmodModule` with the proved identity `2·u=0` to give the exis
 `Additive(G^ab)` its `F₂`-module structure. The class map on binary coordinates retains the basis values
 of `δ`; this construction preserves the existing group operations.
 
-*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *The universal marked extension* and *The class degree map*; `Abelianization` (Mathlib).
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups §IG.3.4 *The universal marked extension* and *The class degree map*; `Group.Abelianization` (Mathlib).
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), §4.1, Proposition 4.1, equation (6),
 Remark 4.2, printed pp.400–401 (PDF pp.24–25).
@@ -1331,7 +1331,7 @@ The API:
 - Swap: swap preserves `K` and squares to the identity.
 - Outside set: the quotient `F→C₂` is the swap coordinate; `c` is its outside involution set.
 
-*Needs:* Mathlib `alternatingGroup`, `Abelianization`, `SemidirectProduct`, `MulEquiv.prodComm`.
+*Needs:* Mathlib `alternatingGroup`, `Group.Abelianization`, `SemidirectProduct`, `MulEquiv.prodComm`.
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), Appendix opening, printed p.420 (PDF
 p.44).
@@ -1514,7 +1514,7 @@ Prove the displayed membership, order and outside-involution formulas for the su
 and its equality with `W(G)` when `G=[G,G]`. For the graph embedding, prove the coordinate
 formula, injectivity, order `2|G|` for finite `G`, and the displayed outside-involution criterion.
 
-*Needs:* Mathlib `SemidirectProduct`, `SemidirectProduct.lift`, `Abelianization`, `commutator`,
+*Needs:* Mathlib `SemidirectProduct`, `SemidirectProduct.lift`, `Group.Abelianization`, `commutator`,
 `MulAut`, `MonoidHom.ker`. In the Lean file the map `W(G)→Gᵃᵇ` is built from `abelianizedSum G`.
 
 *Source.* Wood, *Nonabelian Cohen–Lenstra moments* (2019), Appendix opening, p. 420 (the sum
@@ -1665,7 +1665,7 @@ The following objects and results are supplied elsewhere and enter only as prere
 - `groupCohomology.cocycles₂`, `groupCohomology.H2`, `groupCohomology.H2π`,
   `groupCohomology.H2π_eq_iff`, `groupCohomology.map`
   (`Mathlib/RepresentationTheory/Homological/GroupCohomology/`).
-- `Abelianization`, `Abelianization.of`, `Abelianization.lift`, `Abelianization.map`, `commutator`,
+- `Group.Abelianization`, `Group.Abelianization.of`, `Group.Abelianization.lift`, `Group.Abelianization.map`, `commutator`,
   `ConjClasses`, `IsConj`, `Subgroup.centralizer`, `Subgroup.center`, `QuotientGroup`,
   `MonoidHom.eqLocus`, `SemidirectProduct` (with `inl`, `inr`, `rightHom`,
   `toGroupExtension`), `MulEquiv.prodComm`, `alternatingGroup`, `DihedralGroup`,
@@ -1687,7 +1687,7 @@ The following objects and results are supplied elsewhere and enter only as prere
 - `TauCeti.GroupExtension.factorSet` and `TauCeti.GroupExtension.inl_factorSet`
   (`TauCeti/GroupTheory/GroupExtension/FactorSetOfSection.lean`) fix the convention
   `inl(φ(g,h)) = σ(g)σ(h)σ(gh)⁻¹`. They require a normalized section, an abelian kernel and
-  `TauCeti.GroupExtension.InducesAction S`; for a central extension take the trivial kernel action and prove that
+  `GroupExtension.InducesAction S`; for a central extension take the trivial kernel action and prove that
   compatibility from centrality. The supplied class map uses this sign.
 - `TauCeti.FactorSet.characterTransgression` and
   `TauCeti.FactorSet.characterTransgression_injective_of_range_inl_le_commutator`

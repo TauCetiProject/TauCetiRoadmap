@@ -343,7 +343,7 @@ Let `l > 2`, `K/ℚ_l` finite and `ρ : G_K → GL_2(Q̄_l)` potentially Barsott
 
 *Route.* After a finite extension `L/K`, make `ρ` crystalline with trivial residual representation and `ζ_l ∈ L`. The trivial residual representation has a split ordinary crystalline lift `1 ⊕ ε_l^{−1}` of the same Hodge type and, after a further extension, a split nonordinary crystalline lift by Lubin–Tate characters with the complementary labelled weights. The components of the rank-two Barsotti–Tate lifting ring over `L` are of two kinds: the nonordinary locus is connected, and each ordinary component contains a split ordinary lift (Kisin, Corollary 2.5.16 of "Moduli of finite flat group schemes and modularity"; Gee, Proposition 2.3 of "Automorphic lifts of prescribed types"). So `ρ|G_L` connects to one of the two split lifts, both sums of crystalline characters.
 
-*Needs:* ModularityAndLanglandsExtensions §2.1 (potential diagonalizability); LocalGaloisDeformationRings §§4.10–4.14 (components of rank-two Barsotti–Tate rings), with the arbitrary-`K` component comparison recorded as a supplier gap in the contracts.
+*Needs:* ModularityAndLanglandsExtensions §2.1 (potential diagonalizability); LocalGaloisDeformationRings §§4.10–4.14 (components of rank-two Barsotti–Tate rings), 4.16 (one ordinary component and a connected nonordinary locus for trivial residual data over a field containing `ζ_l`).
 
 **Checks.**
 
@@ -372,7 +372,7 @@ Let `K/ℚ_l` be finite and `ρ` a potentially diagonalizable representation of 
 
 ### Dependencies
 
-ModularityAndLanglandsExtensions §2.1; LocalGaloisDeformationRings §§1.1, 1.12, 1.18, 1.22, 2.4, 3.4, 3.7, 3.10, 4.10–4.14, 6.8, §F.3.1; ArithmeticGaloisDuality §§R02.4.2, D7.4; ArithmeticGaloisRepresentations §§2.4, 7.1; AutomorphicGaloisRepresentationsPartII §AG2.6.23 (generic monodromy orbits and local genericity).
+ModularityAndLanglandsExtensions §2.1; LocalGaloisDeformationRings §§1.1, 1.12, 1.18, 1.22, 2.4, 3.4, 3.7, 3.10, 4.10–4.14, 4.16, 6.8, §F.3.1; ArithmeticGaloisDuality §§R02.4.2, D7.4; ArithmeticGaloisRepresentations §§2.4, 7.1; AutomorphicGaloisRepresentationsPartII §AG2.6.23 (generic monodromy orbits and local genericity).
 
 ## Layer 2: Schur residual representations and the determinant subring
 
@@ -835,7 +835,7 @@ Let `p` be any prime and `𝒮 = (F, r̄, O, χ, S, {D_v}_{v∈S})` a global def
 
 *Route.* `R^T_{𝒮_Q}` is generated over `R^loc` by `h¹_{𝒮_Q,T}` elements (Tho17, Lemma 2.12). The Euler characteristic with archimedean tangent dimension `n(n+1)/2` and `ℓ¹_v = n² + 1` at `v ∈ Q` gives `χ_{𝒮_Q,T} = 1 − |T| − |Q| + [F⁺ : ℚ]n(n−1)/2`; with `h⁰ = 0`, `h² = h¹_{𝒮_Q^⊥,T}` and `h³ = h⁰(ad r̄(1)) = 1` (by (ii) the scalars of `ad r̄(1)` are `G_{F⁺}`-invariant), the target is `h¹_{𝒮_Q^⊥,T} = 1` (Tho17, Corollary 2.14, Lemma 2.15, pp. 9–10). Kill dual Selmer classes with nonzero restriction to `F(ζ_{p^N})` one at a time as in §4.3(b). What remains lies in `H¹(F(ζ_{p^N})/F⁺, k)`: one-dimensional for `p` odd; for `p = 2` two-dimensional, cut down to one by local triviality at the infinite places and injectivity of `H¹(F⁺_v, k) → H¹(F⁺_v, ad r̄(1))` at the place of (iii) (Tho17, Lemmas 2.16–2.17, p. 11): with `r̄(c_v) = (1_n, 1)j` and `p = 2`, `1 + c_v` acts on `ad r̄` by `X ↦ X + ᵗX`, whose image consists of alternating matrices and so misses the scalar `1`, while for `(Ψ_n, 1)j` and `n = 2` it contains `1`.
 
-*Needs:* §4.1; ArithmeticGaloisRepresentations §§7.4, 7.9; GlobalGaloisDeformations §§8.3–8.4, with the extension to `p = 2` recorded as a supplier gap in the contracts; LocalGaloisDeformationRings §§1.14, 8.7 (odd archimedean rings at `p = 2`), with the `𝒢_n`-valued archimedean ring recorded as a supplier gap; ArithmeticGaloisDuality §§R02.4.3, R02.5.1; Chebotarev Layer 10.
+*Needs:* §4.1; ArithmeticGaloisRepresentations §§7.4, 7.9; GlobalGaloisDeformations §§8.3–8.4, with the extension to `p = 2` recorded as a supplier gap in the contracts; LocalGaloisDeformationRings §§1.14, 8.7 (odd archimedean rings at `p = 2`), 1.25 (the fixed-multiplier `𝒢_n`-valued archimedean ring); ArithmeticGaloisDuality §§R02.4.3, R02.5.1; Chebotarev Layer 10.
 
 **Checks.**
 
@@ -908,7 +908,7 @@ Keep `L`, `G`, `l` odd and the adequacy hypotheses of §4.7, with every place ab
 
 ### Dependencies
 
-Layer 1 (§§1.1–1.3), Layer 3 (§§3.2–3.4, 3.6–3.7, 3.11–3.13); GlobalGaloisDeformations §§8.1–8.4; LocalGaloisDeformationRings §§1.3, 1.9, 1.14, 2.5, 2.15, 2.23, 3.4, 3.9–3.10, 4.14, 6.24, 8.7, §F.3.1; DeformationAndDerivedPatchingAlgebra §§5.4–5.6, 5.8, 6.1, 6.4–6.5, 6.7; ArithmeticGaloisRepresentations §7.9; ArithmeticGaloisDuality §§R02.4.2–R02.4.3, R02.5.1; AutomorphicFormsOnReductiveGroups §7.4; AutomorphicGaloisRepresentationsPartII AG2.6; EndoscopicTransferAndUnitaryTraceComparison §§10.23, 10.30; SmoothRepresentationsOfLocalGroups §§SR.1, SR.2.3, SR.3.4, SR.5.2; Chebotarev Layer 10.
+Layer 1 (§§1.1–1.3), Layer 3 (§§3.2–3.4, 3.6–3.7, 3.11–3.13); GlobalGaloisDeformations §§8.1–8.4; LocalGaloisDeformationRings §§1.3, 1.9, 1.14, 1.25, 2.5, 2.15, 2.23, 3.4, 3.9–3.10, 4.14, 6.24, 8.7, §F.3.1; DeformationAndDerivedPatchingAlgebra §§5.4–5.6, 5.8, 6.1, 6.4–6.5, 6.7; ArithmeticGaloisRepresentations §7.9; ArithmeticGaloisDuality §§R02.4.2–R02.4.3, R02.5.1; AutomorphicFormsOnReductiveGroups §7.4; AutomorphicGaloisRepresentationsPartII AG2.6; EndoscopicTransferAndUnitaryTraceComparison §§10.23, 10.30; SmoothRepresentationsOfLocalGroups §§SR.1, SR.2.3, SR.3.4, SR.5.2; Chebotarev Layer 10.
 
 ## Layer 5: Minimal and ordinary automorphy lifting and finiteness with adequate and relaxed-adequate image
 
@@ -955,7 +955,7 @@ Let `n ≥ 2`, `F` imaginary CM, `p` any prime, `ι : Q̄_p ≅ ℂ` and `ρ : G
 
 *Route.* Replace `F` by `F(ζ_p)` (`p` odd) or `F(√−1)` (`p = 2`) by §0.9: for `p` odd adequacy is already about `G_{F(ζ_p)}`; for `p = 2` an adequate group has no subgroup of index `2`, so `ρ̄(G_{F(√−1)}) = ρ̄(G_F)`. Choose a further soluble `L/F` with `L/L⁺` everywhere unramified, `ρ̄(G_L) = ρ̄(G_F)`, the places above `p` split over `L⁺` with `ρ` crystalline there, and unipotent ramification, Iwahori-fixed vectors and splitting elsewhere; descend `π_L` (§3.5). Run §4.5 with the Taylor–Wiles data of §4.4, for the problem with crystalline rings above `p`, maximal reduced `p`-torsion-free rings at the other places and all liftings at the infinite places (Tho17, Theorem 4.2 and Corollary 4.3, pp. 20–22). Representability holds for every `p` because lifts are `𝒢_n`-valued with fixed multiplier, taken up to the kernel of `𝒢_n(R) → 𝒢_n(k)`, whose quotient by a central `GL_1` acts freely (Tho17, Lemma 2.8). The infinite places contribute tangent dimension `n(n+1)/2` and, for `p = 2` and `n` even, use (v).
 
-*Needs:* §§0.9, 1.1, 3.5, 4.4–4.5, 5.2; ArithmeticGaloisRepresentations §7.9; GlobalGaloisDeformations §§8.1–8.4, with the `p = 2` extension recorded as a supplier gap; LocalGaloisDeformationRings §§1.14, 8.7, with the `𝒢_n`-valued archimedean ring at `p = 2` recorded as a supplier gap.
+*Needs:* §§0.9, 1.1, 3.5, 4.4–4.5, 5.2; ArithmeticGaloisRepresentations §7.9; GlobalGaloisDeformations §§8.1–8.4, with the `p = 2` extension recorded as a supplier gap; LocalGaloisDeformationRings §§1.14, 8.7, 1.25 (the fixed-multiplier `𝒢_n`-valued archimedean ring).
 
 **Checks.**
 
@@ -1053,6 +1053,20 @@ Keep the hypotheses of §5.6 (respectively §5.8) except that `S` may contain pl
 - For `v` inert in `F/F⁺` and `L⁺_w ⊇ F_v`, the place `w` splits in `L = L⁺F`: `L_w = L⁺_w ⊗_{F⁺_v} F_v ≅ L⁺_w × L⁺_w`. Without the local prescription `L⁺_w ⊇ F_v` the place stays inert and the reduction to §5.6 fails.
 - For `n = 1` the fixed-multiplier `𝒢_1`-valued lifting ring at an inert place has framed generic fibre of dimension `1 = n²` (LocalGaloisDeformationRings §2.28: `dim G^der = 0` plus the free determinant direction), the same as at a split place; the bound of §5.8 is unchanged in rank one.
 
+### 5.10 Strong residual oddness of symplectic residual representations (`p = 2`)
+
+Let `k` be a perfect field of characteristic `2`, `n` even, `F` imaginary CM, `J ∈ GL_n(k)` the matrix of a nondegenerate alternating form (`ᵗJ = J` with zero diagonal), `GSp_J(k) = {g ∈ GL_n(k) : ᵗgJg = ν_J(g)J}` with multiplier `ν_J`, and `ψ : G_{F⁺} → GSp_J(k)` continuous with `ρ̄ = ψ|G_F` absolutely irreducible. Put `µ̄ = ν_J ∘ ψ`. Prove: (1) `r̄(g) = (ψ(g), µ̄(g))` for `g ∈ G_F` and `r̄(γ) = (ψ(γ)J^{−1}, µ̄(γ))j` for `γ ∈ G_{F⁺} ∖ G_F` define a continuous homomorphism `r̄ : G_{F⁺} → 𝒢_n(k)` with `r̄^{−1}(𝒢_n⁰(k)) = G_F` and `ν ∘ r̄ = µ̄`, so `(ρ̄, µ̄)` is a polarized pair and `r̄` an extension of it as in §5.2; (2) for every infinite place `v` of `F⁺`, `µ̄(c_v) = 1`, the matrix `ψ(c_v)J^{−1}` is symmetric, and `(ρ̄, µ̄)` is strongly residually odd at `v` (§5.2) if and only if `ψ(c_v)J^{−1}` has a nonzero diagonal entry; (3) if `J` is the antidiagonal matrix with all antidiagonal entries `1`, then `J^{−1} = J`, the `i`-th diagonal entry of `gJ` is `g_{i,n+1−i}`, and the condition of (2) says that `ψ(c_v)J` has a nonzero diagonal entry, that is, that `ψ(c_v)` has a nonzero antidiagonal entry.
+
+*Route.* (1) The definition of `GSp_J` gives `µ̄(g)ᵗψ(g)^{−1} = Jψ(g)J^{−1}`, and in `𝒢_n` (Conventions) `(A, a)j(B, b) = (A·bᵗB^{−1}, ab)j` and `(A, a)j(B, b)j = (bAᵗB^{−1}, ab)`. With these, `r̄(γ)r̄(g) = r̄(γg)`, `r̄(g)r̄(γ) = r̄(gγ)` and `r̄(γ)r̄(γ′) = (ψ(γ)ψ(γ′), µ̄(γγ′))` for `g ∈ G_F` and `γ, γ′ ∉ G_F`, using `ᵗJ = J` in characteristic `2`; continuity holds because `G_F` is open. (2) `µ̄(c_v)² = 1` and `k^×` has no element of order `2`; `ψ(c_v)² = 1` and the relation above give `ᵗ(ψ(c_v)J^{−1}) = J^{−1}ᵗψ(c_v) = ψ(c_v)^{−1}J^{−1} = ψ(c_v)J^{−1}`. So `r̄(c_v) = (A, 1)j` with `A = ψ(c_v)J^{−1}` symmetric, and §5.2 makes strong residual oddness at `v` equivalent to `A` not being alternating, independently of the extension. A symmetric `A` over a field of characteristic `2` is alternating if and only if its diagonal vanishes, because `ᵗxAx = Σ_i A_{ii}x_i²`. (3) is the computation `(gJ)_{ii} = Σ_m g_{im}J_{mi} = g_{i,n+1−i}`.
+
+*Needs:* §5.2; ArithmeticGaloisRepresentations §7.4 (`𝒢_n` and polarized representations).
+
+**Checks.**
+
+- `n = 2` and `J = (0 1; 1 0)`: here `GSp_J(k) = GL_2(k)` with `ν_J = det`. For `ψ(c_v) = (1 1; 0 1)`, `ψ(c_v)J = (1 1; 1 0)` has diagonal `(1, 0)`, so the pair is strongly residually odd; for `ψ(c_v) = 1`, `J` has zero diagonal and it is not, as in the Checks of §5.2. A nontrivial involution `1 + N` of `GL_2(k)` has `N ≠ 0`, `N² = 0`, hence `N` not diagonal, so its antidiagonal is nonzero: in rank two the test is `ψ(c_v) ≠ 1`, the criterion of §5.2.
+- `n = 4` with the antidiagonal `J`: `1 + E₁₄`, `1 + E₁₄ + E₂₃` and `1 + E₁₃ + E₂₄` lie in `Sp_J(k)` and are involutions; the first two have antidiagonals `(1, 0, 0, 0)` and `(1, 1, 0, 0)` and give strongly residually odd pairs, while the third has zero antidiagonal although `rank(g − 1) = 2`, so the rank of `ψ(c_v) − 1` alone does not decide oddness.
+- `ψ(c_v) = 1` never gives a strongly residually odd pair, since `J^{−1}` is alternating.
+
 ### Examples
 
 - `n = 1`: every theorem of this layer reduces to class field theory for conjugate self-dual characters.
@@ -1061,7 +1075,7 @@ Keep the hypotheses of §5.6 (respectively §5.8) except that `S` may contain pl
 
 ### Dependencies
 
-Layers 0, 1, 3 and 4 (§§0.1, 0.3, 0.5, 0.8–0.9, 0.11, 1.1–1.3, 3.5, 3.12, 4.4–4.7); PotentialAutomorphyInfrastructure §§2.5, 3.44, 3.47; GlobalGaloisDeformations §§4.1–4.2, 8.1–8.4; LocalGaloisDeformationRings §§1.14, 2.28, 3.4, 3.9, 3.11, 3.13, 6.12, 8.7; DeformationAndDerivedPatchingAlgebra §§4.1–4.2; ArithmeticGaloisRepresentations §§7.4, 7.9; AutomorphicGaloisRepresentationsPartII AG2.0.
+Layers 0, 1, 3 and 4 (§§0.1, 0.3, 0.5, 0.8–0.9, 0.11, 1.1–1.3, 3.5, 3.12, 4.4–4.7); PotentialAutomorphyInfrastructure §§2.5, 3.44, 3.47; GlobalGaloisDeformations §§4.1–4.2, 8.1–8.4; LocalGaloisDeformationRings §§1.14, 1.25, 2.28, 3.4, 3.9, 3.11, 3.13, 6.12, 8.7; DeformationAndDerivedPatchingAlgebra §§4.1–4.2; ArithmeticGaloisRepresentations §§7.4, 7.9; AutomorphicGaloisRepresentationsPartII AG2.0.
 
 ## Layer 6: Potential ordinary automorphy with prescribed Steinberg places
 
@@ -1533,7 +1547,7 @@ Let `l > 3`, `K ⊂ Q̄_l` finite over `ℚ_l`, `F` imaginary CM, `n ≥ 2` and 
 
 ### 8.9 Finiteness of ordinary deformation rings of sums of characters
 
-Let `F` be CM with `F/F⁺` everywhere unramified, `p` a prime, `S ⊃ S_p` a finite set of finite places of `F⁺` split in `F` with chosen `ṽ`, and `E ⊂ Q̄_p` a coefficient field. Let `µ : G_{F⁺,S} → O^×` be de Rham with `µ(c_v) = −1` at every real place, `n ≥ 2`, and `χ̄₁, …, χ̄_n : G_{F,S} → k^×` with `χ̄_iχ̄_i^c = µ̄|G_{F,S}`; let `r̄` be the extension of `⊕χ̄_i` with `r̄(c) = (1_n, 1)j`, so `ν ∘ r̄ = µ̄`, trivial at `ṽ` for `v ∈ S_p`. Let `Σ` be a finite set of places split in `F`, disjoint from `S`, with `q_v ≡ 1 mod p` and `r̄|G_{F_ṽ}` trivial, and `𝒮_Σ` the problem with multiplier `µ`, ordinary conditions at `S_p`, unrestricted at `S − S_p` and Steinberg at `Σ`, over `Λ = ⊗̂_{v∈S_p} O⟦I^{ab}_{F_ṽ}(p)ⁿ⟧`. Assume (1) `p > 2n`; (2) `χ̄_i/χ̄_j|G_{F(ζ_p)}` has order greater than `2n` for `i < j` (so `r̄` is Schur); (3) `[F(ζ_p) : F] = p − 1`; (4) `Σ ≠ ∅`. Prove that `R_{𝒮_Σ}` is a finite `Λ`-algebra (NT21, Theorem 5.2, pp. 67–69). The case `n = 1` is needed by §8.12, where it is recorded as a supplier gap on GlobalGaloisDeformations.
+Let `F` be CM with `F/F⁺` everywhere unramified, `p` a prime, `S ⊃ S_p` a finite set of finite places of `F⁺` split in `F` with chosen `ṽ`, and `E ⊂ Q̄_p` a coefficient field. Let `µ : G_{F⁺,S} → O^×` be de Rham with `µ(c_v) = −1` at every real place, `n ≥ 2`, and `χ̄₁, …, χ̄_n : G_{F,S} → k^×` with `χ̄_iχ̄_i^c = µ̄|G_{F,S}`; let `r̄` be the extension of `⊕χ̄_i` with `r̄(c) = (1_n, 1)j`, so `ν ∘ r̄ = µ̄`, trivial at `ṽ` for `v ∈ S_p`. Let `Σ` be a finite set of places split in `F`, disjoint from `S`, with `q_v ≡ 1 mod p` and `r̄|G_{F_ṽ}` trivial, and `𝒮_Σ` the problem with multiplier `µ`, ordinary conditions at `S_p`, unrestricted at `S − S_p` and Steinberg at `Σ`, over `Λ = ⊗̂_{v∈S_p} O⟦I^{ab}_{F_ṽ}(p)ⁿ⟧`. Assume (1) `p > 2n`; (2) `χ̄_i/χ̄_j|G_{F(ζ_p)}` has order greater than `2n` for `i < j` (so `r̄` is Schur); (3) `[F(ζ_p) : F] = p − 1`; (4) `Σ ≠ ∅`. Prove that `R_{𝒮_Σ}` is a finite `Λ`-algebra (NT21, Theorem 5.2, pp. 67–69). The case `n = 1` is needed by §8.12, which takes it from GlobalGaloisDeformations §8.8.
 
 *Route.* Choose a place `v_q` above a rational prime `q > 2n` split in `F` and, after enlarging `k`, `ψ̄ : G_F → k^×` with `ψ̄ψ̄^c = ε̄^{1−2n}µ̄^{−1}|G_F`, unramified above `S ∪ Σ`, with `q` dividing the order of `(ψ̄/ψ̄^c)(I_{F_{v_q}})` (§0.11). Put `r̄₁ = I(r̄ ⊗ (ψ̄, ε̄^{1−2n}µ̄^{−1}δ_{F/F⁺})) : G_{F⁺} → GSp_{2n}(k)` and `r̄₂` its `𝒢_{2n}`-form, with `ρ̄₂ = r̄₂|G_F ≅ ρ̄ ⊗ ψ̄ ⊕ ρ̄^c ⊗ ψ̄^c` (ArithmeticGaloisRepresentations §7.4); `ρ̄₂` is weakly primitive by §7.2 and strongly primitive by §7.3 (`2n < p`). Apply §6.1 to `r̄₁` with the finite set `Σ` to get a totally real `L⁺` and a weight-zero self-dual `π`, Steinberg above `p` and above `Σ`. After a soluble base change §8.7 applies to `π_L`, so `R_{𝒮′}` is finite over `Λ_{L,2n}`. Modulo `ϖ` (where the twist by `ψ̄` exists) `r ↦ I(r ⊗ ψ̄)|G_{L⁺}` gives `R_{𝒮′}/(ϖ) → R_{𝒮_Σ}/(ϖ)`, finite because each deformation ring is finite over its pseudodeformation ring (§2.2), restriction of pseudodeformations is finite (§7.5), and `t ↦ t ⊗ ψ̄ + t^c ⊗ ψ̄^c` is surjective on pseudodeformation rings since `ρ̄₂` is multiplicity free. Completeness gives finiteness of `R_{𝒮_Σ}` over `Λ`.
 
@@ -1577,9 +1591,9 @@ Under hypotheses (1)–(3) of §8.9, let `v₀ ∉ S` be split in `F` with `q_{v
 
 Let `R_𝒮/(ϖ) → A` be a surjection onto a domain with `r = r₁ ⊕ r₂` over `A`, `r_i : G_{F⁺,S} → 𝒢_{n_i}(A)`, `𝒮 = 𝒮_∅`, and `R ⊂ S − S_p` a set of places of odd residue characteristic with the level-raising data of NT21 §1.17 (`n_ṽ`, `q_ṽ` a primitive `n_ṽ`-th root of unity modulo `p`, `r̄|G_{F_ṽ} = σ̄_{ṽ,1} ⊕ σ̄_{ṽ,2}`, `Θ_ṽ` of order `p`). Prove that if (1) `p > 2n`; (2) `χ_i/χ_j|G_{F(ζ_p)}` has order `> 2n`; (3) `[F_ṽ : ℚ_p] > n(n − 1)/2 + 1` for `v ∈ S_p`; (4) `[F(ζ_p) : F] = p − 1`; (5) for `v ∈ R` both `r̄₁|G_{F_ṽ}` and `r̄₂|G_{F_ṽ}` have nontrivial unramified subquotients and `R^□_v → A` factors through the level-raising ring `R(ṽ, Θ_ṽ, n)` (LocalGaloisDeformationRings §2.18), then `dim A ≤ n[F⁺ : ℚ] + n − d_R`, `d_R` the `ℤ_p`-rank of the subgroup of `Δ = Gal(L_{S_p}/F)/(c + 1)` generated by the `Frob_ṽ`, `v ∈ R` (NT21, Proposition 5.6, pp. 71–72, with the set-up preceding it on pp. 70–71).
 
-*Route.* With an auxiliary `ṽ₀` as in §8.11, reduce to `r(Frob_{ṽ₀})` unipotent at the cost of `n` dimensions. As in §7.7 the ordinary flags split, giving `R_{𝒮₁} ⊗̂ R_{𝒮₂} → A` with Steinberg conditions at `v₀`. For blocks of rank `n_i ≥ 2`, §8.9 gives `dim R_{𝒮_i}/(ϖ) ≤ n_i[F⁺ : ℚ]`; for a block of rank one this is the rank-one polarized ordinary finiteness recorded as a supplier gap on GlobalGaloisDeformations (NT21's reference to Theorem 5.2 covers only rank at least two). With the characteristic-`l` splitting `R_{𝒮_i}/(ϖ) ≅ R_{𝒮_i,ψ_i}/(ϖ) ⊗̂_k k⟦Δ⟧` for the Teichmüller lift `ψ_i` of `det r̄_i` (§7.11(1)), it remains to bound the quotient of `k⟦Δ × Δ⟧`. At `v ∈ R`, the level-raising ring gives `Ψ₁(Frob_ṽ)^{n_ṽ} = Ψ₂(Frob_ṽ)^{n_ṽ}` (NT21, Proposition 1.22(3)); `Δ` is pro-`p` and `n_ṽ` is prime to `p`, so `Ψ₁(Frob_ṽ) = Ψ₂(Frob_ṽ)`, and the map factors through a quotient of dimension `2[F⁺ : ℚ] − d_R`.
+*Route.* With an auxiliary `ṽ₀` as in §8.11, reduce to `r(Frob_{ṽ₀})` unipotent at the cost of `n` dimensions. As in §7.7 the ordinary flags split, giving `R_{𝒮₁} ⊗̂ R_{𝒮₂} → A` with Steinberg conditions at `v₀`. For blocks of rank `n_i ≥ 2`, §8.9 gives `dim R_{𝒮_i}/(ϖ) ≤ n_i[F⁺ : ℚ]`; for a block of rank one this is the rank-one polarized finiteness of GlobalGaloisDeformations §8.8, with the Steinberg place `v₀` read as unramified (NT21's reference to Theorem 5.2 covers only rank at least two). With the characteristic-`l` splitting `R_{𝒮_i}/(ϖ) ≅ R_{𝒮_i,ψ_i}/(ϖ) ⊗̂_k k⟦Δ⟧` for the Teichmüller lift `ψ_i` of `det r̄_i` (§7.11(1)), it remains to bound the quotient of `k⟦Δ × Δ⟧`. At `v ∈ R`, the level-raising ring gives `Ψ₁(Frob_ṽ)^{n_ṽ} = Ψ₂(Frob_ṽ)^{n_ṽ}` (NT21, Proposition 1.22(3)); `Δ` is pro-`p` and `n_ṽ` is prime to `p`, so `Ψ₁(Frob_ṽ) = Ψ₂(Frob_ṽ)`, and the map factors through a quotient of dimension `2[F⁺ : ℚ] − d_R`.
 
-*Needs:* §§7.6–7.7, 7.11, 8.9, 8.11; LocalGaloisDeformationRings §§2.18, 2.24; GlobalGaloisDeformations §8.1, with rank-one finiteness recorded as a supplier gap.
+*Needs:* §§7.6–7.7, 7.11, 8.9, 8.11; LocalGaloisDeformationRings §§2.18, 2.24; GlobalGaloisDeformations §§8.1, 8.8 (rank-one finiteness).
 
 **Checks.**
 
@@ -1643,6 +1657,19 @@ Keep the hypotheses of §8.7 with the first clause of (5) (`F(ζ_l) ⊄ F̄^{ker
 - The auxiliary place need not have scalar residual Frobenius: for `n = 2`, `Φ = diag(1, a)` with `a ∉ {1, q_w^{±1}}` and `q_w ≢ 1 mod l`, the eigenvalues of `X ↦ q_w ΦXΦ^{−1}` on `M₂(k)` are `q_w, q_wa, q_wa^{−1}, q_w`, none equal to `1`, so the condition holds while `Φ` is not scalar.
 - Unramified residual data alone do not force lifts to be unramified (LocalGaloisDeformationRings §2.2): for `n = 1`, `O = ℤ_l[ζ_l]`, `ϖ = ζ_l − 1` and `q_w ≡ 1 mod l`, the tame character sending an inertia generator to `ζ_l = 1 + ϖ` and arithmetic Frobenius to `1` lifts the trivial character and is ramified (`ζ_l^{q_w} = ζ_l`), and `H⁰(G_{F_w}, k(1)) = k ≠ 0`.
 
+### 8.18 Automorphy lifting with an unobstructed auxiliary place
+
+Let `F` be imaginary CM, `n ≥ 2`, `l > 3` a prime with `l ∤ n`, `ι : Q̄_l ≅ ℂ`, and `ρ : G_F → GL_n(Q̄_l)` continuous and semisimple with (1) `ρ^c ≅ ρ^∨ε^{1−n}`; (2) `ρ` ramified at only finitely many places; (3) `ρ` ordinary of some weight `λ` (§0.1); (4) `ρ̄^{ss} ≅ ρ̄₁ ⊕ ⋯ ⊕ ρ̄_d` with the `ρ̄_i` absolutely irreducible, pairwise non-isomorphic and each satisfying `ρ̄_i^c ≅ ρ̄_i^∨ε̄^{1−n}`; (5) a place `v₀ ∤ l` of `F` with `(ρ|G_{F_{v₀}})^{ss} ≅ ⊕_{i=1}^n ψε^{n−i}` for an unramified character `ψ`; (6) an `ι`-ordinary RACSDC `π` of `GL_n(𝔸_F)` with `r̄_ι(π)^{ss} ≅ ρ̄^{ss}` and `π_{v₀}` an unramified twist of the Steinberg representation; (7) `F ⊄ F⁺(ζ_l)`, the `ρ̄_i|G_{F(ζ_l)}` absolutely irreducible and pairwise non-isomorphic, `ρ̄^{ss}` weakly primitive over `k̄` (§7.1), and `ρ̄^{ss}(G_F)` without quotient of order `l` (implied by (9)); (8) a place `w ∤ l` of `F` at which `ρ̄^{ss}` is unramified and `H⁰(G_{F_w}, ad ρ̄^{ss}(1)) = 0`; (9) `ρ̄^{ss}(G_{F(ζ_l)})` without nontrivial quotient of `l`-power order. Prove that `ρ ≅ r_ι(Π)` for an `ι`-ordinary RACSDC `Π` of `GL_n(𝔸_F)` (Tho24, Theorem 7.5, pp. 44–45). This is the lifting theorem of ModularityAndLanglandsExtensions §4.2 with its clause `F(ζ_l) ⊄ F̄^{ker ad(ρ̄^{ss})}` replaced by (8) and with the further hypothesis (9), the same change that §8.16 makes in the finiteness theorem of §8.7; as there, the form without (9) is not claimed.
+
+*Route.* The target is not derived in this section; it rests on Tho24, Theorem 7.5. Its inputs are the finiteness of §8.16 and the route of ModularityAndLanglandsExtensions §4.2, in which the replaced clause chooses an auxiliary place with scalar residual Frobenius and `q ≢ 1 mod l`; here a place above `w` gives the level, and (9) gives the first form of §7.17 in place of that Frobenius (§8.16).
+
+*Needs:* §§0.1, 0.3, 7.1, 8.16; ModularityAndLanglandsExtensions §4.2; PotentialAutomorphyInfrastructure §3.44.
+
+**Checks.**
+
+- The auxiliary place in (8) need not have scalar residual Frobenius: by the second Check of §8.16, for `n = 2` an unramified `ρ̄^{ss}|G_{F_w}` with arithmetic Frobenius `diag(1, a)`, `a ∉ {1, q_w^{±1}}` and `q_w ≢ 1 mod l` satisfies (8).
+- (8) retains the Tate twist: for a character the condition `H⁰(G_{F_w}, k(1)) = 0` is `q_w ≢ 1 mod l`, whereas `H⁰(G_{F_w}, k) = k` is never zero.
+
 ### Examples
 
 - For two characters with ratio of large order and a Steinberg place, §8.9 gives finiteness and §8.10 ordinary lifts of every weight (NT21 §5).
@@ -1651,7 +1678,7 @@ Keep the hypotheses of §8.7 with the first clause of (5) (`F(ζ_l) ⊄ F̄^{ker
 
 ### Dependencies
 
-Layers 0, 2, 3, 4, 5, 6 and 7 (§§0.1, 0.9, 0.11, 2.1–2.2, 3.5, 3.9–3.13, 4.6, 5.7–5.8, 6.1, 7.2–7.19); ModularityAndLanglandsExtensions §4.2; PotentialAutomorphyInfrastructure §§2.5, 3.44; GlobalGaloisDeformations §§4.2, 8.1–8.4; LocalGaloisDeformationRings §§1.3, 2.2, 2.4–2.5, 2.15, 2.18, 2.24, 2.26, 2.28, 3.4, 3.11, 3.13, 6.12, 6.24; DeformationAndDerivedPatchingAlgebra §6.6; ArithmeticGaloisRepresentations §§7.4, 7.9; ArithmeticGaloisDuality §R02.4.2; AdelicAlgebraicGroups §§1.1, 4.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6; Chebotarev Layer 10; Mathlib and Tau Ceti as in §§8.1, 8.6.
+Layers 0, 2, 3, 4, 5, 6 and 7 (§§0.1, 0.9, 0.11, 2.1–2.2, 3.5, 3.9–3.13, 4.6, 5.7–5.8, 6.1, 7.2–7.19); ModularityAndLanglandsExtensions §4.2; PotentialAutomorphyInfrastructure §§2.5, 3.44; GlobalGaloisDeformations §§4.2, 8.1–8.4, 8.8; LocalGaloisDeformationRings §§1.3, 2.2, 2.4–2.5, 2.15, 2.18, 2.24, 2.26, 2.28, 3.4, 3.11, 3.13, 6.12, 6.24; DeformationAndDerivedPatchingAlgebra §6.6; ArithmeticGaloisRepresentations §§7.4, 7.9; ArithmeticGaloisDuality §R02.4.2; AdelicAlgebraicGroups §§1.1, 4.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6; Chebotarev Layer 10; Mathlib and Tau Ceti as in §§8.1, 8.6.
 
 ## Layer 9: Adjoint Bloch–Kato Selmer groups and semistable pseudodeformation rings of unitary type
 
@@ -1930,6 +1957,7 @@ Layers 0, 1, 3, 4, 5 and 8 (§§0.9, 1.3, 3.2, 3.4, 3.5, 4.2–4.3, 4.8, 5.8–5
 - GlobalGaloisDeformationsPartII uses the primitivity comparisons of §§7.3, 7.4 and 7.14, with the Allen–Newton–Thorne lifting theorem from ModularityAndLanglandsExtensions §4.2.
 - AbelianSurfacesModularity uses soluble base change and descent (§0.9), strong residual oddness at a real place (§5.2) and relaxed adequacy (§5.4); GSp4NonregularModularityLifting uses strong residual oddness (§5.2).
 - HilbertModularVarietiesAndShimuraCurvesPartII uses the potential diagonalizability of potentially Barsotti–Tate representations (§1.4).
+- ModularityAndLanglandsExtensionsPartII §§11.6 and 13.8 use the lifting form with an unobstructed auxiliary place (§8.18).
 
 The geometric switch of PotentialAutomorphyDworkMotivesPartII §9.4 is consumed by §6.1; it uses its own local ordinary predicate from LocalGaloisDeformationRings §1.7 and does not depend on the global automorphy predicates here.
 
@@ -2082,17 +2110,15 @@ Use the following sections:
 
 - §§F.0.1, F.1.5, F.1.9–F.1.10, F.2.1–F.2.2, F.2.7, F.2.11, F.3.1: generic deformation foundations and continuous pseudodeformation rings.
 - §§0.3, 1.1, 1.3, 1.6–1.9, 1.12–1.14, 1.18, 1.22: framed rings, character coefficient rings, the Fontaine–Laffaille condition, ordinary representations of weight `λ` and their flag rings, odd archimedean rings, and smooth points.
+- §1.25: the `𝒢_n`-valued lifting ring at a real place with multiplier `−1`, for every `p` including `p = 2`, formally smooth over `O` with the archimedean local term `n(n + 1)/2` of Thorne 2017's Euler characteristic count.
 - §§2.2–2.5, 2.12, 2.15, 2.18, 2.20–2.21, 2.23–2.24, 2.26, 2.28: unramified, minimally ramified, Steinberg, level-raising and Ihara-avoidance rings, rigidity of a residual representation, and the Taylor–Wiles block condition.
 - §§3.2, 3.4, 3.7, 3.9–3.11, 3.13: semistable and potentially semistable rings of fixed type, their dimension, and `G`-valued variants.
 - §§4.10–4.14: rank-two Barsotti–Tate components.
+- §4.16: for `l > 2`, every finite `K/ℚ_l` with `ζ_l ∈ K` and trivial residual representation, the rank-two Barsotti–Tate lifting ring has a connected nonordinary locus and a single ordinary component, which contains a split ordinary lift. With its weights negated as in Conventions, the ring used here is that of the dual lifts in §4.16, with split ordinary point `1 ⊕ ε_l^{−1}`.
 - §§6.8, 6.12, 6.24, 6.30: the relation "connects", Geraghty's ordinary rings and the trivial-residual flag ring.
 - §8.7: odd archimedean rings at `p = 2`.
 
-What LocalGaloisDeformationRings must provide (gap:barsotti-tate-components-general-base): For `l > 2` and every finite `K/ℚ_l`, with trivial residual representation and `ζ_l ∈ K`, the rank-two Barsotti–Tate lifting ring has connected non-ordinary locus, and each ordinary component contains a split ordinary lift.
-
-What LocalGaloisDeformationRings must provide (gap:cht-archimedean-ring-two-adic): The `𝒢_n`-valued deformation ring at a real place for `p = 2`, a strongly residually odd complex conjugation and multiplier `−1`, formally smooth with the archimedean local term `n(n + 1)/2` of Thorne 2017's Euler characteristic count.
-
-What LocalGaloisDeformationRings must provide (gap:completed-product-components): For a completed tensor product over `O` of local Ihara-avoidance rings at finitely many places, each minimal prime of the special fibre lies under a unique minimal prime of the ring.
+What LocalGaloisDeformationRings must provide (gap:completed-product-components): For a completed tensor product over `O` of local Ihara-avoidance rings at finitely many places, each minimal prime of the special fibre lies under a unique minimal prime of the ring. LocalGaloisDeformationRings §F.0.3 states that special-fibre components of a completed product have unique generic generalisations when the factors are `O`-flat and equidimensional with geometrically integral components and unique generalisation; this contract is for the rest: those hypotheses for the factors used here, namely geometric integrality of the minimal-prime quotients of the trivial-character ring and the passage from reduced flat closures to the equation quotients.
 
 What LocalGaloisDeformationRings must provide (gap:semistable-stable-category), two separate results used by §§9.4 and 9.6:
   1. the finite `ℤ_p[G_{F,S}]`-modules that are, at each `v | p`, subquotients of lattices in semistable representations with Hodge–Tate weights in `[a, b]` form a stable condition in the sense of Wake–Wang-Erickson, so that determinants with a Cayley–Hamilton model in it form a quotient of `R_{D̄,S}` (NT23, Proposition 2.14);
@@ -2112,7 +2138,7 @@ What GlobalGaloisDeformations must provide (gap:nonsplit-polarized-problems): Po
 
 What GlobalGaloisDeformations must provide (gap:square-zero-determinant-cotangent): For a complete equal-characteristic DVR `A` and a polarized ordinary problem with Schur residual representation, the `A`-dual of the relative cotangent module of the deformation ring over its determinant subring at a generic prime is the space of determinant-fixed polarized deformations over `A ⊕ ε(Frac A/A)`, uniformly in the Taylor–Wiles level (Tho15, §3).
 
-What GlobalGaloisDeformations must provide (gap:rank-one-ordinary-finiteness): For `p` odd, `S` finite containing the `p`-adic places and split over `F⁺`, a residual character `χ̄` with `χ̄χ̄^c = µ̄|G_F` and an odd multiplier `µ` unramified outside `S`, the rank-one polarized ordinary deformation ring, with extra Steinberg places read as unramified, is finite over `O⟦∏_{v|p} I^{ab}_{F_ṽ}(p)⟧` with `dim R/(ϖ) ≤ [F⁺ : ℚ]`.
+Use the rank-one polarized finiteness (§8.8): for `p` odd, `S` finite containing the `p`-adic places and split over `F⁺`, a residual character `χ̄` with `χ̄χ̄^c = µ̄|G_F` and an odd multiplier `µ` unramified outside `S`, the rank-one polarized deformation ring, an algebra over `O⟦∏_{v|p} I^{ab}_{F_ṽ}(p)⟧` through the inertia characters of LocalGaloisDeformationRings §1.3, is finite over it with `dim R/(ϖ) ≤ [F⁺ : ℚ]`, and so are its quotients by local conditions. §8.12 applies this to the rank-one ordinary ring, with extra Steinberg places read as unramified.
 
 ### From TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra
 

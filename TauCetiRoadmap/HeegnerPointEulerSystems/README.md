@@ -954,11 +954,11 @@ More generally, for the RM point y the same finite-generation argument over O_L 
 
 ### 7.2 Non-CM open-image application
 
-For non-CM E/Q, the image of G_ℚ on E[p] contains SL₂(𝔽_p) for all but finitely many p (EllipticCurveModularityImaginaryQuadratic §5.1, for a geometrically non-CM curve over a number field), and its determinant is the mod-p cyclotomic character (ArithmeticGaloisRepresentations §6.2), which is surjective onto 𝔽_p^× over ℚ because [ℚ(ζ_p):ℚ]=p−1; since det induces GL₂(𝔽_p)/SL₂(𝔽_p)≃𝔽_p^×, Q(E[p])/Q has full GL₂(F_p) image for all but finitely many p. Apply this to the actual Heegner setting. For the RM quotients use the scalar-image theorem of gap:abelian-scalar-image and the rational/integral commutant generation of FaltingsFinitenessAndIsogenyTheorems R28.4.5 and R28.6.7; full GL₂ image is not required there.
+For non-CM E/Q, the image of G_ℚ on E[p] contains SL₂(𝔽_p) for all but finitely many p (EllipticCurveModularityImaginaryQuadratic §5.1, for a geometrically non-CM curve over a number field), and its determinant is the mod-p cyclotomic character (ArithmeticGaloisRepresentations §6.2), which is surjective onto 𝔽_p^× over ℚ because [ℚ(ζ_p):ℚ]=p−1; since det induces GL₂(𝔽_p)/SL₂(𝔽_p)≃𝔽_p^×, Q(E[p])/Q has full GL₂(F_p) image for all but finitely many p. Apply this to the actual Heegner setting. For the RM quotients use the scalar-image theorem of ArithmeticGaloisRepresentations §6.7 and the rational/integral commutant generation of FaltingsFinitenessAndIsogenyTheorems R28.4.5 and R28.6.7; full GL₂ image is not required there.
 
 ([gross](#references), §2 p.237; §12 pp.254–256.)
 
-*Needs:* [Prime divisibility of the non-torsion Heegner point](#71-prime-divisibility-of-the-non-torsion-heegner-point); FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6 and R28.6.7; EllipticCurveModularityImaginaryQuadratic §5.1 Decomposed genericity and a large original image; gap:abelian-scalar-image; ArithmeticGaloisRepresentations §§6.2, 6.4–6.4a Weil pairing, determinant and images.
+*Needs:* [Prime divisibility of the non-torsion Heegner point](#71-prime-divisibility-of-the-non-torsion-heegner-point); FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6 and R28.6.7; EllipticCurveModularityImaginaryQuadratic §5.1 Decomposed genericity and a large original image; ArithmeticGaloisRepresentations §6.7 homotheties in the image; ArithmeticGaloisRepresentations §§6.2, 6.4–6.4a Weil pairing, determinant and images.
 
 **Checks.**
 
@@ -968,11 +968,11 @@ For non-CM E/Q, the image of G_ℚ on E[p] contains SL₂(𝔽_p) for all but fi
 
 ### 7.3 Integral Tate image errors
 
-In the integral RM context above, for each coefficient prime 𝔭 of O_L, T=T_𝔭A is free of rank two over O_𝔭. For H_M=K(A[𝔭^M]), there are C₂(𝔭),C₃(𝔭)≥0 independent of M such that restriction H¹(K,A[𝔭^M])→H¹(H_M,A[𝔭^M]) has kernel killed by 𝔭^C₂ and the image of O_𝔭[G_K] in End_O𝔭(T) contains 𝔭^C₃ End_O𝔭(T). Both constants vanish for all but finitely many 𝔭. First prove the no-CM/self-twist criterion for the supplied GL₂-type quotient: the semisimple coefficient representation V has End_(L_𝔭[G_K])(V)=L_𝔭 and is absolutely irreducible when A does not acquire CM over K (Nekovář Proposition 6.2.1 with H=K). This is an O_L-linear centralizer calculation and does not assert End_K(A)=O_L. The rational double-centralizer theorem gives the full matrix algebra and a finite C₃ at each 𝔭; the integral comparison and the fixed coefficient-order denominators make C₃=0 almost everywhere. The scalar u_p in gap:abelian-scalar-image gives C₂=v_𝔭(u_p−1) by the central-scalar cohomology argument, uniformly in M.
+In the integral RM context above, for each coefficient prime 𝔭 of O_L, T=T_𝔭A is free of rank two over O_𝔭. For H_M=K(A[𝔭^M]), there are C₂(𝔭),C₃(𝔭)≥0 independent of M such that restriction H¹(K,A[𝔭^M])→H¹(H_M,A[𝔭^M]) has kernel killed by 𝔭^C₂ and the image of O_𝔭[G_K] in End_O𝔭(T) contains 𝔭^C₃ End_O𝔭(T). Both constants vanish for all but finitely many 𝔭. First prove the no-CM/self-twist criterion for the supplied GL₂-type quotient: the semisimple coefficient representation V has End_(L_𝔭[G_K])(V)=L_𝔭 and is absolutely irreducible when A does not acquire CM over K (Nekovář Proposition 6.2.1 with H=K). This is an O_L-linear centralizer calculation and does not assert End_K(A)=O_L. The rational double-centralizer theorem gives the full matrix algebra and a finite C₃ at each 𝔭; the integral comparison and the fixed coefficient-order denominators make C₃=0 almost everywhere. The scalar u_p of ArithmeticGaloisRepresentations §6.7 gives C₂=v_𝔭(u_p−1) by the central-scalar cohomology argument, uniformly in M.
 
 ([nekovar](#references), §§6.1–6.2, pp.35–37, Propositions6.1.2,6.2.1–6.2.2; locators use the 53-page author preprint, not published pagination.)
 
-*Needs:* FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6 and R28.6.7; gap:abelian-scalar-image; ArithmeticGaloisRepresentations §§6.2, 6.4–6.4a Weil pairing, determinant and images; ComplexMultiplicationAndExplicitReciprocity Layer 4; ArithmeticGaloisDuality R02.2; [Parametrization choice, degree and torsion](#16-parametrization-choice-degree-and-torsion).
+*Needs:* FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6 and R28.6.7; ArithmeticGaloisRepresentations §6.7 homotheties in the image; ArithmeticGaloisRepresentations §§6.2, 6.4–6.4a Weil pairing, determinant and images; ComplexMultiplicationAndExplicitReciprocity Layer 4; ArithmeticGaloisDuality R02.2; [Parametrization choice, degree and torsion](#16-parametrization-choice-degree-and-torsion).
 
 **Checks.**
 
@@ -2009,7 +2009,7 @@ The following table makes the extra inputs of each route explicit. Its entries a
 | KatoEulerSystems gap:kato-distinguished-lattice on the integral modular lattice and prescribed étale isogenies | The source normalization of §8.6a and lattice transport of §8.16; the integral main conjecture is ModularIwasawaMainConjectures §1.3 and the rank-zero control formula belongs to gap:gl2-integral-rank-zero |
 | PadicHodgeRegulators §§1.3, 1.9–1.10, 8.17–8.22 on local logarithms and integral regulator lattices | §§8.35–8.37 and the integral comparisons in Layer 8b |
 | AutomorphicCongruences §§5.4, 5.10, 5.12–5.13, 6.1–6.6 (the Wan/Fujiwara quartic-CM engine, the two-variable comparisons, the auxiliary-field hypotheses and the μ=0 input), independently of cyclotomic return | §8b.5 and the irreducible split equality applications |
-| ArithmeticGaloisRepresentations gap:abelian-scalar-image | §§7.2–7.3 and their all-prime finiteness applications |
+| ArithmeticGaloisRepresentations §6.7 | §§7.2–7.3 and their all-prime finiteness applications |
 | SerreWeightAndLevelOptimisation gap:zhang-level-raising; HilbertModularVarietiesAndShimuraCurves gap:zhang-integral-realization | §§4.10, 6.7–6.19 |
 | EulerSystemsAndKolyvaginSystems gap:modified-heegner-descent, retaining the actual modified edges | §§5.3, 6.1, 6.5–6.6 and all ordinary-system consumers in Layers 8 and 8b |
 | EulerSystemsAndKolyvaginSystems gap:classical-uniform-square-index | §7.13; its length/cardinality assertion is separate from an exponent bound |
@@ -2150,13 +2150,13 @@ What EulerSystemsAndKolyvaginSystems must provide (gap:self-dual-rigidity-three)
 
 ### From TauCetiRoadmap.FaltingsFinitenessAndIsogenyTheorems
 
-R28.4.5–R28.4.6: semisimplicity and the Tate endomorphism/Hom comparisons; R28.6.7: integral generation of the commutant at almost every prime, with rational generation at every prime. For the RM application, §7.3 proves absolute irreducibility of each coefficient representation by the no-CM/self-twist criterion, then uses these comparisons and the double-centralizer theorem to obtain C₃. The O_L-linear centralizer is the relevant one; no equality End_K(A)=O_L is inferred merely from the no-CM hypothesis. Scalar-image bounds have the separate contract below; the almost-all-p full residual image of §7.2 is EllipticCurveModularityImaginaryQuadratic §5.1 with the determinant of ArithmeticGaloisRepresentations §6.2.
+R28.4.5–R28.4.6: semisimplicity and the Tate endomorphism/Hom comparisons; R28.6.7: integral generation of the commutant at almost every prime, with rational generation at every prime. For the RM application, §7.3 proves absolute irreducibility of each coefficient representation by the no-CM/self-twist criterion, then uses these comparisons and the double-centralizer theorem to obtain C₃. The O_L-linear centralizer is the relevant one; no equality End_K(A)=O_L is inferred merely from the no-CM hypothesis. Scalar-image bounds are ArithmeticGaloisRepresentations §6.7; the almost-all-p full residual image of §7.2 is EllipticCurveModularityImaginaryQuadratic §5.1 with the determinant of ArithmeticGaloisRepresentations §6.2.
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
 §3.5 “Induction and the conductor–discriminant formula”; §§6.1–6.2 “The Tate module” and “Weil pairing and determinant”; §§6.4–6.4a coefficients/images and Frattini detection. The actual representation and base-field index are retained.
 
-What ArithmeticGaloisRepresentations must provide (gap:abelian-scalar-image): For the RM quotients of the integral context over K, supply a scalar u_p∈ℤ_p× distinct from 1 in the G_K image on T_pA for every p, and a bound on the indices of the scalar subgroups independent of p, so that u_p−1 can be a unit at all but finitely many p (Nekovář Proposition 6.1.1, pp.35–36).
+§6.7 “Homotheties in the image”, for the RM quotients of the integral context over K: a scalar u_p∈ℤ_p× distinct from 1 in the G_K image on T_pA for every p, and a bound on the indices of the scalar subgroups independent of p, so that u_p−1 can be a unit at all but finitely many p (Nekovář Proposition 6.1.1, pp.35–36).
 
 ### From TauCetiRoadmap.SerreWeightAndLevelOptimisation
 

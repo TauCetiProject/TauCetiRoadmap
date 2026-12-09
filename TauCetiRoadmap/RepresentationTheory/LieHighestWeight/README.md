@@ -2717,7 +2717,7 @@ Layers 4, 6 or 7 (Lie integration, maximal tori and Weyl integration, complexifi
 LieGroups Layer 7 consumes the split Serre presentation of §7.1, so they follow LieGroups in
 the order of supply and are not targets of this roadmap. The type-A group character identity
 is ClassicalGroups Layer 4, and the density and irreducibility halves of the unitary comparison
-are native (`TauCeti/RepresentationTheory/ClassicalGroups/UnitaryTrick.lean`). This roadmap
+are native (`TauCeti/RepresentationTheory/ClassicalGroups/Unitary/Trick.lean`). This roadmap
 stops at the algebraic statements they use: opposition and the invariant-form sign (Layer 5),
 the finite character identities (§6.2) and the affine lattice quotients (Layer 10).
 
@@ -2901,7 +2901,7 @@ estimate is needed for that finite sum.
   and finite-dimensional module hypothesis, including degree zero.
 - `TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso` and
   `TauCeti.UniversalEnvelopingAlgebra.centerPBWGradedInvariantIso_symbol`, in
-  `TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Center.lean`, identify the actual
+  `TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Center/Basic.lean`, identify the actual
   degree-n center quotient with homogeneous Lie invariants by the PBW symbol.
   Their scope is a Lie algebra free over a commutative ring with n! invertible,
   without Killing, algebraic closure or finite-dimensionality assumptions.
@@ -3039,7 +3039,7 @@ estimate is needed for that finite sum.
 - `TauCeti.SymmetricAlgebra.lieInvariants`,
   `TauCeti.SymmetricAlgebra.mem_lieInvariants_iff_mem_maxTrivSubmodule` and
   `TauCeti.SymmetricAlgebra.decompose_mem_lieInvariants_iff`, in
-  `TauCeti/LinearAlgebra/SymmetricAlgebra/LieModule.lean`, supply the Lie invariants
+  `TauCeti/LinearAlgebra/SymmetricAlgebra/Lie/Module.lean`, supply the Lie invariants
   `S(M)^L` over any commutative ring, as the maximal trivial submodule and degreewise.
   `TauCeti.killingCartanProjection`, `TauCeti.lieCartanRestriction`,
   `TauCeti.lieCartanRestriction_ι_cartan`, `TauCeti.lieCartanRestriction_ι_root`,
@@ -3059,7 +3059,7 @@ estimate is needed for that finite sum.
   field, with the restriction as forward map and degrees preserved in both directions.
 - `TauCeti.opposition`, `TauCeti.root_opposition`, `TauCeti.coroot'_opposition`,
   `TauCeti.opposition_involutive` and `TauCeti.oppositionPerm`, in
-  `TauCeti/LinearAlgebra/RootSystem/Opposition.lean`, supply the actual root involution
+  `TauCeti/LinearAlgebra/RootSystem/Opposition/Basic.lean`, supply the actual root involution
   and base permutation. They do not identify a compact group's integral character lattice.
 - `TauCeti.IsSerreSystem`, the generators `TauCeti.serreH`, `TauCeti.serreE`, `TauCeti.serreF`
   of `Matrix.ToLieAlgebra R CM`, `TauCeti.serreLift` and `TauCeti.serreLift_surjective`, in
@@ -3183,7 +3183,7 @@ estimate is needed for that finite sum.
   supplies the highest-weight carrier with its native module instances.
   `TauCeti.glCasimir` and
   `TauCeti.glCasimir_smul_of_isGlHighestWeightVector_of_lieSpan_eq_top`, in
-  `TauCeti/Algebra/Lie/GeneralLinear/Casimir.lean`, supply the trace-form Casimir
+  `TauCeti/Algebra/Lie/GeneralLinear/Casimir/Basic.lean`, supply the trace-form Casimir
   and its scalar on every cyclic highest-weight module.
 - `TauCeti.specialLinearDiagonalCartan r A`, `TauCeti.specialLinearDiagonalCartanBasis` and
   `TauCeti.instIsCartanSubalgebraSpecialLinearDiagonalCartanOfNoZeroDivisors`, in
@@ -3275,8 +3275,8 @@ estimate is needed for that finite sum.
 - `RootPairing.Base.affineCartanMatrix`, `RootPairing.Base.affineMarks`,
   `RootPairing.Base.specialNodes`, `RootPairing.Base.affineMarks_apply_of_mem_matrixSymmetryGroup`
   and `RootPairing.Base.apply_mem_specialNodes_iff`, in
-  `TauCeti/LinearAlgebra/RootSystem/AffineCartanMatrix.lean`, with
-  `TauCeti.matrixSymmetryGroup` in `TauCeti/LinearAlgebra/Matrix/Submatrix.lean`, supply the
+  `TauCeti/LinearAlgebra/RootSystem/Affine/CartanMatrix.lean`, with
+  `TauCeti.matrixSymmetryGroup` in `TauCeti/LinearAlgebra/Matrix/Submatrix/Basic.lean`, supply the
   untwisted affine Cartan matrix of a base (the affine node is `none`, with `α₀ = −θ`), its
   marks (1 at the affine node and the coefficients of θ in the simple roots), the special nodes
   (the nodes of mark 1), the group of node permutations preserving a square matrix, and the
@@ -3300,7 +3300,7 @@ estimate is needed for that finite sum.
 - `TauCeti.IsRationalRep.differential`, `differential_tprod`,
   `mem_invtSubmodule_iff_forall_mem_invtSubmodule_differential`, `isIrreducible_differential`,
   `isIntertwiningMap_iff_forall_map_differential` and `tprodLieModuleEquiv`, in
-  `TauCeti/RepresentationTheory/ClassicalGroups/Differential.lean`, supply the differential of
+  `TauCeti/RepresentationTheory/ClassicalGroups/Differential/Basic.lean`, supply the differential of
   a rational representation of `GL_n(ℂ)` as a `gl_n(ℂ)`-module, its tensor rule and the
   equivalence of stable subspaces, irreducibility and intertwiners with their differentiated
   counterparts. `isGlHighestWeightVector_differential` and
@@ -3339,7 +3339,7 @@ estimate is needed for that finite sum.
 - `TauCeti.coeff_formalCharacter_eq_freudenthalRHS_div`, in
   `TauCeti/Algebra/Lie/HighestWeight/Freudenthal.lean`, is Freudenthal's recursion solved for
   the multiplicity at `μ ≠ λ`. In
-  `TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Symmetrization.lean`, over a commutative ring
+  `TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Symmetrization/Basic.lean`, over a commutative ring
   `R : Type` with `n!` a unit and with no freeness hypothesis on `L`,
   `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization` is degree-n symmetrization of the
   symmetric power `Sym[R]^n L`, `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization_tprod` its

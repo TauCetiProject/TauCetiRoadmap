@@ -1050,7 +1050,7 @@ PDE Lane D–E, which consume Mathlib and Tau Ceti directly.
 - `dirichletSolutionOperator`, `IsDirichletEigenvalue`, `exists_hilbertBasis_forall_isDirichletEigenvalue`
   (`TauCeti/Analysis/PDE/Spectrum.lean`): the Dirichlet instance of the real machinery, used
   as an example only.
-- `subdifferential B f x` and `mem_subdifferential_iff` (`TauCeti/Analysis/Convex/Subdifferential.lean`),
+- `subdifferential B f x` and `mem_subdifferential_iff` (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`),
   for a pairing `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ` and `f : E → EReal`; `TauCeti/Analysis/Convex/FenchelMoreau.lean`
   for convex duality. Layer 2.1 adds only the constrained-minimum and normal-cone bridge.
 - `LinearPMap.resolventSet`, `LinearPMap.IsResolventAt`, `LinearPMap.resolvent`
@@ -1111,7 +1111,7 @@ PDE Lane D–E, which consume Mathlib and Tau Ceti directly.
   `Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean`, `Mathlib/Analysis/InnerProductSpace/Rayleigh.lean`,
   `Mathlib/Analysis/InnerProductSpace/LinearPMap.lean`, `Mathlib/Analysis/InnerProductSpace/Convex.lean`.
 - Tau Ceti: `TauCeti/Analysis/InnerProductSpace/Variational/{Spectrum,Rayleigh,Fredholm}.lean`,
-  `TauCeti/Analysis/PDE/Spectrum.lean`, `TauCeti/Analysis/Convex/Subdifferential.lean`,
+  `TauCeti/Analysis/PDE/Spectrum.lean`, `TauCeti/Analysis/Convex/Subdifferential/Basic.lean`,
   `TauCeti/Topology/Algebra/Module/LinearPMap/Resolvent.lean`,
   `TauCeti/Analysis/Normed/Operator/Resolvent/{Unbounded,Shift}.lean`,
   `TauCeti/LinearAlgebra/LinearPMap/Shift.lean`, `TauCeti/Analysis/InnerProductSpace/LinearPMap/SelfAdjoint.lean`.

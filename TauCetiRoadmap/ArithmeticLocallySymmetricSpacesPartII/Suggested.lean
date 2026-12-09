@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower
+public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 public import TauCeti.RepresentationTheory.Tensor.Pi.Basic
 
 /-!
