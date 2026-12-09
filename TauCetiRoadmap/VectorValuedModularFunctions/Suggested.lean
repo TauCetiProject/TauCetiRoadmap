@@ -19,6 +19,7 @@ all-cusp pole data; no new automorphic carrier or existence theorem is asserted.
 namespace TauCetiRoadmap.VectorValuedModularFunctions
 
 open Matrix UpperHalfPlane Filter
+open scoped MatrixGroups Manifold
 
 noncomputable section
 
