@@ -18,12 +18,15 @@ Nonsemisimple translation expansions with polynomial factors in τ multiplying s
 Let ρ>0 and assume `DiffContOnCl ℂ H (Metric.ball 0 ρ)`: H is complex
 differentiable on the open disk and continuous on its closure. Write
 `a_n=iteratedDeriv n H 0/n!`, as in DLMF (1.9.48), and supply M≥0 bounding
-|H| on the radius-ρ sphere. The native
-`Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` gives
-`|a_n|≤Mρ^(-n)` after division by the positive factorial. Taylor/Cauchy
-interfaces identify the series with H inside the disk (DLMF (1.9.31)).
-A holomorphic neighborhood of the closed disk is a sufficient stronger
-hypothesis, not a requirement of this estimate.
+|H| on the radius-ρ sphere. Cauchy's formula for derivatives, DLMF
+(1.9.31), gives the coefficient estimate; the native
+`Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` yields
+`|a_n|≤Mρ^(-n)` after division by the positive factorial. The native
+`DiffContOnCl.hasFPowerSeriesOnBall` identifies the Cauchy power series
+with H inside the disk. Under the stronger closed-disk differentiability
+hypothesis, `DifferentiableOn.hasFPowerSeriesOnBall` supplies the same
+identification. A holomorphic neighborhood of the closed disk is a
+sufficient stronger hypothesis, not a requirement of this estimate.
 
 For finite complex vectors use `|v|∞ = max_j |v_j|`, with the empty maximum
 equal to zero. For complex matrices use the induced row norm
@@ -53,8 +56,9 @@ requires a proof that it bounds the actual function.
 `AddCircle.fourierCoeffOn_eq_integral`; `TauCeti.norm_fourierCoeffOn_le` for
 the pointwise specialization.
 
-**Check.** An interval containing a coefficient does not establish its
-integrality or provide an executable bound from compactness alone.
+**Check.** For `g(x)=e(x/w)` with w>0, the negative-exponent convention gives
+`c_1=w⁻¹∫₀ʷ1 dx=1`, attaining B=1. Reversing the exponent gives
+`w⁻¹∫₀ʷe(2x/w) dx=0`, detecting the sign error.
 
 ### 1.2 Uniform geometric truncation
 
@@ -179,7 +183,10 @@ entrywise maximum is 1.
 
 ### 3.2 Perturbation inputs and coefficient enclosure
 
-For a square complex system let an exact vector c satisfy Ac=b. Supply
+For a square complex system let an exact vector c satisfy Ac=b. The same
+perturbation-and-enclosure statement holds over every normed field and is
+stated in that generality in `Suggested.lean`; ℂ is the case used here.
+The vector and matrix norms retain their sup and induced row-sum conventions. Supply
 exact approximations A₀,b₀,R,c̃ and nonnegative bounds a,β,η₀,δ₀,s in the
 complex infinity vector and induced row-sum matrix norms:
 
@@ -285,8 +292,8 @@ no existence or dimension assertion is fed back into an analytic estimate.
 | SamplingAndDiscreteFourierAnalysis, Conventions | Negative-exponent native DFT convention and the explicit N⁻¹ normalization | Parseval/inversion is not a prerequisite of the geometric alias bound |
 | FastAndNonequispacedFourierTransforms §5.1 | Owned alias identity and alias-sum error for continuous 2π-periodic functions with absolutely summable coefficients | Only the Cauchy/geometric error specialization is new here; the supplier is an existing roadmap target |
 | TauCeti `Analysis/Complex/PowerSeries/FourierCoeff.lean` | Native unit-disc coefficient identity and negative-frequency vanishing | Exact rescaling and AddCircle coefficient conversion precede the alias supplier |
-| TauCeti FourierCoeffOn, Matrix/Realify and Matrix/ApproximateInverse | Native pointwise coefficient bound, realification algebra and induced-norm residual-inverse theorems | New targets only transport their analytic/numerical inputs and norms |
-| IntervalArithmeticAndVerifiedEnclosures §5.1 | For square matrices over a normed field in an induced norm, `|I-RA| < 1` implies invertibility and `|A⁻¹b-c̃| ≤ |R(b-Ac̃)|/(1-|I-RA|)` | Generic residual, Neumann, interval arithmetic and interval-family existence theorems remain there |
+| TauCeti FourierCoeffOn, Matrix/Realify and Matrix/ApproximateInverse | Native pointwise coefficient bound, realification algebra and induced-norm residual-inverse theorems; `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` is the square NormedField statement, while `Matrix.norm_sub_le_of_norm_one_sub_mul_lt_one` permits a SeminormedRing | New targets only transport their analytic/numerical inputs and norms |
+| IntervalArithmeticAndVerifiedEnclosures §5.1 | Residual bounds for `A,R : E →L[ℝ] E` on a finite-dimensional real normed space in the induced operator norm, and the matrix specialization in the largest absolute row-sum norm: a defect below one gives invertibility and the corresponding residual error bound | Generic residual, Neumann, interval arithmetic and interval-family theorems retain that owner; normed-field matrix generality is supplied by the native Tau Ceti declaration named in §3.2 |
 | QSeriesPartitionsAndMockModularForms §§8.1, 8.4a | Consumer context: sources for independently supplied §1.3 factorization; not prerequisites of this scalar estimate | No automorphic carrier or logarithmic Fourier decomposition is redefined here |
 | ModularFormsPartII §7.3 | Consumer context: independently established semisimple carrier; not a prerequisite of this scalar estimate | Carrier membership and spanning are independent of numerical estimates |
 
@@ -301,7 +308,8 @@ This roadmap owns quantitative disk tails, the geometric disk-series alias bound
   elementary deductions specified above, not quotations of stronger theorems.
 - Mathlib analytic and complex-norm interfaces:
   [`Analysis/Complex/CauchyIntegral.lean`](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Complex/CauchyIntegral.lean)
-  declares `DifferentiableOn.hasFPowerSeriesOnBall` and
+  declares `DiffContOnCl.hasFPowerSeriesOnBall`, the stronger closed-disk
+  `DifferentiableOn.hasFPowerSeriesOnBall`, and
   `DifferentiableOn.circleIntegral_one_div_sub_center_pow_smul`, providing the
   Taylor/circle-integral route for 1.2;
   [`Analysis/Complex/Norm.lean`](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Complex/Norm.lean)
@@ -321,17 +329,12 @@ This roadmap owns quantitative disk tails, the geometric disk-series alias bound
 
 
 The four headline targets are stated in `Suggested.lean` on native carriers,
-with `sorry` placeholders. They are specifications to implement, not existing
-declarations or newly proved theorems. Hosted validation must be reported at
-the exact changed head.
+with `sorry` placeholders. They are specifications to implement, not newly proved theorems.
 
-Native source references use the actual PR dependency TauCeti
-`f98bd9c3c208db35fc8f57a4d28b8c152fb83008` and Mathlib
-`9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`:
+Native source interfaces:
 
 - [Native Fourier coefficient bounds](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Fourier/FourierCoeffOn.lean),
   [disk boundary coefficients](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Complex/PowerSeries/FourierCoeff.lean),
   [realification](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/LinearAlgebra/Matrix/Realify.lean),
   [approximate inverse](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Matrix/ApproximateInverse.lean).
-- [Existing aliasing owner, §5.1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/bd85d82e83f68e738759d5895d0d8a84f230fa82/TauCetiRoadmap/FastAndNonequispacedFourierTransforms/README.md).
 - [Cauchy derivative bound](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Complex/Liouville.lean).

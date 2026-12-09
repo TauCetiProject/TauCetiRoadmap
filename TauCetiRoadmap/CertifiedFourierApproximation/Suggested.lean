@@ -8,7 +8,10 @@ import TauCeti.Analysis.Matrix.ApproximateInverse
 
 The roadmap is README.md; this file is not the roadmap. These four headline
 specifications use the pinned Mathlib and Tau Ceti carriers. All proofs are
-`sorry`; this draft has not been elaborated (UNRUN).
+`sorry` placeholders. Explicit nonnegativity hypotheses are retained to match
+the roadmap's nonnegative bounds; they are redundant consequences of the
+accompanying norm bounds. In the two disk statements, `hM0` follows from
+`hM` because the sphere of positive radius is nonempty.
 
 The headlines are the uniform disk Taylor tail, the geometric alias-error
 bound after the existing alias identity, induced-norm comparison with native
