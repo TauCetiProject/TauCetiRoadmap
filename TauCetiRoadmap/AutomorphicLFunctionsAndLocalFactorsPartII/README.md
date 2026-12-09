@@ -1669,7 +1669,7 @@ For irreducible Π,Π′ of GL_N(F), F nonarchimedean of characteristic zero and
 
 A proof can proceed as follows: Define the gamma comparison on the actual generic testing domain. Reduce general generic tests to supercuspidal data by local multiplicativity. Obtain support invariance from the segment formula of EndoscopicTransferAndUnitaryTraceComparison §10.29, which writes γ(s,Π×τ,ψ) for supercuspidal τ as the product of γ(s,ρ×τ,ψ) over the supercuspidal support of Π (HEN02 §5.1(b), p.601), and the converse from the support theorem proved here, rather than a false nongeneric local converse theorem.
 
-*Needs:* §6.6; EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg factors); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients).
+*Needs:* §6.6; EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); AutomorphicLFunctionsAndLocalFactors Layer AL.3 (Rankin–Selberg factors); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); §10.8 (local converse theorem for GL_N, supercuspidal case).
 
 ### 10.3 twisted converse theorem for GL_N
 
