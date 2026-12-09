@@ -36,8 +36,8 @@ BoundaryIntegralEquationsAndBoundaryElements. Energies and weighted integrals ar
 that a divergent integral is `⊤` and not `0`; the distance to the boundary is
 `infEDist x Ωᶜ`.
 
-`slobodeckijEnergy` is a verbatim copy of OperatorsOnBochnerSpaces §6.3's
-`TauCeti.slobodeckijEnergy`, kept here to keep the file self-contained. The
+`slobodeckijEnergy` has the body of `TauCeti.slobodeckijEnergy` (OperatorsOnBochnerSpaces §6.3),
+which Tau Ceti has from revision `947c3088c0e` on, after the pin. The
 spaces `W^{s,p}(Ω)` and `W^{s,p}(∂Ω)` are stated as sets of `Lᵖ` classes of finite energy; the
 linear right inverses of the trace are stated as linear maps on the ambient `Lᵖ` space whose
 restriction to the space of finite energy is the bounded right inverse, and their values off that
@@ -627,7 +627,7 @@ theorem not_exists_extension_cusp {β : ℝ} (hβ : 1 < β) (hd : 0 < finrank �
 
 end Rough
 
-/-! ## Supplier contracts -/
+-- Supplier contracts
 
 #check @MeasureTheory.lintegral_liminf_le
 #check @MeasureTheory.eLpNorm_add_le
@@ -678,7 +678,6 @@ end Rough
 #check @TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top
 #check @TauCeti.W1p.isCompactOperator_valueL_of_isLipschitzDomainWith
 #check @TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero
-#check @TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex
 #check @TauCeti.W1p.compL
 #check @TauCeti.W1p.morreyRepresentative
 #check @TauCeti.W1p0.sobolevEmbeddingL

@@ -92,8 +92,9 @@ Rychkov's operator, and Layer 10 extends beyond Lipschitz domains with Jones' th
   `IteratedGradient`.
 - **Gagliardo energy.** For an open `U ⊆ ℝ^d`, `0 < τ < 1`, `1 ≤ p < ∞` and a field `f` on `U`,
   `[f]^p_{τ,p,U} = ∫_U ∫_U |f(x) − f(y)|^p / |x − y|^{d+τp} dx dy ∈ [0, ∞]`. It is
-  OperatorsOnBochnerSpaces §6.3's `TauCeti.slobodeckijEnergy (volume.restrict U) τ p f`;
-  `Suggested.lean` states it through a verbatim copy of that definition, `slobodeckijEnergy`.
+  OperatorsOnBochnerSpaces §6.3's energy, which Tau Ceti realises from revision `947c3088c0e` on
+  as `TauCeti.slobodeckijEnergy (volume.restrict U) τ p f`; `Suggested.lean`, whose pin is older,
+  states it through `slobodeckijEnergy`, a definition with the same body.
 - **Fractional spaces on domains.** For `s = m + τ`, `m ∈ ℕ`, `0 < τ < 1`, `1 ≤ p < ∞`, `W^{s,p}(Ω)`
   is the space of `u ∈ W^{m,p}(Ω)` with `[∇^m u]_{τ,p,Ω} < ∞`, normed by
   `‖u‖_{W^{s,p}(Ω)} = ‖u‖_{W^{m,p}(Ω)} + [∇^m u]_{τ,p,Ω}`. For integer `s` it is `W^{s,p}(Ω)`.
@@ -112,8 +113,10 @@ Rychkov's operator, and Layer 10 extends beyond Lipschitz domains with Jones' th
   those equal to their complex conjugates, and the real-valued spaces are meant throughout. On
   `ℝ^d`, `W^{k,p} = H^{k,p}` for `1 < p < ∞` (PDE §1.3) and `W^{s,p} = B^s_{p,p}` for non-integer
   `s` (CA-D07).
-- **Restriction spaces.** For a space `X(ℝ^d)` of distributions, `X(Ω)` is the space of
-  restrictions `U|_Ω`, `U ∈ X(ℝ^d)`, with the quotient norm `inf ‖U‖_{X(ℝ^d)}`; `B^s_{p,q}(Ω)` and
+- **Restriction spaces.** For a space `X(ℝ^d)` continuously embedded in the tempered
+  distributions, `X(Ω)` is the quotient `X(ℝ^d)/X_{ℝ^d∖Ω}` by the closed subspace of the `U` with
+  `⟨U, φ⟩ = 0` for every `φ ∈ C_c^∞(Ω)`, with the quotient norm `inf ‖U‖_{X(ℝ^d)}`; `U ↦ U|_Ω`
+  identifies it with a space of distributions on `Ω`, the restrictions. `B^s_{p,q}(Ω)` and
   `H^{s,p}(Ω)` are always meant in this sense. `H̃^s(Ω)` is the closure of `C_c^∞(Ω)` in
   `H^s(ℝ^d)`.
 - **Interpolation.** `(X₀, X₁)_{θ,q}` and `[X₀, X₁]_θ` are the real (K-method) and complex
@@ -143,9 +146,9 @@ Define `W^{s,p}(Ω)` for every open `Ω ⊆ ℝ^d`, `s > 0` and `1 ≤ p < ∞` 
 seminorm on the classes of finite energy, and those classes form a Banach space under
 `‖f‖_{L^p} + [f]_{τ,p,Ω}`. So `W^{s,p}(Ω)` is a subspace of `W^{m,p}(Ω)` and `‖·‖_{W^{s,p}(Ω)}` is a
 norm. For `0 < s < 1` the map `u ↦ u` is an isometric isomorphism from `W^{s,p}(Ω)` onto
-OperatorsOnBochnerSpaces §6.3's `TauCeti.FractionalSobolev ℝ ℝ (volume.restrict Ω) s p`; Lean states
-the space through `slobodeckijEnergy`, a copy of OperatorsOnBochnerSpaces §6.3's
-`TauCeti.slobodeckijEnergy`. Prove:
+OperatorsOnBochnerSpaces §6.3's space, which Tau Ceti realises from revision `947c3088c0e` on as
+`TauCeti.FractionalSobolev ℝ ℝ (volume.restrict Ω) s p`; Lean states the space through
+`slobodeckijEnergy` (Conventions). Prove:
 
 - **Completeness of every order.** `W^{s,p}(Ω)` is a Banach space: if `(u_n)` is Cauchy in it, then
   `u_n → u` in `W^{m,p}(Ω)` and `∇^m u_n → f` in OperatorsOnBochnerSpaces §6.3's space; both
@@ -187,9 +190,9 @@ the chart data (Di Nezza–Palatucci–Valdinoci, Theorem 5.4).
 
 *Route.*
 1. A function of `W^{s,p}(Ω)` supported in a compact subset `K` of `Ω` extends by zero to
-   `W^{s,p}(ℝ^d)`, with norm depending on `dist(K, ∂Ω)` (their Lemma 5.2).
+   `W^{s,p}(ℝ^d)`, with norm depending on `dist(K, ∂Ω)` (their Lemma 5.1).
 2. In the half-space `{y > 0}`, even reflection `u(−y, x) = u(y, x)` is bounded from `W^{s,p}` of
-   the half-space to `W^{s,p}(ℝ^d)` (their Lemma 5.3), since
+   the half-space to `W^{s,p}(ℝ^d)` (their Lemma 5.2), since
    `|(y, x) − (−y′, x′)| ≥ |(y, x) − (y′, x′)|` for `y, y′ > 0`.
 3. In a chart, the map `(y, x) ↦ (y − φ(x), x)` is bi-Lipschitz and takes the domain above the
    graph of `φ` to the half-space; §1.1's change of variables carries step 2 to the chart.
@@ -396,7 +399,7 @@ Prove `range_frontierTrace_eq_boundarySobolevSet`: for `1 < p < ∞`,
 2. there is a bounded linear operator `R : W^{1−1/p,p}(∂Ω) → W^{1,p}(Ω)` with `T(Rg) = g`
    (`exists_traceLifting`); so `T` is onto `W^{1−1/p,p}(∂Ω)`, and
    `‖g‖_{W^{1−1/p,p}(∂Ω)}` is equivalent to `inf{‖u‖_{W^{1,p}(Ω)} : Tu = g}`
-   (Gagliardo 1957; Grisvard, Theorem 1.5.1.3; Nečas, Chapter 2; Leoni, Chapter 18).
+   (Gagliardo 1957, Teorema 1.I; Grisvard, Theorem 1.5.1.3; Nečas, Chapter 2; Leoni, Chapter 18).
 
 At `p = 2` the statement agrees with BoundaryIntegralEquationsAndBoundaryElements §1.3's
 `range_frontierTrace_eq_boundarySobolev` through §2.1's identification of the spaces.
@@ -439,9 +442,9 @@ HardyHilbertAndCarlemanInequalities §2.2 (Hardy's inequality); Tau Ceti's `W1p.
 
 Prove `frontierTrace_surjective_one`: `T` maps `W^{1,1}(Ω)` onto `L¹(σ)`, and for every `ε > 0`
 each `g ∈ L¹(σ)` is the trace of some `u` with `‖u‖_{W^{1,1}(Ω)} ≤ (C + ε)‖g‖_{L¹(σ)}`, `C`
-depending on the chart data (Gagliardo 1957; Leoni, Chapter 18). The lifting is not linear. The
-Lean statement is the surjectivity; the bound follows from it by the open mapping theorem, with
-some constant in place of `C + ε`.
+depending on the chart data (Gagliardo 1957, Teorema 1.II; Leoni, Chapter 18). The lifting is not
+linear. The Lean statement is the surjectivity; the bound follows from it by the open mapping
+theorem, with some constant in place of `C + ε`.
 
 *Route (Gagliardo).* In the half-space write `g = Σ_k (g_k − g_{k−1})` with smooth `g_k → g` in
 `L¹`, `g_{−1} = 0` and `Σ_k‖g_k − g_{k−1}‖_1 ≤ 2‖g‖_1`; put `u(y, x) = Σ_k χ_k(y)(g_k − g_{k−1})(x)`
@@ -708,8 +711,10 @@ HardyHilbertAndCarlemanInequalities §2.3 (Hardy's inequality for derivatives); 
 
 Prove: if `Φ : U → V` is a `C^{m−1,1}` diffeomorphism between open sets of `ℝ^d` with bounded
 derivatives of order at most `m`, and of its inverse, then `u ↦ u ∘ Φ` is an isomorphism
-`W^{m,p}(V) → W^{m,p}(U)` for `1 ≤ p < ∞`, with Faà di Bruno's formula for the weak derivatives
-(Adams–Fournier, Theorem 3.41). For non-integer `s < m`, it is an isomorphism
+`W^{m,p}(V) → W^{m,p}(U)` for `1 ≤ p < ∞`, with Faà di Bruno's formula for the weak derivatives.
+For `C^m` maps this is SobolevPolynomialApproximation §2.1 (and Adams–Fournier, Theorem 3.41);
+added here are the Lipschitz `(m−1)`-th derivative, whose derivatives of order `m` enter only as
+bounded factors, and the fractional orders. For non-integer `s < m`, it is an isomorphism
 `W^{s,p}(V) → W^{s,p}(U)` when `U` and `V` are each `ℝ^d`, a half-space or a bounded Lipschitz
 domain, and on the functions supported in a fixed compact subset of `V`. On arbitrary open sets it
 fails already for `s < 2` (see the checks); for `0 < s < 1` the statement there is §1.1's
@@ -853,7 +858,7 @@ Prove `exists_steinExtension`: on a bounded Lipschitz domain there are operators
 `𝔈_{k,p} : W^{k,p}(Ω) → W^{k,p}(ℝ^d)`, for `k ≥ 0` and `1 ≤ p ≤ ∞`, bounded and linear, with
 `(𝔈_{k,p}u)|_Ω = u`, and **universal** (`IsUniversalExtension`): if `u ∈ W^{k,p}(Ω)` and
 `v ∈ W^{l,q}(Ω)` agree almost everywhere on `Ω`, then `𝔈_{k,p}u = 𝔈_{l,q}v` almost everywhere on
-`ℝ^d` (Stein, Chapter VI, §3.3, Theorem 5). Route: glue §6.3 in the charts of PDE §1.6 with a
+`ℝ^d` (Stein, Chapter VI, §3, Theorem 5). Route: glue §6.3 in the charts of PDE §1.6 with a
 partition of unity subordinate to them, and `χ_0u` for an interior cutoff `χ_0`.
 
 Deduce:
@@ -862,9 +867,11 @@ Deduce:
   norms; for `1 < p < ∞` it is the restriction space `H^{k,p}(Ω)` of Mathlib's Bessel potential
   space, by PDE §1.3.
 - **Density.** For `1 ≤ p < ∞` restrictions of `C_c^∞(ℝ^d)` are dense in `W^{k,p}(Ω)` for every `k`.
-- **Compactness.** The embedding `W^{k,p}(Ω) → W^{k−1,p}(Ω)`, `k ≥ 1`, is compact, by PDE §1.6's
-  first-order Rellich theorem applied to the derivatives of order at most `k − 1`. The Sobolev
-  embeddings of `W^{k,p}(Ω)` themselves are PDE §1.4's.
+  SobolevPolynomialApproximation §5.2 proves this on domains star-shaped with respect to a ball,
+  which a bounded Lipschitz domain need not be.
+
+The compact embedding `W^{k,p}(Ω) → W^{k−1,p}(Ω)`, `1 ≤ p < ∞`, is SobolevPolynomialApproximation
+§4.3's, and the Sobolev embeddings of `W^{k,p}(Ω)` are PDE §1.4's; neither is restated here.
 
 **Checks.**
 
@@ -877,7 +884,7 @@ Deduce:
   `1 < p < ∞` also: the extension would lie in `W^{s,p}(ℝ²)` for `1/p ≤ s < 1` (§1.3's first-order
   embedding), and its restriction would have finite energy on `Ω`.
 
-*Needs:* §1.3 (the checks), §6.3; PDE §1.3 and §1.6 (the charts and Rellich's theorem); Tau Ceti's
+*Needs:* §1.3 (the checks), §6.3; PDE §1.3 and §1.6 (the charts); Tau Ceti's
 `Wkp`, `Wkp.restrictL` and `Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity`.
 
 ### Dependencies
@@ -1376,10 +1383,11 @@ otherwise on `Ω`.
 2. For a cube `S`, let `π_S u` be the `L²(S)`-orthogonal projection of `u` onto the polynomials of
    degree `< k`; it is bounded on every `L^p(S)`, which is what makes `Λ_k` independent of `p`. The
    Poincaré inequality of order `k`, `‖∂^α(u − π_S u)‖_{L^p(S)} ≤ Cℓ(S)^{k−|α|}‖∇^k u‖_{L^p(S)}` for
-   `|α| ≤ k`, follows from the first-order inequality `‖v − ⨍_S v‖_{L^p(S)} ≤ Cℓ(S)‖∇v‖_{L^p(S)}` on
-   the convex cube `S` (Tau Ceti's `W1p.eLpNorm_value_sub_setAverage_le_of_convex` for `p < ∞`; for
-   `p = ∞`, PDE §1.4's Lipschitz representative, `|v(x) − v(z)| ≤ √d ℓ(S)‖∇v‖_∞`) by induction on
-   `k`, and along a chain it bounds `π_{Q_1*}u − π_{Q_2*}u` on `Q_1`.
+   `|α| ≤ k` and `1 ≤ p ≤ ∞`, follows from SobolevPolynomialApproximation §4.1 on `S`, which is
+   star-shaped with respect to its inscribed ball with chunkiness `2√d`: with `Qu` that section's
+   polynomial of degree `< k`, `u − π_S u = (1 − π_S)(u − Qu)` since `π_S` fixes polynomials, and
+   `‖∂^απ_S w‖_{L^p(S)} ≤ Cℓ(S)^{−|α|}‖w‖_{L^p(S)}` by scaling. Along a chain it bounds
+   `π_{Q_1*}u − π_{Q_2*}u` on `Q_1`.
 3. Put `Λ_k u = u` on `Ω` and `Λ_k u = Σ_Q ϕ_Q π_{Q*}u` on `ℝ^d ∖ Ω̄`, the sum over the small cubes
    of `𝒲_2` with §6.1's partition of unity `(ϕ_Q)`. Since `Σ_Qϕ_Q = 1` near `Ω̄`, `∂^α` of the sum
    only sees the differences of neighbouring polynomials, bounded by step 2. Farther from `Ω̄` the
@@ -1400,8 +1408,9 @@ otherwise on `Ω`.
   truncated at `±‖u‖_∞`, gives an extension in `W^{1,∞}(ℝ^d)` without any cubes, but one that
   depends nonlinearly on `u`.
 
-*Needs:* §6.1, §10.1; PDE §1.4 (the Lipschitz representative); Tau Ceti's `Wkp`, `Wkp.restrictL`,
-`Wkp.iteratedGradientL` and `W1p.eLpNorm_value_sub_setAverage_le_of_convex`.
+*Needs:* §6.1, §10.1; SobolevPolynomialApproximation §4.1 (Bramble–Hilbert); PDE §1.4 (the
+Lipschitz representative, in the checks); Tau Ceti's `Wkp`, `Wkp.restrictL` and
+`Wkp.iteratedGradientL`.
 
 ### 10.3 The outward cusp
 
@@ -1437,7 +1446,7 @@ extension problem is not part of this roadmap.
 
 ### Dependencies
 
-§6.1; PDE §1.4 and §1.6; Tau Ceti's `Wkp`, the Poincaré inequality on convex sets, the Sobolev and
+§6.1; PDE §1.4 and §1.6; SobolevPolynomialApproximation §4.1; Tau Ceti's `Wkp`, the Sobolev and
 Morrey embeddings; Mathlib's paths, variation, the extended distance to a set and McShane extension.
 
 ## Scope and ownership
@@ -1472,6 +1481,12 @@ extension theorem and the outward cusp.
   on `ℝ^d` (§7.1, §7.2), and the `C^{1,1}` domains themselves (§9.1). Nothing of these is restated
   here; Layer 3 sharpens §1.6's trace to its exact range, and Layer 6 replaces §1.6's first-order
   extension operators by one operator for every order.
+- **SobolevPolynomialApproximation** owns the polynomial side of `W^{k,p}`: composition with `C^k`
+  diffeomorphisms (§2.1), the Bramble–Hilbert lemma on domains star-shaped with respect to a ball
+  (§4.1), the compact embedding `W^{k+1,p}(Ω) → W^{k,p}(Ω)` on bounded Lipschitz domains (§4.3) and
+  the density of functions smooth up to the boundary on star-shaped domains (§5.2). This roadmap's
+  §10.2 uses §4.1 on cubes; its §5.3 adds `C^{m−1,1}` maps and fractional orders, and its §6.4
+  density on bounded Lipschitz domains.
 - **EllipticSystemsAndElasticity** owns, in §7.1, the `C^{k+1,1}` domains for `k ≥ 1`. This
   roadmap's Layer 5 writes them, and PDE §9.1's `C^{1,1}` domains, in the chart form of PDE §1.6
   (`IsCkOneDomainWith`), and owns none of the classes.
@@ -1602,10 +1617,9 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
   (`Analysis/Sobolev/LipschitzDomain/GlobalExtension.lean`) and `W1p.denseRange_ofTestFunctionₗ_top`
   (`Analysis/Sobolev/W1p/Density.lean`): density of restrictions of test functions on a bounded
   Lipschitz domain, used in §3.1 and §4.1, and of test functions on the whole space, used in §6.3.
-- `W1p.exists_value_ae_eq_const_of_gradient_eq_zero` and
-  `W1p.eLpNorm_value_sub_setAverage_le_of_convex` (`Analysis/Sobolev/Poincare/Wirtinger/W1p.lean`):
-  functions with zero gradient on a preconnected set are constant, used in §4.3, and the Poincaré
-  inequality on convex sets, used in §10.2.
+- `W1p.exists_value_ae_eq_const_of_gradient_eq_zero`
+  (`Analysis/Sobolev/Poincare/Wirtinger/W1p.lean`): functions with zero gradient on a preconnected
+  set are constant, used in §4.3.
 - `TauCeti.lintegral_rpow_lintegral_mul_le` (`MeasureTheory/Integral/SchurTest.lean`): Schur's test,
   used in §6.3.
 - `W1p.isCompactOperator_valueL_of_isLipschitzDomainWith`
@@ -1621,9 +1635,9 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 - §1.3 (A3): `W^{k,p}(ℝ^d) = H^{k,p}(ℝ^d)` for `1 < p < ∞`, consumed in §6.4 and §7.2.
 - §1.4 (A4): the Lipschitz representatives of `W^{1,∞}`, consumed in §3.3 and §10.2.
 - §1.6 (A6): Lipschitz domains, their charts and surface measure, the trace with its kernel (also at
-  `p = ∞`, `W1p.frontierTraceTop`), the extension operators of `W^{1,p}` for `1 ≤ p ≤ ∞` and
-  Rellich's theorem, consumed in §1.2, §1.3, §2.1, §2.2, §3.1–§3.4, §4.1–§4.3, §5.1–§5.3, §6.4,
-  §8.1, §8.2, §9.2, §9.4, §9.5 and §10.1.
+  `p = ∞`, in Tau Ceti `W1p.frontierTraceTop` from revision `a4eec2ff116` on), the extension
+  operators of `W^{1,p}` for `1 ≤ p ≤ ∞` and Rellich's theorem, consumed in §1.2, §1.3, §2.1, §2.2,
+  §3.1–§3.4, §4.1–§4.3, §5.1–§5.3, §6.4, §8.1, §8.2, §9.2, §9.4, §9.5 and §10.1.
 - §1.8 (A8): the space of functions with vanishing trace on a boundary part, consumed in §8.3.
 - §2.1 (B8): the Fefferman–Stein inequality, consumed in §9.1.
 - §4.2 (D17): the Dirichlet problem with boundary data, consumed in §8.4.
@@ -1631,8 +1645,9 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
   §8.4.
 - §7.1 (X0.1): the dyadic partition, Bernstein's inequality and the Littlewood–Paley square
   function, consumed in §9.1 and §9.5.
-- §7.2 (X0.2): Besov spaces on `ℝ^d` (`TemperedDistribution.MemBesov`) with their embeddings and
-  duality, consumed in §1.2, §7.2, §7.3, §9.1, §9.3 and §9.5.
+- §7.2 (X0.2): Besov spaces on `ℝ^d` with their embeddings and duality, consumed in §1.2, §7.2,
+  §7.3, §9.1, §9.3 and §9.5; in Tau Ceti `TemperedDistribution.MemBesov` from revision
+  `8f2d417937d` on.
 - §9.1 (X2.1): the bounded `C^{1,1}` domains, consumed in §5.1 and §8.4.
 
 ### From TauCetiRoadmap.EllipticSystemsAndElasticity
@@ -1661,16 +1676,16 @@ Tau Ceti realises them from revision `f98bd9c3c20` on as `TauCeti.CompatibleCoup
 
 ### From TauCetiRoadmap.PseudodifferentialOperators
 
-- §5.3: `[H^{s₀,p}, H^{s₁,p}]_θ = H^{s_θ,p}` and `(H^{s₀,p}, H^{s₁,p})_{θ,q} = B^{s_θ}_{p,q}` on
-  `ℝ^d`, and multiplication by smooth functions and changes of variables on `B^s_{p,q}(ℝ^d)` and
-  `H^{s,p}(ℝ^d)`, consumed in §7.2, §8.2, §9.2 and §9.3.
+- §5.3: on `ℝ^d`, `[H^{s₀,p₀}, H^{s₁,p₁}]_θ = H^{s_θ,p_θ}` for `1 < p₀, p₁ < ∞`,
+  `(H^{s₀,p}, H^{s₁,p})_{θ,q} = B^{s_θ}_{p,q}`, and multiplication by smooth functions and changes
+  of variables on `B^s_{p,q}(ℝ^d)` and `H^{s,p}(ℝ^d)`, consumed in §7.2, §8.2, §9.2 and §9.3.
 
 ### From TauCetiRoadmap.OperatorsOnBochnerSpaces
 
-- §6.3: the Gagliardo energy `TauCeti.slobodeckijEnergy`, of which `Suggested.lean` keeps a copy,
-  and the fractional Sobolev space `TauCeti.FractionalSobolev` of order `0 < s < 1` on an open set,
+- §6.3: the Gagliardo energy and the fractional Sobolev space of order `0 < s < 1` on an open set,
   with the facts that the energy depends only on the class and that the finite-energy classes form
-  a Banach space, consumed in §1.1.
+  a Banach space, consumed in §1.1. Tau Ceti realises them from revision `947c3088c0e` on as
+  `TauCeti.slobodeckijEnergy`, whose body `Suggested.lean` repeats, and `TauCeti.FractionalSobolev`.
 
 ### From TauCetiRoadmap.BoundaryIntegralEquationsAndBoundaryElements
 
@@ -1699,15 +1714,21 @@ Tau Ceti realises them from revision `f98bd9c3c20` on as `TauCeti.CompatibleCoup
   continuous on every `[a, b] ⊆ (0, ∞)` with `F(x) → 0` as `x → 0⁺`,
   `∫_0^∞(|F|/x)^p ≤ (p/(p − 1))^p∫_0^∞|F′|^p`, consumed in §5.2.
 
+### From TauCetiRoadmap.SobolevPolynomialApproximation
+
+- §4.1: the Bramble–Hilbert lemma `|u − Q^m u|_{j,p} ≤ C(diam Ω)^{m+1−j}|u|_{m+1,p}`, `1 ≤ p ≤ ∞`,
+  on bounded domains star-shaped with respect to a ball, consumed in §10.2.
+
 ## References
 
 - R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003: Theorem 3.41 (§5.3).
 - E. Di Nezza, G. Palatucci, E. Valdinoci, *Hitchhiker's guide to the fractional Sobolev spaces*,
-  Bull. Sci. Math. 136 (2012), 521–573: Theorem 2.4, Lemmas 5.2 and 5.3 and Theorem 5.4 (§1.2),
+  Bull. Sci. Math. 136 (2012), 521–573: Theorem 2.4, Lemmas 5.1 and 5.2 and Theorem 5.4 (§1.2),
   Propositions 2.1 and 2.2, Theorems 6.5, 6.7, 6.10, 7.1 and 8.2 and Corollary 7.2 (§1.3).
 - E. Gagliardo, *Caratterizzazioni delle tracce sulla frontiera relative ad alcune classi di
-  funzioni in `n` variabili*, Rend. Sem. Mat. Univ. Padova 27 (1957), 284–305 (§3.1, §3.2).
+  funzioni in `n` variabili*, Rend. Sem. Mat. Univ. Padova 27 (1957), 284–305: Teorema 1.I
+  (§3.1) and Teorema 1.II (§3.2), pp. 289–290.
 - P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Monographs and Studies in Mathematics 24,
   Pitman, 1985: Chapter 1 (§2.2, §3.1, §4.1, §5.2, §8.1).
 - D. Jerison, C. E. Kenig, *The inhomogeneous Dirichlet problem in Lipschitz domains*, J. Funct.
