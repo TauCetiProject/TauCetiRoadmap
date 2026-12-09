@@ -71,8 +71,9 @@ without a proved normalization/integrality theorem.
    and square-root conventions (§2.3).
 4. For positive coprime n,m, the geometric matrix coefficient of §3.2 in
    the dual-tautological convention specified there equals the corrected
-   decreasing-tableau sum. The printed GN Theorem 1.1/(39)–(41) needs
-   the character/duality correction stated in §3.2. Explicitly, with χ_i=q^a′ t^(−l′),
+   decreasing-tableau sum, which differs from the printed GN Theorem
+   1.1/(39)–(41) by the character/duality correction of §3.2.
+   Explicitly, with χ_i=q^a′ t^(−l′),
    S(i)=⌊im/n⌋−⌊(i−1)m/n⌋, γ̃=(t−1)(q−1)/(q−t) and
    g̃_μ=∏_(x∈μ)(1−q^a t^(l+1))(1−q^(−a−1)t^(−l)), the sum is
    Σ_(μ⊢n) γ̃^n/g̃_μ Σ_(T∈SYT(μ))
@@ -271,8 +272,14 @@ not assert general polynomiality or categorical realization.
 Construct the quantum Schur–Weyl/cabling bridge here. Consume
 TypeAHeckeAlgebras §1.2 split semisimplicity and Specht blocks, §1.7
 characters and §2.4's `TauCeti.TypeAHeckeAlgebra.jimbo` and
-`TauCeti.KnotTheory.jimboWeightedTrace`. For generic z, identify its
-normalized generator with z^(1/N) times the supplied checked braiding
+`TauCeti.KnotTheory.jimboWeightedTrace`. Its §4.7 owns tensor-power complete
+reducibility and the fundamental checked-R algebra/quantum-group commutant
+equality over ℂ at real Q>0, Q≠1, using QuantumEnvelopingAlgebras' module
+model. The version here uses a fractional-power extension of ℚ(z) with z
+indeterminate and GenericQuantumGroupTensorCategories' module model;
+construct that coefficient-field and module-model comparison explicitly.
+For generic z, identify the normalized Hecke
+generator with z^(1/N) times the supplied checked braiding
 (Lin–Zheng (4.6)–(4.7)), retaining the fractional-power extension.
 Prove the commuting-action decomposition
 V^(⊗d) ≅ ⊕_(μ⊢d, ℓ(μ)≤N) S^μ ⊗ V_μ and the Hecke-image/quantum-group
@@ -281,8 +288,9 @@ idempotent p_λ in the λ matrix block and prove im(p_λ) ≅ V_λ (4.11);
 a central block idempotent instead has Specht multiplicity.
 Prove naturality of the block crossings and full twist on these images
 (Lemmas 3.2–3.3), hence the cabling-projection trace rule (3.12)–(3.13).
-These are new comparison/projection targets; the generic quantum-group
-supplier does not supply this bridge.
+The generic-parameter comparison, minimal-idempotent identification,
+block naturality and cabling-projection trace rule are owned here;
+the generic quantum-group supplier does not supply this bridge.
 
 Own the missing colored RT input for torus knots. Let N≥2, r,s>0 coprime,
 λ_N=0, ℓ(λ)≤N−1, and b=Σ_(i=1)^(N−1)(λ_i−λ_(i+1))ω_i. For
@@ -337,7 +345,9 @@ adapters; this specialization is not literally t=q in the GL_N supplier.
 TorusKnot/Homfly declarations above; GenericQuantumGroupTensorCategories
 §§1.1–1.2 for V_λ, quantum dimension, braiding and twist;
 TypeAHeckeAlgebras §§1.2,1.7,2.4 for finite Hecke blocks, characters
-and Jimbo action/trace; the new quantum Schur–Weyl and cabling projection
+and Jimbo action/trace, and §4.7 for the real-parameter fundamental
+tensor-power decomposition and commutant equality; the generic-parameter
+quantum Schur–Weyl comparison and cabling projection
 bridge above;
 DiagrammaticCoherence §§7–8 for framed closure/ribbon evaluation. The new
 closed colored RT formula, marked framing dictionary and DAHA evaluation
@@ -464,7 +474,7 @@ bases; new modified normalization and tableaux/plethystic adapters.
   P₂₁=−qP₁₁, P₃₁=q²P₁₁, P₂₃=−q^(−1)P₃₂ and
   P₃₄=−q^(−1)P₄₃; P₂₃/P₁₁=−q(q+t^(−1)−u).
   Keeping the printed (1−uχ) instead gives
-  P₂₁/P₁₁=q(uqt+t−q)/t, which depends on u for an unknot.
+  P₂₁/P₁₁=q(uqt+u−t)/t=−q+uq(qt+1)/t, which depends on u for an unknot.
   Ordinary increasing labels also kill terms already in degree two.
   These are convention checks, not proofs of the general DAHA comparison.
 - Low-degree stable specializations detect omitted central rescalings and
@@ -542,6 +552,6 @@ retain their separate owners and do not create reverse dependencies.
   superpolynomial theorem also numbered 2.1. Its all-root quantum-group
   coincidence is conjectural; the RT endpoint here is type-A torus knots.
 
-Authorship: **Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
-campaign**, followed by AI-assisted review repair. The textbooks and papers
+Authorship: **Jin-Cheng Guu**. Original drafting assistance: **sol 6.1**.
+The textbooks and papers
 listed above are the mathematical sources; results retain their original authors' credit.
