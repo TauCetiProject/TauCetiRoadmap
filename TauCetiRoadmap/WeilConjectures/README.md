@@ -1970,7 +1970,7 @@ Mathlib's `Scheme.EllAdicCohomology` is an additive-group construction from an i
 
 | Supplier | Exact contract consumed |
 | --- | --- |
-| SchemeAndStackFoundations §§0.29, 1.1–1.2, 1.15, 1.18–1.21 | The `q`-power scheme Frobenius over `k`, effective descent, torsors, algebraic/DM stacks and quotients. Effective finite twists are required with their descent datum, rather than inferred from an operator trace. |
+| SchemeAndStackFoundations §§0.29, 1.1–1.2, 1.14a, 1.15, 1.18–1.21 | The `q`-power scheme Frobenius over `k`, effective descent, torsors, algebraic/DM stacks and quotients. Effective finite twists are required with their descent datum, rather than inferred from an operator trace. |
 | SchemeAndStackFoundations §§3.2–3.4, 5.1–5.6, 5.9–5.11 | Curves and genus, Chow groups and intersection products; adjunction, numerical divisors, Hodge index and `weil_bound_via_surfaces`, over arbitrary characteristic with its actual graph and fibre intersections. |
 | EtaleCohomologyFoundations §§`F`.0.2–`F`.0.3, `F`.2–`F`.4 | Constructible coefficient categories, Tate twists, proper/smooth base change, compact supports, finite-dimensional rational realization, Künneth, coefficient extension and continuous actions. Rationalization uses an integral model with the uniform bounds required there. |
 | EtaleCohomologyFoundations §§`F`.10.1–`F`.10.2b | `VanishingCycles.frobeniusFixedPoints`, `VanishingCycles.numberOfRationalPoints`, `VanishingCycles.rationalAdicRealization` and `VanishingCycles.frobeniusCohomology`: actual finite point sets, extension fields and geometric/scheme Frobenius compatibility. The rational realization itself is §`F`.4.5. |
