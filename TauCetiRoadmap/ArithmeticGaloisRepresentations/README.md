@@ -1173,7 +1173,7 @@ Mathlib's `NumberField.InfinitePlace L`, bijectively. For a finite place `w`, pr
 on the finite places, so that the stabiliser of `w` in `G` is the stabiliser of `A_w`; and that for
 `L` algebraic over `ℚ` it is a bijection from the finite places of `L` onto the valuation subrings
 of `L` other than `L`. A finite place `w` is also a valuation `L → ℝ≥0` with the values of `w`
-(`AbsoluteValue.toValuation`, defined for every nonarchimedean real absolute value), and its
+(a valuation this target defines for every nonarchimedean real absolute value), and its
 valuation subring is `A_w`. Conversely, for a valuation `v` of `L`, prove that the absolute value
 attached to `v` along a strictly monotone, zero-reflecting monoid-with-zero homomorphism from its
 value group to an ordered field
@@ -1207,8 +1207,10 @@ of `L`, and, for `L/K` Galois (`IsGalois K L`), that `L ≃ₐ[K] L` is transiti
 with a given restriction to `K`; the same holds for a group `G` with `MulSemiringAction G L` and
 `SMulCommClass G K L` for which `MulSemiringAction.toAlgAut G K L` is surjective. Mathlib's
 `IsGaloisGroup G K L` does not give transitivity when `L/K` is infinite. Over an infinite place
-both statements are Tau Ceti's `NumberField.nonempty_setOf_liesOver_infinitePlace` and
-`NumberField.exists_smul_eq_of_liesOver_infinitePlace`. *Route* over a finite place `v`: a
+both statements are Mathlib's `NumberField.InfinitePlace.comap_surjective` and
+`NumberField.InfinitePlace.exists_smul_eq_of_comap_eq` (neither assumes `L/K` finite), through
+the bijection of the infinite places with Mathlib's `NumberField.InfinitePlace` above. *Route* over
+a finite place `v`: a
 valuation subring of `L` dominating `A_v` exists by Mathlib's
 `LocalSubring.exists_le_valuationSubring`, it meets `K` in `A_v`, and it is `A_w` for a place `w`,
 which restricts to `v` because `A_w` determines `w`; the valuation subrings of `L` that meet `K` in
@@ -1234,14 +1236,16 @@ supplies the statements it lacks (Neukirch, *Algebraic Number Theory*, Ch. II, �
 *Needs:* the decomposition and inertia target and the valuation-subring target above;
 SubspaceTheorem §§0.1 and 0.2; Mathlib `AbsoluteValue.under`, `AbsoluteValue.LiesOver`,
 `AbsoluteValue.IsEquiv`, `Rat.AbsoluteValue.real`, `Rat.AbsoluteValue.padic`,
-`NumberField.InfinitePlace`, `MulAction.stabilizer`, `ValuationSubring.decompositionSubgroup`,
+`NumberField.InfinitePlace`, `NumberField.InfinitePlace.comap_surjective`,
+`NumberField.InfinitePlace.exists_smul_eq_of_comap_eq`, `MulAction.stabilizer`,
+`ValuationSubring.decompositionSubgroup`,
 `ValuationSubring.inertiaSubgroup`, `Valuation.absoluteValue`, `Valuation.RankLeOne`,
 `MulSemiringAction.toAlgAut`,
 `LocalSubring.exists_le_valuationSubring`,
 `Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite`; Tau Ceti
 `Rat.AbsoluteValue.IsStandard`, `AbsoluteValue.IsEquiv.eq_of_isStandard`,
-`Valuation.toAbsoluteValue`, `AbsoluteValue.isNonarchimedean_iff_of_liesOver`,
-`NumberField.isInfinitePlace_iff_of_liesOver`,
+`Valuation.toAbsoluteValue`, `AbsoluteValue.isNonarchimedean_of_liesOver`,
+`NumberField.InfinitePlace.not_isNonarchimedean`,
 `NumberField.existsUnique_finitePlace_rpow_inv_eq_of_liesOver`,
 `NumberField.FinitePlace.relativeAbsValue`.
 
@@ -5621,6 +5625,18 @@ its bijectivity onto the decomposition group with Frobenius and conjugation comp
 localisation of the different (§5.9) and the valuation of the relative discriminant (§5.10). Layer 6:
 the different-exponent formula (§6.3). The sum formula `v(𝔡_{F'/F}) = Σ_{w|v} δ(F'_w/F_v)` is §3.5
 here.
+
+### From `TauCetiRoadmap.SubspaceTheorem`
+
+Section 0.1, for a finite extension `F/K` of number fields and a place `v` of `K`: the real
+absolute values of `F` lying over `v` are, over a finite place, the `(e f)`-th roots of the finite
+places of `F` at the primes above it, and, over an infinite place, the underlying absolute values
+of the infinite places of `F` above it; such an absolute value is nonarchimedean exactly when `v`
+is finite. Section 0.2: a group `G` acting on a field `F` by ring automorphisms acts on
+`AbsoluteValue F ℝ` by `(g • w) x = w (g⁻¹ • x)`, and for an `R`-algebra `F` with
+`SMulCommClass G R F` the action does not change the restriction to `R`. The absolute-value places
+of §2.1 here carry the restriction of that action, and §2.1 takes from §0.1, with `K = ℚ`, the
+description of the places of a number field and of the restriction to `F` of a place of `F̄`.
 
 ### From `TauCetiRoadmap.Chebotarev` and `TauCetiRoadmap.ArithmeticDirichletSeries`
 
