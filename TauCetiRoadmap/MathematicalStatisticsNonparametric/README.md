@@ -2840,14 +2840,14 @@ Every result that is not listed in a layer belongs to the
 - **Kullback–Leibler** (`TauCeti/InformationTheory/KullbackLeibler/`): Pinsker
   `TauCeti.etvDist_sq_le_two_mul_klDiv` and `TauCeti.two_mul_sq_measureReal_sub_le_klDiv`
   (`Pinsker.lean`); `TauCeti.klDiv_prod_prod`, `TauCeti.klDiv_prod_prod_eq_add`,
-  `TauCeti.klDiv_prod_left`, `TauCeti.klDiv_prod_right`,
+  `MeasureTheory.Measure.klDiv_prod_left`, `MeasureTheory.Measure.klDiv_prod_right`,
   `TauCeti.klDiv_compProd_eq_add_lintegral` (`ChainRule.lean`); convexity
   `TauCeti.klDiv_smul_add_smul_le` (`Convex.lean`); `TauCeti.klDiv_eq_sum_klFun_singleton`
   (`Finite.lean`); `TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure` (`Variational.lean`).
 - **Total variation:** `MeasureTheory.etvDist_eq_two_mul_iSup_sub`.
 - **Concentration:** McDiarmid's inequality
   `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences_fin`
-  (`TauCeti/Probability/McDiarmid.lean`).
+  (`TauCeti/Probability/McDiarmid/Basic.lean`).
 - **Counting laws:** `TauCeti.Probability.hasLaw_card_filter_mem_pi` (Poisson-binomial counts,
   `TauCeti/Probability/Distributions/PoissonBinomial/Count.lean`),
   `TauCeti.Probability.iIndepFun.hasLaw_sum_bernoulli`,
@@ -2868,7 +2868,7 @@ Every result that is not listed in a layer belongs to the
   (`TauCeti/MeasureTheory/Function/Lp/Translation.lean`).
 - **Log-concavity:** `TauCeti.LogConcave` for `f : E → ℝ≥0∞`
   (`TauCeti/Analysis/Convex/LogConcave.lean`) and the Prékopa–Leindler consequence
-  `TauCeti.LogConcave.lintegral_prod_right` (`TauCeti/MeasureTheory/Integral/PrekopaLeindler.lean`).
+  `TauCeti.LogConcave.lintegral_prod_right` (`TauCeti/MeasureTheory/Integral/PrekopaLeindler/Basic.lean`).
 - **Hilbert–Schmidt operators:** `ContinuousLinearMap.hilbertSchmidtEnergy` and
   `ContinuousLinearMap.hilbertSchmidtNorm`
   (`TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Basic.lean`),
