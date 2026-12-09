@@ -102,7 +102,7 @@ The unit vectors with zero defect form a compact set. Among them, the largest sp
 Write `maxCurrentVec d` for the maximal-current state `ψ_x = iˣ (modeOneVec d)_x`.
 
 Prove:
-- **The maximal-current state.** For `2 ≤ d`, `|⟨ψ|J|ψ⟩| = maxCurrent t a d` and `Var_ψ H · Var_ψ X = C_N(d)² · (a t cos θ_d)²` for `ψ = maxCurrentVec d`: this identifies `C_N(d)` with the energy–position uncertainty ratio of the maximal-current state, and so its defect is `(C_N(d)² − 1)(a t cos θ_d)²`. The third and fourth bullets rest on it.
+- **The maximal-current state.** For `2 ≤ d`, `|⟨ψ|J|ψ⟩| = maxCurrent t a d` and `Var_ψ H · Var_ψ X = C_N(d)² · (a t cos θ_d)²` for `ψ = maxCurrentVec d`: this identifies `C_N(d)` with the energy–position uncertainty ratio of the maximal-current state. Also `|⟨u|w⟩| = |a t| cos θ_d`: the imaginary part of `⟨u|w⟩` is `∓⟨J⟩/2`, and its real part, the symmetrised covariance of `H` and `X`, vanishes in `ψ`. So the defect of `ψ` is `(C_N(d)² − 1)(a t cos θ_d)²`. The third and fourth bullets rest on it.
 - **Entering the band forces a gap.** Every unit vector with `|⟨ψ|J|ψ⟩| ∈ velocityBand` has `0 < uncertaintyDefect`.
 - **No band at `d = 2, 3`.** There the maximal-current state already has zero defect (by the first bullet and 3.1), so `velocityBand = ∅`: the speed limit is reached without a gap.
 - **The band opens at `d = 4`.** For `t ≠ 0`, `a ≠ 0` and `4 ≤ d`, `maxCurrent ∈ velocityBand`, that is `v* < c` (by the first bullet and 3.2).
