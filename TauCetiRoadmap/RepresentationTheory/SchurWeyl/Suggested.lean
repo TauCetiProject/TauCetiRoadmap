@@ -197,7 +197,7 @@ each power-sum coefficient is the class-function value divided by its centralize
 (finite Frobenius formula and character orthogonality). -/
 theorem finiteFrobeniusCharacteristic (n d : ℕ) (h : n ≤ d)
     (f : TauCeti.ClassFunction ℂ (Equiv.Perm (Fin n))) :
-    (TauCeti.frobeniusCharacteristic n d h f : MvPolynomial (Fin d) ℂ) =
+    (TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h) f : MvPolynomial (Fin d) ℂ) =
       ∑ ρ : n.Partition,
         (TauCeti.ClassFunction.toConjClasses f (TauCeti.partitionEquivConjClasses n ρ) /
           (TauCeti.zPart ρ : ℂ)) • MvPolynomial.psumPart (Fin d) ℂ ρ := sorry
@@ -233,7 +233,7 @@ theorem hallForm_psumPart (d : ℕ) (R : Type*) [CommRing R] {n : ℕ} (h : n �
 character pairing `(1/n!) ∑_g f(g) h(g⁻¹)` to the Hall form (Macdonald I.7, (7.3)). -/
 theorem hallForm_frobeniusCharacteristic (n d : ℕ) (h : n ≤ d)
     (f g : TauCeti.ClassFunction ℂ (Equiv.Perm (Fin n))) :
-    hallForm d ℂ n (TauCeti.frobeniusCharacteristic n d h f) (TauCeti.frobeniusCharacteristic n d h g)
+    hallForm d ℂ n (TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h) f) (TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h) g)
       = TauCeti.ClassFunction.characterPairing f g := by sorry
 
 /-- Newton's integral trace recurrence for the coefficients of `det(1-tA)`, over any

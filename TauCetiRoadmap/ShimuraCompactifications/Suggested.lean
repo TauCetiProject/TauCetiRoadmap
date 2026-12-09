@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Geometrically.Reduced
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 
 /-!

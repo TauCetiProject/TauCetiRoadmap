@@ -476,7 +476,7 @@ consumed here under Tau Ceti's names; this roadmap restates none of it. Tau Ceti
   wrong subgroup because it need not be closed. Tau Ceti proves the finite-quotient form
   `isAbelianClassFieldLayer_iff_isMulCommutative`, the layer form
   `isMulCommutative_gal_ofOpenNormal`, and the resulting identification
-  `abelianizationGalEquiv : Abelianization L.Gal ≃ L.Gal`, which is what lets the
+  `abelianizationGalEquiv : Group.Abelianization L.Gal ≃ L.Gal`, which is what lets the
   abelianization-valued Artin equivalence of Layer 4 be read as an isomorphism onto `L.Gal`;
 - **the canonical maximal abelian sublayer** `maximalAbelianLayer V = V · [G,G]‾`, with
   `le_maximalAbelianLayer`, `isAbelianClassFieldLayer_maximalAbelianLayer` and the universal
