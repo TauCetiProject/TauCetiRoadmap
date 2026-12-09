@@ -12,7 +12,7 @@ The third concerns Gan–Gross–Prasad (GGP) pairs H ⊂ G: G preserves a nonde
 
 The last is the smoothly weighted period asymptotic. Take an anisotropic pair U(n+1) ⊃ U(n) with n ≥ 1, or SO(n+1) ⊃ SO(n) with n ≥ 2, over a number field, with G quasi-split at one archimedean place q and compact at the others. Let Π be an automorphic representation of G, unramified outside a finite set R of places, tempered at R and generic at q. For each summand Σ of a fixed decomposition of L²([H]), the branching coefficient L(Π, Σ) compares the period of Π projected onto Σ with local relative characters. Weight it by k(hλ_σ), with λ_σ the infinitesimal character of Σ at q and k smooth with compact support in the image of the stable part of the limit of hO_π, and by an auxiliary weight k′ at the other places of R. Summed over the Σ tempered at R with nonempty orbit fibre and multiplied by h^d, this tends to (τ(H)/τ(G)) ∫k ∫k′ as h → 0, τ the Tamagawa number. For SO(3) ⊃ SO(2), Π must not be isomorphic to an explicit quadratic twist of itself.
 
-The roadmap builds on NoncompactQuantumSymmetry for the Nelson Laplacian and on GeometryOfNumbersAndQuadraticArithmetic for Ratner's theorem. GanGrossPrasadUnitaryGroups provides local multiplicity one and period factorization for unitary pairs, and its second part is asked for the orthogonal period factorization. AutomorphicSpectralTheory provides the spectra of compact automorphic quotients and is asked for the Plancherel formulas. The roadmap's second part continues from the weighted formula to central L-values.
+The roadmap builds on NoncompactQuantumSymmetry for the Nelson Laplacian and on GeometryOfNumbersAndQuadraticArithmetic for Ratner's theorem. GanGrossPrasadUnitaryGroups provides local multiplicity one and period factorization for unitary pairs, and its second part is asked for the orthogonal counterparts other than local multiplicity one: convergence, local period forms, period factorization and the multiplicity bounds for induced representations. AutomorphicSpectralTheory provides the spectra of compact automorphic quotients and is asked for the Plancherel formulas. The roadmap's second part continues from the weighted formula to central L-values.
 
 Layers 0–1 hold the general calculus and Layers 2–4 treat real reductive groups. Layers 5–7 treat GGP pairs, and Layers 8–9 automorphic quotients and the weighted formula.
 
@@ -1074,7 +1074,7 @@ For a p-adic reductive H let l send a tempered irreducible σ to the conjugacy c
 - l is injective on Ω (strong multiplicity one for full inductions of square-integrable representations).
 - The J-visible part of Ω is compact.
 
-*Needs:* §4.5, §7.4; SmoothRepresentationsOfLocalGroups SR.3.1–SR.3.3, SR.3a.2; gap:induced-multiplicity-one and gap:distinction-upper-semicontinuity.
+*Needs:* §4.5, §7.4; SmoothRepresentationsOfLocalGroups SR.3.1–SR.3.3, SR.3a.2; GanGrossPrasadUnitaryGroups §3.11a (unitary pairs); gap:induced-multiplicity-one and gap:distinction-upper-semicontinuity (orthogonal pairs).
 
 **Checks.**
 
@@ -1130,7 +1130,7 @@ For H anisotropic, hence compact, over a p-adic field, every irreducible σ is f
 
 ### Dependencies
 
-Layers 0–6; SmoothRepresentationsOfLocalGroups SR.0.4, SR.1.1, SR.1.4, SR.2.2–SR.2.3, SR.3.1–SR.3.3, SR.3a.2; SmoothRepresentationsOfLocalGroupsPartII §0.6, §2.7; ReductiveGroupsPartII RG2.3.6, RG2.4.2; AutomorphicSpectralTheory gap:local-plancherel and gap:padic-plancherel-density; gap:induced-multiplicity-one; gap:distinction-upper-semicontinuity; gap:relative-character-positivity.
+Layers 0–6; SmoothRepresentationsOfLocalGroups SR.0.4, SR.1.1, SR.1.4, SR.2.2–SR.2.3, SR.3.1–SR.3.3, SR.3a.2; SmoothRepresentationsOfLocalGroupsPartII §0.6, §2.7; ReductiveGroupsPartII RG2.3.6, RG2.4.2; AutomorphicSpectralTheory gap:local-plancherel and gap:padic-plancherel-density; GanGrossPrasadUnitaryGroups §3.11a; gap:induced-multiplicity-one; gap:distinction-upper-semicontinuity; gap:relative-character-positivity.
 
 ## Layer 8: Limit states and arithmetic equidistribution
 
