@@ -151,10 +151,10 @@ using Lemma2.9, Proposition3.2 and Propositions4.9–4.11. As part of this
 construction, prove that every selected span is preserved by s and t and is
 a unitary subrepresentation; prove the irreducibility required by the §3.2
 constituent identifications for the selected models. These are owned targets,
-not supplied consequences of the basis-symmetrization lemmas. NWW cites
-Nobs–Wolfart Hauptsatz1 (its Theorem4.7) for the standard models, §6 for
-the special models and Satz8 for unary λ≥2; those original results have
-not been read or assumed as implemented inputs here. Prove preservation
+not supplied consequences of the basis-symmetrization lemmas. Ng–Wang–Wilson cites
+Nobs–Wolfart Hauptsatz 1 (its Theorem 4.7) for the standard models, §6 for
+the special models and Satz 8 for unary λ≥2. Those results are not inputs
+here: the corresponding statements are the owned targets above. Prove preservation
 under the CRT tensor products and direct sums used here. The §3.2 candidate
 data must supply finite tuples of prime, exponent, model type and parameters,
 then verify the identifications of its irreducible constituents with these
@@ -329,6 +329,10 @@ classification reductions under their stated hypotheses. BraidedFusionAndModular
 supplies the specific trace/Verlinde/Gauss/projective interfaces in one direction;
 generic categorical theorems retain their existing owners.
 
+- A. Nobs and J. Wolfart, *Die irreduziblen Darstellungen der Gruppen
+  SL₂(ℤₚ), insbesondere SL₂(ℤ₂). II*, Comment. Math. Helv. 51(4)
+  (1976), 491–526, as cited in Ng–Wang–Wilson reference [22].
+  The model statements are owned targets, not implemented suppliers.
 - Ng–Rowell–Wen, *Classification of modular data up to rank 12*,
   [arXiv:2308.09670v2](https://arxiv.org/abs/2308.09670v2),
   II.1, II.4, Definition II.5/(41), §VI and Appendix G.
