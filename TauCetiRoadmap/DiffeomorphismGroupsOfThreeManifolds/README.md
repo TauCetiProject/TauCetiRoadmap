@@ -158,7 +158,10 @@ applies it to diffeomorphism groups.
 - **Mapping spaces.** For compact `M`, possibly with boundary, the space `C^∞(M, ℝᴺ)` with the
   weak Whitney topology is a metrizable locally convex topological vector space (Tau Ceti's
   `ContMDiffMap.manifoldWeakWhitneyTopology` with the seminorms of the iterated derivatives in a
-  finite atlas). For closed `M`, fix a Whitney embedding `M ⊆ ℝᴺ` (Mathlib
+  finite atlas). It is separable: these seminorms embed it in a countable product of the separable
+  Banach spaces `C(K, ℝᵐ)` of continuous maps on compact subsets `K` of chart domains; so is the
+  space of smooth symmetric two-tensors of §2.1, and so is every subspace of either used below.
+  For closed `M`, fix a Whitney embedding `M ⊆ ℝᴺ` (Mathlib
   `exists_embedding_euclidean_of_compact`) and a tubular retraction `r : U → M` of an open
   neighbourhood (GeometricTopology §1.5); then `C^∞(M, U)` is open in `C^∞(M, ℝᴺ)` and composition
   with `r` retracts it onto `C^∞(M, M)`, so `C^∞(M, M)` is a metric ANR.
