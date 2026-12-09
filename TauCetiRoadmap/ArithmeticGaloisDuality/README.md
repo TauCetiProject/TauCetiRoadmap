@@ -2420,7 +2420,9 @@ idele `x`. Thus the class of `x` vanishes in `Ĥ⁰(G, J_L) = J_F/N_G J_L`. The 
 `Ĥ^{−1}(G, C_L) → Ĥ⁰(G, Lˣ) → Ĥ⁰(G, J_L)`, and `Ĥ^{−1}(G, C_L) ≅ Ĥ¹(G, C_L) = H¹(G, C_L) = 0` by
 two-periodicity for the cyclic group `G` and the first class-formation axiom for the layer
 `G_L ⊴ G_F` (*The class formation of a global function field*). Hence the class of `x` in
-`Ĥ⁰(G, Lˣ) = Fˣ/N_{L/F}(Lˣ)` vanishes. *Needs:* *Function-field places, ideles and `S`-units* and
+`Ĥ⁰(G, Lˣ) = Fˣ/N_{L/F}(Lˣ)` vanishes. (For number fields: Milne, *Class Field Theory* (version
+4.03), Chapter VIII, Theorem 3.1, p. 234, proved by the same exact sequence.) *Needs:*
+*Function-field places, ideles and `S`-units* and
 *The class formation of a global function field* (§R02.3.2); ClassFieldTheory Layer 0 (Tate
 cohomology, its long exact sequence, `Ĥ⁰(G, M) ≃ M^G/N_G M` and
 `Rep.FiniteCyclicGroup.periodicIso`); ClassFieldTheory Layer 2 (the class-formation axiom
@@ -4355,6 +4357,9 @@ there is a cyclic extension `L/F` of degree `a` with `[L_w : F_v] = a` for every
 place `w | v` of `L`, in which every place of `R` is complex. The local extensions `L_w/F_v` are not
 prescribed: for a fixed local prescription the obstruction of *Grunwald–Wang with its exact dyadic
 obstruction* (§R02.4.6) can be nontrivial, as for the unramified extension of `ℚ₂` of degree eight.
+(For `S ≠ ∅`: Milne, *Class Field Theory* (version 4.03), Chapter VIII, Corollary 2.5, p. 232,
+with local degree `a` at `v ∈ S` and `2` at `v ∈ R`; Example 2.2, pp. 231–232, for the octic
+extension of `ℚ₂`.)
 
 *Proof sketch.* Adding a finite place to `S` strengthens the conclusion, so assume `S ≠ ∅`.
 Prescribe the sign character at each `v ∈ R` and a character `χ_v` of `F_vˣ` of exact order `a` at
@@ -4381,11 +4386,11 @@ a root of unity of order dividing `a/2`, hence `±` a square in `K` (the `2`-pow
 at `a₀`. Let `X` be the group of characters of `Kˣ/K^{×a}`; by (i), evaluation at `a₀` is a
 surjective homomorphism `X → {±1}`. For a uniformiser `π`, `X = ⟨χ_un⟩ × X₀` with `χ_un` unramified
 of order `a` and `X₀` the characters trivial on `π`, and every `χ_un θ` with `θ ∈ X₀` has exact
-order `a`. If evaluation at `a₀` is nontrivial on `X₀`, choose `θ` accordingly. Otherwise `χ_un(a₀)
-= −1`: take `χ_un` for `ε = −1`, and for `ε = 1` take `χ_un² ψ` with `ψ ∈ X₀` of order `2^k`, whose
+order `a`. If evaluation at `a₀` is nontrivial on `X₀`, choose `θ` accordingly. Otherwise
+`χ_un(a₀) = −1`: take `χ_un` for `ε = −1`, and for `ε = 1` take `χ_un² ψ` with `ψ ∈ X₀` of order `2^k`, whose
 order is `lcm(a/2, 2^k) = a`. Such `ψ` exists because `O_Kˣ/O_K^{×2^k}` has exponent `2^k`: by
-Kummer theory and the local Euler characteristic (ClassFieldTheory Layer 5), `#Kˣ/K^{×2^j} =
-#μ_{2^j}(K) · #H²(K, μ_{2^j}) · 2^{jd} = 2^{1+j+jd}` for `j ≥ 1`, so `#O_Kˣ/O_K^{×2^j} = 2^{1+jd}`
+Kummer theory and the local Euler characteristic (ClassFieldTheory Layer 5),
+`#Kˣ/K^{×2^j} = #μ_{2^j}(K) · #H²(K, μ_{2^j}) · 2^{jd} = 2^{1+j+jd}` for `j ≥ 1`, so `#O_Kˣ/O_K^{×2^j} = 2^{1+jd}`
 increases with `j`, whereas `O_K^{×2^{k−1}} = O_K^{×2^k}` would make the orders for `j = k − 1` and
 `j = k` equal. *Needs:* §R02.4.6 *Grunwald–Wang with its exact dyadic obstruction*; ClassFieldTheory
 Layers 5, 11 and 12.
@@ -6428,17 +6433,13 @@ and killed by `2`, and they are zero for `p` odd. Then:
 
 1. for every `n ≥ 1`, with `χ` as in *Tate's global Euler characteristic formula* (Layer R02.4),
 
-   ```text
-   χ(G_{F,S}, T/pⁿT) = p^{−n(Σ_{v real} dim V^{c_v=−1} + r₂ d)} · ∏_{v real} #H¹(G_v, T);
-   ```
+       χ(G_{F,S}, T/pⁿT) = p^{−n(Σ_{v real} dim V^{c_v=−1} + r₂ d)} · ∏_{v real} #H¹(G_v, T);
 
 2. `Hⁱ(G_{F,S}, T)` is a finitely generated `ℤ_p`-module for `i = 0, 1, 2`, and for `i ≥ 3` it is
    isomorphic to `⊕_{v real} Hⁱ(G_v, T)`, finite and killed by `2`;
 3. `Hⁱ(G_{F,S}, V) = 0` for `i ≥ 3`, and
 
-   ```text
-   dim H⁰(G_{F,S}, V) − dim H¹(G_{F,S}, V) + dim H²(G_{F,S}, V) = −Σ_{v real} dim V^{c_v=−1} − r₂ d.
-   ```
+       dim H⁰(G_{F,S}, V) − dim H¹(G_{F,S}, V) + dim H²(G_{F,S}, V) = −Σ_{v real} dim V^{c_v=−1} − r₂ d.
 
 For `F = ℚ` the right side is `−dim V^{c=−1}`. The real-place factor in (1) is the integral
 correction, a power of `2` when `p = 2`; it does not affect (3).
@@ -6459,7 +6460,9 @@ theorem* for `G_v` give `Hⁱ(G_{F,S}, T) ≅ ⊕_{v real} Hⁱ(G_v, T)`, killed
 `i ≥ 3` and has dimension `r_i = rank Hⁱ(G_{F,S}, T)` for `i ≤ 2`. The exact sequences
 `0 → Hⁱ(T)/pⁿ → Hⁱ(T/pⁿT) → H^{i+1}(T)[pⁿ] → 0` give `log_p #Hⁱ(G_{F,S}, T/pⁿT) = n r_i + O(1)`
 for `i = 0, 1, 2`, the torsion of the finitely generated `Hⁱ(T)` and of the finite `H³(T)` being
-bounded; comparing the coefficients of `n` in (1) gives (3). *Needs:* *Tate's global Euler
+bounded; comparing the coefficients of `n` in (1) gives (3). (Milne, *Arithmetic Duality Theorems*,
+Chapter I, §5, Theorem 5.1, p. 67, for `M = T/pⁿT` in (1); §4, Theorem 4.10(c), p. 57, at each
+level in degrees `i ≥ 3` of (2).) *Needs:* *Tate's global Euler
 characteristic formula*, *Finiteness of Galois cohomology with restricted ramification* and
 *Poitou–Tate duality and the nine-term exact sequence* (Layer R02.4); *Tate's inverse-limit
 theorem*, *Long exact sequences for continuous cohomology* and *Rationalisation of lattice
