@@ -3496,13 +3496,13 @@ projector onto invariants of a finite group whose order is a unit, used in R17.3
 
 ### From Tau Ceti
 
-At Tau Ceti `2fd255d9`, import the following APIs rather than reproducing them.
+At Tau Ceti `f98bd9c`, import the following APIs rather than reproducing them.
 
 - `TauCeti.NumberTheory.ModularForms.Newforms.Newform`: `HeckeRing.GL2.Newform`, its
   `toCuspForm`, `χ`, `dirichletLift`, and `qExpansion_coeff_one`. The newform is normalized,
   lies in the existing newspace, and is an eigenform away from its level. The complete bad-prime
   theory is supplied by ModularForms Layer 4.
-- `TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne`:
+- `TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentypus`:
   `HeckeRing.GL2.Newform.eq_of_forall_notMem_eigenvalue_eq` compares newforms at a fixed level,
   weight and nebentypus outside a finite set. It does not compare adelic classes at arbitrary levels.
 - `TauCeti.NumberTheory.ModularForms.LFunction.Basic`: `CuspForm.LSeries_qExpansion_coeff_eq`
