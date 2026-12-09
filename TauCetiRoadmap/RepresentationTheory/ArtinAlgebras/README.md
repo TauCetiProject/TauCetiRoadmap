@@ -1671,7 +1671,7 @@ The baseline is Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti
   and nilpotence of the radical of `mod A` for a representation-finite Artin algebra,
   `TauCeti.IsRepresentationFinite.exists_jacobsonRadicalIdeal_pow_eq_bot`
   (`TauCeti.Algebra.Category.FGModuleCat.RepresentationFinite`).
-- Morita theory: `IsIdempotentElem.isMoritaEquivalent_corner` (`TauCeti.RingTheory.Morita.Corner`),
+- Morita theory: `IsIdempotentElem.isMoritaEquivalent_corner` (`TauCeti.RingTheory.Morita.Corner.Basic`),
   `CategoryTheory.Equivalence.finiteModulesEquivalence` and
   `CategoryTheory.Equivalence.finiteProjectiveModulesEquivalence`
   (`TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita`).

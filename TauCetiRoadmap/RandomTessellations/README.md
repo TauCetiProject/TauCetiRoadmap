@@ -866,7 +866,7 @@ natural inputs for statistics of tessellation data, which are in Beyond.
 
 ### From Tau Ceti and Mathlib
 
-- Tau Ceti `TauCeti.orthogonalGroupToLinearIsometryEquiv` and `TauCeti.orthogonalGroupMeasure`
+- Tau Ceti `Matrix.UnitaryGroup.toLinearIsometryEquiv` and `TauCeti.orthogonalGroupMeasure`
   (4.1, through the local copies), `TauCeti.Probability.uniformSphereMeasure` (4.2, through the
   local copies of `uniformSphere` and `meanWidth`).
 - Mathlib (names as written in `Suggested.lean`, under `open MeasureTheory ProbabilityTheory`):

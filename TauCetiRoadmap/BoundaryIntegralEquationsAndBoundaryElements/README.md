@@ -613,7 +613,7 @@ and abstract Galerkin bounds are consumed.
   (3.1), `TauCeti.exists_harmonicOnNhd_continuousOn_closure_eqOn_frontier_of_exterior_sphere`
   (3.3).
 - **The measure-theoretic normal**
-  (`TauCeti/Analysis/BoundedVariation/ReducedBoundary.lean`): `TauCeti.outerNormal` (1.4).
+  (`TauCeti/Analysis/BoundedVariation/ReducedBoundary/Basic.lean`): `TauCeti.outerNormal` (1.4).
 - **The circle energy** (`TauCeti/Analysis/Sobolev/Circle/Slobodeckij.lean`):
   `TauCeti.CircleSobolev.slobodeckijEnergy`, compared in a Check of 1.1.
 - **Fredholm theory** (`TauCeti/Analysis/Fredholm/CompactPerturbation.lean`):

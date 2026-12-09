@@ -144,7 +144,7 @@ the canonical map from the amalgam of their SL₂ stabilizers onto SL₂ is an i
 (Serre, *Trees*, Ch. II §1.4, Theorem 3, p. 110). -/
 theorem ihara (O : Type u) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
     (K : Type u) [Field K] [Algebra O K] [IsFractionRing O K]
-    (Λ₀ Λ₁ : Submodule O (Fin 2 → K)) [Λ₀.IsLattice K] [Λ₁.IsLattice K]
+    (Λ₀ Λ₁ : Submodule O (Fin 2 → K)) [Λ₀.IsFullLattice K] [Λ₁.IsFullLattice K]
     (ϖ : O) (hϖ : Irreducible ϖ)
     (h₀ : Submodule.span O ((fun x : Fin 2 → K => ϖ • x) '' (Λ₀ : Set (Fin 2 → K))) < Λ₁)
     (h₁ : Λ₁ < Λ₀) :

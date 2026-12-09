@@ -836,7 +836,7 @@ Layer 4, Mathlib's tilting and cumulants, Tau Ceti `cgf_tilted_mul`.
 
 - `bootstrapKernel n m : Kernel (Fin n → E) (Fin m → E)`, for `n > 0` the composite of Tau Ceti's
   `empiricalMeasureOfFintype : (Fin n → E) → ProbabilityMeasure E` with
-  `TauCeti.MeasureTheory.iidBlockKernel m`, through `Kernel.comap` and
+  `TauCeti.MeasureTheory.iidBlockKernel (Fin m)`, through `Kernel.comap` and
   `measurable_empiricalMeasureOfFintype`; for `n = 0` the zero kernel.
 - `bootstrapLaw n m R x = (bootstrapKernel n m x).map (R x)` is Mathlib's `Measure.map`, which
   uses a.e.-measurability; it is a probability law for `n > 0`.
@@ -1633,7 +1633,7 @@ Every result that is not listed in a layer belongs to the
   `x : κ → α` for a nonempty finite `κ`, as a `ProbabilityMeasure`),
   `measurable_empiricalMeasureOfFintype`, `empiricalMeasureOfFintype_eq_map_uniformOn` and
   `integral_empiricalMeasureOfFintype` (`TauCeti/Probability/Process/EmpiricalMeasure.lean`).
-- **Product kernels:** `TauCeti.MeasureTheory.iidBlockKernel m`, the Markov kernel
+- **Product kernels:** `TauCeti.MeasureTheory.iidBlockKernel (Fin m)`, the Markov kernel
   `ProbabilityMeasure α → (Fin m → α)` sending `P` to `Pᵐ`, with `iidBlockKernel_apply` and
   `measurable_probabilityMeasure_pi_const_toMeasure`
   (`TauCeti/MeasureTheory/Measure/ProductKernel.lean`).

@@ -1316,10 +1316,10 @@ Theorem B (3.2): `Q` a compact Hausdorff smooth manifold modelled on `E`, `n = d
 `TauCeti.SmoothEmbedding`s of the unit sphere `S^k ⊂ ℝ^(k+1)` and of a compact Hausdorff smooth
 manifold `Y` modelled on a space `F′` of dimension `n − k`, oriented, with
 `s(S^k) ∩ y(Y) = {s a} = {y b}`; transversality the equality of the sum of the tangent ranges
-`TauCeti.SmoothEmbedding.tangentRange` at `a` and at `b` with the whole tangent space of `Q`;
+`Manifold.IsImmersion.tangentRange` at `a` and at `b` with the whole tangent space of `Q`;
 `ℓ`-connectivity of `Y` path connectedness with `π_j(Y, b)` trivial for `1 ≤ j ≤ ℓ`; triviality of
 the normal bundle a linear Mathlib `Bundle.Trivialization` with base set all of `Y` and fibre
-`ℝ^k` of Tau Ceti's intrinsic normal bundle `TauCeti.SmoothEmbedding.NormalSpace`, with its
+`ℝ^k` of Tau Ceti's intrinsic normal bundle `Manifold.IsImmersion.NormalSpace`, with its
 quotient topology; `S` a compact Hausdorff smooth manifold modelled on `F′`, oriented, and
 `φ : S → T*Q` continuous with `π ∘ φ = y ∘ g` for a continuous `g : S → Y` with
 `g_*[S] = d[Y]`, `d ≠ 0`, in Mathlib's singular homology; and the hypersurface the regular level
@@ -1328,7 +1328,7 @@ quotient topology; `S` a compact Hausdorff smooth manifold modelled on `F′`, o
 DGFloer Layer 1 items 2 and 5, Layer 3, Layer 5 items 4–5, Layer 10 items 3–4, GeometricTopology
 Layer 1 (hypersurfaces, collars), AlgebraicTopology Stage 6, Tau Ceti
 `TauCeti.HomologicalOrientation`, `TauCeti.SmoothEmbedding`,
-`TauCeti.SmoothEmbedding.tangentRange`, `TauCeti.SmoothEmbedding.NormalSpace`,
+`Manifold.IsImmersion.tangentRange`, `Manifold.IsImmersion.NormalSpace`,
 `TauCeti.SmoothEmbedding.instTopologicalSpaceNormalBundle`,
 `TauCeti.CotangentBundle.symplecticForm`, `TauCeti.SmoothTwoForm.HasContractibleAlmostExistence`,
 `TauCeti.IsRegularValue`, Mathlib `Bundle.Trivialization`, `Bundle.Trivialization.IsLinear`,
@@ -1403,8 +1403,8 @@ SmoothBundlesConnections B1.4, B2.2 and B2.5; LieGroups Layer 2; Tau Ceti `TauCe
 `TauCeti.continuousOrthogonalToDiffSphere` (4.3),
 the fibre dilation and
 capacity statements of 4.5,
-`TauCeti.SmoothEmbedding`, `TauCeti.SmoothEmbedding.tangentRange`,
-`TauCeti.SmoothEmbedding.NormalSpace` and
+`TauCeti.SmoothEmbedding`, `Manifold.IsImmersion.tangentRange`,
+`Manifold.IsImmersion.NormalSpace` and
 `TauCeti.SmoothEmbedding.instTopologicalSpaceNormalBundle` (4.6); Mathlib
 `HomotopyGroup.Pi`, `Matrix.orthogonalGroup`, `Matrix.specialOrthogonalGroup`,
 `Matrix.unitaryGroup`, `LieGroup`, `Bundle.RiemannianBundle`, `IsContMDiffRiemannianBundle`,
@@ -1665,15 +1665,15 @@ target of this roadmap or of the named supplier, never a "native" API.
   evaluation at a point. It topologizes `Diff(M)` but proves no continuity of inversion; the
   topological-group structure of 4.3 is GeometricTopology Layer 3's.
 - `TauCeti.ComplexProjectiveSpace` and `TauCeti.QuaternionicProjectiveSpace` with their smooth
-  structures (`TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace.lean`, modelled on
+  structures (`TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean`, modelled on
   `𝓘(ℂ, Fin d → ℂ)`, and `TauCeti/Geometry/Manifold/Instances/QuaternionicProjectiveSpace.lean`,
   modelled on `𝓘(ℝ, Fin d → ℍ)`), and `IsManifold.restrictScalars`
   (`TauCeti/Geometry/Manifold/IsManifold/RestrictScalars.lean`), which makes the first a real
   manifold: the carriers of the projective statements of 4.5. 1.3 compares them with the
   designated projective carriers of ComplexKahlerGeometry K7.1 and GeneralizedCohomology G4.0b.
 - `TauCeti.SmoothEmbedding` (`TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean`), with
-  `TauCeti.SmoothEmbedding.tangentRange` and `TauCeti.SmoothEmbedding.NormalSpace`
-  (`TauCeti/Geometry/Manifold/SmoothEmbedding/NormalSpace/Basic.lean`): the range of the
+  `Manifold.IsImmersion.tangentRange` and `Manifold.IsImmersion.NormalSpace`
+  (`TauCeti/Geometry/Manifold/Immersion/NormalSpace/Basic.lean`): the range of the
   differential of an embedding at a point, and the intrinsic normal space, the ambient tangent
   space modulo that range, with no metric or complement; and
   `TauCeti.SmoothEmbedding.instTopologicalSpaceNormalBundle`
