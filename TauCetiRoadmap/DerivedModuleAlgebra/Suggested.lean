@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Algebra.Module.Injective.Envelope.Basic
-public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex
+public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.DerivedLimit
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Reduction
 public import TauCeti.AlgebraicTopology.SimplicialObject.AlexanderWhitney

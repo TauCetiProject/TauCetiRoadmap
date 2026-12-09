@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Geometry.Euclidean.Volume.OrthogonalGroup
-public import TauCeti.LinearAlgebra.OrthogonalGroup
+public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 
 /-!
@@ -285,7 +285,7 @@ def intrinsicVolume (j : ℕ) (K : Set (Eucl d)) : ℝ :=
 /-- Local copy of IntegralGeometryOfConvexBodies §4.1: the rotation of `ℝ^d` given by an
 orthogonal matrix. -/
 def rot (g : Matrix.orthogonalGroup (Fin d) ℝ) : Eucl d ≃ₗᵢ[ℝ] Eucl d :=
-  TauCeti.orthogonalGroupToLinearIsometryEquiv g
+  Matrix.UnitaryGroup.toLinearIsometryEquiv g
 
 /-- Local copy of IntegralGeometryOfConvexBodies §4.1: the **rotation-invariant probability** on
 the orthogonal group, Tau Ceti's Euclidean Haar measure divided by its total mass. -/
