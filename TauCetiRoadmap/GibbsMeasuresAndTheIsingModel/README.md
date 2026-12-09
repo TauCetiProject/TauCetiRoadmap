@@ -235,10 +235,11 @@ the existence argument along subsequences.
 - **Absolute summability** (`Potential.IsAbsSummable`): for each site `i`,
   `∑_{B ∋ i} ‖Φ_B‖∞ < ∞` (Friedli–Velenik, (6.25), p. 277), with `‖Φ_B‖∞` given by
   `Potential.supNorm`.
-- **Hamiltonian and Gibbs kernel** (`Potential.hamiltonian`, `gibbsKernel`): `H_Λ = ∑_{B ∩ Λ ≠ ∅}
-  Φ_B` and the Boltzmann weights `exp(−H_Λ(τ ω_{Λᶜ})) / Z_Λ(ω)` on the configurations `τ ω_{Λᶜ}`
-  equal to `ω` off `Λ` (Friedli–Velenik, (6.24), p. 277, and (6.30)–(6.31), p. 278). The
-  partition function is `partitionFunction` and the juxtaposition `τ ω_{Λᶜ}` is `juxt`.
+- **Hamiltonian and Gibbs kernel** (`Potential.hamiltonian`, `gibbsKernel`):
+  `H_Λ = ∑_{B ∩ Λ ≠ ∅} Φ_B` and the Boltzmann weights `exp(−H_Λ(τ ω_{Λᶜ})) / Z_Λ(ω)` on the
+  configurations `τ ω_{Λᶜ}` equal to `ω` off `Λ` (Friedli–Velenik, (6.24), p. 277, and
+  (6.30)–(6.31), p. 278). The partition function is `partitionFunction` and the juxtaposition
+  `τ ω_{Λᶜ}` is `juxt`.
 - **The Gibbsian specification** (`exists_specification_gibbsKernel`): for an absolutely
   summable potential there is a specification whose kernels are the Gibbs kernels. It is
   quasilocal, and its Gibbs measures are the measures that satisfy `IsGibbsFamily` for the
@@ -413,8 +414,9 @@ is an extreme invariant Gibbs measure, hence ergodic by DimerModelsAndLozengeTil
   there is exactly one Ising Gibbs measure if and only if `μ⁺ = μ⁻`, and `μ⁺ = μ⁻` if and only
   if `μ⁺(σ_0 = +1) = μ⁻(σ_0 = +1)` (Friedli–Velenik, Theorem 3.28, p. 111, for the limiting
   states, and (6.70), p. 308, for all Gibbs measures).
-- **Monotone in the field** (`plusState_magnetization_mono_continuousWithinAt`): `h ↦ μ⁺_h(σ_0 =
-  +1)` is nondecreasing and right-continuous (Friedli–Velenik, Lemma 3.31, item 1, p. 113).
+- **Monotone in the field** (`plusState_magnetization_mono_continuousWithinAt`):
+  `h ↦ μ⁺_h(σ_0 = +1)` is nondecreasing and right-continuous (Friedli–Velenik, Lemma 3.31,
+  item 1, p. 113).
 
 *Proof route.* By bracketing, `μ⁺ = μ⁻` pins every Gibbs measure on nondecreasing local
 functions, which determine the measure. For the magnetization, `μ⁺(n_A) ≥ μ⁻(n_A)` for every
@@ -562,6 +564,9 @@ Completion means:
 5. The zero-field phase diagram: uniqueness in `d = 1` and at high temperature, Peierls' estimate
    and spontaneous magnetization in `d = 2`, and the bounds on `β_c` (Layer 5).
 
+Many of these targets, or variants of them, are proved in a different setting in or4nge19's
+GibbsMeasure repository (*Prior formalization*), which an implementer may reuse or adapt.
+
 **Not owned here.**
 
 - Specifications, `Specification.IsGibbs`, the tail σ-algebra, its almost-sure equality with
@@ -675,13 +680,127 @@ follow it.
 
 ## Prior formalization
 
+Two related repositories follow Georgii's book. The map below is not prescriptive.
+
 - The GibbsMeasure project (Y. Dillies, M. Cipollina and contributors,
-  `github.com/YaelDillies/gibbs-measure`, Apache 2.0) formalizes, following Georgii's book,
-  consistent families, specifications on `S → E` with kernels `Kernel[cylinderEvents Λᶜ]`, the
-  independent specification, modifiers, and the Gibbs predicate through conditional expectations.
-  It has no existence theorem, extremal theory, Dobrushin criterion or Ising model.
-  DimerModelsAndLozengeTilings 4.5 records the correspondence of its shapes with the
+  `github.com/YaelDillies/gibbs-measure`, Apache 2.0) formalizes consistent families,
+  specifications on `S → E` with kernels `Kernel[cylinderEvents Λᶜ]`, the independent
+  specification, modifiers, and the Gibbs predicate through conditional expectations. Its main
+  branch at commit 8543dfa has no existence theorem, extremal theory, Dobrushin criterion or
+  Ising model. DimerModelsAndLozengeTilings 4.5 records the correspondence of its shapes with the
   `Specification` used here.
+- [GibbsMeasure](https://github.com/or4nge19/GibbsMeasure) by M. Cipollina (Apache-2.0, commit
+  5700da9, pinned to Lean 4.34.1 and its own Mathlib revision) is a GitHub fork of that
+  repository, extended through much of Georgii's book. It proves without `sorry` many targets
+  of Layers 1–5, or variants of them, listed below: no file under its `GibbsMeasure/` directory
+  contains `sorry` or an axiom, and its root module imports every such file. The Georgii numbers
+  below are those its docstrings give.
+
+The setting differs from this roadmap's. Configurations are functions `S → E` on a site type
+`S`, with that repository's specifications and an a priori measure on a general measurable
+state space; most results of Layers 1–3 assume `S` countable and some assume `E` standard
+Borel, which a finite discrete spin space satisfies. Extremality is membership in Mathlib's
+extreme points, with `ℝ≥0∞` scalars, of the set of Gibbs probability measures. The Ising model
+lives on any countable locally finite graph, with the lattice `ℤ^d` as one instance. Its spins
+are `Bool` with `true` the spin `+1`, the opposite of the Conventions here, and its plus state
+has all spins `true`. Its potential is `−J σ_i σ_j` on edges and `−h σ_i` on sites, and `β`
+multiplies both terms, so its field `h` at inverse temperature `β` is the field `βh` here.
+
+Proved there, by section of this roadmap:
+
+- 1.1, in `GibbsMeasure/Specification/Extremal.lean` and `ExtremeCorollaries.lean`: for Gibbs
+  measures `ν ≪ μ`, the density `dν/dμ` agrees `μ`-almost everywhere with a tail-measurable
+  function (ae_eq_tailMeasurable_of_forall_boundary), which is the first item with
+  `f = dν/dμ`; and the second item (eq_of_forall_measurableSet_tail_eq, Georgii (7.7)(c)).
+- 1.2, in the same files and `Specification/Structure.lean`: extremal if and only if
+  tail-trivial, in both directions (tailTrivial_of_mem_extremePoints_G,
+  mem_extremePoints_G_of_isTailTrivial); tail triviality if and only if the decorrelation of
+  the third item (forall_tail_measure_eq_zero_or_one_iff, Georgii (7.9)), which with the former
+  gives the third and fifth items; distinct extremal measures separated by a tail event
+  (exists_tail_eq_one_eq_zero_of_mem_extremePoints); and the prose target in the direction
+  from tail triviality to almost surely constant tail-measurable functions
+  (IsTailTrivial.ae_eq_const_of_measurable).
+- 1.3, in `Specification/LocalLimits.lean`, `GibbsKernel.lean` and `ExtremeDecomposition.lean`:
+  for an extremal measure and any exhaustion, almost-sure convergence of the kernel integrals of
+  each integrable function (tendsto_ae_integral_kernel_of_mem_extremePoints_G) and almost-sure
+  weak convergence of the kernels on a compact metrizable spin space
+  (ae_tendsto_finiteVolumeDistributions_weakly_of_mem_extremePoints_G, Georgii (7.12)); the
+  latter gives the first item, since cylinder events are clopen. Given one Gibbs measure, over a
+  standard Borel spin space, the decomposition in the kernel form of the second item: the
+  tail-measurable kernel gibbsKernel is a version of `μ(· | 𝓣)` for every Gibbs `μ` with Gibbs
+  values (isPAKernel_gibbsKernel, Georgii (7.25)) and extremal values `μ`-almost surely
+  (ae_mem_extremePoints_G_gibbsKernel). The uniqueness of the decomposing weight in the prose
+  target is exists_unique_weight_extremePoints (Georgii (7.26)).
+- 2.1, in `Specification/Existence.lean`, `InvariantExistence.lean` and
+  `ExtremeCorollaries.lean`: a local limit of the kernels of a quasilocal specification is Gibbs
+  (limitGibbs_subset_GP, Georgii (4.17)), and a Gibbs measure exists when the finite-volume
+  distributions are locally equicontinuous (exists_isLocalThermodynamicLimit_mem_GP, Georgii
+  (4.22)), which they are over a finite spin space (locallyEquicontinuous_of_finite). The two
+  together give the existence item. For a finite spin space the Gibbs measures are the closed
+  convex hull of the limiting Gibbs measures (setOf_mem_GP_eq_closure_convexCombosLimitGibbs,
+  Georgii (7.30)), the closed-hull half of the prose target.
+- 2.2, in `GibbsMeasure/Potential.lean`, `Potential/Summable.lean` and
+  `Potential/QuasilocalSpecification.lean`: potentials (Potential, IsPotential), absolute
+  summability (IsAbsolutelySummable with the norm normAt), the Hamiltonian (hamiltonian), the
+  Boltzmann factor (boltzmannFactor), the Gibbsian specification of an absolutely summable
+  potential over an a priori probability measure (gibbsSpecificationOfAbsolutelySummable), and
+  its quasilocality (isQuasilocal_gibbsSpecificationOfAbsolutelySummable). The negative control
+  for quasilocality in the Checks of Layer 2 is Georgii's Example (4.16)
+  (`Specification/NoGibbsMeasure.lean`, not_isQuasilocal_specification).
+- 3.1, in `Specification/Dobrushin.lean` and `DobrushinUniqueness.lean`: the interdependence
+  coefficient interdep (Georgii (8.5)) is the coefficient of 3.1, with the same half total
+  variation (unifDist); Dobrushin's condition IsDobrushin includes quasilocality; existence and
+  uniqueness under it (existsUnique_mem_GP_of_isDobrushin_of_standardBorel, Georgii (8.7)); the
+  oscillation bound at `β = 1` (interdep_gibbsSpecification_le); and the criterion
+  `|β| ∑_{A ∋ i} (|A| − 1) δ(Φ_A) < 2` (isDobrushin_gibbsSpecification, Georgii (8.8)), whose
+  hypothesis that of the high-temperature item implies.
+- 3.2, in `Specification/OneDimensionalUniqueness.lean`: the ratio criterion that the route of
+  3.2 derives from the bound `D` (subsingleton_G_of_isUniformlyDominated, Georgii (8.38)), and
+  uniqueness on `ℤ` when the oscillations of the sets spanning a site are summable uniformly in
+  the site (existsUnique_mem_GP_of_iSup_oscSpan_ne_top, Georgii (8.39)–(8.40)). That
+  hypothesis differs from the bound `D` of the first item and contains the finite-range item.
+  The negative control of the Checks of 3.2 is Georgii's Theorem (6.4) on `ℕ`
+  (`Model/InhomogeneousIsingChain.lean`, exists_G_isingChainSpecification_eq, exists_ne_mem_G).
+- 4.1, in `Model/IsingFKG.lean`, for `J ≥ 0` and `β ≥ 0`: monotonicity in the boundary
+  condition (stochasticallyLE_isingSpecification_of_le) and the plus kernel antitone in the
+  volume (stochasticallyLE_isingSpecification_plus), both as stochastic domination, through
+  Holley's inequality. The FKG inequality itself is not stated.
+- 4.2, in `Model/PlusPhase.lean`: the plus and minus states as limits along the net of finite
+  volumes (plusState, tendsto_plusState), Gibbs (plusState_mem_GP), shift-invariant on `ℤ^d`
+  (measurePreserving_shift_plusState), and the bracketing in the stronger form of stochastic
+  domination (stochasticallyLE_plusState, minusState_stochasticallyLE). The spin flip is proved
+  on `ℤ²` at zero field only (map_spinFlip_plusState). The extremality and ergodicity of the plus
+  state are not stated; tail triviality implies ergodicity in general
+  (`Specification/ErgodicGibbs.lean`, ergodicSMul_of_mem_trivialOn_tail, Georgii (14.9)).
+- 4.3, in `Model/LebowitzMartinLof.lean`, on `ℤ²` at zero field only: there is more than one
+  Gibbs measure if and only if the plus magnetization is positive
+  (nontrivial_GP_ising2D_iff_spontaneousMagnetisation_pos), through the bracketing and equality
+  of stochastically ordered measures with equal one-site marginals
+  (Measure.StochasticallyLE.eq_of_forall_apply_eq). The magnetization is proved monotone in `β`
+  by GKS (plusMag_mono), not in the field.
+- 5.1, in `Model/MarkovChain.lean` and `Model/CriticalTemperature.lean`: the one-dimensional
+  item for all real `J`, `h` and `β`, on the Hasse graph of `ℤ`, through Markov chains
+  (existsUnique_isGibbsMeasure_isingSpecification_hasse_int, Georgii (3.15)); and the
+  high-temperature item, with hypothesis `2d tanh|βJ| < 1` and any field
+  (existsUnique_mem_GP_isingSpecification_of_tanh_lt).
+- 5.2, in `Model/PeierlsEstimate.lean`, `SharpContours.lean` and `SharpPhaseTransition.lean`, on
+  `ℤ²` at zero field: the flip estimate `e^{−2β|∂D|}` for the event that every bond of the edge
+  boundary of a finite set `D` joins unequal spins
+  (isingSpecification_edgeBoundary_subset_discordant_le, Georgii (6.15)), a count of
+  `ℓ·3^{ℓ−1}` anchored circuits of length `ℓ` (card_anchoredCircuitFinset_le, Georgii (6.13)),
+  the plus kernel of the box `{−n, …, n}²` giving `σ_0 = −1` probability at most Georgii's
+  series `r'(β) = ∑_{ℓ ≥ 1} ℓ 3^{ℓ−1} e^{−2βℓ}` (isingSpecification_cube_eq_false_le'), and two
+  distinct shift-invariant Gibbs measures for `β ≥ log 3` (exists_two_shiftInvariant_gibbs_sharp,
+  Georgii (6.9)). The series `r'` is not the `δ` of 5.2, and the contours are handled by a mod-2
+  argument on edge boundaries rather than by the dual cycles of BernoulliPercolation.
+- 5.3, in `Model/SharpCriticalTemperature.lean`, on `ℤ²`: a critical inverse temperature defined
+  as the infimum of the non-uniqueness set (isingBetaC), with
+  `artanh(1/4) ≤ β_c ≤ log 3` (isingBetaC_mem_Icc_artanh). The bound `0.88` of 5.3 and the
+  case `d = 1` are not there.
+
+Uniqueness as boundary insensitivity (2.1) is not there either. Some targets of *Beyond this
+roadmap* are there: the GKS inequalities (`Model/GKSInequalities.lean`), the sharp threshold on `ℤ²`
+(ising_sharp_phase_transition) and the variational principle (Georgii (15.39)).
 
 ## References
 
@@ -697,4 +816,5 @@ follow it.
 - G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018. Chapter 4,
   §4.1 (pp. 59–60).
 - H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter, 2011: the reference
-  of the GibbsMeasure project; not cited for locators here.
+  of the GibbsMeasure repositories, whose numbering *Prior formalization* quotes; no target cites
+  it for a locator.
