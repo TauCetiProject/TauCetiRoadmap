@@ -1279,9 +1279,10 @@ displayed formula gives `0 ≤ g ≤ q − 1`; send the remaining variables to `
 - **unframed_count_Q_term.** at `v ∈ Q` with `Nv ≡ 1 (mod p)` and eigenvalues `α ≠ β`, `Frob_v` acts on
   `ad⁰ρ̄(1)` with eigenvalues `α/β`, `1`, `β/α`, so `h⁰(G_v, ad⁰ρ̄(1)) = 1`, which is the contribution
   `h¹(G_v, ad⁰ρ̄) − h⁰(G_v, ad⁰ρ̄)` by the local Euler characteristic and local duality.
-- **unframed_count_vs_gee.** for `F = ℚ`, Gee's framed count of 5.8 with `T = {p}` is also `q − 1`,
-  but over the local framed ring at `p`; the count here is over `𝒪`, and the two presentations are
-  not identified.
+- **unframed_count_vs_gee.** for `F = ℚ` and `S = T = {p}`, Gee's framed count of 5.8 is
+  `|Q_N| − 1` for the sets of size `r` of 5.7, and `r ≥ q`, because `H¹_{L^⊥}(G_{ℚ,{p}}, ad⁰ρ̄(1))`
+  lies in `H¹(G_{ℚ,{p}}, ad⁰ρ̄(1))`; that count is over the local framed ring at `p`, the count here
+  is over `𝒪`, and the two presentations are not identified.
 
 ### Examples
 
@@ -2033,8 +2034,10 @@ write `θ^c(δ) = θ(γ₀δγ₀⁻¹)`; then `θ̄·θ̄^c = µ̄|_Δ`. Let `R
 and every local problem unrestricted, and `θ^univ : Δ → Rˣ` its universal character. For `v ∈ S_p` let
 `I_ṽ` be the maximal pro-`p` quotient of the image of the inertia subgroup of `G_{F_ṽ}` in
 `G_{F_ṽ}^{ab}` (the group `I^{ab}_{F_ṽ}(p)`), put `Y = ∏_{v∈S_p} I_ṽ` and `Λ₁ = 𝒪⟦Y⟧`, and make `R` a
-`Λ₁`-algebra by `[σ] ↦ θ^univ(σ)·[θ̄(σ)]⁻¹` for `σ ∈ I_ṽ`, where `θ^univ` is restricted along `ι_ṽ` and
-`[ ]` is the Teichmüller lift. This is the normalization of the inertia characters of
+`Λ₁`-algebra as follows, with `θ^univ` and `θ̄` restricted along `ι_ṽ` and `[ ]` the Teichmüller lift:
+for `σ` in the inertia subgroup of `G_{F_ṽ}`, `θ^univ(σ)·[θ̄(σ)]⁻¹` lies in `1 + 𝔪_R` and depends only on
+the image of `σ` in `I_ṽ`, and the structure map `Λ₁ → R` sends that image, a group element of `Y`,
+to it. This is the normalization of the inertia characters of
 LocalGaloisDeformationRings §1.3: the Teichmüller lift of the residual character times a pro-`p`
 factor. Then:
 
@@ -2071,12 +2074,12 @@ places above `Σ` factors through `Γ`, which gives the last assertion.
 
 (3) `R/λR` is finite over `k⟦Y⟧`, whose dimension is the `ℤ_p`-rank of `Y`. The local Artin map
 carries `𝒪_{F_ṽ}ˣ` onto the image of inertia in `G_{F_ṽ}^{ab}` (ClassFieldTheory Layer 7), so `I_ṽ`
-is a quotient of `1 + 𝔪_{F_ṽ}`, the maximal pro-`p` quotient of `𝒪_{F_ṽ}ˣ`. The `ℤ_p`-rank of `1 +
-𝔪_{F_ṽ}` is `[F_ṽ : ℚ_p]`: for an integer `i > e_ṽ/(p − 1)`, `e_ṽ` the absolute ramification index,
-Tau Ceti's `TauCeti.deepUnitExpLogEquiv` and `TauCeti.deepUnitEquivPiPadicInt` (the `p`-adic
-logarithm and exponential on deep units) give `1 + 𝔪_{F_ṽ}^i ≅ 𝔪_{F_ṽ}^i ≅ ℤ_p^{[F_ṽ:ℚ_p]}`, and `1
-+ 𝔪_{F_ṽ}^i` is open, hence of finite index, in the compact group `1 + 𝔪_{F_ṽ}`. Each `v ∈ S_p`
-splits in `F`, so `F_ṽ = F⁺_v`, and `Σ_{v∈S_p} [F⁺_v : ℚ_p] = [F⁺ : ℚ]`.
+is a quotient of `1 + 𝔪_{F_ṽ}`, the maximal pro-`p` quotient of `𝒪_{F_ṽ}ˣ`. The `ℤ_p`-rank of
+`1 + 𝔪_{F_ṽ}` is `[F_ṽ : ℚ_p]`: for an integer `i > e_ṽ/(p − 1)`, `e_ṽ` the absolute ramification
+index, Tau Ceti's `TauCeti.deepUnitExpLogEquiv` and `TauCeti.deepUnitEquivPiPadicInt` (the `p`-adic
+logarithm and exponential on deep units) give `1 + 𝔪_{F_ṽ}^i ≅ 𝔪_{F_ṽ}^i ≅ ℤ_p^{[F_ṽ:ℚ_p]}`, and
+`1 + 𝔪_{F_ṽ}^i` is open, hence of finite index, in the compact group `1 + 𝔪_{F_ṽ}`. Each
+`v ∈ S_p` splits in `F`, so `F_ṽ = F⁺_v`, and `Σ_{v∈S_p} [F⁺_v : ℚ_p] = [F⁺ : ℚ]`.
 
 The API:
 
@@ -2101,8 +2104,9 @@ ClassFieldTheory Layers 7, 11 and 12; GlobalNumberFields Layers 2 and 7; Tau Cet
   swapping the factors. Then `X ≅ ℤ₅`, `Y → X` is onto and `R ≅ Λ₁`. The ring `𝒪⟦Δ^{ab}(5)⟧` of all
   characters lifting `θ̄` has special fibre of dimension `2`, so it is not finite over `Λ₁`, whose
   special fibre has dimension `1`.
-- **rankOne_teichmuller.** if `θ̄|_{I_ṽ}` is nontrivial, `σ ↦ θ^univ(σ)` does not take values in
-  `1 + 𝔪_R` on inertia and does not factor through `I_ṽ`; dividing by `[θ̄(σ)]` makes it do so.
+- **rankOne_teichmuller.** if `θ̄` restricted to the inertia subgroup of `G_{F_ṽ}` is nontrivial,
+  `σ ↦ θ^univ(σ)` does not take values in `1 + 𝔪_R` on inertia and does not factor through `I_ṽ`;
+  dividing by `[θ̄(σ)]` makes it do so.
 
 ### Examples
 
@@ -2142,9 +2146,10 @@ Target 8.8 also uses ClassFieldTheory Layers 7, 11 and 12 and GlobalNumberFields
   from 6.7, and its point construction and local-condition detection from 6.8. Each consumer
   supplies its arithmetic Hecke realization and the point representations.
 - **GL2ModularityLiftingPartII** uses 5.13 for the Taylor–Wiles sets of its rational weight-one and
-  imaginary-quadratic problems (its §§6.1 and 6.5); 5.14 states the presentations in `q − 1`
-  variables those sections need in terms of the local tangent dimensions `δ_v`, which are that
-  roadmap's own input.
+  imaginary-quadratic problems (its §§6.1 and 6.5); 5.14 states the tangent formula and the
+  presentations in `q − 1` variables that those sections need, in terms of the local defects
+  `δ_v = dim_k L_v − h⁰(G_v, ad⁰ρ̄)`. The values of `Σ_{v∈S} δ_v` for its local problems are not
+  stated in this roadmap (5.14).
 - **PotentialAutomorphyInfrastructurePartII** uses 8.8 for the rank-one blocks of its bound on the
   reducible locus (its §8.12).
 
@@ -2390,6 +2395,14 @@ named sections.
   `of`. For profinite `Γ` and compact adic `𝒪`, use its inverse-limit topology. This is the carrier
   denoted `𝒪⟦Γ⟧`; the universal character property is the deformation-theoretic target of
   LocalGaloisDeformationRings §F.2.4.
+- `TauCeti.NumberTheory.LocalField.DeepUnits.Basic` supplies `TauCeti.deepUnitExpLogEquiv`: for a
+  finite extension `K` of `ℚ_p` with absolute ramification index `e` and a depth `i` with
+  `(p − 1)i > e`, the `p`-adic logarithm is an isomorphism of topological groups from
+  `1 + 𝔪_K^i` onto the additive group `𝔪_K^i`, with inverse the exponential.
+  `TauCeti.NumberTheory.LocalField.DeepUnits.Coordinates` supplies
+  `TauCeti.deepUnitEquivPiPadicInt`, its composite with the coordinates of a `ℤ_p`-basis of
+  `𝔪_K^i`, an isomorphism of topological `ℤ_p`-modules onto `ℤ_p^ι`. Target 8.8 uses them for the
+  `ℤ_p`-rank of the local units.
 
 ### From TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants
 
@@ -2414,10 +2427,13 @@ quotient construction itself is not rebuilt.
 
 Target 8.8 uses ClassFieldTheory Layer 7 (the local Artin map on units and inertia, and conductor
 exponents through the upper ramification filtration) and Layers 11–12 (the global Artin map and its
-local factors), with the ray class groups of GlobalNumberFields Layers 2 and 7 and their finiteness,
-to bound abelian pro-`p` extensions with tame ramification at finitely many places. The rank of the
-local units comes from Tau Ceti's `TauCeti.deepUnitExpLogEquiv` and
-`TauCeti.deepUnitEquivPiPadicInt`.
+local factors), with the ray class groups of GlobalNumberFields (below), to bound abelian pro-`p`
+extensions with tame ramification at finitely many places.
+
+### From TauCetiRoadmap.GlobalNumberFields
+
+Target 8.8 uses the ray class group of a modulus and its finiteness (GlobalNumberFields Layer 2) and
+the surjection of Layer 7 from the idele class group onto it, whose kernel is the ray subgroup.
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations, ArithmeticGaloisDuality and SelmerIwasawaCohomology
 
