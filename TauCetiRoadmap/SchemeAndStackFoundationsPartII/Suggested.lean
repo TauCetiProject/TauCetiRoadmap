@@ -5,7 +5,7 @@ public import TauCeti.Algebra.AlgebraicGroup.Fppf.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteLocallyFree
 
 /-!
-# Scheme and stack foundations, part II — flat cohomology: target signatures
+# Flat cohomology of henselian and complete rings: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
 and Tau Ceti, the headline theorems of the roadmap that are statable at the pins, each with
