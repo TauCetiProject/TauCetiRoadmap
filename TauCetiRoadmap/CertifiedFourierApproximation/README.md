@@ -1,23 +1,29 @@
 # Roadmap: certified Fourier approximation
 
-**Summary.** This roadmap builds quantitative estimates for Fourier expansions and transports
-finite numerical enclosures to exact coefficients. Its targets are coefficient
-bounds, uniform truncation errors, bounds for extracting coefficients from samples,
-and conditional error bars for coordinates in a specified finite family. Every
-output is a theorem with explicit analytic and algebraic hypotheses.
+**Summary.** For a function differentiable on a disk and continuous on its
+closure, a boundary bound M yields the uniform Taylor remainder
+`M(r/ρ)^N/(1-r/ρ)` on the smaller radius-r disk. Existing alias and residual
+theorems then supply geometric sample errors and conditional coefficient
+enclosures `δ/(1-η)` when the induced-norm defect satisfies η<1. The new
+targets are these quantitative transports and explicit complex/real norm
+adapters; exact function-space membership and existence are independent inputs.
 
 ## Conventions
 
 Write `e(z) = exp(2π i z)`. The period `w` is positive. For `τ = x + iy`,
 `q = e(τ/w)` and `|q| = exp(-2π y/w)`. A real scalar shift is written
 `e(α τ/w)`; it is never implemented by selecting a branch of `q^α`.
-The present scalar estimates do not describe Jordan logarithmic expansions.
+Nonsemisimple translation expansions with polynomial factors in τ multiplying shifted exponentials require the separate logarithmic-expansion supplier; these scalar real-shift estimates assume the displayed factorization.
 
-For a holomorphic function `H` on a neighborhood of the closed disk of radius
-`ρ > 0`, let `a_n = H^(n)(0)/n!` and let `M ≥ 0` satisfy `|H(z)| ≤ M`
-on `|z| = ρ`. Cauchy's coefficient estimate gives `|a_n| ≤ M ρ^(-n)`.
-We require a neighborhood of the closed disk, rather than merely holomorphy on
-the open disk, whenever the boundary integral at radius `ρ` is used.
+Let ρ>0 and assume `DiffContOnCl ℂ H (Metric.ball 0 ρ)`: H is complex
+differentiable on the open disk and continuous on its closure. Write
+`a_n=iteratedDeriv n H 0/n!`, as in DLMF (1.9.48), and supply M≥0 bounding
+|H| on the radius-ρ sphere. The native
+`Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` gives
+`|a_n|≤Mρ^(-n)` after division by the positive factorial. Taylor/Cauchy
+interfaces identify the series with H inside the disk (DLMF (1.9.31)).
+A holomorphic neighborhood of the closed disk is a sufficient stronger
+hypothesis, not a requirement of this estimate.
 
 For finite complex vectors use `|v|∞ = max_j |v_j|`, with the empty maximum
 equal to zero. For complex matrices use the induced row norm
@@ -33,14 +39,22 @@ For an interval-integrable complex function `g` on `[0,w]`, set
 
 `|c_n| ≤ w⁻¹ ∫₀ʷ |g(x)| dx`.
 
-If `|g(x)| ≤ B` almost everywhere on the interval, with `B ≥ 0`, conclude
-`|c_n| ≤ B`. A continuous function on this compact interval admits such a
-bound; the theorem does not convert compactness into an executable rational
-upper bound. A rational checker input must include a proof of its proposed bound.
-Route: the norm-of-integral inequality and `|e(-nx/w)| = 1`; use
-`fourierCoeffOn` at endpoints `0,w`, keeping its normalization explicit.
+An almost-everywhere bound `|g(x)|≤B`, B≥0, gives `|c_n|≤B` through
+this L¹ estimate. Identify c_n with `AddCircle.fourierCoeffOn` at endpoints
+0,w via `AddCircle.fourierCoeffOn_eq_integral`, retaining the normalization
+of DLMF §1.8(i). The L¹ and AE statements are the new adapters.
 
-*Needs:* Mathlib interval integration, norm-of-integral inequality, complex exponential modulus; `fourierCoeffOn` on `[0,w]`.
+For a pointwise bound on `(0,w]`, directly consume the already native
+`TauCeti.norm_fourierCoeffOn_le`; do not prove it again. A continuous function
+on the compact interval admits a finite bound. A proposed rational B still
+requires a proof that it bounds the actual function.
+
+*Needs:* Mathlib interval integration and norm-of-integral inequality;
+`AddCircle.fourierCoeffOn_eq_integral`; `TauCeti.norm_fourierCoeffOn_le` for
+the pointwise specialization.
+
+**Check.** An interval containing a coefficient does not establish its
+integrality or provide an executable bound from compactness alone.
 
 ### 1.2 Uniform geometric truncation
 
@@ -61,7 +75,7 @@ the first `N` terms is bounded by
 Derive this bound from the differentiated geometric majorant, rather than
 inferring it from uniform convergence of the undifferentiated series.
 
-*Needs:* Mathlib Cauchy integral formula, Taylor power series, norm-of-sum inequalities and geometric-series summation.
+*Needs:* `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`; Mathlib Cauchy/Taylor identities, norm-of-sum inequalities and geometric-series summation.
 
 ### 1.3 Shift and finite principal part
 
@@ -71,7 +85,7 @@ Put `Cα = exp(max(-2παy₀/w,-2παy₁/w))`. Prove the uniform tail bound
 `Cα M (r/ρ)^N/(1-r/ρ)` after the first `N` terms. For `α ≥ 0` this factor
 is `exp(-2παy₀/w)`. A finite principal part is supplied exactly and subtracted
 before applying the disk estimate; no bound on omitted negative coefficients
-is silently assumed. The real-period slice is compact; the whole unbounded
+is silently assumed. The closed rectangle `0≤Re τ≤w`, `y₀≤Im τ≤y₁` is compact; the modulus of the displayed shifted factor is w-periodic in Re τ, so its bound extends to other real periods; the whole unbounded
 upper half-plane is not compact, and negative shifts require a separate bound
 there.
 
@@ -81,22 +95,43 @@ The factorization is a hypothesis, or an output consumed from an exact expansion
 
 ## Layer 2: coefficient extraction from perturbed samples
 
-### 2.1 Disk-series aliasing
+### 2.1 Geometric alias-error bound for disk series
 
-Take `N ≥ 1`, `0 < r < ρ`, `ζ = e(1/N)` and samples `g_j = H(rζ^j)`,
-for `0 ≤ j < N`. Define `d_k = N⁻¹ Σ_j g_j ζ^(-jk)`, for `0 ≤ k < N`.
-Prove the absolute-convergence alias identity
+Take `N >= 1`, `0 < r < rho`, `zeta=e(1/N)` and samples
+`g_j=H(r*zeta^j)`, for `0 <= j < N`. Set
+`d_k=N^-1 sum_j g_j*zeta^(-j*k)`, with `0 <= k < N`.
+Use the period-2pi function `f(x)=H(r*exp(i*x))` and the unit-disc
+rescaling `H_r(z)=H(r*z)`. Since r<rho, H_r is holomorphic on the unit
+disc and continuous on its closure. The native boundary-coefficient theorems
+give `c_n(f)=a_n*r^n` for n>=0 and `c_n(f)=0` for n<0, after the explicit
+AddCircle/interval coefficient conversion. Cauchy's estimate and r/rho<1
+prove absolute summability of these coefficients.
 
-`d_k = Σ_{ℓ≥0} a_{k+ℓN} r^(k+ℓN)`.
+Consume FastAndNonequispacedFourierTransforms §5.1's owned
+`hasSum_sampleDFT_and_norm_sub_le`. Its normalization gives
+`sampleDFT N f k=d_k`; with 0<=k<N, every k+ell*N for ell<0 is negative.
+The supplied identity and alias-sum error therefore specialize to
 
-The route is to interchange an absolutely summable series with a finite sum
-and apply the existing character orthogonality: the inner average is one when
-`n ≡ k (mod N)` and zero otherwise. This is a disk-power-series consumer of
-the existing DFT, not a second generic DFT theorem. Therefore
+`d_k=sum_(ell>=0) a_(k+ell*N)*r^(k+ell*N)`,
 
-`|d_k - a_k r^k| ≤ M (r/ρ)^(k+N)/(1-(r/ρ)^N)`.
+`norm(d_k-a_k*r^k) <= sum_(ell>=1) norm(a_(k+ell*N))*r^(k+ell*N)`.
 
-*Needs:* §1.2; SamplingAndDiscreteFourierAnalysis §1.1; Mathlib `ZMod.dft_apply`, `ZMod.dft_dft` and finite-character orthogonality.
+The new target is the geometric estimate of this existing error sum:
+
+`norm(d_k-a_k*r^k) <= M*(r/rho)^(k+N)/(1-(r/rho)^N)`.
+
+Prove it by Cauchy's coefficient bound followed by summing the geometric
+sequence with ratio (r/rho)^N<1. Do not reprove the generic alias identity,
+alias-sum inequality or DFT orthogonality in this roadmap.
+
+*Needs:* §1.2 and Cauchy's coefficient estimate;
+FastAndNonequispacedFourierTransforms §5.1;
+TauCeti `DiffContOnCl.fourierCoeffOn_circleMap_eq_of_hasSum` and
+`DiffContOnCl.fourierCoeff_comp_toCircle_eq_zero`, including unit-disc
+rescaling and AddCircle coefficient conversion;
+SamplingAndDiscreteFourierAnalysis Conventions for the unnormalized negative-
+exponent DFT and its explicit N⁻¹ transport, and Mathlib `ZMod.dft_apply` for that normalization;
+finite integer/natural reindexing and geometric-series summation.
 
 ### 2.2 Perturbed samples
 
@@ -120,55 +155,75 @@ height factor: for real α, `|g̃_j-g_j| ≤ exp(2παy/w)|f̃(τ_j)-f(τ_j)|`. 
 
 ### 3.1 Realification with explicit constants
 
-For `A = X+iY`, define its real block matrix
-`Aᴿ = [[X,-Y],[Y,X]]` acting on `vᴿ = (Re v, Im v)`. Prove compatibility
-with multiplication and matrix-vector products. With ordinary real coordinate
-infinity norms, prove
+Use the native `Matrix.realify`. For A=X+iY its existing block matrix is
+`Aᴿ=[[X,-Y],[Y,X]]` on the corresponding sum indices. Consume
+`Matrix.realify_mul`, `Matrix.realify_one`, `Matrix.realify_add` and
+`Matrix.realifyAlgHom`. Their construction and multiplicativity are already
+proved. The remaining targets are the full matrix-vector adapter for
+`vᴿ=(Re v,Im v)` and the explicit induced-norm comparisons:
 
-`|vᴿ|∞ ≤ |v|∞ ≤ √2 |vᴿ|∞`,
+`|vᴿ|∞≤|v|∞≤√2|vᴿ|∞`,
 
-`|A|∞ ≤ |Aᴿ|∞ = max_i Σ_j (|X_ij|+|Y_ij|) ≤ √2 |A|∞`.
+`|A|∞≤|Aᴿ|∞=max_i Σ_j(|X_ij|+|Y_ij|)≤√2|A|∞`.
 
-The right-hand real matrix norm is directly suitable for the real residual
-supplier; replacing it with an entrywise bound without the row sum is invalid.
-These are finite inequalities from `|Re z|,|Im z| ≤ |z|` and
-`|z| ≤ |Re z|+|Im z| ≤ √2|z|`, plus block multiplication. They own the
-complex-to-real transport, not a duplicate generic Neumann theorem.
+Use finite scalar norm inequalities and the native block formula. The native
+`dotProduct_realify_mulVec` is a quadratic-form identity, not this entire
+vector adapter. Neither an entrywise maximum nor a Euclidean operator norm
+may replace the induced row-sum norm. Empty index types are included.
 
-*Needs:* Mathlib finite matrices and complex real/imaginary arithmetic; IntervalArithmeticAndVerifiedEnclosures §5.1 induced infinity norm conventions.
+*Needs:* native `Matrix.realify` and its named algebra laws; Mathlib complex
+real/imaginary norm inequalities and finite sums; induced infinity norms.
+
+**Check.** A row with two unit entries has row-sum norm 2, even though its
+entrywise maximum is 1.
 
 ### 3.2 Perturbation inputs and coefficient enclosure
 
-Let `A,b,c̃` be a square realified system of dimension `2m`, and suppose an
-**exact** vector `c` satisfies `Ac=b`. Supply rational matrices and vectors
-`A₀,b₀,R,c̃`, and proved nonnegative bounds `a,β,η₀,δ₀,s` with
+For a square complex system let an exact vector c satisfy Ac=b. Supply
+exact approximations A₀,b₀,R,c̃ and nonnegative bounds a,β,η₀,δ₀,s in the
+complex infinity vector and induced row-sum matrix norms:
 
-`|A-A₀|∞ ≤ a`, `|b-b₀|∞ ≤ β`, `|I-RA₀|∞ ≤ η₀`,
-`|R(b₀-A₀c̃)|∞ ≤ δ₀`, and `|R|∞ ≤ s`.
+`|A-A₀|∞≤a`, `|b-b₀|∞≤β`, `|I-RA₀|∞≤η₀`,
+`|R(b₀-A₀c̃)|∞≤δ₀`, `|R|∞≤s`.
 
-Set `η = η₀+sa` and `δ = δ₀+s(β+a|c̃|∞)`. When `η < 1`, prove
-`|I-RA|∞ ≤ η`, `|R(b-Ac̃)|∞ ≤ δ`. Consume the exact real residual theorem
-of IntervalArithmeticAndVerifiedEnclosures §5.1 to conclude
+Put `η=η₀+sa`, `δ=δ₀+s(β+a|c̃|∞)`. Triangle and product bounds give
+`|I-RA|∞≤η` and `|R(b-Ac̃)|∞≤δ` without any contraction assumption.
+If additionally η<1, the native
+`Matrix.norm_sub_le_of_norm_one_sub_mul_lt_one` gives
 
-`|c-c̃|∞ ≤ δ/(1-η)`.
+`|c-c̃|∞≤δ/(1-η)`.
 
-For complex coordinates the disk radius is at most `√2 δ/(1-η)`; individual
-real and imaginary coordinate intervals have radius `δ/(1-η)`. Rational
-certificates may use a proved rational upper bound for `√2`. Rational matrix
-arithmetic is exact; the analytic inequalities supplying `a,β` come from
-Layers 1–2 and independently verified input enclosures.
+Equivalently use `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` for the
+unique finite-system solution A⁻¹b. Both native theorems apply directly over
+ℂ with `open scoped Matrix.Norms.Operator`; this complex disk radius needs
+no √2. Rump Theorem 10.2, p.339, is the residual principle cited by
+IntervalArithmeticAndVerifiedEnclosures §5.1; its matrix norm must be
+compatible with the vector norm.
 
-The theorem is conditional on `Ac=b`. The square residual test does establish
-that the finite system has a unique solution, but does not establish that this
-solution parametrizes a holomorphic function in a prescribed function space.
+Alternatively real rational data may enclose A.realify in ordinary real
+coordinate norms. That route has its own η_R,δ_R and real/imaginary errors
+`δ_R/(1-η_R)`; §3.1 then gives a complex disk radius
+`√2 δ_R/(1-η_R)`. These realified and complex certificate data are not
+interchangeable. Analytic a,β bounds require Layers 1–2 or independently
+proved input enclosures, not a nominal floating-point residual.
 
-*Needs:* §3.1; finite induced-norm triangle and submultiplicativity inequalities; IntervalArithmeticAndVerifiedEnclosures §5.1.
+Both conclusions transport an already exact equation. Unique solvability
+of the finite square system does not prove that its solution is a holomorphic
+function with prescribed transformation laws.
+
+*Needs:* native `TauCeti/Analysis/Matrix/ApproximateInverse.lean` and the two
+named residual theorems; induced-norm triangle/product inequalities;
+§3.1 only for the optional realified route.
+
+**Check.** If η≥1, the strict enclosure hypothesis fails and no enclosure or
+singularity conclusion follows. In positive dimension A=0 cannot have actual
+defect <1; the empty finite system is a separate trivial case.
 
 ### 3.3 Injectivity, dimension, and existence are separate outputs
 
 Let `V` be an independently defined complex vector space of functions, `S`
 a linear finite coefficient or sample map, and `u₁,…,u_m ∈ V` an exact family.
-If `S : V →ₗ[ℂ] ℂ^d` is injective, first infer `FiniteDimensional ℂ V` from the finite-dimensional target, then prove `finrank ℂ V ≤ d`.
+If `S : V →ₗ[ℂ] ℂ^d` is injective, consume `FiniteDimensional.of_injective` and `LinearMap.finrank_le_finrank_of_injective` to obtain `FiniteDimensional ℂ V` and `finrank ℂ V≤d`. These are native linear-algebra consequences; the global contraction and family comparison below are the new adapters.
 For the family choose m specified linear functionals, for example m selected rows of S; their values on `u₁,…,u_m` form the exact m-by-m matrix. An injective square evaluation matrix proves linear independence
 of that family. It does not prove that the family spans `V` unless the
 dimension upper bound `finrank ℂ V ≤ m` is independently supplied.
@@ -184,13 +239,13 @@ finite Fourier truncation or approximately satisfied transformation equation
 certifies membership. To assert a spanning family, supply membership, the
 dimension bound, and independence explicitly.
 
-*Needs:* Mathlib finite-dimensional linear algebra, including finite-dimensionality of an injective domain and rank monotonicity; §3.2 for a certified square family matrix; the stated normed-space and global contraction hypotheses for reconstruction.
+*Needs:* Mathlib finite-dimensional linear algebra, including `FiniteDimensional.of_injective` and `LinearMap.finrank_le_finrank_of_injective`; §3.2 for a certified square family matrix; the stated normed-space and global contraction hypotheses for reconstruction.
 
 ## Dependency DAG and checks
 
 Build 1.1 from interval integration, and 1.2 from Cauchy/Taylor and geometric
-series. Then `1.2 → 1.3` and `1.2 + existing DFT → Layer 2`. Independently
-build `3.1 → 3.2`, with the existing real residual theorem entering only 3.2.
+series. Then `1.2 → 1.3` and `native boundary coefficients + 1.2 + FastAndNonequispacedFourierTransforms §5.1 → 2.1 → 2.2 → 2.3`. Independently
+build native-realification norm adapters in 3.1. Native approximate inverse plus perturbation inputs feeds direct-complex 3.2 independently of 3.1; only the realified alternative consumes 3.1.
 Layers 1–2 can supply the analytic perturbation inputs to 3.2. Section 3.3
 consumes exact linear algebra and a separately proved injectivity hypothesis;
 no existence or dimension assertion is fed back into an analytic estimate.
@@ -203,19 +258,19 @@ no existence or dimension assertion is fed back into an analytic estimate.
   finite DFT recovers all coefficients exactly fails.
 - Consume the exact native level-one `E₄` and `Δ` objects for examples, whose
   first coefficients are `E₄=1+240q+2160q²+…` and `Δ=q-24q²+252q³+…`.
-  A source-checked bound on a chosen `ρ` circle remains required for numerical
+  A proved bound on a chosen `ρ` circle remains required for numerical
   tail estimates. The identity `Δ=η²⁴` must be supplied by the exact eta-product
   theorem before using an eta-product evaluator; numerical agreement is not
   the identity. Other eta powers require their own exact multiplier and weight
   hypotheses and are not assumed to be native integral-weight scalar forms.
-- The inspected Tau Ceti `LevelOne/E4Discriminant.lean` declares
-  `linearIndepOn_E₄_pow_mul_discriminant_pow` and
-  `existsUnique_finsupp_E₄_discriminant` for fixed weight `k` with `4 ∣ k`.
-  These are exact supplied membership/spanning examples, not conclusions of
-  this checker and not a general theorem about arbitrary weights.
-- `A₀=I`, `R=I`, `a=0`, `η₀=0`: 3.2 gives the residual error directly.
-  `A=0` cannot pass a genuine `|I-RA| < 1` certificate. If `η ≥ 1`, the
-  checker yields **no certificate**; it does not conclude singularity.
+- `ModularForm.linearIndepOn_E₄_pow_mul_discriminant_pow` gives independence
+  for every integer weight k. Only
+  `ModularForm.existsUnique_finsupp_E₄_discriminant` assumes `4∣k` to supply
+  the unique expansion of every level-one form of that weight. These native
+  examples are independent of the numerical bounds.
+- `A₀=I`, R=I, a=η₀=0 gives the residual enclosure directly. If η≥1,
+  the strict hypothesis fails; it does not conclude singularity.
+
 - Duplicate candidate columns fail independence. Too few samples or a rank
   deficit cannot certify a spanning family. A nonzero analytic function
   `q^N` sharing the first `N` coefficients with zero is a negative control
@@ -225,14 +280,17 @@ no existence or dimension assertion is fed back into an analytic estimate.
 
 | Supplier | Exact contract consumed here | Boundary |
 | --- | --- | --- |
-| Mathlib `Analysis/Fourier/AddCircle.lean`, as recorded in SamplingAndDiscreteFourierAnalysis's supplier contracts | `fourierCoeffOn`, the normalized period integral; Fourier series convergence in `L²` | `L²` convergence alone gives neither pointwise nor uniform tail bounds |
-| Mathlib `Analysis/Fourier/ZMod.lean`, as recorded in that same roadmap | `ZMod.dft_apply`, `ZMod.dft_dft`, with the negative-exponent unnormalized DFT | Generic DFT inversion/orthogonality remains with its existing owner |
-| SamplingAndDiscreteFourierAnalysis, Conventions and Layer 1 | The DFT convention and finite Fourier identities | Its real-line aliasing Layer 5 is not the disk-series sample extraction estimate below |
-| IntervalArithmeticAndVerifiedEnclosures §5.1 | For square real matrices in an induced norm, `|I-RA| < 1` implies invertibility and `|A⁻¹b-c̃| ≤ |R(b-Ac̃)|/(1-|I-RA|)` | Generic residual, Neumann, interval arithmetic and interval-family existence theorems remain there |
-| QSeriesPartitionsAndMockModularForms §§8.1, 8.4a | Bundled automorphic carriers and the fixed-cusp expansion conventions | No automorphic carrier or logarithmic Fourier decomposition is redefined here |
-| ModularFormsPartII §7.3 | Its specified semisimple vector-valued carrier, allowing zero and nonspanning values | Carrier membership and spanning are independent of numerical estimates |
+| Mathlib `Analysis/Fourier/AddCircle.lean`, as recorded in SamplingAndDiscreteFourierAnalysis's supplier contracts | `AddCircle.fourierCoeffOn`, the normalized period integral; Fourier series convergence in `L²` | `L²` convergence alone gives neither pointwise nor uniform tail bounds |
+| Mathlib `Analysis/Fourier/ZMod.lean`, as recorded in that same roadmap | `ZMod.dft_apply`, with the negative-exponent unnormalized DFT | Generic DFT inversion/orthogonality remains with its existing owner |
+| SamplingAndDiscreteFourierAnalysis, Conventions | Negative-exponent native DFT convention and the explicit N⁻¹ normalization | Parseval/inversion is not a prerequisite of the geometric alias bound |
+| FastAndNonequispacedFourierTransforms §5.1 | Owned alias identity and alias-sum error for continuous 2π-periodic functions with absolutely summable coefficients | Only the Cauchy/geometric error specialization is new here; the supplier is an existing roadmap target |
+| TauCeti `Analysis/Complex/PowerSeries/FourierCoeff.lean` | Native unit-disc coefficient identity and negative-frequency vanishing | Exact rescaling and AddCircle coefficient conversion precede the alias supplier |
+| TauCeti FourierCoeffOn, Matrix/Realify and Matrix/ApproximateInverse | Native pointwise coefficient bound, realification algebra and induced-norm residual-inverse theorems | New targets only transport their analytic/numerical inputs and norms |
+| IntervalArithmeticAndVerifiedEnclosures §5.1 | For square matrices over a normed field in an induced norm, `|I-RA| < 1` implies invertibility and `|A⁻¹b-c̃| ≤ |R(b-Ac̃)|/(1-|I-RA|)` | Generic residual, Neumann, interval arithmetic and interval-family existence theorems remain there |
+| QSeriesPartitionsAndMockModularForms §§8.1, 8.4a | Consumer context: sources for independently supplied §1.3 factorization; not prerequisites of this scalar estimate | No automorphic carrier or logarithmic Fourier decomposition is redefined here |
+| ModularFormsPartII §7.3 | Consumer context: independently established semisimple carrier; not a prerequisite of this scalar estimate | Carrier membership and spanning are independent of numerical estimates |
 
-This roadmap owns the quantitative disk-tail, disk-series alias-error, complex realification, and conditional coordinate transport statements above. Generic DFT, interval arithmetic and residual-invertibility theorems remain with their supplier roadmaps.
+This roadmap owns quantitative disk tails, the geometric disk-series alias bound, finite complex norm/matrix-vector transport and conditional coordinate estimates. Alias identities remain with FastAndNonequispacedFourierTransforms §5.1; realification and its algebra laws remain native. Generic DFT, interval arithmetic and residual-invertibility theorems remain with their supplier roadmaps.
 
 ## References
 
@@ -255,9 +313,25 @@ This roadmap owns the quantitative disk-tail, disk-series alias-error, complex r
   specified by IntervalArithmeticAndVerifiedEnclosures §5.1. Consume that
   roadmap's induced-norm contract rather than duplicating its proof target.
 - J.-P. Serre, *A Course in Arithmetic*, Chapter VII §3.2, as cited by the
-  inspected native `E4Discriminant.lean`, for the exact level-one example.
-- The inspected native Mathlib `RamanujanFormula.lean` imports the native
+  native `E4Discriminant.lean`, for the exact level-one example.
+- The native Mathlib `RamanujanFormula.lean` imports the native
   derivative and level-one dimension APIs and declares
-  `normalizedDerivOfComplex_E₄`; no analytic sampling theorem is inferred
+  `Derivative.normalizedDerivOfComplex_E₄`; no analytic sampling theorem is inferred
   from that differential identity.
 
+
+The four headline targets are stated in `Suggested.lean` on native carriers,
+with `sorry` placeholders. They are specifications to implement, not existing
+declarations or newly proved theorems. Hosted validation must be reported at
+the exact changed head.
+
+Native source references use the actual PR dependency TauCeti
+`f98bd9c3c208db35fc8f57a4d28b8c152fb83008` and Mathlib
+`9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`:
+
+- [Native Fourier coefficient bounds](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Fourier/FourierCoeffOn.lean),
+  [disk boundary coefficients](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Complex/PowerSeries/FourierCoeff.lean),
+  [realification](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/LinearAlgebra/Matrix/Realify.lean),
+  [approximate inverse](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Matrix/ApproximateInverse.lean).
+- [Existing aliasing owner, §5.1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/bd85d82e83f68e738759d5895d0d8a84f230fa82/TauCetiRoadmap/FastAndNonequispacedFourierTransforms/README.md).
+- [Cauchy derivative bound](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Complex/Liouville.lean).
