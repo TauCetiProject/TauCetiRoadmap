@@ -1317,7 +1317,7 @@ Prove: if `R ⊆ K` is a subring definable with parameters and `Frac(R) = K`, th
 
 ### 7.6 Bi-interpretability of infinite finitely generated fields
 
-Prove: every infinite finitely generated field `K` is bi-interpretable with ℤ in the ring language, provided `RS(𝔽₂)` holds when `char K = 2` and `δ(K) > 3` (Dittmann–Pop, Theorem 1.2, p. 2, proof pp. 15–18; Remark 4.4, p. 15, for `δ(K) ≤ 2`). An infinite finitely generated field has `δ(K) ≥ 1`. Choose a transcendence basis `T` over `κ`; `R_T` is a definable normal finitely generated domain with fraction field `K` (6.9), infinite, hence bi-interpretable with ℤ (7.4); 7.5 transfers to `K`, and composition (LogicAndDefinabilityInNumberTheory §0.2) concludes. In Kronecker dimensions one and two the divisor formulas are those of 5.7, with no resolution hypothesis in any characteristic. No carrier for interpretations exists in Mathlib, so this theorem is not stated in Lean.
+Prove: every infinite finitely generated field `K` is bi-interpretable with ℤ in the ring language, provided `RS(𝔽₂)` holds when `char K = 2` and `δ(K) > 3` (Dittmann–Pop, Theorem 1.2, p. 2, proof pp. 15–18; Remark 4.4, p. 15, for `δ(K) ≤ 2`). An infinite finitely generated field has `δ(K) ≥ 1`. Choose a transcendence basis `T` over `κ`; `R_T` is a definable normal finitely generated domain with fraction field `K` (6.9), infinite, hence bi-interpretable with ℤ (7.4); 7.5 transfers to `K`, and the transitivity of bi-interpretability (LogicAndDefinabilityInNumberTheory §0.5(d)) concludes. In Kronecker dimensions one and two the divisor formulas are those of 5.7, with no resolution hypothesis in any characteristic. No carrier for interpretations exists in Mathlib, so this theorem is not stated in Lean.
 
 **Checks.**
 
@@ -1325,7 +1325,7 @@ Prove: every infinite finitely generated field `K` is bi-interpretable with ℤ 
 - Finite fields are excluded.
 - For `K = ℚ`, `R_∅ = ℤ` and the bi-interpretation is the fraction presentation of 7.5.
 
-*Needs:* 5.7, 6.9, 7.4, 7.5; LogicAndDefinabilityInNumberTheory §0.2.
+*Needs:* 5.7, 6.9, 7.4, 7.5; LogicAndDefinabilityInNumberTheory §§0.2 and 0.5.
 
 ### Examples
 
@@ -1361,7 +1361,7 @@ Expand the ring language by a unary symbol `inv` interpreted in a field by `inv(
 - On a commutative ring that is not a field the graph `(x = 0 ∧ y = 0) ∨ xy = 1` is not total: in `ℤ/4` the element `2` has no partner, so the expansion and the elimination are made on the class of fields only.
 - Elimination is uniform in the sentence and introduces no parameters.
 
-*Needs:* Mathlib `Field.FG`, `FirstOrder.Language.ring`; 7.6.
+*Needs:* Mathlib `Field.FG`, `FirstOrder.Language.ring`; 7.6; LogicAndDefinabilityInNumberTheory §0.5.
 
 ### 8.3 Sentences for finite fields
 
