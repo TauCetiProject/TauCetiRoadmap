@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Probability.Distributions.Categorical
+import TauCeti.Probability.Distributions.Categorical.Basic
 
 /-!
 # Unequal-probability sampling: target signatures

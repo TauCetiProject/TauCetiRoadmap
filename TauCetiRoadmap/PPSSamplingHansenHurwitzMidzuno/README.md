@@ -536,7 +536,7 @@ google-deepmind/formal-papers (commit `91adefe`),
 Midzuno–Sen result was found in these libraries; pmaronow/llm-audit-lean (commit `46b3e3f`) has a
 Des Raj difference estimator for cluster-randomised experiments
 (`AronowAudit/P020/P020_Design.lean`, `des_raj_unbiased`), a
-different estimator. Tau Ceti at commit `9704c2d`, later than the pin, has the inclusion
+different estimator. Tau Ceti at the pin has the inclusion
 probabilities of uniform samples (`TauCeti/Probability/Distributions/Uniform/Finite/Inclusion.lean`)
 and nothing on unequal-probability designs.
 
@@ -587,7 +587,7 @@ Not treated:
 
 ### From Tau Ceti
 
-- `TauCeti.Probability.categoricalMeasure` (`TauCeti/Probability/Distributions/Categorical.lean`):
+- `TauCeti.Probability.categoricalMeasure` (`TauCeti/Probability/Distributions/Categorical/Basic.lean`):
   for `p : StdSimplex ℝ≥0 I` on a finite type, `∑ᵢ pᵢ · δᵢ`; it is a probability measure
   (`isProbabilityMeasure_categoricalMeasure`). `integral_categoricalMeasure`: with measurable
   singletons, `∫ g d(categoricalMeasure p) = ∑ᵢ pᵢ • g i`.
