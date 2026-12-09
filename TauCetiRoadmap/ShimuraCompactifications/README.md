@@ -4214,7 +4214,7 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   used directly in 0.8 and 0.21.
 - **SchemeAndStackFoundations.** §0.3 supplies general relative Proj; §0.6 supplies coherent Hartogs;
   §0.8 supplies étale coordinates; §0.17 supplies depth and Serre's conditions; §0.28 supplies
-  closed-subscheme ideal quotients; §0.29 supplies relative Frobenius. §§1.1–1.2 supply descent of
+  closed-subscheme ideal quotients; §0.29 supplies relative Frobenius. §§1.1–1.2 and 1.14a supply descent of
   quasi-coherent modules and algebraic spaces, §§1.3–1.9 algebraic spaces, étale presentations and étale-local properties,
   §§1.15–1.17 torsors, contracted products and quotients, and §§1.19–1.23 algebraic stacks,
   quotient stacks, coarse spaces and tameness. §§2.1–2.2 supply higher direct images, projection

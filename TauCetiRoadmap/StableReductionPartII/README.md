@@ -209,7 +209,7 @@ For (0,3) the family is (ℙ¹;0,1,∞), with trivial automorphism group. For (1
 
 ### Dependencies
 
-StableReduction Layers 0–3; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 1.1–1.2, 1.18–1.23, 2.1–2.2, 2.6, 2.18–2.22, 4.15; AlgebraicVectorBundles L0A–L0C; AlgebraicModuliForArithmeticGeometry §§3.5, 7.2. The finite-diagram and arbitrary-base duality contracts precede effective descent.
+StableReduction Layers 0–3; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 1.1–1.2, 1.14a, 1.18–1.23, 2.1–2.2, 2.6, 2.18–2.22, 4.15; AlgebraicVectorBundles L0A–L0C; AlgebraicModuliForArithmeticGeometry §§3.5, 7.2. The finite-diagram and arbitrary-base duality contracts precede effective descent.
 
 ## Layer 1: the unpointed Deligne–Mumford comparison
 
@@ -6858,7 +6858,7 @@ The constant family C₀×𝔸¹ must compactify a one-dimensional base even tho
 
 ### Dependencies
 
-Layers 1 and 4–5; StableReduction Layer 3; AlgebraicVectorBundles L0C; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 0.30, 1.1–1.2, 1.23, 3.3, 4.15, 5.1–5.10; AlgebraicModuliForArithmeticGeometry §§5.1–5.4; JacobianChallenge Layer D; JacobianChallengePartII §§1.1–1.4, 6.1–6.3 and 7.1; NeronModelsAndSemistableAbelianVarieties §§4.1 and 4.13; PELModuli §§M5.1–M5.3, M6.9–M6.10; ShimuraCompactifications §§2.8, 6.1–6.7, 6.10 and 7.13–7.17; AbelianSchemesAndArithmeticModuliPartII §B4.1. The all-characteristic principal Siegel supplier contract is needed for compactified Torelli and its positivity application.
+Layers 1 and 4–5; StableReduction Layer 3; AlgebraicVectorBundles L0C; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 0.30, 1.1–1.2, 1.14a, 1.23, 3.3, 4.15, 5.1–5.10; AlgebraicModuliForArithmeticGeometry §§5.1–5.4; JacobianChallenge Layer D; JacobianChallengePartII §§1.1–1.4, 6.1–6.3 and 7.1; NeronModelsAndSemistableAbelianVarieties §§4.1 and 4.13; PELModuli §§M5.1–M5.3, M6.9–M6.10; ShimuraCompactifications §§2.8, 6.1–6.7, 6.10 and 7.13–7.17; AbelianSchemesAndArithmeticModuliPartII §B4.1. The all-characteristic principal Siegel supplier contract is needed for compactified Torelli and its positivity application.
 
 ## Layer 7: level Picard parameters and consumer interfaces
 
@@ -7228,7 +7228,7 @@ What SchemeAndStackFoundations must provide (gap:coefficient-completion-smoothne
 
 What SchemeAndStackFoundations must provide (gap:coherent-curve-deformation-ext): For a proper nodal curve C over an algebraically closed field and coherent F,G with F locally having a finite locally free resolution, provide the local-to-global spectral sequence H^p(C, sheaf-Ext^q(F,G))⇒Ext^(p+q)(F,G), its edge maps and finite-support H¹ vanishing, with the local hypersurface cotangent resolution at a node. (§§2.18, 4.5–4.6.)
 
-Use §§0.3, 0.8–0.9, 0.11 and 0.17–0.21 for relative Proj, approximation, local criteria and finite normalization; §§1.1–1.2 and 1.18–1.23 for descent, stacks, finite diagonals, quotient stacks and coarse spaces; §§2.1–2.2, 2.6 and 2.18–2.22 for cohomology and duality; §§3.3–3.7 for degree, Picard groupoids and obstruction conventions; §§4.1–4.10, 4.14–4.15 for deformations, Hilbert, stable moduli and normalized projective level; §§5.1–5.10 for intersection theory within their stated scheme and base range. The terminal stable-stack results are consumers of their generic foundations, never premises for their own chart proof refinements. Use §4.15 `stableCurveDirectImage_nef` for the generic curve-test nefness operations (quotients, extensions, symmetric powers and finite pullback/descent), and `determinantQuotient_ample` for the determinant-quotient and Grassmannian criterion. The marked nodal-model transport is the distinct gap:weighted-collision-transport.
+Use §§0.3, 0.8–0.9, 0.11 and 0.17–0.21 for relative Proj, approximation, local criteria and finite normalization; §§1.1–1.2, 1.14a and 1.18–1.23 for descent, stacks, finite diagonals, quotient stacks and coarse spaces; §§2.1–2.2, 2.6 and 2.18–2.22 for cohomology and duality; §§3.3–3.7 for degree, Picard groupoids and obstruction conventions; §§4.1–4.10, 4.14–4.15 for deformations, Hilbert, stable moduli and normalized projective level; §§5.1–5.10 for intersection theory within their stated scheme and base range. The terminal stable-stack results are consumers of their generic foundations, never premises for their own chart proof refinements. Use §4.15 `stableCurveDirectImage_nef` for the generic curve-test nefness operations (quotients, extensions, symmetric powers and finite pullback/descent), and `determinantQuotient_ample` for the determinant-quotient and Grassmannian criterion. The marked nodal-model transport is the distinct gap:weighted-collision-transport.
 
 What SchemeAndStackFoundations must provide (gap:cm-duality-arbitrary-base): Extend rigid relative duality to arbitrary-base flat finitely presented Cohen–Macaulay maps of pure relative dimension d, with a base-flat dualizing module in degree −d, Gorenstein invertibility and coherent arbitrary base change. (§2.20.)
 

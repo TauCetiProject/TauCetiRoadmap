@@ -4137,7 +4137,7 @@ of `GL(L) × G_m` and these theories are applied to it.
   `rigidification_gm_torsor`, `sectionRigidifiedPicard`);
   Layer 8 (framed deformation functors `FramedDeformation` and versality
   `familyVersalAt_completion_iff`).
-- *SchemeAndStackFoundations.* §§1.1–1.2 (fpqc/fppf descent), §§1.4–1.11 (algebraic
+- *SchemeAndStackFoundations.* §§1.1–1.2 and 1.14a (fpqc/fppf descent), §§1.4–1.11 (algebraic
   spaces and their étale presentations), §1.18 (`StackInGroupoids`, `Stack.stackification`,
   two-fibre products), §1.19 (`IsAlgebraicStack`, `IsDeligneMumford`), §1.21
   (`Stack.quotient`, quotient stacks), §1.23 (`FineModuliSpace`, `IsCoarseModuliSpace`,
