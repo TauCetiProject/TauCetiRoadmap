@@ -381,9 +381,9 @@ A proof route is as follows. Use the semisimple and split-torus multipliers of �
 
 ### 1.4 Kostant centralizers and translated characters
 
-Specialize the supplied finite-free Kostant centralizer `R_τ=(U(𝔤)⊗End τ)^{δ𝔤}`, for a finite-dimensional algebraic representation τ, to the spectral difference algebra. For any chosen Z(𝔤)-basis v_i construct polynomial-preserving rational differences S_i with δ(z)=Σ_iS_i(z)v_i, prove their widened-strip estimates, and transport the supplied annihilator `∏_{λ∈Λ(τ)}(δ(z)−t₋λz)=0`. Here Λ(τ) is the finite weight set and t_λf(α)=f(α−λ), so the roots are z(α+λ). The finite-free theorem and tensor-character annihilator themselves are the AutomorphicFormsOnReductiveGroups §2.2 supplier contract. (BPLZZ §2.4, Lemma 2.22 and its proof, p.16, which also contains the translated-character argument; Kostant’s Theorems 4.8–4.9 only as cited in that proof).
+Specialize the supplied finite-free Kostant centralizer `R_τ=(U(𝔤)⊗End τ)^{δ𝔤}`, for a finite-dimensional algebraic representation τ, to the spectral difference algebra. For any chosen Z(𝔤)-basis v_i construct polynomial-preserving rational differences S_i with δ(z)=Σ_iS_i(z)v_i, prove their widened-strip estimates, and transport the supplied annihilator `∏_{λ∈Λ(τ)}(δ(z)−t₋λz)=0`. Here Λ(τ) is the finite weight set and t_λf(α)=f(α−λ), so the roots are z(α+λ). The finite-free theorem and tensor-character annihilator themselves are AutomorphicFormsOnReductiveGroups §2.12. (BPLZZ §2.4, Lemma 2.22 and its proof, p.16, which also contains the translated-character argument; Kostant’s Theorems 4.8–4.9 only as cited in that proof).
 
-*Needs:* §0.10; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; kostant-centralizer.
+*Needs:* §0.10; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicFormsOnReductiveGroups §2.12.
 
 **Checks.**
 
@@ -391,9 +391,9 @@ Specialize the supplied finite-free Kostant centralizer `R_τ=(U(𝔤)⊗End τ)
 
 ### 1.5 Generic semisimplicity after tensoring
 
-For a minimal parabolic P=MAN, irreducible finite-dimensional ξ of M and finite-dimensional algebraic τ, compare the supplied generic decomposition of I_P(ξ,λ)⊗τ with §1.4’s translated spectral characters. On the complement of the locally finite reducibility and character-collision hyperplanes it is a finite semisimple sum with precisely the weight-prescribed infinitesimal characters, counted with the appropriate multiplicities. The generic semisimplicity input belongs to AutomorphicFormsOnReductiveGroups §§2.3–2.4; here prove compatibility with the holomorphic multiplier identities, including continuation of those identities across exceptional parameters, without continuing semisimplicity there. (BPLZZ §2.4, Lemma 2.25 and proof, p.20).
+For a minimal parabolic P=MAN, irreducible finite-dimensional ξ of M and finite-dimensional algebraic τ, compare the supplied generic decomposition of I_P(ξ,λ)⊗τ with §1.4’s translated spectral characters. On the complement of the locally finite reducibility and character-collision hyperplanes it is a finite semisimple sum with precisely the weight-prescribed infinitesimal characters, counted with the appropriate multiplicities. The generic semisimplicity input belongs to AutomorphicFormsOnReductiveGroups §2.13; here prove compatibility with the holomorphic multiplier identities, including continuation of those identities across exceptional parameters, without continuing semisimplicity there. (BPLZZ §2.4, Lemma 2.25 and proof, p.20).
 
-*Needs:* §1.4; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; generic-tensor-semisimplicity.
+*Needs:* §1.4; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicFormsOnReductiveGroups §2.13.
 
 **Checks.**
 
@@ -403,9 +403,9 @@ For a minimal parabolic P=MAN, irreducible finite-dimensional ξ of M and finite
 
 For `μ∈N_{θ∪{1}}^W` the compact-support multiplier extends uniquely to a continuous multiplier on S(G). For each algebraic differential operator D there is M_D>0 such that for every r∈ℝ a continuous seminorm `ν_{D,r}` on S(G) satisfies `‖D(μ⋆f)‖₂≤ν_{D,r}(f) max_{ϑ∈θ∪{1}}p_{ϑ,M_D,r}(μ)`. The transform identity holds on every irreducible admissible representation, not only the tempered dual. (BPLZZ §2.4, Proposition 2.24, pp.17–19).
 
-A proof route is as follows. On compact bi-K-finite functions use Plancherel, the inclusion of tempered characters in the shifted imaginary strips (tempered-characters-in-torus-strips), and centralizer difference-operator bounds to estimate multiplication by algebraic coefficients. Generic principal-series identities and the subquotient theorem transfer the transform formula to all admissible representations. Density in the L² derivative topology extends the action, and the convolution and continuity identities pass to the limit.
+A proof route is as follows. On compact bi-K-finite functions use Plancherel, the inclusion of tempered characters in the shifted imaginary strips (AutomorphicFormsOnReductiveGroups §2.10), and centralizer difference-operator bounds to estimate multiplication by algebraic coefficients. Generic principal-series identities and the subquotient theorem transfer the transform formula to all admissible representations. Density in the L² derivative topology extends the action, and the convolution and continuity identities pass to the limit.
 
-*Needs:* §1.3; §1.4; §1.5; §1.1; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; real-plancherel-decomposition; tempered-characters-in-torus-strips; kostant-centralizer; generic-tensor-semisimplicity.
+*Needs:* §1.3; §1.4; §1.5; §1.1; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; real-plancherel-decomposition; AutomorphicFormsOnReductiveGroups §§2.10, 2.12, 2.13.
 
 **Checks.**
 
@@ -473,7 +473,7 @@ For a split one-dimensional torus the transform is Fourier–Laplace and exp(z) 
 
 ### Dependencies
 
-Layer 0; AutomorphicFormsOnReductiveGroups §§0.3, 2.1–2.4, 2.7; AutomorphicSpectralTheory §§0.11–0.15 and 6.2; NoncommutativeGeometry N1; Mathlib `WithSeminorms.banach_steinhaus`; the Plancherel, tempered-strip, Kostant, tensor-semisimplicity and minimal-type contracts.
+Layer 0; AutomorphicFormsOnReductiveGroups §§0.3, 2.1–2.4, 2.7, 2.10, 2.12, 2.13; AutomorphicSpectralTheory §§0.11–0.15 and 6.2; NoncommutativeGeometry N1; Mathlib `WithSeminorms.banach_steinhaus`; the Plancherel and minimal-type contracts.
 
 ## Layer 2: Weighted spaces on automorphic quotients
 
@@ -928,9 +928,9 @@ Layer 1’s Schwartz-action comparison; AdelicAlgebraicGroups §§2.1–2.3, 3.1
 
 Let π be a discrete automorphic representation of a Levi, `A_{P,π}(G)` its smooth induced space, B a continuous sesquilinear form on that space, and Ω a compact subset of `a_P^{G,*}`. For f∈S(G(𝔸)) and a K-orthonormal basis 𝔅, `Σ_{v∈𝔅}I_P(λ,f)v⊗overline(v)` converges absolutely in `A_{P,π}⊗̂π overline(A_{P,π})`, uniformly on Re λ∈Ω. The resulting tensor and J_B(λ,f)=Σ_v B(I_P(λ,f)v,v) are basis independent. For each fixed finite support/level stage there is a continuous seminorm p with |J_B(λ,f)|≤p(f) throughout that strip. The functional also extends to C_c^r at sufficiently large r, with derivative degree bounded by r. The basis is a union of finite-dimensional K-type orthonormal bases. (BPCZ §2.8.4, Proposition 2.8.4.1 and Remark 2.8.4.2, pp.227–229).
 
-A proof route is as follows. Use compact-picture induction and polynomial bounds for K-type dimensions and seminorms in terms of the compact Casimir, as requested in k-type-growth; use AutomorphicSpectralTheory Layer 4 for the discrete inducing representation. Move arbitrarily high powers of the compact Casimir to f and sum their inverse powers over K-types; all seminorm estimates are uniform in the imaginary parameter on the indicated real strip. Apply the completed tensor universal property to B; finite-dimensional invariance on each type proves basis independence.
+A proof route is as follows. Use compact-picture induction and polynomial bounds for K-type dimensions and seminorms in terms of the compact Casimir, as in AutomorphicFormsOnReductiveGroups §2.14; use AutomorphicSpectralTheory Layer 4 for the discrete inducing representation. Move arbitrarily high powers of the compact Casimir to f and sum their inverse powers over K-types; all seminorm estimates are uniform in the imaginary parameter on the indicated real strip. Apply the completed tensor universal property to B; finite-dimensional invariance on each type proves basis independence.
 
-*Needs:* §1.9; AutomorphicSpectralTheory §§0.11–0.15; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicSpectralTheory Layer 4; k-type-growth; §2.15 (tensor holomorphy); NoncommutativeGeometry N1.
+*Needs:* §1.9; AutomorphicSpectralTheory §§0.11–0.15; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicSpectralTheory Layer 4; AutomorphicFormsOnReductiveGroups §2.14; §2.15 (tensor holomorphy); NoncommutativeGeometry N1.
 
 **Checks.**
 
@@ -1130,7 +1130,7 @@ On the compact circle the kernel of right convolution by e₋ₙ is eₙ(x)conj(
 
 ### Dependencies
 
-Layer 2; AutomorphicSpectralTheory Layers 1–4, §§4.14a, 6.4 and 7.1a; AutomorphicFormsOnReductiveGroups §§0.1–0.5, 2.1–2.4, 2.7, 3.4–3.5; AutomorphicLFunctionsAndLocalFactors AL.R.2 and AL.3.6.1–AL.3.6.2 for §3.6a; PseudodifferentialOperators Layers 5–6 for §3.2; AdelicAlgebraicGroups §§2.1–2.3; NoncommutativeGeometry N1.
+Layer 2; AutomorphicSpectralTheory Layers 1–4, §§4.14a, 6.4 and 7.1a; AutomorphicFormsOnReductiveGroups §§0.1–0.5, 2.1–2.4, 2.7, 2.14, 3.4–3.5; AutomorphicLFunctionsAndLocalFactors AL.R.2 and AL.3.6.1–AL.3.6.2 for §3.6a; PseudodifferentialOperators Layers 5–6 for §3.2; AdelicAlgebraicGroups §§2.1–2.3; NoncommutativeGeometry N1.
 
 ## Layer 4: Counting and archimedean annihilation
 
@@ -1146,9 +1146,9 @@ The defining construction has the following API.
 
 - The fixed-level χ-part is closed and stable under G∞ and under the bi-K Schwartz algebra `S(G(𝔸))_K=S(G∞)⊗S(G(𝔸_f))_K`, because Z(g∞) commutes with G∞ and each spherical factor at v∉T is commutative. A general Schwartz test function acts on the full automorphic representation and can change the finite level; no G(𝔸)-invariance of the K-fixed χ-part is asserted (BPLZZ §3.1, p.22).
 
-A proof route is as follows. Use the existing central-character quotient and spherical Hecke algebras; form the algebraic restricted tensor with finite-support Hecke operators. Use the simultaneous central/Hecke eigencondition and compare the normalized cuspidal-datum quotient through central-character-affine-lattice.
+A proof route is as follows. Use the existing central-character quotient and spherical Hecke algebras; form the algebraic restricted tensor with finite-support Hecke operators. Use the simultaneous central/Hecke eigencondition and compare the normalized cuspidal-datum quotient through AdelicAlgebraicGroups §4.15.
 
-*Needs:* AdelicAlgebraicGroups §§2.1–2.3; AutomorphicSpectralTheory Layer 4; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.2; satake-exponential-family; §2.15a (cuspidal data on [G] and at fixed ω).
+*Needs:* AdelicAlgebraicGroups §§2.1–2.3; AdelicAlgebraicGroups §4.15; AutomorphicSpectralTheory Layer 4; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.2; satake-exponential-family; §2.15a (cuspidal data on [G] and at fixed ω).
 
 **Checks.**
 
@@ -1302,7 +1302,7 @@ The defining construction has the following API.
 
 A proof route is as follows. Compare the central cotangent quotient to AA norm-one central ideles and AS normalized twists, retaining the directions of c_M/a_M^G, including those of a_G that the fixed ω pins over a general number field. Apply the central and derived polynomials to every representative in the finite W-orbit.
 
-*Needs:* §4.1; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicSpectralTheory §§1.5–1.10; AdelicAlgebraicGroups §§2.1–2.3; central-character-affine-lattice.
+*Needs:* §4.1; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicSpectralTheory §§1.5–1.10; AdelicAlgebraicGroups §§2.1–2.3; AdelicAlgebraicGroups §4.15.
 
 **Checks.**
 
@@ -1345,9 +1345,9 @@ A proof route is as follows. Apply the counting bound of §4.5a to the cuspidal 
 **4.7 Finiteness of typical cuspidal data.**
 For each Levi M, fixed ω, fixed finite level and finite K_M-type set, only finitely many χ∞-typical cuspidal representations occur modulo the normalized i(a_M^G)* twists. After fixing ω and normalizing the i(a_M^G)* twists, the allowed central differentials lie in a discrete affine lattice coset in the remaining central directions of c_M,ℂ*/(a_M^G)ℂ*, possibly of rank zero; the first typicality condition restricts them to finitely many values; the remaining finite-component central characters are finite at the fixed level. The counting bound of §4.5a restricts derived parameters, and fixed infinitesimal/central-character admissibility gives the final finite representation set. (BPLZZ §3.3, Lemma 3.13, p.26, with the central-character step in the proof of Lemma 3.14, pp.26–27).
 
-A proof route is as follows. Use the character lattice of the fixed-level compact norm-one central quotient. Compare extension of the fixed ω and normalization of twists as requested in central-character-affine-lattice: the resulting allowed differentials form an affine coset with complex-linearly independent lattice generators, rather than a full-rank lattice in all of c_M*/(a_M^G)*. Apply both typicality conditions, then derived counting at the conjugate levels and Harish-Chandra fixed-character finiteness.
+A proof route is as follows. Use the character lattice of the fixed-level compact norm-one central quotient. Compare extension of the fixed ω and normalization of twists as in AdelicAlgebraicGroups §4.15: the resulting allowed differentials form an affine coset with complex-linearly independent lattice generators, rather than a full-rank lattice in all of c_M*/(a_M^G)*. Apply both typicality conditions, then derived counting at the conjugate levels and Harish-Chandra fixed-character finiteness.
 
-*Needs:* §4.6; §4.5; §4.5a; AdelicAlgebraicGroups §§2.1–2.3; AutomorphicFormsOnReductiveGroups §§4.1–4.2; central-character-affine-lattice.
+*Needs:* §4.6; §4.5; §4.5a; AdelicAlgebraicGroups §§2.1–2.3; AutomorphicFormsOnReductiveGroups §§4.1–4.2; AdelicAlgebraicGroups §4.15.
 
 **Checks.**
 
@@ -1369,7 +1369,7 @@ The defining construction has the following API.
 
 A proof route is as follows. Remove from Λ_M the finite target Casimir set, interpolate a function with exactly those unwanted zeros, and pull back along λ_Mγ_M^−. For the central quotient translate the allowed affine lattice coset to a lattice with complex-linearly independent generators and apply §0.3, killing its points outside the finite target image. Take their product over W and multiply μ∞⁰; the quotient maps kill the full complex inducing direction (a_M^G)ℂ*.
 
-*Needs:* §4.6; §4.7; §0.3; §0.8; central-character-affine-lattice.
+*Needs:* §4.6; §4.7; §0.3; §0.8; AdelicAlgebraicGroups §4.15.
 
 **Checks.**
 
@@ -1398,7 +1398,7 @@ For a compact central torus the derived Casimir is always zero. Typicality at th
 
 ### Dependencies
 
-Layers 0–3; AdelicAlgebraicGroups §§2.1–2.3, 4.6–4.7; AutomorphicSpectralTheory §§0.50, 1.9, 3.1–3.6, 4.1–4.5 and 6.3–6.4; ArithmeticLocallySymmetricSpaces ALS.F.6 (iv); AutomorphicFormsOnReductiveGroups §§0.3, 2.1–2.4, 2.7, 3.4–3.5, 4.1–4.2; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.2; the central-lattice contract.
+Layers 0–3; AdelicAlgebraicGroups §§2.1–2.3, 4.6–4.7, 4.15; AutomorphicSpectralTheory §§0.50, 1.9, 3.1–3.6, 4.1–4.5 and 6.3–6.4; ArithmeticLocallySymmetricSpaces ALS.F.6 (iv); AutomorphicFormsOnReductiveGroups §§0.3, 2.1–2.4, 2.7, 3.4–3.5, 4.1–4.2; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.2.
 
 ## Layer 5: Mixed separation and global isolation
 
@@ -1590,49 +1590,39 @@ What AutomorphicFormsOnReductiveGroups must provide (gap:real-plancherel-decompo
 
 The section contract is §§2.4, 2.7.
 
-What AutomorphicFormsOnReductiveGroups must provide (gap:tempered-characters-in-torus-strips): Supply containment of every tempered infinitesimal character in the union, over realized maximal real tori, of the shifted spectral lattice strips of §0.4 with purely imaginary split part.
+Consume §2.10 `tempered_infChar` for containment of every tempered infinitesimal character in the union, over realized maximal real tori, of the shifted spectral lattice strips of §0.4 here with purely imaginary split part; §2.10 states it torus by torus and identifies the shifted lattice of each torus with the projection of ρ+X* along its split part.
 
-The section contract is §§2.2–2.4.
+Consume §2.12 `kostantCentralizer_free` and `kostantCentralizer_annihilator` for Kostant’s finite-free enveloping-algebra centralizer theorem with its tensor-character annihilator for finite-dimensional algebraic representations.
 
-What AutomorphicFormsOnReductiveGroups must provide (gap:kostant-centralizer): Supply Kostant’s finite-free enveloping-algebra centralizer theorem with its tensor-character annihilator for finite-dimensional algebraic representations.
-
-The section contract is §2.2.
-
-What AutomorphicFormsOnReductiveGroups must provide (gap:generic-tensor-semisimplicity): Supply generic semisimplicity of minimal principal series tensored with a finite-dimensional algebraic representation, away from reducibility and character-collision hyperplanes.
-
-The section contract is §2.3.
+Consume §2.13 `tensor_generic_semisimple` for generic semisimplicity of minimal principal series tensored with a finite-dimensional algebraic representation, away from reducibility and character-collision hyperplanes.
 
 What AutomorphicFormsOnReductiveGroups must provide (gap:minimal-type-detection): Supply finite minimal-K-type detection for bounded discrete inducing parameters, uniformly under split twists and including limits of discrete series.
 
 The section contract is §2.4.
 
-What AutomorphicFormsOnReductiveGroups must provide (gap:k-type-growth): Supply polynomial compact-Casimir bounds for K-type dimensions and smooth seminorms in finite-length admissible moderate-growth Fréchet representations at each fixed finite level.
-
-The section contract is §2.1.
+Consume §2.14 `dim_le_casimir`, `isotypic_mult_le` and `isotypic_seminorm_le` for polynomial compact-Casimir bounds for K-type dimensions and smooth seminorms in finite-length admissible moderate-growth Fréchet representations at each fixed finite level.
 
 ### From TauCetiRoadmap.AdelicAlgebraicGroups
 
 Consume §§2.1–2.3 for rational characters, split-centre quotients, homogeneous measures and integration in stages; §§3.1, 3.4–3.6 for relative roots, Iwasawa coordinates, group heights and Siegel covers; §§4.6–4.7 for compact abelian quotients and Fourier characters. All quotient maps retain their domains and compatible measures.
 
-What AdelicAlgebraicGroups must provide (gap:quotient-height-comparison): Supply proper heights on intermediate adelic parabolic quotients and their polynomial comparison with fixed Siegel-chart group heights.
+What AdelicAlgebraicGroups must provide (gap:quotient-height-comparison): Supply proper heights on intermediate adelic parabolic quotients and their polynomial comparison with fixed Siegel-chart group heights. AdelicAlgebraicGroups §3.9 (parabolic-quotient-height) states the proper height on [G]_P and its polynomial comparison with the group height on Siegel sets of P, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
 
 The section contract is §3.5.
 
-What AdelicAlgebraicGroups must provide (gap:cusp-fiber-bounds): Supply, for standard P⊂Q, the polynomial bound c ε^(−r) for fibers of P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q restricted to its Siegel cusp region of threshold ε, uniformly for 0 < ε ≤ 1.
+What AdelicAlgebraicGroups must provide (gap:cusp-fiber-bounds): Supply, for standard P⊂Q, the polynomial bound c ε^(−r) for fibers of P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q restricted to its Siegel cusp region of threshold ε, uniformly for 0 < ε ≤ 1. AdelicAlgebraicGroups §3.9 (parabolic-quotient-fibres) states this bound for the regions it defines by Siegel sets, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
 
 The section contract is §3.6.
 
-What AdelicAlgebraicGroups must provide (gap:deep-cusp-uniqueness): Supply, for standard P⊂Q, deep-cusp uniqueness for P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q: for every positive Siegel cusp threshold ε there is C > 0 such that points in the ε-region and C-region with the same image coincide.
+What AdelicAlgebraicGroups must provide (gap:deep-cusp-uniqueness): Supply, for standard P⊂Q, deep-cusp uniqueness for P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q: for every positive Siegel cusp threshold ε there is C > 0 such that points in the ε-region and C-region with the same image coincide. AdelicAlgebraicGroups §3.9 (parabolic-quotient-deep-separation) states this for the regions it defines by Siegel sets, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
 
 The section contract is §3.6.
 
-What AdelicAlgebraicGroups must provide (gap:quotient-neighborhood-volumes): Supply comparison of quotient identity-neighborhood volumes on [G]_P with exp(−2⟨ρ₀,H₀(x)⟩) on fixed Siegel charts, uniformly at each fixed finite level.
+What AdelicAlgebraicGroups must provide (gap:quotient-neighborhood-volumes): Supply comparison of quotient identity-neighborhood volumes on [G]_P with exp(−2⟨ρ₀,H₀(x)⟩) on fixed Siegel charts, uniformly at each fixed finite level. AdelicAlgebraicGroups §3.9 (parabolic-quotient-volumes) states this comparison on Siegel sets of P, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
 
 The section contract is §3.6.
 
-What AdelicAlgebraicGroups must provide (gap:central-character-affine-lattice): Identify the fixed-level norm-one central quotient as a compact abelian Lie quotient and compare its character differentials, the fixed split-central character and normalized unramified twists in i(a_M^G)* (trivial on the split centre Z(𝔸)) with a discrete affine lattice in the remaining central parameter space having complex-linearly independent generators and finitely many component characters at each differential.
-
-The section contract is §§2.1–2.3, 4.6–4.7.
+Consume §4.15 (levi-central-character-lattice), which identifies the fixed-level norm-one central quotient as a compact abelian Lie quotient and compares its character differentials, the fixed split-central character and normalized unramified twists in i(a_M^G)* (trivial on the split centre Z(𝔸)) with a discrete affine lattice in the remaining central parameter space having complex-linearly independent generators and finitely many component characters at each differential.
 
 ### From TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
 
@@ -1715,4 +1705,4 @@ All statements are in the author's own words. Page numbers for BPLZZ and Lapid r
 - **Lapid** (`lapid`): Erez M. Lapid, [On the Harish-Chandra Schwartz space of G(F)∖G(𝔸)](https://www.esi.ac.at/preprints/esi2403.pdf), ESI preprint 2403 (2013). §2; §3.6, pp.19–20; Theorem 4.5, p.22; Proposition 5.1, pp.22–24; Corollaries 5.7–5.8, pp.25–26; §6, pp.26–28.
 - **Bernstein** (`bernstein`): Joseph N. Bernstein, [On the support of Plancherel measure](https://doi.org/10.1016/0393-0440(88)90024-1), Journal of Geometry and Physics 5(4) (1988), 663–710. §§3.4–3.5, pp.685–689; the specific quotient uses are also located at BPCZ §2.5.5, p.212, and §2.5.12, p.215.
 
-The theorems of Delorme [Del86, Théorème 1.7], Sakellaridis [Sak, Theorem 2.1.2], Aizenbud–Gourevitch [AG10, Corollary 2.6.3], Trèves [Trè67, Theorem 34.1], Donnelly [Don82, Theorem 9.1] and Müller [Mül89, Theorem 0.1] are located at their uses in BPLZZ Appendix A, pp.43–45, and §§3.3–3.4, pp.26 and 30, with bibliographic entries in the BPLZZ reference list, pp.45–47. Arthur's [Art78] Lemma 4.1, Corollary 4.2 and §4 are located at their uses in BPCZ §§2.8.4 and 2.10.2, pp.229 and 240, and the Müller–Speh bounds [MS04, Propositions 3.3 and 4.2] and Brumley's lower bound at their uses in Lapid §§3.4–3.5 and Appendix A, pp.15–17 and 28. They are targets here (§§1.1, 1.2a, 3.2, 3.6a and 4.5a) at the generality of those uses. The Kostant and minimal-type inputs are consumed through the supplier contracts and their uses in BPLZZ §2.4; these uses do not supply a more general theorem than those contracts state.
+The theorems of Delorme [Del86, Théorème 1.7], Sakellaridis [Sak, Theorem 2.1.2], Aizenbud–Gourevitch [AG10, Corollary 2.6.3], Trèves [Trè67, Theorem 34.1], Donnelly [Don82, Theorem 9.1] and Müller [Mül89, Theorem 0.1] are located at their uses in BPLZZ Appendix A, pp.43–45, and §§3.3–3.4, pp.26 and 30, with bibliographic entries in the BPLZZ reference list, pp.45–47. Arthur's [Art78] Lemma 4.1, Corollary 4.2 and §4 are located at their uses in BPCZ §§2.8.4 and 2.10.2, pp.229 and 240, and the Müller–Speh bounds [MS04, Propositions 3.3 and 4.2] and Brumley's lower bound at their uses in Lapid §§3.4–3.5 and Appendix A, pp.15–17 and 28. They are targets here (§§1.1, 1.2a, 3.2, 3.6a and 4.5a) at the generality of those uses. The Kostant input is consumed through AutomorphicFormsOnReductiveGroups §2.12 and the minimal-type input through the minimal-type-detection supplier contract, with their uses in BPLZZ §2.4; these uses do not supply a more general theorem than that section and that contract state.

@@ -341,7 +341,7 @@ compact covers. The statements below hold in both cases.
   irrational `a ∈ ℚ(√5)`; an `H_ℚ(G(𝔸_f),K)`-stable `ℚ`-structure of dimension `r` would give `T_p`
   the rational characteristic polynomial `(x − a)^r`, whose coefficient `−ra` is irrational. So the
   complex part is a line and the `ℚ`-rational part is not defined; over `L = ℚ(√5)` the model
-  exists (gap:quaternionic-rational-model) and the `L`-rational part is a line.
+  exists (GL2AutomorphicRepresentationsAndTransfer §R17.3.13) and the `L`-rational part is a line.
 - Replacing `ρ` by its dual exchanges degrees `i` and `2D − i` under Poincaré duality, with the twist
   `(D)`.
 - The de Rham argument is made component by component: `Sh_K` has `π₀(Sh_K ⊗_E ℚ̄)` in bijection with
@@ -530,7 +530,7 @@ the coefficient pairing and Poincaré duality give `V_i ≃ V_i^∨(−d)` (IP23
 p. 98). Here `(π_{i,f})^K(L)` is the space of `K`-invariants of a `B_i^×(𝔸_f)`-stable model of `π_{i,f}`
 over `L` itself, unique up to homothety: `π_{i,f}` has trivial central character (§0.1) and
 `ℚ(π_{i,f}) = ℚ(π_f) = L` (GL2AutomorphicRepresentationsAndTransfer §R17.3.7), so
-gap:quaternionic-rational-model applies; equality of rationality fields alone does not give the model
+§R17.3.13 applies; equality of rationality fields alone does not give the model
 (§R17.3.8), and `L` is not enlarged. The rank `2^d` is the multiplicity one of `π_i` in the discrete
 spectrum (§R17.3.6) times the dimension of the relative Lie algebra cohomology of `π_{i,∞}`.
 
@@ -555,12 +555,12 @@ spectrum (§R17.3.6) times the dimension of the relative Lie algebra cohomology 
   by `χ₃(−1) = −1`, so `π₃^{K₁(3^r)} = 0`; its model is the line `ℚ`, on which `g` acts by
   `χ₃(det g) = ±1`. The finite part of the quadratic idele class character of conductor `3`,
   composed with `det`, is a global instance for `D = M₂(ℚ)`. This is why
-  gap:quaternionic-rational-model gives one-dimensional split components their character line; the
+  §R17.3.13 gives one-dimensional split components their character line; the
   components `π_{i,v}` at places where `B_i` splits are those of the cuspidal `π`, infinite-dimensional,
   and use the newvector line.
 
 *Needs:* §§0.1–0.3; GL2AutomorphicRepresentationsAndTransfer §§R16.4.5, R17.3.1, R17.3.5, R17.3.6,
-R17.3.7, R17.3.8 and gap:quaternionic-rational-model; AutomorphicFormsOnReductiveGroups §§2.6, 5.4;
+R17.3.7, R17.3.8, R17.3.13; AutomorphicFormsOnReductiveGroups §§2.6, 5.4;
 Tau Ceti `TauCeti.Hodge.HodgeStructureOn.tateTwist`.
 
 ### 0.6 Archimedean sign lines
@@ -615,7 +615,7 @@ in `H¹` of two Shimura curves over `F`, `B` is ramified at `{𝔭, 𝔮}`, and 
 ### Dependencies
 
 GL2AutomorphicRepresentationsAndTransfer §§R16.4.5, R17.1.5, R17.3.1, R17.3.5–R17.3.8 and
-gap:quaternionic-rational-model; MotivesAndAlgebraicCycles §§2.2–2.3, 2.6–2.7, 7.1, 7.15;
+R17.3.13; MotivesAndAlgebraicCycles §§2.2–2.3, 2.6–2.7, 7.1, 7.15;
 AutomorphicBundles §§0.1–0.2, 3.4–3.5, 3.7–3.8;
 ArithmeticLocallySymmetricSpaces gap:shimura-matsushima-comparison; AutomorphicSpectralTheory §4.7;
 ShimuraData §§3.1, 3.3, 4.3, 4.9; ShimuraVarieties §§1.3, 1.6, 4.3, 6.7, 8.1, 8.3, 8.5; AdelicAlgebraicGroups
@@ -1532,7 +1532,7 @@ reduces to the theta lift of `χ = η|_{𝔸_E¹}` from `U(1)` to the rank-two s
 the standard splitting of that unitary dual pair (MetaplecticAutomorphicForms §3.3), where
 `L(1, χ) ≠ 0` and the Rallis inner product formula reduce it to local nonvanishing, given at the places
 where `B` splits, archimedean ones included, by the unitary stable range of
-gap:unitary-stable-range and at the places where `B` ramifies by the conservation relation
+MetaplecticAutomorphicForms §3.45 and at the places where `B` ramifies by the conservation relation
 (MetaplecticAutomorphicForms §3.16).
 
 **Checks.**
@@ -1544,7 +1544,7 @@ gap:unitary-stable-range and at the places where `B` ramifies by the conservatio
 - The central character of `π(η)` is `η|_{𝔸^×} ξ_E`; for `η` trivial on `𝔸^×` it is `ξ_E`.
 
 *Needs:* GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R17.3.1, R17.4.16;
-MetaplecticAutomorphicForms §§3.3, 3.16, 3.23, 3.24, 5.6, 6.13, 6.14 and gap:unitary-stable-range;
+MetaplecticAutomorphicForms §§3.3, 3.16, 3.23, 3.24, 3.45, 5.6, 6.13, 6.14;
 AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg nonvanishing on the boundary, at
 `GL₁ × GL₁`); §0.4.
 
@@ -1664,8 +1664,8 @@ dihedral form of central character `ξ_E`.
 
 ### Dependencies
 
-Layers 0–3; MetaplecticAutomorphicForms §§3.3, 3.3c, 3.7, 3.16, 3.23–3.28, 3.34, 3.36, 3.38, 5.6, 6.4,
-6.10–6.15 and gap:unitary-stable-range, gap:quaternionic-shimizu-lift,
+Layers 0–3; MetaplecticAutomorphicForms §§3.3, 3.3c, 3.7, 3.16, 3.23–3.28, 3.34, 3.36, 3.38, 3.45,
+5.6, 6.4, 6.10–6.15 and gap:quaternionic-shimizu-lift,
 gap:quaternionic-doubling-residue; GL2AutomorphicRepresentationsAndTransfer §§R16.4.4, R17.3.1, R17.4.16;
 AutomorphicLFunctionsAndLocalFactors §AL.3.6.3; AdelicAlgebraicGroups §3.4.
 
@@ -2384,7 +2384,7 @@ normalized trace, and so `Res_c`, in the `L`-structure (§0.3).
   measures gives `c·I` with `c ∈ ℚ_{>0}`, which changes neither the `L`-structure nor invertibility.
 
 *Needs:* §§0.3, 0.5, 0.7, 5.3, 5.4, 7.3; GL2AutomorphicRepresentationsAndTransfer
-gap:quaternionic-rational-model; MotivesAndAlgebraicCycles §§2.3, 7.15.
+§R17.3.13; MotivesAndAlgebraicCycles §§2.3, 7.15.
 
 ### 10.4 Invertibility of the theta correspondence
 
@@ -2469,7 +2469,7 @@ not used.
   `L ⊃ ℚ(k)`.
 
 *Needs:* §§0.4, 0.5, 0.7, 10.6; GL2AutomorphicRepresentationsAndTransfer §§R17.3.6, R17.3.7 and
-gap:quaternionic-rational-model (the `L`-models of §0.5); MotivesAndAlgebraicCycles §7.1.
+R17.3.13 (the `L`-models of §0.5); MotivesAndAlgebraicCycles §7.1.
 
 ### 10.8 Conditional Hodge–Tate correspondence
 
@@ -2490,7 +2490,7 @@ every `ℓ`-adic realization and the class of §10.7 lies in `HT` without the hy
 - Without `K_{2d}(Π)` the statement is not asserted.
 
 *Needs:* §§0.1, 0.2, 0.5, 9.5, 10.3, 10.6, 10.7; GL2AutomorphicRepresentationsAndTransfer
-gap:quaternionic-rational-model; MotivesAndAlgebraicCycles §7.15.
+§R17.3.13; MotivesAndAlgebraicCycles §7.15.
 
 ### 10.9 The rational weight-two correspondence
 
@@ -2520,7 +2520,7 @@ factors, which belong to different groups, is asserted.
   isomorphism `2 ≃ 2`, and no isomorphism of the full summands is claimed.
 
 *Needs:* §§0.2, 0.5, 0.7, 10.3, 10.7, 10.8; GL2AutomorphicRepresentationsAndTransfer
-gap:quaternionic-rational-model (the `ℚ`-models of `π_{i,f}`); MotivesAndAlgebraicCycles §§2.2–2.3,
+§R17.3.13 (the `ℚ`-models of `π_{i,f}`); MotivesAndAlgebraicCycles §§2.2–2.3,
 2.6–2.7.
 
 ### Examples
@@ -2533,7 +2533,7 @@ structures of type `(1,0) + (0,1)`, `ℋ` is the `ℚ`-space `H²(Sh, ℚ)[I]` o
 
 Layers 0–9; MotivesAndAlgebraicCycles §§2.2–2.3, 2.6–2.7, 7.1, 7.15; ShimuraVarieties §§4.2, 4.3,
 4.9, 8.5, 8.6; GL2AutomorphicRepresentationsAndTransfer §§R16.4.5, R16.6.3, R17.3.1, R17.3.6, R17.3.7
-and gap:quaternionic-rational-model, gap:norm-subgroup-restriction; GlobalNumberFields Layer 1;
+and R17.3.13, gap:norm-subgroup-restriction; GlobalNumberFields Layer 1;
 ClassFieldTheory Layers 5, 10 and §5.4; EndoscopicTransferAndUnitaryTraceComparison §8.3; Tau Ceti
 `TauCeti.brauerCohomologyEquiv`, `TauCeti.brauerCohomologyEquiv_baseChange`;
 ArithmeticLocallySymmetricSpaces gap:shimura-matsushima-comparison; Mathlib `MvPolynomial.funext`.
@@ -2654,9 +2654,9 @@ It leaves the following to the named roadmaps and does not state them again.
   the Rallis inner product formula and nonvanishing criterion, the global see-saw and the toric theta
   pairing are MetaplecticAutomorphicForms §§0.15–0.17, 2.4c, 3.3, 3.7, 3.16, 3.23–3.36, 3.38, 5.6,
   6.4, 6.10–6.15 and 6.22. The Periods-I splitting of `B₁ ⊗_E B₂`, which its §3.32a compares with
-  its §3.24 without constructing it, and the stable-range nonvanishing for unitary dual pairs, which
-  its §3.9 states for orthogonal–symplectic pairs only, are asked of it in
-  gap:quaternionic-shimizu-lift and gap:unitary-stable-range.
+  its §3.24 without constructing it, is asked of it in gap:quaternionic-shimizu-lift; the
+  stable-range nonvanishing that its §3.9 states for orthogonal–symplectic pairs is its §3.45 for a
+  Hermitian line and the split skew-Hermitian plane.
 - Vogan–Zuckerman modules, their relative Lie algebra cohomology and its Hermitian Hodge
   decomposition are AutomorphicFormsOnReductiveGroups §§5.2 and 5.4; fields of rationality and
   descent are its §5.7; explicit `GL₂(ℝ)` modules are its §2.6; algebraic modular forms, with their
@@ -2944,19 +2944,19 @@ strong multiplicity one through agreeing unitary eigensystems off a finite set; 
 `k_τ + 2m_τ = w`; §R17.4.2 cyclic base change; §R17.4.13 the adjoint lift `Ad(π) = Sym²π ⊗ ω_π⁻¹`;
 §R17.4.16 quadratic automorphic induction, whose base change is `θ ⊞ θ^σ`.
 
-What GL2AutomorphicRepresentationsAndTransfer must provide (gap:quaternionic-rational-model): for a
-quaternion algebra `D` over a number field `F` and an irreducible admissible representation `π′_f` of
-`D^×(𝔸_{F,f})` with trivial central character, a `D^×(𝔸_{F,f})`-stable model of `π′_f` over every
-subfield `L ⊂ ℂ` containing `ℚ(π′_f)`, unique up to homothety, whose `K`-invariants are, for every
-compact open `K`, the `H_ℚ(D^×(𝔸_{F,f}), K)`-stable `L`-structure of `(π′_f)^K` (rational Hecke
-algebra as in the Conventions), unique up to homothety. Locally, at a place `v` where `D` splits, a
-one-dimensional `π′_v = χ_v∘det` has the model `L` itself, on which `g` acts by
-`χ_v(det g) ∈ ℚ(π′_v)`, and an infinite-dimensional `π′_v` has the model spanned over `L` by the
-translates of a nonzero vector of its newvector line, the one-dimensional space of
+§R17.3.13, *Rational models with trivial central character*: for a quaternion algebra `D` over a
+number field `F` and an irreducible admissible representation `π′_f` of `D^×(𝔸_{F,f})` with trivial
+central character, a `D^×(𝔸_{F,f})`-stable model of `π′_f` over every subfield `L ⊂ ℂ` containing
+`ℚ(π′_f)`, unique up to homothety, whose `K`-invariants are, for every compact open `K`, the
+`H_ℚ(D^×(𝔸_{F,f}), K)`-stable `L`-structure of `(π′_f)^K` (rational Hecke algebra as in the
+Conventions, for the Haar measure giving `K` volume one), unique up to homothety. Locally, at a
+place `v` where `D` splits, a one-dimensional `π′_v = χ_v∘det` has the model `L` itself, on which
+`g` acts by `χ_v(det g) ∈ ℚ(π′_v)`, and an infinite-dimensional `π′_v` has the model spanned over `L`
+by the translates of a nonzero vector of its newvector line, the one-dimensional space of
 `K₁(𝔭_v^c)`-invariants at its conductor `c`; a one-dimensional `π′_v` with ramified `χ_v` has no
 `K₁(𝔭_v^r)`-invariants for any `r`, so the newvector clause is not applied to it. At a place where
 `D` ramifies the model is spanned over `L` by the translates of a nonzero vector of a line fixed by a
-maximal torus, and there the trivial central character cannot be dropped (Wal85, Lemma I.1, p. 123,
+maximal torus, and there the trivial central character is used (Wal85, Lemma I.1, p. 123,
 Lemmas I.2.1–I.2.2, p. 124, whose proof treats dimension one separately, and §II.1 with its remark,
 pp. 147–148; IP23, §3.2, p. 19). This is the case with `L = ℚ(π′_f)` that §R17.3.8 leaves to a finite
 extension.
@@ -3017,13 +3017,12 @@ theorem that the global similitude theta lift formed with it, from `B^×` to
 `π̄_{B₁} ⊠ π̄_{B₂}` for the Jacquet–Langlands transfers of the transfer `π` of `σ`, and zero when
 either transfer is missing (IP23, proof of Lemma 9.2, p. 58).
 
-What MetaplecticAutomorphicForms must provide (gap:unitary-stable-range): for a local field `F_v` of
-characteristic zero, archimedean or not and of any residue characteristic, a quadratic étale algebra
-`E_v/F_v`, a one-dimensional Hermitian `E_v`-space `V_v` and the split two-dimensional
-skew-Hermitian `E_v`-space `W_v`, the theta lift of every character of `U(V_v)` to `U(W_v)`, for the
-Weil representation of §3.3 with any admissible pair of splitting characters, is nonzero (the stable
-range for unitary dual pairs, which §3.9 states for orthogonal–symplectic pairs only; IP23, proof of
-Lemma 9.1, p. 57).
+§3.45 `unitaryTheta_lineStableRange`: for a local field `F_v` of characteristic zero, archimedean or
+not and of any residue characteristic, a quadratic étale algebra `E_v/F_v`, a one-dimensional
+Hermitian `E_v`-space `V_v` and the split two-dimensional skew-Hermitian `E_v`-space `W_v`, the theta
+lift of every character of `U(V_v)` to `U(W_v)`, for the Weil representation of §3.3 with any
+admissible pair of splitting characters, is nonzero (the stable range of this unitary dual pair,
+which §3.9 states for orthogonal–symplectic pairs only; IP23, proof of Lemma 9.1, p. 57).
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 

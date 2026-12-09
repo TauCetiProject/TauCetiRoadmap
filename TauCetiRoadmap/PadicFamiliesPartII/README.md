@@ -338,7 +338,7 @@ Let `ρ̄ : G_ℚ → GSp₄(𝔽̄_p)` be absolutely irreducible and unramified
 
 A proof route: choose in each component a sufficiently large weight `k`; at that weight compare, by the isolated spherical refinement and control, the specialization with spherical ordinary cohomology in degrees 0 and 1; at the same finite representation the holomorphic and generic limits of discrete series contribute equal localized multiplicities; derived base change transports the zero virtual rank to the component. At `p = 2` use the full local algebra rather than a semisimple splitting of the finite characters.
 
-*Needs:* HigherHidaAndColemanTheory §9.5, §9.8; §3.3; §3.4; AutomorphicFormsOnReductiveGroups §6.5, §6.6; gap:gsp4-singular-balance; EndoscopicTransferAndUnitaryTraceComparison §11.1; DeformationAndDerivedPatchingAlgebra §7.3.
+*Needs:* HigherHidaAndColemanTheory §9.5, §9.8; §3.3; §3.4; AutomorphicFormsOnReductiveGroups §6.5, §6.6; ModularityAndLanglandsExtensions §3.31; AutomorphicBundlesPartII §7.3, §8.9; EndoscopicTransferAndUnitaryTraceComparison §11.1; DeformationAndDerivedPatchingAlgebra §7.3.
 
 **Checks.**
 
@@ -352,7 +352,7 @@ At `p = 5`, `k = 0`, `r = 2`: the Klingen family `M_Kli` is perfect of amplitude
 
 ### Dependencies
 
-AlgebraicModularFormsAndSerreWeightsPartII §7.5; AlgebraicModuliForArithmeticGeometry §7.5; AutomorphicBundles §11.16, §12.11; AutomorphicBundlesPartII §5.1, §5.2; AutomorphicFormsOnReductiveGroups §6.5, §6.6; DeformationAndDerivedPatchingAlgebra §7.3; EndoscopicTransferAndUnitaryTraceComparison §11.1; HigherHidaAndColemanTheory §2.3, §9.4, §9.5, §9.8; HodgeTateAndCanonicalSubgroups §0.14, §0.15, §0.16; IntegralHeckeAndGaloisDeterminants §3a.2; PadicFamilies §0a.22; PELModuli §M5.1; SchemeAndStackFoundations §2.18, §2.19, §2.20; ShimuraCompactifications §4.1, §4.3, §4.10, §6.16, §6.17, §7.16; SmoothRepresentationsOfLocalGroups §SR.4.5; gap:gsp4-singular-balance; gap:partial-hasse-regularity.
+AlgebraicModularFormsAndSerreWeightsPartII §7.5; AlgebraicModuliForArithmeticGeometry §7.5; AutomorphicBundles §11.16, §12.11; AutomorphicBundlesPartII §5.1, §5.2, §7.3, §8.9; AutomorphicFormsOnReductiveGroups §6.5, §6.6; DeformationAndDerivedPatchingAlgebra §7.3; EndoscopicTransferAndUnitaryTraceComparison §11.1; HigherHidaAndColemanTheory §2.3, §9.4, §9.5, §9.8; HodgeTateAndCanonicalSubgroups §0.14, §0.15, §0.16; IntegralHeckeAndGaloisDeterminants §3a.2; PadicFamilies §0a.22; PELModuli §M5.1; SchemeAndStackFoundations §2.18, §2.19, §2.20; ShimuraCompactifications §4.1, §4.3, §4.10, §6.16, §6.17, §7.16; SmoothRepresentationsOfLocalGroups §SR.4.5; ModularityAndLanglandsExtensions §3.31; gap:partial-hasse-regularity.
 
 ## Layer 4: Hilbert coefficient geometry and special-fibre correspondences
 
@@ -1467,7 +1467,9 @@ What ShimuraCompactifications must provide (gap:tame-boundary-stabilizers): §4.
 
 - §5.1: the formally canonical and formally subcanonical chart criterion of ShimuraCompactifications §7.21 verified on the compactified p-level spans and the Hilbert–Siegel `G₁` quotient, with its compatibility with base change.
 - §5.2: toroidal-to-minimal relative vanishing: for a normalized PEL toroidal-to-minimal map π and a quasi-coherent extension E satisfying the chart criterion, `R^iπ_*(E(−nD′)) = 0` for `i > 0` and `n ≥ 0` when E is formally subcanonical (`n > 0` when formally canonical), also over an open of the minimal model and over finite coefficient algebras on which the criterion holds; canonical coefficients at `n = 0` are not covered.
+- §7.3: for the Siegel threefold, k ≥ R_sing − 1 with parameter λ₁ = −k−1 < 0 and c = k+4, the interior H⁰ and H¹ of `Ω^(k,2)` decompose into the holomorphic and generic archimedean-limit contributions, respectively, with their actual cuspidal multiplicities. With ModularityAndLanglandsExtensions §3.31 this gives, for a non-Eisenstein prime-to-p Hecke eigensystem of GSp₄ and a sufficiently large singular weight, equality of the localized coherent multiplicities of the holomorphic and generic limits of discrete series at the same finite representation (P20 Proposition 15.2.4.1); used in §3.5.
 - §8.8: for F totally real, p totally split, a neat level that is hyperspecial, paramodular, Siegel parahoric, Klingen parahoric or Iwahori at each place above p (its §8.5), weights `k_v ≥ l_v ≥ 2` with `k_v ≡ l_v mod 2`, the `|·|²` central-diamond subspace and a non-Eisenstein residual ideal m: for `i = 0, 1` a Hecke-equivariant injection of the multiplicity-counted sum of `π_f^K` over cuspidal π congruent to m, holomorphic at the real places with `l_v > 2` and nonholomorphic at exactly i of those with `l_v = 2`, into `H^i(X, ω^κ(−D))_m`; equality in degree 0, and in degrees 0 and 1 when `k_v − l_v > R_gap` and either `l_v = 2` or `l_v > R_gap` at every real place, for an absolute constant `R_gap` (BCGP21 Theorem 3.10.1). Used at the witness weights of §5.9 only.
+- §8.9: over ℚ, under EndoscopicTransferAndUnitaryTraceComparison §11.1, the summed equality h¹ = h⁰ of localized coherent cohomology in weight (a, 2), for every a ≥ 2, at neat prime-to-p level and non-Eisenstein localization.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
@@ -1493,9 +1495,11 @@ What ShimuraCompactifications must provide (gap:tame-boundary-stabilizers): §4.
 
 - §6.5, §6.6: coherent cohomology of discrete series and their limits, and the large-weight classifications (including the `Res_{F/ℚ}GSp₄` large-weight theorem and the sign-corrected Pilloni Theorem 15.2.2.1(2)).
 
-What AutomorphicFormsOnReductiveGroups must provide (gap:gsp4-singular-balance): §6.6 — For a non-Eisenstein prime-to-p Hecke eigensystem of GSp₄ and a sufficiently large singular weight, equality of the localized coherent multiplicities of the holomorphic and generic limits of discrete series at the same finite representation (P20 Proposition 15.2.4.1).
-
 What AutomorphicFormsOnReductiveGroups must provide (gap:gsp4-weight-two-stability): §6.6 — Stability of the coherent multiplicity at weight (2,2) along the stable Arthur parameter: for an eigensystem `m_f` as in BCGP25 Theorem 4.12.4, `dim H^0(Sh, ω^{(2,2;−w)})[m_f]` equals `dim H^2(Sh, ω^{(1,1;−w)})[m_f]`.
+
+### From TauCetiRoadmap.ModularityAndLanglandsExtensions
+
+- §3.31: for a discrete automorphic representation π_f ⊗ π(λ)^h of GSp₄ over ℚ with λ = (λ₁, 0; c), λ₁ > 0, in the coordinates of its §3.29, where `Ω^(k,2)` has λ₁ = k+1, whose finite part is unramified outside Np and congruent to a non-Eisenstein ideal with irreducible residual Galois representation: it is of general type, and π_f ⊗ π(λ)^h is automorphic exactly when π_f ⊗ π(λ)^g is, both with multiplicity one (P20 Proposition 15.2.4.1). Its classification-dependent conclusion uses that roadmap's trace-formula inputs.
 
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
 

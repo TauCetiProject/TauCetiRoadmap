@@ -229,7 +229,7 @@ Fix `F` CM or totally real and a soluble Galois extension `M/F` of degree `m`, w
 
 *Route.* Reduce to `m` prime: for `F ⊂ F_1 ⊂ M` with `F_1/F` cyclic of prime degree, the restriction to `G_M` of the Hodge–Tate regular `Ind_{G_M}^{G_F} r` is the sum of the `Gal(M/F)`-conjugates of `r`, which are therefore pairwise non-isomorphic, so `Ind_{G_M}^{G_{F_1}} r` is irreducible (Mackey); apply the prime case and induct. For `m` prime, with `σ` generating `Gal(M/F)` and `κ` its character group, `r_{l,ι}(Π) ⊗ κ ≅ r_{l,ι}(Π)` gives `Π ⊗ (κ ∘ Art_F ∘ det) ≅ Π`, so there is a cuspidal `π` on `GL_n(𝔸_M)` with `π ⊞ π^σ ⊞ ⋯ ⊞ π^{σ^{m−1}}` the base change of `Π` (EndoscopicTransferAndUnitaryTraceComparison §6.26); `π ⊗ ‖det‖^{n(1−m)/2}` is regular algebraic. Polarization: `π^c ≅ (π^{σ^i})^∨ ⊗ (χ ∘ N_{M/F⁺} ∘ det)` for some `i`; the central character makes `π ⊗ ‖det‖^{−wt(χ)/4}` unitary with half-integral Harish-Chandra parameter at each `v | ∞`, so Lemma 2.2.3 gives `π_v^c ≅ π_v^∨ ⊗ |det|_v^{wt(χ)/2}`, and regularity of the base change forces `i = 0`. Finally `r_{l,ι}(Π)|G_M` is both `⊕_j r_{l,ι}(π ⊗ ‖det‖^{n(1−m)/2})^{σ^j}` and `⊕_j r^{σ^j}`, and irreducibility of `r` identifies `r` with one summand.
 
-*Needs:* §§0.3, 0.9; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.26 (cyclic base change and automorphic induction); ArithmeticGaloisRepresentations §1.3 (continuous induction from open subgroups, Frobenius reciprocity, the Mackey decomposition), §5.3 (recognition by Frobenius polynomials); AutomorphicFormsOnReductiveGroups Layer 2 (real reductive representations), for the archimedean statement recorded as a supplier gap in the contracts.
+*Needs:* §§0.3, 0.9; EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.26 (cyclic base change and automorphic induction); ArithmeticGaloisRepresentations §1.3 (continuous induction from open subgroups, Frobenius reciprocity, the Mackey decomposition), §5.3 (recognition by Frobenius polynomials); AutomorphicFormsOnReductiveGroups Layer 2 (real reductive representations), with §2.26 for the archimedean statement.
 
 **Checks.**
 
@@ -2154,7 +2154,7 @@ What AutomorphicGaloisRepresentationsPartII must provide (gap:unitary-shimura-in
 
 Use highest-weight characters and duals (§5.1), algebraic modular forms with arbitrary continuous coefficient action (§7.4), and finite stabilizers, base change and automorphic realization (§7.5).
 
-What AutomorphicFormsOnReductiveGroups must provide (gap:unitary-dual-conjugate-self-duality): An irreducible unitary `(𝔤, K)`-module of `GL_n(ℝ)` or `GL_n(ℂ)` with half-integral Harish-Chandra parameter satisfies `π^c ≅ π^∨`, by Tadić's classification of the unitary dual (BLGGT14, Lemma 2.2.3).
+Use §2.26: an irreducible unitary `(𝔤, K)`-module of `GL_n(ℝ)` or `GL_n(ℂ)` with half-integral Harish-Chandra parameter satisfies `π^c ≅ π^∨`, by Tadić's classification of the unitary dual (BLGGT14, Lemma 2.2.3).
 
 ### From TauCetiRoadmap.CompletedCohomologyAndLocalGlobalCompatibility
 

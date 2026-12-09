@@ -796,9 +796,9 @@ The proof route: −λ is dominant integral for 𝔟⁻ and −u·λ is the 𝔟
 
 ### 4.6 Kostant homology of nilradicals
 
-For a standard parabolic P = M_P N_P ⊇ B of a split reductive group over E with Lie algebras 𝔫_P, 𝔫_P⁻ and a finite-dimensional algebraic representation V, prove that H_q(𝔫, V) ≅ H^q(𝔫, V^∨)^∨ as algebraic M_P-representations, for 𝔫 = 𝔫_P or 𝔫_P⁻, where V^∨ is the contragredient, by duality of the finite-dimensional Chevalley–Eilenberg complexes, keeping the action on ∧^q 𝔫. With Kostant's theorem (ArithmeticLocallySymmetricSpaces ALS.4.5; gap:kostant-split-reductive) this gives, for V = L(λ) with λ dominant and W^P Kostant's minimal-length representatives, H_q(𝔫_P⁻, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) V^(M_P)_w·λ (apply Kostant to the opposite positive system and dualise) and H_q(𝔫_P, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) (V^(M_P)_(w·λ^∨))^∨ with λ^∨ = −w_0λ the highest weight of L(λ)^∨; for P = B these are the characters w·λ and −(w·(−w_0λ)) = w_0(w′·λ) with w′ = w_0ww_0 (Schraen, Théorème 4.10 and (4.40)–(4.42), p. 82, for the homological form).
+For a standard parabolic P = M_P N_P ⊇ B of a split reductive group over E with Lie algebras 𝔫_P, 𝔫_P⁻ and a finite-dimensional algebraic representation V, prove that H_q(𝔫, V) ≅ H^q(𝔫, V^∨)^∨ as algebraic M_P-representations, for 𝔫 = 𝔫_P or 𝔫_P⁻, where V^∨ is the contragredient, by duality of the finite-dimensional Chevalley–Eilenberg complexes, keeping the action on ∧^q 𝔫. With Kostant's theorem (ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14) this gives, for V = L(λ) with λ dominant and W^P Kostant's minimal-length representatives, H_q(𝔫_P⁻, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) V^(M_P)_w·λ (apply Kostant to the opposite positive system and dualise) and H_q(𝔫_P, L(λ)) ≅ ⊕_(w∈W^P, ℓ(w)=q) (V^(M_P)_(w·λ^∨))^∨ with λ^∨ = −w_0λ the highest weight of L(λ)^∨; for P = B these are the characters w·λ and −(w·(−w_0λ)) = w_0(w′·λ) with w′ = w_0ww_0 (Schraen, Théorème 4.10 and (4.40)–(4.42), p. 82, for the homological form).
 
-*Needs:* 4.1; ArithmeticLocallySymmetricSpaces ALS.4.5 with gap:kostant-split-reductive.
+*Needs:* 4.1; ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14.
 
 **Checks.**
 
@@ -812,7 +812,7 @@ For a standard parabolic P = M_P N_P ⊇ B of a split reductive group over E wit
 
 ### Dependencies
 
-LieHighestWeight Layers 3, 7, 9; ReductiveGroups Layers 1, 4, 7 and 8, §9A, item 5 (*The split-field producer used here*), and §§9C and 10A; ArithmeticLocallySymmetricSpaces ALS.4.5 with gap:kostant-split-reductive; `TauCeti.VermaModule`, `TauCeti.irreducibleQuotient`, `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`, `TauCeti.exists_isCompl_of_isKilling`, `TauCeti.complementedLattice_lieSubmodule_of_isSemisimple_center`, `TauCeti.harishChandraIso`, `TauCeti.vermaCentralCharacter_eq_iff`; Mathlib `UniversalEnvelopingAlgebra`.
+LieHighestWeight Layers 3, 7, 9; ReductiveGroups Layers 1, 4, 7 and 8, §9A, item 5 (*The split-field producer used here*), and §§9C and 10A; ArithmeticLocallySymmetricSpaces ALS.4.5 and ALS.4.14; `TauCeti.VermaModule`, `TauCeti.irreducibleQuotient`, `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`, `TauCeti.exists_isCompl_of_isKilling`, `TauCeti.complementedLattice_lieSubmodule_of_isSemisimple_center`, `TauCeti.harishChandraIso`, `TauCeti.vermaCentralCharacter_eq_iff`; Mathlib `UniversalEnvelopingAlgebra`.
 
 ## Layer 5: Locally analytic parabolic induction, principal series and Schraen's spectral sequence
 
@@ -1728,7 +1728,7 @@ ReductiveGroups Layer 1 (finite-dimensional algebraic representations as comodul
 
 ALS.4.5 (*Kostant's theorem over a splitting field*): H^q(n_P, V_λ) ≅ ⊕_(w∈W^P, ℓ(w)=q) V^M_w·λ as algebraic M-representations, over a characteristic-zero field splitting 𝐆 = Res_(F/ℚ)G.
 
-What ArithmeticLocallySymmetricSpaces must provide (gap:kostant-split-reductive): the statement of ALS.4.5 for an arbitrary split connected reductive group over a field of characteristic zero with a parabolic P = MN containing a Borel, not only for base changes of Weil restrictions of groups over number fields; ALS.4.5's descent proof uses only the split group.
+ALS.4.14 (*Kostant's theorem for split reductive groups*): the statement of ALS.4.5 for an arbitrary split connected reductive group over a field of characteristic zero with a parabolic P = MN containing a Borel, not only for base changes of Weil restrictions of groups over number fields; its proof is ALS.4.5's descent, which uses only the split group.
 
 ### From TauCetiRoadmap.VStackSheavesAndLisseCategories
 

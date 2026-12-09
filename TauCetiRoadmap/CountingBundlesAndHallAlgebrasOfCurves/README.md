@@ -1020,7 +1020,7 @@ The interface has the following properties.
 
 One route is as follows. Use stable Higgs sheaf GIT and fixed-degree boundedness for the coarse moduli problem, retaining the scalar gerbe. Compute the tangent-obstruction complex; scalar automorphisms and their dual obstruction give the smooth coarse dimension 2D. Prove canonical Hitchin properness, geometric connectedness and the pure-D-dimensional nilpotent Lagrangian theorem, in every characteristic; §§8.1 and 9.1 use them.
 
-*Needs:* §7.1; SchemeAndStackFoundations §§1.18–1.21; AlgebraicModuliForArithmeticGeometry §1.3; SchemeAndStackFoundations §4.14; AlgebraicModuliForArithmeticGeometry §4.19 and its reductive-character-GIT contract; EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7 and its locally-free-locus contract; SchemeAndStackFoundations §§4.1, 4.5.
+*Needs:* §7.1; SchemeAndStackFoundations §§1.18–1.21; AlgebraicModuliForArithmeticGeometry §1.3; SchemeAndStackFoundations §4.14; AlgebraicModuliForArithmeticGeometry §4.19 and its reductive-character-GIT contract; EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7, 3.20; SchemeAndStackFoundations §§4.1, 4.5.
 
 **Checks.**
 
@@ -1045,7 +1045,7 @@ For rank one, H=Pic^d×A^g and Λ=Pic^d; its scalar stack has one fewer dimensio
 - EndoscopicTransferAndUnitaryTraceComparison §3.7.
 - AlgebraicModuliForArithmeticGeometry §1.3; SchemeAndStackFoundations §4.14.
 - AlgebraicModuliForArithmeticGeometry §4.19 and its reductive-character-GIT contract.
-- EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7 and its locally-free-locus contract.
+- EndoscopicTransferAndUnitaryTraceComparison §§3.6–3.7, 3.20.
 - SchemeAndStackFoundations §§4.1, 4.5.
 
 ## Layer 8: Białynicki-Birula strata and all-characteristic Higgs counting
@@ -1517,7 +1517,7 @@ What AlgebraicModuliForArithmeticGeometry must provide (gap:reductive-character-
 
 Section 3.7 supplies coherent canonical Higgs sheaves and ordinary geometric slope (semi)stability over every field, and the bounded good-line presentation: the strongly L₁-generated sheaves of class α form the quotient of the single-frame Quot open by GL_N, N=χ(L₁,F), and §3.7(a) puts every semistable Higgs bundle of class α there. Section 3.6 supplies the general reductive bundle Higgs stack, with its stated restriction on the characteristic and Weyl order. Use the coherent GL_r carrier of §3.7 with this bounded presentation for the stable moduli of §7.3. The locally free open gives the all-characteristic bundle carrier; comparison with §3.6 uses that section’s characteristic restriction.
 
-What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:fixed-source-good-lines): For every field, construct the canonical GL_r Higgs bundle stack as the locally free open substack of the coherent canonical Higgs carrier of §3.7, with its bounded Quot charts; over finite fields identify it with the GL_r Hitchin stack of §3.6 when the characteristic does not divide r!.
+Section 3.20 supplies, for every field, the canonical GL_r Higgs bundle stack as the locally free open substack of the stack of coherent canonical Higgs sheaves, with its bounded Quot charts over the good-line opens of §3.7; over finite fields it identifies this stack with the GL_r Hitchin stack of §3.6 when the characteristic does not divide r!.
 
 The stable canonical coarse geometry and the positive exact category are targets here. The generic higher-degree-twist smoothness and anisotropic properness results are not used as canonical-twist stable coarse theorems. For r=1 every Higgs bundle of class (1,d) is semistable and lies in the presentation. On P¹ with L₁=O(−n), the bundle O(a)⊕O(−a) with a≥n+2 has Ext¹(L₁,O(−a))=H¹(O(n−a))≠0 and lies outside it; every Higgs field on it leaves O(a) invariant, since O(a)→O(−a−2) vanishes, so it is unstable, as §3.7(a) requires.
 

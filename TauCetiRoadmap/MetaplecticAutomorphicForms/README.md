@@ -521,6 +521,25 @@ Prove `weil_quadraticUncertainty`: Let (V,q) be a positive-dimensional nondegene
 
 (LZ22, Proposition8.1.2, Corollary8.1.4 PDF56–57). *Needs:* 2.5, 2.6; AutomorphicLFunctionsAndLocalFactors §AL.0.3.1 (local Fourier inversion).
 
+### 2.8a Classical square-root model of the real rank-one cover
+
+Prove `metaplectic_classicalSquareRootModel`: Let `Mp₂ᶜˡ` be the set of pairs `(g,φ)` with `g=[[a,b],[c,d]]∈SL₂(ℝ)` and `φ:ℍ→ℂ` holomorphic with `φ(τ)²=cτ+d`, with product `(g₁,φ₁)(g₂,φ₂)=(g₁g₂,(φ₁∘g₂)φ₂)` and the topology for which `(g,φ)↦(g,φ(i))` is a homeomorphism onto its image in `SL₂(ℝ)×ℂ^×`. It is a connected topological group, and `(g,φ)↦g` is a nonsplit central extension of `SL₂(ℝ)` by `{(1,±1)}`. For `W=ℝ²` with its standard symplectic form, `ψ(t)=e(t)` and the Schrödinger model on `S(ℝ)` of 0.15 with the Weil representation of 2.4c, there is exactly one isomorphism of topological central extensions from `Mp₂ᶜˡ` onto the cover `Mp(W)` of 2.4b over the identity of `SL₂(ℝ)=Sp(W)`, matrices read in Kudla's convention of 2.4b. It sends `(1,−1)` to the nontrivial central element and is characterized by the Gaussian law `ω_ψ(g,φ)G_τ=φ(τ)⁻¹G_{gτ}` for `G_τ(x)=e(τx²/2)`, `τ∈ℍ`, `gτ=(aτ+b)/(cτ+d)`.
+
+Integral lifts and cocycle. Let `Mp₂(ℤ)` be the preimage of `SL₂(ℤ)`, `T=[[1,1],[0,1]]`, `S=[[0,−1],[1,0]]`, `T̃=(T,1)` and `S̃=(S,√τ)` with the principal root. Then `ω_ψ(T̃)` is multiplication by `e(x²/2)` and `ω_ψ(S̃)=e^{−πi/4}F_S`, where `F_S f(y)=∫f(x)e(−xy)dx` is the unitary Fourier transform lying over `S` in the normalizer of 1.3. `T̃` and `S̃` generate `Mp₂(ℤ)`, and `S̃²=(S̃T̃)³=Z` with `Z=(−1,i)` central of order 4, `Z²=(1,−1)` and `ω_ψ(Z)f(x)=−if(−x)`. For `g∈SL₂(ℝ)` put `j(g,τ)=cτ+d` and `s(g)=(g,√(cτ+d))` with the principal root, holomorphic in τ because `cτ+d` is nonreal for `c≠0` and constant for `c=0`. Then `s(g₁)s(g₂)=(1,σ(g₁,g₂))s(g₁g₂)`, where the principal-root cocycle `σ(g₁,g₂)=√j(g₁,g₂τ)·√j(g₂,τ)/√j(g₁g₂,τ)` lies in `{±1}` and does not depend on τ.
+
+Real place only; `e(t)=exp(2πit)`, the self-dual measure for ψ, and principal square roots with argument in `(−π/2,π/2]`. `SL₂(ℝ)` acts on ℍ by Möbius transformations on the left; Kudla's `m(a)=diag(a,a⁻¹)`, `a>0`, and `n(b)=[[1,b],[0,1]]` act by `τ↦a²τ` and `τ↦τ+b`, and the Schrödinger-model operators `f(x)↦a^{1/2}f(xa)` and `f(x)↦e(bx²/2)f(x)` over them send `G_τ` to `a^{1/2}G_{a²τ}` and `G_{τ+b}`.
+
+*Proof input.* The cocycle `j(g₁g₂,τ)=j(g₁,g₂τ)j(g₂,τ)` makes the product associative. For `k_θ=[[cos θ,−sin θ],[sin θ,cos θ]]` the continuous root of `j(k_θ,i)=e^{iθ}` runs from 1 to −1 as θ goes from 0 to 2π, so `Mp₂ᶜˡ` is connected and has no continuous section. An operator over g in the normalizer sends `G_τ` to a multiple `κ(τ)G_{gτ}`, since `G_τ` spans the solutions in `S(ℝ)` of `f′=2πiτxf`, a condition the normalizer transports to the one for `gτ`. The factor κ is holomorphic, and unitarity with `‖G_τ‖²=(2 Im τ)^{−1/2}` gives `|κ(τ)|⁻²=|cτ+d|`, so `κ⁻²/j(g,·)` is a constant of modulus one. On `Mp(W)` this constant is a continuous character, trivial because `Mp(W)` is connected (2.4b) with perfect Lie algebra; hence `x↦(g,κ_x⁻¹)` is a homomorphism `Mp(W)→Mp₂ᶜˡ` with kernel 1, and its inverse is the asserted isomorphism. Two isomorphisms over the identity differ by a continuous homomorphism `SL₂(ℝ)→μ₂`, which is trivial. The value at `S̃` follows from `∫e(τx²/2)e(∓xy)dx=(−iτ)^{−1/2}e(−y²/(2τ))` and `(−iτ)^{−1/2}=e^{πi/4}τ^{−1/2}` for principal roots.
+
+*Needs:* 0.15, 1.3, 2.4b, 2.4c; AutomorphicLFunctionsAndLocalFactors §AL.0.3.1 (local Fourier inversion).
+
+**Checks.**
+
+- `ω_ψ(S̃)e^{−πx²}=e^{−πi/4}e^{−πx²}`: `Si=i`, `√i=e^{πi/4}`, and `e^{−πx²}` is its own Fourier transform.
+- Summing `ω_ψ(S̃)G_τ` over the integers with Poisson summation gives `θ(−1/τ)=e^{−πi/4}√τθ(τ)` for `θ(τ)=Σe^{πin²τ}`, the classical inversion with principal roots.
+- `s(S)²=(−1,i)=s(−1)`, so `σ(S,S)=1`, while `s(−1)²=(1,−1)` gives `σ(−1,−1)=−1`; the principal-root section is not multiplicative on `{±1}`. Since `j(Tg,τ)=j(g,τ)`, `σ(T,g)=1` for every g.
+- The other lift `(S,−√τ)` acts by `−e^{−πi/4}F_S`; the two lifts of `S` differ by `(1,−1)`, which acts as `−1`.
+
 ### Examples
 
 For `W=0` the metaplectic cover is `μ₂`, the kernel of `z↦z²` on the circle; the character `z↦z⁴` would leave `μ₄`. Changing `ψ` to `ψ⁻¹` conjugates the Fourier phase. On a rank-one graph with pairing `−xy`, the Leray quadratic value is `−x²/2`, fixing the graph convention. In characteristic two the division by 2 requires the explicit invertibility hypothesis.
@@ -1094,6 +1113,50 @@ Prove `theta_coefficientRationality`: For relevant `π`, let `U_π` be the finit
 Exact coefficient field L and embeddings; finite nonsymmetric set so the subgroup is open; class-field construction is imported.
 
 (DL24, Lemma4.5 and (4.2) arXiv PDF42). *Needs:* 3.43, 2.7; AutomorphicLFunctionsAndLocalFactors §AL.0.3.1 (change of additive character).
+
+### 3.45 Unitary stable range for a Hermitian line
+
+Prove `unitaryTheta_lineStableRange`: Let `F` be a local field of characteristic zero, archimedean or not and of any residue characteristic, `E/F` quadratic étale, `V` a one-dimensional Hermitian and `W` the split two-dimensional skew-Hermitian E-space, and let `ω` be the Weil representation of `U(V)×U(W)` of 3.3 for any nontrivial `ψ` and any admissible splitting characters `χV,χW`. For every continuous character `η` of `U(V)`, `Hom_{U(V)}(ω,η)≠0`. Hence the big theta lift `Θ(η)` to `U(W)`, whose dual is this Hom space, is nonzero, and by 3.5–3.6 so is `θ(η)`. This is the stable range of the pair: `W` contains an isotropic line, of rank `dim_E V`.
+
+At finite places `ω` is the smooth oscillator and `Θ` is taken in the coinvariant convention of 3.4; at `ℝ` and `ℂ` it is the Schwartz-space oscillator with continuous functionals and the archimedean analogue of 3.6. `U(V)=E¹` when E is a field and `U(V)≃F^×` when `E=F×F` (3.2a); in the split case η need not be unitary. The splitness of `W` is used.
+
+*Proof input.* Write `W=X⊕Y` with isotropic lines. `U(V)` preserves `(V⊗X)⊕(V⊗Y)` and acts on the Schrödinger model `S(V⊗Y)` by `φ↦ν(h)φ(h⁻¹x)`, ν a character of `U(V)` fixed by the splitting characters (3.3); no modulus factor occurs, since `h` acts on `V⊗Y` with determinant of absolute value 1. If E is a field, `U(V)=E¹` is compact and acts on `V⊗Y≃E` by multiplication. Choose a continuous character μ of `E^×` with `μ|E¹=νη⁻¹`, possible because `E¹` is a closed subgroup of the locally compact abelian group `E^×`, and a nonzero `E¹`-invariant smooth f with compact support in `E^×`; then `μf` is an η-eigenvector, so the η-isotypic projection of `ω` is nonzero. If `E=F×F`, `V⊗Y` is the sum of two lines on which `a∈U(V)≃F^×` acts by `a` and `a⁻¹`. Restriction to the first line maps `S(V⊗Y)` onto `S(F)` and intertwines the action with `ν(a)` times dilation, so composing it with a nonzero eigendistribution of AutomorphicLFunctionsAndLocalFactors §AL.1.2.5, for the quasi-character determined by ν and η, gives a nonzero element of `Hom_{U(V)}(ω,η)`.
+
+*Needs:* 0.15, 3.2a, 3.3, 3.4, 3.5, 3.6; AutomorphicLFunctionsAndLocalFactors §AL.1.2.5 (eigendistributions on `S(F)`).
+
+**Checks.**
+
+- For `η=ν`, evaluation `φ↦φ(0)` is a nonzero element of `Hom_{U(V)}(ω,η)`, since `U(V)` fixes the origin.
+- At `F=ℝ`, `E=ℂ`, the functions `x^k e^{−π|x|²}` and `x̄^k e^{−π|x|²}`, `k≥0`, are rotation eigenvectors of every integer weight, so after the twist by ν every character of `U(1)` occurs.
+- For a quadratic field `E/F` of nonarchimedean fields, 3.18 with `n=1` gives a character of `U(V)` whose lift is nonzero for only one of the two two-dimensional skew-Hermitian spaces; by this target it is the split one, so the splitness of `W` cannot be dropped.
+
+### 3.45a Quadratic twists of similitude theta lifts
+
+Prove `similitudeTheta_twist`: In the setting of 3.34, with multipliers `ν_G,ν_H`, matched subgroup `R={(g,h):ν_G(g)=ν_H(h)}` and `Ω=c-Ind_R^{G×H⁺}ω`, let χ be a character of `F^×` and `ξ=(χ∘ν_G)⊠(χ⁻¹∘ν_H)` on `G×H⁺`. Then `Ω⊗ξ≃Ω`, and consequently `Θ(σ⊗χ∘ν_G)≃Θ(σ)⊗χ⁻¹∘ν_H` and `θ(σ⊗χ∘ν_G)≃θ(σ)⊗χ⁻¹∘ν_H` for every irreducible σ of G, in the maximal-isotypic convention of 3.4. For the `PGSp₆` pairs of 3.41–3.42, with `H` one of split `PGSO₈`, split `PGO₆` and `PGO_{5,1}`, and χ quadratic, this reads `θ_H(σ⊗χ∘sim)≃θ_H(σ)⊗χ∘sim_H` for every `σ∈Irr(PGSp₆(F))`, `sim_H` the multiplier of H. Under `PGSO₆≃PGL₄`, induced by `g↦Λ²g`, and `PGSO_{5,1}≃PGL₂(D)`, D the quaternion division algebra over F, the character `χ∘sim_H` restricts to `χ∘det`, respectively `χ∘Nrd`.
+
+Characteristic-zero nonarchimedean `F`. `H⁺` is the multiplier-image subgroup of 3.34; for the `PGSp₆` pairs it is all of `H`, since `sim` is surjective on `GSp₆(F)`. Scalars `z` have `sim(z)=z²`, so for quadratic χ the twist `σ⊗χ∘sim` is again trivial on the centre.
+
+*Proof input.* On R, `χ(ν_G(g))χ⁻¹(ν_H(h))=1`, so ξ restricts trivially to R and `f↦ξf` is an isomorphism `Ω⊗ξ→c-Ind_R^{G×H⁺}(ω⊗ξ|_R)=Ω`. Twisting by ξ identifies `Hom_{G×H⁺}(Ω,σ⊗τ)` with `Hom_{G×H⁺}(Ω,(σ⊗χ∘ν_G)⊗(τ⊗χ⁻¹∘ν_H))`, which matches the maximal isotypic quotients; twisting preserves semisimple quotients, which gives the small lifts. For the restriction, `GSO₆≃(GL₄×GL₁)/{(z,z⁻²)}` with multiplier `t²det g` for the wedge pairing `Λ²F⁴×Λ²F⁴→Λ⁴F⁴≃F`, and `GSO_{5,1}≃(GL₂(D)×GL₁)/{(z,z⁻²)}` with multiplier `t²Nrd(g)`; a quadratic χ kills the square `t²`.
+
+(GS23b, proof of Theorem 12.6, pp. 38–39). *Needs:* 3.4, 3.5, 3.34, 3.41, 3.42; SmoothRepresentationsOfLocalGroups §SR.2.1.
+
+**Checks.**
+
+- χ trivial gives the identity. For the nonquadratic `χ=|·|^s` the two sides are twisted by `|·|^s` and `|·|^{−s}`, and `σ⊗χ∘sim` no longer has trivial central character.
+- For `g=diag(a,1,1,1)`, `Λ²g` has multiplier `a`, so `χ∘sim_H` takes the value `χ(a)=χ(det g)` there. The other identification, through `g↦Λ²(ᵗg⁻¹)`, gives `χ(a⁻¹)`, the same value for quadratic χ.
+
+### 3.45b Steinberg vanishing at split PGO₆
+
+Prove `theta_pgsp6SteinbergVanishing`: The similitude theta lift (3.34) of the Steinberg representation `St` of `PGSp₆(F)` to split `PGO₆(F)≃PGL₄(F)⋊{±1}` is zero.
+
+Characteristic-zero nonarchimedean `F`; split `PGO₆` is the six-dimensional member of the split tower of 3.42, with the similitude convention of 3.34. `St` is the unique irreducible subrepresentation of the normalized principal series of `PGSp₆(F)` induced from `δ_B^{1/2}`.
+
+(GS23b, proof of Lemma 12.5, p. 37). *Needs:* 3.10, 3.34, 3.41, 3.42.
+
+**Checks.**
+
+- `St` is generic, so 3.41 gives it a nonzero lift to split `PGSO₈`; the vanishing concerns the smaller member `PGO₆` of the split tower only.
+- A nonzero lift to split `PGSO₈` gives one to `PGO₈` by Frobenius reciprocity, so by 3.42 `St` has zero lift to `PGO_{5,1}`.
 
 ### Examples
 
@@ -3420,7 +3483,7 @@ Within this roadmap: Layers 2, 4, 6 and 7. From other roadmaps: AutomorphicForms
 
 ## Downstream consumers
 
-GrossZagierAndArithmeticHeights consumes the analytic toric and Waldspurger interfaces (6.22) and the coherent and incoherent sections with the arithmetic theta normalizations (6.7–6.9). RankOneConverse §4.1 consumes 8.85–8.87 and owns the final quadratic-twist nonvanishing argument. ModularityAndLanglandsExtensions consumes the local theta correspondence of Layer 3 for its theta-based local Langlands constructions, and a local Langlands parametrization it constructs for `Sp₆` instantiates the hypothesis of 3.41. QSeriesPartitionsAndMockModularForms uses the classical multiplier and Fourier conventions of Layer 7. A function-field roadmap that constructs factorization gerbes, metaplectic geometric Satake and global excursion operators instantiates 4.8.
+GrossZagierAndArithmeticHeights consumes the analytic toric and Waldspurger interfaces (6.22) and the coherent and incoherent sections with the arithmetic theta normalizations (6.7–6.9). RankOneConverse §4.1 consumes 8.85–8.87 and owns the final quadratic-twist nonvanishing argument. ModularityAndLanglandsExtensions consumes the local theta correspondence of Layer 3 for its theta-based local Langlands constructions, and a local Langlands parametrization it constructs for `Sp₆` instantiates the hypothesis of 3.41. QSeriesPartitionsAndMockModularForms uses the classical multiplier and Fourier conventions of Layer 7. A function-field roadmap that constructs factorization gerbes, metaplectic geometric Satake and global excursion operators instantiates 4.8. HodgeClassesForJacquetLanglands uses the unitary stable range of 3.45. LocalLanglandsCorrespondenceForG2 uses the `PGSp₆` similitude lifts of 3.41–3.42 with the twist rule 3.45a and the Steinberg vanishing 3.45b.
 
 ## Scope and ownership
 

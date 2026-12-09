@@ -2521,6 +2521,46 @@ Prove `wrong_sign_weyl_vanishing`. Let `D>0` be a fundamental discriminant, `D=d
 For `Re(s)=1/2`, absolute integrability of `E(z,s)` over `F_A` for `dμ=y^{−2}dxdy` is the last bullet of AnalyticNumberTheoryPartI §2.1b, which covers every region compact apart from finitely many cusp ends of finite width.
 
 
+### 4.21 Smooth kernels on compact quotients
+
+Prove `compact_quotient_kernel_expansion`. Let `X=Γ\G` be a compact quotient of §4.7 after its central quotient: `G` is a real reductive group, `Γ⊂G` is discrete, and `X` is a compact manifold of dimension `d_X=dim G` with the invariant quotient measure. All statements below are also made for a finite disjoint union `X` of such quotients `Γ_c\G` of one group `G`, as at fixed finite level: `G` acts on every component by right translation, each component carries a positive multiple of its invariant quotient measure, and the summands `V_i` of `L²(X)` need not be supported on single components. Fix a decomposition `L²(X)=⊕̂_{i∈I}V_i` into irreducible closed `G`-invariant subspaces (§4.7), with orthogonal projections `P_i`, and a basis `X₁,…,X_{d_X}` of `𝔤`. Write `R(Y)` for the derivative of right translation along `Y∈𝔤`, put `Δ=1−Σ_jR(X_j)²` on `C^∞(X)`, and take the `C^m` norms on `X` and on `X×X` as suprema of at most `m` derivatives `R(X_j)` in each variable. For `k∈C^∞(X×X)` let `T_k f(x)=∫_X k(x,y)f(y)dy`.
+
+*Standing hypotheses:* compact quotient after the central quotient of §4.7; smooth kernel on `X×X`; a fixed irreducible decomposition. When an isomorphism class occurs more than once, the individual `k_ij` below depend on the decomposition, while their sums over pairs of isotypic components do not.
+
+Prove the following API statements.
+- `laplacian`: `Δ` is `1` plus the Laplace–Beltrami operator of the metric in which the `R(X_j)` are orthonormal. It is essentially self-adjoint on `C^∞(X)`, `Δ≥1`, its inverse is compact, and it commutes with every `P_i`. Hence `L²(X)` has an orthonormal basis `(e_a)` of smooth functions with `Δe_a=μ_a e_a`, `μ_a≥1`, each `e_a` lying in one `V_i`.
+- `sobolev_sup`: for integers `m,N≥0` with `2N≥m+d_X` there is `C` with `‖f‖_{C^m}≤C‖Δ^N f‖` for all `f∈C^∞(X)`, the norm on the right being that of `L²(X)`; in particular `‖e_a‖_{C^m}≤Cμ_a^N`.
+- `eigenvalue_count`: `Σ_aμ_a^(−2N)<∞` for every integer `N` with `2N≥d_X`, so `#{a:μ_a≤Λ}≤CΛ^(2N)` for `Λ≥1`.
+- `kernel_expansion`: the coefficients `c_ab=⟪e_a⊗ē_b,k⟫` satisfy `|c_ab|≤(μ_aμ_b)^(−N)‖(Δ^N⊗Δ^N)k‖` for every `N`, the norm being that of `L²(X×X)`, and `Σ_{a,b}c_ab e_a⊗ē_b` converges absolutely to `k` in every `C^m(X×X)`. Consequently `P_iT_kP_j` has the smooth kernel `k_ij`, the partial sum over `e_a∈V_i` and `e_b∈V_j`; for every `m`, `Σ_{i,j}‖k_ij‖_{C^m(X×X)}<∞` and `Σ_{i,j}k_ij=k` in `C^m(X×X)`.
+
+A route: `G` is unimodular, so right translations preserve the quotient measure and the vector fields `R(X_j)` are divergence free; since `det Ad=±1`, the Riemannian volume of the metric above is right invariant, hence a constant multiple of the quotient measure, and `Δ` is the shifted Laplace–Beltrami operator. PseudodifferentialOperators §7.1 gives self-adjointness, the compact inverse, a complete smooth eigenbasis and the isomorphisms `Δ^N:H^(t+2N)→H^t`. By its §6.2 every smooth vector of `L²(X)` is a smooth function, so `P_i`, which commutes with right translations, preserves `C^∞(X)` and commutes with `Δ` there; `Δ` restricted to `V_i` then has a smooth orthonormal eigenbasis. `sobolev_sup` follows from the embedding of `W^(m+d_X,1)` into `C^m` of PseudodifferentialOperators §5.2, through the identification `H^k=W^(k,2)` for integers `k≥0` of its §5.3 and `W^(k,2)⊂W^(k,1)` on the compact `X`; when `d_X=0` the space `X` is finite and the bound is immediate. For `eigenvalue_count`, `Δ^(−N)` is bounded from `L²(X)` to `C(X)`; an operator `T` bounded from `L²` of a finite measure space to bounded functions is Hilbert–Schmidt with `‖T‖_HS²≤vol(X)‖T‖²`, `‖T‖` being that operator norm, and `‖Δ^(−N)‖_HS²=Σ_aμ_a^(−2N)`. For `kernel_expansion`, `Δ` has real coefficients, so the `e_a⊗ē_b` form an orthonormal eigenbasis of `Δ⊗Δ` with eigenvalues `μ_aμ_b`, and `Δ⊗Δ` is symmetric on `C^∞(X×X)`; combine the coefficient bound with `sobolev_sup` and `eigenvalue_count`.
+
+**Checks.**
+- On `X=ℝ/ℤ`, with `G=ℝ`, `Γ=ℤ` and `X₁=d/dx`, `Δ=1−d²/dx²` has eigenfunctions `e_n(x)=exp(2πinx)` with `μ_n=1+4π²n²`, and the lines `ℂe_n` are the irreducible summands. `Σ_nμ_n^(−s)` converges exactly when `s>1/2`; `eigenvalue_count` with `d_X=1` takes `N=1`, which is not sharp.
+- For `k(x,y)=f(x−y)` on `ℝ/ℤ` with smooth `f`, `T_k e_n=f̂(n)e_n` with `f̂(n)=∫₀¹f(t)exp(−2πint)dt`, so `k_ij=0` for `i≠j` and `k_nn(x,y)=f̂(n)e_n(x)ē_n(y)`.
+- Smoothness cannot be weakened to continuity: for `f(t)=dist(t,ℤ)`, `f̂(n)=−1/(π²n²)` for odd `n`, so `‖∂_x k_nn‖_∞=2/(π|n|)` and the `C¹` norms of the `k_nn` have divergent sum, although their `C⁰` norms are summable.
+- On one quotient `X` of volume `1`, `k≡1` gives the projection onto the constants: `k_ij=0` unless `V_i=V_j` is the line of constants, where `k_ii=1`.
+
+*Needs:* §4.7; PseudodifferentialOperators §§5.2, 5.3, 6.2 and 7.1.
+
+
+### 4.22 Restriction to closed orbits in compact quotients
+
+Prove `closed_orbit_restriction`. Let `X=Γ\G`, `d_X` and `Δ` be as in §4.21, `H⊂G` a closed subgroup with Lie algebra `𝔥`, `x₀=Γg₀∈X`, and suppose that the orbit `[H]=x₀H` is closed in `X`. Then `[H]` is compact, `Γ_H=H∩g₀⁻¹Γg₀` is a discrete cocompact subgroup of `H`, and `h↦x₀h` induces a homeomorphism `Γ_H\H→[H]`; so `H` is unimodular and `[H]` carries an `H`-invariant finite measure, fixed once. The restriction `(f|_[H])(h)=f(x₀h)` maps `C^∞(X)` into the smooth left `Γ_H`-invariant functions on `H`, and `(R(Y)f)|_[H]=R_H(Y)(f|_[H])` for `Y∈𝔥`, where `R_H` differentiates right translation on `H`. Fix a basis `Y₁,…,Y_r` of `𝔥`. For integers `m,N≥0` with `2N≥m+d_X` there is `C` such that every product `D` of at most `m` of the `R_H(Y_j)` satisfies `‖D(f|_[H])‖_{L²([H])}≤C‖Δ^N f‖_{L²(X)}` for all `f∈C^∞(X)`. Hence restriction extends continuously from the completion of `C^∞(X)` for `‖Δ^N·‖` to `L²([H])`, compatibly with differentiation along `H`.
+
+*Standing hypotheses:* compact quotient as in §4.21; closed orbit; the fixed invariant measure on `[H]`. The exponent `N` depends only on `m` and `d_X`.
+
+A route: `[H]` is closed in the compact `X`, hence compact. A closed orbit of a second-countable locally compact group is homeomorphic to the coset space of its stabilizer, by the Baire category theorem; the stabilizer of `x₀` is `Γ_H`, which is discrete because `Γ` is. A locally compact group with a discrete cocompact subgroup is unimodular. The derivative identity is the chain rule along `t↦x₀h exp(tY)`. Each `Y_j` is a linear combination of the basis of §4.21, so `‖D(f|_[H])‖_{L²([H])}` is at most `vol([H])^(1/2)` times a constant multiple of `‖f‖_{C^m}`, which `sobolev_sup` of §4.21 bounds.
+
+**Checks.**
+- On `X=ℝ²/ℤ²` with `H=ℝ(1,0)` and `x₀=0`, `[H]` is the circle `ℝ/ℤ×{0}`. The functions `f_B(x,y)=(2B+1)^(−1/2)Σ_{|b|≤B}exp(2πiby)` have `L²(X)` norm `1` and restrict to the constant `(2B+1)^(1/2)`, so restriction is not bounded on `L²(X)` and a Sobolev norm is needed.
+- For `H=ℝ(1,√2)` the orbit of `0` is dense, not closed: `Γ_H` is trivial, `Γ_H\H=ℝ` has infinite Haar measure, and the restriction of the constant `1` is not in `L²(ℝ)`.
+- For `H=1` the orbit is the point `x₀` with unit mass, and restriction is evaluation at `x₀`, bounded for `‖Δ^N·‖` with `2N≥d_X` but, when `d_X≥1`, not for the `L²(X)` norm.
+- For `H=G` the orbit is `X` and restriction is the identity.
+
+*Needs:* §4.21; §4.7.
+
+
 ### Examples
 
 A reflected compatible rank-one parameter family has half the norm squared of the unrestricted full-line integral; residual atoms are separate summands. The constant line on the full modular quotient has coefficient `3/π` and is residual, while a cusp power `y^a` with `a≥1/2` cannot represent an `L²` residual vector. A proper closed Hilbert inclusion satisfies an isometry identity and fails spectral completeness. In the function-field branch, two equal inertial classes admit a transposition stabilizer; distinct inertial classes do not, and a stabilizing twist fixes the spherical line without fixing every smooth translate.
@@ -3679,7 +3719,7 @@ Work under the following hypotheses. Do not weaken the normal-tower hypothesis t
 
 ## Downstream consumers
 
-Layer 5 supplies `LocallySymmetric.FrankeInput` to ArithmeticLocallySymmetricSpaces ALS.5b.4, including its cuspidal-support weight statement. The scalar `L`-factors and cuspidal analytic theorems supplied by AutomorphicLFunctionsAndLocalFactors support the continued Eisenstein families, residual scalar applications and `GLₙ` transfers here. Endoscopic trace comparisons consume the ordinary orbital integrals, pseudo-coefficients and generic-packet constructions here. The analytic Green kernel stops before the arithmetic heights of Gross–Zagier; the function-field trace stops at the fixed-degree spectral and geometric identities used in counting local systems.
+Layer 5 supplies `LocallySymmetric.FrankeInput` to ArithmeticLocallySymmetricSpaces ALS.5b.4, including its cuspidal-support weight statement. The scalar `L`-factors and cuspidal analytic theorems supplied by AutomorphicLFunctionsAndLocalFactors support the continued Eisenstein families, residual scalar applications and `GLₙ` transfers here. Endoscopic trace comparisons consume the ordinary orbital integrals, pseudo-coefficients and generic-packet constructions here. The analytic Green kernel stops before the arithmetic heights of Gross–Zagier; the function-field trace stops at the fixed-degree spectral and geometric identities used in counting local systems. QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups consumes the compact-quotient kernel expansion and closed-orbit restriction of §§4.21–4.22.
 
 ## Scope and ownership
 
@@ -3714,6 +3754,7 @@ Ordinary orbital integrals, discrete-series pseudo-coefficients and generic pack
 | OperatorTheory/UnboundedOperators | OperatorTheory/UnboundedOperators Part A, UO-A01–UO-A02: the unbounded PVM integral, exact second-moment domain, polarized action and recovery of a self-adjoint partial operator with its actual domain. This prefix uses SelfAdjointSpectralTheory independently of V10 multiplier models. |
 | AnalyticNumberTheoryPartI | §2.1a: the `K`-Bessel kernel `K_ν` with its evenness in the order, entire order dependence and half-order value; §2.1b: the level-one Eisenstein series, its completion, Fourier expansion, continuation with residues and functional equation, cusp decay and core integrability; §2.1c: narrow classes, genus characters, reduced cycles and Nielsen surfaces with area and boundary length; §3.23b: the first-kind Bessel API on `Complex.besselJ` and the positive-base complex power. |
 | AnalyticNumberTheoryPartII | §5.3n: `GL₂` Eisenstein series in the convergence chamber over a number field, with the Weyl intertwiner and constant term; §5.21w: continuation and functional equation of the spherical `GL₂` Eisenstein series. |
+| PseudodifferentialOperators | §5.2: weak-derivative spaces `W^(k,p)` on a compact base and the endpoint embeddings of `W^(k,1)` into `C^l`; §5.3: the identification of `H^(k,p)` with `W^(k,p)` for integers `k≥0` and `1<p<∞`; §6.2: elliptic regularity and smoothness of distributional solutions; §7.1: the self-adjoint realization of `1+∇*∇`, its compact inverse, complete smooth eigenbasis and Sobolev powers. Section 4.21 applies these to the Laplacian of a compact quotient. |
 
 | Shared mathematics | Canonical owner and boundary |
 |---|---|

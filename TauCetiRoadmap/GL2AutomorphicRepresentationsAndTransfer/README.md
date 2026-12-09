@@ -552,13 +552,57 @@ Over ℂ order the real norm exponents likewise. Induction is reducible exactly 
 
 *Source:* [jl70-ubc], §5 Lemmas 5.6–10 and Theorem 5.11, pp.83–87; §6 Lemma 6.1 and Theorem 6.2, pp.111–113 (UBC retypeset pagination).
 
+### R16.2.14 Explicit classification over every nonarchimedean local field
+
+Let F be any nonarchimedean local field, of characteristic zero or of positive characteristic, with ν=|·|F, complex coefficients and smooth quasicharacters χ₁,χ₂ of F×. Normalized induction `I(χ₁,χ₂)=Ind_B^G(χ₁⊗χ₂)` is irreducible iff χ₁χ₂⁻¹∉{ν,ν⁻¹}, and its central character is χ₁χ₂. If χ₁=χν¹ᐟ², χ₂=χν⁻¹ᐟ², it has the essentially Steinberg subrepresentation St⊗χdet and one-dimensional quotient χdet; reversing the order reverses the sub/quotient. Every irreducible smooth representation of GL₂(F) is exactly one of: a character of determinant, an irreducible principal series, an essentially Steinberg representation, a supercuspidal representation. The last three classes are the generic ones: for every nontrivial ψ each has a one-dimensional space of ψ-Whittaker functionals, and a character of determinant has none. In characteristic zero this is §R16.2.1. The proof is the same analytic calculation in the SR.2 induction/Jacquet and SR.2.3 Whittaker carriers, with Jacquet's subrepresentation theorem and the SR.5.2 segments; none of these inputs uses the characteristic of F.
+
+Smooth, irreducible, admissible complex representations; χᵢ smooth quasicharacters; no hypothesis on the characteristic of F or on the residue characteristic.
+
+**Checks.**
+- Over F=𝔽₃((t)), ν(t)=1/3, so the excluded ratios ν and ν⁻¹ take the values 1/3 and 3 at t. `I(ν^(1/2),ν^(−1/2))` has the Steinberg subrepresentation, with one-dimensional Whittaker space, and the trivial quotient, with none; I(1,1) is irreducible since the ratio 1 is not excluded.
+- A finite-order χ has |χ(ϖ)|=1≠q^(±1), so I(χ,1) is irreducible in every characteristic.
+- The trivial character has no Whittaker functional, while St has a one-dimensional space; genericity separates the subrepresentation of `I(ν^(1/2),ν^(−1/2))` from its quotient.
+
+*Needs:* §R16.2.1 (the characteristic-zero case and its analytic route); R16.1/iwasawa-cartan; ReductiveGroupsPartII RG2.4.4 (the Iwasawa decomposition over every nonarchimedean local field); SmoothRepresentationsOfLocalGroups SR.2; SmoothRepresentationsOfLocalGroups SR.2.3/whittaker-functionals; SmoothRepresentationsOfLocalGroups SR.3; SmoothRepresentationsOfLocalGroups SR.3a.1 (jacquet-subrepresentation, admissibility-of-irreducibles); SmoothRepresentationsOfLocalGroups SR.5.2 (segment-representations).
+
+*Source:* [bh06], §9.10, exact sequence (9.10.3), p. 68, and §9.11, irreducibility criterion and classification, p. 69.
+
+### R16.2.15 Kirillov realizations of all generic representations
+
+Let F be any nonarchimedean local field, ψ a nontrivial additive character, and π an irreducible generic smooth complex representation of GL₂(F), that is (§R16.2.14) an infinite-dimensional one, with central character ω and ψ-Whittaker model W(π,ψ) from SmoothRepresentationsOfLocalGroups SR.2.3/whittaker-functionals. The map W↦φ_W, φ_W(x)=W(diag(x,1)) for x∈F×, is injective; its image K(π,ψ) with the transported action of GL₂(F) is the Kirillov realization. Prove:
+- Every φ∈K(π,ψ) is locally constant, vanishes for |x| large, and is uniformly smooth: there is n≥1, depending on φ, with φ(xu)=φ(x) for all x∈F× and all u∈1+pⁿ. For b=(a u;0 d) the action is (π(b)φ)(x)=ω(d)ψ(xu/d)φ(xa/d); the action of the whole group is the one transported from W(π,ψ).
+- K(π,ψ) contains `C_c^∞(F×,ℂ)`, which is the image of the span of the vectors π(n)v−v with n in the upper unipotent N and v∈π. Hence the Kirillov map induces an isomorphism from `K(π,ψ)/C_c^∞(F×,ℂ)` onto the unnormalized Jacquet module π_N (the Jacquet boundary), equivariant for diag(a,1) acting by φ↦φ(·a) on the source and by the Jacquet action on π_N.
+- π_N has dimension two for an irreducible principal series, one for an essentially Steinberg representation and zero for a supercuspidal one; in the last case `K(π,ψ)=C_c^∞(F×,ℂ)` as in §R16.2.8.
+
+Route: the Bernstein–Zelevinsky filtration of π restricted to the mirabolic subgroup (SmoothRepresentationsOfLocalGroups SR.5.1) has bottom piece the compact induction of ψ from N, realized as `C_c^∞(F×,ℂ)` with the displayed action, and top piece π_N; vanishing for |x| large follows from W(diag(x,1)n(u))=ψ(xu)W(diag(x,1)) for u near 0.
+
+**Checks.**
+- For ψ of conductor O and an unramified generic principal series with Satake parameters α≠β, the spherical vector normalized by W(1)=1 has φ(ϖᵐu)=q^(−m/2)(α^(m+1)−β^(m+1))/(α−β) for m≥0 and u∈O×, and φ=0 off O (§R16.2.6). It is not compactly supported in F×, and diag(ϖ,1) acts on the two-dimensional quotient with eigenvalues q^(−1/2)α and q^(−1/2)β.
+- For α=β the values q^(−m/2)(m+1)αᵐ show that diag(ϖ,1) acts on the quotient by a nontrivial Jordan block with eigenvalue q^(−1/2)α.
+- For St the quotient is one-dimensional and diag(a,1) acts on it by |a|; for the trivial character there is no Kirillov realization, since it has no Whittaker functional.
+
+*Needs:* §R16.2.14; §R16.2.8; §R16.2.6; SmoothRepresentationsOfLocalGroups SR.2; SmoothRepresentationsOfLocalGroups SR.2.3/whittaker-functionals; SmoothRepresentationsOfLocalGroups SR.5.1 (mirabolic-derivatives, derivative-exactness).
+
+### R16.2.16 Supercuspidals with coefficients in a field of characteristic zero
+
+Let F be a nonarchimedean local field, G=GL₂(F) with centre Z, L a field of characteristic zero and ζ:Z→L× a smooth character. Let `Rep_ζ(G;L)` be the abelian category of smooth L-representations of G on which Z acts by ζ. Let π be a smooth, admissible and absolutely irreducible L-representation of G with central character ζ that is supercuspidal: every matrix coefficient g↦λ(π(g)v), with v∈π and λ in the smooth dual, has compact support modulo Z. Prove that every V in `Rep_ζ(G;L)` decomposes as V=V_π⊕V′, with V_π a direct sum of copies of π and no subquotient of V′ isomorphic to π. In particular π is projective and injective in `Rep_ζ(G;L)`. For L=ℂ the projectivity is §R16.2.10; F=ℚp with L a finite extension of ℚp is included.
+
+Route: choose a compact open K and a finite-dimensional ZK-stable subspace W generating π. Smooth L-representations of ZK on which Z acts by ζ are semisimple in characteristic zero, by averaging over the compact group ZK/Z, so `c-Ind_{ZK}^G W` is projective in `Rep_ζ(G;L)`. The map v↦(g↦p_W(π(g)v)), with p_W a ZK-equivariant projection onto W, lands in compactly supported functions modulo Z by the supercuspidal hypothesis, and its composite with the evaluation map back to π is a scalar c, since End_G(π)=L. The scalar is unchanged by extension of scalars; π is defined over a countable subfield of an algebraic closure of L, which embeds in ℂ, and there, after an unramified twist making the central character trivial on the scalar ϖ, which does not change c, π is an irreducible compact representation of the quotient of G by the scalars ϖ^ℤ, and c is nonzero by Schur orthogonality with its nonzero formal degree (SmoothRepresentationsOfLocalGroups SR.3a.1). The resulting coefficient idempotent of the ζ-Hecke algebra gives the decomposition, and π is a direct summand of a projective object.
+
+**Checks.**
+- Characteristic zero is used: the index of 1+pM₂(ℤp) in GL₂(ℤp) is (p²−1)(p²−p), which vanishes in characteristic p, so the averaging that makes representations of ZK/Z semisimple is unavailable there.
+- The trivial character with ζ=1 is not supercuspidal, and it is not injective in `Rep_1(G;L)`: the constants in the smooth L-valued functions on B\G=ℙ¹(F) have no G-equivariant retraction, since a retraction would be a nonzero G-invariant linear form on these functions, which does not exist because the modulus character δ_B takes the value q⁻¹≠1 at diag(ϖ,1).
+- Fixing ζ is necessary, as in the nonsemisimple central action of §R16.2.10's Check.
+
+*Needs:* §R16.2.10; SmoothRepresentationsOfLocalGroups SR.0 (smooth category); SmoothRepresentationsOfLocalGroups SR.2.1 (compact induction); SmoothRepresentationsOfLocalGroups SR.3a.1 (compact representations, formal degree and coefficient idempotent).
+
 ### Examples
 
 At conductor c, the first three fixed dimensions are 1,2,3; below c they vanish. At c=0 the Weyl matrix is integral but leaves K₀(p), and a scalar with nonidentity residue lies in K₀(p) but not K₁(p). Such a scalar need not exist over residue field F₂. The repeated-root Iwahori matrix (2,1;−1,0) has nonzero square-zero U−1.
 
 ### Dependencies
 
-R16.1; SmoothRepresentationsOfLocalGroups SR.0–SR.4; R16.0/local-langlands; ArithmeticGaloisRepresentations Layer 1; PadicLocalLanglandsForGL2Qp §4.4.
+R16.1; SmoothRepresentationsOfLocalGroups SR.0–SR.4, SR.5.1 and SR.5.2; R16.0/local-langlands; ArithmeticGaloisRepresentations Layer 1; PadicLocalLanglandsForGL2Qp §4.4.
 
 ## Layer R16.3: Local parameters and factors
 
@@ -706,6 +750,40 @@ x≠ℓ; `a(θ/θ^σ)=a(θ)=n≥1` and coefficient field containing its values; 
 *Needs:* R16.2/cdt-vexing-type; R16.2/henniart-unicity; R16.3/supercuspidal-parameter; R16.0/local-langlands; ArithmeticGaloisRepresentations §2.4; ClassFieldTheory Layer 7; ClassFieldTheory Layer 9.
 
 *Source:* [cdt99], §§3.1–3.2 and Lemma 4.2.4(3), pp. 17–18.
+
+### R16.3.10 Norm twists of the CDT vexing type
+
+Let x≠ℓ be primes, E/ℚ_x the unramified quadratic extension with nontrivial automorphism σ, θ₀ a smooth character of E× with `a(θ₀/θ₀^σ)=a(θ₀)=m≥1`, λ a smooth character of ℚ_x× of conductor exponent a(λ)≥0, `θ=θ₀·(λ∘N_{E/ℚ_x})` and n=max(m,a(λ)). Then `θ/θ^σ=θ₀/θ₀^σ`, so θ is regular, while a(θ) can exceed a(θ/θ^σ). Let O be the valuation ring of a characteristic-zero coefficient field containing the values of Θ(θ₀) (§R16.2.11) and of λ on ℤ_x×, and put `σ_θ=Θ(θ₀)⊗(λ∘det)` with Θ(θ₀) inflated from GL₂(ℤ/x^mℤ). Prove:
+- σ_θ factors through GL₂(ℤ/xⁿℤ). For a stable O-lattice M of Θ(θ₀) (§R16.2.11), `M⊗_O O(λ∘det)` is a stable O-lattice of σ_θ, and its O-linear dual with the contragredient action is a stable O-lattice of the contragredient σ_θ^∨.
+- For every infinite-dimensional irreducible admissible Π of GL₂(ℚ_x), `Hom_{GL₂(ℤ_x)}(σ_θ,Π)≠0` iff `rec Π|I≅θ∘η_{x²} ⊕ θ∘Frob∘η_{x²}` in CDT's reciprocity convention, and then this Hom space has dimension one: the type selects exactly the fixed inertial type of `Ind θ` with multiplicity one.
+- For the smooth contragredient Π̃, `dim Hom_{GL₂(ℤ_x)}(σ_θ^∨,Π̃)=dim Hom_{GL₂(ℤ_x)}(σ_θ,Π)`, since the σ_θ^∨-isotypic part of Π̃ is the dual of the finite-dimensional σ_θ-isotypic part of Π.
+
+Route: tensoring with λ⁻¹∘det identifies `Hom_{GL₂(ℤ_x)}(σ_θ,Π)` with `Hom_{GL₂(ℤ_x)}(Θ(θ₀),Π⊗(λ⁻¹∘det))`; apply §R16.3.9 to θ₀ and `Π⊗(λ⁻¹∘det)`, whose parameter is `rec Π⊗(λ⁻¹∘Art⁻¹)`, and use that the restriction of `λ∘Art_{ℚ_x}⁻¹` to the Weil group of E is `(λ∘N_{E/ℚ_x})∘Art_E⁻¹`. The level n kills both λ∘det, since det maps the principal congruence subgroup of level n into 1+xⁿℤ_x, and the inflated Θ(θ₀).
+
+x≠ℓ; `a(θ₀/θ₀^σ)=a(θ₀)=m≥1`; λ arbitrary smooth; coefficient field containing the values; full compact type.
+
+**Checks.**
+- For unramified λ, λ∘det is trivial on GL₂(ℤ_x), σ_θ=Θ(θ₀) and n=m, recovering §§R16.2.11 and R16.3.9 for θ₀(λ∘N), which has the same conductor as θ₀.
+- At x=5 with θ₀ inflated from a character of exact order eight on 𝔽₂₅× with θ₀(5)=1 and λ of conductor exponent two (§R16.2.11's Check), m=1 and n=2. Here σ_θ is the four-dimensional twist of the depth-zero cuspidal type of GL₂(𝔽₅) by λ∘det, viewed on GL₂(ℤ/25ℤ), and its occurrence in `Π₀⊗(λ∘det)`, Π₀ the depth-zero supercuspidal of θ₀, is the occurrence of Θ(θ₀) in Π₀, of multiplicity one.
+- The contragredient lattice of a rank-one twist `O(λ∘det)` is `O(λ⁻¹∘det)`.
+
+*Needs:* §R16.2.11; §R16.3.9; R16.0/local-langlands; ClassFieldTheory Layer 7 (norm functoriality of the Artin map); ClassFieldTheory Layer 9 (Weil-group reciprocity for ℚ_x and E).
+
+### R16.3.11 Principal-series selectors
+
+Let F be a nonarchimedean local field of characteristic zero, with O, p, ϖ and q as in the Conventions, and let ψ be a smooth character of O× with conductor exponent a(ψ). Let Π run over the irreducible smooth complex representations of GL₂(F) with trivial central character, that is of PGL₂(F).
+- If ψ²≠1 and the residue characteristic of F is odd, put a=a(ψ)≥1; then a(ψ²)=a. The map `k=(α β;γ δ)↦ψ(α/δ)` is a character of K₀(pᵃ), equal to `ψ(det k)ψ⁻²(δ)` and trivial on the integral scalars, so it is a character of the image of K₀(pᵃ) in PGL₂(O). Prove that `Hom_{K₀(pᵃ)}(ψ(α/δ),Π)` has dimension one if Π is an irreducible principal series I(χ₁,χ₂) with `{χ₁|O×, χ₂|O×}={ψ,ψ⁻¹}`, and is zero for every other Π, one-dimensional ones included. The level pᵃ is half the conductor 2a of such Π.
+- If ψ²=1, in any residue characteristic, ψ∘det is a character of GL₂(O) trivial on the integral scalars. Prove that for infinite-dimensional Π, `Hom_{GL₂(O)}(ψ∘det,Π)` has dimension one if Π is an irreducible principal series I(χ₁,χ₂) with χ₁|O×=χ₂|O×=ψ, and is zero otherwise; a one-dimensional Π=χ∘det contains ψ∘det exactly when χ|O×=ψ.
+- For a coefficient ring O′ containing the values of ψ, the rank-one modules `O′(ψ(α/δ))` and `O′(ψ∘det)` are the stable integral lattices, and their duals `O′(ψ⁻¹(α/δ))` and `O′(ψ∘det)` are those of the contragredient selectors.
+
+Route: extend ψ to a character ψ̃ of F× and put `Π′=Π⊗(ψ̃⁻¹∘det)`, of central character ψ̃⁻², which restricts to ψ⁻² on O×. Since K₀(pᵃ)=K₁(pᵃ)·Z(O) (R16.1.3), the ψ(α/δ)-vectors of Π are the K₁(pᵃ)-fixed vectors of Π′, a space of dimension max(0, a−c(Π′)+1) by Casselman's formula (AutomorphicLFunctionsAndLocalFactors AL.2.2). Compute c(Π′) by §R16.3.5: for I(χ₁,χ₁⁻¹) with χ₁|O×=ψ it is a(ψ²)=a; for χ₁|O×=ψ₁∉{ψ,ψ⁻¹} it is a(ψ₁ψ⁻¹)+a(ψ₁ψ), which exceeds a because both terms are positive and the larger is at least a(ψ²); for St⊗χ with χ²=1 it is 2a(χψ̃⁻¹)≥2a; for supercuspidal Π it is the conductor of an irreducible two-dimensional parameter of determinant ψ⁻² on inertia. In odd residue characteristic such a parameter is induced from a character θ≠θ^σ of a quadratic extension E (its wild inertia image is an abelian group of odd order), with a(θ)≥1; its conductor is 2a(θ) for unramified E and a(θ)+1 for ramified E (ArithmeticGaloisRepresentations §3.5), and its determinant, the restriction of θ to F× times the quadratic character of E/F, has conductor at most a(θ), so c(Π′)>a(ψ²)=a. A one-dimensional Π=χ∘det has χ²=1, and its twist has K₁(pᵃ)-fixed vectors only if χ|O×=ψ, which ψ²≠1 excludes. The second item is the spherical case of the same twist, with dim π^{GL₂(O)}=1 for unramified principal series (§R16.2.7).
+
+**Checks.**
+- At F=ℚ₇ with ψ a cubic character of 𝔽₇×, a(ψ)=1 and ψ²=ψ⁻¹≠1: the selector ψ(α/δ) on K₀(7) occurs once in I(χ,χ⁻¹) with χ|ℤ₇×=ψ, whose conductor is 2.
+- The odd residue characteristic is needed: over ℚ₂ let ψ be trivial on −1 with ψ(5)=i on the procyclic group 1+4ℤ₂. Then a(ψ)=4 and a(ψ²)=3, and the selector on K₀(2⁴) has multiplicity 4−3+1=2 in I(χ,χ⁻¹) with χ|ℤ₂×=ψ.
+- For ψ=1 the second item is the spherical vector of an unramified principal series with trivial central character; Steinberg has none.
+
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors: Casselman's dimension formula); R16.1/local-adelic-compact-comparison; §R16.2.7; §R16.3.1; §R16.3.2; §R16.3.3; §R16.3.5; ArithmeticGaloisRepresentations §3.5 (Artin conductors of induced representations).
 
 ### Examples
 
@@ -2052,6 +2130,25 @@ Cohomological JL and R16.4/cohomological-rationality rationality give an actual 
 
 *Source:* [cdn20-global], §5.2.1 pp.43–44, footnote 21; [getz15], §6.5 p.34 for the O(2)-types (AutomorphicSpectralTheory §§0.48–0.49 supplies corrected operators); [clozel86], §3.2 Lemmas 4–5 pp.271–272, Lemma 9 p.274, §4.3 Theorem 1B pp.279–280. The fixed-centre division-algebra argument removes unipotent terms; it does not enlarge Clozel's semisimple theorem.
 
+### R17.3.13 Rational models with trivial central character
+
+Let D be a quaternion algebra over a number field F, π′_f an irreducible admissible representation of `D×(A_{F,f})` with trivial central character, and `Q(π′_f)` its field of rationality, the fixed field of the σ∈Aut(ℂ) with `σπ′_f≅π′_f`. For compact open K let `H_Q(D×(A_{F,f}),K)` be the ℚ-valued bi-K-invariant compactly supported functions under convolution for the Haar measure giving K volume one; every compact open subgroup then has rational volume. Prove that for every subfield L⊂ℂ containing `Q(π′_f)`:
+- π′_f has a `D×(A_{F,f})`-stable L-structure, an L-subspace π′_{f,L} with `π′_{f,L}⊗_L ℂ≅π′_f`, unique up to multiplication by ℂ×; for every compact open K with `(π′_f)^K≠0`, `(π′_{f,L})^K` is an `H_Q(D×(A_{F,f}),K)⊗L`-stable L-structure of `(π′_f)^K`, and every such L-structure of `(π′_f)^K` is a homothetic image of it.
+- Locally, at a finite place v where D splits: a one-dimensional `π′_v=χ_v∘det` has the model L, on which g acts by `χ_v(det g)∈{±1}`; an infinite-dimensional π′_v of conductor c has the model spanned over L by the translates of a nonzero vector of its newvector line, the one-dimensional space of `K₁(p_v^c)`-invariants. At a finite place v where D ramifies, the model is spanned over L by the translates of a nonzero vector fixed by a maximal torus `K_v×⊂D_v×`, K_v a quadratic field extension of F_v in D_v: for every such K_v the `K_v×`-fixed vectors of π′_v form a space of dimension at most one, and it is a line for at least one K_v. These local models are unique up to homothety, and π′_{f,L} is their restricted tensor product with respect to the L-rational spherical vectors at almost all v.
+
+The trivial central character is used at the places where D ramifies, and also gives the values ±1 of one-dimensional split components. A one-dimensional `χ_v∘det` with ramified χ_v has no `K₁(p_v^r)`-invariants for any r, so the newvector clause does not apply to it. With trivial central character the finite extension of L allowed in §R17.3.8(ii) is not needed.
+
+Route: `Q(π′_v)⊂Q(π′_f)` at every v by uniqueness of the restricted tensor factorization. For σ∈Aut(ℂ/L) a σ-semilinear G-isomorphism T_σ of π′_v exists and preserves the chosen line, which is defined by a subgroup and a character with values in ℚ; normalizing T_σ to fix one nonzero vector of the line makes σ↦T_σ a semilinear action, since π′_v is generated by that vector. At a place where D ramifies the `K_v×`-fixed vectors have dimension at most one: writing `D_v=K_v⊕K_v j` with `jaj⁻¹=ā`, the anti-involution `a+bj↦a−b̄j` fixes K_v pointwise and maps every double coset `K_v×gK_v×` to itself (for b≠0 take t with `t/t̄=−b̄/b`, by Hilbert's Theorem 90, so that `t(a+bj)t⁻¹=a−b̄j`), hence the algebra of `K_v×`-biinvariant locally constant functions on the compact group `D_v×/F_v×` is commutative. That some K_v has a nonzero fixed vector is not derived in this route; it is the part of the statement that rests on the sources cited below. The L-span of the translates of the vector is fixed by it and spans π′_v, and a family of fixed vectors that is linearly independent over L remains independent over ℂ, because the fixed field of Aut(ℂ/L) is L. Uniqueness up to homothety follows from End(π′_f)=ℂ and absolute irreducibility; on `(π′_f)^K` it follows from irreducibility of `(π′_f)^K` under the Hecke algebra.
+
+**Checks.**
+- For D split at v and π′_v an unramified principal series, the newvector is the spherical vector and the model is the L-span of its translates.
+- For `χ_v` a ramified quadratic character of F_v×, `χ_v∘det` is nontrivial on `diag(u,1)∈K₁(p_v^r)` for a suitable unit u and every r, so it has no `K₁(p_v^r)`-invariants; its model is L with the action by ±1.
+- For D=M₂(F) the statement gives models of every π_f with trivial central character over `Q(π_f)`; §R17.3.8(i) then compares the models of a Jacquet–Langlands pair at the split places.
+
+*Needs:* §R17.3.8; R17.1; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors: the one-dimensional newvector line); SmoothRepresentationsOfLocalGroups SR.0.4 (admissibility, smooth duals); SmoothRepresentationsOfLocalGroups SR.1 (Hecke algebras and their modules); SmoothRepresentationsOfLocalGroups SR.3a.1 (admissibility-of-irreducibles: Schur's lemma).
+
+*Source:* [wal85], Lemma I.1, p. 123, Lemmas I.2.1–I.2.2, p. 124, and §II.1 with its remark, pp. 147–148; [ip23], §3.2, p. 19.
+
 ### Examples
 
 For split D, JL fixes every cusp class and excludes an Eisenstein principal series from the discrete domain. With division ramification {p,∞}, a compatible weight-two Steinberg cusp has a local norm-character partner at p. Two local signs −1 multiply to +1, while a rationality-field equality does not by itself remove the Schur obstruction.
@@ -2527,6 +2624,24 @@ Subsidiary norm-phase calculation: For K=ℚ[t]/(t³−2), multiplication by a+b
 *Needs:* §R17.4.12a (the outside-S GL₂ converse) for the weak cubic base change; §R17.5.0 (the global Weil group) for global induction and Frobenius reciprocity in the cubic monomial input; R16.2/local-classification; R16.3–4; R16.5/full-gl2-converse; §R17.4.16 (quadratic induction); R16.0/local-langlands; AutomorphicLFunctionsAndLocalFactors AL.R.2; ArithmeticLocallySymmetricSpaces ALS.F.6; ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); AutomorphicLFunctionsAndLocalFactors AL.1.6.2 (the scalar Hecke functional equation for every unitary character, extended by norm twists); AutomorphicLFunctionsAndLocalFactors AL.3.6.1, AL.3.6.2, AL.3.9.5 and AL.3.7.2; AutomorphicLFunctionsAndLocalFactors AL.4.2.1; AutomorphicSpectralTheory §3.6a; ArithmeticGaloisRepresentations §§2.4–2.5; ClassicalArithmeticCompletion §§7.12b–7.12c (local constants of Weil representations, degree-zero inductivity, λ-constants and the root-number product of finite-image Artin functions); ClassFieldTheory Layers9,11. Use these parameter/factor carriers for tensor-induction and the lambda comparison.
 
 *Source:* [jpss79], Theorem14.2 pp.253–254 and monomial remark p.255; [henniart83], Theorem2.10 pp.20–21, Proposition3.2 p.30, §3.5 pp.33–34; [henniart02], Theorem1.5 p.590 and §2 pp.592–596; [deligne73], Proposition3.8 pp.530–531, Theorem4.1 p.535, (5.6.2) p.549, §5.11 p.551, §8.12 p.572; [converse], Theorem3.1 p.6 and Theorem3.3 p.9, application(iv) p.10; [cogdell-fields], Lecture9 §§3–6 pp.71–74. The construction is a deduction from these inputs. [mr00], Theorems1,6 pp.172,195 gives a different weak trace route; §4 pp.185–186 supplies the norm-phase calculation. [carayol86], §12.2.1–3 pp.457–458 states the conductor-comparison interface.
+
+### R17.4.18 Root numbers of base-changed unramified Steinberg twists
+
+For a nonarchimedean local field E of characteristic zero, an unramified character χ of E× and an additive character ψ_E of conductor O_E, prove `ε(s,St⊗χdet,ψ_E)=−χ(ϖ_E)q_E^(1/2−s)`, so that `ε(1/2,St⊗χdet,ψ_E)=−χ(ϖ_E)`. Now let q be a prime, ψ a nontrivial additive character of ℚ_q, μ an unramified character of ℚ_q× with μ²=1, `π=St⊗μdet` and K_q a quadratic étale ℚ_q-algebra. Let `BC_{K_q}(π)` be the pair (π,π) on `GL₂(ℚ_q)×GL₂(ℚ_q)` when K_q≅ℚ_q×ℚ_q, with ε-factor the product of the two, and otherwise the representation of GL₂(K_q) whose parameter is `rec(π)|W_{K_q}` with N retained (§R17.4.3), namely `St⊗(μ∘N_{K_q/ℚ_q})det`. Prove that, for `ψ_{K_q}=ψ∘Tr_{K_q/ℚ_q}` and equally for every additive character of K_q that is nontrivial on each field factor of K_q,
+- `ε(1/2,BC_{K_q}(π),ψ_{K_q})=+1` if K_q is split;
+- `ε(1/2,BC_{K_q}(π),ψ_{K_q})=−1` if K_q is the unramified quadratic field;
+- `ε(1/2,BC_{K_q}(π),ψ_{K_q})=−μ(q)` if K_q is a ramified quadratic field.
+
+The residue characteristic q may be odd or two.
+
+Route: by the factor compatibility of R16.0/local-langlands, `ε(s,St⊗χdet,ψ_E)` is the Weil–Deligne constant of the parameter (r,N) of §R16.3.2 twisted by `ν_W^s`. Its Weil part is a sum of two unramified characters, with constant 1 for ψ_E of conductor O_E; inertia acts trivially and geometric Frobenius acts on the line `V/ker N` by `χ(ϖ_E)q_E^(1/2−s)`, so the factor `det(−r(Φ) | V/ker N)` is `−χ(ϖ_E)q_E^(1/2−s)`. The central character `(μ∘N)²=1` of BC(π) makes `ε(1/2,·)` independent of the additive character by the change formula of §R16.3.5. The unramified field has uniformizer q and `(μ∘N)(q)=μ(q)²=1`; a ramified field has a uniformizer of norm in `qℤ_q×`, on which μ∘N takes the value μ(q); in the split case the value is `(−μ(q))²`.
+
+**Checks.**
+- At q=3 and μ=1: ℚ₃(√−2) is split since −2≡1 is a square modulo 3, giving +1; ℚ₃(i) is the unramified field, giving −1; ℚ₃(√3) is ramified, giving −1. For the unramified quadratic μ, with μ(3)=−1, the ramified value becomes +1.
+- The monodromy produces the sign: the parameter `μν_W^(1/2)⊕μν_W^(−1/2)` with N deleted is unramified, and over the unramified field with ψ_{K_q} of conductor O its root number is 1, not −1.
+- For ψ of conductor ℤ_q, `ε(s,St,ψ)=−q^(1/2−s)` has root number −1, and the exponent of q^(−s) is the conductor one of §R16.3.5's Check.
+
+*Needs:* §R17.4.3; R16.0/local-langlands; §R16.3.2; §R16.3.5; R16.2/local-classification; AutomorphicLFunctionsAndLocalFactors AL.2.1.4 and AL.2.1.5 (standard L- and ε-factors); ArithmeticGaloisRepresentations §2.7 (rank-one constants); ClassFieldTheory Layer 7 (norm functoriality of the local Artin map); ClassFieldTheory Layer 9 (the local Weil group of a finite extension).
 
 ### Examples
 
@@ -3214,6 +3329,11 @@ R16.3 and R16.6; R17.4–R17.5; ArithmeticGaloisRepresentations Layers 1–5; Al
 - PotentialAutomorphyInfrastructure §1.13 builds its genericity-making character twist from
   R16.1.8's `finite_hecke_full_local_prescription`, through PotentialModularityAndCompatibleSystems
   §2.15.
+- ExoticMonoidalStructuresAndAbstractAutomorphicity §§1.2–1.4, 5.2, 5.5 and 10.5 use R16.2.14 in odd positive characteristic and R16.2.15 in every characteristic different from two.
+- PadicLocalLanglandsForGL2QpPartII §3.3 uses R16.2.16 with coefficients in a finite extension of ℚ_p.
+- GL2ModularityLiftingPartII §§0.5, 3.6 and 4.2 use R16.3.10 for norm-twisted vexing types and R16.3.11 for principal-series selectors.
+- HodgeClassesForJacquetLanglands §§0.2, 0.5, 10.3 and 10.7–10.9 use R17.3.13's rational models with trivial central character.
+- RankOneConverse §§3.1, 4.2, 4.3 and 6.1 use R17.4.18's root numbers of base-changed Steinberg twists.
 
 ## Scope and ownership
 
@@ -3697,3 +3817,5 @@ matrix-unit and coefficient-map vocabulary is used throughout.
 [clozel90] Clozel, Motifs et formes automorphes, Theorem 3.13, in Automorphic Forms, Shimura Varieties, and L-functions, vol.1 (1990), 77–159.
 
 [fargues-scholze]: https://arxiv.org/pdf/2102.13459v4 "Fargues–Scholze, Geometrization of the local Langlands correspondence, arXiv:2102.13459v4 (2024)."
+[wal85]: http://www.numdam.org/item/CM_1985__54_2_121_0/ "Jean-Loup Waldspurger, Quelques propriétés arithmétiques de certaines formes automorphes sur GL(2), Compositio Mathematica 54 (1985), 121–171; page numbers are the printed ones."
+[ip23]: https://doi.org/10.1017/fmp.2023.20 "Atsushi Ichino and Kartik Prasanna, Hodge classes and the Jacquet–Langlands correspondence, Forum of Mathematics, Pi 11 (2023), e22, pp. 1–135; locators are to the printed pages of the published, open-access version."

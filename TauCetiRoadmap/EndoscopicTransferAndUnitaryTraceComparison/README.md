@@ -961,6 +961,126 @@ The elliptic pairing used for uniqueness is also a target: for unitary square-in
 
 *Needs:* `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.3.3 (Tempered representations and the conditional Langlands classification); §2.1; §2.13; `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.3a.2 (Uniform admissibility); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); Mathlib `MeasureTheory.Measure.IsHaarMeasure`.
 
+### 2.17 Orbital integrals on a maximal torus have relatively compact support
+
+Let `F` be a local field of characteristic 0, `G` connected reductive over `F` and `T` a maximal `F`-torus of `G`. For a compact subset `Ω ⊂ G(F)` let `T(F)_Ω` be the set of `t ∈ T(F)` whose `G(F)`-conjugacy class meets `Ω`. Then `T(F)_Ω` has compact closure in `T(F)`. Consequently, for `f ∈ C_c^∞(G(F))` the set `{t ∈ T(F) ∩ G_rs(F) : O_t(f) ≠ 0}` lies in `T(F)_{supp f}` and has compact closure in `T(F)`; in particular, for an elliptic maximal torus `T`, the regular elliptic `t ∈ T(F)` with `O_t(f) ≠ 0` lie in a compact subset of `T(F)`. The assertion concerns `T(F)`: the conjugacy class of a regular elliptic element need not be bounded in `G(F)`.
+
+*Hypotheses.* `F` local of characteristic 0; `T` any maximal `F`-torus, elliptic or not; `f` compactly supported and smooth (locally constant for `p`-adic `F`). No measure normalization enters, since only the vanishing of `O_t(f)` is used.
+
+The interface consists of the following operations and identities.
+
+- The set `T(F)_Ω`, and compactness of its closure in `T(F)` for every compact `Ω`.
+- For regular `t ∈ T(F)`, `O_t(f) ≠ 0` implies `t ∈ T(F)_{supp f}`.
+- For fixed `f` and `T`, the closure of `{t ∈ T(F) ∩ G_rs(F) : O_t(f) ≠ 0}` in `T(F)` is compact.
+
+Choose a faithful representation `ρ : G → GL_N` over `F` and a finite Galois extension `L/F` splitting `T`. If `x⁻¹tx ∈ Ω` with `x ∈ G(F)`, then `ρ(t)` has the characteristic polynomial of `ρ(x⁻¹tx) ∈ ρ(Ω)` and `ρ(t)⁻¹` that of `ρ(x⁻¹t⁻¹x) ∈ ρ(Ω⁻¹)`; the coefficients are bounded on these compact sets, and the roots of a monic polynomial are bounded in terms of its coefficients. So there is `C ≥ 1` with `C⁻¹ ≤ |χ(t)| ≤ C` for every weight `χ` of `T_L` in `ρ` and every `t ∈ T(F)_Ω`. The weights of a faithful representation generate `X^*(T)`, so each coordinate of `t` in `T(L) ≅ (L^×)^r`, taken in a basis of `X^*(T)`, is bounded above and below; that set is compact, and `T(F)` is closed in `T(L)`. Finally `O_t(f)` integrates `f` over the conjugacy class of `t` (§2.1), so it vanishes unless that class meets `supp f`.
+
+**Checks.**
+
+- For `G = T` a torus, `T(F)_Ω = Ω ∩ T(F)` is compact and `O_t(f) = f(t)`, so the nonvanishing set lies in `supp f`.
+- For `G = GL₂` over a `p`-adic `F`, `T` the diagonal torus and `Ω = K = GL₂(𝒪)`: if `diag(a, b)` is conjugate into `K`, its characteristic polynomial lies in `𝒪[x]` with unit constant term, so `a, b ∈ 𝒪^×` and `T(F)_K = T(𝒪)`. For `f = 1_K` every regular `t ∈ T(𝒪)` has `O_t(f) > 0`, so the nonvanishing set `{diag(a, b) : a, b ∈ 𝒪^×, a ≠ b}` is not closed; its closure `T(𝒪)` is compact although `T(F)` is not.
+- In `SL₂(ℚ₃)`, conjugating `γ = [[0,−1],[1,0]]` by `diag(3^m, 3^(−m))` gives `[[0,−3^(2m)],[3^(−2m),0]]`, so the conjugacy class of `γ` is unbounded while its centralizer `T(ℚ₃)` is compact; the compactness holds in `T(F)`, not for the class.
+
+*Needs:* §2.1; §1.3; `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory).
+
+### 2.18 Finitely many conjugacy classes of maximal tori over a local field
+
+Let `F` be a local field of characteristic 0 and `G` connected reductive over `F`. Then `G` has only finitely many `G(F)`-conjugacy classes of maximal `F`-tori; in particular it has finitely many `G(F)`-conjugacy classes of elliptic maximal `F`-tori (those `T` with `T/A_G` anisotropic, `A_G` the maximal split central torus). More precisely, fix a maximal `F`-torus `T₀` with normalizer `N = N_G(T₀)` and Weyl group `W = N/T₀`. Sending `T = gT₀g⁻¹` with `g ∈ G(F̄)` to the class of the cocycle `σ ↦ g⁻¹σ(g)` is a bijection from the set of `G(F)`-conjugacy classes of maximal `F`-tori onto `ker[H¹(F, N) → H¹(F, G)]`, and `H¹(F, N)` is finite.
+
+*Hypotheses.* `F` local of characteristic 0: `ℝ`, `ℂ` or a finite extension of `ℚ_p`, every residue characteristic included; `G` connected reductive. Over a number field the set of classes is in general infinite (Checks).
+
+The interface consists of the following operations and identities.
+
+- The class map `T ↦ [σ ↦ g⁻¹σ(g)]` and its bijectivity onto `ker[H¹(F, N) → H¹(F, G)]`.
+- `H¹(F, W)` is finite.
+- Every fibre of `H¹(F, N) → H¹(F, W)` is finite.
+- The set of `G(F)`-conjugacy classes of maximal `F`-tori, and the subset of elliptic ones, are finite.
+
+Maximal tori of `G_F̄` are `G(F̄)`-conjugate, and `gT₀g⁻¹` is defined over `F` exactly when every `g⁻¹σ(g)` normalizes `T₀`. Replacing `g` by an element of `gN(F̄)`, or `T` by a `G(F)`-conjugate, changes the cocycle by a coboundary, and two tori with cohomologous cocycles are `G(F)`-conjugate. For finiteness use the exact sequence of §1.1 for `1 → T₀ → N → W → 1`: the fibre over the class of a cocycle that lifts to `a ∈ Z¹(F, N)` is a quotient of `H¹(F, _aT₀)`, the cohomology of a twisted form of `T₀`, which is finite by §1.2 `(a)`. The Galois module `W(F̄)` is finite and is split by a finite Galois extension `L/F`; every cocycle restricts on `Γ_L` to a homomorphism whose kernel has index at most `|W|`, and `L` has only finitely many extensions of degree at most `|W|` inside `F̄` (Krasner's lemma for `p`-adic `F`). All cocycles therefore factor through one finite quotient of `Γ_F`, and `H¹(F, W)` is finite.
+
+**Checks.**
+
+- For `G = GL_n`, `H¹(F, GL_n) = 1` and the classes of maximal `F`-tori correspond to isomorphism classes of étale `F`-algebras of degree `n`. For `GL₂(ℚ_p)` with `p` odd there are 4 classes, `ℚ_p × ℚ_p` and three quadratic fields, since `|ℚ_p^×/ℚ_p^{×2}| = 4`; for `p = 2` there are 8, since `|ℚ₂^×/ℚ₂^{×2}| = 8` gives seven quadratic fields; for `GL₂(ℝ)` there are 2.
+- Over `ℚ`, `GL₂` has a `GL₂(ℚ)`-class of maximal tori for each of the infinitely many quadratic fields, so the local hypothesis cannot be dropped.
+- For `G = T` a torus there is exactly one class.
+
+*Needs:* §1.1; §1.2; `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory).
+
+### 2.19 Inversion and stable orbital integrals
+
+Let `F` be local of characteristic 0, `G` connected reductive over `F`, and for `f ∈ C_c^∞(G(F))` put `f^∨(g) = f(g⁻¹)`, again in `C_c^∞(G(F))`. For semisimple `γ ∈ G(F)` one has `G_{γ⁻¹} = G_γ`, so `γ⁻¹` is regular, respectively strongly regular, exactly when `γ` is, and `O_γ(f^∨) = O_{γ⁻¹}(f)` with the same centralizer measure on both sides. For strongly regular `γ` with centralizer `T`, inversion maps the `G(F)`-classes in the stable class of `γ` bijectively onto those in the stable class of `γ⁻¹`, with `inv(γ⁻¹, γ′⁻¹) = inv(γ, γ′)` in `D(T, G; F)` (§1.14) and the transported centralizer measures of §2.1 corresponding. Hence `O^κ_γ(f^∨) = O^κ_{γ⁻¹}(f)` for every character `κ` of `E(T, G; F)`, in particular `SO_γ(f^∨) = SO_{γ⁻¹}(f)`, and `f ↦ f^∨` preserves the subspace of functions all of whose strongly regular stable orbital integrals vanish (the kernel defining SI`(G)` in §2.11). On the Lie algebra, `f^−(X) = f(−X)` satisfies `O_X(f^−) = O_{−X}(f)` and the same stable and `κ` identities.
+
+*Hypotheses.* `F` local of characteristic 0; `γ` strongly regular for the stable and `κ` identities; the Haar measures of §2.1 and §2.4.
+
+The interface consists of the following operations and identities.
+
+- The involution `f ↦ f^∨` of `C_c^∞(G(F))`.
+- `O_γ(f^∨) = O_{γ⁻¹}(f)` for semisimple `γ`.
+- `inv(γ⁻¹, γ′⁻¹) = inv(γ, γ′)` for `γ′` stably conjugate to strongly regular `γ`.
+- `O^κ_γ(f^∨) = O^κ_{γ⁻¹}(f)` and `SO_γ(f^∨) = SO_{γ⁻¹}(f)`.
+- `f^∨` has all strongly regular stable orbital integrals zero exactly when `f` has.
+- The Lie-algebra version with `X ↦ −X`.
+
+Since `(x⁻¹γx)⁻¹ = x⁻¹γ⁻¹x`, the integrands of `O_γ(f^∨)` and `O_{γ⁻¹}(f)` agree on `G_γ(F)\G(F) = G_{γ⁻¹}(F)\G(F)`. If `γ′ = x⁻¹γx` with `x ∈ G(F̄)` and `xσ(x)⁻¹ ∈ T` for all `σ`, then `γ′⁻¹ = x⁻¹γ⁻¹x` with the same `x`, so stable classes, rational classes and invariants correspond, and `G_{γ′⁻¹} = G_{γ′}` carries the same transported measure. Sum over the finitely many rational classes (§1.14 `(b)`).
+
+**Checks.**
+
+- For `G = T` a torus, `SO_t(f) = O_t(f) = f(t)`. If `t² ≠ 1`, take `f ∈ C_c^∞(T(F))` with `f(t) = 1` and `f(t⁻¹) = 0`: then `SO_t(f^∨) = 0 = SO_{t⁻¹}(f)` and `SO_{t⁻¹}(f^∨) = 1 = SO_t(f)`, whereas the false rule `SO_t(f^∨) = SO_t(f)` would give `0 = 1`.
+- In `SL₂(ℚ₃)`, `γ = [[0,−1],[1,0]]` and `γ′ = [[0,−3],[1/3,0]]` represent the two rational classes of their stable class and are conjugate by `diag(3,1)` (§2.4). Their inverses `−γ` and `−γ′` are conjugate by the same element, so they represent the two rational classes of the stable class of `γ⁻¹` with the same invariant. For the function `f` of the §2.4 Check, with `O_γ(f) = 0` and `O_{γ′}(f) = 1`, one gets `O_{γ⁻¹}(f^∨) = 0`, `O_{γ′⁻¹}(f^∨) = 1` and `SO_{γ⁻¹}(f^∨) = 1 = SO_γ(f)`.
+- `γ` and `γ⁻¹` need not be stably conjugate (in `GL₁`, `t ≠ t⁻¹` unless `t² = 1`), so the identities relate two different stable classes.
+
+*Needs:* §2.1; §2.4; §1.3; §1.14; §2.11.
+
+### 2.20 Kazhdan's density theorem and the invariant quotient
+
+Let `F` be a non-archimedean local field of characteristic 0 and `G` connected reductive over `F`. For `f ∈ C_c^∞(G(F))` the following are equivalent: `(a)` `Θ_π(f) = 0` for every irreducible smooth representation `π` of `G(F)`; `(b)` `O_γ(f) = 0` for every regular semisimple `γ ∈ G(F)`; `(c)` `f` lies in the linear span of the functions `h − h^x` with `h ∈ C_c^∞(G(F))`, `x ∈ G(F)` and `h^x(g) = h(x⁻¹gx)`, which equals the span `[C_c^∞(G(F)), C_c^∞(G(F))]` of convolution commutators. Write `I(G)` for the quotient of `C_c^∞(G(F))` by this common kernel. Every invariant distribution, in particular every character and every regular semisimple orbital integral, factors through `I(G)`, and the characters of the irreducible smooth representations separate the points of `I(G)`. The implication `(a) ⇒ (c)` is Kazhdan's density theorem.
+
+*Hypotheses.* `F` non-archimedean of characteristic 0, every residue characteristic included; `G` connected reductive; irreducible smooth representations, which are admissible (SmoothRepresentationsOfLocalGroups §SR.3a.2).
+
+([David Hansen — Excursion operators and the stable Bernstein center](https://doi.org/10.1017/fmp.2026.10028), §2.1, pp. 4–5.)
+
+The interface consists of the following operations and identities.
+
+- The common kernel of `(a)`–`(c)` and the quotient `I(G)`.
+- The span of the `h − h^x` equals `[C_c^∞(G(F)), C_c^∞(G(F))]`.
+- Irreducible characters and regular semisimple orbital integrals factor through `I(G)`.
+- Irreducible characters separate the points of `I(G)`.
+
+`(c) ⇒ (a)` and `(c) ⇒ (b)` by invariance: `π(h^x) = π(x)π(h)π(x)⁻¹`, and orbital integrals are conjugation invariant (§2.1). `(b) ⇒ (a)` by §2.16 `(d)`, which writes `Θ_π(f)` as a sum of integrals of `|D^G(t)|θ_π(t)O_t(f)` over the regular elements of maximal tori. `(a) ⇒ (c)` is Kazhdan's density theorem. The two spans in `(c)` agree: for `h` bi-invariant under a compact open `K`, put `λ = vol(K)⁻¹1_{xK}` and `μ = vol(K)⁻¹1_{Kx⁻¹}`; then `h^x = λ∗(h∗μ)` and `h = (h∗μ)∗λ`, so `h^x − h` is a commutator; conversely `a∗b − b∗a = ∫ a(y)(b_y − (b_y)^{y⁻¹}) dy` with `b_y(g) = b(y⁻¹g)` is a finite combination of functions `h − h^x`.
+
+**Checks.**
+
+- For `G = GL₁` the unitary characters already separate `C_c^∞(F^×)` by Fourier analysis on `F^×`, orbital integrals are values and commutators vanish, so all three kernels are zero and `I(GL₁) = C_c^∞(F^×)`.
+- For `f = h − h^x` every character vanishes although `f` is in general a nonzero function; `I(G)` is a quotient, not a space of functions on `G(F)`.
+
+*Needs:* §2.1; §2.16; `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.3a.2 (Uniform admissibility).
+
+### 2.21 Cuspidal classes and non-elliptic orbital integrals
+
+Let `F` be non-archimedean of characteristic 0, `G` connected reductive over `F` and `K` a special maximal compact subgroup. Every `F`-parabolic `P = MN` satisfies `G(F) = P(F)K`: ReductiveGroupsPartII §RG2.4.4 gives this for the parabolics containing the minimal parabolic attached to `K`, and every `F`-parabolic is conjugate to one of these by an element of `K`. Fix Haar measures on `G(F)` and on each Levi subgroup `M(F)`, the same for every parabolic with Levi `M`, and for each `P = MN` the Haar measure on `N(F)` with `∫_{G(F)} f(g) dg = ∫_{M(F)} ∫_{N(F)} ∫_K f(mnk) dk dn dm`, `K` of total mass 1, and define the normalized constant term `f^P ∈ C_c^∞(M(F))` of `f ∈ C_c^∞(G(F))` by `f^P(m) = δ_P(m)^{1/2} ∫_K ∫_{N(F)} f(k⁻¹mnk) dn dk` (the normalization also used in §8.9). `(a)` (Parabolic descent.) For `γ ∈ M(F)` regular semisimple in `G`, `|D^G(γ)|^{1/2} O_γ(f) = |D^M(γ)|^{1/2} O^M_γ(f^P)`, where `O_γ(f)` is the integral over `G_γ⁰(F)\G(F)` of §2.1, `O^M_γ(f^P)` is the same integral for `M`, over `M_γ⁰(F)\M(F)`, and the centralizer torus `G_γ⁰ = M_γ⁰` carries the same measure on both sides. The identity does not hold for the index-normalized integrals of §2.1 `(i)`: `[G_γ(F) : G_γ⁰(F)]` and `[M_γ(F) : M_γ⁰(F)]` can differ, as for `γ = diag(1, −1)` in `PGL₂` with `M` the diagonal torus, where they are 2 and 1. Consequently the class of `f^P` in `I(M)` (§2.20) depends only on `M` and on the class of `f` in `I(G)`, and `f ↦ f^P` induces a linear map `I(G) → I(M)`. `(b)` Call a class `f ∈ I(G)` cuspidal if `f^P` is zero in `I(M)` for every proper `F`-parabolic `P = MN`, and write `I(G)_cusp` for the cuspidal classes. Then `f` is cuspidal if and only if `O_γ(f) = 0` for every regular semisimple `γ ∈ G(F)` that is not elliptic, that is, whose centralizer torus `T` has `A_T ≠ A_G`.
+
+*Hypotheses.* `F` non-archimedean of characteristic 0; `G` connected reductive; the measures fixed above, and on `G_γ⁰` the same measure for `G` and `M`.
+
+([David Hansen — Excursion operators and the stable Bernstein center](https://doi.org/10.1017/fmp.2026.10028), §2.1, pp. 4–5.)
+
+The interface consists of the following operations and identities.
+
+- The normalized constant term `f ↦ f^P` and the induced map `I(G) → I(M)`, depending only on `M`.
+- The descent identity `|D^G(γ)|^{1/2} O_γ(f) = |D^M(γ)|^{1/2} O^M_γ(f^P)`, both integrals over the quotient by the centralizer torus.
+- The subspace `I(G)_cusp`.
+- `f ∈ I(G)_cusp` if and only if `O_γ(f) = 0` for all regular semisimple non-elliptic `γ`.
+
+`(a)`: write `G_γ⁰(F)\G(F)` as `(G_γ⁰(F)\M(F)) × N(F) × K` and, for `γ′ = m⁻¹γm`, substitute `n ↦ γ′⁻¹n⁻¹γ′n`, a bijection of `N(F)` with Jacobian `|det(1 − Ad(γ′⁻¹))|_{Lie N}| = δ_P(γ)^{−1/2}|D^G(γ)/D^M(γ)|^{1/2}`. Independence of `P` and passage to classes: `(a)` determines the orbital integrals of `f^P` at the elements of `M(F)` regular in `G`, which are dense in the regular set of `M(F)`, and `|D^M|^{1/2}O^M(f^P)` is locally constant there (§2.1 `(iii)` for `M`). `(b)`: a regular non-elliptic `γ` has `A_T ⊋ A_G`, so `M = Z_G(A_T)` is a proper Levi subgroup of an `F`-parabolic and contains `T`, and `(a)` expresses `O_γ(f)` through `O^M_γ(f^P)`. Conversely, if every non-elliptic regular orbital integral of `f` vanishes and `P = MN` is proper, each `γ ∈ M(F)` regular in `G` has centralizer `T ⊂ M` with `A_T ⊇ A_M ⊋ A_G`, so `O^M_γ(f^P) = 0`, and density with local constancy gives zero class in `I(M)`.
+
+**Checks.**
+
+- For `GL₂`, `B = TN` upper triangular, `K = GL₂(𝒪)` and `f = 1_K`, with `N(𝒪)` of volume 1: `f^B = 1` on `T(𝒪)`. For `γ = diag(a, b)` with `a, b ∈ 𝒪^×` and `|a − b| = q^(−k)`, `n⁻¹γn ∈ K` for `n = [[1,x],[0,1]]` exactly when `|x| ≤ q^k`, so `O_γ(f) = q^k`, which equals `|D^G(γ)/D^T(γ)|^(−1/2) f^B(γ) = |(a − b)²/(ab)|^(−1/2)`. So `f` is not cuspidal and its split-torus orbital integrals are nonzero.
+- For `G = PGL₂` in odd residue characteristic, `B = TN` upper triangular, `K = PGL₂(𝒪)`, `f = 1_K` and `γ` the class of `diag(1, −1)`, with `N(𝒪)` of volume 1: `|D^G(γ)| = |4| = 1` and `O_γ(f) = 1 = f^B(γ)`, as `(a)` says. Here `G_γ(F)` contains the class of `[[0,1],[1,0]]` and `T(F)` has index 2 in it, so the index-normalized integral of §2.1 `(i)` is `1/2`, and `(a)` is not an identity for it.
+- For `G` with compact centre, for instance `SL₂`, a matrix coefficient `f` of a supercuspidal representation lies in `C_c^∞(G(F))` and every `f^P` with `P ≠ G` vanishes identically, so all non-elliptic regular orbital integrals of `f` vanish.
+- For `G = T` a torus there is no proper parabolic and every regular element is elliptic, so both conditions in `(b)` hold for every `f`.
+
+*Needs:* §2.20; §2.1; `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory); `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.4.4 (Cartan and Iwasawa decompositions).
+
 ### Examples
 
 If a stable class has two rational classes with orbital values a and `b`, the stable sum is `a+b` and the nontrivial order-two kappa sum is a-`b`. At `a=b=1`, the former is 2 and the latter is 0, so replacing a kappa sum by a stable sum fails immediately. For `GL₁` the root system and discriminant correction are empty, and a transferred character is evaluated through the field norm. Rescaling a quotient measure rescales its orbital integral and must be transported to the matching side.
@@ -1562,6 +1682,31 @@ Each example is computed from §3.6, §3.10, §3.9, §3.11 and §4.3a.
 - For `X=ℙ¹, D=O` and `a₂=1` over `k̄`, the smooth double cover is disconnected; positive degree and simple zeros give nonempty branching and connectedness.
 
 *Needs:* §3.6; §3.10; §3.9; §3.11; §3.11a; §4.3a.
+
+### 3.20 The stack of canonical Higgs sheaves and its locally free open
+
+Let `X` be a smooth projective geometrically connected curve of genus `g` over a field `k`, `Ω_X` its canonical bundle and `α = (r, d)` a class with `r ≥ 1`. Let `Higgs_α` be the fibred category over `k`-schemes whose fibre over `S` is the groupoid of pairs `(V, θ)`, with `V` a quasi-coherent sheaf of finite presentation on `X × S`, flat over `S`, whose fibres have rank `r` and degree `d`, and `θ : V → V ⊗ Ω_X` (`Ω_X` pulled back to `X × S`); morphisms are isomorphisms of sheaves commuting with `θ`. `(a)` For a line bundle `L` on `X` let `Higgs_{α,L} ⊂ Higgs_α` be the locus where every fibre `V_s` is strongly generated by `L` (§3.7). It is an open substack. Put `N = d − r·deg L + r(1 − g)`. If `N ≤ 0`, `Higgs_{α,L}` is empty; if `N ≥ 1`, `Higgs_{α,L} ≅ [H_L/GL_N]`: here `Q_L` is the open subscheme of the Quot scheme of `L^{⊕N}` of class `α` on which `k^N → Hom(L, V)` is an isomorphism and `Ext¹(L, V) = 0` (§3.7), `H_L → Q_L` is the affine linear scheme of Higgs fields `V → V ⊗ Ω_X` on the universal quotient, and `GL_N` acts through the frame. `(b)` For a closed point `x₀ ∈ X` the open substacks `Higgs_{α,O_X(−m x₀)}`, `m ≥ 0`, cover `Higgs_α`; hence `Higgs_α` is an algebraic stack locally of finite type over `k`, and its semistable open lies in `Higgs_{α,L₁}` for the line bundle `L₁` of §3.7 `(a)`. `(c)` The locus `Higgs^lf_α` where `V` is locally free is an open substack, with charts `[H_L^lf/GL_N]` over the locally free locus `Q_L^lf ⊂ Q_L`; it is the stack of canonical Higgs bundles of rank `r` and degree `d`. `(d)` If `k` is finite with `char(k) ∤ r!`, then `(E, φ) ↦ (E ×^{GL_r} O_X^r, φ)`, using `ad(E) = End(E ×^{GL_r} O_X^r)`, is an isomorphism from the Hitchin stack `M_{GL_r, Ω_X}` of §3.6 (split `GL_r`, `D = Ω_X`) onto `⊔_{d∈ℤ} Higgs^lf_{(r,d)}`, compatible with the forgetful maps to `Bun_{GL_r}` (§3.1) and with base change to finite extensions of `k`.
+
+*Hypotheses.* `X` smooth projective geometrically connected over a field `k`; Higgs fields twisted by `Ω_X`; `r ≥ 1`. Part `(d)` assumes `k` finite and `char(k) ∤ r!`, the hypotheses under which §3.6 is stated; `(a)`–`(c)` hold over every field.
+
+The interface consists of the following operations and identities.
+
+- The stack `Higgs_α` of coherent canonical Higgs sheaves of class `α`.
+- The open substacks `Higgs_{α,L}` and their presentations `[H_L/GL_N]`, with `N = d − r·deg L + r(1 − g) ≥ 1`.
+- The covering by the `Higgs_{α,O_X(−m x₀)}`; algebraicity and local finite type.
+- The locally free open `Higgs^lf_α` with its charts `[H_L^lf/GL_N]`.
+- The isomorphism `M_{GL_r, Ω_X} ≅ ⊔_d Higgs^lf_{(r,d)}` under the hypotheses of `(d)`.
+
+Openness of `Higgs_{α,L}` follows from semicontinuity of `h¹(V_s ⊗ L⁻¹)` and Nakayama's lemma for the evaluation map; on it `Hom(L, V)` is locally free of rank `N` by Riemann–Roch, and choosing a frame identifies it with `[H_L/GL_N]`. For the Higgs fields write the universal quotient as `0 → K → L^{⊕N} → V → 0` with `K` locally free; `Hom(V, V ⊗ Ω_X)` is the kernel of `Hom(L^{⊕N}, V ⊗ Ω_X) → Hom(K, V ⊗ Ω_X)`, and each term is a linear section scheme constructed by the cone charts of §3.6, so `H_L` is affine and linear over `Q_L`. The covering in `(b)` is Serre vanishing and global generation for the ample `O_X(x₀)`. Local freeness of the fibres is an open condition for `S`-flat coherent sheaves on `X × S`, and an `S`-flat sheaf with locally free fibres is locally free. For `(d)`, `GL_r`-torsors on `X × S` are rank-`r` vector bundles, `ad(E) ⊗ Ω_X` is `End(V) ⊗ Ω_X`, and the degree decomposes `M_{GL_r, Ω_X}` into open and closed pieces.
+
+**Checks.**
+
+- For `r = 1`, `Hom(V, V ⊗ Ω_X) = H⁰(X, Ω_X)` for a line bundle `V`, so `Higgs^lf_{(1,d)}` is the degree-`d` part of `Pic_X × H⁰(X, Ω_X)`, the `GL₁` case of §3.6 with `D = Ω_X`, and `h⁰(Ω_X) = g`.
+- On `X = ℙ¹` (`g = 0`), `V = O(d)` and `L = O(−n)` with `d + n ≥ 0`: `Hom(L, V) = H⁰(O(d + n))` has dimension `d + n + 1 = N`.
+- On `ℙ¹` with `L = O(−n)`, `V = O(a) ⊕ O(−a)` with `a ≥ n + 2` has `Ext¹(L, O(−a)) = H¹(O(n − a)) ≠ 0`, so it lies outside `Higgs_{(2,0),L}`; it lies in `Higgs_{(2,0),O(−m)}` for `m ≥ a`. No single chart covers `Higgs_{(2,0)}`, only their union.
+- For a `k`-rational point `x`, `V = O_X((d − 1)x) ⊕ k(x)` has class `(1, d)` and is not locally free, so `Higgs^lf_{(1,d)}` is a proper open substack of `Higgs_{(1,d)}`.
+
+*Needs:* §3.7; §3.6; §3.1; `TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry` §1.3 (Coherent quotients, Plücker and partial flags); `TauCetiRoadmap.AlgebraicCurves` Layer 4 (repartitions, Weil differentials, and Riemann–Roch).
 
 ### Examples
 
@@ -2575,6 +2720,30 @@ Labesse Theorem 5.1 compares the unitary trace to the twisted GL trace with the 
 - A ramified finite inert place prevents direct application of the stated descent theorem.
 
 *Needs:* §6.25; §6.22; §6.10; `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.49 (real reductive representations and globalizations).
+
+### 6.30 Extensions of the CM quadratic character with minimal ramification
+
+Let `K` be a CM field with maximal totally real subfield `K⁺`, `ω_{K/K⁺}` the quadratic character of `C_{K⁺}` attached to `K/K⁺` with the global Artin convention of §6.3, and `R` the set of finite places of `K⁺` ramified in `K`. `(a)` There is a continuous unitary Hecke character `ϖ` of `C_K` whose restriction along `C_{K⁺} → C_K` is `ω_{K/K⁺}` and which is trivial on `O_{K_w}^×` for every finite place `w` of `K` not above `R`. Conversely every extension of `ω_{K/K⁺}` is nontrivial on the units at the place above each `v ∈ R`, because `ω_{K/K⁺,v}` is ramified. `(b)` At each complex place `w`, identified with `ℂ` by one of its two embeddings, every extension has `ϖ_w(z) = (z/|z|)^{m_w}` with `m_w` odd. If `R ≠ ∅`, then for every family `(m_w)_w` of odd integers there is `ϖ` as in `(a)` with these archimedean components. `(c)` For `K = F₀` imaginary quadratic (`K⁺ = ℚ`), `R` is the nonempty set `S₀` of primes ramified in `F₀`. Every `ϖ` of §6.3 has `S₀ ⊂ Ram_ℚ(ϖ)`, and for every odd `m` there is `ϖ` as in §6.3 with `ϖ_∞(z) = (z/|z|)^m` and `Ram_ℚ(ϖ) = S₀`. Let `F = F⁺F₀` be a CM field as in §1.8 and write `Spl_{F/F⁺}` for the set of rational primes all of whose places in `F⁺` split in `F`. If every rational prime ramified in `F` lies in `Spl_{F/F⁺}` and in a finite set `S` of primes, then this `ϖ` satisfies `Ram_ℚ(ϖ) ⊂ Spl_{F/F⁺} ∩ S`, hence `Ram_ℚ(ϖ) ∩ D = ∅` for every set `D` of primes disjoint from `S`.
+
+*Hypotheses.* `K/K⁺` a CM extension; prescribing the archimedean components needs `R ≠ ∅`; the last assertion of `(c)` assumes that every rational prime ramified in `F` lies in `Spl_{F/F⁺} ∩ S`; a `ϖ` with `Ram_ℚ(ϖ) ⊂ Spl_{F/F⁺} ∩ S` exists exactly when `S₀ ⊂ Spl_{F/F⁺} ∩ S` (Checks).
+
+The interface consists of the following operations and identities.
+
+- Existence of `ϖ` extending `ω_{K/K⁺}` and trivial on the local units at every finite place not above `R`.
+- Every extension is ramified at the places above `R`.
+- The archimedean exponents are odd, and can be prescribed when `R ≠ ∅`.
+- For imaginary quadratic `F₀`: `S₀ ⊂ Ram_ℚ(ϖ)` for every `ϖ` of §6.3, and a choice with `Ram_ℚ(ϖ) = S₀` and any odd `m`.
+- `Ram_ℚ(ϖ) ⊂ Spl_{F/F⁺} ∩ S` for that choice, under the stated hypothesis on `F`.
+
+Let `H` be the closed image of `C_{K⁺}` in `C_K` and `U` the compact image of `∏_{w ∤ R} O_{K_w}^×`, the product over finite places. The character equal to `ω_{K/K⁺}` on `H` and trivial on `U` is well defined on the closed subgroup `HU` exactly when `ω_{K/K⁺}` is trivial on `H ∩ U`. If `x ∈ 𝔸_{K⁺}^×` equals `κu` in `𝔸_K^×` with `κ ∈ K^×` and `u` in that unit group (trivial at the archimedean places and above `R`), then `κ` is real at every archimedean place, hence fixed by complex conjugation, hence in `K⁺^×`; so `ω_{K/K⁺}(x) = ω_{K/K⁺}(u) = 1`, the local characters being unramified outside `R`. Extend from `HU` to `C_K` (LocallyCompactAbelianGroups §1.4). For `(b)`, restriction to `ℝ^×` is the sign character, which forces an odd angular exponent and norm exponent 0 as in §6.3. If `R ≠ ∅`, the quotient `C_K/HU` is compact, since `C_K/H` is a quotient of the norm-one idele classes, and the kernel of `∏_w ℂ^× → C_K/HU` is `∏_w ℝ^×`: a relation `z = κau` with trivial finite components forces `κ ∈ K ∩ K⁺_v = K⁺` at a place `v ∈ R`, so `z` is real. Characters of the compact image of `∏_w ℂ^×/ℝ^×` extend to `C_K/HU` and change the archimedean exponents by arbitrary even integers. For `(c)`, a prime ramified in `F₀` is ramified in `F`, since ramification indices multiply in `ℚ ⊂ F₀ ⊂ F`.
+
+**Checks.**
+
+- For `K = ℚ(i)`, `R = S₀ = {2}`, and `ω_{K/ℚ,2}` restricted to `ℤ₂^×` has kernel `1 + 4ℤ₂`; by `(b)` there is `ϖ` trivial on the units at every odd prime with `ϖ_∞(z) = z/|z|`, and every choice has `2 ∈ Ram_ℚ(ϖ)`.
+- For `F⁺ = ℚ(√5)`, `F₀ = ℚ(i)` and `F = F⁺F₀`, the prime `2` ramifies in `F₀`, is inert in `F⁺` and ramifies in `F`, so `2 ∉ Spl_{F/F⁺}` while `2 ∈ Ram_ℚ(ϖ)` for every `ϖ`: no choice has `Ram_ℚ(ϖ) ⊂ Spl_{F/F⁺}`, and the hypothesis in `(c)` cannot be dropped.
+- Twisting `ϖ` by `|·|_K^{it}` with real `t ≠ 0` multiplies the restriction to `C_{K⁺}` by `|·|_{K⁺}^{2it} ≠ 1`, so it leaves the set of extensions; twisting by a character of `C_K/HU` stays in it and keeps the ramification bound.
+
+*Needs:* §6.3; `TauCetiRoadmap.LocallyCompactAbelianGroups` §1.4 (Extension of characters and the dual of a subgroup); `TauCetiRoadmap.GlobalNumberFields` Layer 8 (idele classes and norms) and Layer 9 (Hecke characters); `TauCetiRoadmap.ClassFieldTheory` Layer 7 (the absolute local Artin map, its normalizations, and conductors); `TauCetiRoadmap.ClassFieldTheory` Layer 11 (the global class formation and global Artin reciprocity).
 
 ### Examples
 
@@ -4912,6 +5081,32 @@ Identify each modification fibre with its classical tower by §12.17. Apply the 
 
 *Needs:* §12.17; §12.20; §12.2; §10.26; §10.30; §4.7a; §10.18; §10.23; §10.25.
 
+### 12.23 Arithmetic descent of the rank-two Lubin–Tate central quotient
+
+Take height `n = 2` in §§12.2–12.3, so that `D` is the quaternion division algebra over `E`, and let `M_LT,m` (`m ≥ 0`, full Drinfeld level `m`; level zero is level `GL₂(O_E)`, level `m ≥ 1` is the principal congruence subgroup `1 + ϖ_E^m M₂(O_E)`) be the Lubin–Tate tower over `brevé E` with its commuting `GL₂(O_E)`, `D×` and Weil actions (§12.7). The central element `ϖ_E ∈ E^× ⊂ D×` acts on every `M_LT,m` as the inverse of the central element `ϖ_E I₂ ∈ GL₂(E)`, because the diagonal `E×` acts trivially (§12.7); it commutes with the level maps and shifts quasi-isogeny height by `v_E(Nrd ϖ_E) = v_E(det ϖ_E I₂) = 2`. Hence `ϖ_E^ℤ` acts freely, and the quotient `M_LT,m/ϖ_E^ℤ` of §12.14 is a rigid space over `brevé E` whose height classes are indexed by `ℤ/2`. The Weil descent datum of §12.7, which shifts height by the valuation contribution of a Weil element, induces a Weil descent datum on `M_LT,m/ϖ_E^ℤ`, and this datum is effective: there is a rigid space `LT^(ϖ)_m` over `E`, unique up to unique isomorphism, with an isomorphism `LT^(ϖ)_m ⊗_E brevé E ≅ M_LT,m/ϖ_E^ℤ` carrying the canonical descent datum to the induced one. The level maps and the actions of `GL₂(O_E)` and `D×/ϖ_E^ℤ` descend to `LT^(ϖ)_m`. For a finite extension `K/E` put `LT^(ϖ)_{m,K} = LT^(ϖ)_m ⊗_E K`, compatibly with further finite extensions. At `m = 0`, `LT^(ϖ)_0 ⊗_E brevé E` is the disjoint union of two open discs, one for each height class, and a Frobenius element of the Weil group exchanges them. These spaces are not the Drinfeld quotients of §12.19: the two towers are identified only at infinite level (§12.11).
+
+*Hypotheses.* `E/ℚ_p` finite, every `p`; height two; the quotient by the subgroup `ϖ_E^ℤ` of the centre for the fixed uniformizer `ϖ_E`; the action conventions of §12.2. Effectivity is asserted for the quotient, not for `M_LT,m` itself, on which a Frobenius element moves the height components.
+
+([Pierre Colmez, Gabriel Dospinescu and Wiesława Nizioł — Factorisation de la cohomologie étale p-adique de la tour de Drinfeld](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/79733067FC7CB7574B408744E4387F91/S205050862300015Xa.pdf/factorisation-de-la-cohomologie-etale-p-adique-de-la-tour-de-drinfeld.pdf), §4.3.3, p. 48.)
+
+The interface consists of the following operations and identities.
+
+- The free action of `ϖ_E^ℤ`, its agreement with `(ϖ_E I₂)^(−1)`, and the height shift by 2.
+- The induced Weil descent datum on `M_LT,m/ϖ_E^ℤ` and its effectivity, giving `LT^(ϖ)_m` over `E`.
+- Descent of the level maps and of the `GL₂(O_E)` and `D×/ϖ_E^ℤ` actions.
+- The base changes `LT^(ϖ)_{m,K}` for finite `K/E`, compatible in towers.
+- At `m = 0`, the geometric base change is two open discs exchanged by Frobenius.
+
+For every `m ≥ 0` each height component of `M_LT,m` is the rigid generic fibre of `Spf R_m`, with `R_m` the deformation ring with full Drinfeld level `m` of §10.2 and §12.3: a complete Noetherian semi-local `O_{brevé E}`-algebra whose residue fields are that of `O_{brevé E}` (`R_0 = O_{brevé E}[[t]]`). On the two height classes of the quotient, the descent isomorphism, composed with the action of `ϖ_E` where needed to return to the chosen components, is a Frobenius-semilinear ring automorphism `φ` of `B = R_m × R_m` that exchanges the two factors and preserves the radical `J` of `B`. Each `B/J^k` has finite length over `O_{brevé E}`. For a finite-length `O_{brevé E}`-module `M` with a Frobenius-semilinear bijection `φ`, the map `M^{φ=1} ⊗_{O_E} O_{brevé E} → M` is an isomorphism and `1 − φ` is surjective: when `ϖ_E M = 0` this is Lang's lemma over the algebraically closed residue field, and the general case follows by induction on the length. Hence `B₀ = lim_k (B/J^k)^{φ=1}` is a complete Noetherian semi-local `O_E`-algebra with `B₀ ⊗̂_{O_E} O_{brevé E} ≅ B`, the isomorphism carrying `1 ⊗ Frobenius` to `φ`, and `LT^(ϖ)_m` is the rigid generic fibre of `Spf B₀`. Finite length of the `B/J^k` is what gives effectivity; a Weil descent datum on a quasi-compact rigid space that preserves a formal model need not be effective. The actions commute with the descent datum (§12.7), so they descend. As in §12.19, Frobenius permutes the two height classes, and this permutation is kept in the cocycle; effectivity is proved on the whole space, not read off from the permutation of components.
+
+**Checks.**
+
+- On the height classes `ℤ/2` a Frobenius element acts by `0 ↦ 1 ↦ 0`, while `ϖ_E` acts by `h ↦ h + 2 = h`; a descent datum fixing each class would give a different descended space.
+- `v_E(Nrd ϖ_E) = 2`, so the quotient by `ϖ_E^ℤ` keeps two height classes; the uniformizer `Π_D` of `D`, of reduced-norm valuation 1, would leave one class, but it is not central and `Π_D^ℤ` is not normal in `D×`.
+- `LT^(ϖ)_0 ⊗_E brevé E` is two open discs, whereas the level-zero Drinfeld quotient of §12.19 has geometric base change two copies of the Drinfeld upper half plane `Ω_E`; finite levels of the two towers are not identified with each other.
+
+*Needs:* §12.3; §12.7; §12.14; §10.2.
+
 ### Examples
 
 For `n=1` the period target is a point and the tower still carries its level and Weil actions. All integer heights are present: composing a framing quasi-isogeny with a uniformizer shifts height, and the inverse gives negative heights. In SW20 covariant conventions the multiplicative height-one object has `b=p⁻¹`, Newton slope `−1` and bundle degree `+1`; the modification `O` to `E_b` has a one-dimensional Lie cokernel. For a supercuspidal division sector, actual compact-support cohomology is concentrated in degree `n−1`. Its Dat tensor action selects the dual division representation and the corresponding dual Weil parameter with the stated half twist. This actual statement is stronger than the virtual compact-`GL(O)` calculation in Layer 10.
@@ -5405,6 +5600,8 @@ The downstream roadmap IgusaVarietiesAndTorsionConcentration consumes the common
 
 Rational Igusa clients consume the geometry of Layer 7, the signed stable formula of Layer 8, and the virtual spectral factorization and character separation of Layer 14. Integral and torsion concentration requires additional geometry and coefficients. General local-shtuka and excursion-parameter theory consumes the particular tower fibre and normalization comparison of Layer 12; it is not an input to the classical correspondence.
 
+CountingBundlesAndHallAlgebrasOfCurves consumes the canonical Higgs sheaf stack and its locally free open of §3.20. ExcursionOperatorsAndSpectralActionPartII consumes the orbital and character statements of §§2.17–2.21. IgusaVarietiesAndTorsionConcentrationPartII consumes the minimally ramified CM characters of §6.30. ScholzeFunctorAndModpCohomologyOfTheLubinTateTower consumes the descended Lubin–Tate quotients of §12.23.
+
 ## Scope and ownership
 
 The local harmonic theory concerns characteristic-zero local fields; the equal-characteristic geometric argument concerns reductive groups over a finite-field curve and its Laurent-series completions. This roadmap owns the arithmetic stable-class invariants, endoscopic data and factors, orbital matching, Hitchin-specific geometry and support arguments, fundamental-lemma reductions, stable elliptic coefficients, the unitary twisted comparison, algebraic isocrystals with additional structure, and the geometry and counting of rational Igusa correspondences. It also owns the trace-defined GL parameter and its identification with the supplied classical correspondence, its segment-to-monodromy adapter, the classical inner-form character comparison, the local-tower realization, pure automorphic packet comparisons, and the rational signed trace export.
@@ -5491,6 +5688,7 @@ Each external input below is used only at the scope its roadmap states. The addi
 - `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.50 supplies real reductive representations, discrete-series parameters, positive Langlands quotients, smooth Fréchet globalization and restricted tensor factorization. `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors`, **Representation prerequisites**, **Archimedean GLₙ parameters**, supplies the real and complex Weil-group correspondence, duals and norm twists. `TauCetiRoadmap.ArithmeticLocallySymmetricSpaces` §§ALS.F.5–ALS.F.7 and ALS.5b.1 supplies relative Lie-algebra cochains, automorphic spaces, Wigner’s lemma, algebraic coefficients and the characteristic-zero cohomology comparison. AutomorphicSpectralTheory §§7.0a–7.0c and 7.1 supplies cyclic GL normalized characters, local transfer, trace comparison and global base change/descent/fibres; §§6.4, 6.12 and 6.24 add the reductive-component and all-place normalization adapters. The arbitrary-unitary GL induction theorem is supplied by AutomorphicSpectralTheory §7.0b; §6.1 compares its normalized operators with §5.2; the archimedean norm/restriction/induction adapter is §10.22. The definite Shimura-set `H⁰` dictionary and the `U(N−1,1)` Matsushima calculation are §§13.8–13.9 and 13.4.
 - `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.1, **Local epsilon factors and Gauss sums** and **Rank-one specialisation and Hecke comparison** (target **Hecke continuation and functional equation**), gives Tate factors, measures and the Hecke functional equation. AL.2, **Matrix zeta integrals and standard denominators**, gives standard factors. AL.3, **Induction, functional equations and test realization**, **Poles, functional equations and the closed boundary**, and **Strong multiplicity one**, gives generic Rankin–Selberg theory and strong multiplicity one for isobaric sums. §§10.27 and 10.29 establish the high-ramification and nongeneric segment-pair extensions used here.
 - `TauCetiRoadmap.AutomorphicSpectralTheory` §§2.1–2.6, 4.1–4.6 and 6.5–6.19 gives meromorphic intertwiners, residues, spectral completeness, invariant trace distributions, ordinary orbital integrals, pseudo-coefficients and real Euler–Poincaré functions. The GL Rankin–Selberg intertwiner normalization used in the unitary comparison is §5.2. Local Langlands quotients come from SmoothRepresentationsOfLocalGroups §SR.3.3 and AutomorphicSpectralTheory §0.48 (real standard quotients). AutomorphicSpectralTheory §4.14a supplies the full number-field residual classification; its §4.14 concerns the separate everywhere-unramified function-field case. The endoscopic labels of §5.1 use its number-field pair `(ρ,b)` and representation `ρ⊠b` unchanged.
+- `TauCetiRoadmap.LocallyCompactAbelianGroups` §1.4 (extension of characters and the dual of a subgroup): for a closed subgroup of a locally compact abelian group, restriction of characters is a surjective open map, so every continuous character of the subgroup extends. §6.30 applies it to extend a character from a closed subgroup of the idele class group of a CM field.
 
 ### Curves, moduli and cohomology
 
@@ -5651,3 +5849,4 @@ All packet, pairing and multiplicity assertions in §§11.2–11.4 and their con
 - M. Asgari, *Local L-functions for split spinor groups*, Canad. J. Math. 54 (2002), 673–693; the rank-one `D_{n−3}` case of Kim's Proposition 3.1; cited by locator.
 - H. Jacquet and J. Shalika, *Exterior square L-functions*, in *Automorphic forms, Shimura varieties, and L-functions II* (Perspectives in Math. 11, 1990), 143–226; §8, Theorem 1, as recorded in Kim's Proposition 3.9; cited by locator.
 - K. Hiraga and H. Saito, *On L-packets for inner forms of SL_n*, Mem. Amer. Math. Soc. 215 (2012), no. 1013; Theorem 4.14, as recorded in Gee–Taïbi's Theorem 5.1.2; cited by locator.
+- [David Hansen — Excursion operators and the stable Bernstein center](https://doi.org/10.1017/fmp.2026.10028). Forum of Mathematics, Pi 14 (2026), e10, pp. 1–14.

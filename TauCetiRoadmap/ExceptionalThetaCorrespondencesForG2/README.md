@@ -1631,9 +1631,9 @@ Use HPS, infinitesimal-character correspondence, pp. 447–471, for the exceptio
 
 The comparison target is an algebra map from the H Harish–Chandra center to the G center whose two actions agree on the minimal module, hence equality of the corresponding central-character evaluations for every occurring pair. Its explicit weight formula must use the specified Cartans and ρ shifts. State the consequence as follows: there exists C, depending only on this real pair and its positive systems, such that an occurring unitary pair with G discrete-series infinitesimal character and every required positive-root coroot pairing greater than C has discrete-series H output. Neither an unspecified claim of regularity nor a bare scalar identity replaces this theorem.
 
-A proof route computes the two centers in the annihilator quotient of the real minimal Harish–Chandra module; compare the Cartan polynomials and the ρ-shifted parameters. Apply the exact real unitary supplier contract only after checking its good-range bound.
+A proof route computes the two centers in the annihilator quotient of the real minimal Harish–Chandra module; compare the Cartan polynomials and the ρ-shifted parameters. Apply AutomorphicFormsOnReductiveGroups §2.18 only after checking its good-range bound.
 
-*Needs:* §10.1; §2.4; §0.6; AutomorphicFormsOnReductiveGroups §§2.1–2.7, 5.4; AutomorphicFormsOnReductiveGroups, gap regular-real-unitarity.
+*Needs:* §10.1; §2.4; §0.6; AutomorphicFormsOnReductiveGroups §§2.1–2.7, 5.4; AutomorphicFormsOnReductiveGroups §2.18.
 
 **Checks.**
 
@@ -1645,7 +1645,7 @@ For r=3,d=8 the pole list is 1,5,9; the minimal residual parameter is 5. The spl
 
 ### Dependencies
 
-The statement carriers and construction inputs are RepresentationTheory/LieHighestWeight Layer 8; ReductiveGroups Layer 9; AutomorphicFormsOnReductiveGroups §§3.1–3.5; `TauCeti.AlbertAlgebra`; AutomorphicSpectralTheory §§1.1–1.2; AutomorphicSpectralTheory §§2.4–2.6; AutomorphicFormsOnReductiveGroups §§4.1–4.2 and its ALS.F.6 contract; AutomorphicFormsOnReductiveGroups §§2.1–2.7, 5.4. The internal inputs are §2.2, §10.1, §2.4, §10.2, §10.3, §9.2, §9.1, §10.4, §8.4, §9.6, §6.6, §8.7, §0.6. The exact additional supplier gaps are those on the individual Needs lines.
+The statement carriers and construction inputs are RepresentationTheory/LieHighestWeight Layer 8; ReductiveGroups Layer 9; AutomorphicFormsOnReductiveGroups §§3.1–3.5; `TauCeti.AlbertAlgebra`; AutomorphicSpectralTheory §§1.1–1.2; AutomorphicSpectralTheory §§2.4–2.6; AutomorphicFormsOnReductiveGroups §§4.1–4.2 and its ALS.F.6 contract; AutomorphicFormsOnReductiveGroups §§2.1–2.7, 2.18, 5.4. The internal inputs are §2.2, §10.1, §2.4, §10.2, §10.3, §9.2, §9.1, §10.4, §8.4, §9.6, §6.6, §8.7, §0.6. The exact additional supplier gaps are those on the individual Needs lines.
 
 ## Downstream consumers
 
@@ -1761,7 +1761,7 @@ What AutomorphicLFunctionsAndLocalFactorsPartII must provide (gap:bg-spin-integr
 
 Consume AutomorphicFormsOnReductiveGroups §§2.1–2.7 for real smooth/globalized modules and infinitesimal characters, §§3.1–3.5 for automorphic representations and restricted tensors, and §§4.1–4.2 for constant terms and cuspidal realizations; its exact supplier contract for ArithmeticLocallySymmetricSpaces ALS.F.6 supplies cusp-form rapid decay. Consume AutomorphicSpectralTheory §§1.1–1.2 for convergence, §§2.4–2.6 for meromorphic continuation and residues, and §4.4 for the residual-spectrum criterion. These supply general analytic operations; the exceptional poles, kernel convergence estimates, unfolded coefficients and local constituent identifications are proved in Layer 10.
 
-What AutomorphicFormsOnReductiveGroups must provide (gap:regular-real-unitarity): For each of split G₂(ℝ) and split PGSp₆(ℝ), with a fixed positive root system, prove that there exists C≥0 depending only on the group and that system such that every irreducible unitary Harish–Chandra module with real integral discrete-series infinitesimal character Λ and ⟨Λ,α∨⟩>C for every positive root α is a discrete-series module. The contract belongs to §§2.4, 5.4, extension of real unitary theory. (LL, §8.4, p. 25 (LL lines 1038–1040); HPS, infinitesimal-character correspondence, pp. 447–471, waived.)
+Consume AutomorphicFormsOnReductiveGroups §2.18 in §10.7: for each of split G₂(ℝ) and split PGSp₆(ℝ), with a fixed positive root system, there exists C≥0 depending only on the group and that system such that every irreducible unitary Harish–Chandra module with real integral discrete-series infinitesimal character Λ and ⟨Λ,α∨⟩>C for every positive root α is a discrete-series module. (LL, §8.4, p. 25 (LL lines 1038–1040).)
 
 ## References
 

@@ -134,7 +134,7 @@ The basic API consists of the following named statements.
 
 Form a dependent structure using the native models and Hecke characters. Coefficient extension followed by kernels and contraction between coefficient algebras produces its ideals. Reduction uses quotient tensor products, without identifying localization with the eigenspace.
 
-*Needs:* SmoothRepresentationsOfLocalGroups §SR.4.4 (unitary-genericity); Layer 1 §1.5; PELModuliPartII §§8.1–8.3; EndoscopicTransferAndUnitaryTraceComparison §13.7; ShimuraVarieties §5.1; PELModuli §§M0.25–M0.26, M4.7–M4.9; PELModuli §§M2.8, M4.3, M4.5–M4.9; EndoscopicTransferAndUnitaryTraceComparison §§13.1, 13.8; contract gap hermitian-local-global; contract gap old-form-dimension.
+*Needs:* SmoothRepresentationsOfLocalGroups §SR.4.4 (unitary-genericity); Layer 1 §1.5; PELModuliPartII §§8.1–8.3; EndoscopicTransferAndUnitaryTraceComparison §13.7; ShimuraVarieties §5.1; PELModuli §§M0.25–M0.26, M4.7–M4.9; PELModuli §§M2.8, M4.3, M4.5–M4.9; EndoscopicTransferAndUnitaryTraceComparison §§13.1, 13.8; HermitianFormsAndLattices §§3.1–3.2, 3.4; contract gap old-form-dimension.
 
 **Checks.**
 
@@ -259,7 +259,7 @@ At a link point the completed equation xy=p has special fibre xy=0. For p=3, the
 
 ### Dependencies
 
-SmoothRepresentationsOfLocalGroups §SR.4.4 (unitary-genericity); Layer 1 §1.5; PELModuliPartII §§8.1–8.5, 8.7; contract gap native-shimura; EndoscopicTransferAndUnitaryTraceComparison §13.7; ShimuraVarieties §5.1; PELModuli §§M0.25–M0.26, M4.7–M4.9; PELModuli §§M2.8, M4.3, M4.5–M4.9; EndoscopicTransferAndUnitaryTraceComparison §§13.1, 13.8; contract gap hermitian-local-global; contract gap unitary-incidence; PELModuli §§M2.12–M2.14; Layer 2 §2.1; Layer 2 §2.3; EtaleCohomologyFoundations §F.6; EtaleCohomologyFoundations §F.7; SchemeAndStackFoundations §§0.3, 5.4–5.5; SmoothRepresentationsOfLocalGroups §SR.4.4 (unitary-even-formulas, unitary-odd-formulas); Layer 2 §2.4; contract gap integral-nearby-complex; contract gap nearby-weight; LefschetzPencilsAndVanishingCycles §§7a.7–7a.9; Layer 2 §2.5; StableReduction Layer 4; contract gap old-form-dimension; contract gap unitary-special-compatibility.
+SmoothRepresentationsOfLocalGroups §SR.4.4 (unitary-genericity); Layer 1 §1.5; PELModuliPartII §§8.1–8.5, 8.7; contract gap native-shimura; EndoscopicTransferAndUnitaryTraceComparison §13.7; ShimuraVarieties §5.1; PELModuli §§M0.25–M0.26, M4.7–M4.9; PELModuli §§M2.8, M4.3, M4.5–M4.9; EndoscopicTransferAndUnitaryTraceComparison §§13.1, 13.8; HermitianFormsAndLattices §§3.1–3.2, 3.4; contract gap unitary-incidence; PELModuli §§M2.12–M2.14; Layer 2 §2.1; Layer 2 §2.3; EtaleCohomologyFoundations §F.6; EtaleCohomologyFoundations §F.7; SchemeAndStackFoundations §§0.3, 5.4–5.5; SmoothRepresentationsOfLocalGroups §SR.4.4 (unitary-even-formulas, unitary-odd-formulas); Layer 2 §2.4; contract gap integral-nearby-complex; contract gap nearby-weight; LefschetzPencilsAndVanishingCycles §§7a.7–7a.9; Layer 2 §2.5; StableReduction Layer 4; contract gap old-form-dimension; contract gap unitary-special-compatibility.
 
 ## Layer 3: Odd Tate cycles and even integral arithmetic level raising
 
@@ -797,7 +797,7 @@ LocalGaloisDeformationRings §§1.6, 2.3, 2.12 and 2.20 owns the general minimal
 
 General Gan–Gross–Prasad period nonvanishing, heights and derivative formulas are outside this continuation; §8.1 starts with the definite period witness itself. The L6/L7-free rank-(2,3) refinement announced in ltxzz Remark 1.1.10 (ltxzz line 196) is not a target because that passage provides no proof. The root-number consequence of ltxzz Remark 8.3.3 (ltxzz line 6793) is not exported. A nonzero L-derivative does not replace a nonzero cycle: that implication is Conjecture 8.3.1 (ltxzz line 6748). The conditional rank statements include F⁺=ℚ, and their H(N)-free domains and small-rank specialization retain the uniform CM span premise.
 
-General Rees blowups, strict transforms and Cartier lifting belong to StableReduction Layer 4 and the pinned affine charts; §2.6 keeps the additional two-factor unitary product calculation. General nearby cycles and the weight sequence belong to LefschetzPencilsAndVanishingCycles §§7a.7–7a.9; §2.5 keeps the incidence maps and their explicit Hecke matrices. General arithmetic duality belongs to ArithmeticGaloisDuality §§R02.4.2–R02.4.3, D7.4 and D7.7, and general Chow and Gysin theory to MotivesAndAlgebraicCycles §§7.16–7.18 and EtaleCohomologyFoundations §§0.9–0.11, F.6–F.7. General hermitian classification is the declared gap hermitian-local-global on AdelicAlgebraicGroups, extending its §4.1 local-global machinery by the prescribed-invariant existence theorem. The finite diagonal period in §5.1 is the summation functional on the supplied definite sets; it adds no second finite-function or pushforward theory. Its additivity, left regular scalar linearity, coefficient maps, reindexing and nonzero-summand implication are specializations of Mathlib Finset.sum_add_distrib, Finset.mul_sum, map_sum, Equiv.sum_comp and Finset.sum_eq_zero, respectively.
+General Rees blowups, strict transforms and Cartier lifting belong to StableReduction Layer 4 and the pinned affine charts; §2.6 keeps the additional two-factor unitary product calculation. General nearby cycles and the weight sequence belong to LefschetzPencilsAndVanishingCycles §§7a.7–7a.9; §2.5 keeps the incidence maps and their explicit Hecke matrices. General arithmetic duality belongs to ArithmeticGaloisDuality §§R02.4.2–R02.4.3, D7.4 and D7.7, and general Chow and Gysin theory to MotivesAndAlgebraicCycles §§7.16–7.18 and EtaleCohomologyFoundations §§0.9–0.11, F.6–F.7. General hermitian classification and the prescribed-invariant existence theorem belong to HermitianFormsAndLattices §§3.1–3.2 and 3.4. The finite diagonal period in §5.1 is the summation functional on the supplied definite sets; it adds no second finite-function or pushforward theory. Its additivity, left regular scalar linearity, coefficient maps, reindexing and nonzero-summand implication are specializations of Mathlib Finset.sum_add_distrib, Finset.mul_sum, map_sum, Equiv.sum_comp and Finset.sum_eq_zero, respectively.
 
 ## Exact supplier contracts
 
@@ -985,13 +985,9 @@ What ReductiveGroupsPartII must provide (gap:unitary-incidence): Supply Appendix
 
 What HilbertModularVarietiesAndShimuraCurves must provide (gap:hilbert-precursor): Supply Liu–Tian Theorem 4.7 on its exact Assumption 4.1 and Definition 4.5 domain for the comparison in §8.5.
 
-### From TauCetiRoadmap.AdelicAlgebraicGroups
+### From TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.HermitianFormsAndLattices
 
-New obligation after §4.1: hermitian local-global classification, gap hermitian-local-global: Supply the Hasse classification and existence of global hermitian spaces with compatible prescribed local invariants.
-
-**Global hermitian spaces with prescribed invariants.** For CM F/F⁺, construct standard hermitian spaces with the specified real signatures and finite local invariants exactly when the determinant/Hasse product compatibility holds; include the definite/indefinite switch used in ltxzz §§3.2, 3.4 and 5.1. Used by §§2.1.
-
-What AdelicAlgebraicGroups must provide (gap:hermitian-local-global): Supply the Hasse classification and existence of global hermitian spaces with compatible prescribed local invariants.
+§§3.1–3.2, 3.4: for CM F/F⁺, the Hasse classification of global hermitian spaces (§3.1) and standard hermitian spaces with the specified real signatures and finite local invariants, which exist exactly when the determinant/Hasse product compatibility holds (§3.2), with the definite/indefinite switch used in ltxzz §§3.2, 3.4 and 5.1 through the coherence criterion for local collections (§3.4). Used by §§2.1.
 
 ## References
 

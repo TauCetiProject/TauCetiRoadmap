@@ -926,7 +926,7 @@ be a singleton. Local multiplicity one is used only in the holomorphic cases of 
 ### 3.4 Holomorphic lowest-weight modules
 
 For dominant `k = (k₁ ≥ ⋯ ≥ k_g ≥ 0)` let `ρ_k` be the unitary lowest-weight module of `Sp_{2g}(ℝ)` of
-AutomorphicFormsOnReductiveGroups (with the extension requested there): it exists exactly when
+AutomorphicFormsOnReductiveGroups §6.9: it exists exactly when
 `k_g ≥ g − u − v/2`, where `u = #{i : k_i = k_g}` and `v = #{i : k_i = k_g + 1}`; it is unique; its
 infinitesimal character has eigenvalues `0, ±(k_i − i)`. With `a_i = k_i − i`, prove that this
 character is regular exactly when `a_i ≠ 0` for all `i` and `a_i + a_j ≠ 0` for `i < j`; the
@@ -936,7 +936,7 @@ holomorphic discrete series range is the separate condition `k_g > g` (CT20 §5.
 - Regularity of the infinitesimal character is the stated condition on the `a_i`.
 - For `k_g > g`, `ρ_k` is a holomorphic discrete series and the infinitesimal character is regular.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §2.4, and §§6.7–6.8 with the extension requested there;
+*Needs:* AutomorphicFormsOnReductiveGroups §2.4 and §§6.7–6.9;
 ModularityAndLanglandsExtensions §3.22.
 
 **Checks.**
@@ -1190,7 +1190,7 @@ three with weights `0, ±(k − 1)`, the adjoint `Sym²Δ_{k−1}` of an ellipti
 ### Dependencies
 
 ModularityAndLanglandsExtensions §§3.4, 3.8, 3.15, 3.17, 3.20–3.22 with its standing premises and the
-packet character requested from §3.22; AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 6.7–6.8; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
+packet character requested from §3.22; AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 6.7–6.9; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
 Layer 1.
 
 ## Layer 4: geometric torsion classes and exact mass recovery
@@ -2884,7 +2884,7 @@ It leaves to named roadmaps, by section:
   Weil group and the local Langlands correspondence for `GL_n(ℝ)`, Clozel purity, holomorphic
   discrete series, the `GL₂` adelization and algebraic modular forms for groups compact at
   infinity: AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 2.5, 3.2, 3.4, 3.5, 4.2, 5.1, 5.5, 6.7,
-  6.8, 7.2, 7.2a, 7.4 and 7.5.
+  6.8, 6.9, 7.2, 7.2a, 7.4 and 7.5.
 - Archimedean gamma and epsilon factors, the Jacquet–Shalika bound on Satake parameters,
   Rankin–Selberg `L`-functions, their poles and functional equations, and strong multiplicity one for
   isobaric sums: AutomorphicLFunctionsAndLocalFactors, Conventions, §§AL.1.4, AL.3.3.8, AL.3.6, AL.3.7
@@ -3041,12 +3041,11 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   cuspidal representations of `GL_n`.
 - §§6.7 and 6.8: holomorphic discrete series and coherent packets of `GSp_{2g}`, and the scalar
   holomorphic discrete series of `Sp_{2n}(ℝ)`.
-- What AutomorphicFormsOnReductiveGroups must provide (gap:sp2g-lowest-weight-modules): for every
-  dominant `k = (k₁ ≥ ⋯ ≥ k_g ≥ 0)` the irreducible unitary lowest-weight module `ρ_k` of
-  `Sp_{2g}(ℝ)` with lowest `K`-type of highest weight `k`, the Enright–Howe–Wallach criterion that
-  it exists exactly when `k_g ≥ g − u − v/2` (with `u = #{i : k_i = k_g}`, `v = #{i : k_i = k_g + 1}`),
-  its infinitesimal character `0, ±(k_i − i)`, and its identification with the holomorphic discrete
-  series when `k_g > g`.
+- §6.9: for every dominant `k = (k₁ ≥ ⋯ ≥ k_g ≥ 0)` the irreducible unitary lowest-weight module
+  `ρ_k` of `Sp_{2g}(ℝ)` with lowest `K`-type of highest weight `k`, the Enright–Howe–Wallach
+  criterion that it exists exactly when `k_g ≥ g − u − v/2` (with `u = #{i : k_i = k_g}`,
+  `v = #{i : k_i = k_g + 1}`), its infinitesimal character `0, ±(k_i − i)`, and its identification
+  with the holomorphic discrete series when `k_g > g`.
 - §§7.2 and 7.2a: the `GL₂` adelization of elliptic newforms and the shared adelic-lift predicate.
 - What AutomorphicFormsOnReductiveGroups must provide (gap:siegel-adelic-lift): the `Sp_{2g}`
   analogue of §7.2a at level one, identifying square-integrable vector-valued Siegel modular forms of
