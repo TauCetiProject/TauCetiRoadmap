@@ -15,7 +15,7 @@
 
 ### 1.1 Dimensional bit-gate saturation and opening (`CM`)
 
-`CM d = coherenceConstantSq d - 1` is the supplier's `massConstantSq d`. By `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §5.2 (`massConstantSq_two`, `massConstantSq_three`, and `massConstantSq_pos`), `CM 2 = 0`, `CM 3 = 0`, and `0 < CM d` for all `d ≥ 4`. `CM` is the first of the two gaps of §5.2, the dimensional one (saturation at `d = 2, 3`, opening at `d = 4`); the second gap, from the velocity threshold in the band of `c` (§3.4–§3.5), is not used in this roadmap.
+`CM d = coherenceConstantSq d - 1` is the supplier's `massConstantSq d`. By `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §5.2 (`massConstantSq_two`, `massConstantSq_three`, and `massConstantSq_pos`), `CM 2 = 0`, `CM 3 = 0`, and `0 < CM d` for all `d ≥ 4`. `CM` is the first of the two gaps of §5.2, the dimensional one (saturation at `d = 2, 3`, opening at `d = 4`); the second gap is its dynamical form, the velocity band of `c` (§3.4–§3.5), which is empty exactly at `d = 2, 3` and non-empty for `d ≥ 4`, where every state moving in the band has positive uncertainty defect. So the gate `0 < CM d` of `bitsAvailable` is also the condition under which lattice transport in the band of `c` cannot reach the Robertson bound.
 *Needs:* `TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions and §5.2.
 
 ### 1.2 Boundary-bit availability (`one_le_bitsAvailable_four_iff`)
