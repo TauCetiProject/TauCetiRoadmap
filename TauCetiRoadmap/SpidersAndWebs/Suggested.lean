@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.CategoryTheory.Monoidal.Envelope.Quotient
+import TauCeti.CategoryTheory.Monoidal.Envelope.Quotient.Basic
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Basic
 
 /-!
