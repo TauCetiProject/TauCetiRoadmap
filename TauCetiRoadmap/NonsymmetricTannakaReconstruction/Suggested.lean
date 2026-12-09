@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.Algebra.AlgebraicGroup.Representation.Tannaka.Monoidal
 import TauCeti.Algebra.Coalgebra.Comodule.Finite.Abelian
-import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict
+import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic
 import TauCeti.Algebra.Coalgebra.Comodule.Finite.Monoidal
 import TauCeti.Algebra.Coalgebra.Comodule.Finite.Preadditive
 import TauCeti.Algebra.Coalgebra.Comodule.Finite.RightRigid
