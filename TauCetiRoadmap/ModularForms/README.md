@@ -1416,8 +1416,9 @@ chain of subspaces of a finite-dimensional space with zero intersection is event
 - For D=0 on a connected surface of genus g≥1, H¹(C;𝒪) has dimension g for every n.
 - On the empty surface, or for the zero bundle, every group is zero and n₀=0 works.
 
-*Needs:* §10B; ComplexKahlerGeometry §§2.5, 4.1, 4.4 and 5.10 for holomorphic vector bundles,
-their tensor products and duals, the bundle-valued Dolbeault theorem and Serre duality on a
+*Needs:* §10B; ComplexKahlerGeometry §§2.5, 4.1, 4.4 and 5.10 for holomorphic vector bundles
+(ComplexKahlerGeometry §4.1 takes their tensor products, duals and canonical bundle from
+ComplexManifolds Milestone 7), the bundle-valued Dolbeault theorem and Serre duality on a
 compact base; Mathlib identity theorem for holomorphic functions.
 
 ### Examples
@@ -1815,10 +1816,11 @@ inclusion, and then checks the origin and group law.
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
 §10E applies four sections to a compact Riemann surface, a compact complex manifold of dimension
-one that need not be connected. Section 4.1 supplies holomorphic vector bundles of
-a fixed finite rank, their tensor products, duals and canonical bundle, and their sheaves of
-holomorphic sections; Section 4.4 assembles bundles whose rank varies between components, rank
-zero and the empty base included, and constructs ∂̄ on bundle-valued forms. Section 2.5 supplies
+one that need not be connected. Section 4.1 supplies, on the bundle operations and canonical
+bundle of ComplexManifolds Milestone 7 (§§7.2 and 7.5 there) that it consumes, holomorphic
+vector bundles of a fixed finite rank and their sheaves of holomorphic sections; Section 4.4
+assembles bundles whose rank varies between components, rank zero and the empty base included,
+and constructs ∂̄ on bundle-valued forms. Section 2.5 supplies
 the bundle-valued Dolbeault comparison `H^q(M;𝒪(Ω^p⊗E))≃H^(p,q)(M;E)`. Section 5.10 supplies,
 for these bundles on a compact base and with no connectedness hypothesis, finite-dimensional
 Dolbeault groups and Serre duality `H^q(M;E)*≃H^(n−q)(M;E*⊗K_M)`.
