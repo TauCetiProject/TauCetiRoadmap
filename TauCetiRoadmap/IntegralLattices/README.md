@@ -43,8 +43,8 @@ foundation](../../Completed/IntegralLattices/README.md). From Global Quadratic F
 Hasse–Minkowski theorem and rational forms with prescribed admissible local invariants. Results
 whose proof passes through Eichler's theorem lie outside this roadmap. Eichler's theorem and the
 mass formula belong to `OrthogonalTamagawaAndLatticeMass`, which builds on this roadmap. Nikulin's
-uniqueness and surjectivity theorems belong to `IntegralLatticesPartII`, which builds on both. Theta
-Series takes the rank-16 pair from here and gives nothing back.
+uniqueness and surjectivity theorems are outside this roadmap; they are planned for a Part II that
+would build on both. Theta Series takes the rank-16 pair from here and gives nothing back.
 
 Layers 0 and 2 are already in Tau Ceti. Layer 1 completes the theory of finite quadratic forms,
 Layer 3 builds the Conway–Sloane genus symbols, and Layer B treats binary lattices through quadratic
