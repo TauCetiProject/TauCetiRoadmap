@@ -1226,8 +1226,9 @@ trivial case) and §0.4b (*LuZamanZhaoRecord*); Mathlib `DirichletCharacter.LFun
 ### 1.8 Further finite-range verifications
 
 - *RamarePsiRange*: `|ψ(x) − x| ≤ 0.8 √x` for `1500 ≤ x ≤ 10¹⁰` (`ramare2013aa` lines 205–207,
-  (4.1)–(4.2), a verification resting on the zeros of `ζ` verified to a height, whose other clause
-  is the consequence below). On that range *ButheFinerRange* gives only
+  (4.1)–(4.2), quoted there from the tabulation of `ψ` up to `10¹⁰` of `ramare-rumely-1996` §5.2,
+  the note to Table 2, p. 423; the other clause of (4.1)–(4.2) is the consequence below). On that
+  range *ButheFinerRange* gives only
   `−0.8 √x ≤ x − ψ(x) ≤ 0.81 √x`.
 - *Axler2018MertensRange*: with `η_A(x) = 1/(20 log³ x) + 3/(16 log⁴ x)`,
   `∑_{p ≤ x} 1/p − log log x − B ≥ −η_A(x)` for `1 < x ≤ 19 035 709 163` and
@@ -3345,11 +3346,14 @@ gives at most `(3 log x − 3.33541) log x + 0.88612` over `8π√x` for the fir
 
 ### 4.8 Vanlalngaia's bound for the integral of ψ(t) − t
 
-Vanlalngaia's sharper form of Ramaré's first bound in §4.2 (`vanlalngaia-2017` Theorem 9, second
-part): under `RH(3 000 175 332 800)` and *EulerGammaEnclosure* (§1.6), for every real
+Vanlalngaia's sharper form of Ramaré's first bound in §4.2: under `RH(3 000 175 332 800)` and
+*EulerGammaEnclosure* (§1.6), for every real
 `x ≥ 394 385`, `|∫ₓ^∞ (ψ(t) − t)/t² dt| ≤ 0.05/√x + 1.75·10⁻¹²`. By the exact form of §4.2,
 `r(x) − (ψ(x) − x)/x = −∫ₓ^∞ (ψ(t) − t)/t² dt` for `r(x) = ∑_{n ≤ x} Λ(n)/n − log x + γ`, so this
-is `|r(x) − (ψ(x) − x)/x| ≤ 0.05/√x + 1.75·10⁻¹²` on the same range.
+is `|r(x) − (ψ(x) − x)/x| ≤ 0.05/√x + 1.75·10⁻¹²` on the same range. It is implied by
+`vanlalngaia-2017` Theorem 9, second part, which bounds `|r(x) − (ψ(x) − x)/x|` by
+`0.047/√x + 1.884/x + 1.75·10⁻¹²` for every `x ≥ 2`, with the zeros of `ζ` verified to height
+`2.44·10¹²`: `RH(3 000 175 332 800)` is stronger, and `1.884/x ≤ 0.003/√x` from `x = 628² = 394 384`.
 
 Route: by the exact form of §4.2 the integral is `log x − γ − 1 − ∑_{n ≤ x} (Λ(n)/n)(1 − n/x)`. The
 contour shift of ZerosOfLFunctions §8.2 for `−ζ′/ζ` with the kernel `x^{s−1}/(s(s − 1))` in place of
@@ -3378,7 +3382,8 @@ verification and Rosser's count).
 - At `x = 394 385` the bound's first term is `0.05/√x = 7.962·10⁻⁵`, a tenth of Ramaré's
   `1/(2√x) = 7.962·10⁻⁴` there.
 - The route reaches the constant `0.05` once `1.84/√x ≤ 0.05 − 0.04620`, that is from
-  `x = 2.35·10⁵`; the source's start `394 385` lies beyond it. The term `1.75·10⁻¹²` is the room left
+  `x = 2.35·10⁵`; the threshold `394 385` lies beyond it and comes from the source's form, whose
+  term `1.884/x` is at most `0.003/√x` once `√x ≥ 628`. The term `1.75·10⁻¹²` is the room left
   for the zeros above `H`, which `RH(H)` does not place on the line.
 
 ### 4.9 Axler's two-sided bound for the sum ∑ 1/p
@@ -3660,7 +3665,8 @@ AnalyticNumberTheoryPartI §0.2; `φ` is `Nat.totient`.
 - *Shape of Ramaré–Rumely and Dusart* (`ramare-rumely-1996` lines 58–65, Theorem 1, and its
   Theorem 4.3.2; `dusart-2002` lines 989–1012, Theorem 5). Let `q > 1`, `H > 1000` with
   `GRH*(q, H)`, and `9.14 ≤ C₁(q) ≤ 32π` with *RamareRumelyRegion* `q H C₁(q)` (the region for a
-  modulus below, at `C = C₁(q)`), with `R = 9.645908801`. With
+  modulus below, at `C = C₁(q)`), with `R = 9.645908801`, and assume
+  *BennettMartinOBryantRechnitzerRecord* (ExplicitZetaBounds §0.4b). With
   `X = √(log x/R)` and `ε(X) = 3 √(q/(φ(q) C₁(q))) X^{1/2} e^{−X}` (the display of lines
   999–1002, the radical spanning the quotient as in Theorem 4's display at lines 702–707), for
   every `x` with `X > X₄(q, H)`, the
@@ -3679,7 +3685,7 @@ AnalyticNumberTheoryPartI §0.2; `φ` is `Nat.totient`.
   this shape carry the hypotheses of the item they use. For `q` not exceptional with `q > 10^b`,
   `a` a unit, and `(ε, b)` an entry of McCurley's Table 1 with its `c`, `|ψ(x; q, a) − x/φ(q)| < ε x/φ(q)` and
   `|θ(x; q, a) − x/φ(q)| < ε x/φ(q)` for `x ≥ exp(c log² q)`, under the table proposition
-  *McCurleyTable*.
+  *McCurleyTable* and *BennettMartinOBryantRechnitzerRecord*.
 - *Ramaré–Rumely's region for a modulus.* Write *RamareRumelyRegion* `q H C`, for an integer
   `q ≥ 1` and reals `H, C > 0`, for: for every Dirichlet character `χ` modulo `q` and every zero
   `β + iγ` of `L(s, χ)` with `0 < β < 1` and `|γ| ≥ H`, `1 − β ≥ 1/(R log(q|γ|/C))`, with
@@ -3721,7 +3727,8 @@ at the parameters of every entry of the table, is at most the entry's value:
 
 The theta clause of *ModEightFiniteInput* of AnalyticNumberTheoryPartI §0.16
 (`|θ(x; 8, a) − x/4| ≤ 0.002811 x/4` for `a ∈ {3, 5}` and `10¹⁰ ≤ x < exp 10000`) follows from the
-first shape at the row `(8, 0.002811, 10¹⁰)` of *RamareRumelyTable1*, under `GRH*(8, 10 000)`, with
+first shape at the row `(8, 0.002811, 10¹⁰)` of *RamareRumelyTable1*, under `GRH*(8, 10 000)` and
+*BennettMartinOBryantRechnitzerRecord*, with
 *RamareRumelyRegion* `8 10 000 C₁(8)` from the region for a modulus (above).
 
 *Needs:* §2.1; §0.3; §1.2; AnalyticNumberTheoryPartI §§0.2, 0.16, 0.30; ZerosOfLFunctions §8.6;
@@ -3915,7 +3922,8 @@ AnalyticNumberTheoryPartI §0.2; ExplicitZetaBounds §§0.2, 0.3, 0.4b.
   `log p/(p − 1) − (log p)/2` is `(log 2)/2` at `p = 2`, `0` at `p = 3` and negative for `p ≥ 5`.
 - Bach–Sorenson's explicit Chebotarev bound at a cyclotomic field (lines 802–811, Theorem 5.1 at
   `E = ℚ(ζ_q)`, `K = ℚ`): under `DirichletGRH χ` for every `χ` modulo `q` (AnalyticNumberTheoryPartI
-  §1.6), for every unit `m` modulo `q` there is a prime `p ≡ m (mod q)` with
+  §1.6) and *BennettMartinOBryantRechnitzerRecord*, for every unit `m` modulo `q` there is a prime
+  `p ≡ m (mod q)` with
   `p ≤ (4 log |disc ℚ(ζ_q)| + 2.5 φ(q) + 5)²`. Route: the weighted explicit formula of §2.1 for
   `∑_χ conj χ(m) ψ(x, χ)` with the kernel of the paper's §4, the zeros on the line by hypothesis,
   the Dirichlet zero count (ExplicitZetaBounds §5.3, given
@@ -3943,7 +3951,8 @@ AnalyticNumberTheoryPartI §0.2; ExplicitZetaBounds §§0.2, 0.3, 0.4b.
 *Needs:* §2.1; §0.3; §1.3 (`LamzouriLiSoundararajanRange`); AnalyticNumberTheoryPartI §§0.2, 1.6
 (`DirichletGRH`); Mathlib `NumberField.discr`, `IsCyclotomicExtension`,
 `IsCyclotomicExtension.Rat.natAbs_discr`; ClassFieldTheory Layer 13 (the conductor–discriminant
-formula, for Bach–Sorenson's route); ExplicitZetaBounds §5.3.
+formula, for Bach–Sorenson's route); ExplicitZetaBounds §5.3 and §0.4b
+(*BennettMartinOBryantRechnitzerRecord*).
 
 **Checks.**
 
@@ -4083,11 +4092,11 @@ For a prime `p` and real `x ≥ 1` put
 `c(p, x) = (2/3)(1 + 2/√x + 3/x^{3/2})(1 + 5/(3 log p)) + (log x + 2)/(√x log p)`. Bach's lemma
 (`mcgowntrevinotrudgian2016` lines 70–76):
 
-- for a nonprincipal Dirichlet character `χ` modulo a prime `p` with `DirichletGRH χ`
-  (AnalyticNumberTheoryPartI §1.6) and every real `x ≥ 1`,
-  `|∑_{n < x} Λ(n) χ(n) (1 − n/x)| ≤ c(p, x) √x log p`;
-- under `RiemannHypothesis` and *EulerGammaEnclosure* (§1.6), for every real `x ≥ 1`,
-  `|∑_{n < x} Λ(n) (1 − n/x) − x/2| ≤ √x/20 + 3`.
+- under *ZetaLogDerivRecord* (ExplicitZetaBounds §0.4b), for a nonprincipal Dirichlet character
+  `χ` modulo a prime `p` with `DirichletGRH χ` (AnalyticNumberTheoryPartI §1.6) and every real
+  `x ≥ 1`, `|∑_{n < x} Λ(n) χ(n) (1 − n/x)| ≤ c(p, x) √x log p`;
+- under `RiemannHypothesis`, *EulerGammaEnclosure* (§1.6) and *ZetaLogDerivRecord*, for every real
+  `x ≥ 1`, `|∑_{n < x} Λ(n) (1 − n/x) − x/2| ≤ √x/20 + 3`.
 
 Route: the contour shift of ZerosOfLFunctions §8.2 with the kernel `x^s/(s(s + 1))` in place of
 `x^s/s`, for `χ` through its Hecke instance §8.6 (`χ` is primitive, `p` being prime), writes the
@@ -4109,7 +4118,8 @@ residues, `−log 2π + (ζ′/ζ)(−1)/x − ∑_{r ≥ 1} x^{−2r}/(2r(2r �
 for `x ≥ 1`.
 
 *Needs:* AnalyticNumberTheoryPartI §1.6 (`DirichletGRH`); §2.1 (the sum `2 + γ − log 4π`); §1.6
-(*EulerGammaEnclosure*); ZerosOfLFunctions §§5.6, 8.2, 8.6; Mathlib `RiemannHypothesis`,
+(*EulerGammaEnclosure*); ZerosOfLFunctions §§5.6, 8.2, 8.6; ExplicitZetaBounds §0.4b
+(*ZetaLogDerivRecord*, for `(ζ′/ζ)(3/2)`, `(ζ′/ζ)(2)` and `(ζ′/ζ)(−1)`); Mathlib `RiemannHypothesis`,
 `ArithmeticFunction.vonMangoldt`.
 
 **Checks.**
@@ -4134,8 +4144,8 @@ Layers 0–3; AnalyticNumberTheoryPartI §§0.2, 0.7, 0.16, 0.30, 0.34, 1.6; Zer
 LFunctions Layer 4 (`dirichletData`, through ZerosOfLFunctions §8.6); ClassFieldTheory Layer 13
 (the conductor–discriminant formula, §6.5); ExplicitZetaBounds §0.2 (the passage to imprimitive
 characters, §6.1), §0.3 (`LFunction_ne_zero_of_platt`, §6.3), §0.4b (*PlattRecord*,
-*PlattCentralRecord*, *BrentPlattTrudgianRecord*, *BordignonRecord*, *LuZamanZhaoRecord*, and,
-for the items of §7.5 and §5.3 named in the contracts, *BennettMartinOBryantRechnitzerRecord*,
+*PlattCentralRecord*, *BrentPlattTrudgianRecord*, *BordignonRecord*, *LuZamanZhaoRecord*,
+*ZetaLogDerivRecord* (§6.8), and, for the items of §7.5 and §5.3 named in the contracts, *BennettMartinOBryantRechnitzerRecord*,
 *HiaryRecord*, *PatelRecord*, *YangRecord*), §§5.4, 7.9; Mathlib
 `IsCyclotomicExtension.Rat.natAbs_discr`, `DirichletCharacter.conductor_dvd_level`; the gaps
 `classical-zero-free-constants` (the `5.573412` region,
@@ -4427,9 +4437,10 @@ zero count each item names.
   671–678) and the rows of *CullyHugillLeeTable* at `x₀ = 4·10¹⁸` and `log x₀ = 600` with the
   hypotheses of those rows (§7.3), there is a prime in `(n¹⁵⁵, (n + 1)¹⁵⁵)` for every `n ≥ 1`. For
   `m = 155` the paper's (21) holds from `x = e^{4810}` at `α = 0.0080146` (line 683);
-  Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at `y = x + 155 x^{154/155}` lies inside `(x, x +
-  155 x^{154/155}]` exactly when `log x ≤ 155 log(155(Δ − 1))`, that is for `4·10¹⁸ ≤ x ≤
-  e^{3491.4}` at the row `x₀ = 4·10¹⁸` (`Δ = 3.90970·10⁷`) and for `e⁶⁰⁰ ≤ x ≤ e^{4850.9}` at the
+  Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at `y = x + 155 x^{154/155}` lies inside
+  `(x, x + 155 x^{154/155}]` exactly when `log x ≤ 155 log(155(Δ − 1))`, that is for
+  `4·10¹⁸ ≤ x ≤ e^{3491.4}` at the row `x₀ = 4·10¹⁸` (`Δ = 3.90970·10⁷`) and for
+  `e⁶⁰⁰ ≤ x ≤ e^{4850.9}` at the
   row `log x₀ = 600` (`Δ = 2.51949·10¹¹`) (the paper names `e^{1200}`, lines 684–686, a row the
   corrected table of §7.3 does not have); and below `4·10¹⁸` only `n = 1` occurs, `(1, 2¹⁵⁵)`
   containing `2`. The `x`-form implies the weaker `(x, x + 3(x + 1)^{2/3} + 1]` of the arXiv text
@@ -4455,8 +4466,8 @@ zero count each item names.
   ≥ 4242`, where the paper's inequality (6.2) holds (lines 920–922); the common route's lower bound
   is `h` times the left side of (6.2) with the paper's `E(x)` (its bounds for `ψ − θ`, (20) of
   `cully-hugill-2021`, and `E(x) < 0`) replaced by `−2 √(x + h) log(x + h)`, which lowers it by less
-  than `e^{−2086} h` there (Checks); and Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at `y = x +
-  140 x^{139/140}`, which lies inside `(x, x + 140 x^{139/140}]` when `log x ≤ 140 log(140(Δ − 1))`,
+  than `e^{−2086} h` there (Checks); and Cully-Hugill–Lee's interval `(y(1 − Δ⁻¹), y]` at
+  `y = x + 140 x^{139/140}`, which lies inside `(x, x + 140 x^{139/140}]` when `log x ≤ 140 log(140(Δ − 1))`,
   that is for `4·10¹⁸ ≤ x ≤ e^{3139.2}` at the row `x₀ = 4·10¹⁸` and for `e⁶⁰⁰ ≤ x ≤ e^{4367.1}` at
   the row `log x₀ = 600` (the paper uses the same two rows, lines 922–926).
 
@@ -4955,6 +4966,8 @@ as that roadmap states them:
   without any record).
 - §0.4, the recorded verifications `RH(545 439 823)`, `RH(30 610 046 000)` and
   `RH(3 000 175 332 800)`, and the absence of zeros of `ζ` with `0 < Re s < 1` and `|Im s| ≤ 14`.
+- §0.4b, *ZetaLogDerivRecord*: `(ζ′/ζ)(2) = −0.569961`, `(ζ′/ζ)(3/2) = −1.505235` and
+  `(ζ′/ζ)(−1) = 1.985054`, each up to `O*(10⁻⁶)`, the values the route of §6.8 uses.
 - §5.2a, the zero-count predicate *ZetaZeroCountBound* `κ a₁ a₂ a₃ a₄ T₀`: for every `T ≥ T₀`,
   `|N(T) − (T/2π) log(T/(2πe)) − κ| ≤ a₁ log T + a₂ log log T + a₃ + a₄/T`, with its monotonicity
   (larger `a_i`, and `T₀' ≥ max(T₀, e)`), its shift (from `κ` to `κ'` at the cost `|κ − κ'|` in
