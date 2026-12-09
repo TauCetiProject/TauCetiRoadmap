@@ -1693,7 +1693,7 @@ The isomorphism `O_T→(f_T)_*O_{X_T}` (universal functions) is required after e
 
 For the proof, fppf locally on `B` obtain sections by covering from `X` and use the rigidified Picard stack; then universal functions kills its rigidified automorphisms, so the stack is an algebraic space and agrees with the relative class sheaf by the prior splitting theorem; then descend algebraic-space representability and local finite presentation; use the diagonal description for quasi-separatedness.
 
-*Needs:* AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardSheaf`, AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardBaseChange`, AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit`, §C3.2d.1 `picard_stack_algebraic`, AlgebraicModuliForArithmeticGeometry §7.3 `rigidification_gm_torsor`, SchemeAndStackFoundations §1.2 `spaceFppfDescent`, SchemeAndStackFoundations §§1.3, 1.8 and 1.9 (algebraic spaces, local finite presentation, quasi-separatedness), SchemeAndStackFoundations §1.20 `setoid_criterion`.
+*Needs:* AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardSheaf`, AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardBaseChange`, AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit`, §C3.2d.1 `picard_stack_algebraic`, AlgebraicModuliForArithmeticGeometry §7.3 `rigidification_gm_torsor`, SchemeAndStackFoundations §1.14a `spaceFppfDescent`, SchemeAndStackFoundations §§1.3, 1.8 and 1.9 (algebraic spaces, local finite presentation, quasi-separatedness), SchemeAndStackFoundations §1.20 `setoid_criterion`.
 
 **Checks.**
 
@@ -4864,7 +4864,7 @@ whose kernel may be infinite-dimensional, so it is not a statement about Fredhol
 the two Riesz theorems are its complex Banach case `g = id`, `h = −K`, and the headline extends them to
 an arbitrary continuous surjection `g` between Fréchet spaces.
 The cochain and cup suppliers are in `TauCeti.AlgebraicTopology.Cohomology.Basic` and
-`TauCeti.AlgebraicTopology.Cohomology.Cup`; subdivision and the inclusion equivalence are in
+`TauCeti.AlgebraicTopology.Cohomology.Cup.Basic`; subdivision and the inclusion equivalence are in
 `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Homotopy` and
 `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv`. The Fredholm supplier is in
 `TauCeti.Analysis.Fredholm.CompactPerturbation` and the Riesz theorems are in

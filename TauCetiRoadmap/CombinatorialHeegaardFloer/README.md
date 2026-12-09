@@ -140,7 +140,7 @@ none is built here.
 A bigraded module over `R = MvPolynomial (Fin n) K` is an `R`-module with a Tau Ceti
 `TauCeti.InternalGrading` indexed by `ℤ × ℤ`, in which multiplication by each `Vᵢ` maps the piece
 of bidegree `(d, s)` into that of bidegree `(d − 2, s − 1)`; a bigraded map of bidegree `(a, b)` is
-a linear map that is `TauCeti.LinearMap.IsHomogeneous` of degree `(a, b)`. Define the shift
+a linear map that is `LinearMap.IsHomogeneous` of degree `(a, b)`. Define the shift
 `M⟦a, b⟧`, whose piece of bidegree `(d, s)` is the piece of `M` of bidegree `(d + a, s + b)`, the
 tensor product of bigraded modules, and the bigraded vector space `W` of Convention 5. Two
 bigraded vector spaces `X` and `Y` of finite total dimension over a field are *stably equivalent*
@@ -156,7 +156,7 @@ when `X ⊗ W^⊗a ≅ Y ⊗ W^⊗b` for some `a, b ≥ 0`.
   Hence stable equivalence is an equivalence relation, and `X` and `Y` are stably equivalent iff
   their Poincaré series are, in the sense of Tau Ceti's `TauCeti.Bigraded.IsStablyEquiv`.
 
-*Needs:* Tau Ceti `TauCeti.InternalGrading`, `TauCeti.LinearMap.IsHomogeneous`,
+*Needs:* Tau Ceti `TauCeti.InternalGrading`, `LinearMap.IsHomogeneous`,
 `TauCeti.Bigraded.Series`, `TauCeti.Bigraded.W`, `TauCeti.Bigraded.IsStablyEquiv`; Mathlib
 `MvPolynomial`, `DirectSum.Decomposition`, `TensorProduct`.
 
@@ -1408,7 +1408,7 @@ space and `S¹ × S²` diagrams. The exact declarations are listed under the sup
 Paths are under `TauCeti/`. Each item is assumed as stated in the layers.
 
 - **Graded algebra** (`Algebra/Module/GradedModule/`, `LinearAlgebra/Graded/LinearMap.lean`,
-  `Algebra/Bigraded/`): `TauCeti.InternalGrading`, `TauCeti.LinearMap.IsHomogeneous`,
+  `Algebra/Bigraded/`): `TauCeti.InternalGrading`, `LinearMap.IsHomogeneous`,
   `TauCeti.InternalGrading.exists_isInternal_span_singleton` (the singly graded structure theorem
   over a field), `TauCeti.InternalGrading.nonTorsionDegrees`, `TauCeti.Bigraded.Series`,
   `TauCeti.Bigraded.W`, `TauCeti.Bigraded.IsStablyEquiv`.

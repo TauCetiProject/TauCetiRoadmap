@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.Probability.Exchangeability.ConditionallyIID.CoinFlips
 import TauCeti.Probability.Distributions.BetaBinomial.Basic
-import TauCeti.Probability.Distributions.Categorical
+import TauCeti.Probability.Distributions.Categorical.Basic
 import TauCeti.Probability.Distributions.DirichletMultinomial.Basic
 
 /-!
