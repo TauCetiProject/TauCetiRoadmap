@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
-import TauCeti.Probability.Kernel.Matrix
+import TauCeti.Probability.Kernel.Matrix.Basic
 
 /-!
 # Glauber dynamics of the Ising model: target signatures

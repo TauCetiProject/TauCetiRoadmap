@@ -598,7 +598,7 @@ Lee–Yang theory and infinite-volume Ising states.
   `L^p` norm of the distance under any coupling) and `TauCeti.wassersteinEDist_dirac_dirac`
   (for `p ≠ 0` and measurable singletons, `W_p(δ_x, δ_y) = edist x y`)
   (`TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Basic.lean`).
-- `Kernel.toMatrix` (`TauCeti/Probability/Kernel/Matrix.lean`), inside `transitionMatrix`.
+- `Kernel.toMatrix` (`TauCeti/Probability/Kernel/Matrix/Basic.lean`), inside `transitionMatrix`.
 
 ### From TauCetiRoadmap.MarkovChainMixing
 
