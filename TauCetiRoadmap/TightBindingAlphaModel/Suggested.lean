@@ -6,10 +6,13 @@ public import Mathlib
 # Tight-Binding Alpha Model: boundary bit threshold, curvature, and soft-coupling transfer
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-definitions and targets against Mathlib, with proofs left as `sorry`. The supplier definitions
-`theta`, `coherenceConstantSq`, `CM` (the supplier's `massConstantSq`), `planckLengthSq`, and
-`bitArea` are redeclared locally only so the file elaborates against Mathlib alone; `Nreal` is a
-local abbreviation.
+definitions and targets against Mathlib, with proofs left as `sorry`. Every supplier definition
+used here (the full list is the second bullet of the README's Scope and ownership section:
+`theta`, `coherenceConstantSq`, `CM`, `chainSpectralGap`, `stringTension`, `openChainAdj`,
+`pathSublattice`, `staggeredPathHamiltonian`, `maxCurrent`, `tauStep`, `planckLengthSq`,
+`bitArea`, `areaEntropy`, `horizonBitEnergy`, `unruhTemperature`, `areaChange`, `heat`,
+`Clausius` and `bitEta`) is redeclared locally only so the file elaborates against Mathlib alone;
+`Nreal` is a local abbreviation.
 -/
 
 @[expose] public section
@@ -50,8 +53,14 @@ noncomputable def bitArea (G hbar c : ℝ) : ℝ := 4 * planckLengthSq G hbar c 
 noncomputable def bitsAvailable (G hbar c : ℝ) (d : ℕ) (A : ℝ) : ℕ :=
   if 2 ≤ d ∧ 0 < CM d then ⌊A / bitArea G hbar c⌋₊ else 0
 
-/-- `README.md`, Layer 1, `1.2`: at `d = 4`, at least one boundary bit is available iff
+/-- `README.md`, Layer 1, `1.2`: for `4 ≤ d`, at least one boundary bit is available iff
 `bitArea G hbar c ≤ A`. -/
+theorem one_le_bitsAvailable_iff {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c)
+    {d : ℕ} (hd : 4 ≤ d) (A : ℝ) :
+    1 ≤ bitsAvailable G hbar c d A ↔ bitArea G hbar c ≤ A := by
+  sorry
+
+/-- `README.md`, Layer 1, `1.2`: the instance `d = 4` of `one_le_bitsAvailable_iff`. -/
 theorem one_le_bitsAvailable_four_iff {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c)
     (A : ℝ) :
     1 ≤ bitsAvailable G hbar c 4 A ↔ bitArea G hbar c ≤ A := by
@@ -134,14 +143,15 @@ theorem softCoupling_gravitationalCoupling_mem_Ioo {G t a : ℝ} {N : ℕ} (hG :
     softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1 := by
   sorry
 
-/-- Symmetric `N × N` dark-ring transfer matrix `softCoupling κ • vecMulVec v v` on `Fin N`. -/
-noncomputable def darkRingTransfer (N : ℕ) (κ : ℝ) (v : Fin N → ℝ) : Matrix (Fin N) (Fin N) ℝ :=
+/-- Dark-ring transfer matrix `softCoupling κ • vecMulVec v v` on an index type `ι`: the
+attenuated rank-one coupling through the mode `v`, not the transfer matrix of a recursion. -/
+noncomputable def darkRingTransfer {ι : Type*} (κ : ℝ) (v : ι → ℝ) : Matrix ι ι ℝ :=
   softCoupling κ • Matrix.vecMulVec v v
 
-/-- `README.md`, Layer 3, `3.2` (sanity check): `darkRingTransfer N κ v` is positive
+/-- `README.md`, Layer 3, `3.2` (sanity check): `darkRingTransfer κ v` is positive
 semidefinite for `0 ≤ κ`. -/
-theorem darkRingTransfer_posSemidef (N : ℕ) {κ : ℝ} (hκ : 0 ≤ κ) (v : Fin N → ℝ) :
-    (darkRingTransfer N κ v).PosSemidef := by
+theorem posSemidef_darkRingTransfer {ι : Type*} {κ : ℝ} (hκ : 0 ≤ κ) (v : ι → ℝ) :
+    (darkRingTransfer κ v).PosSemidef := by
   sorry
 
 /-! ## Layer 4: The closing chain on the finite discrete lattice -/
@@ -156,7 +166,8 @@ noncomputable def chainSpectralGap (N : ℕ) : ℝ :=
 noncomputable def stringTension (β : ℝ) : ℝ := -Real.log (Real.tanh β)
 
 /-- Total lattice gap: the minimum of the chain gap, the dimensional gap `CM d` and the
-string tension. -/
+string tension, that is the supplier's `latticeUnifiedGap N d` (§5.3) together with the string
+tension. -/
 noncomputable def latticeTotalGap (N d : ℕ) (β : ℝ) : ℝ :=
   min (chainSpectralGap N) (min (CM d) (stringTension β))
 
