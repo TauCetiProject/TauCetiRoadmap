@@ -1101,7 +1101,13 @@ o-minimal expansion of the real field. Let π₁,π₂ be the projections of eac
 definable γ:[0,1]→Z_t whose π₁ projection is semialgebraic and real analytic on (0,1),
 whose π₂ projection is nonconstant, with π₂(γ(0))∈π₂(Σ). Also construct the parameter-uniform
 block decomposition that yields this corollary, with the rational-coordinate height bound
-only in ℝᵃ; no rationality or height restriction is put on ℝᵇ. Use the maximum multiplicative
+only in ℝᵃ; no rationality or height restriction is put on ℝᵇ. Derive it from B2.25: by uniform
+finiteness, definable choice and cell decomposition, the points of Z whose ℝᵇ-coordinate is
+isolated in its fibre over ℝʳ×ℝᵃ lie on the graphs of finitely many continuous definable maps
+f_i:E_i→ℝᵇ with E_i⊆ℝʳ×ℝᵃ definable; B2.25, applied to each E_i as a family over ℝʳ, covers
+the rational points of height at most T of (E_i)_t by at most c·T^ε basic blocks, and the
+graphs of f_i(t,·) over these blocks form the decomposition. A point of Σ whose ℝᵇ-coordinate
+is not isolated gives γ inside its fibre, with constant π₁ projection. Use the maximum multiplicative
 height of the rational coordinates, with height at least one. In B2’s affine incidence relation
 y=γx−a, the unrestricted y is then also semialgebraic and becomes real analytic after
 restriction to an interval; no analytic second projection is required for an arbitrary
@@ -1116,7 +1122,7 @@ pp.19–20, GH line 931 and GH line 953; Gao–Ax, Theorem 5.2 proof, PDF pp.17�
 - For Z={0}×[0,1], the first projection of the resulting arc is constant and semialgebraic,
   while the second must be nonconstant; demanding variation in the rational coordinates is wrong.
 
-*Needs:* ShimuraVarieties §3.5a, o-minimal definable sets, dimension and cell decomposition.
+*Needs:* ShimuraVarieties §3.5a, o-minimal definable sets, dimension, cell decomposition and definable choice; B2.25, block covering of rational points in definable families.
 
 ### B2.7 Free matrix word growth at bounded height
 
@@ -1483,8 +1489,8 @@ For every definable Z⊆ℝⁿ×ℝᵐ and every ε>0 there are finitely many de
 W_j⊆ℝⁿ×(ℝᵐ×ℝ^(μ_j)) and a constant c=c(Z,ε)>0 such that every nonempty fibre W_(j,(t,η)) is a
 basic block contained in Z_t, and for every t∈ℝᵐ and every T≥1 the set Z_t(ℚ,T) is contained
 in the union of at most c·T^ε of the fibres W_(j,(t,η)) (Pila09, Theorem 3.5, p.6, author copy).
-This is the parameter-uniform block decomposition behind B2.6. It is stated as a target resting
-on Pila09 and is not derived in this unit.
+It is stated as a target resting on Pila09 and is not derived in this unit; B2.6 derives its
+semirational block decomposition from it.
 
 **Checks.**
 
@@ -3189,10 +3195,12 @@ The prerequisite extensions have the following ownership boundaries.
 - B2.4 owns polarized fixed parts, rational monodromy semisimplicity and the
   abelian constant-part comparison. ShimuraVarieties §3.5b.1 supplies the
   variation carrier and §5.2 the algebraic Hodge–Hom correspondence.
-- B2.6 owns parameter-uniform semirational block counting; B3.1 owns connected
+- B2.25 owns the rational block covering of definable families, with the Pila–Wilkie
+  parametrization and determinant arguments of its proof; B2.6 owns parameter-uniform
+  semirational block counting, derived from B2.25; B3.1 owns connected
   Kuga data, their definable uniformization and normal-quotient dictionary.
   These extend the pure data and definable foundations of ShimuraVarieties
-  P.1 and §§3.5a–3.5d.
+  P.1, §§3.4b–3.4d and §§3.5a–3.5d.
 - B4.1 owns fine full-level curve moduli, its universal curve and quasi-finite
   Torelli map. PELModuli M6 supplies abelian level and coarse-moduli interfaces;
   JacobianChallengePartII §7.2 supplies differences for a given curve family.
