@@ -1140,7 +1140,12 @@ The graded comparison used in 6.18 belongs here. For a nonzero standard graded C
 
 ### 0.2 Period, descent and finite-coefficient comparisons
 
-For finite `K/ℚ_p`, import the period rings, `HT(ε)=+1` dictionary, filtered modules, weak admissibility, full faithfulness and admissibility of `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.3.0–R07.3.3 and R07.4.13. Import the odd-prime descent construction of §§R07.4.27–R07.4.28. Extend it to every `p` and to finite local `E`-algebras `A`: potentially semistable finite free `A`-representations becoming semistable over a fixed finite Galois `L/K` correspond to finite-projective filtered `(φ,N,L/K)`-modules over `L₀⊗_{ℚ_p}A`, with filtration on `L⊗_{L₀}D` by projective direct summands and weakly admissible residue module. Carry the period dimension/rank comparison, not just a fibrewise predicate. Use `D*=D(V∨)` with its contravariance; the covariant version uses `D(V)`.
+The period rings, rational period functors and their comparison isomorphisms use the
+general p-adic base of PadicPeriodRings §§6.1–6.3 and 7.3. Potentially semistable periods and
+filtered descent are those of NoncommutativeAndEquivariantIwasawa §F.6.4.
+For the labelled, fixed-inertial-type deformation comparison below, take finite `K/ℚ_p`.
+
+Import the period comparison, `HT(ε)=+1` dictionary, filtered modules, weak admissibility, full faithfulness and admissibility of `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.3.0–R07.3.3 and R07.4.13. Import the odd-prime descent construction of §§R07.4.27–R07.4.28. Extend it to every `p` and to finite local `E`-algebras `A`: potentially semistable finite free `A`-representations becoming semistable over a fixed finite Galois `L/K` correspond to finite-projective filtered `(φ,N,L/K)`-modules over `L₀⊗_{ℚ_p}A`, with filtration on `L⊗_{L₀}D` by projective direct summands and weakly admissible residue module. Carry the period dimension/rank comparison, not just a fibrewise predicate. Use `D*=D(V∨)` with its contravariance; the covariant version uses `D(V)`.
 
 The coefficient period comparison supplies exact tensor and dual comparisons, coefficient change, the full WD parameter, inertia restriction and `N=0` crystalline criterion. Its completed form compares deformation groupoids at a characteristic-zero point, with maximal-ideal topology and fixed labelled Hodge and inertia data. Construct invariants and their period comparison by the field equivalence, then induction through square-zero Artinian extensions; impose the filtration and descent equations at each step. This also gives the rational Fontaine–Laffaille and height-one BT comparisons used below, retaining their safe weight intervals and integral classification hypotheses.
 
@@ -1207,6 +1212,10 @@ For odd `p`, construct the nonordinary endpoint lift: given an irreducible resid
 (Sources: [CN23], Definition 3.3.1 and Lemma 3.3.2, arXiv v3 pp. 50–51; [FKP22], Lemmas `B`.3–`B`.4, arXiv v5 pp. 53–54; [KW209], Definition 3.4 and Lemma 3.5, §3.2.7 and its Remark, author pp. 22, 31–32; [Conrad–Diamond–Taylor](https://virtualmath1.stanford.edu/~conrad/papers/cdtmaster.pdf), §2.1 and Lemma 2.1.2, author pp. 8–9, with the residual-quotient identification for the downstairs unramified conclusion.)
 
 ### 0.4 Coefficient Robba modules, Herr cohomology and period conditions
+
+For field coefficients `A=E` over a general p-adic field, use the field realization of
+NoncommutativeAndEquivariantIwasawa §F.6.1 and its finite coefficient extension. The coefficient
+deformation, labelled period and perfect Herr comparisons below use finite `K/ℚ_p`.
 
 For finite `K/ℚ_p` and finite local `E`-algebra `A` with its finite-dimensional `E`-vector topology, use `PhiGammaModulesAndIwasawaCohomology`, §§1.1–1.2's coefficient Robba ring and exact tensor category. The local notation `ℛ_{K,A}` and `D_rig(V)` denotes that supplier's coefficient Robba ring and relative `D_rig` functor; these retain the annulus topologies, invertible Frobenius linearization, continuous commuting Gamma action, tensor products, duals and finite coefficient maps. The supplied étale equivalence is the equivalence with finite free continuous `A`-representations, including its inverse, unit and counit. It uses the ordinary Robba category without inverting `t`.
 

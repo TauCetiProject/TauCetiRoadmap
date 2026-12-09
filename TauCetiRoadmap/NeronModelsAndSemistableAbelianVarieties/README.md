@@ -2709,11 +2709,11 @@ both sides.
 
 ### 5.3 Period rings and the `p`-adic comparison at the residue prime
 
-Let `K` be a finite extension of `ℚ_p`, and `K₀` its maximal unramified subfield.
+Let `K` be a p-adic field in the sense of PadicPeriodRings and `K₀=W(k)[1/p]`, with `k` its perfect residue field.
 Use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's topological period carriers, invariant functors,
 crystalline/semistable/de Rham predicates and canonical comparison maps.
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0's
-`finiteKPeriodComparison` identifies the finite-`K` crystalline/de Rham structures with
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 and R07.3.0’s
+`periodComparison` identifies the crystalline/de Rham structures with
 these same carriers, maps and predicates. Choose the logarithm branch in the shared
 `B_st → B_dR`; normalize monodromy by `ord_K(π) = 1`, so `N_K = e_K N_p` for
 `e_K = ord_K(p)` (Fontaine, Exposé III, §5.2.1, p. 158). Write `N = N_K` over `K`.
@@ -2722,7 +2722,7 @@ The filtration-index convention is `ℚ_p(1)` of weight `−1` and filtration ju
 R07.P7.1–R07.P7.5's labelled Sen weights use the opposite numeric sign, giving `+1` on
 `ℚ_p(1)`. Dualising negates either label.
 
-Import NoncommutativeAndEquivariantIwasawa §F.6's generic period-realization prefix
+Import NoncommutativeAndEquivariantIwasawa §F.6.4's generic period-realization prefix
 for finite-dimensional continuous `E`-representations `V` of `G_K`, finite `E/ℚ_p`,
 every prime `p`, and a finite Galois semistabilizing extension `F/K`. It supplies the
 actual invariant modules `D_st^F(V)`, their algebraic-unramified direct limit `D_pst(V)`,
@@ -2731,18 +2731,17 @@ nilpotent `N_p`, the admissible tensor/dual isomorphisms and filtered de Rham de
 extension and effective descent retain the coefficient action, scalar components,
 Frobenius, filtration and logarithm branch, and compose in towers.
 
-**Period-to-Weil–Deligne adapter.** Define `PadicWeilDeligneRealization` on this full
-domain as §F.6's realization followed by the transport `(r,N_p) ↦ (r,e_K N_p)`.
+**Period-to-Weil–Deligne adapter.** For finite residue field define `PadicWeilDeligneRealization` as §F.6.4’s realization followed by the transport `(r,N_p) ↦ (r,e_K N_p)`.
 The underlying Weil action and maps are those of the supplied functor; the output
 operator is `N_K = e_K N_p`. The additional comparisons are as follows.
 
 - Identify the supplied admissible invariant modules with the corresponding
   `FilteredPhiNModuleDD` objects, preserving `φ`, `N_p`, filtration, coefficient and
   semilinear descent actions. The tensor ordering agrees through tensor symmetry and
-  `finiteKPeriodComparison`; that comparison also identifies the crystalline/de Rham
+  `periodComparison`; that comparison also identifies the crystalline/de Rham
   predicates and canonical maps used by `RaynaudPeriodComparison` and `PadicComparison`.
   Use PadicPeriodRings §7.3's semistable predicate. Prove that this identification
-  respects §F.6's supplied tensor, dual, twist and filtered descent maps.
+  respects §F.6.4’s supplied tensor, dual, twist and filtered descent maps.
 - Identify the output with `FilteredPhiNModuleDD.weilDeligne` on those period modules,
   followed by the same transport of `N_p` to `N_K`. R07.4.27 states its interface for
   odd `p`; establish this identification on admissible period modules also at `p = 2`,
@@ -2751,12 +2750,12 @@ operator is `N_K = e_K N_p`. The additional comparisons are as follows.
   both recipes have `r(g) = g_D ∘ φ^{−a_K(g)}`, where
   `a_K(g) = [k_K:𝔽_p] α_K(g)` and `α_K(Φ_K) = 1` for arithmetic Frobenius.
   The comparison is the identity on the actual period-module component and uses
-  §F.6's coefficient extension and descent maps. Compare the resulting `(V,r,N_K)`
+  §F.6.4’s coefficient extension and descent maps. Compare the resulting `(V,r,N_K)`
   fields with ArithmeticGaloisRepresentations §2.4 and
   SmoothRepresentationsOfLocalGroups SR.5.2 before and after Frobenius semisimplification.
   The transported relation is `r(g) N_K r(g)⁻¹ = p^{a_K(g)} N_K`, giving the factor
   `q_K⁻¹` at geometric Frobenius.
-- Derive `restrict` from §F.6's restriction comparison and the normalization transport:
+- Derive `restrict` from §F.6.4’s restriction comparison and the normalization transport:
   for finite `L/K` it identifies the output for `V|G_L` with
   `(r|W_L, e(L/K) N_K)` on the common parameter field, since
   `e_L = e(L/K)e_K` and the supplied `N_p` is unchanged. Naturality, tensor/dual
@@ -2771,7 +2770,7 @@ pp. 167–170; Exposé VIII, §§1.3.5–1.3.7, pp. 329–330, §§2.3.2–2.3.7
 The semilinear cancellation formula is the one in
 FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4.27 (Savitt 2005, §2.2, Definition 2.7,
 p. 6); its use on actual period modules here covers finite `K/ℚ_p` and all primes.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 (generic period-realization prefix);
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.4 (generic period-realization prefix);
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27;
 ArithmeticGaloisRepresentations §§2.4–2.5 (arithmetic adapters and local factors);
@@ -2908,8 +2907,8 @@ rather than dimension equalities. Prove naturality under finite extensions with
 and admissibility through a finite unramified splitting extension as in Fontaine Exposé
 III §1.8.6, p. 135. *Needs:* `RaynaudFilteredRealization`; the shared period core and
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's `B_st`, `D_st`, predicates and canonical comparison maps;
-FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0's `finiteKPeriodComparison`;
-NoncommutativeAndEquivariantIwasawa §F.6's admissible tensor/dual and filtered descent
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0's `periodComparison`;
+NoncommutativeAndEquivariantIwasawa §F.6.4's admissible tensor/dual and filtered descent
 comparisons, transported through `PadicWeilDeligneRealization`;
 3.14's torsion and duality.
 
@@ -2929,7 +2928,7 @@ comparisons, transported through `PadicWeilDeligneRealization`;
 Construct `RaynaudFilteredRealization` and `RaynaudPeriodComparison` before
 `PadicComparison`; 6.10's trace and compatible-system exports and
 SelmerIwasawaCohomology §4.26 then consume that comparison. Potential semistability from
-3.10, the comparison over a semistable extension and §F.6's supplied de Rham descent give
+3.10, the comparison over a semistable extension and §F.6.4’s supplied de Rham descent give
 `AbelianVariety.deRham` for every `A`. Prove `PadicComparison`: if `A` has good reduction then `V_p(A)` is crystalline, and if `A` has
 semistable reduction then `V_p(A)` is semistable, with
 `D_st(V_p(A)) ≅ RaynaudFilteredRealization(A)^*` as filtered `(φ,N)` modules.
@@ -2961,7 +2960,7 @@ For the good abelian quotient `B`, retain the crystalline/de Rham bridge constru
 `RaynaudFilteredRealization`, `RaynaudPeriodComparison`;
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period carriers, invariant functors and predicates);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0;
-NoncommutativeAndEquivariantIwasawa §F.6 (admissible period-module comparisons and descent);
+NoncommutativeAndEquivariantIwasawa §F.6.4 (admissible period-module comparisons and descent);
 `PadicWeilDeligneRealization` (normalization and filtered-module identification);
 AbelianSchemesAndArithmeticModuli A4.2–A4.3;
 CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
@@ -4358,7 +4357,7 @@ It leaves to other roadmaps, and consumes from them:
 - **PadicPeriodRings**, §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: completed algebraic closure with Galois action,
   Tate fixed points/twists, topological `B_cris`, `B_dR`, `B_st`, their invariant functors,
   canonical comparison maps, regularity and crystalline/semistable/de Rham predicates.
-- **NoncommutativeAndEquivariantIwasawa**, §F.6, generic period-realization prefix:
+- **NoncommutativeAndEquivariantIwasawa**, §F.6.4, generic period-realization prefix:
   the potentially semistable period functor and Weil–Deligne realization on actual
   `B_st` invariants, for all finite `K/ℚ_p`, finite coefficient fields and every prime.
   It supplies nilpotent `N_p`, admissible tensor/dual comparisons, filtered de Rham
@@ -4366,7 +4365,7 @@ It leaves to other roadmaps, and consumes from them:
   Section 5.3 here transports its output by `N_K = e_K N_p` and compares it with the
   filtered-module realization and the geometric Raynaud and abelian realizations.
 - **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, §§R07.P2–R07.P5a and R07.3.0:
-  finite-`K` crystalline/de Rham structures and `finiteKPeriodComparison` with those
+  crystalline/de Rham structures and `periodComparison` with those
   foundational carriers, maps and predicates; §R07.4.27:
   `FilteredPhiNModuleDD` and `FilteredPhiNModuleDD.weilDeligne`, the arithmetic-normalized
   filtered-module construction with semilinear descent. Sections R07.P7.1–R07.P7.5 supply
@@ -4374,7 +4373,7 @@ It leaves to other roadmaps, and consumes from them:
   (`schematicClosure_flat`) is the flat schematic closure of a generic subgroup over a Dedekind
   base, whose argument 1.9a reuses for closed subschemes of an abelian scheme.
   Section 5.3 here owns `PadicWeilDeligneRealization`, the normalization transport of
-  NoncommutativeAndEquivariantIwasawa §F.6's generic realization and its identification
+  NoncommutativeAndEquivariantIwasawa §F.6.4's generic realization and its identification
   with this filtered-module construction, including at `p = 2`, and the geometric
   Raynaud realization and abelian-variety period comparison.
 - **InverseGaloisAndArithmeticFundamentalGroups**, §§IG.2.4, IG.2.6, IG.2.8: Hilbertian fields,
@@ -4744,14 +4743,14 @@ PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1�
 Galois action, topological period carriers, invariant functors, canonical comparison maps,
 fixed fields, regularity and admissibility predicates. Here `B_cris`, `B_dR`, `B_st`,
 `D_cris`, `D_dR` and `D_st` denote those carriers and functors. Consume
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0's
-`finiteKPeriodComparison` to identify the finite-`K` crystalline/de Rham carriers, maps
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 and R07.3.0’s
+`periodComparison` to identify the crystalline/de Rham carriers, maps
 and predicates with these foundational ones, preserving topology, Frobenius, filtration,
 variance and logarithmic embedding. Its §§R07.P7.1–R07.P7.5 supplies the finite-coefficient
 period and Sen interfaces. Its §R07.4.27 supplies `FilteredPhiNModuleDD.weilDeligne`, and
 its §R07.1.20 `schematicClosure_flat` the flatness of the schematic closure of a generic
 subgroup over a Dedekind base, the argument 1.9a restates for closed subschemes.
-NoncommutativeAndEquivariantIwasawa §F.6's generic period-realization prefix supplies
+NoncommutativeAndEquivariantIwasawa §F.6.4's generic period-realization prefix supplies
 `D_pst` and the all-prime potentially semistable Weil–Deligne functor with `N_p`,
 admissible tensor/dual isomorphisms, filtered de Rham Galois descent, nilpotence,
 extension comparisons and coefficient descent. Section 5.3's `PadicWeilDeligneRealization`

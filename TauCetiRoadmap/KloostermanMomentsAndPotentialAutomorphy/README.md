@@ -2280,7 +2280,7 @@ is ModularityAndLanglandsExtensions §2.43, identifies each `WD(r_{π_i,2}|G_{F�
 `rec(π_{i,v}|det|^{(1−n_i)/2})`, and its Layer AG2.5 does the same at `ℓ ≠ 2`. By §8.3, `V_{k,ℓ}` is
 unramified at `2` with Frobenius polynomial `M_k(2; T)`. `D_pst` is exact on potentially semistable
 representations (PadicHodgeTheory §5.3), and `V_{k,2}` is de Rham at `2` (§9.1), hence potentially
-semistable (NoncommutativeAndEquivariantIwasawa §F.6, `deRham_iff_potentiallySemistable`); so
+semistable (NoncommutativeAndEquivariantIwasawa §F.6.3, `deRham_iff_potentiallySemistable`); so
 `V_{k,2}` and `r_{k,2}^{ss}` have the same Frobenius slopes. These
 slopes are read off on the finite-index subgroup `W_{F′_v}`: a slope is `v₂(β)/f_v` for an eigenvalue
 `β` of the Frobenius of `F′_v`, `f_v` its residue degree. No isomorphism of Weil–Deligne
@@ -2331,7 +2331,7 @@ factor `1 − T` of §8.2 adds the slope `0`, and the polygon with slopes `0, 2,
 
 *Needs:* §§6.6, 8.2–8.4, 9.1, 10.3, 11.1; ArithmeticGaloisRepresentations §§2.5–2.7, 3.3, 5.3;
 ModularityAndLanglandsExtensions §§2.42–2.43, 2.49; AutomorphicGaloisRepresentationsPartII Layers
-AG2.5–AG2.6; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6;
+AG2.5–AG2.6; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3.
 
 ### 11.3 The odd root number
@@ -2625,7 +2625,7 @@ What is stated elsewhere is consumed by section:
 - CohomologyComparisons §2.13 (the filtered de Rham comparison), §§3.4–3.5 (the crystalline
   comparison over a discretely valued base) and §§4.3–4.4 (the semistable comparison), and
   PadicHodgeTheory §3.2 (filtered spaces and the Hodge–Tate sign dictionary) supply the period
-  comparisons fed into §RD.7.21. NoncommutativeAndEquivariantIwasawa §F.6 (potential semistability
+  comparisons fed into §RD.7.21. NoncommutativeAndEquivariantIwasawa §F.6.3 (potential semistability
   of de Rham representations), FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3 (weak
   admissibility of `D_st` of a semistable representation and its Newton–Hodge polygon form) and
   PadicHodgeTheory §5.3 (`D_pst` and its Weil–Deligne representation) supply the coefficient-prime
@@ -2921,7 +2921,7 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 
 ### From TauCetiRoadmap.NoncommutativeAndEquivariantIwasawa and FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
-- NoncommutativeAndEquivariantIwasawa §F.6, stage 3: `deRham_iff_potentiallySemistable`, for every
+- NoncommutativeAndEquivariantIwasawa §F.6.3: `deRham_iff_potentiallySemistable`, for every
   finite-dimensional continuous representation of `G_K`, `K/ℚ_p` finite, every prime `p` including
   `p = 2` and arbitrary Hodge–Tate weights. PadicHodgeTheory §5.3 consumes the same theorem.
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.3: `dSt_isWeaklyAdmissible`, for `K/ℚ_p` finite
