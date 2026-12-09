@@ -195,7 +195,7 @@ Prop. 3.1.13.)
 coproducts, pushouts along monomorphisms and sequential colimits of monomorphisms, by the gluing lemma;
 conclude by the skeletal filtration.
 
-*Needs:* Part ModelCategories §3.2.5, §3.2.6; Mathlib `SSet.skeleton`.
+*Needs:* Part ModelCategories §3.2.6, §3.3.5; Mathlib `SSet.skeleton`.
 
 **1.4.3.** Prove: a map of bisimplicial sets that is a weak homotopy equivalence in each simplicial degree
 induces a weak homotopy equivalence of diagonals. (Cisinski, Thm 3.1.16.)
@@ -387,7 +387,7 @@ equivalence contains the simplices and is closed under coproducts, pushouts alon
 sequential colimits of monomorphisms, since pullback along a map of simplicial sets preserves colimits and
 monomorphisms; conclude by the skeletal filtration of `S`.
 
-*Needs:* §1.2.2; Part ModelCategories §3.2.5, §3.2.6; Mathlib `SSet.skeleton`; Tau Ceti
+*Needs:* §1.2.2; Part ModelCategories §3.2.6, §3.3.5; Mathlib `SSet.skeleton`; Tau Ceti
 `SSet.IsWeaklyContractible`, `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`.
 
 **3.4.2.** Prove: a natural transformation between functors induces a homotopy between the maps of nerves; a
@@ -406,7 +406,7 @@ the nerve of `Δ ↓ K` to `K` is a weak homotopy equivalence, natural in `K`. (
 contains the simplices and is closed under coproducts, pushouts along monomorphisms and sequential colimits
 of monomorphisms.
 
-*Needs:* §3.4.2; Part CylinderModelStructures §1.4.4; Part ModelCategories §3.2.5, §3.2.6.
+*Needs:* §3.4.2; Part CylinderModelStructures §1.4.4; Part ModelCategories §3.2.6, §3.3.5.
 
 **3.5.2.** Prove Quillen's Theorem A: a functor `u : C ⥤ D` between small categories such that for every
 object `d` the nerve of the comma category `u ↓ d` is weakly contractible induces a weak homotopy
@@ -437,7 +437,7 @@ projective cofibrations to the diagrams `J(j, −) · K`, for which the simplici
 For an arbitrary `F`, compare through a projectively cofibrant replacement `F' ⟶ F` (Part ModelCategories
 §6.2.2).
 
-*Needs:* §1.3.1, §1.4.3, §3.4.2; Part ModelCategories §3.1.4, §3.2.5, §3.2.6, §6.1.3, §6.2.2.
+*Needs:* §1.3.1, §1.4.3, §3.4.2; Part ModelCategories §3.1.4, §3.2.6, §3.3.5, §6.1.3, §6.2.2.
 
 **Checks.**
 
@@ -814,9 +814,9 @@ Not yet at the pin, on Tau Ceti `main`, under `TauCeti/AlgebraicTopology/Simplic
 ### From TauCetiRoadmap.ModelCategoryTheory, Part ModelCategories
 
 §2.1.1 (Quillen adjunctions), §2.3.2 (uniqueness of a model structure), §3.1.4
-(homotopy colimits), §3.2.2–§3.2.6 (homotopy cocartesian squares, gluing lemma, sequential colimits), §3.3.1,
-§3.3.2, §3.3.4 (properness), §4.1.1 (combinatorial model categories), §6.1.3, §6.2.2 (projective structures,
-homotopy colimits).
+(homotopy colimits), §3.2.2–§3.2.4, §3.2.6 (homotopy cocartesian squares, sequential colimits), §3.3.1,
+§3.3.2, §3.3.4 (properness), §3.3.5 (gluing lemma), §4.1.1 (combinatorial model categories), §6.1.3, §6.2.2
+(projective structures, homotopy colimits).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part ReedyCategories
 
