@@ -275,9 +275,17 @@ characters and §2.4's `TauCeti.TypeAHeckeAlgebra.jimbo` and
 `TauCeti.KnotTheory.jimboWeightedTrace`. Its §4.7 owns tensor-power complete
 reducibility and the fundamental checked-R algebra/quantum-group commutant
 equality over ℂ at real Q>0, Q≠1, using QuantumEnvelopingAlgebras' module
-model. The version here uses a fractional-power extension of ℚ(z) with z
-indeterminate and GenericQuantumGroupTensorCategories' module model;
-construct that coefficient-field and module-model comparison explicitly.
+model. The version here uses `K_z=ℚ(s)`, `z=s^N`, with s indeterminate,
+and GenericQuantumGroupTensorCategories' fundamental module. For a real
+positive transcendental Q, define `ι:K_z↪ℂ` by `s↦Q^(−1/(2N))`,
+so `ι(z)=Q^(−1/2)`. Use the §4.7 fibre `Q_T=Q⁻¹`, whose
+Drinfeld–Jimbo parameter is `√Q_T=ι(z)`. Prove the module isomorphism
+`F:ℂ⊗_(K_z,ι)V_gen(ω₁)≅V_QEA(ω₁;√Q_T)` in the specified
+normalized weight bases, intertwining E_i,F_i,K_y and the supplied coproduct.
+Prove `(F⊗F)∘(ι(s)c_gen) = T_Jimbo∘(F⊗F)`, with the checked-R
+and basis-order normalization of §4.7. Extend the same comparison to tensor
+powers. The reciprocal Q_T is explicit: this does not identify the
+z=Q^(−1/2) module with the §4.7 fibre at Q itself.
 For generic z, identify the normalized Hecke
 generator with z^(1/N) times the supplied checked braiding
 (Lin–Zheng (4.6)–(4.7)), retaining the fractional-power extension.
@@ -346,7 +354,9 @@ TorusKnot/Homfly declarations above; GenericQuantumGroupTensorCategories
 §§1.1–1.2 for V_λ, quantum dimension, braiding and twist;
 TypeAHeckeAlgebras §§1.2,1.7,2.4 for finite Hecke blocks, characters
 and Jimbo action/trace, and §4.7 for the real-parameter fundamental
-tensor-power decomposition and commutant equality; the generic-parameter
+tensor-power decomposition and commutant equality;
+QuantumEnvelopingAlgebras Layer 1 and §2.3 for the comparison's fundamental
+module, Hopf structure and weight model; the generic-parameter
 quantum Schur–Weyl comparison and cabling projection
 bridge above;
 DiagrammaticCoherence §§7–8 for framed closure/ribbon evaluation. The new
