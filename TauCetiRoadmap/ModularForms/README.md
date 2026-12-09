@@ -592,7 +592,7 @@ let L(f,s) be `ModularForm.L` of the underlying cusp form, an entire function of
   L(f,s) are complex conjugates for real s, at the central point s=k/2 among them, so they
   vanish together there.
 - One removed Euler factor: for a prime p put P_p(f,X)=1−aₚ(f)X+χ(p)p^(k−1)X², which is
-  1−aₚ(f)X when p∣N. Prove that the removed-factor series
+  1−aₚ(f)X when p∣N (Diamond–Shurman §5.9). Prove that the removed-factor series
   L^(p)(f,s)=Σ_(n≥1, p∤n) aₙ(f)n^(−s) converges absolutely for Re(s)>k/2+1, where it equals
   both the Euler product over the primes ℓ≠p and P_p(f,p^(−s))L(f,s). Hence s↦P_p(f,p^(−s))L(f,s)
   is its unique entire continuation, and L^(p)(f,s₀)≠0 implies L(f,s₀)≠0 at every s₀∈ℂ.
@@ -1399,8 +1399,8 @@ theorem; equivalently, for n≥n₀ every smooth E(nD)-valued (0,1)-form is ∂�
 E(nD). For a line bundle L on a connected C of genus g, any n with deg L+n·deg D>2g−2 works, as
 §10B shows.
 
-For the proof, Serre duality for holomorphic vector bundles on a compact base, which allows
-varying rank and several components, identifies H¹(C;E(nD)) with the dual of
+In this roadmap's own proof, Serre duality for holomorphic vector bundles on a compact base, which
+allows varying rank and several components, identifies H¹(C;E(nD)) with the dual of
 `H⁰(C;E*⊗K_C(−nD))`. The latter is the subspace of the finite-dimensional `H⁰(C;E*⊗K_C)` of
 sections vanishing to order at least n·mult_P(D) at every point P of D. These subspaces decrease
 with n, and a section lying in all of them vanishes to infinite order at a point of D on each
@@ -1513,8 +1513,7 @@ among them; it extends the congruence dimension theory to finite-index groups. T
 local comparison supplies the spherical Hecke algebra
 input for automorphic representations. ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8
 and 7.1 consume the lattice uniformisation, the homotheties, the differential dictionary, the
-moduli bijection for Γ₁(N), the complex Tate curve and the automorphy of ω of §10D, and
-EllipticPeriods §2.4 consumes its lattice–modular comparison g₂ = (4π⁴/3)E₄, g₃ = (8π⁶/27)E₆.
+moduli bijection for Γ₁(N), the complex Tate curve and the automorphy of ω of §10D.
 AlgebraicModularFormsAndSerreWeights consumes Layers 0, 2, 4, 5, 8 and 10, the rational
 coefficient theory and weight-one lattice of Layer 8 among them, and reaches §10D through
 ModularCurvesPartII §7.1 for its geometric forms. ModularCurves'
@@ -1616,17 +1615,16 @@ level curves and this line bundle only, with no analytification functor and no c
 GAGA for arbitrary complex schemes. ModularCurves lists the uniformisation of its twisted
 curve among its external contracts and AlgebraicCurves leaves the compact-Riemann-surface
 comparison to a GAGA development; neither supplies the comparison used here.
-ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8 and 7.1 and EllipticPeriods §2.4 plan the
+ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8 and 7.1 plan the
 same objects under the same conventions (the Weierstrass curve with a₄ = −g₂/4 and
 a₆ = −g₃/4, the point marking 1/N and multiplicative marking α_z(ζ_N)=1/N,
 the full frame (z/N,1/N)ᵗ, the finite actions of ModularCurves Convention 5,
 the differential 2πi du = dt/t and the multiplier (cz+d)⁻¹). Its levelGamma1Mu
 is Y_μ(N), and levelGamma1 is point-marked Y₁(N), under the quotient dictionary
 of ModularCurvesPartII §§3.8–3.9, 3.14;
-ModularCurvesPartII consumes Layers 2–8 and 10A–10C of this roadmap and EllipticPeriods
-consumes ModularCurvesPartII, so both take the lattice uniformisation, the lattice–modular
-comparison, the moduli bijection, the complex Tate curve and the automorphy of ω from §10D,
-and nothing of either is cited here. Integral
+ModularCurvesPartII consumes Layers 2–8 and 10A–10C of this roadmap, so it takes the lattice
+uniformisation, the moduli bijection, the complex Tate curve and the automorphy of ω from §10D,
+and nothing of it is cited here. Integral
 geometric modular forms and characteristic-p operations belong to
 AlgebraicModularFormsAndSerreWeights Layers 1–3, which consume this rational theory.
 
@@ -1813,6 +1811,17 @@ Section 12C supplies the function-field/morphism anti-equivalence on regular
 projective curves. Section 10D uses its fully faithful functor to algebraize
 the elliptic-function-field embedding associated to a finite-index lattice
 inclusion, and then checks the origin and group law.
+
+### From TauCetiRoadmap.ComplexKahlerGeometry
+
+§10E applies four sections to a compact Riemann surface, a compact complex manifold of dimension
+one that need not be connected. Section 4.1 supplies holomorphic vector bundles of
+a fixed finite rank, their tensor products, duals and canonical bundle, and their sheaves of
+holomorphic sections; Section 4.4 assembles bundles whose rank varies between components, rank
+zero and the empty base included, and constructs ∂̄ on bundle-valued forms. Section 2.5 supplies
+the bundle-valued Dolbeault comparison `H^q(M;𝒪(Ω^p⊗E))≃H^(p,q)(M;E)`. Section 5.10 supplies,
+for these bundles on a compact base and with no connectedness hypothesis, finite-dimensional
+Dolbeault groups and Serre duality `H^q(M;E)*≃H^(n−q)(M;E*⊗K_M)`.
 
 ### From TauCetiRoadmap.FuchsianOrbifolds
 
