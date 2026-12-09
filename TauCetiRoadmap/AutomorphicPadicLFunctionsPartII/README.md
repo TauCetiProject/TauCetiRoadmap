@@ -826,7 +826,7 @@ One proof route is to sum §5.6 over ray classes and choose representatives away
 - For E:y²=x³−x over ℚ(i), ω₀=dx/(2y) and χ((λ))=λ⁻⁴, write its period lattice Ω₀ℤ[i]. Then g₂=4 gives Σ_(λ∈Ω₀ℤ[i],λ≠0)λ⁻⁴=1/15, and four generators per ideal give 3!L(χ,0)/Ω₀⁴=(6/4)(1/15)=1/10. Rescaling ω₀ by 2 gives 1/160∈ℚ. Over R=ℤ[i,1/210,t,t⁻¹] with transcendental t, the allowed basis tω₀ gives 1/(10t⁴), which is transcendental. General-R regularized integrality remains meaningful there, but the algebraicity clause does not apply.
 - For χ((λ))=λ⁻⁴ on ℚ(i), c=(7) and c′=(3), the raw distribution factor is 80·(49−2401)=−188160. Multiplying by χ(c)χ(c′)=1/(2401·81) gives (80/81)(49/2401−1)=−1280/1323. These scalars lie in the localization at N(cc′)=441; neither requires division by a smoothing factor that could vanish.
 
-*Needs:* §5.6; §5.1; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2).
+*Needs:* §5.6; §5.1; GlobalNumberFields Layers 2, 7 and 9.
 
 ### 5.8 Katz–Shimura algebraicity for totally imaginary extensions
 
@@ -871,7 +871,7 @@ At α=(3,2), β=0 the derivative factorial is 2!·1!=2, whereas the factorial of
 
 ### Dependencies
 
-Earlier layers 0, 1, 2, 3, 4; ComplexMultiplicationAndExplicitReciprocity §§1.2 and 2.1; AbelianSchemesAndArithmeticModuli A2.2, A4.3, A5.1 and A5.3; ComplexComparisonPartII C5.1; Mathlib `FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal`; AbelianSchemesAndArithmeticModuliPartII P2.4; GlobalNumberFields Layers 9–10; AnalyticNumberTheoryPartI §2.3a; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2); PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.1 (gap:critical-cm-deligne-period). The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2, 3, 4; ComplexMultiplicationAndExplicitReciprocity §§1.2 and 2.1; AbelianSchemesAndArithmeticModuli A2.2, A4.3, A5.1 and A5.3; ComplexComparisonPartII C5.1; Mathlib `FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal`; AbelianSchemesAndArithmeticModuliPartII P2.4; GlobalNumberFields Layers 9–10; AnalyticNumberTheoryPartI §2.3a; GlobalNumberFields Layers 2, 7 and 9; PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.1 (gap:critical-cm-deligne-period). The individual statement and proof-route inputs are specified above.
 
 ## Layer 6: Ordinary levels and p-adic theta coordinates
 
