@@ -1686,7 +1686,7 @@ MetaplecticAutomorphicForms §2.8a supplies the classical pair model for the met
 
 ### From Mathlib
 
-Mathlib pin: `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`.
+Mathlib pin: `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
 
 | Declarations | File and exact use |
 | --- | --- |
@@ -1711,7 +1711,7 @@ Mathlib pin: `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`.
 
 ### From Tau Ceti
 
-Tau Ceti pin: `2fd255d997f47c0b5d834ee416c7015d55444ce5`. `TauCeti.CuspFormClass.eichlerIntegral_slash_apply` in `TauCeti/NumberTheory/ModularForms/EichlerIntegral/Transformation.lean` requires integral weight k=n+2, arithmetic level and positive strict periods; it fixes the boundary with the holomorphic integral-weight theory and is not a shadow-completion theorem.
+Tau Ceti pin: `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. `TauCeti.CuspFormClass.eichlerIntegral_slash_apply` in `TauCeti/NumberTheory/ModularForms/EichlerIntegral/Transformation.lean` requires integral weight k=n+2, arithmetic level and positive strict periods; it fixes the boundary with the holomorphic integral-weight theory and is not a shadow-completion theorem.
 
 The module `TauCeti.Analysis.SpecialFunctions.Erf.Basic` in `TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean` supplies `TauCeti.Real.erf`, `erfc`, `erf_zero`, `erfc_zero`, `erf_neg`, `hasDerivAt_erf`, `erf_pos`, `erf_lt_one` and `abs_erf_lt_one`. Its convention is erf(x)=(2/√π)∫₀ˣexp(−u²)du and erfc=1−erf. Section 5.3 uses the real adapters E(x)=erf(√π·x) and β(t)=erfc(√(πt)) for t≥0, including t=0.
 
