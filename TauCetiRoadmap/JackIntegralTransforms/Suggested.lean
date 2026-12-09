@@ -1,25 +1,29 @@
 import Mathlib
 
 /-! # Jack integral transforms: polynomial Dunkl input
-The README is the roadmap. The rational expression below uses actual polynomial,
-fraction-field and linear-map carriers. Its unique polynomial lifts and commutation
-are pending proofs. Jack eigenfunctions are supplied by MacdonaldPolynomials;
-the analytic Dunkl kernel, weighted measure and transform constructions remain
-explicit prerequisites for the integral headlines. No opaque kernel is assumed.
-` sorry ` goals specify pending proofs. -/
+The native signatures use multivariate polynomials, fraction fields and linear
+maps for cancellation, commutation and equivariance of type-A Dunkl operators.
+Kadell's integral cannot yet be stated natively because the Jack polynomial
+carrier P_λ is absent at the pinned libraries. The Jack–Laplace identity also
+lacks the analytic kernel E_k and weighted-transform carriers. The README
+states those constructions and their proof inputs, including the Jack basis
+supplied as a roadmap target by MacdonaldPolynomials, not as compiled code.
+`sorry` declarations are unproved roadmap targets. -/
 namespace TauCetiRoadmap.JackIntegralTransforms
 noncomputable section
 open scoped BigOperators
 
+/-- Complex polynomials in n labelled coordinates. -/
 abbrev Poly (n : ℕ) := MvPolynomial (Fin n) ℂ
-abbrev Rat (n : ℕ) := FractionRing (Poly n)
+/-- Fraction field of the multivariate polynomial ring. -/
+abbrev PolyFrac (n : ℕ) := FractionRing (Poly n)
 
 /-- The polynomial inclusion in its fraction field. -/
-def embed {n : ℕ} (f : Poly n) : Rat n := algebraMap (Poly n) (Rat n) f
+def embed {n : ℕ} (f : Poly n) : PolyFrac n := algebraMap (Poly n) (PolyFrac n) f
 
 /-- Type-A Dunkl expression; the omitted diagonal summand is zero. -/
-def dunklFraction {n : ℕ} (k : ℂ) (i : Fin n) (f : Poly n) : Rat n :=
-  embed (MvPolynomial.pderiv i f) + algebraMap ℂ (Rat n) k *
+def dunklFraction {n : ℕ} (k : ℂ) (i : Fin n) (f : Poly n) : PolyFrac n :=
+  embed (MvPolynomial.pderiv i f) + algebraMap ℂ (PolyFrac n) k *
     ∑ j : Fin n, if j = i then 0 else
       (embed f - embed (MvPolynomial.rename (Equiv.swap i j) f)) /
         (embed (MvPolynomial.X i) - embed (MvPolynomial.X j))
