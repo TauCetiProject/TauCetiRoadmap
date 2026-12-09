@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"HomotopySpheres","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"3A cones and stems, the James map and equivalence, James-Hopf connectivity, EHP, Toda brackets, the Hopf invariant with cone K-theory, and Clifford sphere frames","state":"partial"},{"id":"Layer 4","remaining":"smooth 4A comparisons, stable SO and BSO, clutching, the real Bott periodicity proof, and stable J","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 9A","remaining":"the seventh stem, Theta_7, Eells-Kuiper, and the E8 cap obstruction beyond the formal L-coefficient","state":"partial"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"99701277c8c512bedf3f46e39695441188adcd22aa670ef607fe0cb8e44357ee","roadmap":"HomotopySpheres","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: HomotopySpheres
+
+This file documents the status of the HomotopySpheres roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** No layer is complete. Layer 3 is the only one with substance: the James reduced product with its James–Hopf map, and most of the geometric and formal steps of the parallelizable-spheres argument except the Hopf invariant itself. Layers 4 and 9A each have one finite ingredient. The h-cobordism theorem, Θₙ, stable stems, Bott periodicity, framed bordism, surgery and the Kervaire–Milnor sequence have not begun.
+
+### Named results
+
+- **The Adams–Atiyah divisibility test** — if ψ² and ψ³ act like Adams operations on a rank-two group with x² = h·y for odd h, then the half-dimension r is 1, 2 or 4 ([`eq_one_or_eq_two_or_eq_four_of_adamsOperation`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/HopfInvariant/AdamsOperation.html#TauCeti.eq_one_or_eq_two_or_eq_four_of_adamsOperation)). It is the algebraic last step of the Hopf-invariant-one exclusion; no K-group supplies its hypotheses yet.
+- **Tangent frames give sphere H-spaces** — n continuous tangent fields on Sⁿ that are independent everywhere give a continuous multiplication with a strict two-sided unit ([`exists_continuous_unital_mul_of_tangentFrame`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Sphere/HSpace.html#TauCeti.exists_continuous_unital_mul_of_tangentFrame)). It is the first step from a frame to Hopf invariant ±1.
+- **The Hopf map of a division-algebra multiplication** — for ℂ or ℍ, the Hopf construction on the unit sphere, read through the join and suspension homeomorphisms, is (a, b) ↦ (2ab, ‖a‖² − ‖b‖²) ([`coe_sphereHopfMap_mul`](https://taucetiproject.org/docs/TauCeti/Topology/Sphere/HopfConstruction.html#TauCeti.coe_sphereHopfMap_mul)).
+- **S³ → SO(3) is a covering map** — conjugation by unit quaternions is the antipodal quotient followed by a homeomorphism ℝP³ ≅ SO(3) ([`isCoveringMap_unitaryToSpecialOrthogonalGroup`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Quaternion/SpecialOrthogonal.html#Quaternion.isCoveringMap_unitaryToSpecialOrthogonalGroup)). The [unit tangent bundle of S² is likewise ℝP³](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Instances/Stiefel/RealProjective.html#TauCeti.sphereUnitTangentHomeomorphRealProjectiveSpace), as a homeomorphism.
+- **The top coefficient of the L-polynomials** — the coefficient of pₖ in Lₖ is sₖ = (−1)ᵏ⁻¹ 2²ᵏ (2²ᵏ⁻¹ − 1) B₂ₖ/(2k)! ([`coeff_single_multiplicativeSequence_cartier_hirzebruchLSeries`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/GenusPolynomials.html#TauCeti.coeff_single_multiplicativeSequence_cartier_hirzebruchLSeries)). This is the formal Bernoulli input to the E₈ cap obstruction.
+
+### Notable definitions and infrastructure
+
+- **The James reduced product** — finite words in a pointed space modulo the basepoint, formed in compactly generated spaces, with an exhaustive multiplicative [word-length filtration](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/JamesReducedProduct.html#TauCeti.JamesReducedProduct.filtration) ([`JamesReducedProduct`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/JamesReducedProduct.html#TauCeti.JamesReducedProduct)). The James map, EHP and the splitting are to be built on it.
+- **The James–Hopf map** — J X → J(X ∧ X), sending a word to its ordered pairs of letters. It is natural, compatible with the filtration, and equal on J₂X to the collapse onto X ∧ X ([`jamesHopf`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesHopf.html#TauCeti.JamesReducedProduct.jamesHopf)). This is the H of the future EHP sequence.
+- **Joins and unreduced suspensions of spheres** — the [join](https://taucetiproject.org/docs/TauCeti/Topology/Constructions/Join.html#TauCeti.Join) Sᵐ * Sⁿ is [Sᵐ⁺ⁿ⁺¹](https://taucetiproject.org/docs/TauCeti/Topology/Sphere/Join.html#TauCeti.euclideanSphereJoinHomeomorph), and the unreduced suspension of Sⁿ is [Sⁿ⁺¹](https://taucetiproject.org/docs/TauCeti/Topology/Sphere/UnreducedSuspension.html#TauCeti.euclideanSphereUnreducedSuspensionHomeomorph). Together they turn any sphere multiplication into a [Hopf map](https://taucetiproject.org/docs/TauCeti/Topology/Sphere/HopfConstruction.html#TauCeti.sphereHopfMap) S²ⁿ⁺¹ → Sⁿ⁺¹.
+
+### Roadmap coverage
+
+Layer 3 is partial. 3B.1 is in place except joint continuity of multiplication and CW compatibility. Of 3B.2 only the quotient J₂X/J₁X ≅ X ∧ X appears here. 3B.5 has the James–Hopf map but not its sphere adjoint or connectivity; 3B.3, 3B.4 and 3B.6 are absent. 3C.5 has the divisibility test, the frame-to-multiplication step and the Hopf construction on spheres, but not the Hopf invariant, cone K-theory, Clifford frames or H = ±1. The 3A cones, Puppe sequences and stems, and 3C.1–3C.4, are untouched. Layer 4 is partial only in its 4A finite comparisons (S³/{±1} ≅ ℝP³ ≅ SO(3) and UTS² ≅ ℝP³, as homeomorphisms). Stable SO, BSO, Bott periodicity and J are untouched. Layer 9A is partial only through the formal sₖ coefficient of 9A.4. Layers 1, 2, 5, 6, 7, 8, 9 and 10 are untouched.
+
+## The frontier
+
+- **The Hopf invariant and H = ±1 for frame maps** — define the integral Hopf invariant by u ⌣ u = H·v on the two-cell mapping cone, and prove that the Hopf map of a strictly unital sphere multiplication has invariant ±1. This needs the 3A.2 mapping cone and integral cup products.
+- **Feeding the divisibility test** — compute the reduced K-theory of the cone, with its basis x, y and Adams operations, and apply the landed test. This needs TopologicalKTheory T2.5 and T3–T4 and CharacteristicClasses C6.2–C6.3.
+- **Clifford tangent frames on S¹, S³, S⁷** — build the real Clifford modules of dimensions 2, 4 and 8 from SpinRepresentations L7, and show that the fields Aᵢx frame the tangent spaces, using the landed skew-adjoint metric.
+- **The James map and equivalence (3B.2–3B.4)** — identify J_r X / J_(r−1) X with the r-fold smash power, prove multiplication jointly continuous, and build J X → ΩΣX. This needs the AlgebraicTopology Stage 4 item 8 suspension–loop adjunction.
+- **Pointed cones, Puppe sequences and stable stems (3A)** — these precede EHP, the Hopf invariant and every stem calculation in Layers 8–9A.

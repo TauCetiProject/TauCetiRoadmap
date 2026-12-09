@@ -1,0 +1,47 @@
+<!--tauceti-status:v1 {"roadmap":"ArithmeticGaloisRepresentations","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"continuous absolute irreducibility and composition factors, determinant-line rep, descent from Qbar_l, residual semisimplification, uniqueness of lattices","state":"partial"},{"id":"Layer 2","remaining":"Dirichlet and fundamental characters, Weil-Deligne adapter, local factors, purity, local constants","state":"partial"},{"id":"Layer 3","remaining":"perfect-residue ramification, Swan and Artin conductors and their integrality, conductor-discriminant formula","state":"untouched"},{"id":"Layer 4","remaining":"complex-conjugation and oddness predicates, Borel and Cartan subgroups, Dickson classification, dihedral images","state":"untouched"},{"id":"Layer 5","remaining":"descent obstruction, rest of 5.7, Haar-measure Chebotarev, Carayol's lemma, potentially abelian reps, function fields","state":"partial"},{"id":"Layer 6","remaining":"Tate-module ContinuousRep adapter, residual rep, abelian Weil pairing, Euler factors, Serre wild bound","state":"partial"},{"id":"Layer 7","remaining":"exterior and tensor powers, tensor induction, adjoints, similitude groups, polarised reps, adequate and enormous images","state":"partial"}],"readme_sha":"75f78695c17ac2665b5b9e72da2b6dabdd64f37cfdefa8f39a1f1068d7e8b058","roadmap":"ArithmeticGaloisRepresentations","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
+# Status: ArithmeticGaloisRepresentations
+
+This file documents the status of the ArithmeticGaloisRepresentations roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** No layer is complete. The summit of Layer 5 is now proved: continuous representations are recognised, up to semisimplification, by their Frobenius polynomials. Its trace, rank-two and Frobenius-identity variants are proved too. Layers 1, 2, 5, 6 and 7 are partial. Conductors (Layer 3) and residual images and oddness (Layer 4) have not begun.
+
+### Named results
+
+- **Recognition by Frobenius polynomials** — two continuous representations of `G_F` that are unramified on a set of places of Dirichlet density one, with the same Frobenius polynomials there, [have isomorphic semisimplifications over a common Hausdorff field](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/FrobeniusRecognition.html#TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq). There are versions with [traces when `n!` is invertible](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/FrobeniusRecognition/Trace.html#TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_character_eq) and with [traces and determinants in rank two](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/FrobeniusRecognition/RankTwo.html#TauCeti.ContinuousRep.nonempty_equiv_semisimplification_of_frobenius_trace_eq_of_det_eq).
+- **The Brauer–Nesbitt theorem** — over any field, finite-dimensional representations of a monoid [have isomorphic semisimplifications exactly when their characteristic polynomials agree everywhere](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/BrauerNesbitt.html#Representation.nonempty_equiv_semisimplification_iff_charpoly_eq).
+- **Density of Frobenius elements** — for places of Dirichlet density one, the arithmetic Frobenius lifts [are dense in `G_F`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/AbsoluteGaloisGroup/Chebotarev.html#TauCeti.GaloisRep.dense_frobeniusSet). For a continuous map to a finite group, every element of the image is a Frobenius image [with the Chebotarev density](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/AbsoluteGaloisGroup/Frobenius/Image.html#TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_apply_eq).
+- **The Frobenius identities** — if `P_ρ(Frob_v)(s(Frob_v)) = 0` on a density-one set of unramified places, then [`P_ρ(g)(s(g)) = 0` for every `g ∈ G_F`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/FrobeniusRecognition/Identity.html#TauCeti.ContinuousRep.aeval_charpoly_eq_zero_of_frobenius), and [on the Zariski closure of the image](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/FrobeniusRecognition/Identity.html#TauCeti.ContinuousRep.aeval_charpoly_eq_zero_of_frobenius_of_mem_zariskiClosure).- **Characters determine absolutely irreducible representations** — in any characteristic, an absolutely irreducible representation and an irreducible one with the same character [are equivalent](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/Absolute/Independence.html#Representation.nonempty_equiv_of_character_eq_of_isAbsolutelyIrreducible). This follows from Jacobson density and [linear independence of characters](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/Absolute/Independence.html#Representation.linearIndependent_character_of_isAbsolutelyIrreducible).
+
+### Notable definitions and infrastructure
+
+- **Semisimplification.** The [semisimplification of a continuous representation](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Continuous/Semisimplification.html#TauCeti.ContinuousRep.semisimplification) is built from Jordan–Hölder factors and preserves characteristic polynomials. Every recognition statement above is phrased through it.
+- **Absolute irreducibility.** [`IsAbsolutelyIrreducible`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/Absolute.html#Representation.IsAbsolutelyIrreducible) is defined in Burnside's form: a nonzero finite-dimensional space whose image spans all endomorphisms. It is the input to Layer 4's oddness theorem and to Carayol's lemma.
+- **Continuous induction.** Induction from an open subgroup of finite index now has duality, base change and the projection formula. It also has [the determinant formula](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Continuous/ContinuousRep/Induced/Determinant.html#TauCeti.ContinuousRep.det_ind) `det Ind σ = sgn^r · (det σ ∘ Ver)`, which tensor induction in Layer 7 will need.
+
+### Roadmap coverage
+
+- **Layer 5 is partial.**
+  - Done: §§5.1–5.5, §5.8 and §5.11, with the roadmap's checks. These include prescribed quadratic residue symbols under the sign condition, and the `Q₈` image algebra being [Hamilton's quaternions](https://taucetiproject.org/docs/TauCeti/Examples/RepresentationTheory/ImageAlgebra/Quaternion.html#TauCeti.Examples.QuaternionImageAlgebra.imageAlgebraEquivQuaternion), with Schur index `2`.
+  - §5.7 is partial.
+  - Missing: the descent obstruction (§5.6), Haar-measure Chebotarev (§5.9), Carayol's lemma (§5.10), potentially abelian representations (§5.12) and function fields (§5.13).
+- **Layer 1 is partial.**
+  - Done: §§1.3–1.4, §1.8, §1.9's reduction, §1.10 and §1.12. §1.11 has only the `GL_n` conjugation case.
+  - §1.7 has semisimplification and absolute irreducibility for plain representations. It does not have the continuous-representation version, its base-change comparison, or composition factors.
+  - Missing: descent from `ℚ̄_ℓ` (§1.5), the determinant-line representation, residual semisimplification, and uniqueness of lattices.
+- **Layer 2 is partial.** It has §2.1, with worked decomposition and inertia groups in `ℚ(i)` and `ℚ(∛2, ζ₃)`, and §2.2. Its characters of inertia (§2.3) and Weil–Deligne material (§§2.4–2.7) are missing.
+- **Layers 6 and 7 are partial.** Their state is unchanged: Layer 6 has Tate-curve facts and `T_p A / p^n ≅ A[p^n]`, and Layer 7 has only symmetric powers.
+- **Layers 3 and 4 are untouched.**
+
+## The frontier
+
+- **Absolute irreducibility for continuous representations (§1.7).** The Burnside definition and its main consequences exist for plain representations. What remains is the `ContinuousRep` predicate, invariance under every extension `k ⊂ k'`, and composition factors.
+- **Complex conjugation and oddness (§4.1).** The predicates `GaloisRep.IsComplexConjugation` and oddness still need to be defined. Both inputs are ready: `χ_p(c) = −1` and absolute irreducibility. The target is that odd irreducible rank-two representations are absolutely irreducible.
+- **The descent obstruction (§§5.6–5.7).** The image algebra, its Brauer class and its Schur index exist. What remains: simple modules over a perfect field, the criterion that a form exists exactly when the Brauer class splits, and realisation over finite fields.
+- **Carayol's lemma (§5.10).** Strict conjugacy of lifts with the same absolutely irreducible reduction. It needs the Cayley–Hamilton algebras and henselian lifting of IntegralHeckeAndGaloisDeterminants Layer 1.
+- **Characters of inertia and Weil–Deligne representations (§§2.3–2.5).** A [mod-`N` cyclotomic character](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/AbsoluteGaloisGroup/Cyclotomic/Character.html#TauCeti.localModularCyclotomicCharacter) with `χ_N(Frob_p) = p` now exists. Dirichlet characters as Galois characters and fundamental characters remain. The Weil–Deligne adapter waits on SmoothRepresentationsOfLocalGroups SR.5.2, and Layer 3's conductors wait on it.
