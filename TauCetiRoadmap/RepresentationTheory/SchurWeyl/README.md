@@ -521,7 +521,7 @@ substitution of `finiteFrobenius` and integral row orthogonality. For every comm
 deduce the normalised inverse formula `s_λ = ∑_(ρ ⊢ n) (χ^λ(ρ)/z_ρ) • p_ρ`, where the fraction
 is formed in ℚ and mapped to R, using row orthogonality.
 For n ≤ d and a complex class function f on Sₙ, prove `finiteFrobeniusCharacteristic`:
-the underlying polynomial of `TauCeti.frobeniusCharacteristic n d h f` is
+the underlying polynomial of `TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h) f` is
 `∑_(ρ ⊢ n) (f(ρ)/z_ρ) • p_ρ`, where
 `f(ρ) = TauCeti.ClassFunction.toConjClasses f (TauCeti.partitionEquivConjClasses n ρ)`.
 Derive this by the Schur-coordinate expansion and the inverse formula, or by class-size
@@ -687,7 +687,7 @@ Tau Ceti `TauCeti.symmetricHomogeneousSubmodule`, `TauCeti.schurPolyBasis`,
 ### 7.6 The stable Frobenius characteristic and induction
 
 Over `ℂ` construct `ch_n : TauCeti.ClassFunction ℂ (Equiv.Perm (Fin n)) ≃ₗ[ℂ] Λ_(ℂ,n)` with
-projection at every `d ≥ n` exactly `TauCeti.frobeniusCharacteristic n d h`; prove the stable
+projection at every `d ≥ n` exactly `TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h)`; prove the stable
 cycle-type formula `ch(f) = ∑_μ f(μ) p_μ / z_μ` from `finiteFrobeniusCharacteristic`,
 `ch(χ^λ) = s_λ`, and the isometry with the stable Hall form from `hallForm_frobeniusCharacteristic`.
 Identify `TauCeti.virtualCharacters ℂ Sₙ` with the `ℤ`-lattice of Schur coordinates and restrict

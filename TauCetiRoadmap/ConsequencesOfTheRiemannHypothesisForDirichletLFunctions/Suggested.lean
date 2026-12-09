@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.SpecialFunctions.LogIntegral
+import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.LFunctions.Hecke.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Reciprocity
 

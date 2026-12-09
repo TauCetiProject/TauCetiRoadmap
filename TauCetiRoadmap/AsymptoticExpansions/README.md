@@ -531,7 +531,7 @@ Layers 1 and 3; Mathlib `Complex.Gamma`, the identity theorem, the Riemann–Leb
 `tendsto_integral_exp_inner_smul_cocompact`, the unbounded-rectangle Cauchy theorems, and
 differentiation under the integral sign `hasDerivAt_integral_of_dominated_loc_of_deriv_le` or the
 holomorphy of `ProbabilityTheory.complexMGF` (for 4.1a); Tau Ceti's
-`TauCeti/Analysis/Complex/LaplaceTransform.lean` (the bounded case that 4.1a extends).
+`TauCeti/Analysis/LaplaceTransform/Truncated.lean` (the bounded case that 4.1a extends).
 
 ## Layer 5: Laplace's method and saddle points
 
@@ -1639,12 +1639,12 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   (`TauCeti.circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable`), the monomial
   value (`TauCeti.circleLaurentCoeff_sub_zpow_smul`), additivity (`TauCeti.circleLaurentCoeff_add`)
   and the Cauchy estimate (`TauCeti.norm_circleLaurentCoeff_le`). 13.6 uses it for `f_n`.
-- `TauCeti/Analysis/SpecialFunctions/Beta.lean` has Euler's second Beta integral
+- `TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean` has Euler's second Beta integral
   `TauCeti.integral_rpow_mul_one_add_rpow`:
   `∫₀^∞ t^{a−1}(1 + t)^{−(a+b)} dt = B(a, b)` for real `a, b > 0`. 9.1 extends it.
 - `TauCeti/Analysis/Asymptotics/` has general `IsBigO` and summation lemmas in the namespace
   `Asymptotics`; this roadmap adds to that namespace.
-- `TauCeti/Analysis/Complex/LaplaceTransform.lean` has, for `f : ℝ → ℂ` and the integrand
+- `TauCeti/Analysis/LaplaceTransform/Truncated.lean` has, for `f : ℝ → ℂ` and the integrand
   `f t * cexp (-z * t)`: `TauCeti.differentiable_intervalIntegral_mul_cexp_neg_mul` (each
   truncated transform `z ↦ ∫ t in a..b, f t * cexp (-z * t)` is entire for interval-integrable
   `f`), `TauCeti.integrableOn_mul_cexp_neg_mul` (integrability on `[0, ∞)` for bounded measurable

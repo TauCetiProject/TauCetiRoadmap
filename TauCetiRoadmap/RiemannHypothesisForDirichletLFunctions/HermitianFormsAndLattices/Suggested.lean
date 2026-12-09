@@ -35,7 +35,7 @@ completion `v.adicCompletion F` at a finite place and `v.Completion` at an infin
   `U(V)(F_v)` acting on them), the class set and the mass defined through it, the local densities
   `β_v(L)` (limits of normalized congruence counts, 6.1) and the archimedean density `β_∞(L)`
   (6.1b). Mathlib has `NumberField.dedekindZeta`, from which `L(k, η^k)` is a quotient, and
-  `Submodule.IsLattice`; Tau Ceti has the genus `TauCeti.IntegralLattice.SameGenus`, the mass
+  `Submodule.IsFullLattice`; Tau Ceti has the genus `TauCeti.IntegralLattice.SameGenus`, the mass
   `TauCeti.IntegralLattice.mass` and the local densities `Matrix.localDensity` of integral
   quadratic lattices over `ℤ`, none of which applies to Hermitian lattices over `O_E`.
 * Siegel's main theorem (6.5 (b)): for `V` totally positive definite, `1 ≤ k ≤ n − 1` and `T`

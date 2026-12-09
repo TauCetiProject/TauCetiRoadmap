@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Basic
-public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower
+public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 
 /-!
 # Locally analytic distributions, part II: target signatures

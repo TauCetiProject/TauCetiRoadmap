@@ -258,6 +258,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Direct summands and big Cohen–Macaulay algebras](TauCetiRoadmap/DirectSummandsAndBigCohenMacaulay/README.md)
 - [Dirichlet p-adic L-functions, special values and Eisenstein measures](TauCetiRoadmap/DirichletPadicLFunctions/README.md)
 - [Discrepancy of irrational rotations](TauCetiRoadmap/RotationDiscrepancy/README.md)
+- [Discrete-time finance](TauCetiRoadmap/DiscreteTimeFinance/README.md)
 - [Discriminant analysis and logistic regression](TauCetiRoadmap/DiscriminantAnalysisAndLogisticRegression/README.md)
 - [Distance-regular graphs, perfect codes and generalized polygons](TauCetiRoadmap/DistanceRegularGraphsCodesAndPolygons/README.md)
 - [Drinfeld modules, t-motives and characteristic-p special values, part II](TauCetiRoadmap/DrinfeldModulesAndTModulesPartII/README.md)
@@ -1049,7 +1050,9 @@ reviewers, can act on it without guessing.
   else is a leap: a forward reference to a later layer, a connection between two developments that
   nobody builds, an object named but never made a target. If the roadmap needs something that
   doesn't exist, building it must itself be a target, here or in a roadmap you cite. The bigger the
-  gap, the worse AIs do with it.
+  gap, the worse AIs do with it. When what is missing belongs in another roadmap, add it to that
+  roadmap in the same pull request and cite it. A note that the other roadmap must provide it is
+  itself a gap.
 
 - **Every item must be unambiguous.** A reasonably clever agent has to be able to work out exactly
   which definition or theorem you mean, without guessing between candidates.

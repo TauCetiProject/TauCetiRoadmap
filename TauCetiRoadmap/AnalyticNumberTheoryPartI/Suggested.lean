@@ -1,7 +1,7 @@
 module
 
 import Mathlib
-import TauCeti.RingTheory.LocalRing.RamificationGroup
+import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FiniteComponent
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Shift

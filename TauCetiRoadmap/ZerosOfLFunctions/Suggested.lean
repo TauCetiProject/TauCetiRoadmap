@@ -1,11 +1,11 @@
-import Mathlib
+import Mathlib.NumberTheory.Chebyshev
 import TauCeti.Analysis.Meromorphic.Continuation
-import TauCeti.Analysis.SpecialFunctions.LogIntegral
+import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.VonMangoldt
 import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
 import TauCeti.NumberTheory.LFunctions.Dirichlet.Basic
 import TauCeti.NumberTheory.LFunctions.Hecke.Basic
-import TauCeti.NumberTheory.LFunctions.Hecke.Primitive
+import TauCeti.NumberTheory.LFunctions.Hecke.Primitive.Basic
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Basic
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
 
