@@ -485,7 +485,7 @@ For the principal clause of (d), apply AbelianVarietiesOverFiniteFields §10.3 t
 
 These are the good-ordinary exclusions of §4.10. (BCGP25 Lemmas 9.2.6 and 9.2.7 with proofs, §9.2, pp. 193–195, line 8943; BCGP25 Lemmas 9.2.11 and 9.2.12 with proofs, p. 196, line 9051; BCGP25 Lemma 9.2.19 and proof, p. 199, line 9226.)
 
-*Needs:* §4.2; §4.3; §4.4; AbelianVarietiesOverFiniteFields §10.3; AbelianSchemesAndArithmeticModuli A3.7–A3.9, A6.14 and A6.32–A6.34; NeronModelsAndSemistableAbelianVarieties §6.13; EndoscopicTransferAndUnitaryTraceComparison §8.3; LocalGaloisDeformationRings §2.2; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; §1.2.
+*Needs:* §4.2; §4.3; §4.4; AbelianVarietiesOverFiniteFields §10.3; AbelianSchemesAndArithmeticModuli A3.7–A3.9, A6.14 and A6.32–A6.34; NeronModelsAndSemistableAbelianVarieties §6.13; EndoscopicTransferAndUnitaryTraceComparison §8.3; LocalGaloisDeformationRings §§2.2, 2.31; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; §1.2.
 
 ### 4.6 Purely toric reduction in the classes 2C and 6G
 
@@ -820,7 +820,7 @@ Unramified residual 3-torsion gives semistability. Rank-one toric reduction woul
 - The finite orders in GL₂(ℤ) are 1,2,3,4,6; multiplying their eigenvalues by the order-two cyclotomic value still cannot give order 8 modulo 3.
 - The conductor-1982 curve has positive dyadic conductor, whereas its mod-3 representation is unramified (BCGP25 §10.1, p. 210, line 9773); unramified residual torsion is weaker than good surface reduction.
 
-*Needs:* §6.2; NeronModelsAndSemistableAbelianVarieties §3.12; NeronModelsAndSemistableAbelianVarieties §6.12; LocalGaloisDeformationRings §2.2; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; §1.2.
+*Needs:* §6.2; NeronModelsAndSemistableAbelianVarieties §3.12; NeronModelsAndSemistableAbelianVarieties §6.12; LocalGaloisDeformationRings §§2.2, 2.31; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; §1.2.
 
 ### Examples
 
@@ -1109,7 +1109,7 @@ Consume §8.7, The Galois endomorphism type, for the pair [Gal(L/F), End_L(A)⊗
 Consume §§5.12, 6.3, 7.1, 7.3, 7.6, 7.9 and 7.11 for potentially abelian decomposition, Tate curves, symplectic similitudes, projective lifting and roots of characters, adequacy and tidy/vast images. Section 5.12 is Clifford theory over an arbitrary field: it supplies the decomposition ρ|_(G_L) ≅ ⊕χ_i^(⊕a) and the induction from the stabilizer field, but no algebraicity of the χ_i. Section 7.1, Tensor induction, supplies the positive-flip Asai construction for quadratic extensions; its quadratic-character twist is the exterior-square cross-term in §7.1. In the image tests Γ means Γ′∩Sp₄. Residual and characteristic-zero enormousness are different conditions; no residual regular element alone implies the latter.
 
 
-What ArithmeticGaloisRepresentations must provide (gap:integral-enormity): Provide BCGP25 Definition 7.1.1 integral enormousness and Corollary 7.1.4, including its Sp₄ and induced SL₂ × SL₂ alternatives and the residual regular-semisimple and cyclotomic restriction hypotheses.
+What ArithmeticGaloisRepresentations must provide (gap:integral-enormity): Provide BCGP25 Definition 7.1.1 integral enormousness and Corollary 7.1.4, including its Sp₄ and induced SL₂ × SL₂ alternatives and the residual regular-semisimple and cyclotomic restriction hypotheses. ArithmeticGaloisRepresentations §7.13 states the definition of integral enormousness and criteria for it: (a) when the Zariski closure of the image contains Sp₄, (b) for two orthogonal planes interchanged by an element whose reduction has four distinct eigenvalues, and (c) that in (a) an element of ρ̄(G_(F(ζ_p))) with four distinct eigenvalues may be used; this contract is for the rest: the source's corollary in its own form, in particular its induced SL₂ × SL₂ alternative beyond criterion (b), a criterion with no instance at p = 2.
 
 ### From TauCetiRoadmap.FaltingsFinitenessAndIsogenyTheorems
 
@@ -1129,9 +1129,9 @@ Consume §§6.4–6.6 under (6-a), over ℤ₂ with radical ideal (2): the base 
 
 ### From TauCetiRoadmap.LocalGaloisDeformationRings
 
-Consume §§6.27, 6.29 and 6.31–6.35 for ordered ordinary flags and pure weight-two points. Section 6.35 requires p>2, the finite-flat residual twist and compatible stabilizations; it puts the seed on a unique component and the target on that same component. The no-eigenvalue-ratio extension of §2.2 is required separately.
+Consume §§6.27, 6.29 and 6.31–6.35 for ordered ordinary flags and pure weight-two points. Section 6.35 requires p>2, the finite-flat residual twist and compatible stabilizations; it puts the seed on a unique component and the target on that same component.
 
-What LocalGaloisDeformationRings must provide (gap:unramified-lift-rigidity): For ℓ ≠ p and unramified residual representations with no Frobenius eigenvalue ratio ℓ, prove every continuous lift to a complete local p-adic coefficient algebra is unramified, including nonreduced coefficient algebras.
+Consume §2.31 for the no-eigenvalue-ratio extension of §2.2: for ℓ ≠ p and an unramified residual representation with no ratio of Frobenius eigenvalues equal to the residue cardinality, which is ℓ over ℚ_ℓ, every continuous lift to a complete local p-adic coefficient algebra is unramified, including nonreduced coefficient algebras.
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
@@ -1145,7 +1145,7 @@ Consume §1.7, Soluble extensions with prescribed completions, for finite solvab
 
 Consume PL.0, Soluble base change and descent of automorphy, along the solvable totally real extension E⁺/F⁺ and the CM extension E/E⁺ of §3.1 above. Consume PL.4, Strong residual oddness at a real place, for polarized absolutely irreducible pairs in even rank and characteristic two. Consume PL.4, Adequacy relaxed to the vanishing of H¹(H, ad) (PL.4/relaxed-adequacy), for its finite-image predicate over coefficients containing the eigenvalues and its adequate-implies-relaxed-adequate comparison. OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 identifies it with BCGP25 near adequacy; finite coefficient extension gives the comparison over the original characteristic-two field. The alternating/nonalternating symmetric-form dichotomy is included there in general even rank; the translation to the symplectic matrix and its class count are the further contract below.
 
-What PotentialAutomorphyInfrastructurePartII must provide (gap:strong-odd-symplectic-criterion): Translate the general even-rank symmetric-form dichotomy of PL.4 to the matrix ψ(c_v)J of BCGP25 Lemma 5.2.7, prove its nonzero-diagonal test, and count the involution classes as n + 1 + floor(n/2) in symplectic rank n over a finite field of characteristic two.
+What PotentialAutomorphyInfrastructurePartII must provide (gap:strong-odd-symplectic-criterion): Translate the general even-rank symmetric-form dichotomy of PL.4 to the matrix ψ(c_v)J of BCGP25 Lemma 5.2.7, prove its nonzero-diagonal test, and count the involution classes as n + 1 + floor(n/2) in symplectic rank n over a finite field of characteristic two. PotentialAutomorphyInfrastructurePartII §5.10 states the test for strong residual oddness of a symplectic residual representation at p = 2 through the diagonal of the matrix ψ(c_v)J⁻¹, which is ψ(c_v)J for the antidiagonal J; this contract is for the rest: the count n + 1 + floor(n/2) of involution classes in symplectic rank n over a finite field of characteristic two.
 
 ### From TauCetiRoadmap.GSp4NonregularModularityLifting
 

@@ -339,8 +339,7 @@ orthogonal when `w(π)` is even, and that `ε(π × π′) = 1` for self-dual `�
 the sign is computed by the first formula, and may be `−1`.
 
 *Needs:* §§1.1, 1.4 and 1.6; AutomorphicLFunctionsAndLocalFactors §§AL.1.4 and AL.3.6.2 for the
-root-number formula; ModularityAndLanglandsExtensions §3.4 and the root-number statement requested
-there for the two premised assertions.
+root-number formula; ModularityAndLanglandsExtensions §§3.4 and 3.33 for the two premised assertions.
 
 **Checks.**
 
@@ -381,7 +380,7 @@ weight 22, which is `Sym²Δ₁₁`.
 ### Dependencies
 
 AutomorphicFormsOnReductiveGroups §§2.4, 2.5, 3.2, 3.4, 3.5, 4.2, 5.1, 5.5; AutomorphicLFunctionsAndLocalFactors
-§§AL.1.4, AL.3.3.8, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §3.4;
+§§AL.1.4, AL.3.3.8, AL.3.6; AutomorphicSpectralTheory §4.5; ModularityAndLanglandsExtensions §§3.4, 3.33;
 ReductiveGroups Layer 9; LieHighestWeight Layer 6; ClassicalGroups Layer 3; Tau Ceti's symplectic
 group scheme.
 
@@ -3111,10 +3110,9 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
 - Exact supplier contracts: the standing premises (the twisted weighted fundamental lemma and the
   trace inputs) under which its Layer 3 is stated; this roadmap carries them as hypotheses.
 - §3.4: the symplectic or orthogonal type of a self-dual cuspidal representation.
-- What ModularityAndLanglandsExtensions must provide (gap:same-type-pair-root-number): for unitary
-  self-dual cuspidal representations `π` of `GL_n(𝔸_ℚ)` and `π′` of `GL_m(𝔸_ℚ)` of the same type
-  (both orthogonal or both symplectic), the global root number `ε(1/2, π × π′)` equals `1` (Arthur,
-  Theorem 1.5.3(b)).
+- §3.33: for unitary self-dual cuspidal representations `π` of `GL_n(𝔸_ℚ)` and `π′` of `GL_m(𝔸_ℚ)`
+  of the same type (both orthogonal or both symplectic), the global root number `ε(1/2, π × π′)`
+  equals `1` (Arthur, Theorem 1.5.3(b)).
 - §3.8: discrete global Arthur parameters `ψ = ⊞ π_i[d_i]` of `Sp_{2n}`, `SO_{2n+1}` and `SO_{2n}`,
   their component groups `S_ψ` and the epsilon character `ε_ψ`. §3.15: local Arthur packets with
   their pairings, under a fixed Whittaker datum. §3.17: Arthur's multiplicity formula. §§3.20–3.21:

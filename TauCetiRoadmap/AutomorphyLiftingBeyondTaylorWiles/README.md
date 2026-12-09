@@ -382,7 +382,7 @@ A proof uses the following inputs and comparisons. Factors at v | p and v ∈ R_
 
 ### 1.4 The global deformation data S_Q and S^χ_Q
 
-For a standing datum and a finite set Q of places disjoint from S at which r̄|G_x ≅ s̄_x ⊕ ψ̄_x with ψ̄_x the full generalized eigenspace of a simple Frobenius eigenvalue and N(x) ≡ 1 mod p, let D_x be the two-scalar Taylor–Wiles local problem, supplied by LocalGaloisDeformationRings §2.16 for semisimple residual Frobenius and by gap:nonsemisimple-two-scalar-taylor-wiles in general: lifts of determinant ξ of the form s_x ⊕ ψ_x lifting s̄_x ⊕ ψ̄_x with I_x acting by scalars on s_x and on ψ_x. S_Q := (r̄, O, S ⊔ Q, ξ, `(D_v)_{v in S_p union Q}`, `(D^1_v)_{v in R}`) and S^χ_Q := (r̄, O, S ⊔ Q, ξ, `(D_v)_{v in S_p union Q}`, `(D^chi_v)_{v in R_triv}`, `(D^1_v)_{v in R_reg}`) are global deformation data in the sense of GlobalGaloisDeformations §3.3. A deformation is of type S_Q if it is unramified outside S ⊔ Q, has determinant ξ, and lies in the given local problem at each v ∈ S_p ∪ Q ∪ R. `R_{S_Q}` and `R^{square_T}_{S_Q}` (T-framed) are the representing objects; S := S_∅. Let θ_x(u)=ψ_x(Art_x(u)) on Δ_x, the maximal p-power quotient of k_xˣ. In the deck coordinate `delta=det(B)a^{1-n}`, let b_x be the inverse of 1−n on Δ_x and send [δ] to θ_x(`delta^{b_x}`); this defines the O[Δ_Q]-algebra structure on `R_{S_Q}`. It satisfies `R_{S_Q} tensor_{O[Delta_Q]} O ~= R_S`. Here [δ] labels the cohomological pullback r_δ^* of §0.2. This coordinate change is necessary because diag(u,1,…,1) has deck class `u^{1-n}`.
+For a standing datum and a finite set Q of places disjoint from S at which r̄|G_x ≅ s̄_x ⊕ ψ̄_x with ψ̄_x the full generalized eigenspace of a simple Frobenius eigenvalue and N(x) ≡ 1 mod p, let D_x be the two-scalar Taylor–Wiles local problem, supplied by LocalGaloisDeformationRings §2.16 for semisimple residual Frobenius and by LocalGaloisDeformationRings §2.33 in general: lifts of determinant ξ of the form s_x ⊕ ψ_x lifting s̄_x ⊕ ψ̄_x with I_x acting by scalars on s_x and on ψ_x. S_Q := (r̄, O, S ⊔ Q, ξ, `(D_v)_{v in S_p union Q}`, `(D^1_v)_{v in R}`) and S^χ_Q := (r̄, O, S ⊔ Q, ξ, `(D_v)_{v in S_p union Q}`, `(D^chi_v)_{v in R_triv}`, `(D^1_v)_{v in R_reg}`) are global deformation data in the sense of GlobalGaloisDeformations §3.3. A deformation is of type S_Q if it is unramified outside S ⊔ Q, has determinant ξ, and lies in the given local problem at each v ∈ S_p ∪ Q ∪ R. `R_{S_Q}` and `R^{square_T}_{S_Q}` (T-framed) are the representing objects; S := S_∅. Let θ_x(u)=ψ_x(Art_x(u)) on Δ_x, the maximal p-power quotient of k_xˣ. In the deck coordinate `delta=det(B)a^{1-n}`, let b_x be the inverse of 1−n on Δ_x and send [δ] to θ_x(`delta^{b_x}`); this defines the O[Δ_Q]-algebra structure on `R_{S_Q}`. It satisfies `R_{S_Q} tensor_{O[Delta_Q]} O ~= R_S`. Here [δ] labels the cohomological pullback r_δ^* of §0.2. This coordinate change is necessary because diag(u,1,…,1) has deck class `u^{1-n}`.
 
 r̄ absolutely irreducible, so the unframed functor is representable. p ∤ n so ad r̄ = k ⊕ ad⁰ r̄. The Taylor–Wiles places carry the one-dimensional eigenspace condition of CG18 §8.5.1.
 
@@ -418,13 +418,13 @@ The specialized interface records the following facts.
 
 (CG18, §8.5.1–8.5.2, published pp. 407–409; CG18 line 4422; CG18, §9.5, published p. 427; CG18 line 5200.)
 
-*Needs:* §1.1; §1.2; TauCetiRoadmap.LocalGaloisDeformationRings §2.16; TauCetiRoadmap.LocalGaloisDeformationRings gap:nonsemisimple-two-scalar-taylor-wiles; TauCetiRoadmap.GlobalGaloisDeformations §3.3; TauCetiRoadmap.GlobalGaloisDeformations §3.4; TauCetiRoadmap.GlobalGaloisDeformations §3.5; TauCetiRoadmap.GlobalGaloisDeformations §4.3.
+*Needs:* §1.1; §1.2; TauCetiRoadmap.LocalGaloisDeformationRings §2.16; TauCetiRoadmap.LocalGaloisDeformationRings §2.33; TauCetiRoadmap.GlobalGaloisDeformations §3.3; TauCetiRoadmap.GlobalGaloisDeformations §3.4; TauCetiRoadmap.GlobalGaloisDeformations §3.5; TauCetiRoadmap.GlobalGaloisDeformations §4.3.
 
 **Checks on the local condition.**
 
-- Over 𝔽₇, Φ=diag(4,J₂(3)) has determinant 4·3²=1, a simple 4-line and a nonscalar complementary Jordan block. It is admitted by the gap contract; imposing semisimplicity would discard it. Its unramified fixed-determinant tangent dimension is 2 and the scalar ramification adds 1, giving dim L=3 and h⁰(ad⁰r̄)=2.
+- Over 𝔽₇, Φ=diag(4,J₂(3)) has determinant 4·3²=1, a simple 4-line and a nonscalar complementary Jordan block. It is admitted by LocalGaloisDeformationRings §2.33; imposing semisimplicity would discard it. Its unramified fixed-determinant tangent dimension is 2 and the scalar ramification adds 1, giving dim L=3 and h⁰(ad⁰r̄)=2.
 - In rank two, p=5 and N(x)=11, inertia diag(1+ε,1−ε) over k[ε]/ε² has determinant 1 and one ramified parameter. Requiring the complementary character unramified instead gives ε=0.
-- For rank one a fixed determinant gives zero ramified parameters; the two-scalar contract requires n≥2. In every allowed rank, θ=1 forces η=1, because n−1 is prime to p, so augmentation is exactly unramifiedness.
+- For rank one a fixed determinant gives zero ramified parameters; the two-scalar condition of LocalGaloisDeformationRings §2.33 requires n≥2. In every allowed rank, θ=1 forces η=1, because n−1 is prime to p, so augmentation is exactly unramifiedness.
 
 **Coordinate check.** For n=3, p=5 and Δ=C₅ with generator d, 1−n=−2≡3 and its inverse is 2; the Galois character sends deck d to θ(d)², and the deck class d³ of diag(d,1,1) consequently acts by θ(d)⁶=θ(d). Sending deck d directly to θ(d) instead gives θ(d)³, which fails the compatibility. Killing the augmentation kills θ because this power map is invertible.
 
@@ -452,9 +452,9 @@ A proof uses the following inputs and comparisons. (1) The T-framed functor is a
 
 ### 1.6 The numerical coincidence
 
-For a standing datum with r̄(`G_{F(zeta_p)}`) big (the big-subgroup condition of gap:cht-big-image) and F(ad⁰r̄) ∌ ζ_p, and an integer q ≥ `h^1_{L^perp,T}(G_F, ad^0 rbar(1))`, for every N ≥ 1 there is a tuple (Q, `(psibar_x)_{x in Q}`) with: (1) |Q| = q and Q ∩ S = ∅; (2) r̄|G_x ≅ s̄_x ⊕ ψ̄_x with ψ̄_x the full generalized eigenspace of a simple Frobenius eigenvalue; (3) N(x) ≡ 1 mod p^N; (4) `R^{square_T}_{S_Q}` (resp. `R^{square_T}_{S^chi_Q}`) is a quotient of R^1_loc⟦x_1, …, x_g⟧ (resp. R^χ_loc⟦x_1, …, x_g⟧) with g = q + |T| − 1 − [F:ℚ]n(n − 1)/2 − l_0, l_0 = r_1⌊(n − 1)/2⌋ + r_2(n − 1). Consequently, with j = n²|T| − 1, dim R^1_loc⟦x_1, …, x_g⟧ = 1 + q + j − l_0.
+For a standing datum with r̄(`G_{F(zeta_p)}`) big (the big-subgroup condition of ArithmeticGaloisRepresentations §7.14) and F(ad⁰r̄) ∌ ζ_p, and an integer q ≥ `h^1_{L^perp,T}(G_F, ad^0 rbar(1))`, for every N ≥ 1 there is a tuple (Q, `(psibar_x)_{x in Q}`) with: (1) |Q| = q and Q ∩ S = ∅; (2) r̄|G_x ≅ s̄_x ⊕ ψ̄_x with ψ̄_x the full generalized eigenspace of a simple Frobenius eigenvalue; (3) N(x) ≡ 1 mod p^N; (4) `R^{square_T}_{S_Q}` (resp. `R^{square_T}_{S^chi_Q}`) is a quotient of R^1_loc⟦x_1, …, x_g⟧ (resp. R^χ_loc⟦x_1, …, x_g⟧) with g = q + |T| − 1 − [F:ℚ]n(n − 1)/2 − l_0, l_0 = r_1⌊(n − 1)/2⌋ + r_2(n − 1). Consequently, with j = n²|T| − 1, dim R^1_loc⟦x_1, …, x_g⟧ = 1 + q + j − l_0.
 
-r̄(`G_{F(zeta_p)}`) big in the sense of the big-subgroup condition requested from ArithmeticGaloisRepresentations §§7.7–7.12 as gap:cht-big-image, and F(ad⁰r̄) ∌ ζ_p. r̄ odd at the real places, so that the archimedean count of ArithmeticGaloisDuality R02.6.1 applies. N(x) ≡ 1 mod p for x ∈ Q is what gives dim_k L_x − h⁰(G_x, ad⁰r̄) = 1 (LocalGaloisDeformationRings §2.16 in the semisimple case and gap:nonsemisimple-two-scalar-taylor-wiles in general).
+r̄(`G_{F(zeta_p)}`) big in the sense of the big-subgroup condition of ArithmeticGaloisRepresentations §7.14, and F(ad⁰r̄) ∌ ζ_p. r̄ odd at the real places, so that the archimedean count of ArithmeticGaloisDuality R02.6.1 applies. N(x) ≡ 1 mod p for x ∈ Q is what gives dim_k L_x − h⁰(G_x, ad⁰r̄) = 1 (LocalGaloisDeformationRings §2.16 in the semisimple case and LocalGaloisDeformationRings §2.33 in general).
 
 A proof uses the following inputs and comparisons. (1)–(3) and the vanishing `H^1_{L(Q)^perp,T}(G_F, ad^0 rbar(1))` = 0: choose x by Chebotarev so that each class of the dual Selmer group is detected by tr(e_x φ(Frob_x)); this rank-n big-image selection is requested from GlobalGaloisDeformations §§5.6–5.8 as gap:big-image-rank-n-taylor-wiles. Then §1.5 (2)–(3) with `h^1_{L(Q)^perp,T}` = 0, h⁰(G_F, ad⁰) = h⁰(G_F, ad⁰(1)) = 0 (absolute irreducibility and ζ_p ∉ F(ad⁰r̄)), dim L_x − h⁰ = 1 at x ∈ Q, h⁰(G_v, ad) = h⁰(G_v, ad⁰) + 1 (p ∤ n), and `sum_{v|infty}h^0(G_v, ad^0)` = [F:ℚ]n(n − 1)/2 + l_0 (ArithmeticGaloisDuality R02.6.1, using oddness) give g = q + |T| − 1 − [F:ℚ]n(n − 1)/2 − l_0. Adding dim R^1_loc = 1 + |T|(n² − 1) + [F:ℚ]n(n − 1)/2 (§1.3) to g gives 1 + q + (n²|T| − 1) − l_0.
 
@@ -470,7 +470,7 @@ A proof uses the following inputs and comparisons. (1)–(3) and the vanishing `
 
 (CG18, §8.6, Proposition 8.5 and its proof, published pp. 410–411; CG18 line 4543; CG18, §8.4, equation (1), published pp. 405–406; CG18 line 4339; CG18, §9.5, published p. 426; CG18 line 5168.)
 
-*Needs:* §1.5; §1.2; §1.3; TauCetiRoadmap.LocalGaloisDeformationRings §2.16 and gap:nonsemisimple-two-scalar-taylor-wiles; TauCetiRoadmap.ArithmeticGaloisDuality R02.6.1; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups §5.3; TauCetiRoadmap.GlobalGaloisDeformations §§5.6–5.8 and gap:big-image-rank-n-taylor-wiles; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2 and 7.4 and gap:cht-big-image.
+*Needs:* §1.5; §1.2; §1.3; TauCetiRoadmap.LocalGaloisDeformationRings §§2.16 and 2.33; TauCetiRoadmap.ArithmeticGaloisDuality R02.6.1; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups §5.3; TauCetiRoadmap.GlobalGaloisDeformations §§5.6–5.8 and gap:big-image-rank-n-taylor-wiles; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2, 7.4 and 7.14.
 
 ### 1.7 Crystalline lifts with unipotent ramification have type S
 
@@ -522,7 +522,7 @@ For F imaginary quadratic, n=2, |T|=1 and q=3, the count is g=3+1−1−2−1=0,
 
 ### Dependencies
 
-Earlier layers 0; TauCetiRoadmap.LocalGaloisDeformationRings §§F.1–F.3, 1.6, 1.10, 1.13, 2.8, 2.10, 2.15–2.16, 2.21 and gap:nonsemisimple-two-scalar-taylor-wiles; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2, 7.4 and 7.7–7.12; TauCetiRoadmap.ArithmeticGaloisDuality R02.5.1–R02.5.2 and R02.6.1–R02.6.2; TauCetiRoadmap.GlobalGaloisDeformations §§3.3–3.7, 4.3–4.4, 5.1, 5.5–5.8 and 7.2–7.4; TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra §§1.12, 3.1–3.4, 3.10, 4.6, 6.1–6.8, 7.3, 7.6, 8.6 and 9.1–9.2; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups Layers 4–6; TauCetiRoadmap.PadicHodgeTheory §6.1; TauCetiRoadmap.AdelicAlgebraicGroups §§4.2 and 5.1; ClassFieldTheory Layers 7 and 11 and Chebotarev Layer 10.
+Earlier layers 0; TauCetiRoadmap.LocalGaloisDeformationRings §§F.1–F.3, 1.6, 1.10, 1.13, 2.8, 2.10, 2.15–2.16, 2.21 and 2.33; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2, 7.4, 7.7–7.12 and 7.14; TauCetiRoadmap.ArithmeticGaloisDuality R02.5.1–R02.5.2 and R02.6.1–R02.6.2; TauCetiRoadmap.GlobalGaloisDeformations §§3.3–3.7, 4.3–4.4, 5.1, 5.5–5.8 and 7.2–7.4; TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra §§1.12, 3.1–3.4, 3.10, 4.6, 6.1–6.8, 7.3, 7.6, 8.6 and 9.1–9.2; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups Layers 4–6; TauCetiRoadmap.PadicHodgeTheory §6.1; TauCetiRoadmap.AdelicAlgebraicGroups §§4.2 and 5.1; ClassFieldTheory Layers 7 and 11 and Chebotarev Layer 10.
 
 ## Layer 2: Strengthened Hecke–Galois hypotheses
 
@@ -594,7 +594,7 @@ The specialized interface records the following facts.
 
 (CG18, §9.3, Conjecture B(1)–(3), published p. 414; CG18 line 4684; CG18, §5.3, Conjecture A(3), published pp. 374–375; CG18 line 3156.)
 
-*Needs:* §2.1; §1.1; §1.2; TauCetiRoadmap.LocalGaloisDeformationRings §2.16 and gap:nonsemisimple-two-scalar-taylor-wiles; §0.1; §0.2; TauCetiRoadmap.ClassFieldTheory Layers 7 and 11.
+*Needs:* §2.1; §1.1; §1.2; TauCetiRoadmap.LocalGaloisDeformationRings §§2.16 and 2.33; §0.1; §0.2; TauCetiRoadmap.ClassFieldTheory Layers 7 and 11.
 
 ### 2.3 Conjecture B(4): vanishing outside [q_0, q_0 + l_0] and on the boundary
 
@@ -766,7 +766,7 @@ For the two-term exact coefficient sequence 0→O/ϖ→O/ϖ²→k→0, the long 
 
 ### Dependencies
 
-Earlier layers 0–1; TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants §§1.2–1.3, 2.1–2.3, 3a.1 and 3b.1–3b.2; TauCetiRoadmap.GlobalGaloisDeformations §§3.3–3.7, 4.3–4.4, 5.1, 5.5–5.8 and 7.2–7.4; TauCetiRoadmap.LocalGaloisDeformationRings §§F.1–F.3, 1.6, 1.10, 1.13, 2.8, 2.10, 2.15–2.16, 2.21 and gap:nonsemisimple-two-scalar-taylor-wiles; ClassFieldTheory Layers 7 and 11 and Chebotarev Layer 10; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups Layers 4–6; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.0.7–ALS.0.10, ALS.1.1–ALS.1.8, ALS.2.2–ALS.2.4, ALS.3.3–ALS.3.9 and ALS.3.14, ALS.4.1 and ALS.4.9–ALS.4.12, ALS.5a.2–ALS.5a.6, ALS.5b.4–ALS.5b.6, ALS.6.1–ALS.6.3; TauCetiRoadmap.KTheoryLowDegrees §11.6.
+Earlier layers 0–1; TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants §§1.2–1.3, 2.1–2.3, 3a.1 and 3b.1–3b.2; TauCetiRoadmap.GlobalGaloisDeformations §§3.3–3.7, 4.3–4.4, 5.1, 5.5–5.8 and 7.2–7.4; TauCetiRoadmap.LocalGaloisDeformationRings §§F.1–F.3, 1.6, 1.10, 1.13, 2.8, 2.10, 2.15–2.16, 2.21 and 2.33; ClassFieldTheory Layers 7 and 11 and Chebotarev Layer 10; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups Layers 4–6; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.0.7–ALS.0.10, ALS.1.1–ALS.1.8, ALS.2.2–ALS.2.4, ALS.3.3–ALS.3.9 and ALS.3.14, ALS.4.1 and ALS.4.9–ALS.4.12, ALS.5a.2–ALS.5a.6, ALS.5b.4–ALS.5b.6, ALS.6.1–ALS.6.3; TauCetiRoadmap.KTheoryLowDegrees §11.6.
 
 ## Layer 3: Taylor–Wiles level comparison
 
@@ -927,6 +927,26 @@ One route is to restrict the GLₙ block equivalence to representations with tri
 (CG18, §9.4, pp.419–424, especially the passage to GLₙ and the two spectral sequences; CG18 line 4897 and line 5097. CGH20, Theorem 3.2 and proof, pp.5–6; CGH20 line 210. KT17, §6.6, Lemma 6.25(4), statement p. 41 and proof pp. 41–42; KT17 lines 1904–1906 and 1931–1935.)
 
 *Needs:* §3.6; TauCetiRoadmap.CompletedCohomologyPartII §6.2 and gap:tame-place-fixed-exponent-descent (the PGLₙ tower); §0.4; TauCetiRoadmap.SmoothRepresentationsOfLocalGroups SR.5.3; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.6.2; TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants §§2.3 and 3a.1.
+
+### 3.9 Condition (5) of Conjecture B for n = 2 from the residual clause
+
+Let n = 2, p > 2, Q a set of Taylor–Wiles primes and m a maximal ideal of T at level K_∅(R) satisfying clause (i) of B^gal(∅, ψ, m) (§2.1), that is, m is of Galois type with residual representation r̄_m, and r̄_m ≅ r̄. No lift r_m as in clause (ii) of §2.1 is assumed. For x ∈ Q let α_x, β_x be the two distinct eigenvalues of r̄(Frob_x), with α_x the eigenvalue on ψ̄_x. Then for every a ≥ 1 the map (`lim_{k->infty}prod_{x in Q}(V_x - betaTilde_x)^{k!}`) ∘ pr^* , followed by the projection onto the m_Q-part, is an isomorphism H^*_ψ(Y, O/ϖᵃ)_m → `H^*_psi(Y_0(Q), O/varpi^a)_{m_Q}`; that is, B^tw(Q, ψ, m) holds. When clause (ii) also holds this is §3.5.
+
+N(x) ≡ 1 mod p and α_x ≠ β_x, so α_x ≢ ±1. Localizations, the selected ideal m_Q = (m^Q, V_x − α̃_x) and the coefficient transports are those of §3.5.
+
+A proof uses the following inputs and comparisons. The route of §3.5 applies without change, and each of its steps uses the Hecke eigenvalues at x only modulo m. Clause (i) at x ∉ S gives the characteristic polynomial X² − T_xX + N(x) of r̄_m(Frob_x) modulo m (`T_{x,2}` = 1 on PGL₂), so T_x ≡ α_x + β_x and α_xβ_x ≡ N(x) ≡ 1 modulo m. Hence the degeneracy Gram determinant (N(x)+1)² − T_x² of ArithmeticLocallySymmetricSpaces ALS.3.14 is congruent to −(α_x − β_x)², a unit, and the old summand splits off. A maximal ideal m′ ≠ m of T above m^abs differs from m only in T_x, so its old V_x-roots are not α_x. On the m̃-part `U_{x^2}` − 1 ≡ α_x² − 1 is a unit, so the localized Lyndon sequence of §3.4 (through §§3.1–3.3) kills the complementary summand. The induction on |Q| and the commuting projectors of §0.4 are those of §3.5. None of these steps uses a Hecke-valued representation.
+
+**Checks.**
+
+- For ψ = 1 and R = R(r̄), a maximal ideal m witnessing that r̄ is Serre modular of minimal level (§0.6) satisfies clause (i) by definition, so the statement applies to it although no lift over `T_m` is given.
+
+- For p = 7, N(x) = 29 and residual roots α_x = 2, β_x = 4, T_x ≡ 6 modulo m, and (N(x)+1)² − T_x² ≡ 2² − 6² ≡ 3 = −(2 − 4)² and α_x² − 1 ≡ 3 are units in 𝔽₇.
+
+- Residual roots 1, 1 give Gram determinant 2² − 2² = 0; the statement assumes distinct roots.
+
+(CG18, §9.3, Lemma 9.6 and proof, published pp. 416–418; CG18 line 4782.)
+
+*Needs:* §3.5; §2.1; §0.6; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.3.14; §3.1; §3.2; §3.3; §3.4; §2.4; §0.4.
 
 ### Examples
 
@@ -1182,7 +1202,7 @@ A proof uses the following inputs and comparisons. R^1_∞ = R^1_loc⟦x_1, …,
 
 Let m be a maximal ideal of T at level K_∅(R) at which B^gal and B^van hold for Q = ∅, ψ = 1, with r̄_m absolutely irreducible and r̄_m(`G_{F(zeta_p)}`) big. Fix ι : Q̄_p ≅ ℂ. If f : T_m → Q̄_p is an O-algebra map such that the f-eigenspace of `H^{q_0}(Y, Qbar_p)_m` is nonzero, then there is a cuspidal automorphic representation π of GL_n(𝔸_F) with trivial central character and trivial infinitesimal character at every archimedean place, with `(pi^infty)^{K_empty(R)}` ≠ 0, whose unnormalized Hecke eigenvalues are ι f(`T_{lambda,i}`) for every λ ∉ S.
 
-Boundary vanishing B^van(b) at m. Bigness of r̄_m(`G_{F(zeta_p)}`) (the big-subgroup condition of gap:cht-big-image), used to exclude residual eigensystems. Eisenstein (non-discrete) eigensystems of H^*(Y, ℂ) occur in boundary cohomology: requested from AutomorphicSpectralTheory §§5.12–5.14.
+Boundary vanishing B^van(b) at m. Bigness of r̄_m(`G_{F(zeta_p)}`) (the big-subgroup condition of ArithmeticGaloisRepresentations §7.14), used to exclude residual eigensystems. Eisenstein (non-discrete) eigensystems of H^*(Y, ℂ) occur in boundary cohomology: requested from AutomorphicSpectralTheory §§5.12–5.14.
 
 A proof uses the following inputs and comparisons. B^van(b) with coefficients E (universal coefficients from O/ϖᵃ) gives H^*(∂Y, E)_m = 0, so `H^{q_0}(Y, C)_m` consists of interior classes (ALS.4.1). The f-eigenclass is realized by an isobaric automorphic representation Π from a summand of the Franke–Schwermer decomposition (AutomorphicSpectralTheory §5.13; ALS.5b.4). If Π comes from a non-discrete (Eisenstein) contribution, its eigensystem occurs in H^*(∂Y, ℂ) (AutomorphicSpectralTheory §§5.12–5.14 and gap:proper-support-boundary-or-residual), contradicting the first step. If Π is residual, the Moeglin–Waldspurger classification (AutomorphicSpectralTheory §4.14a) gives Π = Speh(σ, k) with k ≥ 2. In the residual case, at every λ ∉ S with N(λ) ≡ 1 mod p the Hecke polynomial of Π_λ is a product `prod_{j<k}P_sigma(N(lambda)^{-j}cX)` whose roots reduce mod ϖ with multiplicity ≥ k; by Chebotarev (TauCetiRoadmap.Chebotarev Layer 10) every element of r̄_m(`G_{F(zeta_p)}`) is some r̄_m(Frob_λ) with N(λ) ≡ 1 mod p, contradicting bigness, which provides an element with a simple eigenvalue. Hence Π = π is cuspidal; trivial coefficients give trivial infinitesimal character, and π_∞ is tempered by Clozel's purity lemma (AutomorphicFormsOnReductiveGroups §5.5), consistent with degree q_0 (AutomorphicFormsOnReductiveGroups §5.3).
 
@@ -1196,7 +1216,7 @@ A proof uses the following inputs and comparisons. B^van(b) with coefficients E 
 
 (CG18, Theorem 5.16 and the sentence after it, published pp. 383–384; CG18 line 3497; CG18, §9.3, Conjecture B(4)(b), published p. 414; CG18 line 4706; CGH20, §3.1, proof of Lemma 3.1, arXiv p. 5; CGH20 line 199.)
 
-*Needs:* §2.1; §2.3; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.4.1; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.5b.4; TauCetiRoadmap.AutomorphicSpectralTheory §5.13; TauCetiRoadmap.AutomorphicSpectralTheory §§5.12–5.14 and gap:proper-support-boundary-or-residual; TauCetiRoadmap.AutomorphicSpectralTheory §4.14a; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups §5.5; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups §5.3; TauCetiRoadmap.Chebotarev Layer 10; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2 and 7.4 and gap:cht-big-image.
+*Needs:* §2.1; §2.3; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.4.1; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.5b.4; TauCetiRoadmap.AutomorphicSpectralTheory §5.13; TauCetiRoadmap.AutomorphicSpectralTheory §§5.12–5.14 and gap:proper-support-boundary-or-residual; TauCetiRoadmap.AutomorphicSpectralTheory §4.14a; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups §5.5; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups §5.3; TauCetiRoadmap.Chebotarev Layer 10; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2, 7.4 and 7.14.
 
 ### 5.7 The maximal ideal m from residual modularity
 
@@ -1270,11 +1290,13 @@ Over A=k[ε]/(ε²), M=k has annihilator (ε), radical annihilator (ε)=√0, an
 
 ### Dependencies
 
-Earlier layers 0–4; TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra §§1.12, 3.1–3.4, 3.10, 4.6, 6.1–6.8, 7.3, 7.6, 8.6 and 9.1–9.2; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.0.7–ALS.0.10, ALS.1.1–ALS.1.8, ALS.2.2–ALS.2.4, ALS.3.3–ALS.3.9 and ALS.3.14, ALS.4.1 and ALS.4.9–ALS.4.12, ALS.5a.2–ALS.5a.6, ALS.5b.4–ALS.5b.6, ALS.6.1–ALS.6.3; TauCetiRoadmap.AutomorphicSpectralTheory §§4.14a and 5.12–5.14; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups Layers 4–6; ClassFieldTheory Layers 7 and 11 and Chebotarev Layer 10; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2, 7.4 and 7.7–7.12; TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants §§1.2–1.3, 2.1–2.3, 3a.1 and 3b.1–3b.2; TauCetiRoadmap.PadicHodgeTheory §6.1.
+Earlier layers 0–4; TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra §§1.12, 3.1–3.4, 3.10, 4.6, 6.1–6.8, 7.3, 7.6, 8.6 and 9.1–9.2; TauCetiRoadmap.ArithmeticLocallySymmetricSpaces ALS.0.7–ALS.0.10, ALS.1.1–ALS.1.8, ALS.2.2–ALS.2.4, ALS.3.3–ALS.3.9 and ALS.3.14, ALS.4.1 and ALS.4.9–ALS.4.12, ALS.5a.2–ALS.5a.6, ALS.5b.4–ALS.5b.6, ALS.6.1–ALS.6.3; TauCetiRoadmap.AutomorphicSpectralTheory §§4.14a and 5.12–5.14; TauCetiRoadmap.AutomorphicFormsOnReductiveGroups Layers 4–6; ClassFieldTheory Layers 7 and 11 and Chebotarev Layer 10; TauCetiRoadmap.ArithmeticGaloisRepresentations §§7.2, 7.4, 7.7–7.12 and 7.14; TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants §§1.2–1.3, 2.1–2.3, 3a.1 and 3b.1–3b.2; TauCetiRoadmap.PadicHodgeTheory §6.1.
 
 ## Downstream consumers
 
 The near-faithfulness and smooth R=T conclusions supply conditional arbitrary-number-field arithmetic applications. The smooth case (§5.5), under the strengthened inertia–diamond hypothesis, together with the conditional PGLₙ comparison of §3.7 under its principal-series block hypothesis at every successive base level, supplies the corresponding inputs to the Betti-cohomology argument for adjoint Bloch–Kato Selmer vanishing in CGH20 Theorem 1.2. This use retains those additional hypotheses. The rank-two specializations of the strengthened hypothesis and of §3.5 serve conditional GL₂ automorphy lifting over number fields of positive defect, at minimal and at nonminimal level. These applications consume this roadmap; none of them is an input to any layer.
+
+GL2ModularityLiftingPartII §5.2 uses §3.9 for its Bianchi selected-root comparison.
 
 ## Scope and ownership
 
@@ -1316,7 +1338,7 @@ Consume §1.E.0 for perfect module complexes and their closure under retracts, s
 
 Consume §§0.1–0.3 and 1.1 for coherent level systems and the fixed-exponent smooth colimit, and §6.2 for continuous fixed-exponent descent in its p-level setting. The tame-place version required in §§3.6–3.7 is the following contract; ALS.6.2 remains its finite-cover input. Its §3.8 forms colimits at varying tame level only at neat levels and identifies level invariants only for compact opens of pro-order invertible in O; at a place x with N(x) ≡ 1 mod p the order of PGLₙ(k_x) is divisible by N(x)² − 1, hence by p, so a hyperspecial subgroup at x has pro-order divisible by p and derived continuous invariants replace invariants.
 
-What CompletedCohomologyPartII must provide (gap:tame-place-fixed-exponent-descent): Extend fixed-exponent descent of §6.2 to x∤p for GLₙ and PGLₙ arithmetic groupoid level systems with fixed level and local system away from x: for each b≥1 construct the discrete smooth pullback colimit Mʲ_b=colim_t Hʲ(Z(xᵗ),O(ψ)⊗O/ϖᵇ), using principal x-levels cofinal inside each hyperspecial or line-parahoric U, and convergent first-quadrant spectral sequences Hⁱ_cts(U,Mʲ_b)⇒Hⁱ⁺ʲ(Z(U),O(ψ)⊗O/ϖᵇ), natural for the hyperspecial-to-parahoric comparison, coefficient maps, away-from-x Hecke operators and localization; prove the required regular-cover or groupoid descent comparisons retaining all arithmetic stabilizers rather than assuming faithful deck quotients.
+What CompletedCohomologyPartII must provide (gap:tame-place-fixed-exponent-descent): Extend fixed-exponent descent of §6.2 to x∤p for GLₙ and PGLₙ arithmetic groupoid level systems with fixed level and local system away from x: for each b≥1 construct the discrete smooth pullback colimit Mʲ_b=colim_t Hʲ(Z(xᵗ),O(ψ)⊗O/ϖᵇ), using principal x-levels cofinal inside each hyperspecial or line-parahoric U, and convergent first-quadrant spectral sequences Hⁱ_cts(U,Mʲ_b)⇒Hⁱ⁺ʲ(Z(U),O(ψ)⊗O/ϖᵇ), natural for the hyperspecial-to-parahoric comparison, coefficient maps, away-from-x Hecke operators and localization; prove the required regular-cover or groupoid descent comparisons retaining all arithmetic stabilizers rather than assuming faithful deck quotients. CompletedCohomologyPartII §6.8 states the fixed-exponent colimit at a place x∤p with its convergent spectral sequence, retaining all arithmetic stabilizers, its naturality for coefficient maps at one exponent and for restriction and pullback from hyperspecial to parahoric level, and its equivariance for Hecke operators away from x with localization at a maximal ideal of their algebra; this contract is for the rest: compatibility with the parahoric Hecke operator at x and its projector, coefficient maps between different exponents, and the quotients by the identity component at infinity when the group at infinity is disconnected.
 
 ### From TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants
 
@@ -1328,7 +1350,7 @@ What IntegralHeckeAndGaloisDeterminants must provide (gap:simultaneous-orbifold-
 
 Consume §§F.1–F.3 for strict deformation and local-problem carriers, §§1.6 and 1.13 for the Fontaine–Laffaille condition and its smooth dimension, applied to the dual lift (§1.6 realizes a labelled jump i with Hodge–Tate weight −i, so the positive-weight problem of §1.2 is the image of the §1.6 problem under r ↦ r^∨), §1.10 for fixed determinant, §§2.8 and 2.21 for minimal regular-unipotent ramification, §2.15 for literal character-polynomial quotients and their components, and §2.16 for the fixed-determinant two-scalar Taylor–Wiles condition and tangent contribution 1 when residual Frobenius is semisimple; §2.23 instead requires an unramified complementary block and is not this condition. In §2.15 the generic component statements concern characteristic-zero minimal primes; they do not imply coefficient flatness of the literal quotient. Determinant fixing uses p∤n and the unramified n-th-root twist.
 
-What LocalGaloisDeformationRings must provide (gap:nonsemisimple-two-scalar-taylor-wiles): For ℓ≠p, p>n≥2, residue norm q≡1 modulo p, an arbitrary unramified rank-n residual representation with a specified simple generalized Frobenius eigenline and its complementary generalized eigenspaces, and an unramified determinant ξ lifting the residual determinant, extend the two-scalar condition of §2.16 without semisimplicity: construct its framed representing quotient and coefficient-natural block projectors, scalar inertia characters θ on the line and η on the complement with θηⁿ⁻¹=1 and θ^(q−1)=η^(q−1)=1, prove dim L−h⁰(ad⁰r̄)=1, and identify augmentation of its inertia group-algebra map with the fixed-determinant unramified local problem.
+Consume §2.33 for the two-scalar condition of §2.16 without semisimplicity: for ℓ≠p, p>n≥2, residue norm q≡1 modulo p, an arbitrary unramified rank-n residual representation with a specified simple generalized Frobenius eigenline and its complementary generalized eigenspaces, and an unramified determinant ξ lifting the residual determinant, its framed representing quotient and coefficient-natural block projectors, scalar inertia characters θ on the line and η on the complement with θηⁿ⁻¹=1 and θ^(q−1)=η^(q−1)=1, dim L−h⁰(ad⁰r̄)=1, and the identification of augmentation of its inertia group-algebra map with the fixed-determinant unramified local problem.
 
 ### From TauCetiRoadmap.GlobalGaloisDeformations
 
@@ -1340,7 +1362,7 @@ What GlobalGaloisDeformations must provide (gap:big-image-rank-n-taylor-wiles): 
 
 Consume §§7.2 and 7.4 for adjoints, trace pairing and balanced real involutions, and §§7.7–7.12 for image conditions without identifying big, adequate and enormous. The big-image predicate used here is the simple-eigenvalue detector condition, not the rank-two SL₂ containment condition.
 
-What ArithmeticGaloisRepresentations must provide (gap:cht-big-image): Define the big-subgroup condition for finite H⊂GLₙ(k) by absence of p-power quotients, vanishing H⁰(H,ad⁰)=H¹(H,ad⁰)=0 and the nonzero simple-eigenprojector trace detector on every irreducible submodule of End(kⁿ), and prove coefficient-extension invariance and existence of a simple eigenvalue.
+Consume §7.14 for the big-subgroup condition for finite H⊂GLₙ(k), defined by absence of p-power quotients, vanishing H⁰(H,ad⁰)=H¹(H,ad⁰)=0 and the nonzero simple-eigenprojector trace detector, for simple eigenvalues in k, on every irreducible submodule of End(kⁿ), with its invariance under enlarging the coefficient field and the existence of a simple eigenvalue.
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality
 

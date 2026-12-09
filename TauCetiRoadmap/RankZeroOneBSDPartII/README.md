@@ -515,7 +515,7 @@ What EllipticCurves must provide (gap:eisenstein-local-dictionary): For a fixed 
 
 EllipticCurveModularity Layers R29.3–R29.6 supply the rational newform, exact conductor and all Euler factors, modular parametrization, summability, continuation and functional equation. ModularForms Layer 7 supplies the arithmetic newform L-function and its analytic identities. These fix the actual L-function, not an arbitrarily specified germ near 1.
 
-What EllipticCurveModularity must provide (gap:quadratic-analytic-factorization): Identify the continued quadratic base-change L-function with the product of the two actual rational elliptic twist L-functions, including all bad Euler factors, finite central orders and the split-level imaginary-quadratic root sign −1.
+What EllipticCurveModularity must provide (gap:quadratic-analytic-factorization): Identify the continued quadratic base-change L-function with the product of the two actual rational elliptic twist L-functions, including all bad Euler factors, finite central orders and the split-level imaginary-quadratic root sign −1. EllipticCurveModularity R29.6 “Quadratic base change factorization” states the factorization of the base-change L-function with all its Euler factors, and finite additive central orders; this contract is for the rest: the root sign −1 for an imaginary quadratic field in which every prime dividing the conductor splits.
 
 ### From TauCetiRoadmap.SelmerIwasawaCohomology
 

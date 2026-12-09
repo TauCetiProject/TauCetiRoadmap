@@ -513,6 +513,38 @@ Euler–Poincaré); ArithmeticGaloisRepresentations §3.1 (breaks and Swan condu
 with finite wild image); McKaySkewGroup §0.1 (the binary tetrahedral and octahedral models) and
 §0.2 (classification and conjugacy of finite subgroups of `SL₂(ℂ)` and of `SO₃`).
 
+### 1.7 Frobenius slopes of the Kloosterman sheaves
+
+**Theorem.** Let `r ≥ 2`, `p` prime, `ℓ ≠ p`, `ψ` a nontrivial additive character of `𝔽_p`, `𝔽_q` a
+finite extension of `𝔽_p`, and `a` a closed point of `𝔾_{m,𝔽_q}` of degree `d`, with residue field
+`𝔽_{q^d}`. The characteristic polynomial of geometric Frobenius at `a` on `Kl_r` has coefficients in
+`ℚ(ζ_p)`, since its power sums are `(−1)^{r−1}` times the raw Kloosterman sums of `a` over the
+extensions of `𝔽_{q^d}` (§1.1). Let `v` be any valuation of the algebraic closure of `ℚ` in `ℚ̄_ℓ`
+lying above `p`, normalized by `v(q^d) = 1`. Then the Frobenius eigenvalues of `Kl_r` at `a` have
+valuations `0, 1, …, r − 1`, each once, and those of the weight-zero sheaf `Kl_r⁰` have valuations
+`−(r − 1)/2, −(r − 3)/2, …, (r − 1)/2`, each once. There is no condition relating `p` and `r`
+(Sperber, Theorem (2.35), for `p > r + 2`; Wan93, by the boundary decomposition, in general).
+
+*Proof sketch.* The theorem is not derived from the sections above; it rests on the two cited
+results. The two forms are equivalent because `χ_c` of §1.1 takes the value `c^{−dm(r−1)}` at the
+Frobenius of `a` when `q = p^m`, and `v(c^{dm}) = 1/2` since `c² = p` and `v(p^{dm}) = 1`. The
+valuations do not depend on the choice of `v`, because `p` has a single prime above it in `ℚ(ζ_p)`.
+
+**Checks.**
+
+- Rank two over `𝔽₂` at `a = 1`: the characteristic polynomial `1 + T + 2T²` of §1.2 has coefficient
+  valuations `0, 0, 1`, so its reciprocal roots have valuations `0` and `1`, and those of `Kl₂⁰`
+  are `−1/2, 1/2`.
+- Rank two over `𝔽₃`: `Kl₂(1) = −1` and `Kl₂(2) = 2` (§0.2) give `1 − T + 3T²` and `1 + 2T + 3T²`,
+  both with slopes `0, 1`. In particular every rank-two Kloosterman sum is a `p`-adic unit.
+- Rank three at `p = 3`, where `p > r + 2` fails: over `𝔽₃` at `a = 1` the solutions of `xyz = 1` are
+  `(1, 1, 1)` and the three permutations of `(1, 2, 2)`, so the trace is `ψ(0) + 3ψ(2) = 1 + 3ψ(2)`, a
+  `3`-adic unit, as slopes `0, 1, 2` require; and `Kl₃⁰ = Kl₃(1)` has slopes `−1, 0, 1`.
+- The slopes add up to `r(r − 1)/2` for `Kl_r` and to `0` for `Kl_r⁰`; in rank two this is
+  `v(αβ) = v(q) = 1`.
+
+*Needs:* §1.1; §0.2; §1.2 (the last two for the Checks); CongruenceSpectralGap §4.2b (`Kl_r`).
+
 ### Examples
 
 - `Z₅(2; T) = 1 − 5T + 68T² − 64T³ = (1 − T)(1 − 4T + 64T²)`; the quadratic factor has
@@ -2027,7 +2059,7 @@ PotentialModularityAndCompatibleSystems §§1.5–1.6. For `k = 1, 2, 4` the sys
 *Proof sketch.* Weak compatibility at almost all primes comes from §§4.5 and 8.2. The good-prime part
 of §9.1 gives the de Rham and crystalline properties and identifies the Hodge–Tate multiset; the
 supplier PadicHodgeTheory §3.2 uses the opposite sign, and its weights are negated. The pairing of
-§7.4 passes to the semisimplification by the supplier contract gap:semisimplification-similitude-form
+§7.4 passes to the semisimplification by ArithmeticGaloisRepresentations §1.15
 with `g* = χ_cyc(g)^{−k−1}g⁻¹`. Check the sign of the multiplier at complex conjugation in both
 parities against the polarization of ArithmeticGaloisRepresentations §7.4.
 
@@ -2039,7 +2071,7 @@ parities against the polarization of ArithmeticGaloisRepresentations §7.4.
 - Weak compatibility alone does not determine the Euler factor at `2` for even `k`.
 
 *Needs:* §§4.5, 6.6, 7.4, 8.2–8.4, 9.1; PotentialModularityAndCompatibleSystems §§1.1, 1.5–1.6;
-ArithmeticGaloisRepresentations §§1.7, 7.4 and gap:semisimplification-similitude-form; PadicHodgeTheory
+ArithmeticGaloisRepresentations §§1.7, 1.15, 7.4; PadicHodgeTheory
 §3.2.
 
 ### Examples
@@ -2425,6 +2457,8 @@ NoncommutativeAndEquivariantIwasawa, FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
 - KloostermanSheavesAndBesselIsocrystals consumes Layers 1 and 2 in every rank: the normalized
   sheaves, the monodromy table and the Bessel sign dictionary.
+- KloostermanSheavesAndBesselIsocrystals §11.3 uses the Frobenius slopes of §1.7 for everywhere
+  ordinarity in types `A` and `C`.
 - Any roadmap on Bessel moments and special values of `L_k(s)` consumes the motives of Layer 4, the
   Hodge numbers of Layer 6 and the functional equations of Layer 11.
 
@@ -2902,12 +2936,11 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
   with the same local `L`-factor), §2.7 (local constants and their invariance under the same
   filtration), §3.3 (`a(r, N) = Sw(r) + dim V − dim (ker N)^{r(I)}`), §5.3 (recognition by Frobenius
   polynomials on a set of density one), §7.4 (polarized representations and their sign).
-- What ArithmeticGaloisRepresentations must provide (gap:semisimplification-similitude-form): for a
-  field `E` of characteristic zero, an `E`-algebra `A` with an `E`-linear anti-involution `*`, and a
-  finite-dimensional `A`-module with a nondegenerate `*`-compatible bilinear form that is symmetric or
-  alternating, the semisimplification carries a nondegenerate `*`-compatible form of the same type;
-  applied to `E[G_ℚ]` with `g* = χ_cyc(g)^{−k−1}g⁻¹` (Serre-orthogonal, Theorem 4.2.1 and
-  Lemma 4.2.4, pp. 9–10).
+- §1.15 (forms on semisimplifications): for a field `E` of characteristic zero, an `E`-algebra `A`
+  with an `E`-linear anti-involution `*`, and a finite-dimensional `A`-module with a nondegenerate
+  `*`-compatible bilinear form that is symmetric or alternating, the semisimplification carries a
+  nondegenerate `*`-compatible form of the same type; applied to `E[G_ℚ]` with
+  `g* = χ_cyc(g)^{−k−1}g⁻¹` (Serre-orthogonal, Theorem 4.2.1 and Lemma 4.2.4, pp. 9–10).
 
 ### From TauCetiRoadmap.CohomologyComparisons and PadicHodgeTheory
 
@@ -2971,3 +3004,7 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
   §§4.3.1–4.3.4, pp. 36–39. All page numbers refer to the arXiv v2 pagination.
 - **Haessig-Hecke.** C. D. Haessig, *Kloosterman sums and Hecke polynomials in characteristics 2 and
   3*, arXiv:2012.00570v1 (2020), Theorem 1.1, p. 1, with Theorem 4.1, p. 5.
+- **Sperber.** S. Sperber, *Congruence properties of the hyper-Kloosterman sum*, Compositio Math. 40
+  (1980), 3–33.
+- **Wan93.** D. Wan, *Newton polygons of zeta functions and L functions*, Ann. of Math. 137 (1993),
+  247–293.
