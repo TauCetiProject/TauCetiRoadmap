@@ -2006,8 +2006,8 @@ quaternion class). The multiplicative form `∏_v (a,b)_v = 1`, for the norm-equ
 (Milne, *Class Field Theory*, V Example 5.4, p. 179), is Tau Ceti's
 `TauCeti.hilbertSymbol_productFormula`, derived from `hilbertProductFormula` through the placewise
 comparisons
-`TauCeti.hilbertSymbol_unitAtFinitePlace_eq_hilbertSign` and
-`TauCeti.hilbertSymbol_unitAtRealPlace_eq_hilbertSign`; `QuadraticFormInvariants` consumes these
+`TauCeti.hilbertSymbol_unitAtFinitePlace_eq_neg_one_uzpow` and
+`TauCeti.hilbertSymbol_unitAtRealPlace_eq_neg_one_uzpow`; `QuadraticFormInvariants` consumes these
 comparisons and the product formula.
 
 Quadratic reciprocity for `ℚ` is Mathlib's `legendreSym.quadratic_reciprocity`, and is not a
@@ -2422,8 +2422,9 @@ named in Downstream consumers above take from this one.
   Hilbert symbols. The agreement of the norm-equation symbol with Tau Ceti's cohomological
   `localSymbol` and with the Hilbert invariants `finiteHilbertInvariantAt` and
   `infiniteHilbertInvariantAt` (Layers 5 and 14) is proved in Tau Ceti, as
-  `TauCeti.hilbertSymbol_eq_cohomological`, `TauCeti.hilbertSymbol_unitAtFinitePlace_eq_hilbertSign`
-  and `TauCeti.hilbertSymbol_unitAtRealPlace_eq_hilbertSign`, and so is the sign form of the
+  `TauCeti.hilbertSymbol_eq_cohomological`,
+  `TauCeti.hilbertSymbol_unitAtFinitePlace_eq_neg_one_uzpow` and
+  `TauCeti.hilbertSymbol_unitAtRealPlace_eq_neg_one_uzpow`, and so is the sign form of the
   product formula, `TauCeti.hilbertSymbol_productFormula`, derived from `hilbertProductFormula`;
   QuadraticFormInvariants consumes these comparisons, under its own names where it re-exports
   them, and does not prove them a second time.
