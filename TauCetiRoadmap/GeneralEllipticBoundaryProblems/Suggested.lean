@@ -36,8 +36,8 @@ coefficients, for scalar operators (§1.1); Bitsadze's
 operator (§1.1's Checks and §1.3); the oblique derivative problem for the Laplacian and the
 boundary pairs for the biharmonic operator (§1.3); the kernels of the oblique problem on the disc
 for `β = e₁` and for `b = z^w`, `w ≥ 1` (§5.3's Checks); and parameter ellipticity
-(`IsParameterEllipticOn`) with its consequence at `λ = 0` (§6.1), and the Dirichlet, oblique and
-tangential problems (§6.1's Checks).
+(`IsParameterEllipticOn`, §6.1) with the Dirichlet, oblique and tangential problems (§6.1's
+Checks).
 
 Partial forms. `isBoundedHalfLineSolution_iff`,
 `exists_linearIndependent_isBoundedHalfLineSolution`, `IsLopatinskiiShapiroAt.upperRootCount_eq`,
@@ -65,6 +65,7 @@ Stated in the README only, each for the reason given:
   kernel dimension `2 − 2w` for `w ≤ 0`: they need the realizations `𝒜_{l,p}` and `𝒜_{l,α}`
   between those spaces;
 - the extra variable and the invariance of §6.1: they need symbols in `d + 1` variables;
+- §6.1's consequence at `λ = 0`: for `IsParameterEllipticOn` it is the second clause at `z = 0`;
 - §6.2's estimate, solvability, index and sectoriality: they need the realizations with a parameter
   and the operator `A_B` on `Lᵖ(Ω)^N`;
 - Layer 7: it needs real-analytic boundaries and charts;
@@ -294,13 +295,6 @@ by `P ξ′ = L°(ξ′ + nτ)` and `Q h ξ′ = B°_h(ξ′ + nτ)`: `L°(ξ) �
 def IsParameterEllipticOn {ι : Type*} (P : E → ℂ[X]) (Q : ι → E → ℂ[X]) (S : Set ℂ) : Prop :=
   (∀ ξ' : E, ∀ τ : ℝ, ∀ z ∈ S, (ξ' ≠ 0 ∨ τ ≠ 0 ∨ z ≠ 0) → (P ξ' - C z).eval (τ : ℂ) ≠ 0) ∧
     ∀ ξ' : E, ∀ z ∈ S, (ξ' ≠ 0 ∨ z ≠ 0) → IsLopatinskiiShapiroAt (P ξ' - C z) fun h ↦ Q h ξ'
-
-/-- §6.1: parameter ellipticity in a set containing `0` gives the Lopatinskii–Shapiro condition
-at every `ξ′ ≠ 0` (take `λ = 0`). -/
-theorem IsParameterEllipticOn.isLopatinskiiShapiroAt {ι : Type*} {P : E → ℂ[X]}
-    {Q : ι → E → ℂ[X]} {S : Set ℂ} (hP : IsParameterEllipticOn P Q S) (h0 : 0 ∈ S) {ξ' : E}
-    (hξ' : ξ' ≠ 0) : IsLopatinskiiShapiroAt (P ξ') fun h ↦ Q h ξ' := by
-  sorry
 
 /-- §6.1's Checks: the Dirichlet problem for `−Δ` is parameter-elliptic in every `S` that misses
 the positive reals. -/

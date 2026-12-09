@@ -14,11 +14,10 @@ systems with general boundary operators on bounded smooth domains.
 It extends the scalar second-order theory of [PDE](../PDE/README.md), the Dirichlet problem in
 `C^{2,α}` and `W^{2,p}`, the maximum principle and the Hopf lemma, to systems and general boundary
 conditions, and gives PDE's weak Neumann problems their regularity up to the boundary.
-[FunctionSpacesOnDomainsAndBoundaries](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4808)
-supplies the domains, the boundary spaces in which the data live, and the traces with their right
-inverses. [EllipticSystemsAndElasticity](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4802)
-supplies the Legendre–Hadamard condition, the weak displacement and traction problems and the weak
-Stokes problem, which this roadmap carries to `W^{2,p}` and `C^{2,α}` up to the boundary.
+FunctionSpacesOnDomainsAndBoundaries supplies the domains, the boundary spaces in which the data
+live, and the traces with their right inverses. EllipticSystemsAndElasticity supplies the
+Legendre–Hadamard condition, the weak displacement and traction problems and the weak Stokes
+problem, which this roadmap carries to `W^{2,p}` and `C^{2,α}` up to the boundary.
 [RiemannianGeometry](../RiemannianGeometry/README.md) supplies the domains in a manifold and the
 Sobolev spaces on them that Layer 11 uses.
 
@@ -159,7 +158,9 @@ at `x` when, for every pair of linearly independent real vectors `ξ, ζ`, the p
   pairs `(ξ, ζ)` of linearly independent vectors form a connected set containing `(ξ, ζ)` and
   `(−ξ, ζ)`, and `det L°(−ξ + τζ) = det L°(ξ − τζ)` maps the roots `τ` to `−τ`, so
   `m⁺(−ξ, ζ) = m⁻(ξ, ζ)` and `m⁺ = m⁻ = m` (`two_mul_upperRootCount_of_three_le` states the scalar
-  case).
+  case). In the plane it fails: Bitsadze's operator `∂_z̄²` of the Checks is elliptic and not
+  properly elliptic (`eval_bitsadzeNormalSymbol_ne_zero` and `upperRootCount_bitsadzeNormalSymbol`,
+  with `bitsadzeNormalSymbol` its symbol).
 - **Real coefficients.** If the coefficients of the `L_ij` written with `∂^γ` are real, `det L°(ξ)`
   is `(−1)^m` times a real polynomial, its roots in `τ` come in conjugate pairs, and the system is
   properly elliptic in every dimension (`two_mul_upperRootCount_of_im_coeff_eq_zero` states the
@@ -181,11 +182,9 @@ Mathlib `Polynomial.roots` and `Matrix.det`.
 - Bitsadze's operator `∂_z̄² = −(D_x + iD_y)²/4` on `ℝ² = ℂ` (Bitsadze 1948), with `t = y`, has
   symbol `−(ξ + iτ)²/4`. It is elliptic, since `ξ + iτ ≠ 0` for real `(ξ, τ) ≠ 0`. The double root
   `τ = iξ` lies in the upper half-plane for `ξ > 0` and in the lower one for `ξ < 0`, so `m⁺` is `2`
-  or `0` and never `1`: the operator is not properly elliptic (`eval_bitsadzeNormalSymbol_ne_zero`
-  and `upperRootCount_bitsadzeNormalSymbol` in `Suggested.lean`, with `bitsadzeNormalSymbol` the
-  symbol `(τ − iξ)²/4 = −(ξ + iτ)²/4`). Its real `2 × 2` form acting on `(Re u, Im u)` has
-  determinant `(ξ + iτ)²(ξ − iτ)²/16`, with the roots `iξ` and `−iξ`, each double: it is properly
-  elliptic with `m = 2`, as the real-coefficient bullet says.
+  or `0` and never `1`: the operator is not properly elliptic. Its real `2 × 2` form acting on
+  `(Re u, Im u)` has determinant `(ξ + iτ)²(ξ − iτ)²/16`, with the roots `iξ` and `−iξ`, each
+  double: it is properly elliptic with `m = 2`, as the real-coefficient bullet says.
 - The Cauchy–Riemann system `(∂_x u − ∂_y v, ∂_y u + ∂_x v)` on the half-plane `y > 0`, with the
   normal variable `t = y`, `s = (0, 0)` and `t = (1, 1)`, has
   `det L°(ξ) = −|ξ|²`: elliptic with `m = 1`, so it takes one real boundary condition.
@@ -201,7 +200,7 @@ freeze the coefficients at `x`. For a tangential `ξ′ ≠ 0` (`⟨ξ′, n⟩ 
 of solutions `v : ℝ → ℂ^N` of `L°(ξ′ + nD_t)v = 0` that are bounded on `[0, ∞)`. The pair `(L, B)`
 satisfies the **Lopatinskii–Shapiro condition** at `x` (Lopatinskii 1953; Shapiro 1953) when, for
 every tangential `ξ′ ≠ 0`, the map `v ↦ (B°_h(ξ′ + nD_t)v(0))_h` is a bijection `M⁺(ξ′) → ℂ^m`
-(Agmon–Douglis–Nirenberg 1964, Section 1; Wloka–Rowley–Lawruk, Chapter 2). Prove:
+(Agmon–Douglis–Nirenberg 1964, Section 1; Wloka–Rowley–Lawruk, Chapters 9 and 10). Prove:
 
 - **Dimension.** If `L` is elliptic at `x`, `M⁺(ξ′)` consists of vector exponential polynomials
   `Σ p_k(t)e^{iτ_kt}` over the roots `τ_k` of `det L°(ξ′ + τn)` with `Im τ_k > 0`, and its
@@ -388,8 +387,8 @@ Layer 1; Mathlib's Fourier transform on Schwartz space and on tempered distribut
 ### 3.1 The half-space
 
 For constant `(L°, B°)` satisfying the Lopatinskii–Shapiro condition, `0 < α < 1` and an integer
-`l ≥ l₀ = max(0, max_h r_h + 1)`, prove (Agmon–Douglis–Nirenberg 1959, Part I; 1964,
-Section 9):
+`l ≥ l₀ = max(0, max_h r_h + 1)`, prove (Agmon–Douglis–Nirenberg 1964, Section 9, and the 1959
+paper for one equation):
 
 - **Singular integrals in Hölder spaces.** A Fourier multiplier homogeneous of degree `0` and
   smooth away from `0` is a constant multiple of the identity plus an operator `T` with a kernel
@@ -481,8 +480,8 @@ Hölder spaces.
 ### 4.1 The half-space
 
 For constant `(L°, B°)` satisfying the Lopatinskii–Shapiro condition, `1 < p < ∞` and `l ≥ l₀`,
-prove (Agmon–Douglis–Nirenberg 1959, Part II; 1964, Section 10): for `u_j ∈ W^{l+t_j,p}` with
-compact support in the closed half-space,
+prove (Agmon–Douglis–Nirenberg 1964, Section 10, and the 1959 paper for one equation): for
+`u_j ∈ W^{l+t_j,p}` with compact support in the closed half-space,
 
     Σ_j ‖∇^{l+t_j}u_j‖_{L^p(ℝ^d_+)} ≤ C(Σ_i ‖∇^{l−s_i}L°_iu‖_{L^p(ℝ^d_+)} + Σ_h
     |B°_hu|_{l−r_h,p}),
@@ -585,8 +584,7 @@ Let `(L, B)` satisfy the hypotheses of §4.2 for `(l, p)` and write
     𝒜_{l,p} : Π_j W^{l+t_j,p}(Ω) → Π_i W^{l−s_i,p}(Ω) × Π_h W^{l−r_h−1/p,p}(∂Ω),   u ↦ (Lu, Bu),
 
 and, under the hypotheses of §3.2 for `(l, α)`, `𝒜_{l,α}` for the same map between the Hölder
-spaces of §3.2. Prove (Agranovich–Vishik,
-Section 2; Wloka–Rowley–Lawruk, Chapters 2 and 4):
+spaces of §3.2. Prove (Wloka–Rowley–Lawruk, Chapters 9 and 11):
 
 - **Fredholm property.** `𝒜_{l,p}` and `𝒜_{l,α}` are Fredholm. Route: §4.2's estimate and the
   compactness of `W^{l+t_j,p}(Ω) → Lᵖ(Ω)` give a finite-dimensional kernel and a closed range (a
@@ -671,7 +669,10 @@ counterclockwise. Prove (Wendland, Chapter 4; Gilbarg–Trudinger, §6.7, for `�
   `C^{0,α}(D̄) × C^{1,α}(∂D)`, and from `W^{2,p}(D)` to `Lᵖ(D) × W^{1−1/p,p}(∂D)` for `1 < p < ∞`.
 - For `b(z) = z^w` on `∂D`: if `w ≥ 1` the kernel is the constants and the range has codimension
   `2w − 1`; if `w ≤ 0` the map is onto and the kernel has dimension `2 − 2w`; for `w = 0` and
-  `β = e₁` the kernel is spanned by `1` and `y`.
+  `β = e₁` the kernel is spanned by `1` and `y`. For `C²` functions,
+  `apply_eq_apply_zero_of_laplacian_eq_zero` and `exists_eq_add_mul_im_of_laplacian_eq_zero` state
+  that the kernel lies in the constants for `w ≥ 1` and in the span of `1` and `y` for `w = 0`,
+  `β = e₁`.
 
 Route: §1.3 gives the Lopatinskii–Shapiro condition, since `d = 2` and `β ≠ 0`, so §5.1 applies.
 Lifting `b z^{−w}/|b|`, which has winding number `0`, through the covering `exp : ℂ → ℂ ∖ {0}`
@@ -699,8 +700,8 @@ total index is `1 + (1 − 2w) = 2 − 2w`. For `b = z^w` and `f = Σ_{n≥0} a_
 `j < 0`. For `w ≥ 1` this forces `f = 0`, so the kernel is the constants and the range has
 codimension `1 − (2 − 2w) = 2w − 1`. For `w ≤ 0` it leaves `a_0, …, a_{−w−1}` free and `a_{−w}`
 imaginary, so the kernel, with the constants, has dimension `2 − 2w`, the index, and the map is
-onto. Tau Ceti realises the index of `∂_z̄` on `C^{1,α}` for `k ≥ −1`, that is
-`w ≤ 0`, from revision `080be2c79d1` on (`TauCeti.index_rotatingLineConjWirtingerDerivL`).
+onto. The pinned Tau Ceti does not state this index; Tau Ceti proves it after the pin, on `C^{1,α}`
+for `k ≥ −1`, that is `w ≤ 0`.
 
 *Needs:* §1.3, §5.1, §5.2; PDE §5.6 and §5.7 (the Dirichlet problem in `C^{2,α}` and in
 `W^{2,p}`); PseudoholomorphicCurveAnalysis §6.1 and §7.2 (the Sobolev spaces with boundary values in
@@ -714,13 +715,10 @@ FunctionSpacesOnDomainsAndBoundaries §5.3 (changes of variables); Tau Ceti
 - Fourier series: for `b = z^w` and harmonic `u = Re Σ_{n≥0} c_n zⁿ` (`c_0` real),
   `β · ∇u = Re Σ_{n≥1} n c_n e^{i(n−1+w)θ}` on `∂D`. For `w ≥ 1` no frequency below `w` occurs, so
   the range misses the constants and `cos jθ`, `sin jθ` for `1 ≤ j ≤ w − 1`, `2w − 1` dimensions,
-  and the kernel is the constants: index `1 − (2w − 1) = 2 − 2w`
-  (`apply_eq_apply_zero_of_laplacian_eq_zero` states that the kernel lies in the constants, for
-  `C²` functions). On truncated series for `w = −2, …, 3` the kernel and cokernel dimensions give
-  the indices `6, 4, 2, 0, −2, −4`.
+  and the kernel is the constants: index `1 − (2w − 1) = 2 − 2w`. On truncated series for
+  `w = −2, …, 3` the kernel and cokernel dimensions give the indices `6, 4, 2, 0, −2, −4`.
 - `w = 0`, `β = e₁`: `u_x` is harmonic and vanishes on `∂D`, so `u_x = 0` and `u` is a harmonic
-  function of `y` alone, `a + cy` (`exists_eq_add_mul_im_of_laplacian_eq_zero` states this
-  inclusion, for `C²` functions; the other inclusion is immediate).
+  function of `y` alone, `a + cy`.
 - The family `b_σ = (1 − σ)z + σ` of §5.2's Checks has winding number `1` for `σ < 1/2` and `0` for
   `σ > 1/2`, so the index jumps from `0` to `2` at `σ = 1/2`, where the condition fails.
 - `w = 1`: the Neumann field `b = z` and the tangential field `b = iz` both give index `0`. For the
@@ -746,16 +744,20 @@ operators of order `2q` and the second-order systems of EllipticSystemsAndElasti
 `λ ∈ S` with `(ξ, λ) ≠ (0, 0)`. At boundary points it is also required that, for tangential `ξ′` and
 `λ ∈ S` with `(ξ′, λ) ≠ (0, 0)`, the map `v ↦ B°(x, ξ′ + nD_t)v(0)` is a bijection from the bounded
 solutions of `(L°(x, ξ′ + nD_t) − λ)v = 0` on `[0, ∞)` onto `ℂ^m` (Agmon 1962, Section 2;
-Agranovich–Vishik, Section 1; `IsParameterEllipticOn` in `Suggested.lean` for scalar problems with
-constant coefficients). Prove:
+Agranovich–Vishik, Section 4, Conditions I and II, with their model forms in Sections 2 and 3;
+`IsParameterEllipticOn` in `Suggested.lean` for scalar problems with constant coefficients). Prove:
 
 - **Extra variable.** Parameter-ellipticity on the ray `arg λ = θ` is equivalent to ellipticity
   and the Lopatinskii–Shapiro condition for `L(x, D_x) − e^{iθ}D_s^{2q}` on `Ω × ℝ`, in `d + 1`
   variables, with the boundary operators `B`: substitute `λ = e^{iθ}η^{2q}` for the dual variable
   `η` of `s` (Agmon 1962, Section 2).
 - Parameter-ellipticity in `S` at every point of `Ω̄` implies the Lopatinskii–Shapiro condition
-  (take `λ = 0`; `IsParameterEllipticOn.isLopatinskiiShapiroAt`), and is preserved by the changes of
-  variables and of `B` of §1.2.
+  (take `λ = 0`), and is preserved by the changes of variables and of `B` of §1.2.
+- **Examples.** For `−Δ` and a closed sector `S` with `S ∩ (0, ∞) = ∅`, the Dirichlet problem and
+  the Neumann, Robin and oblique problems with `⟨β, n⟩ ≠ 0` are parameter-elliptic in `S`, and the
+  tangential problem in the plane is parameter-elliptic in no sector
+  (`isParameterEllipticOn_dirichlet` and `isParameterEllipticOn_oblique`, for every set that misses
+  `(0, ∞)`, and `not_isParameterEllipticOn_tangential`, in every dimension).
 
 *Needs:* §1.2.
 
@@ -765,12 +767,10 @@ constant coefficients). Prove:
   `S ∩ (0, ∞) = ∅`: the decaying root of `τ² + |ξ′|² − λ` is `i(|ξ′|² − λ)^{1/2}` (principal
   branch). The boundary symbol `i⟨β′, ξ′⟩ − β_0(|ξ′|² − λ)^{1/2}` vanishes only for
   `λ = |ξ′|² + ⟨β′, ξ′⟩²/β_0²`, a nonnegative real, and at `ξ′ = 0` it is `−β_0(−λ)^{1/2} ≠ 0`. So
-  the Neumann, Robin and oblique problems with `⟨β, n⟩ ≠ 0` are parameter-elliptic in `S`
-  (`isParameterEllipticOn_oblique`, for every set that misses `(0, ∞)`). So is the Dirichlet
-  problem, whose boundary symbol is `1` (`isParameterEllipticOn_dirichlet`).
+  the Neumann, Robin and oblique problems with `⟨β, n⟩ ≠ 0` are parameter-elliptic in `S`. So is the
+  Dirichlet problem, whose boundary symbol is `1`.
 - The tangential problem in the plane (`β_0 = 0`, `β′ ≠ 0`) satisfies the Lopatinskii–Shapiro
-  condition (§1.3) but is parameter-elliptic in no sector: at `ξ′ = 0` its symbol is `0`
-  (`not_isParameterEllipticOn_tangential`).
+  condition (§1.3) but is parameter-elliptic in no sector: at `ξ′ = 0` its symbol is `0`.
 - The extra variable for `−Δ` and `θ = π`: `−Δ_x + D_s² = −Δ_x − ∂_s²` is the Laplacian in
   `d + 1` variables; for `θ = 0`, `−Δ_x − D_s² = −Δ_x + ∂_s²` is not elliptic, matching the
   exclusion of `λ > 0`.
@@ -779,7 +779,8 @@ constant coefficients). Prove:
 
 Let `Ω` be a bounded `C^{2q−1,1}` domain, `1 < p < ∞`, the coefficients as in §4.2 with `l = 0`, and
 `(L, B)` parameter-elliptic in `S` at every point of `Ω̄`. Prove (Agmon 1962, Section 2;
-Agranovich–Vishik, Section 4):
+for `p = 2` also Agranovich–Vishik, Theorem 4.1 for the estimate, Theorem 5.1 for the solvability
+and Section 6, no. 4, for the index):
 
 - **Estimate and solvability.** There are `λ₀` and `C` such that for `λ ∈ S`, `|λ| ≥ λ₀` and
   `u ∈ W^{2q,p}(Ω)^N`,
@@ -1261,16 +1262,14 @@ Layers 1, 3, 4, 5, 6 and 8; RiemannianGeometry R5b and R5c; FunctionSpacesOnDoma
   for the Neumann, Robin and oblique derivative problems on `C^{1,1}` and smoother domains. Mixed
   problems are not part of it: their solutions are not `H²` near the set where the Dirichlet and
   Neumann parts meet (EllipticSystemsAndElasticity §7.2's example on the half disc).
-- **EllipticSystemsAndElasticity**
-  ([PR 4802](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4802)) owns the
+- **EllipticSystemsAndElasticity** owns the
   Legendre–Hadamard condition, Gårding's inequality and the weak Dirichlet problem for systems,
   linear elasticity with its weak displacement, traction and mixed problems, `H²` regularity of the
   Dirichlet and traction problems, interior `Lᵖ` and Schauder theory for systems, and the weak
   Stokes system with its pressure. Its Scope leaves Schauder and `Lᵖ` estimates up to the boundary
   for systems, the Lopatinskii–Shapiro condition and Agmon–Douglis–Nirenberg theory, and
   Cattabriga's theorem outside; Layers 1–5 and 9 are those topics.
-- **FunctionSpacesOnDomainsAndBoundaries**
-  ([PR 4808](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4808)) owns the boundary
+- **FunctionSpacesOnDomainsAndBoundaries** owns the boundary
   spaces, the higher-order traces with their right inverses, and the changes of variables;
   this roadmap uses them for all boundary data.
 - **RiemannianGeometry** R5b–R5c owns the Dirichlet problem for `∇*∇ + K` on relatively compact
@@ -1294,13 +1293,11 @@ Layers 1, 3, 4, 5, 6 and 8; RiemannianGeometry R5b and R5c; FunctionSpacesOnDoma
 - **IncompressibleFluids** leaves domains with boundary outside; so does this roadmap for the
   Stokes operator, its semigroup and the Navier–Stokes equations: §9.2 is the stationary linear
   Stokes system.
-- **LongitudinalIndexTheory** ([PR
-  3409](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3409)) lists Boutet de Monvel's
+- **LongitudinalIndexTheory** lists Boutet de Monvel's
   calculus among the topics it does not treat, and it is not part of this roadmap either: that
   calculus is for pseudodifferential boundary problems, and this roadmap treats differential ones by
   the half-line ordinary differential equation.
-- **HalfSpaceElasticityAndHertzContact**
-  ([PR 4786](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4786)) owns the explicit point
+- **HalfSpaceElasticityAndHertzContact** owns the explicit point
   loads on the elastic half-space; Layer 2's half-space kernels are the general Poisson kernels and
   do not restate them.
 - **Prior formalization.** Google DeepMind's
@@ -1401,7 +1398,6 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 
 ### From TauCetiRoadmap.EllipticSystemsAndElasticity
 
-From [PR 4802](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4802), read at `408f7e616`;
 `Suggested.lean` does not import it.
 
 - §1.1: the Legendre–Hadamard condition and the symbol `A(η)`, consumed in §1.1 and §1.3.
@@ -1414,7 +1410,6 @@ From [PR 4802](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4802), read
 
 ### From TauCetiRoadmap.FunctionSpacesOnDomainsAndBoundaries
 
-From [PR 4808](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4808), read at `2e01f2ce4`;
 `Suggested.lean` does not import it.
 
 - §2.1: the boundary spaces `W^{s,p}(∂Ω)` for `0 < s < 1`, consumed in the Conventions.
@@ -1440,10 +1435,8 @@ From [PR 4808](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4808), read
 - §7.2: the Riemann–Roch theorem for real Cauchy–Riemann operators on bordered surfaces (the index
   is the rank times the Euler characteristic plus the Maslov index), with its disc case for the
   lines `e^{ikθ/2}ℝ` computed by Fourier series (step 8), consumed in §5.3, where it gives the index
-  `k + 1`. For `k ≥ −1` Tau Ceti realises this case on `C^{1,α}` from revision
-  `080be2c79d1` on, as `TauCeti.index_rotatingLineConjWirtingerDerivL`, with
-  `TauCeti.rotatingLineConjWirtingerDerivL_surjective` in
-  `Analysis/Complex/UnitDisc/RotatingLine/Fredholm.lean`; `Suggested.lean` does not refer to them.
+  `k + 1`. The pinned Tau Ceti does not state this case; Tau Ceti proves it after the pin, on
+  `C^{1,α}` for `k ≥ −1`, and `Suggested.lean` does not use it.
 
 ### From TauCetiRoadmap.HardyHilbertAndCarlemanInequalities
 
@@ -1469,7 +1462,7 @@ From [PR 4808](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4808), read
 - M. S. Agranovich, *Elliptic boundary problems*, in *Partial Differential Equations IX*,
   Encyclopaedia of Mathematical Sciences 79, Springer, 1997, 1–144 (§5.1, Layer 11).
 - M. S. Agranovich, M. I. Vishik, *Elliptic problems with a parameter and parabolic problems of
-  general type*, Russian Math. Surveys 19 (1964), no. 3, 53–157 (§5.1, Layer 6).
+  general type*, Russian Math. Surveys 19 (1964), no. 3, 53–157 (Layer 6).
 - A. V. Bitsadze, *On the uniqueness of solutions of the Dirichlet problem for elliptic partial
   differential equations*, Uspekhi Mat. Nauk 3 (1948), no. 6, 211–212 (§1.1, §1.3).
 - L. Cattabriga, *Su un problema al contorno relativo al sistema di equazioni di Stokes*, Rend.
@@ -1500,4 +1493,4 @@ From [PR 4808](https://github.com/TauCetiProject/TauCetiRoadmap/pull/4808), read
 - W. L. Wendland, *Elliptic Systems in the Plane*, Monographs and Studies in Mathematics 3, Pitman,
   1979: Chapter 4 (§5.3).
 - J. T. Wloka, B. Rowley, B. Lawruk, *Boundary Value Problems for Elliptic Systems*, Cambridge
-  University Press, 1995: Chapters 2 and 4 (Layer 1, §5.1).
+  University Press, 1995: Chapters 9, 10 and 11 (Layer 1, §5.1).
