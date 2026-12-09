@@ -806,7 +806,7 @@ Completion means:
 - `TauCeti.wassersteinEDist`
   (`TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Basic.lean`): the Wasserstein distance,
   used at exponent 1 in §§2.2 and 7.2.
-- `MeasureTheory.etvDist_eq_two_mul_iSup_sub` (`TauCeti/MeasureTheory/Measure/TotalVariation.lean`):
+- `MeasureTheory.etvDist_eq_two_mul_iSup_sub` (`TauCeti/MeasureTheory/Measure/TotalVariation/Basic.lean`):
   total variation as twice the supremum over measurable sets, used in §1.2.
 - `TauCeti.Probability.multivariateGaussian_zero_eq_map_stdGaussian_sqrt`
   (`TauCeti/Probability/Distributions/Gaussian/Multivariate.lean`): N(0, C) is the image of the

@@ -4308,7 +4308,7 @@ contractible by the instance `RealTopologicalVectorSpace.contractibleSpace` in
 Use `CovariantDerivative.ricciTensor_eq_of_curvatureTensor_eq_smul_sub`
 in `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Ricci.lean`
 and `CovariantDerivative.scalarCurvature_eq_of_curvatureTensor_eq_smul_inner_sub`
-in `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar.lean`:
+in `TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar/Basic.lean`:
 the tensor equation R(w,u)v=B(u,v)w−B(w,v)u gives Ric=(n−1)B,
 and its constant-curvature specialization gives Scal=n(n−1)κ.
 Use `TauCeti.SmoothEmbedding.NormalSpace` and
@@ -4506,7 +4506,7 @@ parameters under nonpositive sectional curvature; and
 `exists_eq_curvatureCosine_smul_add_curvatureSine_smul` (`Model.lean`), the normal
 Jacobi fields in constant curvature κ as model cosine and sine multiples of
 parallel fields. `TauCeti.Manifold.IsKillingField` restricts to a Jacobi field along every
-geodesic (`TauCeti/Geometry/Manifold/Riemannian/Killing.lean`), and
+geodesic (`TauCeti/Geometry/Manifold/Riemannian/Killing/Basic.lean`), and
 `Jacobi/Exponential.lean` proves that t↦d(exp_p)_(tv)(tw) is a Jacobi field along
 the radial geodesic; its `TauCeti.Manifold.IsJacobiFieldOn.eq_mfderiv_riemannianExp`
 gives the converse: a Jacobi field X along t↦exp_p(tv) on a preconnected parameter
@@ -4586,7 +4586,7 @@ centre; and `TauCeti.Manifold.IsNormalDomain.mfderiv_inner_normalCoordinateField
 the first derivatives of q↦⟨X_(w₁)(q),X_(w₂)(q)⟩ vanish at p.
 
 For R4.1, `TauCeti.curvatureSine` and `TauCeti.curvatureCosine` in
-`TauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature.lean` are the solutions
+`TauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/Basic.lean` are the solutions
 of y″+κy=0 with initial data (0,1) and (1,0), for every sign of κ, with their
 derivatives and smoothness.
 
@@ -4773,7 +4773,7 @@ point of the level a point where the manifold derivative is surjective, for the 
 functions of item 3; `TauCeti.Manifold.laplaceBeltrami_eq_sum_hessian` in
 `TauCeti/Geometry/Manifold/Riemannian/Laplacian.lean`, Δf(x) is the sum of the values
 Hess f(e_i,e_i) of the scalar Hessian over every orthonormal basis (e_i) of T_xM; in
-`TauCeti/Geometry/Manifold/Riemannian/DivergenceTheorem.lean`, on a boundaryless manifold
+`TauCeti/Geometry/Manifold/Riemannian/DivergenceTheorem/Basic.lean`, on a boundaryless manifold
 and for f of compact support, Green's first identity
 `TauCeti.Manifold.integral_mul_laplaceBeltrami`, `∫fΔg=−∫⟨grad f,grad g⟩` for f of class C¹
 and g of class C², and Green's second identity
@@ -4854,7 +4854,7 @@ homomorphism at one point is zero.
 `TauCeti.subsingleton_deRhamCohomology_one_of_simplyConnectedSpace` in
 `TauCeti/Geometry/Manifold/DeRham/SimplyConnected.lean`: the first de Rham
 cohomology of a simply connected manifold is trivial. In
-`TauCeti/Geometry/Manifold/RegularValue/Scalar/Sublevel.lean`, for a function
+`TauCeti/Geometry/Manifold/RegularValue/Scalar/Sublevel/Basic.lean`, for a function
 f:M→ℝ on a boundaryless manifold of dimension n+1 and a regular value a of f
 (`TauCeti.IsRegularValue` in `TauCeti/Geometry/Manifold/RegularValue.lean`):
 `TauCeti.scalarRegularSublevelChartedSpace`, for f of class C¹ the atlas of

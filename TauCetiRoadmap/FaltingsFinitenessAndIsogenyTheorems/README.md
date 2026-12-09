@@ -1642,7 +1642,7 @@ there is a finite set of stable lattices such that every stable lattice is `g(Λ
 constructions*).
 
 Define `isStableLattice ρ Λ` to mean that `Λ : Submodule ℤ_[l] V` satisfies
-Mathlib's `Submodule.IsLattice ℚ_[l] Λ` and `ρ(γ)(Λ) ⊆ Λ` for every `γ ∈ Γ`.
+Mathlib's `Submodule.IsFullLattice ℚ_[l] Λ` and `ρ(γ)(Λ) ⊆ Λ` for every `γ ∈ Γ`.
 The `ℤ_l`-module structure on `V` and scalar tower `ℤ_l → ℚ_l → V` are explicit;
 semisimplicity means that the associated group-algebra module is semisimple.
 
@@ -1675,7 +1675,7 @@ finitely many orbits of stable lattices under `Aut_B(V) = Aut_Γ(V)`.
 
 *Needs:* ArithmeticStatisticsPartI Layer 0, *Supporting constructions* (local order orbit
 finiteness); ClassicalArithmeticCompletion §§7.4 (orders) and 7.56 (containing maximal order);
-Mathlib `IsSemisimpleModule`, `IsSemisimpleRing`, `Algebra.traceForm`, `Submodule.IsLattice`
+Mathlib `IsSemisimpleModule`, `IsSemisimpleRing`, `Algebra.traceForm`, `Submodule.IsFullLattice`
 (Tau Ceti `Submodule.finrank_eq_finrank` and
 `LinearEquiv.extendOfIsLattice` in `TauCeti.Algebra.Module.Lattice`), `PadicInt`.
 
@@ -2418,7 +2418,7 @@ supplier states, the additional statement is part of that target here.
   `LinearMap.BilinForm.finrank_add_finrank_orthogonal`, `LinearMap.det`, `LinearMap.trace`, `Matrix`,
   `Polynomial` (with `Polynomial.roots` and Vieta's formulas), `Polynomial.finite_mahlerMeasure_le`
   (bounded degree and Mahler measure over `ℤ`),
-  `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`, `Submodule.IsLattice`, Nakayama's lemma.
+  `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots`, `Submodule.IsFullLattice`, Nakayama's lemma.
 - Galois theory and representations: `Field.absoluteGaloisGroup`, `cyclotomicCharacter`,
   `modularCyclotomicCharacter`, `Representation.ind`, the transfer `MonoidHom.transfer` with
   `MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot`.
