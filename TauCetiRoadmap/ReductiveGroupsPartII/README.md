@@ -3123,7 +3123,7 @@ period `r` of a chain, with `period_eq_ncard` (`r` is the number of lattices `Λ
 1984], 1.1, p. 262, 1.4–1.5, pp. 263–264, 1.7–1.8, pp. 266–267, 1.9, p. 268, 1.17(i),
 pp. 273–274, 1.25, p. 277, 2.10–2.11, pp. 282–283, and 2.13–2.15, pp. 284–285; [Kisin–Pappas],
 §1.1.9, p. 130). The total lattice of a determining segment is the object of RG2.3
-*lattice-chain-stabilizer-schemes*. *Needs:* *building*; Mathlib `Submodule.IsLattice`.
+*lattice-chain-stabilizer-schemes*. *Needs:* *building*; Mathlib `Submodule.IsFullLattice`.
 
 The comparison `buildingEquiv n` uses the pinned coordinate Hopf algebra of `GL_n` and
 `standardData n`, whose torus is diagonal on every coefficient algebra (`standardData_torus`): it is
@@ -3360,7 +3360,7 @@ with `r = 1` (the valued root datum of `SL_2`)). `Vertex`, `Adj`, `tree`, `neigh
 use only the valuation ring and, for `neighborEquiv`, a uniformizer `ϖ`, so they are stated for any
 field with a valuation; `type` and the theorems assume
 `K` local. *Needs:* *gl-building-lattice-chains*; Mathlib `SimpleGraph.IsTree`; Mathlib
-`Submodule.IsLattice`.
+`Submodule.IsFullLattice`.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -3435,7 +3435,7 @@ RG2.1 (apartments, affine roots and filtrations, the valued root datum, the affi
 torus valuation map, the Frobenius action and the nonsplit torus example) and RG2.0a for the Weil
 restrictions; the Reductive groups roadmap, layers 6 and 7; the Local fields and ramification
 roadmap, layer 3, for tame descent; Tau Ceti `AlgHom.mapDomain`, `AlgHom.mapValue` and
-`AlgHom.baseChangePointsMulEquiv` for the maps on points; and Mathlib `Submodule.IsLattice`,
+`AlgHom.baseChangePointsMulEquiv` for the maps on points; and Mathlib `Submodule.IsFullLattice`,
 `SimpleGraph.IsTree`, `Monoid.PushoutI`, `ValuativeExtension` and
 `ValuationSubring.decompositionSubgroup`. The model comparisons in
 *weil-restriction-building* and the proof of *tame-descent-of-building* also use the
@@ -4368,7 +4368,7 @@ and 3.9, p. 289, and [Kisin–Pappas], §1.1.9, arXiv v3 pp. 8–9, for (a); [Ki
 and Lem. 2.3.1, arXiv v3 pp. 13–14, for (b); [Kisin–Pappas], §1.1.11, pp. 9–10, for (c), the memoir
 [Bruhat–Tits 1984] treating `GL` only). *Needs:* RG2.2 *gl-building-lattice-chains*; RG2.2
 *gsp-building-self-dual-chains*; *bruhat-tits-group-scheme*; *extension-principle*; Mathlib
-`Submodule.IsLattice`.
+`Submodule.IsFullLattice`.
 *Lean:* none (README-only).
 
 **Closed immersion of fixer schemes for minuscule embeddings.** (*hodge-type-fixer-immersion*) Let
@@ -5188,7 +5188,7 @@ Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap; RG2.4
 ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
 LocalFieldsRamification layer 3; Mathlib `AlgebraicGeometry.Scheme`,
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `QuotientGroup.comapMk'OrderIso`,
-`Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsLattice`; Tau Ceti
+`Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsFullLattice`; Tau Ceti
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
 `TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.GeneralLinear.genericMatrix`,
 `Derivation.adRepresentation` and `Derivation.coe_bracket`.
@@ -7079,7 +7079,7 @@ algebras (`Algebra.FiniteType`, `Algebra.FinitePresentation`, `Algebra.FormallyS
 `SemidirectProduct.mulEquivProd`), amalgamated products (`Monoid.PushoutI`), Haar measures
 (`MeasureTheory.Measure.haar`, `MeasureTheory.Measure.IsHaarMeasure`,
 `MeasureTheory.Measure.IsMulRightInvariant`), lattices in modules over a DVR
-(`Submodule.IsLattice`), Smith normal form (`Module.Basis.SmithNormalForm`), trees
+(`Submodule.IsFullLattice`), Smith normal form (`Module.Basis.SmithNormalForm`), trees
 (`SimpleGraph.IsTree`), absolute Galois groups (`Field.absoluteGaloisGroup`), and group cohomology
 with Hilbert 90 (`groupCohomology`, `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`).
 Each of these is assumed in its Mathlib form; the roadmap defines no copy of any of them.
