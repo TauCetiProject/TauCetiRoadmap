@@ -105,7 +105,7 @@ Adeles, CM types and the `5040` condition are those of AdelicUnitaryGroupsAndAlg
 modular forms, their weights, the finite adelic unitary groups and levels are those of
 AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 3.1, 6.1; Hecke operators at split places and sphericity are those of
 WeilRepresentationsOnBanachSpacesOfData §9.2. Crystalline means the algebraic comparison-map predicate of
-PadicPeriodRings §4.3, pulled back along each local datum as in CrystallineRepresentationsAndKisinModules §3.1;
+PadicPeriodRings §7.3, pulled back along each local datum as in CrystallineRepresentationsAndKisinModules §3.1;
 potentially crystalline means this holds over one finite extension of the local base. These predicates apply
 directly to `ℚ̄_ℓ`-representations without finite `ℚ_ℓ`-dimension, continuity or a chosen coefficient-field model
 as definitional hypotheses. Their equivalence with the route's `B_max` conditions is
@@ -2451,7 +2451,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
 
 ## Results taken from other roadmaps
 
-- The crystalline comparison-map predicate (Conventions, 1.3, 10.3, 10.4): PadicPeriodRings §4.3,
+- The crystalline comparison-map predicate (Conventions, 1.3, 10.3, 10.4): PadicPeriodRings §7.3,
   imported through CrystallineRepresentationsAndKisinModules §3.1; its equivalence with the auxiliary `B_max`
   criteria is CrystallineRepresentationsAndKisinModules §3.1 (a).
 - Chebotarev's density theorem (1.2): `ArithmeticGaloisRepresentations §5.1`.

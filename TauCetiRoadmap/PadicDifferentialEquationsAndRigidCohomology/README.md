@@ -13820,7 +13820,7 @@ The API:
 
 - `k > 1`; `p` prime (odd for (2)–(3)); the bounds on `p` in (3).
 - Geometric input: the hypersurface `𝒦 = {Σ_j(y_j+y_j^{−1})=0} ⊂ G_m^k`, its `S_k × μ_2` action and the projector for `χ = sgn` on `S_k` and trivial on `μ_2`, the FSY toric compactification `𝒦̄`, the resolution `𝒦′` and compactification `𝒦̄′`, with its boundary strata as in FSY §5.1; for (2)–(3) also require the ordinary quadratic models and proper semistable blow-up `𝒦̄″` over `O_{ℚ_p(√−p)}`. Require the cohomological identifications of §3.1 (3.1) and §5.1 (5.9), (5.18)–(5.19): `V_{k,p}(1)` is the `χ`-part of the image of compact-support cohomology in `H^{k−1}` of the characteristic-zero model, equivalently the `χ`-part of its boundary restriction kernel in weight `k−1`. For (2)–(3), require their rigid analogues identifying the corresponding special-fibre weight piece, after `(−1)` and adjoining `ϖ`, with `H¹_{rig,mid}(G_m,Sym^k Kl_2)` as in RD.6.98. All maps, projectors and boundary restrictions must be compatible. These geometric identifications are input hypotheses of this application.
-- The period rings and functors of PadicPeriodRings §§4.1–4.3. The following comparison isomorphisms of p-adic Hodge theory are assumed: `(C_dR)` the étale cohomology of the smooth proper varieties `𝒦̄, 𝒦̄'` over `ℚ_p` is de Rham, and, for (2)–(3), `(C_st)` for the proper semistable model `𝒦̄''` over `L = ℚ_p(√−p), D_st` of its étale cohomology is identified, compatibly with `φ, N` and the filtration, with its Hyodo–Kato and log de Rham cohomology. Both are theorems of p-adic Hodge theory (Faltings, Tsuji).
+- The period rings and functors of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. The following comparison isomorphisms of p-adic Hodge theory are assumed: `(C_dR)` the étale cohomology of the smooth proper varieties `𝒦̄, 𝒦̄'` over `ℚ_p` is de Rham, and, for (2)–(3), `(C_st)` for the proper semistable model `𝒦̄''` over `L = ℚ_p(√−p), D_st` of its étale cohomology is identified, compatibly with `φ, N` and the filtration, with its Hyodo–Kato and log de Rham cohomology. Both are theorems of p-adic Hodge theory (Faltings, Tsuji).
 
 *Proof sketch.*
 
@@ -13831,7 +13831,7 @@ The API:
 
 *Sources.* Fresán–Sabbah–Yu, *Hodge theory of Kloosterman connections*, §5.1.5, Proposition 5.23 and its proof, pp. 49–51 (arXiv v5).
 
-*Needs:* §RD.7.20 *Mieda's p-adic Picard–Lefschetz map for ordinary quadratic degenerations*; Layer RD.6; §RD.4.19 *The excision long exact sequence for compact-support rigid cohomology*; §RD.4.18 *The Frobenius on rigid cohomology*; §RD.6.85 *Rigid Weil II over a point (Kedlaya)*; PadicPeriodRings §§4.1–4.3.
+*Needs:* §RD.7.20 *Mieda's p-adic Picard–Lefschetz map for ordinary quadratic degenerations*; Layer RD.6; §RD.4.19 *The excision long exact sequence for compact-support rigid cohomology*; §RD.4.18 *The Frobenius on rigid cohomology*; §RD.6.85 *Rigid Weil II over a point (Kedlaya)*; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -14181,8 +14181,7 @@ last is the only `ℓ`-adic geometric input, and it enters only the comparison o
 - InverseGaloisAndArithmeticFundamentalGroups (local systems §IG.0.3, tame fundamental groups of curves
  §IG.1.2, with EtaleCohomologyFoundations §§F.0.2, F.0.A2 for the general fundamental group and arithmetic sequence), LefschetzPencilsAndVanishingCycles (monodromy filtration, §1.3),
  AbelianSchemesAndArithmeticModuli (Tate modules and characteristic polynomials, §§A5.7, A6.11),
- PadicPeriodRings (period rings and the functors `D_cris, D_st, D_dR`,
- §§4.1–4.3), ModularCurvesPartII (integral curves, Hodge line and cusp charts, Layers 2–5 and 7; Igusa components, §11.1), ClassicalArithmeticCompletion (Kronecker's
+ PadicPeriodRings (period rings and the functors `D_cris, D_st, D_dR`, §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4), ModularCurvesPartII (integral curves, Hodge line and cusp charts, Layers 2–5 and 7; Igusa components, §11.1), ClassicalArithmeticCompletion (Kronecker's
  Hankel criterion, §6.44), AdicCoefficientsAndComparisons (Nagata compactification, §L2),
  ClassicalAdicEtaleCohomology (quasi-étale specialisation, §§4.1–4.2), AdicEtaleGeometry (Elkik's
  approximation theorem, §A1.0.4) and ReductiveGroupsPartII (Lang's theorem, §RG2.3.7).
@@ -14614,7 +14613,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 
 **PadicPeriodRings.**
 
-- §§4.1–4.3: topological period carriers, invariant functors and their structure maps; used in RD.7.21. The geometric de Rham and semistable comparison isomorphisms in that target are explicit hypotheses.
+- §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: topological period carriers, invariant functors and their structure maps; used in RD.7.21. The geometric de Rham and semistable comparison isomorphisms in that target are explicit hypotheses.
 
 **AdicEtaleGeometry.**
 

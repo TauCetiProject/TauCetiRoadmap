@@ -109,14 +109,14 @@ Theorems 5.19–5.20 and the proof of 5.19, pp.56–58.)
 
 *Needs:* PhiGammaModulesAndIwasawaCohomology §§1.1–1.2; LocalGaloisDeformationRings §0.4;
 PadicHodgeTheory §§3.3–3.5, 4.3 and 5.1;
-PadicPeriodRings §§4.1–4.3; ArithmeticGaloisRepresentations §§1.1–1.6 and 1.12;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; ArithmeticGaloisRepresentations §§1.1–1.6 and 1.12;
 NeronModelsAndSemistableAbelianVarieties §5.3.
 
 ### Finite-coefficient periods, descent and geometric comparison
 
 For a finite extension `K/ℚ_ℓ`, a finite coefficient field `E/ℚ_ℓ` and a continuous finite-dimensional
 `E`-representation `V` of `G_K`, use the actual invariant functors and dimension predicates of
-PadicPeriodRings §§4.2–4.3, carrying the commuting `E`-action.
+PadicPeriodRings §§6.1–6.3, 7.1–7.4, carrying the commuting `E`-action.
 The adapter `finiteCoefficientPeriodAPI` expresses PadicHodgeTheory §§3.3–3.5's exact,
 strict filtered tensor/dual comparisons on the labelled `K⊗E` factors in this roadmap's
 `HT(ε)=−1` convention: the label `h` counts `gr^h D_dR`, so it is the negative of the
@@ -169,7 +169,7 @@ Caraiani-p-published, comparison before Corollary 2.3, p.1609.)
 
 *Needs:* AG2.P: arithmetic p-adic monodromy;
 PadicHodgeTheory §§3.2–3.5 and 5.1; NeronModelsAndSemistableAbelianVarieties §5.3;
-PadicPeriodRings §§4.1–4.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3;
 CrystallineCohomology CR.6; ArithmeticGaloisRepresentations §§1.1–1.6 and 2.4;
 EtaleCohomologyFoundations §§F.4.1–F.4.6; WeightsInEtaleCohomology §3.10 (*Saito-specific semistable-period identifications*), geometric semistable-period comparison.
 
@@ -3998,7 +3998,7 @@ Checks. They are used only after the hypotheses of the named specialization are 
   AG2.P identifies the compatible normalized systems used here with those supplied objects;
   AG2.1a verifies the compact PEL/Hecke specialization and corrected-projector compatibility.
   AG2.5 constructs the two-chart product comparison and filtration.
-- PadicPeriodRings §§4.1–4.3 supply `B_cris, B_st, B_dR` and their actual invariant functors
+- PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply `B_cris, B_st, B_dR` and their actual invariant functors
   and admissibility predicates. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3
   supply finite-`K` filtered `(φ,N)`-modules, weak admissibility and the semistable realization
   interface. PhiGammaModulesAndIwasawaCohomology §§1.1–1.2 owns the common coefficient Robba

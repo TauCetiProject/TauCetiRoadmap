@@ -113,10 +113,10 @@ target says so, and are otherwise outside it. Comparisons with étale, prismatic
   and descent on those supplied constructors (§§CR.DDR.6.1–CR.DDR.6.20).
   EnhancedDerivedSheaves supplies the ringed-site enhancement; module completion uses
   DerivedModuleAlgebra and the filtered interfaces use DerivedDeRhamCohomology.
-- **PadicPeriodRings** supplies the completed algebraic closure `C_K` (§2), the ordinary
-  principal Fontaine envelope and its p-adic completion `A_cris(O_C)` (§3), and their period
-  structures (§4.1). It owns the topological period carriers, invariant functors and fixed-field
-  identities (§§4.1–4.3). The supplier order is PadicPeriodRings, DerivedDeRhamCohomology, then
+- **PadicPeriodRings** supplies the completed algebraic closure `C_K` (§2.1), the ordinary
+  principal Fontaine envelope and its p-adic completion `A_cris(O_C)` (§§4.1–4.3), and their period
+  structures (§5.1). It owns the topological period carriers, invariant functors and fixed-field
+  identities (Layers 5–7). The supplier order is PadicPeriodRings, DerivedDeRhamCohomology, then
   CrystallineCohomology. DerivedDeRhamCohomology §PD.7 identifies its general envelope at `O_C`
   with the supplied principal envelope; CR.5.5 places the log structure on that shared carrier.
 - **DiamondsAndVStacks** D6.9 owns ring seminormality, subintegral ring maps and the
@@ -502,10 +502,10 @@ In particular the sign remains part of the integral convention at `p=2`.
   `snRing_seminormal`, `sn_lift` (the reflection property) and `sn_compare` (uniqueness of
   the reflection). All these names are in namespace `DiamondsAndVStacks`; the de Rham–Witt
   applications use these same predicates, carriers and unit.
-- **PadicPeriodRings**: §2 (`PadicFieldCompletion`, the completed algebraic closure of a complete
-  discretely valued mixed-characteristic field with perfect residue field); §3
+- **PadicPeriodRings**: §2.1 (`PadicFieldCompletion`, the completed algebraic closure of a complete
+  discretely valued mixed-characteristic field with perfect residue field); §§4.1–4.3
   (`periodPDEnvelope`, its ordinary p-adic completion, `θ_cris`, logarithm and functorial maps);
-  §4.1 (Frobenius and the compatible period structures). CR.5.5 uses this `A_cris(O_C)` carrier,
+  §5.1 (Frobenius and the compatible period structures). CR.5.5 uses this `A_cris(O_C)` carrier,
   identified with the general construction by DerivedDeRhamCohomology §PD.7.
 - **EnhancedDerivedSheaves**: §§0.1–0.4 (ringed-site enhancement, replacements, tensor–Hom,
   towers and coherent functors), §E1.4 (enhanced inverse/direct image), §E1.6 (Kunz
@@ -9221,11 +9221,11 @@ CR.5:log-algebra); *Characteristic monoids* (Layer CR.5:log-algebra); *Exact log
 
 **The induced log structure on A_cris.** Let K be a complete discretely valued field of
 characteristic zero with perfect residue field of characteristic p, and let C=C_K be the
-completed algebraic closure supplied by PadicPeriodRings §2. Normalize v(p)=1. Then v(C×)=ℚ:
+completed algebraic closure supplied by PadicPeriodRings §2.1. Normalize v(p)=1. Then v(C×)=ℚ:
 the algebraic closure has the divisible hull of the discrete value group, and completion of a
 rank-one valued field preserves the values of nonzero elements. Take A_cris=A_cris(O_C) to be the
-p-adic completion of `periodPDEnvelope` from PadicPeriodRings §3, with its finite PD quotients
-A_cris/pⁿ and the θ_cris and Frobenius of §§3, 4.1. DerivedDeRhamCohomology §PD.7 identifies its
+p-adic completion of `periodPDEnvelope` from PadicPeriodRings §§4.1–4.3, with its finite PD quotients
+A_cris/pⁿ and the θ_cris and Frobenius of §§4.3, 5.1. DerivedDeRhamCohomology §PD.7 identifies its
 general A_cris(O_C) construction with this carrier by
 *Specialization to the ordinary period envelope*, preserving the structure map, divided powers,
 completion, θ_cris and functorial maps. This target constructs the log structure on that carrier.
@@ -9245,7 +9245,7 @@ The API:
   K′/K finite, the log crystalline computation over A_cris/pⁿ agrees with the computation from
   a fine chart model after integral log base change.
 
-*Proof sketch.* Use PadicPeriodRings §§2–3 for C_K and the completed principal envelope, §4.1 for
+*Proof sketch.* Use PadicPeriodRings §§2.1, 4.1–4.3 for C_K and the completed principal envelope, §5.1 for
 Frobenius, and DerivedDeRhamCohomology §PD.7 for the general-envelope identification. The tilt
 and Teichmüller map are supplied by PerfectoidSpaces Layer P1 and Mathlib. Use the sharp uniquely
 p-divisible valuation characteristic for canonical lifts at every finite p-level. Compare with the
@@ -9259,8 +9259,8 @@ semistable case*](https://arxiv.org/abs/1710.06145v3), §5.2, p.32; §§5.9–5.
 lifting lemma and absolute crystalline cohomology, pp.25–26.) *Needs:* *Unique lifting of
 p-divisible log structures*; *Valuation log structures and tilt charts* (Layer CR.5:log-algebra);
 *Log structures on semistable formal charts* (Layer CR.5:log-algebra); *Derived p-adic log
-crystalline cohomology*; PadicPeriodRings §2 (`PadicFieldCompletion`), §3 (`periodPDEnvelope`,
-completion and θ_cris), §4.1 (Frobenius); PerfectoidSpaces §§P1.17–P1.18 (tilt and Fontaine's θ);
+crystalline cohomology*; PadicPeriodRings §2.1 (`PadicFieldCompletion`), §§4.1–4.3 (`periodPDEnvelope`,
+completion and θ_cris), §5.1 (Frobenius); PerfectoidSpaces §§P1.17–P1.18 (tilt and Fontaine's θ);
 DerivedDeRhamCohomology §PD.7 (*Specialization to the ordinary period envelope*); Mathlib
 `WittVector.teichmuller`.
 

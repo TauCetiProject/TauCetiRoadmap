@@ -36,13 +36,27 @@ manifolds. Triangulability fails in higher dimensions: by Manolescu's theorem, w
 states and leaves to later roadmaps, every dimension n ≥ 5 has a closed topological manifold not
 homeomorphic to the realization of any simplicial complex.
 
+A Heegaard splitting cuts a compact three-manifold along a closed surface into two compression
+bodies, each built from a closed surface times an interval, or from a ball, by attaching
+one-handles. A handlebody of genus `g` has, up to isotopy, exactly one Heegaard splitting of each
+genus `g + k` with `k ≥ 0`, obtained from the trivial one by `k` stabilizations, and any two
+Heegaard splittings of a compact three-manifold with the same distribution of its boundary
+components have a common stabilization (Reidemeister–Singer). A pants decomposition of a closed
+surface of genus `g ≥ 2` has `3g − 3` curves and `2g − 2` pairs of pants, any family of disjoint,
+pairwise non-parallel essential curves extends to one, and any two are joined by elementary moves
+(Hatcher–Thurston). On a Heegaard surface of a handlebody `H`, for a family of disjoint meridian
+discs of `H`, the pants decomposition can be chosen with each curve in a conjugate of one vertex
+group of the resulting free-product decomposition of `π₁(H)`, unique when the curve is not
+null-homotopic, and each stabilization adds three curves and two pairs of pants.
+
 The end theorems are resolved problems from Kirby's list of problems in low-dimensional topology
 and classical theorems of surface and three-manifold topology, which the roadmap's definitions
 make it possible to state. Several are stated here and proved
 elsewhere. The Smale conjecture, Hatcher's theorem, says that the inclusion of the orthogonal
-group O(4) into the diffeomorphism group of `S³` is a homotopy equivalence. GeometricTopology,
-Part II starts where this roadmap stops, and proves the Smale conjecture and the JSJ theorem from
-the statements made here. The Poincaré conjecture, that every closed simply connected
+group O(4) into the diffeomorphism group of `S³` is a homotopy equivalence;
+DiffeomorphismGroupsOfThreeManifolds proves it. GeometricTopology, Part II starts where this
+roadmap stops, and proves the JSJ theorem from the statements made here. The Poincaré conjecture,
+that every closed simply connected
 three-manifold is homeomorphic to `S³`, is stated with geometrization; their proofs by Ricci flow
 belong to RicciFlow and Poincare3D. `Suggested.lean` states the headline theorems in Lean.
 
@@ -57,8 +71,12 @@ surfaces. Layer 2 treats locally flat embeddings, which exclude wild examples su
 Alexander horned sphere, and Layer 3 groups of diffeomorphisms. Layers 4 to 6 treat knots and
 links, Dehn surgery along them, and knot concordance. Layers 7 and 8 treat hyperbolic structures
 and the decomposition theorems of three-manifolds. Layers 9 and 10 treat Heegaard splittings and
-foliations, and Layer 11 triangulations and PL structures. The layers are grouped by subject; the
-next section gives the order in which they are built.
+foliations, and Layer 11 triangulations and PL structures. Layer 9 also treats compression
+bodies and Heegaard splittings of manifolds with boundary, meridian discs and the graph-of-groups
+decomposition of the fundamental group of a handlebody cut along them, the uniqueness up to
+isotopy and stabilization of the Heegaard splittings of handlebodies, pants decompositions of
+surfaces, and pants decompositions of Heegaard surfaces adapted to disc systems. The layers are
+grouped by subject; the next section gives the order in which they are built.
 
 ## How to read the build
 
@@ -89,9 +107,14 @@ and 11; and Layer 10 (foliations) needs Layers 1, 5, 7, 8 and 9. Each layer ends
 examples and its dependencies on the others.
 The following edges keep the graph acyclic. Moise's theorem of Layer 11.2 also precedes the smooth
 structure of a filling in Layer 5.2, and the concordance relation of Layer 6.1 precedes the
-Akbulut–Kirby statement of Layer 5.3. Layer 9 also needs the bicollars of Layer 2. Layer 10.3
-needs in addition the pinned Euler classes of foliations and Euler class inequalities, and the
-irreducibility of closed hyperbolic `3`-manifolds of Layer 7.3.
+Akbulut–Kirby statement of Layer 5.3. Layer 9 also needs the bicollars of Layer 2. Within
+Layer 9, Haken's lemma of Layer 9.2 precedes the ∂-reduction lemma of 9.1.1 and the standardness
+and Reidemeister–Singer theorems of 9.1.3, whose item 4 proves the closed case that the
+Reidemeister–Singer bullet of 9.1 points to;
+the pants decompositions of Layer 9.3 need only Layers 1.7, 1.7.2, 5.1 and 11.2.1 and precede
+9.4.
+Layer 10.3 needs in addition the pinned Euler classes of foliations and Euler class inequalities,
+and the irreducibility of closed hyperbolic `3`-manifolds of Layer 7.3.
 
 Section anchors that other roadmaps link to resolve as follows:
 
@@ -1422,10 +1445,11 @@ orientation-preserving diffeomorphism of `S³` extends over `D⁴`, by the radia
 orthogonal map along the isotopy. State Hatcher's theorem, the Smale conjecture: the inclusion
 `O(4) → Diff(S³)` is a homotopy equivalence (Hatcher, *A proof of the Smale conjecture*, Ann.
 of Math. 117 (1983), 553–607). The statement is the pinned `TauCeti.SmaleConjecture` and
-`Suggested.lean` states it as `smale_conjecture`. Both proofs are GeometricTopology, Part II's,
-by Hatcher's route from the restriction fibration of Layer 3.3: for a marked disc `D³ ⊂ S³`,
-`Diff(S³)` is `O(4)` times the diffeomorphisms of `D³` fixing a boundary collar, contractible by
-the parametric straightening of spheres and discs.
+`Suggested.lean` states it as `smale_conjecture`. Neither proof is this roadmap's. CerfTheory
+§5.3 proves Cerf's theorem, and DiffeomorphismGroupsOfThreeManifolds Layer 3 proves the Smale
+conjecture by Hatcher's route from the restriction fibration of Layer 3.3: for a marked disc
+`D³ ⊂ S³`, `Diff(S³)` is `O(4)` times the diffeomorphisms of `D³` fixing a boundary collar,
+contractible by the parametric straightening of spheres and discs.
 
 In the orientation-free form, `TauCeti.CerfTheorem` says that `π₀(O(4)) → π₀(Diff(S³))` is
 surjective (Cerf, *Sur les difféomorphismes de la sphère de dimension trois (Γ₄ = 0)*,
@@ -8878,7 +8902,8 @@ and of the dual `1`-skeleton; each carries the fundamental group of `M`, hence i
 character, and so is non-orientable).
 
 - Reidemeister–Singer: any two Heegaard splittings of `M` become isotopic after finitely many
-  stabilizations of each (Scharlemann, §3).
+  stabilizations of each (Scharlemann, Theorem 7.1); this is the closed case of 9.1.3 item 4,
+  proved there.
 - Waldhausen: every positive-genus splitting of `S³` is a stabilization of the genus-zero one
   (Waldhausen, Topology 7 (1968); Scharlemann, Theorem 3.7).
 - A Heegaard splitting of genus `g` presents `M` as two handlebodies meeting in a closed surface
@@ -8928,6 +8953,265 @@ character, and so is non-orientable).
 boundary manifold), Layer 2.1 (bicollars), `TauCeti.unknotZeroDehnFilling` (the `0`-surgery on the
 unknot); Mathlib `Homeomorph`, `FundamentalGroup`; Tau Ceti's van Kampen theorem
 `TauCeti.isPushout_fundamentalGroup` (for `π₁(H_g^−)`).
+
+### 9.1.1 Compression bodies and Heegaard splittings of manifolds with boundary
+
+In Layers 9.1.1–9.1.3 and 9.4 every `3`-manifold is smooth, compact, connected and oriented,
+every handle is orientable, and corners are rounded as in Layers 1.1 and 1.3. Isotopy of
+surfaces and discs in `M` is smooth ambient isotopy by a diffeotopy equal to the identity near
+`∂M`: a `TauCeti.SmoothAmbientIsotopic` whose `TauCeti.Diffeotopy` has this property
+(*Conventions*).
+
+**Compression bodies.** A **compression body** is a pair `(C, ∂₋C)` of a `3`-manifold `C` and a
+union `∂₋C` of components of `∂C` (possibly empty, possibly with sphere components) such that `C`
+is diffeomorphic, by a diffeomorphism that is the identity on `∂₋C`, to `∂₋C × [0, 1]` with
+finitely many `1`-handles attached along `∂₋C × {1}` (Layer 1.3), or to `D³` with finitely many
+`1`-handles attached when `∂₋C` is empty, and such that `C` is connected. Its **positive boundary**
+`∂₊C = ∂C ∖ ∂₋C` is then a connected closed surface (Casson–Gordon, *Reducing Heegaard
+splittings*; Scharlemann, §2.2). A **handlebody** is a compression body with
+`∂₋C = ∅`; the **trivial** compression body is `F × [0, 1]` with `∂₋ = F × {0}` for a connected
+closed `F`. The genus of `C` is the genus of `∂₊C` (Layer 1.7). Prove:
+
+1. **Genus formula.** If `∂₋C` has `k ≥ 1` components of total genus `h` and `C` is built with
+   `n` handles, then `n ≥ k − 1` and `g(∂₊C) = h + n − k + 1`; a handlebody built with `n` handles
+   has genus `n`. In particular `g(∂₊C) ≥ g(F)` for every component `F` of `∂₋C`, with equality
+   for a connected `∂₋C` exactly when `C` is trivial.
+2. **Handlebodies.** A handlebody of genus `g` is diffeomorphic to the smoothing of the pinned
+   `TauCeti.handlebody g` (9.1), and any two handlebodies of the same genus are diffeomorphic.
+3. **Dual description.** `C` is obtained from `∂₊C × [0, 1]` by attaching `2`-handles along
+   `∂₊C × {1}` and then `3`-handles along some of the resulting sphere components; when no
+   component of `∂₋C` is a sphere, the cores of the `2`-handles are meridian discs (9.1.2, item 3
+   there). Cutting `C` along the cocores of the `1`-handles
+   leaves `∂₋C × [0, 1]`, or a ball when `∂₋C` is empty.
+4. **Gluing.** If `(C, ∂₋C)` and `(C', ∂₋C')` are compression bodies and a component `F` of
+   `∂₋C'` is identified with `∂₊C` by a diffeomorphism, then `C ∪_F C'`, with negative boundary
+   `∂₋C ∪ (∂₋C' ∖ F)`, is a compression body. A compression body whose negative boundary is a
+   union of spheres becomes a handlebody once balls are glued to them.
+
+**Heegaard splittings with boundary.** Let `∂M = ∂₁M ⊔ ∂₂M` be a partition of the boundary
+components of `M`. A **Heegaard surface** of `(M; ∂₁M, ∂₂M)` is a connected closed smooth
+surface `S ⊂ int M` that separates `M` into two pieces whose closures `C₁ ⊇ ∂₁M` and `C₂ ⊇ ∂₂M`
+are compression bodies with `∂₊Cᵢ = S` and `∂₋Cᵢ = ∂ᵢM`; the triple `M = C₁ ∪_S C₂` is a
+**Heegaard splitting** and the genus of `S` is its genus. When `M` is closed this is the
+splitting of 9.1. Prove:
+
+5. **Existence** (Scharlemann, §2.2): from a triangulation of `M` (Layer 11.2) fine enough that
+   no simplex meets two boundary components, the regular neighbourhood of `∂₁M` together with the
+   vertices and edges not meeting `∂₂M`, and that of `∂₂M` together with the dual edges not
+   meeting the first complex, are the two compression bodies of a Heegaard splitting. So every
+   `(M; ∂₁M, ∂₂M)` has a Heegaard surface.
+6. **Comparison with the pinned carrier.** For closed `M` the closures `C₁`, `C₂` of a Heegaard
+   surface of genus `g` form a `TauCeti.HeegaardSplitting M` of genus `g`, through
+   `HeegaardSplitting.ofIsClosed` and item 2; conversely every `TauCeti.HeegaardSplitting M` of a
+   closed smooth `3`-manifold is carried onto one of these by a homeomorphism of `M` isotopic to
+   the identity, its frontier being a bicollared surface (9.1) and hence isotopic to a smooth one
+   (Layer 11.2, Moise's theorem in its relative form, and Layer 11.2.1).
+7. **Stabilization** (Scharlemann, §3.1): for an arc `α ⊂ C₂` meeting `S` in its endpoints and
+   cobounding with an arc of `S` an embedded disc `D` (`D ∩ S` that arc), moving a closed tube of
+   `α` from `C₂` to `C₁` gives a Heegaard surface `S'` of genus `g(S) + 1` for the same partition;
+   the result does not depend on `α` up to isotopy (stated in Scharlemann, §3.1; route: any two such
+   arcs are isotopic through such arcs, by isotopy extension, Layer 3.3), so the **stabilization** of `S`
+   is defined up to isotopy. The cocore `D₁` of
+   the new `1`-handle of `C₁` and the disc `D₂ = D ∩ C₂'` are meridian discs with
+   `|∂D₁ ∩ ∂D₂| = 1`, transverse, and conversely a Heegaard surface with such a pair is a
+   stabilization (Scharlemann, Lemma 3.1). Stabilization commutes with the exchange of `C₁` and
+   `C₂` and with transport along diffeomorphisms of `M`.
+8. **The ∂-reduction lemma** (Casson–Gordon, Lemma 1.1; Scharlemann, Proposition 3.6): if `M` is
+   ∂-reducible, that is some properly embedded disc in `M` has boundary essential in `∂M`, then
+   every Heegaard surface `S` of `M` meets some such disc `E` in a single circle, essential in
+   `S`; `E ∩ C₁` or `E ∩ C₂` is then a spanning annulus and the other a meridian disc. The proof
+   is that of Haken's lemma (9.2; Scharlemann, Theorem 3.4), by outermost arcs and innermost
+   circles on `E`.
+
+**Checks.**
+- *Genus formula.* `T² × [0, 1]` with one `1`-handle on `T² × {1}` has `k = 1`, `h = 1`, `n = 1`
+  and positive boundary of genus `2`; two tori joined by one handle have `k = 2`, `h = 2`,
+  `n = 1` and genus `2` (by evaluation). A ball with two `1`-handles has genus `2`.
+- *Sphere components.* `S² × [0, 1]` with `∂₋ = S² × {0}` is a trivial compression body; capping
+  `∂₋` by a ball gives `D³`, the handlebody of genus `0`, as item 4 says.
+- *No genus below the boundary.* The solid torus `V` with the partition `(∂V; ∅)` has no Heegaard
+  sphere: `C₁` would have `∂₋C₁ = T²` and `∂₊C₁ = S²`, against item 1.
+- *Not every torus is a Heegaard surface.* For a nontrivial knot `K` in the interior of a solid
+  torus `V`, such as a `(2, 1)` cable of the core, the torus `∂N(K)` bounds a solid torus, but the
+  region between it and `∂V` is not a product, so it is not a compression body with `∂₊` the
+  torus `∂N(K)` and `∂₋ = ∂V` (item 1: equality of genera forces triviality).
+- *Stabilization criterion.* The genus-one splitting of `S³` into the Clifford solid tori
+  (`TauCeti.cliffordHeegaardSplitting`) has meridian discs meeting once, so it is the
+  stabilization of the genus-zero splitting (Scharlemann, Lemma 3.1 and Proposition 3.3).
+
+*Needs:* Layer 9.1, Layer 9.2 (Haken's lemma and its proof), Layer 1.1 (collars and corners),
+Layer 1.3 (handle attachment and gluing), Layer 1.7 (genus), Layer 3.3 (isotopy extension),
+Layer 11.2 (triangulations and Moise's theorem), Layer 11.2.1; Tau Ceti
+`HeegaardSplitting.ofIsClosed`, `TauCeti.SmoothAmbientIsotopic`,
+`TauCeti.cliffordHeegaardSplitting`.
+
+### 9.1.2 Meridian discs, disc systems and the fundamental group of a handlebody
+
+Let `(C, ∂₋C)` be a compression body. A **thickened disc** in `C` is a smooth embedding
+`e : D² × [−1, 1] → C` with `e⁻¹(∂C) = ∂D² × [−1, 1]` and `e(∂D² × [−1, 1]) ⊆ ∂₊C`; its disc is
+`D = e(D² × {0})`, transversely oriented by the `[−1, 1]` coordinate. It is a **meridian disc**
+when `∂D` is essential in `∂₊C`, that is bounds no disc in `∂₊C`. A **disc system** `Δ` is a finite
+family of meridian discs with pairwise disjoint thickenings; **cutting** `C` along `Δ` means
+removing the open thickenings `e(D² × (−1, 1))`, and the pieces are the components `C_v` of what
+remains. The **dual graph** `Γ_Δ` has a vertex for each piece and an edge for each disc, joining
+the pieces that contain its two sides `e(D² × {±1})`. `Δ` is **complete** when every piece is a
+ball or a product `F × [0, 1]` with `F` a component of `∂₋C`; a complete system of a handlebody
+of genus `g` is **minimal** when it has `g` discs. Prove:
+
+1. **Thickenings.** Every properly embedded smooth disc `D ⊂ C` meeting `∂C` transversely in
+   `∂D ⊂ ∂₊C` has a thickening, unique up to isotopy through thickenings, from the inward collar
+   of `∂C` (Layer 1.1) and the tube of `∂D` in `∂₊C` (Layer 1.5).
+2. **Cutting.** Each piece of `C` cut along `Δ` is a compression body whose negative boundary
+   is the union of the components of `∂₋C` it contains, and whose positive boundary is obtained
+   from part of `∂₊C` by cutting along `∂Δ` and capping each new circle with a copy of a disc;
+   cutting along one disc raises `χ(C)` by one. For a handlebody `H` of genus `g` the pieces are
+   handlebodies `H_v` with `Σ_v g(H_v) + b₁(Γ_Δ) = g`.
+3. **Complete systems.** When no component of `∂₋C` is a sphere, the cocores of the `1`-handles
+   of any handle presentation form a complete disc system: if cutting along a cocore leaves `C`
+   connected, a path in the positive boundary of the rest joins the feet of its handle, so the
+   boundary of the cocore is nonseparating in `∂₊C`; otherwise each side contains a component of
+   `∂₋C`, of positive genus, so neither side of that boundary in `∂₊C` is a disc (9.1.1 item 1).
+   A handlebody of genus `g` has a minimal complete system, whose
+   complement is a single ball and whose discs are nonseparating; every complete system of `H`
+   has at least `g` discs, and its dual graph has first Betti number `g`. The **standard discs**
+   of `TauCeti.handlebody g` are the `g + 1` products with `[−1, 1]` of the real segments of
+   `TauCeti.planarSurface g` (between consecutive holes, and from the outer circle to the first
+   and to the last hole); they cut the handlebody into the two balls `Im z ≥ 0` and `Im z ≤ 0`,
+   and any `g` of them form a minimal complete system.
+4. **Meridians are the null-homotopic curves.** An essential simple closed curve in `∂₊C` bounds a
+   meridian disc exactly when it is null-homotopic in `C` (Dehn's lemma, Layer 8.1), and the
+   kernel of `π₁(∂₊C) → π₁(C)` is normally generated by the boundaries of any complete disc
+   system (van Kampen, `TauCeti.isPushout_fundamentalGroup`, across the attached `2`-handles of
+   9.1.1 item 3).
+5. **The graph of groups of a disc system.** For any basing, `π₁(C, x)` is isomorphic to the
+   fundamental group `π₁(𝔸, T)` (`TauCeti.GraphOfGroups.π₁Tree`, `T` the darts of a maximal tree)
+   of the graph of groups `𝔸` over `Γ_Δ` whose vertex groups are the `π₁(C_v)` and whose edge
+   groups are trivial, that is to the free product of the `π₁(C_v)` with a free group of rank
+   `b₁(Γ_Δ)`. Route: induction on the number of discs, by van Kampen for the cover of `C` by the
+   complement of one disc `D` and the open thickening of `D`. When `D` separates `C`, enlarge each
+   side by the open thickening, so that the two open sets meet in the contractible thickening;
+   `TauCeti.isPushout_fundamentalGroup` and `TauCeti.vanKampenEquiv` give the free product of the
+   two sides, the one-edge case `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` with trivial edge
+   group. When `D` does not separate, the two open sets meet in two contractible components, and
+   `TauCeti.isPushout_fundamentalGroupoidOn` with one base point in each gives the HNN extension
+   of `π₁` of the complement along the trivial subgroup, its free product with `ℤ`, the one-loop
+   case `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`. The other discs are thickened discs in
+   the pieces; the induction does not use that their boundaries stay essential. Prove also that,
+   with trivial edge groups, `π₁(𝔸, T)` is the free product of the vertex groups with the free
+   group on the edges outside the tree, from the universal property
+   `TauCeti.GraphOfGroups.π₁Tree.homEquiv` (with trivial vertex groups this is
+   `TauCeti.GraphOfGroups.π₁Tree.equivFreeGroup`). For a handlebody every vertex group is free (9.1,
+   item 2 of 9.1.1).
+6. **Curves disjoint from the discs lie in one vertex group.** If a closed curve `γ` in `C` is
+   disjoint from every disc of `Δ`, pushing it out of the open thickenings along their `[−1, 1]`
+   coordinates moves it into a single piece `C_v`, and its free homotopy class in `C`
+   corresponds, under item 5, to the conjugacy class of an element of the vertex group
+   `π₁(C_v)`. If `γ` is not null-homotopic in `C` the vertex `v` is unique: a nontrivial element
+   fixing two vertices of the Bass–Serre tree fixes the edge path between them, whose edge
+   stabilizers are conjugates of the trivial edge groups (FreeGroupsAndLimitGroups §4.7). When
+   `Δ` is a complete system of a handlebody every vertex group is trivial, `π₁(H, x)` is the free
+   group on the edges of `Γ_Δ` outside a spanning tree, and a loop transverse to `Δ` represents the
+   word of its signed crossings with the discs dual to those edges; in particular a curve disjoint
+   from a complete system is null-homotopic in `H`.
+
+**Checks.**
+- *The standard discs.* For `TauCeti.handlebody g` the dual graph of the `g + 1` standard discs has
+  two vertices and `g + 1` edges, so `b₁ = g`, the rank of the pinned free fundamental group
+  (`TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`); dropping one disc leaves one
+  vertex and `g` loops (by evaluation).
+- *A separating disc.* A separating meridian disc `E` of the genus-two handlebody cuts it into two
+  solid tori, with `π₁ = ⟨a⟩ ∗ ⟨b⟩`: the longitude of the first solid torus lies in the vertex
+  group `⟨a⟩` and not in any conjugate of `⟨b⟩`, while a curve crossing `E` twice and representing
+  `ab` lies in no conjugate of either vertex group, its image in `ℤ²` being `(1, 1)` (by
+  evaluation).
+- *Uniqueness needs nontriviality.* A meridian of the first solid torus is null-homotopic and lies
+  in both vertex groups.
+- *Essential boundary.* A disc whose boundary bounds a disc in `∂₊C` is not a meridian disc: in
+  the solid torus such a disc cuts off a ball, and it does not lower the genus.
+- *Sphere components.* For `C = (S² ⊔ S²) × [0, 1]` with one `1`-handle joining the two tops,
+  `∂₊C = S²` (9.1.1 item 1: `0 + 1 − 2 + 1 = 0`), so the boundary of the cocore bounds a disc in
+  `∂₊C`; the only disc system is empty and `C` has no complete system. This is why item 3 and
+  item 3 of 9.1.1 exclude sphere components of `∂₋C`.
+
+*Needs:* Layer 9.1.1, Layer 9.1, Layer 1.1, Layer 1.5, Layer 8.1 (Dehn's lemma);
+FreeGroupsAndLimitGroups §4.7; Tau Ceti `TauCeti.planarSurface`, `TauCeti.handlebody`,
+`TauCeti.GraphOfGroups`, `TauCeti.GraphOfGroups.π₁Tree`, `TauCeti.GraphOfGroups.π₁Tree.homEquiv`,
+`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI`, `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`,
+`TauCeti.GraphOfGroups.π₁Tree.equivFreeGroup`, `TauCeti.isPushout_fundamentalGroup`,
+`TauCeti.vanKampenEquiv`, `TauCeti.isPushout_fundamentalGroupoidOn`,
+`TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`.
+
+### 9.1.3 Heegaard splittings of handlebodies and compression bodies; Reidemeister–Singer
+
+Let `H` be a handlebody of genus `g`. A Heegaard surface of `(H; ∂H, ∅)` splits `H` into a
+compression body `C` with `∂₋C = ∂H` and a handlebody `V`; the partition `(∅, ∂H)` is the same
+up to exchanging the sides. The **trivial** Heegaard surface is `∂H × {1/2}` in a collar
+`∂H × [0, 1]` of `∂H` (Layer 1.1), and `S_k` denotes its `k`-fold stabilization (9.1.1 item 7).
+Prove:
+
+1. **Every genus at least `g`.** `S_k` is a Heegaard surface of `H` of genus `g + k`, and every
+   Heegaard surface of `H` has genus at least `g` (9.1.1 item 1).
+2. **Splittings of handlebodies are standard** (Scharlemann, §7, the first step of the proof of
+   Theorem 7.1; Lei, *On stability of Heegaard splittings*): every Heegaard surface of `H` of genus
+   `g + k` is isotopic to `S_k`. So the isotopy classes of Heegaard surfaces of `H` correspond to
+   the natural numbers `k`. Route: induction on `g`. For `g = 0`, glue a ball `B` to `∂H` to
+   obtain a splitting of `S³` (9.1.1 item 4), carried side to side onto the `k`-fold
+   stabilization of the genus-zero splitting by an isotopy of `S³` (Waldhausen's theorem, 9.1), and
+   move the image of `B` back onto `B` by the disc theorem (Layer 3.3) inside its side of `S_k`.
+   The result is a diffeomorphism of `S³` equal to the identity near `B` and carrying `S` to
+   `S_k`; its restriction `φ` to `H` is the identity near `∂H`. Choose a closed ball `D ⊂ int H`
+   containing the support of `φ`, an open ball `U ⊂ int H` disjoint from `S_k`, and a diffeotopy
+   `h_t` of `H`, the identity near `∂H`, with `h₁(D) ⊂ U` (the disc theorem for arbitrary centres
+   in `int H`, with compactly supported isotopy extension, Layer 3.3). Then
+   `F_t = h_t ∘ φ⁻¹ ∘ h_t⁻¹ ∘ φ` is a diffeotopy of `H`, the identity near `∂H`, with `F₀` the
+   identity, and `F₁(S) = S_k`, since `h₁ ∘ φ⁻¹ ∘ h₁⁻¹` is the identity outside `U` and so on
+   `S_k`. This does not use Cerf's theorem (3.4), which would make `φ` itself isotopic to the
+   identity fixing `∂H`. For
+   `g ≥ 1`, `H` is ∂-reducible; the ∂-reduction lemma (9.1.1 item 8) gives a meridian disc `E` of
+   `H` meeting `S` in one circle; cutting along `E` gives Heegaard surfaces of one or two
+   handlebodies of smaller genus, standard by induction, and `S` is their boundary sum along `E`,
+   which is `S_k` because stabilization commutes with that sum.
+3. **Splittings of compression bodies are standard.** For a compression body `(B, ∂₋B)`, every
+   Heegaard surface of `(B; ∂₊B, ∂₋B)` is isotopic to a stabilization of a parallel copy of
+   `∂₊B`. Route: induction on the number of `1`-handles of `B` and on the genus of the surface. A
+   Heegaard surface of genus `g(∂₊B)` is parallel to `∂₊B`, the compression body between them
+   being trivial (9.1.1 item 1); one of larger genus that is a stabilization (9.1.1 item 7) is
+   standard by induction on the genus. Cap the sphere components of `∂₋B` by balls (9.1.1 item 4)
+   to obtain `B̂`. The caps can be moved off a given properly embedded disc by an isotopy supported
+   in the interior of the piece containing them, so a meridian disc of `B̂`, or a pair of
+   stabilizing discs of a Heegaard surface of `B̂`, gives one of `B`. If `B̂` is neither a ball nor
+   a product, it has a meridian disc (9.1.2 item 3), hence so has `B`, and the ∂-reduction lemma
+   lowers the number of `1`-handles as in item 2. If `B̂` is a ball, a surface of positive genus is
+   a stabilization in `B̂` by item 2, hence in `B`. If `B̂` is a product `F × [0, 1]` with `F`
+   closed, connected and of positive genus, a surface of genus above `g(F)` is a stabilization in
+   `B̂`, hence in `B`, by Scharlemann–Thompson, *Heegaard splittings of (surface) × I are standard*
+   (target here, on their thin-position argument through Layer 9.2's Haken lemma and Waldhausen's
+   theorem).
+4. **Reidemeister–Singer with boundary** (Scharlemann, Theorem 7.1; Lei): any two Heegaard surfaces
+   of `(M; ∂₁M, ∂₂M)` become isotopic after finitely many stabilizations of each. Route (Lei's):
+   let the two surfaces be `Σ` and `Σ'`, with compression bodies `K₁, K₂` and `K₁', K₂'`, where
+   `∂₋Kᵢ = ∂₋Kᵢ' = ∂ᵢM`. Take a spine of `K₁` relative to `∂₁M` and a spine of `K₂'` relative to
+   `∂₂M`, disjoint after general position, and remove open regular neighbourhoods of both. The
+   rest has a Heegaard surface `Σ''` separating the two neighbourhoods (9.1.1 item 5), which is a
+   Heegaard surface of `M` (9.1.1 item 4). The complement of the first neighbourhood is a copy of
+   `K₂`, with positive boundary `Σ`, and the complement of the second a copy of `K₁'`, with
+   positive boundary `Σ'`; `Σ''` is a Heegaard surface of both, so by item 3 it is a stabilization
+   of `Σ` and of `Σ'`. For closed `M` this is the Reidemeister–Singer theorem of 9.1.
+
+**Checks.**
+- *Solid torus.* The solid torus has Heegaard surfaces of genus `1, 2, 3, …`, one isotopy class
+  each, and none of genus `0` (9.1.1 Check).
+- *The ball.* `B³` with the partition `(∂B³; ∅)` has the sphere `∂B³ × {1/2}`, and every Heegaard
+  surface of genus `k` is its `k`-fold stabilization; with the ball glued on this is Waldhausen's
+  theorem for `S³`.
+- *Product versus handlebody.* `T² × [0, 1]` with the partition `(T² × {0}; T² × {1})` has the
+  torus `T² × {1/2}` as its genus-one Heegaard surface; with the partition
+  `(T² × {0} ∪ T² × {1}; ∅)` its Heegaard surfaces have genus at least `2`, by 9.1.1 item 1 with
+  `k = 2`, `h = 2`.
+
+*Needs:* Layer 9.1.1, Layer 9.1.2 (meridian discs), Layer 9.1 (Waldhausen's theorem), Layer 9.2
+(Haken's lemma), Layer 1.1, Layer 3.3 (the disc theorem for arbitrary centres and isotopy
+extension), Layer 2.1.
 
 ### 9.2 Heegaard genus, rank and Li's theorem
 
@@ -9018,12 +9302,195 @@ prove the rank inequality for it by the same argument.
 `3`-manifolds, for Li's theorem); Tau Ceti's van Kampen theorem
 `TauCeti.isPushout_fundamentalGroup`.
 
+### 9.3 Pants decompositions of surfaces
+
+Let `F` be a compact connected oriented smooth surface of genus `g` with `b` boundary circles and
+`χ(F) = 2 − 2g − b < 0`, and write `ξ(F) = 3g − 3 + b`. A **curve** is a smooth embedded circle in
+the interior of `F`, the image of a `TauCeti.SmoothCircleEmbedding`; it is **essential** when it
+bounds no embedded disc in `F` and cobounds no embedded annulus with a boundary circle of `F`
+(two-sidedness and cutting along a curve are Layer 1.7.2's, and on an oriented surface every
+curve is two-sided; Layer 11.2.1's comparison of smooth and topological surfaces lets the
+topological arguments of the references apply to smooth curves). A **multicurve** is a finite set of pairwise disjoint essential curves no two of
+which cobound an embedded annulus. A **pair of pants** is a compact connected surface of genus
+`0` with three boundary circles, diffeomorphic to the smoothing of `TauCeti.planarSurface 2`. A
+**pants decomposition** of `F` is a multicurve `P` such that every component of the surface `F_P`
+cut along `P` (Layer 1.7.2) is a pair of pants; its curves are the **cuffs** and those components
+its **pants**. Two pants decompositions are **isotopic** when an isotopy of `F` fixing `∂F`
+carries the cuffs of one onto the cuffs of the other. Prove:
+
+1. **Counting** (Hatcher, *Pants decompositions of surfaces*, introduction): a pants decomposition
+   has exactly `ξ(F) = 3g − 3 + b` cuffs and `2g − 2 + b = −χ(F)` pants; for a closed surface of
+   genus `g ≥ 2`, `3g − 3` cuffs and `2g − 2` pants. Route: cutting along a curve preserves `χ`
+   (Layer 1.7.2) and each pants has `χ = −1`; counting boundary circles, `3(2g − 2 + b) =
+   2·#P + b`.
+2. **Existence and extension.** Every multicurve is contained in a pants decomposition, every
+   multicurve has at most `ξ(F)` curves, and a multicurve is a pants decomposition exactly when
+   it has `ξ(F)` curves. Route: no component of `F` cut along a multicurve is a disc or an annulus
+   (that would make a curve inessential or two curves, or a curve and a boundary circle,
+   cobound an annulus), so each has `χ < 0`; a component that is not a pair of pants has genus at
+   least one or genus zero with at least four boundary circles (Layer 1.7), and so contains a
+   curve that is essential there; such a curve is essential in `F` and cobounds no annulus with a
+   curve of the multicurve; add it and induct, the number of curves being bounded by the count of
+   item 1 applied to the components.
+3. **Prescribed subsurfaces.** For a multicurve `m` with cut components `F_1, …, F_r`, the pants
+   decompositions of `F` containing `m` are exactly the sets `m ∪ P_1 ∪ ⋯ ∪ P_r` with `P_j` a pants
+   decomposition of `F_j` (empty when `F_j` is a pair of pants). Every cuff outside `m` therefore
+   lies in the interior of exactly one `F_j`, and pants decompositions may be prescribed
+   independently on the subsurfaces cut out by `m`.
+4. **Transport.** A diffeomorphism of `F` carries pants decompositions to pants decompositions
+   and induces an isomorphism of their dual graphs (a vertex for each pants, an edge for each
+   cuff, a leg for each boundary circle of `F`, labelled by that circle, the labels permuted as
+   the diffeomorphism permutes the boundary circles); `Mod(F)` (Layer 1.7.2) acts on isotopy
+   classes of pants decompositions, preserving the isomorphism type of the labelled dual graph.
+5. **Curves on the two simplest surfaces.** For `F` a torus with one boundary circle (type
+   `(1, 1)`) or a sphere with four (type `(0, 4)`) the essential curves up to isotopy correspond
+   to slopes `p/q ∈ ℚ ∪ {∞}`: on the one-holed torus through the capped torus and its slopes
+   (Layer 1.7.2's `Mod⁺(T²) ≅ SL₂(ℤ)` and the slope convention of Layer 5), on the four-holed
+   sphere through the branched double cover `T² → S²` by `x ↦ −x` with discs about the four
+   branch points removed, an essential curve lifting to two parallel curves of one slope
+   (Hatcher, Example after the Theorem). Curves of slopes `p/q` and `r/s` with `|ps − qr| = 1` are realized meeting
+   transversely in one point on the one-holed torus and in two points on the four-holed sphere.
+6. **Elementary moves and the pants graph** (Hatcher–Thurston; Hatcher): let `F_β` be the
+   component of `F` cut along `P ∖ {β}` containing the cuff `β` of `P`. Replacing `β` by a curve
+   `γ` in the interior of `F_β`, essential in `F_β` and not isotopic in `F_β` to a boundary circle
+   of `F_β`, that meets `β` transversely in one point (an S-move, when `F_β` has type `(1, 1)`) or
+   in two points (an A-move, when `F_β` has type `(0, 4)`), gives a pants decomposition. In the
+   S-move the essentiality is automatic, since a curve meeting `β` once is nonseparating; in the
+   A-move it is not: a small circle about a point of `β` meets `β` twice and bounds a disc. The **pants graph**
+   `𝒫(F)` (as a `SimpleGraph`) has the isotopy classes of pants decompositions as vertices and
+   the elementary moves as edges. Prove that `𝒫(F)` is connected (Hatcher–Thurston, as recorded
+   in the introduction of Hatcher, *Pants decompositions of surfaces*, where `𝒫(F)` is the
+   `1`-skeleton of the pants complex, whose simple connectivity is that paper's Theorem). Route: induction on `ξ(F)`. For `ξ(F) = 1` the pants graph is the
+   Farey graph of item 5, connected by the Euclidean algorithm. For `ξ(F) ≥ 2`, two pants
+   decompositions sharing a cuff `α` are joined inside `F` cut along `α`, a disjoint union of
+   surfaces of smaller `ξ` whose pants graphs are connected by induction (moves there are moves
+   in `F`); in general join a cuff of the first to a cuff of the second by a path of the curve
+   graph, consecutive curves disjoint and not cobounding an annulus, extend each consecutive pair
+   to a pants decomposition by item 2, and join consecutive decompositions through their shared
+   curve.
+7. **The curve graph.** The curve graph of `F`, with vertices the isotopy classes of essential
+   curves and edges the pairs with disjoint non-isotopic representatives, is connected when
+   `ξ(F) ≥ 2` (Farb–Margalit, Theorem 4.3, by their surgery argument), on the bigon criterion
+   (Farb–Margalit, Proposition 1.7: two transverse curves meet minimally in their isotopy classes
+   exactly when they bound no embedded bigon). The bigon criterion is a target here for every `F`
+   of this subsection, closed or with boundary, by Farb–Margalit's proof through the universal
+   cover.
+
+**Checks.**
+- *Genus two.* A closed surface of genus two has pants decompositions with `3` cuffs and `2`
+  pants, of two kinds: three nonseparating cuffs (dual graph the theta graph) and two
+  nonseparating cuffs with a separating one (dual graph two loops joined by an edge); they are
+  in different `Mod(F)`-orbits (item 4) and joined by A- and S-moves (item 6).
+- *The hypothesis `χ < 0`.* The torus (`ξ = 0`) and the annulus (`ξ = −1`) have no pants
+  decomposition: the empty multicurve cuts them into themselves, which are not pairs of pants; for `χ < 0` the empty
+  multicurve is a pants decomposition exactly when `F` is a pair of pants, `ξ = 0`.
+- *Moves are not arbitrary replacements.* On the four-holed sphere the curves of slopes `0 = 0/1`
+  and `2 = 2/1` have `|0·1 − 1·2| = 2` and meet in at least four points, so replacing one by the
+  other is not an A-move; they are at distance two in the pants graph, through the slope `1`
+  (`|0·1 − 1·1| = 1` and `|1·1 − 1·2| = 1`).
+- *Essential, not merely nontrivial in homology.* A separating curve cutting the closed genus-two
+  surface into two one-holed tori is essential although null-homologous; a curve cobounding an
+  annulus with a boundary circle is not essential although it is nontrivial in `π₁(F)`.
+
+*Needs:* Layer 1.7 (classification and genus), Layer 1.7.2 (cutting, mapping class groups,
+`Mod⁺(T²)`), Layer 11.2.1 (smooth and topological curves), Layer 5.1 (slopes on a torus); Tau
+Ceti `TauCeti.SmoothCircleEmbedding`, `TauCeti.planarSurface`; Mathlib `SimpleGraph`,
+`SimpleGraph.Connected`.
+
+### 9.4 Pants decompositions of Heegaard surfaces
+
+Let `M = C₁ ∪_S C₂` be a Heegaard splitting (9.1.1) with `S` of genus `h`. A curve in `S` is
+**meridional on side `i`** when it bounds a meridian disc of `Cᵢ` (9.1.2), and a pants
+decomposition of `S` is **meridional on side `i`** when every cuff is. For a disc system `Δ` of a
+compression body `C`, a pants decomposition of `∂₊C` is **adapted to `Δ`** when it contains one
+curve of each class of the boundaries of the discs of `Δ` under cobounding an annulus. Prove:
+
+1. **Meridional pants decompositions of handlebodies.** A handlebody `V` of genus `g ≥ 2` has a
+   pants decomposition of `∂V` that is meridional on the side of `V`. For such a decomposition the
+   cuffs bound pairwise disjoint meridian discs (innermost circles of intersection, `V` being
+   irreducible by Alexander's theorem through `V ⊂ S³`, Layer 8.1), which form a complete disc
+   system cutting `V` into `2g − 2` balls, one for each pants, with dual graph the dual graph of
+   the decomposition (trivalent, first Betti number `g`). Call two disjoint meridian discs of `V`
+   parallel when their boundaries cobound an annulus in `∂V`. For every disc system `Δ` of `V`
+   there is a complete disc system, containing one disc of each parallel class of `Δ`, whose
+   boundaries form a meridional pants decomposition adapted to `Δ`: add a minimal complete system
+   of every piece, discard discs parallel to a kept one (keeping a disc of `Δ` in each class that
+   has one), and cut each ball meeting `k ≥ 4` discs by a further meridian disc separating them
+   two from `k − 2`.
+2. **Cuffs in vertex groups.** If `C` is a compression body with `g(∂₊C) ≥ 2` and `Δ` a disc
+   system, a pants decomposition of `∂₊C` adapted to `Δ` exists (9.3 item 2). Every cuff of it
+   is disjoint from `Δ` after isotopy and lies in the positive boundary of exactly one piece
+   `C_v`; its free homotopy class in `C` is that of an element of the vertex group `π₁(C_v)`,
+   with `v` unique when the cuff is not null-homotopic in `C` (9.1.2 item 6). The cuffs in `∂Δ`
+   are null-homotopic in `C`. When `Δ` is complete in a handlebody every cuff is null-homotopic.
+3. **Stabilization adds three cuffs and two pants.** Let `P` be a pants decomposition of `S`,
+   `h ≥ 2`, and let `S'` be the stabilization of `S` (9.1.1 item 7) performed along an arc whose
+   parallel arc in `S` lies in the interior of a pants `Q` of `P` with boundary circles
+   `x₁, x₂, x₃`. Let `D₁ ⊂ C₁'` and `D₂ ⊂ C₂'` be the stabilizing meridian discs, with
+   `|∂D₁ ∩ ∂D₂| = 1`, let `c₀` be the boundary of a regular neighbourhood of `∂D₁ ∪ ∂D₂` in `S'`,
+   let `m = ∂D₁`, and let `d` be a curve in `Q` minus the open stabilization disc separating
+   `x₁` and `c₀` from `x₂` and `x₃`.
+   Then `P' = P ∪ {c₀, d, m}` is a pants decomposition of `S'`, whose pants are those of `P` other
+   than `Q` and the three pants bounded by `(x₁, c₀, d)`, `(d, x₂, x₃)` and `(c₀, m, m)`. The cuff
+   `c₀` bounds a meridian disc on each side, `m` bounds one in `C₁'`, and `d` is freely homotopic
+   in `M` to `x₁` (with an orientation), since `c₀` is null-homotopic in `M`; any boundary circle of
+   `Q` may play the role of `x₁`, and `m = ∂D₂` gives the same with the sides exchanged. For
+   `h = 1`, `P' = {c₀, m, ℓ}` for any essential curve `ℓ` of the one-holed torus `S` minus the
+   stabilization disc. So `k` stabilizations add `3k` cuffs and `2k` pants with these properties.
+4. **Heegaard surfaces of handlebodies adapted to a disc system.** Let `H` be a handlebody of
+   genus `g`, `Δ` a disc system with pieces `H_v`, `k ≥ 0` with `g + k ≥ 2`, and choose a piece
+   `H_w` (or, more generally, a number `k_v` of stabilizations for each piece, with sum `k`). Take
+   the discs of `Δ` vertical in the collar of 9.1.3, so that the trivial surface meets them in
+   parallel copies of their boundaries, and stabilize inside `H_w` away from `Δ`. The result is a
+   Heegaard surface of `H` of genus `g + k`, isotopic to `S_k` (9.1.3 item 2), with a pants
+   decomposition `P` whose cuffs are disjoint from `Δ`, each lying in one piece `H_v` and hence in
+   a conjugate of the vertex group `π₁(H_v)` (unique when not null-homotopic in `H`), the `3k`
+   cuffs added by the stabilizations being null-homotopic in `H` or freely homotopic in `H` to
+   earlier cuffs (item 3). Every pants decomposition of the trivial surface adapted to `Δ` arises
+   as the `k = 0` case, and the decompositions of `S_k` constructed here arise from them by
+   item 3.
+
+**Checks.**
+- *Genus two, standard discs.* The three standard discs of `TauCeti.handlebody 2` (9.1.2) have
+  boundaries forming a meridional pants decomposition with `3 = 3·2 − 3` cuffs, cutting the
+  handlebody into `2 = 2·2 − 2` balls with the theta graph as dual graph (by evaluation).
+- *Genus `g`, standard discs.* The `g + 1` standard discs of `TauCeti.handlebody g` cut it into two
+  balls each meeting `g + 1` discs; `g − 2` further separating discs in each ball give
+  `(g + 1) + 2(g − 2) = 3g − 3` meridional cuffs (by evaluation).
+- *Vertex groups.* For a separating disc `E` of the genus-two handlebody, `{∂E, μ₁, μ₂}` (meridians
+  of the two solid tori) is meridional, while `{∂E, λ₁, λ₂}` (longitudes) is adapted to `{E}`
+  and not meridional: `λᵢ` lies in the vertex group `⟨aᵢ⟩` and nowhere else (9.1.2 Check).
+- *Stabilizing a genus-one surface.* For the solid torus with its trivial surface and one
+  stabilization, `{c₀, m, μ}` with `μ` a meridian consists of null-homotopic cuffs, and
+  `{c₀, m, λ}` with `λ` a longitude has `λ` representing a generator of `π₁ = ℤ`; both have
+  `3 = 3·2 − 3` cuffs (by evaluation).
+- *Counting after stabilization.* From genus `h ≥ 2`, one stabilization takes `3h − 3` cuffs and
+  `2h − 2` pants to `3h` and `2h`, as item 3 adds three cuffs and replaces one pants by three.
+
+*Needs:* Layer 9.1.1, Layer 9.1.2, Layer 9.1.3, Layer 9.3, Layer 8.1 (Alexander's theorem and
+Dehn's lemma); FreeGroupsAndLimitGroups §4.7; Tau Ceti
+`TauCeti.handlebody`, `TauCeti.planarSurface`.
+
+`Suggested.lean` states the stabilization statement of 9.1 for the pinned splittings as
+`exists_heegaardSplitting_genus_eq`, the count of 9.3 item 1 for closed surfaces on the boundary
+of the pinned standard handlebody, in topological form (topologically embedded circles, Layer
+11.2.1 passing between smooth and topological circles), as
+`card_pantsDecomposition_frontier_handlebody`, and the meridional pants decomposition of item 1
+for the pinned standard handlebody, also in topological form, as
+`exists_meridional_pantsDecomposition_frontier_handlebody`; all three proofs are targets of this
+layer.
+
 ### Examples
 
 The genus-zero and genus-one splittings of `S³`; `S¹ × S²` and the lens spaces as genus-one
 manifolds; `T³` as a genus-three manifold.
 The native splittings of these manifolds (9.1); `ℝP² × S¹` as the non-orientable case; `T³` with
 genus equal to its rank `3`.
+The Heegaard surfaces of the ball, the solid torus and `T² × [0, 1]` (9.1.3); the standard discs
+of `TauCeti.handlebody g` and a separating disc of the genus-two handlebody with its free-product
+decomposition (9.1.2); the pants decompositions of the closed genus-two surface and the Farey graph
+of the one-holed torus and the four-holed sphere (9.3); meridional and adapted pants decompositions
+of the genus-two handlebody and of a stabilized solid torus (9.4).
 
 ### Dependencies
 
@@ -9035,6 +9502,11 @@ Also Layer 1.1 (corners), Layer 2.1 (bicollars), Tau Ceti's `TauCeti.unknotZeroD
 `0`-surgery on the unknot behind the native splitting of `S¹ × S²`), Layer 7.2 (hyperbolic
 manifolds for Li's theorem) and Tau Ceti's van Kampen theorem; the native handlebodies, splittings,
 genus, rank inequality and rank-versus-genus declarations of the supplier contracts.
+Layers 9.1.1–9.1.3 and 9.4 also need Layer 3.3 (isotopy extension and the disc theorem), Layer 8.1
+(Dehn's lemma and Alexander's theorem), Layer 11.2.1, FreeGroupsAndLimitGroups §4.7 and Tau
+Ceti's two-set van Kampen theorems and graphs of groups; Layer 9.3 needs only Layers 1.7, 1.7.2,
+5.1 and 11.2.1.
+
 ## Layer 10: foliations of 3-manifolds
 
 Foliations are Tau Ceti's at the pin (*From Tau Ceti*): `TauCeti.Foliation I n M k` is a `C^n`
@@ -10007,6 +10479,21 @@ This roadmap owns the following, by layer.
   It also owns the boundary surface and the handle description of the pinned handlebody, and the
   non-orientable handlebodies with the Heegaard splittings and Heegaard genus of non-orientable
   closed `3`-manifolds (Layers 9.1 and 9.2).
+  It owns compression bodies and Heegaard splittings of compact orientable `3`-manifolds with
+  boundary, their existence, stabilization and the comparison with the pinned splittings, and the
+  ∂-reduction lemma (Layer 9.1.1); meridian discs, disc systems, cutting along them and the
+  graph-of-groups decomposition of the fundamental group of a compression body along a disc system,
+  with the vertex-group statement for curves disjoint from the discs (Layer 9.1.2); the
+  standardness of Heegaard splittings of handlebodies and compression bodies, the
+  Scharlemann–Thompson theorem for `F × [0, 1]` and the Reidemeister–Singer theorem with boundary
+  (Layer 9.1.3); essential curves, multicurves and pants decompositions of compact orientable
+  surfaces, their counts, existence and extension, the slopes of curves on the one-holed torus and
+  the four-holed sphere, the bigon criterion for compact orientable surfaces, the connectivity of
+  the curve graph and of the pants graph (Layer 9.3); and meridional and adapted pants decompositions of Heegaard surfaces and
+  their behaviour under stabilization (Layer 9.4). Heegaard surfaces here are orientable;
+  strongly irreducible splittings, untelescoping and the Casson–Gordon theorem on weakly reducible
+  splittings, and the `2`-cells of the pants complex with its simple connectivity (Hatcher) are
+  not targets of this roadmap.
 - **Layer 10.** Codimension-one transversely oriented foliations of 3-manifolds, Reeb
   components, Reeb stability, the Novikov–Rosenberg theorem and the existence of foliations
   on closed orientable 3-manifolds.
@@ -10115,7 +10602,9 @@ This roadmap leaves the following to other roadmaps.
 - **Proofs of the end theorems owned elsewhere.** The proof of geometrization, hence of the
   Poincaré conjecture, is Ricci-flow analysis (RicciFlow); Poincare3D, which consumes this
   roadmap, owns the Ricci-surgery proof of the Poincaré theorem and states its smooth forms,
-  including Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (Layer 8.6). The proof of Freedman's theorem is
+  including Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (Layer 8.6).
+  CerfTheory §5.3 proves Cerf's theorem and DiffeomorphismGroupsOfThreeManifolds Layer 3 the
+  Smale conjecture, both as Layer 3.4 states them. The proof of Freedman's theorem is
   the disc embedding theorem in dimension four (FourManifolds), which also owns the
   dimension-four case of the annulus theorem and the existence of normal bundles for
   locally flat surfaces in topological four-manifolds stated in Layer 2.1. Manolescu's theorem is proved by
@@ -10128,8 +10617,7 @@ This roadmap leaves the following to other roadmaps.
   of four-manifolds; this roadmap states nothing on that manifold, and Layer 11.2 cites it from the
   literature, as a Check, for why its theorems carry a dimension bound.
 - **GeometricTopology, Part II** starts where this roadmap stops, at the statements and
-  carriers of the end theorems, and owns their proofs that this roadmap does not: Cerf's
-  theorem and Hatcher's proof of the Smale conjecture (from Layers 3.1–3.3), the cyclic
+  carriers of the end theorems, and owns their proofs that this roadmap does not: the cyclic
   surgery theorem (from Layers 5.2 and 8, through the Culler–Shalen theory of essential
   surfaces at ideal points of the character variety), Thurston's hyperbolic Dehn surgery theorem
   stated in Layer 7.3 (from Layers 5.2 and 7.1–7.3, through the deformation space of the holonomy
@@ -10185,6 +10673,20 @@ This roadmap leaves the following to other roadmaps.
   theorem); Part II, which consumes those layers, builds the
   stable tangent microbundle, `BTOP` and `BPL` and owns the Kirby–Siebenmann theorem, and that is
   where FourManifolds' contract `gap:tangent-microbundle-stable-classifier` is addressed.
+- **Heegaard diagrams and surfaces.** Heegaard diagrams of closed `3`-manifolds (the attaching
+  circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
+  moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
+  CombinatorialHeegaardFloer's, which consume Layer 9; the van Kampen theorem for graphs of spaces
+  and bicollared splittings in general is GraphsOfSpaces' (its §6.1), and 9.1.2 item 5 proves the
+  case of a disc system in a compression body directly from Tau Ceti's van Kampen theorems;
+  TeichmullerGeometry §5.5 states the bigon criterion on its closed model surface, the closed case
+  of 9.3 item 7; the converse of the dual-graph invariance of 9.3 item 4 (decompositions with
+  isomorphic labelled dual graphs lie in one `Mod(F)`-orbit) and the finiteness of the number of
+  these orbits are the pants case of ComplexCurveModuli §0.1e;
+  and Bass–Serre theory is FreeGroupsAndLimitGroups' (its Layer 4); essential curves, cutting
+  and pants decompositions of smooth surfaces are this roadmap's (Layers 1.7.2 and 9.3);
+  Fenchel–Nielsen coordinates and the hyperbolic geometry of pants are TeichmullerGeometry's (its
+  Layer 7).
 - **Knot tables and computation.** Tabulated volumes, knot tables and finite enumerations are
   not targets. Small computed values appear only as Checks on the definitions they test.
 - **Recorded at the pin, not targets.** Yasui's theorem `TauCeti.YasuiTheorem`, the negation of
@@ -10247,6 +10749,8 @@ This roadmap leaves the following to other roadmaps.
   (`Mathlib/Algebra/Quandle.lean`), `PresentedGroup`, `Group.rank` for finitely generated groups
   (`Mathlib/GroupTheory/Rank.lean`), `Group.IsPerfect`, `commutator`, `ZMod`.
   `Group.rank` needs `[Group.FG G]`; also `Matrix.det` and `PresentedMonoid`.
+- Graphs: `SimpleGraph` and `SimpleGraph.Connected`, for the curve graph and the pants graph of
+  Layer 9.3.
 
 ### From Tau Ceti (commit 2fd255d9)
 
@@ -10835,6 +11339,23 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `AbstractSimplicialComplex.realizationStandardSuccSimplexBoundaryHomeomorphSphere n : |∂Δⁿ⁺¹| ≃ₜ Sⁿ`
   (`Simplex/BoundarySphere.lean`); the Zeeman declarations in `SimplicialComplex/Zeeman.lean`;
   `TauCeti.IsTriangulable` in `Topology/Triangulable/Basic.lean`; and `TauCeti.FiniteCWType`.
+- **Graphs of groups** (`GroupTheory/GraphOfGroups/`): `TauCeti.GraphOfGroups` over a
+  `TauCeti.SerreGraph`, with its presentation `TauCeti.GraphOfGroups.π₁Tree`, its universal
+  property `TauCeti.GraphOfGroups.π₁Tree.homEquiv`, the free group
+  `TauCeti.GraphOfGroups.π₁Tree.equivFreeGroup` and the one-edge cases
+  `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` and `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`
+  (`GraphOfGroups/OneEdge.lean`); with the two-set van Kampen theorems
+  `TauCeti.isPushout_fundamentalGroup`, `TauCeti.vanKampenEquiv`
+  (`AlgebraicTopology/FundamentalGroup/VanKampen/Basic.lean`) and
+  `TauCeti.isPushout_fundamentalGroupoidOn` (`AlgebraicTopology/FundamentalGroupoid/Pushout.lean`),
+  Layer 9.1.2 computes the graph of groups of a disc system, whose edge groups are trivial, as one
+  of these.
+
+### From TauCetiRoadmap.FreeGroupsAndLimitGroups
+
+§4.7 (*The Bass–Serre tree of a graph of groups*): the Bass–Serre tree and its vertex and edge
+stabilizers, the conjugates of the vertex and edge groups. Layer 9.1.2 consumes it for the
+uniqueness of the vertex group containing a nontrivial element when the edge groups are trivial.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
@@ -11153,6 +11674,23 @@ unit disc, where the gauge is the norm.
   Scharlemann also: Section 1, and Section 7 (the PL equivalence of any two triangulations of a
   `3`-manifold, for Layer 11.2). Li: Theorems 1.1 and 1.2. Hempel, *3-Manifolds*, also: Chapters 2
   and 3.
+  Scharlemann also, for Layers 9.1.1–9.1.3: §2.2 (compression bodies and splittings with
+  boundary), §3.1 and Lemma 3.1 (stabilization), Propositions 3.3 and 3.6, Theorem 7.1 with its
+  proof (Lei's argument). A. Casson, C. McA. Gordon, *Reducing Heegaard splittings*, Topology Appl.
+  27 (1987), 275–283: Lemma 1.1. F. Lei, *On stability of Heegaard splittings*, Math.
+  Proc. Cambridge Philos. Soc. 129 (2000), 55–57: its theorem, that any two Heegaard splittings
+  of a compact `3`-manifold have a common stabilization (Scharlemann's Theorem 7.1), and its
+  proof. M. Scharlemann, A. Thompson, *Heegaard splittings of (surface) × I are standard*, Math.
+  Ann. 295 (1993), 549–564: its main theorem, listed for closed orientable surfaces in
+  Scharlemann, §6.4.
+- A. Hatcher, W. Thurston, *A presentation for the mapping class group of a closed orientable
+  surface*, Topology 19 (1980), 221–237: the connectivity of the pants graph, as recorded in the
+  introduction of the next reference (Layer 9.3 item 6). A. Hatcher, *Pants decompositions of
+  surfaces*, arXiv math/9906084 (1999): the introduction (counts, S-moves and A-moves), the
+  Theorem (the pants complex) and the Example after it (slopes on the surfaces of types `(1, 1)`
+  and `(0, 4)`). Farb–Margalit, *A Primer on Mapping Class Groups*, also:
+  Proposition 1.7 (the bigon criterion) and Theorem 4.3 (connectivity of the complex of curves),
+  for Layer 9.3.
 - D. Calegari, *Foliations and the Geometry of 3-Manifolds*, Oxford (2007),
   https://math.uchicago.edu/~dannyc/books/foliations/oupbook.pdf, Theorems 4.5, 4.35 and 4.38,
   §4.6. C. F. B. Palmeira, *Open manifolds foliated by planes*, Ann. of Math. 108 (1978),
