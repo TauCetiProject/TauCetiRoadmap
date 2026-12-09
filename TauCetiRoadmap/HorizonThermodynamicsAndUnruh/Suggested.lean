@@ -190,4 +190,57 @@ theorem horizonBitEnergy_eq {G hbar c H : ℝ} (hG : G ≠ 0) (hc : c ≠ 0) :
     horizonBitEnergy G hbar c H = hbar * H / (2 * Real.pi) * Real.log 2 := by
   sorry
 
+/-! ## Layer 4: The Clausius relation on a light sheet and Einstein's coupling -/
+
+/-- Area change `∫_{λ₀}^{0} (-R_kk λ) A dλ` of a stationary light sheet. -/
+noncomputable def areaChange (Rkk A l₀ : ℝ) : ℝ := ∫ l in l₀..0, (-Rkk * l) * A
+
+/-- Heat `∫_{λ₀}^{0} κ (-λ) T_kk A dλ` through the sheet for the boost field `-κ λ k`. -/
+noncomputable def heat (κ Tkk A l₀ : ℝ) : ℝ := ∫ l in l₀..0, κ * (-l) * Tkk * A
+
+/-- The Clausius relation `δQ = T δS` with the Unruh temperature and the area law
+`δS = η δA`. -/
+def Clausius (η κ Rkk Tkk A l₀ : ℝ) : Prop :=
+  heat κ Tkk A l₀ = unruhTemperature κ * (η * areaChange Rkk A l₀)
+
+/-- Bit area law `η_bit = log 2 / a²`: one bit per cell of area `a²`. -/
+noncomputable def bitEta (a : ℝ) : ℝ := Real.log 2 / a ^ 2
+
+/-- `README.md`, Layer 4, `4.1`. -/
+theorem areaChange_eq (Rkk A l₀ : ℝ) : areaChange Rkk A l₀ = Rkk * A * l₀ ^ 2 / 2 := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.1`. -/
+theorem heat_eq (κ Tkk A l₀ : ℝ) : heat κ Tkk A l₀ = κ * Tkk * A * l₀ ^ 2 / 2 := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.2`: the Clausius relation is `R_kk = (2π / η) T_kk`. -/
+theorem clausius_iff {η κ Rkk Tkk A l₀ : ℝ} (hκ : κ ≠ 0) (hA : A ≠ 0) (hl : l₀ ≠ 0)
+    (hη : η ≠ 0) : Clausius η κ Rkk Tkk A l₀ ↔ Rkk = 2 * Real.pi / η * Tkk := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.2`: with `η = 1 / (4 ℓ²)` the coupling is `8π ℓ²`. -/
+theorem eight_pi {ℓ κ Rkk Tkk A l₀ : ℝ} (hℓ : ℓ ≠ 0) (hκ : κ ≠ 0) (hA : A ≠ 0)
+    (hl : l₀ ≠ 0) :
+    Clausius (1 / (4 * ℓ ^ 2)) κ Rkk Tkk A l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.3`: `N` cells of area `a²` with one bit each obey the area law
+with `η_bit`. -/
+theorem entropy_eq_bitEta_mul_area {a : ℝ} (ha : a ≠ 0) (N : ℝ) :
+    N * Real.log 2 = bitEta a * (N * a ^ 2) := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.3`: the bit coupling is Einstein's iff `a²` is the bit area. -/
+theorem coupling_eq_eight_pi_iff (a ℓ : ℝ) :
+    2 * Real.pi * a ^ 2 / Real.log 2 = 8 * Real.pi * ℓ ^ 2 ↔ a ^ 2 = bitAreaOfLength ℓ := by
+  sorry
+
+/-- `README.md`, Layer 4, `4.3`: with `a² = 4 ℓ² log 2`, Clausius with `η_bit` is
+`R_kk = 8π ℓ² T_kk`. -/
+theorem clausius_bitEta_eight_pi {a ℓ κ Rkk Tkk A l₀ : ℝ} (ha : a ≠ 0) (hκ : κ ≠ 0)
+    (hA : A ≠ 0) (hl : l₀ ≠ 0) (hbit : a ^ 2 = bitAreaOfLength ℓ) :
+    Clausius (bitEta a) κ Rkk Tkk A l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk := by
+  sorry
+
 end TauCetiRoadmap.HorizonThermodynamicsAndUnruh

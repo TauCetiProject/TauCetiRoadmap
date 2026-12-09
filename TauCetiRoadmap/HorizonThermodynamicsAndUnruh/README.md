@@ -77,9 +77,30 @@ For `kB ≠ 0`, `hbar ≠ 0`, prove `gibbonsHawkingTemperature kB hbar H * (kB *
 For `kB ≠ 0`, `G ≠ 0`, `hbar ≠ 0`, `c ≠ 0`, prove `gibbonsHawkingTemperature kB hbar H * areaEntropy kB G hbar c (bitArea G hbar c) = horizonBitEnergy G hbar c H`, and for `G ≠ 0`, `c ≠ 0`, prove `horizonBitEnergy G hbar c H = hbar * H / (2 * Real.pi) * Real.log 2`.
 *Source:* Own roadmap check combining Layers 3.1 and 3.2.
 
+## Layer 4: The Clausius relation on a light sheet and Einstein's coupling
+
+Jacobson's argument in its scalar form, on one local light sheet, in natural units (`ħ = c = k_B = 1`). Take a local light sheet through a point, stationary there, with affine parameter `λ` running from `λ₀ < 0` to `0`, cross-section area `A`, and null components `R_kk` of the Ricci form and `T_kk` of the stress-energy form. The linearized Raychaudhuri expansion `θ = -R_kk λ`, the heat flux of the boost Killing field `-κ λ k` of surface gravity `κ`, and the area law `δS = η δA` are the inputs of the argument and enter as definitions: `areaChange Rkk A l₀ = ∫ λ in l₀..0, (-Rkk * λ) * A`, `heat κ Tkk A l₀ = ∫ λ in l₀..0, κ * (-λ) * Tkk * A`, and `Clausius η κ Rkk Tkk A l₀ ↔ heat κ Tkk A l₀ = unruhTemperature κ * (η * areaChange Rkk A l₀)` (with `unruhTemperature` of 1.3). The bit area law is `bitEta a = Real.log 2 / a ^ 2`: `N` cells of area `a²` carrying one bit each have entropy `N log 2 = bitEta a * (N a²)`.
+
+### 4.1 Area change and heat on the sheet (`areaChange_eq`, `heat_eq`)
+
+Prove `areaChange Rkk A l₀ = Rkk * A * l₀ ^ 2 / 2` and `heat κ Tkk A l₀ = κ * Tkk * A * l₀ ^ 2 / 2`.
+*Proof sketch:* `intervalIntegral.integral_const_mul` and `integral_id`.
+
+### 4.2 The Clausius relation is the null Einstein equation (`clausius_iff`)
+
+For `κ ≠ 0`, `A ≠ 0`, `l₀ ≠ 0` and `η ≠ 0`, prove `Clausius η κ Rkk Tkk A l₀ ↔ Rkk = 2 * Real.pi / η * Tkk`. With `η = 1 / (4 ℓ²)` the coupling is `8π ℓ²`, Einstein's `8π G` in natural units (`eight_pi`).
+*Needs:* 1.3 (`unruhTemperature`) and 4.1.
+*Source:* T. Jacobson, *Thermodynamics of spacetime: the Einstein equation of state*, Phys. Rev. Lett. 75 (1995), 1260–1263, arXiv:gr-qc/9504004 (the local Rindler horizon argument).
+
+### 4.3 The bit fixes Einstein's coupling (`entropy_eq_bitEta_mul_area`, `coupling_eq_eight_pi_iff`, `clausius_bitEta_eight_pi`)
+
+Prove `N * Real.log 2 = bitEta a * (N * a ^ 2)` for `a ≠ 0`; `2 * Real.pi * a ^ 2 / Real.log 2 = 8 * Real.pi * ℓ ^ 2 ↔ a ^ 2 = bitAreaOfLength ℓ`; and, for `a ≠ 0`, `κ ≠ 0`, `A ≠ 0`, `l₀ ≠ 0` and `a ^ 2 = bitAreaOfLength ℓ`, `Clausius (bitEta a) κ Rkk Tkk A l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk`. The cell of area `a²` that carries one bit is the bit area of 2.1, and with it the Clausius relation gives exactly Einstein's coupling: the entropy per unit area is no longer an input.
+*Needs:* 4.2 and the Conventions (`bitAreaOfLength`).
+*Source:* Jacobson (1995) as in 4.2, with the bit area `4 ℓ² log 2` of Bekenstein (1973), §III–IV. A complete formalization over Mathlib and Physlib is in `naype888-cloud/Proper-Time-General-Relativity` (Apache 2.0), `Gravity/Clausius.lean` (`LightSheet.clausius_iff`, `LightSheet.eight_pi`) and `Gravity/CubeClausius.lean` (`LightSheet.clausius_bitEta_eight_pi`); its `Gravity/EinsteinEquation.lean` derives the tensor equation `Ric - ½ R g + Λ g = κ T` from the Clausius relation on every null direction, which needs the Lorentzian vector API and is not a target here.
+
 ## Scope and ownership
 
-- This roadmap plans the right-wedge KMS thermal-state target (Layer 1.4, on `RelativisticQuantumFieldTheory` §3.3, §4.2 and `VonNeumannAlgebras` `V10.KMS`) together with the `Mathlib`-based Rindler worldline, reversed-boost KMS sign, boundary-bit area-law, and Gibbons–Hawking / Clausius supporting conventions and consistency checks (kept for `TightBindingAlphaModel`).
+- This roadmap plans the right-wedge KMS thermal-state target (Layer 1.4, on `RelativisticQuantumFieldTheory` §3.3, §4.2 and `VonNeumannAlgebras` `V10.KMS`) together with the `Mathlib`-based Rindler worldline, reversed-boost KMS sign, boundary-bit area-law, and Gibbons–Hawking / Clausius supporting conventions and consistency checks (kept for `TightBindingAlphaModel`), and the scalar light-sheet Clausius relation with the bit area law that fixes Einstein's coupling `8π ℓ²` (Layer 4: `areaChange`, `heat`, `Clausius`, `bitEta`).
 - General causal-curve and singularity theory remains in `LorentzianGeometry`; the general KMS strip characterization belongs to `VonNeumannAlgebras` (`V10.KMS`) and `TauCeti.CStarAction.IsKMSState` (the norm-continuous C*-case). The wedge and de Sitter thermal-state theorems are stated by no other roadmap; `1.4` states the first, while the second is outside this roadmap.
 
 ## References
@@ -89,3 +110,4 @@ For `kB ≠ 0`, `G ≠ 0`, `hbar ≠ 0`, `c ≠ 0`, prove `gibbonsHawkingTempera
 - S. W. Hawking, *Particle creation by black holes*, Commun. Math. Phys. 43 (1975), 199–220.
 - W. G. Unruh, *Notes on black-hole evaporation*, Phys. Rev. D 14 (1976), 870–892, DOI `10.1103/PhysRevD.14.870`.
 - G. W. Gibbons and S. W. Hawking, *Cosmological event horizons, thermodynamics, and particle creation*, Phys. Rev. D 15 (1977), 2738–2751.
+- T. Jacobson, *Thermodynamics of spacetime: the Einstein equation of state*, Phys. Rev. Lett. 75 (1995), 1260–1263, arXiv:gr-qc/9504004.
