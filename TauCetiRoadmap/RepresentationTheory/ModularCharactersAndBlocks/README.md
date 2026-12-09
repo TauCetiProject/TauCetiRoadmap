@@ -1546,7 +1546,7 @@ The declarations listed under *Already in the libraries*, at the files named the
 `Representation.mem_ker_iff_char_eq` (root namespace, in
 `TauCeti/RepresentationTheory/CharacterTable/Kernel.lean`),
 `FDRep.exists_simple_nonempty_iso_baseChange_of_isPrimitiveRoot`, the pullback of class functions
-`TauCeti.ClassFunction.comap` (`TauCeti/RepresentationTheory/CharacterTable/ClassFunction.lean`)
+`TauCeti.ClassFunction.comap` (`TauCeti/RepresentationTheory/CharacterTable/ClassFunction/Basic.lean`)
 and the radical criterion `TauCeti.Ring.mem_jacobson_of_forall_isNilpotent_mul`
 (`TauCeti/RingTheory/Jacobson/Basic.lean`). For §§6.1–6.2: the relative norm
 `Representation.relNormInvariants`, `Representation.relNorm_apply_of_forall_apply_eq` and

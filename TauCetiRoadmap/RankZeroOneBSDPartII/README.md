@@ -108,7 +108,7 @@ A proof route uses the local dictionary for ordinarity and the elliptic p-parity
 
 (CGLS Proof of Theorem 5.2.1, pp. 574–575, conditions (a)–(d) and (d′); CGLS lines 2151–2161 and 2173–2182.)
 
-*Needs:* §0.1; ArithmeticStatisticsPartVI “Elliptic p-parity”; RankOneConverse §4.1 “General quadratic nonvanishing with local prescriptions”; EllipticCurves Layer 5; EllipticCurveModularity R29.3–R29.6 and gap:quadratic-analytic-factorization.
+*Needs:* §0.1; ArithmeticStatisticsPartVI “Elliptic p-parity”; RankOneConverse §4.1 “General quadratic nonvanishing with local prescriptions”; EllipticCurves Layer 5; EllipticCurveModularity R29.3–R29.6, including R29.6 “Quadratic base change factorization”.
 
 ### 1.2 The selected field has Selmer corank one
 
@@ -189,7 +189,7 @@ A proof route is to apply the supplied CGLS prototype equality, including its ex
 
 (CGLS Corollary 4.2.3, p. 570; Theorem 5.2.1 proof, p. 574; CGLS line 2001.)
 
-*Needs:* §§2.1–2.2; HeegnerPointEulerSystems §§8b.2, 8b.10; PadicMeasuresIwasawaAlgebras Layer 4; GrossZagierAndArithmeticHeights §§0.1, 8.14, 8.18, 8.19; native Northcott and canonical-height theorems; gap:quadratic-analytic-factorization.
+*Needs:* §§2.1–2.2; HeegnerPointEulerSystems §§8b.2, 8b.10; PadicMeasuresIwasawaAlgebras Layer 4; GrossZagierAndArithmeticHeights §§0.1, 8.3, 8.14, 8.18, 8.19; native Northcott and canonical-height theorems; EllipticCurveModularity R29.6 “Quadratic base change factorization”.
 
 ### Examples
 
@@ -197,7 +197,7 @@ In R=ℚ₃⟦T⟧, X=R has coinvariant dimension 1 and torsion length 0, wherea
 
 ### Dependencies
 
-Layers 0–1; EulerSystemsAndKolyvaginSystems §8.31 augmentation control; SelmerIwasawaCohomology §§3.9–3.11; HeegnerPointEulerSystems §§8.6–8.6a, 8.24, 8.31, 8.34, 8b.2, 8b.10; PadicMeasuresIwasawaAlgebras Layer 4; GrossZagierAndArithmeticHeights §§0.1, 8.14, 8.18, 8.19; native height finiteness.
+Layers 0–1; EulerSystemsAndKolyvaginSystems §8.31 augmentation control; SelmerIwasawaCohomology §§3.9–3.11; HeegnerPointEulerSystems §§8.6–8.6a, 8.24, 8.31, 8.34, 8b.2, 8b.10; PadicMeasuresIwasawaAlgebras Layer 4; GrossZagierAndArithmeticHeights §§0.1, 8.3, 8.14, 8.18, 8.19; EllipticCurveModularity R29.6 “Quadratic base change factorization”; native height finiteness.
 
 ## Layer 3: The Eisenstein-prime converses
 
@@ -216,7 +216,7 @@ A proof route is to choose K by §1.1 and establish its Selmer corank one by §1
 
 (CGLS Theorem 5.2.1, pp. 574–575; CGLS line 2145.)
 
-*Needs:* §§1.1–1.2, 2.3; gap:quadratic-analytic-factorization; CMRankZeroConverse §0.1 “The rank-r p-converse proposition”.
+*Needs:* §§1.1–1.2, 2.3; EllipticCurveModularity R29.6 “Quadratic base change factorization”; CMRankZeroConverse §0.1 “The rank-r p-converse proposition”.
 
 ### 3.2 Arithmetic rank equality and finite Sha
 
@@ -257,7 +257,7 @@ Subtract complementary orders only for r=0 or 1: 1−1=0 and 1−0=1. The torsio
 
 ### Dependencies
 
-Layers 0–2; CMRankZeroConverse §0.1; EllipticCurveModularity R29.6 quadratic analytic factorization contract; ArithmeticStatisticsPartVI forward theorem.
+Layers 0–2; CMRankZeroConverse §0.1; EllipticCurveModularity R29.6 “Quadratic base change factorization”; ArithmeticStatisticsPartVI forward theorem.
 
 ## Layer 4: Admissible quadratic twists and positive proportions
 
@@ -475,9 +475,9 @@ The fixed-isogeny hypothesis predicate, complementary-field assembly, combinatio
 
 The generic isogeny, degree, Tate module, Weil pairing, quadratic twist, minimal model, height and finite generation constructions are already in the library at the modules named below. EllipticCurves Layers 2, 4, 5 and 7 retain their general Galois, local-reduction, twist and descent APIs. SelmerIwasawaCohomology §§2.9–2.12a, 3.9–3.11, 4.26 and 4.29 own the Selmer carriers, control machinery, Kummer comparisons and alternating Cassels–Tate pairing modulo divisible kernels. No second pairing or Selmer theory is constructed here.
 
-HeegnerPointEulerSystems §§8.6–8.6a, 8.24, 8.31, 8.34, 8b.2 and 8b.10 own the arithmetic tower, source class, rank-one paired-torsion theorem and Eisenstein main-conjecture equality. GrossZagierAndArithmeticHeights §§0.1, 8.14, 8.18 and 8.19 own the height normalization, the general explicit formula, the non-torsion criterion for the trace point and the elliptic X₀(N) specialization; its squarefree-level §8.17 is not used. ModularIwasawaMainConjectures §6.1 owns the comparison formulation, not a second proof of the Eisenstein equality.
+HeegnerPointEulerSystems §§8.6–8.6a, 8.24, 8.31, 8.34, 8b.2 and 8b.10 own the arithmetic tower, source class, rank-one paired-torsion theorem and Eisenstein main-conjecture equality. GrossZagierAndArithmeticHeights §§0.1, 8.3, 8.14, 8.18 and 8.19 own the height normalization, the root sign −1 of L(E/K,s) when every prime dividing N splits in K, the general explicit formula, the non-torsion criterion for the trace point and the elliptic X₀(N) specialization; its squarefree-level §8.17 is not used. ModularIwasawaMainConjectures §6.1 owns the comparison formulation, not a second proof of the Eisenstein equality.
 
-ArithmeticStatisticsPartI owns relative density (§0.1), families defined by local conditions (§0.2), squareclasses, their height and the twist family (§0.5), squarefree residue counts (§0.6) and the positive squareclass denominator (§0.15). ArithmeticStatisticsPartVII §5.10 owns the Selmer ratio, the local Tamagawa formula, stratum density and restricted three-Selmer bounds, and its §5.32 owns the attainable local three-isogeny ratios; Part III owns the orbit-counting input and, in its “Windowed cubic counting contract”, the seven-part counting condition C(F,φ,Σ) itself. ArithmeticStatisticsPartVI's supporting “Heegner logarithm and low rank” and “Elliptic p-parity” own the forward theorem and elliptic corank parity. Family parity between two arithmetic points in SelmerIwasawaCohomology §4.28 is not substituted for this root-number parity theorem. EllipticCurveModularity Layers R29.3–R29.6 and ModularForms Layer 7 own the actual newform and continued elliptic L-functions. These generic statements are imports, not targets here.
+ArithmeticStatisticsPartI owns relative density (§0.1), families defined by local conditions (§0.2), squareclasses, their height and the twist family (§0.5), squarefree residue counts (§0.6) and the positive squareclass denominator (§0.15). ArithmeticStatisticsPartVII §5.10 owns the Selmer ratio, the local Tamagawa formula, stratum density and restricted three-Selmer bounds, and its §5.32 owns the attainable local three-isogeny ratios; Part III owns the orbit-counting input and, in its “Windowed cubic counting contract”, the seven-part counting condition C(F,φ,Σ) itself. ArithmeticStatisticsPartVI's supporting “Heegner logarithm and low rank” and “Elliptic p-parity” own the forward theorem and elliptic corank parity. Family parity between two arithmetic points in SelmerIwasawaCohomology §4.28 is not substituted for this root-number parity theorem. EllipticCurveModularity Layers R29.3–R29.6 and ModularForms Layer 7 own the actual newform and continued elliptic L-functions, and R29.6 “Quadratic base change factorization” owns the factorization L(E/K,s)=L(E,s)·L(E^K,s) with additive central orders. These generic statements are imports, not targets here.
 
 GlobalNumberFields Layer 1 owns mixed-place weak approximation; its endpoint is consumed through the pinned Tau Ceti declaration below.
 
@@ -515,7 +515,7 @@ What EllipticCurves must provide (gap:eisenstein-local-dictionary): For a fixed 
 
 EllipticCurveModularity Layers R29.3–R29.6 supply the rational newform, exact conductor and all Euler factors, modular parametrization, summability, continuation and functional equation. ModularForms Layer 7 supplies the arithmetic newform L-function and its analytic identities. These fix the actual L-function, not an arbitrarily specified germ near 1.
 
-What EllipticCurveModularity must provide (gap:quadratic-analytic-factorization): Identify the continued quadratic base-change L-function with the product of the two actual rational elliptic twist L-functions, including all bad Euler factors, finite central orders and the split-level imaginary-quadratic root sign −1.
+EllipticCurveModularity R29.6 “Quadratic base change factorization” identifies the continued quadratic base-change L-function L(E/K,s) with the product L(E,s)·L(E^K,s) of the two actual rational elliptic twist L-functions, including all bad Euler factors, with finite central orders that add, and gives its functional equation with sign w_E·w_(E^K). That this sign is −1 when K is imaginary quadratic and every prime dividing N splits in K is GrossZagierAndArithmeticHeights §8.3 (below).
 
 ### From TauCetiRoadmap.SelmerIwasawaCohomology
 
@@ -539,7 +539,7 @@ Layer 4 supplies Λ, its power-series coordinate, height-one localization, chara
 
 ### From TauCetiRoadmap.GrossZagierAndArithmeticHeights
 
-Use §0.1's pinned x-height comparison and §§8.14, 8.18 and 8.19 for the general explicit Gross–Zagier identity, specialized to ℚ, trivial ring-class character, conductor c=1, odd D and all level primes split. Section 8.19 identifies the central derivative with a nonzero explicit constant times the K-relative height of the specified trace point, using the same modular parametrization; its classical case c=1, odd D and (N,D)=1 is also stated by EffectiveClassNumbers §2.8 “Gross–Zagier with exact constants” for every level N with all primes of N split, with the same coefficient ‖ω_E‖²/(C²u²√|D|). Section 8.19 derives it through its own kernel route, using its §§8.15 and 8.4. Section 8.18 with F=ℚ, A=E and B=M₂(ℚ) gives that the trace point has infinite order exactly when the central order over K is one. The Hodge, unit-index, degree and differential normalizations are retained. Section 8.17 assumes squarefree N and is not used; no squarefree-conductor restriction enters this specialization.
+Use §0.1's pinned x-height comparison and §§8.14, 8.18 and 8.19 for the general explicit Gross–Zagier identity, specialized to ℚ, trivial ring-class character, conductor c=1, odd D and all level primes split. Section 8.19 identifies the central derivative with a nonzero explicit constant times the K-relative height of the specified trace point, using the same modular parametrization; its classical case c=1, odd D and (N,D)=1 is also stated by EffectiveClassNumbers §2.8 “Gross–Zagier with exact constants” for every level N with all primes of N split, with the same coefficient ‖ω_E‖²/(C²u²√|D|). Section 8.19 derives it through its own kernel route, using its §§8.15 and 8.4. Section 8.18 with F=ℚ, A=E and B=M₂(ℚ) gives that the trace point has infinite order exactly when the central order over K is one. The Hodge, unit-index, degree and differential normalizations are retained. Section 8.17 assumes squarefree N and is not used; no squarefree-conductor restriction enters this specialization. Section 8.3 with F=ℚ and χ=1 gives the global root number −1 of L(E/K,s) when every prime dividing N splits in K, so L(E/K,1)=0.
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartI
 

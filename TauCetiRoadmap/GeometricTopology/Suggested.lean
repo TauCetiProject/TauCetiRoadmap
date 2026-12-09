@@ -4,7 +4,7 @@ public import TauCeti.Geometry.Diffeomorphism.Smale
 public import TauCeti.Geometry.Diffeomorphism.Disc
 public import TauCeti.Geometry.Diffeomorphism.Cerf
 public import TauCeti.Geometry.Manifold.Basic
-public import TauCeti.Geometry.Manifold.LocallyFlat.Annulus
+public import TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic
 public import TauCeti.Geometry.Manifold.Irreducible
 public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Foliation.EulerClass
@@ -399,7 +399,7 @@ theorem waldhausen_theorem (M N : Type u) [TopologicalSpace M] [TopologicalSpace
     (hM : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold M)
     (hN : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold N)
     (e : ContinuousMap.HomotopyEquiv M N) :
-    ∃ h : M ≃ₜ N, e.toFun.Homotopic (h : C(M, N)) := by
+    ∃ h : M ≃ₜ N, e.toFun.Homotopic h.toContinuousMap := by
   sorry
 
 /-- The JSJ theorem (Jaco–Shalen, Johannson; Hatcher, Theorem 1.9): every closed orientable

@@ -562,7 +562,7 @@ Euler–Maruyama and the variance-reduction devices are the suppliers'.
 ### From Tau Ceti
 
 - `finiteMean` (TauCeti/Analysis/Convex/FiniteMean.lean) and `integral_finiteMean_sub_sq`
-  (TauCeti/Probability/Moments/SampleMean.lean): the second moment of the sample mean of
+  (TauCeti/Probability/Moments/Sample/Mean.lean): the second moment of the sample mean of
   pairwise independent square-integrable variables with a common mean.
 
 ### From [StochasticCalculus](../StochasticCalculus/README.md)
