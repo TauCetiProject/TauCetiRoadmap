@@ -30,13 +30,15 @@ Stated here:
   (README §0.5);
 * finiteness of the map of class-function algebras induced by a closed immersion of a connected
   reductive group (README §0.6);
-* rational descent of a number field that embeds in `ℚ_ℓ` for almost every prime `ℓ` (README §1.2(a));
 * Harder's approximation of finitely many local maximal tori by one global maximal torus
   (README §2.2);
 * the Serre-unit criterion: on a `ℚ`-torus satisfying the Serre condition, the `l`-Weil points are
   the `l`-units (README §3.6);
 * density of neat Weil points: on such a torus split at `l`, one power map sends every `l`-Weil
   point to a neat point and the image is Zariski dense (README §3.7).
+
+Rational descent of a number field that embeds in `ℚ_ℓ` for almost every prime `ℓ` (README §1.2(a))
+is not restated: the pinned Tau Ceti proves it as `TauCeti.finrank_eq_one_of_embeddings_padic`.
 
 The quotient construction and geometric semisimple-class classification are supplied by
 ArithmeticGaloisRepresentations §1.11; simultaneous Mumford–Tate factorization and embedding
@@ -118,18 +120,6 @@ theorem finite_classFunctions_map {k : Type u} [Field k]
     (hq : (classFunctions k G.obj).val.comp q =
       (f : H.obj →ₐ[k] G.obj).comp (classFunctions k H.obj).val) :
     q.Finite := by
-  sorry
-
-/-! ## Layer 1: Arithmetic descent and quotient injections -/
-
-/-- Rational descent from local embeddings: a number field `K` that embeds in `ℚ_ℓ` for every prime
-`ℓ` outside a finite set `S` is `ℚ`. Route: Chebotarev puts every conjugacy class of the Galois group
-of a Galois closure into the Frobenius classes outside `S`, each meets the subgroup fixing `K`, and
-Jordan's lemma makes that subgroup everything. "Infinitely many `ℓ`" does not suffice: `ℚ(i)` embeds
-in `ℚ_ℓ` for every `ℓ ≡ 1 mod 4` (KZ25 §5.3.6; README §1.2(a)). -/
-theorem finrank_eq_one_of_embeddings_padic {K : Type u} [Field K] [NumberField K] (S : Finset ℕ)
-    (hK : ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ∉ S → Nonempty (K →+* ℚ_[ℓ])) :
-    Module.finrank ℚ K = 1 := by
   sorry
 
 /-! ## Layer 2: Global tori and real cocharacter adjustment -/
