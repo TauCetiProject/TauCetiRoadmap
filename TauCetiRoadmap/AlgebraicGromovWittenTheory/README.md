@@ -39,8 +39,8 @@ Fix a field `k` of characteristic zero and a smooth projective
    completed Novikov ring.
 4. **Small quantum cohomology.** Define the small product on
    `H_X ⊗_ℚ Λ_X` from three-point genus-zero invariants. Prove that it is a graded commutative,
-   associative, unital Frobenius algebra, specializes to the numerical Chow ring at positive
-   Novikov order zero, and is independent of coordinates and of the ample class used to present
+   associative, unital Frobenius algebra whose Novikov-order-zero specialization is the
+   numerical Chow ring, and is independent of coordinates and of the ample class used to present
    the Novikov completion.
 5. **Big quantum cohomology.** Over the formal parameter ring
    `R_X = Λ_X⟦t⁰, …, tᴺ⟧`, define the product from third derivatives of the genus-zero potential.
@@ -78,6 +78,11 @@ numerical cycles ──→ Novikov completion                 ├─→ obstruct
 ```
 
 ## Conventions
+
+The names `MbarMap`, `Mpre` and `MbarMapCoarse` are proposed names of this roadmap.
+`StableCurves.Mbar` and `RelativeSpaceOfMaps` are proposed names in the cited
+supplier roadmaps. Their definitions are construction targets. Existing library
+declarations are identified in the supplier contracts.
 
 - **Curve classes.** Fix an algebraic closure `k̄/k`. The class of an integral one-cycle
   on `X_k̄` is its functional on the numerical Cartier divisor lattice `N¹(X)_ℤ` over
@@ -141,10 +146,13 @@ Source: MotivesAndAlgebraicCycles §§0.5, 3.1.
 
 ### 0.2 Numerical descent of insertions
 
-For a rational Chow insertion `γ` which is numerically trivial, prove the projection-formula
-criterion: pairing `ev^*γ` with any proper pushforward of a complementary Chow class has degree
-zero. Package the multilinear descent lemma that will make every Gromov–Witten invariant factor
-through `H_X` one insertion at a time.
+For a numerically trivial `γ ∈ CH^r(X)_ℚ`, every proper evaluation morphism
+`ev : M → X` from a separated finite-type Deligne–Mumford stack, and every
+`α ∈ A_r(M)_ℚ`, prove
+`deg(ev^*γ ∩ α) = deg(γ · ev_*α) = 0` by the projection formula. Here the
+intersection is formed on `M`, and `ev_*α` is a dimension-`r` Chow class on `X`.
+Package the multilinear descent lemma that makes every Gromov–Witten invariant
+factor through `H_X` one insertion at a time.
 
 Source: VirtualFundamentalClass §§2.2, 2.5.
 
@@ -325,7 +333,8 @@ of the prestable stack use Prop. 2 of the same source.
 - Contract the unstable components functorially in a family.
 - Compare stabilization under base change and on the stable open locus.
 
-*Needs:* §§2.1–2.2 and StableReductionPartII §§3.1–3.3, 3.11.
+*Needs:* §§2.1–2.2, StableReduction §9.2 and
+StableReductionPartII §§3.1–3.3, 3.11.
 
 **Checks.**
 
@@ -341,7 +350,8 @@ of the prestable stack use Prop. 2 of the same source.
 
 ### Dependencies
 
-SchemeAndStackFoundations §4.15, StableReduction Layer 9 and StableReductionPartII §§3.1–3.3, 3.11.
+SchemeAndStackFoundations §§1.18–1.20, 4.1, 4.14–4.15, StableReduction
+Layers 2–3 and §9.2, and StableReductionPartII §§3.1–3.3, 3.11.
 
 ## Layer 3: the moduli stack of stable maps
 
@@ -598,7 +608,8 @@ After field extension, assemble the stack of a fixed functional as the union of 
 strata with that functional. Prove that the sum of their virtual classes is the
 flat pullback of the original one.
 
-Source: Behrend 1997 (invariants), Props. 6–9, and Behrend 1999 (product), Thm. 1.
+Source: Behrend 1997 (invariants), Thm. 6, Lemma 7 and Props. 8–9,
+“Checking the Axioms”, pp. 7–15, and Behrend 1999 (product), Thm. 1.
 
 *Needs:* §§3.5, 4.1–4.4 and VirtualFundamentalClass Layers 8–9.
 
@@ -753,8 +764,9 @@ Kontsevich–Manin 1994, §2.2.3.
 
 ### 6.2 Dilaton equation
 
-Prove the **dilaton equation**
-`⟨τ₁(1)∏ᵢτ_{aᵢ}(γᵢ)⟩ = (2g-2+n)⟨∏ᵢτ_{aᵢ}(γᵢ)⟩` with the exact stable-type hypotheses.
+Assume `β ≠ 0` or `2g-2+n > 0`, so forgetting the extra marking defines
+an operation on the stable-map type `(g,n,β)`. Prove the **dilaton equation**
+`⟨τ₁(1)∏ᵢτ_{aᵢ}(γᵢ)⟩_{g,β} = (2g-2+n)⟨∏ᵢτ_{aᵢ}(γᵢ)⟩_{g,β}`.
 
 Source: Kock §4.3.1, p. 44, and Kontsevich–Manin 1998, Lemma 1.5.3.
 
@@ -762,7 +774,8 @@ Source: Kock §4.3.1, p. 44, and Kontsevich–Manin 1998, Lemma 1.5.3.
 
 ### 6.3 Divisor equation
 
-For a divisor `D ∈ N¹(X)_ℚ`, prove the **divisor equation**
+For a divisor `D ∈ N¹(X)_ℚ`, assume `β ≠ 0` or `2g-2+n > 0`, so the
+forgetting morphism has stable-map target type `(g,n,β)`. Prove the **divisor equation**
 
 ```text
 ⟨τ₀(D) ∏ᵢτ_{aᵢ}(γᵢ)⟩_{g,β}
@@ -773,6 +786,16 @@ For a divisor `D ∈ N¹(X)_ℚ`, prove the **divisor equation**
 Derive the primary divisor equation and its exponential generating-series form (Kontsevich–Manin 1998, Lemma 1.5.2, eq. (12), and Kontsevich–Manin 1994, 2.2.4 for primaries).
 
 *Needs:* §§1.1, 3.5, 4.5, 5.1–5.3.
+
+**Checks.**
+
+- In genus one and class zero on an elliptic target `E`, the one-point value
+  `⟨τ₀(pt)⟩_{1,0} = −1/24` is the value computed in §4.3. Forgetting this
+  marking would give the excluded type `(1,0,0)`, so the divisor equation
+  cannot be applied to conclude zero from `pt·0 = 0`.
+- On `ℙ¹`, `⟨τ₁(1)⟩_{1,0} = χ(ℙ¹)/24 = 1/12` (Kontsevich–Manin 1998,
+  eq. (9)). The same excluded target type prevents applying the dilaton
+  factor `2g-2+n = 0` here.
 
 ### 6.4 Virtual splitting
 
@@ -933,7 +956,8 @@ Under field extension with a finer curve lattice, apply the continuous ring map
 back from the ground field, identify the resulting product with the base change of
 the product above, by §4.5 and flat base change for proper pushforward.
 
-Source: Fulton–Pandharipande (48)–(49).
+Source: Fulton–Pandharipande §10, (65)–(66), p. 47, with the divisor
+parameters set to zero to obtain the three-point product over `Λ_X`.
 
 **API.**
 
@@ -1352,7 +1376,8 @@ constant in §1.2. In §8.4 use `NovikovSeries.gradeBy` and
   Layer 5 supplies scheme intersection theory.
 - [StableReduction](../StableReduction/README.md) Layer 9 supplies stable reduction for pointed
   curves and Layers 10–11 supply families of maps, the polarizations and stabilization of
-  pointed maps. Layer 3 proves the valuative theorem for stable maps.
+  pointed maps. Layer 3 of this roadmap (§3.3) proves the valuative theorem
+  for stable maps from these inputs.
 - [StableReductionPartII](../StableReductionPartII/README.md) §§3.1–3.3
   and 3.11 supply stable-curve clutching, cotangent lines and their forgetting formula.
 - [MotivesAndAlgebraicCycles](../MotivesAndAlgebraicCycles/README.md) §§0.5
