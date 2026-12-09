@@ -1,401 +1,345 @@
 import Mathlib
+import TauCeti.RepresentationTheory.Invariants
+import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
+import TauCeti.RepresentationTheory.Induction.Clifford.Equivalence
+import TauCeti.RepresentationTheory.Induction.Clifford.Correspondence
+import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction
+import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Module
 
 /-!
-# Induction, restriction, and Mackey theory: target signatures
+# Induction, restriction and Mackey theory for finite groups: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is
-`README.md`. The statements here suggest Lean forms for particular milestones, so that
-contributors and reviewers converge on names and signatures; discharging all of them
-finishes neither a layer nor the roadmap. `sorry` is allowed in this human-owned roadmap
-library -- these are goals, not proofs.
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions those statements need.
 
-Mathlib already has the **functorial heart**: `Representation.ind`/`Rep.indFunctor`,
-`Representation.coind`/`Rep.coindFunctor`, `Rep.resFunctor`, and the two adjunctions that are the
-abstract Frobenius reciprocity, `Rep.indResAdjunction` (`Ind ⊣ Res`) and `Rep.resCoindAdjunction`
-(`Res ⊣ Coind`), plus the finite-index `Rep.indCoindIso` and `Rep.resIndAdjunction`, the
-coinvariants projection identity `Rep.coinvariantsTensorIndNatIso`, characters as traces
-(`FDRep.character`), and the double-coset combinatorics (`DoubleCoset.Quotient`). See `README.md`
-for the file-by-file map.
+The headline theorems are the four of the README's overview:
+* Clifford's theorem over every field, in structural and in character form (README §5.2,
+  `exists_resFDRep_iso_cliffordSum`, `clifford_restrict_character`);
+* the Clifford correspondence over every field (README §5.3, `clifford_correspondence`);
+* the universal central extension `[F, F] / [F, R]` of a perfect group and its kernel
+  `(R ∩ [F, F]) / [F, R]` (README §7.1, namespace `AbstractUCE`);
+* Clifford obstructions over every field: the scalar obstruction (README §7.5) and the description
+  of the representations of the inertia group whose restriction to `N` is a sum of copies of `V`
+  as the modules over the crossed product of the division crossed system (README §7.7). Tau Ceti
+  proves that the multiplicity functor is fully faithful on these representations
+  (`FDRep.cliffordMultiplicityFunctor_map_bijective`); the statement here,
+  `exists_cliffordMultiplicityFunctor_obj_iso`, is that every finite-dimensional module is in its
+  essential image.
 
-It does **not** have transitivity of induction, the projection formula as an isomorphism of
-representations, the conjugate representation, finite-dimensionality of induction, the
-induced-character formula, Frobenius reciprocity as a character pairing, the Mackey decomposition
-formula, the Mackey irreducibility criterion, or Clifford theory. This file pins those.
+The compatibility of that description with restriction and induction between intermediate
+subgroups `N ≤ T' ≤ T` (README §7.8) is not stated: the pins define the multiplicity functor only
+for the full inertia group `TauCeti.inertia V`, so the multiplicity functor of `T'` that the
+comparisons involve has no carrier.
 
-The character side (`character_ind`, `frobenius_reciprocity`, `indTrivialIso`) feeds the
-[character-theory roadmap](../CharacterTheory/README.md): induced and permutation characters populate
-character tables, and its `characterPairing` is the pairing Frobenius reciprocity is stated against.
-`README.md` remains the definitive document.
+The translation action of `G` on `N`-subrepresentations and on isotypic components (README §5.2)
+is data and is not stated; its laws are Tau Ceti's `TauCeti.Representation.conjSubrep_one` and
+`TauCeti.Representation.conjSubrep_conjSubrep`, and its transitivity, stabilizer and equivariance
+statements are about that action.
+
+Besides the headline theorems, the file states Mackey's formula as a finite biproduct (README §3.1,
+`isIso_biproductDesc_mackeyInclusion`) and defines the two adapters of README §2.1 under the names
+by which PolynomialGaloisGroupsPartIII consumes them. Everything this roadmap consumes from Mathlib
+and Tau Ceti is listed under "Exact supplier contracts" in the README.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.InductionRestriction
 
-open CategoryTheory Limits MonoidalCategory
-open scoped Pointwise Classical
+open CategoryTheory Limits
+open scoped Pointwise Classical MonoidAlgebra
 
 universe u
 
-/-! ## Layer 0: the functorial core -- transitivity and the projection formula
+/-! ## Layer 2: induced characters and Frobenius reciprocity -/
 
-Over a commutative ring, on Mathlib's `Rep k G`, consuming `Rep.indResAdjunction` and
-`Rep.resCoindAdjunction`. -/
+namespace Gassmann
 
-section Functorial
+variable {k G D V W : Type*} [CommRing k] [Group G] [Group D]
+  [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
+  {ρ : Representation k G V} {σ : Representation k G W}
 
-variable {k : Type u} [CommRing k] {G : Type u} [Group G]
+/-- An equivalence of representations of `G` restricts, along a group homomorphism `f : D →* G`,
+to an equivalence of the restricted representations of `D` (README §2.1). -/
+def restrictEquiv (e : ρ.Equiv σ) (f : D →* G) :
+    Representation.Equiv (ρ.comp f) (σ.comp f) :=
+  Representation.Equiv.mk e.toLinearEquiv (fun d ↦ e.isIntertwining' (f d))
 
-/-- **Transitivity of induction.** For nested subgroups `S ≤ T ≤ G`, inducing in one step agrees
-with inducing through `T`; natural in `A`. Here `S.subtype = T.subtype.comp (Subgroup.inclusion h)`. -/
-noncomputable def indTrans {S T : Subgroup G} (h : S ≤ T) (A : Rep k S) :
-    Rep.ind T.subtype (Rep.ind (Subgroup.inclusion h) A) ≅ Rep.ind S.subtype A := sorry
+/-- An equivalence of representations of `G` induces, for a normal subgroup `I`, an equivalence of
+the representations of `G ⧸ I` on the `I`-invariants (README §2.1). -/
+noncomputable def normalInvariantEquiv (e : ρ.Equiv σ) (I : Subgroup G) [I.Normal] :
+    (ρ.quotientToInvariants I).Equiv (σ.quotientToInvariants I) :=
+  Representation.Equiv.mk (restrictEquiv e I.subtype).invariantsLinearEquiv (by
+    intro q
+    refine QuotientGroup.induction_on q ?_
+    intro g
+    apply LinearMap.ext
+    intro x
+    apply Subtype.ext
+    exact congrArg (fun t : V →ₗ[k] W ↦ t (x : V)) (e.isIntertwining' g))
 
-/-- **Transitivity of coinduction**, the dual of `indTrans`, from `Rep.resCoindAdjunction` and
-uniqueness of adjoints. -/
-noncomputable def coindTrans {S T : Subgroup G} (h : S ≤ T) (A : Rep k S) :
-    Rep.coind T.subtype (Rep.coind (Subgroup.inclusion h) A) ≅ Rep.coind S.subtype A := sorry
+end Gassmann
 
-/-- **The projection formula (tensor identity)**: `Ind_S^G(A ⊗ Res_S B) ≅ (Ind_S^G A) ⊗ B` in
-`Rep k G`. Mathlib's `Rep.coinvariantsTensorIndNatIso` is its image under coinvariants; this is the
-representation-level statement, and it should be shown to recover that one. -/
-noncomputable def indProjection {S : Subgroup G} (A : Rep k S) (B : Rep k G) :
-    Rep.ind S.subtype (A ⊗ Rep.res S.subtype B) ≅ Rep.ind S.subtype A ⊗ B := sorry
+/-! ## Layer 3: the Mackey decomposition formula -/
 
-/-! ## Layer 1: the conjugate representation (functorial part) -/
-
-/-- **The conjugation convention, fixed once.** `MulAut.conj s • H` is `sHs⁻¹`: its membership unfolds via
-`Subgroup.mem_pointwise_smul_iff_inv_smul_mem` to `s⁻¹ * x * s ∈ H`. Every conjugate action and character
-below is read off this lemma, so the layer cannot be silently orientation-reversed. -/
-theorem mem_conj_smul (s : G) (H : Subgroup G) (x : G) :
-    x ∈ (MulAut.conj s • H : Subgroup G) ↔ s⁻¹ * x * s ∈ H := sorry
-
-/-- **The conjugate representation** `{}^s A`. For `s : G`, `H : Subgroup G`, and `A : Rep k H`, the
-representation of the conjugated subgroup `s H s⁻¹` on `A.V` with `x : sHs⁻¹` acting by
-`A.ρ ⟨s⁻¹ x s, _⟩` (the membership proof from `mem_conj_smul`). The object every Mackey and Clifford
-summand is built from. -/
-noncomputable def conjRep (s : G) {H : Subgroup G} (A : Rep k H) :
-    Rep k (MulAut.conj s • H : Subgroup G) := sorry
-
-end Functorial
-
-/-! ## Layer 1 (character part) and Layer 2: induced characters and Frobenius reciprocity
-
-Over an algebraically closed field with `char k ∤ |G|`; finite `G`. Connects to the
-[character-theory roadmap](../CharacterTheory/README.md). -/
-
-section Characters
-
-variable {k : Type u} [Field k] {G : Type u} [Group G]
-
-/-- **The conjugate representation on `FDRep`**, so characters apply; an equivalence of categories
-`FDRep k H ≌ FDRep k (sHs⁻¹)` preserving simplicity and dimension. -/
-noncomputable def conjFDRep (s : G) {H : Subgroup G} (A : FDRep k H) :
-    FDRep k (MulAut.conj s • H : Subgroup G) := sorry
-
-/-- **The conjugate character** `({}^s χ)(x) = χ(s⁻¹ x s)`. -/
-theorem conjFDRep_character (s : G) {H : Subgroup G} (A : FDRep k H)
-    (x : (MulAut.conj s • H : Subgroup G)) :
-    (conjFDRep s A).character x
-      = A.character ⟨s⁻¹ * (x : G) * s, (mem_conj_smul s H x).mp x.2⟩ := sorry
-
-/-- **Induction of a finite-dimensional representation** of a finite-index subgroup, as an
-`FDRep k G`. Its existence is the statement that `Rep.ind S.subtype` preserves finite-dimensionality;
-compatible with `Rep.ind` under the forgetful functor. -/
-noncomputable def indFDRep {S : Subgroup G} [S.FiniteIndex] (A : FDRep k S) : FDRep k G := sorry
-
-/-- **The degree of an induced representation** is the index times the degree. -/
-theorem finrank_indFDRep {S : Subgroup G} [S.FiniteIndex] (A : FDRep k S) :
-    Module.finrank k (indFDRep A) = S.index * Module.finrank k A := sorry
-
-/-- **The induced-character formula (coset-representative form).** Over any field, the induced character at
-`g` is the sum over coset representatives `t : G ⧸ S` of `χ(t⁻¹ g t)` for those `t` whose `t⁻¹ g t` lands
-in `S`, with no division by `|S|`. Well-defined because `A.character` is a class function on `S`. The
-primary character-theoretic workhorse; the averaged form below is a corollary. -/
-theorem character_indFDRep_sum_quotient {S : Subgroup G} [S.FiniteIndex] [Fintype (G ⧸ S)]
-    (A : FDRep k S) (g : G) :
-    (indFDRep A).character g
-      = ∑ t : G ⧸ S,
-          if h : (Quotient.out t)⁻¹ * g * Quotient.out t ∈ S then
-            A.character ⟨(Quotient.out t)⁻¹ * g * Quotient.out t, h⟩ else 0 := sorry
-
-/-- **The induced-character formula (averaged group-sum form).** For `[Fintype G]` and
-`IsUnit (Nat.card S : k)` (equivalently `char k ∤ |S|`), the coset-representative sum equals the averaged
-sum over all of `G`, normalized by `|S|`. Without the invertibility hypothesis the factor `(Nat.card S)⁻¹`
-is meaningless and one uses `character_indFDRep_sum_quotient` instead. Orientation caveat (a real
-proof obligation, not a convention choice): Mathlib's `Rep.ind` is built as coinvariants of
-`k[H] ⊗ A`, so the left/right-coset side and the `t⁻¹gt` vs `tgt⁻¹` orientation of both character
-formulas must be derived against that concrete model, not assumed. -/
-theorem character_ind {S : Subgroup G} [S.FiniteIndex] [Fintype G]
-    (hS : IsUnit (Nat.card S : k)) (A : FDRep k S) (g : G) :
-    (indFDRep A).character g
-      = (Nat.card S : k)⁻¹ * ∑ x : G,
-          if h : x⁻¹ * g * x ∈ S then A.character ⟨x⁻¹ * g * x, h⟩ else 0 := sorry
-
-/-- **The permutation representation.** Inducing the trivial representation along `H.subtype` gives the
-left-coset permutation representation `k[G ⧸ H]` on Mathlib's quotient `G ⧸ H`, with `G` acting by left
-translation; its character at `g` counts the cosets fixed by `g`. -/
-noncomputable def indTrivialIso {H : Subgroup G} :
-    Rep.ind H.subtype (Rep.trivial k _ k : Rep k H) ≅ Rep.ofMulAction k G (G ⧸ H) := sorry
-
-/-- **Frobenius reciprocity as a character identity**: the inner product of `Ind χ` with `ψ` over `G`
-equals that of `χ` with `Res ψ` over `S`. A shadow of `Rep.indResAdjunction`. Regime 3: the `IsUnit`
-hypothesis makes the averaging factors meaningful. Stated with explicit sums so it does not hard-depend on
-the `characterPairing` name of the character-theory roadmap. -/
-theorem frobenius_reciprocity {S : Subgroup G} [S.FiniteIndex] [Fintype G]
-    (hG : IsUnit (Nat.card G : k)) (A : FDRep k S) (B : FDRep k G) :
-    (Nat.card G : k)⁻¹ * ∑ g : G, (indFDRep A).character g * B.character g⁻¹
-      = (Nat.card S : k)⁻¹ * ∑ s : S, A.character s * B.character ((s : G)⁻¹) := sorry
-
-end Characters
-
-/-! ## Layer 3: the Mackey decomposition formula
-
-Over a commutative ring for the isomorphism; `H K : Subgroup G`. -/
-
-section Mackey
-
-variable {k : Type u} [CommRing k] {G : Type u} [Group G]
-
-/-- **The Mackey subgroup** `K ⊓ sHs⁻¹` where the double-coset summand lives; it carries the two
-inclusions `mackeySubgroup s H K ≤ K` (induce up) and `mackeySubgroup s H K ≤ MulAut.conj s • H`
-(restrict the conjugate down). There is no second intersection with `K`. -/
-def mackeySubgroup (s : G) (H K : Subgroup G) : Subgroup G := K ⊓ (MulAut.conj s • H)
-
-/-- **The Mackey summand** attached to a double coset `KsH ∈ K \ G / H`: restrict the conjugate `{}^s A`
-(living on `sHs⁻¹`) along `mackeySubgroup s H K ≤ MulAut.conj s • H`, then induce along
-`mackeySubgroup s H K ≤ K`. Built from a fixed representative `s = Quotient.out t`; no canonical
-representative-independence is asserted. -/
-noncomputable def mackeySummand {H K : Subgroup G} (A : Rep k H)
-    (t : DoubleCoset.Quotient (K : Set G) (H : Set G)) : Rep k K := sorry
-
-/-- **The Mackey decomposition formula** (isomorphism form): restricting an induced representation to
-`K` decomposes as a direct sum, over the double cosets `K \ G / H`, of induced conjugates. The central
-structural theorem of the roadmap. -/
-noncomputable def mackeyDecomp {H K : Subgroup G} [Fintype G]
-    [Fintype (DoubleCoset.Quotient (K : Set G) (H : Set G))]
-    [DecidableEq (DoubleCoset.Quotient (K : Set G) (H : Set G))] (A : Rep k H)
-    [HasFiniteBiproducts (Rep k K)] :
-    Rep.res K.subtype (Rep.ind H.subtype A)
-      ≅ ⨁ fun t : DoubleCoset.Quotient (K : Set G) (H : Set G) => mackeySummand A t := sorry
-
-end Mackey
-
-/-! ## Layer 4: the Mackey irreducibility criterion
-
-Over an algebraically closed field with `char k ∤ |G|`; finite `G`. -/
-
-section Irreducibility
-
-variable {k : Type u} [Field k] {G : Type u} [Group G]
-
-/-- **Mackey disjointness at `s`**: the restrictions `Res_{H ⊓ sHs⁻¹} V` and `Res_{H ⊓ sHs⁻¹} ({}^s V)`
-share no irreducible constituent (their intertwining space is `0`). Its definition pins the comparison
-of the two restrictions across the conjugated subgroups; the work is in stating it correctly. -/
-def MackeyDisjoint {H : Subgroup G} (V : FDRep k H) (s : G) : Prop :=
-  ∀ φ : (Action.res (FGModuleCat k)
-          (Subgroup.inclusion (inf_le_left : mackeySubgroup s H H ≤ H))).obj V ⟶
-        (Action.res (FGModuleCat k)
-          (Subgroup.inclusion
-            (inf_le_right : mackeySubgroup s H H ≤ MulAut.conj s • H))).obj (conjFDRep s V),
-    φ = 0
-
-/-- **The Mackey irreducibility criterion (primary form, over double cosets).** `Ind_H^G V` is irreducible
-iff `V` is irreducible and every non-identity double coset `HsH` (representative `s = Quotient.out t ∉ H`)
-contributes a disjoint pair. Read off the intertwining-number formula: the identity double coset
-contributes `dim End V`, every other term must vanish. -/
-theorem simple_indFDRep_iff_doubleCoset {H : Subgroup G} [H.FiniteIndex] [Fintype G]
-    [Fintype (DoubleCoset.Quotient (H : Set G) (H : Set G))] (V : FDRep k H) :
-    Simple (indFDRep V) ↔ Simple V ∧
-      ∀ t : DoubleCoset.Quotient (H : Set G) (H : Set G),
-        Quotient.out t ∉ H → MackeyDisjoint V (Quotient.out t) := sorry
-
-/-- **The Mackey irreducibility criterion (`∀ s ∉ H` corollary).** The elementwise form, obtained from the
-double-coset form once `MackeyDisjoint` is shown invariant under replacing `s` by `h₁ * s * h₂` for
-`h₁, h₂ ∈ H`. -/
-theorem simple_indFDRep_iff {H : Subgroup G} [H.FiniteIndex] [Fintype G] (V : FDRep k H) :
-    Simple (indFDRep V) ↔ Simple V ∧ ∀ s : G, s ∉ H → MackeyDisjoint V s := sorry
-
-end Irreducibility
-
-/-! ## Layer 5: Clifford theory over a normal subgroup
-
-Over an algebraically closed field with `char k ∤ |G|`; finite `G`; `N : Subgroup G` normal. -/
-
-section Clifford
-
-variable {k : Type u} [Field k] {G : Type u} [Group G]
-
-/-- **Conjugation on `FDRep k N` for a normal subgroup.** Since `sNs⁻¹ = N` (`Normal.conj_smul_eq_self`),
-`{}^s V` is again a representation of `N`; this is the `G`-action on `FDRep k N` used below. -/
-noncomputable def conjNormal {N : Subgroup G} [N.Normal] (g : G) (V : FDRep k N) : FDRep k N := sorry
-
-/-- **The inertia (stabilizer) group** of an irreducible `N`-representation, `{g : G | {}^g V ≅ V}`. -/
-def inertia {N : Subgroup G} [N.Normal] (V : FDRep k N) : Subgroup G := sorry
-
-theorem mem_inertia_iff {N : Subgroup G} [N.Normal] (V : FDRep k N) (g : G) :
-    g ∈ inertia V ↔ Nonempty (conjNormal g V ≅ V) := sorry
-
-/-- `N` always fixes `V`, so `N ≤ inertia V`. -/
-theorem le_inertia {N : Subgroup G} [N.Normal] (V : FDRep k N) : N ≤ inertia V := sorry
-
-/-- **Clifford's theorem** (character form): the restriction to a normal subgroup of an irreducible
-`G`-representation is isotypic under the `G`-action, its constituents a single orbit with uniform
-multiplicity `e`, indexed by a transversal `reps` of `inertia V` in `G`. The witnesses are pinned:
-`e ≠ 0` and `reps` is required to be a genuine left transversal of `inertia V`, so the identity
-carries Clifford's structural content rather than an underdetermined `(e, reps)` pair; the full
-constituent-level correspondence remains deferred (see the comment below). -/
-theorem clifford_restrict_character {N : Subgroup G} [N.Normal] [Fintype G]
-    (W : FDRep k G) [Simple W] :
-    ∃ (V : FDRep k N) (_ : Simple V) (e : ℕ) (reps : Finset G),
-      e ≠ 0 ∧
-      (∀ g : G, ∃! r, r ∈ reps ∧ g⁻¹ * r ∈ inertia V) ∧
-      ∀ n : N, W.character (n : G)
-        = (e : k) * ∑ g ∈ reps, (conjNormal g V).character n := sorry
-
--- The **Clifford correspondence** (induction from `inertia V` is a bijection onto the irreducibles of
--- `G` lying over `V`) is the summit of this layer; see `README.md`. Stating the bijection precisely
--- needs the "lies over `V`" predicate and the inertia-group induction, built on the targets above.
-
-end Clifford
-
-/-! ## Layer 6: the virtual-character ring, Artin and Brauer induction
-
-Over `ℂ` (or an algebraically closed field of characteristic `0`, or one containing the `e`-th roots of
-unity); finite `G`. Consumes Layer 2's induced-character formula and connects to the
-[character-theory roadmap](../CharacterTheory/README.md). -/
-
-section ArtinBrauer
-
-variable {k : Type u} [Field k] {G : Type u} [Group G]
-
-/-- **The induced class function** `Ind_H^G f : G → k` of `f : H → k`, the linearization of the
-induced-character formula (`character_ind` computes it on genuine characters); the map turning `R(H) → R(G)`
-into a module homomorphism over `R(G)` by the projection formula (Layer 0). -/
-noncomputable def indClassFun {H : Subgroup G} [Fintype G] (f : H → k) : G → k := sorry
-
-/-- **The virtual-character lattice** in the class functions: the additive subgroup of `G → k` spanned by
-the characters of `FDRep k G` (closed under the tensor-product product `char_tensor`). The primary object
-is the Grothendieck ring `R(G)` of `FDRep k G` under direct sum and tensor product; over a
-characteristic-`0` splitting field the character map embeds `R(G)` into `G → k` with this lattice as image.
-An `AddSubgroup` (not a raw `Subring (G → k)`), which over positive characteristic would not record the
-lattice structure. -/
-def virtualCharacters : AddSubgroup (G → k) := sorry
-
-/-- **Elementary subgroups.** `IsElementary H` holds when `H` is `p`-elementary for some prime `p`, i.e. a
-direct product `C × P` of a cyclic group of order prime to `p` and a `p`-group. Mathlib has `IsCyclic` and
-`IsPGroup` but no elementary-subgroup predicate. -/
-def IsElementary (H : Subgroup G) : Prop :=
-  ∃ p : ℕ, p.Prime ∧ ∃ C P : Subgroup H, IsCyclic C ∧ IsPGroup p P ∧
-    ¬ p ∣ Nat.card C ∧ (∀ c ∈ C, ∀ q ∈ P, Commute c q) ∧ C.IsComplement' P
-
-/-- **Artin's induction theorem.** Over an algebraically closed characteristic-`0` field (the README's
-declared regime for this layer; Artin is more field-robust than Brauer, but the regime is kept uniform),
-`|G| · χ` is a `ℤ`-combination of
-characters induced from cyclic subgroups; equivalently every character is a `ℚ`-combination of such. Any
-statement about the index of the integral image is a separate lattice-determinant target, not this theorem. -/
-theorem artin_induction [Fintype G] [CharZero k] [IsAlgClosed k] (V : FDRep k G) :
-    Nat.card G • V.character ∈ AddSubgroup.closure
-      { f : G → k | ∃ C : Subgroup G, IsCyclic C ∧ ∃ ψ : FDRep k C, f = indClassFun ψ.character } := sorry
-
-/-- **Brauer's induction theorem.** Over an algebraically closed characteristic-`0` field (essential,
-not decorative: over a non-splitting field such as `ℚ` the `FDRep` characters are not the absolutely
-irreducible ones and the `ℤ`-span statement is a different, false claim — Brauer's theorem lives over
-a splitting field), every character is a `ℤ`-combination of
-characters induced from **elementary** subgroups: the induced map `⊕_{E elementary} R(E) → R(G)` is
-surjective. -/
-theorem brauer_induction [Fintype G] [CharZero k] [IsAlgClosed k] (V : FDRep k G) :
-    V.character ∈ AddSubgroup.closure
-      { f : G → k | ∃ E : Subgroup G, IsElementary E ∧ ∃ ψ : FDRep k E, f = indClassFun ψ.character } :=
+/-- **The Mackey decomposition as a finite biproduct** (README §3.1). For subgroups `H`, `K` of `G`
+with finitely many double cosets `K \ G / H` and a representation `A` of `H` over a commutative
+ring, the morphism out of the biproduct of the Mackey summands
+`Ind_{K ⊓ sHs⁻¹}^K (Res {}^s A)`, one for each double coset with its chosen representative `s`,
+whose component at `s` is the embedding `⟦u ⊗ a⟧ ↦ ⟦s⁻¹ u ⊗ a⟧` into `Res_K (Ind_H^G A)`, is an
+isomorphism (Curtis–Reiner §10–11; Mackey 1951). -/
+theorem isIso_biproductDesc_mackeyInclusion {k G : Type u} [CommRing k] [Group G]
+    {H K : Subgroup G} [Finite (DoubleCoset.Quotient (K : Set G) (H : Set G))]
+    [HasFiniteBiproducts (Rep k K)] (A : Rep k H) :
+    IsIso (biproduct.desc fun D : DoubleCoset.Quotient (K : Set G) (H : Set G) =>
+      Rep.mackeyInclusion K D.out A) := by
   sorry
 
-/-- **Brauer's characterization of characters.** Over an algebraically closed characteristic-`0`
-field, a **class function** is a virtual character iff its restriction to every elementary subgroup
-is a virtual character. The conjugacy-invariance hypothesis is essential even over `ℂ` (a
-non-class-function on `S₃` can have every elementary restriction a virtual character), and is stated
-inline so this file does not hard-depend on the character-theory roadmap's `ClassFunction`. -/
-theorem brauer_characterization [Fintype G] [CharZero k] [IsAlgClosed k] (f : G → k)
-    (hf : ∀ g h : G, f (h * g * h⁻¹) = f g) :
-    f ∈ virtualCharacters ↔
-      ∀ E : Subgroup G, IsElementary E → (fun x : E => f (x : G)) ∈ virtualCharacters := sorry
+/-! ## Layer 5: Clifford theory over a normal subgroup -/
 
-/-- **Artin's corollary.** A rational representation is determined by its **fixed-point dimensions**
-on cyclic subgroups — one scalar per cyclic `C`, a strictly coarser invariant than the restricted
-character (hypothesizing full character equality on every `⟨g⟩` would be equivalent to global
-character equality and trivialize the statement). The averaged sum `∑_{c ∈ C} χ(c) = |C| · dim V^C`
-is that scalar. -/
-theorem rat_rep_iso_of_res_cyclic [Fintype G] (V W : FDRep ℚ G)
-    (h : ∀ C : Subgroup G, IsCyclic C →
-      ∑ c : C, V.character (c : G) = ∑ c : C, W.character (c : G)) :
-    Nonempty (V ≅ W) := sorry
+/-- **Clifford's theorem over every field** (README §5.2). For a group `G`, a normal subgroup `N`,
+a field `k` and a simple finite-dimensional representation `W` of `G`, there are a simple
+representation `V` of `N`, with finitely many cosets of its inertia group, and `e ≠ 0` such that
+the restriction of `W` to `N` is the direct sum of `e` copies of each conjugate `{}^q V`, `q`
+running over those cosets (Curtis–Reiner §11; for complex characters, Isaacs, Ch. 6). Neither
+finiteness of `G` nor invertibility of `|G|` in `k` is assumed. -/
+theorem exists_resFDRep_iso_cliffordSum {k : Type u} {G : Type u} [Field k] [Group G]
+    {N : Subgroup G} [N.Normal] (W : FDRep k G) [Simple W] :
+    ∃ (V : FDRep k N) (_ : Simple V) (hfinite : Finite (G ⧸ TauCeti.inertia V)),
+      let _ := hfinite
+      ∃ e : ℕ, e ≠ 0 ∧ Nonempty (Subgroup.resFDRep N W ≅ V.cliffordSum e) := by
+  sorry
 
-end ArtinBrauer
+/-- **Clifford's theorem, character form, over every field** (README §5.2). For a simple
+finite-dimensional `W`, there are a simple `V` of `N`, a natural multiplicity `e ≠ 0` and a finite
+left transversal `reps` of the inertia group of `V` such that on `N` the character of `W` is `e`
+times the sum of the characters of the conjugates `{}^g V`, `g ∈ reps`. In positive characteristic
+the identity sees only `(e : k)`. -/
+theorem clifford_restrict_character {k : Type u} {G : Type u} [Field k] [Group G]
+    {N : Subgroup G} [N.Normal] (W : FDRep k G) [Simple W] :
+    ∃ (V : FDRep k N) (_ : Simple V) (e : ℕ) (reps : Finset G),
+      e ≠ 0 ∧
+      (∀ g : G, ∃! r, r ∈ reps ∧ g⁻¹ * r ∈ TauCeti.inertia V) ∧
+      ∀ n : N, W.character (n : G)
+        = (e : k) * ∑ g ∈ reps, (TauCeti.conjNormalFDRep g V).character n := by
+  sorry
 
-/-! ## Layer 7: projective representations, factor sets, and the Schur multiplier
+/-- **The Clifford correspondence over every field** (README §5.3). Let `N` be a normal subgroup
+of a group `G`, `V` a simple representation of `N` whose inertia group `T` has finite index in `G`
+(for instance `G` finite), and `k` any field. Then induction from `T` to `G` sends simple
+representations of `T` lying over `V` to simple representations of `G` lying over `V`, every
+simple representation of `G` lying over `V` arises so, and it determines the representation of `T`
+up to isomorphism (Curtis–Reiner §11; for complex characters, Isaacs, Ch. 6). Neither
+invertibility of `|G|` in `k` nor a splitting hypothesis is assumed. -/
+theorem clifford_correspondence {k : Type u} {G : Type u} [Field k] [Group G]
+    {N : Subgroup G} [N.Normal] (V : FDRep k N) [Simple V]
+    [(TauCeti.inertia V).FiniteIndex] :
+    (∀ U : FDRep k (TauCeti.inertia V), Simple U →
+        U.LiesOver (Subgroup.inclusion (TauCeti.le_inertia V)) V →
+          Simple (TauCeti.indFDRep U) ∧ (TauCeti.indFDRep U).LiesOver N.subtype V) ∧
+    (∀ W : FDRep k G, Simple W → W.LiesOver N.subtype V →
+        ∃ U : FDRep k (TauCeti.inertia V), Simple U ∧
+          U.LiesOver (Subgroup.inclusion (TauCeti.le_inertia V)) V ∧
+          Nonempty (TauCeti.indFDRep U ≅ W)) ∧
+    (∀ U U' : FDRep k (TauCeti.inertia V), Simple U → Simple U' →
+        U.LiesOver (Subgroup.inclusion (TauCeti.le_inertia V)) V →
+        U'.LiesOver (Subgroup.inclusion (TauCeti.le_inertia V)) V →
+        Nonempty (TauCeti.indFDRep U ≅ TauCeti.indFDRep U') → Nonempty (U ≅ U')) := by
+  sorry
 
-Over an algebraically closed field `k`; finite `G`. The natural companion to Layer 5's Clifford theory:
-consumes Mathlib's degree-`2` group cohomology (`groupCohomology.H2`, `cocycles₂`, `IsMulCocycle₂`). -/
+end TauCetiRoadmap.RepresentationTheory.InductionRestriction
+
+/-! ## Layer 7: projective representations, factor sets, and the Schur multiplier -/
+
+namespace TauCetiRoadmap.RepresentationTheory.InductionRestriction.AbstractUCE
+
+universe v w
+
+variable (G : Type w) [Group G]
+
+/-- The canonical free presentation `F → G`, sending the generator indexed by `g` to `g`. -/
+abbrev presentation : FreeGroup G →* G := FreeGroup.prod
+
+/-- The relation subgroup `R`, the kernel of the canonical free presentation. -/
+abbrev relations : Subgroup (FreeGroup G) := (presentation G).ker
+
+/-- The commutator subgroup `[F, F]` of the free group. -/
+abbrev derived : Subgroup (FreeGroup G) := commutator (FreeGroup G)
+
+/-- The normal subgroup `[F, R]`. -/
+abbrev relationCommutators : Subgroup (FreeGroup G) :=
+  ⁅(⊤ : Subgroup (FreeGroup G)), relations G⁆
+
+/-- `[F, R]` is contained in `R`, since `R` is normal. -/
+theorem relationCommutators_le_relations : relationCommutators G ≤ relations G :=
+  Subgroup.commutator_le_right ⊤ (relations G)
+
+/-- `[F, R]`, as a subgroup of `[F, F]`. -/
+abbrev relationsInsideDerived : Subgroup (derived G) :=
+  (relationCommutators G).subgroupOf (derived G)
+
+/-- The group `U = [F, F] / [F, R]`. -/
+abbrev Cover : Type w := derived G ⧸ relationsInsideDerived G
+
+/-- The homomorphism `U → G` induced by the free presentation. -/
+def projection : Cover G →* G :=
+  QuotientGroup.lift (relationsInsideDerived G)
+    ((presentation G).comp (derived G).subtype) (by
+      intro x hx
+      exact relationCommutators_le_relations G hx)
+
+/-- For a perfect group the projection `U → G` is surjective. -/
+theorem projection_surjective [Group.IsPerfect G] :
+    Function.Surjective (projection G) := by
+  sorry
+
+/-- The kernel of the projection `U → G` is central in `U`. -/
+theorem ker_projection_le_center :
+    (projection G).ker ≤ Subgroup.center (Cover G) := by
+  sorry
+
+/-- The canonical homomorphism `(R ∩ [F, F]) / [F, R] → ker (U → G)`, sending the class of `x`
+to the class of `x` in `U`. -/
+def kernelMap :
+    (↥(relations G ⊓ derived G) ⧸
+      (relationCommutators G).subgroupOf (relations G ⊓ derived G)) →* (projection G).ker :=
+  QuotientGroup.lift _
+    { toFun := fun x => ⟨QuotientGroup.mk' (relationsInsideDerived G) ⟨x.1, x.2.2⟩, by
+        rw [MonoidHom.mem_ker]
+        exact x.2.1⟩
+      map_one' := rfl
+      map_mul' := fun _ _ => rfl }
+    (by
+      intro x hx
+      apply Subtype.ext
+      change QuotientGroup.mk' (relationsInsideDerived G) ⟨x.1, x.2.2⟩ = 1
+      rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
+      exact hx)
+
+/-- **The kernel of `U → G` as `(R ∩ [F, F]) / [F, R]`** (README §7.1): the canonical
+homomorphism from `(R ∩ [F, F]) / [F, R]` to the kernel of `U → G` is bijective. -/
+theorem kernelMap_bijective : Function.Bijective (kernelMap G) := by
+  sorry
+
+/-- `U` is perfect when `G` is; for nontrivial `G` the free commutator subgroup `[F, F]` itself is
+not. -/
+theorem cover_isPerfect [Group.IsPerfect G] : Group.IsPerfect (Cover G) := by
+  sorry
+
+/-- **The universal central extension of a perfect group** (README §7.1). For a perfect group
+`G` and every surjective homomorphism `p : E → G` with central kernel, in any universe, there is
+exactly one homomorphism `f : U → E` with `p ∘ f` the projection `U → G`. -/
+theorem universal [Group.IsPerfect G] {E : Type v} [Group E]
+    (p : E →* G) (hp : Function.Surjective p)
+    (hcentral : p.ker ≤ Subgroup.center E) :
+    ∃! f : Cover G →* E, p.comp f = projection G := by
+  sorry
+
+end TauCetiRoadmap.RepresentationTheory.InductionRestriction.AbstractUCE
+
+namespace TauCetiRoadmap.RepresentationTheory.InductionRestriction
+
+open CategoryTheory
+open scoped MonoidAlgebra
+
+universe u v
 
 section Projective
 
-/- Universe note (checked): `k`, `G`, `V` are pinned to `Type` (universe `0`) in this section, unlike
-the `Type u` polymorphism elsewhere in the file, because `groupCohomology.cocycles₂`/`H2` over the
-coefficient ring `ℤ : Type 0` force the group and module into universe `0`; the section does not
-elaborate polymorphically. -/
+attribute [local instance] TauCeti.trivialMulDistribMulAction
+
+/-- **Existence of a compatible projective extension, scalar case** (README §7.5). Over any field,
+a simple finite-dimensional representation `V` of a normal subgroup `N` whose endomorphisms are
+scalars extends to a projective representation of its inertia group, agreeing with `V` on `N`,
+with factor set pulled back from the quotient by `N`. -/
+theorem exists_scalarProjectiveInertiaExtension {k : Type u} [Field k] {G : Type v} [Group G]
+    {N : Subgroup G} [N.Normal] (V : FDRep k N) [Simple V]
+    (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
+    ∃ ρ β, TauCeti.IsProjectiveInertiaExtension V ρ β := by
+  sorry
+
 variable {k : Type} [Field k] {G : Type} [Group G]
 
-/-- **A projective representation** with factor set `α`: a normalized lift into the invertible maps,
-`ρ : G → (V ≃ₗ[k] V)` with `ρ 1 = 1` and `ρ g * ρ h = α(g, h) · ρ (g * h)`, equivalently a homomorphism
-`G → PGL(V)`. Invertibility (`V ≃ₗ[k] V`, not `V →ₗ[k] V`) and normalization are load-bearing: without
-them the zero map satisfies the relation vacuously and the classification collapses. The cocycle
-identity on `α` is included (on `V = 0` the action equation alone would constrain nothing). -/
-def IsProjectiveRep {V : Type} [AddCommGroup V] [Module k V]
-    (ρ : G → (V ≃ₗ[k] V)) (α : G × G → kˣ) : Prop :=
-  ρ 1 = LinearEquiv.refl k V ∧
-    (∀ g : G, α (1, g) = 1 ∧ α (g, 1) = 1) ∧
-    (∀ g h j : G, α (g * h, j) * α (g, h) = α (h, j) * α (g, h * j)) ∧
-    ∀ (g h : G) (x : V), ρ g (ρ h x) = (α (g, h) : k) • ρ (g * h) x
+/-- Any two compatible projective extensions of a simple `V` with scalar endomorphisms have
+cohomologous quotient factor sets (README §7.5). -/
+theorem scalarProjectiveInertiaExtension_class_eq {N : Subgroup G} [N.Normal]
+    (V : FDRep k N) [Simple V]
+    (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V)
+    {ρ ρ' : TauCeti.inertia V → V ≃ₗ[k] V}
+    {β β' : TauCeti.inertia V ⧸ N.subgroupOf (TauCeti.inertia V) →
+      TauCeti.inertia V ⧸ N.subgroupOf (TauCeti.inertia V) → kˣ}
+    (h : TauCeti.IsProjectiveInertiaExtension V ρ β)
+    (h' : TauCeti.IsProjectiveInertiaExtension V ρ' β') :
+    h.factorSet.cohomologyClass = h'.factorSet.cohomologyClass := by
+  sorry
 
-/-- **A factor set is a `2`-cocycle.** For the trivial `G`-action on `kˣ`, a factor set `α` satisfying the
-multiplicative `2`-cocycle identity lands in `groupCohomology.cocycles₂` of the trivial module `kˣ`; this is
-`groupCohomology.cocyclesOfIsMulCocycle₂` transported through `Additive`. -/
-theorem factorSet_mem_cocycles₂ (α : G × G → kˣ)
-    (hα : ∀ g h j : G, α (g * h, j) * α (g, h) = α (h, j) * α (g, h * j)) :
-    (fun p : G × G => Additive.ofMul (α p)) ∈
-      groupCohomology.cocycles₂ (Rep.trivial ℤ G (Additive kˣ)) := sorry
+/-- **The scalar Clifford obstruction** (README §7.5): the class in `H²(T ⧸ N, kˣ)`, `T` the
+inertia group, of the factor set of any compatible projective extension of a simple `V` with
+scalar endomorphisms. -/
+noncomputable def cliffordObstruction {N : Subgroup G} [N.Normal]
+    (V : FDRep k N) [Simple V]
+    (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
+    TauCeti.schurMultiplier k (TauCeti.inertia V ⧸ N.subgroupOf (TauCeti.inertia V)) :=
+  (exists_scalarProjectiveInertiaExtension V hScalar).choose_spec.choose_spec.factorSet.cohomologyClass
 
-/-- **The second cohomology** `H²(G, k^×)`, classifying **factor sets up to cohomology** (cohomologous
-factor sets correspond under rescaling the lift). This is not the same as classifying projective
-representations themselves: a fixed cohomology class carries many non-isomorphic projective
-representations. The classical Schur multiplier `H₂(G, ℤ)` is a separate finite abelian group, the
-character dual of `H²(G, ℂˣ)`; pin it separately if wanted. -/
-noncomputable def schurMultiplier : ModuleCat ℤ :=
-  groupCohomology.H2 (Rep.trivial ℤ G (Additive kˣ))
+/-- Every compatible projective extension represents the obstruction class. -/
+theorem scalarProjectiveInertiaExtension_class_eq_obstruction {N : Subgroup G} [N.Normal]
+    (V : FDRep k N) [Simple V]
+    (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V)
+    {ρ : TauCeti.inertia V → V ≃ₗ[k] V}
+    {β : TauCeti.inertia V ⧸ N.subgroupOf (TauCeti.inertia V) →
+      TauCeti.inertia V ⧸ N.subgroupOf (TauCeti.inertia V) → kˣ}
+    (h : TauCeti.IsProjectiveInertiaExtension V ρ β) :
+    h.factorSet.cohomologyClass = cliffordObstruction V hScalar := by
+  unfold cliffordObstruction
+  exact scalarProjectiveInertiaExtension_class_eq V hScalar h
+    (exists_scalarProjectiveInertiaExtension V hScalar).choose_spec.choose_spec
 
-/-- **The twisted group algebra** `k_α[G]`: the product on `G →₀ k` twisting `MonoidAlgebra k G` by the
-factor set, `e_g * e_h = α(g, h) • e_{g h}`. Associativity is exactly the multiplicative `2`-cocycle
-identity and the unit needs `α(1, g) = α(g, 1) = 1`, so the algebra is assembled from a **normalized**
-cocycle (associativity and unit proved first); projective representations with factor set `α` are exactly
-its modules for the matching action convention, and cohomologous `α` give isomorphic twisted algebras. -/
-noncomputable def twistedMul (α : G × G → kˣ) : (G →₀ k) → (G →₀ k) → (G →₀ k) := sorry
+/-- **The obstruction criterion** (README §7.5): the scalar obstruction vanishes exactly when the
+action of `N` on `V` extends to an ordinary representation of the inertia group on the same
+space. -/
+theorem cliffordObstruction_eq_zero_iff {N : Subgroup G} [N.Normal]
+    (V : FDRep k N) [Simple V]
+    (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
+    cliffordObstruction V hScalar = 0 ↔
+      ∃ σ : Representation k (TauCeti.inertia V) V,
+        σ.comp (Subgroup.inclusion (TauCeti.le_inertia V)) = V.ρ := by
+  sorry
 
-/-- **The central extension** `1 → k^× → E_α → G → 1` built from a **normalized factor set**: the
-underlying set `kˣ × G` with twisted multiplication `(a, g)(b, h) = (a * b * α(g, h), g * h)`. The cocycle
-identity `hα` and the normalization `hα₁` are data, not decoration: without them the multiplication is
-neither associative nor unital. `H²(G, k^×)` classifies these central extensions up to equivalence. -/
-def centralExtensionOfFactorSet (α : G × G → kˣ)
-    (hα : ∀ g h j : G, α (g * h, j) * α (g, h) = α (h, j) * α (g, h * j))
-    (hα₁ : ∀ g : G, α (1, g) = 1 ∧ α (g, 1) = 1) : Type := sorry
-
-/-- **The Clifford-theory obstruction.** For `N ◁ G` and an irreducible `V : FDRep k N`, the projective
-action lives on the **quotient** `inertia V / N` (using `N ≤ inertia V` normal in `inertia V`), so the
-obstruction to extending `V` to an ordinary representation of `inertia V` (Layer 5) is a class in
-`H²(inertia V / N, k^×)`, not in `H²(inertia V, k^×)`; `V` extends iff it is trivial, and in general the
-irreducibles of the inertia group over `V` are the projective representations of `inertia V / N` carrying
-that factor set. -/
-noncomputable def cliffordObstruction {N : Subgroup G} [N.Normal] (V : FDRep k N)
-    [(N.subgroupOf (inertia V)).Normal] :
-    ↥(groupCohomology.H2
-        (Rep.trivial ℤ (↥(inertia V) ⧸ N.subgroupOf (inertia V)) (Additive kˣ))) := sorry
+/-- Over an algebraically closed field the scalar obstruction is Tau Ceti's
+`TauCeti.cliffordObstruction`. -/
+theorem cliffordObstruction_eq_native [IsAlgClosed k] {N : Subgroup G} [N.Normal]
+    (V : FDRep k N) [Simple V]
+    (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
+    cliffordObstruction V hScalar = TauCeti.cliffordObstruction V := by
+  unfold cliffordObstruction
+  exact TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction
+    (exists_scalarProjectiveInertiaExtension V hScalar).choose_spec.choose_spec
 
 end Projective
+
+/-- **Crossed-product modules are multiplicity spaces** (README §7.7). Let `N` be normal in `G`,
+`V` a simple finite-dimensional representation of `N` over any field `k`, and `s` a normalized
+section of its Clifford extension. Every module `M` over the crossed product of the division
+crossed system (opposite coefficients, inverse factors) that is finite-dimensional over `k` is,
+up to isomorphism, the multiplicity space `Hom_N(V, W)` of a finite-dimensional representation `W`
+of the inertia group whose restriction to `N` is semisimple and isotypic of type `V`. With Tau
+Ceti's full faithfulness of the multiplicity functor on such `W`, this makes the functor an
+equivalence onto the finite-dimensional modules. -/
+theorem exists_cliffordMultiplicityFunctor_obj_iso {k G : Type u} [Field k] [Group G]
+    {N : Subgroup G} [N.Normal] (V : FDRep k N) [Simple V]
+    (s : (TauCeti.CliffordExtension.groupExtension V).Section) (hs : s 1 = 1)
+    (M : Type u) [AddCommGroup M]
+    [Module (TauCeti.CrossedSystem.Algebra (FDRep.cliffordCrossedSystem V s hs).opInv) M]
+    [Module k M] [IsScalarTower k
+      (TauCeti.CrossedSystem.Algebra (FDRep.cliffordCrossedSystem V s hs).opInv) M]
+    [FiniteDimensional k M] :
+    ∃ W : FDRep k (TauCeti.inertia V),
+      IsSemisimpleModule k[N] (Representation.asModule (FDRep.ρ
+        ((Action.res (FGModuleCat k) (Subgroup.inclusion (TauCeti.le_inertia V))).obj W))) ∧
+      IsIsotypicOfType k[N] (Representation.asModule (FDRep.ρ
+        ((Action.res (FGModuleCat k) (Subgroup.inclusion (TauCeti.le_inertia V))).obj W)))
+        (Representation.asModule V.ρ) ∧
+      Nonempty ((FDRep.cliffordMultiplicityFunctor V s hs).obj W ≅ ModuleCat.of _ M) := by
+  sorry
 
 end TauCetiRoadmap.RepresentationTheory.InductionRestriction

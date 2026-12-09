@@ -1,0 +1,14 @@
+# Progress log: NonnegativePolynomialsAndSumsOfSquares
+
+An append-only record of what landed on the NonnegativePolynomialsAndSumsOfSquares roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"4367e0baf06a93c796515a6f04b53426bedab3a6","prs":[52811,52856,52885],"roadmap":"NonnegativePolynomialsAndSumsOfSquares","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## NonnegativePolynomialsAndSumsOfSquares: 2026-12-04 to 2026-12-05 (`4367e0b` to `2b41f50`)
+
+The first work on this roadmap lands two of its foundational theorems and the first of Hilbert's positive cases. [The Gram matrix criterion](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/SumsOfSquares.html#MvPolynomial.exists_sum_sq_iff_exists_posSemidef) says that a real polynomial is a sum of squares of polynomials supported on a finite exponent set `M` exactly when it is `∑ Q_{αβ} x^{α+β}` for a positive semidefinite matrix `Q` indexed by `M`. [Reznick's theorem on Newton polytopes](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/NewtonPolytope.html#MvPolynomial.two_smul_exponentVector_mem_newtonPolytope) says that if `f = ∑ qₖ²`, twice every exponent of every `qₖ` lies in the Newton polytope of `f`. It is proved over any formally real coefficient semiring, not only `ℝ`, and also comes [as an inclusion of polytopes](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/NewtonPolytope.html#MvPolynomial.two_smul_newtonPolytope_subset). Alongside it come the [Newton polytope](https://taucetiproject.org/docs/TauCeti/Algebra/MvPolynomial/NewtonPolytope.html#MvPolynomial.newtonPolytope) itself, a convex compact set with its basic API, and the [exponent vector](https://taucetiproject.org/docs/TauCeti/Data/Finsupp/ExponentVector.html#TauCeti.exponentVector) embedding of exponents into `σ → ℝ` (TauCeti#52856).
+
+In one variable, [every nonnegative real polynomial is a sum of two squares](https://taucetiproject.org/docs/TauCeti/Analysis/Polynomial/SumTwoSquares.html#Polynomial.exists_eq_sq_add_sq_of_nonneg) of polynomials of at most half its degree. The supporting lemmas follow the classical proof: roots of a nonnegative polynomial have [even multiplicity](https://taucetiproject.org/docs/TauCeti/Algebra/Polynomial/Eval/OneSided.html#Polynomial.even_rootMultiplicity_of_forall_eval_nonneg), and a polynomial without real roots has [a positive quadratic factor](https://taucetiproject.org/docs/TauCeti/Analysis/Polynomial/RealRoots/Quadratic.html#Polynomial.exists_sq_add_C_sq_dvd_of_forall_not_isRoot) (TauCeti#52885).
+
+Still missing from Layers 1 and 2 are the `C(n + d, d)` bound on the number of squares and the degree-two case. The counterexamples and Pólya's theorem have not been started.

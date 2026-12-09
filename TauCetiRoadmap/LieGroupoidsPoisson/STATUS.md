@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"LieGroupoidsPoisson","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"action and gauge Lie groupoids, iterated composable arrows, isotropy conjugation and source components, smooth-subbundle API, embedded local image","state":"partial"},{"id":"Layer 1","remaining":"local frames and structure functions, morphisms, subalgebroids and pullbacks (G1.2, G1.3b), smooth isotropy bundles, complex algebroids (G1.6)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"A-homotopies and the rest of G5.1, then the path manifold, Weinstein groupoid, monodromy and integrability (G5.2 to G5.6)","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"f1bd17769c92cb6b9b10697f2aa4c81681ed796e02253503337aa3260534880e","roadmap":"LieGroupoidsPoisson","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
+# Status: LieGroupoidsPoisson
+
+This file documents the status of the LieGroupoidsPoisson roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 0 and 1 are well advanced but neither is finished. Lie groupoids exist, with their basic examples, isotropy Lie groups and local bisections, and Lie algebroids have their Chevalley–Eilenberg complex but no morphisms or pullbacks. Integration theory has only its first definition; Poisson geometry, actions, differentiation and symplectic groupoids have not begun.
+
+### Named results
+
+- **The isotropy group of a Lie groupoid is a Lie group** — the arrows from a point to itself form a Lie group, closed and embedded in the source fibre ([`lieGroup_isotropy`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Groupoid/Isotropy.html#TauCeti.IsLieGroupoid.lieGroup_isotropy)). The key input is that the [target map has constant rank on every source fibre](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Groupoid/AnchorRank.html#TauCeti.IsLieGroupoid.mfderivRank_target_sourceFiber_eq_anchorRank).
+- **The constant-rank level theorem** — if a map has rank `r` near a whole fibre, that fibre is an embedded submanifold of dimension `dim M − r`, tangent to the kernel of the differential ([`exists_constantRankFiber_smoothEmbedding`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/ConstantRank/Level.html#TauCeti.exists_constantRankFiber_smoothEmbedding)). It rests on the [local constant-rank theorem](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/ConstantRank.html#ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp), which needs no Hausdorff hypothesis.
+- **Local bisections through every arrow** — every arrow of a Lie groupoid is the value of a smooth local bisection near its source ([`exists_isLocalBisection`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Groupoid/Bisection.html#TauCeti.IsLieGroupoid.exists_isLocalBisection)).
+- **The algebroid differential squares to zero** — for any Lie algebroid, in every degree ([`extDeriv_extDeriv`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/LieAlgebroid/ChevalleyEilenberg.html#TauCeti.LieAlgebroid.extDeriv_extDeriv)), with [Cartan's formula](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/LieAlgebroid/ChevalleyEilenberg.html#TauCeti.LieAlgebroid.interior_extDeriv_succ) and the graded Leibniz rule for the wedge.
+- **Tangent algebroid cohomology is de Rham cohomology** — canonically, in every degree ([`tangentCohomologyIso`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/DeRham/LieAlgebroid.html#TauCeti.LieAlgebroid.tangentCohomologyIso)); over a point the complex recovers [Lie algebra cohomology](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/LieAlgebroid/LieAlgebraBundle/Cohomology.html#TauCeti.LieAlgebroid.trivialLieAlgebraCohomologyIso).
+
+### Notable definitions and infrastructure
+
+- **[Lie groupoids](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Groupoid/Basic.html#TauCeti.IsLieGroupoid)** — a smooth structure on a categorical groupoid that forgets to the existing topological groupoid. Composable pairs form a manifold of dimension `2 dim Γ − dim M` and composition is a submersion. This is what Layers 2, 3 and 6 build on.
+- **[Lie algebroids](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/LieAlgebroid/Basic.html#TauCeti.LieAlgebroid)** — sections form a Lie–Rinehart algebra with a local bracket that restricts to opens. The tangent algebroid, involutive distributions, Lie algebra bundles and [transformation algebroids](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/LieAlgebroid/Transformation.html#TauCeti.LieAlgebroid.transformation) are instances.
+- **[Tensoriality of alternating bundle cochains](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/Section/Alternating.html#ContMDiffSection.evalAlternatingEquiv)** — smooth sections of `Alt^k(V)` are exactly the `C^∞`-multilinear alternating maps on sections. With a fibrewise wedge on any finite-rank bundle, this lets the algebroid complex be defined by the usual formula.
+
+### Roadmap coverage
+
+Layer 0 is partial. §G0.0 is done, including the forgetful map from Lie groupoids, except that a standalone continuous-functor API is not established. §G0.1 has the submersion comparison, bracket naturality and the constant-rank theorem in local and level-fibre form; the embedded local image is not established, and the smooth-subbundle API reaches only local kernel frames. §G0.2 is done except that iterated composable-arrow manifolds are not established. In §G0.3 the unit, pair and group examples are done; the action groupoid has a product atlas and submersive source but no Lie groupoid instance, and the gauge groupoid is missing. §G0.4 has smooth functors and natural transformations, local bisections and isotropy Lie groups, but not conjugation between isotropy groups, the `Groupoid.vertexGroup` comparison or source-connected components. Layer 1 is partial. §G1.3a, the Lie-algebra complex and §G1.4 are done. §G1.1 lacks local frames, structure functions and the frame criterion, and §G1.5 has the pointwise isotropy Lie algebra but not its smooth bundle structure. §G1.2, §G1.3b and §G1.6 are untouched. Layer 5 is partial: §G5.1 has `A`-paths with reversal and reparametrisation, but no `A`-homotopies. Layers 2, 3, 4, 6 and 7 are untouched.
+
+## The frontier
+
+- **Finishing the examples (§G0.3)** — make the action groupoid a Lie groupoid on its existing product atlas, then build the gauge groupoid, which needs SmoothBundlesConnections' division map and free proper quotient.
+- **Finishing isotropy (§G0.4)** — conjugation `Γ_x ≃ Γ_y` along an arrow, orbit maps, the `Groupoid.vertexGroup` comparison and source-connected components.
+- **Algebroid morphisms and pullbacks (§G1.2, §G1.3b)** — morphisms are defined through the complex, which now exists. Subalgebroids also need the full smooth-subbundle API of §G0.1.
+- **The Lie algebroid of a Lie groupoid (§G2.1)** — the groupoid side is in place, and the anchor rank already measures `dt` on `ker ds` at units. What remains is the bundle `ker ds` along the units with its right-invariant bracket.
+- **`A`-homotopies (§G5.1)** — the transverse-component equation and its independence of the connection, on top of the `A`-paths now defined.

@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ImaginaryQuadraticClassNumber","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the coordinate description O_f = ℤ + ℤ·fω_D inside K (§1.4); the rest of the layer is proved","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"reciprocity on values at τ_D and H_K = K(j(τ_D)), Siegel integrality over ℤ[j], level-two norms, branch exclusions, then the field and thirteen-orders theorems","state":"partial"}],"readme_sha":"80734c9d8a1cf8a3676cb31108cc6870c123c47c17643c70309d402bcfb0f3c8","roadmap":"ImaginaryQuadraticClassNumber","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+# Status: ImaginaryQuadraticClassNumber
+
+This file documents the status of the ImaginaryQuadraticClassNumber roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Siegel's theorem and the finiteness of fields of bounded class number are proved, completing Layer 2. Class number one and the thirteen orders are proved only in the easy direction. Their effective proof has the CM dictionary and the Galois side of finite-level reciprocity, but still lacks reciprocity on CM values, Siegel-function integrality and the level-two norms.
+
+### Named results
+
+- **Siegel's theorem** — for every ε > 0 there is c > 0 with c N^(−ε) ≤ Re L(1, χ) for every nonprincipal quadratic character χ of level N, primitive or not ([`quadratic_LFunction_siegel`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Quadratic/Siegel.html#TauCeti.Multiquadratic.quadratic_LFunction_siegel)). With the class number formula it gives h(K) ≥ C_ε |disc K|^(1/2 − ε) ([`imaginary_classNumber_lower_bound`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Quadratic/Siegel.html#TauCeti.NumberField.imaginary_classNumber_lower_bound)). The constants are ineffective.
+- **Finitely many fields of bounded class number** — for each B, the imaginary quadratic fields with h(K) ≤ B are, up to isomorphism, the models ℚ(√d) for a finite set of negative squarefree d ([`exists_finset_neg_squarefree_algEquiv_of_classNumber_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Quadratic/Siegel.html#TauCeti.NumberField.exists_finset_neg_squarefree_algEquiv_of_classNumber_le)). Also, h(D) → ∞.
+- **The analytic class number formula** — h = w√|D| L(1, χ_D)/(2π) for an imaginary quadratic field of discriminant D ([`classNumber_eq_card_units_mul_LFunction_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Quadratic/DedekindZeta.html#TauCeti.NumberField.classNumber_eq_card_units_mul_LFunction_one)).
+- **The CM dictionary** — for an order O of an imaginary quadratic field, Pic(O) is in bijection with the homothety classes of lattices whose multiplier ring is exactly O ([`picEquivHomothetyClass`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ComplexMultiplication/HomothetyClass.html#TauCeti.GlobalNumberFields.NumberFieldOrder.picEquivHomothetyClass)). So exactly #Pic(O) values of j have CM by O, and Pic(O) acts on them freely and transitively.
+- **The easy direction of class number one** — the nine discriminants −3, −4, −7, −8, −11, −19, −43, −67, −163 have class number one ([`classNumber_eq_one_of_mem_heegnerDiscriminants`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassNumberOne/HeegnerNumbers.html#TauCeti.NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants)), and so do the thirteen order discriminants ([`card_pic_eq_one_of_mem_classNumberOneOrderDiscriminants`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassNumberOne/Orders.html#TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_eq_one_of_mem_classNumberOneOrderDiscriminants)). Completeness of either list is proved only for discriminants above −51.
+
+### Notable definitions and infrastructure
+
+- **Multiplication-matrix reciprocity** ([`periodMatrixQuotientArtinEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/ClassFields/MatrixReciprocity/Basic.html#TauCeti.ClassFieldTheory.periodMatrixQuotientArtinEquiv)) identifies Gal(K_(N)/H_K) with the level-N multiplication matrices modulo the reductions of the actual units. It writes norms from K_(N) to H_K as products over that group, the form §3.3 needs.
+- **The action of GL₂(ℤ/N) on F_N** ([`modularFunctionFieldGLAction`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/FunctionField/GeneralLinear.html#TauCeti.modularFunctionFieldGLAction)) has kernel {±1} and fixed field ℚ(j). CM reciprocity compares it with Artin symbols.
+- **The Hilbert class polynomial** ([`hilbertClassPolynomial`](https://taucetiproject.org/docs/TauCeti/NumberTheory/BinaryQuadraticForm/HilbertClassPolynomial.html#TauCeti.BinaryQuadraticForm.hilbertClassPolynomial)) is monic and separable, of degree the class number, with the singular moduli as roots. It now has [algebraic-integer coefficients](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/LevelOne/SingularModuli.html#TauCeti.BinaryQuadraticForm.isIntegral_coeff_hilbertClassPolynomial), but rational-integer coefficients are not proved.
+
+### Roadmap coverage
+
+**Layer 2** is done, from the splitting comparison for χ_D (§2.1) through Goldfeld's contour estimates (§2.3) to Siegel's bound and every finiteness corollary (§2.4). **Layer 1** is partial. Everything is proved except, in §1.4, the coordinate description O_f = ℤ + ℤ·fω_D inside K. Its image ℤ + ℤ·fτ_D and endomorphism ring are proved. **Layer 3** is partial. In §3.1, F_N with its GL₂(ℤ/N) action, the CM dictionary, the Galois side of finite-level reciprocity and the ray degrees at levels 2, 3, 6 and 8 are proved. The action on values at τ_D, H_K = K(j(τ_D)) and the level-map fixed fields are not. §3.2 has q-orders at every cusp, the exact transformation phases, the diagonal action, the modular-unit group, the congruence criterion and γ₂. It lacks integrality over ℤ[j] and the power 12N/gcd(6, N). §3.3 has not started beyond the norm-as-product formula. §§3.4–3.5 have their bounds, the Heegner quartic and the six γ₂-values from a real cubic generator, all waiting on §3.3. §3.6 has both converses, D recovered from a singular modulus, and the six-value branch. The field and order theorems are missing.
+
+## The frontier
+
+- **CM reciprocity on values (§3.1)**: show that the Artin symbol of a multiplication matrix M sends F(τ_D) to F^M(τ_D) for F ∈ F_N, then deduce H_K = K(j(τ_D)). The Galois side is in place.
+- **Siegel functions over ℤ[j] (§3.2)**: prove integrality of g_r over ℤ[j] at every level and the power 12N/gcd(6, N), then the algebraic integrality of their values at CM points.
+- **Level-two norms (§3.3)**: show that x = Norm(g₀(τ_D)¹²) is a nonzero integer dividing 2¹² that satisfies the two j-formulas. Then prove the small-power inclusion ξ ∈ K_(2) when 2 is inert. Both need the reciprocity above.
+- **The field and order theorems (§§3.4–3.6)**: prove the product comparisons for |x|^(1/12) and the level-three norm, then assemble `classNumber_eq_one_iff_discr_mem`. The thirteen-orders theorem then follows from [`card_pic_eq_one_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Orders/Quadratic/ClassNumberOne.html#TauCeti.GlobalNumberFields.NumberFieldOrder.card_pic_eq_one_iff).
+- **Order coordinates (§1.4)**: state O_f = ℤ + ℤ·fω_D in K. It is a small lemma beside the proved lattice image.

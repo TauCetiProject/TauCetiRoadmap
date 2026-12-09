@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"Regularity","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","state":"done"},{"id":"Layer 8","state":"done"},{"id":"Layer 9","state":"done"}],"readme_sha":"d6c5231af3b8f4566225a1172978a6b7dfab42417bf3a89825316ae8e86aab93","roadmap":"Regularity","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
+# Status: Regularity
+
+This file documents the status of the Regularity roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Every layer is done. The graph tower (Layers 0–4) is complete. So is the arity-3 tower (Layers 5–9), up to both of its summits: the strong arity-3 regular approximation theorem and its composition with induced counting. Nothing the README names as a target is still open.
+
+### Named results
+
+- **The strong arity-3 regular approximation theorem** — fix an error ε > 0, a positive error schedule F, a rank schedule R and a cell count t₀. Every coloring of the triples of a large enough finite set is within ε|V|³/6 edits of a coloring that is regular over a triadic complex of bounded complexity. The complex has at least t₀ equitable cells and a lower skeleton regular at F of its own size, and the edited coloring is top-regular at the scheduled tolerance and rank over all but an ε-proportion of polyads ([`exists_strong_regular_approximation3`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Triadic/RegularApproximation.html#TauCeti.Colored3Graph.exists_strong_regular_approximation3)).
+- **Regular approximation with induced counting** — every large host has such an approximation along which the labelled induced copies of a fixed colored pattern on `k` vertices match the prediction to within `ε|V|^k`. This is the roadmap's endpoint ([`exists_strong_regular_approximation3_counting`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Triadic/RegularApproximation.html#TauCeti.Colored3Graph.exists_strong_regular_approximation3_counting)).
+- **The arity-3 induced counting lemma** — if a coloring is close in edit distance to one that is regular over a triadic complex, its induced copies of any fixed colored pattern are predicted by cell sizes, pair-color densities and relative top densities. Rank-one top regularity suffices ([`abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Triadic/InducedCounting.html#TauCeti.Colored3Graph.abs_inducedCopyCount_sub_expectedInducedCount_le_of_topRegular)). A [half-clique coloring](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Triadic/HalfClique.html#TauCeti.Colored3Graph.lt_inducedCopyCount_clique_sub_expectedInducedCount) shows that top regularity cannot be dropped.
+- **Strong graph regularity with induced counting** — from any equipartition there are nested equipartitions with a uniform coarse level, a fine level uniform at a scheduled scale, and a small energy gap ([`exists_strong_regular`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Regularity/Graph/StrongRegularity.html#SimpleGraph.exists_strong_regular)). Their coarse densities predict induced three-vertex counts to within `(15τ + 3√ε)|V|³ + 6m|V|²` ([`inducedGraphCount3_estimate`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Regularity/Graph/StrongRegularity.html#SimpleGraph.StrongRegular.inducedGraphCount3_estimate)).
+- **Finite Frieze–Kannan weak regularity** — every finite graph has a partition into at most `4^⌈1/ε²⌉` parts whose stepped prediction matches the edge count on every rectangle to within `ε|V|²` ([`frieze_kannan`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Regularity/Graph/FriezeKannan.html#SimpleGraph.frieze_kannan)).
+
+### Notable definitions and infrastructure
+
+- **Strong regular approximations** — [`IsStrongRegularApproximation3`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Triadic/RegularApproximation.html#TauCeti.Colored3Graph.IsStrongRegularApproximation3) bundles five conditions: the edit bound, the polyad decomposition, lower-skeleton regularity, top regularity over most polyads and the complexity bound. It is monotone in its parameters and survives [edits of the input](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Triadic/RegularApproximation.html#TauCeti.Colored3Graph.IsStrongRegularApproximation3.of_approximates3). The approximation theorem and the counting endpoint meet through it.
+- **Triadic complexes** — [`TriadicComplex3`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Triadic/Basic.html#TauCeti.TriadicComplex3) bundles vertex cells, a pair palette and selected polyads, with a computed complexity that bounds each component. Every arity-3 statement is made over one.
+- **Polyad energy** — [`polyadEnergy`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Polyad/Energy/Basic.html#TauCeti.Colored3Graph.polyadEnergy) is monotone under refinement and [stable when a few vertices move or a few pairs are recolored](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/Polyad/Energy/Stability.html#TauCeti.Colored3Graph.abs_polyadEnergy_sub_le_of_repartition). That stability lets strong top regularization keep the lower skeleton regular, which was the last missing link (TauCeti#43402).
+
+### Roadmap coverage
+
+**Done:** Layers 0–9. This includes the §8.1 predicate with its monotonicity, edit transfer and component bounds, the §8.2 theorem, and the composed §9.4 endpoint. The README's checks for Layers 8 and 9 are proved as well: the constant coloring over one pair color, the cubic bound when schedules are at least one, and the half-clique example. **Comparisons with dense graph limits:** the energy comparison, the [cut-discrepancy/cut-norm identity](https://taucetiproject.org/docs/TauCeti/Combinatorics/Regularity/Graphon/CutDiscrepancy.html#SimpleGraph.cutNorm_finiteGraphGraphon_sub_stepGraphonAvg) and the [hom-density alignment](https://taucetiproject.org/docs/TauCeti/Combinatorics/Hypergraph/HomDensity.html#SimpleGraph.homDensity_toUniformHypergraph) are proved. The analytic [Frieze–Kannan theorem is specialized to a graph's graphon](https://taucetiproject.org/docs/TauCeti/Combinatorics/Regularity/Graphon/FriezeKannan.html#SimpleGraph.frieze_kannan_cellPartition).
+
+## The frontier
+
+The roadmap has no open targets. What remains lies at or beyond its edge.
+
+- **The acceptance file** — `Suggested.lean` states both headline theorems in `TauCetiRoadmap.Regularity`. Tau Ceti now proves declarations with those names. The supplied material does not show whether the acceptance file has been discharged against them.
+- **Consumers beyond the endpoint** — the README excludes induced removal, arithmetic applications and representation theorems for exchangeable arrays (Convention 7). Exchangeability is the roadmap that would take the finite regularity inputs further, and CoboundaryExpansion uses the graded complexes. None of that is a target here.

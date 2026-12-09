@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"PurityOfBranchLocus","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 2","remaining":"optional: state pure codimension one of the branch locus for finite f, and derive the README-named affine and global forms","state":"done"}],"readme_sha":"c4ec4a97a7307d11c374c29b8f601fea4946773cf7811c4280d30c969de44183","roadmap":"PurityOfBranchLocus","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
+# Status: PurityOfBranchLocus
+
+This file documents the status of the PurityOfBranchLocus roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The roadmap's single layer is done. Purity of the branch locus (Stacks 0BMB) is proved in every dimension, in scheme, Stacks and affine forms, and the SGA 1 corollaries are in place: the codimension-one criterion for étaleness and purity of the ramification and branch loci. What remains is minor packaging, not mathematics.
+
+### Named results
+
+- **Purity of the branch locus (Zariski–Nagata)**: at a quasi-finite point where the source stalk is a normal domain and the target stalk is regular of positive dimension, at most that of the source, a morphism unramified at every codimension-one generization is étale on a neighbourhood ([`Scheme.Hom.exists_etale_of_formallyUnramified_stalk_codimOne`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/Purity.html#AlgebraicGeometry.Scheme.Hom.exists_etale_of_formallyUnramified_stalk_codimOne); Stacks 0BMB). It has no hypothesis beyond the README's and asks only for an inequality of dimensions, where the README asks for equality.
+- **Étaleness is detected in codimension one**: a dominant, locally quasi-finite morphism of finite type from a normal integral scheme to a regular one, unramified at the generic point, is étale if and only if it is unramified at every point of codimension one ([`Scheme.Hom.etale_iff_formallyUnramified_stalk_codimOne`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/Purity.html#AlgebraicGeometry.Scheme.Hom.etale_iff_formallyUnramified_stalk_codimOne)). Finite dominant covers are the special case that the roadmap's §2.2 asks for.
+- **Purity of the ramification and branch loci (SGA 1 X 3.1)**: if the ramification locus is not everything, the generic points of its components and the maximal points of the branch locus have one-dimensional local rings ([`ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/Purity.html#AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus), [`ringKrullDim_stalk_eq_one_of_maximal_branchLocus`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/Purity.html#AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_branchLocus)). Regularity and normality are needed only at the point.
+- **Purity for finite algebras over a regular domain**: a finite torsion-free algebra over a regular domain that is not a field, with normal local rings at its maximal ideals and unramified at its height-one primes, is étale ([`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FiniteEtale/BranchPurity.html#TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one)). This is the algebraic core that the geometric theorem reduces to.
+- **Serre's characterization of regular local rings**: a Noetherian local ring is regular exactly when it has finite global dimension ([`TauCeti.isRegularLocalRing_tfae`](https://taucetiproject.org/docs/TauCeti/RingTheory/RegularLocalRing/ProjectiveDimension.html#TauCeti.isRegularLocalRing_tfae)). It is what carries regularity to the localizations used in the induction.
+
+### Notable definitions and infrastructure
+
+- **Étale-local models with finite stalk maps** ([`Scheme.Hom.exists_etale_square_finite_stalkMap`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/ElementaryEtale/Stalk.html#AlgebraicGeometry.Scheme.Hom.exists_etale_square_finite_stalkMap)): built from elementary étale localization, it replaces a quasi-finite point by a finite one, which turns the geometric theorem into the algebraic one.
+- **The ramification and branch loci** ([`Scheme.Hom.ramificationLocus`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/RamificationLocus.html#AlgebraicGeometry.Scheme.Hom.ramificationLocus), [`Scheme.Hom.branchLocus`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/RamificationLocus.html#AlgebraicGeometry.Scheme.Hom.branchLocus)): these are closed under the expected hypotheses. Over a normal base the ramification locus [agrees with the non-étale locus](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/RamificationLocus.html#AlgebraicGeometry.Scheme.Hom.ramificationLocus_eq_nonEtaleLocus), so §2.3 holds for either locus.
+- **Generic étaleness as separability** ([`Scheme.Hom.etaleAt_genericPoint_iff_isSeparable_functionField`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/Etale/Generic.html#AlgebraicGeometry.Scheme.Hom.etaleAt_genericPoint_iff_isSeparable_functionField)): this turns the generic hypothesis of the codimension-one criterion into a condition on function fields. Its proof uses generic finite presentation and generic flatness over a domain.
+
+### Roadmap coverage
+
+Layer 2 is done. §2.1 has all three forms. The scheme and Stacks forms carry the README's names. The affine form is [`TauCeti.Algebra.isEtaleAt_of_isUnramifiedAt_height_eq_one`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/Purity.html#TauCeti.Algebra.isEtaleAt_of_isUnramifiedAt_height_eq_one), not `isEtaleAt_of_purity`. Like the scheme form, it requires only an inequality of heights. §2.2 is proved more generally, as the codimension-one criterion above, instead of the README's `etale_of_etaleAt_codimOne` for finite morphisms. Both §2.3 statements carry the README's names and use pointwise hypotheses. The README's remark that the branch locus of a finite morphism is closed and of pure codimension one does not appear here as a separate declaration.
+
+## The frontier
+
+- **Pure codimension one for finite covers**: combine the closedness of the [branch locus](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Morphisms/RamificationLocus.html#AlgebraicGeometry.Scheme.Hom.isClosed_branchLocus) of a finite morphism with the maximal-point statement to say that the branch locus is empty or of pure codimension one. This is a short corollary that is not yet stated.
+- **The README's forms of §2.1 and §2.2**: the acceptance file states `isEtaleAt_of_purity` and `etale_of_etaleAt_codimOne`. The library proves them under other names and with weaker hypotheses, so each should follow in a few lines.
+- **Downstream consumers**: LefschetzPencilsAndVanishingCycles, FiniteFlatGroupsAndIntegralPadicHodgeTheory and CrystallineCohomology use §§2.1–2.2. These are now available without the purity hypothesis that the earlier conditional form required.

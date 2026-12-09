@@ -1,0 +1,46 @@
+<!--tauceti-status:v1 {"roadmap":"Poincare3D","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"homology and homotopy of a closed simply connected three-manifold, the Whitehead equivalence with S3, 1.2 models, metric existence and the 1.3 volume bound","state":"partial"},{"id":"Layer 2","remaining":"flow adapters, localized Shi estimates, Hamilton-Ivey and the scalar bound on an actual flow, trace Harnack and pointed compactness","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"smoothness of the cap metric at the tip, its complete Ricci flow, and the metric cut, cap and comparison maps of 6.2","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","remaining":"the evaluation-fibration comparison of pi2 of the null-loop component with pi3, and 9.2-9.6 filling area, annuli and width","state":"partial"},{"id":"Layer 10","remaining":"curve-shortening flow and its corrected estimates, ramp flows with annular area growth, and family deformation","state":"partial"},{"id":"Layer 11","remaining":"geometric width of a transported class, its forward estimate on smooth epochs, event jump bounds and the finite-extinction theorem","state":"partial"},{"id":"Layer 12","state":"untouched"},{"id":"Layer 13","state":"untouched"},{"id":"Layer 14","state":"untouched"},{"id":"Layer 15","remaining":"the 15.1 topological endpoint and the dimension-three homotopy-equivalence theorems, which wait on 13.1 and 14.1","state":"partial"}],"readme_sha":"1e2b81f34fed457c3ebf4d2e97b619cac783b1858e0b1e168774517d012126e0","roadmap":"Poincare3D","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+# Status: Poincare3D
+
+This file documents the status of the Poincare3D roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The homotopy-equivalence formulation reduces exactly to the closed simply connected case, and the pinching, scalar-curvature and extinction estimates exist in ODE or scalar form. No Ricci flow, surgery, width or reconstruction statement for three-manifolds exists yet, and neither Poincaré endpoint is proved.
+
+### Named results
+
+- **Reduction of the Poincaré statements to closed simply connected manifolds** — for `n ≥ 2`, a manifold homotopy equivalent to `Sⁿ` is homeomorphic (respectively diffeomorphic) to `Sⁿ` if and only if this holds for compact, second-countable, simply connected manifolds. The reduction works because such a manifold is [compact](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/PoincareConjecture.html#ContinuousMap.HomotopyEquiv.compactSpace_of_sphere) ([`nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_two_le`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/PoincareConjecture.html#ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere_of_homotopyEquiv_iff_of_two_le), [`nonemptyDiffeomorphSphere_iff_of_two_le`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/PoincareConjecture.html#ContinuousMap.HomotopyEquiv.nonemptyDiffeomorphSphere_iff_of_two_le)).
+- **The projective-plane obstruction** — a positive even-dimensional real projective space times an open interval has no local diffeomorphism into an oriented manifold. This is the core of 1.1's statement that no two-sided projective plane sits in an orientable three-manifold ([`not_exists_isLocalDiffeomorphAt_projectivization_prod_Ioo`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Projectivization/TwoSided.html#TauCeti.RealProjectiveSpace.not_exists_isLocalDiffeomorphAt_projectivization_prod_Ioo)).
+- **Hamilton–Ivey pinching for the reaction ODE** — along `R′ = Q(R)` in dimension three, starting from an ordered Ricci-diagonal frame, scalar curvature is bounded below logarithmically in the least eigenvalue ([`hamiltonIvey_of_reactionTensor_diagonal`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/AlgebraicCurvature/Reaction/HamiltonIvey.html#TauCeti.FourTensor.hamiltonIvey_of_reactionTensor_diagonal)). No flow applies it yet.
+- **The scalar curvature lower bound, scalar form** — a function on a compact space with `∂ₜu ≥ (2/3)u²` at its spatial minima and `u ≥ -6` initially stays above `-6/(1+4t)` ([`neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin_of_neg_six_le`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/ScalarCurvatureComparison.html#TauCeti.neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin_of_neg_six_le)).
+- **The scalar extinction-time bound** — a continuous width obeying the forward Dini inequality, with weighted jumps at finitely many events, becomes negative after an explicit time. This is the arithmetic of Morgan–Tian Theorem 18.1 ([`ricciWidth_time_le_of_forward_le_of_jump_le`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/WidthComparison.html#TauCeti.ricciWidth_time_le_of_forward_le_of_jump_le)).
+
+### Notable definitions and infrastructure
+
+- **Curvature norm and curvature operator.** The [full curvature norm](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Curvature/Norm/Basic.html#Bundle.ContMDiffRiemannianMetric.riemannCurvatureNorm) can be pushed below any bound by rescaling on a compact manifold. [Nonnegative curvature operator](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Curvature/Operator.html#Bundle.ContMDiffRiemannianMetric.HasNonnegativeCurvatureOperatorAt) lets scalar curvature control the whole tensor.
+- **Regular free loops and their smoothing.** The [contractible regular-loop space](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/ContMDiffMap/Chart/FreeLoop.html#TauCeti.contractibleRegularLoops) has evaluation and a constant-loop section. It is complemented by radial contraction of short loops and by [smooth geodesic polygons](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Geodesic/SmoothPolygon.html#TauCeti.Manifold.smoothGeodesicPolygon) that approximate compact loop families.
+- **The standard cap profile** [`IsStandardCapProfile`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/StandardCap/Profile.html#TauCeti.IsStandardCapProfile) and its [punctured metric](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/StandardCap/PuncturedMetric.html#TauCeti.IsStandardCapProfile.puncturedMetric), are what the cap on ℝ³ and its flow will be built from.
+
+### Roadmap coverage
+
+- **Layer 1** has the noncompact-vanishing half of 1.1, compactness and simple connectedness from a sphere homotopy equivalence, the homology of homotopy spheres and the projective-plane obstruction. Missing from 1.1 are the homology and homotopy of a closed simply connected three-manifold and the Hurewicz–Whitehead equivalence. 1.2 is untouched. 1.3 has the curvature-norm and curvature-operator scaling laws, but not metric existence or the small-ball volume bound.
+- **Layer 2** has the scalar lower-bound comparison and the Hamilton–Ivey ODE estimate. Flow adapters, Shi estimates, Harnack and pointed compactness are missing.
+- **Layer 6** has the cap profile and punctured metric with its curvature; tip smoothness, the cap flow and 6.2 are missing.
+- **Layer 9** has part of 9.1: regular loops with evaluation, the constant section and short-loop contraction. The `π₂(Λ₀M) ≅ π₃(M)` comparison and 9.2–9.6 are missing.
+- **Layer 10** has the ramp graphs with slope and length bounds, polygonal approximation and finite smooth nets, and the moving-metric first variation of length. Curve-shortening flow, the corrected estimates, annular area growth and family deformation are missing.
+- **Layer 11** has the scalar side of 11.1–11.2 only.
+- **Layer 15** has the 15.2 reduction; 15.1 and the endpoint theorems wait on Layers 13 and 14.
+
+**Layers 3–5, 7, 8 and 12–14** have no milestone; a moving-metric action with smooth weak minimizers is generic preparation for 3.1.
+
+## The frontier
+
+- **Hamilton–Ivey and the scalar bound on a flow (2.1, 2.3)** — connect the RicciFlow roadmap's compact flow to these conventions, then use a tensor maximum principle to apply both estimates to an actual flow.
+- **Normalized initial metrics (1.3)** — the curvature rescaling is done. What remains is metric existence and the uniform small-ball volume bound from normal coordinates; radial parallel frames with curvature-controlled connection terms are now available for it.
+- **The free-loop comparison (9.1)** — identify `π₂(Λ₀M, const) ≅ π₃(M)` through the evaluation fibration. The constant section and short-loop contraction are in place; AlgebraicTopology 8.11a's based-loop CW comparison is a prerequisite.
+- **The standard cap on ℝ³ (6.1)** — prove that the punctured metric extends smoothly across the tip.
+- **Closed simply connected three-manifold topology (1.1)** — the groups `H₁ = H₂ = 0`, `H₃ ≅ ℤ`, `π₂ = 0` and `π₃ ≅ ℤ`, and the homotopy equivalence with `S³`. Needs the AlgebraicTopology suppliers (duality, Hurewicz, Whitehead).

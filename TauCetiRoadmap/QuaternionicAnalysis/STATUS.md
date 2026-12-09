@@ -1,0 +1,34 @@
+<!--tauceti-status:v1 {"roadmap":"QuaternionicAnalysis","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the §5.4 comparison of each face integral with integralTopForm of the pulled-back smooth top form, which needs DifferentialGeometry's smooth forms","state":"partial"},{"id":"Layer 6","state":"done"}],"readme_sha":"81c3a8fb02d17b6c59cfe84127ea52122f42362d7c57a5f8d555da5c6eceb823","roadmap":"QuaternionicAnalysis","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
+# Status: QuaternionicAnalysis
+
+This file documents the status of the QuaternionicAnalysis roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The roadmap is essentially complete. Sudbery's rigidity theorems are proved in all three forms. The Cauchy and Cauchy–Fueter theorems hold on both sides, for boxes and for affine parallelepipeds, and regular functions are known to be real analytic, harmonic and subject to the universal derivative estimate. One item remains open: the §5.4 comparison of face integrals with the integration of smooth top forms.
+
+### Named results
+
+- **Sudbery's rigidity theorem** — on a connected open set, a function with a left quotient derivative at every point is `q ↦ a + q*b`, and one with a right quotient derivative everywhere is `q ↦ a + b*q`. Having both forces `q ↦ a + r q` with `r` real. Pointwise differentiability is the only hypothesis ([`leftQuotient_rigidity`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Rigidity.html#TauCeti.leftQuotient_rigidity), [`twoSidedQuotient_rigidity`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Rigidity.html#TauCeti.twoSidedQuotient_rigidity)).
+- **The Cauchy theorems** — a function continuous on a closed box or affine parallelepiped and left (resp. right) Fueter regular inside it has zero boundary integral against the ordered 3-form `Dq`. Continuity of the derivative is not assumed ([`left_cauchy_box`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Cauchy.html#TauCeti.left_cauchy_box), [`left_cauchy_affine`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Cauchy/Affine.html#TauCeti.left_cauchy_affine)).
+- **The Cauchy–Fueter formulas** — `f(q₀)` is `1/(2π²)` times the boundary integral of `G(q − q₀) Dq f(q)` for left regular `f`, or of `f(q) Dq G(q − q₀)` for right regular `f`. Both hold on boxes and parallelepipeds with an interior pole ([`left_cauchyFueter_affine`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Cauchy/Representation.html#TauCeti.left_cauchyFueter_affine), [`right_cauchyFueter_box`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Cauchy/CutoffField.html#TauCeti.right_cauchyFueter_box)).
+- **Analyticity and harmonicity of regular functions** — a left or right regular function on an open set is real analytic, hence smooth and [harmonic](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Harmonic.html#TauCeti.LeftFueterOn.harmonicOnNhd). It is determined by its values on any open piece of a connected domain, though not by its values on a set of accumulation points (`LeftFueterOn.analyticOnNhd`).
+- **The universal Cauchy–Fueter estimate** — if a regular function is bounded by `M` on the closed ball of radius `R` about `q₀`, its `m`-th derivative at `q₀` is at most `C_m R⁻ᵐ M`, with `C_m` depending on `m` alone ([`leftFueter_iteratedFDeriv_bound`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Estimates.html#TauCeti.leftFueter_iteratedFDeriv_bound)).
+
+### Notable definitions and infrastructure
+
+- **Pointwise Fueter regularity** — a real derivative at the point that satisfies the ordered Fueter equation, with no continuity of the derivative assumed. Together with [the reflection that exchanges left and right](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Reflection.html#TauCeti.leftFueterAt_star_star_iff), it lets every left-handed result be carried to the right ([`LeftFueterAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Fueter.html#TauCeti.LeftFueterAt)).
+- **The affine face functional and divergence theorem** — Mathlib's box divergence theorem is transported along `u ↦ p + Lu` as a [signed cofactor flux](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/DivergenceTheorem/Affine.html#ContinuousLinearEquiv.affineFluxBoundary). The [raw face integral of the ordered surface form](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/AffineFace.html#ContinuousLinearMap.rawAffineBoundary) is identified both with that flux and, for continuous coefficients, with Mathlib's `BoxIntegral`. This moves the Cauchy theory off axis-aligned boxes.
+- **Power series of Cauchy–Fueter potentials** — the kernel is expanded around a point off the boundary and integrated term by term, with the explicit radius `(√2 − 1)δ`. This turns the representation formula into analyticity ([`hasFPowerSeriesOnBall_integral_cauchyFueterKernel_mul`](https://taucetiproject.org/docs/TauCeti/Analysis/Quaternion/Analytic.html#TauCeti.hasFPowerSeriesOnBall_integral_cauchyFueterKernel_mul)).
+
+### Roadmap coverage
+
+Layers 1, 2, 3, 4 and 6 are done. Layer 1 now has the composition and determinant identities for the multiplication maps, and the inverse and operator norm of right multiplication. Layer 2 includes the absence of one-sided slopes for the coordinate projections and the polygon loop integrals of `dq`. Layer 3 has the left, right and two-sided classifications, together with their component-wise forms on arbitrary open sets. Layer 6 includes the §6.4 differentiated representation and universal estimate on both sides. Layer 5 is done except one comparison in §5.4. Face integrals now match Mathlib's `BoxIntegral` for continuous coefficients, and the Cauchy theorems on parallelepipeds are stated for the raw face integral. The comparison of each face integral with `integralTopForm` for smooth coefficients has not landed.
+
+## The frontier
+
+- **The smooth top-form comparison (§5.4)** — show that each face integral agrees, coefficient by coefficient, with `integralTopForm` of the pulled-back top form on that oriented facet, with the parameter cube modelled by `ModelWithCorners.ofConvexRange`. It needs the smooth forms and top-form integration of the DifferentialGeometry roadmap (its Layers 0–2 and §5.2). No Cauchy theorem uses it, so it is a compatibility result rather than a missing step.
