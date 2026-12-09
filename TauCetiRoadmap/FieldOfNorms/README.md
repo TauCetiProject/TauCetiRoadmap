@@ -623,7 +623,8 @@ This roadmap owns:
 - APF and strictly APF extensions over complete discretely valued fields with perfect residue field, their Herbrand functions, the
   invariants `i(L/K)` and `c(L/K)`, elementary extensions and the tower of elementary extensions,
   the stability properties, and the APF property of finite separable extensions, of abelian
-  extensions with finite residue extension, and of the worked examples;
+  extensions with finite residue extension over a finite base residue field (§0.6), of the
+  cyclotomic tower over a mixed-characteristic base with perfect residue field (§0.7), and of the worked examples;
 - the field of norms `X_K(L)` of an infinite APF extension and `X_{L/K}(M)` of a separable
   algebraic extension of it, with the ring `A_K(L)`, the field structure, the valuation, the
   residue field and the local-field structure;
@@ -672,7 +673,7 @@ It does not own:
   example.
 - **Sen's theorem** that a Galois extension with finite residue extension and `p`-adic Lie Galois
   group is strictly APF [Sen 1972]. No statement here needs it: the strictly APF extensions used
-  are abelian (0.6) or contain a `ℤ_p`-extension of finite index (Layer 4).
+  come from §§0.6–0.7 or contain a `ℤ_p`-extension of finite index (Layer 4).
 - **Full faithfulness on all `p`-adic Lie extensions**, the form [Abrashkin 2010, §7.1] attributes
   to [Wintenberger 1980]: its proof is not available in print, and it is not a target. The
   anabelian roadmaps consume 4.3 along the cofinal systems of 4.4 instead.

@@ -4510,7 +4510,7 @@ The API:
 - Kedlaya 2004 assumes `φ` is a composition power of a p-power Frobenius lift; SFR allows any Frobenius lift, and §RD.1.44 shows the choice of `φ` does not matter.
 - Modules are finite free (finite locally free over the Bézout ring `R_K`, §RD.0.30; finitely presented modules with connection are free, §RD.2.1).
 
-*Proof sketch.* For `K` finite over `ℚ_p` and `φ` overconvergent, take the conclusion from NoncommutativeAndEquivariantIwasawa §F.6.2. Steps 1–5 treat the remaining cases (arbitrary residue field `k`, arbitrary Frobenius lift), outside that supplier's domain.
+*Proof sketch.* For perfect `k` and overconvergent `φ`, take the conclusion from NoncommutativeAndEquivariantIwasawa §F.6.2. Steps 1–5 treat the remaining cases of imperfect residue fields or general Frobenius lifts.
 
 1. Horizontality of the slope filtration: §RD.2.9 (each `M_i` is a `(φ,∇)`-submodule).
 2. It suffices to show each graded piece `M_i/M_{i−1}` is quasi-unipotent (quasi-unipotence is stable under extensions). Unipotence does not depend on the Frobenius lift, so one may apply `[b]_*` and twist to reduce to the unit-root case (SFR proof of Theorem 7.2.5).
@@ -4520,7 +4520,7 @@ The API:
 
 *Sources.* Kedlaya, *A p-adic local monodromy theorem*, Section 1.1, Theorem 1.1, p. 4, and Section 6.4, p. 180; published Annals 160 (2004), §1.5, pp. 100–101 (Bessel example, with the Artin–Schreier equation corrected below); Kedlaya, *Slope filtrations revisited*, Theorem 7.2.5, p. 68; Kedlaya, *Local monodromy of p-adic differential equations: an overview*, Theorem 6.2.1, p. 39.
 
-*Needs:* §RD.2.7 *Slope filtration theorem for `σ`-modules over the Robba ring (Kedlaya)*; §RD.2.9 *Each step of the slope filtration of a `(σ,∇)`-module is `∇`-stable*; §RD.2.6 *Isoclinic `σ`-modules descend uniquely from the Robba ring to the bounded Robba ring*; §RD.2.10 *The isoclinic model over `R^bd` inherits the connection*; §RD.2.27 *Tsuzuki's theorem: unit-root `(σ,∇)`-modules have finite local monodromy*; §RD.2.30 *The slope pieces become horizontal after a finite (nearly) separable extension*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.14 *Quasi-unipotent `∇`-modules and `(σ,∇)`-modules*; §RD.1.22 *Restriction and induction of Frobenius `([a]_*, [a]^*)` and Frobenius pullback*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.0.5 *Weakly continuous Frobenius lifts on the integral Amice ring*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Slope and local-monodromy prefix* (horizontality and quasi-unipotence for finite coefficient fields).
+*Needs:* §RD.2.7 *Slope filtration theorem for `σ`-modules over the Robba ring (Kedlaya)*; §RD.2.9 *Each step of the slope filtration of a `(σ,∇)`-module is `∇`-stable*; §RD.2.6 *Isoclinic `σ`-modules descend uniquely from the Robba ring to the bounded Robba ring*; §RD.2.10 *The isoclinic model over `R^bd` inherits the connection*; §RD.2.27 *Tsuzuki's theorem: unit-root `(σ,∇)`-modules have finite local monodromy*; §RD.2.30 *The slope pieces become horizontal after a finite (nearly) separable extension*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.14 *Quasi-unipotent `∇`-modules and `(σ,∇)`-modules*; §RD.1.22 *Restriction and induction of Frobenius `([a]_*, [a]^*)` and Frobenius pullback*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.0.5 *Weakly continuous Frobenius lifts on the integral Amice ring*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Slope and local-monodromy prefix* (horizontality and quasi-unipotence over perfect residue fields with overconvergent Frobenius).
 
 **Checks.**
 
@@ -4542,7 +4542,7 @@ The API:
 
 *Proof sketch.* Apply §RD.2.31 directly for the specified general-q lift: `M` becomes unipotent over the Robba ring of a nearly finite separable extension `L` of `k_0((t))`, `k_0 = k^{q^{-m}}`; enlarge `L` to be Galois and increase `m` so that the residue field `k_1` of `L` is separable over `k_0`. Let `K_1` be the unramified extension of `K_0` with residue field `k_1`; lift `L` to a finite étale `R'` over the henselian `R^int_{K_1}` (§RD.2.11 (a)); the Cohen structure theorem `L ≅ k_1((u))` and a lift of `u` give `R'' ≅ R_{K_1}` (§RD.2.11 (c)) (Kedlaya, Finiteness, proof of Theorem 5.1.2). (Kedlaya, *Finiteness of rigid cohomology with coefficients*, Theorem 5.1.2 and proof, p. 29; Kedlaya, *A p-adic local monodromy theorem*, Theorem 6.12, pp. 80–82.)
 
-*Needs:* §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.11 *Finite étale extensions of `R^int` and the Robba rings `R^L` of finite separable extensions of `k((t))`*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Slope and local-monodromy prefix* (finite-étale unipotence for finite coefficient fields).
+*Needs:* §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.1.44 *Independence of the Frobenius lift: the Taylor isomorphism `σ_1^*E ≅ σ_2^*E`*; §RD.2.11 *Finite étale extensions of `R^int` and the Robba rings `R^L` of finite separable extensions of `k((t))`*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.0.25 *The Robba ring `R_K` is Kedlaya's analytic ring `Γ^{k((t))}_an,con`: naive and true truncated weighted minima agree*; §RD.1.43 *`(σ,∇)`-modules `(φ,∇)`-modules over `R, R^bd, R^int, E` and dagger algebras; Frobenius structures*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Slope and local-monodromy prefix* (finite-étale unipotence over perfect residue fields with overconvergent Frobenius).
 
 **Checks.**
 
@@ -4565,7 +4565,7 @@ The API:
 
 *Sources.* Kedlaya, *A p-adic local monodromy theorem*, Theorem 6.13, p. 182, and Section 6.5, Theorem 6.13, pp. 82-83; André, *Filtrations de type Hasse-Arf et monodromie p-adique*, Théorème 0.1.1, p. 2.
 
-*Needs:* §RD.2.32 *Local monodromy theorem in finite étale form (the form used for finiteness of rigid cohomology)*; §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.2.29 *Antiderivatives in the logarithmic Robba ring*; §RD.2.28 *The logarithmic Robba ring `R^L_log = R^L[log u]` with Frobenius, derivation and monodromy operator*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.1.35 *Frobenius slopes and Newton (HN) polygons of `σ`-modules: generic slopes over `E` and `R^bd`, special slopes over `R`*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Slope and local-monodromy prefix* (logarithmic horizontal basis for finite coefficient fields).
+*Needs:* §RD.2.32 *Local monodromy theorem in finite étale form (the form used for finiteness of rigid cohomology)*; §RD.2.31 *The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent*; §RD.2.29 *Antiderivatives in the logarithmic Robba ring*; §RD.2.28 *The logarithmic Robba ring `R^L_log = R^L[log u]` with Frobenius, derivation and monodromy operator*; §RD.2.13 *Unipotent `∇`-modules over the Robba ring*; §RD.1.35 *Frobenius slopes and Newton (HN) polygons of `σ`-modules: generic slopes over `E` and `R^bd`, special slopes over `R`*; NoncommutativeAndEquivariantIwasawa §F.6.2 *Slope and local-monodromy prefix* (logarithmic horizontal basis over perfect residue fields with overconvergent Frobenius).
 
 **Checks.**
 
@@ -14138,11 +14138,10 @@ last is the only `ℓ`-adic geometric input, and it enters only the comparison o
 - NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2 owns the shared carriers over complete
  discretely valued fields of characteristic 0 with arbitrary residue field: the Robba ring, its
  bounded and integral subrings and the completed Amice field, the analytic Frobenius extension, the
- Cohen-ring étale equivalence, slope theory with the adapter `deg_w = e_C·deg`, and, for finite
- coefficient fields, Frobenius-fixed bases, finite-level descent and quasi-unipotent, finite-étale
- and logarithmic local monodromy. Layers RD.0–RD.2 consume these on that domain and add carriers
+ Cohen-ring étale equivalence, slope theory with the adapter `deg_w = e_C·deg`, Frobenius-fixed bases and finite-level descent for finite coefficient fields, and quasi-unipotent,
+ finite-étale and logarithmic local monodromy for perfect residue fields with overconvergent Frobenius. Layers RD.0–RD.2 consume these on that domain and add carriers
  over arbitrary complete nonarchimedean fields, the Fontaine–Katz equivalence, and the monodromy
- theorems over general coefficient fields and imperfect residue fields with nearly finite separable
+ theorems for general Frobenius lifts and imperfect residue fields with nearly finite separable
  covers; every target that restricts to the supplier says so. FiniteFlatGroupsAndIntegralPadicHodgeTheory
  §§R07.4.7–R07.4.8 is a sibling consumer of the same objects in the perfect-residue case
  `W(k)[1/p], q = p`, `t ↦ t^p`; its §§R07.3.2–R07.3.3 (weak admissibility, Newton above Hodge) are
@@ -14594,7 +14593,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 **NoncommutativeAndEquivariantIwasawa.**
 
 - §F.6.1 (*Field Robba and étale prefix*: Robba, bounded, integral and Amice carriers over complete discretely valued fields of characteristic 0, analytic Frobenius extension, Cohen-ring étale equivalence, Frobenius-fixed bases and finite-level descent): used in RD.0.1, RD.2.20, RD.2.25.
-- §F.6.2 (*Slope and local-monodromy prefix*: slope theory with the adapter `deg_w = e_C·deg`; horizontality, quasi-unipotence, finite-étale unipotence and the logarithmic horizontal basis for finite coefficient fields): used in RD.2.7, RD.2.31–RD.2.33.
+- §F.6.2 (*Field slopes and local monodromy*: slope theory with the adapter `deg_w = e_C·deg`; horizontality, quasi-unipotence, finite-étale unipotence and the logarithmic horizontal basis over perfect residue fields with overconvergent Frobenius): used in RD.2.7, RD.2.31–RD.2.33.
 
 **NewtonPolygons.**
 

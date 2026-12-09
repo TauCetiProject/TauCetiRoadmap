@@ -2798,7 +2798,7 @@ SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`,
   `φ⁻²` fails scalar linearity on `K₀`. The parameter still has rank `dim_E V`
   after selecting a scalar factor, rather than multiplying its rank by `[K₀:ℚ_p]`.
 
-**Full filtered Raynaud realization.** For semistable `A/K`, construct
+**Full filtered Raynaud realization.** For finite `K/ℚ_p` and semistable `A/K`, construct
 `RaynaudFilteredRealization` of the full `1`-motive `[Y → G]` from 3.14, independently of
 the tensor-invariant period functors. Start with split torus and lattice, then descend through
 a finite unramified splitting extension. Its cohomological carrier `H_Ray` is a `K₀`-vector
@@ -2884,7 +2884,7 @@ degree-one abelian/Raynaud targets here.
 - For dimension zero every term and map is zero; for a nonsplit torus the unramified
   descent retains its character action and the resulting Frobenius eigenvalues.
 
-**Geometric period comparison.** Construct `RaynaudPeriodComparison`: the geometric
+**Geometric period comparison.** For finite `K/ℚ_p` construct `RaynaudPeriodComparison`: the geometric
 period-integration pairing
 `T_p(A) × H¹_dR(A/K) → B_dR^+` induces a natural `G_K`-equivariant isomorphism
 `B_dR ⊗_K H¹_dR(A/K) ≅ B_dR ⊗_{ℚ_p} H¹_ét(A_K̄,ℚ_p)` and restricts to
@@ -2927,9 +2927,10 @@ comparisons, transported through `PadicWeilDeligneRealization`;
 
 Construct `RaynaudFilteredRealization` and `RaynaudPeriodComparison` before
 `PadicComparison`; 6.10's trace and compatible-system exports and
-SelmerIwasawaCohomology §4.26 then consume that comparison. Potential semistability from
+SelmerIwasawaCohomology §4.26 then consume that comparison. For finite `K/ℚ_p`, potential semistability from
 3.10, the comparison over a semistable extension and §F.6.4’s supplied de Rham descent give
-`AbelianVariety.deRham` for every `A`. Prove `PadicComparison`: if `A` has good reduction then `V_p(A)` is crystalline, and if `A` has
+`AbelianVariety.deRham` for every `A/K` on this domain. Prove `PadicComparison`: over a general p-adic
+field, good reduction implies that `V_p(A)` is crystalline. For finite `K/ℚ_p`, if `A` has
 semistable reduction then `V_p(A)` is semistable, with
 `D_st(V_p(A)) ≅ RaynaudFilteredRealization(A)^*` as filtered `(φ,N)` modules.
 This is the homological dual of the full cohomological realization of `[Y → G]` in

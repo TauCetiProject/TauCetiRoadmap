@@ -67,7 +67,8 @@ without choosing labelled components. Embedding-labelled constructions use finit
 and `E` containing its embeddings. The field realization and compatible field-radius models of
 §§1.0, 1.2 and 5.6a use the general base. The affinoid-family comparison and the local-field
 arithmetic theorems of Layers 2–5 use finite `K/ℚ_p` when they invoke the KPX cohomology package,
-finite local Tate duality, a finite-local-field character space, or the all-level image criterion.
+finite local Tate duality or a finite-local-field character space. The finite-generation and tower-limit
+arguments of §5.1 use finite `K/ℚ_p`, and the all-level image criterion of §5.7 uses `K=ℚ_p`.
 The named cochain constructions, the completed-coefficient Herr comparison (§3.4.1) and §5.7’s imported boundary use the general base.
 The rank-one and triangulation applications in Layer 7 use finite `K/ℚ_p`.
 Tensor products of analytic coefficient spaces are separated completed projective tensor products; algebraic
@@ -1609,9 +1610,12 @@ comparison and slopes; ClassFieldTheory Layers 6–7 reciprocity.
 
 ### 3.6 Integral and affinoid Galois comparison
 
-Use the integral Herr comparison of §3.4.1 on the completed ring. For the overconvergent integral model over a finite local field, use Liu §2’s comparison from the completed ring. For the rational Robba model use §3.4a. The ordinary
+Use the integral Herr comparison of §3.4.1 on the completed ring and §3.6a for the general field comparisons with the integral overconvergent and rational Robba models. Use §3.4a for the finite-local-field Robba comparison. The ordinary
 affinoid comparison below takes finite `K/ℚ_p` and a finite-projective `A`-representation.
-It extends the field roof and preserves restriction, transfer and coefficient pairing.
+For a finite projective `A`-module `V` with continuous `A`-linear `G_K`-action, construct the natural
+quasi-isomorphism `RΓ_cont(G_K,V) ≃ C_{φ,Γ_K}(D_rig(V))` from continuous Galois cochains to the
+arithmetic Herr complex over the Robba ring with coefficients in `A`. It extends the field comparison
+and preserves restriction, transfer and coefficient pairing.
 For rational Banach coefficients
 use the Tate–Sen normalized trace decomposition, its strict continuous contracting complement and the
 small-action matrix descent of §1.2; verify completed tensor exactness before extending from a finite
@@ -1653,20 +1657,30 @@ is the later theorem of §4.5; perfectness, Euler characteristic and relative ev
 - The dyadic integral trivial representation is routed through §3.7; using ordinary invariants under its `C₂`
   quotient fails the finite-coefficient test there.
 
-### 3.6a Overconvergent and Robba comparison over the completed unramified tower
+### 3.6a Overconvergent and Robba comparison over perfect residue fields
 
-For odd `p`, take `F` finite unramified over the completion of the unramified
-`ℤ_p`-extension of `ℚ_p`, as in Loeffler–Zerbes, *Ultra-Kolyvagin systems and non-ordinary
-Selmer groups*, §2.2, Propositions 2.3 and 2.5. On this infinite-residue base prove the
-étale comparisons with the integral overconvergent model and, for rational representations,
-with the overconvergent and Robba models. Use the comparison of the signed `φ` and `ψ` complexes and surjectivity of `ψ−1` via the residue-field
-descent and the overconvergent cokernel injection, and the `γ−1` calculation on `D^{ψ=0}`
-over the complete unramified coefficient field. Identify `H¹` by the étale extension class,
-`H⁰` by fixed vectors, and `H²=0` by the `ψ`-cokernel calculation, using the same maps
-as in §3.4.1 on the completed ring. The case of a general perfect residue field for these
-overconvergent and Robba ring comparisons is a further proof target. It requires a
-comparison on the coefficient rings that handles degree two without the finite-local-field
-duality argument or the prime-to-`p` residue descent used here.
+For every p-adic field `K` and every prime `p`, prove that scalar extension and the natural
+comparison maps identify the completed and integral overconvergent `φ`-Herr complexes of a
+Galois lattice `T` with `RΓ_cont(G_K,T)`. For `V=T[1/p]`, also identify the rational
+overconvergent and Robba `φ`-Herr complexes with `RΓ_cont(G_K,V)`. Use Gao–Zhao,
+[*Cohomology of (φ,τ)-modules*](https://arxiv.org/abs/2402.02492), Theorems 10.6 and 10.10.
+For the rational comparison use the Frobenius complexes over the perfect period rings and
+the comparison with locally analytic vectors on closed annuli before descending to the
+ordinary Robba ring. Compare the bounded overconvergent and Robba Frobenius complexes
+by their Proposition 9.7. Recover the integral comparison from the exact sequence
+`0 → D†(T) → D†(T)[1/p] ⊕ D(T) → D(T)[1/p] → 0`, using the reduction
+`D†(T)/p^n ≃ D(T)/p^n` and the completed comparison of §3.4.1. Use derived cyclotomic
+descent as in §3.7 at `p=2`.
+
+**Explicit ψ comparison over the completed unramified tower.** For odd `p`, let `F` be
+finite unramified over the completion of the unramified `ℤ_p`-extension of `ℚ_p`.
+Use Loeffler–Zerbes, [*Ultra-Kolyvagin systems and non-ordinary Selmer groups*](https://arxiv.org/abs/2511.08793v2),
+§2.2, Propositions 2.3 and 2.5. Compare the signed `φ` and `ψ` complexes using the
+`γ−1` calculation on `D^{ψ=0}`. Prove surjectivity of `ψ−1` by prime-to-`p`
+residue descent and the overconvergent cokernel injection, and use the bounded-to-Robba
+comparison on `φ−1` cokernels for the rational Robba model. Identify `H¹` by the étale
+extension class, `H⁰` by fixed vectors and `H²=0` by the `ψ`-cokernel calculation.
+Use the maps of §3.4.1 on the completed ring.
 
 *Needs:* §§1.0, 1.3, 2.5, 3.2, 3.4.1.
 
@@ -2078,6 +2092,7 @@ Shapiro; §3.6 strict completed cochain comparison; §2.8 weight discs.
 
 ### 5.1 Integral comparison with the independent tower
 
+For the tower comparison and the compactness and finiteness arguments below, take finite `K/ℚ_p`.
 Let `T` be a finite p-primary `G_K` module or a `G_K`-stable finite free `O_E` lattice. Write
 `K_n=K(μ_{p^n})`, allowing a cofinal subsequence and repeated initial fields. Construct
 the integral Iwasawa comparison for T between the independent `Rlim_n RΓ(K_n,T)` of §5.0, whose transition maps are
@@ -2125,6 +2140,17 @@ integral and dyadic descent.
   not the identity transition.
 - At `p=2`, passing to the `μ₄` cofinal tower agrees with the original derived descent, retaining the `C₂`
   cohomology before rationalization.
+
+**Size of the ψ-cokernel over a perfect residue field.** For general `K`, prove that
+`D(T)/(ψ−1)D(T)` is a `ℤ_p`-linear quotient of a finite free `𝒪_K`-module.
+After inverting `p` this gives a `ℚ_p`-linear quotient of a finite-dimensional
+`K`-vector space. Use the finite Laurent-strip argument of Cherbonnier–Colmez,
+§I.7, Lemmas I.7.2–I.7.3, for the reduction modulo `p`, with the finite extension
+of residue constants in the cyclotomic norm field. Lift the strip bound through
+the `p`-power quotients, proving the convergence or separation needed to obtain
+an actual surjection on the integral cokernel. The comparison of quotients uses
+the `ℤ_p`-linear map since `ψ` acts semilinearly on the residue constants.
+*Needs:* §§1.0, 2.5.
 
 ### 5.2 Functoriality and finite characters
 
@@ -2396,7 +2422,7 @@ geometric nontriangulinity of D_rig(V)[1/t], including every finite coefficient 
 this stronger hypothesis from local Langlands data requires a theorem at the correspondence's owner.
 Define the all-level exponential-image subspace of V as the
 `ψ`-fixed classes whose integrations at every sufficiently deep cyclotomic level belong to `H¹_e(K_n,V)`.
-For the all-level image criterion take finite `K/ℚ_p`. Using `N_rig(V)` from §5.6a, with its unfiltered de Rham lattice localization, prove that this condition is
+Using `N_rig(V)` from §5.6a, with its unfiltered de Rham lattice localization, prove that this condition is
 exactly membership in `(tN_rig(V))^{ψ=1}`. Applying `1−φ` is injective here. Use the containment
 `tN_rig(V)⊂D_rig(V)` in these weights (DLB §6, inclusions following Definition 6.7, p.360) and identify
 `D_rig(V)^{φ=1}` with `V^{H_{ℚ_p}}` by the étale period comparison. Since `H_{ℚ_p}` is normal, that fixed
