@@ -339,7 +339,7 @@ theorem exists_staggeredPathHamiltonian_mulVec_abs_eq {N : ℕ} (hN : Odd N) (t 
       |E| = |m| := by
   sorry
 
-/-! ## Layer 7: Proper time on the lattice: the step bound -/
+/-! ## Layer 7: Travel time on the lattice: the step bound -/
 
 /-- `README.md`, Layer 7, `7.1`: crossing `n` sites at a speed `0 < v ≤ maxCurrent t a N` takes
 at least `n` step times; the lattice spacing `a` drops out of the bound. -/
@@ -397,7 +397,8 @@ noncomputable def staggeredCubeHamiltonian (t m : ℝ) (N : ℕ) :
     Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) ℝ :=
   m • cubeSublattice N - t • openCubeAdj N
 
-/-- `README.md`, Layer 9, `9.1`: the cube sublattice sign squares to the identity. -/
+/-- `README.md`, Layer 9, `9.1` (sanity check of the definitions): the cube sublattice sign
+squares to the identity. -/
 theorem cubeSublattice_mul_self (N : ℕ) : cubeSublattice N * cubeSublattice N = 1 := by
   sorry
 
