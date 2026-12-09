@@ -956,7 +956,7 @@ An ordinary elliptic point has slopes (0,1), p-rank 1; a supersingular point has
 
 ### 5.2 Matched-multiplier comparison datum
 
-**Construction.** Let the auxiliary Hodge cover (G_1,X_1) and strongly acceptable target (G_2,X_2) share the adjoint datum and carry symplectic embeddings ι_i:(G_i,X_i)→(GSp(V_i),S_i^±) for alternating forms Ψ_i, with multiplier characters c_1,c_2. Define G_3=(G_1×_(G_ad×G_m)G_2)°, matching both the adjoint image and c_1=c_2, with the induced Shimura conjugacy class. Its direct-sum representation on V_1⊕V_2 is symplectic because the multipliers agree. Write V_3=V_1⊕V_2, Ψ_3=Ψ_1⊕Ψ_2 and ι_3:(G_3,X_3)→(GSp(V_3),S_3^±) for this embedding. The projection to G_1 is derived-isomorphic in the source’s cover setup; the projection to G_2 is the corresponding central derived cover.
+**Construction.** Let the auxiliary Hodge cover (G_1,X_1) and strongly acceptable target (G_2,X_2) share the adjoint datum and carry symplectic embeddings ι_i:(G_i,X_i)→(GSp(V_i),S_i^±) for alternating forms Ψ_i, with multiplier characters c_1,c_2. Define G_3=(G_1×_(G_ad×G_m)G_2)°, matching both the adjoint image and c_1=c_2, with the induced Shimura conjugacy class. Its direct-sum representation on V_1⊕V_2 is symplectic because the multipliers agree. For h=(h_1,h_2)∈X_3 the symmetric forms Ψ_i(x,h_i(i)y) are definite, and whether their signs agree is the same for every h∈X_3, because conjugating h by g∈G_3(R) turns Ψ_i(x,h_i(i)y) into c_i(g_i)Ψ_i(g_i⁻¹x,h_i(i)g_i⁻¹y) and c_1(g_1)=c_2(g_2). Replace Ψ_2 by −Ψ_2 if they disagree; this changes neither GSp(V_2), S_2^± nor c_2 (ShimuraData §4.10(d)). Write V_3=V_1⊕V_2, Ψ_3=Ψ_1⊕Ψ_2, so that Ψ_3(x,h(i)x) is definite for every h∈X_3, and ι_3:(G_3,X_3)→(GSp(V_3),S_3^±) for this embedding. The projection to G_1 is derived-isomorphic in the source’s cover setup; the projection to G_2 is the corresponding central derived cover.
 
 (KZ, §4.3.7–Lemma 4.3.8, pp.40–41; §4.4.6–4.4.7, pp.43–44).
 
@@ -975,6 +975,7 @@ An ordinary elliptic point has slopes (0,1), p-rank 1; a supersingular point has
 - Two copies of one symplectic similitude with the same multiplier give a direct-sum similitude with that multiplier.
 - On two standard symplectic Q-planes, diag(2,1) and diag(3,1) have multipliers 2 and 3; their block sum is not a similitude.
 - Projection tensors on V_1⊕V_2 exclude a matrix mixing the two summands, even if it preserves their total symplectic form.
+- The sign of Ψ_2 matters. Take G_1=G_2=GL₂ on V_i=Q² with X_i=ℍ^±, so that G_3 is the diagonal GL₂, Ψ_1(x,y)=x_1y_2−x_2y_1 and h(i):(x_1,x_2)↦(−x_2,x_1); then Ψ_1(x,h(i)x)=x_1²+x_2². The form Ψ_2=−Ψ_1 has the same GSp(V_2)=GL₂, the same S_2^± and the same multiplier det, but at (h,h) the unsigned sum Ψ_1⊕Ψ_2 gives x_1²+x_2²−x_3²−x_4², with (x_3,x_4) the coordinates on V_2, which is indefinite, so (h,h) is not in the Siegel space S_3^± of that sum. The normalization replaces Ψ_2 by Ψ_1 and gives x_1²+x_2²+x_3²+x_4².
 
 *Remark.* The plain product of two GSp groups does not act by similitudes on the direct-sum form.
 
