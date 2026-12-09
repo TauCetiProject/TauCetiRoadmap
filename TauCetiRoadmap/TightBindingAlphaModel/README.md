@@ -83,7 +83,8 @@ For `0 < G, hbar, c, H`, `bitArea G hbar c ≤ A`, `2 ≤ N`, `4 ≤ d`, `0 < β
 - the staggered (Kogut–Susskind) mass `m = y v` of a Yukawa coupling: every eigenvalue `E` of `staggeredPathHamiltonian t m N` has `|m| ≤ |E|`;
 - the step bound (the lattice speed limit, of Lieb–Robinson type): `n * tauStep t N ≤ n * |a| / v`;
 - Einstein's coupling from the bit: `Clausius (bitEta a) κs Rkk Tkk As l₀ ↔ Rkk = 8 * Real.pi * ℓ ^ 2 * Tkk`, with the same `ℓ` as in the cosmological constant;
-- the Planck-scale soft coupling: `softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1`.
+- the Planck-scale soft coupling: `softCoupling (gravitationalCoupling G t a N) ∈ Set.Ioo 0 1`;
+- the algebraic closure at one point: `2 * Real.pi * a ^ 2 = 8 * Real.pi * ℓ ^ 2 * Real.log 2`. The lattice spacing `a` (the step of the chain and of the speed limit), the side of one bit, the Planck length `ℓ` that fixes the cosmological constant, and Einstein's coupling `8π ℓ²` (with `2π a² / log 2` the coupling of the bit, `HorizonThermodynamicsAndUnruh` 4.3) are one and the same scale.
 
 This is the statement that closes the model; each conjunct is a result of a supplier node or of Layers 1–2 and 4.2, and no conjunct is proved again here.
 *Needs:* Layers 1.1, 2.1, 2.2, 3.3 and 4.2; `HorizonThermodynamicsAndUnruh` 3.1, 3.3 and 4.3; `TightBindingDiscreteLatticeAlphaModelDimensionlessGap` §6.2 (`abs_le_abs_of_staggeredPathHamiltonian_mulVec`) and §7.1 (`natCast_mul_tauStep_le`).
