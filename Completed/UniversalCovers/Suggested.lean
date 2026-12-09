@@ -7,7 +7,7 @@ import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
 import TauCeti.AlgebraicTopology.UniversalCover.Classification.Bijection
 import TauCeti.AlgebraicTopology.UniversalCover.Classification.DeckGroup
 import TauCeti.AlgebraicTopology.UniversalCover.Classification.EilenbergMacLane
-import TauCeti.AlgebraicTopology.UniversalCover.Classification.MonodromyEquivalence
+import TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Equivalence
 import TauCeti.AlgebraicTopology.UniversalCover.Classification.RecoveredSubgroup
 import TauCeti.AlgebraicTopology.UniversalCover.Deck.FundamentalGroup.UniversalCover
 import TauCeti.AlgebraicTopology.UniversalCover.Quotient

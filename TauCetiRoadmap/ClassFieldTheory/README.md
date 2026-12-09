@@ -43,7 +43,10 @@ conductor of L/K is their lcm, real places included. For ℚ(ζ₈)/ℚ their ex
 The other open theorems are local. For a finite abelian extension L/K of nonarchimedean local
 fields with compatible valuations, in either characteristic, reciprocity carries the unit group
 `U(K,n)` onto the upper ramification group `G^n` of Gal(L/K); an absolute form does the same for
-`Kˣ → G_K^ab`. The last open theorem removes Tau Ceti's hypothesis on valuations from
+`Kˣ → G_K^ab`. In characteristic zero the local correspondence extends to every finite Galois
+L/K as a Galois insertion: L contains the class field of an open subgroup N of finite index in Kˣ
+exactly when `N_{L/K}(Lˣ) ⊆ N`, and the closure replaces L by its largest abelian subextension.
+The last open theorem removes Tau Ceti's hypothesis on valuations from
 `χ_cyc(Art(u)) = N_{F/ℚ_p}(u)⁻¹`, for units u of a local field F that is a finite ℚ_p-algebra.
 
 Finite-group Tate cohomology is Mathlib's, and continuous cohomology comes from
@@ -473,7 +476,7 @@ consumed here under Tau Ceti's names; this roadmap restates none of it. Tau Ceti
   wrong subgroup because it need not be closed. Tau Ceti proves the finite-quotient form
   `isAbelianClassFieldLayer_iff_isMulCommutative`, the layer form
   `isMulCommutative_gal_ofOpenNormal`, and the resulting identification
-  `abelianizationGalEquiv : Abelianization L.Gal ≃ L.Gal`, which is what lets the
+  `abelianizationGalEquiv : Group.Abelianization L.Gal ≃ L.Gal`, which is what lets the
   abelianization-valued Artin equivalence of Layer 4 be read as an isomorphism onto `L.Gal`;
 - **the canonical maximal abelian sublayer** `maximalAbelianLayer V = V · [G,G]‾`, with
   `le_maximalAbelianLayer`, `isAbelianClassFieldLayer_maximalAbelianLayer` and the universal
@@ -670,7 +673,12 @@ of it. The contract:
   `muNRep n F` is `KummerCoeff F n` and `unitsRep F` is `UnitsCoeff F`. Kummer classes are Tau
   Ceti's `kummerMap`; the Kummer isomorphism `Fˣ/(Fˣ)ⁿ ≃ H¹(G_F, μ_n)` is `kummerEquiv` for `n`
   invertible in `F` and `kummerEquivOfCharZero` in characteristic zero, for every `n ≠ 0`,
-  including `n` divisible by the residue characteristic.
+  including `n` divisible by the residue characteristic. The cohomology groups of a discrete
+  `A : GalRep n F`, and so their cardinalities, are those of the discrete `ℤ`-module
+  `ofDiscreteModule ℤ G_F A.V` (`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntEquiv`;
+  ProfiniteCohomology Conventions, *Coefficient rings*). So the finiteness and
+  Euler-characteristic statements below, and the orders that duality gives, are statements about
+  the `ℤ`-object of a finite smooth discrete `G_F`-module killed by `n`.
 - **The Galois dictionary.** `classField F V`, the fixed field in `Fˢ` of an open normal subgroup
   `V` of `G_F`, and `classField_le_classField_iff`, the order-reversing half of the Galois
   correspondence; Layers 8 and 12 read their class fields through them.
@@ -1151,6 +1159,22 @@ The norm-subgroup and existence interface consists of the following laws:
   `π = 2` this is `U(K,1)·⟨2⟩ = ℚ₂ˣ`. Both theorems on the class field of `U(K,n)·⟨π⟩` assume
   `[CharZero K]`.
 
+Prove the **norm-subgroup Galois insertion**, which extends the characteristic-zero
+correspondence from abelian layers to every open normal subgroup `V` of `G_K`: for
+`N : LocalNormSubgroups K`, `localNormOpenSubgroup K V ≤ N ↔ V ≤ (localClassField N).1`
+(`localClassField_galoisConnection`), and with `localClassField_normSubgroup` the pair is a Galois
+insertion. On fields: a finite Galois extension `L/K` contains the class field of `N` exactly when
+`N_{L/K}(Lˣ) ≤ N` (Milne, *Class Field Theory*, I Corollaries 1.2(b) and 1.5, pp. 20 and 22, with
+III Theorem 3.5, p. 108). The induced closure operator is the maximal abelian sublayer,
+`(localClassField (localNormOpenSubgroup K V)).1 = V.maximalAbelianLayer`
+(`localClassField_localNormOpenSubgroup`). Prove the same in the prime-to-`p` scope, with `V`
+ranging over layers of degree prime to `p`. *Route:* rewrite `N` by `localClassField_normSubgroup`
+and apply `localNormSubgroup_le_iff_of_isAbelian`; the closure equation is
+`localClassField_unique` with `localNormSubgroup_maximalAbelianLayer`. *Needs:* those names and
+`isAbelianClassFieldLayer_maximalAbelianLayer`. *Checks:* the insertion is not an order
+isomorphism. For `p ≡ 2 mod 3` let `V` cut out `ℚ_p(ζ₃, p^{1/3})`, with group `S₃`; then
+`V < V.maximalAbelianLayer`, which cuts out the quadratic subfield `ℚ_p(ζ₃)`.
+
 One proof route is: norm subgroups first define the normic topology and its
 completion; norm limitation precedes `localAbelianExistence_primeToResidueCharacteristic`; the
 Layer 5 Kummer theory then gives `localAbelianExistence` in characteristic zero, after which
@@ -1531,10 +1555,11 @@ an idele class, orders and `Pic`);
 `NumberFieldArithmetic` §§4.2, 5.9–5.10 (`relDiscr`, localization, completed differents and residue-degree-weighted exponents). The norm theorems,
 the class fields and Kronecker–Weber have their interface in
 `TauCeti/NumberTheory/ClassFieldTheory/Global/HasseNorm/` and `ClassFields/`, and are consumed
-here under Tau Ceti's names; the principal ideal theorem and the global conductor–discriminant formula
-are the open headline targets of this layer, and the comparison of extension of ideals with
-extension of ideles, which the principal ideal theorem's route reads, is its supporting open
-target. The contract:
+here under Tau Ceti's names; the principal ideal theorem, the global conductor–discriminant formula
+and the conjugation of the Hilbert class field (extension of automorphisms and equivariance of its
+Artin isomorphism) are the open headline targets of this layer, and the comparison of extension of
+ideals with extension of ideles, which the principal ideal theorem's route reads, is its supporting
+open target. The contract:
 
 - **The cyclic Hasse norm theorem** `cyclicHasseNorm`: for cyclic `L/K`, `x ∈ Kˣ` is a norm from
   `Lˣ` exactly when its principal idele is an idele norm. Its placewise form
@@ -1566,6 +1591,48 @@ target. The contract:
   `hilbertClassArtinEquiv`, `gal_hilbertClassField_equiv_classGroup`), and the Hilbert class field
   is unramified at every prime and every infinite place and is the largest such abelian extension
   (`isUnramifiedAt_hilbertClassField`, `fieldRange_le_hilbertClassField_iff`).
+- **Conjugation of the Hilbert class field**, an open target. Let σ be a ring automorphism of a
+  number field K, acting on ideal classes covariantly, `σ[𝔞]=[σ𝔞]`; the case the text has in view
+  is `σ∈G=Gal(K/F)` for a finite Galois extension `K/F`, and the Lean statements need no F. Prove
+  `exists_ringEquiv_hilbertClassField_extends`: σ extends to a ring automorphism τ of
+  `hilbertClassField K` with `τ|_K=σ`; equivalently, for `K/F` Galois, the Hilbert class field H
+  of K is Galois over F (Sharifi, Proposition 1.3.1). Prove `hilbertClassArtinEquiv_conj`: for
+  every such τ and every class c,
+
+      hilbertClassArtinEquiv K (σ c) = τ ∘ hilbertClassArtinEquiv K c ∘ τ⁻¹.
+
+  The right side does not depend on the lift, since two lifts differ by an element of the abelian
+  group `Gal(H/K)`. Route: for a prime 𝔭 of K and a prime 𝔓 of H over it, the Artin symbol of `[𝔭]`
+  is the arithmetic Frobenius φ at 𝔓 (Tau Ceti `isArithFrobAt_rayClassArtinMap_idealClass` at the
+  trivial modulus). The element `τφτ⁻¹` of `Gal(H/K)` is a Frobenius at `τ𝔓`, which lies over
+  `σ𝔭`: for x in the integers of H, `τφτ⁻¹(x)−x^q=τ(φ(τ⁻¹x)−(τ⁻¹x)^q)∈τ𝔓` with `q=N𝔭=N(σ𝔭)`. This
+  direct computation is the semilinear analogue of Mathlib's `IsArithFrobAt.conj`, which needs the
+  conjugating element to fix the base ring and so does not apply when `σ≠1`. Prime ideals generate
+  the ideal group, and the Hilbert class field is unramified everywhere, so the two homomorphisms
+  agree on every class. Consequently `Gal(H/K)` is a G-module by conjugation and the Artin
+  isomorphism is an isomorphism of G-modules. A G-stable subgroup of `Cl(O_K)` therefore
+  corresponds to an unramified abelian extension of K that is Galois over F.
+  Source: Sharifi, *Iwasawa Theory*, Propositions 1.3.1–1.3.2, pp.14–15.
+  *Needs:* Tau Ceti `hilbertClassArtinEquiv` and `isArithFrobAt_rayClassArtinMap_idealClass`;
+  Mathlib `ClassGroup.mulEquiv` and `RingOfIntegers.mapRingEquiv`.
+
+  **Checks** (conjugation).
+
+  - `K=F`: G is trivial and the statement is the identity.
+  - `F=ℚ`, `K=ℚ(√−23)`: `Cl(O_K)≅ℤ/3`, and complex conjugation c acts by inversion, since
+    `𝔞·c𝔞=(N𝔞)` is principal. H is K adjoined a root of `x³−x−1`, with `Gal(H/ℚ)≅S₃`, and a lift of
+    c conjugates `Gal(H/K)≅ℤ/3` to its inverse. The two sides agree. A version with the trivial
+    action on `Gal(H/K)` would fail here.
+  - `F=ℚ`, `K=ℚ(√−5)`: `Cl(O_K)≅ℤ/2`, `H=K(i)`. The prime `(2,1+√−5)` is nonprincipal, since
+    `a²+5b²=2` has no integral solution, and it is fixed by c; conjugation on `Gal(H/K)≅ℤ/2` is
+    trivial. Both actions are trivial, and both sides are the same nonidentity Artin symbol.
+  - `F=ℚ`, K the cyclic cubic field of conductor 163, defined by `x³+x²−54x−169`:
+    `Cl(O_K)≅(ℤ/2)²`, and a generator σ of `Gal(K/ℚ)` acts on it with order 3, as it must, since
+    `c·σc·σ²c` is the extension of a class of ℚ. H has degree 12 over ℚ with `Gal(H/ℚ)≅A₄`, so a
+    lift of σ acts on `Gal(H/K)≅(ℤ/2)²` with order 3. Since `σc≠σ⁻¹c` for every class `c≠1`, the
+    statement fixes the direction of the action: the contravariant version
+    `Art(σ⁻¹c)=τArt(c)τ⁻¹` fails here. (Computed with PARI/GP 2.19: class group certified by
+    `bnfcertify`, H by `bnrclassfield`, its group by `galoisidentify`.)
 - **Kronecker–Weber** `kroneckerWeber`, with the least cyclotomic level equal to the norm of the
   finite part of `abelianConductor` (`isLeast_absNorm_abelianConductor_finitePart`), never
   `≡ 2 mod 4`, and the compatibility of conductors with ramification
@@ -2040,7 +2107,7 @@ local formulas of Layer 7 and the global correspondence of Layer 12.
 This roadmap specifies the following constructions and theorems. Tau Ceti implements most of them
 at the pin; that material is consumed under Tau Ceti's names, listed in Exact supplier contracts and in the layer that
 specifies it, and is never rebuilt here. The **open targets** close the items that have them. The
-open headline theorems among them are the theorems stated in `Suggested.lean`. The comparison of
+open headline theorems among them are stated in `Suggested.lean`. The comparison of
 extension of idele classes with extension of ideal classes (item 9, Layer 13) is an open target
 too, but it is a step of the principal ideal theorem's route rather than a headline, and it is
 stated in this README only.
@@ -2069,7 +2136,10 @@ stated in this README only.
 4. Local existence for a finite **abelian** layer, uniqueness of that layer, and the local
    class-field correspondence with its quotient isomorphism and degree equality, in full in
    characteristic zero and in the prime-to-residue-characteristic range in every characteristic
-   (Layer 8): Tau Ceti's. The `p`-primary part in equal characteristic `p` is
+   (Layer 8): Tau Ceti's. **Open target** (Layer 8): the structured form of that correspondence,
+   the norm-subgroup Galois insertion with the maximal abelian sublayer as its closure, in
+   characteristic zero and in the prime-to-`p` range; `Suggested.lean` states the
+   characteristic-zero form. The `p`-primary part in equal characteristic `p` is
    FunctionFieldArithmetic's (see the consumers below).
 5. The local Weil group: its carrier inside `G_K`, the Weil topology, functoriality along finite
    separable extensions embedded in `Kˢ`, the exact sequence `1 → I_K → W_K → ℤ → 1`, and, in
@@ -2092,7 +2162,8 @@ stated in this README only.
    classes and extension of ideal classes along every finite extension of number fields that its
    route reads, and the conductor–discriminant formula,
    with the discriminant the **product** and the conductor the **lcm** of the character
-   conductors.
+   conductors, and the conjugation equivariance of the Hilbert class field isomorphism for a
+   Galois extension of the base.
 10. Hilbert reciprocity, derived from item 6 (Layer 14): Tau Ceti's `hilbertProductFormula`.
     Quadratic reciprocity is Mathlib's `legendreSym.quadratic_reciprocity`; its derivation from
     Hilbert reciprocity is a worked example (W.7), not a second theorem.
@@ -2397,6 +2468,11 @@ different exponents. For Galois `L/K` this sum is `g_v f_v d_v = g_v δ(L_w/K_v)
 | the principal ideal theorem | `isPrincipal_map_hilbertClassField` |
 | the global conductor–discriminant formula, product and lcm | `count_relDiscr_eq_finsum_abelianConductor_exponent`, `abelianConductor_eq_lcm` |
 
+`Suggested.lean` also states the structured form of Tau Ceti's local correspondence in
+characteristic zero (Layer 8): the Galois connection `localClassField_galoisConnection` and its
+closure equation `localClassField_localNormOpenSubgroup`. Each follows from pinned lemmas in a few
+lines, so they record the Layer 8 target rather than a headline theorem.
+
 `Suggested.lean` is the roadmap's acceptance test. It states these theorems, each with `sorry`,
 against the pinned Mathlib and Tau Ceti. Its one simple definition, with a real body, is
 `localAbsoluteUpperRamificationGroup`, the intersection of the inverse images of all finite upper
@@ -2406,10 +2482,12 @@ proves at the pin, by layer. It does not contain a restatement of anything Tau C
 pin (the material of From Tau Ceti above), including a weaker specialization of it; a definition
 whose body is `sorry`, or a statement that mentions one; or an existence statement whose witness
 is not pinned: the principal ideal theorem is stated on Tau Ceti's `hilbertClassField`, not on an
-existential field. Every open headline is statable at the pins using this definition,
-including absolute unit-filtration reciprocity on the native absolute Galois group. The
-comparison of the reciprocity conductor of a character with its Artin conductor is not among
-them: it is Tau Ceti's `conductorExponent_fixedField_ker`, read through the kernel identity of
+existential field. The one exception, `exists_ringEquiv_hilbertClassField_extends`, is a genuine
+existence theorem: the extension of an automorphism of K to the Hilbert class field is unique only
+up to `Gal(H/K)`, so there is no canonical witness to pin. Every open headline is statable at the
+pins using this definition, including absolute unit-filtration reciprocity on the native
+absolute Galois group. The comparison of the reciprocity conductor of a character with its Artin
+conductor is not among them: it is Tau Ceti's `conductorExponent_fixedField_ker`, read through the kernel identity of
 Layer 7.
 
 ⚠ **The correspondence runs in one direction on subgroups and the opposite direction on fields.**
@@ -2459,6 +2537,10 @@ assume the conclusion.
 - G. S. Kopp and J. C. Lagarias, *Ray class groups and ray class fields for orders of number
   fields*, Ess. Number Th. 4 (2025), arXiv:2212.09177v3 (kopp-lagarias), Theorems 1.1–1.3,
   pp. 3–4: ray and ring class fields of arbitrary orders in arbitrary number fields.
+- R. Sharifi, *Iwasawa Theory*, lecture notes, author's page,
+  <https://www.math.ucla.edu/~sharifi/notes/iwasawa.pdf> (sharifi-iwasawa), Propositions
+  1.3.1–1.3.2, pp. 14–15: the Hilbert class field of a Galois extension is Galois over the base,
+  and its Artin isomorphism is Galois-equivariant.
 
 The mathematical statements use these locators; library declarations use the pinned modules
 listed in the supplier contracts.

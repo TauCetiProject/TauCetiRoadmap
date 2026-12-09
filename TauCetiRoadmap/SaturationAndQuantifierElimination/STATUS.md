@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SaturationAndQuantifierElimination","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b","ts":"2026-12-05T16:52:09Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"n-types and partial types in 0.1; universality and homogeneity (0.2); saturated elementary extensions (0.3); Keisler's theorem (0.4)","state":"partial"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the 2.1 API, four of the five 2.2 criteria, the saturated extension test, completeness tests, model completeness and Robinson's test, model companions","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"a731b8919ba1e178b2006ad7ea54ceae328f199e1c2fcb9469e1889c11ee02a8","roadmap":"SaturationAndQuantifierElimination","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b"}-->
+# Status: SaturationAndQuantifierElimination
+
+This file documents the status of the SaturationAndQuantifierElimination roadmap up until `1b93b9e` (2026-12-05T16:52:09Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Back-and-forth families (Layer 1) are done for an arbitrary first-order language. Saturation (Layer 0) and quantifier elimination (Layer 2) have their definitions and a little API, but none of their substantial theorems yet. Ordered abelian groups (Layer 3) and decidability (Layer 4) have not begun.
+
+### Named results
+
+- **Back-and-forth families preserve formulas** — every member of a back-and-forth family is partial elementary: a formula with parameters in its domain holds in one structure exactly when it holds in the other at the images ([`IsBackAndForth.realize_iff`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/Family.html#TauCeti.IsBackAndForth.realize_iff)).
+- **Elementary equivalence from a back-and-forth family** — two structures linked by such a family are elementarily equivalent ([`IsBackAndForth.elementarilyEquivalent`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/Family.html#TauCeti.IsBackAndForth.elementarilyEquivalent)). There is also a relative form for structures that interpret a common family of constants ([`elementarilyEquivalent_withConstants`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/Family.html#TauCeti.IsBackAndForth.elementarilyEquivalent_withConstants)).
+- **Back-and-forth families give potential isomorphisms** — in any language, restricting the members to finitely generated substructures gives a potential isomorphism in the sense of Tau Ceti's infinitary logic ([`IsBackAndForth.potentialIso`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/PotentialIso.html#TauCeti.IsBackAndForth.potentialIso)).
+- **The back-and-forth system for dense linear orders** — between any two nonempty dense linear orders without endpoints, the finite partial order isomorphisms form a back-and-forth family ([`isBackAndForth_setOf_fg_of_dlo`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/LinearOrder.html#TauCeti.isBackAndForth_setOf_fg_of_dlo)). The roadmap's check that `(ℚ, <)` and `(ℝ, <)` are elementarily equivalent should follow directly, though no declaration states it yet.
+- **Reduction to finitely many free variables** — to show that a theory eliminates quantifiers, it suffices to eliminate them from formulas whose free variables form a finite type ([`hasQuantifierElimination_iff_finite_isQFEquivalent`](https://taucetiproject.org/docs/TauCeti/ModelTheory/QuantifierElimination.html#FirstOrder.Language.Theory.hasQuantifierElimination_iff_finite_isQFEquivalent)).
+
+### Notable definitions and infrastructure
+
+- **Back-and-forth families** ([`TauCeti.IsBackAndForth`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/Family.html#TauCeti.IsBackAndForth)) are nonempty sets of partial isomorphisms that can be extended forth and back, with no bound on the size of their domains. Saturation is supposed to produce exactly these families for the valued-field arguments downstream. The general criterion [`isBackAndForth_setOf_fg`](https://taucetiproject.org/docs/TauCeti/ModelTheory/BackAndForth/Family.html#TauCeti.isBackAndForth_setOf_fg) turns a one-step extension property for finitely generated partial isomorphisms into such a family.
+- **κ-saturation** ([`IsSaturated`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Saturation/Basic.html#FirstOrder.Language.IsSaturated)) means that complete one-types over fewer than κ parameters are realized. It comes with monotonicity, invariance under isomorphism, and realization of types over a small set ([`IsSaturated.realize_set`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Saturation/Basic.html#FirstOrder.Language.IsSaturated.realize_set)). The universality, homogeneity and existence theorems of Layer 0 will be stated in terms of it.
+- **Quantifier elimination** ([`Theory.HasQuantifierElimination`](https://taucetiproject.org/docs/TauCeti/ModelTheory/QuantifierElimination.html#FirstOrder.Language.Theory.HasQuantifierElimination), with [`Theory.IsQFEquivalent`](https://taucetiproject.org/docs/TauCeti/ModelTheory/QuantifierElimination.html#FirstOrder.Language.Theory.IsQFEquivalent)) is built in the shape of the proposed Mathlib series, as the roadmap's conventions require.
+
+### Roadmap coverage
+
+Layer 1 is done: 1.1 defines the families, 1.2 is proved in full (partial elementarity, elementary equivalence, elementary embeddings from total members, and the relative form), and 1.3's comparison with potential isomorphism is proved. Layer 0 is partial. The 0.1 definition has monotonicity, isomorphism invariance and realization over sets, but not n-types, finitely satisfiable partial types, finite structures or the checks on `ℕ`, `ℚ` and `ℝ`. 0.2 (universality and homogeneity), 0.3 (existence) and 0.4 (Keisler's theorem) are untouched. Layer 2 is partial. 2.1 has its definitions but not its API, and 2.2 has only the first of its five criteria. 2.3–2.7, from the saturated extension test through model completeness, Robinson's test and model companions, are untouched. Layers 3 and 4 are untouched.
+
+## The frontier
+
+- **The Layer 2.2 criteria** — the remaining four: eliminating a single existential quantifier, preservation between models embedding a common structure, witness transfer, and the elementary extension pairs. Witness transfer is the one the saturated extension test (2.3) and PadicallyClosedFields need.
+- **Saturation for n-types and partial types (0.1)** — extend realization from one-types to every finite `n` by induction, and to finitely satisfiable partial types, for `κ ≥ ℵ₀`. Both are needed before the extension lemma of 0.2.
+- **Extension of partial elementary maps and universality (0.2)** — the one-step extension in a saturated structure, then elementary embedding of small elementarily equivalent structures. Combined with Layer 1, this gives the saturation-to-back-and-forth route that AxKochenErshov relies on.
+- **Saturated elementary extensions (0.3)** — the elementary chain construction. It needs the bridge between `ElementaryEmbedding` and `AElementary` for the first-order image fragment, from InfinitaryModelExistence.
+- **The Layer 2.1 API** — stability of quantifier elimination under adding sentences, quantifier-free equivalents for formulas with parameters, and the fact that embeddings between models are elementary. All of these are short now that the definitions are in place.
