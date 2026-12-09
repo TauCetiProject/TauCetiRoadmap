@@ -208,6 +208,83 @@ an explicit hypothesis independent of the derived relaxation.
 *Checks:* a rational relaxation may contain points violating the original
 constraint; never infer the reverse inclusion from §3.1.
 
+### 3.3 Global affine uncertainty for nonnegative parameters
+
+Let `p : ι → ℝ` satisfy `∀ k, 0 ≤ p k`. For each of finitely many rows j,
+let `g_j : (ι → ℝ) → ℝ` be a true coefficient function and let rational
+`q_jk`, `v_j`, `δ_j`, `e_jk` satisfy `δ_j ≥ 0`, `e_jk ≥ 0`. Write
+`ell_j(p)=Σ_k q_jk*p_k+v_j`. Require the **global input hypothesis**
+
+```
+∀ p ≥ 0, |g_j(p)-ell_j(p)| ≤ δ_j + Σ_k e_jk*p_k.
+```
+
+All rational data in this formula are cast to ℝ. The hypothesis holds on the
+entire nonnegative orthant; it is not an error estimate obtained only after
+assuming a finite parameter box. Prove the necessary outer inequality
+
+```
+p ≥ 0 ∧ g_j(p) ≥ 0  →  -Σ_k (q_jk+e_jk)*p_k ≤ v_j+δ_j.
+```
+
+*Route:* the absolute-error inequality gives
+`g_j(p) ≤ ell_j(p)+δ_j+Σ_k e_jk*p_k`. Combine this with `0 ≤ g_j(p)`,
+expand the affine expression, and rearrange. Thus every true feasible p
+satisfies the rational row `A_jk=-(q_jk+e_jk)`, `b_j=v_j+δ_j`.
+Include the explicit rows `-p_k ≤ 0` for nonnegativity and any independently
+proved exact equality rows `E p=f`. This proves inclusion in the resulting
+rational outer system; it does not prove the converse or equality with the
+true feasible set.
+
+For complex true coefficients `z_j(p)`, assume instead
+`‖z_j(p)-(ell_j(p):ℂ)‖ ≤ δ_j+Σ_k e_jk*p_k` globally for p≥0, together
+with the true constraint `Re(z_j(p)) ≥ 0`. First prove
+`|Re(z_j(p))-ell_j(p)| ≤ ‖z_j(p)-(ell_j(p):ℂ)‖`, then apply the real
+inequality above. Nonnegativity of a complex norm is not a substitute for
+the real-part constraint. If the true condition also requires zero imaginary
+part, that condition remains an independent input; the real-part relaxation
+does not establish it.
+
+If an input error estimate uses a nonnegative rational constant `c_j` times the finite
+sup norm of p, prove `‖p‖∞ ≤ Σ_k p_k` **under p≥0** before taking
+`e_jk=c_j`. Each `|p_k|=p_k` and each coordinate is bounded by that
+nonnegative sum. This optional transport needs the nonnegative-parameter
+hypothesis explicitly; the inequality is false for arbitrary signed p.
+The global error proof itself is supplied by the caller, not inferred from
+floating-point output or an unverified finite sample.
+
+Now consume §1.2's supplied upper witness for a coordinate t of this exact
+rational outer system: check `λ ≥ 0`, unrestricted equality multipliers μ,
+`λA+μE=e_t`, and `λb+μf ≤ u`. Its real-cast soundness and the inclusion
+just proved give `p_t ≤ u` for every true feasible p, **without a prior
+boundedness assumption**. The lower bound is already `p_t ≥ 0`. If checked
+finite upper bounds exist for all coordinates, §2.1 can produce an integer
+box for independently known integer parameters, and §2.2 enumerates the outer
+system in that box. The uncertainty hypothesis alone does not assert that
+such upper witnesses exist or that the outer system is bounded.
+
+Integrality of the true coefficients `g_j(p)`, imaginary-part conditions in
+the complex case, and integrality of p must be proved separately whenever used. An enclosure
+with nonzero width, or inclusion in a rational outer system, does not establish
+any of them. Finite enumeration remains complete for the specified outer
+constraints; deciding additional true constraints needs their own exact proofs.
+
+*Needs:* §1.1 finite rational linear forms; real absolute-value inequalities,
+complex real-part/norm comparison and finite nonnegative sums; §1.2's rational
+upper-witness theorem and its real cast. The global error hypotheses and any
+exact equalities are explicit inputs. No bound from §§2.1 or 3.1 is needed to
+establish these outer rows.
+
+*Checks:* on p≥0, take `ell(p)=1-p`, `g(p)=1-3p/4`, `δ=0`, `e=1/4`.
+The global error is p/4, so g≥0 implies `(3/4)p ≤ 1`. An upper witness
+with row multiplier 4/3 gives `p ≤ 4/3`; no starting box was assumed.
+Replacing the outer row by `ell(p) ≥ 0` would wrongly exclude the feasible
+endpoint p=4/3. With q=-1 and e=1, the derived row has zero coefficient and
+does not supply an upper bound. A bound verified only on an assumed box cannot
+serve as this global input. For a signed parameter p=-1, the sup-norm versus
+sum inequality fails. A nonnegative real-part enclosure does not prove an
+unknown imaginary-part condition or integrality.
+
 ## Exact examples and rejection controls
 
 For `P = {(x,y) | -x ≤ 0, -y ≤ 0, x+y ≤ 2}` over `ℚ`, the upper witness for
@@ -252,11 +329,19 @@ Planned code belongs under
 | `Enumeration.lean` | box membership, exact candidate-set equality | `Bounds`, Mathlib finite products/filter |
 | `OrbitCoverage.lean` | coverage and invariant-predicate transport | `Enumeration`, finite permutation actions |
 | `OuterInequalities.lean` | finite residual estimate and inclusion | `Basic`, ordered-field absolute-value bounds |
+| `AffineUncertainty.lean` | global nonnegative-parameter outer rows, real-part transport and supplied coordinate-bound transport | `Basic`, `Witness`, finite absolute-value/norm and nonnegative-sum inequalities |
 
 `OuterInequalities` has no dependency on enumeration or witness existence.
 A caller may feed its proved rational relaxation into `Witness → Bounds →
 Enumeration`. There is no reverse edge. The present DAG's soundness targets
 use finite algebra alone; witness existence remains with existing suppliers.
+
+The §3.3 branch establishes global outer rows using `Basic` and its explicit
+global error inputs, then uses the independent `Witness` theorem to transport
+coordinate bounds. `AffineUncertainty` never depends on `Bounds`, enumeration,
+or §3.1's bounded-domain residual estimate. Its proved bounds may subsequently
+be passed to the existing `Bounds` and `Enumeration` consumers. This direction
+avoids deriving an error estimate from the very box it is meant to justify.
 
 
 ## Scope and ownership
