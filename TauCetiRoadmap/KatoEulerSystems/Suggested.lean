@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 
 /-!
 # KatoEulerSystems: target signatures

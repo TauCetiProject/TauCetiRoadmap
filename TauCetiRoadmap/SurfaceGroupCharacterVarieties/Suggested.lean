@@ -155,8 +155,8 @@ theorem exists_outerAction (X : Type*) [TopologicalSpace X] [PathConnectedSpace 
           Ψ f = QuotientGroup.mk φ ∧
             ∀ γ : FundamentalGroup X x, φ γ =
               (FundamentalGroup.fundamentalGroupMulEquivOfPath δ).symm
-                (FundamentalGroup.map (f : C(X, X)) x γ)) ∧
-        ∀ f : X ≃ₜ X, AmbientIsotopic (ContinuousMap.id X) (f : C(X, X)) → Ψ f = 1 := by
+                (FundamentalGroup.map f.toContinuousMap x γ)) ∧
+        ∀ f : X ≃ₜ X, AmbientIsotopic (ContinuousMap.id X) f.toContinuousMap → Ψ f = 1 := by
   sorry
 
 end Layer3

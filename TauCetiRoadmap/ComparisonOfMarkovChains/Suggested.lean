@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Probability.Kernel.Matrix
+import TauCeti.Probability.Kernel.Matrix.Basic
 
 /-!
 # Comparison of Markov chains: target signatures
