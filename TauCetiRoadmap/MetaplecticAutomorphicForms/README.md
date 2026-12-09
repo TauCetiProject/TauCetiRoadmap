@@ -531,7 +531,7 @@ Real place only; `e(t)=exp(2πit)`, the self-dual measure for ψ, and principal 
 
 *Proof input.* The cocycle `j(g₁g₂,τ)=j(g₁,g₂τ)j(g₂,τ)` makes the product associative. For `k_θ=[[cos θ,−sin θ],[sin θ,cos θ]]` the continuous root of `j(k_θ,i)=e^{iθ}` runs from 1 to −1 as θ goes from 0 to 2π, so `Mp₂ᶜˡ` is connected and has no continuous section. An operator over g in the normalizer sends `G_τ` to a multiple `κ(τ)G_{gτ}`, since `G_τ` spans the solutions in `S(ℝ)` of `f′=2πiτxf`, a condition the normalizer transports to the one for `gτ`. The factor κ is holomorphic, and unitarity with `‖G_τ‖²=(2 Im τ)^{−1/2}` gives `|κ(τ)|⁻²=|cτ+d|`, so `κ⁻²/j(g,·)` is a constant of modulus one. On `Mp(W)` this constant is a continuous character, trivial because `Mp(W)` is connected (2.4b) with perfect Lie algebra; hence `x↦(g,κ_x⁻¹)` is a homomorphism `Mp(W)→Mp₂ᶜˡ` with kernel 1, and its inverse is the asserted isomorphism. Two isomorphisms over the identity differ by a continuous homomorphism `SL₂(ℝ)→μ₂`, which is trivial. The value at `S̃` follows from `∫e(τx²/2)e(∓xy)dx=(−iτ)^{−1/2}e(−y²/(2τ))` and `(−iτ)^{−1/2}=e^{πi/4}τ^{−1/2}` for principal roots.
 
-*Needs:* 0.15, 1.3, 2.4b, 2.4c; AutomorphicLFunctionsAndLocalFactors §AL.0.3.1 (local Fourier inversion).
+(Kudla96, I.2, Proposition 2.3, p. 8, whose operator over `S` is `F_S`, and p. 9 for the operators over `m(a)` and `n(b)`.) *Needs:* 0.15, 1.3, 2.4b, 2.4c; AnalyticNumberTheoryPartII §5.3g (Fourier inversion at the real place).
 
 **Checks.**
 
@@ -546,7 +546,7 @@ For `W=0` the metaplectic cover is `μ₂`, the kernel of `z↦z²` on the circl
 
 ### Dependencies
 
-Within this roadmap: Layers 0 and 1. From other roadmaps: AutomorphicLFunctionsAndLocalFactors AL.0 (local Fourier inversion) and AL.1 (local epsilon factors); QuadraticFormInvariants §6C; GlobalQuadraticForms Layer 4.
+Within this roadmap: Layers 0 and 1. From other roadmaps: AutomorphicLFunctionsAndLocalFactors AL.0 (local Fourier inversion) and AL.1 (local epsilon factors); AnalyticNumberTheoryPartII §5.3g (Fourier inversion at the real place, 2.8a); QuadraticFormInvariants §6C; GlobalQuadraticForms Layer 4.
 
 ## Layer 3: Dual pairs and local theta modules
 
@@ -1122,7 +1122,7 @@ At finite places `ω` is the smooth oscillator and `Θ` is taken in the coinvari
 
 *Proof input.* Write `W=X⊕Y` with isotropic lines. `U(V)` preserves `(V⊗X)⊕(V⊗Y)` and acts on the Schrödinger model `S(V⊗Y)` by `φ↦ν(h)φ(h⁻¹x)`, ν a character of `U(V)` fixed by the splitting characters (3.3); no modulus factor occurs, since `h` acts on `V⊗Y` with determinant of absolute value 1. If E is a field, `U(V)=E¹` is compact and acts on `V⊗Y≃E` by multiplication. Choose a continuous character μ of `E^×` with `μ|E¹=νη⁻¹`, possible because `E¹` is a closed subgroup of the locally compact abelian group `E^×`, and a nonzero `E¹`-invariant smooth f with compact support in `E^×`; then `μf` is an η-eigenvector, so the η-isotypic projection of `ω` is nonzero. If `E=F×F`, `V⊗Y` is the sum of two lines on which `a∈U(V)≃F^×` acts by `a` and `a⁻¹`. Restriction to the first line maps `S(V⊗Y)` onto `S(F)` and intertwines the action with `ν(a)` times dilation, so composing it with a nonzero eigendistribution of AutomorphicLFunctionsAndLocalFactors §AL.1.2.5, for the quasi-character determined by ν and η, gives a nonzero element of `Hom_{U(V)}(ω,η)`.
 
-*Needs:* 0.15, 3.2a, 3.3, 3.4, 3.5, 3.6; AutomorphicLFunctionsAndLocalFactors §AL.1.2.5 (eigendistributions on `S(F)`).
+(Li89, Theorem A, p. 237, the stable range, when E is a field.) *Needs:* 0.15, 3.2a, 3.3, 3.4, 3.5, 3.6; AutomorphicLFunctionsAndLocalFactors §AL.1.2.5 (eigendistributions on `S(F)`).
 
 **Checks.**
 
@@ -1149,9 +1149,11 @@ Characteristic-zero nonarchimedean `F`. `H⁺` is the multiplier-image subgroup 
 
 Prove `theta_pgsp6SteinbergVanishing`: The similitude theta lift (3.34) of the Steinberg representation `St` of `PGSp₆(F)` to split `PGO₆(F)≃PGL₄(F)⋊{±1}` is zero.
 
-Characteristic-zero nonarchimedean `F`; split `PGO₆` is the six-dimensional member of the split tower of 3.42, with the similitude convention of 3.34. `St` is the unique irreducible subrepresentation of the normalized principal series of `PGSp₆(F)` induced from `δ_B^{1/2}`.
+Characteristic-zero nonarchimedean `F`; split `PGO₆` is the six-dimensional member of the split tower of 3.42, with the similitude convention of 3.34. `St` is the unique irreducible subrepresentation of the normalized principal series of `PGSp₆(F)` induced from `δ_B^{1/2}`. As in 3.41, the statement assumes a local Langlands parametrization, here of the tempered representations of `Sp₆(F)` by parameters into `SO₇(ℂ)`. It has the properties AtobeGan2017, Appendix B, uses, among them that the doubling γ-factor of a representation is that of its parameter (Desideratum B.1(7)), and it gives the Steinberg representation of `Sp₆(F)` the parameter `S₇`, the irreducible seven-dimensional representation of `SL₂(ℂ)`. It is a hypothesis of this target.
 
-(GS23b, proof of Lemma 12.5, p. 37). *Needs:* 3.10, 3.34, 3.41, 3.42.
+*Proof input.* A nonzero similitude lift would give a nonzero isometry lift of `St|Sp₆`, the Steinberg representation of `Sp₆(F)`, to split `O₆(F)`: the extended oscillator of 3.34 restricts to the oscillator of that pair, and the images of `Sp₆(F)` and `O₆(F)` have finite index in `PGSp₆(F)` and `PGO₆(F)`. For that pair AtobeGan2017's index is `l=n−m+ε₀=6−6+1=1`. Their Proposition 6.1, from Gan–Ichino's pole of the doubling γ-factor (their Proposition A.1) and Desideratum B.1(7), shows that a tempered representation with a nonzero lift at `l>0` has a parameter containing `χ_V S_l`, here a character; `S₇` contains none.
+
+(GS23b, proof of Lemma 12.5, p. 37, where the vanishing is asserted; AtobeGan2017, Proposition 6.1 and Theorem 4.1(1), which gives `l(St|Sp₆)=−1`, so that both first occurrences of `St|Sp₆` in the towers of discriminant one are 8.) *Needs:* 3.10, 3.34, 3.41, 3.42.
 
 **Checks.**
 
@@ -3483,7 +3485,7 @@ Within this roadmap: Layers 2, 4, 6 and 7. From other roadmaps: AutomorphicForms
 
 ## Downstream consumers
 
-GrossZagierAndArithmeticHeights consumes the analytic toric and Waldspurger interfaces (6.22) and the coherent and incoherent sections with the arithmetic theta normalizations (6.7–6.9). RankOneConverse §4.1 consumes 8.85–8.87 and owns the final quadratic-twist nonvanishing argument. ModularityAndLanglandsExtensions consumes the local theta correspondence of Layer 3 for its theta-based local Langlands constructions, and a local Langlands parametrization it constructs for `Sp₆` instantiates the hypothesis of 3.41. QSeriesPartitionsAndMockModularForms uses the classical multiplier and Fourier conventions of Layer 7. A function-field roadmap that constructs factorization gerbes, metaplectic geometric Satake and global excursion operators instantiates 4.8. HodgeClassesForJacquetLanglands uses the unitary stable range of 3.45. LocalLanglandsCorrespondenceForG2 uses the `PGSp₆` similitude lifts of 3.41–3.42 with the twist rule 3.45a and the Steinberg vanishing 3.45b.
+GrossZagierAndArithmeticHeights consumes the analytic toric and Waldspurger interfaces (6.22) and the coherent and incoherent sections with the arithmetic theta normalizations (6.7–6.9). RankOneConverse §4.1 consumes 8.85–8.87 and owns the final quadratic-twist nonvanishing argument. ModularityAndLanglandsExtensions consumes the local theta correspondence of Layer 3 for its theta-based local Langlands constructions, and a local Langlands parametrization it constructs for `Sp₆` instantiates the hypothesis of 3.41. QSeriesPartitionsAndMockModularForms uses the classical multiplier and Fourier conventions of Layer 7 and the classical square-root model of 2.8a. A function-field roadmap that constructs factorization gerbes, metaplectic geometric Satake and global excursion operators instantiates 4.8. HodgeClassesForJacquetLanglands uses the unitary stable range of 3.45. LocalLanglandsCorrespondenceForG2 uses the `PGSp₆` similitude lifts of 3.41–3.42 with the twist rule 3.45a and the Steinberg vanishing 3.45b.
 
 ## Scope and ownership
 
@@ -3624,3 +3626,7 @@ Page numbers refer to the linked version. “PDF” denotes a physical page and 
 **KatokSarnak93.** Svetlana Katok and Peter Sarnak, *Heegner points, cycles and Maass forms*. Israel Journal of Mathematics 84 (1993), 193–227.
 
 **Maass71.** Hans Maass, *Siegel's Modular Forms and Dirichlet Series*. Lecture Notes in Mathematics 216, Springer, 1971.
+
+**Li89.** Jian-Shu Li, [Singular unitary representations of classical groups](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0097/LOG_0017.pdf). Inventiones mathematicae 97 (1989), 237–255, DOI 10.1007/BF01389041.
+
+**AtobeGan2017.** Hiraku Atobe and Wee Teck Gan, [Local theta correspondence of tempered representations and Langlands parameters](https://arxiv.org/abs/1602.01299v1). arXiv:1602.01299v1, whose numbering is cited; published in Inventiones mathematicae 210 (2017), DOI 10.1007/s00222-017-0730-8.
