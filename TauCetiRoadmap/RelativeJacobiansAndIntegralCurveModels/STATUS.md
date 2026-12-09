@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"RelativeJacobiansAndIntegralCurveModels","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"general two-chart H1 theorem, finiteness/properness/flatness of the normalized model, fibre jumps, Dedekind-base marked-model API","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"707c462fb6a1d2618b7982e678f003db2f64c81a203075ded2ebe359fe7e26c1","roadmap":"RelativeJacobiansAndIntegralCurveModels","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: RelativeJacobiansAndIntegralCurveModels
+
+This file documents the status of the RelativeJacobiansAndIntegralCurveModels roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only Layer 0 has started, and it is partial. Specialization of rational points and its smooth-locus refinement are in place, and so are the projective-line normalization with its chart cohomology and the marked-model category with its DVR comparison. The general two-chart theorem, the finiteness and flatness of the normalized model, and the fibre-jump analysis are missing. Nothing has landed for the Picard, Néron or global layers (1–5).
+
+### Named results
+
+- **Specialization of rational points** — over an integral base whose local rings are valuation rings, a `K`-point of the generic fibre of a universally closed, separated family specializes to the fibre point of its unique extending section, compatibly with base change and morphisms of families ([`specializePoint`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Fibers/Specialization.html#AlgebraicGeometry.Scheme.Hom.specializePoint), [base change](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Fibers/Specialization.html#AlgebraicGeometry.Scheme.Hom.specializePoint_fiberBaseChangeMap)).
+- **Sections of regular models meet the smooth locus** — if the total space has regular local rings and the family is locally of finite presentation, every specialization is a smooth point, the BLR statement that normality alone would not give ([`fiberι_specializePoint_mem_smoothLocus`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Fibers/Specialization.html#AlgebraicGeometry.Scheme.Hom.fiberι_specializePoint_mem_smoothLocus)).
+- **Global functions on a normal model** — for a normal integral scheme universally closed over an affine base, a rational function is global exactly when it is integral over the base ring; this is the core of the roadmap's `globalFunctions_constants` ([`mem_range_germToFunctionField_top_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Scheme/GlobalFunctions.html#AlgebraicGeometry.Scheme.Hom.mem_range_germToFunctionField_top_iff)).
+- **Chart cohomology of the normalized line** — for the normalization of `ℙ¹_R`, `H⁰(𝒪) = A₀ ∩ A∞` and `H¹(𝒪) = A₀∞/(A₀ + A∞)` as `R`-modules, through the Mayer–Vietoris connecting map ([`cohomologyZeroLinearEquiv`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Normalization/ProjectiveLine/Cohomology.html#TauCeti.AlgebraicGeometry.projectiveLineNormalization.cohomologyZeroLinearEquiv), [`cohomologyOneLinearEquiv`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Normalization/ProjectiveLine/Cohomology.html#TauCeti.AlgebraicGeometry.projectiveLineNormalization.cohomologyOneLinearEquiv)).
+- **Marked models over a DVR** — models of `C` over a discrete valuation ring are equivalent to marked models over its spectrum, preserving total spaces and markings ([`markedModelEquivalence`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/MarkedModel/DVR.html#TauCeti.Model.markedModelEquivalence)).
+
+### Notable definitions and infrastructure
+
+- **The projective-line normalization** — the pushout of `Spec A₀ ← Spec A₀∞ → Spec A∞` built from integral closures of `R[u]`, `R[u⁻¹]` and `R[u, u⁻¹]`. It is integral and quasi-compact, and its function field is `B`. The cohomology computations are done on this model ([`projectiveLineNormalization`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Normalization/ProjectiveLine/Basic.html#TauCeti.AlgebraicGeometry.projectiveLineNormalization)).
+- **Marked models** — a flat finitely presented model over an irreducible base together with its generic-fibre identification as data. Morphisms into a separated model are unique, which is the gluing uniqueness §0.1 asks for ([`MarkedModel`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/MarkedModel/Basic.html#TauCeti.MarkedModel)).
+- **Integral closure commutes with inverting `u`** — the integral closure of `R[u, u⁻¹]` is the localization of that of `R[u]`, which makes the chart inclusions open immersions ([`isLocalization_away_integralClosure_adjoin_insert_inv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Localization/Away/AdjoinInv.html#Units.isLocalization_away_integralClosure_adjoin_insert_inv)).
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.2 is the most complete: specialization, its compatibilities and the smooth-locus theorem are proved, though the recorded declarations do not include a stand-alone sections-to-`K`-points bijection or the étale-localization statement. For §0.1, the definition, the category, separated uniqueness and the DVR comparison are done. Restriction to open bases, localization, Dedekind base change and the local properness criterion are not. For §0.3, the charts, their gluing and the function field are done, but neither universal property, coordinate independence nor the modular comparison. For §0.4, the global-functions criterion is done, but not the finiteness, properness and flatness of the normalized model. §0.5 holds only in the special case of the normalized line. §0.6 has the `H⁰` and `H¹` identifications but not finiteness, generic rank or fibre jumps. Layers 1–5 are untouched. The declaration list for this period was truncated, so smaller items may be missing from this account.
+
+## The frontier
+
+- **The general two-chart theorem (§0.5)** — `twoChartDifferential` and `twoChart_cohomologyOne` for any quasi-coherent module on a cover by two affines with affine overlap. It also needs `Γ`-linearity, naturality, the chart-swap sign and flat base change. The normalized-line computation is one case of it.
+- **The normalized-model theorem (§0.4)** — show that the projective-line normalization is finite over `ℙ¹_R` under a Nagata or finite-separable hypothesis, and hence proper, flat and finitely presented of dimension `dim S + 1`. Then identify the global functions with the integral closure of `R` in the constant field `K_c`, using the global-functions criterion already in place.
+- **Fibre jumps (§0.6)** — finiteness of `H¹` over `R`, its generic rank, and the degree-zero base-change sequence that equates cohomological flatness with vanishing torsion. This needs §0.4 finiteness first.
+- **Marked models over Dedekind bases (§0.1)** — restriction, localization at height-one points, dominant base change and the local properness criterion. The last uses spreading out from SchemeAndStackFoundations §0.9.
+- **Multiplicities and partial degrees (§1.1)** — the entry point to Layer 1: fibre multiplicities `d_i`, `e_i`, `δ`, the identity `deg L = Σ d_i deg_i L`, and the total-degree pieces of the Picard sheaf.

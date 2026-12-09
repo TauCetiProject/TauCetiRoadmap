@@ -1,76 +1,90 @@
 # Roadmap: modular forms — Hecke theory, newforms, and L-functions
 
-**Summary.** Develop the general classical theory of integral-weight modular forms, building
-on the analytic forms, Hecke actions, newforms, periods and L-functions in Mathlib and Tau Ceti.
-The remaining end theorems are integral Hecke polynomiality in arbitrary positive rank,
-cross-level strong multiplicity one, weight-one coefficient arithmetic, Galois stability,
-general-level dimension formulas and the level-one Eichler–Selberg trace formula. The build
-includes character Eisenstein series, the eta transformation and eta quotients, partial
-Atkin–Lehner operators, twists and newform orbit invariants, and the uniformisation and
-scheme–analytic comparison of the level moduli on which the weight-one arithmetic rests,
-with all primes and all positive congruence levels retained.
+**Summary.** A modular form of integral weight k on a congruence group such as Γ₁(N) is a
+holomorphic function on the upper half-plane that transforms under the group by the weight-k
+automorphy factor and is bounded at every cusp. Its arithmetic lies in its Fourier coefficients
+aₙ(f), the coefficients of qⁿ with q=exp(2πiz). A newform of level N is a cusp form orthogonal to
+the forms coming from proper divisors of N; it is an eigenform of the Hecke operators at primes
+not dividing N, normalized by a₁=1. This roadmap develops their general classical theory, building
+on the analytic theory, Hecke operators and newforms already in Mathlib and Tau Ceti. Levels are
+positive and weights are integers; no prime and no positive level is excluded.
 
-## Scope and ownership
+The first main theorem is strong multiplicity one across levels. Let f and g be newforms of the
+same weight k≥1 and positive levels N and M, with aₚ(f)=aₚ(g) for all primes p not dividing NM
+outside a finite set. Then N=M, their characters agree, and f=g. Unlike the library's versions,
+neither level need divide the other and the characters are not assumed equal.
 
-This is the classical modular-forms roadmap. It owns the extensions in the layers below;
-its foundations are supplied by the pinned libraries, rather than reconstructed. In particular,
-Tau Ceti supplies the character spaces, Petersson product, old/new spaces, normalized newforms,
-fixed-level strong multiplicity one, the coefficient field in weight at least two,
-character Eisenstein series in weight at least three, the corrected weight-two E₂,
-Atkin–Lehner character transport and the trivial-character sign theory, Satake parameters
-and conditional angles, complex conjugation of newforms, the Fricke
-functional equation, the level-one graded ring, and the full-index valence formula.
-Mathlib supplies the continued modular-form L-function. The exact contracts follow below.
+The arithmetic of coefficients is extended to weight one. For a weight-one newform, every aₙ with
+n≥1 is an algebraic integer, also at primes dividing the level, and the coefficients generate a
+number field; Tau Ceti has this in weight at least two. For a newform f of weight k≥1 and an
+embedding σ of its coefficient field into ℂ, exactly one newform of the same level and weight has
+coefficients σ(aₙ(f)) for n≥1 and character σ∘χ_f. These rest on rational descent: for k≥1, the
+weight-k cusp forms on Γ₁(N) are spanned over ℂ by forms with rational q-expansions, through a
+comparison with arithmetic modular forms in characteristic zero.
 
-This roadmap owns the transformation of Mathlib's Dedekind eta function under SL₂(ℤ):
-the translation law, the principal-root inversion law, the multiplier at every element
-with its Dedekind-sum and Kronecker-symbol values, the reciprocity law of Dedekind sums, and
-the eta-quotient criterion with its cusp orders (§0.2). Mathlib supplies η, Δ defined as η²⁴,
-and the inversion law in another root normalization. HalfIntegralWeightModularForms §3.3 (the
-Dedekind-sum value, the reciprocity law and the Kronecker form) and §3.4 (the cusp orders of
-eta quotients) plan the same objects under the same normalization: its ν_η is the ε of §0.2,
-as 2πi((a+d)/(24c) − s(d,c)/2 − 1/8) = πi((a+d)/(12c) − s(d,c) − 1/4). It consumes Layers
-0–10 of this roadmap, so it takes these from §0.2 and keeps the packaging of ν_η
-as a multiplier system of weight 1/2 and the half-integral-weight eta-quotient character,
-measured against the theta multiplier; nothing of it is cited here.
+Dimensions are computed for every congruence subgroup Γ. The compactified quotient X(Γ) is a
+compact Riemann surface. Riemann–Hurwitz gives its genus g from the index of the image of Γ in
+PSL₂(ℤ) and the numbers of elliptic points and cusps. With Riemann–Roch and Serre duality, proved
+here for line bundles on nonempty connected compact Riemann surfaces, these give the dimensions of
+modular and cusp forms on Γ in every weight but one. In weight one, for −I∉Γ, the two dimensions
+differ by half the number of regular cusps, and both are determined if that number exceeds 2g−2.
+For Γ₁(13), with 12 cusps and no elliptic points, the genus and the dimension of weight-two cusp
+forms are both 2. Möbius inversion then gives the newspace dimension of Γ₁(N) in every weight.
 
-FuchsianOrbifolds Layers 3–6 own cusp charts, compactification, compact-surface degree theory
-and the level-one sphere identification. Ownership of the normalized level-one j-function
-(j = E₄³/Δ, j − 1728 = E₆²/Δ, its modular invariance, q-expansion and exact elliptic orders)
-moves from this roadmap to FuchsianOrbifolds Layer 6, which is to construct j from Mathlib's
-E₄, E₆ and Δ; this roadmap supplies no j-input module and consumes only the resulting
-identification X(1) ≃ ℙ¹, in §10A and §10D. The generic analytic cohomology and Riemann–Roch chain of §10B remains here; algebraic
-Riemann–Roch is a different theory and is not substituted for the analytic comparison.
+At level one the roadmap proves the Eichler–Selberg trace formula. For even k≥4 and n≥1, the trace
+of Tₙ on weight-k cusp forms for SL₂(ℤ) is
+`−½·Σ_{t²≤4n} P_k(t,n)·H(4n−t²) − ½·Σ_{d∣n} min(d,n/d)^(k−1)`. Here H is the Hurwitz class number,
+with H(0)=−1/12, and P_k(t,n) is the coefficient of x^(k−2) in 1/(1−tx+nx²). At n=2 and k=12 this
+gives a₂(Δ)=−24.
 
-PolynomialGaloisGroups, “What this roadmap consumes from the Number Field Arithmetic roadmap”
-and Layer 1, “The recognition theorems”, own the factorization-to-cycle-type interface and
-permutation-group recognition.
-The weight-60 example uses those mathematical results. No solvability decision procedure or
-certificate checker belongs here. Noncongruence forms, half-integral weights, Galois
-representations of newforms, and general-level trace formulas belong to their separate
-roadmaps; none is a prerequisite for the classical targets below.
+Mathlib provides the modular forms and Dedekind's η. Among the other roadmaps, FuchsianOrbifolds
+provides X(Γ) as a compact Riemann surface. ModularCurves provides elliptic curves over schemes,
+their level structures and the Tate curve, for the arithmetic forms. In the other direction,
+AlgebraicModularFormsAndSerreWeights builds on the rational coefficient theory and the weight-one
+lattice, and HalfIntegralWeightModularForms on the eta multiplier.
 
-The characteristic-zero arithmetic comparison in §8.0 and rational descent in §8.1
-belong to this roadmap's coefficient theory. ModularCurves Layers 1–5, 9 and 10 supply the
-elliptic families, level moduli, descent formalism and the Tate curve; §8.0 constructs the
-arithmetic modular-form laws, their all-cusp Laurent criterion and their analytic comparison.
-The scheme–analytic comparison on which that analytic comparison rests is owned here, in
-§10D: the uniformisation of the complex level moduli by Γ₁(N)\ℍ, the Riemann-surface
-structure of the ℂ-points of the fine curve Y₁(N), the complex Tate curve at the cusps and
-the algebraicity of holomorphic sections of the powers of ω. It is stated for these affine
-level curves and this line bundle only, with no analytification functor and no coherent
-GAGA for arbitrary complex schemes. ModularCurves lists the uniformisation of its twisted
-curve among its external contracts and AlgebraicCurves leaves the compact-Riemann-surface
-comparison to a GAGA development; neither supplies the comparison used here.
-ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8 and 7.1 and EllipticPeriods §2.4 plan the
-same objects under the same conventions (the Weierstrass curve with a₄ = −g₂/4 and
-a₆ = −g₃/4, the marked point 1/N, the frame 2πi du = dt/t and the multiplier (cz+d)⁻¹);
-ModularCurvesPartII consumes Layers 2–8 and 10A–10C of this roadmap and EllipticPeriods
-consumes ModularCurvesPartII, so both take the lattice uniformisation, the lattice–modular
-comparison, the moduli bijection, the complex Tate curve and the automorphy of ω from §10D,
-and nothing of either is cited here. Integral
-geometric modular forms and characteristic-p operations belong to
-AlgebraicModularFormsAndSerreWeights Layers 1–3, which consume this rational theory.
+Layer 0 builds Eisenstein series with characters in weights one and two. It proves that under
+(a b; c d) in SL₂(ℤ), η changes by a 24th root of unity, expressed through a Dedekind sum when c>0,
+times the principal square root of cτ+d. A criterion for eta quotients to be modular forms
+follows: η(z)η(23z), for instance, is a weight-one cusp form of level 23 with the odd quadratic
+character modulo 23. Layer 1 treats orders of vanishing on the quotient. Layer 2 shows that for
+n≥1 and p prime the p-local integral Hecke ring of GLₙ is a polynomial ring over ℤ on its diagonal
+prime cosets. Layers 3 to 7 extend the theory of newforms and L-series, and Layers 8 and 9 the
+coefficient arithmetic and twists. Layer 10 holds the geometry and the dimensions, and Layer 11
+the trace formula. The next section explains the order and maps older layer labels.
+
+## How to read the build
+
+The layer numbers preserve the classical order: character Eisenstein series and geometric
+order conventions precede Hecke extensions, fixed-character old/new bookkeeping and primitive
+uniqueness; partial Atkin–Lehner theory and sharp convergence then feed the arithmetic and orbit
+layers. Layer 10 builds analytic cohomology and exact dimensions from the independent Fuchsian
+geometry, and its §10D proves the uniformisation and algebraicity statements that the
+analytic comparison of §8.0 consumes; that reference, like §9.3's use of §10C, is a proof
+input across layers, not a build-order inversion. Layer 11 uses the integral-period and polynomial inputs for the level-one trace
+formula. Each Needs list names the statement's carriers and one proof route; another proof
+may use different inputs. `Suggested.lean` contains only the remaining statable headlines.
+
+Citations of the earlier layer labels resolve as follows; §§10A–10C keep the topics of the
+earlier Layer 10, with the parts now supplied by Mathlib and Tau Ceti listed below.
+
+| Earlier label | Where the content is now |
+|---|---|
+| Layer 0, diamond operators and character spaces | Tau Ceti character spaces and parity, below; Layer 0 now holds §§0.1–0.2 |
+| Layer 1, valence formula at level one and general level | Tau Ceti valence formulas, below; §1.1 |
+| Layer 2, Hecke ring and Hecke operators | Tau Ceti Hecke rings and operators, below; §§2.1–2.2 |
+| Layer 3, Petersson product and old/new spaces | Tau Ceti old and new spaces, below; §3.1 |
+| Layer 4, newforms, full eigen-ness, bad-prime coefficients, conductor | Tau Ceti newforms, full eigen-ness and bad-prime classification, below; §4.1 |
+| Layer 5, strong multiplicity one and the eigenform characterization | Tau Ceti fixed-level strong multiplicity one, newform basis and coefficient criterion, below; §5.1 |
+| Layer 6, Atkin–Lehner and Fricke operators | Tau Ceti Atkin–Lehner and Fricke operators, below; §6.1 |
+| Layer 7, L-functions, continuation, functional equation, analytic rank | Mathlib `ModularForm.L` with its continuation, Tau Ceti Euler product, Fricke functional equation, analytic rank and conductor, below; the sign in Conventions and the pseudo-eigenvalues of §6.1; §7.1 |
+| Layer 8, modular symbols, integral Hecke algebra and coefficient fields | Tau Ceti period map, `TauCeti.heckeTCuspAlgebra` with its finiteness, coefficient fields and integrality, all for k≥2, below; weight one in §8.1; §8.0 |
+| Layer 8W, the weight-one lattice by the Deligne–Serre route | §8.1 |
+| Layer 8G, Galois stability, character field, rationality | §8.2; the character field is Tau Ceti's |
+| Layer 9, LMFDB invariants | Tau Ceti Satake parameters, below; Hecke characteristic polynomials in §8.2; §§9.1–9.3 |
+| Layer 10, Sturm bound | `TauCeti.ModularForm.eq_of_sturm_bound`, below |
+| Layer 11, Eichler–Selberg trace formula | Tau Ceti Hurwitz class numbers and trace-reduction modules, below; §11.1 |
+| Worked examples, target η²⁴=Δ | §0.2; Δ=η²⁴ is Mathlib's definition |
 
 ## Conventions
 
@@ -80,6 +94,10 @@ q = exp(2πiz). At another cusp use its strict translation width. Characters hav
 unit-homomorphism form (ℤ/Nℤ)ˣ → ℂˣ and the zero-extended form
 `DirichletCharacter ℂ N`; `MulChar.equivToUnitHom` and `MulChar.ofUnitHom` relate them.
 A nonzero weight-k χ-form requires χ(−1) = (−1)ᵏ.
+Unadorned Y₁(N) denotes the point-marked curve; Y_μ(N) denotes the μ_N-embedding
+curve, and ω₁ and ω_μ their respective universal differential lines when N≥4.
+X₁(N)^an denotes the compact analytic surface Γ₁(N)\ℍ*, to which both specified
+uniformizations extend. It does not denote an algebraic compactification constructed here.
 
 Hecke operators use the arithmetic normalization, with positive index n. At a prime p ∣ N,
 Tₚ is Uₚ; a diamond automorphism exists only at a unit modulo N. In formulas χ(p) = 0 at
@@ -104,249 +122,6 @@ is (√N)^(2−k) times the native weight-k slash by the matrix (0,−1;N,0). Wi
   diamond value at 11 would give 1−11 instead.
 - At level 11 and weight 2, Fricke eigenvalue −1 gives i²·(−1) = +1; for Δ,
   weight 12 and Fricke eigenvalue +1 give i¹² = +1.
-
-## Exact supplier contracts
-
-### From Mathlib
-
-- `ModularForm`, `CuspForm`, `ModularFormClass` and `CuspFormClass` in
-  `Mathlib/NumberTheory/ModularForms/Basic.lean`: slash invariance, holomorphy and boundedness
-  or vanishing at every cusp, together with the complex module structures. These hypotheses
-  are carried by the form type; a raw holomorphic function is not a modular form.
-- `CongruenceSubgroup.Gamma`, `CongruenceSubgroup.Gamma0`, `CongruenceSubgroup.Gamma1`,
-  `UpperHalfPlane.qExpansion`, the Eisenstein series, `CuspForm.discriminant`, and
-  `ModularForm.discriminant_ne_zero`: subgroup, expansion and level-one analytic inputs.
-- `ModularForm.eta` and `ModularForm.eta_ne_zero` in
-  `Mathlib/NumberTheory/ModularForms/DedekindEta.lean`: η(τ)=e^(2πiτ/24)∏(1−qⁿ) and its
-  nonvanishing on ℍ. `ModularForm.discriminant` and `ModularForm.eta_comp_eq_csqrt_I_inv` in
-  `Mathlib/NumberTheory/ModularForms/Discriminant.lean`: Δ is defined as η²⁴, and
-  η(−1/τ)=(√i)⁻¹√τ·η(τ) on ℍ with `Complex.sqrt` the principal root. Neither file states the
-  translation law of η itself or its multiplier at a general element of SL₂(ℤ); §0.2 does.
-  Neither pinned library defines Dedekind sums; §0.2 defines them and proves their reciprocity.
-- `jacobiSym.quadratic_reciprocity`, `jacobiSym.at_neg_one` and `jacobiSym.at_two` in
-  `Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean`: quadratic reciprocity and its two
-  supplements for odd positive denominators, used by the Kronecker form of the eta multiplier.
-- `Complex.cot` in `Mathlib/Analysis/Complex/Trigonometric.lean`: the complex cotangent, for
-  the cotangent form of Dedekind sums and the residue route to their reciprocity in §0.2.
-- `ModularForm.dimension_level_one` and `ModularForm.sturm_bound_levelOne` in
-  `Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean`.
-- `ModularForm.L` in `Mathlib/NumberTheory/ModularForms/LFunction.lean` is the continued
-  L-function. `CuspForm.differentiable_L` requires positive weight and the cusp-form class;
-  the modular-form continuation alone need not be entire.
-- `CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPeriods`
-  in `Mathlib/NumberTheory/ModularForms/Bounds.lean`: for nonnegative integral weight,
-  an arithmetic subgroup, a cusp form and a positive strict period h, the sum of the first M squared coefficient
-  norms is at most C M^k. Use h=1 for Γ₁(N), including k=1.
-- `PeriodPair.weierstrassP`, `PeriodPair.derivWeierstrassP_sq`, `PeriodPair.G`,
-  `PeriodPair.g₂` and `PeriodPair.g₃` in
-  `Mathlib/Analysis/SpecialFunctions/Elliptic/Weierstrass.lean`: the Weierstrass ℘-function
-  of a period pair, its periodicity and meromorphy, and the differential equation
-  ℘′² = 4℘³ − g₂℘ − g₃ with g₂ = 60G₄ and g₃ = 140G₆ as lattice sums. No comparison of
-  these lattice sums with the modular Eisenstein series is supplied; §10D proves it.
-- `WeierstrassCurve.exists_variableChange_of_j_eq` in
-  `Mathlib/AlgebraicGeometry/EllipticCurve/IsomOfJ.lean`: over a separably closed field, two
-  elliptic Weierstrass curves with equal j-invariant differ by a change of variables. The
-  implicit-function, open-mapping and removable-singularity theorems supply the analytic
-  structure used in §10D.
-- `Equiv.Perm.subgroup_eq_top_of_swap_mem` in `Mathlib/GroupTheory/Perm/Cycle/Type.lean`:
-  a subgroup of S_p, p prime, of order divisible by p and containing a transposition is S_p;
-  this is the recognition theorem behind the weight-60 example.
-- `ArithmeticFunction.moebius`, `ArithmeticFunction.sigma`, `Polynomial.dickson`,
-  `LinearMap.trace`, `LinearMap.charpoly`, `IntermediateField` and `NumberField` supply the
-  arithmetic, linear algebra and field carriers used in the acceptance signatures.
-
-### From Tau Ceti
-
-Paths in this list start at `TauCeti/NumberTheory/` unless written in full.
-
-- Character spaces and parity: `modFormCharSpace`, `cuspFormCharSpace`,
-  `TauCeti.char_neg_one_of_modFormCharSpace_ne_bot` in `ModularForms/DiamondOperators.lean`
-  and `ModularForms/Parity.lean`. The spaces are diamond eigenspaces, with the trivial
-  character identified with forms on Γ₀(N); their character decomposition is used throughout.
-- `TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF` and
-  `TauCeti.EisensteinSeries.qExpansion_normalizedCharEisensteinSeriesMF_coeff` in
-  `ModularForms/EisensteinSeries/Normalized.lean`: character series and positive-coefficient
-  divisor sums for k≥3, primitive second character and compatible parity, including level raises.
-  `TauCeti.eisensteinSubspace` in `ModularForms/EisensteinSeries/Subspace.lean` is their span.
-  `TauCeti.EisensteinSeries.isCompl_primitiveEisensteinSubspace_cuspFormSubmodule` in
-  `ModularForms/EisensteinSeries/Primitive.lean` is the lattice-series decomposition for k≥3;
-  identifying its fixed-character part with the character-series span remains a comparison.
-  `TauCeti.EisensteinSeries.correctedE2` in `ModularForms/EisensteinSeries/WeightTwo/Basic.lean`
-  supplies E₂(z)−tE₂(tz), its coefficients and the exceptional zero at t=1.
-- Valence: `TauCeti.ModularForm.valence_formula_weighted` in
-  `ModularForms/LevelOne/ValenceFormula.lean`, and
-  `TauCeti.ModularForm.valence_formula_finiteIndex` in `ModularForms/Norm/Cusps.lean`.
-  The latter uses the full SL₂ index, interior weights 2/|Stab| and cusp translation orbits;
-  §1.1 compares these to geometric cusp orbits and the projective index.
-- `TauCeti.ModularForm.sturm_bound_finiteIndex`,
-  `TauCeti.ModularForm.sturm_bound_finiteIndex_SL2Z`,
-  `TauCeti.ModularForm.eq_of_sturm_bound` in `ModularForms/SturmBound.lean`, and
-  `TauCeti.ModularForm.mvPolynomialEquivModularForms` in `ModularForms/LevelOne/GradedRing.lean`:
-  finite-index coefficient uniqueness and the level-one graded ring ℂ[E₄,E₆].
-- The abstract Hecke convolution and coset API in `HeckeRing/Basic.lean`; the integral
-  rank-n ring, elementary divisors, degree and transpose anti-involution in `HeckeRing/GLn/`.
-  `HeckeRing.GLn.evalHomLocal` in `HeckeRing/GLn/PolynomialRing/Basic.lean` is the canonical
-  polynomial evaluation map. Its rank-one and rank-two surjectivity and the injectivity
-  results in `HeckeRing/GLn/PolynomialRing/Injective.lean` are inputs to the arbitrary-rank target.
-- `HeckeRing.GL2.heckeTNat`, `HeckeRing.GL2.heckeTCuspNat` in
-  `ModularForms/HeckeSlash/Operators.lean`, and the coefficient and recurrence API in
-  `ModularForms/HeckeSlash/Nebentypus/`: the prime-index arithmetic operators. For arbitrary
-  positive n use `HeckeRing.GL2.heckeTCompositeGamma0` in
-  `HeckeRing/GL2/Gamma0/Diagonal/Composite.lean`, acting through
-  `HeckeRing.GL2.heckeRingHomCuspCharSpace` in
-  `ModularForms/HeckeSlash/Nebentypus/Action.lean`; the single diag(1,n) double coset
-  differs from this composite element when n has a square factor.
-  `TauCeti.forall_heckeTCompositeGamma0_eq_coeff_smul_iff` in
-  `ModularForms/HeckeSlash/Nebentypus/CoefficientCriterion.lean`: a form in M_k(N,χ) with a₁=1
-  is an eigenform of every positive-index Tₙ exactly when its coefficients are multiplicative
-  at coprime indices and satisfy the prime recurrence, with χ extended by zero
-  (Diamond–Shurman, Proposition 5.8.5).
-- `TauCeti.cuspFormsOld`, `TauCeti.cuspFormsNew`,
-  `TauCeti.isCompl_cuspFormsOld_cuspFormsNew` in `ModularForms/Newforms/Basic.lean`.
-  Oldforms use only proper divisor levels M ≠ N. These use the native Petersson inner
-  product and its orthogonal-complement API; §3.1 adds fixed-character indexing.
-- `HeckeRing.GL2.Newform` in `ModularForms/Newforms/Newform.lean`,
-  `HeckeRing.GL2.Newform.toEigenform` in `ModularForms/Newforms/FullEigenform.lean`,
-  `HeckeRing.GL2.Newform.basis` in `ModularForms/Newforms/OrthogonalBasis.lean`, and
-  `HeckeRing.GL2.EigenformAwayFromLevel.exists_newform_eigenvalue_eq` in
-  `ModularForms/Newforms/Decomposition.lean`. These supply full eigen-ness, the orthogonal
-  basis and primitive-associate existence; §5.1 strengthens the uniqueness across levels.
-- `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_factorization_eq_one`,
-  `HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_factorization_conductor_eq` and
-  `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt` in
-  `ModularForms/Newforms/BadPrime/Classification.lean`: for p∣N, v=v_p(N) and c=v_p(cond χ),
-  a_p²=χ⁽ᵖ⁾(p)p^(k−2) if v=1 and c=0, |a_p|=p^((k−1)/2) if c=v, and a_p=0 otherwise.
-- `HeckeRing.GL2.Newform.eq_of_forall_notMem_qExpansion_coeff_eq` and
-  `HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq` in
-  `ModularForms/Newforms/StrongMultiplicityOne.lean`: respectively fixed level/character
-  with finite exceptional indices, and divisor-level rigidity with no exceptional good primes.
-- `TauCeti.atkinLehnerGamma1CharCuspRestrict` and
-  `TauCeti.atkinLehnerOperatorGamma1Cusp_mul_left_of_mem_cuspFormCharSpace` in
-  `ModularForms/AtkinLehner/Gamma1.lean`: the Γ₁ slash operator, character transport and
-  the factor χ(d_γ) when W is replaced by γW. `TauCeti.atkinLiMatrix` in
-  `ModularForms/AtkinLehner/Matrix.lean` fixes the Atkin–Li matrix choice.
-  `TauCeti.Nat.ExactDivisor.normalizedAtkinLehnerCuspRepresentation` in
-  `ModularForms/AtkinLehner/Normalized.lean` supplies the normalized Boolean-group action
-  on Γ₀ cusp forms, including involutions and composition.
-  `HeckeRing.GL2.Newform.atkinLehnerSign` in `ModularForms/AtkinLehner/Sign.lean` supplies
-  the ±1 newform signs for trivial character. §6.1 extends the newform comparison to
-  general nebentypus, rather than reconstructing these operators and sign results.
-- `TauCeti.normalizedFrickeOperatorCusp_heckeTCuspNat_of_mem_cuspFormCharSpace`
-  in `ModularForms/Fricke/Hecke.lean` gives 𝒲_N Tₙf = χ(n) Tₙ𝒲_Nf for gcd(n,N)=1.
-  The source and target characters are χ and χ⁻¹.
-- `CuspForm.frickeCompletedL`, `CuspForm.differentiable_frickeCompletedL`,
-  `CuspForm.frickeCompletedL_functional_equation` in
-  `ModularForms/LFunction/FunctionalEquation.lean`: positive weight, arithmetic width-one
-  carriers, cusp forms f and g, and the normalized Fricke-companion equation.
-  `HeckeRing.GL2.Newform.L_eulerProduct_tprod` in `ModularForms/LFunction/EulerProduct.lean`
-  gives all Euler factors, including bad primes, in Re(s) > k/2+1.
-  `HeckeRing.GL2.Newform.analyticRank` and `HeckeRing.GL2.Newform.analyticConductorAt` in
-  `ModularForms/Newforms/AnalyticInvariants.lean` use the continued L-function.
-- `TauCeti.ModularSymbols.periodMap_injective` in
-  `ModularForms/ModularSymbols/Period/Injective.lean` and
-  `TauCeti.ModularSymbols.periodMap_heckeTCuspNat` in
-  `ModularForms/ModularSymbols/Period/Hecke.lean`: the period functional on integral symbols
-  for k = w+2, w ≥ 0, its injectivity and Hecke equivariance by precomposition.
-  No Petersson boundary-cancellation assertion is required for this contract.
-  `TauCeti.heckeTCuspAlgebra` and `TauCeti.heckeTCuspAlgebra_finite` in
-  `ModularForms/HeckeSlash/Finite.lean`: the ℤ-subalgebra of End_ℂ S_k(Γ₁(N)) generated by
-  every positive-index Tₙ, bad indices included and diamonds not, is a finite ℤ-module for
-  k≥2, through the period pairing above. The weight-one integral algebra is built in §8.1.
-- `HeckeRing.GL2.Newform.satakeParameters`, `HeckeRing.GL2.Newform.satakeAngle` and
-  `HeckeRing.GL2.Newform.satakeParameters_eq_exp_satakeAngle` in
-  `ModularForms/Newforms/Satake.lean`: the root multiset, its sum/product and Euler factor;
-  the angle requires a prime, a real coefficient and the explicit Ramanujan bound, while
-  the exponential root formula additionally requires χ(p)=1.
-  `HeckeRing.GL2.Newform.conj` and `HeckeRing.GL2.Newform.qExpansion_conj` in
-  `ModularForms/Newforms/Conjugate.lean` supply complex conjugation and its coefficient
-  identity, including newness and inverse character.
-- `TauCeti.CoefficientField`, `TauCeti.CharacterField`,
-  `TauCeti.CharacterField_le_CoefficientField` in `ModularForms/Newforms/Fields.lean`, and
-  `TauCeti.numberField_CoefficientField` in `ModularForms/Newforms/NumberField.lean`.
-  The last theorem, and newform coefficient integrality there, require k ≥ 2.
-- `TauCeti.ModularForm.eta_eq_exp_mul_tprod` and `TauCeti.ModularForm.eta_neg_one_div_sq` in
-  `ModularForms/DedekindEta.lean`: η as e^(2πiτ/24) times the Euler product on all of ℂ, and
-  the root-free square η(−1/τ)²=−iτη(τ)² on ℍ. `TauCeti.kroneckerSym` in
-  `LegendreSymbol/KroneckerSymbol.lean`: the Kronecker symbol (a/b) at every integer b,
-  including b=2 and b=−1, with `TauCeti.kroneckerSym_mul_left` for products in a.
-- `TauCeti.Contour.classicalResidueTheorem_starConvex` in
-  `TauCeti/Analysis/Contour/StarConvex.lean`: for an open set Ω star-shaped about a point, a
-  finite set S, f holomorphic on Ω∖S and meromorphic at the points of S in Ω, and a closed
-  piecewise-C¹ curve in Ω avoiding S, the integral of f along the curve is 2πi times the sum
-  over S of the winding number times the residue `TauCeti.Contour.residue`. A convex open
-  neighbourhood of a rectangle is star-shaped; §0.2 uses this for the reciprocity law of
-  Dedekind sums.
-- `TauCeti.hurwitzClassNumber` in `HurwitzClassNumber.lean` has H(0)=−1/12,
-  H(3)=1/3, H(4)=1/2. `ModularForms/LevelOne/PeriodPolynomial/` supplies period-polynomial
-  spaces and their dimension count; `ModularForms/LevelOne/TraceFormula/` supplies the
-  determinant-matrix module, explicit element, exchange relations and ambient trace
-  reduction. §11.1 completes the comparison and assembles the classical trace identity.
-
-### From TauCetiRoadmap.FuchsianOrbifolds
-
-Layers 0–4 supply the effective projective action, cusp data with their q-coordinates, and the
-compactified quotient X(Γ) as a compact Riemann surface.
-Layer 5 supplies finite holomorphic maps, degree, divisor pullback and topological
-Riemann–Hurwitz, with no use of analytic Riemann–Roch. Layer 6 supplies X(1) ≃ ℙ¹.
-The local multiplicity, degree and divisor constructions also have native modules
-`TauCeti/Analysis/Complex/RiemannSurface/LocalMultiplicity.lean`, `Degree.lean` and
-`Divisor.lean`; the compactified modular quotient and genus comparison still require the
-stated geometric contracts.
-
-### From TauCetiRoadmap.ModularCurves
-
-Layers 1–2 supply elliptic curves over schemes, Weierstrass models and their variable changes
-(§1C), invariant differentials and isogenies; Layers 3–5 supply level structures, the
-Weierstrass presentation, rigidifying descent (§4C, with the effective descent of sections of
-§0E) and, for N ≥ 4, the fine affine curve Y₁(N) of §5A in Tate normal form, relatively finite
-étale over elliptic curves; §§9A–9B supply the quotient-level moduli and their actions, and
-§9E the coarse j-line. Layer 10 supplies the Tate curve over ℤ[1/N₀]((q)) with its subgroup
-schemes, for the prime level N₀ ≥ 5 of that layer; its coefficient series lie in ℤ[[q]] and do
-not depend on N₀, and §8.0 base-changes the curve from ℤ[1/N₀]((q)) to K((q)), which contains
-1/N₀ because K has characteristic zero, and adds the canonical μ_N-embedding for every N. Over
-characteristic-zero fields, the μ_N-marked moduli used in §8.0 are obtained from these level
-problems by finite étale descent. The ordinary point marking and the μ_N marking are identified
-after choosing a primitive N-th root of unity, not over ℚ without that choice.
-
-### From PolynomialGaloisGroups
-
-Consume its factorization-type input contract and Layer 1, “The recognition theorems”: a
-transitive subgroup of S_p of prime degree p containing a transposition is S_p, which is
-Mathlib's `Equiv.Perm.subgroup_eq_top_of_swap_mem`. No algorithmic construction is imported
-into the modular-forms targets.
-
-## How to read the build
-
-The layer numbers preserve the classical order: character Eisenstein series and geometric
-order conventions precede Hecke extensions, fixed-character old/new bookkeeping and primitive
-uniqueness; partial Atkin–Lehner theory and sharp convergence then feed the arithmetic and orbit
-layers. Layer 10 builds analytic cohomology and exact dimensions from the independent Fuchsian
-geometry, and its §10D proves the uniformisation and algebraicity statements that the
-analytic comparison of §8.0 consumes; that reference, like §9.3's use of §10C, is a proof
-input across layers, not a build-order inversion. Layer 11 uses the integral-period and polynomial inputs for the level-one trace
-formula. Each Needs list names the statement's carriers and one proof route; another proof
-may use different inputs. `Suggested.lean` contains only the remaining statable headlines.
-
-Citations of the earlier layer labels resolve as follows; §§10A–10C keep the topics of the
-earlier Layer 10, with the parts now supplied by Mathlib and Tau Ceti listed above.
-
-| Earlier label | Where the content is now |
-|---|---|
-| Layer 0, diamond operators and character spaces | Tau Ceti character spaces and parity, above; Layer 0 now holds §§0.1–0.2 |
-| Layer 1, valence formula at level one and general level | Tau Ceti valence formulas, above; §1.1 |
-| Layer 2, Hecke ring and Hecke operators | Tau Ceti Hecke rings and operators, above; §§2.1–2.2 |
-| Layer 3, Petersson product and old/new spaces | Tau Ceti old and new spaces, above; §3.1 |
-| Layer 4, newforms, full eigen-ness, bad-prime coefficients, conductor | Tau Ceti newforms, full eigen-ness and bad-prime classification, above; §4.1 |
-| Layer 5, strong multiplicity one and the eigenform characterization | Tau Ceti fixed-level strong multiplicity one, newform basis and coefficient criterion, above; §5.1 |
-| Layer 6, Atkin–Lehner and Fricke operators | Tau Ceti Atkin–Lehner and Fricke operators, above; §6.1 |
-| Layer 7, L-functions, continuation, functional equation, analytic rank | Mathlib `ModularForm.L` with its continuation, Tau Ceti Euler product, Fricke functional equation, analytic rank and conductor, above; the sign in Conventions and the pseudo-eigenvalues of §6.1; §7.1 |
-| Layer 8, modular symbols, integral Hecke algebra and coefficient fields | Tau Ceti period map, `TauCeti.heckeTCuspAlgebra` with its finiteness, coefficient fields and integrality, all for k≥2, above; weight one in §8.1; §8.0 |
-| Layer 8W, the weight-one lattice by the Deligne–Serre route | §8.1 |
-| Layer 8G, Galois stability, character field, rationality | §8.2; the character field is Tau Ceti's |
-| Layer 9, LMFDB invariants | Tau Ceti Satake parameters, above; Hecke characteristic polynomials in §8.2; §§9.1–9.3 |
-| Layer 10, Sturm bound | `TauCeti.ModularForm.eq_of_sturm_bound`, above |
-| Layer 11, Eichler–Selberg trace formula | Tau Ceti Hurwitz class numbers and trace-reduction modules, above; §11.1 |
-| Worked examples, target η²⁴=Δ | §0.2; Δ=η²⁴ is Mathlib's definition |
 
 ## Layer 0: character Eisenstein series
 
@@ -823,12 +598,30 @@ requires cusp forms on both sides of the companion equation.
 For N≥1, k≥1 and a characteristic-zero field K, define an arithmetic modular form
 on Γ₁(N) as a rule on elliptic families E over K-algebras with an embedding
 α:μ_N↪E[N], taking values in the k-th tensor power of the invariant-differential line
-ω_E=e*Ω¹_(E/A), compatible with isomorphisms and every base change of K-algebras.
+ω_E of ModularCurves §1.3, constructed by gluing its Weierstrass differential lines, compatible with isomorphisms and every base change of K-algebras.
 Impose holomorphy at every cusp; its arithmetic meaning is the absence of negative
 powers in every Tate expansion after adjoining the required roots of unity and cusp
 parameter. The cusp subspace additionally has constant term zero in every such
 expansion. Denote these spaces by M_k^arith(N,K) and S_k^arith(N,K)
 (Deligne–Serre §2.1, p.510, including its Laurent-expansion formulation).
+
+**Fine-moduli section contract.** For N ≥ 4 use the multiplicatively marked fine curve
+Y_μ(N) of ModularCurves §5.1a, with its universal elliptic curve π_μ and differential line
+ω_μ=ω_(E_μ/Y_μ(N)) constructed in ModularCurves §1.3. Evaluation on the universal family and pullback to classified
+families give inverse K-linear maps between the rules above before imposing cusp conditions
+and H⁰(Y_μ(N)_K, ω_μ^⊗k), compatible with every extension of characteristic-zero fields.
+Under these maps, M_k^arith(N,K) is the subspace whose Tate expansions at every cusp have
+no negative powers, and S_k^arith(N,K) additionally has zero constant term at every cusp.
+Unrestricted sections on the open curve need not be holomorphic at the cusps. For N ≤ 3
+use the auxiliary-level descent below, retaining stabilizers, rather than asserting that
+a differential line descends to the coarse curve.
+
+This is an algebraic identification by the fine representing property; it does
+not require complex uniformisation. Its supplier is ModularCurves §5.1a. The analytic
+comparison then uses §10D on this same μ-marked curve and its universal differential line.
+The Atkin–Lehner isomorphism Y₁(N) ≅ Y_μ(N) changes the universal elliptic curve by a
+quotient isogeny and acts on the standard complex parameters by z ↦ −1/(Nz); under the quotient-isogeny pullback, its analytic section formula is
+`(W_N^*s)^an(z)=(−z)^(−k)s^an(−1/(Nz))`, as proved in §10D.
 
 Take the Tate curve over ℤ[1/N₀]((q)) with its subgroup schemes from ModularCurves Layer 10,
 for the prime level N₀ ≥ 5 of that layer, and base-change it from ℤ[1/N₀]((q)) to K((q)),
@@ -853,16 +646,17 @@ operators in the arithmetic normalization (Deligne–Serre §§2.2–2.5, pp.510
 especially equations (2.4.1)–(2.4.2) and (2.5.1); deligne-serre lines 168–194).
 
 The map is evaluation on the family E_z. For N ≥ 4 a rule is the pullback of its value on
-the universal family over the fine curve Y₁(N), so its avatar is holomorphic along the
+the universal family over the fine curve Y_μ(N), so its avatar is holomorphic along the
 uniformisation of §10D and modular because the isomorphism (E_z, α_z) ≅ (E_(γz), α_(γz)) of
 §10D rescales du by (cz+d)⁻¹; holomorphy at every cusp is the all-cusp Laurent criterion
 read through the complex Tate curve of §10D. Injectivity is Tate expansion. Surjectivity is
 the algebraicity theorem of §10D: an analytic form is the avatar of a rational section of
-ω^k over Y₁(N) that is regular at every point and holomorphic in every Tate expansion, hence
+ω_μ^k over Y_μ(N) that is regular at every point and holomorphic in every Tate expansion, hence
 of a rule holomorphic at the cusps. For N ≤ 3 choose an auxiliary level M ≥ 4 coprime to N
 (M = 4 for N = 1 or 3, M = 5 for N = 2). Then Γ₁(N) ∩ Γ₁(M) = Γ₁(NM), a rule on Γ₁(N) is a
 rule on Γ₁(NM) whose two pullbacks to the moduli of (E, α_N, α_M, α′_M) agree (the
-simultaneous-structure moduli of ModularCurves §4C, relatively finite étale by §5A, with the
+simultaneous-structure moduli of ModularCurves §4C, relatively finite étale by
+§5.1a item 1 for the multiplicative problems, with the
 effective descent of sections of §0E), and an analytic form on Γ₁(N) is a form
 on Γ₁(NM) fixed by the slash action of Γ₁(N); the comparison at level NM restricts to these
 two descent conditions, which correspond under it.
@@ -910,7 +704,8 @@ The arithmetic-form API includes:
 - At N = 2 the auxiliary level is 5, not 4: Γ₁(2) ∩ Γ₁(4) = Γ₁(4) is not Γ₁(2M) for a
   level M coprime to 2, and the descent condition would not be a condition on a μ₁₀-structure.
 
-*Needs:* ModularCurves Layers 1–5 and §§9A–9B for elliptic families, level moduli,
+*Needs:* ModularCurves Layers 1–5, especially §5.1a for Y_μ(N), its universal family and
+differential line, and §§9A–9B for elliptic families, level moduli,
 isogenies and descent, §4C and §0E for the auxiliary-level descent, and Layer 10 for the
 Tate curve over ℤ[1/N₀]((q)); §10D for the uniformisation, the complex Tate curve and the
 algebraicity of holomorphic sections; Mathlib differential, tensor and power-series carriers;
@@ -1046,6 +841,37 @@ embedding into ℂ is not assumed to preserve a real angle.
 - The zero function is real but is not a newform, since its first coefficient is 0≠1.
 
 *Needs:* native newforms and coefficient fields; §8.2; Mathlib polynomial roots and real cosine.
+
+#### Real Fourier expansions and self-duality of modular forms
+
+For a holomorphic modular form $f$ of integral weight $k$ on a subgroup $\Gamma$ of $\mathrm{GL}_2(\mathbb R)$, put
+$f^\rho(z)=\overline{f(-\bar z)}$. Call $f$ fixed if $f^\rho=f$ as functions on the upper
+half-plane. This comparison makes sense even when reflection changes the group. Prove that
+restriction to a subgroup preserves and reflects the condition, and that on normalized
+newforms it agrees with literal self-duality above. For a nonzero form of nebentypus
+$\chi$ on $\Gamma_1(N)$, fixedness forces $\chi=\chi^{-1}$.
+
+- **Fourier criterion.** For each positive strict period $h$ at infinity, prove that $f$ is
+  fixed exactly when every coefficient of its expansion in $q_h=\exp(2\pi i z/h)$ is real,
+  including the constant term. Equivalently, the expansion comes from a real power series.
+  Rankin (p. 257) calls the fixed forms at full level *real modular forms*. Booker uses
+  *self-dual* for real-coefficient cusp forms in the new subspace (abstract and Theorem 1.1).
+- **Sturm criterion.** Suppose $J=\mathrm{diag}(-1,1)$ normalizes $\Gamma$, its strict
+  periods are discrete, and $d=[\mathrm{SL}_2(\mathbb Z):\mathrm{SL}_2(\mathbb Z)\cap\Gamma]$
+  is finite. In the expansion at the strict width of infinity, prove that fixedness is
+  equivalent to reality of the coefficients with $0\le n\le\lfloor\max(0,kd)/12\rfloor$.
+  Apply the bound in `ModularForms/SturmBound.lean` to $f$ and $f^\rho$ at the same level.
+  At $\Gamma_1(N)$ use the period-one expansion (Sturm 1987 for the classical bound).
+- **Imaginary-axis criterion.** At every level, prove that $f$ is fixed exactly when
+  $f(iy)\in\mathbb R$ for every $y>0$. Indeed $f^\rho(iy)=\overline{f(iy)}$, and equality
+  on the positive imaginary axis determines a holomorphic function on the upper half-plane
+  by the [identity theorem](https://assets.press.princeton.edu/chapters/s02_7563.pdf#page=22)
+  (Stein–Shakarchi, *Complex Analysis*, Ch. 2, Theorem 4.8).
+
+**Checks.** At full level the normalized Eisenstein series $E_k$ is fixed for every even
+$k\ge4$. The constant terms of $E_4$ and $iE_4$ are $1$ and $i$, respectively, so the
+weight-four Sturm test distinguishes them at $n=0$. In weight twelve $i\Delta$ has
+$a_0=0$ and $a_1=i$, so the upper endpoint $n=1$ is needed.
 
 ### 9.2 Character twists and inner twists
 
@@ -1338,63 +1164,129 @@ milne-mf lines 1946–1975 and 2165–2175).
 
 Prove the moduli bijection: for N ≥ 1, z ↦ (E_z, α_z) with α_z(exp(2πi/N)) = 1/N induces a
 bijection from Γ₁(N)\ℍ to the isomorphism classes of pairs (E, α) over ℂ, E an elliptic
-curve and α: μ_N ↪ E[N], the μ_N-marked structure of ModularCurves Layer 3 over ℂ, which the
+curve and α: μ_N ↪ E[N], the multiplicative level problem of ModularCurves §5.1a over ℂ, which the
 choice exp(2πi/N) identifies with a point of exact order N. Indeed an isomorphism
 (E_z, α_z) ≅ (E_(z′), α_(z′)) is u ↦ αu with αΛ_z = Λ_(z′), which forces z′ = γz for some
 γ = (a, b; c, d) ∈ SL₂(ℤ) and α = (cz+d)⁻¹, and then α·(1/N) ≡ 1/N modulo Λ_(z′) exactly when
 c ≡ 0 and d ≡ 1 modulo N (Milne, Lemma 8.7, for the full-level pattern; milne-mf lines
 5157–5162; Diamond–Shurman, Theorem 1.5.1).
 
-Prove the Riemann-surface structure of the fine curve for N ≥ 4: give the ℂ-points of the
-smooth affine plane model of Y₁(N) of ModularCurves §5A the complex structure whose chart at
-each point is supplied by the implicit function theorem (smoothness supplies a nonvanishing
-partial derivative), so that regular functions are holomorphic and an algebraic uniformizer
+Prove the Riemann-surface structure of Y_μ(N)(ℂ) for N ≥ 4. Use the smooth affine plane
+presentation pulled back from the Tate-normal-form curve Y₁(N) by the algebraic
+same-curve isomorphism v_ζ : (E,α) ↦ (E,α(ζ)), with ζ=exp(2πi/N). The implicit function theorem supplies a chart at each point, since smoothness gives
+a nonvanishing partial derivative. Prove that regular functions are holomorphic and an algebraic uniformizer
 at a ℂ-point is an analytic coordinate there. Prove that the division values
 z ↦ ℘(x+yz; Λ_z) and z ↦ ℘′(x+yz; Λ_z) are holomorphic on ℍ for fixed rational (x,y) ∉ ℤ²,
 by the locally uniform convergence of the lattice sums in z (as for the Eisenstein series:
-Milne, Proposition 3.10). The Tate normal form of (E_z, 1/N) has coefficients that are
+Milne, Proposition 3.10). Over ℂ, the same-curve map
+v_ζ : Y_μ(N) ≅ Y₁(N), (E,α) ↦ (E,α(ζ)), for ζ = exp(2πi/N), is algebraic by the
+representing properties. The Tate normal form of (E_z, 1/N) has coefficients that are
 rational functions of g₂(Λ_z), g₃(Λ_z) and the division values at 1/N, hence holomorphic,
-and z ↦ that point is a holomorphic map ℍ → Y₁(N)(ℂ) which factors through Γ₁(N)\ℍ and is bijective there
-by the moduli bijection and the universal property of §5A. A bijective holomorphic map of
+so the point-marked map ℍ → Y₁(N)(ℂ) is holomorphic. Composing with v_ζ⁻¹ gives the
+μ-marked map ℍ → Y_μ(N)(ℂ), which factors through Γ₁(N)\ℍ and is bijective there
+by the moduli bijection and the universal property of ModularCurves §5.1a. A bijective holomorphic map of
 Riemann surfaces is biholomorphic (the open mapping theorem, and the nonvanishing derivative
-of an injective holomorphic function), so Γ₁(N)\ℍ ≅ Y₁(N)(ℂ) as Riemann surfaces, and the
-analytic order of a regular function at a point equals its algebraic order.
+of an injective holomorphic function), so both u₁ : Γ₁(N)\ℍ ≅ Y₁(N)(ℂ) and
+u_μ=v_ζ⁻¹∘u₁ : Γ₁(N)\ℍ ≅ Y_μ(N)(ℂ) are biholomorphisms. The analytic order
+of a regular function equals its algebraic order. Every isomorphism of these ℂ-schemes,
+including W_N, is biholomorphic, since regular maps are holomorphic in these charts.
+
+For finite full-level comparisons use ModularCurves Convention 5 and §§5.2, 6.2:
+the frame F_z=(z/N,1/N)ᵗ has point projection Q and multiplicative projection
+α(e_N(P,Q))=Q. Thus these projections are u₁(z) and u_μ(z), on the same E_z
+with differential du. The pairing value used here is a target of the independent
+calibration below. No adelic comparison is required for this finite-level statement.
 
 Prove the complex Tate curve: for z ∈ ℍ, u ↦ t = exp(2πiu) induces E_z ≅ ℂˣ/q^ℤ, and the
 Tate curve of ModularCurves Layer 10, base-changed to ℂ((q)) and evaluated at q, whose
 coefficient series converge for |q| < 1, is isomorphic to E_Λ at Λ = Λ_z through (2πi)⁻²℘(u; Λ_z) − 1/12 = X_Tate(t), with
 dt/t = 2πi du and the canonical μ_N ⊂ ℂˣ corresponding to α_z (Silverman, Advanced Topics,
-Theorem V.1.1; deligne-serre lines 168–194). Consequently the Tate expansion of a rule of
+Theorem V.1.1; deligne-serre lines 168–194).
+
+**Elliptic function fields and lattice isogenies.** Prove that the field of
+Λ-periodic meromorphic functions is ℂ(℘,℘′), identified with the function
+field of E_Λ by the Weierstrass equation. Decompose an elliptic function into
+its even and odd parts: the even part is rational in ℘ (whose quotient by ±1
+has degree two), and the odd part divided by ℘′ is even. Prove that analytic
+orders are the corresponding valuations and that translation and [N] match
+the algebraic maps. For Λ⊂Λ′ of finite index n, use this function-field
+comparison and AlgebraicCurves §12C’s function-field/morphism correspondence for
+smooth projective curves to algebraize the identity-induced torus map.
+Prove it preserves zero and the group law by equality on complex points,
+so it is an isogeny
+E_Λ→E_(Λ′) with kernel Λ′/Λ. Its quotient property is ModularCurves §2.2's,
+and the dual is induced by u↦nu, since both composites are [n]. These are
+targets here preceding the theta calibration and W_N comparison. They require
+no analytification functor or ModularCurvesPartII theorem.
+
+**Independent torsion and pairing calibration.** On this same Tate family,
+construct the full frame `(q^(1/N),ζ_N)ᵗ` after adjoining q^(1/N) and ζ_N,
+and identify it with `(z/N,1/N)ᵗ` under t=exp(2πiu), for every positive N.
+Prove its Weil pairing is ζ_N directly from the equation-level normalization of
+ModularCurves §2.5. One proof uses the convergent theta product
+`θ(t)=∏_{m≥0}(1−q^m t)∏_{m≥1}(1−q^m/t)`, with `θ(qt)=−t⁻¹θ(t)`.
+Establish convergence on compacta away from poles and its zero divisor. For
+`T=ζ_N`, the q-periodic meromorphic function
+`g_T(t)=θ(t^N/ζ_N)/θ(t^N)` has divisor `[N]^*(T)−[N]^*(1)` and
+`g_T(q^(1/N)t)/g_T(t)=ζ_N`. The elliptic function-field comparison and
+`e_N(S,T)=τ_S^*g_T/g_T` then give
+`e_N(q^(1/N),ζ_N)=e_N(z/N,1/N)=ζ_N`; alternation gives the reversed value ζ_N⁻¹.
+This is a target here, independent of ModularCurvesPartII §1.5 and of the
+rules-to-sections comparison of §8.0; those downstream comparisons may reuse it.
+
+Write u₁(z)=(E_z,1/N) and u_μ(z)=(E_z,α_z) with α_z(ζ_N)=1/N.
+Prove the normalization contract for ModularCurves §5.1a's quotient-isogeny
+isomorphism: `W_N∘u₁=u_μ∘w_N`, `w_Nz=−1/(Nz)`. For the quotient of
+`(E_z,1/N)`, the marking has `α(ζ_N)=−z/N` on lattice `(1/N)ℤ+zℤ`.
+The required marked isomorphism is `u↦−u/z`, sending this generator to 1/N;
+its differential pullback is `du↦−z⁻¹du`, hence `(−z⁻¹)^k` on ω_μ^⊗k.
+With W_N^*ω_μ≅ω₁ defined by the quotient-isogeny pullback, prove
+`(W_N^*s)^an(z)=(−z)^(−k)s^an(−1/(Nz))`.
+Prove this specified family-and-differential identity, not merely equality of
+points of the fine curve. It uses the independent pairing calculation above.
+The same-curve map v_ζ instead satisfies `v_ζ∘u_μ=u₁` and preserves du.
+
+Consequently the Tate expansion of a rule of
 §8.0 at the standard cusp is the q-expansion of its analytic avatar, coefficient by
-coefficient, and the expansion at the level structure ζ ↦ ζ^d q^(c/N), for γ = (a, b; c, d) in
-SL₂(ℤ), is the expansion of f|_kγ at the cusp γ(∞). In particular regular functions on Y₁(N)
+coefficient. The full Tate frame is `(q^(1/N),ζ_N)ᵗ`, of pairing `ζ_N`; its
+multiplicative projection is the canonical inclusion of μ_N. Classical left γ
+replaces the retained second generator by `Q′=cP+dQ`, hence by `ζ_N^d q^(c/N)`
+on the Tate curve. Since det γ=1, e_N(P′,Q′)=ζ_N, so the multiplicative
+projection satisfies α′(ζ_N)=Q′. This gives the level marking, with differential dt/t. The expansion at the level structure ζ ↦ ζ^d q^(c/N), for γ = (a, b; c, d) in
+SL₂(ℤ), is the expansion of f|_kγ at the cusp γ(∞). In particular regular functions on Y_μ(N)
 are meromorphic at every cusp of the compact Riemann surface X₁(N)^an = Γ₁(N)\ℍ* of
 FuchsianOrbifolds Layer 4, whose cusp coordinates are the parameters q^(1/w).
 
-Prove algebraicity for N ≥ 4: the field of meromorphic functions on X₁(N)^an is ℂ(Y₁(N)),
+Prove algebraicity for N ≥ 4: the field of meromorphic functions on X₁(N)^an is ℂ(Y_μ(N)),
 inside the Γ₁(N)-invariant meromorphic functions on ℍ. Regular functions are meromorphic on
 X₁(N)^an by the previous paragraphs. Conversely j has analytic degree d = [PSL₂(ℤ):Γ̄₁(N)] on
 X₁(N)^an (§10A); a meromorphic function on a compact Riemann surface carrying a degree-d map
 to ℙ¹ is algebraic of degree at most d over the pulled-back field, by the elementary
-symmetric functions of its values on fibres (Forster, §8); and ℂ(Y₁(N)) has degree at least
+symmetric functions of its values on fibres (Forster, §8); and ℂ(Y_μ(N)) has degree at least
 d over ℂ(j), because the regular functions of an affine scheme of finite type separate the d
 points of a fibre over which j is unramified, and continue to separate the nearby fibres. So
 the degree of the meromorphic function field over ℂ(j) is at most d and at least the degree of
-ℂ(Y₁(N)), which forces equality. Then, for every integer k, let s be a nonzero rational section
-of ω over Y₁(N); its avatar s^an is a meromorphic function on ℍ with s^an(γz) = (cz+d)s^an(z),
-because ω restricted to E_z is spanned by du and the isomorphism E_z → E_(γz), u ↦ u/(cz+d),
+ℂ(Y_μ(N)), which forces equality. Then, for every integer k, let s be a nonzero rational section
+of ω_μ over Y_μ(N); its avatar s^an is a meromorphic function on ℍ with s^an(γz) = (cz+d)s^an(z),
+because ω_μ restricted to E_z is spanned by du and the isomorphism E_z → E_(γz), u ↦ u/(cz+d),
 pulls du back to (cz+d)⁻¹du. For f in the native M_k(Γ₁(N)), the quotient f/(s^an)^k is a
 Γ₁(N)-invariant meromorphic function, meromorphic at every cusp, hence a rational function
-φ, and f = φ·(s^an)^k is the avatar of the rational section φs^k of ω^k, regular at each
-ℂ-point of Y₁(N) by the order comparison and holomorphic in every Tate expansion by the cusp
+φ, and f = φ·(s^an)^k is the avatar of the rational section φs^k of ω_μ^k, regular at each
+ℂ-point of Y_μ(N) by the order comparison and holomorphic in every Tate expansion by the cusp
 comparison. This is the surjectivity input of §8.0, which extends it to N ≤ 3 through the
 auxiliary level.
 
 No analytification functor on complex schemes, no comparison for arbitrary coherent sheaves and
-no compactified algebraic curve X₁(N) is constructed: the cusps enter only through the complex
+neither an algebraic compactification of Y₁(N) nor of Y_μ(N) is constructed: the cusps enter only through the complex
 Tate curve and the Fuchsian compactification.
 
 The comparison API includes:
+
+- The elliptic-function-field isomorphism and its valuation compatibility.
+- The algebraic isogeny for every finite-index lattice inclusion, its kernel,
+  quotient property and dual.
+- The full Tate-frame calibration e_N(q^(1/N),ζ_N)=ζ_N and the marked W_N
+  family and differential formulas.
 
 - The lattice–modular comparison for every even weight at least four, with the constants
   2ζ(2m), and homogeneity g₂(αΛ) = α⁻⁴g₂(Λ), g₃(αΛ) = α⁻⁶g₃(Λ).
@@ -1403,12 +1295,20 @@ The comparison API includes:
 - Naturality of the moduli bijection for the inclusions Γ₁(NM) ⊂ Γ₁(N), which forget the
   auxiliary marking, and for the diamond action: ⟨d⟩ acts on pairs by precomposing α with
   multiplication by d on μ_N.
-- Under the biholomorphism the pullback of ω along ℍ → Y₁(N)(ℂ) is trivialized by du, and the
-  transition (cz+d)⁻¹ identifies ω^an with the weight-one automorphy line bundle of §10C.
+- Under the biholomorphism the pullback of ω_μ along ℍ → Y_μ(N)(ℂ) is trivialized by du, and the
+  transition (cz+d)⁻¹ identifies ω_μ^an with the weight-one automorphy line bundle of §10C.
 - Equality of algebraic and analytic orders of rational sections at ℂ-points, and of the
   Tate order in q^(1/w) with the analytic order at each cusp.
 
 **Checks.**
+- In the theta calibration at N=3, g_T(q^(1/3)t)/g_T(t)=ζ₃;
+  exchanging its ratio gives ζ₃⁻¹, a different value. For S=T the ratio is 1.
+- At N=5, z=i, W₅(E_i,1/5) has marking ζ₅↦−i/5 on the quotient.
+  The marked isomorphism u↦iu carries it to 1/5 on E_(i/5), and
+  `(W₅^*s)^an(i)=i^k s^an(i/5)`. Opposite pairing sign changes this by (−1)^k.
+- For the same-curve map, v_ζ∘⟨a⟩_μ=⟨a⟩₁∘v_ζ; for the quotient-isogeny map,
+  W_N∘⟨a⟩₁=⟨a⁻¹⟩_μ∘W_N. At N=7, a=2, the latter diamond is ⟨4⟩,
+  which differs from ⟨2⟩ even on the curve since 2 is not congruent to ±4 modulo 7.
 - With g₂ = (4π⁴/3)E₄ and g₃ = (8π⁶/27)E₆, 1728g₂³/(g₂³ − 27g₃²) = 1728·64/(27·4096)·E₄³/Δ
   = E₄³/Δ, since 1728·64 = 27·4096 = 110592. Taking g₂ = 60E₄ and g₃ = 140E₆ without the
   zeta constants gives a function with constant term 1728·216000/(216000 − 529200) at the
@@ -1420,7 +1320,7 @@ The comparison API includes:
   matching −I ∈ Γ₁(N) exactly for N ≤ 2. At N = 3 and z₀ = 1/2 + i√3/6, the fixed point of
   (1, −1; 3, −2) ∈ Γ₁(3), multiplication by ρ = exp(2πi/3) fixes 1/3 because
   (ρ − 1)/3 = z₀ − 1 ∈ Λ_(z₀); so (E_(z₀), 1/3) has an automorphism of order 3, and the fine
-  threshold N ≥ 4 of §5A is sharp.
+  threshold N ≥ 4 of ModularCurves §§5.1–5.1a is sharp.
 - For γ ∈ Γ₀(N) with lower-right entry d, the point (cz+d)/N is congruent to d/N modulo Λ_z,
   so the diamond ⟨d⟩ is α ↦ α∘[d]; for γ = S the point is z/N, the Tate point q^(1/N), and the
   expansion of f|S at the cusp 0 is a series in q^(1/N), the width of that cusp for Γ₁(N).
@@ -1433,14 +1333,20 @@ The comparison API includes:
   multiplying back by s⁴ returns a section regular at P. Equality of algebraic and analytic
   orders is what excludes a spurious pole there.
 
-*Needs:* §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
-coordinates and X₁(N)^an; ModularCurves §§1C, 3N, 5A, 4C, 0E and 9E and Layer 10 for variable
-changes, level structures, the fine curve, descent, the coarse j-line and the Tate curve;
+*Needs:* AlgebraicCurves §12C for the function-field/morphism correspondence for
+smooth projective curves; §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
+coordinates and X₁(N)^an; ModularCurves §§1.3, 2.2–2.5, 3.2, 5.1–5.2, 6.1–6.2,
+Layers 4C, 0E, 9E and 10 for variable changes, differentials, the algebraic Weil
+pairing, point and multiplicative level structures, both fine curves, finite frame
+quotients, descent, the coarse j-line and the Tate curve;
 Mathlib ℘, the lattice sums, the j-invariant isomorphism theorem, the Eisenstein series, and
 the implicit-function, open-mapping and removable-singularity theorems. The lattice–modular
 comparison, the uniformisation, the moduli bijection, the Riemann-surface structure, the
-complex Tate curve and the function-field equality are targets of this subsection, in that
-order.
+complex Tate curve, the elliptic function field and lattice-isogeny comparison, its full torsion frame after adjoining ζ_N and q^(1/N),
+the independent theta-product pairing calibration, the marked W_N family and differential
+comparison, and the function-field equality are targets of this subsection, in that order.
+The finite frame and projection conventions are those of ModularCurves Convention 5;
+the analytic and Tate pairing values are proved here without ModularCurvesPartII.
 
 ### Examples
 
@@ -1450,6 +1356,9 @@ The constants 2ζ(4) and 2ζ(6) with the identity 1728·64 = 27·4096, and the o
 automorphism at level 3, test the lattice–modular comparison and the fineness threshold.
 
 ### Dependencies
+
+AlgebraicCurves §12C supplies the function-field/morphism anti-equivalence
+used in §10D to construct the lattice-inclusion isogeny.
 
 The geometric chain is independent of primitive-associate uniqueness until the newspace
 identity. The topological genus and its comparison must not be proved from the dimension
@@ -1582,6 +1491,296 @@ level-one modular form with the displayed construction provided coefficients 0 t
 match. This conditional uniqueness theorem does not by itself prove newness, irreducibility
 or the Galois-group assertion (leanbridge lines 39–45 and 698–718).
 
+## Scope and ownership
+
+This is the classical modular-forms roadmap. It owns the extensions in the layers above;
+its foundations are supplied by the pinned libraries, rather than reconstructed. In particular,
+Tau Ceti supplies the character spaces, Petersson product, old/new spaces, normalized newforms,
+fixed-level strong multiplicity one, the coefficient field in weight at least two,
+character Eisenstein series in weight at least three, the corrected weight-two E₂,
+Atkin–Lehner character transport and the trivial-character sign theory, Satake parameters
+and conditional angles, complex conjugation of newforms, the Fricke
+functional equation, the level-one graded ring, and the full-index valence formula.
+Mathlib supplies the continued modular-form L-function. The exact contracts follow below.
+
+This roadmap owns the transformation of Mathlib's Dedekind eta function under SL₂(ℤ):
+the translation law, the principal-root inversion law, the multiplier at every element
+with its Dedekind-sum and Kronecker-symbol values, the reciprocity law of Dedekind sums, and
+the eta-quotient criterion with its cusp orders (§0.2). Mathlib supplies η, Δ defined as η²⁴,
+and the inversion law in another root normalization. HalfIntegralWeightModularForms §3.3 (the
+Dedekind-sum value, the reciprocity law and the Kronecker form) and §3.4 (the cusp orders of
+eta quotients) plan the same objects under the same normalization: its ν_η is the ε of §0.2,
+as 2πi((a+d)/(24c) − s(d,c)/2 − 1/8) = πi((a+d)/(12c) − s(d,c) − 1/4). It consumes Layers
+0–10 of this roadmap, so it takes these from §0.2 and keeps the packaging of ν_η
+as a multiplier system of weight 1/2 and the half-integral-weight eta-quotient character,
+measured against the theta multiplier; nothing of it is cited here.
+
+FuchsianOrbifolds Layers 3–6 own cusp charts, compactification, compact-surface degree theory
+and the level-one sphere identification. Ownership of the normalized level-one j-function
+(j = E₄³/Δ, j − 1728 = E₆²/Δ, its modular invariance, q-expansion and exact elliptic orders)
+moves from this roadmap to FuchsianOrbifolds Layer 6, which is to construct j from Mathlib's
+E₄, E₆ and Δ; this roadmap supplies no j-input module and consumes only the resulting
+identification X(1) ≃ ℙ¹, in §10A and §10D. The generic analytic cohomology and Riemann–Roch chain of §10B remains here; algebraic
+Riemann–Roch is a different theory and is not substituted for the analytic comparison.
+
+PolynomialGaloisGroups, “What this roadmap consumes from the Number Field Arithmetic roadmap”
+and Layer 1, “The recognition theorems”, own the factorization-to-cycle-type interface and
+permutation-group recognition.
+The weight-60 example uses those mathematical results. No solvability decision procedure or
+certificate checker belongs here. Noncongruence forms, half-integral weights, Galois
+representations of newforms, and general-level trace formulas belong to their separate
+roadmaps; none is a prerequisite for the classical targets above.
+
+The characteristic-zero arithmetic comparison in §8.0 and rational descent in §8.1
+belong to this roadmap's coefficient theory. ModularCurves Layers 1–5, 9 and 10 supply the
+elliptic families, level moduli, descent formalism and the Tate curve; §8.0 constructs the
+arithmetic modular-form laws, their all-cusp Laurent criterion and their analytic comparison.
+The scheme–analytic comparison on which that analytic comparison rests is owned here, in
+§10D: the uniformisation of the complex level moduli by Γ₁(N)\ℍ, the Riemann-surface
+structure of the ℂ-points of the fine curve Y_μ(N), the complex Tate curve at the cusps and
+the algebraicity of holomorphic sections of the powers of ω. It is stated for these affine
+level curves and this line bundle only, with no analytification functor and no coherent
+GAGA for arbitrary complex schemes. ModularCurves lists the uniformisation of its twisted
+curve among its external contracts and AlgebraicCurves leaves the compact-Riemann-surface
+comparison to a GAGA development; neither supplies the comparison used here.
+ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8 and 7.1 and EllipticPeriods §2.4 plan the
+same objects under the same conventions (the Weierstrass curve with a₄ = −g₂/4 and
+a₆ = −g₃/4, the point marking 1/N and multiplicative marking α_z(ζ_N)=1/N,
+the full frame (z/N,1/N)ᵗ, the finite actions of ModularCurves Convention 5,
+the differential 2πi du = dt/t and the multiplier (cz+d)⁻¹). Its levelGamma1Mu
+is Y_μ(N), and levelGamma1 is point-marked Y₁(N), under the quotient dictionary
+of ModularCurvesPartII §§3.8–3.9, 3.14;
+ModularCurvesPartII consumes Layers 2–8 and 10A–10C of this roadmap and EllipticPeriods
+consumes ModularCurvesPartII, so both take the lattice uniformisation, the lattice–modular
+comparison, the moduli bijection, the complex Tate curve and the automorphy of ω from §10D,
+and nothing of either is cited here. Integral
+geometric modular forms and characteristic-p operations belong to
+AlgebraicModularFormsAndSerreWeights Layers 1–3, which consume this rational theory.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `ModularForm`, `CuspForm`, `ModularFormClass` and `CuspFormClass` in
+  `Mathlib/NumberTheory/ModularForms/Basic.lean`: slash invariance, holomorphy and boundedness
+  or vanishing at every cusp, together with the complex module structures. These hypotheses
+  are carried by the form type; a raw holomorphic function is not a modular form.
+- `CongruenceSubgroup.Gamma`, `CongruenceSubgroup.Gamma0`, `CongruenceSubgroup.Gamma1`,
+  `UpperHalfPlane.qExpansion`, the Eisenstein series, `CuspForm.discriminant`, and
+  `ModularForm.discriminant_ne_zero`: subgroup, expansion and level-one analytic inputs.
+- `ModularForm.eta` and `ModularForm.eta_ne_zero` in
+  `Mathlib/NumberTheory/ModularForms/DedekindEta.lean`: η(τ)=e^(2πiτ/24)∏(1−qⁿ) and its
+  nonvanishing on ℍ. `ModularForm.discriminant` and `ModularForm.eta_comp_eq_csqrt_I_inv` in
+  `Mathlib/NumberTheory/ModularForms/Discriminant.lean`: Δ is defined as η²⁴, and
+  η(−1/τ)=(√i)⁻¹√τ·η(τ) on ℍ with `Complex.sqrt` the principal root. Neither file states the
+  translation law of η itself or its multiplier at a general element of SL₂(ℤ); §0.2 does.
+  Neither pinned library defines Dedekind sums; §0.2 defines them and proves their reciprocity.
+- `jacobiSym.quadratic_reciprocity`, `jacobiSym.at_neg_one` and `jacobiSym.at_two` in
+  `Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean`: quadratic reciprocity and its two
+  supplements for odd positive denominators, used by the Kronecker form of the eta multiplier.
+- `Complex.cot` in `Mathlib/Analysis/Complex/Trigonometric.lean`: the complex cotangent, for
+  the cotangent form of Dedekind sums and the residue route to their reciprocity in §0.2.
+- `ModularForm.dimension_level_one` and `ModularForm.sturm_bound_levelOne` in
+  `Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean`.
+- `ModularForm.L` in `Mathlib/NumberTheory/ModularForms/LFunction.lean` is the continued
+  L-function. `CuspForm.differentiable_L` requires positive weight and the cusp-form class;
+  the modular-form continuation alone need not be entire.
+- `CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPeriods`
+  in `Mathlib/NumberTheory/ModularForms/Bounds.lean`: for nonnegative integral weight,
+  an arithmetic subgroup, a cusp form and a positive strict period h, the sum of the first M squared coefficient
+  norms is at most C M^k. Use h=1 for Γ₁(N), including k=1.
+- `PeriodPair.weierstrassP`, `PeriodPair.derivWeierstrassP_sq`, `PeriodPair.G`,
+  `PeriodPair.g₂` and `PeriodPair.g₃` in
+  `Mathlib/Analysis/SpecialFunctions/Elliptic/Weierstrass.lean`: the Weierstrass ℘-function
+  of a period pair, its periodicity and meromorphy, and the differential equation
+  ℘′² = 4℘³ − g₂℘ − g₃ with g₂ = 60G₄ and g₃ = 140G₆ as lattice sums. No comparison of
+  these lattice sums with the modular Eisenstein series is supplied; §10D proves it.
+- `WeierstrassCurve.exists_variableChange_of_j_eq` in
+  `Mathlib/AlgebraicGeometry/EllipticCurve/IsomOfJ.lean`: over a separably closed field, two
+  elliptic Weierstrass curves with equal j-invariant differ by a change of variables. The
+  implicit-function, open-mapping and removable-singularity theorems supply the analytic
+  structure used in §10D.
+- `Equiv.Perm.subgroup_eq_top_of_swap_mem` in `Mathlib/GroupTheory/Perm/Cycle/Type.lean`:
+  a subgroup of S_p, p prime, of order divisible by p and containing a transposition is S_p;
+  this is the recognition theorem behind the weight-60 example.
+- `ArithmeticFunction.moebius`, `ArithmeticFunction.sigma`, `Polynomial.dickson`,
+  `LinearMap.trace`, `LinearMap.charpoly`, `IntermediateField` and `NumberField` supply the
+  arithmetic, linear algebra and field carriers used in the acceptance signatures.
+
+### From Tau Ceti
+
+Paths in this list start at `TauCeti/NumberTheory/` unless written in full.
+
+- Character spaces and parity: `modFormCharSpace`, `cuspFormCharSpace`,
+  `TauCeti.char_neg_one_of_modFormCharSpace_ne_bot` in `ModularForms/DiamondOperators.lean`
+  and `ModularForms/Parity.lean`. The spaces are diamond eigenspaces, with the trivial
+  character identified with forms on Γ₀(N); their character decomposition is used throughout.
+- `TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF` and
+  `TauCeti.EisensteinSeries.qExpansion_normalizedCharEisensteinSeriesMF_coeff` in
+  `ModularForms/EisensteinSeries/Normalized.lean`: character series and positive-coefficient
+  divisor sums for k≥3, primitive second character and compatible parity, including level raises.
+  `TauCeti.eisensteinSubspace` in `ModularForms/EisensteinSeries/Subspace.lean` is their span.
+  `TauCeti.EisensteinSeries.isCompl_primitiveEisensteinSubspace_cuspFormSubmodule` in
+  `ModularForms/EisensteinSeries/Primitive.lean` is the lattice-series decomposition for k≥3;
+  identifying its fixed-character part with the character-series span remains a comparison.
+  `TauCeti.EisensteinSeries.correctedE2` in `ModularForms/EisensteinSeries/WeightTwo/Basic.lean`
+  supplies E₂(z)−tE₂(tz), its coefficients and the exceptional zero at t=1.
+- Valence: `TauCeti.ModularForm.valence_formula_weighted` in
+  `ModularForms/LevelOne/ValenceFormula.lean`, and
+  `TauCeti.ModularForm.valence_formula_finiteIndex` in `ModularForms/Norm/Cusps.lean`.
+  The latter uses the full SL₂ index, interior weights 2/|Stab| and cusp translation orbits;
+  §1.1 compares these to geometric cusp orbits and the projective index.
+- `TauCeti.ModularForm.sturm_bound_finiteIndex`,
+  `TauCeti.ModularForm.sturm_bound_finiteIndex_SL2Z`,
+  `TauCeti.ModularForm.eq_of_sturm_bound` in `ModularForms/SturmBound.lean`, and
+  `TauCeti.ModularForm.mvPolynomialEquivModularForms` in `ModularForms/LevelOne/GradedRing.lean`:
+  finite-index coefficient uniqueness and the level-one graded ring ℂ[E₄,E₆].
+- The abstract Hecke convolution and coset API in `HeckeRing/Basic.lean`; the integral
+  rank-n ring, elementary divisors, degree and transpose anti-involution in `HeckeRing/GLn/`.
+  `HeckeRing.GLn.evalHomLocal` in `HeckeRing/GLn/PolynomialRing/Basic.lean` is the canonical
+  polynomial evaluation map. Its rank-one and rank-two surjectivity and the injectivity
+  results in `HeckeRing/GLn/PolynomialRing/Injective.lean` are inputs to the arbitrary-rank target.
+- `HeckeRing.GL2.heckeTNat`, `HeckeRing.GL2.heckeTCuspNat` in
+  `ModularForms/HeckeSlash/Operators.lean`, and the coefficient and recurrence API in
+  `ModularForms/HeckeSlash/Nebentypus/`: the prime-index arithmetic operators. For arbitrary
+  positive n use `HeckeRing.GL2.heckeTCompositeGamma0` in
+  `HeckeRing/GL2/Gamma0/Diagonal/Composite.lean`, acting through
+  `HeckeRing.GL2.heckeRingHomCuspCharSpace` in
+  `ModularForms/HeckeSlash/Nebentypus/Action.lean`; the single diag(1,n) double coset
+  differs from this composite element when n has a square factor.
+  `TauCeti.forall_heckeTCompositeGamma0_eq_coeff_smul_iff` in
+  `ModularForms/HeckeSlash/Nebentypus/CoefficientCriterion.lean`: a form in M_k(N,χ) with a₁=1
+  is an eigenform of every positive-index Tₙ exactly when its coefficients are multiplicative
+  at coprime indices and satisfy the prime recurrence, with χ extended by zero
+  (Diamond–Shurman, Proposition 5.8.5).
+- `TauCeti.cuspFormsOld`, `TauCeti.cuspFormsNew`,
+  `TauCeti.isCompl_cuspFormsOld_cuspFormsNew` in `ModularForms/Newforms/Basic.lean`.
+  Oldforms use only proper divisor levels M ≠ N. These use the native Petersson inner
+  product and its orthogonal-complement API; §3.1 adds fixed-character indexing.
+- `HeckeRing.GL2.Newform` in `ModularForms/Newforms/Newform.lean`,
+  `HeckeRing.GL2.Newform.toEigenform` in `ModularForms/Newforms/FullEigenform.lean`,
+  `HeckeRing.GL2.Newform.basis` in `ModularForms/Newforms/OrthogonalBasis.lean`, and
+  `HeckeRing.GL2.EigenformAwayFromLevel.exists_newform_eigenvalue_eq` in
+  `ModularForms/Newforms/Decomposition.lean`. These supply full eigen-ness, the orthogonal
+  basis and primitive-associate existence; §5.1 strengthens the uniqueness across levels.
+- `HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq_of_factorization_eq_one`,
+  `HeckeRing.GL2.Newform.norm_qExpansion_coeff_prime_of_factorization_conductor_eq` and
+  `HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_zero_of_factorization_conductor_lt` in
+  `ModularForms/Newforms/BadPrime/Classification.lean`: for p∣N, v=v_p(N) and c=v_p(cond χ),
+  a_p²=χ⁽ᵖ⁾(p)p^(k−2) if v=1 and c=0, |a_p|=p^((k−1)/2) if c=v, and a_p=0 otherwise.
+- `HeckeRing.GL2.Newform.eq_of_forall_notMem_qExpansion_coeff_eq` and
+  `HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq` in
+  `ModularForms/Newforms/StrongMultiplicityOne.lean`: respectively fixed level/character
+  with finite exceptional indices, and divisor-level rigidity with no exceptional good primes.
+- `TauCeti.atkinLehnerGamma1CharCuspRestrict` and
+  `TauCeti.atkinLehnerOperatorGamma1Cusp_mul_left_of_mem_cuspFormCharSpace` in
+  `ModularForms/AtkinLehner/Gamma1.lean`: the Γ₁ slash operator, character transport and
+  the factor χ(d_γ) when W is replaced by γW. `TauCeti.atkinLiMatrix` in
+  `ModularForms/AtkinLehner/Matrix.lean` fixes the Atkin–Li matrix choice.
+  `TauCeti.Nat.ExactDivisor.normalizedAtkinLehnerCuspRepresentation` in
+  `ModularForms/AtkinLehner/Normalized.lean` supplies the normalized Boolean-group action
+  on Γ₀ cusp forms, including involutions and composition.
+  `HeckeRing.GL2.Newform.atkinLehnerSign` in `ModularForms/AtkinLehner/Sign.lean` supplies
+  the ±1 newform signs for trivial character. §6.1 extends the newform comparison to
+  general nebentypus, rather than reconstructing these operators and sign results.
+- `TauCeti.normalizedFrickeOperatorCusp_heckeTCuspNat_of_mem_cuspFormCharSpace`
+  in `ModularForms/Fricke/Hecke.lean` gives 𝒲_N Tₙf = χ(n) Tₙ𝒲_Nf for gcd(n,N)=1.
+  The source and target characters are χ and χ⁻¹.
+- `CuspForm.frickeCompletedL`, `CuspForm.differentiable_frickeCompletedL`,
+  `CuspForm.frickeCompletedL_functional_equation` in
+  `ModularForms/LFunction/FunctionalEquation.lean`: positive weight, arithmetic width-one
+  carriers, cusp forms f and g, and the normalized Fricke-companion equation.
+  `HeckeRing.GL2.Newform.L_eulerProduct_tprod` in `ModularForms/LFunction/EulerProduct.lean`
+  gives all Euler factors, including bad primes, in Re(s) > k/2+1.
+  `HeckeRing.GL2.Newform.analyticRank` and `HeckeRing.GL2.Newform.analyticConductorAt` in
+  `ModularForms/Newforms/AnalyticInvariants.lean` use the continued L-function.
+- `TauCeti.ModularSymbols.periodMap_injective` in
+  `ModularForms/ModularSymbols/Period/Injective.lean` and
+  `TauCeti.ModularSymbols.periodMap_heckeTCuspNat` in
+  `ModularForms/ModularSymbols/Period/Hecke.lean`: the period functional on integral symbols
+  for k = w+2, w ≥ 0, its injectivity and Hecke equivariance by precomposition.
+  No Petersson boundary-cancellation assertion is required for this contract.
+  `TauCeti.heckeTCuspAlgebra` and `TauCeti.heckeTCuspAlgebra_finite` in
+  `ModularForms/HeckeSlash/Finite.lean`: the ℤ-subalgebra of End_ℂ S_k(Γ₁(N)) generated by
+  every positive-index Tₙ, bad indices included and diamonds not, is a finite ℤ-module for
+  k≥2, through the period pairing above. The weight-one integral algebra is built in §8.1.
+- `HeckeRing.GL2.Newform.satakeParameters`, `HeckeRing.GL2.Newform.satakeAngle` and
+  `HeckeRing.GL2.Newform.satakeParameters_eq_exp_satakeAngle` in
+  `ModularForms/Newforms/Satake.lean`: the root multiset, its sum/product and Euler factor;
+  the angle requires a prime, a real coefficient and the explicit Ramanujan bound, while
+  the exponential root formula additionally requires χ(p)=1.
+  `HeckeRing.GL2.Newform.conj` and `HeckeRing.GL2.Newform.qExpansion_conj` in
+  `ModularForms/Newforms/Conjugate.lean` supply complex conjugation and its coefficient
+  identity, including newness and inverse character.
+- `TauCeti.CoefficientField`, `TauCeti.CharacterField`,
+  `TauCeti.CharacterField_le_CoefficientField` in `ModularForms/Newforms/Fields.lean`, and
+  `TauCeti.numberField_CoefficientField` in `ModularForms/Newforms/NumberField.lean`.
+  The last theorem, and newform coefficient integrality there, require k ≥ 2.
+- `TauCeti.ModularForm.eta_eq_exp_mul_tprod` and `TauCeti.ModularForm.eta_neg_one_div_sq` in
+  `ModularForms/DedekindEta.lean`: η as e^(2πiτ/24) times the Euler product on all of ℂ, and
+  the root-free square η(−1/τ)²=−iτη(τ)² on ℍ. `TauCeti.kroneckerSym` in
+  `LegendreSymbol/KroneckerSymbol.lean`: the Kronecker symbol (a/b) at every integer b,
+  including b=2 and b=−1, with `TauCeti.kroneckerSym_mul_left` for products in a.
+- `TauCeti.Contour.classicalResidueTheorem_starConvex` in
+  `TauCeti/Analysis/Contour/StarConvex.lean`: for an open set Ω star-shaped about a point, a
+  finite set S, f holomorphic on Ω∖S and meromorphic at the points of S in Ω, and a closed
+  piecewise-C¹ curve in Ω avoiding S, the integral of f along the curve is 2πi times the sum
+  over S of the winding number times the residue `TauCeti.Contour.residue`. A convex open
+  neighbourhood of a rectangle is star-shaped; §0.2 uses this for the reciprocity law of
+  Dedekind sums.
+- `TauCeti.hurwitzClassNumber` in `HurwitzClassNumber.lean` has H(0)=−1/12,
+  H(3)=1/3, H(4)=1/2. `ModularForms/LevelOne/PeriodPolynomial/` supplies period-polynomial
+  spaces and their dimension count; `ModularForms/LevelOne/TraceFormula/` supplies the
+  determinant-matrix module, explicit element, exchange relations and ambient trace
+  reduction. §11.1 completes the comparison and assembles the classical trace identity.
+
+### From TauCetiRoadmap.AlgebraicCurves
+
+Section 12C supplies the function-field/morphism anti-equivalence on regular
+projective curves. Section 10D uses its fully faithful functor to algebraize
+the elliptic-function-field embedding associated to a finite-index lattice
+inclusion, and then checks the origin and group law.
+
+### From TauCetiRoadmap.FuchsianOrbifolds
+
+Layers 0–4 supply the effective projective action, cusp data with their q-coordinates, and the
+compactified quotient X(Γ) as a compact Riemann surface.
+Layer 5 supplies finite holomorphic maps, degree, divisor pullback and topological
+Riemann–Hurwitz, with no use of analytic Riemann–Roch. Layer 6 supplies X(1) ≃ ℙ¹.
+The local multiplicity, degree and divisor constructions also have native modules
+`TauCeti/Analysis/Complex/RiemannSurface/LocalMultiplicity.lean`, `Degree.lean` and
+`Divisor.lean`; the compactified modular quotient and genus comparison still require the
+stated geometric contracts.
+
+### From TauCetiRoadmap.ModularCurves
+
+Layers 1–2 supply elliptic curves over schemes, Weierstrass models and their variable changes
+(§1C), invariant differentials and isogenies; Layers 3–5 supply level structures, the
+Weierstrass presentation, rigidifying descent (§4C, with the effective descent of sections of
+§0E) and, for N ≥ 4, the point-marked fine curve Y₁(N) of §5.1 in Tate normal form,
+and the multiplicatively marked fine curve Y_μ(N) of §5.1a, its universal elliptic curve,
+differential line and quotient-isogeny comparison with Y₁(N); §§9A–9B supply the
+quotient-level moduli and their actions, and
+§9E the coarse j-line. Layer 10 supplies the Tate curve over ℤ[1/N₀]((q)) with its subgroup
+schemes, for the prime level N₀ ≥ 5 of that layer; its coefficient series lie in ℤ[[q]] and do
+not depend on N₀, and §8.0 base-changes the curve from ℤ[1/N₀]((q)) to K((q)), which contains
+1/N₀ because K has characteristic zero, and adds the canonical μ_N-embedding for every N. Over
+characteristic-zero fields, §8.0 identifies arithmetic forms with sections on Y_μ(N)
+satisfying its cusp conditions for N ≥ 4, and uses auxiliary-level finite étale descent
+for smaller N. The ordinary point
+marking and the μ_N marking on the same elliptic curve are identified after choosing a
+primitive N-th root of unity. The quotient-isogeny isomorphism between the two moduli curves
+is defined over ℚ without that choice, but changes the elliptic curve and acts by Atkin–Lehner
+on the standard complex uniformizations. No result of ModularCurvesPartII is a prerequisite
+for this section contract or the analytic comparison in §10D.
+
+### From PolynomialGaloisGroups
+
+Consume its factorization-type input contract and Layer 1, “The recognition theorems”: a
+transitive subgroup of S_p of prime degree p containing a transposition is S_p, which is
+Mathlib's `Equiv.Perm.subgroup_eq_top_of_swap_mem`. No algorithmic construction is imported
+into the modular-forms targets.
+
 ## References
 
 - F. Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, 2005:
@@ -1623,7 +1822,13 @@ or the Galois-group assertion (leanbridge lines 39–45 and 698–718).
   arXiv:1711.00327v2, Theorem 1, §2 Corollary 1 and Proposition 2; §§3–4; published in J. Reine Angew. Math. 762 (2020), 105–122.
 - W. Stein, [*Modular Forms: A Computational Approach*](https://wstein.org/books/modform/stein-modform.pdf),
   2007, Chapters 5–6 for Eisenstein series and the dimension examples.
+- R. A. Rankin, [*The zeros of certain Poincaré series*](https://www.numdam.org/item/CM_1982__46_3_255_0.pdf#page=4),
+  Compositio Math. 46 (1982), p. 257, for the real Fourier coefficient criterion at full level.
+- A. R. Booker, [*Sign patterns of Fourier coefficients of modular forms*](https://arxiv.org/html/2512.05945v1#S1),
+  Theorem 1.1 and Remark 1.2(4), for real linear combinations of newforms.
 - J. Sturm, *On the congruence of modular forms*, LNM 1240 (1987), 275–280.
+- AINTLIB, [Issue55.lean](https://github.com/SmwYin/AINTLIB/blob/84c6fc6689f6291e63f03e69b661effadc066a0c/projects/LeanModularForms/LeanModularForms/Issues/Issue55.lean),
+  for a Lean formulation of the fixed-point condition and the real Fourier coefficient criterion.
 - LeanBridge, revision f0afa3e2d05622ada4221ec267350fc54026c76d,
   `LeanBridge/LMFDB/ModularForms/LevelOne/Weight_60.lean`, polynomial and uniqueness theorem
   (leanbridge lines 39–45 and 698–718).

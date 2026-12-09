@@ -1,0 +1,47 @@
+<!--tauceti-status:v1 {"roadmap":"HilbertModules","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871","ts":"2026-12-06T19:17:05Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Cohen-Hewitt factorization x = ya, the finite-sum coordinate statements, Hilbert direct sums and H_A, and the module H tensor A","state":"partial"},{"id":"Layer 2","remaining":"K_A(H tensor A), K_A(H_A) as K tensor_min A, K_C(H) = K(H), frames from projectivity, closed range and polar decomposition, remaining counterexamples","state":"partial"},{"id":"Layer 3","remaining":"associativity and pentagon coherence, external products, induced representations, imprimitivity bimodules and Morita theory","state":"partial"},{"id":"Layer 4","remaining":"the unitary from a dense-range adjointable map, Kasparov stabilization, and the Brown-Green-Rieffel theorem","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"968a32736007e3cb7579ee40012dd63192dbb8ec1a9df5bf278f21f2b6df703a","roadmap":"HilbertModules","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the Heisenberg cocycle calculus, symplectic annihilators and lattice covolumes with c_D c_(D^perp) = 1","state":"untouched"},{"id":"Layer 2","remaining":"the Schwartz-Bruhat space, Poisson summation for phase-space lattices and the fundamental identity","state":"untouched"},{"id":"Layer 3","remaining":"twisted group C*-algebras of phase-space lattices, the two pairings and positivity","state":"untouched"},{"id":"Layer 4","remaining":"completion, fullness and Rieffel's imprimitivity theorem for lattices","state":"untouched"},{"id":"Layer 5","remaining":"spectral invariance, smooth Parseval frames, the trace formula and transport","state":"untouched"},{"id":"Layer 6","remaining":"the worked families and the two-torus dictionary","state":"untouched"}],"readme_sha":"b01f3b09c04c375858bc4e2805c9e2ebf8d6d477f9f07938d14baddaeb886b1b","roadmap":"HilbertModules/HeisenbergImprimitivity","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
+# Status: HilbertModules
+
+This file documents the status of the HilbertModules roadmap up until `c1b405a` (2026-12-06T19:17:05Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** H1 and H2 are mostly done. Layer 3 now has the interior tensor product with its induced maps and unit unitaries. Layer 4 has the equivalence between countable generation and σ-unitality. Morita theory, stabilization, Layers 5–7 and the child roadmap HeisenbergImprimitivity have not begun.
+
+### Named results
+
+- **Automatic boundedness of adjoint pairs** — any plain function between complete C*-modules that has an everywhere-defined adjoint is a bounded complex-linear map commuting with the coefficient action ([`LinearMap.IsAdjointPair.exists_continuousLinearMaps_cstarModule`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/AdjointPair.html#LinearMap.IsAdjointPair.exists_continuousLinearMaps_cstarModule)).
+- **The multiplier representation** — the adjointable operators form a unital C*-algebra L_A(E), isomorphic to the multiplier algebra M(K_A(E)) of the module-compact operators (Raeburn–Williams, Corollary 2.54). On bounded sets its strict topology is pointwise norm convergence of T and T* ([`TauCeti.AdjointableMap.multiplierStarAlgEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Multiplier.html#TauCeti.AdjointableMap.multiplierStarAlgEquiv)).
+- **The compact-identity frame theorem** — a complete module has a finite Parseval frame exactly when its identity is module-compact. Over a unital algebra such a module is finitely generated and projective ([`TauCeti.AdjointableMap.exists_isParsevalFrame_iff_one_mem_compactOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Frame.html#TauCeti.AdjointableMap.exists_isParsevalFrame_iff_one_mem_compactOperator)).
+- **Countable generation and σ-unitality** — a complete Hilbert module is countably generated exactly when K_A(E) has a strictly positive element. In particular, A is countably generated over itself exactly when it is σ-unital ([`CStarModule.isCountablyGenerated_iff_exists_isStrictlyPositive`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/CountablyGenerated.html#CStarModule.isCountablyGenerated_iff_exists_isStrictlyPositive)).
+- **The complementability criterion** — a closed submodule is orthogonally complemented exactly when its inclusion has an adjoint ([`TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_adjoint_subtype`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Complemented/Basic.html#TauCeti.CStarSubmodule.isOrthogonallyComplemented_iff_exists_adjoint_subtype)). The ideal of functions in C([0, 1]) that vanish at 0 is a closed submodule [without a complement](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Complemented/Counterexample.html#TauCeti.CStarSubmodule.not_isOrthogonallyComplemented_vanishingAt_unitInterval).
+
+### Notable definitions and infrastructure
+
+- **The interior tensor product** ([`TauCeti.InteriorTensorProduct`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Basic.html#TauCeti.InteriorTensorProduct)) — E ⊗_B F is the completed quotient of the balanced form. It satisfies balancing and has the [universal property](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Lift.html#TauCeti.InteriorTensorProduct.lift) for bounded bilinear maps. Induced maps make T ↦ T ⊗ 1 a [unital *-homomorphism](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/InteriorTensor/Induced.html#TauCeti.InteriorTensorProduct.rTensorStarAlgHom), so correspondences compose. Induced representations and imprimitivity bimodules both start here.
+- **Module-compact operators** ([`TauCeti.AdjointableMap.compactOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Compact.html#TauCeti.AdjointableMap.compactOperator)) — K_A(E) is the closed ideal spanned by the rank-one maps θ_(x,y). The frame theorem, countable generation and, later, stabilization are all stated in terms of it.
+- **Kernel and range submodules** ([`TauCeti.AdjointableMap.rangeSubmodule`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Range.html#TauCeti.AdjointableMap.rangeSubmodule)) — these carry the orthogonality relations ker T* = (range T)⊥ and give T*, T*T and |T| [the same range closure](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Range.html#TauCeti.AdjointableMap.topologicalClosure_rangeSubmodule_abs). These are the starting points for the closed-range theorem and polar decomposition.
+
+### Roadmap coverage
+
+**H1 is partial.** §§1.1, 1.2, 1.4, 1.8 and 1.9 are done. §1.3 lacks the Cohen–Hewitt factorization x = ya. The coordinate statements of §1.5 are not established in the supplied material. §1.6 (Hilbert direct sums, H_A) and §1.7 (H ⊗ A) are untouched.
+
+**H2 is partial.** §§2.1–2.2 are done. §2.3 lacks the matrix blocks of K_A(E ⊕ F), and §2.4 lacks K_A(H_A) ≅ K ⊗min A. §2.5 is untouched, and §2.6 lacks K_ℂ(H) ≅ K(H). §2.7 has the equivalence of a finite Parseval frame with a module-compact identity, and that both imply finitely generated projective. It lacks the converse from finitely generated projective, the unitary E ≅ pAⁿ, and uniqueness of the Hilbert structure. §2.8 has the modulus and the kernel–range relations, but not the closed-range theorem or polar decomposition. §2.9 is partial.
+
+**H3 is partial.** §3.1 is done. §3.2 is done except the associativity unitary and pentagon coherence. §§3.3–3.8 are untouched.
+
+**H4 is partial.** In §4.1, the countable-generation criterion is done, but the unitary induced by a dense-range adjointable map is missing. §§4.2–4.3 are untouched.
+
+**H5–H7 are untouched**, as are all six layers of **HeisenbergImprimitivity**.
+
+## The frontier
+
+- **Associativity of interior tensor products (§3.2)** — the unitary (E ⊗_B F) ⊗_C G ≅ E ⊗_B (F ⊗_C G) and pentagon coherence. Induced representations (§3.4) and imprimitivity bimodules (§3.5) come next.
+- **The dense-range unitary (§4.1)** — an adjointable map whose range and adjoint range are both dense induces a module unitary. Its approximation step, that T*T(T*T + ε)⁻¹T* lies within √ε/2 of T*, is [already proved](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Adjointable/Range.html#TauCeti.AdjointableMap.norm_adjoint_sub_adjoint_comp_self_mul_cfc_inv_add_comp_adjoint_le). Kasparov stabilization needs this.
+- **Frames from projectivity (§2.7)** — show that a finitely generated projective module has a module-compact identity, so that the full `exists_parseval_frame_iff_finite_projective` follows. Then identify the analysis map as a unitary onto pAⁿ.
+- **Closed range and polar decomposition (§2.8)** — the closed-range theorem, and T = V|T| exactly when both range closures are complemented. The equal range closures and the complementability criterion are in place.
+- **Hilbert direct sums and the standard module (§1.6)** — ⊕ Eᵢ and H_A. K_A(H_A) ≅ K ⊗min A, §1.7 and Kasparov stabilization (§4.2) all wait on this.

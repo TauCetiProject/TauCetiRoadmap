@@ -1,0 +1,14 @@
+# Progress log: EllipticCurveModularityTotallyReal
+
+An append-only record of what landed on the EllipticCurveModularityTotallyReal roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"6ea44452def9d17776df2b7742bce1834a31473f","prs":[51569,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#6747"],"roadmap":"EllipticCurveModularityTotallyReal","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+## EllipticCurveModularityTotallyReal: 2026-11-27 to 2026-12-04 (`6ea4445` to `cf3aa02`)
+
+The roadmap's first acceptance target is now proved. Over a totally real number field k and for n > 2, [the cyclotomic extension k(μₙ) is a CM field](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/MaximalRealSubfield.html#IsCyclotomicExtension.isCMField), and [its maximal real subfield is k(ζ + ζ⁻¹)](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/MaximalRealSubfield.html#IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield) for every primitive n-th root of unity ζ (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/6747). Together these are the two halves of the roadmap's real cyclotomic statement, proved as two separate theorems. They extend the case k = ℚ to an arbitrary totally real base. The same work shows that [k(μₙ) is quadratic over k(ζ + ζ⁻¹)](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/MaximalRealSubfield.html#IsPrimitiveRoot.finrank_adjoin_add_inv_eq_two), and that [adjoining any root of unity of order greater than two to k(ζ + ζ⁻¹) recovers all of k(μₙ)](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/MaximalRealSubfield.html#IsPrimitiveRoot.adjoin_adjoin_add_inv_eq_top). That second fact is the roadmap's L(μ_ℓ) = M. Two elementary facts about reality feed the proof: x + x⁻¹ is real for a root of unity x, and a primitive root of order greater than two is not.
+
+Alongside this comes the character δ by which Galois acts on these roots of unity. It is [the cyclotomic quadratic character](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/Sign.html#IsPrimitiveRoot.cyclotomicQuadraticCharacter) (TauCeti#51569), a continuous sign that records whether an automorphism fixes or inverts ζ. It is defined whenever ζ + ζ⁻¹ lies in the base field. Its API covers what the roadmap asks of δ: it acts on every n-th root of unity by the corresponding power, its kernel fixes the cyclotomic field, it is trivial exactly when M = L, and it is compatible with enlarging the base and passing to divisors of n.
+
+Still missing from §1.1: that M/k and L/k are abelian, and that L is independent of ζ over a base that is not totally real. Nothing has landed yet from the reflection twist onward.
