@@ -13,11 +13,10 @@ use a finite nonempty ground set, without a realizability assumption.
 | Tutte/rank generating polynomial, deletion–contraction, basis/independent-set counts | main TuttePolynomialAndArrangements §§1.1–1.5 |
 | Characteristic polynomial, lattice Möbius expression and broken circuits | main TuttePolynomialAndArrangements §§2.1–2.2 |
 | Weighted greedy/exchange and polyhedral optimization | main MatroidOptimization |
-| General incidence zeta/Möbius inversion and lattice examples | existing finite-poset APIs; MobiusFunctionsOfLattices |
+| General incidence zeta/Möbius inversion and lattice examples | existing finite-poset incidence APIs |
 
-These foundations are the user's basic matroid and generating-function inventory;
-this roadmap adds zeta-specific constructions and adapters, rather than a second
-Tutte/greedy/incidence theory. The motivic zeta below is different from incidence
+These foundations supply the basic matroid and generating-function theory;
+this roadmap adds the zeta-specific constructions and adapters. The motivic zeta below is different from incidence
 zeta and the characteristic/Tutte polynomials.
 
 Write r=rk(M), χ_M(q) for the supplied characteristic polynomial and
@@ -32,23 +31,34 @@ representative with minimum coordinate zero before taking wt or |w|.
 
 ### 1.1 Maximum-weight initial matroid
 
-Prove the nonempty family of maximizing bases satisfies basis exchange, construct
-M_w, and prove constant-shift invariance. Identify the loopless-weight locus with
-the Bergman fan using the maximum convention and construct its flag subdivision.
-For a strict chain F of nonminimal flats containing E, prove
-`M_F=⊕_(F∈F) M|F/predecessor_F(F)` on the successive ground-set differences.
-The predecessor of the first flat is cl(∅). For flags omitting E, adjoin E when
-forming the direct-sum decomposition.
+Consume maximum-weight bases and their existence from MatroidOptimization
+§1.1, and symmetric exchange from its §1.2. `InitialBase` is exactly that
+supplier's `IsMaxWeightBase` for integer weights on a finite type;
+`basisWeight` is its finite-sum specialization. They are repeated in the
+Lean file only because the supplier declarations are absent at the pins.
+This roadmap owns the exchange theorem for the maximizing family, its
+matroid M_w on the same ground set and constant-shift invariance.
 
-Native `basisWeight`, `InitialBase`, `exists_initial_base`,
+Define the Bergman fan as `{w : M_w is loopless}`. For a flag F of
+nonminimal flats let `σ_F=Σ_(F∈F) R_≥0·1_F` and define M_F to be
+the common value of M_w for w in relint(σ_F), proving independence
+of w first. This definition retains every element of E, including loops.
+For **loopless M**, identify the supports of the flag fans with the
+nonnegative Bergman fan and its minimum-zero boundary. For a flag
+containing E prove
+`M_F=⊕_(F∈F) M|F/predecessor_F(F)` on successive differences;
+the first predecessor is ∅ in this loopless case. Adjoin E for flags
+omitting E. Do not use this direct-sum formula to redefine M_F when
+M has loops: every M_w then retains those loops.
+
 `initial_base_exchange`, `exists_initial_matroid` and `initial_base_shift`
-use the actual Mathlib Matroid and `Matroid.ExchangeProperty`. Finiteness is of
-the ambient type; the zeta construction subsequently restricts to M.E, so no
-coordinates outside the ground set enter the series.
+use Mathlib's actual Matroid and `Matroid.ExchangeProperty`. Finiteness
+is of the ambient type; the zeta series subsequently uses only M.E.
 
-*Needs:* native finite matroids and basis exchange; supplied restrictions,
-contractions, ranks and flats. Source: Jensen–Kutler–Usatine Definition 2.5
-and Proposition 2.9; the flag/fan and weight-convention adapters are owned here.
+*Needs:* MatroidOptimization §§1.1–1.2; native finite matroids,
+restrictions, contractions, ranks and flats. Source: [JKU] Definitions
+2.5–2.8, Theorem 2.7 and Proposition 2.9. The fan/flag adapters and
+maximizing-family matroid construction are owned here.
 
 ### 1.2 Actual series and their coefficient bounds
 
@@ -74,7 +84,9 @@ are new targets; no opaque zeta-function variable is assumed in the native file.
 
 Let N(M) be all finite strict chains of nonminimal flats, including the empty
 chain, N*(M) those containing E and N°(M) those omitting E. Construct the
-loopless initial matroid for each flag and prove χ_(M_F) is divisible by
+initial matroid M_F of §1.1 for each flag. It is loopless when M is
+loopless; when M has a loop, every M_F has a loop and both sides of
+each formula below are zero. Prove χ_(M_F) is divisible by
 `(q-1)^|F|`; use reduced χ̄ for flags in N°(M).
 With `A_F=(q-1)q^(-rk F)T^|F|/(1-q^(-rk F)T^|F|)`, prove
 
@@ -92,33 +104,55 @@ Source: Jensen–Kutler–Usatine Theorem 3.1, with χ versus χ̄ distinguished
 
 ### 2.2 Reduced functional equation
 
-Construct the finite matroid Chow ring with generators for nonempty proper flats,
+For **loopless M**, construct the finite matroid Chow ring with generators for nonempty proper flats,
 incomparability relations and equal coordinate linear sums. Prove its Hilbert
-series equals the flag Poincaré polynomial used in the source, and establish the
-needed Poincaré duality with top degree r−1. Compare this proper-flat
+series equals the flag Poincaré polynomial of [JKU] Theorem 1.7, and establish the
+needed Poincaré duality with top degree r−1, still for loopless M. Compare this proper-flat
 presentation with the source Definition 4.3 by eliminating its ground-set
 generator x_E using the atom linear relations; source cohomological degree
 2 is recorded as degree 1 in the Hilbert series. The Chow-ring construction and
-duality require a source-specific proof; ordinary lattice reciprocity alone is
-insufficient. Then prove
+duality are proved here as follows. Use the monomial basis of [FY] §3
+Corollary 1 for the maximal building set: monomials supported on nested
+sets with `0<m(F)<rk(F)-rk(predecessor F)`. Prove its basis theorem
+via the defining Gröbner relations, then follow [JKU] §4.1 to identify
+the flag Hilbert series. For integral perfect pairings use [AHK] Theorem
+6.19 with the full order filter; its rank parameter is rk(M)−1 here.
+Construct the order-filter rings, pullback and Gysin maps, decomposition
+and rank/filter induction of [AHK] §6. This owns the required ring,
+basis and duality proofs, without requiring the later hard Lefschetz or
+Hodge–Riemann theorems. Then prove
 
 `Z̄_M(q⁻¹,T⁻¹)=q^(r-1)Z̄_M(q,T)`.
 
 This identity is in the rational-function field, after §2.1. It is not an operation
 of replacing T by T⁻¹ inside the original formal power-series ring. Realizability
-is not imposed to import geometric Poincaré duality.
+is not imposed to import geometric Poincaré duality. If M has a loop,
+the functional equation is separately the identity `0=0`; no Chow
+Hilbert-series or perfect-pairing assertion is made for that case.
 
 *Needs:* §2.1, constructed matroid Chow ring/Hilbert series and its duality.
 Source: Jensen–Kutler–Usatine Theorem 1.6 and §4–§5, using the matroid
-Poincaré-duality theorem. This ring and the required duality are owned here
-unless a separately verified existing supplier is substituted.
+Poincaré-duality theorem [AHK] Theorem 6.19 and monomial basis [FY]
+§3 Corollary 1. This roadmap proves these required inputs and their
+presentation/degree adapters; geometric realizations are supplementary.
 
 ### 2.3 Topological specialization and minor recurrence
 
 On the rational series subalgebra generated by the A_F, construct the algebraic
 specialization q→1, T=q^(-s), with
 `(q-1)q^bT^a/(1-q^bT^a) ↦ 1/(a s-b)`.
-Prove it is well-defined and define Z_M^top in Q(s). From §2.1 obtain
+Prove it is well-defined by the following algebraic construction, and
+define Z_M^top in Q(s). Put q=1+h and T=(1+h)^(-s) in
+Q(s)((h)), using generalized binomial series. For a>0, the denominator
+`1-(1+h)^(b-a s)` has leading term `(a s-b)h`, which is nonzero.
+The localization universal property therefore gives a well-defined map
+from the rational series algebra. Each displayed generator is regular
+in h; taking its constant term gives `1/(a s-b)`. Prove the binomial
+multiplication identities, regularity and independence from a rational
+presentation before taking constant terms. This is an independent
+construction of the arithmetic specialization quoted by [JKU] §7 from
+[CLNS] Chapter 7 Proposition 3.1.4; the book is a secondary citation,
+not an assumed formalization supplier. From §2.1 obtain
 
 `Z_M^top(s)=Σ_(F∈N*(M)) [χ_(M_F)/(q-1)^|F|]_(q=1) ∏_(F∈F)1/(|F|s+rk F)`.
 
@@ -139,8 +173,15 @@ Proposition 7.1, Corollary 7.2 and Theorem 1.10 of Jensen–Kutler–Usatine.
 
 For loopless rank-one U_(1,m), m≥1, check
 `Z_M=(q-1)q⁻¹/(1-q⁻¹T^m)`, `Z̄_M=1`, and `Z_M^top=1/(1+m s)`.
-Also check a looped matroid gives zero, constant weight shifts, Boolean matroids,
-and a pair with equal characteristic polynomial but distinct zeta functions.
+For `U_(1,1) ⊕ loop` on {e,l}, every M_w and M_F retains l, so
+all characteristic coefficients and zeta functions are zero. Deleting l
+inside the flag decomposition would incorrectly give a nonzero answer.
+A constant shift c preserves M_w and changes wt by c r. For `U_(2,2)`,
+check `Z_M=((q−1)q⁻¹/(1−q⁻¹T))²`,
+`Z̄_M=q⁻¹(q−1)(1+q⁻¹T)/(1−q⁻¹T)` and
+`Z_M^top=1/(s+1)²`. For `U_(2,3)`, check
+`Z_M^top=(2−s)/((s+1)(3s+2))`, with value 1 and derivative −3
+at zero. The distinct-zeta/equal-characteristic example is [JKU] §8.
 The zeta invariant does not classify matroids up to isomorphism.
 
 ## Sources and ownership
@@ -149,18 +190,35 @@ The arithmetic/combinatorial targets work for nonrealizable finite matroids.
 Arrangement motives and wonderful-model comparisons are supplementary interpretations,
 not dependencies of the zeta construction. Generic characteristic/Tutte, greedy,
 incidence-Möbius and arrangement theorems remain with their existing owners.
-The MobiusFunctionsOfLattices citation supplies optional lattice examples; no new
-open-PR dependency is required by the core, which uses existing inversion APIs.
 
-- D. Jensen, M. Kutler, J. Usatine, *The motivic zeta functions of a matroid*,
-  [arXiv:1910.01291v1](https://arxiv.org/abs/1910.01291v1), Definitions 1.1, 2.5,
-  Proposition 2.9, Theorems 1.6, 1.10–1.12, 3.1 and §7.
-- The source's §4–§5 provides the explicit Chow-ring/Hilbert-series route;
-  its matroid-duality input is not claimed already implemented in Lean.
+- [JKU] D. Jensen, M. Kutler, J. Usatine, *The motivic zeta functions of a matroid*,
+  [arXiv:1910.01291v1](https://arxiv.org/abs/1910.01291v1), Definitions 1.1, 2.5–2.8,
+  Theorem 2.7 and Proposition 2.9, Theorems 1.6, 1.10–1.12, 3.1 and §7.
+- [AHK] K. Adiprasito, J. Huh, E. Katz, *Hodge theory for combinatorial
+  geometries*, Annals of Mathematics188 (2018), 381–452;
+  [arXiv:1511.02888v2](https://arxiv.org/abs/1511.02888v2), §6,
+  Theorem 6.19 and Lemma 6.21 (integral Poincaré duality).
+- [FY] E. M. Feichtner, S. Yuzvinsky, *Chow rings of toric varieties
+  defined by atomic lattices*, Inventiones Mathematicae155 (2004),
+  515–536; [arXiv:math/0305142v2](https://arxiv.org/abs/math/0305142v2),
+  §3 Corollary 1 (integral monomial basis).
+- [CLNS] A. Chambert-Loir, J. Nicaise, J. Sebag, *Motivic Integration*,
+  Progress in Mathematics325, Birkhäuser2018, Chapter 7 Proposition
+  3.1.4, cited through [JKU] §7 for the specialization morphism.
+  Section 2.3 gives its independent formal-series construction.
 
-Native initial-matroid statements use existing carriers. Zeta series, flag carriers,
-Chow ring and specialization must be constructed before their full native statements
-can be supplied. All sorry goals are unproved specifications.
+## Native target signatures
 
-Jin-Cheng Guu; the original sol 6.1-assisted roadmap campaign;
-AI-assisted follow-up; the cited mathematical sources and textbook suppliers.
+The native initial-matroid signatures use existing carriers and repeat
+only the maximum-weight predicate needed from MatroidOptimization.
+The matroid M_w needs its exchange theorem before its definition; the
+pinned libraries have no matroid characteristic polynomial. Flag cones,
+localized zeta series, Chow rings and specialization carriers must be
+constructed before their full native statements. All goals marked
+`sorry` are unproved specifications.
+
+## Authorship and sources
+
+Scope and publication: Jin-Cheng Guu. Original campaign: sol 6.1
+assistance; subsequent revisions use AI assistance. Mathematical
+sources are the articles and the explicitly qualified book citation above.
