@@ -4,8 +4,8 @@ public import Mathlib
 public import TauCeti.NumberTheory.HeckeRing.Associativity
 public import TauCeti.NumberTheory.ModularForms.Newforms.Newform
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
-public import TauCeti.RepresentationTheory.CharacterTwist
-public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower
+public import TauCeti.RepresentationTheory.Character.Twist
+public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 
 /-!
 # GL₂ automorphic representations and transfer: target signatures

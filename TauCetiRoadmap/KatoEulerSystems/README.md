@@ -204,6 +204,12 @@ units); `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14, 8.1–8.5; M
 
 ### 0.2 Galois action and two-coordinate distribution
 
+The matrix σ here acts by classical left multiplication σ(e₁,e₂)ᵗ.
+This is the right label adj(σ) in ModularCurvesPartII §5.15, not its right
+label σ. Consequently the row of torsion coefficients changes by (α,β)σ,
+as in the Check below.
+
+
 Prove siegelGaloisDistribution with the full-level convention of the
 Conventions. For `σ = [[a,b],[c,d]] ∈ GL₂(ℤ/N)`, indexed pullback sends the pair
 `(α,β)` to `(aα + cβ, bα + dβ)`, and constants transform by `det σ`; the basis
@@ -720,6 +726,13 @@ determinant `−4b³`; it is never perfect over `ℤ₂`.
 
 ### 2.3 Full-level zeta classes
 
+Use Nakamura’s source-normalized completed Borel–Moore homology and
+coefficient lattice W=(Sym^(k−2)ℤ_p²)^∨ from
+CompletedCohomologyAndLocalGlobalCompatibility §2.6. Its canonical version
+is obtained by κ-pullback of both the tower and W; the source zeta morphism
+and the formulas here retain the source action and adjoint Hecke operators. The full source homology factorization is the export
+(1_Em)–(2_Em) of CompletedCohomologyAndLocalGlobalCompatibility §4.7.
+
 Put `Σ = prime(Np)`, let `n ≥ 1` be prime to Np and c ≥ 2 prime to 6Nnp. Define
 fullLevelZeta as the `ℤ_p`-linear map from `Sym^(k−2)(ℤ_p²)^*` to the Iwasawa
 cohomology over `ℤ[1/Σn, ζ_n]` with coefficients `H¹(Y(N), V^*_(k/ℤ_p))(2)`, whose
@@ -942,13 +955,25 @@ The API:
 
 ### 3.3 Eisenstein zeta forms and Betti periods
 
-Use the one-dimensional Hecke quotient `S(f)` of `M_k(X₁(N))` and the
-two-dimensional rational quotient `V_F(f)` of `H¹(Y₁(N), Sym^(k−2)H)`; each rational
-complex-conjugation eigenspace has dimension one. Define periodMap
-`per_f : S(f) → V_ℂ(f)` by integration and Poincaré duality, with the supplied
-Hecke quotient; it is not an arbitrary isomorphism between spaces of dimension one
-and two (Kato 6.3–6.5, pp. 161–163). The period pairing is that of
-`ModularSymbolsPadicLFunctions` §0.7.
+Use Kato §6.3's one-dimensional Hecke quotient S(f) of the
+point-model space M_k(X₁(N)/F), with its all-cusp conditions, and the
+two-dimensional rational quotient V_F(f) of H¹(Y₁(N), Sym^(k−2)H).
+Each rational complex-conjugation eigenspace has dimension one. Define
+periodMap per_f:S(f)→V_ℂ(f) by integration and Poincaré duality with
+the supplied Hecke quotient (Kato 6.3–6.5, pp.161–163). The period pairing
+is that of ModularSymbolsPadicLFunctions §0.7, using the point-model
+complex parametrization u₁.
+
+Compare S(f) with ModularForms §8.0's coefficient-rational multiplicative
+line only after adjoining ζ_N, using v_ζ:(E,α)↦(E,α(ζ_N)). This map
+preserves τ and dt/t=2πi du. For nebentypus χ, the point-rational line,
+written in the coefficient-normalized analytic basis [f], has descent
+σ_a(c)=χ(a)c. Thus it is F·G(χ̄°)[f], where χ° is the primitive character
+of conductor c|N inducing χ and
+G(χ̄°)=Σ_(x mod c) χ̄°(x)ζ_c^x. This nonzero Gauss sum satisfies
+σ_aG(χ̄°)=χ(a)G(χ̄°). This identifies the two rational structures after
+cyclotomic base change and fixes the point-model meaning of S(f) in
+§§3.1, 5.3–5.4 and the de Rham filtration comparisons below.
 
 For `M, N ≥ 1`, `M + N ≥ 5`, critical `1 ≤ r, r′ ≤ k−1` with one of them `k − 1`,
 define archimedeanEisensteinZeta (Kato's zeta modular form `z_(M,N)(k,r,r′)`,
@@ -1012,7 +1037,7 @@ with the period lines of `ModularSymbolsPadicLFunctions` §1.1 (made explicit in
   `(1,1)`, and for the trivial character with `c = 5, d = 7` the factors are `25 − 5 = 20` and
   `49 − 7 = 42`; the exponents of 0.1, which would give 24 and 48, do not apply here.
 
-*Needs:* 3.2; `PadicFamilies` §4.0.1; `ModularForms` Layers 7 and 9;
+*Needs:* ModularForms §§8.0, 10D; ModularCurvesPartII §9.2; ModularCurves §5.1a; 3.2; `PadicFamilies` §4.0.1; `ModularForms` Layers 7 and 9;
 `ModularSymbolsPadicLFunctions` §§0.7, 1.1; `AutomorphicGaloisRepresentations`
 §§1.2, 1.5.
 
@@ -2954,7 +2979,7 @@ forms, which rests on it, is not claimed.
 
 For the elliptic character part of §7.9, use Tau Ceti
 `WeierstrassCurve.pointGaloisAction` in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois.lean`, which acts by applying
+`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois/Basic.lean`, which acts by applying
 field automorphisms to coordinates, and Mathlib `IsCyclotomicExtension.autEquivPow`
 in `Mathlib/NumberTheory/Cyclotomic/Gal.lean`, with
 `Polynomial.cyclotomic.irreducible_rat` over ℚ. The character evaluation is
@@ -3023,12 +3048,17 @@ normalization only; they say nothing about the open modular curve.
 
 ### From ModularCurves and ModularCurvesPartII
 
+ModularCurves §5.1a supplies Y_μ(N). ModularCurvesPartII §9.2 supplies
+the diamond law for v_ζ after adjoining ζ, used with ModularForms §10D
+in §3.3’s descent calculation.
+
 From `ModularCurves`: relative effective Cartier divisors (§0A), multiplication
 maps as finite locally free isogenies with their degree (§2A), Picard duality
 (§2D), the integral Weil pairing with Cartier–Nishi duality (§2E), and the fine
 full-level moduli `Y_full(N)` over `ℤ[1/N]` for `N ≥ 3` with its determinant map
 (§5B). From `ModularCurvesPartII`: analytic uniformization of full and
-congruence levels and its compatibility with level maps and row actions
+congruence levels and its compatibility with level maps, classical left multiplication and adjugate right
+actions on the column frame `(τ/N,1/N)ᵗ`
 (§§3.13–3.14, 4.5); finite locally free level maps, the normalizer action and
 quotients by finite level groups (§§3.15, 5.15–5.16); compactification, cusp
 ramification indices, cusp fields and the Tate cusp parameter (§§4.8, 6.1–6.3);
@@ -3053,6 +3083,11 @@ and skew-symmetry of unit symbols over commutative rings (§§6.4, 6.7–6.9) an
 sign comparison of §8.1.
 
 ### From ModularForms
+
+Section 8.0 supplies the coefficient-rational multiplicative Hodge line,
+and §10D supplies v_ζ and v_ζ∘u_μ=u₁. Section 3.3 here proves the
+cyclotomic descent comparison with its point-rational line S(f).
+
 
 Layer 0: Eisenstein series with character and the level-`Γ(N)` translation to
 Mathlib's `eisensteinSeries`. Layer 7: the newform L-function with its Euler

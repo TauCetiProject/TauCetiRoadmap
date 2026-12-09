@@ -62,7 +62,7 @@ parabolic cylinder and error functions. Layers 9 to 11 treat large order, the re
 integrals. The next section explains how each layer rests on the earlier ones.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/Bessel/`, beside Tau Ceti's
-`TauCeti/Analysis/SpecialFunctions/BesselI.lean`, which this roadmap extends.
+`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`, which this roadmap extends.
 
 ## How to read the build
 
@@ -1292,12 +1292,12 @@ the zeros solve `θ_ν(λx) − θ_ν(x) = mπ`, which 10.18.18 and reversion in
 `ν = 0` it does not.
 
 **Checks.**
-- At `ν = 0`, `λ = 2`, the first positive zeros of 10.21.49 are `3.19658…`, `6.31235…`,
-  `9.44446…`; the corrected expansion at `m = 1, 2, 3` gives `3.19708…`, `6.31236…`, `9.44447…`.
+- At `ν = 0`, `λ = 2`, the first positive zeros of 10.21.49 are `3.19657…`, `6.31234…`,
+  `9.44446…`; the corrected expansion at `m = 1, 2, 3` gives `3.19708…`, `6.31235…`, `9.44446…`.
 - Negative control: DLMF's 10.21.52 at `ν = 0`, `λ = 2` gives the same three values at
   `m = 2, 3, 4`, one index too high.
-- At `ν = 0.3`, `λ = 2`, the zeros of 10.21.49 are `0.20387…`, `3.20437…`, `6.31603…`, and
-  10.21.52 at `m = 2, 3` gives `3.20469…`, `6.31604…`: the count is right for `ν > 0`.
+- At `ν = 0.3`, `λ = 2`, the zeros of 10.21.49 are `0.20386…`, `3.20437…`, `6.31603…`, and
+  10.21.52 at `m = 2, 3` gives `3.20469…`, `6.31603…`: the count is right for `ν > 0`.
 
 *Needs:* 6.4, 10.5.
 
@@ -1891,10 +1891,10 @@ The following are consumed with the hypotheses and conventions stated there.
   `Real.hasDerivAt_besselI`, `Real.besselI_sub_besselI`, `Real.hasDerivAt_rpow_neg_mul_besselI`,
   `Real.tendsto_rpow_neg_mul_besselI_nhdsGT_zero`, `Real.besselI_zero`, `Real.besselI_pos` and
   `Real.integral_exp_mul_cos_mul_cos` (10.32.3 at real argument)
-  (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`, owned by StandardDistributions). 1.3 proves
+  (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`, owned by StandardDistributions). 1.3 proves
   that `Complex.besselI` restricts to it on `(0, ∞)`.
 - **Regularized hypergeometric series.**
-  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean),
+  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean),
   the `HasSum` form of `𝐅` and `𝐌`.
 - **Wronskians.** `TauCeti.wronskian_eq_of_hasDerivAt` (`TauCeti/Analysis/ODE/Wronskian.lean`),
   for the real Wronskians of 6.4 and Layer 10.
