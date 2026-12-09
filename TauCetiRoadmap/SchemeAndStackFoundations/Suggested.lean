@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.Category.Grp.FilteredColimits
+import Mathlib.CategoryTheory.Sites.LeftExact
+import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+import Mathlib.AlgebraicGeometry.Sites.Proetale
+import Mathlib.CategoryTheory.Monoidal.Mod
 import TauCeti.Algebra.BrauerGroup.Group
 import TauCeti.Algebra.Module.PseudoCoherent.Basic
 import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
@@ -15,7 +19,7 @@ import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.PureRelativeDimension
 import TauCeti.AlgebraicGeometry.Morphisms.Thickening
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 import TauCeti.AlgebraicGeometry.VectorBundle.Degree
 import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank

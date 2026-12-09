@@ -5883,7 +5883,7 @@ these declarations on its `*Needs:*` line (for a range of subsections, the first
   (`…/OptimalTransport/MetricMeasure/TransportationDistance.lean`) and
   `TauCeti.gromovProkhorovEDist` (`…/OptimalTransport/MetricMeasure/GromovProkhorov.lean`):
   Sturm's transportation distance and the Gromov--Prokhorov distance (Layers 14.4 and 15.6).
-  `TauCeti.cheegerEnergy m` (`TauCeti/MeasureTheory/Function/CheegerEnergy.lean`): the lower
+  `TauCeti.cheegerEnergy m` (`TauCeti/MeasureTheory/Function/CheegerEnergy/Basic.lean`): the lower
   semicontinuous envelope on `L²(m)`, with values in `[0,∞]`, of `(1/2)∫|Du|² dm` over the
   Lipschitz functions `u`, `|Du|` the local Lipschitz constant (Layers 14.3 and 14.7); it does not
   include the parallelogram identity, which is a hypothesis where it is used.

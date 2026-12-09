@@ -1793,7 +1793,7 @@ At the Mathlib revision pinned by the repository's `lake-manifest.json`.
 
 At the Tau Ceti revision pinned by the repository's `lake-manifest.json`.
 
-- `TauCeti.Perfectoid.IsIntegralPerfectoid p A` (`TauCeti/RingTheory/Perfectoid/Integral.lean`):
+- `TauCeti.Perfectoid.IsIntegralPerfectoid p A` (`TauCeti/RingTheory/Perfectoid/Integral/Basic.lean`):
   some `π` with `π^p | p` makes `A` `π`-adically complete and separated, Frobenius on `A/p` is
   surjective, and the kernel of `WittVector.fontaineTheta` is principal for every proof that `p` is
   a nonunit and `A` is `p`-adically complete. Its API: the instance `isAdicComplete_span_natCast`
@@ -1854,7 +1854,7 @@ At the Tau Ceti revision pinned by the repository's `lake-manifest.json`.
   (`TauCeti/AlgebraicGeometry/AdicSpace/Cont/OfIdeal.lean`, Wedhorn Theorem 7.10) and
   `TauCeti.Huber.isIntegral_of_forall_continuous_valuation_le_one` (Wedhorn Proposition 7.18 (1)).
 - `Ideal.affineBlowup`, `Ideal.mem_affineBlowup_iff`, `Ideal.isRegular_algebraMap_affineBlowup`,
-  `Ideal.affineBlowupLift` (`TauCeti/RingTheory/Ideal/AffineBlowup.lean`): the subalgebra
+  `Ideal.affineBlowupLift` (`TauCeti/RingTheory/Ideal/AffineBlowup/Basic.lean`): the subalgebra
   `A[I/a] ⊆ A[1/a]`, its elements `y/a^k` with `y ∈ I^k`, regularity of `a` on it and its universal
   property. The presentation by a regular sequence is Q7.5 here.
 - `TauCeti.IsRegularLocalRing.flat_frobenius` and `TauCeti.IsRegularRing.flat_frobenius`
