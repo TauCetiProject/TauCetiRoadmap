@@ -55,12 +55,13 @@ roadmap declares no copy of it. One line per cited name or section, old → new:
   `localHasse` of a tuple;
 - exists_of_realization → `TauCeti.RegularFormClass.exists_of_realization`, stated on classes
   with the discriminant in `TauCeti.SquareClassGroup K`;
-- hilbertSign → `TauCeti.hilbertSign`;
+- hilbertSign → the sign `(-1 : ℤˣ) ^ x` of `x : ZMod 2`, Mathlib's power `Int.instUnitsPow`;
 - hilbertSymbol_productFormula → `TauCeti.hilbertSymbol_productFormula`, reciprocity for the
   norm-equation symbols at the finite places, read in the completions, and at the real places
   (6C, item 14); its sign form over Class Field Theory's local invariants is
-  `TauCeti.ClassFieldTheory.hilbertProductFormula` read through `TauCeti.hilbertSign`, with
-  `TauCeti.hilbertSign_add` and `TauCeti.hilbertSign_sum`;
+  `TauCeti.finprod_hilbertSymbol_mul_prod_hilbertSymbol_eq_neg_one_uzpow`: the product of the
+  symbols is `(-1 : ℤˣ) ^ x` for the sum `x : ZMod 2` of the invariants, which
+  `TauCeti.ClassFieldTheory.hilbertProductFormula` shows is `0`;
 - hilbertSymbol_eq_cohomological → `TauCeti.hilbertSymbol_eq_cohomological`, stated over every
   field in which `2` is invertible, for an identification `H²(G_K, μ₂) ≃+ ZMod 2` taken as an
   argument, rather than over a nonarchimedean local field (6C, item 13);
@@ -205,9 +206,9 @@ Each layer states its results against this list.
   `z² − ax² − by² = 0` has a nontrivial zero (*A Course in Arithmetic* III.1.1), and with the norm
   criterion `b ∈ N(K(√a)ˣ)`. After symmetry, the orientation by `b ∈ N(K(√a)ˣ)` and Serre's
   orientation `(a,b) = 1` iff `a ∈ N(K(√b)/K)` are interchangeable, so a source may be read in
-  either. Values live in `ℤˣ = {±1}`; the additive avatar is `ZMod 2` through
-  `TauCeti.hilbertSign`, and the cohomological avatar is `μ₂ ≃ ZMod 2` through
-  `TauCeti.mu2EquivZMod2` in Layer 7.
+  either. Values live in `ℤˣ = {±1}`; the additive avatar is `ZMod 2` through the sign
+  `x ↦ (-1 : ℤˣ) ^ x` (Mathlib's `Int.instUnitsPow`), and the cohomological avatar is
+  `μ₂ ≃ ZMod 2` through `TauCeti.mu2EquivZMod2` in Layer 7.
 - **Steinberg hypotheses.** Wherever `(a, 1−a)` or `(a) ∪ (1−a)` occurs, the statement carries
   `a : Kˣ` together with `h : (1 : K) − a ≠ 0`, so that `1 − a` has a unit coercion.
 - **Pfister forms.** `⟨⟨a⟩⟩ = ⟨1, −a⟩` and `⟨⟨a, b⟩⟩ = ⟨1, −a⟩ ⊗ ⟨1, −b⟩ ≅ ⟨1, −a, −b, ab⟩`. This
@@ -307,7 +308,7 @@ Each layer states its results against this list.
   | 2 | `Algebra/Quaternion/{NormForm,Split,SquareSplit,Steinberg,SymbolEquiv,AlgEquiv,SplittingCriterion,Binary}.lean` | `QuaternionAlgebra.normForm`, `TauCeti.QuaternionAlgebra.nonempty_algEquiv_matrix_tfae` |
   | 3 | `LinearAlgebra/QuadraticForm/RegularFormClass/{Discriminant,BaseChange}.lean` | `TauCeti.RegularFormClass.discr`, `TauCeti.RegularFormClass.signedDiscr` |
   | 4 | `LinearAlgebra/QuadraticForm/Witt/{Ring,FundamentalIdeal,Discriminant,Round}.lean`, `Witt/Pfister/` | `TauCeti.WittGrothendieckRing`, `TauCeti.WittRing`, `TauCeti.fundamentalIdeal`, `TauCeti.pfisterFormClass`, `TauCeti.oneFoldPfister_smul_equivalent_iff`, `TauCeti.twoFoldPfister_smul_equivalent_iff` |
-  | 5 | `Algebra/BrauerGroup/Group.lean`, `Algebra/Quaternion/{BrauerClass,Subgroup}.lean`, `LinearAlgebra/QuadraticForm/RegularFormClass/{Hasse/Basic,Clifford}.lean`, `LinearAlgebra/QuadraticForm/Witt/Clifford.lean` | `TauCeti.BrauerGroup.instCommGroup`, `TauCeti.BrauerGroup.quaternionClass`, `TauCeti.RegularFormClass.hasseInvariant`, `TauCeti.RegularFormClass.cliffordInvariant`, `TauCeti.cliffordHomI2` |
+  | 5 | `Algebra/BrauerGroup/Group.lean`, `Algebra/Quaternion/{BrauerClass,Subgroup}.lean`, `LinearAlgebra/QuadraticForm/RegularFormClass/{Hasse/Basic,Clifford/Basic}.lean`, `LinearAlgebra/QuadraticForm/Witt/Clifford.lean` | `TauCeti.BrauerGroup.instCommGroup`, `TauCeti.BrauerGroup.quaternionClass`, `TauCeti.RegularFormClass.hasseInvariant`, `TauCeti.RegularFormClass.cliffordInvariant`, `TauCeti.cliffordHomI2` |
   | 6 | `NumberTheory/LocalField/{Uniformizer,Squares,SquareClass}.lean`, `NumberTheory/HilbertSymbol/`, `NumberTheory/LocalField/QuadraticForm/` | `TauCeti.dyadicLevel`, `TauCeti.IsUniformizer`, `TauCeti.quadraticDefect`, `TauCeti.hilbertSymbol`, `TauCeti.hilbertSymbol_mul_right`, `TauCeti.RegularFormClass.localHasse`, `TauCeti.RegularFormClass.eq_iff_rank_eq_and_discr_eq_and_localHasse_eq`, `TauCeti.RegularFormClass.exists_of_realization`, `TauCeti.hilbertSymbol_padicTwo` |
   | 7 | `FieldTheory/GaloisCohomology/MuTwo/`, `Algebra/CrossedProduct/`, `Algebra/CentralSimple/FiniteGalois.lean` | `TauCeti.mu2EquivZMod2`, `TauCeti.kummerClass`, `TauCeti.h2MuToUnits`, `TauCeti.brauerCohomologyEquiv`, `TauCeti.brauer2EquivH2`, `TauCeti.brauerCohomologyEquiv_uliftEquiv`, `TauCeti.cup_kummerClass_eq_zero_iff`, `TauCeti.hilbertSymbol_eq_cohomological` |
   | 8 | `FieldTheory/QuadraticForm/StiefelWhitney/{Class,Hasse,Clifford}.lean` | `TauCeti.sw1Class`, `TauCeti.sw2Class` |
@@ -1348,7 +1349,8 @@ site, and every statement of 6B, 6C and 6D is written against these objects.
   `TauCeti/NumberTheory/LocalField/SquareClasses.lean`); that choice of `u` is part of the statement.
 - **The graded pieces.** `U(K,0)/U(K,1) ≃* 𝓀[K]ˣ` is `TauCeti.unitFiltrationGradedZeroEquivResidueFieldUnits`
   (`TauCeti/NumberTheory/LocalField/UnitFiltration/Basic.lean`), and `U(K,i)/U(K,i+1) ≃ 𝓀[K]⁺` for
-  `i ≥ 1` is `TauCeti.unitFiltrationGradedSuccEquivResidueField` (`UnitFiltration/Graded.lean`). ⚠ The
+  `i ≥ 1`, for a chosen uniformizer, is `TauCeti.unitFiltrationGradedSuccEquivResidueFieldOfUniformizer`
+  (`UnitFiltration/Uniformizer.lean`). ⚠ The
   depth-zero piece is multiplicative and the deeper pieces are additive, and the two statements stay
   apart. 6B uses the additive form: it improves an approximation `u = 1 + ε` with `v_K(ε) = d` by
   writing the residue of `ε` as a square, which is possible because the piece is `𝓀[K]⁺` and a finite
@@ -1635,7 +1637,7 @@ Milestones, in this order, each Tau Ceti's:
     `(2,5) = −1` with every other basis pairing `+1`, `TauCeti.toMatrix_hilbertSymbolForm_padicTwo`. The
     matrix is nondegenerate over `𝔽₂`, which is item 6 on this basis.
 13. **The symbol is the mod-2 specialization of the cohomological pairing.** With the dictionary
-    `0 ↦ +1`, `1 ↦ −1` (`TauCeti.hilbertSign`), `(a,b)_K` is the sign of
+    `0 ↦ +1`, `1 ↦ −1` (`x ↦ (-1 : ℤˣ) ^ x`), `(a,b)_K` is the sign of
     `TauCeti.ClassFieldTheory.localSymbol` at the Kummer cup pairing of `(a)` and `(b)`:
     `TauCeti.hilbertSymbol_eq_cohomological`, from the vanishing comparison
     `TauCeti.localSymbol_eq_zero_iff_cup` (`TauCeti/FieldTheory/GaloisCohomology/MuTwo/LocalSymbol.lean`),
@@ -1753,10 +1755,10 @@ uniqueness of the quaternion division algebra.
 normalized invariant `TauCeti.ClassFieldTheory.h2MuEquivZMod` on `H²(G_K, μ₂)` sends that class to `1`
 exactly when `(a,b)_K = −1` (`TauCeti.BrauerGroup.h2MuEquivZMod_eq_one_iff_hilbertSymbol_eq_neg_one`).
 So, as an equality of signs and not only an equivalence of vanishings,
-`(a,b)_K = hilbertSign (localSymbol (a) (b))` for the local symbol built on any identification
+`(a,b)_K = (-1) ^ localSymbol (a) (b)` for the local symbol built on any identification
 `H²(G_K, μ₂) ≃+ ZMod 2`, `h2MuEquivZMod` among them, which is
 `TauCeti.hilbertSymbol_eq_cohomological`. ⚠ Tau Ceti's
-`TauCeti.hilbertSymbol_eq_hilbertSign_kummerBrauerClass` reads the sign through an injective additive
+`TauCeti.hilbertSymbol_eq_neg_one_uzpow_kummerBrauerClass` reads the sign through an injective additive
 map `Br K →+ ZMod 2`, and over `K` there is none, because `invMap` identifies `Br K` with the infinite
 group `ℚ/ℤ`; it is the form for a field whose Brauer group has at most two elements, such as `ℝ` or
 a finite field, and not a form of this milestone, whose Brauer-side statement is the invariant-map
