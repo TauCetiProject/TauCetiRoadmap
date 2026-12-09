@@ -57,15 +57,16 @@ The exponential on `ℝ`:
 - `1 + x ≤ eˣ`: `Real.add_one_le_exp`; strict for `x ≠ 0`: `Real.add_one_lt_exp`.
   `1 − x ≤ e^(−x)`: `Real.one_sub_le_exp_neg`; equivalently `1 − e^(−x) ≤ x`.
 - `(1 + x)ⁿ ≤ e^(nx)` for `x ≥ −1`: `pow_le_pow_left₀` applied to `Real.add_one_le_exp`, then
-  `Real.exp_nat_mul`. `(1 − x)ⁿ ≤ e^(−nx)` for `x ≤ 1`: the same with `Real.one_sub_le_exp_neg`.
+  `Real.exp_natCast_mul`. `(1 − x)ⁿ ≤ e^(−nx)` for `x ≤ 1`: the same with `Real.one_sub_le_exp_neg`.
   The real-exponent form `(1 + x)^r ≤ e^(rx)` for `x ≥ −1`, `r ≥ 0`: `Real.rpow_le_rpow` and
   `Real.exp_mul`.
-- `(1 − t/n)ⁿ ≤ e^(−t)` for `t ≤ n`: `Real.one_sub_div_pow_le_exp_neg`; at `t = −x` this is
-  `(1 + x/n)ⁿ ≤ eˣ` for `x ≥ −n`. `(1 + 1/n)ⁿ ≤ e`: `Real.one_add_inv_pow_le_exp`.
+- `(1 − t/n)ⁿ ≤ e^(−t)` for `t ≤ n`: `Real.one_sub_div_pow_le_exp_neg`. `(1 + x/n)ⁿ ≤ eˣ` for
+  `x ≥ −n`: `Real.one_add_div_pow_le_exp`. `(1 + 1/n)ⁿ ≤ e`: `Real.one_add_inv_pow_le_exp`.
 - `eˣ − 1 ≤ x eˣ`: multiply `Real.one_sub_le_exp_neg` by `eˣ`.
 - For `x ≥ 0` (each of the three needs it): `∑_{i<n} xⁱ/i! ≤ eˣ`: `Real.sum_le_exp_of_nonneg`;
   `xⁿ/n! ≤ eˣ`: `Real.pow_div_factorial_le_exp`; `1 + x + x²/2 ≤ eˣ`:
   `Real.quadratic_le_exp_of_nonneg`.
+- `∑_{i<n} xⁱ/i! ≤ eˣ` for even `n` and every real `x`: Tau Ceti's `Real.sum_le_exp_of_even`.
 - `eˣ ≤ 1 + x + x²/2` for `x ≤ 0`: Tau Ceti's `Real.exp_le_one_add_add_sq_div_two_of_nonpos`.
 - `|eˣ − 1 − x| ≤ x²` and `|eˣ − 1| ≤ 2|x|` for `|x| ≤ 1`: `Real.abs_exp_sub_one_sub_id_le`,
   `Real.abs_exp_sub_one_le`; hence `eˣ ≤ 1 + x + x²` there. The general remainder for
@@ -86,8 +87,8 @@ The logarithm on `(0, ∞)`:
   `|log a − log b| ≤ |a − b| / min(a, b)`.
 - The Taylor remainder of `log(1 − x)` for `|x| < 1`: `Real.abs_log_sub_add_sum_range_le`.
 - `−log(1 − x) − x ≤ x²/(2(1 − x))` for `0 ≤ x < 1`: Tau Ceti's `Real.neg_log_one_sub_sub_le`.
-  `−log(1 − x) ≤ x + 2x²` on `[0, 1/2]`: Tau Ceti's `Real.neg_log_one_sub_le_add_two_mul_sq`;
-  hence `−log(1 − x) ≤ 2x` and `(1 − x)⁻¹ ≤ e^(2x)` there.
+  `−log(1 − x) ≤ x + 2x²` for `x ≤ 1/2`: Tau Ceti's `Real.neg_log_one_sub_le_add_two_mul_sq`;
+  hence `−log(1 − x) ≤ 2x` and `(1 − x)⁻¹ ≤ e^(2x)` on `[0, 1/2]`.
 - `−log(1 − x) ≤ x + x²` for every `x ≤ 1/2`, equivalently `e^(−x−x²) ≤ 1 − x`. On `[0, 1/2]`:
   `Real.neg_log_one_sub_sub_le` and `x²/(2(1 − x)) ≤ x²`. For `x ≤ 0`:
   `Real.one_sub_inv_le_log_of_pos` at `1 − x` gives `−log(1 − x) ≤ (1 − x)⁻¹ − 1`, and
@@ -105,7 +106,8 @@ Hyperbolic and complex forms:
 - `(1 + t/n)ⁿ → eᵗ` as `n → ∞`, for real and for complex `t`: `Real.tendsto_one_add_div_pow_exp`,
   `Complex.tendsto_one_add_div_pow_exp`. The limit of 4.3 extends them to `𝔸`.
 - `‖exp x‖ ≤ e^‖x‖` in a normed ℚ-algebra with `‖1‖ ≤ 1`: Tau Ceti's
-  `TauCeti.norm_exp_le_exp_norm`.
+  `TauCeti.norm_exp_le_exp_norm`. `‖exp x − 1‖ ≤ e^‖x‖ − 1` in a complete normed ℚ-algebra (no
+  condition on `‖1‖`): Tau Ceti's `TauCeti.norm_exp_sub_one_le`.
 - `|sin x| ≤ |x|`: `Real.abs_sin_le_abs`; hence `|sin(nx)| ≤ n|x|`.
 
 ## Layer 1: the real exponential
@@ -119,7 +121,8 @@ Source: Taylor's theorem with the Lagrange remainder, DLMF 1.4.36, applied to `e
 the remainder is `e^c xⁿ/n!` with `c` between `x` and `0`.
 
 At `n = 2` this is `1 + x ≤ eˣ`. At `n = 3` it is Tau Ceti's quadratic bound for `x ≤ 0`. Mathlib
-proves the opposite side for `x ≥ 0` (`Real.sum_le_exp_of_nonneg`). The statement fails for
+proves the opposite side for `x ≥ 0` (`Real.sum_le_exp_of_nonneg`). For even `n` the lower half
+is Tau Ceti's `Real.sum_le_exp_of_even`, for every real `x`. The statement fails for
 `x > 0`; see the Checks.
 
 *Needs:* Mathlib `Real.hasDerivAt_exp`, `monotoneOn_of_deriv_nonneg`, `antitoneOn_of_deriv_nonpos`.
@@ -307,15 +310,17 @@ bound is 1.2 at the point `‖x‖ ≥ 0`, where `max(1, e^‖x‖) = e^‖x‖`
 **Theorem** (`norm_exp_sub_exp_le`). For `a, b ∈ 𝔸`,
 `‖exp a − exp b‖ ≤ e^max(‖a‖, ‖b‖) ‖a − b‖`.
 
-On `𝔸 = ℝ` the mean value theorem gives the sharper `|eᵃ − eᵇ| ≤ e^max(a, b) |a − b|`, since
-`max(a, b) ≤ max(|a|, |b|)`; 4.2 is the form that survives in an algebra, where only norms are
-available. It also gives `‖exp(a + h) − exp a‖ ≤ ‖h‖ e^(‖a‖ + ‖h‖)`.
+On `𝔸 = ℝ`, Tau Ceti's `Real.abs_exp_sub_exp_le` at `M = max(a, b)` gives the sharper
+`|eᵃ − eᵇ| ≤ e^max(a, b) |a − b|`, since `max(a, b) ≤ max(|a|, |b|)`; 4.2 is the form that
+survives in an algebra, where only norms are available. It also gives
+`‖exp(a + h) − exp a‖ ≤ ‖h‖ e^(‖a‖ + ‖h‖)`.
 
 *Needs:* Mathlib `NormedSpace.exp_series_hasSum_exp'`, `norm_pow_le'`, `norm_tsum_le_tsum_norm`,
 `Real.summable_pow_div_factorial`, `Real.exp_eq_exp_ℝ`, `NormedSpace.expSeries_div_hasSum_exp`.
 (Proved here.)
 
-*Route.* Put `M = max(‖a‖, ‖b‖)`. First, `‖aᵏ − bᵏ‖ ≤ k Mᵏ⁻¹ ‖a − b‖` for `k ≥ 1`, by induction.
+*Route.* Put `M = max(‖a‖, ‖b‖)`. First, `‖aᵏ − bᵏ‖ ≤ k Mᵏ⁻¹ ‖a − b‖` for `k ≥ 1`, by induction
+(Tau Ceti also states this, as `TauCeti.norm_pow_sub_pow_le`).
 At `k = 1` it is an equality. For the step, `aᵏ⁺¹ − bᵏ⁺¹ = a(aᵏ − bᵏ) + (a − b)bᵏ`, which holds
 without commutation. With `‖bᵏ‖ ≤ ‖b‖ᵏ` for `k ≥ 1` (`norm_pow_le'`), the norm is at most
 `M · k Mᵏ⁻¹‖a − b‖ + Mᵏ‖a − b‖`. Then
@@ -379,7 +384,8 @@ For the limit, the second bound tends to `0`; conclude with
 
 ### Examples
 
-- 4.1 at `n = 1`: `‖exp x − 1‖ ≤ e^‖x‖ − 1 ≤ ‖x‖ e^‖x‖`. On `ℂ` this is DLMF 4.5.16.
+- 4.1 at `n = 1`: `‖exp x − 1‖ ≤ e^‖x‖ − 1 ≤ ‖x‖ e^‖x‖`. On `ℂ` this is DLMF 4.5.16. In a complete
+  normed ℚ-algebra the first inequality is Tau Ceti's `TauCeti.norm_exp_sub_one_le`.
 - 4.3 at `n = 1`: `‖exp x − 1 − x‖ ≤ e^‖x‖ − 1 − ‖x‖`. This is the case `n = 2` of the first
   bound of 4.1.
 
@@ -543,7 +549,7 @@ PaperLib.
 
 - `TauCeti.abs_prod_sub_prod_le_sum_abs_sub` (for a finset `s` and `a b : ι → ℝ` with
   `|a i| ≤ 1` and `|b i| ≤ 1` on `s`: `|∏ a − ∏ b| ≤ ∑ |a i − b i|`),
-  `TauCeti/Algebra/Order/BigOperators/ProdSubProd.lean`; used in 4.3.
+  `TauCeti/Analysis/Normed/Ring/ProdSubProd.lean`; used in 4.3.
 
 ## References
 
