@@ -180,7 +180,7 @@ This general-z λ=0 formula is Rösler 2020 Theorem 5.2, not just its
 diagonal Laguerre specialization. Its proof uses the locally convergent Jack
 1F0 binomial formula Σ_λ[a]_λ^k C_λ(w)/|λ|!=Δ(1−w)^(−a),
 termwise integration near z=1, then holomorphic continuation. The inserted Laguerre integral of §2.1a evaluates every Jack term; the
-binomial formula and domination estimate below justify the summation.
+binomial formula and domination estimate of §1.2 justify the summation.
 The proof order is §2.1 → §2.1a → §1.2a → §2.2.
 Rösler's Γ_n omits d_n; the convention of this roadmap includes it.
 
@@ -263,8 +263,8 @@ For k>0, `Re μ>μ₀`, and `Re z_i>0` for every i, prove absolute convergence a
 `=Γ_n(k;λ+μ·1) P_λ(1/z)Δ(z)^(-μ)`.
 
 First prove `P_λ(D)Δ(x)^(-μ)=(-1)^|λ|[μ]_λ^k P_λ(1/x)Δ(x)^(-μ)`;
-use the required §1.1b composition induction, then §1.2's general-z
-λ=0 transform, its polynomial differentiation identity and symmetrization.
+use the required §1.1b composition induction, then §1.2a's general-z
+λ=0 transform, §1.2's polynomial differentiation identity and symmetrization.
 
 This is Brennecken–Rösler Theorems 3.3 and 3.5, including the d_n factor.
 Macdonald's older manuscript calls it Conjecture (C); that manuscript supplies
