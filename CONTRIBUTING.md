@@ -141,9 +141,12 @@ Apply the **`awaiting-review`** label when you open it. You can do this without 
 access by posting `awaiting-review` on its own line in a new PR comment; see
 [Changing labels by comment](#changing-labels-by-comment).
 
-**A roadmap pull request touches only its own directory under `TauCetiRoadmap/`.** Four files
-list the roadmaps, and all four are derived from the set of directories that contain a
-`README.md`: the "Roadmaps" list in `README.md`, the `area` dropdown in each of the two issue
+**Keep each roadmap pull request focused on one clearly motivated change.** Update other
+roadmaps in the same PR when needed to keep references, dependencies, or shared definitions
+consistent. Put unrelated changes in separate PRs.
+
+Four files list the roadmaps, and all four are derived from the set of directories that contain
+a `README.md`: the "Roadmaps" list in `README.md`, the `area` dropdown in each of the two issue
 templates, and the root `TauCetiRoadmap.lean`. The first three are regenerated and committed by
 the sync bot within about two hours of your PR merging, and `TauCetiRoadmap.lean` carries no
 import list at all because `lakefile.toml` globs every module under `TauCetiRoadmap/`. Adding your
