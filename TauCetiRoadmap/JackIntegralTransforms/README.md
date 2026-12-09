@@ -287,11 +287,36 @@ Laguerre–Selberg integral; d_n(k)=∏Γ(1+jk)/Γ(1+k) is essential.
 
 ## Scope, references and credits
 
+Historical motivation: Jack's 1970 publisher synopsis says that an attempt to
+evaluate integral (5), using an orthogonal-matrix decomposition, led to his
+parameter-dependent invariant polynomials. His 1972 publisher synopsis
+identifies the 1970 §5 definition of pre-zonal polynomials by a surface integral.
+Koornwinder's 2010 review (p. 2) connects this work to multivariate statistics
+and integrals over matrix spaces. These historical accounts do not identify
+the original polynomials or their linear combinations with monic P, integral
+J or C without a normalization comparison. The original equation (5), surface
+domain, measure and normalization are not verified here; recovering them is
+a prerequisite for any additional original-Jack integral target. The concrete
+Dunkl–Laplace targets above retain their stated modern proof sources.
+
+
 No new scalar Selberg theorem, p-adic analysis, all-root-data Dunkl theory,
 Hankel inversion or full pFq convergence classification is included. These
 targets require substantive kernel and integrability development.
 
 
+- H. Jack, *A class of symmetric polynomials with a parameter*,
+  Proc. Roy. Soc. Edinburgh A 69 (1970), 1–18,
+  [DOI:10.1017/S0080454100008517](https://doi.org/10.1017/S0080454100008517),
+  public publisher synopsis only; the original integral (5)/§5 was not read.
+- H. Jack, *A Surface Integral and Symmetric Functions*,
+  Proc. Roy. Soc. Edinburgh A 69 (1972), 347–364,
+  [DOI:10.1017/S0080454100008815](https://doi.org/10.1017/S0080454100008815),
+  public publisher synopsis only; the full original paper was not read.
+- T. H. Koornwinder, *Review of “Jack, Hall-Littlewood and Macdonald
+  polynomials”, V. B. Kuznetsov and S. Sahi (eds.)*,
+  [public review](https://staff.fnwi.uva.nl/t.h.koornwinder/art/review/JackHallLittlewoodReview.pdf),
+  preprint March 5, 2010, pp. 1–2 for historical context; all four pages read.
 - R. P. Stanley, *Some combinatorial properties of Jack symmetric functions*,
   Adv. Math. 77 (1989), 76–115, Theorems 5.4,5.6,5.8,6.1.
 - I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,
