@@ -1384,18 +1384,24 @@ permutation representation on the two cosets of `G_K` is `1⊕χ_K`. The local f
 representations and their additivity on direct sums (ArithmeticGaloisRepresentations §2.5) then
 give `∏_(𝔭∣ℓ) L_𝔭(V^∨|G_K,T^(f(𝔭|ℓ))) = L_ℓ(V^∨,T)·L_ℓ(V^∨⊗χ_K,T)`, and
 NeronModelsAndSemistableAbelianVarieties §5.3i identifies these three factors with Mathlib's
-local polynomials of `E_K` at 𝔭, of `E` at ℓ and of `E^K` at ℓ. For (2), the ideal coefficients
-of «Elliptic coefficient summability» are multiplicative; since ideals factor uniquely and the
-norm is multiplicative, `n ↦ a_n(E_K)` is multiplicative with
+local polynomials of `E_K` at 𝔭, of `E` at ℓ and of `E^K` at ℓ. For (2), `n ↦ a_n(E_K)` is
+multiplicative (Tau Ceti `WeierstrassCurve.isMultiplicative_LFunction`, for a curve over any
+number field), and since the ideals of ℓ-power norm are the products of powers of the primes
+above ℓ, the multiplicative ideal coefficients of «Elliptic coefficient summability» give
 `∑_(k≥0) a_(ℓ^k)(E_K)T^k = ∏_(𝔭∣ℓ) P_𝔭(E_K,T^(f(𝔭|ℓ)))^(-1)`, while
 `∑_(k≥0) a_(ℓ^k)(E)T^k = P_ℓ(E,T)^(-1)`. By (1) both sides of (2) are multiplicative with the
 same ℓ-power series at every ℓ. Absolute convergence for `Re s>3/2` (that section, applied to
 `E` and `E^K` over ℚ and to `E_K` over `K`) and Mathlib's convolution identity for L-series give
 the product of the series. For (3), the identity theorem on the connected half-plane `Re s>3/2`
 gives uniqueness, and the functional equation is the product of those of `E` and `E^K`. For (4),
-each Dirichlet series has first coefficient 1 and converges absolutely for `Re s>3/2`, so it
-tends to 1 as `s→+∞` through real values; a holomorphic function that is not identically zero
-has finite order at 1, and orders add under products (Mathlib `analyticOrderAt_mul`).
+`L(E,s)`, `L(E^K,s)` and `L(E_K,s)` are continuations to ℂ, in the sense of Tau Ceti
+`LSeries.IsContinuationOn`, of the Dirichlet series of `E` and `E^K` over ℚ and of `E_K` over
+`K` (the identity theorem carries the agreement on `Re s>3/2` to the half-plane of absolute
+convergence), and these series have first coefficient 1 (Tau Ceti
+`WeierstrassCurve.LFunction_apply_one`). By Tau Ceti
+`WeierstrassCurve.analyticOrderAt_ne_top_of_isContinuationOn` each of the three has finite order
+at 1, so none is identically zero, and the orders add under the product of (3) (Mathlib
+`analyticOrderAt_mul`).
 
 *Sources and prerequisites.* The local factor comparison uses ArithmeticGaloisRepresentations
 §1.3 (projection formula) and §2.5 (local factors of induced representations, additivity),
@@ -1403,7 +1409,8 @@ NeronModelsAndSemistableAbelianVarieties §5.3i (Mathlib's local polynomial as t
 of the dual Tate module over any number field) and EllipticCurves Layer 5 (the quadratic twist
 and its point isomorphism). The analytic statements use «Elliptic coefficient summability» and
 «Continuation and the functional equation» of this layer, Mathlib
-`NumberTheory/LSeries/Convolution.lean` and the analytic identity theorem.
+`NumberTheory/LSeries/Convolution.lean`, Tau Ceti
+`TauCeti/AlgebraicGeometry/EllipticCurve/LFunction.lean` and the analytic identity theorem.
 
 **Checks.**
 
@@ -1660,6 +1667,22 @@ comparisons and the comparison with Mathlib's local polynomial, retaining the wi
 terms at 2 and 3. In particular the conductor is positive, good reduction is equivalent
 to prime-to-conductor, and multiplicative reduction is equivalent to conductor exponent
 one.
+
+For the quadratic base change factorization of R29.6, ArithmeticGaloisRepresentations §1.3
+supplies the projection formula for induction from an open subgroup, and §2.5 the local factors
+of induced representations and the additivity of local factors on direct sums. EllipticCurves
+Layer 5 supplies the quadratic twist of an elliptic curve by a separable quadratic extension,
+again elliptic, and its point isomorphism over every field containing the extension, which
+intertwines the Galois actions up to the quadratic character: Tau Ceti
+`WeierstrassCurve.quadraticTwist`, `WeierstrassCurve.isElliptic_quadraticTwist`,
+`WeierstrassCurve.quadraticTwistPointEquiv` and
+`WeierstrassCurve.quadraticTwistPointEquiv_map_eq_quadraticCharacter_smul_map` in
+`TauCeti/AlgebraicGeometry/EllipticCurve/QuadraticTwist/Basic.lean`. For a curve over any number
+field, `TauCeti/AlgebraicGeometry/EllipticCurve/LFunction.lean` supplies multiplicativity of
+the coefficients (`WeierstrassCurve.isMultiplicative_LFunction`), first coefficient 1
+(`WeierstrassCurve.LFunction_apply_one`), and finite order at each point for every continuation
+of the series to a connected open set
+(`WeierstrassCurve.analyticOrderAt_ne_top_of_isContinuationOn`).
 
 AlgebraicModularFormsAndSerreWeights §§6.1–6.2 supply the classical rank-two newform
 representation. AutomorphicGaloisRepresentations §§1.5, 6.1–6.2 and 6.4 supply its
