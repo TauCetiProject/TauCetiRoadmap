@@ -1,12 +1,14 @@
 # Roadmap: low-rank modular-data classification
 
 **Summary.** Prove numerical Verlinde associativity, the twelve linear
-SL₂(ℤ) lifts and their level/Galois restrictions, the integral squared-Egyptian-
+SL₂(ℤ) lift relations under explicit level/Galois hypotheses, the integral squared-Egyptian-
 fraction reduction, and classification by simultaneous relabeling. Concrete
 classification targets are rank one, the eight rank-two raw data below, and
-the rank 3–12 lists of Ng–Rowell–Wen. The rank-twelve theorem has an explicit
-exceptional-level hypothesis. Numerical classification does not establish
-categorification or equivalence of tensor categories.
+numerical membership/inequivalence checks for the rank 3–12 lists of
+Ng–Rowell–Wen. Higher-rank exhaustiveness is conditional on realization
+by a modular tensor category and the categorical inputs named in §3.2.
+The rank-twelve target also retains its exceptional-level hypothesis.
+Numerical admissibility alone does not give higher-rank exhaustiveness.
 
 ## Conventions
 
@@ -14,7 +16,7 @@ Use raw S with unit 0, S₀₀=θ₀=1, real nonzero dᵢ=S₀ᵢ, D²=Σdᵢ²>
 T=diag(θ), an involution i↦i* fixing 0, and Cᵢⱼ=δᵢ,ⱼ*.
 Require S symmetric, SS†=D²I, S²=D²C, and (ST)³=p⁺S²,
 where p±=Σdᵢ²θᵢ^(±1). Raw order N=ord(T), projective order, and the
-level n=ord(ρ(t)) of a normalized linear lift are distinct integers.
+level n=ord(ρ(t)) of a normalized linear lift are distinct notions.
 
 Nᵢⱼᵏ=D⁻²Σₗ SₗᵢSₗⱼconj(Sₗₖ)/dₗ. The source's balancing is
 Sᵢⱼ=ΣₖNᵢⱼᵏ(θᵢθⱼ/θₖ)dₖ. Raw equivalence is simultaneous relabeling
@@ -38,7 +40,7 @@ Source: Ng–Rowell–Wen v2, Proposition II.1 items 4,6–7.
 
 ### 1.2 Admissibility and numerical fusion
 
-Define `NRWAdmissible` by **all ten items of Proposition II.1**, adopting:
+Define the proposed predicate NRWAdmissible by **all ten items of Proposition II.1**, adopting:
 
 - Symmetric S; diagonal unitary T of exact order N with θ₀=1.
 - S₀₀=1, real nonzero dimensions, positive D, SS†=D²I, S²=D²C,
@@ -60,9 +62,11 @@ Define `NRWAdmissible` by **all ten items of Proposition II.1**, adopting:
 These bullets group source matrix clauses; the definition is the conjunction
 of **items 1–10**, stronger than native `CoreConditions`. The physical
 central-charge equations (9)–(12) following the proposition are excluded:
-the source labels them conjectures/observations. Classification also uses
+(9), (10) and (12) are conjectures or observations; (11) is a cited result
+not used here. Classification also uses
 the lift/Galois predicate of §2.1:
-`FullAdmissible := NRWAdmissible ∧ LiftConditions`.
+the proposed predicate FullAdmissible is NRWAdmissible ∧ LiftConditions.
+This is a numerical predicate; it does not imply categorical realization.
 
 Prove spectral diagonalization gives associativity and the unit rule under
 exactly S₀₀=1, symmetric S, dₗ≠0 and SS†=D²I. Both associativity sides
@@ -79,14 +83,20 @@ indicator/conductor and lift/Galois carriers beyond the native core.
 
 ### 1.3 Categorical convention comparison
 
-For categorical data with the same real dimensions, fusion coefficients and
-unitary twists θ, prove S_raw=conj(S_cat), where S_cat is the trace-of-double-
+For categorical data with the same real dimensions, integer fusion coefficients
+and unitary twists θ, **assume the categorical balancing identity**
+S_cat,ij=θ_i⁻¹θ_j⁻¹Σ_k N_ij^k θ_k d_k
+(EGNO Proposition 8.13.8, for a pre-modular category). Under this explicit
+hypothesis and §1.2's inverse-twist balancing, prove S_raw=conj(S_cat), where S_cat is the trace-of-double-
 braiding matrix. Its convention uses T_cat=diag(θ⁻¹); T_raw=diag(θ).
 Conjugating its τ⁻ relation gives (S_raw T_raw)³=p⁺S_raw².
 This is conditional on those categorical inputs and does not imply realization.
 
-*Needs:* 1.2; BraidedFusionAndModularData §§2.2,3.1–3.2 for categorical
-balancing, trace S, twists and Gauss sums. Source: II.1 item10.
+*Needs:* 1.2; BraidedFusionAndModularData §1.1 for trace S and
+§§2.2,3.1–3.2 for Verlinde, Gauss sums and the projective relation;
+PivotalSpherical Layer 10 for the ribbon twist. Categorical balancing is
+an explicit hypothesis, not a theorem attributed to those supplier sections.
+Sources: II.1 item 10; EGNO Proposition 8.13.8.
 
 **Check.** For ℤ/3, ω=exp(2πi/3), Sᵢⱼ=ω^(ij), θ=(1,ω,ω),
 i*=−i. Then S₁₁=ω, p⁺=1+2ω=i√3, Verlinde is the group law, and
@@ -97,22 +107,35 @@ S₁₁=ω². The semion has real S and does not distinguish the two S conventio
 
 ### 2.1 Linear lifts, Galois symmetry and levels
 
-For each admissible datum choose the twelve linearizations of Proposition II.4,
-including the corresponding central-charge/character choices. Prove its
-**items 1–13**: representation relations, congruence property, conductor/level
-restrictions N|n|12N, cyclotomic entry/column restrictions and signed-permutation
-Galois identities. Define `LiftConditions` as existence of these twelve lifts
-satisfying those thirteen source clauses. In particular the Galois matrix is
-a signed permutation, with its level-dependent exponents as in that proposition.
-Prove the Cauchy prime restriction of II.1 item7 for this class.
+For a NRWAdmissible datum, positive D and c∈ℚ with
+p⁺=D exp(2πic/8), define, for α=0,…,11,
+ρ_α(s)=ζ₄^(−α)S/D,
+ρ_α(t)=ζ₁₂^α exp(−2πic/24)T.
+Prove ρ_α(s)²=(−1)^α C, ρ_α(s)⁴=I and
+(ρ_α(s)ρ_α(t))³=ρ_α(s)²; hence the supplied SL₂(ℤ) presentation
+constructs a linear representation. Prove unitarity, symmetry and
+N|ord(ρ_α(t)), using T₀₀=1 for the last divisibility.
+The minus sign in ζ₄^(−α) is essential: source equations (16)–(17)
+print the opposite sign, whereas equation (39) has this consistent one.
 
-State §III's congruence-irreducible decomposition and basis-change equations
-as reductions: every FullAdmissible datum gives those equations; a surviving
-solution must still satisfy full admissibility. Conjectural central-charge
-filters do not enter exhaustiveness.
+Define the proposed predicate LiftConditions by existence of these twelve
+lifts satisfying **all items 1–13 of Proposition II.4**. Beyond the derived
+representation relations above, finite level, congruence-kernel containment,
+N|n|12N, cyclotomic entry/column restrictions, signed-permutation Galois
+identities and their specified level-dependent exponents are hypotheses.
+They are not claimed consequences of NRWAdmissible. The Cauchy prime
+restriction is likewise already an assumed clause of NRWAdmissible.
 
-*Needs:* 1.1–1.2, SL₂(ℤ) representations, congruence quotients and cyclotomic
-Galois actions, owned here. Source: Proposition II.4 items1–13 and §III.
+Prove §III's congruence-irreducible decomposition and basis-change equations
+for a FullAdmissible datum using these hypotheses; every surviving solution
+must still satisfy the full predicate. The forward implication from an MTC
+to all lift/Galois clauses requires additional categorical theorems and is
+not supplied by the projective relation alone.
+
+*Needs:* 1.1–1.2; BraidedFusionAndModularData §3.2 for the SL₂(ℤ)
+presentation. This section owns the level, reduction to SL₂(ℤ/n), cyclotomic
+Galois actions and diagonal Galois matrices D_ρ(σ), under LiftConditions.
+Source: Proposition II.4 items 1–13, equations (16)–(17)/(39), and §III.
 
 ### 2.2 Integral dimension types
 
@@ -128,7 +151,7 @@ For a nonpointed integral fusion ring, with dᵢ>1, let
 Zᵢ={j≠0 | N_(i,i*)^j≠0} and gᵢ=gcd{dⱼ | j∈Zᵢ}.
 Prove dᵢ²≡1 mod gᵢ and gcd(dᵢ,gᵢ)=1 (Lemma5.3).
 For a nontrivial perfect integral fusion ring (the unit is its only
-one-dimensional basis element), let Z′ᵢ={j≠0 | dⱼ<dᵢ²}.
+one-dimensional basis element), for i≠0 let Z′ᵢ={j≠0 | dⱼ<dᵢ²}.
 Prove gcd{dⱼ | j∈Z′ᵢ}=1, hence gcd(d₁,…,d_(r−1))=1
 (Proposition5.4). These are ring-level type restrictions.
 
@@ -137,29 +160,33 @@ over ℂ of global FP dimension p^a q^b. It is not a general fusion-ring
 exclusion: the source gives a perfect ring of dimension143 as a counterexample,
 and leaves the 1-Frobenius extension open. Do not use it to exclude numerical
 rings without proving its required categorical or restricted-class hypothesis.
-The source's 10628 ring count through rank12 is reported provenance, not a
+The source's 10628 ring count through rank12 is a source count, not a
 classification theorem target inferred from these criteria alone.
 
-The integral modular-data targets are the FullAdmissible class of Layer3
-with all dᵢ positive integers, using the source's exact modular-data lists.
+The numerical positive-integral branch verifies members of the source lists.
+Its exhaustive direction is restricted as in §3.2 to data of an MTC and
+the explicit categorical conditions used there. The numerical FullAdmissible
+predicate by itself does not license categorical exclusions.
 The classification scope here is ranks1–12. The rank13 results of the
 second paper provide provenance for its reductions and are not an added
 classification target of this roadmap.
 
 *Needs:* 1.2, positive integral dimensions, fusion rules, divisibility and
 rational inequalities. Source: Alekseyev–Bruns–Palcoux–Petrov v10,
-§4 Proposition4.1, §5, §§6.1–6.3, §7; §1 gives the 10628 claim.
+§4 Proposition 4.1, §5 Lemma 5.3 and Propositions 5.2, 5.4;
+§§1,7 for the count. Sections 6.1–6.3 describe the Normaliz solver.
 
 ## Layer 3: concrete classification statements
 
 ### 3.1 Ranks one and two
 
-Rank one: every normalized raw datum satisfying CoreConditions is S=T=C=(1),
-and conversely this datum satisfies CoreConditions for every N. Native:
-`rankOneDatum`, `rank_one_classification`.
+Rank one is a boundary sanity check: every normalized raw datum satisfying
+CoreConditions is S=T=C=(1), and conversely it satisfies the core for every N.
 
-Rank two: every FullAdmissible datum is raw-equivalent to exactly one of these
-eight members; each member is FullAdmissible. All have
+Rank two: the numerical core for some N>0, nonnegative integer Verlinde
+witnesses and SourceBalancing suffice for exact membership in the following
+eight-element set. Prove this iff statement without lift/Galois or categorical
+assumptions. Separately verify each member is FullAdmissible. All have
 S=[[1,d],[d,−1]], θ=(1,exp(2πih)), C=I:
 
 | d | h |
@@ -172,7 +199,9 @@ S=[[1,d],[d,−1]], θ=(1,exp(2πih)), C=I:
 Each h is a separate member. Positive dimensions keep only the first two
 rows. Raw equivalence does not identify members by changing dimension signs.
 
-*Needs:* 1.2,2.1. Source: Appendix G §1, PDF208–209, (1,1)–(3,2).
+*Needs:* 1.2 for the core eight-member classification, §2.1 only for
+full-admissibility verification. Source: Appendix G §1, pp. 208–209,
+(1,1)–(3,2).
 
 ### 3.2 Ranks three through twelve
 
@@ -180,31 +209,51 @@ For r=3,…,11 let L_r contain all members (iGO,iMD) of Appendix G's
 section labelled Rank r, including nonunitary/Galois members. Use exact
 algebraic S and dimensions, rational spins exponentiated by exp(2πi·),
 and duality from S²/D²; floating `df` values are not definitions.
-Prove each member FullAdmissible, distinct members raw-inequivalent, and
-every FullAdmissible rank-r datum raw-equivalent to a member.
+Prove each member FullAdmissible and distinct members raw-inequivalent.
+The **exhaustive direction** is a separate conditional target: a rank-r
+FullAdmissible datum that is the raw data of an MTC, with the categorical
+inputs below, is raw-equivalent to a member. Do not infer this from numerical
+II.1/II.4 alone.
 Use Appendix G's numerical list, not Appendix F's positive/unitary list
 or Table I's topological-order summary.
 
 At rank12 define ExceptionalFree by **none of the twelve lifted levels**
 being 5,7 or14. Filter Appendix G's Rank12 list by the same predicate.
-The three classification conclusions then have hypotheses
-FullAdmissible∧ExceptionalFree. This deliberately restricted statement
+Membership and inequivalence are numerical; the exhaustive direction has
+FullAdmissible, ExceptionalFree, MTC realization and the same categorical
+inputs as the lower ranks. This deliberately restricted statement
 does not substitute raw N for a lifted level. Unrestricted rank12
 classification additionally needs exclusion of unlisted admissible solutions
 in those level branches; the source's bounded search is insufficient.
 
+For the integral exhaustive branch, **assume the categorical inputs used
+by §VI**, in addition to the MTC itself: equal-dimension universal-grading
+components with C₀=C_ad=C_C(C_pt); centralizer dimension equality of
+Lemma VI.1; the modularization and fermion/boson consequences of
+Proposition VI.2; solvability/nontrivial invertibles for dimensions p^a q^b;
+and the case exclusions of §VI.B/Table VII. Twists must also satisfy the
+Anderson–Moore–Vafa congruences (152)–(153). These are additional necessary
+inputs on the realized class, not consequences claimed of FullAdmissible.
+The rank-seven dimension-16 case [1,1,1,1],[2],[2],[2] is excluded by a
+categorical central-boson contradiction (§VI.B.1), not by a numerical
+admissibility computation. Cases still lacking a formal categorical proof
+remain conditional; the source's computer search alone is not a proof.
+
 *Needs:* 1.2,2.1, exact Appendix G families and completeness/inequivalence
-reductions; 2.2 for integral subcases. Source: v2 abstract, §III and
-Appendix G §§2–11 (Rank3–Rank12).
-The native file lacks these table families, full admissibility and lift
-carriers. Its rank-one theorem does not replace higher-rank classification.
+reductions; 2.2 for integral subcases; an MTC realization and the explicit
+categorical inputs above for exhaustiveness. BraidedFusionAndModularData
+§§1.1,2.2,3.1–3.2 supplies only the named trace/Verlinde/Gauss/projective
+interfaces, not all the additional categorical exclusions.
+Sources: v2 abstract and §I.C; §§III,VI.A–VI.C, equations (152)–(153),
+Table VII; Appendix G §§2–11 (Rank 3–Rank 12).
 
 ## Ownership, references and credits
 
 Mathlib supplies cyclotomic fields and finite matrices. This roadmap owns
 numerical admissibility, raw equivalence, linear lifts and numerical
-classification reductions. BraidedFusionAndModularData supplies §1.3's
-categorical inputs in one direction; generic categorical theorems remain there.
+classification reductions under their stated hypotheses. BraidedFusionAndModularData
+supplies the specific trace/Verlinde/Gauss/projective interfaces in one direction;
+generic categorical theorems retain their existing owners.
 
 - Ng–Rowell–Wen, *Classification of modular data up to rank 12*,
   [arXiv:2308.09670v2](https://arxiv.org/abs/2308.09670v2),
@@ -213,6 +262,4 @@ categorical inputs in one direction; generic categorical theorems remain there.
   up to rank 13*, [arXiv:2302.01613v10](https://arxiv.org/abs/2302.01613v10),
   §§4–7.
 
-Authorship: Jin-Cheng Guu, sol 6.1 for the original roadmap campaign,
-AI-assisted review repair, and the cited classification papers.
-These are unproved roadmap targets; no kernel-verified classification is claimed.
+Authorship: Jin-Cheng Guu, sol 6.1, and the cited classification papers.

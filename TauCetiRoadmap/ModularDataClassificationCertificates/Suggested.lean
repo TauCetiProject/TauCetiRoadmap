@@ -2,8 +2,8 @@ import Mathlib
 
 /-! Numerical modular-data targets in the raw Ng–Rowell–Wen convention.
 The native targets include relabeling equivalence, Verlinde associativity, and
-rank-one classification. The full II.1 admissibility predicate, SL2 lifts,
-integral dimension types and rank 2–12 table families require the number-field,
+rank-one boundary sanity check and the eight-member rank-two classification. The full II.1 admissibility predicate, SL2 lifts,
+integral dimension types and rank 3–12 table families require the number-field,
 Galois/indicator and explicit table carriers specified in README §§1.2,2–3.
 They are not implied by CoreConditions. `sorry` targets are unproved.
 -/
@@ -79,6 +79,7 @@ def RawEquivalent (a b : NumericalInput r) : Prop :=
     (∀ i, b.twists (σ i) = a.twists i) ∧
     (∀ i, b.dual (σ i) = σ (a.dual i))
 
+/-- Raw simultaneous relabeling is an equivalence relation. -/
 theorem rawEquivalent_equivalence :
     Equivalence (RawEquivalent (r := r)) := by
   sorry
@@ -89,9 +90,34 @@ def rankOneDatum : NumericalInput 1 where
   twists := fun _ => 1
   dual := Equiv.refl _
 
-/-- Rank-one classification already follows from the stated numerical core. -/
+/-- Rank-one boundary sanity check follows from the stated numerical core. -/
 theorem rank_one_classification (N : ℕ) (a : NumericalInput 1) :
     CoreConditions N a ↔ a = rankOneDatum := by
+  sorry
+
+/-- Rank-two raw datum in the inverse-twist convention; h is the rational spin. -/
+def rankTwoDatum (d : ℂ) (h : ℝ) : NumericalInput 2 where
+  S := !![1, d; d, -1]
+  twists := fun i => if i = 0 then 1 else
+    Complex.exp ((2 * Real.pi * h : ℝ) * Complex.I)
+  dual := Equiv.refl _
+
+/-- The eight numerical solutions, retaining dimension signs and spin embeddings. -/
+def rankTwoMembers : Set (NumericalInput 2) :=
+  {rankTwoDatum 1 (1/4), rankTwoDatum 1 (3/4),
+   rankTwoDatum ((1 + (Real.sqrt 5 : ℂ))/2) (2/5),
+   rankTwoDatum ((1 + (Real.sqrt 5 : ℂ))/2) (3/5),
+   rankTwoDatum ((1 - (Real.sqrt 5 : ℂ))/2) (1/5),
+   rankTwoDatum ((1 - (Real.sqrt 5 : ℂ))/2) (4/5),
+   rankTwoDatum (-1) (1/4), rankTwoDatum (-1) (3/4)}
+
+/-- Rank two is classified by the numerical core, integer Verlinde and balancing;
+no categorical realization or lift/Galois condition is needed for this theorem. -/
+theorem rank_two_classification (a : NumericalInput 2) :
+    ((∃ N : ℕ, 0 < N ∧ CoreConditions N a) ∧
+      ∃ n : Fin 2 → Fin 2 → Fin 2 → ℕ,
+        (∀ i j k, verlinde a i j k = (n i j k : ℂ)) ∧ SourceBalancing a n) ↔
+    a ∈ rankTwoMembers := by
   sorry
 
 end
