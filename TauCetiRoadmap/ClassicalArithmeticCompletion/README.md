@@ -4486,7 +4486,7 @@ For the second moment, descentCount σ is the sum over 0 ≤ i ≤ n − 2 of th
 
 Let a, b : ℤ → ℝ each satisfy: (i) `a_k ≥ 0` for every k; (ii) `a_k = 0` for all but finitely many k; (iii) the support has no internal zero, that is, `a_i ≠ 0` and `a_k ≠ 0` with i < j < k imply `a_j ≠ 0`; (iv) `a_k² ≥ a_{k−1}·a_{k+1}` for every k ∈ ℤ. Then the convolution `(a ∗ b)_k = Σ_{j ∈ ℤ} a_j·b_{k−j}` (a finite sum by (ii)) and the reflection `ǎ_k = a_{−k}` again satisfy (i)–(iv). If moreover a and b are nonzero, with supports {m, …, M} and {m′, …, M′}, then the support of a ∗ b is {m + m′, …, M + M′}.
 
-The zero sequence and sequences supported at one point are allowed; (iii) is a condition on the support only, and (iv) is required at every k ∈ ℤ, including the two ends of the support.
+The zero sequence and sequences supported at one point are allowed; (iii) is a condition on the support only, and (iv) is required at every k ∈ ℤ, including the two ends of the support. The proof below is complete and elementary: it uses only inequalities between finite sums and products of real numbers.
 
 To prove this, the reflection: (i)–(iii) are invariant under k ↦ −k, and (iv) for ǎ at k is (iv) for a at −k.
 
@@ -4528,7 +4528,7 @@ To prove this, (a): the vanishing is in [Eulerian numbers](#218-eulerian-numbers
 
 For n ≥ 1 let P_n be the uniform probability measure on Equiv.Perm (Fin n) and put `Z_n(σ) = (descentCount σ − (n − 1)/2)/√n ∈ ℝ`. Then, as n → ∞, Z_n converges in law under P_n to the centred normal law of variance 1/12, Mathlib's `gaussianReal 0 (1/12)` (Mathlib's `TendstoInDistribution` along `atTop`, the probability space varying with n). Equivalently, for every real x, `#{σ ∈ Equiv.Perm (Fin n) : descentCount σ ≤ (n − 1)/2 + x·√n}/n! → Φ(√12·x)`, where Φ is the standard normal distribution function.
 
-The normalisation is by √n, not by the standard deviation √((n + 1)/12) of [Mean and variance of the descent number](#282-mean-and-variance-of-the-descent-number); this is why the limit variance is 1/12 rather than 1.
+The normalisation is by √n, not by the standard deviation √((n + 1)/12) of [Mean and variance of the descent number](#282-mean-and-variance-of-the-descent-number); this is why the limit variance is 1/12 rather than 1. The proof below is complete: beyond this layer and Mathlib it uses only the Lindeberg–Feller theorem of MathematicalStatisticsAsymptotic §1.2.
 
 To prove this, for n ≥ 2 write the roots of G_n as −ρ_i with ρ_i > 0 ([Support, real zeros and log-concavity of the rows of Eulerian numbers](#284-support-real-zeros-and-log-concavity-of-the-rows-of-eulerian-numbers) (b)). Since G_n(1) = n! ([Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers) (a)), `G_n(x)/n! = Π_{i=1}^{n−1} (1 − p_i + p_i·x)` with p_i = 1/(1 + ρ_i) ∈ (0, 1). Comparing probability generating functions on {0, …, n − 1}, descentCount under P_n has the law of a sum of n − 1 independent Bernoulli variables B_{n,i} of parameters p_i, and by [Mean and variance of the descent number](#282-mean-and-variance-of-the-descent-number), Σ_i p_i = (n − 1)/2 and Σ_i p_i(1 − p_i) = (n + 1)/12.
 
@@ -4551,6 +4551,7 @@ The Fibonacci rational series has denominator 1−X−X² and numerator X. Repea
 The declarations and supplier layers used by this layer are:
 
 - [TauCetiRoadmap.DiophantineApproximationAndTranscendence, §2.4 `closedFormRecurrence`](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md#24-finite-rank-multiplicative-groups-and-recurrences).
+- [TauCetiRoadmap.MathematicalStatisticsAsymptotic, §1.2 Lindeberg–Feller and the multivariate central limit theorem](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/MathematicalStatisticsAsymptotic/README.md#12-lindebergfeller-and-the-multivariate-central-limit-theorem).
 - Mathlib `AdjoinRoot.minpoly_root`.
 - Mathlib `AdjoinRoot.powerBasis'`.
 - Mathlib `Algebra.leftMulMatrix`.
@@ -4587,6 +4588,8 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `Finset.filter`.
 - Mathlib `Finset.prod`.
 - Mathlib `Finset.prod_filter_mul_prod_filter_not`.
+- Mathlib `Finset.sum_comm`.
+- Mathlib `Finset.sum_nonneg`.
 - Mathlib `Fintype.card_perm`.
 - Mathlib `Fintype.equivFin`.
 - Mathlib `Fintype.exists_ne_map_eq_of_card_lt`.
@@ -4633,6 +4636,7 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `Matrix.of`.
 - Mathlib `Matrix.toLin'`.
 - Mathlib `Matrix.transpose`.
+- Mathlib `MeasureTheory.TendstoInDistribution`.
 - Mathlib `Module.End.hasEigenvalue_iff_isRoot_charpoly`.
 - Mathlib `Multipliable.tendsto_atTop_one`.
 - Mathlib `Nat.IsStrongDvdSequence`.
@@ -4680,6 +4684,7 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `PadicInt.toZModPow`.
 - Mathlib `Polynomial.IsRoot`.
 - Mathlib `Polynomial.Monic`.
+- Mathlib `Polynomial.Splits`.
 - Mathlib `Polynomial.Splits.eq_prod_roots_of_monic`.
 - Mathlib `Polynomial.aeval`.
 - Mathlib `Polynomial.coeToPowerSeries.ringHom`.
@@ -4715,6 +4720,7 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `PowerSeries.map`.
 - Mathlib `PowerSeries.mk`.
 - Mathlib `PowerSeries.sin`.
+- Mathlib `ProbabilityTheory.gaussianReal`.
 - Mathlib `Rat.den_div_eq_of_coprime`.
 - Mathlib `Rat.num_div_den`.
 - Mathlib `Rat.num_div_eq_of_coprime`.
@@ -16984,6 +16990,10 @@ Use `artinMap` with arithmetic Frobenius, the character conductor (Layer 7), and
 ### From TauCetiRoadmap.SchemeAndStackFoundations, §2.22
 
 Use `IsAzumaya.exists_etale_matrix_splitting`: a constant-rank Azumaya algebra of rank d², d>0, has a faithfully flat étale matrix splitting, including the finite-product adapter from a covering family. Section 7.10 descends the determinant and characteristic polynomial along this splitting.
+
+### From TauCetiRoadmap.MathematicalStatisticsAsymptotic, §1.2
+
+Use the multivariate Lindeberg–Feller theorem `TauCetiRoadmap.MathematicalStatisticsAsymptotic.tendstoInDistribution_sum_of_lindeberg`: for each n let `Y_(n,1), …, Y_(n,m_n)` be independent, measurable, centred, square-integrable random vectors in `EuclideanSpace ℝ (Fin k)` on a probability space `(Ω_n, μ_n)` that may vary with n; if the sum over i of their covariance matrices tends to a matrix S and Lindeberg's condition holds, their sum converges in law along `atTop` to the centred Gaussian law of covariance S. Section 2.85 uses it at k = 1, for the n − 1 rescaled centred Bernoulli summands of its proof, with S the 1 × 1 matrix (1/12), and reads the limit on ℝ through the single coordinate as `gaussianReal 0 (1/12)`.
 
 ### Layers 6–7 ownership index
 
