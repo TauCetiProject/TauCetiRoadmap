@@ -83,6 +83,16 @@ def check(readmes: dict[str, str], retired: str = "", invalid: dict | None = Non
     return [f"{p.path}:{p.line}: {p.message}" for p in st.Tags(readmes, retired, invalid).check()]
 
 
+def outcome(text: str) -> tuple[list[int], dict[int, str]]:
+    """`assign` on a tree whose one README is `text`: the lines it tags, and the reason of each line it
+    skips; `check` finds no problem in what it writes."""
+    path = "TauCetiRoadmap/Listing/README.md"
+    changed, _, skipped, refused = st.Tags({path: text}).assign([path])
+    new = changed.get(path, text)
+    assert not refused and check({path: new}) == [], (refused, check({path: new}))
+    return [n for n, line in enumerate(new.split("\n"), 1) if ANCHOR.search(line)], {n: r for _p, n, r in skipped}
+
+
 class SyntaxTest(unittest.TestCase):
     def test_a_tag_is_six_characters_with_a_letter(self) -> None:
         # a number is never a tag: the letter rule is what keeps `<a id="234567"></a>` and the like out
@@ -255,6 +265,133 @@ A sentence that runs on to the next line, which names
         assert problems == [f"{path}:14: anchor 2bcdfg is on a unit that assign does not tag: the closing ** of "
                             "the label closes nothing, and the anchor would make it close"], problems
 
+    def test_a_code_block_that_looks_like_a_list_is_not_tagged(self) -> None:
+        # the later lines of an indented code block are code though they look like list items, and so is a
+        # line, after a blank line, that a line of code looking like a list item seems to hold; at the
+        # margin, and four columns beyond the content column of a list item
+        text = """# Roadmap: listing
+
+## Layer 1: Examples
+
+    - **1.1 First.**
+    - **1.2 Second.**
+
+### 2.1 Notes
+
+    - Example
+
+        **2.1.1 Second.**
+
+- An item
+
+      - **2.1.2 First.**
+      - **2.1.3 Second.**
+
+- An item
+
+      - Example
+
+          **2.1.4 Second.**
+"""
+        assert st.code_lines(text.split("\n")) == {5, 6, 10, 11, 12, 16, 17, 21, 22, 23}
+        tagged, skipped = outcome(text)
+        assert tagged == [3, 8] and sorted(skipped) == [5, 6, 12, 16, 17, 23], (tagged, skipped)
+        assert all("indented code block" in reason for reason in skipped.values()), skipped
+
+    def test_the_labels_of_a_nested_list_are_tagged(self) -> None:
+        # a label indented four columns or more after a blank line is no code when it is indented to the
+        # content column of the list item it goes on in, or less than four columns beyond it
+        text = """# Roadmap: nested
+
+## Layer 1: Lists
+
+- **1.1 First.** Text.
+
+    - **1.1.1 Nested.** Text.
+
+        - **1.1.2 Deeper.** Text.
+
+          **1.1.3 In the deeper item.** Text.
+
+1.  **1.2 Ordered.** Text.
+
+    **1.2.1 In the ordered item.** Text.
+"""
+        assert st.code_lines(text.split("\n")) == set()
+        assert outcome(text) == ([3, 5, 7, 9, 11, 13, 15], {})
+
+    def test_a_lazy_continuation_line_is_no_code(self) -> None:
+        # a line indented four columns, less than the content column of the item whose paragraph is open,
+        # goes on in that paragraph, as text: no code block interrupts a paragraph; after a blank line the
+        # item's paragraph, continued at the margin, is closed, and a line four columns beyond its content
+        # column is code
+        text = """# Roadmap: lazy
+
+## Layer 1: Lazy
+
+10.   A paragraph in an item whose text starts at column six
+    - **1.1 Lazy.** goes on in that paragraph.
+
+- A paragraph in an item
+continued at the margin, then
+
+      **1.2 Code.** after a blank line.
+"""
+        assert st.code_lines(text.split("\n")) == {11}
+        tagged, skipped = outcome(text)
+        assert tagged == [3, 6] and list(skipped) == [11] and "indented code block" in skipped[11], (tagged, skipped)
+
+    def test_a_tab_counts_to_the_next_multiple_of_four_columns(self) -> None:
+        # the item's content column is 4 (`-` and a tab); a line of two tabs is 8, four beyond it: code;
+        # three spaces and a tab are 4, two more spaces 6: no code
+        text = """# Roadmap: tabs
+
+## Layer 1: Tabs
+
+-\t**1.1 Item.** Text.
+
+\t**1.1.1 In the item.** Text.
+
+\t\t**1.1.2 Code.** Text.
+
+   \t  **1.1.3 In the item.** Text.
+"""
+        assert st.code_lines(text.split("\n")) == {9}
+        tagged, skipped = outcome(text)
+        assert tagged == [3, 5, 7, 11] and list(skipped) == [9], (tagged, skipped)
+
+    def test_code_lines_reads_fences_quotes_and_html_blocks(self) -> None:
+        # inside a fence nothing is code and nothing opens a list, at the margin or in a list item; a
+        # quote that ends with no paragraph open leaves the next line indented four columns code; an HTML
+        # comment holds no code
+        text = f"""# Roadmap: structure
+
+{FENCE}
+    - not code, and no list
+{FENCE}
+
+    code
+
+> A quote
+>
+    code after it
+
+<!--
+
+    no code in a comment
+-->
+A paragraph
+    goes on
+
+- An item
+  {FENCE}
+      - no code in a fence of the item
+  {FENCE}
+
+      code in the item
+"""
+        assert st.code_lines(text.split("\n")) == {7, 11, 25}
+
     def test_assign_twice_is_a_no_op(self) -> None:
         readmes = {A: ALPHA, B: BETA, D: DONE}
         changed, counts, _, _ = st.Tags(readmes).assign([A, B])
@@ -364,6 +501,15 @@ class CheckTest(unittest.TestCase):
                    f"{A}:8", "anchor 9zzzzz is on a unit that assign does not tag: a bold label inside running prose "
                              "(the line before it is text, and it is no list item); a blank line before it makes it "
                              "a label")
+
+    def test_2_an_anchor_on_a_line_of_code(self) -> None:
+        # a label on the second line of an indented code block that looks like a list, tagged, and an
+        # anchor on a line of code that defines no unit: each a problem that says the line is code
+        code = '    - **1.1.1 Code.**\n    - **1.1.2 Code.**<a id="9zzzzz"></a>'
+        self.alone(self.edit(A, "Text of the first section.", "Text.\n\n" + code), f"{A}:10",
+                   "anchor 9zzzzz is on a unit that assign does not tag: the line is in an indented code block")
+        self.alone(self.edit(A, "Text of the first section.", 'Text.\n\n    code<a id="9zzzzz"></a>'), f"{A}:9",
+                   "anchor 9zzzzz is on a line that defines no section or layer, in an indented code block")
 
     def test_3_a_retired_tag_that_a_unit_carries(self) -> None:
         self.alone(self.readmes, f"{A}:5", "is retired, and a retired tag is never given again",

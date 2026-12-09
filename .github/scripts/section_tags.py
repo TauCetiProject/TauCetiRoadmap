@@ -63,8 +63,31 @@ FIRST = "23456789"                         # the first character of a tag
 REST = "23456789bcdfghjkmnpqrstvwxz"       # each of the five others
 TAG = gen.SECTION_TAG_PATTERN
 RETIRED_LINE = re.compile(r"(" + TAG + r")(?:\s*->\s*(" + TAG + r"))?")
-LIST_ITEM = re.compile(r"([ \t]*)(?:[-*+]|\d{1,9}[.)])([ \t]+|$)")
 EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
+# the starts of blocks as CommonMark reads them (`code_lines`), on a line whose tabs are expanded, from
+# the column where the containers that the line goes on in end
+BLOCK_START = frozenset(">#*-_=`~<+0123456789")       # the characters a block other than a paragraph opens with
+QUOTE_MARK = re.compile(r" {0,3}> ?")
+ITEM_MARK = re.compile(r" {0,3}(?:[-*+]|(\d{1,9})[.)])(?= |$)")
+FENCE_MARK = re.compile(r" {0,3}(`{3,}(?=[^`]*$)|~{3,})")
+FENCE_END = re.compile(r" {0,3}(`{3,}|~{3,}) *$")
+ONE_LINE_BLOCK = re.compile(r" {0,3}(?:#{1,6}(?: |$)|(?:(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,})$)")  # heading, rule
+SETEXT_LINE = re.compile(r" {0,3}(?:=+|-+) *$")
+HTML_TAG = (r"(?:<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*"
+            r"(?:\s*=\s*(?:[^\s\"'=<>`]+|'[^']*'|\"[^\"]*\"))?)*\s*/?>|</[A-Za-z][A-Za-z0-9-]*\s*>)")
+HTML_BLOCK = [   # how an HTML block starts, what ends it (None: a blank line), whether it may interrupt a paragraph
+    (re.compile(r"<(?:script|pre|style|textarea)(?:\s|>|$)", re.I),
+     re.compile(r"</(?:script|pre|style|textarea)>", re.I), True),
+    (re.compile(r"<!--"), re.compile(r"-->"), True),
+    (re.compile(r"<\?"), re.compile(r"\?>"), True),
+    (re.compile(r"<![A-Za-z]"), re.compile(r">"), True),
+    (re.compile(r"<!\[CDATA\["), re.compile(r"\]\]>"), True),
+    (re.compile(r"</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|"
+                r"dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|"
+                r"html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|"
+                r"section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\s|/?>|$)", re.I), None, True),
+    (re.compile(HTML_TAG + r"\s*$"), None, False),
+]
 PROSE = "a bold label inside running prose (the line before it is text, and it is no list item)"
 
 
@@ -207,40 +230,157 @@ def indent(line: str) -> int:
     return col
 
 
-def indented_code(lines: list[str], i: int) -> bool:
-    """Whether the line `i` (0-based), after a blank line and indented four columns or more, is an
-    indented code block: it is, unless it continues a list item whose content it is indented to, by
-    less than four columns more. Lines between it and the item are blank, indented into the item, or
-    continue a paragraph of the item at the margin."""
-    col = indent(lines[i])
-    for j in range(i - 1, -1, -1):
-        s = lines[j]
-        if not s.strip():
-            continue
-        m = LIST_ITEM.match(s)
-        if m:
-            content = indent(m.group(1)) + len(s[m.end(1):m.end()].expandtabs(4))
-            if col >= content:
-                return col - content >= 4
-            continue                         # an item nested deeper: the line may continue an outer one
-        if indent(s) == 0:
-            # a paragraph line at the margin: in a list only as the continuation of an item above it
-            k = j
-            while k > 0 and lines[k - 1].strip() and not LIST_ITEM.match(lines[k]):
-                k -= 1
-            if not LIST_ITEM.match(lines[k]):
-                return True
-    return True
+def code_lines(lines: list[str]) -> set[int]:
+    """The lines (numbered from 1) of the indented code blocks of a README, as CommonMark reads its
+    block structure line by line, a tab counting to the next multiple of four columns (`indent`):
+    - The containers are list items and block quotes. A list item opens at a marker (`-`, `+`, `*`, or
+      one to nine digits and `.` or `)`) indented less than four columns and followed by a space or the
+      end of the line; its content column is after the spaces that follow the marker, or one column
+      after the marker when five columns of space or more, or nothing, follow it. A line goes on in a
+      list item when it is indented to its content column, or is blank and the item holds a block, and
+      in a block quote when it has its `>`, indented less than four columns. A line closes the
+      containers it does not go on in, unless it is a lazy continuation line.
+    - A line indented four columns or more beyond the content column of the innermost container it
+      goes on in opens an indented code block, unless a paragraph is open. The block goes on over blank
+      lines to a further line indented so, and ends before the first line indented less; its blank
+      lines at the end are not its own.
+    - A heading, a thematic break, a fence (```` ``` ````, `~~~`), a quote and an HTML block other than
+      a lone tag may interrupt a paragraph, and so may a list item with text after its marker that, if
+      ordered, starts at 1. Inside a fence or an HTML block nothing is indented code and nothing opens
+      a container; a fence ends at its closing fence or with its container.
+    - A line that does not go on in every container, while a paragraph is open in the innermost one,
+      continues that paragraph (a lazy continuation line), unless it opens a block where the containers
+      it goes on in end. A line four columns or more beyond them opens none there, but it still ends the
+      paragraph, and is code, when its text opens a block that may interrupt a paragraph where the
+      paragraph stands: at the content column of the innermost item, any list item counting unless the
+      line is four columns or more beyond the column where that item stands; or, when the line does not
+      go on in a block quote, at the column of the outermost such quote, if the line is less than four
+      columns beyond it.
+    No unit stands in a block quote (a heading or a bold label does not start with `>`), but the quote
+    decides whether the line after it continues a paragraph."""
+    code: set[int] = set()
+    stack: list[list] = []      # the open containers, outermost first: [">" or "item", width of its marks, holds a
+                                # block, the column it stands in]
+    leaf: list | None = None    # the open block of the innermost one: ["para"], ["code", its blank lines so far],
+                                # ["fence", its run of backticks or tildes], ["html", what ends it]
+    for no, line in enumerate(lines, 1):
+        line = line.removesuffix("\r").expandtabs(4)
+        pos = matched = 0
+        for kind, width, holds, _col in stack:
+            ind = indent(line[pos:])
+            if kind == ">":
+                m = QUOTE_MARK.match(line, pos)
+                if m is None:
+                    break
+                pos = m.end()
+            elif pos + ind == len(line):
+                if not holds:
+                    break
+            elif ind >= width:
+                pos += width
+            else:
+                break
+            matched += 1
+        whole = matched == len(stack)
+        rest = line[pos:]
+        ind = indent(rest)
+        blank = ind == len(rest)
+        if whole and leaf is not None and leaf[0] != "para":
+            if leaf[0] == "fence":
+                m = FENCE_END.match(rest)
+                if m and m.group(1)[0] == leaf[1][0] and len(m.group(1)) >= len(leaf[1]):
+                    leaf = None
+                continue
+            if leaf[0] == "html":
+                if leaf[1] is not None or not blank:
+                    if leaf[1] is not None and leaf[1].search(rest):
+                        leaf = None
+                    continue
+                leaf = None
+            elif blank:
+                leaf[1].append(no)
+                continue
+            elif ind >= 4:
+                code.update(leaf[1], (no,))
+                leaf[1].clear()
+                continue
+            else:
+                leaf = None
+        para = leaf is not None and leaf[0] == "para"
+        interrupts = whole and para               # the line may interrupt the open paragraph
+        opened: list[list] = []
+        block = None                              # the block the line opens: as `leaf`, or ["line"] for one line
+        while True:
+            rest = line[pos:]
+            ind = indent(rest)
+            blank = ind == len(rest)
+            if ind >= 4:
+                if not blank and not para:
+                    block = ["code", []]
+                    code.add(no)
+                break
+            if blank or rest[ind] not in BLOCK_START:
+                break
+            m = QUOTE_MARK.match(rest)
+            if m:
+                opened.append([">", 0, True, pos])
+                pos += m.end()
+                para = interrupts = False
+                continue
+            if ONE_LINE_BLOCK.match(rest) or interrupts and SETEXT_LINE.match(rest):
+                block = ["line"]
+                break
+            m = FENCE_MARK.match(rest)
+            if m:
+                block = ["fence", m.group(1)]
+                break
+            html = rest[ind] == "<" and next((h[1:] for h in HTML_BLOCK if h[0].match(rest, ind)), None)
+            if html and (html[1] or not para):
+                block = ["line"] if html[0] is not None and html[0].search(rest) else ["html", html[0]]
+                break
+            m = ITEM_MARK.match(rest)
+            after = rest[m.end():] if m else ""
+            empty = indent(after) == len(after)
+            if m and not (interrupts and (empty or m.group(1) is not None and int(m.group(1)) != 1)):
+                width = m.end() + (1 if empty or indent(after) >= 5 else indent(after))
+                opened.append(["item", width, not empty, pos])
+                pos += len(rest) if empty else width
+                para = interrupts = False
+                continue
+            break
+        if not opened and block is None and para and not whole and not blank:
+            q = next((i for i in range(matched, len(stack)) if stack[i][0] == ">"), len(stack))
+            where = stack[q][3] if q < len(stack) else stack[-1][3] + stack[-1][1]
+            items = [c[3] for c in stack[:q] if c[0] == "item"]
+            col, top = pos + ind, rest[ind:]
+            if ind < 4 or col - where >= 4 or not (
+                    ONE_LINE_BLOCK.match(top) or FENCE_MARK.match(top) or QUOTE_MARK.match(top)
+                    or any(may and start.match(top) for start, _end, may in HTML_BLOCK)
+                    or ITEM_MARK.match(top) and not (items and col - items[-1] >= 4)):
+                continue                          # a lazy continuation line
+            block = ["code", []]                  # it ends the paragraph, and is code where it stands
+            code.add(no)
+        if opened and matched:
+            stack[matched - 1][2] = True
+        stack = stack[:matched] + opened
+        if block is not None:
+            leaf = None if block[0] == "line" else block
+        elif blank:
+            leaf = None
+        elif opened or not whole or leaf is None:
+            leaf = ["para"]
+        if stack and (block is not None or not blank):
+            stack[-1][2] = True
+    return code
 
 
-def skip_reason(lines: list[str], unit: gen.Unit) -> str | None:
+def skip_reason(lines: list[str], unit: gen.Unit, code: set[int]) -> str | None:
     """Why an anchor on the line of `unit` would be wrong, or None. `lines` are the README's lines
-    without anchors.
+    without anchors, `code` the lines of its indented code blocks (`code_lines`).
+    - A unit on a line of an indented code block, which shows the anchor as text.
     - A bold label that does not open a block: the line before it is text (neither blank nor absent,
       nor a heading or a code fence that ends a block), and the label is no list item. Such a line
       renders inside the paragraph above it, and is most often a bold id in running prose.
-    - A bold label indented four columns or more after a blank line, outside a list item it would
-      continue: CommonMark makes it an indented code block, which shows the anchor as text.
     - A shape whose rendering the anchor would change: a label closed by `***` (the anchor would split
       the delimiter), a label whose closing `**` lies inside a code span (the anchor would show as
       text) or inside `$…$` math, a closing `**` that closes nothing (escaped or after a space, where
@@ -248,6 +388,8 @@ def skip_reason(lines: list[str], unit: gen.Unit) -> str | None:
       where the anchor would make it close), a heading whose text ends in a backslash (which would
       escape the anchor)."""
     line = lines[unit.line - 1]
+    if unit.line in code:
+        return "the line is in an indented code block, which would show the anchor as text"
     if unit.how == "heading":
         text = gen.HEADING.match(line).group(2)
         if (len(text) - len(text.rstrip("\\"))) % 2:
@@ -257,8 +399,6 @@ def skip_reason(lines: list[str], unit: gen.Unit) -> str | None:
     if prev.strip() and line.lstrip().startswith("**") and not gen.HEADING.match(prev) \
             and not gen.FENCE_CLOSE.match(prev):
         return PROSE + "; a blank line before it makes it a label"
-    if not prev.strip() and indent(line) >= 4 and indented_code(lines, unit.line - 1):
-        return "a bold label indented four columns after a blank line, outside a list: an indented code block"
     m = gen.BOLD.match(line)
     close = m.end(1)                     # where the closing `**` starts
     before, after = line[close - 1], line[close + 2:close + 3]
@@ -363,6 +503,7 @@ class Tags:
                 self.anchored[a.tag].append((path, a))
         self._places: dict[str, list[tuple[str, int]]] = {}
         self._titles: dict[str, dict[str, list[tuple[str, gen.Unit]]]] = {}
+        self._code: dict[str, set[int]] = {}
 
     def units(self, path: str) -> dict[int, gen.Unit]:
         return self.roadmap[path].units()
@@ -387,8 +528,14 @@ class Tags:
         """The line `no` of the README, without the anchors of tags."""
         return self.roadmap[path].readme.lines[no - 1]
 
+    def code(self, path: str) -> set[int]:
+        """The lines of the README's indented code blocks (`code_lines`), read once."""
+        if path not in self._code:
+            self._code[path] = code_lines(self.roadmap[path].readme.lines)
+        return self._code[path]
+
     def skip(self, path: str, unit: gen.Unit) -> str | None:
-        return skip_reason(self.roadmap[path].readme.lines, unit)
+        return skip_reason(self.roadmap[path].readme.lines, unit, self.code(path))
 
     def title(self, path: str, unit: gen.Unit) -> str:
         """The unit's title as written (`written_title`)."""
@@ -477,8 +624,9 @@ class Tags:
         """Every problem of the tree, in order, each with a key that names it whatever the lines around
         it (the tag, the README, the unit's id, or the text of its line):
         1. a tag carried by two units;
-        2. an anchor on a line that defines no structural unit, on a unit that `assign` does not tag,
-           not where the syntax puts it on the line of its unit, or two anchors on one line;
+        2. an anchor on a line that defines no structural unit, on a unit that `assign` does not tag
+           (a unit on a line of an indented code block is one), not where the syntax puts it on the line
+           of its unit, or two anchors on one line;
         3. a retired tag that a unit carries;
         4. a line of the list of retired tags that is no tag, a tag retired twice, a replacement
            (`TAG -> NEWTAG`) that no unit carries and is not retired, a loop of replacements;
@@ -513,7 +661,8 @@ class Tags:
                                    ("anchors", path, tags, content)))
                 continue
             if line not in units:
-                out.append(Problem(path, line, f"anchor {a.tag} is on a line that defines no section or layer",
+                note = ", in an indented code block, which shows it as text" if line in self.code(path) else ""
+                out.append(Problem(path, line, f"anchor {a.tag} is on a line that defines no section or layer{note}",
                                    ("no unit", path, a.tag, content)))
                 continue
             u = units[line]

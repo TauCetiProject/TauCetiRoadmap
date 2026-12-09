@@ -524,15 +524,20 @@ directory, which stands for every roadmap's README in it.
   is not valid UTF-8, and it refuses a README whose text without tags would
   change. It leaves alone, and lists as `not tagged: path:line: reason`, a unit
   whose anchor would be wrong:
+  - a unit on a line of an indented code block, which would show the anchor
+    as text. `code_lines` finds these lines once per README by reading its
+    block structure as CommonMark does: list items (each with its content
+    column) and block quotes, paragraphs and their lazy continuation lines,
+    fences and HTML blocks, a tab counting to the next multiple of four
+    columns. A line indented four columns or more beyond the content column of
+    the list item it goes on in, or beyond the margin outside a list, is code
+    unless it continues a paragraph, and a code block goes on over blank lines;
   - a bold label that does not open a block: the line before it is text
     (neither blank, nor a heading, nor a code fence), and the label is no list
     item. Such a line renders inside the paragraph above it. Most of these are
     bold ids in running prose (`AutomorphicGaloisRepresentations **§1.5** and` /
     `**§6.1**; and …`); a section label written so is tagged once a blank line
     separates it from the paragraph above;
-  - a bold label indented four columns or more (a tab counting to the next
-    multiple of four) after a blank line, outside a list item that it
-    continues: an indented code block, which would show the anchor as text;
   - a shape whose rendering the anchor would change: a label closed by `***`, a
     label whose closing `**` lies inside a code span or inside `$…$` math, a
     closing `**` that closes nothing (escaped, after a space, or after
@@ -567,7 +572,8 @@ prints a summary line and exits 0. It fails on:
 2. an anchor on a line that defines no structural unit (a heading inside a code
    fence is none), on a unit that `assign` does not tag (for a bold label in
    running prose: put a blank line before it), not where the syntax puts it on
-   its line, or two anchors on one line;
+   its line, or two anchors on one line. The message of an anchor on a line of
+   an indented code block says that the line is code;
 3. a retired tag that a unit carries;
 4. a line of `retired_section_tags.txt` that is no tag, or a tag listed twice. A
    line `TAG -> NEWTAG` is read as well, and fails when no unit carries NEWTAG
