@@ -150,7 +150,7 @@ A proof route uses rational Poitou–Tate twice. First apply it to W′: the Tat
 
 **Checks.** The dual calculation gives h⁰=0,h²=0, hence −h¹=−1 and h¹=1; its kernel has dimension 1−(2−1)=0. If the first quotient had dimension zero, this computation would give kernel dimension one and would not prove dual Selmer vanishing. The rationalization of a real correction ℤ/2 at p=2 is zero, whereas its integral group has two elements.
 
-*Needs:* statement: §0.3, the central local-dimension contract of KatoEulerSystems. Route: §1.1; ArithmeticGaloisDuality D7.6–D7.7 and gap:kato-rational-duality; SelmerIwasawaCohomology §§2.19–2.20, §3.15, “Stalks of j_* and R^q j_*, and the degree-one Leray sequence”, and §§2.15, 4.9 for the finite conditions away from p.
+*Needs:* statement: §0.3, the central local-dimension contract of KatoEulerSystems. Route: §1.1; ArithmeticGaloisDuality D7.6–D7.7, §D7.8 for the G_(ℚ,S) Euler characteristic, and gap:kato-rational-duality; SelmerIwasawaCohomology §§2.19–2.20, §3.15, “Stalks of j_* and R^q j_*, and the degree-one Leray sequence”, and §§2.15, 4.9 for the finite conditions away from p.
 
 ### 1.3 The global central line
 
@@ -158,7 +158,7 @@ Under H_f¹(ℚ,W)=0, prove dim_E H¹_global(W)=1, for every p including two. Th
 
 **Checks.** A rank-two involution diag(1,−1) has negative dimension one, giving h¹=1. The zero representation instead has negative dimension zero and Euler value zero. Substituting +1 for the Euler sign would force h¹=−1, contradicting nonnegativity.
 
-*Needs:* statement: §0.3 and global cohomology. Route: §§1.1–1.2; AutomorphicGaloisRepresentations §1.5; gap:kato-rational-duality.
+*Needs:* statement: §0.3 and global cohomology. Route: §§1.1–1.2; AutomorphicGaloisRepresentations §1.5; ArithmeticGaloisDuality §D7.8 for the G_(ℚ,S) Euler characteristic and amplitude; gap:kato-rational-duality.
 
 ### 1.4 The central geometric condition is finite
 
