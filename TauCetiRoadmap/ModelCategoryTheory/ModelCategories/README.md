@@ -901,7 +901,7 @@ Bousfield localization (Part BousfieldLocalization).
 
 ### From Tau Ceti
 
-- In Tau Ceti `main`, not yet at the pinned revision:
+- At the pinned revision:
   `TauCeti/CategoryTheory/Localization/DerivabilityStructure/Derives.lean`, with
   `CategoryTheory.LocalizerMorphism.Derives.isLeftDerivedFunctor_comp`,
   `CategoryTheory.LocalizerMorphism.Derives.isRightDerivedFunctor_comp` (§1.1.2) and
