@@ -218,9 +218,9 @@ its centre (Loeffler, Assumption 3.1.3 and Proposition 3.1.4, p. 15). At a compl
   equivalences.
 - `TauCeti.SU2.symPower` (`TauCeti/RepresentationTheory/SU2/SymmetricPower.lean`) and
   `TauCeti.SU2.isIrreducible_symPower` (`TauCeti/RepresentationTheory/SU2/Irreducible.lean`).
-- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower.lean`), the
+- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower/Basic.lean`), the
   symmetric-power representation of `GL n k` over a commutative ring, and
-  `Representation.charTwist` (`TauCeti/RepresentationTheory/CharacterTwist.lean`), the twist by a
+  `Representation.charTwist` (`TauCeti/RepresentationTheory/Character/Twist.lean`), the twist by a
   linear character.
 - `TauCeti.skolemNoether` (`TauCeti/Algebra/CentralSimple/SkolemNoether.lean`): two algebra maps
   from a central simple algebra to a finite-dimensional simple algebra over a field are conjugate
