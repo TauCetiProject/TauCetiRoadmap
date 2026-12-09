@@ -74,7 +74,7 @@ universe uK uA uB
 /-- An internal `ℤ`-grading of a `k`-module: a family of submodules whose direct sum is the
 module, Tau Ceti's `TauCeti.InternalGrading` (README, Convention 5 and §0.1). -/
 abbrev InternalGrading (k A : Type*) [CommRing k] [AddCommGroup A] [Module k A] :=
-  TauCeti.InternalGrading k A
+  TauCeti.InternalGrading k A ℤ
 
 /-- An element is homogeneous of degree `p` for an internal grading when it lies in the degree-`p`
 summand. -/
@@ -84,8 +84,8 @@ def InternalGrading.IsHomogeneous {k A : Type*} [CommRing k] [AddCommGroup A] [M
 
 /-- A linear map between internally graded modules has degree `q` when it sends every element
 homogeneous of degree `p` to an element homogeneous of degree `p + q`. This is Tau Ceti's
-`TauCeti.LinearMap.IsHomogeneous f GA.piece GB.piece q` with `p` and `x` taken explicitly, the
-form `TauCeti.LinearMap.isHomogeneous_def` unfolds it to. -/
+`LinearMap.IsHomogeneous f GA.piece GB.piece q` with `p` and `x` taken explicitly, the
+form `LinearMap.isHomogeneous_def` unfolds it to. -/
 def LinearHasDegree {k A B : Type*} [CommRing k] [AddCommGroup A] [Module k A]
     [AddCommGroup B] [Module k B] (GA : InternalGrading k A) (GB : InternalGrading k B) (q : ℤ)
     (f : A →ₗ[k] B) : Prop :=

@@ -28,7 +28,7 @@ The carrier is Tau Ceti's `AbelianVariety K` for a field `K` with `[Finite K]`, 
 `𝔽_q` with `q = Nat.card K`; the dimension is `A.dim` and every statement "of dimension `g`"
 carries `A.dim = g`. Nothing here is a new kind of object: the Frobenius is an element of Tau
 Ceti's `End A`, the characteristic polynomial is the one every endomorphism has, the orders are
-`NumberFieldOrder`s of Tau Ceti's orders library or `ℤ`-subalgebras that are `Submodule.IsLattice`
+`NumberFieldOrder`s of Tau Ceti's orders library or `ℤ`-subalgebras that are `Submodule.IsFullLattice`
 in a finite étale `ℚ`-algebra, and Deligne modules are finite free `ℤ`-modules with an
 endomorphism.
 
@@ -1086,7 +1086,7 @@ The acceptance predicate `IsOrder` specializes the full-lattice condition below.
 Let `E` be a commutative `ℚ`-algebra with `[Module.Finite ℚ E] [Algebra.Etale ℚ E]` (equivalently
 `IsReduced E`, since `ℚ` is perfect; Mathlib `IsArtinianRing.equivPi` then gives `E ≅ ∏ F_i` with
 `F_i` number fields). An **order** of `E` is a `Λ : Subalgebra ℤ E` with
-`Submodule.IsLattice ℚ (Subalgebra.toSubmodule Λ)`, ClassicalArithmeticCompletion §7.4's
+`Submodule.IsFullLattice ℚ (Subalgebra.toSubmodule Λ)`, ClassicalArithmeticCompletion §7.4's
 `IntegralOrder.IsOrder`.
 Milestones: every element of an order is integral (`IsIntegral ℤ`); the **maximal order**
 `𝓞_E := integralClosure ℤ E` contains every order and is an order: for an order `Λ` with a
@@ -1107,7 +1107,7 @@ squarefree `P_A` is not: for `P = (T² − T + 2)(T² + T + 2) = T⁴ + 3T² + 4
 `𝓞_E = ℤ[α]²` (and `[ℤ[π, V] : ℤ[π]] = 2`: `disc ℤ[π] = 3136 = 8² · 49`); it does not contain the
 idempotent `(1, 0)`, so it is not a product of orders of the factors).
 *Needs:* ClassicalArithmeticCompletion §§7.4, 7.21, 7.49; Mathlib `integralClosure`, `Algebra.Etale`,
-`IsArtinianRing.equivPi`, `Submodule.IsLattice`; Tau Ceti `NumberFieldOrder`, `index`.
+`IsArtinianRing.equivPi`, `Submodule.IsFullLattice`; Tau Ceti `NumberFieldOrder`, `index`.
 
 **Checks.**
 
@@ -1128,7 +1128,7 @@ The acceptance definitions `IsFractionalIdeal`, `colon`, `multiplierRing`, `IsIn
 `finite_pic` states Picard finiteness.
 
 A **fractional `Λ`-ideal** is a `Λ`-submodule `I ⊆ E` that is a `ℤ`-lattice of `E`
-(`Submodule.IsLattice ℚ I`); `(I : J) := {x ∈ E | x J ⊆ I}` is a fractional ideal when `I, J` are
+(`Submodule.IsFullLattice ℚ I`); `(I : J) := {x ∈ E | x J ⊆ I}` is a fractional ideal when `I, J` are
 (finitely many generators of `J`); the **multiplier ring** `(I : I)` is an overorder of `Λ`
 (Tau Ceti `multiplierRing` in the field case); `I` is **invertible** iff `I (Λ : I) = Λ`, iff `I`
 is locally principal at every maximal ideal of `Λ`, iff `(I : I) = Λ` and `I (Λ : I) = Λ`; the
@@ -2272,7 +2272,7 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   R28.5.1).
 - Linear algebra: `LinearMap.charpoly`, `Matrix.charpoly`, `Module.End.IsSemisimple`,
   `Module.finrank`, `Module.Free`, `Module.Finite`, `AddCommGroup.equiv_directSum_zmod_of_finite`,
-  `Submodule.IsLattice`, `Submodule.span`, `FractionalIdeal`, `ClassGroup`, `IsDedekindDomain`,
+  `Submodule.IsFullLattice`, `Submodule.span`, `FractionalIdeal`, `ClassGroup`, `IsDedekindDomain`,
   `IsLocalization.AtPrime`, `Ideal.IsMaximal`, `IsArtinianRing.equivPi`,
   `IsArtinianRing.isField_of_isReduced_of_isLocalRing`.
 - Number fields: `NumberField`, `𝓞 K`, `NumberField.discr`, `InfinitePlace`, `IsReal`,
@@ -2451,8 +2451,8 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   algebra in this roadmap is `invMap` composed with this comparison at the completion.
 - From [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) §7.4 and
   §7.21: `IntegralOrder.IsOrder Λ` (a `ℤ`-subalgebra of a finite-dimensional `ℚ`-algebra that
-  is `Submodule.IsLattice ℚ`) and `IntegralOrder.IsMaximalOrder`. Layer 8 states its
-  étale-algebra theorems with the hypothesis `Submodule.IsLattice ℚ (Subalgebra.toSubmodule Λ)`
+  is `Submodule.IsFullLattice ℚ`) and `IntegralOrder.IsMaximalOrder`. Layer 8 states its
+  étale-algebra theorems with the hypothesis `Submodule.IsFullLattice ℚ (Subalgebra.toSubmodule Λ)`
   spelled out, which is that predicate. §7.49 *One trace-dual lattice bounds every overorder*: for
   an order `Λ` with a `ℚ`-basis `e_i ∈ Λ` and `r := det(Tr(e_i e_j)) ≠ 0`, every overorder of `Λ`
   lies in `r⁻¹ ∑_i ℤ e_i`; 8.1 consumes it for the finiteness of `𝓞_E` and of the overorders.

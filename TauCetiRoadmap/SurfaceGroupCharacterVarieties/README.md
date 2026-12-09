@@ -1369,7 +1369,7 @@ limit `z' = (z'₁, …, z'_m)` in the closed orbit of its orbit closure (Arithm
 the `GL(𝔤)`-orbit of `(Ad z₁, …, Ad z_m)`, which is closed by the `GL(𝔤)` case of the same criterion,
 `𝔤` being a semisimple `Z`-module; so the two adjoint tuples are `GL(𝔤)`-conjugate and their fixed
 spaces have the same dimension, a contradiction. Conversely a `G`-completely reducible `Z` has reductive
-identity component by gap:gcr-reductive-identity-component, whose route uses gap:borel-tits.
+identity component by ArithmeticGaloisRepresentations §1.17; a route to it uses gap:borel-tits.
 
 **Checks.**
 
@@ -1401,7 +1401,7 @@ identity component by gap:gcr-reductive-identity-component, whose route uses gap
 
 *Needs:* §6.3; ArithmeticGaloisRepresentations §1.11; ReductiveGroups Layer 2; ReductiveGroups
 Layer 3; ReductiveGroups Layer 3A; ReductiveGroups Layer 4; ReductiveGroups Layer 5; ReductiveGroups
-Layer 5P; ReductiveGroups Layer 7; gap:gcr-reductive-identity-component; gap:borel-tits.
+Layer 5P; ReductiveGroups Layer 7; ArithmeticGaloisRepresentations §1.17.
 
 ### 6.5 Closed complex orbits
 
@@ -1509,8 +1509,8 @@ of `ρ`.
 ### Dependencies
 
 Layers 4 and 5; ReductiveGroups Layers 2, 3, 3A, 4, 5, 5P, 6, 7; ArithmeticGaloisRepresentations
-§§1.7, 1.11; ReductiveGroups §3A.5c; the supplier gaps gap:adjoint-kernel,
-gap:gcr-reductive-identity-component and gap:borel-tits. Layer 6 supplies Layer 7.
+§§1.7, 1.11, 1.17; ReductiveGroups §3A.5c; the supplier gap gap:adjoint-kernel. Layer 6 supplies
+Layer 7.
 
 ## Layer 7: Character varieties
 
@@ -1963,8 +1963,10 @@ It leaves to named owners, never planned again here; the sections a target uses 
   closed orbit in each fibre, `G`-complete reducibility of closed subgroups, the `GL(V)` comparison,
   the closed-tuple criterion and the cocharacter limit into the closed orbit:
   ArithmeticGaloisRepresentations §1.11, paragraphs **Reductive quotients over fields and DVRs**
-  and **Complete reducibility and closed tuples**; scalar extension of semisimple representations
-  over a perfect field: ArithmeticGaloisRepresentations §1.7;
+  and **Complete reducibility and closed tuples**; that a `G`-completely reducible closed subgroup
+  has reductive identity component: ArithmeticGaloisRepresentations §1.17, **Reductive identity
+  components**; scalar extension of semisimple representations over a perfect field:
+  ArithmeticGaloisRepresentations §1.7;
 - the extension of the reductive quotient to arbitrary affine schemes of finite type over a field,
   reducible and nonreduced ones included (finite generation of invariants, closed images and
   separation of invariant closed subsets, a unique closed orbit in every geometric fibre):
@@ -2304,6 +2306,8 @@ pinned Tau Ceti declarations of the previous subsection.
 What ReductiveGroups must provide (gap:borel-tits): the Borel–Tits theorem, that for a closed
 unipotent subgroup `U` of a connected reductive group `G` over an algebraically closed field there is
 a parabolic subgroup `P` of `G` with `U ⊆ R_u(P)` and `N_G(U) ⊆ P`. Supplier section: Layer 7.
+Used only in the route to ArithmeticGaloisRepresentations §1.17 given below; §6.4 cites §1.17 and
+does not depend on it.
 
 What ReductiveGroups must provide (gap:adjoint-kernel): for a connected affine group `G` of finite
 type over a field of characteristic zero, the kernel of the adjoint representation
@@ -2335,13 +2339,11 @@ closed simultaneous-conjugation orbit exactly when the Zariski closure of the ge
 `G`-completely reducible; projection to a Levi of a minimal parabolic is a cocharacter limit lying in
 the unique closed orbit of the orbit closure).
 
-What ArithmeticGaloisRepresentations must provide (gap:gcr-reductive-identity-component): a proof
-that a `G`-completely reducible closed subgroup `H` of a connected reductive group `G` over an
-algebraically closed field has reductive identity component `H⁰` (BateMartinRohrle2005, §2.4, p. 6,
-attributed there to Serre). Supplier section: §1.11, **Complete reducibility and closed tuples**. A
-route: gap:borel-tits places `H ⊆ N_G(R_u(H⁰))` in a parabolic `P` with `R_u(H⁰) ⊆ R_u(P)`;
-complete reducibility puts `H` in a Levi subgroup `L` of `P`, and `L ∩ R_u(P) = 1` forces
-`R_u(H⁰) = 1`.
+§1.17, **Reductive identity components** (a `G`-completely reducible closed subgroup `H` of a
+connected reductive group `G` over an algebraically closed field has reductive identity component
+`H⁰`; BateMartinRohrle2005, §2.4, p. 6, attributed there to Serre). A route: gap:borel-tits places
+`H ⊆ N_G(R_u(H⁰))` in a parabolic `P` with `R_u(H⁰) ⊆ R_u(P)`; complete reducibility puts `H` in a
+Levi subgroup `L` of `P`, and `L ∩ R_u(P) = 1` forces `R_u(H⁰) = 1`.
 
 ### From TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants
 

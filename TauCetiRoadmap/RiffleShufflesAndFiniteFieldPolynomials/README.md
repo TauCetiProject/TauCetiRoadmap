@@ -548,7 +548,7 @@ the route of 2.1.
   (`TauCeti/RingTheory/Polynomial/Monic/Irreducible.lean`): the set of monic irreducible
   polynomials of degree `d` over a semiring `R`; `Polynomial.finite_monicIrreduciblesOfDegree`: it
   is finite when `R` is finite and nontrivial.
-- `TauCeti.Polynomial.monicOfCoeff` (`TauCeti/RingTheory/Polynomial/Monic/OfCoeff.lean`):
+- `TauCeti.Polynomial.monicOfCoeff` (`TauCeti/RingTheory/Polynomial/Monic/OfCoeff/Basic.lean`):
   `Xⁿ + Σ_{i<n} c i Xⁱ` for `c : Fin n → R`; `TauCeti.Polynomial.monicOfCoeff_inj` (injective) and
   `TauCeti.Polynomial.monicOfCoeff_coeff` (every monic polynomial of degree `n` arises).
 

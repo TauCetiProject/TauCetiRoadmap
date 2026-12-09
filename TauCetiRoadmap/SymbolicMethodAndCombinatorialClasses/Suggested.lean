@@ -5,7 +5,7 @@ import TauCeti.Combinatorics.NoncrossingPartition.Narayana
 import TauCeti.Combinatorics.Young.HookLength.Formula
 import TauCeti.RingTheory.LaurentSeries.RamificationIndex
 import TauCeti.RingTheory.PowerSeries.Expand
-import TauCeti.RingTheory.PowerSeries.Log
+import TauCeti.RingTheory.PowerSeries.Log.Basic
 
 /-!
 # Symbolic method and combinatorial classes: suggested forms

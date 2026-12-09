@@ -813,7 +813,7 @@ Owned here:
   `MeasureTheory.Measure.eq_of_cdf_le_cdf_le`,
   `MeasureTheory.Measure.cdf_map_le_cdf_map_of_monotone`,
   `MeasureTheory.Measure.cdf_conv_le_cdf_conv`, `ProbabilityTheory.HasLaw.cdf_le_of_ae_le`
-  (`TauCeti/Probability/StochasticOrder.lean`): the usual order on the line.
+  (`TauCeti/Probability/StochasticOrder/Basic.lean`): the usual order on the line.
 - `TauCeti.IsCoupling` (`TauCeti/MeasureTheory/OptimalTransport/Coupling.lean`) and
   `TauCeti.exists_isCoupling_tendsto_of_isTightMeasureSet`
   (`TauCeti/MeasureTheory/OptimalTransport/Compactness.lean`): couplings and their limits.
