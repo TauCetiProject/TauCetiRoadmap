@@ -646,13 +646,13 @@ For the optimal E of conductor N, p∤N, let f_E:X₀(N)→E be the cusp-normali
 
 (AU96, Theorem A, p.269; Propositions 3.3–3.4, pp.276–278; Zagier’s Lemma 3.2, p.278; proof of Theorem A, p.279; BKO21, §5.0.1, p.955; AU96 line 49; AU96 line 322.)
 
-A proof route is as follows. Apply AU96 Theorem A to the optimal parametrization at p∤N. Its integral differential has nonzero reduction, since c_E is a p-unit and the normalized newform has first q-coefficient one. Extend to the smooth good models by the Néron mapping property; a nonzero differential proves separability. AU96 Proposition 3.4, the degree/congruence identity and Zagier’s Lemma 3.2 supply the good-prime Manin-unit argument with the stated integral comparison input.
+A proof route is as follows. Apply the Manin-unit theorem of GrossZagierAndArithmeticHeights §3.7 (AU96 Theorem A) to the optimal parametrization: p≥5 is odd, and p∤N makes E semistable at p. Its integral differential has nonzero reduction, since c_E is a p-unit and the normalized newform has first q-coefficient one. Extend to the smooth good models by the Néron mapping property; a nonzero differential proves separability.
 
 **Checks.**
 
 - For an optimal curve at p∤N the Manin valuation is 0. On local disks t↦t+t² has derivative 1 at 0 and is separable there; the characteristic-p map t↦t^p has derivative 0 despite its characteristic-zero lift being nonconstant.
 
-*Needs:* §5.1; EllipticCurveModularity R29.5; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7 (gap:integral-congruence-comparison).
+*Needs:* §5.1; EllipticCurveModularity R29.5; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7; GrossZagierAndArithmeticHeights §3.7.
 
 ### 5.3 Scalar Frobenius on cyclic-level points
 
@@ -780,7 +780,7 @@ At p=5 use the conductor-27 class: μ=36, exceptional fibre bound 12, different 
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7 (gap:integral-congruence-comparison); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
+The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7; GrossZagierAndArithmeticHeights §3.7; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
 
 ## Layer 6: The optimal local trace system
 
@@ -1074,7 +1074,7 @@ The general objects below have these owners; the targets here are their arithmet
 - LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2 own formal O-modules, logarithms, torsion, Tate modules and reciprocity; LT.4 owns the scalar-Frobenius and unramified Honda comparison; LT.5–LT.8 own integral lattice quotients, quasi-canonical fields, neighboring lattices and the tame/anticyclotomic field comparisons; LT.9 owns formal traces. Section 5.3 applies scalar Frobenius to cyclic-level subgroup descent, §6.1 builds modular images of the supplied quotients, and §6.3 identifies their supplied lattice orbits with the Hecke trace. None rebuilds those foundations.
 - NonordinaryCMSpecialValues NCM.0–NCM.4 own canonical CM characters, early normalized zeta classes, semilocal comparisons, root numbers and Finis’s unit-value specialization; NCM.5 owns the canonical unramified coefficient and scalar-to-tensor comparison. Section 4.1 owns the auxiliary field, §4.2 the local-unit projection composite, §4.3 the Coleman/dual-exponential normalization, and §§4.4–4.5 their application before signed freeness.
 - The cyclic Tate and Herbrand formalism is already in Tau Ceti. ClassFieldTheory Layers 5–8 own local duality and local reciprocity. ArithmeticGaloisDuality §§R02.1.2–R02.1.3 own coefficient limits. The finite affine Cartier-dual functor is already in Tau Ceti. Section 2.1 owns its comparison with the specific formal division sequence and its obstruction maps, not generic Cartier duality or a new continuous-cohomology carrier.
-- ModularCurves Layers 5, 8–9 own affine fine level, cyclic subgroups and coarse stabilizers. ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 9.9–9.11, 13.2, 13.7 and 16.5 supply composite-level compactifications, good models, correspondences, differential lattices and genuine modular quotients. The genus formula is stated by ModularForms Layer 10B; SchemeAndStackFoundations §3.2 owns scheme Riemann–Hurwitz with different multiplicities, including wild ramification. EllipticCurveModularity R29.5–R29.6 owns the genuine modular parametrization and unconditional modularity. Section 5.2 applies the Manin-unit theorem at a good prime; its integral congruence comparison is the explicit contract below.
+- ModularCurves Layers 5, 8–9 own affine fine level, cyclic subgroups and coarse stabilizers. ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22, 9.9–9.11, 13.2, 13.7, 16.5 and 17.11 supply composite-level compactifications, good models, correspondences, differential lattices and genuine modular quotients. The genus formula is stated by ModularForms Layer 10B; SchemeAndStackFoundations §3.2 owns scheme Riemann–Hurwitz with different multiplicities, including wild ramification. EllipticCurveModularity R29.5–R29.6 owns the genuine modular parametrization and unconditional modularity. Section 5.2 applies the good-prime Manin-unit theorem for optimal parametrizations, which GrossZagierAndArithmeticHeights §3.7 states.
 - EllipticCurves Layers 1, 3–5 own isogenies, finite-field Frobenius, reduction and twists. Their finite-field extension requested below supplies trace-class counts and scalar-Frobenius representatives; ModularCurvesPartII §12.1 supplies the weighted supersingular mass and exceptional-j criteria. Section 5.4 applies these inputs without introducing a second supersingular predicate. ImaginaryQuadraticClassNumber H1–H2 owns forms, class numbers, splitting and the analytic class-number formula. The extra upper estimate needed for §4.1 is a supplier contract, not a new analytic-number-theory layer.
 
 ## Exact supplier contracts
@@ -1157,7 +1157,7 @@ For p∤NM with M≥6, use ModularCurvesPartII §5.22 for the mixed Γ₀(N),Γ�
 
 Use ModularCurvesPartII §17.11 for the T_p correspondence on characteristic-zero points of X₀(N), p∤N, as the geometric p+1 subgroup quotient correspondence with its transported prime-to-p marking, for the Hecke action on the cusp-normalized modular quotient and for its Galois-trace form. Section 6.3 identifies the marked CM points and their tame/relative traces with these quotients.
 
-What ModularCurvesPartII must provide (gap:integral-congruence-comparison): Extend §13.7 by the exact Néron-differential and q-expansion lattices, degree/congruence identity and p-unit cokernel comparison at p∤N used in AU96 Propositions 3.3–3.4 and Zagier’s Lemma 3.2, retaining optimality and integrality so that the good-prime Manin-unit theorem can be applied to every conductor N. GrossZagierAndArithmeticHeights §3.7 states that the Manin constant of an optimal parametrization is integral and is a p-adic unit at semistable primes p>2; this contract is for the rest: the degree and congruence identity and the lattice comparison that the route here takes from its source.
+Use GrossZagierAndArithmeticHeights §3.7 for c_E∈ℤ_p× in §5.2: the Manin constant of an X₀(N)-optimal parametrization is an integer up to sign and is prime to every semistable prime p>2, hence to every p≥5 with p∤N.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1165,7 +1165,7 @@ Use §3.2’s scheme Riemann–Hurwitz theorem for a finite generically étale m
 
 ### From TauCetiRoadmap.EllipticCurveModularity
 
-Use R29.5’s cusp-normalized modular parametrization X₀(N)→E through the genuine newform quotient and its pullback differential, and R29.6’s modularity theorem for every rational elliptic curve at its exact conductor. Choose the optimal representative before applying §5.2. Its good-prime Manin-unit assertion is proved here from the stated integral inputs, rather than included in an arbitrary parametrization contract.
+Use R29.5’s cusp-normalized modular parametrization X₀(N)→E through the genuine newform quotient and its pullback differential, and R29.6’s modularity theorem for every rational elliptic curve at its exact conductor. Choose the optimal representative before applying §5.2. Its good-prime Manin-unit assertion is taken from GrossZagierAndArithmeticHeights §3.7, which needs optimality, rather than included in an arbitrary parametrization contract.
 
 ### From TauCetiRoadmap.ImaginaryQuadraticClassNumber
 
