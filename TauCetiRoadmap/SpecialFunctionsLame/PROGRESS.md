@@ -1,0 +1,12 @@
+# Progress log: SpecialFunctionsLame
+
+An append-only record of what landed on the SpecialFunctionsLame roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"6ec1f56e01bd33fa9c744a66538b12f9cad1be2e","prs":[49131,52551],"roadmap":"SpecialFunctionsLame","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b"}-->
+## SpecialFunctionsLame: 2026-12-02 to 2026-12-05 (`6ec1f56` to `1b93b9e`)
+
+The Lamé roadmap is underway. Its first results are two classical changes of variable in Layer 1. [Dassios's form](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lame_dassios_form) says that if `E` is a `C²` solution of Dassios's equation (2.63) on `(−h₃, h₃)`, then `E(h₃ sn(z, k))` with `k = h₃/h₂` solves Lamé's equation with `h = B/h₂²` on `(−K, K)`. This is the form that separating Laplace's equation in ellipsoidal coordinates produces. Its pointwise identity is also available as [a separate lemma](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.sq_mul_lame_jacobi_form_eq_dassios_form). The [trigonometric form](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lame_jacobi_form_eq_trigonometric_form) in `φ = π/2 − am z` (DLMF 29.2.4) landed only as a pointwise equality of the two left-hand sides. No solution-level statement was added for it (TauCeti#49131).
+
+Underneath both is the coefficient itself, [the Lamé potential](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lamePotential) `−ν(ν + 1) k² sn²`. It comes with the sanity checks that it vanishes at `k = 0`, at `ν = 0, −1` and at `x = 0`, and with its symmetries: it is [even](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lamePotential_even) for every real modulus and [symmetric about `K`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Lame/Basic.html#TauCeti.lamePotential_legendreK_sub) for `k² < 1`. The bundled periodicity statement of 1.1 is not there yet, and neither is its continuity or `2K`-periodicity, nor the Hill normalization. Supporting work went into the Jacobi functions, namely the derivative of `cn dn` written in `sn` alone and the bound `|sn| < 1` on `(−K, K)`, and into a second-order chain rule for derivatives.

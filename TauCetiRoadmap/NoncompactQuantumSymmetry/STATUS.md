@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"NoncompactQuantumSymmetry","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"untouched"},{"id":"Layer 1","remaining":"Wigner's theorem, the P.3 topological extension theorem, P.2 Polish operator groups and local sections, P.4 smoothing and Whitehead lemmas, P.5, P.6","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"8e261864373a78e11472e0c629565689cf7abd715a54951cf24208db718e877e","roadmap":"NoncompactQuantumSymmetry","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: NoncompactQuantumSymmetry
+
+This file documents the status of the NoncompactQuantumSymmetry roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only Layer 1 has begun, and it is partial. Rays, the unitary–antiunitary group and the faithful-ray comparison are in place, as are locally continuous second cohomology and Borel sections from local sections. Wigner's theorem, the topological extension theorem and the Polish operator groups are not. Layer 0 and Layers 2 to 9 are untouched, including Glimm's theorem, Mackey's imprimitivity theorem and every particle model.
+
+### Named results
+
+- **The faithful-ray comparison** — in complex dimension at least two, an element of the unitary–antiunitary group fixes every ray exactly when it is a scalar, so the [kernel of the ray action](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/LinearIsometryEquiv/UnitaryAntiunitary.html#TauCeti.unitaryAntiunitary.ker_toPermHom) is the circle and the projective group [acts faithfully](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/LinearIsometryEquiv/UnitaryAntiunitary.html#TauCeti.ProjectiveUnitaryAntiunitary.toPermHom_injective) on rays.
+- **The ray map determines the grade** — two elements that induce the same map of rays are [both unitary or both antiunitary](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/LinearIsometryEquiv/UnitaryAntiunitary.html#TauCeti.unitaryAntiunitary.grade_eq_grade_of_forall_smul_eq), again in dimension at least two.
+- **The transition-probability characterisation** — the transition probability between two rays is one [exactly when they are equal](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Projectivization.html#Projectivization.rayTransitionProbability_eq_one_iff), by the equality case of Cauchy–Schwarz, and zero [exactly when they are orthogonal](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Projectivization.html#Projectivization.rayTransitionProbability_eq_zero_iff).
+- **Automatic local continuity over connected groups** — over a connected group, a 2-cocycle continuous near (1,1) [already satisfies the conjugation condition](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/LocallyContinuous.html#TauCeti.ContCohomology.mem_LCZ2_iff_of_preconnected), so it is locally continuous; this is the last sentence of Neeb's Proposition II.6.
+- **Countable patching of local sections** — a section of a surjective homomorphism onto a Lindelöf group that is continuous on an identity neighbourhood [extends to a global Borel section](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/MeasurableSection.html#MonoidHom.exists_measurable_rightInverse_eqOn_of_continuousOn) that agrees with it there.
+
+### Notable definitions and infrastructure
+
+- The [unitary–antiunitary group](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/LinearIsometryEquiv/UnitaryAntiunitary.html#TauCeti.unitaryAntiunitary) with its ℤ/2 [grade](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/LinearIsometryEquiv/UnitaryAntiunitary.html#TauCeti.unitaryAntiunitary.grade) and its [projective quotient](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/LinearIsometryEquiv/UnitaryAntiunitary.html#TauCeti.ProjectiveUnitaryAntiunitary) by the circle. Wigner's theorem and the Polish topologies of P.2 will be stated on these groups.
+- The [locally continuous cohomology group](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/LocallyContinuous.html#TauCeti.ContCohomology.LCH2) in degree two, with a comparison map from continuous cohomology. Its bridge to factor sets, under which [every class comes from a locally continuous factor set](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/GroupExtension/LocallyContinuous.html#TauCeti.FactorSet.exists_locContCohomologyClass_eq), is what the extension theorem of P.3 will act on.
+- [Measurable right inverses of open quotient maps](https://taucetiproject.org/docs/TauCeti/MeasureTheory/MeasurableSpace/Selection.html#IsOpenQuotientMap.exists_measurable_rightInverse) out of Polish spaces. This is the shape of the Borel section of a coset map G → G/H that the induction layer records.
+
+### Roadmap coverage
+
+Layer 1 is partial. P.1 has the ray space, transition probability, unitary–antiunitary and projective groups, grade, scalar conjugation and the faithful-ray comparison, but not Wigner's theorem. P.3 has locally continuous 2-cochains, cocycles, coboundaries and their H², the comparison with continuous cohomology, automatic local continuity for connected groups, continuity of 1-cocycles continuous at the identity, the factor-set bridge and countable patching. It lacks the topological extension theorem, the classification of extensions by H²_lc, and the graded and Borel-multiplier adapters. P.2 (Polish operator groups, the local section s_ξ, the connected-source corollary), P.4 (smoothing and Whitehead lemmas), P.5 (position and momentum) and P.6 (permutation sectors) have not started. Layer 0 and Layers 2 to 9 are untouched.
+
+## The frontier
+
+- **Wigner's theorem** — every bijection of rays that preserves transition probability is induced by a unitary or antiunitary operator, for arbitrary, possibly nonseparable H. Combined with the faithful-ray comparison already proved, it gives the identification of the projective unitary–antiunitary group with the symmetries of the ray space.
+- **The topological extension theorem of P.3** — for Hausdorff G, a unique group topology on the factor-set extension making the circle a closed embedded subgroup and the projection open. Its converse and the statement that cohomologous multipliers give isomorphic extensions are also open.
+- **Polish operator groups and the local section (P.2)** — Polish topologies and coefficient Borel structures on the unitary–antiunitary, PU and PUA groups, the explicit section s_ξ, and the corollary that connected groups map into PU. This consumes OperatorAlgebraDynamics D1.BorelPrefix for the Polish strong-operator unitary group and Pettis's theorem.
+- **Independent Layer 1 items** — the free-particle position and momentum operators (P.5) and the symmetric and antisymmetric projectors on completed tensor powers (P.6) depend only on their named supplier roadmaps and can proceed in parallel.
+- **Layer 0** — weak containment through the full group C*-algebra and the identification of C*(N⋊H) with C₀(N̂)⋊H. These are inputs to every M-layer and depend on OperatorAlgebraDynamics D1 and D4.Harmonic rather than on Layer 1.

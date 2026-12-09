@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.NumberTheory.NumberField.AdeleRing
 import TauCeti.Algebra.Polynomial.Card.RootSetUnion
 import TauCeti.NumberTheory.GeometryOfNumbers.Doubling
 import TauCeti.NumberTheory.EffectiveBounds.Regulator

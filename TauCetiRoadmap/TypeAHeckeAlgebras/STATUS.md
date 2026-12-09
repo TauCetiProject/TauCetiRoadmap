@@ -1,36 +1,54 @@
-<!--tauceti-status:v1 {"roadmap":"TypeAHeckeAlgebras","to_sha":"b4b3ce57a438a4ec6e21ef62e4a5607ae920a5e0","ts":"2026-10-23T19:26:26Z"}-->
+<!--tauceti-status:v1 {"roadmap":"TypeAHeckeAlgebras","to_sha":"938c60721c6ee6634b29adb1984d9e623ac4fb29","ts":"2026-12-06T22:09:52Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Ram's formula (§1.7), continuous Young projectors and the Pieri rule (§§1.9–1.10), and the q = ±1 comparison with SchurWeyl's Specht modules","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"GNS carriers, the positivity classifications of §§3.6–3.7, universal C*-algebras, the l2 R-matrix, countable atomic models for the interval","state":"partial"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"b85bb9df599390c3e69ea43f82c7142cda55f58584e87ba94212c9816d81a03c","roadmap":"TypeAHeckeAlgebras","to_sha":"938c60721c6ee6634b29adb1984d9e623ac4fb29"}-->
 # Status: TypeAHeckeAlgebras
 
-This file documents the status of the TypeAHeckeAlgebras roadmap up until `b4b3ce5` (2026-10-23T19:26:26Z). There may have been subsequent updates.
+This file documents the status of the TypeAHeckeAlgebras roadmap up until `938c607` (2026-12-06T22:09:52Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The foundations of H1 have started. The infinite Hecke algebra, its stages and its braid homomorphism are in place, and so are the content-separation and power-sum inputs to the module theory. None of H1's main theorems are proved yet: there is no finite presentation, no basis theorem, no Specht modules and no cocenter basis. H2 has uniqueness of Markov traces but not existence. H3 has only its R-matrix building block, and H4 has not begun.
+**At a glance.** Layer 2 is complete. Layer 1's module theory is in place, through Murphy's cellular basis and the semisimple quotient at roots of unity. What Layer 1 still lacks is Ram's formula and the continuous Young projectors. Layer 3 has its parameter computations and positivity at the discrete Wenzl points, but no classification. Layer 4 has not begun.
 
 ### Named results
 
-- **Separation of Jucys-Murphy eigenvalues** — over a domain, if `∏_(d≤n) [d]_Q ≠ 0` and `Q ≠ 1`, then the powers `Q^content` of distinct addable cells differ on every Young diagram of size less than `n` ([`YoungDiagram.injOn_zpow_cellContent_of_prod_geom_sum_ne_zero`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/ContentSeparation.html#YoungDiagram.injOn_zpow_cellContent_of_prod_geom_sum_ne_zero)). The underlying criterion, `Q^d ≠ 1` for `2 ≤ d ≤ n`, is shown to be sharp ([`YoungDiagram.injOn_zpow_cellContent_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Addable.html#YoungDiagram.injOn_zpow_cellContent_iff)).
-- **The Yang-Baxter equation for the signed checked R-matrix** — on words in positive and negative letters, the operators on two pairs of strands sharing a strand satisfy the braid relation ([`TauCeti.signedCheckedR_braid`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/SignedCheckedR.html#TauCeti.signedCheckedR_braid)). They also satisfy the Hecke quadratic relation, and they [agree with the Jimbo R-matrix](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/SignedCheckedR.html#TauCeti.signedCheckedR_eq_jimboGenerator) when every letter is positive.
-- **The power-sum basis** — over a ℚ-algebra, in at least `n` variables, the products `p_μ` over partitions of `n` form a basis of the degree-`n` symmetric polynomials ([`TauCeti.psumPartBasis`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/PowerSum/Basis.html#TauCeti.psumPartBasis)). This is H1's Newton-identity interface.
-- **Uniqueness of the Markov trace** — for each `z` there is at most one normalized Markov trace on the infinite Hecke algebra, and every Markov trace is multiplicative on disjoint strand blocks. The library has this, but no documentation link is supplied for it here. It rests on the decomposition `H_(n+2) = H_(n+1) + H_(n+1) T H_(n+1)` of the stages.
+- **The semisimplicity criterion** — over a field, the finite Hecke algebra is semisimple exactly when `[1]_Q ⋯ [n]_Q ≠ 0` ([`TauCeti.TypeAHeckeAlgebra.isSemisimpleRing_typeAHeckeAlgebra_iff`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Seminormal/Criterion.html#TauCeti.TypeAHeckeAlgebra.isSemisimpleRing_typeAHeckeAlgebra_iff)). Under the same condition, its action on the Specht modules [realizes the Wedderburn decomposition](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Young/Murphy/Cellular.html#TauCeti.TypeAHeckeAlgebra.cellRepPiAlgHom_murphyCellularBasis_bijective_iff) `∏_λ M_(f^λ)(K)`.
+- **The semisimple quotient at every parameter** — over a field, `Hₙ(q)` modulo its Jacobson radical is a product of matrix algebras, one for each partition whose Specht form is nonzero, sized by the dimension of the head `D^λ` ([`TauCeti.TypeAHeckeAlgebra.nonempty_quotient_jacobson_algEquiv_pi_matrix`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Young/Murphy/Radical.html#TauCeti.TypeAHeckeAlgebra.nonempty_quotient_jacobson_algEquiv_pi_matrix)).
+- **Ocneanu's theorem** — for every parameter `z` there is exactly one normalized Markov trace on the infinite type-A Hecke algebra ([`TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/OcneanuTrace.html#TauCeti.InfiniteTypeAHeckeAlgebra.existsUnique_isMarkovTrace)).
+- **The cycle-block cocenter basis** — over an infinite integral domain with nonzero quantum factorial, the classes of the `ζ_λ` form a basis of `Hₙ/[Hₙ, Hₙ]` ([`TauCeti.InfiniteTypeAHeckeAlgebra.cycleBlockCocenterBasis`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Cocenter/Basis.html#TauCeti.InfiniteTypeAHeckeAlgebra.cycleBlockCocenterBasis)).
+- **The HOMFLY comparison** — when `q − q⁻¹` is a unit, the braid invariant of every normalized Hecke Markov trace is a specialization of the reduced HOMFLY polynomial ([`TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_heckeTrace_of_isMarkovTrace`](https://taucetiproject.org/docs/TauCeti/KnotTheory/Hecke/Homfly.html#TauCeti.MarkovBraid.eval₂_reducedHomfly_eq_heckeTrace_of_isMarkovTrace)).
 
 ### Notable definitions and infrastructure
 
-- **The infinite type-A Hecke algebra** ([`TauCeti.InfiniteTypeAHeckeAlgebra`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Infinite.html#TauCeti.InfiniteTypeAHeckeAlgebra)) is the `RingQuot` of the free algebra on ℕ, exactly as the README prescribes, with its universal property. Every later trace, quotient and comparison map is stated on this carrier.
-- **Stages, shifts and block maps.** The [stage](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Infinite.html#TauCeti.InfiniteTypeAHeckeAlgebra.stage) on `n` strands is spanned by images of `n`-strand braids. The strand [shift](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Infinite.html#TauCeti.InfiniteTypeAHeckeAlgebra.shift) and the [disjoint block map](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Infinite.html#TauCeti.InfiniteTypeAHeckeAlgebra.blockIncl) supply the block embeddings that H1's cycle-block words and H2's multiplicativity statements need.
-- **The signed checked representation** ([`TauCeti.signedCheckedRep`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/SignedCheckedR.html#TauCeti.signedCheckedRep)) is the braid group action on signed word spaces. H3's atomic tensor models and H4a's colour decompositions are to be built from it.
+- **Murphy's cellular basis** ([`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Young/Murphy/Cellular.html#TauCeti.TypeAHeckeAlgebra.murphyCellularBasis)) fixes the Specht modules as cell modules over every commutative ring. As a result, the general cellular theory applies to `Hₙ(q)` at roots of unity, and the modules [specialize along base change](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Young/Murphy/BaseChange.html#TauCeti.TypeAHeckeAlgebra.map_baseChange_murphyCellularBasis).
+- **Hoefsmit's seminormal representation** ([`TauCeti.TypeAHeckeAlgebra.seminormalRep`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Seminormal.html#TauCeti.TypeAHeckeAlgebra.seminormalRep)) carries the split decomposition, branching and the path idempotents. It is now [isomorphic to Murphy's Specht modules](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/Young/Murphy/Seminormal.html#TauCeti.TypeAHeckeAlgebra.exists_linearEquiv_cellModule_murphyCellularBasis_seminormal), so results proved in either model hold in the other.
+- **Atomic traces** ([`TauCeti.TypeAHeckeAlgebra.atomicTrace`](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/AtomicModel/Basic.html#TauCeti.TypeAHeckeAlgebra.atomicTrace)) realize the Ocneanu trace on finite alphabets. On positive letters they are [conjugate to the Jimbo representation](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/AtomicModel/Jimbo.html#TauCeti.TypeAHeckeAlgebra.signedChecked_eq_conj_jimbo), and they supply the positivity proofs of Layer 3.
 
 ### Roadmap coverage
 
-**H1 is partial.** Present: the infinite carrier, its stages and braid homomorphism, the stage decomposition, the content-separation bounds, and power sums generating the symmetric polynomials. Missing: the finite presentation and its comparison with the stages, the basis theorem and rank `n!`, the split-semisimplicity criterion from Specht forms, Specht modules and branching, the cocenter basis, Ram's formula, and the positive-real Pieri carrier. **H2 is partial.** Uniqueness and block multiplicativity of Markov traces are proved, but existence of the Ocneanu trace, the trace radical, and the braid-closure invariant `P_braid` are not. **H3 is partial at most.** Only the signed checked R-matrix has landed: no positivity statement, quotient carrier or classification. **H4 and H4a are untouched.**
+- **Layer 1 is partial.** Done:
+  - §1.2: the criterion, Murphy's cellular basis with the Specht modules as cell modules, their simplicity and dimension `f^λ`, and the Wedderburn decomposition. The cells are ordered lexicographically, which refines the dominance order the roadmap names.
+  - §1.3, §§1.5–1.6 and §1.8.
+  - §1.4's semisimple quotient.
+
+  Not established here: the comparison with SchurWeyl's Specht modules at `q = ±1`. Missing: Ram's formula (§1.7), and the continuous Young projectors and Pieri rule (§§1.9–1.10).
+- **Layer 2 is done.** The [sign rule](https://taucetiproject.org/docs/TauCeti/KnotTheory/Hecke/Trace.html#TauCeti.MarkovBraid.heckeTrace_neg) of §2.3 was its last item.
+- **Layer 3 is partial.** Done:
+  - the involutions and the Jones quotient;
+  - Wenzl's projection and the `a_d` values;
+  - the hyperbolic identities;
+  - the collapsing regimes and `τ = 0`;
+  - positivity of finite atomic models, including [positivity at every discrete Wenzl parameter](https://taucetiproject.org/docs/TauCeti/Algebra/TypeAHeckeAlgebra/AtomicModel/Positive.html#TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace_star_mul_self_nonneg_of_wenzlParam) for real q;
+  - §3.11's Jimbo comparison at the level of generators and the Turaev density.
+
+  Missing: GNS carriers, both classifications of §§3.6–3.7, the universal C⋆-algebras, the ℓ² R-matrix, and countable atomic models for the closed interval.
+- **Layer 4 is untouched.**
 
 ## The frontier
 
-- **The finite presentation and basis theorem** — define `H_n(q)` by generators and relations, prove the `T_w` basis indexed by `Sₙ`, and prove that `H_n(q)` is isomorphic to the stage and injects into the infinite algebra. Almost everything else in H1 is blocked on this.
-- **Existence of the Ocneanu trace** — uniqueness is done. The library's own documentation says existence waits on the basis theorem for the stages.
-- **Jucys-Murphy elements and their tableau eigenvalues** — the content-separation input is ready. What remains is the elements themselves, their commutation, and the eigenvalue `Q^(column−row)` on a fixed Specht basis, which needs the Specht modules first.
-- **The cocenter basis and Ram's formula** — `cycleBlock_cocenterBasis` and the trace-comparison exports. The power-sum basis covers the symmetric-function side, but the Hecke side has not been started.
-- **Atomic tensor models** — the signed R-matrix exists, but the weighted trace on it, and the proof that it gives a positive Markov trace, are open. These need the H3 state carrier to be specified first.
+- **Ram's formula** — the q-Frobenius formula `χ^λ(ζ_μ) = ⟨q_μ, s_λ⟩` on the cocenter basis has not started. Layer 3's Schur weights need it.
+- **Positive Markov traces at real parameters (§3.6)** — sufficiency now holds at the discrete points `a_d(Q)`. Still missing are positivity on the closed interval, which needs the countable atomic models of §3.14, and the "only if" direction.
+- **Positive Markov traces at unit-circle parameters (§3.7)** — the `a_d` values at roots of unity and the semisimple quotient of §1.4 are both available. The alcove path algebra, its positivity and necessity have not started.
+- **Finishing the balanced regimes** — the universal C⋆-algebras still need to be identified with `C({0,1}^ℕ)` and ℂ². The exclusion for τ in `(1/4, 1)` waits on §§3.6–3.7.
+- **Continuous Young projectors and the Pieri rule** — the path idempotents and the shuffle coset isomorphism exist. What remains is continuity in Q through `Q = 1` and the rank argument of §1.10.

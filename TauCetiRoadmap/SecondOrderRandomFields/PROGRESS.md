@@ -1,0 +1,12 @@
+# Progress log: SecondOrderRandomFields
+
+An append-only record of what landed on the SecondOrderRandomFields roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"9d13f793727279775afae0f01fb16b8b24f2e1b7","prs":[52270],"roadmap":"SecondOrderRandomFields","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## SecondOrderRandomFields: 2026-12-04 to 2026-12-05 (`9d13f79` to `2b41f50`)
+
+The roadmap's first theorems are in: every symmetric positive semidefinite kernel is the covariance of a Gaussian field, and the law of a Gaussian field is fixed by its mean and covariance. [Existence](https://taucetiproject.org/docs/TauCeti/Probability/RandomField/GaussianField.html#TauCeti.exists_isGaussianProcess_coord) gives, for any index set `T`, mean `m` and positive semidefinite kernel `C`, a probability measure on `T → ℝ` under which the coordinate process is Gaussian with mean `m` and covariance `C`. [Uniqueness](https://taucetiproject.org/docs/TauCeti/Probability/RandomField/GaussianField.html#TauCeti.map_eq_of_isGaussianProcess) says that two real Gaussian processes with almost everywhere measurable paths and the same means and covariances have the same law (TauCeti#52270).
+
+The roadmap suggested building the field from an isonormal process. The proof instead uses Kolmogorov extension. The [finite-dimensional Gaussian laws](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Multivariate.html#TauCeti.Probability.gaussianProjectiveFamily) with a given mean and kernel are shown to be [consistent under restriction](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Multivariate.html#TauCeti.Probability.isProjectiveMeasureFamily_gaussianProjectiveFamily), with the prescribed coordinate means and covariances. The law of any Gaussian process with measurable paths is then the [projective limit of its multivariate Gaussian marginals](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/IsGaussianProcess.html#ProbabilityTheory.IsGaussianProcess.isProjectiveLimit_map_multivariateGaussian). The rest of Layer 1 has not landed yet: positive semidefiniteness of covariance kernels, stationarity, stationary covariances and mean-square continuity. Nothing has landed for Layers 2–7 either.

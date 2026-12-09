@@ -1,0 +1,12 @@
+# Progress log: LevelOneAutomorphicFormsForClassicalGroups
+
+An append-only record of what landed on the LevelOneAutomorphicFormsForClassicalGroups roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"7e36155169b57059ca6141bbca8a14be46f178f0","prs":[54182],"roadmap":"LevelOneAutomorphicFormsForClassicalGroups","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+## LevelOneAutomorphicFormsForClassicalGroups: 2026-12-06 to 2026-12-06 (`7e36155` to `c84fe6f`)
+
+The roadmap's first contribution is the weight bookkeeping of §1.6. A [classical weight vector](https://taucetiproject.org/docs/TauCeti/NumberTheory/AutomorphicForms/ClassicalGroups/LevelOne/Weights.html#TauCeti.ModularForm.ClassicalWeightVector) is a weakly decreasing, symmetric vector of half-integer weights with integral differences, stored through its doubled integer coordinates; [`ofDoubledCoords`](https://taucetiproject.org/docs/TauCeti/NumberTheory/AutomorphicForms/ClassicalGroups/LevelOne/Weights.html#TauCeti.ModularForm.ClassicalWeightVector.ofDoubledCoords) and [`doubledCoords`](https://taucetiproject.org/docs/TauCeti/NumberTheory/AutomorphicForms/ClassicalGroups/LevelOne/Weights.html#TauCeti.ModularForm.ClassicalWeightVector.doubledCoords) are mutually inverse, which identifies these vectors with weakly decreasing integral vectors that reversal negates and whose coordinates share one parity, exactly the roadmap's convention on doubled weights (TauCeti#54182). [Regularity](https://taucetiproject.org/docs/TauCeti/NumberTheory/AutomorphicForms/ClassicalGroups/LevelOne/Weights.html#TauCeti.ModularForm.ClassicalWeightVector.IsRegular) asks each adjacent pair to drop strictly, except across the midpoint when the dimension is divisible by four, and [a characterization](https://taucetiproject.org/docs/TauCeti/NumberTheory/AutomorphicForms/ClassicalGroups/LevelOne/Weights.html#TauCeti.ModularForm.ClassicalWeightVector.isRegular_iff_no_repeated_coordinates_except_central_zero) confirms this is the roadmap's ordered condition: the only repeated coordinates of a regular vector are the central pair of zeros in that case.
+
+The theorem §1.6 is really after, that a regular weight vector determines an effective determinant-one parameter in the real Weil representation ring, is not here; it waits on that ring (§1.2), which this roadmap has not yet built. Nothing else in the roadmap has landed yet.

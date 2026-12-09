@@ -7,7 +7,7 @@ algebraic package and proves the discriminant-form gluing theorem.  It ends with
 discriminant forms and the basic glue calculation which enlarges `D₈` to `E₈`.
 
 The primary object is a full `ℤ`-submodule `L` of a finite-dimensional rational vector space `V`,
-expressed by Mathlib's `Submodule.IsLattice ℚ`, together with a symmetric rational bilinear form
+expressed by Mathlib's `Submodule.IsFullLattice ℚ`, together with a symmetric rational bilinear form
 which is integer-valued on `L`.  This choice makes
 `LinearMap.BilinForm.dualSubmodule` the literal dual lattice and keeps finite-index overlattices in
 one ambient space.  Nondegeneracy and every shade of definiteness are predicates rather than
@@ -30,7 +30,7 @@ duality, finite bilinear and quadratic modules, overlattices, and ADE examples.
 ## Standing conventions
 
 - The ambient space is an `ℚ`-vector space `V`.  A carrier `L : Submodule ℤ V` has
-  `[L.IsLattice ℚ]`: it is finitely generated over `ℤ` and its `ℚ`-span is all of `V`.  Use the
+  `[L.IsFullLattice ℚ]`: it is finitely generated over `ℤ` and its `ℚ`-span is all of `V`.  Use the
   freeness, bases, rank, and scalar-extension API that follows from this Mathlib class; do not
   replace it by a private finite-free module.  Finite-dimensionality of `V` is a consequence.
 - The form is `B : LinearMap.BilinForm ℚ V`, with `B.IsSymm`.  **Integral** means `B(x,y) ∈ ℤ` for
@@ -94,7 +94,7 @@ duality, finite bilinear and quadratic modules, overlattices, and ADE examples.
 
 ### Mathlib
 
-- `Mathlib/Algebra/Module/Lattice.lean` defines `Submodule.IsLattice A M` and develops finite
+- `Mathlib/Algebra/Module/Lattice/Full.lean` defines `Submodule.IsFullLattice A M` and develops finite
   generation, spanning, freeness over a PID, extended bases, rank, and intersections.  This is the
   carrier API for the entire roadmap.
 - `Mathlib/Algebra/Module/ZLattice/*` has the distinct real-topological `IsZLattice` theory for
@@ -164,7 +164,7 @@ prototypes the bridge against them rather than behind a Mathlib-only stand-in.
 Build the primary bundled object and a usable API before introducing a quotient.
 
 - Define an integral symmetric lattice from a carrier `L : Submodule ℤ V` with
-  `[L.IsLattice ℚ]`, a symmetric `B : BilinForm ℚ V`, and a proof that `B(L,L)⊆ℤ`.
+  `[L.IsFullLattice ℚ]`, a symmetric `B : BilinForm ℚ V`, and a proof that `B(L,L)⊆ℤ`.
   Supply coercions to the carrier and form, an extensionality theorem, access to a carrier basis and
   rank, and constructors from a basis plus an integral symmetric Gram matrix and from an
   existing full submodule with form.  Prove that changing the chosen carrier basis does not change
@@ -217,7 +217,7 @@ Build the primary bundled object and a usable API before introducing a quotient.
   compatibility of isometries with direct sum.
 
 Acceptance at this layer includes a Gram-matrix constructor whose resulting carrier is genuinely a
-`Submodule.IsLattice ℚ`, and an isometry-invariance theorem which cannot be applied to a bare
+`Submodule.IsFullLattice ℚ`, and an isometry-invariance theorem which cannot be applied to a bare
 additive equivalence.  It also includes three lattices which exercise the predicates rather than
 only the definite case: the hyperbolic plane `!![0,1;1,0]`, which is even, unimodular and indefinite
 of signature `(1,0,1)`; the negative-definite rank-one lattice `⟨-2⟩` of signature `(0,0,1)`; and the
