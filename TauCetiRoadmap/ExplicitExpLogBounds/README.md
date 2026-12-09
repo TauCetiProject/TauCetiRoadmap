@@ -63,12 +63,13 @@ The exponential on `ℝ`:
 - `(1 − t/n)ⁿ ≤ e^(−t)` for `t ≤ n`: `Real.one_sub_div_pow_le_exp_neg`; at `t = −x` this is
   `(1 + x/n)ⁿ ≤ eˣ` for `x ≥ −n`. `(1 + 1/n)ⁿ ≤ e`: `Real.one_add_inv_pow_le_exp`.
 - `eˣ − 1 ≤ x eˣ`: multiply `Real.one_sub_le_exp_neg` by `eˣ`.
-- `∑_{i<n} xⁱ/i! ≤ eˣ` for `x ≥ 0`: `Real.sum_le_exp_of_nonneg`; `xⁿ/n! ≤ eˣ`:
-  `Real.pow_div_factorial_le_exp`; `1 + x + x²/2 ≤ eˣ`: `Real.quadratic_le_exp_of_nonneg`.
+- For `x ≥ 0` (each of the three needs it): `∑_{i<n} xⁱ/i! ≤ eˣ`: `Real.sum_le_exp_of_nonneg`;
+  `xⁿ/n! ≤ eˣ`: `Real.pow_div_factorial_le_exp`; `1 + x + x²/2 ≤ eˣ`:
+  `Real.quadratic_le_exp_of_nonneg`.
 - `eˣ ≤ 1 + x + x²/2` for `x ≤ 0`: Tau Ceti's `Real.exp_le_one_add_add_sq_div_two_of_nonpos`.
 - `|eˣ − 1 − x| ≤ x²` and `|eˣ − 1| ≤ 2|x|` for `|x| ≤ 1`: `Real.abs_exp_sub_one_sub_id_le`,
-  `Real.abs_exp_sub_one_le`; hence `eˣ ≤ 1 + x + x²` there. The general remainder for `|x| ≤ 1`:
-  `Real.exp_bound`.
+  `Real.abs_exp_sub_one_le`; hence `eˣ ≤ 1 + x + x²` there. The general remainder for
+  `|x| ≤ 1` and `n ≥ 1`, `|eˣ − ∑_{m<n} xᵐ/m!| ≤ |x|ⁿ (n + 1)/(n! n)`: `Real.exp_bound`.
 - `eˣ ≤ (2 + x)/(2 − x)` for `0 ≤ x < 2`: `Real.exp_le_two_add_div_two_sub`.
 - `tⁿ e^(−ct) ≤ n!/cⁿ` for `t ≥ 0`, `c > 0`: `Real.pow_div_factorial_le_exp` at `ct`.
   `y e^(−y) ≤ e^(−1)`: `Real.mul_exp_neg_le_exp_neg_one`. `e·x ≤ eˣ`: `Real.exp_one_mul_le_exp`.
@@ -101,6 +102,8 @@ Hyperbolic and complex forms:
   `Real.sinh_le_mul_exp_sq_div_six`.
 - `‖e^z − ∑_{m<n} z^m/m!‖ ≤ e^|z| − ∑_{m<n} |z|^m/m!` and `≤ |z|ⁿ e^|z|` on `ℂ`:
   `Complex.norm_exp_sub_sum_le_exp_norm_sub_sum`, `Complex.norm_exp_sub_sum_le_norm_mul_exp`.
+- `(1 + t/n)ⁿ → eᵗ` as `n → ∞`, for real and for complex `t`: `Real.tendsto_one_add_div_pow_exp`,
+  `Complex.tendsto_one_add_div_pow_exp`. The limit of 4.3 extends them to `𝔸`.
 - `‖exp x‖ ≤ e^‖x‖` in a normed ℚ-algebra with `‖1‖ ≤ 1`: Tau Ceti's
   `TauCeti.norm_exp_le_exp_norm`.
 - `|sin x| ≤ |x|`: `Real.abs_sin_le_abs`; hence `|sin(nx)| ≤ n|x|`.
@@ -111,6 +114,9 @@ Hyperbolic and complex forms:
 
 **Theorem** (`neg_one_pow_mul_exp_sub_sum_range_mem_Icc`). For `x ≤ 0` and every `n`,
 `0 ≤ (−1)ⁿ (eˣ − ∑_{i<n} xⁱ/i!) ≤ |x|ⁿ/n!`.
+
+Source: Taylor's theorem with the Lagrange remainder, DLMF 1.4.36, applied to `exp` at `a = 0`:
+the remainder is `e^c xⁿ/n!` with `c` between `x` and `0`.
 
 At `n = 2` this is `1 + x ≤ eˣ`. At `n = 3` it is Tau Ceti's quadratic bound for `x ≤ 0`. Mathlib
 proves the opposite side for `x ≥ 0` (`Real.sum_le_exp_of_nonneg`). The statement fails for
@@ -136,6 +142,8 @@ On `x ≤ 0`, `(−x)ⁿ⁺¹ = |x|ⁿ⁺¹`.
 
 **Theorem** (`abs_exp_sub_sum_range_le`). For every real `x` and every `n`,
 `|eˣ − ∑_{i<n} xⁱ/i!| ≤ |x|ⁿ/n! · max(1, eˣ)`.
+
+Source: DLMF 1.4.36 (Lagrange remainder), as in 1.1, with `e^c ≤ max(1, eˣ)`.
 
 For `|x| ≤ 1`, Mathlib's `Real.exp_bound` gives the constant `(n + 1)/(n! n)`. Mathlib's complex
 bound `Complex.norm_exp_sub_sum_le_norm_mul_exp` has neither the factorial nor the factor
@@ -164,6 +172,10 @@ bound for `n`. Put `k(x) = xⁿ⁺¹ eˣ/(n + 1)! − Rₙ₊₁(x)`; then `k(0)
 `eˣ (1 − x²/n) ≤ (1 + x/n)ⁿ`.
 
 The upper bound `(1 + x/n)ⁿ ≤ eˣ` on the same range is in "Already available".
+
+Source: for `x > 0`, DLMF 4.5.13 (`e^(xy/(x+y)) < (1 + x/y)^y` for `x, y > 0`) at `y = n` gives the
+sharper `eˣ e^(−x²/(n+x)) ≤ (1 + x/n)ⁿ`, and `e^(−x²/(n+x)) ≥ 1 − x²/(n + x) ≥ 1 − x²/n`. DLMF does
+not cover `−n ≤ x < 0`.
 
 *Needs:* Mathlib `Real.one_sub_le_exp_neg`, `one_add_mul_le_pow`. (Proved here.)
 
@@ -198,6 +210,9 @@ Mathlib only; 1.2 uses 1.1.
 
 **Theorem** (`neg_one_pow_mul_log_one_add_sub_sum_range_mem_Icc`). For `x ≥ 0` and every `n`,
 `0 ≤ (−1)ⁿ (log(1 + x) − ∑_{i<n} (−1)ⁱ xⁱ⁺¹/(i + 1)) ≤ xⁿ⁺¹/(n + 1)`.
+
+Source: DLMF 1.4.36 (Lagrange remainder) applied to `log(1 + x)` at `a = 0`: the remainder is
+`(−1)ⁿ xⁿ⁺¹/((n + 1)(1 + c)ⁿ⁺¹)` with `0 < c < x`.
 
 At `n = 1` this is `x − x²/2 ≤ log(1 + x) ≤ x`. At `n = 2` it adds
 `log(1 + x) ≤ x − x²/2 + x³/3`. The statement holds for every `x ≥ 0`, including `x ≥ 1`, where
@@ -264,8 +279,8 @@ Throughout, `𝔸` is as in the Conventions. No two elements are assumed to comm
 `‖exp x − ∑_{k<n} (k!)⁻¹ xᵏ‖ ≤ e^‖x‖ − ∑_{k<n} ‖x‖ᵏ/k!`, and
 `‖exp x − ∑_{k<n} (k!)⁻¹ xᵏ‖ ≤ ‖x‖ⁿ e^‖x‖ / n!`.
 
-At `n = 2` this gives `‖exp x − 1 − x‖ ≤ ‖x‖² e^‖x‖/2`. On `ℂ` both bounds are pinned in Mathlib
-(see "Already available").
+At `n = 2` this gives `‖exp x − 1 − x‖ ≤ ‖x‖² e^‖x‖/2`. On `ℂ` the first bound is pinned in Mathlib,
+and the second without the factor `1/n!` (see "Already available").
 
 *Needs:* 1.2; Mathlib `NormedSpace.exp_series_hasSum_exp'`, `norm_pow_le'`,
 `norm_tsum_le_tsum_norm`, `Real.summable_pow_div_factorial`, `Real.exp_eq_exp_ℝ`,
@@ -394,11 +409,9 @@ They are stated over `ℝ` because Mathlib does not infer a normed ℚ-algebra s
 real one. Every complex Banach algebra is a real one, so it is covered.
 
 **Prior formalization.** None of the targets is in pinned Mathlib or pinned Tau Ceti. Public
-Lean projects re-prove several of them. The counts below come from a survey of public Lean
-repositories by declaration name. They count owners and are inflated by copied libraries.
+Lean projects re-prove several of them, for example the following.
 
-- 3.1: the name `abs_sin_nat_mul_le` has 40 owners in that survey. Examples:
-  cc-chen-tech/riemann-pnt-lean4 (commit `6d07f7371`),
+- 3.1: cc-chen-tech/riemann-pnt-lean4 (commit `6d07f7371`),
   `PrimeNumberTheorem/VKEdgePiOverTwoAbelDual.lean`,
   `PrimeNumberTheorem.VKEdgePiOverTwo.abs_sin_nat_mul_le`; k3nfalt/longtails (`1094ac9a0`),
   `LongTails/Proofs/ChebyshevResidual.lean`, `OracleTemplate.BatchedChebyshev.abs_sin_nat_mul_le`;
@@ -408,16 +421,15 @@ repositories by declaration name. They count owners and are inflated by copied l
   bjbraams/lean-DLMF (`0d91fdb6c`), `DLMF/BernoulliEuler/Inequalities.lean`,
   `DLMF.BernoulliEuler.abs_sin_nat_mul_le`; mhogrefe/azurite (`ef70a23a0`),
   `Azurite/Texts/DLMF/Chapter1/Section15Fourier.lean`, `Azurite.DLMF.abs_sin_nat_mul_le`.
-- `−log(1 − x) ≤ x + x²` (in "Already available", not a target): the name `neg_log_one_sub_le`
-  has 54 owners, with the shapes `x + x²`, `x + 2x²`, `2x` and `x/(1 − x)`; 8 owners state
-  `x + x²`, all on `[0, 1/2]` or `(0, 1/2]`. Examples: elinalise-dragonroad/open-math-agents
-  (`960a6f045`), `proofs/Bloch.landauConstant_lower_bound.R1.H2.lean`,
+- `−log(1 − x) ≤ x + x²` (in "Already available", not a target): stated under the name
+  `neg_log_one_sub_le` in the shapes `x + x²`, `x + 2x²`, `2x` and `x/(1 − x)`:
+  elinalise-dragonroad/open-math-agents (`960a6f045`), `proofs/Bloch.landauConstant_lower_bound.R1.H2.lean`,
   `LandauLog.neg_log_one_sub_le` (on `[0, 1/2]`); vincitamore/lean-formalizations (`23da016d8`),
   `third_party/atlas-lean/Atlas/AnAlgorithmistsToolkit/code/MultiplicativeWeights.lean`,
   `MultiplicativeWeights.neg_log_one_sub_le` (on `(0, 1/2]`); anthropics/fermats-last-theorem
   (`6e837e753`), `P2M/Sol/S_FrobeniusDensity_primeSum_toReal_add_log_isBigO.lean`, the `x + 2x²`
   form.
-- 2.1: the name `log_one_add_lower` has 17 owners, each stating one fixed degree. Examples:
+- 2.1 at fixed degrees, under the name `log_one_add_lower`:
   michael-haufschild-gib/hgt (`f55134867`),
   `formal/GaloisForLFunctions/RHTower/DivisorSmoothBlockOrientation.lean`,
   `RHTower.log_one_add_lower` (degree 2); Volkopat/math (`a4c30c6bb`),
@@ -429,20 +441,19 @@ repositories by declaration name. They count owners and are inflated by copied l
   (private; `e^(−t) ≤ 1 − t + t²` for `t ≥ 0`);
   NLA-lib/NLAlib (`99fe439f9`), `NLAlib/Probability/Orlicz.lean`,
   `NLAlib.exp_le_one_add_add_sq_mul_exp_abs_div_two`.
-- 4.1: the name `norm_exp_sub_one_sub_le` (the case `n = 2`, mostly with `‖x‖² e^‖x‖`) has 52
-  owners in normed-algebra or matrix form; 38 of them carry one copied library, so the distinct
-  statements are far fewer. The name `norm_exp_sub_sum_le` has 7 distinct statements in
-  normed-algebra or matrix form, held by 10 owners, five of whom carry one copied file. Examples: spitters/CatCrypt-core
-  (`b6aac094e`), `CatCryptCore/ForMathlib/ExpTaylorTail.lean`, `NormedSpace.norm_exp_sub_sum_le`
+- 4.1: under the names `norm_exp_sub_one_sub_le` (the case `n = 2`, mostly with `‖x‖² e^‖x‖`) and
+  `norm_exp_sub_sum_le`, in normed-algebra or matrix form:
+  spitters/CatCrypt-core (`b6aac094e`), `CatCryptCore/ForMathlib/ExpTaylorTail.lean`,
+  `NormedSpace.norm_exp_sub_sum_le`
   (complex algebras); Pandaemonium/StandardModel (`af17e47cc`),
   `PhysicsSM/Draft/NullEdge/TwoFactorExpBridge.lean`,
   `TwoFactorExpBridge.norm_exp_sub_one_sub_le`; NetRxn/SK_EFT_Hawking (`47c97e1eb`),
   `lean/SKEFTHawking/LindbladCPSemigroup.lean`, `SKEFTHawking.OpenSystems.norm_exp_sub_sum_le`
   (complex algebras with `‖1‖ = 1`).
-- 4.2: the name `norm_exp_sub_exp_le` has 40 owners, most of them for `Complex.exp`; at least 7
-  owners state a Lipschitz bound with `e^max(‖a‖, ‖b‖)` or `e^r` on a ball in a normed algebra,
-  several only under `‖1‖ ≤ 1` or with a factor `‖1‖²`. Examples: CogniPilot/gnc_lean
-  (`0c01537b9`), `GNC/Magnus/ExponentialPerturbation.lean`, `GNC.Magnus.norm_exp_sub_exp_le`
+- 4.2: under the name `norm_exp_sub_exp_le`, mostly for `Complex.exp`; in a normed algebra with
+  `e^max(‖a‖, ‖b‖)` or `e^r` on a ball, some only under `‖1‖ ≤ 1` or with a factor `‖1‖²`:
+  CogniPilot/gnc_lean (`0c01537b9`), `GNC/Magnus/ExponentialPerturbation.lean`,
+  `GNC.Magnus.norm_exp_sub_exp_le`
   (complete normed real algebras); leonardopedro/timepiece (`647432185`),
   `BookProof/Sirk/ChapterSirkGroupTransfer.lean`,
   `BookProof.ChapterSirkGroupTransfer.norm_exp_sub_exp_le` (on a ball); VladimirReshetnikov/BCH
