@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"InverseGaloisAndArithmeticFundamentalGroups","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer IG.0","state":"unassessed"},{"id":"Layer IG.1","state":"unassessed"},{"id":"Layer IG.2","remaining":"Hilbertianity of number fields and K(T), finite-extension permanence, thin sets, disjoint fibres, weak approximation, normal subgroups","state":"partial"},{"id":"Layer IG.3","remaining":"Riemann existence, rigidity, reduced Schur covers, computation and kernel of U(G, c), stable classification, units action","state":"partial"},{"id":"Layer IG.4","state":"unassessed"},{"id":"Layer IG.5","state":"untouched"},{"id":"Layer IG.6","state":"untouched"}],"readme_sha":"f66a042542fd9ce813978bd58eebbb9ae4a828fc57c53c4295989eea04ef1669","roadmap":"InverseGaloisAndArithmeticFundamentalGroups","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: InverseGaloisAndArithmeticFundamentalGroups
+
+This file documents the status of the InverseGaloisAndArithmeticFundamentalGroups roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The elementary part of Layer IG.2 is done: regular functions, polynomial specialization and the specialization guard. Hilbertian fields and full-group specialization are proved in polynomial form, but no field has yet been shown to be Hilbertian. Layer IG.3 has its group theory well under way, with branch tuples, Nielsen classes, the universal marked extension and the braid lifting invariant. Riemann existence, rigidity and the stable classification of braid orbits have not started. Nothing has landed for IG.5 or IG.6, and IG.0, IG.1 and IG.4 are not assessed here.
+
+### Named results
+
+- **Full-group specialization** — Over a Hilbertian field `K`, a separable `f ∈ K(T)[Y]` has infinitely many specializations `f(t, Y)` that are separable of the same degree and have the same Galois group as `f` over `K(T)`. This is the polynomial form of the IG.2.6 target ([`IsHilbertian.infinite_full_group`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Hilbertian/FullGroup.html#TauCeti.IsHilbertian.infinite_full_group)).
+- **Finiteness of bad specialization parameters** — For any `p ∈ K(T)[Y]`, only finitely many `t` give a coefficient with a pole or a drop in degree. Those `t` are roots of one guard polynomial ([`finite_setOf_exists_eval_denom_coeff_eq_zero_or_natDegree_ne`](https://taucetiproject.org/docs/TauCeti/FieldTheory/RatFunc/Specialization.html#TauCeti.RationalSpecialization.finite_setOf_exists_eval_denom_coeff_eq_zero_or_natDegree_ne)).
+- **The universal property of the universal marked extension** — The group `U(G, c)` presented by the conjugation relations `[x][y][x]⁻¹ = [xyx⁻¹]` has exactly one map over `G` to each `c`-marked extension that respects the markings ([`existsUnique_comp_eq_and_forall_apply_of`](https://taucetiproject.org/docs/TauCeti/GroupTheory/GroupExtension/Marking.html#MonoidHom.Marking.existsUnique_comp_eq_and_forall_apply_of)). When `c` generates `G`, `U(G, c)` is a central extension of `G` ([`isCentralExtension_projection`](https://taucetiproject.org/docs/TauCeti/GroupTheory/GroupExtension/Marking.html#TauCeti.ReducedSchur.isCentralExtension_projection)).
+- **Braid invariance of the lifting invariant** — Wood's invariant `[g₁]⋯[g_r] ∈ U(G, c)` is constant on Hurwitz orbits and multiplicative under concatenation. It projects to the ordered product and to the vector of class multiplicities ([`tuple_eq_tuple_of_hurwitzAction`](https://taucetiproject.org/docs/TauCeti/GroupTheory/BranchTuple/LiftingInvariant.html#TauCeti.LiftingInvariant.tuple_eq_tuple_of_hurwitzAction)).
+- **Extracting an element of a conjugacy class** — In a finite group, a generating tuple with more than `ord(g)·|C|` entries in the class `C` of `g` can be braided so that it begins with `g` ([`exists_hurwitzAction_eq_cons`](https://taucetiproject.org/docs/TauCeti/GroupTheory/BranchTuple/Extraction.html#TauCeti.BranchTuple.exists_hurwitzAction_eq_cons)).
+
+### Notable definitions and infrastructure
+
+- **Hilbertian fields** ([`IsHilbertian`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Hilbertian/Basic.html#TauCeti.IsHilbertian)) are defined in the separable polynomial form over an arbitrary field. Hilbert sets come with them, with the equivalence to "every Hilbert set is infinite" and finite avoidance.
+- **Branch tuples and Nielsen classes** ([`BranchTuple`](https://taucetiproject.org/docs/TauCeti/GroupTheory/BranchTuple/Basic.html#TauCeti.BranchTuple), [`AbsoluteNielsenClass`](https://taucetiproject.org/docs/TauCeti/GroupTheory/BranchTuple/Basic.html#TauCeti.AbsoluteNielsenClass)) carry the combinatorics of rigidity and Hurwitz spaces; product one, generation and class multisets are invariants.
+- **The reduced second homology** ([`ReducedH2`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/ReducedSchurMultiplier.html#TauCeti.groupHomology.ReducedH2)) is `H₂(G, k)` modulo the commutator classes `⟨x, y⟩` with `x ∈ c`, with its functoriality.
+
+### Roadmap coverage
+
+In IG.2, sections IG.2.1–IG.2.3 are done. IG.2.4 is partial: the polynomial Hilbertian predicate and Hilbert sets exist, but Hilbert subsets at scheme points, finite-extension permanence, and Hilbertianity of number fields and of `K(T)` do not. IG.2.6 has its main theorem in polynomial form, but not linearly disjoint fibres or the Frattini criterion. Thin sets (IG.2.5) and IG.2.7–IG.2.8 are untouched. In IG.3, branch tuples and Nielsen classes, the braid-orbit monoid with the Hurwitz action, and the extraction lemma are in place (IG.3.2). In IG.3.4, the reduced multiplier, marked extensions, the universal marked extension and the class degree map are done. Reduced Schur covers, the bijective lifting of classes, the fibre-product computation of `U(G, c)` and its kernel are not. In IG.3.6 the braid lifting invariant is done. Riemann existence, rigidity and fields of moduli (IG.3.1, IG.3.3) and the action of units (IG.3.5) are untouched. IG.5 and IG.6 are untouched. Nothing for IG.0, IG.1 or IG.4 landed in the material covered here, and whether older Tau Ceti results meet their targets has not been checked.
+
+## The frontier
+
+- **Hilbert irreducibility over number fields** — No field is yet proved Hilbertian, so full-group specialization has no instance. Finite-extension permanence comes first, then the number-field theorem.
+- **Stable classification of generating braid orbits** — The lifting invariant and the extraction lemma are in. What remains is Wood's argument that, once every class multiplicity is large, the invariant is a bijection from generating braid orbits onto the elements of `U(G, c)` of that degree.
+- **Reduced Schur covers and the computation of `U(G, c)`** — Still needed are the reduced cover `S_c`, the bijective lifting of conjugacy classes, the isomorphism `U(G, c) ≅ S_c ×_{G^{ab}} ℤ^D`, and the kernel of `U(G, c)`. IG.4 consumes these. They need Schur covers from RepresentationTheory/InductionRestriction Layer 7 and the class map of a central extension.
+- **Thin sets and disjoint fibres** — Thin sets with the integral count (IG.2.5), and linearly disjoint full-group fibres over number fields, which waits on the number-field theorem.
+- **Rational rigidity** — Untouched. It needs Riemann existence for punctured curves and the realization of generating sphere tuples from IG.3.1 and IG.3.3.

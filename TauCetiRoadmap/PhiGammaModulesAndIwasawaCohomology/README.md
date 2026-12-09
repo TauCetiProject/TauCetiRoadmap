@@ -701,7 +701,7 @@ Frobenius to its rescaled annuli, obtaining the same generator and relation boun
 (KPX Proposition 2.2.7, p.17). Finite projective models are not replaced by free models. Source: KPX §§2.2.6–2.2.9, pp.17–19.
 *Needs:* §§1.0–1.1 field realization and relative annuli; §1.1a uniform presentation;
 §0.1 finite-projective Frobenius modules;
-PadicPeriodRings §§1.1–1.5 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
+PadicPeriodRings §§1.1–1.9 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
 
 Construct the relative realization D_rig(V) for a finite-projective A-module `V` with continuous `G_K` action, as an exact
 fully faithful functor with tensor, dual, affinoid coefficient change and field extension comparisons. Prove
@@ -718,7 +718,7 @@ The inverse, unit/counit and coefficient maps retain nilpotents; this is the ord
 inverting t. Its cohomology export Herr cohomology uses §§3.4–3.6 and §§4.4–4.5.
 *Needs:* §§1.0–1.1 field realization and relative annuli; §1.1a uniform presentation;
 §0.1 finite-projective Frobenius modules;
-PadicPeriodRings §§1.1–1.5 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
+PadicPeriodRings §§1.1–1.9 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
 
 **API.**
 
@@ -752,7 +752,7 @@ coefficient-change API and the `Γ` adapter for finite torsion Cohen-ring module
 modules it agrees with the torsion equivalence of §1.0, on lattices with reduction mod `p^n`, and after
 inverting `p` with rational realization. Sources: KL-I Theorems 9.5.4 and 9.5.6, pp.201–202; the torsion input
 specified in the supplier contracts.
-*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.5 normalized trace
+*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9 normalized trace
 estimates.
 
 For a `G_K`-stable finite `O_E` lattice `T`, construct the overconvergent lattice D^†(T) by
@@ -764,7 +764,7 @@ overconvergent ring, with errors tending p-adically to zero; §III.5 identifies 
 displayed intersection. Source: CC-1998 Propositions III.2.4, III.2.6–III.2.7 and Corollary III.2.8, pp.17–19,
 Lemma III.4.4 and Corollary III.4.5, p.22, and Proposition III.5.1 and Corollary III.5.2, p.23. These lattice
 assertions refine the rational overconvergence of §1.0.
-*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.5 normalized trace
+*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9 normalized trace
 estimates.
 
 **API.**
@@ -2284,7 +2284,7 @@ and every sufficiently deep cyclotomic localization. For the all-level criterion
 intersections with D_rig(V) inside the same ambient module. No horizontal basis is chosen.
 Sources: Berger-diffeq Theorem 5.10; Berger-intro §IV.4.1, pp.29–30; Colmez-GL2 §VI.4 and §§VIII.1–VIII.2.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 3; §1.2 radius models and their restriction maps;
-PadicPeriodRings §§4.1–4.3 de Rham periods and invariant functor.
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 de Rham periods and invariant functor.
 
 **API.**
 
@@ -2317,7 +2317,7 @@ PadicPeriodRings §§4.1–4.3 de Rham periods and invariant functor.
 Reexport NoncommutativeAndEquivariantIwasawa §F.6's period-boundary package for every finite `K/ℚ_p`,
 finite coefficient field `E/ℚ_p` and finite-dimensional continuous E-representation `V` of `G_K`.
 Use its fundamental, pullback and companion sequences, their continuous nonequivariant sections and
-tensor-cochain long exact sequences on the period topologies of PadicPeriodRings §§1.5 and 4.1–4.3.
+tensor-cochain long exact sequences on the period topologies of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 The cochains are §F.3's cochains used in §0.6, so this reexport is a definitional identification.
 *Needs:* NoncommutativeAndEquivariantIwasawa §§F.3 and F.6 period boundary; §§5.1–5.5 comparison and
 integration; §§5.6–5.6a geometric vanishing and embedded lattice; §1.0 étale fixed-vector comparison.
@@ -2422,7 +2422,7 @@ on reduction. The crystalline Frobenius and coefficient Frobenius are retained. 
 Proposition II.1.1, §§II–III and Proposition III.4.2, with the cited errata; Theorem III.4.4 and
 Corollary III.4.5, manuscript p.22, for the filtration; LLZ-2011 §2C.  The specialized base changes
 and good-basis coordinates are §§6.1–6.2.
-*Needs:* §§1.0–1.3 integral realization and positive period rings; PadicPeriodRings §§4.1–4.3 crystalline
+*Needs:* §§1.0–1.3 integral realization and positive period rings; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline
 periods and invariant functor; §6.4 (1)–(2), for the filtered comparison.
 
 **API.**
@@ -2638,7 +2638,7 @@ crystalline case); and `B_rig,F^+` has elementary divisors: every square matrix 
 `P·Diag(f_1, …, f_n)·Q` with `P`, `Q` invertible and `f_1 ∣ ⋯ ∣ f_n` (Berger-diffeq Proposition 4.12 (5)).
 *Needs:* §6.0 (existence, uniqueness and interval twist of `N(V)` only; the filtered comparison of §6.0
 is deduced from (1) and (2)); §6.2 (the definitions of `B_rig,E^+` and `N_Wach,rig^+(V)`, for `F = ℚ_p`,
-`p` odd); §1.2 the Robba realization `D_rig(V)`; PadicPeriodRings §§4.1–4.3 crystalline periods and
+`p` odd); §1.2 the Robba realization `D_rig(V)`; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and
 invariant functor.
 
 **API.**
@@ -2680,7 +2680,7 @@ By §6.4 (2) there are bases of `D_cris(V)` and of `B_rig,F^+⊗N(V)` with trans
 value `χ(γ)^{−r}` at `ζ_{p^s} − 1` for `γ ∈ Γ_s`, which gives the characteristic polynomial; the
 action is semisimple because `θ∘φ^{−s}` embeds the quotient, `Γ_F`-equivariantly, in `(C⊗V)^{H_F}`,
 and `V` is Hodge–Tate. Sources: Berger-Wach-2004 Propositions III.2.1 and III.2.2.
-*Needs:* §6.4; §6.0 (`N(V) ⊆ D^+(V)`); PadicPeriodRings §§1.1–1.5 (Tate–Sen) and 4.1–4.3.
+*Needs:* §6.4; §6.0 (`N(V) ⊆ D^+(V)`); PadicPeriodRings §§1.1–1.9 (Tate–Sen) and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
 
@@ -2710,7 +2710,7 @@ to `p^k` because `p·a ∈ A^+` implies `a ∈ A^+`. So `V` is of finite height,
 representation of finite height with such an `N`); Berger-Wach-2004 Définition III.4.1 and
 Proposition III.4.2, read with the erratum, and Proposition II.1.1 (the weights and `N = N(T)`).
 *Needs:* §1.0 integral étale realization; §6.0 Wach lattices, uniqueness and filtration; PadicPeriodRings
-§§4.1–4.3 crystalline representations.
+§§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline representations.
 
 **API.**
 
@@ -2747,7 +2747,7 @@ restriction of their original sources; no dyadic extension is inferred from rati
 Sections 6.4–6.6 use the Wach modules of §6.0 with their existence, uniqueness and interval twist for
 §§6.4–6.5, and their filtration for §6.6 (the filtered comparison of §6.0 is deduced in the source from
 §6.4, so §§6.4–6.5 do not use it); §6.2 for the positive analytic module when `F = ℚ_p` and `p` is odd;
-§§1.0 and 1.2; PadicPeriodRings §§1.1–1.5 and 4.1–4.3.
+§§1.0 and 1.2; PadicPeriodRings §§1.1–1.9 and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 ## Layer 7: characters, weights and global triangulations
 
@@ -2913,7 +2913,7 @@ unique up to isomorphism, with `M≅R_{X,K}(δ)⊗L` and trivial `φ,Γ` action 
 and §§6.2.16–6.2.20, pp.62–64. Over a finite local Artinian algebra `L` is free, but a global trivialization
 is not canonical.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§4.1–4.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 For a coefficient field `E`, prove the de Rham/local-algebraicity criterion: `R_{E,K}(δ)` is de Rham
 exactly when `δ` is locally algebraic. Use the actual de Rham period functor and its full-rank dimension
@@ -2927,7 +2927,7 @@ Sources: Ding §2.1, PDF p.9; BHS Lemma 3.3.6, pp.345–346, for the de Rham rea
 The criterion is for field coefficients; the nilpotent-sensitive family statements still require the full
 weight and graph arguments above.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§4.1–4.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 Construct the rank-one parameter graph inside `X×W_{K^×}` as the intersection of the cohomological supports of the
 two Tate-dual `H²` modules controlling the parameters of `M` and `M^∨`. Derived base change and field duality
@@ -2939,7 +2939,7 @@ ambiguity. A
 bijection on rigid points by itself is insufficient. The graph proof is KPX §§6.2.15–6.2.20, pp.62–64; Example
 6.2.21, p.65, is the negative control for removing the quasicompactness step.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§4.1–4.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 **API.**
 
@@ -3209,7 +3209,7 @@ Iwasawa cohomology, specialized Wach coordinates, the open-disc comparison and c
 modules, and relative character classification and triangulation.
 
 The underlying completed fields, Fontaine period carriers, their natural topologies and fundamental period
-identity come from PadicPeriodRings §§1–4. NoncommutativeAndEquivariantIwasawa §F.6 stages 1–3 supply the
+identity come from PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. NoncommutativeAndEquivariantIwasawa §F.6 stages 1–3 supply the
 cyclotomic norm field, field period and Robba rings, integral étale equivalence, field overconvergence and
 radius models, saturated slope filtration and embedded de Rham differential lattice. These are used directly
 on their common finite-K/E domain. Section 1.0 adds finite coefficient-algebra actions; §1.0b adds perfect
@@ -3312,9 +3312,8 @@ with `MulSemiringAction (Multiplicative ℕ) S` induced by the iterates of σ; i
 
 ### From the period, cohomology and geometric roadmaps
 
-PadicPeriodRings §§1.1–1.5 supply the completed algebraic closure, its continuous Galois action, fixed
-fields, normalized cyclotomic traces, Tate–Sen estimates and naturally topologized de Rham periods. Its
-§§3–4.3 supply `B_cris`, `B_st` and `B_dR`, their structure maps, invariant functors, regularity and the
+PadicPeriodRings §§1.1–1.9, 3.1–3.3 supply the completed algebraic closure, its continuous Galois action, fixed
+fields, normalized cyclotomic traces, Tate–Sen estimates and naturally topologized de Rham periods. Its §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply `B_cris`, `B_st` and `B_dR`, their structure maps, invariant functors, regularity and the
 underlying fundamental period sequence. NoncommutativeAndEquivariantIwasawa §F.6 supplies its continuous
 nonequivariant sections, tensor-cochain long exact sequences and boundary on invariant quotient periods
 for every finite-dimensional continuous representation. Its restriction to de Rham periods is the supplied
