@@ -149,11 +149,12 @@ applies it to diffeomorphism groups.
   locally convex spaces). Route: AlgebraicTopology §8.11a's partition-of-unity construction, with
   the continuity estimate taken in each seminorm. Consequently every convex subset of such a space,
   and every open subset of a convex subset, is a metric ANR.
-- **Hanner's theorem.** A metrizable space that is a union of open subsets each of which is a
-  metric ANR is a metric ANR (Hanner, *Some theorems on absolute neighborhood retracts*, Ark. Mat.
-  1 (1951)). Hence every metrizable topological
-  manifold modelled on a metrizable locally convex space, in particular every finite-dimensional
-  manifold and every compact Lie group, is a metric ANR and has CW type.
+- **Hanner's theorem.** A separable metrizable space that is a union of open subsets each of which
+  is a metric ANR is a metric ANR (Hanner, *Some theorems on absolute neighborhood retracts*, Ark.
+  Mat. 1 (1951), Theorem 3.3, where every space is separable metrizable). Hence every separable
+  metrizable topological manifold modelled on a metrizable locally convex space, in particular
+  every second-countable finite-dimensional manifold and every compact Lie group, is a metric ANR
+  and has CW type.
 - **Mapping spaces.** For compact `M`, possibly with boundary, the space `C^∞(M, ℝᴺ)` with the
   weak Whitney topology is a metrizable locally convex topological vector space (Tau Ceti's
   `ContMDiffMap.manifoldWeakWhitneyTopology` with the seminorms of the iterated derivatives in a
@@ -867,7 +868,7 @@ fiberings and the Smale conjecture (§9).
 
 ### Dependencies
 
-Layers 2 and 4; GeometricTopology Layer 8.
+Layers 2 and 4; GeometricTopology Layer 8; RiemannianGeometry/MinimalSurfaces MS5 and MS7 (§5.2).
 
 ## Layer 6: singular Ricci flows and their families
 
@@ -961,8 +962,8 @@ connected sum of spherical space forms and copies of `S² × S¹`:
   an inductive construction of partial homotopies backwards in time (Lemma 8.5). §7.2's
   Theorem 9.1 strengthens (b)–(d).
 
-*Needs:* Layer 6 (SingularRicciFlows §§1.4, 2.2, 4.3, 6.2); §§2.1, 1.1; PositiveScalarCurvature
-§1.2.
+*Needs:* Layer 6 (SingularRicciFlows §§1.4, 2.2, 4.1, 4.3, 6.2, 7.3); §§2.1, 1.1;
+PositiveScalarCurvature §1.2.
 
 ### 7.2 Spaces of PSC and of round metrics
 
@@ -1082,12 +1083,12 @@ Prove (Hatcher, *On the diffeomorphism group of S¹ × S²*, Proc. Amer. Math. S
 revised version of December 2003): let `M` contain a sphere `S` not bounding a ball, with a bicollar
 `S² × [−1, 1]`, such that any two embedded spheres not bounding balls are isotopic; let `E` be the
 space of such embeddings `S² → M` and `E₀` the subspace of those disjoint from some slice
-`{x} × S²`. Then `E₀ → E` is a homotopy equivalence (Hatcher 2003, Theorem). Route: Hatcher 2003's
+`S² × {x}`. Then `E₀ → E` is a homotopy equivalence (Hatcher 2003, Theorem). Route: Hatcher 2003's
 proof, choosing finitely many slices `N_i` and balls `B_i` with conditions (1)–(4) and an ordering
 function on intersection circles with condition (5), and surgering, with Layer 3 for the resulting
 families of balls. Deduce:
 
-- `Diff(S² × S¹)` is homotopy equivalent to its subgroup taking each `{x} × S²` to some `{y} × S²`
+- `Diff(S² × S¹)` is homotopy equivalent to its subgroup taking each `S² × {x}` to some `S² × {y}`
   by an element of `O(3)` with `x ↦ y` in `O(2)`, which is homeomorphic to `O(2) × O(3) × ΩSO(3)`
   (smooth loops, homotopy equivalent to continuous loops), whence
   `nonempty_homotopyEquiv_diff_sphere_prod_circle`; the same for the nonorientable `S²`-bundle over
@@ -1178,10 +1179,10 @@ This roadmap owns:
 
 - the CW type of diffeomorphism groups of closed manifolds, of `Diff(Dⁿ, ∂)` and of the relative
   groups, with the Fréchet form of Dugundji's theorem and Hanner's theorem (§1.1), whose
-  finite-dimensional case, that every metrizable finite-dimensional manifold is a metric ANR of CW
-  type, §1.1 proves for this roadmap's own uses (compact Lie groups in §2.1, the representation
-  spaces of §7.2); FourManifolds assigns the form for topological manifolds to GeometricTopology
-  (FourManifolds, supplier contracts), not to this roadmap;
+  finite-dimensional case, that every second-countable finite-dimensional manifold is a metric
+  ANR of CW type, §1.1 proves for this roadmap's own uses (compact Lie groups in §2.1, the
+  representation spaces of §7.2); FourManifolds assigns the form for topological manifolds to
+  GeometricTopology (FourManifolds, supplier contracts), not to this roadmap;
 - the relative restriction fibrations, the parametrized uniqueness of collars and linearization of
   germs, and the splitting `Diff(Sⁿ) ≃ O(n + 1) × Diff(Dⁿ, ∂)` with its consequences in every
   dimension (§§1.2–1.3);
@@ -1330,7 +1331,9 @@ compact parameter spaces). All of Layer 6 here is this contract.
 
 RiemannianGeometry §2.2 (normal coordinates and the exponential map, smooth in the base point)
 and R4 item 7 (Killing–Hopf); DifferentialGeometry layers 3 and 10 (flows; Sard's theorem, 10.2);
-DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversality).
+DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversality);
+RiemannianGeometry/MinimalSurfaces MS5 (compactness of minimal surfaces under bounded area and
+curvature) and MS7 (the curvature estimate for stable surfaces), for §5.2.
 
 ## References
 
@@ -1393,7 +1396,8 @@ DeRhamCohomologyAndDuality Layers 1–5 (finite-parameter relative transversalit
 - T. Watanabe, *Some exotic nontrivial elements of the rational homotopy groups of Diff(S⁴)*,
   [arXiv:1812.02448](https://arxiv.org/abs/1812.02448).
 - J. Dugundji, *An extension of Tietze's theorem*, Pacific J. Math. 1 (1951), 353–367 (Theorem 4.1).
-- O. Hanner, *Some theorems on absolute neighborhood retracts*, Ark. Mat. 1 (1951), 389–408.
+- O. Hanner, *Some theorems on absolute neighborhood retracts*, Ark. Mat. 1 (1951), 389–408
+  (Theorem 3.3).
 - R. S. Palais, *Homotopy theory of infinite dimensional manifolds*, Topology 5 (1966), 1–16
   (CW type of Fréchet manifolds).
 - G. de Rham, *Complexes à automorphismes et homéomorphie différentiable*, Ann. Inst. Fourier 2
