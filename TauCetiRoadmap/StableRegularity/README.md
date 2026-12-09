@@ -216,7 +216,10 @@ Fix `k`, `r ≥ 1`, `η` and `γ > 0` with `η + γ < 1/2`. There is `N` such th
 the `k`-order property and every `η`-good `P` with `#P ≥ N` and `r ∣ #P`, there is an equipartition
 of `P` into `r` blocks, each `(η + γ)`-good. Route: a block of a uniform equipartition is a uniform
 `s`-subset; apply §4.1 to each exceptional set `E_b`, which depends only on the trace of `b` on
-`P` and its vote; union-bound over the traces of §1.1 and the `r` blocks. Corollary: if
+`P` and its vote; union-bound over the traces of §1.1 and the `r` blocks. The related public
+repository `regularity-lemmata` proves this composition step in counting form:
+`RegularityLemmata.exists_equiv_forall_blocks_window` gives one equal-block partition controlling
+every set of a finite family once the total count of violations is small enough. Corollary: if
 `η + γ ≤ δ(1 − 2δ)`, the blocks are `δ`-excellent (§2.2).
 
 *Needs:* §§1.1, 2.1, 2.2, 4.1.
@@ -346,6 +349,14 @@ It covers §5 of Malliaris–Shelah only. The paper's §§3–4 (partitions whos
 with the size of the graph, and the dependent case) are outside it, as is any extension beyond
 graphs. The Regularity roadmap's Szemerédi-type results are related but not consumed.
 
+The public repository `regularity-lemmata` (at commit `8e24d2db`) is related work, not a supplier.
+Its `RegularityLemmata.card_setFamily_le_sum_choose_of_subset` gives the counting bound of §1.1 for
+any finite family of subsets of `A`, over an infinite ambient type too, and so applies to
+`traces G A`; the graph-specific step from the absence of the `k`-order property to the VC bound is
+this roadmap's. Its binomial-moment tail bounds and simultaneous equal-block sampling bear on
+§4.2; the conditioning-and-McDiarmid route of §4.1 is kept, since deriving its exponential bound
+from those tails is not done there.
+
 ## Exact supplier contracts
 
 ### From Mathlib
@@ -382,3 +393,7 @@ graphs. The Regularity roadmap's Szemerédi-type results are related but not con
 - M. Malliaris and S. Shelah, [*Notes on the stable regularity lemma*](https://shelah.logic.at/files/217705/notes_on_the_stable_regularity_lemma.pdf),
   Bull. Symb. Logic 27 (2021), no. 4.
 - W. Hodges, *Model Theory*, Cambridge University Press, 1993.
+- C. Freer, [`regularity-lemmata`](https://github.com/cameronfreer/regularity-lemmata/tree/8e24d2db2c11ee6ae9e61ad2d70a6c01c4303c90),
+  commit `8e24d2db`: `RegularityLemmata/Finite/VCTrace.lean`,
+  `RegularityLemmata/Partition/HypergeometricTail.lean`,
+  `RegularityLemmata/Partition/SimultaneousSampling.lean`.
