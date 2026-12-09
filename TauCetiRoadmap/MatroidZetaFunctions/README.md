@@ -9,11 +9,11 @@ use a finite nonempty ground set, without a realizability assumption.
 
 | Foundation | Existing owner consumed here |
 | --- | --- |
-| Bases, independence, exchange, restriction, contraction, duality, rank and flats | Mathlib Matroid API; main MatroidOptimization |
-| Tutte/rank generating polynomial, deletion–contraction, basis/independent-set counts | main TuttePolynomialAndArrangements §§1.1–1.5 |
-| Characteristic polynomial, lattice Möbius expression and broken circuits | main TuttePolynomialAndArrangements §§2.1–2.2 |
-| Weighted greedy/exchange and polyhedral optimization | main MatroidOptimization |
-| General incidence zeta/Möbius inversion and lattice examples | existing finite-poset incidence APIs |
+| Bases, independence, exchange, restriction, contraction, duality, rank and flats | Mathlib Matroid API; MatroidOptimization |
+| Tutte/rank generating polynomial, deletion–contraction, basis/independent-set counts | TuttePolynomialAndArrangements §§1.1–1.5 |
+| Characteristic polynomial, lattice Möbius expression and broken circuits | TuttePolynomialAndArrangements §§2.1–2.2 |
+| Weighted greedy/exchange and polyhedral optimization | MatroidOptimization |
+| General incidence zeta/Möbius inversion and lattice examples | Mathlib `IncidenceAlgebra` and `IncidenceAlgebra.mu` |
 
 These foundations supply the basic matroid and generating-function theory;
 this roadmap adds the zeta-specific constructions and adapters. The motivic zeta below is different from incidence
@@ -35,7 +35,7 @@ Consume maximum-weight bases and their existence from MatroidOptimization
 §1.1, and symmetric exchange from its §1.2. `InitialBase` is exactly that
 supplier's `IsMaxWeightBase` for integer weights on a finite type;
 `basisWeight` is its finite-sum specialization. They are repeated in the
-Lean file only because the supplier declarations are absent at the pins.
+Lean file as construction interfaces to the supplier.
 This roadmap owns the exchange theorem for the maximizing family, its
 matroid M_w on the same ground set and constant-shift invariance.
 
@@ -160,13 +160,23 @@ Prove equality of global and local specializations and the recurrence
 
 `Z_M^top(s)=[χ̄_M(1)+Σ_(F proper nonminimal flat)χ̄_(M/F)(1) Z_(M|F)^top(s)]/(|E|s+r)`.
 
-For loopless M prove regularity at s=0, `Z_M^top(0)=1` and
+For loopless M, prove here the two characteristic-polynomial identities
+χ̄_M(q)=[r]_q−Σ_(F nonempty proper flat)χ̄_(M/F)(q),
+Σ_(F nonempty proper flat)|F|χ̄_(M/F)(q)=|E|[r−1]_q,
+where [r]_q=1+q+⋯+q^(r−1) and [0]_q=0.
+Derive the first from the flats formula of TuttePolynomialAndArrangements
+§2.1 and Mathlib incidence Möbius inversion, and the second by summing the
+same inversion identity over rank-one closures cl(e). These are zeta-specific
+owned consequences, not identities asserted supplied by the incidence API.
+Source: [JKU] Proposition 2.2 and Corollaries 2.3–2.4.
+Use them to prove regularity at s=0, `Z_M^top(0)=1` and
 `(Z_M^top)'(0)=-|E|`. These are rational-function evaluation/derivative statements,
 not numerical limits without removable-singularity proofs. Compare with van der
 Veer's lattice definition only for the simple-matroid scope of the source.
 
-*Needs:* §2.1, proved polynomial divisibility, Möbius identities of supplied
-characteristic polynomials and rational differentiation. Source: Theorem 1.11,
+*Needs:* §2.1, proved polynomial divisibility; TuttePolynomialAndArrangements
+§2.1 for the characteristic flats formula, Mathlib incidence Möbius inversion,
+the two identities proved above, and rational differentiation. Source: Theorem 1.11,
 Proposition 7.1, Corollary 7.2 and Theorem 1.10 of Jensen–Kutler–Usatine.
 
 ### Checks
@@ -195,19 +205,20 @@ incidence-Möbius and arrangement theorems remain with their existing owners.
   [arXiv:1910.01291v1](https://arxiv.org/abs/1910.01291v1), Definitions 1.1, 2.5–2.8,
   Theorem 2.7 and Proposition 2.9, Theorems 1.6, 1.10–1.12, 3.1 and §7.
 - [AHK] K. Adiprasito, J. Huh, E. Katz, *Hodge theory for combinatorial
-  geometries*, Annals of Mathematics188 (2018), 381–452;
+  geometries*, Annals of Mathematics 188 (2018), 381–452;
   [arXiv:1511.02888v2](https://arxiv.org/abs/1511.02888v2), §6,
-  Theorem 6.19 and Lemma 6.21 (integral Poincaré duality).
+  Theorem 6.19 (integral Poincaré duality), proved with Theorem 6.18
+  through Lemmas 6.20–6.21 (the latter gives the injectivity/independence step).
 - [FY] E. M. Feichtner, S. Yuzvinsky, *Chow rings of toric varieties
-  defined by atomic lattices*, Inventiones Mathematicae155 (2004),
+  defined by atomic lattices*, Inventiones Mathematicae 155 (2004),
   515–536; [arXiv:math/0305142v2](https://arxiv.org/abs/math/0305142v2),
   §3 Corollary 1 (integral monomial basis).
 - [CLNS] A. Chambert-Loir, J. Nicaise, J. Sebag, *Motivic Integration*,
-  Progress in Mathematics325, Birkhäuser2018, Chapter 7 Proposition
+  Progress in Mathematics 325, Birkhäuser 2018, Chapter 7 Proposition
   3.1.4, cited through [JKU] §7 for the specialization morphism.
   Section 2.3 gives its independent formal-series construction.
 
-## Native target signatures
+## Construction interfaces
 
 The native initial-matroid signatures use existing carriers and repeat
 only the maximum-weight predicate needed from MatroidOptimization.
@@ -219,6 +230,5 @@ constructed before their full native statements. All goals marked
 
 ## Authorship and sources
 
-Scope and publication: Jin-Cheng Guu. Original campaign: sol 6.1
-assistance; subsequent revisions use AI assistance. Mathematical
-sources are the articles and the explicitly qualified book citation above.
+Authorship: Jin-Cheng Guu, sol 6.1, and the articles and explicitly
+qualified textbook citation above.
