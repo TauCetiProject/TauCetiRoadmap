@@ -1,6 +1,14 @@
 # The umbrella GRH, for `tauceti work --roadmap-only GRH`: the roadmap areas that the roadmaps
-# under TauCetiRoadmap/ShortGRH/ need. To keep the work to the items of the target list, give the
-# worker that list as well:
+# under TauCetiRoadmap/ShortGRH/ need. With `--roadmap-only GRH` alone the worker authors in a
+# member it draws, preferring the targets of its `sections`. The target list alone keeps new
+# authoring to its items: a round takes an open item of the list whose needs are done, and when
+# the list offers none, it authors nothing:
+#
+#   tauceti work --roadmap-targets umbrellas/GRH-targets.md
+#
+# Adding `--roadmap-only GRH` takes the items only from the members that exist as roadmap areas,
+# scopes the maintenance of open pull requests to the members, as `--roadmap-only` does to an
+# area, and names the umbrella and its description in the agent's prompt:
 #
 #   tauceti work --roadmap-only GRH --roadmap-targets umbrellas/GRH-targets.md
 #
@@ -16,14 +24,18 @@
 # has sections is a need of each of its sections; a layer counts as a unit only when it has none,
 # and then needs what the *Needs:* lines in it and its own Dependencies subsection name. Roadmaps
 # under Completed/ are never members. A layer under TauCetiRoadmap/ShortGRH/ whose heading's title
-# is one of `exclude_layers` is outside the goal with every unit in it, and what they need is not
-# followed; a unit of the goal that needs one of them is an error of the check.
+# is one of `exclude_layers` is outside the goal with every unit in it that the goal does not
+# need, and what those need is not followed; a unit of such a layer that a unit of the goal needs
+# is in the goal, with what it needs.
 #
 # `sections` lists the units of a member that the goal needs, in README order, with the roadmap's
 # name in front in an area of several roadmaps. The root's area has no `sections`: with
 # `--roadmap-only` alone all of it is in scope, the layers that `exclude_layers` sets outside the
-# goal included, though their units are no items of the target list. `targets` is the target list
-# that orders the work, item by item.
+# goal included, though of their units only those the goal needs are items of the target list.
+# `targets` is the target list that orders the work, item by item. Finishing the target list
+# establishes the goal. It need not complete every roadmap of the members: a unit of a member that
+# the goal does not need, such as one of a layer that `exclude_layers` sets outside the goal, is
+# no item of the list.
 
 description = "The generalized Riemann hypothesis (GRH), the Riemann hypothesis for Dirichlet L-functions: the family ShortGRH and the roadmaps it cites. Follow the roadmaps; results may be generalised and proved by other routes, and the formal Lean proof is not to be copied. Only where a roadmap of that family is demonstrably wrong or misses a step, and the formal proof shows what is right, correct it in a form consistent with the formal proof and say so in the pull request."
 goal = "the Riemann hypothesis for Dirichlet L-functions, the end theorems of the roadmap family ShortGRH: for every Dirichlet character χ and every s with Re s > 1/2, L(s, χ) ≠ 0 unless χ is principal and s = 1. For the trivial character this is the Riemann hypothesis for the Riemann zeta function, Mathlib's `RiemannHypothesis`."
@@ -37,6 +49,7 @@ name = "ShortGRH"
 [[area]]
 name = "AInfCohomology"
 sections = [
+  "§AI.0.1",
   "§AI.1.1",
   "§AI.1.2",
   "§AI.1.3",
@@ -65,7 +78,11 @@ sections = [
   "§A3.3",
   "§A3.4",
   "§A3.5",
+  "§A3.6",
+  "§A3.7",
   "§A4.1",
+  "§A4.5",
+  "§A4.5a",
   "§A6.1",
   "§A6.2",
   "§A6.3",
@@ -190,6 +207,7 @@ sections = [
   "§R3.1a",
   "§R3.2",
   "§R3.3",
+  "§R3.4",
   "§R3.5",
   "§R3.7",
   "§R3.8",
@@ -252,18 +270,55 @@ sections = [
   "§7.1",
   "§7.2",
   "§7.3",
+  "§7.4",
   "§8.1",
   "§8.2",
+  "§8.3",
+  "§8.4",
+  "§8.5",
+  "§8.6",
+  "§8.7",
+  "§8.8",
+  "§8.9",
+  "§8.10",
+  "§8.11",
   "§9.1",
   "§9.2",
   "§9.3",
+  "§10.1",
+  "§10.2",
+  "§10.3",
+  "§10.4",
+  "§10.5",
+  "§10.6",
   "§12B.0",
+  "§12B.0a",
+  "§12B.0b",
   "§12B.0c",
+  "§12B.0d",
   "§12A",
   "§12B",
   "§12C",
   "§12D",
   "§12E",
+]
+
+[[area]]
+name = "AlgebraicKTheory"
+sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
+  "§0.5",
+  "§0.6",
+  "§0.7",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§2.1",
+  "§4.1",
 ]
 
 [[area]]
@@ -277,6 +332,53 @@ sections = [
   "§7.6.1",
   "§7.6.1a",
   "§7.9",
+]
+
+[[area]]
+name = "AlgebraicTopology"
+sections = [
+  "§1.2",
+  "§1.4",
+  "§2.1",
+  "§2.4",
+  "§2.5",
+  "§2.6",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§3.5",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§4.6",
+  "§4.7",
+  "§4.8",
+  "§4.9",
+  "§4.10",
+  "§5.0",
+  "§5.1",
+  "§5.3",
+  "§5.5",
+  "§6.0",
+  "§6.1",
+  "§6.2",
+  "§6.3",
+  "§6.4",
+  "§8.1",
+  "§8.2",
+  "§8.3",
+  "§8.4",
+  "§8.5",
+  "§8.6",
+  "§8.7",
+  "§8.8",
+  "§8.8c",
+  "§8.8d",
+  "§8.9",
+  "§8.10",
 ]
 
 [[area]]
@@ -326,6 +428,13 @@ sections = [
 ]
 
 [[area]]
+name = "AnalyticNumberTheoryPartIII"
+sections = [
+  "§8.2",
+  "§8.3",
+]
+
+[[area]]
 name = "ArcTopologyAndDescent"
 sections = [
   "§0.1",
@@ -347,7 +456,40 @@ sections = [
 [[area]]
 name = "ArithmeticGaloisDuality"
 sections = [
+  "§R02.1.1",
+  "§R02.1.2",
+  "§R02.1.3",
+  "§R02.1.4",
+  "§R02.1.5",
+  "§R02.2.1",
+  "§R02.2.2",
+  "§R02.2.3",
+  "§R02.2.3a",
+  "§R02.2.4",
+  "§R02.3.0a",
+  "§R02.3.0b",
+  "§R02.3.0c",
+  "§R02.3.0d",
+  "§R02.3.1",
   "§R02.3.2",
+  "§R02.3.3",
+  "§R02.3.4",
+  "§R02.3.5",
+  "§R02.4.1",
+  "§R02.4.2",
+  "§R02.4.3",
+  "§R02.4.4",
+  "§R02.4.5",
+  "§R02.4.5a",
+  "§R02.4.5b",
+  "§R02.4.6",
+  "§D7.3",
+  "§D7.4",
+  "§D7.5",
+  "§D7.7.1",
+  "§D7.7.2",
+  "§D7.7.3",
+  "§R02.5.1",
 ]
 
 [[area]]
@@ -357,15 +499,25 @@ sections = [
   "§1.2",
   "§1.3",
   "§1.4",
+  "§1.5",
   "§1.7",
   "§1.8",
+  "§1.12",
   "§2.1",
   "§2.1a",
   "§2.2",
+  "§2.4",
   "§2.7",
   "§5.1",
   "§5.3",
+  "§5.8",
+  "§5.11",
   "§5.13",
+  "§7.1",
+  "§7.2",
+  "§7.3",
+  "§7.5",
+  "§7.6",
 ]
 
 [[area]]
@@ -378,6 +530,12 @@ sections = [
   "§ALS.0.1",
   "§ALS.0.2",
   "§ALS.0.3",
+]
+
+[[area]]
+name = "ArithmeticStatisticsPartI"
+sections = [
+  "§0.9",
 ]
 
 [[area]]
@@ -464,9 +622,109 @@ sections = [
 ]
 
 [[area]]
+name = "BelyiMaps"
+sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
+  "§0.5",
+  "§0.6",
+  "§0.7",
+  "§0.8",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.6",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.4",
+  "§2.6",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§3.5",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.6",
+  "§5.7",
+  "§5.8",
+  "§6.1",
+  "§6.2",
+  "§6.3",
+  "§6.4",
+  "§7.1",
+  "§7.2",
+  "§7.3",
+  "§7.4",
+  "§7.5",
+  "§7.6",
+  "§7.7",
+  "§8.1",
+  "§8.2",
+  "§8.3",
+  "§8.4",
+  "§8.5",
+  "§8.6",
+  "§8.7",
+  "§9.1",
+  "§9.1C",
+  "§9.2",
+  "§9.3",
+  "§9.4",
+  "§9.5",
+  "§9.6",
+  "§9.7",
+  "§9.8",
+  "§10.1",
+  "§10.2",
+  "§10.3",
+  "§10.4",
+  "§10.5",
+  "§10.6",
+  "§10.7",
+  "§11.1",
+  "§11.2",
+  "§11.3",
+  "§11.4",
+  "§11.5",
+  "§11.6",
+  "§11.7",
+  "§12.1",
+  "§12.2",
+  "§12.3",
+  "§12.4",
+  "§12.5",
+  "§12.6",
+  "§12.7",
+  "§12.8",
+  "§12.9",
+  "§12.10",
+  "§12.11",
+  "§13.1",
+  "§13.2",
+  "§13.3",
+  "§13.4",
+  "§13.5",
+  "§14.1",
+  "§14.2",
+  "§14.3",
+  "§14.4",
+  "§14.5",
+  "§14.6",
+]
+
+[[area]]
 name = "BordismFormalGroups"
 sections = [
+  "§1.1",
   "§1.2",
+  "§1.3",
   "§1.5",
   "§2.2",
   "§2.3",
@@ -502,6 +760,7 @@ sections = [
   "§1.1b",
   "§1.2",
   "§2.1",
+  "§C7",
 ]
 
 [[area]]
@@ -532,8 +791,28 @@ sections = [
   "§7.4",
   "§7.10",
   "§7.21",
+  "§7.23",
   "§7.49",
   "§7.56",
+]
+
+[[area]]
+name = "ClassifyingSpaces"
+sections = [
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+]
+
+[[area]]
+name = "ColemanPowerSeries"
+sections = [
+  "§1.45",
+  "§1.46",
+  "§1.47",
+  "§1.48",
+  "§1.49",
 ]
 
 [[area]]
@@ -553,6 +832,30 @@ sections = [
   "§1.3",
   "§1.4",
   "§3.1",
+]
+
+[[area]]
+name = "CrystallineCohomology"
+sections = [
+  "§CR.1.1",
+  "§CR.1.2",
+  "§CR.1.3",
+  "§CR.1.4",
+  "§CR.2.1",
+  "§CR.2.2",
+  "§CR.DDR.4.1",
+  "§CR.DDR.4.3",
+  "§CR.DDR.4.4",
+  "§CR.DDR.5.8",
+  "§CR.DDR.5.9",
+  "§CR.DDR.5.10",
+  "§CR.2.3",
+  "§CR.3.1",
+  "§CR.3.2",
+  "§CR.3.3",
+  "§CR.3.4",
+  "§CR.3.5",
+  "§CR.4.7",
 ]
 
 [[area]]
@@ -581,20 +884,94 @@ sections = [
 ]
 
 [[area]]
+name = "DGFloer"
+sections = [
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+]
+
+[[area]]
 name = "DeformationAndDerivedPatchingAlgebra"
 sections = [
   "§3.3",
 ]
 
 [[area]]
+name = "DerivedDeRhamCohomology"
+sections = [
+  "§0.18",
+  "§0.19",
+  "§0.20",
+  "§0.21",
+  "§0.22",
+  "§0.23",
+  "§0.24",
+  "§1.12",
+  "§1.13",
+  "§1.14",
+  "§1.15",
+  "§1.16",
+  "§1.17",
+  "§1.18",
+  "§1.19",
+  "§1.20",
+  "§1.21",
+  "§1.22",
+  "§PD.1",
+  "§PD.2",
+  "§PD.4",
+  "§PD.5",
+  "§PD.6",
+  "§2.11",
+  "§2.12",
+  "§2.19",
+  "§2.20",
+  "§2.21",
+  "§2.22",
+  "§2.23",
+  "§2.24",
+  "§2.25",
+  "§2.26",
+  "§2.27",
+  "§2.28",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§3.5",
+  "§3.6",
+  "§3.6.1",
+  "§3.7",
+  "§3.8",
+  "§3.9",
+  "§3.10",
+  "§3.11",
+  "§3.12",
+  "§3.13",
+  "§5.6",
+  "§5.7",
+  "§5.8",
+  "§5.8.1",
+]
+
+[[area]]
 name = "DerivedModuleAlgebra"
 sections = [
+  "§0.DP.1",
+  "§0.DP.2",
+  "§0.DP.3",
   "§0.K.1",
   "§0.I.1",
   "§0.1",
   "§0.2",
+  "§0.2.1",
   "§S.1",
   "§0.2.2",
+  "§0.3",
   "§0.4",
   "§0.5",
   "§0.7",
@@ -605,6 +982,10 @@ sections = [
   "§0.11",
   "§0.12",
   "§0.13",
+  "§0.14",
+  "§0.15",
+  "§0.16",
+  "§0.17",
   "§0.25",
   "§1.1",
   "§1.1.1",
@@ -612,7 +993,13 @@ sections = [
   "§1.3",
   "§1.4",
   "§1.5",
+  "§1.6",
+  "§1.7",
+  "§1.8",
+  "§1.9",
   "§1.E.0",
+  "§1.E.1",
+  "§1.M.1",
 ]
 
 [[area]]
@@ -659,6 +1046,7 @@ sections = [
   "§10.2",
   "§10.3",
   "§10.5",
+  "§11.1",
   "§12.1",
   "§12.2",
   "§12.3",
@@ -691,7 +1079,15 @@ sections = [
 [[area]]
 name = "EllipticCurves"
 sections = [
+  "Layer 0",
+  "Layer 0.5",
   "Layer 1",
+  "Layer 2",
+  "Layer 3",
+  "Layer 4",
+  "Layer 5",
+  "Layer 6",
+  "Layer 7",
 ]
 
 [[area]]
@@ -724,6 +1120,25 @@ sections = [
   "§E1.8",
   "§E1.8.DMA.1",
   "§E1.9",
+  "§E3.4",
+  "§E2:towers.1",
+  "§E5:abstract.1",
+  "§E5:abstract.2",
+  "§E2.1",
+  "§E2.2",
+  "§E2.3",
+  "§E2.4",
+  "§E2.5",
+  "§E2.6",
+  "§E2.7",
+  "§E2.8",
+]
+
+[[area]]
+name = "EquivariantIntersectionTheory"
+sections = [
+  "§1.1",
+  "§1.4",
 ]
 
 [[area]]
@@ -736,6 +1151,8 @@ sections = [
   "§F.0.2",
   "§F.0.3",
   "§F.0.4",
+  "§F.0.A0",
+  "§F.0.A2",
   "§0.5",
   "§0.6",
   "§0.7",
@@ -764,6 +1181,9 @@ sections = [
   "§0.9",
   "§0.10",
   "§0.11",
+  "§F.5",
+  "§F.6",
+  "§F.7",
   "§F.10.3",
   "§F.10.4",
   "§F.10.5",
@@ -773,6 +1193,7 @@ sections = [
 name = "EulerSystemsAndKolyvaginSystems"
 sections = [
   "§1.1",
+  "§1.2",
   "§3.1",
 ]
 
@@ -794,7 +1215,58 @@ sections = [
 [[area]]
 name = "FiniteFlatGroupsAndIntegralPadicHodgeTheory"
 sections = [
+  "§R07.1.1",
+  "§R07.1.2",
+  "§R07.1.5",
+  "§R07.1.6",
+  "§R07.1.7",
+  "§R07.1.8",
+  "§R07.1.9",
   "§R07.1.12",
+  "§R07.1.13",
+  "§R07.1.14",
+  "§R07.1.15",
+  "§R07.P2",
+  "§R07.P3",
+  "§R07.P4",
+  "§R07.P5",
+  "§R07.P5a",
+  "§R07.P7.1",
+  "§R07.1.20",
+  "§R07.1.24",
+  "§R07.1.24a",
+  "§R07.2.1",
+  "§R07.2.5",
+  "§R07.2.4",
+  "§R07.2.6",
+  "§R07.2.7",
+  "§R07.2.8",
+  "§R07.2.9",
+  "§R07.2.10",
+  "§R07.2.11",
+  "§R07.2.12",
+  "§R07.2.15",
+  "§R07.2.16",
+  "§R07.3.1",
+  "§R07.3.2",
+  "§R07.3.3",
+  "§R07.4.1",
+  "§R07.4.2",
+  "§R07.4.3",
+  "§R07.4.4",
+  "§R07.4.5",
+  "§R07.4.6",
+  "§R07.4.7",
+  "§R07.4.8",
+  "§R07.4.8a",
+  "§R07.4.9",
+  "§R07.4.10",
+  "§R07.4.11",
+  "§R07.4.12",
+  "§R07.4.13",
+  "§R07.4.14",
+  "§R07.4.15",
+  "§R07.4.16",
 ]
 
 [[area]]
@@ -814,10 +1286,86 @@ sections = [
 ]
 
 [[area]]
+name = "FuchsianOrbifolds"
+sections = [
+  "§0.2",
+  "§2.1",
+  "§2.4",
+  "§2.5",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.5",
+  "§5.6",
+  "§5.7",
+]
+
+[[area]]
 name = "FunctionFieldArithmetic"
 sections = [
   "§4.1",
   "§4.2",
+]
+
+[[area]]
+name = "GeneralAlgebraicKTheory"
+sections = [
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§1.7",
+  "§1.8",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.4",
+  "§2.5",
+  "§2.6",
+  "§3.1",
+  "§3.2",
+  "§3.6",
+  "§3.7",
+  "§3.8",
+  "§3.9",
+  "§3.10",
+  "§3.11",
+  "§3.12",
+  "§3.13",
+  "§3.14",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§4.6",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.6",
+  "§5.7",
+  "§5.8",
+  "§5.9",
+  "§5.10",
+  "§5.11",
+  "§5.14",
+  "§7.1",
+  "§7.2",
+  "§7.3",
+  "§7.4",
+  "§7.5",
+  "§7.6",
+  "§7.7",
+  "§7.8",
 ]
 
 [[area]]
@@ -836,6 +1384,7 @@ sections = [
   "§2.7",
   "§2.8",
   "§2.9",
+  "§2.10",
   "§2.11",
   "§3.3",
   "§3.4",
@@ -844,12 +1393,36 @@ sections = [
   "§3.7",
   "§3.8",
   "§3.9",
+  "§3.10",
   "§4.1",
   "§4.2",
   "§4.3",
   "§5.1",
   "§5.3",
   "§5.4",
+]
+
+[[area]]
+name = "GeometricTopology"
+sections = [
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.3.1",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§1.7",
+  "§1.7.1",
+  "§1.7.2",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§11.1",
+  "§11.2",
+  "§11.2.1",
+  "§11.3",
 ]
 
 [[area]]
@@ -943,6 +1516,19 @@ sections = [
   "§3.5",
   "§3.6",
   "§3.7",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.5",
+  "§5.6",
+  "§5.7",
+  "§5.8",
 ]
 
 [[area]]
@@ -956,13 +1542,21 @@ sections = [
 [[area]]
 name = "IntegralHeckeAndGaloisDeterminants"
 sections = [
+  "§0.2",
   "§0.5",
 ]
 
 [[area]]
 name = "IntegralIwasawaTheory"
 sections = [
+  "§2.0",
+  "§2.2",
+  "§4.1",
   "§4.1a",
+  "§7.1",
+  "§10.0",
+  "§10.1",
+  "§10.2",
 ]
 
 [[area]]
@@ -1003,6 +1597,20 @@ sections = [
 ]
 
 [[area]]
+name = "JacobianChallenge"
+sections = [
+  "§A.1",
+  "§A.2",
+  "§A.3",
+  "§B.1",
+  "§B.2",
+  "§B.3",
+  "§B.4",
+  "§C.1",
+  "§C.2",
+]
+
+[[area]]
 name = "KleinianGroups"
 sections = [
   "§3.1",
@@ -1028,12 +1636,14 @@ sections = [
   "§3.5",
   "§3.6",
   "§3.7",
+  "§3.8",
   "§4.1",
   "§4.2",
   "§5.1",
   "§5.2",
   "§5.3",
   "§5.4",
+  "§5.5",
   "§6.1",
   "§6.2",
   "§6.3",
@@ -1044,6 +1654,9 @@ sections = [
   "§6.8",
   "§6.9",
   "§6.10",
+  "§6.11",
+  "§6.12",
+  "§6.13",
   "§7.1",
   "§7.2",
   "§7.3",
@@ -1058,6 +1671,12 @@ name = "LefschetzPencilsAndVanishingCycles"
 sections = [
   "§2.1",
   "§2.2",
+]
+
+[[area]]
+name = "LocalGaloisDeformationRings"
+sections = [
+  "§1.7",
 ]
 
 [[area]]
@@ -1165,9 +1784,20 @@ sections = [
 [[area]]
 name = "ModularCurves"
 sections = [
+  "§0.1",
   "§0.2",
   "§0.3",
   "§0.5",
+  "§0.10",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§2.1",
+  "§2.3",
+  "§2.4",
+  "§2.5",
 ]
 
 [[area]]
@@ -1175,6 +1805,7 @@ name = "ModularForms"
 sections = [
   "§2.1",
   "§2.2",
+  "§10B",
 ]
 
 [[area]]
@@ -1187,6 +1818,28 @@ sections = [
 name = "NewtonPolygons"
 sections = [
   "§1.1",
+]
+
+[[area]]
+name = "NoncommutativeAndEquivariantIwasawa"
+sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
+  "§0.5",
+  "§0.6",
+  "§0.7",
+  "§0.8",
+  "§0.9",
+  "§F.1",
+  "§0.11",
+  "§F.2",
+  "§0.13",
+  "§F.3",
+  "§F.4",
+  "§F.6",
+  "§F.0",
 ]
 
 [[area]]
@@ -1210,34 +1863,111 @@ sections = [
   "§1.3",
   "§1.4",
   "§2.2",
+  "§2.3",
   "§2.4",
   "§3.4",
+  "§4.3",
+  "§4.4",
+  "§4.7",
   "§5.3",
+]
+
+[[area]]
+name = "PadicHodgeRegulators"
+sections = [
+  "§1.0",
+  "§1.1",
+  "§1.2",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+]
+
+[[area]]
+name = "PadicHodgeTheory"
+sections = [
+  "§0.1",
+  "§3.3",
 ]
 
 [[area]]
 name = "PadicLocalLanglandsForGL2Qp"
 sections = [
+  "§0.2",
   "§0.5",
 ]
 
 [[area]]
 name = "PadicMeasuresIwasawaAlgebras"
 sections = [
+  "§0.1",
+  "§1.1",
+  "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§1.7",
+  "§2.2",
+  "§2.4",
+  "§3.1",
+  "§3a.1",
   "§4.1",
   "§4.2",
   "§4.3",
   "§4.4",
   "§4.5",
   "§4.6",
+  "§4.7",
   "§5.1",
+  "§5.2",
 ]
 
 [[area]]
 name = "PadicPeriodRings"
 sections = [
+  "§0.1",
+  "§0.2",
+  "§0.3",
+  "§0.4",
+  "§0.5",
+  "§0.6",
   "§1.1",
   "§1.2",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§1.7",
+  "§1.8",
+  "§1.9",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.4",
+  "§2.5",
+  "§2.6",
+  "§2.7",
+  "§2.8",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.5",
+  "§5.6",
+  "§6.1",
+  "§6.2",
+  "§6.3",
+  "§7.1",
+  "§7.2",
+  "§7.3",
+  "§7.4",
 ]
 
 [[area]]
@@ -1331,10 +2061,63 @@ sections = [
   "§P3.8",
   "§P3.9",
   "§P3.10",
+  "§P3.11",
+  "§P3.12",
   "§P3.17a.1",
   "§P3.17a.2",
   "§P3.17a.3",
+  "§P4.15.1",
   "§P7.16a",
+]
+
+[[area]]
+name = "PerfectoidTowers"
+sections = [
+  "§P9.0",
+]
+
+[[area]]
+name = "PhiGammaModulesAndIwasawaCohomology"
+sections = [
+  "§0.1",
+  "§0.3",
+  "§0.4",
+  "§0.6",
+  "§1.0",
+  "§1.0b",
+  "§1.0c",
+  "§1.1",
+  "§1.1a",
+  "§1.2",
+  "§1.3",
+  "§2.1",
+  "§2.2",
+  "§2.4",
+  "§2.5",
+  "§2.7",
+  "§2.8",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§3.4a",
+  "§3.5",
+  "§3.6",
+  "§3.7",
+  "§3.8",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§5.0",
+  "§5.1",
+  "§5.2",
+  "§5.3",
+  "§5.4",
+  "§5.5",
+  "§5.6",
+  "§5.6a",
+  "§5.7",
 ]
 
 [[area]]
@@ -1455,6 +2238,17 @@ sections = [
 ]
 
 [[area]]
+name = "RamificationOfCompleteDiscretelyValuedFields"
+sections = [
+  "§3a.1",
+  "§3a.2",
+  "§3a.3",
+  "§4a.1",
+  "§4a.2",
+  "§4a.3",
+]
+
+[[area]]
 name = "ReductiveGroups"
 sections = [
   "Layer 0",
@@ -1503,6 +2297,7 @@ sections = [
   "§9B.2",
   "§9B.3",
   "§9B.4",
+  "§9B.5",
   "§9B.6",
   "§9C",
   "Layer 9D",
@@ -1599,7 +2394,12 @@ sections = [
   "CharacterTheory §3.6",
   "CharacterTheory §3.7",
   "CharacterTheory §3.8",
+  "CharacterTheory §4.1",
+  "CharacterTheory §4.2",
   "CharacterTheory §4.3",
+  "CharacterTheory §4.4",
+  "CharacterTheory §4.5",
+  "CharacterTheory §4.6",
   "CharacterTheory §5.1",
   "CharacterTheory §5.2",
   "ClassicalGroups §0.1",
@@ -1661,6 +2461,14 @@ sections = [
   "InductionRestriction §5.2",
   "InductionRestriction §5.3",
   "InductionRestriction §6.1",
+  "InductionRestriction §7.1",
+  "InductionRestriction §7.2",
+  "InductionRestriction §7.3",
+  "InductionRestriction §7.4",
+  "InductionRestriction §7.5",
+  "InductionRestriction §7.6",
+  "InductionRestriction §7.7",
+  "InductionRestriction §7.8",
   "LieGroups §0.1",
   "LieGroups §0.2",
   "LieGroups §0.3",
@@ -1719,6 +2527,34 @@ sections = [
   "LieHighestWeight §9.1",
   "LieHighestWeight §9.2",
   "LieHighestWeight §9.3",
+  "ModularInduction §0.1",
+  "ModularInduction §0.2",
+  "ModularInduction §0.3",
+  "ModularInduction §0.4",
+  "ModularInduction §0.5",
+  "ModularInduction §0.6",
+  "ModularInduction §1.1",
+  "ModularInduction §1.2",
+  "ModularInduction §1.3",
+  "ModularInduction §1.4",
+  "ModularInduction §1.5",
+  "ModularInduction §1.6",
+  "ModularInduction §1.7",
+  "ModularInduction §1.8",
+  "ModularInduction §4.1",
+  "ModularInduction §4.2",
+  "ModularInduction §4.3",
+  "ModularInduction §4.4",
+  "ModularInduction §4.5",
+  "ModularInduction §4.6",
+  "ModularInduction §4.7",
+  "QuiverRepresentations §0.1",
+  "QuiverRepresentations §1.1",
+  "QuiverRepresentations §2.1",
+  "QuiverRepresentations §3.1",
+  "QuiverRepresentations §3.3",
+  "QuiverRepresentations §4.1",
+  "QuiverRepresentations §4.2",
   "RootSystems §1.1",
   "RootSystems §1.2",
   "RootSystems §1.3",
@@ -1761,6 +2597,8 @@ sections = [
   "SchurWeyl §8.2",
   "SchurWeyl §8.3",
   "SemisimpleAlgebras Layer 1",
+  "SemisimpleAlgebras Layer 1.5",
+  "SemisimpleAlgebras Layer 2",
   "SemisimpleAlgebras Layer 4",
   "SemisimpleAlgebras Layer 6",
   "SpinRepresentations §1.1",
@@ -1787,6 +2625,7 @@ sections = [
   "§1.3",
   "§2.1",
   "§2.2",
+  "§2.3",
   "§2.4",
   "§3.3",
   "§4.1",
@@ -1847,6 +2686,7 @@ sections = [
   "FiniteReductiveGroups §5.2",
   "FiniteReductiveGroups §5.4",
   "FiniteReductiveGroups §5.5",
+  "FiniteReductiveGroups §5.6",
   "FiniteReductiveGroups §5.7",
   "HermitianFormsAndLattices §0.1",
   "HermitianFormsAndLattices §0.2",
@@ -1910,6 +2750,7 @@ sections = [
   "RiemannHypothesisStatementsAndConsequences §10.2",
   "RiemannHypothesisStatementsAndConsequences §10.3",
   "RiemannHypothesisStatementsAndConsequences §11.1",
+  "RieszSumsOverPrimesAndExceptionalZeros §0.30b",
   "TaylorBoundsAndDepthsOnHeightTwoFormalGroups §4.1",
   "TensorInductionAndFiniteGroupInputs §7.1",
   "ThetaKernelsForUnitaryDualPairs §3.3b",
@@ -1973,6 +2814,7 @@ name = "SchemeAndStackFoundations"
 sections = [
   "§0.1",
   "§0.2",
+  "§0.2a",
   "§0.3",
   "§0.4",
   "§0.5",
@@ -1981,6 +2823,8 @@ sections = [
   "§0.7a",
   "§0.8",
   "§0.9",
+  "§0.9a",
+  "§0.9b",
   "§0.10",
   "§0.11",
   "§0.12",
@@ -2004,6 +2848,7 @@ sections = [
   "§0.29",
   "§0.30",
   "§1.1",
+  "§1.1a",
   "§1.2",
   "§1.3",
   "§1.4",
@@ -2012,6 +2857,7 @@ sections = [
   "§1.7",
   "§1.8",
   "§1.9",
+  "§1.9a",
   "§1.10",
   "§1.11",
   "§1.12",
@@ -2038,6 +2884,7 @@ sections = [
   "§2.7",
   "§2.8",
   "§2.9",
+  "§2.9a",
   "§2.10",
   "§2.11",
   "§2.12",
@@ -2094,6 +2941,28 @@ sections = [
 ]
 
 [[area]]
+name = "SelmerIwasawaCohomology"
+sections = [
+  "§0.5",
+  "§0.6",
+  "§0.7",
+  "§0.8",
+  "§2.1",
+  "§2.2",
+  "§2.3",
+  "§2.5",
+  "§2.6",
+  "§2.7",
+  "§2.9",
+  "§2.13",
+  "§2.15",
+  "§2.21",
+  "§2.22",
+  "§2.22a",
+  "§4.9",
+]
+
+[[area]]
 name = "SmoothBundlesConnections"
 sections = [
   "§B1.0",
@@ -2135,6 +3004,112 @@ sections = [
   "§SR.4.1",
   "§SR.4.3",
   "§SR.5.2",
+]
+
+[[area]]
+name = "StableHomotopyKTheory"
+sections = [
+  "§1.1",
+  "§1.3",
+  "§1.4",
+  "§1.5",
+  "§1.6",
+  "§1.7",
+  "§1.8",
+  "§1.9",
+  "§1.10",
+  "§1.11",
+  "§1.12",
+  "§1.13",
+  "§1.14",
+  "§1.15",
+  "§1.16",
+  "§1.17",
+  "§1.18",
+  "§1.19",
+  "§1.20",
+  "§1.21",
+  "§1.23",
+  "§1.24",
+  "§1.25",
+  "§1.27",
+  "§1.28",
+  "§1.29",
+  "§1.34",
+  "§2.1",
+  "§2.4",
+  "§2.5",
+  "§2.6",
+  "§2.7",
+  "§2.8",
+  "§2.9",
+  "§2.10",
+  "§2.11",
+  "§2.12",
+  "§2.13",
+  "§2.14",
+  "§2.15",
+  "§2.16",
+  "§2.17",
+  "§2.18",
+  "§2.19",
+  "§2.20",
+  "§2.21",
+  "§2.22",
+  "§2.23",
+  "§2.24",
+  "§2.25",
+  "§2.26",
+  "§2.28",
+  "§2.30",
+  "§2.31",
+  "§2.32",
+  "§2.33",
+  "§2.34",
+  "§2.35",
+  "§3.1",
+  "§3.2",
+  "§3.3",
+  "§3.4",
+  "§3.7",
+  "§3.8",
+  "§3.9",
+  "§3.10",
+  "§3.11",
+  "§3.12",
+  "§3.13",
+  "§3.14",
+  "§3.15",
+  "§3.19",
+  "§3.20",
+  "§3.21",
+  "§3.22",
+  "§3.23",
+  "§3.24",
+  "§3.25",
+  "§3.26",
+  "§3.27",
+  "§3.28",
+  "§4.1",
+  "§4.2",
+  "§4.3",
+  "§4.4",
+  "§4.5",
+  "§4.6",
+  "§4.7",
+  "§4.8",
+  "§4.9",
+  "§4.10",
+  "§4.11",
+  "§4.12",
+  "§4.14",
+  "§4.15",
+  "§4.16",
+  "§4.19",
+  "§4.20",
+  "§4.21",
+  "§6.1",
+  "§6.2",
 ]
 
 [[area]]

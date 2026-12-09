@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MetaplecticAutomorphicForms","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871","ts":"2026-12-06T19:17:05Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"0.18: smooth vectors lie in S(X), and the archimedean case; 0.9a: adapted symplectic basis and transitivity of Sp(W) on Lagrangians","state":"partial"},{"id":"Layer 1","remaining":"uniqueness in smooth Stone–von Neumann (1.1); unitary Stone–von Neumann (1.2); normalizer and intertwiner cocycle (1.3–1.4)","state":"partial"},{"id":"Layer 2","remaining":"Hilbert-symbol identities (2.2); real index for general ψ with Fourier identity, and ℂ; Leray cocycle onward (2.4–2.8)","state":"partial"},{"id":"Layer 3","remaining":"mutual centralizers in 3.1 over a local field; 3.2 onward","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"736d5745d1b211f02d0e6802676894f9778ef113124fea606ab33bb53c5aee72","roadmap":"MetaplecticAutomorphicForms","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
+# Status: MetaplecticAutomorphicForms
+
+This file documents the status of the MetaplecticAutomorphicForms roadmap up until `c1b405a` (2026-12-06T19:17:05Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Two foundations needed before the metaplectic cover can be built are in place: the Weil index (nonarchimedean and real) and the Leray form of a general Lagrangian triple. Most of Layer 0 is done, and the smooth Schrödinger model is known to be irreducible. Stone–von Neumann uniqueness, the Hilbert-symbol identities, the Leray cocycle, the metaplectic cover itself and Layers 4–8 have not begun.
+
+### Named results
+
+- **The Fourier transform of ψ∘Q** — over a nonarchimedean local field, the oscillatory distribution ψ(Q(x)) has Fourier transform γ_ψ(Q)|det A|^{−1/2} ψ(−Q(A⁻¹y)) when tested against Schwartz–Bruhat functions, which is the roadmap's characterization of the Weil index ([`integral_mul_fourierIntegral_eq_weilIndex_mul`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/AddChar/WeilIndex/Distribution.html#AddChar.integral_mul_fourierIntegral_eq_weilIndex_mul)).
+- **The real Weil index by signature** — for the standard character on ℝ and a nondegenerate form of signature (p, q), γ(Q) = exp(πi(p − q)/4), which gives γ(ax²) = exp(πi sgn(a)/4) and γ(xy) = 1 ([`Real.weilIndex_eq_exp_sigPos_sub_sigNeg`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WeilIndex/Signature.html#Real.weilIndex_eq_exp_sigPos_sub_sigNeg)).
+- **Multiplicativity of the Weil index** — over nonarchimedean fields, γ_ψ(Q ⊕ Q′) = γ_ψ(Q) γ_ψ(Q′) ([`weilIndex_orthogonalSum`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/AddChar/WeilIndex/OrthogonalSum.html#AddChar.weilIndex_orthogonalSum)), together with γ_ψ(−Q) = γ_ψ(Q)⁻¹ and γ = 1 on the hyperbolic plane.
+- **Irreducibility of the smooth Schrödinger model** — for a left-separating pairing and a nontrivial locally constant character, the Schrödinger representation on locally constant compactly supported functions has no proper nonzero subrepresentation ([`isIrreducible_schroedingerCompactlySupported_of_separatingLeft`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Heisenberg/Schroedinger/Irreducible.html#LinearMap.isIrreducible_schroedingerCompactlySupported_of_separatingLeft)).
+- **The compactly induced Schrödinger model** — compact induction from (H(Y), ψ_Y) is isomorphic to the Schrödinger representation on S(X), and smooth vectors and compact support modulo H(Y) are characterized there too ([`compactInductionSchroedingerEquiv`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Heisenberg/Schroedinger/CompactInduction.html#LinearMap.compactInductionSchroedingerEquiv)).
+
+### Notable definitions and infrastructure
+
+- [`lerayForm`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/BilinearForm/Lagrangian/Leray/Reduction.html#LinearMap.BilinForm.lerayForm) is the Leray quadratic form of an arbitrary Lagrangian triple. It is obtained by passing to the symplectic normal space of the Leray radical, and it is nondegenerate and isometry-invariant. Its Weil index is the scalar that the Leray cocycle of 2.4 is built from.
+- [`weilIndex`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/AddChar/WeilIndex.html#AddChar.weilIndex) and [`Real.weilIndex`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WeilIndex/Real.html#Real.weilIndex) define γ by two separate limits of damped Gauss integrals: over growing boxes at nonarchimedean places, and under a Gaussian damping exp(−πε|x|²) over ℝ. They are not yet unified, and the real one fixes the character 𝐞(t) = exp(2πit).
+- [`schroedinger`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Heisenberg/Schroedinger/Basic.html#LinearMap.schroedinger) is the Schrödinger representation, with variants on Schwartz, Schwartz–Bruhat and Lᵖ spaces that are all compared to one pointwise formula. Both forms of Stone–von Neumann will be stated against it.
+
+### Roadmap coverage
+
+Layer 0 is partial. Sections 0.1–0.17 are proved. In 0.9a, the corrected Lagrangian complement and the worked checks on F² and 𝔽₂² are in place, but the adapted symplectic basis and the transitivity of Sp(W) on Lagrangians are not. In 0.18, only one inclusion is proved, and only at nonarchimedean places: Schwartz–Bruhat functions are smooth vectors of the Lᵖ model. Layer 1 is partial only in a narrow sense: irreducibility of the smooth model is proved, but none of its numbered theorems (1.1–1.4) is. Layer 2 is partial. Section 2.1 is done at nonarchimedean places. Over ℝ it has the index, its norm, isometry invariance and the checks, but only for the standard character, with no Fourier identity, and ℂ is not covered. Section 2.2 has multiplicativity, inversion and the hyperbolic plane, but none of the Hilbert-symbol identities. Section 2.3 is done. Sections 2.4–2.8 are untouched. Layer 3 is partial: 3.1 is proved except for the full mutual-centralizer statement over a local field, and 3.2 onward is untouched. Layers 4–8 are untouched.
+
+## The frontier
+
+- **Smooth Stone–von Neumann (1.1)** — with the induced model (0.16) and its irreducibility in place, what remains is uniqueness, together with the statement that Heisenberg endomorphisms are scalars. This needs the Schur lemma of SmoothRepresentationsOfLocalGroups §SR.3a.1.
+- **Unitary Stone–von Neumann (1.2)** — a strongly continuous L² model exists. What is still open is the classification of irreducible unitary representations and the Hilbert-multiplicity statement. The normalizer extension (1.3), and with it the Leray cocycle, waits on 1.1 and 1.2.
+- **Weil index and Hilbert symbol (2.2)** — the identities for γ(a, η) and the diagonal formula. These need the Hilbert symbols of QuadraticFormInvariants §6C and, at ℝ, GlobalQuadraticForms Layer 4. Stating them uniformly over ℝ and nonarchimedean fields also needs the real index for a general character.
+- **Leray cocycle (2.4)** — the Leray form and both Weil indices are ready. The cocycle identity for the normalized intertwiners r_Y(g) needs the unitary normalizer of 1.3.
+- **Layer 0 remainders** — the converse inclusion and the archimedean case of 0.18, and the adapted symplectic basis with transitivity on Lagrangians in 0.9a.

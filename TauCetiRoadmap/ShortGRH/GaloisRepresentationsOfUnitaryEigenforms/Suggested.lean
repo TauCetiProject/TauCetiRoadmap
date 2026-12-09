@@ -12,14 +12,15 @@ definite hermitian space over a CM field `E` (AdelicUnitaryGroupsAndAlgebraicMod
 with their Hecke operators at split places, and two of them (7.3; 8.2 and 8.4) are also statements
 about `ℓ`-adic representations of `Gal(Ω/E)` with local conditions read in `p`-adic Hodge theory.
 Mathlib has, at the pin, CM fields (`NumberField.IsCMField`), the finite adele ring of a Dedekind
-domain (`IsDedekindDomain.FiniteAdeleRing`), the unitary group of matrices over a ring with involution
-(`Matrix.unitaryGroup`), absolute Galois groups (`Field.absoluteGaloisGroup`) and representations
-of groups; Tau Ceti has Chebotarev's density theorem
+domain (`IsDedekindDomain.FiniteAdeleRing`), the unitary group of matrices over a ring with
+involution (`Matrix.unitaryGroup`), absolute Galois groups (`Field.absoluteGaloisGroup`) and
+representations of groups; Tau Ceti has Chebotarev's density theorem
 (`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`). Neither has the finite adelic
 unitary group of a CM field with its levels, algebraic modular forms on it with Hecke operators at
-split places, crystalline representations defined through `B_max` with their Hodge–Tate jumps and
-the linear Frobenius on periods (CrystallineRepresentationsAndKisinModules §3.1), or the filter of
-most Frobenius data of 1.2.
+split places, crystalline representations defined by the coefficient-independent `B_cris` comparison
+map, the equivalent auxiliary `B_max` criterion, Hodge–Tate jumps and the linear Frobenius on
+periods (CrystallineRepresentationsAndKisinModules §3.1), or the filter of most Frobenius data of
+1.2.
 
 * Every rank (7.3): every eigenform on `U(n)` has an attached `ℓ`-adic representation of rank `n`,
   compatible with it at every place where it is spherical. It needs the forms and their Hecke
