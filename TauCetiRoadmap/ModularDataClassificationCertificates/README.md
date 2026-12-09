@@ -130,35 +130,54 @@ identities and their specified level-dependent exponents are hypotheses.
 They are not claimed consequences of NRWAdmissible. The Cauchy prime
 restriction is likewise already an assumed clause of NRWAdmissible.
 
-For a FullAdmissible datum and each lift of finite level n, prove that
-its unitary representation of SL₂(ℤ/n) is unitarily equivalent to a direct
-sum ρ_isum of irreducible representations, with ρ_isum(t) diagonal and
-ρ_isum(s) symmetric. Construct a unitary U with
-ρ_α=U ρ_isum U† on both generators. Prove the symmetric-basis
-choice for the irreducible congruence representations used; ordinary complete
-reducibility alone does not assert this basis property. The mathematical source
-is Ng–Wang–Wilson Theorem 2.10: every finite-dimensional congruence
-representation is symmetrizable. Construct the needed prime-power Weil
-subspace bases using their Lemma2.9, Proposition3.2 and Propositions4.9–4.11:
-choose orthonormal t-eigenvectors fixed by the specified antilinear involution,
-then combine CRT tensor factors and direct sums. Verify the identifications
-of the particular irreducibles used in the rank≤12 lists; list completeness
-remains the separate §3.2 target. The source uses `s_NWW=s⁻¹`;
-inverting a symmetric matrix preserves symmetry and leaves the diagonal
-t-matrix unchanged. Obtain the unitary intertwiner from the equivalence of
-unitary representations by polar decomposition. Every reconstructed
-solution must still satisfy FullAdmissible. The forward implication from an MTC
-to all lift/Galois clauses requires additional categorical theorems and is
-not supplied by the projective relation alone.
+For a FullAdmissible datum of rank at most 12 and a lift of finite level n,
+restrict the symmetric irreducible-sum target to lifts whose irreducible
+constituents belong to an explicitly supplied finite family of candidate
+models. These are the particular models to be identified in the §3.2 lists;
+family membership is an additional hypothesis here, not a consequence of
+FullAdmissible. Define the candidate-family data and construct its symmetric
+bases here, before §3.2 uses this reduction. No list-completeness theorem from
+§3.2 is an input to this construction.
+
+For each such lift, prove its unitary representation of SL₂(ℤ/n) is unitarily
+equivalent to a direct sum ρ_isum of those models, with ρ_isum(t) diagonal and
+ρ_isum(s) symmetric. Construct a unitary U with ρ_α=U ρ_isum U† on both
+generators. Ordinary complete reducibility alone does not give these
+symmetric bases. For the candidate models, construct the needed prime-power
+Weil subspace bases using Ng–Wang–Wilson Lemma2.9, Proposition3.2 and
+Propositions4.9–4.11: choose orthonormal t-eigenvectors fixed by the specified
+antilinear involution. Own the CRT/product-group tensor-factor comparisons
+for these models, and the preservation of symmetric bases under tensor
+products and direct sums (Remark2.2(ii)). Verify the equivalences identifying
+the candidate irreducibles; their membership and list completeness remain
+separate §3.2 obligations.
+
+Ng–Wang–Wilson Theorem2.10 proves the stronger symmetrizability of every
+finite-dimensional congruence representation. That general result is source
+context, not the target proved by the restricted route here. Its proof uses
+the classification of every prime-power irreducible in Nobs–Wolfart,
+Hauptsatz2, via Proposition2.11/§4.5, as well as the general product-group
+irreducible tensor-factorization theorem. Those general classification inputs
+are outside this restricted target and are not silently assumed available.
+The source uses `s_NWW=s⁻¹`; inverting a symmetric matrix preserves symmetry
+and leaves the diagonal t-matrix unchanged. Obtain the unitary intertwiner
+from equivalence of unitary representations by polar decomposition. Every
+reconstructed solution must still satisfy FullAdmissible. The forward
+implication from an MTC to all lift/Galois clauses requires additional
+categorical theorems and is not supplied by the projective relation alone.
 
 *Needs:* 1.1–1.2; BraidedFusionAndModularData §3.2 for the SL₂(ℤ)
 presentation. This section owns the level, reduction to SL₂(ℤ/n), cyclotomic
 Galois actions and diagonal Galois matrices D_ρ(σ), under LiftConditions.
+The restricted symmetric-sum target additionally needs the supplied candidate
+family and constituent-membership hypothesis above; this section owns its
+model identifications, symmetric bases and CRT/direct-sum comparisons.
 Source: Proposition II.4 items 1–13, equations (16)–(17)/(39),
 Definition II.5 and equation (41); §III describes the search strategy.
 The symmetric-basis and conjugation comparisons are owned proof targets.
-Additional source: Ng–Wang–Wilson, arXiv2203.15701v1, Definition2.1,
-Theorem2.10 and Proposition2.11 (p.5), Lemma2.9, Proposition3.2
+Additional source: Ng–Wang–Wilson, arXiv2203.15701v1, Definition2.1
+and Remark2.2(ii) (p.2), Theorem2.10 and Proposition2.11 (p.5),
+Lemma2.9, Proposition3.2
 and Propositions4.9–4.11 (pp.4,6,10–12). These locators refer to v1.
 
 ### 2.2 Integral dimension types
