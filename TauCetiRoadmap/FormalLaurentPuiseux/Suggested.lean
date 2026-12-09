@@ -34,12 +34,12 @@ building if that declaration is renamed or removed. Throughout, `K` is a field a
 
 namespace TauCetiRoadmap.FormalLaurentPuiseux
 
-#check @TauCeti.ContinuousKaehlerDifferential.existsUnique_compDer_eq
+#check @TauCeti.ContinuousKaehlerDifferential.linearMapEquivContinuousDerivation
 #check @TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries
 #check @TauCeti.LaurentSeries.coeff_neg_one_substAlgHom_mul_derivative_eq_nsmul
 #check @TauCeti.puiseuxField.instIsAlgClosure
 #check @TauCeti.LaurentSeries.Level.nonempty_algEquiv_iff
-#check @TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.coeff_neg_one_equivLaurentSeries_trace
+#check @TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.residue_trace
 #check @TauCeti.puiseuxField.absoluteGaloisGroupEquivZHat
 #check @TauCeti.puiseuxField.absoluteGaloisGroupEquivZHat_eq_gen_iff
 

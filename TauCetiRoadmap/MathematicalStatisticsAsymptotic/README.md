@@ -2263,8 +2263,9 @@ under this roadmap.
 - **The Bahadur–Kiefer theorem**: the almost sure order
   `limsup n^{3/4} |Rₙ|/(log log n)^{3/4} = (32 p(1 - p)/27)^{1/4}/f(ξ_p)` of the Bahadur remainder.
   It needs the law of the iterated logarithm for the oscillation modulus of the uniform empirical
-  process, and neither Mathlib nor Tau Ceti has a law of the iterated logarithm; 5.8 owns the
-  representation in probability.
+  process, which LawOfTheIteratedLogarithm does not state: it supplies the scalar laws for partial
+  sums, and StochasticCalculus §6.3 the law for Brownian motion; 5.8 owns the representation in
+  probability.
 - **Hampel's general optimal bounded-influence estimators** beyond the location case of 9.5.
 - **Further empirical-process theory**: Talagrand's and Bousquet's concentration inequalities,
   multiplier and exchangeable bootstrap central limit theorems, empirical processes of dependent
@@ -2512,7 +2513,7 @@ its Brownian motion files (`Mathlib/Probability/BrownianMotion/`) define `IsPreB
   (`TauCeti/Probability/Kernel/Randomization.lean`), which turns a Markov kernel into a
   randomized statistic `T(X, U)` with `U` uniform (7.4).
 - **Prékopa–Leindler and log-concave marginals**
-  (`TauCeti/MeasureTheory/Integral/PrekopaLeindler.lean`), used by Anderson's lemma (7.5): `TauCeti.hasPrekopaLeindler_volume`, the Prékopa–Leindler
+  (`TauCeti/MeasureTheory/Integral/PrekopaLeindler/Basic.lean`), used by Anderson's lemma (7.5): `TauCeti.hasPrekopaLeindler_volume`, the Prékopa–Leindler
   property at every weight `0 ≤ θ ≤ 1` of the volume of a finite-dimensional real inner product
   space with its Borel σ-algebra; `HasPrekopaLeindler.withDensity`, its preservation under a
   measurable log-concave density; `TauCeti.LogConcave.lintegral_prod_right`, log-concavity of the

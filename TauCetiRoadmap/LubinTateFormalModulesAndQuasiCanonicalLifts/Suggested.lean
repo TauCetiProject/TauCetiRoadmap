@@ -4,7 +4,7 @@ import Mathlib
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
 import TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
-import TauCeti.RingTheory.FormalGroup.Hom
+import TauCeti.RingTheory.FormalGroup.Hom.Basic
 import TauCeti.RingTheory.FormalGroup.Logarithm.Basic
 import TauCeti.RingTheory.FormalGroup.ZSMul
 

@@ -47,7 +47,7 @@ abbrev Symbol := Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))
 /-- The closed span of the nonnegative Fourier monomials in circle L². -/
 def hardySubspace : Submodule ℂ CircleL2 :=
   (Submodule.span ℂ (Set.range fun n : ℕ =>
-    fourierBasis (T := 1) (n : ℤ))).topologicalClosure
+    AddCircle.fourierBasis (T := 1) (n : ℤ))).topologicalClosure
 
 /-- The boundary Hardy space is the native closed submodule. -/
 abbrev HardySpace := hardySubspace
@@ -59,7 +59,7 @@ instance hardyComplete : CompleteSpace HardySpace := by
 
 /-- The nonnegative Fourier monomial as an element of the Hardy submodule. -/
 def hardyMonomial (n : ℕ) : HardySpace :=
-  ⟨fourierBasis (T := 1) (n : ℤ),
+  ⟨AddCircle.fourierBasis (T := 1) (n : ℤ),
     Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨n, rfl⟩)⟩
 
 /-- Multiplication by an L∞ symbol on native L², using the Hölder product. -/
@@ -96,7 +96,7 @@ theorem norm_toeplitz (a : Symbol) : ‖toeplitz a‖ = ‖a‖ := by
 /-- Brown–Halmos: shift-invariant matrices are precisely Toeplitz operators,
 with a unique essentially bounded symbol. -/
 theorem toeplitz_brownHalmos (T : HardySpace →L[ℂ] HardySpace) :
-    let S := toeplitz (continuousSymbol (fourier (T := 1) 1))
+    let S := toeplitz (continuousSymbol (AddCircle.fourier (T := 1) 1))
     S.adjoint ∘L T ∘L S = T ↔ ∃! a : Symbol, toeplitz a = T := by
   sorry
 

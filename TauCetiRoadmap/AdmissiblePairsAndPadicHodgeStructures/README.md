@@ -140,7 +140,7 @@ Let R be a complete characteristic-zero DVR with fraction field K, algebraically
 
 For the fixed-point assertion put kGamma=C^Gamma, where Gamma acts on R preserving its maximal ideal. Require the restriction of the coefficient section to kGamma→R to be fixed pointwise by Gamma, a connected linear G/kGamma and a kGamma-defined class [mu], and gamma(t)=chi(gamma)t for a character chi:Gamma→kGamma×. For every nonzero integer m assume C(chi^m)^Gamma=0, where gamma acts on this twisted coefficient space by c↦chi(gamma)^m gamma(c). Then the Gamma-fixed good type-[mu] lattices are exactly the canonical lattices of kGamma-rational flags in Fl_[mu^-1].
 
-In the p-adic application take K0 complete discretely valued of characteristic zero with perfect residue field of characteristic p, C the completed algebraic closure of K0, R=B_dR+(C), and Gamma=Gal(K0bar/K0). PadicPeriodRings §2 gives C^Gamma=K0 and the vanishing of every nonzero cyclotomic twist; §§4.1 and 4.3 give gamma(t)=chi_cyc(gamma)t and the fixed embedding K0→R. No action of this Galois group on a larger arbitrary C is presumed.
+In the p-adic application take K0 complete discretely valued of characteristic zero with perfect residue field of characteristic p, C the completed algebraic closure of K0, R=B_dR+(C), and Gamma=Gal(K0bar/K0). PadicPeriodRings §§2.1, 2.8 give C^Gamma=K0 and the vanishing of every nonzero cyclotomic twist; §3.3 gives gamma(t)=chi_cyc(gamma)t, and §§3.1 and 7.1 give the fixed embedding K0→R. No action of this Galois group on a larger arbitrary C is presumed.
 
 (HKI, arXiv v2, Proposition 3.1.7 and Example 3.1.10, pp. 22–23; HKI line 1043, HKI line 1083). The fixed-point assertion uses the twisted-invariant hypothesis above: infinite-order scaling in Proposition 3.1.7(2) alone does not suffice (HKI line 1047).
 
@@ -154,7 +154,7 @@ For the weight bound compute positive-loop weight coordinates and their truncati
 
 **Acceptance.** The fixed coefficient section and twisted-invariant vanishing are required for fixed-lattice recovery.
 
-*Needs:* §0.4; HodgeTateAndCanonicalSubgroups §2.14; PadicPeriodRings §2; PadicPeriodRings §4.1; PadicPeriodRings §4.3; RelativeFarguesFontaine §4.10; RelativeFarguesFontaine §4.11; RelativeFarguesFontaine §4.12.
+*Needs:* §0.4; HodgeTateAndCanonicalSubgroups §2.14; PadicPeriodRings §§2.1, 2.8, 3.1–3.3 and 7.1; RelativeFarguesFontaine §4.10; RelativeFarguesFontaine §4.11; RelativeFarguesFontaine §4.12.
 
 ### Examples
 
@@ -164,7 +164,7 @@ For L2=t^aR the condition t^(i+a)R∩R maps nontrivially to k precisely when i+a
 
 ### Dependencies
 
-- PadicPeriodRings §§2, 4.1 and 4.3.
+- PadicPeriodRings §§2.1, 2.8, 3.1–3.3 and 7.1.
 - HodgeTateAndCanonicalSubgroups §2.14.
 - RelativeFarguesFontaine §4.10.
 - RelativeFarguesFontaine §4.11.
@@ -2077,9 +2077,9 @@ Consumed sections: AdicSpacesPartII R1.3 / analytification-functor.
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
-Use §2's completion of an algebraic closure of any complete discretely valued characteristic-zero field K0 with perfect residue field of characteristic p, its continuous Galois action and `tateSen_H0`: C^G_K0=K0 and H⁰(G_K0,C(m))=0 for every nonzero integer m. Use §4.1's de Rham action, cyclotomic uniformizer and graded twists, and §4.3's fixed coefficient embedding K0→B_dR+ reducing to K0→C.
+Use PadicPeriodRings §§2.1, 2.8's completion of an algebraic closure of any complete discretely valued characteristic-zero field K0 with perfect residue field of characteristic p, its continuous Galois action and `tateSen_H0`: C^G_K0=K0 and H⁰(G_K0,C(m))=0 for every nonzero integer m. Use PadicPeriodRings §§3.1–3.3's de Rham action, cyclotomic uniformizer and graded twists, and PadicPeriodRings §§3.1, 7.1's fixed coefficient embedding K0→B_dR+ reducing to K0→C.
 
-Consumed sections: PadicPeriodRings §2; PadicPeriodRings §4.1; PadicPeriodRings §4.3.
+Consumed sections: PadicPeriodRings §§2.1, 2.8, 3.1–3.3 and 7.1.
 
 ### From TauCetiRoadmap.VStackSheavesAndLisseCategories
 

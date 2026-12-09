@@ -510,8 +510,10 @@ four radices and Priest's in radix 2.
   `x = (1, 1, 1)` and reaches `3` at `x = (1, 1, 0)`. The rounding of `s - t`, exact under
   correct rounding in the cases that matter, carries the extra `u`.
 - Priest's example [M, p. 180]: in binary with `p` bits, the terms `2 ^ (p + 1)`,
-  `2 ^ (p + 1) - 2` and four times `-(2 ^ p - 1)` have sum `2`; Kahan's algorithm returns `3`, and
-  Priest's algorithm on the sorted terms returns `2` (computed for `p = 6, 10, 24`).
+  `2 ^ (p + 1) - 2` and four times `-(2 ^ p - 1)`, in this order, have sum `2`; with ties to even
+  Kahan's algorithm returns `3` (also with ties upward; `0` with ties away from zero, `2` with
+  ties toward zero, downward or to odd), and Priest's algorithm on the sorted terms returns `2`
+  under all six tie rules (computed for `p = 6, 10, 24`).
 - Cascaded summation with underflow in range, for `(β, p)` equal to `(2, 6)`, `(10, 4)` and
   `(3, 5)`, 5000 random sums with cancellation: largest ratios `0.969`, `0.966`, `0.951` to the
   cascaded bound; Priest's algorithm on the same sums in `(2, 6)`: largest ratio `0.496` to
