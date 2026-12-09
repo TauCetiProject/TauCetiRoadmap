@@ -12,6 +12,13 @@ matrices from finite formal coefficient data.
 
 Let `d > 0`, `V = Fin d → ℂ`, `k : ℤ`, and let
 `ρ : SL₂(ℤ) → GL(V)` be a representation with `ρ(-I)=(-1)^k I`.
+For an ambient representation with mixed central signs, first restrict to
+the fixed stable subspace `U_k=ker(ρ(-I)-(-1)^k I)` containing every weight-k
+value. Supply its exact inclusion, representation and translation coordinates;
+no component independence is required. If U_k=0, use the zero-function/empty-key
+case rather than the positive-dimensional existence theorem below. A Hermitian
+form used by a unitary specialization need only be supplied on U_k.
+
 Assume `T=ρ([[1,1],[0,1]])` is diagonal in a specified basis. Equivalent
 semisimple T data are transported by an explicit change of basis. No unitarity,
 finite image, congruence kernel, or irreducibility assumption is made.
@@ -40,6 +47,15 @@ of fractional powers on the punctured q-disc. Let
 Set `P_λ F = ∑_(n≤0) a_F(n)q^n`. Define
 `M^η_k(ρ)` by coefficients in the η-gauge vanishing for all n<0, so
 `M^η_k(ρ)=ker P_(η-I)` and `ker P_λ=M^(λ+I)_k(ρ)`.
+
+In the unitary weight-zero specialization, VectorValuedModularFunctions
+§2.2's finite actual-nonpositive key agrees with P_λ after the explicit choices
+λ_i=r_i for r_i=0 and λ_i=r_i-1 otherwise, with `b_i(m)=a_i(m+λ_i-r_i)`.
+Its injectivity comes from the augmented uniqueness theorem. This identification
+does not assert chosen-exponent bijectivity, surjectivity, a dimension equality
+or realization of all keys. The general image/obstruction and reconstruction
+branches below retain their independent hypotheses. A finite candidate superset
+can use forward key inclusion before any survivor-existence theorem is proved.
 
 Let `S=ρ([[0,-1],[1,0]])` and `U=S T⁻¹`.
 Let α_i be the multiplicity of `(-1)^i` in `exp(πi k/2)S`, and β_j the
