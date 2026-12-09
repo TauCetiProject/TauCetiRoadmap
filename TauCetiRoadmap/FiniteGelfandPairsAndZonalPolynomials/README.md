@@ -154,8 +154,7 @@ Define `ch'(f)=Σ_(g∈S_(2n)) f(g)p_(type(g))`, where type is the
 coset type of §2.1. Set `φ_μ=1_(H_n g_μ H_n)/|H_n g_μ H_n|`, so
 `ch'(φ_μ)=p_μ`. Prove the displayed Z equals `|H_n|⁻¹ch'(ω_λ)`;
 construct its graded induction product separately from fixed-degree
-convolution. The ch' isomorphism sends his averaging basis φ_μ to p_μ,
-and `|H_n|⁻¹ch'` is an isometry for Macdonald’s counting pairing
+convolution. Prove that `|H_n|⁻¹ch'` is an isometry for Macdonald’s counting pairing
 `Σ_g f(g)conj(h(g))`. For our probability pairing its squared norm is
 `(2n)!⟨f,f⟩_G`; keep this factor explicit. Never identify this induction
 product with ⋆. Prove rational spherical values and integral Z power-sum
@@ -168,11 +167,14 @@ SchurWeyl/SymmetricFunctions stable graded ring and power-sum basis.
 Using `⟨p_μ,p_ν⟩_2=δ_(μν)2^(ℓ(μ))z_μ`, prove
 `⟨Z_λ,Z_ρ⟩_2=δ_{λρ}(2n)!/dim S^(2λ)`.
 Prove dominance triangularity and the exact leading coefficient:
-`Z_λ=c_λ(2)m_λ+Σ_(μ<λ) z_(λμ)m_μ`,
+`Z_λ=c_λ(2)m_λ+Σ_(μ<λ) d_(λμ)m_μ`,
 `c_λ(2)=∏_(s∈λ)(2a(s)+l(s)+1)`. Use the matching characteristic and
-the dual complete/monomial bases; orthogonality and this full triangularity
-allow the supplied Jack uniqueness theorem. Compare with the unique
-Jack basis supplied by MacdonaldPolynomials §3.1 to prove
+the dual complete/monomial bases. Orthogonality and this triangularity
+determine `Z_λ/c_λ(2)` as `P_λ^(2)` by the triangular Gram–Schmidt
+argument, using positive definiteness at α=2 from MacdonaldPolynomials
+§3.1. Own the uniqueness argument here: induct on dominance, compare
+the lower coefficients with the already identified orthogonal P_μ, and
+use their nonzero norms. This proves
 
 `Z_λ=J_λ^(2)=∏_(s∈λ)(2a(s)+l(s)+1) P_λ^(2)`.
 

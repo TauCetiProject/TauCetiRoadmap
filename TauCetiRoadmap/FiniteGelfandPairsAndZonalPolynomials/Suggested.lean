@@ -10,9 +10,9 @@ field inversion criterion, the semisimple fixed-dimension criterion, and the
 matching pair and double-coset count. The matching Specht fixed-dimension target
 uses the native complex Specht representation and expresses even row lengths.
 
-The headline Z_λ = J_λ^(2) needs the stable ring of SchurWeyl §7.5
-and the Jack basis of MacdonaldPolynomials §3.1. Its finite/stable characteristic
-and basis comparisons are pending constructions. The finite-variable Frobenius characteristic
+Not statable at the pins: neither library has a Jack basis, so the headline
+Z_λ = J_λ^(2) requires the stable ring of SchurWeyl §7.5, the Jack basis
+of MacdonaldPolynomials §3.1 and the finite/stable characteristic comparison. The finite-variable Frobenius characteristic
 and Specht modules do exist; the fixed-dimension statement specifies the
 multiplicity-free decomposition of README §2.2 without an invented carrier.
 `sorry` marks unproved roadmap goals.
