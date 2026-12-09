@@ -140,10 +140,11 @@ injectivity does not prove this chosen collocation minor invertible, nor its
 strict contraction inequality. An affine enclosure cannot rename unrelated
 free coordinates as principal parameters.
 
-*Needs:* §§1.2–1.4,2.1,3.1–3.2; finite index arithmetic and exact gauge
-transport from ModularRepresentationCertificates §3.3. The separate scaled
-coordinate consumer and its minor checks belong to CertifiedModularFunctionComputation
-§3.5; they are not prerequisites of the key definition or uniqueness theorem.
+**Local integer-lift and diagonal-coordinate transport.** This local paragraph consumes §2.1 at a fixed positive strict width w with complex shifts; it does not require the unitary weight-zero hypotheses of shared-key injectivity. Write `F_j(τ)=exp(2πi r_jτ/w)h_j(q_w)` for the actual cusp monodromy. Replacing r_j by r_j+m_j gives `h'_j=q_w^(-m_j)h_j` and `a'_j(n)=a_j(n+m_j)`, preserving actual exponent and every explicit cutoff, including exponent zero.
+
+For diagonal monodromies M,M' with those exact eigenvalue exponents, a supplied constant map P with `PM=M'P` has zero entries across unequal eigenvalues. At each nonzero entry, exponential periodicity gives an integer `d_lj=r_j-s_l`. Finite summation and §2.1 coefficient uniqueness give `h'_l=Σ_j P_lj q_w^(d_lj)h_j` and `a'_l(n)=Σ_j P_lj a_j(n-d_lj)`, omitting zero entries. P need not be invertible; repeated eigenvalues may mix. This section owns the local transport theorem; no generator-extension theorem or numerical near-zero test is used.
+
+*Needs:* §§1.2–1.4, 2.1, 3.1–3.2; finite index arithmetic, complex exponential periodicity and the exact local gauge transport proved here. The separate scaled-coordinate consumer and its minor checks belong to CertifiedModularFunctionComputation §3.5; they are not prerequisites of the key definition or uniqueness theorem.
 
 **Checks.** Constants 0 and 1 have identical strictly negative parts and are
 separated by the actual-zero coordinate. In the trivial representation, λ=-1
@@ -269,3 +270,5 @@ Scope selected by Jin-Cheng Guu (@jcguu95), extending the original Sol 6.1-assis
 Finite-group native suppliers are [Compact/Finite](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Compact/Finite.lean) and [Compact/Unitarizable](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Compact/Unitarizable.lean). Their unitarization/averaging is native; the finite-image model, pullback and compatible-coordinate transport are the new adapters.
 
 The shared-key branch §2.2 consumes the existing §3.2 uniqueness theorem; it does not prove that theorem from collocation. Norm witnesses §1.4 and exact key extraction feed the affine-enclosure consumer, while actual existence and all-degree coefficient admissibility remain separate.
+
+Local dependency: §2.1 and finite coefficient arithmetic/exponential periodicity feed §2.2 local gauge transport. Generator-certificate roadmaps may consume this transport but are not prerequisites.
