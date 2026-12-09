@@ -5,16 +5,15 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Horn
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.Op
 public import Mathlib.AlgebraicTopology.SimplicialNerve
-public import Mathlib.CategoryTheory.Bicategory.Functor.StrictlyUnitary
 public import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic
-public import TauCeti.AlgebraicTopology.Quasicategory.CatInfty
-public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
+public import TauCeti.AlgebraicTopology.Quasicategory.Core
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Basic
+public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 
 /-!
 # Straightening and the classification of fibrations: suggested forms
@@ -23,24 +22,32 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRigh
 the declarations below are suggested forms for some of its main definitions and headline theorems, stated against
 Mathlib and Tau Ceti. Labels such as §3.2.2 refer to the README. Every proof is `sorry`.
 
-The definitions `QC`, `QCObj`, `QCObj.proj`, `duskinNerve`, `universalCoCartesian`, `Tw` and `opposition` are
-stated with `sorry` bodies: their constructions are targets of the README (§2.3.1, §2.5.3, Part
-InfinityCategoryFoundations §8.0, §4.3.1, §5.1.2, §5.2.6). `QC` is Kerodon's `N^hc(QCat)`, which is isomorphic to
+The definitions `QC` (§2.3.1), `spaces` (Part InfinityCategoryFoundations §1.1), `spaces.ι` (§2.3.4), `QCObj`
+(§2.5.3), `QCObj.proj` (§2.5.4), `duskinNerve` (Part InfinityCategoryFoundations §8.0), `universalCoCartesian`,
+`universalCoCartesianTotal` and `universalCoCartesian.proj` (§4.3.1), `transportWitnesses` (§3.8.1), `Tw` (§5.1.2),
+`Tw.lamMinus` and `Tw.lamPlus` (§5.1.3) and `opposition` (§5.2.6) are stated with `sorry` bodies: their
+constructions are targets of the README or of its suppliers. `QC` is Kerodon's `N^hc(QCat)`, which is isomorphic to
 Tau Ceti's `SSet.catInfty` by an isomorphism sending `C` to `Cᵒᵖ` (§2.0.1); it is not `SSet.catInfty` itself.
+Likewise `spaces` is Kerodon's `𝒮`, not Tau Ceti's `SSet.spaces`.
+
 Thin 2-simplices (Part InfinityCategoryFoundations §8.0), ∞-bicategories (§1.1.1) and the pith (§1.5.1) are
-prototyped here, with the Layer 1 headline §1.5.4.
+prototyped here, with the Layer 1 headlines §1.5.4 and §1.8.4. Equivalences of inner fibrations over a base (Part
+CartesianFibrations §1.7.1) are the same declaration as in the suggested file of Part CartesianFibrations; with them
+the file states covariant and contravariant transport representations (§3.5.1, §5.3.1), the contractibility of the
+space of transport witnesses (§3.9.3), the universality theorem and the classification of left and of cartesian
+fibrations (§3.9.7, §3.9.8, §5.3.3), the last three as existence and uniqueness up to isomorphism of transport
+representations, and the comparison `𝒬 ≃ QC` compatible with the universal fibrations (§4.9.3). In these statements
+small fibers (§4.1.1) replace essential smallness, and the base lies in `SSet.{u + 1}`.
 
 Not stated, because a carrier is absent from both Mathlib and Tau Ceti at the pins:
 * the homotopy coherent nerve in Kerodon's orientation and the conjugate of a simplicial category (Part
-  InfinityCategoryFoundations §1.0), which is why `QC` and `QCObj` have `sorry` bodies; this blocks the
-  ∞-bicategory `N^hc` of a simplicial category enriched in ∞-categories and its thin 2-simplices (§1.8.4, §1.8.6),
-  the coslice comparison (§2.1.9), the fibers of `V` and its enriched homotopy transport (§2.5.4, §2.5.7),
+  InfinityCategoryFoundations §1.0), which is why `QC`, `spaces` and `QCObj` have `sorry` bodies; this blocks the
+  coslice comparison (§2.1.9), the fibers of `V` and its enriched homotopy transport (§2.5.4, §2.5.7),
   rectification, Grothendieck's theorem and corepresentable functors (§3.9.10, §3.9.12, §3.9.14), and the
   properties of `σ` (§5.2.7, §5.2.8, §5.2.10), all of which refer to the ∞-category that a vertex of `QC` is;
-* equivalences of cocartesian fibrations over a base (Part CartesianFibrations §1.7), which blocks covariant and
-  contravariant transport representations (§3.5.1, §5.3.1), the universality theorem and the classification of
-  left and of cartesian fibrations (§3.9.3, §3.9.7, §3.9.8, §5.3.3), and the compatibility of `𝒬 ≃ QC` with the
-  universal fibrations (§4.9.3, of which only the existence of an equivalence is stated);
+* the morphism `μ` of `Hom_C(X, Z)` that a 2-simplex of `SimplicialNerve C` determines (Part
+  InfinityCategoryFoundations §1.0; Kerodon, Ex. 2.4.3.10, tag 00KX), which blocks the characterization of thin
+  2-simplices of a homotopy coherent nerve (§1.8.6);
 * the cocartesian model structure over a marked base as a term (Part CartesianFibrations Layer 4), on which the
   morphism classifiers of §4.4 rest, which blocks univalence (§4.6.2), directed univalence (§4.7.4) and the
   Grothendieck construction on homotopy categories (§4.7.1 to §4.7.3).
@@ -50,7 +57,7 @@ Not stated, because a carrier is absent from both Mathlib and Tau Ceti at the pi
 
 open CategoryTheory Simplicial Opposite
 
-universe u
+universe u v
 
 namespace TauCetiRoadmap.InfinityCategoryTheory.Straightening
 
@@ -114,6 +121,14 @@ def pith (C : SSet.{u}) : C.Subcomplex where
 /-- §1.5.4 (Kerodon, Prop. 5.4.5.6, tag 01XG): the pith of an ∞-bicategory is an ∞-category. -/
 instance (C : SSet.{u}) [IsInfinityBicategory C] : SSet.Quasicategory (pith C : SSet.{u}) := sorry
 
+/-- §1.8.4 (Kerodon, Thm 5.4.8.1, tag 01YL): the homotopy coherent nerve of a simplicial category whose morphism
+simplicial sets are ∞-categories is an ∞-bicategory. Mathlib's `SimplicialNerve C` is Kerodon's `N^hc(C^c)`, where
+the conjugate `C^c` has morphism simplicial sets `Hom_C(X, Y)ᵒᵖ` (Part InfinityCategoryFoundations §1.0). A
+simplicial set is an ∞-category exactly when its opposite is, so `C ↦ C^c` preserves the hypothesis, and this
+instance for all such `C` is equivalent to Kerodon's theorem for all such `C`. -/
+instance (C : Type u) [Category.{v} C] [SimplicialCategory C] [∀ a b : C, SSet.Quasicategory (a ⟶[SSet] b)] :
+    IsInfinityBicategory (SimplicialNerve C) := sorry
+
 /-! ## Layer 2 -/
 
 /-- The ∞-category of ∞-categories `QC = N^hc(QCat)` in Kerodon's orientation (§2.3.1). -/
@@ -121,6 +136,14 @@ noncomputable def QC : SSet.{u + 1} := sorry
 
 /-- §2.3.1 (Kerodon, Prop. 5.5.3.3, tag 020B). -/
 instance : SSet.Quasicategory QC.{u} := sorry
+
+/-- The ∞-category of spaces `𝒮 = N^hc(Kan)` in Kerodon's orientation (Part InfinityCategoryFoundations §1.1;
+Kerodon, Constr. 3.1.6.1, tag 00TZ). It is isomorphic to Tau Ceti's `SSet.spaces` by an isomorphism sending `X` to
+`Xᵒᵖ` (§2.0.1); it is not `SSet.spaces` itself. -/
+noncomputable def spaces : SSet.{u + 1} := sorry
+
+/-- The inclusion `𝒮 ⊆ QC` of the full subcategory spanned by the Kan complexes (§2.3.4). -/
+noncomputable def spaces.ι : spaces.{u} ⟶ QC.{u} := sorry
 
 /-- `QC_Obj`, the pith of the coslice of `𝐐𝐂` under `Δ[0]` (§2.5.3). -/
 noncomputable def QCObj : SSet.{u + 1} := sorry
@@ -145,12 +168,85 @@ noncomputable def elements.proj {C : SSet.{u + 1}} (F : C ⟶ QC.{u}) : elements
 instance elements.proj_coCartesianFibration {C : SSet.{u + 1}} (F : C ⟶ QC.{u}) :
     SSet.CoCartesianFibration (elements.proj F) := sorry
 
-/-! ## Layer 4 -/
+/-- Equivalences of inner fibrations over a base (Part CartesianFibrations §1.7.1; Kerodon, Def. 5.1.7.1, tag
+0281), the same declaration as the suggested `IsEquivalenceOverBase` of Part CartesianFibrations: a morphism `F`
+over `E` from `U` to `V` is an equivalence over `E` when it has a homotopy inverse `G` over `E`: the composites
+`F ≫ G` and `G ≫ F` are isomorphic to the identities as vertices of `Fun_{/E}(C, C)` and `Fun_{/E}(D, D)`
+(`SSet.ihomOver`). For cocartesian fibrations `U` and `V` these are the equivalences of cocartesian fibrations over
+`E` of §3.5.1. -/
+def IsEquivalenceOverBase {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) (F : C ⟶ D) (hF : F ≫ V = U) :
+    Prop :=
+  ∃ (G : D ⟶ C) (hG : G ≫ U = V),
+    (∃ e : SSet.Edge ((SSet.ihomOver.obj₀Equiv (p := U) (f := U)).symm ⟨F ≫ G, by rw [Category.assoc, hG, hF]⟩)
+        ((SSet.ihomOver.obj₀Equiv (p := U) (f := U)).symm ⟨𝟙 C, Category.id_comp U⟩), e.IsEquivalence) ∧
+    ∃ e : SSet.Edge ((SSet.ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨G ≫ F, by rw [Category.assoc, hF, hG]⟩)
+        ((SSet.ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨𝟙 D, Category.id_comp V⟩), e.IsEquivalence
 
-/-- A map has small fibers if the fibers over simplices are `u`-small (§4.1.1). -/
+/-- Covariant transport representations (§3.5.1; Kerodon, Def. 5.6.5.1, tag 028V): `F : C ⟶ QC` is a covariant
+transport representation of `U : E ⟶ C` when some `F̃ : E ⟶ QC_Obj` (`Ftilde`) with `F̃ ≫ V = U ≫ F` makes the
+induced map `E ⟶ ∫_C F` an equivalence over `C`. Kerodon defines this for a cocartesian fibration `U`; the
+condition makes sense for every map. -/
+def IsCovariantTransportRepresentation {E C : SSet.{u + 1}} (U : E ⟶ C) (F : C ⟶ QC.{u}) : Prop :=
+  ∃ (Ftilde : E ⟶ QCObj.{u}) (w : U ≫ F = Ftilde ≫ QCObj.proj),
+    IsEquivalenceOverBase U (elements.proj F) (Limits.pullback.lift U Ftilde w)
+      (Limits.pullback.lift_fst U Ftilde w)
+
+/-- A map has small fibers if the fibers over simplices are `u`-small (§4.1.1). In the statements of §3.9 and §5.3
+below it replaces Kerodon's essential smallness (Part InfinityCategoryFoundations §15.8, tag 047C), which it
+implies; by §4.9.1 every essentially small cocartesian fibration is equivalent over its base to one with small
+fibers. -/
 def HasSmallFibers {X A : SSet.{u + 1}} (p : X ⟶ A) : Prop :=
   ∀ (n : ℕ) (σ : A.obj (op (SimplexCategory.mk n))),
     Small.{u} {x : X.obj (op (SimplexCategory.mk n)) // p.app (op (SimplexCategory.mk n)) x = σ}
+
+/-- The simplicial set of transport witnesses `TW(E/C)` (§3.8.1; Kerodon, Notation 5.6.8.1, tag 02SA): its
+`n`-simplices are the pairs `(F, F̃)` witnessing `F : Δ[n] × C → QC` as a covariant transport representation of
+`id × U : Δ[n] × E → Δ[n] × C`. -/
+noncomputable def transportWitnesses {E C : SSet.{u + 1}} (U : E ⟶ C) : SSet.{u + 1} := sorry
+
+/-- §3.9.3 (Kerodon, Thm 5.6.8.3, tag 02SC): for a cocartesian fibration with small fibers, `TW(E/C)` is a
+contractible Kan complex, in the equivalent form that `TW(E/C) → Δ[0]` is a trivial Kan fibration. -/
+theorem transportWitnesses_rlp_monomorphisms {E C : SSet.{u + 1}} (U : E ⟶ C) [SSet.CoCartesianFibration U]
+    (hU : HasSmallFibers U) :
+    (MorphismProperty.monomorphisms SSet.{u + 1}).rlp (Limits.terminal.from (transportWitnesses U)) := by
+  sorry
+
+/-- §3.9.7, existence (Kerodon, Thm 5.6.0.2, tag 028K; Rem. 5.6.0.4, tag 028M): every cocartesian fibration with
+small fibers has a covariant transport representation. -/
+theorem exists_isCovariantTransportRepresentation {E C : SSet.{u + 1}} (U : E ⟶ C)
+    [SSet.CoCartesianFibration U] (hU : HasSmallFibers U) :
+    ∃ F : C ⟶ QC.{u}, IsCovariantTransportRepresentation U F := by
+  sorry
+
+/-- §3.9.7, uniqueness (Kerodon, Thm 5.6.0.2, tag 028K; Cor. 5.6.5.15, tag 0296): two covariant transport
+representations of a cocartesian fibration are isomorphic objects of `Fun(C, QC)`, that is, joined by an
+equivalence of `(ihom C).obj QC`. With the existence statement, this is the universality theorem in the form of
+Kerodon, Rem. 5.6.0.4, tag 028M: `V : QC_Obj → QC` is universal among cocartesian fibrations with small fibers. -/
+theorem IsCovariantTransportRepresentation.exists_isEquivalence {E C : SSet.{u + 1}} (U : E ⟶ C)
+    [SSet.CoCartesianFibration U] {F₀ F₁ : C ⟶ QC.{u}} (h₀ : IsCovariantTransportRepresentation U F₀)
+    (h₁ : IsCovariantTransportRepresentation U F₁) :
+    ∃ e : SSet.Edge ((SSet.ihomObj₀Equiv C QC.{u}).symm F₀) ((SSet.ihomObj₀Equiv C QC.{u}).symm F₁),
+      e.IsEquivalence := by
+  sorry
+
+/-- §3.9.8, existence (Kerodon, Cor. 5.6.0.6, tag 028T): every left fibration with small fibers has a covariant
+transport representation with values in `𝒮`. -/
+theorem exists_isCovariantTransportRepresentation_spaces {E C : SSet.{u + 1}} (U : E ⟶ C)
+    [SSet.LeftFibration U] (hU : HasSmallFibers U) :
+    ∃ F : C ⟶ spaces.{u}, IsCovariantTransportRepresentation U (F ≫ spaces.ι) := by
+  sorry
+
+/-- §3.9.8, uniqueness (Kerodon, Cor. 5.6.0.6, tag 028T): two covariant transport representations of a left
+fibration with values in `𝒮` are isomorphic objects of `Fun(C, 𝒮)`. -/
+theorem IsCovariantTransportRepresentation.exists_isEquivalence_spaces {E C : SSet.{u + 1}} (U : E ⟶ C)
+    [SSet.LeftFibration U] {F₀ F₁ : C ⟶ spaces.{u}}
+    (h₀ : IsCovariantTransportRepresentation U (F₀ ≫ spaces.ι))
+    (h₁ : IsCovariantTransportRepresentation U (F₁ ≫ spaces.ι)) :
+    ∃ e : SSet.Edge ((SSet.ihomObj₀Equiv C spaces.{u}).symm F₀) ((SSet.ihomObj₀Equiv C spaces.{u}).symm F₁),
+      e.IsEquivalence := by
+  sorry
+
+/-! ## Layer 4 -/
 
 /-- The simplicial set `𝒬` of small cocartesian fibrations (§4.3.1; Cisinski–Nguyen, Def. 3.3). -/
 noncomputable def universalCoCartesian : SSet.{u + 1} := sorry
@@ -179,11 +275,20 @@ theorem exists_isPullback_universalCoCartesian {X A : SSet.{u + 1}} (p : X ⟶ A
       IsPullback t p universalCoCartesian.proj F := by
   sorry
 
-/-- §4.9.3, in the form: `𝒬` and `QC` are equivalent ∞-categories. The README also states that the
-equivalence carries the universal fibrations to each other. -/
-theorem exists_isCategoricalEquivalence_universalCoCartesian_QC :
-    ∃ f : (⟨universalCoCartesian.{u}, inferInstance⟩ : SSet.QCat.{u + 1}) ⟶ ⟨QC.{u}, inferInstance⟩,
-      SSet.QCat.IsCategoricalEquivalence f := by
+/-- §4.9.3: there are mutually inverse equivalences of ∞-categories `Ψ : 𝒬 → QC` and `Φ : QC → 𝒬` (Cisinski–Nguyen,
+Rem. 8.14, for `𝒬 ≃ QC`), that is, `Φ ≫ Ψ` and `Ψ ≫ Φ` are isomorphic to the identities in `Fun(QC, QC)` and
+`Fun(𝒬, 𝒬)`, under which the universal cocartesian fibrations correspond: `Ψ^*QC_Obj` is equivalent to `𝒬_•` over
+`𝒬` (`Ψ` is a covariant transport representation of `q_univ`), and `Φ^*𝒬_• ≅ QC_Obj` over `QC`. -/
+theorem exists_equivalence_universalCoCartesian_QC :
+    ∃ (Ψ : universalCoCartesian.{u} ⟶ QC.{u}) (Φ : QC.{u} ⟶ universalCoCartesian.{u})
+      (t : QCObj.{u} ⟶ universalCoCartesianTotal.{u}),
+      IsCovariantTransportRepresentation universalCoCartesian.proj Ψ ∧
+      IsPullback t QCObj.proj universalCoCartesian.proj Φ ∧
+      (∃ e : SSet.Edge ((SSet.ihomObj₀Equiv QC.{u} QC.{u}).symm (Φ ≫ Ψ))
+          ((SSet.ihomObj₀Equiv QC.{u} QC.{u}).symm (𝟙 QC.{u})), e.IsEquivalence) ∧
+      ∃ e : SSet.Edge ((SSet.ihomObj₀Equiv universalCoCartesian.{u} universalCoCartesian.{u}).symm (Ψ ≫ Φ))
+          ((SSet.ihomObj₀Equiv universalCoCartesian.{u} universalCoCartesian.{u}).symm
+            (𝟙 universalCoCartesian.{u})), e.IsEquivalence := by
   sorry
 
 /-! ## Layer 5 -/
@@ -223,5 +328,27 @@ theorem Tw.lamMinus_rlp_monomorphisms (C : SSet.{u}) [SSet.KanComplex C] :
 
 /-- The opposition functor `σ : QC → QC` (§5.2.6; Kerodon, Constr. 8.6.7.6, tag 04FE). -/
 noncomputable def opposition : QC.{u} ⟶ QC.{u} := sorry
+
+/-- Contravariant transport representations (§5.3.1; Kerodon, Def. 8.6.8.1, tag 019V; Rem. 8.6.8.7, tag 05WK):
+`F : Cᵒᵖ ⟶ QC` is a contravariant transport representation of `U : E ⟶ C` when `F ≫ σ` is a covariant
+transport representation of `Uᵒᵖ : Eᵒᵖ ⟶ Cᵒᵖ`. -/
+def IsContravariantTransportRepresentation {E C : SSet.{u + 1}} (U : E ⟶ C) (F : C.op ⟶ QC.{u}) : Prop :=
+  IsCovariantTransportRepresentation (SSet.opFunctor.map U) (F ≫ opposition)
+
+/-- §5.3.3, existence (Kerodon, Prop. 8.6.8.3, tag 05WF): every cartesian fibration with small fibers has a
+contravariant transport representation. -/
+theorem exists_isContravariantTransportRepresentation {E C : SSet.{u + 1}} (U : E ⟶ C)
+    [SSet.CartesianFibration U] (hU : HasSmallFibers U) :
+    ∃ F : C.op ⟶ QC.{u}, IsContravariantTransportRepresentation U F := by
+  sorry
+
+/-- §5.3.3, uniqueness (Kerodon, Prop. 8.6.8.3, tag 05WF): two contravariant transport representations of a
+cartesian fibration are isomorphic objects of `Fun(Cᵒᵖ, QC)`. -/
+theorem IsContravariantTransportRepresentation.exists_isEquivalence {E C : SSet.{u + 1}} (U : E ⟶ C)
+    [SSet.CartesianFibration U] {F₀ F₁ : C.op ⟶ QC.{u}} (h₀ : IsContravariantTransportRepresentation U F₀)
+    (h₁ : IsContravariantTransportRepresentation U F₁) :
+    ∃ e : SSet.Edge ((SSet.ihomObj₀Equiv C.op QC.{u}).symm F₀) ((SSet.ihomObj₀Equiv C.op QC.{u}).symm F₁),
+      e.IsEquivalence := by
+  sorry
 
 end TauCetiRoadmap.InfinityCategoryTheory.Straightening

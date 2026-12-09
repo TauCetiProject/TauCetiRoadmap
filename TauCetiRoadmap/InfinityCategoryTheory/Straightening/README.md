@@ -3,8 +3,9 @@
 **Summary.** This roadmap is Part Straightening of the InfinityCategoryTheory family. It builds the ∞-category
 `QC` of ∞-categories with its universal cocartesian fibration, classifies cocartesian and cartesian fibrations
 of simplicial sets by functors into `QC`, and constructs the universal cocartesian fibration by a second,
-tautological route. It follows Kerodon §5.4, §5.5, §5.6, §8.1.1 and §8.6.7, and the paper of Cisinski and Nguyen
-on the universal cocartesian fibration.
+tautological route. It follows Kerodon §5.4 to §5.6; from Kerodon chapter 8, Construction 8.1.0.1, §8.1.1,
+Prop. 8.1.2.1, Cor. 8.1.2.3, §8.6.7 through Prop. 8.6.7.11 and the statements of §8.6.8; and, for the universal
+cocartesian fibration, the paper of Cisinski and Nguyen with Cisinski's book (§5.2, §5.3).
 
 - **∞-bicategories (Layer 1; Kerodon §5.4).** Thin 2-simplices, ∞-bicategories, interior fibrations, slices, the
   local thinness criterion, the pith, the four-out-of-five property, functors of ∞-bicategories, homotopy coherent
@@ -20,8 +21,8 @@ on the universal cocartesian fibration.
 - **The universal cocartesian fibration (Layer 4; Cisinski–Nguyen §2–§7, Cisinski §5.2–§5.3).** The simplicial
   set `𝒬` of small cocartesian fibrations, univalence, the Grothendieck construction on homotopy categories,
   directed univalence, the universal left fibration, and the equivalence `𝒬 ≃ QC`.
-- **Twisted arrows, the opposition functor and contravariant transport (Layer 5; Kerodon §8.1.1, §8.6.7).** The
-  twisted arrow construction, the opposition functor `σ : QC → QC`, contravariant transport representations and
+- **Twisted arrows, the opposition functor and contravariant transport (Layer 5; Kerodon §8.1, §8.6.7, §8.6.8).**
+  The twisted arrow construction, the opposition functor `σ : QC → QC`, contravariant transport representations and
   the classification of cartesian fibrations.
 
 **Headline theorems.**
@@ -42,8 +43,8 @@ on the universal cocartesian fibration.
   Cor. 5.6.5.21, tag 01SU; Cor. 5.6.5.18, tag 0387): §3.9.12, §3.9.10. Existence and uniqueness of corepresentable
   functors (Thm 5.6.6.13, tag 038J): §3.9.14.
 - `𝒬` is an ∞-category and `q_univ : 𝒬_• → 𝒬` is a universal cocartesian fibration with small fibers, strictly:
-  every cocartesian fibration with small fibers is a pullback of it (Cisinski–Nguyen, Thm 3.8, Prop. 3.5): §4.3.2,
-  §4.3.3. Univalence and directed univalence (Thm 6.3, Thm 7.6): §4.6.2, §4.7.4.
+  every cocartesian fibration with small fibers is a pullback of it (Cisinski–Nguyen, Thm 3.8, Prop. 3.5, 3.4):
+  §4.3.2, §4.3.3. Univalence and directed univalence (Thm 6.3, Thm 7.6): §4.6.2, §4.7.4.
 - The Grothendieck construction `h Fun(A, 𝒬) → hcoCart(A)` is an equivalence of `hKan`-enriched categories,
   natural in `A` (Cisinski–Nguyen, Prop. 7.2, Cor. 7.3): §4.7.1 to §4.7.3. `𝒬 ≃ QC`, compatibly with the universal
   fibrations: §4.9.3.
@@ -182,7 +183,7 @@ Paths are relative to the Mathlib repository at the pin.
   `Shrink`. **Check:** the simplicial natural transformations `F ⟶ G` are `GradedNatTrans (𝟙_ (Center SSet)) F G`,
   named `CenterUnitGradedNatTrans SSet F G` by EnrichedCategories §1.1.1;
   Mathlib's `EnrichedNatTrans F G` is a natural transformation `F.forget ⟶ G.forget` of the underlying ordinary
-  functors, natural only on vertices of the morphism simplicial sets, and is not used.
+  functors, natural only on vertices of the morphism simplicial sets.
 
 ### From Tau Ceti
 
@@ -263,7 +264,7 @@ the statement with that label in it.
   particular §6.1 (tag 01GU), §6.2 (tag 015A), §6.3 (tags 01QH, 022N, 022V, 022W), §6.5 (tag 0154); §7.2 (tag
   0165), §7.3, §7.5 (tag 0183), §7.6 (tags 018F, 018K, 018N, 01C1).
 - Part InfinityCategoryFoundations §8.0: the Duskin nerve and thin 2-simplices (tags 009U, 009W, 009X, 009Z,
-  00A2, 00A3, 00A6, 00A7, 00A8, 00AC, 00AD, 00AE, 00AF, 00AG). §8.1 (tag 01EW), §8.2 (tags 019F, 019K), §8.3 (tags
+  00A2, 00A3, 00A6, 00A7, 00A8, 00AC, 00AD, 00AE, 00AF, 00AG). §8.2 (tags 019F, 019K, 01EW), §8.3 (tags
   01D0, 01EZ, 01NV), §8.4 (tag 01DK), §8.5 (tags 01F3, 01NX, 02BY).
 - Part InfinityCategoryFoundations Layers 9 to 15: Layer 9; Layer 10, in particular §10.1 (tags 01DR, 01DY, 01HA),
   §10.5, §10.6 (tags 01FV, 01G1, 01G2); Layer 11 (with §11.5: Cisinski, Thm 5.2.14, Prop. 5.3.1); Layer 12, in
@@ -506,16 +507,15 @@ filled by Joyal's theorem on outer horns (Tau Ceti `SSet.Quasicategory.hornFilli
 
 **1.1.3.** Prove that the Duskin nerve of a bicategory is an ∞-bicategory (Kerodon, Prop. 5.4.1.5, tag 01WD). For
 every bicategory B, the simplicial set N^D(B) is an ∞-bicategory. The route: (1) the horn (f, g) is filled by the
-identity 2-morphism of f ≫ g, which is thin by Part InfinityCategoryFoundations §8.0 (tag 00AF); (2) is the second
-clause of Part InfinityCategoryFoundations §8.0 (tag 00AF). For (4): if n ≥ 5 use Part InfinityCategoryFoundations
-§8.0 (tag 00A3); if n = 3, the hypothesis says that f₂₃ = 𝟙 and μ₀₂₃ is a unitor, and the equation of Part
-InfinityCategoryFoundations §8.0 (tag 00A2) has a unique solution μ₀₁₂ because μ₀₂₃ is invertible and whiskering
-with an identity 1-morphism is an equivalence of categories; if n = 4, the equation for the missing face {0 < 1 < 2
-< 3} follows from the four equations carried by the horn, the pentagon identity, the invertibility of μ₀₃₄ and the
-faithfulness of whiskering with the identity f₃₄. (3) follows by applying (4) to Bᵒᵖ and Part
-InfinityCategoryFoundations §8.0 (tag 009U).
+identity 2-morphism of f ≫ g, which is thin by Part InfinityCategoryFoundations §8.0 (tag 00AF); (2) is §1.0.1 (tag
+00AH). For (4): if n ≥ 5 use Part InfinityCategoryFoundations §8.0 (tag 00A3); if n = 3, the hypothesis says that
+f₂₃ = 𝟙 and μ₀₂₃ is a unitor, and the equation of Part InfinityCategoryFoundations §8.0 (tag 00A2) has a unique
+solution μ₀₁₂ because μ₀₂₃ is invertible and whiskering with an identity 1-morphism is an equivalence of categories;
+if n = 4, the equation for the missing face {0 < 1 < 2 < 3} follows from the four equations carried by the horn, the
+pentagon identity, the invertibility of μ₀₃₄ and the faithfulness of whiskering with the identity f₃₄. (3) follows
+by applying (4) to Bᵒᵖ with N^D(Bᵒᵖ) ≅ N^D(B)ᵒᵖ (Part InfinityCategoryFoundations §8.0, tag 009X).
 
-*Needs:* §1.1.1; Part InfinityCategoryFoundations §8.0 (tags 009U, 00A2, 00A3, 00AF).
+*Needs:* §1.0.1, §1.1.1; Part InfinityCategoryFoundations §8.0 (tags 009U, 009X, 00A2, 00A3, 00AF).
 
 ### 1.2 Interior Fibrations
 
@@ -2400,7 +2400,7 @@ the pointwise criterion applies (Part InfinityCategoryFoundations §8.4, tag 01D
 product along an isofibration).
 
 *Needs:* §3.5.2, §3.5.9, §3.8.1; Part CartesianFibrations §1.1 (tag 01TB), §1.2 (tag 01TS), §1.4 (tag 01UG), §2.5
-(tag 019U), §2.8 (tag 02RR); Part InfinityCategoryFoundations §8.1 (tag 01EW), §8.2, §8.3, §8.4 (tag 01DK), §8.5
+(tag 019U), §2.8 (tag 02RR); Part InfinityCategoryFoundations §8.2 (tag 01EW), §8.3, §8.4 (tag 01DK), §8.5
 (tag 01F3).
 
 **3.8.4.** Prove (Kerodon, Lemma 5.6.8.10, tag 02SK): let `U : E → C` be a cocartesian fibration of simplicial
@@ -3165,7 +3165,8 @@ allowed in §3.9.
 
 **4.9.3.** Prove that `Ψ` and `Φ` are mutually inverse equivalences of ∞-categories, under which the universal
 cocartesian fibrations correspond: `Ψ^*QC_Obj` is equivalent to `𝒬_•` over `𝒬` and `Φ^*𝒬_• ≅ QC_Obj` over `QC`
-(Cisinski–Nguyen, Rem. 8.14). The route: for every simplicial set `K` in `SSet.{u+1}`, `π₀(Fun(K, 𝒬)^≃)` and
+(Cisinski–Nguyen, Rem. 8.14, for the equivalence `𝒬 ≃ QC`; the correspondence of the universal fibrations is
+proved here from its *Needs:* items). The route: for every simplicial set `K` in `SSet.{u+1}`, `π₀(Fun(K, 𝒬)^≃)` and
 `π₀(Fun(K, QC)^≃)` are both in bijection with the set of equivalence classes of cocartesian fibrations over `K`
 with small fibers (§4.6.4; §3.9, tag 028K, with §4.9.1); since `Ψ^*QC_Obj = ∫_𝒬 Ψ` is equivalent to `𝒬_•` and
 `Φ^*𝒬_• ≅ QC_Obj`, composition with `Ψ`, respectively `Φ`, corresponds to the identity of that set; taking `K = QC`
@@ -3746,7 +3747,7 @@ used in the layer itself.
   Advanced Mathematics 180, Cambridge University Press, 2019. §5.2 and §5.3 (the universal left fibration,
   Def. 5.2.3 through Rem. 5.3.22); Thm 5.4.5.
 - **Cisinski–Nguyen.** Denis-Charles Cisinski and Hoang Kim Nguyen, *The universal coCartesian fibration*,
-  arXiv:2210.08945. §1 to §7.
+  arXiv:2210.08945. §1 to §7; Thm 8.13, Rem. 8.14 and Thm 8.16.
 - **Nguyen.** Hoang Kim Nguyen, *Covariant & contravariant homotopy theories*, arXiv:1908.06879 (Thm 4.29,
   Lemma 4.33, Thm 4.45), and *A note on coCartesian fibrations*, arXiv:2210.07753, both through Part
   CartesianFibrations Layer 4.

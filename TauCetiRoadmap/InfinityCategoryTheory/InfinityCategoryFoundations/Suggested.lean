@@ -6,10 +6,14 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
+public import Mathlib.AlgebraicTopology.Quasicategory.InnerFibration
 public import Mathlib.AlgebraicTopology.Quasicategory.StrictBicategory
+public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Basic
+public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct
 public import Mathlib.AlgebraicTopology.SimplicialSet.CoherentIso
 public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplices
 public import Mathlib.CategoryTheory.Limits.Comma
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackObjObj
 public import Mathlib.SetTheory.Cardinal.HasCardinalLT
 public import Mathlib.SetTheory.Cardinal.Regular
@@ -20,6 +24,7 @@ public import TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful
 public import TauCeti.AlgebraicTopology.Quasicategory.MappingSpace.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.TerminalVertex
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRight.Basic
+public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
@@ -42,18 +47,27 @@ declarations of the same short name in the namespace of this file.
 
 Left properness of the Joyal structure is stated in elementary form
 (`categoricalEquivalences_of_isPushout`), and the pushout-product property in the form of
-`Functor.PushoutObjObj`. Not stated here, because the objects they mention are themselves targets of the
-roadmap or of the ModelCategoryTheory family and have no declaration in the libraries: `Path[S]` and the
-homotopy coherent nerve in Kerodon's orientation with the adjunction `Path ⊣ N^hc` (README §1.0), `hKan`
-with its cartesian monoidal structure (§1.1.11), homotopy pullback and pushout squares (Layer 2),
-connective morphisms and Postnikov towers (Layer 3), the simplicial category of topological spaces
-(Layer 4), the Duskin nerve (§8.0), the statements "combinatorial", "Quillen adjunction", "Quillen
-equivalence" and "monoidal model category" (MonoidalModelCategories) for the Joyal, covariant and
-contravariant structures (Layers 9, 11, 14), categorical pullback and pushout squares (Layer 10), blunt
-joins, oriented fiber products and the `hKan`-enriched homotopy category (Layer 12), `n`-categories and
-homotopy `n`-categories (Layer 13), the classes of contravariant equivalences and of final maps
-(Layer 11, whose definitions go through the cylinder calculus of ModelCategoryTheory), and with them the
-weak equivalences, left properness and uniqueness clauses of §11.1.4 and §11.1.5.
+`Functor.PushoutObjObj`. Joyal's theorem (README §9.3.1) is stated against the explicit generating set
+`categoricalAnodyneGenerators` of README §9.2.4, whose right lifting class is that of its saturation.
+Exponentiation for isofibrations (README §8.5.3) is stated in the form of `Functor.PullbackObjObj`, as
+Mathlib's `SSet.innerFibration_pullbackObjObjπ`. For the canonical factorization (README §14.7.2) the
+file prototypes `n`-full functors (`IsNFull`, README §14.2.2), `n`-faithful functors (`IsNFaithful`,
+README §14.3.6, through the characterization of its first API clause) and categorically `n`-connective
+functors (`IsCategoricallyConnective`, README §14.5.1). The implication (1) ⇒ (2) of README §14.4.2 is
+Tau Ceti's `SSet.QCat.IsCategoricalEquivalence.isFullyFaithful` and
+`SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`, and is not restated. Not stated here, because
+the objects they mention are themselves targets of the roadmap or of the ModelCategoryTheory family and
+have no declaration in the libraries: `Path[S]` and the homotopy coherent nerve in Kerodon's orientation
+with the adjunction `Path ⊣ N^hc` (README §1.0), `hKan` with its cartesian monoidal structure (§1.1.11),
+homotopy pullback and pushout squares (Layer 2), connective morphisms and Postnikov towers (Layer 3), the
+simplicial category of topological spaces (Layer 4), the Duskin nerve (§8.0), the statements
+"combinatorial", "Quillen adjunction", "Quillen equivalence" and "monoidal model category"
+(MonoidalModelCategories) for the Joyal, covariant and contravariant structures (Layers 9, 11, 14),
+categorical pullback and pushout squares (Layer 10), blunt joins, oriented fiber products and the
+`hKan`-enriched homotopy category (Layer 12), `n`-categories and homotopy `n`-categories (Layer 13), the
+classes of contravariant equivalences and of final maps (Layer 11, whose definitions go through the
+cylinder calculus of ModelCategoryTheory), and with them the weak equivalences, left properness and
+uniqueness clauses of §11.1.4 and §11.1.5.
 -/
 
 @[expose] public section
@@ -82,7 +96,36 @@ theorem rlp_monomorphisms_of_fibration_of_isWeakHomotopyEquivalence {X S : SSet.
     (MorphismProperty.monomorphisms SSet.{u}).rlp f := by
   sorry
 
+/-- README §1.3.13 (Kerodon, Prop. 3.3.7.1, tag 00ZN; Cor. 3.3.7.5, tag 0105): for a square of Kan
+fibrations whose base map `v` is a weak homotopy equivalence, `u` is a weak homotopy equivalence if and
+only if every map of fibers is one. The map of fibers `g` is the unique map with `g ≫ ι = ι ≫ u`; fibers
+of Kan fibrations are Kan complexes, so a weak homotopy equivalence between them is a homotopy
+equivalence. -/
+theorem isWeakHomotopyEquivalence_iff_fiber {X X' S S' : SSet.{u}} {u : X ⟶ X'} {v : S ⟶ S'}
+    {f : X ⟶ S} {f' : X' ⟶ S'} (hf : SSet.modelCategoryQuillen.J.rlp f)
+    (hf' : SSet.modelCategoryQuillen.J.rlp f') (w : u ≫ f' = f ≫ v) [SSet.IsWeakHomotopyEquivalence v] :
+    SSet.IsWeakHomotopyEquivalence u ↔
+      ∀ (s : S _⦋0⦌) (g : (SSet.fiber f s : SSet.{u}) ⟶ (SSet.fiber f' (v.app _ s) : SSet.{u})),
+        g ≫ (SSet.fiber f' (v.app _ s)).ι = (SSet.fiber f s).ι ≫ u →
+          SSet.IsWeakHomotopyEquivalence g := by
+  sorry
+
+/-- README §1.3.16 (Kerodon, Thm 3.3.8.1, tag 00ZS): a Kan fibration over `S` is the base change of a Kan
+fibration over `S'` along an anodyne morphism `g : S ⟶ S'`. -/
+theorem exists_isPullback_of_anodyneExtensions {X S S' : SSet.{u}} (f : X ⟶ S) (g : S ⟶ S')
+    (hf : SSet.modelCategoryQuillen.J.rlp f) (hg : SSet.anodyneExtensions g) :
+    ∃ (X' : SSet.{u}) (f' : X' ⟶ S') (g' : X ⟶ X'),
+      SSet.modelCategoryQuillen.J.rlp f' ∧ IsPullback g' f f' g := by
+  sorry
+
 /-! ## Layers 8–9 -/
+
+/-- README §8.5.3 (Kerodon, Prop. 4.4.5.1, tag 01F1): for an isofibration `p` of ∞-categories and a
+monomorphism `i : A ⟶ B`, the map `Fun(B, C) ⟶ Fun(A, C) ×_{Fun(A, D)} Fun(B, D)` is an isofibration. -/
+theorem categoricalFibration_pullbackObjObjπ {A B C D : SSet.{u}} {i : A ⟶ B} {p : C ⟶ D} [Mono i]
+    [SSet.Quasicategory D] [SSet.CategoricalFibration p]
+    (sq : MonoidalClosed.internalHom.PullbackObjObj i p) : SSet.CategoricalFibration sq.π := by
+  sorry
 
 /-- README §8.2.4 (Kerodon, Def. 4.4.2.7, tag 019G): conservative maps. -/
 def IsConservative {X Y : SSet.{u}} (F : X ⟶ Y) : Prop :=
@@ -115,6 +158,22 @@ theorem joyalModelCategory_weakEquivalences :
 /-- README §9.4.3 (a). -/
 theorem joyalModelCategory_fibrations :
     @fibrations SSet.{u} _ joyalModelCategory.categoryWithFibrations = isofibrations := by
+  sorry
+
+/-- README §9.2.4 (Cisinski, Rem. 3.3.4): the generating set of the categorical anodyne extensions, the
+inner horn inclusions together with the maps `({ε} → J) □ (∂Δ[n] → Δ[n])`, `J = SSet.coherentIso`,
+`ε = 0, 1`. -/
+def categoricalAnodyneGenerators : MorphismProperty SSet.{u} :=
+  SSet.innerHornInclusions ⊔ fun _ _ f ↦
+    ∃ (n : ℕ) (ε : SSet.coherentIso.{u} _⦋0⦌) (_ : ε = SSet.coherentIso.x₀ ∨ ε = SSet.coherentIso.x₁)
+      (sq : (curriedTensor SSet.{u}).PushoutObjObj (SSet.yonedaEquiv.symm ε) ∂Δ[n].ι),
+      Nonempty (Arrow.mk f ≅ Arrow.mk sq.ι)
+
+/-- README §9.3.1, (a) ⇔ (c), Joyal's theorem (Cisinski, Thm 3.5.11): a map to an ∞-category has the
+right lifting property against the categorical anodyne extensions if and only if it is an isofibration.
+The right lifting class of `categoricalAnodyneGenerators` is that of its saturation (README §9.2.4). -/
+theorem rlp_categoricalAnodyneGenerators_iff {X Y : SSet.{u}} [SSet.Quasicategory Y] (p : X ⟶ Y) :
+    categoricalAnodyneGenerators.rlp p ↔ SSet.CategoricalFibration p := by
   sorry
 
 /-- README §9.4.4 (b) (Kerodon, Prop. 4.5.6.1, tag 01FR; HTT, Cor. 2.4.6.5). -/
@@ -200,27 +259,56 @@ theorem covariantModelCategory_isFibrant_iff {A : SSet.{u}} (X : Over A) :
       SSet.LeftFibration X.hom := by
   sorry
 
-/-- README §11.5.6 (Cisinski, Cor. 5.3.3). -/
+/-- README §11.5.6 (the dual of Cisinski, Cor. 5.3.3, which treats right fibrations). -/
 theorem isofibrations_of_leftFibration {X Y : SSet.{u}} (p : X ⟶ Y) [SSet.LeftFibration p] :
     isofibrations p := by
   sorry
 
 /-! ## Layers 14–15 -/
 
-/-- README §14.1.1 (Kerodon, Def. 4.8.1.1): essentially surjective functors. -/
+/-- README §14.1.1 (Kerodon, Def. 4.8.1.1, tag 01JQ): essentially surjective functors. -/
 def IsEssentiallySurjective {C D : SSet.{u}} (F : C ⟶ D) : Prop :=
   ∀ d : D _⦋0⦌, ∃ (c : C _⦋0⦌) (e : SSet.Edge (F.app _ c) d), e.IsEquivalence
 
-/-- README §14.4.2, (2) ⇒ (1) (Kerodon, Thm 4.8.4.1, tag 01JX). -/
+/-- README §14.4.2, (2) ⇒ (1) (Kerodon, Thm 4.8.4.1, tag 01JX). The converse is Tau Ceti's
+`SSet.QCat.IsCategoricalEquivalence.isFullyFaithful` and
+`SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`. -/
 theorem isCategoricalEquivalence_of_isFullyFaithful_of_isEssentiallySurjective {X Y : SSet.QCat.{u}}
     (f : X ⟶ Y) [SSet.IsFullyFaithful f.hom] (hf : IsEssentiallySurjective f.hom) :
     SSet.QCat.IsCategoricalEquivalence f := by
   sorry
 
-/-- README §14.4.2, (1) ⇒ (2) (Kerodon, Thm 4.8.4.1, tag 01JX); full faithfulness is Tau Ceti's
-`SSet.QCat.IsCategoricalEquivalence.isFullyFaithful`. -/
-theorem isEssentiallySurjective_of_isCategoricalEquivalence {X Y : SSet.QCat.{u}} (f : X ⟶ Y)
-    (hf : SSet.QCat.IsCategoricalEquivalence f) : IsEssentiallySurjective f.hom := by
+/-- README §14.2.2 (Kerodon, Def. 4.8.2.7, tag 05A5): `n`-full functors. `F` is `0`-full if it is
+essentially surjective, `1`-full if every map of morphism spaces is surjective on `π₀`, and
+`(m + 2)`-full if every map of morphism spaces `F_{a,b}` is injective on `π_m` and surjective on
+`π_(m + 1)` at every base point `u`. -/
+def IsNFull (n : ℕ) {C D : SSet.{u}} (F : C ⟶ D) : Prop :=
+  match n with
+  | 0 => IsEssentiallySurjective F
+  | 1 => ∀ a b : C _⦋0⦌, Function.Surjective (SSet.mapπ₀ (SSet.mappingSpace.map a b F))
+  | m + 2 => ∀ (a b : C _⦋0⦌) (u : (C.mappingSpace a b : SSet.{u}) _⦋0⦌),
+      Function.Injective
+          (SSet.KanComplex.π.map (n := m) (x := u) (SSet.mappingSpace.map a b F) rfl) ∧
+        Function.Surjective
+          (SSet.KanComplex.π.map (n := m + 1) (x := u) (SSet.mappingSpace.map a b F) rfl)
+
+/-- README §14.3.6 (Kerodon, Def. 4.8.3.12, tag 05AX; Variant 4.8.3.15, tag 06SD): `n`-faithful functors,
+in the form of the first API clause of README §14.3.6 (Kerodon, Rem. 4.8.3.16, tag 06SE): `F` is `m`-full
+for every natural number `m > n`. -/
+def IsNFaithful (n : ℤ) {C D : SSet.{u}} (F : C ⟶ D) : Prop :=
+  ∀ m : ℕ, n < m → IsNFull m F
+
+/-- README §14.5.1 (Kerodon, Def. 4.8.5.1, tag 05BZ): categorically `n`-connective functors, those that
+are `m`-full for every `0 ≤ m ≤ n`. -/
+def IsCategoricallyConnective (n : ℤ) {C D : SSet.{u}} (F : C ⟶ D) : Prop :=
+  ∀ m : ℕ, (m : ℤ) ≤ n → IsNFull m F
+
+/-- README §14.7.2 (Kerodon, Thm 4.8.7.3, tag 05CS): every functor of ∞-categories factors as a
+categorically `n`-connective functor followed by an `n`-faithful functor. -/
+theorem exists_isCategoricallyConnective_isNFaithful (n : ℤ) {C D : SSet.{u}} [SSet.Quasicategory C]
+    [SSet.Quasicategory D] (F : C ⟶ D) :
+    ∃ (D' : SSet.{u}) (_ : SSet.Quasicategory D') (G : C ⟶ D') (H : D' ⟶ D),
+      G ≫ H = F ∧ IsCategoricallyConnective n G ∧ IsNFaithful n H := by
   sorry
 
 /-- README §15.5.1 (Kerodon, Def. 4.9.5.1, tag 03SJ): essentially `κ`-small simplicial sets, for an

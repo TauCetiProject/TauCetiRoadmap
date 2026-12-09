@@ -32,10 +32,11 @@ They are listed in merge order: each consumes only roadmaps above it, Mathlib, T
    relative join and the homotopy transport representation; fibrations over ordinary categories, the weighted
    nerve, relative exponentials, path fibrations and minimal fibrations; marked simplicial sets and the
    cocartesian and cartesian model structures.
-3. [**Straightening**](Straightening/README.md) (Kerodon, §5.4–§5.6): ∞-bicategories; the ∞-categories `𝒮`
-   and `QC`; ∞-categories of elements, transport witnesses and the universality theorem classifying
-   cocartesian fibrations; the universal cocartesian fibration of Cisinski and Nguyen, univalence and directed
-   univalence; twisted arrows, the opposition functor and the classification of cartesian fibrations.
+3. [**Straightening**](Straightening/README.md) (Kerodon, §5.4–§5.6, §8.1, §8.6.7–§8.6.8; Cisinski–Nguyen):
+   ∞-bicategories; the ∞-categories `𝒮` and `QC`; ∞-categories of elements, transport witnesses and the
+   universality theorem classifying cocartesian fibrations; the universal cocartesian fibration of Cisinski and
+   Nguyen, univalence and directed univalence; twisted arrows, the opposition functor and the classification of
+   cartesian fibrations.
 4. **AdjunctionsAndLocalizations** (Kerodon, chapter 6): adjunctions in 2-categories; adjoint functors between
    ∞-categories, reflective subcategories and local objects; localizations, reflective, fiberwise and universal
    localizations.

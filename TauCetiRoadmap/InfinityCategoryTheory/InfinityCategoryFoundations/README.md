@@ -20,15 +20,15 @@ and quasicategory library of Tau Ceti and on the ModelCategoryTheory family.
   ∞-categories; left and right fibrations, fibrations in groupoids, covering maps; joins and slices of
   categories, simplicial sets and topological spaces; isomorphisms, isofibrations of ∞-categories, the core,
   natural isomorphisms, exponentiation; the Duskin nerve (§8.0).
-- **The Joyal model structure (Layer 9; Cisinski ch. 3, HTT §2.2.5, §2.4.6).** Equivalences of ∞-categories,
+- **The Joyal model structure (Layer 9; Cisinski ch. 3, HTT Sections 2.2.5, 2.4.6).** Equivalences of ∞-categories,
   categorical equivalences and isofibrations of simplicial sets, categorical anodyne extensions, Joyal's
   theorem, the model structure, its cartesian closedness, the comparison with `Cat` and with the Kan–Quillen
   model structure.
 - **Equivalence (Layer 10, Kerodon §4.5).** The homotopy category `hQCat`, minimal ∞-categories, categorical
   pullback and pushout squares, isofibrant diagrams, relative exponentiation and exponentiable morphisms.
-- **The covariant and contravariant model structures (Layer 11; Cisinski §4.1–§4.4, §5.2–§5.3, Nguyen §4.1,
-  HTT §2.1.4).** Existence, the fiberwise criterion, final and initial maps, proper and smooth maps with base
-  change, invariance under categorical equivalence, the comparison with HTT's definition by cones.
+- **The covariant and contravariant model structures (Layer 11; Cisinski Sections 4.1–4.4, 5.2–5.3, Nguyen
+  Section 4.1, HTT Section 2.1.4).** Existence, the fiberwise criterion, final and initial maps, proper and smooth
+  maps with base change, invariance under categorical equivalence, the comparison with HTT's definition by cones.
 - **Morphism spaces and what is built on them (Layers 12–15, Kerodon §4.6–§4.9).** Morphism spaces and their
   pinched variants, blunt joins, oriented fiber products, slice diagonals, morphism spaces of homotopy coherent
   nerves, the `hKan`-enriched homotopy category; truncated objects and morphisms, final objects, `n`-categories,
@@ -52,7 +52,7 @@ and quasicategory library of Tau Ceti and on the ModelCategoryTheory family.
 - Existence and uniqueness of minimal models (Kerodon, Prop. 4.5.2.13, tag 03TC; Prop. 4.5.2.15, tag 03TF):
   §10.2.4, §10.2.5.
 - The covariant and contravariant model structures, the fiberwise criterion, properness of left fibrations and
-  invariance under categorical equivalence (Cisinski, Thms 4.1.5, 4.1.16, 4.4.14, 5.2.14; HTT, Remark 2.1.4.11,
+  invariance under categorical equivalence (Cisinski, Thms 4.1.5, 4.1.16, 4.4.14, 5.2.14; HTT, Rem. 2.1.4.11,
   p. 71): §11.1.4, §11.2.3, §11.4.4, §11.5.4.
 - The blunt join and slice diagonal comparisons and the morphism spaces of homotopy coherent nerves (Kerodon,
   Thm 4.6.2.8, tag 01HV; Thm 4.6.4.19, tag 01KU; Thm 4.6.7.5, tag 01LE): §12.2.4, §12.4.7, §12.7.6.
@@ -67,10 +67,10 @@ and quasicategory library of Tau Ceti and on the ModelCategoryTheory family.
 
 ## Scope and ownership
 
-This roadmap owns the material of Kerodon §3.1–§4.9 that is absent from Mathlib and Tau Ceti, the Joyal model
-structure and the covariant and contravariant model structures. Where a notion or statement of Kerodon is
-already a library declaration, the layer names the declaration and specifies only the complement. Sections that
-mirror a Kerodon subsection whose content is entirely supplied remain in place and say who supplies it.
+This roadmap owns Kerodon §3.1–§4.9, the Joyal model structure and the covariant and contravariant model structures.
+Where a notion or statement of Kerodon is a library declaration, the layer names the declaration and specifies only
+the complement. Sections that mirror a Kerodon subsection whose content is entirely supplied remain in place and say
+who supplies it.
 
 Boundaries inside the family. Cartesian and cocartesian fibrations, covariant transport and the marked model
 structures are Part CartesianFibrations, which also owns Kerodon, Prop. 4.9.8.10 (tag 05PE) and Variant 4.9.8.11
@@ -328,14 +328,18 @@ Paths are relative to `Mathlib/` and to `TauCeti/`. Each list contains every dec
   `TauCeti.TopCat.serreFibrations`, `TauCeti.CWType`.
 - Further declarations named in *Needs:* lines: `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`,
   `CategoryTheory.Functor.isHomLift_nerveHomEquiv_iff`, `CategoryTheory.Iso.nerveMap`,
-  `CategoryTheory.NatTrans.nerveHomotopy`, `CategoryTheory.nerve.cosliceIso`, `CategoryTheory.nerve.isDiscreteIso`,
-  `CategoryTheory.nerve.kanComplex_iff`, `CategoryTheory.nerve.opIso`,
-  `CategoryTheory.ObjectProperty.nerveFullSubcategoryIso`, `CategoryTheory.SimplicialNerve.fullSubcategoryIso`,
-  `CategoryTheory.simplicialNerveMap`, `CategoryTheory.SimplicialObject.kanComplex_comp_forget_moduleCat`,
-  `ChainComplex.doldKanPiAddEquivHomology`, `ChainComplex.doldKanPiZeroEquivHomology`,
-  `ContinuousMap.HomotopyEquiv.cwType`, `ContinuousMap.HomotopyEquiv.isWeakHomotopyEquivalence`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`, `SimplexCategory.contractibleSpace`,
-  `SimplexCategory.toTopMoveToLast`, `SSet.CategoricalFibration.comp`, `SSet.categoricalFibration_snd`,
+  `CategoryTheory.NatTrans.nerveHomotopy`, `CategoryTheory.nerve.categoricalFibration_nerveMap_iff`,
+  `CategoryTheory.nerve.cosliceIso`, `CategoryTheory.nerve.isDiscreteIso`, `CategoryTheory.nerve.kanComplex_iff`,
+  `CategoryTheory.nerve.opIso`, `CategoryTheory.ObjectProperty.nerveFullSubcategoryIso`,
+  `CategoryTheory.SimplicialNerve.fullSubcategoryIso`, `CategoryTheory.simplicialNerveMap`,
+  `CategoryTheory.SimplicialObject.kanComplex_comp_forget_moduleCat`, `ChainComplex.doldKanPiAddEquivHomology`,
+  `ChainComplex.doldKanPiZeroEquivHomology`, `ContinuousMap.HomotopyEquiv.cwType`,
+  `ContinuousMap.HomotopyEquiv.isWeakHomotopyEquivalence`, `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`,
+  `SimplexCategory.contractibleSpace`, `SimplexCategory.toTopMoveToLast`, `SSet.CategoricalFibration.comp`,
+  `SSet.CategoricalFibration.of_isIso`, `SSet.CategoricalFibration.of_rlp_monomorphisms`,
+  `SSet.CategoricalFibration.surjective_app_zero_of_essSurj`, `SSet.categoricalFibration_fst`,
+  `SSet.categoricalFibration_iff`, `SSet.categoricalFibration_iff_of_isTerminal`, `SSet.categoricalFibration_snd`,
+  `SSet.coherentIso.anodyneExtensions_edgeInclusion`, `SSet.coherentIso.rlp_monomorphisms_of_isTerminal`,
   `SSet.constHomEquiv`, `SSet.core.isEquivalence`, `SSet.core.map`, `SSet.core.opIso`, `SSet.core.quasicategory`,
   `SSet.core_eq_top`, `SSet.core_eq_top_iff`, `SSet.core_sHom_eq_top`, `SSet.coreHomEquiv`,
   `SSet.coslice.fibration_restrictionMap_of_rightFibration`, `SSet.coslice.forall_hasLiftingProperty_map_id_iff`,
@@ -349,29 +353,33 @@ Paths are relative to `Mathlib/` and to `TauCeti/`. Each list contains every dec
   `SSet.Edge.IsEquivalence.isIso_homotopyCategoryHomMk`, `SSet.Edge.IsEquivalence.map`,
   `SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_π`, `SSet.Edge.isEquivalence_iff_hornFilling_last`,
   `SSet.Edge.isEquivalence_iff_isIso`, `SSet.Edge.isEquivalence_iff_isIso_homotopyCategoryHomMk`,
-  `SSet.Edge.isEquivalence_of_kanComplex`, `SSet.Edge.isEquivalence_opEquiv_iff`, `SSet.Edge.opEquiv`,
-  `SSet.evalAt`, `SSet.exists_extension_coherentIso_iff`, `SSet.exists_homotopy_of_rlp_monomorphisms`,
+  `SSet.Edge.isEquivalence_map_iff_of_rightFibration`, `SSet.Edge.isEquivalence_of_kanComplex`,
+  `SSet.Edge.isEquivalence_opEquiv_iff`, `SSet.Edge.opEquiv`, `SSet.essSurj_mapHomotopyCategory_iff`, `SSet.evalAt`,
+  `SSet.exists_extension_coherentIso_iff`, `SSet.exists_homotopy_of_rlp_monomorphisms`,
   `SSet.exists_lift_cylinder_ι₀_of_mono`, `SSet.exists_lift_cylinder_ι₁_of_mono`, `SSet.exists_toTopObjMk`,
   `SSet.existsUnique_horn_extension_of_isCoskeletal`, `SSet.fiber.isoOfIsPullback`, `SSet.fiber.isPullback`,
   `SSet.fiber.kanComplex`, `SSet.fiber.kanComplex_of_leftFibration`, `SSet.fiber.kanComplex_of_rightFibration`,
-  `SSet.fiber.quasicategory`, `SSet.hasFunctorialFactorization_innerAnodyneExtensions`,
-  `SSet.hasLiftingProperty_horn_ι_opFunctor_map_iff`, `SSet.homConstEquiv`, `SSet.Homotopy.ofTop`,
-  `SSet.Homotopy.toTop`, `SSet.HomotopyCategory.homMk_eq_homMk_iff`, `SSet.HomotopyCategory.homMk_surjective`,
-  `SSet.HomotopyCategory.nonempty_iso_mk_iff`, `SSet.horn.opIsoLast`, `SSet.ihomEdgeEquiv`, `SSet.ihomObj₀Equiv`,
-  `SSet.ihomOver.fixedRestriction_eq_fiber`, `SSet.ihomOver.pre`, `SSet.ihomOver.quasicategory`,
-  `SSet.image_core_le`, `SSet.innerAnodyneExtensions.rlp_monomorphisms_pre_app`,
+  `SSet.fiber.quasicategory`, `SSet.fullEnhancedSubcategory_bot`, `SSet.fullEnhancedSubcategory_mono`,
+  `SSet.fullEnhancedSubcategory_top`, `SSet.hasFunctorialFactorization_innerAnodyneExtensions`,
+  `SSet.hasLiftingProperty_fullEnhancedSubcategory_ι`, `SSet.hasLiftingProperty_horn_ι_opFunctor_map_iff`,
+  `SSet.homConstEquiv`, `SSet.Homotopy.ofTop`, `SSet.Homotopy.toTop`, `SSet.HomotopyCategory.homMk_eq_homMk_iff`,
+  `SSet.HomotopyCategory.homMk_surjective`, `SSet.HomotopyCategory.nonempty_iso_mk_iff`, `SSet.horn.opIsoLast`,
+  `SSet.ihomEdgeEquiv`, `SSet.ihomObj₀Equiv`, `SSet.ihomOver.fixedRestriction_eq_fiber`, `SSet.ihomOver.pre`,
+  `SSet.ihomOver.quasicategory`, `SSet.image_core_le`, `SSet.innerAnodyneExtensions.rlp_monomorphisms_pre_app`,
   `SSet.innerAnodyneExtensions.rlp_monomorphisms_pullbackObjObjπ`,
   `SSet.innerAnodyneExtensions_le_leftAnodyneExtensions`, `SSet.innerAnodyneExtensions_le_rightAnodyneExtensions`,
   `SSet.InnerFibration.of_isPullback`, `SSet.innerFibration_of_isStrictSegal`,
   `SSet.innerFibration_opFunctor_map_iff`, `SSet.isClosedEmbedding_toTop_map`,
-  `SSet.isFullyFaithful_iff_weakEquivalence_mappingSpace_map`, `SSet.IsInitialVertex.nonempty_invStruct`,
-  `SSet.isInitialVertex_iff_isTerminalVertex_op`, `SSet.isInitialVertex_iff_rlp_monomorphisms_π`,
-  `SSet.isIso_nerveAdjunction_unit_app_iff`, `SSet.isIso_of_bijective_app_zero`, `SSet.isom.range_constMaps_le`,
-  `SSet.isSplitEpi_of_rlp_monomorphisms`, `SSet.IsStrictSegal.hom_ext_of_innerHorn`,
-  `SSet.IsTerminalVertex.nonempty_edge`, `SSet.IsTerminalVertex.nonempty_invStruct`,
-  `SSet.isTerminalVertex_iff_rlp_monomorphisms_π`, `SSet.IsWeakHomotopyEquivalence.of_precomp`,
-  `SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`, `SSet.isWeakHomotopyEquivalence_section_comp_iff`,
-  `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`,
+  `SSet.isEquivalence_of_extension_coherentIso`, `SSet.IsFullyFaithful.faithful_mapHomotopyCategory`,
+  `SSet.IsFullyFaithful.full_mapHomotopyCategory`, `SSet.IsFullyFaithful.fullEnhancedSubcategory_ι`,
+  `SSet.IsFullyFaithful.nerveMap`, `SSet.isFullyFaithful_iff_weakEquivalence_mappingSpace_map`,
+  `SSet.IsInitialVertex.nonempty_invStruct`, `SSet.isInitialVertex_iff_isTerminalVertex_op`,
+  `SSet.isInitialVertex_iff_rlp_monomorphisms_π`, `SSet.isIso_nerveAdjunction_unit_app_iff`,
+  `SSet.isIso_of_bijective_app_zero`, `SSet.isom.range_constMaps_le`, `SSet.isSplitEpi_of_rlp_monomorphisms`,
+  `SSet.IsStrictSegal.hom_ext_of_innerHorn`, `SSet.IsTerminalVertex.nonempty_edge`,
+  `SSet.IsTerminalVertex.nonempty_invStruct`, `SSet.isTerminalVertex_iff_rlp_monomorphisms_π`,
+  `SSet.IsWeakHomotopyEquivalence.of_precomp`, `SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`,
+  `SSet.isWeakHomotopyEquivalence_section_comp_iff`, `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`,
   `SSet.isWeaklyContractible_iff_of_isWeakHomotopyEquivalence`, `SSet.join.coneEdgeEquiv`, `SSet.join.coneIso`,
   `SSet.join.edgeMk`, `SSet.join.exists_eq_comp_inr_or_exists_eq_comp_map`, `SSet.join.inr`, `SSet.join.isIso_inl`,
   `SSet.join.isIso_inr`, `SSet.join.isPushout_map_id_left`, `SSet.join.isPushout_map_id_right`,
@@ -387,30 +395,39 @@ Paths are relative to `Mathlib/` and to `TauCeti/`. Each list contains every dec
   `SSet.leftAnodyneExtensions_eq_llp`, `SSet.leftAnodyneExtensions_eq_llp_rlp`,
   `SSet.leftAnodyneExtensions_eq_retracts_transfiniteCompositionsOfShape`,
   `SSet.leftAnodyneExtensions_pushoutObjObjι`, `SSet.leftAnodyneExtensions_pushoutObjObjι'`,
-  `SSet.leftAnodyneExtensions_unionProd_ι`, `SSet.leftAnodyneExtensions_ι₀`, `SSet.LeftFibration.of_isPullback`,
+  `SSet.leftAnodyneExtensions_ι₀`, `SSet.LeftFibration.of_isPullback`,
   `SSet.LeftFibration.rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map`,
   `SSet.leftFibration_iff_hasLiftingProperty`, `SSet.leftFibration_opFunctor_map_iff`,
   `SSet.leftFibration_pullbackObjObjπ`, `SSet.leftFibrations`, `SSet.leftHornInclusions`,
   `SSet.leftMappingSpace.bijective_mapπ₀_toMappingSpace`,
   `SSet.leftMappingSpace.isWeakHomotopyEquivalence_toMappingSpace`, `SSet.leftMappingSpace.π₀Equiv`,
-  `SSet.mappingSpace.kanComplex`, `SSet.mappingSpace.map`, `SSet.mappingSpace.objEquiv`, `SSet.mapπ₀_pre_app_comp`,
-  `SSet.mem_core_iff`, `SSet.mem_core_obj_zero`, `SSet.mem_essImage_nerveFunctor_iff`, `SSet.mem_isom_obj_zero_iff`,
+  `SSet.mappingSpace.comp_compStruct`, `SSet.mappingSpace.exists_homotopy_comp`,
+  `SSet.mappingSpace.exists_homotopy_comp_assoc`, `SSet.mappingSpace.exists_homotopy_comp_id`,
+  `SSet.mappingSpace.exists_homotopy_id_comp`, `SSet.mappingSpace.kanComplex`, `SSet.mappingSpace.map`,
+  `SSet.mappingSpace.objEquiv`, `SSet.mapπ₀_pre_app_comp`, `SSet.mem_core_iff`, `SSet.mem_core_obj_zero`,
+  `SSet.mem_essImage_nerveFunctor_iff`, `SSet.mem_isom_obj_zero_iff`,
   `SSet.modelCategoryQuillen.hasFunctorialFactorization_monomorphisms`,
   `SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`, `SSet.modelCategoryQuillen.rlp_J_iff`,
   `SSet.modelCategoryQuillen.weakEquivalence_iff`, `SSet.nonempty_homotopy_iff_homotopic_homEquiv_symm`,
   `SSet.op_core`, `SSet.prodStdSimplex₁.prism`, `SSet.prodStdSimplex₁.prism_naturality`,
   `SSet.prodStdSimplex₁.prism_one`, `SSet.prodStdSimplex₁.prism_zero`, `SSet.QCat.exists_isEquivalence_of_iso`,
-  `SSet.QCat.homotopyCategoryFunctor`, `SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`,
-  `SSet.QCat.IsCategoricalEquivalence.of_rlp_monomorphisms`, `SSet.QCat.nonempty_iso_homMk_pre_app`,
+  `SSet.QCat.homotopyCategoryFunctor`, `SSet.QCat.IsCategoricalEquivalence.comp`,
+  `SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`, `SSet.QCat.IsCategoricalEquivalence.id`,
+  `SSet.QCat.IsCategoricalEquivalence.isEquivalence_map_iff`,
+  `SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`,
+  `SSet.QCat.IsCategoricalEquivalence.isFullyFaithful`, `SSet.QCat.IsCategoricalEquivalence.of_comp_left`,
+  `SSet.QCat.IsCategoricalEquivalence.of_comp_right`, `SSet.QCat.IsCategoricalEquivalence.of_isEquivalence`,
+  `SSet.QCat.IsCategoricalEquivalence.of_isIso`, `SSet.QCat.IsCategoricalEquivalence.of_iso`,
+  `SSet.QCat.IsCategoricalEquivalence.of_rlp_monomorphisms`, `SSet.QCat.IsCategoricalEquivalence.pre_app`,
+  `SSet.QCat.isCategoricalEquivalence_homMk_nerveMap_iff`, `SSet.QCat.nonempty_iso_homMk_pre_app`,
   `SSet.QCat.nonempty_iso_of_isEquivalence`, `SSet.Quasicategory.hornFilling_last`, `SSet.range_le_core_iff`,
-  `SSet.range_le_core_of_kanComplex`, `SSet.rightAnodyneExtensions.hasLiftingProperty`,
-  `SSet.rightAnodyneExtensions.horn_ι`, `SSet.rightAnodyneExtensions.whiskerLeft`,
-  `SSet.rightAnodyneExtensions.whiskerRight`, `SSet.rightAnodyneExtensions_eq_llp`,
-  `SSet.rightAnodyneExtensions_eq_llp_rlp`,
-  `SSet.rightAnodyneExtensions_eq_retracts_transfiniteCompositionsOfShape`,
+  `SSet.range_le_core_of_kanComplex`, `SSet.range_le_fullEnhancedSubcategory_iff`,
+  `SSet.rightAnodyneExtensions.hasLiftingProperty`, `SSet.rightAnodyneExtensions.horn_ι`,
+  `SSet.rightAnodyneExtensions.whiskerLeft`, `SSet.rightAnodyneExtensions.whiskerRight`,
+  `SSet.rightAnodyneExtensions_eq_llp`, `SSet.rightAnodyneExtensions_eq_retracts_transfiniteCompositionsOfShape`,
   `SSet.rightAnodyneExtensions_pushoutObjObjι`, `SSet.rightAnodyneExtensions_pushoutObjObjι'`,
-  `SSet.rightAnodyneExtensions_unionProd_ι`, `SSet.rightAnodyneExtensions_ι₁`,
-  `SSet.RightFibration.fibration_of_kanComplex`, `SSet.RightFibration.of_isPullback`,
+  `SSet.rightAnodyneExtensions_ι₁`, `SSet.RightFibration.fibration_of_kanComplex`,
+  `SSet.RightFibration.hasLift_of_isEquivalence`, `SSet.RightFibration.of_isPullback`,
   `SSet.RightFibration.rlp_monomorphisms_iff_forall_isWeakHomotopyEquivalence_fiber_map`,
   `SSet.rightFibration_iff_hasLiftingProperty`, `SSet.rightFibration_opFunctor_map_iff`,
   `SSet.rightFibration_pullbackObjObjπ`, `SSet.rightFibrations`, `SSet.rightHornInclusions`,
@@ -1301,20 +1318,19 @@ there is a 2-simplex with `d₂ = f`, `d₀ = g`, `d₁ = h`, so that `π 1 X x`
 `SSet.FundamentalGroupoid X` with the product "first `f`, then `g`" (Kerodon, Ex. 3.2.2.12, tag 00VW);
 `[σ] = [σ']` if and only if there is an `(n+1)`-simplex with `d_n = σ`, `d_{n+1} = σ'` and all other faces
 constant (Kerodon, Rem. 3.2.2.21, tag 00W1); for a groupoid `G`, `π₀ (nerve G)` is the set of isomorphism classes,
-`π 1` is `Aut_G(x)` and `π n` is trivial for `n ≥ 2` (Kerodon, Ex. 3.2.2.13, tag 050R); `π n` is a functor from
-pointed Kan complexes to groups which preserves filtered colimits (Kerodon, Rem. 3.2.2.16, tag 00VZ) and is
-invariant under homotopy equivalence (Kerodon, Rem. 3.2.2.17, tag 04GE; §1.2.3); an edge `e : x → y` induces
-isomorphisms `π n X x ≅ π n X y` through the trivial Kan fibrations `ev₀, ev₁ : Fun(Δ[1], X) ⟶ X`, depending
-only on the homotopy class of `e` (Kerodon, Ex. 3.2.2.18, tag 04GF; Warning 3.2.2.19, tag 04GG;
-ModelCategoryTheory, Part KanQuillen §3.1.2); the bijection `π n X x ≃ π n Xᵒᵖ x` is an isomorphism for
-`n ≥ 2` and an anti-isomorphism for `n = 1` (Kerodon, Rem. 3.2.2.20, tag 00W0); for a chain complex `M` of
-abelian groups, `π n` of the Eilenberg–MacLane space `K(M)` at the zero vertex is `H_n(M)` (Kerodon,
-Exercise 3.2.2.22, tag 00W2; Tau Ceti's `ChainComplex.doldKanPiAddEquivHomology`). The route: existence is
-`π.group`; clause (b) for tuples with three nonconstant faces in positions `n − 1`, `n`, `n + 1` is
-`π.mul_mk_eq_iff`, and the general case and uniqueness follow Kerodon's lemmas on the operations `m_i`
-(Kerodon, Notation 3.2.3.1, tag 00W4; Lemma 3.2.3.2, tag 00W5; Lemma 3.2.3.4, tag 00W7; Lemma 3.2.3.5,
-tag 00W8; Lemma 3.2.3.7, tag 00WA; Lemma 3.2.3.8, tag 00WB; Lemma 3.2.3.9, tag 00WC), which use only horn
-filling in `X`.
+`π 1` is `(Aut_G(x))ᵐᵒᵖ`, the automorphism group of `x` with the product "first `f`, then `g`", and `π n` is trivial
+for `n ≥ 2` (Kerodon, Ex. 3.2.2.13, tag 050R); `π n` is a functor from pointed Kan complexes to groups which
+preserves filtered colimits (Kerodon, Rem. 3.2.2.16, tag 00VZ) and is invariant under homotopy equivalence (Kerodon,
+Rem. 3.2.2.17, tag 04GE; §1.2.3); an edge `e : x → y` induces isomorphisms `π n X x ≅ π n X y` through the trivial
+Kan fibrations `ev₀, ev₁ : Fun(Δ[1], X) ⟶ X`, depending only on the homotopy class of `e` (Kerodon, Ex. 3.2.2.18,
+tag 04GF; Warning 3.2.2.19, tag 04GG; ModelCategoryTheory, Part KanQuillen §3.1.2); the bijection
+`π n X x ≃ π n Xᵒᵖ x` is an isomorphism for `n ≥ 2` and an anti-isomorphism for `n = 1` (Kerodon, Rem. 3.2.2.20,
+tag 00W0); for a chain complex `M` of abelian groups, `π n` of the Eilenberg–MacLane space `K(M)` at the zero vertex
+is `H_n(M)` (Kerodon, Exercise 3.2.2.22, tag 00W2; Tau Ceti's `ChainComplex.doldKanPiAddEquivHomology`). The route:
+existence is `π.group`; clause (b) for tuples with three nonconstant faces in positions `n − 1`, `n`, `n + 1` is
+`π.mul_mk_eq_iff`, and the general case and uniqueness follow Kerodon's lemmas on the operations `m_i` (Kerodon,
+Notation 3.2.3.1, tag 00W4; Lemma 3.2.3.2, tag 00W5; Lemma 3.2.3.4, tag 00W7; Lemma 3.2.3.5, tag 00W8;
+Lemma 3.2.3.7, tag 00WA; Lemma 3.2.3.8, tag 00WB; Lemma 3.2.3.9, tag 00WC), which use only horn filling in `X`.
 
 *Needs:* §1.2.5; `SSet.KanComplex.π.group`, `π.mul_mk_eq_iff`, `π.inv_mk_eq_iff`, `π.mapHom`,
 `SSet.PtSimplex.MulStruct`; ModelCategoryTheory, Part KanQuillen §3.1.1, §3.1.2 (commutativity, change of base
@@ -1599,7 +1615,7 @@ Kerodon's: precomposition with `λ_X` is a bijection `π₀ Fun(X, Y) ≅ π₀ 
 `ρ_Y` is a bijection `π₀ Fun(X, Y) ≅ π₀ Fun(X, Ex Y)`, both maps being weak homotopy equivalences between
 simplicial sets mapping to, respectively out of, Kan complexes; the adjunction intertwines them.
 
-*Needs:* ModelCategoryTheory, Part KanQuillen §2.1.2, §2.1.3; §1.1.20, §1.1.22.
+*Needs:* §1.1.20, §1.1.22; ModelCategoryTheory, Part KanQuillen §2.1.2, §2.1.3.
 
 **1.3.10.** Prove that the two maps `Ex(X) ⟶ Ex(Ex(X))` are homotopic (Kerodon, Prop. 3.3.5.8, tag 00Z8). For
 every simplicial set `X` there is a homotopy between `ρ_{Ex(X)}` and `Ex(ρ_X)`, natural in `X`. The route:
@@ -1688,9 +1704,9 @@ deformation retract over `S`).
 ### Examples
 
 - Δ[1] is not a Kan complex: the horn Λ[2, 0] ⟶ Δ[1] whose edge `0 → 1` goes to the nondegenerate edge and whose
-  edge `0 → 2` goes to the degenerate edge at `0` has no filler. The nondegenerate edge of Δ[1] is a weak homotopy
-  equivalence `Δ[0] ⟶ Δ[1]` in either direction, and `∂Δ[1] ⟶ Δ[0]` is not a weak homotopy equivalence (test
-  Kerodon, Def. 3.1.7.12, tag 00UA, against the discrete Kan complex `∂Δ[1]`).
+  edge `0 → 2` goes to the degenerate edge at `0` has no filler. Each of the two vertex inclusions `Δ[0] ⟶ Δ[1]`,
+  and the map `Δ[1] ⟶ Δ[0]`, is a weak homotopy equivalence, and `∂Δ[1] ⟶ Δ[0]` is not a weak homotopy
+  equivalence (test Kerodon, Def. 3.1.7.12, tag 00UA, against the discrete Kan complex `∂Δ[1]`).
 - A weak homotopy equivalence which is not a homotopy equivalence: the map to Δ[0] from the 1-dimensional
   simplicial set of the infinite directed graph of Kerodon, Exercise 3.1.7.21, tag 00UE; so a weakly
   contractible simplicial set need not be contractible (Kerodon, Rem. 3.2.4.17, tag 00WZ).
@@ -1699,8 +1715,8 @@ deformation retract over `S`).
   §1.2.11 is right multiplication in `Gᵐᵒᵖ ≃* π 1 (nerve BG)`.
 - In 𝒮 the 2-simplices with edges `f`, `g`, `h` are the homotopies from `f ≫ g` to `h`; under the isomorphism
   `𝒮 ≅ SSet.spaces` of §1.1.14 they become homotopies from `hᵒᵖ` to `fᵒᵖ ≫ gᵒᵖ` (§1.0).
-- For a groupoid `G`, `nerve G` is a Kan complex with `π₀` the isomorphism classes, `π 1 = Aut(x)` and trivial
-  higher homotopy groups (§1.2.6); for an abelian group `A`, `K(A, n)` has `π n = A` and no other homotopy
+- For a groupoid `G`, `nerve G` is a Kan complex with `π₀` the isomorphism classes, `π 1 ≅ (Aut x)ᵐᵒᵖ` and
+  trivial higher homotopy groups (§1.2.6); for an abelian group `A`, `K(A, n)` has `π n = A` and no other homotopy
   (Tau Ceti's `DoldKanEilenbergMacLane.piAddEquiv`, `subsingleton_pi`).
 - Δ[2] with one edge collapsed is not braced and its subdivision is not the nerve of its category of
   nondegenerate simplices (Kerodon, Warning 3.3.3.22, tag 00YP).
@@ -1721,13 +1737,13 @@ correspondence. Tau Ceti supplies weak homotopy equivalences and weak contractib
 and their fiberwise characterization, the functorial factorizations, the homotopy groups with the connecting
 map and the exactness lemmas, relative function complexes, `SSet.SpacesΔ` and `SSet.spaces`,
 `TauCeti.SimplicialHomotopyCategory`, pointed simplicial sets, the last vertex map and the realization of the
-subdivision of a simplex. ModelCategoryTheory supplies, in Part KanQuillen, the homotopy category of the
-Kan–Quillen model structure (§1.2.3), `Sd ⊣ Ex` and Ex^∞ (§2.1.2, §2.1.3, §2.2.1–§2.2.3), the identification of
-the fibrations and trivial cofibrations (§2.3.2), the commutativity of the higher homotopy groups, change of base
-point, the end of the long exact sequence and Whitehead's theorem (§3.1.1, §3.1.2, §3.1.5, §3.2.3) and filtered
-colimits (§3.3.2); and in Part
-WeakFactorizationSystems the small object argument (§2.1.1, §2.1.2) with a factorization commuting with filtered
-colimits for finitely presentable generators (§2.1.4). The layer uses no other layer of this Part.
+subdivision of a simplex. ModelCategoryTheory supplies Part KanQuillen §1.2.3 (the homotopy category of the
+Kan–Quillen model structure), §2.1.2, §2.1.3, §2.2.1–§2.2.3 (`Sd ⊣ Ex` and Ex^∞), §2.3.2 (the identification of
+the fibrations and trivial cofibrations), §3.1.1, §3.1.2, §3.1.5, §3.2.3 (the commutativity of the higher homotopy
+groups, change of base point, the end of the long exact sequence and Whitehead's theorem) and §3.3.2 (filtered
+colimits); and Part WeakFactorizationSystems §2.1.1, §2.1.2 (the small object argument) and §2.1.4 (a factorization
+commuting with filtered colimits for finitely presentable generators). EnrichedCategories §7.2.1 supplies the
+cocompleteness of the category of small `V`-categories, for §1.0.4. The layer uses no other layer of this Part.
 
 ## Layer 2: Homotopy pullback and homotopy pushout squares
 
@@ -1781,7 +1797,7 @@ objectwise limits and colimits in functor categories.
 `X.HomotopyCategory` and the fundamental groupoid `SSet.FundamentalGroupoid X` (Kerodon, Prop. 1.4.6.10,
 tag 0052; Def. 1.4.6.12, tag 00HZ), and, for every topological space `X`, the isomorphism of categories between
 the fundamental groupoid `SSet.FundamentalGroupoid (TopCat.toSSet.obj X)` of the singular simplicial set and the
-fundamental groupoid `FundamentalGroupoid X` of Mathlib (Kerodon, Example 1.4.6.14, tag 0054; Exercise 1.3.6.2,
+fundamental groupoid `FundamentalGroupoid X` of Mathlib (Kerodon, Ex. 1.4.6.14, tag 0054; Exercise 1.3.6.2,
 tag 00HF).
 - **Kan complexes.** The functor `X.HomotopyCategory ⥤ SSet.FundamentalGroupoid X` is `FreeGroupoid.of` followed
   by the inverse of `SSet.Truncated.FundamentalGroupoid.isoCatFreeGroupoid`: the identity on vertices, sending
@@ -1843,7 +1859,7 @@ ModelCategories §3.2.7). Kerodon's direct proof applies the fiberwise criterion
 *Needs:* ModelCategoryTheory, Part ModelCategories §3.1.2, §3.2.2, §3.2.7, §3.3.4; Part KanQuillen §1.2.1, §2.3.1,
 §2.3.2.
 
-**2.1.2.** Construct the homotopy fiber product (Kerodon, Construction 3.4.0.3, tag 010B). For morphisms
+**2.1.2.** Construct the homotopy fiber product (Kerodon, Constr. 3.4.0.3, tag 010B). For morphisms
 `f₀ : X₀ ⟶ X` and `f₁ : X₁ ⟶ X` of simplicial sets, `X₀ ×ʰ_X X₁` is the limit
 `X₀ ×_{Fun({0}, X)} Fun(Δ[1], X) ×_{Fun({1}, X)} X₁`, formed with evaluation at the vertices `0` and `1` of
 `Δ[1]`: an `n`-simplex is a triple `(x₀, h, x₁)` with `x₀ : Δ[n] ⟶ X₀`, `x₁ : Δ[n] ⟶ X₁` and
@@ -1856,14 +1872,14 @@ different construction (Kerodon, Warning 3.4.0.4, tag 0327); nothing in this lay
 - the projection `X₀ ×ʰ_X X₁ ⟶ X₀ × X₁` is a pullback of `Fun(Δ[1], X) ⟶ Fun(∂Δ[1], X)`, hence a Kan fibration
   when `X` is a Kan complex; so `X₀ ×ʰ_X X₁` is a Kan complex when `X₀`, `X₁`, `X` are;
 - the comparison monomorphism `X₀ ×_X X₁ ⟶ X₀ ×ʰ_X X₁`, `(x₀, x₁) ↦ (x₀, constant path, x₁)`, induced by the
-  diagonal `X ⟶ Fun(Δ[1], X)`, natural in the cospan (Kerodon, Remark 3.4.0.6, tag 0328);
+  diagonal `X ⟶ Fun(Δ[1], X)`, natural in the cospan (Kerodon, Rem. 3.4.0.6, tag 0328);
 - the canonical isomorphism `(X₁ ×ʰ_X X₀)ᵒᵖ ≅ X₀ᵒᵖ ×ʰ_{Xᵒᵖ} X₁ᵒᵖ` induced by `Δ[1]ᵒᵖ ≅ Δ[1]` (Kerodon,
   Warning 3.4.0.10, tag 032C);
 - the homotopy fiber `X₀ ×ʰ_X {x}` of `f₀` over a vertex `x`, the path space `X ×ʰ_X {x}` and the loop space
   `{x} ×ʰ_X {x}` as special cases; vertices of `{x} ×ʰ_X {y}` are the edges from `x` to `y`;
 - for `X` a Kan complex, the factorization `X₀ ⟶ X₀ ×ʰ_X X ⟶ X` of `f₀`, in which the first morphism is a
   section of the trivial Kan fibration `X₀ ×ʰ_X X ⟶ X₀` and the second, evaluation at `1`, is a Kan fibration
-  when `X₀` is a Kan complex (Kerodon, Example 3.1.8.10, tag 0101).
+  when `X₀` is a Kan complex (Kerodon, Ex. 3.1.8.10, tag 0101).
 
 *Needs:* Mathlib `ihom`, `SSet.stdSimplex`, pullbacks in `SSet`; §1.1 (Kerodon, Cor. 3.1.3.3, tag 00TM;
 Cor. 3.1.3.6, tag 00UT).
@@ -1891,7 +1907,7 @@ equivalences.
 
 *Needs:* §2.1.1, §2.1.2; §1.1 (tag 00TM); ModelCategoryTheory, Part KanQuillen §1.3.1.
 
-**2.1.5.** Prove the homotopy fiber criterion for homotopy equivalences (Kerodon, Remark 3.4.0.6, tag 0328). A
+**2.1.5.** Prove the homotopy fiber criterion for homotopy equivalences (Kerodon, Rem. 3.4.0.6, tag 0328). A
 morphism `f : X ⟶ Y` of Kan complexes is a homotopy equivalence if and only if, for every vertex `y` of `Y`,
 the homotopy fiber `X ×ʰ_Y {y}` is a contractible Kan complex. The route: in the factorization
 `X ⟶ X ×ʰ_Y Y ⟶ Y` of §2.1.2 the first morphism is a homotopy equivalence and the second, `π`, is a Kan
@@ -1911,8 +1927,8 @@ for the inner two.
 
 *Needs:* §2.1.3, §2.1.4; §1.1 (tag 00UV).
 
-**2.1.7.** Construct the comparison with the topological homotopy pullback (Kerodon, Example 3.4.0.5, tag
-01KK; HTT, Example 1.2.13.2, p. 46). For continuous maps `f₀ : X₀ → X` and `f₁ : X₁ → X` of topological spaces,
+**2.1.7.** Construct the comparison with the topological homotopy pullback (Kerodon, Ex. 3.4.0.5, tag
+01KK; HTT, Ex. 1.2.13.2, p. 46). For continuous maps `f₀ : X₀ → X` and `f₁ : X₁ → X` of topological spaces,
 with `TauCeti.HomotopyPullback f₀ f₁` the space of triples `(x₀, x₁, p)`, `p` a path from `f₀ x₀` to `f₁ x₁`,
 in the subspace topology of `X₀ × X₁ × C([0, 1], X)` (compact-open topology), construct an isomorphism of
 simplicial sets `Sing(HomotopyPullback f₀ f₁) ≅ Sing(X₀) ×ʰ_{Sing(X)} Sing(X₁)`, where `Sing` is
@@ -1951,7 +1967,7 @@ by two-out-of-three, and `X₀′ ×_X X₁ ⟶ X₀″ ×_X X₁` is a weak hom
 *Needs:* §2.1.1, §2.1.8; §1.1 (tag 00UV); Tau Ceti `SSet.IsWeakHomotopyEquivalence.of_precomp`,
 `SSet.anodyneExtensions.isWeakHomotopyEquivalence`.
 
-**2.1.10.** Prove the comparison with homotopy cartesian squares (Cisinski, Def. 2.3.22; HTT, Remark A.2.4.5,
+**2.1.10.** Prove the comparison with homotopy cartesian squares (Cisinski, Def. 2.3.22; HTT, Rem. A.2.4.5,
 p. 816). A square of simplicial sets is a homotopy pullback square in the sense of §2.1.8 if and only if it is
 a homotopy cartesian square of the category with weak equivalences (`SSet.{u}`, weak homotopy equivalences) in
 the sense of ModelCategoryTheory, Part ModelCategories §3.2.2. The route: use the Kan–Quillen model structure,
@@ -1966,15 +1982,15 @@ and only if `(X₀₁; X₀′, X₁; X)` is (Part ModelCategories §3.2.7), if 
 *Needs:* §2.1.9; ModelCategoryTheory, Part ModelCategories §3.1.2, §3.2.2, §3.2.7, §3.3.4; Part KanQuillen §1.2.1,
 §2.3.1, §2.3.2.
 
-**2.1.11.** Prove the criterion for squares along a Kan fibration (Kerodon, Example 3.4.1.3, tag 010U; HTT,
-Remark A.2.4.5, p. 816). Let `(X₀₁; X₀, X₁; X)` be a square in which `f₀ : X₀ ⟶ X` is a Kan fibration. Then it
+**2.1.11.** Prove the criterion for squares along a Kan fibration (Kerodon, Ex. 3.4.1.3, tag 010U; HTT,
+Rem. A.2.4.5, p. 816). Let `(X₀₁; X₀, X₁; X)` be a square in which `f₀ : X₀ ⟶ X` is a Kan fibration. Then it
 is a homotopy pullback square if and only if `X₀₁ ⟶ X₀ ×_X X₁` is a weak homotopy equivalence. In particular
 every pullback square in which `f₀` is a Kan fibration is a homotopy pullback square. The route: §2.1.9 for
 the factorization `f₀ = 𝟙 ≫ f₀`.
 
 *Needs:* §2.1.9.
 
-**2.1.12.** Prove the fiberwise criterion for squares of Kan fibrations (Kerodon, Example 3.4.1.4, tag 010S).
+**2.1.12.** Prove the fiberwise criterion for squares of Kan fibrations (Kerodon, Ex. 3.4.1.4, tag 010S).
 Let `(X′; X, S′; S)` be a square in which `q : X ⟶ S` and `q′ : X′ ⟶ S′` are Kan fibrations. Then it is a
 homotopy pullback square if and only if, for every vertex `s′` of `S′` with image `s` in `S`, the induced
 morphism of fibers `X′_{s′} ⟶ X_s` is a homotopy equivalence of Kan complexes. The route: by §2.1.11 the
@@ -2000,7 +2016,7 @@ two-out-of-three and §2.1.9.
 
 *Needs:* §2.1.3, §2.1.4, §2.1.9.
 
-**2.1.15.** Prove compatibility with opposites (Kerodon, Remark 3.4.1.7, tag 032G). A square
+**2.1.15.** Prove compatibility with opposites (Kerodon, Rem. 3.4.1.7, tag 032G). A square
 `(X₀₁; X₀, X₁; X)` is a homotopy pullback square if and only if `(X₀₁ᵒᵖ; X₀ᵒᵖ, X₁ᵒᵖ; Xᵒᵖ)` is. The route:
 `SSet.opFunctor` is an involutive equivalence preserving pullbacks, Kan fibrations and weak homotopy
 equivalences; apply §2.1.9.
@@ -2017,7 +2033,7 @@ properness (Kerodon, Cor. 3.3.7.4, tag 0104).
 
 *Needs:* §2.1.10; ModelCategoryTheory, Part ModelCategories §3.2.7.
 
-**2.1.17.** Prove transitivity (Kerodon, Prop. 3.4.1.11, tag 0110; Remark 3.4.1.10, tag 010Z). Given a
+**2.1.17.** Prove transitivity (Kerodon, Prop. 3.4.1.11, tag 0110; Rem. 3.4.1.10, tag 010Z). Given a
 commutative diagram `Z ⟶ Y ⟶ X` over `U ⟶ T ⟶ S` with vertical morphisms `h : Z ⟶ U`, `g : Y ⟶ T`,
 `f : X ⟶ S`, in which the right square `(Y; X, T; S)` is a homotopy pullback square, the left square
 `(Z; Y, U; T)` is a homotopy pullback square if and only if the outer rectangle `(Z; X, U; S)` is. The same
@@ -2032,7 +2048,7 @@ equivalence, and by §2.1.9 for `f = w ≫ q` so is the outer rectangle. The spe
 
 *Needs:* §2.1.9, §2.1.13, §2.1.16; §1.1 (tag 00UV).
 
-**2.1.18.** Prove the converse of transitivity on a surjective base (Kerodon, Remark 3.4.1.12, tag 06QH). In
+**2.1.18.** Prove the converse of transitivity on a surjective base (Kerodon, Rem. 3.4.1.12, tag 06QH). In
 the diagram of §2.1.17, assume that the left square `(Z; Y, U; T)` and the outer rectangle `(Z; X, U; S)` are
 homotopy pullback squares and that `π₀(U) ⟶ π₀(T)` is surjective. Then the right square `(Y; X, T; S)` is a
 homotopy pullback square. The route: factor `f` as a weak homotopy equivalence `X ⟶ X′` followed by a Kan
@@ -2041,7 +2057,7 @@ fibration `Y″ ⟶ T`, and choose a lift `c : Y″ ⟶ Y′` over `T` extending
 that `Z ⟶ U ×_T Y″` and `Z ⟶ U ×_T Y′` are weak homotopy equivalences, so the base change of `c` to `U` is
 one; it is a morphism of Kan fibrations over `U`, so by the fiberwise criterion (tag 00ZN) `c` induces
 homotopy equivalences `Y″_t ⟶ Y′_t` for every vertex `t` in the image of `U`. The homotopy type of the
-morphism of fibers depends only on the connected component of `t` (Kerodon, Remark 3.3.7.3, tag 0512), so by
+morphism of fibers depends only on the connected component of `t` (Kerodon, Rem. 3.3.7.3, tag 0512), so by
 surjectivity on `π₀` this holds for every vertex of `T`; hence `c` and `Y ⟶ Y′` are weak homotopy equivalences
 (tag 00ZN), which is the conclusion by §2.1.9.
 
@@ -2057,7 +2073,7 @@ diagrams, and uniqueness of the vertex (ModelCategoryTheory, Part ModelCategorie
 
 *Needs:* §2.1.10; ModelCategoryTheory, Part ModelCategories §3.1.2, §3.2.7.
 
-**2.1.20.** Prove the criterion over a weakly contractible base (Kerodon, Example 3.4.1.14, tag 05P1). Let
+**2.1.20.** Prove the criterion over a weakly contractible base (Kerodon, Ex. 3.4.1.14, tag 05P1). Let
 `(X₀₁; X₀, X₁; X)` be a square with `X` weakly contractible (`SSet.IsWeaklyContractible X`). Then it is a
 homotopy pullback square if and only if `(u, v) : X₀₁ ⟶ X₀ × X₁` is a weak homotopy equivalence. The route:
 by §2.1.19 applied to the morphism of squares with components `𝟙`, `𝟙`, `𝟙`, `X ⟶ Δ[0]`, reduce to `X = Δ[0]`,
@@ -2070,7 +2086,7 @@ where `X₀ ×ʰ_{Δ[0]} X₁ = X₀ × X₁` and §2.1.14 applies.
 `(X₀₁; X₀, X₁; X)` be a homotopy pullback square, and let `X₀′ ⊆ X₀`, `X₁′ ⊆ X₁`, `X′ ⊆ X` be summands (unions
 of connected components, as subcomplexes) with `f₀(X₀′) ⊆ X′` and `f₁(X₁′) ⊆ X′`. Put
 `X₀₁′ = u⁻¹(X₀′) ∩ v⁻¹(X₁′)`. Then `(X₀₁′; X₀′, X₁′; X′)` is a homotopy pullback square. The route: the
-inclusion of a summand is a Kan fibration (Kerodon, Example 3.1.1.4, tag 01GE), so the pullback squares
+inclusion of a summand is a Kan fibration (Kerodon, Ex. 3.1.1.4, tag 01GE), so the pullback squares
 expressing `v⁻¹(X₁′)`, `X₀₁′` and `X′ ⊆ X` are homotopy pullback squares by §2.1.11; apply §2.1.17 three
 times.
 
@@ -2107,7 +2123,7 @@ of squares; the reformulations §2.2.3 and §2.2.4.
 
 *Needs:* §2.1.8; §1.1 (tag 00TN).
 
-**2.2.2.** Construct the homotopy pushout (Kerodon, Construction 3.4.2.2, tag 032K). For morphisms
+**2.2.2.** Construct the homotopy pushout (Kerodon, Constr. 3.4.2.2, tag 032K). For morphisms
 `f₀ : A ⟶ A₀` and `f₁ : A ⟶ A₁`, `A₀ ⨿ʰ_A A₁` is the iterated pushout
 `A₀ ⨿_{{0} ⊗ A} (Δ[1] ⊗ A) ⨿_{{1} ⊗ A} A₁`, in which `{0} ⊗ A ≅ A` is glued to `A₀` along `f₀` and
 `{1} ⊗ A ≅ A` to `A₁` along `f₁`. API:
@@ -2122,8 +2138,8 @@ of squares; the reformulations §2.2.3 and §2.2.4.
   `Fun(A₀ ⨿ʰ_A A₁, X) ≅ Fun(A₀, X) ×_{Fun({0}, Fun(A, X))} Fun(Δ[1], Fun(A, X)) ×_{Fun({1}, Fun(A, X))} Fun(A₁, X)`,
   which for a Kan complex `X` reads `Fun(A₀ ⨿ʰ_A A₁, X) ≅ Fun(A₀, X) ×ʰ_{Fun(A, X)} Fun(A₁, X)` (§2.1.2) and
   under which precomposition with the comparison morphism corresponds to the comparison monomorphism of §2.1.2
-  (Kerodon, Remark 3.4.2.3, tag 032L);
-- the canonical isomorphism `(A₀ ⨿ʰ_A A₁)ᵒᵖ ≅ A₁ᵒᵖ ⨿ʰ_{Aᵒᵖ} A₀ᵒᵖ` (Kerodon, Remark 3.4.2.4, tag 032M);
+  (Kerodon, Rem. 3.4.2.3, tag 032L);
+- the canonical isomorphism `(A₀ ⨿ʰ_A A₁)ᵒᵖ ≅ A₁ᵒᵖ ⨿ʰ_{Aᵒᵖ} A₀ᵒᵖ` (Kerodon, Rem. 3.4.2.4, tag 032M);
 - for a simplicial set `K`, the canonical isomorphism `K × (A₀ ⨿ʰ_A A₁) ≅ (K × A₀) ⨿ʰ_{K × A} (K × A₁)`.
 
 *Needs:* §2.1.2; Mathlib pushouts in `SSet`, `SSet.anodyneExtensions` and its stability under pushout, the
@@ -2201,7 +2217,7 @@ route: by left properness the pushout square is homotopy cocartesian (ModelCateg
 
 *Needs:* §2.2.4; ModelCategoryTheory, Part ModelCategories §3.1.2, §3.3.3; Part KanQuillen §1.2.2.
 
-**2.2.11.** Prove that pushouts along monomorphisms are homotopy pushouts (Kerodon, Example 3.4.2.12, tag
+**2.2.11.** Prove that pushouts along monomorphisms are homotopy pushouts (Kerodon, Ex. 3.4.2.12, tag
 011D; HTT, Prop. A.2.4.4, p. 816). Every pushout square `(A; A₀, A₁; A₀₁)` of simplicial sets in which `f₀` or
 `f₁` is a monomorphism is a homotopy pushout square. The route: the case of §2.2.10 in which the comparison
 morphism is an isomorphism.
@@ -2313,7 +2329,7 @@ restriction to the preimage of `A` factors through `A′`, which is again a Kan 
 Lemma 3.3.8.4, tag 00ZV) and weakly equivalent to `B′` fiberwise (Kerodon, Cor. 3.3.7.5, tag 0105), and
 likewise for `C′`; and so that the top and bottom faces are pushout squares (§2.2.10). Then §2.4.1 shows that
 the front and right faces are pullback squares; every base change of `D′ ⟶ D` to a simplex of `D` is a base
-change of `B′ ⟶ B` or of `C′ ⟶ C`, so `D′ ⟶ D` is a Kan fibration (Kerodon, Remark 3.1.1.7, tag 00ZW), and
+change of `B′ ⟶ B` or of `C′ ⟶ C`, so `D′ ⟶ D` is a Kan fibration (Kerodon, Rem. 3.1.1.7, tag 00ZW), and
 §2.1.11 concludes.
 
 *Needs:* §2.1.11, §2.1.12, §2.1.16, §2.1.19, §2.2.8, §2.2.10, §2.4.1; §1.1 (tags 00UV, 00UY, 00ZW), §1.3 (tags
@@ -2444,8 +2460,8 @@ to a pushout of groupoids.
   §2.1.8 replaces one leg by a Kan fibration (Kerodon, Warning 3.4.0.1, tag 0107; Warning 3.4.1.8, tag 010W).
 - For a Kan complex `X` with distinct vertices `x`, `y`, the fiber product `{x} ×_X {y}` is empty, while the
   vertices of the homotopy fiber product `{x} ×ʰ_X {y}` are the edges from `x` to `y`: the inclusion
-  `X₀ ×_X X₁ ⟶ X₀ ×ʰ_X X₁` is a weak homotopy equivalence only when one of the maps is a Kan fibration
-  (Kerodon, Warning 3.4.0.8, tag 032A).
+  `X₀ ×_X X₁ ⟶ X₀ ×ʰ_X X₁` is guaranteed to be a weak homotopy equivalence when one of the maps is a Kan
+  fibration (§2.1.3), and is not one in general (Kerodon, Warning 3.4.0.8, tag 032A).
 - For a Kan complex `X` with a vertex `x`, let `ΩX = {x} ×ʰ_X {x}` and `P = X ×ʰ_X {x}`. The pullback square
   with vertices `ΩX`, `P`, `{x}`, `X` formed with the inclusion `ι : ΩX ⟶ P` is a homotopy pullback square;
   replacing `ι` by a constant map (which is homotopic to `ι`, `P` being contractible) gives a commutative
@@ -2506,24 +2522,24 @@ trivial Kan fibration is a morphism in `(MorphismProperty.monomorphisms SSet).rl
 complexes is a morphism with an inverse up to `SSet.Homotopy`, equivalently an `SSet.IsWeakHomotopyEquivalence`
 between Kan complexes. The index `n` of every notion of this layer is an integer. "`n`-connective" is the notion of
 ModelCategoryTheory, Part KanQuillen §4.1.1 for simplicial sets and §4.1.2 for morphisms; for `n < 0` every
-simplicial set and every morphism is `n`-connective (Kerodon, Remark 3.5.1.2, tag 0518; Example 3.5.1.16, tag
+simplicial set and every morphism is `n`-connective (Kerodon, Rem. 3.5.1.2, tag 0518; Ex. 3.5.1.16, tag
 051B). For `n ≥ 0`, the `n`-skeleton `sk_n(S)` of a simplicial set `S` is Mathlib's subcomplex `S.skeleton (n + 1)`
 (Mathlib's `S.skeleton d` consists of the simplices of dimension `< d`), and `sk_n(S)` is the empty subcomplex for
 `n < 0`. "Dimension `≤ n`" is Mathlib's `SSet.HasDimensionLE`. "`f` is bijective (surjective, injective) on
 `m`-simplices" refers to the map `f.app (op ⦋m⦌)`. For `n ≥ 0`, "`n`-coskeletal", `cosk_n` and the unit
 `X → cosk_n(X)` are Mathlib's `SimplicialObject.IsCoskeletal X n`, `SSet.cosk n` and `(SSet.coskAdj n).unit.app X`;
 for `n < 0` a simplicial set is `n`-coskeletal when it is isomorphic to `Δ[0]`, and `cosk_n(X) = Δ[0]` (Kerodon,
-Example 3.5.3.2, tag 0521).
+Ex. 3.5.3.2, tag 0521).
 
 ### 3.0 Prerequisites
 
 For a chain complex `A` of abelian groups concentrated in degrees `≥ 0`, an object of
-`ChainComplex (ModuleCat ℤ) ℕ`, the Eilenberg–MacLane space `K(A)` (Kerodon, Construction 2.5.6.3, tag 00QT) is
+`ChainComplex (ModuleCat ℤ) ℕ`, the Eilenberg–MacLane space `K(A)` (Kerodon, Constr. 2.5.6.3, tag 00QT) is
 the simplicial set `Idempotents.DoldKan.Γ.obj A ⋙ forget (ModuleCat ℤ)` underlying Mathlib's Dold–Kan simplicial
 module. It is a Kan complex by Tau Ceti's `SimplicialObject.kanComplex_comp_forget_moduleCat`, and its homotopy
 groups at the zero vertex are the homology groups of `A` by Tau Ceti's `ChainComplex.doldKanPiAddEquivHomology`
 and `ChainComplex.doldKanPiZeroEquivHomology`. The complexes `K(G, n)`, for `G` a set (`n = 0`), a group (`n = 1`)
-or an abelian group (`n ≥ 2`) (Kerodon, Construction 2.5.6.9, tag 00QX), are those of ModelCategoryTheory, Part
+or an abelian group (`n ≥ 2`) (Kerodon, Constr. 2.5.6.9, tag 00QX), are those of ModelCategoryTheory, Part
 KanQuillen §5.3.1.
 
 **3.0.1.** Prove that the Eilenberg–MacLane functor is right adjoint to normalized chains (Kerodon,
@@ -2545,14 +2561,14 @@ Kan complexes (Kerodon, Def. 3.5.1.1, tag 04GL) and `n`-connective simplicial se
 `Ex^∞` (Kerodon, Variant 3.5.1.6, tag 04GQ); Part KanQuillen §4.1.2 defines `n`-connective morphisms of simplicial
 sets through the fibers of a Kan fibration replacing the morphism (Kerodon, Variant 3.5.1.15, tag 04H1), and
 proves: independence of the replacement; invariance under weak homotopy equivalence of arrows; a morphism is a weak
-homotopy equivalence exactly when it is `n`-connective for every `n` (Kerodon, Remark 3.5.1.19, tag 04HJ);
+homotopy equivalence exactly when it is `n`-connective for every `n` (Kerodon, Rem. 3.5.1.19, tag 04HJ);
 transitivity (Part KanQuillen §4.1.2). A morphism is 0-connective exactly when it is surjective on `π₀` (Kerodon,
-Example 3.5.1.17, tag 051C): this is the case `n = 0` of §3.1.1 together with the invariance under weak homotopy
+Ex. 3.5.1.17, tag 051C): this is the case `n = 0` of §3.1.1 together with the invariance under weak homotopy
 equivalence. Part KanQuillen §4.2.1 proves that a Kan fibration is `n`-connective exactly when each of its fibers
 `SSet.fiber f y` is `n`-connective (Kerodon, Prop. 3.5.1.22, tag 04H7).
 
 **3.1.1.** Prove that Kerodon's definition of `n`-connective morphisms through homotopy groups agrees with the
-definition of Part KanQuillen §4.1.2 (Kerodon, Def. 3.5.1.13, tag 04GZ; Remark 3.5.1.14, tag 04H0). Let `f : X → Y`
+definition of Part KanQuillen §4.1.2 (Kerodon, Def. 3.5.1.13, tag 04GZ; Rem. 3.5.1.14, tag 04H0). Let `f : X → Y`
 be a morphism of Kan complexes and `n ≥ 0`. Then `f` is `0`-connective if and only if `π₀(f) : π₀ X → π₀ Y` is
 surjective, and for `n > 0` it is `n`-connective if and only if `π₀(f)` is bijective and, for every vertex `x` of
 `X` with image `y`, the map `π_m(X, x) → π_m(Y, y)` is bijective for `0 < m < n` and surjective for `m = n`.
@@ -2569,27 +2585,28 @@ exact sequence of a Kan fibration; Kerodon, Thm 3.2.6.1, tag 00WM); Tau Ceti `SS
 
 **3.1.2.** Prove the following basic properties of connectivity, for simplicial sets `X`, `Y`, a morphism
 `f : X → Y` and an integer `n`.
-- `X` is `n`-connective if and only if `X → Δ[0]` is `n`-connective (Kerodon, Example 3.5.1.18, tag 04H3).
+- `X` is `n`-connective if and only if `X → Δ[0]` is `n`-connective (Kerodon, Ex. 3.5.1.18, tag 04H3).
 - Monotonicity: an `n`-connective simplicial set or morphism is `m`-connective for every `m ≤ n` (Kerodon,
-  Remark 3.5.1.21, tag 04H5).
-- If `f` and `f'` are homotopic, then `f` is `n`-connective if and only if `f'` is (Kerodon, Remark 3.5.1.20,
+  Rem. 3.5.1.21, tag 04H5).
+- If `f` and `f'` are homotopic, then `f` is `n`-connective if and only if `f'` is (Kerodon, Rem. 3.5.1.20,
   tag 04H4). If `X` and `Y` are weakly homotopy equivalent, then `X` is `n`-connective if and only if `Y` is
-  (Kerodon, Remark 3.5.1.5, tag 04GP).
+  (Kerodon, Rem. 3.5.1.5, tag 04GP).
 - `X` is 0-connective if and only if it is nonempty; `X` is 1-connective if and only if it is connected, that is
   `π₀ X` is a singleton; a Kan complex `X` is 2-connective if and only if it is connected and `π_1(X, x)` is
   trivial for one, equivalently every, vertex `x` (Kerodon, Examples 3.5.1.7–3.5.1.9, tags 04GR, 04GS, 04GT).
 - For a Kan complex `X` and `n > 0`: `X` is `n`-connective if and only if it is connected and `π_m(X, x)` is
-  trivial for `0 < m < n` at one vertex `x` (Kerodon, Remark 3.5.1.4, tag 04GN).
+  trivial for `0 < m < n` at one vertex `x` (Kerodon, Rem. 3.5.1.4, tag 04GN).
 - For a Kan fibration `f`: `f` is `n`-connective as soon as the fiber `SSet.fiber f y` is `n`-connective for one
-  vertex `y` in each connected component of `Y` (Kerodon, Remark 3.5.1.23, tag 051D).
+  vertex `y` in each connected component of `Y` (Kerodon, Rem. 3.5.1.23, tag 051D).
 - `X` is weakly contractible (`SSet.IsWeaklyContractible`) if and only if it is `n`-connective for every `n`
-  (Kerodon, Remark 3.5.1.11, tag 051A).
+  (Kerodon, Rem. 3.5.1.11, tag 051A).
 
 The route: each clause follows from the definitions of Part KanQuillen §4.1.1, §4.1.2, the comparison §3.1.1, the
 change of base point isomorphisms of homotopy groups and the invariance of the fibers of a Kan fibration along
-edges of the base (Kerodon, Remark 3.3.7.3, tag 0512).
+edges of the base (Kerodon, Rem. 3.3.7.3, tag 0512).
 
-*Needs:* §3.1.1; ModelCategoryTheory, Part KanQuillen §4.1.1, §4.1.2, §4.2.1, §3.1.2 (change of base point); Tau Ceti
+*Needs:* §3.1.1; ModelCategoryTheory, Part KanQuillen §4.1.1, §4.1.2, §4.2.1, §3.1.2 (change of base point); Tau
+Ceti
 `SSet.IsWeaklyContractible`, `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`; Mathlib `SSet.π₀`.
 
 **3.1.3.** Prove the characterizations of `n`-connective Kan complexes (Kerodon, Prop. 3.5.1.12, tag 04GV). For a
@@ -2602,8 +2619,8 @@ Part KanQuillen §4.2.1 for the Kan fibration `X → Δ[0]`; (3) ⇒ (4) applies
 a morphism `∂Δ[m] → X` into a Kan complex extends to `Δ[m]` if and only if it is nullhomotopic (Kerodon,
 Variant 3.2.4.12, tag 050W).
 
-*Needs:* ModelCategoryTheory, Part KanQuillen §4.2.1; §1.2 (tag 050W);
-Mathlib `SSet.hasDimensionLT_prod`, `SSet.HasDimensionLE`.
+*Needs:* §1.2 (tag 050W); Mathlib `SSet.hasDimensionLT_prod`, `SSet.HasDimensionLE`; ModelCategoryTheory,
+Part KanQuillen §4.2.1.
 
 **3.1.4.** Prove that `n`-connective morphisms are stable under homotopy pullback (Kerodon, Cor. 3.5.1.24,
 tag 051E). Let a homotopy pullback square of simplicial sets have vertical maps `f : X → Y` (left) and
@@ -2613,7 +2630,7 @@ replace the square by one in which `f` and `f'` are Kan fibrations; then the map
 homotopy equivalences (§2.1.12), and the claim follows from the fiberwise criterion
 with the one-vertex-per-component clause of §3.1.2.
 
-*Needs:* §3.1.2; ModelCategoryTheory, Part KanQuillen §4.2.1; §2.1.8, §2.1.12.
+*Needs:* §3.1.2; §2.1.8, §2.1.12; ModelCategoryTheory, Part KanQuillen §4.2.1.
 
 **3.1.5.** Prove the homotopy fiber criterion (Kerodon, Cor. 3.5.1.25, tag 051F). For a morphism `f : X → Y` of Kan
 complexes and an integer `n` the following are equivalent: (1) `f` is `n`-connective; (2) for every morphism of
@@ -2635,10 +2652,12 @@ then `f` is `n`-connective; (3) if `f` is `n`-connective and `X` is `(n + 1)`-co
 *Needs:* §3.1.1; ModelCategoryTheory, Part KanQuillen §4.1.1, §4.1.2.
 
 **3.1.7.** Prove the pointed criterion for connectivity (Kerodon, Cor. 3.5.1.27, tag 051G). For a simplicial set
-`Y` and an integer `n ≥ −1` the following are equivalent: (1) `Y` is `n`-connective; (2) `Y` is nonempty and for
+`Y` and an integer `n ≥ 0` the following are equivalent: (1) `Y` is `n`-connective; (2) `Y` is nonempty and for
 every vertex `y` the inclusion `{y} → Y` is `(n − 1)`-connective; (3) there is a vertex `y` for which the
-inclusion `{y} → Y` is `(n − 1)`-connective. The route: §3.1.6 applied to `Δ[0] → Y`, using that `Δ[0]` is
-`m`-connective for every `m`.
+inclusion `{y} → Y` is `(n − 1)`-connective. Kerodon states the corollary for `n ≥ −1`; the case `n = −1` fails
+for the empty simplicial set, which is `(−1)`-connective (every simplicial set is `n`-connective for `n < 0`) and
+has no vertex. The route: §3.1.6 applied to `Δ[0] → Y`, using that `Δ[0]` is `m`-connective for every `m` and that
+an `n`-connective simplicial set with `n ≥ 0` is nonempty.
 
 *Needs:* §3.1.6.
 
@@ -2685,8 +2704,8 @@ pushout (Kerodon, Cor. 3.5.2.7, tag 051S) is Part KanQuillen §4.3.1.
 
 **3.2.1.** Prove the skeletal criterion (Kerodon, Cor. 3.5.2.2, tag 051L). Let `n` be an integer and `f : X → Y` a
 morphism of simplicial sets which is bijective on `k`-simplices for `k < n` and surjective on `n`-simplices. Then
-`f` is `n`-connective. In particular the inclusion `sk_n(X) ⊆ X` is `n`-connective (Kerodon, Example 3.5.2.3,
-tag 051M), and a Kan complex `X` with `sk_n(X) ≅ Δ[0]` is `(n + 1)`-connective (Kerodon, Example 3.5.1.10,
+`f` is `n`-connective. In particular the inclusion `sk_n(X) ⊆ X` is `n`-connective (Kerodon, Ex. 3.5.2.3,
+tag 051M), and a Kan complex `X` with `sk_n(X) ≅ Δ[0]` is `(n + 1)`-connective (Kerodon, Ex. 3.5.1.10,
 tag 0519). The route: for `n ≤ 0` this is surjectivity on `π₀`. For `n > 0`, factor `f = f' ∘ i` by the small
 object argument for the set of horn inclusions `Λ[m, j] ⊆ Δ[m]` with `m > n`; then `i` is anodyne and bijective
 on simplices of dimension `< n`, and `f'` is a Kan fibration (it lifts against horns of dimension `≤ n` because
@@ -2730,7 +2749,7 @@ is `n`-reduced if it has exactly one `m`-simplex for every `0 ≤ m ≤ n`; equi
 *Needs:* Mathlib `SSet.skeleton`.
 
 **3.2.6.** Prove that connective simplicial sets have reduced models (Kerodon, Prop. 3.5.2.9, tag 051V;
-Remark 3.5.2.10, tag 051X). For a simplicial set `X` and `n ≥ 0`, `X` is `(n + 1)`-connective if and only if there
+Rem. 3.5.2.10, tag 051X). For a simplicial set `X` and `n ≥ 0`, `X` is `(n + 1)`-connective if and only if there
 is a weak homotopy equivalence `X → Y` with `Y` `n`-reduced; and `Y` can be chosen to be a Kan complex. The
 route: if `Y` is `n`-reduced, a vertex inclusion `{y} → Y` is bijective on simplices of dimension `≤ n`, hence
 `n`-connective by §3.2.1, so `Y` is `(n + 1)`-connective by §3.1.7. Conversely choose an anodyne map `X → Q` to a
@@ -2752,8 +2771,8 @@ the restriction map is a Kan fibration (Kerodon, Thm 3.1.3.1, tag 00TK), and by 
 lifting problems against `A' ⊆ B'` with `B'` of dimension `≤ n` are lifting problems for `f` against
 `(A ⊗ B') ∪ (B ⊗ A') ⊆ B ⊗ B'`, of dimension `≤ m + n` by `SSet.hasDimensionLT_prod`.
 
-*Needs:* ModelCategoryTheory, Part KanQuillen §4.2.1; §1.1 (tag 00TK),
-Layer 2 (tag 0109); Mathlib `SSet.hasDimensionLT_prod`, `SSet.fibration_pullbackObjObjπ`.
+*Needs:* §1.1 (tag 00TK), Layer 2 (tag 0109); Mathlib `SSet.hasDimensionLT_prod`, `SSet.fibration_pullbackObjObjπ`;
+ModelCategoryTheory, Part KanQuillen §4.2.1.
 
 ### 3.3 Coskeletal simplicial sets
 
@@ -2766,25 +2785,25 @@ Mathlib supplies the coskeletal vocabulary for `n ≥ 0`: `SimplicialObject.IsCo
 comparison is §3.3.1.
 
 **3.3.1.** Prove the characterizations of `n`-coskeletal simplicial sets (Kerodon, Def. 3.5.3.1, tag 0520;
-Prop. 3.5.3.10, tag 0529; Remark 3.5.3.11, tag 052A; Cor. 3.5.3.13, tag 052C; Remark 3.5.3.14, tag 052D). For a
+Prop. 3.5.3.10, tag 0529; Rem. 3.5.3.11, tag 052A; Cor. 3.5.3.13, tag 052C; Rem. 3.5.3.14, tag 052D). For a
 simplicial set `X` and `n ≥ 0` the following are equivalent: (1) `SimplicialObject.IsCoskeletal X n`; (2) for
 every `m > n`, every morphism `∂Δ[m] → X` extends uniquely to `Δ[m]`; (3) for every simplicial set `S`,
 restriction along `sk_n(S) ⊆ S` is a bijection `Hom(S, X) → Hom(sk_n(S), X)`; (4) condition (3) for
 `S = Δ[m]`, `m ≥ 0`; (5) for every `m ≥ 0` the map from `X_m` to the limit of `X_k` over the category of
 simplices `[k] → [m]` of `Δ[m]` of dimension `k ≤ n` is a bijection. For `n < 0`, condition (2) (for all
-`m ≥ 0`) and condition (3) each hold if and only if `X ≅ Δ[0]` (Kerodon, Example 3.5.3.2, tag 0521). The route:
+`m ≥ 0`) and condition (3) each hold if and only if `X ≅ Δ[0]` (Kerodon, Ex. 3.5.3.2, tag 0521). The route:
 (1) ⇔ (5) is the pointwise formula for right Kan extensions, and (5) ⇔ (4) because `sk_n(Δ[m])` is the colimit
 of its simplices of dimension `≤ n`; (3) ⇒ (2) because `sk_n(Δ[m]) = sk_n(∂Δ[m])` for `m > n`; (2) ⇒ (3) by
 induction along the skeletal filtration of `S`, each step being a pushout of boundary inclusions of dimension
 `> n` (Kerodon, Prop. 1.1.4.12, tag 001B). API:
-- monotonicity: an `m`-coskeletal simplicial set is `n`-coskeletal for `n ≥ m` (Kerodon, Remark 3.5.3.6,
+- monotonicity: an `m`-coskeletal simplicial set is `n`-coskeletal for `n ≥ m` (Kerodon, Rem. 3.5.3.6,
   tag 0525);
-- `n`-coskeletal simplicial sets are closed under limits in `SSet` (Kerodon, Remark 3.5.3.7, tag 0526);
-- for `n > 0`, `X` is `n`-coskeletal if and only if each connected component of `X` is (Kerodon, Remark 3.5.3.8,
+- `n`-coskeletal simplicial sets are closed under limits in `SSet` (Kerodon, Rem. 3.5.3.7, tag 0526);
+- for `n > 0`, `X` is `n`-coskeletal if and only if each connected component of `X` is (Kerodon, Rem. 3.5.3.8,
   tag 0527);
 - the nerve of a partially ordered set, and every discrete simplicial set, is 1-coskeletal (Kerodon,
-  Example 3.5.3.3, tag 0522); the nerve of a category is 2-coskeletal, which is Mathlib's instance
-  `SimplicialObject.IsCoskeletal (nerve C) 2` (Kerodon, Example 3.5.3.4, tag 0523).
+  Ex. 3.5.3.3, tag 0522); the nerve of a category is 2-coskeletal, which is Mathlib's instance
+  `SimplicialObject.IsCoskeletal (nerve C) 2` (Kerodon, Ex. 3.5.3.4, tag 0523).
 
 *Needs:* Mathlib `SimplicialObject.IsCoskeletal`, `SimplicialObject.isCoskeletal_iff_isIso`, `SSet.skeleton`,
 `SSet.skeletonOfMono`, `SSet.relativeCellComplexOfMono` (the skeletal filtration as a relative cell complex).
@@ -2812,8 +2831,8 @@ simplicial set `X` (Kerodon, Cor. 3.5.3.12, tag 052B). The route: by §3.3.1 (3)
 for `n < 0` the map `X → Δ[0]` does. API:
 - for every simplicial set `S` there is a bijection `Hom(S, cosk_n(X)) ≅ Hom(sk_n(S), X)`, natural in `S` and
   `X`, compatible with restriction from `Hom(S, X)`; in particular the `m`-simplices of `cosk_n(X)` are the
-  morphisms `sk_n(Δ[m]) → X` (Kerodon, Remark 3.5.3.21, tag 052L);
-- the unit `X → cosk_n(X)` is `n`-connective (Kerodon, Remark 3.5.3.22, tag 052M), by §3.2.1;
+  morphisms `sk_n(Δ[m]) → X` (Kerodon, Rem. 3.5.3.21, tag 052L);
+- the unit `X → cosk_n(X)` is `n`-connective (Kerodon, Rem. 3.5.3.22, tag 052M), by §3.2.1;
 - for `m ≤ n` there is a unique transition map `cosk_n(X) → cosk_m(X)` compatible with the units, natural in `X`,
   and these maps compose.
 
@@ -2830,7 +2849,7 @@ conclude that the comparison `cosk_n(X) → Y` is an isomorphism.
 
 *Needs:* §3.3.1, §3.3.3, §3.3.4.
 
-**3.3.6.** Prove the exactness properties of the coskeleton functor (Kerodon, Remark 3.5.3.20, tag 052K). For every
+**3.3.6.** Prove the exactness properties of the coskeleton functor (Kerodon, Rem. 3.5.3.20, tag 052K). For every
 integer `n`, the functor `cosk_n : SSet ⥤ SSet` preserves small limits and filtered colimits; for `n > 0` it
 preserves coproducts. The route: by §3.3.4, `cosk_n(X)_m = Hom(sk_n(Δ[m]), X)`; `sk_n(Δ[m])` is a finite
 simplicial set, hence a finitely presentable object of `SSet`, and it is connected when `n > 0`.
@@ -2850,14 +2869,14 @@ and a filler in `X` restricts to the required morphism `sk_n(Δ[m]) → X`.
 simplicial set `X` is weakly `n`-coskeletal if the restriction map `Hom(Δ[m], X) → Hom(∂Δ[m], X)` is bijective
 for every `m ≥ max(n + 2, 0)` and, when `n ≥ −1`, injective for `m = n + 1`. API:
 - an `n`-coskeletal simplicial set is weakly `n`-coskeletal, and a weakly `n`-coskeletal simplicial set is
-  `(n + 1)`-coskeletal (Kerodon, Remark 3.5.4.2, tag 052S);
+  `(n + 1)`-coskeletal (Kerodon, Rem. 3.5.4.2, tag 052S);
 - for `n ≤ −2`, `X` is weakly `n`-coskeletal if and only if `X ≅ Δ[0]`; `X` is weakly `(−1)`-coskeletal if and
   only if `X` is empty or `X ≅ Δ[0]` (Kerodon, Examples 3.5.4.3, 3.5.4.4, tags 052T, 052U);
 - the nerve of a partially ordered set, and every discrete simplicial set, is weakly 0-coskeletal; the nerve of
   a category is weakly 1-coskeletal (Kerodon, Examples 3.5.4.5, 3.5.4.6, tags 052V, 052W);
-- weakly `n`-coskeletal simplicial sets are closed under limits (Kerodon, Remark 3.5.4.9, tag 052Z);
+- weakly `n`-coskeletal simplicial sets are closed under limits (Kerodon, Rem. 3.5.4.9, tag 052Z);
 - for `n ≥ 0`, `X` is weakly `n`-coskeletal if and only if each connected component of `X` is (Kerodon,
-  Remark 3.5.4.10, tag 0530);
+  Rem. 3.5.4.10, tag 0530);
 - for a Kan complex `X` and `n ≥ −1`: `X` is weakly `n`-coskeletal if and only if
   `Hom(Δ[m], X) → Hom(∂Δ[m], X)` is injective for every `m > n` (Kerodon, Exercise 3.5.4.11, tag 0531); for the
   nontrivial direction, given `σ₀ : ∂Δ[m] → X` with `m ≥ n + 2`, fill the horn `Λ[m, 0]` to a simplex `σ` and
@@ -2898,8 +2917,8 @@ for `n ≥ 0` a subcomplex of `cosk_n(X)`; for `n = −1` the image of `cosk_0(X
 nonempty and empty otherwise; for `n ≤ −2` it is `Δ[0]`. Prove that the composite
 `X → cosk_{n+1}(X) → cosk°_n(X)` exhibits `cosk°_n(X)` as a weak `n`-coskeleton of `X`. API:
 - for every simplicial set `S`, `Hom(S, cosk°_n(X))` is identified, naturally in `S` and `X`, with the set of
-  morphisms `sk_n(S) → X` which extend to `sk_{n+1}(S)` (Kerodon, Remark 3.5.4.21, tag 053B);
-- the map `X → cosk°_n(X)` is `(n + 1)`-connective (Kerodon, Remark 3.5.4.16, tag 0536), by §3.2.1;
+  morphisms `sk_n(S) → X` which extend to `sk_{n+1}(S)` (Kerodon, Rem. 3.5.4.21, tag 053B);
+- the map `X → cosk°_n(X)` is `(n + 1)`-connective (Kerodon, Rem. 3.5.4.16, tag 0536), by §3.2.1;
 - `cosk°_n(X)` is `(n + 1)`-coskeletal, and `X → cosk°_n(X)` factors uniquely through `X → cosk_{n+1}(X)`;
 - a morphism exhibiting an `n`-coskeleton need not exhibit a weak `n`-coskeleton (Kerodon, Warning 3.5.4.15,
   tag 0535): the unit `∂Δ[1] → cosk_0(∂Δ[1])` is not surjective on edges, since `cosk_0(∂Δ[1])` has an edge
@@ -2955,7 +2974,7 @@ Notation 3.5.4.19, tag 0539; Prop. 3.5.4.26, tag 053H). For a Kan complex `X` an
 `cosk_n(X)`, the image of the unit `X → cosk_n(X)`, which is the Postnikov section `X(n)` of ModelCategoryTheory,
 Part KanQuillen §5.1.2, and `X → cosk°_n(X)` is the map `X → X(n)`. For an arbitrary simplicial set `X` the
 image of the unit is contained in `cosk°_n(X)`. The route: by §3.4.9 the map is a Kan fibration, it is bijective
-on vertices, and a Kan fibration lifts every simplex one of whose vertices lifts (Kerodon, Remark 3.1.2.8,
+on vertices, and a Kan fibration lifts every simplex one of whose vertices lifts (Kerodon, Rem. 3.1.2.8,
 tag 050K).
 
 *Needs:* §3.4.9, §3.4.5; ModelCategoryTheory, Part KanQuillen §5.1.2.
@@ -2966,12 +2985,12 @@ tag 050K).
 such that for every `m > n` and every `0 ≤ i ≤ m` the restriction map `Hom(Δ[m], X) → Hom(Λ[m, i], X)` is
 bijective. API:
 - a Kan complex `X` is an `n`-groupoid if and only if any two simplices of dimension `m > n` with the same
-  restriction to some horn `Λ[m, i]` are equal (Kerodon, Remark 3.5.5.2, tag 053N);
-- monotonicity: an `m`-groupoid is an `n`-groupoid for `n ≥ m` (Kerodon, Remark 3.5.5.3, tag 053P);
-- `X` is an `n`-groupoid if and only if each connected component of `X` is (Kerodon, Remark 3.5.5.5, tag 053R);
+  restriction to some horn `Λ[m, i]` are equal (Kerodon, Rem. 3.5.5.2, tag 053N);
+- monotonicity: an `m`-groupoid is an `n`-groupoid for `n ≥ m` (Kerodon, Rem. 3.5.5.3, tag 053P);
+- `X` is an `n`-groupoid if and only if each connected component of `X` is (Kerodon, Rem. 3.5.5.5, tag 053R);
 - if `X` is a limit in `SSet` of a diagram of `n`-groupoids and `X` is a Kan complex, then `X` is an
   `n`-groupoid; in particular products of `n`-groupoids and fibers of Kan fibrations between `n`-groupoids are
-  `n`-groupoids (Kerodon, Remark 3.5.5.6, tag 053S);
+  `n`-groupoids (Kerodon, Rem. 3.5.5.6, tag 053S);
 - an isomorphic copy of an `n`-groupoid is an `n`-groupoid, and `Xᵒᵖ` is an `n`-groupoid when `X` is.
 
 *Needs:* Mathlib `SSet.KanComplex`, `SSet.horn`.
@@ -3043,7 +3062,7 @@ are equivalent and (1) always holds. The route: (1) ⇒ (2) by lifting an `n`-si
 `X ×_{Fun({0}, Y)} Fun(Δ[1], Y) → Y`, which is `n`-connective by §3.1.6, lift up to a homotopy constant on
 `∂Δ[n]` by ModelCategoryTheory, Part KanQuillen §4.2.1, and conclude with §3.5.6.
 
-*Needs:* §3.2.1, §3.1.6, §3.5.6; ModelCategoryTheory, Part KanQuillen §4.2.1; §1.1 (tag 0101).
+*Needs:* §3.2.1, §3.1.6, §3.5.6; §1.1 (tag 0101); ModelCategoryTheory, Part KanQuillen §4.2.1.
 
 **3.5.9.** Prove rigidity of `n`-groupoids (Kerodon, Cor. 3.5.5.16, tag 0541). Let `n ≥ 0` and let `f : X → Y` be
 a homotopy equivalence of `n`-groupoids which is bijective on `m`-simplices for `m < n`. Then `f` is an
@@ -3075,11 +3094,11 @@ tag 0544). Let `X` be a Kan complex and `n ≥ 0`. A morphism of Kan complexes `
 fundamental `n`-groupoid of `X` if: (a) `Y` is an `n`-groupoid; (b) `f` is bijective on `m`-simplices for
 `m < n`; (c) `f` is surjective on `n`-simplices; (d) two `n`-simplices `σ`, `σ'` of `X` with `f(σ) = f(σ')` are
 homotopic relative to `∂Δ[n]`. API:
-- such an `f` is a Kan fibration and is surjective on simplices of every dimension (Kerodon, Remark 3.5.6.2,
+- such an `f` is a Kan fibration and is surjective on simplices of every dimension (Kerodon, Rem. 3.5.6.2,
   tag 0545), by §3.5.8 for `n > 0` and §3.5.2 for `n = 0`;
 - conversely to (d), `n`-simplices of `X` homotopic relative to `∂Δ[n]` have the same image, by §3.5.6;
 - for an `n`-groupoid `X`, the identity exhibits `X` as a fundamental `n`-groupoid of itself (Kerodon,
-  Example 3.5.6.4, tag 0547).
+  Ex. 3.5.6.4, tag 0547).
 
 *Needs:* §3.5.1, §3.5.2, §3.5.6, §3.5.8; Mathlib `SSet.RelativeMorphism.Homotopy`.
 
@@ -3095,19 +3114,19 @@ to `X`.
 *Needs:* §3.6.1, §3.5.5, §3.5.6, §3.5.7, §3.4.2.
 
 **3.6.3.** Construct the fundamental `n`-groupoid `π_{≤n}(X)` of a Kan complex `X`, for `n ≥ 0` (Kerodon,
-Construction 3.5.6.10, tag 054D; Notation 3.5.6.6, tag 0549). By §3.4.5 an `m`-simplex of `cosk°_n(X)` is a
+Constr. 3.5.6.10, tag 054D; Notation 3.5.6.6, tag 0549). By §3.4.5 an `m`-simplex of `cosk°_n(X)` is a
 morphism `σ : sk_n(Δ[m]) → X` which extends to `sk_{n+1}(Δ[m])`. Write `σ ∼_m σ'` if `σ` and `σ'` are homotopic
 relative to `sk_{n−1}(Δ[m])`. The relations `∼_m` are equivalence relations compatible with the simplicial
 operators, and `π_{≤n}(X)` is the quotient simplicial set, with `m`-simplices `cosk°_n(X)_m / ∼_m`; it comes
 with an epimorphism `q : cosk°_n(X) → π_{≤n}(X)` and the comparison map `v : X → cosk°_n(X) → π_{≤n}(X)`. API:
 - `∼_m` is equality for `m < n`, so `v` is bijective on simplices of dimension `< n` and surjective on
   `n`-simplices, and two `n`-simplices of `X` have the same image under `v` if and only if they are homotopic
-  relative to `∂Δ[n]` (Kerodon, Remark 3.5.6.11, tag 054E);
+  relative to `∂Δ[n]` (Kerodon, Rem. 3.5.6.11, tag 054E);
 - `X ↦ π_{≤n}(X)` is a functor from Kan complexes to simplicial sets, and `q`, `v` are natural.
 
 *Needs:* §3.4.5; Mathlib `SSet.RelativeMorphism.Homotopy`; §1.2 (tag 00V9).
 
-**3.6.4.** Prove the description of morphisms into `π_{≤n}(X)` (Kerodon, Prop. 3.5.6.12, tag 054F; Remark 3.5.6.13,
+**3.6.4.** Prove the description of morphisms into `π_{≤n}(X)` (Kerodon, Prop. 3.5.6.12, tag 054F; Rem. 3.5.6.13,
 tag 054G). Let `X` be a Kan complex, `n ≥ 0` and `A` a simplicial set. Then composition with `q` is a surjection
 `θ : Hom(A, cosk°_n(X)) → Hom(A, π_{≤n}(X))`; and if `f₀, f₁ : A → cosk°_n(X)` correspond to
 `u₀, u₁ : sk_n(A) → X`, then `θ(f₀) = θ(f₁)` if and only if `u₀` and `u₁` are homotopic relative to
@@ -3148,8 +3167,8 @@ conditions (b), (c), (d) of §3.6.1 are the first API clause of §3.6.3, and (a)
 
 *Needs:* §3.6.1, §3.6.2, §3.6.3, §3.6.6.
 
-**3.6.8.** Prove the identification of the fundamental `n`-groupoid in low degrees (Kerodon, Example 3.5.6.3,
-tag 0546; Warning 3.5.6.7, tag 054A; Example 3.5.6.8, tag 054B). For a Kan complex `X`: the map
+**3.6.8.** Prove the identification of the fundamental `n`-groupoid in low degrees (Kerodon, Ex. 3.5.6.3,
+tag 0546; Warning 3.5.6.7, tag 054A; Ex. 3.5.6.8, tag 054B). For a Kan complex `X`: the map
 `SSet.toπ₀ X : X → (Functor.const SimplexCategoryᵒᵖ).obj (π₀ X)` exhibits the constant simplicial set on `π₀ X`
 as a fundamental 0-groupoid of `X`, so `π_{≤0}(X) ≅ π₀ X`; and the tautological map from `X` to the nerve of
 `SSet.FundamentalGroupoid X` exhibits that nerve as a fundamental 1-groupoid of `X`, so `π_{≤1}(X)` is
@@ -3166,7 +3185,7 @@ ModelCategoryTheory, Part KanQuillen §5.1.1 calls a Kan complex `n`-truncated, 
 trivial for all `m > n` and all vertices `x`, `(−1)`-truncated when it is empty or weakly contractible, and
 `n`-truncated for `n ≤ −2` when it is weakly contractible. Kerodon's definition is a filling condition, defined for
 every integer `n`; it is the definition of this layer, and §3.7.3 proves that the two agree for `n ≥ −1`; for `n ≤
-−2` both mean weakly contractible (Kerodon, Example 3.5.7.3, tag 054R). The characterization of the Kan complexes
+−2` both mean weakly contractible (Kerodon, Ex. 3.5.7.3, tag 054R). The characterization of the Kan complexes
 homotopy equivalent to `K(G, n)` as the `n`-connective `n`-truncated ones (Kerodon, Prop. 3.5.0.1, tag 0514; Cor.
 3.5.7.19, tag 0556) is Part KanQuillen §5.3.5.
 
@@ -3174,12 +3193,12 @@ homotopy equivalent to `K(G, n)` as the `n`-connective `n`-truncated ones (Kerod
 `X` is `n`-truncated if for every integer `m ≥ max(n + 2, 0)` every morphism `∂Δ[m] → X` extends to `Δ[m]`. API:
 - monotonicity: an `n`-truncated Kan complex is `m`-truncated for `m ≥ n`;
 - an `(n + 1)`-coskeletal Kan complex is `n`-truncated; for `n ≥ 0`, an `n`-groupoid is `n`-truncated, by §3.5.5
-  (Kerodon, Example 3.5.7.2, tag 054Q);
-- for `n ≤ −2`, `X` is `n`-truncated if and only if it is contractible (Kerodon, Example 3.5.7.3, tag 054R); `X`
-  is `(−1)`-truncated if and only if it is empty or contractible (Kerodon, Example 3.5.7.4, tag 054S);
-- `n`-truncated Kan complexes are closed under products and filtered colimits (Kerodon, Remark 3.5.7.6,
+  (Kerodon, Ex. 3.5.7.2, tag 054Q);
+- for `n ≤ −2`, `X` is `n`-truncated if and only if it is contractible (Kerodon, Ex. 3.5.7.3, tag 054R); `X`
+  is `(−1)`-truncated if and only if it is empty or contractible (Kerodon, Ex. 3.5.7.4, tag 054S);
+- `n`-truncated Kan complexes are closed under products and filtered colimits (Kerodon, Rem. 3.5.7.6,
   tag 054U);
-- for `n ≥ 0`, `X` is `n`-truncated if and only if each connected component of `X` is (Kerodon, Remark 3.5.7.13,
+- for `n ≥ 0`, `X` is `n`-truncated if and only if each connected component of `X` is (Kerodon, Rem. 3.5.7.13,
   tag 054Z).
 
 *Needs:* Mathlib `SSet.KanComplex`, `SSet.boundary`; §3.3.1, §3.5.5; Tau Ceti
@@ -3194,18 +3213,18 @@ only if it is nullhomotopic (Kerodon, Variant 3.2.4.12, tag 050W); `σ₀` is ho
 
 *Needs:* §3.7.1; §1.2 (tag 050W).
 
-**3.7.3.** Prove the comparison with homotopy groups (Kerodon, Prop. 3.5.7.9, tag 054V; Remark 3.5.7.10, tag 054W;
-Remark 3.5.7.11, tag 054X). For a Kan complex `X` and `n ≥ 0`, `X` is `n`-truncated in the sense of §3.7.1 if and
+**3.7.3.** Prove the comparison with homotopy groups (Kerodon, Prop. 3.5.7.9, tag 054V; Rem. 3.5.7.10, tag 054W;
+Rem. 3.5.7.11, tag 054X). For a Kan complex `X` and `n ≥ 0`, `X` is `n`-truncated in the sense of §3.7.1 if and
 only if `π_m(X, x)` is a singleton for every `m > n` and every vertex `x`; that is, if and only if it is
 `n`-truncated in the sense of ModelCategoryTheory, Part KanQuillen §5.1.1. It suffices to test one vertex in each
 connected component. For `n = −1`: `X` is `(−1)`-truncated if and only if `π_m(X, x)` is a singleton for every
 `m ≥ 0` and every vertex `x`. The route: for `m ≥ 1`, every morphism `∂Δ[m] → X` extends if and only if
 `π_{m−1}(X, x)` is a singleton for all `x` (Kerodon, Lemma 3.2.4.13, tag 050X).
 
-*Needs:* §3.7.1; ModelCategoryTheory, Part KanQuillen §5.1.1, §3.1.2 (change of base point); §1.2.8; Tau Ceti
-`SSet.KanComplex.π`.
+*Needs:* §3.7.1; §1.2.8; Tau Ceti `SSet.KanComplex.π`; ModelCategoryTheory, Part KanQuillen §5.1.1, §3.1.2 (change
+of base point).
 
-**3.7.4.** Prove the characterizations of 0-truncated Kan complexes (Kerodon, Example 3.5.7.5, tag 054T). For a Kan
+**3.7.4.** Prove the characterizations of 0-truncated Kan complexes (Kerodon, Ex. 3.5.7.5, tag 054T). For a Kan
 complex `X` the following are equivalent: (1) `X` is 0-truncated; (2) every connected component of `X` is
 contractible; (3) `SSet.toπ₀ X : X → π₀ X` is a trivial Kan fibration; (4) `SSet.toπ₀ X` is a homotopy
 equivalence; (5) `X` is homotopy equivalent to a discrete simplicial set. The route: (1) ⇔ (2) by the component
@@ -3237,7 +3256,7 @@ complex; (4) the unit `X → cosk_{n+1}(X)` is a homotopy equivalence. The route
 *Needs:* §3.7.1, §3.7.2, §3.7.5, §3.3.4, §3.3.7.
 
 **3.7.8.** Prove the groupoid characterization of truncatedness (Kerodon, Variant 3.5.7.17, tag 0554;
-Example 3.5.7.18, tag 0555). For a Kan complex `X` and `n ≥ 0` the following are equivalent: (1) `X` is
+Ex. 3.5.7.18, tag 0555). For a Kan complex `X` and `n ≥ 0` the following are equivalent: (1) `X` is
 `n`-truncated; (2) there is a homotopy equivalence `X → Y` with `Y` an `n`-groupoid; (3) `v : X → π_{≤n}(X)` is
 a homotopy equivalence. In particular `X` is 1-truncated if and only if it is homotopy equivalent to the nerve
 of a groupoid, if and only if `X → N(SSet.FundamentalGroupoid X)` is a homotopy equivalence. The route:
@@ -3251,14 +3270,14 @@ complexes `f : X → Y` exhibits `Y` as an `n`-truncation of `X` if `Y` is `n`-t
 `(n + 1)`-connective. API:
 - for `n ≥ 0`: `f` exhibits `Y` as an `n`-truncation of `X` if and only if `π₀(f)` is bijective, `π_m(f)` is
   bijective at every vertex of `X` for `0 < m ≤ n`, and `π_m(Y, y)` is trivial for `m > n` and every `y`
-  (Kerodon, Remark 3.5.7.21, tag 0558);
-- the condition depends only on the homotopy class of `f` (Kerodon, Remark 3.5.7.22, tag 0559), and is invariant
-  under composition with a homotopy equivalence `Y → Z` (Kerodon, Remark 3.5.7.23, tag 055A);
+  (Kerodon, Rem. 3.5.7.21, tag 0558);
+- the condition depends only on the homotopy class of `f` (Kerodon, Rem. 3.5.7.22, tag 0559), and is invariant
+  under composition with a homotopy equivalence `Y → Z` (Kerodon, Rem. 3.5.7.23, tag 055A);
 - `f` exhibits `Y` as a `(−1)`-truncation of `X` if and only if either `X` and `Y` are empty, or `X` is nonempty
-  and `Y` is contractible (Kerodon, Example 3.5.7.27, tag 055E); for `n ≤ −2`, if and only if `Y` is
-  contractible (Kerodon, Example 3.5.7.28, tag 055F);
+  and `Y` is contractible (Kerodon, Ex. 3.5.7.27, tag 055E); for `n ≤ −2`, if and only if `Y` is
+  contractible (Kerodon, Ex. 3.5.7.28, tag 055F);
 - `X → Δ[0]` exhibits `Δ[0]` as an `n`-truncation of `X` if and only if `X` is `(n + 1)`-connective (Kerodon,
-  Example 3.5.7.29, tag 055G).
+  Ex. 3.5.7.29, tag 055G).
 
 *Needs:* §3.1.1, §3.1.2, §3.7.1, §3.7.2, §3.7.3; ModelCategoryTheory, Part KanQuillen §4.1.2.
 
@@ -3287,7 +3306,7 @@ Yoneda lemma on `n`-truncated objects; conclude by the invariance clauses of §3
 
 **3.7.12.** Prove that `n`-truncated Kan complexes form a reflective subcategory of the homotopy category
 (Kerodon, Cor. 3.5.7.31, tag 055J). Let `hKan` be the homotopy category of Kan complexes (Kerodon,
-Construction 3.1.5.10, tag 00TY) and `hKan_{≤n}` its full subcategory on the `n`-truncated Kan complexes. Then
+Constr. 3.1.5.10, tag 00TY) and `hKan_{≤n}` its full subcategory on the `n`-truncated Kan complexes. Then
 the inclusion `hKan_{≤n} → hKan` has a left adjoint, given on objects by `X ↦ cosk_{n+1}(X)`, with unit the
 homotopy class of the unit of `cosk_{n+1}`. The route: §3.7.10 and §3.7.11 (3).
 
@@ -3306,7 +3325,7 @@ each transition map `Y(n + 1) → Y(n)` is `(n + 1)`-connective and exhibits `Y(
 
 *Needs:* §3.7.9; ModelCategoryTheory, Part KanQuillen §4.1.2.
 
-**3.8.2.** Construct the canonical Postnikov tower (Kerodon, Example 3.5.8.2, tag 055M). For a Kan complex `X`,
+**3.8.2.** Construct the canonical Postnikov tower (Kerodon, Ex. 3.5.8.2, tag 055M). For a Kan complex `X`,
 since `π_{≤n}(X)` is an `(n + 1)`-groupoid, §3.6.2 gives a unique morphism `r_n : π_{≤n+1}(X) → π_{≤n}(X)` with
 `r_n ∘ v_{n+1} = v_n`; these form a tower `⋯ → π_{≤2}(X) → π_{≤1}(X) → π_{≤0}(X)`, functorial in `X`. Prove that
 the induced map `X → lim_n π_{≤n}(X)` is an isomorphism of simplicial sets and exhibits the tower as a Postnikov
@@ -3316,7 +3335,7 @@ computed degreewise; the second claim is §3.7.10.
 *Needs:* §3.6.2, §3.6.3, §3.6.7, §3.7.10, §3.8.1.
 
 **3.8.3.** Construct the coskeletal tower and the weakly coskeletal tower and compare the three towers (Kerodon,
-Example 3.5.8.4, tag 055P; Example 3.5.8.5, tag 055Q; Remark 3.5.8.6, tag 055R). For a Kan complex `X`: the
+Ex. 3.5.8.4, tag 055P; Ex. 3.5.8.5, tag 055Q; Rem. 3.5.8.6, tag 055R). For a Kan complex `X`: the
 transition maps of §3.3.4 form the coskeletal tower `⋯ → cosk_3(X) → cosk_2(X) → cosk_1(X)`, indexed so that its
 `n`-th term is `cosk_{n+1}(X)`; the induced maps `cosk°_{n+1}(X) → cosk°_n(X)` form the weakly coskeletal tower
 `⋯ → cosk°_2(X) → cosk°_1(X) → cosk°_0(X)`. Prove that `X → lim_n cosk_{n+1}(X)` and `X → lim_n cosk°_n(X)` are
@@ -3330,7 +3349,7 @@ of §3.3.5, §3.4.6 and §3.6.2.
 *Needs:* §3.3.4, §3.3.5, §3.4.5, §3.4.6, §3.4.7, §3.4.10, §3.6.2, §3.6.5, §3.7.10, §3.8.1, §3.8.2;
 ModelCategoryTheory, Part KanQuillen §5.1.2, §5.2.1.
 
-**3.8.4.** Prove uniqueness of Postnikov towers (Kerodon, Remark 3.5.8.3, tag 055N). Let `u : X → lim_n Y(n)`
+**3.8.4.** Prove uniqueness of Postnikov towers (Kerodon, Rem. 3.5.8.3, tag 055N). Let `u : X → lim_n Y(n)`
 exhibit `Y` as a Postnikov tower of the Kan complex `X`. Then there is a diagram of towers
 `{π_{≤n}(X)} → {π_{≤n}(Y(n))} ← {Y(n)}`, with maps `π_{≤n}(u_n)` and `v : Y(n) → π_{≤n}(Y(n))`, in which every
 map is a homotopy equivalence; the transition maps of the middle tower are the composites
@@ -3341,7 +3360,7 @@ by §3.7.8.
 *Needs:* §3.7.6, §3.7.8, §3.6.5, §3.8.1, §3.8.2.
 
 **3.8.5.** Prove the structure of the comparison between the fundamental `n`-groupoid and the weak
-`(n − 1)`-coskeleton (Kerodon, Prop. 3.5.8.7, tag 055T; Remark 3.5.8.8, tag 055U). Let `X` be a Kan complex and
+`(n − 1)`-coskeleton (Kerodon, Prop. 3.5.8.7, tag 055T; Rem. 3.5.8.8, tag 055U). Let `X` be a Kan complex and
 `n ≥ 0`. Then: (1) the map `X → cosk°_{n−1}(X)` factors uniquely as `X → π_{≤n}(X) → cosk°_{n−1}(X)`, with second
 map `f_n`; (2) `f_n` exhibits `cosk°_{n−1}(X)` as a weak `(n − 1)`-coskeleton of `π_{≤n}(X)`; (3) `f_n` is a Kan
 fibration; (4) for every vertex `x` of `X`, the fiber of `f_n` over the image of `x` is isomorphic to
@@ -3570,11 +3589,11 @@ Cor. 3.5.9.33, tag 056V). For a Kan complex `X` and `n ≥ −2` the following a
 Mathlib supplies coskeletal simplicial objects (`SimplicialObject.IsCoskeletal`, `SSet.cosk`, `SSet.coskAdj`),
 the skeletal filtration, dimension, relative morphisms and homotopies, the fundamental groupoid and the
 Dold–Kan functors. Tau Ceti supplies `SSet.existsUnique_horn_extension_of_isCoskeletal`, the homotopy groups,
-fibers, weak homotopy equivalences and the homotopy groups of Dold–Kan spaces. ModelCategoryTheory, Part
-KanQuillen supplies connectivity for integer indices and arbitrary simplicial sets (§4.1.1, §4.1.2, §4.2.1),
-truncatedness, Moore's Postnikov sections, towers and Eilenberg–MacLane complexes with the Eilenberg
-subcomplex (§5.1.1–§5.3.6), change of base point, the end of the long exact sequence and Whitehead's theorem
-(§3.1.2, §3.1.5, §3.2.3) and finite products (§1.3.1); Kerodon's description of connective morphisms through
+fibers, weak homotopy equivalences and the homotopy groups of Dold–Kan spaces. ModelCategoryTheory supplies Part
+KanQuillen §4.1.1, §4.1.2, §4.2.1 (connectivity for integer indices and arbitrary simplicial sets), §5.1.1, §5.1.2,
+§5.2.1, §5.3.1, §5.3.4, §5.3.6 (truncatedness, Moore's Postnikov sections, towers and Eilenberg–MacLane complexes
+with the Eilenberg subcomplex), §3.1.2, §3.1.5, §3.2.3 (change of base point, the end of the long exact sequence
+and Whitehead's theorem) and §1.3.1 (finite products); Kerodon's description of connective morphisms through
 homotopy groups and Kerodon's definition of truncated Kan complexes by a filling condition are stated in this
 layer, and §3.1.1 and §3.7.3 are the comparison theorems. From this Part the layer uses Layer 1 (§1.1:
 exponentiation, factorizations, `hKan`; §1.2: relative homotopy, the extension criterion for boundaries, trivial
@@ -3616,7 +3635,7 @@ Kerodon §2.4. Mathlib's `CategoryTheory.SimplicialCategory` and Tau Ceti's `Sim
 (`TauCeti/AlgebraicTopology/SimplicialCategory/HomotopyCategory.lean`) are the carriers.
 
 **4.0.1.** Define the mapping simplicial set `Hom_Top(X, Y)_•` of two topological spaces and the simplicial
-category `Top_•` (Kerodon, Ex. 2.4.1.5, tag 00JV; Exerc. 2.4.1.10, tag 00K0). For `X Y : TopCat.{u}`, the
+category `Top_•` (Kerodon, Ex. 2.4.1.5, tag 00JV; Exercise 2.4.1.10, tag 00K0). For `X Y : TopCat.{u}`, the
 simplicial set `Hom_Top(X, Y)_•` has as `n`-simplices the continuous maps `X × |Δⁿ| → Y`, and a morphism
 `α : ⦋m⦌ ⟶ ⦋n⦌` of `SimplexCategory` acts by precomposition with `id_X × |α|`. The composition law
 `Hom_Top(X, Y)_• ⊗ Hom_Top(Y, Z)_• ⟶ Hom_Top(X, Z)_•` sends a pair `(f, g)` of `n`-simplices to
@@ -3743,7 +3762,7 @@ follows because filtered colimits commute with pullbacks in `SSet`.
 *Needs:* §4.1.4; Mathlib `SSet` as a `MonoidalClosed` category, the finiteness instance for `X₁ ⊗ X₂`.
 
 **4.1.6.** Prove the description of the compact subsets of a geometric realization (Kerodon, Prop. 3.6.1.11, tag
-0139; Lem. 3.6.1.13, tag 013B). Let `X` be a simplicial set. For `A : X.Subcomplex` the map `|A| → |X|` is a
+0139; Lemma 3.6.1.13, tag 013B). Let `X` be a simplicial set. For `A : X.Subcomplex` the map `|A| → |X|` is a
 closed embedding (`SSet.isClosedEmbedding_toTop_map`); write `|A| ⊆ |X|` for its range. A subset `K ⊆ |X|` is
 compact if and only if it is closed and contained in `|A|` for some finite `A : X.Subcomplex`. The route: if
 `A` is finite then `|A|` is the continuous image of a finite coproduct of topological simplices by 4.1.1 (b),
@@ -3789,7 +3808,7 @@ finite limits after forgetting the topology, by Drinfeld's description of the po
 this section proves the statements about the ordinary product of `TopCat`.
 
 **4.2.1.** Construct the partial geometric realizations and prove that they are evaluation functors (Kerodon,
-Constr. 3.6.2.6, tag 013J; Not. 3.6.2.8, tag 013L; Prop. 3.6.2.9, tag 013M). Let `S` be a finite subset of the
+Constr. 3.6.2.6, tag 013J; Notation 3.6.2.8, tag 013L; Prop. 3.6.2.9, tag 013M). Let `S` be a finite subset of the
 unit interval `[0, 1]` containing `0` and `1`, with elements `0 = s₀ < s₁ < ⋯ < s_{m+1} = 1`, so that `[0, 1] ∖ S`
 has the `m + 1` connected components `(s_j, s_{j+1})`, linearly ordered by `j ∈ [m]`. For `n ≥ 0` let `|Δⁿ|_S ⊆
 |Δⁿ|` be the set of points `(t₀, …, t_n)` all of whose partial sums `t₀ + ⋯ + t_i` (`0 ≤ i ≤ n`) lie in `S`. These
@@ -3829,7 +3848,7 @@ limits, and filtered colimits commute with finite limits in `Type u`.
 *Needs:* §4.2.2; Mathlib commutation of filtered colimits with finite limits in `Type u`.
 
 **4.2.4.** Prove the comparison of the realization of a product with the product of realizations (Kerodon, Cor.
-3.6.2.2, tag 013E; Warn. 3.6.2.3, tag 013F; Rem. 3.6.2.4, tag 013G). For simplicial sets `X` and `Y` let
+3.6.2.2, tag 013E; Warning 3.6.2.3, tag 013F; Rem. 3.6.2.4, tag 013G). For simplicial sets `X` and `Y` let
 `θ_{X,Y} : |X ⊗ Y| → |X| × |Y|` be the continuous map with components `|fst|` and `|snd|`. Then: (1) `θ_{X,Y}` is a
 continuous bijection, natural in `X` and `Y`, compatible with the associativity and symmetry isomorphisms and
 with the identification `|Δ[0]| ≃ pt`; (2) if `X` or `Y` is finite, `θ_{X,Y}` is a homeomorphism; (3) more
@@ -3885,7 +3904,7 @@ type is a homotopy equivalence (Kerodon, Prop. 3.6.3.8, tag 013X;
 equivalence if and only if it is bijective on path components and on all homotopy groups (Kerodon, Cor.
 3.6.3.10, tag 013Z; `ContinuousMap.isWeakHomotopyEquivalence_iff_exists_homotopyEquiv`), and every map from a
 space of CW type into the target of a weak homotopy equivalence `f` is homotopic to a map factoring through `f`
-(Kerodon, Lem. 3.6.3.11, tag 0140; `ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`, with the
+(Kerodon, Lemma 3.6.3.11, tag 0140; `ContinuousMap.IsWeakHomotopyEquivalence.exists_comp_homotopic`, with the
 uniqueness statement `comp_homotopic_comp_iff`).
 
 **4.3.1.** Prove the comparison of the two definitions of weak homotopy equivalence (Kerodon, Def. 3.6.3.1, tag
@@ -4097,7 +4116,7 @@ homeomorphic to a test space are equivalent. For `X → pt` use `TauCeti.TopCat.
 Serre fibrations.
 
 **4.6.2.** Prove that a map is a Serre fibration if and only if its singular map is a Kan fibration (Kerodon,
-Prop. 3.6.6.5, tag 021V; Rem. 3.6.6.6, tag 021W; Exerc. 3.6.6.7, tag 021X). For a morphism `q : X ⟶ S` of
+Prop. 3.6.6.5, tag 021V; Rem. 3.6.6.6, tag 021W; Exercise 3.6.6.7, tag 021X). For a morphism `q : X ⟶ S` of
 `TopCat.{u}`: (1) `q` is a Serre fibration if and only if `Sing(q) : Sing(X) ⟶ Sing(S)` is a Kan fibration; (2)
 for `s ∈ S` the fibre of `Sing(q)` over the vertex `s` is `Sing` of the fibre `q⁻¹(s)`; (3) `q` is a Serre
 fibration and a weak homotopy equivalence if and only if `Sing(q)` is a trivial Kan fibration, if and only if
@@ -4161,14 +4180,14 @@ fibration over `U`", and it follows Kerodon's proof with cubes in place of itera
 - Drinfeld's description for `X = Δ[1]`: for `S` with `m + 2` elements, `|Δ¹|_S = {(t₀, t₁) : t₀ ∈ S}` has `m + 2`
   points, matching the `m + 2` monotone maps `⦋m⦌ → ⦋1⦌`; the colimit over `S` is the interval `[0, 1]` (4.2.2).
 - The comparison `|X ⊗ Y| → |X| × |Y|` is a continuous bijection which is not a homeomorphism in general (Kerodon,
-  Warn. 3.6.2.3, tag 013F): Dowker's example is a product of two one-dimensional simplicial sets, one with
+  Warning 3.6.2.3, tag 013F): Dowker's example is a product of two one-dimensional simplicial sets, one with
   countably many and one with continuum many edges at a common vertex. For `Y = Δ[1]` it is a homeomorphism for
   every `X` (4.2.4).
 - Let `X` be a space all of whose paths are constant, for instance the rationals or the Cantor set, and `X^δ`
   the same set with the discrete topology. The identity `X^δ → X` induces an isomorphism on singular simplicial
   sets (`TopCat.toSSetIsoConst` for totally disconnected `X`), so it is a weak homotopy equivalence; it is a
   homotopy equivalence only if `X` is discrete (Kerodon, Ex. 3.6.3.7, tag 013W).
-- The CW hypothesis in Whitehead's theorem is necessary (Kerodon, Warn. 3.6.3.9, tag 013Y): for the Cantor set
+- The CW hypothesis in Whitehead's theorem is necessary (Kerodon, Warning 3.6.3.9, tag 013Y): for the Cantor set
   `T` the counit `|Sing(T)| → T` is a weak homotopy equivalence from a discrete space and is not a homotopy
   equivalence, so `T` is not of CW type by 4.5.3. The Warsaw circle
   (`TauCeti/AlgebraicTopology/WarsawCircle/`) is weakly contractible and not contractible.
@@ -4222,7 +4241,7 @@ covering maps. Three facts of Kerodon §1.5 about spines and generators of the i
 
 ### 5.0 Prerequisites
 
-**5.0.1.** Define the spine `Spine[n] ⊆ Δ[n]` (Kerodon, Example 1.5.7.7, tag 00JA): the simplicial subset of
+**5.0.1.** Define the spine `Spine[n] ⊆ Δ[n]` (Kerodon, Ex. 1.5.7.7, tag 00JA): the simplicial subset of
 `Δ[n]` whose k-simplices are the monotone maps `σ : [k] → [n]` with `σ(k) ≤ σ(0) + 1`; it consists of all vertices
 of `Δ[n]` and the edges `j − 1 → j`, `1 ≤ j ≤ n`, with their degeneracies. Prove that the inclusion
 `Spine[n] ⊆ Δ[n]` is inner anodyne for every `n ≥ 0`. API: `Spine[0] = Δ[0]`, `Spine[1] = Δ[1]`,
@@ -4240,7 +4259,7 @@ the least nor the greatest vertex of the larger simplex, so Mathlib's
 
 **5.0.2.** Prove that for an ∞-category C the canonical map `C → N(hC)` (the unit `nerveAdjunction.unit.app C` of
 Mathlib's adjunction, with target `nerve C.HomotopyCategory`) is surjective on n-simplices for every `n ≥ 0`
-(Kerodon, Remark 1.5.7.10, tag 01C4). The route: by §5.0.1 restriction to the spine is surjective for C and
+(Kerodon, Rem. 1.5.7.10, tag 01C4). The route: by §5.0.1 restriction to the spine is surjective for C and
 bijective for the nerve, so it suffices to lift a composable sequence of n morphisms of hC to a composable
 sequence of edges of C, which is the surjectivity of `SSet.HomotopyCategory.homMk` on edges
 (`SSet.HomotopyCategory.homMk_surjective`).
@@ -4272,24 +4291,24 @@ The definition and most of its formal properties are the library's. A morphism `
 `SSet.innerHornInclusions.rlp`; the class `SSet.InnerFibration q` carries this as an instance, and Tau Ceti's
 `SSet.mem_innerFibrations_iff` unfolds it into lifting against each `Λ[n + 2, i]`, `0 < i < n + 2`. The following
 are supplied. The projection `X → Δ[0]` is an inner fibration if and only if X is an ∞-category (Kerodon,
-Example 4.1.1.2, tag 01BB): `SSet.quasicategory_iff_of_isTerminal`. A map q is an inner fibration if and only if
-`qᵒᵖ` is (Kerodon, Remark 4.1.1.3, tag 01CB): `SSet.innerFibration_opFunctor_map_iff`. Inner fibrations are
-closed under retracts (Kerodon, Remark 4.1.1.4, tag 01BD), base change (first half of Kerodon, Remark 4.1.1.5,
+Ex. 4.1.1.2, tag 01BB): `SSet.quasicategory_iff_of_isTerminal`. A map q is an inner fibration if and only if
+`qᵒᵖ` is (Kerodon, Rem. 4.1.1.3, tag 01CB): `SSet.innerFibration_opFunctor_map_iff`. Inner fibrations are
+closed under retracts (Kerodon, Rem. 4.1.1.4, tag 01BD), base change (first half of Kerodon, Rem. 4.1.1.5,
 tag 01BE; `SSet.InnerFibration.of_isPullback`, `SSet.Subcomplex.innerFibration_fromPreimage`) and composition
-(Kerodon, Remark 4.1.1.8, tag 01BH), and contain the isomorphisms: these are the instances
+(Kerodon, Rem. 4.1.1.8, tag 01BH), and contain the isomorphisms: these are the instances
 `IsStableUnderRetracts`, `IsStableUnderBaseChange`, `IsMultiplicative`, `RespectsIso` derived for
-`SSet.innerFibrations`. The fibers of an inner fibration over vertices are ∞-categories (Kerodon, Remark 4.1.1.6,
+`SSet.innerFibrations`. The fibers of an inner fibration over vertices are ∞-categories (Kerodon, Rem. 4.1.1.6,
 tag 01BF): `SSet.fiber.quasicategory`. The source of an inner fibration with target an ∞-category is an
-∞-category (Kerodon, Remark 4.1.1.9, tag 01BJ): `SSet.quasicategory_of_innerFibration`. A map from a simplicial
+∞-category (Kerodon, Rem. 4.1.1.9, tag 01BJ): `SSet.quasicategory_of_innerFibration`. A map from a simplicial
 set X to the nerve of a category is an inner fibration if and only if X is an ∞-category (Kerodon,
 Prop. 4.1.1.10, tag 01BK; HTT, Prop. 2.3.1.5, p. 97): Tau Ceti's instance `SSet.innerFibration_of_isStrictSegal`
 gives this for every strict Segal target, and the converse is `SSet.quasicategory_of_innerFibration`. In
 particular the nerve of a functor between categories is an inner fibration (Kerodon, Cor. 4.1.1.11, tag 01NP;
-HTT, Example 2.3.0.1, p. 96), and so is the canonical map `C → N(hC)` for an ∞-category C (Kerodon,
-Example 4.1.1.12, tag 01CC). Left fibrations and right fibrations are inner fibrations by Tau Ceti's instances.
+HTT, Ex. 2.3.0.1, p. 96), and so is the canonical map `C → N(hC)` for an ∞-category C (Kerodon,
+Ex. 4.1.1.12, tag 01CC). Left fibrations and right fibrations are inner fibrations by Tau Ceti's instances.
 
 **5.1.1.** Prove that inner fibrations descend along surjective base change (second half of Kerodon,
-Remark 4.1.1.5, tag 01BE): given a pullback square of simplicial sets with horizontal maps `X' → X` and
+Rem. 4.1.1.5, tag 01BE): given a pullback square of simplicial sets with horizontal maps `X' → X` and
 `f : S' → S` and vertical maps `q' : X' → S'` and `q : X → S`, if `q'` is an inner fibration and f is an
 epimorphism (surjective on simplices in every dimension), then q is an inner fibration. The route: an n-simplex
 of S lifts to an n-simplex of `S'`; a lifting problem for q against `Λ[n, i] ⊆ Δ[n]` then lifts, through the
@@ -4299,7 +4318,7 @@ the given one.
 *Needs:* Mathlib `SSet.InnerFibration`, `CategoryTheory.IsPullback`.
 
 **5.1.2.** Prove that inner fibrations are closed under filtered colimits in the arrow category (Kerodon,
-Remark 4.1.1.7, tag 01BG): for every small filtered category J, the class `SSet.innerFibrations` is stable under
+Rem. 4.1.1.7, tag 01BG): for every small filtered category J, the class `SSet.innerFibrations` is stable under
 colimits of shape J (`MorphismProperty.IsStableUnderColimitsOfShape`). Record the consequence that a filtered
 colimit of ∞-categories is an ∞-category. The route: `Λ[n, i]` and `Δ[n]` are finitely presentable simplicial
 sets, so every lifting problem against the colimit arrow factors through one stage of the diagram, where it has
@@ -4310,7 +4329,7 @@ presentable objects of a category with filtered colimits.
 standard simplices, `MorphismProperty.IsStableUnderColimitsOfShape`.
 
 **5.1.3.** Prove that inner fibrations are closed under limits of towers, small products and small coproducts
-(Kerodon, Remark 4.1.1.14, tag 0225). (a) For an inverse system `⋯ → X(2) → X(1) → X(0)` of simplicial sets in
+(Kerodon, Rem. 4.1.1.14, tag 0225). (a) For an inverse system `⋯ → X(2) → X(1) → X(0)` of simplicial sets in
 which every transition map is an inner fibration, each projection `lim X(n) → X(m)` is an inner fibration; in
 particular, if some `X(m)` is an ∞-category then so is `lim X(n)`. (b) A product of a small family of inner
 fibrations `q_a : X_a → S_a` is an inner fibration `∏ X_a → ∏ S_a`, and a product of ∞-categories is an
@@ -4321,7 +4340,7 @@ so every simplex of a coproduct lies in one summand.
 
 *Needs:* Mathlib `SSet.innerFibrations`, `MorphismProperty.rlp` and its stability instances.
 
-**5.1.4.** Prove the simplexwise criterion for inner fibrations (Kerodon, Remark 4.1.1.13, tag 01BL): for a
+**5.1.4.** Prove the simplexwise criterion for inner fibrations (Kerodon, Rem. 4.1.1.13, tag 01BL): for a
 morphism `q : X → S` of simplicial sets the following are equivalent: (1) q is an inner fibration; (2) for every
 `n ≥ 0` and every simplex `σ : Δ[n] → S`, the projection `Δ[n] ×_S X → Δ[n]` is an inner fibration; (3) for
 every `n ≥ 0` and every simplex `σ : Δ[n] → S`, the fiber product `Δ[n] ×_S X` is an ∞-category. The route:
@@ -4343,7 +4362,7 @@ of g and f is a term of `SSet.Edge.CompStruct f g h`, and two morphisms `f, g : 
 `SSet.Edge.CompStruct f (SSet.Edge.id y) g` is nonempty, equivalently when they have the same class in hC
 (`SSet.HomotopyCategory.homMk_eq_homMk_iff`).
 
-**5.2.1.** Define subcategories of an ordinary category (Kerodon, Remark 4.1.2.1, tag 01CE). A subcategory D' of
+**5.2.1.** Define subcategories of an ordinary category (Kerodon, Rem. 4.1.2.1, tag 01CE). A subcategory D' of
 a category D is a collection of objects of D together with a collection of morphisms of D such that: the source
 and target of every morphism of D' are objects of D'; the identity of every object of D' is a morphism of D';
 the composite of two composable morphisms of D' is a morphism of D'. It is a structure on D in the manner of
@@ -4371,25 +4390,25 @@ Mathlib's `CategoryTheory.Subgroupoid`, not a category equipped with a functor. 
 *Needs:* Mathlib `CategoryTheory.ObjectProperty`, `CategoryTheory.MorphismProperty`,
 `CategoryTheory.WideSubcategory`, `CategoryTheory.nerve`, `SSet.Subcomplex`.
 
-**5.2.2.** Define subcategories of an ∞-category (Kerodon, Def. 4.1.2.2, tag 01CF; HTT, §1.2.11, p. 44). For
+**5.2.2.** Define subcategories of an ∞-category (Kerodon, Def. 4.1.2.2, tag 01CF; HTT, Section 1.2.11, p. 44). For
 an ∞-category C, a simplicial subset `C' ⊆ C` is a subcategory when the inclusion `C' ⊆ C` is an inner
 fibration. State the predicate for a simplicial subset of an arbitrary simplicial set. API:
-- a subcategory of an ∞-category is an ∞-category (Kerodon, Remark 4.1.2.3, tag 01CG);
+- a subcategory of an ∞-category is an ∞-category (Kerodon, Rem. 4.1.2.3, tag 01CG);
 - `C' ⊆ C` is a subcategory if and only if every n-simplex of C, `n ≥ 2`, whose restriction to some inner horn
   `Λ[n, i]` lies in C' lies in C'; equivalently the inclusion has unique lifts against inner horn inclusions
-  (Kerodon, Example 4.1.5.6, tag 022C);
-- inverse images (Kerodon, Remark 4.1.2.6, tag 01CK): for a morphism `F : C → D` and a subcategory `D' ⊆ D`,
+  (Kerodon, Ex. 4.1.5.6, tag 022C);
+- inverse images (Kerodon, Rem. 4.1.2.6, tag 01CK): for a morphism `F : C → D` and a subcategory `D' ⊆ D`,
   `F⁻¹(D')` is a subcategory of C;
 - C is a subcategory of itself; an intersection of any family of subcategories is a subcategory; a subcategory
   of a subcategory is a subcategory; `C'ᵒᵖ ⊆ Cᵒᵖ` is a subcategory if and only if `C' ⊆ C` is; a product of
   subcategories is a subcategory of the product; the image of a subcategory under an isomorphism of simplicial
   sets is a subcategory;
-- composition (Kerodon, Remark 4.1.2.7, tag 01CL): if a 2-simplex σ of C witnesses h as a composition of g and
+- composition (Kerodon, Rem. 4.1.2.7, tag 01CL): if a 2-simplex σ of C witnesses h as a composition of g and
   f, and f and g belong to C', then σ and h belong to C';
-- homotopy (Kerodon, Remark 4.1.2.8, tag 01CM): if `f, g : x → y` are homotopic in C and f belongs to C', then
+- homotopy (Kerodon, Rem. 4.1.2.8, tag 01CM): if `f, g : x → y` are homotopic in C and f belongs to C', then
   g belongs to C' and f, g are homotopic in the ∞-category C';
 - the core of an ∞-category (Tau Ceti `SSet.core`) is a subcategory (`InnerFibration X.core.ι`);
-- nerves (Kerodon, Example 4.1.2.4, tag 01CH): for a category D and a subcategory `D' ⊆ D` (§5.2.1), the
+- nerves (Kerodon, Ex. 4.1.2.4, tag 01CH): for a category D and a subcategory `D' ⊆ D` (§5.2.1), the
   simplicial subset `N(D') ⊆ N(D)` is a subcategory of the ∞-category `N(D)`, because `N(D')` is isomorphic to
   the nerve of the category underlying D' and every map from an ∞-category to a nerve is an inner fibration
   (`SSet.innerFibration_of_isStrictSegal`).
@@ -4398,7 +4417,7 @@ A subcategory of an ∞-category is in general not the nerve of a category (Kero
 *Needs:* Mathlib `SSet.Subcomplex`, `SSet.InnerFibration`, `SSet.Edge.CompStruct`; Tau Ceti
 `SSet.Subcomplex.innerFibration_fromPreimage`, `SSet.innerFibration_opFunctor_map_iff`, `SSet.core`.
 
-**5.2.3.** Prove that membership in a subcategory is detected on edges (Kerodon, Remark 4.1.2.9, tag 01CN). Let
+**5.2.3.** Prove that membership in a subcategory is detected on edges (Kerodon, Rem. 4.1.2.9, tag 01CN). Let
 C be an ∞-category, `C' ⊆ C` a subcategory and `σ : Δ[n] → C` an n-simplex with `n > 0`. The following are
 equivalent: (1) σ is contained in C'; (2) for all `0 ≤ i < j ≤ n` the edge `σ|{i < j}` is contained in C';
 (3) for all `1 ≤ j ≤ n` the edge `σ|{j − 1 < j}` is contained in C'. Consequently a map `f : K → C` from a
@@ -4420,15 +4439,15 @@ in C'); the last assertion is the same clause read in the other direction.
 *Needs:* §5.2.1, §5.2.2; Mathlib `SSet.HomotopyCategory`, `SSet.mapHomotopyCategory`; Tau Ceti
 `SSet.HomotopyCategory.homMk_surjective`, `SSet.HomotopyCategory.homMk_eq_homMk_iff`.
 
-**5.2.5.** Prove the classification of subcategories (Kerodon, Prop. 4.1.2.10, tag 01CP; HTT, §1.2.11, p. 44).
-Let C be an ∞-category and `F : C → N(hC)` the canonical map. The construction `D ↦ F⁻¹(N(D))` is an isomorphism
-of partially ordered sets from the subcategories of the ordinary category hC (§5.2.1) to the subcategories of
-the ∞-category C (§5.2.2), with inverse `C' ↦ h(C')` (§5.2.4). It commutes with intersections, and for a functor
-`G : C → E` of ∞-categories and a subcategory `D ⊆ hE` the inverse image under G of the subcategory of E
-corresponding to D corresponds to the inverse image of D under `hG`. The route: `N(D) ⊆ N(hC)` is a subcategory
-by the nerve clause of §5.2.2, so `F⁻¹(N(D))` is one; D is recovered from
-`F⁻¹(N(D))` because F is surjective on simplices (§5.0.2); and `C' = F⁻¹(N(h(C')))` because both sides are
-subcategories of C with the same vertices and, by the last assertion of §5.2.4, the same edges (§5.2.3).
+**5.2.5.** Prove the classification of subcategories (Kerodon, Prop. 4.1.2.10, tag 01CP; HTT, Section 1.2.11,
+p. 44). Let C be an ∞-category and `F : C → N(hC)` the canonical map. The construction `D ↦ F⁻¹(N(D))` is an
+isomorphism of partially ordered sets from the subcategories of the ordinary category hC (§5.2.1) to the
+subcategories of the ∞-category C (§5.2.2), with inverse `C' ↦ h(C')` (§5.2.4). It commutes with intersections, and
+for a functor `G : C → E` of ∞-categories and a subcategory `D ⊆ hE` the inverse image under G of the subcategory of
+E corresponding to D corresponds to the inverse image of D under `hG`. The route: `N(D) ⊆ N(hC)` is a subcategory by
+the nerve clause of §5.2.2, so `F⁻¹(N(D))` is one; D is recovered from `F⁻¹(N(D))` because F is surjective on
+simplices (§5.0.2); and `C' = F⁻¹(N(h(C')))` because both sides are subcategories of C with the same vertices and,
+by the last assertion of §5.2.4, the same edges (§5.2.3).
 
 *Needs:* §5.0.2, §5.2.1–§5.2.4; Mathlib `CategoryTheory.nerveAdjunction`, `SSet.Subcomplex.preimage`.
 
@@ -4462,7 +4481,7 @@ simplices all of whose vertices lie in S and all of whose edges lie in T. API:
 - it is a subcategory of C with vertex set S and edge set T, and it is the subcategory corresponding under
   §5.2.5 to the subcategory of hC with objects S and morphisms the classes of elements of T;
 - a map `f : K → C` factors through it if and only if f carries every vertex of K into S and every edge of K
-  into T (Kerodon, Remark 4.1.2.14, tag 01CT);
+  into T (Kerodon, Rem. 4.1.2.14, tag 01CT);
 - every subcategory of C is spanned by its vertices and its edges;
 - when S is the set of all objects, condition (2) is empty and the result is the wide subcategory spanned by a
   class of morphisms containing the identities and closed under homotopy and composition; the core is the case
@@ -4484,7 +4503,7 @@ when C is an ∞-category it is called the full subcategory of C spanned by S. A
   `(X.fullEnhancedSubcategory P).ι`), so a full simplicial subset of an ∞-category is a subcategory; it is the
   subcategory spanned (§5.2.8) by S and all morphisms between elements of S;
 - a map `f : K → C` factors through the full simplicial subset spanned by S if and only if f carries every
-  vertex of K into S (Kerodon, Remark 4.1.2.18, tag 01CX; `SSet.range_le_fullEnhancedSubcategory_iff`);
+  vertex of K into S (Kerodon, Rem. 4.1.2.18, tag 01CX; `SSet.range_le_fullEnhancedSubcategory_iff`);
 - the inclusion of a full simplicial subset has the right lifting property against every morphism `A → B` that
   is surjective on vertices (`SSet.hasLiftingProperty_fullEnhancedSubcategory_ι`), in particular against
   `∂Δ[n] ⊆ Δ[n]` for `n ≥ 1` and against all horn inclusions `Λ[n, i] ⊆ Δ[n]` with `n ≥ 2`;
@@ -4495,9 +4514,11 @@ when C is an ∞-category it is called the full subcategory of C spanned by S. A
 - for an ∞-category C, a subcategory `C' ⊆ C` is full if and only if every edge of C between vertices of C'
   belongs to C' (by §5.2.3), if and only if the corresponding subcategory of hC (§5.2.5) is full.
 
-*Needs:* §5.2.2, §5.2.3, §5.2.5; Tau Ceti `SSet.fullEnhancedSubcategory` and the lemmas named above.
+*Needs:* §5.2.2, §5.2.3, §5.2.5; Tau Ceti `SSet.fullEnhancedSubcategory`,
+`SSet.range_le_fullEnhancedSubcategory_iff`, `SSet.hasLiftingProperty_fullEnhancedSubcategory_ι`,
+`SSet.fullEnhancedSubcategory_mono`, `SSet.fullEnhancedSubcategory_top`, `SSet.fullEnhancedSubcategory_bot`.
 
-**5.2.10.** Prove that full subcategories of a nerve are nerves of full subcategories (Kerodon, Remark 4.1.2.19,
+**5.2.10.** Prove that full subcategories of a nerve are nerves of full subcategories (Kerodon, Rem. 4.1.2.19,
 tag 01CY). For a category D, `D' ↦ N(D')` is a bijection from the full subcategories of D to the full
 subcategories of `N(D)`; for a property P of objects of D, the nerve of `P.FullSubcategory` is identified with
 the full simplicial subset of `N(D)` spanned by the objects satisfying P by Tau Ceti's
@@ -4506,7 +4527,7 @@ the full simplicial subset of `N(D)` spanned by the objects satisfying P by Tau 
 
 *Needs:* §5.2.6, §5.2.9; Tau Ceti `CategoryTheory.ObjectProperty.nerveFullSubcategoryIso`.
 
-**5.2.11.** Define replete subcategories (Kerodon, Example 4.4.1.12, tag 01EX, conditions (2) and (3)). A
+**5.2.11.** Define replete subcategories (Kerodon, Ex. 4.4.1.12, tag 01EX, conditions (2) and (3)). A
 subcategory `C' ⊆ C` of an ∞-category is replete when every isomorphism `u : x → y` of C whose target y belongs
 to C' belongs to C'. Isomorphisms of C are the edges satisfying Tau Ceti's `SSet.Edge.IsEquivalence`,
 equivalently the edges whose class in hC is an isomorphism
@@ -4549,12 +4570,12 @@ Prop. 4.1.3.1, tag 01BN): one direction is the definition of `SSet.innerAnodyneE
 `SSet.innerAnodyneExtensions.horn_ι`. Inner anodyne morphisms are closed under composition, base change along
 pushouts, retracts, coproducts and transfinite composition (instances derived for the class), contain the
 isomorphisms (`SSet.innerAnodyneExtensions.of_isIso`), are anodyne (`SSet.innerAnodyneExtensions_le`), hence
-monomorphisms (Kerodon, Remark 1.5.6.5, tag 007D; `SSet.anodyneExtensions_le_monomorphisms`), are left anodyne and
+monomorphisms (Kerodon, Rem. 1.5.6.5, tag 007D; `SSet.anodyneExtensions_le_monomorphisms`), are left anodyne and
 right anodyne (`SSet.innerAnodyneExtensions_le_leftAnodyneExtensions`,
 `SSet.innerAnodyneExtensions_le_rightAnodyneExtensions`), and are stable under product with a simplicial set
 (`SSet.innerAnodyneExtensions.whiskerLeft`, `SSet.innerAnodyneExtensions.whiskerRight`). Every morphism of
 simplicial sets factors functorially as an inner anodyne morphism followed by an inner fibration (first assertion of
-Kerodon, Prop. 4.1.3.2, tag 01BP; HTT, Remark 2.0.0.6, p. 54), and the two classes form a weak factorization system:
+Kerodon, Prop. 4.1.3.2, tag 01BP; HTT, Rem. 2.0.0.6, p. 54), and the two classes form a weak factorization system:
 Tau Ceti's `SSet.hasFunctorialFactorization_innerAnodyneExtensions` and
 `SSet.isWeakFactorizationSystem_innerAnodyneExtensions`, obtained from Mathlib's small object argument for
 `SSet.innerHornInclusions` (`HasSmallObjectArgument`; ModelCategoryTheory, Part WeakFactorizationSystems §2.1.1,
@@ -4588,7 +4609,7 @@ at the cardinal ℵ₀).
 ModelCategoryTheory, Part WeakFactorizationSystems §2.1.1, §2.1.2, §2.1.4.
 
 **5.3.3.** Construct the functorial replacement of a simplicial set by an ∞-category (Kerodon, Cor. 4.1.3.3,
-tag 01BQ; HTT, Remark 1.1.5.18, p. 25): a functor `Q : SSet ⥤ SSet` and a natural transformation
+tag 01BQ; HTT, Rem. 1.1.5.18, p. 25): a functor `Q : SSet ⥤ SSet` and a natural transformation
 `η_X : X → Q(X)` such that every `Q(X)` is an ∞-category, every `η_X` is inner anodyne, and Q preserves filtered
 colimits; it is §5.3.2 applied to the maps `X → Δ[0]`. API: `η_X` is a monomorphism and bijective on vertices
 (§5.3.1); for every ∞-category C, restriction along `η_X` is a trivial Kan fibration `Fun(Q(X), C) → Fun(X, C)`
@@ -4659,22 +4680,22 @@ sets is an inner covering map when, for all `0 < i < n`, every lifting problem o
 (a commutative square from the horn inclusion to f) has exactly one solution. Provide the class of inner
 covering maps as a `MorphismProperty SSet` and a type class in the style of `SSet.InnerFibration`. API:
 - every inner covering map is an inner fibration; every isomorphism is an inner covering map;
-- f is an inner covering map if and only if `fᵒᵖ` is (Kerodon, Remark 4.1.5.4, tag 022A);
-- stability under base change (Kerodon, Remark 4.1.5.7, tag 022D), and descent along base change by an
+- f is an inner covering map if and only if `fᵒᵖ` is (Kerodon, Rem. 4.1.5.4, tag 022A);
+- stability under base change (Kerodon, Rem. 4.1.5.7, tag 022D), and descent along base change by an
   epimorphism (as in §5.1.1);
 - stability under retracts, small products, small coproducts, limits of towers and filtered colimits in the
   arrow category (as in §5.1.2, §5.1.3);
-- a monomorphism is an inner covering map if and only if it is an inner fibration (Kerodon, Example 4.1.5.6,
+- a monomorphism is an inner covering map if and only if it is an inner fibration (Kerodon, Ex. 4.1.5.6,
   tag 022C); in particular the inclusion of a subcategory of an ∞-category (§5.2.2) is an inner covering map;
 - the fibers of an inner covering map over vertices are strict Segal simplicial sets;
 - every covering map of simplicial sets (§1.1.6) is
-  an inner covering map (Kerodon, Example 4.1.5.2, tag 0228), since a covering map has unique lifts against all
+  an inner covering map (Kerodon, Ex. 4.1.5.2, tag 0228), since a covering map has unique lifts against all
   horn inclusions.
 
 *Needs:* Mathlib `SSet.InnerFibration`, `SSet.innerHornInclusions`, `CategoryTheory.CommSq.LiftStruct`; §1.1.6,
 §5.1.1–§5.1.3.
 
-**5.5.2.** Prove the diagonal criterion (Kerodon, Remark 4.1.5.5, tag 022B): a morphism `f : X → S` is an inner
+**5.5.2.** Prove the diagonal criterion (Kerodon, Rem. 4.1.5.5, tag 022B): a morphism `f : X → S` is an inner
 covering map if and only if both f and its relative diagonal `δ : X → X ×_S X` are inner fibrations. The route:
 two solutions of a lifting problem for f against `Λ[n, i] ⊆ Δ[n]` form a simplex of `X ×_S X` whose restriction
 to the horn lies in the diagonal, and a lift of it against δ is the equality of the two solutions; conversely a
@@ -4682,14 +4703,14 @@ lifting problem against δ is a pair of solutions of one lifting problem against
 
 *Needs:* §5.5.1.
 
-**5.5.3.** Prove the composition and cancellation property (Kerodon, Remark 4.1.5.8, tag 022E): for
+**5.5.3.** Prove the composition and cancellation property (Kerodon, Rem. 4.1.5.8, tag 022E): for
 `f : X → Y` and `g : Y → Z` with g an inner covering map, f is an inner covering map if and only if `g ∘ f` is.
 In particular inner covering maps are closed under composition. The route: because g has unique lifts, the
 solutions of a lifting problem against f are the solutions of the composed lifting problem against `g ∘ f`.
 
 *Needs:* §5.5.1.
 
-**5.5.4.** Prove unique lifting against inner anodyne morphisms (Kerodon, Remark 4.1.5.9, tag 022F): a morphism
+**5.5.4.** Prove unique lifting against inner anodyne morphisms (Kerodon, Rem. 4.1.5.9, tag 022F): a morphism
 `f : X → S` is an inner covering map if and only if every lifting problem of an inner anodyne morphism
 `i : A → B` against f has exactly one solution. The route: existence because f is an inner fibration;
 for uniqueness, two solutions define a map `B → X ×_S X` whose restriction to A factors through the relative
@@ -4697,7 +4718,7 @@ diagonal δ, and a lift against the inner fibration δ (§5.5.2) shows that they
 
 *Needs:* §5.5.1, §5.5.2; Mathlib `SSet.innerAnodyneExtensions`.
 
-**5.5.5.** Prove the characterization of inner covering maps over nerves (Kerodon, Example 4.1.5.3, tag 0229;
+**5.5.5.** Prove the characterization of inner covering maps over nerves (Kerodon, Ex. 4.1.5.3, tag 0229;
 Prop. 4.1.5.10, tag 022G; Prop. 1.3.4.1, tag 0031). (a) For a simplicial set X the following are equivalent: the
 projection `X → Δ[0]` is an inner covering map; X is strict Segal (`SSet.IsStrictSegal`); X is isomorphic to
 the nerve of a category (`SSet.mem_essImage_nerveFunctor_iff`). (b) For a category C and a morphism
@@ -4738,7 +4759,7 @@ anodyne, so θ is bijective on n-simplices.
 
 - `Δ[1] → Δ[0]` is an inner fibration and an inner covering map; it is not a left fibration, a right fibration or
   a covering map. `∂Δ[2] → Δ[0]` is not an inner fibration: the inclusion `Λ[2, 1] ⊆ ∂Δ[2]` has no extension to
-  `Δ[2]` (Kerodon, Example 4.1.1.2, tag 01BB).
+  `Δ[2]` (Kerodon, Ex. 4.1.1.2, tag 01BB).
 - The simplicial subset `Λ[2, 1] ⊆ Δ[2]` contains the edges `0 → 1` and `1 → 2` but not their composite, so it
   is not a subcategory; `∂Δ[2] ⊆ Δ[2]` contains all edges but not the 2-simplex, so it is not a subcategory
   either. The full subcategory of `Δ[2]` spanned by the vertices 0 and 2 is the edge `Δ[{0, 2}] ≅ Δ[1]`. The
@@ -4757,7 +4778,7 @@ anodyne, so θ is bijective on n-simplices.
 - With J as above, `{0} ⊆ N(J)` is a full subcategory which is not replete; the wide subcategory of
   `N([1] × [1])` spanned by the morphisms `(0, j) → (1, j)` and the identities is a subcategory which is replete
   and not full.
-- For an ∞-category C the canonical map `C → N(hC)` is an inner fibration (Kerodon, Example 4.1.1.12,
+- For an ∞-category C the canonical map `C → N(hC)` is an inner fibration (Kerodon, Ex. 4.1.1.12,
   tag 01CC); it is an inner covering map if and only if it is an isomorphism, that is, if and only if C is
   strict Segal (§5.5.5).
 - The nerve `N(F) : N(C) → N(D)` of any functor is an inner fibration and an inner covering map (Kerodon,
@@ -4809,18 +4830,18 @@ Tau Ceti supplies the definitions and the formal closure properties: the classes
 `SSet.leftFibrations = SSet.leftHornInclusions.rlp` and `SSet.rightFibrations = SSet.rightHornInclusions.rlp` with
 the type classes `SSet.LeftFibration p`, `SSet.RightFibration p` and the criteria
 `SSet.leftFibration_iff_hasLiftingProperty`, `SSet.rightFibration_iff_hasLiftingProperty` (Kerodon, Def. 4.2.1.1,
-tag 00T9); isomorphisms are left and right fibrations (Kerodon, Example 4.2.1.2, tag 014K); the opposite functor
+tag 00T9); isomorphisms are left and right fibrations (Kerodon, Ex. 4.2.1.2, tag 014K); the opposite functor
 exchanges the two classes, `SSet.leftFibration_opFunctor_map_iff` and `SSet.rightFibration_opFunctor_map_iff`
-(Kerodon, Remark 4.2.1.3, tag 00TA); left and right fibrations are inner fibrations (instances), so that by
+(Kerodon, Rem. 4.2.1.3, tag 00TA); left and right fibrations are inner fibrations (instances), so that by
 Mathlib's `SSet.quasicategory_of_innerFibration` the source of a left or right fibration over an ∞-category is an
-∞-category and by `SSet.fiber.quasicategory` every fiber is an ∞-category (Kerodon, Remark 4.2.1.4, tag 01GU); the
-classes are stable under retracts (the derived instance `IsStableUnderRetracts`; Kerodon, Remark 4.2.1.7,
+∞-category and by `SSet.fiber.quasicategory` every fiber is an ∞-category (Kerodon, Rem. 4.2.1.4, tag 01GU); the
+classes are stable under retracts (the derived instance `IsStableUnderRetracts`; Kerodon, Rem. 4.2.1.7,
 tag 014M), under base change (`SSet.LeftFibration.of_isPullback`, `SSet.RightFibration.of_isPullback`,
 `SSet.Subcomplex.leftFibration_fromPreimage`, `SSet.Subcomplex.rightFibration_fromPreimage`; Kerodon,
-Remark 4.2.1.8, tag 014N) and under composition (instances; Kerodon, Remark 4.2.1.11, tag 014R); every Kan
+Rem. 4.2.1.8, tag 014N) and under composition (instances; Kerodon, Rem. 4.2.1.11, tag 014R); every Kan
 fibration is a left and a right fibration (instances).
 
-**6.1.1.** Prove the comparison with Kan fibrations (Kerodon, Example 4.2.1.5, tag 014L). A morphism
+**6.1.1.** Prove the comparison with Kan fibrations (Kerodon, Ex. 4.2.1.5, tag 014L). A morphism
 `f : X ⟶ S` of simplicial sets is a Kan fibration (`HomotopicalAlgebra.Fibration f` for the fibrations of `SSet`)
 if and only if it is both a left fibration and a right fibration. The route: one direction is the pair of library
 instances; conversely `SSet.modelCategoryQuillen.rlp_J_iff` reduces a Kan fibration to lifting against every
@@ -4841,7 +4862,7 @@ Dually, for a right fibration `f`, a vertex `y` of `X` and an edge `e` of `S` wi
 *Needs:* Tau Ceti `SSet.Edge.exists_edge_of_hasLiftingProperty_horn₁₁`, `SSet.rightFibration_opFunctor_map_iff`,
 `SSet.Edge.opEquiv`; Mathlib `SSet.Edge`.
 
-**6.1.3.** Prove that left and right fibrations are local on the base (Kerodon, Remark 4.2.1.9, tag 014P). For a
+**6.1.3.** Prove that left and right fibrations are local on the base (Kerodon, Rem. 4.2.1.9, tag 014P). For a
 morphism `f : X ⟶ S` the following are equivalent: (1) `f` is a left fibration; (2) for every `n` and every simplex
 `σ : Δ[n] ⟶ S`, the base change `Δ[n] ×_S X ⟶ Δ[n]` of `f` along `σ` is a left fibration. Consequently, given a
 pullback square with horizontal maps `X' ⟶ X` and `g : S' ⟶ S` and vertical maps `f' : X' ⟶ S'` and `f`, if `g`
@@ -4854,7 +4875,7 @@ that of §5.1.4 for inner fibrations.
 *Needs:* Tau Ceti `SSet.LeftFibration.of_isPullback`, `SSet.RightFibration.of_isPullback`; Mathlib
 `SSet.yonedaEquiv`.
 
-**6.1.4.** Prove that left and right fibrations are closed under filtered colimits (Kerodon, Remark 4.2.1.10,
+**6.1.4.** Prove that left and right fibrations are closed under filtered colimits (Kerodon, Rem. 4.2.1.10,
 tag 014Q). Let `J` be a small filtered category and `F : J ⥤ Arrow SSet` a diagram with colimit `f : X ⟶ S` in
 `Arrow SSet`. If every `F.obj j` is a left fibration, then `f` is a left fibration; if every `F.obj j` is a right
 fibration, then `f` is a right fibration. The route: `Λ[n, i]` and `Δ[n]` are finitely presentable (the instances
@@ -4892,11 +4913,11 @@ square. The definition is a `Prop`-valued class on functors. API: (B) for `g` is
 `U.IsStronglyCartesian (U.map g) g`; equivalently, for all morphisms `g : Y ⟶ Z` and `h : X ⟶ Z` of `E` and every
 morphism
 `f̄ : U X ⟶ U Y` of `C` with `f̄ ≫ U.map g = U.map h`, there is a unique morphism `f : X ⟶ Y` of `E` with
-`U.map f = f̄` and `f ≫ g = h` (Kerodon, Remark 4.2.2.3, tag 0159); isomorphisms of categories
+`U.map f = f̄` and `f ≫ g = h` (Kerodon, Rem. 4.2.2.3, tag 0159); isomorphisms of categories
 are fibrations in groupoids and fibrations in groupoids are closed under composition; for an `IsPullback` square in
 `Cat` with vertical functors `U' : E' ⥤ C'` and `U : E ⥤ C`, if `U` is a fibration in groupoids then so is `U'`
-(Kerodon, Remark 4.2.2.8, tag 015D); the functor from `E` to the terminal category is a fibration in groupoids if
-and only if `E` is a groupoid (`CategoryTheory.IsGroupoid E`) (Kerodon, Example 4.2.2.7, tag 015C); the property
+(Kerodon, Rem. 4.2.2.8, tag 015D); the functor from `E` to the terminal category is a fibration in groupoids if
+and only if `E` is a groupoid (`CategoryTheory.IsGroupoid E`) (Kerodon, Ex. 4.2.2.7, tag 015C); the property
 is not invariant under equivalence of categories (Kerodon, Warning 4.2.2.2, tag 015L; see Examples).
 
 *Needs:* Mathlib `CategoryTheory.Functor.IsHomLift`, `CategoryTheory.Functor.IsStronglyCartesian`,
@@ -4909,9 +4930,9 @@ morphism `φ : X ⟶ Y` with `U.IsHomLift f φ`, and (B′) for every morphism `
 `E` the square of sets with corners `Hom_E(Y, Z)`, `Hom_E(X, Z)`, `Hom_C(U Y, U Z)`, `Hom_C(U X, U Z)`, formed by
 precomposition with `g` and with `U.map g` and by `U`, is a pullback square; (B′) for `g` is the assertion
 `U.IsStronglyCocartesian (U.map g) g`. API: `U` is an opfibration in groupoids if and only if `U.op : Eᵒᵖ ⥤ Cᵒᵖ` is
-a fibration in groupoids (Kerodon, Remark 4.2.2.6, tag 01SV); closure under isomorphisms, composition and base
-change in `Cat` (Kerodon, Remark 4.2.2.8, tag 015D); the functor from `E` to the terminal category is an
-opfibration in groupoids if and only if `E` is a groupoid (Kerodon, Example 4.2.2.7, tag 015C). The word
+a fibration in groupoids (Kerodon, Rem. 4.2.2.6, tag 01SV); closure under isomorphisms, composition and base
+change in `Cat` (Kerodon, Rem. 4.2.2.8, tag 015D); the functor from `E` to the terminal category is an
+opfibration in groupoids if and only if `E` is a groupoid (Kerodon, Ex. 4.2.2.7, tag 015C). The word
 "cofibration" is not used for this notion (Kerodon, Warning 4.2.2.5, tag 015B).
 
 *Needs:* §6.2.1; Mathlib `CategoryTheory.Functor.IsStronglyCocartesian`, `CategoryTheory.Functor.op`.
@@ -4965,14 +4986,14 @@ left covering functor when for every object `X` of `E` and every morphism `f : U
 exactly one pair `(Y, φ)` consisting of an object `Y` of `E` and a morphism `φ : X ⟶ Y` with `U.IsHomLift f φ`. It
 is a right covering functor when for every object `Y` of `E` and every morphism `f : X₀ ⟶ U.obj Y` of `C` there is
 exactly one pair `(X, φ)` with `φ : X ⟶ Y` and `U.IsHomLift f φ`. Both are `Prop`-valued classes on functors.
-API: `U` is a right covering functor if and only if `U.op` is a left covering functor (Kerodon, Remark 4.2.3.2,
+API: `U` is a right covering functor if and only if `U.op` is a left covering functor (Kerodon, Rem. 4.2.3.2,
 tag 022L); the forgetful functor from pointed types to types (Mathlib `Pointed`) is a left covering functor
-(Kerodon, Example 4.2.3.3, tag 01QL); the functor from `E` to the terminal category is a left covering functor if
+(Kerodon, Ex. 4.2.3.3, tag 01QL); the functor from `E` to the terminal category is a left covering functor if
 and only if it is a right covering functor, if and only if `E` is discrete (`CategoryTheory.IsDiscrete E`)
-(Kerodon, Example 4.2.3.4, tag 01QM); `U` is an isomorphism of categories if and only if it is a left covering
+(Kerodon, Ex. 4.2.3.4, tag 01QM); `U` is an isomorphism of categories if and only if it is a left covering
 functor that is bijective on objects, if and only if it is a right covering functor that is bijective on objects
-(Kerodon, Remark 4.2.3.5, tag 022M); for an `IsPullback` square in `Cat` with vertical functors `U'` and `U`, if `U`
-is a left (right) covering functor then so is `U'` (Kerodon, Remark 4.2.3.6, tag 01QN); left and right covering
+(Kerodon, Rem. 4.2.3.5, tag 022M); for an `IsPullback` square in `Cat` with vertical functors `U'` and `U`, if `U`
+is a left (right) covering functor then so is `U'` (Kerodon, Rem. 4.2.3.6, tag 01QN); left and right covering
 functors are closed under composition, and if `V` and `U ⋙ V` are left covering functors then so is `U`.
 
 *Needs:* Mathlib `CategoryTheory.Functor.IsHomLift`, `CategoryTheory.IsDiscrete`, `Pointed`, `CategoryTheory.Cat`.
@@ -4993,12 +5014,12 @@ because the fiber is discrete. The left form follows by opposites.
 `Λ[n, i].ι` to `f` has exactly one lift, and a right covering map when the same holds for all `0 < i ≤ n`. Both
 are `Prop`-valued classes on morphisms, with the associated `MorphismProperty SSet`. API: isomorphisms are left and
 right covering maps, and the classes are stable under retracts; `f` is a left covering map if and only if
-`SSet.opFunctor.map f` is a right covering map (Kerodon, Remark 4.2.3.9, tag 022P); every left covering map is a
+`SSet.opFunctor.map f` is a right covering map (Kerodon, Rem. 4.2.3.9, tag 022P); every left covering map is a
 left fibration and every right covering map is a right fibration; a left or right covering map is an inner covering
-map (Kerodon, Remark 4.2.3.13, tag 022T); a monomorphism is a left covering map if and only if it is a left
-fibration, and a right covering map if and only if it is a right fibration (Kerodon, Example 4.2.3.12, tag 022S);
+map (Kerodon, Rem. 4.2.3.13, tag 022T); a monomorphism is a left covering map if and only if it is a left
+fibration, and a right covering map if and only if it is a right fibration (Kerodon, Ex. 4.2.3.12, tag 022S);
 if `g : Y ⟶ Z` is a left covering map, then `f : X ⟶ Y` is a left covering map if and only if `f ≫ g` is, and
-likewise for right covering maps, so that both classes are closed under composition (Kerodon, Remark 4.2.3.14,
+likewise for right covering maps, so that both classes are closed under composition (Kerodon, Rem. 4.2.3.14,
 tag 022U); the classes are closed under products and coproducts indexed by types in `Type u` and under filtered
 colimits in `Arrow SSet` (as in §6.1.4, §6.1.5, the uniqueness of lifts passing through the same reductions).
 
@@ -5006,7 +5027,7 @@ colimits in `Arrow SSet` (as in §6.1.4, §6.1.5, the uniqueness of lifts passin
 and the isomorphisms of `TauCeti/AlgebraicTopology/SimplicialSet/Op.lean` between the opposite of a horn and a
 horn; §5.5.1; §6.1.4, §6.1.5.
 
-**6.3.4.** Prove the diagonal criterion (Kerodon, Remark 4.2.3.11, tag 022R). Let `f : X ⟶ S` be a morphism of
+**6.3.4.** Prove the diagonal criterion (Kerodon, Rem. 4.2.3.11, tag 022R). Let `f : X ⟶ S` be a morphism of
 simplicial sets and `δ : X ⟶ X ×_S X` its relative diagonal. Then `f` is a left covering map if and only if `f` and
 `δ` are left fibrations, and a right covering map if and only if `f` and `δ` are right fibrations. The route: for a
 monomorphism `i : A ⟶ B`, two lifts of a square from `i` to `f` are a square from `i` to `δ`, and a lift of that
@@ -5016,7 +5037,7 @@ against `i`. This is the argument of §5.5.2.
 *Needs:* §6.3.3; Mathlib `CategoryTheory.Limits.pullback.diagonal`.
 
 **6.3.5.** Prove that left and right covering maps are stable under base change and local on the base (Kerodon,
-Remark 4.2.3.15, tag 022V). For a pullback square with vertical maps `f' : X' ⟶ S'` and `f : X ⟶ S`, if `f` is a
+Rem. 4.2.3.15, tag 022V). For a pullback square with vertical maps `f' : X' ⟶ S'` and `f : X ⟶ S`, if `f` is a
 left (right) covering map then so is `f'`. Conversely, if for every `n` and every simplex `σ : Δ[n] ⟶ S` the base
 change `Δ[n] ×_S X ⟶ Δ[n]` of `f` along `σ` is a left (right) covering map, then `f` is a left (right) covering
 map; consequently a morphism whose base change along an epimorphism `S' ⟶ S` is a left (right) covering map is
@@ -5025,7 +5046,7 @@ one. The route: lifts of a square against `f'` correspond bijectively to lifts o
 
 *Needs:* §6.3.3; §6.1.3.
 
-**6.3.6.** Prove the comparison with covering maps (Kerodon, Remark 4.2.3.10, tag 022Q). A morphism of simplicial
+**6.3.6.** Prove the comparison with covering maps (Kerodon, Rem. 4.2.3.10, tag 022Q). A morphism of simplicial
 sets is a covering map (§1.1; Kerodon, Def. 3.1.4.1, tag 021A) if and only if
 it is both a left covering map and a right covering map. The route: every horn `Λ[n, i]` with `n > 0` has `i < n`
 or `0 < i`.
@@ -5048,7 +5069,7 @@ so its nerve is a left fibration (§6.2.4), and two lifts of a simplex that agre
 `CategoryTheory.nerveFunctor.fullyfaithful`, `CategoryTheory.nerveAdjunction`, `SSet.HomotopyCategory`; Tau Ceti
 `SSet.mem_essImage_nerveFunctor_iff`, `SSet.isIso_nerveAdjunction_unit_app_iff`.
 
-**6.3.8.** Prove that the fibers of a covering map are discrete (Kerodon, Remark 4.2.3.17, tag 022X). Let
+**6.3.8.** Prove that the fibers of a covering map are discrete (Kerodon, Rem. 4.2.3.17, tag 022X). Let
 `f : X ⟶ S` be a left covering map or a right covering map. Then for every vertex `s` of `S` the fiber
 `SSet.fiber f s` is a discrete simplicial set. The route: by §6.3.5 the fiber is a left covering map to `Δ[0]`,
 which is the nerve of the terminal category; by §6.3.7 the fiber is the nerve of a category whose functor to the
@@ -5080,7 +5101,7 @@ objects, hence an isomorphism of categories (§6.3.1, tag 022M).
 **6.3.11.** Prove the comparison of covering maps with left covering Kan fibrations (Kerodon, Cor. 4.2.3.20,
 tag 0230). For a morphism `f : X ⟶ S` of simplicial sets the following are equivalent: (1) `f` is a covering map;
 (2) `f` is a left covering map and a Kan fibration; (3) `f` is a right covering map and a Kan fibration. The route
-(Kerodon's proof): (1) ⇒ (2) by §6.3.6 and the diagonal criterion for covering maps (Kerodon, Remark 3.1.4.3,
+(Kerodon's proof): (1) ⇒ (2) by §6.3.6 and the diagonal criterion for covering maps (Kerodon, Rem. 3.1.4.3,
 tag 021C). For (2) ⇒ (1) it suffices by tag 021C that the relative diagonal `δ` is a Kan fibration; `δ` is a
 monomorphism and a left fibration (§6.3.4), hence a left covering map (§6.3.3), and it is an isomorphism onto the
 smallest summand `D` of `X ×_S X` containing its image by §6.3.10, once `δ : X ⟶ D` is bijective on vertices: for
@@ -5104,7 +5125,7 @@ of classes `SSet.innerAnodyneExtensions_le_leftAnodyneExtensions`,
 `SSet.innerAnodyneExtensions_le_rightAnodyneExtensions`, `SSet.leftAnodyneExtensions_le_anodyneExtensions`,
 `SSet.rightAnodyneExtensions_le_anodyneExtensions`, hence with `SSet.anodyneExtensions_le_monomorphisms` and
 `SSet.anodyneExtensions.isWeakHomotopyEquivalence` that left and right anodyne extensions are monomorphisms and
-weak homotopy equivalences (Kerodon, Remark 4.2.4.4, tag 014W); the small object argument instances
+weak homotopy equivalences (Kerodon, Rem. 4.2.4.4, tag 014W); the small object argument instances
 `HasSmallObjectArgument SSet.leftHornInclusions` and `HasSmallObjectArgument SSet.rightHornInclusions`; and the
 cell description `SSet.leftAnodyneExtensions_eq_retracts_transfiniteCompositionsOfShape` with its right analogue.
 The strictness of the four inclusions of tag 014W is recorded in the Examples.
@@ -5124,7 +5145,7 @@ transfinite composition of cobase changes of maps of `W`.
 `MorphismProperty.IsStableUnderTransfiniteComposition`, `MorphismProperty.IsStableUnderCobaseChange`,
 `MorphismProperty.IsStableUnderRetracts`.
 
-**6.4.2.** Prove that the opposite functor exchanges left and right anodyne extensions (Kerodon, Remark 4.2.4.3,
+**6.4.2.** Prove that the opposite functor exchanges left and right anodyne extensions (Kerodon, Rem. 4.2.4.3,
 tag 014V). A morphism `f : A ⟶ B` of simplicial sets is left anodyne if and only if `SSet.opFunctor.map f` is right
 anodyne, and right anodyne if and only if `SSet.opFunctor.map f` is left anodyne. The route: `SSet.opFunctor` is an
 equivalence of categories, so it transports lifting properties, and it exchanges left and right fibrations
@@ -5134,7 +5155,7 @@ equivalence of categories, so it transports lifting properties, and it exchanges
 `SSet.rightFibration_opFunctor_map_iff`, `SSet.leftAnodyneExtensions_eq_llp`, `SSet.rightAnodyneExtensions_eq_llp`.
 
 **6.4.3.** Prove the factorization theorems (Kerodon, Prop. 4.2.4.7, tag 014Z; Variant 4.2.4.8, tag 0150; HTT,
-Remark 2.0.0.6, p. 54). The pairs (`SSet.leftAnodyneExtensions`, `SSet.leftFibrations`) and
+Rem. 2.0.0.6, p. 54). The pairs (`SSet.leftAnodyneExtensions`, `SSet.leftFibrations`) and
 (`SSet.rightAnodyneExtensions`, `SSet.rightFibrations`) are weak factorization systems with functorial
 factorizations: there are instances of `MorphismProperty.IsWeakFactorizationSystem` and
 `MorphismProperty.HasFunctorialFactorization` for both pairs. Moreover each pair has a functorial factorization
@@ -5278,7 +5299,7 @@ Kan fibrations. The route: §6.1.1 and §6.6.2.
 
 *Needs:* §6.1.1, §6.6.2.
 
-**6.6.4.** Prove the homotopy extension lifting property (Kerodon, Remark 4.2.6.3, tag 00TB). For a morphism
+**6.6.4.** Prove the homotopy extension lifting property (Kerodon, Rem. 4.2.6.3, tag 00TB). For a morphism
 `f : X ⟶ S` of simplicial sets the following are equivalent: (1) `f` is a left fibration; (2) `ev_0` has the right
 lifting property against every monomorphism `i : A ⟶ B`; (3) `f` has the right lifting property against the
 pushout-product of `{0} ⊆ Δ[1]` with every monomorphism `i : A ⟶ B`, that is against the inclusion of
@@ -5295,7 +5316,7 @@ here are transported along the braiding `Δ[1] ⊗ B ≅ B ⊗ Δ[1]`.
 `SSet.leftAnodyneExtensions_ι₀`, `SSet.rightAnodyneExtensions_ι₁`; Mathlib `internalHomAdjunction₂`.
 
 **6.6.5.** Prove that three sets of maps generate the left anodyne extensions (HTT, Prop. 2.1.2.6, p. 63; Kerodon,
-Prop. 4.2.6.1, tag 00TE; Remark 4.2.6.3, tag 00TB; Prop. 4.2.5.3, tag 0153). Consider (a) the left horn inclusions
+Prop. 4.2.6.1, tag 00TE; Rem. 4.2.6.3, tag 00TB; Prop. 4.2.5.3, tag 0153). Consider (a) the left horn inclusions
 `SSet.leftHornInclusions`; (b) the inclusions of `(Δ[1] × ∂Δ[m]) ∪ ({0} × Δ[m])` into `Δ[1] × Δ[m]` for `m ≥ 0`,
 the pushout-products of `Λ[1, 0].ι` with `∂Δ[m].ι`; (c) the pushout-products of `Λ[1, 0].ι` with all monomorphisms
 of `SSet`. Then the three classes have the same right lifting class, namely `SSet.leftFibrations`, and for each of
@@ -5333,21 +5354,21 @@ that pushout-product (the retract of §6.6.2). The last assertion by §6.3.6.
   is constant, while the square from `Λ[1, 1].ι` given by the edge `0 → 1` has no lift (Kerodon, Warning 4.2.1.6,
   tag 00TD). Dually the inclusion of the vertex `0` is a right fibration and not a left fibration. Being
   monomorphisms, these are also a left covering map that is not a right covering map, and conversely (Kerodon,
-  Example 4.2.3.12, tag 022S).
+  Ex. 4.2.3.12, tag 022S).
 - The inclusion `Λ[1, 0].ι` of the vertex `0` into `Δ[1]` is left anodyne and not right anodyne, hence not inner
   anodyne: it is a right fibration, and the square from it to itself with identity horizontal maps has no lift
-  (Kerodon, Example 4.2.4.6, tag 014Y). So the inclusions inner anodyne ⊆ left anodyne ⊆ anodyne and inner anodyne
+  (Kerodon, Ex. 4.2.4.6, tag 014Y). So the inclusions inner anodyne ⊆ left anodyne ⊆ anodyne and inner anodyne
   ⊆ right anodyne ⊆ anodyne of tag 014W are all strict.
 - For a category `E`, the functor to the terminal category is a fibration in groupoids exactly when `E` is a
-  groupoid, and a left or right covering functor exactly when `E` is discrete (Kerodon, Example 4.2.2.7, tag 015C;
-  Example 4.2.3.4, tag 01QM). Correspondingly `X ⟶ Δ[0]` is a left covering map exactly when `X` is discrete
+  groupoid, and a left or right covering functor exactly when `E` is discrete (Kerodon, Ex. 4.2.2.7, tag 015C;
+  Ex. 4.2.3.4, tag 01QM). Correspondingly `X ⟶ Δ[0]` is a left covering map exactly when `X` is discrete
   (§6.3.8), while the nerve of the groupoid with two objects and a unique morphism between any two objects is a Kan
   complex whose map to `Δ[0]` is a left fibration and not a left covering map.
 - The inclusion of one object into the groupoid with two objects and a unique morphism between any two objects is
   an equivalence of categories and is not a fibration in groupoids: the morphism from the other object has no
   lift (Kerodon, Warning 4.2.2.2, tag 015L).
 - The forgetful functor from pointed types to types is a left covering functor and not a right covering functor:
-  a function `X ⟶ Y` and a point `y` of `Y` do not determine a point of `X` over `y` (Kerodon, Example 4.2.3.3,
+  a function `X ⟶ Y` and a point `y` of `Y` do not determine a point of `X` over `y` (Kerodon, Ex. 4.2.3.3,
   tag 01QL). Its nerve is a left covering map by §6.3.7.
 - For a functor `U : E ⥤ C` between groupoids that is an opfibration in groupoids, `nerveMap U` is a left fibration
   between Kan complexes (§6.2.4); the functor from the walking arrow to the terminal category is not an opfibration
@@ -5401,7 +5422,7 @@ the nerve of `Over x` and `N(C)_{x/}` is the nerve of `Under x`).
 ### 7.1 Slices of categories
 
 The slice category `C_{/S}` of a category `C` over an object `S` (Kerodon, Constr. 4.3.1.1, tag 015P) is
-Mathlib's `Over S`, and the coslice category `C_{S/}` (Kerodon, Var. 4.3.1.4, tag 015S) is `Under S`, with
+Mathlib's `Over S`, and the coslice category `C_{S/}` (Kerodon, Variant 4.3.1.4, tag 015S) is `Under S`, with
 forgetful functors `Over.forget S` and `Under.forget S`. Their duality (Kerodon, Rem. 4.3.1.5, tag 015T) is
 `Over.opEquivOpUnder` and `Under.opEquivOpOver`. For a functor `F : K ⥤ C`, the slice category `C_{/F}` of
 Kerodon (Constr. 4.3.1.8, tag 015V), defined as the fibre product of `C` and `Over F` over the functor category
@@ -5464,7 +5485,7 @@ the pseudofunctors `Join.pseudofunctorLeft` and `Join.pseudofunctorRight`. A fun
 `Join.mkFunctor F G α` from functors `F : C ⥤ E`, `G : D ⥤ E` and a natural transformation
 `α : Prod.fst C D ⋙ F ⟶ Prod.snd C D ⋙ G`, the universal such transformation being `Join.edgeTransform`, and
 natural transformations between functors out of a join are built by `Join.mkNatTrans`. The compatibility with
-opposites `(C ⋆ D)ᵒᵖ ≌ Dᵒᵖ ⋆ Cᵒᵖ` (Kerodon, Warn. 4.3.2.8, tag 0168) is `Join.opEquiv`.
+opposites `(C ⋆ D)ᵒᵖ ≌ Dᵒᵖ ⋆ Cᵒᵖ` (Kerodon, Warning 4.3.2.8, tag 0168) is `Join.opEquiv`.
 
 **7.2.1.** Prove the universal property of the join of categories (Kerodon, Prop. 4.3.2.13, tag 016D;
 Rem. 4.3.2.14, tag 016E). Let `C`, `D`, `E` be categories and `F : C ⥤ E`,
@@ -5605,7 +5626,7 @@ the join of two ∞-categories is an ∞-category (Kerodon, Cor. 4.3.3.25, tag 0
 augmented simplicial sets, organize it into a monoidal structure, and add the compatibilities with nerves,
 skeleta, inner fibrations, cones and colimits.
 
-**7.3.1.** Define the join of augmented simplicial sets (Kerodon, Not. 4.3.3.1, tag 016L; Constr. 4.3.3.2,
+**7.3.1.** Define the join of augmented simplicial sets (Kerodon, Notation 4.3.3.1, tag 016L; Constr. 4.3.3.2,
 tag 016M; Ex. 4.3.3.3, tag 016N; Rem. 4.3.3.4, tag 016P; Rem. 4.3.3.5, tag 016Q; Rem. 4.3.3.6, tag 016R;
 Rem. 4.3.3.8, tag 016T). Kerodon's category `Lin` of finite linearly ordered sets is replaced by its skeleton,
 Mathlib's `AugmentedSimplexCategory`, whose monoidal structure is the ordinal sum (the join of §7.2.5); an
@@ -5624,7 +5645,7 @@ colimits in each variable; the Yoneda embedding is monoidal, that is, the join o
 `CategoryTheory.MonoidalCategory.DayConvolution`.
 
 **7.3.2.** Prove that simplicial sets are the augmented simplicial sets with a one-point value on the empty set
-(Kerodon, Not. 4.3.3.9, tag 016U; Rem. 4.3.3.10, tag 016V; Prop. 4.3.3.11, tag 016W; Rem. 4.3.3.12, tag 016X).
+(Kerodon, Notation 4.3.3.9, tag 016U; Rem. 4.3.3.10, tag 016V; Prop. 4.3.3.11, tag 016W; Rem. 4.3.3.12, tag 016X).
 Let `Fun_*` be the full subcategory of `AugmentedSimplexCategoryᵒᵖ ⥤ Type u` on the functors `X` for which
 `X(WithInitial.star)` has exactly one element. Then restriction along `AugmentedSimplexCategory.inclusion` is an
 equivalence of categories `Fun_* ≌ SSet.{u}`, with inverse `X ↦ X⁺`, where `X⁺` agrees with `X` on
@@ -5709,7 +5730,7 @@ to these faces is already the solution (the relative form of `SSet.JoinData.exis
 fibrations, §5.1 (tag 01BA).
 
 **7.3.8.** Define the left and right cone of a simplicial set (Kerodon, Constr. 4.3.3.26, tag 0177;
-Ex. 4.3.3.28, tag 0179; Rem. 4.3.3.29, tag 017A; HTT, Not. 1.2.8.4, p. 41). For a simplicial set `X` the left
+Ex. 4.3.3.28, tag 0179; Rem. 4.3.3.29, tag 017A; HTT, Notation 1.2.8.4, p. 41). For a simplicial set `X` the left
 cone `X◁` is `SSet.join Δ[0] X` and the right cone `X▷` is `SSet.join X Δ[0]`, as reducible abbreviations, so
 that every statement about joins applies; the cone point of `X◁` is the vertex `SSet.join.inl Δ[0] X` and the
 cone point of `X▷` is the vertex `SSet.join.inr X Δ[0]`, and `X` is included by `SSet.join.inr`, respectively
@@ -5845,7 +5866,7 @@ bijective by (1).
 For a map `f : K ⟶ X` of simplicial sets, the slice simplicial set `X_{/f}` (Kerodon, Constr. 4.3.5.1,
 tag 017W; HTT, Prop. 1.2.9.2, p. 42) is Tau Ceti's `SSet.slice f`, whose `n`-simplices are the maps
 `Δ[n] ⋆ K ⟶ X` restricting to `f` along `SSet.join.inr` (`SSet.slice.objEquiv`), and the coslice `X_{f/}`
-(Kerodon, Var. 4.3.5.3, tag 017Y; HTT, Rem. 1.2.9.5, p. 43) is `SSet.coslice f`, with simplices the maps
+(Kerodon, Variant 4.3.5.3, tag 017Y; HTT, Rem. 1.2.9.5, p. 43) is `SSet.coslice f`, with simplices the maps
 `K ⋆ Δ[n] ⟶ X` restricting to `f` along `SSet.join.inl` (`SSet.coslice.objEquiv`). The projections of Kerodon,
 Rem. 4.3.5.2 (tag 017X), are `SSet.slice.π f` and `SSet.coslice.π f`. The universal property (Kerodon,
 Prop. 4.3.5.13, tag 0189) is `SSet.slice.homEquiv : (Y ⟶ X_{/f}) ≃ {τ : Y ⋆ K ⟶ X // SSet.join.inr Y K ≫ τ = f}`
@@ -5890,7 +5911,7 @@ sending `Y` to `SSet.join.inl K Y : K ⟶ K ⋆ Y` has a right adjoint, given on
 `Adjunction.mkOfHomEquiv`.
 
 **7.5.3.** Define slices over and under a vertex and describe their vertices (Kerodon, Rem. 4.3.5.5,
-tag 0180; Not. 4.3.5.6, tag 0181; Ex. 4.3.5.15, tag 018B; HTT, Rem. 1.2.9.4, p. 43). For a vertex `x` of a
+tag 0180; Notation 4.3.5.6, tag 0181; Ex. 4.3.5.15, tag 018B; HTT, Rem. 1.2.9.4, p. 43). For a vertex `x` of a
 simplicial set `X`, `X_{/x}` is `SSet.slice` of the map `Δ[0] ⟶ X` classifying `x` (`yonedaEquiv.symm x`,
 equal to `SSet.const x`), and `X_{x/}` is `SSet.coslice` of the same map; for a simplex `σ : Δ[n] ⟶ X` the
 notations `X_{/σ}` and `X_{σ/}` mean `SSet.slice σ` and `SSet.coslice σ`. API: for `f : K ⟶ X`, the vertices
@@ -6002,7 +6023,7 @@ tag 018N): under `SSet.join.stdSimplexIso n m`, the subcomplex `(Λ[n, i] ⋆ Δ
 `Λ[n + m + 1, i]` for `n ≠ 0` (`SSet.join.preimage_unionJoin_horn_boundary`), the subcomplex
 `(∂Δ[n] ⋆ Δ[m]) ∪ (Δ[n] ⋆ Λ[m, j])` is `Λ[n + m + 1, n + 1 + j]` for `m ≠ 0`
 (`SSet.join.preimage_unionJoin_boundary_horn`), and `(∂Δ[n] ⋆ Δ[m]) ∪ (Δ[n] ⋆ ∂Δ[m])` is `∂Δ[n + m + 1]`
-(Kerodon, Var. 4.3.6.18, tag 02BU; `SSet.join.preimage_unionJoin_boundary_boundary`); hence
+(Kerodon, Variant 4.3.6.18, tag 02BU; `SSet.join.preimage_unionJoin_boundary_boundary`); hence
 `SSet.join.innerAnodyneExtensions_unionJoin_horn_boundary` and
 `SSet.join.innerAnodyneExtensions_unionJoin_boundary_horn`.
 
@@ -6053,7 +6074,7 @@ of the pushout `A ⋆ K ⟶ (A ⋆ K) ⨿_A B` of `f` along `SSet.join.inl` with
 `SSet.innerAnodyneExtensions_le_leftAnodyneExtensions`, `SSet.join.isIso_inl`.
 
 **7.6.4.** Prove the fibration properties of the maps from a slice of an inner fibration to the slice of its
-base (Kerodon, Cor. 4.3.6.9, tag 01C0; Cor. 4.3.6.10, tag 01NS; Var. 4.3.6.11, tag 05P4). Let `q : X ⟶ S` be an
+base (Kerodon, Cor. 4.3.6.9, tag 01C0; Cor. 4.3.6.10, tag 01NS; Variant 4.3.6.11, tag 05P4). Let `q : X ⟶ S` be an
 inner fibration of simplicial sets and `f : K ⟶ X` a map. (1) The map `X_{/f} ⟶ X ×_S S_{/q f}` with components
 `SSet.slice.π f` and `SSet.slice.map (𝟙 K) q` is a right fibration, and the map `X_{f/} ⟶ X ×_S S_{q f/}` is a
 left fibration. (2) The maps `X_{/f} ⟶ S_{/q f}` and `X_{f/} ⟶ S_{q f/}` are inner fibrations. (3) If `q` is a
@@ -6221,14 +6242,14 @@ composition with a base change of `q` for (2), `S = Δ[0]` for (3), and both for
 
 ### Examples
 
-- The join is not commutative (Kerodon, Warn. 4.3.2.8, tag 0168). For the discrete category `C` on two objects,
+- The join is not commutative (Kerodon, Warning 4.3.2.8, tag 0168). For the discrete category `C` on two objects,
   `WithInitial C` has an initial object and `WithTerminal C` has none, so `C◁` and `C▷` are not equivalent.
   For simplicial sets, `(∂Δ[1])◁ ≅ Λ[2, 0]` and `(∂Δ[1])▷ ≅ Λ[2, 2]` are not isomorphic: in `Λ[2, 0]` one vertex
   is the source of two nondegenerate edges, in `Λ[2, 2]` none is; each is the opposite of the other.
 - `Δ[0] ⋆ Δ[0] ≅ Δ[1]` (`SSet.join.isoOfIsTerminal`), `Δ[p] ⋆ Δ[q] ≅ Δ[p + 1 + q]`, `(∂Δ[n])▷ ≅ Λ[n+1, n+1]` and
   `(∂Δ[n])◁ ≅ Λ[n+1, 0]` (Kerodon, Ex. 4.3.3.28, tag 0179). These pin the direction of the join: under the
   opposite convention `(∂Δ[n])▷` would be `Λ[n+1, 0]`.
-- The join of simplicial sets is not the pushout that defines the join of categories (Kerodon, Warn. 4.3.3.33,
+- The join of simplicial sets is not the pushout that defines the join of categories (Kerodon, Warning 4.3.3.33,
   tag 017D). For `X = Δ[1]` and `Y = Δ[0]` the pushout of `X ⊔ Y ⟵ (X ⊗ Y) ⊔ (X ⊗ Y) ⟶ Δ[1] ⊗ X ⊗ Y` is the
   square `Δ[1] ⊗ Δ[1]` with one edge collapsed, which has two nondegenerate `2`-simplices, whereas
   `X ⋆ Y ≅ Δ[2]` has one. The comparison map from the pushout to the join is the subject of Kerodon, Thm 4.6.2.8,
@@ -6243,7 +6264,7 @@ composition with a base change of `q` for (2), `S = Δ[0]` for (3), and both for
   paths ending at `y`, a contractible Kan complex (Kerodon, Ex. 4.3.5.10, tag 0185); this is the model case of
   §7.7.5.
 - The slice `C_{/F}` of simplicial sets is not the oriented fibre product `C ×_{Fun(K,C)} Fun(Δ[1] ⊗ K, C)
-  ×_{Fun(K,C)} {F}` that computes the slice of categories (Kerodon, Warn. 4.3.5.11, tag 0187). The two are
+  ×_{Fun(K,C)} {F}` that computes the slice of categories (Kerodon, Warning 4.3.5.11, tag 0187). The two are
   related by the slice diagonal morphism, which is an isomorphism when `C` is the nerve of a category, an
   equivalence when `C` is an ∞-category (Kerodon, tags 02GH, 01KU) and in general
   not an isomorphism: for `C = Sing(T)` and `K = Δ[0]`, an `n`-simplex of the slice is a map `|Δ[n + 1]| → T`
@@ -6251,7 +6272,7 @@ composition with a base change of `q` for (2), `S = Δ[0]` for (3), and both for
 - The join comparison map `|X ⋆ Y| ⟶ |X| ⋆ |Y|` is a homeomorphism for finite `X` but the resulting
   homeomorphism between `|X ⋆ Y|` and the realization of the pushout of the third example is not induced by a
   map of simplicial sets: for `X = Δ[p]`, `Y = Δ[q]` it is the straight-line homotopy of §7.4.4, which is not
-  piecewise linear on the prism `|Δ[p]| × |Δ[1]| × |Δ[q]|` (Kerodon, Warn. 4.3.4.14, tag 017U).
+  piecewise linear on the prism `|Δ[p]| × |Δ[1]| × |Δ[q]|` (Kerodon, Warning 4.3.4.14, tag 017U).
 
 ### Dependencies
 
@@ -6435,17 +6456,14 @@ when `C` is a quasicategory), `SSet.categoricalFibration_fst`, `SSet.categorical
   identity is an isofibration; in particular every map from a quasicategory to `Δ[n]` is an isofibration
   (Kerodon, Ex. 4.4.1.6, tag 01GV): `F` is an inner fibration by §5.1
   (tag 01BK), and an isomorphism of `nerve D` out of `F x₀` is the degenerate edge, which lifts to `id x₀`;
-- a left fibration or a right fibration `p : C ⟶ D` whose target is a quasicategory is an isofibration
-  (Kerodon, Ex. 4.4.1.11, tag 01EW; HTT, Prop. 2.1.1.6, p. 59): for a right fibration the lift with prescribed
-  source is `SSet.RightFibration.hasLift_of_isEquivalence` and it is an isomorphism by
-  `SSet.Edge.isEquivalence_map_iff_of_rightFibration`; for a left fibration the lift is a filler of
-  `Λ[1, 0] ⟶ Δ[1]` and it is an isomorphism by §8.2.5;
 - `CategoricalFibration p` is invariant under isomorphism of `p` in the arrow category.
 
-*Needs:* §8.1.1; Tau Ceti `SSet.CategoricalFibration` and the declarations named above
-(`Quasicategory/CategoricalFibration.lean`, `Quasicategory/RightFibration/Basic.lean`); Mathlib
-`SSet.InnerFibration`, `SSet.quasicategory_of_innerFibration`; Tau Ceti `SSet.LeftFibration`,
-`SSet.RightFibration`; §5.1 (tag 01BK).
+*Needs:* §8.1.1; Tau Ceti `SSet.CategoricalFibration`, `SSet.categoricalFibration_iff`,
+`SSet.CategoricalFibration.of_isIso`, `SSet.CategoricalFibration.comp`,
+`SSet.CategoricalFibration.of_rlp_monomorphisms`, `SSet.categoricalFibration_iff_of_isTerminal`,
+`SSet.categoricalFibration_fst`, `SSet.categoricalFibration_snd`,
+`SSet.CategoricalFibration.surjective_app_zero_of_essSurj`, `CategoryTheory.nerve.categoricalFibration_nerveMap_iff`
+(`Quasicategory/CategoricalFibration.lean`); Mathlib `SSet.InnerFibration`; §5.1 (tag 01BK).
 
 **8.1.3.** Prove the homotopy category criterion (Kerodon, Prop. 4.4.1.7, tag 01EU). Let `F : C ⟶ D` be an inner
 fibration between quasicategories. Then `F` is an isofibration if and only if the functor
@@ -6599,15 +6617,27 @@ is a trivial Kan fibration (§6.5, tag 0154) and its fibers are contractible.
 (`Quasicategory/Core.lean`), `Quasicategory/FullSubcategory.lean`; Mathlib
 `CategoryTheory.Functor.ReflectsIsomorphisms`, `SSet.hoFunctor`.
 
-**8.2.5.** Prove that left and right fibrations are conservative (Kerodon, Prop. 4.4.2.11, tag 019K; HTT,
-Prop. 2.1.1.5, p. 59; Cisinski, Prop. 3.4.8). Let `F : C ⟶ D` be a left fibration or a right fibration of
-simplicial sets with `C` a quasicategory. Then `F` is conservative. The route: for a right fibration this is
-`SSet.Edge.isEquivalence_map_iff_of_rightFibration`; for a left fibration apply it to `SSet.opFunctor.map F`,
-which is a right fibration (`SSet.rightFibration_opFunctor_map_iff`), and use
-`SSet.Edge.isEquivalence_opEquiv_iff`.
+**8.2.5.** Prove that left and right fibrations are conservative, and are isofibrations when their target is a
+quasicategory (Kerodon, Prop. 4.4.2.11, tag 019K; Ex. 4.4.1.11, tag 01EW; HTT, Prop. 2.1.1.5 and
+Prop. 2.1.1.6, p. 59; Cisinski, Prop. 3.4.8).
+- Let `F : C ⟶ D` be a left fibration or a right fibration of simplicial sets with `C` a quasicategory. Then
+  `F` is conservative.
+- Let `p : C ⟶ D` be a left fibration or a right fibration with `D` a quasicategory. Then `p` is an
+  isofibration (§8.1.2).
 
-*Needs:* §8.2.4; Tau Ceti `Quasicategory/RightFibration/Basic.lean`,
-`SimplicialSet/AnodyneExtensions/LeftRight/Basic.lean`, `Quasicategory/Core.lean`.
+The route: for a right fibration the first clause is `SSet.Edge.isEquivalence_map_iff_of_rightFibration`; for a
+left fibration apply it to `SSet.opFunctor.map F`, which is a right fibration
+(`SSet.rightFibration_opFunctor_map_iff`), and use `SSet.Edge.isEquivalence_opEquiv_iff`. For the second clause,
+`p` is an inner fibration, so `C` is a quasicategory (`SSet.quasicategory_of_innerFibration`). For a right
+fibration the lift with prescribed source is `SSet.RightFibration.hasLift_of_isEquivalence` and it is an
+isomorphism by `SSet.Edge.isEquivalence_map_iff_of_rightFibration`; for a left fibration the lift is a filler of
+`Λ[1, 0] ⟶ Δ[1]` and it is an isomorphism by the first clause.
+
+*Needs:* §8.1.2, §8.2.4; Mathlib `SSet.quasicategory_of_innerFibration`; Tau Ceti `SSet.LeftFibration`,
+`SSet.RightFibration`, `SSet.Edge.isEquivalence_map_iff_of_rightFibration`,
+`SSet.RightFibration.hasLift_of_isEquivalence`, `SSet.rightFibration_opFunctor_map_iff`,
+`SSet.Edge.isEquivalence_opEquiv_iff` (`Quasicategory/RightFibration/Basic.lean`,
+`SimplicialSet/AnodyneExtensions/LeftRight/Basic.lean`, `Quasicategory/Core.lean`).
 
 **8.2.6.** Prove that conservative functors induce conservative functors on slices (Kerodon, Cor. 4.4.2.12,
 tag 02BW). Let `F : C ⟶ D` be a conservative map of quasicategories and `q : K ⟶ C` a diagram. Then the induced
@@ -6694,7 +6724,7 @@ left fibration; (3) `q` is a right fibration; (4) `q` is a conservative isofibra
 isofibration between Kan complexes is a Kan fibration. The route: (1) ⇒ (2), (3) hold for every `D` (
 §6.1, tag 014L); (2) ⇒ (1) and (3) ⇒ (1) are
 `SSet.LeftFibration.fibration_of_kanComplex` and `SSet.RightFibration.fibration_of_kanComplex`; (2) ⇒ (4) and
-(3) ⇒ (4) are §8.1.2 and §8.2.5; for (4) ⇒ (1), every edge of `D` is an isomorphism, so by conservativity
+(3) ⇒ (4) are §8.2.5; for (4) ⇒ (1), every edge of `D` is an isomorphism, so by conservativity
 `C.core = ⊤` and `D.core = ⊤`, and `q` is identified with `core.map q`, a Kan fibration by
 `SSet.CategoricalFibration.fibration_core_map`.
 
@@ -6705,7 +6735,7 @@ isofibration between Kan complexes is a Kan fibration. The route: (1) ⇒ (2), (
 **8.3.4.** Prove the comparison of covering maps over a Kan complex (Kerodon, Cor. 4.4.3.9, tag 0237). Let
 `q : C ⟶ D` be a map of simplicial sets with `D` a Kan complex. The following are equivalent: (1) `q` is a
 covering map (unique lifting against all horn inclusions `Λ[n, i] ⟶ Δ[n]`, `n > 0`;
-§1.4, tag 021A); (2) `q` is a left covering map (unique lifting for `0 ≤ i < n`);
+§1.1, tag 021A); (2) `q` is a left covering map (unique lifting for `0 ≤ i < n`);
 (3) `q` is a right covering map (unique lifting for `0 < i ≤ n`; §6.3,
 tag 022N). The route: a covering map is a left covering map and a Kan fibration, and conversely (
 §6.3, tag 0230); a left covering map is a left fibration, hence a Kan fibration
@@ -6794,10 +6824,10 @@ Lemma 5.4.5.3, p. 436). Let `U : C ⟶ D` be an isofibration of ∞-categories a
 induced maps `C_{/f} ⟶ D_{/(f ≫ U)}` and `C_{f/} ⟶ D_{(f ≫ U)/}` are isofibrations. The route: the first map
 factors as `C_{/f} ⟶ C ×_D D_{/(f ≫ U)} ⟶ D_{/(f ≫ U)}`; the first factor is a right fibration (the relative
 slice map of the inner fibration `U` for `∅ ⟶ K`, §7.6, tag 01BZ) with target
-a quasicategory, hence an isofibration by §8.1.2; the second is a pullback of `U`, an isofibration by §8.3.9;
+a quasicategory, hence an isofibration by §8.2.5; the second is a pullback of `U`, an isofibration by §8.3.9;
 isofibrations compose (`SSet.CategoricalFibration.comp`). The coslice statement follows by §8.1.4.
 
-*Needs:* §8.1.2, §8.1.4, §8.3.9; Tau Ceti `SSet.slice.map`, `SSet.slice.restrictionMap`
+*Needs:* §8.1.2, §8.1.4, §8.2.5, §8.3.9; Tau Ceti `SSet.slice.map`, `SSet.slice.restrictionMap`
 (`Quasicategory/Slice.lean`); §7.6 (tag 01BZ).
 
 **8.3.12.** Prove that the fibers of a conservative isofibration are Kan complexes (Kerodon, Cor. 4.4.3.22,
@@ -7014,8 +7044,8 @@ equivalences, the isofibrations of simplicial sets as fibrations and the ∞-cat
 combinatorial, left proper and cartesian closed, and it is stable under passage to opposites. The layer ends
 with the two comparisons: the Quillen adjunction with the canonical model structure on small categories given
 by the homotopy category and the nerve, and the Kan–Quillen model structure as a left Bousfield localization.
-Sources: Cisinski, §3.3, §3.5 and §3.6; HTT, §2.2.5 and §2.4.6 for the statements; the definitions are those of
-Kerodon §4.5.1, §4.5.4 and §4.5.6. The theory of categorical equivalences, categorical pullback and pushout
+Sources: Cisinski, Sections 3.3, 3.5, 3.6; HTT, Sections 2.2.5, 2.4.6 for the statements; the definitions are those
+of Kerodon §4.5.1, §4.5.4 and §4.5.6. The theory of categorical equivalences, categorical pullback and pushout
 squares and isofibrations that Kerodon develops from these definitions is Layer 10, which uses this layer.
 
 ### 9.1 Equivalences, categorical equivalences and isofibrations
@@ -7044,18 +7074,23 @@ categories (Kerodon, Ex. 4.5.1.12, tag 01E1; `SSet.QCat.isCategoricalEquivalence
 remaining theory of Kerodon §4.5.1 is §10.1.
 
 *Needs:* `SSet.Quasicategory`, `SSet.QCat`, `SSet.QCat.bicategory`, `SSet.Edge.IsEquivalence`;
-`SSet.QCat.IsCategoricalEquivalence` with the lemmas named above.
+`SSet.QCat.IsCategoricalEquivalence`, `SSet.QCat.IsCategoricalEquivalence.of_isIso`,
+`SSet.QCat.IsCategoricalEquivalence.of_isEquivalence`, `SSet.QCat.IsCategoricalEquivalence.comp`,
+`SSet.QCat.IsCategoricalEquivalence.of_comp_left`, `SSet.QCat.IsCategoricalEquivalence.of_comp_right`,
+`SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`,
+`SSet.QCat.IsCategoricalEquivalence.isEquivalence_map_iff`, `SSet.QCat.isCategoricalEquivalence_homMk_nerveMap_iff`.
 
 **9.1.2.** Prove the comparison of the forms of §9.1.1. For a functor F : C → D of ∞-categories, with
 `f : (⟨C, _⟩ : SSet.QCat) ⟶ ⟨D, _⟩` the corresponding 1-morphism, the following are equivalent: (a)
-`SSet.QCat.IsCategoricalEquivalence f`; (b) there is G : D → C together with an isomorphism from `id_C` to G ∘ F
-in the ∞-category `Fun(C, C)` and an isomorphism from F ∘ G to `id_D` in `Fun(D, D)`; (c) there are G : D → C and
-maps h : J × C → C and k : J × D → D, with J the interval of §9.2.1, such that h restricts to `id_C` on `{0} × C`
-and to G ∘ F on `{1} × C`, and k restricts to F ∘ G on `{0} × D` and to `id_D` on `{1} × D`. The route: (a) ⇔ (b)
-because an isomorphism of the homotopy category of an ∞-category is the class of an isomorphism
-(`SSet.QCat.exists_isEquivalence_of_iso`, `SSet.QCat.nonempty_iso_of_isEquivalence`); (b) ⇔ (c) because an edge
-of an ∞-category is an isomorphism exactly when it extends along `Δ[1] → J`
-(`SSet.exists_extension_coherentIso_iff`), applied to `Fun(C, C)` and `Fun(D, D)`.
+`SSet.QCat.IsCategoricalEquivalence f`; (b) there is G : D → C together with an isomorphism from `id_C` to G ∘ F in
+the ∞-category `Fun(C, C)` and an isomorphism from F ∘ G to `id_D` in `Fun(D, D)`; (c) there are G : D → C and maps
+h : J × C → C and k : J × D → D, with J = `SSet.coherentIso` the nerve of the free-living isomorphism, with vertices
+0 = `SSet.coherentIso.x₀` and 1 = `SSet.coherentIso.x₁`, such that h restricts to `id_C` on `{0} × C` and to G ∘ F
+on `{1} × C`, and k restricts to F ∘ G on `{0} × D` and to `id_D` on `{1} × D`. The route: (a) ⇔ (b) because an
+isomorphism of the homotopy category of an ∞-category is the class of an isomorphism
+(`SSet.QCat.exists_isEquivalence_of_iso`, `SSet.QCat.nonempty_iso_of_isEquivalence`); (b) ⇔ (c) because an edge of
+an ∞-category is an isomorphism exactly when it extends along `Δ[1] → J` (`SSet.exists_extension_coherentIso_iff`),
+applied to `Fun(C, C)` and `Fun(D, D)`.
 
 *Needs:* §9.1.1; `SSet.QCat.exists_isEquivalence_of_iso`, `SSet.QCat.nonempty_iso_of_isEquivalence`,
 `SSet.exists_extension_coherentIso_iff`, `SSet.coherentIso`.
@@ -7117,7 +7152,7 @@ from `J` to an ∞-category land in its core. The layer does not assert that the
 anodyne extensions coincide; the model structure of §9.4.1 is the one of Cisinski, Def. 3.3.7 because both have
 the monomorphisms as cofibrations and the ∞-categories as fibrant objects (§9.4.4).
 
-**9.2.1.** Define the interval J (Cisinski, Def. 3.3.3 and the interval J′ of §4.1; Kerodon, Cor. 4.4.3.14,
+**9.2.1.** Define the interval J (Cisinski, Def. 3.3.3 and the interval J′ of Section 4.1; Kerodon, Cor. 4.4.3.14,
 tag 01D6 for its role). J is `SSet.coherentIso`, the nerve of the free-living isomorphism
 `CategoryTheory.WalkingIso` (the codiscrete category on two objects), with vertices 0 = `SSet.coherentIso.x₀` and
 1 = `SSet.coherentIso.x₁`, the edge `SSet.coherentIso.hom` from 0 to 1 and the map
@@ -7134,7 +7169,9 @@ in the image of a map `J → X`, X any simplicial set, is an isomorphism
 (`SSet.isEquivalence_of_extension_coherentIso`); every map from J to an ∞-category C factors through `C^≃`
 (`SSet.coreHomEquiv`).
 
-*Needs:* `SSet.coherentIso`, `CategoryTheory.WalkingIso`, and the Tau Ceti declarations named above
+*Needs:* `SSet.coherentIso`, `CategoryTheory.WalkingIso`; Tau Ceti
+`SSet.coherentIso.rlp_monomorphisms_of_isTerminal`, `SSet.coherentIso.anodyneExtensions_edgeInclusion`,
+`SSet.exists_extension_coherentIso_iff`, `SSet.isEquivalence_of_extension_coherentIso`, `SSet.coreHomEquiv`
 (`TauCeti/AlgebraicTopology/SimplicialSet/CoherentIso.lean`, `…/Quasicategory/CoherentIso.lean`,
 `…/Quasicategory/Core.lean`); ModelCategoryTheory, Part CylinderModelStructures §1.1.4.
 
@@ -7298,7 +7335,7 @@ categorical equivalence (Kerodon, Prop. 4.5.4.11, tag 01EG). (c) The trivial cof
 are categorical equivalences. (d) Every morphism of simplicial sets factors as a monomorphism that is a categorical
 equivalence followed by an isofibration, and as a monomorphism followed by a trivial Kan fibration, functorially.
 The route: (a), (b) and (c) are the lifting characterizations of the classes of a model category applied to §9.4.1
-and §9.1.5; for (d) the model structure is combinatorial (ModelCategoryTheory, Part CylinderModelStructures §2.1.4),
+and §9.1.5; for (d) the model structure is combinatorial (ModelCategoryTheory, Part CylinderModelStructures §2.2.2),
 and the small object argument applied to generating sets of cofibrations and of trivial cofibrations gives
 functorial factorizations (Part WeakFactorizationSystems §2.1.4, for a regular cardinal `κ` such that the sources
 and targets of both sets are `κ`-presentable). API: every isofibration of simplicial sets is an inner fibration, by
@@ -7306,7 +7343,7 @@ and targets of both sets are `κ`-presentable). API: every isofibration of simpl
 tag 01FX).
 
 *Needs:* §9.1.5, §9.4.1, §9.4.2; `SSet.quasicategory_of_innerFibration`; ModelCategoryTheory, Part
-CylinderModelStructures §2.1.4, Part WeakFactorizationSystems §2.1.4.
+CylinderModelStructures §2.2.2, Part WeakFactorizationSystems §2.1.4.
 
 **9.4.4.** Prove the description of the fibrant objects and of the fibrations over an ∞-category (Cisinski,
 Thm 3.6.1; HTT, Thm 2.4.6.1, p. 136 and Cor. 2.4.6.5, p. 137; Kerodon, Prop. 4.5.6.1, tag 01FR; Prop. 4.5.6.4,
@@ -7459,8 +7496,8 @@ homotopic and conversely a homotopy `Δ[1] × X → K` into a Kan complex extend
 `Δ[1] × X → J × X`; the second by (b), §9.4.4 (b) and §8.3 (tag 01NW).
 
 *Needs:* §9.1.2, §9.1.3, §9.2.1, §9.4.1, §9.4.3, §9.4.4; `SSet.IsWeakHomotopyEquivalence`, `SSet.anodyneExtensions`,
-`SSet.KanComplex`; ModelCategoryTheory, Part KanQuillen §1.2.1, §2.3.2, Part ModelCategories §2.1.1;
-§8.3 (tag 01NW).
+`SSet.KanComplex`; §8.3 (tag 01NW); ModelCategoryTheory, Part KanQuillen §1.2.1, §2.3.2, Part ModelCategories
+§2.1.1.
 
 **9.6.4.** Prove that the Kan–Quillen model structure is the left Bousfield localization of
 `SSet.joyalModelCategory` at the single map s : Δ[1] → Δ[0]. It is a localization of `SSet.joyalModelCategory` in
@@ -7505,9 +7542,8 @@ ModelCategoryTheory, Part KanQuillen §1.2.1, Part ModelCategories §1.1.1, Part
   So the two notions compared in §9.4.4 (b) differ when the target is not an ∞-category.
 - The Joyal model structure is not right proper: `Λ[2, 1] → Δ[2]` is a categorical equivalence, the inclusion
   `Δ^{0,2} → Δ[2]` is an isofibration of ∞-categories, and the base change of the former along the latter is
-  `∂Δ[1] → Δ[1]`, which is not a categorical equivalence (HTT, Rem. 2.2.5.3, p. 92). Likewise isofibrations of
-  simplicial sets are not stable under the formation of categorical equivalences by base change (Kerodon,
-  Warning 4.5.6.12, tag 01J1).
+  `∂Δ[1] → Δ[1]`, which is not a categorical equivalence (HTT, Rem. 2.2.5.3, p. 92; Kerodon, Warning 4.5.6.12,
+  tag 01J1).
 - For a functor F between small categories, `N(F)` is an equivalence of ∞-categories exactly when F is an
   equivalence of categories, and an isofibration exactly when F is an isofibration; the nerve of the codiscrete
   category on any nonempty set in `Type u` is equivalent to `Δ[0]`.
@@ -7673,8 +7709,8 @@ and every weak homotopy equivalence `u : C ⟶ X` to a Kan complex, precompositi
 Kan complex, so `π₀(Fun(C, Y)^≃) = π₀(Fun(C, Y))`, and the bijection is the definition of weak homotopy
 equivalence; existence is the fibrant replacement of the Kan–Quillen model structure.
 
-*Needs:* §10.1.5; Tau Ceti `SSet.IsWeakHomotopyEquivalence`; ModelCategoryTheory, Part KanQuillen §2.2.2, §2.2.3
-(fibrant replacement, `Ex^∞`); §1.1 (tag 00UW).
+*Needs:* §10.1.5; Tau Ceti `SSet.IsWeakHomotopyEquivalence`; §1.1 (tag 00UW); ModelCategoryTheory, Part KanQuillen
+§2.2.2, §2.2.3 (fibrant replacement, `Ex^∞`).
 
 **10.1.8.** Prove the closure properties of equivalences of ∞-categories. Let `F : C ⟶ D`, `G : D ⟶ E` be
 functors of ∞-categories.
@@ -7691,7 +7727,11 @@ The route: all clauses are statements about isomorphisms in `hQCat` and the func
 library has `SSet.QCat.IsCategoricalEquivalence.id`, `.comp`, `.of_isIso`, `.of_iso`, `.of_isEquivalence`,
 `.of_comp_left`, `.of_comp_right`, `.pre_app`.
 
-*Needs:* §10.1.1; Tau Ceti `SSet.QCat.IsCategoricalEquivalence` and the lemmas named.
+*Needs:* §10.1.1; Tau Ceti `SSet.QCat.IsCategoricalEquivalence`, `SSet.QCat.IsCategoricalEquivalence.id`,
+`SSet.QCat.IsCategoricalEquivalence.comp`, `SSet.QCat.IsCategoricalEquivalence.of_isIso`,
+`SSet.QCat.IsCategoricalEquivalence.of_iso`, `SSet.QCat.IsCategoricalEquivalence.of_isEquivalence`,
+`SSet.QCat.IsCategoricalEquivalence.of_comp_left`, `SSet.QCat.IsCategoricalEquivalence.of_comp_right`,
+`SSet.QCat.IsCategoricalEquivalence.pre_app`.
 
 **10.1.9.** Prove the invariants of an equivalence of ∞-categories `F : C ⟶ D`.
 - The map of cores `F^≃ : C^≃ ⟶ D^≃` is a homotopy equivalence of Kan complexes (Kerodon, Rem. 4.5.1.19,
@@ -7709,7 +7749,10 @@ The route: the first clause applies the functor `hQCat ⥤ hKan` of §10.1.6; th
 complex if and only if all its morphisms are isomorphisms (§8.2, tag 019D); the fourth holds because an
 isomorphism of `Fun(C, C)` is in particular an edge, that is a simplicial homotopy.
 
-*Needs:* §10.1.6; §8.2 (tag 019D); Tau Ceti lemmas named; §1.1 (tag 00U2).
+*Needs:* §10.1.6; §8.2 (tag 019D); Tau Ceti
+`SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`,
+`SSet.QCat.IsCategoricalEquivalence.isEquivalence_map_iff`,
+`SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`; §1.1 (tag 00U2).
 
 **10.1.10.** Prove the characterization of equivalences by mapping spaces (Kerodon, Prop. 4.5.1.22, tag 032X;
 HTT, Lemma 3.1.3.2, p. 154). For a functor of ∞-categories `F : C ⟶ D` the following are equivalent:
@@ -7836,8 +7879,7 @@ functors of ∞-categories `F₀ : C₀ ⟶ C` and `F₁ : C₁ ⟶ C`, set
 - For functors of categories `F₀ : 𝒜₀ ⥤ 𝒜`, `F₁ : 𝒜₁ ⥤ 𝒜`, `N(𝒜₀) ×ʰ_{N(𝒜)} N(𝒜₁)` is the nerve of the
   category of triples `(a₀, a₁, e : F₀(a₀) ≅ F₁(a₁))` with morphisms the pairs `(f₀, f₁)` compatible with the
   isomorphisms (Kerodon, Ex. 4.5.3.4, tag 04HX).
-- `(C₀ ×ʰ_C C₁)ᵒᵖ ≅ C₁ᵒᵖ ×ʰ_{Cᵒᵖ} C₀ᵒᵖ`, the factors being exchanged (Kerodon, Rem. 4.5.3.5, tag 0332), and
-  `C₀ ×ʰ_C C₁ ≃ C₁ ×ʰ_C C₀` by an equivalence induced by inversion of isomorphisms (§10.3.9).
+- `(C₀ ×ʰ_C C₁)ᵒᵖ ≅ C₁ᵒᵖ ×ʰ_{Cᵒᵖ} C₀ᵒᵖ`, the factors being exchanged (Kerodon, Rem. 4.5.3.5, tag 0332).
 - `Fun(X, C₀ ×ʰ_C C₁) ≅ Fun(X, C₀) ×ʰ_{Fun(X, C)} Fun(X, C₁)` for every simplicial set `X`, from
   `Fun(X, Isom(C)) ≅ Isom(Fun(X, C))` (Kerodon, Rem. 4.5.3.6, tag 0333; §8.4, tag 01DK;
   `SSet.range_ihomSwapEquiv_le_isom_iff`).
@@ -7879,11 +7921,16 @@ trivial Kan fibration (§8.5, tag 02BY; `SSet.isom.rlp_evalAt`), hence an equiva
 homotopy cartesian square of the model category `(SSet, J)` in the sense of ModelCategoryTheory, Part
 ModelCategories §3.2.2 (HTT, Rem. A.2.4.5, p. 816). The route: by §10.3.3 the map `F₁ : C₁ ⟶ C` factors as an
 equivalence `C₁ ⟶ P₁ := Isom(C) ×_{Fun({1}, C)} C₁` followed by an isofibration `P₁ ⟶ C`, and `C₀ ×ʰ_C C₁ = C₀ ×_C
-P₁`. All objects are fibrant in the Joyal model structure, so by ModelCategoryTheory, Part ModelCategories §3.2.7
-the square is homotopy cartesian if and only if `C₀₁ ⟶ C₀ ×_C P₁` is a weak equivalence of the Joyal model
-structure, which between ∞-categories means an equivalence of ∞-categories (§10.1.11).
+P₁`. All objects are fibrant in the Joyal model structure and `P₁ ⟶ C` is a fibration, so the pullback square
+of `C₀ ⟶ C ⟵ P₁` is homotopy cartesian: factor `C₀ ⟶ C` as a weak equivalence followed by a fibration; the
+pullback of `P₁ ⟶ C` along the fibration is a square of fibrations between fibrant objects, homotopy cartesian
+by ModelCategoryTheory, Part ModelCategories §3.2.7, and the base change of the weak equivalence along a fibration
+is a weak equivalence with a homotopy cartesian square (Part ModelCategories §3.3.4); paste by §3.2.7. By the
+invariance of §3.2.7 under the levelwise weak equivalence `C₁ ⟶ P₁`, the square is then homotopy cartesian if and
+only if `C₀₁ ⟶ C₀ ×_C P₁` is a weak equivalence of the Joyal model structure, which between ∞-categories means an
+equivalence of ∞-categories (§10.1.11).
 
-*Needs:* §10.3.2; §10.3.3; §10.1.11; §9.4; ModelCategoryTheory, Part ModelCategories §3.2.2, §3.2.7.
+*Needs:* §10.3.2; §10.3.3; §10.1.11; §9.4; ModelCategoryTheory, Part ModelCategories §3.2.2, §3.2.7, §3.3.4.
 
 **10.3.5.** Prove that a commutative square of Kan complexes is a categorical pullback square if and only if it
 is a homotopy pullback square (Kerodon, Prop. 4.5.3.11, tag 0338). The route: for Kan complexes the two
@@ -7918,11 +7965,16 @@ homotopy pullback squares of Kan complexes under opposites (§2.1, tag 032G), wi
 *Needs:* §10.3.7; §2.1 (tag 032G); Tau Ceti `SSet.core.opIso`.
 
 **10.3.9.** Prove symmetry (Kerodon, Prop. 4.5.3.18, tag 033H): a commutative square of ∞-categories is a
-categorical pullback square if and only if the transposed square (with `C₀` and `C₁` exchanged) is. The
-route: transposition of homotopy cartesian squares (§10.3.4; ModelCategories §3.2.7), or §10.3.7 with §2.1
-(tag 010Y).
+categorical pullback square if and only if the transposed square (with `C₀` and `C₁` exchanged) is; and for
+functors `F₀ : C₀ ⟶ C`, `F₁ : C₁ ⟶ C` of ∞-categories, `C₀ ×ʰ_C C₁ ≃ C₁ ×ʰ_C C₀` (§10.3.1) by an equivalence
+compatible, up to isomorphism, with the projections to `C₀` and `C₁`. The route: transposition of homotopy
+cartesian squares (§10.3.4; ModelCategories §3.2.7), or §10.3.7 with §2.1 (tag 010Y). For the second clause,
+`C₀ ×ʰ_C C₁` and `C₁ ×ʰ_C C₀` are vertices of homotopy limits of the cospans `C₀ ⟶ C ⟵ C₁` and `C₁ ⟶ C ⟵ C₀` in
+the Joyal model structure (§10.3.4), which correspond under the automorphism of the indexing category exchanging
+the two legs, so they are equivalent by the uniqueness of the vertex of a homotopy limit cone (ModelCategories
+§3.1.2).
 
-*Needs:* §10.3.4; ModelCategoryTheory, Part ModelCategories §3.2.7.
+*Needs:* §10.3.1, §10.3.4; ModelCategoryTheory, Part ModelCategories §3.1.2, §3.2.7.
 
 **10.3.10.** Prove transitivity (Kerodon, Prop. 4.5.3.19, tag 033J). Given a commutative diagram of ∞-categories
 `C ⟶ C' ⟶ C''` over `D ⟶ D' ⟶ D''` whose right square is a categorical pullback square, the left square is a
@@ -8009,8 +8061,8 @@ pushout-product property of the Joyal model structure (§9.5) and Ken Brown's le
 ModelCategories §1.1.1): `Fun(−, E)` sends trivial cofibrations to trivial fibrations and every object of the Joyal
 model structure is cofibrant.
 
-*Needs:* §10.3.16; §9.4; ModelCategoryTheory, Part ModelCategories §1.1.1; §8.5 (tag 01H7); Tau Ceti
-`SSet.ihomOver`, `SSet.ihomOver.pre`.
+*Needs:* §10.3.16; §9.4; §8.5 (tag 01H7); Tau Ceti `SSet.ihomOver`, `SSet.ihomOver.pre`; ModelCategoryTheory,
+Part ModelCategories §1.1.1.
 
 **10.3.20.** Prove invariance of functor ∞-categories with fixed restriction in the target (Kerodon,
 Cor. 4.5.3.36, tag 02C5). Let `F : C ⟶ D` be an equivalence of ∞-categories, `A ⊆ B` simplicial sets and
@@ -8460,27 +8512,25 @@ description, final and initial maps, functoriality in `A`, proper and smooth map
 invariance under categorical equivalence, the comparison with the Joyal and Kan–Quillen structures and with the
 definition by cones, and the simplicial enrichment.
 
-Sources: Nguyen, *Covariant & contravariant homotopy theories*, §2–§3 and §4.1; Cisinski, §4.1, §4.4, §4.5.1,
-§5.2.1, §5.2.14 and §5.3.1–§5.3.3; HTT §2.1.4, §2.2.3, §4.1.2 for statements. Left and right fibrations, left and
-right anodyne morphisms and their exponentiation are those of §6 (Kerodon §4.2); they are realized by
-`SSet.LeftFibration`, `SSet.RightFibration`, `SSet.leftAnodyneExtensions`, `SSet.rightAnodyneExtensions`. Every
-model structure is a term; no instance of `ModelCategory (Over A)` is declared. Throughout, "over `A`" refers to
-objects and morphisms of `Over A`, the fiber of `p : X ⟶ A` at a vertex `a` is `SSet.fiber p a`, and
-`Fun_{/A}(X, Y)` is the simplicial set of maps over `A` of §1.1 (Kerodon, Constr. 3.1.3.7, tag 01AB).
+Sources: Nguyen, *Covariant & contravariant homotopy theories*, Sections 2, 3 and 4.1; Cisinski, Sections 4.1, 4.4,
+4.5.1, items 5.2.1, 5.2.14 and 5.3.1–5.3.3; HTT, Sections 2.1.4, 2.2.3, 4.1.2 for statements. Left and right
+fibrations, left and right anodyne morphisms and their exponentiation are those of §6 (Kerodon §4.2); they are
+realized by `SSet.LeftFibration`, `SSet.RightFibration`, `SSet.leftAnodyneExtensions`,
+`SSet.rightAnodyneExtensions`. Every model structure is a term; no instance of `ModelCategory (Over A)` is declared.
+Throughout, "over `A`" refers to objects and morphisms of `Over A`, the fiber of `p : X ⟶ A` at a vertex `a` is
+`SSet.fiber p a`, and `Fun_{/A}(X, Y)` is the simplicial set of maps over `A` of §1.1 (Kerodon, Constr. 3.1.3.7,
+tag 01AB).
 
 ### 11.1 The homotopical structures and the two model structures
 
-**11.1.1.** Prove the generators of the right anodyne morphisms (Nguyen, Lemma 4.3; Cisinski, Lemma 3.1.3; Kerodon,
-Prop. 4.2.6.1, tag 00TE). The class `SSet.rightAnodyneExtensions` is the smallest class of morphisms of `SSet`
-closed under pushouts, transfinite compositions and retracts that contains the maps
-`(Δ[1] × ∂Δ[n]) ∪ ({1} × Δ[n]) ⟶ Δ[1] × Δ[n]`, `n ≥ 0`; the class `SSet.leftAnodyneExtensions` is generated in the
-same way by the maps `(Δ[1] × ∂Δ[n]) ∪ ({0} × Δ[n]) ⟶ Δ[1] × Δ[n]`. The route: the generators are right anodyne by
-the pushout-product theorem (`SSet.rightAnodyneExtensions_unionProd_ι`); conversely a map with the right lifting
-property against the generators has `ev₁ : Fun(Δ[1], X) ⟶ X ×_S Fun(Δ[1], S)` a trivial Kan fibration, hence is a
-right fibration by §6.6 (tag 00TE), and `rightAnodyneExtensions = rightFibrations.llp`.
+**11.1.1.** The generators of the right and left anodyne morphisms (Nguyen, Lemma 4.3; Cisinski, Lemma 3.1.3;
+Kerodon, Prop. 4.2.6.1, tag 00TE) are those of §6.6.5 (b): the class `SSet.rightAnodyneExtensions` is the smallest
+class of morphisms of `SSet` closed under pushouts, transfinite compositions and retracts that contains the maps
+`(Δ[1] × ∂Δ[n]) ∪ ({1} × Δ[n]) ⟶ Δ[1] × Δ[n]`, `n ≥ 0`, and the class `SSet.leftAnodyneExtensions` is generated in
+the same way by the maps `(Δ[1] × ∂Δ[n]) ∪ ({0} × Δ[n]) ⟶ Δ[1] × Δ[n]`. These sets are the generating sets of the
+anodyne classes of the homotopical structures of §11.1.2 and §11.1.3.
 
-*Needs:* `SSet.rightAnodyneExtensions_unionProd_ι`, `SSet.leftAnodyneExtensions_unionProd_ι`,
-`SSet.rightAnodyneExtensions_eq_llp_rlp`; §6.6 (tag 00T8).
+*Needs:* §6.6.5.
 
 **11.1.2.** Construct the right homotopical structure on `SSet` (Nguyen, 4.2, 4.4, Def. 2.9, Def. 2.11, Ex. 2.36).
 The right homotopical structure on `SSet`: the exact cylinder `Δ[1] × −` for the weak factorization system
@@ -8494,12 +8544,12 @@ elementary homotopical datum `(Δ[1], ∅)`, by §11.1.1; its fibrations are the
 the Kan complexes (§8.2, tag 019D); the functor `X ↦ Xᵒᵖ` exchanges the two structures, the cylinder `Δ[1] × −`
 being carried to itself by the isomorphism `Δ[1]ᵒᵖ ≅ Δ[1]` that exchanges the endpoints.
 
-*Needs:* ModelCategoryTheory, Part CylinderModelStructures §1.1.4, §1.2.1, §1.2.3; §11.1.1;
-`SSet.rightAnodyneExtensions_pushoutObjObjι`, `SSet.leftAnodyneExtensions_pushoutObjObjι`,
-`SSet.rightAnodyneExtensions_ι₁`, `SSet.leftAnodyneExtensions_ι₀`, `SSet.leftFibration_opFunctor_map_iff`.
+*Needs:* §11.1.1; `SSet.rightAnodyneExtensions_pushoutObjObjι`, `SSet.leftAnodyneExtensions_pushoutObjObjι`,
+`SSet.rightAnodyneExtensions_ι₁`, `SSet.leftAnodyneExtensions_ι₀`, `SSet.leftFibration_opFunctor_map_iff`;
+ModelCategoryTheory, Part CylinderModelStructures §1.1.4, §1.2.1, §1.2.3.
 
 **11.1.3.** Define contravariant and covariant equivalences (Nguyen, Def. 2.38, Def. 4.7; Cisinski, Thm 4.1.5; HTT,
-Def. 2.1.4.5, p. 68, Remark 2.1.4.12, p. 71, where the definition is by cones, see §11.6.5). Let `A` be a simplicial
+Def. 2.1.4.5, p. 68, Rem. 2.1.4.12, p. 71, where the definition is by cones, see §11.6.5). Let `A` be a simplicial
 set. A morphism `f : X ⟶ Y` of `Over A` is a contravariant equivalence over `A` if for every right fibration `W ⟶ A`
 the map `π₀ Fun_{/A}(Y, W) ⟶ π₀ Fun_{/A}(X, W)` induced by `f` is bijective. It is a covariant equivalence over `A`
 if the same holds for every left fibration `W ⟶ A`. API: `π₀ Fun_{/A}(X, W)` is the set of maps `X ⟶ W` over `A`
@@ -8512,7 +8562,7 @@ and only if `fᵒᵖ` is a covariant equivalence over `Aᵒᵖ`; a homotopy equi
 *Needs:* §1.1 (tag 01AB); §8.2 (tag 01GZ); ModelCategoryTheory, Part CylinderModelStructures §1.3.1.
 
 **11.1.4.** Prove the existence of the contravariant model structure (Nguyen, Thm 3.3, Thm 4.5; Cisinski, Thm 4.1.5;
-HTT, Prop. 2.1.4.7, p. 69, Remark 2.1.4.12, p. 71, Cor. 2.2.3.12, p. 85, Cor. 2.2.3.14, p. 86). For every simplicial
+HTT, Prop. 2.1.4.7, p. 69, Rem. 2.1.4.12, p. 71, Cor. 2.2.3.12, p. 85, Cor. 2.2.3.14, p. 86). For every simplicial
 set `A` there is a model structure `SSet.contravariantModelCategory A : ModelCategory (Over A)`, the contravariant
 model structure, such that: the cofibrations are the morphisms whose underlying map is a monomorphism; the weak
 equivalences are the contravariant equivalences over `A`; an object `X ⟶ A` is fibrant if and only if it is a right
@@ -8544,7 +8594,7 @@ sliced over `A`.
 *Needs:* §11.1.2, §11.1.3; ModelCategoryTheory, Part CylinderModelStructures §2.2.1, §3.1.1.
 
 **11.1.6.** Prove the duality between the covariant and the contravariant model structures (Cisinski, 4.4.19, proof
-of Thm 4.4.14; HTT, Remark 2.1.4.12, p. 71). The equivalence of categories `Over A ≌ Over Aᵒᵖ` induced by
+of Thm 4.4.14; HTT, Rem. 2.1.4.12, p. 71). The equivalence of categories `Over A ≌ Over Aᵒᵖ` induced by
 `SSet.opFunctor` carries the covariant model structure over `A` to the contravariant model structure over `Aᵒᵖ`: it
 preserves and reflects cofibrations, weak equivalences and fibrations. The route: it carries monomorphisms to
 monomorphisms and left fibrations to right fibrations, and §11.1.3; then uniqueness in §11.1.4.
@@ -8559,8 +8609,8 @@ weak homotopy equivalences (`SSet.IsWeakHomotopyEquivalence`). The route: the th
 monomorphisms as cofibrations and the Kan complexes as fibrant objects (§8.2, tag 019D), and a model structure is
 determined by these.
 
-*Needs:* §11.1.4, §11.1.5; ModelCategoryTheory, Part KanQuillen §1.2.1, Part ModelCategories §2.3.2;
-§8.2 (tag 019D).
+*Needs:* §11.1.4, §11.1.5; §8.2 (tag 019D); ModelCategoryTheory, Part KanQuillen §1.2.1, Part ModelCategories
+§2.3.2.
 
 ### 11.2 Weak equivalences
 
@@ -8575,8 +8625,8 @@ anodyne morphisms and the covariant structure. The route: (a) the restriction ma
 in the anodyne case (tag 0154), and a right fibration over a Kan complex is a Kan fibration (§8.3, tag 01NV); (b)
 from (a) by the left Quillen criterion.
 
-*Needs:* §6.5 (tag 0152); §8.2 (tag 01GZ); §8.3 (tag 01NV; `SSet.RightFibration.fibration_of_kanComplex`);
-ModelCategoryTheory, Part CylinderModelStructures §2.2.4; §11.1.4.
+*Needs:* §6.5 (tag 0152); §8.2 (tag 01GZ); §8.3 (tag 01NV; `SSet.RightFibration.fibration_of_kanComplex`); §11.1.4;
+ModelCategoryTheory, Part CylinderModelStructures §2.2.4.
 
 **11.2.2.** Prove the characterization of contravariant equivalences by section spaces (Cisinski, Thm 4.1.16, (i) ⇔
 (iii), with 4.4.8.1). (a) A morphism `f : X ⟶ Y` over `A` is a contravariant equivalence over `A` if and only if for
@@ -8728,7 +8778,7 @@ retracts are right anodyne.
 
 *Needs:* §11.4.3, §11.1.1; ModelCategoryTheory, Part CylinderModelStructures §1.3.4, §3.3.2.
 
-**11.4.5.** Prove that projections of products are proper and smooth (Cisinski, Prop. 4.4.12, Remark 4.4.16). For
+**11.4.5.** Prove that projections of products are proper and smooth (Cisinski, Prop. 4.4.12, Rem. 4.4.16). For
 all simplicial sets `A`, `B` the projection `A × B ⟶ B` is proper and smooth. The route: reduce to `B = Δ[0]` by
 base change; §11.4.3 (iii) and the pushout-product theorem.
 
@@ -8811,7 +8861,7 @@ contravariant homotopy category over `A`; (ii) it is an isomorphism for every `E
 
 ### 11.5 Invariance under categorical equivalence
 
-**11.5.1.** Prove invariance under trivial Kan fibrations (Cisinski, proof of Thm 5.2.14, part (iii), Remark 4.5.7,
+**11.5.1.** Prove invariance under trivial Kan fibrations (Cisinski, proof of Thm 5.2.14, part (iii), Rem. 4.5.7,
 Cor. 4.5.6). If `q : A ⟶ B` is a trivial Kan fibration, then `q_! ⊣ q^*` is a Quillen equivalence for the
 contravariant and for the covariant model structures. Consequently the same holds for every equivalence of
 ∞-categories. The route: `q` is a left and a right fibration, so `q^*` preserves weak equivalences (§11.4.4,
@@ -8821,9 +8871,9 @@ weak equivalence. For an equivalence of ∞-categories use Ken Brown's factoriza
 a section of a trivial Kan fibration followed by a trivial Kan fibration, and two-out-of-three for Quillen
 equivalences.
 
-*Needs:* §11.4.1, §11.4.4, §11.4.6, §11.2.3; ModelCategoryTheory, Part CylinderModelStructures §1.3.3, §1.3.4,
-§3.3.2; ModelCategoryTheory, Part ModelCategories §2.2.1; §9.4 (the Joyal model structure; its fibrant objects are
-the ∞-categories).
+*Needs:* §11.4.1, §11.4.4, §11.4.6, §11.2.3; §9.4 (the Joyal model structure; its fibrant objects are the
+∞-categories); ModelCategoryTheory, Part CylinderModelStructures §1.3.3, §1.3.4, §3.3.2; ModelCategoryTheory,
+Part ModelCategories §2.2.1.
 
 **11.5.2.** Prove invariance under inner horn inclusions (Cisinski, Prop. 5.2.1, Cor. 5.2.2). For `0 < k < n` and
 `i : Λ[n, k] ⟶ Δ[n]`, `i_! ⊣ i^*` is a Quillen equivalence for the contravariant and for the covariant model
@@ -8883,7 +8933,7 @@ Then `Y = Y_λ` and `X = Y_0 ⟶ A ×_B Y` is right anodyne.
 *Needs:* §11.5.2, §11.2.3, §11.3.2, §11.1.4; §2.4 (tag 011R); §6.1 (tags 014P, 014Q); §5.3 (tag 01BM); Mathlib
 `Adhesive`; ModelCategoryTheory, Part WeakFactorizationSystems §2.1.1, §2.1.2.
 
-**11.5.4.** Prove invariance under categorical equivalence (HTT, Remark 2.1.4.11, p. 71; Cisinski, Thm 5.2.14). If
+**11.5.4.** Prove invariance under categorical equivalence (HTT, Rem. 2.1.4.11, p. 71; Cisinski, Thm 5.2.14). If
 `f : A ⟶ B` is a categorical equivalence of simplicial sets, then `f_! ⊣ f^*` is a Quillen equivalence for the
 contravariant model structures and for the covariant model structures. The route: for `i` inner anodyne, §11.5.3 (a)
 says that the derived counit is an isomorphism and §11.5.3 (b) that `R i^*` is essentially surjective, so
@@ -8925,21 +8975,22 @@ route: §11.5.5 and §11.5.6.
 
 *Needs:* §11.5.5, §11.5.6, §11.1.4, §11.1.5; §9.4; `HomotopicalAlgebra.ModelCategory.over`.
 
-**11.6.2.** Prove the comparison with the Kan–Quillen model structure over a Kan complex (Cisinski, 4.1.6, §4.6
-introduction; HTT, Cor. 4.1.2.6, p. 230). Let `A` be a Kan complex. Then the contravariant model structure over `A`,
-the covariant model structure over `A` and the model structure induced on `Over A` by the Kan–Quillen model
-structure coincide: the contravariant and covariant equivalences over `A` are the morphisms whose underlying map is
-a weak homotopy equivalence. Consequently a morphism with codomain a Kan complex is final if and only if it is
-initial, if and only if it is a weak homotopy equivalence. For an arbitrary simplicial set `A`, every Kan fibration
-`X ⟶ A` is fibrant in both structures, and the identity functor is left Quillen from each of them to the sliced
-Kan–Quillen structure. The route: over a Kan complex left fibrations, right fibrations and Kan fibrations coincide
-(§8.3, tag 01NV; `SSet.RightFibration.fibration_of_kanComplex`, `SSet.LeftFibration.fibration_of_kanComplex`), so
-the three structures have the same cofibrations and fibrant objects.
+**11.6.2.** Prove the comparison with the Kan–Quillen model structure over a Kan complex (Cisinski, 4.1.6,
+Section 4.6 introduction; HTT, Cor. 4.1.2.6, p. 230). Let `A` be a Kan complex. Then the contravariant model
+structure over `A`, the covariant model structure over `A` and the model structure induced on `Over A` by the
+Kan–Quillen model structure coincide: the contravariant and covariant equivalences over `A` are the morphisms whose
+underlying map is a weak homotopy equivalence. Consequently a morphism with codomain a Kan complex is final if and
+only if it is initial, if and only if it is a weak homotopy equivalence. For an arbitrary simplicial set `A`, every
+Kan fibration `X ⟶ A` is fibrant in both structures, and the identity functor is left Quillen from each of them to
+the sliced Kan–Quillen structure. The route: over a Kan complex left fibrations, right fibrations and Kan fibrations
+coincide (§8.3, tag 01NV; `SSet.RightFibration.fibration_of_kanComplex`,
+`SSet.LeftFibration.fibration_of_kanComplex`), so the three structures have the same cofibrations and fibrant
+objects.
 
 *Needs:* §11.1.4, §11.1.5, §11.3.4; §8.3 (tag 01NV); ModelCategoryTheory, Part KanQuillen §1.2.1, §2.3.2, Part
 ModelCategories §2.3.2.
 
-**11.6.3.** Define left and right cones of a morphism (HTT, Def. 2.1.4.2, p. 68, Remark 2.1.4.3, Ex. 2.1.4.4). For
+**11.6.3.** Define left and right cones of a morphism (HTT, Def. 2.1.4.2, p. 68, Rem. 2.1.4.3, Ex. 2.1.4.4). For
 `f : X ⟶ S` the left cone `C◁(f) := S ⊔_X X◁` and the right cone `C▷(f) := S ⊔_X X▷`, with `X◁ = Δ[0] ⋆ X`,
 `X▷ = X ⋆ Δ[0]` (§7.3, tag 016K). API: `S ⟶ C◁(f)` is a monomorphism and `C◁(f)` has exactly one vertex outside `S`,
 the cone point; `C◁(𝟙 S) = S◁`; `C◁` is a functor `Over S ⥤ Under (S ⊔ Δ[0])` that preserves colimits and
@@ -8996,7 +9047,7 @@ right anodyne, every map `Δ[0] ⟶ Δ[n]`; such a class contains all weak homot
 
 *Needs:* §11.1.4, §11.3.2; ModelCategoryTheory, Part KanQuillen §2.3.2.
 
-**11.7.2.** Prove the simplicial enrichment of the two model structures (HTT, Prop. 2.1.4.8, p. 70, Remark 2.1.4.12,
+**11.7.2.** Prove the simplicial enrichment of the two model structures (HTT, Prop. 2.1.4.8, p. 70, Rem. 2.1.4.12,
 p. 71). `Over A` with the tensoring `K ⊗ (X ⟶ A) := (K × X ⟶ X ⟶ A)`, the mapping spaces `Fun_{/A}(X, Y)` and the
 corresponding cotensoring is a simplicial model category for the contravariant model structure and for the covariant
 model structure, with respect to the Kan–Quillen model structure on `SSet`. The route: the pushout-product of
@@ -9021,7 +9072,10 @@ ModelCategoryTheory, Part CylinderModelStructures §2.2.4.
   smooth. This pins the convention of §11.4.2.
 - Over `A = Δ[1]`, the objects `{0} ⟶ Δ[1]` and `𝟙 : Δ[1] ⟶ Δ[1]` are weakly equivalent for the covariant
   structure and not for the contravariant structure; the two structures over `Δ[1]` differ, and both differ
-  from the sliced Kan–Quillen structure, in which `{0} ⟶ Δ[1]` is not fibrant.
+  from the sliced Kan–Quillen structure. The right fibration `{0} ⟶ Δ[1]` is fibrant for the contravariant
+  structure and not for the sliced Kan–Quillen structure. The map from `{1} ⟶ Δ[1]` to `𝟙 : Δ[1] ⟶ Δ[1]` is a
+  weak homotopy equivalence and not a covariant equivalence: both objects are left fibrations, and the fiber of
+  the first over `0` is empty while that of the second is `Δ[0]`.
 - For `A = Δ[0]` and a Kan complex `X`, `C◁(X ⟶ Δ[0])` has two vertices `v`, `s` and §11.6.5 identifies `X`,
   up to weak homotopy equivalence, with the fiber over `s` of a left fibrant replacement of `v`.
 - For an ordinary category `C` and a presheaf of sets `F` on `C`, the nerve of the category of elements of
@@ -9063,7 +9117,7 @@ of a simplicial category (§12.7), and the composition law with the `hKan`-enric
 The order is Kerodon's. The proofs use the Joyal model structure of Layer 9 and the fiberwise criterion of
 Layer 11 wherever these shorten Kerodon's arguments: the comparison `X ⋄ Y → X ⋆ Y` is treated as a natural
 weak equivalence between left Quillen functors, so that the comparison of the adjoint slice constructions is
-formal (Cisinski, §4.2); categorical mapping cylinders are cylinder objects of the Joyal model structure on a
+formal (Cisinski, Section 4.2); categorical mapping cylinders are cylinder objects of the Joyal model structure on a
 category of simplicial sets under `A` and over `S`.
 
 Throughout, `Fun(K, C)` is the internal hom `(ihom K).obj C` of `SSet.{u}`, an ∞-category is a
@@ -9080,7 +9134,7 @@ coherent nerve `N^hc(C)` of a simplicial category `C` and the adjunction `Path �
 ### 12.0 Prerequisites
 
 The simplicial path categories and the homotopy coherent nerve are those of §1.0. The following construction
-of Kerodon §2.5.9 is used only in §12.7.6 and §12.8.11.
+of Kerodon §2.5.9 is used only in §12.7.6 and §12.8.9.
 
 **12.0.1.** Construct the simplicial category of a differential graded category and its comparison with the
 differential graded nerve (Kerodon, Prop. 2.5.9.1, tag 00SD; Constr. 2.5.9.2, tag 00SE; Prop. 2.5.9.10,
@@ -9157,9 +9211,8 @@ exact sequence gives isomorphisms `π_n(Hom_X(x, x), id_x) ≅ π_{n+1}(X, x)` f
 `n ≥ 1` and of pointed sets for `n = 0`, natural in `(X, x)`. More generally, for vertices `x`, `y` and an
 edge `p : x → y`, `π_n(Hom_X(x, y), p) ≅ π_{n+1}(X, y)`.
 
-*Needs:* `SSet.mappingSpace`; ModelCategoryTheory, Part KanQuillen §3.1.5 with Tau Ceti `HomotopySequence` (long
-exact sequence of a Kan fibration; Kerodon, Thm 3.2.6.1, tag 00WM); §1.1 (path
-fibrations, tag 0101).
+*Needs:* `SSet.mappingSpace`; §1.1 (path fibrations, tag 0101); ModelCategoryTheory, Part KanQuillen §3.1.5 with Tau
+Ceti `HomotopySequence` (long exact sequence of a Kan fibration; Kerodon, Thm 3.2.6.1, tag 00WM).
 
 **12.1.5.** Prove that morphism spaces are invariant under equivalence (Kerodon, Prop. 4.6.1.14, tag 06QP).
 If `F : C → D` is an equivalence of ∞-categories, then for all objects `X`, `Y` of `C` the map
@@ -9290,12 +9343,12 @@ Witness for the direction: the fiber of `X ⋄ Y → Δ[1]` over `0` is `X`; und
 **12.2.3.** Prove that the blunt join preserves categorical equivalences (Kerodon, Rem. 4.6.2.7, tag 01HU;
 Cisinski, Prop. 4.2.4). If `f : X → X'` and `g : Y → Y'` are categorical equivalences of simplicial sets, so is
 `f ⋄ g : X ⋄ Y → X' ⋄ Y'`. The route: the defining square of `X ⋄ Y` is a pushout along the monomorphism
-`X × ∂Δ[1] × Y → X × Δ[1] × Y`, hence homotopy cocartesian for the Joyal model structure, which is left
-proper; products and coproducts of categorical equivalences are categorical equivalences (§10.4, tag 023C);
+`X × ∂Δ[1] × Y → X × Δ[1] × Y`, hence homotopy cocartesian for the Joyal model structure, which is left proper;
+products (§9.5.1) and coproducts (§10.4, tag 023C) of categorical equivalences are categorical equivalences;
 conclude by the gluing lemma for spans with one leg a cofibration (ModelCategoryTheory, Part ModelCategories
 §3.3.5), all objects being cofibrant.
 
-*Needs:* §12.2.2; §9.4 (Joyal model structure, left proper, cartesian),
+*Needs:* §12.2.2; §9.4 (Joyal model structure, left proper), §9.5.1;
 §10.4 (tag 023C), §10.5 (tag 01FB); ModelCategoryTheory, Part ModelCategories §3.3.3, §3.3.5.
 
 **12.2.4.** Prove that the comparison map `c_{X,Y} : X ⋄ Y → X ⋆ Y` is a categorical equivalence for all
@@ -9380,7 +9433,7 @@ maps with `q f₀ = g = q f₁` and `f₀|_A = f₁|_A`. The following are equiv
 `π`, and a map `f : B̄ → X` with `f s₀ = f₀`, `f s₁ = f₁` and `q f = g π`;
 (3) for every factorization `B ∐_A B → B̄ → B` of the fold map with `(s₀, s₁)` a monomorphism, there is such an
 `f`.
-The case `S = Δ[0]` is Kerodon's Corollary 4.6.3.9; the case `S = Δ[0]`, `A = ∅` is Proposition 4.6.3.1. The
+The case `S = Δ[0]` is Kerodon's Cor. 4.6.3.9; the case `S = Δ[0]`, `A = ∅` is Prop. 4.6.3.1. The
 route: in the category of simplicial sets under `A` and over `S`, with the model structure induced by the
 Joyal model structure, `B` is cofibrant, `X` is fibrant, and a factorization as in (2) is a cylinder object
 of `B`, good when `(s₀, s₁)` is a monomorphism; so (2) says that `f₀` and `f₁` are left homotopic, and (3)
@@ -9402,8 +9455,8 @@ categorical mapping cylinder for `B` relative to `A`. Then `f₀` and `f₁` are
 if and only if the lifting problem with top map `(f₀, f₁) : B ∐_A B → X`, left map `(s₀, s₁)`, right map `q`
 and bottom map `g π : B̄ → S` has a solution; in particular the existence of a solution does not depend on the
 cylinder. For `S = Δ[0]` and an ∞-category `C`: `f₀, f₁ : B → C` with `f₀|_A = f₁|_A` are isomorphic in
-`Fun_{A/}(B, C)` if and only if there is `f : B̄ → C` with `f s₀ = f₀` and `f s₁ = f₁` (Corollary 4.6.3.11),
-and for `A = ∅` they are isomorphic in `Fun(B, C)` under the same condition (Corollary 4.6.3.7). The route:
+`Fun_{A/}(B, C)` if and only if there is `f : B̄ → C` with `f s₀ = f₀` and `f s₁ = f₁` (Cor. 4.6.3.11),
+and for `A = ∅` they are isomorphic in `Fun(B, C)` under the same condition (Cor. 4.6.3.7). The route:
 (1) ⇒ (3) and (2) ⇒ (1) of §12.3.2.
 
 *Needs:* §12.3.1, §12.3.2.
@@ -9414,7 +9467,7 @@ and for `A = ∅` they are isomorphic in `Fun(B, C)` under the same condition (C
 `F : C → E` and `G : D → E`, `C ×⃗_E D = C ×_{Fun({0}, E)} Fun(Δ[1], E) ×_{Fun({1}, E)} D`, with projections to
 `C`, `D` and `Fun(Δ[1], E)`. For a diagram `F : K → C`, regarded as a vertex of `Fun(K, C)`, and the diagonal
 `C → Fun(K, C)`, the simplicial sets `C ×⃗_{Fun(K, C)} {F}` and `{F} ×⃗_{Fun(K, C)} C` are the fat slice and fat
-coslice of HTT §4.2.1 (HTT, Rem. 4.2.1.9, p. 242). API:
+coslice of HTT, Section 4.2.1 (HTT, Rem. 4.2.1.9, p. 242). API:
 - the square with vertices `C ×⃗_E D`, `Fun(Δ[1], E)`, `C × D`, `E × E` is a pullback; vertices are triples
   `(c, d, e : F c → G d)` (Kerodon, Rem. 4.6.4.5, tag 034Z);
 - functoriality in the cospan `C → E ← D`; base change: for `C' → C`, `D' → D`,
@@ -9512,8 +9565,8 @@ equivalence between left Quillen functors is a weak equivalence on fibrant objec
 functors are isomorphic. Source and target are ∞-categories (§7.6, tag 018F; §12.4.2). Kerodon's route
 (Lemma 4.6.4.25, tag 01KV, with §12.3.3) is recorded in §12.6.3.
 
-*Needs:* §12.2.5, §12.4.1, §12.4.2, §12.4.6; §9.4; ModelCategoryTheory, Part ModelCategories §2.1.1, §2.1.3;
-§7.6 (tag 018F), §9.1 (tag 01EA).
+*Needs:* §12.2.5, §12.4.1, §12.4.2, §12.4.6; §9.4; §7.6 (tag 018F), §9.1 (tag 01EA); ModelCategoryTheory,
+Part ModelCategories §2.1.1, §2.1.3.
 
 **12.4.8.** Prove that slices are invariant under equivalence (Kerodon, Cor. 4.6.4.21, tag 02GL; HTT,
 Prop. 1.2.9.3, p. 43). If `G : C → D` is an equivalence of ∞-categories and `F : K → C` a diagram, then
@@ -9796,7 +9849,9 @@ tag 01PR; `mappingSpace.comp_compStruct`). Composition with the identity on eith
 `Hom(W, X) × Hom(X, Y) × Hom(Y, Z) ⟶ Hom(W, Z)` agree in `hKan` (`mappingSpace.exists_homotopy_comp_assoc`). The
 route: the library lemmas; associativity through `Hom_C(W, X, Y, Z)` and §12.8.2.
 
-*Needs:* §12.8.2; §1.1 (tag 00TY); `SSet.mappingSpace.comp` and the lemmas named.
+*Needs:* §12.8.2; §1.1 (tag 00TY); `SSet.mappingSpace.comp`, `SSet.mappingSpace.exists_homotopy_comp`,
+`SSet.mappingSpace.comp_compStruct`, `SSet.mappingSpace.exists_homotopy_id_comp`,
+`SSet.mappingSpace.exists_homotopy_comp_id`, `SSet.mappingSpace.exists_homotopy_comp_assoc`.
 
 **12.8.4.** Construct the `hKan`-enriched homotopy category of an ∞-category (Kerodon, Constr. 4.6.8.13,
 tag 01PV). For an ∞-category `C`, the objects of `C` with the Kan complexes `Hom_C(X, Y)`, the units
@@ -9904,7 +9959,7 @@ criterion and the comparison of the covariant and contravariant structures with 
 ModelCategoryTheory it uses Part ModelCategories §2.1.1, §2.1.3 (Quillen adjunctions, derived adjunctions and
 mates), §3.2.5, §3.2.6 (the gluing lemma, sequential homotopy colimits), §3.3.3, §3.3.5 (the gluing lemma for
 spans with one leg a cofibration); Part CylinderModelStructures
-§1.4.4 (the saturation of classes of presheaves by monomorphisms; Cisinski, Cor. 1.3.10), §2.1.4; Part KanQuillen
+§1.4.4 (the saturation of classes of presheaves by monomorphisms, Cisinski, Cor. 1.3.10), §2.1.4; Part KanQuillen
 §3.1.5.
 
 ## Layer 13: Truncated objects and higher homotopy categories
@@ -9989,11 +10044,11 @@ lifting property holds, each fibre is `n`-truncated. Conversely, given a lifting
 lift it over `∂Δ[k]` using the homotopy extension lifting property of the right fibration `U` (
 §6.6, tag 00TB), fill the resulting `∂Δ[k] → Hom^R_C(C₀, X)` by truncatedness, and
 extend the homotopy over `Δ[1] × Δ[k]` by §8.5 (tag 01NX), which applies
-because `U` is an isofibration (§8.1, tag 01EW) and the edge over the vertex
+because `U` is an isofibration (§8.2, tag 01EW) and the edge over the vertex
 `0` lies in a Kan complex.
 
 *Needs:* §13.1.1; `SSet.slice`, `SSet.slice.π`, `SSet.rightMappingSpace.sliceFiberIso`;
-§6.6 (tag 00TB), §7.6 (tag 018F), §8.1 (tag 01EW), §8.5 (tag 01NX).
+§6.6 (tag 00TB), §7.6 (tag 018F), §8.2 (tag 01EW), §8.5 (tag 01NX).
 
 **13.1.4.** Prove the description of truncated objects of homotopy coherent nerves (Kerodon, Ex. 4.7.1.6,
 tag 06QV). Let `𝒞` be a locally Kan simplicial category, `X` an object and `n` an integer. Then `X` is an
@@ -10048,9 +10103,7 @@ Kan complexes. API:
 - for `n ≤ −2`, `f` is `n`-truncated if and only if `f` is an isomorphism (Kerodon, Ex. 4.7.2.5, tag 05FD):
   an `n`-truncated morphism of Kan complexes with `n ≤ −2` is a homotopy equivalence, and `f` is an
   isomorphism if and only if `[f]∘` is a homotopy equivalence for all `C₀` (Yoneda in the enriched homotopy
-  category);
-- if `C` has a final object `Y`, an object `X` is `n`-truncated if and only if a (hence every) morphism
-  `X → Y` is `n`-truncated (Kerodon, Ex. 4.7.2.13, tag 05FP; a case of §13.2.6).
+  category).
 
 *Needs:* §13.1.1; `SSet.rightMappingSpace.postcompSpace`; §3.9 (tags 055Z, 0560,
 0563, 0564), §12.8 (tag 01TP).
@@ -10091,9 +10144,11 @@ an `m`-simplex. The route: §13.2.2 and §13.1.3 for the object `f` of `C_{/Y}`,
 tag 05FM; Cor. 4.7.2.12, tag 05FN). Let `f : X → Y` be a morphism of an ∞-category `C` and `n` an integer.
 (1) If `Y` is an `n`-truncated object and `f` an `n`-truncated morphism, then `X` is an `n`-truncated object.
 (2) If `X` is `n`-truncated and `Y` is `(n + 1)`-truncated, then `f` is `n`-truncated. (3) Consequently, if
-`Y` is `n`-truncated, then `f` is `n`-truncated if and only if `X` is `n`-truncated. The route: apply the
-corresponding statements for the morphisms of Kan complexes `[f]∘` (§3.9,
-tag 056C) for each `C₀`.
+`Y` is `n`-truncated, then `f` is `n`-truncated if and only if `X` is `n`-truncated. (4) If `C` has a final object
+`Y`, an object `X` is `n`-truncated if and only if a (hence every) morphism `X → Y` is `n`-truncated (Kerodon,
+Ex. 4.7.2.13, tag 05FP). The route: apply the corresponding statements for the morphisms of Kan complexes `[f]∘`
+(§3.9, tag 056C) for each `C₀`; for (4), every `Hom_C(C₀, Y)` is contractible, so `Y` is `n`-truncated for every
+`n` (§13.1.1), and (3) applies.
 
 *Needs:* §13.1.1, §13.2.1; §3.9 (tag 056C).
 
@@ -10975,9 +11030,9 @@ maps are isofibrations by §13.9.8 (5) applied to `h_{≤n+1}(C)`, whose homotop
   Warning 4.7.5.8, tag 04VM).
 - For an ∞-category `C`, both `N(hC)` and `cosk_2(C)` are local 0-truncations of `C`; they are equivalent and in
   general not isomorphic as simplicial sets (Kerodon, Warning 4.7.6.21, tag 06RQ).
-- The differential graded nerve of a differential graded category whose morphism complexes vanish in degrees
-  `≥ n` (homological grading) is an `n`-category (Kerodon, Exercise 4.7.7.7, tag 057K); for Tau Ceti's cochain
-  grading the condition is vanishing in degrees `≤ −n`.
+- For `n ≥ 1`, the differential graded nerve of a differential graded category whose morphism complexes vanish
+  in degrees `≥ n` (homological grading) is an `n`-category (Kerodon, Exercise 4.7.7.7, tag 057K); for Tau Ceti's
+  cochain grading the condition is vanishing in degrees `≤ −n`.
 - For a (2,1)-category `𝒞`, the Duskin nerve (§8.0) is a 2-category in the sense of §13.7, and conversely every
   2-category in the sense of §13.7 is isomorphic to such a nerve, so the two meanings of the word agree; every
   object of the Duskin nerve is 1-truncated, and an object `X` is 0-truncated if and only if every groupoid
@@ -11040,25 +11095,26 @@ Throughout, a functor of ∞-categories is a morphism `F : C ⟶ D` of `SSet.{u}
 
 **14.1.1.** Define essentially surjective functors (Kerodon, Def. 4.8.1.1, tag 01JQ). A functor of ∞-categories
 `F : C → D` is essentially surjective if for every object `d` of `D` there is an object `c` of `C` and an
-isomorphism `F(c) → d` in `D`. API:
-- `F` is essentially surjective if and only if `SSet.mapHomotopyCategory F` is essentially surjective in
-  Mathlib's sense `Functor.EssSurj` (Remark 4.8.1.3, tag 01JS), if and only if the map of cores `C^≃ → D^≃` is
-  (Remark 4.8.1.5, tag 01JT);
+isomorphism `F(c) → d` in `D`. The library supplies the comparison with homotopy categories: `F` is essentially
+surjective if and only if `SSet.mapHomotopyCategory F` is essentially surjective in Mathlib's sense
+`Functor.EssSurj` (Rem. 4.8.1.3, tag 01JS; Tau Ceti's `SSet.essSurj_mapHomotopyCategory_iff`). API:
+- `F` is essentially surjective if and only if the map of cores `C^≃ → D^≃` is (Rem. 4.8.1.5, tag 01JT);
 - for a functor of categories `F₀`, the nerve of `F₀` is essentially surjective if and only if `F₀` is
-  (Example 4.8.1.2, tag 01JU); a morphism of Kan complexes is essentially surjective if and only if it is
-  surjective on `π₀` (Example 4.8.1.4, tag 01JV);
+  (Ex. 4.8.1.2, tag 01JU); a morphism of Kan complexes is essentially surjective if and only if it is
+  surjective on `π₀` (Ex. 4.8.1.4, tag 01JV);
 - a functor surjective on objects is essentially surjective, and an essentially surjective isofibration is
-  surjective on objects (Remark 4.8.1.6, tag 06S0; the second half is Tau Ceti's
+  surjective on objects (Rem. 4.8.1.6, tag 06S0; the second half is Tau Ceti's
   `SSet.CategoricalFibration.surjective_app_zero_of_essSurj`);
 - composites of essentially surjective functors are essentially surjective; if `G ∘ F` is essentially
   surjective so is `G`; if `G ∘ F` is essentially surjective and `G` is an equivalence then `F` is essentially
-  surjective (Remark 4.8.1.7, tag 01JW);
-- isomorphic functors (as objects of `Fun(C, D)`) are essentially surjective together (Remark 4.8.1.8,
+  surjective (Rem. 4.8.1.7, tag 01JW);
+- isomorphic functors (as objects of `Fun(C, D)`) are essentially surjective together (Rem. 4.8.1.8,
   tag 06S1).
 
-*Needs:* Tau Ceti `SSet.Edge.IsEquivalence`, `SSet.core`; Mathlib `SSet.mapHomotopyCategory`.
+*Needs:* Tau Ceti `SSet.Edge.IsEquivalence`, `SSet.core`, `SSet.essSurj_mapHomotopyCategory_iff`; Mathlib
+`SSet.mapHomotopyCategory`.
 
-**14.1.2.** Prove that essential surjectivity is stable under categorical pullback (Kerodon, Remark 4.8.1.9,
+**14.1.2.** Prove that essential surjectivity is stable under categorical pullback (Kerodon, Rem. 4.8.1.9,
 tag 0573). Given a categorical pullback square of ∞-categories with vertical functors `F′ : C′ → D′` and
 `F : C → D` and horizontal functors `C′ → C`, `D′ → D`: if `F` is essentially surjective then `F′` is. The
 route: the square of cores is a homotopy pullback square of Kan complexes, and surjectivity on `π₀` (that is,
@@ -11066,7 +11122,7 @@ route: the square of cores is a homotopy pullback square of Kan complexes, and s
 
 *Needs:* §14.1.1; §10.3 (tag 033C); §3.1 (tag 051E).
 
-**14.1.3.** Prove the fiberwise criterion (Kerodon, Remark 4.8.1.10, tag 01PE). Let `F : C → D` be a functor of
+**14.1.3.** Prove the fiberwise criterion (Kerodon, Rem. 4.8.1.10, tag 01PE). Let `F : C → D` be a functor of
 ∞-categories over a functor `F̄ : C̄ → D̄`, through an inner fibration `U : C → C̄` and an isofibration
 `V : D → D̄` with `V ∘ F = F̄ ∘ U`. If `F̄` is essentially surjective and for every object `c̄` of `C̄` the
 functor of fibers `C_{c̄} → D_{F̄(c̄)}` is essentially surjective, then `F` is essentially surjective. The route:
@@ -11077,8 +11133,8 @@ lift an isomorphism `F̄(c̄) → V(d)` to an isomorphism of `D` ending at `d`, 
 **14.1.4.** Define the essential image (Kerodon, Def. 4.8.1.11, tag 06S2). The essential image of a functor of
 ∞-categories `F : C → D` is the full subcategory of `D` (Tau Ceti's `SSet.fullEnhancedSubcategory`) spanned by
 the objects isomorphic to `F(c)` for some object `c` of `C`. API: it is replete, `F` factors through it by an
-essentially surjective functor, and it is the only full subcategory with these properties (Remark 4.8.1.12,
-tag 01JR); `F` is essentially surjective if and only if its essential image is `D` (Remark 4.8.1.13,
+essentially surjective functor, and it is the only full subcategory with these properties (Rem. 4.8.1.12,
+tag 01JR); `F` is essentially surjective if and only if its essential image is `D` (Rem. 4.8.1.13,
 tag 06S3).
 
 *Needs:* §14.1.1; Tau Ceti `SSet.fullEnhancedSubcategory`; §8.1 (tag 01EX).
@@ -11090,11 +11146,11 @@ For a functor of ∞-categories `F : C → D` and objects `X, Y` of `C`, write
 
 **14.2.1.** Define full functors (Kerodon, Def. 4.8.2.1, tag 059V). `F` is full if every `F_{X,Y}` is surjective
 on `π₀`. API:
-- `F` is full if and only if `SSet.mapHomotopyCategory F` is `Functor.Full` (Remark 4.8.2.3, tag 059Z); the
-  nerve of a functor of categories is full if and only if the functor is (Example 4.8.2.2, tag 059Y);
+- `F` is full if and only if `SSet.mapHomotopyCategory F` is `Functor.Full` (Rem. 4.8.2.3, tag 059Z); the
+  nerve of a functor of categories is full if and only if the functor is (Ex. 4.8.2.2, tag 059Y);
 - if every `F_{X,Y}` is surjective on vertices then `F` is full, and conversely when `F` is an inner fibration
-  (Remark 4.8.2.4, tag 06S4);
-- if `G ∘ F` is full and `F` is essentially surjective then `G` is full (Remark 4.8.2.5, tag 05A0);
+  (Rem. 4.8.2.4, tag 06S4);
+- if `G ∘ F` is full and `F` is essentially surjective then `G` is full (Rem. 4.8.2.5, tag 05A0);
 - a morphism of Kan complexes `f : X → Y` is full if and only if `π₀(f)` is injective and `π₁(f)` is
   surjective at every base point (Exercise 4.8.2.6, tag 05A1).
 
@@ -11109,18 +11165,18 @@ API:
 - for `n ≥ 2` the condition at `u` depends only on the isomorphism class of `u` in `Fun(Δ[1], C)` (Remark
   4.8.2.19, tag 05AE);
 - the nerve of a functor of categories `F₀` is `0`-full, `1`-full, `2`-full exactly when `F₀` is essentially
-  surjective, full, faithful, and is `n`-full for all `n ≥ 3` (Example 4.8.2.8, tag 06S5);
-- `F` is `n`-full if and only if `Fᵒᵖ` is (Remark 4.8.2.9, tag 05A9);
-- a product of `n`-full functors is `n`-full, with converse when all sources are nonempty (Remark 4.8.2.10,
-  tag 06S6); a coproduct is `n`-full if and only if each summand is (Remark 4.8.2.11, tag 06S7); a filtered
-  colimit, in the arrow category of `SSet`, of `n`-full functors of ∞-categories is `n`-full (Remark 4.8.2.12,
+  surjective, full, faithful, and is `n`-full for all `n ≥ 3` (Ex. 4.8.2.8, tag 06S5);
+- `F` is `n`-full if and only if `Fᵒᵖ` is (Rem. 4.8.2.9, tag 05A9);
+- a product of `n`-full functors is `n`-full, with converse when all sources are nonempty (Rem. 4.8.2.10,
+  tag 06S6); a coproduct is `n`-full if and only if each summand is (Rem. 4.8.2.11, tag 06S7); a filtered
+  colimit, in the arrow category of `SSet`, of `n`-full functors of ∞-categories is `n`-full (Rem. 4.8.2.12,
   tag 06S8);
-- identities are `n`-full (Example 4.8.2.13, tag 06S9) and composites of `n`-full functors are `n`-full
-  (Remark 4.8.2.14, tag 05AA);
-- if `G` is an equivalence of ∞-categories, `F` is `n`-full if and only if `G ∘ F` is (Remark 4.8.2.15,
-  tag 05AB); if `F` is an equivalence, `G` is `n`-full if and only if `G ∘ F` is (Remark 4.8.2.18, tag 05AD);
-  equivalences are `n`-full for all `n` (Example 4.8.2.16, tag 06SA);
-- isomorphic functors are `n`-full together (Remark 4.8.2.17, tag 05AC), by factoring both through
+- identities are `n`-full (Ex. 4.8.2.13, tag 06S9) and composites of `n`-full functors are `n`-full
+  (Rem. 4.8.2.14, tag 05AA);
+- if `G` is an equivalence of ∞-categories, `F` is `n`-full if and only if `G ∘ F` is (Rem. 4.8.2.15,
+  tag 05AB); if `F` is an equivalence, `G` is `n`-full if and only if `G ∘ F` is (Rem. 4.8.2.18, tag 05AD);
+  equivalences are `n`-full for all `n` (Ex. 4.8.2.16, tag 06SA);
+- isomorphic functors are `n`-full together (Rem. 4.8.2.17, tag 05AC), by factoring both through
   `Isom(D)` (Tau Ceti's `SSet.isom`).
 
 *Needs:* §14.1.1, §14.2.1; Tau Ceti `SSet.KanComplex.π`, `SSet.isom`, `SSet.isom.rlp_evalAt`;
@@ -11130,13 +11186,13 @@ API:
 complexes `f : X → Y` is `0`-full if and only if `π₀(f)` is surjective, and for `n ≥ 1` it is `n`-full if and
 only if for every vertex `x` the map `π_m(X, x) → π_m(Y, f x)` is injective for `m = n − 1` and surjective for
 `m = n`. If `f` is a Kan fibration this says: every fiber is nonempty (`n = 0`); `π_{n−1}(X_{f x}, x)` is a
-single element for every `x` (`n ≥ 1`) (Remark 4.8.2.21, tag 05AG). The route: by tag 05AE reduce to
+single element for every `x` (`n ≥ 1`) (Rem. 4.8.2.21, tag 05AG). The route: by tag 05AE reduce to
 `u = id_x` and use `π_{m−1}(Hom_X(x, x), id_x) ≅ π_m(X, x)`; the fibration form is the long exact sequence.
 
-*Needs:* §14.2.2; ModelCategoryTheory, Part KanQuillen §3.1.5 with Tau Ceti `HomotopySequence`; §1.2 (tag 050Z).
+*Needs:* §14.2.2; §1.2 (tag 050Z); ModelCategoryTheory, Part KanQuillen §3.1.5 with Tau Ceti `HomotopySequence`.
 
 **14.2.4.** Prove that for `n ≥ 1` a functor `F` is `n`-full if and only if every `F_{X,Y}` is an
-`(n − 1)`-full morphism of Kan complexes (Kerodon, Cor. 4.8.2.22, tag 05AH; Remark 4.8.2.23, tag 05AJ). The
+`(n − 1)`-full morphism of Kan complexes (Kerodon, Cor. 4.8.2.22, tag 05AH; Rem. 4.8.2.23, tag 05AJ). The
 route: §14.2.3 applied to `F_{X,Y}`.
 
 *Needs:* §14.2.3.
@@ -11183,7 +11239,7 @@ essentially surjective (Kerodon, Exercise 4.8.2.29, tag 05AT).
 
 *Needs:* §14.1.1, §14.2.1; §8.2 (tag 019G).
 
-**14.2.11.** Prove right cancellation (Kerodon, Prop. 4.8.2.30, tag 05AU; Remark 4.8.2.31, tag 05AV). For
+**14.2.11.** Prove right cancellation (Kerodon, Prop. 4.8.2.30, tag 05AU; Rem. 4.8.2.31, tag 05AV). For
 `n ≥ 2`: if `G ∘ F` is `n`-full and `F` is essentially surjective, full and `(n − 1)`-full, then `G` is
 `n`-full. For `n = 0`: if `G ∘ F` is `0`-full then `G` is. For `n = 1`: if `G ∘ F` is `1`-full and `F` is
 `0`-full then `G` is `1`-full. The route: Kerodon's, through §14.2.5 and §14.2.6.
@@ -11198,19 +11254,21 @@ fully faithful if every `F_{X,Y}` is a homotopy equivalence of Kan complexes. Th
 agreement for ∞-categories is `SSet.isFullyFaithful_iff_weakEquivalence_mappingSpace_map`. API:
 - the inclusion of a full subcategory is fully faithful, and induces isomorphisms of morphism spaces (Example
   4.8.3.2, tag 01JJ; `SSet.IsFullyFaithful.fullEnhancedSubcategory_ι`);
-- the nerve of a functor of categories `F₀` is fully faithful if and only if `F₀` is (Example 4.8.3.3,
+- the nerve of a functor of categories `F₀` is fully faithful if and only if `F₀` is (Ex. 4.8.3.3,
   tag 01JK; one direction is `SSet.IsFullyFaithful.nerveMap`);
-- if `F` is fully faithful then `SSet.mapHomotopyCategory F` is fully faithful (Remark 4.8.3.4, tag 01JL;
+- if `F` is fully faithful then `SSet.mapHomotopyCategory F` is fully faithful (Rem. 4.8.3.4, tag 01JL;
   `SSet.IsFullyFaithful.faithful_mapHomotopyCategory`, `SSet.IsFullyFaithful.full_mapHomotopyCategory`).
 
-*Needs:* Tau Ceti `SSet.IsFullyFaithful` and the declarations named above.
+*Needs:* Tau Ceti `SSet.IsFullyFaithful`, `SSet.isFullyFaithful_iff_weakEquivalence_mappingSpace_map`,
+`SSet.IsFullyFaithful.fullEnhancedSubcategory_ι`, `SSet.IsFullyFaithful.nerveMap`,
+`SSet.IsFullyFaithful.faithful_mapHomotopyCategory`, `SSet.IsFullyFaithful.full_mapHomotopyCategory`.
 
 **14.3.2.** Prove that a fully faithful functor of ∞-categories is conservative (Kerodon, Prop. 4.8.3.5,
 tag 01JN). Supplied by Tau Ceti's `SSet.Edge.isEquivalence_map_iff_of_isFullyFaithful`.
 
 *Needs:* §14.3.1.
 
-**14.3.3.** Prove the criterion for homotopy fiber products (Kerodon, Remark 4.8.3.6, tag 046S). For a
+**14.3.3.** Prove the criterion for homotopy fiber products (Kerodon, Rem. 4.8.3.6, tag 046S). For a
 commutative square of ∞-categories with corner `C₀₁` over `C₀ → C ← C₁`, the induced functor
 `C₀₁ → C₀ ×^h_C C₁` is fully faithful if and only if for all objects `X₀₁, Y₀₁` of `C₀₁` the square of morphism
 spaces `Hom_{C₀₁}(X₀₁, Y₀₁)`, `Hom_{C₀}(X₀, Y₀)`, `Hom_{C₁}(X₁, Y₁)`, `Hom_C(X, Y)` is a homotopy pullback
@@ -11226,8 +11284,8 @@ route: §14.3.3 with tag 01P8.
 
 **14.3.5.** Define faithful functors (Kerodon, Def. 4.8.3.8, tag 059W). `F` is faithful if every `F_{X,Y}` is a
 homotopy equivalence of `Hom_C(X, Y)` onto a summand (a union of connected components) of `Hom_D(F X, F Y)`.
-API: `F` is fully faithful if and only if it is full and faithful (Remark 4.8.3.9, tag 059X); the nerve of a
-functor of categories `F₀` is faithful if and only if `F₀` is (Example 4.8.3.10, tag 06SB); if `F` is faithful
+API: `F` is fully faithful if and only if it is full and faithful (Rem. 4.8.3.9, tag 059X); the nerve of a
+functor of categories `F₀` is faithful if and only if `F₀` is (Ex. 4.8.3.10, tag 06SB); if `F` is faithful
 then `SSet.mapHomotopyCategory F` is `Functor.Faithful` (Warning 4.8.3.11, tag 06SC).
 
 *Needs:* §14.2.1, §14.3.1.
@@ -11235,24 +11293,24 @@ then `SSet.mapHomotopyCategory F` is `Functor.Faithful` (Warning 4.8.3.11, tag 0
 **14.3.6.** Define `n`-faithful functors for integers `n` (Kerodon, Def. 4.8.3.12, tag 05AX; Variant 4.8.3.15,
 tag 06SD). For `n ≥ 0`, `F` is `n`-faithful if every `F_{X,Y}` is an `(n − 2)`-truncated morphism of Kan
 complexes; for `n < 0`, `F` is `n`-faithful if it is fully faithful and essentially surjective. API:
-- `F` is `n`-faithful if and only if it is `m`-full for every natural number `m > n` (Remark 4.8.3.16,
+- `F` is `n`-faithful if and only if it is `m`-full for every natural number `m > n` (Rem. 4.8.3.16,
   tag 06SE);
-- `1`-faithful is faithful and `0`-faithful is fully faithful (Example 4.8.3.13, tag 05AY); `C → Δ[0]` is
-  `n`-faithful, `n ≥ 0`, if and only if `C` is locally `(n − 2)`-truncated (Example 4.8.3.14, tag 05AZ);
-- a morphism of Kan complexes is `n`-faithful if and only if it is `(n − 1)`-truncated (Example 4.8.3.17,
+- `1`-faithful is faithful and `0`-faithful is fully faithful (Ex. 4.8.3.13, tag 05AY); `C → Δ[0]` is
+  `n`-faithful, `n ≥ 0`, if and only if `C` is locally `(n − 2)`-truncated (Ex. 4.8.3.14, tag 05AZ);
+- a morphism of Kan complexes is `n`-faithful if and only if it is `(n − 1)`-truncated (Ex. 4.8.3.17,
   tag 06SF);
-- symmetry under opposites (Remark 4.8.3.18, tag 05B1); `m`-faithful implies `n`-faithful for `m ≤ n` (Remark
+- symmetry under opposites (Rem. 4.8.3.18, tag 05B1); `m`-faithful implies `n`-faithful for `m ≤ n` (Remark
   4.8.3.19, tag 05B2); for `n ≥ 0`, `(n − 1)`-faithful if and only if `n`-faithful and `n`-full (Remark
   4.8.3.20, tag 06SG);
-- invariance under composition with equivalences on either side (Remark 4.8.3.21, tag 05B6) and under
-  isomorphism of functors (Remark 4.8.3.22, tag 05B7);
-- products, with converse for nonempty sources (Remark 4.8.3.23, tag 06SH); coproducts (Remark 4.8.3.24,
-  tag 06SJ); filtered colimits in the arrow category (Remark 4.8.3.25, tag 06SK).
+- invariance under composition with equivalences on either side (Rem. 4.8.3.21, tag 05B6) and under
+  isomorphism of functors (Rem. 4.8.3.22, tag 05B7);
+- products, with converse for nonempty sources (Rem. 4.8.3.23, tag 06SH); coproducts (Rem. 4.8.3.24,
+  tag 06SJ); filtered colimits in the arrow category (Rem. 4.8.3.25, tag 06SK).
 
 *Needs:* §14.2.2, §14.2.3, §14.3.1; §3.9 (tags 055Z, 0560, 0561); §13.6
 (tag 0584).
 
-**14.3.7.** Prove transitivity (Kerodon, Remark 4.8.3.26, tag 05B3). For functors of ∞-categories `F : C → D`,
+**14.3.7.** Prove transitivity (Kerodon, Rem. 4.8.3.26, tag 05B3). For functors of ∞-categories `F : C → D`,
 `G : D → E` and an integer `n`: (a) if `F` and `G` are `n`-faithful so is `G ∘ F`; (b) if `G ∘ F` is
 `n`-faithful and `G` is `(n + 1)`-faithful then `F` is `n`-faithful; (c) if `G ∘ F` is `n`-faithful and `F` is
 `(n − 1)`-faithful, full and essentially surjective then `G` is `n`-faithful. The route: (a) tag 05AA; (b)
@@ -11262,13 +11320,13 @@ complexes; for `n < 0`, `F` is `n`-faithful if it is fully faithful and essentia
   4.8.3.27, tag 06SL; compare `SSet.IsFullyFaithful.comp`, `SSet.IsFullyFaithful.of_comp`);
 - the three statements relating `n`-faithfulness of `F` to local truncatedness of `C` and `D` (Example
   4.8.3.28, tag 06SM);
-- if `G` is `n`-faithful, then `F` is `n`-faithful if and only if `G ∘ F` is (Remark 4.8.3.29, tag 05B4); if
+- if `G` is `n`-faithful, then `F` is `n`-faithful if and only if `G ∘ F` is (Rem. 4.8.3.29, tag 05B4); if
   `D` is locally `(n − 2)`-truncated, `n ≥ 0`, then `F` is `n`-faithful if and only if `C` is locally
-  `(n − 2)`-truncated (Example 4.8.3.30, tag 05B5).
+  `(n − 2)`-truncated (Ex. 4.8.3.30, tag 05B5).
 
 *Needs:* §14.2.9–§14.2.11, §14.3.2, §14.3.6.
 
-**14.3.8.** Prove stability under pullback (Kerodon, Remark 4.8.3.31, tag 05BC; Variant 4.8.3.32, tag 06SN).
+**14.3.8.** Prove stability under pullback (Kerodon, Rem. 4.8.3.31, tag 05BC; Variant 4.8.3.32, tag 06SN).
 (a) In a categorical pullback square of ∞-categories with vertical functors `F′`, `F`, if `F` is `n`-faithful
 (any integer `n`) then `F′` is. (b) In a strict pullback square of ∞-categories in which `F : C → D` or
 `G : D′ → D` is an inner fibration, the squares of morphism spaces are pullback squares in which one pair of
@@ -11277,7 +11335,7 @@ parallel maps consists of Kan fibrations, hence homotopy pullback squares; so if
 
 *Needs:* §14.2.8, §14.3.6; §3.9 (tag 0569); §2.1 (tag 010U).
 
-**14.3.9.** Prove the diagonal criterion (Kerodon, Remark 4.8.3.33, tag 05B9; Variant 4.8.3.35, tag 05BB). For
+**14.3.9.** Prove the diagonal criterion (Kerodon, Rem. 4.8.3.33, tag 05B9; Variant 4.8.3.35, tag 05BB). For
 `n > 0`: an inner fibration of ∞-categories `F : C → D` is `n`-faithful if and only if the diagonal
 `C → C ×_D C` is `(n − 1)`-faithful; an arbitrary functor of ∞-categories `F` is `n`-faithful if and only if
 `C → C ×^h_D C` is `(n − 1)`-faithful. The route: the diagonal criterion for truncated Kan fibrations, then
@@ -11328,7 +11386,8 @@ implication (1) ⇒ (2) is Tau Ceti's `SSet.QCat.IsCategoricalEquivalence.isFull
 `SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`.
 
 *Needs:* §14.4.1, §14.3.5, §14.3.6; §9.1 (tag 01DY); §10.3 (tag 02VM); §9.4
-(tag 01EG).
+(tag 01EG); Tau Ceti `SSet.QCat.IsCategoricalEquivalence.isFullyFaithful`,
+`SSet.QCat.IsCategoricalEquivalence.exists_isEquivalence`.
 
 **14.4.3.** Prove that `F` is fully faithful if and only if it induces an equivalence of `C` onto its essential
 image (Kerodon, Cor. 4.8.4.4, tag 01K0).
@@ -11863,9 +11922,9 @@ x, y)`; the right-pinched form follows by passing to opposites. The route, in st
   with `c_* ∘ s` equal to `t` followed by the inclusion; by the three previous steps `N(c_*)` is a weak homotopy
   equivalence, and by naturality of §14.9.5 so is `β_S`.
 
-*Needs:* §14.9.3, §14.9.5, §14.9.6; ModelCategoryTheory, Part KanQuillen §1.4.3, §3.5.1–§3.5.3 (the facts
-(H1)–(H6)); §11.6; §12.5 (tags 01KX, 01L0, 01L2, 01L5); §12.7 (tags 01LJ, 01LL,
-01LM, 01LU, 01LV, 01LW); §12.1 (tag 06QP); §9.4.
+*Needs:* §14.9.3, §14.9.5, §14.9.6; §11.6; §12.5 (tags 01KX, 01L0, 01L2, 01L5); §12.7 (tags 01LJ, 01LL, 01LM, 01LU,
+01LV, 01LW); §12.1 (tag 06QP); §9.4; ModelCategoryTheory, Part KanQuillen §1.4.3, §3.5.1–§3.5.3 (the facts
+(H1)–(H6)).
 
 **14.9.8.** Prove that the counit is a weak equivalence (HTT, Thm 2.2.0.1, p. 72; Dugger–Spivak M,
 Prop. 5.8). For every locally Kan simplicial category `C`, the counit `Path[N^hc(C)] → C` is a weak equivalence
@@ -11914,8 +11973,8 @@ derived unit is a weak equivalence (§14.9.9); apply the criterion for Quillen e
 statement follows because the derived left adjoint preserves products, weak equivalences of simplicial
 categories are stable under finite products, and the Joyal model structure is cartesian.
 
-*Needs:* §14.4.7, §14.9.6, §14.9.9; ModelCategoryTheory, Part ModelCategories §2.2.1; Part EnrichedHomotopyTheory
-§3.2.2, §4.4.3; §9.4.
+*Needs:* §14.4.7, §14.9.6, §14.9.9; §9.4; ModelCategoryTheory, Part ModelCategories §2.2.1;
+Part EnrichedHomotopyTheory §3.2.2, §4.4.3.
 
 ### Examples
 
@@ -11923,7 +11982,7 @@ categories are stable under finite products, and the Joyal model structure is ca
   surjective, full, faithful, and §14.4.2 is the classical theorem (Kerodon, Thm 4.8.0.1, tag 06RY; Example
   4.8.4.2, tag 06SR). `F₀` is faithful if and only if every triangle of `C` whose image commutes is commutative
   (Exercise 4.8.0.2, tag 057A).
-- For Kan complexes, §14.4.2 is Whitehead's theorem (Kerodon, Example 4.8.4.3, tag 06SS).
+- For Kan complexes, §14.4.2 is Whitehead's theorem (Kerodon, Ex. 4.8.4.3, tag 06SS).
 - For a subcategory `C ⊆ D` of an ∞-category the diagonal `C → C ×_D C` is an isomorphism, but the inclusion is
   fully faithful only if `C` is full: §14.3.9 fails for `n = 0` (Kerodon, Warning 4.8.3.34, tag 05BA).
 - An inner fibration whose fibers are all locally `(n − 2)`-truncated need not be `n`-faithful (Kerodon,
@@ -11969,9 +12028,9 @@ statements where Mathlib's `HasCardinalLT` lemmas ask for it. The universe form 
 `SSet.uliftFunctor`, for simplicial sets. The two forms are related by the cardinal
 `Cardinal.univ.{u, w}`, which is inaccessible (`Cardinal.IsInaccessible.univ`): a type is `u`-small exactly
 when it is `Cardinal.univ.{u, w}`-small (§15.3.7). This cardinal plays the role of the strongly inaccessible
-cardinal fixed in (Kerodon, Remark 4.9.0.4, tag 03PU; HTT, Remark 1.2.15.1, p. 51), and "essentially small",
+cardinal fixed in (Kerodon, Rem. 4.9.0.4, tag 03PU; HTT, Rem. 1.2.15.1, p. 51), and "essentially small",
 "locally small", "small fibration" are the cardinal notions at this cardinal (§15.5.15, §15.6.4, §15.7.6,
-§15.8.9). The motivating distinction (Kerodon, Example 4.9.0.1, tag 03PQ) is recorded in the Examples.
+§15.8.9). The motivating distinction (Kerodon, Ex. 4.9.0.1, tag 03PQ) is recorded in the Examples.
 
 The layer rests on Mathlib's `Ordinal`, `Cardinal`, `Order.cof`, `HasCardinalLT`, `Small`, on Tau Ceti's
 `TauCeti.HasSmallSpaceModel` and `SSet.IsLocallySmall`, on the Joyal model structure (Layer 9), on minimal
@@ -11989,9 +12048,9 @@ casts with `Ordinal.type_fin`, and `Ordinal.omega0` with `Ordinal.type_nat_lt`. 
 4.9.1.11, tag 03Q5) are `InitialSeg`, and the proper ones are `PrincipalSeg`; rigidity (Cor. 4.9.1.15, tag 03Q9;
 Cor. 4.9.1.16, tag 03QA) is the `Subsingleton` instance on `InitialSeg` into a well-order, which contains the
 comparison `f(s) ≤ f'(s)` of an initial segment embedding with any strictly increasing map (Prop. 4.9.1.14, tag
-03Q8) as a proof step; comparability (Cor. 4.9.1.17, tag 03QB; Remark 4.9.1.18, tag 03QC) is `InitialSeg.total` and
+03Q8) as a proof step; comparability (Cor. 4.9.1.17, tag 03QB; Rem. 4.9.1.18, tag 03QC) is `InitialSeg.total` and
 `InitialSeg.antisymm`. The order on ordinals (Def. 4.9.1.19, tag 03QD; Prop. 4.9.1.20, tag 03QE) is Mathlib's
-linear order on `Ordinal`, with `Ordinal.type_le_iff` and, for strictly increasing maps (Remark 4.9.1.21, tag
+linear order on `Ordinal`, with `Ordinal.type_le_iff` and, for strictly increasing maps (Rem. 4.9.1.21, tag
 03QF), `Ordinal.type_le_iff'`. The identification of a well-ordered set of type α with the ordinals below α (Prop.
 4.9.1.22, tag 03QG; Cor. 4.9.1.23, tag 03QH) is `Ordinal.typein`, `Ordinal.enum`, `Ordinal.ToType.mk` and
 `Ordinal.type_toType`. Well-foundedness of the ordinals (Cor. 4.9.1.24, tag 03QJ) is the instance `Ordinal.lt_wf`,
@@ -12007,13 +12066,13 @@ tags 03QQ, 03QR) are `Order.cof_eq_zero_iff` and `Order.cof_eq_one_iff`, and `Or
 comparison is the one target of this section.
 
 **15.1.1.** Prove the comparison of cofinalities (Kerodon, Prop. 4.9.1.27, tag 03QM; Def. 4.9.1.28, tag 03QN;
-Prop. 4.9.1.33, tag 03QT; Example 4.9.3.15, tag 03RS). Let `T` be a linear order. (a) There is a cofinal subset
+Prop. 4.9.1.33, tag 03QT; Ex. 4.9.3.15, tag 03RS). Let `T` be a linear order. (a) There is a cofinal subset
 `s` of `T` which is well-ordered by the induced order and has order type `(Order.cof T).ord`. (b) For every
 type `S` and every function `f : S → T` whose range is cofinal, `Order.cof T ≤ #S` (with universe lifts); in
 particular, for every well-ordered `S` and every monotone `f : S → T` with cofinal range,
 `(Order.cof T).ord ≤ Ordinal.type S`. Hence `(Order.cof T).ord` is the least order type of a well-ordered set
 with a cofinal map to `T`, and also the least order type of a well-ordered set with an unbounded, not
-necessarily monotone, map to `T`. (c) The countable case (Kerodon, Example 4.9.1.32, tag 03QS):
+necessarily monotone, map to `T`. (c) The countable case (Kerodon, Ex. 4.9.1.32, tag 03QS):
 `Order.cof T = ℵ₀` exactly when `T` has a strictly increasing sequence `t₀ < t₁ < …` with cofinal range.
 (d) If `T` is nonempty and has no greatest element, then `Order.cof T` is a regular
 cardinal. The route: (b) is `Order.cof_le` applied to the range of `f`. For (a), take a cofinal subset of
@@ -12029,21 +12088,21 @@ the argument of `Ordinal.exists_ord_cof_eq`, which does not use that `T` is well
 ### 15.2 Cardinals and cardinality
 
 Kerodon §4.9.2 is supplied by Mathlib. Kerodon regards a cardinal as an ordinal, the least order type of a
-well-ordering (Kerodon, Def. 4.9.2.1, tag 03QX; Remark 4.9.2.6, tag 03R2); Mathlib has a separate type
+well-ordering (Kerodon, Def. 4.9.2.1, tag 03QX; Rem. 4.9.2.6, tag 03R2); Mathlib has a separate type
 `Cardinal` with `Cardinal.mk`, and the passage between the two views is the Galois connection
 `Cardinal.gc_ord_card` between `Cardinal.ord` and `Ordinal.card`, with `Cardinal.ord_eq_iInf`,
 `Cardinal.card_ord`, `Cardinal.ord_le`, `Cardinal.lt_ord` and `Ordinal.card_type` (Cor. 4.9.2.5, tag 03R1).
 Every statement of this family is phrased with `Cardinal`; an ordinal of Kerodon that "is a cardinal" is
 `κ.ord`, and the cofinality of a cardinal λ is `λ.ord.cof`. Comparison of cardinalities by injections and
 bijections (Prop. 4.9.2.3, tag 03QZ; Cor. 4.9.2.4, tag 03R0) is `Cardinal.le_def` and the definition of
-`Cardinal` as a quotient by `Equiv`. Finite cardinals (Example 4.9.2.7, tag 03R3) are the natural number casts,
+`Cardinal` as a quotient by `Equiv`. Finite cardinals (Ex. 4.9.2.7, tag 03R3) are the natural number casts,
 with `Cardinal.lt_aleph0_iff_finite`. Cantor's theorem (Prop. 4.9.2.8, tag 03R4) is `Cardinal.cantor` with
-`Cardinal.mk_set`. The well-ordering of cardinals (Remark 4.9.2.9, tag 03R5) is Mathlib's instance; ℵ₀
-(Example 4.9.2.10, tag 03R6) is `Cardinal.aleph0` with `Cardinal.ord_aleph0`; the successor κ⁺
-(Example 4.9.2.11, tag 03R7) is `Order.succ κ`; ℵ₁ (Example 4.9.2.12, tag 03R8) is `ℵ₁` with
+`Cardinal.mk_set`. The well-ordering of cardinals (Rem. 4.9.2.9, tag 03R5) is Mathlib's instance; ℵ₀
+(Ex. 4.9.2.10, tag 03R6) is `Cardinal.aleph0` with `Cardinal.ord_aleph0`; the successor κ⁺
+(Ex. 4.9.2.11, tag 03R7) is `Order.succ κ`; ℵ₁ (Ex. 4.9.2.12, tag 03R8) is `ℵ₁` with
 `Cardinal.lt_aleph_one_iff` and `Cardinal.mk_le_aleph0_iff`. That a cofinality is a cardinal
 (Prop. 4.9.2.15, tag 03RA) holds by the type of `Order.cof`, with `Ordinal.cof_ord_cof`. The continuum
-(Remark 4.9.2.13, tag 03R9) is `Cardinal.continuum` with `Cardinal.mk_real`. This section has no targets.
+(Rem. 4.9.2.13, tag 03R9) is `Cardinal.continuum` with `Cardinal.mk_real`. This section has no targets.
 
 ### 15.3 Small sets
 
@@ -12051,12 +12110,12 @@ A set is κ-small (Kerodon, Def. 4.9.3.1, tag 03RC) when `HasCardinalLT X κ`
 (`Mathlib/SetTheory/Cardinal/HasCardinalLT.lean`); for `X` and `κ` in the same universe this is `#X < κ`
 (`hasCardinalLT_iff_cardinal_mk_lt`). No further predicate is introduced. Finite and countable sets
 (Examples 4.9.3.2, 4.9.3.3, tags 03RD, 03RE) are `hasCardinalLT_aleph0_iff` and `Cardinal.lt_aleph_one_iff`.
-Closure under subsets, quotients and enlarging κ (Remark 4.9.3.4, tag 03RF) is `HasCardinalLT.of_injective`,
+Closure under subsets, quotients and enlarging κ (Rem. 4.9.3.4, tag 03RF) is `HasCardinalLT.of_injective`,
 `HasCardinalLT.of_surjective`, `HasCardinalLT.of_le`; under finite products and finite coproducts for infinite
 κ (Prop. 4.9.3.5, tag 03RG; Cor. 4.9.3.6, tag 03RH) it is `hasCardinalLT_prod` and `hasCardinalLT_sum_iff`,
 resting on `Cardinal.mul_lt_of_lt` and `Cardinal.add_lt_of_lt`. Regular and singular cardinals
 (Def. 4.9.3.10, tag 03RM) are `Cardinal.IsRegular` and `Cardinal.IsSingular`; closure of κ-small sets under
-κ-small coproducts for regular κ (Remark 4.9.3.11, tag 03RN) is `hasCardinalLT_sigma`, with
+κ-small coproducts for regular κ (Rem. 4.9.3.11, tag 03RN) is `hasCardinalLT_sigma`, with
 `hasCardinalLT_iUnion`; the regularity of ℵ₀, of successors and of ℵ₁ (Examples 4.9.3.12–4.9.3.14, tags 03RP,
 03RQ, 03RR) is `Cardinal.isRegular_aleph0`, `Cardinal.isRegular_succ`, `Cardinal.isRegular_aleph_one`.
 Strongly inaccessible cardinals (Def. 4.9.3.21, tag 03RW) are `Cardinal.IsInaccessible`, which Mathlib defines
@@ -12072,7 +12131,7 @@ tag 03RK; Cor. 4.9.3.9, tag 03RL). Let λ be an infinite cardinal. (a) If `ι` i
 (b) Conversely there are a type `ι` of cardinality `λ.ord.cof` and a family of λ-small types indexed by `ι`
 whose sum is not λ-small; so `λ.ord.cof` is the least cardinal κ for which λ-small sets are not closed under
 coproducts indexed by sets of cardinality κ, and λ is regular exactly when λ-small sets are closed under
-λ-small coproducts (Kerodon, Remark 4.9.3.11, tag 03RN). The route for (a): the cardinals `#(α i)` have
+λ-small coproducts (Kerodon, Rem. 4.9.3.11, tag 03RN). The route for (a): the cardinals `#(α i)` have
 supremum below λ by `Cardinal.iSup_lt_of_lt_cof_ord`, the sum is at most `#ι` times this supremum, and
 `#ι < λ.ord.cof ≤ λ` (`Ordinal.cof_ord_le`), so `Cardinal.mul_lt_of_lt` applies; universes are handled as in
 the proof of `hasCardinalLT_sigma`. For (b) take a cofinal subset of `λ.ord.ToType` of cardinality
@@ -12087,16 +12146,15 @@ For an infinite cardinal `λ : Cardinal.{u}`, `ecf(λ)` is the least cardinal κ
 `λ ≤ #(Π i, α i)`. The set of such κ is nonempty, since λ copies of a two-element set have product of
 cardinality `2 ^ λ > λ` (`Cardinal.cantor`). HTT writes κ ≪ λ, and in its appendix κ ◁ λ, for
 "`κ ≤ ecf(λ)`" between regular cardinals; Kerodon's own relation ◁ of §9.1.7 is a different one. API:
-`ℵ₀ ≤ ecf(λ) ≤ λ.ord.cof ≤ λ` (Kerodon, Remark 4.9.3.17, tag 03RU), the first inequality from
+`ℵ₀ ≤ ecf(λ) ≤ λ.ord.cof ≤ λ` (Kerodon, Rem. 4.9.3.17, tag 03RU), the first inequality from
 `hasCardinalLT_prod` and the second by embedding a coproduct `Σ i, α i` into the product of the types
 `Option (α i)`, with §15.3.1 (b); `ecf` commutes with `Cardinal.lift`; `ecf(ℵ₀) = ℵ₀`; `ecf(ℵ₁) = ℵ₀`, and
-more generally `ecf(λ) ≤ κ` whenever `μ ^ κ ≥ λ` for some `μ < λ`; `ecf(Order.succ (2 ^ κ)) > κ` (§15.3.5);
-`ecf(λ) = λ` for inaccessible λ (§15.3.6).
+more generally `ecf(λ) ≤ κ` whenever `μ ^ κ ≥ λ` for some `μ < λ`.
 
 *Needs:* Mathlib `Cardinal`, `Cardinal.mk_pi`, `Cardinal.prod`, `Cardinal.cantor`, `hasCardinalLT_prod`;
 §15.3.1.
 
-**15.3.3.** Prove the characterization of the exponential cofinality by products (Kerodon, Remark 4.9.3.18,
+**15.3.3.** Prove the characterization of the exponential cofinality by products (Kerodon, Rem. 4.9.3.18,
 tag 03RV). Let κ and λ be infinite cardinals, possibly in different universes. Then `κ ≤ ecf(λ)`, compared
 after `Cardinal.lift`, if and only if for every type `ι` with `HasCardinalLT ι κ` and every family
 `α : ι → Type*` with `HasCardinalLT (α i) λ` for all `i`, one has `HasCardinalLT (Π i, α i) λ`, for `ι` and
@@ -12115,7 +12173,7 @@ the definition.
 
 *Needs:* §15.3.1, §15.3.3; Mathlib `Cardinal.IsRegular`, `Cardinal.isRegular_or_isSingular`.
 
-**15.3.5.** Prove that exponential cofinalities are unbounded (Kerodon, Remark 4.9.3.19, tag 03UQ; HTT,
+**15.3.5.** Prove that exponential cofinalities are unbounded (Kerodon, Rem. 4.9.3.19, tag 03UQ; HTT,
 Def. A.2.6.3, p. 819): for every infinite cardinal κ, the cardinal `λ = Order.succ (2 ^ κ)` is regular and
 satisfies `κ < ecf(λ)`; hence for every cardinal μ there is a regular cardinal `λ > μ` with `κ < ecf(λ)`. The
 route: a set is λ-small exactly when it has cardinality at most `2 ^ κ`, and a product of at most κ sets of
@@ -12126,20 +12184,20 @@ cardinality at most `2 ^ κ` has cardinality at most `(2 ^ κ) ^ κ = 2 ^ (κ * 
 `Cardinal.mul_lt_of_lt`, cardinal power laws.
 
 **15.3.6.** Prove the comparison of the two definitions of inaccessibility (Kerodon, Def. 4.9.3.21, tag 03RW;
-Prop. 4.9.3.22, tag 05YL; HTT, Remark A.2.6.4, p. 819). For a cardinal κ: `κ.IsInaccessible` if and only if
+Prop. 4.9.3.22, tag 05YL; HTT, Rem. A.2.6.4, p. 819). For a cardinal κ: `κ.IsInaccessible` if and only if
 `ℵ₀ < κ` and `κ ≤ ecf(κ)`, and then `ecf(κ) = κ`. Consequently, for inaccessible κ, a product of a κ-small
 family of κ-small types is κ-small, in the `HasCardinalLT` form of §15.3.3; for `κ = Cardinal.univ.{u, w}`
 this is the instance `small_Pi`. The route: if `κ ≤ ecf(κ)` then κ is regular by §15.3.4 and
 `ecf(κ) ≤ κ.ord.cof ≤ κ`, and the power set of a κ-small set is a κ-small product of two-element sets, so κ
 is a strong limit; conversely, for regular strong limit κ, a κ-small product of κ-small sets embeds in the
 power set of their coproduct, which is κ-small by `hasCardinalLT_sigma` and the strong limit property. An
-uncountable regular cardinal which is a limit cardinal (Kerodon, Remark 4.9.3.23, tag 05YM, weakly
+uncountable regular cardinal which is a limit cardinal (Kerodon, Rem. 4.9.3.23, tag 05YM, weakly
 inaccessible) is not used in the family.
 
 *Needs:* §15.3.2–§15.3.4; Mathlib `Cardinal.IsInaccessible`, `Cardinal.isInaccessible_def`,
 `Cardinal.IsStrongLimit`, `Cardinal.mk_set`, `hasCardinalLT_sigma`, `Cardinal.IsInaccessible.univ`, `small_Pi`.
 
-**15.3.7.** Prove the universe form of smallness for sets (Kerodon, Remark 4.9.0.4, tag 03PU). For a type
+**15.3.7.** Prove the universe form of smallness for sets (Kerodon, Rem. 4.9.0.4, tag 03PU). For a type
 `X : Type v` and universe levels `u`, `w` the following are equivalent: (a) `Small.{u} X`;
 (b) `HasCardinalLT X Cardinal.univ.{u, w}`; (c) there is a cardinal `κ : Cardinal.{u}` with
 `HasCardinalLT X κ`; (d) there is a regular cardinal `κ : Cardinal.{u}` with `HasCardinalLT X κ`. Moreover
@@ -12161,29 +12219,29 @@ simplices of a simplicial set, in all dimensions, with its order by inclusion of
 `SSet.Finite` (`Mathlib/AlgebraicTopology/SimplicialSet/Finite.lean`), which realize (Kerodon, Def. 3.6.1.1,
 tag 0131). Tau Ceti's `SSet.IsCardinalFiltered` already measures simplicial sets by `HasCardinalLT Y.N κ`.
 
-**15.4.1.** Define κ-small simplicial sets (Kerodon, Def. 4.9.4.1, tag 03S2; Remark 4.9.4.2, tag 03S3). For a
+**15.4.1.** Define κ-small simplicial sets (Kerodon, Def. 4.9.4.1, tag 03S2; Rem. 4.9.4.2, tag 03S3). For a
 cardinal κ and a simplicial set `S`, in arbitrary universes, `S` is κ-small when `HasCardinalLT S.N κ`: the
 set of nondegenerate simplices of `S`, of all dimensions together, has cardinality less than κ. This
 proposition is used as it stands; no predicate wraps it. The definition makes sense for every cardinal; the
 statements of this layer assume κ infinite unless a stronger hypothesis is stated. API:
-- `S` is ℵ₀-small if and only if `S.Finite` (Kerodon, Example 4.9.4.4, tag 03S5); `Δ[n]`, `∂Δ[n]`, `Λ[n, i]`
+- `S` is ℵ₀-small if and only if `S.Finite` (Kerodon, Ex. 4.9.4.4, tag 03S5); `Δ[n]`, `∂Δ[n]`, `Λ[n, i]`
   are κ-small for every infinite κ, and `Δ[0]` is κ-small exactly when `1 < κ`.
-- `S` is κ-small if and only if `Sᵒᵖ` is (Kerodon, Remark 4.9.4.3, tag 03S4), by `SSet.N.opEquiv`; κ-smallness
+- `S` is κ-small if and only if `Sᵒᵖ` is (Kerodon, Rem. 4.9.4.3, tag 03S4), by `SSet.N.opEquiv`; κ-smallness
   is invariant under isomorphism (`SSet.N.orderIsoOfIso`) and under `SSet.uliftFunctor`.
 - If `T` is κ-small, then so is the source of every monomorphism `S ⟶ T`, in particular every subcomplex, so is
-  the target of every epimorphism `T ⟶ S`, and `T` is λ-small for every `λ ≥ κ` (Kerodon, Remark 4.9.4.8,
+  the target of every epimorphism `T ⟶ S`, and `T` is λ-small for every `λ ≥ κ` (Kerodon, Rem. 4.9.4.8,
   tag 03S9); these extend `SSet.finite_of_mono` and `SSet.finite_of_epi`. For the epimorphism, every
   nondegenerate simplex of `S` is the image of a nondegenerate simplex of `T`.
 - For every simplicial set `S` there is a least infinite cardinal κ such that `S` is κ-small: ℵ₀ if `S` is
-  finite and `Order.succ #S.N` otherwise; it is regular (Kerodon, Remark 4.9.4.7, tag 03S8). The same holds
+  finite and `Order.succ #S.N` otherwise; it is regular (Kerodon, Rem. 4.9.4.7, tag 03S8). The same holds
   for the least uncountable such cardinal, which is ℵ₁ or `Order.succ #S.N`.
 
 *Needs:* Mathlib `SSet.N`, `SSet.N.opEquiv`, `SSet.N.orderIsoOfIso`, `SSet.Finite`, `HasCardinalLT`,
 `hasCardinalLT_aleph0_iff`, `Cardinal.isRegular_succ`, `Cardinal.isRegular_aleph_one`; Tau Ceti
 `SSet.uliftFunctor` API (`TauCeti/AlgebraicTopology/SimplicialSet/ULift.lean`).
 
-**15.4.2.** Prove that small simplicial sets are closed under small colimits (Kerodon, Remark 4.9.4.5,
-tag 03S6; Remark 4.9.4.6, tag 03S7). Let κ be an infinite cardinal. (a) If `{S i}` is a family of κ-small
+**15.4.2.** Prove that small simplicial sets are closed under small colimits (Kerodon, Rem. 4.9.4.5,
+tag 03S6; Rem. 4.9.4.6, tag 03S7). Let κ be an infinite cardinal. (a) If `{S i}` is a family of κ-small
 simplicial sets indexed by a type `ι` with `HasCardinalLT ι κ.ord.cof`, then the coproduct `∐ S i` is κ-small.
 (b) If `F : J ⥤ SSet` is a diagram of κ-small simplicial sets indexed by a category `J` whose type of objects
 satisfies `HasCardinalLT J κ.ord.cof`, then `colimit F` is κ-small. In particular κ-small simplicial sets are
@@ -12195,7 +12253,7 @@ quotient clause of §15.4.1.
 
 *Needs:* §15.3.1, §15.4.1; Mathlib `hasCardinalLT_sigma`, colimits in `SSet`.
 
-**15.4.3.** Prove the fiberwise criterion for smallness (Kerodon, Remark 4.9.4.9, tag 05P6). Let κ and λ be
+**15.4.3.** Prove the fiberwise criterion for smallness (Kerodon, Rem. 4.9.4.9, tag 05P6). Let κ and λ be
 infinite cardinals with `κ ≤ λ.ord.cof`, let `S` be a κ-small simplicial set and `f : X ⟶ S` a morphism of
 simplicial sets. If for every nondegenerate simplex `σ : Δ[n] ⟶ S` the fiber product `Δ[n] ×_S X` is λ-small,
 then `X` is λ-small. The route: `X` is the target of an epimorphism from the coproduct of the simplicial sets
@@ -12253,7 +12311,7 @@ tag 05P9; HTT, Cor. 5.4.1.5, p. 421). Let κ be an uncountable cardinal and `S` 
 Kan complex. The route: reduce to κ regular as in §15.4.7; `Ex^∞ S` is a sequential colimit of the `Exⁿ S`,
 so by §15.4.2 it suffices that each `Exⁿ S` is κ-small; by §15.4.4 this holds because morphisms
 `K ⟶ Exⁿ S` are morphisms `Sdⁿ K ⟶ S` and `Sd` preserves finite simplicial sets (it preserves colimits and
-monomorphisms, and `Sd Δ[m]` is the nerve of a finite partially ordered set; Kerodon, Remark 3.3.3.6,
+monomorphisms, and `Sd Δ[m]` is the nerve of a finite partially ordered set; Kerodon, Rem. 3.3.3.6,
 tag 05P0).
 
 *Needs:* §15.4.2, §15.4.4; ModelCategoryTheory, Part KanQuillen §2.1.1, §2.2.1.
@@ -12275,7 +12333,7 @@ standard simplices indexed by `K.N`, so `Fun(K, S)` is a subcomplex of the produ
 *Needs:* §15.4.1, §15.4.7, §15.4.9.
 
 **15.4.11.** Prove the bound on the number of small simplicial sets (Kerodon, Prop. 4.9.4.20, tag 05YN;
-Variant 4.9.4.21, tag 05YP; Remark 4.9.4.22, tag 0614). (a) Let `κ : Cardinal.{u}` be infinite. The set of
+Variant 4.9.4.21, tag 05YP; Rem. 4.9.4.22, tag 0614). (a) Let `κ : Cardinal.{u}` be infinite. The set of
 isomorphism classes of `Order.succ κ`-small simplicial sets in `SSet.{u}` has cardinality at most `2 ^ κ`;
 precisely, there is a family `F : ι → SSet.{u}` with `#ι ≤ 2 ^ κ` such that every `Order.succ κ`-small
 simplicial set, in any universe, is isomorphic after `SSet.uliftFunctor` to some `F i`. (b) For all `n`, `d`
@@ -12292,7 +12350,7 @@ most `2 ^ μ < λ` by §15.3.3, and there are fewer than λ cardinals μ, so §1
 *Needs:* §15.3.1, §15.3.3, §15.4.1, §15.4.4; Mathlib `Cardinal.mk_set`, `Cardinal.mk_arrow`, `SSet.Finite`,
 `SSet.HasDimensionLT`.
 
-**15.4.12.** Prove the universe form of smallness for simplicial sets (Kerodon, Remark 4.9.0.4, tag 03PU). For
+**15.4.12.** Prove the universe form of smallness for simplicial sets (Kerodon, Rem. 4.9.0.4, tag 03PU). For
 a simplicial set `S : SSet.{v}` and universe levels `u`, `w` the following are equivalent: (a) `Small.{u} S.N`;
 (b) `Small.{u} (S _⦋n⦌)` for every `n`; (c) there is `S' : SSet.{u}` with
 `SSet.uliftFunctor.{v, u}.obj S' ≅ SSet.uliftFunctor.{u, v}.obj S`; (d) `S` is `Cardinal.univ.{u, w}`-small;
@@ -12667,7 +12725,8 @@ in the universe form. The route: §15.5.15, §15.7.6; `Cardinal.univ` is regular
 - `ecf(ℵ₁) = ℵ₀` while `cf(ℵ₁) = ℵ₁`: a countable product of two-element sets is uncountable. So a countable
   product of ℵ₁-small ∞-categories need not be essentially ℵ₁-small, while a countable coproduct is.
 - A finite simplicial set need not admit a weak homotopy equivalence to a finite Kan complex (for
-  `Δ[2]/∂Δ[2]` the target would have infinitely many nontrivial homotopy groups), nor a categorical equivalence
+  `Δ[2]/∂Δ[2]` the target `X` would have `π₂(X) ≅ ℤ`, which forces infinitely many 2-simplices, while a finite
+  simplicial set has finitely many simplices in each dimension), nor a categorical equivalence
   to a finite ∞-category: essential smallness is defined for uncountable κ only (Kerodon, Warning 4.9.4.17,
   tag 05P9; Warning 4.9.5.8, tag 03SP).
 - For a set `S`, the category with two objects `X`, `Y` and `Hom(X, Y) = S` maps to Δ[1] by an isofibration
@@ -12711,9 +12770,9 @@ squares of `𝒮`. Parts YonedaEmbedding and AccessibleAndPresentable use Layers
   of renumbering. Chapters 3 and 4 are the source of Layers 1–8, 10 and 12–15; §2.2–§2.5 of the prerequisites
   in §1.0, §3.0, §4.0, §8.0 and §12.0.
 - **HTT.** Jacob Lurie, *Higher Topos Theory*, Annals of Mathematics Studies 170, Princeton University Press,
-  2009; cited by statement number and printed page. Used for §2.1.4 (covariant model structure), §2.2 (the
-  comparison with simplicial categories), §2.2.5 and §2.4.6 (the Joyal model structure), §4.1.2 (smooth and
-  proper maps), §5.4.1 (essential smallness) and for the statements that are more general than Kerodon's.
+  2009; cited by statement number and printed page. Used for its Sections 2.1.4 (covariant model structure), 2.2
+  (the comparison with simplicial categories), 2.2.5 and 2.4.6 (the Joyal model structure), 4.1.2 (smooth and
+  proper maps), 5.4.1 (essential smallness) and for the statements that are more general than Kerodon's.
 - **Cisinski.** Denis-Charles Cisinski, *Higher Categories and Homotopical Algebra*, Cambridge Studies in
   Advanced Mathematics 180, Cambridge University Press, 2019. Chapter 2 (model structures from cylinders),
   chapter 3 (the Joyal model structure), §4.1–§4.4 (the contravariant model structure, final maps, proper and

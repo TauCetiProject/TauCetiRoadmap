@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import TauCeti.AlgebraicTopology.Quasicategory.Cartesian.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Basic
+public import TauCeti.AlgebraicTopology.Quasicategory.CoCartesian.Functors
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalEquivalence
 public import TauCeti.AlgebraicTopology.Quasicategory.CategoricalFibration
 public import TauCeti.AlgebraicTopology.Quasicategory.Core
@@ -15,6 +16,7 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.Anodyne
 public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.MappingSpace
+public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 
 /-!
 # Cartesian fibrations: suggested signatures
@@ -29,11 +31,16 @@ Stated here:
 * transitivity of cartesian edges (§1.2.6), detection of cartesian fibrations over simplices (§1.4.4), the
   characterization of right fibrations (§1.4.9), the composition theorem (§1.4.11), the criterion for a locally
   cartesian fibration to be cartesian (§1.5.4);
-* the fiberwise equivalence theorem (§1.6.3), equivalences of inner fibrations over a base (§1.7.1) and the
-  fiberwise criterion for them (§1.7.10);
+* the fiberwise equivalence theorem (§1.6.3), equivalences of inner fibrations over a base and equivalent
+  inner fibrations (§1.7.1), and the fiberwise criterion for equivalences (§1.7.10);
 * exponentiation (§2.1.4) and existence of covariant transport (§2.2.6);
 * the homotopy colimit, the weighted nerve and the taut scaffold as data (§3.2.1, §3.3.1, §3.4.4), and the
   fibration theorem for weighted nerves (§3.3.4, §3.3.6);
+* levelwise equivalence of diagrams (§3.5.1) and the classification of cocartesian fibrations over `nerve C`
+  by weighted nerves (§3.5.4, §3.5.5), stated for the weighted nerve above;
+* the oriented fiber product `C ×⃗_D D` with its projection and diagonal, and its universal property (§3.7.9);
+* minimal inner fibrations (§3.8.1), with a copy of the prototype of minimal ∞-categories of Part
+  InfinityCategoryFoundations (its README §10.2.1, §10.2.2), and the existence of minimal models (§3.8.6);
 * the natural marking (§4.1.7), a sanity check on the library's marked anodyne class (§4.2.2), and the
   reduction of cocartesian fibrations to ∞-categories (§4.7.2).
 
@@ -48,8 +55,12 @@ and are not in Mathlib or Tau Ceti:
 * the homotopy transport representation (§2.5.2, §2.8.8): it needs `hQCat` and its `hKan`-enrichment;
 * the classification of left covering maps (§2.7.2): it needs left covering maps (Part
   InfinityCategoryFoundations §6.3) and the transport representation `hTr` of §2.5.5;
-* scaffolds and the classification theorem (§3.5.2, §3.5.5), relative exponentials (§3.6), oriented fiber
-  products (§3.7), minimal fibrations (§3.8);
+* scaffolds are the categorical equivalences (§3.5.2): it needs the homotopy colimit with its simplices
+  (§3.2.1), not the `sorry` definition below, to define horizontal edges and scaffolds (§3.4.1), and
+  categorical equivalences of simplicial sets (Part InfinityCategoryFoundations §9.1.3, tag 01E8);
+* relative exponentials of cartesian fibrations are cartesian fibrations (§3.6.5): it needs the relative
+  exponential `Fun(C/B, D)` (Part InfinityCategoryFoundations §10.8, tag 046N), a construction which is in
+  neither library;
 * the Quillen equivalences between diagrams of spaces and left fibrations (§3.5.8): they need the projective
   model structure on `C ⥤ SSet` and the covariant model structure over `nerve C` (Part
   InfinityCategoryFoundations Layer 11) as terms of `HomotopicalAlgebra.ModelCategory`;
@@ -167,6 +178,11 @@ def IsEquivalenceOverBase {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) (F : C 
     ∃ e : Edge ((ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨G ≫ F, by rw [Category.assoc, hF, hG]⟩)
         ((ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨𝟙 D, Category.id_comp V⟩), e.IsEquivalence
 
+/-- README §1.7.1: `U` and `V` are equivalent inner fibrations over `E` when there is an equivalence of inner
+fibrations over `E` from `U` to `V`. -/
+def AreEquivalentOverBase {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) : Prop :=
+  ∃ (F : C ⟶ D) (hF : F ≫ V = U), IsEquivalenceOverBase U V F hF
+
 /-- README §1.7.10: the fiberwise criterion for equivalences of locally cartesian fibrations (Kerodon,
 Prop. 5.1.7.15, tag 028B; HTT, Cor. 2.4.4.4). -/
 theorem isEquivalenceOverBase_iff {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) [LocallyCartesianFibration U]
@@ -232,7 +248,89 @@ theorem leftFibration_weightedNerve_π (F : C ⥤ SSet.{u}) (hF : ∀ c, KanComp
     LeftFibration (weightedNerve.π F) := by
   sorry
 
+/-- README §3.5.1 (Kerodon, Def. 5.3.5.1, tag 037J): diagrams of ∞-categories `F₀` and `F₁` are levelwise
+equivalent when there are a diagram of ∞-categories `F` and natural transformations `F₀ ⟶ F ⟵ F₁` whose
+components are categorical equivalences. -/
+def LevelwiseEquivalent (F₀ F₁ : C ⥤ SSet.{u}) : Prop :=
+  ∃ (F : C ⥤ SSet.{u}) (h₀ : ∀ c, Quasicategory (F₀.obj c)) (h₁ : ∀ c, Quasicategory (F₁.obj c))
+    (h : ∀ c, Quasicategory (F.obj c)) (α₀ : F₀ ⟶ F) (α₁ : F₁ ⟶ F),
+    (∀ c, QCat.IsCategoricalEquivalence (X := ⟨F₀.obj c, h₀ c⟩) (Y := ⟨F.obj c, h c⟩)
+      (ObjectProperty.homMk (α₀.app c))) ∧
+    ∀ c, QCat.IsCategoricalEquivalence (X := ⟨F₁.obj c, h₁ c⟩) (Y := ⟨F.obj c, h c⟩)
+      (ObjectProperty.homMk (α₁.app c))
+
+/-- README §3.5.4 (Kerodon, Prop. 5.3.5.2, tag 037K): diagrams of ∞-categories are levelwise equivalent if and
+only if their weighted nerves are equivalent cocartesian fibrations over `nerve C`. This is the injectivity
+half of the classification §3.5.5. -/
+theorem levelwiseEquivalent_iff_areEquivalentOverBase (F₀ F₁ : C ⥤ SSet.{u})
+    (h₀ : ∀ c, Quasicategory (F₀.obj c)) (h₁ : ∀ c, Quasicategory (F₁.obj c)) :
+    LevelwiseEquivalent F₀ F₁ ↔ AreEquivalentOverBase (weightedNerve.π F₀) (weightedNerve.π F₁) := by
+  sorry
+
+/-- README §3.5.5 (Kerodon, Thm 5.3.5.6, tag 037P): every cocartesian fibration over `nerve C` is equivalent
+to the weighted nerve of a diagram of ∞-categories. With §3.5.4 this is the bijection between levelwise
+equivalence classes of diagrams of ∞-categories and equivalence classes of cocartesian fibrations. -/
+theorem exists_areEquivalentOverBase_weightedNerve {E : SSet.{u}} (U : E ⟶ nerve C)
+    [CoCartesianFibration U] :
+    ∃ (F : C ⥤ SSet.{u}) (_ : ∀ c, Quasicategory (F.obj c)),
+      AreEquivalentOverBase (weightedNerve.π F) U := by
+  sorry
+
 end Nerve
+
+/-- README §3.7: the oriented fiber product `C ×⃗_D D = C ×_D Fun(Δ[1], D)` of `F : C ⟶ D` with `𝟙 D`, the
+pullback of `F` along evaluation at the vertex `0`. -/
+noncomputable def orientedFiberProduct {C D : SSet.{u}} (F : C ⟶ D) : SSet.{u} :=
+  Limits.pullback F (SSet.evalAt ((stdSimplex.obj₀Equiv (n := 1)).symm 0) D)
+
+/-- README §3.7.9: the projection `π : C ×⃗_D D ⟶ D` to the second factor, evaluation at the vertex `1`. -/
+noncomputable def orientedFiberProduct.π {C D : SSet.{u}} (F : C ⟶ D) : orientedFiberProduct F ⟶ D :=
+  Limits.pullback.snd F (SSet.evalAt ((stdSimplex.obj₀Equiv (n := 1)).symm 0) D) ≫
+    SSet.evalAt ((stdSimplex.obj₀Equiv (n := 1)).symm 1) D
+
+/-- README §3.7.9: the diagonal `δ : C ⟶ C ×⃗_D D`, sending `X` to `(X, id_{F(X)})`. -/
+noncomputable def orientedFiberProduct.δ {C D : SSet.{u}} (F : C ⟶ D) : C ⟶ orientedFiberProduct F :=
+  Limits.pullback.lift (𝟙 C) (F ≫ SSet.constMaps Δ[1] D) (by sorry)
+
+/-- README §3.7.9: the universal property of the oriented fiber product (Kerodon, Thm 5.3.7.8, tag 037Z). For a
+functor `F : C ⟶ D` of ∞-categories and a cocartesian fibration `U : E ⟶ D`, precomposition with `δ` is a
+trivial Kan fibration `Fun^{CCart}_{/D}(C ×⃗_D D, E) ⟶ Fun_{/D}(C, E)`; the target is `ihomOver U (δ ≫ π)`, and
+`δ ≫ π = F`. -/
+theorem rlp_monomorphisms_coCartesianFunctors_orientedFiberProduct {C D E : SSet.{u}} [Quasicategory C]
+    [Quasicategory D] (F : C ⟶ D) (U : E ⟶ D) [CoCartesianFibration U] :
+    (MorphismProperty.monomorphisms SSet.{u}).rlp
+      ((coCartesianFunctors (orientedFiberProduct.π F) U).ι ≫
+        ihomOver.pre (p := U) (orientedFiberProduct.δ F)) := by
+  sorry
+
+/-- Part InfinityCategoryFoundations, README §10.2.1 (Kerodon, Def. 4.5.2.1, tag 0575), copied from that Part's
+prototype: `f₀` and `f₁` are isomorphic relative to `A`, that is there is an isomorphism `f₀ ⟶ f₁` of
+`Fun(B, C)` whose image in `Fun(A, C)` is a degenerate edge. -/
+def IsIsoRel {B C : SSet.{u}} (A : B.Subcomplex) (f₀ f₁ : B ⟶ C) : Prop :=
+  ∃ e : SSet.Edge ((SSet.ihomObj₀Equiv B C).symm f₀) ((SSet.ihomObj₀Equiv B C).symm f₁),
+    e.IsEquivalence ∧
+      (e.map ((MonoidalClosed.pre A.ι).app C)).edge ∈ Set.range (((ihom (A : SSet.{u})).obj C).σ 0)
+
+/-- Part InfinityCategoryFoundations, README §10.2.2 (Kerodon, Def. 4.5.2.4, tag 03T2), copied from that Part's
+prototype: minimal ∞-categories. -/
+def IsMinimal (C : SSet.{u}) : Prop :=
+  ∀ (n : ℕ) (σ₀ σ₁ : Δ[n] ⟶ C), IsIsoRel ∂Δ[n] σ₀ σ₁ → σ₀ = σ₁
+
+/-- README §3.8.1 (Kerodon, Def. 5.3.8.1, tag 05PN; HTT, Def. 2.3.3.1): an inner fibration `U : E ⟶ C` is
+minimal when its pullback along every simplex `Δ[n] ⟶ C` is a minimal ∞-category. -/
+def IsMinimalInnerFibration {E C : SSet.{u}} (U : E ⟶ C) : Prop :=
+  InnerFibration U ∧
+    ∀ (n : ℕ) (σ : Δ[n] ⟶ C) ⦃E' : SSet.{u}⦄ (t : E' ⟶ E) (U' : E' ⟶ Δ[n]),
+      IsPullback t U' U σ → IsMinimal E'
+
+/-- README §3.8.6: existence of minimal models (Kerodon, Prop. 5.3.8.11, tag 05PY; HTT, Prop. 2.3.3.8). Every
+inner fibration `U : E ⟶ C` restricts to a minimal inner fibration on a simplicial subset `E₀ ⊆ E` whose
+inclusion is an equivalence of inner fibrations over `C`. The consequence for categorical equivalences after base
+change is not stated, for want of categorical equivalences of simplicial sets in the libraries. -/
+theorem exists_isMinimalInnerFibration {E C : SSet.{u}} (U : E ⟶ C) [InnerFibration U] :
+    ∃ E₀ : E.Subcomplex, IsMinimalInnerFibration (E₀.ι ≫ U) ∧
+      IsEquivalenceOverBase (E₀.ι ≫ U) U E₀.ι rfl := by
+  sorry
 
 /-! ## Layer 4 -/
 
