@@ -1,6 +1,6 @@
 # Roadmap: Dimensionless invariant constants on the tight-binding alpha discrete lattice model
 
-**Summary.** This roadmap plans the formalization of nine connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`, and its identification with the Robertson ratio of discrete position `X` and transport `J = i (H X - X H)` in the fundamental mode on `ℂ^d`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`; (7) travel time on the lattice: crossing `n` sites at a speed `0 < v ≤ maxCurrent` takes at least `n` step times, with equality exactly at the speed limit; (8) the open cube `P_N □ P_N □ P_N`, its product sine eigenvectors, and the position–transport Robertson ratio `C_N(N)²` along each of its axes; and (9) the parity sublattice of the open cube and the staggered cube, whose eigenvalues satisfy `|m| ≤ |E|`. Every object is a finite discrete lattice: no continuum limit and no statement on `ℝ⁴` or Minkowski space is made, and the gaps are spectral gaps of finite matrices.
+**Summary.** This roadmap plans the formalization of ten connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`, and its identification with the Robertson ratio of discrete position `X` and transport `J = i (H X - X H)` in the fundamental mode on `ℂ^d`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`; (7) travel time on the lattice: crossing `n` sites at a speed `0 < v ≤ maxCurrent` takes at least `n` step times, with equality exactly at the speed limit; (8) the open cube `P_N □ P_N □ P_N`, its product sine eigenvectors, and the position–transport Robertson ratio `C_N(N)²` along each of its axes; (9) the parity sublattice of the open cube and the staggered cube, whose eigenvalues satisfy `|m| ≤ |E|`; and (10) the Z₂ lattice gauge field on a finite plaquette complex: the area law `⟨W(∂S)⟩ = tanh(β)^|S| = exp(-σ_β |S|)` with dimensionless string tension `σ_β = -log tanh β > 0` when there are no 3-cells, the high-temperature expansion, the `2 × 2` transfer matrix whose eigenvalue log-ratio is `σ_β`, and the uniform area law on the open box from a minimal-area bound. Every object is a finite discrete lattice: no continuum limit and no statement on `ℝ⁴` or Minkowski space is made, and the gaps are spectral gaps of finite matrices.
 
 ## Conventions
 
@@ -188,6 +188,48 @@ Prove `cubeSublattice N * cubeSublattice N = 1` (sanity check of the definitions
 
 From 9.1, as in 6.2, prove that every eigenvalue `E` of `staggeredCubeHamiltonian t m N` satisfies `|m| ≤ |E|`.
 
+## Layer 10: The Z₂ lattice gauge field on a finite plaquette complex
+
+*Needs:* nothing from Layers 1–9 except the transfer-matrix picture of Layer 4.
+
+A finite plaquette complex is a pair of finite types `P` (plaquettes) and `L` (links) with an incidence `inc : P → L → ZMod 2`. A gauge configuration is `σ : L → ZMod 2`. Its plaquette variable is `plaqVar inc σ p = ∑ l, inc p l * σ l`. The Wilson weight is `z2Weight inc β σ = ∏ p, exp (β · (-1) ^ plaqVar inc σ p)`, with partition function `z2Partition inc β = ∑ σ, z2Weight inc β σ`. The boundary of a set of plaquettes `S` is `plaqBoundary inc S l = ∑ p ∈ S, inc p l`. The Wilson loop of `∂S` has expectation `⟨W(∂S)⟩_β = wilsonExpect inc β S`, and `stringTension β = -log (tanh β)`. Every object is a finite sum over a finite configuration space: no continuum limit is taken, and `stringTension β` is a dimensionless constant of the lattice.
+
+### 10.1 Area law with no 3-cells (`wilsonExpect_eq_tanh_pow`, `wilsonExpect_eq_exp`, `stringTension_pos`)
+
+If `σ ↦ plaqVar inc σ` is surjective, the plaquette variables are independent and uniform. Prove `⟨W(∂S)⟩_β = tanh(β) ^ |S|`. For `β > 0`, prove `0 < stringTension β` and the area law `⟨W(∂S)⟩_β = exp (-stringTension β · |S|)`.
+
+*Checks.*
+- Two plaquettes of a planar `2 × 1` rectangle (7 links, `plaqVar` surjective): `⟨W(∂S)⟩_β = tanh β` for one plaquette and `tanh(β)²` for both.
+- Negative control: on the six faces of a single cube, the product of the six plaquette variables is identically `0`, so `plaqVar` is not surjective. For `S` the six faces, `∂S = 0`, so `⟨W(∂S)⟩_β = 1 ≠ tanh(β)⁶`. Surjectivity is needed.
+
+### 10.2 High-temperature expansion (`wilsonExpect_eq_highTempSum`)
+
+With `highTempSum inc t c = ∑_{γ ⊆ P, ∂γ = c} t ^ |γ|`, prove `⟨W(∂S)⟩_β = highTempSum inc (tanh β) (∂S) / highTempSum inc (tanh β) 0` for every finite complex, with or without 3-cells. Under the surjectivity of 10.1, the only `γ` with `∂γ = 0` is `∅`, and this recovers 10.1.
+
+### 10.3 The transfer matrix in Dirac form (`z2Transfer_mulVec_plus`, `z2Transfer_mulVec_minus`, `z2Transfer_correlation`, `log_cosh_div_sinh_eq_stringTension`, `z2Transfer_posSemidef`)
+
+On `ℓ²(ℤ/2)` let `T_β = !![e^β, e^{-β}; e^{-β}, e^β]`, `|+⟩ = (1, 1)` and `|−⟩ = (1, −1)`. Prove:
+- `T_β |+⟩ = 2 cosh β |+⟩` and `T_β |−⟩ = 2 sinh β |−⟩`;
+- `⟨−|T_βⁿ|−⟩ / ⟨+|T_βⁿ|+⟩ = tanh(β)ⁿ`;
+- for `β > 0`, `log (2 cosh β / 2 sinh β) = stringTension β`, so the spectral gap of the transfer matrix, measured as a log-ratio, is the string tension of 10.1;
+- for `β ≥ 0`, `T_β` is positive semidefinite.
+
+This is the Layer 4 situation with leading eigenvalue `2 cosh β` separated from `2 sinh β`.
+
+*Check:* at `n = 1`, `⟨−|T_β|−⟩ / ⟨+|T_β|+⟩ = 2 sinh β / 2 cosh β = tanh β`.
+
+### 10.4 Minimal area and the uniform area law (`wilsonExpect_le_of_minArea`)
+
+Let `PlaqAdj inc p q` say that `p ≠ q` share a link, and `IsSeed inc c p` that `p` touches a link of `c`. Suppose every plaquette has at most `Δ` neighbours, `0 ≤ β`, `tanh β ≤ t'`, `0 < t'`, `0 ≤ a` and `t' (1 + a) ^ Δ ≤ a`. Suppose also that every `γ` with `∂γ = ∂S` has `m ≤ |γ|`. Prove `⟨W(∂S)⟩_β ≤ (tanh β / t') ^ m · (1 + a) ^ #{seeds of ∂S}`.
+
+The route is a polymer bound: the plaquettes of a `γ` attached to the seeds of `∂S` dominate the numerator of 10.2. It is followed by a tree bound on the rooted sums, `∑_{γ rooted at T} t ^ |γ| ≤ (1 + a) ^ |T|`.
+
+On the open box `[0, A] × [0, B] × [0, C]`, prove:
+- every plaquette has at most `12` neighbours;
+- every `S` with the boundary of the flat `R × T` rectangle has `R T ≤ |S|`, by projecting chains to the plane, where `ZMod 2` 2-chains have no cycles.
+
+Hence the rectangular Wilson loop obeys `⟨W⟩_β ≤ (tanh β / t') ^ (R T) · (1 + a) ^ #{seeds}`, uniformly in the volume `A B C`.
+
 ## Closing the model
 
 The model is closed by `TightBindingAlphaModel`, which consumes this roadmap and `HorizonThermodynamicsAndUnruh`; their objects are owned there and are not restated here.
@@ -208,11 +250,14 @@ The model is closed by `TightBindingAlphaModel`, which consumes this roadmap and
   - `MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`)
   - `MaxCurrentState/LongChainMonotonicity.lean` (`uncertaintyRatioSqForm_strictMonoOn`)
   - `MaxCurrentState/LongChainLimit.lean` (`uncertaintyRatio_sq_eq_uncertaintyRatioSqForm` for `N ≥ 2` — external to this roadmap, identifying `C_N(d)` with the energy–position uncertainty ratio — `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)
+- This roadmap also owns the Layer 10 Z₂ objects (`z2Sign`, `plaqVar`, `plaqBoundary`, `z2Weight`, `z2Partition`, `wilsonExpect`, `stringTension`, `highTempSum`, `PlaqAdj`, `IsSeed`, `z2Transfer`). They are finite sums over finite configuration spaces; no continuum gauge theory is formalized.
 - *Consumers:* `TightBindingAlphaModel` 1.1 (its `CM` is `massConstantSq` of 5.2).
 
 ## References
 
 - J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, DOI `10.1103/PhysRevD.11.395`.
+- F. J. Wegner, *Duality in generalized Ising models and phase transitions without local order parameters*, J. Math. Phys. 12 (1971), no. 10, 2259–2272, DOI `10.1063/1.1665530` (the Z₂ lattice gauge model of Layer 10).
+- K. Osterwalder and E. Seiler, *Gauge field theories on a lattice*, Ann. Phys. 110 (1978), no. 2, 440–471, DOI `10.1016/0003-4916(78)90039-8` (the area law at strong coupling, Layer 10).
 - A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), DOI `10.1007/978-1-4614-1939-6`, §1.3.6 (*Bipartite graphs*), §1.4.4 (*The path*, p. 9), §1.4.6 (*Cartesian products*, p. 10), Proposition 3.4.1.
 - E. H. Lieb and D. W. Robinson, *The finite group velocity of quantum spin systems*, Commun. Math. Phys. 28 (1972), no. 3, 251–257, DOI `10.1007/BF01645779`.
 - `leanprover-community/physlib` (prior formalization):
