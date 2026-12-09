@@ -2828,8 +2828,8 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
   (b) Diagonal criterion: if `f` has exactly `N` monomials, with linearly independent exponents
   `V₁, …, V_N`, then `f` is nondegenerate exactly when `p ∤ det(V₁, …, V_N)`; the group
   `S(V) = {s ∈ (ℚ ∩ [0, 1))^N : Σ_i s_i V_i ∈ ℤ^N}` is finite abelian of order `|det(V₁, …, V_N)|`;
-  and `f` is ordinary when `p ≡ 1` modulo the exponent of `S(V)`. (a) is the boundary decomposition
-  theorem of Wan93; XZ apply (a) and (b), with their sources, in the proof of Lemma 5.4.3, p. 63.
+  and `f` is ordinary when `p ≡ 1` modulo the exponent of `S(V)`. (a) is Wan's ordinarity criterion
+  of Wan93; XZ apply (a) and (b), with their sources, in the proof of Lemma 5.4.3, p. 63.
 
 ### From TauCetiRoadmap.SpringerResolutionAndCharacteristicCycles
 
@@ -3048,8 +3048,8 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
   (1980), 3–33; Theorem (2.35), p. 26, a corollary of Proposition (2.1), p. 15, whose hypothesis
   `p ≥ n + 3` for the sum in `n` variables is `p ≥ r + 2` in rank `r = n + 1`.
 - **Wan93.** D. Wan, *Newton polygons of zeta functions and L functions*, Ann. of Math. 137 (1993),
-  249–293; its boundary decomposition theorem is cited by name, as XZ apply it in the proof of
-  Lemma 5.4.3, p. 63.
+  249–293; its ordinarity criterion is cited by name, as XZ apply it in the proof of Lemma 5.4.3,
+  p. 63.
 - **AS89.** A. Adolphson, S. Sperber, *Exponential sums and Newton polyhedra: cohomology and
   estimates*, Ann. of Math. 130 (1989), 367–406; its degree and Newton-above-Hodge bound for toric
   exponential sums are cited by name, as XZ apply them in the proof of Lemma 5.4.3, p. 63.
