@@ -196,6 +196,52 @@ excess `δ_∞ = √(π² / 3 - 2) - 1`. -/
 theorem deltaInf_pos : 0 < deltaInf := by
   sorry
 
+/-- The expectation `⟨ψ|A|ψ⟩` of a complex matrix `A` in a vector `ψ`. -/
+noncomputable def diracExpect {ι : Type*} [Fintype ι] (A : Matrix ι ι ℂ) (ψ : ι → ℂ) : ℂ :=
+  star ψ ⬝ᵥ (A *ᵥ ψ)
+
+/-- The variance `⟨ψ|A²|ψ⟩ - ⟨ψ|A|ψ⟩²` of a Hermitian `A` in a unit vector `ψ`. -/
+noncomputable def diracVariance {ι : Type*} [Fintype ι] (A : Matrix ι ι ℂ) (ψ : ι → ℂ) : ℝ :=
+  (diracExpect (A * A) ψ).re - (diracExpect A ψ).re ^ 2
+
+/-- The discrete position `x_d = X` on `ℂ^d`. -/
+noncomputable def positionOpC (a : ℝ) (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=
+  (positionOp a d).map (↑)
+
+/-- The open-chain Hamiltonian on `ℂ^d`. -/
+noncomputable def openHamiltonianC (t : ℝ) (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=
+  (openHamiltonian t d).map (↑)
+
+/-- The discrete transport (current) `p_d = J = i (H X - X H)`, the velocity `dX/dt`. -/
+noncomputable def currentOp (t a : ℝ) (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=
+  Complex.I • (openHamiltonianC t d * positionOpC a d - positionOpC a d * openHamiltonianC t d)
+
+/-- The fundamental transport mode `modeOneState d` as a vector of `ℂ^d`. -/
+noncomputable def modeOneVec (d : ℕ) : Fin d → ℂ := fun x => (modeOneState d x : ℂ)
+
+/-- `README.md`, Layer 3, `3.4`: position and transport close on the Hamiltonian,
+`[X, J] = -i a² H`. -/
+theorem positionOpC_mul_currentOp_sub (t a : ℝ) (d : ℕ) :
+    positionOpC a d * currentOp t a d - currentOp t a d * positionOpC a d =
+      (-(Complex.I * (a : ℂ) ^ 2)) • openHamiltonianC t d := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.4`: Robertson for discrete position and transport in the fundamental
+mode, `⟨(ΔX)²⟩ ⟨(ΔJ)²⟩ ≥ ¼ |⟨[X, J]⟩|² = (a · maxCurrent / 2)²`. -/
+theorem robertson_position_current_modeOne (t a : ℝ) (d : ℕ) :
+    (a * maxCurrent t a d / 2) ^ 2 ≤
+      diracVariance (positionOpC a d) (modeOneVec d) *
+        diracVariance (currentOp t a d) (modeOneVec d) := by
+  sorry
+
+/-- `README.md`, Layer 3, `3.4`: the Robertson ratio of discrete position and transport in the
+fundamental mode is `C_N(d)²`. -/
+theorem diracVariance_mul_diracVariance_modeOne {d : ℕ} (hd : 2 ≤ d) (t a : ℝ) :
+    diracVariance (positionOpC a d) (modeOneVec d) *
+        diracVariance (currentOp t a d) (modeOneVec d) =
+      coherenceConstantSq d * (a * maxCurrent t a d / 2) ^ 2 := by
+  sorry
+
 /-! ## Layer 4: Transfer-matrix spectral gap prerequisite for correlation decay -/
 
 /-- `README.md`, Layer 4, `4.1`: if all non-vacuum eigenvalues of a real symmetric matrix `T`
@@ -383,6 +429,41 @@ theorem openCubeAdj_mulVec_cubeSinVec (N i j k : ℕ) :
 mode of the cube has eigenvalue `3 φ`. -/
 theorem openCubeAdj_four_mulVec_cubeSinVec_one :
     openCubeAdj 4 *ᵥ cubeSinVec 4 1 1 1 = (3 * Real.goldenRatio) • cubeSinVec 4 1 1 1 := by
+  sorry
+
+open scoped Kronecker in
+/-- An operator of the chain acting on the `x` axis of the cube `ℂ^(N³)`. -/
+noncomputable def alongX {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) :
+    Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) ℂ :=
+  (A ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℂ)) ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℂ)
+
+open scoped Kronecker in
+/-- An operator of the chain acting on the `y` axis of the cube. -/
+noncomputable def alongY {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) :
+    Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) ℂ :=
+  ((1 : Matrix (Fin N) (Fin N) ℂ) ⊗ₖ A) ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℂ)
+
+open scoped Kronecker in
+/-- An operator of the chain acting on the `z` axis of the cube. -/
+noncomputable def alongZ {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) :
+    Matrix ((Fin N × Fin N) × Fin N) ((Fin N × Fin N) × Fin N) ℂ :=
+  ((1 : Matrix (Fin N) (Fin N) ℂ) ⊗ₖ (1 : Matrix (Fin N) (Fin N) ℂ)) ⊗ₖ A
+
+/-- The fundamental mode of the cube, the product of the three chain modes. -/
+noncomputable def cubeModeOneVec (N : ℕ) : (Fin N × Fin N) × Fin N → ℂ :=
+  fun x => modeOneVec N x.1.1 * modeOneVec N x.1.2 * modeOneVec N x.2
+
+/-- `README.md`, Layer 8, `8.3`: operators on different axes of the cube commute. -/
+theorem alongX_mul_alongY_comm {N : ℕ} (A B : Matrix (Fin N) (Fin N) ℂ) :
+    alongX A * alongY B = alongY B * alongX A := by
+  sorry
+
+/-- `README.md`, Layer 8, `8.3`: along each axis, the fundamental mode of the cube has the
+Robertson ratio `C_N(N)²` of the chain. -/
+theorem diracVariance_alongX_modeOne {N : ℕ} (hN : 2 ≤ N) (t a : ℝ) :
+    diracVariance (alongX (positionOpC a N)) (cubeModeOneVec N) *
+        diracVariance (alongX (currentOp t a N)) (cubeModeOneVec N) =
+      coherenceConstantSq N * (a * maxCurrent t a N / 2) ^ 2 := by
   sorry
 
 /-! ## Layer 9: Crystal sublattices of the open cube and the staggered cube -/

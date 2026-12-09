@@ -1,6 +1,6 @@
 # Roadmap: Dimensionless invariant constants on the tight-binding alpha discrete lattice model
 
-**Summary.** This roadmap plans the formalization of nine connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`; (7) travel time on the lattice: crossing `n` sites at a speed `0 < v ≤ maxCurrent` takes at least `n` step times, with equality exactly at the speed limit; (8) the open cube `P_N □ P_N □ P_N` and its product sine eigenvectors; and (9) the parity sublattice of the open cube and the staggered cube, whose eigenvalues satisfy `|m| ≤ |E|`. Every object is a finite discrete lattice: no continuum limit and no statement on `ℝ⁴` or Minkowski space is made, and the gaps are spectral gaps of finite matrices.
+**Summary.** This roadmap plans the formalization of nine connected layers for finite open tight-binding chains on a discrete lattice: (1) the open-chain hopping Hamiltonian `H = -t · A(P_N)` and position observable `X` on `ℓ²(Fin N)`, its standing-wave sine eigenvectors, and the fundamental transport mode `modeOneState` (`pathSinVec N 1` normalized) whose position variance `variance X ψ` ties to the dimensionless ratio `C_N(d)` (connecting to `adjSpectrum_pathGraph` in `GraphSpectra` §2.6); (2) the maximal group velocity `maxCurrent = |a * t| * λ₁(P_N)`, lattice-spacing cancellation in `tauStep`, and the step-time energy-scale convention; (3) the closed-form dimensionless constant `C_N(d)` (`coherenceConstantSq 4 = (99 - 42√5) / 5 > 1`), its saturation iff `d ∈ {2, 3}`, strict monotonicity on `{d | 3 ≤ d}`, `1 < coherenceConstantSq d < π² / 3 - 2` for `d ≥ 4`, and its asymptotic limit `Tendsto coherenceConstant atTop (𝓝 √(π² / 3 - 2))`, and its identification with the Robertson ratio of discrete position `X` and transport `J = i (H X - X H)` in the fundamental mode on `ℂ^d`; (4) as a linear-algebra prerequisite for correlation decay on the discrete lattice, exponential decay of connected correlations for real symmetric transfer matrices whose leading eigenvalue `μ_{i₀}` is separated from `[0, λ₁]`; (5) the dimensionless spectral gap of the open chain `chainSpectralGap N = 2 cos(π/(N+1)) - 2 cos(2π/(N+1))` (in units of `|t|`, equal to `1` at `N = 4`), the dimensionless mass constant `massConstantSq d = coherenceConstantSq d - 1` (zero exactly at `d = 2, 3`, positive for `d ≥ 4`), the unified lattice gap `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d) > 0`, and the Mandelstam–Tamm / Cramér–Rao ratio `1 / C_N(d)²`, attained exactly at `d = 2, 3`; (6) the staggered-mass chain `m S − t A(P_N)`, whose eigenvalues satisfy `|m| ≤ |E|`, with equality attained for odd `N`; (7) travel time on the lattice: crossing `n` sites at a speed `0 < v ≤ maxCurrent` takes at least `n` step times, with equality exactly at the speed limit; (8) the open cube `P_N □ P_N □ P_N`, its product sine eigenvectors, and the position–transport Robertson ratio `C_N(N)²` along each of its axes; and (9) the parity sublattice of the open cube and the staggered cube, whose eigenvalues satisfy `|m| ≤ |E|`. Every object is a finite discrete lattice: no continuum limit and no statement on `ℝ⁴` or Minkowski space is made, and the gaps are spectral gaps of finite matrices.
 
 ## Conventions
 
@@ -65,6 +65,23 @@ Prove `0 < geometricGap 4` (`coherenceConstant 4 > 1`, corresponding to `C_N(4)�
 Prove `Tendsto coherenceConstant atTop (𝓝 coherenceConstantInf)` (`C_N(d) → √(π² / 3 - 2)`) and `0 < deltaInf` (`√(π² / 3 - 2) - 1 > 0`).
 *Proof sketch:* Direct asymptotic evaluation via `Real.sinc` (`Real.continuous_sinc`, `Real.pi_gt_three`).
 *Source:* `leanprover-community/physlib` (`PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainLimit.lean`, `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`).
+
+### 3.4 Discrete position and transport in Dirac form (`positionOpC_mul_currentOp_sub`, `robertson_position_current_modeOne`, `diracVariance_mul_diracVariance_modeOne`)
+
+On `ℂ^d` let `x_d = X` be the position (`positionOpC a d`) and `p_d = J = i (H X − X H)` the transport, the velocity `dX/dt` (`currentOp t a d`). `J` is Hermitian with purely imaginary entries, so the Hilbert space must be complex. Write `|1⟩ = modeOneVec d` for the fundamental mode.
+
+Prove:
+- `[X, J] = −i a² H`;
+- the Robertson relation in Dirac form, `⟨1|(ΔX)²|1⟩ ⟨1|(ΔJ)²|1⟩ ≥ ¼ |⟨1|[X, J]|1⟩|² = (a · maxCurrent t a d / 2)²`, using `H|1⟩ = −t λ₁(P_d)|1⟩` and `maxCurrent = |a t| λ₁(P_d)`;
+- for `2 ≤ d`, the ratio is the constant of 3.1–3.3: `⟨(ΔX)²⟩ ⟨(ΔJ)²⟩ = C_N(d)² · (a · maxCurrent / 2)²`.
+
+With 3.1, the Robertson bound is an equality exactly at `d = 2, 3`. This gives `C_N(d)` its meaning as the Robertson ratio of discrete position and transport in the fundamental mode. The general inequality is `QuantumFoundations` §4.2.
+
+*Checks.*
+- `⟨1|J|1⟩ = 0`: a standing wave carries no current.
+- At `a = 1.3`, `t = 0.7`, the computed ratio `⟨(ΔX)²⟩⟨(ΔJ)²⟩ / ¼|⟨[X, J]⟩|²` matches the closed form `coherenceConstantSq d` to `10⁻¹⁴` for every `d = 2, …, 12`: `1, 1, (99 − 42√5)/5 = 1.017029…, 28/27 = 1.037037…, …`.
+- Sharpness: the bound is attained at `d = 2, 3` and strict for `d ≥ 4`.
+- Negative control: over `ℝ^d` the statement fails to say anything, since `J` has purely imaginary entries and is not a real matrix.
 
 ## Layer 4: Transfer-matrix spectral gap prerequisite for correlation decay
 
@@ -148,6 +165,14 @@ Prove `openCubeAdj N *ᵥ cubeSinVec N i j k = (2 cos (π i / (N + 1)) + 2 cos (
 
 Prove `openCubeAdj 4 *ᵥ cubeSinVec 4 1 1 1 = (3 φ) • cubeSinVec 4 1 1 1` (sanity check of the definitions, from 8.1 and 1.3).
 
+### 8.3 Position and transport along the axes of the cube (`alongX_mul_alongY_comm`, `diracVariance_alongX_modeOne`)
+
+On `ℂ^(N³)`, put each chain operator on one axis: `alongX A = (A ⊗ 1) ⊗ 1`, and likewise `alongY` and `alongZ`. The cube's fundamental mode `cubeModeOneVec N` is the product of the three chain modes. Prove:
+- operators on different axes commute, so `x_d` and `p_d` of two different axes have no uncertainty relation;
+- along each axis, the cube's fundamental mode has the Robertson ratio `C_N(N)²` of 3.4.
+
+*Check:* at `N = 4` (Hilbert dimension `64`), `[alongX X, alongY J] = 0` and the ratio along `x` is `1.017029…`, the same as on the chain.
+
 ## Layer 9: Crystal sublattices of the open cube and the staggered cube
 
 *Needs:* Layer 8, and the argument of 6.1–6.2.
@@ -174,7 +199,7 @@ The model is closed by `TightBindingAlphaModel`, which consumes this roadmap and
 
 ## Scope and ownership
 
-- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice, the Layer 5 objects `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, the Layer 6 staggered-mass chain (`pathSublattice`, `staggeredPathHamiltonian`), the Layer 8 open cube (`openCubeGraph`, `openCubeAdj`, `cubeSinVec`) and the Layer 9 staggered cube (`cubeSublattice`, `staggeredCubeHamiltonian`).
+- This roadmap owns the Mathlib-based open-chain Hamiltonian, position observable, fundamental transport mode `modeOneState`, tight-binding group-velocity and step-time identities, closed-form dimensionless constant `C_N(d)` and its asymptotic limit, the transfer-matrix spectral-gap correlation-decay prerequisite on the discrete lattice, the Layer 5 objects `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, the Layer 6 staggered-mass chain (`pathSublattice`, `staggeredPathHamiltonian`), the 3.4 Dirac-form observables (`diracExpect`, `diracVariance`, `positionOpC`, `openHamiltonianC`, `currentOp`, `modeOneVec`), the Layer 8 open cube (`openCubeGraph`, `openCubeAdj`, `cubeSinVec`, and the 8.3 axis embeddings `alongX`, `alongY`, `alongZ` with `cubeModeOneVec`) and the Layer 9 staggered cube (`cubeSublattice`, `staggeredCubeHamiltonian`).
 - 1.2 is the multiple by `-t` of the sine-eigenvector equation for the adjacency matrix of the path; `GraphSpectra` §2.6 derives `adjSpectrum_pathGraph` from those eigenvectors (`TauCeti.pathSinVec` and `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` in Tau Ceti's `PathGraph/AdjSpectrum.lean`).
 - Full operator-level velocity-band threshold (`TightBindingChain.threshold`), speed-limit (`TightBindingChain.maxCurrent`), Mandelstam–Tamm current bounds, and the prior formalization of `C_N(d)` are in `leanprover-community/physlib` under `PhyslibAlpha/CondensedMatter/TightBindingChain/`:
   - `VelocityBand/Basic.lean` (`TightBindingChain.threshold`)
