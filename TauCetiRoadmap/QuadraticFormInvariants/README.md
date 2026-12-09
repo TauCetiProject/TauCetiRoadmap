@@ -18,14 +18,15 @@ Its high points are:
 
 **What this roadmap covers.** Layers 0 to 9 below, over a base field `K` with
 `[Invertible (2 : K)]`, in mod-2 Galois cohomology of degrees one and two. Every layer is
-implemented in Tau Ceti, and the supplier contracts below name the native declaration and file
-for each one. The layers state each milestone and cite the declaration that discharges it; a
-contributor extends the native files rather than building a second copy. The five headline
-theorems are proved in Tau Ceti, so `Suggested.lean` names the declaration that proves each and does
-not restate it. It declares the three names that a roadmap on main imports from this namespace,
-`hilbertSymbol`, `localHasse` and `hasseInvariant_eq_localHasse`, which `OrthogonalSpinGroups`
-imports: a reducible alias of Tau Ceti's symbol, the pairwise product on a diagonal tuple, and a
-theorem proved from Tau Ceti.
+implemented in Tau Ceti except Layer 9's exact sequence of a quadratic extension, which Tau Ceti
+does not prove, and the supplier contracts below name the native declaration and file for each
+layer. The layers state each milestone and cite the declaration that discharges it, that exact
+sequence excepted; a contributor extends the native files rather than building a second copy.
+The five headline theorems are proved in Tau Ceti, so `Suggested.lean` names the declaration that
+proves each and does not restate it. It declares the three names that a roadmap on main imports
+from this namespace, `hilbertSymbol`, `localHasse` and `hasseInvariant_eq_localHasse`, which
+`OrthogonalSpinGroups` imports: a reducible alias of Tau Ceti's symbol, the pairwise product on a
+diagonal tuple, and a theorem proved from Tau Ceti.
 
 Every other name that a roadmap cites from this namespace is a Tau Ceti declaration, and this
 roadmap declares no copy of it. One line per cited name or section, old → new:
@@ -399,10 +400,10 @@ five-fold criterion and its local identification. Layer 8 depends on Layer 7. La
 transfer half needs Layers 1 to 4, and the relative-formula half needs Layers 7C and 8 and the
 index-two Evens norm.
 
-Each milestone below states what it is, which Tau Ceti declaration discharges it, and what it
-needs. `Suggested.lean` names the Tau Ceti declarations that prove the five headline theorems
-(Layers 2, 6D, 7C and twice 9), without restating them, and declares the three names that
-`OrthogonalSpinGroups` imports.
+Each milestone below states what it is, which Tau Ceti declaration discharges it (Layer 9's exact
+sequence of a quadratic extension has none), and what it needs. `Suggested.lean` names the Tau
+Ceti declarations that prove the five headline theorems (Layers 2, 6D, 7C and twice 9), without
+restating them, and declares the three names that `OrthogonalSpinGroups` imports.
 
 ## Layer 0: square classes, diagonal calculus, and chain equivalence
 
