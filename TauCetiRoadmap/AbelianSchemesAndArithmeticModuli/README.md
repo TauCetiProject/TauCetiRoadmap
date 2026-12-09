@@ -3867,10 +3867,10 @@ dualization and base change for a finite locally free commutative affine group s
 along any homomorphism of commutative rings. Cartier duality over an arbitrary scheme
 and its gluing are consumed from ModularCurves 0B.
 
-`TauCeti.Geometry.Hodge.WeightOne.RiemannForm` supplies `IsRiemannForm` and its
+`TauCeti.Geometry.Hodge.WeightOne.RiemannForm.Basic` supplies `IsRiemannForm` and its
 polarization comparison with a flat integral module, an actual complexification map
 `ιℂ : Λ →ₗ[ℤ] Vℂ`, and `IsBaseChange ℂ ιℂ`; freeness of the lattice ensures flatness.
-`TauCeti.Geometry.Hodge.WeightOne.Lattice` supplies `latticeHodgeStructure` and
+`TauCeti.Geometry.Hodge.WeightOne.Lattice.Basic` supplies `latticeHodgeStructure` and
 `latticeHodgeStructureEquiv`. The comparison fixes weight one and Weil operator `J`;
 A5.2 adds the geometric homological convention of weight `−1`. The field symplectic
 basis theorem is in `TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis` and assumes

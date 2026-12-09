@@ -2186,7 +2186,7 @@ existing carrier.
   `reesAlgebra.gradedMonoid`,
   `reesAlgebra.isInternal_grade`, `reesAlgebra.gradeZeroEquiv`, `reesAlgebra.monomialDegreeOne`
   (the element `a t`, `a ∈ I`);
-- `TauCeti.RingTheory.Ideal.AffineBlowup`: `Ideal.affineBlowup I a S` (the subalgebra `R[I/a]`
+- `TauCeti.RingTheory.Ideal.AffineBlowup.Basic`: `Ideal.affineBlowup I a S` (the subalgebra `R[I/a]`
   of a localization `S` of `R` away from `a`),
   `Ideal.mem_affineBlowup_iff` (for `a ∈ I`, `z ∈ R[I/a]` iff there exist `k ∈ ℕ` and `y ∈ Iᵏ`
   with `algebraMap R S a ^ k * z = algebraMap R S y`),
@@ -2217,7 +2217,7 @@ existing carrier.
   non-affine scheme `Bl_I(Spec R)` along `J𝒪` and its charts.
 
 `Suggested.lean` imports `TauCeti.RingTheory.CohenMacaulay.Basic` and
-`TauCeti.RingTheory.Ideal.AffineBlowup`, and uses `ChartRing I a` as a type synonym for the
+`TauCeti.RingTheory.Ideal.AffineBlowup.Basic`, and uses `ChartRing I a` as a type synonym for the
 carrier of `Ideal.affineBlowup I a (Localization.Away a)`.
 The restricted action `ChartRing.moduleLocalizedModule` on `M[1/a]` is induced by the
 inclusion of this algebra in `R[1/a]`. The grading and geometric chart modules above supply the

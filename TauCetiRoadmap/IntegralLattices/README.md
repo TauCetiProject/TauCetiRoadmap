@@ -248,12 +248,12 @@ dual submodule:
 structure IntegralLattice (V : Type u) [AddCommGroup V] [Module ℚ V] where
   carrier : Submodule ℤ V
   form : LinearMap.BilinForm ℚ V
-  isLattice : carrier.IsLattice ℚ
+  isFullLattice : carrier.IsFullLattice ℚ
   isSymm : form.IsSymm
   le_dual : carrier ≤ form.dualSubmodule carrier
 ```
 
-`Submodule.IsLattice ℚ` supplies finite generation, freeness, full rational span, bases, and
+`Submodule.IsFullLattice ℚ` supplies finite generation, freeness, full rational span, bases, and
 rank; the field is explicit, and the instance on the carrier is derived from it. `le_dual` is
 integrality as the inclusion `L ≤ L^⋆` of the dual-lattice paragraph below: on `ℤe` with
 `B(e, e) = 1/2` it fails (`(ℤe)^⋆ = 2ℤe ⊉ ℤe`), and on `A₁ = ⟨2⟩` it holds (`(ℤe)^⋆ = ½ℤe`). An abstract finite free `ℤ`-module with an integral symmetric form is an input view,
@@ -449,7 +449,7 @@ is unimodularity and not nondegeneracy.
 | Declarations | Location | Consumed by |
 | --- | --- | --- |
 | `squareClass`, `squareClass_eq_zero_iff`, `linearIndependent_squareClass_iff` | `TauCeti/FieldTheory/SquareClassGroup/Basic.lean` | 3C, 4C |
-| `orthogonalGroupToLinearIsometryEquiv` | `TauCeti/LinearAlgebra/OrthogonalGroup.lean` | 2C |
+| `Matrix.UnitaryGroup.toLinearIsometryEquiv` | `TauCeti/Analysis/Matrix/EuclideanLin.lean` | 2C |
 | box packing and doubling counts | `TauCeti/NumberTheory/GeometryOfNumbers/Doubling.lean` | 2E, 2G |
 | `TauCeti.IntegralLattice.scale` (the `ℤ`-action `a • L`, the form twist `L(a)`), `TauCeti.IntegralLattice.dualCarrier_smul` | `TauCeti/LinearAlgebra/IntegralLattice/Scaling.lean`, `TauCeti/LinearAlgebra/IntegralLattice/Dual/Scaling.lean` | 0A, 1B, B2, 6A |
 | `TauCeti.IntegralLattice.restrictFull`, `TauCeti.IntegralLattice.restrict`, `TauCeti.IntegralLattice.restrictFullIsometry` | `TauCeti/LinearAlgebra/IntegralLattice/Restriction.lean` | 0A, B1 |
@@ -464,9 +464,9 @@ is unimodularity and not nondegeneracy.
 | `radical`, `sigPos`, `sigNull`, `sigNeg`, `signature`, `signature_sum_eq_finrank`, `IsPosDef`, `IsNegDef`, `IsIndefinite`, `isPosDef_iff_isPosSemidef_and_nondegenerate`, `radicalQuotient`, `signature_radicalQuotient` | `Signature.lean`, `RadicalQuotient.lean` | 0E |
 | `orthogonalSum`, `determinant_orthogonalSum`, `orthogonalSplittingIsometry`, `unitNormSplittingIsometry`, `isCompl_orthogonal_of_restrict_bijective` | `Orthogonal/Sum.lean`, `Orthogonal/Isometry.lean`, `Orthogonal/UnitNorm.lean`, `Orthogonal/Splitting.lean` | 0F |
 | `a1`, `negativeA1`, `hyperbolicPlane`, `affineA1`, `affineA1RadicalQuotientIsometry`, `rankOne`, `coordinatePower`, `typeARootLattice`, `checkerboardLattice`, `typeE₆RootLattice`, `typeE₇RootLattice`, `typeE₈RootLattice`, `checkerboardPlusLattice`, `typeE₈IsometryD8Plus` | `Examples.lean`, `RankOne/Basic.lean`, `CoordinatePower.lean`, `RootLattice/` | 0G, 1K |
-| `RootfulNiemeierType` with `lattice`, `rootLattice`, `rootLattice_carrier_le_lattice_carrier`, `components_multiset_injective` and `span_vectorsOfNorm_two_lattice_of_ne`; `leechLattice` with `vectorsOfNorm_two_leechLattice`; `Isometry.map_span_vectorsOfNorm` | `Rank24/RootSystems.lean`, `Rank24/Niemeier.lean`, `Rank24/Leech/Basic.lean`, `Rank24/Leech/Minimum.lean`, `PosDef/RepresentationNumber.lean` | 6E |
+| `RootfulNiemeierType` with `lattice`, `rootLattice`, `rootLattice_carrier_le_lattice_carrier`, `components_multiset_injective` and `span_vectorsOfNorm_two_lattice`; `leechLattice` with `vectorsOfNorm_two_leechLattice`; `Isometry.map_span_vectorsOfNorm` | `Rank24/RootSystems.lean`, `Rank24/Niemeier.lean`, `Rank24/Leech/Basic.lean`, `Rank24/Leech/Minimum.lean`, `PosDef/RepresentationNumber.lean` | 6E |
 | `rationalizationIsometry`, `ofIntegralForm`, `carrierIsometry` | `Rationalization.lean` | 1A |
-| `dualCarrier`, `dualPairingEquiv`, `isLattice_dualCarrier_iff_nondegenerate`, `dualCarrier_orthogonalSum` | `Dual/Basic.lean`, `Dual/Finiteness.lean`, `Discriminant/Operations.lean` | 1B |
+| `dualCarrier`, `dualPairingEquiv`, `isFullLattice_dualCarrier_iff_nondegenerate`, `dualCarrier_orthogonalSum` | `Dual/Basic.lean`, `Dual/Finiteness.lean`, `Discriminant/Operations.lean` | 1B |
 | `DiscriminantGroup`, `finite_discriminantGroup_iff_nondegenerate`, `natCard_discriminantGroup_eq_natAbs_gramDet`, `discriminantGroupInvariantFactorsEquiv`, `discriminantPairing`, `discriminantBilinearModule`, `discriminantQuadraticMap`, `discriminantQuadraticModule`, `discriminantQuadraticIsometryOrthogonalSum` | `Discriminant/` | 1C, 1D |
 | `IntermediateCarrier`, `intermediateCarrierOrderIsoDiscriminantSubgroup`, `isIntegral_iff_isIsotropic_discriminantSubgroup`, `isEven_iff_isIsotropic_discriminantSubgroup`, `IsIntegral.discriminant_mul_index_sq`, `isMetabolic_discriminantQuadraticModule_iff` | `Overlattice/` | 1E, 1F |
 | `FiniteBilinearModule`, `FiniteQuadraticModule`, their isometries, `restrict`, `prod`, `primaryDecomposition`, `IsIsotropic`, `IsLagrangian`, the orthogonal quotient, and Nikulin's generator decomposition `FiniteQuadraticModule.exists_isometry_prod_pi_generators` (Proposition 1.8.1); `gaussSign_dyadicU`, `gaussSign_dyadicV`, `gaussSign_dyadicCyclic` | `TauCeti/LinearAlgebra/FiniteBilinearModule/` (`Decomposition.lean`, `Primary/`, `Orthogonal/`, `Dyadic/GaussSum.lean`) | 1G, 1H |
@@ -504,7 +504,7 @@ is unimodularity and not nondegeneracy.
 | `TwoElementaryAdmissible` (Nikulin's seven conditions on `(δ; t₊, t₋, a)`, one field per clause), `not_twoElementaryAdmissible_boundary_witnesses`, `TwoElementaryLatticeWithInvariants` (an even nondegenerate lattice on `ℚ^{t₊+t₋}` of signature `(t₊, 0, t₋)` with `A_L ≅ (ℤ/2)^a` and parity `δ`), `TwoElementaryLatticeWithInvariants.twoElementaryAdmissible` (the necessity half of Theorem 3.6.2) | `TauCeti/LinearAlgebra/IntegralLattice/TwoElementary.lean` | 5J |
 | `e8PowLattice` (`E₈^k` on `ℚ^{8k}`) with `isEven_e8PowLattice`, `isUnimodular_e8PowLattice`, `isPosDef_e8PowLattice`; `exists_isEven_isUnimodular_isPosDef_iff` (an even unimodular positive definite lattice on `ℚⁿ` exists exactly when `8 ∣ n`); `isEven_checkerboardPlusLattice`, `isUnimodular_checkerboardPlusLattice`, `isPosDef_checkerboardPlusLattice` | `TauCeti/LinearAlgebra/IntegralLattice/PosDef/EvenUnimodular.lean`, `RootLattice/` | 6B, 6D |
 | `IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine` (a positive definite unimodular lattice of rank `≤ 9` is `Iₙ`, `E₈` or `I₁ ⊕ E₈`), `IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven` (`E₈` is the unique even unimodular positive definite lattice of rank 8) | `TauCeti/LinearAlgebra/IntegralLattice/PosDef/SmallRankUnimodular.lean` | 6C |
-| `sameGenus_e8PowLattice_checkerboardPlusLattice` (`E₈^k` and `D_{8k}⁺` lie in one genus), `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice` (for `k ≥ 2` they are not isometric) | `TauCeti/NumberTheory/IntegralLattice/EvenUnimodularGenus.lean` | 6D |
+| `sameGenus_e8PowLattice_checkerboardPlusLattice` (`E₈^k` and `D_{8k}⁺` lie in one genus), `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice` (for `k ≥ 2` they are not isometric) | `TauCeti/NumberTheory/IntegralLattice/EvenUnimodular/Genus.lean` | 6D |
 | `nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice` (`E₈² ⊕ U ≅ D₁₆⁺ ⊕ U`), `not_forall_nonempty_isometry_of_orthogonalSum` (cancellation fails over `ℤ`) | `TauCeti/NumberTheory/IntegralLattice/Cancellation.lean` | 6H |
 | `card_isometry_typeE₈RootLattice` (`|O(E₈)| = 696729600`); `genusClasses_typeE₈RootLattice`, `classNumber_typeE₈RootLattice`, `mass_typeE₈RootLattice` (the genus of `E₈` is one class, of mass `1/696729600`) | `TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeE/WeylGroup.lean`; `TauCeti/NumberTheory/IntegralLattice/E8Genus.lean` | 6C, 6G, 7A |
 | `mass` (`∑ 1/|O(M)|` over the classes in `gen L`, as a `finsum`, so `0` for an infinite genus or an infinite `O(M)`), `properMass`, `properMass_eq_two_mul_mass` (for a genus with finitely many classes and positive rank), `mass_eq_one_of_finrank_eq_zero`, `properMass_eq_one_of_finrank_eq_zero`, `mass_eq_inv_two_of_finrank_eq_one`, `properMass_eq_one_of_finrank_eq_one`, `sum_inv_natCard_isometry_eq_mass_iff` (pairwise non-isometric lattices of a genus with finitely many classes and finite isometry groups carry the whole mass exactly when they represent every class) | `TauCeti/NumberTheory/IntegralLattice/Mass.lean` | 7A, 7G, 9B |
@@ -2585,12 +2585,9 @@ the Leech lattice, since `N_r ⊇ R_r` contains roots and the Leech lattice has 
 (`RootfulNiemeierType.isEmpty_isometry_lattice_leechLattice`).
 
 The root-sublattice condition is a hypothesis of the first statement, and proving it is not part of
-this milestone. Tau Ceti proves it for the 19 rows other than `A₁²⁴`, `A₂¹²`, `D₄⁶` and `A₁₁D₇E₆`
-(`RootfulNiemeierType.span_vectorsOfNorm_two_lattice_of_ne`). For those four rows Tau Ceti has the
-root sublattices of separately glued models, and the statement for the table lattice itself is a
-completion criterion of Rank-24 lattice constructions, Layer 3. That roadmap consumes this one and
-is not consumed by it; a consumer that holds both obtains the unconditional separation of the 24
-by discharging the hypothesis there. The milestone states no completeness theorem in rank 24
+this milestone. Tau Ceti proves it for every row
+(`RootfulNiemeierType.span_vectorsOfNorm_two_lattice`), which discharges the hypothesis for the
+23 table lattices. The milestone states no completeness theorem in rank 24
 (that the 24 exhaust the genus is OTM §4.2's, from the mass) and no characterization of the Leech
 lattice beyond its rootlessness. *Needs:* the native orthogonal sums, root lattices and representation numbers, and the native rank-24
 declarations of §*From Tau Ceti*.
