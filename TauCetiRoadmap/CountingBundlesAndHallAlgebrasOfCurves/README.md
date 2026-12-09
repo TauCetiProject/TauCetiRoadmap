@@ -1541,7 +1541,7 @@ Sections 6.2.1–6.2.2 supply pre-λ and special λ-rings, the line-monomial str
 
 ### From TauCetiRoadmap.HabiroCyclotomicCompletions
 
-Section 1.1 supplies the simultaneous substitutions q↦q^m, t↦t^m on tℚ((q))[[t]], their composition law and the elementary plethystic exponential. HabiroNahmSeries §5.8 extends these operations to the curve coefficient rings, with agreement under the Laurent-series specialization, rather than defining a second operation there. For a positive-degree monomial, Exp(t)=(1−t)⁻¹ and Exp(−t)=1−t; the t² coefficients are respectively 1 and 0. The inverse logarithm and the additional reciprocal-coordinate Adams operations belong to the extension of HabiroNahmSeries §5.8.
+Section 1.1 supplies the simultaneous substitutions q↦q^m, t↦t^m on tℚ((q))[[t]], their composition law and the elementary plethystic exponential. HabiroNahmSeries §5.8 extends the plethystic exponential, with its inverse logarithm, to series over the curve coefficient rings, with agreement under the Laurent-series specialization, rather than defining a second operation there. For a positive-degree monomial, Exp(t)=(1−t)⁻¹ and Exp(−t)=1−t; the t² coefficients are respectively 1 and 0. The reciprocal-coordinate Adams operations on K_g are those of §0.1, which HabiroNahmSeries §5.8 takes as the given operations on its coefficient ring.
 
 ### From TauCetiRoadmap.RepresentationTheory.SchurWeyl
 
