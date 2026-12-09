@@ -2374,7 +2374,7 @@ Frobenius classes at closed points.
   over a commutative Hopf algebra and the reconstruction of an affine group from its tensor
   automorphisms; consumed through PadicDifferentialEquationsAndRigidCohomology §RD.2.52. Tau Ceti has no
   Kloosterman sum, F-isocrystal on a curve, Bessel F-isocrystal or Hecke eigensheaf at the pin; its Bessel
-  declarations (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`) are the analytic Bessel functions, and Mathlib's
+  declarations (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`) are the analytic Bessel functions, and Mathlib's
   isocrystals (`Mathlib/RingTheory/WittVector/Isocrystal.lean`) are Frobenius-semilinear vector spaces over the
   fraction field of the Witt vectors of a perfect field, with no connection and no base curve.
 - `TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal` (Herbrand's theorem: for a

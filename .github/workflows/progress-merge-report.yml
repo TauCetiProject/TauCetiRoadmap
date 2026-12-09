@@ -109,11 +109,11 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@ed07a894796dab44241ca799c147c51017f6c9cb
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@21674b78fff75fe4f9cf14d219ccf4b74fc6028c
     with:
       runs_on: '"ubuntu-latest"'
       pr: ${{ inputs.pr }}
-      progress_ref: ed07a894796dab44241ca799c147c51017f6c9cb
+      progress_ref: 21674b78fff75fe4f9cf14d219ccf4b74fc6028c
       app_id: ${{ inputs.app_id }}
       # The gate's own look at the queue, at the moment it moves `main`. Off for a dispatch by hand
       # that did not ask to wait, as `hold` above is. It counts from the oldest entry's arrival only;
