@@ -1,11 +1,14 @@
 import Mathlib
 
 /-! Numerical modular-data targets in the raw Ng–Rowell–Wen convention.
-The native targets include relabeling equivalence, Verlinde associativity, and
-rank-one boundary sanity check and the eight-member rank-two classification. The full II.1 admissibility predicate, SL2 lifts,
-integral dimension types and rank 3–12 table families require the number-field,
-Galois/indicator and explicit table carriers specified in README §§1.2,2–3.
-They are not implied by CoreConditions. `sorry` targets are unproved.
+The native targets include relabeling equivalence, Verlinde associativity,
+rank-one boundary sanity check, the eight-member rank-two classification and
+the twelve linear SL2 lift relations. The lift relations use CoreConditions;
+the full LiftConditions predicate additionally needs level, conductor and
+Galois carriers. Full II.1 admissibility needs number-field norms and indicators;
+§2.2 needs an integral fusion-ring carrier, and ranks 3–12 need explicit table
+families. Those constructions are specified in README §§1.2,2–3 and are not
+implied by CoreConditions. `sorry` targets are unproved.
 -/
 
 namespace TauCetiRoadmap.ModularDataClassificationCertificates
@@ -50,6 +53,22 @@ def CoreConditions (N : ℕ) (a : NumericalInput r) : Prop :=
   a.S * a.S.conjTranspose = dimensionSquared a • (1 : Matrix (Fin r) (Fin r) ℂ) ∧
   a.S * a.S = dimensionSquared a • chargeMatrix a ∧
   (a.S * Matrix.diagonal a.twists) ^ 3 = gaussPlus a • (a.S * a.S)
+
+/-- The twelve linear lift relations pin the negative fourth-root exponent.
+Level, conductor and Galois clauses are separate obligations. -/
+theorem lift_relations (N : ℕ) (a : NumericalInput r)
+    (ha : CoreConditions N a) (D : ℝ) (hD : 0 < D)
+    (hD2 : (D : ℂ) ^ 2 = dimensionSquared a) (c : ℚ)
+    (hc : gaussPlus a = D * Complex.exp (2 * Real.pi * Complex.I * c / 8))
+    (α : Fin 12) :
+    let ρs : Matrix (Fin r) (Fin r) ℂ :=
+      (Complex.exp (-(2 * Real.pi * Complex.I * (α : ℕ) / 4)) / D) • a.S
+    let ρt : Matrix (Fin r) (Fin r) ℂ :=
+      (Complex.exp (2 * Real.pi * Complex.I * (α : ℕ) / 12) *
+        Complex.exp (-(2 * Real.pi * Complex.I * c / 24))) • Matrix.diagonal a.twists
+    ρs ^ 2 = ((-1 : ℂ) ^ (α : ℕ)) • chargeMatrix a ∧ ρs ^ 4 = 1 ∧
+      (ρs * ρt) ^ 3 = ρs ^ 2 := by
+  sorry
 
 /-- The source uses inverse twists in its balancing identity. -/
 def SourceBalancing (a : NumericalInput r) (n : Fin r → Fin r → Fin r → ℕ) : Prop :=

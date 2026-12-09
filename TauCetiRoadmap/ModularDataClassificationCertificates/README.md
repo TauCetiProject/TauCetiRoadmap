@@ -1,7 +1,8 @@
 # Roadmap: low-rank modular-data classification
 
 **Summary.** Prove numerical Verlinde associativity, the twelve linear
-SL₂(ℤ) lift relations under explicit level/Galois hypotheses, the integral squared-Egyptian-
+SL₂(ℤ) lift relations from the numerical core, the separate level/Galois
+conditions needed for classification, the integral squared-Egyptian-
 fraction reduction, and classification by simultaneous relabeling. Concrete
 classification targets are rank one, the eight rank-two raw data below, and
 numerical membership/inequivalence checks for the rank 3–12 lists of
@@ -107,13 +108,15 @@ S₁₁=ω². The semion has real S and does not distinguish the two S conventio
 
 ### 2.1 Linear lifts, Galois symmetry and levels
 
-For a NRWAdmissible datum, positive D and c∈ℚ with
+For a datum satisfying CoreConditions, positive D with D²=dimensionSquared
+and c∈ℚ with
 p⁺=D exp(2πic/8), define, for α=0,…,11,
 ρ_α(s)=ζ₄^(−α)S/D,
 ρ_α(t)=ζ₁₂^α exp(−2πic/24)T.
 Prove ρ_α(s)²=(−1)^α C, ρ_α(s)⁴=I and
 (ρ_α(s)ρ_α(t))³=ρ_α(s)²; hence the supplied SL₂(ℤ) presentation
-constructs a linear representation. Prove unitarity, symmetry and
+constructs a linear representation. Native: `lift_relations`.
+Prove unitarity, symmetry and
 N|ord(ρ_α(t)), using T₀₀=1 for the last divisibility.
 The minus sign in ζ₄^(−α) is essential: source equations (16)–(17)
 print the opposite sign, whereas equation (39) has this consistent one.
@@ -126,16 +129,23 @@ identities and their specified level-dependent exponents are hypotheses.
 They are not claimed consequences of NRWAdmissible. The Cauchy prime
 restriction is likewise already an assumed clause of NRWAdmissible.
 
-Prove §III's congruence-irreducible decomposition and basis-change equations
-for a FullAdmissible datum using these hypotheses; every surviving solution
-must still satisfy the full predicate. The forward implication from an MTC
+For a FullAdmissible datum and each lift of finite level n, prove that
+its unitary representation of SL₂(ℤ/n) is unitarily equivalent to a direct
+sum ρ_isum of irreducible representations, with ρ_isum(t) diagonal and
+ρ_isum(s) symmetric. Construct a unitary U with
+ρ_α=U ρ_isum U† on both generators. Prove the symmetric-basis
+choice for the irreducible congruence representations used; ordinary complete
+reducibility alone does not assert this basis property. Every reconstructed
+solution must still satisfy FullAdmissible. The forward implication from an MTC
 to all lift/Galois clauses requires additional categorical theorems and is
 not supplied by the projective relation alone.
 
 *Needs:* 1.1–1.2; BraidedFusionAndModularData §3.2 for the SL₂(ℤ)
 presentation. This section owns the level, reduction to SL₂(ℤ/n), cyclotomic
 Galois actions and diagonal Galois matrices D_ρ(σ), under LiftConditions.
-Source: Proposition II.4 items 1–13, equations (16)–(17)/(39), and §III.
+Source: Proposition II.4 items 1–13, equations (16)–(17)/(39),
+Definition II.5 and equation (41); §III describes the search strategy.
+The symmetric-basis and conjugation comparisons are owned proof targets.
 
 ### 2.2 Integral dimension types
 
@@ -199,6 +209,9 @@ S=[[1,d],[d,−1]], θ=(1,exp(2πih)), C=I:
 Each h is a separate member. Positive dimensions keep only the first two
 rows. Raw equivalence does not identify members by changing dimension signs.
 
+Native: `rankOneDatum`, `rank_one_classification`, `rankTwoDatum`,
+`rankTwoMembers`, `rank_two_classification`.
+
 *Needs:* 1.2 for the core eight-member classification, §2.1 only for
 full-admissibility verification. Source: Appendix G §1, pp. 208–209,
 (1,1)–(3,2).
@@ -230,14 +243,28 @@ For the integral exhaustive branch, **assume the categorical inputs used
 by §VI**, in addition to the MTC itself: equal-dimension universal-grading
 components with C₀=C_ad=C_C(C_pt); centralizer dimension equality of
 Lemma VI.1; the modularization and fermion/boson consequences of
-Proposition VI.2; solvability/nontrivial invertibles for dimensions p^a q^b;
-and the case exclusions of §VI.B/Table VII. Twists must also satisfy the
+Proposition VI.2; Lemma VI.3 (a symmetric pointed category of dimension
+2^k, k≥2, contains a nontrivial order-two boson), Lemma VI.4
+(the singleton-dimension centralization criterion); and solvability/nontrivial
+invertibles for dimensions p^a q^b. Twists must also satisfy the
 Anderson–Moore–Vafa congruences (152)–(153). These are additional necessary
 inputs on the realized class, not consequences claimed of FullAdmissible.
 The rank-seven dimension-16 case [1,1,1,1],[2],[2],[2] is excluded by a
 categorical central-boson contradiction (§VI.B.1), not by a numerical
-admissibility computation. Cases still lacking a formal categorical proof
-remain conditional; the source's computer search alone is not a proof.
+admissibility computation. Prove all §VI.B/Table VII unrealizable-case exclusions from the listed
+general categorical inputs; none of those individual exclusions is assumed.
+For rank eight, the dimension-36 pattern [1,2,2,3],[1,2,2,3]
+has a trivial component with no nontrivial invertible objects. Use
+Proposition VI.2(a) to prove that component modular, of dimension 18,
+then use the assumed p^a q^b solvability/nontrivial-invertible theorem
+to contradict its sole invertible object. The source invokes [91] for
+the final small-rank exclusion; this roadmap owns the stated alternative
+argument. For every remaining VI.B case spell out the condensation,
+centralizer-dimension or central-boson contradiction rather than treating
+a short source pointer as a completed proof.
+The conditional exhaustive theorem still assumes the explicitly listed
+general categorical inputs; it does not assume the case exclusions it is
+meant to establish. The computer search alone is not their proof.
 
 *Needs:* 1.2,2.1, exact Appendix G families and completeness/inequivalence
 reductions; 2.2 for integral subcases; an MTC realization and the explicit
@@ -245,7 +272,8 @@ categorical inputs above for exhaustiveness. BraidedFusionAndModularData
 §§1.1,2.2,3.1–3.2 supplies only the named trace/Verlinde/Gauss/projective
 interfaces, not all the additional categorical exclusions.
 Sources: v2 abstract and §I.C; §§III,VI.A–VI.C, equations (152)–(153),
-Table VII; Appendix G §§2–11 (Rank 3–Rank 12).
+Lemmas VI.1, VI.3–VI.4, Proposition VI.2, §VI.B/Table VII;
+Appendix G §§2–11 (Rank 3–Rank 12).
 
 ## Ownership, references and credits
 
@@ -257,9 +285,13 @@ generic categorical theorems retain their existing owners.
 
 - Ng–Rowell–Wen, *Classification of modular data up to rank 12*,
   [arXiv:2308.09670v2](https://arxiv.org/abs/2308.09670v2),
-  II.1,II.4, §III and Appendix G.
+  II.1, II.4, Definition II.5/(41), §VI and Appendix G.
 - Alekseyev–Bruns–Palcoux–Petrov, *Classification of integral modular data
   up to rank 13*, [arXiv:2302.01613v10](https://arxiv.org/abs/2302.01613v10),
   §§4–7.
 
-Authorship: Jin-Cheng Guu, sol 6.1, and the cited classification papers.
+- P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*
+  (2015), Proposition 8.13.8 for the categorical balancing convention.
+
+Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
+campaign. Mathematical sources: the classification papers and textbook above.
