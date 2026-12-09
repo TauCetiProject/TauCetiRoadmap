@@ -136,6 +136,85 @@ Neither injectivity nor enclosure proves that arbitrary p is realizable, that th
 
 **Checks.** If P is empty and the full minor certificate satisfies κ<1, the specified function space is zero. A contradictory nonzero known form refutes the certificate assumptions or their verification. Empty D is allowed with the empty inverse and residual conventions. An undecided strict inequality yields no conclusion.
 
+### 3.4 Enclosing actual collocation entries
+
+Use fixed rational `y_s>0` and the rational sample origins of §2.1. Then
+`τ_j` and `z_j=-1/τ_j` have exact rational real and imaginary parts;
+`τ_j^(-k)` is also exact, since `τ_j≠0` and k is integral. Supply independently
+proved rational intervals containing π, each r_i and the real and imaginary
+parts of the **actual** matrix `ρ(S)⁻¹`. These are input enclosure proofs;
+neither an approximate matrix nor advertised eigenvalues establish a representation.
+
+For a complex rectangle Z with nonempty closed rational coordinate intervals, set
+`R=max(|Re endpoints|)+max(|Im endpoints|)`. Every z in Z satisfies `|z|≤R`.
+Choose an integer `N≥1` with `2R≤N+1`, and set
+
+`P_N(z)=Σ_(0≤m<N) z^m/m!`, `ε=2R^N/N!`.
+
+The existing native `Complex.exp_bound'` proves
+`|exp z-P_N(z)|≤ε` uniformly on Z. Evaluate the real and imaginary polynomial
+parts of P_N by the existing interval-expression operations. Widen each output
+coordinate interval by ε to obtain a rectangle containing exp z for every z
+in Z. Repeated variables may overestimate the enclosure but do not invalidate
+inclusion. This consumes an existing Taylor remainder, not a new general
+exponential or interval-evaluation theorem.
+
+For a column `(a,m)` and row `(i,n)`, use the exact entry formula
+
+`V_((i,n),(a,m))=(1/J)Σ_j τ_j^(-k)(ρ(S)⁻¹)_(i,a) exp(Φ_j)`,
+
+`Φ_j=-2πi(n+r_i)x_j+2πi(m+r_a)Re z_j
+      -2π(m+r_a)(Im z_j-y_s)`.
+
+Enclose each Φ_j by rational real interval arithmetic, apply the uniform
+exponential rectangle above, and form the finite products and average.
+Complex multiplication is evaluated through its real and imaginary polynomial
+identities. This produces enclosures for the actual V and `L=Id-V`, including
+the selected M and C; it does not infer analytic automorphy from numerical entries.
+
+To transport rectangles to induced complex infinity-norm bounds, choose a
+rational complex center M₀. If coordinate errors are bounded by
+`e^Re_ij,e^Im_ij≥0`, set `e_ij=e^Re_ij+e^Im_ij` and
+`a=max_i Σ_j e_ij`. Then `|M-M₀|∞≤a`. Row sums, rather than the largest
+entry error alone, are required. Supply a rational complex matrix Q and exact
+rational upper bounds `q≥|Q|∞`, `r≥|I-QM₀|∞`. If
+
+`θ=r+qa<1`,
+
+the existing verified-linear-system theorem yields
+`|M⁻¹|∞≤q/(1-θ)`. Apply IntervalArithmeticAndVerifiedEnclosures §5.1 to the
+underlying **real** finite-dimensional normed space `ℂ^D` with the same complex
+coordinate infinity norm: the complex matrix is real-linear, and restriction
+of scalars preserves this operator norm. This uses the supplier's arbitrary
+induced-norm theorem; replacing it by ordinary real-coordinate infinity norm
+requires the explicit constants of CertifiedFourierApproximation §3.1.
+Bounds on C from its entry rectangles give `c=b|C|∞` as a sufficient bound
+for `|M⁻¹C|∞`. All inequalities hold for every matrix in the supplied enclosure
+family, so in particular for the actual collocation matrices.
+
+The same exponential enclosure can certify real exponential factors in B and η.
+Every quotient requires a proved positive denominator and an interval avoiding
+zero; undecided positivity returns no certificate. Directed floating-point
+rounding, when used, consumes the existing rounding contracts and preserves
+these exact inclusions. No finite precision, runtime or successful strict test
+is guaranteed for arbitrary input data.
+
+*Needs:* §§1.2–1.3, 2.1–2.2 and the selected-matrix definitions of §3.1;
+Mathlib `Complex.exp_bound'` and `exp_add` in `Analysis/Complex/Exponential.lean`,
+`Real.pi_gt_d20` and `Real.pi_lt_d20` in `Analysis/Real/Pi/Bounds.lean`,
+`Matrix.linfty_opNorm_def` and `linfty_opNorm_mulVec` in
+`Analysis/Matrix/Normed.lean`; IntervalArithmeticAndVerifiedEnclosures §§1.1,
+2.1–2.2, 4.1–4.2, 5.1; FloatingPointArithmetic §§1.1, 2.1;
+CertifiedFourierApproximation §3.1 for ordinary-coordinate realification.
+
+**Checks.** At z=0 the finite polynomial contains the constant term and the
+exponential remainder is zero. Reject a Taylor radius/order pair with
+`2R>N+1`; reject a purported inverse certificate with `θ≥1`. If each of d
+entries in a row has error e, the norm error bound is de, not e. Bounds on all
+members of an enclosing family are sound even when most members do not arise
+from representations; only the independently established actual representation
+is used in the analytic conclusions.
+
 ## Dependency DAG and ownership
 
 `QSeries carrier/expansion + VectorValuedModularFunctions specialization → Layer 1`.
@@ -143,6 +222,11 @@ Neither injectivity nor enclosure proves that arbitrary p is realizable, that th
 `Layer 1 + SamplingAndDiscreteFourierAnalysis finite identities → Layer 2`.
 
 `Layer 2 + IntervalArithmeticAndVerifiedEnclosures §5.1 + CertifiedFourierApproximation norm adapters → Layer 3`.
+
+Within Layer 3, §3.4 builds entry enclosures and verified minor bounds, which
+can supply the hypotheses of §3.1; then `§3.1 → §3.2 → §3.3`. Section 3.4
+uses the selected-matrix definitions, not the invertibility hypotheses or
+injectivity/enclosure conclusions of §§3.1–3.3, so there is no reverse proof edge.
 
 PrincipalPartsOfVectorValuedModularForms may later supply existence or dimension lower bounds. It is not a prerequisite for this injectivity theorem. FiniteLinearConstraintCertificates may consume proved outward coefficient constraints and an independently bounded domain; a collocation certificate alone does not establish boundedness of a relaxed polyhedron. Generic DFT, geometric estimates, matrix inversion, integer enumeration and modular-group representations retain their existing owners.
 
@@ -162,3 +246,15 @@ These are specification signatures, not claims of existing Lean declarations. Al
 - D. Berghaus, H. Monien and D. Radchenko, *On the computation of modular forms on noncongruence subgroups*, [arXiv:2207.13365](https://arxiv.org/abs/2207.13365), §3.1: Fourier collocation and its numerical formulation. The paper explicitly warns that choosing truncation from asymptotic estimates at machine precision is non-rigorous; Remark 3.2 calls a second-height check heuristic. The uniform inequalities above are explicit proof targets derived from automorphy and Fourier extraction, not asserted as that paper's certified theorem. Its PSL₂ conventions do not replace the SL₂ representation assumed here.
 - T. Magnusson and M. Raum, *On the Computation of General Vector-valued Modular Forms*, [arXiv:2202.06676](https://arxiv.org/abs/2202.06676): a separate algebraic computation route for weight at least two and congruence-kernel representations. Those hypotheses and that algorithm do not supply this analytic collocation certificate or arbitrary finite-image membership.
 - Public textbooks and the existing roadmap supplier contracts provide the complex analysis, Fourier identities and finite linear algebra consumed above. Scope and publication are directed by Jin-Cheng Guu (@jcguu95), continuing the original Sol 6.1 roadmap campaign with current Codex (GPT-6) drafting and source review.
+- Exact entry-enclosure suppliers: Mathlib
+  [complex exponential](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Complex/Exponential.lean),
+  `Complex.exp_bound'` (the radius/order condition and rational remainder of §3.4);
+  [π bounds](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Real/Pi/Bounds.lean),
+  `Real.pi_gt_d20`, `Real.pi_lt_d20`; and
+  [matrix norms](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Matrix/Normed.lean),
+  `Matrix.linfty_opNorm_def`, `linfty_opNorm_mulVec`.
+  IntervalArithmeticAndVerifiedEnclosures §§1.1, 2.1–2.2 and 4.1–4.2 supply
+  exact/rounded real expression inclusions; FloatingPointArithmetic §§1.1,
+  2.1 supply formats and directed roundings, not an automatically certified
+  transcendental-function evaluator. The new target is their finite
+  collocation-expression transport.
