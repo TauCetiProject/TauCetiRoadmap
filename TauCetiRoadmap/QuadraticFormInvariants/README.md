@@ -1511,7 +1511,7 @@ Milestones, in this order, each Tau Ceti's:
     declaration. It is an input to the local-global theory, not a local-global classification
     theorem.
 
-    **Checks** for the dictionary `TauCeti.hilbertSign`.
+    **Checks** for the sign dictionary `x ↦ (-1 : ℤˣ) ^ x`.
 
     - `0 ↦ +1` and `1 ↦ −1`. The reversed assignment `0 ↦ −1` is not a homomorphism: over `ℚ`
       with `a = b = 1` every invariant is `0`, the finite support is empty, and the one infinite
