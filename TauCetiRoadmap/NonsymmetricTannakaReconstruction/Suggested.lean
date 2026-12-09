@@ -64,7 +64,7 @@ theorem exists_coalgEquiv_of_equivalence (B B' : Type u) [AddCommGroup B] [Modul
     (E : TauCeti.FGComoduleCat.{u, u, u} k B ≌ TauCeti.FGComoduleCat.{u, u, u} k B')
     (α : E.functor ⋙ forget₂ _ (ModuleCat k) ≅ forget₂ _ (ModuleCat k)) :
     ∃ e : B ≃ₗc[k] B',
-      Nonempty (E.functor ≅ TauCeti.FGComoduleCat.corestrict (e : B →ₗc[k] B')) := by
+      Nonempty (E.functor ≅ TauCeti.FGComoduleCat.corestrict e.toCoalgHom) := by
   sorry
 
 /-- A coalgebra map along which corestriction is an equivalence is bijective. README §1.2. -/
@@ -228,7 +228,7 @@ theorem graded_bialgebra_reconstruction (C : Type v) [Category.{u} C]
       (α : E.functor ⋙ forget₂ _ (SemimoduleCat.{u} k) ≅ ω ⋙ forget₂ _ (SemimoduleCat.{u} k)),
       NatTrans.IsMonoidal α.hom ∧
         ∀ X : C, ∃ f : (TauCeti.FGComoduleCat.corestrict
-            (π : H →ₗc[k] MonoidAlgebra k Γ)).obj (E.functor.obj X) ⟶ ω.obj X,
+            π.toCoalgHom).obj (E.functor.obj X) ⟶ ω.obj X,
           (forget₂ _ (SemimoduleCat.{u} k)).map f = α.hom.app X := by
   sorry
 
@@ -299,7 +299,7 @@ theorem exists_closed_subgroup_of_surjective (H : Type u) [CommRing H] [HopfAlge
         NatTrans.IsMonoidal α.hom ∧ NatTrans.IsMonoidal β.hom ∧
           ∀ X : TauCeti.FGComoduleCat.{u, u, u} k H,
             ∃ f : E.functor.obj (F.obj X) ⟶
-                (TauCeti.FGComoduleCat.corestrict (π : H →ₗc[k] H')).obj X,
+                (TauCeti.FGComoduleCat.corestrict π.toCoalgHom).obj X,
               (forget₂ _ (SemimoduleCat.{u} k)).map f = β.hom.app X := by
   sorry
 
