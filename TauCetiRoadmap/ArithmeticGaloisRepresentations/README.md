@@ -228,11 +228,11 @@ continuity on a finite generating family); *ContinuousRep.trivial*; and *Continu
 - The forgetful map to `ContRepresentation` is injective and its image is exactly the jointly
   continuous `ContRepresentation`s; a definition that forgot joint continuity would make it surjective.
 
-**Exterior powers of projective modules.** Use Tau Ceti's exterior-power scalar-extension
-comparison from `TauCeti.LinearAlgebra.ExteriorPower.BaseChange`:
-`TauCeti.exteriorPower.equivBaseChange`, its inverse's pure-tensor formula
-`TauCeti.exteriorPower.equivBaseChange_symm_tmul_ιMulti`, and naturality
-`TauCeti.exteriorPower.equivBaseChange_map`. For commutative `A`, an `A`-module `M`, `r ∈ ℕ`
+**Exterior powers of projective modules.** Use Mathlib's exterior-power scalar-extension
+comparison `exteriorPower.baseChangeEquiv`, its pure-tensor formula
+`exteriorPower.baseChangeEquiv_tmul_ιMulti`, and Tau Ceti's naturality
+`TauCeti.exteriorPower.baseChangeEquiv_symm_map` from
+`TauCeti.LinearAlgebra.ExteriorPower.BaseChange`. For commutative `A`, an `A`-module `M`, `r ∈ ℕ`
 and a commutative `A`-algebra `B`, this identifies `B ⊗_A ⋀^r_A M` with
 `⋀^r_B (B ⊗_A M)` without flatness. Using this comparison, prove that `⋀^r_A M` is
 finitely generated projective when `M` is; and that `M` of
