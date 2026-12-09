@@ -345,7 +345,7 @@ right translation [τ,A]↦[τ,Ag]. On integral full-level charts the column
 F_τ=(τ/N,1/N)ᵗ changes by adj(g); the level representation is ρ(g)=det(g)g⁻ᵗ.
 The cohomology action is pullback R_g^*. Since R_(gh)=R_h∘R_g, these pullbacks
 form a left action. At conventional K₁(N)={c≡0,d≡1} the finite curve is Y_μ(N);
-point-marked Y₁(N) is at K₁^{pt}(N)={a≡1,c≡0}. These identifications include
+point-marked Y₁(N) is at `K₁^{pt}(N)={a≡1,c≡0}`. These identifications include
 the Galois action, families, Weil pairing and canonical multiplicative Tate cusp.
 
 Construct the comparison with Emerton's source action explicitly. Write
@@ -792,7 +792,7 @@ A proof proceeds as follows.
 2. Proposition 4.3.1 of EM06: `Ĥ^0` restricted to `Z(ℚ_p) × SL_2(ℚ_p)` is the tensor product of its restriction to the centre with the trivial `SL_2`-representation; a Künneth argument and vanishing of positive z-Ext for `C(ℤ_p^×, E)` give `Ext^i_{gl_2}(W̌`, `Ĥ^0_{la}) ≅ Hom_z(E(χ^{-1}), Ĥ^0_{la}) ⊗ H^i(sl_2, W`); Whitehead’s lemmas give (i) (EM06 Corollary 4.3.2).
 3. Feed (i) and the vanishing of `H^n(V_W)` for `n > 1` into the spectral sequence to get (ii) (EM06 (4.3.3)–(4.3.5)); `Ĥ^2_c = 0` gives (iii) (EM06 (4.3.7)–(4.3.8)).
 4. Sum (ii)/(iii) over the irreducible `W = Sym^{k−2} ⊗ det^n` and identify `Hom_{gl_2}(W̌, −) ⊗` W̌ with the W̌-isotypic locally algebraic vectors; E_can(n) records the transported determinant character and its unchanged Galois twist (EM-PAMQ Theorem 7.4.2).
-5. For a newform f, `H^1_*(V_k)_E` contains `V_f ⊗ π(ρ_f) G_ℚ × GL_2(𝔸_f)-equivariantly` (EM-PAMQ Theorem 2.5.1): the Galois factor is the rank-two realisation of AutomorphicGaloisRepresentations §1.5 (newform rank two realisation) and the `GL_2(𝔸_f)-factor` is identified with π(ρ_f) after §1.0 by local–global compatibility away from p (AutomorphicGaloisRepresentations §4.3) and at p (Saito, §§4.5–4.6); ModularCurvesPartII §14.1 supplies the source coefficient system on cofinal levels; §1.0 transports it to V_k^can on the canonical levels. Both Y_μ(N) at K₁(N) and point Y₁(N) at K₁^{pt}(N) are identified by that finite-level comparison, not by their names. The Manin–Drinfeld splitting of `H^1_c → H^1_par` allows either support (EM-PAMQ Corollary 7.4.3).
+5. For a newform f, `H^1_*(V_k)_E` contains `V_f ⊗ π(ρ_f) G_ℚ × GL_2(𝔸_f)-equivariantly` (EM-PAMQ Theorem 2.5.1): the Galois factor is the rank-two realisation of AutomorphicGaloisRepresentations §1.5 (newform rank two realisation) and the `GL_2(𝔸_f)-factor` is identified with π(ρ_f) after §1.0 by local–global compatibility away from p (AutomorphicGaloisRepresentations §4.3) and at p (Saito, §§4.5–4.6); ModularCurvesPartII §14.1 supplies the source coefficient system on cofinal levels; §1.0 transports it to V_k^can on the canonical levels. Both Y_μ(N) at K₁(N) and point Y₁(N) at `K₁^{pt}(N)` are identified by that finite-level comparison, not by their names. The Manin–Drinfeld splitting of `H^1_c → H^1_par` allows either support (EM-PAMQ Corollary 7.4.3).
 
 **Checks.**
 
@@ -920,7 +920,7 @@ Use §1.0’s canonical factors and coefficient types in this comparison.
 ### 2.5 Classical eigensystems and newforms in completed cohomology
 
 
-Let `T(Σ) = O[A_ℓ`, `D_ℓ]_{ℓ∉Σ}` be the abstract spherical Hecke algebra and λ: `T(Σ) → E′ a` system of Hecke eigenvalues over a finite extension E′/E. Then: (a) the λ-part of `(Ĥ^1(K^p)_{E′})_{l.alg}` is nonzero if and only if λ, up to the cyclotomic twist of §2.1, is the eigensystem of a classical eigenform of weight `k ≥ 2` and source tame level κ(K^p) (cuspidal or Eisenstein); (b) for a cuspidal newform f of weight k and conductor N prime to p, with `λ_f` its eigensystem, `Ĥ^1(κ(K_1^Em(N)^p))_{E′}[λ_f]_{l.alg} ≅ V_f ⊗ Sym^{k−2}(E′^2) ⊗ π_p^gen(ρ_f)` as `G_ℚ × GL_2(ℚ_p)`-representations, where `π_p^gen(ρ_f)` is κ* of the source local component at p of the automorphic representation of f; (c) on the point curve at canonical K₁^{pt}(N), A_ℓ restricts to the classical weight-two T_ℓ under ModularCurvesPartII §§10.4 and 14.5. On the multiplicative curve at canonical K₁(N), canonical T_ℓ itself is the arithmetic q-expansion operator and A_ℓ=⟨ℓ⟩_μ⁻¹T_ℓ. At that μ level the retained V_f belongs to the conjugate eigensystem f̄; (d) every eigensystem λ with `Ĥ^1(K^p)_{E′}[λ] ≠ 0` is promodular in the sense of EM-PAMQ Definition 7.3.15, and attached to it is a two-dimensional odd continuous `G_ℚ`-representation over E′ unramified outside Σ, unique up to semisimplification.
+Let `T(Σ) = O[A_ℓ`, `D_ℓ]_{ℓ∉Σ}` be the abstract spherical Hecke algebra and λ: `T(Σ) → E′ a` system of Hecke eigenvalues over a finite extension E′/E. Then: (a) the λ-part of `(Ĥ^1(K^p)_{E′})_{l.alg}` is nonzero if and only if λ, up to the cyclotomic twist of §2.1, is the eigensystem of a classical eigenform of weight `k ≥ 2` and source tame level κ(K^p) (cuspidal or Eisenstein); (b) for a cuspidal newform f of weight k and conductor N prime to p, with `λ_f` its eigensystem, `Ĥ^1(κ(K_1^Em(N)^p))_{E′}[λ_f]_{l.alg} ≅ V_f ⊗ Sym^{k−2}(E′^2) ⊗ π_p^gen(ρ_f)` as `G_ℚ × GL_2(ℚ_p)`-representations, where `π_p^gen(ρ_f)` is κ* of the source local component at p of the automorphic representation of f; (c) on the point curve at canonical `K₁^{pt}(N)`, A_ℓ restricts to the classical weight-two T_ℓ under ModularCurvesPartII §§10.4 and 14.5. On the multiplicative curve at canonical K₁(N), canonical T_ℓ itself is the arithmetic q-expansion operator and A_ℓ=⟨ℓ⟩_μ⁻¹T_ℓ. At that μ level the retained V_f belongs to the conjugate eigensystem f̄; (d) every eigensystem λ with `Ĥ^1(K^p)_{E′}[λ] ≠ 0` is promodular in the sense of EM-PAMQ Definition 7.3.15, and attached to it is a two-dimensional odd continuous `G_ℚ`-representation over E′ unramified outside Σ, unique up to semisimplification.
 
 The arithmetic Hecke normalisation is that of ModularCurvesPartII §§10.4 and 14.5, expressed by A_ℓ,D_ℓ through §1.0; geometric Frobenius at ℓ has characteristic polynomial `X^2 − A_ℓX + ℓD_ℓ` on the Galois factor. In (b), π_p^gen(ρ_f) is the κ-pullback of the source generic smooth representation attached to f; p ∤ N is used only to identify the `K_p-type`.
 
@@ -947,7 +947,7 @@ Here K_1^Em(N) denotes the level subgroup in the cited source theorem.
 Its canonical image is κ(K_1^Em(N)), including in the displayed primitive-level
 formula. Emerton’s source level is {c≡0,d≡1} (EM11 p.98); its image is
 {b≡0,d≡1}. Conjugation by
-J=[[0,1],[-1,0]] identifies it with K₁^{pt}, not conventional K₁. The finite-level point identification is the displayed J conjugation. Conventional canonical K₁ still gives Y_μ; its multiplicity statement
+J=[[0,1],[-1,0]] identifies it with `K₁^{pt}`, not conventional K₁. The finite-level point identification is the displayed J conjugation. Conventional canonical K₁ still gives Y_μ; its multiplicity statement
 uses the invariants of the standard π(ρ_f) at that subgroup and does not assume they are the
 same labelled source newvector line. The canonical tower uses the frame of §1.0. All-level local–global compatibility has no such label ambiguity.
 
@@ -1491,7 +1491,7 @@ Let ρ̄ be absolutely irreducible and modular and let `ρ̄_p` satisfy EM11 Ass
 
 Assumption 3.3.1 on `ρ̄_p` is needed for the source π̄_Em and Kisin’s equivalence; when `End(ρ̄_p) ≠ k`, Def(π̄) is not representable and `π^{m,Em}_Σ` is defined through the subfunctor `Def^*(π̄)` ↪ `Def(ρ̄_p)`. In (b) the residue characteristic of the coefficients is `p ≠ ℓ`; the `p = 2` mod-p statement is weaker (EM11 Remark 6.1.3: an embedding, an isomorphism when `ρ̄|G_{ℚ_ℓ}` is non-scalar). `ρ^m_Σ|G_{ℚ_p}` lies in `Def^{crys}(ρ̄_p)` because crystalline points are Zariski dense (§3.6); this is what makes Kisin’s equivalence applicable.
 
-These π^{m,Em}_Σ, W_ℓ and Π_{Σ_0}^Em are the source families. Put
+These `π^{m,Em}_Σ`, `W_ℓ` and `Π_{Σ_0}^Em` are the source families. Put
 R_Σ=(ρ^m_Σ)^∨ and R= (ρ^m)^∨ when Σ is suppressed. Construct the standard arithmetic families on the same
 supplied carriers by
 
@@ -1500,9 +1500,9 @@ supplied carriers by
 W_ℓ^m = κ*W_ℓ,       Π_{Σ_0}^m = κ*Π_{Σ_0}^Em.
 ```
 
-Prove Π_{p,Σ}^m deforms Π̄(ρ̄_p^∨), has central character
+Prove `Π_{p,Σ}^m` deforms Π̄(ρ̄_p^∨), has central character
 (det(ρ^m_Σ)ε)⁻¹=det(R_Σ)ε⁻¹, closed fibres Π(R_Σ(𝔭)|G_(ℚ_p)), and
-V_Col(Π_{p,Σ}^m)=R_Σ|G_(ℚ_p). Its smooth factors and their compact duals
+`V_Col(Π_{p,Σ}^m)=R_Σ|G_(ℚ_p)`. Its smooth factors and their compact duals
 are the standard factors of R_Σ; construct their identification using §1.0
 and the source families’ uniqueness. Retain the pulled-back derivative
 Φ^std=Φ∘κ* for the W family. These are the families in §§4.2–4.7;
@@ -1552,7 +1552,7 @@ The two away-from-p extension targets are the following.
 **Checks.**
 
 - At a closed point of weight k, the source family has algebraic factor
-  Sym^(k−2)E²⊗det^(2−k), while Π_{p,Σ}^m has factor Sym^(k−2)E²,
+  Sym^(k−2)E²⊗det^(2−k), while `Π_{p,Σ}^m` has factor Sym^(k−2)E²,
   with both smooth factors related by κ*. At k=4 their scalar actions
   are u⁻² and u² respectively, in agreement with §6.3.
 
@@ -1598,7 +1598,7 @@ EM11, Conjecture 6.1.4 and Remark 6.1.5, p. 67; Theorem 6.2.4 and its proof with
 
 Under the hypotheses of §4.1, let θ be a deformation of Π̄(ρ̄_p^∨) over `T_{ρ̄,Σ}` (an admissible G-representation on an orthonormalizable `T_{ρ̄,Σ}`-module) such that `θ(𝔭) ≅ Π(ρ(𝔭)^∨|G_{ℚ_p})` at every allowable closed point (Emerton’s Assumption 6.3.1; `θ = Π_{p,Σ}^m` qualifies, and `θ ≅ Π_{p,Σ}^m` when `End_G(Π̄(ρ̄_p^∨)) = k`). Define `X(θ) = Hom_{T_{ρ̄,Σ}[G_ℚ×G]-cont}(ρ^m_Σ ⊗_{T_{ρ̄,Σ}} θ, Ĥ^1_{O,ρ̄,Σ})`, continuity for the m-adic topology on the source and the inductive-limit topology on the target, with the `T_{ρ̄,Σ}`-linear action of `G_{Σ_0}` induced from `Ĥ^1_{O,ρ̄,Σ}`. For a coadmissible `T_{ρ̄,Σ}[G_{Σ_0}]`-submodule `Y ⊂ X(θ)` the evaluation map `ev_Y`: `ρ^m_Σ ⊗ θ ⊗̃ Y → Ĥ^1_{O,ρ̄,Σ}` uses Emerton’s completed tensor product `⊗̃` (Definition C.43: `⊗̃ = colim_H` of ϖ-adically completed tensor products with the H-invariants, `H ⊂ G_{Σ_0}` open). Then `X(θ)` is a smooth, cofinitely generated and coadmissible representation of `G_{Σ_0}` over `T_{ρ̄,Σ}` (Definitions C.23, C.32); `X(θ)_{ctf}` denotes its maximal cotorsion-free submodule (Definition C.37) and closures and saturations are in the sense of Definitions C.6 and C.28. For 𝔭 closed, `E ⊗ X(θ)[𝔭] ≠ 0`, giving a nonzero `G_ℚ × G`-map `ρ(𝔭) ⊗ Π(ρ(𝔭)^∨|G_{ℚ_p}) → Ĥ^1_{E,ρ̄,Σ}[𝔭]` (Emerton’s Remark 6.4.3).
 
-θ must satisfy Assumption 6.3.1 (fibres Π(ρ(𝔭)^∨|G_{ℚ_p}) at allowable points); then `θ(𝔭)^{ss} ≅ Π(ρ(𝔭)^∨|G_{ℚ_p})^{ss}` at every closed point. In the fibre identity replace θ(𝔭) by Π(ρ(𝔭)^∨|G_{ℚ_p}) only at allowable points or with a supplied isomorphism; the separate nonzero canonical map follows by taking θ=Π_{p,Σ}^m (Emerton Lemma 6.3.3). Coadmissibility is Emerton’s notion for smooth representations of `G_{Σ_0}` over the complete local ring `T_{ρ̄,Σ}` (Appendix C); it is not the Schneider–Teitelbaum notion for locally analytic representations.
+θ must satisfy Assumption 6.3.1 (fibres `Π(ρ(𝔭)^∨|G_{ℚ_p})` at allowable points); then `θ(𝔭)^{ss} ≅ Π(ρ(𝔭)^∨|G_{ℚ_p})^{ss}` at every closed point. In the fibre identity replace θ(𝔭) by `Π(ρ(𝔭)^∨|G_{ℚ_p})` only at allowable points or with a supplied isomorphism; the separate nonzero canonical map follows by taking `θ=Π_{p,Σ}^m` (Emerton Lemma 6.3.3). Coadmissibility is Emerton’s notion for smooth representations of `G_{Σ_0}` over the complete local ring `T_{ρ̄,Σ}` (Appendix C); it is not the Schneider–Teitelbaum notion for locally analytic representations.
 
 The construction has the following API:
 
@@ -1612,7 +1612,7 @@ The construction has the following API:
 
 **Checks.**
 
-- For arbitrary θ, the closed fibre formula retains θ(𝔭); equality of semisimplifications is not an isomorphism. At an allowable point the supplied isomorphism with Π(ρ(𝔭)^∨|G_{ℚ_p}) permits substitution.
+- For arbitrary θ, the closed fibre formula retains θ(𝔭); equality of semisimplifications is not an isomorphism. At an allowable point the supplied isomorphism with `Π(ρ(𝔭)^∨|G_{ℚ_p})` permits substitution.
 
 - For every closed point 𝔭 of `Spec T_{ρ̄,Σ}[1/p]`, `X(Π_{p,Σ}^m)[𝔭] ⊗ E ≠ 0`.
 - If `Ĥ^1_{O,ρ̄,Σ}` were replaced by 0, `X(θ) = 0` and ev is the zero map; the definition is additive in the target.
@@ -1665,7 +1665,7 @@ A proof proceeds as follows.
 
 1. Use the evaluation criterion of Theorem 6.4.9: faithfulness of a coadmissible Y and mod-ϖ m-torsion injectivity of `ev_Y` imply `ev_Y` is an isomorphism and `Y = X(θ)_{ctf}`. Density of allowable fibres supplies surjectivity (Theorem 6.4.7). The tensor lemmas are used with nonzero `ρ^m_Σ ⊗ θ`; C.52 additionally requires the composite embedding to be injective with saturated image. The zero tensor factor and a non-injective composite do not satisfy these hypotheses.
 2. For `End(ρ̄_p) = k`, Theorem 6.4.16 reduces injectivity to the maps out of Π̄(ρ̄_p^∨) using Lemma 6.4.15. An irreducible socle alone does not prove every nonzero map injective: the Serre-weight upper bound and genericity in Theorem 5.7.7 exclude the possible quotient images, as in the proof on p. 88. These are explicit inputs of §2.4.
-3. Distinct characters (Theorem 6.4.20, §6.5): at allowable points with `κ(𝔭) = E`, ρ(𝔭)° `⊗` Π(ρ(𝔭)^∨|G_{ℚ_p})° `≅ F_{Σ_0}(M(𝔭)_O)` (Proposition 6.5.2), built into a deformation θ of Π̄(ρ̄_p^∨) by gluing over allowable ideals (Definitions 6.4.4, 6.5.6; Propositions 6.5.11, 6.5.13); conclude Conjecture 6.1.9.
+3. Distinct characters (Theorem 6.4.20, §6.5): at allowable points with `κ(𝔭) = E`, `ρ(𝔭)° ⊗ Π(ρ(𝔭)^∨|G_{ℚ_p})° ≅ F_{Σ_0}(M(𝔭)_O)` (Proposition 6.5.2), built into a deformation θ of Π̄(ρ̄_p^∨) by gluing over allowable ideals (Definitions 6.4.4, 6.5.6; Propositions 6.5.11, 6.5.13); conclude Conjecture 6.1.9.
 4. Corollary 6.4.13 identifies `X(θ)_{ctf}` with `Π_{Σ_0}^m` under non-scalarity. Remark 6.1.11 identifies θ with `Π_{p,Σ}^m` only when the deformation functor is representable, in particular in the scalar-endomorphism case. For split distinct characters retain θ unless an identification with the canonical deformation is supplied.
 5. After §1.0’s transport, Nakamura’s form is the same statement with `Π_{Σ_0}^m(R_Σ)` written as the contragredient of the maximal torsion-free quotient of `⊗ π̃^m_ℓ` (NAK Theorem 2.2).
 
@@ -1805,7 +1805,7 @@ Nakamura’s Corollary 2.5 and Corollary 2.7 with the same hypotheses as
 (1)–(2). Applying κ* on all GL₂ factors gives the canonical statements
 above; Kato and AutomorphicCongruences use the displayed source export.
 
-Nakamura’s hypotheses (a)–(c), resp. (a)′–(b)′–(c); `End(ρ̄_p) = k` makes `Def(π̄_p)` representable and `Π_{p,Σ}^m` the pullback of the universal deformation. The duals are continuous T-linear duals; the coadmissible module is Π_{Σ_0}^m and its smooth co-Whittaker dual factor is W_{Σ_0}^m, as in §4.1 and Nakamura Appendix B.2.4.
+Nakamura’s hypotheses (a)–(c), resp. (a)′–(b)′–(c); `End(ρ̄_p) = k` makes `Def(π̄_p)` representable and `Π_{p,Σ}^m` the pullback of the universal deformation. The duals are continuous T-linear duals; the coadmissible module is `Π_{Σ_0}^m` and its smooth co-Whittaker dual factor is `W_{Σ_0}^m`, as in §4.1 and Nakamura Appendix B.2.4.
 
 A proof proceeds as follows.
 
@@ -1822,8 +1822,8 @@ A proof proceeds as follows.
 
 NAK, Corollary 2.5, Lemma 2.6, p. 25; Corollary 2.7, Corollary 2.8 and its proof, p. 26: The dual local–global isomorphism for completed Borel–Moore homology, the computation of its endomorphisms as `T_{ρ̄,Σ}` (so the isomorphism is unique up to units), and its description through Paškūnas’s projective envelope P̃^std under the stronger hypotheses.
 
-In these modular evaluation and factorization theorems θ, Π_{p,Σ}^m and
-Π_{Σ_0}^m are the κ-pullbacks of the source families constructed in §§0, 4.1.
+In these modular evaluation and factorization theorems θ, `Π_{p,Σ}^m` and
+`Π_{Σ_0}^m` are the κ-pullbacks of the source families constructed in §§0, 4.1.
 The same transport is applied to both arguments of Hom and to its evaluation map,
 including compact duals. For example X^can(κ*θ)=κ*_(Σ₀)X^Em(θ), since the
 p-factor Hom is unchanged after transporting both actions. Source proofs involving
@@ -2530,7 +2530,7 @@ B_Em(U)_(l.alg) ≅ Sym^(A−B−1)E² ⊗ det^(B+1) ⊗ π_p^{gen,Em}(U).
 ```
 
 Indeed U(1) has weights B+1<A+1, and
-π_p^gen(U(1))=π_p^{gen,Em}(U). The standard export is the one used by
+`π_p^gen(U(1))=π_p^{gen,Em}(U)`. The standard export is the one used by
 PadicLocalLanglandsForGL2Qp §§4.2(v), 4.5 for Kisin’s Hypothesis (1.2.6).
 The source export is retained for explicitly MF-normalized consumers;
 both normalizations are supplied. EM11 Theorem 3.3.22, pp.27–28, has exponent B+1;
