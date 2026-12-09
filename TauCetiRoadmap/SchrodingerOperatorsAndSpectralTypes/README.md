@@ -1871,7 +1871,7 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
   `TauCeti.ProjValMeasure.integral` in `.../ProjValMeasure/Integral.lean`. The diagonal measures are
   finite and carried as data tied to the projections by `inner_proj`.
 - `LinearPMap.IsRelativelyBounded` (`‖Vx‖ ≤ a‖x‖ + b‖Ax‖`, with `dom A ≤ dom V`) in
-  `TauCeti/Analysis/Normed/Operator/LinearPMap/RelativeBound.lean`;
+  `TauCeti/Analysis/Normed/Operator/LinearPMap/Relative/Bound.lean`;
   `IsSelfAdjoint.add_of_isRelativelyBounded` (self-adjoint `A`, symmetric `V`, `b < 1`) in
   `TauCeti/Analysis/InnerProductSpace/LinearPMap/KatoRellich.lean`; `IsSelfAdjoint.isFormalAdjoint`
   in `.../LinearPMap/SelfAdjoint.lean`; `LinearPMap.isSelfAdjoint_perturb_bounded` in
@@ -1922,7 +1922,7 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
   `TauCeti/Geometry/Manifold/Riemannian/Hyperbolic/UpperHalfSpace/Basic.lean` (for `E = ℝ` it is `ℍ`
   with `(dx² + dy²)/y²`); the restricted metric on an open submanifold,
   `TauCeti.Manifold.instRiemannianBundleOpen` in
-  `TauCeti/Geometry/Manifold/Riemannian/Restriction.lean`. These carry the cusp ends of 3.10.
+  `TauCeti/Geometry/Manifold/Riemannian/Restriction/Basic.lean`. These carry the cusp ends of 3.10.
 - `LinearPMap.resolvent` (`(λI − A)⁻¹` on the resolvent set, an unspecified `Classical.choose` value
   off it), `LinearPMap.resolvent_eq_of_isResolventAt` (any exhibited two-sided inverse of `λ − A` is
   the resolvent) and the resolvent identity `LinearPMap.resolvent_sub_resolvent`,
