@@ -4162,7 +4162,7 @@ for a proper smooth formal scheme each torsion summand `ℤ_p/p^a` of `H^i(RΓ_�
   §AI.1.3 adds diagonal presentations over valuation rings and §AI.6.7 adds normalized
   valuation length; neither defines another Fitting ideal.
 - **Integral perfectoid rings.** `TauCeti.Perfectoid.IsIntegralPerfectoid p A`, in
-  `TauCeti.RingTheory.Perfectoid.Integral`, is the predicate of BMS1 Definition 3.5: some `π`
+  `TauCeti.RingTheory.Perfectoid.Integral.Basic`, is the predicate of BMS1 Definition 3.5: some `π`
   with `π^p ∣ p` makes `A` `π`-adically complete and separated, Frobenius is surjective on
   `A/p`, and the kernel of Mathlib's `WittVector.fontaineTheta` is principal. The same module
   proves `IsIntegralPerfectoid.isAdicComplete_span_natCast` (`A` is `p`-adically complete),

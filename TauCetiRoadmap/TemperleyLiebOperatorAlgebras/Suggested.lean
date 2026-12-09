@@ -222,12 +222,11 @@ instance cubicFactor_isFactorSet (N : ℕ) : IsFactorSet (cubicFactor N) := by
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     simp only [Pi.add_apply]
     split_ifs <;> ring
-  refine ⟨fun g h j ↦ ?_, fun g ↦ ?_, fun g ↦ ?_⟩
+  refine { cocycle := fun g h j ↦ ?_, one_left := fun g ↦ ?_ }
   · simp only [cubicFactor, toAdd_mul, ← hadd]
     congr 1
     rw [hleft, hright]
     ring
-  · simp [cubicFactor, chainForm, cubeRootPow]
   · simp [cubicFactor, chainForm, cubeRootPow]
 
 /-- **The cubic quantum torus** `G_N`: Tau Ceti's twisted monoid algebra of `(ZMod 3)^N` for the

@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.RingTheory.CohenMacaulay.Basic
-import TauCeti.RingTheory.Ideal.AffineBlowup
+import TauCeti.RingTheory.Ideal.AffineBlowup.Basic
 
 /-!
 # Kawasaki's Cohen–Macaulay blowing-ups: headline target signatures

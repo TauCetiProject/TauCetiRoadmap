@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.NumberTheory.NumberField.AdeleRing
 import Completed.NumberFieldArithmetic.Suggested
 
 /-!

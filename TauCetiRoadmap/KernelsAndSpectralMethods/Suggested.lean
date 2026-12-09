@@ -9,7 +9,7 @@ public import TauCeti.Analysis.InnerProductSpace.CourantFischer
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Procrustes
 public import TauCeti.Analysis.Matrix.HoffmanWielandt
 public import TauCeti.Analysis.Normed.Module.CoveringNumber
-public import TauCeti.Probability.McDiarmid
+public import TauCeti.Probability.McDiarmid.Basic
 public import TauCeti.Probability.Moments.Covariance
 public import TauCeti.Probability.Process.EmpiricalMeasure
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein

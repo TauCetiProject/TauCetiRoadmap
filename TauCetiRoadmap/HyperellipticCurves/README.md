@@ -899,8 +899,8 @@ The API includes:
 Over the fraction field `K` of a Dedekind domain `O`: define `IsGlobalMinimal O W` as minimality
 (3.2) over `Localization.AtPrime v.asIdeal` at every height-one prime `v`, the shape of Tau Ceti's
 `WeierstrassCurve.IsGlobalMinimal` (the localisation instances are Tau Ceti's
-`TauCeti/RingTheory/Localization/AtPrime.lean` and
-`TauCeti/RingTheory/DedekindDomain/LocalizationAtPrime.lean`), and prove it implies integrality
+`TauCeti/RingTheory/Localization/AtPrime/FractionRing.lean` and
+`TauCeti/RingTheory/DedekindDomain/Localization/AtPrime.lean`), and prove it implies integrality
 over `O`. Define
 the **minimal discriminant ideal** `∏_v 𝔭_v^{v(Δ_min,v)}` and the **defect ideal**
 `𝔍_W = ∏_v 𝔭_v^{m_v}` of an integral model, with the identity

@@ -1148,7 +1148,7 @@ Graph gluing is native. For even nondegenerate S and T, the discriminant form of
 is `TauCeti.IntegralLattice.discriminantQuadraticModule` (Discriminant/Quadratic.lean).
 An isometry γ from it to the negative of the discriminant form of T is a
 `TauCeti.FiniteQuadraticModule.Isometry` into `TauCeti.FiniteQuadraticModule.neg`
-(TauCeti/LinearAlgebra/FiniteBilinearModule/Quadratic.lean), that is, a ℤ-linear
+(TauCeti/LinearAlgebra/FiniteBilinearModule/Quadratic/Basic.lean), that is, a ℤ-linear
 equivalence A_S→A_T with q_T(γa)=−q_S(a). Overlattice/Graph.lean supplies three
 declarations for such a γ:
 

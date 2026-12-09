@@ -285,7 +285,7 @@ theorem uniformDistribution_mod_one_tfae (u : ℕ → ℝ) :
         Tendsto (fun n : ℕ => (((Finset.range (n + 1)).filter
           (fun i => Int.fract (u i) ∈ Set.Ico a b)).card : ℝ) / (n + 1)) atTop (𝓝 (b - a)),
       ∀ k : ℤ, k ≠ 0 → Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℂ)⁻¹ *
-        ∑ i ∈ Finset.range (n + 1), fourier k (u i : UnitAddCircle)) atTop (𝓝 0)] := by
+        ∑ i ∈ Finset.range (n + 1), AddCircle.fourier k (u i : UnitAddCircle)) atTop (𝓝 0)] := by
   sorry
 
 /-! ### §2.5a Single-scale Weyl sums of polynomial phases -/
@@ -314,7 +314,7 @@ theorem vinogradov_lemma : ∃ C : ℝ, 0 < C ∧ ∀ (α : UnitAddCircle) (ε �
 /-- A large linear Weyl sum forces a small frequency (README §2.5a). -/
 theorem weyl_sum_linear_inverse (N : ℕ) (δ : ℝ) (α β : UnitAddCircle) (hN : 0 < N)
     (hδ : 0 < δ)
-    (hsum : δ * N ≤ ‖∑ n ∈ Finset.range N, fourier 1 (n • α + β)‖) :
+    (hsum : δ * N ≤ ‖∑ n ∈ Finset.range N, AddCircle.fourier 1 (n • α + β)‖) :
     ‖α‖ ≤ 1 / (2 * δ * N) := by
   sorry
 
@@ -324,7 +324,7 @@ coefficient within `C δ^(-C) / N ^ s` of an integer (README §2.5a; Tao, Higher
 analysis, Exercise 1.1.21). -/
 theorem weyl_sum_leading_coefficient_inverse (s : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (δ : ℝ) (α : ℕ → UnitAddCircle), 0 < N → 0 < δ →
-      δ * N ≤ ‖∑ n ∈ Finset.range N, fourier 1 (circlePolynomial s α n)‖ →
+      δ * N ≤ ‖∑ n ∈ Finset.range N, AddCircle.fourier 1 (circlePolynomial s α n)‖ →
       ∃ q : ℕ, 0 < q ∧ (q : ℝ) ≤ C * δ ^ (-C) ∧
         ‖q • α s‖ ≤ C * δ ^ (-C) / (N : ℝ) ^ s := by
   sorry
@@ -334,7 +334,7 @@ controls every non-constant coefficient at its own scale (README §2.5a; Tao, Hi
 Fourier analysis, Lemma 1.1.16). -/
 theorem weyl_sum_coefficients_inverse (s : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (δ : ℝ) (α : ℕ → UnitAddCircle), 0 < N → 0 < δ →
-      δ * N ≤ ‖∑ n ∈ Finset.range N, fourier 1 (circlePolynomial s α n)‖ →
+      δ * N ≤ ‖∑ n ∈ Finset.range N, AddCircle.fourier 1 (circlePolynomial s α n)‖ →
       ∃ q : ℕ, 0 < q ∧ (q : ℝ) ≤ C * δ ^ (-C) ∧
         ∀ j ∈ Finset.Icc 1 s, ‖q • α j‖ ≤ C * δ ^ (-C) / (N : ℝ) ^ j := by
   sorry

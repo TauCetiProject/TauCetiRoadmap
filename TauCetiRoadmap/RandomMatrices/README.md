@@ -1445,10 +1445,10 @@ Owned elsewhere and consumed here:
   `P.prod ν`.
 - Scalar concentration: Bernstein's two-sided inequality
   `ProbabilityTheory.iIndepFun.measureReal_abs_sum_ge_le_of_abs_le`
-  (`TauCeti/Probability/Moments/Bernstein.lean`) and McDiarmid's inequality for a product of
+  (`TauCeti/Probability/Moments/Bernstein/Basic.lean`) and McDiarmid's inequality for a product of
   identical coordinate laws, `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences`, with
-  variance proxy `∑ cᵢ²/4` (`TauCeti/Probability/McDiarmid.lean`).
-- Spectral measures (`TauCeti/Analysis/Matrix/SpectralMeasure.lean`): `Matrix.spectralMeasure A hA`,
+  variance proxy `∑ cᵢ²/4` (`TauCeti/Probability/McDiarmid/Basic.lean`).
+- Spectral measures (`TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean`): `Matrix.spectralMeasure A hA`,
   the probability measure `L_A` of a Hermitian matrix with nonempty index type, with
   `measurable_spectralMeasure`, `integral_spectralMeasure_eq_sum_eigenvalues₀`, the moments
   `Matrix.integral_pow_spectralMeasure`, the resolvent transform
@@ -1511,7 +1511,7 @@ Owned elsewhere and consumed here:
   `marchenkoPastur_eq_withDensity`, `marchenkoPastur_singleton_zero`,
   `ae_eq_zero_or_mem_Icc_marchenkoPastur`, `integral_pow_succ_marchenkoPastur`,
   `integral_id_marchenkoPastur` and `integral_sq_marchenkoPastur`.
-- Wigner matrices (`TauCeti/Probability/RandomMatrix/Wigner.lean`): `TauCeti.StrictUpper`,
+- Wigner matrices (`TauCeti/Probability/RandomMatrix/Wigner/Basic.lean`): `TauCeti.StrictUpper`,
   `TauCeti.wignerMatrix` and `TauCeti.wignerMatrix_isHermitian`, with `measurable_wignerMatrix`,
   `submatrix_castLE_wignerMatrix`, `indepFun_wignerMatrix_column` and
   `identDistrib_wignerMatrix`.

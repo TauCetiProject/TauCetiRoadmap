@@ -1165,7 +1165,7 @@ different geometric targets and are outside this roadmap.
 ### From Tau Ceti
 
 - `CovariantDerivative.scalarCurvature`
-  (`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar.lean`):
+  (`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Curvature/Scalar/Basic.lean`):
   the metric trace of the Ricci tensor, equal to `n(n−1)κ` for constant curvature κ.
 - The instance `CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`
   (`.../LeviCivita/Regularity.lean`): the Levi-Civita connection of a smooth metric
