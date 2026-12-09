@@ -1,5 +1,6 @@
 import Mathlib
-import TauCeti.Analysis.Fredholm.NormalForm
+import TauCeti.Analysis.Fredholm.NormalForm.Basic
+import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 
@@ -122,12 +123,13 @@ theorem apply_projectionOntoL_apply_of_comp_comp_eq {S : F →L[𝕜] E} (hS : T
 chosen generalized inverse `S`; it does not depend on the choice. -/
 def coreEquiv (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E} (hC : T.ker.IsTopCompl C) :
     C ≃L[𝕜] T.range :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     ((T ∘L C.subtypeL).codRestrict T.range fun c ↦ ⟨c, rfl⟩)
     (C.projectionOntoL T.ker hC.symm ∘L Classical.choose hT ∘L T.range.subtypeL)
-    (fun c ↦ projectionOntoL_apply_apply_of_comp_comp_eq (Classical.choose_spec hT) hC c)
-    (fun y ↦ Subtype.ext
+    (ContinuousLinearMap.ext fun y ↦ Subtype.ext
       (apply_projectionOntoL_apply_of_comp_comp_eq (Classical.choose_spec hT) hC y.2))
+    (ContinuousLinearMap.ext fun c ↦
+      projectionOntoL_apply_apply_of_comp_comp_eq (Classical.choose_spec hT) hC c)
 
 /-- 1.3 The core isomorphism is `T` on the complement. -/
 theorem coe_coreEquiv_apply (hT : T.HasGeneralizedInverse) {C : Submodule 𝕜 E}
@@ -182,9 +184,11 @@ section RCLikeLinear
 variable {𝕜 : Type*} [RCLike 𝕜]
   {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- 1.4 Operators of finite rank have a generalized inverse. -/
+/-- 1.4 Operators of finite rank have a generalized inverse: Tau Ceti's
+`ContinuousLinearMap.exists_comp_comp_eq_self`. -/
 theorem hasGeneralizedInverse_of_finiteDimensional_range (T : E →L[𝕜] F)
-    [FiniteDimensional 𝕜 T.range] : T.HasGeneralizedInverse := sorry
+    [FiniteDimensional 𝕜 T.range] : T.HasGeneralizedInverse :=
+  T.exists_comp_comp_eq_self
 
 /-- 1.4 Operators with finite-dimensional source have a generalized inverse. -/
 theorem hasGeneralizedInverse_of_finiteDimensional_domain [FiniteDimensional 𝕜 E]

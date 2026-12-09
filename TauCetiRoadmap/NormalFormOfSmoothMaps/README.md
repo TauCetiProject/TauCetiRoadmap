@@ -35,9 +35,10 @@ special cases, with their statements unchanged:
 - Tau Ceti's Lyapunov–Schmidt normal form of Fredholm maps, which its Sard–Smale theorem and the
   HeegaardFloer roadmap consume.
 
-The chart statements of the finite-dimensional submersion and constant rank theorems in the
-LieGroupoidsPoisson and AbelianSchemesAndArithmeticModuliPartII roadmaps follow from the theorems
-here after a linear change of coordinates; those roadmaps keep their own statements and routes.
+Tau Ceti already has the submersion theorem between finite-dimensional manifolds and the constant
+rank theorem for maps out of a finite-dimensional manifold, and for analytic maps into one. The
+submersion and constant rank theorems here are their extensions to Banach manifolds, with a
+derivative of finite rank in the constant rank case.
 
 Layer 1 is the linear theory of generalized inverses. Layer 2 proves the normal form on
 Banach spaces, first one-sided (a Lyapunov–Schmidt chart of the source) and then two-sided.
@@ -155,8 +156,9 @@ Source: [DR, §2.1 (the case `P = {0}` of Definition 2.1), Corollary 2.6, Remark
 
 *Route.* Let `S` be a generalized inverse.
 
-- `S T` is a continuous idempotent with kernel `ker T`: if `S T x = 0` then
-  `T x = T S T x = 0`. So its range is a closed complement of `ker T`.
+- `S T` is a continuous idempotent (Tau Ceti
+  `ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self`) with kernel `ker T`: if
+  `S T x = 0` then `T x = T S T x = 0`. So its range is a closed complement of `ker T`.
 - `T S` is a continuous idempotent with range `range T`, since `T x = (T S)(T x)`. So its kernel
   is a closed complement of `range T`.
 - For strictness, the inverse of `T` on its range is `y ↦ S y` modulo `ker T`, which is
@@ -239,7 +241,8 @@ algebra with the idempotents of 1.2.
   is a generalized inverse of `T`. Mathlib's `FredholmPackage.isQuasiInverse` says less: that it
   inverts `T` up to maps of finite rank.
 - `hasGeneralizedInverse_of_finiteDimensional_range` (`RCLike 𝕜`): operators of finite rank have a
-  generalized inverse.
+  generalized inverse. This is Tau Ceti's `ContinuousLinearMap.exists_comp_comp_eq_self`, read
+  through the predicate of 1.1, and is proved in place.
 - `hasGeneralizedInverse_of_finiteDimensional_domain` and
   `hasGeneralizedInverse_of_finiteDimensional_codomain` (`RCLike 𝕜`): the same for a
   finite-dimensional source or target.
@@ -254,14 +257,8 @@ Source: [DR, Definition 2.9 and the remark after it] for Fredholm operators, [DR
 `IsFredholm`, apply
 `hasGeneralizedInverse_iff` (1.2) to the fields `isStrictMap` and `closedComplemented_ker` of
 Mathlib's `IsFredholm` and to `IsFredholm.closedComplemented_range`. Strictness is needed here,
-because `E` and `F` are not assumed complete (Check of 1.2). For finite rank:
-
-- the range is finite-dimensional, hence complemented (Mathlib
-  `Submodule.ClosedComplemented.of_finiteDimensional`);
-- the kernel is closed of finite codimension, hence complemented (Mathlib
-  `ContinuousLinearMap.ker_closedComplemented_of_finiteDimensional_range`);
-- strictness holds because the induced map from the finite-dimensional Hausdorff quotient by the
-  kernel onto the range is a linear bijection of finite-dimensional spaces.
+because `E` and `F` are not assumed complete (Check of 1.2). Finite rank is Tau Ceti's lemma,
+and the finite-dimensional source and target are cases of it.
 
 In the Hilbert case the orthogonal complements of `T.ker` and of a closed `T.range` are closed
 complements (Mathlib `Submodule.HasOrthogonalProjection`), and 1.2 applies.
@@ -436,8 +433,9 @@ Package `κ` and `ρ` with Tau Ceti's `TauCeti.PartialDiffeomorph.ofOpenPartialH
 
 ### 2.4 The Fredholm normal form as a special case
 
-**Theorem** (refactor of `TauCeti.Analysis.Fredholm.NormalForm`). Re-prove every theorem of that
-file from 2.2, keeping its statements unchanged. Redefine
+**Theorem** (refactor of `TauCeti.Analysis.Fredholm.NormalForm.Basic`). Re-prove every theorem
+of that file from 2.2, keeping its statements unchanged, so that the files built on it
+(`NormalForm.Equivariant`, `NormalForm.Determinant` and `SardSmale`) are untouched. Redefine
 `ContinuousLinearMap.FredholmPackage.normalFormOpenPartialHomeomorph` as
 `lyapunovSchmidtChart` for the complements the package fixes (`C = decDom.X₁` of the kernel
 `decDom.X₀`, and `Q = decCodom.X₀` of the range `decCodom.X₁`), followed by the affine
@@ -641,6 +639,12 @@ for `C^r` with `r ≥ 2`.
   `ContMDiffOn.isSubmersionAtOfComplement_iff`: `F` is isomorphic to `ker (mfderiv I J f x)`.
 - `ContMDiff.isSubmersionOfComplement_iff`: the global form.
 
+With a finite-dimensional source, the submersion theorem is Tau Ceti's
+`ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv`, with
+`TauCeti.isSubmersionAt_iff_split_mfderiv` and, on model spaces,
+`ContDiffOn.isSubmersionAt_of_surjective_fderiv`. 4.2 drops the finite-dimensional source, and
+the finite-dimensional target outside the `_surjective_` forms.
+
 Source: [DR, Proposition 3.3(1)], [AMR, §2.5], [La, Chapter II]. For comparison,
 [Gl, Theorem A] allows a locally convex domain, but for a Banach target it asks for `C^r` with
 `r ≥ 2`.
@@ -699,6 +703,15 @@ adds that this linear map has a generalized inverse. The addition is needed for
   a subimmersion at `x`.
 - `ContMDiffOn.isSubimmersionAt_iff_eventually_rank_eq`: at a point of finite rank, being a
   subimmersion is local constancy of the rank.
+
+Tau Ceti has the constant rank theorem in two cases: for `C^n` maps out of a finite-dimensional
+manifold over `ℝ` or `ℂ` (`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp`), and
+for analytic maps into a finite-dimensional manifold over a complete field of characteristic zero
+(`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega`). Both give charts in
+which `f` is its derivative at `x`. Over `ℝ` and `ℂ`, 4.3 extends them to Banach manifolds on both
+sides, for a derivative of finite rank. The rank is `Module.rank` rather than Tau Ceti's
+`TauCeti.mfderivRank`. The latter is a `finrank`, which is also `0` when the range is
+infinite-dimensional, so it cannot express the hypothesis at rank `0`.
 
 Source: [DR, the paragraph after Definition 3.2, Proposition 3.3(3) and its proof]. For
 comparison, [Gl, Theorem F] is the constant rank theorem for a locally convex domain and a
@@ -848,6 +861,16 @@ Layers 2–4. Tau Ceti's `TauCeti.IsSliceChart` and `TauCeti.isSliceChart_iff`; 
 
 Already in the libraries, and therefore not targets:
 
+- Tau Ceti's continuous pseudo-inverses of operators of finite rank,
+  `ContinuousLinearMap.exists_comp_comp_eq_self`, restated in 1.4.
+- Tau Ceti's finite-dimensional submersion theorem (`TauCeti.IsDiffSubmersionAt`,
+  `TauCeti.submersion_iff_split_mfderiv`), its constant rank theorems on manifolds
+  (`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp` and its analytic form
+  `ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega`) and the level
+  manifolds of constant-rank maps (`TauCeti.constantRankFiberChartedSpace`). They come from
+  LieGroupoidsPoisson G0.1 and AdicSpacesPartV §6.1. 4.2 and 4.3 extend the first two to Banach
+  manifolds; 5.1 builds no level manifolds.
+
 - Mathlib's definitions of immersions and submersions, and the forward directions:
   - an immersion has split derivative (`Manifold.IsImmersionAt.isDiffImmersionAt`, and Tau Ceti's
     `ContMDiffOn.isImmersionAt_iff_injective_mfderiv`);
@@ -871,6 +894,18 @@ Already in the libraries, and therefore not targets:
   set by a transverse regular level set or by a second slice-charted set. 5.2 takes the preimage
   of a slice-charted set under a map between manifolds and is derived from the relative normal
   form instead.
+- Tau Ceti's results on top of its Fredholm normal form: the reduction is equivariant for linear
+  symmetries that preserve the splittings of the Fredholm package
+  (`ContinuousLinearMap.FredholmPackage.eventually_obstructionMap_prodMap`), and it preserves
+  Jacobian signs up to one sign
+  (`ContinuousLinearMap.FredholmPackage.eventually_sign_det_fderiv_eq`). Their statements survive
+  2.4 unchanged. The equivariant normal form of [DR, §4] is not
+  treated here.
+- Tau Ceti's derivative of a reduced section,
+  `HasStrictFDerivAt.exists_hasStrictFDerivAt_schurComplement`: when the unknowns split into fast
+  and slow variables with an invertible fast block, the implicit function theorem solves the fast
+  equation and the reduced section has the Schur complement as derivative. 2.2 instead reduces
+  along the kernel and range of a derivative with a generalized inverse, by a chart.
 - Tau Ceti's finite-dimensional regular values (`TauCeti.IsRegularPoint`,
   `regularFiberChartedSpace`), its Fredholm level sets (`TauCeti.levelSetChartedSpace`), and the
   Sard–Smale theorem.
@@ -878,22 +913,14 @@ Already in the libraries, and therefore not targets:
 Rebuilt here on the normal form, with their statements kept (2.4, 4.1):
 
 - Tau Ceti's immersion theorems in `TauCeti/Geometry/Manifold/Immersion/Differential.lean`;
-- Tau Ceti's Fredholm normal form in `TauCeti/Analysis/Fredholm/NormalForm.lean`.
+- Tau Ceti's Fredholm normal form in `TauCeti/Analysis/Fredholm/NormalForm/Basic.lean`.
 
 Owned elsewhere:
 
-- **LieGroupoidsPoisson G0.1** owns `IsDiffSubmersionAt`, the finite-dimensional real comparison
-  `submersion_iff_split_mfderiv`, and the smooth finite-dimensional constant-rank theorem with its
-  immersed local image, fibre, restriction and universal-property APIs.
-- **AbelianSchemesAndArithmeticModuliPartII B2.10** owns the extension of these to `C^k` and
-  real-analytic maps.
-
-  Those roadmaps own their finite-dimensional statements and their routes, through an
-  invertible minor. 4.2 and 4.3 are the Banach statements: finite rank instead of finite
-  dimension, `1 ≤ n ≤ ω`, and the subimmersion predicate. The finite-dimensional real chart
-  statements of G0.1 and B2.10 are consequences of them after a linear change of coordinates,
-  which turns the subimmersion charts into the coordinates `(u, v) ↦ (u, 0)`. Their fibre and
-  universal-property APIs are not built here.
+- **LieGroupoidsPoisson G0.1** owns the embedded local image of a constant-rank map and the
+  smooth-subbundle API, and **AbelianSchemesAndArithmeticModuliPartII B2.10** the `C^k` and
+  real-analytic coordinates and fibre API of Betti fibres, with their route through an invertible
+  minor. None of them is built here.
 - **LieGroupoidsPoisson G5.2** owns the Banach split-regular-level theorem for `C^k` maps,
   `1 ≤ k ≤ ∞`, proved by the inverse function theorem on a complement of the kernel with the
   level as a `C^k` graph over the kernel, and the split Banach submanifold of admissible paths
@@ -906,10 +933,6 @@ Owned elsewhere:
   maps. This roadmap defines no transversality predicate and states 5.2 with slice charts.
 - **AlgebraicTopology §8.13** and **TangentialBordism** own the global finite-dimensional
   transversality theorems (parametric, relative, facewise). Their local step is a case of 5.2.
-- **AdicSpacesPartV §6.1** owns the analytic constant rank theorem for finite-dimensional
-  manifolds over complete fields of characteristic zero, with its own route through the analytic
-  inverse function theorem. Over `ℝ` and `ℂ` its chart statement is a consequence of the case
-  `n = ω` of 4.3 with finite-dimensional models.
 
 Not treated here:
 
@@ -940,7 +963,7 @@ Ceti's `IsSliceChart`.
     `FredholmPackage.quasiInverse`, `FredholmPackage.isQuasiInverse`,
     `LinearMap.index`;
   - `Topology.IsStrictMap`, `ContinuousLinearMap.isOpenMap`, `ContinuousLinearEquiv.ofBijective`,
-    `ContinuousLinearEquiv.equivOfInverse`;
+    `ContinuousLinearEquiv.ofContinuousLinearMap`;
   - `ContinuousLinearMap.codRestrict`, `ContinuousLinearMap.coprod`, `ContinuousLinearMap.prod`,
     `Submodule.IsTopCompl.isClosed`, `IsClosed.completeSpace_coe`;
   - `Submodule.HasOrthogonalProjection`, `Submodule.orthogonal`.
@@ -988,6 +1011,8 @@ Ceti's `IsSliceChart`.
   `obstructionSlice`, `apply_normalFormOpenPartialHomeomorph_symm`, and the `contDiffAt_*` and
   `hasStrictFDerivAt_*` lemmas of that file.
 - **Moore–Penrose inverse** (Check of 1.3): `LinearMap.moorePenroseInverse`.
+- **Pseudo-inverses:** `ContinuousLinearMap.exists_comp_comp_eq_self` (1.4),
+  `ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self` (1.2).
 
 ### From other roadmaps
 
