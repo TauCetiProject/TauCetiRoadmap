@@ -135,13 +135,14 @@ noncomputable def coherenceConstantSq (d : ℕ) : ℝ :=
 /-- The dimensionless constant `C_N(d) = √(C_N(d)²)`. -/
 noncomputable def coherenceConstant (d : ℕ) : ℝ := Real.sqrt (coherenceConstantSq d)
 
-/-- The asymptotic limit `C_N^∞ = √(π² / 3 - 2)`. -/
+/-- The asymptotic value `C_N^∞ = √(π² / 3 - 2)`: the limit of `C_N(d)` as the finite size `d`
+grows, attained by no chain (`coherenceConstantSq d < π² / 3 - 2` for `4 ≤ d`, 3.2). -/
 noncomputable def coherenceConstantInf : ℝ := Real.sqrt (Real.pi ^ 2 / 3 - 2)
 
 /-- The excess `C_N(d) - 1` of `C_N(d)` over `1`. -/
 noncomputable def geometricGap (d : ℕ) : ℝ := coherenceConstant d - 1
 
-/-- The asymptotic excess `δ_∞ = C_N^∞ - 1`. -/
+/-- The asymptotic excess `δ_∞ = C_N^∞ - 1`, a limiting value attained by no finite chain. -/
 noncomputable def deltaInf : ℝ := coherenceConstantInf - 1
 
 /-- `README.md`, Layer 3, `3.1` (sanity check of the definitions): saturation at `d = 2`. -/

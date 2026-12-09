@@ -63,6 +63,7 @@ Prove `0 < geometricGap 4` (`coherenceConstant 4 > 1`, corresponding to `C_N(4)�
 ### 3.3 Asymptotic limit and positive excess (`tendsto_coherenceConstant`, `deltaInf_pos`)
 
 Prove `Tendsto coherenceConstant atTop (𝓝 coherenceConstantInf)` (`C_N(d) → √(π² / 3 - 2)`) and `0 < deltaInf` (`√(π² / 3 - 2) - 1 > 0`).
+Here `atTop` means `d = N` finite and as large as one likes, never `d = ∞`: every chain is finite. `coherenceConstantInf` is not the constant of any chain, because by 3.2 `coherenceConstantSq d < π² / 3 - 2` strictly for every `4 ≤ d`. The chains approach the value but never reach it.
 *Proof sketch:* Direct asymptotic evaluation via `Real.sinc` (`Real.continuous_sinc`, `Real.pi_gt_three`).
 *Source:* `leanprover-community/physlib` (`PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainLimit.lean`, `tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`).
 
@@ -115,7 +116,7 @@ Prove `massConstantSq 2 = 0`, `massConstantSq 3 = 0`, `massConstantSq 4 = (94 - 
   - the maximal velocity `maxCurrent = |a t| λ₁(P_d)` grows from `φ |a t|` towards `2 |a t|`;
   - the excess `massConstantSq d` grows strictly (3.2) towards `π² / 3 − 3 ≈ 0.290` (3.3).
 
-  The limit is a limit of finite chains, not a chain at `d = ∞`.
+  Here `d = N` is finite and as large as one likes. The limiting values are approached but never reached, because `massConstantSq d < π² / 3 - 3` strictly (3.2); there is no chain at `d = ∞`.
 
 ### 5.3 Unified lattice gap (`latticeUnifiedGap_pos`, `latticeUnifiedGap_four_four`)
 
