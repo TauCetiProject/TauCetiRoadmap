@@ -4,10 +4,18 @@ import Mathlib
 # DAHA quantum invariants: native arithmetic foundations
 
 The actual DAHA presentation and polynomial action are supplied by
-DoubleAffineHeckeAlgebras. This file states the native determinant and stable
-specialization foundations. A complete spherical DAHA action, colored skein,
+DoubleAffineHeckeAlgebras. Primitive-column completion consumes Mathlib `IsCoprime.exists_SL2_col`.
+This file retains arithmetic checks of the column stabilizer and stable
+specialization uniqueness; these are not the roadmap's headline comparisons. A complete spherical DAHA action, colored skein,
 completed symmetric-function representation and equivariant Hilbert-scheme
 K-theory are constructions specified in README.md, not existing opaque carriers.
+Missing headline carriers are: the type-A torus comparison at t=q (spherical
+DAHA evaluation and colored RT torus formula); both Morton–Samuelson Theorem 7.4
+specializations (marked framed satellites, annular Q colors and stable/finite
+DAHA models); Samuelson Theorem 5.8 (the sign-module/Kauffman carrier); and
+Gorsky–Negut Theorem 1.1's tableau formula (virtual Hilbert/flag correspondences,
+equivariant K-theory and regularized tableau sums). These are named construction
+obligations, not the two arithmetic sanity checks below.
 The `sorry` goals are unproved specifications.
 -/
 
@@ -19,12 +27,6 @@ abbrev IntegralMatrix := Matrix (Fin 2) (Fin 2) ℤ
 
 /-- The first-column convention of Cherednik's torus slope. -/
 def firstColumn (M : IntegralMatrix) : ℤ × ℤ := (M 0 0, M 1 0)
-
-/-- Primitive slopes have determinant-one completions, including zero and
-negative coordinates. -/
-theorem primitive_completion (r s : ℤ) (h : IsCoprime r s) :
-    ∃ M : IntegralMatrix, Matrix.det M = 1 ∧ firstColumn M = (r, s) := by
-  sorry
 
 /-- All completions differ by a right upper-unipotent matrix. This supplies the
 stabilizer calculation needed for lift independence. -/
