@@ -17,7 +17,8 @@ the algebraically independent q and t.
 DoubleAffineHeckeAlgebras supplies the cyclic GL_N presentation, normalized
 Y operators, polynomial action and finite Hecke symmetrizer, but does not
 define the spherical corner. MacdonaldPolynomials supplies the stable monic
-P basis and principal evaluations, but does not own the q,t integral J form;
+P basis. DoubleAffineHeckeAlgebras §3.2 owns principal evaluation and
+stable Hall norms; neither supplier owns the q,t integral J form;
 SchurWeyl §§7.5–7.9 supplies the stable symmetric-function ring.
 Sections 1.1–1.2 construct the corner and q,t integral form here. Keep GL_N's determinant direction. Root type A_(N−1)
 and spherical sl₂ require separate lattice/central-character adapters;
@@ -42,7 +43,7 @@ GeometricTopology §§4.6,4.8.1,4.11 owns oriented HOMFLY polynomials,
 colored cabling and the torus-knot/satellite geometry. Consume
 `TauCeti.torusKnot` and its mirror/reversal declarations in
 TauCeti/KnotTheory/TorusKnot.lean, and `TauCeti.MarkovBraid.homfly`,
-`homfly_skein` and `TauCeti.KnotTheory.homflySpecialization` in
+`TauCeti.MarkovBraid.homfly_skein` and `TauCeti.KnotTheory.homflySpecialization` in
 TauCeti/KnotTheory/Homfly/. The uncolored closed torus formula remains
 GeometricTopology §4.11's theorem; the new targets below are colored RT,
 DAHA/skein and parameter/framing comparisons.
@@ -64,19 +65,22 @@ without a proved normalization/integrality theorem.
    marked satellite K_alg. For ℓ(λ)≤N the same stable invariant at u=t^N
    equals the monomial-normalized finite DAHA evaluation there.
 3. For Samuelson's zero-framed topological cable sequence and positive
-   integer color, the spherical/sign-module evaluation at t_Sam=−q_Sam²
+   integer color, the symmetrized standard-polynomial-module evaluation at
+   t_std=−q_Sam² (equivalently the sign module at t_sign=1)
    equals the colored Jones evaluation with Theorem 5.8's explicit unknot
    and square-root conventions (§2.3).
 4. For positive coprime n,m, the geometric matrix coefficient of §3.2 in
-   GN's normalization (39)–(40) equals the regularized standard-tableau sum
-   of Theorem 1.1. Explicitly, with χ_i=q^a′ t^(−l′),
+   the dual-tautological convention specified there equals the corrected
+   decreasing-tableau sum. The printed GN Theorem 1.1/(39)–(41) needs
+   the character/duality correction stated in §3.2. Explicitly, with χ_i=q^a′ t^(−l′),
    S(i)=⌊im/n⌋−⌊(i−1)m/n⌋, γ̃=(t−1)(q−1)/(q−t) and
    g̃_μ=∏_(x∈μ)(1−q^a t^(l+1))(1−q^(−a−1)t^(−l)), the sum is
    Σ_(μ⊢n) γ̃^n/g̃_μ Σ_(T∈SYT(μ))
-   [∏_i χ_i^S(i)(1−uχ_i)(qχ_i−t)]/[∏_(i<n)(1−qχ_(i+1)/(tχ_i))]
+   [∏_i χ_i^S(i)(1−u/χ_i)(qχ_i−t)]/[∏_(i<n)(1−qχ_(i+1)/(tχ_i))]
    ·∏_(i<j)[(χ_j−qχ_i)(tχ_j−χ_i)]/[(χ_j−χ_i)(tχ_j−qχ_i)].
-   Formal-residue regularization and cancellation precede box substitution;
-   zero denominators are not inverted. The correspondence interpretation
+   SYT here means labels decrease to the right and upward (GN §4.4);
+   χ₁ is the last box added. Prove that each displayed denominator is
+   nonzero over ℚ(q,t) for these tableaux before division. The correspondence interpretation
    uses the derived/virtual model of §3.1 or its explicit classical hypothesis.
 
 ## Layer 1: torus operators and normalized DAHA evaluation
@@ -111,7 +115,7 @@ operators and the SL₂-compatible finite projection; Gorsky–Neguț §2.4,
 Definition/Proposition 2.5 assembles the invariant. Its independence
 references [14],[61] are not treated as proofs printed there;
 Samuelson Definition 5.5 and Lemma 5.6. *Needs:*
-DoubleAffineHeckeAlgebras §§1.1–1.2, 2.2, 3.1; native integral matrices.
+DoubleAffineHeckeAlgebras §§1.1–1.2, 2.2, 3.1–3.2; native integral matrices.
 
 ### 1.2 Evaluation and polynomiality
 
@@ -152,7 +156,8 @@ Cherednik–Danilenko 1509.08351v3 Theorems 4.2–4.3 and 5.1
 assemble the link extension: 4.3 omits proof details and 5.1 has a sketch
 (§5.2), so the omitted extension arguments are explicit proof work here,
 not proofs claimed available at those locators.
-*Needs:* 1.1, supplied principal evaluation; the q,t integral form,
+*Needs:* 1.1; DoubleAffineHeckeAlgebras §3.2 principal/free-u evaluation
+and stable Hall norm; the q,t integral form,
 denominator and support proofs constructed here.
 
 ## Layer 2: stable type-A invariants and skein comparisons
@@ -184,7 +189,8 @@ representation and exact vertical renormalizations are 0905.2555v3
 Lemma 1.3, the discussion before Proposition 1.4 and Proposition 1.4.
 Construct the required central quotient and parameter inversions from these
 primary maps, not solely from GN's references.
-*Needs:* 1.1–1.2, SchurWeyl's stable ring and the supplied Macdonald basis.
+*Needs:* 1.1–1.2; SchurWeyl's stable ring, MacdonaldPolynomials' P basis
+and DoubleAffineHeckeAlgebras §3.2 evaluation/Hall norm for v(u).
 
 ### 2.2 Torus HOMFLY skein and the elliptic Hall algebra
 
@@ -262,6 +268,22 @@ Thus the removed exponents are explicitly computable valuations, not free
 unknot division where used. This compares source unreduced models; it does
 not assert general polynomiality or categorical realization.
 
+Construct the quantum Schur–Weyl/cabling bridge here. Consume
+TypeAHeckeAlgebras §1.2 split semisimplicity and Specht blocks, §1.7
+characters and §2.4's `TauCeti.TypeAHeckeAlgebra.jimbo` and
+`TauCeti.KnotTheory.jimboWeightedTrace`. For generic z, identify its
+normalized generator with z^(1/N) times the supplied checked braiding
+(Lin–Zheng (4.6)–(4.7)), retaining the fractional-power extension.
+Prove the commuting-action decomposition
+V^(⊗d) ≅ ⊕_(μ⊢d, ℓ(μ)≤N) S^μ ⊗ V_μ and the Hecke-image/quantum-group
+commutant identification (4.9)–(4.10). Choose a minimal primitive
+idempotent p_λ in the λ matrix block and prove im(p_λ) ≅ V_λ (4.11);
+a central block idempotent instead has Specht multiplicity.
+Prove naturality of the block crossings and full twist on these images
+(Lemmas 3.2–3.3), hence the cabling-projection trace rule (3.12)–(3.13).
+These are new comparison/projection targets; the generic quantum-group
+supplier does not supply this bridge.
+
 Own the missing colored RT input for torus knots. Let N≥2, r,s>0 coprime,
 λ_N=0, ℓ(λ)≤N−1, and b=Σ_(i=1)^(N−1)(λ_i−λ_(i+1))ω_i. For
 Q indeterminate, set z=Q^(−1/2), let V_λ be the supplied U_z(sl_N)
@@ -297,17 +319,26 @@ Theorem 5.1/Stevan (5.4) without details. Own that algebraic identification
 here, with the weight, q inversion and normalization just stated. A blanket
 all-root or all-knot coincidence is not an endpoint.
 
-For sl₂ separately construct Samuelson's spherical/sign-module and
-modified Kauffman-skein model, its cabling maps and evaluation. Prove
-Theorem 5.8 at `t_Sam=−q_Sam²`. His Remark 4.3 gives
-`q_Cher^(1/2)=q_Sam²`, `t_Cher^(1/2)=t_Sam`, color b=n−1 and
-unknot value `(-1)^(n−1)(q_Sam^(2n)−q_Sam^(-2n))/(q_Sam²−q_Sam^(-2))`.
-The square-root/sign and framing adapters are proof obligations; this
-specialization is not literally t=q in the supplier's GL_N notation.
+For sl₂ separately construct Samuelson's standard polynomial representation,
+its symmetrization and the right-module structure twisted by the
+anti-automorphism φ (Definition 5.7/Remark 5.2), and its modified
+Kauffman-skein/cabling comparison. Theorem 5.8 specializes this standard
+parameter to t_std=−q_Sam². Keep the sign-polynomial model separate:
+Theorem 4.9/Lemma 4.12 identify its Jones specialization at t_sign=1
+with the standard model via t_std=−q_Sam² t_sign^(−1).
+Thus the sign-module parameter in this endpoint is 1, not −q_Sam².
+Remark 4.3 gives q_Cher^(1/2)=q_Sam² and t_Cher^(1/2)=t_std for
+the standard convention, color b=n−1 and unknot value
+`(-1)^(n−1)(q_Sam^(2n)−q_Sam^(-2n))/(q_Sam²−q_Sam^(-2))`.
+Prove the square-root/sign, anti-automorphism and preferred-framing
+adapters; this specialization is not literally t=q in the GL_N supplier.
 
 *Needs:* 1.1–2.2; GeometricTopology §§4.6,4.8.1,4.11; the TauCeti
 TorusKnot/Homfly declarations above; GenericQuantumGroupTensorCategories
-§§1.1–1.2 for V_λ, quantum dimension, twist and the cabling projection;
+§§1.1–1.2 for V_λ, quantum dimension, braiding and twist;
+TypeAHeckeAlgebras §§1.2,1.7,2.4 for finite Hecke blocks, characters
+and Jimbo action/trace; the new quantum Schur–Weyl and cabling projection
+bridge above;
 DiagrammaticCoherence §§7–8 for framed closure/ribbon evaluation. The new
 closed colored RT formula, marked framing dictionary and DAHA evaluation
 identification are owned here. Lin–Zheng supplies the RT proof source;
@@ -375,22 +406,37 @@ new infrastructure; it is not a claim that all tools already exist.
 
 ### 3.2 Refined tableau formula and duality
 
-Construct the modified-Macdonald/plethystic adapter and the exterior
-tautological class `Λ(u)=Σ_i(-u)^i[Λ^i T]`. Prove the matrix-coefficient
-identity (39), including the change
-`P̃_(n,m)^λ(u,q,t)=(-q)^(-n|λ|)P_(n,m)^λ(u,q,t^(-1))` in (40).
-Derive the uncolored standard-Young-tableau sum of Theorem 1.1 and
-the colored matrix-coefficient algorithm from (37)–(41), checking
-diagram orientation, box weights and floors. Apparent poles in tableau
-terms require cancellation or a proved formal-residue regularization
-before substituting box weights; an identically zero denominator is not
-inverted. Compare the regularized sum with the ordered residue formula
-of §4.6 rather than declaring every displayed factor nonzero.
+Fix the modified-Macdonald/plethystic adapter and a tautological bundle T
+whose fixed-point characters in this convention are χ_x=q^a′ t^(−l′).
+Use the **dual** exterior class Λ_dual(u)=Σ_i(−u)^i[Λ^i(T^∨)];
+its restriction is exactly ∏_(x∈μ)(1−u/χ_x). Derive this restriction from
+the torus linearization; distinguish coordinate dilations, their pullback
+on functions and the dual-bundle character inversion. With the bilinear
+localized K-pairing, define the matrix coefficient of the correspondences
+of §3.1 against this class and prove its decreasing-tableau localization
+formula in headline 4. Prove generic denominator nonvanishing using the
+Young-diagram partial order and algebraic independence of q,t.
+GN §4.4 labels decrease right and up: the ordered line-bundle indices in
+(34)/(37) must be reversed relative to the order of box addition.
+
+The printed Theorem 1.1 and (39)/(41) use (1−uχ), not (1−u/χ).
+That printed formula, even with decreasing labels, fails the unknot
+comparison below. This roadmap therefore does not copy (39) as the DAHA
+matrix-coefficient identity. It owns the full duality/parameter dictionary:
+identify Λ_dual and the chosen geometric pairing with the DAHA evaluation
+vector v(u), deriving any contragredient/operator reversal and normalization
+rather than assuming that dualizing the bundle leaves the operator unchanged.
+Prove the resulting comparison with §2.1 and the parameter change
+P̃_(n,m)^λ(u,q,t)=(-q)^(-n|λ|)P_(n,m)^λ(u,q,t^(-1)) of (40) in the
+matched convention. The exterior-character calculation proves the displayed
+local factor; finite knot checks do not prove this general comparison.
+Sources are GN (24)/(30)/(34)/(37)–(41), the primary geometric action
+proofs of §3.1 and the supplier's free-u evaluation/Hall norm.
+
 Prove the reduced transposed-color duality of §4.5 with its monomial
-factor. The tableau and duality statements are the paper's theorem
-endpoints, while the ordinary-flag interpretation retains the conjectural
-dimension issue stated in §3.1; §2.5's earlier conjectural formulations
-are not themselves used as proof sources.
+factor in this same matched convention. The ordinary-flag interpretation
+retains §3.1's explicit conjectural dimension hypothesis; the chosen
+DG/virtual endpoint does not assume a classical flag identification.
 
 Parking/Dyck interpretations require separate shuffle/combinatorial
 theorems and q/t adapters. Gorsky–Neguț's §6 conjectures are not
@@ -409,8 +455,20 @@ bases; new modified normalization and tableaux/plethystic adapters.
   quantum dimension; a framing twist contributes the supplied twist scalar.
 - Reversing the order of two cabling maps is not assumed harmless.
   Trefoil and its (2,5)/(2,−5) cables provide Samuelson's framing checks.
-- Low-degree stable specializations and tableaux detect omitted central
-  rescalings and q/t inversions. Finite checks do not prove stabilization.
+- For N=2, λ=(1), (r,s)=(2,3), the closed zero-framed reduced RT sum
+  gives Q+Q³−Q⁴. This fixes the q inversion and twist convention.
+- For one cabling step (m,n)=(1,0) and λ=(1), A=B=−1 and
+  ev_H(s₁)=(vs)^(−1)ev_E(s₁).
+- Write P_nm for the corrected decreasing-tableau expression in headline 4.
+  With the dual exterior factor it obeys
+  P₂₁=−qP₁₁, P₃₁=q²P₁₁, P₂₃=−q^(−1)P₃₂ and
+  P₃₄=−q^(−1)P₄₃; P₂₃/P₁₁=−q(q+t^(−1)−u).
+  Keeping the printed (1−uχ) instead gives
+  P₂₁/P₁₁=q(uqt+t−q)/t, which depends on u for an unknot.
+  Ordinary increasing labels also kill terms already in degree two.
+  These are convention checks, not proofs of the general DAHA comparison.
+- Low-degree stable specializations detect omitted central rescalings and
+  q/t inversions. Finite checks do not prove stabilization.
 
 ## Native targets and ownership
 
@@ -420,10 +478,9 @@ completion consumes Mathlib's existing lemma.
 Complete spherical-action, skein, completed-representation and equivariant
 K-theory carriers are constructed by the stated layers; they are not
 presumed existing declarations at a library pin. All native `sorry` goals
-are specifications. No theorem proof or full geometric implementation is
-claimed by the roadmap.
+are unproved specifications.
 
-The hard open suppliers are DoubleAffineHeckeAlgebras and
+The spherical/evaluation constructions consume DoubleAffineHeckeAlgebras and
 GenericQuantumGroupTensorCategories. The Macdonald and affine-polynomial
 inputs arrive through the former's existing one-direction dependencies.
 GeometricTopology owns torus knots, satellites and uncolored polynomial
@@ -485,5 +542,6 @@ retain their separate owners and do not create reverse dependencies.
   superpolynomial theorem also numbered 2.1. Its all-root quantum-group
   coincidence is conjectural; the RT endpoint here is type-A torus knots.
 
-Authorship: **Jin-Cheng Guu, sol 6.1, and the textbooks/papers credited above**.
-Mathematical results retain their original authors' source credit.
+Authorship: **Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
+campaign**, followed by AI-assisted review repair. The textbooks and papers
+listed above are the mathematical sources; results retain their original authors' credit.

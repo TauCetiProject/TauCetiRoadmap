@@ -12,9 +12,11 @@ K-theory are constructions specified in README.md, not existing opaque carriers.
 Missing headline carriers are: the type-A torus comparison at t=q (spherical
 DAHA evaluation and colored RT torus formula); both Morton–Samuelson Theorem 7.4
 specializations (marked framed satellites, annular Q colors and stable/finite
-DAHA models); Samuelson Theorem 5.8 (the sign-module/Kauffman carrier); and
+DAHA models); Samuelson Theorem 5.8 (the symmetrized standard-polynomial/Kauffman carrier at t_std = -q²,
+with its separate sign-module adapter at t_sign = 1); and
 Gorsky–Negut Theorem 1.1's tableau formula (virtual Hilbert/flag correspondences,
-equivariant K-theory and regularized tableau sums). These are named construction
+equivariant K-theory, decreasing tableaux and the dual-tautological
+character/evaluation dictionary). These are named construction
 obligations, not the two arithmetic sanity checks below.
 The `sorry` goals are unproved specifications.
 -/
