@@ -202,7 +202,7 @@ For `w = b⁻¹a⁶b` in `F(a,b)`, cyclic reduction gives `a⁶`. Its shortest r
 
 ### Dependencies
 
-This layer consumes none. Library suppliers are the declarations specified above; no other roadmap is required.
+This layer consumes none. Library suppliers are the declarations specified below; no other roadmap is required.
 
 
 ## Layer 2: Stallings graphs and finitely generated free subgroups
@@ -650,7 +650,7 @@ The sentence `∃x ([x,a] = 1 ∧ x ≠ 1)` becomes the equation–inequation sy
 
 ### Dependencies
 
-This layer consumes Layer 1. Library suppliers are the declarations specified above; no other roadmap is required.
+This layer consumes Layer 1. Library suppliers are the declarations specified below; no other roadmap is required.
 
 ## Layer 4: Bass–Serre theory and relative splittings
 
@@ -978,7 +978,7 @@ For the HNN extension `⟨a,b,t | t⁻¹at=a⟩`, the associated subgroup is `�
 
 ### Dependencies
 
-This layer consumes Layers 1–2, including the shared graph inputs to Layer 2. Its direct external suppliers are the pinned declarations specified above.
+This layer consumes Layers 1–2, including the shared graph inputs to Layer 2. Its direct external suppliers are the pinned declarations specified below.
 
 ## Layer 5: Equations, radicals, and algebraic geometry over groups
 
@@ -1271,7 +1271,7 @@ Over `F(a,b)`, the system `x²=1` has the single solution `x=1` by torsion-freen
 
 ### Dependencies
 
-This layer consumes Layer 1, Layer 3. Library suppliers are the declarations specified above; no other roadmap is required.
+This layer consumes Layer 1, Layer 3. Library suppliers are the declarations specified below; no other roadmap is required.
 
 ## Layer 6: Surface groups and quadratic equations
 
@@ -1793,7 +1793,7 @@ The constrained equation `y²=a²` with `y∈⟨a⟩` has the unique solution `y
 
 ### Dependencies
 
-This layer consumes Layer 1, Layer 3, Layer 5. Library suppliers are the declarations specified above; no other roadmap is required.
+This layer consumes Layer 1, Layer 3, Layer 5. Library suppliers are the declarations specified below; no other roadmap is required.
 
 ## Layer 8: Fully residually free groups, limit groups, and ordinary NTQ towers
 
@@ -2257,7 +2257,7 @@ Embed `⟨a,b,t | [a,t]=1⟩` in `F(a,b)^{ℤ[t]}` by sending the stable letter 
 
 ### Dependencies
 
-This layer consumes Layers 2, 4 and 8, including their local graph and surface inputs. Its direct external suppliers are the pinned declarations specified above.
+This layer consumes Layers 2, 4 and 8, including their local graph and surface inputs. Its direct external suppliers are the pinned declarations specified below.
 
 ## Layer 10: JSJ structure and finite solution diagrams
 
@@ -2576,7 +2576,7 @@ Sources: [IFT] §5.6, Theorems 5–7 and their constructions, pp. 59–61; §5.3
 
 Define a cut equation by a finite interval set `E`, finite parameter and piece alphabets `X`,`M`, and word-label maps `f_X:E→F[X]`, `f_M:E→F[M]`. A graphical solution consists of coefficient-fixing maps `β:F[X]→F` and `α:F[M]→F` with every piece image nonempty, each substituted `f_M`-label reduced as written, and that word equal to the reduced `β`-image of the `f_X`-label. A group solution only requires equality of the evaluated group elements. Construct the cut equation of a generalised equation with its piece and parameter maps and prove both graphical solution directions.
 
-For finite `S(X,Y)=1`, construct a finite family of cut equations with parameter alphabet `X` and `f_X(E)⊆X^{±1}`, and fixed reconstruction words `Q_i(M_i)` for `X` and `P_i(M_i)` for `Y`. Every `F`-solution `(U,V)` has a graphical cut solution `α` in some member `i` with `U=Q_i(α)`, `V=P_i(α)`, and `Q_i(α)` reduced as written. Conversely every group cut solution `(β,α)` of a member `i` yields the `S`-solution `(Q_i(α),P_i(α))`. The forward and backward reconstructions use the same words `P_i` (IFT's `P_{i,V}`, which the proof of IFT Theorem 8, p. 63, obtains from a fixed way of transferring the bases of the `Y`-part onto the `X`-part); the inequation case of §11.4c evaluates the backward words at forward cut solutions. A forward word allowed to depend on `V` would give the forward `Y`-clause no content, since the constant tuple `V` is such a word. The covering is supplied by §11.4a's finite parameter solution tree, using presentation-group reconstruction followed by radical transport through the full reconstructed system; all graphical conditions remain part of the correspondence.
+For finite `S(X,Y)=1`, construct a finite family of cut equations with parameter alphabet `X` and `f_X(E)⊆X^{±1}`, and fixed reconstruction words `Q_i(M_i)` for `X`. Every `F`-solution `(U,V)` has a graphical cut solution `α` in some member `i` and reconstruction words `P_{i,V}(M_i)` with `U=Q_i(α)`, `V=P_{i,V}(α)`, and `Q_i(α)` reduced as written. Conversely each member `i` has fixed words `P_i(M_i)` such that every group cut solution `(β,α)` yields an `S`-solution `(Q_i(α),P_i(α))`. The forward `Y`-reconstruction may depend on `V`; it is not asserted to be the same fixed tuple as the backward reconstruction. The covering is supplied by §11.4a's finite parameter solution tree, using presentation-group reconstruction followed by radical transport through the full reconstructed system; all graphical conditions remain part of the correspondence.
 
 **Checks.**
 
@@ -2666,7 +2666,7 @@ For the regular genus-two equation `[x₁,y₁][x₂,y₂]=1`, `z=x₁y₁` solv
 
 ### Dependencies
 
-This layer consumes Layers 5–10, including Layer 10's presentation-complex input and the local graph/surface targets of Layers 2 and 6. Its remaining external suppliers are the pinned declarations specified above.
+This layer consumes Layers 5–10, including Layer 10's presentation-complex input and the local graph/surface targets of Layers 2 and 6. Its remaining external suppliers are the pinned declarations specified below.
 
 ## Downstream consumers
 
