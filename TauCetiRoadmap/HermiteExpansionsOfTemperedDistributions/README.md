@@ -39,8 +39,9 @@ theorems.
   are real, orthonormal and complete in `L²(ℝ)` (`TauCeti.hermiteHilbertBasis`).
   `complexHermiteSchwartzMap n` is `hₙ` as an element of `𝓢(ℝ, ℂ)`: Tau Ceti's real
   `TauCeti.hermiteSchwartzMap n` followed by `Complex.ofRealCLM` (`SchwartzMap.postcompCLM`).
-  After the pins Tau Ceti added a definition with this name and body in its own namespace; it is
-  not at the pins, so the definition is made here.
+  At the pins Tau Ceti has a definition with this name and body in its own namespace
+  (`TauCeti.complexHermiteSchwartzMap`, `.../Function/Schwartz/Complex.lean`); the roadmap keeps
+  its own definition here.
 - **Coefficients.** For `f ∈ 𝓢(ℝ, ℂ)`, `hermiteCoeff f n = cₙ(f) = ∫ hₙ(x) f(x) dx`, with no
   complex conjugation. As `hₙ` is real, `cₙ(f) = ⟪hₙ, f⟫` for the inner product of `L²(ℝ, ℂ)`,
   which is conjugate-linear in the first slot.
@@ -150,7 +151,7 @@ the box. So `C = 2 π^{1/2} Σ |q_{a,b}|` works.
 
 ### Dependencies
 
-Tau Ceti's Hermite functions (`Function/Basic`, `Function/Schwartz`, `Function/Oscillator`,
+Tau Ceti's Hermite functions (`Function/Basic`, `Function/Schwartz/Basic`, `Function/Oscillator`,
 `Function/Lp`, `Function/Orthonormal`, `Function/Parseval`); Mathlib's Schwartz space and its
 derivative and multiplication operators.
 
@@ -472,9 +473,9 @@ Tau Ceti's objects in the unit normalisation, and nothing is taken from these de
 ### From Tau Ceti
 
 - `TauCeti.hermiteFunction` (`Analysis/SpecialFunctions/Hermite/Function/Basic.lean`),
-  `TauCeti.hermiteSchwartzMap` (`.../Function/Schwartz.lean`), `TauCeti.deriv_deriv_hermiteFunction`
-  (`.../Function/Oscillator.lean`), `TauCeti.hermiteNumberCLM` (`.../Function/Operator.lean`, named
-  in the Conventions only).
+  `TauCeti.hermiteSchwartzMap` (`.../Function/Schwartz/Basic.lean`),
+  `TauCeti.deriv_deriv_hermiteFunction` (`.../Function/Oscillator.lean`), `TauCeti.hermiteNumberCLM`
+  (`.../Function/Operator.lean`, named in the Conventions only).
 - `TauCeti.hermiteFunctionLp` (`.../Function/Lp.lean`), `TauCeti.inner_hermiteFunctionLp`
   (`.../Function/Orthonormal.lean`), `TauCeti.hermiteHilbertBasis`
   (`.../Function/HilbertBasis.lean`),
