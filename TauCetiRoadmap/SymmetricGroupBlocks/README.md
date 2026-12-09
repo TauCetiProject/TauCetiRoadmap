@@ -16,10 +16,11 @@ conjugates of a Sylow `p`-subgroup of `𝔖_(pw)`.
 SchurWeyl supplies the ordinary Specht representations and their characters.
 ModularCharactersAndBlocks supplies Brauer’s count of simples, reduction of
 stable lattices and the Brauer homomorphism. GrothendieckEulerForms supplies
-the Cartan map and projective/simple pairing. SymmetricGroupBranchingAndEquivalences
-uses the labelled modules and block idempotents for residue branching and Scopes
-equivalences. ModularSchurWeyl uses the lower labels to identify the images of
-simple polynomial modules under the Schur functor.
+the Cartan map and projective/simple pairing. A planned roadmap on branching and
+block equivalences would use the labelled modules and block idempotents for
+residue branching and Scopes equivalences. ModularSchurWeyl uses the lower
+labels to identify the images of simple polynomial modules under the Schur
+functor.
 
 Layer 0 constructs cores and ordered quotients on the abacus. Layer 1
 constructs integral Specht lattices, classifies the modular simples in
@@ -317,8 +318,10 @@ are free of rank `f^λ`. Hence over every commutative ring the cell module
 of `λ` is `S_λ`, the **dual** of the row Specht module.
 
 Over a field of characteristic `p` write `C_λ` for this cell module and
-`L_μ` for a nonzero cell form quotient. Apply the cellular composition-factor
-bound (Graham–Lehrer, Proposition 3.6). Strictly dominating partitions are
+`L_μ` for a nonzero cell form quotient. Prove, for a cellular algebra over a
+field, the composition-factor bound (Graham–Lehrer, Proposition 3.6). This is
+general cellular-algebra theory and should move to a cellular-algebras
+supplier if one is written. Strictly dominating partitions are
 lower in the supplier’s cell order, so `[C_λ : L_μ] ≠ 0 → μ ⊴ λ`.
 Write `L_μ ≅ D_ν` for its restricted label. It occurs in `C_μ = S_μ`, hence
 `ν ⊴ μ` by the lower-label multiplicities above. It also occurs in
@@ -338,8 +341,12 @@ Modulo `p`, several tableaux of shape `λ` can share a residue sequence.
 The dimension of its simultaneous generalized eigenspace counts them
 (§2.4), on both the cell module and its dual since inversion fixes each
 `X_j`. The sum over sequences ending in `i` is the `i`-restriction in
-Kleshchev’s modular branching rule
-(SymmetricGroupBranchingAndEquivalences, Layer 0).
+Kleshchev’s modular branching rule. Identifying this sum with the
+`i`-restriction functor is left to a planned roadmap on branching.
+The content of a box is its column minus its row. The bijection between
+standard tableaux and content vectors is Vershik–Okounkov, Proposition 5.3,
+the identification of the joint spectrum of `X₁,…,X_n` with tableaux is
+their Theorem 5.8, and the seminormal form is their Proposition 6.1.
 [Okounkov–Vershik on tableau paths](https://arxiv.org/abs/math/0503040)
 
 **Checks.** At `p = 2`, `S^((1,1))` is the trivial module with zero form
@@ -577,14 +584,14 @@ the ordinary characters.
 [SchurWeyl §4.2](../RepresentationTheory/SchurWeyl/README.md#42-the-sign-transpose-intertwiner-t_%CE%BB)
 · [§4.3](../RepresentationTheory/SchurWeyl/README.md#43-the-character-identity-and-specht-self-duality)
 
-SymmetricGroupBranchingAndEquivalences takes the labelled modules, additive
-elements `X_j` and block projectors from here for categorical branching, the
-Mullineux involution, the graded Hecke/KLR comparison and the Scopes and RoCK
-equivalences. ModularSchurWeyl identifies `S^λ`, `S_λ` and, for restricted
+A planned roadmap on branching and block equivalences would take the
+labelled modules, additive elements `X_j` and block projectors from here for
+categorical branching, the Mullineux involution, the graded Hecke/KLR
+comparison and the Scopes and RoCK equivalences. ModularSchurWeyl identifies
+`S^λ`, `S_λ` and, for restricted
 `λ`, `D_λ` as the multilinear parts of the costandard, Weyl and simple
 polynomial modules, respectively, and compares decomposition numbers.
-[Branching and block equivalences](https://github.com/bwebste/TauCetiRoadmap/blob/adf9f07883f44935db44f70f9ee5efbf078365a3/TauCetiRoadmap/SymmetricGroupBranchingAndEquivalences/README.md)
-· [Modular Schur–Weyl](https://github.com/bwebste/TauCetiRoadmap/blob/adf9f07883f44935db44f70f9ee5efbf078365a3/TauCetiRoadmap/ModularSchurWeyl/README.md)
+[ModularSchurWeyl](../ModularSchurWeyl/README.md)
 
 ## Exact supplier contracts
 
@@ -595,11 +602,8 @@ Use `Nat.Partition.countRestricted` for the upper simple labels, the
 `Nat.Partition.card_restricted_eq_card_countRestricted` for the count
 in §1.3. Use `Representation`, `Subrepresentation.quotient`,
 `Representation.IsIrreducible`, `MonoidAlgebra`, the centre as a
-`Subalgebra.center`, and `Sylow`. In `Nat.Partition.Dominates μ λ` the
-sum of the first `t` parts of `μ` is at least that of `λ` for every `t`,
-with both lists in decreasing order.
+`Subalgebra.center`, and `Sylow`.
 [Glaisher’s theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Partition/Glaisher.html)
-· [Dominance relation in mathlib4#42725](https://github.com/leanprover-community/mathlib4/blob/774d36b8613c34badf2c35c3863164ca74059312/Mathlib/Combinatorics/Enumerative/Partition/Dominance.lean#L255-L256)
 
 ### From SchurWeyl and the symmetric-group library
 
@@ -609,7 +613,10 @@ at a one-cycle, which gives the ordinary restriction rule used in §2.1.
 Use `YoungDiagram.cellContent`, `betaNumber`,
 `IsRimHook.card_add_betaNumber` and `exists_isRimHook_rimHookRows_eq_Icc`
 for Layer 0. Use `TauCeti.partitionEquivConjClasses` for cycle types,
-including fixed points. [SchurWeyl](../RepresentationTheory/SchurWeyl/README.md)
+including fixed points. In `Nat.Partition.Dominates μ λ`, declared in
+`TauCeti/Combinatorics/Enumerative/Partition/Dominance.lean`, the sum of
+the first `t` parts of `μ` is at least that of `λ` for every `t`, with both
+lists in decreasing order. [SchurWeyl](../RepresentationTheory/SchurWeyl/README.md)
 
 Use `TauCeti.spechtModule`, `tabloidForm` and `orthogonalSubrepresentation`.
 The form on the Specht module is the restriction of `tabloidForm` along the
@@ -654,7 +661,9 @@ of §1.6 at `q = 1`. The classical polynomial, centre and block
 calculations take place in the group algebra. For §1.5 use the cellular
 basis and cell modules of §1.2, the cellular simples of §1.4 and the
 triangular action of the additive elements on the tableau basis in §1.6, at
-`q = 1`. Apply Graham–Lehrer, Proposition 3.6, to the cell order of §1.2
+`q = 1`, in the form over every commutative ring stated there for the
+additive elements. No supplier states the cellular composition-factor bound
+(Graham–Lehrer, Proposition 3.6), so §1.5 proves it for the cell order of §1.2
 to obtain the dominance bound used to identify these simples. The value
 `q = −1` also has `Q = 1` and differs by the sign twist
 of §1.1 there, which would exchange `S_λ` with `S^{λ′}`.
@@ -700,6 +709,11 @@ code from these projects. [Ellis](https://github.com/apellis/categorification-le
   [Kleshchev–Nakano](https://doi.org/10.2140/pjm.2001.201.339)
   · [Hemmer–Nakano](https://doi.org/10.1112/S0024610704005186)
   · [Kleshchev–Mathas–Ram](https://doi.org/10.1112/plms/pds019)
+- A. M. Vershik and A. Yu. Okounkov, *A new approach to the representation
+  theory of the symmetric groups. II*, arXiv:math/0503040 (2005), Proposition 5.3,
+  Theorem 5.8 and Proposition 6.1 for the content vectors of standard
+  tableaux, the joint spectrum of the Jucys–Murphy elements and the
+  seminormal form. [arXiv](https://arxiv.org/abs/math/0503040)
 - J. J. Graham and G. I. Lehrer, *Cellular algebras*, Invent. Math.
   **123** (1996), 1–34, Proposition 3.6 for the order on the composition
   factors of a cell module. [Article](https://doi.org/10.1007/BF01232365)

@@ -12,7 +12,10 @@ public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 # Modular representations and blocks of symmetric groups
 
 `README.md` is the definitive roadmap. This file gives suggested forms for selected targets.
-The README specifies the following headline targets in prose.
+The README specifies the following headline targets in prose. They are not stated here,
+because their carriers (the Brauer projection and `IsDefectGroup` of
+ModularCharactersAndBlocks §§6.1–6.2, and the Murphy basis) are not declarations of the
+pinned Tau Ceti.
 
 * The Cartan identity `C = Dᵀ D` in §1.4 specializes Brauer reciprocity
   (ModularCharactersAndBlocks §3.1) to the Specht lattices and the projective covers of
