@@ -1018,6 +1018,8 @@ Base change: as `A_{K′}` is semistable, `𝒜′⁰ ⊗_{O_{K′}} O_{K″} �
 
 Slopes: §1.6 multiplies degrees by `[K″:K′]`. For `K₁` and `K₂`, the compositum `K₁K₂ ⊂ K̄` is finite over `K` and `A` is semistable over it (**NeronModelsAndSemistableAbelianVarieties** §3.3); compare both bundles with the bundle over it. Polarization: changing `L` by an element of `Pic⁰` leaves its Riemann form unchanged, and `L^{⊗m}` has Riemann form `m·H_L` (**AbelianSchemesAndArithmeticModuli** §A5.3), so every norm is multiplied by `√m`.
 
+The source identifications are [Bost](https://www.numdam.org/item/SB_1994-1995__37__115_0/), §2.1.2, pp. 117–118, for the Riemann metric on the tangent space; §5.1.1, pp. 132–133, for the tangent lattice after semistable extension, there with `g ≥ 2` and `L` symmetric; and Appendice A.4, p. 149, for the quotient metrics on symmetric powers.
+
 *Needs:* §1.1; §1.2; §1.3; §1.6; §3.3; §3.4; the imported Hodge-line interface; **AbelianSchemesAndArithmeticModuli** §A5.1 (`AbelianLattice`); **AbelianSchemesAndArithmeticModuli** §A5.2 (`RiemannForm.hermitian`); **AbelianSchemesAndArithmeticModuli** §A5.3 (`appellHumbert`); **NeronModelsAndSemistableAbelianVarieties** §1.1 (`NeronMappingProperty`); **NeronModelsAndSemistableAbelianVarieties** §1.11 (`DifferentialLattice`); **NeronModelsAndSemistableAbelianVarieties** §3.3 (`SemistableIdentityBasechange`); Tau Ceti `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.symmetricPower`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackSymmetricPowerIso` and `TauCeti.AlgebraicGeometry.tildeSymmetricPowerIso`; Mathlib `InnerProductSpace`.
 
 **Checks.**
