@@ -523,12 +523,25 @@ extensions of `𝔽_{q^d}` (§1.1). Let `v` be any valuation of the algebraic cl
 lying above `p`, normalized by `v(q^d) = 1`. Then the Frobenius eigenvalues of `Kl_r` at `a` have
 valuations `0, 1, …, r − 1`, each once, and those of the weight-zero sheaf `Kl_r⁰` have valuations
 `−(r − 1)/2, −(r − 3)/2, …, (r − 1)/2`, each once. There is no condition relating `p` and `r`
-(Sperber, Theorem (2.35), for `p > r + 2`; Wan93, by the boundary decomposition, in general).
+(Sperber, Theorem (2.35), p. 26, for `p ≥ r + 2`; for every `p`, XZ, proof of Theorem 5.4.2 (ii),
+p. 62, after Sperber and Wan93).
 
-*Proof sketch.* The theorem is not derived from the sections above; it rests on the two cited
-results. The two forms are equivalent because `χ_c` of §1.1 takes the value `c^{−dm(r−1)}` at the
-Frobenius of `a` when `q = p^m`, and `v(c^{dm}) = 1/2` since `c² = p` and `v(p^{dm}) = 1`. The
-valuations do not depend on the choice of `v`, because `p` has a single prime above it in `ℚ(ζ_p)`.
+*Proof sketch.* Put `N = r − 1` and `f_a = x₁ + ⋯ + x_N + a/(x₁⋯x_N)` over `𝔽_{q^d}`. By §1.1,
+`det(1 − F_a T | Kl_r) = L(f_a, T)^{(−1)^r}` with `L(f_a, T) = exp(Σ_{m ≥ 1} S_m T^m/m)`, where
+`S_m` is the raw Kloosterman sum of `a` over `𝔽_{q^{dm}}`; since `(−1)^r = (−1)^{N−1}`, this is the
+polynomial of gap:toric-exponential-sum-hodge-bound for `f_a`. The Newton polytope of `f_a` is the
+simplex with vertices `e₁, …, e_N` and `−(e₁ + ⋯ + e_N)`, which has the origin in its interior, and
+each of its `N + 1` facets has vertex determinant `±1`. The restriction of `f_a` to a facet is
+therefore diagonal with trivial group `S(V)`, hence nondegenerate and ordinary at every `p` by the
+diagonal criterion of gap:toric-exponential-sum-ordinarity; every face of the simplex lies in a
+facet, so `f_a` is nondegenerate, and the facial decomposition there makes it ordinary. The cones
+over the facets are unimodular, so the weight takes integer values and the Hodge numbers are the
+coefficients of `(1 − t)^N Σ_{u ∈ ℤ^N} t^{w(u)} = 1 + t + ⋯ + t^N`: the polynomial has degree
+`N! · Vol = r` and Hodge slopes `0, 1, …, r − 1`, each once, which ordinarity makes the Newton
+slopes for `v(q^d) = 1`. The two forms are equivalent because `χ_c` of §1.1 takes the value
+`c^{−dm(r−1)}` at the Frobenius of `a` when `q = p^m`, and `v(c^{dm}) = 1/2` since `c² = p` and
+`v(p^{dm}) = 1`. The valuations do not depend on the choice of `v`, because `p` has a single prime
+above it in `ℚ(ζ_p)`.
 
 **Checks.**
 
@@ -537,13 +550,14 @@ valuations do not depend on the choice of `v`, because `p` has a single prime ab
   are `−1/2, 1/2`.
 - Rank two over `𝔽₃`: `Kl₂(1) = −1` and `Kl₂(2) = 2` (§0.2) give `1 − T + 3T²` and `1 + 2T + 3T²`,
   both with slopes `0, 1`. In particular every rank-two Kloosterman sum is a `p`-adic unit.
-- Rank three at `p = 3`, where `p > r + 2` fails: over `𝔽₃` at `a = 1` the solutions of `xyz = 1` are
+- Rank three at `p = 3`, where `p ≥ r + 2` fails: over `𝔽₃` at `a = 1` the solutions of `xyz = 1` are
   `(1, 1, 1)` and the three permutations of `(1, 2, 2)`, so the trace is `ψ(0) + 3ψ(2) = 1 + 3ψ(2)`, a
   `3`-adic unit, as slopes `0, 1, 2` require; and `Kl₃⁰ = Kl₃(1)` has slopes `−1, 0, 1`.
 - The slopes add up to `r(r − 1)/2` for `Kl_r` and to `0` for `Kl_r⁰`; in rank two this is
   `v(αβ) = v(q) = 1`.
 
-*Needs:* §1.1; §0.2; §1.2 (the last two for the Checks); CongruenceSpectralGap §4.2b (`Kl_r`).
+*Needs:* §1.1; §0.2; §1.2 (the last two for the Checks); CongruenceSpectralGap §4.2b (`Kl_r`);
+gap:toric-exponential-sum-hodge-bound; gap:toric-exponential-sum-ordinarity.
 
 ### Examples
 
@@ -555,7 +569,8 @@ valuations do not depend on the choice of `v`, because `p` has a single prime ab
 
 Layer 0. Other roadmaps: CongruenceSpectralGap, EtaleCohomologyFoundations,
 InverseGaloisAndArithmeticFundamentalGroups, EtaleDualityAndPerverseSheaves, DeligneWeightsAndPurity,
-ArithmeticGaloisRepresentations, McKaySkewGroup, CharacterSumsOverFiniteFields.
+ArithmeticGaloisRepresentations, McKaySkewGroup, CharacterSumsOverFiniteFields,
+PadicDifferentialEquationsAndRigidCohomology (the two supplier contracts of §1.7).
 
 ## Layer 2: Kloosterman connections in every rank
 
@@ -2521,8 +2536,10 @@ This roadmap owns:
   them not stated by their constructor (one unipotent Jordan block at `0`, geometric
   irreducibility, the rank-two symplectic pairing), their geometric and arithmetic monodromy groups
   in every characteristic, the cohomology of `Sym^k Kl₂` over `𝔽̄_p`, the integrality and
-  character independence of the moments, and the local monodromy of `Kl₂` at `∞` in every
-  characteristic with the Swan conductors and inertia invariants of its symmetric powers (Layer 1);
+  character independence of the moments, the local monodromy of `Kl₂` at `∞` in every
+  characteristic with the Swan conductors and inertia invariants of its symmetric powers, and the
+  Frobenius slopes of `Kl_r` and `Kl_r⁰` at every closed point in every rank and characteristic
+  (Layer 1);
 - the algebraic Kloosterman connections `Kl_r` of every rank over fields of characteristic zero,
   their cyclic covers, symmetric powers, local structure, differential Galois groups and the Bessel
   sign dictionary (Layer 2);
@@ -2644,10 +2661,10 @@ What is stated elsewhere is consumed by section:
   Galois structure at bad primes.
 - MotivesAndAlgebraicCycles Layer 5 owns the rational Nori category, its tensor structure, pair
   motives and its Betti, de Rham and étale realizations.
-- ArithmeticGaloisRepresentations owns semisimplification (§1.7), local factors, purity of
-  Weil–Deligne representations and purity from a pure graded (§§2.5–2.6), local constants (§2.7),
-  conductors (§3.3), recognition by Frobenius polynomials (§5.3) and polarized representations
-  (§7.4).
+- ArithmeticGaloisRepresentations owns semisimplification (§1.7), forms on semisimplifications
+  (§1.15), local factors, purity of Weil–Deligne representations and purity from a pure graded
+  (§§2.5–2.6), local constants (§2.7), conductors (§3.3), recognition by Frobenius polynomials (§5.3)
+  and polarized representations (§7.4).
 - PotentialModularityAndCompatibleSystems §§1.5–1.6 and §1.15 own polarized weakly compatible
   systems, regularity, purity and the Hodge recipe for archimedean factors; ModularityAndLanglandsExtensions
   §2.42 owns simultaneous potential automorphy of pure regular polarized systems (Patrikis–Taylor),
@@ -2790,6 +2807,29 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
   restriction to the boundary strata) for a proper flat `ℤ_p`-scheme whose special fibre is smooth
   outside finitely many ordinary quadratic points with local equations `Q − u·(√−p)^{2e}` over
   `O_L`, `u` a unit and `e ≥ 1` arbitrary.
+- What PadicDifferentialEquationsAndRigidCohomology must provide (gap:toric-exponential-sum-hodge-bound):
+  the Adolphson–Sperber bound, at every prime `p`. Let `f ∈ 𝔽_q[x₁^{±1}, …, x_N^{±1}]` with `𝔽_q` of
+  characteristic `p`, let `Δ(f)`, the convex hull of the origin and the exponents of `f`, have
+  dimension `N`, and let `f` be nondegenerate: for every face `σ` of `Δ(f)` not containing the
+  origin, the logarithmic derivatives `x_i ∂f_σ/∂x_i` (`1 ≤ i ≤ N`) of the part `f_σ` of `f`
+  supported on `σ` have no common zero in `(𝔽̄_q^×)^N`. For a nontrivial additive character `ψ` of
+  `𝔽_p` let `S_m(f)` be the sum of `ψ(Tr f(x))` over `x ∈ (𝔽_{q^m}^×)^N`. Then
+  `exp(Σ_{m ≥ 1} S_m(f) T^m/m)^{(−1)^{N−1}}` is a polynomial of degree `N! · Vol(Δ(f))` whose Newton
+  polygon for `v(q) = 1` lies on or above the Hodge polygon of `Δ(f)`. Here `w(u)`, for a lattice
+  point `u` of the cone over `Δ(f)`, is the least `c ≥ 0` with `u ∈ cΔ(f)`, `D` is the least
+  positive integer with `D·w(u) ∈ ℤ` for all such `u`, `W(k)` is the number of such `u` with
+  `w(u) = k/D`, and the Hodge polygon has slope `k/D` with multiplicity
+  `Σ_{i=0}^{N} (−1)^i C(N, i) W(k − iD)` (AS89; XZ apply it in the proof of Lemma 5.4.3, p. 63).
+- What PadicDifferentialEquationsAndRigidCohomology must provide (gap:toric-exponential-sum-ordinarity):
+  Wan's ordinarity criteria for `f` as in gap:toric-exponential-sum-hodge-bound, `f` being ordinary
+  when its Newton polygon equals its Hodge polygon. (a) Facial decomposition: `f` is ordinary if and
+  only if, for every codimension-one face `δ` of `Δ(f)` not containing the origin, the part `f^δ` of
+  `f` supported on `δ` is ordinary, its polytope being the convex hull of the origin and `δ`.
+  (b) Diagonal criterion: if `f` has exactly `N` monomials, with linearly independent exponents
+  `V₁, …, V_N`, then `f` is nondegenerate exactly when `p ∤ det(V₁, …, V_N)`; the group
+  `S(V) = {s ∈ (ℚ ∩ [0, 1))^N : Σ_i s_i V_i ∈ ℤ^N}` is finite abelian of order `|det(V₁, …, V_N)|`;
+  and `f` is ordinary when `p ≡ 1` modulo the exponent of `S(V)`. (a) is the boundary decomposition
+  theorem of Wan93; XZ apply (a) and (b), with their sources, in the proof of Lemma 5.4.3, p. 63.
 
 ### From TauCetiRoadmap.SpringerResolutionAndCharacteristicCycles
 
@@ -3005,6 +3045,11 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 - **Haessig-Hecke.** C. D. Haessig, *Kloosterman sums and Hecke polynomials in characteristics 2 and
   3*, arXiv:2012.00570v1 (2020), Theorem 1.1, p. 1, with Theorem 4.1, p. 5.
 - **Sperber.** S. Sperber, *Congruence properties of the hyper-Kloosterman sum*, Compositio Math. 40
-  (1980), 3–33.
+  (1980), 3–33; Theorem (2.35), p. 26, a corollary of Proposition (2.1), p. 15, whose hypothesis
+  `p ≥ n + 3` for the sum in `n` variables is `p ≥ r + 2` in rank `r = n + 1`.
 - **Wan93.** D. Wan, *Newton polygons of zeta functions and L functions*, Ann. of Math. 137 (1993),
-  247–293.
+  249–293; its boundary decomposition theorem is cited by name, as XZ apply it in the proof of
+  Lemma 5.4.3, p. 63.
+- **AS89.** A. Adolphson, S. Sperber, *Exponential sums and Newton polyhedra: cohomology and
+  estimates*, Ann. of Math. 130 (1989), 367–406; its degree and Newton-above-Hodge bound for toric
+  exponential sums are cited by name, as XZ apply them in the proof of Lemma 5.4.3, p. 63.
