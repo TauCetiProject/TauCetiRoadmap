@@ -987,7 +987,7 @@ What HilbertModularVarietiesAndShimuraCurves must provide (gap:hilbert-precursor
 
 ### From TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.HermitianFormsAndLattices
 
-§§3.1–3.2, 3.4: for CM F/F⁺, the Hasse classification of global hermitian spaces (§3.1) and standard hermitian spaces with the specified real signatures and finite local invariants, which exist exactly when the determinant/Hasse product compatibility holds (§3.2), with the definite/indefinite switch used in ltxzz §§3.2, 3.4 and 5.1 through the coherence criterion for local collections (§3.4). Used by §§2.1.
+§§3.1–3.2, 3.4: for CM F/F⁺, the Hasse classification of global hermitian spaces (§3.1) and standard hermitian spaces with the specified real signatures and finite local invariants, which exist exactly when the determinant/Hasse product compatibility holds (§3.2), with the definite/indefinite switch used in ltxzz Definitions 4.4.1 and 5.2.6 (with Definition 3.2.1 for the two kinds of standard space), through the coherence criterion for local collections (§3.4). Used by §§2.1.
 
 ## References
 
