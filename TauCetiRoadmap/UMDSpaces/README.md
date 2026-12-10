@@ -77,6 +77,8 @@ For `hilbert_square_function`, put `Sₙ=(‖f₀‖²+Σⱼ‖dfⱼ‖²)^(1/2)
 
 *Needs:* §1.1 and §3.1; BanachValuedMartingales §4.1 and §6.1; Tau Ceti scalar Burkholder power inequality.
 
+**Check.** At p=3 the Hilbert formula gives β₃(ℝ)=2. For p≥2 the radial majorization specializes to `TauCeti.mul_burkholderPhi_le`, and at p=2 both sides equal y²−x² for nonnegative x,y. [Scalar Bellman estimates][BELL]
+
 ## Layer 4: Stability and reflexivity of UMD spaces
 
 ### 4.1 Duals, Bochner spaces and interpolation
@@ -97,19 +99,21 @@ In `linfty_growth` let N≥1, m=⌊log₂ N⌋ and M=⌈log₂ N⌉. For `b=β�
 `max(p★−1,m/2) ≤ b ≤ min(N^(1/p)(p★−1), 200p★ max(1,M))`.
 The scalar line gives the first lower bound. The identity into ℓᵖᴺ has distortion at most N^(1/p), and the matching-exponent formula gives its UMD constant p★−1. For the logarithmic estimates embed the adjacent powers of two by padding with zeros. In dimension 2ⁿ the alternating binary differences have a linear-size diagonal and a bounded untransformed sum. The upper estimate uses ℓⁿ on the same coordinates and change of exponent for n≥2, and the Euclidean comparison for n=1. Dimension one has the scalar constant. [AiB I, 4.2.19, pp. 294–296][AiB] · [Finite dyadic lower witnesses at exponent two][EXTLOW]
 
-For this deterministic constant b, Osękowski’s Theorem 1.4 gives the lower bound √N for N≤4 and 2+ln(N/4) for N≥5, at every 1<p<∞. His Theorem 1.1 gives the sharp L∞-to-L¹ inequality with coordinatewise signs. [Osękowski, Theorems 1.1 and 1.4][OSEKINF]
+Osękowski defines βₚ using one deterministic scalar sign for each vector difference, shared by all N coordinates. For this constant his Theorem 1.4 gives b≥√N for N≤4 and b≥2+ln(N/4) for N≥5, at every 1<p<∞. The coordinatewise signs occur in Theorem 1.1, the sharp L∞-to-L¹ estimate. [Osękowski, definition on p. 1 and Theorems 1.1 and 1.4 on p. 4][OSEKINF]
 
 On ℓ∞ᴺ the binary witnesses give the lower bound cₚ√m for each of β⁺ and β⁻. Randomizing the original and the alternating sequences recovers partial sums of a scalar random walk. The deterministic constants of ℓ∞ᴺ and, by duality at the conjugate exponent, of ℓ¹ᴺ grow without bound. A space containing either family with uniformly bounded distortion therefore fails UMD. This applies to ℓ¹, ℓ∞ and c₀. [AiB I, 4.2.19][AiB]
 
 Garling’s lower randomized estimate for real ℓ¹ holds for every 1<p<∞ on general filtrations. Every real L¹(ν) inherits the same bound, for arbitrary ν. Approximate a basis of a finite-dimensional subspace by simple functions on a common finite partition. On the cells of finite positive mass their span embeds in ℓ¹ by weighting each coordinate by its cell mass. The approximation gives distortion arbitrarily close to one on the original subspace. Apply `randomBound_finitelyRepresentable`. If ν admits arbitrarily many disjoint sets of finite positive mass, their normalized indicators also embed each ℓ¹ᴺ in L¹(ν), so that space fails UMD. [AiB I, Remark 4.2.4][AiB] · [Garling][GAR] · [Veraar, §1, pp. 3–4][VER]
 
-For a normed space, Helly’s finite condition identifies data of evaluations by dual functionals. We have `|Σaᵢvᵢ|≤M‖Σaᵢuᵢ‖` exactly when every ε>0 admits x of norm ≤M+ε realizing every vᵢ. On the span of the given functionals, the bound defines a functional of norm at most M. Extend it to the bidual by Hahn–Banach, then apply local reflexivity on its one-dimensional span, preserving all the given evaluations. [Local reflexivity with prescribed pairings][LOCAL] For a Banach space, nonsurjectivity of the canonical bidual embedding is equivalent to sequences xⱼ,uᵢ in the closed unit balls of the space and its dual with `uᵢ(xⱼ)=θ` for i≤j and 0 otherwise, for some 0<θ<1/2. Equivalently, there are a bounded sequence and a single θ>0 such that its initial and tail convex hulls have distance at least θ at every cut. This triangular criterion complements the norm-attainment form of James’s theorem. [AiB I, 4.3.1–4.3.2, pp. 302–306 and errata p. 305][AiB] · [Weak compactness and reflexivity][BST]
+Use Tau Ceti’s finite Helly criterion for simultaneous dual evaluations. The library gives a witness of norm <M+ε for each ε>0. The book’s weak inequality gives the same criterion by taking ε/2. For a Banach space, Tau Ceti’s triangular James criterion characterizes nonreflexivity by unit-ball sequences xⱼ and uᵢ with `uᵢ(xⱼ)=θ` for i≤j and 0 otherwise, for a single θ>0. Since θ≤1, replacing each xⱼ by xⱼ/4 gives the book’s normalization 0<θ/4<1/2. [Finite Helly criterion][HELLY] · [Triangular James criterion][JAMES] · [AiB I, 4.3.1–4.3.2, pp. 302–306 and errata p. 305][AiB]
+
+For `james_separated_hulls`, prove that a Banach space is nonreflexive exactly when some sequence in its closed unit ball has the following property. There is a δ>0 such that at every cut the initial and tail convex hulls have distance at least δ. At the cut after xₖ, the functional uₖ₊₁ vanishes on the initial hull and takes the value θ on the tail hull. Conversely, in a reflexive space the decreasing norm-closed convex tail hulls are weakly compact and have a common point. Approximate that point within δ/2 by a finite convex combination of the sequence. A cut after the last index of this combination contradicts separation. [Weak compactness and reflexivity][BST]
 
 Take a sequence in the unit ball with uniform hull separation δ>0. Average consecutive blocks of equal length to form a binary martingale. If the two child averages are L and R, the jumps from their parent are ±(L−R)/2. Every jump has norm at least θ=δ/2, at every depth. Assume an upper randomized bound A at one exponent p. The map `a ↦ Σ aⱼrⱼdⱼ` embeds real ℓ∞ᴺ into the Bochner Lᵖ space of the product with the sign cube. Keeping one sign-coordinate gives a lower bound θ‖a‖∞. Contraction of the signs and the upper randomized bound, with the initial value included and then suppressed, give the upper bound A‖a‖∞. The matching-exponent identity in §4.1 gives the product space the same upper randomized bound A. Its subspaces would then give `βₚ⁺(ℓ∞ᴺ)≤A²/θ` for every N, contrary to the preceding lower bound. This proves reflexivity, also over ℂ by restriction of scalars. The transfer of the upper bound under finite representability now gives superreflexivity. [AiB I, 4.3.3–4.3.8, pp. 306–309, and errata p. 307][AiB] · [Garling][GAR]
 
 For a tree of depth m, martingale cotype q would bound θm^(1/q) uniformly in m, which is impossible. For nontrivial martingale type apply the dual martingale cotype theorem. Finite tests transfer either hypothesis under finite representability, yielding superreflexivity in both cases. [AiB I, 4.3.5, p. 307][AiB]
 
-*Needs:* §1.2, §3.2 and §4.1; BanachSpaceTheory §2.3; BochnerSpaces §3.2; BanachValuedMartingales §§7.1–7.2; Tau Ceti local reflexivity.
+*Needs:* §1.2, §3.2 and §4.1; BanachSpaceTheory §2.3; BochnerSpaces §3.2; BanachValuedMartingales §§7.1–7.2; Tau Ceti’s triangular James criterion.
 
 ## Layer 5: Tangency and decoupling
 
@@ -185,6 +189,8 @@ Sections 2.2–2.4 describe compatible Banach couples, Calderón’s lower compl
 
 BanachSpaceTheory §§2.2–2.3 cover bidual reflexivity, §§3.1–3.5 cover bases and the scalar Haar system, and B6.Cotype2 gives the second-moment definitions of Rademacher type and cotype. Use Mathlib’s finite sums, Bochner Lᵖ spaces, rank-one operators, conditional expectations, independence and products. Tau Ceti supplies finite representability, the Schauder multiplier, the scalar Bellman inequality, the scalar interval Haar bounds and the predicates `HasType` and `HasCotype`. The moment comparison in §6.1 transfers their exponents to the moments used here. The projections in §2.1 can have infinite-dimensional ranges. [Banach space theory][BST] · [Finite representability][FINREP] · [Scalar Bellman estimates][BELL] · [Scalar Haar bounds][HAAR] · [Rademacher type and cotype][RCT]
 
+For §4.2, `TauCeti.exists_norm_lt_and_forall_apply_eq_iff` supplies Helly’s finite criterion and `TauCeti.not_surjective_inclusionInDoubleDual_iff_exists_seq_dual_triangular` supplies the unit-ball sequences for the separated-hull criterion. [Helly][HELLY] · [James][JAMES]
+
 ## References
 
 - T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I: Martingales and Littlewood–Paley Theory*, Chapter 4, main text pp. 267–353. The authors’ errata correct the embedding estimate on p. 307 and the jump comparison on p. 345. [Chapter][AiB] · [Authors’ errata](https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol1.pdf)
@@ -199,7 +205,8 @@ BanachSpaceTheory §§2.2–2.3 cover bidual reflexivity, §§3.1–3.5 cover ba
 
 [AiB]: https://link.springer.com/chapter/10.1007/978-3-319-48520-1_4
 [MID]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Analysis/Convex/Midpoint.lean#L94
-[LOCAL]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/Analysis/Normed/Module/Dual/LocalReflexivity.lean#L228
+[HELLY]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Normed/Module/Dual/Helly.lean#L161-L164
+[JAMES]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Normed/Module/Dual/Reflexive/James.lean#L196-L201
 [GAR]: https://link.springer.com/chapter/10.1007/978-1-4684-6781-9_6
 [AIB2]: https://link.springer.com/chapter/10.1007/978-3-319-69808-3_2
 [MCC]: https://www.math.uni.wroc.pl/~pms/files/10.2/Article/10.2.11.pdf

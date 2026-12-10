@@ -19,15 +19,17 @@ public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 # UMD spaces: target signatures
 
 The README is the roadmap. These are suggested forms for selected targets.
-The worked deductions show how the library lemmas and proposed statements compose.
+A theorem marked `Worked deduction` has a proof here. Some of these proofs use proposed targets.
 
 Finite sign cubes fix the sample universe for the optimal constants. The transfer theorem
 relates them to set-integral tests on any σ-finite filtration. On the interval the Haar
 expansion includes the mean. The complex interpolation estimate uses Calderón’s space, and
 the real estimate tests finite sign transforms in the Lions–Peetre second mean norm.
-The transform and subordination targets use finite paths. For integer time,
-BanachValuedMartingales §6.1 supplies the transform domain and backward
-limit used in README §§3.2 and 5.1.
+The Lean statements for subordination and predictable transforms use finite paths. The two-sided
+integer-time versions in README §§3.2 and 5.1 use the transform domain and backward limit of
+BanachValuedMartingales §6.1. The README also gives the strong, weak and Hardy forms of Stein’s
+inequality by extrapolation in §6.1, and in §6.2 it gives the norm comparison c(p,q) ≤ 2^(1/q−1/p)
+for p>q and the conjugate-exponent identity for c(p,q).
 -/
 
 public section
@@ -73,7 +75,7 @@ def beta (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
 def IsUMD (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] : Prop :=
   ∀ p : ℝ, 1 < p → ∃ C : ℝ≥0, CubeBound 𝕜 E p C
 
-/-- An admissible bound dominates the optimal constant. -/
+/-- Worked deduction. Any admissible bound dominates the infimum. -/
 theorem beta_le_of_cubeBound {p : ℝ} {C : ℝ≥0} (h : CubeBound 𝕜 E p C) :
     beta 𝕜 E p ≤ C :=
   iInf_le_of_le C (iInf_le_of_le h le_rfl)
@@ -123,7 +125,8 @@ def RandomBound (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [Complete
     if upper then rand ≤ C * plain else plain ≤ C * rand
 
 /-- The optimal upper or lower estimate for independent sign randomization. -/
-def betaRandom (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (upper : Bool) (p : ℝ) :
+def betaRandom (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (upper : Bool) (p : ℝ) :
     ℝ≥0∞ := ⨅ (C : ℝ≥0) (_ : RandomBound E upper p C), (C : ℝ≥0∞)
 
 /-- Upper and lower randomized bounds at one exponent characterize UMD. -/
@@ -159,7 +162,8 @@ def ProjectionFamily.Unconditional {ι : Type*} (D : ProjectionFamily ι 𝕜 E)
   ∀ x, HasSum (fun i => D.proj i x) x
 
 /-- Density and uniform finite coefficient estimates characterize unconditional decompositions. -/
-theorem projection_multiplier_criterion {ι : Type*} [CompleteSpace E] (D : ProjectionFamily ι 𝕜 E) :
+theorem projection_multiplier_criterion {ι : Type*} [CompleteSpace E]
+    (D : ProjectionFamily ι 𝕜 E) :
     D.Unconditional ↔ Dense {z | ∃ (s : Finset ι) (x : E), z = ∑ i ∈ s, D.proj i x} ∧
       ∃ C : ℝ≥0, ∀ (s : Finset ι) (x : E) (a : ι → 𝕜), (∀ i, ‖a i‖ ≤ 1) →
         ‖∑ i ∈ s, a i • D.proj i x‖ ≤ C * ‖∑ i ∈ s, D.proj i x‖ := by sorry
@@ -194,7 +198,8 @@ theorem projection_multiplier {ι : Type*} [CompleteSpace E] (D : ProjectionFami
 
 /-- The dual test uses the maximum over the cube at the endpoint p = 1. -/
 def dualCubeNorm {n : ℕ} {V : Type*} [SeminormedAddCommGroup V] (p : ℝ) (f : Cube n → V) : ℝ :=
-  if p = 1 then (Finset.univ.sup (fun w : Cube n => ‖f w‖₊) : ℝ≥0) else cubeNorm (Real.conjExponent p) f
+  if p = 1 then (Finset.univ.sup (fun w : Cube n => ‖f w‖₊) : ℝ≥0)
+  else cubeNorm (Real.conjExponent p) f
 
 /-- Paired primal and adjoint random upper bounds detect an unconditional Schauder decomposition. -/
 theorem schauder_dual_random_test [CompleteSpace E] (D : ProjectionFamily ℕ 𝕜 E)
@@ -256,7 +261,8 @@ theorem unit_haar_bound_iff [NormedSpace ℝ E] [CompleteSpace E] {p : ℝ} (hp 
 /-! ## Layer 3: Burkholder functions and Hilbert-space subordination -/
 
 /-- Real concavity along each diagonal direction determined by a scalar phase. -/
-def ZigzagConcave (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜 E] [NormedSpace ℝ E] (U : E → E → ℝ) : Prop :=
+def ZigzagConcave (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜 E] [NormedSpace ℝ E]
+    (U : E → E → ℝ) : Prop :=
   ∀ (x y : E) (c : 𝕜), ‖c‖ = 1 → ConcaveOn ℝ univ (fun z => U (x+z) (y+c • z))
 
 /-- Local lower bounds give the continuity needed by the midpoint Jensen theorem. -/
@@ -309,7 +315,8 @@ theorem derivative_at_contact {w f : ℝ → ℝ} {a D : ℝ} (hw : ConcaveOn �
 /-- The scaled radial kernel integrates to the Burkholder function. -/
 theorem osekowski_integral {p : ℝ} (hp : 1 < p) (hne : p ≠ 2) {x y : ℝ}
     (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    burkholderU p x y = osekFactor p * ∫ t in Ioi (0 : ℝ), t^(p-1) * osekKernel p (x/t) (y/t) := by sorry
+    burkholderU p x y =
+      osekFactor p * ∫ t in Ioi (0 : ℝ), t^(p-1) * osekKernel p (x/t) (y/t) := by sorry
 
 /-- Absolute convergence and a pth-power bound justify integrating the kernel against paths. -/
 theorem osekowski_absolute {p : ℝ} (hp : 1 < p) (hne : p ≠ 2) :
@@ -322,7 +329,7 @@ theorem burkholder_majorizes_lt_two {p : ℝ} (hp : 1 < p) (h₂ : p < 2) {x y :
     (hx : 0 ≤ x) (hy : 0 ≤ y) :
     y^p - (pStar p - 1)^p * x^p ≤ burkholderU p x y := by sorry
 
-/-- Scalar majorization from the library power inequality at and above two. -/
+/-- Worked deduction. Above and at two, the library power inequality gives radial majorization. -/
 theorem burkholder_majorizes_ge_two {p : ℝ} (h₂ : 2 ≤ p) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     y^p - (pStar p - 1)^p * x^p ≤ burkholderU p x y := by
   have hc : Real.conjExponent p ≤ p := by
@@ -331,7 +338,7 @@ theorem burkholder_majorizes_ge_two {p : ℝ} (h₂ : 2 ≤ p) {x y : ℝ} (hx :
   rw [pStar, max_eq_left hc, burkholderU, ite_eq_left h₂]
   linarith only [TauCeti.mul_burkholderPhi_le h₂ hx hy]
 
-/-- The radial function majorizes the difference of pth powers at every exponent. -/
+/-- Worked deduction. Splitting at exponent two gives radial majorization for all p>1. -/
 theorem burkholder_majorizes {p : ℝ} (hp : 1 < p) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     y^p - (pStar p - 1)^p * x^p ≤ burkholderU p x y := by
   rcases lt_or_ge p 2 with h | h
@@ -362,11 +369,13 @@ theorem differential_subordination [CompleteSpace H] [CompleteSpace K] [m : Meas
     (μ : Measure Ω) (F : Filtration ℕ m) [SigmaFiniteFiltration μ F] {p : ℝ} (hp : 1 < p)
     {n : ℕ} (d : Fin n → Ω → H) (e : Fin n → Ω → K)
     (hd : LpDifferences μ F p d) (he : LpDifferences μ F p e)
-    (x : Ω → H) (y : Ω → K) (hx : AEStronglyMeasurable[F 0] x μ) (hxₚ : MemLp x (ENNReal.ofReal p) μ)
+    (x : Ω → H) (y : Ω → K) (hx : AEStronglyMeasurable[F 0] x μ)
+    (hxₚ : MemLp x (ENNReal.ofReal p) μ)
     (hy : AEStronglyMeasurable[F 0] y μ) (hyₚ : MemLp y (ENNReal.ofReal p) μ)
     (h₀ : ∀ᵐ w ∂μ, ‖y w‖ ≤ ‖x w‖) (hstep : ∀ i, ∀ᵐ w ∂μ, ‖e i w‖ ≤ ‖d i w‖) :
     eLpNorm (fun w => y w + ∑ i, e i w) (ENNReal.ofReal p) μ ≤
-      ENNReal.ofReal (pStar p - 1) * eLpNorm (fun w => x w + ∑ i, d i w) (ENNReal.ofReal p) μ := by sorry
+      ENNReal.ofReal (pStar p - 1) * eLpNorm (fun w => x w + ∑ i, d i w) (ENNReal.ofReal p) μ := by
+  sorry
 
 /-- The Hilbert square function and the terminal norm bound each other with factor p★−1. -/
 theorem hilbert_square_function [CompleteSpace H] [m : MeasurableSpace Ω]
@@ -385,7 +394,7 @@ theorem beta_hilbert (𝕜 H : Type*) [RCLike 𝕜] [NormedAddCommGroup H] [Inne
     [CompleteSpace H] [Nontrivial H] {p : ℝ} (hp : 1 < p) :
     beta 𝕜 H p = ENNReal.ofReal (pStar p - 1) := by sorry
 
-/-- At exponent three the real scalar constant equals two. -/
+/-- Worked deduction. The Hilbert formula at exponent three gives β₃(ℝ)=2. -/
 theorem beta_scalar_three : beta ℝ ℝ 3 = 2 := by
   rw [beta_hilbert ℝ ℝ (by norm_num : (1 : ℝ) < 3)]
   norm_num [pStar, Real.conjExponent]
@@ -403,17 +412,19 @@ theorem beta_finitelyRepresentable [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
 /-- Both one-sided estimates pass through finite representability with the same bound. -/
 theorem randomBound_finitelyRepresentable [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
-    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace ℝ G] [IsScalarTower ℝ 𝕜 G] [CompleteSpace G]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace ℝ G]
+    [IsScalarTower ℝ 𝕜 G] [CompleteSpace G]
     (h : TauCeti.FinitelyRepresentable 𝕜 E G) {p : ℝ} (hp : 1 < p) {upper : Bool} {C : ℝ≥0}
     (hC : RandomBound G upper p C) : RandomBound E upper p C := by sorry
 
-/-- A subspace inherits each upper bound of its ambient space. -/
+/-- Worked deduction. Finite representability gives the subspace bound. -/
 theorem beta_subspace [CompleteSpace E] (S : Submodule 𝕜 E) {p : ℝ} (hp : 1 < p) :
     beta 𝕜 S p ≤ beta 𝕜 E p :=
   beta_finitelyRepresentable (S.subtypeₗᵢ.finitelyRepresentable) hp
 
 /-- Passing to a quotient by a closed subspace preserves every admissible bound. -/
-theorem beta_quotient [CompleteSpace E] (S : Submodule 𝕜 E) [IsClosed (S : Set E)] {p : ℝ} (hp : 1 < p) :
+theorem beta_quotient [CompleteSpace E] (S : Submodule 𝕜 E) [IsClosed (S : Set E)]
+    {p : ℝ} (hp : 1 < p) :
     beta 𝕜 (E ⧸ S) p ≤ beta 𝕜 E p := by sorry
 
 /-- At the matching exponent the direct sum constant is the supremum of the fibre constants. -/
@@ -457,7 +468,8 @@ theorem walshBound_secondMean {X₀ X₁ V : Type*}
     let M := C.secondMean θ (ENNReal.ofReal p₀) (ENNReal.ofReal p₁)
     let moment := fun (x : Cube n → C.SumSpace) => (∑ w, M (x w) ^ p) ^ (1 / p)
     moment (fun w => ∑ i, c i • walshDiff a i w) ≤
-      beta 𝕜 X₀ p₀ ^ (1 - θ) * beta 𝕜 X₁ p₁ ^ θ * moment (fun w => ∑ i, walshDiff a i w) := by sorry
+      beta 𝕜 X₀ p₀ ^ (1 - θ) * beta 𝕜 X₁ p₁ ^ θ *
+        moment (fun w => ∑ i, walshDiff a i w) := by sorry
 
 /-- Hilbert-valued Lᑫ has the sharp Hilbert UMD constant for q between 2 and p. -/
 theorem beta_hilbertLp_between (𝕜 H : Type*) [RCLike 𝕜] [NormedAddCommGroup H]
@@ -489,23 +501,11 @@ theorem lower_random_l1 {p : ℝ} (hp : 1 < p) :
 theorem L1_finitelyRepresentable_l1 [MeasurableSpace Ω] (μ : Measure Ω) :
     TauCeti.FinitelyRepresentable ℝ (Lp ℝ 1 μ) (lp (fun _ : ℕ => ℝ) 1) := by sorry
 
-/-- Every real L¹ inherits each admissible lower randomized bound of real ℓ¹. -/
+/-- Worked deduction. Finite representability transfers the lower randomized bound from ℓ¹ to L¹. -/
 theorem lower_random_L1 [MeasurableSpace Ω] (μ : Measure Ω) {p : ℝ} (hp : 1 < p)
     {C : ℝ≥0} (hC : RandomBound (lp (fun _ : ℕ => ℝ) 1) false p C) :
     RandomBound (Lp ℝ 1 μ) false p C :=
   randomBound_finitelyRepresentable (L1_finitelyRepresentable_l1 μ) hp hC
-
-/-- Finite closed-ball data in the dual admit simultaneous exact interpolation up to ε in norm. -/
-theorem helly_finite {n : ℕ} (u : Fin n → StrongDual 𝕜 E) (v : Fin n → 𝕜) (M : ℝ≥0) :
-    (∀ ε : ℝ, 0 < ε → ∃ x : E, ‖x‖ ≤ M + ε ∧ ∀ i, u i x = v i) ↔
-      ∀ a : Fin n → 𝕜, ‖∑ i, a i * v i‖ ≤ M * ‖∑ i, a i • u i‖ := by sorry
-
-/-- James’s triangular pairing criterion uses sequences in the two closed unit balls. -/
-theorem james_triangular [CompleteSpace E] :
-    ¬ Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 E) ↔
-      ∃ (θ : ℝ) (x : ℕ → E) (u : ℕ → StrongDual 𝕜 E), 0 < θ ∧ θ < 1 / 2 ∧
-        (∀ i, ‖x i‖ ≤ 1 ∧ ‖u i‖ ≤ 1) ∧
-        ∀ i j, u i (x j) = if i ≤ j then (θ : 𝕜) else 0 := by sorry
 
 /-- Nonreflexivity is equivalent to uniform separation of initial and tail convex hulls. -/
 theorem james_separated_hulls [CompleteSpace E] [NormedSpace ℝ E] :
@@ -525,7 +525,8 @@ theorem reflexive_of_upper_random [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
     {p : ℝ} (hp : 1 < p) {C : ℝ≥0} (hC : RandomBound E true p C) :
     Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 E) := by sorry
 
-/-- Every Banach space finitely representable in a space with the upper estimate is reflexive. -/
+/-- Worked deduction. The upper randomized bound gives reflexivity of every Banach space
+finitely representable in the given space. -/
 theorem superreflexive_of_upper_random [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E]
     {p : ℝ} (hp : 1 < p) {C : ℝ≥0} (hC : RandomBound E true p C)
     [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G]
@@ -534,9 +535,10 @@ theorem superreflexive_of_upper_random [NormedSpace ℝ E] [IsScalarTower ℝ �
   let : NormedSpace ℝ G := NormedSpace.restrictScalars ℝ 𝕜 G
   exact reflexive_of_upper_random hp (randomBound_finitelyRepresentable hG hp hC)
 
-/-- In particular, UMD spaces are superreflexive. -/
+/-- Worked deduction. UMD supplies the upper randomized bound needed for superreflexivity. -/
 theorem superreflexive_of_umd [CompleteSpace E] (h : IsUMD 𝕜 E)
-    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G] (hG : TauCeti.FinitelyRepresentable 𝕜 G E) :
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G]
+    (hG : TauCeti.FinitelyRepresentable 𝕜 G E) :
     Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 G) := by
   let : NormedSpace ℝ E := NormedSpace.restrictScalars ℝ 𝕜 E
   have hp : (1 : ℝ) < 2 := by norm_num
@@ -558,7 +560,7 @@ def TangentAt [m : MeasurableSpace Ω] {V : Type*} [MeasurableSpace V]
   ∀ A : Set Ω, MeasurableSet[F k] A → ∀ B : Set V, MeasurableSet B →
     μ (A ∩ d ⁻¹' B) = μ (A ∩ e ⁻¹' B)
 
-/-- Conditional equality in law is symmetric. -/
+/-- Worked deduction. Equality of the conditional laws gives symmetry of tangency. -/
 theorem TangentAt.symm [m : MeasurableSpace Ω] {V : Type*} [MeasurableSpace V]
     {μ : Measure Ω} {F : Filtration ℕ m} {k : ℕ} {d e : Ω → V} (h : TangentAt μ F k d e) :
     TangentAt μ F k e d := fun A hA B hB => (h A hA B hB).symm
@@ -582,7 +584,7 @@ theorem predictable_scalar_transform [NormedSpace ℝ E] [CompleteSpace E]
     eLpNorm (fun w => c₀ • x w + ∑ i, c i w • d i w) (ENNReal.ofReal p) μ ≤
       C * eLpNorm (fun w => x w + ∑ i, d i w) (ENNReal.ofReal p) μ := by sorry
 
-/-- A conditionally exchangeable pair admits a transformed terminal comparison with one UMD factor. -/
+/-- Conditional exchangeability gives the transformed terminal estimate with one UMD factor. -/
 theorem tangent_transform [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
     [m : MeasurableSpace Ω] (μ : Measure Ω) (F : Filtration ℕ m) [SigmaFiniteFiltration μ F]
     {p : ℝ} (hp : 1 < p) {C : ℝ≥0} (hC : CubeBound 𝕜 E p C) {n : ℕ}
@@ -594,8 +596,9 @@ theorem tangent_transform [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace
     eLpNorm (fun w => c₀ • x w + ∑ i, c i w • e i w) (ENNReal.ofReal p) μ ≤
       C * eLpNorm (fun w => x w + ∑ i, d i w) (ENNReal.ofReal p) μ := by sorry
 
-/-- Unit coefficients and interchange of the pair give both terminal inequalities. -/
-theorem tangent_terminal_comparison [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+/-- Worked deduction. Unit coefficients and symmetry give both terminal inequalities. -/
+theorem tangent_terminal_comparison [NormedSpace ℝ E] [CompleteSpace E]
+    [MeasurableSpace E] [BorelSpace E]
     [m : MeasurableSpace Ω] (μ : Measure Ω) (F : Filtration ℕ m) [SigmaFiniteFiltration μ F]
     {p : ℝ} (hp : 1 < p) {C : ℝ≥0} (hC : CubeBound 𝕜 E p C) {n : ℕ}
     (d e : Fin n → Ω → E) (hd : LpDifferences μ F p d) (he : LpDifferences μ F p e)
@@ -641,7 +644,8 @@ theorem atomic_decoupling [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace
     (hy : ∀ i, Measurable (y i)) (ind : ProbabilityTheory.iIndepFun y ν)
     (law : ∀ i, ν.map (y i) = (μ (A.cell i))⁻¹ • μ.restrict (A.cell i))
     {p : ℝ} (hp : 1 < p) {C : ℝ≥0} (hC : CubeBound 𝕜 E p C)
-    (φ : ι → Ω → E) (hφ : ∀ i, MemLp (φ i) (ENNReal.ofReal p) μ ∧ Function.support (φ i) ⊆ A.cell i ∧
+    (φ : ι → Ω → E)
+    (hφ : ∀ i, MemLp (φ i) (ENNReal.ofReal p) μ ∧ Function.support (φ i) ⊆ A.cell i ∧
       (∫ x, φ i x ∂μ) = 0 ∧ ∀ j, A.level j = A.level i + 1 → A.cell j ⊆ A.cell i →
         ∀ x ∈ A.cell j, ∀ z ∈ A.cell j, φ i x = φ i z)
     (c : ι → 𝕜) (hc : ∀ i, ‖c i‖ = 1) (s : Finset ι) :
@@ -650,7 +654,7 @@ theorem atomic_decoupling [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace
       (fun _ => c i • φ i (y i w.2)) w.1) (ENNReal.ofReal p) (μ.prod ν)
     a ≤ C * b ∧ b ≤ C * a := by sorry
 
-/-- Both coefficients may depend on the past of both copies. Only the output space has a UMD bound. -/
+/-- Both coefficients may use the joint past. The UMD bound is on the output space. -/
 theorem decouple_independent [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace 𝕜 G] [CompleteSpace G]
     [m : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Filtration ℕ m)
@@ -667,7 +671,7 @@ theorem decouple_independent [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSp
 
 /-! ## Layer 6: Stein’s inequality, type and cotype, and iterated mixed norms -/
 
-/-- Randomized conditional expectations satisfy Stein’s inequality with the upper randomized bound. -/
+/-- The upper randomized bound gives Stein’s inequality for conditional expectations. -/
 theorem stein [NormedSpace ℝ E] [CompleteSpace E] [m : MeasurableSpace Ω]
     (μ : Measure Ω) (F : Filtration ℕ m) [SigmaFiniteFiltration μ F]
     {p : ℝ} (hp : 1 < p) {C : ℝ≥0} (hC : RandomBound E true p C)
@@ -695,7 +699,7 @@ def RadType (E : Type*) [NormedAddCommGroup E] (s : ℝ) (T : ℝ≥0) : Prop :=
 def RadCotype (E : Type*) [NormedAddCommGroup E] (s : ℝ) (K : ℝ≥0) : Prop :=
   ∀ n (x : Fin n → E), (∑ i, ‖x i‖ ^ s) ^ (1 / s) ≤ K * cubeNorm s (radSum x)
 
-/-- Missing one finite real ℓ¹ block at distortion arbitrarily close to one forces type above one. -/
+/-- Excluding one finite real ℓ¹ block at arbitrarily small distortion gives type above one. -/
 theorem type_of_missing_l1_block [NormedSpace ℝ E] {m : ℕ} (hm : 2 ≤ m)
     (h : ¬ TauCeti.FinitelyRepresentable ℝ (PiLp 1 (fun _ : Fin m => ℝ)) E) :
     ∃ (s : ℝ) (T : ℝ≥0), 1 < s ∧ s ≤ 2 ∧ RadType E s T := by sorry
@@ -709,7 +713,7 @@ theorem umd_type_cotype_exponents [CompleteSpace E] (h : IsUMD 𝕜 E) :
     (∃ (s : ℝ) (T : ℝ≥0), 1 < s ∧ s ≤ 2 ∧ RadType E s T) ∧
     (∃ (q : ℝ) (K : ℝ≥0), 2 ≤ q ∧ RadCotype E q K) := by sorry
 
-/-- The lower randomized estimate transfers type to martingale differences with the product constant. -/
+/-- The lower randomized bound transfers type to martingale type with the product constant. -/
 theorem type_to_martingale [NormedSpace ℝ E] [CompleteSpace E] [m : MeasurableSpace Ω]
     (μ : Measure Ω) (F : Filtration ℕ m) [SigmaFiniteFiltration μ F] {s : ℝ} (hs : 1 < s)
     (hs' : s ≤ 2) {B T : ℝ≥0} (hB : RandomBound E false s B) (hT : RadType E s T)
@@ -717,7 +721,7 @@ theorem type_to_martingale [NormedSpace ℝ E] [CompleteSpace E] [m : Measurable
     eLpNorm (fun w => ∑ i, d i w) (ENNReal.ofReal s) μ ≤ (B * T : ℝ≥0) *
       eLpNorm (fun w => (∑ i, ‖d i w‖ ^ s) ^ (1 / s)) (ENNReal.ofReal s) μ := by sorry
 
-/-- The upper randomized estimate transfers cotype to martingale differences with the product constant. -/
+/-- The upper randomized bound transfers cotype to martingale cotype with the product constant. -/
 theorem cotype_to_martingale [NormedSpace ℝ E] [CompleteSpace E] [m : MeasurableSpace Ω]
     (μ : Measure Ω) (F : Filtration ℕ m) [SigmaFiniteFiltration μ F] {s : ℝ} (hs : 2 ≤ s)
     {A K : ℝ≥0} (hA : RandomBound E true s A) (hK : RadCotype E s K)
@@ -734,7 +738,8 @@ def OneUnconditional {ι : Type*} (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜
 def steinFamilyConstant {ι : Type*} (𝕜 : Type*) [RCLike 𝕜] [NormedSpace 𝕜 E]
     (x : ι → E) : ℝ≥0∞ :=
   ⨅ (C : ℝ≥0) (_ : ∀ (M : ℕ) (μ : Measure (Fin M)) [IsProbabilityMeasure μ]
-    (F : Filtration ℕ (⊤ : MeasurableSpace (Fin M))) (n : ℕ) (j : Fin n ↪ ι) (a : Fin n → Fin M → 𝕜),
+    (F : Filtration ℕ (⊤ : MeasurableSpace (Fin M))) (n : ℕ) (j : Fin n ↪ ι)
+    (a : Fin n → Fin M → 𝕜),
     eLpNorm (fun w => ∑ i, (μ[a i | F i.val]) w • x (j i)) 1 μ ≤
       C * eLpNorm (fun w => ∑ i, a i w • x (j i)) ∞ μ), (C : ℝ≥0∞)
 
