@@ -179,6 +179,50 @@ SchemeAndStackFoundations §§4.2–4.4; Mathlib `MvPowerSeries`, `IsAdicComplet
   minimal presentation `B → B`. The presentation `B⟦x⟧ ↠ B`, `x ↦ 0`, has one relation and is
   not minimal; applying the zero-obstruction bound to it would assert `1 ≤ 0`.
 
+### F.0.3 Special-fibre components of completed products have unique generic generalisations
+
+**Unique generalisation in completed products.** Let `B_1,…,B_m`, `m≥1`, be `𝒪`-flat coefficient
+rings, `d_i=dim(B_i/ϖB_i)` and `T=⊗̂_𝒪 B_i` as in F.0.1. Assume that each `B_i` is equidimensional
+of absolute dimension `1+d_i`, that `B_i/𝔭` is geometrically integral in the sense of F.0.1 for
+every minimal prime `𝔭` of `B_i`, and that every minimal prime of `B_i/ϖB_i` contains exactly one
+minimal prime of `B_i`. Prove that every minimal prime of `T/ϖT` contains exactly one minimal prime
+of `T`. For trivial characters, and for pairwise distinct characters, the reduced flat closures of
+[2.15](#215-components-for-ihara-avoidance) are equidimensional and have the unique-generalisation
+property; they satisfy the geometric hypothesis whenever their minimal-prime quotients are
+geometrically integral.
+
+By F.0.1 the minimal primes of `T` are the kernels `P(𝔭_•)` of the maps
+`T→⊗̂_𝒪(B_i/𝔭_i)` for tuples of minimal primes `𝔭_i` of `B_i`, each quotient `T/P(𝔭_•)`
+has dimension `1+Σd_i`, and `P(𝔭_•)` contains `ι_i(𝔭_i)` for the factor maps `ι_i:B_i→T`.
+Let `Q` be a minimal prime of `T/ϖT` and `P(𝔭_•)⊆Q`. Since `ϖ` is a nonzero nonunit of the
+complete local domain `T/P(𝔭_•)`, the principal ideal theorem and catenarity give
+`dim T/Q=Σd_i`. Put `𝔮_i=ι_i⁻¹(Q)`, a prime of `B_i` containing `ϖ` and `𝔭_i`. The maps
+`B_i/𝔮_i→T/Q` induce, by the coproduct property of F.0.1, a surjection `⊗̂_𝒪(B_i/𝔮_i)→T/Q`.
+Its source is a completed product of complete local `k`-algebras with residue `k`, of
+dimension `Σ dim(B_i/𝔮_i)` (DeformationAndDerivedPatchingAlgebra §6.8). Hence
+`Σd_i≤Σ dim(B_i/𝔮_i)≤Σd_i`, so `dim(B_i/𝔮_i)=d_i` and `𝔮_i` is a minimal prime of
+`B_i/ϖB_i`. A second minimal prime `P(𝔭′_•)⊆Q` gives `𝔭_i,𝔭′_i⊆𝔮_i`, hence `𝔭′_i=𝔭_i` for
+every `i` by the hypothesis on `B_i`, and `P(𝔭′_•)=P(𝔭_•)`.
+
+*Needs:* [F.0.1](#f01-completed-coefficient-products-and-dimensions);
+DeformationAndDerivedPatchingAlgebra §6.8; SchemeAndStackFoundations §§0.16, 0.21.
+
+**Checks.**
+
+- **product_components_nodes.** For `B_1=B_2=𝒪[[x,y]]/(xy)` the product
+  `𝒪[[x,y,x′,y′]]/(xy,x′y′)` has the four minimal primes `(x,x′)`, `(x,y′)`, `(y,x′)`,
+  `(y,y′)`. Adjoining `ϖ` to each gives the four minimal primes of the special fibre, and
+  `(ϖ,x,x′)` contains `(x,x′)` and no other minimal prime.
+- **product_components_geometric_integrality.** Take `𝒪=ℤ_p`, `p` odd, and
+  `B_1=B_2=𝒪′=𝒪[α]` with `α²=p`. Each factor is a domain whose special fibre `k[α]/(α²)` has
+  one minimal prime, containing `(0)`. The product `𝒪′⊗_𝒪𝒪′≅𝒪′[y]/((y−α)(y+α))` has the two
+  minimal primes `(y−α)` and `(y+α)`, while its special fibre `k[x,y]/(x²,y²)` has a single
+  prime, containing both. Here geometric integrality fails: `𝒪′⊗̂_𝒪𝒪′` is not a domain.
+- **product_components_factor_hypothesis.** `B=𝒪[[x,y]]/(x(x−ϖ))` is `𝒪`-flat with minimal
+  primes `(x)` and `(x−ϖ)`, both contained in `(ϖ,x)`, the only minimal prime of its special
+  fibre `k[[x,y]]/(x²)`. The factor hypothesis fails, and so does the conclusion for
+  `B⊗̂_𝒪𝒪[[z]]`.
+
 ### F.1.1 The lifting functor
 
 **Lifts.** The carrier is the framed lifting functor of PadicLocalLanglandsForGL2Qp, §0.4, for
@@ -1617,6 +1661,23 @@ Let `ψ` lift `det ρ̄` and `χ=ψ∘Art_K|_μ` on the selected local-Artin tor
 
 (Sources: [BIP23], §5, (30) and Proposition 5.1, arXiv v2 pp. 47–48; [BIP23], Lemma 5.3, arXiv v2 p. 48.)
 
+### 1.25 The fixed-multiplier `𝒢_n`-valued lifting ring at a real place
+
+Let `F` be a CM field, `v` a real place of `F⁺` and `c_v` its complex conjugation, so that `G_{F⁺_v}={1,c_v}`. Use the group `𝒢_n=(GL_n×GL_1)⋊{1,j}` of `ArithmeticGaloisRepresentations` §7.4, with `j(g,μ)j⁻¹=(μg^{−T},μ)`, multiplier `ν(g,μ)=μ` and `ν(j)=−1`. Let `r̄:{1,c_v}→𝒢_n(k)` be a homomorphism with `r̄(c_v)∉𝒢_n⁰(k)` and `ν(r̄(c_v))=−1`. For `A∈C_𝒪` let `D_v(A)` be the set of homomorphisms `r:{1,c_v}→𝒢_n(A)` lifting `r̄` with `ν(r(c_v))=−1`. Every `p` is allowed, including `p=2`.
+
+Prove that `r̄(c_v)=(S̄,1)j` with `S̄∈GL_n(k)` symmetric, and that `r↦S`, where `r(c_v)=(S,1)j`, identifies `D_v(A)` with the set of symmetric `S∈GL_n(A)` reducing to `S̄`. For a symmetric `S₀∈M_n(𝒪)` lifting `S̄`, the functor `D_v` is represented by `R_v=𝒪[[x_{ij}:1≤i≤j≤n]]`, with universal lift `c_v↦(S₀+X,1)j`, where `X` is the symmetric matrix with entries `x_{ij}=x_{ji}`. Thus `R_v` is formally smooth over `𝒪` of relative dimension `n(n+1)/2`, and its tangent space `D_v(k[ε]/(ε²))` has dimension `n(n+1)/2`. Beyond `ν(r̄(c_v))=−1`, which is oddness at `v` in the sense of `ArithmeticGaloisRepresentations` §7.4, no hypothesis on `S̄` enters; at `p=2` the statement covers `r̄(c_v)` conjugate to `(1_n,1)j`.
+
+The proof is the computation `((S,m)j)²=(mSS^{−T},m²)` and `ν((S,m)j)=−m` in `𝒢_n(A)`. The multiplier condition gives `m=1`, and `r(c_v)²=1` becomes `S=S^T`; a homomorphism from `{1,c_v}` is the choice of an element of square one, and `S` is invertible because `S̄` is. The residual assertion is the case `A=k`.
+
+**Checks.**
+
+- `n=1`: `r(c_v)=(s,1)j` with `s` any unit reducing to `s̄`, so `R_v=𝒪[[x₁₁]]`. This matches the rank-one computation of `ArithmeticGaloisRepresentations` §7.4, where `((a,μ₀)j)²=1` forces `ν=−1`.
+- For odd `p`, `c_v` acts on `ad r̄=𝔤𝔩_n` by `X↦−S̄X^TS̄⁻¹`. Its invariants are the `X` with `XS̄` antisymmetric, of dimension `n(n−1)/2`, so the odd-prime count `n²−h⁰` of the kind in [1.11](#111-archimedean-deformation-rings-for-odd-p) gives `n(n+1)/2` again. At `p=2` the invariants are the `X` with `XS̄` symmetric, of dimension `n(n+1)/2`, and `n²−h⁰=n(n−1)/2` is not the relative dimension; the explicit equation `S=S^T` gives it.
+- With multiplier value `+1` the same computation requires `S=−S^T`. At `p=2` and `S̄=1_n` the diagonal gives `2s_{ii}=0` with `s_{ii}` a unit, so the representing ring is killed by `2` and has no `𝒪`-point; the value `−1` is essential.
+- For `n=2` this differs from [1.14](#114-the-odd-archimedean-deformation-ring-at-p--2): there the `GL₂`-valued odd involutions satisfy the quadric `a²+bc=1`, singular at the identity when `p=2`, whereas here the coset of `j` turns the condition into the linear equation `S=S^T`.
+
+*Needs:* `ArithmeticGaloisRepresentations`, §7.4 (`CHTGroup`, its multiplier and the computation for `Γ=ℤ/2`); [1.17](#117-g-valued-framed-deformation-rings); [F.1.1](#f11-the-lifting-functor); `MvPowerSeries` (Mathlib).
+
 ### Examples
 
 For `p` odd and `K=ℚ_p`, the rank-one trivial residual character has `R□=𝒪[[X,Y]]`, the two parameters being pro-`p` units and Frobenius. There is no framing variable in rank one. If the determinant is fixed, a rank-one lift is that determinant character itself and its ring is `𝒪`; scalar twisting identifies the unfixed ring with the character ring. For Schur rank-two residual data, forgetting the basis instead has three formal variables: `R□≅R[[X₁,X₂,X₃]]`, with the forgetful structural map retained.
@@ -2198,6 +2259,68 @@ Over a local function field of characteristic `ℓ≠p`, every residual `GL_d` r
 
 (Sources: [FKP22], §8, proof of Theorem 8.1, arXiv v5 p. 38; [FKP22], §2, arXiv v5 pp. 8–9.)
 
+### 2.31 Unramified residual representations without Frobenius eigenvalue ratio `q`: every lift is unramified
+
+Let `ℓ≠p`, let `ρ̄:G_K→GL_d(k)` be unramified, `φ` an arithmetic Frobenius and `α₁,…,α_d∈k̄` the roots of the characteristic polynomial of `ρ̄(φ)`, with multiplicity. Assume `α_i≠qα_j` for all `i,j`, the case `i=j` included; for `K=ℚ_ℓ` this says that no ratio of two eigenvalues equals `ℓ`. The eigenvalues of conjugation by `ρ̄(φ)` on `M_d(k̄)` are the ratios `α_iα_j⁻¹`, a set closed under inversion, and inertia acts trivially on `ad ρ̄(1)`; so the hypothesis is equivalent to `H⁰(G_K,ad ρ̄(1))=0`. The case `i=j` forces `q≢1 mod p`.
+
+Prove that for every `A∈C_𝒪`, Artinian or not, reduced or not, every lift `ρ:G_K→GL_d(A)` of `ρ̄` is unramified. Hence the unramified quotient of [2.2](#22-unramified-lifts) is all of `R□`, which is therefore formally smooth of relative dimension `d²`, in accordance with [2.4](#24-structure-of-unrestricted-lifting-rings-away-from-p); with a fixed unramified determinant every lift is again unramified and the relative dimension is `d²−1`. The `GSp₄` analogue with fixed multiplier is the last assertion of [1.20](#120-presentations-of-g-valued-framed-rings-and-central-quotients).
+
+The image `ρ(I_K)` lies in `ker(GL_d(A)→GL_d(k))`, which is pro-`p`, while `P_{K,p}=ker(I_K→ℤ_p)` has only prime-to-`p` finite quotients ([2.1](#21-the-tame-quotient-and-the-reduction-to-tame-pieces), [2.6](#26-the-q-tame-group)). So `ρ(P_{K,p})=1`, and `ρ` is given by the tame pair `Φ=ρ(φ)`, `Σ=ρ(σ)` of 2.6, where `σ∈I_K` maps to a topological generator of `I_K/P_{K,p}≅ℤ_p`, `ΦΣΦ⁻¹=Σ^q` and `Σ≡1` modulo `𝔪_A`. Suppose `Σ=1+X` with the entries of `X` in `𝔪_A^n`, `n≥1`. The entries of `X^j`, `j≥2`, lie in `𝔪_A^{n+1}`, so the tame relation gives `ΦXΦ⁻¹≡qX` modulo `𝔪_A^{n+1}`. The class of `X` lies in `M_d(k)⊗_k𝔪_A^n/𝔪_A^{n+1}`, on which `Φ` acts by conjugation through `ρ̄(φ)`; since `q` is not an eigenvalue of that conjugation, the class is zero. By induction `Σ≡1` modulo every `𝔪_A^n`, so `Σ=1` because `A` is separated, and `ρ(I_K)=1` because `P_{K,p}` and `σ` topologically generate `I_K`.
+
+**Checks.**
+
+- `d=1`: the hypothesis is `q≢1 mod p`, and then the inertia factor `ℤ_p/(q−1)` of `T_q^{ab}` in 2.6 vanishes. The ramified first-order character in the Checks of 2.2 has `q≡1 mod p`, where the hypothesis fails.
+- `p=3`, `K=ℚ₂`, `q=2`: for `ρ̄(φ)=diag(2,1)` the ratio `2=q` occurs, and over `k[ε]/(ε²)` the pair `Φ=diag(2,1)`, `Σ=1+εE₁₂` satisfies `ΦΣΦ⁻¹=1+2εE₁₂=Σ²`. It is a ramified lift of an unramified representation.
+- `p=3`, `q=2`: if `ρ̄(φ)` has the irreducible characteristic polynomial `X²+X+2` over `𝔽₃`, its roots `α`,`α³` satisfy `α⁴=2=−1` and have order 8. The ratios `1` and `α^{±2}` have orders 1 and 4, while `q=−1` has order 2, so every lift is unramified.
+- The ramified lifts of the trivial representation in [2.15](#215-components-for-ihara-avoidance) occur at `q≡1 mod p`, where the case `i=j` of the hypothesis fails.
+
+*Needs:* [2.1](#21-the-tame-quotient-and-the-reduction-to-tame-pieces); [2.6](#26-the-q-tame-group); [2.2](#22-unramified-lifts); [2.4](#24-structure-of-unrestricted-lifting-rings-away-from-p); [1.1](#11-the-local-framed-deformation-ring); [1.20](#120-presentations-of-g-valued-framed-rings-and-central-quotients).
+
+### 2.33 The two-scalar Taylor–Wiles condition without residual semisimplicity
+
+Let `ℓ≠p`, `p>d≥2` and `q≡1 mod p`. Let `ρ̄:G_K→GL_d(k)` be unramified, `φ` an arithmetic Frobenius and `α∈k` a simple root of the characteristic polynomial `(X−α)ḡ(X)` of `ρ̄(φ)`, so that `ḡ(α)≠0`; `ρ̄(φ)` need not be semisimple. Let `ξ:G_K→𝒪^×` be an unramified character lifting `det ρ̄`, and `Δ` the maximal `p`-power quotient of the residue-field units of `K`, cyclic of order `p^m` with `p^m`∥`q−1`.
+
+**Block projectors.** For `A∈C_𝒪` and a lift `ρ`, the characteristic polynomial of `ρ(φ)` has a unique root `α_ρ∈A` lifting `α`, since `A` is Henselian and `α` is simple, and it factors as `(X−α_ρ)g_ρ(X)` with `g_ρ(α_ρ)∈A^×`. Put `e_ρ=g_ρ(α_ρ)⁻¹g_ρ(ρ(φ))`. Cayley–Hamilton gives `(ρ(φ)−α_ρ)e_ρ=0`; writing `g_ρ(X)−g_ρ(α_ρ)=(X−α_ρ)h_ρ(X)` gives `1−e_ρ=−g_ρ(α_ρ)⁻¹(ρ(φ)−α_ρ)h_ρ(ρ(φ))`, hence `e_ρ(1−e_ρ)=0`. So `A^d=L_ρ⊕W_ρ`, with `L_ρ=e_ρA^d` free of rank one, on which `ρ(φ)` acts by `α_ρ`, and `W_ρ=(1−e_ρ)A^d` free of rank `d−1`; they lift the generalised eigenspace of `α` and the sum of the other generalised eigenspaces of `ρ̄(φ)`. Uniqueness of `α_ρ` makes `e_ρ` natural under coefficient maps, and `e_{bρb⁻¹}=be_ρb⁻¹`.
+
+**The condition.** Let `𝒟^{TW,ξ}_α(A)` be the set of lifts `ρ` with `det ρ=ξ` such that each `ρ(g)`, `g∈I_K`, acts on `L_ρ` and on `W_ρ` by scalars `θ_ρ(g)` and `η_ρ(g)`; equivalently `ρ(g)=tr(ρ(g)e_ρ)e_ρ+(d−1)⁻¹tr(ρ(g)(1−e_ρ))(1−e_ρ)` for all `g∈I_K`. For semisimple `ρ̄(φ)` this is the condition of [2.16](#216-taylorwiles-local-conditions-in-rank-n-the-tangent-dimension), with `ψ_A=θ_ρ` on the selected line and `ψ_B=η_ρ` on its complement. Prove:
+
+1. `θ_ρ` and `η_ρ` are continuous characters of `I_K` congruent to one and trivial on `P_{K,p}`, with `θ_ρη_ρ^{d−1}=1` and `θ_ρ^{q−1}=η_ρ^{q−1}=1`. Indeed `ρ` factors through `T_q` ([2.6](#26-the-q-tame-group)), `ρ(φ)` preserves `L_ρ` and `W_ρ` and so commutes with every `ρ(g)`, `g∈I_K`, and the tame relation gives `ρ(g)^{q−1}=1`; the determinant gives the product relation. Hence `θ_ρ` and `η_ρ` factor through the inertia factor `ℤ_p/(q−1)ℤ_p` of `T_q^{ab}`, which `Art_K` identifies with `Δ`.
+2. `𝒟^{TW,ξ}_α` is a local deformation problem in the sense of [F.3.1](#f31-local-deformation-problems). The residual point has trivial inertia; strict conjugation transports `e_ρ`, traces and scalars, and coefficient maps preserve them; the displayed identity has coefficients computed over `A`, `d−1` being a unit because `p>d`, so injective maps, jointly injective families, fibre products and separated filtrations detect it. Its representing quotient `R^{TW,ξ}_α` of `R□` is cut out by the entries of `ρ^□(g)−θ(g)e−η(g)(1−e)`, `g∈I_K`, where `e=e_{ρ^□}`, `θ(g)=tr(ρ^□(g)e)` and `η(g)=(d−1)⁻¹tr(ρ^□(g)(1−e))`, together with `det ρ^□(g)−ξ(g)`, `g∈G_K`.
+3. `[u]↦θ(Art_K(u))`, `u∈𝒪_K^×`, defines an `𝒪[Δ]`-algebra structure on `R^{TW,ξ}_α`. Since `p∤d−1`, `η=θ^{−1/(d−1)}` on the `p`-group `Δ`, so the map defined through `η` differs by an automorphism of `Δ` and has the same augmentation ideal; so does the map for the other normalization of `Art_K`, which differs by inversion on `Δ`.
+4. `R^{TW,ξ}_α⊗_{𝒪[Δ]}𝒪`, along the augmentation, represents the lifts in the condition with `θ=1`, hence `η=1` and `ρ(I_K)=1`; every unramified lift of determinant `ξ` satisfies the condition. So it is the fixed-determinant unramified quotient of [2.2](#22-unramified-lifts), formally smooth of relative dimension `d²−1`.
+5. Let `L⊆H¹(G_K,ad⁰ρ̄)` be the image of the tangent space of the condition, through the fixed-determinant adapter of [F.3.2](#f32-deformation-problems-are-invariant-ideals-of-the-lifting-ring) with `p∤d`. Then `dim_kL−h⁰(G_K,ad⁰ρ̄)=1`. Let `ē` be the residual projector and `X₀=(d−1)ē−(1−ē)`. A first-order lift `(1+εc)ρ̄`, `c∈Z¹(G_K,ad⁰ρ̄)`, satisfies the condition iff `c(σ)∈kX₀`, where `σ∈I_K` maps to a topological generator of `I_K/P_{K,p}≅ℤ_p` (2.6): on `I_K` the condition reads `c(g)=a(g)ē+b(g)(1−ē)`, and trace zero gives `a+(d−1)b=0`. Every multiple of `X₀` occurs, through the tame pair `(ρ̄(φ),1+εX₀)`, because `ē` is a polynomial in `ρ̄(φ)` and `q=1` in `k`. Coboundaries vanish on `I_K`, so restriction to `σ` maps `L` onto the line `kX₀` with kernel the unramified classes, whose dimension is `h⁰(G_K,ad⁰ρ̄)`: conjugation by `ρ̄(φ)` minus one has kernel and cokernel of equal dimension on `ad⁰ρ̄`.
+
+**Checks.**
+
+- `d=3`, `p=5`, `q=11`, `ρ̄(φ)=diag(2)⊕[[1,1],[0,1]]`: `α=2` is simple and `ρ̄(φ)` is not semisimple. Over `𝒪=ℤ₅[ζ₅]` take `ρ(φ)` with the same integer entries and `ρ(σ)=diag(ζ₅⁻²,ζ₅,ζ₅)`. They commute, `ρ(σ)^{11}=ρ(σ)` and `det ρ(σ)=1`, so this ramified lift satisfies the condition with `θ(σ)=ζ₅⁻²` and `η(σ)=ζ₅`.
+- For the same `ρ̄`, the centraliser of `ρ̄(φ)` in `𝔤𝔩₃` is `k⊕{a+bE₂₃}`, of dimension 3, so `h⁰(G_K,ad⁰ρ̄)=2`, `dim L=3` and `X₀=diag(2,−1,−1)`.
+- A repeated eigenvalue gives no projector: for `d=2` and `ρ̄(φ)=[[1,1],[0,1]]` the characteristic polynomial `(X−1)²` has no simple root.
+- If `q≢1 mod p`, the relation `θ^{q−1}=1` in the pro-`p` group `1+𝔪_A` forces `θ=1`, and the condition reduces to the fixed-determinant unramified one; `q≡1 mod p` is what makes `Δ` nontrivial.
+
+*Needs:* [2.16](#216-taylorwiles-local-conditions-in-rank-n-the-tangent-dimension); [2.6](#26-the-q-tame-group); [2.2](#22-unramified-lifts); [F.3.1](#f31-local-deformation-problems); [F.3.2](#f32-deformation-problems-are-invariant-ideals-of-the-lifting-ring); `ClassFieldTheory`, Layer 7 (the absolute local Artin map, its normalizations and conductors); `HenselianLocalRing` (Mathlib) with Tau Ceti `IsAdicComplete.henselianLocalRing`.
+
+(Sources: [CG18], §8.5.1, arXiv v2 pp. 81–82.)
+
+### 2.34 Rank-two minimal conditions with Teichmüller determinant: invariant summands and vexing primes
+
+Let `ℓ≠p`, let `ρ̄:G_K→GL₂(k)` be ramified, and let `ψ` be the Teichmüller lift of `det ρ̄`, the unique continuous lift whose values have order dividing `#k−1`. Write `𝒟^{min,ψ}` for the minimally ramified condition of [2.3](#23-minimally-ramified-lifts) with determinant `ψ`; by [F.3.2](#f32-deformation-problems-are-invariant-ideals-of-the-lifting-ring) it is represented by a quotient of the fixed-determinant framed ring. Let `σ∈I_K` map to a topological generator of `I_K/P_{K,p}≅ℤ_p` ([2.6](#26-the-q-tame-group)).
+
+**Invariant summands.** Assume `ρ̄^{I_K}≠0`. For `A∈C_𝒪` let `𝒞^ψ(A)` be the set of lifts `ρ` with `det ρ=ψ` whose inertia invariants `(A²)^{ρ(I_K)}` are a free rank-one direct summand of `A²`. Prove that `𝒞^ψ=𝒟^{min,ψ}` on every object of `C_𝒪`, Artinian ones included; in particular `𝒞^ψ` is a local deformation problem with the same representing quotient.
+
+As `ρ̄` is ramified, `ρ̄^{I_K}` is a line, and `ρ̄|_{I_K}` has semisimplification `1⊕χ̄`, where `χ̄=det ρ̄|_{I_K}` has order prime to `p`; on `I_K`, `ψ` is the Teichmüller lift of `χ̄`. If `χ̄≠1`, then `χ̄` is nontrivial on `P_{K,p}`, since a character of order prime to `p` cannot factor through `ℤ_p`, and inflation–restriction along `P_{K,p}` gives `H¹(I_K,k(χ̄^{±1}))=0`. So `ρ̄|_{I_K}≅1⊕χ̄`, `p∤#ρ̄(I_K)`, and `σ` may be chosen with `ρ̄(σ)=1`, whence `ψ(σ)=1`. The group `ρ(P_{K,p})` maps isomorphically onto the prime-to-`p` group `ρ̄(P_{K,p})`, and averaging over it splits `A²` into the free rank-one summand `(A²)^{ρ(P_{K,p})}` and a free rank-one complement, both preserved by `ρ(σ)`, which acts on them by scalars `s₁` and `s₂`. Then `(A²)^{ρ(I_K)}` is `ann_A(s₁−1)` times the first summand, free of rank one iff `s₁=1`; with `s₁s₂=ψ(σ)=1` this says `ρ(σ)=1`, that is, `ρ` kills `ker(ρ̄|_{I_K})`, which [2.8](#28-the-minimally-ramified-deformation-ring) identifies with minimal ramification when `p∤#ρ̄(I_K)`. If `χ̄=1`, then `ρ̄|_{I_K}` is unipotent and nontrivial, `ρ(P_{K,p})=1`, `ψ(σ)=1` and `(A²)^{ρ(I_K)}=ker(ρ(σ)−1)`. When this is a free rank-one summand, `ρ(σ)` acts on the free rank-one quotient by `det ρ(σ)=1`, so `(ρ(σ)−1)²=0`; the kernels of `(ρ(σ)−1)^j` are then that summand for `j=1` and `A²` for `j≥2`, lifting the residual kernels, which is the condition of 2.3. Conversely the case `j=1` of 2.3 is the invariant-summand condition.
+
+**Vexing primes.** If `ρ̄` is absolutely irreducible and `ρ̄|_{I_K}` is reducible over `k̄`, as at a vexing prime (`q≡−1 mod p`), then `ρ̄|_{I_K}` is a sum of two characters of order prime to `p` (Clifford), so `p∤#ρ̄(I_K)`, and by 2.8 minimal ramification is the condition that reduction is injective on `ρ(I_K)`. With or without fixed determinant it is a local deformation problem. Where `ρ̄` is unramified, 2.3 is the unramified condition of [2.2](#22-unramified-lifts).
+
+**Checks.**
+
+- The determinant is essential in the unipotent case: for `q≡1 mod p` and `𝒪=ℤ_p[ζ_p]`, `ρ(φ)=1` and `ρ(σ)=[[1,1],[0,ζ_p]]` define a lift of the ramified unipotent `ρ̄`, since `ρ(σ)` is diagonalizable with eigenvalues `1`,`ζ_p` and so `ρ(σ)^q=ρ(σ)`. Its invariants `𝒪e₁` are a free rank-one summand, but `(ρ(σ)−1)²=[[0,ζ_p−1],[0,(ζ_p−1)²]]≠0`, so it is not minimally ramified; its determinant `ζ_p` at `σ` is not Teichmüller.
+- Without `ρ̄^{I_K}≠0` the condition is empty: if `ρ̄|_{I_K}≅χ̄₁⊕χ̄₂` with both characters nontrivial, the residual invariants vanish and `ρ̄` itself fails it.
+- For unramified `ρ̄` the residual invariants are all of `k²`, of dimension two, so `ρ̄` itself fails the rank-one condition; the invariant-summand condition is used only at ramified `ρ̄` with `ρ̄^{I_K}` a line.
+
+*Needs:* [2.3](#23-minimally-ramified-lifts); [2.8](#28-the-minimally-ramified-deformation-ring); [2.1](#21-the-tame-quotient-and-the-reduction-to-tame-pieces); [2.6](#26-the-q-tame-group); [2.2](#22-unramified-lifts); [F.3.1](#f31-local-deformation-problems); [F.3.2](#f32-deformation-problems-are-invariant-ideals-of-the-lifting-ring).
+
+(Sources: the two conditions are those of [CG18], Definition 3.1, published pp. 310–311.)
+
 ### Examples
 
 Take `Φ=diag(qα,α)` and `σ=1+E₁₂` over a coefficient field, with `α` a unit. Then `ΦσΦ⁻¹=1+qE₁₂=σ^q` and `q(trΦ)²=(1+q)²detΦ`. Replacing `Φ` by the identity still gives unipotent inertia when `σ=1`, but fails the Steinberg eigenvalue relation for `q=2` over `ℚ`: its two sides are 8 and 9. Thus an inertia-only condition loses the Frobenius constraint.
@@ -2670,6 +2793,28 @@ For odd `p`, trivial inertia type, determinant `ε⁻¹` and BT weights `{0,−1
 *Needs:* [4.14.1](#4141-breuilkisin-stack-comparison-and-generic-reducedness); [4.14](#414-components-of-rank-two-barsottitate-deformation-rings); [4.6](#46-the-generic-fibre-of-the-flat-deformation-ring); [3.14](#314-fixed-determinant-crystalline-and-ordinary-rings-as-power-series-quotients).
 
 (Sources: [CN23], Lemma 5.3.3, arXiv v3 pp. 76–77; [CN23], Lemma 5.3.4, arXiv v3 p. 77; [CEGS], Theorem 1.3, arXiv v2 p. 4.)
+
+### 4.16 Trivial residual data over a field containing `ζ_p`: one ordinary component and a connected nonordinary locus
+
+Let `ζ_p∈K`, let `ρ̄` be the trivial rank-two representation, and let `R` be the rank-two Barsotti–Tate ring of [4.14](#414-components-of-rank-two-barsottitate-deformation-rings) with `v_ψ=1` for every embedding, framed and without fixed determinant. Since `ε̄=1`, the Tate module `ε⊕1` of `μ_{p^∞}×ℚ_p/ℤ_p` is a point of `R`; it is ordinary and a sum of characters. Prove:
+
+1. The ordinary points of `Spec R[1/p]` form a single irreducible component, and it contains `ε⊕1`.
+2. The nonordinary points of `Spec R[1/p]` form at most one connected component, hence at most one irreducible component, `R[1/p]` being regular.
+
+The map `r↦r^∨` identifies `R` with the ring of the dual lifts, which have weights `{0,−1}` as in [4.15](#415-unique-generalisation-of-generic-points-for-barsottitate-rings), and preserves ordinarity; so (1) and (2) hold for that ring, with split ordinary point `1⊕ε⁻¹`.
+
+For (1): for trivial residual data the ordinary part of the closed model fibre is `ℙ¹` by [4.13](#413-the-ordinary-locus-in-rank-two), which is connected. Ordinarity is constant on connected components of that fibre by [4.11](#411-the-ordinary-type-of-a-component), and [4.10](#410-connected-components-through-the-special-fibre) matches these with the connected components of `Spec R[1/p]`, which are irreducible because the generic fibre is regular (4.14). For (2): if the residue field of `K` is `𝔽_p`, then `K₀=ℚ_p`, and [4.12](#412-connectedness-of-the-non-ordinary-locus-in-rank-two) and 4.14 give connectedness. Otherwise dualize to weights `{0,−1}`. Every point then has determinant `ε⁻¹χ` with `χ` unramified and congruent to one, and twisting by the unique unramified square root of `χ` congruent to one, as in [4.14.1](#4141-breuilkisin-stack-comparison-and-generic-reducedness) for odd `p`, identifies the dual ring with `R^{ε⁻¹}[[T]]`, where `R^{ε⁻¹}` is the determinant-`ε⁻¹` ring of 4.15 and `T` the unramified twist parameter. The minimal primes of `R^{ε⁻¹}[[T]]` are the `𝔭[[T]]` for the minimal primes `𝔭` of `R^{ε⁻¹}`, and unramified twists preserve ordinarity; so `R` has at most one nonordinary component, because `R^{ε⁻¹}` has at most one by 4.15.
+
+**Checks.**
+
+- `K=ℚ_p(ζ_p)` has `e=p−1` and residue field `𝔽_p`; its ordinary part is the single component coming from the trivial-residual `ℙ¹`, as recorded in 4.14.
+- The two cases of (2) cover every `K∋ζ_p`: `K₀=ℚ_p` exactly when the residue field of `K` is `𝔽_p`.
+- Over `ℚ_p` itself `ζ_p∉ℚ_p` for odd `p` and `ε̄≠1`, so `ε⊕1` does not lift the trivial representation; 4.13 records that trivial data have no `{0,1}` lift there.
+- Ordinary status is constant on components (4.14), so the ordinary component and the nonordinary locus are disjoint open and closed parts of `Spec R[1/p]`; no nonordinary point lies on the component of `ε⊕1`.
+
+*Needs:* [4.10](#410-connected-components-through-the-special-fibre); [4.11](#411-the-ordinary-type-of-a-component); [4.12](#412-connectedness-of-the-non-ordinary-locus-in-rank-two); [4.13](#413-the-ordinary-locus-in-rank-two); [4.14](#414-components-of-rank-two-barsottitate-deformation-rings); [4.14.1](#4141-breuilkisin-stack-comparison-and-generic-reducedness); [4.15](#415-unique-generalisation-of-generic-points-for-barsottitate-rings).
+
+(Sources: [KisinFlat], Proposition (2.5.15), pp. 48–49; [KisinFlat], Corollary (2.5.16), p. 49; [CN23], Lemma 5.3.4, arXiv v3 p. 77.)
 
 ### Examples
 
@@ -3886,6 +4031,8 @@ extensionality, inclusion maps and surjectivity, and the trace-surjectivity crit
 maps. Its local-condition comparisons use F.3.1's jointly injective and truncation
 detection theorems. The fixed-determinant interfaces are those of F.2.9 and F.3.2.
 
+`AbelianSurfacesModularity`, §§4.5 and 6.6, uses §2.31 for the absence of ramified lifts of an unramified residual representation without Frobenius eigenvalue ratio `q`. `AutomorphyLiftingBeyondTaylorWiles`, §§1.4, 1.6 and 2.2, uses §2.33 for its two-scalar Taylor–Wiles local problems when residual Frobenius is not semisimple. §2.34 states part of the minimal conditions at ramified primes that `GL2ModularityLiftingPartII` needs in its conventions and §§3.5, 3.6 and 7.1. `PotentialAutomorphyInfrastructurePartII` uses §4.16 in §1.4 and §1.25 in §§4.4 and 5.3; §F.0.3 states the general lemma behind the component statement it needs in §§4.6 and 7.18.
+
 ## References and numbering
 
 Locators in the layers refer to the version linked here. Journal numbers are included where the original manuscript and publication differ. A number concordance identifies a result; it does not identify two texts word for word.
@@ -4083,6 +4230,7 @@ The contracts state the input needed at each boundary. Library declarations belo
 - PadicLocalLanglandsForGL2Qp, §0.4, supplies the framed and unframed lifting functors for any profinite group, rank and continuous residual representation over `k`, with coefficient functoriality; under `Φ_p` the chosen framed representing pair `(R^□,ρ^□)`, its noetherianity and the uniqueness of a comparison carrying one universal lift to another; under `End_(k[Γ])(ρ̄)=k` unframed pro-representability and the frame-forgetting map, formally smooth of relative dimension `n²−1`; the fixed-determinant functor, the actual determinant fibre for every `p`; the cochain tangent and obstruction maps; and, for finite `K/ℚ_p`, bounded labelled Hodge type and finite-image inertial type, the reduced `𝒪`-torsion-free potentially semistable and crystalline quotients with their criterion on all finite local coefficient algebras, nonreduced ones included, uniqueness, coefficient change, type-preserving twists and generic-fibre dimension formulas. Targets [F.2.3](#f23-the-universal-lifting-ring)–[F.2.6](#f26-framed-rings-are-power-series-over-unframed-rings), [F.2.9](#f29-fixed-determinant-rings-and-change-of-determinant), [F.2.10](#f210-representing-rings-under-change-of-coefficients) and [3.4](#34-potentially-semistable-deformation-rings-of-fixed-type)–[3.5](#35-potentially-semistable-loci-in-families-over-a-complete-local-base) use these objects; their notation abbreviates them on the common domain.
 - PadicLocalLanglandsForGL2Qp, §5.4, supplies the continuous degree-two determinant-law deformation ring of `G_(ℚ_p)` at every continuous residual law over finite `k`, reducible ones included, its closed fibre at a fixed determinant character, noetherianity and completed coefficient change, including the ring, its universal law and its universal property at the residual law of a block. [F.2.11](#f211-continuous-pseudodeformation-rings) restricts to it.
 - PadicLocalLanglandsForGL2Qp, §6.9, supplies the local Jacquet–Langlands correspondence and its `m=1` inverse restriction from `D×` to `GL_d(F)` at arbitrary degree `d`, fixed by the elliptic-character identity, with central characters, twists, contragredients and characteristic-zero coefficient descent. [2.26.1](#2261-division-algebra-types-and-characteristic-zero-transfer) transports it to the coefficients of 2.27.
+- `DeformationAndDerivedPatchingAlgebra`, §6.8, supplies the dimension of completed products of complete local `k`-algebras with residue `k`, support dimensions adding; [F.0.3](#f03-special-fibre-components-of-completed-products-have-unique-generic-generalisations) uses it to show that a special-fibre component of a completed product restricts to a special-fibre component of each factor.
 
 Mathlib at the pins supplies `MvPowerSeries`, `ProfiniteGrp`, `Module.Finite`, `IsAdicComplete`, `IsLocalRing.ResidueField` and `Matrix.symplecticGroup`. Its Weierstrass preparation and division declarations `PowerSeries.exists_isWeierstrassFactorization` and `PowerSeries.isWeierstrassDivision_weierstrassDiv_weierstrassMod` require a nonzero residue series. They are inputs to the presentation arguments, not already the local deformation theorems. The deformation-ring comparison with the imported block-centre identification and the `GL₃` weak minimal patching functor are local targets 3.8 and 6.30, with APIs and checks there.
 

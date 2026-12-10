@@ -24,19 +24,20 @@ the generic point, standard quadratic equations and their regularity, triangular
 systems, fully residually free groups and Lyndon length functions.
 
 Headline theorems that the pinned Tau Ceti already proves are not restated: Howson's theorem
-(§2.10, `Subgroup.FG.inf_of_isFreeGroup`); the exact Schreier formula (§2.11,
-`Subgroup.rank_sub_one_eq_index_mul_natCard_sub_one`); isomorphism of algebraic sets is
-isomorphism of coordinate groups (§5.12 (4), `TauCeti.GroupAlgGeom.coordGroup_iso_iff_wordMap_iso`);
-Merzljakov's theorem (§7.10, `FreeGroup.exists_formalSolution_of_skolem`); extensions of
-centralizers of fully residually free groups are fully residually free (§8.6,
-`TauCeti.LimitGroup.isFullyResiduallyFree_centralizerExt`); free groups are CSA
-(`IsFreeGroup.isCSA`); limit groups are the finitely generated fully residually free groups
-(`TauCeti.LimitGroup.isLimitGroup_iff_isFullyResiduallyFree`), equivalently the finitely
-generated groups satisfying the universal theory of `F₂`
-(`TauCeti.LimitGroup.isLimitGroup_iff_forall_isUniversal`); free groups are equationally
-Noetherian (`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_isFreeGroup`); and an algebraic set
-is irreducible exactly when its coordinate group is discriminated
-(`TauCeti.GroupAlgGeom.isIrreducible_V_iff_isDiscriminatedBy`).
+(`Subgroup.FG.inf_of_isFreeGroup`, §2.10); the exact Schreier formula for free groups
+(`Subgroup.rank_sub_one_eq_index_mul_natCard_sub_one`,
+`Subgroup.rank_sub_one_eq_index_mul_rank_sub_one`, §2.11); isomorphism of algebraic sets is
+isomorphism of coordinate groups (`TauCeti.GroupAlgGeom.coordGroup_iso_iff_wordMap_iso`,
+§5.12 (4)); Merzljakov's theorem (`FreeGroup.exists_formalSolution_of_skolem`, §7.10);
+free groups are CSA (`IsFreeGroup.isCSA`); limit groups are the finitely generated fully
+residually free groups (`TauCeti.LimitGroup.isLimitGroup_iff_isFullyResiduallyFree`),
+equivalently the finitely generated groups satisfying the universal theory of `F₂`
+(`TauCeti.LimitGroup.isLimitGroup_iff_forall_isUniversal`); free groups of any rank are
+equationally Noetherian (`TauCeti.GroupAlgGeom.isEquationallyNoetherian_of_isFreeGroup`); an
+algebraic set is irreducible exactly when its coordinate group is discriminated
+(`TauCeti.GroupAlgGeom.isIrreducible_V_iff_isDiscriminatedBy`); and an extension of the
+centralizer of a nonidentity element of a fully residually free group is fully residually free
+(`TauCeti.LimitGroup.isFullyResiduallyFree_centralizerExt`, §8.6).
 
 Not statable at the pins: the finite Makanin–Razborov diagrams (§10.7). Tau Ceti's diagrams
 `TauCeti.LimitGroup.MRDiagram` take their modular groups as data, and there is no carrier for the
@@ -59,17 +60,20 @@ theorem rank_coprod {G H : Type*} [Group G] [Group H] [Group.FG G] [Group.FG H]
     Group.rank (Monoid.Coprod G H) = Group.rank G + Group.rank H := by
   sorry
 
-/-- Existence of Grushko decompositions (§4.11(3)): every finitely generated group is the free
-product of finitely many nontrivial freely indecomposable groups, none infinite cyclic, and a
-free group of finite rank. -/
+/-- Existence of Grushko decompositions (§4.11(3)): every finitely generated group is the internal
+free product of finitely many nontrivial freely indecomposable subgroups, none infinite cyclic,
+and a free group of finite rank. Stated on Tau Ceti's `TauCeti.GrushkoDecomposition`, which asks
+nontriviality of each factor separately because Tau Ceti's `TauCeti.IsFreelyIndecomposable`
+holds for the trivial group. -/
 theorem nonempty_grushkoDecomposition (G : Type*) [Group G] [Group.FG G] :
     Nonempty (TauCeti.GrushkoDecomposition G) := by
   sorry
 
 /-- Uniqueness of Grushko decompositions (§4.11(3)): two Grushko decompositions of a group have
-free factors of the same rank, and their freely indecomposable factors agree up to permutation
-and conjugacy in `G`. -/
-theorem grushkoDecomposition_unique {G : Type*} [Group G] (D D' : TauCeti.GrushkoDecomposition G) :
+free factors of the same rank, and their freely indecomposable factors agree up to permutation and
+conjugacy in `G`. -/
+theorem grushkoDecomposition_unique {G : Type*} [Group G]
+    (D D' : TauCeti.GrushkoDecomposition G) :
     D.q = D'.q ∧ ∃ σ : Fin D.p ≃ Fin D'.p, ∀ i, ∃ g : G,
       D'.factor (σ i) = (D.factor i).map (MulAut.conj g).toMonoidHom := by
   sorry
