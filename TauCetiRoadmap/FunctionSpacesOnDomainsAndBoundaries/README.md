@@ -92,9 +92,8 @@ Rychkov's operator, and Layer 10 extends beyond Lipschitz domains with Jones' th
   `IteratedGradient`.
 - **Gagliardo energy.** For an open `U ⊆ ℝ^d`, `0 < τ < 1`, `1 ≤ p < ∞` and a field `f` on `U`,
   `[f]^p_{τ,p,U} = ∫_U ∫_U |f(x) − f(y)|^p / |x − y|^{d+τp} dx dy ∈ [0, ∞]`. It is
-  OperatorsOnBochnerSpaces §6.3's energy, which Tau Ceti realises from revision `947c3088c0e` on
-  as `TauCeti.slobodeckijEnergy (volume.restrict U) τ p f`; `Suggested.lean`, whose pin is older,
-  states it through `slobodeckijEnergy`, a definition with the same body.
+  OperatorsOnBochnerSpaces §6.3's energy, which Tau Ceti realises as
+  `TauCeti.slobodeckijEnergy (volume.restrict U) τ p f`.
 - **Fractional spaces on domains.** For `s = m + τ`, `m ∈ ℕ`, `0 < τ < 1`, `1 ≤ p < ∞`, `W^{s,p}(Ω)`
   is the space of `u ∈ W^{m,p}(Ω)` with `[∇^m u]_{τ,p,Ω} < ∞`, normed by
   `‖u‖_{W^{s,p}(Ω)} = ‖u‖_{W^{m,p}(Ω)} + [∇^m u]_{τ,p,Ω}`. For integer `s` it is `W^{s,p}(Ω)`.
@@ -146,9 +145,9 @@ Define `W^{s,p}(Ω)` for every open `Ω ⊆ ℝ^d`, `s > 0` and `1 ≤ p < ∞` 
 seminorm on the classes of finite energy, and those classes form a Banach space under
 `‖f‖_{L^p} + [f]_{τ,p,Ω}`. So `W^{s,p}(Ω)` is a subspace of `W^{m,p}(Ω)` and `‖·‖_{W^{s,p}(Ω)}` is a
 norm. For `0 < s < 1` the map `u ↦ u` is an isometric isomorphism from `W^{s,p}(Ω)` onto
-OperatorsOnBochnerSpaces §6.3's space, which Tau Ceti realises from revision `947c3088c0e` on as
+OperatorsOnBochnerSpaces §6.3's space, which Tau Ceti realises as
 `TauCeti.FractionalSobolev ℝ ℝ (volume.restrict Ω) s p`; Lean states the space through
-`slobodeckijEnergy` (Conventions). Prove:
+`TauCeti.slobodeckijEnergy` (Conventions). Prove:
 
 - **Completeness of every order.** `W^{s,p}(Ω)` is a Banach space: if `(u_n)` is Cauchy in it, then
   `u_n → u` in `W^{m,p}(Ω)` and `∇^m u_n → f` in OperatorsOnBochnerSpaces §6.3's space; both
@@ -560,7 +559,7 @@ Prove `isCompactOperator_frontierTrace`: for `1 < p < ∞` the trace `W^{1,p}(Ω
 and so is `W^{1,p}(Ω) → L^q(σ)` for every `q < p^♯` when `p < d` and every `q < ∞` when `p ≥ d` (the
 Lean statement is the case `q = p`). Route: if `u_n` is bounded in `W^{1,p}(Ω)`, a subsequence
 converges in `L^p(Ω)` by Rellich's theorem (PDE §1.6; Tau Ceti's
-`W1p.isCompactOperator_valueL_of_isLipschitzDomainWith`), and §4.1 gives
+`W1p.isCompactOperator_value_of_isLipschitzDomainWith`), and §4.1 gives
 `‖T(u_n − u_k)‖^p_p ≤ C‖u_n − u_k‖^{p−1}_p‖u_n − u_k‖_{W^{1,p}} → 0`; interpolate with §3.4 for
 `q > p`. Equivalently, §3.1 followed by §2.3's compact embedding.
 
@@ -1540,7 +1539,7 @@ extension theorem and the outward cusp.
 
 ### From Mathlib
 
-At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json`:
+At the revision `9a422c5` pinned by the content repository's `lake-manifest.json`:
 
 - `MeasureTheory.lintegral_liminf_le` (`Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean`) and
   `MeasureTheory.eLpNorm_add_le`
@@ -1584,13 +1583,13 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
 
 ### From Tau Ceti
 
-At the revision `2fd255d` pinned by the content repository's `lake-manifest.json` (file paths under
+At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json` (file paths under
 `TauCeti/`):
 
 - `Wkp` with `Wkp.value`, `Wkp.valueL`, `Wkp.iteratedGradient` and `Wkp.iteratedGradientL`
   (`Analysis/Sobolev/Wkp/Basic.lean`), and `TauCeti.IteratedGradient`
-  (`Analysis/Calculus/IteratedGradient.lean`): the spaces `W^{k,p}(Ω)` and their derivatives, used
-  throughout.
+  (`Analysis/Calculus/IteratedGradient/Basic.lean`): the spaces `W^{k,p}(Ω)` and their
+  derivatives, used throughout.
 - `Wkp.restrictL` (`Analysis/Sobolev/Wkp/Restriction.lean`): restriction to open subsets, used in
   §1.1, §6.4 and §10.2.
 - `W1p` with `W1p.value` and `W1p.gradient` (`Analysis/Sobolev/W1p/Basic.lean`), `Wkp0` with
@@ -1622,7 +1621,7 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
   set are constant, used in §4.3.
 - `TauCeti.lintegral_rpow_lintegral_mul_le` (`MeasureTheory/Integral/SchurTest.lean`): Schur's test,
   used in §6.3.
-- `W1p.isCompactOperator_valueL_of_isLipschitzDomainWith`
+- `W1p.isCompactOperator_value_of_isLipschitzDomainWith`
   (`Analysis/Sobolev/LipschitzDomain/RellichKondrachov.lean`): Rellich's theorem, used in §4.2.
 - `W1p.compL` (`Analysis/Sobolev/W1p/ChangeOfVariables.lean`): changes of variables, used in §5.3.
 - `W1p.morreyRepresentative` (`Analysis/Sobolev/W1p/Morrey.lean`) and `W1p0.sobolevEmbeddingL`
@@ -1635,9 +1634,9 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 - §1.3 (A3): `W^{k,p}(ℝ^d) = H^{k,p}(ℝ^d)` for `1 < p < ∞`, consumed in §6.4 and §7.2.
 - §1.4 (A4): the Lipschitz representatives of `W^{1,∞}`, consumed in §3.3 and §10.2.
 - §1.6 (A6): Lipschitz domains, their charts and surface measure, the trace with its kernel (also at
-  `p = ∞`, in Tau Ceti `W1p.frontierTraceTop` from revision `a4eec2ff116` on), the extension
-  operators of `W^{1,p}` for `1 ≤ p ≤ ∞` and Rellich's theorem, consumed in §1.2, §1.3, §2.1, §2.2,
-  §3.1–§3.4, §4.1–§4.3, §5.1–§5.3, §6.4, §8.1, §8.2, §9.2, §9.4, §9.5 and §10.1.
+  `p = ∞`, in Tau Ceti `W1p.frontierTraceTop`), the extension operators of `W^{1,p}` for `1 ≤ p ≤ ∞`
+  and Rellich's theorem, consumed in §1.2, §1.3, §2.1, §2.2, §3.1–§3.4, §4.1–§4.3, §5.1–§5.3, §6.4,
+  §8.1, §8.2, §9.2, §9.4, §9.5 and §10.1.
 - §1.8 (A8): the space of functions with vanishing trace on a boundary part, consumed in §8.3.
 - §2.1 (B8): the Fefferman–Stein inequality, consumed in §9.1.
 - §4.2 (D17): the Dirichlet problem with boundary data, consumed in §8.4.
@@ -1646,8 +1645,7 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 - §7.1 (X0.1): the dyadic partition, Bernstein's inequality and the Littlewood–Paley square
   function, consumed in §9.1 and §9.5.
 - §7.2 (X0.2): Besov spaces on `ℝ^d` with their embeddings and duality, consumed in §1.2, §7.2,
-  §7.3, §9.1, §9.3 and §9.5; in Tau Ceti `TemperedDistribution.MemBesov` from revision
-  `8f2d417937d` on.
+  §7.3, §9.1, §9.3 and §9.5; in Tau Ceti `TemperedDistribution.MemBesov`.
 - §9.1 (X2.1): the bounded `C^{1,1}` domains, consumed in §5.1 and §8.4.
 
 ### From TauCetiRoadmap.EllipticSystemsAndElasticity
@@ -1668,10 +1666,9 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
   consumed in §7.1, §8.2, §8.4 and §9.3.
 - §2.4: the real K-method and its functoriality, consumed in §7.1 and §9.3.
 
-Tau Ceti realises them from revision `f98bd9c3c20` on as `TauCeti.CompatibleCouple`,
-`TauCeti.CompatibleCouple.kFunctional`, `TauCeti.CompatibleCouple.ComplexMethodSpace` and
-`TauCeti.CompatibleCouple.KMethodSpace`, with the retracts
-`TauCeti.CompatibleCouple.ComplexMethodSpace.leftInverse_map` and
+Tau Ceti realises them as `TauCeti.CompatibleCouple`, `TauCeti.CompatibleCouple.kFunctional`,
+`TauCeti.CompatibleCouple.ComplexMethodSpace` and `TauCeti.CompatibleCouple.KMethodSpace`, with the
+retracts `TauCeti.CompatibleCouple.ComplexMethodSpace.leftInverse_map` and
 `TauCeti.CompatibleCouple.kMethod_eq_map_of_leftInverse`.
 
 ### From TauCetiRoadmap.PseudodifferentialOperators
@@ -1684,8 +1681,8 @@ Tau Ceti realises them from revision `f98bd9c3c20` on as `TauCeti.CompatibleCoup
 
 - §6.3: the Gagliardo energy and the fractional Sobolev space of order `0 < s < 1` on an open set,
   with the facts that the energy depends only on the class and that the finite-energy classes form
-  a Banach space, consumed in §1.1. Tau Ceti realises them from revision `947c3088c0e` on as
-  `TauCeti.slobodeckijEnergy`, whose body `Suggested.lean` repeats, and `TauCeti.FractionalSobolev`.
+  a Banach space, consumed in §1.1. Tau Ceti realises them as `TauCeti.slobodeckijEnergy` and
+  `TauCeti.FractionalSobolev`.
 
 ### From TauCetiRoadmap.BoundaryIntegralEquationsAndBoundaryElements
 

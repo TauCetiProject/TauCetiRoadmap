@@ -18,6 +18,12 @@ public import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 public import TauCeti.Analysis.Sobolev.Embedding
 public import TauCeti.Analysis.InnerProductSpace.LaxMilgram
 public import TauCeti.MeasureTheory.Integral.SchurTest
+public import TauCeti.Analysis.Sobolev.Fractional.Basic
+public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Infinity
+public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Basic
+public import TauCeti.Analysis.Normed.Interpolation.KFunctional
+public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
+public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
 
 /-!
 # Function spaces on domains and boundaries: suggested target signatures
@@ -36,8 +42,7 @@ BoundaryIntegralEquationsAndBoundaryElements. Energies and weighted integrals ar
 that a divergent integral is `⊤` and not `0`; the distance to the boundary is
 `infEDist x Ωᶜ`.
 
-`slobodeckijEnergy` has the body of `TauCeti.slobodeckijEnergy` (OperatorsOnBochnerSpaces §6.3),
-which Tau Ceti has from revision `947c3088c0e` on, after the pin. The
+The Gagliardo energy is `TauCeti.slobodeckijEnergy` (OperatorsOnBochnerSpaces §6.3). The
 spaces `W^{s,p}(Ω)` and `W^{s,p}(∂Ω)` are stated as sets of `Lᵖ` classes of finite energy; the
 linear right inverses of the trace are stated as linear maps on the ambient `Lᵖ` space whose
 restriction to the space of finite energy is the bounded right inverse, and their values off that
@@ -62,18 +67,18 @@ and density of Layers 1 and 2, the `ℝ^d` inequality and the cases `s p ≥ d` 
 Gårding bound of §4.3; the `C^{j,1}` domains, the normal field and the boundary spaces of order
 `s ≥ 1` of §5.1, the higher-order traces of §5.2 and the changes of variables of §5.3 (they need
 the normal traces `γ_j` and the boundary spaces of order `s ≥ 1`); the Whitney decomposition of
-§6.1 and the deductions of §6.4; the interpolation identities of Layer 7 and §8.2 (they need
-NoncommutativeIntegration's interpolation methods) and `H^{1/2}_{00} = H̃^{1/2}` with its density;
-the identification of `W^{s,p}(Ω)`, non-integer `s > 1`, with `B^s_{p,p}(Ω)` in §7.3 (it needs
-PDE §7.2's Besov spaces); §8.3 and §8.4 (they need PDE §1.8's `W^{1,2}_Γ` and
-BoundaryIntegralEquationsAndBoundaryElements §1.2's `H^{−1/2}`); Layer 9's local means, Rychkov's
-operator, restriction spaces, duality and traces (they need restriction spaces of
+§6.1 and the deductions of §6.4; the interpolation identities of Layer 7 and §8.2 (they need the
+spaces `W^{s,p}(Ω)` as Banach spaces, which this file states as sets) and `H^{1/2}_{00} = H̃^{1/2}`
+with its density; the identification of `W^{s,p}(Ω)`, non-integer `s > 1`, with `B^s_{p,p}(Ω)` in
+§7.3 (it needs restriction spaces, as Layer 9 does); §8.3 and §8.4 (they need PDE §1.8's `W^{1,2}_Γ`
+and BoundaryIntegralEquationsAndBoundaryElements §1.2's `H^{−1/2}`); Layer 9's local means,
+Rychkov's operator, restriction spaces, duality and traces (they need restriction spaces of
 `BesselPotentialSpace` and of PDE §7.2's Besov spaces); and the measure of the boundary of an
 `(ε, δ)` domain in §10.1.
 
 One declaration carries a proof and is a Check, not a target:
 `IsCkOneDomainWith.isLipschitzDomainWith`. The `#check` lines at the end pin the Mathlib and
-Tau Ceti declarations of the README's supplier contracts that exist at the pin.
+Tau Ceti declarations of the README's supplier contracts.
 
 Suggested home: `TauCeti/Analysis/Sobolev/Fractional/` for Layers 1, 7 and 8,
 `TauCeti/Analysis/Sobolev/LipschitzDomain/` for Layers 2–6 and 9, and
@@ -93,20 +98,6 @@ namespace TauCetiRoadmap.FunctionSpacesOnDomainsAndBoundaries
 
 /-- The ambient Euclidean space `ℝ × E` of Tau Ceti's Lipschitz domains. -/
 abbrev Ambient (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] := WithLp 2 (ℝ × E)
-
-section Energy
-
-variable {F X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F]
-  [NormedAddCommGroup X]
-
-/-- Copy of OperatorsOnBochnerSpaces §6.3's `TauCeti.slobodeckijEnergy`: the **Gagliardo energy**
-`∫∫ ‖f x - f y‖ᵖ / ‖x - y‖ ^ (d + s p) dμ(x) dμ(y)` of `f : F → X`, where `d` is the dimension of
-`F` (README, Conventions). -/
-def slobodeckijEnergy (μ : Measure F) (s : ℝ) (p : ℝ≥0∞) (f : F → X) : ℝ≥0∞ :=
-  ∫⁻ z, ‖f z.1 - f z.2‖ₑ ^ p.toReal / ‖z.1 - z.2‖ₑ ^ ((finrank ℝ F : ℝ) + s * p.toReal)
-    ∂μ.prod μ
-
-end Energy
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
@@ -676,12 +667,22 @@ end Rough
 #check @TauCeti.W1p.extendByReflectionL
 #check @TauCeti.W1p.denseRange_ofTestFunctionₗ_top
 #check @TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top
-#check @TauCeti.W1p.isCompactOperator_valueL_of_isLipschitzDomainWith
+#check @TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith
 #check @TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero
 #check @TauCeti.W1p.compL
 #check @TauCeti.W1p.morreyRepresentative
 #check @TauCeti.W1p0.sobolevEmbeddingL
 #check @TauCeti.lintegral_rpow_lintegral_mul_le
 #check @IsCoercive.solutionOfFunctional
+#check @TauCeti.slobodeckijEnergy
+#check @TauCeti.FractionalSobolev
+#check @TauCeti.W1p.frontierTraceTop
+#check @TemperedDistribution.MemBesov
+#check @TauCeti.CompatibleCouple
+#check @TauCeti.CompatibleCouple.kFunctional
+#check @TauCeti.CompatibleCouple.ComplexMethodSpace
+#check @TauCeti.CompatibleCouple.KMethodSpace
+#check @TauCeti.CompatibleCouple.ComplexMethodSpace.leftInverse_map
+#check @TauCeti.CompatibleCouple.kMethod_eq_map_of_leftInverse
 
 end TauCetiRoadmap.FunctionSpacesOnDomainsAndBoundaries
