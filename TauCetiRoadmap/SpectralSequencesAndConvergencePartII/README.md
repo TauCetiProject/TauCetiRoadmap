@@ -1315,6 +1315,28 @@ SpectralSequencesAndConvergence §1.3 and §3.4, for the two-column sequence; De
   holds for every complex of projectives (submodules of projectives being projective), and nothing
   of `K` or of the ring. Under those hypotheses alone each `H_q(L)` has the projective presentation
   `0 → L_{q+1}/Z_{q+1}(L) → Z_q(L) → H_q(L) → 0`, so the Tor terms in columns `p ≤ −2` still vanish.
+- *Tau Ceti's Künneth spectral sequence.* For `ℕ`-indexed chain complexes `K`, `L` of modules over a
+  commutative ring, placed in non-positive degrees, Tau Ceti's
+  `HomologicalComplex.kunnethSpectralSequence K L` is the spectral sequence of the column filtration
+  of a bicomplex built from a Cartan–Eilenberg resolution of the second variable `L` (the route
+  above resolves `K`). Its pages are counted from the first page of that filtration, so its page
+  `3` is the `E₂` here: at column `p ≥ 0` and degree `q ≥ 0`, the position `(−q − 2p, p)`, it is
+  `⊕_{i+j=q} Tor_p(H_i K, H_j L)` (`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso`, with
+  Mathlib's `CategoryTheory.Tor`, derived in the second variable), which is `E₂^{−p,−q}` of 4.3. Its
+  total complex computes `K ⊗ L` when every term of `K` is flat
+  (`HomologicalComplex.quasiIso_kunnethBicomplexAugmentation`), the case of the third item above. A
+  chain map `f : K → K′` induces a morphism of these spectral sequences
+  (`HomologicalComplex.kunnethSpectralSequenceMapLeft`), and so does a chain map `g : L → L′`,
+  through any lift to the Cartan–Eilenberg resolutions, the same for every lift from page `3` on
+  (`HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`); on page `3` they are the maps
+  induced by `Tor_p(H_i(f), H_j L)` and by `Tor_p(H_i K, H_j(g))`
+  (`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality`,
+  `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift`). So in this
+  case Tau Ceti has, for its own construction, the naturality from `E₂` in each variable that 4.3
+  states and 4.5 uses. For `K = ℤ[0]` and `L = ℤ/2[0]` over `ℤ`, page `3` is `ℤ/2` at column `0`
+  and zero elsewhere, as the Check `K = R[0]` above predicts, while page `2` at column `0` is
+  `ℤ ⊗ P₀ = P₀` for the term `P₀` of a projective resolution of `ℤ/2`, a nonzero free abelian group:
+  reading page `2` as `E₂` gives the wrong group.
 - *Bounded finite free integral complexes.* For two bounded complexes `C`, `D` of finitely generated
   free `ℤ`-modules, `C ⊗^L D = C ⊗ D` and the two-column sequence is KhovanovHomology §K5's Künneth
   sequence, with the Tor term summed over `i + j = n + 1`. For `C = D = (ℤ →(×2) ℤ)` in degrees
@@ -1804,8 +1826,9 @@ It leaves to named owners:
   `CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page_of_exhaustive`), the horseshoe of
   finite projective resolutions of the outer terms of a conflation in an exact category (in an
   abelian category, the finite case of the projective form of 2.1(a) for objects), the Künneth short
-  exact sequence for `ℕ`-indexed chain complexes `K`, `L` of modules over a commutative ring whose
-  cycles `Z_q(L)` and quotients `L_q/Z_q(L)` are projective, with no condition on `K`
+  exact sequence for chain complexes `K`, `L` of modules over a commutative ring, indexed, for
+  instance, by `ℕ`, whose cycles `Z_q(L)` and quotients `L_q/Z_q(L)` are projective, with no
+  condition on `K`
   (`HomologicalComplex.homologyKunnethShortComplex_shortExact`), the universal coefficient sequence
   for cohomology, K-flat complexes, `Tor₁` and the vanishing of `Tor_{≥2}` from a projective
   presentation of length one of the second variable
@@ -2002,12 +2025,13 @@ dimension, and the resolutions of unbounded complexes with exact kernel or coker
 - `CochainComplex.IsKFlat`, `CochainComplex.isKFlat_of_boundedAbove_flat`,
   `CochainComplex.quasiIso_id_tensorHom` (`TauCeti/Algebra/Homology/Monoidal/KFlat/Basic.lean`).
 - `HomologicalComplex.homologyCross`, `HomologicalComplex.homologyKunnethShortComplex_shortExact`
-  (`TauCeti/Algebra/Homology/Monoidal/Homology/Cross.lean`, `Kunneth/Sequence.lean`) and
+  (`TauCeti/Algebra/Homology/Monoidal/Homology/Cross.lean`, `Kunneth/Sequence/Basic.lean`) and
   `TauCeti.ChainComplex.exact_extToHomology_kronecker`
   (`TauCeti/Algebra/Homology/UniversalCoefficient/Basic.lean`): compared in Checks. The Künneth
-  sequence is stated for `ℕ`-indexed chain complexes `K`, `L` of modules over a commutative ring,
-  under the hypotheses that the cycles `Z_q(L)` and the quotients `L_q/Z_q(L)` be projective, and
-  none on `K` or on the ring; it reads
+  sequence is stated for chain complexes `K`, `L` of modules over a commutative ring, indexed by an
+  additive cancellative commutative monoid `I` with tensor signs for `ComplexShape.down I` (for
+  instance `ℕ`), under the hypotheses that the cycles `Z_q(L)` and the quotients `L_q/Z_q(L)` be
+  projective, and none on `K` or on the ring; it reads
   `0 → ⊕_{p+q=m+1} H_p(K) ⊗ H_q(L) → H_{m+1}(K ⊗ L) → ⊕_{p+q=m} Tor₁(H_p K, H_q L) → 0`.
 - `CategoryTheory.ShortComplex.ShortExact.torOneIsoKernel` and
   `CategoryTheory.ShortComplex.ShortExact.isZero_Tor_add_two`
@@ -2036,6 +2060,22 @@ dimension, and the resolutions of unbounded complexes with exact kernel or coker
   Künneth sequence above, the morphism of Künneth short complexes with components
   `Hₚ(φ) ⊗ H_q(ψ)`, the map induced by `φ ⊗ ψ` on `H_{m+1}`, and `Tor₁(Hₚ(φ), H_q(ψ))`. Compared in
   a Check of 4.5.
+- `HomologicalComplex.kunnethSpectralSequence`,
+  `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso`
+  (`TauCeti/Algebra/Homology/Monoidal/Homology/Kunneth/SpectralSequence.lean`),
+  `HomologicalComplex.quasiIso_kunnethBicomplexAugmentation` (`Kunneth/CartanEilenberg.lean`),
+  `HomologicalComplex.kunnethSpectralSequenceMapLeft`,
+  `HomologicalComplex.kunnethSpectralSequenceMapRightOfLift_hom_eq`,
+  `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality` and
+  `HomologicalComplex.kunnethSpectralSequenceSecondPageXIso_hom_naturality_rightOfLift`
+  (`Kunneth/Naturality.lean`): for `ℕ`-indexed chain complexes `K`, `L` of modules over a
+  commutative ring, the spectral sequence of the column filtration of the bicomplex with columns
+  `K ⊗ Q_p`, for the Cartan–Eilenberg resolution `Q` of `L`, with its page `3` at column `p` and
+  degree `q` identified with `⊕_{i+j=q} Tor_p(H_i K, H_j L)`; its total complex maps
+  quasi-isomorphically to `K ⊗ L` when every term of `K` is flat; it is functorial in `K`, and a
+  chain map of the second variable induces a morphism through any lift to the Cartan–Eilenberg
+  resolutions, independent of the lift from page `3` on; on page `3` both morphisms are the maps
+  induced on Tor. Compared in a Check of 4.3.
 
 ### From TauCetiRoadmap.SpectralSequencesAndConvergence
 
