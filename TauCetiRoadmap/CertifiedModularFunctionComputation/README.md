@@ -177,11 +177,11 @@ For a complex rectangle Z with nonempty closed rational coordinate intervals, se
 `R_exp=max(|Re endpoints|)+max(|Im endpoints|)`. Every z in Z satisfies `|z|≤R_exp`.
 Choose an integer `N_exp≥1` with `2R_exp≤N_exp+1`, and set
 
-`P_N(z)=Σ_(0≤m<N_exp) z^m/m!`, `ε=2R_exp^N_exp/N_exp!`.
+`P_(N_exp)(z)=Σ_(0≤m<N_exp) z^m/m!`, `ε=2R_exp^N_exp/N_exp!`.
 
 The existing native `Complex.exp_bound'` proves
-`|exp z-P_N(z)|≤ε` uniformly on Z. Evaluate the real and imaginary polynomial
-parts of P_N by the existing interval-expression operations. Widen each output
+`|exp z-P_(N_exp)(z)|≤ε` uniformly on Z. Evaluate the real and imaginary polynomial
+parts of P_(N_exp) by the existing interval-expression operations. Widen each output
 coordinate interval by ε to obtain a rectangle containing exp z for every z
 in Z. Repeated variables may overestimate the enclosure but do not invalidate
 inclusion. This consumes an existing Taylor remainder, not a new general
@@ -205,7 +205,7 @@ rational complex center M_c. If coordinate errors are bounded by
 `e^Re_ij,e^Im_ij≥0`, set `e_ij=e^Re_ij+e^Im_ij` and
 `a=max_i Σ_j e_ij`. Then `|M-M_c|∞≤a`. Row sums, rather than the largest
 entry error alone, are required. Supply a rational complex matrix Q_inv and exact
-rational upper bounds `q≥|Q_inv|∞`, `r≥|I-QM_c|∞`. If
+rational upper bounds `q≥|Q_inv|∞`, `r≥|I-Q_inv M_c|∞`. If
 
 `θ=r+qa<1`,
 
@@ -237,8 +237,8 @@ Mathlib `Complex.exp_bound'` and `exp_add` in `Analysis/Complex/Exponential.lean
 2.1–2.2, 4.1–4.2, 5.1; FloatingPointArithmetic §§1.1, 2.1;
 native `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` in
 `TauCeti/Analysis/Matrix/ApproximateInverse.lean`; CertifiedFourierApproximation
-§3.2 for direct complex residual transport and §3.1 only for the optional
-ordinary-coordinate realification.
+§3.2 for direct complex residual transport and §3.1 only for the
+real-coordinate variant.
 
 **Checks.** At z=0 the finite polynomial contains the constant term and the
 exponential remainder is zero. The Taylor estimate assumes
@@ -565,6 +565,17 @@ b_1>=1, one color of weight 1 gives a witness at every n, including the empty
 occupation at n=0. Without that hypothesis strict positivity can fail: when
 only even m have nonzero b_m, every odd coefficient is zero.
 
+**Checks.** With `b_m=1` at every positive weight, the native construction uses
+`f m l=Nat.multichoose 1 l=1`, so each partition contributes one to its
+coefficient. After scalar change from ℕ to ℤ, this C is
+`Nat.Partition.partCountGenFun (1 : ℤ)`. The pinned Tau Ceti theorem
+`Nat.Partition.partCountGenFun_mul_formalQPochhammerTail`, specialized at
+`a=1`, gives `C * formalQPochhammerTail 1 = 1`; its companion
+`Nat.Partition.partCountGenFun_eq_invOfUnit_formalQPochhammerTail` identifies
+the constant-one formal inverse. This control fixes parts at positive weights
+starting with 1 and the empty partition's constant coefficient 1. It introduces
+no weight-zero factor and supplies no analytic convergence or realization.
+
 An analytic infinite-product equality to F and normal convergence must be
 proved separately. Arbitrarily rapid b_m growth need not yield convergence
 anywhere with 0<|q|<1. The formal stabilization theorem does not certify an
@@ -576,7 +587,11 @@ for the series and coefficient-topology product; finite geometric convolution
 and `Nat.multichoose` weak-composition counting for the colored-factor adapter;
 QSeriesPartitionsAndMockModularForms §1.4 and HabiroCyclotomicCompletions §1.1
 for coefficientwise stabilization/scalar transport; QSeriesPartitionsAndMockModularForms §3.5 for the
-ordinary partition specialization; ClassicalArithmeticCompletion §2.31 only
+ordinary partition specialization, with native
+`Nat.Partition.partCountGenFun_mul_formalQPochhammerTail` at `a=1` and
+`Nat.Partition.partCountGenFun_eq_invOfUnit_formalQPochhammerTail` in
+`TauCeti/Combinatorics/Enumerative/Partition/WeightedGenFun.lean`;
+ClassicalArithmeticCompletion §2.31 only
 for its separate formal-to-analytic specialization when that input is used.
 
 The generalized colored-factor coefficient/counting transport is the bounded
@@ -798,6 +813,10 @@ shifted coefficient map; no substitute carrier is defined here.
   [PowerSeries/Inverse.lean](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/RingTheory/PowerSeries/Inverse.lean),
   and `PowerSeries.coeff_mul`, `PowerSeries.coeff_map` in
   [PowerSeries/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/RingTheory/PowerSeries/Basic.lean).
+- Native ordinary-partition control: the `a=1` specialization of
+  `Nat.Partition.partCountGenFun_mul_formalQPochhammerTail` and its formal
+  inverse companion in
+  [Partition/WeightedGenFun.lean](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Combinatorics/Enumerative/Partition/WeightedGenFun.lean).
 - Native complex matrix residual interface:
   `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` in
   [Matrix/ApproximateInverse.lean](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Matrix/ApproximateInverse.lean).

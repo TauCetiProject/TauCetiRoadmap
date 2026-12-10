@@ -18,8 +18,8 @@ Integral unit denominators and their inverse recurrence remain native inputs.
 The analytic injectivity/dimension headline of §3.2, conditional enclosure §3.3,
 and affine actual-object enclosure §3.5 require the vector-valued modular-function
 carrier and its exact shifted coefficient map, planned in
-QSeriesPartitionsAndMockModularForms §§8.1, 8.4a (roadmap on main) and
-VectorValuedModularFunctions §§1.1, 2.1 (open roadmap). There is no native
+QSeriesPartitionsAndMockModularForms §§8.1, 8.4a and
+VectorValuedModularFunctions §§1.1, 2.1. There is no native
 declaration of that carrier/shifted coefficient map at the pins. Formal-to-actual transport §4.2 and seed membership §4.5 require
 those same actual carriers and an exact normally convergent realization.
 No substitute actual carrier or finite-prefix membership implication is stated.
