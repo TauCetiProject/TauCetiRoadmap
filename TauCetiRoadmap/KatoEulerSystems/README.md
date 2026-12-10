@@ -2987,7 +2987,7 @@ The two-index classes of §4.0.1 live on the curves `Y(M,N)`. The labelled class
 conductor m, in `H¹(ℤ[ζ_m,1/p], V_(k,ℤ_p)(Y₁(N))(k−r))`, with their newform projections,
 which Kato obtains from the two-index classes by the pushforward of his 8.9–8.11, are not
 stated by §4.0.1 and are target 2.0 here; `EllipticCurveModularityPartII` §6.0e consumes
-their weight-two case through its own supplier contract with `PadicFamilies`.
+their weight-two case from 2.0.
 
 Openness of the p-adic image of a non-CM elliptic curve over a number field at every p,
 including `p = 2, 3`, is `NoncommutativeAndEquivariantIwasawa` §4.0, and the surjectivity of

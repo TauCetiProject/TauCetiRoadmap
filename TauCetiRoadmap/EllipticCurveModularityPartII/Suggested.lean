@@ -53,8 +53,9 @@ not statable because the stable Faltings-height carrier is missing. The weight-t
 cup/Chern sign and Tate-module duality comparisons lack the normalized modular-unit
 symbols, their étale classes and the attached filtered de Rham eigenform line at
 the pins. README.md consumes PadicFamilies §§4.0.1–4.0.3 for the raw classes,
-raw reciprocity and CM comparison, and specifies the additional supplier contracts
-kato-labelled-pushforward and kato-labelled-reciprocity for labelled final levels;
+raw reciprocity and CM comparison and KatoEulerSystems §2.0 for the labelled
+pushforward, and specifies the additional supplier contract
+kato-labelled-reciprocity for labelled final levels;
 no roadmap module is imported here.
 -/
 

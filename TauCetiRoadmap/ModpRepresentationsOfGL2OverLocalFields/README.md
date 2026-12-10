@@ -1306,10 +1306,10 @@ dimension of the support of `gr M` over `gr R/𝔍` (BHHMS23, Lemma 5.1.3, pp. 4
 augmentation-ideal filtration is complete, separated, nonnegative and adic with
 `F¹R = 𝔪 = Jac(R)`, and `R` is compact, so the grade comparison of
 NoncommutativeAndEquivariantIwasawa §0.5 gives `j_R(M) ≥ j_{gr R}(gr M)`, with equality by
-gap:filtered-grade-equality; for the central regular sequence the change-of-rings spectral
+NoncommutativeAndEquivariantIwasawa §0.16; for the central regular sequence the change-of-rings spectral
 sequence shifts grade by `r` exactly as the dimension drops by `r`.
 For general compact analytic groups use restriction to an open uniform pro-`p` subgroup as in §4.1.
-*Needs:* §4.1; NoncommutativeAndEquivariantIwasawa §§0.5 (with gap:filtered-grade-equality), F.1;
+*Needs:* §4.1; NoncommutativeAndEquivariantIwasawa §§0.5, 0.16, F.1;
 Mathlib `ringKrullDim`.
 
 **Checks.**
@@ -1364,11 +1364,11 @@ Lemma 5.3.2 and Proposition 5.3.3, pp. 52–53; equations (42)–(43) and Theore
 pp. 53–54). Route: the weighted graded algebra of NoncommutativeAndEquivariantIwasawa §0.8 for the
 saturated `p`-valued group `(P, ω)`, reduced modulo `p`, with the brackets computed after splitting
 `𝒪_F ⊗ k = ∏_J k`, identifies `gr_𝔪 A` with the enveloping algebra `U_k(⊕_{i∈J} 𝔥_i)` of a Lie
-algebra of dimension `3f`; Auslander regularity is then gap:enveloping-auslander-regular. The
+algebra of dimension `3f`; Auslander regularity is then NoncommutativeAndEquivariantIwasawa §0.17. The
 complete-filtration transfer of §0.5 does not apply here: the PBW filtration of an enveloping
 algebra is increasing, and its associated graded ring (Tau Ceti
 `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`) is a polynomial ring. *Needs:*
-§4.3; NoncommutativeAndEquivariantIwasawa §0.8 and gap:enveloping-auslander-regular; Tau Ceti
+§4.3; NoncommutativeAndEquivariantIwasawa §§0.8, 0.17; Tau Ceti
 `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`.
 
 **Checks.**
@@ -1476,8 +1476,8 @@ everything; then §4.2 and §4.5 give the bound. *Needs:* §§4.2, 4.5, 4.6.
 
 ### Dependencies
 
-Layer 0 (§0.1); NoncommutativeAndEquivariantIwasawa §§0.5, 0.7, 0.8, 0.10–0.11, F.1 (with
-gap:filtered-grade-equality and gap:enveloping-auslander-regular); CompletedCohomologyPartII §5.8;
+Layer 0 (§0.1); NoncommutativeAndEquivariantIwasawa §§0.5, 0.7, 0.8, 0.10–0.11, 0.16–0.17, F.1;
+CompletedCohomologyPartII §5.8;
 PadicLocalLanglandsForGL2Qp §0.3 (Pontryagin duality, §§4.1 and 4.6);
 SmoothRepresentationsOfLocalGroups *smooth-rep-category*; Tau Ceti completed group algebras,
 `TauCeti.exists_isInjectiveEnvelope`, `TauCeti.IsEssentialMono.exists_iso` and
@@ -2397,8 +2397,8 @@ It leaves to other roadmaps, by section:
 - noetherianity of completed group algebras of compact `p`-adic analytic groups, their freeness
   over open subgroups, the filtered-to-graded transfer of noetherianity and Auslander regularity
   for complete descending filtrations, with the equality of grades
-  (gap:filtered-grade-equality), Auslander regularity of enveloping algebras of
-  finite-dimensional Lie algebras (gap:enveloping-auslander-regular),
+  (NoncommutativeAndEquivariantIwasawa §0.16), Auslander regularity of enveloping algebras of
+  finite-dimensional Lie algebras (NoncommutativeAndEquivariantIwasawa §0.17),
   `p`-valuations, saturation and ordered bases, the weighted graded algebra of a `p`-valued group,
   Auslander regularity and global dimension without `p`-torsion, Lazard's exterior cohomology of
   uniform groups, and the grade `j_R(M)` with canonical dimension `δ_R(M) = gldim R − j_R(M)` and
@@ -2701,17 +2701,16 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   closure condition (which holds for compact `R`), `R` is Auslander regular when `gr R` is. Used in
   §4.2 for `R = k[[U]]`, `U` pro-`p`, with its augmentation-adic filtration. It does not apply to an
   increasing filtration such as the PBW filtration of an enveloping algebra.
-- What NoncommutativeAndEquivariantIwasawa must provide (gap:filtered-grade-equality): for a ring
-  `R` with a complete separated nonnegative adic filtration, `F¹R ⊆ Jac(R)`, noetherian `gr R` and
-  the closure condition, if `gr R` is Auslander regular then `j_R(M) = j_{gr R}(gr M)` for every
-  finitely generated `R`-module `M` with a good filtration (the equality of grades that §0.5
-  attributes to Venjakob, Theorem 3.21, while its API states only the inequality), in §0.5.
-- What NoncommutativeAndEquivariantIwasawa must provide (gap:enveloping-auslander-regular): for a
-  field `k` and a finite-dimensional Lie algebra `𝔤` over `k`, the universal enveloping algebra
-  `U_k(𝔤)` is Auslander regular, by the filtered-to-graded transfer for its exhaustive increasing
-  PBW filtration, whose associated graded ring is the polynomial ring `Sym_k(𝔤)` (Tau Ceti
-  `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`; BHHMS23, proof of Theorem 5.3.4,
-  p. 54, cites this for the graded Iwahori algebra), in §0.5.
+- §0.16: for a ring `R` with a complete separated nonnegative adic filtration, `F¹R ⊆ Jac(R)`,
+  left and right noetherian `gr R` and the closure condition of §0.5, if `gr R` is Auslander regular
+  then `j_R(M) = j_{gr R}(gr M)` for every finitely generated `R`-module `M` with a good filtration
+  (the equality of grades, of which §0.5 gives the inequality).
+- §0.17: for a field `k` and a finite-dimensional Lie algebra `𝔤` over `k`, the universal
+  enveloping algebra `U_k(𝔤)` is Auslander regular: left and right noetherian, of finite left and
+  right global dimension, with the two-sided Auslander condition. Its exhaustive increasing PBW
+  filtration has associated graded ring the polynomial ring `Sym_k(𝔤)` (Tau Ceti
+  `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`); BHHMS23, proof of Theorem 5.3.4,
+  p. 54, cites the Auslander regularity for the graded Iwahori algebra.
 - §§0.7–0.8: `p`-valuations, finite rank, saturation and ordered bases; the weighted graded algebra
   `gr_ω 𝒪[[G]] ≅ gr 𝒪 ⊗_{𝔽_p[P]} U(gr G)` for a finite-rank `p`-valued `G` with ordered basis.
 - §§0.10–0.11: Auslander regularity and global dimension `d` of `k[[G]]` for compact analytic `G`
