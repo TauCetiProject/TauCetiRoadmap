@@ -4476,6 +4476,50 @@ EnhancedDerivedSheaves §0.3 / `ClassicalDerived.inverseLimits`,
 - On `P¹`, degree two has rank one and the same Tate/orientation coordinate after comparison;
   its integral and rational traces send `c₁(O(1))` to `1`, reducing to `artinSmoothTrace` at every level.
 
+### C6.7 Direct images of local systems along fibre bundles
+
+Let `A` be `ℂ` or a finite-dimensional commutative `ℂ`-algebra. Extend the dictionary and the
+sheaf/singular comparison of §C6.1 to these coefficients: on a locally path-connected, semilocally
+simply connected space `T`, locally constant sheaves of `A`-modules correspond to the objects of
+`TauCeti.LocalCoefficientSystem A T`, stalks to fibres and parallel transport to `transport`, and on
+a locally contractible paracompact space their sheaf cohomology is the singular cohomology with
+these local coefficients. Let `f : T → S` be a smooth fibre bundle of manifolds, with fibre
+`F_s = f⁻¹(s)` over `s ∈ S`, and `V` a locally constant sheaf of finite free `A`-modules on `T`.
+Prove:
+
+- for every `q ≥ 0` the sheaf `R^q f_* V` is locally constant and the restriction map
+  `(R^q f_* V)_s → H^q(F_s, V|_{F_s})` is an isomorphism for every `s`; when `F_s` is connected and
+  aspherical, this stalk is the group cohomology `H^q(π₁(F_s, t), V_t)` for every `t ∈ F_s`;
+- for a locally constant sheaf `W` of finite free `A`-modules on `S`, the natural map
+  `R^q f_* V ⊗_A W → R^q f_*(V ⊗_A f^*W)` is an isomorphism (the projection formula).
+
+Route: over a contractible open `U ∋ s` a trivialization identifies `f⁻¹(U)` with `U × F_s`, and `V`
+with the pullback of `V|_{F_s}`, since the inclusion of `F_s` is a homotopy equivalence; by the
+homotopy invariance of cohomology with local coefficients (Hatcher, §3.H, printed p. 333) the
+restriction from `f⁻¹(U′)` to `F_s` is an isomorphism for every contractible open `U′ ∋ s` in `U`, so
+`R^q f_* V` is constant on `U` with value `H^q(F_s, V|_{F_s})`. A connected aspherical manifold has a
+contractible universal cover, whose singular chains are a free resolution of `ℤ` over the group ring
+of `π₁(F_s, t)`, so the cohomology with coefficients in `V` is the group cohomology of `V_t`. On a
+contractible `U` the sheaf `W` is isomorphic to `A^n`, both sides of the projection formula are
+`(R^q f_* V)^n` there, and the natural map is that identification. For `V` constant and `f` proper the
+first statement is the stalk description of §C5.2's `relativeBettiLocalSystem`; here `f` need not be
+proper.
+*Needs:* §C6.1; the native `TauCeti.LocalCoefficientSystem`; AlgebraicTopology Stages 2.6 and 6.1
+(cohomology with local coefficients and its homotopy invariance); UniversalCovers Stages 0–2;
+SchemeAndStackFoundations §§2.1–2.2 (direct images and their stalks).
+
+**Checks.**
+
+- For `f : ℂ^× → pt` and `V` of rank one over `A = ℂ` with monodromy `a` along the positive loop,
+  `f_* V = ker(a − 1)` and `R¹f_* V = coker(a − 1)`, the group cohomology of `ℤ`: both are `ℂ` for
+  `a = 1` and both vanish for `a ≠ 1`, whereas cohomology that ignores the monodromy would give `ℂ`
+  in degrees zero and one for every `a`.
+- Freeness of `W` is needed: for `A = ℂ[x, y]/(x, y)²`, `f : ℂ^× → pt`, `V = A` with monodromy
+  `1 + x` and `W = A/𝔪_A`, one has `f_* V = 𝔪_A` of dimension two, so `f_* V ⊗_A W = 𝔪_A/𝔪_A²` has
+  dimension two while `f_*(V ⊗_A W) = ℂ` has dimension one.
+- Properness is not needed: for the projection `f : ℂ × ℂ^× → ℂ` and `V = ℂ`, `R¹f_* V` is the
+  constant sheaf `ℂ`, although `f` is not proper.
+
 ### Examples
 
 - On `G_m`, `H¹(ℤ/n) = ℤ/n` on both sides; the Kummer class of the coordinate in `H¹(μ_n)` is
@@ -4504,6 +4548,8 @@ RealAlgebraicGeometry Layers 3, 6, AffineMorseLefschetz Layer 5 (A4.1) §5.1
 and AlgebraicTopology Stages 2.6 and 6.1 supply the specified topology. C6.1’s
 `FiniteModuleLocalSystem` restricts the native functor carrier to finite fibres.
 LefschetzPencilsAndVanishingCycles §0.8a consumes C6 for its nearby-cycle/inertia application.
+C6.7 uses §C6.1, AlgebraicTopology Stages 2.6 and 6.1, UniversalCovers Stages 0–2 and
+SchemeAndStackFoundations §§2.1–2.2.
 
 ## Worked examples
 
@@ -4590,6 +4636,9 @@ an instance of the named targets, not a separate theorem.
   `affineCurveConnectedness`.
 - **MordellLawrenceVenkateshPartII §8.6** uses C5.8's residue description of the Hodge filtration of
   a smooth projective hypersurface by the graded pieces of its Jacobian ring.
+- **MappingClassGroupsAndCanonicalRepresentations §§4.5, 5.4, 5.6, 5.7, 5.9 and 6.3** use C6.7's
+  direct images of local systems of `A`-modules along the punctured universal curve, their fibre
+  and group-cohomology descriptions and the projection formula.
 
 ## Existing formalizations outside Tau Ceti
 
