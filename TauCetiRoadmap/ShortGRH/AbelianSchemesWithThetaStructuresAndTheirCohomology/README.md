@@ -130,7 +130,7 @@ the standard objects.
   `Hⁿ_ét(Y_Ω, ℚ_ℓ)`, naturally in `Y` and compatibly with the automorphisms of `Ω` (CohomologyOfFunctorsOnTestRings
   §8.3 (b), in the comparison layer of that roadmap). The route uses no comparison between the two theories, and
   10.10–10.12 state the results of Layer 9 on ℓ-adic étale cohomology.
-  "Crystalline" means the comparison-map predicate imported from PadicPeriodRings §4.3, using the pulled-back
+  "Crystalline" means the comparison-map predicate imported from PadicPeriodRings §7.3, using the pulled-back
   period action and invariants of the group
   over `G_ℓ` in question. It applies directly to the `ℚ̄_ℓ`-representations of 9.7 and 9.8, without requiring finite
   `ℚ_ℓ`-dimension or choosing a coefficient field. CrystallineRepresentationsAndKisinModules §3.1 (a) identifies it
@@ -2198,7 +2198,7 @@ is a finite combination `c = Σ_L c_L L` of words in the `s` with `Σ_L c_L Π_{
 
 *Needs:* CrystallineRepresentationsAndKisinModules §3.1 (crystallinity and its auxiliary `B_max` criterion, linear
 Frobenius, Hodge–Tate jumps), §3.7 (powers of the linear Frobenius and its compatibility with equivariant maps);
-PadicPeriodRings §§4.2–4.3 (invariants and the crystalline comparison-map predicate).
+PadicPeriodRings §§6.1, 7.2–7.3 (invariants and the crystalline comparison-map predicate).
 
 [ShortProof], `Lib/Shimura/Eigenspace` (`New.Variety.IsEigenQuotient`, `New.Variety.exists_isEigenQuotient`,
 `New.Variety.IsEigenQuotient.isCrystalline`, `New.Variety.IsEigenQuotient.isKilledBy`,
@@ -2721,7 +2721,7 @@ structured period theory.
 *Proof route:* By 9.8 (b), `ρ|_{D_A}` satisfies the comparison-map predicate. After choosing the finite
 coefficient model `ρ_L` below, reflect this predicate along `L⊆ℚ̄_ℓ` using
 CrystallineRepresentationsAndKisinModules §3.1 (b). For the finite-dimensional continuous `ℚ_ℓ`-representation
-`ρ_L`, PadicPeriodRings §4.3 identifies it with the dimension equality in (a).
+`ρ_L`, PadicPeriodRings §7.3 identifies it with the dimension equality in (a).
 CrystallineRepresentationsAndKisinModules §3.1 (a) identifies the auxiliary `B_max` criterion used by the route
 without choosing a coefficient field in the definition. For the finite-dimensional period and operator comparisons,
 `GL_m(ℚ̄_ℓ)` is the countable union of the closed subgroups `GL_m(L)`, `L` finite over `ℚ_ℓ`; by
@@ -2768,7 +2768,7 @@ in the convention of CrystallineRepresentationsAndKisinModules §3.4 (h), in whi
 another finite extension of `ℚ_ℓ`, and they depend on `(e, j)` and `g` only through `ι_ℓ^{−1}∘g^{−1}∘e|_E`.
 Conversely, (a)–(c) give (b) and (c) of 9.8.
 
-*Needs:* PadicPeriodRings §§4.2–4.3 (invariants, the crystalline predicate and its finite-dimensional
+*Needs:* PadicPeriodRings §§6.1, 7.2–7.3 (invariants, the crystalline predicate and its finite-dimensional
 characterization); 9.7, 9.8; CrystallineRepresentationsAndKisinModules §3.1 (crystallinity, its comparison
 criterion and extension of coefficients, linear Frobenius, Hodge–Tate jumps), §3.4 (jumps as labelled Hodge–Tate
 weights), §3.5 (Fontaine's crystalline representations and groups acting through `j`), §3.7 (the linear Frobenius
@@ -2891,7 +2891,7 @@ finite type (in 5.4), `AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_valu
   EtaleCohomologyFoundations §F.2.1 (Proper base change for arbitrary torsion), §F.2.2 (Smooth base change in the
   rotated square).
 - The crystalline comparison-map predicate, including its general coefficient domain (Conventions, 9.7, 9.8,
-  10.11): PadicPeriodRings §§4.2–4.3.
+  10.11): PadicPeriodRings §§6.1, 7.2–7.3.
 - The comparison of crystallinity through `B_max`, the linear Frobenius and Hodge–Tate jumps with Fontaine's theory
   (Conventions, 10.11): CrystallineRepresentationsAndKisinModules §3.1 (Admissible representations, Hodge–Tate jumps
   and the linear Frobenius), §3.4 (Hodge–Tate jumps under operations and as labelled Hodge–Tate weights),

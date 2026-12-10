@@ -43,7 +43,7 @@ local instance (d : ℕ) :
       IsSelfAdjoint := IsSelfAdjoint.instNonUnitalContinuousFunctionalCalculus
 
 local instance (d : ℕ) : NonnegSpectrumClass ℝ (CStarMatrix (Fin d) (Fin d) ℂ) :=
-  CStarAlgebra.instNonnegSpectrumClass'
+  inferInstance
 
 /-- The Schatten `p`-gauge `tr(|x|^p)^(1/p)` of a `d × d` matrix with the unnormalized trace
 (README §1.5 and §6.1); `p` is positive in every theorem. -/
