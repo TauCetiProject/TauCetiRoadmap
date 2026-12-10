@@ -769,8 +769,8 @@ Chapter II, Theorem 6, p. 90; stated by Abramovich–Matsuki–Rashid, Lemma 8.4
 Abramovich–Chen–Marcus–Ulirsch–Wise, Theorem 2.2, and by Abramovich–Temkin 2019, §3.2 (1); for strict
 toroidal embeddings over a field with étale charts, Włodarczyk 2022, Definition 3.11.1 and
 Theorem 3.11.2). *Needs:* 1.2, 3.3–3.5, 4.1–4.3; ConeComplexesAndSubdivisions §§2.1, 2.2, 3.3;
-CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion, Log smooth morphisms); gap
-`log-etale-cancellation`; Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`,
+CrystallineCohomology CR.5:log-algebra.3 (Kato chart criterion, Log smooth morphisms), .7 (Log étale
+cancellation); Mathlib `AlgebraicGeometry.IsProper.eq_valuativeCriterion`,
 `AlgebraicGeometry.IsSeparated.valuativeCriterion`, `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`,
 `AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization`; Tau Ceti
 `TauCeti.AlgebraicGeometry.IsModification.isIso_of_isFinite`.
@@ -783,7 +783,7 @@ Route, for a toroidal modification `f : X′ → X`:
    Let `τ_{x′}` be its image, a rational cone meeting the relative interior of σ_x.
 2. *Local open immersions.* By the toric lifting criterion (1.2) for the cone `τ_{x′}`, f lifts near x′ to
    `g : V′ → X_τ`, where `X_τ` is the chart `V_x ×_{A_{M̄_x}} Spec ℤ[(M̄_x)_τ]`. Since f and `X_τ → X` are log étale, g
-   is log étale (gap `log-etale-cancellation`). Σ_g is a bijection from the faces of `σ_{x′}` onto those of
+   is log étale (CrystallineCohomology CR.5:log-algebra.7). Σ_g is a bijection from the faces of `σ_{x′}` onto those of
    `τ_{x′}` with injective lattice maps of finite index, so in a chart `Q → P` of g localized at the faces of
    units, the group cokernel and kernel are finite and `Spec ℤ[P] → Spec ℤ[Q]` is finite; hence g is
    quasi-finite at x′. It is separated and birational onto the normal X_τ, so by Zariski's main theorem
@@ -864,8 +864,8 @@ subdividing the complex of `xy = π^n`.
 
 ### Dependencies
 
-Layers 1–3; ConeComplexesAndSubdivisions §§2.1–2.3, 3.3; CrystallineCohomology CR.5:log-algebra.2–4;
-SchemeAndStackFoundations §4.11; WeilConjectures §6.2.
+Layers 1–3; ConeComplexesAndSubdivisions §§2.1–2.3, 3.3; CrystallineCohomology CR.5:log-algebra.2–4,
+CR.5:log-algebra.7; SchemeAndStackFoundations §4.11; WeilConjectures §6.2.
 
 ## Layer 5: Toroidal ideals and projective subdivisions
 
@@ -945,7 +945,7 @@ Corollary 4.8; Abramovich–Temkin 2017, Lemma 4.4.3; Kato (10.3)):
 
 Let J ⊆ M_X be a coherent ideal and `I = J·O_X`. *Needs:* 1.3, 5.1, 5.2;
 IntegralClosureOfIdealsAndReductionsPartII, Conventions, §§5.1, 6.5; AdicCoefficientsAndComparisonsPartII
-§§4.1, 4.2; CrystallineCohomology CR.5:log-algebra.4; gap `log-regular-tor-independence`; Tau Ceti
+§§4.1, 4.2; CrystallineCohomology CR.5:log-algebra.4, .10; Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
 
 Prove (Abramovich–Temkin 2017, Lemma 5.1.3, Theorem 5.2.3, Lemma 5.3.5 and Corollary 5.3.6, with the
@@ -955,7 +955,7 @@ route of 1.3):
   `(I^n)‾ = (nJ)^sat·O_X` for every n ≥ 1. Route: in a central chart, `O_X ⊗_{ℤ[P]} ℤ[P′^sat]` (P′ the Rees monoid
   of 1.3) is log smooth over X, hence log regular and normal (CrystallineCohomology CR.5:log-algebra.4;
   AdicCoefficientsAndComparisonsPartII §4.1), finite and birational over the Rees algebra
-  `O_X ⊗_{ℤ[P]} ℤ[P′]` of I (Tor-independence, gap `log-regular-tor-independence`), so it
+  `O_X ⊗_{ℤ[P]} ℤ[P′]` of I (Tor-independence, CrystallineCohomology CR.5:log-algebra.10), so it
   is the integral closure of that Rees algebra, whose degree-n part is `(I^n)‾`
   (IntegralClosureOfIdealsAndReductionsPartII §6.5).
 - If J has nonempty stalks, there is `n₀`, the maximum over x ∈ F(X) of the thresholds of 1.3 for
@@ -1006,7 +1006,8 @@ Nizioł, Theorem 5.6; weighted blow-ups of the plane.
 ### Dependencies
 
 Layers 1–4; AdicCoefficientsAndComparisonsPartII §§4.1, 4.2; IntegralClosureOfIdealsAndReductionsPartII
-§§5.1, 6.4, 6.5; ConeComplexesAndSubdivisions §§4.1–4.4; StableReduction §2.5.
+§§5.1, 6.4, 6.5; ConeComplexesAndSubdivisions §§4.1–4.4; StableReduction §2.5; CrystallineCohomology
+CR.5:log-algebra.10.
 
 ## Layer 6: Regularity, centres, resolution and principalization
 
@@ -1335,8 +1336,8 @@ Let k be an algebraically closed field, X a normal variety over k and U ⊆ X a 
 an isomorphism of completed local rings `Ô_{X,x} ≅ Ô_{X_σ,s}` carrying the ideal of X ∖ U onto that of `X_σ ∖ T`
 (Kempf–Knudsen–Mumford–Saint-Donat, Chapter II §1; Abramovich–Karu §1.2; Abramovich–Matsuki–Rashid,
 Definition 8.1; Abramovich–Chen–Marcus–Ulirsch–Wise §2.7); *without self-intersection* when the
-components of X ∖ U are normal. *Needs:* 2.2, 3.1, 3.3; gap `kato-completed-local-structure`; gap
-`log-regular-generization`; AlgebraicModuliForArithmeticGeometry §6.1; AdicCoefficientsAndComparisonsPartII
+components of X ∖ U are normal. *Needs:* 2.2, 3.1, 3.3; CrystallineCohomology CR.5:log-algebra.8, .9;
+AlgebraicModuliForArithmeticGeometry §6.1; AdicCoefficientsAndComparisonsPartII
 §4.1.
 
 Prove (asserted without proof by Abramovich–Temkin 2017, Remark 2.3.5 (ii), and Abramovich–Karu,
@@ -1344,7 +1345,7 @@ Remark 1.1):
 
 - U ⊆ X is a toroidal embedding exactly when (X, X ∖ U) is a log regular pair, and a toroidal embedding
   without self-intersection exactly when (X, U) is a toroidal scheme (with 3.1).
-- Route. If (X, X ∖ U) is log regular, Kato's structure theorem (gap `kato-completed-local-structure`)
+- Route. If (X, X ∖ U) is log regular, Kato's structure theorem (CrystallineCohomology CR.5:log-algebra.8)
   gives `Ô_{X,x} ≅ k[[P]][[t₁, …, t_n]]` with `P = M̄_x̄`, the completion of `A_{P,k} × G_m^n` at the
   point (vertex, 1), boundaries corresponding (the local models of Abramovich–Karu §1.3). Conversely, at a
   closed point x the effective boundary divisors that are principal in `Ô_{X,x}` form `σ^∨ ∩ M`
@@ -1354,7 +1355,7 @@ Remark 1.1):
   whose boundary components are those of the completion (it is excellent and henselian); so
   `M̄_x̄ ≅ σ^∨ ∩ M` is a toric monoid, `I_x` extends to the toric boundary ideal of the completion, and
   the regularity and dimension conditions of log regularity hold after the faithfully flat completion; log
-  regularity at the closed points then gives it at every point (gap `log-regular-generization`;
+  regularity at the closed points then gives it at every point (CrystallineCohomology CR.5:log-algebra.9;
   Abramovich–Temkin 2017, Theorem 2.3.11), and a chart at x̄ spreads out to an étale neighbourhood.
 
 **Checks.**
@@ -1370,8 +1371,8 @@ k-schemes of finite type such that X has an étale cover by schemes V with étal
 varieties over k under which the preimage of X₀ in V is the preimage of the torus; it is *simple* when
 the cover can be taken Zariski
 (Thuillier §3; Abramovich–Karu–Matsuki–Włodarczyk, Definition 1.5.1, and Włodarczyk 2003, §1.1, define
-the simple ones over an algebraically closed field, of characteristic 0 in the former). *Needs:* 1.1, 2.2, 2.3, 3.1, 9.1; gap
-`kato-completed-local-structure`; CrystallineCohomology CR.5.1 (Logarithmic differentials),
+the simple ones over an algebraically closed field, of characteristic 0 in the former). *Needs:* 1.1, 2.2, 2.3, 3.1, 9.1;
+CrystallineCohomology CR.5:log-algebra.8 (Kato's structure theorem), CR.5.1 (Logarithmic differentials),
 CR.5:log-algebra.3 (Kato chart criterion), .4 (Log regular schemes, Log smoothness over log regular
 schemes); AdicCoefficientsAndComparisonsPartII §4.1; SchemeAndStackFoundations §4.17 (Checks).
 
@@ -1399,7 +1400,7 @@ Prove:
   Route: the log smooth locus is open, so it suffices to treat closed points x; the residue field k(x) is
   finite and separable over the perfect k. A strict chart `M̄_x̄ → M` and lifts of a regular system of
   parameters of the regular stratum `O_x/I_x` give, étale locally, a morphism to `A_{P,k} × A^n_k`,
-  `P = M̄_x̄`, which by Kato's structure theorem (gap `kato-completed-local-structure`, equal
+  `P = M̄_x̄`, which by Kato's structure theorem (CrystallineCohomology CR.5:log-algebra.8, equal
   characteristic) induces an isomorphism of the completed strict local rings at x̄ and at its image
   (the completions at x and at its image differ when `k(x) ≠ k`: they are `k(x)[[P]][[t]]` and
   `k[[P]][[t]]`); so it is étale at x, and by Kato's chart criterion X is log smooth over k at x.
@@ -1511,8 +1512,9 @@ morphisms in characteristic 0.
 
 ### Dependencies
 
-Layers 2, 3, 4, 7; CrystallineCohomology CR.5.1, CR.5:log-algebra.3–4; AlgebraicModuliForArithmeticGeometry
-§6.1; AdicCoefficientsAndComparisonsPartII §4.1; SchemeAndStackFoundations §4.17.
+Layers 2, 3, 4, 7; CrystallineCohomology CR.5.1, CR.5:log-algebra.3–4, CR.5:log-algebra.8–9;
+AlgebraicModuliForArithmeticGeometry §6.1; AdicCoefficientsAndComparisonsPartII §4.1;
+SchemeAndStackFoundations §4.17.
 
 ## Downstream consumers
 
@@ -1581,7 +1583,7 @@ Owned elsewhere and cited:
 - Kato's structure theorem for completed local rings of log regular schemes, the generization of log
   regularity and the Tor-independence of log regular charts belong with log regularity,
   CrystallineCohomology CR.5:log-algebra.4; the cancellation property of log étale morphisms with
-  CR.5:log-algebra.3 (the four gaps below). Log differentials are CrystallineCohomology CR.5.1; the log
+  CR.5:log-algebra.3 (CR.5:log-algebra.8–10 and .7). Log differentials are CrystallineCohomology CR.5.1; the log
   Jacobian criterion for toroidal schemes over fields of characteristic 0 is stated here (9.3).
 - Outside this roadmap: factorization of subdivisions (ToricWeakFactorization); toroidal weak
   factorization, torification and toroidal group actions (the planned WeakFactorizationOfBirationalMaps);
@@ -1648,26 +1650,23 @@ Owned elsewhere and cited:
   criterion, base change), .4 (log regular schemes, log smoothness over log regular schemes), consumed as
   stated there, on the étale site; CR.5.1 (the log differentials `Ω¹_log` of a log morphism, with d and
   dlog, their presentation, base change and the toric-chart computation), used in 9.2 and 9.3.
-- What CrystallineCohomology must provide (gap:kato-completed-local-structure): for a log regular fine
-  saturated log scheme (X, M) with X locally Noetherian, a geometric point x̄ with `P = M̄_x̄` and residue
-  field k, and the completion Â of the strict localization, a chart `P → M_x̄` lifting the identity of `M̄_x̄`
-  gives `Â ≅ k[[P]][[t₁, …, t_n]]` when Â contains a field and `Â ≅ C(k)[[P]][[t₁, …, t_n]]/(θ)` with `θ ≡ p` modulo
-  the ideal generated by `P ∖ {0}` and the `t_i` in mixed characteristic (0, p), C(k) a Cohen ring (Kato (3.2);
-  Illusie, Exposé VI, §1.6; Abramovich–Temkin 2017, Lemma 2.3.9). Used in 9.1 and 9.2; that section's
-  route for log smoothness over log regular schemes already uses Kato's completed-ring argument.
-- What CrystallineCohomology must provide (gap:log-regular-generization): for a fine saturated log
-  scheme on a local Noetherian scheme with a chart at the closed point, log regularity at the closed point
-  implies log regularity at every point (Kato (7.1), completed by Abramovich–Temkin 2017, Theorem 2.3.11).
-  Used in 9.1.
-- What CrystallineCohomology must provide (gap:log-regular-tor-independence): for a log regular fine
-  saturated log scheme with a chart `P → M` on an affine open V = Spec A, and every ideal I of P,
+- CR.5:log-algebra.8 (Kato's structure theorem): for a log regular fine saturated log scheme (X, M) with X
+  locally Noetherian, a geometric point x̄ with `P = M̄_x̄` and residue field k, and the completion Â of the
+  strict localization, a chart `P → M_x̄` lifting the identity of `M̄_x̄` gives `Â ≅ k[[P]][[t₁, …, t_n]]`,
+  through every coefficient field, when Â contains a field and `Â ≅ C(k)[[P]][[t₁, …, t_n]]/(θ)` with `θ ≡ p`
+  modulo the ideal generated by `P ∖ {0}` and the `t_i` in mixed characteristic (0, p), C(k) a Cohen ring
+  (Kato (3.2); Illusie, Exposé VI, §1.6; Abramovich–Temkin 2017, Lemma 2.3.9). Used in 9.1 and 9.2.
+- CR.5:log-algebra.9 (Generization of log regularity): for a fine saturated log scheme on a local
+  Noetherian scheme with a chart by a fine monoid on an étale neighbourhood of the closed point, log
+  regularity at the closed point implies log regularity at every point (Kato (7.1), completed by
+  Abramovich–Temkin 2017, Theorem 2.3.11). Used in 9.1.
+- CR.5:log-algebra.10 (Kato's Tor-independence): for a log regular fine saturated log scheme with a chart
+  `P → M` by a fine saturated monoid P on an affine open V = Spec A, and every ideal I of P,
   `Tor_i^{ℤ[P]}(A, ℤ[P]/I) = 0` for i ≥ 1 (Kato (6.1); Nizioł, proof of Proposition 4.3; Illusie–Temkin,
-  Exposé VIII, proof of Lemma 3.4.3 and §3.4.5). Used in 5.3; AdicCoefficientsAndComparisonsPartII
-  §4.2's route uses the same vanishing.
-- What CrystallineCohomology must provide (gap:log-etale-cancellation): for morphisms `g : X → Y` and
-  `h : Y → S` of fine log schemes, locally of finite presentation, with h log étale, `h ∘ g` log étale implies g
-  log étale; this is formal on CR.5:log-algebra.3's lifting definition (unique lifts over S and over Y).
-  Used in 4.4.
+  Exposé VIII, proof of Lemma 3.4.3 and §3.4.5). Used in 5.3, in a central chart (2.3), where `P = M̄_x`.
+- CR.5:log-algebra.7 (Log étale cancellation): for morphisms `g : X → Y` and `h : Y → S` of fine log
+  schemes, locally of finite presentation, with h log étale, `h ∘ g` log étale implies g log étale. Used
+  in 4.4.
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
 
