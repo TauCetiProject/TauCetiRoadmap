@@ -660,8 +660,200 @@ unramified-central-character conclusions of §§7.6–7.7 keep that explicit hyp
 - For quadratic χ, χ(u)²=1 and the twisted central character is unchanged.
 
 *Needs:* the parallel-weight supplier in Scope and ownership; §§1.2, 2.3–2.6; GL2AutomorphicRepresentationsAndTransfer R16.1,
-finite-level comparison. The Γ₁ scalar correspondence construction uses §5.2; the adelic identification
+finite-level comparison; §5.2.
+
+The Γ₁ scalar correspondence construction uses §5.2; the adelic identification
 is proved in Layer 6. Neither the untwisted spaces nor §5.2 use this comparison.
+
+### 2.8 Ring-valued ray class characters
+
+For a nonzero integral ideal `𝔫` write `𝔫∞` for the Global Number Fields `Modulus` with finite part
+`𝔫` and every real place (so `𝒪_F∞` is `narrowModulus F`), and `Cl_{𝔫∞} := RayClassGroup (𝔫∞)`. For
+a commutative ring `A`, a *character of modulus `𝔫∞` with values in `A`* is a group homomorphism
+`χ : Cl_{𝔫∞} →* Aˣ`. Its *ideal function* `χ̃` is defined on nonzero integral ideals by
+`χ̃(𝔞) := χ(idealClass 𝔞)` when `𝔞 + 𝔫 = 𝒪_F` and `χ̃(𝔞) := 0` otherwise, and is `0` at the zero
+ideal. For a real place `w` the *sign* is `sgn_w(χ) := χ(residueSignRayClass (𝔫∞) (1, s_w))`, where
+`s_w = Pi.mulSingle w (−1)` is the sign pattern that is `−1` at `w` and `1` at the other real
+places. For a weight `k` (Conventions) the sign condition `sgn_w(χ) = (−1)^{k_w}` for every `w` is
+`sgn_w(χ) = (−1)^{k₀}` for every `w`, since every `k_w` has the parity of `k₀`.
+
+For `A = ℂ` the library has the characters and their ideal functions. They are Tau Ceti's
+`RayClassCharacter (𝔫∞)`, an abbreviation for `Cl_{𝔫∞} →* ℂˣ`; `χ̃` is
+`RayClassCharacter.toMultiplicativeIdealWeight χ`, the zero extension of
+`RayClassCharacter.onIdeals`, with `toMultiplicativeIdealWeight_apply_of_isPrimeTo`,
+`toMultiplicativeIdealWeight_apply_of_not_isPrimeTo`, `toMultiplicativeIdealWeight_one`,
+`toMultiplicativeIdealWeight_mul` and `toMultiplicativeIdealWeight_injective`
+(`NumberTheory/NumberField/Global/RayClass/Character/Weight/Basic.lean`); the pull-back to a
+multiple of the modulus is `RayClassCharacter.induced` along `classMap`, with `onIdeals_induced`
+and `induced_injective` (`RayClass/Character/Basic.lean`), and `toUnitaryIdealWeight_induced` says
+that the weight of the pull-back is the original weight restricted away from the new modulus
+(`MultiplicativeIdealWeight.restrictAway`). The target is the theory below for an arbitrary `A`,
+signs included, with comparison lemmas at `A = ℂ` with these declarations and with the Hecke
+character of `χ` (comparison (ii)).
+
+The character API is:
+
+- *Signs.* Let `x ∈ F^×` satisfy `x ≡ 1 mod* 𝔫` (`IsCongrOne` for the modulus `𝔫` without real
+  places), `σ_w(x) < 0` and `σ_v(x) > 0` for `v ≠ w`; such `x` exist (`residueSignHom_surjective`).
+  Then `sgn_w(χ) = χ([(x)])`, the value at the class of the principal ideal `(x)`
+  (`residueSignRayClass_residueSignHom`), and `sgn_w(χ)² = 1`. For every `x ∈ F^×` with
+  `x ≡ 1 mod* 𝔫`, `χ([(x)]) = ∏_{w : σ_w(x) < 0} sgn_w(χ)`; hence `sgn_w(χ) = (−1)^{k₀}` for every
+  `w` iff `χ([(x)]) = sgn(N(x))^{k₀}` for all such `x`. This is the sign condition that
+  Dasgupta–Kakde, arXiv:2010.00657, §7.2.6, p. 46, impose on a nebentypus of the narrow ray class
+  group of conductor `𝔫` in parallel weight, stated there for integral `x ≡ 1 (mod 𝔫)`.
+- *Ideal function.* `χ̃(𝒪_F) = 1` and `χ̃(𝔞𝔟) = χ̃(𝔞)χ̃(𝔟)` for all nonzero integral `𝔞, 𝔟`,
+  since `𝔞𝔟` is prime to `𝔫` iff both factors are (`idealClass_mul`). `χ̃(𝔞) ∈ Aˣ` when
+  `𝔞 + 𝔫 = 𝒪_F` and `χ̃(𝔞) = 0` otherwise, so for `A ≠ 0` the zeros of `χ̃` are exactly the ideals
+  not prime to `𝔫`. Since `idealClass` is surjective (`idealClass_surjective`), `χ ↦ χ̃` is
+  injective. The characters form a group under pointwise multiplication, and `χ̃` of a product is
+  the product of the ideal functions. At `A = ℂ`, `χ̃` is `toMultiplicativeIdealWeight χ`.
+- *Base change.* For a ring homomorphism `φ : A → B`, `φ_*χ := Units.map φ ∘ χ` has ideal function
+  `φ ∘ χ̃` and signs `φ(sgn_w(χ))`, so `sgn_w(χ) = (−1)^{k₀}` for every `w` gives the same for
+  `φ_*χ`; `id_* = id` and `(φ' ∘ φ)_* = φ'_* ∘ φ_*`.
+- *Change of modulus.* For a nonzero integral `𝔪`, the pull-back `χ ∘ classMap` along
+  `classMap : Cl_{𝔫𝔪∞} → Cl_{𝔫∞}` has ideal function `𝔞 ↦ χ̃(𝔞) 1_𝔪(𝔞)`, where `1_𝔪(𝔞) = 1` if
+  `𝔞 + 𝔪 = 𝒪_F` and `0` otherwise (compatibility of `classMap` with `idealClass`), and the same
+  signs, since an `x ≡ 1 mod* 𝔫𝔪` serves for `𝔫`. For `A ≠ 0` it has ideal function `χ̃` exactly
+  when every prime dividing `𝔪` divides `𝔫`. At `A = ℂ` the pull-back is
+  `RayClassCharacter.induced`.
+- *Products.* For characters `χ_i` of moduli `𝔫_i∞` (`i = 1, 2`), `χ₁χ₂` is the character of modulus
+  `𝔩∞`, `𝔩 := lcm(𝔫₁, 𝔫₂) = 𝔫₁ ∩ 𝔫₂`, given by the product of the two pull-backs; `𝔩` is the least
+  modulus at which both pull-backs exist. In Tau Ceti `𝔩∞` is `Modulus.lcm (𝔫₁∞) (𝔫₂∞)`, the
+  pull-backs being along `Modulus.dvd_lcm_left` and `Modulus.dvd_lcm_right`
+  (`RayClass/Lattice.lean`). Its ideal function is the pointwise product `χ̃₁χ̃₂` and its signs are
+  the products of the signs, so `sgn_w(χ₁) = (−1)^{k_w}` and `sgn_w(χ₂) = (−1)^{k'_w}` for every `w`
+  give `sgn_w(χ₁χ₂) = (−1)^{k_w+k'_w}`. The further pull-back to `𝔫₁𝔫₂∞` has the same ideal
+  function, as `𝔩` and `𝔫₁𝔫₂` have the same prime divisors.
+- *Parity obstruction.* If a unit `u ≡ 1 mod 𝔫` has `N(u) = −1` and `k₀` is odd, a character of
+  modulus `𝔫∞` with `sgn_w(χ) = (−1)^{k₀}` for every `w` satisfies `1 = χ̃((u)) = −1`, so it exists
+  only when `2 = 0` in `A`. Then `u·1 ∈ Γ₁(𝔫)_𝔟` and the parity lemma of §2.3 gives
+  `M_k(Γ₁(𝔫)_𝔟) = 0`.
+- *Comparison with §§2.7 and 5.2 (`A = ℂ`).* (i) Through `narrowEquivNarrowClassGroup`, the
+  characters of modulus `𝒪_F∞` are the characters `ψ` of `NarrowClassGroup F` of §5.2, and
+  `sgn_w(ψ) = (−1)^{k₀}` for every `w` is the condition `ψ([(a)]) = sgn(N(a))^{k₀}` for all
+  `a ∈ F^×`, outside which `M_k(𝔫, ψ; R) = 0`; the pull-back of `ψ` to `𝔫∞` has ideal function
+  `ψ([𝔞])` on the ideals prime to `𝔫` and `0` elsewhere. Only comparison (i) uses §5.2, and §5.2
+  does not use this section. (ii) The Hecke character of `χ` is
+  `η := HeckeCharacter.ofRayClassCharacter (𝔫∞) χ`, and `χ ↦ η` is injective
+  (`HeckeCharacter.ofRayClassCharacter_injective`) with image the finite-order Hecke characters
+  whose conductor divides `𝔫∞` (`HeckeCharacter.conductor_dvd_iff`), that is, whose finite conductor
+  divides `𝔫`; `HeckeCharacter.rayClassCharacterAt` recovers `χ`. `χ̃` is `η.unitaryIdealWeight`
+  restricted away from `𝔫` (`RayClassCharacter.toUnitaryIdealWeight_eq_restrictAway`), and
+  `η.unitaryIdealWeight` is built from `HeckeCharacter.idealCharacter` of `η.unitaryPart`, which is
+  `η` (`HeckeCharacter.unitaryPart_eq_self_iff`, `HeckeCharacter.shift_ofRayClassCharacter`); so
+  `χ̃(𝔞) = η(𝔞)`, the value of `idealCharacter`, for `𝔞` prime to `𝔫`. The ray class of the idele
+  that is `−1` at `w` and `1` elsewhere is `residueSignRayClass (𝔫∞) (1, s_w)`
+  (`rayClassQuotient_ofCompletion_neg_one`), so `sgn_w(χ) = η_w(−1)`. Hence the infinity condition
+  `η_∞(x) = ∏_w sgn(x_w)^{k_w}` of §2.7 is exactly `sgn_w(χ) = (−1)^{k_w}` for every `w`, and
+  `sgn_w(χ) = −1` iff the real parity of `η` at `w` is `1`, iff `w` lies in the infinite part of the
+  conductor of `η` (`HeckeCharacter.mem_conductor_infinitePart_iff`). The targets of (ii) are the
+  comparison `χ̃(𝔞) = η(𝔞)`, the identity `sgn_w(χ) = η_w(−1)` and the equivalence of
+  `sgn_w(χ) = (−1)^{k_w}` for every `w` with the infinity condition of §2.7, stated as lemmas; each
+  follows from the declarations named.
+
+*Needs:* §§2.3, 2.7, 5.2; GlobalNumberFields Layers 1, 2, 7 and 9; Tau Ceti `Modulus`,
+`IsCongrOne`, `RayClassGroup`, `idealClass`, `idealClass_mul`, `idealClass_surjective`, `classMap`,
+`rayClassQuotient`, `rayClassQuotient_ofCompletion_neg_one`, `residueSignRayClass`,
+`residueSignRayClass_residueSignHom`, `residueSignHom_surjective`, `Modulus.lcm`,
+`Modulus.dvd_lcm_left`, `Modulus.dvd_lcm_right`, `RayClassCharacter`, `RayClassCharacter.onIdeals`,
+`RayClassCharacter.toMultiplicativeIdealWeight`,
+`RayClassCharacter.toMultiplicativeIdealWeight_apply_of_isPrimeTo`,
+`RayClassCharacter.toMultiplicativeIdealWeight_apply_of_not_isPrimeTo`,
+`RayClassCharacter.toMultiplicativeIdealWeight_one`,
+`RayClassCharacter.toMultiplicativeIdealWeight_mul`,
+`RayClassCharacter.toMultiplicativeIdealWeight_injective`, `RayClassCharacter.induced`,
+`RayClassCharacter.onIdeals_induced`, `RayClassCharacter.induced_injective`,
+`RayClassCharacter.toUnitaryIdealWeight_induced`,
+`RayClassCharacter.toUnitaryIdealWeight_eq_restrictAway`, `MultiplicativeIdealWeight.restrictAway`,
+`HeckeCharacter.ofRayClassCharacter`, `HeckeCharacter.ofRayClassCharacter_injective`,
+`HeckeCharacter.conductor_dvd_iff`, `HeckeCharacter.rayClassCharacterAt`,
+`HeckeCharacter.unitaryIdealWeight`, `HeckeCharacter.unitaryPart_eq_self_iff`,
+`HeckeCharacter.shift_ofRayClassCharacter`, `HeckeCharacter.idealCharacter`,
+`HeckeCharacter.mem_conductor_infinitePart_iff`, `narrowEquivNarrowClassGroup`; Mathlib
+`Units.map`.
+
+**Checks.**
+
+- Over `ℚ(√5)` with `𝔫 = (2)`: `w³ = 2 + √5 ≡ 1 mod 2` and `N(2 + √5) = −1`, so no complex
+  character of modulus `(2)∞` has `sgn_w(χ) = −1` at every `w`, whereas over `𝔽₂` the trivial
+  character has `sgn_w = 1 = −1` at every `w`.
+- Over `ℚ(√5)` with `𝔫 = (3)`: `w` has order `8` in `(𝒪_F/3)^× = 𝔽₉^×` and `w⁴ ≡ −1`, so the units
+  `≡ 1 mod 3` are `w^{8j}` and `−w^{8j+4}`, all of norm `+1`, and there is no obstruction.
+  `Cl_{(3)∞}` has order `8·2²/16 = 2` (`h_F = 1`, and the totally positive units `≡ 1 mod 3` are
+  `w^{8ℤ}`, of index `16`). Its nontrivial character has `sgn_w = −1` at both places: an
+  `x ≡ 1 mod 3` with signs `(−, +)` or `(+, −)` is not a unit times a totally positive element
+  `≡ 1 mod 3`, the units `≡ 1 mod 3` having signs `(+, +)` or `(−, −)`.
+- Over `ℚ(√6)` with `𝔫 = 𝒪_F`, the character `ψ` with `ψ([(√6)]) = −1` has `sgn_w(ψ) = −1` at
+  both places (`√6` and `−√6` generate the same ideal and are negative at one place each), so
+  `sgn_w(ψ) = (−1)^{k₀}` holds exactly for odd `k₀`, in agreement with the vanishing of its
+  weight-two space in §5.2.
+- The trivial character of modulus `𝒪_F∞` pulled back to `𝔭∞` has ideal function `1` on the ideals
+  prime to `𝔭` and `0` at `𝔭, 𝔭², …`; it is not the constant function `1`.
+- Over the zero ring `Aˣ` is trivial and `χ̃` vanishes identically, with `χ̃(𝒪_F) = 1 = 0`; the
+  description of the zeros of `χ̃` needs `A ≠ 0`.
+
+### 2.9 The cusp filter
+
+The filter is Mathlib's product filter `𝓒 := Filter.pi (fun _ : Σ ↦ UpperHalfPlane.atImInfty)` on
+`ℍ^Σ` (`Mathlib/Order/Filter/Defs.lean`: the infimum over `w` of the pull-backs along `z ↦ z w`),
+with `atImInfty = comap im atTop` at every place. As `Σ` is finite, `Filter.mem_pi` and
+`UpperHalfPlane.atImInfty_mem` show that a set lies in `𝓒` iff it contains
+`{z : Im z_w ≥ c for all w}` for some real `c`; these sets for `c > 0` form a basis
+(`Filter.hasBasis_pi` with `UpperHalfPlane.atImInfty_basis`, taking the largest of finitely many
+bounds), and `𝓒` is nontrivial (`Filter.pi_neBot`). For a function `f` on `ℍ^Σ`, boundedness along
+`𝓒` is Mathlib's `Filter.BoundedAtFilter 𝓒 f` and tending to `0` along `𝓒` is
+`Filter.ZeroAtFilter 𝓒 f`. Since `𝓒` imposes nothing on `Re z`, every limit along `𝓒` is uniform in
+`Re z`. The targets are the statements below; Mathlib supplies the filter and the one-variable
+`atImInfty` API.
+
+The cusp-filter API is:
+
+- *Invariance.* The translations `z ↦ z + x`, `x ∈ ℝ^Σ`, and the maps `z ↦ γ • z` for upper
+  triangular `γ = (a b; 0 d) ∈ GL₂⁺(F)`, among them the scalings `z ↦ az` with `a ≫ 0`, map `𝓒`
+  onto itself: `Im(γ • z)_w = σ_w(a/d) Im z_w` and `a/d = ad/d² ≫ 0`. A `γ = (a b; c d) ∈ GL₂⁺(F)`
+  with `c ≠ 0` does not preserve `𝓒`, since `Im(γ • z)_w ≤ σ_w(det γ)/(σ_w(c)² Im z_w)`.
+- *Expansion criterion.* Let `Λ ⊂ F` be a full lattice and `f` holomorphic and `Λ`-periodic, with the
+  expansion `f(z) = Σ_{μ ∈ Λ^∨} a(μ) e(Tr(μz))` of §2.1. The following are equivalent: (a) `f` is
+  bounded along `𝓒`; (b) `f` is bounded on `{z : Im z_w ≥ c for all w}` for every `c > 0`;
+  (c) `a(μ) = 0` unless `μ = 0` or `μ ≫ 0`. A nonzero `μ ∈ F` has `σ_w(μ) ≠ 0` at every place, so
+  (c) is support in the totally nonnegative cone. (c) gives (b) termwise; (a) gives (c) by the
+  coefficient bound of §2.1, `|a(μ)| ≤ M e^{2π Tr(μy)}` for every `y` with `min_w y_w ≥ c`, letting
+  `y_w → ∞` at a place with `σ_w(μ) < 0`.
+- *Limit and rate.* Under (a)–(c) let `δ_Λ > 0` generate the cyclic group `Tr(Λ^∨) ⊂ ℚ` and put
+  `B_c := Σ_{μ ≫ 0} |a(μ)| e^{−2πc Tr μ}`, finite by the absolute convergence of §2.1 at
+  `z = ic(1, …, 1)`. Then `|f(z) − a(0)| ≤ B_c e^{2πc δ_Λ} e^{−2π δ_Λ min_w Im z_w}` whenever
+  `min_w Im z_w ≥ c`, since `Tr(μ Im z) ≥ (min_w Im z_w) Tr μ` and `Tr μ ≥ δ_Λ` for `μ ≫ 0`; so
+  `f → a(0)` along `𝓒`. If `f` tends to some `L` along `𝓒`, then (a) holds and `L = a(0)`. Thus `f`
+  tends to `0` along `𝓒` iff (c) holds and `a(0) = 0`.
+- *Degree and Koecher.* The statements above use no hypothesis on the degree. For `n ≥ 2` and `f` as
+  in §2.2, Koecher's principle gives (c), so `f` is bounded along `𝓒` with limit `a(0)`, the
+  consequences stated in §2.2. (Tau Ceti's `TauCeti.HilbertCusp.bounded_cusp_support_is_positive`,
+  `NumberTheory/ModularForms/Hilbert/Koecher.lean`, is the support statement for coefficient
+  families covariant under squares of units whose support has `Σ_w σ_w(μ) y_w` bounded below for one
+  `y`.) Hence for `n ≥ 2`, `f ∈ M_k(Γ)` and `γ ∈ GL₂⁺(F)`, `f ∣_k γ` is bounded along `𝓒` and tends
+  to `a_0(f ∣_k γ)` (§2.5), and `f ∈ S_k(Γ)` iff `f ∣_k γ` tends to `0` along `𝓒` for every
+  `γ ∈ GL₂⁺(F)` (§2.6).
+
+*Needs:* §§2.1, 2.2, 2.5, 2.6; Mathlib `Filter.pi`, `Filter.mem_pi`, `Filter.hasBasis_pi`,
+`Filter.pi_neBot`, `UpperHalfPlane.atImInfty`, `UpperHalfPlane.atImInfty_mem`,
+`UpperHalfPlane.atImInfty_basis`, `Filter.BoundedAtFilter`, `Filter.ZeroAtFilter`; Tau Ceti
+`TauCeti.HilbertCusp.bounded_cusp_support_is_positive`.
+
+**Checks.**
+
+- Over `ℚ(√5)` with `Λ = 𝒪_F`: `Λ^∨ = 𝔡⁻¹ = (1/√5)𝒪_F`, and `μ = w/√5 ∈ 𝔡⁻¹` has conjugates
+  `0.7236…` and `0.2764…`, so it is totally positive of trace `1`; hence `δ_Λ = 1`, and
+  `|e(Tr(μz))| = e^{−2πt}` at `z = it(1, 1)` attains the rate.
+- `μ = 1/√5 ∈ 𝔡⁻¹` has signs `(+, −)` and trace `0`: `|e(Tr(μz))| = 1` on the diagonal `z = it(1, 1)`,
+  but `|e(Tr(μz))| = e^{2π(t² − t)/√5} → ∞` at `z = (it, it²)`, so `e(Tr(μz))` is not bounded along
+  `𝓒`; boundedness along the diagonal is not the criterion.
+- The inversion `(0 −1; 1 0)` sends `{z : Im z_w ≥ c for all w}` into `{z : Im z_w ≤ 1/c for all w}`;
+  it does not preserve `𝓒`.
+- For `F = ℚ` (excluded from the roadmap; the sanity check is stated), `f(z) = e(−z)` is
+  `ℤ`-periodic, satisfies the unit hypothesis of §2.2 trivially since `𝒪_{ℚ,+}^× = {1}`, and has
+  `|f(it)| = e^{2πt}`: in degree one (a) is a condition, not a consequence of invariance.
+- The constant `1` is bounded along `𝓒` and tends to `1`, not to `0`, as in its exclusion from the
+  cusp forms of §2.6.
 
 ### Examples
 
@@ -670,6 +862,7 @@ The discriminating examples are the Checks in §§2.3–2.7: constant forms, rep
 ### Dependencies
 
 Layers 0–1; Fourier analysis and the parallel-weight expansion and character contracts.
+§2.8 uses GlobalNumberFields Layers 1, 2, 7 and 9 for its characters.
 
 ## Layer 3: reduction theory and finite dimensionality
 
@@ -868,6 +1061,94 @@ At a point where every f_j vanishes the inequality is 0≤A², requiring no divi
 
 *Rests on:* 0.2, 2.5, 2.6, 3.1, 3.4; Mathlib `FiniteDimensional.of_isCompact_closedBall₀`, Montel-type
 compactness (`TendstoLocallyUniformly` on open sets of `ℂ^Σ`).
+
+### 3.6 Finitely many coefficients determine a form
+
+Every assertion here has nonzero level `𝔫`, `n ≥ 2` and a weight `k` (Conventions) other than
+weight one and partial weight one, which this roadmap excludes (*Explicit scope exclusions*); weight
+zero and negative weights are included. Write `𝓘` for the set of nonzero integral ideals of `𝒪_F`
+and `𝓘_{≤B} := {𝔪 ∈ 𝓘 : N𝔪 ≤ B}` for real `B`, a finite set (Mathlib
+`Ring.HasFiniteQuotients.finite_absNorm_le`). The coordinates of `f ∈ M_k(𝔫; R)` are its constant
+terms `a_0(f_c)`, `c ∈ NarrowClassGroup F`, and its normalized coefficients `c(𝔪, f)`, `𝔪 ∈ 𝓘`
+(§2.4). The API is:
+
+- *Which coordinates suffice.* The constant terms and the normalized coefficients together determine
+  `f ∈ M_k(𝔫; R)` in every such weight (§2.4). The normalized coefficients alone determine
+  `f ∈ S_k(𝔫; R)` (§2.4), and `f ∈ M_k(𝔫; R)` whenever `k` is not parallel of weight `0`: by the
+  uniqueness of §2.1 and Koecher's principle (§2.2), a component whose coefficients at all totally
+  positive exponents vanish is constant; in parallel weight `k ≠ 0` a nonzero constant `C` is not
+  invariant under `(1 0; ν 1) ∈ Γ₀(𝔫)_𝔟`, `0 ≠ ν ∈ 𝔫𝔟`, its slash being
+  `∏_w (σ_w(ν)z_w + 1)^{−k} C`; and in non-parallel weight the constant terms vanish (§2.5). In
+  parallel weight `0`, `M_0(𝔫; R)` consists of the constant tuples (§3.5), all of whose coefficients
+  vanish, so there the constant terms cannot be omitted. The coordinates are the normalized ones:
+  for `ε ∈ 𝒪_{F,+}^×` the unit law of §2.3 reads `a_𝔟(εμ) = ∏_w ε_w^{−m_w} a_𝔟(μ)`, as `N(ε) = 1`,
+  so in non-parallel weight the raw coefficient `a_𝔟(μ)` is not a function of the ideal
+  `(μ)𝔟⁻¹𝔡`, whereas `c(𝔪, f)` is (§2.4). No parity hypothesis is needed: if `k₀` is odd and
+  `𝒪_F` has a unit of norm `−1`, then `M_k(𝔫; R) = 0` (parity lemma, §2.3) and every statement
+  below holds with the empty set of ideals.
+- *A finite determining set.* Let `V` be `M_k(𝔫; R)` or a subspace of it, for instance
+  `S_k(𝔫; R)`; `V` is finite dimensional (§3.5, with Mathlib `Module.Finite.pi` for the tuple).
+  There is a finite `𝓙 ⊆ 𝓘` with `#𝓙 ≤ dim_ℂ V` such that every `f ∈ V` with `a_0(f_c) = 0` for
+  all `c` and `c(𝔪, f) = 0` for all `𝔪 ∈ 𝓙` is `0`. When the normalized coefficients alone
+  determine the elements of `V` (cusp forms, or `k` not parallel of weight `0`), the condition on
+  the constant terms can be dropped, with the same bound on `#𝓙`. Proof: on the subspace `V₀ ⊆ V`
+  where all constant terms vanish (on `V` itself in the second case) the linear forms
+  `f ↦ c(𝔪, f)` have zero common kernel; choosing them one at a time, each nonzero on the current
+  common kernel, lowers its dimension, so at most `dim V₀ ≤ dim V` of them suffice. Tau Ceti's
+  `Submodule.exists_finset_eq_zero_of_apply_eq_zero` (`TauCeti/RingTheory/Noetherian/LinearMap.lean`:
+  finitely many coordinates detect zero on a finitely generated submodule of a product of copies of
+  a Noetherian module), applied to the image of `V` under the injective coordinate map into
+  `ℂ^{NarrowClassGroup F} × ℂ^𝓘`, is the existence of a finite set, without the bound on its size.
+- *A coefficient bound.* Hence there is a real `B ≥ 1` such that `f ∈ M_k(𝔫; R)` is `0` as soon as
+  all its constant terms and all `c(𝔪, f)` with `𝔪 ∈ 𝓘_{≤B}` vanish: take `B ≥ N𝔪` for every
+  `𝔪 ∈ 𝓙`. The constant terms may be omitted from this hypothesis on `S_k(𝔫; R)`, and on
+  `M_k(𝔫; R)` when `k` is not parallel of weight `0`. One `B` serves every system `R`: the transport
+  of §2.3 preserves the normalized coefficients (§2.4) and multiplies each constant term by a
+  nonzero number (§2.5). Every such `B` satisfies `h⁺_F + #𝓘_{≤B} ≥ dim_ℂ M_k(𝔫; R)`, since the
+  coordinates used give an injective linear map into `ℂ^{h⁺_F + #𝓘_{≤B}}`. No explicit value of `B`
+  is claimed.
+- *One group.* For `Γ` commensurable with some `Γ_𝔟` as in §3.5, let `Λ ⊂ F` be the full lattice of
+  the `b` with `(1 b; 0 1) ∈ Γ` (§2.5) and `f(z) = Σ_μ a(μ) e(Tr(μz))` the expansion of
+  `f ∈ M_k(Γ)` over `Λ^∨` (§2.1). There is a real `T > 0` such that `f ∈ M_k(Γ)` is `0` once
+  `a(0) = 0` and `a(μ) = 0` for every totally positive `μ ∈ Λ^∨` with `Tr μ ≤ T`; on `S_k(Γ)` the
+  condition `a(0) = 0` holds automatically. These `μ` are finitely many, since all their conjugates
+  lie in `(0, T]` and `Λ^∨` is discrete in `F_ℝ`; the expansion determines `f` (§2.1) and is
+  supported on `{0} ∪ {μ ≫ 0}` (§2.2), and the argument above applies to the finite-dimensional
+  `M_k(Γ)` (§3.5).
+
+For `F = ℚ`, which this roadmap excludes (Conventions), the library has the degree-one
+counterparts, with explicit bounds: Mathlib's `ModularForm.sturm_bound_levelOne`
+(`Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean`), by which a form of weight `k`
+for `SL₂(ℤ)` whose `q`-expansion has order greater than `k/12` is `0`, and Tau Ceti's
+`ModularForm.sturm_bound_finiteIndex`, `ModularForm.eq_of_sturm_bound` and
+`ModularForm.sturmCoeffsₗ_injective` (`TauCeti/NumberTheory/ModularForms/SturmBound.lean`), the same
+for a subgroup `Γ ⊆ GL₂(ℝ)` of finite relative index in `SL₂(ℤ)`, with the bound
+`k·[SL₂(ℤ) : Γ ∩ SL₂(ℤ)]/12` on the expansion at `∞`, and the injectivity of the map recording the
+coefficients up to that bound. The targets here are the existence statements above for Hilbert
+forms.
+
+*Needs:* §§2.1–2.5, 3.5; Mathlib `Ring.HasFiniteQuotients.finite_absNorm_le`, `Module.Finite.pi`,
+`ModularForm.sturm_bound_levelOne`; Tau Ceti `Submodule.exists_finset_eq_zero_of_apply_eq_zero`,
+`ModularForm.sturm_bound_finiteIndex`, `ModularForm.eq_of_sturm_bound`,
+`ModularForm.sturmCoeffsₗ_injective`.
+
+**Checks.**
+
+- In parallel weight `0`, `M_0(𝔫; R)` is the space of constant tuples, of dimension `h⁺_F`, and all
+  its coefficients vanish: the constant terms with `𝓙 = ∅` determine `f`, and without them no `B`
+  works.
+- Over `ℚ(√5)` at `𝔫 = (5w - 2)`, `S_2(𝔫)` is spanned by the newform `2.2.5.1-31.1-a`, with
+  `c(𝒪_F, f) = 1` (§§5.2, 7.2), so `𝓙 = {𝒪_F}` and `B = 1` serve on cusp forms. `M_2(𝔫)` has
+  dimension `1 + 2 = 3` (§4.3, with the two cusps that §1.4 gives at a prime level when `h_F = 1`);
+  as `h⁺_F = 1` and `𝓘_{≤1} = {𝒪_F}`, `B = 1` gives two coordinates and fails. Since `2` and `3`
+  are inert, the ideals of norm at most `4` are `𝒪_F` and `(2)`, so every valid `B` for `M_2(𝔫)` is
+  at least `4`.
+- Over `ℚ(√5)` in weight `k = (2, 4)`, with `m = (1, 0)` and `w₁` the place where `k_{w₁} = 2`, the
+  unit `ε = w² = (3 + √5)/2` has `N(ε) = 1` and gives `a_𝔟(εμ) = σ_{w₁}(ε)^{−1} a_𝔟(μ)` with
+  `σ_{w₁}(ε) ≠ 1`, while `σ_{w₁}(εμ) a_𝔟(εμ) = σ_{w₁}(μ) a_𝔟(μ)`: only the normalized coefficient
+  is a function of the ideal.
+- In odd parallel weight over `ℚ(√5)` the space is `0` (parity lemma, `N(w) = −1`), and `𝓙 = ∅`
+  and `B = 1` serve.
 
 ### Examples
 
@@ -1251,6 +1532,125 @@ The Atkin–Lehner API keeps the component source and target.
 - The displayed normalized map is independent of its admissible matrix choice and commutes with representative transport.
 - Its square is the central class action, and its adjoint relation at level primes is the stated character-weighted identity.
 
+### 5.7 Formal expansions over a coefficient ring
+
+For a commutative ring `A` let `𝓘` be the set of nonzero integral ideals and define the `A`-module of
+*formal expansions* `𝔐(A) := A^𝓘 × A^{NarrowClassGroup F}`, whose elements are pairs
+`ξ = (ξ(·), ξ₀(·))`. To `𝔪 ∈ 𝓘` attach its component `c_𝔪 := [𝔡𝔪⁻¹]`, the class `c` with
+`[𝔪] = [rep(c)⁻¹𝔡]` at which §2.4 reads `c(𝔪, f)`. The *expansion* of `f ∈ M_k(𝔫; R)` is the full
+expansion `𝐞(f) := (c(·, f), c ↦ a_0(f_c)) ∈ 𝔐(ℂ)` of §2.4. It does not depend on `R`: the transport
+of §2.3 fixes the constants in parallel weight, and in non-parallel weight they vanish (§2.5). The
+first factor of `𝔐(ℂ)` is Tau Ceti's `TauCeti.IdealArithmeticFunction F`
+(`NumberTheory/ArithmeticDirichletSeries/Basic.lean`), in which §2.4 packages `c(·, f)`.
+
+The formal API is:
+
+- *Base change and congruences.* A ring homomorphism `φ : A → B` acts coordinatewise,
+  `φ_* : 𝔐(A) → 𝔐(B)`, functorially. For an ideal `I ⊆ A` and the quotient map `A → A/I`, the
+  kernel of `𝔐(A) → 𝔐(A/I)` consists of the `ξ` all of whose coordinates lie in `I`.
+- *Product.* For `𝔪 ∈ 𝓘` choose an invertible fractional ideal `𝔟` in the class `c_𝔪` and
+  `μ ≫ 0` with `(μ) = 𝔪𝔟𝔡⁻¹`, and put
+
+      (ξ ⋆ ξ')(𝔪) := ξ₀(c_𝔪)ξ'(𝔪) + ξ(𝔪)ξ'₀(c_𝔪) + Σ_{μ₁ + μ₂ = μ} ξ(μ₁𝔟⁻¹𝔡) ξ'(μ₂𝔟⁻¹𝔡),
+      (ξ ⋆ ξ')₀(c) := ξ₀(c)ξ'₀(c),
+
+  the sum over the finitely many pairs of totally positive `μ₁, μ₂ ∈ 𝔟𝔡⁻¹`. The result does not
+  depend on `𝔟` and `μ`, which change by `𝔟 ↦ α𝔟`, `μ ↦ αμ` with `α ≫ 0` and by `μ ↦ εμ` with
+  `ε ∈ 𝒪_{F,+}^×`. `⋆` makes `𝔐(A)` a commutative `A`-algebra with unit `(0, 1)`: it is the ring of
+  `𝒪_{F,+}^×`-invariant elements of `∏_c A[[P_c]]`, where `P_c := (𝔟𝔡⁻¹)_+ ∪ {0}` for `𝔟` in `c` and
+  `A[[P_c]]` is the ring of `A`-valued functions on the monoid `P_c` under convolution. `φ_*` is a
+  ring homomorphism.
+- *Operators.* Fix an integer `k₀ ≥ 1` (any integer `k₀` when `N𝔮 ∈ Aˣ`), a character `χ` of
+  modulus `𝔫∞` with values in `A` (§2.8) and a prime `𝔮` with narrow class `[𝔮]`, and define
+
+      (U_𝔮ξ)(𝔪) := ξ(𝔪𝔮),                              (U_𝔮ξ)₀(c) := ξ₀(c[𝔮]⁻¹),
+      (V_𝔮ξ)(𝔪) := ξ(𝔪𝔮⁻¹) if 𝔮 ∣ 𝔪 and 0 otherwise,   (V_𝔮ξ)₀(c) := ξ₀(c[𝔮]),
+      T^χ_𝔮 := U_𝔮 + χ̃(𝔮) N𝔮^{k₀−1} V_𝔮.
+
+  Thus `(T^χ_𝔮ξ)(𝔪) = ξ(𝔪𝔮) + χ̃(𝔮)N𝔮^{k₀−1}ξ(𝔪𝔮⁻¹)` has the shape of §5.4, and `T^χ_𝔮 = U_𝔮` for
+  `𝔮 ∣ 𝔫`. Relations: `U_𝔮V_𝔮 = 1`, while `V_𝔮U_𝔮` keeps the constants and the `ξ(𝔪)` with `𝔮 ∣ 𝔪`
+  and replaces the other `ξ(𝔪)` by `0`, so `U_𝔮` and `V_𝔮` do not commute; operators attached to
+  distinct primes commute, hence the `T^χ_𝔮` commute with one another; `V_𝔮` is an `A`-algebra
+  endomorphism for `⋆`; replacing `χ` by its pull-back to `𝔫𝔮∞` (§2.8) turns `T^χ_𝔮` into `U_𝔮`; and
+  `φ_* ∘ T^χ_𝔮 = T^{φ_*χ}_𝔮 ∘ φ_*`, likewise for `U_𝔮` and `V_𝔮`, so every operator maps the
+  kernel of `𝔐(A) → 𝔐(A/I)` into itself.
+
+Over `ℂ`, for nonzero level and `n ≥ 2`, the expansion relates to forms as follows.
+
+- *Injectivity.* `𝐞` is linear and injective on `M_k(𝔫; R)` in every weight (§2.4). Unless `k` is
+  parallel of weight `0`, `c(·, f)` alone determines `f`: a component without positive coefficients
+  is constant; in parallel weight `k ≠ 0` a nonzero constant is not invariant under `(1 0; ν 1)` for
+  `0 ≠ ν ∈ 𝔫 rep(c)`, and in non-parallel weight the constant term vanishes (§2.5). The unit law of
+  §2.3 makes `a_𝔟(μ) ∏_w σ_w(μ)^{m_w} = c((μ)𝔟⁻¹𝔡, f)` (`𝔟 = rep(c)`) a function of the ideal
+  `(μ)𝔟⁻¹𝔡`, so indexing by ideals loses nothing in any
+  weight. In odd weight the phenomenon is vanishing: if `k₀` is odd and `Γ` contains `u·1` with
+  `N(u) = −1` (for `Γ₀(𝔫)_𝔟` whenever `𝒪_F` has a unit of norm `−1`, for `Γ₁(𝔫)_𝔟` when such a unit
+  is `≡ 1 mod 𝔫`), then `M_k(Γ) = 0` (§2.3); in the second case no character `χ` of modulus `𝔫∞`
+  with `sgn_w(χ) = (−1)^{k₀}` for every `w` exists over a ring in which `2 ≠ 0` (§2.8).
+- *Products.* For parallel weights `k, k'`, `f ∈ M_k(𝔫; R)` and `g ∈ M_{k'}(𝔫; R)` with the
+  componentwise product of §2.3, `𝐞(fg) = 𝐞(f) ⋆ 𝐞(g)`: on each component the expansions of §2.1
+  converge absolutely, their Cauchy product is the expansion of `fg`, and in parallel weight
+  `c(𝔪, f) = a_𝔟(μ)`. When `k` or `k'` is not parallel, `c(𝔪, fg)` involves the real numbers
+  `∏_w σ_w(μ_i)^{m_w}` of the summands, and no product of formal expansions over a general `A`
+  represents it.
+- *Level raising on all forms.* For a prime `𝔮` define `V_𝔮 : M_k(𝔫; R) → M_k(𝔫𝔮; R)` by
+  `(V_𝔮f)_c := N(α)⁻¹ (f_{c[𝔮]} ∣_k diag(1, α)⁻¹)` with `α ≫ 0` and `rep(c)𝔮 = α rep(c[𝔮])`: the
+  transport of §2.3 of `f_{c[𝔮]}` to the component `rep(c)𝔮`, a form for
+  `Γ₀(𝔫)_{rep(c)𝔮} ⊇ Γ₀(𝔫𝔮)_{rep(c)}`. It does not depend on `α` (§2.3), `𝐞(V_𝔮f) = V_𝔮𝐞(f)`, and on
+  cusp forms it is the `V_𝔭` of §7.1 at level `𝔫𝔮`, which has the same positive coefficients (cusp
+  injectivity, §2.4).
+- *Hecke operators.* Let `f ∈ M_k(𝔫, ψ; R)` with `ψ` a character of `NarrowClassGroup F` (§5.2),
+  and let `ψ_𝔫` be its pull-back to modulus `𝔫∞` (§2.8). For every prime `𝔮`,
+  `𝐞(T_𝔮f) = T^{ψ_𝔫}_𝔮 𝐞(f)` with `k₀` the maximum of `k`: besides the formulas of §5.4,
+
+      a_0((T_𝔮f)_c) = a_0(f_{c[𝔮]⁻¹}) + ψ([𝔮]) N𝔮^{k₀−1} a_0(f_{c[𝔮]})   (𝔮 ∤ 𝔫),
+      a_0((T_𝔮f)_c) = a_0(f_{c[𝔮]⁻¹})                                   (𝔮 ∣ 𝔫).
+
+  For `𝔮 ∤ 𝔫`, with `ι` the restriction of §2.3 and `U_𝔮` the operator `T_𝔮` at level `𝔫𝔮`,
+  `ι(T_𝔮f) = U_𝔮(ιf) + ψ([𝔮]) N𝔮^{k₀−1} V_𝔮f` in `M_k(𝔫𝔮; R)`. Derivation: for `𝔟 = rep(c)`,
+  `𝔠 = rep(c[𝔮]⁻¹)` and `δ ≫ 0` generating `𝔮𝔠𝔟⁻¹`, the `N𝔮` matrices `(1 b; 0 δ)`,
+  `b ∈ 𝔟⁻¹/𝔮𝔟⁻¹`, are pairwise inequivalent elements of `Δ_𝔫(𝔠 ← 𝔟; 𝔮)`, hence all its cosets when
+  `𝔮 ∣ 𝔫` (§5.1); each contributes `∏_w σ_w(δ)^{m_w−1} a_0(f_𝔠)` to the constant term, and in
+  parallel weight `(N𝔠/N𝔟) N𝔮 N(δ)⁻¹ = 1`. For `𝔮 ∤ 𝔫` the two sides of the displayed identity have
+  the same positive coefficients (§5.4 at the levels `𝔫` and `𝔫𝔮`, and the coefficients of `V_𝔮`),
+  so their difference vanishes in non-parallel weight (§2.5) and in parallel weight `k ≠ 0` (as
+  above). In parallel weight `0` all forms are constant tuples (§3.5), `T_𝔮` multiplies the constant
+  of `f_{c[𝔮]⁻¹}` by `(N𝔮 + 1)/N𝔮`, `⟨[𝔮]⟩` moves the constant of `f_{c[𝔮]⁻²}` to the component `c`,
+  and the identity is the central-character law `a_0(f_{c[𝔮]⁻¹}) = ψ([𝔮]) a_0(f_{c[𝔮]})`.
+- *Scope.* On parallel weights `k ≥ 2` these statements are comparisons with the
+  `hilbertQExpansion`, normalized ideal dictionary and Hecke operators of
+  NoncommutativeAndEquivariantIwasawa §F.5 (Scope and ownership). Forms with coefficients in a
+  ring, integral lattices, the `q`-expansion principle, coefficient families and group-ring-valued
+  forms are those of NoncommutativeAndEquivariantIwasawa §F.5 and of IntegralIwasawaTheory §9.3;
+  `𝔐(A)` is only their ambient coordinate module.
+
+Dasgupta–Kakde, arXiv:2010.00657, §7.2.7, (92), p. 47 (level raising), and §7.2.8, (97) and the
+unnumbered display after it, p. 48 (`T_𝔮` and `U_𝔮`; the display is the constant-term formula),
+state the coefficient and constant-term formulas above in parallel weight, for forms whose
+nebentypus is a character of the narrow ray class group of conductor `𝔫`, set to `0` at the primes
+dividing `𝔫`. They use Shimura's normalization: their coefficients and constants (90)–(91), p. 45,
+are the Fourier coefficients of `(N t_λ)^{−k/2} f_λ` on the component `𝔟 = t_λ𝔡`, so their class `λ`
+is the class `c = λ[𝔡]` here and their shift `λ ↦ λ𝔮` is `c ↦ c[𝔮]`.
+
+*Needs:* §§2.1, 2.3–2.6, 2.8, 3.5, 5.1–5.4, 7.1; NoncommutativeAndEquivariantIwasawa §F.5; Tau Ceti
+`TauCeti.IdealArithmeticFunction`.
+
+**Checks.**
+
+- Over `ℚ(√5)` (`h⁺_F = 1`; take `𝔟 = 𝔡`, so `μ = 1` for `𝔪 = 𝒪_F` and `μ = 2` for `𝔪 = (2)`): `1`
+  is not a sum of two totally positive integers (for `a + bw` with both conjugates in `(0, 1)`,
+  `2a + b = 1` and `b√5 ∈ (−1, 1)`), and `2 = 1 + 1` is the only decomposition of `2`. For `E₂` of
+  §4.3 (constant `1`, `c(𝔪) = 120σ₁(𝔪)`), `(E₂ ⋆ E₂)(𝒪_F) = 2·120 = 240` and
+  `(E₂ ⋆ E₂)((2)) = 2·120·5 + 120² = 15600`, which are `240σ₃(𝒪_F)` and `240σ₃((2)) = 240·65`, the
+  coefficients of `E₄`; without the constant terms in `⋆` they would be `0` and `14400`.
+- `T_(2)` on `E₂` over `ℚ(√5)` (`ψ = 1`, `k₀ = 2`, `N(2) = 4`, level `𝒪_F`): the constant becomes
+  `1 + 4·1 = 5` and `c(𝒪_F)` becomes `c((2)) = 120·5 = 600`, both `σ₁((2)) = 5` times the old values;
+  without the `V_𝔮` term the constant would stay `1` and `E₂` would not be an eigenvector.
+- For `ξ` with `ξ(𝒪_F) = 1` and every other coordinate `0`, `U_𝔮ξ = 0`, so `V_𝔮U_𝔮ξ = 0 ≠ ξ`,
+  while `U_𝔮V_𝔮ξ = ξ`.
+- In parallel weight `0` the constant tuple `1` has `c(·, 1) = 0`: its positive coefficients do not
+  determine it, the exception in the injectivity statement.
+
 ### Examples
 
 The discriminating examples are the Checks in §§5.2–5.6: good and bad primes, central characters and Fricke matrices.
@@ -1398,6 +1798,411 @@ theorem about the classical objects with the adelic statement as a cited input.
 - An occurring new eigensystem has conductor equal to level, quotient ideal 1, and one divisor, hence a one-dimensional new line.
 - For old level 𝔠(π)𝔭, the quotient 𝔭 has two divisors and the unramified-central-character old space has dimension two.
 
+### 6.5 Forms at an arbitrary compact open level
+
+Write `G_f := GL₂(𝔸_{F,f})` with `GL₂⁺(F)` embedded diagonally, `|·|_f` for the finite idele norm
+(`|t|_f = N𝔞⁻¹` for a finite idele `t` of ideal `𝔞`, and `|a|_f = |N(a)|⁻¹` for `a ∈ F^×` by the
+product formula), and `Û(𝔪) := {u ∈ 𝒪̂_F^× : u_v ∈ 1 + 𝔪𝒪_v for v ∣ 𝔪}`. The levels
+`K(𝔫) ⊆ K₁(𝔫) ⊆ K₀(𝔫)` are those of AdelicAlgebraicGroups §5.2 (*number-field-congruence-levels*):
+`K₀(𝔫)` (the group of §6.1) consists of the `(a b; c d) ∈ GL₂(𝒪̂_F)` with `c ∈ 𝔫𝒪̂_F`, `K₁(𝔫)` of
+those with moreover `d − 1 ∈ 𝔫𝒪̂_F`, and `K(𝔫)` of those `≡ 1 mod 𝔫𝒪̂_F`. They are Tau Ceti's
+`IsDedekindDomain.FiniteAdeleRing.level0`, `level1` and `principalLevel` at `R = 𝒪_F`
+(`RingTheory/DedekindDomain/FiniteAdeleRing/CongruenceLevel.lean`), and `det K(𝔪) = Û(𝔪)` for every
+nonzero `𝔪` (`map_det_principalLevel`). For a weight `k` and a compact open subgroup `U ⊆ G_f`
+let `M_k(U)` be the space of functions `H : ℍ^Σ × G_f → ℂ`, holomorphic in the first variable, with
+
+    H(·, γg) ∣_k γ = H(·, g)   (γ ∈ GL₂⁺(F), g ∈ G_f),      H(z, gu) = H(z, g)   (u ∈ U);
+
+as in §2.3 there is no growth condition. Put `Γ_{g,U} := GL₂⁺(F) ∩ gUg⁻¹`, the group of
+AdelicAlgebraicGroups §5.4 (*Arithmetic groups of the `GL₂` components over a number field*; for
+`F = ℚ` it is Tau Ceti's `TauCeti.AdelicExamples.GL2.componentGroup U g`), and let `S_k(U)` consist
+of the `H` with `H(·, g) ∈ S_k(Γ_{g,U})` for every `g ∈ G_f`.
+
+The level API is:
+
+- *Components.* By AdelicAlgebraicGroups §5.4 (*Arithmetic groups of the `GL₂` components over a
+  number field*), `det Γ_{g,U} ⊆ 𝒪_{F,+}^×`, `Γ_{γgu,U} = γΓ_{g,U}γ⁻¹` for `γ ∈ GL₂⁺(F)` and
+  `u ∈ U`, and `Γ_{g,U'}` has finite index in `Γ_{g,U}` for compact open `U' ⊆ U`. Applied to
+  `U ∩ g⁻¹GL₂(𝒪̂_F)g ⊆ U` at `g` and to `gUg⁻¹ ∩ GL₂(𝒪̂_F) ⊆ GL₂(𝒪̂_F)` at `1`, the last statement
+  makes `Γ_{g,U}` commensurable with `Γ_{𝒪_F} = GL₂⁺(F) ∩ GL₂(𝒪̂_F)`, both containing
+  `Γ_{g,U} ∩ Γ_{𝒪_F}` with finite index, so `M_k(Γ_{g,U})` is a space of §2.3. Then
+  `H(·, g) ∈ M_k(Γ_{g,U})` and `H(·, γgu) = H(·, g) ∣_k γ⁻¹`; for `n ≥ 2` every `H(·, g) ∣_k γ` is
+  bounded along the cusp filter `𝓒` of §2.9.
+- *Component set.* `det` induces a bijection `GL₂⁺(F)\G_f/U → F_+^×\𝔸_{F,f}^×/det U`, and
+  `G_f = ⊔_λ GL₂⁺(F) diag(t_λ, 1) U` for representatives `t_λ` of the target (AdelicAlgebraicGroups
+  §5.4, *Components of `GL₂(𝔸_{F,f})` at a compact open level*, from strong approximation for `SL₂`,
+  AdelicAlgebraicGroups §4.2). The quotient `F_+^×\𝔸_{F,f}^×/det U` is finite by Tau Ceti's
+  `NumberField.finiteIndex_of_isOpen_of_totallyPositiveUnits_le`
+  (`NumberTheory/NumberField/Global/Ideles/FiniteOpenSubgroup.lean`) applied to the open subgroup
+  `F_+^× det U`: `det U ⊇ det K(𝔪) = Û(𝔪)` for any `𝔪 ≠ 0` with `K(𝔪) ⊆ U`, and such `𝔪` exist
+  (`hasBasis_nhds_one_principalLevel`).
+- *Restriction.* For representatives `g_1, …, g_r` of `GL₂⁺(F)\G_f/U`, `H ↦ (H(·, g_i))_i` is a
+  linear isomorphism `M_k(U) ≅ ∏_i M_k(Γ_{g_i,U})` carrying `S_k(U)` onto `∏_i S_k(Γ_{g_i,U})`, with
+  inverse `(f_i)_i ↦ H`, `H(·, γg_iu) := f_i ∣_k γ⁻¹`, well defined because `γg_iu = γ'g_iu'` forces
+  `γ'⁻¹γ ∈ Γ_{g_i,U}`. So a function with the two transformation laws lies in `M_k(U)`, or in
+  `S_k(U)`, as soon as each `H(·, g_i)` is holomorphic, or a cusp form (§§0.3, 2.6). This is the
+  holomorphic counterpart of the restriction isomorphism of GL2AutomorphicRepresentationsAndTransfer
+  R16.1.6, with which `Ψ_H` below compares it.
+- *Level and translation.* `U' ⊆ U` gives `M_k(U) ⊆ M_k(U')` and `S_k(U) ⊆ S_k(U')`. Right
+  translation `(ρ(h)H)(z, g) := H(z, gh)`, `h ∈ G_f`, maps `M_k(U)` to `M_k(hUh⁻¹)` and `S_k(U)` to
+  `S_k(hUh⁻¹)`, with `ρ(h)ρ(h') = ρ(hh')` and `ρ(u) = 1` on `M_k(U)` for `u ∈ U`.
+- *Products.* For weights `k, k'` put `d := (k₀ + k'₀ − (k + k')₀)/2`, a nonnegative integer. Then
+  `(H·H')(z, g) := |det g|_f^{1−d} H(z, g) H'(z, g)` maps `M_k(U) × M_{k'}(U)` to `M_{k+k'}(U)` and is
+  commutative and associative, because `(fg) ∣_{k+k'} γ = N(det γ)^{1−d} (f ∣_k γ)(g ∣_{k'} γ)` for
+  `γ ∈ GL₂⁺(F)`, `|det γ|_f = N(det γ)⁻¹` and `|det u|_f = 1` on `U`; the plain product `HH'` is not
+  left equivariant unless `d = 1`.
+- *Central action.* For `z ∈ 𝔸_{F,f}^×` put `(⟨z⟩H)(·, g) := |z|_f^{k₀−2} H(·, gz⁻¹)`, `z⁻¹` acting as
+  a scalar matrix. Then `⟨z⟩` preserves `M_k(U)` and `S_k(U)`, commutes with every `ρ(h)`,
+  `⟨zz'⟩ = ⟨z⟩⟨z'⟩`, `⟨z⟩ = 1` for `z ∈ Z_U := {z : z·1 ∈ U}`, and `⟨a⟩ = sgn(N(a))^{k₀}` for
+  `a ∈ F^×` (the scalar law of §0.3). `Z_U` is open in `𝒪̂_F^×`, so `C_U := 𝔸_{F,f}^×/F_+^× Z_U` is
+  finite (`NumberField.finiteIndex_of_isOpen_of_totallyPositiveUnits_le` for `F_+^× Z_U`). It acts;
+  for a character `χ` of `C_U` put `M_k(U, χ) := {H ∈ M_k(U) : ⟨z⟩H = χ(z)H for all z}`, and
+  likewise `S_k(U, χ)`. Then `M_k(U) = ⊕_χ M_k(U, χ)`, and `M_k(U, χ) = 0` unless
+  `χ(a) = sgn(N(a))^{k₀}` for every `a ∈ F^×`.
+- *Ideal classes.* If `Z_U ⊇ Û(𝔫)`, put `⟨𝔞⟩ := ⟨t_𝔞⟩` for `𝔞` prime to `𝔫`, with `t_𝔞` a finite
+  idele of ideal `𝔞` whose components at the places dividing `𝔫` are `1`. It depends only on the
+  class of `𝔞` in `RayClassGroup (𝔫∞)`, since two such ideles for ideals of one class differ by an
+  element of `F_+^× Û(𝔫)`. If `M_k(U, χ) ≠ 0`, `𝔞 ↦ χ(t_𝔞)` is the ideal function, on the ideals
+  prime to `𝔫`, of a character of modulus `𝔫∞` all of whose signs `sgn_w` (§2.8) are `(−1)^{k₀}`.
+  For `U = K₁(𝔫)`,
+  `Z_U = Û(𝔫) = det K(𝔫)`, and `C_U = F_+^×\𝔸_{F,f}^×/det K(𝔫)` is `RayClassGroup (𝔫∞)` through
+  `rayClassQuotient` on the ideles with archimedean component `1` (AdelicAlgebraicGroups §5.4,
+  *Components of `GL₂(𝔸_{F,f})` at a compact open level*, at the level `K(𝔫)`); for `U = K₀(𝔫)`,
+  `Z_U = 𝒪̂_F^×`, and `⟨𝔞⟩` is defined for every `𝔞` and depends only on its narrow class.
+- *The level `K₀(𝔫)`.* With `g_c = diag(1, t_c)` of §6.1, `Γ_{g_c,K₀(𝔫)} = Γ₀(𝔫)_{rep c}`, and
+  `f ↦ H_f`, `H_f(·, γg_cu) := N(rep c) f_c ∣_k γ⁻¹`, is an isomorphism `M_k(𝔫; R) ≅ M_k(K₀(𝔫))`
+  independent of `R`: for `rep'(c) = α_c rep(c)` and `g'_c = diag(1, α_c)g_c`,
+  `N(rep'(c)) f'_c = N(rep c) f_c ∣_k diag(1, α_c)⁻¹` (§2.3). For every `U`,
+  `Ψ_H(γ g g_∞) := (H(·, g) ∣_k g_∞)(i)` (`γ ∈ GL₂(F)`, `g ∈ G_f`, `g_∞ ∈ GL₂(F_∞)⁺`) is well defined:
+  every adelic point has such a presentation because the sign map on `F^×` is surjective
+  (GlobalNumberFields Layer 1), and two presentations differ by an element of `GL₂⁺(F)`. It is left
+  `GL₂(F)`-invariant, right `U`-invariant, and `Ψ_{ρ(h)H} = R(h)Ψ_H`. `Ψ_{H_f}` is the `Ψ_f` of §6.2,
+  and `⟨t_𝔞⟩` is the central class action `⟨[𝔞]⟩` of §5.2, which §6.3 identifies with
+  `N𝔞^{−(k₀−2)}` times inverse scalar translation.
+- *The level `K₁(𝔫)`.* With `g_c = diag(1, t_c)` of §6.1, `Γ_{g_c,K₁(𝔫)} = Γ₁(𝔫)_{rep c}`:
+  conjugation by `diag(1, t_c)` fixes the lower-right entry (AdelicAlgebraicGroups §5.4,
+  *Arithmetic groups of the `GL₂` components over a number field*, with
+  `diag(1, t) = t·diag(t⁻¹, 1)`). Let `χ` be a character of `C_{K₁(𝔫)}` with `sgn_w(χ) = (−1)^{k₀}`
+  for every `w` (§2.8; otherwise `M_k(K₁(𝔫), χ) = 0`) and
+  `η := HeckeCharacter.ofRayClassCharacter (𝔫∞) χ` (§2.8(ii)), so that
+  `χ(z) = η(z)` for finite ideles `z` (archimedean component `1`). Every `u ∈ K₀(𝔫)` is `z·u₁` with
+  `u₁ ∈ K₁(𝔫)` and `z ∈ 𝒪̂_F^×` scalar, `z_v ≡ d_v mod 𝔫` at `v ∣ 𝔫` (`d_v` the lower-right entries
+  of `u`), so `H ∈ M_k(K₁(𝔫), χ)` satisfies `H(·, gu) = (∏_{v∣𝔫} η_v(d_v))⁻¹ H(·, g)`, and
+  `Ψ_H(xz) = η(z)⁻¹ |z|_f^{k₀−2} Ψ_H(x)` for finite ideles `z`; a real scalar `r` gives
+  `Ψ_H(xr) = ∏_w r_w^{k₀−2} Ψ_H(x)` by §0.3, which is `η(r)⁻¹|r|^{k₀−2}` by these signs. These are
+  the two laws of §2.7, so `H ↦ (N(rep c)⁻¹ H(·, g_c))_c` is an isomorphism
+  `M_k(K₁(𝔫), χ) ≅ M_k(𝔫, η; R)`, carrying `S_k(K₁(𝔫), χ)` onto `S_k(𝔫, η; R)`, with `Ψ_H` the
+  adelic function of the image. On components, `H(·, g_c) ∣_k γ = (∏_{v∣𝔫} η_v(d)) H(·, g_c)` for
+  `γ ∈ Γ₀(𝔫)_{rep c}` with lower-right entry `d`, the component law of §2.7.
+
+*Needs:* §§0.3, 1.1, 1.2, 2.3, 2.6, 2.7, 2.8, 2.9, 5.2, 6.1–6.3; AdelicAlgebraicGroups §§4.2, 5.2
+and 5.4; GlobalNumberFields Layers 1 and 7; GL2AutomorphicRepresentationsAndTransfer R16.1.6;
+Tau Ceti `IsDedekindDomain.FiniteAdeleRing.level0`, `IsDedekindDomain.FiniteAdeleRing.level1`,
+`IsDedekindDomain.FiniteAdeleRing.principalLevel`,
+`IsDedekindDomain.FiniteAdeleRing.map_det_principalLevel`,
+`IsDedekindDomain.FiniteAdeleRing.map_det_level1`,
+`IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`,
+`IsDedekindDomain.FiniteAdeleRing.hasBasis_nhds_one_principalLevel`,
+`NumberField.finiteIndex_of_isOpen_of_totallyPositiveUnits_le`,
+`TauCeti.AdelicExamples.GL2.componentGroup`, `HeckeCharacter.ofRayClassCharacter`.
+
+**Checks.**
+
+- For `U = GL₂(𝒪̂_F)` the component set is `F_+^×\𝔸_{F,f}^×/𝒪̂_F^× = NarrowClassGroup F`: two
+  components over `ℚ(√6)` and one over `ℚ(√5)`, as in §2.3.
+- `det K₁(𝔫) = 𝒪̂_F^×` because `diag(u, 1) ∈ K₁(𝔫)` (`map_det_level1`,
+  `integralGL_diagGL_mem_level1`), so `K₁(𝔫)` and `K₀(𝔫)` have the same component set; but over
+  `ℚ(√5)` at `𝔫 = (3)`, `C_{K₁(𝔫)} = RayClassGroup ((3)∞)` has order `2` (§2.8), while `C_{K₀(𝔫)}` is
+  trivial.
+- Over `ℚ(√5)` at `𝔫 = (3)`, let `χ` be the character of order `2` of `C_{K₁(𝔫)}`. The class of the
+  idele that is a unit `d` at `3` and `1` elsewhere is that of `(a)` for `a ≫ 0`, `a ≡ d⁻¹ mod 3`,
+  which is trivial iff `a` is congruent to a totally positive unit `w^{2j}`; so `η_3(d) = 1` iff
+  `d mod 3` is a square in `𝔽₉^×`. For `f = H(·, 1)`, `H ∈ M_k(K₁(𝔫), χ)`, and
+  `γ = w·1 ∈ Γ₀(3)_{𝒪_F}`, with `d = w` a generator of `𝔽₉^×`, the component law reads
+  `f ∣_k γ = −f`, and the scalar law of §0.3 gives `f ∣_k γ = N(w)^{k₀−2} f = (−1)^{k₀} f`: they
+  agree exactly when `k₀` is odd, which is what `sgn_w(χ) = (−1)^{k₀}` requires of this `χ`, whose
+  signs are all `−1` (§2.8).
+- For `h = diag(ϖ_v, 1)` at one place and `U = GL₂(𝒪̂_F)`, `ρ(h)H` is invariant under
+  `(1 0; ϖ_v⁻¹ 1)`, which lies in `hUh⁻¹` (`h⁻¹(1 0; ϖ_v⁻¹ 1)h = (1 0; 1 1)`) but not in `h⁻¹Uh`
+  (`h(1 0; ϖ_v⁻¹ 1)h⁻¹ = (1 0; ϖ_v⁻² 1)`): the new level is `hUh⁻¹`.
+- In parallel weight `k = k' = 2` (`d = 0`) the product at `g_c` is
+  `|t_c|_f N(rep c)² f_c f'_c = N(rep c) f_c f'_c`, the image of the componentwise product of tuples;
+  without the factor `|det g|_f` it would be `N(rep c)² f_c f'_c`.
+- Over `ℚ(√5)`, `w ∈ Z_U` for `U = GL₂(𝒪̂_F)` and `⟨w⟩ = (−1)^{k₀}`, so `M_k(U) = 0` for odd `k₀`:
+  the parity lemma of §2.3.
+
+### 6.6 Double-coset operators and the Petersson product at arbitrary level
+
+For compact open `U, U' ⊆ G_f` and `g ∈ G_f`, the double coset `U'gU` is the union of
+`[U' : U' ∩ gUg⁻¹]` cosets `xU` (via `u' ↦ u'gU`). Define
+
+    [U'gU] : M_k(U) → M_k(U'),      [U'gU]H := Σ_{xU ⊆ U'gU} ρ(x)H,
+
+which is `∫_{U'gU} ρ(h)H dh` for the Haar measure giving `U` volume one, the convention of §6.3; the
+operator runs from the level on the right to the level on the left. In the library this is Tau
+Ceti's `HeckeCoset.invariantsHecke` (`NumberTheory/HeckeRing/Representation.lean`), for the double
+coset `U'gU` as a Mathlib `HeckeCoset` and the representation `ρ` of `G_f` on the holomorphic, left
+`GL₂⁺(F)`-equivariant functions, whose `U`-invariants are `M_k(U)`:
+`HeckeCoset.invariantsHecke_eq_sum_of_isCosetSystem` is the independence of the coset
+representatives, `HeckeCoset.invariantsHecke_comp` the composition of two such operators, and
+`Representation.heckeOperator` (`RepresentationTheory/HeckeOperator.lean`) the sum against the
+indicator of `U'gU`; for `U' = U` the finiteness of `UgU/U` is
+`IsHeckeTriple.top_of_isCompact_of_isOpen` (`NumberTheory/HeckeRing/Commensurated.lean`). The
+target is this specialisation to `M_k(U)` and the statements below. The unit defines the action of
+single double cosets and states no relation among these operators beyond those listed; the
+operators `T(𝔪, 𝔪')` and the structure of the Hecke algebra stay excluded (*Explicit scope
+exclusions*).
+
+The operator API is:
+
+- *Well defined.* `ρ(xu)H = ρ(x)H` for `u ∈ U`, and left multiplication by `U'` permutes the cosets,
+  so `[U'gU]H` is `U'`-invariant; it depends only on the double coset. With `V := U' ∩ gUg⁻¹`,
+  `[U'gU] = tr^{U'}_V ∘ ρ(g)`, where `tr^{U'}_V := [U' 1 V] = Σ_{u' ∈ U'/V} ρ(u')`; for `V ⊆ U`,
+  `[V 1 U]` is the inclusion `M_k(U) ⊆ M_k(V)`; for central `z`, `[UzU] = ρ(z)`. The operator
+  preserves cusp forms and commutes with every `⟨z⟩`. So for a character `χ` of `C_U` it maps
+  `M_k(U, χ)` into `M_k(U', χ)` when `χ` is trivial on `Z_{U'}`, and to `0` otherwise, since `⟨z⟩`
+  is the identity on `M_k(U')` for `z ∈ Z_{U'}`.
+- *Distinct places.* If `U = ∏_v U_v` and `g`, `h` have components `1` outside two distinct places
+  `v ≠ w`, then `[UgU][UhU] = [UghU] = [UhU][UgU]`: the coset representatives at `v` and at `w`
+  commute (`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_map_proj_eq_one_or`, matrices being
+  placed at one place by `ofAdicCompletionGL`), and their products represent `UghU/U`.
+- *Hecke cosets.* Let `U` be `K₀(𝔫)` or `K₁(𝔫)` (§6.5), `𝔮` a prime with uniformizer `ϖ`, and
+  place the matrices below at `𝔮`. Then `U diag(ϖ, 1) U = ⊔_b (ϖ b; 0 1)U`, `b` over representatives
+  of `𝒪_F/𝔮`, when `𝔮 ∣ 𝔫`, and these `N𝔮` cosets together with `(1 0; 0 ϖ)U` when `𝔮 ∤ 𝔫`. For
+  `K₀(𝔫)` this is AdelicAlgebraicGroups §5.4 (*Changing the level at one prime*). For `K₁(𝔫)` the
+  same representatives serve: the local factor at `𝔮 ∤ 𝔫` is again `GL₂(𝒪_𝔮)`, and at `𝔮 ∣ 𝔫`,
+  `U ∩ diag(ϖ, 1)U diag(ϖ, 1)⁻¹` is cut out in `U` by `b ≡ 0 mod ϖ` and has index `N𝔮`, with
+  representatives `(1 b; 0 1)`. Multiplying by the central `ϖ⁻¹`,
+  `U diag(1, ϖ)⁻¹ U = ⊔_b (1 ϖ⁻¹b; 0 ϖ⁻¹)U`, together with `(ϖ⁻¹ 0; 0 1)U` when `𝔮 ∤ 𝔫`.
+  `U diag(ϖ, 1) U` does not depend on `ϖ`, as `diag(u, 1) ∈ U` for `u ∈ 𝒪_𝔮^×`; nor does
+  `U diag(1, ϖ)⁻¹ U` when the scalar `u·1` lies in `U`, as it does for `U = K₀(𝔫)` and for `𝔮 ∤ 𝔫`.
+  For `U = K₁(𝔫)` and `𝔮 ∣ 𝔫`, `diag(1, ϖu)⁻¹ = u⁻¹ diag(u, 1) diag(1, ϖ)⁻¹` gives
+  `[U diag(1, ϖu)⁻¹ U] = ρ(u⁻¹)[U diag(1, ϖ)⁻¹ U] = ⟨u⟩[U diag(1, ϖ)⁻¹ U]` (`u` placed at `𝔮`,
+  `|u|_f = 1`), which on `M_k(U, χ)` is `χ(u)` times `[U diag(1, ϖ)⁻¹ U]`.
+- *Agreement with Layer 5.* For `U = K₀(𝔫)` and `H = H_f` (§6.5), `[K₀(𝔫) diag(1, ϖ_𝔭)⁻¹ K₀(𝔫)]` is
+  `T_𝔭` and `ρ(ϖ_𝔭⁻¹)` is `S_𝔭` at every prime `𝔭`, including `𝔭 ∣ 𝔫`: this is §6.3 transported by
+  `Ψ_{H_f} = Ψ_f`, and the cosets above are those counted in §5.1 (`N𝔭 + 1` or `N𝔭`).
+
+For `H, H' ∈ M_k(U)`, one of them in `S_k(U)`, and representatives `g_i` as in §6.5, put
+
+    ⟨H, H'⟩_U := Σ_i |det g_i|_f^{2−k₀} ⟨H(·, g_i), H'(·, g_i)⟩_{Γ_{g_i,U}},
+
+with the product of §3.4 on each component, and let `𝒪_U^× := {u ∈ 𝒪_F^× : u·1 ∈ U}`, the units at
+level `Z_U` (Tau Ceti's `Subgroup.levelUnits`,
+`RingTheory/DedekindDomain/FiniteAdeleRing/ClassGroup.lean`), of finite index in `𝒪_F^×` because
+`Z_U` is open (`Subgroup.finiteIndex_levelUnits`). The Petersson API is:
+
+- *Definition.* `⟨H, H'⟩_U` does not depend on the `g_i`, by the law
+  `⟨f ∣_k γ, g ∣_k γ⟩ = N(det γ)^{k₀−2}⟨f, g⟩` of §3.4 and `|det γ|_f = N(det γ)⁻¹`; it is
+  conjugate-linear in `H`, linear in `H'` and positive definite on `S_k(U)`. For `U = K₀(𝔫)`,
+  `⟨H_f, H_{f'}⟩ = Σ_c N(rep c)^{k₀}⟨f_c, f'_c⟩`, the product of §5.5.
+- *Translation.* `⟨ρ(h)H, ρ(h)H'⟩_{hUh⁻¹} = |det h|_f^{k₀−2} ⟨H, H'⟩_U`, by the representatives
+  `g_ih⁻¹`.
+- *Change of level.* For open `U' ⊆ U`, `⟨H, H'⟩_{U'} = ([U : U']/[𝒪_U^× : 𝒪_{U'}^×]) ⟨H, H'⟩_U`.
+  The double cosets `GL₂⁺(F)g_iu_jU'` inside `GL₂⁺(F)g_iU` correspond to the orbits of
+  `g_i⁻¹Γ_{g_i,U}g_i` on `U/U'`, whose sizes `[Γ_{g_i,U} : Γ_{g_iu_j,U'}]` add up to `[U : U']`; as
+  the scalars `𝒪_U^×·1` act trivially on `ℍ^Σ`, each projective index is that size divided by
+  `[𝒪_U^× : 𝒪_{U'}^×]`. Hence `vol(U)[𝒪_F^× : 𝒪_U^×]⟨H, H'⟩_U` does not depend on `U` for a fixed
+  Haar measure on `G_f`.
+- *Adjoints.* For `H ∈ M_k(U)` and `H' ∈ M_k(U')`, one of them cuspidal,
+
+      ⟨[U'gU]H, H'⟩_{U'}
+          = |det g|_f^{k₀−2} ([𝒪_{U'}^× : 𝒪_U^× ∩ 𝒪_{U'}^×]/[𝒪_U^× : 𝒪_U^× ∩ 𝒪_{U'}^×])
+            · ⟨H, [Ug⁻¹U']H'⟩_U.
+
+  Write `[U'gU] = tr^{U'}_V ∘ ι ∘ ρ(g)` with `ι : M_k(gUg⁻¹) ⊆ M_k(V)`. The translation law gives
+  the adjoint of `ρ(g)`, and `⟨ιA, B⟩_V = [𝒪_W^× : 𝒪_V^×]⁻¹ ⟨A, tr^W_V B⟩_W` for `V ⊆ W` follows by
+  unfolding the trace over `Γ'\Γ` on each component: the scalar cosets contribute `N(u)^{k₀−2} = 1`,
+  since `M_k(W) = 0` when some `u ∈ 𝒪_W^×` has `N(u)^{k₀−2} = −1`. Tau Ceti's
+  `TauCeti.stabilizerWeightedPairing_levelTrace` and
+  `TauCeti.stabilizerWeightedPairing_heckeOperator` (`GroupTheory/DoubleCoset/WeightedPairing.lean`)
+  are the analogues of these two identities for finite sums over orbit spaces weighted by stabiliser
+  orders, with `TauCeti.levelTrace` for the trace; the integrals here are the target.
+- *Classical adjoints.* For `U = U' = K₀(𝔫)` the index factor is `1` (`𝒪_U^× = 𝒪_F^×`). At `𝔭 ∤ 𝔫`
+  the Weyl element lies in `GL₂(𝒪_𝔭)`, so `[K₀ diag(1, ϖ) K₀] = ρ(ϖ)T_𝔭`, and the adjoint of `T_𝔭` is
+  `N𝔭^{k₀−2}ρ(ϖ)T_𝔭 = ⟨[𝔭]⟩⁻¹T_𝔭` (`ρ(ϖ) = N𝔭^{−(k₀−2)}⟨ϖ⟩⁻¹`), the statement of §5.5. At `𝔭 ∣ 𝔫`
+  the adjoint of `U_𝔭` is `N𝔭^{k₀−2}[K₀ diag(1, ϖ) K₀]`, whose cosets are not those of `U_𝔭`; §5.6
+  expresses it through the Atkin–Lehner operator.
+
+*Needs:* §§3.4, 5.1, 5.2, 5.5, 5.6, 6.3, 6.5; AdelicAlgebraicGroups §5.4; Mathlib `HeckeCoset`;
+Tau Ceti `HeckeCoset.invariantsHecke`, `HeckeCoset.invariantsHecke_eq_sum_of_isCosetSystem`,
+`HeckeCoset.invariantsHecke_comp`, `Representation.heckeOperator`,
+`IsHeckeTriple.top_of_isCompact_of_isOpen`, `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL`,
+`IsDedekindDomain.FiniteAdeleRing.commute_of_forall_map_proj_eq_one_or`, `Subgroup.levelUnits`,
+`Subgroup.finiteIndex_levelUnits`, `TauCeti.levelTrace`,
+`TauCeti.stabilizerWeightedPairing_levelTrace`, `TauCeti.stabilizerWeightedPairing_heckeOperator`.
+
+**Checks.**
+
+- Over `ℚ(√5)` at `𝔮 = (2)` there are `5` cosets when `𝔮 ∤ 𝔫` and `4` when `𝔮 ∣ 𝔫`, the counts of
+  §5.1.
+- Over `ℚ(√5)` with `𝔫 = 𝔮 = (3)`, `U = K₁(𝔫)` and `χ` of order `2` (§6.5), let `u ∈ 𝒪_𝔮^×` reduce
+  to a non-square of `𝔽₉^×`. Its class in `C_U` is nontrivial (§6.5's Check), so `⟨u⟩ = −1` on
+  `M_k(U, χ)`, and replacing `ϖ` by `ϖu` changes the sign of `[U diag(1, ϖ)⁻¹ U]` there; on
+  `M_k(K₀(𝔫))`, where `u·1 ∈ K₀(𝔫)`, nothing changes.
+- For `U = GL₂(𝒪̂_F) ⊇ U' = K₀((2))` over `ℚ(√5)`, `[U : U'] = 5` and `𝒪_U^× = 𝒪_{U'}^× = 𝒪_F^×`, so
+  `⟨H, H'⟩_{U'} = 5⟨H, H'⟩_U`, the index `N(2)(1 + 1/4) = 5` of §1.2.
+- For `U = K₀((3)) ⊇ U' = K₁((3))` over `ℚ(√5)`, `[U : U'] = #(𝒪_F/3)^× = 8` and
+  `𝒪_{U'}^× = {u ≡ 1 mod 3}` has index `8` in `𝒪_F^× = 𝒪_U^×`, as `w` maps onto the cyclic group
+  `𝔽₉^×`; so the product does not change. Indeed every `γ ∈ Γ₀(3)_𝔟` is a unit scalar times an
+  element of `Γ₁(3)_𝔟`, and the two groups have the same image in `∏_w PGL₂(ℝ)`; the factor
+  `[U : U']` alone would give `8`.
+- At `k₀ = 2` the adjoint factor `|det g|_f^{k₀−2}` is `1`; at `k₀ = 4` and `N𝔭 = 4` it is `16`, and
+  `ρ(ϖ) = 4^{−2}⟨ϖ⟩⁻¹` compensates it, so that `T_𝔭` has adjoint `⟨[𝔭]⟩⁻¹T_𝔭` in every weight.
+
+### 6.7 Cusps at an arbitrary compact open level
+
+Fix a weight `k` (Conventions) other than weight one and partial weight one, which this roadmap
+excludes (*Explicit scope exclusions*); weight zero and negative weights are included.
+Let `B ⊆ GL₂` be the upper triangular subgroup and `B⁺(F) := B(F) ∩ GL₂⁺(F)`, the upper triangular
+matrices of totally positive determinant; it contains every scalar `a·1`, `a ∈ F^×`, as
+`det(a·1) = a²`. For `b ∈ B⁺(F)` with lower-right entry `d` put
+
+    ν_k(b) := ∏_w σ_w(det b)^{k_w+m_w−1} σ_w(d)^{−k_w},
+
+a homomorphism `B⁺(F) → ℝ^×`, as the determinant and the lower-right entry are multiplicative on
+`B`; `ν_k(a·1) = N(a)^{k₀−2}`. For a compact open `U ⊆ G_f` (§6.5) the set of *cusps of level `U`*
+is the double coset space
+
+    Cusp(U) := B⁺(F) \ G_f / U.
+
+`ℙ¹(F)` is Mathlib's `OnePoint F` with the action `OnePoint.instGLAction` of `GL (Fin 2) F`,
+identified equivariantly with the projective line of column vectors by
+`OnePoint.equivProjectivization` (`Mathlib/Topology/Compactification/OnePoint/ProjectiveLine.lean`).
+In Tau Ceti `B(F)` is `TauCeti.GL2Borel F` (`LinearAlgebra/Matrix/GeneralLinearGroup/Borel.lean`)
+and `B⁺(F)` is `TauCeti.GL2Borel F ⊓ TauCeti.HilbertModularForm.gl2Pos F`;
+`TauCeti.GL2Borel.stabilizer_infty` says that `B(F)` is the stabilizer of `∞`, and
+`TauCeti.GL2Borel.quotientEquivOnePoint` (`LinearAlgebra/Matrix/GeneralLinearGroup/ProjectiveLine.lean`)
+is the bijection `GL₂(F)/B(F) ≃ ℙ¹(F)`, `γB(F) ↦ γ•∞`. In `RingTheory/ClassGroup/ProjectiveLine.lean`,
+`Projectivization.finite_orbitRel_quotient_of_relIndex_range_map_ne_zero` gives finitely many orbits
+on `ℙ¹(F)` for a subgroup of `GL₂(F)` whose intersection with `GL₂(𝒪_F)` has finite index in
+`GL₂(𝒪_F)`, and `Projectivization.idealClass` and `Projectivization.orbitRelQuotientEquivClassGroup`
+are the ideal class of a point and the bijection `Γ\ℙ¹(F) ≃ ClassGroup (𝓞 F)` for
+`SL₂(𝒪_F) ⊆ Γ ⊆ GL₂(𝒪_F)`. The finite-adelic Iwasawa decomposition
+`G_f = B(𝔸_{F,f}) GL₂(𝒪̂_F)` is the finite part of AdelicAlgebraicGroups §3.1 (*Adelic Iwasawa
+decomposition and integration formula*, for `GL₂`, its upper Borel and `K_v = GL₂(𝒪_v)`), and is
+Tau Ceti's `IsDedekindDomain.FiniteAdeleRing.exists_raisesDegree_mul_integralGL`
+(`RingTheory/DedekindDomain/FiniteAdeleRing/Iwasawa.lean`) for the grading `(1, 0)` of `Fin 2`: every
+`g ∈ G_f` has some `y ∈ GL₂(𝒪̂_F)` with `gy` upper triangular. The finiteness below is also the
+`GL₂` case of AdelicAlgebraicGroups §3.6 (*Finitely many cusps*), the proper `F`-parabolics
+`γBγ⁻¹` corresponding to the points `γ•∞`. The target is the adelic cusp set and the statements
+below.
+
+The cusp API is:
+
+- *Components and fibres.* As `B⁺(F) ⊆ GL₂⁺(F)`, `B⁺(F)xU ↦ GL₂⁺(F)xU` maps `Cusp(U)` onto the
+  component set of §6.5. `GL₂⁺(F)` contains `SL₂(F)`, so it acts transitively on `ℙ¹(F)`, with
+  stabilizer `B⁺(F)` at `∞`. For `g ∈ G_f` put `C(Γ_{g,U}) := Γ_{g,U}\ℙ¹(F)` as in §1.4; then
+  `Γ_{g,U}γ•∞ ↦ B⁺(F)γ⁻¹gU` (`γ ∈ GL₂⁺(F)`) is a bijection from `C(Γ_{g,U})` onto the fibre over
+  `GL₂⁺(F)gU`, because `B⁺(F)γ⁻¹gU = B⁺(F)γ'⁻¹gU` iff `γ'bγ⁻¹ ∈ GL₂⁺(F) ∩ gUg⁻¹ = Γ_{g,U}` for
+  some `b ∈ B⁺(F)`, iff `γ'•∞ ∈ Γ_{g,U}γ•∞`. So `Cusp(U) = ⊔_i C(Γ_{g_i,U})` for representatives
+  `g_i` of the component set; replacing `g_i` by `γ₀g_iu` (`γ₀ ∈ GL₂⁺(F)`, `u ∈ U`) replaces
+  `κ ∈ C(Γ_{g_i,U})` by `γ₀κ ∈ C(γ₀Γ_{g_i,U}γ₀⁻¹)` (§6.5).
+- *Finiteness.* `Γ_{g,U} ∩ Γ_{𝒪_F}` has finite index in `Γ_{𝒪_F}` (§6.5, *Components*), which has
+  index `[𝒪_F^× : 𝒪_{F,+}^×]` in `GL₂(𝒪_F)`; so every `C(Γ_{g,U})` is finite by
+  `Projectivization.finite_orbitRel_quotient_of_relIndex_range_map_ne_zero`, and `Cusp(U)` is finite.
+  For `U' ⊆ U` the projection `Cusp(U') → Cusp(U)` is surjective with fibres of at most `[U : U']`
+  elements. `M_k(U)` is finite dimensional (§§3.5, 6.5, *Restriction*), and
+  `dim M_k(U) ≤ dim S_k(U) + #Cusp(U)` by *Cuspidality* below.
+- *The level `K₀(𝔫)`.* With `g_c = diag(1, t_c)` of §6.1 and `Γ_{g_c,K₀(𝔫)} = Γ₀(𝔫)_{rep c}` (§6.5),
+  `(c, κ) ↦ B⁺(F)γ_κ⁻¹g_cK₀(𝔫)`, `κ = γ_κ•∞`, is a bijection `⊔_c C(Γ₀(𝔫)_{rep c}) ≃ Cusp(K₀(𝔫))`
+  from the cusps of §1.4. It is compatible with §1.5: for `rep'(c) = α_c rep(c)` and
+  `g'_c = diag(1, α_c)g_c`, the cusp `κ` of `Γ₀(𝔫)_{rep c}` and the cusp `diag(1, α_c)κ` of
+  `Γ₀(𝔫)_{rep' c} = diag(1, α_c)Γ₀(𝔫)_{rep c}diag(1, α_c)⁻¹` (§1.3) have the same image; and
+  replacing `t_c` by `t_cu`, `u ∈ 𝒪̂_F^×`, changes nothing, as `diag(1, u) ∈ K₀(𝔫)`. Hence, in the
+  notation of §1.4, `#Cusp(K₀(𝔫)) = h⁺_F h_F Σ_{𝔞∣𝔫} #((𝒪_F/𝔤_𝔞)^×/U_𝔞)`, which is
+  `h⁺_F h_F 2^{ω(𝔫)}` for squarefree `𝔫`.
+- *An ideal-class invariant.* For `U ⊆ GL₂(𝒪̂_F)` and `x ∈ G_f` let `𝔦(x)` be the fractional ideal
+  with `𝔦(x)𝒪̂_F = x₂₁𝒪̂_F + x₂₂𝒪̂_F`, spanned locally by the bottom row of `x`. Then
+  `𝔦(bxy) = (b₂₂)𝔦(x)` for `b ∈ B(𝔸_{F,f})` and `y ∈ GL₂(𝒪̂_F)`, `(b₂₂)` being the ideal of the
+  idele `b₂₂`; so `[𝔦(x)] ∈ ClassGroup (𝓞 F)` is a function on `Cusp(U)`, and `𝔦(by) = (b₂₂)` for the
+  Iwasawa factors of `x = by`. For `γ ∈ GL₂⁺(F)` with first column `(y₁, y₂)`, so that
+  `γ•∞ = (y₁ : y₂)`, and `𝔟 = rep c`, `𝔦(γ⁻¹g_c) = (det γ)⁻¹(y₂𝒪_F + y₁𝔟)`, hence
+  `[𝔦(γ⁻¹g_c)] = [𝔟]·[y₁𝒪_F + y₂𝔟⁻¹]`: the class of `𝔟` times the class that §1.4 attaches to the
+  cusp `(y₁ : y₂)` of `Γ_𝔟`. The ideal `y₁𝒪_F + y₂𝔟⁻¹` is Tau Ceti's
+  `TauCeti.HilbertModular.cuspIdeal y₁ y₂ 𝔟` (`NumberTheory/HilbertModular/CuspIdeal.lean`, with
+  `R = 𝒪_F` and `K = F`), so the comparison is `𝔦(γ⁻¹g_c) = (det γ)⁻¹𝔟 · cuspIdeal y₁ y₂ 𝔟`; its
+  scaling lemma `TauCeti.HilbertModular.cuspIdeal_mul_mul`,
+  `cuspIdeal (x y₁) (x y₂) 𝔟 = (x) · cuspIdeal y₁ y₂ 𝔟`, makes the class a function of the point
+  `(y₁ : y₂)`. For `U = GL₂(𝒪̂_F)` the component of `x` is the narrow class of the
+  ideal `(det x)` (§6.5), and `x ↦ (narrow class of (det x), [𝔦(x)])` is a bijection
+  `Cusp(GL₂(𝒪̂_F)) ≃ NarrowClassGroup F × ClassGroup (𝓞 F)`, by §1.4 on each fibre. Equivalently,
+  `B(𝔸_{F,f}) ⊆ G_f` induces a bijection `B⁺(F)\B(𝔸_{F,f})/B(𝒪̂_F) ≃ Cusp(GL₂(𝒪̂_F))`, with
+  `B(𝒪̂_F) = B(𝔸_{F,f}) ∩ GL₂(𝒪̂_F)`.
+- *Translation and central ideles.* For `h ∈ G_f`, `B⁺(F)x(hUh⁻¹) ↦ B⁺(F)xhU` is a bijection
+  `Cusp(hUh⁻¹) → Cusp(U)` over the analogous bijection of component sets. For `z ∈ 𝔸_{F,f}^×`,
+  `B⁺(F)xU ↦ B⁺(F)xzU` is an action of `𝔸_{F,f}^×` on `Cusp(U)`, scalars being central; it is
+  trivial on `F^×`, whose scalars lie in `B⁺(F)`, and on `Z_U`, so it factors through
+  `𝔸_{F,f}^×/F^×Z_U`, a quotient of the group `C_U` of §6.5, and it multiplies the determinant of a
+  component by `z²`.
+- *Constant terms.* For `H ∈ M_k(U)` and `x ∈ G_f` let `a_0(H, x)` be the constant term at `∞` of
+  `H(·, x) ∈ M_k(Γ_{x,U})` (§2.5 with `γ = 1`). For `b ∈ B⁺(F)`, `u ∈ U`, `γ ∈ GL₂⁺(F)`, `h ∈ G_f`
+  and `z ∈ 𝔸_{F,f}^×`:
+  - `a_0(H, bxu) = ν_k(b)⁻¹ a_0(H, x)`, since `H(·, bx) = H(·, x) ∣_k b⁻¹` (§6.5) and §2.5 gives the
+    constant term of a slash by the upper triangular `b⁻¹`. In particular
+    `a_0(H, ax) = N(a)^{−(k₀−2)} a_0(H, x)` for `a ∈ F^×`, and whether `a_0(H, x)` vanishes depends
+    only on the cusp of `x`.
+  - `a_0(H, γ⁻¹x) = a_0(H(·, x) ∣_k γ)`: the constant term at the adelic cusp of `γ⁻¹x` is that of
+    the component `H(·, x)` at the cusp `γ•∞` of `Γ_{x,U}` in the sense of §2.5. For `U = K₀(𝔫)` and
+    `H = H_f` (§6.5), `a_0(H_f, γ⁻¹g_c) = N(rep c) a_0(f_c ∣_k γ)`: §2.5 through the dictionary
+    above.
+  - `H ↦ a_0(H, x)` is linear, `a_0(ρ(h)H, x) = a_0(H, xh)`,
+    `a_0(⟨z⟩H, x) = |z|_f^{k₀−2} a_0(H, xz⁻¹)`, so that `a_0(H, xz) = χ(z)⁻¹|z|_f^{k₀−2} a_0(H, x)` on
+    `M_k(U, χ)`, and `a_0(H, x)` does not change when `H` is regarded in `M_k(U')` for `U' ⊆ U`.
+  - For `n ≥ 2`, `H(·, x)` tends to `a_0(H, x)` along the cusp filter `𝓒` of §2.9.
+- *Cuspidality.* `H ∈ M_k(U)` lies in `S_k(U)` iff `a_0(H, x_j) = 0` for representatives `x_j` of
+  the finitely many cusps, and, for `n ≥ 2`, iff every `H(·, x_j)` tends to `0` along `𝓒`
+  (§2.9). Indeed `H ∈ S_k(U)` means `a_0(H(·, x) ∣_k γ) = a_0(H, γ⁻¹x) = 0` for all `x ∈ G_f` and
+  `γ ∈ GL₂⁺(F)` (§2.6), that is `a_0(H, ·) = 0` on `G_f`, and the first rule above reduces this to
+  the `x_j`. So `S_k(U)` is the kernel of the `#Cusp(U)` linear forms `H ↦ a_0(H, x_j)`; for
+  `U = K₀(𝔫)` this is the condition of §2.6 on every component.
+
+For `F = ℚ`, which this roadmap excludes (Conventions), the library has degree-one counterparts for
+subgroups of `SL₂(ℤ)`; the targets here remain the statements above for Hilbert forms. Mathlib's
+`CuspOrbits` (`Mathlib/NumberTheory/ModularForms/Cusps.lean`) is the set of orbits of a subgroup of
+`GL₂(ℝ)` on its cusps, finite for arithmetic subgroups (its `Finite` instance), with `CuspOrbits.map`
+along an inclusion, surjective for finite relative index (`CuspOrbits.map_surjective`), and
+`CuspOrbits.conj` and `CuspOrbits.conj_bijective` under conjugation. Tau Ceti's
+`TauCeti.gamma0CuspOrbitEquiv` and `TauCeti.card_cuspOrbit_Gamma0`
+(`NumberTheory/ModularForms/CongruenceSubgroups/Cusp/Count.lean`) label the cusps of `Γ₀(N)` by the
+pairs `(g, x)` with `g ∣ N` and `x ∈ (ℤ/gcd(g, N/g))^×` and count them as `Σ_{g∣N} φ(gcd(g, N/g))`;
+`ModularForm.constantTermAt`, `ModularForm.constantTermAt_mul_of_c_eq_zero` and
+`ModularForm.ker_constantTerms` (`NumberTheory/ModularForms/Cusps/ConstantTerm.lean`) are the
+constant term at the cusp of `γ ∈ SL₂(ℤ)` for an arithmetic level of determinant one, its factor
+`m₀₀^k` under a right factor `m ∈ SL₂(ℤ)` fixing `∞`, and the cusp forms as the common kernel of
+the constant terms.
+
+*Needs:* §§1.3–1.5, 2.5, 2.6, 2.9, 3.5, 6.1, 6.5; AdelicAlgebraicGroups §§3.1 and 3.6; Mathlib
+`OnePoint.instGLAction`, `OnePoint.equivProjectivization`, `ClassGroup`, `CuspOrbits`,
+`CuspOrbits.map`, `CuspOrbits.map_surjective`, `CuspOrbits.conj`, `CuspOrbits.conj_bijective`;
+Tau Ceti `TauCeti.GL2Borel`, `TauCeti.GL2Borel.stabilizer_infty`,
+`TauCeti.GL2Borel.quotientEquivOnePoint`, `TauCeti.HilbertModularForm.gl2Pos`,
+`Projectivization.finite_orbitRel_quotient_of_relIndex_range_map_ne_zero`,
+`Projectivization.idealClass`, `Projectivization.orbitRelQuotientEquivClassGroup`,
+`IsDedekindDomain.FiniteAdeleRing.exists_raisesDegree_mul_integralGL`,
+`TauCeti.HilbertModular.cuspIdeal`, `TauCeti.HilbertModular.cuspIdeal_mul_mul`,
+`TauCeti.gamma0CuspOrbitEquiv`, `TauCeti.card_cuspOrbit_Gamma0`, `ModularForm.constantTermAt`,
+`ModularForm.constantTermAt_mul_of_c_eq_zero`, `ModularForm.ker_constantTerms`.
+
+**Checks.**
+
+- For `U = GL₂(𝒪̂_F)` there is one cusp over `ℚ(√5)`, two over `ℚ(√6)` (`h_F = 1`, `h⁺_F = 2`) and
+  four over `ℚ(√10)` (`h_F = h⁺_F = 2`, as `3 + √10` has norm `−1`). Over `ℚ(√10)`, with `t` a
+  finite idele of ideal `𝔭 = (2, √10)`, the invariants of `1`, `diag(t, 1)`, `diag(1, t)` and
+  `diag(t⁻¹, t)` are `(1, 1)`, `([𝔭], 1)`, `([𝔭], [𝔭])` and `(1, [𝔭])`; the last is a cusp of the
+  component of `1` with nontrivial ideal class, the cusp `(2 : √10)` of `Γ_{𝒪_F}`.
+- Over `ℚ(√5)` with `𝔭 = (2)`, `Cusp(K₀(𝔭))` has `1·1·2 = 2` elements, the classes of `1` and of
+  `(0 1; −1 0) = (0 −1; 1 0)⁻¹`, that is the cusps `∞` and `0`; `Cusp(K₀(𝔭²))` has `3` (§1.4's
+  Check), and the projection `Cusp(K₀(𝔭²)) → Cusp(K₀(𝔭))` is onto.
+- In parallel weight `0`, `H(z, x) := |det x|_f^{−1}` lies in `M_0(U)` for every `U`, because
+  `1 ∣_0 γ = N(det γ)^{−1}` and `|det γ|_f = N(det γ)^{−1}` for `γ ∈ GL₂⁺(F)`, while
+  `|det u|_f = 1` on `U`. Its constant terms `a_0(H, x) = |det x|_f^{−1}` never vanish, and
+  `a_0(H, bx) = N(det b) a_0(H, x) = ν_0(b)⁻¹ a_0(H, x)`. The constant function `1` is not in
+  `M_0(U)`: for `γ = diag(2, 1)`, `1 ∣_0 γ = N(2)^{−1} ≠ 1`.
+- If `k₀` is odd and a unit `u` with `N(u) = −1` has `u·1 ∈ U`, then
+  `a_0(H, ux) = N(u)^{−(k₀−2)} a_0(H, x) = −a_0(H, x)` while `ux = xu ∈ xU`, so every constant term
+  vanishes, in agreement with `M_k(U) = 0` (§6.5's Check over `ℚ(√5)`).
+
 ### Examples
 
 The discriminating examples are the Checks in §6.4: the zero cusp space and conductor quotient.
@@ -1405,6 +2210,10 @@ The discriminating examples are the Checks in §6.4: the zero cusp space and con
 ### Dependencies
 
 Layers 1–3 and 5; the exact adelic, local-factor and multiplicity-one suppliers.
+GlobalNumberFields Layers 1 and 7 for the component sets and central characters of §6.5;
+AdelicAlgebraicGroups §§5.2 and 5.4 for the levels, arithmetic groups, components and level-change
+cosets of §§6.5–6.6.
+AdelicAlgebraicGroups §§3.1 and 3.6 for the Iwasawa decomposition and the finiteness of cusps in §6.7.
 
 ## Layer 7: old and new, newforms, and their invariants
 
@@ -1616,6 +2425,227 @@ and 7.6 and strong multiplicity one 6.4.
   The twist and base change are the constructions of §§9.1 and 9.4.
 - Level `𝒪_F` has no Atkin–Lehner signs: `2.2.24.1-1.1-a`, `2.2.29.1-1.1-a` have
   `AL_eigenvalues = []`.
+
+### 7.8 `𝔭`-stabilization
+
+Fix a nonzero level `𝔫`, a character `ψ` of `NarrowClassGroup F` and a prime `𝔭 ∤ 𝔫`. The
+operators are those of Layer 5 on the spaces `M_k(𝔫, ψ; R)` of §5.2, for every weight `k`
+(Conventions) other than weight one and partial weight one, which this roadmap excludes
+(*Explicit scope exclusions*); weight zero and negative weights are included. They are the
+restriction `ι : M_k(𝔫; R) → M_k(𝔫𝔭; R)` (§2.3), the level-raising operator
+`V_𝔭 : M_k(𝔫; R) → M_k(𝔫𝔭; R)` of §5.7, `T_𝔪` at both levels, and `U_𝔭`, the operator `T_𝔭` at
+level `𝔫𝔭`. For `f ∈ M_k(𝔫, ψ; R)` with `T_𝔭f = a_𝔭f` the *Hecke polynomial* is
+
+    P_𝔭(X) := X² − a_𝔭X + ψ([𝔭]) N𝔭^{k₀−1},
+
+with roots `α, β`: `α + β = a_𝔭` and `αβ = ψ([𝔭])N𝔭^{k₀−1} ≠ 0`. The stabilization API is:
+
+- *The operators on the two levels.* For every `g ∈ M_k(𝔫, ψ; R)`:
+  - `U_𝔭(V_𝔭g) = ιg` and `U_𝔭(ιg) = ι(T_𝔭g) − ψ([𝔭])N𝔭^{k₀−1} V_𝔭g`. The second identity is that
+    of §5.7. For the first: at a level divisible by `𝔭` the formulas of §§5.4 and 5.7 for `T_𝔭` do
+    not involve the central character, so by the decomposition of §5.2 `𝐞(U_𝔭h)` is the formal
+    `U_𝔭` of `𝐞(h)` for every `h ∈ M_k(𝔫𝔭; R)`; then `𝐞(U_𝔭V_𝔭g) = U_𝔭V_𝔭𝐞(g) = 𝐞(g) = 𝐞(ιg)`
+    by the formal relation `U_𝔭V_𝔭 = 1` (§5.7), and `𝐞` is injective (§2.4).
+  - `ιg` and `V_𝔭g` lie in `M_k(𝔫𝔭, ψ; R)`, and in `S_k(𝔫𝔭, ψ; R)` when `g` is a cusp form. Under
+    `f ↦ H_f` the restriction `ι` is the inclusion `M_k(K₀(𝔫)) ⊆ M_k(K₀(𝔫𝔭))` and `S_𝔮` is
+    `ρ(ϖ_𝔮⁻¹)` at both levels (§§6.5–6.6), so `ι` commutes with every `S_𝔪`
+    (`S_𝔪S_𝔪' = S_{𝔪𝔪'}`, §5.2); and `V_𝔭g = (ψ([𝔭])N𝔭^{k₀−1})⁻¹(ι(T_𝔭g) − U_𝔭(ιg))`, where
+    `T_𝔭` and `U_𝔭` commute with the central action (§5.3). Cusp forms are preserved by `ι`
+    (§2.6) and by `V_𝔭`, which on them is the operator of §7.1.
+  - `T_𝔪(ιg) = ι(T_𝔪g)` and `T_𝔪(V_𝔭g) = V_𝔭(T_𝔪g)` for every nonzero `𝔪` prime to `𝔭`, with
+    `T_𝔪` at level `𝔫𝔭` on the left and at level `𝔫` on the right. For a prime `𝔮 ≠ 𝔭` the formal
+    operators by which `T_𝔮` acts on expansions at the two levels (§5.7) coincide, namely
+    `U_𝔮 + ψ([𝔮])N𝔮^{k₀−1}V_𝔮` if `𝔮 ∤ 𝔫` and `U_𝔮` if `𝔮 ∣ 𝔫`, and they commute with the formal
+    `V_𝔭`; the injectivity of `𝐞` gives the case of a prime, and §5.3 the general case, `T_𝔪` being
+    a polynomial in the `T_𝔮`, `𝔮 ∣ 𝔪`, and the `S_𝔮`, which act at both levels by
+    `ψ([𝔮])N𝔮^{k₀−2}`.
+- *The old plane.* Let `f ≠ 0` with `T_𝔭f = a_𝔭f`, and let `k` not be parallel of weight `0`. Then
+  `ιf` and `V_𝔭f` are linearly independent, their span `W_f ⊆ M_k(𝔫𝔭, ψ; R)` is `U_𝔭`-stable, and
+  in the basis `(ιf, V_𝔭f)` the matrix of `U_𝔭` is `(a_𝔭 1; −ψ([𝔭])N𝔭^{k₀−1} 0)`, that is
+  Tau Ceti's `TauCeti.degeneracyHeckeMatrix t c e = (t c; −e 0)`
+  (`NumberTheory/ModularForms/HeckeSlash/BadPrime/Degeneracy.lean`) at `t = a_𝔭`, `c = 1`,
+  `e = ψ([𝔭])N𝔭^{k₀−1}`. Its characteristic polynomial is `P_𝔭` by
+  `TauCeti.charpoly_degeneracyHeckeMatrix` (`X² − tX + ce` over any nontrivial commutative ring), so
+  `P_𝔭` is both the characteristic and the minimal polynomial of `U_𝔭` on `W_f` (`V_𝔭f` is a cyclic
+  vector). Independence: `c(·, f) ≠ 0` (§5.7, *Injectivity*), and the recurrence
+  `c(𝔪𝔭, f) = a_𝔭c(𝔪, f) − ψ([𝔭])N𝔭^{k₀−1}c(𝔪𝔭⁻¹, f)` (§5.4) then gives `c(𝔪₀, f) ≠ 0` for some
+  `𝔪₀` prime to `𝔭`, where every `V_𝔭h` has coefficient `0`; so `λιf + μV_𝔭f = 0` forces `λ = 0`,
+  and then `μ = 0` as `U_𝔭V_𝔭f = ιf ≠ 0`.
+- *Stabilizations.* `f_α := ιf − βV_𝔭f` satisfies `U_𝔭f_α = αf_α` and `f_α ≠ 0`, and likewise
+  `f_β := ιf − αV_𝔭f`. If `α ≠ β`, `(f_α, f_β)` is a basis of `W_f` of `U_𝔭`-eigenvectors. If
+  `α = β`, that is `a_𝔭² = 4ψ([𝔭])N𝔭^{k₀−1}`, the eigenvectors of `U_𝔭` in `W_f` are the multiples
+  of `f_α`, and `(U_𝔭 − α)V_𝔭f = f_α`: `U_𝔭` is not semisimple on `W_f`. The coordinates are
+  `c(𝔪, f_α) = c(𝔪, f) − βc(𝔪𝔭⁻¹, f)` (the second term `0` when `𝔭 ∤ 𝔪`) and
+  `a_0((f_α)_c) = a_0(f_c) − βa_0(f_{c[𝔭]})` (§5.7); `c(𝔪𝔭^r, f_α) = α^r c(𝔪, f_α)` for every `𝔪`
+  and `r ≥ 0` (§5.4 at `𝔭 ∣ 𝔫𝔭`), and `c(𝔪, f_α) = c(𝔪, f)` for `𝔪` prime to `𝔭`. By the
+  commutation above, if `f` is an eigenvector of `T_𝔪` for some `𝔪` prime to `𝔭`, so are `ιf`,
+  `V_𝔭f` and `f_α`, with the same eigenvalue. So if `f` is an eigenform at level `𝔫` with
+  `c(𝒪_F, f) = 1`, then `f_α` is an eigenform at level `𝔫𝔭` with `c(𝒪_F, f_α) = 1`,
+  `U_𝔭`-eigenvalue `α`, the eigenvalues of `f` at every `𝔪` prime to `𝔭`, and
+  `c(𝔪'𝔭^r, f_α) = α^r c(𝔪', f)` for `𝔪'` prime to `𝔭`; for a newform `f` it is a cusp form in the
+  old subspace of level `𝔫𝔭` (§7.1).
+- *Higher depth.* Let `𝔪 ∣ 𝔫'` be nonzero levels with `𝔭 ∣ 𝔫'`, `e := v_𝔭(𝔫') − v_𝔭(𝔪)`, and
+  `g ≠ 0` in `M_k(𝔪, ψ; R)` with `T_𝔭g = ag`, `k` not parallel of weight `0` (so `e ≥ 1` when
+  `𝔭 ∤ 𝔪`). For `0 ≤ j ≤ e` let `x_j ∈ M_k(𝔫'; R)` be the restriction of `V_𝔭^j g` from level `𝔪𝔭^j`.
+  Then `U_𝔭x_j = x_{j−1}` for `1 ≤ j ≤ e`, while `U_𝔭x_0 = ax_0 − ψ([𝔭])N𝔭^{k₀−1}x_1` if `𝔭 ∤ 𝔪`
+  and `U_𝔭x_0 = ax_0` if `𝔭 ∣ 𝔪`, by the formal relations of §5.7 and the injectivity of `𝐞` at
+  level `𝔫'`. The `x_j` are linearly independent (some `c(𝔪₀, g)` with `𝔪₀` prime to `𝔭` is nonzero,
+  by the recurrence of §5.4 if `𝔭 ∤ 𝔪` and by `c(𝔪₀𝔭^r, g) = a^r c(𝔪₀, g)` if `𝔭 ∣ 𝔪`; only `x_0`
+  has a nonzero coefficient at `𝔪₀`, and `U_𝔭` lowers `j`), `x_e` is a cyclic vector, and the
+  characteristic and minimal polynomial of `U_𝔭` on their span is `X^{e−1}(X² − aX + ψ([𝔭])N𝔭^{k₀−1})`
+  if `𝔭 ∤ 𝔪` and `X^e(X − a)` if `𝔭 ∣ 𝔪`. As `U_𝔭` commutes with the level raising `V_𝔮` at every
+  prime `𝔮 ≠ 𝔭` (formal operators at distinct primes commute, §5.7), the same polynomial
+  annihilates `U_𝔭` on the span of the restrictions to level `𝔫'` of all `V_𝔡g`, `𝔡 ∣ 𝔫'𝔪⁻¹`, where
+  `V_𝔡` composes the `V_𝔮` over the prime factors of `𝔡` with multiplicity. For a newform `g` of
+  level `𝔪` this is the span of the images of `g` under the operators of §7.1 (§7.3), and
+  `a = c(𝔭, g)`, which is `0` when `𝔭² ∣ 𝔪` (§7.6). Hence `U_𝔭` is not semisimple on it when
+  `𝔭 ∤ 𝔪` and `e ≥ 3`, when `𝔭 ∣ 𝔪` and `e ≥ 2`, and when `𝔭 ∣ 𝔪`, `a = 0` and `e ≥ 1`.
+
+For `F = ℚ`, which this roadmap excludes (Conventions), the library has the degree-one counterparts
+for cusp forms on `Γ₁(N)`. In the module of `degeneracyHeckeMatrix`,
+`HeckeRing.GL2.heckeTCuspNat_degeneracyPair` gives `U_q` on the image of the two degeneracy maps
+`δ(f, g) = V₁f + q^{k−1}V_qg` from level `M` to level `N`, `qM ∣ N`, and
+`HeckeRing.GL2.heckeTCuspNat_degeneracyPair_smul` its action through
+`degeneracyHeckeMatrix t (q^{k−1}) e` on the plane of a `T_q`- and `⟨q⟩`-eigenform (the basis
+`(V₁f, q^{k−1}V_qf)` there gives `c = q^{k−1}`, the basis `(ιf, V_𝔭f)` here gives `c = 1`);
+`HeckeRing.GL2.heckeTCuspNat_levelRaise`, `HeckeRing.GL2.heckeTCuspNat_levelRaise_mul` and
+`HeckeRing.GL2.heckeTCuspNat_levelRaise_eq_sub`
+(`NumberTheory/ModularForms/HeckeSlash/Degeneracy.lean`) give `T_pV_d = V_dT_p` for a prime `p`
+prime to the level `N`, `T_nV_{ne} = V_e` for `neM ∣ N` (so `U_pV_p = 1`), and
+`T_pV_d = V_dT_p − p^{k−1}V_{dp}⟨p⟩` for a prime `p ∤ d` with `dpM ∣ N`.
+Relative to these, this section states the operator identities for Hilbert forms on all of
+`M_k(𝔫, ψ; R)`, with its narrow-class components and nonparallel weights, and adds the
+stabilizations and the higher-depth polynomials.
+
+*Needs:* §§2.3, 2.4, 2.6, 5.2–5.4, 5.7, 6.5, 6.6, 7.1, 7.3, 7.6; Tau Ceti
+`TauCeti.degeneracyHeckeMatrix`, `TauCeti.charpoly_degeneracyHeckeMatrix`,
+`HeckeRing.GL2.heckeTCuspNat_degeneracyPair`, `HeckeRing.GL2.heckeTCuspNat_degeneracyPair_smul`,
+`HeckeRing.GL2.heckeTCuspNat_levelRaise`, `HeckeRing.GL2.heckeTCuspNat_levelRaise_mul`,
+`HeckeRing.GL2.heckeTCuspNat_levelRaise_eq_sub`.
+
+**Checks.**
+
+- `E₂` over `ℚ(√5)` at level `𝒪_F` and `𝔭 = (2)` has `a_𝔭 = 5` (§5.7's Check), so
+  `P_𝔭 = X² − 5X + 4 = (X − 1)(X − 4)`. `f_4 = ιE₂ − V_𝔭E₂` has constant `1 − 1 = 0` and
+  `c((2), f_4) = 600 − 120 = 480 = 4·120`; `f_1 = ιE₂ − 4V_𝔭E₂` has constant `1 − 4 = −3`, which
+  `U_𝔭` fixes as `h⁺_F = 1`, and `c((2), f_1) = 600 − 480 = 120`.
+- For `f = 2.2.5.1-31.1-a` and `𝔭 = (2)`, `a_𝔭 = −3` and `P_𝔭 = X² + 3X + 4`, of discriminant `−7`,
+  with distinct roots `(−3 ± √−7)/2` of absolute value `2 = N𝔭^{1/2}`; `c((2), f_α) = −3 − β = α`.
+- Parallel weight `0` over `ℚ(√5)` at level `𝒪_F`: for `f = 1`, `V_𝔭1 = ι1`, the factor `N(·)⁻¹` of
+  §5.7's transport cancelling the weight-`0` slash factor, and `T_𝔭1 = ((N𝔭 + 1)/N𝔭)·1` (§5.7), so
+  `P_𝔭 = (X − 1)(X − N𝔭⁻¹)`; `W_f` is a line on which `U_𝔭 = 1`, and `f_{N𝔭⁻¹} = ι1 − V_𝔭1 = 0`.
+  This is why parallel weight `0` is excluded.
+- A repeated root `α` gives the matrix `(2α 1; −α² 0)`, for which `(U_𝔭 − α)² = 0` but
+  `U_𝔭 ≠ α`: `W_f` then has no basis of `U_𝔭`-eigenvectors. Whether such `f` occur is not claimed.
+- Depth `e = 3` with `𝔭 ∤ 𝔪`: the kernel of `U_𝔭` on the span of `x_0, …, x_3` is the line through
+  `x_0 − ax_1 + ψ([𝔭])N𝔭^{k₀−1}x_2`, while `0` is a double root of
+  `X²(X² − aX + ψ([𝔭])N𝔭^{k₀−1})`.
+
+### 7.9 The Hecke algebra and its pairing with forms
+
+Fix a nonzero level `𝔫`, a weight `k` (Conventions) other than weight one and partial weight one,
+which this roadmap excludes (*Explicit scope exclusions*), and a character `ψ` of
+`NarrowClassGroup F`; weight zero and negative weights are included. Let `V` be
+`S_k(𝔫, ψ; R)` or `S_k(𝔫; R)`, or, when `k` is not parallel of weight `0`, `M_k(𝔫, ψ; R)` or
+`M_k(𝔫; R)`. Let `𝕋(V) ⊆ End_ℂ(V)` be the subalgebra generated by all `T_𝔪` and `S_𝔪`, the image
+of the commutative algebra `𝕋_k(𝔫)` of §5.3 (`V` is stable by §§5.2–5.3), and `𝕋^{(𝔫)}(V)` the
+subalgebra generated by the `T_𝔪` and `S_𝔪` with `𝔪 + 𝔫 = 𝒪_F`. On the `ψ`-spaces `S_𝔪` acts by
+`ψ([𝔪])N𝔪^{k₀−2}`. These are algebras of operators on `V`; the abstract Hecke ring of `GL₂(F)`
+stays excluded (*Explicit scope exclusions*). The Hecke-algebra API is:
+
+- *The first coefficient.* `c(𝒪_F, T_𝔪f) = c(𝔪, f)` for every `f ∈ M_k(𝔫; R)` and every nonzero
+  `𝔪`, including `𝔪` not prime to `𝔫`: on `M_k(𝔫, ψ; R)` this is the general formula of §5.4 at
+  `𝒪_F`, where only `𝔞 = 𝒪_F` occurs, and the decomposition of §5.2 extends it. No hypothesis on
+  the narrow class group is needed in this normalization: `c(𝔪, ·)` reads the component of class
+  `c_𝔪 = [𝔡𝔪⁻¹]` (§5.7), `c(𝒪_F, ·)` reads the component `[𝔡]`, and `T_𝔪` builds the component
+  `[𝔡]` of `T_𝔪f` from the component `[𝔡][𝔪]⁻¹ = c_𝔪` of `f` (§5.2). When `h⁺_F > 1` the
+  coefficients of `f` are spread over all components, and the pairing below reaches each of them
+  through the `T_𝔪` with `[𝔪]` in the corresponding class.
+- *The pairing.* `⟨T, f⟩ := c(𝒪_F, Tf)` on `𝕋(V) × V` is perfect, so `dim_ℂ 𝕋(V) = dim_ℂ V`. If
+  `⟨T, f⟩ = 0` for all `T`, then `c(𝔪, f) = ⟨T_𝔪, f⟩ = 0` for all `𝔪`, and `f = 0` as the
+  normalized coefficients determine the elements of `V` (§§2.4, 3.6). If `⟨T, f⟩ = 0` for all `f`,
+  then `c(𝔪, Tf) = ⟨T_𝔪, Tf⟩ = ⟨T, T_𝔪f⟩ = 0` by commutativity (§5.3), so `T = 0`. The same
+  argument applies to the subalgebra generated by the `T_𝔪` alone, which is therefore all of
+  `𝕋(V)`: every `S_𝔪` is a polynomial in the `T_𝔪`. On `M_0(𝔫; R)`, the constant tuples (§3.5),
+  the pairing vanishes, so the condition on `k` cannot be dropped.
+- *Eigenforms.* `φ ↦ f_φ`, `⟨T, f_φ⟩ = φ(T)` for all `T`, is a bijection from the `ℂ`-algebra
+  homomorphisms `𝕋(V) → ℂ` onto the eigenforms `f ∈ V` (Conventions) with `c(𝒪_F, f) = 1`; then
+  `Tf_φ = φ(T)f_φ`, because `⟨T, T'f_φ⟩ = φ(TT') = ⟨T, φ(T')f_φ⟩` for all `T`, and
+  `c(𝔪, f_φ) = φ(T_𝔪)`. Hence `V` contains at most `dim V` such eigenforms, with equality iff
+  `𝕋(V)` is semisimple, that is `𝕋(V) ≅ ℂ^{dim V}`, iff `V` has a basis of eigenforms.
+- *The prime-to-level part.* On `S_k(𝔫, ψ; R)` the generators of `𝕋^{(𝔫)}` are commuting normal
+  operators for the Petersson product (§5.5), hence simultaneously diagonalizable in an orthogonal
+  basis, and `𝕋^{(𝔫)} ≅ ℂ^r`, `r` the number of distinct systems `(λ_𝔪)_{𝔪+𝔫=𝒪_F}` that occur. The
+  same holds on `S_k(𝔫; R) = ⊕_ψ S_k(𝔫, ψ; R)` (§5.2), each summand being `𝕋^{(𝔫)}`-stable. The
+  full `𝕋(S_k(𝔫, ψ; R))` need not be semisimple: by §7.8, `U_𝔭` is not semisimple on the old space
+  of a newform of level `𝔪` when `𝔭 ∤ 𝔪` and `𝔭³𝔪 ∣ 𝔫`.
+- *The new subspace.* The newforms `f_1, …, f_r` of level `𝔫`, weight `k` and character `ψ` form a
+  basis of `S^{new} := S_k(𝔫, ψ; R)^{new}` (§7.2) of eigenvectors of every `T_𝔪`, with eigenvalue
+  `c(𝔪, f_i)` (§7.4), and distinct `f_i` have distinct eigenvalues at some prime not dividing `𝔫`
+  (§7.3). Hence the image `𝕋^{new}` of `𝕋(S_k(𝔫, ψ; R))` in `End_ℂ(S^{new})` is isomorphic to `ℂ^r`
+  by `T ↦ (⟨T, f_i⟩)_i`, the image of `𝕋^{(𝔫)}` is already all of `𝕋^{new}` (a unital subalgebra of
+  `ℂ^r` separating the coordinates is `ℂ^r`), and `S^{new}` is free of rank one over `𝕋^{new}`,
+  generated by `f_1 + ⋯ + f_r`.
+- *Integral structure.* Assume `k₀ ≥ 1`, and let `L ⊂ ℂ` be a number field containing the values of
+  `ψ` for which §7.5 supplies its lattice: a finitely generated `𝒪_L`-submodule `Λ` of
+  `S_k(𝔫, ψ; R)` with `Λ ⊗_{𝒪_L} ℂ ≅ S_k(𝔫, ψ; R)` on which every `c(𝔪, ·)` takes values in `𝒪_L`.
+  Put `S_{𝒪_L} := {f ∈ S_k(𝔫, ψ; R) : c(𝔪, f) ∈ 𝒪_L for all 𝔪}` and let `𝕋_{𝒪_L}` be the
+  `𝒪_L`-subalgebra of `𝕋 := 𝕋(S_k(𝔫, ψ; R))` generated by the `T_𝔪`.
+  - `S_{𝒪_L}` is an `𝒪_L`-lattice in the `L`-span of `Λ`, containing `Λ`, and stable under every
+    `T_𝔪` by the formula of §5.4, whose coefficients `ψ([𝔞])N𝔞^{k₀−1}` lie in `𝒪_L`. For a set `𝓙`
+    of §3.6 for the cusp forms, `f ↦ (c(𝔪, f))_{𝔪∈𝓙}` is injective, so `#𝓙 = dim_ℂ S_k(𝔫, ψ; R)` and
+    it is an isomorphism onto `ℂ^𝓙`; it carries the `L`-span of `Λ` onto `L^𝓙` and `S_{𝒪_L}` into
+    `𝒪_L^𝓙`, which gives the finiteness and the inclusion.
+  - `𝕋_{𝒪_L}` acts faithfully on the finitely generated projective `S_{𝒪_L}`, so it is a finitely
+    generated `𝒪_L`-module, and `𝕋_{𝒪_L} ⊗_{𝒪_L} ℂ ≅ 𝕋` as `ℂ` is flat over `𝒪_L`. The pairing,
+    with values `⟨T, f⟩ ∈ 𝒪_L`, is perfect over `𝒪_L`: `S_{𝒪_L} ≅ Hom_{𝒪_L}(𝕋_{𝒪_L}, 𝒪_L)` and
+    `𝕋_{𝒪_L} ≅ Hom_{𝒪_L}(S_{𝒪_L}, 𝒪_L)`. A homomorphism `𝕋_{𝒪_L} → 𝒪_L` extends to `𝕋 → ℂ`, so it
+    is `⟨·, f⟩` for some `f`, and `c(𝔪, f) = ⟨T_𝔪, f⟩ ∈ 𝒪_L`; the second isomorphism follows, the
+    modules being finitely generated and projective. When §7.5 applies with `L = ℚ`, which needs
+    `ψ` with values `±1`, this is the pairing `𝕋_ℤ × S_ℤ → ℤ`.
+  - The `L`-subalgebra `𝕋^{new}_L` of `End_ℂ(S^{new})` generated by the `T_𝔪` is isomorphic to
+    `∏_{[f]} L(c(𝔪, f) : 𝔪)`, the product over the orbits of `Aut(ℂ/L)` on the newforms of level
+    `𝔫`, weight `k` and character `ψ`, by `T ↦ (⟨T, f⟩)_{[f]}`: for `σ ∈ Aut(ℂ/L)` the conjugate
+    `f^σ` of §7.5 is again such a newform, `L` being a defining field of the labeled weight and of
+    `ψ`, and `⟨T, f^σ⟩ = σ(⟨T, f⟩)` for `T ∈ 𝕋^{new}_L`. When `L = ℚ` is such a field, as for `ψ = 1`
+    in parallel weight, the factors are the fields `CoefficientField f`, one for each Hecke orbit.
+
+For `F = ℚ`, which this roadmap excludes (Conventions), the library has Hecke algebras on the cusp
+forms of `Γ₁(N)`: `TauCeti.heckeTCuspAlgebra`, the `ℤ`-algebra of endomorphisms generated by all
+`T_n`, `n ≥ 1`, finite over `ℤ` for `k ≥ 2` (`TauCeti.heckeTCuspAlgebra_finite`,
+`NumberTheory/ModularForms/HeckeSlash/Finite.lean`); on the new subspace
+`TauCeti.heckeTDiamondCuspNewAlgebra`, the `ℂ`-algebra generated by the `T_p` at primes `p ∤ N`
+and the diamond operators, which `TauCeti.Newform.heckeTDiamondCuspNewAlgebraEquiv` identifies with
+the `ℂ`-valued functions on the newforms and whose characters
+`TauCeti.Newform.heckeTDiamondCuspNewCharacterEquiv` puts in bijection with the newforms
+(`NumberTheory/ModularForms/Newforms/Hecke/Algebra.lean`); and its integral and rational forms
+`TauCeti.heckeTDiamondCuspNewIntegralAlgebra` and `TauCeti.heckeTDiamondCuspNewRationalAlgebra`,
+finite for `k ≥ 2` (`TauCeti.heckeTDiamondCuspNewIntegralAlgebra_finite` and
+`TauCeti.heckeTDiamondCuspNewRationalAlgebra_finite`, in `Integral.lean` and `Rational.lean` of the
+same directory). They are the degree-one counterparts of *The new subspace* and of the finiteness in
+*Integral structure*. None of them is the pairing by the first coefficient or its perfectness: that
+duality, over `ℂ` and over `𝒪_L`, and every statement above for Hilbert forms are the target here.
+
+*Needs:* §§2.4, 3.5, 3.6, 5.2–5.5, 5.7, 7.2–7.5, 7.8; Tau Ceti `TauCeti.heckeTCuspAlgebra`,
+`TauCeti.heckeTCuspAlgebra_finite`, `TauCeti.heckeTDiamondCuspNewAlgebra`,
+`TauCeti.Newform.heckeTDiamondCuspNewAlgebraEquiv`,
+`TauCeti.Newform.heckeTDiamondCuspNewCharacterEquiv`, `TauCeti.heckeTDiamondCuspNewIntegralAlgebra`,
+`TauCeti.heckeTDiamondCuspNewIntegralAlgebra_finite`, `TauCeti.heckeTDiamondCuspNewRationalAlgebra`,
+`TauCeti.heckeTDiamondCuspNewRationalAlgebra_finite`.
+
+**Checks.**
+
+- `S_2((5w - 2))` over `ℚ(√5)` is spanned by `f = 2.2.5.1-31.1-a`, so `𝕋 = ℂ` and
+  `⟨T_𝔪, f⟩ = c(𝔪, f)`; as its coefficients are integers and `c(𝒪_F, f) = 1`, `S_ℤ = ℤf`,
+  `𝕋_ℤ = ℤ`, and the pairing `ℤ × ℤf → ℤ` is `(m, nf) ↦ mn`.
+- Over `ℚ(√5)` at level `𝒪_F` in weight `2`, `M_2` is spanned by `E₂` (`S_2(𝒪_F) = 0` by §6.4's
+  Check, and there is one cusp); `𝕋 = ℂ`, and the homomorphism with `T_𝔪 ↦ σ₁(𝔪)` corresponds to
+  `E₂/120`, with `c(𝒪_F, E₂/120) = 1`.
+- In parallel weight `0`, `⟨T, 1⟩ = 0` for every `T` although `1 ≠ 0`: the pairing is not perfect on
+  `M_0`.
+- Over `ℚ(√5)` at `𝔫 = (5w - 2)(8)`, `𝔭 = (2)` and `g = 2.2.5.1-31.1-a`, the restrictions of
+  `V_𝔭^j g`, `0 ≤ j ≤ 3`, span a subspace of `S_2(𝔫)` on which `U_𝔭` has minimal polynomial
+  `X²(X² + 3X + 4)` (§7.8): `𝕋(S_2(𝔫))` is not reduced, while `𝕋^{(𝔫)}(S_2(𝔫))` is.
 
 ### Examples
 
@@ -2460,6 +3490,14 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
 - the Jacquet–Langlands dictionary to totally definite quaternion algebras, stated on the
   `𝔇`-new subspace, and the Brandt-matrix trace identity (Layer 10);
 - the LMFDB invariants of a Hilbert newform and the elliptic-curve interface (Layer 11).
+- the coefficient-ring and arbitrary-level API: ray class characters with values in any commutative
+  ring and the growth criteria along the product cusp filter (§§2.8–2.9), formal expansions over a
+  commutative ring with their product and formal Hecke and level-raising operators (§5.7), and
+  forms, double-coset operators and the Petersson product at an arbitrary compact open level of
+  `GL₂(𝔸_{F,f})` (§§6.5–6.6).
+- the determination of a form by finitely many normalized coefficients (§3.6), the cusps of an
+  arbitrary compact open level with their constant terms (§6.7), `𝔭`-stabilization (§7.8), and the
+  Hecke algebra of a space of forms with its first-coefficient pairing (§7.9).
 
 ### Consumed, not redefined
 
@@ -2617,6 +3655,27 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
 - `Complex.cderiv_eq_deriv` and `Complex.norm_cderiv_le`
   (`Mathlib/Analysis/Complex/LocallyUniformLimit.lean`): first-derivative Cauchy
   estimate on a positive-radius disk contained in a holomorphy domain.
+- `Filter.pi` (`Mathlib/Order/Filter/Defs.lean`), `Filter.mem_pi`, `Filter.hasBasis_pi` and
+  `Filter.pi_neBot` (`Mathlib/Order/Filter/Pi.lean`), `UpperHalfPlane.atImInfty`,
+  `UpperHalfPlane.atImInfty_mem` and `UpperHalfPlane.atImInfty_basis`
+  (`Mathlib/Analysis/Complex/UpperHalfPlane/FunctionsBoundedAtInfty.lean`), and
+  `Filter.BoundedAtFilter`, `Filter.ZeroAtFilter`
+  (`Mathlib/Order/Filter/ZeroAndBoundedAtFilter.lean`): the cusp filter of §2.9 and its growth
+  predicates.
+- `Units.map` (`Mathlib/Algebra/Group/Units/Hom.lean`): base change of the characters of §2.8.
+- `HeckeCoset` (`Mathlib/NumberTheory/HeckeRing/Defs.lean`): the double cosets `U'gU` of §6.6.
+- `OnePoint.instGLAction` and `OnePoint.equivProjectivization`
+  (`Mathlib/Topology/Compactification/OnePoint/ProjectiveLine.lean`): the action of `GL₂(F)` on
+  `ℙ¹(F)` and its comparison with the projective line of column vectors, for the cusps of §6.7.
+- `Ring.HasFiniteQuotients.finite_absNorm_le` (`Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean`):
+  finitely many ideals of bounded norm, for the coefficient bound of §3.6.
+- `ModularForm.sturm_bound_levelOne`
+  (`Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean`): the level-one Sturm bound,
+  the degree-one counterpart of §3.6.
+- `CuspOrbits`, its `Finite` instance for arithmetic subgroups, `CuspOrbits.map`,
+  `CuspOrbits.map_surjective`, `CuspOrbits.conj` and `CuspOrbits.conj_bijective`
+  (`Mathlib/NumberTheory/ModularForms/Cusps.lean`): the cusp orbits of a subgroup of `GL₂(ℝ)`, the
+  degree-one counterpart of the cusps of §6.7.
 
 ### From Tau Ceti
 
@@ -2644,6 +3703,93 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
 - `HeckeRing.GL2.Newform N k`, `Newform.dirichletLift`, `TauCeti.CoefficientField`,
   `Newform.satakeParameters`, and the classical Hecke-ring realization of
   `TauCeti.NumberTheory.HeckeRing.*`, whose double-coset formalism Layer 5 reuses.
+- The ray class API of §2.8, under `TauCeti/NumberTheory/NumberField/Global/`: `idealClass`,
+  `idealClass_mul`, `idealClass_surjective`, `classMap`, `IsCongrOne`, `residueSignRayClass`,
+  `residueSignRayClass_residueSignHom`, `residueSignHom_surjective`, `Modulus.lcm`,
+  `Modulus.dvd_lcm_left`, `Modulus.dvd_lcm_right` (`RayClass/`); `rayClassQuotient` and
+  `rayClassQuotient_ofCompletion_neg_one` (`Ideles/Ray/ClassQuotient.lean`);
+  `RayClassCharacter.induced`, `onIdeals_induced`, `induced_injective`
+  (`RayClass/Character/Basic.lean`); `RayClassCharacter.toMultiplicativeIdealWeight`,
+  `toMultiplicativeIdealWeight_apply_of_isPrimeTo`,
+  `toMultiplicativeIdealWeight_apply_of_not_isPrimeTo`, `toMultiplicativeIdealWeight_one`,
+  `toMultiplicativeIdealWeight_mul`, `toMultiplicativeIdealWeight_injective` and
+  `RayClassCharacter.toUnitaryIdealWeight_induced` (`RayClass/Character/Weight/Basic.lean`), with
+  `MultiplicativeIdealWeight.restrictAway`
+  (`TauCeti/NumberTheory/ArithmeticDirichletSeries/Weight.lean`).
+- Hecke characters of ray class characters, under `.../Global/HeckeCharacter/`:
+  `HeckeCharacter.ofRayClassCharacter`, `ofRayClassCharacter_injective` (`Basic.lean`),
+  `rayClassCharacterAt` (`FiniteOrder.lean`), `conductor_dvd_iff` (`Conductor.lean`),
+  `unitaryIdealWeight` and `RayClassCharacter.toUnitaryIdealWeight_eq_restrictAway`
+  (`UnitaryWeight.lean`), `unitaryPart_eq_self_iff`, `shift_ofRayClassCharacter` (`Shift.lean`),
+  `mem_conductor_infinitePart_iff` (`RealParity.lean`): comparison (ii) of §2.8.
+- `TauCeti.HilbertCusp.bounded_cusp_support_is_positive`
+  (`TauCeti/NumberTheory/ModularForms/Hilbert/Koecher.lean`): Koecher support for unit-covariant
+  coefficient families, cited in §2.9.
+- The adelic levels and idele quotients of §6.5, under
+  `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/`: `IsDedekindDomain.FiniteAdeleRing.level0`,
+  `level1`, `principalLevel` (`CongruenceLevel.lean`), `map_det_level1`,
+  `integralGL_diagGL_mem_level1`, `map_det_principalLevel` (`CongruenceLevel/Determinant.lean`),
+  `hasBasis_nhds_one_principalLevel` (`CongruenceLevel/NhdsBasis.lean`); with
+  `NumberField.finiteIndex_of_isOpen_of_totallyPositiveUnits_le`
+  (`TauCeti/NumberTheory/NumberField/Global/Ideles/FiniteOpenSubgroup.lean`) and, for `F = ℚ`,
+  `TauCeti.AdelicExamples.GL2.componentGroup`
+  (`TauCeti/NumberTheory/ModularForms/AdelicComponentGroup.lean`).
+- The operators and pairings of §6.6: `HeckeCoset.invariantsHecke`,
+  `HeckeCoset.invariantsHecke_eq_sum_of_isCosetSystem`, `HeckeCoset.invariantsHecke_comp`
+  (`TauCeti/NumberTheory/HeckeRing/Representation.lean`), `Representation.heckeOperator`
+  (`TauCeti/RepresentationTheory/HeckeOperator.lean`), `IsHeckeTriple.top_of_isCompact_of_isOpen`
+  (`TauCeti/NumberTheory/HeckeRing/Commensurated.lean`),
+  `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL` and
+  `commute_of_forall_map_proj_eq_one_or` (`FiniteAdeleRing/GeneralLinearGroup.lean`),
+  `Subgroup.levelUnits` (`FiniteAdeleRing/ClassGroup.lean`), `Subgroup.finiteIndex_levelUnits`
+  (`FiniteAdeleRing/Topology.lean`), and `TauCeti.levelTrace`,
+  `TauCeti.stabilizerWeightedPairing_levelTrace`, `TauCeti.stabilizerWeightedPairing_heckeOperator`
+  (`TauCeti/GroupTheory/DoubleCoset/WeightedPairing.lean`).
+- The Borel subgroup, the projective line and the Iwasawa decomposition of §6.7: `TauCeti.GL2Borel`
+  (`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Borel.lean`), `TauCeti.GL2Borel.stabilizer_infty`
+  and `TauCeti.GL2Borel.quotientEquivOnePoint` (`.../GeneralLinearGroup/ProjectiveLine.lean`),
+  `TauCeti.HilbertModularForm.gl2Pos` (`TauCeti/NumberTheory/ModularForms/Hilbert/Domain.lean`),
+  `Projectivization.idealClass`, `Projectivization.orbitRelQuotientEquivClassGroup` and
+  `Projectivization.finite_orbitRel_quotient_of_relIndex_range_map_ne_zero`
+  (`TauCeti/RingTheory/ClassGroup/ProjectiveLine.lean`), and
+  `IsDedekindDomain.FiniteAdeleRing.exists_raisesDegree_mul_integralGL`
+  (`TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Iwasawa.lean`).
+- `Submodule.exists_finset_eq_zero_of_apply_eq_zero` (`TauCeti/RingTheory/Noetherian/LinearMap.lean`):
+  finitely many coordinates detect zero on a finitely generated submodule of a product of copies of a
+  Noetherian module, cited in §3.6.
+- `ModularForm.sturm_bound_finiteIndex`, `ModularForm.eq_of_sturm_bound` and
+  `ModularForm.sturmCoeffsₗ_injective` (`TauCeti/NumberTheory/ModularForms/SturmBound.lean`): the
+  Sturm bound for subgroups of finite relative index in `SL₂(ℤ)` and its injectivity statement, the
+  degree-one counterparts of §3.6.
+- `TauCeti.HilbertModular.cuspIdeal` and `TauCeti.HilbertModular.cuspIdeal_mul_mul`
+  (`TauCeti/NumberTheory/HilbertModular/CuspIdeal.lean`): the ideal `(a) + (c)𝔟⁻¹` of cusp
+  coordinates `(a, c)` and its scaling by `(x)`, compared in §6.7 with the bottom-row ideal.
+- `TauCeti.gamma0CuspOrbitEquiv` and `TauCeti.card_cuspOrbit_Gamma0`
+  (`TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Cusp/Count.lean`), and
+  `ModularForm.constantTermAt`, `ModularForm.constantTermAt_mul_of_c_eq_zero` and
+  `ModularForm.ker_constantTerms` (`TauCeti/NumberTheory/ModularForms/Cusps/ConstantTerm.lean`): the
+  cusps of `Γ₀(N)` with their count, and constant terms at the cusps of a level in `SL₂(ℤ)`, the
+  degree-one counterparts of §6.7.
+- `TauCeti.degeneracyHeckeMatrix` and `TauCeti.charpoly_degeneracyHeckeMatrix`, consumed in §7.8,
+  with `HeckeRing.GL2.heckeTCuspNat_degeneracyPair` and
+  `HeckeRing.GL2.heckeTCuspNat_degeneracyPair_smul`
+  (`TauCeti/NumberTheory/ModularForms/HeckeSlash/BadPrime/Degeneracy.lean`), and
+  `HeckeRing.GL2.heckeTCuspNat_levelRaise`, `HeckeRing.GL2.heckeTCuspNat_levelRaise_mul` and
+  `HeckeRing.GL2.heckeTCuspNat_levelRaise_eq_sub`
+  (`TauCeti/NumberTheory/ModularForms/HeckeSlash/Degeneracy.lean`): the generic `2 × 2` matrix of
+  `U_q` and its characteristic polynomial over a commutative ring, and the degree-one level-raising
+  and Hecke identities, counterparts of §7.8.
+- `TauCeti.heckeTCuspAlgebra` and `TauCeti.heckeTCuspAlgebra_finite`
+  (`TauCeti/NumberTheory/ModularForms/HeckeSlash/Finite.lean`),
+  `TauCeti.heckeTDiamondCuspNewAlgebra`, `TauCeti.Newform.heckeTDiamondCuspNewAlgebraEquiv` and
+  `TauCeti.Newform.heckeTDiamondCuspNewCharacterEquiv`
+  (`TauCeti/NumberTheory/ModularForms/Newforms/Hecke/Algebra.lean`), and
+  `TauCeti.heckeTDiamondCuspNewIntegralAlgebra`,
+  `TauCeti.heckeTDiamondCuspNewIntegralAlgebra_finite`,
+  `TauCeti.heckeTDiamondCuspNewRationalAlgebra`,
+  `TauCeti.heckeTDiamondCuspNewRationalAlgebra_finite` (`Integral.lean`, `Rational.lean` in the same
+  directory): the Hecke algebras of `S_k(Γ₁(N))` and of its new subspace, the degree-one
+  counterparts of §7.9; none of them is the first-coefficient pairing.
 
 ### From TauCetiRoadmap.KTheoryLowDegrees
 
@@ -2660,6 +3806,22 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
   t=1+2s, the spherical finite factor is L^S(t,χ)/L^S(t+1,χ); retain the raw
   local operators at every exceptional finite place. No spherical assumption
   is made at level primes. Section 4.2 compares these families with its cusp sums.
+
+### From TauCetiRoadmap.AdelicAlgebraicGroups
+
+- §5.2 (*number-field-congruence-levels*): the levels `K(𝔫) ⊆ K₁(𝔫) ⊆ K₀(𝔫)` of `GL₂(𝔸_{F,f})` for
+  every nonzero integral ideal `𝔫`, cut out in `GL₂(𝒪̂_F)` by `g ≡ 1`, by `c ≡ 0` and `d ≡ 1`, and
+  by `c ≡ 0` modulo `𝔫𝒪̂_F`; §§6.5–6.6 use them as their standard levels.
+- §5.4: the groups `Γ_{g,U} = GL₂(F)^+ ∩ gUg⁻¹` with their determinants, conjugation law, finite
+  relative indices and the standard levels at `diag(t, 1)` (*Arithmetic groups of the `GL₂`
+  components over a number field*); the determinant bijection on
+  `GL₂(F)^+\GL₂(𝔸_{F,f})/U`, its representatives `diag(t_λ, 1)` and its ray class description
+  (*Components of `GL₂(𝔸_{F,f})` at a compact open level*); and the left cosets of
+  `K₀(𝔫) diag(ϖ_𝔮, 1) K₀(𝔫)` at `𝔮` (*Changing the level at one prime*). Here `GL₂(F)^+` is the
+  group `GL₂⁺(F)` of this roadmap.
+- §3.1 (*Adelic Iwasawa decomposition and integration formula*), for `GL₂` over `F`, its upper Borel
+  and `K_v = GL₂(𝒪_v)` at the finite places: its finite part `GL₂(𝔸_{F,f}) = B(𝔸_{F,f})GL₂(𝒪̂_F)`;
+  and §3.6 (*Finitely many cusps*), whose `GL₂` case is the finiteness of the cusps of §6.7.
 
 ## References
 
@@ -2736,3 +3898,9 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
   `nf.narrow_class_group`, `dq.mf.hilbert.reliability`, `rcs.cande.mf.hilbert`, and the source
   files `lmfdb/hilbert_modular_forms/hilbert_modular_form.py`, `web_HMF.py`,
   `hmf_data_format_new.txt`.
+- S. Dasgupta and M. Kakde, *On the Brumer–Stark Conjecture*, arXiv:2010.00657 (2020), §7.2.4,
+  (90)–(91), p. 45; §7.2.6, p. 46; §7.2.7, (92), p. 47; §7.2.8, (97) and the unnumbered display
+  after it, p. 48: the normalized expansion, the sign condition on a nebentypus, and the
+  parallel-weight coefficient and constant-term formulas for level raising and Hecke operators used
+  in §§2.8 and 5.7. The locators are those of v3.
+  [Open preprint](https://arxiv.org/abs/2010.00657).
