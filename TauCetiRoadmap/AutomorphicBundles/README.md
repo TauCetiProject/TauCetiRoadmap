@@ -5464,15 +5464,22 @@ the full lines at the other cusps remain, as in §9.3, but is nonzero for `B = O
 `I_c ≠ O` (second Check); and its eigen-submodules below are for characters of the level group
 `U/U′`, not of the narrow ray group.
 
-*Hypotheses.* `U` and the levels `U′` below are sufficiently small and prime to `p`; the unit
-condition `(k, m) ∈ Λ_U(R)` is imposed at the larger level `U` wherever forms or the action of
-`U/U′` occur. `C_{k,m}(U; B)` is defined for every `O`-module `B`, `const_U` on the forms of 12.17
-over Noetherian `O`-algebras. Formation of `C_{k,m}(U; −)` commutes with flat base change but not
-with reduction modulo `ϖ` when some `I_c` is a proper nonzero ideal.
+*Hypotheses.* `U` and the levels `U′` below are prime to `p`, and every level at which forms, cusp
+constants or `const` are formed is sufficiently small. For the action of `U/U′` only `U′` has to
+be, and `U ⊂ GL₂(Ô_F)`: right translation by `δ ∈ U` then changes level structures only, a level
+map between models of the equal levels `U′` and `δ⁻¹U′δ`, and no model of level `U` is used, so
+`U` may be the `K₀(𝔫)` of `levelGroup_lowerRight`, which contains `−1` and is not neat. For `U`
+not sufficiently small and `c = B(F)_+gU′`, `Γ_{c,U}` denotes `B(F)_+ ∩ gUg⁻¹`, the set of
+`b ∈ B(F)_+` with `gδ ∈ bgU′` for some `δ ∈ U`. The unit condition `(k, m) ∈ Λ_U(R)`, given by
+the formula of 11.22 also when `U` is not sufficiently small, is imposed at the larger level `U`
+wherever forms or the action of `U/U′` occur. `C_{k,m}(U; B)` is defined for every `O`-module `B`,
+`const_U` on the forms of 12.17 over Noetherian `O`-algebras. Formation of `C_{k,m}(U; −)` commutes
+with flat base change but not with reduction modulo `ϖ` when some `I_c` is a proper nonzero ideal.
 
 *Source:* none; the finiteness of `Cusp(U)` is derived above from AdelicAlgebraicGroups §§3.1 and
-3.4, and the formula for `C_c̃`, the properties of `const_U` and the level statements in the API
-below from 7.1–7.5, 11.22, 12.17 and 12.24.
+3.4, the formula for `C_c̃`, the properties of `const_U` and the level statements in the API below
+from 7.1–7.5, 11.22, 12.17, 12.18 and 12.24, the comparison over `ℂ` from 7.1, 11.9, 11.12 and
+11.18, and the level group of `K₀(𝔫)` from Tau Ceti's lower-right character.
 
 The API:
 
@@ -5499,13 +5506,35 @@ The API:
   `HilbertQExpansion.fineLevel` for a fine level `U(N) ⊂ U′`, applied to `U′` and to `U`, since the
   line identifications for `U(N) ⊂ U′` are isomorphisms.
 - `HilbertConstantTerm.levelGroup`: for `U′` normal in `U` and `Δ = U/U′`, `Δ` acts `R`-linearly
-  on `M_{k,m}(U′; R)` by pullback along the right translations by elements of `U`, which are level
-  maps of 7.3 descended through 7.5; the action is multiplicative for the products of 11.22, since
-  the translations act on the lines of 7.1 through the universal family, compatibly with the tensor
-  isomorphisms of 11.15. `Δ` acts on `Cusp(U′)` on the right, `c = B(F)_+gU′ ↦ cδ = B(F)_+gδU′`,
-  and on the left on `C_{k,m}(U′; R)`, `(δx)_c` being the transport of `x_{cδ}` along the right
-  translation by `δ`, so that `(δ(δ′x))_c` and `((δδ′)x)_c` both come from `x_{cδδ′}`; `const_{U′}`
-  is `Δ`-equivariant (7.5 `ramifiedHilbertFormalDescent_refine`). For a character `ψ : Δ → R^×`,
+  on `M_{k,m}(U′; R)` by `f ↦ δ·f`, the pullback along the right translation by `δ ∈ U`, a level
+  map `Y_{U′} → Y_{δ⁻¹U′δ} = Y_{U′}` of 7.3 descended through 7.5. This is a left action, as right
+  translation by `δδ′` is right translation by `δ` followed by right translation by `δ′`. A level
+  map is not an isogeny: on the fine-level cover of 7.5 it changes only the level structure of the
+  universal family, and the identification of the pulled-back line with `A_{k,m}` is induced by
+  the identity of that family on the lines `ω_θ`, `δ_θ` of 7.1, with no determinant, norm or unit
+  factor. The action is therefore multiplicative for the products of 11.22, compatibly with the
+  tensor isomorphisms of 11.15. `Δ` acts on `Cusp(U′)` on the right,
+  `c = B(F)_+gU′ ↦ cδ = B(F)_+gδU′`, the convention `[x, a] ↦ [x, aδ]` of AdelicAlgebraicGroups
+  §4.5 (*Hecke correspondences*) read on the double cosets of 7.2. For cusp data `c̃` at `c` with a
+  splitting, the datum `c̃δ` at `cδ` obtained by right translation has the same sequence
+  `0 → I → H → J → 0`, splitting and orientation, and its level orbit translated by `δ`. So
+  `D_{k,m,c̃δ} = D_{k,m,c̃}`, and the transport along the translation is the identity of this
+  module, a level map acting on `I` and `J` by the identity (7.4
+  `ramifiedBoundaryCoefficientLines_transport`). `Δ` acts on the left on `C_{k,m}(U′; R)` by
+  `(δx)_c̃ = x_{c̃δ}`, both `(δ(δ′x))_c̃` and `((δδ′)x)_c̃` being `x_{c̃δδ′}`, and `const_{U′}` is
+  `Δ`-equivariant (7.5 `ramifiedHilbertFormalDescent_refine`): the constant term of `δ·f` at `c̃`
+  is the constant term of `f` at `c̃δ`, in the same module. A scalar `ε ∈ O_F^× ∩ U` fixes every
+  cusp; as the element `ε·1` of `Γ_{c,U}` it fixes every degree and phase in 7.5's relation and has
+  character value `χ_m(ε)χ_{k+m}(ε) = χ_{k+2m,R}(ε)`, which is `1` by the unit condition at `U`, so
+  with 12.18 these scalars `ε·1` act trivially on `M_{k,m}(U′; R)` and on `C_{k,m}(U′; R)`; the
+  scalar matrices of `U` that are not of this form need not. No uniformization of `Y_{U′}(ℂ)` is
+  fixed here and no function on `GL₂(A_F)` is attached to a form. The complex comparison of this
+  roadmap is for `R` a field of characteristic zero embedded in `ℂ`, where `k + 2m = w` is parallel
+  (11.22): on the generic fibre `ω_θ` and `δ_θ` are the embedding factors of
+  HilbertModularVarietiesAndShimuraCurves H5.3 (7.1), so `A_{k,m}` is there the coefficient of
+  11.12 of weight `(k, w)`, whose sections 11.9 and 11.18 compare with holomorphic sections over
+  the analytic quotients of 0.7; there `δ` acts by pullback along the analytified right
+  translation, with the same identity on the lines. For a character `ψ : Δ → R^×`,
   `M_{k,m}(U′; R)[ψ]` and `C_{k,m}(U′; R)[ψ]` are the eigen-submodules
   `⨅_{δ∈Δ} Module.End.eigenspace (ρ δ) (ψ δ)` of 12.24 for these actions `ρ`, the `x` with
   `δx = ψ(δ)x` for all `δ ∈ Δ`; the second, as a functor of `R`-modules, has the properties of
@@ -5518,15 +5547,46 @@ The API:
   determined by the element of `Δ_c` only modulo `Γ_{c,U′}`; elements of `Γ_{c,U′}` multiply by
   units in `1 + I_c`, by 7.5's relation at `t = 0` and the definition of `I_c`, and `I_c` kills
   `C_c(R)`. No division by `|Δ|` occurs.
+- `HilbertConstantTerm.levelGroup_lowerRight`: for a nonzero ideal `𝔫 ⊂ O_F` prime to `p`, let
+  `K₁(𝔫) ⊂ K₀(𝔫)` be the matrices `(a b; c d) ∈ GL₂(Ô_F)` with `c ∈ 𝔫Ô_F`, for `K₁(𝔫)` also with
+  `d − 1 ∈ 𝔫Ô_F` (Tau Ceti `IsDedekindDomain.FiniteAdeleRing.level1` and
+  `IsDedekindDomain.FiniteAdeleRing.level0`, the images of `TauCeti.GL2K1` and `TauCeti.GL2K0` for
+  the ideal `𝔫Ô_F` of `Ô_F`). The lower-right entry `d_δ ∈ (Ô_F/𝔫Ô_F)^× = (O_F/𝔫)^×` of
+  `δ ∈ K₀(𝔫)` is a surjective character with kernel `K₁(𝔫)` (`TauCeti.GL2K0.lowerRight`,
+  `TauCeti.GL2K0.lowerRight_surjective`, `TauCeti.GL2K1.subgroupOf_GL2K0`) and identifies
+  `Δ = K₀(𝔫)/K₁(𝔫)` with `(O_F/𝔫)^×`; the upper-left entry is a character of `K₀(𝔫)` that does not
+  factor through `Δ` unless `(O_F/𝔫)^×` is trivial, as `diag(u, 1) ∈ K₁(𝔫)` for every `u ∈ Ô_F^×`
+  (`IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`). Let `U′ = K₁(𝔫)` be
+  sufficiently small, `U = K₀(𝔫)` (Hypotheses), `χ : (O_F/𝔫)^× → R^×` a character and
+  `ψ(δ) = χ(d_δ)`. Then `M_{k,m}(K₁(𝔫); R)[ψ]` consists of the `f` with `δ·f = χ(d_δ)f` for every
+  `δ ∈ K₀(𝔫)`, and the components of `const_{K₁(𝔫)}(f)` satisfy
+  `const_{c̃δ}(f) = χ(d_δ)·const_c̃(f)` in `D_{k,m,c̃} ⊗_O R` for every cusp datum `c̃` and every
+  `δ ∈ K₀(𝔫)`. As `O_F^× ⊂ K₀(𝔫)`, the unit condition at `K₀(𝔫)` asks `χ_{k+2m,R}` to be trivial
+  on all of `O_F^×`, which for nonzero `R` flat over `O` means `k + 2m = w` parallel with
+  `N(ε)^w = 1` for every unit `ε`; the scalars `ε·1`, `ε ∈ O_F^×`, then act trivially, so both
+  eigen-submodules are killed by every `χ(ε) − 1`, `ε ∈ O_F^×`, and vanish when `R` is a domain and
+  `χ` is nontrivial on the image of `O_F^×`. At the cusp at infinity `c_∞ = B(F)_+K₁(𝔫)`,
+  `δ ∈ K₀(𝔫)` fixes `c_∞` exactly when `δ ∈ bK₁(𝔫)` for some
+  `b = (α β; 0 d) ∈ B(F)_+ ∩ GL₂(O_F)`; then `α, d ∈ O_F^×` and `δ` has the class `d mod 𝔫` of the
+  scalar `d`. So `Δ_{c_∞}` is the image of `O_F^×` and acts trivially on `C_{c_∞}(R)`; for `χ`
+  trivial on that image and a cusp datum `c̃_∞` at `c_∞`, every `x ∈ C_{c_∞}(R)` is the component at
+  `c̃_∞` of exactly one `ψ`-eigenvector supported on the orbit of `c_∞`, and its component at
+  `c̃_∞δ` is `χ(d_δ)x`.
 
 *Needs:* 7.1 (`ramifiedHilbertOpenSplittingModel`: the lines `ω_θ`, `δ_θ` and their compatibility
 with prime-to-`p` level maps); 7.2 (`ramifiedHilbertCuspData`); 7.3
 (`ramifiedHilbertBoundaryModel`); 7.4 (`ramifiedBoundaryCoefficientLines`); 7.5
-(`ramifiedHilbertFormalDescent`); 11.15 (`ramifiedHilbertLine`); 11.22 (`integralForms_mul`);
-12.17 (`HilbertQExpansion.map`); 12.19 (`HilbertQExpansion.cusp_iff_constantTerms`); 12.24
-(`flatComplexCoefficient`); AdelicAlgebraicGroups §3.1 (*Adelic Iwasawa decomposition and
-integration formula*), §3.4 (*Finiteness of class numbers*); Tau Ceti
-`Representation.charEigenspace`.
+(`ramifiedHilbertFormalDescent`); 0.7 (`analyticCoefficient`); 11.9
+(`analyticClassicalComparison`); 11.12 (`hilbertCoefficient`); 11.15 (`ramifiedHilbertLine`);
+11.18 (`numberFieldFormsBaseChange`); 11.22 (`integralForms_mul`); 12.17 (`HilbertQExpansion.map`);
+12.18 (`HilbertQExpansion.expansionPrinciple`); 12.19 (`HilbertQExpansion.cusp_iff_constantTerms`);
+12.24 (`flatComplexCoefficient`); AdelicAlgebraicGroups §3.1 (*Adelic Iwasawa decomposition and
+integration formula*), §3.4 (*Finiteness of class numbers*), §4.5 (*Hecke correspondences*);
+HilbertModularVarietiesAndShimuraCurves H5.3 (Hilbert Hodge splitting and descent); Tau Ceti
+`Representation.charEigenspace`, `IsDedekindDomain.FiniteAdeleRing.level0`,
+`IsDedekindDomain.FiniteAdeleRing.level1`,
+`IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`, `TauCeti.GL2K0.lowerRight`,
+`TauCeti.GL2K0.lowerRight_surjective`, `TauCeti.GL2K1.subgroupOf_GL2K0`.
 
 *Lean:* none; specified in the README only.
 
@@ -5547,6 +5607,20 @@ integration formula*), §3.4 (*Finiteness of class numbers*); Tau Ceti
   zero: the invariants are not the image of the norm.
 - (computation) On a `Δ`-orbit with trivial stabilizers, every `x ∈ C_c(R)` extends uniquely to a
   `ψ`-eigenvector supported on the orbit, for every `ψ`.
+- (computation) Let `F = ℚ(√5)`, `φ = (1 + √5)/2`, and `𝔫` divisible by `7`, prime to `p`, with
+  `K₁(𝔫)` sufficiently small; take `R = O` with a primitive cube root of unity `ζ ∈ O`, `k = (2, 2)`
+  and `m = (0, 0)`. Then `χ_{k+2m}(ε) = N(ε)² = 1` on `O_F^×`, the unit condition at `K₀(𝔫)`, and
+  `ε_c̃(γ) = N(d)² = 1` for the unit lower-right entry `d` of `γ`, so every `C_c(O)` is
+  `D_{k,m,c}`. Since `5` is not a square modulo `7`, `O_F/7 = 𝔽₄₉`, on which Frobenius is
+  conjugation; so `φ⁸ = φφ̄ = −1`, and the image `⟨φ⟩` of `O_F^× = ±φ^ℤ` in the cyclic group
+  `𝔽₄₉^×` of order `48` has order `16`. The class of `2 ∈ 𝔽₇^×`, of order `3`, generates the
+  quotient; let `χ` be the character of `(O_F/𝔫)^×` through `(O_F/7)^×` that is trivial on `⟨φ⟩`
+  and has `χ(2) = ζ`. Let `s ∈ Ô_F^×` be `2` at `7` and `1` elsewhere, `δ = diag(1, s) ∈ K₀(𝔫)`
+  and `δ′ = diag(s, 1) ∈ K₁(𝔫)`: `ψ(δ) = ζ`, `ψ(δ′) = 1`, and `c_∞δ ≠ c_∞` because `2 ∉ ⟨φ⟩`.
+  For `x ∈ C_{c_∞}(O)`, the `ψ`-eigenvector of `levelGroup_lowerRight` with component `x` at `c̃_∞`
+  has components `ζx` at `c̃_∞δ` and `ζ²x` at `c̃_∞δ²`. Taking `χ(d_δ)⁻¹` for `ψ(δ)`, or letting
+  `Δ` act through `x_{c̃δ⁻¹}`, exchanges `ζx` and `ζ²x`; taking the upper-left entry would give
+  `δ′ ∈ K₁(𝔫)`, which acts trivially, the eigenvalue `ζ`.
 
 ### 12.26 Level-group eigen-submodules of integral forms
 
@@ -5869,6 +5943,14 @@ It leaves to other roadmaps:
   `TauCeti.charIdempotent`, `TauCeti.isIdempotentElem_charIdempotent`,
   `Representation.range_asAlgebraHom_charIdempotent`
   (`TauCeti.RepresentationTheory.GroupAlgebra.CharIdempotent`).
+- Congruence levels of `GL₂` over the finite adeles and their level group (12.25):
+  `IsDedekindDomain.FiniteAdeleRing.level0`, `IsDedekindDomain.FiniteAdeleRing.level1`
+  (`TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel`),
+  `IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`
+  (`TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel.Determinant`), and the
+  lower-right character `TauCeti.GL2K0.lowerRight` of `K₀(I)` with
+  `TauCeti.GL2K0.lowerRight_surjective` and its kernel `TauCeti.GL2K1.subgroupOf_GL2K0`
+  (`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level`).
 
 ### From TauCetiRoadmap roadmaps
 
