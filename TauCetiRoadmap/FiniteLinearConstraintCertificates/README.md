@@ -1,11 +1,10 @@
 # Roadmap: finite linear-constraint certificates
 
-**Summary.** This roadmap builds exact checkers for supplied rational linear-constraint
+**Summary.** This roadmap states exact rational validators for supplied rational linear-constraint
 witnesses and complete enumeration of a **specified bounded finite integer
 system**. Its main result is a transport theorem, including conditional coverage of actual-object parameter keys: checked bounds and checked
-finite coverage imply coverage of that system's integer solutions. The generator
-may be an external optimizer or search program; its correctness is never a
-hypothesis of the checker theorem.
+finite coverage imply coverage of that system's integer solutions. The conclusions depend on the stated witness identities and finite-set equalities,
+not on how the supplied data were obtained.
 
 Completeness is relative to the specified finite constraints and certified
 coordinate bounds. The interfaces below specify the finite systems and certificates precisely.
@@ -34,21 +33,19 @@ zero candidates. Contradictory constant constraints can make it infeasible.
 
 ### 1.1 Rational identities and feasible points
 
-Implement finite exact evaluation of rational rows and certify
+Define finite exact evaluation of rational rows and prove
 `checkFeasible x = true ↔ x ∈ P`. Identity checking uses exact rational equality,
 not a tolerance or numerical rank. A proposed identity must carry all its finite
 indices and coefficients; prove the computed vector equality is the stated
 coordinatewise identity. Prove reindexing invariance under explicit equivalences
-of the row and coordinate types. The mathematical core consumes typed rational
-data. Any serialized-data adapter must reject malformed dimensions, invalid
-rational encodings and incomplete index data before invoking it; a JSON field
-saying `verified: true` is not a certificate.
+of the row and coordinate types. All data have the specified finite types; the validator is equivalent to the
+stated rational predicate.
 
 *Route:* finite sums and decidable equality/order on `ℚ`. No separation,
-compactness, rank hypothesis or optimizer is needed.
+compactness or rank hypothesis is needed.
 
 *Needs:* finite sums and rational equality/order; Mathlib
-`LinearAlgebra/Matrix/DotProduct.lean`.
+`Data/Matrix/Mul.lean`.
 
 *Checks:* compare the full triangle system in the examples; change one row
 coefficient and reject the old identity; include empty index types.
@@ -64,26 +61,30 @@ For objective `c : ι → ℚ`, an upper witness consists of `λ : ρ → ℚ` a
 value = (∑ r, λ r * b r) + (∑ s, μ s * f s).
 ```
 
-Equality multipliers `μ` are unrestricted in sign. Define a decidable validator
-for precisely these conditions, and prove `checkUpper ... = true` implies
+Equality multipliers `μ` are unrestricted in sign. Define a decidable validator equivalent to precisely these conditions. Consume
+`Matrix.vecMul_add_vecMul_dotProduct_le` to deduce
 `∀ x ∈ P, ∑ j, c j * x j ≤ value`. A requested looser upper bound `u` also
 requires the exact check `value ≤ u`. A lower bound is the upper-witness check
 for `-c`, followed by sign reversal; do not silently reverse inequalities.
 
 An infeasibility witness has the same conditions with `c = 0` and `value < 0`.
-Prove acceptance implies `P = ∅`, since feasibility would give `0 ≤ value`.
+Consume `Matrix.not_exists_mulVec_le_and_mulVec_eq_iff` to deduce `P = ∅`;
+feasibility would give `0 ≤ value`.
 A rational feasible point and an accepted infeasibility witness cannot coexist.
 These are soundness statements for a given witness, not Farkas existence claims.
-The mathematical existence of these witnesses belongs to the existing
-finite-rational-polyhedron supplier cited in Ownership.
+`Matrix.forall_dotProduct_le_iff_exists_vecMul_add_vecMul_eq` already gives
+upper-witness existence on a nonempty system.
+`Matrix.exists_mulVec_le_and_mulVec_eq_map_iff` already transfers feasibility
+along an order-preserving field embedding. These are native suppliers, not
+new targets here; no nonemptiness hypothesis is needed for witness soundness.
 
-*Route:* multiply each inequality by its nonnegative multiplier, add the exact
-equality identities, exchange finite sums, and substitute the coefficient
-identity. This also proves real-realization soundness by casting each rational
-identity and comparison. No assumption that `P` is nonempty is needed for
+*Route:* the validator equivalence exposes the exact native witness hypotheses;
+apply native soundness, then substitute the coefficient identity and value bound.
+Its ordered-semiring formulation also applies to rational data cast into ℝ. No assumption that `P` is nonempty is needed for
 soundness; bounds on an empty set do not prove feasibility.
 
-*Needs:* §1.1 and finite ordered-field sum inequalities.
+*Needs:* §1.1; the four native declarations in From Tau Ceti below. Only the
+validator equivalence and the concrete transport interface are owned here.
 
 *Checks:* the triangle, negative equality multiplier and contradictory
 one-dimensional system below; reject a negative inequality multiplier.
@@ -98,14 +99,12 @@ Either transport these to integer bounds by exact ceiling/floor, or accept
 integer endpoints `L_j, U_j` and check explicitly `L_j ≤ l_j`, `u_j ≤ U_j`.
 Do not round an upper bound down or a lower bound up without the integer
 ceiling/floor theorem. An accepted finite-coverage certificate requires two
-finite endpoints for **every** coordinate. Missing bounds and an unbounded
-search request yield no coverage theorem.
+finite endpoints for **every** coordinate. The theorem requires a complete family of endpoint witnesses.
 
 *Needs:* §1.2; integer-to-rational order preservation; exact ceiling/floor
 or the explicit rational endpoint comparisons.
 
-*Checks:* bounds `[0,2]` for both triangle coordinates; a missing endpoint
-must prevent finite coverage.
+*Checks:* bounds `[0,2]` for both triangle coordinates; the theorem has a bound for every coordinate.
 
 ### 2.2 Exhaustive enumeration of the specified system
 
@@ -122,45 +121,41 @@ solutions of the exact finite input system. When a supplied candidate list `C`
 is checked, require equality with this computed finset, not merely that every
 listed candidate is feasible. Equivalently, check both containments, with the
 box itself enumerated independently of `C`. Duplicate input candidates may be
-normalized to a finset, but no missing candidate is accepted. If `L_j > U_j`,
-that coordinate interval is empty; accepted global bounds then imply integer
-infeasibility. Distinguish this from malformed data.
+normalized to a finset, but no missing candidate is accepted. If `L_j > U_j`, that interval is empty and the global bounds imply integer
+infeasibility.
 
-*Route:* membership in `Finset.pi` is coordinatewise interval membership;
+*Route:* membership in `Fintype.piFinset` is coordinatewise interval membership;
 coordinate-bound soundness gives inclusion of every feasible integer point in
 `B`; `Finset.filter` then gives the equivalence. This theorem requires no
-polyhedral integrality, vertex enumeration or integer-hull theorem. Enumeration
-cost may be large; a timeout is not an accepted coverage certificate.
+polyhedral integrality, vertex enumeration or integer-hull theorem. 
 
-*Needs:* §2.1; Mathlib `Data/Finset/Pi.lean`, finite integer intervals and filter.
+*Needs:* §2.1; Mathlib `Data/Fintype/Pi.lean`, finite integer intervals and filter.
 
 *Checks:* the six triangle points below; missing `(1,1)`; an empty interval;
 zero coordinates and the rationally feasible system `x = 1/2`.
 
 ### 2.3 Finite permutation quotient coverage
 
-Let `G` be a specified finite subgroup of `Equiv.Perm ι`, acting by
-`(g • z)(j) = z(g⁻¹(j))`. Require a proof that it preserves `B` and feasibility.
-For a finite set `R ⊆ S`, check
-`∀ z ∈ S, ∃ r ∈ R, ∃ g ∈ G, g • r = z`. Prove every feasible integer solution
-is represented by `R`. This is orbit **coverage**, without uniqueness. For
-exactly one representative per orbit also require distinct representatives
-are not in the same orbit. The finite subgroup membership/closure and action
-must be established, rather than trusting an advertised group order or a list
-of generators that was never closed. A generator-based implementation may use
-an independently checked complete group enumeration.
+Let G be a specified finite subgroup of `Equiv.Perm ι`, acting by
+`permute g z j = z (g⁻¹ j)`. For R⊆S require
+`∀z∈S, ∃r∈R, ∃g∈G, permute g r=z`. This relation and §2.2 imply
+that R covers every feasible integer point; forward coverage requires no
+preservation hypothesis. An invariant predicate Q transfers from R to all
+such points when `Q (permute g z) ↔ Q z` for every specified g,z.
 
-*Route:* Layer 2.2 and finite orbit membership; transitivity/inverses of the
-specified action establish the equivalence relation. The group can be trivial.
-For an invariant predicate `Q`, prove `Q` on all feasible integer points from
-`∀ r ∈ R, Q r` and `∀ g z, Q z ↔ Q (g • z)`; representatives alone do not
-certify a non-invariant predicate. The action and its preservation proofs are explicit inputs.
+For a quotient *inside S*, additionally require preservation of B and of
+feasibility on B. These give the converse: every translate of a representative
+in S is still in S. To obtain one representative per orbit also require
+pairwise orbit inequivalence of distinct representatives. The group is the
+specified subgroup, not an unproved list of generators.
 
-*Needs:* §2.2; Mathlib `Algebra/Group/Action/Defs.lean`; finite permutation
-subgroup and action data with the stated preservation proofs.
+*Needs:* §2.2; finite permutation subgroups and inverses;
+Mathlib `Algebra/Group/Action/Basic.lean`, `arrowAction`, is the corresponding
+function action and is a local instance there. The acceptance statements use
+an explicit `permute` formula, so require no unstated global function-action instance.
 
-*Checks:* coordinate-swap coverage of the triangle; the same representative
-list fails for the trivial group.
+*Checks:* coordinate-swap coverage of the triangle; the same four representatives
+fail for the trivial group; forward cover versus stable quotient are distinct conclusions.
 
 ## Layer 3: residual-safe rational outer inequalities
 
@@ -180,9 +175,8 @@ Prove, for `x ∈ D`,
 
 The right-hand side is a rational outer inequality, after casting to `ℝ`.
 For an approximate equality use both outward inequalities (equivalently a
-certified absolute residual bound). This layer consumes actual proofs of
-coefficient/error bounds and a domain bound supplied by its caller. It does not
-produce those proofs from floating-point output. The triangle inequality gives
+certified absolute residual bound). Coefficient/error bounds and an independently proved domain bound are
+explicit hypotheses. The triangle inequality gives
 the route: the discrepancy of the two linear forms is at most `R`, and
 `β ≤ v + δ`. There is no analytic prerequisite for this finite estimate.
 
@@ -248,10 +242,9 @@ does not establish it.
 If an input error estimate uses a nonnegative rational constant `c_j` times the finite
 sup norm of p, prove `‖p‖∞ ≤ Σ_k p_k` **under p≥0** before taking
 `e_jk=c_j`. Each `|p_k|=p_k` and each coordinate is bounded by that
-nonnegative sum. This optional transport needs the nonnegative-parameter
+nonnegative sum. This transport needs the nonnegative-parameter
 hypothesis explicitly; the inequality is false for arbitrary signed p.
-The global error proof itself is supplied by the caller, not inferred from
-floating-point output or an unverified finite sample.
+The global error estimate is an explicit hypothesis.
 
 Now consume §1.2's supplied upper witness for a coordinate t of this exact
 rational outer system: check `λ ≥ 0`, unrestricted equality multipliers μ,
@@ -303,7 +296,7 @@ Assume, for every F satisfying Adm, that its actual key p is nonnegative,
 The error estimate is uniform over all such actual F, independently of a
 parameter box. It need not define a coefficient function at unrealizable keys,
 prove that every key is realized, or assume key injectivity. The stronger
-orthant-indexed hypothesis in existing §3.3 remains a valid sufficient special
+orthant-indexed hypothesis in §3.3 remains a valid sufficient special
 case; this relative formulation avoids demanding an unnecessary existence theorem.
 
 Real-part contraction gives `Re(a_j(F))≤ell_j(p)+δ_j+Σ_k e_jk p_k`.
@@ -327,9 +320,12 @@ same key can both satisfy the inclusion; injectivity is a separate interface.
 For the supplied scalar family `g(p)=1-3p/4`, `ell(p)=1-p` and error p/4 on
 p≥0, the row is `3p/4≤1`; the feasible endpoint p=4/3 must be retained.
 
+*Needs:* §1.1, finite real-part/norm inequalities and ordered-field sums; the
+actual-object error and admissibility hypotheses stated here. No box bound is an input.
+
 #### 2. Complete bound witnesses for the resulting system
 
-For each coordinate t independently check the existing upper-witness identities
+For each coordinate t independently check the upper-witness identities
 
 `λ≥0`, `λA+μE=e_t`, `λb+μf≤u_t`,
 
@@ -339,17 +335,19 @@ the error relaxation, not its unrelaxed center. Under p≥0 the added `-p_t≤0`
 row itself supplies a lower witness with bound zero; a tighter lower bound
 requires its own valid witness.
 
-Existing §1.2 proves these bounds over the real realization. Existing §2.1
+§1.2 supplies these bounds over the real realization. §2.1
 then gives an integer box for keys independently known to be integers, using
 exact ceiling/floor or outward integer endpoints. Bounds are required for
 every coordinate before finite coverage may be claimed. An empty box with
-valid global bounds implies no admissible integer key, not malformed input.
+valid global bounds implies no admissible integer key.
 
 The error estimates and bound certificates are independent logical inputs.
-No optimizer output, approximate dual vector or unproved claim of boundedness
-can replace the exact identities and inequalities.
+The complete exact identities and inequalities are hypotheses.
 
-#### 3. Recession witnesses and an honest unknown outcome
+*Needs:* §1.2 native witness soundness, §2.1 and the outer inclusion in part 1.
+Every coordinate requires its bound identity and endpoint comparison.
+
+#### 3. Feasible base points and recession alternatives
 
 For this exact rational outer system a supplied recession certificate consists
 of rational p₀,d and a coordinate t with
@@ -365,33 +363,28 @@ the polyhedron is nonempty or unbounded.
 Such a positive-direction certificate contradicts every valid finite upper
 witness for e_t: taking its exact coefficient identity against d gives
 `d_t=λ(A d)+μ(E d)≤0`. This elementary contradiction is a consumer of the
-existing dual identities, not linear-programming duality or an existence claim.
+native dual identities, not linear-programming duality or an existence claim.
 
 Unboundedness concerns the outer relaxation. It does not prove infinitely
 many admissible actual objects or that any point of this ray is realized.
 It also does not imply that tightening a particular numerical certificate
 will necessarily remove the ray. Better precision is not a termination theorem.
 
-A checker may report one of the following only with the corresponding data:
+The three mathematical implications are separate: complete coordinate witnesses
+bound every feasible point; a zero-objective witness with negative value proves
+emptiness; a feasible base point and a positive recession direction prove an
+unbounded coordinate. Bounds on an empty set can coexist with an infeasibility
+witness. These supplied-certificate implications do not assert that a certificate
+exists in every case. In dimension zero the box contains one empty function;
+constant constraints determine feasibility and there is no recession coordinate.
 
-- **Bounded:** complete exact coordinate upper/lower witnesses.
-- **Infeasible:** an accepted existing zero-objective negative-value witness.
-- **Outer-unbounded:** a checked feasible base point and recession direction.
-- **Unknown:** no sufficient checked certificate; no finite coverage conclusion.
-
-These are sound outcomes for supplied certificates. They do not assert that
-an algorithm must find one of the first three in finite time. Different
-coordinate directions may be represented by separate recession certificates.
-Bounds on an empty feasible set can coexist with an infeasibility certificate;
-the labels are not a claim of mutually exclusive mathematical properties.
-A reporting policy can prioritize infeasibility. In dimension zero the bounds
-are an empty family and the box has one empty key; there is no recession
-coordinate, and constant constraints decide whether that key is feasible.
+*Needs:* §1.2 native witness soundness; finite matrix algebra and ordered-field
+arithmetic. The base point and homogeneous direction conditions are explicit hypotheses.
 
 **Controls.** For p≥0 with no upper row, p₀=0,d=1 gives a positive ray. The
 equation p=0 rejects d=1 via E d≠0. The empty system `0*p≤-1,p≥0` admits
 the direction d=1 in its homogeneous inequalities but has no feasible base
-point; checking d alone must not label it unbounded.
+point; a direction alone therefore does not prove unboundedness.
 For `p≤1`, the proposed d=1 fails A d≤0. A valid upper witness and a valid
 positive recession witness for the same system and coordinate cannot coexist.
 
@@ -399,211 +392,125 @@ positive recession witness for the same system and coordinate cannot coexist.
 
 ### 4.1 Actual objects and an independently integral key
 
-Let X be a type of actual objects, Adm : X → Prop their specified admissibility
-predicate, and key : X → (ι → ℤ), with finite coordinate type ι. Require
-`Adm F → ∀ t, 0 ≤ key F t`. The integer-valued type represents an independently
-proved integrality theorem: an adapter from real/complex Fourier coefficients
-must prove integrality and equality to this key. A narrow enclosure is not that
-proof. Fix every representation, basis, weight, cusp, exponent gauge, pole bound,
-normalization and coefficient-index convention used to define X and key.
+Let X be any type, Adm : X→Prop, key : X→(ι→ℤ). Require nonnegativity
+of every admissible key. Its integer-valued type expresses independently proved
+integrality; no enclosure establishes it. No injectivity, realization at every
+key, or coefficient function on the whole orthant is required.
 
-No injectivity or surjectivity of key is required for candidate coverage. In
-particular distinct F may have the same key. If later identification of objects
-is requested, consume a separately applicable uniqueness theorem, such as
-VectorValuedModularFunctions §3.2 under its unitary weight-zero hypotheses,
-or an independently injective selected coefficient map. The exponent-dependent
-principal map of PrincipalPartsOfVectorValuedModularForms is not automatically
-the augmented actual-nonpositive-exponent key. Neither theorem realizes every
-integer vector as an object.
+For every admissible F let p be the real cast of key F. Supply complex quantities
+z_j(F), rational affine data q_jt,v_j, and nonnegative rational δ_j,e_jt, with
+`Re(z_j(F))≥0` and
+`‖z_j(F)-(Σ_t q_jt p_t+v_j : ℂ)‖≤δ_j+Σ_t e_jt p_t`.
+The hypothesis holds for every admissible F without a prior parameter box.
+Two objects with the same key may have different z_j. Exact equality rows
+`E p=f` are separate assumptions.
 
-For finitely many tested rows j, let z_j : X → ℂ be true coefficients or other
-specified actual scalar quantities, and assume `Adm F → 0 ≤ Re(z_j F)`.
-Let q_jt,v_j,δ_j,e_jt be rational numbers with δ_j,e_jt ≥ 0. With
-`p=(key F : ι → ℝ)`, require the proved pointwise bound for EVERY admissible F:
+*Needs:* §3.4 part 1 (the actual-object relation); independently specified X,
+Adm, key and their integrality/nonnegativity/equality facts. The whole-orthant
+function hypothesis of §3.3 is a stronger special case, not required here.
 
-`‖z_j F - (Σ_t q_jt*p_t + v_j : ℂ)‖ ≤ δ_j + Σ_t e_jt*p_t`.
+### 4.2 Rational outer inclusion
 
-The quantifier has no prior parameter box. Different objects having the same
-key need not have the same z_j. Thus this input deliberately avoids assuming a
-globally defined coefficient function on every real key. The elementary
-pointwise inequality of FiniteLinearConstraintCertificates §3.3 applies to
-each actual F, without inventing a realization of arbitrary parameters.
-The separately drafted actual-form affine enclosure adapter may supply this
-bound only after its analytic and exact coordinate hypotheses are checked.
+Put A_jt=−(q_jt+e_jt), b_j=v_j+δ_j; include the nonnegativity rows
+−p_t≤0 and the proved equality rows. The relative estimate in §3.4 part 1
+gives p in the real-cast outer system. Since key and all defining data are
+rational, cast reflection gives `(key F : ι→ℚ)∈P` for every admissible F.
+This is forward inclusion only; every further row needs its own admissibility proof.
 
-For optional equality rows require actual exact identities `E p=f`, with
-rational matrix E and rational f. Do not turn a nonzero interval width into
-an equality, a zero imaginary part, or integrality.
+*Needs:* §§1.1, 3.4 part 1; rational-to-real ordered-field cast reflection.
 
-### 4.2 Exact rational outer inclusion
+### 4.3 Complete endpoint witnesses
 
-Define A_jt=−(q_jt+e_jt), b_j=v_j+δ_j and add the rows −p_t≤0.
-Include only the independently proved equality rows. Let P be this complete
-specified rational system `A x≤b, E x=f`. Its real-cast version is P_R.
+For every t supply upper witnesses for e_t and −e_t, including nonnegative
+inequality multipliers, unrestricted equality multipliers, exact coefficient
+identities and outward endpoint comparisons. The lower endpoint zero can also
+come from the included nonnegativity row. Choose integer L_t,U_t by valid
+ceiling/floor transport or safe comparisons `(L_t:ℚ)≤l_t` and `u_t≤(U_t:ℚ)`.
+Then every admissible key belongs to B. An inconsistent box proves no admissible
+integer key only after these global bounds are established.
 
-For every admissible F, the real-part norm comparison gives
-`0≤Re(z_j F)≤Σ_t(q_jt+e_jt)p_t+v_j+δ_j`, hence p∈P_R.
-Since p is the cast of key F and ALL defining data are rational, ordered-field
-cast reflection gives `(key F : ι → ℚ)∈P`. FiniteLinearConstraintCertificates
-§§1.1,3.3 supply this algebra, including the sign of each outward row.
+*Needs:* §§1.2, 2.1, 4.2. Every coordinate's finite bounds are explicit inputs.
 
-This is inclusion of actual keys in an outer feasible set. It does not give
-equality with the actual key set. Extra outward rows are legitimate only with
-their own proof for every admissible F; an unsupported row can lose an object.
+### 4.4 Exact finite equality and necessary-key filters
 
-### 4.3 Supplied dual bounds and exact integer box
+Let `S={p∈B | (p:ι→ℚ)∈P}`. For a supplied finite C require `C=S`.
+An equivalent condition is: every point of C lies in B and satisfies P, and
+for every p∈B\C an inequality row fails strictly or an equality row fails.
+These are finite rational predicates, and together they imply C=S.
 
-For EVERY coordinate t supply checked rational upper witnesses for e_t and
-−e_t, as in FiniteLinearConstraintCertificates §§1.2,2.1. Inequality
-multipliers are nonnegative; equality multipliers have unrestricted sign;
-the coefficient identity and value comparison use exact rational arithmetic.
-Alternatively the lower endpoint is zero from the explicitly included
-nonnegativity row. Let resulting rational bounds be l_t≤x_t≤u_t on P.
+With a decidable predicate Q on keys, independently prove `Adm F→Q(key F)`
+and instead use `S_Q={p∈B | (p:ι→ℚ)∈P ∧ Q p}`. Its equality with C is
+likewise equivalent to inclusion plus, at each omitted box point, failure of
+P or Q. This variant covers actual keys but does not enumerate all integer
+points of P alone. A predicate on objects needs a factorization theorem to
+become a predicate on keys.
 
-Choose finite integer endpoints L_t,U_t. Either use
-L_t=ceil(l_t), U_t=floor(u_t), with the integer rounding theorem, or check
-the weaker safe comparisons `(L_t:ℚ)≤l_t` and `u_t≤(U_t:ℚ)`.
-Define `B=∏_t Finset.Icc L_t U_t`. Then `Adm F → key F∈B`.
-Every coordinate requires its finite endpoints. No error estimate, outer
-inclusion, optimizer result or partial set of dual witnesses asserts that
-the remaining endpoints exist. An inconsistent box can certify emptiness only
-after the global bound proof; malformed encodings are rejected separately.
+*Needs:* §§2.2, 4.3; exact finite equality/filter and decidable rational order;
+for the Q branch, its independent necessary-key theorem.
 
-### 4.4 Exhaustive checker contract
+### 4.5 Forward orbit cover and stable quotients
 
-Let `S={p∈B | (p:ι→ℚ)∈P}` using the complete exact feasibility checker.
-Consume FiniteLinearConstraintCertificates §2.2 to obtain
-`p∈S ↔ (p:ι→ℚ)∈P`, under the checked global endpoints.
-An untrusted generator proposes a finite candidate set C. Acceptance requires
-`C=S`, not just `C⊆S`. Both containments are decidable over the independently
-constructed finite box; duplicate list entries may normalize to a finset.
+Use G≤Equiv.Perm ι and `permute g p t=p(g⁻¹t)`. With R⊆C and the explicit
+cover `∀p∈C, ∃r∈R, ∃g∈G, permute g r=p`, every admissible key has a
+representative. Forward coverage itself needs no preservation assumption.
 
-A certificate-oriented equivalent checker may avoid requiring the generator
-to perform the traversal, but the checker still accounts for EVERY p∈B:
+To describe a quotient of C, additionally require preservation of B and of
+the full restricted predicate `p∈P ∧ Q p` on B. Preservation of P alone is
+insufficient for a Q-filtered set. For the unfiltered case take Q=True.
+These conditions make every representative translate remain in C. Pairwise
+orbit inequivalence gives exactly one representative per key orbit.
 
-- Check each p∈C lies in B and satisfies every inequality and equality.
-- For every p∈B\C check a concrete exclusion: a named inequality row with
-  exact value greater than b_j, or an equality row with exact unequal value.
-- Validate the complete coordinate and row types and every claimed index.
+An invariant predicate transfers from R to all actual keys. Realizing every r
+requires a separate action on X preserving Adm and intertwining key; applying
+the inverse to an actual F then realizes its representative. Key injectivity
+or an equivalence theorem is also separate from coverage.
 
-The two checks imply C=S.
+*Needs:* §§2.3, 4.4; the specified finite subgroup and explicit cover. Only the
+stable-quotient conclusion needs full P∧Q preservation and box preservation.
 
-Additional exact predicates Q_j on keys are permitted only with separate proofs `Adm F → Q_j(key F)` and exact deciders. Replace S by the independently computed filter of B satisfying P and every Q_j, and account for every omitted point by a proved failure of P or one Q_j. The same forward no-loss proof then applies to actual keys; this variant is not completeness for all integer points of P alone. A predicate on actual objects does not descend to keys without its own theorem.
+### 4.6 End-to-end theorem
 
- Row exclusion soundness is direct rational order and
-equality. There is no accepted 'not visited', missing record, timeout, residual
-tolerance, advertised candidate count or generator assertion. A compressed
-coverage certificate needs an additional exact partition/cover theorem and
-sound exclusion for each covered cell; it is outside this bounded target.
+`actual_key_mem_checked_candidates` takes arbitrary X, Adm and an integer key,
+actual-key outer inclusion, complete endpoint witnesses, a necessary Q, and
+C equal to the exact filtered box. It concludes `∀F, Adm F→key F∈C`.
+Its route is outer inclusion → bounds → box → P∧Q filter → C. The actual-relative
+error theorem in §§3.4, 4.2 supplies the outer inclusion when its hypotheses hold.
 
-Conclusion: `Adm F → key F∈C`. This finite superset theorem is complete for
-actual objects even when C contains vectors that no admissible object realizes.
-It supplies no decision procedure for additional untested or all-degree
-conditions. If C is empty, it does prove `¬∃F, Adm F` by the forward inclusion.
+`actual_key_orbit_covered` additionally takes a specified subgroup, R and an
+explicit orbit cover of C. It concludes
+`∀F, Adm F→∃r∈R, ∃g∈G, permute g r=key F`.
+Neither conclusion implies survivor realization, key injectivity or actual
+object existence. If C is empty the first conclusion proves no admissible object.
 
-### 4.5 Checked finite orbit coverage
+*Needs:* §§4.2–4.5. These targets compose the actual hypotheses and finite
+algebra above, without an analytic-reconstruction prerequisite.
 
-For the existing supplier's immediate scope, use a specified finite subgroup
-G≤Equiv.Perm ι and the action `(g•p)_t=p_(g⁻¹t)`. Prove it preserves B and
-the restricted predicate `∀p∈B, p∈P ↔ g•p∈P`, including equality rows.
-Global preservation of P is a stronger sufficient hypothesis, as in the
-existing supplier. Exact row identities may prove that stronger hypothesis;
-complete finite checks on B prove only the restricted predicate needed here.
-Neither an advertised group order nor an
-unclosed generator list establishes the finite subgroup or action law.
-For the unfiltered case, these hypotheses make C=S stable under G. If §4.4 adds necessary key predicates Q_j, also require preservation on B of the full predicate `p∈P ∧ ∀j, Q_j(p)` (for example, each Q_j is invariant on B∩P). Preservation of P alone does not make a Q-filtered S stable. Without this extra hypothesis an explicitly checked orbit-cover relation may still prove forward coverage, but no quotient of the filtered set is inferred. Choose R⊆C and check
+### 4.7 Exact controls
 
-`∀p∈C, ∃r∈R, ∃g∈G, g•r=p`.
+Deleting (1,1) from the six triangle points violates C=S although all retained
+points are feasible. The four swap representatives do not cover under the
+trivial group. For x=1/2 the rational system is nonempty but its integer filter
+is empty. In zero coordinates B contains one empty function; contradictory
+constant rows can exclude it. An empty admissible family permits a nonempty
+candidate superset; distinct objects can share a key.
 
-FiniteLinearConstraintCertificates §2.3 yields
-`Adm F → ∃r∈R, ∃g∈G, g•r=key F`.
-This retains the orbit of every actual key. It does not say r itself is
-realized. To assert that, separately supply an action on X preserving Adm,
-the group law, and `key(g•F)=g•key F`. Applying g⁻¹ to F then realizes r.
-To obtain one representative per key orbit also check pairwise orbit
-inequivalence of distinct r∈R. To classify actual objects one still needs key
-injectivity or the appropriate equivalence version. A non-permutation action
-requires a separately proved adapter and is not silently covered by §2.3.
+A subgroup preserving P but not B does not give the restricted stable quotient.
+A subgroup preserving P but not a necessary Q does not preserve its filtered
+quotient. A row missing the outward error term may exclude an actual endpoint.
 
-An exact predicate Q on keys transfers from R to all actual keys only when
-`Q(g•p)↔Q(p)` is proved for the specified action. A non-invariant predicate
-must be checked on every relevant orbit element. Actual-object predicates do
-not descend to keys without an independent factorization or realization proof.
+*Needs:* §§2.2–2.3, 3.4, 4.4–4.5 and the explicit examples below.
 
-### 4.6 End-to-end theorem and proof route
+### 4.8 Direct dependencies
 
-Proposed interface `actual_key_mem_checked_candidates` takes the actual-key
-integrality/nonnegativity and analytic row proofs, exact equality proofs,
-complete dual endpoint certificates, and C=S checker acceptance. It concludes
-`∀F, Adm F → key F∈C` by outer inclusion → integer cast → box → filter → C.
+The actual-relative outer-row theorem in §3.4 part 1 feeds §4.2. Native rational
+witness soundness in §1.2 feeds §4.3. §§2.2 and 2.3 feed exact filter equality
+and orbit coverage. The actual carrier, integer key and pointwise error facts
+are hypotheses, not names of further suppliers. No reverse dependency from
+box enumeration to the global actual-relative error estimate is allowed.
 
-Proposed interface `actual_key_orbit_covered` additionally takes the specified
-finite action/preservation and accepted R⊆C/orbit coverage. It concludes
-`∀F, Adm F → ∃r∈R, ∃g∈G, g•r=key F`.
+*Needs:* §§1.1–1.2, 2.1–2.3, 3.4 and 4.1–4.6.
 
-These are short composition targets. Their proof obligations retain all actual
-function, coordinate, index, norm, tail and strict-contraction assumptions from
-the enclosure supplier. No generic Fourier/Neumann/enumeration theorem is rebuilt.
-
-### 4.7 Exact controls and dependency boundaries
-
-Use the existing triangle P: x,y≥0, x+y≤2, B=[0,2]^2. It has six integer
-points; deleting (1,1) while keeping every listed point feasible must fail C=S.
-For swap symmetry the four representatives (0,0),(0,1),(0,2),(1,1) cover;
-the same four fail for the trivial group. Require symmetry to preserve the
-actual chosen box, not just the rational inequalities.
-
-For x=1/2 the real and rational system is feasible but S is empty; this does
-not imply a real system is empty. For a single nonnegative unbounded coordinate
-and no upper witness, no finite-coverage certificate is accepted. With zero
-coordinates B contains the unique empty function and all constant rows must
-still be checked. Contradictory constant rows exclude it. No coordinates means
-there are no missing coordinate bounds, rather than zero candidate vectors.
-
-If no admissible objects exist, all forward key coverage statements hold
-vacuously even with a nonempty C. If two actual objects share a key, coverage
-still holds and injectivity fails. If the subgroup preserves P but not B,
-the restricted enumeration action is not the supplier's action. A false row
-without the outward uncertainty term can exclude an actual endpoint.
-
-DAG: actual carrier + fixed key + independently proved admissibility facts +
-pointwise analytic enclosure → rational outer rows; outer rows + supplied dual
-witnesses → complete integer endpoints; endpoints + exact finite traversal →
-C=S; C=S + finite action/preservation + orbit check → R coverage.
-The analytic row proof has no reverse dependence on the parameter box. The
-key uniqueness/existence branches remain independent of finite enumeration.
-
-### 4.8 Suppliers, source qualification and remaining obligations
-
-- FiniteLinearConstraintCertificates §§1.1–1.2,2.1–2.3,3.3: exact row/witness
-  validators, integer box/filter and finite permutation orbit coverage,
-  pointwise real/complex outward inequality. These remain their existing owner.
-- CertifiedModularFunctionComputation §§1.1–3.5 and CertifiedFourierApproximation:
-  conditional full-series coefficient estimates, actual matrix entry enclosures,
-  chosen minor inverse bounds and κ<1. They supply analytic hypotheses only
-  after actual scaled-key coordinate transport and rational outward rounding.
-- VectorValuedModularFunctions §3.2: optional augmented-principal uniqueness
-  under its stated unitary weight-zero setting. ModularRepresentationCertificates
-  supplies exact fixed representation/basis contracts; no second presentation
-  or central or unitarity assumption is inferred here.
-- PrincipalPartsOfVectorValuedModularForms: exponent-gauge principal maps and
-  conditional reconstruction have distinct exact hypotheses; no trace-only
-  bijectivity or automatic realization enters this theorem.
-
-This composition consumes the named supplier contracts and makes
-no additional primary-paper theorem claim. Public mathematical references
-remain those precisely qualified in these supplier roadmaps. The independent
-derived composition and checker contract above need only their supplied
-statements and finite logic/order.
-
-Implementation requires an exact actual-object key/index definition and its
-independent integrality/nonnegativity proof, the uniform actual-form enclosure
-adapter, every coordinate's accepted finite bound, complete checker input
-validation, and the specified symmetry/preservation proofs. These are explicit
-inputs/implementation targets, not requests to infer them from computation.
-
-
-## Exact examples and rejection controls
+## Exact examples and controls
 
 For `P = {(x,y) | -x ≤ 0, -y ≤ 0, x+y ≤ 2}` over `ℚ`, the upper witness for
 `x` has multipliers `(0,1,1)`, giving `-y+(x+y)=x` and bound `2`. For `y`, use
@@ -618,106 +525,97 @@ multiplier `-1`. A validator requiring `μ ≥ 0` would wrongly reject it. For
 `-1`, certifying rational infeasibility. For `x = 1/2`, integer enumeration
 can be empty although the rational feasible set is not.
 
-Required controls: alter a coefficient identity or bound and reject; supply a
-negative inequality multiplier and reject; omit `(1,1)` from the triangle's
-candidate list and reject completeness; supply only the identity permutation
-but the four swap representatives and reject orbit coverage; omit one
-coordinate bound and return incomplete; submit malformed rational data and
-reject decoding. Reordering rows with their coefficients must preserve results.
-An empty-row one-dimensional system is unbounded and cannot pass finite
-coverage; the zero-dimensional empty-row system has one solution. Unknown,
-unbounded, incomplete, interrupted and tampered results never manufacture an
-accepted proof. Each control tests the stated validation boundary, not the
-correctness of a certificate generator.
+A negative inequality multiplier violates the upper-witness predicate; an
+unrestricted negative equality multiplier is valid. Reindexing rows with their
+coefficients preserves all predicates. An empty-row one-dimensional system has
+no finite upper bound; the zero-dimensional empty-row system has one solution.
+Every completeness conclusion requires the full stated hypotheses.
 
 For residual control, on `0 ≤ x ≤ 2`, let `q=1`, `v=1`, `ε=1/10`, `δ=0`.
 Every inequality `a*x ≤ 1` with `|a-1| ≤ 1/10` implies `x ≤ 6/5`. The inward
 replacement `x ≤ 1` is invalid: `a=9/10`, `x=10/9` satisfies the original.
 
-## Dependency DAG and implementation files
+## Dependency DAG
 
-Planned code belongs under
-`TauCeti/Optimization/FiniteLinearConstraintCertificates/`:
-
-| Module | Targets | Direct predecessors |
-| --- | --- | --- |
-| `Basic.lean` | finite system, exact identity/feasibility checks | Mathlib rational arithmetic, matrix sums |
-| `Witness.lean` | upper/lower/infeasible witness soundness; casts | `Basic` |
-| `Bounds.lean` | checked coordinate bounds, integer endpoint transport | `Witness`, Mathlib interval/order API |
-| `Enumeration.lean` | box membership, exact candidate-set equality | `Bounds`, Mathlib finite products/filter |
-| `OrbitCoverage.lean` | coverage and invariant-predicate transport | `Enumeration`, finite permutation actions |
-| `OuterInequalities.lean` | finite residual estimate and inclusion | `Basic`, ordered-field absolute-value bounds |
-| `AffineUncertainty.lean` | global nonnegative-parameter outer rows, real-part transport and supplied coordinate-bound transport | `Basic`, `Witness`, finite absolute-value/norm and nonnegative-sum inequalities |
-| `ActualOuter.lean` | §3.4 actual-object relative error → rational outer inclusion without realization at every p | `Basic`, `Witness`, supplied uniform actual-object inequalities |
-| `RecessionWitness.lean` | §3.4 feasible base and exact homogeneous direction → outer unboundedness, not actual-family infinitude | `Basic`, finite matrix/order arithmetic |
-| `ActualKeyCoverage.lean` | Layer 4 actual integer key → checked box/filter/orbit representative; optional proved necessary key predicates | `ActualOuter`, `Bounds`, `Enumeration`, `OrbitCoverage` |
-
-`OuterInequalities` has no dependency on enumeration or witness existence.
-A caller may feed its proved rational relaxation into `Witness → Bounds →
-Enumeration`. There is no reverse edge. The present DAG's soundness targets
-use finite algebra alone; witness existence remains with existing suppliers.
-
-The §3.3 branch establishes global outer rows using `Basic` and its explicit
-global error inputs, then uses the independent `Witness` theorem to transport
-coordinate bounds. `AffineUncertainty` never depends on `Bounds`, enumeration,
-or §3.1's bounded-domain residual estimate. Its proved bounds may subsequently
-be passed to the existing `Bounds` and `Enumeration` consumers. This direction
-avoids deriving an error estimate from the very box it is meant to justify.
-
-
-`ActualOuter` has no edge from `Bounds`, `Enumeration` or survivor existence. Its certified outer rows feed the existing bound/filter consumers. `RecessionWitness` is an alternative supplied certificate outcome; it is not a prerequisite for coordinate bounds. `ActualKeyCoverage` only composes forward inclusions. Realization and key-injectivity remain separate suppliers.
+Finite rational evaluation → validator equivalences → native witness transport
+→ complete coordinate bounds → integer box/filter equality → orbit coverage.
+Finite residual estimates (§3.1) need an independent initial bounded domain.
+Global affine rows (§3.3) and actual-relative rows (§3.4) instead need their
+explicit uniform error hypotheses and have no dependency on box bounds.
+Their output feeds the native bound and finite-filter consumers. Recession
+witnesses are a separate implication using a feasible base point, not a
+prerequisite for finite bounds. Actual-key coverage composes only forward
+inclusions; realization and key injectivity are independent conclusions.
 
 ## Scope and ownership
 
-The existing main roadmap
-[TensorProductCombinatorics §1.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/0f321cb99e1ba9d81ee836ffa1f1e3981d5735b0/TauCetiRoadmap/TensorProductCombinatorics/README.md)
-owns finite rational-polyhedron adapters, Fourier–Motzkin/equality elimination,
-rational feasible witnesses, denominator clearing and the Farkas certificate
-with unrestricted equality multipliers. Its §1.5 owns the specialized bounded
-vector-partition fibre enumeration. We consume those mathematical interfaces;
-we own a checker for supplied data and generic finite-box/orbit coverage.
-[ConvexAnalysisAndDuality §§1.4, 5.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/0f321cb99e1ba9d81ee836ffa1f1e3981d5735b0/TauCetiRoadmap/ConvexAnalysisAndDuality/README.md)
-owns Farkas' lemma and linear-programming duality. We neither reprove their
-existence/completeness theorems nor require strong duality for witness soundness.
+[TensorProductCombinatorics §1.3](../TensorProductCombinatorics/README.md)
+plans finite rational-polyhedron interfaces and unrestricted equality-multiplier
+Farkas theory; §1.5 owns specialized vector-partition fibres.
+[ConvexAnalysisAndDuality §§1.4,5.3](../ConvexAnalysisAndDuality/README.md)
+plans general alternatives/duality. Native Farkas declarations already supply
+the witness statements used here. This roadmap owns validator equivalences,
+finite-box/filter/orbit coverage and actual-relative forward transport.
 
-[IntegerPolyhedraAndTotalUnimodularity](https://github.com/TauCetiProject/TauCetiRoadmap/blob/0f321cb99e1ba9d81ee836ffa1f1e3981d5735b0/TauCetiRoadmap/IntegerPolyhedraAndTotalUnimodularity/README.md)
-owns integral vertices and total unimodularity; no such hypothesis is needed
-here. The open IntegerHullsAndChvatalGomoryCuts PR #4685 owns integer Farkas,
-integer hulls, cuts and TDI; ParetoEfficiencyAndScalarization #4756 consumes
-Farkas for scalarization. Neither is a dependency or an implementation target
-here. The checker does not infer integer infeasibility from real infeasibility's
-converse: an integer-empty system can have rational solutions.
+[IntegerPolyhedraAndTotalUnimodularity](../IntegerPolyhedraAndTotalUnimodularity/README.md)
+owns integral vertices and total unimodularity; no such hypotheses are used here.
+IntegerHullsAndChvatalGomoryCuts owns integer hulls/cuts/TDI and
+ParetoEfficiencyAndScalarization owns scalarization. They are scope boundaries,
+not direct dependencies. Rational feasibility and integer feasibility differ.
 
 ## Exact supplier contracts
 
+### From Tau Ceti
+
+`TauCeti/Geometry/Convex/Cone/Farkas.lean`, namespace Matrix:
+
+- `vecMul_add_vecMul_dotProduct_le`: supplied-witness soundness over an ordered
+  semiring, finite coordinates and rows, λ≥0, actual inequalities and equalities;
+  equality multipliers are arbitrary. It also applies after casting data to ℝ.
+- `not_exists_mulVec_le_and_mulVec_eq_iff`: over a linearly ordered field,
+  infeasibility iff a nonnegative inequality multiplier and unrestricted equality
+  multiplier give zero combined coefficients and strictly negative value.
+- `forall_dotProduct_le_iff_exists_vecMul_add_vecMul_eq`: upper-witness existence
+  over a linearly ordered field **with a nonempty solution set**.
+- `exists_mulVec_le_and_mulVec_eq_map_iff`: feasibility transfer along a monotone
+  ring homomorphism from a linearly ordered field into a nontrivial ordered
+  semiring; rational–real feasibility is an instance.
+
+These are library suppliers, not new generic theorem targets.
+
 ### From Mathlib
 
-Use finite rational dot-product algebra from `LinearAlgebra/Matrix/DotProduct.lean`, matrix-vector evaluation through Mathlib matrix imports, dependent finite products from `Data/Finset/Pi.lean`, and permutation actions from `Algebra/Group/Action/Defs.lean`. Integer interval membership and rational-to-real order preservation provide the finite-box and cast adapters.
+`Data/Matrix/Mul.lean` defines dotProduct, mulVec and vecMul;
+`LinearAlgebra/Matrix/DotProduct.lean` supplies further dot-product lemmas.
+`Data/Fintype/Pi.lean` defines `Fintype.piFinset` and its coordinatewise
+membership theorem; `Data/Int/Interval.lean` provides finite integer intervals.
+`Algebra/Group/Action/Basic.lean` defines `arrowAction`, with a local instance
+there. Explicit permutation formulas in the acceptance statements avoid assuming
+that action is globally installed. Finite rational order/equality, casts,
+finite filters and subgroup inverses supply the remaining algebra.
 
-### From other roadmaps
+## Downstream instances
 
-TensorProductCombinatorics §1.3 supplies the finite rational-polyhedron and unrestricted equality-multiplier Farkas statements; ConvexAnalysisAndDuality §§1.4, 5.3 supplies general alternatives and duality. The supplied-witness soundness proofs here use finite algebra and do not require their existence statements.
+The generic actual-object theorem takes its error and key facts as hypotheses.
+Roadmaps whose results can instantiate those hypotheses include
+CertifiedModularFunctionComputation §§1.1–3.5 (actual-form affine enclosures),
+CertifiedFourierApproximation (coefficient bounds), VectorValuedModularFunctions
+§3.2 (weight-zero unitary key uniqueness), ModularRepresentationCertificates
+(fixed representation/basis contracts), and PrincipalPartsOfVectorValuedModularForms
+(exponent-dependent principal parts and conditional reconstruction).
+These are downstream instance references, not prerequisites of the finite theorem.
+Their own analytic, coordinate, central, weight and exponent assumptions must
+hold when an instance is supplied. Candidate coverage does not prove realization
+of each retained key or distinguish actual objects sharing one key.
 
 ## References
 
-- Stephen Boyd and Lieven Vandenberghe, *Convex Optimization* (2004), public
-  author-hosted book: <https://web.stanford.edu/~boyd/cvxbook/>. Bibliographic
-  background on duality; only the public author page was read for this citation.
-  The target is fully derived by the elementary finite-sum argument in §1.2;
-  no theorem locator or strong-duality result from this book is used.
-- Volker Kaibel, *Basic Polyhedral Theory*, arXiv:1001.2161,
-  <https://arxiv.org/abs/1001.2161>. Theorem 1(i), read in the
-  [public full-text rendering](https://ar5iv.labs.arxiv.org/html/1001.2161),
-  states the alternative for `Ax ≤ b`: either feasibility or a nonnegative
-  multiplier with `λᵀA = 0` and `λᵀb < 0`, but not both. We use its obstruction
-  convention; the checker soundness proof above is elementary. Equality
-  multipliers are handled by the exact `μE` identity; existence remains with
-  the existing main supplier. Kaibel is a public survey, and the article
-  attributes the classical alternative to Farkas and Minkowski.
-- The main roadmap supplier statements linked above are the checked ownership
-  source. Generic theory and specialized vector-partition counting stay with
-  their existing owners.
-
-Scope selected by Jin-Cheng Guu (@jcguu95), extending the original Sol 6.1-assisted roadmap work. Codex assistance supported drafting and source review; the mathematical sources are the public texts above.
-
-The actual-object branch consumes uniform affine bounds from CertifiedModularFunctionComputation §3.5 when that source is used; the existing rational checker core does not depend on analytic reconstruction. Complete candidate coverage precedes survivor existence. Exact image equality additionally needs an actual admissible realization of every retained key, and distinguishing actual objects additionally needs the applicable key-injectivity or equivalence theorem.
+- Volker Kaibel, *Basic Polyhedral Theory*, [arXiv:1001.2161](https://arxiv.org/abs/1001.2161),
+  Theorem 1(i): feasibility or a nonnegative multiplier with λᵀA=0 and λᵀb<0,
+  but not both. This is public survey background for the obstruction convention;
+  exact equality-row and ordered-field variants are the native suppliers above.
+- Stephen Boyd and Lieven Vandenberghe, *Convex Optimization* (2004),
+  [public author-hosted book](https://web.stanford.edu/~boyd/cvxbook/), background
+  on convex duality. No theorem from this book is a dependency of finite coverage.
+- Finite-box, filter and orbit conclusions follow by the finite membership and
+  native witness proof routes specified above, using elementary finite algebra.
