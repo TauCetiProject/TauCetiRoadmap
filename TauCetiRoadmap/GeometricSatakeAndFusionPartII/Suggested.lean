@@ -9,11 +9,16 @@ The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. 
 roadmap's headline theorems against the pinned Mathlib and Tau Ceti whenever every carrier in a
 statement exists at the pins or is a simple definition on native objects. None of the headline
 theorems is statable at the pins, so this file declares nothing. Mathlib and Tau Ceti carry no
-affine Grassmannian or affine flag variety, no loop group, no parahoric group scheme, no
-Schubert variety, no lattice-chain incidence subscheme of a product of Grassmannians, no v-sheaf
-or kimberlite, and no nearby-cycle functor at the pins; every headline below mentions at least
-one of them. Tau Ceti's `Module.Grassmannian.scheme` represents the Grassmannian of a module over
-an affine base; the incidence models are closed subschemes of finite products of these schemes.
+affine Grassmannian or affine flag variety as an ind-scheme, no Witt-vector or twisted loop group,
+no parahoric group scheme, no Schubert variety, no lattice-chain incidence subscheme of a product
+of Grassmannians, no v-sheaf or kimberlite, and no nearby-cycle functor at the pins; every
+headline below mentions at least one of them. Tau Ceti's loop groups are the equal-characteristic
+ones of an affine group over a ring (`TauCeti.HopfAlgebra.loopGroup`,
+`TauCeti.HopfAlgebra.positiveLoopGroup`, their polynomial versions and the ind-affine presentation
+by pole-bounded pieces), with presheaves of left cosets (`TauCeti.CategoryTheory.cosetPresheaf`)
+and no representability of these quotients. Tau Ceti's
+`Module.Grassmannian.scheme` represents the Grassmannian of a module over an affine base; the
+incidence models are closed subschemes of finite products of these schemes.
 
 The headline theorems and the carriers each lacks:
 
