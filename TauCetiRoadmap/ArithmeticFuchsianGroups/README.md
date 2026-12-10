@@ -827,6 +827,24 @@ normalizer `N_B⁺(O)` is a subgroup of `B^×₊/k^×`, and the restriction to i
 homomorphism `B^×₊/k^× → PSL₂(ℝ)` above is the map by which §1.2 sends it into `PSL₂(ℝ)`. No
 statement of this section uses §1.2.
 
+*Needs:* Mathlib `Matrix.GLPos`, `UpperHalfPlane.glAction`, `UpperHalfPlane.J`,
+`FaithfulSMul PGL(2, ℝ) ℍ`, `SMulInvariantMeasure (GL (Fin 2) ℝ) ℍ volume`,
+`Matrix.ProjectiveSpecialLinearGroup.toPGL`, `Matrix.ProjectiveSpecialLinearGroup.toPGL_injective`,
+`Algebra.norm_eq_prod_embeddings`, `NumberField.IsTotallyReal`, `MeasureTheory.IsFundamentalDomain`,
+`MeasureTheory.covolume`, `MeasureTheory.IsFundamentalDomain.covolume_eq_volume`; Tau Ceti
+`TauCeti.RealSplitting`, `TauCeti.RealSplitting.realAlgEquiv`,
+`TauCeti.RealSplitting.realAlgEquiv_map`, `TauCeti.RealSplitting.splitting_injective`,
+`TauCeti.RealSplitting.det_splitting`, `TauCeti.RealSplitting.place_a_pos_or_place_b_pos`,
+`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`, `TauCeti.RealSplitting.conj_splitting_eq_iff`,
+`QuaternionAlgebra.normForm`, `QuaternionAlgebra.isUnit_iff_normForm_isUnit`,
+`QuaternionAlgebra.posDef_normForm_of_neg`,
+`QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`, `TauCeti.QuaternionAlgebra.map`,
+`TauCeti.QuaternionAlgebra.map_star`, `TauCeti.QuaternionAlgebra.normForm_map`,
+`Matrix.adjugate_fin_two_eq_trace_smul_one_sub`, `NumberField.IsTotallyPositive`,
+`Matrix.GLPos.toPSL`, `Matrix.GLPos.toPGL_toPSL`, `Matrix.GLPos.toPSL_smul`,
+`UpperHalfPlane.instMulActionPSL2`, `IsIsometricSMul (GL (Fin 2) ℝ) ℍ`,
+`TauCeti.UpperHalfPlane.pslConjJ`, `TauCeti.UpperHalfPlane.J_smul_smul`.
+
 **Checks.**
 
 - Over `ℚ` with `(a,b) = (1,1)` and §1.1's `S₁` (`i ↦ diag(1, −1)`, `j ↦ (0 1; 1 0)`): `S₁(i)` has
@@ -845,24 +863,6 @@ statement of this section uses §1.2.
   `S₃(x) = diag(−1, 1) S₁(x) diag(−1, 1)` sends `j` to `(0 −1; −1 0)`, and `toPSL₃ = θ ∘ toPSL₁`
   (`u′ = 1`); no rescaling of `u = diag(−1, 1)` has positive determinant. For the order mapped to
   `M₂(ℤ)` by `S₁`, `θ` preserves the image of `SL₂(ℤ)`, so both splittings give the same `Γ(O)`.
-
-*Needs:* Mathlib `Matrix.GLPos`, `UpperHalfPlane.glAction`, `UpperHalfPlane.J`,
-`FaithfulSMul PGL(2, ℝ) ℍ`, `SMulInvariantMeasure (GL (Fin 2) ℝ) ℍ volume`,
-`Matrix.ProjectiveSpecialLinearGroup.toPGL`, `Matrix.ProjectiveSpecialLinearGroup.toPGL_injective`,
-`Algebra.norm_eq_prod_embeddings`, `NumberField.IsTotallyReal`, `MeasureTheory.IsFundamentalDomain`,
-`MeasureTheory.covolume`, `MeasureTheory.IsFundamentalDomain.covolume_eq_volume`; Tau Ceti
-`TauCeti.RealSplitting`, `TauCeti.RealSplitting.realAlgEquiv`,
-`TauCeti.RealSplitting.realAlgEquiv_map`, `TauCeti.RealSplitting.splitting_injective`,
-`TauCeti.RealSplitting.det_splitting`, `TauCeti.RealSplitting.place_a_pos_or_place_b_pos`,
-`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`, `TauCeti.RealSplitting.conj_splitting_eq_iff`,
-`QuaternionAlgebra.normForm`, `QuaternionAlgebra.isUnit_iff_normForm_isUnit`,
-`QuaternionAlgebra.posDef_normForm_of_neg`,
-`QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`, `TauCeti.QuaternionAlgebra.map`,
-`TauCeti.QuaternionAlgebra.map_star`, `TauCeti.QuaternionAlgebra.normForm_map`,
-`Matrix.adjugate_fin_two_eq_trace_smul_one_sub`, `NumberField.IsTotallyPositive`,
-`Matrix.GLPos.toPSL`, `Matrix.GLPos.toPGL_toPSL`, `Matrix.GLPos.toPSL_smul`,
-`UpperHalfPlane.instMulActionPSL2`, `IsIsometricSMul (GL (Fin 2) ℝ) ℍ`,
-`TauCeti.UpperHalfPlane.pslConjJ`, `TauCeti.UpperHalfPlane.J_smul_smul`.
 
 ### 1.9 Positive units of orders, stabilizers and neat subgroups
 
@@ -908,15 +908,15 @@ of finite sums of products `cy` with `c ∈ 𝔫` and `y ∈ O`, a two-sided ide
   `TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul`, every discrete subgroup of `PSL₂(ℝ)`
   acting properly discontinuously on `ℍ` by an instance of Tau Ceti) and cyclic (Tau Ceti's
   `Subgroup.instIsCyclicStabilizer`). For `Γ ≤ O^×₊`, `Γ ∩ k^× ≤ 𝓞_k^×`.
-- Neat subgroups: call `Γ ≤ B^×` neat, `IsNeat S Γ`, when for every `g ∈ Γ` the matrix
-  `A = S(g)`, acting on `ℂ²`, is neat in the sense of Tau Ceti's
-  `LinearMap.GeneralLinearGroup.IsNeat`, that is,
+- Neat subgroups: for `g ∈ B^×`, `S(g)` is neat if the matrix `A = S(g)`, acting on `ℂ²`,
+  satisfies Tau Ceti's `LinearMap.GeneralLinearGroup.IsNeat`, that is,
   `IsNeat (Matrix.GeneralLinearGroup.toLin (Matrix.GeneralLinearGroup.map (algebraMap ℝ ℂ) A))`:
   the eigenvalues of `S(g)` in `ℂ` generate a torsion-free subgroup of `ℂ^×`. By §1.8 these
   eigenvalues are the complex roots of `X² − place(trd g) X + place(Nrd g)`, so the condition
   depends on `place` only.
-  `free_of_isNeat`: if `Γ ≤ B^×₊` is neat and `toPSL(Γ)` is discrete, in particular if `Γ ≤ O^×₊`
-  is neat, then `Γ_z = Γ ∩ k^×` for every `z ∈ ℍ`, so `toPSL(Γ)` acts freely on `ℍ`. Route: for
+  `free_of_isNeat`: if `Γ ≤ B^×₊`, `toPSL(Γ)` is discrete and `S(g)` is neat for every `g ∈ Γ`,
+  in particular if `Γ ≤ O^×₊` and `S(g)` is neat for every `g ∈ Γ`, then `Γ_z = Γ ∩ k^×` for
+  every `z ∈ ℍ`, so `toPSL(Γ)` acts freely on `ℍ`. Route: for
   `g ∈ Γ_z` the stabilizer statement gives `m ≥ 1` with `g^m ∈ k^×`. If `g ∉ k`, `toPSL(g)` is a
   nontrivial element of `PSL₂(ℝ)` fixing `z`, so `S(g)/√(det S(g))` is conjugate in `SL₂(ℝ)` to a
   rotation `(cos φ  −sin φ; sin φ  cos φ)` with `φ ∉ πℤ`, and the eigenvalues `μ, μ̄` of `S(g)` are
@@ -925,7 +925,8 @@ of finite sums of products `cy` with `c ∈ 𝔫` and `y ∈ O`, a two-sided ide
 - Congruence subgroups: for a nonzero ideal `𝔫` of `𝓞_k` let
   `O¹(𝔫) = {g ∈ O¹ : g − 1 ∈ 𝔫O}`, the kernel of reduction `O¹ → (O/𝔫O)^×`; it has finite index
   in `O¹`, so `toPSL(O¹(𝔫))` is a lattice of finite index in `Γ(O)`. `isNeat_normOneCongruence`:
-  if `N𝔫 > 2^n`, then `O¹(𝔫)` is neat, so `toPSL(O¹(𝔫))` acts freely on `ℍ` (`free_of_isNeat`).
+  if `N𝔫 > 2^n`, then `S(g)` is neat for every `g ∈ O¹(𝔫)`, so `toPSL(O¹(𝔫))` acts freely on `ℍ`
+  (`free_of_isNeat`).
   This covers every `𝔫 ⊆ ℓ𝓞_k` with `ℓ ≥ 3` an integer, as then `N(ℓ𝓞_k) = ℓ^n > 2^n` divides
   `N𝔫`. `isMulTorsionFree_toPSL_normOneCongruence`: if `N𝔫 ≥ 2^n`, then `toPSL(O¹(𝔫))` is
   torsion-free (Mathlib's `IsMulTorsionFree`), so it acts freely on `ℍ`, its point stabilizers
@@ -949,41 +950,6 @@ of finite sums of products `cy` with `c ∈ 𝔫` and `y ∈ O`, a two-sided ide
   torsion-free image in `PSL(2, 𝓞_K)` when `2^[K:ℚ] ≤ N(I)`), not for orders of quaternion
   algebras.
 
-**Checks.**
-
-- Over `ℚ` with `(a,b) = (1,1)`, §1.1's `S₁` and the order `O` mapped to `M₂(ℤ)`: `O^×` maps to
-  `GL₂(ℤ)` and `O^×₊ = O¹` to `SL₂(ℤ)`, since a positive determinant in `ℤ^× = {±1}` is `1`; so
-  `toPSL(O^×₊) = Γ(O)`, as the bound `[ℤ^×₊ : (ℤ^×)²] = 1 = 2⁰` requires. The stabilizer of `i` in
-  `SL₂(ℤ)` is `{±1, ±W}` with `W = (0 −1; 1 0)`; modulo `Γ ∩ ℚ^× = {±1}` it has order two, as in
-  FuchsianOrbifolds §0.2. `SL₂(ℤ)` is not neat: `−1` has eigenvalue `−1`, and `W` has eigenvalues
-  `±i`.
-- `Γ(3) = {g ∈ SL₂(ℤ) : g ≡ 1 mod 3}` is neat: for `g = 1 + 3Y`, `det g = 1 + 3 tr Y + 9 det Y = 1`
-  gives `tr g = 2 − 9 det Y ≡ 2 (mod 9)`. The eigenvalues `λ, λ⁻¹` generate `⟨λ⟩`, which has
-  torsion only if `λ ≠ 1` is a root of unity, and then `tr g = λ + λ⁻¹ ∈ {−2, −1, 0, 1}`, none of
-  which is `≡ 2 (mod 9)`. This is `isNeat_normOneCongruence` for the order mapped to `M₂(ℤ)` and
-  `𝔫 = 3ℤ` (`N𝔫 = 3 > 2¹`), whose `O¹(3ℤ)` maps onto `Γ(3)`; so the image of `Γ(3)` acts freely.
-- The strict inequality cannot be weakened for neatness: for every order, `−1 ∈ O¹(2𝓞_k)`, as
-  `−1 − 1 = −2 ∈ 2O`, and `S(−1) = −1` has the eigenvalue `−1`, while `N(2𝓞_k) = 2^n`. In the
-  route, `g = −1` gives `2 − trd g = 4`, all of whose conjugates are the endpoint `4`, and
-  `N_(k/ℚ)(4) = 4^n = (N(2𝓞_k))²`. The weak inequality covers `2𝓞_k`, where `toPSL(−1) = 1`. For
-  `k = ℚ` the two conditions on `𝔫 = mℤ`, `m ≥ 1`, are `m ≥ 3` and `m ≥ 2`; for the order mapped
-  to `M₂(ℤ)`, `toPSL(O¹(2ℤ))` is the image of `Γ(2) = {g ∈ SL₂(ℤ) : g ≡ 1 mod 2}`, whose traces
-  are `2 − 4 det Y ≡ 2 (mod 4)` for `g = 1 + 2Y`, never in `{−1, 0, 1}`, so it has no torsion.
-- Over `ℚ(√2)`, where `2^n = 4`, `𝔫 = 2√2 𝓞_k = (√2)³` has `N𝔫 = |N_(k/ℚ)(2√2)| = 8 > 4`, so
-  `O¹(𝔫)` is neat for every order, although `𝔫` lies in no `ℓ𝓞_k` with `ℓ ≥ 3`: `2√2/ℓ ∈ 𝓞_k`
-  forces `ℓ | 2`. `2𝓞_k = (√2)²` has norm `4`, so `toPSL(O¹(2𝓞_k))` is torsion-free.
-- Neatness is not necessary for freeness: `Γ₁(4)` (lower-left entry divisible by `4`, diagonal
-  entries `≡ 1 mod 4`) contains `(−3 −1; 4 1)`, of trace `−2` with the double eigenvalue `−1`, so
-  it is not neat; yet every trace in `Γ₁(4)` is `≡ 2 (mod 4)`, never in `{−1, 0, 1}`, so no element
-  is elliptic and its image acts freely.
-- Discreteness cannot be dropped: in `B^×₊`, which `S₁` maps onto `GL₂(ℚ)⁺`, the element mapped to
-  `(3 −4; 4 3)` fixes `i`, and its eigenvalue ratio `(3 + 4i)/(3 − 4i) = (−7 + 24i)/25` is a root
-  of `X² + (14/25) X + 1`, not an algebraic integer and so not a root of unity: the stabilizer of
-  `i` in `B^×₊` is infinite modulo `ℚ^×`.
-- The unit bound: over `ℚ(√3)` the unit `2 + √3` is totally positive and not the square of a unit,
-  so `𝓞_k^×₊/(𝓞_k^×)²` has order `2 = 2^(n−1)`; over `ℚ(cos 2π/7)` every totally positive unit is
-  a square (§1.2), so `toPSL(O^×₊) = Γ(O)` for every order `O` over that field.
-
 *Needs:* for the integrality, norm-one, positive-unit, discreteness and congruence statements
 §1.8, and §1.1 for the lattice clauses of the discreteness and congruence statements; Mathlib
 `NumberField.IsTotallyReal`, `NumberField.RingOfIntegers`, `NumberField.Units.rank`,
@@ -1004,6 +970,43 @@ the stabilizer and neatness statements §1.8; Tau Ceti
 discrete `Γ ≤ PSL₂(ℝ)`, `Subgroup.instIsCyclicStabilizer`,
 `LinearMap.GeneralLinearGroup.IsNeat`; Mathlib `Matrix.GeneralLinearGroup.toLin`,
 `Matrix.GeneralLinearGroup.map`.
+
+**Checks.**
+
+- Over `ℚ` with `(a,b) = (1,1)`, §1.1's `S₁` and the order `O` mapped to `M₂(ℤ)`: `O^×` maps to
+  `GL₂(ℤ)` and `O^×₊ = O¹` to `SL₂(ℤ)`, since a positive determinant in `ℤ^× = {±1}` is `1`; so
+  `toPSL(O^×₊) = Γ(O)`, as the bound `[ℤ^×₊ : (ℤ^×)²] = 1 = 2⁰` requires. The stabilizer of `i` in
+  `SL₂(ℤ)` is `{±1, ±W}` with `W = (0 −1; 1 0)`; modulo `Γ ∩ ℚ^× = {±1}` it has order two, as in
+  FuchsianOrbifolds §0.2. Not every element of `SL₂(ℤ)` is neat: `−1` has eigenvalue `−1`, and `W`
+  has eigenvalues `±i`.
+- Every element of `Γ(3) = {g ∈ SL₂(ℤ) : g ≡ 1 mod 3}` is neat: for `g = 1 + 3Y`,
+  `det g = 1 + 3 tr Y + 9 det Y = 1`
+  gives `tr g = 2 − 9 det Y ≡ 2 (mod 9)`. The eigenvalues `λ, λ⁻¹` generate `⟨λ⟩`, which has
+  torsion only if `λ ≠ 1` is a root of unity, and then `tr g = λ + λ⁻¹ ∈ {−2, −1, 0, 1}`, none of
+  which is `≡ 2 (mod 9)`. This is `isNeat_normOneCongruence` for the order mapped to `M₂(ℤ)` and
+  `𝔫 = 3ℤ` (`N𝔫 = 3 > 2¹`), whose `O¹(3ℤ)` maps onto `Γ(3)`; so the image of `Γ(3)` acts freely.
+- The strict inequality cannot be weakened for neatness: for every order, `−1 ∈ O¹(2𝓞_k)`, as
+  `−1 − 1 = −2 ∈ 2O`, and `S(−1) = −1` has the eigenvalue `−1`, while `N(2𝓞_k) = 2^n`. In the
+  route, `g = −1` gives `2 − trd g = 4`, all of whose conjugates are the endpoint `4`, and
+  `N_(k/ℚ)(4) = 4^n = (N(2𝓞_k))²`. The weak inequality covers `2𝓞_k`, where `toPSL(−1) = 1`. For
+  `k = ℚ` the two conditions on `𝔫 = mℤ`, `m ≥ 1`, are `m ≥ 3` and `m ≥ 2`; for the order mapped
+  to `M₂(ℤ)`, `toPSL(O¹(2ℤ))` is the image of `Γ(2) = {g ∈ SL₂(ℤ) : g ≡ 1 mod 2}`, whose traces
+  are `2 − 4 det Y ≡ 2 (mod 4)` for `g = 1 + 2Y`, never in `{−1, 0, 1}`, so it has no torsion.
+- Over `ℚ(√2)`, where `2^n = 4`, `𝔫 = 2√2 𝓞_k = (√2)³` has `N𝔫 = |N_(k/ℚ)(2√2)| = 8 > 4`, so
+  `S(g)` is neat for every `g ∈ O¹(𝔫)` and every order, although `𝔫` lies in no `ℓ𝓞_k` with
+  `ℓ ≥ 3`: `2√2/ℓ ∈ 𝓞_k` forces `ℓ | 2`. `2𝓞_k = (√2)²` has norm `4`, so
+  `toPSL(O¹(2𝓞_k))` is torsion-free.
+- Neatness is not necessary for freeness: `Γ₁(4)` (lower-left entry divisible by `4`, diagonal
+  entries `≡ 1 mod 4`) contains `(−3 −1; 4 1)`, of trace `−2` with the double eigenvalue `−1`, so
+  it is not neat; yet every trace in `Γ₁(4)` is `≡ 2 (mod 4)`, never in `{−1, 0, 1}`, so no element
+  is elliptic and its image acts freely.
+- Discreteness cannot be dropped: in `B^×₊`, which `S₁` maps onto `GL₂(ℚ)⁺`, the element mapped to
+  `(3 −4; 4 3)` fixes `i`, and its eigenvalue ratio `(3 + 4i)/(3 − 4i) = (−7 + 24i)/25` is a root
+  of `X² + (14/25) X + 1`, not an algebraic integer and so not a root of unity: the stabilizer of
+  `i` in `B^×₊` is infinite modulo `ℚ^×`.
+- The unit bound: over `ℚ(√3)` the unit `2 + √3` is totally positive and not the square of a unit,
+  so `𝓞_k^×₊/(𝓞_k^×)²` has order `2 = 2^(n−1)`; over `ℚ(cos 2π/7)` every totally positive unit is
+  a square (§1.2), so `toPSL(O^×₊) = Γ(O)` for every order `O` over that field.
 
 ### Examples
 

@@ -1341,8 +1341,8 @@ Keep §2.8's notation.
   `ι(V_λ)` restricted to `K_∞`.
 
 *Needs:* §§0.1–0.3, 1.3, 2.1, 2.4, 2.5, 2.8; AdelicAlgebraicGroups §§3.4, 4.1, 4.6, 5.3;
-ArithmeticLocallySymmetricSpaces ALS.F.1, F.6, F.7; AutomorphicFormsOnReductiveGroups §7.4; Tau
-Ceti `TauCeti.compactCartanH`, `TauCeti.compactCartanX`, `TauCeti.compactCartanY`,
+ArithmeticLocallySymmetricSpaces §§ALS.F.1, ALS.F.6, ALS.F.7; AutomorphicFormsOnReductiveGroups §7.4;
+Tau Ceti `TauCeti.compactCartanH`, `TauCeti.compactCartanX`, `TauCeti.compactCartanY`,
 `TauCeti.lie_compactCartanH_compactCartanX`, `TauCeti.lie_compactCartanH_compactCartanY`,
 `TauCeti.lie_compactCartanX_compactCartanY`, `TauCeti.gl2RotationGenerator`,
 `TauCeti.compactCartanReflection`, `TauCeti.gl2Casimir`, `TauCeti.gl2Casimir_apply`,
@@ -1589,7 +1589,7 @@ exact dependence on the level, and the adjoint formula with the factor `|nrd η|
   is `T^E_{η⁻¹}⊗1` of §2.5.
 
 *Needs:* §§0.2, 0.3, 2.5, 2.8, 2.9, 3.1; AdelicAlgebraicGroups §5.3;
-ArithmeticLocallySymmetricSpaces ALS.3.1; Mathlib `MeasureTheory.IsFundamentalDomain`,
+ArithmeticLocallySymmetricSpaces §ALS.3.1; Mathlib `MeasureTheory.IsFundamentalDomain`,
 `MeasureTheory.IsFundamentalDomain.setIntegral_eq`, `MeasureTheory.Measure.pi`,
 `UpperHalfPlane.volume_def`, `UpperHalfPlane.petersson`, `UpperHalfPlane.petersson_slash`,
 `InnerProductSpace`, `LinearMap.adjoint`,
@@ -1634,7 +1634,7 @@ and the row bound is `|3|^m`.
 
 Layers 0–2; AutomorphicFormsOnReductiveGroups §7.4; CompactOperators §§0.1–0.3; Tau Ceti Hecke
 ring and `ContinuousLinearMap.IsRowCompact`.
-§3.5 also uses AdelicAlgebraicGroups §5.3; ArithmeticLocallySymmetricSpaces ALS.3.1; Mathlib
+§3.5 also uses AdelicAlgebraicGroups §5.3; ArithmeticLocallySymmetricSpaces §ALS.3.1; Mathlib
 `MeasureTheory.IsFundamentalDomain`, `MeasureTheory.Measure.pi`, `UpperHalfPlane.petersson`,
 `InnerProductSpace`, `LinearMap.adjoint` and the joint eigenspaces of commuting symmetric
 operators; Tau Ceti `MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`,

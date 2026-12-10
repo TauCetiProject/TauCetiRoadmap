@@ -1552,6 +1552,8 @@ For totally real F of degree g with different `𝔡`, a nonzero ordered invertib
 - Moduli: let T be an `𝔽_p`-scheme with a morphism `T→X_DP` and pulled-back HBAV `A_T`. An `𝒪_F`-linear closed immersion `β:𝔡⁻¹⊗μ_{p^m}→A_T[p^m]` exists only if T maps into `X^ord`, and β is then an isomorphism onto `A_T[p^m]^0`. At a geometric point the image of β is a multiplicative subgroup of order `p^{mg}`, so it lies in the multiplicative summand of R07.2.1, of order `p^{mf}` with f the p-rank; hence `f=g` and the point is ordinary. The composite of β with `A_T[p^m]→A_T[p^m]^et` vanishes on fibres, hence vanishes (R07.1.4 (iii)), and a closed immersion between finite locally free groups of the same rank is an isomorphism. Thus `Isom_{𝒪_F}(𝔡⁻¹⊗μ_{p^m},A[p^m]^0)` represents, on `𝔽_p`-schemes, c-polarized HBAVs with an `𝒪_F`-linear closed immersion `𝔡⁻¹⊗μ_{Np^m}→A[Np^m]`, whose restriction to `𝔡⁻¹⊗μ_N` is the tame level.
 - Tower and functoriality: `ψ↦ψ′` with `ψ′(x mod p^m)=[p]ψ(x)`, where `[p]:A^∨[p^{m+1}]^et→A^∨[p^m]^et`, defines `Ig_{m+1}→Ig_m`, equivariant for reduction `(𝒪_F/p^{m+1})^×→(𝒪_F/p^m)^×` and a torsor under its kernel; these maps compose. `Ig_m` commutes with base change along `X^ord`, and for `N|N′` with `N′` satisfying the same hypotheses, the forgetful map from level `μ_{N′}` to level `μ_N` pulls `Ig_m` back to `Ig_m`, equivariantly.
 
+*Needs:* §3.1; §3.7; §3.10; §3.12; §5.1; HilbertModularVarietiesAndShimuraCurves §§H2.2, H2.2b, H2.5, H2.6; AbelianSchemesAndArithmeticModuli §A3.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.4, R07.2.1, R07.2.2.
+
 **Checks.**
 
 - For `F=ℚ` and `c=ℤ`, `X_DP` is `Y_μ(N)` over `ℤ_(p)` (H2.2, first Check), `A^∨=A=E`, and `Ig_m` is the Igusa curve `Isom(ℤ/p^m,E[p^m]^et)` of level `p^m` over the ordinary locus, with group `(ℤ/p^m)^×`; for `m=1` it is the special fibre of the classical Igusa curve of 5.1's last Check.
@@ -1559,8 +1561,6 @@ For totally real F of degree g with different `𝔡`, a nonzero ordered invertib
 - `𝒪_F`-linearity is part of the definition: for F real quadratic, p inert and `m=1`, the fibres of `Ig_1` have `p²−1` points, whereas the torsor of all group isomorphisms `(ℤ/p)²≅A^∨[p]^et` has structure group `GL₂(𝔽_p)`, of order `(p²−1)(p²−p)`.
 
 Sources: [DR80], §4, p. 255, the étale local structure of the `p^m`-torsion of an ordinary HBAV in characteristic p; pp. 255–256, the covering of trivialisations of its connected part, with group `(𝒪_F/p^m)^×`.
-
-*Needs:* §3.1; §3.7; §3.10; §3.12; §5.1; `HilbertModularVarietiesAndShimuraCurves` H2.2; `HilbertModularVarietiesAndShimuraCurves` H2.2b; `HilbertModularVarietiesAndShimuraCurves` H2.5; `HilbertModularVarietiesAndShimuraCurves` H2.6; `AbelianSchemesAndArithmeticModuli` A3.5; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.4; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.2.1; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.2.2.
 
 ### 5.15 Monodromy and geometric irreducibility of the characteristic-p Hilbert Igusa tower
 
@@ -1574,6 +1574,8 @@ These statements include `p=2`. Primes dividing disc(F) are not covered: the irr
 
 *Proof route.* Let `M_N(c)` and `κ:M_N(c)⊗𝔽̄_p→X_DP⊗𝔽̄_p` be Deligne–Ribet's full-level moduli space and the comparison morphism of `HilbertModularVarietiesAndShimuraCurves` H2.10 (iii), surjective on `𝔽̄_p`-points, with the ordinary locus of `M_N(c)⊗𝔽̄_p` equal to `κ⁻¹(X^ord⊗𝔽̄_p)`; as `X^ord` is nonempty (H2.10 (ii)), so is that ordinary locus. On ordinary loci κ pulls `Isom_{𝒪_F}(𝔡⁻¹⊗μ_{p^m},A[p^m]^0)` back to Deligne–Ribet's covering (5.14, multiplicative form), which by (4.5) is connected over every connected component Z′ of the ordinary locus of `M_N(c)⊗𝔽̄_p`. If `Ig_m⊗𝔽̄_p` were the disjoint union of two nonempty open and closed parts, each would be finite étale over the connected `X^ord⊗𝔽̄_p`, hence surjective onto it, and their pullbacks would disconnect the covering over Z′. By `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace` and `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`, transported through `TauCeti.FiniteEtaleScheme.monodromyEquivalence`, connectedness of `Ig_m⊗𝔽̄_p` is transitivity of `π₁` on the fibre, that is, surjectivity of `ρ_m`; a connected finite étale cover of the smooth `X^ord⊗𝔽̄_p` is irreducible. The image of the profinite group `π₁` under ρ is closed and maps onto every `(𝒪_F/p^m)^×`, so ρ is surjective. The moduli form follows from 5.14 (Moduli and multiplicative form) and the second assertion.
 
+*Needs:* §5.14; HilbertModularVarietiesAndShimuraCurves §§H2.2, H2.5, H2.6, H2.10; Tau Ceti `TauCeti.FiniteEtaleScheme.fiber`, `TauCeti.FiniteEtaleScheme.monodromyEquivalence`, `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`; Mathlib `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`.
+
 **Checks.**
 
 - For `F=ℚ` and `c=ℤ`, where every `p∤N` is unramified, the ordinary locus of `Y_μ(N)⊗𝔽̄_p` is irreducible and every Igusa curve `Ig_m⊗𝔽̄_p` is irreducible, with monodromy all of `(ℤ/p^m)^×`; at `p=2`, `Ig_1=X^ord` and `Ig_2⊗𝔽̄_2` is an irreducible double cover.
@@ -1581,8 +1583,6 @@ These statements include `p=2`. Primes dividing disc(F) are not covered: the irr
 - For `F=ℚ(√5)` and `p=2`, which is inert, `(𝒪_F/2)^×=𝔽_4^×` is cyclic of order 3 and `(𝒪_F/4)^×` has order 12, so `Ig_1⊗𝔽̄_2` is an irreducible cyclic cubic cover and `ρ_2` is onto a group of order 12. If 2 splits completely in F, `(𝒪_F/2)^×` is trivial and the statement for `m=1` is empty, while `ρ_2` is onto `(𝒪_F/4)^×≅{±1}^g`.
 
 Sources: [DR80], §4, p. 255, the ordinary locus of the moduli space at full level N; pp. 255–256, the covering of trivialisations of the connected part of its `p^m`-torsion; (4.5) Theorem and its proof, pp. 256–258; (4.6) Corollary, p. 258, for the form of the last assertion.
-
-*Needs:* §5.14; `HilbertModularVarietiesAndShimuraCurves` H2.2; `HilbertModularVarietiesAndShimuraCurves` H2.5; `HilbertModularVarietiesAndShimuraCurves` H2.6; `HilbertModularVarietiesAndShimuraCurves` H2.10; `TauCeti.FiniteEtaleScheme.fiber`; `TauCeti.FiniteEtaleScheme.monodromyEquivalence`; `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`; `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`.
 
 ### Examples
 
@@ -1592,7 +1592,7 @@ Sources: [DR80], §4, p. 255, the ordinary locus of the moduli space at full lev
 
 ### Dependencies
 
-Layer 0 §§0.1, 0.2, 0.3, 0.5, 0.11, 0.13, 0.17, 0.22, 0.23 and 0.27; Layer 2 §§2.1, 2.2, 2.3 and 2.13; Layer 3 §§3.1, 3.7 and 3.9–3.12; Layer 4 §§4.1, 4.3 and 4.4. Suppliers: `ShimuraCompactifications` §§4.1, 6.4, 7.3, 7.16 and 7.19; `HilbertModularVarietiesAndShimuraCurves` H4; `AbelianSchemesAndArithmeticModuli` A2.2 and A2.6; AdicSpacesPartIII R2; `AdicEtaleGeometry` A1; `PerfectoidSpaces` P0; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`, `Module.Invertible`, `SheafOfModules.IsLocallyFree` and `SheafOfModules.Submodule`. Build 5.13 before 5.6 and 5.9 before 5.4: construct 5.3's lattice and local API first, and prove its independence clause only after 5.9. Sections 5.14–5.15 also use `HilbertModularVarietiesAndShimuraCurves` H2.2, H2.2b, H2.5, H2.6 and H2.10; `AbelianSchemesAndArithmeticModuli` A3.5; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.4, R07.2.1 and R07.2.2; Tau Ceti `TauCeti.FiniteEtaleScheme.fiber`, `TauCeti.FiniteEtaleScheme.monodromyEquivalence` and `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`; Mathlib `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`.
+Layer 0 §§0.1, 0.2, 0.3, 0.5, 0.11, 0.13, 0.17, 0.22, 0.23 and 0.27; Layer 2 §§2.1, 2.2, 2.3 and 2.13; Layer 3 §§3.1, 3.7 and 3.9–3.12; Layer 4 §§4.1, 4.3 and 4.4. Suppliers: `ShimuraCompactifications` §§4.1, 6.4, 7.3, 7.16 and 7.19; `HilbertModularVarietiesAndShimuraCurves` H4; `AbelianSchemesAndArithmeticModuli` A2.2 and A2.6; AdicSpacesPartIII R2; `AdicEtaleGeometry` A1; `PerfectoidSpaces` P0; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`, `Module.Invertible`, `SheafOfModules.IsLocallyFree` and `SheafOfModules.Submodule`. Build 5.13 before 5.6 and 5.9 before 5.4: construct 5.3's lattice and local API first, and prove its independence clause only after 5.9. §§5.14–5.15 also use HilbertModularVarietiesAndShimuraCurves §§H2.2, H2.2b, H2.5, H2.6 and H2.10; AbelianSchemesAndArithmeticModuli §A3.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.4, R07.2.1 and R07.2.2; Tau Ceti `TauCeti.FiniteEtaleScheme.fiber`, `TauCeti.FiniteEtaleScheme.monodromyEquivalence` and `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`; Mathlib `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`.
 
 ## Layer 6: Logarithmic adic sites before period sheaves
 
