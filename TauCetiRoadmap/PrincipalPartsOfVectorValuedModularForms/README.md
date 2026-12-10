@@ -860,6 +860,61 @@ It does not supply a general noncongruence finite cokernel, obstruction
 completeness, chosen bijective exponent or free ℂ[J] basis. Those targets and
 their source limitations remain independent.
 
+**Finite original-gauge comparison.**
+
+The same key can be computed from exact finite original-gauge data. Put
+L_i=nλ_i∈ℤ, U_i=floor((B−mn−L_i)/n), and
+Δ^m=q^m Σ_(v≥0)D_m(v)q^v, with D_m(0)=1. For 0≤j≤B, the scalar q_n
+coefficient of Δ^m F_i is zero if j−mn−L_i is not divisible by n. Otherwise
+set t=(j−mn−L_i)/n and use the finite convolution
+
+`coeff_(q_n,j)(Δ^m F_i)=Σ_(−N_i≤u≤t) a_i(u)D_m(t−u)`.
+
+The fixed clearing bound makes every scalar F_i coefficient below −mn zero;
+thus this is exactly the original Laurent comparison interval [−mn,B−mn]
+from VectorValuedModularFunctions §4.2. For each i, only original gauge indices
+−N_i≤u≤U_i are needed. Empty intervals and negative upper bounds stay in ℤ;
+there is no conversion of a negative cutoff to zero. On the actual W_N,
+equality of this direct finite gauge key is equivalent to equality of actual
+functions, through the cleared native Sturm key and exact coefficient maps.
+It does not assert that arbitrary coefficient keys have actual preimages.
+
+**Exact basis/gauge transport.**
+
+In this congruence specialization, for an invertible constant C, transport F'=CF and ρ'=CρC⁻¹. In specified
+diagonal translation bases, C_ji≠0 requires equal translation eigenvalues;
+compatible λ,λ' give exact integers b_ji=λ_i−λ'_j. The coefficient identity is
+
+`a'_j(ℓ)=Σ_(C_ji≠0) C_ji a_i(ℓ−b_ji)`.
+
+The transformed lower bound is L'_j=min_(C_ji≠0)(b_ji−N_i), which can be
+positive. Retain those positive-index zero conditions. The inverse identity is
+`a_i(ℓ)=Σ_((C⁻¹)_ij≠0) (C⁻¹)_ij a'_j(ℓ+b_ji)`; its integer b_ji is proved
+on that inverse support too. Zero matrix entries across distinct phases do
+not justify indexing an integer coefficient array at a noninteger shift.
+The exact transported bounded space imposes the original cutoffs after C⁻¹.
+The space defined only by the derived rowwise lower bounds L'_j can be larger,
+but the same m clears that entire space: m+λ'_j+L'_j is the minimum of
+m+λ_i−N_i over the corresponding nonzero row entries, and is nonnegative.
+Clipping a positive L'_j to zero gives a still larger space and can require
+larger m. Neither enlargement replaces the original family without an exact
+no-loss statement. On the exact image Δ^m F'=C(Δ^m F), so the same-period
+finite scalar key transports by C. Arbitrary C does not preserve an integral
+lattice, reality, nonnegativity or additional allowed predicates; these
+remain explicit pullbacks.
+
+For trivial rank-two ρ,k=0, old λ=(0,0),N=(0,1), C=[[1,1],[0,1]] and
+λ'=(-2,0), use coordinates 0,1. The derived lower bounds are (1,−1).
+Inside the further clipped bounds (0,−1), the exact image requires both
+`a'_0(0)=0` and `a'_0(1)=a'_1(−1)`. The first excludes (J²,0); the second
+excludes (J,0), even though it satisfies that first zero condition. The
+allowed old (0,J) maps to (J,J) and satisfies both. Original m=1 clears the
+derived lower-bound space and exact image, but fails to clear ΔJ² in the
+further clipped space. The zero compatible space has only its zero function
+and empty keys; zero components impose no leading-root condition. Changing
+representation basis is not automatically a permitted raw modular-data
+relabeling or an allowed arithmetic equivalence.
+
 **Controls.** For trivial ρ, n=1, k=0, λ=0, N=0 and m=1, F=1 gives h=Δ
 and B=1: degree zero alone misses F, while the included degree-one coefficient
 is 1. For n=1 or 2, Γ(n) contains −I; the kernel clause and odd k force the
@@ -906,7 +961,7 @@ planned files, not existing modules:
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
 | `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
-| `BoundedCongruence.lean` | §4.4 actual congruence-space fixed-m Sturm key, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
+| `BoundedCongruence.lean` | §4.4 fixed-m Sturm/gauge keys, exact basis/cutoff transport, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
 | `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel or `BoundedCongruence` specialized kernel, `Basic`, finite-dimensional submodule algebra |
 | `AugmentedCoordinates.lean` | finite positive-coefficient kernel separation and injective augmented coordinates | `BoundedPrincipalParts`, `Basic`, actual coefficient separation and kernel duality |
 | `IndexFormula.lean` | explicit c and trace/index formula | `IndexBasic`, `Reconstruction` basic free-basis theorem, elliptic multiplicity computation |
