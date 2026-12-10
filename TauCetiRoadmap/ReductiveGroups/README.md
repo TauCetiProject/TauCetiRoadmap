@@ -156,8 +156,10 @@ geometric-Frobenius description of rational points (Layer 7a), the signed ADE sh
 algebras with their cover lifts, fixed bases and folded Serre frames (9A.1a–9A.1b), and the
 explicit `G₂`, `F₄` and tripled `D₄` carriers (9B). These are consumed in the supplier
 contracts; Layers 0, 1.1, 3, 3A, 4, 6, 6B, 7, 7a, 9A and 9B retain only what they do not
-prove. The pinned orbit theorems are stated over an algebraically closed field; 3A.2 owns the
-local closedness of orbits over a field that is not algebraically closed.
+prove. The pinned orbit theorems are stated over an algebraically closed field, except the orbit
+scheme, its immersion and the projection onto it, and the flatness of that projection for
+geometrically reduced `G`, which hold over every field; 3A.2 owns the local closedness of orbits
+over a field that is not algebraically closed.
 The finite root combinatorics, chambers, the Weyl Coxeter presentation, simple transitivity
 of the Weyl group on bases and on open chambers, the Cartan–Killing classification and the
 numbered integral root data are pinned Tau Ceti declarations, listed in the supplier
@@ -224,6 +226,9 @@ prove them equivalent** rather than committing.
   provides `hopfSpec.fullyFaithful` and `essImage_hopfSpec` for affine group schemes over
   `Spec R`, which Tau Ceti's pinned anti-equivalence packages (supplier contracts).
 - **Smoothness ingredient:** `Mathlib/RingTheory/Nilpotent/GeometricallyReduced.lean`.
+- **Quasi-affine schemes (§3A.8):** `AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion`
+  (`Mathlib/AlgebraicGeometry/QuasiAffine.lean`): a quasi-compact scheme with an immersion into
+  a quasi-affine scheme is quasi-affine.
 - **Classical-topology and chart inputs:** `AlgebraicGeometry.Smooth.exists_isStandardSmooth`
   (`Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean`) supplies, around every point of the source
   of a smooth morphism, affine opens on which the morphism is standard smooth; these are the
@@ -718,18 +723,22 @@ morphism over the section, with `TauCeti.stabilizer.fiberSmulIso` identifying th
 translates. `TauCeti/AlgebraicGeometry/GroupAction/Orbit/Basic.lean` defines
 `TauCeti.SchemeAction.orbit`, `TauCeti.SchemeAction.orbitClosure` and
 `TauCeti.SchemeAction.orbitBoundary`: the image of all scheme points under the orbit morphism,
-its closure and its boundary, with no finiteness hypothesis. Over an algebraically closed field
-`k`, for `G` and `X` locally of finite type over `k` with quasi-compact underlying spaces, and
-with no smoothness, reducedness, separatedness or connectedness hypothesis, the same directory
-proves: `TauCeti.SchemeAction.orbit_inter_closedPoints` (the closed points of an orbit are the
+its closure and its boundary, with no finiteness hypothesis. Over every field `k`, for `G` and
+`X` locally of finite type over `k` with quasi-compact underlying spaces, and with no smoothness,
+reducedness, separatedness or connectedness hypothesis, `Orbit/Scheme.lean` constructs the orbit
+scheme `TauCeti.SchemeAction.orbitScheme`, the locally closed image of the orbit morphism, with
+its immersion `TauCeti.SchemeAction.orbitι`, whose image is the orbit
+(`TauCeti.SchemeAction.range_orbitι`), and the surjective factorization
+`TauCeti.SchemeAction.toOrbit`, reduced when `G` is reduced; `Orbit/Flat.lean` makes `toOrbit`
+locally of finite presentation (`TauCeti.SchemeAction.locallyOfFinitePresentation_toOrbit`) and,
+for geometrically reduced `G`, flat (`TauCeti.SchemeAction.flat_toOrbit`). Over an algebraically
+closed field `k`, with the same finiteness and again with no smoothness, reducedness,
+separatedness or connectedness hypothesis, the same directory proves:
+`TauCeti.SchemeAction.orbit_inter_closedPoints` (the closed points of an orbit are the
 translates of the base point by rational points of `G`), `TauCeti.SchemeAction.isLocallyClosed_orbit`,
 `TauCeti.SchemeAction.isClosed_orbitBoundary` and
 `TauCeti.SchemeAction.topologicalKrullDim_orbitBoundary_lt` (`LocallyClosed.lean`, for a
-reducible orbit closure as well: the boundary is closed of strictly smaller dimension); the orbit
-scheme `TauCeti.SchemeAction.orbitScheme`, the locally
-closed image of the orbit morphism, with its immersion `TauCeti.SchemeAction.orbitι`, whose image
-is the orbit (`TauCeti.SchemeAction.range_orbitι`), and the surjective factorization
-`TauCeti.SchemeAction.toOrbit` (`Orbit/Scheme.lean`), reduced when `G` is reduced;
+reducible orbit closure as well: the boundary is closed of strictly smaller dimension);
 `TauCeti.SchemeAction.exists_isClosed_orbit_subset_orbitClosure`,
 `TauCeti.SchemeAction.topologicalKrullDim_orbit_lt_of_mem_orbitBoundary` (the orbit of a rational
 point of the boundary has strictly smaller dimension),
@@ -746,6 +755,39 @@ reduced `G` is smooth exactly when the stabilizer is) and, for affine `G` in cha
 `TauCeti.SchemeAction.orbitBaseChangeIso` for extensions of algebraically closed fields
 (`Orbit/BaseChange.lean`). These are the orbit theorems of Layer 3A; they are consumed, not
 restated.
+
+§3A.8 also consumes projective orbits of comodules and ampleness of line bundles.
+`TauCeti.Comodule.projectiveOrbitMap` (`TauCeti/Algebra/AlgebraicGroup/Representation/ProjectiveOrbit/Basic.lean`)
+is the orbit morphism `Spec H → Proj Sym(M*)` of a unimodular vector `m` of a finite projective
+comodule `M` over a commutative Hopf algebra `H` over a commutative ring, with no smoothness,
+reducedness or finite-type hypothesis. By
+`TauCeti.Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient`
+(`ProjectiveOrbit/Fibers.lean`) two `A`-points have the same image exactly when their matrix
+coefficients at `m` differ by a unit of `A`; by
+`TauCeti.HopfIdeal.coset_eq_iff_exists_units_matrixCoefficient` (`ProjectiveOrbit/LineFibers.lean`),
+for a closed subgroup that is the stabilizer of the line of `m` on `A`-points, two `A`-points lie
+in one left coset exactly when the same holds.
+`TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`
+(`Representation/ExteriorStabilizer/Character.lean`) is Chevalley's theorem over every field: a
+closed subgroup with finitely generated defining ideal is the stabilizer, on `A`-points for every
+algebra `A`, of a line in an exterior power of a finite-dimensional subcomodule of `O(G)`. Over an
+algebraically closed field and for reduced `G` of finite type,
+`TauCeti.HopfIdeal.exists_fppfHomogeneousQuotient_iso_projectiveOrbitPoints`
+(`ProjectiveOrbit/Quotient.lean`) identifies `G/N` with the sheaf of points of the projective
+orbit of a line in a finite-dimensional representation. `TauCeti.SymmetricAlgebra.isAmple_twistingSheaf`
+(`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Ample.lean`) makes the positive
+twisting sheaves on `Proj` of the symmetric algebra of a finite module ample. In
+`TauCeti/AlgebraicGeometry/LineBundle/`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyAmple_one_iff` makes the trivial class
+relatively ample for `f` exactly when the preimage of every affine open is quasi-affine;
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow`
+makes `a · f^*bⁿ` ample for large `n` when `a` is relatively ample for `f : X → S` and `b` is
+ample on `S`; and `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_pow` makes a class ample
+when a positive power of it is. Tau Ceti's
+`AlgebraicGeometry.Scheme.Hom.locallyClosedImageIsoOfFactorization`
+(`TauCeti/AlgebraicGeometry/SchemeTheoreticImage/Uniqueness.lean`) identifies the locally closed
+image of a quasi-compact morphism with the middle scheme of any factorization of it as a
+surjective, scheme-theoretically dominant morphism followed by an immersion.
 
 ### Native reductive structure
 
@@ -1238,7 +1280,15 @@ projection, its universal property for right-invariant maps
 `G × N ≅ G ×_(G/N) G` of `Homogeneous/Torsor.lean`
 (`CommHopfAlgCat.isPullback_fppfHomogeneousQuotientTorsor`). Each underlying sheaf is the
 sheafification of the pointwise coset presheaf; neither definition makes a representability
-assertion.
+assertion. `CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf`
+(`Homogeneous/Scheme/Basic.lean`) recognises a scheme representing `G/N`: a morphism
+`Spec H → Y` over the base that is invariant under right multiplication by `N`, locally
+surjective on fppf sheaves of points, and whose fibres on `A`-points are the left cosets of
+`N(A)` identifies `G/N` with the sheaf of points of `Y`. `CommHopfAlgCat.representedQuotientModObj`
+(`Homogeneous/Scheme/Equivariant.lean`) is the action of `G` on a scheme representing `G/N`
+transported from left translation, the only action making the projection equivariant. Both hold
+over every commutative ring, with no smoothness, reducedness, finite-type or normality
+hypothesis.
 `TauCeti.HopfIdeal.coinvariants` (`HopfIdeal/Coinvariants/Basic.lean`) is the subalgebra of
 functions invariant under right translation by the subgroup. For a geometrically reduced
 finite-type Hopf algebra over a field and a normal Hopf ideal,
@@ -1290,8 +1340,10 @@ Layer 11 constructs spectral monodromy.
 Suggested.lean states the statable headline theorems on pinned native carriers;
 its module docstring identifies the missing carriers for the other endpoints.
 The fppf topology, sheafification, torsors and generic descent are consumed from
-the exact supplier contracts above. Quotient representability is proved separately
-with the hypotheses stated at each group-specific application.
+the exact supplier contracts above. Representability of the quotient `G/H` of an affine group
+scheme of finite type over a field by a closed subgroup is §3A.8; other quotient
+representability, such as affineness of a quotient, is proved with the hypotheses stated at each
+application.
 
 Citations of this roadmap in its earlier layer numbering map as follows (old → new):
 - Layer 8, *classification and existence* (the isomorphism, isogeny and existence theorems,
@@ -1805,15 +1857,18 @@ field (supplier contracts); SchemeAndStackFoundations §§1.13–1.15; ModularCu
 
 This phase precedes Borel subgroups, reductive classification and Borel–Weil. Its algebraic
 orbit geometry, §§3A.1–3A.4, is the pinned orbit library of the supplier contracts (*Native orbit
-geometry*), consumed at its own hypotheses: an algebraically closed field `k`, a group scheme `G`
-locally of finite type over `k` with quasi-compact underlying space, and a scheme `X` with the
-same finiteness, with an actual algebraic `G`-action. `G` need not be smooth, reduced or
+geometry*), consumed at its own hypotheses: a group scheme `G` locally of finite type over a field
+`k` with quasi-compact underlying space, and a scheme `X` with the same finiteness, with an actual
+algebraic `G`-action, where `k` is algebraically closed except for the orbit scheme, its
+immersion and the projection onto it, and the flatness of that projection for geometrically
+reduced `G`, which hold over every field. `G` need not be smooth, reduced or
 connected, and `X` need not be separated, irreducible or reduced. Empty `X` has no
 orbit-existence assertion. Over a nonclosed field apply the geometric statements after the
 specified algebraic closure; do not turn a geometric orbit or closed point into a `k`-rational
 one without a descent argument. No reductivity hypothesis belongs in the orbit-existence theorem.
-The targets of this layer are local closedness of orbits over an arbitrary field (§3A.2) and
-the projective, complex and representation-theoretic statements of §§3A.5–3A.7.
+The targets of this layer are local closedness of orbits over an arbitrary field (§3A.2),
+the projective, complex and representation-theoretic statements of §§3A.5–3A.7, and the
+homogeneous spaces `G/H` of affine groups as orbits in projective spaces (§3A.8).
 
 **3A.1 Actual action and orbit maps.** The action is native `GrpObj` and `ModObj` in the
 cartesian monoidal category of schemes over `Spec k`, with native unit and associativity laws;
@@ -2145,7 +2200,8 @@ need not be closed or compact.
 
 **3A.6 Projective representation and restriction maps.** For a nonzero
 finite-dimensional rational G-module V retain the original G and its
-homomorphism ρ:G→GL(V). Construct the dual action
+homomorphism ρ:G→GL(V). Construct, over every field `k` and with no
+smoothness hypothesis on `G`, the dual action
 (g·ℓ)(v)=ℓ(ρ(g⁻¹)v) on V*, its regular action on P(V*) and the O(1)
 linearization. Consume the generic relative-Proj/tautological line and
 projective-space H⁰ calculation from SchemeAndStackFoundations §§0.3 and 2.6
@@ -2202,14 +2258,14 @@ geometry, and LieGroups finite-dimensional analytic quotient/manifold theory. Ni
 adjoint orbit and SchubertGeometry's highest-line/flag comparison consume or compare with this
 earlier phase without becoming its prerequisites.
 
-**3A.8 Homogeneous spaces of smooth affine groups as orbits in projective space.** Let `k` be any
-field, `G` a smooth affine group scheme of finite type over `k` (geometrically reduced,
-Conventions), for instance `GLₙ`, and `H` a closed subgroup of `G`, cut out by a Hopf ideal of
-`O(G)` (Layer 3); `H` need not be reduced, and a closed immersion of group schemes `H → GLₙ`
-identifies `H` with such a subgroup of `GLₙ`. For a finite-dimensional representation `V` of `G`,
-let `G` act on `ℙ(V) = Proj Sym(V*)`, the projective space of lines of `V`, and on its `O(1)`, by
-the action and the `G`-linearization that 3A.6 constructs for the representation `V*`, with
-`V** = V`. By Chevalley's theorem, Tau Ceti's
+**3A.8 Homogeneous spaces of affine groups as orbits in projective space.** Let `k` be any
+field, `G` an affine group scheme of finite type over `k` (Conventions), smooth or not, for
+instance `GLₙ` or `μ_{p²}`, and `H` a closed subgroup of `G`, cut out by a Hopf ideal of
+`O(G)` (Layer 3); neither `G` nor `H` need be reduced, and a closed immersion of group schemes
+`H → GLₙ` identifies `H` with such a subgroup of `GLₙ`. For a finite-dimensional representation
+`V` of `G`, let `G` act on `ℙ(V) = Proj Sym(V*)`, the projective space of lines of `V`, and on
+its `O(1)`, by the action and the `G`-linearization that 3A.6 constructs for the representation
+`V*`, with `V** = V`. By Chevalley's theorem (Milne, Theorem 4.27, p. 94), Tau Ceti's
 `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`, there are such a `V`,
 an exterior power of a finite-dimensional subcomodule of `O(G)`, and a nonzero `m ∈ V` whose line
 has scheme-theoretic stabilizer `H`: for every `k`-algebra `A`, `H(A)` consists of the
@@ -2227,18 +2283,22 @@ has scheme-theoretic stabilizer `H`: for every `k`-algebra `A`, `H(A)` consists 
 
 So `G/H` is quasi-projective over `k`, with a `G`-equivariant immersion into the projective space of
 a finite-dimensional representation of `G` and a `G`-linearized ample `O(1)`; for `G = GLₙ` this
-is `GLₙ/H`. Over an algebraically closed field and for reduced `G`, the representability is Tau
-Ceti's `TauCeti.HopfIdeal.exists_fppfHomogeneousQuotient_iso_projectiveOrbitPoints`.
+is `GLₙ/H`. The orbit of the line of `m` is the quotient, immersed in `ℙ(V)` (Milne,
+Proposition 7.17, Theorem 7.18 and Example 7.19, p. 143, for smooth `G`; Proposition 7.20,
+p. 144, for every `G`). Over an algebraically closed field and for reduced `G`, the
+representability is Tau Ceti's
+`TauCeti.HopfIdeal.exists_fppfHomogeneousQuotient_iso_projectiveOrbitPoints`.
 
 *Route.* The coset criterion `TauCeti.HopfIdeal.coset_eq_iff_exists_units_matrixCoefficient`,
 applied to the stabilizer property, and the fibre theorem
 `TauCeti.Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient` show that two
 `A`-points of `G` have the same image in `ℙ(V)` exactly when they lie in one left coset of
 `H(A)`; as `orbitι` is a monomorphism, the same holds for `toOrbit`, which is therefore invariant
-under right multiplication by `H`. Since `G` is geometrically reduced, `toOrbit` is flat over every
-field (`TauCeti.SchemeAction.flat_toOrbit`); it is locally of finite presentation
-(`TauCeti.SchemeAction.locallyOfFinitePresentation_toOrbit`) and surjective, so every `A`-point of
-`O` lifts to `G` after a faithfully flat finitely presented extension of `A`. The recognition
+under right multiplication by `H`. `toOrbit` is surjective and locally of finite presentation
+(`TauCeti.SchemeAction.locallyOfFinitePresentation_toOrbit`), and it is flat: for geometrically
+reduced `G` this is `TauCeti.SchemeAction.flat_toOrbit`, over every field, and for other `G` it is
+proved below. So every `A`-point of `O` lifts to `G` after a faithfully flat finitely presented
+extension of `A`. The recognition
 theorem `CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf` then identifies `G/H` with the sheaf
 of points of `O`, `toOrbit` becoming the quotient map. The two morphisms `G × O → ℙ(V)` that
 translate in `O` (by the action for which `toOrbit` is equivariant) and then include, and that
@@ -2252,6 +2312,29 @@ for `orbitι` (`LineBundleClass.isRelativelyAmple_one_iff`); then
 `LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow` makes `O(n)|_O` ample for
 large `n`, and `LineBundleClass.IsAmple.of_pow` gives ampleness of `O(1)|_O`.
 
+For `G` not geometrically reduced, flatness of `toOrbit` comes from the quotient, by the reduction
+in Milne's proof of Proposition 7.20, p. 144. Then `k` has characteristic `p > 0` (in
+characteristic zero `G` is smooth, Conventions). Prove the three inputs of the reduction:
+
+- there are a finite purely inseparable extension `k′/k` and a smooth closed subgroup `G′` of
+  `G_{k′}` with `G′_k̄ = (G_k̄)_red` (Milne, 1.59, p. 23, from Corollary 1.39, p. 18);
+- for an affine group `G₁` of finite type over a field with closed subgroups `H₁` and `G′ ⊇ H′`,
+  where `G′` is cut out of `G₁` and `H′` of `H₁` by nilpotent ideals, if `G′/H′` is represented
+  by a scheme of finite type, so is `G₁/H₁` (Milne, Lemma 7.24, p. 144, through Lemmas 7.22
+  and 7.23);
+- an fppf sheaf on `k`-algebras whose restriction to `k′`-algebras is represented by a scheme of
+  finite type over `k′` is represented by a scheme of finite type over `k` (Lemma 7.21, p. 144).
+
+`G′` and `H′ = G′ ∩ H_{k′}`, the stabilizer of the line of `m` in `G′`, are cut out of `G_{k′}`
+and `H_{k′}` by nilpotent ideals, and the geometrically reduced case over `k′` represents
+`G′/H′`; the second and third inputs then give a scheme `Q` representing `G/H`.
+The orbit map, invariant under right multiplication by `H`, factors as the quotient map
+`q : G → Q`, which is faithfully flat (Milne, Proposition 5.25, p. 105), followed by a
+monomorphism `Q → ℙ(V)`, which is an immersion (Milne, Proposition 7.20). As `q` is surjective and
+scheme-theoretically dominant, Tau Ceti's
+`AlgebraicGeometry.Scheme.Hom.locallyClosedImageIsoOfFactorization` identifies `O` with `Q`,
+carrying `toOrbit` to `q`; so `toOrbit` is flat, and the argument above applies.
+
 *Needs:* §3A.6; Layer 3; Tau Ceti
 `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`,
 `TauCeti.HopfIdeal.coset_eq_iff_exists_units_matrixCoefficient`, `TauCeti.Comodule.projectiveOrbitMap`,
@@ -2262,7 +2345,9 @@ large `n`, and `LineBundleClass.IsAmple.of_pow` gives ampleness of `O(1)|_O`.
 `CommHopfAlgCat.representedQuotientModObj`, `TauCeti.SymmetricAlgebra.isAmple_twistingSheaf`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyAmple_one_iff`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow`,
-`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_pow`; Mathlib
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_pow`; for `G` not geometrically reduced,
+the three inputs of the route, proved here, and Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.locallyClosedImageIsoOfFactorization`; Mathlib
 `AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion`.
 
 **Checks.**
@@ -2275,6 +2360,12 @@ large `n`, and `LineBundleClass.IsAmple.of_pow` gives ampleness of `O(1)|_O`.
 - In characteristic `p`, the action `t·(x, y) = (x, tᵖy)` with `m = (1, 1)` has scheme-theoretic
   stabilizer the nonreduced `μ_p`, the same orbit, and `toOrbit` is `t ↦ tᵖ`, free of rank `p`:
   `𝔾_m/μ_p ≅ 𝔾_m`, although the orbit map has zero differential (3A.7).
+- In characteristic `p`, let `G = μ_{p²}` act on `V = k²` by `t·(x, y) = (x, ty)`, with
+  `m = (1, 1)`. The stabilizer is trivial, and in the chart `x ≠ 0`, with coordinate `s = y/x`,
+  the orbit map is `k[s] → k[t]/(t^{p²} − 1)`, `s ↦ t`, which is surjective. So the orbit map is a
+  closed immersion, `O = Spec k[s]/((s − 1)^{p²})` is a nonreduced point at `[1 : 1]`, and
+  `toOrbit` is an isomorphism `μ_{p²}/1 ≅ O`, although `μ_{p²}` is not geometrically reduced and
+  `flat_toOrbit` does not apply to it.
 - For `H = G`, `V = k` with the trivial action and `m = 1` give `ℙ(V) = Spec k = G/G`.
 - Over `ℝ`, let `GL₂` act on the binary quadratic forms `V = Sym²(ℝ²)*` by `(g·q)(v) = q(g⁻¹v)`
   and take `m = x² + y²`. The stabilizer of its line is the similitude group of `m`, and the orbit
@@ -2304,8 +2395,9 @@ large `n`, and `LineBundleClass.IsAmple.of_pow` gives ampleness of `O(1)|_O`.
 
 ### Dependencies
 
-Layers 0–2 and Layer 3's group-object vocabulary; the pinned orbit geometry of the supplier
-contracts; SchemeAndStackFoundations §§0.3, 0.7, 0.8, 2.6, 4.12 and AlgebraicVectorBundles;
+Layers 0–2; Layer 3's group-object vocabulary and, for §3A.8, its fppf homogeneous quotient; the
+pinned orbit geometry, projective orbits, quotient recognition and line-bundle ampleness of the
+supplier contracts; SchemeAndStackFoundations §§0.3, 0.7, 0.8, 2.6, 4.12 and AlgebraicVectorBundles;
 SmoothBundlesConnections B1.0, B1.1, B1.4; LieGroups Layer 2; Mathlib's affine scheme charts,
 topological gluing, submersion normal form, base change of schemes along field extensions and
 universal openness of schemes over a field, and the native analytic inverse function theorem.
@@ -3057,7 +3149,7 @@ the supplier contracts.
   complete homogeneous space, built on the pinned closed orbits of Layer 3A and the pinned
   Lie–Kolchin theorem. *Needs:* the pinned Lie–Kolchin theorem
   (`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`) and
-  Layer 5's solvable decomposition; the pinned orbit theorems and Borel conjugacy; Layer 3's quotients; Layer 4's tori; the native Borel and
+  Layer 5's solvable decomposition; the pinned orbit theorems and Borel conjugacy; Layer 3's quotients, with §3A.8 for the representability of `G/B`; Layer 4's tori; the native Borel and
   maximal-torus predicates, the pinned containment of maximal tori in Borel subgroups, and
   conjugation of Hopf ideals.
 - **Parabolic subgroup schemes and Levi decompositions.** For a connected smooth
@@ -3071,8 +3163,8 @@ the supplier contracts.
   (`TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_exists_conjugate_le`). Prove the
   completeness characterization: a smooth closed subgroup `P` is parabolic exactly when `G/P`
   is complete (Milne, Definition 17.15 and Theorem 17.16, p. 356), with `G/P` the quotient
-  sheaf of Layer 3, represented by a separated scheme for every closed subgroup of the smooth
-  affine `G` (Milne, Theorem 7.18, p. 143), as for `G/B` above; define the Levi complements of
+  sheaf of Layer 3, represented by a quasi-projective, hence separated, scheme by §3A.8 (Milne,
+  Theorem 7.18, p. 143), as for `G/B` above; define the Levi complements of
   `P` (Conrad–Feng, Definition H.1.1, p. 238). Prove that the geometric unipotent
   radical of `P` descends to a smooth connected `k`-split normal subgroup `U`, the
   `k`-unipotent radical cut out by the pinned
@@ -3113,8 +3205,9 @@ the supplier contracts.
   some `P_G(λ)`; Proposition 12.3.1, p. 127).
   Layer 7b owns the additional finite-field intersection, transporter, and rational-point
   comparisons; its common-Levi statements take the specified `F`-stable complement as input.
-  *Needs:* the Borel theory above; the pinned parabolic predicate; Layer 5's unipotent
-  radicals; Layer 4's cocharacters and tori; Tau Ceti's dynamic point subgroups.
+  *Needs:* the Borel theory above; §3A.8 for the representability of `G/P`; the pinned
+  parabolic predicate; Layer 5's unipotent radicals; Layer 4's cocharacters and tori; Tau Ceti's
+  dynamic point subgroups.
 - **Root datum** `(X*(T), Φ, X_*(T), Φ^∨)` of `(G, T)` with its **Weyl group**: do the
   **split** case first (split maximal torus, or work over `k̄`), consuming
   `LinearAlgebra/RootSystem/*` and `GroupTheory/Coxeter/*`; construct the roots as the
@@ -3228,7 +3321,7 @@ the supplier contracts.
 
 ### Dependencies
 
-Layers 2, 3, 4 and 5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Layer 7C for the
+Layers 2, 3, 4 and 5, §§3A.1–3A.5 (the pinned orbit theorems and the complex charts) and §3A.8 (the representability of `G/B` and `G/P`); Layer 7C for the
 ordered coordinates of the cells; Tau Ceti's Tits systems, normalizer points and finite root-system API and Weyl Coxeter presentation (supplier contracts); Tau Ceti's Lie–Kolchin theorem and its Borel, reductive and dynamic interfaces; Mathlib's root pairings
 and Coxeter groups.
 
