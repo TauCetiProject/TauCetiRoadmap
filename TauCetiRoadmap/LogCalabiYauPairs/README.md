@@ -1206,16 +1206,34 @@ Let `(Y, D)` be a log Calabi–Yau pair of dimension two over an algebraically c
 4. If `D` has a node, then `H¹(Y, 𝒪_Y) = 0`; hence `Y` is rational and `D` is a single cycle
    (Gross–Hacking–Keel, Mirror symmetry I, Definition 1.1, where rationality is a hypothesis).
    Route: `Y` is birational to `C × ℙ¹` with `g(C) = h¹(𝒪_Y)`
-   (SchemeAndStackFoundations §5.13; Liedtke, Theorem 4.4). If `g(C) ≥ 1`, a minimal model is a
-   `ℙ¹`-bundle over `C` (Liedtke, Theorem 4.5 (1)). The point blow-ups from this model to `Y`
-   give a morphism `Y → C` whose reduced fibres are trees of smooth rational curves, with
-   distinct components meeting transversally at most once. Every rational boundary component
-   maps to a point of `C`, so a boundary cycle would be contained in one of these fibres. This
-   contradicts the description of the reduced fibres.
+   (SchemeAndStackFoundations §5.13; Liedtke, Theorem 4.4). Suppose `g(C) ≥ 1`. On a common
+   resolution of `Y ⇢ C × ℙ¹`, the projection to `C` is constant on the connected fibres
+   over `Y`: their exceptional components are rational, and Lüroth's theorem excludes a
+   nonconstant map from a rational curve to `C`. The reduced image of the resolution in
+   `Y × C` therefore projects properly and quasi-finitely to `Y`. The projection is finite
+   and birational, so it is an isomorphism by normality. This gives a morphism `f : Y → C`.
+   It is flat since `Y` is integral and `C` is a nonsingular curve. Its generic fibre is
+   a regular proper curve birational to `ℙ¹_{k(C)}), hence isomorphic to it. Stein
+   factorisation and normality of `C` give `f_*𝒪_Y = 𝒪_C`.
 
-Items 1 to 3 use no classification of surfaces. Item 4 is the only statement of this roadmap
-that rests on the ruledness theorem, and nothing below uses item 4: cycle pairs are defined in
-§6.1 with `H¹(𝒪_Y) = 0`.
+   The Leray sequence gives `h⁰(C, R¹f_*𝒪_Y) = h¹(Y, 𝒪_Y) − g(C) = 0`, using
+   `H²(C, 𝒪_C) = 0`. The coherent sheaf `R¹f_*𝒪_Y` has zero generic stalk
+   by flat base change and the genus of the generic fibre, so it is a torsion sheaf
+   on `C`. A coherent sheaf on a curve supported at finitely many closed points
+   is zero if its global sections vanish. Thus `R¹f_*𝒪_Y = 0`. For each fibre
+   `F`, coherent cohomology commutes with base change in degree one, the top
+   degree of the fibres, by the finite projective complex of JacobianChallenge
+   §C.2 and vanishing above degree one on the fibres. Hence `H¹(F, 𝒪_F) = 0`.
+   By item 1 a connected component `Z` of `D` with a node is a cycle of rational
+   curves and `h¹(Z, 𝒪_Z) = 1` by adjunction and duality. Its components map to
+   points by Lüroth's theorem on their normalisations. Since `Z` is reduced and
+   connected, it is a closed subscheme of a single fibre `F`. The restriction
+   `H¹(F, 𝒪_F) → H¹(Z, 𝒪_Z)` is surjective by vanishing of the second cohomology
+   of the ideal of `Z` in the one-dimensional scheme `F`. This contradiction
+   forces `g(C) = 0`.
+
+Only item 4 uses Enriques' ruledness theorem. The definition of cycle pairs in §6.1
+imposes `H¹(𝒪_Y) = 0` directly.
 
 **Checks.**
 - `E × ℙ¹` with `D = E × {0, ∞}`, `E` of genus one: a log Calabi–Yau pair with two boundary
@@ -1227,8 +1245,12 @@ that rests on the ruledness theorem, and nothing below uses item 4: cycle pairs 
   and not normal crossings: outside the definition.
 
 *Needs:* §2.1, §3.4; SchemeAndStackFoundations §2.20, §5.10 (adjunction);
-NeronModelsAndSemistableAbelianVarietiesPartII §6.1; for item 4, §5.1 and
-SchemeAndStackFoundations §5.13 (Enriques' ruledness theorem).
+NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use §4.0 of the same
+roadmap (common resolution), SchemeAndStackFoundations §§2.2, 2.5–2.6, 4.9 and 5.13
+(Leray, vanishing, coherent cohomology, Stein factorisation and ruledness),
+JacobianChallenge §C.2 (cohomology and base change), AlgebraicCurves §3.5 and §12E
+(the genus of a curve with rational function field), and Mathlib
+`RatFunc.Luroth.eq_adjoin_generator`.
 
 ### Examples
 
@@ -1237,8 +1259,10 @@ The contraction of the line through two blown-up points; the list of §6.3 as an
 
 ### Dependencies
 
-Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §2.20, §4.11, §5.9, §5.10, §5.13;
-NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §6.1; GroebnerGeometry §6.2.
+Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §§2.2, 2.5–2.6, 2.20,
+4.9, 4.11, 5.9–5.10 and 5.13; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1;
+GroebnerGeometry §6.2; JacobianChallenge §C.2; AlgebraicCurves §3.5 and §12E;
+`RatFunc.Luroth.eq_adjoin_generator`.
 
 ## Layer 6: cycle pairs
 
@@ -3698,6 +3722,9 @@ end TauCetiRoadmap.LogCalabiYauPairs
 - `KaehlerDifferential`: differentials on affine charts (§1.2).
 - `Valuation`: valuations of function fields (§2.2, §3.2); its values are multiplicative, and
   the discrete normalisation `ord_E` is fixed in §2.2.
+- `RatFunc.Luroth.eq_adjoin_generator`: a nonconstant intermediate field of the
+  rational function field in one variable is generated by one transcendental
+  element (§5.3).
 
 ### From Tau Ceti
 
@@ -3743,11 +3770,11 @@ end TauCetiRoadmap.LogCalabiYauPairs
 
 §0.3 (`Proj`, its base change with no flatness or finiteness hypothesis, and the relative
 Proj of a graded quasi-coherent algebra; §7.5); §0.6 (reflexive sheaves and extension across
-codimension two; §1.2, §1.4); §2.6 (coherent
-cohomology, relative Serre vanishing); §2.20 (dualising sheaf,
+codimension two; §1.2, §1.4); §§2.2 and 2.5 (Leray and vanishing above the dimension
+for quasi-coherent cohomology; §5.3); §2.6 (coherent cohomology, relative Serre vanishing); §2.20 (dualising sheaf,
 Serre duality; §7.6, §9.6); §3.2 (`scheme_riemann_hurwitz`; §8.5); §3.4 and §3.7 (Picard
 groups and stacks); §4.3–§4.6 (deformation
-functors); §4.9 (Stein factorisation, §7.5; the theorem on formal functions, §9.4);
+functors); §4.9 (Stein factorisation, §5.3 and §7.5; the theorem on formal functions, §9.4);
 §4.11 (blow-ups, modifications, strict transforms); §4.13 (regular schemes, Serre's
 criterion, and `bertini_smoothness`, used in §11.3); §4.14 (`hilbert_quot_schemes`: the
 Hilbert scheme of a projective bundle, separated; §10.4); §4.17 (`IsStrictNormalCrossings`,
@@ -3790,12 +3817,18 @@ isomorphism away from the curve (§5.1). §6.2, `excellentSurfaceResolution`: an
 excellent noetherian scheme of dimension two has a projective birational morphism from a
 regular scheme that is an isomorphism over the regular locus (§9.4).
 
+### From TauCetiRoadmap.AlgebraicCurves
+
+§3.5 and §12E give the genus of a smooth projective curve with rational function
+field, using the rational function field at divisor level and the comparison of
+the divisor and coherent-cohomological genera (§5.3).
+
 ### From TauCetiRoadmap.JacobianChallenge
 
 §C.2: for a proper morphism to a locally noetherian base and a coherent sheaf flat over the
 base, a bounded complex of finite projective modules computes the cohomology after every base
-change, with semicontinuity and cohomology and base change (§7.5, the relative contraction;
-§10.2; §10.4).
+change, with semicontinuity and cohomology and base change (§5.3, the ruled surface
+fibres; §7.5, the relative contraction; §10.2; §10.4).
 
 ### From TauCetiRoadmap.JacobianChallengePartII
 
