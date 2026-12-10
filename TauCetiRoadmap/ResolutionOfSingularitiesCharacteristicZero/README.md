@@ -1240,7 +1240,7 @@ Use the pinned Tau Ceti at `a91d3aa`. `TauCeti.AlgebraicGeometry.affineBlowupι`
 
 `TauCeti.RingTheory.MvPolynomial.OrderAt` supplies `MvPolynomial.taylor`, `MvPolynomial.orderAt`, `MvPolynomial.orderAt_mul`, `MvPolynomial.succ_le_orderAt_iff` and `MvPolynomial.le_orderAt_iff_eval_foldl_pderiv`. RealAlgebraicGeometry Layer 7 owns polynomial Taylor order and its calculus. Multiplicativity uses a coefficient domain; the derivative characterizations use additive torsion-freeness, in particular a characteristic-zero field. This roadmap owns the comparison with localized ideal order in §1.10, including its finite-generator form, and the extension to non-rational primes.
 
-`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`, in `TauCeti.RingTheory.RegularLocalRing.UniqueFactorization`, is the instance making every regular local ring, in the sense of Mathlib's `IsRegularLocalRing`, a unique factorization domain. §7.15 uses it to write the local generator of an invertible ideal on a regular scheme, whose support is strict normal crossings, as a unit times a monomial in the local equations of the components.
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`, in `TauCeti.RingTheory.RegularLocalRing.UniqueFactorization` at Tau Ceti `f98bd9c` (a later commit than `a91d3aa`, which lacks that module), is the instance making every regular local ring, in the sense of Mathlib's `IsRegularLocalRing`, a unique factorization domain. §7.15 uses it to write the local generator of an invertible ideal on a regular scheme, whose support is strict normal crossings, as a unit times a monomial in the local equations of the components.
 
 ### From GroebnerGeometry
 
