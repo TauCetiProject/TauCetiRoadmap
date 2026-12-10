@@ -9820,12 +9820,12 @@ proper-cohomology finiteness and coherent-pushforward prerequisites. The same
 completion and coherent-cohomology carriers serve both sides. StableReduction and ModularCurves
 consume nothing from this roadmap.
 
-SchemeAndStackFoundationsPartII uses the G-rings of §0.31 in its §2.2; the henselian lifting of
-§1.31 and the henselian torsor and `H²` comparisons of §1.32 in its §§1.2 and 2.2; through the
-Bégueri resolution that its §§1.2 and 1.5 import, the fppf-local splitting of §2.25; the
-algebraization of henselian-invariant finitary functors of §4.23 in its §2.3; torsor effectivity
-over adically complete rings (§4.24) in its §1.3; and the punctured `H²` injectivity of §4.25 in
-its §2.6.
+FlatCohomologyOfHenselianAndCompleteRings uses the G-rings of §0.31 in its §2.2; the henselian
+lifting of §1.31 and the henselian torsor and `H²` comparisons of §1.32 in its §§1.2 and 2.2;
+through the Bégueri resolution that its §§1.2 and 1.5 import, the fppf-local splitting of §2.25;
+the algebraization of henselian-invariant finitary functors of §4.23 in its §2.3; torsor
+effectivity over adically complete rings (§4.24) in its §1.3; and the punctured `H²` injectivity
+of §4.25 in its §2.6.
 
 ## Scope and ownership
 

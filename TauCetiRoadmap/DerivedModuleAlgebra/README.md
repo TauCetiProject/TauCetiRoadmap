@@ -2967,9 +2967,9 @@ limits of §1.1 and, with AdicSpacesPartIV, the double-complex comparison of §S
 roadmap of RepresentationTheory uses the Matlis duality of §1.M.2. Sheaf enhancement,
 point-site identification and the affine/Spec comparison use the scope contracts above. Arithmetic
 cochains, determinants, crystalline sites and period rings use these general module constructions.
-SchemeAndStackFoundationsPartII §3.1 uses the limits of flat systems of §1.11 and the descent of
-§1.13, and SchemeAndStackFoundationsPartII §3.2 the hypercover descent of §1.12 and the local
-cohomology complexes of §1.14.
+FlatCohomologyOfHenselianAndCompleteRings §3.1 uses the limits of flat systems of §1.11 and the
+descent of §1.13, and its §3.2 the hypercover descent of §1.12 and the local cohomology complexes
+of §1.14.
 
 ## Scope and ownership
 

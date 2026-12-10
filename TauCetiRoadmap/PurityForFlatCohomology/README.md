@@ -101,6 +101,9 @@ multiplicative type, the type of a group of multiplicative type, and kernels, cl
 and `m`-torsion of such groups (§§7.12a, 7.12c–7.12e, on GroupSchemesOverABase's theory), the kernel-of-tori
 presentation of a group of multiplicative type and purity for such groups ([CS24] §7); and purity for the Brauer group and for tori with the codimension-one and residue
 descriptions ([C19] §§2, 5, 6 and Appendix A).
+It also owns the henselization of an animated ring along an ideal of its `π_0` (§3.8) and the
+convergence of fppf cohomology of animated rings along towers that agree with the ring through
+degree `n` (§3.9).
 
 **Owned elsewhere and consumed here.** Each object has one owner.
 
@@ -132,6 +135,9 @@ descriptions ([C19] §§2, 5, 6 and Appendix A).
   power map of `𝔾_m` and `μ_n` as its kernel; the henselization of a pair and the strict henselization
   of a local ring, with their henselian, local, flatness and Noetherian properties*: already in Tau Ceti
   at the pin (supplier contracts).
+  *The henselization of a pair as the filtered colimit of its étale neighbourhoods, and its
+  universal property among henselian pairs*: SchemeAndStackFoundations §0.12, on Tau Ceti's carrier
+  `TauCeti.Henselization.algebra`; §3.8 here uses it.
 - *Gerbes on a site, their bandings by an abelian sheaf, neutralizations and the classification of banded
   gerbes by `H²`*: AlgebraicModuliForArithmeticGeometry §§4.1–4.3.
 - *The strict henselization of a local ring of a scheme at a geometric point and its completion*:
@@ -195,8 +201,12 @@ descriptions ([C19] §§2, 5, 6 and Appendix A).
   ([CS24] §4.1.1, Lemmas 4.1.3 and 4.1.6, Propositions 4.1.4 and 4.1.7, Theorems 4.1.8, 5.2.8 and
   5.3.5, Lemma 5.4.2): PrismaticCohomologyPartIII §6.0 (`Prismatic.FlatCohomology.perfectDieudonneComparison`,
   `Prismatic.FlatCohomology.pContinuity`, `Prismatic.FlatCohomology.excision`). Layer 2 here keeps
-  only the supported form of the triangle and Layer 3 only the supports, the consequences and the
-  extension of excision to finitely generated ideals.
+  only the supported form of the triangle and Layer 3 only the supports, the consequences, the
+  extension of excision to finitely generated ideals, the animated henselization (§3.8) and the
+  convergence along towers (§3.9).
+  *Flat and faithfully flat modules and maps of animated rings; the fpqc, fppf and étale sites of an
+  animated algebra and the complexes `RΓ_fppf(A, G)` for `G` smooth or finite locally free*:
+  PrismaticCohomologyPartIII §6.34, used in §3.8, and §6.35, used in §§3.8–3.9.
 - *The coniveau spectral sequence of a smooth variety over a field* (the Gersten exact couple of
   Bloch–Ogus): MotivesAndAlgebraicCycles §0.5b. §8.4 here is the version with supports in a closed
   subset of an arbitrary finite-dimensional Noetherian scheme ([ILO14] XVIII-A), which the Brauer
@@ -231,16 +241,20 @@ descriptions ([C19] §§2, 5, 6 and Appendix A).
   `p`-primary part when the residue field is perfect of characteristic `p`, with the sign of
   Convention 8.
 
-**Owned here and to be imported by later roadmaps.** FlatCohomologyOfHenselianAndCompleteRings, later in the
-merge order, takes statements of this roadmap; each is owned here, and that roadmap is to import it
-from the section named instead of planning it.
+**Owned here and imported by later roadmaps.** FlatCohomologyOfHenselianAndCompleteRings takes
+statements of this roadmap; each is owned here, and that roadmap imports it from the section named
+instead of planning it.
 
 - Supports for the flat cohomology of animated rings, its Postnikov, étale and nilpotent
   consequences, excision along finitely generated ideals, the comparison of a Noetherian local ring
-  with its completion, and fpqc hyperdescent with descent modulo `p` (Layer 3): to be imported by
+  with its completion, and fpqc hyperdescent with descent modulo `p` (Layer 3): imported by
   FlatCohomologyOfHenselianAndCompleteRings (its animated point and support interfaces, finite-ideal excision
   and fpqc hyperdescent).
-- The Brauer comparison of Gabber and de Jong for schemes with an ample line bundle (§7.10): to be
+- The henselization of an animated ring along an ideal of its `π_0` (§3.8) and the convergence of
+  flat cohomology of animated rings along towers that agree with the ring through degree `n` (§3.9):
+  imported by FlatCohomologyOfHenselianAndCompleteRings (its animated `p`-henselization in §1.4 and
+  its towers in §§1.3 and 3.2).
+- The Brauer comparison of Gabber and de Jong for schemes with an ample line bundle (§7.10):
   imported by FlatCohomologyOfHenselianAndCompleteRings (the comparison its Conventions use for
   schemes with an ample invertible sheaf).
 
@@ -556,6 +570,10 @@ Pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`.
   dimension of its support; a ring is Cohen–Macaulay if it is Noetherian and all its localizations at
   primes are. These are the carriers of the depth and Cohen–Macaulay theory of SchemeAndStackFoundations
   §0.17.
+- `TauCeti.Henselization.existsUnique_lift` and `TauCeti.Henselization.eq_lift`
+  (`TauCeti/RingTheory/Henselization/Lift.lean`): for a henselian pair `(S, J)` and an `R`-algebra
+  structure on `S` with `IS ⊆ J`, every `R`-algebra map `R^h → S` is the one map `lift`, which
+  carries the extended ideal into `J` (§3.8).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -590,6 +608,11 @@ support, and excision for an open containing the support; §0.2); §2.10
 `brauer_regular_injectivity` (affine regular integral `X`), `brauer_henselian_local`; §3.4 Picard
 groups; §4.7 adic rings, the formal spectrum and adic thickening systems; §4.8 formal completion of a
 scheme along a closed subscheme and coherent formal modules (§1.7). Assumed as stated there.
+
+§0.12 the henselization `(R^h, I^h)` of a pair `(R, I)`: the filtered colimit of its étale
+neighbourhoods, the étale `R`-algebras `B` with `R/I → B/IB` bijective, and the universal pair under
+`(R, I)` among henselian pairs, on Tau Ceti's `TauCeti.Henselization.algebra` (§3.8). Assumed as
+stated there.
 
 ### From TauCetiRoadmap.LocalPurity
 
@@ -732,6 +755,11 @@ of animated `R`-algebras with ideal `M` and `G` smooth or finite locally free ([
 `A/^L a ≅ A′/^L a`, `RΓ_{a=0}(A, G) ≅ RΓ_{a=0}(A′, G)`, equivalently the square of flat cohomology
 of `A`, `A′` and their localizations at `a` is cartesian; [CS24] Lemma 5.4.2). Assumed as stated
 there.
+
+§6.34 flat and faithfully flat modules and maps of animated rings, with their stability under
+derived base change and composition; §6.35 the fpqc, fppf and étale sites of an animated algebra,
+whose étale objects are the flat animated algebras with étale map on `π_0`, and the complexes
+`RΓ_fppf(A, G)` for `G` smooth or finite locally free (§§3.8–3.9). Assumed as stated there.
 
 ### From TauCetiRoadmap.DerivedModuleAlgebra
 
@@ -1613,6 +1641,90 @@ along `p`-completely faithfully flat covers); FiniteFlatGroupsAndIntegralPadicHo
   element of `B ⊗_{ℤ_p} B` gives a coefficient matrix of finite rank), hence not perfectoid, although
   the descent statement itself holds for it since only the reduction modulo `p` enters.
 
+### 3.8 Henselization of an animated ring along an ideal of its π_0
+
+Let `A` be an animated ring and `I ⊂ π_0(A)` an ideal, not necessarily finitely generated. An
+*étale* `A`-algebra is an animated `A`-algebra `E` that is flat over `A` in the sense of
+PrismaticCohomologyPartIII §6.34 and has `π_0(A) → π_0(E)` étale: an object of the étale site of
+PrismaticCohomologyPartIII §6.35. By §3.2, `E ↦ π_0(E)` is an equivalence from étale `A`-algebras to
+étale `π_0(A)`-algebras. Its inverse carries the filtered category of étale neighbourhoods of
+`(π_0(A), I)`, the étale `π_0(A)`-algebras `E_0` with `π_0(A)/I → E_0/IE_0` bijective
+(SchemeAndStackFoundations §0.12), to a filtered diagram `E_•` of étale `A`-algebras with
+`π_0(E_•) ≅ E_0`. Construct the *animated henselization* `A^{h(I)}`, the colimit of `E_•` in
+animated `A`-algebras, and prove ([CS24] Claim 5.3.5.3, p. 59, and proof of Lemma 5.6.5, p. 74, with
+Proposition 5.2.4, p. 54):
+
+- *Maps out of étale algebras.* For an étale `A`-algebra `E` and an animated `A`-algebra `B`, the
+  map `Map_A(E, B) → Hom_{π_0(A)}(π_0(E), π_0(B))` induced by `π_0` is an equivalence; in particular
+  the space `Map_A(E, B)` is discrete.
+- *Homotopy.* `π_0(A^{h(I)})` is the henselization `π_0(A)^h` of the pair `(π_0(A), I)` of
+  SchemeAndStackFoundations §0.12, and the map `π_i(A) ⊗_{π_0(A)} π_0(A)^h → π_i(A^{h(I)})` induced
+  by the action of `A` is an isomorphism for every `i ≥ 0`. Hence `A^{h(I)}` is flat over `A`, and
+  the pair `(π_0(A^{h(I)}), Iπ_0(A^{h(I)}))` is henselian.
+- *Universal property.* For every animated `A`-algebra `B` such that the pair `(π_0(B), Iπ_0(B))`
+  is henselian, the space `Map_A(A^{h(I)}, B)` of `A`-algebra maps is contractible.
+
+For `I = pπ_0(A)` this is the `p`-henselization written `A^{h(p)}` in §3.6. Route: for the first
+item, extension of scalars gives `Map_A(E, B) ≅ Map_B(B ⊗^L_A E, B)`; `B ⊗^L_A E` is flat over `B`
+(PrismaticCohomologyPartIII §6.34, base change), and `π_0(B ⊗^L_A E) = π_0(B) ⊗_{π_0(A)} π_0(E)`,
+since `π_0` preserves pushouts, is étale over `π_0(B)`; so `B ⊗^L_A E` and `B` are étale
+`B`-algebras, and §3.2 for `B` identifies the mapping space with
+`Hom_{π_0(B)}(π_0(B) ⊗_{π_0(A)} π_0(E), π_0(B)) = Hom_{π_0(A)}(π_0(E), π_0(B))`. For the second,
+homotopy groups and tensor products commute with filtered colimits,
+`π_i(E) ≅ π_i(A) ⊗_{π_0(A)} π_0(E)` for flat `E`, and `π_0(A)^h` is the filtered colimit of the
+`E_0`, ind-étale and hence flat over `π_0(A)`, with `(π_0(A)^h, Iπ_0(A)^h)` henselian. For the
+third, `Map_A(A^{h(I)}, B)` is the limit of the spaces `Map_A(E_•, B)`, which are discrete by the
+first item, so it is the set `lim Hom_{π_0(A)}(E_0, π_0(B)) = Hom_{π_0(A)}(π_0(A)^h, π_0(B))`, which
+has exactly one element by the universal property of the henselization.
+*Needs:* §3.2; PrismaticCohomologyPartIII §§6.34, 6.35; SchemeAndStackFoundations §0.12;
+EnhancedDerivedSheaves E5:animation; Tau Ceti `TauCeti.Henselization.algebra`,
+`TauCeti.Henselization.henselian`, `TauCeti.Henselization.indEtale`, `TauCeti.Algebra.IndEtale.flat`,
+`TauCeti.Henselization.existsUnique_lift`, `TauCeti.Henselization.eq_lift`.
+
+**Checks.**
+- For `I = 0` every étale neighbourhood is isomorphic to `π_0(A)`, so `A^{h(0)} = A`; every pair
+  `(π_0(B), 0)` is henselian, and the universal property says that `Map_A(A, B)` is contractible, as
+  it is.
+- For `I = π_0(A)` the zero ring is a terminal étale neighbourhood, so `A^{h(I)} = 0`. A pair
+  `(S, S)` is henselian only for `S = 0`, since `S` must lie in the Jacobson radical of `S`, and
+  `Map_A(0, 0)` is a point.
+- Higher homotopy is kept: for `A = ℤ_(5) ⊗^L_{ℤ_(5)[t]} ℤ_(5)`, with `t ↦ 0` on both sides, and
+  `I = (5)`, `π_0(A) = π_1(A) = ℤ_(5)`, so `π_0(A^{h(I)}) = π_1(A^{h(I)}) = ℤ_(5)^h`. The discrete ring
+  `ℤ_(5)^h`, an `A`-algebra through `A → π_0(A)`, has the same `π_0` and is henselian along `5`, but
+  its `π_1` vanishes.
+- The henselian hypothesis on `B` is needed: for `A = B = ℤ` and `I = (5)`, the pair
+  `(ℤ^h, 5ℤ^h)` is henselian with `ℤ^h/5ℤ^h = 𝔽_5`, where `T² + 1` has the simple root `2`, so
+  `T² + 1` has a root in `ℤ^h = A^{h(I)}` and `Map_ℤ(A^{h(I)}, ℤ)` is empty, `T² + 1` having no root
+  in `ℤ`. The pair `(ℤ, 5ℤ)` is not henselian, since `Jac(ℤ) = 0`.
+
+### 3.9 Convergence along towers that agree with A through degree n
+
+Let `G` be smooth or finite locally free, `A` an animated `R`-algebra, and
+`⋯ → A_{n+1} → A_n → ⋯ → A_0` a tower of animated `A`-algebras such that, for every `n ≥ 0`, the
+structure map `A → A_n` induces an equivalence `τ_{≤n}A ≅ τ_{≤n}A_n`. Prove: the map
+`RΓ_fppf(A, G) → Rlim_n RΓ_fppf(A_n, G)` induced by the structure maps is an equivalence ([CS24]
+Corollary 5.2.7, p. 56). For `A_n = τ_{≤n}A` it is the Postnikov convergence of §3.2. Route: the
+transition maps and truncations make `(m, n) ↦ RΓ_fppf(τ_{≤m}A_n, G)` a diagram indexed by
+`(ℕ × ℕ)^op`; Postnikov convergence for each `A_n` (§3.2) identifies `Rlim_n RΓ_fppf(A_n, G)` with
+its limit, which is computed on the cofinal diagonal `m = n`. The structure maps give an
+equivalence of towers from `τ_{≤n}A` to `τ_{≤n}A_n`, so the diagonal limit is
+`Rlim_n RΓ_fppf(τ_{≤n}A, G)`, and by naturality the composite of the map of the statement with these
+identifications is the Postnikov map `RΓ_fppf(A, G) → Rlim_n RΓ_fppf(τ_{≤n}A, G)`, an equivalence by
+§3.2 for `A`.
+*Needs:* §3.2; PrismaticCohomologyPartIII §6.35; EnhancedDerivedSheaves E5:animation.
+
+**Checks.**
+- Agreement through degree `0` alone is not enough: for `R = 𝔽_p`, `G = 𝔾_a`, `A = 𝔽_p ⊕ 𝔽_p[1]` and
+  the constant tower `A_n = π_0(A) = 𝔽_p`, which agrees with `A` only through degree `0`, the limit
+  is `RΓ_fppf(𝔽_p, 𝔾_a)`, with `H^{−1} = 0`, while `H^{−1}(A, 𝔾_a) = π_1(A) = 𝔽_p`
+  (PrismaticCohomologyPartIII §6.35, Checks).
+- A tower none of whose terms is a truncation of `A`: for `R = A = 𝔽_p`, `G = 𝔾_a`,
+  `A_n = 𝔽_p ⊕ 𝔽_p[n + 1]` and `A_{n+1} → A_n` the augmentation to `𝔽_p` followed by the inclusion,
+  `τ_{≤n}A_n = 𝔽_p` and `H^{−j}(A_n, 𝔾_a) = π_j(A_n)` for `j ≥ 0` (PrismaticCohomologyPartIII
+  §6.35). For fixed `j ≥ 1` the tower `n ↦ π_j(A_n)` is nonzero only at `n = j − 1`, so its `lim`
+  and `lim¹` vanish, and in degree `0` the transitions are the identity of `𝔽_p`; by the Milnor
+  sequence the limit has `H^0 = 𝔽_p` and `H^{−j} = 0` for `j ≥ 1`, as `RΓ_fppf(𝔽_p, 𝔾_a)` has.
+
 ### Examples
 
 For a perfectoid `A`, §3.4 gives `H^i(A, μ_{p^n}) = 0` for `i ≥ 2` (`A` is `p`-henselian and
@@ -1625,6 +1737,8 @@ is a quotient of `H^2(A, μ_{p^n}) = 0`, so `Br′(Spec A)[p^∞] = 0`.
 DerivedModuleAlgebra §§0.4, 0.25, 1.5; PrismaticCohomology §2.0;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.41; PerfectoidQuotients §0.6;
 SchemeAndStackFoundations §§0.9, 2.2, 2.10, 2.11.
+§3.8 also uses SchemeAndStackFoundations §0.12 and PrismaticCohomologyPartIII §§6.34–6.35. §3.9 also
+uses PrismaticCohomologyPartIII §6.35.
 
 ## Layer 4: Purity in positive characteristic
 
@@ -3307,16 +3421,17 @@ Mathlib `AlgebraicGeometry.QuasiCompact`, `Algebra.IsSeparable`.
 
 ## Downstream consumers
 
-The roadmap below is to import the sections named from here, which own them, instead of planning
-them (see Scope and ownership).
+The roadmap below imports the sections named from here, which own them, instead of planning them
+(see Scope and ownership).
 
-- FlatCohomologyOfHenselianAndCompleteRings is to import étale excision, the comparison with étale supports
+- FlatCohomologyOfHenselianAndCompleteRings imports étale excision, the comparison with étale supports
   and continuity for fppf cohomology with supports (§§0.2–0.3), the vanishing in degrees `≥ 2` of
   flat cohomology of a perfect `𝔽_p`-algebra with coefficients of `p`-power order (§2.1), the
   supports, nilpotent invariance, consequences of `p`-adic continuity, excision along finitely
   generated ideals, the completion comparison for Noetherian local rings and fpqc hyperdescent with
   descent modulo `p` of flat cohomology of animated rings (Layer 3) and the Brauer comparison of
-  §7.10.
+  §7.10. It also imports the animated henselization of §3.8, used in its §1.4, and the
+  convergence along towers of §3.9, used in its §§1.3 and 3.2.
 
 ## Worked examples
 
