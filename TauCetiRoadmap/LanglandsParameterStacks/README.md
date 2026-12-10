@@ -709,13 +709,29 @@ Prove that every categorical Hecke datum for `Γ` over `Q` on a `ℤ_ℓ`-linear
 - The unit datum maps to `1`.
 - For `Ĥ = G_m` and `Γ = ℤ` the map sends `t` to the operator of the standard character at the generator.
 
+### 2.16 Complete reducibility in characteristic zero
+
+Let `k` be a field of characteristic zero and `G` an affine algebraic group over `k` whose identity component `G⁰` is reductive; its component group is finite étale, so `G` is generalized reductive. For a closed subgroup `H ⊂ G`, prove that `H` is `G`-completely reducible in the sense of 2.3, every R-parabolic `P_λ` of a cocharacter `λ` of `G⁰` containing `H` being tested after extension to an algebraic closure, if and only if its identity component `H⁰` is reductive. For connected `G` over an algebraically closed `k`, the "only if" direction is ArithmeticGaloisRepresentations §1.17, *Reductive identity components*; the "if" direction, disconnected `G` and fields that are not algebraically closed are what this target adds. This target rests on Lawrence–Sawin, Lemma 5.37, p. 56, and is not derived here.
+
+- With the characteristic-zero criterion of ReductiveGroups layer 6, `H` is `G`-completely reducible exactly when it is linearly reductive.
+- With 2.4, over an algebraically closed `k` a tuple in `G(k)ⁿ` has closed `G⁰(k)`-orbit exactly when the identity component of the Zariski closure of the subgroup it generates is reductive.
+
+*Needs:* 2.3; 2.4; ArithmeticGaloisRepresentations §1.17, *Reductive identity components*; ReductiveGroups layer 6.
+
+**Checks.**
+
+- For `O₂ = SO₂ ⋊ ℤ/2` over `ℂ`, a nontrivial cocharacter `λ` of `SO₂` conjugates a reflection `s` to `λ(t)²s`, which has no limit as `t → 0`, so `P_λ = L_λ = SO₂`; every closed subgroup is therefore `O₂`-completely reducible, and indeed each has identity component `1` or `SO₂`, both reductive.
+- The upper unipotent subgroup of `SL₂` is its own identity component and is not reductive; it lies in the upper Borel and in no Levi subgroup of it, as in 2.3. The diagonal torus is reductive and completely reducible.
+- For the tuple `((U, D), (1, W))` in `J = SL₂² ⋊ C₂` of 2.3, the Zariski closure `H` of the generated subgroup lies in `𝔾_a × N`, with `𝔾_a` the upper unipotent group and `N` the normalizer of the diagonal torus, and contains `𝔾_a × 1`, the closure of the powers of the unipotent part `(U, 1)` of `(U, D)`. So `H⁰` lies in the commutative group `𝔾_a × T` and contains the connected unipotent subgroup `𝔾_a × 1`, normal because `H⁰` is commutative: it is not reductive, and `H` is not `J`-completely reducible, in agreement with the nonclosed orbit of 2.3 and 2.4.
+- Characteristic zero is needed: over an algebraically closed field of characteristic `p`, the finite group of matrices `[[1, a], [0, 1]]` with `a ∈ 𝔽_p` has trivial identity component, but it lies in the upper Borel of `SL₂` and in no Levi subgroup of it, since a torus contains no nontrivial unipotent element.
+
 ### Examples
 
 For `Ĥ = SL₂` and `Γ = ℤ` in characteristic zero the unipotent and the trivial parameter have the same coarse image and the same excursion character; only the trivial one is semisimple. For `Ĥ = G_m` the excursion algebra of `ℤ` is `ℤ_ℓ[t, t⁻¹]` and every orbit is closed.
 
 ### Dependencies
 
-Layer 0; Layer 1; SmoothRepresentationsOfLocalGroups SR.6.3; IntegralHeckeAndGaloisDeterminants §0.7; ArithmeticGaloisRepresentations §1.11, *Reductive quotients over fields and DVRs* and *Complete reducibility and closed tuples*; ReductiveGroupsPartII RG2.5; ReductiveGroups layers 6 and 7; SchemeAndStackFoundations layer 1; EnhancedDerivedSheaves E5.
+Layer 0; Layer 1; SmoothRepresentationsOfLocalGroups SR.6.3; IntegralHeckeAndGaloisDeterminants §0.7; ArithmeticGaloisRepresentations §1.11, *Reductive quotients over fields and DVRs* and *Complete reducibility and closed tuples*; ReductiveGroupsPartII RG2.5; ReductiveGroups layers 6 and 7; SchemeAndStackFoundations layer 1; EnhancedDerivedSheaves E5. 2.16 also cites ArithmeticGaloisRepresentations §1.17.
 
 ## Layer 3: pseudocharacters with prescribed projection and local continuity
 
@@ -1252,6 +1268,7 @@ Layer 1; Layer 5; Layer 4; ReductiveGroupsPartII RG2.5; EnhancedDerivedSheaves E
 - **The geometric spectral action (downstream, owned outside this roadmap)**: the parameter categories, the mapping approximations of 4.19–4.21, generation and the module comparison of Layer 6 are the input to the rational and integral spectral actions; the abstract centre map of 2.15 is the source of its excursion operators.
 - **GlobalShtukasAndFunctionFieldLanglands (GS.5)**: the reconstruction and continuity theorems of Layer 3, for global excursion operators.
 - **ModularityAndLanglandsExtensions** and the coherent-sheaf programme of Zhu: the complete-intersection parameter schemes, the derived parameter stack, its cotangent complex, the singularity stack and nilpotent singular support (1.5, 1.8–1.11 and 1.16–1.18).
+- **MordellLawrenceVenkateshPartII (§2.3)**: the characteristic-zero complete-reducibility criterion of 2.16, for semisimplification in groups with reductive identity component.
 
 ## Scope and ownership
 
@@ -1298,7 +1315,7 @@ The roadmap does not construct the stack `Bun_G`, the geometric Hecke action or 
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII and TauCetiRoadmap.ReductiveGroups
 
-RG2.5 for the pinned integral dual group, its finite pinning-preserving action, the L-group and its standard parabolic and Levi subgroups; RG2.2.3 *finite-group-fixed-points-reductive* for smoothness and reductivity of the identity component of fixed points of a finite group of invertible order. ReductiveGroups layer 9 for pinned Chevalley–Demazure group schemes over `ℤ`, their coordinate Hopf algebras and Borel and torus subgroups; layers 6 and 7 for reductivity, parabolics, Levi subgroups and maximal tori over a field.
+RG2.5 for the pinned integral dual group, its finite pinning-preserving action, the L-group and its standard parabolic and Levi subgroups; RG2.2.3 *finite-group-fixed-points-reductive* for smoothness and reductivity of the identity component of fixed points of a finite group of invertible order. ReductiveGroups layer 9 for pinned Chevalley–Demazure group schemes over `ℤ`, their coordinate Hopf algebras and Borel and torus subgroups; layers 6 and 7 for reductivity, parabolics, Levi subgroups and maximal tori over a field. 2.16 also uses layer 6's characteristic-zero criterion that an affine group of finite type is linearly reductive exactly when its identity component is reductive.
 
 ### From TauCetiRoadmap.ReductiveGroups, FormalConnectionsOpers and NilpotentOrbits
 
@@ -1334,6 +1351,8 @@ For connected `G`, 3.2 uses these evaluation families and their universal ring. 
 | 2.3 | *Complete reducibility and closed tuples* | `IsGCompletelyReducible`, `IsAbsolutelyGCompletelyReducible`, their conjugacy invariance and the `GL(V)` semisimplicity comparison, for connected reductive groups over fields |
 | 2.4 | *Complete reducibility and closed tuples* | Over algebraically closed fields in every characteristic, the connected closed-tuple criterion and minimal-parabolic/Levi semisimplification, including independence up to conjugacy and the cocharacter-limit description |
 
+2.16 also cites §1.17, *Reductive identity components*: for connected reductive `G` over an algebraically closed field of any characteristic, a `G`-completely reducible closed subgroup has reductive identity component.
+
 ### From TauCetiRoadmap.ClassFieldTheory, TauCetiRoadmap.LocalFieldsRamification and TauCetiRoadmap.DGAInfinity
 
 ClassFieldTheory layer 9: the topological Weil group `W_E`, its arithmetic degree and its open profinite inertia. LocalFieldsRamification layer 4: wild inertia `P_E` as a pro-`p` normal subgroup with cofinal open `W_E`-normal subgroups, the tame quotient and `Fr τ Fr⁻¹ = τ^q`. DGAInfinity layers 5 and 8: derived bimodules and Hochschild cochains with cofibrant replacements, cup products and associative square-zero deformation classes. 1.17 constructs their action on module self-Ext and the map from commutative cotangent classes; neither comparison is assumed from DGAInfinity.
@@ -1359,3 +1378,4 @@ Page numbers refer to the printed pagination of the linked versions.
 - J. C. Jantzen, *Representations of Algebraic Groups*, 2nd edition, Mathematical Surveys and Monographs 107, AMS, 2003, Part I, §10.4, and Part II, Chapters 2 and 4.
 - G. Lusztig, *On the finiteness of the number of unipotent classes*, Invent. Math. 34 (1976), 201–213; J. Fulman and R. Guralnick, [Bounds on the number and sizes of conjugacy classes in finite Chevalley groups with applications to derangements](https://dornsife.usc.edu/jason-fulman/wp-content/uploads/sites/224/2023/06/bounded.pdf), Trans. Amer. Math. Soc. 364 (2012), Corollary 2.6, pp.3028–3029. The connected finiteness input is used through Fargues–Scholze, proof of Lemma VIII.1.4, p.281.
 - W. J. Haboush, *Reductive groups are geometrically reductive*, Ann. of Math. 102 (1975); R. W. Richardson, *Conjugacy classes of n-tuples in Lie algebras and algebraic groups*, Duke Math. J. 57 (1988); M. Bate, B. Martin and G. Röhrle, *A geometric approach to complete reducibility*, Invent. Math. 161 (2005); as stated and used in Böckle–Harris–Khare–Thorne §3 and Fargues–Scholze §VIII.3.
+- Brian Lawrence and Will Sawin, *The Shafarevich conjecture for hypersurfaces in abelian varieties*, arXiv:2004.09046v5 (2025); published in Annals of Mathematics 202 (2025). Locators use the preprint's pages and numbering. <https://arxiv.org/abs/2004.09046>

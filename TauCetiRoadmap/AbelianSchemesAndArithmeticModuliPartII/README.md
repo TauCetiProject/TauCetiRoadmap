@@ -1101,7 +1101,13 @@ o-minimal expansion of the real field. Let π₁,π₂ be the projections of eac
 definable γ:[0,1]→Z_t whose π₁ projection is semialgebraic and real analytic on (0,1),
 whose π₂ projection is nonconstant, with π₂(γ(0))∈π₂(Σ). Also construct the parameter-uniform
 block decomposition that yields this corollary, with the rational-coordinate height bound
-only in ℝᵃ; no rationality or height restriction is put on ℝᵇ. Use the maximum multiplicative
+only in ℝᵃ; no rationality or height restriction is put on ℝᵇ. Derive it from B2.25: by uniform
+finiteness, definable choice and cell decomposition, the points of Z whose ℝᵇ-coordinate is
+isolated in its fibre over ℝʳ×ℝᵃ lie on the graphs of finitely many continuous definable maps
+f_i:E_i→ℝᵇ with E_i⊆ℝʳ×ℝᵃ definable; B2.25, applied to each E_i as a family over ℝʳ, covers
+the rational points of height at most T of (E_i)_t by at most c·T^ε basic blocks, and the
+graphs of f_i(t,·) over these blocks form the decomposition. A point of Σ whose ℝᵇ-coordinate
+is not isolated gives γ inside its fibre, with constant π₁ projection. Use the maximum multiplicative
 height of the rational coordinates, with height at least one. In B2’s affine incidence relation
 y=γx−a, the unrestricted y is then also semialgebraic and becomes real analytic after
 restriction to an interval; no analytic second projection is required for an arbitrary
@@ -1116,7 +1122,7 @@ pp.19–20, GH line 931 and GH line 953; Gao–Ax, Theorem 5.2 proof, PDF pp.17�
 - For Z={0}×[0,1], the first projection of the resulting arc is constant and semialgebraic,
   while the second must be nonconstant; demanding variation in the rational coordinates is wrong.
 
-*Needs:* ShimuraVarieties §3.5a, o-minimal definable sets, dimension and cell decomposition.
+*Needs:* ShimuraVarieties §§3.4b–3.4e, o-minimal definable sets, uniform finiteness and cell decomposition, dimension, definable choice and curve selection; B2.25, block covering of rational points in definable families.
 
 ### B2.7 Free matrix word growth at bounded height
 
@@ -1467,6 +1473,40 @@ domain in equal real dimension (used in [GH][GH], Theorem 5.1 proof, PDF p.29) a
 constant-rank theorem are prerequisites of the dimension argument, with constant
 maximal rank chosen on a neighbourhood before computing a fibre dimension.
 
+### B2.25 Block covering of rational points in definable families
+
+Fix an o-minimal expansion of the real field (ShimuraVarieties §3.4b); definable means
+definable in it, and dimension is that of ShimuraVarieties §3.4d. For Z⊆ℝⁿ×ℝᵐ and t∈ℝᵐ write
+Z_t={x∈ℝⁿ : (x,t)∈Z}. A rational number a/b in lowest terms with b>0 has height max(|a|,b),
+a point of ℚⁿ has the maximum height of its coordinates, and Z_t(ℚ,T) is the set of points of
+Z_t∩ℚⁿ of height at most T. A point x of A⊆ℝⁿ is regular of dimension κ in A when A is a C¹
+submanifold of ℝⁿ of dimension κ near x. A basic block of dimension κ in ℝⁿ is a connected
+definable set B of dimension κ, regular of dimension κ at each of its points, contained in a
+semialgebraic set A⊆ℝⁿ of dimension κ that is regular of dimension κ at each of its points; a
+basic block of dimension 0 is a point (Pila09, Definition 3.2, p.5, author copy).
+
+For every definable Z⊆ℝⁿ×ℝᵐ and every ε>0 there are finitely many definable
+W_j⊆ℝⁿ×(ℝᵐ×ℝ^(μ_j)) and a constant c=c(Z,ε)>0 such that every nonempty fibre W_(j,(t,η)) is a
+basic block contained in Z_t, and for every t∈ℝᵐ and every T≥1 the set Z_t(ℚ,T) is contained
+in the union of at most c·T^ε of the fibres W_(j,(t,η)) (Pila09, Theorem 3.5, p.6, author copy).
+It is stated as a target resting on Pila09 and is not derived in this unit; B2.6 derives its
+semirational block decomposition from it.
+
+**Checks.**
+
+- For n=1 and Z=(0,1)×ℝᵐ, one family with every fibre (0,1), a basic block of dimension one
+  with A=(0,1), covers every Z_t(ℚ,T) by a single fibre.
+- For Z_t=(0,1), Z_t(ℚ,T) contains the ⌊T⌋−1 points 1/b with 2≤b≤T; for ε<1 their number
+  exceeds c·T^ε once T is large, so the covering cannot consist of blocks of dimension zero,
+  which are single points.
+- In R_exp the graph of exp on (0,1) is connected, definable, of dimension one and regular at
+  each point, but it is not a basic block of dimension one: a one-dimensional semialgebraic set
+  containing it lies in the zero set of a nonzero polynomial P(x,y), and P(x,eˣ)=0 on (0,1)
+  would make exp algebraic over ℝ(x). Every basic block contained in this graph is therefore a
+  point.
+
+*Needs:* ShimuraVarieties §§3.4b–3.4d (o-minimal structures, cell decomposition and definable dimension).
+
 ### Examples
 
 A constant genus-two curve inside its constant Jacobian is GH generically special but is not a torsion coset. The order-two circle subgroup has annihilator 2ℤ, which is not saturated (GH Definition 1.2 and §5).
@@ -1476,7 +1516,7 @@ A constant genus-two curve inside its constant Jacobian is GH generically specia
 The prerequisite interfaces for each target are the *Needs* clauses above. External inputs include AbelianSchemesAndArithmeticModuli, ShimuraVarieties §5.2,
 HeightsRationalPointsAndObstructions §§1.9–1.10,5.8, InverseGaloisAndArithmeticFundamentalGroups IG.3,
 LieGroupoidsPoisson G0.1 and
-SmoothBundlesConnections B6.0, with the exact contracts above. The order is the trace and uniform-family inputs, bounded-degree torsion and fixed parts, character separation and block counting, then the monodromy and specialness arguments. The abelian Ax target uses only the definition of Ax-type, and precedes its algebraic-subvariety application.
+SmoothBundlesConnections B6.0, with the exact contracts above. The order is the trace and uniform-family inputs, bounded-degree torsion and fixed parts, character separation and block counting, then the monodromy and specialness arguments. The abelian Ax target uses only the definition of Ax-type, and precedes its algebraic-subvariety application. B2.25 uses ShimuraVarieties §§3.4b–3.4d.
 
 ## Layer B3: Degeneracy loci and quotient criteria
 
@@ -3051,7 +3091,7 @@ The completed coefficient sheaves, moments and ordinary CM translations supply
 Eisenstein–Kronecker constructions. Intrinsic Betti ranks, degeneracy loci and curve-difference
 non-degeneracy supply height and Mordell–Lang applications. Finite-field realization and lattice
 classification supply polarized moduli, arithmetic point counting and integral isogeny arguments.
-All consumers use the complete maps and all-prime realization interfaces stated above.
+All consumers use the complete maps and all-prime realization interfaces stated above. LogicAndDefinabilityInNumberTheory §§6.14–6.16 use the block covering B2.25.
 
 ## Scope and ownership
 
@@ -3155,10 +3195,12 @@ The prerequisite extensions have the following ownership boundaries.
 - B2.4 owns polarized fixed parts, rational monodromy semisimplicity and the
   abelian constant-part comparison. ShimuraVarieties §3.5b.1 supplies the
   variation carrier and §5.2 the algebraic Hodge–Hom correspondence.
-- B2.6 owns parameter-uniform semirational block counting; B3.1 owns connected
+- B2.25 owns the rational block covering of definable families, with the Pila–Wilkie
+  parametrization and determinant arguments of its proof; B2.6 owns parameter-uniform
+  semirational block counting, derived from B2.25; B3.1 owns connected
   Kuga data, their definable uniformization and normal-quotient dictionary.
   These extend the pure data and definable foundations of ShimuraVarieties
-  P.1 and §§3.5a–3.5d.
+  P.1, §§3.4b–3.4e and §§3.5a–3.5d.
 - B4.1 owns fine full-level curve moduli, its universal curve and quasi-finite
   Torelli map. PELModuli M6 supplies abelian level and coarse-moduli interfaces;
   JacobianChallengePartII §7.2 supplies differences for a given curve family.
@@ -3433,7 +3475,7 @@ Consume §§5.5–5.8 `TauCeti.Shimura.cm_number_field_model`,
 number-field definition and a Galois field containing all CM conjugates when
 using the last two; at a good prime of residue cardinality q₀ they give arithmetic
 q₀-Frobenius π₀ and ord_w(π₀)/ord_w(q₀)=#(Φ∩H_w)/#H_w, also at ramified primes.
-B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension.
+B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension. B2.25 consumes ShimuraVarieties §§3.4b–3.4d for o-minimal structures, cell decomposition and definable dimension. B2.6 consumes §§3.4b–3.4e for the same together with uniform finiteness, definable choice and curve selection.
 
 ### From TauCetiRoadmap.LieGroupoidsPoisson and SmoothBundlesConnections
 
@@ -3561,6 +3603,8 @@ misprint; F5 derives 1/2 from (39) rather than using the printed 1.
 - **Milne**: James S. Milne, *Extensions of abelian varieties defined over a finite field*. Inventiones Mathematicae 5(1968), 63–84; author-hosted published scan. [Milne][Milne].
 
 - **Gao–Survey**: Ziyang Gao, *Recent developments of the Uniform Mordell–Lang Conjecture*. arXiv:2104.03431v5. [Gao–Survey][Gao–Survey].
+
+- **Pila09**: Jonathan Pila, [*On the algebraic points of a definable set*](https://people.maths.ox.ac.uk/pila/Algebraic.pdf). Author copy dated 20080627; Selecta Mathematica 15 (2009), 151–170; author and journal pagination distinguished.
 [ConradTrace]: https://math.stanford.edu/~conrad/papers/Kktrace.pdf
 [Tits]: https://doi.org/10.1016/0021-8693(72)90058-0
 [Roby]: https://www.numdam.org/item/10.24033/asens.1124.pdf
