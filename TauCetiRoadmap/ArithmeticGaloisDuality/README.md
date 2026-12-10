@@ -4408,6 +4408,61 @@ Layers 5, 11 and 12.
   `2` in the group `Gal(L/F)` of odd order `a`; hence `R = ∅` is required.
 - For `a = 1`, `L = F`.
 
+### R02.4.8 Cyclic maximal subfields of central division algebras
+
+**Cyclic maximal subfields of central division algebras.** Let `F` be a number field and `D` a
+finite-dimensional central division algebra over `F` of degree `n`, so that `dim_F D = n²`. Then `D`
+contains a maximal subfield `E` that is a cyclic extension of `F` of degree `n`, and for a generator
+`σ` of `Gal(E/F)` there is `u ∈ Dˣ` with `u x u⁻¹ = σ(x)` for every `x ∈ E`,
+`D = E ⊕ uE ⊕ ⋯ ⊕ u^{n−1}E` and `uⁿ = a` for some `a ∈ Fˣ`: `D` is the cyclic algebra
+`(E/F, σ, a)`. Every degree `n` is covered, odd or even.
+
+*Proof sketch.* Read the class of `D` in `Br F = H²(G_F, (F^s)ˣ)` through Tau Ceti's
+`TauCeti.brauerCohomologyEquiv`, under which scalar extension of algebras is restriction
+(`TauCeti.brauerCohomologyEquiv_baseChange`), and write `inv_v(D)` for its local invariants
+(ClassFieldTheory Layer 10). (1) `n · inv_v(D) = 0` at every place `v`: a separable subfield
+`E₀ ⊂ D` of degree `n` splits `D` (`TauCeti.Algebra.exists_isSplittingField_isSeparable_finrank_eq_deg`,
+RepresentationTheory/SemisimpleAlgebras §6.2), so for each place `w` of `E₀` over `v` the local class
+restricts to zero on `E₀,w` and `[E₀,w : F_v] · inv_v(D) = 0` by the restriction law `invMap_brRes`
+of ClassFieldTheory Layer 5 (at a real place restriction to `ℂ` is zero and to `ℝ` the identity);
+these local degrees sum to `n`. (2) Let `S` be the finite places and `R` the real places with
+`inv_v(D) ≠ 0`; by (1), `R` is empty when `n` is odd. *Cyclic extensions with full local degrees*
+(§R02.4.7) with `a = n` gives a cyclic `L/F` of degree `n` with `[L_w : F_v] = n` for `v ∈ S`, in
+which every place of `R` is complex. Every local invariant of `D ⊗_F L` is then
+`[L_w : F_v] · inv_v(D) = 0`, so `L` splits `D` by `brLocalization_injective` over `L` and
+`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`. (3) For a generator `σ` of
+`Gal(L/F)`, the class of `D` is that of the crossed product of a cocycle `c` of `Gal(L/F)`
+(`TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`). The class of `c` in
+`H²(Gal(L/F), Lˣ)` is that of the cyclic cocycle `TauCeti.TwoCocycle.cyclic` of some `a ∈ Fˣ`
+(`TauCeti.cyclicClass_surjective`, `TauCeti.TwoCocycle.cohomologyClass_cyclic`), so the two cocycles
+are cohomologous and their crossed products have the same class
+(`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`). The crossed product of the cyclic
+cocycle has dimension `n²` and is generated over `L` by `u = u_σ`, with `u x u⁻¹ = σ(x)` and
+`uⁿ = a`. A central simple algebra of dimension `n²` in the class of the division algebra `D` of
+degree `n` is isomorphic to `D`, by Wedderburn's theorem and the uniqueness of the division
+representative (RepresentationTheory/SemisimpleAlgebras §6.1); the image of `L` is `E`, maximal
+because `[E : F] = n`. *Needs:* §R02.4.7 *Cyclic extensions with full local degrees*;
+ClassFieldTheory Layers 5 and 10; RepresentationTheory/SemisimpleAlgebras §§6.1–6.2; Tau Ceti
+`TauCeti.brauerCohomologyEquiv`, `TauCeti.brauerCohomologyEquiv_baseChange`,
+`TauCeti.Algebra.exists_isSplittingField_isSeparable_finrank_eq_deg`,
+`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`,
+`TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`,
+`TauCeti.cyclicClass_surjective`, `TauCeti.TwoCocycle.cyclic`,
+`TauCeti.TwoCocycle.cohomologyClass_cyclic` and
+`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`.
+
+**Checks.**
+
+- The Hamilton quaternions `D = (−1, −1)_ℚ` have `n = 2` and invariants `½` at `2` and `∞`. The field
+  `ℚ(i)` has local degree `2` at `2` and is complex at `∞`, as (2) requires; with `σ` complex
+  conjugation and `u = j`, `j i j⁻¹ = −i` and `j² = −1`, so `D = (ℚ(i)/ℚ, σ, −1)`.
+- The division algebra of degree `3` over `ℚ` with invariants `1/3` at `2` and `−1/3` at `3` has `R`
+  empty. The cyclic cubic field `ℚ(ζ₉)⁺` has local degree `3` at `3` (totally ramified) and at `2`
+  (the class of `2` has order `3` in `(ℤ/9)ˣ/{±1}`, since `2³ ≡ −1 mod 9`), so it splits `D` and is a
+  cyclic maximal subfield. The field `ℚ(∛2)`, in which `2` and `3` are totally ramified, also splits
+  `D` and is a maximal subfield, but it is not Galois over `ℚ`: the theorem asserts that a cyclic
+  maximal subfield exists, not that every maximal subfield is cyclic.
+
 ### Examples
 
 - For `K = ℚ`, `S = {p, ∞}` with `p` odd and `M = μ_p`: `H⁰(G_S, μ_p) = 0`; by the `S`-unit Kummer
@@ -4450,6 +4505,8 @@ Layers 5, 11 and 12.
   `Rep.FiniteCyclicGroup.tateCohomologyIsoOdd`, Tau Ceti
   `TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite`, Mathlib `RestrictedProduct`, Mathlib
   `RestrictedProduct.topologicalSpace`, Mathlib `PontryaginDual`.
+- TauCetiRoadmap RepresentationTheory/SemisimpleAlgebras: §§6.1–6.2, and Tau Ceti's Brauer–cohomology
+  comparison and crossed-product declarations named in its *Needs:* line, for §R02.4.8.
 
 ## Layer D7: Derived continuous cohomology and compact arithmetic duality
 
@@ -7366,6 +7423,8 @@ Brauer obstructions* (Layer R02.4); ClassFieldTheory Layers 7 and 12; Chebotarev
   theorem for global function fields.
 - **CMRankZeroConverse**: §D7.8, the Euler characteristic and amplitude of lattice cohomology of
   `G_{F,S}` at every `p`, is the `G_{F,S}` part of what its §§1.2–1.3 need.
+- **FaltingsFinitenessAndIsogenyTheoremsPartII**: its §3.4 consumes §R02.4.8, the cyclic maximal
+  subfield and cyclic presentation of a central division algebra over a number field.
 
 ## Scope and ownership
 
@@ -7707,6 +7766,14 @@ as inputs; and Galois representations attached to automorphic forms.
   `TauCeti.Place.Completion` and `TauCeti.Place.completionEmbedding`, from
   `TauCeti.FieldTheory.FunctionField.Place.Completion.Basic`: the completion `F_v` at a place `v`
   and the embedding `F → F_v`, which give the local fields of the function-field Sha kernels.
+- `TauCeti.brauerCohomologyEquiv` and `TauCeti.brauerCohomologyEquiv_baseChange` (the algebraic Brauer
+  group as continuous `H²`, with scalar extension as restriction),
+  `TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`,
+  `TauCeti.Algebra.exists_isSplittingField_isSeparable_finrank_eq_deg`,
+  `TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`,
+  `TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`, `TauCeti.TwoCocycle.cyclic`,
+  `TauCeti.TwoCocycle.cohomologyClass_cyclic` and `TauCeti.cyclicClass_surjective`: splitting fields,
+  crossed products and cyclic classes. Section R02.4.8 consumes these.
 
 ### From TauCetiRoadmap roadmaps
 
@@ -7734,6 +7801,9 @@ as inputs; and Galois representations attached to automorphic forms.
 - `GlobalNumberFields` Layers 1 and 6–8, `NumberFieldArithmetic` Layers 1, 4 and 6, `Chebotarev`
   Layer 10, `AlgebraicCurves` Layer 12, and the tori of `ReductiveGroups`, as listed under *Scope and
   ownership*.
+- `RepresentationTheory/SemisimpleAlgebras` §§6.1–6.2: the division representative of a Brauer
+  class, its uniqueness, and the separable splitting subfield of degree `deg D` of a central division
+  algebra `D`. Section R02.4.8 consumes these.
 
 ### From further roadmaps
 

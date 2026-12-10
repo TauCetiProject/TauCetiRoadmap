@@ -1574,13 +1574,36 @@ The source identifications are [Gaudron–Rémond, Périodes](https://arxiv.org/
 - For `E = 11.a2, h_st,Fal(E) ≈ −0.308` and `h(j)/12 = log(122023936)/12 ≈ 1.552`, consistent with the bound.
 - As a worked numerical check, the fundamental-domain values are `U ≈ 0.0020239` near `τ ≈ −½+0.8944i` with `j=−1`, and `U ≈ 0.0020272` at `j=0`. The first value suggests envelopes `h_Fal−h(j)/12 ≈ −1.3210` and `h_Del−h(j)/12 ≈ −0.7486`. These two values do not characterize a global minimum or an equality case for either envelope. The uniform inequalities have the constants 3 and 2.95. The minimum of the stable elliptic Faltings height itself occurs at `j=0`, approximately `−1.3211` (Faltings) or `−0.7488` (Deligne), as described by Deligne, Remark 1.5.
 
+### 5.10 Cubist models of symmetric ample line bundles
+
+Let `A` be an abelian variety of dimension `g ≥ 1` over a number field `K` and `L` a symmetric ample line bundle on `A`. There are a finite extension `K′/K`, a smooth separated group scheme `π : 𝒜 → Spec O_{K′}` with generic fibre `A_{K′}` whose fibres have semi-abelian identity components (the fibres may be disconnected), and a cubist hermitian line bundle `ℒ` on `𝒜` extending `L_{K′}`, rigidified along the zero section, whose curvature form at each complex embedding `σ` is the translation-invariant form of the Riemann form of `L_σ` (**AbelianSchemesAndArithmeticModuli** §A5.2), with the following properties.
+
+- `π_*ℒ` is a projective `O_{K′}`-module of rank `χ(L) = h⁰(A, L)`. With the `L²` metrics `‖s‖²_σ = ∫_{A_σ(ℂ)} ‖s‖²_{ℒ,σ} dμ_σ`, `μ_σ` the Haar probability measure, it is a hermitian vector bundle with `deg^(π_*ℒ)/(χ(L)[K′:ℚ]) = −½h_F(A) + ¼ log(χ(L)/(2π)^g)`, where `h_F` is the stable Faltings height in Deligne's normalisation (§§2.7, 3.4).
+- Every point `x` of the theta kernel `K(L)` (**AbelianSchemesAndArithmeticModuli** §A3.6) is a `K′`-point and extends to a section of `𝒜`; translation by it is an automorphism of `𝒜`, and there is an isometric isomorphism `t_x^*ℒ ≅ ℒ`. The induced maps are isometric automorphisms of the hermitian bundle `π_*ℒ`; on the generic fibre they are the action of the theta group `G(L)` on `H⁰(A_{K′}, L)`, and this action is irreducible.
+- These data pull back to data with the same properties over every finite extension `K″/K′`, with `π_*ℒ` pulling back isometrically, so the normalised degree does not depend on `K′` (§1.6).
+
+Applied to `L^{⊗n}`, `n ≥ 1`, which is symmetric and ample, the section lattice has rank `χ(L^{⊗n}) = n^g χ(L)` (**AbelianSchemesAndArithmeticModuli** §A2.4) and the same degree identity. For the symmetric principally polarizing line and `n = 1` or `n = r²` this is the degree identity of §5.8.
+
+`A` of dimension `g ≥ 1` over a number field `K`; `L` symmetric and ample on `A` over `K`; `K′` depends on `L`.
+
+Extend the construction of §5.8 from the principally polarizing line. Pass to a finite extension over which `A` has semistable reduction (**NeronModelsAndSemistableAbelianVarieties** §3.10) and the points of `K(L)` are rational, and take the Moret–Bailly model of `(A, L, K(L))`: the group scheme `𝒜` with sections extending the points of `K(L)` and the cubist hermitian extension `ℒ` of `L`, unique up to isometry by the theorem of the cube (**AbelianSchemesAndArithmeticModuli** §A1.5). The cube theorem also gives, for each `x ∈ K(L)`, an isomorphism `t_x^*ℒ ≅ ℒ` of cubist hermitian lines, which becomes isometric after a further finite extension. The irreducibility is Mumford's theorem that the theta group of an ample line bundle in characteristic zero acts irreducibly on its sections. The degree identity is the key formula of §5.8 for the cubist ample line `ℒ`, of rank `χ(L)` by §A2.4.
+
+The source identifications are [Bost](https://www.numdam.org/item/SB_1994-1995__37__115_0/), §4.2, Théorème 4.2 and the following remarks, pp. 128–130, for the model, the slope and the isometric theta-group action in good reduction, Mumford's irreducibility, and the extension to semistable models through Moret–Bailly's models; [Pazuki](https://arxiv.org/abs/0907.1458v2), Definition 3.1 and Theorem 3.4, §§3.1–3.2, pp. 10–13 (arXiv v2), for the Moret–Bailly model and its key formula.
+
+*Needs:* §5.8; §§1.1–1.6; §2.7; §3.4; **AbelianSchemesAndArithmeticModuli** §§A1.5, A2.4, A3.6 (`ThetaGroup`) and A5.2; **NeronModelsAndSemistableAbelianVarieties** §3.10 (semistable reduction after finite extension).
+
+**Checks.**
+
+- On a product `E₁ × E₂` of elliptic curves, the symmetric line `pr₁^*O(0) ⊗ pr₂^*O(2[0])` has `χ = 2`, so `π_*ℒ^{⊗n}` has rank `2n²` and normalised degree `−½h_F + ¼ log(2n²/(2π)²)`, exceeding the value `−½h_F + ¼ log(n²/(2π)²)` of the principal product line at rank `n²` by `¼ log 2`. No power of it is principal, so §5.8 alone does not give it.
+- For an elliptic curve and `L = O(2[0])`, `K(L) = E[2]` has order `4 = χ(L)²`. Lifts to `G(L)` of two points `P, Q` of `E[2]` with `e₂(P, Q) = −1` anticommute on the two-dimensional `H⁰(E, L)`, so no line is stable under both: the action is irreducible, while the translations by `E[2]` alone define only a projective representation.
+
 ### Examples
 
 At `q=0, −log|q|` and its square root satisfy logarithmic bounds, whereas `|q|^(−1/2)` does not. A zero or negative function is not a frame norm. For `g=1` the modular discriminant section has norm `(2π)^12|Δ(τ)|(Im τ)^6`, so its point height is exactly 12 times the stable Faltings height. At theta level `r=2` use the four half-characteristics at `τ`, including the vanishing odd constant. The `j`-height comparison is an upper estimate and cannot by itself turn a Faltings upper bound into a `j`-height upper bound.
 
 ### Dependencies
 
-Layers 1–3; AbelianSchemesAndArithmeticModuli A3/A5; Tau Ceti’s absolute and Euclidean heights; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; SchemeAndStackFoundations §4.17; PELModuli §§M3.9 and M6.3–M6.10; §§5.0a–5.0b; Mathlib modular discriminant.
+Layers 1–3; AbelianSchemesAndArithmeticModuli A3/A5; Tau Ceti’s absolute and Euclidean heights; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; SchemeAndStackFoundations §4.17; PELModuli §§M3.9 and M6.3–M6.10; §§5.0a–5.0b; Mathlib modular discriminant. Section 5.10 also uses AbelianSchemesAndArithmeticModuli §§A1.5 and A2.4 and NeronModelsAndSemistableAbelianVarieties §3.10.
 
 ## Layer 6: Finiteness and uniform height bounds
 
@@ -1741,7 +1764,7 @@ ShimuraCompactifications imports the semi-abelian family predicate and the homom
 
 GrossZagierAndArithmeticHeights uses the hermitian degree and arithmetic-divisor pairing, including proper cycles inside a non-proper arithmetic scheme. HilbertModularVarietiesAndShimuraCurves uses the metrized arithmetic Hodge line. CM height developments use the Deligne normalization, the hermitian dual pairing and the integral component-line convention. Period and isogeny bounds use the metric dictionary and degree estimates; uniform Bogomolov applications use the stable height of a Jacobian, whose determinant metric is identified in Szpiro, Lemma 3.2.1, p. 26, and Yuan, Lemma 3.4, pp. 43–44.
 
-FaltingsFinitenessAndIsogenyTheoremsPartII uses the semistable hermitian tangent bundle of §3.7, with its dual and their symmetric powers, for the tangent heights of its period and endomorphism estimates.
+FaltingsFinitenessAndIsogenyTheoremsPartII uses the semistable hermitian tangent bundle of §3.7, with its dual and their symmetric powers, for the tangent heights of its period and endomorphism estimates. It uses the cubist models and section lattices of symmetric ample line bundles of §5.10 for the auxiliary sections of its period theorem.
 
 ## Provenance
 
