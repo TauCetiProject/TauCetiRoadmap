@@ -660,7 +660,7 @@ unramified-central-character conclusions of §§7.6–7.7 keep that explicit hyp
 - For quadratic χ, χ(u)²=1 and the twisted central character is unchanged.
 
 *Needs:* the parallel-weight supplier in Scope and ownership; §§1.2, 2.3–2.6; GL2AutomorphicRepresentationsAndTransfer R16.1,
-finite-level comparison; §5.2.
+finite-level comparison; §§5.2, 6.1–6.2.
 
 The Γ₁ scalar correspondence construction uses §5.2; the adelic identification
 is proved in Layer 6. Neither the untwisted spaces nor §5.2 use this comparison.
@@ -1132,6 +1132,8 @@ statements above for Hilbert forms.
 `ModularForm.sturm_bound_levelOne`; Tau Ceti `Submodule.exists_finset_eq_zero_of_apply_eq_zero`,
 `ModularForm.sturm_bound_finiteIndex`, `ModularForm.eq_of_sturm_bound`,
 `ModularForm.sturmCoeffsₗ_injective`.
+
+The second Check below also uses §§1.4, 4.3, 5.2 and 7.2, for its example only.
 
 **Checks.**
 
@@ -1625,9 +1627,13 @@ Over `ℂ`, for nonzero level, `n ≥ 2` and `k` as above, the expansion relates
 - *Scope.* On parallel weights `k ≥ 2` these statements are comparisons with the
   `hilbertQExpansion`, normalized ideal dictionary and Hecke operators of
   NoncommutativeAndEquivariantIwasawa §F.5 (Scope and ownership). Forms with coefficients in a
-  ring, integral lattices, the `q`-expansion principle, coefficient families and group-ring-valued
-  forms are those of NoncommutativeAndEquivariantIwasawa §F.5 and of IntegralIwasawaTheory §9.3;
-  `𝔐(A)` is only their ambient coordinate module.
+  ring, the `q`-expansion principle, coefficient families, group-ring-valued forms and the
+  integral lattices built with them are those of NoncommutativeAndEquivariantIwasawa §F.5
+  (lattices over a coefficient valuation ring) and of IntegralIwasawaTheory §9.3 (lattices over
+  its character order); `𝔐(A)` is only their ambient coordinate module. The lattice `S_{𝒪_L}` of
+  §7.9 differs from these: it is cut out in a complex space of cusp forms by the integrality of
+  the normalized coefficients over the ring of integers of a number field `L`, in every weight
+  that §7.9 admits, non-parallel ones included.
 
 Dasgupta–Kakde, arXiv:2010.00657, §7.2.7, (92), p. 47 (level raising), and §7.2.8, (97) and the
 unnumbered display after it, p. 48 (`T_𝔮` and `U_𝔮`; the display is the constant-term formula),
@@ -2166,6 +2172,24 @@ The cusp API is:
   `γ ∈ GL₂⁺(F)` (§2.6), that is `a_0(H, ·) = 0` on `G_f`, and the first rule above reduces this to
   the `x_j`. So `S_k(U)` is the kernel of the `#Cusp(U)` linear forms `H ↦ a_0(H, x_j)`; for
   `U = K₀(𝔫)` this is the condition of §2.6 on every component.
+- *The level `K₁(𝔫)`.* In parallel weight `k ≥ 2` the cusps and constant terms at `U = K₁(𝔫)` are
+  those of OrdinaryAutomorphicFormsAndModularityLifting §2.13, whose enumeration of the cusps by the
+  ideals `𝔦_𝒜` and `𝔪_𝒜`, count, admissibility and normalised constants `c_𝒜(0, ·)` are used as
+  they stand; the notation `t_λ`, `Γ_{1,λ}(𝔫)`, `cusps(𝔫)`, `(A, λ)`, `M_k(𝔫)` and `S_k(𝔫)` in
+  this item is that section's. Take the system of representatives with `rep c = t_λ𝔡` for
+  `c = λ[𝔡]` (§1.5). Then `Γ_{g_c,K₁(𝔫)} = Γ₁(𝔫)_{t_λ𝔡}` (§6.5) is `Γ_{1,λ}(𝔫)`, the component
+  set of `K₁(𝔫)` is `NarrowClassGroup F` (§6.5, `det K₁(𝔫) = 𝒪̂_F^×`), and *Components and fibres*
+  makes `[(A, λ)] ↦ B⁺(F)A⁻¹g_cK₁(𝔫)` a bijection from `cusps(𝔫)` onto `Cusp(K₁(𝔫))`. For
+  `H ∈ M_k(K₁(𝔫))` let `f` be the tuple with `f_λ := N(t_λ)^{k/2} N(t_λ𝔡)^{−1} H(·, g_c)`, the
+  scaling under which its normalised coefficients `c(𝔪, f)` there are those of §2.4 of the
+  components `N(t_λ𝔡)^{−1} H(·, g_c)`; by §6.5 (*Restriction*) and Koecher's principle (§2.2),
+  `H ↦ f` is a linear isomorphism `M_k(K₁(𝔫)) ≅ M_k(𝔫)`, the two slashes agreeing on
+  `Γ_{1,λ}(𝔫)`. The slash there is `N(det A)^{1−k/2}` times that of §0.3, and
+  `𝔦(A⁻¹g_c) = (det A)⁻¹ t_λ𝔡 𝔦_𝒜` (*An ideal-class invariant*), so
+  `c_𝒜(0, f) = |det x|_f^{1−k} N(𝔦(x))^{−k} a_0(H, x)` at `x = A⁻¹g_c`, and `H ↦ f` carries
+  `S_k(K₁(𝔫))` onto `S_k(𝔫)`. That section works in parallel weight `k ≥ 1` at the levels `K₁(𝔫)`;
+  the statements above take every compact open `U`, non-parallel weights and parallel weights
+  `k ≤ 0`, and exclude weight one.
 
 For `F = ℚ`, which this roadmap excludes (Conventions), the library has degree-one counterparts for
 subgroups of `SL₂(ℤ)`; the targets here remain the statements above for Hilbert forms. Mathlib's
@@ -2182,7 +2206,8 @@ constant term at the cusp of `γ ∈ SL₂(ℤ)` for an arithmetic level of dete
 `m₀₀^k` under a right factor `m ∈ SL₂(ℤ)` fixing `∞`, and the cusp forms as the common kernel of
 the constant terms.
 
-*Needs:* §§1.3–1.5, 2.5, 2.6, 2.9, 3.5, 6.1, 6.5; AdelicAlgebraicGroups §§3.1 and 3.6; Mathlib
+*Needs:* §§1.3–1.5, 2.2, 2.4, 2.5, 2.6, 2.9, 3.5, 6.1, 6.5; AdelicAlgebraicGroups §§3.1 and 3.6;
+OrdinaryAutomorphicFormsAndModularityLifting §2.13; Mathlib
 `OnePoint.instGLAction`, `OnePoint.equivProjectivization`, `ClassGroup`, `CuspOrbits`,
 `CuspOrbits.map`, `CuspOrbits.map_surjective`, `CuspOrbits.conj`, `CuspOrbits.conj_bijective`;
 Tau Ceti `TauCeti.GL2Borel`, `TauCeti.GL2Borel.stabilizer_infty`,
@@ -2212,6 +2237,13 @@ Tau Ceti `TauCeti.GL2Borel`, `TauCeti.GL2Borel.stabilizer_infty`,
 - If `k₀` is odd and a unit `u` with `N(u) = −1` has `u·1 ∈ U`, then
   `a_0(H, ux) = N(u)^{−(k₀−2)} a_0(H, x) = −a_0(H, x)` while `ux = xu ∈ xU`, so every constant term
   vanishes, in agreement with `M_k(U) = 0` (§6.5's Check over `ℚ(√5)`).
+- At `U = K₁(𝔫)` and `A = 1`, `x = g_c` has `|det x|_f = N(t_λ𝔡)^{−1}` and `𝔦(x) = t_λ𝔡`, so
+  `c_λ(0, f) = N(t_λ𝔡)^{−1} a_0(H, g_c)`, the constant term of the component whose normalized
+  coefficients are the `c(𝔪, f)`; without the factor `|det x|_f^{1−k}` the formula would give
+  `N(t_λ𝔡)^{−k} a_0(H, g_c)`. Replacing `A` by `2A` replaces `x` by `2⁻¹x`, which multiplies
+  `a_0(H, x)` by `N(2)^{k−2} = 2^{n(k−2)}`, `|det x|_f^{1−k}` by `4^{n(1−k)}` and `N(𝔦(x))^{−k}` by
+  `2^{nk}`, with product `1`, as the normalised constant of
+  OrdinaryAutomorphicFormsAndModularityLifting §2.13 does not change under this scaling.
 
 ### Examples
 
@@ -2224,7 +2256,8 @@ Layers 1–3 and 5; the exact adelic, local-factor and multiplicity-one supplier
 §§6.5–6.6 use AdelicAlgebraicGroups §§5.2 and 5.4 for the levels, arithmetic groups, components and
 level-change cosets.
 §6.7 uses AdelicAlgebraicGroups §§3.1 and 3.6 for the Iwasawa decomposition and the finiteness of
-cusps.
+cusps, and OrdinaryAutomorphicFormsAndModularityLifting §2.13 for the cusps and normalised constant
+terms at the level `K₁(𝔫)`.
 
 ## Layer 7: old and new, newforms, and their invariants
 
@@ -3594,6 +3627,12 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
   primes of `F` (Layer 4.3 there; the LMFDB column `field_bad_primes`) and the intrinsic field
   label prefix `HasLMFDBIntrinsicLabel` (Layer 8.1 there, implemented as Tau Ceti's
   `TauCeti.NumberField.HasLMFDBIntrinsicLabel`).
+- From [OrdinaryAutomorphicFormsAndModularityLifting](../OrdinaryAutomorphicFormsAndModularityLifting/README.md)
+  §2.13: the cusps of `Γ₁(𝔫)`-level in parallel weight, with their enumeration, count and
+  admissibility, and their normalised constant terms. Section 6.7 identifies `Cusp(K₁(𝔫))` and its
+  constant terms with these in parallel weight `k ≥ 2` and does not enumerate them again; its own
+  statements are those at every compact open level, in non-parallel weight and in parallel weights
+  `k ≤ 0`.
 
 ### Not owned here
 
@@ -3834,6 +3873,14 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
 - §3.1 (*Adelic Iwasawa decomposition and integration formula*), for `GL₂` over `F`, its upper Borel
   and `K_v = GL₂(𝒪_v)` at the finite places: its finite part `GL₂(𝔸_{F,f}) = B(𝔸_{F,f})GL₂(𝒪̂_F)`;
   and §3.6 (*Finitely many cusps*), whose `GL₂` case is the finiteness of the cusps of §6.7.
+
+### From TauCetiRoadmap.OrdinaryAutomorphicFormsAndModularityLifting
+
+- §2.13 (*Cusps of `Γ₁(𝔫)`-level and normalised constant terms*): the groups `Γ_{1,λ}(𝔫)` with the
+  ideals `t_λ`, the space `M_k(𝔫)` of tuples with its slash, the cusp set `cusps(𝔫)` with the ideals
+  `𝔦_𝒜`, `𝔪_𝒜`, its count and admissibility, and the normalised constant terms `c_𝒜(0, ·)` with
+  their invariance and kernel statements, in parallel weight `k ≥ 2` over a totally real `F ≠ ℚ`;
+  §6.7 identifies them with `Cusp(K₁(𝔫))` and `a_0(H, ·)`.
 
 ## References
 
