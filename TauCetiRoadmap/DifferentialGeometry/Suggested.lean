@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Geometry.Convex.FullSimplex
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import TauCeti.Geometry.Manifold.Boundary.Orientation
-public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing
+public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
 public import TauCeti.Geometry.Manifold.Degree.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
@@ -12,7 +12,7 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Involution
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 public import TauCeti.Geometry.Manifold.Distribution
-public import TauCeti.Geometry.Manifold.Distribution.IntegralManifold
+public import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Basic
 public import TauCeti.Geometry.Manifold.Flow.Basic
 public import TauCeti.Geometry.Manifold.IntegralCurve.Flow
 public import TauCeti.Geometry.Manifold.IntegralCurve.Maximal
@@ -20,7 +20,7 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Cover.Basic
 public import TauCeti.Geometry.Manifold.Orientation.OrientedAtlas
-public import TauCeti.Geometry.Manifold.Riemannian.Circle
+public import TauCeti.Geometry.Manifold.Riemannian.Circle.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
@@ -982,7 +982,7 @@ local instance :
 
 local instance :
     IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ ((𝓡∂ (n + 1)).boundary M) :=
-  TauCeti.isManifold_boundary (n := n) (k := ∞) M (by simp)
+  TauCeti.isManifold_boundary (n := n) (k := ∞) M
 
 /-- **Layer 12.5.** The induced boundary metric, pulled back by Tau Ceti's boundary immersion. -/
 @[instance_reducible]
@@ -991,8 +991,8 @@ noncomputable def halfSpaceBoundaryMetric :
       TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :=
   immersionMetric (IS := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (IN := 𝓡∂ (n + 1))
     (fun x : (𝓡∂ (n + 1)).boundary M => (x : M))
-    ((TauCeti.isImmersion_subtypeVal_boundary (n := n) (k := ∞) M
-      (by simp)).mfderiv_injective (by simp))
+    ((TauCeti.isImmersion_subtypeVal_boundary (n := n) (k := ∞) M).mfderiv_injective
+      (by simp))
 
 attribute [local instance] halfSpaceBoundaryMetric
 

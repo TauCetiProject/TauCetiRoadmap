@@ -1,130 +1,80 @@
 # Roadmap: derived de Rham cohomology
 
-**Summary.** This roadmap constructs the ordinary algebraic de Rham complex `DeRham.complex`
-on Mathlib's Kähler and exterior-power carriers and derived de Rham cohomology with its Hodge
-and conjugate filtrations. It develops André–Quillen criteria, filtered completion, divided powers
-and PD envelopes, derived Cartier theory, quasisyntomic descent, proper smooth control and the
-derived description of Fontaine's period rings `A_cris` and `B_dR⁺`. Its logarithmic period
-calculation constructs the canonical comparison data and identifies Fontaine's map `ε ↦ log [ε]`.
-The module cotangent, power and completion operations are supplied by DerivedModuleAlgebra.
+**Summary.** The algebraic de Rham complex of a ring map A → B, built from Kähler differentials,
+behaves well when B is smooth over A. For a singular algebra the modules of differentials lose the
+relations that define it, while the cotangent complex and its derived exterior powers record them.
+Derived de Rham cohomology resolves B by polynomial A-algebras, takes the de Rham complex of each
+and totalizes. The result, dR(B/A), is independent of the resolution up to canonical
+quasi-isomorphism. It carries a decreasing Hodge filtration and an increasing conjugate filtration.
+This roadmap constructs the ordinary and derived de Rham complexes, their filtrations and
+completions, and the divided powers they require. It uses them to describe Fontaine's period rings
+`A_cris` and `B_dR⁺`. Rings are commutative and unital.
 
-Derived de Rham cohomology extends differential algebra to singular rings. Its cotangent and power
-operations record relations that ordinary differential modules lose. In characteristic p the
-conjugate filtration links these operations to Cartier theory; under precise flatness and
-complete-intersection hypotheses the resulting complex recovers crystalline cohomology. Completion
-and descent then make these constructions usable on p-adic formal schemes and in period
-comparisons. The main sources are Bhatt's *p-adic derived de Rham cohomology* [Bhatt12],
-Bhatt–Morrow–Scholze's *Topological Hochschild homology and integral p-adic Hodge theory* [BMS19],
-the appendices of Bhatt–Lurie's *Absolute prismatic cohomology* [BL22], Koshikawa–Yao's
-*Logarithmic prismatic cohomology II* [KY], the Stacks Project chapters on the cotangent complex and
-derived completion, and Lurie's *Spectral Algebraic Geometry* §25.2 [SAG] for derived power
-functors.
+The first main results compute the graded pieces of both filtrations. For every ring map A → B, the
+i-th Hodge graded piece is the i-th derived exterior power of the cotangent complex of B over A,
+shifted by [−i]. For example, if f ∈ A is regular and B = A/(f), it is the divided power
+Γⁱ((f)/(f²)) of the conormal module, in degree zero. For every map A → B of 𝔽ₚ-algebras, a derived
+Cartier isomorphism identifies the i-th conjugate graded piece with the same construction for B⁽¹⁾
+over A. Here B⁽¹⁾ is the derived base change of B along the Frobenius of A.
 
-Every derived object of this roadmap has an explicit strict model: a simplicial polynomial resolution,
-the alternating face complex of a simplicial module, the direct-sum or product totalization of a
-bicomplex, a diagram of complexes indexed by `ℤᵒᵖ`, or an inverse limit of a tower of complexes.
-Statements are made in Mathlib's `DerivedCategory` of the relevant abelian category. Affine
-multiplicative structure is the strict commutative differential graded algebra structure of the model
-(the shuffle product of 2.22). Global objects (Čech totalizations over schemes, formal schemes and
-quasisyntomic sites, and crystalline cohomology) carry cup products instead: maps `K ⊗^L_A K → K` in
-`D(A)`, with filtered versions in `DF(A)`, that are associative, unital and graded-commutative in the
-derived category. This is the form of the ringed-site cup product ([StacksSites] §21.33, Lemmas
-21.33.1–21.33.3; Tags 0FPK, 0FPL, 0FPM) used by CrystallineCohomology *Crystalline cup products*.
-The Alexander–Whitney product on the totalization of a cosimplicial commutative dg algebra is not strictly
-commutative, so no strict global dg algebra is asserted; 5.8 states the adapter from the affine models
-to the cup-product target. The [suggested Lean file](Suggested.lean) states the p-basis theorem,
-Bhatt's flatness criteria, Ext in the category of complexes, canonical divided powers on an augmentation ideal,
-and universal PD envelope existence and its regular-immersion presentation. Its module docstring
-identifies the missing objects needed to state the derived, descent and period headline results;
-every construction is specified by the owning roadmap.
+The second group compares derived with ordinary de Rham cohomology. For a map A → B of ℚ-algebras
+the uncompleted derived complex collapses to A: for ℚ[t, t⁻¹] over ℚ it is ℚ, although ordinary de
+Rham cohomology has H¹ = ℚ·dt/t. Completing along the Hodge filtration repairs this. For every
+smooth finitely presented map, the Hodge-completed derived complex is the ordinary de Rham complex.
+For a smooth map of ℤ/pⁿ-algebras with n ≥ 1, no completion is needed. These identifications
+preserve Hodge filtrations and products.
 
-## Scope and ownership
+The third group concerns p-adic periods. Let k be a perfect field of characteristic p, K a finite
+extension of W(k)[1/p], and C the completion of an algebraic closure K̄ of K. Here `A_cris` is the
+p-adic completion of the divided power envelope of the kernel of Fontaine's homomorphism θ from the
+Witt vectors of the tilt of the valuation ring of C onto that ring. The p-completed derived de Rham
+complex of the ring of integers of K̄ over W(k) is `A_cris`. Its Hodge filtration is the completed
+divided power filtration, and the identification preserves Frobenius and the Galois action.
+Inverting p in each Hodge quotient before passing to the limit gives `B_dR⁺`.
 
-This roadmap owns André–Quillen homology and its local complete-intersection and regularity
-criteria; algebraization, simplicial square-zero lifting and the adic perfect-system adapter;
-filtered derived categories, completion, completed tensor products and the Beilinson t-structure;
-divided powers, relative PD polynomial algebras, regular envelopes, their completions and `A_cris`;
-the ordinary algebraic de Rham complex with its differential-symbol presentation, pullback and
-universal property; derived de Rham with its Hodge and conjugate filtrations, completions and
-base-linear sheaf realizations; derived Cartier theory, PD conjugate filtrations, quasisyntomic
-sites and descent, period-ring descriptions and proper smooth control. Section 6.20 owns the shared
-free-prelog, Gabber log cotangent and log derived de Rham constructors and their canonical period
-specialization used by §6.21.
+The last main theorem recovers Fontaine's map ε ↦ log[ε] from logarithmic differentials. Here ε runs
+over ℤₚ(1), the compatible systems of pⁿ-th roots of unity in C, and log[ε] is the convergent
+logarithm of its Teichmüller lift. Logarithmic derived de Rham cohomology of the ring of integers of
+K̄, with the log structure of its nonzero elements, turns the d log of roots of unity into a
+Galois-equivariant map β from ℤₚ(1) to Fil¹ `A_cris`. The theorem is β(ε) = log[ε]. The two maps
+agree on the first graded piece, and their difference, an equivariant map into Fil² `A_cris`,
+vanishes by Tate's theorem that the nonzero Tate twists of C have no Galois invariants.
 
-It uses, without restating:
+The roadmap builds on [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) for polynomial
+resolutions, the cotangent complex and derived completion of modules.
+[PerfectoidSpaces](../PerfectoidSpaces/README.md) supplies perfectoid fields and the principal
+kernel of θ, and [PadicPeriodRings](../PadicPeriodRings/README.md) the structure of `B_dR⁺` and
+Tate's theorem. The main user is CrystallineCohomology, which builds the comparisons with
+crystalline cohomology on this roadmap's results. Prismatic cohomology lies outside this roadmap and
+is built on it.
 
-- **DGAInfinity** Layer 1 for unital cochain DG algebras, DG algebra morphisms, tensor products
-  and their Koszul signs; strict affine models use this carrier with the graded-commutativity
-  and odd-square-zero predicates of 2.21.
-- **EnhancedDerivedSheaves** §§0.1–0.3 for `ClassicalDerived.enhancedCategory`,
-  `ClassicalDerived.replacements`, `ClassicalDerived.tensorHom` and `ClassicalDerived.inverseLimits`
-  on small ringed sites. EnhancedDerivedSheaves §E1.F3.H1 identifies module derived Hom with
-  the point-site enhancement, and §E1.8.DMA.1 supplies the affine tensor comparison;
-  §5.8 here supplies the base-linear sheaf and filtration adapters.
-- **EnhancedDerivedSheaves** §E1.4 for `enhancedPullback` and `enhancedPushforward` on ringed topoi,
-  used for the base-linear sheaf realization of §5.8.
-- **PadicPeriodRings** §§1.1–1.5 for `completedGaloisAction`, `padicComplex_fixed_eq`,
-  the finite-`K` case of `tateSen_H0` and *The de Rham period rings* for finite extensions of `ℚ_p`.
-  **PadicPeriodRings** §2 supplies `PadicFieldCompletion` and
-  `tateSen_H0` for arbitrary perfect residue fields, and §4.1 `generalBasePeriodRings`
-  supplies their period structures. Sections 5.11 and 5.14 identify these supplied interfaces with
-  the period setup; §§5.12–5.15 supply the derived-de-Rham/PD-filtered `A_cris` comparison
-  and its `Fil²` vanishing consequence. Its §3 `periodPDEnvelope` owns the ordinary principal
-  envelope and completed carrier on `O_C`; §PD.7 identifies the general envelope with that
-  carrier, and §5.13 identifies the two maps into its §4.1 de Rham period carrier.
-- **DerivedModuleAlgebra** §1.T.1 / *lim and lim¹ of a tower*, *The six-term sequence of lim
-  and lim¹*, *The Milnor sequence for towers of complexes* and *Mittag-Leffler towers have
-  vanishing lim¹* for the tower calculations underlying DerivedModuleAlgebra §1.1.
-- **DerivedModuleAlgebra** §§0.DP.2–0.DP.3 supplies the homogeneous divided-power grading,
-  base change, augmentation and base-ideal intersection. Layer PD here supplies divided powers
-  on generators and compatible sums, principal and flat extension, weighted filtrations,
-  relative PD polynomial algebras, regular envelopes, their completions and `A_cris`.
-- **PerfectoidSpaces** for integral perfectoid rings `IsIntegralPerfectoid` (§P1.24) and their
-  comparison with perfectoid Tate rings (§P1.25), Fontaine's `θ` and its principal primitive kernel
-  (§P1.17–§P1.18), perfectoid fields (§P1.10–§P1.11), and
-  `isPerfectoidField_of_isAlgClosed` (§P3.7) for complete algebraically closed nontrivially valued
-  fields of residue characteristic `p`. Its §P4.15.1
-  `semiperfectoidFiniteIdealDescent` supplies module models over simplicial bases for 1.11.1,
-  using DerivedModuleAlgebra §§0.1–0.4, 0.14 and 1.1–1.9.
-- **SchemeAndStackFoundations** for the derived categories of quasi-coherent complexes on schemes
-  (§2.18), used for cotangent powers and Hodge graded pieces, Néron–Popescu desingularization (§0.15)
-  and the formal spectrum of an adic ring with its
-  adic thickening systems (§4.7).
-- **DerivedModuleAlgebra** for the Koszul complex of a finite sequence with its tensor
-  formula and regular-sequence resolution (§0.K.1) and for the homogeneous pieces `Γ^d` of Mathlib's
-  divided power algebra with their base change (§0.DP.2).
-- **EnhancedDerivedSheaves** §E1.9 (`perfect_proper_pushforward`) for perfectness and
-  arbitrary base change of proper finitely presented pushforward of target-flat finitely presented
-  modules, and DerivedModuleAlgebra §1.E.1
-  `perfectInverseSystemEffectivity` for compatible perfect systems; 1.13 supplies its adic adapter.
-- Mathlib and Tau Ceti for the carriers listed under *Exact supplier contracts*.
+The layers follow the order of construction. Layer 0 proves André–Quillen criteria: for example, a
+flat finitely presented map is a local complete intersection exactly when its cotangent complex is
+perfect of Tor amplitude [−1, 0]. Layers 1 and PD treat completion and divided powers. Layers 2 to 4
+construct the de Rham complexes, their filtrations and Cartier theory. Layers 5 and 6 develop
+quasisyntomic descent and prove the period results. The [suggested Lean file](Suggested.lean) states
+headline results that need only Mathlib's objects; its docstring names what the others need.
 
-Boundaries with neighbouring roadmaps:
+## How to read the build
 
-- DerivedModuleAlgebra §§0.1–0.17, 0.25 and 1.1–1.9 owns module derived tensor, the full
-  cotangent complex `Algebra.CotangentComplex`, its square-zero obstruction class, integral
-  derived powers, module limits, ideal completion and complete flatness. PerfectoidSpaces
-  §§P0.19–P0.24 uses the same API for its almost and semiperfectoid specializations.
-- CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.5, CR.DDR.5.8–CR.DDR.5.10,
-  CR.DDR.5.18, CR.DDR.5.20–CR.DDR.5.22 and CR.DDR.6.1–CR.DDR.6.20 owns crystalline
-  comparisons, derived de Rham–Witt theory and logarithmic applications of the shared constructors
-  of §6.20, including derivation and extension classifiers, log crystalline comparison and log descent.
-  It consumes the de Rham, Cartier, descent and PD algebra here, including the raw lci scheme
-  interface of §5.8.1. The restricted period-envelope calculation of §5.12 and the logarithmic
-  period adapter of §6.20 are owned here. CrystallineCohomology §§CR.DDR.6.1–CR.DDR.6.2,
-  CR.DDR.6.4–CR.DDR.6.5, CR.DDR.6.7 and CR.DDR.6.9–CR.DDR.6.10 use §6.20's public
-  constructors and exported laws; their additional general crystalline and logarithmic results
-  remain in CrystallineCohomology.
-- DifferentialGeometry, Layers 0–6, constructs differential forms on smooth real manifolds; Layer 2
-  here constructs algebraic Kähler forms over arbitrary commutative rings. AlgebraicVectorBundles,
-  Layer 0, supplies ordinary sheaf tensor, dual and exterior operations; the derived cotangent powers
-  here retain negative cohomology and integral divided-power behaviour.
-- The Rees algebra of an ideal, `TauCeti.RingTheory.ReesAlgebra.Grading`, is a graded algebra
-  attached to an ideal; the Rees description of 1.14 is an equivalence of filtered and graded
-  derived categories for arbitrary filtrations, with derived quotient by `t`.
-- Prismatic cohomology, `A_inf`-cohomology, Breuil–Kisin modules, the rational period rings beyond
-  `B_dR⁺` and `B_dR`, and comparison theorems with étale cohomology are outside this roadmap; they
-  are built on it.
+The layers follow the construction order. DerivedModuleAlgebra supplies the module prefix. Layer 0
+develops André–Quillen criteria and p-bases. Layer 1 develops algebraization, filtered categories
+and geometric completion estimates. Layer PD constructs divided powers, regular envelopes and
+`A_cris`. Layers 2–3 construct ordinary and derived differential algebra, their filtrations, Cartier
+theory and smooth comparisons. Layer 4 computes PD conjugate filtrations and the torsion boundary.
+Layer 5 constructs quasisyntomic covers and descent, base-linear scheme realization, period
+descriptions and proper smooth control. Layer 6 proves the logarithmic period formula from explicit
+comparison data.
+
+Construct §3.3 before §3.2 and §2.28 before §3.6.1, which uses §§3.3–3.6. Before §1.12, use
+PerfectoidSpaces §P4.15.1 and construct §1.11.1; its module inputs are in DerivedModuleAlgebra
+§§0.1–0.4, 0.14 and 1.1–1.9. The dual-number Check in §2.25 is a direct calculation in the regular PD
+envelope and its divided-power-filtration completion.
+
+Within a layer, each subsection names its target, states it with its hypotheses and source, lists
+its API as named laws, and gives discriminating **Checks**. *Needs* lists the earlier subsections
+and suppliers a target uses; references to earlier subsections of this roadmap are by layer and
+title. A source paragraph placed under a group heading applies to every subsection of that group.
 
 ## Conventions
 
@@ -205,110 +155,6 @@ de Rham namespace, `DerivedDeRham.*` names in the derived namespace, the divided
 `Suggested.lean` under `TauCetiRoadmap.DerivedDeRhamCohomology.PD`, and the cotangent complex is
 `Algebra.CotangentComplex`, the name under which DerivedModuleAlgebra §0.4 and PerfectoidSpaces
 §P0.19 cite it.
-
-## Exact supplier contracts
-
-### From Mathlib (pinned at `6b7abb3`)
-
-- Homological algebra: `DerivedCategory`, `DerivedCategory.Q`, `DerivedCategory.singleFunctor`,
-  `DerivedCategory.homologyFunctor`, `HasDerivedCategory.standard`, `CochainComplex.of`,
-  `HomologicalComplex`, the triangulated structure and t-structure of `DerivedCategory`,
-  `CategoryTheory.Abelian.Ext`, and `CategoryTheory.Tor` for module categories. These are the
-  carriers of every derived statement; DerivedModuleAlgebra §0.2 constructs the module derived tensor, and DerivedModuleAlgebra §1.1 constructs
-  the module derived limit using the DerivedModuleAlgebra §1.T.1 tower contracts below.
-- Simplicial algebra: `CategoryTheory.SimplicialObject`, `CategoryTheory.SimplicialObject.Augmented`,
-  `CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy`,
-  `AlgebraicTopology.alternatingFaceMapComplex` and the Dold–Kan correspondence
-  `AlgebraicTopology.DoldKan`.
-- Differentials and cotangent truncations: `KaehlerDifferential`, `KaehlerDifferential.D`,
-  `KaehlerDifferential.kerTotal`, `KaehlerDifferential.quotKerTotalEquiv`,
-  `KaehlerDifferential.span_range_derivation`, `KaehlerDifferential.polynomialEquiv_D`,
-  `KaehlerDifferential.mvPolynomialBasis`, `KaehlerDifferential.map`, `Derivation.leibniz`,
-  `Derivation.leibniz_pow`, `Derivation.map_algebraMap`, `Derivation.map_one_eq_zero`,
-  `derivationToSquareZeroEquivLift`, `Algebra.Extension.cotangentComplex`,
-  `Algebra.Extension.toKaehler`, `Algebra.Extension.exact_cotangentComplex_toKaehler`,
-  `Algebra.H1Cotangent`, `Algebra.Generators.equivH1Cotangent`.
-- Exterior algebra: `ExteriorAlgebra`, `ExteriorAlgebra.exteriorPower` (notation `⋀[B]^n`),
-  `exteriorPower.ιMulti`, `exteriorPower.ιMulti_span_of_span`, `exteriorPower.zeroEquiv`,
-  `exteriorPower.oneEquiv`, `exteriorPower.presentation`, `exteriorPower.alternatingMapLinearEquiv`,
-  `ExteriorAlgebra.gradedAlgebra`, `AlternatingMap.map_eq_zero_of_eq`, `AlternatingMap.map_swap`,
-  `Finsupp.linearCombination`, `Submodule.liftQ`, `Module.Presentation.restrictScalars`.
-- Commutative algebra: `IsAdicComplete`, `AdicCompletion`, `RingTheory.Sequence.IsRegular`,
-  `RingTheory.Sequence.IsWeaklyRegular`, `Ideal.ofList`, `Module.Flat`, `Module.FaithfullyFlat`,
-  `Algebra.Smooth`, `Localization.Away`, `LaurentPolynomial`, `MvPolynomial`, `Polynomial`.
-- p-adic and perfectoid carriers: `PadicInt`, `Padic`, `ZMod`, `frobenius`, `WittVector`,
-  `WittVector.teichmuller`, `PreTilt`, `PreTilt.untilt`, `WittVector.fontaineTheta`,
-  `WittVector.fontaineTheta_teichmuller`, `surjective_fontaineTheta`, `fontaineThetaInvertP`,
-  `BDeRhamPlus` (the `ker θ[1/p]`-adic completion of `𝕎(R♭)[1/p]`) and `BDeRham`; `A_inf(R)` means
-  `WittVector p (PreTilt R p)`.
-- Divided powers: `DividedPowers`, `DividedPowerAlgebra`, `DividedPowerAlgebra.dp`.
-- Geometry: `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.Smooth`,
-  `AlgebraicGeometry.LocallyOfFinitePresentation`, `AlgebraicGeometry.Scheme.smallEtaleTopology`.
-- Galois actions: `AlgEquiv` acting on rings of integers, and `Field.absoluteGaloisGroup`.
-
-For the ordinary de Rham differential, consult [StacksDR], §10.132, pp.334–336, and [StacksExterior],
-Lemma 10.13.4, p.28. [Riou] is an independent direct-presentation design for the same complex
-proposed for Mathlib; follow its mathematical shape and adopt its API if Mathlib incorporates it.
-
-### From Tau Ceti (pinned at `a91d3aa`)
-
-- `KaehlerDifferential.mapSemilinear` and `KaehlerDifferential.mapSemilinear_D`
-  (`TauCeti.RingTheory.Kaehler.MapSemilinear`): the weight-one semilinear pullback of Kähler
-  differentials, extended to all exterior degrees in 2.13.
-- `TauCeti.ArtinRees.exists_controlled_lift` (`TauCeti.RingTheory.Ideal.ArtinRees`): the ordinary
-  Artin–Rees control used in DerivedModuleAlgebra §1.4's Noetherian completion comparison.
-- `reesAlgebra.grade`, `reesAlgebra.gradedAlgebra`, `reesAlgebra.gradeZeroEquiv`
-  (`TauCeti.RingTheory.ReesAlgebra.Grading`): the ideal Rees algebra, distinguished from 1.14.
-
-### From TauCetiRoadmap roadmaps
-
-| Supplier | Interface used here |
-|---|---|
-| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §§0.1–0.17, 0.25, 1.1–1.9 | Simplicial polynomial resolutions, K-flat module derived tensor, the cotangent complex and its deformation theory, integral derived powers, module derived limits, ideal completion, Koszul completion towers, complete flatness and module descent. |
-| EnhancedDerivedSheaves §§E1.F3.H1, E1.8.DMA.1 | Point-site derived-Hom comparison and ordinary affine comparison of module derived tensor. |
-| [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §§0.1–0.3 | `ClassicalDerived.enhancedCategory`, `ClassicalDerived.replacements` and `ClassicalDerived.tensorHom` supply unbounded localization, K-injective/K-flat replacements and tensor–Hom adjunction on small ringed sites. Section 5.8 uses `ClassicalDerived.inverseLimits` for sheaf towers, retaining derived products. EnhancedDerivedSheaves §E1.F3.H1 supplies the point-site derived-Hom comparison, and §E1.8.DMA.1 supplies affine tensor comparison. |
-| [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §E1.4 | `enhancedPullback` and `enhancedPushforward` supply ringed inverse/direct image, adjunction and composition. Section 5.8 transports these to the base coefficient sheaf and its filtered diagrams. |
-| [PadicPeriodRings](../PadicPeriodRings/README.md) §§1.1–1.5 | For finite `K/ℚ_p`, `completedGaloisAction`, `padicComplex_fixed_eq`, the finite-`K` case of `tateSen_H0` and *The de Rham period rings*: the continuous Galois action, fixed field and nonzero-twist invariants, and the `BDeRhamPlus`/`BDeRham` DVR, residue and graded-twist structure. Sections 5.11, 5.14 and 5.15 use these on their finite-local-field domain and compare their structures with the derived/PD-filtered `A_cris` description of §§5.12–5.13. |
-| [PadicPeriodRings](../PadicPeriodRings/README.md) §2, §4.1 | `PadicFieldCompletion` and `tateSen_H0` supply the completion of the algebraic closure, its continuous action and Tate-twist invariants for complete discretely valued characteristic-zero fields with arbitrary perfect residue field. `generalBasePeriodRings` supplies the period structures and their agreement with its specializations to finite extensions `K/ℚ_p`. Sections 5.11 and 5.14 identify these with Mathlib's period carriers; §5.15 derives the `Fil² A_cris` vanishing from these inputs and §§5.12–5.14. |
-| [PadicPeriodRings](../PadicPeriodRings/README.md) §3 | `periodPDEnvelope`: the ordinary principal envelope on `O_C`, its presentation in `A_inf[1/p]`, p-adic completion, initial properties, `θ_cris`, logarithm and functorial maps. Section PD.7 identifies its general envelope specialization with these supplied objects and maps; §5.13 identifies the derived period map with the supplied §4.1 map. |
-| [DGAInfinity](../DGAInfinity/README.md) Layer 1 | Unital cochain DG algebras, DG morphisms, tensor products, units and Koszul signs. Section 2.21 defines strict graded commutativity and odd-square-zero conditions on this carrier; §§2.22 and 2.27 use its strict affine models. |
-| [PerfectoidSpaces](../PerfectoidSpaces/README.md) §P4.15.1 | `semiperfectoidFiniteIdealDescent` supplies derived module models over simplicial commutative bases, their derived tensors, mapping complexes and compatible Koszul systems. Section 1.11.1 uses this adapter for connective square-zero kernels. Its module inputs are DerivedModuleAlgebra §§0.1–0.4, 0.14 and 1.1–1.9. |
-| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §1.E.1 | `perfectInverseSystemEffectivity`: compatible perfect complexes over a surjective ring tower with locally nilpotent kernels have a perfect derived limit with the specified derived reductions (Stacks Tag 0CQG). Section 1.13 derives finite-stage perfectness from `K₁` by nilpotent lifting and adds derived completeness and pseudo-coherence. |
-| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §1.T.1 / *lim and lim¹ of a tower*, *Mittag-Leffler towers*, *Mittag-Leffler towers have vanishing lim¹*, *The six-term sequence of lim and lim¹*, *The Milnor sequence for towers of complexes* | `CompactCoefficients.Tower.lim` and `CompactCoefficients.Tower.limOne` are the kernel and cokernel of `Tower.shift` on `ℕ`-indexed abelian-group towers; the six-term sequence is natural for levelwise short exact sequences, and Milnor applies to degreewise-surjective cochain-complex towers. Mittag-Leffler means eventual stabilization of transition images and kills `lim¹`; surjective or finite group towers satisfy it. DerivedModuleAlgebra §1.1 retains the induced module action and constructs the module derived-limit functor. |
-| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §0.DP.3 | The divided power algebra `Γ_A(M)`, its augmentation, its augmentation ideal and its intersection with a base ideal. |
-| DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.5 | Divided powers from identities on generators, gluing and extension, the divided power filtration, canonical powers on `(p)` including `p = 2`, and relative PD polynomial algebras. |
-| DerivedDeRhamCohomology §PD.6 | Divided power envelopes relative to a PD base with their filtered universal maps, envelopes of regular immersions, flat base change, and completed envelopes; in particular the explicit regular envelopes, tensor discreteness, flatness and reduction of [Bhatt12], Lemmas 3.37–3.38, pp.16–17. |
-| DerivedDeRhamCohomology §PD.7; [PadicPeriodRings](../PadicPeriodRings/README.md) §3 | The `A_cris(R)` envelope for general rings and `θ_cris`, with `Crystalline.fontaineEnvelope_initial`, `Crystalline.fontaineEnvelope_theta`, `Crystalline.fontaineEnvelope_identify`, `Crystalline.fontaineEnvelope_map`, and the change of perfect presentation `Crystalline.fontaineEnvelope_ofPerfectPresentation`. On `O_C`, `Crystalline.fontaineEnvelope_periodPDEnvelope` identifies them with PadicPeriodRings §3's principal envelope, presentation, p-adic completion and `θ_cris` by their initial properties. |
-| [PerfectoidSpaces](../PerfectoidSpaces/README.md) §§P1.10–P1.11, P3.7 | Perfectoid fields (§§P1.10–P1.11); `isPerfectoidField_of_isAlgClosed` (§P3.7) makes a complete algebraically closed nontrivially valued nonarchimedean field of residue characteristic `p` perfectoid. |
-| PerfectoidSpaces §P1.17–§P1.18 | Fontaine's `θ : W(S♭⁺) → S⁺` for a perfectoid Tate pair, its surjectivity, and its kernel generated by a primitive nonzerodivisor `ξ`; for `ℂ_p`, `ker θ = (p − [p♭])`. |
-| PerfectoidSpaces §P1.24–§P1.25 | `IsIntegralPerfectoid` (BMS Definition 3.5) with the Frobenius criterion of [BMS] Lemma 3.10 and the examples `ℤ_p^cycl`, `𝒪_{ℂ_p}` and the p-adic completion of `ℤ_p^cycl[T^{1/p^∞}]`. |
-| [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) §0.15 | Néron–Popescu desingularization: a regular map of Noetherian rings is a filtered colimit of smooth algebras ([Stacks] Tag 07GB). |
-| SchemeAndStackFoundations §2.18 | `Coherent.DQCoh`, `Coherent.DQCoh.affineEquiv`, `derivedTensor`, `totalDirectImage`, `torIndependent_baseChange` for cotangent powers and Hodge graded pieces. The full base-linear de Rham complex uses the ringed-site realization of 5.8. |
-| SchemeAndStackFoundations §4.7 | `Formal.AdicRing`, `Formal.AdicThickeningSystem` and `Spf A` as the system `Spec(A/I^(n+1))`, with morphisms of adic rings. |
-| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §0.K.1 | The Koszul complex `K(x)` of a finite sequence (exterior-algebra terms, `d₁(v) = Σ x_i v_i`, `H₀ = A/(x)`), its tensor formula `K(x,y) ≅ K(x) ⊗ K(y)`, functoriality, and the regular-sequence resolution. Here it is reindexed from homological degree `n` to cohomological degree `−n`: for the empty sequence it is `A`, for `(p)` over `ℤ` it resolves `F_p`, and for `(0)` it has `A` in degrees `−1` and `0`. |
-| DerivedModuleAlgebra §0.DP.2 | The homogeneous piece `Γ^d_A(M)` of Mathlib's `DividedPowerAlgebra`, its functoriality and arbitrary base change, and `Γ^d ≅ TSym^d` for free modules. |
-| [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §E1.9 | `perfect_proper_pushforward`: for a finitely presented morphism `f : X → Y` of algebraic spaces, `E` perfect on `X` and a bounded complex `G•` of finitely presented `O_X`-modules, termwise flat over `Y` with support proper over `Y`, `Rf_*(E ⊗^L G•)` is perfect and its formation commutes with every base change `Y′ → Y`, with no Noetherian hypothesis on `Y`. 5.23 uses the case `E = O_X`, `G• = Ω^i_(X_n/A_n)` of a proper smooth scheme over `A_n`, which is [StacksPerfect] Lemma 36.30.4(2) (Tag 0B91). |
-
-## How to read the build
-
-The layers follow the construction order. DerivedModuleAlgebra supplies the module prefix. Layer 0
-develops André–Quillen criteria and p-bases. Layer 1 develops algebraization, filtered categories
-and geometric completion estimates. Layer PD constructs divided powers, regular envelopes and
-`A_cris`. Layers 2–3 construct ordinary and derived differential algebra, their filtrations, Cartier
-theory and smooth comparisons. Layer 4 computes PD conjugate filtrations and the torsion boundary.
-Layer 5 constructs quasisyntomic covers and descent, base-linear scheme realization, period
-descriptions and proper smooth control. Layer 6 proves the logarithmic period formula from explicit
-comparison data.
-
-Construct §3.3 before §3.2 and §2.28 before §3.6.1, which uses §§3.3–3.6. Before §1.12, use
-PerfectoidSpaces §P4.15.1 and construct §1.11.1; its module inputs are in DerivedModuleAlgebra
-§§0.1–0.4, 0.14 and 1.1–1.9. The dual-number Check in §2.25 is a direct calculation in the regular PD
-envelope and its divided-power-filtration completion.
-
-Within a layer, each subsection names its target, states it with its hypotheses and source, lists
-its API as named laws, and gives discriminating **Checks**. *Needs* lists the earlier subsections
-and suppliers a target uses; references to earlier subsections of this roadmap are by layer and
-title. A source paragraph placed under a group heading applies to every subsection of that group.
 
 ## Layer 0: André–Quillen criteria and local differential algebra
 
@@ -2869,7 +2715,7 @@ p-torsion-free (for instance if `R` is), the canonical map `D_(A,0)(ker θ)→D(
 where `J̄₀` is the divided power ideal of `D_(A,0)(ker θ)`. `(c)` Principal case. Assume `ker θ` is
 generated by an element `ξ` whose image in `A/p=R♭` is a non-zero-divisor (so that `(p,ξ)` is a regular
 sequence in `A`). Then `D(R)=A⟨x⟩/(x−ξ)` is p-torsion-free and equals the subring `A[ξⁿ/n!:n≥0]` of `A[1/p] (x^[n]↦ξⁿ/n!)`; `A_cris(R)` is its p-adic completion and is p-torsion-free. For `R=O_C`, this is the
-presentation and completion supplied by PadicPeriodRings §3, under the specialization below.
+presentation and completion supplied by PadicPeriodRings §§4.1–4.3, under the specialization below.
 `(d)` Maps. `θ` extends
 uniquely to a divided power morphism `θ_cris:(A_cris(R),J̄^)→(R,pR,γ)`; it kills `γ_n(x)` for `x∈ker θ`
 and `n≥1`, and if `θ` is surjective and `R` is p-torsion-free it is surjective with kernel the closure of
@@ -2887,15 +2733,15 @@ The API:
 - `Crystalline.fontaineEnvelope_initial`: Let `(C,K,ε)` be a divided power ring with `C` p-adically
   complete and separated, `p∈K` and `ε_n(p)=pⁿ/n!` for all `n`. Every ring map `f:𝕎(R♭)→C` with `f(ker θ)⊆K`
   extends uniquely to a divided power morphism `(A_cris(R),J̄^)→(C,K,ε)`. On `O_C` this agrees with
-  PadicPeriodRings §3's completed initial property under `Crystalline.fontaineEnvelope_periodPDEnvelope`.
+  PadicPeriodRings §§4.1–4.3's completed initial property under `Crystalline.fontaineEnvelope_periodPDEnvelope`.
 - `Crystalline.fontaineEnvelope_theta`: `θ_cris:(A_cris(R),J̄^)→(R,pR,γ)` is the unique divided power
   morphism restricting to `θ` on `𝕎(R♭)`; `θ_cris(γ_n(x))=0` for `x∈ker θ` and `n≥1`. If `θ` is surjective and `R`
   is p-torsion-free, `θ_cris` is surjective and its kernel is the closure of the sub-PD ideal
-  generated by `ker θ`. On `O_C` it is PadicPeriodRings §3's `θ_cris` under the same identification.
+  generated by `ker θ`. On `O_C` it is PadicPeriodRings §§4.1–4.3's `θ_cris` under the same identification.
 - `Crystalline.fontaineEnvelope_identify`: In the principal case `(c)`, the p-adic completion of the
   subring `𝕎(R♭)[ξⁿ/n!:n≥0]` of `𝕎(R♭)[1/p]` is isomorphic to `A_cris(R)` as a `𝕎(R♭)`-algebra, by the
   completion of the isomorphism `𝕎(R♭)⟨x⟩/(x−ξ)→𝕎(R♭)[ξⁿ/n!]`, `x^[n]↦ξⁿ/n!`; both rings are
-  p-torsion-free. On `O_C` use PadicPeriodRings §3's presentation, embedding and completion,
+  p-torsion-free. On `O_C` use PadicPeriodRings §§4.1–4.3's presentation, embedding and completion,
   transported by `Crystalline.fontaineEnvelope_periodPDEnvelope`.
 - `Crystalline.fontaineEnvelope_eq_trivialBase`: If `𝕎(R♭)/ker θ` is p-torsion-free, the canonical map
   `D_(𝕎(R♭),0)(ker θ)→D(R)` is an isomorphism of `𝕎(R♭)`-algebras, and the divided power ideal of `D(R)`
@@ -3004,7 +2850,7 @@ Mathlib `WittVector.map`; Mathlib `WittVector.eq_of_apply_teichmuller_eq`.
 **Specialization to the ordinary period envelope.** Let `C` be a complete algebraically closed
 nonarchimedean field of characteristic zero and residue characteristic `p`, and let `O_C` be its
 valuation ring. Use PerfectoidSpaces §§P1.17–P1.18 to identify `A_inf` and `θ` with the data of
-PadicPeriodRings §3 `periodPDEnvelope`. Its principal envelope, presentation
+PadicPeriodRings §§4.1–4.3 `periodPDEnvelope`. Its principal envelope, presentation
 `A_inf⟨x⟩/(x−ξ) ≃ A_inf[ξⁿ/n!:n≥0]`, p-torsion-freeness, separated p-adic completion and
 `θ_cris` are supplied by that section. Construct
 `Crystalline.fontaineEnvelope_periodPDEnvelope`: the unique `A_inf`-algebra isomorphism from
@@ -3015,7 +2861,7 @@ PD ideal `J = J₀ + pD`, its powers, and separately the small ideal `J₀` gene
 and its PD filtration, including their closures after completion. Thus they preserve the Hodge
 filtration coming from `J₀`; its first quotient is `O_C`, whereas the quotient by `J` is `O_C/p`.
 The presentation comparison sends `x^[n]` to the supplied `ξⁿ/n!`; its completion identifies
-`Crystalline.fontaineEnvelope_identify` on `O_C` with PadicPeriodRings §3's completed presentation.
+`Crystalline.fontaineEnvelope_identify` on `O_C` with PadicPeriodRings §§4.1–4.3's completed presentation.
 
 Prove compatibility with the `A_inf` structure map, `θ_cris`, every divided power, the
 ordinary completion maps, and functorial maps of Fontaine data. The completed isomorphism carries
@@ -3028,7 +2874,7 @@ the uncompleted envelope and continuity. Section 5.13 compares the maps from the
 pp.76–79; Stacks, Lemma 60.2.1, Tag 07H8 (the envelope universal property).
 *Needs:* §PD.7 `Crystalline.fontaineEnvelope_initial`, `Crystalline.fontaineEnvelope_identify`
 and `Crystalline.fontaineEnvelope_eq_trivialBase`; §PD.6 completed-envelope lift and uniqueness;
-PerfectoidSpaces §§P1.17–P1.18; PadicPeriodRings §3 `periodPDEnvelope` and §4.1
+PerfectoidSpaces §§P1.17–P1.18; PadicPeriodRings §§4.1–4.3 `periodPDEnvelope` and §5.1
 `generalBasePeriodRings` for the actions.
 
 **Checks.**
@@ -3478,10 +3324,10 @@ with the dg-algebra structure carried by the strict model.
 pp.5–6; [StacksCt], Remark 5.5 and Lemmas 5.6–5.7, Tags 08QI, 08QJ, 08QK, pp.9–10; [DoldPuppe] §2
 (the generalized Eilenberg–Zilber theorem), pp.211–219.
 
-*Needs:* Layer 2: The ordinary algebraic de Rham complex; Layer 2: The functorial map of ordinary de
-Rham complexes; Layer 2: Ordinary polynomial base change and Künneth; DerivedModuleAlgebra §0.1
+*Needs:* §2.12 (*The ordinary algebraic de Rham complex*); §2.19 (*The functorial map of ordinary de
+Rham complexes*); §2.20 (*Ordinary polynomial base change and Künneth*); DerivedModuleAlgebra §0.1
 Simplicial polynomial resolutions; DerivedModuleAlgebra §0.2 Derived tensor products on module
-derived categories; Layer 1: Filtered derived categories; DGAInfinity Layer 1 (DG algebras, DG
+derived categories; §1.14 (*Filtered derived categories*); DGAInfinity Layer 1 (DG algebras, DG
 morphisms and signed tensor products).
 
 Prove the following named laws.
@@ -3547,9 +3393,11 @@ differential is formed before realization, not defined only on cotangent homolog
 [BL22], Appendix E, Construction E.2, pp.232–233; [StacksCt] Lemmas 5.6–5.7, Tags 08QJ, 08QK,
 pp.9–10.
 
-*Needs:* Layer 2: De Rham cohomology from polynomial resolutions; DerivedModuleAlgebra §0.4 The full
-cotangent complex; DerivedModuleAlgebra §0.14 Derived exterior powers; DerivedModuleAlgebra §0.1
-Simplicial polynomial resolutions; Layer 1: Filtered derived categories.
+*Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); DerivedModuleAlgebra §0.4 The
+full cotangent complex; DerivedModuleAlgebra §0.14 Derived exterior powers; DerivedModuleAlgebra
+§0.1 Simplicial polynomial resolutions; DerivedModuleAlgebra §0.3 Derived functors of non-additive
+functors; DerivedModuleAlgebra §0.17 Exterior powers of a triangle and décalage; §1.14 (*Filtered
+derived categories*).
 
 Lean: `DerivedDeRham.hodgeGradedPieces`.
 
@@ -3570,9 +3418,9 @@ p-completion are different operations.
 
 [BL22], Appendix E, Construction E.14 and Remark E.15, p.235.
 
-*Needs:* Layer 2: De Rham cohomology from polynomial resolutions; Layer 2: Hodge graded pieces of
-derived de Rham; Layer 1: Completion of a filtered object; Layer 1: Completed filtered tensor
-products; DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
+*Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); §2.24 (*Hodge graded pieces of
+derived de Rham*); §1.15 (*Completion of a filtered object*); §1.17 (*Completed filtered tensor
+products*); DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
 Milnor sequence for towers of complexes*; DGAInfinity Layer 1 (strict DG models and morphisms).
 
 Prove the following named laws.
@@ -3609,10 +3457,10 @@ algebras the mod-p computation uses the ordinary reductions; general reductions 
 [Bhatt12], Definition 8.1, Lemmas 8.2–8.3, pp.31–32; [BL22], Appendix E, Construction E.3 and Remark
 E.4, p.233.
 
-*Needs:* Layer 2: De Rham cohomology from polynomial resolutions; DerivedModuleAlgebra §1.3 The
+*Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); DerivedModuleAlgebra §1.3 The
 derived completion reflector; DerivedModuleAlgebra §1.5 When ordinary quotient towers compute
-completion; Layer 1: Completed filtered tensor products; DerivedModuleAlgebra §1.1 Derived limits of
-towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+completion; §1.17 (*Completed filtered tensor products*); DerivedModuleAlgebra §1.1 Derived limits
+of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
 
 Prove the following named laws.
 
@@ -3646,11 +3494,11 @@ graded-commutative `A`-dg algebras with odd squares zero, continuous differentia
 
 [Prisms], §1.2; §4 Hodge–Tate universal map after Lemma 4.10, pp.10–11, 39–40.
 
-*Needs:* Layer 1: Elkik algebraization of completely smooth and étale algebras; DerivedModuleAlgebra
-§1.7 Complete flatness and complete faithful flatness; DerivedModuleAlgebra §0.12 The smooth
-cotangent computation; Layer 2: The universal differential graded algebra; Layer 2: The ordinary
-algebraic de Rham complex; SchemeAndStackFoundations §4.7 (`Formal.AdicRing`, `Spf`); DGAInfinity
-Layer 1 (strict DG models and morphisms).
+*Needs:* §1.12 (*Elkik algebraization of completely smooth and étale algebras*);
+DerivedModuleAlgebra §1.7 Complete flatness and complete faithful flatness; DerivedModuleAlgebra
+§0.12 The smooth cotangent computation; §2.21 (*The universal differential graded algebra*); §2.12
+(*The ordinary algebraic de Rham complex*); SchemeAndStackFoundations §4.7 (`Formal.AdicRing`,
+`Spf`); DGAInfinity Layer 1 (strict DG models and morphisms).
 
 Prove the following named laws.
 
@@ -3681,9 +3529,9 @@ canonically split. The relative conjugate filtration is constructed in §3.6.1.
 pp.232–233.
 
 *Needs:* DerivedModuleAlgebra §0.8 The cotangent transitivity triangle; DerivedModuleAlgebra §0.17
-Exterior powers of a triangle and décalage; Layer 2: De Rham cohomology from polynomial resolutions;
-Layer 2: Ordinary polynomial base change and Künneth; Layer 1: Filtered derived categories; Layer 1:
-Valid exchanges of completion and derived operations.
+Exterior powers of a triangle and décalage; §2.22 (*De Rham cohomology from polynomial
+resolutions*); §2.20 (*Ordinary polynomial base change and Künneth*); §1.14 (*Filtered derived
+categories*); §1.22 (*Valid exchanges of completion and derived operations*).
 
 Lean: `DerivedDeRham.deRhamTransitivity`.
 
@@ -3751,7 +3599,7 @@ Frobenius, the algebraic input to the `B^(1)`-action.
 
 [Bhatt12], Notation 3.1, final paragraph, p.6.
 
-*Needs:* Layer 2: The graded Leibniz identity; Mathlib `Derivation.leibniz_pow`.
+*Needs:* §2.11 (*The graded Leibniz identity*); Mathlib `Derivation.leibniz_pow`.
 
 Lean: `DeRham.d_frobenius_smul`.
 
@@ -3776,9 +3624,9 @@ the further convergence hypotheses stated below.
 
 [Bhatt12], Proposition 2.3, proof and Remark 2.4, p.5.
 
-*Needs:* Layer 2: De Rham cohomology from polynomial resolutions; Layer 1: Filtered derived
-categories; DerivedModuleAlgebra §0.1 Simplicial polynomial resolutions; Layer 3: The derived
-Frobenius twist (constructed before this subsection).
+*Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); §1.14 (*Filtered derived
+categories*); DerivedModuleAlgebra §0.1 Simplicial polynomial resolutions; §3.3 (*The derived
+Frobenius twist*, constructed before this subsection).
 
 Prove the following named laws.
 
@@ -3854,8 +3702,8 @@ cohomology; a chain-level splitting obtained from a lift may depend on choices.
 
 [Bhatt12], Theorem 3.2, proof and Remark 3.3, p.7.
 
-*Needs:* Layer 2: The ordinary algebraic de Rham complex; Layer 3: The derived Frobenius twist; Layer 2:
-The graded Leibniz identity.
+*Needs:* §2.12 (*The ordinary algebraic de Rham complex*); §3.3 (*The derived Frobenius twist*);
+§2.11 (*The graded Leibniz identity*).
 
 Lean: `DerivedDeRham.polynomialCartier`.
 
@@ -3905,9 +3753,9 @@ Cartier theorem, including imperfect fields and the relative twist.
 
 [Bhatt12], Theorem 3.2 and Remark 3.4 with proof, p.7.
 
-*Needs:* Layer 3: The polynomial Cartier map; Layer 3: The derived Frobenius twist;
+*Needs:* §3.4 (*The polynomial Cartier map*); §3.3 (*The derived Frobenius twist*);
 DerivedModuleAlgebra §0.12 The smooth cotangent computation; DerivedModuleAlgebra §0.10 Derived base
-change of the cotangent complex; Layer 2: Ordinary polynomial base change and Künneth.
+change of the cotangent complex; §2.20 (*Ordinary polynomial base change and Künneth*).
 
 Lean: `DerivedDeRham.smoothCartier`.
 
@@ -3938,11 +3786,10 @@ of 3.3 and 3.5; no replacement of a nondiscrete twist by `π₀` is made.
 
 [Bhatt12], Proposition 3.22, Remark 3.23 and Lemma 3.24, pp.11–12.
 
-*Needs:* Layer 2: Derived de Rham transitivity filtrations (ordinary base-forms filtration); Layer
-3: The derived Frobenius twist; Layer 3: Derived Cartier graded pieces; Layer 3: The classical
-smooth Cartier isomorphism; Layer 1: Filtered derived categories; Layer 1: Valid exchanges of
-completion and derived operations; DerivedModuleAlgebra §0.17 Exterior powers of a triangle and
-décalage.
+*Needs:* §2.28 (*Derived de Rham transitivity filtrations*, ordinary base-forms filtration); §3.3
+(*The derived Frobenius twist*); §3.5 (*Derived Cartier graded pieces*); §3.6 (*The classical smooth
+Cartier isomorphism*); §1.14 (*Filtered derived categories*); §1.22 (*Valid exchanges of completion
+and derived operations*); DerivedModuleAlgebra §0.17 Exterior powers of a triangle and décalage.
 
 **Checks.**
 
@@ -3968,10 +3815,11 @@ totalization and convergence hypotheses.
 
 [Bhatt12], Proposition 2.3 and Remark 2.4; Proposition 3.5, pp.5, 7; [GP], Proposition 2.18, pp.7–8.
 
-*Needs:* Layer 3: The conjugate filtration; Layer 3: Derived Cartier graded pieces; Layer 1:
-Filtered derived categories; Layer 1: Valid exchanges of completion and derived operations;
+*Needs:* §3.2 (*The conjugate filtration*); §3.5 (*Derived Cartier graded pieces*); §1.14 (*Filtered
+derived categories*); §1.22 (*Valid exchanges of completion and derived operations*);
 DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor
-sequence for towers of complexes*.
+sequence for towers of complexes*; DerivedModuleAlgebra §0.7 Degree zero and the naive cotangent
+complex.
 
 Lean: `DerivedDeRham.conjugateSpectralSequence`.
 
@@ -4118,8 +3966,8 @@ has `H¹ = ℚ·dt/t`. Hodge completion recovers ordinary de Rham cohomology for
 [Bhatt12], Corollary 2.5, proof and Remark 2.6, pp.5–6; [Bhatt12], Remark 3.12 and Corollary 3.10,
 p.8.
 
-*Needs:* Layer 2: De Rham cohomology from polynomial resolutions; Layer 3: The conjugate filtration;
-Mathlib `LaurentPolynomial`.
+*Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); §3.2 (*The conjugate
+filtration*); Mathlib `LaurentPolynomial`.
 
 Lean: `DerivedDeRham.rationalCollapse`.
 
@@ -4150,11 +3998,11 @@ Hodge filtration and multiplication.
 [Bhatt12], Corollary 3.10, Remarks 2.6 and 3.12, pp.6, 8; [BL22], Appendix E, Proposition E.12 and
 Construction E.14, pp.234–235.
 
-*Needs:* Layer 2: De Rham cohomology from polynomial resolutions; Layer 2: Hodge graded pieces of
-derived de Rham; Layer 2: Hodge-completed derived de Rham; Layer 2: p-completed derived de Rham;
-Layer 2: The de Rham algebra of a completely smooth formal algebra; Layer 3: Why Hodge completion
-matters; DerivedModuleAlgebra §0.12 The smooth cotangent computation; Layer 1: Completion of a
-filtered object.
+*Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); §2.24 (*Hodge graded pieces of
+derived de Rham*); §2.25 (*Hodge-completed derived de Rham*); §2.26 (*p-completed derived de Rham*);
+§2.27 (*The de Rham algebra of a completely smooth formal algebra*); §3.12 (*Why Hodge completion
+matters*); DerivedModuleAlgebra §0.12 The smooth cotangent computation; §1.15 (*Completion of a
+filtered object*).
 
 Lean: `DerivedDeRham.smoothDeRhamComparison`.
 
@@ -4235,8 +4083,8 @@ is `W(A₀)`.
 
 [Bhatt12], Proposition 8.5, Corollary 8.6, Remark 8.7, pp.32–33.
 
-*Needs:* DerivedModuleAlgebra §1.3 The derived completion reflector; Layer 1: Valid exchanges of
-completion and derived operations; Layer 2: p-completed derived de Rham; §PD.6 here; Mathlib
+*Needs:* DerivedModuleAlgebra §1.3 The derived completion reflector; §1.22 (*Valid exchanges of
+completion and derived operations*); §2.26 (*p-completed derived de Rham*); §PD.6 here; Mathlib
 `WittVector`.
 
 Lean: `DerivedDeRham.fpOverZpTorsion`.
@@ -4277,7 +4125,7 @@ limit. The two relative categories are distinguished.
 [BMS19], Definition 4.10; Lemmas 4.15–4.17 and 4.34; Variants 4.33 and 4.35,
 pp.223–225, 231–232.
 
-*Needs:* Layer 1: The quasisyntomic cotangent condition; DerivedModuleAlgebra §0.8 The cotangent
+*Needs:* §1.23 (*The quasisyntomic cotangent condition*); DerivedModuleAlgebra §0.8 The cotangent
 transitivity triangle; DerivedModuleAlgebra §0.10 Derived base change of the cotangent complex;
 DerivedModuleAlgebra §1.7 Complete flatness and complete faithful flatness; DerivedModuleAlgebra
 §1.9 Complete faithful-flat module descent.
@@ -4428,8 +4276,8 @@ sense of the Conventions, not as a strict commutative dg algebra.
 
 [BMS19], Proposition 4.31 and Remark 4.32, pp.230–231; Variants 4.33 and 4.35, pp.231–232.
 
-*Needs:* Layer 5: Compatible-root quasisyntomic covers; Layer 5: Refinement and Čech stability of
-QRSP covers; Layer 1: Filtered derived categories; Layer 1: Completion of a filtered object;
+*Needs:* §5.3 (*Compatible-root quasisyntomic covers*); §5.4 (*Refinement and Čech stability of QRSP
+covers*); §1.14 (*Filtered derived categories*); §1.15 (*Completion of a filtered object*);
 DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor
 sequence for towers of complexes*.
 
@@ -4461,8 +4309,8 @@ derived reductions and the completed base ring; no freeness of the cotangent com
 *Needs:* DerivedModuleAlgebra §0.4 The full cotangent complex; DerivedModuleAlgebra §0.10 Derived
 base change of the cotangent complex; DerivedModuleAlgebra §0.14 Derived exterior powers;
 DerivedModuleAlgebra §0.17 Exterior powers of a triangle and décalage; DerivedModuleAlgebra §1.9
-Complete faithful-flat module descent; Layer 1: Valid exchanges of completion and derived
-operations.
+Complete faithful-flat module descent; §1.22 (*Valid exchanges of completion and derived
+operations*).
 
 Lean: `DerivedDeRham.completedCotangentDescent`.
 
@@ -4493,11 +4341,12 @@ that uncompleted derived de Rham commutes with every unbounded totalization.
 
 [BMS19], Example 5.11, p.240; [BL22], Proposition E.16 with proof, pp.235–236.
 
-*Needs:* Layer 5: Descent of raw and completed cotangent powers; Layer 2: Hodge graded pieces of
-derived de Rham; Layer 2: Hodge-completed derived de Rham; Layer 2: p-completed derived de Rham;
-Layer 1: Completion of a filtered object; Layer 1: Valid exchanges of completion and derived
-operations; DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
-Milnor sequence for towers of complexes*.
+*Needs:* §5.6 (*Descent of raw and completed cotangent powers*); §2.24 (*Hodge graded pieces of
+derived de Rham*); §2.25 (*Hodge-completed derived de Rham*); §2.26 (*p-completed derived de Rham*);
+§1.15 (*Completion of a filtered object*); §1.22 (*Valid exchanges of completion and derived
+operations*); DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
+Milnor sequence for towers of complexes*; DerivedModuleAlgebra §1.9 Complete faithful-flat module
+descent.
 
 Lean: `DerivedDeRham.filteredDeRhamDescent` collects the three laws
 `hodgeQuotientFlatDescent`, `hodgeCompletedFlatDescent` and `pCompletedHodgeDescent`
@@ -4560,15 +4409,15 @@ followed by the sheaf multiplication; no strictly commutative global model is as
 unbounded hypercohomology and relative cup products), and §21.33, Lemmas 21.33.1–21.33.3,
 Tags 0FPK, 0FPL, 0FPM; [StacksCoh] §20.25, Tag 01FP.
 
-*Needs:* Layer 2: De Rham cohomology from polynomial resolutions; Layer 2: Hodge-completed derived
-de Rham; Layer 2: p-completed derived de Rham; Layer 2: Hodge graded pieces of derived de Rham;
-Layer 5: Descent of Hodge quotients and completion; DerivedModuleAlgebra §0.11 Localization and
+*Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); §2.25 (*Hodge-completed derived
+de Rham*); §2.26 (*p-completed derived de Rham*); §2.24 (*Hodge graded pieces of derived de Rham*);
+§5.7 (*Descent of Hodge quotients and completion*); DerivedModuleAlgebra §0.11 Localization and
 filtered colimits of cotangent complexes; DerivedModuleAlgebra §0.2 Derived tensor products on
-module derived categories; Layer 3: Smooth ordinary and completed de Rham comparisons; Mathlib
+module derived categories; §3.13 (*Smooth ordinary and completed de Rham comparisons*); Mathlib
 `AlgebraicGeometry.Scheme`, `SheafOfModules` and its Grothendieck abelian instance;
-SchemeAndStackFoundations §2.18, §4.7; DerivedModuleAlgebra §1.1 Derived limits of towers; Layer 1:
-Filtered derived categories; Layer 1: Completion of a filtered object; DerivedModuleAlgebra §1.T.1 /
-*The Milnor sequence for towers of complexes*; EnhancedDerivedSheaves §§0.1–0.3
+SchemeAndStackFoundations §2.18, §4.7; DerivedModuleAlgebra §1.1 Derived limits of towers; §1.14
+(*Filtered derived categories*); §1.15 (*Completion of a filtered object*); DerivedModuleAlgebra
+§1.T.1 / *The Milnor sequence for towers of complexes*; EnhancedDerivedSheaves §§0.1–0.3
 `ClassicalDerived.enhancedCategory`, `ClassicalDerived.replacements`, `ClassicalDerived.tensorHom`,
 `ClassicalDerived.inverseLimits`; EnhancedDerivedSheaves §E1.4 `enhancedPullback`,
 `enhancedPushforward`.
@@ -4690,7 +4539,7 @@ automorphisms. Put `A_inf = 𝕎(O_C♭)` with `O_C♭ = PreTilt O_C p` and `θ 
 (Mathlib); `θ` is surjective (`surjective_fontaineTheta`) and `ker θ` is generated by a primitive
 nonzerodivisor `ξ` (PerfectoidSpaces §P1.18). Use §PD.7
 `Crystalline.fontaineEnvelope_periodPDEnvelope` to identify the general `A_cris(O_C)` with
-PadicPeriodRings §3's principal envelope, presentation and p-adic completion, with the same `θ_cris`.
+PadicPeriodRings §§4.1–4.3's principal envelope, presentation and p-adic completion, with the same `θ_cris`.
 Put `B_dR⁺ = BDeRhamPlus O_C p`, `B_dR = BDeRham O_C p` (Mathlib). Define
 `Z_p(1) = {ε ∈ O_C♭ : ε^♯ = 1}`, `DerivedDeRham.compatibleRootsOfUnity`, the kernel of the untilt
 `PreTilt.untilt : O_C♭ →* O_C`, written multiplicatively (multiplication in `O_C♭`, with Lean carrier
@@ -4698,15 +4547,16 @@ a `Submonoid`); it is the group of compatible systems `(ε_n)` of `p^n`-th roots
 With scalar action `a • ε = ε^a` for `a ∈ ℤ_p`, it is a free `ℤ_p`-module of rank one on which `G_K`
 acts through the cyclotomic character. For `ε ∈ Z_p(1)`, `θ([ε]) = ε^♯ = 1`
 (`WittVector.fontaineTheta_teichmuller`), so
-`[ε] − 1 ∈ ker θ`. Use PadicPeriodRings §3's convergent logarithm
+`[ε] − 1 ∈ ker θ`. Use PadicPeriodRings §§4.1–4.3's convergent logarithm
 `log([ε]) = Σ_(n≥1) (−1)^(n−1)(n−1)! γ_n([ε] − 1)` in this shared `A_cris` carrier.
 
-For finite `K/ℚ_p`, use PadicPeriodRings §1.1 `completedGaloisAction` and
-PadicPeriodRings §1.5 *The de Rham period rings* contract. For arbitrary perfect `k`, use the same interfaces in the
-stated `W(k)[1/p]` setup through PadicPeriodRings
-§2 `PadicFieldCompletion` and §4.1 `generalBasePeriodRings`: identify the completion, its valuation
-ring and Galois action with the `C` and `O_C` above, and compare the supplied period carriers with
-Mathlib's via functorial tilting, Witt vectors and the completion universal properties.
+For every complete discretely valued mixed-characteristic `K` with perfect residue field `k`,
+use PadicPeriodRings §§1.1–1.2 for `PadicFieldCompletion`, its continuous Galois action and fixed points,
+and §§3.1–3.3, 5.1 for the period structures. Identify the completion, its valuation ring and action
+with `C` and `O_C` above through the stated `W(k)[1/p]` setup. When a valued embedding `K → ℂ_p`
+is specified, its §2.1 comparison identifies `C_K` with Mathlib's `PadicComplex p`, including finite
+extensions of `ℚ_p` and `Frac W(F̄_p)`. Compare the period carriers through functorial tilting,
+Witt vectors and the completion universal properties.
 
 [Bhatt12], Notation 9.1 and Propositions 9.3(1)–(4), pp.33–34; [Bhatt12], Proposition 9.16(1), p.37.
 
@@ -4714,9 +4564,10 @@ Mathlib's via functorial tilting, Witt vectors and the completion universal prop
 `WittVector.fontaineTheta_teichmuller`, `surjective_fontaineTheta`, `BDeRhamPlus`, `BDeRham`,
 `Field.absoluteGaloisGroup`; PerfectoidSpaces §§P1.10–P1.11, P1.18 and §P3.7
 `isPerfectoidField_of_isAlgClosed`; §PD.7 here;
-PadicPeriodRings §1.1 `completedGaloisAction` and §1.5 *The de Rham period rings*;
-PadicPeriodRings §2 `PadicFieldCompletion`, §3 `periodPDEnvelope` (presentation, completion,
-`θ_cris` and logarithm), §4.1
+PadicPeriodRings §§1.1–1.2 (`PadicFieldCompletion`, `completedGaloisAction`),
+§2.1 (the Cp comparison when an embedding is specified), §§3.1–3.3 *De Rham period rings*,
+§§4.1–4.3 `periodPDEnvelope` (presentation, completion,
+`θ_cris` and logarithm), §5.1
 `generalBasePeriodRings`.
 
 **Checks.**
@@ -4739,21 +4590,21 @@ equivalence preserves Frobenius and the `G_K` action. Construct the restricted p
 `Λ_p dR_(O_C/A_inf) ≃ D̂_(A_inf)((ξ))`, filtered by completed divided powers, compatible with
 Frobenius, the structure map and the `G_K` action. The PD envelope and its completion are those
 of §PD.6 over the trivial PD ideal, identified by §PD.7(b) and
-`Crystalline.fontaineEnvelope_periodPDEnvelope` with PadicPeriodRings §3's envelope and completion.
+`Crystalline.fontaineEnvelope_periodPDEnvelope` with PadicPeriodRings §§4.1–4.3's envelope and completion.
 For this principal period theorem, reduce modulo `p^n`; both `A_inf/p^n` and `O_C/p^n` are flat
 over `ℤ/p^n`, and `ξ` remains regular. Base change the one-variable polynomial-resolution
 calculation of [Bhatt12] Lemma 3.29 and Corollary 3.40 to obtain the regular-envelope map and
 its filtered equivalence at each level, using their polynomial/PD calculations directly.
 Pass to the derived p-limit using p-torsion-freeness of the envelope. Through
 `Crystalline.fontaineEnvelope_periodPDEnvelope`, transport the Witt Frobenius supplied by
-PadicPeriodRings §4.1 to the period derived object, with its semilinearity over `W`.
+PadicPeriodRings §5.1 to the period derived object, with its semilinearity over `W`.
 Naturality gives the Galois compatibility.
 This owns only the principal period specialization; the general crystalline comparison remains
 in CrystallineCohomology.
 
 Prove `L̂_(A_inf/W) = 0` by the relatively perfect mod-p calculation ([Bhatt12] Proposition
 9.3(2)); transitivity and §2.28 identify `Λ_p dR_(O_C/W)` with `Λ_p dR_(O_C/A_inf)`.
-The period regular-envelope equivalence then identifies this with PadicPeriodRings §3's
+The period regular-envelope equivalence then identifies this with PadicPeriodRings §§4.1–4.3's
 `A_cris(O_C)` and its supplied presentation and `θ_cris` through
 §PD.7 `Crystalline.fontaineEnvelope_periodPDEnvelope`.
 The integral perfectoid generalization retains
@@ -4767,11 +4618,11 @@ Given the derived-Witt identification of CrystallineCohomology §CR.DDR.4.5, thi
 [Bhatt12], Proposition 9.3(2)–(5), Remark 9.6, Definition 9.7, Proposition 9.9, Remark 9.10, pp.34–35;
 Lemma 3.29 and Corollary 3.40, pp.13–17; Lemma 8.3 and Corollary 8.6, pp.31–32.
 
-*Needs:* Layer 5: The period setup; Layer 4: The torsion boundary for F_p over Z_p;
-DerivedModuleAlgebra §§0.13, 0.8, 1.1–1.5; Layer 2: p-completed derived de Rham; Layer 2: Derived de
-Rham transitivity filtrations; §§PD.6–PD.7 here. The principal period regular-envelope
-equivalence uses PadicPeriodRings §3's ordinary envelope, presentation, completion and `θ_cris`,
-and §4.1's Frobenius and actions; its generalization retains the stated regular-envelope hypothesis.
+*Needs:* §5.11 (*The period setup*); §4.6 (*The torsion boundary for F_p over Z_p*);
+DerivedModuleAlgebra §§0.13, 0.8, 1.1–1.5; §2.26 (*p-completed derived de Rham*); §2.28 (*Derived de
+Rham transitivity filtrations*); §§PD.6–PD.7 here. The principal period regular-envelope
+equivalence uses PadicPeriodRings §§4.1–4.3's ordinary envelope, presentation, completion and `θ_cris`,
+and §5.1's Frobenius and actions; its generalization retains the stated regular-envelope hypothesis.
 
 Lean: `DerivedDeRham.acrisDerivedDescription`.
 
@@ -4791,12 +4642,12 @@ In the period setup, the rational Hodge completion of the p-completed derived de
 `Rlim_i(((Λ_p dR_(O_K̄/W))/Fil_H^i)[1/p])`, identifies with `B_dR⁺ = BDeRhamPlus O_C p`, the
 `ker(θ)[1/p]`-adic completion of `A_inf[1/p]`. Inversion of `p` is taken inside each Hodge quotient; it is
 not identified with inversion outside the limit. Here `A_cris` and `θ_cris` are PadicPeriodRings
-§3's completed envelope and map, identified by §PD.7. The composite `A_cris → B_dR⁺` of 5.12 with this
+§§4.1–4.3's completed envelope and map, identified by §PD.7. The composite `A_cris → B_dR⁺` of 5.12 with this
 identification is the natural map; it preserves the filtrations and the `G_K` action, and `B_dR` is
 `BDeRham O_C p`.
 
 Prove `DerivedDeRham.periodMapComparison`: writing `ι` for the completed isomorphism
-`Crystalline.fontaineEnvelope_periodPDEnvelope` and `j_ord` for PadicPeriodRings §4.1's map,
+`Crystalline.fontaineEnvelope_periodPDEnvelope` and `j_ord` for PadicPeriodRings §5.1's map,
 the derived/Hodge map is `j_ord ∘ ι` in the same Mathlib `BDeRhamPlus O_C p` carrier. On the
 uncompleted PD subalgebra both maps send `γ_n(ξ)` to `ξ^n/n!`. Their maps to each Hodge quotient
 are p-adically continuous, so equality extends through p-completion and the Hodge limit.
@@ -4812,7 +4663,7 @@ pp.78–79, 83–84.
 Rham; Layer 1: Valid exchanges of completion and derived operations; Layer 1: Completion of a
 filtered object; Mathlib `BDeRhamPlus`, `BDeRham`, `fontaineThetaInvertP`; DerivedModuleAlgebra §1.1
 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of
-complexes*; §PD.7 `Crystalline.fontaineEnvelope_periodPDEnvelope`; PadicPeriodRings §§3, 4.1
+complexes*; §PD.7 `Crystalline.fontaineEnvelope_periodPDEnvelope`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1
 (`periodPDEnvelope`, `generalBasePeriodRings`, including the ordinary period map).
 
 Lean: `DerivedDeRham.rationalHodgePeriodComparison`.
@@ -4840,18 +4691,18 @@ generator of `Fil¹/Fil²` for a generator `ε` of `Z_p(1)`. The filtered map `A
 injective by the convergent divided-power expansions of [Fon94], §§4.1.2–4.1.3, p.83.
 Consequently the Hodge (PD) filtration of `A_cris` is separated: its `Filⁿ` maps into
 `Filⁿ B_dR⁺`, whose intersection is zero. Mathlib's `BDeRhamPlus` provides the ring. For finite `K/ℚ_p`, use
-PadicPeriodRings §1.5 *The de Rham period rings* for its DVR, residue, Galois action and
+PadicPeriodRings §§3.1–3.3 *De Rham period rings* for its DVR, residue, Galois action and
 graded-twist structure. For arbitrary perfect `k`, use PadicPeriodRings
-§4.1 `generalBasePeriodRings`. Here `bdrPlusStructure` identifies these supplied structures with
+§§3.1–3.3, 5.1 `generalBasePeriodRings`. Here `bdrPlusStructure` identifies these supplied structures with
 the Mathlib carriers in §5.11 and uses `periodMapComparison` of §5.13 to identify the filtered
-embedding with PadicPeriodRings §4.1's injective map from §3's completed envelope.
+embedding with PadicPeriodRings §5.1's injective map from §4.3's completed envelope.
 
 [Fon94], §§4.1.1–4.1.3, p.83 (expansions and injectivity); [Bhatt12], Remark 9.17, p.38;
 Mathlib `Mathlib/RingTheory/Perfectoid/BDeRham.lean`.
 
 *Needs:* Layer 5: The period setup; Layer 5: Hodge completion and B_dR⁺; PerfectoidSpaces §P1.18;
-§PD.7 here; PadicPeriodRings §3 (completed envelope and `θ_cris`), §1.5 *The de Rham period rings*;
-PadicPeriodRings §4.1 `generalBasePeriodRings`.
+§PD.7 here; PadicPeriodRings §§4.1–4.3 (completed envelope and `θ_cris`), §§3.1–3.3 *De Rham period rings*;
+PadicPeriodRings §§3.1–3.3, 5.1 `generalBasePeriodRings`.
 
 Lean: `DerivedDeRham.bdrPlusStructure`.
 
@@ -4870,19 +4721,18 @@ In the period setup, `H⁰(G_K, C(k)) = 0` for `k ≠ 0` and `H⁰(G_K, C) = K̂
 a `G_K`-equivariant map `Z_p(1) → Fil² A_cris` is zero, because its composite with the injection of 5.14
 lands in `H⁰(G_K, Fil² B_dR⁺(−1)) = 0`.
 
-For finite `K/ℚ_p`, use PadicPeriodRings §1.2 `padicComplex_fixed_eq` and the finite-`K` case
-of `tateSen_H0` proved in its §1.4; for the arbitrary perfect residue field of §5.11, use
-PadicPeriodRings §2 `tateSen_H0`. Here `tateTwistInvariants`
+Use PadicPeriodRings §1.2's general fixed-point theorem and §1.9's general `tateSen_H0`.
+When a valued embedding `K → ℂ_p` is specified, transport these through its §2.1 comparison;
+`padicComplex_fixed_eq` is the supplied finite-intermediate-field specialization. Here `tateTwistInvariants`
 identifies the supplied invariant calculation on the period carriers of §5.11 and deduces the
 positive-filtration and `Fil² A_cris` vanishings through the derived/PD-filtered comparison with
-PadicPeriodRings §3's completed envelope and §4.1's equivariant period map.
+PadicPeriodRings §§4.1–4.3's completed envelope and §5.1's equivariant period map.
 
 [Tat67], §3.3, Theorems 1–2, p.176, with Theorem 2 applied to nonzero integral powers of the
 cyclotomic character; [Bhatt12], Remark 9.17, p.38, for the consequence on `B_dR`.
 
 *Needs:* Layer 5: The structure of B_dR⁺ and the filtered embedding of A_cris; Layer 5: The period setup;
-PadicPeriodRings §1.2 `padicComplex_fixed_eq`; PadicPeriodRings §1.4 (finite `K`) and §2
-(general base) `tateSen_H0`.
+PadicPeriodRings §§1.1–1.2, 1.9; §2.1 for the specified Cp presentation.
 
 Lean: `DerivedDeRham.tateTwistInvariants`.
 
@@ -4904,10 +4754,10 @@ assertions, not finite-projectivity assertions.
 
 [BMS19], Lemma 4.7, Lemma 4.34 and Lemma 5.14(1), pp.221–222, 231, 241.
 
-*Needs:* Layer 1: The quasisyntomic cotangent condition; DerivedModuleAlgebra §0.14 Derived exterior
-powers; DerivedModuleAlgebra §0.16 Derived divided powers; Layer 5: Quasiregular semiperfectoid
-rings; Layer 5: The quasisyntomic sites; DerivedModuleAlgebra §1.7 Complete flatness and complete
-faithful flatness.
+*Needs:* §1.23 (*The quasisyntomic cotangent condition*); DerivedModuleAlgebra §0.14 Derived
+exterior powers; DerivedModuleAlgebra §0.16 Derived divided powers; §5.2 (*Quasiregular
+semiperfectoid rings*); §5.1 (*The quasisyntomic sites*); DerivedModuleAlgebra §1.7 Complete
+flatness and complete faithful flatness.
 
 Lean: `DerivedDeRham.relativeTorAmplitude`.
 
@@ -4929,10 +4779,10 @@ Variant E.17's p-quasisyntomic range. The uniform bound and relative-site restri
 
 [BMS19], Example 5.12 and Lemma 4.34, pp.231, 240; [BL22], Variant E.17 with proof, p.236.
 
-*Needs:* Layer 5: The quasisyntomic sites; Layer 5: Descent of raw and completed cotangent powers; Layer 3: The
-conjugate filtration; Layer 3: Derived Cartier graded pieces; Layer 3: The conjugate spectral sequence
-and convergence; Layer 1: Valid exchanges of completion and derived operations; Layer 5: Relative
-Tor-amplitude estimates; PerfectoidSpaces §P1.24.
+*Needs:* §5.1 (*The quasisyntomic sites*); §5.6 (*Descent of raw and completed cotangent powers*);
+§3.2 (*The conjugate filtration*); §3.5 (*Derived Cartier graded pieces*); §3.7 (*The conjugate
+spectral sequence and convergence*); §1.22 (*Valid exchanges of completion and derived operations*);
+§5.16 (*Relative Tor-amplitude estimates*); PerfectoidSpaces §P1.24.
 
 Lean: `DerivedDeRham.uncompletedPDeRhamDescent`.
 
@@ -5017,10 +4867,11 @@ Hodge-completed comparison in the appropriate characteristic.
 [StacksPerfect], §36.30, Lemmas 36.30.1 and 36.30.4 with proof; Tags 0A1H, 0B91, pp.73–74; [StacksMA]
 Lemma 15.99.4, Tag 09AW, p.288.
 
-*Needs:* Layer 2: The de Rham algebra of a completely smooth formal algebra; Layer 3: Smooth ordinary and
-completed de Rham comparisons; Layer 5: Derived de Rham on schemes and formal schemes; Layer 5: Relative
-Tor-amplitude estimates; Layer 5: Descent of Hodge quotients and completion; Layer 1: Valid exchanges of
-completion and derived operations; Layer 1: Effectivity of compatible perfect systems;
+*Needs:* §2.27 (*The de Rham algebra of a completely smooth formal algebra*); §3.13 (*Smooth
+ordinary and completed de Rham comparisons*); §5.8 (*Derived de Rham on schemes and formal
+schemes*); §5.16 (*Relative Tor-amplitude estimates*); §5.7 (*Descent of Hodge quotients and
+completion*); §1.22 (*Valid exchanges of completion and derived operations*); §1.13 (*Effectivity of
+compatible perfect systems*);
 EnhancedDerivedSheaves §E1.9; SchemeAndStackFoundations §2.18, §4.7; Mathlib
 `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.Smooth`.
 
@@ -5110,9 +4961,11 @@ small site is used only after chart hypotheses are checked.
 
 [BMS19], Remark 10.4 and its construction, p.293.
 
-*Needs:* Layer 5: The quasisyntomic sites; Layer 5: Sheaves and unfolding from the QRSP basis; Layer 5:
-Descent of Hodge quotients and completion; Layer 1: Elkik algebraization of completely smooth and étale
-algebras; SchemeAndStackFoundations §4.7; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`.
+*Needs:* §5.1 (*The quasisyntomic sites*); §5.5 (*Sheaves and unfolding from the QRSP basis*); §5.7
+(*Descent of Hodge quotients and completion*); §1.12 (*Elkik algebraization of completely smooth and
+étale algebras*); DerivedModuleAlgebra §0.12 The smooth cotangent computation;
+DerivedModuleAlgebra §0.25 Cotangent obstruction theory for square-zero lifts;
+SchemeAndStackFoundations §4.7; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`.
 
 Lean: `DerivedDeRham.formalEtaleRealization`.
 
@@ -5144,8 +4997,7 @@ compatible system of roots of unity, `[1] − 1 = 0` and its logarithm vanishes.
 DerivedModuleAlgebra §§0.4–0.17, 1.1–1.9 supplies cotangent powers, completion and complete
 flatness. Layers 0–4 here supply local criteria, de Rham, Cartier theory and PD filtrations.
 PerfectoidSpaces supplies integral perfectoid rings, perfectoid fields and the principal `θ`-kernel;
-Layer PD supplies PD envelopes and `A_cris(R)` for general rings; PadicPeriodRings §§1.1–1.5, 2, 3,
-4.1 supplies the `O_C` envelope, period structures and Tate invariants;
+Layer PD supplies PD envelopes and `A_cris(R)` for general rings; PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6 supplies the `O_C` envelope, period structures and Tate invariants;
 SchemeAndStackFoundations supplies formal spectra, quasi-coherent
 derived categories and Néron–Popescu desingularization; EnhancedDerivedSheaves §E1.9 supplies
 perfectness and arbitrary base change of proper pushforward; Mathlib supplies `WittVector`,
@@ -5371,7 +5223,7 @@ Prove the following named laws.
   `logDeRhamDLog` equals Fontaine's map for every `K` in §5.11, with no logarithmic comparison
   hypotheses remaining. Its first graded map is the specific transitivity boundary
   `ψ_n([ε] − 1) = ε_n⁻¹ dε_n` of §6.20. Under
-  `Crystalline.fontaineEnvelope_periodPDEnvelope` this is also PadicPeriodRings §3's logarithm.
+  `Crystalline.fontaineEnvelope_periodPDEnvelope` this is also PadicPeriodRings §§4.1–4.3's logarithm.
 
 **Checks.**
 
@@ -5469,6 +5321,177 @@ symbol presentation of 2.1–2.6. Its polynomial Poincaré lemma over `ℚ`-alge
 in 3.12. Its `Cartier/` files construct the Frobenius-twisted complex and the inverse Cartier map and
 prove it bijective when `B` has Frobenius coordinates over `A`, for instance for a polynomial algebra
 over a perfect ring; 3.4 and 3.6 assert the isomorphism over every `F_p`-algebra `A`.
+
+## Scope and ownership
+
+This roadmap owns André–Quillen homology and its local complete-intersection and regularity
+criteria; algebraization, simplicial square-zero lifting and the adic perfect-system adapter;
+filtered derived categories, completion, completed tensor products and the Beilinson t-structure;
+divided powers, relative PD polynomial algebras, regular envelopes, their completions and `A_cris`;
+the ordinary algebraic de Rham complex with its differential-symbol presentation, pullback and
+universal property; derived de Rham with its Hodge and conjugate filtrations, completions and
+base-linear sheaf realizations; derived Cartier theory, PD conjugate filtrations, quasisyntomic
+sites and descent, period-ring descriptions and proper smooth control. Section 6.20 owns the shared
+free-prelog, Gabber log cotangent and log derived de Rham constructors and their canonical period
+specialization used by §6.21.
+
+It uses, without restating:
+
+- **DGAInfinity** Layer 1 for unital cochain DG algebras, DG algebra morphisms, tensor products
+  and their Koszul signs; strict affine models use this carrier with the graded-commutativity
+  and odd-square-zero predicates of 2.21.
+- **EnhancedDerivedSheaves** §§0.1–0.3 for `ClassicalDerived.enhancedCategory`,
+  `ClassicalDerived.replacements`, `ClassicalDerived.tensorHom` and `ClassicalDerived.inverseLimits`
+  on small ringed sites. EnhancedDerivedSheaves §E1.F3.H1 identifies module derived Hom with
+  the point-site enhancement, and §E1.8.DMA.1 supplies the affine tensor comparison;
+  §5.8 here supplies the base-linear sheaf and filtration adapters.
+- **EnhancedDerivedSheaves** §E1.4 for `enhancedPullback` and `enhancedPushforward` on ringed topoi,
+  used for the base-linear sheaf realization of §5.8.
+- **PadicPeriodRings** §§1.1–1.2 supply `PadicFieldCompletion`, its continuous Galois action and fixed
+  points for every complete discretely valued mixed-characteristic `K` with perfect residue field.
+  Section 1.9 supplies `tateSen_H0`, §2.1 the Cp presentation when a valued embedding is specified,
+  §§3.1–3.3 the de Rham rings and §5.1 `generalBasePeriodRings`
+  supplies their period structures. Sections 5.11 and 5.14 identify these supplied interfaces with
+  the period setup; §§5.12–5.15 supply the derived-de-Rham/PD-filtered `A_cris` comparison
+  and its `Fil²` vanishing consequence. Its §§4.1–4.3 `periodPDEnvelope` owns the ordinary principal
+  envelope and completed carrier on `O_C`; §PD.7 identifies the general envelope with that
+  carrier, and §5.13 identifies the two maps into its §§3.1–3.3 de Rham period carrier.
+- **DerivedModuleAlgebra** §1.T.1 / *lim and lim¹ of a tower*, *The six-term sequence of lim
+  and lim¹*, *The Milnor sequence for towers of complexes* and *Mittag-Leffler towers have
+  vanishing lim¹* for the tower calculations underlying DerivedModuleAlgebra §1.1.
+- **DerivedModuleAlgebra** §§0.DP.2–0.DP.3 supplies the homogeneous divided-power grading,
+  base change, augmentation and base-ideal intersection. Layer PD here supplies divided powers
+  on generators and compatible sums, principal and flat extension, weighted filtrations,
+  relative PD polynomial algebras, regular envelopes, their completions and `A_cris`.
+- **PerfectoidSpaces** for integral perfectoid rings `IsIntegralPerfectoid` (§P1.24) and their
+  comparison with perfectoid Tate rings (§P1.25), Fontaine's `θ` and its principal primitive kernel
+  (§P1.17–§P1.18), perfectoid fields (§P1.10–§P1.11), and
+  `isPerfectoidField_of_isAlgClosed` (§P3.7) for complete algebraically closed nontrivially valued
+  fields of residue characteristic `p`. Its §P4.15.1
+  `semiperfectoidFiniteIdealDescent` supplies module models over simplicial bases for 1.11.1,
+  using DerivedModuleAlgebra §§0.1–0.4, 0.14 and 1.1–1.9.
+- **SchemeAndStackFoundations** for the derived categories of quasi-coherent complexes on schemes
+  (§2.18), used for cotangent powers and Hodge graded pieces, Néron–Popescu desingularization (§0.15)
+  and the formal spectrum of an adic ring with its
+  adic thickening systems (§4.7).
+- **DerivedModuleAlgebra** for the Koszul complex of a finite sequence with its tensor
+  formula and regular-sequence resolution (§0.K.1) and for the homogeneous pieces `Γ^d` of Mathlib's
+  divided power algebra with their base change (§0.DP.2).
+- **EnhancedDerivedSheaves** §E1.9 (`perfect_proper_pushforward`) for perfectness and
+  arbitrary base change of proper finitely presented pushforward of target-flat finitely presented
+  modules, and DerivedModuleAlgebra §1.E.1
+  `perfectInverseSystemEffectivity` for compatible perfect systems; 1.13 supplies its adic adapter.
+- Mathlib and Tau Ceti for the carriers listed under *Exact supplier contracts*.
+
+Boundaries with neighbouring roadmaps:
+
+- DerivedModuleAlgebra §§0.1–0.17, 0.25 and 1.1–1.9 owns module derived tensor, the full
+  cotangent complex `Algebra.CotangentComplex`, its square-zero obstruction class, integral
+  derived powers, module limits, ideal completion and complete flatness. PerfectoidSpaces
+  §§P0.19–P0.24 uses the same API for its almost and semiperfectoid specializations.
+- CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.5, CR.DDR.5.8–CR.DDR.5.10,
+  CR.DDR.5.18, CR.DDR.5.20–CR.DDR.5.22 and CR.DDR.6.1–CR.DDR.6.20 owns crystalline
+  comparisons, derived de Rham–Witt theory and logarithmic applications of the shared constructors
+  of §6.20, including derivation and extension classifiers, log crystalline comparison and log descent.
+  It consumes the de Rham, Cartier, descent and PD algebra here, including the raw lci scheme
+  interface of §5.8.1. The restricted period-envelope calculation of §5.12 and the logarithmic
+  period adapter of §6.20 are owned here. CrystallineCohomology §§CR.DDR.6.1–CR.DDR.6.2,
+  CR.DDR.6.4–CR.DDR.6.5, CR.DDR.6.7 and CR.DDR.6.9–CR.DDR.6.10 use §6.20's public
+  constructors and exported laws; their additional general crystalline and logarithmic results
+  remain in CrystallineCohomology.
+- DifferentialGeometry, Layers 0–6, constructs differential forms on smooth real manifolds; Layer 2
+  here constructs algebraic Kähler forms over arbitrary commutative rings. AlgebraicVectorBundles,
+  Layer 0, supplies ordinary sheaf tensor, dual and exterior operations; the derived cotangent powers
+  here retain negative cohomology and integral divided-power behaviour.
+- The Rees algebra of an ideal, `TauCeti.RingTheory.ReesAlgebra.Grading`, is a graded algebra
+  attached to an ideal; the Rees description of 1.14 is an equivalence of filtered and graded
+  derived categories for arbitrary filtrations, with derived quotient by `t`.
+- Prismatic cohomology, `A_inf`-cohomology, Breuil–Kisin modules, the rational period rings beyond
+  `B_dR⁺` and `B_dR`, and comparison theorems with étale cohomology are outside this roadmap; they
+  are built on it.
+
+## Exact supplier contracts
+
+### From Mathlib (pinned at `6b7abb3`)
+
+- Homological algebra: `DerivedCategory`, `DerivedCategory.Q`, `DerivedCategory.singleFunctor`,
+  `DerivedCategory.homologyFunctor`, `HasDerivedCategory.standard`, `CochainComplex.of`,
+  `HomologicalComplex`, the triangulated structure and t-structure of `DerivedCategory`,
+  `CategoryTheory.Abelian.Ext`, and `CategoryTheory.Tor` for module categories. These are the
+  carriers of every derived statement; DerivedModuleAlgebra §0.2 constructs the module derived tensor, and DerivedModuleAlgebra §1.1 constructs
+  the module derived limit using the DerivedModuleAlgebra §1.T.1 tower contracts below.
+- Simplicial algebra: `CategoryTheory.SimplicialObject`, `CategoryTheory.SimplicialObject.Augmented`,
+  `CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy`,
+  `AlgebraicTopology.alternatingFaceMapComplex` and the Dold–Kan correspondence
+  `AlgebraicTopology.DoldKan`.
+- Differentials and cotangent truncations: `KaehlerDifferential`, `KaehlerDifferential.D`,
+  `KaehlerDifferential.kerTotal`, `KaehlerDifferential.quotKerTotalEquiv`,
+  `KaehlerDifferential.span_range_derivation`, `KaehlerDifferential.polynomialEquiv_D`,
+  `KaehlerDifferential.mvPolynomialBasis`, `KaehlerDifferential.map`, `Derivation.leibniz`,
+  `Derivation.leibniz_pow`, `Derivation.map_algebraMap`, `Derivation.map_one_eq_zero`,
+  `derivationToSquareZeroEquivLift`, `Algebra.Extension.cotangentComplex`,
+  `Algebra.Extension.toKaehler`, `Algebra.Extension.exact_cotangentComplex_toKaehler`,
+  `Algebra.H1Cotangent`, `Algebra.Generators.equivH1Cotangent`.
+- Exterior algebra: `ExteriorAlgebra`, `ExteriorAlgebra.exteriorPower` (notation `⋀[B]^n`),
+  `exteriorPower.ιMulti`, `exteriorPower.ιMulti_span_of_span`, `exteriorPower.zeroEquiv`,
+  `exteriorPower.oneEquiv`, `exteriorPower.presentation`, `exteriorPower.alternatingMapLinearEquiv`,
+  `ExteriorAlgebra.gradedAlgebra`, `AlternatingMap.map_eq_zero_of_eq`, `AlternatingMap.map_swap`,
+  `Finsupp.linearCombination`, `Submodule.liftQ`, `Module.Presentation.restrictScalars`.
+- Commutative algebra: `IsAdicComplete`, `AdicCompletion`, `RingTheory.Sequence.IsRegular`,
+  `RingTheory.Sequence.IsWeaklyRegular`, `Ideal.ofList`, `Module.Flat`, `Module.FaithfullyFlat`,
+  `Algebra.Smooth`, `Localization.Away`, `LaurentPolynomial`, `MvPolynomial`, `Polynomial`.
+- p-adic and perfectoid carriers: `PadicInt`, `Padic`, `ZMod`, `frobenius`, `WittVector`,
+  `WittVector.teichmuller`, `PreTilt`, `PreTilt.untilt`, `WittVector.fontaineTheta`,
+  `WittVector.fontaineTheta_teichmuller`, `surjective_fontaineTheta`, `fontaineThetaInvertP`,
+  `BDeRhamPlus` (the `ker θ[1/p]`-adic completion of `𝕎(R♭)[1/p]`) and `BDeRham`; `A_inf(R)` means
+  `WittVector p (PreTilt R p)`.
+- Divided powers: `DividedPowers`, `DividedPowerAlgebra`, `DividedPowerAlgebra.dp`.
+- Geometry: `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.Smooth`,
+  `AlgebraicGeometry.LocallyOfFinitePresentation`, `AlgebraicGeometry.Scheme.smallEtaleTopology`.
+- Galois actions: `AlgEquiv` acting on rings of integers, and `Field.absoluteGaloisGroup`.
+
+For the ordinary de Rham differential, consult [StacksDR], §10.132, pp.334–336, and [StacksExterior],
+Lemma 10.13.4, p.28. [Riou] is an independent direct-presentation design for the same complex
+proposed for Mathlib; follow its mathematical shape and adopt its API if Mathlib incorporates it.
+
+### From Tau Ceti (pinned at `a91d3aa`)
+
+- `KaehlerDifferential.mapSemilinear` and `KaehlerDifferential.mapSemilinear_D`
+  (`TauCeti.RingTheory.Kaehler.MapSemilinear`): the weight-one semilinear pullback of Kähler
+  differentials, extended to all exterior degrees in 2.13.
+- `TauCeti.ArtinRees.exists_controlled_lift` (`TauCeti.RingTheory.Ideal.ArtinRees`): the ordinary
+  Artin–Rees control used in DerivedModuleAlgebra §1.4's Noetherian completion comparison.
+- `reesAlgebra.grade`, `reesAlgebra.gradedAlgebra`, `reesAlgebra.gradeZeroEquiv`
+  (`TauCeti.RingTheory.ReesAlgebra.Grading`): the ideal Rees algebra, distinguished from 1.14.
+
+### From TauCetiRoadmap roadmaps
+
+| Supplier | Interface used here |
+|---|---|
+| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §§0.1–0.17, 0.25, 1.1–1.9 | Simplicial polynomial resolutions, K-flat module derived tensor, the cotangent complex and its deformation theory, integral derived powers, module derived limits, ideal completion, Koszul completion towers, complete flatness and module descent. |
+| EnhancedDerivedSheaves §§E1.F3.H1, E1.8.DMA.1 | Point-site derived-Hom comparison and ordinary affine comparison of module derived tensor. |
+| [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §§0.1–0.3 | `ClassicalDerived.enhancedCategory`, `ClassicalDerived.replacements` and `ClassicalDerived.tensorHom` supply unbounded localization, K-injective/K-flat replacements and tensor–Hom adjunction on small ringed sites. Section 5.8 uses `ClassicalDerived.inverseLimits` for sheaf towers, retaining derived products. EnhancedDerivedSheaves §E1.F3.H1 supplies the point-site derived-Hom comparison, and §E1.8.DMA.1 supplies affine tensor comparison. |
+| [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §E1.4 | `enhancedPullback` and `enhancedPushforward` supply ringed inverse/direct image, adjunction and composition. Section 5.8 transports these to the base coefficient sheaf and its filtered diagrams. |
+| [PadicPeriodRings](../PadicPeriodRings/README.md) §§1.1–1.9, 3.1–3.3 | For general `K` with perfect residue field, `completedGaloisAction`, the fixed-point theorem, `tateSen_H0` and *De Rham period rings*: the continuous Galois action, fixed field and nonzero-twist invariants, and the `BDeRhamPlus`/`BDeRham` DVR, residue and graded-twist structure. Sections 5.11, 5.14 and 5.15 use these on their finite-local-field domain and compare their structures with the derived/PD-filtered `A_cris` description of §§5.12–5.13. |
+| [PadicPeriodRings](../PadicPeriodRings/README.md) §§1.1–1.2, 1.9, 2.1, 3.1–3.3, 5.1 | `PadicFieldCompletion` and `tateSen_H0` supply the completion of the algebraic closure, its continuous action and Tate-twist invariants for complete discretely valued characteristic-zero fields with arbitrary perfect residue field. `generalBasePeriodRings` supplies the period structures; §2.1 supplies the identification with Mathlib’s Cp for every specified valued embedding, including finite extensions and `Frac W(F̄_p)`. Sections 5.11 and 5.14 identify these with Mathlib's period carriers; §5.15 derives the `Fil² A_cris` vanishing from these inputs and §§5.12–5.14. |
+| [PadicPeriodRings](../PadicPeriodRings/README.md) §§4.1–4.3 | `periodPDEnvelope`: the ordinary principal envelope on `O_C`, its presentation in `A_inf[1/p]`, p-adic completion, initial properties, `θ_cris`, logarithm and functorial maps. Section PD.7 identifies its general envelope specialization with these supplied objects and maps; §5.13 identifies the derived period map with the supplied PadicPeriodRings §5.1 map. |
+| [DGAInfinity](../DGAInfinity/README.md) Layer 1 | Unital cochain DG algebras, DG morphisms, tensor products, units and Koszul signs. Section 2.21 defines strict graded commutativity and odd-square-zero conditions on this carrier; §§2.22 and 2.27 use its strict affine models. |
+| [PerfectoidSpaces](../PerfectoidSpaces/README.md) §P4.15.1 | `semiperfectoidFiniteIdealDescent` supplies derived module models over simplicial commutative bases, their derived tensors, mapping complexes and compatible Koszul systems. Section 1.11.1 uses this adapter for connective square-zero kernels. Its module inputs are DerivedModuleAlgebra §§0.1–0.4, 0.14 and 1.1–1.9. |
+| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §1.E.1 | `perfectInverseSystemEffectivity`: compatible perfect complexes over a surjective ring tower with locally nilpotent kernels have a perfect derived limit with the specified derived reductions (Stacks Tag 0CQG). Section 1.13 derives finite-stage perfectness from `K₁` by nilpotent lifting and adds derived completeness and pseudo-coherence. |
+| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §1.T.1 / *lim and lim¹ of a tower*, *Mittag-Leffler towers*, *Mittag-Leffler towers have vanishing lim¹*, *The six-term sequence of lim and lim¹*, *The Milnor sequence for towers of complexes* | `CompactCoefficients.Tower.lim` and `CompactCoefficients.Tower.limOne` are the kernel and cokernel of `Tower.shift` on `ℕ`-indexed abelian-group towers; the six-term sequence is natural for levelwise short exact sequences, and Milnor applies to degreewise-surjective cochain-complex towers. Mittag-Leffler means eventual stabilization of transition images and kills `lim¹`; surjective or finite group towers satisfy it. DerivedModuleAlgebra §1.1 retains the induced module action and constructs the module derived-limit functor. |
+| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §0.DP.3 | The divided power algebra `Γ_A(M)`, its augmentation, its augmentation ideal and its intersection with a base ideal. |
+| DerivedDeRhamCohomology §§PD.1–PD.2, PD.4–PD.5 | Divided powers from identities on generators, gluing and extension, the divided power filtration, canonical powers on `(p)` including `p = 2`, and relative PD polynomial algebras. |
+| DerivedDeRhamCohomology §PD.6 | Divided power envelopes relative to a PD base with their filtered universal maps, envelopes of regular immersions, flat base change, and completed envelopes; in particular the explicit regular envelopes, tensor discreteness, flatness and reduction of [Bhatt12], Lemmas 3.37–3.38, pp.16–17. |
+| DerivedDeRhamCohomology §PD.7; [PadicPeriodRings](../PadicPeriodRings/README.md) §§4.1–4.3 | The `A_cris(R)` envelope for general rings and `θ_cris`, with `Crystalline.fontaineEnvelope_initial`, `Crystalline.fontaineEnvelope_theta`, `Crystalline.fontaineEnvelope_identify`, `Crystalline.fontaineEnvelope_map`, and the change of perfect presentation `Crystalline.fontaineEnvelope_ofPerfectPresentation`. On `O_C`, `Crystalline.fontaineEnvelope_periodPDEnvelope` identifies them with PadicPeriodRings §§4.1–4.3's principal envelope, presentation, p-adic completion and `θ_cris` by their initial properties. |
+| [PerfectoidSpaces](../PerfectoidSpaces/README.md) §§P1.10–P1.11, P3.7 | Perfectoid fields (§§P1.10–P1.11); `isPerfectoidField_of_isAlgClosed` (§P3.7) makes a complete algebraically closed nontrivially valued nonarchimedean field of residue characteristic `p` perfectoid. |
+| PerfectoidSpaces §P1.17–§P1.18 | Fontaine's `θ : W(S♭⁺) → S⁺` for a perfectoid Tate pair, its surjectivity, and its kernel generated by a primitive nonzerodivisor `ξ`; for `ℂ_p`, `ker θ = (p − [p♭])`. |
+| PerfectoidSpaces §P1.24–§P1.25 | `IsIntegralPerfectoid` (BMS Definition 3.5) with the Frobenius criterion of [BMS] Lemma 3.10 and the examples `ℤ_p^cycl`, `𝒪_{ℂ_p}` and the p-adic completion of `ℤ_p^cycl[T^{1/p^∞}]`. |
+| [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) §0.15 | Néron–Popescu desingularization: a regular map of Noetherian rings is a filtered colimit of smooth algebras ([Stacks] Tag 07GB). |
+| SchemeAndStackFoundations §2.18 | `Coherent.DQCoh`, `Coherent.DQCoh.affineEquiv`, `derivedTensor`, `totalDirectImage`, `torIndependent_baseChange` for cotangent powers and Hodge graded pieces. The full base-linear de Rham complex uses the ringed-site realization of 5.8. |
+| SchemeAndStackFoundations §4.7 | `Formal.AdicRing`, `Formal.AdicThickeningSystem` and `Spf A` as the system `Spec(A/I^(n+1))`, with morphisms of adic rings. |
+| [DerivedModuleAlgebra](../DerivedModuleAlgebra/README.md) §0.K.1 | The Koszul complex `K(x)` of a finite sequence (exterior-algebra terms, `d₁(v) = Σ x_i v_i`, `H₀ = A/(x)`), its tensor formula `K(x,y) ≅ K(x) ⊗ K(y)`, functoriality, and the regular-sequence resolution. Here it is reindexed from homological degree `n` to cohomological degree `−n`: for the empty sequence it is `A`, for `(p)` over `ℤ` it resolves `F_p`, and for `(0)` it has `A` in degrees `−1` and `0`. |
+| DerivedModuleAlgebra §0.DP.2 | The homogeneous piece `Γ^d_A(M)` of Mathlib's `DividedPowerAlgebra`, its functoriality and arbitrary base change, and `Γ^d ≅ TSym^d` for free modules. |
+| [EnhancedDerivedSheaves](../EnhancedDerivedSheaves/README.md) §E1.9 | `perfect_proper_pushforward`: for a finitely presented morphism `f : X → Y` of algebraic spaces, `E` perfect on `X` and a bounded complex `G•` of finitely presented `O_X`-modules, termwise flat over `Y` with support proper over `Y`, `Rf_*(E ⊗^L G•)` is perfect and its formation commutes with every base change `Y′ → Y`, with no Noetherian hypothesis on `Y`. 5.23 uses the case `E = O_X`, `G• = Ω^i_(X_n/A_n)` of a proper smooth scheme over `A_n`, which is [StacksPerfect] Lemma 36.30.4(2) (Tag 0B91). |
 
 ## References
 

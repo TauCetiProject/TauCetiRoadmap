@@ -1,33 +1,34 @@
 # Roadmap: local variational field theory
 
-**Summary.** Build general smooth-bundle jets and their variational bicomplex, all-order first variation, global variational cohomology, Noether I/II, classical Cauchy brackets, model-specific Koszul–Tate resolutions and Dirac/stress comparisons. The library develops jet-local densities, their Euler expressions and boundary terms, differential identities, symmetry currents, gauge identities, and metric variation. It treats actions only on specified domains with stated support/boundary hypotheses. It does not assert path-integral measures, existence of global solutions, or minimizers. Physical equations are model assumptions or consequences of an explicitly chosen Lagrangian; they are not universal mathematical axioms.
+**Summary.** A classical field theory starts from a Lagrangian, a density depending on a field and finitely many of its derivatives. Its field equations, conservation laws and gauge identities come from varying it and integrating by parts.
 
-## Scope and ownership
+The roadmap builds this calculus on a smooth fiber bundle π: E → M with finite-dimensional real base and fiber, on Hausdorff second-countable smooth manifolds; n is the dimension of M and fields are local smooth sections. Its objects are the jet bundles JʳE of a field and its derivatives up to order r, and the variational bicomplex of forms on them, with horizontal (base) and vertical (field) degrees. Globally the forms make a sheaf with jet order bounded on compact subsets of E.
 
-LVF owns general nonlinear field-bundle jets, joint field/parameter jets, jet-dependent
-variational transposes, orientation-twisted variational cohomology, admissible classical
-Cauchy functionals and their graded bracket, model equation resolutions, and the
-Lorentzian Dirac/stress adapters. These extend the linear vector-bundle jets and
-smooth-base transposes of PseudodifferentialOperators P1.0. The all-signature local
-Yang–Mills equation and identity theory extends SmoothBundlesConnections B8.1–B8.2:
-for a positive metric its density is −one-half of that supplier's curvature-norm
-energy density, so its first variation has Euler one-form −D_A†F_A.
+The first main theorem is the first variation formula: for a Lagrangian L of order r, δL is the pairing of its Euler expression E(L) with the field variation δu, plus the divergence of a boundary term Θ. E(L) is density-valued, of order at most 2r; for L = u₂²/2 in one variable, E(L) = u₄. Every Lagrangian also has a global Lepage equivalent: an n-form with horizontal part L whose exterior derivative has the Euler source form as its one-contact component.
 
-DifferentialGeometry Layers 0–2, 5–6 and 12 own ordinary forms, orientation, Stokes,
-de Rham cohomology and the positive metric/density comparison. SmoothBundlesConnections
-B2–B4 owns principal/associated bundles, densities, connections and curvature;
-B6.0–B6.1 owns good covers and the constant-coefficient Čech–de Rham comparison.
-HopfRinow Layer 1 owns the general nondegenerate metric/family Levi–Civita theory.
-IntegrableSystems I3 owns particle mechanics, and SpinRepresentations Layer 7 owns
-the real Spin covers. None of these constructions is replanned here.
+Conversely, over a star-shaped ball in the base and a star-shaped fiber patch, and for n > 0, a Lagrangian with zero Euler expression is a total divergence. Globally, n-form Lagrangians with zero Euler expression, modulo divergences, form a group isomorphic to `Hⁿ_dR(E)`. For density-valued Lagrangians on an unoriented base the twisted group `Hⁿ(E; π^*o_M)` replaces it. On E = S¹ × ℝ, dθ has zero Euler expression and integral 2π, so it is not globally a divergence.
 
-Real descent and rank are already in Tau Ceti: consume the fixed-point equivalence,
-its pure-tensor and inverse formulas, and the rank theorem in
-`TauCeti/LinearAlgebra/Complex/Conjugation.lean`. LVF owns the category and polynomial-jet
-comparisons. The analytic test-function core of the fundamental lemma is already in
-Mathlib; LVF owns its continuous bundle/source-form and jet-realization adapters.
-Quantum fields, causal propagators, Fock/operator domains and quantum constraints
-remain with the downstream roadmaps named below; they are not prerequisites.
+In Noether's first theorem, a finite-order vertical variation Q changes L by the divergence of some K; the current Θ − K then has divergence minus the pairing of E(L) with Q. The second concerns a gauge generator R, a finite-order operator on parameter sections ε with coefficients local in the field u. For n ≥ 1, the variation of a Lagrangian λ along Rε is the pairing of Rᵗ E(λ) with ε plus the divergence of one current operator B(u, ε), linear in the jets of ε; Rᵗ is the formal transpose. So Rᵗ E(λ) = 0 holds off shell exactly when the gauge variation is the divergence of one such operator, not of a primitive chosen for each ε.
+
+The roadmap also builds the Koszul–Tate resolution of the stationary algebra: local functions on jets modulo the Euler expressions and all their total derivatives. Its positive homology vanishes for pure Yang–Mills on a fixed principal bundle with finite-dimensional Lie group and a nondegenerate Ad-invariant symmetric pairing. Here n ≥ 2, and the base has a fixed nondegenerate metric, of any signature, and a positive density. It also vanishes for scalar electrodynamics on a connected four-dimensional Minkowski domain. The equations' regularity is proved with explicit jet coordinates, not assumed.
+
+The spinor part uses the real Clifford algebra and Spin group of v₀² + v₁² + v₂² − v₃² already in Tau Ceti. A fixed signed permutation passes to time-first coordinates with metric g = diag(+1, −1, −1, −1), where each vector x has a 4×4 complex Dirac matrix C(x) with C(x)² = g(x)·I. One theorem gives a real algebra homomorphism from the Clifford algebra to these matrices sending x to −i C(x); restricted to Spin ≅ SL₂(ℂ) it is the Weyl representation A ↦ diag(A, (A†)⁻¹). Another says Clifford multiplication is Spin-equivariant and that the Weyl action preserves the indefinite Hermitian Dirac pairing.
+
+Within Tau Ceti the roadmap builds on [DifferentialGeometry](../DifferentialGeometry/README.md) for forms, Stokes' theorem and de Rham cohomology, and on [SmoothBundlesConnections](../SmoothBundlesConnections/README.md) for connections and curvature. Its jets and transposes extend the linear ones of [PseudodifferentialOperators](../PseudodifferentialOperators/README.md) to nonlinear bundles and jet-dependent coefficients. [RelativisticQuantumFieldTheory](../RelativisticQuantumFieldTheory/README.md) uses its sourced Maxwell model and finite Dirac module.
+
+Layer 1 builds jets and the bicomplex, and Layer 2 the first variation and variational cohomology. Layer 3 holds formal adjoints, the canonical bracket of Cauchy-data functionals, and the model calculations. Layers 4 and 5 prove the Noether theorems, Layer 5 ending with Koszul–Tate. Layer 6 treats stress-energy, metric variation and the global Dirac action.
+
+## How to read the build
+
+Layers 1 and 2 construct jets and first variation. Layer 3's transpose and Cauchy
+constructors are independent of the Noether theorems in Layers 4 and 5; its finite
+Dirac matrices use only native algebra. The model current and gauge comparisons
+in Layer 3 are read after those generic Noether theorems, as specified in their
+own dependencies. Layer 5's equation coordinates precede identity presentations
+and the Koszul–Tate contraction. Layer 6 then constructs global spinor variation
+and stress. The labels LVF1–LVF6 refer to these six layers. Suggested.lean states
+the native finite Dirac headlines and identifies the missing carriers for all
+other headlines; the model calculations below are Checks.
 
 ## Conventions
 
@@ -66,90 +67,6 @@ The source's classical Dirac example below uses commuting complex spinors. Its s
 Grassmann-valued extension uses the already declared exterior coefficient algebra and
 reversal involution; it retains the same even phase transformations, gamma matrices and
 ordered bilinears, with graded integration by parts and right odd canonical momenta.
-
-## Exact supplier contracts
-
-**From Mathlib.** Use `ContDiff`, `ContMDiff`, `fderiv`, `FiberBundle`,
-`VectorBundle` and `ContMDiffVectorBundle` for smooth finite-dimensional charts and
-bundle calculus. Use `MvPolynomial`, `KaehlerDifferential` and `KaehlerDifferential.D`
-(`Mathlib/RingTheory/Kaehler/Basic.lean`) for polynomial coefficients and their
-universal degree-one derivation; the higher differential complex is constructed in
-Layer 1. Use `ExteriorAlgebra` and `SymmetricAlgebra` for the two antifield parities,
-`CliffordAlgebra.ι` and `CliffordAlgebra.lift` for the real Clifford representation,
-and `Matrix.fromBlocks`, `Matrix.adjugate`, `Matrix.conjTranspose` for its matrices.
-The analytic test input is `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`
-(`Mathlib/Analysis/Distribution/AEEqOfIntegralContDiff.lean`): its coefficient is
-locally integrable on an open finite-dimensional real domain and its conclusion
-is almost-everywhere vanishing. Everywhere vanishing additionally uses continuity
-and full support of the chosen positive smooth density. The positive-metric
-comparison uses `CovariantDerivative.leviCivitaConnection` and
-`CovariantDerivative.IsLeviCivitaConnection` from
-`Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita.lean`, with
-its Riemannian bundle hypotheses.
-
-**From Tau Ceti.** Use `TauCeti.realPoints`, `TauCeti.realPointsEquiv`,
-`TauCeti.realPointsEquiv_tmul`, `TauCeti.realPointsEquiv_symm_apply`,
-`TauCeti.finrank_realPoints`, `TauCeti.tmulConj` and `TauCeti.tmulConj_baseChange`
-from `TauCeti/LinearAlgebra/Complex/Conjugation.lean`. The fixed-point carrier
-requires a conjugate-linear map; descent requires its involutivity. For a native
-star module take `(starLinearEquiv ℂ).toLinearMap` with `star_star`; fixed points
-are `selfAdjoint`. The rank identity is valid even without finite dimensionality,
-with the native zero finrank in infinite dimension. Use the real/imaginary parts
-and decomposition in `Mathlib/LinearAlgebra/Complex/Module.lean` for this adapter.
-For finite Dirac use `TauCeti.realCliffordForm`,
-`TauCeti.realCliffordThreeOneVectorEquivHermitian`,
-`TauCeti.realCliffordThreeOneEvenEquivComplexMatrix_ι`,
-`TauCeti.realSpinThreeOneEquivSpecialLinear` and
-`TauCeti.realSpinThreeOneEquivSpecialLinear_action` from
-`TauCeti/LinearAlgebra/CliffordAlgebra/RealForm/ThreeOne.lean` and
-`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/Real/ThreeOne.lean`.
-The positive-metric smooth comparison uses
-`CovariantDerivative.contMDiffOn_leviCivitaConnection` and
-`CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection` from
-`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita/Regularity.lean`.
-
-**From TauCetiRoadmap.DifferentialGeometry.** Layers 0–2 provide forms, exterior
-derivative and orientation; §§5.2–5.5 provide top-form/density integration, Stokes
-and homotopy; Layer 6 gives ordinary de Rham cohomology; §§12.3–12.4 provide the
-positive metric/divergence/density comparison. Each integral retains that
-supplier's support, orientation and boundary hypotheses.
-
-**From TauCetiRoadmap.SmoothBundlesConnections.** B2.1 and B2.4–B2.5 supply
-associated bundles, density measures and frames; B3.1–B3.3 and B4.1–B4.2 supply
-principal/associated connections, curvature and gauge transformations. B6.0–B6.1
-supplies locally finite good covers and constant-coefficient Čech–de Rham
-comparison. B8.1–B8.2 supplies positive Riemannian Yang–Mills first variation for
-the normalization comparison in Layer 4.
-
-**From TauCetiRoadmap.PseudodifferentialOperators.** P1.0 supplies linear
-vector-bundle jets, differential-operator factorization, density-dual transpose
-and formal adjoint with fixed pairings and positive density. Its coefficients
-are smooth base coefficients; evaluation of LVF jet coefficients is compared to it.
-
-**From TauCetiRoadmap.HopfRinow.** Layer 1 supplies smooth nondegenerate
-Levi–Civita connections and metric families, including the tensorial connection
-variation identity. LVF imposes no completeness or positive signature on this input.
-
-**From TauCetiRoadmap.SymplecticGeometry.IntegrableSystems.** I3 supplies intrinsic
-first variation, Cartan form and quasi-invariant currents for time-dependent
-particle mechanics; Legendre comparison is local under regularity and global
-under hyperregularity.
-
-**From TauCetiRoadmap.RepresentationTheory.SpinRepresentations.** Layer 7 supplies
-real Spin covers, their vector action and smooth Lie-algebra comparison; its
-norm-±1 covers and the native norm-one subgroup are distinguished.
-
-## How to read the build
-
-Layers 1 and 2 construct jets and first variation. Layer 3's transpose and Cauchy
-constructors are independent of the Noether theorems in Layers 4 and 5; its finite
-Dirac matrices use only native algebra. The model current and gauge comparisons
-in Layer 3 are read after those generic Noether theorems, as specified in their
-own dependencies. Layer 5's equation coordinates precede identity presentations
-and the Koszul–Tate contraction. Layer 6 then constructs global spinor variation
-and stress. The labels LVF1–LVF6 refer to these six layers. Suggested.lean states
-the native finite Dirac headlines and identifies the missing carriers for all
-other headlines; the model calculations below are Checks.
 
 ## Layer 1: jet-local differential algebra
 
@@ -331,7 +248,7 @@ The defining construction has the following API.
 
 ### 2.3 Global variational cohomology and density twisting
 
-Globalize on the locally finite-order sheaf on E using these total-space patches. For `q≥1`, prove exactness of the contact row through its image `F_q=im I_q`, including `ker I_q=im d_H` at top degree. For `q=0`, the Euler–Lagrange complex is `ℝ→Ω^{0,0}→⋯→Ω^{n,0}→F₁→F₂→⋯`, where the next map `F₁→F₂` is the Helmholtz operator. Prove exactness through `Ω^{n,0}` (`ker E=im d_H` locally); do not assert `E:Ω^{n,0}→F₁` is onto, since Helmholtz conditions make its image proper. Prove the relevant sheaves fine and the asserted rows exact before using fine-sheaf acyclicity; fineness alone does not make an unaugmented complex exact. Use a global Lepage construction and [SmoothBundlesConnections B6.0–B6.1](../SmoothBundlesConnections/README.md#b6-circle-bundles-integral-classes-and-flat-ambiguity)'s locally finite good covers and Čech–de Rham double complex `D=δ+(-1)^p d`. Keep two global complexes separate. For the untwisted complex on a fiber bundle `π:E→M`, horizontal cohomology below top degree is `H^p_dR(E)` and the Euler–Lagrange complex has top variational cohomology `ker(E:Ω^{n,0}→F₁)/im(d_H:Ω^{n−1,0}→Ω^{n,0})≅H^n_{dR}(E)`; the raw quotient `Ω^{n,0}/im d_H` is not this cohomology (Anderson, §5A, Theorem 5.9, printed pp.203–204, interpreted using its Euler-augmented complex (5.25)). For density-valued Lagrangians and currents on an unoriented base, use the orientation-local-system complex twisted by `π^*o_M`; its horizontal cohomology below top degree is `H^p(E;π^*o_M)` and its top variational cohomology is `H^n(E;π^*o_M)`, which for a vector bundle is `H^n(M;o_M)`. On an oriented base the selected orientation trivializes the twist and recovers the untwisted statement. The density-twisted Čech–de Rham comparison is an LVF-owned local-system construction; B6.1 only supplies the constant-coefficient good-cover complex. In both carriers the top obstruction need not vanish. For positive-contact augmented rows, prove exactness at every term including `ker I_q` in top degree, then use the specified locally finite sheaf hypotheses to globalize. Give the mapping-cone/open-pair formulation when relative boundary data are used; do not identify relative forms with a kernel for arbitrary open pairs.
+Globalize on the locally finite-order sheaf on E using these total-space patches. For `q≥1`, prove exactness of the contact row through its image `F_q=im I_q`, including `ker I_q=im d_H` at top degree. For `q=0`, the Euler–Lagrange complex is `ℝ→Ω^{0,0}→⋯→Ω^{n,0}→F₁→F₂→⋯`, where the next map `F₁→F₂` is the Helmholtz operator. Prove exactness through `Ω^{n,0}` (`ker E=im d_H` locally); do not assert `E:Ω^{n,0}→F₁` is onto, since Helmholtz conditions make its image proper. Prove the relevant sheaves fine and the asserted rows exact before using fine-sheaf acyclicity; fineness alone does not make an unaugmented complex exact. Use a global Lepage construction and [SmoothBundlesConnections B6.0–B6.1](../SmoothBundlesConnections/README.md#layer-6-circle-bundles-integral-classes-and-flat-ambiguity)'s locally finite good covers and Čech–de Rham double complex `D=δ+(-1)^p d`. Keep two global complexes separate. For the untwisted complex on a fiber bundle `π:E→M`, horizontal cohomology below top degree is `H^p_dR(E)` and the Euler–Lagrange complex has top variational cohomology `ker(E:Ω^{n,0}→F₁)/im(d_H:Ω^{n−1,0}→Ω^{n,0})≅H^n_{dR}(E)`; the raw quotient `Ω^{n,0}/im d_H` is not this cohomology (Anderson, §5A, Theorem 5.9, printed pp.203–204, interpreted using its Euler-augmented complex (5.25)). For density-valued Lagrangians and currents on an unoriented base, use the orientation-local-system complex twisted by `π^*o_M`; its horizontal cohomology below top degree is `H^p(E;π^*o_M)` and its top variational cohomology is `H^n(E;π^*o_M)`, which for a vector bundle is `H^n(M;o_M)`. On an oriented base the selected orientation trivializes the twist and recovers the untwisted statement. The density-twisted Čech–de Rham comparison is an LVF-owned local-system construction; B6.1 only supplies the constant-coefficient good-cover complex. In both carriers the top obstruction need not vanish. For positive-contact augmented rows, prove exactness at every term including `ker I_q` in top degree, then use the specified locally finite sheaf hypotheses to globalize. Give the mapping-cone/open-pair formulation when relative boundary data are used; do not identify relative forms with a kernel for arbitrary open pairs.
 
 
 Use Anderson, §5A, Theorem 5.1, p.191 and Theorem 5.9, pp.203–204; orientation twisting and the locally finite-order comparison are the stated LVF extensions.
@@ -609,7 +526,7 @@ For a dynamical Maxwell field retain its primary constraint `Π_(A₀)=0`; do no
 **LVF3.UNSW41GaugeComparison** consumes the earlier CauchyPhase/CauchyFunctionals/CauchyBracket/CauchyConstraints constructors and LVF5’s joint-parameter theorem; it is not a prerequisite of the generic Noether theorem. Its unsmeared bracket formulas below mean the proved smeared distribution-kernel comparisons on the actual phase domain. Pin the real canonical convention `{q,p}=1` and `δf={f,G}`. Its complex-linear extension gives `{φ(x),π(y)}={φ̄(x),π̄(y)}=δ_Σ(x,y)`, the cross brackets zero, and `{A_i(x),Π_A^j(y)}=δ_i^jδ_Σ(x,y)`; on the torus use its periodic delta. For smooth real α periodic in space, or compactly supported away from a spatial boundary so integration by parts has no charge term, prove that `G_α=−∫_Σ α C` gives `δφ=ieαφ`, `δφ̄=−ieαφ̄`, `δA_i=−∂_iα`, with `δπ=−ieαπ`, `δπ̄=ieαπ̄` and `δΠ_A^i=0`. This is the `D=∂+ieA`, `A↦A−dα`, `φ↦exp(ieα)φ` convention. The same transformation is LVF5's converted `A↦A+dε`, `φ↦exp(−ieε)φ` convention with ε=−α; equivalently its positive generator `+∫_Σ ε C` uses ε as its own parameter. For time-dependent α include the canonical pair `(A₀,Π_(A₀))`: derive `G_α^full=−∫_Σ(α C+(∂_tα)Π_(A₀))`, hence `δA₀=−∂_tα`, and `δΠ_(A₀)=0`. For `H_total=H_inv+∫_Σ(A₀ C+u Π_(A₀))`, prove the Abelian consistency identities and `δu=−∂_t²α`; this states the full time-dependent canonical flow convention. Prove the Abelian constraint brackets, preservation and differentiability of these generators on the declared domain. Gauge parameters nonzero at a spatial boundary require their own boundary charge; the bare bulk generator is not asserted there. This comparison applies to dynamical Maxwell; an external fixed A is not subjected to its Gauss constraint.
 Keep any A₀=0 gauge choice and its constraint-preservation proof separate from the general singular Legendre map. RQFT9 consumes this classical comparison and owns the matched regulated action/Hamiltonian/CCR construction, quantum operator domains/order, dynamical photon/Coulomb constraints, projected contact terms and coefficientwise continuum comparison with the covariant action-derived one-photon/seagull rules; those quantum statements do not follow from this Legendre identity.
 
-The Lorentzian Klein–Gordon model uses `η=diag(+1,−1,−1,−1)`, `□=∂₀²−Σᵢ∂ᵢ²`, and `L=( (∂₀φ)²−Σᵢ(∂ᵢφ)²−m²φ² )/2`. Under this README's convention `E(L)=∂L/∂φ−D_μ(∂L/∂(∂_μφ))`, derive `E(L)=−∂₀²φ+Σᵢ∂ᵢ²φ−m²φ`; its zero set is exactly `(□+m²)φ=0`. Borcherds p.44 uses twice this density but omits φ after m² in its final variation parentheses; derive the correct `−2δφ(□φ+m²φ)` coefficient and keep that literal omission separate. This agrees with [RelativisticQuantumFieldTheory RQFT0–RQFT1](../RelativisticQuantumFieldTheory/README.md#milestone-rqft0--conventions-test-functions-and-exact-solution-carriers), which fixes signature `(+---)` and owns the Lorentzian equation/causal Green-operator bridge. Check the pinned stress convention against this model by deriving the nonnegative energy density stated in LVF6.
+The Lorentzian Klein–Gordon model uses `η=diag(+1,−1,−1,−1)`, `□=∂₀²−Σᵢ∂ᵢ²`, and `L=( (∂₀φ)²−Σᵢ(∂ᵢφ)²−m²φ² )/2`. Under this README's convention `E(L)=∂L/∂φ−D_μ(∂L/∂(∂_μφ))`, derive `E(L)=−∂₀²φ+Σᵢ∂ᵢ²φ−m²φ`; its zero set is exactly `(□+m²)φ=0`. Borcherds p.44 uses twice this density but omits φ after m² in its final variation parentheses; derive the correct `−2δφ(□φ+m²φ)` coefficient and keep that literal omission separate. This agrees with [RelativisticQuantumFieldTheory RQFT0–RQFT1](../RelativisticQuantumFieldTheory/README.md#layer-0-conventions-test-functions-and-exact-solution-carriers), which fixes signature `(+---)` and owns the Lorentzian equation/causal Green-operator bridge. Check the pinned stress convention against this model by deriving the nonnegative energy density stated in LVF6.
 
 The scalar comparison is UNSW p.41; its gauge-identity comparison uses Barnich–Brandt–Henneaux, §6.6, equation (6.27), p.48.
 
@@ -801,14 +718,14 @@ The construction has the following API.
 
 - Construct finite-order evolutionary prolongation and the current Θ−K; prove divergence equals minus the Euler pairing and derive the improvement law.
 - Construct gauge superpotentials with density-dual versus metric-identified Euler comparison, including affine reference independence.
-- Compare the all-signature action with SmoothBundlesConnections B8.1–B8.2 on a positive Riemannian metric: −F²/4 is −one-half of its norm-square density, and its +2 first variation becomes −D_A†F.
+- On a positive Riemannian metric with a positive definite Ad-invariant Lie-algebra pairing κ, compare the all-signature action with the curvature-norm density `|F_A|²`: −F²/4 is −one-half of `|F_A|²`, whose first variation `2⟨F_A,d_A a⟩` has Euler one-form `2D_A†F_A` through the Green identity, so the action's Euler one-form is −D_A†F_A.
 
 **Checks.**
 
 - For L=u₁²/2 and constant shift δu=1, j=u₁ and Dj=u₂=−E; reversing the sign of j fails.
 - For L→L+D(u²/2), the shift boundary term increases by u and K increases by u, so Θ−K stays u₁.
 - For an Abelian field with F¹⁰=f(x¹) and ε=x¹, J⁰=∂₁(x¹f)−x¹∂₁f=f; with f=2 both sides are 2.
-- For a positive two-plane curvature F₁₂=a, |F|²=a² and −F²/4=−a²/2; their amplitude derivatives are 2a and −a. At a=3 they are 6 and −3.
+- For a positive two-plane curvature F₁₂=a with Abelian pairing κ(u,v)=uv, |F|²=a² and −F²/4=−a²/2; their amplitude derivatives are 2a and −a. At a=3 they are 6 and −3. With κ(u,v)=−uv the same curvature gives −F²/4=+a²/2, which is not −one-half of a norm.
 
 
 ### Examples
@@ -817,7 +734,7 @@ The oscillator and gauge superpotentials fix the current sign; the positive two-
 
 ### Dependencies
 
-Layers 1–2 and §3.1; SmoothBundlesConnections B3–B4 and B8.1–B8.2 for positive comparison; DifferentialGeometry Stokes. No Cauchy constraint or KT exactness is a premise.
+Layers 1–2 and §3.1; SmoothBundlesConnections B3–B4; DifferentialGeometry Stokes. No Cauchy constraint or KT exactness is a premise.
 
 ## Layer 5: Noether II, reducibility, and identities
 
@@ -1098,9 +1015,9 @@ For independent variables use a solder form e on this fixed principal Spin bundl
 
 For positive-definite metrics consume Mathlib's `CovariantDerivative.leviCivitaConnection`, `CovariantDerivative.IsLeviCivitaConnection` and Koszul/uniqueness API, together with Tau Ceti's `CovariantDerivative.contMDiffOn_leviCivitaConnection` and `CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`; compare on differentiable local fields. The pinned source interfaces are [Mathlib LeviCivita](https://github.com/leanprover-community/mathlib4/blob/6b7abb3c7686292736be2955bd3eb9ebf63b456a/Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita.lean) and [Tau Ceti LeviCivita.Regularity](https://github.com/TauCetiProject/TauCeti/blob/a91d3aafa8cd3e6bc33dfde0d7677ed0f1625039/TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita/Regularity.lean). Their `RiemannianBundle` hypotheses do not supply an indefinite metric or a varying metric parameter.
 
-Consume **[Hopf–Rinow L1](../HopfRinow/README.md#layer-1-the-geodesic-equation-the-flow-and-the-exponential-map)'s nondegenerate Levi–Civita supplier** for smooth symmetric nondegenerate sections of `Hom(TM,Hom(TM,ℝ))`. This general contract owns smooth musical isomorphisms and inverses, the Koszul construction, torsion-free/metric-compatible uniqueness on differentiable local fields, chart overlap/restriction/naturality and along-curve comparisons, and positive-definite native agreement. It also owns jointly smooth metric families, fixed signature on each component, joint parameter/base smoothness of Christoffel coefficients and the tensorial identity `2g((∂_t∇)_X Y,Z)=(∇_Xh)(Y,Z)+(∇_Yh)(X,Z)−(∇_Zh)(X,Y)` for `h=∂_t g_t` and parameter-independent X,Y,Z. Use that contract on its native covariant-derivative/bilinear-form carriers without a Riemannian distance, completeness or positive-definiteness premise.
+Consume **[Hopf–Rinow L1](../../Completed/HopfRinow/README.md#layer-1-the-geodesic-equation-the-flow-and-the-exponential-map)'s nondegenerate Levi–Civita supplier** for smooth symmetric nondegenerate sections of `Hom(TM,Hom(TM,ℝ))`. This general contract owns smooth musical isomorphisms and inverses, the Koszul construction, torsion-free/metric-compatible uniqueness on differentiable local fields, chart overlap/restriction/naturality and along-curve comparisons, and positive-definite native agreement. It also owns jointly smooth metric families, fixed signature on each component, joint parameter/base smoothness of Christoffel coefficients and the tensorial identity `2g((∂_t∇)_X Y,Z)=(∇_Xh)(Y,Z)+(∇_Yh)(X,Z)−(∇_Zh)(X,Y)` for `h=∂_t g_t` and parameter-independent X,Y,Z. Use that contract on its native covariant-derivative/bilinear-form carriers without a Riemannian distance, completeness or positive-definiteness premise.
 
-Consume [SmoothBundlesConnections B3–B4](../SmoothBundlesConnections/README.md#b3-connections-and-covariant-differentiation)'s principal/associated-bundle connections, `CovariantDerivative.curvatureOperator`, structure equation and Bianchi identities when curvature enters. LVF6 owns the metric/family adapter to index operations, `|det g|^(1/2)|dx¹…dxⁿ|`, divergence and integration by parts, including `δg⁻¹=−g⁻¹hg⁻¹` and `δ(dvol_g)=(1/2)tr_g(h)dvol_g`. Prove chart compatibility and consume DifferentialGeometry Stokes. This applies to every finite-dimensional base and nondegenerate signature in the standing setting; the four-dimensional GlobalDirac example is a specialization. Prove agreement with DifferentialGeometry 12.3/12.4 on positive-definite metrics. No positive-definite Hodge or Laplacian theorem supplies a Lorentzian claim.
+Consume [SmoothBundlesConnections B3–B4](../SmoothBundlesConnections/README.md#layer-3-connections-and-covariant-differentiation)'s principal/associated-bundle connections, `CovariantDerivative.curvatureOperator`, structure equation and Bianchi identities when curvature enters. LVF6 owns the metric/family adapter to index operations, `|det g|^(1/2)|dx¹…dxⁿ|`, divergence and integration by parts, including `δg⁻¹=−g⁻¹hg⁻¹` and `δ(dvol_g)=(1/2)tr_g(h)dvol_g`. Prove chart compatibility and consume DifferentialGeometry Stokes. This applies to every finite-dimensional base and nondegenerate signature in the standing setting; the four-dimensional GlobalDirac example is a specialization. Prove agreement with DifferentialGeometry 12.3/12.4 on positive-definite metrics. No positive-definite Hodge or Laplacian theorem supplies a Lorentzian claim.
 
 Use Bär–Gauduchon–Moroianu, §5, Theorem 5.1, p.14, for the fixed-transport variation route and §6 for stress; general connection variation is the named HopfRinow input.
 
@@ -1164,11 +1081,112 @@ The source editions used for coverage are the complete collection artifacts labe
 
 ## Downstream consumers
 
-[PseudodifferentialOperators P1.0](../PseudodifferentialOperators/README.md#p10-differential-operator-core) owns the smooth-base linear differential-operator, vector-bundle jet and transpose layer. [SmoothBundlesConnections B6.0–B6.1](../SmoothBundlesConnections/README.md#b6-circle-bundles-integral-classes-and-flat-ambiguity) owns its locally finite good-cover and Čech–de Rham interface. [IntegrableSystems I3](../SymplecticGeometry/IntegrableSystems/README.md#i3-hamiltonian-and-lagrangian-mechanics) owns finite-dimensional mechanics. [Hopf–Rinow L1](../HopfRinow/README.md#layer-1-the-geodesic-equation-the-flow-and-the-exponential-map) owns the nondegenerate metric/family/connection-variation contract stated in LVF6, separately from its positive-definite distance theory. LVF6 owns the density/index adapter, global Lorentzian spin lift, fixed-carrier metric variation and independent-connection-to-Levi–Civita comparison. LVF owns general fiber-bundle and joint field/parameter jets, their vector-bundle comparison, the jet-coefficient variational/formal-adjoint calculus, and the classical Cauchy phase/functionals/canonical-bracket/constraint construction with its support, boundary, affine/nonlinear and graded comparisons. Its Noether-II theorem uses one joint-local current operator. These classical producers precede the field-theory and quantum consumer bridges. [NoncompactQuantumSymmetry M4–M6](../NoncompactQuantumSymmetry/README.md) owns covered Poincaré representations, little groups and selected one-particle models; it supplies no local fields. [QuantumFoundations' QF Fock-operator API and QF4–QF6](../QuantumFoundations/README.md#qf-fock-operator-api-on-d8-carriers) own their tensor/Fock operator carriers and selected operational model interfaces, while [OperatorAlgebraDynamics D8](../OperatorAlgebraDynamics/README.md#d8-car-weyl-algebras-and-free-equilibrium-states) owns CAR/Weyl algebras and free Fock carriers. [UnboundedOperators UO1–UO5](../OperatorTheory/UnboundedOperators/README.md#milestone-names-and-dependency-order) owns operator domains, closures, spectral calculus, cores and evolution. [RelativisticQuantumFieldTheory RQFT0–RQFT1](../RelativisticQuantumFieldTheory/README.md#milestone-rqft0--conventions-test-functions-and-exact-solution-carriers) owns distributional Lorentzian KG/Dirac/Maxwell equations and causal propagators; [RQFT2–RQFT4](../RelativisticQuantumFieldTheory/README.md#milestone-rqft2--lorentz-spinors-and-classical-to-quantum-field-bridges) owns spinor-field bridges, free fields, Wightman/Haag–Kastler axioms and their theorem hypotheses; [RQFT5–RQFT6](../RelativisticQuantumFieldTheory/README.md#milestone-rqft5--graph-combinatorics-amplitudes-and-formal-perturbation-theory) owns graph distributions, products and renormalization; [RQFT9](../RelativisticQuantumFieldTheory/README.md#milestone-rqft9--electromagnetic-examples-and-perturbative-qed) owns perturbative QED examples. Infinite-dimensional path-integral measures are not defined by those formal perturbation targets or by a local action. Coulomb-gauge reachability and Fourier/distribution estimates belong to the explicit RQFT1/RQFT0 targets and their stated PDE/Fourier inputs.
+[PseudodifferentialOperators P1.0](../PseudodifferentialOperators/README.md#p10-differential-operator-core) owns the smooth-base linear differential-operator, vector-bundle jet and transpose layer. [SmoothBundlesConnections B6.0–B6.1](../SmoothBundlesConnections/README.md#layer-6-circle-bundles-integral-classes-and-flat-ambiguity) owns its locally finite good-cover and Čech–de Rham interface. [IntegrableSystems I3](../SymplecticGeometry/IntegrableSystems/README.md#i3-hamiltonian-and-lagrangian-mechanics) owns finite-dimensional mechanics. [Hopf–Rinow L1](../../Completed/HopfRinow/README.md#layer-1-the-geodesic-equation-the-flow-and-the-exponential-map) owns the nondegenerate metric/family/connection-variation contract stated in LVF6, separately from its positive-definite distance theory. LVF6 owns the density/index adapter, global Lorentzian spin lift, fixed-carrier metric variation and independent-connection-to-Levi–Civita comparison. LVF owns general fiber-bundle and joint field/parameter jets, their vector-bundle comparison, the jet-coefficient variational/formal-adjoint calculus, and the classical Cauchy phase/functionals/canonical-bracket/constraint construction with its support, boundary, affine/nonlinear and graded comparisons. Its Noether-II theorem uses one joint-local current operator. These classical producers precede the field-theory and quantum consumer bridges. [NoncompactQuantumSymmetry M4–M6](../NoncompactQuantumSymmetry/README.md) owns covered Poincaré representations, little groups and selected one-particle models; it supplies no local fields. [QuantumFoundations' QF Fock-operator API and QF4–QF6](../QuantumFoundations/README.md#layer-6-composite-systems-fock-models-and-ccr-representations) own their tensor/Fock operator carriers and selected operational model interfaces, while [OperatorAlgebraDynamics D8](../OperatorAlgebraDynamics/README.md#d8-car-weyl-algebras-and-free-equilibrium-states) owns CAR/Weyl algebras and free Fock carriers. [UnboundedOperators UO1–UO5](../OperatorTheory/UnboundedOperators/README.md#milestone-names-and-dependency-order) owns operator domains, closures, spectral calculus, cores and evolution. [RelativisticQuantumFieldTheory RQFT0–RQFT1](../RelativisticQuantumFieldTheory/README.md#layer-0-conventions-test-functions-and-exact-solution-carriers) owns distributional Lorentzian KG/Dirac/Maxwell equations and causal propagators; [RQFT2–RQFT4](../RelativisticQuantumFieldTheory/README.md#layer-2-lorentz-spinors-and-classical-to-quantum-field-bridges) owns spinor-field bridges, free fields, Wightman/Haag–Kastler axioms and their theorem hypotheses; [RQFT5–RQFT6](../RelativisticQuantumFieldTheory/README.md#layer-5-graph-combinatorics-amplitudes-and-formal-perturbation-theory) owns graph distributions, products and renormalization; [RQFT9](../RelativisticQuantumFieldTheory/README.md#layer-9-electromagnetic-examples-and-perturbative-qed) owns perturbative QED examples. Infinite-dimensional path-integral measures are not defined by those formal perturbation targets or by a local action. Coulomb-gauge reachability and Fourier/distribution estimates belong to the explicit RQFT1/RQFT0 targets and their stated PDE/Fourier inputs.
+
+## Scope and ownership
+
+LVF owns general nonlinear field-bundle jets, joint field/parameter jets, jet-dependent
+variational transposes, orientation-twisted variational cohomology, admissible classical
+Cauchy functionals and their graded bracket, model equation resolutions, and the
+Lorentzian Dirac/stress adapters. These extend the linear vector-bundle jets and
+smooth-base transposes of PseudodifferentialOperators P1.0. LVF also owns the
+all-signature local Yang–Mills equation and identity theory with its positive-metric
+comparison (§4.1 above): for a positive metric and a positive definite pairing its
+density is −one-half of the curvature-norm density `|F_A|²`, so its Euler one-form is
+−D_A†F_A. The Yang–Mills energy on a closed Riemannian manifold and its global
+variational calculus are not LVF's: the Scope and ownership of SmoothBundlesConnections
+leaves them to SmoothBundlesConnections, Part II.
+
+DifferentialGeometry Layers 0–2, 5–6 and 12 own ordinary forms, orientation, Stokes,
+de Rham cohomology and the positive metric/density comparison. SmoothBundlesConnections
+B2–B4 owns principal/associated bundles, densities, connections and curvature;
+B6.0–B6.1 owns good covers and the constant-coefficient Čech–de Rham comparison.
+HopfRinow Layer 1 owns the general nondegenerate metric/family Levi–Civita theory.
+IntegrableSystems I3 owns particle mechanics, and SpinRepresentations Layer 7 owns
+the real Spin covers. None of these constructions is replanned here.
+
+Real descent and rank are already in Tau Ceti: consume the fixed-point equivalence,
+its pure-tensor and inverse formulas, and the rank theorem in
+`TauCeti/LinearAlgebra/Complex/Conjugation.lean`. LVF owns the category and polynomial-jet
+comparisons. The analytic test-function core of the fundamental lemma is already in
+Mathlib; LVF owns its continuous bundle/source-form and jet-realization adapters.
+Quantum fields, causal propagators, Fock/operator domains and quantum constraints
+remain with the downstream roadmaps named above; they are not prerequisites.
+
+## Exact supplier contracts
+
+**From Mathlib.** Use `ContDiff`, `ContMDiff`, `fderiv`, `FiberBundle`,
+`VectorBundle` and `ContMDiffVectorBundle` for smooth finite-dimensional charts and
+bundle calculus. Use `MvPolynomial`, `KaehlerDifferential` and `KaehlerDifferential.D`
+(`Mathlib/RingTheory/Kaehler/Basic.lean`) for polynomial coefficients and their
+universal degree-one derivation; the higher differential complex is constructed in
+Layer 1. Use `ExteriorAlgebra` and `SymmetricAlgebra` for the two antifield parities,
+`CliffordAlgebra.ι` and `CliffordAlgebra.lift` for the real Clifford representation,
+and `Matrix.fromBlocks`, `Matrix.adjugate`, `Matrix.conjTranspose` for its matrices.
+The analytic test input is `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`
+(`Mathlib/Analysis/Distribution/AEEqOfIntegralContDiff.lean`): its coefficient is
+locally integrable on an open finite-dimensional real domain and its conclusion
+is almost-everywhere vanishing. Everywhere vanishing additionally uses continuity
+and full support of the chosen positive smooth density. The positive-metric
+comparison uses `CovariantDerivative.leviCivitaConnection` and
+`CovariantDerivative.IsLeviCivitaConnection` from
+`Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita.lean`, with
+its Riemannian bundle hypotheses.
+
+**From Tau Ceti.** Use `TauCeti.realPoints`, `TauCeti.realPointsEquiv`,
+`TauCeti.realPointsEquiv_tmul`, `TauCeti.realPointsEquiv_symm_apply`,
+`TauCeti.finrank_realPoints`, `TauCeti.finrank_selfAdjoint_submodule`, `TauCeti.tmulConj`
+and `TauCeti.tmulConj_baseChange` from `TauCeti/LinearAlgebra/Complex/Conjugation.lean`. The fixed-point carrier
+requires a conjugate-linear map; descent requires its involutivity. For a native
+star module take `(starLinearEquiv ℂ).toLinearMap` with `star_star`; fixed points
+are `selfAdjoint`. The rank identity is valid even without finite dimensionality,
+with the native zero finrank in infinite dimension. Use the real/imaginary parts
+and decomposition in `Mathlib/LinearAlgebra/Complex/Module.lean` for this adapter.
+For finite Dirac use `TauCeti.realCliffordForm`,
+`TauCeti.realCliffordThreeOneVectorEquivHermitian`,
+`TauCeti.realCliffordThreeOneEvenEquivComplexMatrix_ι`,
+`TauCeti.realSpinThreeOneEquivSpecialLinear` and
+`TauCeti.realSpinThreeOneEquivSpecialLinear_action` from
+`TauCeti/LinearAlgebra/CliffordAlgebra/RealForm/ThreeOne.lean` and
+`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/Real/ThreeOne.lean`.
+The positive-metric smooth comparison uses
+`CovariantDerivative.contMDiffOn_leviCivitaConnection` and
+`CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection` from
+`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita/Regularity.lean`.
+
+**From TauCetiRoadmap.DifferentialGeometry.** Layers 0–2 provide forms, exterior
+derivative and orientation; §§5.2–5.5 provide top-form/density integration, Stokes
+and homotopy; Layer 6 gives ordinary de Rham cohomology; §§12.3–12.4 provide the
+positive metric/divergence/density comparison. Each integral retains that
+supplier's support, orientation and boundary hypotheses.
+
+**From TauCetiRoadmap.SmoothBundlesConnections.** B2.1 and B2.4–B2.5 supply
+associated bundles, density measures and frames; B3.1–B3.3 and B4.1–B4.2 supply
+principal/associated connections, curvature and gauge transformations. B6.0–B6.1
+supplies locally finite good covers and constant-coefficient Čech–de Rham
+comparison.
+
+**From TauCetiRoadmap.PseudodifferentialOperators.** P1.0 supplies linear
+vector-bundle jets, differential-operator factorization, density-dual transpose
+and formal adjoint with fixed pairings and positive density. Its coefficients
+are smooth base coefficients; evaluation of LVF jet coefficients is compared to it.
+
+**From TauCetiRoadmap.HopfRinow.** Layer 1 supplies smooth nondegenerate
+Levi–Civita connections and metric families, including the tensorial connection
+variation identity. LVF imposes no completeness or positive signature on this input.
+
+**From TauCetiRoadmap.SymplecticGeometry.IntegrableSystems.** I3 supplies intrinsic
+first variation, Cartan form and quasi-invariant currents for time-dependent
+particle mechanics; Legendre comparison is local under regularity and global
+under hyperregularity.
+
+**From TauCetiRoadmap.RepresentationTheory.SpinRepresentations.** Layer 7 supplies
+real Spin covers, their vector action and smooth Lie-algebra comparison; its
+norm-±1 covers and the native norm-one subgroup are distinguished.
 
 ## References
 
-Ian M. Anderson, [*The Variational Bicomplex* (1989)](https://ncatlab.org/nlab/files/AndersonVariationalBicomplex.pdf), is the primary mathematical source for the infinite-jet variational bicomplex. Chapter 2, §B, Definition 2.11 (printed p44) defines the interior Euler operator; Theorem 2.12 (pp46–47) gives its projection, local horizontal-exact decomposition and naturality, and Corollary 2.13(i), equation(2.42) (p49), gives `E=I∘d_V`; Chapter 4, §A gives the local homotopy for the augmented horizontal rows on a trivial bundle `ℝⁿ×ℝᵐ→ℝⁿ`, explicitly with positive contact degree `q≥1`; Chapter 5, §A globalizes horizontal cohomology on a general fiber bundle, including top-degree Euler augmentation and de Rham obstructions `H^p_{dR}(E)`; Chapter 5, §A, Corollary 5.3 (printed p.197) gives global first variation and Corollary 5.5 (p.200) gives global Lepage existence and uniqueness in dimension one; Theorem 5.9 (pp.203–204) compares the Euler-augmented complex with de Rham cohomology. Chapter 5, §C treats generalized Poincaré–Cartan forms and naturality. These are infinite-jet source results. Their finite-stage filtered-colimit and locally finite-order sheaf versions, including the stated compact-order and fineness hypotheses, are separate LVF obligations rather than consequences of the citation. [Tau Ceti DifferentialGeometry](../DifferentialGeometry/README.md), [PseudodifferentialOperators](../PseudodifferentialOperators/README.md), [SmoothBundlesConnections](../SmoothBundlesConnections/README.md), [IntegrableSystems](../SymplecticGeometry/IntegrableSystems/README.md), and [HopfRinow](../HopfRinow/README.md) are the precise named interfaces above.
+Ian M. Anderson, [*The Variational Bicomplex* (1989)](https://ncatlab.org/nlab/files/AndersonVariationalBicomplex.pdf), is the primary mathematical source for the infinite-jet variational bicomplex. Chapter 2, §B, Definition 2.11 (printed p44) defines the interior Euler operator; Theorem 2.12 (pp46–47) gives its projection, local horizontal-exact decomposition and naturality, and Corollary 2.13(i), equation(2.42) (p49), gives `E=I∘d_V`; Chapter 4, §A gives the local homotopy for the augmented horizontal rows on a trivial bundle `ℝⁿ×ℝᵐ→ℝⁿ`, explicitly with positive contact degree `q≥1`; Chapter 5, §A globalizes horizontal cohomology on a general fiber bundle, including top-degree Euler augmentation and de Rham obstructions `H^p_{dR}(E)`; Chapter 5, §A, Corollary 5.3 (printed p.197) gives global first variation and Corollary 5.5 (p.200) gives global Lepage existence and uniqueness in dimension one; Theorem 5.9 (pp.203–204) compares the Euler-augmented complex with de Rham cohomology. Chapter 5, §C treats generalized Poincaré–Cartan forms and naturality. These are infinite-jet source results. Their finite-stage filtered-colimit and locally finite-order sheaf versions, including the stated compact-order and fineness hypotheses, are separate LVF obligations rather than consequences of the citation. [Tau Ceti DifferentialGeometry](../DifferentialGeometry/README.md), [PseudodifferentialOperators](../PseudodifferentialOperators/README.md), [SmoothBundlesConnections](../SmoothBundlesConnections/README.md), [IntegrableSystems](../SymplecticGeometry/IntegrableSystems/README.md), and [HopfRinow](../../Completed/HopfRinow/README.md) are the precise named interfaces above.
 
 For LVF6.GlobalDirac metric-path transport and Dirac variation use Bär–Gauduchon–Moroianu, [*Generalized Cylinders in Semi-Riemannian and Spin Geometry*, arXiv:math/0303095v1](https://arxiv.org/abs/math/0303095v1), §5 and Theorem5.1, with §6 for spinor stress-energy. Prove the sign/Clifford and Spin-cover comparison with LVF3.FiniteDirac's conventions; this reference does not replace that adapter.
 
