@@ -4336,8 +4336,7 @@ data; the class of `L` is relatively ample for `X → S` (SGA1, Exposé VIII, Pr
 p. 174). The theorem is stated on the authority of that source and is not derived here. Tau Ceti's
 `TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isAmple` is the local step of its argument:
 over affine `S` and `S′`, a descent datum is effective once `X′` is covered by the nonvanishing
-loci of invariant global sections of positive powers of an ample class. StableReduction §2.8
-states the case of étale `p`.
+loci of invariant global sections of positive powers of an ample class.
 
 *Needs:* Tau Ceti `TauCeti.DescentDatum`,
 `TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isAmple`,
@@ -4360,75 +4359,92 @@ Effective descent along relatively ample modules is specified in this README onl
 
 ### 1.27 Twists of quasi-projective schemes by torsors
 
-Let `k` be a field, `G` an affine group scheme of finite type over `k`, `X` a `k`-scheme of finite
-type with an action `a : G ×_k X → X` (Convention 3), and `L` an invertible `O_X`-module whose class
-is ample (Tau Ceti's `LineBundleClass.IsAmple`), so that `X` is quasi-projective over `k`. Let `L`
-carry a `G`-linearization: an isomorphism `φ : a^*L ≅ pr₂^*L` of `O_{G ×_k X}`-modules with
-`(μ × id_X)^*φ = pr₂₃^*φ ∘ (id_G × a)^*φ` on `G ×_k G ×_k X`, where `μ` is the multiplication of
-`G`; on points, `φ` identifies the fibre of `L` at `g·x` with the fibre at `x`. Let `R` be a
-`k`-algebra, `P` a torsor over `Spec R` under `G_R = G ×_k Spec R` (§1.15, through
-*GroupSpace.ofGroupScheme* of §1.13; `G_R` is flat and of finite presentation over `R`), and
-`P ×^G X := contractedProduct G_R P X_R` (§1.16), where `X_R = X ×_k Spec R` carries the
-base-changed action.
+Let `S` be a scheme, `G` a group scheme over `S`, flat and locally of finite presentation (the
+standing hypothesis of §1.15), `X` a scheme over `S` with an action `a : G ×_S X → X`
+(Convention 3), and `L` an invertible `O_X`-module whose class is relatively ample for `X → S`
+(Tau Ceti's `LineBundleClass.IsRelativelyAmple`). Let `L` carry a `G`-linearization: an
+isomorphism `φ : a^*L ≅ pr₂^*L` of `O_{G ×_S X}`-modules with
+`(μ × id_X)^*φ = pr₂₃^*φ ∘ (id_G × a)^*φ` on `G ×_S G ×_S X`, where `μ` is the multiplication of
+`G`; on points, `φ` identifies the fibre of `L` at `g·x` with the fibre at `x`. Let `P` be a torsor
+over `S` under `G` (§1.15, through *GroupSpace.ofGroupScheme* of §1.13), and
+`P ×^G X := contractedProduct G P X` (§1.16).
 
-Prove *contractedProduct_quasiProjective*: `P ×^G X` is represented by a scheme `Y` over `Spec R`,
-flat and of finite presentation over `R`, with an invertible `O_Y`-module `L_P` whose class is
-ample (equivalently, `R` being affine, relatively ample for `Y → Spec R`), so that `Y` is
-quasi-projective over `R`. The module `L_P` is `L` twisted by `P`: for every `R`-algebra `R′` and
-section `p ∈ P(R′)`, the isomorphism `X_{R′} ≅ Y_{R′}`, `x ↦ [p, x]`, carries the pullback of
-`L_P` to the pullback of `L`, and for two sections the two identifications differ by the action
-of the element of `G(R′)` relating them on `X_{R′}` and by `φ` at that element on `L`. For affine
-`X`, where `L = O_X` serves, the representability is Tau Ceti's
-`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_contractedProduct_representableBy`.
+Prove *contractedProduct_quasiProjective*: `P ×^G X` is represented by a scheme `Y` over `S` with
+an invertible `O_Y`-module `L_P` whose class is relatively ample for `Y → S`; `Y` is flat over `S`
+if `X` is, and of finite presentation over `S` if `X` is. The module `L_P` is `L` twisted by `P`:
+for every scheme `T` over `S` and section `p ∈ P(T)`, the isomorphism `X_T ≅ Y_T`, `x ↦ [p, x]`,
+carries the pullback of `L_P` to the pullback of `L`, and for two sections the two
+identifications differ by the action of the element of `G(T)` relating them on `X_T` and by `φ`
+at that element on `L`. For `X` affine over `S`, where `L = O_X` serves, the representability is
+Tau Ceti's `CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_contractedProduct_representableBy`.
 
-*Route.* `Spec R` is quasi-compact, `P` has sections fppf-locally (§1.15), and flat morphisms
-locally of finite presentation are open (Mathlib `AlgebraicGeometry.UniversallyOpen.of_flat`), so
-finitely many affine members of a trivializing covering have images covering `Spec R`; their
-product is a faithfully flat finitely presented `R`-algebra `R′` with a section `p ∈ P(R′)`. By
-`contractedProduct_baseChange` and `contractedProduct_trivial` (§1.16; at the level of sheaves,
-Tau Ceti's `CategoryTheory.Sheaf.Torsor.contractedProductCompIsoOfSection`), `x ↦ [p, x]`
-identifies `X_{R′}` with the restriction of `P ×^G X` to schemes over `R′`. The descent datum
-that this identification induces on `X_{R′}` relative to `Spec R′ → Spec R` is the action of the
-element of `G(R′ ⊗_R R′)` relating the two pullbacks of `p`, and `φ` at that element is a
-compatible descent datum on the pullback `L_{R′}` of `L`; their cocycle conditions are those of
-the torsor and of `φ`. The class of `L` is relatively ample for `X → Spec k` (Tau Ceti
-`LineBundleClass.isRelativelyAmple_iff_isAmple`), so that of `L_{R′}` is relatively ample for
-`X_{R′} → Spec R′` (`LineBundleClass.IsRelativelyAmple.of_isPullback`). §1.26 along
-`Spec R′ → Spec R` gives `Y` and `L_P`, relatively ample over `Spec R` and so ample. The sheaf of
-points of `Y` and `P ×^G X` are fppf sheaves over `Spec R` whose restrictions to schemes over `R′`
-are identified compatibly with the descent data, so they are isomorphic (`sheaf_stack`, §1.1).
-`X_{R′} → Spec R′` is flat and locally of finite presentation, as a base change of `X → Spec k`
-(flat over a field, and of finite presentation since `k` is Noetherian); both properties descend
-along the faithfully flat quasi-compact `Spec R′ → Spec R` (Tau Ceti
+In particular, over a field: let `k` be a field, `G₀` a group scheme of finite type over `k`,
+`X₀` a `k`-scheme of finite type with a `G₀`-action and a `G₀`-linearized invertible module
+`L₀` whose class is ample (Tau Ceti's `LineBundleClass.IsAmple`), so that `X₀` is quasi-projective
+over `k`, and `R` a `k`-algebra. Take `S = Spec R`, `G = G₀ ×_k S`, `X = X₀ ×_k S` with the
+base-changed action, and `L` the pullback of `L₀` with its linearization. The class of `L` is
+relatively ample for `X → S` (`LineBundleClass.isRelativelyAmple_iff_isAmple` for `X₀ → Spec k`,
+then `LineBundleClass.IsRelativelyAmple.of_isPullback`), and `G` and `X` are flat and of finite
+presentation over `R`, as base changes of schemes of finite type over a field (flat over a field,
+and of finite presentation since `k` is Noetherian). So `Y` is flat and of finite presentation over
+`R`, and the class of `L_P` is ample (`LineBundleClass.isRelativelyAmple_iff_isAmple`, `Spec R`
+being affine): `Y` is quasi-projective over `R`.
+
+*Route.* Let `U ⊆ S` be an affine open. `U` is quasi-compact, `P` has sections fppf-locally
+(§1.15), and flat morphisms locally of finite presentation are open (Mathlib
+`AlgebraicGeometry.UniversallyOpen.of_flat`), so finitely many affine members of a trivializing
+covering of `U` have images covering `U`; their disjoint union `U′` is affine, faithfully flat and
+of finite presentation over `U`, with a section `p ∈ P(U′)`. By *contractedProduct_baseChange* and
+*contractedProduct_trivial* (§1.16; at the level of sheaves, Tau Ceti's
+`CategoryTheory.Sheaf.Torsor.contractedProductCompIsoOfSection`), `x ↦ [p, x]` identifies `X_{U′}`
+with the restriction of `P ×^G X` to schemes over `U′`. The descent datum that this
+identification induces on `X_{U′}` relative to `U′ → U` is the action of the element of
+`G(U′ ×_U U′)` relating the two pullbacks of `p`, and `φ` at that element is a compatible descent
+datum on the pullback `L_{U′}` of `L`; their cocycle conditions are those of the torsor and of
+`φ`. The class of `L_{U′}` is relatively ample for `X_{U′} → U′`
+(`LineBundleClass.IsRelativelyAmple.of_isPullback`), so §1.26 along `U′ → U` gives a scheme `Y_U`
+over `U` and a module `L_{P,U}` whose class is relatively ample for `Y_U → U`. The sheaf of points
+of `Y_U` and the restriction of `P ×^G X` to schemes over `U` are fppf sheaves whose restrictions
+to schemes over `U′` are identified compatibly with the descent data, so they are isomorphic
+(*sheaf_stack*, §1.1). The `Y_U` represent the restrictions of one sheaf, so they glue to a scheme
+`Y` over `S` representing `P ×^G X` (Tau Ceti
+`AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`). Each `L_{P,U}` is
+determined up to unique isomorphism by its identifications with the pullbacks of `L`, morphisms of
+quasi-coherent modules descending along `U′ ×_U Y_U → Y_U` (*qcoh_fpqc_descent*, §1.1), so the
+`L_{P,U}` glue to `L_P`, whose class is relatively ample for `Y → S` because relative ampleness is
+local on the base (`LineBundleClass.isRelativelyAmple_iff_of_iSup_eq_top`). If `X → S` is flat,
+respectively locally of finite presentation, so is its base change `X_{U′} → U′`, the property
+descends along the faithfully flat quasi-compact `U′ → U` (Tau Ceti
 `AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_quasicompact`; Mathlib's
-`CategoryTheory.MorphismProperty.DescendsAlong` instance for `LocallyOfFinitePresentation`), and
-`Y → Spec R` is quasi-compact and quasi-separated because it carries a relatively ample class
-(`LineBundleClass.IsRelativelyAmple.quasiCompact`,
+`CategoryTheory.MorphismProperty.DescendsAlong` instance for `LocallyOfFinitePresentation`), and it
+is local on `S`; `Y → S` is quasi-compact and quasi-separated because it carries a relatively
+ample class (`LineBundleClass.IsRelativelyAmple.quasiCompact`,
 `LineBundleClass.IsRelativelyAmple.quasiSeparated`).
 
 *Needs:* §1.1, §1.13, §1.15, §1.16, §1.26; Tau Ceti
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyAmple_iff_isAmple`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.of_isPullback`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyAmple_iff_of_iSup_eq_top`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.quasiCompact`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.quasiSeparated`,
 `CategoryTheory.Sheaf.Torsor.contractedProductCompIsoOfSection`,
+`AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`,
 `AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_quasicompact`; Mathlib
 `AlgebraicGeometry.UniversallyOpen.of_flat`, `CategoryTheory.MorphismProperty.DescendsAlong`,
 `AlgebraicGeometry.LocallyOfFinitePresentation`.
 
 **Checks.**
-- For the trivial torsor `P = G_R`, `Y = X_R` and `L_P` is the pullback of `L`
-  (`contractedProduct_trivial`).
-- For `k = ℚ`, `G = ℤ/2` acting on `X = G` by left translation, `L = O_X` with the identity
-  linearization, and the torsor `P = Spec ℚ(i)` over `R = ℚ` of §1.15, `[p, g] ↦ g⁻¹·p` is an
-  isomorphism `P ×^G X ≅ P`. So `Y = Spec ℚ(i)` has no `ℚ`-point, while `X = Spec ℚ ⊔ Spec ℚ` has
-  two: `Y` is not `X_R`, and `P` has no section Zariski-locally on `Spec ℚ`.
-- For `G = GLₙ` acting on `X = ℙ(kⁿ)`, the lines of `kⁿ`, with `L = O(1)` linearized through
-  `kⁿ`, and the frame torsor `P = Isom(Rⁿ, E)` of a locally free `R`-module `E` of rank `n`, with
-  `g·ψ = ψ ∘ g⁻¹` as for the frame torsors of §1.15, `[ψ, v] ↦ ψ(v)` identifies the twist of `kⁿ`
-  with `E`. Correspondingly `Y` is the scheme of lines of `E`, `relativeProj (Sym E^∨)` over
-  `Spec R` (§0.3), and `L_P` is its `O(1)`.
+- For the trivial torsor `P = G`, `Y = X` and `L_P = L` (*contractedProduct_trivial*).
+- For `S = Spec ℚ`, `G = ℤ/2` acting on `X = G` by left translation, `L = O_X` with the identity
+  linearization, and the torsor `P = Spec ℚ(i)` of §1.15, `[p, g] ↦ g⁻¹·p` is an isomorphism
+  `P ×^G X ≅ P`. So `Y = Spec ℚ(i)` has no `ℚ`-point, while `X = Spec ℚ ⊔ Spec ℚ` has two: `Y` is
+  not `X`, and `P` has no section Zariski-locally on `Spec ℚ`.
+- For `S = Spec R`, `G = GLₙ` over `R` acting on `X = ℙ(Rⁿ)`, the scheme of lines of `Rⁿ`, with
+  `L = O(1)` linearized through `Rⁿ`, and the frame torsor `P = Isom(Rⁿ, E)` of a locally free
+  `R`-module `E` of rank `n`, with `g·ψ = ψ ∘ g⁻¹` as for the frame torsors of §1.15,
+  `[ψ, v] ↦ ψ(v)` identifies the twist of `Rⁿ` with `E`. Correspondingly `Y` is the scheme of lines
+  of `E`, `relativeProj (Sym E^∨)` over `Spec R` (§0.3), and `L_P` is its `O(1)`.
 
 Twists of quasi-projective schemes by torsors are specified in this README only.
 
@@ -9429,7 +9445,13 @@ quasi-affine morphisms of schemes (§0.2a), effective descent of quasi-affine mo
 and fppf morphisms, of affine morphisms along fppf morphisms that need not be quasi-compact and of
 separated locally quasi-finite morphisms along fppf morphisms, with the descent datum of a sheaf
 representable after base change (§1.1a), the schemehood of separated locally quasi-finite algebraic
-spaces over a scheme (§1.9a),
+spaces over a scheme (§1.9a), effective descent along faithfully flat quasi-compact morphisms of
+schemes carrying a compatibly descended relatively ample invertible module (§1.26; StableReduction
+§2.8 states this descent for étale morphisms, ModularCurves 0E for projective relative curves, and
+AlgebraicModuliForArithmeticGeometry §3.5, `ModuliDescent.polarizedDescentComparison`, for proper
+schemes of finite presentation along fppf coverings, with comparisons of descended pairs; along
+quasi-compact morphisms these are cases of §1.26), the twists by torsors of schemes with a
+linearized relatively ample invertible module (§1.27),
 the ideal-sheaf comparison API, algebraic spaces beyond Tau Ceti's predicate with their small étale sites,
 group algebraic spaces, groupoids, torsors and their classes, categorical and geometric quotient predicates,
 projective quotients by finite groups, algebraic stacks, cohomologically affine morphisms of
@@ -9633,8 +9655,7 @@ pinned libraries; each is cited where it lives and is not a target here.
 - The colimit of an `𝔽_p`-algebra along Frobenius: Mathlib `PerfectClosure K p` with
   `PerfectClosure.of`, `PerfectClosure.lift`, its `PerfectRing` instance and `IsPerfectClosure`.
 - Effective descent of affine schemes along one flat surjective quasi-compact morphism and of
-  finite locally free schemes: ModularCurves 0E. Descent of quasi-projective schemes along finite locally free
-  coverings with a compatible ample sheaf: StableReduction Layer 2 and ModularCurves 0E.
+  finite locally free schemes: ModularCurves 0E.
 - Quotients of affine schemes by finite groups with the universal property, integrality and
   surjectivity of the projection and the orbit description of fibres:
   `TauCeti.AffineInvariantQuotient.quotient` and `.projection`
@@ -9879,7 +9900,30 @@ dual-number case is `M = B`);
 `pullbackAlong`, `Hom.descend` and `Hom.descendIso` (`TauCeti/CategoryTheory/EffectiveEpi/Descent.lean`),
 `AlgebraicGeometry.IsAffineHom.descendsAlong_surjective_inf_flat_inf_quasiCompact`
 (`TauCeti/AlgebraicGeometry/Descent/MorphismProperty.lean`), `CommMon.relativeSpecLift`,
-`Scheme.Hom.pushforwardStructureAlgebra` and `Scheme.Hom.relativeSpecFunctionsToScheme`; for §2.9a,
+`Scheme.Hom.pushforwardStructureAlgebra` and `Scheme.Hom.relativeSpecFunctionsToScheme`; for
+§§1.26–1.27, `TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_isAmple`
+(`TauCeti/AlgebraicGeometry/Descent/Ample.lean`: along a flat surjective morphism of affine
+schemes, a descent datum on a scheme covered by the nonvanishing loci of invariant global sections
+of positive powers of an ample class is effective), the ampleness predicate
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple` with `.quasiCompact`,
+`.quasiSeparated`, `.of_isPullback`, `isRelativelyAmple_iff_isAmple` (over an affine base),
+`isRelativelyAmple_iff_of_iSup_eq_top` (locality on the base) and
+`isRelativelyAmple_of_isAffineHom` (`TauCeti/AlgebraicGeometry/LineBundle/RelativelyAmple.lean`),
+`TauCeti.DescentDatum.exists_isAffineHom_baseChange_hom_isIso_of_quasiCompact`
+(`TauCeti/AlgebraicGeometry/Descent/Fpqc.lean`, for a Check of §1.26),
+`CategoryTheory.Sheaf.Torsor.contractedProductCompIsoOfSection`
+(`TauCeti/CategoryTheory/Sites/NonabelianCohomology/ContractedProduct.lean`),
+`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_contractedProduct_representableBy`
+(`TauCeti/AlgebraicGeometry/GroupScheme/ContractedProduct.lean`, with no hypothesis on the group
+scheme), `AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`
+(`TauCeti/AlgebraicGeometry/Sites/Big/Representability.lean`: representability of a Zariski
+sheaf on schemes over `S` is local on `S`) and
+`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_quasicompact`
+(`TauCeti/AlgebraicGeometry/Morphisms/Flat/Descent.lean`), with Mathlib's
+`AlgebraicGeometry.UniversallyOpen.of_flat` (`Mathlib/AlgebraicGeometry/Morphisms/UniversallyOpen.lean`)
+and the `DescendsAlong` instance for `LocallyOfFinitePresentation` along surjective flat
+quasi-compact morphisms (`Mathlib/AlgebraicGeometry/Morphisms/LocalFlatDescent.lean`); for §2.9a,
 `CategoryTheory.Sheaf.relativeH'` with its long exact sequences
 (`TauCeti/CategoryTheory/Sites/SheafCohomology/Relative.lean`),
 `TauCeti.CategoryTheory.freeYonedaSheafFunctor`, `cohomologyZeroSectionsEquiv`,
