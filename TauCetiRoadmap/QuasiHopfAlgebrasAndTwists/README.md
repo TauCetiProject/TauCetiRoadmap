@@ -135,7 +135,12 @@ is the action of `J⁻¹`; its inverse from the twisted tensor action
 to the original action is the action of `J`. Prove unit, associator and dual compatibility,
 and compare gauge-equivalent twists through natural isomorphisms.
 *Needs:* Layers 0–1. Source: [EGNO] Definition 5.12.6 and §5.13;
-[Kassel] §XV.3 with `F=J⁻¹`.
+[Kassel] Proposition XV.3.2, Lemma XV.3.4 and Theorem XV.3.5
+(printed pp. 373–376), with `F=J⁻¹`. Kassel’s functor from Rep(H) to
+Rep(Hᴶ) has tensorator `F⁻¹=J`; the forward functor fixed here is its
+inverse and has tensorator `J⁻¹`. The quasi-antipode formulas are
+[Kassel] Exercise XV.6.4 (printed p. 381), under the same substitution;
+this exercise supplies the formulas, whose proof is a target here.
 
 ### 2.2 Twists preserving ordinary Hopf algebras
 
@@ -155,7 +160,8 @@ For finite-dimensional H, the coherent fibre-functor classification
 is transported through the finite-dual comparison of 2.3 from
 NonsymmetricTannakaReconstruction §4.2. It is a conclusion of 2.3,
 not a prerequisite of the algebraic 2.2 cocycle criterion.
-*Needs:* 2.1. Source: [EGNO] §5.14.
+*Needs:* 2.1. Source: [EGNO] §5.14; [Kassel] Exercise XV.6.1
+(printed p. 381), with `F=J⁻¹` and its conjugating element `x=Q⁻¹`.
 
 ### 2.3 Convolution cocycles versus tensor twists
 
@@ -209,7 +215,9 @@ specialization. Derive the quasi-Yang–Baxter identity from the
 hexagons and compare braid-group actions with the categorical
 ones; do not impose the ordinary Yang–Baxter equation on a
 quasi-R-matrix with nontrivial associator. *Needs:* 2.1, 3.1.
-Source: [Kassel] §§XV.2–XV.4.
+Source: [Kassel] §§XV.2–XV.4; in particular, equation (3.9),
+Proposition XV.3.6, Lemma XV.3.7 and Theorem XV.3.9
+(printed p. 376) give the braided twist and equivalence.
 
 ## Layer 4: group-cohomological examples and twisted doubles
 
@@ -251,6 +259,11 @@ normalization is `α=1`, `β=Σ_g ω(g,g⁻¹,g)⁻¹p_g`. Compare with 4.1
 by `t=Σ_g ω(g,g⁻¹,g)⁻¹p_g`, including conjugation of `S`.
 [Majid]'s right-action/opposite-group presentation must be transported
 explicitly; matching the symbol `D^ω` is not a convention proof.
+[Kassel] §XV.5, equations (5.3)–(5.7) (printed p. 380), independently
+gives the twisted-double multiplication, coproduct, quasi-antipode and R
+with associator equal to the inverse of its cocycle parameter. Substitute
+`ω⁻¹` there as well. This formula source does not replace the direct
+[Majid] centre-equivalence proof.
 The later reconstructed-model comparison is owned by TensorFibreFunctorsAndReconstruction §2.3,
 not used here. Compare `ω=1` with the ordinary group double.
 *Needs:* 3.1, 4.1, HopfBraidingAndDoubles §§1.2, 3.1–3.2 and
