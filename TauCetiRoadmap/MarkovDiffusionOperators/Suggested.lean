@@ -21,7 +21,9 @@ Stated here:
   with `∇²V ≥ ρ > 0`, on compactly supported smooth functions;
 * Layer 10: the Bobkov inequality of a triple implies its logarithmic Sobolev inequality, and the
   Bobkov inequality and the Gaussian isoperimetric inequalities of uniformly convex Gibbs measures;
-* Layer 11: the Brascamp–Lieb inequality for Gibbs measures with positive-definite Hessian.
+* Layer 11: the Brascamp–Lieb inequality for Gibbs measures with positive-definite Hessian, and
+  the quantitative Prékopa inequality that it implies. The Helffer–Sjöstrand representation is
+  not stated: it needs the Friedrichs extension `𝐀` (UnboundedOperators UO-D06), a construction.
 
 Not stated, because each needs the Markov semigroup of Layer 2 and the full triples of Layers 3–4,
 which are constructions of the roadmap: the gradient bounds and mass conservation (Layer 6), the
@@ -287,6 +289,39 @@ theorem gibbs_brascampLieb (V : EuclideanSpace ℝ (Fin d) → ℝ) (hV : ContDi
     (hdf2 : MemLp (fun x => ‖fderiv ℝ f x‖) 2 (gibbsMeasure V)) :
     ENNReal.ofReal (ProbabilityTheory.variance f (gibbsMeasure V)) ≤
       ∫⁻ x, ENNReal.ofReal (fderiv ℝ f x (invHessian V x (gradient f x))) ∂gibbsMeasure V := by
+  sorry
+
+/-- Quantitative Prékopa inequality (Brascamp–Lieb 1976, Theorem 4.2; `README.md`, Layer 11).
+Let `W : ℝᵐ × ℝᵈ → ℝ` be smooth and jointly convex, with `∇²ₓW(t, x)` positive definite, and
+assume the local domination `hdom`, which justifies differentiation under the integral to
+second order (Brascamp–Lieb show by an example that it does not follow from log-concavity).
+Then `Λ(t) = −log ∫ e^{−W(t, x)} dx` is `C²` and, for every direction `s`,
+`∂²ₛΛ(t) ≥ E_t[∂²ₛW − ⟨(∇²ₓW)⁻¹ ∇ₓ∂ₛW, ∇ₓ∂ₛW⟩] ≥ 0`, with `E_t` the expectation under
+`gibbsMeasure (W t)`; in the statement, `Ws` is `∂ₛW(t, ·)`, a function of `x`, and `R` is the
+integrand. The integrand is nonnegative (Schur complement of `∇²_{(t,x)}W`) and
+bounded by `∂²ₛW`, hence integrable. Prékopa's theorem itself, the convexity of `Λ`, is in
+Tau Ceti (`TauCeti.LogConcave.lintegral_prod_right`); this is its second-order quantitative
+form. -/
+theorem prekopa_secondOrder {m : ℕ}
+    (W : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin d) → ℝ)
+    (hW : ContDiff ℝ (⊤ : ℕ∞)
+      (fun p : EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin d) => W p.1 p.2))
+    (hconv : ConvexOn ℝ Set.univ
+      (fun p : EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin d) => W p.1 p.2))
+    (hpos : ∀ t x v, v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ (W t)) x v v)
+    (hdom : ∀ K : Set (EuclideanSpace ℝ (Fin m)), IsCompact K →
+      ∃ g : EuclideanSpace ℝ (Fin d) → ℝ, Integrable g ∧ ∀ t ∈ K, ∀ x,
+        Real.exp (-W t x) *
+            (1 + ‖fderiv ℝ (fun τ => W τ x) t‖ ^ 2 +
+              ‖fderiv ℝ (fun y => fderiv ℝ (fun τ => W τ y) t) x‖ ^ 2 +
+              ‖fderiv ℝ (fderiv ℝ (fun τ => W τ x)) t‖) ≤ g x)
+    (t s : EuclideanSpace ℝ (Fin m)) :
+    let Λ := fun τ => -Real.log (∫ x, Real.exp (-W τ x))
+    let Ws := fun y => fderiv ℝ (fun τ => W τ y) t s
+    let R := fun x => fderiv ℝ (fderiv ℝ (fun τ => W τ x)) t s s -
+      fderiv ℝ Ws x (invHessian (W t) x (gradient Ws x))
+    ContDiff ℝ 2 Λ ∧ 0 ≤ ∫ x, R x ∂gibbsMeasure (W t) ∧
+      ∫ x, R x ∂gibbsMeasure (W t) ≤ fderiv ℝ (fderiv ℝ Λ) t s s := by
   sorry
 
 end Gibbs
