@@ -386,7 +386,7 @@ Use the all-weight shriek trace contract self-Hecke elliptic formula to identify
 - For GL₂ over ℚ₅, g=diag(2,3) and its conjugate diag(3,2) have D=(1−2/3)(1−3/2)=−1/6 and |D|₅=1 in both orders. Inversion leaves the same product. The torus has an empty root product D=1; a diagonal matrix with repeated entries lies outside the strongly regular domain.
 - For two class values 2 and 6, A₁ quotient masses 3/5 and 2/5 give 18/5, whereas the average is 4; the error is 2/5. At m=2 the masses 5/9 and 4/9 give 34/9 and error 2/9. With discriminant norm 1 the weighted errors are those same values.
 
-*Needs:* §1.1; §2.3; §2.4; §2.1; EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.14; gap:all-weight-shriek-trace; EndoscopicTransferAndUnitaryTraceComparison §2.16.
+*Needs:* §1.1; §2.3; §2.4; §2.1; EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.14; gap:all-weight-shriek-trace; BunGAndNewtonStrata §§1.46 and 1.48; EndoscopicTransferAndUnitaryTraceComparison §2.16.
 
 ### Examples
 
