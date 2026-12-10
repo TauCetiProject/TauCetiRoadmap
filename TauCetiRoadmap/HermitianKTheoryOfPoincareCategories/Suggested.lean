@@ -27,7 +27,7 @@ enhancement. Ordinary chain-complex and resolution infrastructure is specified i
 the README.
 
 The finite-dimensional quadratic Arf algebra over `𝔽₂` used in §7.9 is
-GeometricTopology's (its declared gap `gap:finite-quadratic-arf`), so it is not
+Tau Ceti's (`QuadraticMap.arf` and the declarations listed in the README), so it is not
 stated here. What §7.9 owns, the identification of the degree-zero quadratic Witt
 quotient of `(D^p(𝔽₂),Q^q)` with the classical quadratic Witt group and the
 computation `W^q(𝔽₂) ≃ ℤ/2`, needs the Poincaré-category carrier, which the pins

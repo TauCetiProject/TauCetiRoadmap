@@ -779,7 +779,7 @@ Write `Diff(D, ∂D)` for the group of diffeomorphisms of `D` fixing `∂D` poin
 diffeomorphisms of `D` that fix `∂D` pointwise and preserve `P` setwise, an isotopy being a path
 in `Diff(D, P; ∂D)` for the `C^∞` topology. This is the convention of GeometricTopology §1.7.2
 with marked points added: `Mod(D, ∅)` is its `Mod(D²)`. *Needs:* Tau Ceti `TauCeti.DiscDiff`;
-GeometricTopology Layer 3 (gap:geomtop-marked-disc-diffeomorphisms), §1.7.2.
+GeometricTopology Layer 3 (§3.13), §1.7.2.
 
 - Restriction to `P` is a homomorphism `Mod(D, P) → Sym(P)`, whose kernel is the pure mapping
   class group of the classes fixing `P` pointwise.
@@ -814,13 +814,14 @@ continuous. As `Diff(D, ∂D)` is a topological group (`Diffeomorph.isTopologica
 PAL60, Theorem A); the finite cover `PConf_n → Conf_n` carries the bundle down to `Conf_n`, with
 fibre `Diff(D, P; ∂D)`. The exact sequence below uses only that `π_0` and
 `π_1` of `Diff(D, ∂D)` vanish, and `Diff(D, ∂D)` is weakly contractible by Smale's disc theorem
-in the boundary-pointwise form (GeometricTopology §3.4, gap:geomtop-boundary-pointwise-disc-smale).
+in the boundary-pointwise form (GeometricTopology §3.12).
 Smale proves contractibility for the diffeomorphisms of the square that are the identity on a
 neighbourhood of the boundary, in the `C^r` topology (SMA59, Theorem B and Theorem 4; SMA59
 lines 15–17, 124–129). The corresponding subgroup `Diff_c(D)` of `Diff(D, ∂D)`, of diffeomorphisms
 equal to the identity on a neighbourhood of `∂D`, is not closed (Checks below), so it is not a
-retract of `Diff(D, ∂D)`; its inclusion is a weak homotopy equivalence, whose homotopies straighten
-a compact family near `∂D` along a collar and move members of `Diff_c(D)` within `Diff_c(D)`.
+retract of `Diff(D, ∂D)`; GeometricTopology §3.12 passes from it to `Diff(D, ∂D)` by homotopies
+that straighten a compact family near `∂D` along a collar and move members of `Diff_c(D)` within
+`Diff_c(D)`.
 Being locally trivial, the bundle is a Serre fibration
 (`TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`), and its lifting property
 identifies the relative homotopy groups of the based pair `(Diff(D, ∂D), Diff(D, P; ∂D))` with the
@@ -843,9 +844,8 @@ needs the comparison: Layer 3 uses the arc complex only through the semisimplici
 of its realization (§§2.5–2.6), which involves no action at all. *Needs:* Tau Ceti
 `TauCeti.BraidGroup`, `TauCeti.DiscDiff`, `Diffeomorph.isTopologicalGroup`,
 `TauCeti.TopCat.serreFibrations`, `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`;
-ReductiveGroups Layer 11A; GeometricTopology §3.3 (the restriction fibration), Layer 3
-(gap:geomtop-marked-disc-diffeomorphisms) and §3.4 (gap:geomtop-boundary-pointwise-disc-smale);
-AlgebraicTopology §8.1 (the exact sequence of a based pair).
+ReductiveGroups Layer 11A; GeometricTopology §3.3 (the restriction fibration), Layer 3 (§3.13)
+and §3.12; AlgebraicTopology §8.1 (the exact sequence of a based pair).
 
 **Checks.**
 
@@ -878,7 +878,7 @@ AlgebraicTopology §8.1 (the exact sequence of a based pair).
   `O(j^l)` and every derivative of `φ` is `O((1 − r)^N) = O(j^(−N))` for every `N`. A retraction
   onto `Diff_c(D)` would fix each `f_j`, hence by continuity fix `f`, which is not in `Diff_c(D)`.
   The twists with `φ` replaced by `s φ`, `0 ≤ s ≤ 1`, join `f` to the identity in `Diff(D, ∂D)`,
-  as a weak homotopy equivalence permits.
+  as the weak contractibility of `Diff(D, ∂D)` (GeometricTopology §3.12) requires.
 
 ### 2.2 The based arc complex
 
@@ -984,8 +984,7 @@ relative to an arc, which vanishes. The complement of a neighbourhood of `v_q` i
 `v_q` is `s_(q,i) · v_(q−1)`: applied to `v_(q−1)`, the half twists `σ_q, σ_(q−1), …, σ_(i+1)`, in
 this order, carry the arc to `P_j` onto the arc to `P_(j+1)` for `j = q, q − 1, …, i + 1`, since
 each moves its left point along the side facing `∗`. *Needs:* §2.1, §2.2, §2.3, §2.4;
-GeometricTopology §3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2, Layer 3
-(gap:geomtop-marked-disc-diffeomorphisms).
+GeometricTopology §3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2, Layer 3 (§3.13).
 
 **Checks.**
 
@@ -1026,8 +1025,7 @@ induction and the join connectivity the join is `(|Λ| − d − 2)`-connected, 
 Cutting `S` along the arcs of a `q`-simplex of `A(S; Δ, Λ)`, which end at distinct points, leaves
 one disc `S'`, and the link of the simplex is `A(S'; Δ', Λ')` with `|Λ'| = |Λ| − q − 1`, which
 gives the Cohen–Macaulay property (HW10 lines 1645–1648). *Needs:* §2.2, §2.5; GeometricTopology
-§3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2; AlgebraicTopology Layer 4, Layer 8
-(gap:algtop-join-connectivity).
+§3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2; AlgebraicTopology Layer 4, Layer 8 (§8.21).
 
 **Checks.**
 
@@ -1058,7 +1056,8 @@ gives the Cohen–Macaulay property (HW10 lines 1645–1648). *Needs:* §2.2, §
 Tau Ceti `TauCeti.BraidGroup`, `TauCeti.DiscDiff`, `Diffeomorph.isTopologicalGroup`,
 `TauCeti.TopCat.serreFibrations`, `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`;
 §IG.5.1 (for §2.3); ReductiveGroups Layer 11A; GeometricTopology Layer 1
-(§1.7.2) and Layer 3 (§§3.3, 3.4); AlgebraicTopology Layers 4, 5, 8. Independent of Layer 1.
+(§1.7.2) and Layer 3 (§§3.3, 3.4, 3.12, 3.13); AlgebraicTopology Layers 4, 5, 8.
+Independent of Layer 1.
 
 ## Layer 3: the arc spectral sequence for Hurwitz homology
 
@@ -1090,9 +1089,8 @@ thick realization `X(n)` (Tau Ceti `TauCeti.fatRealization`), augmented to `Hur_
 for `n ≥ 2` it induces isomorphisms `H_t(X(n); k) → H_t(Hur_n; k)` for `t < n − 2` (EVW16 §5.3,
 p. 24; EVW16 lines 1099–1111). *Proof sketch.* Realization commutes with the Borel construction;
 apply §2.6 and the Serre spectral sequence of the bundle. *Needs:* §2.4, §2.6; §IG.5.2; Tau Ceti
-`TauCeti.fatRealization`, `TauCeti.fatRealization.augment`; AlgebraicTopology Layer 4
-(gap:algtop-semisimplicial-realization), Layer 5 (§5.5; gap:algtop-borel-construction),
-Layer 8.
+`TauCeti.fatRealization`, `TauCeti.fatRealization.augment`; AlgebraicTopology §5.10, Layer 5
+(§5.5; gap:algtop-borel-construction), Layer 8.
 
 - `X(n)_q` is the Borel construction of `A(n)_q × c^n`.
 - The augmentation forgets the simplex and realizes to `X(n) → Hur_n`, with fibre `|A(n)|`.
@@ -1138,7 +1136,7 @@ and `d^r` of bidegree `(−r, r − 1)`, converging to `H_(p+q)(X(n); k)`, which
 for `p + q < n − 2`. For `q > 0`, `E²_(q,p) = (H_(q+1) K(M_p))_n`, and
 `E²_(0,p) = coker(K(M_p)_2 → K(M_p)_1)_n` (EVW16 Proposition 5.1, p. 23; EVW16 lines 1049–1052).
 *Needs:* §3.2, §3.3, §1.11; Mathlib `CategoryTheory.SpectralSequence`; AlgebraicTopology
-Layer 4 (gap:algtop-semisimplicial-realization), Layer 5.
+§5.10, Layer 5.
 
 - The `E¹` page, `d¹` and the bidegrees of the higher differentials are as stated.
 - Row homology is `H_(q+1) K` for `q > 0`; for `q = 0` it is the cokernel.
@@ -1579,7 +1577,7 @@ It does not own, and consumes by name:
 - collars, tubular neighbourhoods, diffeomorphism groups of compact manifolds relative to the
   boundary, isotopy extension and the restriction fibration, the mapping class group of a compact
   surface and the triviality of that of the disc, cutting a surface along a proper arc, and
-  Smale's disc theorem: GeometricTopology Layers 1 and 3 (§§3.3, 3.4) and §1.7.2;
+  Smale's disc theorem: GeometricTopology Layers 1 and 3 (§§3.3, 3.4, 3.12, 3.13) and §1.7.2;
 - the block inclusions `TauCeti.BraidGroup.natAdd` and `TauCeti.BraidGroup.castAdd` of a braid
   group on the last and on the first strands of a larger one, with their values on generators
   `TauCeti.BraidGroup.natAdd_sigma` and `TauCeti.BraidGroup.castAdd_sigma`; the Serre fibrations
@@ -1699,8 +1697,10 @@ IG.5 are for one `n` at a time.
   semisimplicial space `X : SemiSimplexCategoryᵒᵖ ⥤ TopCat` (Mathlib `SemiSimplexCategory`, no
   degeneracies), the quotient of `Σ_q X_q × Δ^q` by the face identifications, with its
   characteristic maps `TauCeti.fatRealization.ι`, its functoriality, and the map `‖X‖ → Z` induced
-  by an augmentation `X → const Z`. Its skeletal filtration and homology spectral sequence are not
-  pinned.
+  by an augmentation `X → const Z`. Its skeleta are `TauCeti.fatRealization.skeleton`
+  (`TauCeti/AlgebraicTopology/FatRealization/Skeleton.lean`); the homology spectral sequence of
+  the skeletal filtration, with its first page, first differential and convergence, is
+  AlgebraicTopology §5.10's.
 - `TauCeti.GradedModuleCat 𝒜` (`TauCeti/Algebra/Category/GradedModuleCat/Basic.lean`): for a
   `k`-algebra `A`, not necessarily commutative, with a family `𝒜 : ℤ → Submodule k A`, the
   category of `A`-modules with an internal `ℤ`-grading on which `𝒜_i` raises degrees by `i`,
@@ -1805,26 +1805,23 @@ reflections.
   identification `H_*(E/Γ; k) ≅ H_*(E; k)_Γ`. This comparison is stated for free actions only;
   the simultaneous conjugation of `G` on `Hur_n` is not free, and its quotient is treated in
   §4.4. §5.5: the Serre spectral sequence of a fibre bundle.
+- §5.10: for the thick realization `TauCeti.fatRealization` of a semisimplicial space `X`, its
+  skeletal filtration and the natural first-quadrant homology spectral sequence
+  `E¹_(q,p) = H_p(X_q; k) ⇒ H_(p+q)(‖X‖; k)` with `d¹` the alternating sum of the face maps,
+  convergent when every `X_q` is a T1 space or when `X_q` is empty for all large `q`; the
+  second condition holds for `X(n)` (§3.2), whose terms `X(n)_q` are empty for `q ≥ n`.
 - Layer 8: the long exact sequence of a based pair (§8.1), relative simplicial approximation
   (§8.2), and the Hurewicz and Whitehead theorems (§§8.3–8.5).
-
-What AlgebraicTopology must provide (gap:algtop-semisimplicial-realization): in Layer 4, for the
-thick realization `TauCeti.fatRealization` of a semisimplicial space `X` (pinned), its skeletal
-filtration and the natural first-quadrant homology spectral sequence
-`E¹_(q,p) = H_p(X_q; k) ⇒ H_(p+q)(‖X‖; k)` with `d¹` the alternating sum of the face maps,
-convergent since each total degree has finitely many terms.
+- §8.21: the connectivity of a join of simplicial complexes, `conn(X * Y) ≥ conn X + conn Y + 2`
+  including the empty (`(−2)`-connected) and nonempty (`(−1)`-connected) boundary cases, and the
+  criterion that a simplicial complex is `m`-connected when every simplicial map from a
+  triangulated `k`-sphere, `k ≤ m`, extends over a triangulated disc.
 
 What AlgebraicTopology must provide (gap:algtop-borel-construction): in Layer 5, the Borel
 construction `EΓ ×_Γ X` of a discrete group acting on a space, functorial along a homomorphism
 together with an equivariant map, the induced-space equivalence
 `EΓ ×_Γ (Γ/Λ × Y) ≃ EΛ ×_Λ Y` for a subgroup `Λ`, and the associated bundle with fibre the
 realization of a semisimplicial `Γ`-set.
-
-What AlgebraicTopology must provide (gap:algtop-join-connectivity): in Layer 8, the connectivity of
-a join of simplicial complexes, `conn(X * Y) ≥ conn X + conn Y + 2` including the empty
-(`(−2)`-connected) and nonempty (`(−1)`-connected) boundary cases, and the criterion that a
-simplicial complex is `m`-connected when every simplicial map from a triangulated `k`-sphere,
-`k ≤ m`, extends over a triangulated disc.
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -1846,14 +1843,13 @@ simplicial complex is `m`-connected when every simplicial map from a triangulate
   a neighbourhood of the boundary form a contractible space (SMA59 Theorem B and Theorem 4), and a
   diffeomorphism of `D²` equal to the identity near `∂D²` is smoothly isotopic to the identity
   through such diffeomorphisms.
-
-What GeometricTopology must provide (gap:geomtop-boundary-pointwise-disc-smale): in §3.4, Smale's
-disc theorem in the boundary-pointwise form, that `TauCeti.DiscDiff 2` is weakly contractible. A
-route: the subgroup `Diff_c(D²)` of diffeomorphisms equal to the identity on a neighbourhood of
-`∂D²` is weakly contractible by the collar-fixing form, and its inclusion into
-`TauCeti.DiscDiff 2` is a weak homotopy equivalence, by straightening compact families near `∂D²`
-along a collar through homotopies that keep members of `Diff_c(D²)` inside it. `Diff_c(D²)` is not
-closed in `TauCeti.DiscDiff 2`, so it is not a retract of it (§2.1, Checks).
+- §3.12, *Smale's disc theorem relative to the boundary*: Smale's disc theorem in the
+  boundary-pointwise form, that `TauCeti.DiscDiff 2` is weakly contractible, with the
+  straightening of compact families near `∂D²` along a collar through homotopies that keep
+  members of the subgroup `Diff_c(D²)` of diffeomorphisms equal to the identity on a
+  neighbourhood of `∂D²` inside it.
+- §3.13, *Diffeomorphisms preserving a closed set*: the closed subgroup `Diff(D, P; ∂D)` of
+  `Diff(D, ∂D) = TauCeti.DiscDiff 2` preserving a finite set `P` of interior points setwise.
 
 What GeometricTopology must provide (gap:geomtop-arc-isotopy-extension): in §3.3, for a compact
 surface `F` with boundary, a finite set `Λ` of interior points and a finite system of smooth arcs
@@ -1863,10 +1859,6 @@ sources in boundaryless targets), and the cut surface along such a system as a c
 which a diffeomorphism fixing `∂F` and the arcs pointwise restricts, with two arcs disjoint from
 the system isotopic in the cut surface when they are isotopic in `F` relative to `∂F ∪ Λ` (the
 cutting of §1.7.2 is along one proper arc).
-
-What GeometricTopology must provide (gap:geomtop-marked-disc-diffeomorphisms): in Layer 3, the
-closed subgroup `Diff(D, P; ∂D)` of `Diff(D, ∂D) = TauCeti.DiscDiff 2` preserving a finite set
-`P` of interior points setwise.
 
 ### From TauCetiRoadmap.DGAInfinity
 
