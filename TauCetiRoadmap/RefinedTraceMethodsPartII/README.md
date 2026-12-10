@@ -12,7 +12,7 @@ By Riggenbach's theorem, for every perfectoid ring R, e ≥ 1 and r ≥ 1, `K_{2
 
 A finite chain ring is `R = O_K/ϖ^n` with K/ℚ_p finite, residue field 𝔽_q and n ≥ 1, for instance ℤ/p^n. For these the roadmap proves the theorems of Antieau, Krause and Nikolaus. For i ≥ 2, `K_{2i−1}(R;ℤ_p)` and `K_{2i−2}(R;ℤ_p)` are the cohomology in degrees 1 and 2 of the syntomic complex ℤ_p(i)(R), a shifted graded piece of the motivic filtration on TC. The ratio of their orders is `q^{i(n−1)}`. Beyond an explicit threshold in i, depending on p, n and the ramification index of K, `K_{2i−2}(R)` vanishes and `K_{2i−1}(R)` has order `(q^i − 1)q^{i(n−1)}`. The proofs use prismatic cohomology relative to δ-rings and of filtered rings, built here.
 
-KTheoryFiniteLocalFields gives the K-theory of finite fields and TC of perfect fields; in return, the rings O_K/ϖ^n give the groups whose limit is the p-adic K-theory of O_K treated there. QWittVectors gives big Witt vectors and must also provide their splitting into p-typical factors. SchemeKTheoryOperations gives the vanishing of NK for regular noetherian rings, and must also provide homotopy invariance of nonconnective K-theory for perfect 𝔽_p-algebras, which the cusp theorem uses beyond the regular noetherian case. PrismaticCohomology and its Parts II and III give syntomic complexes and the motivic filtration on TC.
+KTheoryFiniteLocalFields gives the K-theory of finite fields and TC of perfect fields; in return, the rings O_K/ϖ^n give the groups whose limit is the p-adic K-theory of O_K treated there. QWittVectors gives big Witt vectors and must also provide their splitting into p-typical factors. SchemeKTheoryOperations gives the vanishing of NK for regular noetherian rings and homotopy invariance of nonconnective K-theory for perfect 𝔽_p-algebras, which the cusp theorem uses beyond the regular noetherian case. PrismaticCohomology and its Parts II and III give syntomic complexes and the motivic filtration on TC.
 
 Layer 1 fixes the arithmetic; Layers 2 to 4 build the trace machinery. Layers 5, 6 and 7 compute the axes, the cusps and the truncated polynomial algebras independently. Layer 8 builds the prismatic theory that Layer 9 applies to finite chain rings.
 
@@ -385,14 +385,14 @@ Prove the following for every ring k.
 
 ### 4.3 Relative versus birelative K-theory
 
-Prove the following. If `NK_n(k) = 0` for every integer n, then `K(A_d,I_d) ≃ K(A_d,B_d,I_d)`, and for the cusp `K(A,(x,y)) ≃ fib(IK(A) → IK(k[t]))`. Here `A → A/(x,y) = k` and `A_d → k` are split by the inclusion of constants, so `IK_q(A) = IK_q(k) ⊕ K_q(A,(x,y))`. The hypothesis holds for every regular noetherian ring k (SchemeKTheoryOperations §5.2), and for every ind-smooth ℚ-algebra, because NK commutes with filtered colimits. For a perfect 𝔽_p-algebra it is gap `perfect-homotopy-invariance` (amm-perfectoid Proposition 5.1, line 558; hn-cusp line 101; riggenbach-cusp line 152; speirs-axes line 128; hesselholt-axes line 55).
+Prove the following. If `NK_n(k) = 0` for every integer n, then `K(A_d,I_d) ≃ K(A_d,B_d,I_d)`, and for the cusp `K(A,(x,y)) ≃ fib(IK(A) → IK(k[t]))`. Here `A → A/(x,y) = k` and `A_d → k` are split by the inclusion of constants, so `IK_q(A) = IK_q(k) ⊕ K_q(A,(x,y))`. The hypothesis holds for every regular noetherian ring k (SchemeKTheoryOperations §5.2), and for every ind-smooth ℚ-algebra, because NK commutes with filtered colimits. For a perfect 𝔽_p-algebra it is SchemeKTheoryOperations §5.17 (amm-perfectoid Proposition 5.1, line 558; hn-cusp line 101; riggenbach-cusp line 152; speirs-axes line 128; hesselholt-axes line 55).
 
-*Needs:* §4.1; SchemeKTheoryOperations §5.2; GeneralAlgebraicKTheory §10.5; gap `perfect-homotopy-invariance` (perfect 𝔽_p-algebras that are not regular noetherian).
+*Needs:* §4.1; SchemeKTheoryOperations §5.2; GeneralAlgebraicKTheory §10.5; SchemeKTheoryOperations §5.17 (perfect 𝔽_p-algebras that are not regular noetherian).
 
 **Checks.**
 
 - For k = 𝔽_p[ε]/ε², which is neither regular nor perfect, `NK_1(k) ≠ 0`: the unit `1 + εt` is not constant. So `K(A_2,I_2)` differs from the birelative term there, and the hypothesis is necessary.
-- For a perfect field k both cases apply with no gap, since a field is regular noetherian.
+- For a perfect field k both cases apply by SchemeKTheoryOperations §5.2 alone, since a field is regular noetherian; its §5.17 is needed only for perfect 𝔽_p-algebras that are not regular noetherian.
 - The splitting `IK_q(A) = IK_q(k) ⊕ K_q(A,(x,y))` holds for every k. For the Milnor square it gives `K_0(A_d,I_d) = 0` for a field k: K_0(A_d) = ℤ by Milnor's Mayer–Vietoris sequence, since `K_1(k) ⊕ K_1(B_d) → K_1(k^d)`, `(a,(b_i)) ↦ (a/b_i)_i`, is onto and `K_0(k) ⊕ K_0(B_d) → K_0(k^d)` has kernel ℤ.
 
 ### Examples
@@ -403,7 +403,7 @@ Excision for `K^inv` and its rational form (RefinedTraceMethods §4.18) make the
 
 ### Dependencies
 
-Layer 1 (§1.1). Suppliers: RefinedTraceMethods §§2.3, 2.9, 4.12, 4.17–4.18; GeneralAlgebraicKTheory §§8.1, 10.5; SchemeKTheoryOperations §5.2; StableHomotopyKTheory §§7.14–7.15, 7.17; gap `perfect-homotopy-invariance`.
+Layer 1 (§1.1). Suppliers: RefinedTraceMethods §§2.3, 2.9, 4.12, 4.17–4.18; GeneralAlgebraicKTheory §§8.1, 10.5; SchemeKTheoryOperations §§5.2, 5.17; StableHomotopyKTheory §§7.14–7.15, 7.17.
 
 ## Layer 5: Coordinate axes
 
@@ -507,9 +507,9 @@ The route: by §2.6, `cofib(THH(A) → THH(B)) ≃ ∏_{m≥1} THH(k) ⊗ Σ^∞
 
 ### 6.2 K-theory of planar cuspidal curves
 
-Prove that for every perfect 𝔽_p-algebra k and coprime a, b ≥ 2, `K_j(k[x,y]/(y^a − x^b),(x,y)) ≅ W_S(k)/(V_aW_{S/a}(k) + V_bW_{S/b}(k))` for j = 2r ≥ 0 with S = S(a,b,r), and that all other relative K-groups vanish (hn-cusp Theorem A, line 27). The isomorphism is canonical, and the right-hand side is identified with `W_{T(a,b,r)}(k)` by §1.2. The route: §4.2 gives `fib(IK(A) → IK(B)) ≃ F`, and §4.3 identifies the left side with `K(A,(x,y))`. For perfect fields, and more generally regular noetherian perfect k, this uses SchemeKTheoryOperations §5.2; for other perfect 𝔽_p-algebras it uses gap `perfect-homotopy-invariance`. Then §6.1 computes F, and §§1.2–1.3 with gap `bigwitt-ptypical-decomposition` identify `∏_{m′} W_h(k) ≅ W_{T(a,b,r)}(k)`.
+Prove that for every perfect 𝔽_p-algebra k and coprime a, b ≥ 2, `K_j(k[x,y]/(y^a − x^b),(x,y)) ≅ W_S(k)/(V_aW_{S/a}(k) + V_bW_{S/b}(k))` for j = 2r ≥ 0 with S = S(a,b,r), and that all other relative K-groups vanish (hn-cusp Theorem A, line 27). The isomorphism is canonical, and the right-hand side is identified with `W_{T(a,b,r)}(k)` by §1.2. The route: §4.2 gives `fib(IK(A) → IK(B)) ≃ F`, and §4.3 identifies the left side with `K(A,(x,y))`. For perfect fields, and more generally regular noetherian perfect k, this uses SchemeKTheoryOperations §5.2; for other perfect 𝔽_p-algebras it uses SchemeKTheoryOperations §5.17. Then §6.1 computes F, and §§1.2–1.3 with gap `bigwitt-ptypical-decomposition` identify `∏_{m′} W_h(k) ≅ W_{T(a,b,r)}(k)`.
 
-*Needs:* §§1.2–1.3, 4.2–4.3, 6.1; SchemeKTheoryOperations §5.2; gaps `perfect-homotopy-invariance` and `bigwitt-ptypical-decomposition`.
+*Needs:* §§1.2–1.3, 4.2–4.3, 6.1; SchemeKTheoryOperations §§5.2, 5.17; gap `bigwitt-ptypical-decomposition`.
 
 **Checks.**
 
@@ -523,7 +523,7 @@ For (a,b) = (2,3) and k = 𝔽_2, the relative K-groups are `K_0 = 𝔽_2`, `K_2
 
 ### Dependencies
 
-Layers 1–4. Suppliers: KTheoryFiniteLocalFields §5.1; SchemeKTheoryOperations §5.2; QWittVectors §§1.3–1.5; gaps `perfect-homotopy-invariance` and `bigwitt-ptypical-decomposition`.
+Layers 1–4. Suppliers: KTheoryFiniteLocalFields §5.1; SchemeKTheoryOperations §§5.2, 5.17; QWittVectors §§1.3–1.5; gap `bigwitt-ptypical-decomposition`.
 
 ## Layer 7: Truncated polynomial algebras over perfectoid rings
 
@@ -910,7 +910,7 @@ Mathlib and Tau Ceti have no big Witt vectors, cyclic bar constructions, THH, TC
 ### From TauCetiRoadmap.SchemeKTheoryOperations
 
 - §5.2: for every regular noetherian X, `NK_n(X) = 0` for every integer n and `K_n(X) = 0` for every n < 0.
-- What SchemeKTheoryOperations must provide (gap:perfect-homotopy-invariance): for every perfect 𝔽_p-algebra A, the map `IK(A) → IK(A[T])` is an equivalence (amm-perfectoid Proposition 5.1, which proves `K ≃ KH` for smooth algebras over perfect 𝔽_p-algebras through cdh descent for perfect schemes). Layer 6 uses it, and only it, to identify birelative with relative K-theory of cusps over a perfect 𝔽_p-algebra that is not regular noetherian.
+- §5.17: for every perfect 𝔽_p-algebra A, the map `IK(A) → IK(A[T])` is an equivalence, equivalently `NK_n(A) = 0` for every integer n (amm-perfectoid Proposition 5.1, which proves `K ≃ KH` for smooth algebras over perfect 𝔽_p-algebras through cdh descent for perfect schemes). §4.3 cites it for its hypothesis `NK_n(k) = 0` when k is a perfect 𝔽_p-algebra that is not regular noetherian, and §6.2 uses it through §4.3 to identify birelative with relative K-theory of cusps over such a k; no other section uses it.
 
 ### From TauCetiRoadmap.AInfCohomology
 

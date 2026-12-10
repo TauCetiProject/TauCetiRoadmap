@@ -1123,7 +1123,7 @@ A proof route is as follows. Use the coefficient Bockstein compatibility of the 
 - A hypothetical nonzero c₃₁ value would therefore give β_et(c₃₁)=t² rather than 0, contradicting the lifted metaplectic component.
 - For the zero group cycle the value is 0 in additive notation, or 1 as a square class; vanishing on integral cycles alone leaves the possible H₂[2] cokernel and cannot prove the full-domain claim.
 
-*Needs:* §8.1; KTheoryFiniteLocalFields §1.8; gap:real-chern-bockstein-compatibility.
+*Needs:* §8.1; KTheoryFiniteLocalFields §§1.8, 1.11.
 
 ### Examples
 
@@ -1131,7 +1131,7 @@ The real quadratic character has nonzero coefficient Bockstein; the metaplectic 
 
 ### Dependencies
 
-KTheoryFiniteLocalFields §1.8; gap:real-chern-bockstein; gap:real-chern-bockstein-compatibility; RepresentationTheory/LieGroups Layer 5; MetaplecticAutomorphicForms §2.4b. The subsection Needs lines separate statement inputs from the indicated proof route.
+KTheoryFiniteLocalFields §§1.8, 1.11; gap:real-chern-bockstein; RepresentationTheory/LieGroups Layer 5; MetaplecticAutomorphicForms §2.4b. The subsection Needs lines separate statement inputs from the indicated proof route.
 
 ## Downstream consumers
 
@@ -1229,7 +1229,7 @@ What KTheoryFiniteLocalFields must provide (gap:witt-sylow-lift): Provide compat
 
 What KTheoryFiniteLocalFields must provide (gap:real-chern-bockstein): Provide the real c₂₂ and c₃₁ components of the universal standard-representation étale c₂ for discrete Sp₂ᵣ(ℝ), r≥1, with c₂₂ equal to the discrete pullback of the real metaplectic double-cover class.
 
-What KTheoryFiniteLocalFields must provide (gap:real-chern-bockstein-compatibility): For discrete G=Sp₂ᵣ(ℝ), r≥1, prove β_et(c₃₁(z))=c₂₂(β_G z) for every z∈H₃(G;𝔽₂), where β_G:H₃(G;𝔽₂)→H₂(G;𝔽₂) is the homological coefficient Bockstein and β_et:H¹_et(ℝ,𝔽₂)→H²_et(ℝ,𝔽₂) is the étale coefficient Bockstein.
+Section 1.11: for a commutative ring A with 2 invertible, a discrete group G, a representation ρ of G and i≥1, the étale coefficient Bockstein of the slant component of the mod-two class cᵢ(ρ) on z∈H_k(G;𝔽₂), k≥1, is its slant component on β_G z. For A=ℝ, i=2, k=3 and the standard representation of discrete G=Sp₂ᵣ(ℝ), r≥1, this is β_et(c₃₁(z))=c₂₂(β_G z) for every z∈H₃(G;𝔽₂), where β_G:H₃(G;𝔽₂)→H₂(G;𝔽₂) is the homological coefficient Bockstein and β_et:H¹_et(ℝ,𝔽₂)→H²_et(ℝ,𝔽₂) is the étale coefficient Bockstein, μ₂^⊗2=𝔽₂ and μ₄^⊗2=ℤ/4 being constant over ℝ.
 
 ### From TauCetiRoadmap.K3BlochGroups
 

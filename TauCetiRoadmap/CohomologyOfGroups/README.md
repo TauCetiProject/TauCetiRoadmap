@@ -985,7 +985,8 @@ through the homotopy equivalence the sequence is the Künneth sequence of the co
 cochain complexes in degrees `≤ 0`; over `k`, `Tor_i^k = 0` for `i ≥ 2`. If `M` is flat, `K` is a
 bounded-above complex of flat modules, so `K ⊗ L` computes `K ⊗^L L`, and
 SpectralSequencesAndConvergencePartII §4.3 gives the exact sequence, with the cross product as
-first map, natural in both complexes by `gap:flat-kunneth`; if `N` is flat, exchange the factors
+first map, natural in both complexes by
+SpectralSequencesAndConvergencePartII §4.5; if `N` is flat, exchange the factors
 along `G × H ≅ H × G`, using the symmetry of `Tor₁^k` and the graded commutativity of the cross
 product, which changes the first map only by a sign on each summand. For the splitting, choose
 quasi-isomorphisms `K′ → K` and `L′ → L` from complexes of projective `k`-modules in degrees `≤ 0` (Tau Ceti
@@ -1015,7 +1016,7 @@ gives the Künneth sequence of `C(G; M)` and `L`, whose terms `Tor₁^k(H_p(G, M
 as `H_q(H, N)` is projective, and the homotopy equivalence above carries it to `G × H`.
 *Needs:* Mathlib `Rep.standardResolution`,
 `Rep.standardComplex`, `SSet.chainComplex`, `groupHomologyIso`, `ComplexShape.embeddingDownNat`;
-SpectralSequencesAndConvergencePartII §4.3 with `gap:flat-kunneth`; Tau Ceti `SSet.shuffle`,
+SpectralSequencesAndConvergencePartII §§4.3, 4.5; Tau Ceti `SSet.shuffle`,
 `SSet.shuffle_naturality`, `SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_zero`,
 `SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one`,
 `SSet.eilenbergZilberHomotopyEquiv`, `HomologicalComplex.homologyCross`,
@@ -1266,7 +1267,7 @@ K-flatness of bounded-above complexes of flat modules, split cycles over a ring 
 dimension at most one and split cycles of complexes of projective modules with projective
 homology, over any ring; Mathlib's isomorphism `A ≅ Hom_k(k, A)` of a closed monoidal category and
 its comparison of the inhomogeneous chains with the bar complex, for the statement of 5.2;
-SpectralSequencesAndConvergencePartII §4.3 with `gap:flat-kunneth` for the
+SpectralSequencesAndConvergencePartII §§4.3, 4.5 for the
 flat case of 5.1; InductionRestrictionPartII RS.6.8, the isomorphism `Λ²A ≅ H₂(A, ℤ)` for every
 abelian group with which 5.4 identifies `ψ` in degree two, and the comparison of 5.1;
 ArithmeticGaloisDuality §D7.2 for the comparison of 5.2; Mathlib's finite cyclic
@@ -2065,8 +2066,8 @@ Swan's theorem, that for an odd prime `p ∣ |G|` with a cyclic Sylow `p`-subgro
 `2·|N_G(P)/C_G(P)|`, and that the `2`-period is `2` for a nontrivial cyclic Sylow `2`-subgroup and
 `4` for a generalised quaternion one, is K3BlochGroups §5.2's (SwanPPeriod60 Thms. 1 and 2;
 Hutchinson13 Thm. 3.1, p. 12), whose period is the one defined here by
-`gap:least-r-period` (Exact supplier contracts). *Needs:* 8.1; K3BlochGroups §5.2 (duality, for the
-comparison of periods) with `gap:least-r-period`; Tau Ceti
+K3BlochGroups §5.9 (Exact supplier contracts). *Needs:* 8.1; K3BlochGroups §5.2 (duality, for the
+comparison of periods), §5.9; Tau Ceti
 `TauCeti.TateCohomology.characterConnectingClass`,
 `TauCeti.TateCohomology.cup_characterConnectingClass_eq_groupCohomologyπEven`,
 `TauCeti.TateCohomology.cup_bijective_of_forall_isPGroup_of_lTensor_injective`,
@@ -2078,7 +2079,7 @@ comparison of periods) with `gap:least-r-period`; Tau Ceti
   `Rep.FiniteCyclicGroup.periodicIsoOfGenerator`.
 - For `d ≥ 2`, `Ĥ^d(G, ℤ)(p)` is cyclic of order `|G|_p` exactly when `H_{d−1}(G, ℤ_(p))` is, by the
   duality of 8.1; so the `p`-period is the least `d ≥ 2` with `H_{d−1}(G, ℤ_(p))` cyclic of order
-  `|G|_p`, which is K3BlochGroups §5.2's `p`-period by `gap:least-r-period`.
+  `|G|_p`, which is K3BlochGroups §5.2's `p`-period by K3BlochGroups §5.9.
 
 **Checks.**
 
@@ -2164,7 +2165,7 @@ class `u`; and `Ĥ²(Q₈, ℤ) = (ℤ/2)²` is not cyclic of order `8`, so the 
 ### Dependencies
 
 Layers 4, 5 and 7; K3BlochGroups §5.2 (quaternion resolution and its period class, Swan's theorem
-with `gap:least-r-period`, integral duality); Tau Ceti's Tate cup product, Tate–Nakayama theorem,
+with K3BlochGroups §5.9, integral duality); Tau Ceti's Tate cup product, Tate–Nakayama theorem,
 Nakayama–Rim theorem, cyclic periodicity and character classes; ClassFieldTheory Layer 0.
 
 ---
@@ -2255,11 +2256,11 @@ to every coefficient representation, to cohomology and to the universe `u`.
   a commutative ring are owned by SpectralSequencesAndConvergencePartII §§4.2–4.3; this roadmap
   supplies the chain-level identification of 5.1 to which they apply. Its §4.3 gives, when
   `Tor_i^k = 0` for `i ≥ 2`, the two-term Künneth sequence of two bounded-above complexes, one of
-  them flat in every degree, with the cross product as first map; its naturality is what that
-  section must provide (Exact supplier contracts). This roadmap proves the group-homology sequence
-  of 5.1 from it, its splitting from Tau Ceti's splitting for complexes of projective modules, and
-  the sequences of 5.2 from Tau Ceti's sequences for complexes with projective cycles and
-  boundaries.
+  them flat in every degree, with the cross product as first map, and its §4.5 the naturality of
+  that sequence in both complexes (Exact supplier contracts). This roadmap proves the
+  group-homology sequence of 5.1 from it, its splitting from Tau Ceti's splitting for complexes
+  of projective modules, and the sequences of 5.2 from Tau Ceti's sequences for complexes with
+  projective cycles and boundaries.
 - Finiteness conditions, cohomological and virtual cohomological dimension, duality groups, Euler
   characteristics and Farrell cohomology are not planned here; no target uses them, and the
   finiteness hypothesis of 5.3 is stated directly on the homology of a factor.
@@ -2721,14 +2722,12 @@ to every coefficient representation, to cohomology and to the universe `u`.
   complex indexed by `ℕ` is read as a cochain complex in degrees `≤ 0`, so it is bounded above,
   `Hⁱ` is `H_{−i}`, and in homological degree `m = −n` the index sets read `p + q = m` and
   `p + q = m − 1`. No splitting is assumed. Used in 5.1.
-- What SpectralSequencesAndConvergencePartII must provide (gap:flat-kunneth): in §4.3, for a
-  commutative ring `R` with `Tor^R_i = 0` for `i ≥ 2` and complexes `K`, `L` of `R`-modules
-  represented by bounded-above complexes, that the two-column exact sequence above, whose first map
-  is the edge map (the cross product), is natural in `K` and `L`. §4.3 states the spectral sequence
-  natural from page `2` and the two-column sequence, but not the naturality of that sequence. It
-  follows by reading the sequence off `E₂ = E_∞` and the induced filtration of the abutment: a map
-  `P → P′` of Cartan–Eilenberg resolutions lifting `K → K′` preserves their rows, so with `L → L′`
-  it induces a filtered map `Tot(P) ⊗ L → Tot(P′) ⊗ L′`. Target 5.1 uses it.
+- §4.5 (*Naturality of the two-column Künneth sequence*): for a commutative ring `R` with
+  `Tor^R_i = 0` for `i ≥ 2`, bounded-above complexes `K`, `K′`, `L`, `L′` of `R`-modules and chain
+  maps `f : K → K′`, `g : L → L′`, the maps `⊕ Hⁱ(f) ⊗ Hʲ(g)`, `Hⁿ(f ⊗^L g)` and
+  `⊕ Tor^R_1(Hⁱ(f), Hʲ(g))` form a morphism from the two-column exact sequence above for `K` and
+  `L` to the one for `K′` and `L′`, the left square having the cross products (the edge maps) as
+  its horizontal maps; so that sequence is natural in `K` and `L`. Used in 5.1.
 - §5.2 (*Pairings of filtered complexes*): for a commutative ring `R`, decreasingly filtered
   cochain complexes `A`, `B`, `C` of `R`-modules and a chain map `φ : A ⊗ B → C` from the tensor
   product with the sign `d(x ⊗ y) = dx ⊗ y + (−1)^{|x|} x ⊗ dy`, with `φ(F^pA ⊗ F^{p′}B) ⊆ F^{p+p′}C`:
@@ -2833,13 +2832,14 @@ to every coefficient representation, to cohomology and to the universe `u`.
   one. §5.2 uses the `r`-period without defining it, and Hutchinson13 p. 12 calls a period
   every `d ≥ 2` with `H_{d−1}(G, ℤ_(r))` cyclic of order `|G|_r`. Used in 8.4 and 8.5; 8.5 uses
   only that the period class of §5.2 exists, 8.4 also the minimality below.
-- What K3BlochGroups must provide (gap:least-r-period): in §5.2 (finiteGroup_period_fromSylow), for
-  a finite group `G` and a prime `r ∣ |G|` whose Sylow `r`-subgroup is cyclic or, for `r = 2`,
-  generalised quaternion, that the `r`-period it computes (`2·|N_G(P)/C_G(P)|`, `2` or `4`) is the
-  least `d ≥ 2` such that `H_{d−1}(G, ℤ_(r))` is cyclic of order `|G|_r`. Without minimality "the
+- §5.9, for a finite group `G` and a prime `r ∣ |G|` whose Sylow `r`-subgroup `P` is cyclic or,
+  for `r = 2`, generalised quaternion: the `r`-period computed in §5.2
+  (finiteGroup_period_fromSylow), `2·|N_G(P)/C_G(P)|`, `2` or `4`, is the least `d ≥ 2` such that
+  `H_{d−1}(G, ℤ_(r))` is cyclic of order `|G|_r`, and the `d ≥ 2` with this property are its
+  positive multiples (finiteGroup_period_least). Without minimality "the
   `r`-period" is not one number: for `S₃` and `r = 3`, `H₁(S₃, ℤ_(3)) = 0` while `H₃` and `H₇` are
   `ℤ/3`, so `d = 4` and `d = 8` both have the property, and the period is `4`. By §5.2's duality the
-  least such `d` is the `p`-period of 8.4. Target 8.4 uses it.
+  least such `d` is the `p`-period of 8.4. Used in 8.4.
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality
 
