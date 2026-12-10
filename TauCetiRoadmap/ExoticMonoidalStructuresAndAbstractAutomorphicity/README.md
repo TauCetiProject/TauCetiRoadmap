@@ -147,7 +147,7 @@ A proof route is as follows. Realize central operators as compatible central ele
 - For z = 1 the three actions are idY; for z = 0 they are zero.
 - For an idempotent e_c, applying it through any two factors gives e_c² = e_c.
 - A pairing between distinct blocks is zero after balancing; equal central scalars alone without transpose invariance do not establish the three-action theorem.
-- Inversion g ↦ g⁻¹ does not fix the centre. Let z be the element of the unramified principal-series block centre acting on each I(χ₁,χ₂) with χ₁, χ₂ unramified by χ₁(π) + χ₂(π). For χ₁(π) = 2 and χ₂(π) = 1, z acts by 3; after inversion it acts by 1/2 + 1 = 3/2, its value on the contragredient I(χ₁⁻¹,χ₂⁻¹); after transpose it acts by 3, since the contragredient of I(χ₁,χ₂)∘θ ≅ I(χ₂⁻¹,χ₁⁻¹) is I(χ₂,χ₁).
+- Inversion g ↦ g⁻¹ does not fix the centre. Let z be the element of the unramified principal-series block centre acting on each normalized induction I(χ₁,χ₂) with χ₁, χ₂ unramified by χ₁(π) + χ₂(π). For χ₁(π) = 2 and χ₂(π) = 1, z acts by 3; after inversion it acts by 1/2 + 1 = 3/2, its value on the contragredient I(χ₁⁻¹,χ₂⁻¹); after transpose it acts by 3, since the contragredient of I(χ₁,χ₂)∘θ ≅ I(χ₂⁻¹,χ₁⁻¹) is I(χ₂,χ₁).
 
 *Needs:* §0.4; SmoothRepresentationsOfLocalGroups §SR.1.3, bernstein-centre-corners, and §SR.3.2, bernstein-centre-blocks, with its transpose-distribution contract in Exact supplier contracts.
 
