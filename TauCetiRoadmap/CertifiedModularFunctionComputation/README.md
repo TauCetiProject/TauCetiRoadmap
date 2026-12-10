@@ -837,6 +837,88 @@ identification, common-radius products, signed Laurent transport and coefficient
 casts are required even when the source formulas are available. No new general
 partition or weak-form construction is assigned by this specialization.
 
+#### Actual integral lattices and finite arithmetic keys
+
+Start with a specified actual complex space V, one fixed coefficient grid and
+complete actual basis H_1,…,H_r. Independently prove every coefficient of every
+H_j integral. For s selected coefficient maps form A∈M_(s,r)(ℤ). If an exact
+integer matrix B∈M_(r,s)(ℤ) satisfies BA=I, then for an actual F∈V,
+selected coefficients integral ⇔ its basis coordinates integral ⇔ all its
+coefficients integral. Indeed y=Ax gives x=By; finite coefficient linearity
+then gives every integer witness. A square unimodular A is a special case,
+not a requirement to choose a unit minor. The hypothesis provides B; neither
+finite dimension nor integer basis entries alone proves that such a B exists.
+A finite prefix cannot establish the actual space/basis or full identities.
+
+For square A with nonzero nonunit determinant D, selected integer y gives
+membership in the specified lattice Σ_jℤH_j exactly when every coordinate
+of adj(A)y is divisible by D. This need not characterize all integral-coefficient
+functions: in V=ℂ·1 with basis H=2, actual F=1 is integral at every index
+but fails membership in 2ℤ·1. Singular selected maps require their exact
+kernel/image conditions. In the actual weight12 basis (E₄³,Δ), selecting q⁰
+and q² gives A=[[1,0],[179280,−24]], with determinant −24. Actual Δ/24 has
+selected integral coefficients (0,−1), but its q¹ coefficient is 1/24.
+Thus even an injective selected key inside a known actual modular-form space
+needs the integer-left-inverse or exact residue qualification. All grids and
+integer casts are retained.
+
+**Consume the existing weight-zero principle.** Use actual standard j and a
+function f:ℍ→ℂ that is holomorphic, invariant under the full SL₂(ℤ), and whose
+period-one cusp function is meromorphic at zero. With an independently proved
+pole bound N, the native level-one principle identifies the following:
+coefficients at signed indices −N,…,0 are in the image of R;
+f=P(j) for some P∈R[X] of degree at most N; and all Laurent coefficients
+are in the image of R. Here R is a commutative ring with Algebra R ℂ, and
+coefficients below −N are zero by the actual order bound. Degree zero is
+included: this is physical exponent zero, at original label −λ in an
+integer λ-gauge. For λ=−1 the actual constant √2 has zero coefficients
+at every gauge label ℓ≤0, so those gauge principal data alone miss its
+nonintegral physical constant. Taking R=ℤ gives exact integer casts. The native theorem proves
+actual P(j), rather than just agreement of a finite formal series; uniqueness
+uses injectivity of R→ℂ. This existing q-expansion principle is consumed,
+not proposed again or extended to arbitrary weights or representations.
+
+**Native-basis specialization for weights divisible by four.** For an actual
+level-one scalar weak form of weight κ∈ℤ with 4∣κ and physical integer lower
+exponent S, the existing holomorphic E₄/Δ basis yields the bounded-space basis
+`G_t=E₄^((κ−12t)/4)Δ^t`, for integers S≤t≤floor(κ/12).
+The E₄ exponent is nonnegative; the Δ exponent is signed. Choose one m∈ℕ with
+m+S≥0 and K=κ+12m≥0. Clearing gives an actual member of M_K whose lower
+coefficients below m+S vanish. In its native holomorphic basis indexed by b,
+the unit-leading triangular coefficients force b<m+S coordinates to vanish;
+dividing by Δ^m gives precisely t=b−m in the displayed interval. Exact actual
+products, integer unit division and all-index generator integrality give every
+G_t integral Laurent coefficients with leading q^t coefficient one.
+
+Thus selected physical indices S,…,floor(κ/12) form a unit triangular key,
+and, inside this independently known bounded actual space, their integrality
+is equivalent to all-index integrality and integer coordinates in the given
+basis. The dimension is max(0,floor(κ/12)−S+1); an empty interval forces the
+zero space. For integer chosen exponent λ and lower gauge label L, S=λ+L;
+the original selected labels are L,…,floor(κ/12)−λ. All positive-cutoff zeros
+are retained. At κ=0 this matches the existing principal-part-plus-constant
+principle. The higher-weight basis/key/gauge specialization remains an assembly
+obligation; it does not construct another scalar basis or integer lattice.
+
+These are arithmetic implications. At weight12 the actual Δ has nonnegative
+selected coefficients (0,1) and nonnegative basis coordinates, but its q²
+coefficient is −24. No sign or finite-catalogue theorem follows. General VVMFs,
+other scalar weights or subgroup kernels require their own complete actual
+integral basis and exact selected-key data; a coefficient-field basis is not
+an integer lattice. Existing all-cusp integral modules retain their full cusp
+conditions and are not replaced by a single-cusp selected-key claim.
+
+*Needs:* §§4.2,4.6; the existing `TauCeti.ModularForm.exists_natDegree_le_and_aeval_j_eq`,
+`exists_aeval_j_eq_iff` and `laurentQExpansion_coeff_mem_of_coeff_mem` in
+TauCeti/NumberTheory/ModularForms/LevelOne/WeaklyHolomorphic.lean;
+`ModularForm.existsUnique_finsupp_E₄_discriminant` in LevelOne/E4Discriminant.lean;
+all-index normalized E₄/Δ coefficients and the [Ring R] discriminant division
+suppliers in LevelOne/QExpansion.lean; exact actual Laurent order, product and
+chosen-gauge transport; `Matrix.mulVec_mulVec`, `Matrix.one_mulVec`,
+`Matrix.map_mul` and `RingHom.map_mulVec` in Mathlib/Data/Matrix/Mul.lean.
+Existing scalar, coefficient-module and lattice
+suppliers retain their ownership. No new general lattice construction is assigned.
+
 #### 2. Variable-denominator recurrences and resonance
 
 For an already specified coefficient sequence, prove an exact recurrence
