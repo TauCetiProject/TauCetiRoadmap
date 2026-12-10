@@ -44,7 +44,7 @@ universe w u
 
 @[expose] public section
 
-namespace TauCetiRoadmap.SchemeAndStackFoundationsPartII
+namespace TauCetiRoadmap.FlatCohomologyOfHenselianAndCompleteRings
 
 open CategoryTheory Opposite TauCeti
 
@@ -140,4 +140,4 @@ theorem flatCohomology_algebraization {B : Type u} [CommRing B] [UniformSpace B]
         CommAlgCat.of B B ⟶ CommAlgCat.of B (UniformSpace.Completion B))) := by
   sorry
 
-end TauCetiRoadmap.SchemeAndStackFoundationsPartII
+end TauCetiRoadmap.FlatCohomologyOfHenselianAndCompleteRings

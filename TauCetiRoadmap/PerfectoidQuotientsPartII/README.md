@@ -1649,7 +1649,7 @@ DeformationAndDerivedPatchingAlgebra §1.10; DerivedDeRhamCohomology §1.10; Tau
   (Q5.2, Q5.4), the tilting of valuation rings and of their localizations (Q6.3–Q6.7), the ind-fppf
   ring maps (Q7.1, Q7.3) and the unramified residue towers (Q10.1 with PerfectoidSpaces
   P7.16a–P7.17).
-- SchemeAndStackFoundationsPartII (flat cohomology and the pro-fppf site of Česnavičius–Scholze
+- FlatCohomologyOfHenselianAndCompleteRings (flat cohomology and the pro-fppf site of Česnavičius–Scholze
   §4.1.1) uses the ind-fppf and ind-syntomic ring maps of Q7.1–Q7.3.
 - EtaleDualityAndPerverseSheavesPartII uses the tilting identities (Q5.1–Q5.3), the transfer of
   completeness (Q6.2) and the tilting of valuation rings (Q6.3–Q6.7) for its algebraic tilting of

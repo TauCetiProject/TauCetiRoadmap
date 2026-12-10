@@ -231,17 +231,17 @@ descriptions ([C19] §§2, 5, 6 and Appendix A).
   `p`-primary part when the residue field is perfect of characteristic `p`, with the sign of
   Convention 8.
 
-**Owned here and to be imported by later roadmaps.** SchemeAndStackFoundationsPartII, later in the
+**Owned here and to be imported by later roadmaps.** FlatCohomologyOfHenselianAndCompleteRings, later in the
 merge order, takes statements of this roadmap; each is owned here, and that roadmap is to import it
 from the section named instead of planning it.
 
 - Supports for the flat cohomology of animated rings, its Postnikov, étale and nilpotent
   consequences, excision along finitely generated ideals, the comparison of a Noetherian local ring
   with its completion, and fpqc hyperdescent with descent modulo `p` (Layer 3): to be imported by
-  SchemeAndStackFoundationsPartII (its animated point and support interfaces, finite-ideal excision
+  FlatCohomologyOfHenselianAndCompleteRings (its animated point and support interfaces, finite-ideal excision
   and fpqc hyperdescent).
 - The Brauer comparison of Gabber and de Jong for schemes with an ample line bundle (§7.10): to be
-  imported by SchemeAndStackFoundationsPartII (its Layer 1 Brauer comparison).
+  imported by FlatCohomologyOfHenselianAndCompleteRings (its Layer 1 Brauer comparison).
 
 ## Conventions
 
@@ -3309,7 +3309,7 @@ Mathlib `AlgebraicGeometry.QuasiCompact`, `Algebra.IsSeparable`.
 The roadmap below is to import the sections named from here, which own them, instead of planning
 them (see Scope and ownership).
 
-- SchemeAndStackFoundationsPartII is to import étale excision, the comparison with étale supports
+- FlatCohomologyOfHenselianAndCompleteRings is to import étale excision, the comparison with étale supports
   and continuity for fppf cohomology with supports (§§0.2–0.3), the vanishing in degrees `≥ 2` of
   flat cohomology of a perfect `𝔽_p`-algebra with coefficients of `p`-power order (§2.1), the
   supports, nilpotent invariance, consequences of `p`-adic continuity, excision along finitely
