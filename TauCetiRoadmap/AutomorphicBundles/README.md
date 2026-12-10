@@ -5697,9 +5697,8 @@ and coefficient-detecting expansions.
   canonical and subcanonical extensions (Layers 3–5).
 - **OverconvergentAutomorphicForms** (O1, O6, O8), **AbelianVarietiesIsogenousToNoJacobian**,
   **TorsionCohomologyInfrastructure** (TC.1), **AutomorphicBundlesPartII**, and the
-  Iwasawa-theoretic roadmaps (AutomorphicPadicLFunctions, AutomorphicCongruences,
-  IntegralIwasawaTheory, PadicFamilies) use classical forms, Hecke operators and the expansion
-  principle (Layers 11–12).
+  Iwasawa-theoretic roadmaps (AutomorphicPadicLFunctions, AutomorphicCongruences) use classical
+  forms, Hecke operators and the expansion principle (Layers 11–12).
 
 ## Scope and ownership
 
