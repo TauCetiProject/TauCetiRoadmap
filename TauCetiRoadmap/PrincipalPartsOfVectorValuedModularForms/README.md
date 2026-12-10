@@ -743,6 +743,10 @@ reuses ModularFormsPartII's actual holomorphic exponential-growth predicate,
 which requires ρ(-I)=I. Its index, existence, freeness and duality signatures
 therefore explicitly assume even k. General odd-central signatures require
 the full QSeries carrier export and are not replaced by an abstract map.
+That existing predicate is internal to the ModularFormsPartII module; the
+acceptance file uses an explicit `import all` under the module system. This
+exposes its definition for these signatures without duplicating the carrier
+or changing the supplier's source or ownership.
 Gannon's wider complex-weight and half-integral multiplier results are outside
 this integral-weight implementation scope; the metaplectic carrier alone
 does not prove those wider principal-part results.
@@ -773,6 +777,6 @@ does not prove those wider principal-part results.
   algebraic vocabulary. These source-level contracts are distinct from a
   compile check or proof receipt.
 
-Scope selected by Jin-Cheng Guu (@jcguu95), extending the original Sol 6.1-assisted
-roadmap work. Codex assistance supported drafting and source review, using the
+Scope selected by Jin-Cheng Guu, extending the Sol 6.1-assisted
+roadmap work. Codex assistance supports drafting and source review, using the
 public mathematical sources above. The statements above are roadmap implementation targets; the accompanying acceptance signatures deliberately omit proofs.

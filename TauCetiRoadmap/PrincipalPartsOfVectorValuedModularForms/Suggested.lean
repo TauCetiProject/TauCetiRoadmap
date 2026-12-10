@@ -1,4 +1,6 @@
-import TauCetiRoadmap.ModularFormsPartII.Suggested
+module
+
+import all TauCetiRoadmap.ModularFormsPartII.Suggested
 import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
 import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 import Mathlib.LinearAlgebra.Quotient.Basic
@@ -13,6 +15,8 @@ import Mathlib.Algebra.Polynomial.Basic
 
 Acceptance signatures: the `sorry`s are explicit implementation proof obligations.
 The carrier below is exactly the main ModularFormsPartII `IsVectorValuedForm` predicate. It
+is internal to that module and is imported explicitly with `import all`; its ownership remains
+ModularFormsPartII. No replacement predicate is defined.
 requires central action one and semisimple T, holomorphy on the upper half-plane, and exponential
 vertical-strip growth. Every index, existence, freeness and duality headline assumes even k.
 It is not a replacement for the full integral-weight carrier with central action (-1)^k.
@@ -128,9 +132,11 @@ and the finite-index/bijective-exponent source theorem; no fabricated Module ins
 theorem polynomial_fundamental_basis (hk : Even k) (hd : 0 < d) (e₀ : Exponent ρ) :
     ∃ X : Fin d → Weak (k := k) hc hT,
       (∀ p : Fin d → Polynomial ℂ,
-        NativeWeak k ρ (fun τ => ∑ j, (p j).eval (TauCeti.ModularForm.j τ) • X j τ)) ∧
+        NativeWeak k ρ (fun τ => ∑ j, (p j).eval (TauCeti.ModularForm.j τ) •
+          (X j : Values d) τ)) ∧
       ∀ F : Weak (k := k) hc hT, ∃! p : Fin d → Polynomial ℂ,
-        ∀ τ, F τ = ∑ j, (p j).eval (TauCeti.ModularForm.j τ) • X j τ := by
+        ∀ τ, (F : Values d) τ = ∑ j, (p j).eval (TauCeti.ModularForm.j τ) •
+          (X j : Values d) τ := by
   sorry
 
 /-- Gauged-holomorphic actual forms: all negative Laurent coefficients vanish. For exponent η
