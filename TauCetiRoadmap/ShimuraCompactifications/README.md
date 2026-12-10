@@ -3005,21 +3005,35 @@ point `x` with values in a finite extension `K/K₀`, the absolute Hodge tensors
 `GL(V)` (ShimuraVarieties §7.0i) give Galois-invariant `p`-adic tensors on `A_x`, which the de Rham
 comparison carries to their de Rham realizations (PadicHodgeTheory §8.4); so the comparison of (d)
 carries them to Frobenius-invariant tensors of `M₀(A_x)` killed by monodromy. By the specialization of
-(d) and the horizontality of the de Rham tensors these tensors do not depend on `x`, and their pointwise
-stabilizer in `GL(M₀(A))` is isomorphic to `G` over `K₀`. The monodromy operators at the points `x` kill
-them and lie in the cocharacter lattice of `E′`, which gives `E_G` the rank of `E_Φ`, and the tensors
-make the generic trivialization integral over `R_G^b`. Comparing with 2.1–2.3 on generic fibres
+(d) and the horizontality of the de Rham tensors these tensors do not depend on `x`. For one such `x`
+the isomorphisms from `K₀⊗_{ℚ_p}H¹_et(A_{x,K̄},ℚ_p)` to `M₀(A)` carrying its `p`-adic tensors to these
+form a torsor over `K₀` under the stabilizer `G_{K₀}` of the `p`-adic tensors, with a point over `B_st`
+given by the comparison of (d). It has a `K₀`-point because `H¹(K₀,G)` vanishes: `K₀` is complete for
+a discrete valuation with algebraically closed residue field `k`, and `G` is connected reductive
+(Steinberg's theorem, ReductiveGroupsPartII §RG2.1.1). So the pointwise stabilizer of these tensors in
+`GL(M₀(A))` is isomorphic to `G` over `K₀`. The monodromy operators at the points `x` kill them and lie
+in the cocharacter lattice of `E′`, hence in that of `E_G`, whose rank is at most the rank `r` of `E_Φ`.
+They span a lattice of rank `r` by a dimension count, `δ` being the dimension of `Sh_K(G,X)`. The
+period map of the Dieudonné crystal of the semi-abelian part is unramified and carries the rigid
+generic fibre of `Spf R_G^b` into a space of filtrations split by cocharacters of `G` in the conjugacy
+class of the Hodge cocharacter, of dimension `δ−r`, so `R_G^b` has dimension at most `δ−r+1`. Hence the
+component through `x` of the fibre of `Spec R_G` over the image of `x` in `R_G^b` has dimension at least
+`r+1`; it maps onto an integral closed subscheme, flat over `O_K`, of a completed torus embedding over
+`O_K` meeting the open torus, and the dimension of such a subscheme is at most one more than the rank
+spanned by the valuations of the torus characters at its points off the boundary, which are given by
+the monodromy operators there ([MP19], Lemmas 3.5.7 and 3.5.9, pp. 61 and 63). So `E_G` has rank `r`,
+and the tensors make the generic trivialization integral over `R_G^b`. Comparing with 2.1–2.3 on generic fibres
 identifies the reduced torsors with `Ξ`, and the local statements glue over the strata. In the PEL case
 the reduction comes directly from the moduli description. ([MP19], Theorem 1 and the description of its
 strata after it, p. 3, for (a); Corollary 4.1.11 and its proof, p. 73, for (c); Appendices A.1–A.2, pp. 89–96,
-for (d); Corollary 3.3.9, pp. 56–57, Theorem 3.4.3, pp. 57–58, §§3.5–3.7, pp. 59–69, and §4.2, pp. 74–79,
+for (d); Corollary 3.3.9, pp. 56–57, 3.4.1 and Theorem 3.4.3, pp. 57–58, §§3.5–3.7, pp. 59–69, and §4.2, pp. 74–79,
 for (e).)
 *Needs:* 0.8, 1.3, 1.4, 2.1–2.3, 2.10, 3.1, 5.1, 6.6, 6.7, 7.3, 7.4, 7.5 and 7.10; PELModuli M2.8;
 ShimuraVarieties §P.1, §7.0i and 8.1; NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3;
 PadicHodgeTheory §§0.5 and 8.4; CrystallineCohomology §CR.5.3; AbelianSchemesAndArithmeticModuli
-§A4.CR.7.2; AdicSpacesPartIII §R2.9; AlgebraicModuliForArithmeticGeometry Layer 6 (Artin approximation);
-SchemeAndStackFoundations §§1.1 and 1.8 and Layer 4 (relative normalization of algebraic spaces by étale
-descent, Stein factorization).
+§A4.CR.7.2; AdicSpacesPartIII §R2.9; ReductiveGroupsPartII §RG2.1.1; AlgebraicModuliForArithmeticGeometry
+Layer 6 (Artin approximation); SchemeAndStackFoundations §§1.1 and 1.8 and Layer 4 (relative
+normalization of algebraic spaces by étale descent, Stein factorization).
 
 **Checks.**
 
@@ -3048,7 +3062,7 @@ descent, Stein factorization).
 Layers 0–6; PELModuli M2.8–M2.10 and M4.5–M4.6; AlgebraicModuliForArithmeticGeometry Layer 6;
 NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A2.5,
 A2.8, A3.6; ShimuraVarieties 2.1, 2.5, 2.7; AdicSpacesPartIII F0 and R2; SchemeAndStackFoundations Layer 0,
-Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1, §7.0i and 8.1, NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3, PadicHodgeTheory §§0.5 and 8.4, CrystallineCohomology §CR.5.3, AbelianSchemesAndArithmeticModuli §A4.CR.7.2 and AdicSpacesPartIII §R2.9.
+Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1, §7.0i and 8.1, NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3, PadicHodgeTheory §§0.5 and 8.4, CrystallineCohomology §CR.5.3, AbelianSchemesAndArithmeticModuli §A4.CR.7.2, AdicSpacesPartIII §R2.9 and ReductiveGroupsPartII §RG2.1.1.
 
 ## Layer 8: Hilbert and modular specializations
 
@@ -4504,6 +4518,10 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   field) are used in 7.36.
 - **CrystallineCohomology.** §CR.5.3 (the log crystalline site and its crystals) is used in 7.36 for the
   log Dieudonné crystals of degenerating abelian schemes.
+- **ReductiveGroupsPartII.** §RG2.1.1 (Steinberg's theorem: `H¹(L,H)` vanishes for every connected
+  reductive group `H` over a field `L` complete or henselian for a discrete valuation with algebraically
+  closed residue field) is used in 7.36 to find a `K₀`-point of the torsor comparing `p`-adic and
+  crystalline tensors.
 
 ## References
 
