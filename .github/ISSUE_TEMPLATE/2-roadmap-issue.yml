@@ -139,6 +139,7 @@ body:
         - CalibratedGeometry
         - CanonicalModelsAndGonality
         - CantorSetAndCompactMetricSpaces
+        - CapacityAndFinePotentialTheory
         - CategoricalOperatorAlgebras
         - CerfTheory
         - ChannelCoding
@@ -193,6 +194,7 @@ body:
         - CompressibleEulerEquationsPartII
         - ComputabilityTheory
         - ComputationalNumberTheory
+        - ConcreteFusionCategories
         - ConditioningAndPerturbation
         - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
@@ -286,6 +288,7 @@ body:
         - EllipticKTheory
         - EllipticLegendreCharacterInterfaces
         - EllipticSurfacesAndUniruledness
+        - EllipticSystemsAndElasticity
         - EndoscopicTransferAndUnitaryTraceComparison
         - EndoscopicTransferAndUnitaryTraceComparisonPartII
         - EnhancedDerivedSheaves
@@ -340,6 +343,7 @@ body:
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
         - FiniteSamplingDiscrepancy
+        - FiniteTensorAndExactModuleCategories
         - FiniteTwoTransitiveGroups
         - FiniteVolumeSchemesAndHyperbolicSystems
         - FinitenessAndDualityOfGroups
@@ -365,6 +369,7 @@ body:
         - FukayaTheory
         - FunctionFieldArithmetic
         - FunctionFieldArithmeticPartII
+        - FunctionSpacesOnDomainsAndBoundaries
         - FunctorOfPoints
         - GL2AutomorphicRepresentationsAndTransfer
         - GL2ModularityLifting
@@ -383,6 +388,7 @@ body:
         - GaussianMarkovRandomFieldsAndTheSPDELink
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
+        - GeneralEllipticBoundaryProblems
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
         - GenusOneCurvesAndJacobians
@@ -394,6 +400,7 @@ body:
         - GeometricSatakeAndFusion
         - GeometricSatakeAndFusionPartII
         - GeometricTopology
+        - GeometricWaveEquations
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
@@ -437,6 +444,7 @@ body:
         - HanfNumbers
         - HankelFormsAndRealMomentProblems
         - HardSphereDynamicsAndKineticLimits
+        - HardyAndRellichInequalitiesInSeveralVariables
         - HardyHilbertAndCarlemanInequalities
         - HeatEquationOnTheLineAndWidder
         - HeckeStacksAndLocalShtukas
@@ -484,6 +492,7 @@ body:
         - InformationTheoreticCryptography
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
+        - IntegrableDispersiveEquations
         - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
@@ -645,6 +654,7 @@ body:
         - NewtonAndQuasiNewtonMethods
         - NewtonPolygons
         - NewtonTypeMethodsAndAlgorithmicDifferentiation
+        - NewtonianPotentialAndKelvinTransform
         - NilpotentLieHeightsAndFiltrations
         - NilpotentOrbits
         - NonabelianLevelStructures
@@ -812,6 +822,7 @@ body:
         - RealRootCountingAndIsolation
         - RealSemisimpleLieGroups
         - RealSurfacePeriodIndex
+        - RealVariableHarmonicAnalysis
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
@@ -931,6 +942,7 @@ body:
         - SpectralSequencesAndConvergencePartII
         - SpectralSparsification
         - SpectralSteepestDescent
+        - SpectrallyPositiveLevyProcesses
         - SphericalCodesAndKissingNumbers
         - SpinGeometry
         - SplinesAndMultiresolution
@@ -938,9 +950,11 @@ body:
         - SpringerResolutionAndCharacteristicCycles
         - StableHomotopyKTheory
         - StableHomotopyKTheoryPartII
+        - StableLocalLimitTheorems
         - StablePeriodicCurved
         - StableReduction
         - StableReductionPartII
+        - StableRegularity
         - StackPointsAndResidualGerbes
         - StandardDistributions
         - StatisticalLearningTheory
@@ -977,9 +991,11 @@ body:
         - TeichmullerGeometry
         - TemperleyLieb
         - TemperleyLiebOperatorAlgebras
+        - TensorMoritaAndCentres
         - TensorProductCombinatorics
         - ThetaSeries
         - ThresholdFunctionsAndMargins
+        - TimeFrequencyAnalysis
         - TimeReversalOfMarkovChains
         - TopologicalCombinatorics
         - TopologicalDataAnalysis
@@ -1004,6 +1020,7 @@ body:
         - Varifolds
         - VectorBundlesAndIsocrystals
         - VectorBundlesAndIsocrystalsPartII
+        - VertexOperatorAlgebrasAndTensorCategories
         - VirtualFundamentalClass
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
