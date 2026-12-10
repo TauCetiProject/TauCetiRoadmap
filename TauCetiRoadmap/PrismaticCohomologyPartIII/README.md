@@ -608,6 +608,115 @@ Let `C` be a complete algebraically closed extension of `Q_p`, `A_inf = A_inf(O_
 
 **Proof route.** (1): `Z_p(n)(O_C) = fib(φ/d^n − 1 : φ^{−1}(d)^n A_inf → A_inf)` (§6.8); `μ^n` lies in the kernel because `φ(μ^n) = d^nμ^n`; by §6.26 the complex is `RΓ(Spec C, Z_p(n))`, free of rank one in degree 0, and multiplication by `μ^{−n}` is the comparison used in that proof.
 
+### 6.34 Flat modules over animated rings
+
+Let `T` be an animated ring, with module category `Mod_T` and derived tensor product `⊗^L_T` (EnhancedDerivedSheaves §E5:animation.4); homotopy groups are indexed homologically, `π_i = H^(−i)`. A connective `T`-module `M` is *flat* when `π₀M` is a flat `π₀T`-module and, for every `i ≥ 0`, the map `π_iT ⊗_(π₀T) π₀M → π_iM` induced by the action of `T` on `M` is an isomorphism; it is *faithfully flat* when moreover `π₀M` is faithfully flat over `π₀T`. A map `T → T′` of animated rings is flat, resp. faithfully flat, when `T′` is so as a `T`-module. For discrete `T` a flat `T`-module is discrete, since `π_iM ≅ π_iT ⊗_(π₀T) π₀M = 0` for `i > 0`, and the two notions are Mathlib's `Module.Flat` and `Module.FaithfullyFlat` for `π₀M`. Prove:
+
+- **Homotopy of tensor products.** For flat `M` and every connective `T`-module `N`, the natural map `π_iN ⊗_(π₀T) π₀M → π_i(N ⊗^L_T M)` is an isomorphism for every `i ≥ 0`.
+- **Base change and composition.** For a map `T → T₁` of animated rings and a flat, resp. faithfully flat, `T`-module `M`, the `T₁`-module `T₁ ⊗^L_T M` is flat, resp. faithfully flat. If `T → T₁` is flat, resp. faithfully flat, and `M` is a flat, resp. faithfully flat, `T₁`-module, then `M` is flat, resp. faithfully flat, as a `T`-module. Hence flat and faithfully flat maps of animated rings are stable under composition and under derived base change.
+- **Nilpotent detection.** Let `T → T′` be a map of animated rings such that `π₀T → π₀T′` is surjective with nilpotent kernel. A connective `T`-module `M` is flat, resp. faithfully flat, resp. zero, exactly when the `T′`-module `T′ ⊗^L_T M` is flat, resp. faithfully flat, resp. zero.
+
+These statements are those of the source and are not derived in this section. (CS, §5.2.1 and Lemma 5.2.2, pp.53–54.)
+
+*Needs:* EnhancedDerivedSheaves §§E5:animation.1 and E5:animation.4; Mathlib `Module.Flat`, `Module.FaithfullyFlat`.
+
+**Checks.**
+
+- The tensor formula needs flatness: for `T = ℤ` and `M = N = ℤ/p`, `π_1(N ⊗^L_ℤ M) = Tor_1^ℤ(ℤ/p, ℤ/p) = ℤ/p`, while `π_1N ⊗_ℤ π₀M = 0`.
+- Flatness of `π₀M` alone does not make `M` flat: for `T = 𝔽_p ⊗^L_(𝔽_p[x]) 𝔽_p`, with `π₀T = π_1T = 𝔽_p`, the discrete `T`-module `M = π₀T` has `π₀M = 𝔽_p` flat over `π₀T`, but `π_1T ⊗_(π₀T) π₀M = 𝔽_p` while `π_1M = 0`.
+- Nilpotence of the kernel cannot be dropped: `ℤ → 𝔽_p` is surjective on `π₀` with kernel `pℤ`, and for a prime `ℓ ≠ p` the module `𝔽_p ⊗^L_ℤ ℤ/ℓ` is zero, hence flat, whereas `ℤ/ℓ` is neither zero nor flat over `ℤ`.
+- `ℚ` is flat but not faithfully flat over `ℤ`, since `ℚ ⊗_ℤ 𝔽_p = 0`.
+
+### 6.35 Flat cohomology of animated rings
+
+Let `B` be a discrete ring and `G` an affine commutative `B`-group that is smooth or finite locally free, with coordinate Hopf algebra `O(G)`, an object of Mathlib's `CommHopfAlgCat B`. Animated `B`-algebras are those of EnhancedDerivedSheaves §E5:animation.1, and flatness is that of §6.34.
+
+**Topologies and sites.** A finite family `{T′ → T″_j}` of maps of animated `B`-algebras is an *fpqc covering* when `T′ → ∏_j T″_j` is faithfully flat, an *fppf covering* when moreover every `π₀T′ → π₀T″_j` is of finite presentation, and an *étale covering* when moreover every `π₀T′ → π₀T″_j` is étale. For an animated `B`-algebra `T`, its fppf, resp. étale, site is the opposite of the category of animated `T`-algebras `T′` that are flat over `T` with `π₀T → π₀T′` of finite presentation, resp. étale, with these coverings; its fpqc site is formed in the same way on the flat `T`-algebras whose homotopy groups have cardinality less than a fixed infinite cardinal exceeding that of every `π_iT`. Derived base change along a map `T → T₁` of animated `B`-algebras carries the fppf and étale sites of `T` into the corresponding sites of `T₁` and preserves coverings. For the fpqc sites, choose a common infinite cardinal `κ` strictly exceeding the cardinalities of every `π_iT` and `π_iT₁`, and use the bound `κ` for both sites; derived base change then preserves their objects and coverings.
+
+**Points.** The animated points of `G` over an animated `B`-algebra `T` are `G(T) = Map_(AnimAlg_B)(O(G), T)`. Since `O(G)` is flat over `B`, its tensor powers over `B` are its coproducts in animated `B`-algebras; the Hopf algebra structure therefore makes `ℤ^n ↦ Map(O(G)^(⊗n), T) = G(T)^n` an object of `PΣ` of the category of finitely generated free abelian groups, so that `T ↦ G(T)` takes values in connective objects of `D(ℤ)`, in cohomological degrees `≤ 0`. For discrete `T`, `G(T)` is the discrete group `Hom_(B-alg)(O(G), T)` of points of `G`.
+
+**Cohomology.** `RΓ_fppf(T,G)` and `RΓ_ét(T,G)` are the values at `T` of the `D(ℤ)`-valued sheafifications of the presheaf `T′ ↦ G(T′)` on the fppf, resp. étale, site of `T`, and `H^i(T,G) = H^i RΓ_fppf(T,G)`; both complexes are functorial in `T`, through base change of sites, and in `G`. Prove:
+
+- **Descent in nonpositive degrees.** `T′ ↦ G(T′)` satisfies descent for fpqc coverings as a presheaf of connective objects of `D(ℤ)`; hence `τ^(≤0)RΓ_fppf(T,G) ≃ G(T) ≃ τ^(≤0)RΓ_ét(T,G)`, naturally in `T` and `G`.
+- **Discrete algebras.** For a discrete `B`-algebra `T`, every flat animated `T`-algebra is discrete (§6.34), so the fppf, resp. étale, site of `T` is the opposite of the category of flat finitely presented, resp. étale, `T`-algebras, on which `G` is the restriction of Tau Ceti's group-valued sheaf `TauCeti.HopfAlgebra.pointsFppfSheaf O(G)` on the affine fppf site `TauCeti.CommAlgCat.fppfTopology B`. For every `i`, `H^i(T,G)` is naturally isomorphic to the fppf cohomology `H^i_fppf(Spec T, G)` of SchemeAndStackFoundations §2.9a, and `H^i RΓ_ét(T,G)` to the cohomology of `G` on the small étale site of `Spec T`.
+
+These statements are those of the source and are not derived in this section. (CS, §5.1.11, p.52; §5.2.3, p.54; §5.2.5 and (5.2.5.1), p.55.)
+
+*Needs:* §6.34; EnhancedDerivedSheaves §§E5:animation.1 and E5:animation.4; EnhancedDerivedSheaves Layer E2; SchemeAndStackFoundations §2.9a; SchemeAndStackFoundations §§2.1–2.6; Tau Ceti `TauCeti.HopfAlgebra.pointsFppfSheaf`, `TauCeti.CommAlgCat.fppfTopology`; Mathlib `CommHopfAlgCat`.
+
+**Checks.**
+
+- For `G = 𝔾_a`, `G(T)` is the underlying connective module of `T`. For `B = 𝔽_p` and `T = 𝔽_p ⊕ 𝔽_p[1]`, `H^(−1)(T,𝔾_a) = π_1T = 𝔽_p` and `H^0(T,𝔾_a) = 𝔽_p`: homotopy degree one appears in cohomological degree `−1`, which a construction on `π₀T` alone would lose.
+- The two topologies differ for groups that are not smooth: for `B = 𝔽_p`, `G = α_p` and `T = 𝔽_p[t]`, the Frobenius sequence `0 → α_p → 𝔾_a → 𝔾_a → 0` gives `H^1(T, α_p) = 𝔽_p[t]/𝔽_p[t^p]`, with the torsor `x^p = t` nonzero, while étale `T`-algebras are reduced, so `α_p` vanishes on the étale site of `T` and `RΓ_ét(T, α_p) = 0`.
+- For the zero ring `T = 0` the empty family is a covering, so `RΓ_fppf(0,G) = RΓ_ét(0,G) = 0`.
+
+### 6.36 The Bégueri resolution of a finite locally free group
+
+Let `B` be a ring and `G` a commutative finite locally free `B`-group, an object of `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat` over `B`, with Cartier dual `G^*` (`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDual`) and coordinate Hopf algebra `O(G^*)`, finite projective over `B`. Write `χψ` for the group law of `G^*` and `e` for its unit, and for a `B`-algebra `T` read elements of `O(G^*) ⊗_B T`, resp. `O(G^*) ⊗_B O(G^*) ⊗_B T`, as functions of one, resp. two, points of `G^*_T`.
+
+- `H = Res_(G^*/B)𝔾_m` has coordinate `B`-algebra `TauCeti.Algebra.WeilRestriction B O(G^*) O(G^*)[X,X⁻¹]`; its points over `T` are the units of `O(G^*) ⊗_B T` (`TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints`), with multiplication of units as group law.
+- `Q` is the affine `B`-group of symmetric 2-cocycles of `G^*` with values in `𝔾_m`: `Q(T)` is the group of units `c` of `O(G^*) ⊗_B O(G^*) ⊗_B T` with `c(χ,ψ) = c(ψ,χ)` and `c(χ,ψ)c(χψ,ω) = c(χ,ψω)c(ψ,ω)`, a closed subgroup of `Res_(G^*×_B G^*/B)𝔾_m`.
+- `ι : G → H` sends a point `g` to the unit `χ ↦ χ(g)`, the character of `G^*_T` given by evaluation at `g`, and `d : H → Q` is the coboundary `d(f)(χ,ψ) = f(χ)f(ψ)/f(χψ)`.
+
+Prove *cartierBidual_evaluation*: for every `B`-algebra `T`, the `T`-points of the Cartier bidual `(G^*)^*` are the characters `G^*_T → 𝔾_m`, that is, the group-like units of `O(G^*) ⊗_B T`, and on `T`-points the double-dual isomorphism `G ≅ (G^*)^*` of `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualDualNatIso` sends `g` to the character `χ ↦ χ(g)`, naturally in `T` and in `G`; thus `ι` is a bijection from `G(T)` onto the characters of `G^*_T`.
+
+Prove: `ι` and `d` are homomorphisms of affine commutative `B`-groups, natural in `G`, a homomorphism `G → G′` acting through pullback of functions along `G′^* → G^*`, and compatible with every base change `B → B′`, through `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeNatIso` and `TauCeti.Algebra.WeilRestriction.baseChangeAlgEquiv`; `ι` identifies `G` with the kernel of `d`; `d` is faithfully flat and of finite presentation, so that `0 → G → H → Q → 0` is an exact sequence of fppf sheaves on `B`-algebras; and `H` and `Q` are smooth affine commutative `B`-groups, for `H` by `TauCeti.Algebra.WeilRestriction.instSmooth` and `LaurentPolynomial.instSmooth`. That `d` is faithfully flat and of finite presentation and that `Q` is smooth are the source's and are not derived in this section; the exactness of the sequence of fppf sheaves is derived in the proof route below. (BG80, Proposition 2.2.1 and its proof, pp.25–27.)
+
+*Needs:* SchemeAndStackFoundations §2.25; Tau Ceti `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`, `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDual`, `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualDualNatIso`, `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeNatIso`, `TauCeti.Algebra.WeilRestriction`, `TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints`, `TauCeti.Algebra.WeilRestriction.baseChangeAlgEquiv`, `TauCeti.Algebra.WeilRestriction.instSmooth`, `LaurentPolynomial.instSmooth`.
+
+**Checks.**
+
+- For `G = μ_n` with `n ≥ 1`, `G^* = ℤ/n` is constant, `O(G^*) = B^(ℤ/n)` and `H = 𝔾_m^n`, with `ι(ζ) = (ζ^i)_(i∈ℤ/n)`. A unit `f` with `d(f) = 1` satisfies `f(i+j) = f(i)f(j)`, so `f(0) = 1`, `f(i) = f(1)^i` and `f(1)^n = f(0) = 1`: the kernel of `d` is `μ_n`. For `n > 1` over a nonzero base `B`, the diagonal `ζ ↦ (ζ,…,ζ)` differs from `ι` as a morphism of group schemes.
+- For the trivial group, `G^* = 0`, `H = 𝔾_m`, every unit is a symmetric 2-cocycle of the trivial group, so `Q = 𝔾_m`, and `d(f) = f·f/f = f` is the identity, with kernel `0`.
+- The cocycle identity at `χ = e` gives `c(e,ψ) = c(e,e)` for every `ψ`, and `d(f)(e,e) = f(e)`. Normalising `Q` by `c(e,e) = 1` without normalising `H` would leave `d` without values in `Q`: over `𝔽_5` the constant unit `f = 2` has `d(f) = 2 ≠ 1`, and the opposite convention `f(χψ)/(f(χ)f(ψ))` would give `3`.
+- For `G = μ_p` over `𝔽_p`, `G` is not smooth, while `H = 𝔾_m^p` is smooth of relative dimension `p`; so is `Q`, since `d` is faithfully flat with finite kernel.
+
+**Proof route.** A point `f` of `H` over `T` lies in the kernel of `d` exactly when `f(χψ) = f(χ)f(ψ)`, that is, when `f` is a group-like unit of the Hopf algebra `O(G^*) ⊗_B T`, a character `G^*_T → 𝔾_m`; Cartier biduality identifies these characters with `G(T)`, compatibly with `ι`. A point `c` of `Q` over `T` defines the commutative extension `E_c = 𝔾_m × G^*_T` of `G^*_T` by `𝔾_m`, with group law `(x,χ)(y,ψ) = (xy·c(χ,ψ), χψ)`, associative by the cocycle identity, commutative by symmetry, with unit `(c(e,e)^(−1), e)`. By SchemeAndStackFoundations §2.25 it splits over each member `T_i` of an fppf covering of `T`, and a section `χ ↦ (s(χ), χ)` is a homomorphism exactly when `c = d(s^(−1))` over `T_i`. Hence `d` is surjective fppf-locally, and `0 → G → H → Q → 0` is exact as a sequence of fppf sheaves.
+
+### 6.37 The deformation fibre sequence of flat cohomology
+
+Let `B` be a discrete ring, `G` an affine commutative `B`-group that is smooth or finite locally free, with unit section `e`, and `e^*L_(G/B) = L_(O(G)/B) ⊗^L_(O(G),e) B ∈ D(B)` its co-Lie complex, with `L_(O(G)/B)` the cotangent complex of DerivedModuleAlgebra §0.4. Let `T` be an animated `B`-algebra, `M` a connective `T`-module and `T′ → T` a square-zero extension of animated `B`-algebras by `M`, that is `T′ = T ×_(T⊕M[1]) T`, formed from the zero section and a `B`-derivation `T → T ⊕ M[1]` (EnhancedDerivedSheaves §E5:cotangent-export.1). Prove that there is a fibre sequence in `D(ℤ)`
+
+```text
+RΓ_fppf(T′,G) → RΓ_fppf(T,G) → RHom_B(e^*L_(G/B), M[1]),
+```
+
+with `M` regarded as a `B`-module and the first map induced by `T′ → T`, functorial in the square-zero extension and in `G`; thus the fibre of the reduction map `RΓ_fppf(T′,G) → RΓ_fppf(T,G)` is `RHom_B(e^*L_(G/B), M)`. The cohomology is that of §6.35. The statement is that of the source and is not derived in this section; the proof routes of §6.0 use it. (CS, Theorem 5.2.8, pp.56–57.)
+
+*Needs:* §6.35; §6.36; DerivedModuleAlgebra §0.4; EnhancedDerivedSheaves §E5:cotangent-export.1.
+
+**Checks.**
+
+- For `G = 𝔾_m`, `e^*L_(G/B) = B` in degree 0, so the fibre of reduction is `M`. For discrete `T` and the trivial extension `T′ = T ⊕ M` with discrete `M`, this is `ker(T′^× → T^×) = 1 + M ≅ (M, +)` in degree 0, with no shift, and `Pic(T′) → Pic(T)` is bijective.
+- For `G = μ_p` over `𝔽_p`, the presentation `𝔽_p[x]/(x^p − 1)` with `d(x^p − 1) = 0` gives `e^*L_(G/B) ≃ 𝔽_p[1] ⊕ 𝔽_p`. For the trivial extension `𝔽_p ⊕ 𝔽_p[1] → 𝔽_p` the sequence splits, and `H^0(𝔽_p ⊕ 𝔽_p[1], μ_p) = Ext^1_(𝔽_p)(e^*L_(G/B), 𝔽_p) = 𝔽_p`, although `μ_p(𝔽_p) = 0`: the degree `−1` term of the co-Lie complex of a group that is not smooth contributes.
+- For the identity of `T`, the extension by `M = 0`, the third term vanishes and the first map is the identity.
+
+### 6.38 π₀ of a derived principal completion
+
+Let `T` be an animated ring, `a ∈ π₀T`, and `T/^La^n = T ⊗^L_(ℤ[x]) ℤ[x]/(x^n)` along `x ↦ a`, so that `π₀(T/^La^n) = π₀T/a^nπ₀T`. The tower of animated rings `T/^La^n` has a limit `T^∧_a`, whose underlying object of `D(ℤ)` is the derived limit `Rlim_n T/^La^n`, the derived `a`-adic completion of `T`. Prove: the map `π₀(T^∧_a) → lim_n π₀T/a^nπ₀T` is surjective, its kernel is `lim¹_n π_1(T/^La^n)`, and this kernel is an ideal of square zero of the ring `π₀(T^∧_a)`. Thus `π₀(T^∧_a)` is a square-zero extension of the classical `a`-adic completion of `π₀T`. (CS, Lemma 5.3.4, pp.58–59.)
+
+*Needs:* DerivedModuleAlgebra §§1.1, 1.4, 1.6; EnhancedDerivedSheaves §E2:towers.1; EnhancedDerivedSheaves §§E5:animation.1 and E5:animation.4; Tau Ceti `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`.
+
+**Checks.**
+
+- For `T = ℤ` and `a = p` the tower is `ℤ/p^n`, every `π_1` vanishes, and `π₀(T^∧_p) = ℤ_p`.
+- For discrete `T` whose `a`-power torsion is killed by `a^N`, `π_1(T/^La^n)` is the `a^n`-torsion `T[a^n]`, with transition maps multiplication by `a`; any `N` successive transitions vanish, so `lim¹ = 0` and `π₀(T^∧_a)` is the classical completion.
+- For a unit `a`, every `T/^La^n` is zero and both sides vanish.
+
+**Proof route.** Regard `T` as an animated `ℤ[x]`-algebra through `x ↦ a`. DerivedModuleAlgebra §1.6, for the ring `ℤ[x]` and the ideal `(x)`, gives its algebra completion, whose underlying module is the derived `x`-completion, the derived limit of the Koszul tower `T/^La^n` (DerivedModuleAlgebra §1.4). Since `π₀` preserves pushouts, `π₀(T/^La^n) = π₀T/a^nπ₀T`, and these transition maps are surjective. The Milnor sequence of the tower (EnhancedDerivedSheaves §E2:towers.1, *derivedTowerLimit*; on strict models with surjective transitions, the Tau Ceti declarations above) is `0 → lim¹_n π_1(T/^La^n) → π₀(T^∧_a) → lim_n π₀T/a^nπ₀T → 0`. For the product, apply *derivedLimitFiltration* of EnhancedDerivedSheaves §E2:towers.1 with `I = ℕ`, so `d = 1`, to the tower of commutative algebra objects of `D(ℤ)` underlying `T/^La^n` (EnhancedDerivedSheaves §E5:animation.4, *animatedToCAlg*) and to `z = ℤ` with its diagonal `ℤ ≅ ℤ ⊗ ℤ`: the kernel is the first filtration ideal `F¹` of `π₀(T^∧_a)`, and `(F¹)² = 0`.
+
+### 6.39 Ind-étale covers splitting the faithfully flat étale algebras of all quotients
+
+For every ring `B` there is a `B`-algebra `B̃` that is a filtered colimit of faithfully flat étale `B`-algebras such that, for every ideal `J ⊂ B̃`, `J = 0` included, every faithfully flat étale `B̃/J`-algebra `E` has a section, a `B̃/J`-algebra map `E → B̃/J`. In particular `B̃` is ind-étale (`TauCeti.Algebra.IndEtale`) and faithfully flat over `B`. The statement is that of the sources and is not derived in this section. (CS, Lemma 5.3.1 and Remark 5.3.2, p.58; Stacks [Tag 04D1](https://stacks.math.columbia.edu/tag/04D1), Lemma 10.143.10.)
+
+*Needs:* Mathlib `Algebra.Etale`, `Module.FaithfullyFlat`; Tau Ceti `TauCeti.Algebra.IndEtale`.
+
+**Checks.**
+
+- For `B = ℚ`, `B̃[x]/(x² − 2)` is free of rank two and étale over `B̃`, its discriminant `8` being a unit, so it has a section and `2` is a square in `B̃`; thus `B̃ = ℚ` is impossible.
+- Faithful flatness of `E` cannot be dropped: for `B̃/J ≠ 0` the zero algebra, the localization at `0`, is étale but has no algebra map to `B̃/J`.
+- For `J = B̃` the quotient is the zero ring, whose only faithfully flat étale algebra is `0`, with its identity section.
+
 ### Examples
 
 For a perfectoid ring, Artin–Schreier–Witt fixed points recover constant `Z/p^n` coefficients; localization at `t=0` gives the zero ring and zero complex. For a perfectoid ring `R`, weight-zero syntomic cohomology is `RΓ_ét(Spec R,Z_p)`; it is `Z_p` in degree zero for `R=O_C` with `C` algebraically closed. At `R=F_p` its `H⁰` and `H¹` are both `Z_p`, and at `R=O_C×O_C` its `H⁰` is `Z_p²`. Negative weights vanish, and weight one is completed `G_m` cohomology shifted by `[−1]`. For a characteristic-p scheme the p-inverted generic fibre is empty, but weight-zero syntomic cohomology is nonzero on a connected scheme. Thus syntomic cohomology cannot be all-degree generic-fibre étale cohomology. The nearby-cycle assertion uses its degree truncation and the correct twist.
@@ -672,7 +781,7 @@ For a perfectoid ring, Artin–Schreier–Witt fixed points recover constant `Z/
 
 ### Dependencies
 
-Layers 0, 1, 2, 3, 4, 5; AInfCohomology Layer AI.1, AInfCohomology §§AI.1.1–AI.1.2, AInfCohomology §§AI.1.1–AI.1.2, AInfCohomology §AI.1.2, AInfCohomology §§AI.3.1–AI.3.3, AInfCohomology §§AI.4.1–AI.4.4, ClassicalAdicEtaleCohomology §§1.1–1.4, ClassicalAdicEtaleCohomology §§4.1–4.5, SchemeAndStackFoundations §0.14, §2.15; ClassicalAdicEtaleCohomology §2.1, DerivedDeRhamCohomology §§PD.6–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedDeRhamCohomology §§PD.4–PD.5, CrystallineCohomology §§CR.4.1–CR.4.8, CR.DDR.4.5, CR.DDR.5.18–CR.DDR.5.22, CrystallineCohomology §CR.4.1, CrystallineCohomology §§CR.4.1, CR.4.5, CrystallineCohomology §CR.4.2, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, DerivedDeRhamCohomology §4.2; CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E3, EnhancedDerivedSheaves §E5:abstract.4, EnhancedDerivedSheaves §§E5:animation.1 and E5:animation.4, PerfectoidSpaces P1.16–P1.18, P1.24–P1.25, PerfectoidSpaces P4.15.4, PerfectoidSpaces P4.15.5, PerfectoidSpaces P3, SchemeAndStackFoundations §§2.1–2.6. Exact inputs are given in the supplier contracts; internal construction dependencies are linked above.
+Layers 0, 1, 2, 3, 4, 5; AInfCohomology Layer AI.1, AInfCohomology §§AI.1.1–AI.1.2, AInfCohomology §§AI.1.1–AI.1.2, AInfCohomology §AI.1.2, AInfCohomology §§AI.3.1–AI.3.3, AInfCohomology §§AI.4.1–AI.4.4, ClassicalAdicEtaleCohomology §§1.1–1.4, ClassicalAdicEtaleCohomology §§4.1–4.5, SchemeAndStackFoundations §0.14, §2.15; ClassicalAdicEtaleCohomology §2.1, DerivedDeRhamCohomology §§PD.6–PD.7; CrystallineCohomology §§CR.DDR.5.20–CR.DDR.5.21, DerivedDeRhamCohomology §§PD.4–PD.5, CrystallineCohomology §§CR.4.1–CR.4.8, CR.DDR.4.5, CR.DDR.5.18–CR.DDR.5.22, CrystallineCohomology §CR.4.1, CrystallineCohomology §§CR.4.1, CR.4.5, CrystallineCohomology §CR.4.2, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, DerivedDeRhamCohomology §4.2; CrystallineCohomology §§CR.DDR.4.1, CR.DDR.4.3–CR.DDR.4.4, CR.DDR.5.8–CR.DDR.5.10, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E3, EnhancedDerivedSheaves §E5:abstract.4, EnhancedDerivedSheaves §§E5:animation.1 and E5:animation.4, PerfectoidSpaces P1.16–P1.18, P1.24–P1.25, PerfectoidSpaces P4.15.4, PerfectoidSpaces P4.15.5, PerfectoidSpaces P3, SchemeAndStackFoundations §§2.1–2.6. Exact inputs are given in the supplier contracts; internal construction dependencies are linked above. §§6.35–6.38 also use EnhancedDerivedSheaves §E2:towers.1, EnhancedDerivedSheaves §E5:cotangent-export.1, SchemeAndStackFoundations §2.9a and SchemeAndStackFoundations §2.25.
 
 ## Layer 7: Prismatic F-crystals and crystalline lattices
 
@@ -1401,6 +1510,8 @@ PrismaticCohomologyPartIV uses the étale, syntomic and crystal descent theory. 
 
 VectorBundlesAndIsocrystals extends the curve package of PhiGammaModulesAndIwasawaCohomology §1.0c to general coefficient fields and relative bases. At `E=ℚ_p, F=C^♭` it uses §7.0's aliases `FilteredBundle.schemeCurve`, `analyticEquivalence`, `robbaEquivalence` and `untiltCompletion` for the Proj curve, its coherent and bundle comparisons and its untilt completion, together with §7.0's regularity, completed-local-ring and torsion-extension statements. The filtered modification and `FilteredBundle.prismaticIdentification` remain Part III targets; their construction is not a prerequisite for the aliases.
 
+SchemeAndStackFoundationsPartII uses §6.34 in §§1.4, 3.1 and 3.2, §6.35 in §2.0, §6.36 in §§1.2 and 1.5, §6.37 in §§1.3, 1.5 and 3.2, §6.38 in §§1.1, 1.3, 1.4 and 1.5, and §6.39 in §1.5.
+
 ## Scope and ownership
 
 The four roadmaps form the chain PrismaticCohomology (Layers 0–2) → PrismaticCohomologyPartII (Layers 3–5) → PrismaticCohomologyPartIII (Layers 6–7) → PrismaticCohomologyPartIV (Layer 8). Layer and section labels agree across the four parts. PerfectoidQuotients → AInfCohomology precede this chain; PadicHodgeTheory consumes it.
@@ -1457,6 +1568,8 @@ A supplier row specifies the interface used, under the hypotheses shown. Its the
 | DiamondsAndVStacks Layer D0 | 7 | Ordinary prestacks, groupoid stacks, torsors and their descent. Space-valued formal stacks/QCoh require the explicit local targets; the schematic Fargues–Fontaine curve is PhiGammaModulesAndIwasawaCohomology §1.0c. |
 | AInfCohomology §§AI.7.1–AI.7.3 | 7 | Cyclotomic THH, `TC^−`, TP and the absolute trace sheaf with perfectoid coefficients, crystalline and `AΩ` comparisons; relative coefficients with fixed monic `E`, Frobenius unit `α` and its basis-change law (AI.7.2); the trace-defined `CohomologicalBK.twistedTrace` and `CohomologicalBK.traceDescent` (AI.7.3); the flat coefficient extension `CohomologicalBK.flatCoefficientExtension` (AI.7.1). Absolute and relative trace–prismatic identification, TC, rational cyclic square and its graded comparison are local §7.0 targets. |
 | PerfectoidSpaces §§P1.16–P1.18, P4.15.2–P4.15.5; PerfectoidQuotients §§0.0, 0.4 | 6–7 | Integral perfectoid rings, `A_inf`, `θ`, primitive kernels, initial and perfected prisms, semiperfectoid universal quotient, André covers and surjectivity are the same inputs as PrismaticCohomology Scope; complete étale δ-extension and perfectoid Tor-independence come from PerfectoidQuotients. PerfectoidQuotients §0.4 supplies `perfectoid_torsion_free_quotient`, its ordinary completeness and its tilt/localization transport. These interfaces precede the prismatic layers. |
+| EnhancedDerivedSheaves §E2:towers.1, §E5:cotangent-export.1 | 6 | Derived limits of towers with their Milnor sequence and the multiplicative derived-limit filtration (*derivedTowerLimit*, *derivedLimitFiltration*), for §6.38; trivial square-zero extensions of animated rings by connective modules and the derivations into them (*squareZeroExtension*, *derivedDerivations*), for §6.37. |
+| SchemeAndStackFoundations §2.9a, §2.25 | 6 | Fppf cohomology on the big fppf site of schemes, with which §6.35 compares the flat cohomology of a discrete algebra; fppf-local splitting of extensions of a commutative finite locally free group by `𝔾_m` (*extGm_locallySplit*), which makes the coboundary of §6.36 locally surjective. |
 
 ### Existing library interface
 
@@ -1526,5 +1639,7 @@ For a ring map `g`: `R → S`, restrict the scalar action on an S-module `N` alo
 - **CS**: Kęstutis Česnavičius and Peter Scholze. [Purity for flat cohomology](https://arxiv.org/pdf/1912.10932v3). Theorem 5.3.5, pp.59–61, and Lemma 5.4.2, pp.63–66. Its §4.1.1 (pp.35–38) records the classification of finite locally free group schemes over perfect bases by Dieudonné modules due to Berthelot (Ann. Sci. École Norm. Sup. 13, 1980), Gabber (unpublished) and Lau (J. Amer. Math. Soc. 26, 2013).
 
 - **Stacks**: The Stacks project authors, *The Stacks project*. [Tag 03SH](https://stacks.math.columbia.edu/tag/03SH), the method of the trace for étale sheaves along a finite étale cover of degree prime to the torsion order; [Tag 040N](https://stacks.math.columbia.edu/tag/040N), the Kummer sequence `0 → μ_n → G_m → G_m → 0` on the fppf and syntomic sites; [Tag 0BP2](https://stacks.math.columbia.edu/tag/0BP2), Beauville–Laszlo glueing: for a glueing pair `(R → R′, f)`, glueable `R`-modules are equivalent to glueing data on `R_f` and `R′`; [Tag 0BP6](https://stacks.math.columbia.edu/tag/0BP6), an `R`-module is finite projective if and only if its base changes to `R_f` and `R′` are; [Tag 07KX](https://stacks.math.columbia.edu/tag/07KX), the distinguished triangle `R lim K → ∏ K_n → ∏ K_n → R lim K[1]` giving the Milnor sequence; [Tag 0D4B](https://stacks.math.columbia.edu/tag/0D4B), effectivity of finite projective modules along an inverse system of rings with surjective transition maps and locally nilpotent kernels, as used for adic completion.
+
+- **BG80**. Lucile Bégueri, *Dualité sur un corps local à corps résiduel algébriquement clos*. Mémoires de la SMF, nouvelle série 4 (1980). [Source](https://www.numdam.org/item/MSMF_1980_2_4__1_0.pdf). Locations used: §§2.1–2.2, pp.22–27.
 
 The library interfaces use Mathlib commit `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti commit `2fd255d997f47c0b5d834ee416c7015d55444ce5`. Code declarations, rather than page numbers, locate these algebraic interfaces.
