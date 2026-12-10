@@ -142,7 +142,7 @@ Under the Eisenstein converse condition and the Heegner conditions, suppose cora
 
 E/ℚ is a Weierstrass curve with IsElliptic, conductor N; p is prime, p>2 and p∤N; ι:E→E′ is a rational cyclic isogeny of degree p. Its actual kernel character φ:G_ℚ→𝔽_pˣ satisfies φ|G_p∉{1,ω}, with ω the mod-p cyclotomic character. The residual quotient character is ψ=ωφ⁻¹. K/ℚ is imaginary quadratic with odd fundamental discriminant D<−4, every prime dividing N splits in K, and p splits as v v̄. No class-number restriction is imposed. Use the exact ordinary local conditions and contragredient action in CGLS §3.4, not the torsion Greenberg dual X_E. Corank Sel_(p∞)(E/K)=1.
 
-A proof route imports EulerSystemsAndKolyvaginSystems §8.31’s discrete augmentation control and corank-one consequence. The local dictionary gives good ordinarity and E(ℚ_p)[p]=0; splitting at p gives E(K)[p]=0, so every hypothesis of that control theorem is satisfied. Dualize and tensor ℚ_p to obtain the one-dimensional coinvariant quotient. Localize the supplied pseudo-isomorphism at P₀: pseudo-null errors disappear and Λ_P₀ is a DVR. A nonzero finite-length torsion summand has a nonzero residue quotient, whereas the free rank-one summand already accounts for the entire one-dimensional quotient. For compact specialization, use gap:cgls-ordinary-control of SelmerIwasawaCohomology §§3.9–3.11: the rationalized coefficient exact sequence and saturation of the ordinary local conditions identify the kernel with (γ−1)S[1/p]. The local-image and derived-control H²/Tor terms can contribute to the cokernel and are retained; no surjectivity is claimed.
+A proof route imports EulerSystemsAndKolyvaginSystems §8.31’s discrete augmentation control and corank-one consequence. The local dictionary gives good ordinarity and E(ℚ_p)[p]=0; splitting at p gives E(K)[p]=0, so every hypothesis of that control theorem is satisfied. Dualize and tensor ℚ_p to obtain the one-dimensional coinvariant quotient. Localize the supplied pseudo-isomorphism at P₀: pseudo-null errors disappear and Λ_P₀ is a DVR. A nonzero finite-length torsion summand has a nonzero residue quotient, whereas the free rank-one summand already accounts for the entire one-dimensional quotient. For compact specialization, T≅T_pE⊗Λ and multiplication by γ−1 gives the coefficient sequence 0→T→T→T_pE→0, whose cohomology sequence (SelmerIwasawaCohomology §§3.2–3.3, for Γ≅ℤ_p) makes (γ−1)H¹(K,T) the kernel of H¹(K,T)→H¹(K,T_pE). The ordinary condition is saturated: at w|p, H¹(K_w,T)/H¹_FΛ(K_w,T) embeds in H¹(K_w,T_w⁻⊗Λ), where T_w⁻=T_pE/Fil⁺_w(T_pE) is unramified with Frobenius acting by α, and α≠1 since 1−a_p+p=#Ẽ(𝔽_p)≠0; the same sequence for T_w⁻⊗Λ makes the (γ−1)-torsion of H¹(K_w,T_w⁻⊗Λ) the image of H⁰(K_w,T_w⁻)=0. Hence S∩(γ−1)H¹(K,T)=(γ−1)S, so S/P₀S injects into the Selmer group of T_pE that is ordinary at the places above p and relaxed at those above N. After inverting p that group is H¹_f(K,V_pE). At w|N, H¹_f(K_w,V_pE)=0 (SelmerIwasawaCohomology §4.26), and since the Weil pairing identifies V_pE with its Tate dual, SelmerIwasawaCohomology §2.16 makes this zero subspace its own orthogonal complement, so H¹(K_w,V_pE)=0. At w|p, α≠1 is the nonexceptional good ordinary case in which SelmerIwasawaCohomology §4.12 identifies the ordinary and finite conditions. The local-image and derived-control H²/Tor terms of SelmerIwasawaCohomology §§3.9–3.11 can contribute to the cokernel and are retained; no surjectivity is claimed.
 
 **Checks.**
 
@@ -153,7 +153,7 @@ A proof route imports EulerSystemsAndKolyvaginSystems §8.31’s discrete augmen
 
 (CGLS §3.4, Corollary 3.4.2 and proof, p. 566; Theorem 5.2.1 proof, p. 574; CGLS lines 1767 and 1847.)
 
-*Needs:* §1.2 for the selected-field application; EulerSystemsAndKolyvaginSystems §8.31 augmentation control and its corank-one consequence; SelmerIwasawaCohomology §§3.9–3.11 and gap:cgls-ordinary-control; HeegnerPointEulerSystems §§8.31, 8.34; PadicMeasuresIwasawaAlgebras Layer 4.
+*Needs:* §1.2 for the selected-field application; EulerSystemsAndKolyvaginSystems §8.31 augmentation control and its corank-one consequence; SelmerIwasawaCohomology §§2.16, 3.2–3.3, 3.9–3.11, 4.12, 4.26; HeegnerPointEulerSystems §§8.31, 8.34; PadicMeasuresIwasawaAlgebras Layer 4.
 
 ### 2.2 The bottom Heegner class and its normalization
 
@@ -197,7 +197,7 @@ In R=ℚ₃⟦T⟧, X=R has coinvariant dimension 1 and torsion length 0, wherea
 
 ### Dependencies
 
-Layers 0–1; EulerSystemsAndKolyvaginSystems §8.31 augmentation control; SelmerIwasawaCohomology §§3.9–3.11; HeegnerPointEulerSystems §§8.6–8.6a, 8.24, 8.31, 8.34, 8b.2, 8b.10; PadicMeasuresIwasawaAlgebras Layer 4; GrossZagierAndArithmeticHeights §§0.1, 8.3, 8.14, 8.18, 8.19; EllipticCurveModularity R29.6 “Quadratic base change factorization”; native height finiteness.
+Layers 0–1; EulerSystemsAndKolyvaginSystems §8.31 augmentation control; SelmerIwasawaCohomology §§2.16, 3.2–3.3, 3.9–3.11, 4.12, 4.26; HeegnerPointEulerSystems §§8.6–8.6a, 8.24, 8.31, 8.34, 8b.2, 8b.10; PadicMeasuresIwasawaAlgebras Layer 4; GrossZagierAndArithmeticHeights §§0.1, 8.3, 8.14, 8.18, 8.19; EllipticCurveModularity R29.6 “Quadratic base change factorization”; native height finiteness.
 
 ## Layer 3: The Eisenstein-prime converses
 
@@ -471,7 +471,7 @@ The curve y²+xy+3y=x³ has a rational cyclic three-isogeny and no quadratic twi
 
 The forward direction from which this roadmap starts is supplied by named owners: ArithmeticStatisticsPartVI's supporting targets “Heegner logarithm and low rank” and “Elliptic p-parity” give the forward low-analytic-rank theorem and the elliptic root-number parity, and HeegnerPointEulerSystems §§8b.2 and 8b.10 give the anticyclotomic Iwasawa equalities at Eisenstein primes. There is no separate RankZeroOneBSD roadmap: the base direction, the forward Gross–Zagier–Kolyvagin theory, is owned by the suppliers just named, and this roadmap is complete in itself. The new implication here starts from Selmer corank. Ownership of the imported inputs is specified by the supplier sections below. The CM newform and elliptic converses belong to CMRankZeroConverse Layers 0–6, and the irreducible-residual localization criteria belong to RankOneConverse Layers 0–6. Their hypotheses are not imposed on this branch. RankOneConverse §4.1 “General quadratic nonvanishing with local prescriptions”, which has no residual hypothesis, owns the existence of infinitely many quadratic twists of a trivial-nebentypus newform with prescribed split primes and analytic rank zero, and of infinitely many with analytic rank one; §1.1 imports it.
 
-The fixed-isogeny hypothesis predicate, complementary-field assembly, combination of discrete augmentation control with compact specialization, traced Heegner comparison, two converses and admissible statistical conversion are owned here. EulerSystemsAndKolyvaginSystems §8.31 owns discrete augmentation control and its corank-one consequence; compact specialization uses the additional SelmerIwasawaCohomology contract below. The Howard unit-line and level-zero normalization comparison is imported from HeegnerPointEulerSystems §8.13. The traced comparison here differs from its §8.32: it is an exact identity at the trivial character after the full Hilbert-class-field trace, rather than a finite-coefficient congruence for near-trivial characters.
+The fixed-isogeny hypothesis predicate, complementary-field assembly, combination of discrete augmentation control with compact specialization, traced Heegner comparison, two converses and admissible statistical conversion are owned here. EulerSystemsAndKolyvaginSystems §8.31 owns discrete augmentation control and its corank-one consequence; §2.1 derives compact specialization from the SelmerIwasawaCohomology sections named in the contract below. The Howard unit-line and level-zero normalization comparison is imported from HeegnerPointEulerSystems §8.13. The traced comparison here differs from its §8.32: it is an exact identity at the trivial character after the full Hilbert-class-field trace, rather than a finite-coefficient congruence for near-trivial characters.
 
 The generic isogeny, degree, Tate module, Weil pairing, quadratic twist, minimal model, height and finite generation constructions are already in the library at the modules named below. EllipticCurves Layers 2, 4, 5 and 7 retain their general Galois, local-reduction, twist and descent APIs. SelmerIwasawaCohomology §§2.9–2.12a, 3.9–3.11, 4.26 and 4.29 own the Selmer carriers, control machinery, Kummer comparisons and alternating Cassels–Tate pairing modulo divisible kernels. No second pairing or Selmer theory is constructed here.
 
@@ -485,7 +485,7 @@ The concrete nineteen-a3 equation is a worked specialization of native coefficie
 
 ## Exact supplier contracts
 
-The following contracts fix mathematical objects and their normalizations. A gap is an additional endpoint required from its named owner; it is not a substitute definition or an extra hypothesis on the final theorem.
+The following contracts fix mathematical objects and their normalizations.
 
 ### From Mathlib
 
@@ -523,7 +523,7 @@ Use §§2.9–2.12a for classical elliptic Selmer groups, their coefficient exac
 
 Use §§3.9–3.11 for the actual localization-image and derived specialization diagrams, retaining invariant, H² and Tor errors. They do not authorize dropping the compact cokernel.
 
-What SelmerIwasawaCohomology must provide (gap:cgls-ordinary-control): For the CGLS self-dual ordinary anticyclotomic Selmer groups with both residual local characters nontrivial, prove that compact specialization S[1/p]→H¹_f(K,V_pE) has kernel (γ−1)S[1/p], retaining the local-image, H² and Tor cokernel terms.
+For the compact specialization in Section 2.1 of this roadmap, use §§3.2–3.3's descent sequences for Γ≅ℤ_p, applied to multiplication by γ−1 on the global coefficients and on the local ordinary quotients; §4.12's agreement of the ordinary and finite conditions at p in the nonexceptional good ordinary case; and §4.26 with §2.16's local duality for the vanishing of H¹(K_w,V_pE) at the places w above N.
 
 ### From TauCetiRoadmap.EulerSystemsAndKolyvaginSystems
 
