@@ -14,7 +14,6 @@ The determinant uses the y-row last, so its leading cofactor is the Wronskian.
 These scalar-function targets need no new bundled vector-valued modular form.
 The bundled all-cusp weak-form derivative map in README 1.3 still requires the
 QSeriesPartitionsAndMockModularForms 8.1 carrier and its 8.4a expansion adapters.
-No claim of target elaboration or completed proofs accompanies this draft.
 -/
 
 noncomputable section
@@ -58,6 +57,7 @@ def cofactorMatrix {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ)
   fun i j => Fin.lastCases (serreIter k j.val y τ)
     (fun r : Fin s => serreIter k j.val (F r) τ) i
 
+/-- The last-row determinant operator, fixing the y-row convention. -/
 def cofactorOperator {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ)
     (y : ℍ → ℂ) : ℍ → ℂ :=
   fun τ => Matrix.det (cofactorMatrix k F y τ)
@@ -68,12 +68,14 @@ def cofactorCoeff {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ)
   fun τ => (-1 : ℂ) ^ (s + j.val) *
     Matrix.det (fun i t : Fin s => serreIter k (Fin.succAbove j t).val (F i) τ)
 
+/-- Algebraic Laplace-expansion control for the chosen last-row convention. -/
 theorem cofactorOperator_eq_sum {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ)
     (y : ℍ → ℂ) :
     cofactorOperator k F y =
       fun τ => ∑ j : Fin (s + 1), cofactorCoeff k F j τ * serreIter k j.val y τ := by
   sorry
 
+/-- Algebraic leading-sign control: the last cofactor is exactly the Wronskian. -/
 theorem cofactorCoeff_last {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ) :
     cofactorCoeff k F (Fin.last s) = wronskian k F := by
   sorry
@@ -81,6 +83,21 @@ theorem cofactorCoeff_last {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ) :
 /-- Algebraic duplicate-row annihilation, before any meromorphic division. -/
 theorem cofactorOperator_component {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ)
     (i : Fin s) : cofactorOperator k F (F i) = 0 := by
+  sorry
+
+/-- Transformation law of every unnormalized cofactor coefficient. The s
+retained derivative columns have total weight s(k+s+1)-2l. -/
+theorem cofactorCoeff_slash {s : ℕ} (k : ℤ) (Γ : Subgroup SL(2, ℤ))
+    (ρ : Γ →* GL (Fin s) ℂ) (F : Fin s → ℍ → ℂ)
+    (hF : ∀ i, MDifferentiable 𝓘(ℂ) 𝓘(ℂ, ℂ) (F i))
+    (hρ : ∀ (γ : Γ) i,
+      (F i) ∣[k] (γ : SL(2, ℤ)) =
+        fun τ => ∑ j, (ρ γ : Matrix (Fin s) (Fin s) ℂ) i j * F j τ)
+    (l : Fin (s + 1)) (γ : Γ) :
+    (cofactorCoeff k F l) ∣[(s : ℤ) * (k + (s : ℤ) + 1) - 2 * (l.val : ℤ)]
+      (γ : SL(2, ℤ)) =
+      fun τ => Matrix.det (ρ γ : Matrix (Fin s) (Fin s) ℂ) *
+        cofactorCoeff k F l τ := by
   sorry
 
 end TauCetiRoadmap.ModularCovariantDifferentialEquations

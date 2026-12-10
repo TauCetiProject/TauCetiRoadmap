@@ -138,6 +138,9 @@ for finite-principal-part preservation; no unitary conclusion is inferred.
 
 ### 2.1 Iterates with their exact weights
 
+The corresponding native acceptance definitions are `serreIter`.
+
+
 Define `∂_k^[0]F=F` and
 `∂_k^[j+1]F=∂_(k+2j)(∂_k^[j]F)`.
 Prove its weight is k+2j with the same representation, its coordinate and
@@ -176,6 +179,9 @@ assumption. Zero is handled without assuming a nonzero Wronskian of positive ran
 
 ### 3.1 Wronskian and multiplier
 
+The corresponding native acceptance definitions are `wronskian`.
+
+
 For s>0 and U-coordinates f₁,…,f_s, define the square matrix with rows indexed
 by component and columns j=0,…,s-1 by `C_i,j=∂_k^[j]f_i`. Put W=det C.
 Prove equality with the ordinary normalized-derivative Wronskian by §2.1's
@@ -200,6 +206,9 @@ and triangular determinants; scalar holomorphic identity and derivative-constanc
 principles.
 
 ### 3.2 Cofactor operator with a fixed sign
+
+The corresponding native acceptance definitions are `cofactorOperator`, `cofactorCoeff`.
+
 
 Append the row `(y,∂_k y,…,∂_k^[s]y)` **after** the s component rows.
 Define L_F y as this (s+1)-square determinant. Expansion in the last row gives
@@ -367,6 +376,16 @@ by their value at a regular point. A polynomial or convergent series with an
 added sufficiently high q-power shares a finite prefix but need not be a
 solution. A zero of W is excluded from the initial-point theorem.
 
+The unnormalized cofactor `cofactorCoeff k F l` transforms with weight
+`s(k+s+1)−2l` and multiplier detρ. The retained derivative columns are
+`{0,…,s}\{l}`, so their weights sum to
+`Σ_(j≠l)(k+2j)=s(k+s+1)−2l`. At l=s this is the Wronskian weight
+`s(k+s−1)`. `cofactorCoeff_slash` states this actual-function law with the
+same holomorphy and vector-slash hypotheses as `wronskian_slash`.
+The three expansion/leading/duplicate-row statements are determinant
+convention controls; they do not replace this transformation law or any
+holomorphic coefficient refinement.
+
 ## Ownership and dependency DAG
 
 | Supplier or ownership boundary | Contract / existing scope | Boundary |
@@ -392,18 +411,19 @@ principal-part existence or the specified global transformation laws.
 
 | Proposed interface | Exact specification |
 | --- | --- |
-| `covariantDerivative_intertwiner` | Constant intertwiner and holomorphic F → componentwise derivative commutes with it |
-| `covariantDerivative_weak_cusp` | Semisimple cusp expansion, strict integer width and finite principal part → stated b_j(n) and preserved lower bound |
-| `covariantIterate_weight` | j-th weight-changing iterate → weight k+2j, same restricted representation |
-| `wronskian_effective_weight` | Actual value span of positive dimension s → W of weight s(k+s-1), multiplier det(ρ restricted to U), W not identically zero |
-| `cofactor_annihilator` | Last-row convention → exact analytic annihilation and leading coefficient W |
-| `monic_coefficients_meromorphic` | W not identically zero → meromorphic b_l of scalar weight 2(s-l) |
-| `monic_coefficients_holomorphic` | Local divisibility at all W zeros and boundedness at all cusps → native scalar modular forms |
-| `regular_jet_solution_compare` | Exact equation and regular-point jets → local unique comparison through the ordinary supplier |
-| `mlde_cusp_indicial_leading` | Full-group exact monic operator with cusp-holomorphic coefficients and a nonzero leading shifted mode → I_L of its actual exponent is zero |
-| `mlde_secondOrder_frobenius_transport` | Exact q-coordinate conversion and the native scalar series/radius/recursion hypotheses → native slit-disc solution conclusions; no prescribed global representation law |
+| covariantDerivative intertwiner | Constant intertwiner and holomorphic F → componentwise derivative commutes with it |
+| covariantDerivative weak cusp | Semisimple cusp expansion, strict integer width and finite principal part → stated b_j(n) and preserved lower bound |
+| covariantIterate weight | j-th weight-changing iterate → weight k+2j, same restricted representation |
+| `wronskian_slash`, `wronskian_ne_zero` | Actual value span of positive dimension s → W of weight s(k+s-1), multiplier det(ρ restricted to U), W not identically zero |
+| `cofactorOperator_component`, `cofactorCoeff_last` | Last-row convention → exact analytic annihilation and leading coefficient W |
+| monic coefficients meromorphic | W not identically zero → meromorphic b_l of scalar weight 2(s-l) |
+| monic coefficients holomorphic | Local divisibility at all W zeros and boundedness at all cusps → native scalar modular forms |
+| regular jet solution compare | Exact equation and regular-point jets → local unique comparison through the ordinary supplier |
+| mlde cusp indicial leading | Full-group exact monic operator with cusp-holomorphic coefficients and a nonzero leading shifted mode → I_L of its actual exponent is zero |
+| mlde secondOrder frobenius transport | Exact q-coordinate conversion and the native scalar series/radius/recursion hypotheses → native slit-disc solution conclusions; no prescribed global representation law |
 
-These are proposed mathematical interface names. `Suggested.lean` fixes the native Wronskian and cofactor headline signatures with `sorry`; the other rows remain proposed adapters. The bundled weak-form derivative map still needs the supplier carrier and cusp expansion adapters.
+The code-font names are declared in Suggested.lean. The other labels are
+proposed mathematical interfaces. `Suggested.lean` fixes the native Wronskian and cofactor headline signatures with `sorry`; the other rows remain proposed adapters. The bundled weak-form derivative map still needs the supplier carrier and cusp expansion adapters.
 
 ## References
 
@@ -427,4 +447,5 @@ These are proposed mathematical interface names. `Suggested.lean` fixes the nati
   and the Tau Ceti
   [complex linear-system source](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/ODE/Complex/LinearSystem.lean).
 
-Scope and authorship: Jin-Cheng Guu (@jcguu95), the original Sol 6.1 roadmap campaign, and current Codex drafting/source review, with the credited public texts.
+Scope and authorship: Jin-Cheng Guu, Sol 6.1-assisted roadmap work and Codex
+drafting/source review, using the credited public texts.
