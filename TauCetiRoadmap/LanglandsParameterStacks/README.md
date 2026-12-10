@@ -711,12 +711,12 @@ Prove that every categorical Hecke datum for `Γ` over `Q` on a `ℤ_ℓ`-linear
 
 ### 2.16 Complete reducibility in characteristic zero
 
-Let `k` be a field of characteristic zero and `G` an affine algebraic group over `k` whose identity component `G⁰` is reductive; its component group is finite étale, so `G` is generalized reductive. For a closed subgroup `H ⊂ G`, prove that `H` is `G`-completely reducible in the sense of 2.3, every R-parabolic `P_λ` of a cocharacter `λ` of `G⁰` containing `H` being tested after extension to an algebraic closure, if and only if its identity component `H⁰` is reductive. This target rests on Lawrence–Sawin, Lemma 5.37, p. 56, and is not derived here.
+Let `k` be a field of characteristic zero and `G` an affine algebraic group over `k` whose identity component `G⁰` is reductive; its component group is finite étale, so `G` is generalized reductive. For a closed subgroup `H ⊂ G`, prove that `H` is `G`-completely reducible in the sense of 2.3, every R-parabolic `P_λ` of a cocharacter `λ` of `G⁰` containing `H` being tested after extension to an algebraic closure, if and only if its identity component `H⁰` is reductive. For connected `G` over an algebraically closed `k`, the "only if" direction is ArithmeticGaloisRepresentations §1.17, *Reductive identity components*; the "if" direction, disconnected `G` and fields that are not algebraically closed are what this target adds. This target rests on Lawrence–Sawin, Lemma 5.37, p. 56, and is not derived here.
 
 - With the characteristic-zero criterion of ReductiveGroups layer 6, `H` is `G`-completely reducible exactly when it is linearly reductive.
 - With 2.4, over an algebraically closed `k` a tuple in `G(k)ⁿ` has closed `G⁰(k)`-orbit exactly when the identity component of the Zariski closure of the subgroup it generates is reductive.
 
-*Needs:* 2.3; 2.4; ReductiveGroups layer 6.
+*Needs:* 2.3; 2.4; ArithmeticGaloisRepresentations §1.17, *Reductive identity components*; ReductiveGroups layer 6.
 
 **Checks.**
 
@@ -731,7 +731,7 @@ For `Ĥ = SL₂` and `Γ = ℤ` in characteristic zero the unipotent and the tri
 
 ### Dependencies
 
-Layer 0; Layer 1; SmoothRepresentationsOfLocalGroups SR.6.3; IntegralHeckeAndGaloisDeterminants §0.7; ArithmeticGaloisRepresentations §1.11, *Reductive quotients over fields and DVRs* and *Complete reducibility and closed tuples*; ReductiveGroupsPartII RG2.5; ReductiveGroups layers 6 and 7; SchemeAndStackFoundations layer 1; EnhancedDerivedSheaves E5.
+Layer 0; Layer 1; SmoothRepresentationsOfLocalGroups SR.6.3; IntegralHeckeAndGaloisDeterminants §0.7; ArithmeticGaloisRepresentations §1.11, *Reductive quotients over fields and DVRs* and *Complete reducibility and closed tuples*; ReductiveGroupsPartII RG2.5; ReductiveGroups layers 6 and 7; SchemeAndStackFoundations layer 1; EnhancedDerivedSheaves E5. 2.16 also cites ArithmeticGaloisRepresentations §1.17.
 
 ## Layer 3: pseudocharacters with prescribed projection and local continuity
 
@@ -1350,6 +1350,8 @@ For connected `G`, 3.2 uses these evaluation families and their universal ring. 
 | 2.2 | *Reductive quotients over fields and DVRs* | For connected reductive `G`, the integral affine field case and the integral affine flat finite-type excellent-DVR case: finite generation, the affine universal property, normality, closed-orbit fibres, separation of invariant closed subsets and flat base change |
 | 2.3 | *Complete reducibility and closed tuples* | `IsGCompletelyReducible`, `IsAbsolutelyGCompletelyReducible`, their conjugacy invariance and the `GL(V)` semisimplicity comparison, for connected reductive groups over fields |
 | 2.4 | *Complete reducibility and closed tuples* | Over algebraically closed fields in every characteristic, the connected closed-tuple criterion and minimal-parabolic/Levi semisimplification, including independence up to conjugacy and the cocharacter-limit description |
+
+2.16 also cites §1.17, *Reductive identity components*: for connected reductive `G` over an algebraically closed field of any characteristic, a `G`-completely reducible closed subgroup has reductive identity component.
 
 ### From TauCetiRoadmap.ClassFieldTheory, TauCetiRoadmap.LocalFieldsRamification and TauCetiRoadmap.DGAInfinity
 
