@@ -2202,6 +2202,87 @@ geometry, and LieGroups finite-dimensional analytic quotient/manifold theory. Ni
 adjoint orbit and SchubertGeometry's highest-line/flag comparison consume or compare with this
 earlier phase without becoming its prerequisites.
 
+**3A.8 Homogeneous spaces of smooth affine groups as orbits in projective space.** Let `k` be any
+field, `G` a smooth affine group scheme of finite type over `k` (geometrically reduced,
+Conventions), for instance `GLₙ`, and `H` a closed subgroup of `G`, cut out by a Hopf ideal of
+`O(G)` (Layer 3); `H` need not be reduced, and a closed immersion of group schemes `H → GLₙ`
+identifies `H` with such a subgroup of `GLₙ`. For a finite-dimensional representation `V` of `G`,
+let `G` act on `ℙ(V) = Proj Sym(V*)`, the projective space of lines of `V`, and on its `O(1)`, by
+the action and the `G`-linearization that 3A.6 constructs for the representation `V*`, with
+`V** = V`. By Chevalley's theorem, Tau Ceti's
+`TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`, there are such a `V`,
+an exterior power of a finite-dimensional subcomodule of `O(G)`, and a nonzero `m ∈ V` whose line
+has scheme-theoretic stabilizer `H`: for every `k`-algebra `A`, `H(A)` consists of the
+`g ∈ G(A)` with `g·(A·m) = A·m` in `A ⊗_k V`. Prove, for every such `V` and `m`:
+
+- the orbit map `G → ℙ(V)`, `g ↦ g·[m]`, is Tau Ceti's `TauCeti.Comodule.projectiveOrbitMap` at
+  `m`, and it factors as the surjection `TauCeti.SchemeAction.toOrbit` onto the orbit scheme
+  `O = TauCeti.SchemeAction.orbitScheme` followed by the immersion `TauCeti.SchemeAction.orbitι`;
+- `toOrbit` induces an isomorphism from the fppf homogeneous quotient `G/H`
+  (`CommHopfAlgCat.fppfHomogeneousQuotient`, Layer 3) onto the fppf sheaf of points of `O`, so
+  `G/H` is represented by a scheme of finite type over `k`, locally closed in `ℙ(V)`;
+- `orbitι` is `G`-equivariant for the left translation action on `G/H`
+  (`CommHopfAlgCat.representedQuotientModObj`), and the restriction of `O(1)` to `O`, with the
+  restricted `G`-linearization, is ample on `O`.
+
+So `G/H` is quasi-projective over `k`, with a `G`-equivariant immersion into the projective space of
+a finite-dimensional representation of `G` and a `G`-linearized ample `O(1)`; for `G = GLₙ` this
+is `GLₙ/H`. Over an algebraically closed field and for reduced `G`, the representability is Tau
+Ceti's `TauCeti.HopfIdeal.exists_fppfHomogeneousQuotient_iso_projectiveOrbitPoints`.
+
+*Route.* The coset criterion `TauCeti.HopfIdeal.coset_eq_iff_exists_units_matrixCoefficient`,
+applied to the stabilizer property, and the fibre theorem
+`TauCeti.Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient` show that two
+`A`-points of `G` have the same image in `ℙ(V)` exactly when they lie in one left coset of
+`H(A)`; as `orbitι` is a monomorphism, the same holds for `toOrbit`, which is therefore invariant
+under right multiplication by `H`. Since `G` is geometrically reduced, `toOrbit` is flat over every
+field (`TauCeti.SchemeAction.flat_toOrbit`); it is locally of finite presentation
+(`TauCeti.SchemeAction.locallyOfFinitePresentation_toOrbit`) and surjective, so every `A`-point of
+`O` lifts to `G` after a faithfully flat finitely presented extension of `A`. The recognition
+theorem `CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf` then identifies `G/H` with the sheaf
+of points of `O`, `toOrbit` becoming the quotient map. The two morphisms `G × O → ℙ(V)` that
+translate in `O` (by the action for which `toOrbit` is equivariant) and then include, and that
+include and then act, agree after precomposition with the fppf covering `G × G → G × O` given by
+`toOrbit` on the second factor, where both are `(g, g′) ↦ gg′·[m]`; so `orbitι` is equivariant and
+the linearization of `O(1)` restricts to `O`. `O(1)` is ample on `ℙ(V)`
+(`TauCeti.SymmetricAlgebra.isAmple_twistingSheaf`). The preimage under `orbitι` of an affine open
+of `ℙ(V)` is a quasi-compact locally closed subscheme of it, hence quasi-affine (Mathlib
+`AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion`), so the trivial class is relatively ample
+for `orbitι` (`LineBundleClass.isRelativelyAmple_one_iff`); then
+`LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow` makes `O(n)|_O` ample for
+large `n`, and `LineBundleClass.IsAmple.of_pow` gives ampleness of `O(1)|_O`.
+
+*Needs:* §3A.6; Layer 3; Tau Ceti
+`TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`,
+`TauCeti.HopfIdeal.coset_eq_iff_exists_units_matrixCoefficient`, `TauCeti.Comodule.projectiveOrbitMap`,
+`TauCeti.Comodule.projectiveOrbitMap_SpecMap_eq_iff_exists_units_matrixCoefficient`,
+`TauCeti.SchemeAction.orbitScheme`, `TauCeti.SchemeAction.orbitι`, `TauCeti.SchemeAction.toOrbit`,
+`TauCeti.SchemeAction.flat_toOrbit`, `TauCeti.SchemeAction.locallyOfFinitePresentation_toOrbit`,
+`CommHopfAlgCat.fppfHomogeneousQuotient`, `CommHopfAlgCat.fppfHomogeneousQuotientIsoPointsSheaf`,
+`CommHopfAlgCat.representedQuotientModObj`, `TauCeti.SymmetricAlgebra.isAmple_twistingSheaf`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyAmple_one_iff`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow`,
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_pow`; Mathlib
+`AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion`.
+
+**Checks.**
+- For `G = GL₂`, `V = k²` and `m = e₁`, `g·e₁ = (g₁₁, g₂₁)` lies in `A·e₁` exactly when `g₂₁ = 0`,
+  so the stabilizer is the upper-triangular Borel `B`; the orbit is all of `ℙ¹`, and `GL₂/B ≅ ℙ¹`
+  is closed in `ℙ(V)` with `O(1)` ample.
+- For `G = 𝔾_m = GL₁` acting on `V = k²` by `t·(x, y) = (x, ty)` and `m = (1, 1)`, the stabilizer
+  is trivial and the orbit is `ℙ¹ ∖ {[1 : 0], [0 : 1]}`: `𝔾_m/1 = 𝔾_m` is open and not closed in
+  `ℙ(V)`, so the immersion need not be closed.
+- In characteristic `p`, the action `t·(x, y) = (x, tᵖy)` with `m = (1, 1)` has scheme-theoretic
+  stabilizer the nonreduced `μ_p`, the same orbit, and `toOrbit` is `t ↦ tᵖ`, free of rank `p`:
+  `𝔾_m/μ_p ≅ 𝔾_m`, although the orbit map has zero differential (3A.7).
+- For `H = G`, `V = k` with the trivial action and `m = 1` give `ℙ(V) = Spec k = G/G`.
+- Over `ℝ`, let `GL₂` act on the binary quadratic forms `V = Sym²(ℝ²)*` by `(g·q)(v) = q(g⁻¹v)`
+  and take `m = x² + y²`. The stabilizer of its line is the similitude group of `m`, and the orbit
+  is the complement in `ℙ(V) = ℙ²` of the conic of degenerate forms. Its real points are the
+  nondegenerate real forms up to scalar, definite and indefinite, while `GL₂(ℝ)` moves `[m]` only
+  through the definite ones: the map `GL₂(ℝ)/H(ℝ) → (GL₂/H)(ℝ)` misses the class of `x² − y²`, as
+  for an fppf quotient over a field that is not algebraically closed.
+
 ### Examples
 
 **Checks.**
@@ -6703,6 +6784,9 @@ and CG.0.4 (the isogeny `𝔾_m × Sp₂g → GSp₂g` and the diagonal torus of
 characteristic zero) plan objects of §§9B.5–9B.7 or special cases of them and consume those
 sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be trivial, whereas
 §9B.7's `Spin(q₀)` is `μ₂`.
+
+QuasicoherentSheavesOnPrestacks §8.4 consumes 3A.8 for `GLₙ/H`, with its `GLₙ`-equivariant
+immersion into a projective space and the `GLₙ`-linearized ample `O(1)`.
 
 
 ## References
