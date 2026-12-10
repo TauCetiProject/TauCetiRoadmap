@@ -717,20 +717,24 @@ the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
    an isomorphism for all integers i,j; a ring isomorphism
    a:A(k,Γ₀)→π₀E; and an isomorphism from the base change a_*Γ to the
    formal group Spf E⁰(ℂP^∞) of E. Prove, for every height h≥1, the
-   Goerss–Hopkins–Miller theorem (Goerss Theorem 3.6), which this item
-   takes from that source and does not derive:
-   - every object (k,Γ₀) has an E∞ ring E(k,Γ₀) with a marking;
+   Goerss–Hopkins–Miller theorem:
+   - every object (k,Γ₀) has an E∞ ring E(k,Γ₀) with a marking (Goerss
+     Theorem 3.6);
    - (k,Γ₀)↦E(k,Γ₀) extends to a functor from FG_p to the ∞-category of
      E∞ rings, and E(i,f) induces on π₀ a local homomorphism lifting i
-     whose isomorphism of formal groups reduces to f;
+     whose isomorphism of formal groups reduces to f (Lurie, Elliptic
+     Cohomology II, Theorem 5.0.2 and Remarks 5.0.6–5.0.7);
    - for any two objects of the same height, sending an E∞ map
      E(k,Γ₀)→E(k′,Γ₀′) to its map of residue fields and the reduction of
      its isomorphism of formal groups is a homotopy equivalence from the
      space of E∞ maps to the discrete set of morphisms (k,Γ₀)→(k′,Γ₀′) in
-     FG_p;
+     FG_p (Lurie, Elliptic Cohomology II, Theorem 5.0.2(ii) and
+     Remark 5.0.6);
    - an E∞ ring with a marking for (k,Γ₀) receives an E∞ equivalence from
      E(k,Γ₀) compatible with the markings, and the space of such
-     equivalences is contractible.
+     equivalences is contractible (Goerss Theorem 3.6(1)).
+   Lurie writes a morphism of formal-group pairs with the inverse
+   isomorphism of formal groups, f⁻¹:Γ₀′→i^*Γ₀.
    Deduce the coherent semilinear action. Restricting the functor to the
    object (k,Γ₀) gives an action of 𝔾(k,Γ₀) on E(k,Γ₀) by E∞
    automorphisms, a functor from its classifying space, in which (σ,f)
@@ -1899,48 +1903,51 @@ E4's coefficients and coherent detections (Devalapurkar §§4–5).
      map.
 
 3. Construct the multiplicative Thom R-modules. Let R be an E∞ ring and
-   n≥1, let E_n be the ∞-operad of little n-cubes of
-   StableHomotopyKTheory §5.13, with space E_n(r) of r-ary operations,
-   and give BGL₁R the grouplike E_n structure underlying its E∞
-   structure. For a grouplike E_n space X, an E_n-monoidal ∞-groupoid
-   X^⊗→E_n^⊗, and an E_n map f:X→BGL₁R, item 1 makes L_f an E_n-monoidal
-   functor to Mod_R. Construct the E_n structure on Mf=colim_X L_f as
-   follows. For each arity r, the E_n operations on X and the monoidal
-   structure of L_f give coherent maps from the tensor product of its r
-   values to its value on the corresponding product in X, parametrized by
-   E_n(r)×X^r. Mod_R has small colimits and ⊗_R preserves them in each
-   variable, so taking these parametrized colimits gives
-   E_n(r)⊗(Mf)^(⊗_R r)→Mf. Prove that these maps are the operations of
-   one algebra over E_n in Mod_R, in the sense of EnhancedDerivedSheaves
-   §E5:abstract.2: the operadic left Kan extension of L_f, as a map of
-   ∞-operads X^⊗→Mod_R^⊗, along the coCartesian fibration X^⊗→E_n^⊗. Its
-   underlying object is the colimit, over the pairs of a list (x₁,…,x_r)
-   of points of X and an operation in E_n(r), of the tensor products of
-   the L_f(x_i); the pairs with r=1 and the identity operation form a
-   copy of X, the fibre over a terminal object, which is final by
-   EnhancedDerivedSheaves §E3.1, so the underlying object is colim_X L_f.
-   Operadic composition, the symmetric-group actions and the unit are
-   part of this one map over E_n^⊗; they are not verified arity by arity.
-   As a left Kan extension Mf has the mapping property: for an
-   E_n R-algebra A, the space of E_n R-algebra maps Mf→A is the space of
-   lax E_n-monoidal transformations from L_f to the constant lax
-   E_n-monoidal functor X→Mod_R with value A. The nullary operation is
-   the unit R→Mf given by the unit of X. Prove naturality in E_n maps
-   over BGL₁R and in R; item 2's base-change equivalence is then an
-   equivalence of E_n R′-algebras. The same construction for E∞ maps of
-   grouplike E∞ spaces, including Ω^∞ of maps of connective spectra to
-   bgl₁(R), gives E∞ R-algebras.
+   O^⊗ an ∞-operad with one colour, in the sense of EnhancedDerivedSheaves
+   §E5:abstract.1, with space O(r) of r-ary operations; the little-cubes
+   ∞-operads E_n, n≥1, are the instances its consumers use. Give BGL₁R
+   the O-algebra structure obtained from its E∞ structure along the
+   structure map O^⊗→N(Fin_*), the commutative ∞-operad. For an
+   O-monoidal ∞-groupoid X^⊗→O^⊗ with underlying ∞-groupoid X, and an
+   O-monoidal map f:X→BGL₁R, item 1 makes L_f an O-monoidal functor to
+   Mod_R. Construct the O-algebra structure on Mf=colim_X L_f as follows.
+   For each arity r, the O-monoidal structures of X and of L_f give
+   coherent maps from the tensor product of its r values to its value on
+   the corresponding product in X, parametrized by O(r)×X^r. Mod_R has
+   small colimits and ⊗_R preserves them in each variable, so taking these
+   parametrized colimits gives O(r)⊗(Mf)^(⊗_R r)→Mf. Prove that these
+   maps are the operations of one algebra over O in Mod_R, in the sense of
+   EnhancedDerivedSheaves §E5:abstract.2: the operadic left Kan extension
+   of L_f, as a map of ∞-operads X^⊗→Mod_R^⊗, along the coCartesian
+   fibration X^⊗→O^⊗. Its underlying object is the colimit, over the
+   pairs of a list (x₁,…,x_r) of points of X and an operation in O(r), of
+   the tensor products of the L_f(x_i); the pairs with r=1 and the
+   identity operation form a copy of X, the fibre over a terminal object,
+   which is final by EnhancedDerivedSheaves §E3.1, so the underlying
+   object is colim_X L_f. Operadic composition, the symmetric-group
+   actions and the units are part of this one map over O^⊗; they are not
+   verified arity by arity. As a left Kan extension Mf has the mapping
+   property: for an O-algebra A in Mod_R, the space of O-algebra maps
+   Mf→A is the space of lax O-monoidal transformations from L_f to the
+   constant lax O-monoidal functor X→Mod_R with value A. When O(0) is a
+   point, as for E_n, the nullary operation is the unit R→Mf given by the
+   unit of X. Prove naturality in O-monoidal maps over BGL₁R and in R;
+   item 2's base-change equivalence is then an equivalence of O-algebras
+   in Mod_R′. For O the commutative ∞-operad, for instance for Ω^∞ of a
+   map of connective spectra to bgl₁(R), it gives E∞ R-algebras.
 *Needs:* E5.1 and E5.2; EnhancedDerivedSheaves §E3.1, §E5:abstract.1
-   and §E5:abstract.2; StableHomotopyKTheory §5.13.
+   and §E5:abstract.2.
 
    **Checks.**
-   - For f constant, Mf=R⊗Σ^∞_+X is the group algebra of X over R with
-     the E_n structure of its multiplication; for X=ℤ discrete it is the
-     Laurent polynomial algebra over R.
-   - For R=Hℤ, n=1 and X a discrete nonabelian group with constant f, π₀Mf
-     is the noncommutative group algebra ℤ[X]: distinct products gh and hg
-     remain distinct basis elements. An E₁ input therefore does not supply
-     a symmetric multiplication.
+   - For f constant, Mf=R⊗Σ^∞_+X with the O-algebra structure induced by
+     that of X; for X=ℤ discrete under addition, an algebra over every O
+     through the commutative ∞-operad, it is the Laurent polynomial algebra
+     over R.
+   - For R=Hℤ, O the associative ∞-operad and X a discrete nonabelian
+     group with constant f, π₀Mf is the noncommutative group algebra ℤ[X]:
+     distinct products gh and hg remain distinct basis elements. An
+     associative input therefore does not supply a symmetric
+     multiplication.
 
 ### Examples
 
@@ -1955,7 +1962,6 @@ surjectivity argument also uses the independently constructed E6 DA(1)
 comparison. The sevenfold calculations are not surjectivity inputs.
 E5.1–E5.3 use E5's units spectrum, GeneralizedCohomology §2.11 and
 EnhancedDerivedSheaves §E3.1, §E5:abstract.1–2 and §E5:presentability.2.
-E5.3 also uses StableHomotopyKTheory §5.13's ∞-operads E_n.
 
 ## Layer 6: E6. Levels, boundary maps and reusable applications
 
@@ -2238,7 +2244,7 @@ Weierstrass curve W over R, specialization is a ring homomorphism from
 `MvPolynomial WeierstrassCurve.Coeff ℤ` to R, taking Aᵢ to W.aᵢ and
 recovering W from the universal curve, including singular W and the zero ring.
 
-At the repository's pin `f98bd9c`, consume the supersingularity criteria
+Consume the supersingularity criteria
 `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_two` and
 `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_three` from
 TauCeti/AlgebraicGeometry/EllipticCurve/Supersingular.lean: an elliptic
@@ -2307,18 +2313,14 @@ by the p-adic coefficient objects.
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
-§E3.1 supplies Kan extensions; §E5:abstract.1–2 supply symmetric
-monoidal ∞-categories, operadic algebras and the module categories
-Mod_R of commutative algebras with relative tensor product and
-extension of scalars; §E5:presentability.2 supplies spectra as a
-presentable stable ∞-category. This roadmap's E5.1–E5.3 use them for
-R-lines and Thom R-modules.
-
-### From TauCetiRoadmap.StableHomotopyKTheory
-
-§5.13 supplies the little n-cubes operads, their ∞-operads E_n and the
-E_n-monoidal ∞-categories and E_n-algebras over them, for every n≥1.
-E5.3 uses them.
+§E3.1 supplies Kan extensions and the finality of a terminal fibre of a
+coCartesian fibration; §E5:abstract.1–2 supply symmetric monoidal
+∞-categories, ∞-operads and the O-monoidal ∞-categories over them,
+operadic algebras and the module categories Mod_R of commutative
+algebras with relative tensor product and extension of scalars;
+§E5:presentability.2 supplies spectra as a presentable stable
+∞-category. This roadmap's E5.1–E5.3 use them for R-lines and Thom
+R-modules.
 
 ## References
 
@@ -2332,4 +2334,5 @@ E5.3 uses them.
 - Mathew, [*The homology of tmf*](https://arxiv.org/abs/1305.6100), for the Gap-dependent connective homology and the Γ₁(3) finite-complex comparison.
 - Ando–Hopkins–Rezk, [*Multiplicative orientations of KO-theory and of the spectrum of topological modular forms*](https://rezk.web.illinois.edu/koandtmf.pdf), preprint (2010), for the orientation criterion, the Eisenstein normalization and the ABS comparison.
 - Ando–Blumberg–Gepner–Hopkins–Rezk, [*Units of ring spectra, orientations, and Thom spectra via rigid infinite loop space theory*](https://arxiv.org/abs/1403.4320), for the coherent Thom/units machinery.
+- Lurie, [*Elliptic Cohomology II: Orientations*](https://www.math.ias.edu/~lurie/papers/Elliptic-II.pdf), Theorem 5.0.2 and Remarks 5.0.6–5.0.7, for the maps between Lubin–Tate spectra of one height and their functoriality.
 - Devalapurkar, [*The Ando–Hopkins–Rezk orientation is surjective*](https://arxiv.org/abs/1911.10534), for the coefficient-image theorem and its additional proof constructions.
