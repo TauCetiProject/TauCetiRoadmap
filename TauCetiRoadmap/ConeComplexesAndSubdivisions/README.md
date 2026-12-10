@@ -1215,7 +1215,7 @@ Layers 1–5 and 8; UnimodularTriangulationsAndKnudsenMumfordWaterman, Conventio
 
 ## Layer 10: Canonical refinements and index reduction on lattice simplicial complexes
 
-Throughout, T is a lattice triangulation (9.3) of a lattice polytopal complex X such that T has
+In 10.1–10.3, T is a lattice triangulation (9.3) of a lattice polytopal complex X such that T has
 the intersection property (9.1); T is itself a lattice polytopal complex all of whose cells are
 simplices. Its vertices carry a total order, and every simplex is ordered by it. d is the largest
 dimension of a simplex of T; the closed star of a simplex F is that of 1.1, and the boundary of the
@@ -1334,6 +1334,82 @@ polytope in `ℝ^d`. *Needs:* 3.1, 10.1, 10.2.
   positive multiple c of `4! = 24` gives a projective triangulation of `c·T` with all indices at
   most 2.
 
+### 10.4 Canonical refinements without the intersection property
+
+Let X be a lattice polytopal complex and T a lattice triangulation of X (9.3) whose vertices
+carry a total order. T need not have the intersection property (9.1): two simplices of T may
+share several faces, as in the circle of two edges (9.1, Checks). T is still a lattice polytopal
+complex all of whose cells are simplices (9.1), and the `k + 1` vertices of a k-simplex s of T are
+distinct vertices of T, since the cells below s correspond to the faces of its cone (1.1); so the
+order of T orders the vertices of every simplex, and the canonical triangulation of `c·s` (10.1)
+is defined. Prove, for `c ≥ 1`:
+
+- the canonical triangulations of the `c·s` glue to a lattice triangulation `T_c` of cT, the
+  canonical refinement, whose cells of dimension `dim s` in `c·s` have the edge lattice and the
+  index of s;
+- `T_c` is projective over cT, with the function that on `c·s` is the sum, over the intervals I of
+  the order of all vertices of T, of `g(Σ_{v ∈ I ∩ s} x_v)`, homogenized, g being the function of
+  10.1; hence `T_c` is projective over cX whenever T is projective over X;
+- if T is unimodular, so is `T_c`;
+- the function that is affine on each `c·s` and equals, at `c·v`, the position of v in the order
+  of T is injective on the vertices of every cell of `T_c`; with the vertices of `T_c` ordered by
+  it, ties between vertices of no common cell broken arbitrarily, every cell of dimension `dim s`
+  of the canonical triangulation of `c·s` is A-equivalent to s (10.1), and for every `c' ≥ 1` the
+  canonical refinement of `c'·T_c` is `T_{cc'}`.
+
+Route. For a simplex s of T, the cells of T below s form a subcomplex (1.1), which the order
+isomorphism of 1.1 identifies with the complex of the fan of faces of the cone of s (1.4), in
+which two cells meet in one common face. So it is a lattice polytopal complex `T_{≤s}` with the
+intersection property (9.1), a lattice triangulation of itself whose vertices, those of s, carry
+the order of T, and 10.1 applies to it.
+
+- *Gluing.* The compatibility on faces that 2.1 asks concerns one pair `a ≤ s` at a time. The
+  face morphism `φ_as` sends the primitive generators of the rays of a to those of its image face
+  G (0.1), so it matches the vertices of a with those of G in the same order, and by 10.1 for
+  `T_{≤s}` the canonical triangulation of `c·s` restricts to that of `c·G`. The canonical
+  triangulations therefore form a subdivision of `C(T)`, hence of `C(X)` refining T (2.1), which,
+  read for the lattices `N^(c)`, is a lattice triangulation of cT with the cells, lattices and
+  indices of 10.1 for the `T_{≤s}`. If T is unimodular, so is every `T_{≤s}`, hence by 10.1 every
+  `(T_{≤s})_c`, and every cell of `T_c` is a cell of one of these.
+- *Projectivity.* An interval of the order of T meets the vertices of s in an interval of the
+  order of s or in no vertex, and `g(0) = 0`; so on `c·s` the function is the homogenization of
+  `Σ_J n_J g(Σ_{v ∈ J} x_v)`, over the nonempty intervals J of the order of s, with `n_J ≥ 1` the
+  number of intervals I of the order of T with `I ∩ s = J`, while the function of 10.1 for
+  `T_{≤s}` is the same sum with every `n_J = 1`. On a face of s the coordinates of the vertices
+  outside it vanish, so the function is compatible with the face morphisms. Each summand is
+  rational and convex (the homogenization of g, convex with integral breakpoints and values,
+  composed with a sum of coordinates), and a sum of convex functions is linear on a cone exactly
+  when every summand is (4.1); so the two functions are linear on the same cones of `c·s` and have
+  the same subdivision (4.2), which by 10.1 for `T_{≤s}` is the canonical triangulation of `c·s`.
+  Projectivity over cT is asked cell by cell (4.2), so `T_c` is projective over cT; over cX, when
+  T is projective over X, by 9.3 (dilating subdivisions) and 4.3 (composition).
+- *Vertex order.* Let `p_0 < ⋯ < p_k` be the positions in the order of T of the vertices
+  `v_0 < ⋯ < v_k` of s. By 10.1 for `T_{≤s}`, the vertices of a cell of dimension k of the
+  canonical triangulation of `c·s`, listed in the order 10.1 gives there, differ consecutively by
+  the distinct edge vectors `v_{j+1} − v_j` of s. Along `v_{j+1} − v_j` the function affine on
+  `c·s` with the value `p_j` at `c·v_j` increases by `(p_{j+1} − p_j)/c > 0`, so it lists the
+  vertices of every such cell in that same order and is injective on them, hence on the vertices
+  of every cell of `T_c`, each being a face of such a cell for some s; A-equivalence then follows
+  from 10.1 for `T_{≤s}`. The canonical refinement of `c'·T_c` is the first statement applied to
+  `T_c` with this order. The canonical triangulation of a simplex depends only on the order of its
+  own vertices, so on `c'·(c·s)` it is the canonical refinement of `c'·(T_{≤s})_c` for the order of
+  10.1, which 10.1 identifies with the canonical triangulation of `cc'·s`; hence it is `T_{cc'}`.
+
+*Needs:* 0.1, 1.1, 1.4, 2.1, 2.4, 4.1–4.3, 9.1–9.3, 10.1.
+
+**Checks.**
+
+- The circle of two edges (9.1, Checks), with vertices `a < b` and `c = 2`: each dilated edge is
+  cut at its midpoint, and `T_2` is a circle of four edges of index 1. On a dilated edge, where
+  `x_a + x_b = 2`, the function `g(x_a) + g(x_b) + g(x_a + x_b)` takes the values 8, 6, 8 at
+  `x_a = 0, 1, 2` and is linear in between. The position function takes one value at the two
+  midpoints, which lie in no common cell, so ordering the vertices of `T_2` breaks a tie.
+- If the vertices of T are `a < b < w`, s is an edge from a to w and `c = 2`: the intervals `{a}`
+  and `{a, b}` meet s in `{a}`, and `{w}` and `{b, w}` in `{w}`, so on `2·s` the function is
+  `2g(x_a) + 2g(x_w) + g(x_a + x_w)`, with the values 12, 8, 12 at `x_a = 0, 1, 2`, not the
+  function `g(x_a) + g(x_w) + g(x_a + x_w)` of 10.1 for the edge alone, with the values 8, 6, 8;
+  both break only at `x_a = 1`.
+
 ### Examples
 
 Canonical refinements of dilated simplices; the empty tetrahedra of index q; dilations of the
@@ -1341,7 +1417,7 @@ barycentric subdivision of a lattice polytopal complex.
 
 ### Dependencies
 
-Layers 3, 4 and 9; UnimodularTriangulationsAndKnudsenMumfordWaterman §3.1; TopologicalCombinatorics §1.1.
+Layers 0–4 and 9; UnimodularTriangulationsAndKnudsenMumfordWaterman §3.1; TopologicalCombinatorics §1.1.
 
 ## Layer 11: The Knudsen–Mumford–Waterman theorem for complexes
 
@@ -1425,10 +1501,10 @@ Layers 2, 4, 5, 9 and 10.
   barycentric subdivisions of generalized complexes, Layers 1–6), ToroidalEmbeddings (cone
   complexes, morphisms, subdivisions, slicing functions and projective subdivisions, Layers 1–4),
   ToroidalSemistableReduction (morphisms, induced subdivisions, lattice alterations, regular
-  subdivisions and Layer 11), WeightedBlowUps (multiplicities, star subdivisions, order functions
-  of monoid ideals, Layers 3, 4 and 7), NormalizedLinksAndModelFunctions (Layers 0 and 1),
-  WeakFactorizationOfBirationalMaps (through ToricWeakFactorization and ToroidalEmbeddings) and
-  LocalUniformization (8.2).
+  subdivisions, the canonical refinements of 10.4 and Layer 11), WeightedBlowUps (multiplicities,
+  star subdivisions, order functions of monoid ideals, Layers 3, 4 and 7),
+  NormalizedLinksAndModelFunctions (Layers 0 and 1), WeakFactorizationOfBirationalMaps (through
+  ToricWeakFactorization and ToroidalEmbeddings) and LocalUniformization (8.2).
 - MixedHodgeModulesAndIrregularHodgeTheory: the combinatorial half of its gap toric-normal-fan
   (the normal fan, a regular complete refinement, and the polytope recovered from the rays) is
   7.1, 7.4 and 8.3.
@@ -1461,7 +1537,7 @@ Owned elsewhere and cited:
 - UnimodularTriangulationsAndKnudsenMumfordWaterman owns one lattice polytope in `ℝ^d`: the index,
   lattice and regular triangulations, the canonical triangulation of one dilated simplex (§3.1,
   imported in 10.1), its gluing over one triangulation (§3.2), index reduction (§§4.1–4.3) and the
-  theorem for one polytope (§4.4). The forms of 10.1–10.3 and 11.1 for complexes with cellwise
+  theorem for one polytope (§4.4). The forms of 10.1–10.4 and 11.1 for complexes with cellwise
   lattices are stated here; that roadmap is their case of one full-dimensional polytope. Flag and
   quadratic triangulations (Haase–Paffenholz–Piechnik–Santos, Theorem 4.11 (4), Corollary 4.12)
   and the effective bound (Theorem 4.5) concern one polytope and are outside this roadmap; that
