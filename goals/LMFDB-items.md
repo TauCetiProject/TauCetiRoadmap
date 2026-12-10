@@ -225,14 +225,14 @@ the reader could not settle.
 - [ ] `RealAnalyticGeometry.3.2` — §3.2 [R3.2] Coherent Cartan theory from compact generation (fp: ab00c80cee50; needs: RealAnalyticGeometry.3.1, ComplexKahlerGeometry.2.1, ComplexKahlerGeometry.2.2, ComplexKahlerGeometry.2.3, ComplexKahlerGeometry.2.4, ComplexKahlerGeometry.2.5, ComplexKahlerGeometry.3.1, ComplexKahlerGeometry.3.2, ComplexKahlerGeometry.3.3, ComplexKahlerGeometry.3.4, ComplexKahlerGeometry.3.5, ComplexKahlerGeometry.4.1, ComplexKahlerGeometry.4.2, ComplexKahlerGeometry.4.3, ComplexKahlerGeometry.4.4, ComplexKahlerGeometry.4.5)
 
 ## ReductiveGroups
-- [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (fp: 6dc6d526d741; needs: ModularCurves.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.14a, SchemeAndStackFoundations.1.15)
-- [ ] `ReductiveGroups.Layer1` — Layer 1: representations = comodules (fp: 9756abaa7e96; needs: ReductiveGroups.Layer0)
-- [ ] `ReductiveGroups.1.1` — §1.1 Rational cohomology and algebraic induction (fp: 2cf5167f6dba; needs: ReductiveGroups.Layer0)
-- [ ] `ReductiveGroups.Layer2` — Layer 2: Lie algebra and the adjoint representation (fp: ec0a939d4952; needs: ReductiveGroups.Layer0, ReductiveGroups.Layer1, ReductiveGroups.1.1)
-- [ ] `ReductiveGroups.3A.5b` — §3A.5b Points with values in a local topological algebra (fp: cd22cb5cd790; needs: none)
-- [ ] `ReductiveGroups.3A.5c` — §3A.5c Classical complex points (fp: 5935c49e7301; needs: ReductiveGroups.3A.5b, SchemeAndStackFoundations.4.12)
-- [ ] `ReductiveGroups.3A.5d` — §3A.5d Smooth charts (fp: a79567ec2743; needs: ReductiveGroups.3A.5c, SchemeAndStackFoundations.0.8)
-- [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: 41ae134920f5; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
+- [ ] `ReductiveGroups.Layer0` — Layer 0: the functor of points and the three-way dictionary (fp: fad6a57f1a27; needs: ModularCurves.0.5, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.14a, SchemeAndStackFoundations.1.15)
+- [ ] `ReductiveGroups.Layer1` — Layer 1: representations = comodules (fp: b05778f8cc90; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.1.1` — §1.1 Rational cohomology and algebraic induction (fp: 9a7268c3a300; needs: ReductiveGroups.Layer0)
+- [ ] `ReductiveGroups.Layer2` — Layer 2: Lie algebra and the adjoint representation (fp: 4a88bb72470a; needs: ReductiveGroups.Layer0, ReductiveGroups.Layer1, ReductiveGroups.1.1)
+- [ ] `ReductiveGroups.3A.5b` — §3A.5b Points with values in a local topological algebra (fp: 7b499e517306; needs: none)
+- [ ] `ReductiveGroups.3A.5c` — §3A.5c Classical complex points (fp: 7496a2fb03ee; needs: ReductiveGroups.3A.5b, SchemeAndStackFoundations.4.12)
+- [ ] `ReductiveGroups.3A.5d` — §3A.5d Smooth charts (fp: c2427d33b4b9; needs: ReductiveGroups.3A.5c, SchemeAndStackFoundations.0.8)
+- [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: 35ec2264db24; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
 
 ## ReductiveGroupsPartII
 - [ ] `ReductiveGroupsPartII.RG2.0a.1` — §RG2.0a.1 the functor and its representing algebra (fp: 4e8ca1115c47; needs: ReductiveGroups.Layer0, ModularCurves.0.6)
