@@ -1729,12 +1729,16 @@ Prove: for `(s, μ), (w, ν) ∈ S₂^J × (ℤ²)^J` with `ν_j = (1 + n_j, −
 in the root lattice), and `μ − sw^{−1}ν − η` 1-deep, the two characters of `τ(sw^{−1}, μ − sw^{−1}ν)`
 are distinct, and the reduction modulo `ϖ_L` of `R_{sw^{−1}}(μ − sw^{−1}ν)`, semisimplified and
 independent of the lattice by §5.4, has exactly the `2^f` pairwise distinct Jordan–Hölder
-constituents `F(t_{μ−η}(sw^{−1}(ω − ν̄)))`, `ω ∈ Σ`, each with multiplicity one, where
-`ν̄ = (1 + 2n_j)_j` is the image of `ν` in `ℤ^J` and `S₂^J` acts on `ℤ^J` by signs (BHHMS23,
-Proposition 2.4.3 and its proof, p. 16). Route: the 1-deep hypothesis makes the type generic, hence
+constituents `F(t_{μ−η}(sw^{−1}(ω − ν̄)))`, `ω ∈ Σ` (BHHMS23, Proposition 2.4.3 and its proof,
+p. 16), each with multiplicity one (BHHMS23, last paragraph of the proof of Lemma 4.1.2, p. 27).
+Here `ν̄ = (1 + 2n_j)_j` is the image of `ν` in `ℤ^J`, `S₂^J` acts on `ℤ^J` by signs, and
+`Λ_W^{μ−η}` and `t_{μ−η}` are given by the formulas of §3.2 for every base point, regular or not
+(BHHMS23, §2.4, pp. 15–16): `μ − η` need not be regular, and the 1-deep hypothesis puts each
+`sw^{−1}(ω − ν̄)` in `Λ_W^{μ−η}`. Route: the 1-deep hypothesis makes the type generic, hence
 regular; for `r = 1` the reduction is the finite principal series of §5.3, and in general the
-formula is the reduction of generic Deligne–Lusztig representations, which the proof of BHHMS23
-quotes in the coordinates of LMS22, whose translation map is the `η`-shift of the one of §3.2.
+formula is the reduction of generic Deligne–Lusztig representations (DL21, Proposition 2.15,
+p. 14), which the proof of BHHMS23 quotes; the translation map of DL21 is the `η`-shift of the one
+of §3.2.
 *Needs:* §§3.1–3.4, 5.3, 5.4; PadicLocalLanglandsForGL2Qp §4.12.
 
 API:
@@ -2856,3 +2860,5 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   is recorded in CDN23, §1.2.1.
 - **LLHL19** — Daniel Le, Bao V. Le Hung, Brandon Levin, *Weight elimination in Serre-type
   conjectures*, Duke Math. J. 168 (2019), 2433–2506; locators use arXiv:1610.04819v4.
+- **DL21** — Andrea Dotto, Daniel Le, *Diagrams in the mod p cohomology of Shimura curves*, Compos.
+  Math. 157 (2021), 1653–1723; locators use arXiv:1909.12219v2.
