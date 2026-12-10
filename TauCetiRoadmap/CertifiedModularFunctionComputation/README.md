@@ -512,6 +512,54 @@ reconstructed by this layer.
 VectorValuedModularFunctions §2.1; native formal coefficient maps and scalar
 change; exact analytic equality and normal convergence as explicit inputs.
 
+#### Same-object full-sum coefficient bridge
+
+Fix h>0, R=exp(−2πh)>0, one actual component F, and one fixed exponent α.
+Set q(τ)=exp(2πiτ) and G(τ)=exp(−2πiατ)F(τ). For sequences a_n,c_n∈ℂ,
+require both complete identities
+`HasSum (n↦a_n q(τ)^n) G(τ)` and
+`HasSum (n↦c_n q(τ)^n) G(τ)` for every Imτ>h.
+For every 0≤r<R supply the absolute-radius majorants
+`Σ_n |a_n|r^n<∞` and `Σ_n |c_n|r^n<∞`.
+Then prove a_n=c_n for every n, including n=0. A formal coefficient cast
+from ℤ or ℕ is transported through this exact equality, not through rounding.
+No modularity, existence or arithmetic premise is manufactured by the bridge.
+
+An elementary proof avoids introducing another analytic series evaluator.
+Use only τ=i(−log q)/(2π), for real 0<q<R, to obtain the complete difference
+sum zero. Fix 0<r₀<R and the finite M=Σ_k |a_k−c_k|r₀^k.
+Induct on n. Once earlier differences vanish, dividing the full sum by q^n
+and splitting its first n+1 terms gives, for 0<q≤r₀,
+`|a_n−c_n|≤q r₀^(−n−1) Σ_(k>n)|a_k−c_k|r₀^k≤q r₀^(−n−1)M`.
+The bound follows termwise from q^(k−n)≤q r₀^(k−n−1). Letting q decrease
+to zero proves the n-th equality. All tails remain infinite, with exact
+summability and nonzero-q division; a truncated residual is insufficient.
+The equivalent analytic route compares two holomorphic power sums on the
+punctured disk and uses their removable zero values and native series uniqueness.
+
+On the upper-half-plane cover, fix an integer lower label L and the original
+gauge F=q^λ Σ_(ℓ≥L)a^λ(ℓ)q^ℓ, with ℓ∈ℤ. Take α=λ+L and ordinary
+coefficients b_n=a^λ(L+n). Negative gauge-index coefficients occur precisely
+at n≥0 with L+n<0. If L≤0, degree-zero a^λ(0) occurs at n=−L; if L>0,
+the original cutoff instead forces a^λ(0)=0. For the usual pole cutoff
+L=−N with N∈ℕ, these positions are n=0,…,N−1 and n=N respectively.
+The positive-lower-bound zero conditions and all these gauge coefficients are retained.
+The inclusive P_λ principal part also retains ℓ=0; negative gauge index need
+not mean negative actual exponent λ+ℓ.
+All shifts, the component basis and normalization must match on both sides.
+Two valid cusp heights may be replaced by their maximum. Finite same-grid
+seed sums use complete HasSum linearity and the same coefficient equality;
+seeds in another exponent grid require proved reindexing first.
+
+Controls: F=1 with λ=0,N=1 gives α=−1 and ordinary G=q, not 1.
+Two sequences agreeing only through B can still differ at B+1. A positive
+formal Euler series without a positive convergence radius supplies neither
+complete sum identity. Equality of the realized coefficients does not prove
+that the function has a prescribed representation or that an arbitrary formal
+sequence is realizable. Native sum/gauge/cast compositions remain obligations;
+this is a specialization of existing uniqueness and finite-sum suppliers,
+not another infinite-product or general Taylor-specialization construction.
+
 ### 4.3 Positive Euler-product sufficient route
 
 Given `b_m:N` for every positive integer m, consider the formal product
