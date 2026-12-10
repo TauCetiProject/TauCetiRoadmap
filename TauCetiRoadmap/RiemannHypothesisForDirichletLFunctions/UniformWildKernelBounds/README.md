@@ -1666,7 +1666,7 @@ flag of `H`-stable free direct summands with successive characters `ψ_0, …, �
 (`UpperTheory.V.W.HasFlag`)). (a) is a corollary of PadicHodgeTheory
 §3.6; (b) applies over a field and over `Ē[ε]`.
 
-*Route.* (a) De Rham implies potentially semistable (Berger: NoncommutativeAndEquivariantIwasawa §F.6). Inertia acts on the
+*Route.* (a) De Rham implies potentially semistable (Berger: NoncommutativeAndEquivariantIwasawa §F.6.3). Inertia acts on the
 Weil–Deligne representation (PadicHodgeTheory §5.3) through the `ω_j`, pairwise distinct on inertia, so the monodromy, nilpotent
 and commuting with inertia, is `0`: `r` is potentially crystalline. Over a finite extension `F′/F_w` on whose units every `ω_j`
 is trivial, `r|_{G_{F′}}` is crystalline of the Hodge type `{h_j}`, its crystalline Frobenius has the eigenvalues given by the
@@ -1677,7 +1677,7 @@ extension descends) gives the ordinary flag of `r` over `F_w`, whose `j`-th grad
 Weil–Deligne character `ω_j`, hence equal to `ψ_j`. (b) `r(s)` is regular semisimple with eigenvalues `ψ_i(s)`, whose differences
 are units; its Lagrange idempotents `f_i` lie in the `C`-span of the powers of `r(s)`, and the relation extended to the group
 algebra gives `f_i r(t) f_j = 0` for `j < i` and `f_i r(t) f_i = ψ_i(t)f_i`. *Needs:* PadicHodgeTheory §§3.6, 5.1, 5.3;
-NoncommutativeAndEquivariantIwasawa §F.6 (`deRham_iff_potentiallySemistable`).
+NoncommutativeAndEquivariantIwasawa §F.6.3 (`deRham_iff_potentiallySemistable`).
 
 ### 3.18 From framed presentations to normalized graded models
 
