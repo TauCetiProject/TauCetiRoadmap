@@ -207,7 +207,7 @@ principles.
 
 ### 3.2 Cofactor operator with a fixed sign
 
-The corresponding native acceptance definitions are `cofactorOperator`, `cofactorCoeff`.
+The corresponding native acceptance definitions are `cofactorOperator` and `cofactorCoeff`; `cofactorOperator_eq_sum` states their expansion identity. The native `cofactorMatrix` definition fixes the last-row determinant convention.
 
 
 Append the row `(y,∂_k y,…,∂_k^[s]y)` **after** the s component rows.
@@ -228,6 +228,16 @@ Source: Gannon Lemma 2.2(b), pp.7–8, equation (16).
 **Checks.** For s=1, `L_F y=f₁∂_k y-(∂_k f₁)y`. The first-row determinant
 has the opposite sign. The leading weight is `s(k+s-1)` and the coefficient of
 the l-th iterate has weight `s(k+s+1)-2l`; the determinant multiplier occurs once.
+
+The unnormalized cofactor `cofactorCoeff k F l` transforms with weight
+`s(k+s+1)−2l` and multiplier detρ. The retained derivative columns are
+`{0,…,s}\{l}`, so their weights sum to
+`Σ_(j≠l)(k+2j)=s(k+s+1)−2l`. At l=s this is the Wronskian weight
+`s(k+s−1)`. `cofactorCoeff_slash` states this actual-function law with the
+same holomorphy and vector-slash hypotheses as `wronskian_slash`.
+The three expansion/leading/duplicate-row statements are determinant
+convention controls; they do not replace this transformation law or any
+holomorphic coefficient refinement.
 
 ### 3.3 Meromorphic monic equation
 
@@ -376,15 +386,6 @@ by their value at a regular point. A polynomial or convergent series with an
 added sufficiently high q-power shares a finite prefix but need not be a
 solution. A zero of W is excluded from the initial-point theorem.
 
-The unnormalized cofactor `cofactorCoeff k F l` transforms with weight
-`s(k+s+1)−2l` and multiplier detρ. The retained derivative columns are
-`{0,…,s}\{l}`, so their weights sum to
-`Σ_(j≠l)(k+2j)=s(k+s+1)−2l`. At l=s this is the Wronskian weight
-`s(k+s−1)`. `cofactorCoeff_slash` states this actual-function law with the
-same holomorphy and vector-slash hypotheses as `wronskian_slash`.
-The three expansion/leading/duplicate-row statements are determinant
-convention controls; they do not replace this transformation law or any
-holomorphic coefficient refinement.
 
 ## Ownership and dependency DAG
 
