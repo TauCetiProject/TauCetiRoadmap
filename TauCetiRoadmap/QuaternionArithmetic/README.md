@@ -450,7 +450,7 @@ milestone under *Scope and ownership*.
   `IsModuleTopology.instMatrix` and `LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`
   (`Topology/Algebra/Module/ModuleTopology.lean`); `QuadraticMap.continuous`
   (`Topology/Algebra/QuadraticForm/Continuity.lean`); `TauCeti.QuaternionAlgebra.standardOrder` with
-  `toSubmodule_standardOrder` (`NumberTheory/Quaternion/Order/Basic.lean`) and
+  `TauCeti.QuaternionAlgebra.toSubmodule_standardOrder` (`NumberTheory/Quaternion/Order/Basic.lean`) and
   `TauCeti.QuaternionAlgebra.hurwitzOrder` with `relIndex_standardOrder_hurwitzOrder`
   (`NumberTheory/Quaternion/Order/Hurwitz/Basic.lean`);
   `TauCeti.piRestrictedProductContinuousMulEquiv`, `TauCeti.restrictedProductCongrRight` with
@@ -873,7 +873,7 @@ finite place `v` let `R_v ⊆ F_v` be the valuation ring. Let `𝔸_{F,f}` be Ma
 `Λ_v = R_v + R_v·i + R_v·j + R_v·k ⊆ B_v`, a compact open `R_v`-submodule; it is a subring exactly
 when `a, b ∈ R_v`, so at all but finitely many `v`, and then it is `ℍ[R_v,a,b]`, the image of the
 coefficient change along `R_v → F_v` (`mem_range_map`) and Tau Ceti's
-`TauCeti.QuaternionAlgebra.standardOrder R_v a 0 b` (`toSubmodule_standardOrder`,
+`TauCeti.QuaternionAlgebra.standardOrder R_v a 0 b` (`TauCeti.QuaternionAlgebra.toSubmodule_standardOrder`,
 `NumberTheory/Quaternion/Order/Basic.lean`), with unit group `{x ∈ Λ_v : nrd x ∈ R_v^×}`
 (`isUnit_iff_normForm_isUnit` over `R_v`). For an `R`-order `O ⊆ B` (Conventions) let
 `O_v = R_v·O ⊆ B_v`, a compact open subring; as inversion is continuous on `B_v^×`, `O_v^×` is a
