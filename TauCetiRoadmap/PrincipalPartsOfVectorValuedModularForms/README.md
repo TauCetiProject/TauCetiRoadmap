@@ -949,6 +949,71 @@ scalar-bundling and linear-map compositions must be proved; the unproved
 BoundedCongruence.lean adds this specialization and consumes the existing
 scalar theorems; it does not recreate Sturm or the automorphic carrier.
 
+### 4.5 Actual scalar realization by finite covariance conditions
+
+Retain §4.4's exact positive n, full representation ρ, independently proved
+Γ(n) kernel, fixed diagonal-T gauge, cutoffs N_i and common m. Put
+K=k+12m, L_i=nλ_i, s_i=mn+L_i−nN_i≥0 and B=floor(KI/12).
+Start with an actual tuple h_i in M=ModularForm_K Γ(n), with its strict-width
+q_n coefficients c_i(j). Proposed finite jets alone are not members of M.
+
+Normality of Γ(n) makes h|_K S and h|_K T actual tuples in the same M.
+For g=S,T impose, for every i and 0≤j≤B,
+`coeff_j((h|_K g−ρ(g)h)_i)=0`.
+The native scalar Sturm theorem gives both actual covariance identities.
+Right slash satisfies `(h|γ)|δ=h|(γδ)` and commutes with constant matrices;
+the given homomorphism ρ then propagates covariance to products and inverses.
+Full SL₂(ℤ) generation by S,T supplies the law at every γ, including −I.
+Arbitrary S/T matrices or merely projective generation would not suffice.
+
+Also impose `c_i(j)=0` for `0≤j<min(s_i,B+1)`. If s_i≤B, this tests the
+entire required low interval. If s_i>B, it tests every Sturm coordinate
+0,…,B and forces h_i=0, so all further low coefficients vanish as well.
+Thus the shortened finite condition is equivalent to vanishing below s_i;
+it does not discard an unproved tail condition. Global T covariance forces
+the exact residue support j≡L_i mod n, using the actual coefficient/phase
+dictionary rather than numerical phase tolerance.
+
+Define F=Δ^(−m)h. Pointwise nonvanishing of Δ gives holomorphy and inverse
+linear maps with multiplication by Δ^m. Its full scalar transformation law
+gives weight-k covariance. The exact q_n order mn of Δ^m, its leading unit
+and the residue support give the convergent original-gauge expansion with
+`a_i(ℓ)=0` for ℓ<−N_i. Native negative discriminant powers and weak-form
+multiplication provide all-cusp exponential growth; the gauge, quotient and
+bundled actual-vector adapters must still be proved. Conversely every F∈W_N
+gives an actual h=Δ^mF satisfying these tests by §4.4. Consequently the
+tested actual scalar subspace is exactly the cleared image of W_N.
+
+A complete actual basis f_a of M turns these tests into a finite homogeneous
+complex-linear system. Write h_i=Σ_a D_ai f_a and
+`f_a|γ=Σ_b (A_γ)_ba f_b`. These column-coordinate matrices obey
+`A_(γδ)=A_δ A_γ`, an anti-action. Covariance is
+`A_γ D=Dρ(γ)^T`; with Y_ja=coeff_j(f_a), its finite tests are
+`Y(A_g D−Dρ(g)^T)=0` for g=S,T, together with the stated low-coordinate
+zeros in YD. The solution space, interpreted through the complete actual
+basis and Δ^(−m), parameterizes all of W_N. An abstract basis from finite
+dimensionality does not supply effective or arithmetic basis coefficients,
+an integral lattice, or realizability of arbitrary jets. Additional allowed
+predicates remain pullbacks on the actual F.
+
+For n=1, trivial ρ,k=0,λ=0,N=0,m=1, h=Δ passes and gives F=1; h=ΔJ
+satisfies covariance but fails the low constant-coefficient condition.
+With λ=1 instead, s=2>B=1: testing degrees 0 and 1 forces h=0. Repeated
+T eigenvalues, component relations, an empty scalar basis and odd-weight
+zero spaces retain the branches of §4.4.
+
+Suppliers: Mathlib `CongruenceSubgroup.Gamma_normal`,
+`SpecialLinearGroup.SL2Z_generators`, `SlashAction.slash_mul` and
+`Module.finBasis`; TauCeti `IsWeakForm.slash_of_normal`,
+`exists_modularForm_coe_eq_iff`, `isWeakForm_discriminant_zpow`, and §4.4's
+native Sturm/width/index/discriminant interfaces. Same-group bundled slash,
+finite covariance propagation, phase/gauge support and the actual linear
+equivalence are assembly obligations, not existing acceptance proofs.
+The DAG is actual scalar membership plus normality → finite Sturm covariance
+→ full law and supported cutoffs → actual Δ^(−m) realization; a complete
+actual scalar basis then gives the finite linear presentation. This branch
+does not consume general IndexBasic or a fitted MLDE to prove existence.
+
 ## Dependency DAG and implementation files
 
 Proposed implementation namespace: `TauCeti.PrincipalPartsOfVectorValuedModularForms`.
@@ -961,7 +1026,7 @@ planned files, not existing modules:
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
 | `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
-| `BoundedCongruence.lean` | §4.4 fixed-m Sturm/gauge keys, exact basis/cutoff transport, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
+| `BoundedCongruence.lean` | §§4.4–4.5 fixed-m Sturm/gauge keys, exact basis/cutoff transport, finite scalar covariance and actual realization, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm/normality and full SL₂ generation suppliers; no `IndexBasic` |
 | `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel or `BoundedCongruence` specialized kernel, `Basic`, finite-dimensional submodule algebra |
 | `AugmentedCoordinates.lean` | finite positive-coefficient kernel separation and injective augmented coordinates | `BoundedPrincipalParts`, `Basic`, actual coefficient separation and kernel duality |
 | `IndexFormula.lean` | explicit c and trace/index formula | `IndexBasic`, `Reconstruction` basic free-basis theorem, elliptic multiplicity computation |
