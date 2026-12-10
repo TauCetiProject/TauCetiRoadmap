@@ -748,7 +748,12 @@ The API:
   density `TauCeti.NovikovSeries.denseRange_ofAddMonoidAlgebra` (in `TopologicalRing`) are the
   topological form of `limit`, and `TauCeti.NovikovSeries.completionPkg` (in `Topology`) presents
   the Novikov series as the completion of the finitely supported functions for the induced uniform
-  structure; the inverse limit as `R`-algebras is not there.
+  structure; the inverse limit as `R`-algebras is not in Tau Ceti. ScatteringDiagrams §0.3 plans
+  it: under (L) the ideals `I_S` for `S = {ℓ < k}`, `k ∈ ℕ`, form an *AlgFiltration* of `R[P]`
+  (decreasing and multiplicative, with `I_∅ = R[P]`), and its completion as an `R`-algebra,
+  *AlgFiltration.completionSubalgebra*, is this limit. For a commutative `ℚ`-algebra `R` and
+  positive degree data `(P, δ)` on a lattice (ScatteringDiagrams §0.1), ScatteringDiagrams §4.1
+  calls this completion for `ℓ = δ` the degree completion `R[[P]]`.
 - `adicCompletion`: if `P` is finitely generated and satisfies (L), the powers `J_{0}^n` and the
   ideals `I_S` define the same topology, so `R[[P]]` is `lim_n R[P] ⧸ J_{0}^n`, Mathlib's
   `AdicCompletion J_{0} R[P]`, as `R[P]`-algebras. Indeed, for `n ≥ 1`, `J_{0}^n` is spanned by the
@@ -774,7 +779,8 @@ The API:
   the series supported in `P`. Mathlib's `HahnSeries.toPowerSeries` and `HahnSeries.toMvPowerSeries`
   are the cases `P = Δ = ℕ` and `P = Δ = ι →₀ ℕ` with `ι` finite.
 
-*Needs:* 0.4, 0.5; Tau Ceti `TauCeti.NovikovSeries` with `TauCeti.NovikovSeries.ofAddMonoidAlgebra`,
+*Needs:* 0.4, 0.5; ScatteringDiagrams §0.3, with §§0.1 and 4.1 for the degree completion in
+`limit`; Tau Ceti `TauCeti.NovikovSeries` with `TauCeti.NovikovSeries.ofAddMonoidAlgebra`,
 `TauCeti.NovikovSeries.mapRingHom`, `TauCeti.NovikovSeries.mapRingHom_comp`,
 `TauCeti.NovikovSeries.map`, `TauCeti.NovikovSeries.coeff_map`, `TauCeti.NovikovSeries.map_map`,
 `TauCeti.NovikovSeries.map_injective`, `TauCeti.NovikovSeries.map_surjective`,
@@ -858,7 +864,9 @@ Special cases:
 - If `σ` is regular of dimension `r ≥ 1` in rank `n`, and `s = n − r`, then in the coordinates of
   0.10 the ideal of the closed stratum is `(x_1, …, x_r)` (0.12 with `J = {1, …, r}`),
   `R[F_σ] = R[y^{±1}]` and `P̄ = Fin r →₀ ℕ`: the completion is `R[y^{±1}][[Fin r →₀ ℕ]]`, that is
-  `MvPowerSeries (Fin r) R[y^{±1}]`, a family `c_{a,b}` corresponding to `a ↦ ∑_b c_{a,b} y^b`. Tau
+  `MvPowerSeries (Fin r) R[y^{±1}]` (*principalCompletionEquiv* of ScatteringDiagrams §0.3, for the
+  index set `Fin r` and the lattice `ℤ^s`), a family `c_{a,b}` corresponding to
+  `a ↦ ∑_b c_{a,b} y^b`. Tau
   Ceti's `TauCeti.Toric.completedChartCoeffEquiv` identifies the `t`-adic completion of 0.19 with
   the families `TauCeti.Toric.completedChartFamilies`, multiplied by convolution
   (`TauCeti.Toric.completedChartCoeff_mul`). Since `t^h ∈ (x_1, …, x_r)^h`, the `t`-adic completion
@@ -869,7 +877,8 @@ Special cases:
 All these identifications commute with every coefficient change `R → S` (`map` of 0.22 along
 `R[F_σ] → S[F_σ]`).
 
-*Needs:* 0.4, 0.5, 0.8, 0.10, 0.11, 0.12, 0.19, 0.22; AnalyticToricGeometry Layer 0; Tau Ceti
+*Needs:* 0.4, 0.5, 0.8, 0.10, 0.11, 0.12, 0.19, 0.22; AnalyticToricGeometry Layer 0;
+ScatteringDiagrams §0.3; Tau Ceti
 `TauCeti.Toric.IsToricCone.fg_dualSemigroup`, `TauCeti.PositiveDegrees.ofFG`,
 `TauCeti.Toric.completedChartCoeffEquiv`, `TauCeti.Toric.completedChartFamilies`,
 `TauCeti.Toric.completedChartCoeff_mul`; Mathlib `AdicCompletion`, `MvPowerSeries`.
@@ -902,7 +911,7 @@ Mathlib (`AddMonoidAlgebra`, `Finsupp.comapDomain`, ideal quotients, `AlgebraicG
 Tau Ceti (`TauCeti.SplitTorus.groupScheme`, `TauCeti.Toric.Fan`); AnalyticToricGeometry Layers 0
 and 5; SchemeAndStackFoundations Layer 0 and Layer 1; AdicSpacesPartIII F0; ShimuraVarieties 2.1;
 ReductiveGroups Layer 7. The finite-overlap hypothesis of 0.14–0.15 is proved for Shimura data in
-1.5.
+1.5. ScatteringDiagrams §§0.1, 0.3 and 4.1 are used in 0.22–0.23.
 
 ## Layer 1: rational boundary and mixed data
 
@@ -4629,6 +4638,10 @@ AnalyticToricGeometry Layers 0, 2, 3, 4 and 5 as above: the supporting-character
 normal form of Layer 4 in 2.6, and the support criterion of Layer 5 in 0.17 and 4.1. ReductiveGroups
 Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Layer 10 is compared in 8.54.
 Gordan's lemma of AnalyticToricGeometry Layer 0 is used in 0.23.
+ScatteringDiagrams §0.3 (the completion of a filtered `R`-algebra,
+*AlgFiltration.completionSubalgebra*, and *principalCompletionEquiv*) is used in `limit` of 0.22 and
+in the regular case of 0.23, and its §4.1 (the degree completion of positive degree data as in its
+§0.1, over a commutative `ℚ`-algebra) in `limit` of 0.22.
 
 ### From other roadmaps
 
