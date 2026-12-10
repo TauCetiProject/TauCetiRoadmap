@@ -341,6 +341,25 @@ Here κ is Kummer, and the second −1 is the nontrivial element of μ₂, not t
 
 *Needs:* §§1.1–1.6, §1.8's independent early Chern construction, ReductiveGroupsPartII RG2.3.7's Lang theorem, the compact-classical and Lang comparison, and group-homology UCT.
 
+### 1.11 Coefficient Bocksteins and slant components of the étale classes
+
+Let A be a commutative ring in which 2 is invertible, G a discrete group, ρ:G→GL_N(A) a representation and i ≥ 1. For m ∈ {2,4} write cᵢ^(m)(ρ) ∈ H²ⁱ_et(Spec A,G;μ_m^⊗i) for the equivariant class of §1.8, the group hypercohomology class in H²ⁱ(G;RΓ_et(Spec A,μ_m^⊗i)) given by SchemeKTheoryOperations §7.3a (T2). For k ≥ 0 and z ∈ H_k(G;𝔽₂) let `z∖cᵢ^(2)(ρ) ∈ H^(2i−k)_et(Spec A,μ₂^⊗i)` be the slant product: the component in Hom(C_k(G),RΓ^(2i−k)) of a cocycle representing cᵢ^(2)(ρ), evaluated on a cycle of C_k(G)⊗𝔽₂ representing z, where `C_•(G)` is the complex of inhomogeneous chains of G with ℤ coefficients, the coinvariants of the standard resolution (Mathlib `groupHomology.inhomogeneousChains` for the trivial representation ℤ), so that C_•(G)⊗𝔽₂ computes H_•(G;𝔽₂) and a cocycle representing cᵢ^(2)(ρ) is a cocycle of the total complex of Hom(C_•(G),RΓ); the value is a well-defined class because RΓ_et(Spec A,μ₂^⊗i) consists of 𝔽₂-modules, and groups of negative degree are zero. Let β_G:H_k(G;𝔽₂)→H_(k−1)(G;𝔽₂) be the Bockstein of 0→ℤ/2→ℤ/4→ℤ/2→0, and β_et:H^j_et(Spec A,μ₂^⊗i)→H^(j+1)_et(Spec A,μ₂^⊗i) the connecting map of 0→μ₂^⊗i→μ₄^⊗i→μ₂^⊗i→0, the sequence 0→ℤ/2→ℤ/4→ℤ/2→0 tensored over ℤ/4 with μ₄^⊗i, which is exact because μ₄^⊗i is étale-locally free of rank one over ℤ/4. Prove that for every k ≥ 1 and z ∈ H_k(G;𝔽₂)
+
+```text
+β_et(z∖cᵢ^(2)(ρ)) = (β_G z)∖cᵢ^(2)(ρ)   in H^(2i−k+1)_et(Spec A,μ₂^⊗i).
+```
+
+For A = ℝ and i = 2 the two sides compare the component of the mod-two class c₂(ρ) on H₃(G;𝔽₂), with values in H¹_et(ℝ,μ₂^⊗2), and its component on H₂(G;𝔽₂), with values in H²_et(ℝ,μ₂^⊗2).
+
+The proof is a cochain computation. The reduction μ₄^⊗•→μ₂^⊗•, the tensor powers of ζ↦ζ², respects products and carries the Kummer boundary of 1→μ₄→𝔾_m→𝔾_m→1 (fourth powers) to that of 1→μ₂→𝔾_m→𝔾_m→1 (squares), through the map of sequences that is ζ↦ζ² on μ₄, x↦x² on the middle term and the identity on the right. It is therefore a morphism of theories, and T7 carries cᵢ^(4)(ρ) to cᵢ^(2)(ρ). Compute RΓ_et by Godement resolutions, which turn the coefficient sequence into a short exact sequence of complexes C₂→C₄→C₂. Let x̃ be a cocycle with values in C₄ representing cᵢ^(4)(ρ), so that its reduction x represents cᵢ^(2)(ρ), and lift z to an integral chain z̃ with ∂z̃ = 2w̃, so that w̃ reduces to a cycle representing β_G z. Then x̃_k(z̃) reduces to x_k(z), and its coboundary is ±x̃_(k−1)(∂z̃) = ±2x̃_(k−1)(w̃), the image under C₂→C₄ of ±x_(k−1)(w̃), because multiplication by 2 on μ₄^⊗i is the reduction followed by the inclusion. By the definition of the connecting map, β_et(z∖cᵢ^(2)(ρ)) = (β_G z)∖cᵢ^(2)(ρ); the sign is irrelevant modulo two.
+
+*Needs:* §1.8; SchemeKTheoryOperations §7.3a (T2 and T7); Mathlib `groupHomology.inhomogeneousChains`.
+
+**Checks.**
+
+- Over ℝ complex conjugation inverts μ₄, so it acts trivially on μ₄^⊗2: μ₂^⊗2 = ℤ/2 and μ₄^⊗2 = ℤ/4 are constant, and for i = 2, β_et is the Bockstein of 0→ℤ/2→ℤ/4→ℤ/2→0 on H*(Gal(ℂ/ℝ);𝔽₂) = 𝔽₂[t]; it sends t to t² and is bijective from H¹ onto H². For i = 1 the sequence 0→μ₂→μ₄→μ₂→0 is twisted, and β_et sends −1 ∈ H⁰(ℝ,μ₂) to the nonzero class, since a square root s of −1 satisfies conj(s)/s = −1; for the constant sequence this map would be zero.
+- The identity uses the lift of cᵢ^(2)(ρ) to μ₄^⊗i coefficients and fails for a class without one. Over ℝ, H*_et(Spec ℝ,G;μ₂^⊗2) = H*(G×Gal(ℂ/ℝ);𝔽₂); for G = ℤ/2, with H*(G;𝔽₂) = 𝔽₂[x], take the degree-two class x⊗t and z the generator of H₂(G;𝔽₂). Then z∖(x⊗t) = 0, whereas β_G z generates H₁(G;𝔽₂) and (β_G z)∖(x⊗t) = t ≠ 0. Accordingly x⊗t has nonzero Bockstein x²⊗t + x⊗t² and does not lift to ℤ/4 coefficients.
+
 ### Examples
 
 The groups in degrees one, two and three are respectively 0,0,ℤ/3 for 𝔽₂ and ℤ/2,0,ℤ/8 for 𝔽₃. These force the fibre model to retain odd homotopy even when determinant is trivial. Over 𝔽₅, finite coefficients modulo four have two adjacent positive groups ℤ/4; the integral even group remains zero. Under 𝔽₂ ⊂ 𝔽₄, the degree-three transfer/restriction pair distinguishes the geometric-series multiplier 5 from the degree 2.
@@ -1552,6 +1571,20 @@ For finite L/ℚ₂ and its valuation ring V, with residue field 𝔽_q, q even,
 - The finite-even-field input controls the residue term, while §6.12a's dyadic field comparison controls the fraction-field term; neither term can be omitted from localization.
 - Uncountable uniquely divisible integral K-groups from §6.10 are consistent with a 2-adic comparison and forbid calling integral K(V) itself derived complete.
 
+### 6.15 Rigidity for extensions of separably closed fields
+
+Let F ⊂ E be separably closed fields and n ≥ 1 an integer invertible in F. Prove that restriction K(F;ℤ/n) → K(E;ℤ/n) is an equivalence, and that for every prime ℓ invertible in F restriction K(F;ℤ_ℓ) → K(E;ℤ_ℓ) of the completed spectra of §1.6 is an equivalence. Every extension of algebraically closed fields is included.
+
+By the coprime decomposition of §1.1, natural in ring maps, it suffices to take n = ℓ^ν with ℓ a prime invertible in F. Both fields have cd_ℓ = 0, so by §6.5a the comparison from K(−;ℤ/ℓ^ν) to periodic étale K-theory is an isomorphism in every nonnegative degree, and the separably closed coefficient identification gives K_(2i)(−;ℤ/ℓ^ν) ≃ μ_(ℓ^ν)^⊗i and K_(2i+1)(−;ℤ/ℓ^ν) = 0 for i ≥ 0; negative groups vanish (§1.1). The groups μ_(ℓ^ν)(F)^⊗i and μ_(ℓ^ν)(E)^⊗i are cyclic of order ℓ^ν: x^(ℓ^ν) − 1 is separable because ℓ is invertible, so it has ℓ^ν roots in a separably closed field. So in every degree the source and the target of restriction are finite groups of the same order, and it suffices that restriction is injective. The field E is the filtered union of its finitely generated F-subalgebras A, and K(−;ℤ/ℓ^ν) preserves filtered colimits (§1.1), so a class x of K_n(F;ℤ/ℓ^ν) that vanishes in K_n(E;ℤ/ℓ^ν) vanishes in K_n(A;ℤ/ℓ^ν) for some A. The quotient of A by a maximal ideal is a finite extension F′ of F, purely inseparable because F is separably closed; its degree q is a power of the characteristic exponent of F, prime to ℓ. The image of x in K_n(F′;ℤ/ℓ^ν) vanishes. Restriction along F → F′ followed by the transfer of §1.1 (GeneralAlgebraicKTheory §7.7) is induced by the functor V ↦ F′ ⊗_F V on finite-dimensional F-vector spaces, which is isomorphic to V ↦ V^q, so it is multiplication by q on K(F;ℤ/ℓ^ν). Hence qx = 0, and x = 0 because x is killed by a power of ℓ. Restriction is therefore an isomorphism on every homotopy group, hence an equivalence, and the completed statement follows by taking homotopy limits over ν.
+
+*Needs:* §§1.1, 1.6, 6.5a; GeneralAlgebraicKTheory §7.7.
+
+**Checks.**
+
+- ℝ ⊂ ℂ is excluded, since ℝ is not separably closed: K₁(ℝ;ℤ/2) contains K₁(ℝ)/2 = ℝˣ/(ℝˣ)² ≅ ℤ/2 (§1.1), whereas K₁(ℂ;ℤ/2) = 0.
+- Invertibility of n cannot be dropped. Let E be a separable closure of 𝔽̄_p(t) and n = p. Then K₁(𝔽̄_p;ℤ/p) = 0 by §1.6, whereas K₁(E;ℤ/p) contains Eˣ/(Eˣ)^p, which is nonzero because t has no p-th root in E: t^(1/p) is purely inseparable of degree p over 𝔽̄_p(t).
+- The integral groups are not compared. For ℚ̄ ⊂ ℂ the map ℚ̄ˣ → ℂˣ on K₁ is not onto, ℂˣ being uncountable, while K₁(−;ℤ/n) = 0 on both sides, every unit of a separably closed field with n invertible being an n-th power, and K₂(−;ℤ/n) ≅ μ_n on both sides.
+
 ### Examples
 
 Compute the displayed completed groups for ℚ₂, ℚ₃, an unramified quadratic extension and ℚ₅(ζ₅); compare their integral torsion and completion kernels. For E = 𝔽₃((t)), retain the order-two K₂ quotient and the uncountable divisible kernel even though completed K₂ is zero. Use the dense inclusion P = ℤ_(p) ↪ T = ℤₚ from §0.0 as an elementary model of a dense integral image with a nontrivial rational cokernel. These examples distinguish integral, finite-coefficient, ordinary-completed and derived-completed information.
@@ -1671,6 +1704,10 @@ Section 3.0a supplies the shared integral cycle complexes and higher Chow groups
 Global arithmetic applications use the finite residue groups, transfer normalization, integral local torsion/divisibility and completion maps supplied here. Global number-field w-invariants are outside this roadmap. K3BlochGroups uses the finite-field K₃ group and its compatible local weight-two edge, while HabiroNumberFields uses the prime-to-residue-characteristic reduction square.
 
 P-adic regulator applications use completed K₃ of unramified local factors and the semilocal map λ_(F,p), with the p = 2,3 torsion retained; their regulator construction and analytic/de Rham comparison are outside this roadmap. PadicHodgeRegulators and AnabelianGeometryAndNonabelianChabauty use the ℓ-adic classes of §1.8 over fields and rings of S-integers in their inverse-limit form; §1.8 gives their compatibility with transfer only after multiplication by the weight or rationally. Hermitian applications may consume the early edge and local/finite-field comparisons. Profinite arithmetic applications may use the Tate-module comparison but must distinguish the integral completion kernel from the full divisible subgroup.
+
+SymplecticReidemeisterTorsionModSquares §8.2 uses §1.11 over ℝ in weight two for the discrete group Sp₂ᵣ(ℝ) and its standard representation: the coefficient Bockstein of the component of c₂ on H₃(G;𝔽₂) is the component on H₂(G;𝔽₂) evaluated on homological Bocksteins.
+
+MotivesAndAlgebraicCyclesPartII §7.6 uses §6.15 for extensions of algebraically closed fields, with coefficients invertible in the smaller field.
 
 ## Provenance
 

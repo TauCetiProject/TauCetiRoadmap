@@ -1364,6 +1364,54 @@ Ch. XVI, uncertified):
 - For `ℤ → ℤ/2`, `M = N = ℤ/2`, (c) is 3.4's first Check, abutting to `Ext^n_ℤ(ℤ/2, ℤ/2)`.
 - For `f` the identity, all three sequences are concentrated in one column or one row.
 
+### 4.5 Naturality of the two-column Künneth sequence
+
+Let `R` be a commutative ring with `Tor^R_i = 0` for `i ≥ 2`, let `K`, `K′`, `L`, `L′` be
+bounded-above complexes of `R`-modules, and let `f : K → K′` and `g : L → L′` be chain maps. Prove
+that for every `n` the maps `⊕_{i+j=n} Hⁱ(f) ⊗ Hʲ(g)`, `Hⁿ(f ⊗^L g)` and
+`⊕_{i+j=n+1} Tor^R_1(Hⁱ(f), Hʲ(g))` form a morphism from the two-column sequence of 4.3 for `K`
+and `L`, `0 → ⊕_{i+j=n} Hⁱ(K) ⊗ Hʲ(L) → Hⁿ(K ⊗^L L) → ⊕_{i+j=n+1} Tor^R_1(Hⁱ(K), Hʲ(L)) → 0`,
+to the one for `K′` and `L′`: both squares commute, the left one with the cross products as its
+horizontal maps. None of the three vertical maps depends on a choice, so the sequence is a functor
+of the pair `(K, L)` of bounded-above complexes and of pairs of chain maps.
+
+Route: let `P → K` and `P′ → K′` be the projective Cartan–Eilenberg resolutions of 4.3 and lift
+`f` to a morphism `φ : P → P′` of Cartan–Eilenberg resolutions (2.6). It preserves the index of
+the rows, so `Tot(φ) ⊗ g : Tot(P) ⊗ L → Tot(P′) ⊗ L′` is a morphism of the filtered complexes
+`F^s = Tot(rows of P of index ≥ s) ⊗ L` of 4.3, and on `Hⁿ` it induces `Hⁿ(f ⊗^L g)` under the
+identifications with `K ⊗^L L` and `K′ ⊗^L L′` (DerivedModuleAlgebra §0.2). A filtered morphism
+is a morphism of the converging structures through the canonical presentations (1.2;
+SpectralSequencesAndConvergence §3.3), and on page `2` it is `⊕ Tor^R_{−p}(Hⁱ(f), Hʲ(g))`, by the
+naturality from page `2` of 4.3. With two columns `p ∈ {−1, 0}` every `d_r` with `r ≥ 2` vanishes,
+so `E₂ = E_∞` compatibly with the morphism (SpectralSequencesAndConvergence §§1.3–1.4), and the
+induced filtration of `Hⁿ` is `0 ⊆ F^0 Hⁿ ⊆ F^{−1} Hⁿ = Hⁿ` (SpectralSequencesAndConvergence §3.4).
+The two-column sequence is `0 → F^0 Hⁿ → Hⁿ → Hⁿ/F^0 Hⁿ → 0` read through `E_∞^{0,n} ≅ F^0 Hⁿ` and
+`E_∞^{−1,n+1} ≅ Hⁿ/F^0 Hⁿ`. A morphism `(e, h)` of converging structures maps it to the
+corresponding sequence, because `h` preserves `F^0` and `β′ ∘ E_∞(e) = gr(h) ∘ β`; the left square
+is the square of the edge maps, which are the cross products (4.3).
+
+*Needs:* §§1.2, 2.6, 4.3; SpectralSequencesAndConvergence §§1.3, 1.4, 3.3, 3.4; DerivedModuleAlgebra
+§0.2; Tau Ceti `HomologicalComplex.homologyKunnethShortComplexMap`.
+
+**Checks.**
+
+- *The middle map is not determined by the outer ones.* Over `R = ℤ` let `K = (ℤ →(×2) ℤ)` in
+  degrees `−1, 0`, `K′ = ℤ/2` placed in degree `−1`, `L = L′ = ℤ/2[0]`, `g = id`, and let `f` be
+  reduction modulo `2` in degree `−1`. Then `H(f) = 0`, as `H^{−1}(K) = 0` and `H^0(K′) = 0`, so
+  both outer vertical maps vanish. At `n = −1` the upper row is
+  `0 → 0 → H^{−1}(K ⊗ ℤ/2) → Tor_1(ℤ/2, ℤ/2) → 0` and the lower row is
+  `0 → ℤ/2 ⊗ ℤ/2 → H^{−1}(K′ ⊗^L ℤ/2) → 0 → 0`, and the middle map is an isomorphism of groups of
+  order two: lift `f` to the free resolution `ℤ →(×2) ℤ` of `K′` in degrees `−2, −1` by the
+  identity in degree `−1`, and tensoring with `ℤ/2` gives the identity of `ℤ/2` in degree `−1`. So
+  no splitting of the sequence is natural in `K`.
+- In the setting of 4.3's Check on Tau Ceti's Künneth sequence (`ℕ`-indexed chain complexes over a
+  ring of global dimension at most one, with `L` and `L′` complexes of projective modules), the
+  three vertical maps for chain maps `φ : K → K′` and `ψ : L → L′` are the components of Tau Ceti's
+  `HomologicalComplex.homologyKunnethShortComplexMap φ ψ`: `Hₚ(φ) ⊗ H_q(ψ)`, the map induced by
+  `φ ⊗ ψ`, and `Tor₁(Hₚ(φ), H_q(ψ))`. That declaration needs projective cycles and boundaries of
+  `L` and `L′`; 4.5 asks nothing of the second factor, and covers a bounded-above complex `K` of
+  flat modules with an arbitrary `L`.
+
 ### Examples
 
 AlgebraicTopology §5.1's Künneth spectral sequence of singular chains of `X × Y` is 4.3 for the
@@ -1377,6 +1425,8 @@ instance of 4.2(a).
 Layers 1–3; SpectralSequencesAndConvergence §§1.3, 3.4, 5.3; DerivedModuleAlgebra
 §0.2; Mathlib Tor, Ext and change of rings; Tau Ceti's filtered-complex spectral sequence, K-flat
 complexes, cross products and first-quadrant bicomplexes.
+Section 4.5 also uses SpectralSequencesAndConvergence §§1.4 and 3.3 and Tau Ceti's natural Künneth
+short complexes.
 
 ## Layer 5: products
 
@@ -1656,6 +1706,7 @@ spectral sequence; Layer 5 for multiplicativity; StableHomotopyKTheory §7.22.
   followed by invariants under `G/N`, and the homological form through coinvariants), the Künneth
   and universal-coefficient sequences of group (co)homology as Layer 4, and the multiplicativity of
   the extension sequence through the filtered-complex pairings of Layer 5.
+  Its §5.1 uses 4.5, the naturality of the two-column Künneth sequence in both complexes.
 - **InverseGaloisAndArithmeticFundamentalGroupsPartII** (its composite Tor sequence
   `Tor^{R̄}_i(k, Tor^R_j(R̄, M)) ⇒ Tor^R_{i+j}(k, M)` and its hyperhomology sequence of a
   bounded-below chain complex of right modules tensored with a left module, over a graded, possibly
@@ -1979,6 +2030,12 @@ dimension, and the resolutions of unbounded complexes with exact kernel or coker
   (`TauCeti/CategoryTheory/Preadditive/Tower/Difference.lean`): the map `1 − s` on `∏ Fₙ` whose
   cokernel is `lim¹`. Assumed: nothing beyond these; no instance of repleteness for `ModuleCat` is
   used from the pin, that being SpectralSequencesAndConvergence §7.2's.
+- `HomologicalComplex.homologyKunnethShortComplexMap`
+  (`TauCeti/Algebra/Homology/Monoidal/Homology/Kunneth/Sequence/Basic.lean`): for chain maps
+  `φ : K → K′` and `ψ : L → L′`, where `L` and `L′` satisfy the projectivity hypotheses of the
+  Künneth sequence above, the morphism of Künneth short complexes with components
+  `Hₚ(φ) ⊗ H_q(ψ)`, the map induced by `φ ⊗ ψ` on `H_{m+1}`, and `Tor₁(Hₚ(φ), H_q(ψ))`. Compared in
+  a Check of 4.5.
 
 ### From TauCetiRoadmap.SpectralSequencesAndConvergence
 
