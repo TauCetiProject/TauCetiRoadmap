@@ -45,7 +45,8 @@ Suggested home: `TauCeti/NumberTheory/Quaternion/`, with subdirectories `Ramific
   under algebra isomorphisms of symbol algebras without `2` regular, and of the trace under one
   with `M₂(A)`; the necessity of `2, a, b ∈ A^×` for `Q ≃ M₂(A)`; the embedding of `A` in `Q` and
   the topological properties of coefficient change; the unit-group topology with the subspace
-  criterion; and `B̂`, `B̂^×` as restricted products over the finite places.
+  criterion; and `B̂`, `B̂^×` as restricted products over the finite places, the second being the
+  case `GL_1(B)` of AdelicAlgebraicGroups AA.1.2, derived here from the first.
 - **Lattices and orders in `ℍ[F,a,b]`** (Layer 1): the comparison with generic multiplier orders, the trace discriminant and
   determinant reduced discriminant of a lattice, and the cubic discriminant of an order, the trace dual and codifferent, maximal orders and the
   criterion `discrd O = disc B`, the discriminant data of local maximal orders, the statements on
@@ -357,6 +358,10 @@ milestone under *Scope and ownership*.
   level change for a definite algebra over ℚ. Layer 3 identifies `Cls O` with `Cl(Ô^×)`. The Hurwitz order's maximality, its
   `24` units, its single class and its mass `1/12` are proved here (1.7, 1.13, 3.8, 5.6), not
   consumed.
+  AA.1.2 *restricted-product-comparison* (`G(𝔸_{F,f}) ≃ₜ* Πʳ v, [G(F_v), 𝓗(𝒪_v)]` for an integral
+  model `𝓗` over the ring of integers) is not consumed either: its case `GL_1(B)`, with the
+  integral model given by `O`, is the unit-group comparison of §0.8, which derives it from the
+  ring isomorphism for `B̂`.
 - **From Fuchsian orbifolds:** Layers 0–5 supply the effective action, the elliptic points and
   coarse quotient (Layer 1), measurable fundamental domains, covolume and cofiniteness (Layer 2,
   item 1), the compactification (Layer 4), and the genus through `χ = 2 − 2g` and Riemann–Hurwitz
@@ -906,7 +911,12 @@ carrying `O.baseChange R_v` onto `O_v`.
   Ceti's `IsDedekindDomain.FiniteAdeleRing.unitsContinuousMulEquiv`. Through the identification of
   `R_v ⊗[R] B` with `B_v` above, this restricted product is, as a group, `FiniteIdeles F O`, the
   finite part of ClassicalArithmeticCompletion §7.72's `J(B)` at `Λ = O`, and the diagonal
-  `B^× → B̂^×` is `TauCeti.OrderIdeles.principal`.
+  `B^× → B̂^×` is `TauCeti.OrderIdeles.principal`. This isomorphism of topological groups is the
+  case `G = GL_1(B)` of AdelicAlgebraicGroups AA.1.2 *restricted-product-comparison*, for the
+  integral model over `R` whose points in a commutative `R`-algebra `C` are `(O ⊗_R C)^×`, so
+  that its local integral points are the `O_v^×`, with the point topology read as the unit-group
+  topology as in AA.5.3; here it is derived from the ring isomorphism for `B̂`, which AA.1.2 does
+  not state.
 - `∏_v O_v^×`, the finite part of ClassicalArithmeticCompletion §7.72's `U(O)` and the image of
   `unitIdeles F O`, is a compact open subgroup of `B̂^×`: it is the everywhere-integral subgroup
   `TauCeti.integralSubgroup` of the restricted product, as `unitIdeles F O` is that of
@@ -1623,7 +1633,8 @@ set `Cl(U)` (*quaternion-class-sets*) at `U = Ô^×` and, for totally definite `
 modular varieties R18.3.1's central quotient of `Cl(U)` by the finite ideles of the centre; this milestone states
 the comparison and proves it, and it is the only place a second description of `Cls O` appears.
 *Needs:* 3.1, 3.2; global number fields Layers 4, 6; CAC 7.72, 7.78; AA.5.3;
-HilbertModularVarietiesAndShimuraCurves §R18.5.16a for the Eichler case.
+HilbertModularVarietiesAndShimuraCurves §R18.5.16a for the Eichler case; 0.8 for `B̂^×` as a
+restricted product and `Ô^× = ∏_v O_v^×` in it.
 
 ### 3.5 Finiteness of class and type sets
 
@@ -1759,6 +1770,7 @@ D = 11 has two ideal classes and two types; D = 37 has three classes and two typ
 ### Dependencies
 
 Layer 1; ClassicalArithmeticCompletion §§7.72, 7.78; AdelicAlgebraicGroups §§3.4, 5.3; ArithmeticFuchsianGroups §§1.2, 1.4; HilbertModularVarietiesAndShimuraCurves §§R18.5.16a–R18.5.16b (3.4, 3.9); GlobalNumberFields Layers 4 and 6.
+3.4 also uses §0.8.
 
 ## Layer 4: indefinite algebras — Eichler's theorems from strong approximation
 
@@ -3197,6 +3209,7 @@ untwisted, one pair for each `S`: two classes, the LMFDB's `39.1` being the pair
   7.72, 7.78, global number fields Layers 4–6 and AA.5.3; 3.5 needs AA.3.4, AA.5.3 and
   ArithmeticFuchsianGroups §1.4; 3.4 and 3.9 consume HilbertModularVarietiesAndShimuraCurves
   §§R18.5.16a–R18.5.16b; 3.6 and 4.6 consume ArithmeticFuchsianGroups §1.2; 3.8 needs 1.13.
+  3.4 also needs §0.8.
 - **Layer 4** (indefinite) needs Layer 3, AA.4.2, AA.4.6 and CAC 7.44, 7.60, 7.98. **Layer 5** (mass)
   needs Layer 3, 2.4, AA.5.3 and, for the weights of Eichler orders in 5.1,
   HilbertModularVarietiesAndShimuraCurves §R18.5.16a; Layers 4 and 5 are independent of each other.
