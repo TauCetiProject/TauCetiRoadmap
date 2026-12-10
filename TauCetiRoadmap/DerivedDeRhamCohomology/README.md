@@ -366,7 +366,9 @@ For a Noetherian local ring `(R, 𝔪, k)` define the complete-intersection defe
 regular local ring `Q` onto the `𝔪`-adic completion of `R`, with kernel `I` and `μ(I)` the minimal
 number of generators of `I`, `cid(R) = dim R − dim Q + μ(I)`. Both André–Quillen groups are finite
 dimensional, since such a `Q` exists (apply 0.19 to the map from `ℤ` localized at the residue
-characteristic, `ℚ` in residue characteristic zero); `D₁(k|R, k) ≅ 𝔪/𝔪²`, and the right side of the
+characteristic, `ℚ` in residue characteristic zero, and take for `Q` the middle ring of the Cohen
+factorization, which is regular, being flat over a regular ring with regular closed fibre);
+`D₁(k|R, k) ≅ 𝔪/𝔪²`, and the right side of the
 formula does not depend on the presentation. Prove Avramov's additivity: for a flat local homomorphism
 `φ : (R, 𝔪, k) → (S, 𝔫, ℓ)` of Noetherian local rings with closed fibre `F = S/𝔪S`,
 `cid(S) = cid(R) + cid(F)`.
@@ -384,11 +386,12 @@ and the transitivity sequence of `R → R̂ → k` gives `D_n(k|R, k) ≅ D_n(k|
 *Needs:* §0.18; §0.19; §0.22; DerivedModuleAlgebra §0.7 Degree zero and the naive cotangent complex;
 DerivedModuleAlgebra §0.8 The cotangent transitivity triangle; DerivedModuleAlgebra §0.10 Derived base
 change of the cotangent complex; Mathlib `IsRegularLocalRing`, `AdicCompletion`,
-`Submodule.spanFinrank`, `ringKrullDim`, `Module.Flat`.
+`AdicCompletion.flat_of_isNoetherian`, `Submodule.spanFinrank`, `ringKrullDim`, `Module.Flat`; Tau Ceti
+`TauCeti.IsRegularLocalRing.of_hasGoingDown_of_quotient_map_maximalIdeal` (regularity ascends along a
+flat local map with regular closed fibre), `TauCeti.AdicCompletion.ringKrullDim_eq`.
 
-Lean: `DerivedDeRham.completeIntersectionDefect`,
-`DerivedDeRham.completeIntersectionDefect_eq_presentation`,
-`DerivedDeRham.completeIntersectionDefect_add_of_flat`.
+Lean: `DerivedDeRham.completeIntersectionDefect`, with the presentation formula and the additivity
+along flat local homomorphisms as theorems about it.
 
 **Checks.**
 
