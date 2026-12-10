@@ -91,7 +91,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - The zero additive family is the coordinatewise unit 1 and has norm 1. For a base unit a viewed in a degree-p² extension its norm is a^(p²), whereas a general nonfixed unit has a product of conjugates; after tensoring N(u⊗b)=N(u)⊗b.
 - On an ω-eigenvector the projector is (p²−1)⁻¹(p²−1)=1; on an η-eigenvector with η≠ω its character sum is 0. The zero family projects to zero.
 
-*Needs:* `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §5.2 (gap:compact-coefficient-duality); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3.
+*Needs:* `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §5.3; PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3.
 
 ### 0.3 Two-variable omega-unit freeness
 
@@ -99,17 +99,17 @@ U∞ is a finite free Λ₂=O[[Γ]]-module of rank two, with its compact module 
 
 (Rubin87, Proposition 1.1, p.407; Win80, §4, theorem (i),(iii), pp.91–92; §§5.2–5.5.3, pp.93–98; Rubin87 line 116; Win80 line 112; Win80 line 192; Win80 line 296.)
 
-For the norm-control contract's general finite K/ℚ_p, G=Δ×Γ with Γ≃ℤ_p² and nontrivial irreducible ℚ_p-character ψ of Δ, prove for every n≥0 that Z∞,ψ/I_n Z∞,ψ is finite free over A_ψ of rank [K:ℚ_p]p^(2n), provided μ_(p∞)(K∞)={1} or ψ differs from the tame cyclotomic character. This finite-level freeness is a target here, with the same Win80 §§5.2–5.5.3 locator.
+For the general finite K/ℚ_p of SelmerIwasawaCohomology §4.30, G=Δ×Γ with Γ≃ℤ_p² and nontrivial irreducible ℚ_p-character ψ of Δ, prove for every n≥0 that Z∞,ψ/I_n Z∞,ψ is finite free over A_ψ of rank [K:ℚ_p]p^(2n), provided μ_(p∞)(K∞)={1} or ψ differs from the tame cyclotomic character. This finite-level freeness is a target here, with the same Win80 §§5.2–5.5.3 locator.
 
-A proof route is as follows. Start with the norm-control contract's kernel/cokernel and coinvariant-to-norm-image identifications. Use finite local reciprocity, the logarithm lattice and the rational normal basis to compute the finite-level rank; show that the stated tame component has no p-power torsion, and use that A_ψ is a DVR to obtain finite freeness (Win80 line 301; Win80 line 321). Pass to the limit by topological Nakayama. For U∞ the base degree is two and ψ corresponds to ω; the cyclotomic tame character is ω^(p+1), distinct from ω.
+A proof route is as follows. Start with the kernel, cokernel and coinvariant identifications of SelmerIwasawaCohomology §4.30 (Win80, Lemma 5.2, pp.93–94, and the Proposition of §4, part (i), p.92). Use finite local reciprocity, the logarithm lattice and the rational normal basis to compute the finite-level rank; show that the stated tame component has no p-power torsion, and use that A_ψ is a DVR to obtain finite freeness (Win80 line 301; Win80 line 321). Pass to the limit by topological Nakayama. For U∞ the base degree is two and ψ corresponds to ω; the cyclotomic tame character is ω^(p+1), distinct from ω.
 
 **Checks.**
 
 - At p=5 the tame exponents of ω and the cyclotomic character are 1 and 6 modulo 24, so the exceptional characters are different. Rank two gives finite coinvariant O-rank 2·5^(2n): 2 at n=0 and 50 at n=1.
-- For the cyclotomic ℤ_p-extension F′/Φ, local reciprocity identifies Z(Φ)/N Z(F′) with ℤ_p, with trivial Galois action; it is nonzero. On a nontrivial tame character this quotient has component zero, while the trivial component remains ℤ_p. The norm-control contract therefore does not assert surjectivity on every tame component.
+- For the cyclotomic ℤ_p-extension F′/Φ, local reciprocity identifies Z(Φ)/N Z(F′) with ℤ_p, with trivial Galois action; it is nonzero. On a nontrivial tame character this quotient has component zero, while the trivial component remains ℤ_p. SelmerIwasawaCohomology §4.30 therefore does not assert surjectivity on every tame component.
 - At p=5,n=2 the nonexceptional rank is 2·5⁴=1250, and its π-torsion subgroup has cardinal 1. As a negative model, M=O with γ₊ acting by 6 and γ₋ by 1 has level-zero coinvariants O/(6−1)=O/5O, with 25 elements all killed by 5. The nonexceptional hypothesis excludes the cyclotomic Tate component represented by this model.
 
-*Needs:* §0.2; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; IntegralIwasawaTheory §7.2 (gap:general-unit-norm-control); Mathlib normal basis.
+*Needs:* §0.2; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; SelmerIwasawaCohomology §4.30; Mathlib normal basis.
 
 ### 0.4 The inverse Tate twist
 
@@ -157,7 +157,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - On the untwisted quotient, σ−κ(σ) acts by 0, while σ−1 acts by κ(σ)−1, generally nonzero. On the inverse twist σ−1 acts by 0.
 - For σ′=σ^(1+p), expand the quotient (σ^(1+p)−κ(σ)^(1+p))/(σ−κ(σ)) in Z=σ−κ(σ): its constant term is (1+p)κ(σ)^p, a unit. After the character twist and division by κ(σ)^p, its augmentation is 1+p, equal to 6 at p=5. The two values use different coordinates.
 
-*Needs:* §0.3; §0.4; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; SelmerIwasawaCohomology §3.0 (gap:quadratic-coefficient-coordinates).
+*Needs:* §0.3; §0.4; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; SelmerIwasawaCohomology §§3.0, 3.22.
 
 ### Examples
 
@@ -165,7 +165,7 @@ At p=5, [Φ_0:Φ]=24 and Ψ_0=Φ; the first wild anticyclotomic degree is 5. The
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, LT.8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; IntegralIwasawaTheory §7.2 (gap:general-unit-norm-control); LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; SelmerIwasawaCohomology §3.0 (gap:quadratic-coefficient-coordinates).
+The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, LT.8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; SelmerIwasawaCohomology §4.30; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; SelmerIwasawaCohomology §§3.0, 3.22.
 
 ## Layer 1: Coleman derivatives and signed units
 
@@ -220,7 +220,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - At p=5 let ζ have order 3 in O, with ζ∉ℚ₅, and let d act on the ℤ₅-module O by multiplication by ζ. In O⊗_ℤ₅ O the vector z=(1⊗1+ζ⊗ζ⁻¹+ζ²⊗ζ⁻²)/3 satisfies dz=ζz and has multiplication image 1. Each displayed pure summand fails dz=ζz, so restricting the recipe to pure eigenvectors misses this nonzero vector. Applying the ambient sum followed by the projector retains z.
 - On a genuine omega eigenvector z_ω, the twisted tame average has multiplier (p²−1)⁻¹Σ_d ω(d)⁻¹ω(d)=1; on a different tame character its multiplier is 0. At p=5 these sums are 24/24=1 and 0/24=0, fixing the inverse weight in the projected-generator formula.
 
-*Needs:* §1.1; §0.2; §0.4; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); `PowerSeries.coeff`; `PowerSeries.constantCoeff`; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0.
+*Needs:* §1.1; §0.2; §0.4; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3; `PowerSeries.coeff`; `PowerSeries.constantCoeff`; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0.
 
 ### 1.3 Character Coates–Wiles derivatives
 
@@ -291,7 +291,7 @@ At p=5 the trivial Euler factor is 6/5. A plus element with δ-value 1 has δ_1=
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality); ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2; `PowerSeries.coeff`; `PowerSeries.constantCoeff`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues NCM.5.
+The subsection *Needs:* lines give the internal dependencies. External inputs: PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3; ColemanPowerSeries Layer 1; IntegralIwasawaTheory §7.1; `PowerSeries.derivative`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2; `PowerSeries.coeff`; `PowerSeries.constantCoeff`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.0; PadicMeasuresIwasawaAlgebras §§4.2–4.3; NonordinaryCMSpecialValues NCM.5.
 
 ## Layer 2: Formal Kummer duality and reciprocity
 
@@ -354,7 +354,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - With that same actual dual coordinate, multiplying Q⊗π^(−2) by π gives Q⊗π^(−1), and multiplying once more gives zero. At p=5 the paired values are (−5)(1/25)=−1/5 and (−5)(−1/5)=1=0 modulo O. The finite restriction/norm adjunction uses the same evaluation and local invariant; at the identity extension both sides have the nonzero value −1/5.
 - In O/5O the unramified coefficient trace in the finite Cartier comparison has Tr(1)=2 and Tr(3)=6=1 modulo 5. Thus the order-5 values 1/5 and 3/5 trace to 2/5 and 1/5 modulo ℤ₅; an identity scalar map instead gives 1/5 and 3/5. This tests the coefficient trace as well as nondegeneracy.
 
-*Needs:* §2.2; §0.2; §0.4; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality).
+*Needs:* §2.2; §0.2; §0.4; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3.
 
 ### 2.4 Descent of Kummer duality to the anticyclotomic tower
 
@@ -368,7 +368,7 @@ A proof route is as follows. Dualize Γ⁺-coinvariants on units. The p-power fi
 
 - For a scalar σ-action a on a one-dimensional unit module, inverse twisting changes it to κ(σ)⁻¹a. The required relation is then 1−1=0 when a=κ(σ); using the untwisted relation again gives 1−κ(σ), not 0.
 
-*Needs:* §2.3; §0.5; §2.2; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality).
+*Needs:* §2.3; §0.5; §2.2; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3.
 
 ### 2.5 Wiles’s trace formula in the pi normalization
 
@@ -390,7 +390,7 @@ For the trivial finite group the norm and restriction are identities, so Kummer 
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ClassFieldTheory Layer 5; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; Tau Ceti affine Cartier duality; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; PadicMeasuresIwasawaAlgebras §5.2; LubinTateFormalModulesAndQuasiCanonicalLifts LT.9; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2 (gap:compact-coefficient-duality).
+The subsection *Needs:* lines give the internal dependencies. External inputs: ClassFieldTheory Layer 5; ArithmeticGaloisDuality §§R02.1.2–R02.1.3; Tau Ceti affine Cartier duality; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; PadicMeasuresIwasawaAlgebras §5.2; LubinTateFormalModulesAndQuasiCanonicalLifts LT.9; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; CompletedCohomologyPartII §§3.1–3.2; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3.
 
 ## Layer 3: Signed formal points and annihilators
 
@@ -772,7 +772,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - Ā with a_(p²)=−2p yields parameter −p; assigning +p reverses the required Honda sign.
 - For p=5 the rescaling multiplier is 36≡1 modulo 5. A multiplier 5 has reduction derivative 0 and destroys the disk isomorphism.
 
-*Needs:* §5.8; §5.2; §5.3; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
+*Needs:* §5.8; §5.2; §5.3; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; LubinTateFormalModulesAndQuasiCanonicalLifts §0.4.
 
 ### Examples
 
@@ -780,7 +780,7 @@ At p=5 use the conductor-27 class: μ=36, exceptional fibre bound 12, different 
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7; GrossZagierAndArithmeticHeights §3.7; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4 (gap:formal-point-completion-realization).
+The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7; GrossZagierAndArithmeticHeights §3.7; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts LT.4; LubinTateFormalModulesAndQuasiCanonicalLifts §0.4.
 
 ## Layer 6: The optimal local trace system
 
@@ -1069,9 +1069,9 @@ This roadmap owns the arithmetic inverse limit and its ω-component, the inverse
 The general objects below have these owners; the targets here are their arithmetic applications.
 
 - The unit filtration, its compact-open topology, the principal-unit pro-p theorem and the formal-to-elliptic point homomorphism are already in Tau Ceti. LocalFieldsRamification Layer 1 specifies their local-field interface; ProfiniteArithmetic §1.3 supplies continuous p-adic scalar powers. No second filtration, formal-point homomorphism or scalar-power construction is defined here.
-- The completed group algebra and its compact-module action are already in Tau Ceti. PadicMeasuresIwasawaAlgebras §§1.7, 4.2–4.5 and 5.2 supply measure comparison, coefficient extension, the continuous one-variable O-coordinate with generator comparison, one-variable ring and module structure, and topological Nakayama. SelmerIwasawaCohomology §3.0 owns multivariable coordinates, regular sequences, closed-subgroup quotients and continuous character twists. CompletedCohomologyPartII §§3.1–3.2 owns continuous coefficient duals and compact/discrete biduality. The generic algebra and generic ring-theoretic generation criterion are not targets here. Section 8.1 applies them to the actual derivative and optimal unit.
+- The completed group algebra and its compact-module action are already in Tau Ceti. PadicMeasuresIwasawaAlgebras §§1.7, 4.2–4.5 and 5.2–5.3 supply measure comparison, coefficient extension, also of compact inverse limits, the continuous one-variable O-coordinate with generator comparison, one-variable ring and module structure, and topological Nakayama. SelmerIwasawaCohomology §§3.0 and 3.22 own multivariable coordinates, their coefficient and generator changes, regular sequences, closed-subgroup quotients and continuous character twists; its §4.30 owns norm control for local units in abelian ℤ_p^r-towers. CompletedCohomologyPartII §§3.1–3.2 owns continuous coefficient duals and compact/discrete biduality. The generic algebra and generic ring-theoretic generation criterion are not targets here. Section 8.1 applies them to the actual derivative and optimal unit.
 - IntegralIwasawaTheory §7.1 owns the multiplicative determinant norm and unramified cyclotomic interpolation; ColemanPowerSeries Layer 1 supplies its explicit norm/evaluation refinements. Section 1.1 differs by its height-two formal module, rank-p² scalar algebra and π-division points.
-- LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2 own formal O-modules, logarithms, torsion, Tate modules and reciprocity; LT.4 owns the scalar-Frobenius and unramified Honda comparison; LT.5–LT.8 own integral lattice quotients, quasi-canonical fields, neighboring lattices and the tame/anticyclotomic field comparisons; LT.9 owns formal traces. Section 5.3 applies scalar Frobenius to cyclic-level subgroup descent, §6.1 builds modular images of the supplied quotients, and §6.3 identifies their supplied lattice orbits with the Hecke trace. None rebuilds those foundations.
+- LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2 own formal O-modules, logarithms, torsion, Tate modules and reciprocity, and its §0.4 the number-field models of local fields carrying the elliptic formal-point map; LT.4 owns the scalar-Frobenius and unramified Honda comparison; LT.5–LT.8 own integral lattice quotients, quasi-canonical fields, neighboring lattices and the tame/anticyclotomic field comparisons; LT.9 owns formal traces. Section 5.3 applies scalar Frobenius to cyclic-level subgroup descent, §6.1 builds modular images of the supplied quotients, and §6.3 identifies their supplied lattice orbits with the Hecke trace. None rebuilds those foundations.
 - NonordinaryCMSpecialValues NCM.0–NCM.4 own canonical CM characters, early normalized zeta classes, semilocal comparisons, root numbers and Finis’s unit-value specialization; NCM.5 owns the canonical unramified coefficient and scalar-to-tensor comparison. Section 4.1 owns the auxiliary field, §4.2 the local-unit projection composite, §4.3 the Coleman/dual-exponential normalization, and §§4.4–4.5 their application before signed freeness.
 - The cyclic Tate and Herbrand formalism is already in Tau Ceti. ClassFieldTheory Layers 5–8 own local duality and local reciprocity. ArithmeticGaloisDuality §§R02.1.2–R02.1.3 own coefficient limits. The finite affine Cartier-dual functor is already in Tau Ceti. Section 2.1 owns its comparison with the specific formal division sequence and its obstruction maps, not generic Cartier duality or a new continuous-cohomology carrier.
 - ModularCurves Layers 5, 8–9 own affine fine level, cyclic subgroups and coarse stabilizers. ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22, 9.9–9.11, 13.2, 13.7, 16.5 and 17.11 supply composite-level compactifications, good models, correspondences, differential lattices and genuine modular quotients. The genus formula is stated by ModularForms Layer 10B; SchemeAndStackFoundations §3.2 owns scheme Riemann–Hurwitz with different multiplicities, including wild ramification. EllipticCurveModularity R29.5–R29.6 owns the genuine modular parametrization and unconditional modularity. Section 5.2 applies the good-prime Manin-unit theorem for optimal parametrizations, which GrossZagierAndArithmeticHeights §3.7 states.
@@ -1105,13 +1105,13 @@ LocalFieldsRamification Layers 0–3 supply native finite-extension fields, thei
 
 Use §1.7 for the measure/completed-algebra comparison and coefficient extension, §§4.3–4.4 for one-variable O[[T]] ring properties and Weierstrass preparation, §4.2 for module structure, and §4.5 (its target `TauCeti.Iwasawa.exists_completedCoordinate` and continuous-coordinate API) for the coefficient-preserving O-coordinate, inverse continuity and generator comparison T↦(1+T)^a−1 for a∈ℤ_p×. Use §5.2 for compact inverse-limit exactness and topological Nakayama. Quotient duality always uses the actual compact topology and the discrete Φ/O-valued dual. The residual example Λ/(p,T)=𝔽_(p²) has cardinal p², equal to 25 at p=5.
 
-What PadicMeasuresIwasawaAlgebras must provide (gap:compact-coefficient-duality): Finite free coefficient extension O → W commutes, as a topological module equivalence, with the compact inverse limits of §§0.2 and 2.3, including ℤ_p → O for the ambient principal-unit limit.
+Use PadicMeasuresIwasawaAlgebras §5.3 for finite free coefficient extension O → W commuting, as a topological module isomorphism, with the compact inverse limits of §§0.2 and 2.3 here, including ℤ_p → O for the ambient principal-unit limit.
 
 ### From TauCetiRoadmap.SelmerIwasawaCohomology
 
 Use §3.0's multivariable coordinate, augmentation regular sequence, closed-subgroup quotient and continuous character twist, specified there under “Coordinates”, “Augmentation regular sequence” and “Involution and twists”. For O a complete DVR with finite residue field and Γ=Γ⁺×Γ⁻≃ℤ_p², these identify Λ₂ with O[[S,T]], a regular local domain of dimension three, and the closed Γ⁺ quotient with O[[T]], of dimension two. The twist Tw_κ sends σ−κ(σ) to κ(σ)(σ−1), preserving its quotient ideal up to the displayed unit.
 
-What SelmerIwasawaCohomology must provide (gap:quadratic-coefficient-coordinates): Relative to §3.0's coordinates and twists, identify the two-variable coordinate under finite free unramified coefficient extension and changes of the selected Γ⁺ and Γ⁻ generators, and prove that specialization of the plus coordinate to zero equals PadicMeasuresIwasawaAlgebras §4.5's selected Γ⁻ coordinate.
+Use §3.22 to identify the two-variable coordinate under finite free unramified coefficient extension and changes of the selected Γ⁺ and Γ⁻ generators, and to identify the specialization of the plus coordinate to zero with PadicMeasuresIwasawaAlgebras §4.5's coordinate for the selected Γ⁻ generator. Use §4.30 for norm control in an abelian tower G=Δ×Γ over a finite K/ℚ_p, Δ of order prime to p and Γ≃ℤ_p^r, r≥1, with Z(F)=lim_E lim_m Eˣ/(Eˣ)^(p^m): in each step F⊆F′ with Gal(F′/F)≃ℤ_p and σ restricting to its topological generator, the norm Z(F′)→Z(F) has kernel (σ−1)Z(F′) and cokernel ℤ_p with trivial action and σ−1 is injective on Z(F′); for nontrivial ψ the projection Z∞,ψ→Z(K_n)_ψ is surjective with kernel I_n Z∞,ψ.
 
 ### From TauCetiRoadmap.CompletedCohomologyPartII
 
@@ -1121,13 +1121,11 @@ Use §3.1's continuous O-dual D_t(M)=Hom_cont,O(M,Φ/O), discrete for compact Ha
 
 IntegralIwasawaTheory §7.1 supplies `colemanSeriesBasis`, `colemanNorm`, `colemanTrace`, `localUnitNormLimit` and `colemanInterpolation` for the multiplicative cyclotomic tower over every finite unramified coefficient field, retaining the coefficient Frobenius in interpolation. ColemanPowerSeries Layer 1 supplies the explicit multiplication-matrix and norm/evaluation comparisons. The finite-free scalar structure has rank p there, whereas §1.1 proves rank p² for [π]_F; the multiplicative theorem is not quoted as height-two interpolation.
 
-What IntegralIwasawaTheory must provide (gap:general-unit-norm-control): For any prime p, finite K/ℚ_p and abelian K∞/K with G=Δ×Γ, Δ finite of order prime to p and Γ≃ℤ_p^r, r≥1, put Z(F)=lim_(K⊆E⊆F, [E:K]<∞) lim_m Eˣ/(Eˣ)^(p^m), with norm transitions in E, and Z∞=Z(K∞); require, for K⊆F⊆F′⊆K∞ with Gal(F′/F)≃ℤ_p and σ∈G restricting to its topological generator, ker(N:Z(F′)→Z(F))=(σ−1)Z(F′), Z(F)/N Z(F′)≃ℤ_p with trivial G-action, and injectivity of σ−1 on Z(F′); moreover, for each nontrivial irreducible ℚ_p-character ψ of Δ, with idempotent e_ψ and A_ψ=e_ψℤ_p[Δ], K_n=K∞^(p^nΓ) and I_n=(γ_1^(p^n)−1,…,γ_r^(p^n)−1) for a ℤ_p-basis γ_i of Γ, require ker(Z∞,ψ→Z(K_n)_ψ)=I_n Z∞,ψ for every n≥0, identifying these coinvariants with the norm image in Z(K_n)_ψ.
-
 ### From TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts
 
 Use LT.0 for the formal O-action and normalized logarithm, including inverse convergence on deep ideals; LT.1–LT.2 for Lubin–Tate construction, actual torsion, Tate module, κ and the local Artin comparison; LT.4 for the unramified Honda comparison with type p−εX² and parameter εp, and its elliptic specialization. Use LT.5–LT.6 for marked integral lattice quotients and descent; LT.7/bko-quasi-fields and LT.7/ringclass-galois for Ψ′_s with degree p^(s−1)(p+1), s≥1, and exact endomorphism order ℤ_p+p^sO. Use LT.7/lattice-neighbors for the one inward and p outward neighbors and their stabilizer orbits. Use LT.8/bko-character-data, LT.8/quadratic-directions, LT.8/bko-fields, LT.8/field-generator-comparisons and LT.8/sign-generator-comparison for the fixed fields, conductor filtration, κ/ω actions and the alternating π/p generators. Use LT.9 for formal traces, tame descent and the adjacent-field trace square. At p=5 the primed degrees 1,6,30 and the tame-fixed degrees 1,5,25 witness the shift.
 
-What LubinTateFormalModulesAndQuasiCanonicalLifts must provide (gap:formal-point-completion-realization): Identify the unramified quadratic local field and every finite extension of Φ used for the elliptic formal-point comparison with a height-one completion of a number field, transporting integer rings, maximal ideals, the chosen elliptic model, formal logarithm, group law and the native formal-point homomorphism compatibly with the finite inclusions used here.
+Use LubinTateFormalModulesAndQuasiCanonicalLifts §0.4 to identify Φ and the finite extensions of Φ used in §5.9 here with height-one completions of number fields, compatibly with their inclusions, transporting integer rings, maximal ideals, the chosen elliptic model, its formal group law and logarithm, and `WeierstrassCurve.formalPointHomAdicCompletion`.
 
 ### From TauCetiRoadmap.ClassFieldTheory and TauCetiRoadmap.ArithmeticGaloisDuality
 
