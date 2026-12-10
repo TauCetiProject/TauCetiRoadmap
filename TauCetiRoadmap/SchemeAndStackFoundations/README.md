@@ -4353,7 +4353,7 @@ p. 35, for the passage from `k'/k`-gerbs to Galois gerbs).
   Stagewise nonempty conjugator sets alone do not give compatible witnesses: the
   inverse-limit argument must use transition maps and additional compactness hypotheses.
 
-### 1.26 Lifting objects of smooth algebraic stacks over henselian pairs
+### 1.31 Lifting objects of smooth algebraic stacks over henselian pairs
 
 Let `(A, I)` be a henselian pair (Mathlib's `HenselianRing A I`) and `X` an algebraic stack (§1.19)
 with a 1-morphism `X → Spec A` that is smooth (`SmoothLocal` of §1.20 for smoothness) and with
@@ -4380,7 +4380,7 @@ finitely generated. The functor need not be faithful (the `B𝔾_m` Check below)
   object it is the map `ℤ_p^× → 𝔽_p^×` of automorphism groups, which is not injective, so the
   functor is not an equivalence.
 
-### 1.27 Torsors and abelian `H²` over henselian pairs
+### 1.32 Torsors and abelian `H²` over henselian pairs
 
 Let `(A, I)` be a henselian pair (Mathlib's `HenselianRing A I`) and `S = Spec A`. For a group
 scheme `G` over `S` (a `GrpObj` in `Over S`) that is flat and locally of finite presentation,
@@ -4435,8 +4435,8 @@ direct-image algebras by §1.1a, ModularCurves 0E (effective descent of affine m
 flat surjective quasi-compact morphism) by §1.1a, and ModularCurves 0C (the affine quotient by a
 finite locally free equivalence relation) by §1.9a.
 
-Layer 0's §0.2a is also used by §§1.26–1.27. Layer 2's §2.9a (fppf cohomology on the big fppf
-site) is used by §1.27 and depends on nothing in Layer 1.
+Layer 0's §0.2a is also used by §§1.31–1.32. Layer 2's §2.9a (fppf cohomology on the big fppf
+site) is used by §1.32 and depends on nothing in Layer 1.
 
 ## Layer 2: sites and scheme cohomology
 
@@ -9821,7 +9821,7 @@ completion and coherent-cohomology carriers serve both sides. StableReduction an
 consume nothing from this roadmap.
 
 SchemeAndStackFoundationsPartII uses the G-rings of §0.31 in its §2.2; the henselian lifting of
-§1.26 and the henselian torsor and `H²` comparisons of §1.27 in its §§1.2 and 2.2; through the
+§1.31 and the henselian torsor and `H²` comparisons of §1.32 in its §§1.2 and 2.2; through the
 Bégueri resolution that its §§1.2 and 1.5 import, the fppf-local splitting of §2.25; the
 algebraization of henselian-invariant finitary functors of §4.23 in its §2.3; torsor effectivity
 over adically complete rings (§4.24) in its §1.3; and the punctured `H²` injectivity of §4.25 in

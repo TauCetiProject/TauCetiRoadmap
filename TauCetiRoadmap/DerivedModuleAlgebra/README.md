@@ -2379,7 +2379,7 @@ Tau Ceti `TauCeti.ComplexTower` (Milnor sequences).
 - For `ℤ_p → ℤ_p × ℤ_p`, the Čech complex splits and recovers every derived p-complete `M`.
 - For `ℤ_p → F_p`, faithful ordinary reduction modulo p does not suffice: the nonzero `Tor₁^ℤ_p(F_p,F_p)` violates complete flatness.
 
-### 1.10 Inverse limits of flat systems over a weakly proregular ideal
+### 1.11 Inverse limits of flat systems over a weakly proregular ideal
 
 Let `C` be a commutative ring and `J = (b₁, …, b_s) ⊂ C`, where the sequence `b` is weakly
 proregular: for every `n ≥ 1` there is `m ≥ n` such that for every `i ≥ 1` the map
@@ -2431,7 +2431,7 @@ derived categories); Mathlib `CategoryTheory.Tor`, `Module.Flat`, `IsAdicComplet
   square-zero summand, and the transition `H^(−1)(K(p^(n+1))) → H^(−1)(K(p^n))` is multiplication
   by `p`, which is surjective onto a nonzero group; so `(p)` is not weakly proregular there.
 
-### 1.11 Complete module descent along adically faithfully flat hypercovers
+### 1.12 Complete module descent along adically faithfully flat hypercovers
 
 Let `A` be a commutative ring, `f = (f₁, …, f_r)` a finite sequence in `A` and `I = (f)`. Let
 `A → B•` be an augmented cosimplicial commutative `A`-algebra whose terms `B^j` are ordinary rings,
@@ -2480,7 +2480,7 @@ derived Koszul completion tower); §1.7 (Complete flatness and complete faithful
   `B^j = ℤ/p` satisfies the second condition, but `ℤ/p ⊗^L_(ℤ_p) ℤ/p` has `H^(−1) = ℤ/p`; for
   `M = ℤ_p` the totalization is `ℤ/p`, not `ℤ_p`.
 
-### 1.12 Descent of completely flat complete modules
+### 1.13 Descent of completely flat complete modules
 
 Let `A` be a commutative ring, `f = (f₁, …, f_r)` a finite sequence in `A` and `I = (f)`, and let
 `A → B•` be an augmented cosimplicial commutative `A`-algebra whose terms `B^j` are ordinary rings,
@@ -2528,7 +2528,7 @@ and complete faithful flatness); Mathlib `CategoryTheory.CosimplicialObject.Augm
   products, is split by the projection `A × A/I → A`, so its augmented cochain complex is
   contractible, also after `⊗_A K_A(f₁^n, …, f_r^n)`, and the hypothesis holds.
 
-### 1.13 Local cohomology and dual Koszul complexes
+### 1.14 Local cohomology and dual Koszul complexes
 
 Let `T` be a commutative ring, `b = (b₁, …, b_s)` a finite sequence in `T` and `I = (b)`. Let
 `C_b = ⊗_i [T → T[1/b_i]]` be the complex `C_I` of §1.3 for this sequence: in degree `p` it is
@@ -2536,7 +2536,7 @@ Let `T` be a commutative ring, `b = (b₁, …, b_s)` a finite sequence in `T` a
 `T → ⊕_i T[1/b_i] → ⊕_(i<j) T[1/b_ib_j] → ⋯ → T[1/b₁⋯b_s]`, and let `C_b → T` be the projection
 onto its degree-zero term. For `n ≥ 1` write `K_T(b^n) = K_T(b₁^n, …, b_s^n)`, reindexed
 cohomologically, with the transitions `K_T(b^(n+1)) → K_T(b^n)` of §1.4. Prove the following. No
-hypothesis on `b`, such as weak proregularity (§1.10), is made.
+hypothesis on `b`, such as weak proregularity (§1.11), is made.
 
 - **Dual Koszul complexes.** The `T`-duals `Hom_T(K_T(b^n), T)`, in degrees `[0, s]`, form with the
   dual transitions a direct system whose termwise colimit is isomorphic to `C_b`, compatibly with
@@ -2967,9 +2967,9 @@ limits of §1.1 and, with AdicSpacesPartIV, the double-complex comparison of §S
 roadmap of RepresentationTheory uses the Matlis duality of §1.M.2. Sheaf enhancement,
 point-site identification and the affine/Spec comparison use the scope contracts above. Arithmetic
 cochains, determinants, crystalline sites and period rings use these general module constructions.
-SchemeAndStackFoundationsPartII §3.1 uses the limits of flat systems of §1.10 and the descent of
-§1.12, and SchemeAndStackFoundationsPartII §3.2 the hypercover descent of §1.11 and the local
-cohomology complexes of §1.13.
+SchemeAndStackFoundationsPartII §3.1 uses the limits of flat systems of §1.11 and the descent of
+§1.13, and SchemeAndStackFoundationsPartII §3.2 the hypercover descent of §1.12 and the local
+cohomology complexes of §1.14.
 
 ## Scope and ownership
 
