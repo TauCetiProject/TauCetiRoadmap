@@ -1073,7 +1073,7 @@ images of all these centres (§3.2; stacks, Tag 080B (1)); these images lie in `
 `D ∪ Y = D ∪ Y₂`, the reduced `f⁻¹(D ∪ Y)` is the support of `J·O_{X₃}`, and the composite is a log
 desingularization.
 
-*Needs:* §§3.2–3.3; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7, 7.15 (on a regular scheme,
+*Needs:* §§3.2–3.3; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.15 (on a regular scheme,
 principalizing blow-ups centred over `V(J)`); SchemeAndStackFoundations §§0.21, 4.17.
 
 **Checks.**
@@ -1473,15 +1473,14 @@ of a finite generating family of `I`).
 
 §7.5 (a generically reduced Noetherian quasi-excellent `ℚ`-scheme is resolved by a finite sequence of
 blow-ups in regular centres, projective and an isomorphism over the regular locus); §7.7
-(principalization of a coherent ideal on a reduced Noetherian quasi-excellent `ℚ`-scheme by a projective
-modification with regular source and strict normal crossings support). The log form of §6.2 uses the
-principalization of §7.7 on a regular scheme realised by blow-ups centred over `V(J)`, as Temkin 2008
-(T08) constructs it (Theorem 1.1 (iii) with Definitions 2.2.6 and 2.2.10 (iii): a blow-up centred off
-the strictly monomial locus, which contains `X ∖ V(J)` when `X` is regular).
+(principalization of a coherent ideal, nonzero at every generic point, on a reduced Noetherian
+quasi-excellent `ℚ`-scheme by a projective modification with regular source and strict normal crossings
+support).
 
-§7.15 (principalization of a coherent ideal `J` on a regular Noetherian quasi-excellent `ℚ`-scheme `X`
-by a finite composite of blow-ups whose centres lie, as sets, over `V(J)`, with every stage regular
-and the strict normal crossings support of `J·O` containing the exceptional locus).
+§7.15 (principalization of a coherent ideal `J`, nonzero at every generic point, on a regular Noetherian
+quasi-excellent `ℚ`-scheme `X` by a finite composite of blow-ups whose centres lie, as sets, over `V(J)`,
+with every stage regular and the strict normal crossings support of `J·O` containing the exceptional
+locus; Temkin 2008 (T08), Theorem 1.1 (iii) with Definitions 2.2.6 and 2.2.10 (iii), and Lemma 4.2.4).
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
 
