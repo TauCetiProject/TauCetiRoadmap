@@ -1347,6 +1347,28 @@ Work under the following hypotheses. Use fixed compact-picture Fréchet carrier;
 
 *Needs:* The Whittaker realization (AL.3.1.2); Archimedean Whittaker comparisons (AL.R.1).
 
+#### AL.3.1.4 The invariant Whittaker pairing and its Fourier identity
+
+Let `F` be a local field of characteristic zero, `k≥1`, `ψ` a nontrivial unitary character of `F`, and `π` a generic irreducible unitary representation of `GL_k(F)` with Whittaker model for `ψ_N` (AL.3.1.2). Give `F` the self-dual measure for `ψ`, `N_{k−1}` the product of these measures, `GL_{k−1}(F)` the unnormalized differential measure `|det g|^{−(k−1)}∏dg_{ij}`, and `N_{k−1}\GL_{k−1}(F)` the quotient measure. Define `ϑ(W,W′)=∫_{N_{k−1}\GL_{k−1}(F)}W(diag(g,1))conj(W′(diag(g,1)))dg`; for `k=1` it is `W(1)conj(W′(1))`.
+
+Work under the following hypotheses. `π` is unitary and generic for the first two statements and tempered for the third; `N°=[N_k,N_k]`, `N_ab=N_k/N°` with the quotient of the self-dual measures, and `ψ_t(u)=ψ_N(tut⁻¹)` for `t` in the diagonal torus `A_k`.
+
+Require the following API.
+
+- The integral defining `ϑ` converges absolutely, and `ϑ` is a positive definite `GL_k(F)`-invariant Hermitian form on the Whittaker model.
+- For nonarchimedean `F`, unramified `π`, `ψ` of conductor `O_F` and the spherical `W` with `W(1)=1`, `ϑ(W,W)=vol(GL_k(O_F))L(1,π×π^∨)`, the volume taken for the unnormalized differential measure on `GL_k(F)`.
+- For tempered `π`, `F_{W,W′}(u)=∫_{N°}ϑ(π(vu)W,W′)dv` converges absolutely and lies in `L²(N_ab)`, its Fourier transform is smooth on the open set of regular characters, and `F̂_{W,W′}(ψ_t)=δ_{B_k}(t)⁻¹W(t)conj(W′(t))` for `t∈A_k`.
+
+**Checks.**
+
+- For `k=1` and an unramified unitary character, `vol(O_F^×)L(1,χ×χ⁻¹)=(1−q⁻¹)(1−q⁻¹)⁻¹=1=ϑ(W,W)`.
+- For `k=2` and unramified `π` with Satake parameters `α,β`, `W(diag(ϖ^m,1))=q^{−m/2}Σ_{i+j=m}α^iβ^j` for `m≥0` and the Cauchy identity give `ϑ(W,W)=(1−q⁻¹)(1−q⁻²)L(1,π×π^∨)=vol(GL₂(O_F))L(1,π×π^∨)`. Normalizing `GL₁(O_F)` to volume one instead gives `(1−q⁻²)L(1,π×π^∨)`, so the measure convention is part of the statement.
+- For `k=1`, `N_k` is trivial, `N_ab` is a point and the Fourier identity reads `ϑ(W,W′)=W(1)conj(W′(1))`.
+
+(Source: W. Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, equation (3.2) and the unramified value following it, pp.13–14; Lemma 4.9, pp.30–31.)
+
+*Needs:* Local Whittaker uniqueness (AL.3.1.1); The Whittaker realization (AL.3.1.2); The Rankin–Selberg local L-factor (AL.3.2.3); Generic finite-place newforms (AL.3.3.5); The unramified Rankin–Selberg test (AL.3.3.6); Archimedean Whittaker comparisons (AL.R.1).
+
 ### AL.3.2 Unequal-rank and equal-rank integrals
 
 *Needs:* §AL.3.2.1 (*The local Rankin–Selberg integrals*), §AL.3.2.2 (*Local convergence and continuity*) and §AL.3.2.3 (*The Rankin–Selberg local L-factor*).
@@ -2519,7 +2541,7 @@ AL.1–AL.4; the generic finite-place newform target; Tau Ceti's modular coeffic
 
 ## Downstream consumers
 
-AutomorphicSpectralTheory, GL2AutomorphicRepresentationsAndTransfer, DirichletPadicLFunctions and EndoscopicTransferAndUnitaryTraceComparison consume The global standard L-function (AL.2.4.1); their rank-one Hecke continuation is AnalyticNumberTheoryPartI §2.3a. AutomorphicSpectralTheory and GL2AutomorphicRepresentationsAndTransfer also use AL.1's Rank-one local zeta integral and functional equation (AL.1.3.2). AutomorphicSpectralTheory §§2.3a, 3.6a–3.6d, 4.14a, 4.15a–4.15e and 7.1–7.2 use the scalar factors here for normalized-intertwiner bounds, growth and superpositivity, residual factors and transfer applications. Its §1.15c Eisenstein construction identifies its conductor-balanced Hecke function with AnalyticNumberTheoryPartI §2.3a's continuation by agreement on `Re(s)>1`; its §3.6a intertwining construction proves bounds for the same completed Rankin–Selberg function used by AL.3. The canonical scalar endpoints belong here; the Eisenstein and intertwining constructions and their comparison with these endpoints belong to AutomorphicSpectralTheory. GlobalShtukasAndFunctionFieldLanglands takes the two-leg shtukas of AL.3.10.8 and the curve correspondence of AL.3.10; MaassForms takes the Maass standard functions of AL.2.6 and the adjoint value of AL.3.16; ClassicalArithmeticCompletion takes AL.1's local epsilon factors, and the standard character and self-dual measures through the identifiers mapped in Scope and ownership. CongruenceSpectralGap takes the self-pair block factors and positivity of AL.3.3.9 and AL.3.6.4, the twist laws of AL.3.3.10 and the Rankin–Selberg analytic card of AL.3.9.7; ExoticMonoidalStructuresAndAbstractAutomorphicity takes the partial Fourier transforms and the convolution module `S(F)` of AL.0.3.8–AL.0.3.9, the function-field matrix-integral convergence of AL.2.4.2 and the function-field multiplicity one of AL.3.4.4; GanGrossPrasadUnitaryGroups takes the tempered regularity of AL.3.3.11 and the Haar comparison of AL.3.8.3.
+AutomorphicSpectralTheory, GL2AutomorphicRepresentationsAndTransfer, DirichletPadicLFunctions and EndoscopicTransferAndUnitaryTraceComparison consume The global standard L-function (AL.2.4.1); their rank-one Hecke continuation is AnalyticNumberTheoryPartI §2.3a. AutomorphicSpectralTheory and GL2AutomorphicRepresentationsAndTransfer also use AL.1's Rank-one local zeta integral and functional equation (AL.1.3.2). AutomorphicSpectralTheory §§2.3a, 3.6a–3.6d, 4.14a, 4.15a–4.15e and 7.1–7.2 use the scalar factors here for normalized-intertwiner bounds, growth and superpositivity, residual factors and transfer applications. Its §1.15c Eisenstein construction identifies its conductor-balanced Hecke function with AnalyticNumberTheoryPartI §2.3a's continuation by agreement on `Re(s)>1`; its §3.6a intertwining construction proves bounds for the same completed Rankin–Selberg function used by AL.3. The canonical scalar endpoints belong here; the Eisenstein and intertwining constructions and their comparison with these endpoints belong to AutomorphicSpectralTheory. GlobalShtukasAndFunctionFieldLanglands takes the two-leg shtukas of AL.3.10.8 and the curve correspondence of AL.3.10; MaassForms takes the Maass standard functions of AL.2.6 and the adjoint value of AL.3.16; ClassicalArithmeticCompletion takes AL.1's local epsilon factors, and the standard character and self-dual measures through the identifiers mapped in Scope and ownership. CongruenceSpectralGap takes the self-pair block factors and positivity of AL.3.3.9 and AL.3.6.4, the twist laws of AL.3.3.10 and the Rankin–Selberg analytic card of AL.3.9.7; ExoticMonoidalStructuresAndAbstractAutomorphicity takes the partial Fourier transforms and the convolution module `S(F)` of AL.0.3.8–AL.0.3.9, the function-field matrix-integral convergence of AL.2.4.2 and the function-field multiplicity one of AL.3.4.4; GanGrossPrasadUnitaryGroups takes the tempered regularity of AL.3.3.11 and the Haar comparison of AL.3.8.3. GanGrossPrasadUnitaryGroups consumes The invariant Whittaker pairing and its Fourier identity (AL.3.1.4) in its §§5.1a and 5.3.
 
 ## Scope and ownership
 
@@ -2831,6 +2853,8 @@ The mathematical hypotheses above define the scope of each target. `Suggested.le
 - [Shtukas and the Taylor expansion of L-functions](https://math.mit.edu/~zyun/Taylor_Expansion_published.pdf), Zhiwei Yun and Wei Zhang. Annals 186 (2017), 767–911; published author PDF.
 
 - [Weil representation and Arithmetic Fundamental Lemma](https://archive.ymsc.tsinghua.edu.cn/pacm_download/21/12000-annals.2021.193.3.5.pdf), Wei Zhang. Annals 193 (2021), 863–978; published PDF.
+
+- Wei Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, [arXiv:1208.6280v4](https://arxiv.org/abs/1208.6280v4) (2014); arXiv v4 pagination.
 
 - [Laurent Lafforgue, *Chtoucas de Drinfeld et correspondance de Langlands*](https://www.laurentlafforgue.org/math/fulltext.pdf), Inventiones Mathematicae 147 (2002), 1–241. The unramified pure realization uses the explicit no-level geometry, the essential-cohomology comparison and Theorems VI.9–VI.10; the curve determinant and epsilon conventions are Theorems VI.1, VI.2, VI.6 and VI.8.
 
