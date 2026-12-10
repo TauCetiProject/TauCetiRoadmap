@@ -786,6 +786,57 @@ use a separately justified Laurent-series statement. The native inverse
 operation over a coefficient field for a zero-constant power series is not
 that Laurent inverse.
 
+#### Normalized actual scalar polynomial specialization
+
+This specializes the existing arithmetic and actual-function providers to a
+supplied finite expression; it does not reconstruct their scalar carriers or
+products. Use width-one q=exp(2πiτ), the actual standard normalized E₄,E₆,
+and the nowhere-zero discriminant, with complete identities
+`E₄=1+240Σ_(n≥1)σ₃(n)q^n`, `E₆=1−504Σ_(n≥1)σ₅(n)q^n` and
+`Δ=q U(q)^24`, where `U(q)=Π_(m≥1)(1−q^m)`.
+Require the exact convergent product dictionary and the complete ordinary
+partition realization `Σ_n p(n)q^n=U(q)^(-1)` on |q|<1.
+These are identities of the same actual functions, not fitted coefficients.
+
+For a finite expression `F=Σ_j z_j E₄^(a_j) E₆^(b_j) Δ^(-s_j)`, with
+z_j∈ℤ and a_j,b_j,s_j∈ℕ, set S=max({s_j}∪{0}). Let A₄,A₆ be the
+normalized integer coefficient series above and let P₂₄=Π^24, the finite
+24th power of the existing natural partition series Π. The common-cutoff
+series is `C=Σ_j z_j X^(S−s_j) A₄^(a_j) A₆^(b_j) P₂₄^(s_j)` over ℤ.
+Absolute-radius majorants and finite Cauchy products give the complete
+identity `q^S F=Σ_n (coeff_n C:ℂ)q^n`. Section4.2 then identifies every
+actual Laurent coefficient: at signed ℓ≥−S it is coeff_(ℓ+S) C, and below
+−S it is zero. S is a guaranteed bound, not an exact valuation; empty
+expressions and cancellation are retained. A higher lower label requires
+proved zeros at every removed index. No ℤ-lattice follows just from a
+coefficient-field preservation theorem.
+
+For the sufficient subfamily with z_j∈ℕ and b_j=0, the same construction
+is over ℕ and supplies nonnegative integral coefficients at all indices.
+This does not give nonnegativity for arbitrary integer polynomials: E₆ has
+coefficient −504 at q¹. For this sufficient route, a modular-weight claim assumes all supported
+monomials have the same weight 4a_j+6b_j−12s_j, with the actual scalar
+transformation and cusp-growth providers. Other expressions may establish
+modular membership through separately proved relations or cancellation. Mixed-weight polynomials
+still satisfy the arithmetic implication without a single-weight claim.
+The existing standard j=E₄³/Δ has ordinary series C_j beginning 1+744X+⋯
+at lower label −1; j−744 corresponds to C_j−744X. Its exceptional constant
+cancellation preserves natural coefficients after the exact 744 equality;
+arbitrary subtraction has no such consequence. This is a controlled actual
+scalar family, not a spanning theorem for arbitrary prescribed representations
+or an exhaustive catalogue. Normalization, full identities, finite-product
+transport and native Laurent/cast assembly remain separately qualified inputs.
+
+*Needs:* §§4.2–4.6; QSeriesPartitionsAndMockModularForms §3.5's independently
+proved complete partition realization; `TauCeti.ModularForm.qExpansion_E₄_eq`
+and `qExpansion_E₆_eq` in TauCeti/NumberTheory/ModularForms/LevelOne/QExpansion.lean;
+`ModularForm.discriminant_eq_q_prod` and `discriminant_ne_zero` in
+Mathlib/NumberTheory/ModularForms/Discriminant.lean; actual standard `j` in
+TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean. Complete function
+identification, common-radius products, signed Laurent transport and coefficient
+casts are required even when the source formulas are available. No new general
+partition or weak-form construction is assigned by this specialization.
+
 #### 2. Variable-denominator recurrences and resonance
 
 For an already specified coefficient sequence, prove an exact recurrence
