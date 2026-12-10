@@ -704,7 +704,8 @@ Independently supply componentwise integers N_i≥0 with the uniform statement
 Allowed is defined before selecting parameters, and includes actual membership,
 the prescribed transformation law and any normalization/additional predicates.
 A real bound on actual exponents must first be converted using Re(λ_i+n); an
-integer gauge bound is not silently substituted for it. A positive lower cutoff
+integer gauge bound is not silently substituted for it. After a change of gauge,
+a positive lower cutoff
 also imposes the corresponding finitely many zero conditions at nonnegative
 indices. Changing the basis or exponent requires exact transport of these bounds.
 
@@ -780,15 +781,15 @@ enumeration; integrality alone leaves infinitely many integer vectors.
 
 ### 4.3 Providers, source qualification and dependency order
 
-| Provider | Direct owner / exact source | Status |
+| Provider | Direct owner / exact source | Qualification |
 | --- | --- | --- |
-| Actual carrier, exact coefficient linearity and analytic separation | PrincipalPartsOfVectorValuedModularForms §1.1 / acceptance dictionary; VectorValuedModularFunctions §2.1 with QSeriesPartitionsAndMockModularForms §§8.1,8.4a | OPEN |
-| Finite kernel for arbitrary λ; some chosen bijective Λ | PrincipalPartsOfVectorValuedModularForms §2.1, Gannon Theorem 3.2(a),(b) | OPEN; Gannon gives a sketch referring to an in-preparation source |
-| Q_N support adapter, bounded preimage/image/kernel sequence, actual lifts and parameter basis | This layer; native submodules/Finsupp/finite-dimensional linear algebra | OPEN; consumes finite kernel, not the explicit index formula or polynomial freeness |
-| Finite positive-coefficient augmentation | This layer; analytic separation plus finite-dimensional kernel duality; Gannon 3.5 proof's coefficient-pivot argument gives source context | OPEN; no explicit cutoff or numeric rank supplied |
-| Actual chosen-bijective reconstruction | PrincipalPartsOfVectorValuedModularForms §§2.2–2.4, Gannon Theorem 3.3(a) and Proposition 3.1 | OPEN; normalized actual columns and the separate index/trace criterion retain their hypotheses |
-| Scalar finite comparison and regular ODE comparison | VectorValuedModularFunctions §§4.1–4.2; ModularCovariantDifferentialEquations Layer 4 | OPEN adapters; native Sturm / ordinary ODE suppliers do not discharge membership inputs |
-| Uniform bounds and any integer lattice/finite box | Independently specified Allowed-input class and its exact transport | OPEN; not obtained from fixed ρ, finite rank or finite translation order |
+| Actual carrier, exact coefficient linearity and analytic separation | PrincipalPartsOfVectorValuedModularForms §1.1 / acceptance dictionary; VectorValuedModularFunctions §2.1 with QSeriesPartitionsAndMockModularForms §§8.1,8.4a | Actual-function and coefficient providers |
+| Finite kernel for arbitrary λ; some chosen bijective Λ | PrincipalPartsOfVectorValuedModularForms §2.1, Gannon Theorem 3.2(a),(b) | Gannon gives a sketch referring to an in-preparation source |
+| Q_N support adapter, bounded preimage/image/kernel sequence, actual lifts and parameter basis | This layer; native submodules/Finsupp/finite-dimensional linear algebra | Consumes finite kernel, not the explicit index formula or polynomial freeness |
+| Finite positive-coefficient augmentation | This layer; analytic separation plus finite-dimensional kernel duality; Gannon 3.5 proof's coefficient-pivot argument gives source context | No explicit cutoff or numeric rank supplied |
+| Actual chosen-bijective reconstruction | PrincipalPartsOfVectorValuedModularForms §§2.2–2.4, Gannon Theorem 3.3(a) and Proposition 3.1 | Normalized actual columns and the separate index/trace criterion retain their hypotheses |
+| Scalar finite comparison and regular ODE comparison | VectorValuedModularFunctions §§4.1–4.2; ModularCovariantDifferentialEquations Layer 4 | Native Sturm / ordinary ODE suppliers do not discharge membership inputs |
+| Uniform bounds and any integer lattice/finite box | Independently specified Allowed-input class and its exact transport | Not obtained from fixed ρ, finite rank or finite translation order |
 
 DAG: actual carrier/coefficients + independent bounds → Q_N and W_N;
 finite kernel + finite Q_N → bounded parameterization; analytic coefficient
@@ -798,7 +799,7 @@ finite-dimensionality. Scalar-Sturm and exact-ODE comparison remain separate
 qualified consumers. No finite-prefix, sample or integer-candidate result supplies
 an upstream actual membership or uniform-bound theorem.
 
-*Source qualification:* Gannon2013 §3.2/Theorem 3.2(a),(b), equation (23), §3.3/Theorem 3.3(a), Definition 3.1, and Theorem 3.5's coefficient-pivot proof. The bounded preimage and augmentation implications above are conditional finite-dimensional linear algebra targets derived here; the finite kernel, actual coefficient dictionary and analytic separation remain independent obligations. No positive-tail or arithmetic classification theorem is attributed to those statements. Proposed implementation files are BoundedPrincipalParts.lean and AugmentedCoordinates.lean under the existing principal-parts location; neither reimplements the actual carrier or general integer enumeration.
+*Source qualification:* Gannon2013 §3.2/Theorem 3.2(a),(b), equation (23), §3.3/Theorem 3.3(a), Definition 3.1, and Theorem 3.5's coefficient-pivot proof. The bounded preimage and augmentation implications above are conditional finite-dimensional linear algebra targets derived here; the finite kernel, actual coefficient dictionary and analytic separation remain independent obligations. No positive-tail or arithmetic classification theorem is attributed to those statements. Proposed implementation files are BoundedPrincipalParts.lean and AugmentedCoordinates.lean under the proposed principal-parts location; neither reimplements the actual carrier or general integer enumeration.
 
 ## Dependency DAG and implementation files
 
@@ -812,6 +813,8 @@ planned files, not existing modules:
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
 | `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
+| `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel, `Basic`, finite-dimensional submodule algebra |
+| `AugmentedCoordinates.lean` | finite positive-coefficient kernel separation and injective augmented coordinates | `BoundedPrincipalParts`, `Basic`, actual coefficient separation and kernel duality |
 | `IndexFormula.lean` | explicit c and trace/index formula | `IndexBasic`, `Reconstruction` basic free-basis theorem, elliptic multiplicity computation |
 | `Reconstruction.lean` | basis and C[J]-freeness | `IndexBasic`, scalar J, determinant algebra |
 | `ActualColumnCriterion.lean` | normalized actual-column plus trace criterion | `Reconstruction`, `IndexFormula` |
@@ -876,6 +879,16 @@ require separate explicit source/hypothesis extensions and are outside this
 roadmap. A statement on the full modular group does not establish those cases.
 
 ## Exact supplier contracts
+
+**Qualified finite comparisons.** VectorValuedModularFunctions §2.1 supplies
+actual coefficient uniqueness and §§4.1–4.2 the separately qualified
+finite-comparison routes. Layer 4 retains their actual membership, exact
+coefficient transport, congruence and all-cusp pole-clearing hypotheses;
+finite principal data do not supply those hypotheses. ModularCovariantDifferentialEquations
+§§2.2, 3.1 supplies the actual value-span/Wronskian interfaces, and its Layer 4
+the regular-ODE comparison route with exact common coefficients and complete
+initial jets. Singular points and missing initial data require separate
+adapters; a fitted recurrence is not an actual-solution provider.
 
 **Scalar full-group invariant.** `TauCeti.ModularForm.j` and its invariance, holomorphy and Laurent-expansion declarations in `TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean` supply the scalar J used here. In the width-one coordinate it has order −1, leading coefficient 1 and constant coefficient 744 (`meromorphicOrderAt_cuspFunction_j`, `laurentQExpansion_j_coeff_neg_one`, `laurentQExpansion_j_coeff_zero`), with a convergent expansion (`hasSum_j_sub_inv_qParam`). Set `J=j`; the `J−984` in §2.5 uses precisely this normalization.
 
