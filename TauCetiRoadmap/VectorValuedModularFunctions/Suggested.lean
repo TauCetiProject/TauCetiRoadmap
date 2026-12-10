@@ -1,19 +1,30 @@
 import Mathlib.NumberTheory.ModularForms.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import TauCeti.NumberTheory.ModularForms.WeakForm
+import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+import TauCeti.NumberTheory.ModularForms.SturmBound
 
 /-!
-# VectorValuedModularFunctions: target signature
+# VectorValuedModularFunctions: target signatures
 
-The roadmap is README.md; this file is not the roadmap. This bounded unitary
-weight-zero headline uses native manifold and isometric-representation carriers.
-The proof is `sorry`; this specification has not been elaborated locally.
+The roadmap is README.md; this file supplies its acceptance signatures.
+The bounded unitary weight-zero statement uses native manifold and
+isometric-representation carriers. The strict-width comparison starts from
+an actual representation's scalar-slash automorphy law, component holomorphy
+and all-cusp exponential growth. Independent kernel containment yields
+native scalar weak forms on Γ(N); supplied all-cusp boundedness after Δ^m
+clears their poles. Its Laurent cutoff is an integer B-mN, with B the native
+finite-index Sturm bound and N the principal subgroup's strict width.
 
-The augmented actual-exponent cusp key additionally consumes the fixed-gauge
-cusp expansion carrier of QSeriesPartitionsAndMockModularForms §8.4a and its
-explicit lower cutoff. Central/value-span and invariant-form pullback are
-separate README adapters. The strict-width scalar comparison consumes native
-weak forms, Laurent products and Sturm bounds plus independent kernel and
-all-cusp pole data; no new automorphic carrier or existence theorem is asserted.
+The general augmented principal-part headline is not statable with a native
+fixed-gauge cusp-coefficient carrier: QSeriesPartitionsAndMockModularForms
+§§8.1, 8.4a must supply the integral holomorphic space and semisimple shifted
+expansions, including their coefficient vector at actual exponent zero in
+the translation-fixed eigenspace. Ordinary scalar Laurent coefficient zero
+already exists; the missing carrier is the general representation-dependent
+actual-exponent-zero datum, not scalar constant coefficients. Central/value-
+span and invariant-form transport are separate README adapters.
 -/
 
 namespace TauCetiRoadmap.VectorValuedModularFunctions
@@ -33,6 +44,46 @@ theorem bounded_unitary_weight_zero_is_invariant_constant
     (haut : ∀ (γ : Γ) (τ : ℍ), F ((γ : SL(2, ℤ)) • τ) = ρ γ (F τ))
     (hbdd : ∀ g : SL(2, ℤ), ∃ C : ℝ, ∀ᶠ τ in atImInfty, ‖F (g • τ)‖ ≤ C) :
     ∃ v : V, (∀ τ, F τ = v) ∧ ∀ γ : Γ, ρ γ v = v := by
+  sorry
+
+open ModularForm CongruenceSubgroup Asymptotics
+open scoped ModularForm
+
+/-- Actual vector-valued forms agree if an independently proved congruence
+kernel, all-cusp Δ^m pole clearing and the strict-width Laurent cutoff hold.
+The component weak-form hypotheses are derived, not assumed redundantly. -/
+theorem compare_via_scalar_sturm
+    {d : ℕ} {Γ : Subgroup SL(2, ℤ)} {N : ℕ} [NeZero N]
+    (k : ℤ) (m : ℕ) (hweight : 0 ≤ k + 12 * (m : ℤ))
+    (ρ : Γ →* GL (Fin d) ℂ) (hΓ : Gamma N ≤ Γ)
+    (hker : ∀ γ : Γ, (γ : SL(2, ℤ)) ∈ Gamma N → ρ γ = 1)
+    (F G : ℍ → Fin d → ℂ)
+    (hFhol : ∀ j, MDiff (fun τ ↦ F τ j))
+    (hGhol : ∀ j, MDiff (fun τ ↦ G τ j))
+    (hFaut : ∀ (γ : Γ) (τ : ℍ) (j : Fin d),
+      (((fun z ↦ F z j) ∣[k] (γ : SL(2, ℤ))) τ) =
+        ((ρ γ).val *ᵥ F τ) j)
+    (hGaut : ∀ (γ : Γ) (τ : ℍ) (j : Fin d),
+      (((fun z ↦ G z j) ∣[k] (γ : SL(2, ℤ))) τ) =
+        ((ρ γ).val *ᵥ G τ) j)
+    (hFgrowth : ∀ (j : Fin d) (g : SL(2, ℤ)), ∃ C : ℝ,
+      ((fun τ ↦ F τ j) ∣[k] g) =O[atImInfty]
+        (fun τ : ℍ ↦ Real.exp (C * τ.im)))
+    (hGgrowth : ∀ (j : Fin d) (g : SL(2, ℤ)), ∃ C : ℝ,
+      ((fun τ ↦ G τ j) ∣[k] g) =O[atImInfty]
+        (fun τ : ℍ ↦ Real.exp (C * τ.im)))
+    (hpole : ∀ (j : Fin d) (g : SL(2, ℤ)), IsBoundedAtImInfty
+      ((((fun τ ↦ F τ j - G τ j) * discriminant ^ m)
+        ∣[k + 12 * (m : ℤ)] g)))
+    (hcoeff : ∀ (j : Fin d) (ell : ℤ),
+      -(m : ℤ) * (N : ℤ) ≤ ell →
+      ell ≤ ((((k + 12 * (m : ℤ)) * (Gamma N).index).toNat / 12 : ℕ) : ℤ)
+        - (m : ℤ) * (N : ℤ) →
+      (TauCeti.UpperHalfPlane.laurentQExpansion (N : ℝ)
+        (fun τ ↦ F τ j)).coeff ell =
+      (TauCeti.UpperHalfPlane.laurentQExpansion (N : ℝ)
+        (fun τ ↦ G τ j)).coeff ell) :
+    F = G := by
   sorry
 
 end

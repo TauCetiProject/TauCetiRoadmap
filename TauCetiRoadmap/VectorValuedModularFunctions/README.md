@@ -45,7 +45,7 @@ For a ρ-stable U, restrict H to U and prove its orthogonal complement is stable
 The Hermitian form needed for a weight-k family may be supplied directly on
 a fixed stable compatible subspace U containing all its values; an unused
 ambient summand need not be unitary. In weight zero the canonical choice is
-`U=ker(ρ(-I)-I)`. Supply its exact inclusion J, restricted representation and
+`U=ker(ρ(-I)-I)` when `-I∈Γ`; otherwise take `U=V`. Supply its exact inclusion J, restricted representation and
 chosen coordinates. If an ambient H is available, `H_U=J* H J`; otherwise
 supply invariant positive-definite H_U itself. Here * denotes conjugate transpose.
 No form is required to span U, and J need not be square.
@@ -69,8 +69,9 @@ Use actual complex induced row-sum norms and separately checked bounds.
 For a rectangular inclusion, either certify the bounds on J*H J directly or
 supply `ell‖x‖₂≤‖Jx‖₂≤L‖x‖₂`, giving m_U=m ell² and M_U=M L².
 An inverse of an ambient rectangular inclusion is not introduced. Dimension
-zero has only the zero vector and all norms vanish. Ordinary real-coordinate
-infinity norms require CertifiedFourierApproximation §3.1's explicit constants.
+zero has only the zero vector and all norms vanish. Callers who pass to real
+coordinates may use CertifiedFourierApproximation §3.1's explicit comparison
+constants; realification is an optional consumer and is not an input here.
 
 *Needs:* §§1.2–1.3; exact stable-subspace/basis transport; native Hermitian
 quadratic forms, adjoints and finite-dimensional norm comparison. The bounds
@@ -128,34 +129,44 @@ Unitary weight-zero uniqueness is not transferred to general weight. For a
 subgroup, the negative principal parts must cover all cusp classes as in §3.2;
 a full-group one-cusp argument does not replace them.
 
-The key consists of complex coefficients. A nonnegative real or integer
-parameter p is an additional family datum with an exact identity
-`key(F)=C_key p+k₀`, including every fixed normalization contribution.
-For CertifiedModularFunctionComputation's free positions P⊆K, exact row
-selection and its diagonal height scaling give `u_P=G p+g₀`. For P=K the
-relation is simply `u_P=D_K key(F)` before parameterization. These exponential
-scales are generally not rational and must be enclosed separately. Free
-positions outside K require their own exact coefficient relation. Key
-injectivity does not prove this chosen collocation minor invertible, nor its
-strict contraction inequality. An affine enclosure cannot rename unrelated
-free coordinates as principal parameters.
+The key consists of complex coefficients. Let L be a finite parameter index
+set, let p∈ℂ^L and independently supply `key(F)=C_key p+k₀`, where
+`C_key:ℂ^L→ℂ^K` is a complex-linear map and k₀∈ℂ^K contains every fixed
+normalization contribution. For any subset P⊆K, let
+`R_P:ℂ^K→ℂ^P` be coordinate restriction. For a supplied invertible diagonal
+map `D:ℂ^P→ℂ^P`, define `u_P(F)=D R_P key(F)`. Prove the exact identity
+
+`u_P(F)=(D R_P C_key)p+D R_P k₀`.
+
+This is finite linear algebra conditional on the actual family's displayed
+key identity; key injectivity does not supply that parameterization. Additional
+real or nonnegative integer restrictions on p are independent family data.
+A consumer chooses D, including any height scaling, and proves its own
+coefficient relations for positions outside K. Its analytic error enclosures,
+minor invertibility and contraction inequalities are independent of this
+identity. No reverse dependency on CertifiedModularFunctionComputation is
+introduced.
 
 **Local integer-lift and diagonal-coordinate transport.** This local paragraph consumes §2.1 at a fixed positive strict width w with complex shifts; it does not require the unitary weight-zero hypotheses of shared-key injectivity. Write `F_j(τ)=exp(2πi r_jτ/w)h_j(q_w)` for the actual cusp monodromy. Replacing r_j by r_j+m_j gives `h'_j=q_w^(-m_j)h_j` and `a'_j(n)=a_j(n+m_j)`, preserving actual exponent and every explicit cutoff, including exponent zero.
 
 For diagonal monodromies M,M' with those exact eigenvalue exponents, a supplied constant map P with `PM=M'P` has zero entries across unequal eigenvalues. At each nonzero entry, exponential periodicity gives an integer `d_lj=r_j-s_l`. Finite summation and §2.1 coefficient uniqueness give `h'_l=Σ_j P_lj q_w^(d_lj)h_j` and `a'_l(n)=Σ_j P_lj a_j(n-d_lj)`, omitting zero entries. P need not be invertible; repeated eigenvalues may mix. This section owns the local transport theorem; no generator-extension theorem or numerical near-zero test is used.
 
-*Needs:* §§1.2–1.4, 2.1, 3.1–3.2; finite index arithmetic, complex exponential periodicity and the exact local gauge transport proved here. The separate scaled-coordinate consumer and its minor checks belong to CertifiedModularFunctionComputation §3.5; they are not prerequisites of the key definition or uniqueness theorem.
+*Needs:* §§1.2–1.4, 2.1; finite index arithmetic, complex exponential periodicity and finite-dimensional coordinate restriction/composition.
+
+The equal-key injectivity statement alone additionally uses §§3.1–3.2. The local integer-lift transport uses §2.1 and coefficient uniqueness, and the affine projection identity uses only finite linear algebra. The scaled-coordinate analytic consumer and its minor checks belong to CertifiedModularFunctionComputation §3.5.
 
 **Checks.** Constants 0 and 1 have identical strictly negative parts and are
 separated by the actual-zero coordinate. In the trivial representation, λ=-1
 puts the actual constant at gauge index +1 and P_λ misses it; a general gauge
-cannot borrow the canonical key's injectivity. An empty compatible subspace
+cannot borrow the canonical key's injectivity. The zero compatible subspace
 has only the zero function and an empty key. Ambient coefficient relations
 do not become independent free parameters.
 
 ## Layer 3: weight-zero principal-part uniqueness
 
 ### 3.1 Holomorphic unitary weight-zero forms are constant
+
+The native acceptance signature is `bounded_unitary_weight_zero_is_invariant_constant` in Suggested.lean, with all-cusp boundedness as its input.
 
 Let k=0 and assume positive-definite invariant H. If F has no negative actual exponents at every cusp in the unitary expansions of §2.1, prove F is constant with value in `V^Γ`. In particular if every cusp limit is zero, F is zero.
 
@@ -193,9 +204,11 @@ Then `h_j=Δ^m(F_j-G_j)` is a native scalar modular form of weight K on Γ(N). P
 
 ### 4.2 Finite test with an explicit width
 
-Put `I=[SL₂(ℤ):Γ(N)]`, let w∞ be its strict width at infinity, and set `B=floor(K I/12)`. If every coefficient of every h_j through degree B is zero in `q_(w∞)`, the native finite-index Sturm bound gives h_j=0, hence F=G. The bound is deliberately the scalar supplier's bound in its strict-width convention; no stronger rescaled bound is presumed.
+The native acceptance signature is `compare_via_scalar_sturm` in Suggested.lean. Its hypotheses are the scalar-slash automorphy equation for ρ, component holomorphy, all-cusp exponential growth, independently proved kernel containment, and all-cusp boundedness of `Δ^m(F-G)`. The kernel condition derives the native component weak-form predicates; they are not redundant extra assumptions.
 
-To test F-G directly, it suffices to compare each component's scalar Laurent coefficients for all integer `ℓ ≤ B-m w∞`; only finitely many are needed because of the pole bound. In the product with Δ^m, every contribution to a degree ≤B uses such an ℓ, and Δ^m has order `m w∞`. Write the original strict width at infinity as w and the restricted width as `w∞=t w`, with positive integer t. Kernel containment gives `M^t=1`, hence `t r_j∈ℤ` for the real normalized shifts. The conversion is `ℓ=t(n+r_j)`: the coefficient in eigencomponent j is supported on `ℓ≡t r_j (mod t)`, with zeros in the other positions. A fixed basis is obtained by the specified finite change-of-basis matrix. These rules precede the scalar coefficient comparison.
+Put `I=[SL₂(ℤ):Γ(N)]`, let w∞ be its strict width at infinity, and set `B=(K I).toNat/12` (a natural number; for K≥0 this is floor(K I/12)). Here w∞=N: `T^a∈Γ(N)` iff N divides a, and the strictly positive generator of its translation periods is N. Establish this identification for the mapped subgroup used by Sturm; the period N alone does not identify a subgroup's smallest strict width. If every coefficient of every h_j through degree B is zero in `q_(w∞)`, the native finite-index Sturm bound gives h_j=0, hence F=G. The bound is deliberately the scalar supplier's bound in its strict-width convention; no stronger rescaled bound is presumed.
+
+To test F-G directly, it suffices to compare each component's scalar Laurent coefficients for integer `ℓ ≤ (B:ℤ)-(m:ℤ)w∞`. All-cusp pole clearing implies the difference has zero coefficients below `-m w∞`, so the native headline requires comparison only on the finite interval `-m w∞ ≤ ℓ ≤ (B:ℤ)-(m:ℤ)w∞`. The subtraction is in ℤ, so a negative cutoff is not replaced by zero. In the product with Δ^m, every contribution to a degree ≤B uses such an ℓ, and Δ^m has order `m w∞`. Write the original strict width at infinity as w and the restricted width as `w∞=t w`, with positive integer t. Kernel containment gives `M^t=1`, hence `t r_j∈ℤ` for the real normalized shifts. The conversion is `ℓ=t(n+r_j)`: the coefficient in eigencomponent j is supported on `ℓ≡t r_j (mod t)`, with zeros in the other positions. A fixed basis is obtained by the specified finite change-of-basis matrix. These rules precede the scalar coefficient comparison.
 
 *Needs:* §4.1; `ModularForm.sturm_bound_finiteIndex_SL2Z` in TauCeti `NumberTheory/ModularForms/SturmBound.lean`; `TauCeti.UpperHalfPlane.laurentQExpansion_mul` and `laurentQExpansion_pow`, with each factor meromorphic at its cuspFunction zero at the same positive strict width; exact Laurent convolution and q-expansion comparison.
 
@@ -207,17 +220,17 @@ To test F-G directly, it suffices to compare each component's scalar Laurent coe
 2. The standard scalar form `E₄=1+240q+2160q²+…` has k=4 and trivial ρ; it specializes the native scalar carrier and coefficient comparison.
 3. The multiplier of `η²` gives a nontrivial one-dimensional example at k=1: `η(τ)²=q^(1/12)∏_(n≥1)(1-q^n)²=q^(1/12)(1-2q-q²+…)`, `ρ(T)=exp(πi/6)` and `ρ(-I)=-1`. For integral weight this multiplier is a group character. It satisfies the general central compatibility and shifted expansion, although ModularFormsPartII §7.3's central-trivial specialization excludes it. Its full transformation law follows by squaring the supplied eta law. This example invokes neither weight-zero uniqueness nor an unproved congruence-kernel assertion.
 
-## Mathematical interface prototypes
+## Mathematical interfaces
 
-These are specification signatures, not names of existing Lean declarations. Their spaces are the QSeries specialization fixed above.
+Suggested.lean states the bounded unitary weight-zero theorem and the native scalar-Sturm comparison. The remaining proposed interfaces are described below in prose; their function spaces are the QSeries specialization fixed above.
 
 | Proposed interface | Mathematical input/output |
 | --- | --- |
-| `central_on_value_span` | Automorphy, `-I∈Γ` → stability of U and `ρ(-I)|U=(-1)^k id` |
-| `weighted_norm_comparison` | Supplied positive H_U and certified mI≤H_U≤MI → explicit infinity/Hermitian constants, in the fixed compatible coordinates |
-| `actual_nonpositive_key_injective` | Fixed full-group unitary weight-zero family and pole cutoff → finite augmented key injectivity, preserving actual exponent zero |
-| `transport_invariant_hermitian` | Invariant positive H and invertible intertwiner P → positive invariant H' for the conjugated representation |
-| `augmented_principal_part_injective` | Weight zero, invariant positive H → injectivity of all-cusp polar data plus one actual-exponent-zero vector |
+| central on value span | Automorphy, `-I∈Γ` → stability of U and `ρ(-I)|U=(-1)^k id` |
+| weighted norm comparison | Supplied positive H_U and certified mI≤H_U≤MI → explicit infinity/Hermitian constants, in the fixed compatible coordinates |
+| actual nonpositive key injective | Fixed full-group unitary weight-zero family and pole cutoff → finite augmented key injectivity, preserving actual exponent zero |
+| transport invariant hermitian | Invariant positive H and invertible intertwiner P → positive invariant H' for the conjugated representation |
+| augmented principal part injective | Weight zero, invariant positive H → injectivity of all-cusp polar data plus one actual-exponent-zero vector |
 | `compare_via_scalar_sturm` | Kernel containment, all-cusp pole bounds, clearing m and coefficients through the explicit B → equality of F and G |
 
 ## Dependency DAG
@@ -234,13 +247,12 @@ These are specification signatures, not names of existing Lean declarations. The
 
 The §4 branch is independent of §3 and of unitarity. Minimal scalar differential operators and the general existence problem for vector-valued forms are owned elsewhere and are not prerequisites here. Mathlib `Derivative.normalizedDerivOfComplex`, `Derivative.serreDerivative` and `Derivative.serreDerivative_slash_equivariant` remain the scalar calculus suppliers; this roadmap does not redefine them.
 
-The finite key definition uses §2.1; its weight-zero injectivity uses §3.2. Neither depends on collocation. The key/free-coordinate relationship mentioned in §2.2 is a caller interface: CertifiedModularFunctionComputation §3.5 owns its analytic scaled-coordinate consumer and independent minor checks. No reverse proof edge from that consumer establishes this key.
+The finite key definition uses §2.1; its weight-zero injectivity uses §3.2. Neither depends on collocation. The coordinate-projection affine identity of §2.2 is self-contained finite linear algebra: CertifiedModularFunctionComputation §3.5 owns its analytic scaled-coordinate consumer and independent minor checks. No reverse proof edge from that consumer establishes this key.
 
 ## Scope and ownership
 
 QSeriesPartitionsAndMockModularForms owns the general finite-dimensional carrier, the metaplectic cover, general logarithmic cusp expansions and their functoriality. Here integral weight pulls back ρ to the inverse-image subgroup of that cover; its kernel acts trivially. No second automorphic carrier is introduced. ModularFormsPartII §§7.3,7.5–7.8 retains its narrower full-group specialization with `ρ(-I)=1`, semisimple `ρ(T)`, continuation spaces and minimal scalar operators. Its odd-weight vanishing conclusion belongs to that central-trivial specialization; it is not imposed on all representations here. Scalar weak forms, modular forms, Laurent series, Sturm bounds and Serre derivatives remain native suppliers.
 
-Every milestone is a specification to implement.
 
 ## Exact supplier contracts
 
@@ -255,7 +267,7 @@ Every milestone is a specification to implement.
 | Native finite-group representation theory | `ContRepresentation.exists_isUnitary_congr_of_finite`, `inner_gramOperator_eq_inv_mul_sum`, `isUnitarizable` | Only finite-image pullback/model and stable-subspace/norm transport are new here |
 | Mathlib Derivative (ownership boundary, not an input) | Normalized/Serre derivative and scalar slash covariance | No duplicate derivative calculus |
 
-## References and attribution
+## References
 
 - Terry Gannon, *The theory of vector-valued modular forms for the modular group*, [arXiv:1310.4458v1](https://arxiv.org/abs/1310.4458v1), §2 (multiplier/exponent conventions), §3.2, equation (23) and Theorem 3.2 (pp.10–11), and §3.5 (p.24, unitary boundary). Theorem 3.2 concerns exponent-dependent principal parts and does not assert that canonical exponents are always bijective. The constant warning is explicitly illustrated on p.11. Section 3.1 here gives its own bounded weight-zero argument and claims no general existence theorem from this source.
 - Marvin Knopp and Geoffrey Mason, *Logarithmic vector-valued modular forms*, [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §2.2, Lemma 2.1 (p.4), Theorem 2.2 and Lemma 2.3 (p.5), and equations (12)–(13) (p.6): convergent holomorphic expansions with polynomial/logarithmic Jordan terms. Section 2.1 uses these expansion conventions (Knopp–Mason Lemma 2.1, Theorem 2.2 and Lemma 2.3); its exponential-growth cutoff remains an explicit additional input. The lower-truncated cusp condition is specified in §2.3 (p.6). Finite lower bounds in §2.1 here come from its explicit exponential-growth hypothesis and the QSeries supplier, not from unrestricted holomorphy alone.
@@ -263,12 +275,14 @@ Every milestone is a specification to implement.
 - F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*, JAMS 38 (2025), 627–702, [DOI](https://doi.org/10.1090/jams/1053), Definition 7.3.1 and Remark 7.3.2 (pp.688–689), for the existing narrower vector-valued specialization and induction convention.
 - TauCetiRoadmap `QSeriesPartitionsAndMockModularForms` §§8.1, 8.4a; `ModularFormsPartII` §§1.1,1.4,7.3,7.5–7.8; `ModularForms` §0.2 for the eta multiplier and its squared character; `FuchsianOrbifolds` §§3.3–3.5, 4.1–4.3 for cusp compactification and local bounded extension.
 
-Scope selected by Jin-Cheng Guu (@jcguu95), extending the original Sol 6.1-assisted roadmap work. Codex assistance supported drafting and source review; mathematical sources are the public texts and library interfaces above.
+The finite-group suppliers are `TauCeti/RepresentationTheory/Compact/Finite.lean`
+and `TauCeti/RepresentationTheory/Compact/Unitarizable.lean`. Their unitarization
+and averaging are native; the finite-image model, pullback and compatible-coordinate
+transport are the adapters here.
 
-`Suggested.lean` states the bounded unitary weight-zero headline on native manifold/representation carriers with a `sorry` placeholder. The augmented cusp-key and strict-width scalar comparison adapters retain the exact expansion and pole-clearing inputs above. A signature or hosted build is not a proof of any target.
-
-Finite-group native suppliers are [Compact/Finite](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Compact/Finite.lean) and [Compact/Unitarizable](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Compact/Unitarizable.lean). Their unitarization/averaging is native; the finite-image model, pullback and compatible-coordinate transport are the new adapters.
-
-The shared-key branch §2.2 consumes the existing §3.2 uniqueness theorem; it does not prove that theorem from collocation. Norm witnesses §1.4 and exact key extraction feed the affine-enclosure consumer, while actual existence and all-degree coefficient admissibility remain separate.
-
-Local dependency: §2.1 and finite coefficient arithmetic/exponential periodicity feed §2.2 local gauge transport. Generator-certificate roadmaps may consume this transport but are not prerequisites.
+The shared-key branch §2.2 uses §3.2 only for its injectivity conclusion.
+Norm witnesses §1.4 and exact key extraction feed optional affine-enclosure
+consumers; actual existence and all-degree coefficient admissibility remain
+separate. Section 2.1 and finite coefficient arithmetic/exponential periodicity
+feed §2.2 local gauge transport. Generator-certificate roadmaps may consume
+this transport but are not prerequisites.
