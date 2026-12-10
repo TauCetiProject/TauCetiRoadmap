@@ -15,9 +15,12 @@ Proofs are deliberately omitted. The file states native generator, scalar-lift,
 intertwiner, invariance and supplied-quotient interfaces. The finite central
 inclusion and diagonalization data of README §§2.3/3.1 remain prose witness
 interfaces; their actual-form compatibility and expansion conclusions are
-consumed from VectorValuedModularFunctions. The small-level forward
-implications of §4.1 require the named native normal-closure or separately
-supplied quotient results, rather than following from this quotient witness.
+consumed from VectorValuedModularFunctions. The forward implications of §4.1
+are congruence-kernel containment at positive level to finite image, finite image
+to finite translation order, and finite translation order to semisimplicity.
+They use finite index, finite-group order and separability of X^N-1 over ℂ,
+respectively, and are not acceptance statements in this file. The level-specific
+congruence-kernel conclusions of §4.2 require separately supplied results.
 
 The full modular presentation and universal map are already native:
 `TauCeti.ModularGroup.slPresentation` and `slLift` use generators S and
@@ -84,7 +87,7 @@ theorem invariant_form_of_generator_witness
     ∀ g v w, Q (ρ g v) (ρ g w) = Q v w := by
   sorry
 
-/-- Formal monomial sign control, proved from the coefficient rule for a single
+/-- Formal monomial sign control, following from the coefficient rule for a single
 monomial. Actual exponent transport remains source-owned by Vector §2.2. -/
 theorem reindex_exponent_lifts
     {ι κ : Type*} [Fintype ι] [DecidableEq ι]
