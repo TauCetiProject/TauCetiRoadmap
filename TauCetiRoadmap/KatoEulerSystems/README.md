@@ -4,9 +4,9 @@
 cohomology of its p-adic representation. The symbol of two Siegel units is an element of K₂ of a
 modular curve. Its étale Chern class gives, after projection to a newform, classes over the
 cyclotomic fields ℚ(ζ_m) that satisfy norm relations. Kato's explicit reciprocity law relates
-them to critical L-values through the dual exponential at p. `PadicFamilies` builds the
-classes on the modular curves Y(M,N) and the reciprocity law; this roadmap builds those over
-ℚ(ζ_m) and the rest of the theory.
+them to critical L-values through the dual exponential at p. This roadmap builds the
+finite-level classes on Y(M,N), proves their explicit reciprocity law, and passes to the
+labelled classes over ℚ(ζ_m). `PadicFamilies` uses the finite-level law in families.
 
 Throughout, f is a normalized newform of weight k ≥ 2 with coefficient field F, and V(f) is its
 cohomological Galois representation over the completion E of F at a place λ above p. Many
@@ -50,9 +50,10 @@ divisibility is not proved. A companion bound makes Ш(E/ℚ) finite when L(E, 1
 `ModularIwasawaMainConjectures` uses the canonical morphisms and bounds, and
 `RankZeroOneBSDPartII` can use the elliptic results.
 
-Layers 0 and 1 refine the Siegel units and Beilinson elements of `PadicFamilies`, and Layer 2
+Layers 0 and 1 construct the Siegel units and Beilinson elements and prove their norm relations. Layer 2
 assembles the Euler system of a newform. Layer 3 treats the archimedean side, from Kato's
-Eisenstein series to Beilinson's real regulator formula. Layer 4 proves inputs to the canonical
+Eisenstein series to Beilinson's real regulator formula. Layer 3a proves local and
+modular explicit reciprocity. Layer 4 proves inputs to the canonical
 map, such as admissibility and the nonvanishing of twisted critical values. Layers 5 and 6
 construct the map and compare its p-adic regulator with the analytic p-adic L-function. Layer 7
 proves the bounds and finiteness theorems.
@@ -89,7 +90,7 @@ indicated ring: Mathlib `Module.IsTorsion` and `Module.IsTorsionFree` both use
 regular scalars, so no domain hypothesis is hidden in a semilocal statement.
 
 For c, d ≥ 2 prime to six the auxiliary conventions are those of
-`PadicFamilies` §4.0.1. At c = 5, a = 2 a nonzero point of `E[2]` has
+§0.0. At c = 5, a = 2 a nonzero point of `E[2]` has
 coefficient zero in `c²[0] − E[c]` and 24 in `25E[2] − E[10]`, which fixes the
 direction of the norm identity. Torsion pairs are nonzero and are row indices
 for a universal ordered column basis: `[[1,1],[0,1]]` sends `(1/5,0)` to
@@ -100,7 +101,7 @@ Unit groups are multiplicative; in their tensor product with ℚ write `[u]`
 additively. The ordered symbol is `{u,v}`. Kato's Chern character
 `K₂(X) → H²(X, ℤ/pⁿ(2))`, for X with p invertible, sends `{u,v}` to the ordered
 cup product of the Kummer classes of u and v
-(Kato §8.4, pp. 182–183; `PadicFamilies` §4.0.1). The ring-level symbol of `K2SymbolsBrauer`
+(Kato §8.4, pp. 182–183; §0.0). The ring-level symbol of `K2SymbolsBrauer`
 §8.1 differs from the product normalization by an inverse, and the comparison
 used below is the product-normalized one. The moment uses `T_pE ≃ H_p(1)`, so
 the total twist is `2 − r + (k − 2) = k − r`: weight two and `r = 1` give twist
@@ -124,14 +125,34 @@ has no nontrivial inner twist, and for every p when f comes from an elliptic
 curve over ℚ. Statements below that rest on Kato's Theorem 12.4 assume
 admissibility.
 
-## Layer 0: Siegel units beyond the normalized theta function
+## Layer 0: Siegel units and geometric zeta classes
 
-`PadicFamilies` §4.0.1 supplies the normalized theta unit and the smoothed
+§0.0 supplies the normalized theta unit and the smoothed
 Siegel units `c-g_(α,β)` obtained from it by torsion evaluation. This layer
 proves the further identities of these units that Kato uses: independence of
 the auxiliary integer after rationalization, the two-coordinate Galois action,
 the analytic product with its cusp orders, and the one-coordinate degeneracy
 product.
+
+### 0.0 Geometric classes, moments and norm relations
+
+Use the open modular curves and weight local systems of `ModularCurvesPartII`, §§3.1–3.5, 5.17 and 14.1–14.4a. Construct the normalized theta unit with smoothing parameter c on an elliptic curve with `c` invertible and prime to 6: its divisor is `c²[0] − [c]⁎[0]`, its norm under multiplication by an integer prime to `c` has the prescribed distribution identity, and its leading Tate coefficient has Kato's normalization. Torsion evaluation gives the smoothed Siegel units. The API includes divisor, base change, isogeny norm and Tate `q`-expansion; fixing only the divisor does not fix the scalar. For `M,N ≥ 1`, `M + N ≥ 5`, integers `c,d > 1` with `gcd(c,6pM) = gcd(d,6pN) = 1`, construct the ordered Beilinson symbol from the two units on the two-index level curve. Develop the products and finite-étale transfers of these particular symbols, together with their étale Chern maps: the Chern image is the cup product of the two Kummer classes. Require base change, antisymmetry, the Steinberg relation, projection formula and transfer transitivity. These are local construction targets over the supplied open curves, not assumed symbol data.
+
+For weight `k ≥ 2`, `1 ≤ r′ ≤ k − 1` and integral twist `r`, define the modular zeta class with parameters c, d, M, N, k, r and r′ by the Chern moment map applied to the `p`-power level tower of those symbols. Specify the integral divided-power lattice before the rational symmetric-power comparison. The image lies in the degree-one arithmetic cohomology of the geometric weight-`k−2` local system with twist `k−r`. Construct the Hochschild–Serre edge comparison with the finite-ramification Galois model of `SelmerIwasawaCohomology`, §3.15. For a new prime `ℓ ∤ Mpcd`, write `A_ℓ = T′(ℓ)⟨1/ℓ,1⟩⁎` and `B_ℓ = ⟨1/ℓ,1/ℓ⟩⁎`. The conductor norm factor is `1 − ℓ^(−r)A_ℓ + ℓ^(k−1−2r)B_ℓ` if `ℓ ∤ N`, and `1 − ℓ^(−r)A_ℓ` if `ℓ | N`; the repeated `p`-level factor is the identity. Prove the `p`-level trace relation, moment compatibility, coefficient change, Hecke/diamond equivariance and descent from smoothed classes after retaining their explicit auxiliary factors.  Projection to a classical eigenform uses `AlgebraicModularFormsAndSerreWeights`, §6.2; transport its arithmetic Frobenius to the geometric cohomological convention of the Conventions before writing the class norm factor as `det(1 − Frob_ℓ X)`. Sources: Kato, §§1–2, pp. 121–133; §§8.1–8.9, pp. 180–185.
+
+*Needs:* ModularCurvesPartII §§3.1–3.5, 5.17, 14.1–14.4a; AlgebraicModularFormsAndSerreWeights
+§6.2; SelmerIwasawaCohomology §3.15; SchemeKTheoryOperations §§2.2–2.4, 3.6;
+K2SymbolsBrauer §§6.4, 6.7–6.9.
+
+**Checks.**
+
+- For nonzero `c`-torsion in characteristic zero, the theta unit has a simple pole, while at zero its order is `c² − 1`. The constant function 1 fails this divisor test for `c > 1`.
+- Its isogeny norm equals the normalized unit on the target curve; changing it by an arbitrary scalar generally breaks that equality.
+- For `c = 1`, extend the normalized theta convention by the constant unit 1; its divisor and every associated ordered symbol are zero. An unspecified scalar with divisor zero would fail this normalization.
+- At `k = 2, r = 1`, the good-prime factor is `1 − A_ℓ/ℓ + B_ℓ/ℓ`; the bad-prime factor lacks the quadratic term. This distinguishes the two conductor cases.
+- Raising a conductor already divisible by `p` gives ordinary trace compatibility with factor 1. Reinserting the good-prime Euler polynomial fails this test.
+- Interchanging the two units negates their Chern cup product; forgetting the order changes the sign of reciprocity.
+- At weights with `p | (k−2)!`, the divided-power moment is integral although the naive identification with the symmetric-power dual by factorial division need not be.
 
 ### 0.1 Rational auxiliary independence
 
@@ -139,9 +160,9 @@ For `N ≥ 3` work on the fine full-level curve over `ℤ[1/N]` with universal o
 basis `(e₁,e₂)` (`ModularCurves` §5B) and a nonzero torsion pair `(α,β)` of order
 dividing N, written `(α,β) = (a/N, b/N)` with `a, b ∈ ℤ/N`. For c ≥ 2 prime to six and to
 the order of `(α,β)`, the smoothed unit `c-g_(α,β)` is the pullback of the normalized theta
-unit `c-θ` of `PadicFamilies` §4.0.1 along the torsion section `ae₁ + be₂` (Kato 1.4, pp. 122–123), which is well defined
+unit `c-θ` of §0.0 along the torsion section `ae₁ + be₂` (Kato 1.4, pp. 122–123), which is well defined
 because `Ne₁ = Ne₂ = 0`; the fractional index is a label, not a scalar acting on the basis.
-`PadicFamilies` §4.0.1 supplies `c-θ` only where c is invertible, so this pullback
+§0.0 supplies `c-θ` only where c is invertible, so this pullback
 is first a unit on the curve over `ℤ[1/Nc]`, and the identities of this section are first
 proved there and in `O(Y_ℚ)^× ⊗ ℚ`. That section avoids `E[c]`, and siegelIntegralDescent
 of 0.3 proves that `c-g_(α,β)` extends to a unit of the curve over `ℤ[1/N]` (Kato 1.3(1)
@@ -160,7 +181,7 @@ c-θ ^ (d²) / [d]^* c-θ = d-θ ^ (c²) / [c]^* d-θ,
 
 which holds because both sides have divisor `c²d²[0] − c²E[d] − d²E[c] + E[cd]`
 and the same norm normalization, so they agree by the uniqueness clause of
-`PadicFamilies` §4.0.1 (Kato 1.3(2),(4), pp. 121–122; 1.10, pp. 124–125). The
+§0.0 (Kato 1.3(2),(4), pp. 121–122; 1.10, pp. 124–125). The
 identity is about the rationalized units: the integral c-units for different c
 are different (24 against 48 below). Prove rationalSiegelUnit_smoothing:
 
@@ -198,7 +219,7 @@ consequence of the linear formula.
   evaluation satisfies both, and it is the nonzero cusp order of the second Check that
   rejects it (the constant has order 0, the `c = 5` level-four unit order `−4`).
 
-*Needs:* `PadicFamilies` §4.0.1 (theta unit, its uniqueness, smoothed Siegel
+*Needs:* §0.0 (theta unit, its uniqueness, smoothed Siegel
 units); `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14, 8.1–8.5; Mathlib
 `Units.map` and ℚ-module operations.
 
@@ -224,7 +245,7 @@ distribution multiplies over the `A²` simultaneous solutions `(α′,β′)` wi
 to six, A and the torsion orders. Rationalization gives the corresponding
 additive sum (Kato Lemma 1.7(2), p. 123). Both coordinates vary; the identity is
 derived from the multiplication norm on the universal elliptic curve
-(`PadicFamilies` §4.0.1, isogeny norm), and does not follow from a product over
+(§0.0, isogeny norm), and does not follow from a product over
 second-coordinate roots only.
 
 **Checks.**
@@ -240,7 +261,7 @@ second-coordinate roots only.
 - `A = 1` gives the one-element fiber; `A = 0` is excluded, its fiber not being
   the finite isogeny fiber of the theorem.
 
-*Needs:* 0.1; `PadicFamilies` §4.0.1; `ModularCurves` §5B;
+*Needs:* 0.1; §0.0; `ModularCurves` §5B;
 `ModularCurvesPartII` §§5.12, 5.15.
 
 ### 0.3 Analytic product, cusp order and integral descent
@@ -263,7 +284,7 @@ rationalized unit; as analytic functions the c-unit and the smoothed product dif
 root of unity. For the actual function use the normalized theta expansion
 `q^((c²−1)/12) (−t)^((c−c²)/2) γ(q,t)^(c²) γ(q,t^c)^(−1)`, with `t = q^(a/N) ζ_N^b` and
 `γ(q,t) = ∏_(n≥0)(1 − q^n t) ∏_(n>0)(1 − q^n t^(−1))`, evaluated before the torsion indices are
-reduced (Kato 1.3(3), p. 122; `PadicFamilies` §4.0.1, Tate expansion). The phase
+reduced (Kato 1.3(3), p. 122; §0.0, Tate expansion). The phase
 `(−t)^((c−c²)/2)` contributes to the cusp order when `a ≠ 0`: t carries `q^(a/N)`, so the phase
 carries `q^(a(c−c²)/(2N))`, and the unreduced factor `γ(q,t^c)` carries the q-powers of its
 finitely many factors `1 − q^(n−ca/N)` with `0 < n < ca/N`. Together with `q^((c²−1)/12)`
@@ -312,7 +333,7 @@ Boundary orders belong to the compactification (`ModularCurvesPartII` §6.1).
   of 0.1.
 
 *Needs:* 0.1–0.2; `ModularCurvesPartII` §§3.14, 4.8, 5.8(c), 5.11, 6.1–6.2;
-Mathlib `UpperHalfPlane`; `PadicFamilies` §4.0.1 (Tate expansion of the theta
+Mathlib `UpperHalfPlane`; §0.0 (Tate expansion of the theta
 unit).
 
 ### 0.4 The one-coordinate degeneracy product
@@ -339,7 +360,7 @@ labels alone do not establish compatibility of a chosen degeneracy map.
   composite A is allowed.
 
 *Needs:* 0.2–0.3; `ModularCurvesPartII` §§3.15, 4.5, 9.1 (degeneracy maps);
-`PadicFamilies` §4.0.1.
+§0.0.
 
 ### Examples
 
@@ -350,18 +371,18 @@ square in the product exponent.
 
 ### Dependencies
 
-`PadicFamilies` §4.0.1; `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14–3.15,
+§0.0; `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14–3.15,
 4.5, 4.8, 5.8(c), 5.11–5.12, 5.15, 6.1–6.2, 8.1–8.5, 9.1. Mathlib units, matrices,
 ℚ-modules and the upper half-plane.
 
 ## Layer 1: norm relations of the Beilinson elements
 
 Write `c,d-z_(M,N) = {c-g_(1/M,0), d-g_(0,1/N)}` for the ordered Beilinson symbol of
-`PadicFamilies` §4.0.1 on the two-index curve `Y(M,N)` (`M, N ≥ 2`, `M + N ≥ 5`;
+§0.0 on the two-index curve `Y(M,N)` (`M, N ≥ 2`, `M + N ≥ 5`;
 Kato 2.1, p. 125), with c prime to 6M and d prime to 6N, and `z_(M,N)` for the
 rational symbol of the two unsmoothed units of 0.1. The bound `M, N ≥ 2` is part of
 the definition: at `M = 1` the index `(1/M, 0)` is `(0,0)`, where no Siegel unit is
-defined. `PadicFamilies` §4.0.1 states the norm relations
+defined. §0.0 states the norm relations
 after the Chern moment; this layer states them for the two realizations of the symbol
 that the full-level classes of 2.3 and the real regulator of 3.4 use: the étale Chern
 image `ch(x) ∈ H²(Y(M,N)[1/p], ℤ/pⁿ(2))` for every n, the ordered cup product of the two
@@ -430,7 +451,7 @@ multiplication by s; it has determinant `N(s)` but need not equal `[N(s)]` (Weib
   `η(w, 2) = −log 2 · d arg w` is `−log 2 · d arg z = η(−z, 2)`: summing `d arg w = ½ d arg z`
   over the two sheets gives the factor 1, while omitting the sum gives one half of it.
 
-*Needs:* Layer 0; `PadicFamilies` §4.0.1 (symbols, Chern images);
+*Needs:* Layer 0; §0.0 (symbols, Chern images);
 `EtaleCohomologyFoundations` §0.8; `SchemeKTheoryOperations` §§2.2–2.4; `K2SymbolsBrauer`
 §6.9; `ModularCurvesPartII` §§3.15, 5.15–5.16, 9.12; `Polylogarithms` §5.13.
 
@@ -454,7 +475,7 @@ is ℓ and its diamond changes both indices. The proof partitions the
 torsion-section fibers and applies transferNormRealization slot by slot, using the
 one-coordinate product of 0.4 for the Hecke term; the common scalar
 correspondence gives the last term, and its fiber is absent in the ramified
-branch. The Chern moment of `PadicFamilies` §4.0.1 changes the powers of ℓ to
+branch. The Chern moment of §0.0 changes the powers of ℓ to
 `ℓ^(−r)` and `ℓ^(k−1−2r)`; applying that twist to the untwisted symbol realizations
 gives the wrong equation.
 
@@ -467,7 +488,7 @@ gives the wrong equation.
   unrelated K₂ classes do not satisfy them.
 
 *Needs:* 1.1; 0.4; `ModularCurvesPartII` §§9.1–9.2, 9.12; `EtaleCohomologyFoundations`
-§0.8; `PadicFamilies` §4.0.1; `Polylogarithms` §5.13.
+§0.8; §0.0; `Polylogarithms` §5.13.
 
 ### Examples
 
@@ -478,7 +499,7 @@ are stated for the realizations and not in K₂.
 
 ### Dependencies
 
-Layer 0; `PadicFamilies` §4.0.1; `SchemeKTheoryOperations` §§2.2–2.4;
+Layer 0; §0.0; `SchemeKTheoryOperations` §§2.2–2.4;
 `K2SymbolsBrauer` §§6.4, 6.7–6.9; `ModularCurvesPartII` §§3.15, 5.15–5.16, 9.1–9.2, 9.12;
 `EtaleCohomologyFoundations` §0.8; `Polylogarithms` §5.13.
 
@@ -500,7 +521,7 @@ integral cohomology of `Y₁(N)` with the weight-`(k−2)` coefficients of
 
 Define labelledZetaClass, Kato's `c,d-z^(p)_(1,N,m)(k,r,r′,ξ,S)` in
 `H¹(ℤ[ζ_m,1/p], V_(k,ℤ_p)(Y₁(N))(k−r))`, as the pushforward of a two-index class of
-`PadicFamilies` §4.0.1 along the étale form of the map `t_(m,ξ)` of Kato 5.2, pp. 153–154
+§0.0 along the étale form of the map `t_(m,ξ)` of Kato 5.2, pp. 153–154
 (Kato 8.9, p. 185). For `ξ = a(A)` choose `M ≥ 1` and `L ≥ 4` with `mA | M`, `N | L`, `M | L`,
 `prime(M) = S` and `prime(L) = S ∪ prime(N)`, and push `c,d-z^(p)_(M,L)(k,r,r′)` forward along
 the composite of the pullback by the matrix of the label a, the trace from `Y(M,L)` to
@@ -525,7 +546,7 @@ pp. 181–182). The API:
 - Auxiliary independence: labelledZetaClass does not depend on the choice of M and L (of L
   in the `SL₂(ℤ)` case) among the admissible levels, because a raise of a level to a
   multiple with the same prime set is an identity transfer (Kato 8.7(1), p. 184, the
-  two-index relation of `PadicFamilies` §4.0.1 for level raises that keep the prime sets,
+  two-index relation of §0.0 for level raises that keep the prime sets,
   which 1.1 restates at the symbol level; Kato 8.9, p. 185).
 - Conductor norm relation: for `m | m′` and prime sets `S ⊂ S′` with `prime(m′) ⊂ S′` and
   `prime(cd) ∩ S′ = ∅`, the norm from `ℚ(ζ_(m′))` to `ℚ(ζ_m)` sends the class at `(m′,S′)` to
@@ -533,7 +554,7 @@ pp. 181–182). The API:
   `(m,S)`, with `σ_ℓ` the arithmetic Frobenius in `Gal(ℚ(ζ_m)/ℚ)`, `T′(ℓ)` the dual Hecke
   operator on `V_(k,ℤ_p)(Y₁(N))`, and `A′(ℓ)` the operator of Kato 5.3 at `ℓ ∤ N`, which acts
   on the f-quotient by `conj(ε(ℓ))`, and `A′(ℓ) = 0` for `ℓ | N` (Kato Proposition 8.10,
-  p. 186, from the two-index conductor relation of §4.0.1, Kato 8.7(2), pp. 184–185). The
+  p. 186, from the two-index conductor relation of §0.0, Kato 8.7(2), pp. 184–185). The
   same conductor and prime set, `m′ = m` and `S′ = S`, give the identity.
 - Newform norm relation: for the same data, the norm sends labelledNewformClass at `(m′,S′)`
   to `∏_(ℓ ∈ S′∖S) (1 − conj(a_ℓ) ℓ^(−r) σ_ℓ^(−1) + conj(ε(ℓ)) ℓ^(k−1−2r) σ_ℓ^(−2))` applied to
@@ -541,7 +562,7 @@ pp. 181–182). The API:
   factor is katoEulerPolynomial of 2.1 at `X = σ_ℓ^(−1)`.
 - Compatibilities: the pushforward is a composite of pullbacks, étale traces and the
   Shapiro identification, so the moment compatibility, coefficient change, the Hecke and
-  diamond relations of §4.0.1 (in the form of Kato Lemma 8.8, p. 185, with its explicit
+  diamond relations of §0.0 (in the form of Kato Lemma 8.8, p. 185, with its explicit
   powers of n, a and b) and the explicit smoothing factors pass to labelledZetaClass and
   labelledNewformClass, and the conductor relation holds before and after the projection
   to f.
@@ -556,7 +577,7 @@ pp. 181–182). The API:
   construction that inserted the conductor factor at such a raise would multiply the
   f-projection by `1 − conj(a_ℓ) ℓ^(−r) σ_ℓ^(−1) + conj(ε(ℓ)) ℓ^(k−1−2r) σ_ℓ^(−2)`, which at
   `k = 2`, `r = 1`, `a_ℓ = 0`, `ε(ℓ) = 1`, `ℓ = 3` and `σ_3 = 1` is `4/3 ≠ 1`.
-- The conductor relation is in the variable `σ_ℓ`, which the two-index relation of §4.0.1
+- The conductor relation is in the variable `σ_ℓ`, which the two-index relation of §0.0
   does not contain: on the character ψ of `Gal(ℚ(ζ_m)/ℚ)` with `ψ(σ_3) = −1` the newform
   factor at `k = 2`, `r = 1`, `a_3 = 2`, `ε(3) = 1` is `1 + 2/3 + 1/3 = 2`, and on `ψ = 1` it is
   `1 − 2/3 + 1/3 = 2/3`; a relation with a scalar in place of `σ_ℓ^(−1)` gives one value for
@@ -571,7 +592,7 @@ pp. 181–182). The API:
 - With `m′ = m` and `S′ = S` the relation is the identity, and the norm from `ℚ(ζ_m)` to
   itself is the identity: no factor is inserted at a prime already in S.
 
-*Needs:* `PadicFamilies` §4.0.1; 1.1; `ModularCurvesPartII` §§3.15, 5.12, 5.15–5.16, 8.1–8.5,
+*Needs:* §0.0; 1.1; `ModularCurvesPartII` §§3.15, 5.12, 5.15–5.16, 8.1–8.5,
 9.12, 14.1; `EtaleCohomologyFoundations` §0.8; `ArithmeticGaloisDuality` §D7.3;
 `AutomorphicGaloisRepresentations` §§1.5–1.6.
 
@@ -628,7 +649,7 @@ as this evaluated polynomial in a variable X standing for `σ_ℓ^(−1)`. The A
   prime sets differ by ℓ and the factor is the Euler polynomial; for `ℓ | m` they agree and
   the factor is the identity, which rests on the identity transfer for level raises keeping
   the prime sets (1.1; Kato 8.7(1)) and, for `ℓ = p`, on the p-level trace relation of
-  `PadicFamilies` §4.0.1.
+  §0.0.
   It is the relation of the conductor presentation
   of §2.4(a) there, which also holds when `ℚ(ζ_(mℓ)) = ℚ(ζ_m)`. The conversion to the
   supplier's convention `det(1 − N(q)^(−1)Fr_q x | T)` of §2.1 there is by its explicit
@@ -675,8 +696,7 @@ as this evaluated polynomial in a variable X standing for `σ_ℓ^(−1)`. The A
   the Mazur–Rubin polynomial `det(1 − Fr_ℓ x | T) = 1 − 2x + 3x²` would make the adapter fail
   the supplier's relation.
 
-*Needs:* 2.0, 1.1 (identity transfer for level raises keeping the prime sets); `PadicFamilies`
-§4.0.1; `EulerSystemsAndKolyvaginSystems` §§2.1–2.2,
+*Needs:* 2.0, 1.1 (identity transfer for level raises keeping the prime sets); §0.0; `EulerSystemsAndKolyvaginSystems` §§2.1–2.2,
 2.4; `AutomorphicGaloisRepresentations` §§1.5–1.6 (newform quotient,
 lattices); `SelmerIwasawaCohomology` §3.5 (the classes are unramified outside p
 in the limit) and §3.15.
@@ -720,7 +740,7 @@ determinant `−4b³`; it is never perfect over `ℤ₂`.
   rank larger than two, because the form occurs with multiplicity; it is not
   `V′(f)`.
 
-*Needs:* `PadicFamilies` §4.0.1 (Hecke equivariance of the moment);
+*Needs:* §0.0 (Hecke equivariance of the moment);
 `ModularCurvesPartII` §§9.1–9.2, 14.1, 14.8; `AutomorphicGaloisRepresentations`
 §§1.2, 1.5.
 
@@ -757,7 +777,7 @@ endomorphisms `T′`, `S′`, σ and an integer ℓ, as `1 − T′σ + ℓ S′
   the value at nℓ to the value at n when `ℓ | n`, and to fullLevelEulerOperator with
   `T′ = T′_ℓ`, `S′ = S′_ℓ`, `σ = σ_ℓ^(−1)` applied to the value at n when `ℓ ∤ n`. Its proof
   uses the Chern-image relations of 1.1–1.2, the Chern and transfer compatibilities of
-  `PadicFamilies` §4.0.1 and the compatibility of the moment map with traces in §2.6 there.
+  §0.0 and the compatibility of the moment map with traces in §2.6 there.
 - Extensionality: two maps from the literal dual agreeing on every input are equal.
 - Euler operator: fullLevelEulerOperator is R-linear, equals `1 − T′σ` when `S′ = 0`, and
   is the identity when `σ = 0`.
@@ -791,7 +811,7 @@ endomorphisms `T′`, `S′`, σ and an integer ℓ, as `1 − T′σ + ℓ S′
 - On ℚ with `T′ = 2·id`, `S′ = 0`, `σ = id` and `ℓ = 3` the operator sends 1 to
   `1 − 2 + 0 = −1`; with a plus sign on the `T′` term it would send 1 to 3.
 
-*Needs:* 1.1–1.2, 2.2; `PadicFamilies` §4.0.1;
+*Needs:* 1.1–1.2, 2.2; §0.0;
 `CompletedCohomologyAndLocalGlobalCompatibility` §2.6;
 `ModularCurvesPartII` §§9.1–9.2, 14.1; `SelmerIwasawaCohomology` §§3.1, 3.5.
 
@@ -804,7 +824,7 @@ dictionary, not interchangeable polynomials.
 
 ### Dependencies
 
-Layer 1; `PadicFamilies` §4.0.1; `EulerSystemsAndKolyvaginSystems` §§2.1–2.2,
+Layer 1; §0.0; `EulerSystemsAndKolyvaginSystems` §§2.1–2.2,
 2.4; `AutomorphicGaloisRepresentations` §§1.2, 1.5–1.6;
 `CompletedCohomologyAndLocalGlobalCompatibility` §2.6; `ModularCurvesPartII`
 §§3.15, 5.12, 5.15–5.16, 8.1–8.5, 9.1–9.2, 9.12, 14.1, 14.8; `EtaleCohomologyFoundations`
@@ -812,7 +832,7 @@ Layer 1; `PadicFamilies` §4.0.1; `EulerSystemsAndKolyvaginSystems` §§2.1–2.
 
 ## Layer 3: modular filtration, Eisenstein series, periods and the real regulator
 
-### 3.1 The modular filtration
+### 3.1 The modular filtration and dual exponential
 
 Let `D = D_dR(H¹(Y, Sym^(k−2)H_p))` for an admitted open modular curve Y with
 smooth compactification X and cusp boundary. For `k ≥ 2` its Hodge filtration is
@@ -833,7 +853,7 @@ logarithmic description `M_k(X) = Γ(X, coLie^(⊗(k−2)) ⊗ Ω¹(log cusps))`
 space although the associated graded quotient is zero. The condition `k ≥ 2`
 prevents conflicting endpoint branches.
 
-The modular dual exponential of `PadicFamilies` §4.0.2 takes values in `F⁰` of
+The dual exponential of PadicHodgeRegulators §1.4 takes values in `F⁰` of
 the twist by i, which is `F^iD`. For `1 ≤ i ≤ k−1` define modularDualExp as that
 map with its range restricted to `M_k(X) ⊗ ℚ_p` by modularFiltration_identify;
 for the eigenform quotient the range is `S(f) ⊗_F E` with the cyclotomic field
@@ -845,7 +865,7 @@ factor. The API:
 - Monotonicity: for `i ≤ i′` the step at `i′` is contained in the step at i.
 - Identification: modularFiltration_identify, as stated above.
 - Range restriction: for `1 ≤ i ≤ k−1`, modularDualExp followed by the inclusion of
-  `M_k(X) ⊗ ℚ_p` into `F^iD` is the dual exponential of `PadicFamilies` §4.0.2; it is
+  `M_k(X) ⊗ ℚ_p` into `F^iD` is the dual exponential of PadicHodgeRegulators §1.4; it is
   linear because that map is.
 
 The proof of modularFiltration_identify is the comparison of Kato §11.3–11.4
@@ -873,7 +893,7 @@ specialized to perfect residue field; the open-curve local systems are those of
   whenever `H¹` has a nonzero `F⁰/F¹`; no range restriction is asserted outside
   `1 ≤ i ≤ k−1`, and one at `i = 0` would discard that quotient.
 
-*Needs:* `PadicFamilies` §4.0.2; `ModularCurvesPartII` §§6.1, 14.1–14.4;
+*Needs:* `ModularCurvesPartII` §§6.1, 14.1–14.4;
 `AutomorphicGaloisRepresentations` §§1.5, 4.5; `PadicHodgeRegulators` §1.4.
 
 ### 3.2 Kato's Eisenstein series
@@ -948,7 +968,7 @@ The API:
 - At an index fixed by multiplication by c, `c-F^(2) = (c² − 1)F^(2)`: 24 at `c = 5` and 48 at
   `c = 7`, matching the smoothing of the Siegel units in 0.1 through `dlog g = −F^(2)`.
 
-*Needs:* `PadicFamilies` §4.0.1 (theta unit); 0.1, 0.3; `ModularCurvesPartII`
+*Needs:* §0.0 (theta unit); 0.1, 0.3; `ModularCurvesPartII`
 §§3.14, 6.1; `ModularForms` Layer 0; Mathlib `ModularForm.eisensteinSeriesMF`,
 `EisensteinSeries.eisSummand`,
 `UpperHalfPlane`.
@@ -1037,7 +1057,7 @@ with the period lines of `ModularSymbolsPadicLFunctions` §1.1 (made explicit in
   `(1,1)`, and for the trivial character with `c = 5, d = 7` the factors are `25 − 5 = 20` and
   `49 − 7 = 42`; the exponents of 0.1, which would give 24 and 48, do not apply here.
 
-*Needs:* ModularForms §§8.0, 10D; ModularCurvesPartII §9.2; ModularCurves §5.1a; 3.2; `PadicFamilies` §4.0.1; `ModularForms` Layers 7 and 9;
+*Needs:* ModularForms §§8.0, 10D; ModularCurvesPartII §9.2; ModularCurves §5.1a; 3.2; §0.0; `ModularForms` Layers 7 and 9;
 `ModularSymbolsPadicLFunctions` §§0.7, 1.1; `AutomorphicGaloisRepresentations`
 §§1.2, 1.5.
 
@@ -1185,7 +1205,7 @@ On the f-quotient in weight two with `± = −χ(−1)`,
 - The factor 2πi and the minus projection are part of the formula; only `δ^−` enters,
   and replacing it by δ or by `δ^+` changes the value.
 
-*Needs:* Layer 1; 2.2 (the operators `T′_ℓ`, `S′_ℓ`); 3.3; `PadicFamilies` §4.0.1;
+*Needs:* Layer 1; 2.2 (the operators `T′_ℓ`, `S′_ℓ`); 3.3; §0.0;
 `ModularCurvesPartII` §§6.1, 9.1–9.2, 14.1, 14.12; `ModularForms` Layer 7;
 `Polylogarithms` §5.13; Mathlib `DirichletCharacter.LFunction`.
 
@@ -1200,12 +1220,154 @@ evaluation points and normalizations although they come from the same K₂ symbo
 
 ### Dependencies
 
-Layers 0–1; 2.2; `PadicFamilies` §§4.0.1–4.0.2; `ModularCurvesPartII` §§3.14, 6.1,
+Layers 0–1; 2.2; §0.0; PadicHodgeRegulators §1.4; `ModularCurvesPartII` §§3.14, 6.1,
 9.1–9.2, 14.1–14.4, 14.12; `ModularForms` Layers 0, 7 and 9; `Polylogarithms` §5.13;
 `ModularSymbolsPadicLFunctions` §§0.7, 1.1; `AutomorphicGaloisRepresentations`
 §§1.2, 1.5, 4.5; `PadicHodgeRegulators` §1.4.
 
+## Layer 3a: Explicit reciprocity for the modular zeta classes
+
+Compute the dual exponential of the actual Chern-moment classes. The calculation
+starts on a completed modular function field, compares with the global modular
+dual exponential, then gives the two-index and labelled formulas.
+
+### 3a.1 The local symbol calculation over the completed modular function field
+
+Use the Tate curve and the `p`-divisible group `G` of Kato §§10.6–10.8 over the
+Tate chart for `p ∤ MN`. For a prime `𝔭 | p` of `ℤ[ζ_N]`, take
+`O_𝒦 = lim_n (ℤ[ζ_N]_𝔭[[q^(1/M)]][q^(-1)]/p^n)`, with coefficients
+completed at `𝔭`, and put `𝒦 = O_𝒦[1/p]`. Its residue field is the
+Laurent series field over the residue of the coefficient ring, with
+p-basis consisting of the image of `q^(1/M)`. Identify the generic
+torsion-frame scheme with the pullback of `Y(Mp^m,Np^m)`, and its
+distinguished Tate component with `𝒦(q^(1/p^m), ζ_(p^m))`.
+Use the absolute and horizontal filtered periods of LocalExplicitReciprocity
+§§LER.1.1–LER.1.2 and construct the local degree-two dual exponential of
+(10.9.1). Prove compatibility with the restrictions and traces of this tower.
+Construct the Tate period `ξ` of §10.9 from the compatible roots of
+`q` and `ζ_(p^n)`. Prove that `dlog(q) ⊗ ξ^(k−2)` identifies the
+connection cokernel with `O(Y_m)` via (10.9.2)–(10.9.3).
+
+Prove Proposition 10.12 by specializing LocalExplicitReciprocity §LER.2.2
+to `Λ = ℤ_p` and `h = 2`. Verify the connection isomorphism of its
+hypotheses using the Kodaira–Spencer map on the universal elliptic curve.
+Identify the local Chern moment with the ordered Kummer symbol, symmetric
+moment and determinant of the dual torsion frame in the local theorem.
+Compare the orientation in the determinant isomorphism of Kato 1999
+§4.2.6 with (10.9.3), and match the two symmetric moments using
+the Weil pairing and the cyclotomic twist. In particular the general theorem has the sign
+`(−1)^(h−1)`, and Proposition 10.12 has the positive formula below;
+prove the normalization comparison rather than dropping this sign.
+Write `u_n = {θ_{1,n}(e_{1,n}), θ_{2,n}(e_{2,n})}` for the ordered
+symbols of the norm-compatible units. For `m ≥ 1`, `1 ≤ j ≤ k−1`,
+and `D = d/ω` for the invariant differential in Proposition 10.12, prove
+that the local dual exponential applied to `Ch_m(k,k−1,j)((u_n)_n)` equals
+
+```text
+p^(−km) / (k−2)! · (D^(k−j) log θ_{1,m})(e_{1,m}) · (D^j log θ_{2,m})(e_{2,m}).
+```
+
+Here the first derivative of `log θ` means `dθ/(θω)`, so no choice of a logarithm
+is needed. Obtain the sequences used for the modular class by translating the
+smoothed theta units by the prime-to-`p` torsion sections of §10.13, and check
+their norms and evaluations against §0.0.
+
+*Needs:* §§0.0, 0.3; LocalExplicitReciprocity §§LER.1.1–LER.1.2, LER.2.1–LER.2.2;
+AlgebraicModularFormsAndSerreWeights §§1.6–1.7; PadicHodgeRegulators §1.4. Sources: Kato §§10.1–10.9, Proposition 10.12
+and §10.13, pp. 189–199; Kato 1999, Theorem 4.3.1.
+
+**Checks.**
+
+- In weight two the formula is the product of the two first logarithmic
+  derivatives times `p^(−2m)`.
+- A constant unit in either slot has zero derivative and zero regulator image.
+
+### 3a.2 Comparison of the local and modular dual exponentials
+
+Prove Kato (10.9.5). The upper map comes from the degree-one dual exponential
+of §3.1 after the Hochschild–Serre edge map. The lower map is the degree-two
+dual exponential of §3a.1 after restriction to the completed modular function
+field. The right vertical map is the Tate expansion in the same level frame
+as the left restriction. Verify that the Chern-moment maps commute with the
+restriction as in (10.9.4). Carry along the symmetric-power projector, literal
+dual, Tate twist and integral divided-power lattice before taking rational
+realizations.
+
+Follow §11 through the Kuga–Sato logarithmic comparison, the relative filtered
+period complexes, and the connecting maps for the connection. Establish
+compatibility of the two connecting maps and of cup product with
+`log χ_cyclo` in the diagrams of §11.9. Use the resulting square to identify
+the local calculation with the expansion of the global dual-exponential
+image, including its de Rham filtration.
+
+*Needs:* §§0.0, 3.1, 3a.1; AlgebraicModularFormsAndSerreWeights §6.1;
+ModularCurvesPartII §§6.1, 14.1–14.4. Sources: Kato (10.9.4)–(10.9.5),
+Proposition 11.7 and §11.9, pp. 197, 209–213.
+
+### 3a.3 The two-index reciprocity law and the three Euler operators
+
+For the classes of §0.0, assume `1 ≤ r,r′ ≤ k−1`, at least one of `r,r′` is `k−1`, and every prime divisor of `M` divides `N`; when `(r,r′) = (k−2,k−1)` require `M ≥ 2`. Prove explicit reciprocity: its image is Kato's normalized product of Eisenstein series with the period pairing, multiplied by `1` when `p | M`, by `1 − p^(−r)T′(p)⟨1/p,1⟩⁎` when `p ∤ M` and `p | N`, and by `1 − p^(−r)T′(p)⟨1/p,1⟩⁎ + p^(k−1−2r)⟨1/p,1/p⟩⁎` when `p ∤ MN`. The Eisenstein product and its Hecke/Betti/de Rham comparisons are defined with the classical series of `ModularForms`, Layer 0; retain the literal dual and twist of the coefficient system.
+
+At high `p`-power level identify the derivatives of the theta units with
+the normalized Eisenstein expansions of §3.2. Prove Proposition 10.10 for
+`r = k−1` by Proposition 10.12 and for `r′ = k−1` by the change of
+moments, weighted trace and limiting congruence of §§10.14–10.17.
+First prove equality on the Tate chart, then use §3a.2 and injectivity
+of the expansions over the primes above `p`. At the original level
+apply Kato's level-change and trace formulas (§§4.3–4.4 and §8.7).
+Compute the three Euler operators on the resulting modular forms with
+the actual Hecke and diamond actions. Retain the period pairing and the
+auxiliary smoothing factors.
+
+*Needs:* §§0.0, 1.1–1.2, 2.2, 3.2–3.3, 3a.1–3a.2; ModularCurvesPartII
+§§6.1–6.2, 9.1–9.2. Sources: Kato Theorem 9.5, Proposition 10.10
+and §§10.11–10.17, pp. 188 and 197–202.
+
+**Checks.**
+
+- The identity is linear in the class. The class with zero Chern image has
+  zero dual-exponential value.
+- In weight two at `r = 1` both nonconstant coefficients of the good-prime
+  Euler operator have a factor `p⁻¹`.
+- The cases have degrees zero, one and two. Interchanging the ordered units
+  reverses the Chern sign and the sign of the corresponding comparison.
+
+### 3a.4 Labelled classes and the eigenform formula
+
+For the parameters and labelled classes of §2.0 in the critical range
+`1 ≤ r,r′ ≤ k−1` with `r = k−1` or `r′ = k−1`, prove that the semilocal
+dual exponential sends `{}_{c,d}z^{(p)}_{1,N,m}(k,r,r′,ξ,S)` to the
+labelled smoothed Eisenstein zeta form of §3.3 over `ℚ(ζ_m)`, included
+in its scalar extension to `ℚ(ζ_m) ⊗ ℚ_p`. Prove the compatibility of the
+labelled pushforward with the modular dual exponential, by restriction,
+trace and the level operations of §2.0. Apply §3a.3 at the auxiliary
+two-index level and Proposition 4.4 to the target form. The conditions of
+§3a.3 are verified at that auxiliary level. On the newform quotient the
+formula gives `{}_{c,d}z_m(f,r,r′,ξ,S)` in `S(f) ⊗ ℚ(ζ_m)`, embedded
+in the semilocal coefficient extension. Track the smoothing and imprimitive
+Euler factors on the actual source and target before applying the Betti
+period map. Section 5.3 passes from these formulas to the canonical zeta
+morphism by auxiliary cancellation.
+
+*Needs:* §§2.0, 2.2, 3.1, 3.3, 3a.3. Sources: Kato Proposition 4.4,
+§§8.9–8.12 and Theorems 9.6–9.7, pp. 185–189.
+
 ## Layer 4: image, nonvanishing and Iwasawa inputs before the canonical map
+
+### 4.0 Cyclotomic bounds for the geometric zeta submodule
+
+For a classical cuspidal eigenform `f` of weight `k ≥ 2`, coefficient field `E`, stable lattice `L` and cyclotomic Iwasawa algebra `Λ_cyc`, prove the rational cyclotomic cohomological Euler-system bound for admissible pairs using the projected classes of §0.0 and their reciprocity of §3a.4: degree-one Iwasawa cohomology has generic rank one, degree two is torsion, the geometric zeta submodule is non-torsion, and at each height-one prime of `Λ_cyc[1/p]`, the length of degree-two cohomology is at most that of degree one modulo the zeta submodule plus the length of local degree-two cohomology at p. The latter can be nonzero at a weight-two potentially multiplicative exceptional character and is retained there. Include the CM case through its induced-character decomposition and the corresponding elliptic-unit argument, rather than assuming a non-CM unipotent image. If `p` is odd and, in some integral basis of `L`, the image of `G_(ℚ(μ_(p∞)))` contains `SL₂(ℤ_p)`, prove integrality of the zeta submodule and the integral height-one inequality. Retain the local degree-two term at the exceptional primes; away from them it is zero. A choice of smoothed generator additionally retains its auxiliary factors. This is a theorem about the actual geometric classes, with Kolyvagin derivative relations and local singular/unramified comparison as proof targets here.
+
+When `p ∤ N` and `a_p(f)` is a unit, use the saturated ordinary lattice filtration and the exact Greenberg local condition of `SelmerIwasawaCohomology`, §2.8. Prove torsion of the classical ordinary Selmer dual, and the rational height-one bound of its compact dual by the ordinary `p`-adic L-function with the fixed good periods. For the all-prime integral bound impose `p` odd, the cyclotomic integral `SL₂(ℤ_p)` image condition just stated and good integral period bases: in the dual lattice `U ⊂ V(f*) ≃ L*(1−k)`, the de Rham vector generates `H⁰(ℚ_p, ℤ̂_p^ur ⊗ U″(k−1))` and the two Betti vectors generate `U⁺` and `U⁻`; retain the literal dual when factorials are nonunits.
+
+Use the Euler-system descent of Kato §§13 and 15, with the general derivative and
+singular–unramified comparison supplied by EulerSystemsAndKolyvaginSystems. For the ordinary
+bound, compare the ordinary quotient of the local class with the good-period normalization
+in Kato §17. Keep the integral and rational bounds separate.
+
+*Needs:* §§0.0, 2.1, 3a.4; EulerSystemsAndKolyvaginSystems §§2.5, 8.2, 8.6–8.7;
+SelmerIwasawaCohomology §§2.8, 3.0–3.2; ModularSymbolsPadicLFunctions §1.1.
+Sources: Kato Theorems 12.4–12.5, §§15.12–15.17 and §§17.1–17.5.
 
 ### 4.1 Admissible coefficient places and the CM boundary
 
@@ -1282,7 +1444,7 @@ Openness alone may give only parameters x divisible by p, which do not give inte
 freeness; the integral hypotheses keep their own Galois group of irreducibility and their
 τ-quotient (4.3). For CM forms the image is the normalizer of a torus and contains no such
 unipotent (Rubin's Remark III.5.10, p. 50 of the draft; Kato after Theorem 13.4, p. 226);
-their rational inputs are the elliptic-unit clauses of `PadicFamilies` §4.0.3, which follow
+their rational inputs are the elliptic-unit clauses of §4.0, which follow
 Kato §§15.12–15.17, pp. 263–265, including the contained-cyclotomic case of 15.14, p. 264.
 
 **Checks.**
@@ -1329,7 +1491,7 @@ nonvanishing gamma factors and root numbers, and `k − 1 ≥ (k+1)/2`. When `p 
 associate of `f* ⊗ χ` may carry an Euler factor at p that vanishes at `s = 1`, and no claim is
 made. This is the analytic
 half of Kato's Proposition 13.7; the conclusion that the geometric zeta submodule is non-torsion
-is `PadicFamilies` §4.0.3, and its canonical form is 7.1. The trivial twist at weight two is not
+is §4.0, and its canonical form is 7.1. The trivial twist at weight two is not
 asserted to be nonzero, and the total `LSeries` outside its half-plane of convergence does not
 give these values.
 
@@ -1393,7 +1555,7 @@ Iwasawa Poitou–Tate sequence of `EulerSystemsAndKolyvaginSystems` §8.16.
 
 Let `(f,λ)` be admissible with f non-CM, T a stable lattice of `V = V_λ(f)(k−r)`, and
 `c` the Euler system of 2.1. Kato's Theorem 13.4 has five hypotheses: (i) the geometric
-classes are nonzero at every height-zero prime (4.2 with `PadicFamilies` §4.0.3); (ii)
+classes are nonzero at every height-zero prime (4.2 with §4.0); (ii)
 `rank T⁺ = rank T⁻ = 1` (oddness, `AutomorphicGaloisRepresentations` §1.5); (iii) purity of
 Frobenius eigenvalues (§7.2 there; purity does not imply oddness); (iv) irreducibility of V over
 `G_ℚ` (§4.8 there); (v) the element σ of 4.1. Prove katoHypotheses_to_rubin: for every character η
@@ -1421,7 +1583,7 @@ by the characters η of Δ (§2.5 there), with Shapiro's lemma of `SelmerIwasawa
 primes not containing p, where `|Δ| = 2` is invertible);
 §§8.38 and 8.37 give `char(X_∞) | p^t ind_Λ(c)` and `char(X_∞) | ind_Λ(c)`, `ind_Λ(c)`
 is J by definition (§8.7), and 4.2a identifies `X_∞` with `H²(T)₀` up to finite modules. The integral
-hypothesis here is weaker than the `SL₂(ℤ_p)` image used in `PadicFamilies` §4.0.3:
+hypothesis here is weaker than the `SL₂(ℤ_p)` image used in §4.0:
 a free rank-one `τ`-quotient and residual irreducibility over `G_ℚ`.
 
 **Checks.**
@@ -1433,10 +1595,10 @@ a free rank-one `τ`-quotient and residual irreducibility over `G_ℚ`.
   fixed; for `p = 2` the swap of two lines is possible, which is why the integral
   statement needs p odd.
 - The zero class gives `J = 0` and an empty bound; non-torsion of Z (4.2 with
-  `PadicFamilies` §4.0.3) is needed for content.
+  §4.0) is needed for content.
 
 *Needs:* 2.1, 4.1, 4.2a; `EulerSystemsAndKolyvaginSystems` §§2.5, 8.2, 8.6, 8.7,
-8.37–8.38; `SelmerIwasawaCohomology` §3.2; `PadicFamilies` §4.0.3.
+8.37–8.38; `SelmerIwasawaCohomology` §3.2; §4.0.
 
 ### 4.4 All-prime rational and lattice module structure
 
@@ -1445,7 +1607,7 @@ lattice T of `V_λ(f)`: `H²(T)` is Λ-torsion and `H¹(T)` is Λ-torsion-free; 
 inverting p, `H²(V)` is `Λ_ℚ`-torsion and `H¹(V)` is `Λ_ℚ`-free of rank one; if
 `p ≠ 2` and `T/λT` is irreducible, `H¹(T)` is Λ-free of rank one (Kato Theorem 12.4,
 p. 221; Burungale–Tian arXiv v2 Theorem 2.3, p. 4). The rational clauses are those
-of `PadicFamilies` §4.0.3 for admissible pairs, including CM forms (Kato §15.15, p. 265,
+of §4.0 for admissible pairs, including CM forms (Kato §15.15, p. 265,
 with the case 15.14, p. 264, of a CM field `K ⊂ ℚ(ζ_(p^∞))`: `K = ℚ(i)` or `ℚ(√−2)` at
 `p = 2`, and `K = ℚ(√−p)` for `p ≡ 3 mod 4`). Kato states the
 theorem for every λ; at an inadmissible λ its proof rests on 12.8.2 (see 4.1), and the
@@ -1478,7 +1640,7 @@ torsion-freeness and rational rank one only.
   odd p the only quadratic subfield of `ℚ(ζ_(p^∞))` is `ℚ(√p*)` with
   `p* = (−1)^((p−1)/2) p`, imaginary exactly when `p ≡ 3 mod 4`.
 
-*Needs:* 4.1, 4.3; `PadicFamilies` §4.0.3; `SelmerIwasawaCohomology` §§3.0–3.1,
+*Needs:* 4.1, 4.3; §4.0; `SelmerIwasawaCohomology` §§3.0–3.1,
 3.13; `ArithmeticGaloisDuality` §§R02.4.3–R02.4.4; `PadicMeasuresIwasawaAlgebras` §§4.2–4.3.
 
 ### 4.5 Finite support over the full cyclotomic algebra
@@ -1613,7 +1775,7 @@ two. Over `ℚ_3(ζ_3)` the Tate twist has a cup-product generator in `μ_3` but
 
 ### Dependencies
 
-Layer 2; `PadicFamilies` §4.0.3; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
+Layer 2; §4.0; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
 7.2, 7.5; `EllipticCurveModularity` R29.4–R29.6; `ModularForms` Layers 7 and 9;
 `AutomorphicLFunctionsAndLocalFactors` §AL.3.6.3, “Rankin–Selberg nonvanishing on the boundary”;
 `GL2AutomorphicRepresentationsAndTransfer` §R16.5.3; `EulerSystemsAndKolyvaginSystems` §§2.5, 8.2–8.3,
@@ -1743,7 +1905,7 @@ compared with `H¹(T)` in 7.2; integral membership is not part of its definition
   (7.1), it is a proper Λ-submodule of `Z(f)`. The integral comparison of 7.2 uses lattice
   inputs.
 
-*Needs:* 2.0–2.1, 3.3, 4.4; `PadicFamilies` §§4.0.1–4.0.3; `ModularSymbolsPadicLFunctions`
+*Needs:* 2.0–2.1, 3.3, 4.4; §§0.0, 3a.4, 4.0; `ModularSymbolsPadicLFunctions`
 §§0.2, 0.7; `SelmerIwasawaCohomology` §3.1; `PadicMeasuresIwasawaAlgebras` §4.6.
 
 ### 5.2 The smoothed integral span has finite index
@@ -1774,14 +1936,14 @@ includes `p = 2` and the finite tame part.
 - Without the p-torsion-freeness of `Λ/μΛ` (for instance `μ = p`) the finite-support
   step fails.
 
-*Needs:* 5.1, 4.2, 4.5; 2.0–2.1; `PadicFamilies` §4.0.1; `PadicMeasuresIwasawaAlgebras`
+*Needs:* 5.1, 4.2, 4.5; 2.0–2.1; §0.0; `PadicMeasuresIwasawaAlgebras`
 §4.6.
 
 ### 5.3 Critical interpolation of the canonical map
 
 For `γ ∈ V_F(f)`, `1 ≤ r ≤ k−1` and `n ≥ 0`, first twist `z^Ka(γ)` by the compatible
 roots with exponent `k − r`, then specialize at `ℚ(ζ_(p^n))`, localize at p and apply the
-modular dual exponential of `PadicFamilies` §4.0.2. Prove zetaCriticalInterpolation:
+modular dual exponential of §3.1. Prove zetaCriticalInterpolation:
 the image `ω_(γ,r,n)` lies in `S(f) ⊗ ℚ(ζ_(p^n))` and, for each character χ of
 `Gal(ℚ(ζ_(p^n))/ℚ)`,
 
@@ -1793,7 +1955,7 @@ the image `ω_(γ,r,n)` lies in `S(f) ⊗ ℚ(ζ_(p^n))` and, for each character
 (Kato Theorem 12.5(1), p. 221). It uses the dual form `f*` and the semilinear twist
 `φ_(k−r)` with `φ(σx) = κ(σ)^(−(k−r))σφ(x)`; a finite-level root multiplied into a class is
 not a change of twist. The order twist–specialize–localize is justified by 4.6. Apply
-the reciprocity law of `PadicFamilies` §4.0.2 to the smoothed generators, the critical
+the labelled reciprocity law of §3a.4 to the smoothed generators, the critical
 values of 3.3, and then the membership and auxiliary cancellation of 5.1–5.2. That the map
 is determined by these specializations is stated in 5.5, after the injectivity of the dual
 exponential. The
@@ -1806,7 +1968,7 @@ rational statement includes `p = 2`.
 - `γ = 0` gives zero on both sides; for `γ` with `γ^+ ≠ 0`, `γ^− = 0` only characters with
   `(−1)^(k−r−1) χ(−1) = +1` contribute.
 
-*Needs:* 5.1–5.2, 3.1, 3.3, 4.4, 4.6; `PadicFamilies` §4.0.2;
+*Needs:* 5.1–5.2, 3.1, 3.3, 4.4, 4.6; §3a.4;
 `ModularSymbolsPadicLFunctions` §1.1; `SelmerIwasawaCohomology` §3.7.
 
 ### 5.4 Nakamura's twist-one zeta morphism
@@ -1946,7 +2108,7 @@ splitting asserted.
   claimed there, so neither is uniqueness; the split class has the stated property regardless.
 
 *Needs:* 2.3, 5.5, 3.4 (operatorZetaCoefficient and the smoothed path classes
-pathClassCoefficient); `PadicFamilies` §4.0.2;
+pathClassCoefficient); §3a.4;
 `ModularSymbolsPadicLFunctions` §0.8; `SelmerIwasawaCohomology` §3.7.
 
 ### Examples
@@ -1958,7 +2120,7 @@ injectivity is false on the open curve.
 
 ### Dependencies
 
-Layers 2–4; `PadicFamilies` §§4.0.1–4.0.3; `ModularSymbolsPadicLFunctions` §§0.2,
+Layers 2–4, including Layer 3a; §0.0; `ModularSymbolsPadicLFunctions` §§0.2,
 0.7–0.8, 1.1; `SelmerIwasawaCohomology` §§3.1, 3.7; `PadicMeasuresIwasawaAlgebras`
 §4.6; `AutomorphicGaloisRepresentations` §§1.2, 1.5; `ModularCurvesPartII` §§14.2–14.3,
 14.11–14.12; `PadicHodgeRegulators` §1.11.
@@ -2290,7 +2452,7 @@ Layers 2 and 5; `PadicHodgeRegulators` §§1.4, 1.11, 8.8, 8.13–8.16, 8.22, 9.
 The canonical classes meet the Euler-system bounds. The height-one cohomological
 inequality for the canonical module and the elliptic inequalities are kept distinct:
 their hypotheses and local terms differ. The ordinary Selmer bound for modular forms
-by the ordinary p-adic L-function with good periods is `PadicFamilies` §4.0.3.
+by the ordinary p-adic L-function with good periods is §4.0.
 
 ### 7.1 The canonical zeta module is non-torsion
 
@@ -2301,7 +2463,7 @@ Remark 2.5, p. 5). Detect a nonzero value with 5.3, a sign, and a finite-order t
 nonzero critical value from 4.2; choose smoothing parameters nonzero at that twist and use
 the spanning of 5.1. The statement concerns the canonical module, not every γ: the zero
 vector has zero image. A map into a rank-one free module can be zero, so 4.4 alone does
-not give 7.1. The geometric statement is `PadicFamilies` §4.0.3; this one concerns the
+not give 7.1. The geometric statement is §4.0; this one concerns the
 module of 5.1, with auxiliary factors removed.
 
 **Checks.**
@@ -2343,7 +2505,7 @@ at every height-one prime of Λ, including primes over p, except at the exceptio
 above (Kato Theorem 12.5(4), p. 222; proof 13.14, p. 234). The printed 12.5(4) displays
 the rational modules; the integral modules are the ones meant, since the rational ones
 lose the p-primary information. The integral proof uses the integral freeness of 4.4, not
-torsion-freeness. For CM forms the rational bound is `PadicFamilies` §4.0.3 with the
+torsion-freeness. For CM forms the rational bound is §4.0 with the
 elliptic-unit comparison of Kato 15.13–15.17, pp. 264–265. The direction is an upper
 bound; Kato's Conjecture 12.10 is not asserted.
 
@@ -2359,7 +2521,7 @@ cites Kato's "Theorem 12.4(4)", which is 12.5(4), and his arXiv v2 Conjecture 5.
   chosen after the fact.
 - Lengths `(0, 0, 0)` satisfy it; this case does not prove non-torsion of `Z(f)`.
 
-*Needs:* 4.1, 4.3–4.4, 4.2a, 5.1–5.4, 7.1; `PadicFamilies` §4.0.3;
+*Needs:* 4.1, 4.3–4.4, 4.2a, 5.1–5.4, 7.1; §4.0;
 `EulerSystemsAndKolyvaginSystems` §§8.37–8.38; `PadicMeasuresIwasawaAlgebras` §4.6.
 
 ### 7.3 Elliptic points in the cyclotomic tower
@@ -2418,7 +2580,7 @@ and under `ρ_(E,p)` surjective and `p ∤ r_E ∏_(q|N, q≠p) ℓ_q(q^(−1))`
 that of the Coleman map of `PadicHodgeRegulators` §§8.22 and 9.36, which is constructed for odd
 p, and a dyadic Coleman map is not supplied. At `p = 2` with good ordinary reduction, the
 torsion of `Z_∞` and `char(Z_∞) | 2^t L_E Λ` for some integer t still hold: they are the
-weight-two case of `PadicFamilies` §4.0.3, which follows Kato Theorem 17.4(1)–(2), p. 273, and
+weight-two case of §4.0, which follows Kato Theorem 17.4(1)–(2), p. 273, and
 has no parity condition. Kato's lattice is `T_2E(−1)`; restriction identifies `Sel(E/ℚ_∞)` with
 the Δ-invariants of his Selmer group over `ℚ(μ_(2^∞))` (17.2–17.3, pp. 272–273, at `r = 1`, with
 `SelmerIwasawaCohomology` §4.26 for the local conditions) up to kernels and cokernels killed by
@@ -2443,7 +2605,7 @@ case `1 − α^(−1) = 2`, a unit for odd p.
 - The open image at p (`NoncommutativeAndEquivariantIwasawa` §4.0, through 4.7) gives the
   first divisibility only; the exact one needs surjectivity.
 
-*Needs:* 2.1, 4.6–4.7, 5.3, 6.3, 6.6; `EllipticCurveModularity` R29.6; `PadicFamilies` §4.0.3;
+*Needs:* 2.1, 4.6–4.7, 5.3, 6.3, 6.6; `EllipticCurveModularity` R29.6; §4.0;
 `PadicHodgeRegulators` §§8.22, 9.36; `EllipticCurves` Layers 4.5b and 7;
 `ModularSymbolsPadicLFunctions` §2.5; `EulerSystemsAndKolyvaginSystems` §§8.16,
 8.39; `SelmerIwasawaCohomology` §4.26; `PadicMeasuresIwasawaAlgebras` §4.6.
@@ -2819,7 +2981,7 @@ conjugate of `L(f,s)` at real s.
 - For `m = 1` the union of the m-power cyclotomic layers is `A(ℚ)`, and the statement is
   Mordell–Weil.
 
-*Needs:* 4.1–4.2, 5.1, 5.3, 7.2–7.3; `PadicFamilies` §4.0.3; `SelmerIwasawaCohomology` §§2.12a,
+*Needs:* 4.1–4.2, 5.1, 5.3, 7.2–7.3; §4.0; `SelmerIwasawaCohomology` §§2.12a,
 2.19–2.20, 4.9, 4.26; `AutomorphicGaloisRepresentations` §6.1;
 `ModularCurvesPartII` §16.2; `EllipticCurveModularity` R29.4–R29.6 for the elliptic
 specializations; `HeightsRationalPointsAndObstructions` §1.7; `ModularForms` Layers 7 and 9.
@@ -2837,7 +2999,7 @@ part is zero.
 
 ### Dependencies
 
-Layers 2–6; `PadicFamilies` §4.0.3; `EulerSystemsAndKolyvaginSystems` §§2.5, 4.17, 8.16,
+Layers 2–6; §4.0; `EulerSystemsAndKolyvaginSystems` §§2.5, 4.17, 8.16,
 8.37–8.39; `SelmerIwasawaCohomology` §§2.12, 2.12a, 2.15, 2.19–2.20, 3.9–3.11, 3.18–3.20, 4.9,
 4.26; `AutomorphicGaloisRepresentations` §6.1;
 `ModularCurvesPartII` §16.2; `EllipticCurveModularity` R29.4–R29.6;
@@ -2855,17 +3017,17 @@ surjectivity. `RankZeroOneBSDPartII` can use the reciprocity and interpolation s
 7.1–7.2, the elliptic bounds of 7.4 and 7.8, and the finiteness of `Sel_(p^∞)(E/ℚ)` at every p
 when `L(E,1) ≠ 0` from 7.9.
 
-`PadicFamilies` and `EulerSystemsAndKolyvaginSystems` are suppliers of this roadmap and import
-nothing from it: the Hida-family classes of `PadicFamilies` §4.5 interpolate the geometric
-classes of its own §4.0, and the general Euler-system theorems leave each application to supply
-its classes. The modular Euler system of 2.1 and the passage from Kato's hypotheses to Rubin's in
-4.3 are this roadmap's application of that theory.
+`PadicFamilies` §§4.0 and 4.5–4.8 uses the finite-level geometric classes,
+reciprocity law and cyclotomic bounds of §§0.0, 3a.3–3a.4 and 4.0.
+`EulerSystemsAndKolyvaginSystems` supplies the general Euler-system bounds;
+§§2.1 and 4.3 supply the classes and verify the hypotheses in Kato's setting.
 
 ## Scope and ownership
 
 This roadmap owns:
 
-- the rational auxiliary independence of Siegel units, their two-coordinate
+- the normalized theta unit, geometric symbols and their Chern moments (§0.0),
+  and the rational auxiliary independence of Siegel units, their two-coordinate
   Galois action and distribution relation, their analytic product with its
   Bernoulli exponent, cusp orders and integral descent, and the one-coordinate
   degeneracy product (Layer 0);
@@ -2873,14 +3035,16 @@ This roadmap owns:
   realizations, for level raises that keep each index's prime set and for auxiliary
   primes, and the norm formula for transfers of unit symbols on which they rest (Layer 1);
 - the labelled classes at each conductor m, obtained from the two-index classes of
-  `PadicFamilies` §4.0.1 by Kato's labelled pushforward, the conductor Euler system of a
+  §0.0 by Kato's labelled pushforward, the conductor Euler system of a
   newform in the Euler-system carrier, the dictionary between Kato's and Nakamura's Hecke
   and twist conventions, and the full-level zeta classes (Layer 2);
 - the explicit modular filtration on the de Rham realization, Kato's Eisenstein
   series `E^h_(α,β)`, `F^h_(α,β)`, the Eisenstein zeta forms with their Betti
   periods and critical values, the operator-valued zeta function and Beilinson's
   real regulator formula for the K₂ element (Layer 3);
-- the admissible coefficient places, the nonvanishing of twisted critical values
+- the local symbol computation, the comparison of dual exponentials, and the
+  explicit reciprocity laws for the two-index and labelled classes (Layer 3a);
+- the geometric cyclotomic bounds, the admissible coefficient places, the nonvanishing of twisted critical values
   used by Kato, the conversion of Kato's Euler-system hypotheses into Rubin's,
   the module structure of lattice Iwasawa cohomology, finite support over the
   full cyclotomic algebra, the twist–localization square, the Momose–Ribet–Loeffler open
@@ -2901,31 +3065,11 @@ This roadmap owns:
   Bloch–Kato Selmer groups over abelian fields with its consequences for modular abelian
   varieties, and his bound for the order of `H²` (Layer 7).
 
-`PadicFamilies` §4.0 is the owner of the finite-level geometric construction
-and its first consequences, and this roadmap does not construct them again:
-the normalized theta unit, the smoothed Siegel units obtained by torsion
-evaluation, the ordered Beilinson symbols on the two-index curves with their
-products, transfers and étale Chern classes (the Chern image of `{u,v}` is the
-cup product of the Kummer classes of `u` and `v`), the
-modular zeta classes with parameters c, d, M, N, k, r, r′ with their norm, trace, moment,
-coefficient, Hecke and smoothing relations (§4.0.1), the modular dual exponential and the
-three-branch explicit reciprocity law, including the comparison over the
-completed modular function field whose residue field has a finite p-basis
-(§4.0.2), and the rational cyclotomic bound for the geometric zeta submodule,
-its integral form under the `SL₂(ℤ_p)` image condition, the CM case through
-elliptic units, and the ordinary Selmer bound by the ordinary p-adic L-function
-with good periods (§4.0.3). The statements kept above differ from those of §4.0
-in one of three ways, which each target names: they concern the canonical zeta
-module of Layer 5 rather than the geometric one, they use a weaker integral
-hypothesis than the `SL₂(ℤ_p)` image, or they are finer statements (symbol-level
-relations of the realizations, analytic products, full-level and parabolic classes) that
-§4.0 does not make.
-
-The two-index classes of §4.0.1 live on the curves `Y(M,N)`. The labelled classes at a
-conductor m, in `H¹(ℤ[ζ_m,1/p], V_(k,ℤ_p)(Y₁(N))(k−r))`, with their newform projections,
-which Kato obtains from the two-index classes by the pushforward of his 8.9–8.11, are not
-stated by §4.0.1 and are target 2.0 here; `EllipticCurveModularityPartII` §6.0e consumes
-their weight-two case through its own supplier contract with `PadicFamilies`.
+The two-index classes of §0.0 live on `Y(M,N)`. The labelled pushforward
+of §2.0 gives the classes of conductor `m` over `ℤ[ζ_m,1/p]`; §3a.4
+computes their dual exponential before and after newform projection.
+Section 4.0 bounds the geometric zeta submodule. Sections 5.1 and 7.2
+treat the canonical zeta morphism and its cohomological bound.
 
 Openness of the p-adic image of a non-CM elliptic curve over a number field at every p,
 including `p = 2, 3`, is `NoncommutativeAndEquivariantIwasawa` §4.0, and the surjectivity of
@@ -2969,7 +3113,7 @@ Not in this roadmap: a generic Euler-system or Kolyvagin-system machine, generic
 regulators, the construction of the analytic p-adic L-function, reverse
 divisibility or any main-conjecture equality, the BSD p-part equality, the Tamagawa
 number conjecture itself, two-variable and family classes (owned by `PadicFamilies`),
-and the CM main conjecture beyond the elliptic-unit input that `PadicFamilies` §4.0.3
+and the CM main conjecture beyond the elliptic-unit input that §4.0
 uses; in particular the vanishing for almost all λ of the Selmer groups of 7.9 for CM
 forms, which rests on it, is not claimed.
 
@@ -3009,42 +3153,14 @@ integers. Tau Ceti's field Kummer maps (`TauCeti.kummerMap` and its restriction
 and corestriction compatibilities) are consistency checks for the symbol
 normalization only; they say nothing about the open modular curve.
 
-### From PadicFamilies §4.0
+### From AlgebraicModularFormsAndSerreWeights and LocalExplicitReciprocity
 
-- §4.0.1: the normalized theta unit `c-θ`, for c prime to six and invertible on the base,
-  with its divisor, isogeny norm, base change and Tate expansion (its extension over the
-  primes dividing c is proved here, in 0.3); the smoothed Siegel units by torsion
-  evaluation; the ordered Beilinson symbol of two units on the two-index curve `Y(M,N)` with
-  `gcd(c,6pM) = gcd(d,6pN) = 1`, its products, finite-étale transfers,
-  projection formula and transfer transitivity, and its étale Chern image (the
-  ordered Kummer cup product); the modular zeta class with parameters c, d, M, N, k, r, r′,
-  written `c,d-z^(p)_(M,N)(k,r,r′)` above, in the degree-one arithmetic cohomology of the
-  weight-`(k−2)` local system on `Y(M,N)` twisted by `k − r`, with its moment
-  compatibility, its conductor norm relation (factor
-  `1 − ℓ^(−r)A_ℓ + ℓ^(k−1−2r)B_ℓ` for `ℓ ∤ N`, `1 − ℓ^(−r)A_ℓ` for `ℓ | N`,
-  where `A_ℓ = T′(ℓ)⟨1/ℓ,1⟩*`, `B_ℓ = ⟨1/ℓ,1/ℓ⟩*`), its p-level trace relation (identity
-  factor in the p-direction), its Hecke and diamond equivariance, coefficient change and
-  descent from the smoothed classes, and the Hochschild–Serre comparison with the
-  finite-ramification Galois model of `SelmerIwasawaCohomology` §3.15. These classes are
-  indexed by the two levels M, N only: no label ξ, conductor m or cyclotomic base
-  `ℤ[ζ_m,1/p]` enters §4.0.1, and the labelled classes are target 2.0 here.
-- §4.0.2: the modular dual exponential on the open-curve local system and
-  the explicit reciprocity law for the two-index classes, for `1 ≤ r, r′ ≤ k−1`, one of them `k−1`,
-  every prime of M dividing N and `M ≥ 2` when `(r,r′) = (k−2,k−1)`, with factor
-  1 if `p | M`, `1 − p^(−r)T′(p)⟨1/p,1⟩*` if `p ∤ M, p | N`, and
-  `1 − p^(−r)T′(p)⟨1/p,1⟩* + p^(k−1−2r)⟨1/p,1/p⟩*` if `p ∤ MN`, proved through the
-  comparison square (10.9.5) of Kato over the completed modular function field.
-- §4.0.3: for a classical eigenform, degree-one Iwasawa cohomology of a stable
-  lattice has generic rank one, degree two is torsion, the geometric zeta
-  submodule is non-torsion, and the height-one length inequality with the local
-  degree-two term holds away from p; the CM case is included through elliptic
-  units; for p odd and an integral `SL₂(ℤ_p)` image the integral inequality holds;
-  the torsion of the classical ordinary Selmer dual and the rational height-one bound of
-  that dual by the ordinary p-adic L-function with good periods, for every p, with the
-  integral form for odd p.
-  This roadmap uses the non-CM rational clauses only for admissible pairs: at a
-  coefficient place over a ramified place of Momose's algebra Kato's 12.8.2,
-  on which their proof rests, is not available (see 4.1).
+AlgebraicModularFormsAndSerreWeights §§6.1–6.2 supplies the logarithmic de
+Rham realization of the local system and higher-weight eigenform attachment.
+LocalExplicitReciprocity §§LER.1.1–LER.1.2 and LER.2.1–LER.2.2 gives the
+finite-p-basis period comparison, the torsion-frame regulator and its local
+reciprocity law. Section 3a.1 identifies its
+normalization with Kato 2004 Proposition 10.12.
 
 ### From ModularCurves and ModularCurvesPartII
 
@@ -3281,6 +3397,9 @@ The Mordell–Weil theorem for abelian varieties over number fields: `A(K)` is f
 generated (§1.7).
 
 ## References
+
+- Kazuya Kato, *Generalized explicit reciprocity laws*, Adv. Stud. Contemp.
+  Math. (Pusan) 1 (1999), 57–126, Theorem 4.3.1.
 
 All statements here are paraphrases. Page numbers refer to the stated edition.
 
