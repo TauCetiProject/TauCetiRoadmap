@@ -14011,7 +14011,7 @@ The API:
 
 *Proof sketch.*
 
-1. For the structure map `f : A → Spec 𝔽_q`, `H¹_crys(A/W)` is the value on `W` of `R¹f_crys* O_A`, which is the Dieudonné crystal of `A[p^∞]` (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.27); its value on `W` is the contravariant Dieudonné module `M(A[p^∞])` of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.10, free of rank `2g` over `W` (§R07.2.20 there identifies the two normalisations). The identification is natural in `A`, so `α^*` is the Dieudonné map `M(α)` of the endomorphism of `A[p^∞]` induced by `α`.
+1. For the structure map `f : A → Spec 𝔽_q`, `H¹_crys(A/W)` is the value on `W` of `R¹f_crys* O_A`, which is the Dieudonné crystal of `A[p^∞]` (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.27); its value on `W` is the contravariant Dieudonné module `M(A[p^∞])` of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.10, free of rank `2g` over `W` (§R07.2.20 there identifies the two normalisations). The identification is the canonical isomorphism `D(A[p^∞]) ≅ 𝓔xt¹(A, O) ≅ R¹f_crys* O_A` of Berthelot–Breen–Messing, Théorème 2.5.6 and Proposition 3.3.7: its maps restrict an extension of `A` by `O` to `A[p^∞]` and take its underlying `O`-torsor on `A`, and both commute with pullback along homomorphisms of abelian varieties. So the identification is natural in `A`, and `α^*` is the Dieudonné map `M(α)` of the endomorphism of `A[p^∞]` induced by `α`.
 2. The characteristic polynomial of `M(α)` is the integer characteristic polynomial `P_α` of AbelianSchemesAndArithmeticModuli §A6.10 (AbelianSchemesAndArithmeticModuliPartII §F1.3), and §A6.11 there identifies `P_α` with `det(T − V_ℓα | V_ℓA)`. Extending scalars from `W` to `K_0` does not change a characteristic polynomial.
 3. Katz–Messing's Theorem 2 (pp. 76–77) does not give the crystalline equality: its part 2, on characteristic polynomials of correspondences, is stated for Weil cohomologies, and its part 1, which also admits crystalline cohomology, concerns only the Künneth components of the diagonal. §RD.7.17 obtains the case `α = π_A` independently, from weight separation of zeta functions.
 
@@ -14040,7 +14040,7 @@ Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchem
 
 - **The comparison roadmaps** (the semistable comparison `C_st`) use the Kloosterman realisation §RD.7.21 and §RD.7.22, which are stated here with the comparison isomorphisms as hypotheses, and Mieda's map §RD.7.20.
 - **The Weil conjectures and point counting** use the Weil factors §RD.7.9, their `ℓ`-adic comparison, and the hyperelliptic and finite-cover denominator and coefficient-congruence bounds (§RD.7.16, §RD.7.18); the Chabauty methods use Tuitman's Frobenius structure for the Frobenius matrix on `H¹_rig`.
-- **KloostermanSheavesAndBesselIsocrystals** uses the dense-open convergence criterion §RD.3.54 in its §3.4.
+- **KloostermanSheavesAndBesselIsocrystals** uses the dense-open convergence criterion §RD.3.54 in its §3.4 and the bound of boundary breaks by formal slopes §RD.6.99 in its §§6.3–6.4.
 - **PadicDifferentialEquationsAndRigidCohomologyPartII** uses the descent of `(σ,∇)`-submodules from `R^bd` to the bounded disc ring §RD.5.118 in its §MS.1.5.
 - **PotentialAutomorphyDworkMotivesPartII** uses the Drinfeld–Kedlaya bound on consecutive generic slopes §RD.3.55 in its §7.12.
 - **ProetaleCohomologyOfPAdicCurvesAndTowers** uses the crystalline characteristic polynomials of endomorphisms of abelian varieties §RD.7.23 in its §4.6.
@@ -14699,7 +14699,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 **FiniteFlatGroupsAndIntegralPadicHodgeTheory.**
 
 - §§R07.3.2–R07.3.3: used in RD.7.22.
-- §§R07.2.10, R07.2.20 and R07.2.27 (*Dieudonné classification of `p`-divisible groups*; *The covariant Dieudonné module and the comparison of conventions*; *de Jong: the crystalline Dieudonné functor over smooth bases and finitely generated fields*): for an abelian variety `A` over a perfect field `k`, `H¹_crys(A/W(k))` is the value on `W(k)` of the Dieudonné crystal of `A[p^∞]`, the contravariant Dieudonné module of `A[p^∞]`, free of rank `2g`, functorially in `A`. Used in RD.7.23.
+- §§R07.2.10, R07.2.20 and R07.2.27 (*Dieudonné classification of `p`-divisible groups*; *The covariant Dieudonné module and the comparison of conventions*; *de Jong: the crystalline Dieudonné functor over smooth bases and finitely generated fields*): for an abelian variety `A` over a perfect field `k`, `H¹_crys(A/W(k))` is the value on `W(k)` of the Dieudonné crystal of `A[p^∞]`, the contravariant Dieudonné module of `A[p^∞]`, free of rank `2g`. Used in RD.7.23, which takes the naturality in `A` from Berthelot–Breen–Messing, Théorème 2.5.6 and Proposition 3.3.7.
 
 **FormalConnectionsOpers.**
 
@@ -14909,3 +14909,4 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - V. Drinfeld and K. S. Kedlaya, *Slopes of indecomposable F-isocrystals*, Pure Appl. Math. Q. 13 (2017); [arXiv:1604.00660v11](https://arxiv.org/abs/1604.00660v11).
 - N. M. Katz and W. Messing, *Some consequences of the Riemann hypothesis for varieties over finite fields*, Invent. Math. 23 (1974), 73–77, [doi:10.1007/BF01405203](https://doi.org/10.1007/BF01405203).
 - T. Abe and H. Esnault, *A Lefschetz theorem for overconvergent isocrystals with Frobenius structure*, Ann. Sci. Éc. Norm. Supér. (4) 52 (2019), 1243–1264, [doi:10.24033/asens.2408](https://doi.org/10.24033/asens.2408), [open text](https://www.numdam.org/item/10.24033/asens.2408.pdf); locators follow the journal's numbering and pagination, which differ from those of arXiv:1607.07112v1.
+- P. Berthelot, L. Breen and W. Messing, *Théorie de Dieudonné cristalline II*, Lecture Notes in Math. 930, Springer (1982), [doi:10.1007/BFb0093025](https://doi.org/10.1007/BFb0093025).
