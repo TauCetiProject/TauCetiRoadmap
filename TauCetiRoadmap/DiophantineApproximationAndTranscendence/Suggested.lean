@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Complex.Periodic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import TauCeti.Algebra.LinearRecurrence.Nondegenerate
 import TauCeti.Algebra.Polynomial.Coeff.ToMvPolynomial
 import TauCeti.LinearAlgebra.ExteriorPower.Plucker
@@ -35,7 +38,7 @@ import TauCeti.RingTheory.MvPolynomial.HasseDeriv.DegreeBound
 import TauCeti.RingTheory.MvPolynomial.SeparateVariable
 import TauCeti.RingTheory.MvPolynomial.WeightedIndex
 import TauCeti.RingTheory.Polynomial.HasseWronskian
-import TauCeti.RingTheory.PowerSeries.DFinite
+import TauCeti.RingTheory.PowerSeries.DFinite.Basic
 
 /-!
 # DiophantineApproximationAndTranscendence: target signatures
