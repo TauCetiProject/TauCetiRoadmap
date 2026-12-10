@@ -880,7 +880,8 @@ not proposed again or extended to arbitrary weights or representations.
 
 **Native-basis specialization for weights divisible by four.** For an actual
 level-one scalar weak form of weight κ∈ℤ with 4∣κ and physical integer lower
-exponent S, the existing holomorphic E₄/Δ basis yields the bounded-space basis
+exponent S, the existing holomorphic E₄/Δ basis and the integral lattice/pivot theorem of
+ComputationalNumberTheory §§3.1, 3.3a yield the bounded-space basis
 `G_t=E₄^((κ−12t)/4)Δ^t`, for integers S≤t≤floor(κ/12).
 The E₄ exponent is nonnegative; the Δ exponent is signed. Choose one m∈ℕ with
 m+S≥0 and K=κ+12m≥0. Clearing gives an actual member of M_K whose lower
@@ -897,8 +898,9 @@ basis. The dimension is max(0,floor(κ/12)−S+1); an empty interval forces the
 zero space. For integer chosen exponent λ and lower gauge label L, S=λ+L;
 the original selected labels are L,…,floor(κ/12)−λ. All positive-cutoff zeros
 are retained. At κ=0 this matches the existing principal-part-plus-constant
-principle. The higher-weight basis/key/gauge specialization remains an assembly
-obligation; it does not construct another scalar basis or integer lattice.
+principle. This is commentary on the cited scalar/lattice theorems under
+the exact clearing, Laurent-product and gauge-transport hypotheses; no
+separate scalar headline or new holomorphic lattice construction is assigned.
 
 #### All-even-weight scalar specialization
 
@@ -909,16 +911,16 @@ physical coefficients zero below S∈ℤ, the proposed complete bounded basis is
 The E₄ exponent is a nonnegative integer; the Δ exponent is signed.
 The E₄-only specialization above is ε=0, and does not justify ε=1 by itself.
 
-This completeness route consumes the existing actual level-one dimension
-formula rather than assuming an E₆ division theorem. For a cleared holomorphic
-weight K≥0 with the same ε, the actual monomials E₆^ε E₄^aΔ^b with
-4a+12b=K−6ε and a,b≥0 have distinct leading degrees b and leading coefficient
-one. Their coefficient maps prove linear independence. The existing dimension
-formula, with its integer-weight finite-dimensional instance and rank-to-finrank
-conversion, gives exactly max(0,floor((K−6ε)/12)+1) dimensions, so this family spans.
-Weight two has an empty family and zero holomorphic space; negative holomorphic
-weights likewise give zero. These statements use the actual modular-form
-module and its finite dimension, not a formal polynomial carrier.
+Consume ComputationalNumberTheory §§3.1 and 3.3a for the actual integral
+q-expansion lattice of M_K, its full integral pivot basis and the equivalence
+between integral pivot coefficients and all-index integrality. The explicit
+monomials E₆^ε E₄^aΔ^b with 4a+12b=K−6ε and a,b≥0 are one
+unit-triangular basis of that same lattice, using its normalized generators
+and dimension-compatible spanning argument. No second holomorphic integral
+lattice or pivot-basis theorem is assigned here. The dimension is
+max(0,floor((K−6ε)/12)+1); weight two has the empty basis. Negative
+holomorphic weights are zero by the existing scalar theorem. These inputs
+refer to the actual modular-form module, not a formal polynomial carrier.
 
 Choose one m∈ℕ with m+S≥0 and K=κ+12m≥0. The exact actual weak-form clearing
 supplier must place Δ^mF in this holomorphic space and transport every zero
@@ -926,18 +928,19 @@ below m+S. Low unit-triangular coefficients then force b<m+S coordinates to
 vanish. Since ε is unchanged and floor((K−6ε)/12)=T_ε+m, dividing by Δ^m
 recovers exactly t=b−m in [S,T_ε]. Actual Δ has no upper-half-plane zeros;
 its cancellation and the complete Laurent product/order identities are retained.
-This is a derived composition of existing scalar and dimension suppliers,
-not an implemented new all-even basis theorem.
+This paragraph transports the cited holomorphic lattice through Δ^m to
+the signed lower-cutoff space, retaining every low-zero and gauge condition.
 
-Normalized E₄ and E₆ have constant one and all integer coefficients, and Δ=qU
-with U an integer power-series unit of constant one. Existing integer unit
-powers together with the full actual Laurent identities give every G_t all-index
-integer coefficients, zero below t and coefficient one at t. Thus the selected
-physical indices S,…,T_ε form an integer unit-triangular key. Inside the
-independently established bounded actual space, selected integrality, integer
-basis coordinates and all-index integrality are equivalent. The dimension is
-max(0,T_ε−S+1); an empty interval forces the zero space only after the complete
-actual basis argument. Negative T_ε is not replaced by zero.
+ComputationalNumberTheory §§3.1 and 3.3a supply holomorphic generator
+integrality and the integral-coordinate criterion. Together with integer
+unit powers and the complete actual Laurent identities, their transport gives
+every G_t integral coefficients, zero below t and coefficient one at t.
+The selected physical indices S,…,T_ε form an integer unit-triangular key
+for this transported lattice. Inside the independently established bounded
+actual space, selected integrality, integer coordinates and all-index
+integrality are equivalent. Its dimension is max(0,T_ε−S+1);
+an empty interval forces the zero space only after the actual clearing/basis
+argument. Negative T_ε is not replaced by zero.
 
 For an integer chosen exponent λ and original lower label L, retain S=λ+L
 and exactly the selected labels L,…,T_ε−λ. Every below-cutoff zero survives
@@ -950,7 +953,9 @@ one member E₆E₄²/Δ². These cases retain the signed upper endpoint and gen
 weight-two exception. At κ=6,S=0, E₆ has selected coefficient one but its
 q coefficient is −504, so the arithmetic key proves no all-tail sign condition.
 
-*Needs:* the preceding actual integral-key and signed-product interfaces;
+*Needs:* ComputationalNumberTheory §§3.1, 3.3a (`integralModularLattice`,
+`exists_integralModularBasis`) for the holomorphic lattice and pivot criterion;
+the preceding actual integral-key and signed-product interfaces;
 `ModularForm.dimension_level_one`, `levelOne_weight_two_rank_zero` and the
 integer-weight finite-dimensional instance in
 Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean;
@@ -958,9 +963,11 @@ Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean;
 normalized actual E₄/E₆/Δ membership and all-index integer coefficients in
 TauCeti/NumberTheory/ModularForms/LevelOne/QExpansion.lean; exact discriminant
 clearing, no-zero cancellation, Laurent-order and chosen-gauge transport.
-These native suppliers retain their owners. The new complete-basis/key/gauge
-compositions remain UNRUN; they do not construct a general VVMF integral basis,
-prove positivity or supply a finite classification.
+The scalar and holomorphic lattice suppliers retain their owners. Exact
+weak-form clearing, Laurent products and chosen-gauge transport are hypotheses
+of this scalar commentary, not additional headline declarations. This
+transport neither constructs a general VVMF integral basis nor proves
+positivity or a finite classification.
 
 These are arithmetic implications. At weight12 the actual Δ has nonnegative
 selected coefficients (0,1) and nonnegative basis coordinates, but its q²
@@ -969,7 +976,9 @@ integral basis and exact selected-key data; a coefficient-field basis is not
 an integer lattice. Existing all-cusp integral modules retain their full cusp
 conditions and are not replaced by a single-cusp selected-key claim.
 
-*Needs:* §§4.2,4.6; the existing `TauCeti.ModularForm.exists_natDegree_le_and_aeval_j_eq`,
+*Needs:* §§4.2,4.6; ComputationalNumberTheory §§3.1, 3.3a for the
+holomorphic integral lattice and pivot criterion; the existing
+`TauCeti.ModularForm.exists_natDegree_le_and_aeval_j_eq`,
 `exists_aeval_j_eq_iff` and `laurentQExpansion_coeff_mem_of_coeff_mem` in
 TauCeti/NumberTheory/ModularForms/LevelOne/WeaklyHolomorphic.lean;
 `ModularForm.existsUnique_finsupp_E₄_discriminant` in LevelOne/E4Discriminant.lean;
@@ -1167,6 +1176,13 @@ Independently admissible actual objects -> necessary finite filters -> existing
 no-loss candidate coverage. No edge goes from a finite survivor, guessed
 multiplicity, indicial root or formal coefficient sequence to actual existence.
 
+The level-one scalar specializations of §4.6 are commentary on the existing
+scalar and ComputationalNumberTheory §§3.1, 3.3a lattice/pivot theorems, under
+independently supplied exact discriminant clearing, Laurent and gauge transport.
+They use existing scalar carriers and do not require a new VVMF carrier.
+They are not separate scalar headline targets in `Suggested.lean`; the
+holomorphic lattice and basis remain owned by ComputationalNumberTheory.
+
 The two formal headline specifications in `Suggested.lean` are
 `natural_coefficients_of_positive_geometric_denominator` and
 `natural_coefficients_of_colored_euler_product`. The integral unit-denominator
@@ -1193,7 +1209,7 @@ can supply the hypotheses of §3.1; then `§3.1 → §3.2 → §3.3`. Section 3.
 uses the selected-matrix definitions, not the invertibility hypotheses or
 injectivity/enclosure conclusions of §§3.1–3.3, so there is no reverse proof edge.
 
-The affine transport §3.5 uses the exact key/free embedding of VectorValuedModularFunctions §2.2, plus the original analytic and minor hypotheses. It supplies actual-object error inputs to FiniteLinearConstraintCertificates; it has no reverse dependency on a parameter box. Layer 4 consumes exact formal/analytic identities and all-index algebraic proofs, not finite candidate survival.
+The affine transport §3.5 uses the exact key/free embedding of VectorValuedModularFunctions §2.2, plus the original analytic and minor hypotheses. It supplies actual-object error inputs to FiniteLinearConstraintCertificates; it has no reverse dependency on a parameter box. Layer 4 consumes exact formal/analytic identities and all-index algebraic proofs, not finite candidate survival. Its scalar §4.6 commentary consumes ComputationalNumberTheory §§3.1, 3.3a → holomorphic integral lattice/pivot criterion → independently qualified discriminant and signed-gauge transport. There is no reverse dependency on FiniteLinearConstraintCertificates.
 
 PrincipalPartsOfVectorValuedModularForms supplies existence or dimension lower bounds only under its independently established hypotheses. It is not a prerequisite for this injectivity theorem. FiniteLinearConstraintCertificates is a downstream consumer of proved outward coefficient constraints and an independently bounded domain; a collocation certificate alone does not establish boundedness of a relaxed polyhedron. Generic DFT, geometric estimates, matrix inversion, integer enumeration and modular-group representations retain their existing owners.
 
@@ -1213,7 +1229,9 @@ Planned modules under `TauCeti/NumberTheory/ModularForms/CertifiedComputation/` 
 | admissibility of exact natural seed sum | Exact natural multiplicities, certified seed membership and coefficient witnesses, same-grid sum identity → forward coefficient admissibility; additional predicates require their own witnesses |
 
 These are prose mathematical interfaces. The two Layer 4 formal headlines
-are stated in `Suggested.lean` with `sorry` placeholders. The actual-function
+are stated in `Suggested.lean` with `sorry` placeholders. Scalar §4.6
+is commentary on existing scalar/lattice theorems with the stated transport
+hypotheses, not additional native headlines. The vector-valued actual-function
 headlines require the imported vector-valued modular-function carrier and its
 shifted coefficient map; no substitute carrier is defined here.
 
