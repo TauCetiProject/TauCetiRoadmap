@@ -9774,6 +9774,70 @@ point s=0. Use the locally minimal equations and the resolved-fibre comparison o
 
 *Needs:* §6.1; §2.3; EllipticCurves Layer 4.
 
+### 6.4 Enriques' ruledness theorem and degree-one cohomology
+
+Let `S` be a smooth projective integral surface over an algebraically closed field `k` of
+any characteristic. Prove that if `H⁰(S, ω_S^{⊗m}) = 0` for every `m > 0`, then `S` is
+birational over `k` to `C × ℙ¹` for a smooth projective connected curve `C/k`
+(Liedtke, Theorem 4.4). For such a ruling, obtain `h¹(S, 𝒪_S) = g(C)` by the coherent
+point-blowup comparison of §4.0, and prove `dim_{ℚ_ℓ} H¹_et(S, ℚ_ℓ) = 2g(C)` for every
+prime `ℓ ≠ char(k)`.
+
+Contract exceptional curves of the first kind by EllipticKTheory §6.5. The Picard number
+decreases at each contraction. The canonical divisor and pushforward formulas of §4.0
+preserve the plurigenera: for a point blowup with exceptional curve `E`, sections of
+`𝒪(mE)` descend to regular functions away from the centre, then extend across the centre
+by normality. On the resulting minimal model, use the following cases.
+
+- For nef `K` with `K² > 0`, surface Riemann–Roch and Serre duality give
+  `H⁰(mK) ≠ 0` for sufficiently large `m`. For nef `K` with `K² = 0`, use the
+  canonical-type divisor argument of Mumford, Part I, §§2–3: either a positive
+  canonical power is trivial or the multiples of a canonical-type divisor give
+  a genus-one pencil. In the latter case apply the canonical bundle formula of
+  §4.1 and the plurigenus calculation in Bombieri–Mumford, Part II, Theorem 1 and
+  §2 to get a nonzero plurigenus, including for wild fibres. These steps form the
+  nef nonvanishing part of the proof.
+- For non-nef `K`, follow the adjunction argument of Mumford, Part I, §1.
+  Adjunction and minimality give an ample `H` with `K · H < 0`.
+  For `K² > 0`, Noether's formula and the Betti number calculation of Step II
+  give irregularity zero, and §6.1 applies. In that calculation use the Kummer
+  sequence to compute the first Betti number from the Picard scheme, whose
+  identity component is smooth since `H²(𝒪_S) = 0`. For `K² ≤ 0`, take the last
+  nonempty systems `|nH + mK|` for fixed large `n`. The intersection and
+  Riemann–Roch estimates in Step III give complete systems of arbitrarily
+  large dimension with empty adjoint system. Use Serre duality on their
+  divisors to obtain surjectivity on the identity components of the Picard
+  schemes as in Step IV. The smoothness of the surface Picard scheme here
+  comes from `H²(𝒪_S) = 0`. Use the component constraints and the double-point
+  count of Steps V–VI to obtain the moving smooth rational curves. Step VII
+  gives a genus-zero fibration, using a pencil in irregularity zero and the
+  Stein factorisation of the Albanese map in positive irregularity. Construct
+  the latter map by restricting the universal rigidified line bundle to
+  points of the surface, using the dual of the connected Picard variety.
+  Tsen's
+  theorem splits its smooth genus-zero generic fibre. For the use of very
+  general points in Step VI, work over an uncountable algebraically closed
+  extension, then spread out the smooth projective base curve and both inverse
+  birational maps and specialise over the original algebraically closed field.
+
+Compute the first étale Betti number on `C × ℙ¹` by Künneth. Duality gives one-dimensional
+`H⁰_et(C)` and `H²_et(C)`, and the Euler characteristic is `2 − 2g(C)` by the tangent
+degree. The point-blowup decomposition and common resolution identify degree-one
+cohomology on the two smooth projective surfaces.
+
+**Checks.**
+
+- For an elliptic curve `E`, the ruled surface `E × ℙ¹` has `h¹(𝒪) = 1` and `b₁ = 2`,
+  including in characteristic two.
+
+*Needs:* §§4.0, 4.1, 4.16 and 6.1 (point blowups, canonical bundle formula, quasi-elliptic
+fibres and Castelnuovo–Zariski); EllipticKTheory §6.5 (contraction); SchemeAndStackFoundations
+§§0.6, 0.9, 2.11, 2.16, 2.20, 4.3–4.6, 4.9, 5.9–5.10 (extension, spreading out, Kummer,
+Tsen, duality, deformation of line bundles, Stein factorisation and surface intersection
+theory); JacobianChallenge §§D.4 and E.3–E.4 (projective Picard schemes and abelian
+duality); EtaleCohomologyFoundations
+§§F.4.5, F.5–F.7 (Künneth, duality, Euler characteristics and blowup cohomology).
+
 ### Examples
 
 Models 12, 13 and 14 have resolved rational-fibre sums 15+4+6=25, 17+4+4=25 and 15+4+6=25.
@@ -9785,6 +9849,9 @@ The factor t²+t+1 in models 2 and 14 gives two conjugate geometric I₁ fibres.
 Layers 2–5 for global equations, resolved fibres and Picard constancy; the Hodge-degree-one rationality
 argument of §6.1; EllipticCurves Layer 4 and the geometric-resolution comparison of §2.3;
 StableReduction Layers 2, 4 and 5; AlgebraicModuliForArithmeticGeometry Layer 7 §7.3 cohomological flatness.
+For §6.4 the dependencies are §§4.0–4.1 and 4.16, EllipticKTheory §6.5,
+SchemeAndStackFoundations, JacobianChallenge §§D.4 and E.3–E.4 and
+EtaleCohomologyFoundations §§F.4.5, F.5–F.7 as specified there.
 
 ## Layer 7: admissible equivalence and classification
 
@@ -10281,6 +10348,10 @@ field, including an elliptic curve and PGL₂ (Lang (1956), Theorem 1 and coroll
 its Lang surjectivity statement has the affine carrier `FiniteTypeCommHopfAlgCat`, and it has no compiled PGL₂ carrier.
 The Jacobian application of §2.15 and the PGL₂ application of §2.16 consume the prose target.
 
+EllipticKTheory §6.5 supplies the contraction of exceptional curves of the first kind
+for §6.4. JacobianChallenge §§D.4 and E.3–E.4 supply projective Picard representability
+and abelian duality for the Picard and Albanese arguments there.
+
 EtaleCohomologyFoundations §§F.0.3, F.2.1–F.2.7, F.3–F.7 and F.10.1–F.10.5 (including F.10.2b)
 supplies finite-coefficient cohomology, adic realization, finiteness, duality, purity/Gysin and cycle
 classes, projective bundles, blowups, geometric Frobenius, Tate twists and perfect-complex traces.
@@ -10322,14 +10393,17 @@ and the twisted semistable completion are mathematical targets and refinements o
 - Alexander Grothendieck and Jean Dieudonné, *Éléments de géométrie algébrique IV₄*, Publications
   Mathématiques de l’IHÉS 32 (1967), Theorem 18.5.11(c), pp. 130–132. [Published
   edition](https://www.numdam.org/item/PMIHES_1967__32__5_0/).
+- David Mumford, *Enriques' classification of surfaces in char p: I*, in Global Analysis (1969),
+  325–339. §1, Steps I–VII, and §§2–3. [Author scan](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1969b--EnrClass-I-NC.pdf).
 - Enrico Bombieri and David Mumford, *Enriques’ classification of surfaces in char. p, II*, in Complex
-  Analysis and Algebraic Geometry (1977), 23–42. §1, Theorem 2 and Proposition 4, pp. 27–30; §2, pp. 31–33; §3
+  Analysis and Algebraic Geometry (1977), 23–42. Theorem 1; §1, Theorem 2 and Proposition 4, pp. 27–30;
+  §2, pp. 31–33; §3
   quotient construction, pp. 34–37. [Author
   scan](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1976d--EnrClass-II-NC.pdf).
 - Serge Lang, *Algebraic groups over finite fields*, American Journal of Mathematics 78 (1956), 555–563,
   Theorems 1–2, pp. 556–558. Used through ReductiveGroupsPartII's general theorem.
   [JSTOR](https://www.jstor.org/stable/2372673).
-- Christian Liedtke, *Algebraic Surfaces in Positive Characteristic*, arXiv:0912.4291v4, §4.5, Theorem 4.6,
+- Christian Liedtke, *Algebraic Surfaces in Positive Characteristic*, arXiv:0912.4291v4, §4.5, Theorems 4.4 and 4.6,
   printed p. 21. [Versioned author survey](https://arxiv.org/pdf/0912.4291v4).
 - François Cossec, Igor Dolgachev and Christian Liedtke, *Enriques Surfaces I*, author manuscript dated 19
   April 2024, Theorem 4.1.3 and the following genus-one specialization, pp. 361–362; Proposition 4.3.1 and

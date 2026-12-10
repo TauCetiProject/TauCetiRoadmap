@@ -9239,36 +9239,6 @@ Theorem 12.3, Example 12.3.1). *Needs:* §5.2, §5.3, §5.6.
 - The twisted cubic and a plane have scheme-theoretic intersection of length three,
   which need not consist of three distinct points.
 
-### 5.13 Enriques' ruledness theorem
-
-Let `S` be a smooth projective integral surface over an algebraically closed field `k` of
-any characteristic. Prove that if `H⁰(S, ω_S^{⊗m}) = 0` for every `m > 0`, then there is a
-smooth projective connected curve `C/k` and a birational equivalence `S ⇢ C × ℙ¹`. For
-such a ruling, `h¹(S, 𝒪_S) = g(C)` and, for every prime `ℓ ≠ char(k)`,
-`dim_{ℚ_ℓ} H¹_et(S, ℚ_ℓ) = 2g(C)`. Conversely a surface birational to such a product has
-vanishing positive plurigenera.
-
-For the ruledness implication use the characteristic-free surface argument via a moving
-smooth rational curve (Bădescu 2001, Theorem 13.2; Liedtke, Theorem 4.4). Compute the
-invariants on the product. They are unchanged under point blow-ups by the formulas for
-coherent cohomology and étale cohomology, and a common resolution compares the two smooth
-projective surfaces. On the product the two degree-one cohomology groups come from `C`. For étale cohomology,
-the Euler characteristic formula gives `χ_et(C) = 2 − 2g(C)` by the degree of the tangent
-bundle, and geometric connectedness and duality give one-dimensional `H⁰` and `H²`.
-The restriction of every positive canonical power to a ruling fibre is `𝒪_{ℙ¹}(−2m)`,
-so all positive plurigenera vanish on the product, and birational invariance carries this
-back to `S`.
-*Needs:* NeronModelsAndSemistableAbelianVarietiesPartII §4.0 (point blow-ups and common
-resolutions); EtaleCohomologyFoundations §F.4.5 (rational ℓ-adic Künneth), §§F.5–F.6
-(duality and the Euler characteristic formula), §F.7 (blow-up formula and projective-bundle
-cohomology).
-
-**Checks.**
-
-- For an elliptic curve `E`, the surface `E × ℙ¹` has no positive plurigenera, and its
-  coherent irregularity and first étale Betti number are one and two, respectively.
-- Blowing up a point of `ℙ²` leaves the plurigenera and the two degree-one groups unchanged.
-
 ### Examples
 
 `A(ℙ^n) = ℤ[h]/(h^{n+1})`, Bézout in the plane, `C × C` with `Δ² = 2 − 2g`, Noether's formula on
@@ -9953,9 +9923,6 @@ for §1.1a.
 - Fulton 1998: W. Fulton, *Intersection Theory*, 2nd ed., Ergebnisse 3/2, Springer 1998.
 - Hartshorne 1977: R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer 1977.
 - Liu 2002: Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford GTM 6, 2002.
-- Bădescu 2001: L. Bădescu, *Algebraic Surfaces*, Universitext, Springer, Theorem 13.2.
-- Liedtke: C. Liedtke, *Algebraic Surfaces in Positive Characteristic*, arXiv:0912.4291v4,
-  Theorem 4.4.
 - Kleiman 1966: S. Kleiman, *Toward a numerical theory of ampleness*, Ann. of Math. 84 (1966).
 - EGA I: Grothendieck–Dieudonné, *EGA I*, Publ. IHÉS 4 (1960).
 - EGA IV₃: Grothendieck–Dieudonné, *EGA IV, troisième partie*, Publ. IHÉS 28 (1966).

@@ -856,7 +856,7 @@ variety over `k`: the scheme `X_{Φ,k}` of ShimuraCompactifications §0.16
 `Spec k[σ^∨ ∩ M]`, with torus `T = N ⊗ 𝔾_m`, and `D = X_Φ ∖ T` with its reduced structure, the
 *toric boundary* (ShimuraCompactifications §0.18). It is smooth over `k` because `Φ` is regular,
 proper because `Φ` is complete (§0.17 there), and geometrically integral with prime invariant
-divisors by §0.22 there. Tau Ceti's
+divisors by the finite-fan and ray-point declarations listed below. Tau Ceti's
 `TauCeti.Toric.Fan.algebraicRealization` has complex coefficients (its charts are monoid
 algebras over `ℂ`); it is the case `k = ℂ`, by `finiteFanScheme_complex` of
 ShimuraCompactifications §0.16, and is not the carrier over a general field. Prove:
@@ -909,8 +909,9 @@ ShimuraCompactifications §0.16, and is not the carrier over a general field. Pr
 *Needs:* §1.2, §1.3, §3.1, §3.2; Tau Ceti `TauCeti.Toric.Fan`; ShimuraCompactifications §0.10
 (regular coordinates on a chart), §0.12 (the ideals of intersections of boundary components),
 §0.16 (the toric scheme over `k` and its gluing along faces), §0.17 (properness), §0.18 (the
-boundary in regular charts), §0.22 (normality, geometric integrality and prime ray divisors);
-AnalyticToricGeometryPartII §0.1 (the divisor of a character); for `k = ℂ`, Tau Ceti
+boundary in regular charts); Tau Ceti `TauCeti.Toric.Fan.geometricallyIntegral_finiteFanSchemeToSpec`
+and `TauCeti.Toric.Fan.rayGenericPoint`; AnalyticToricGeometryPartII §0.1 (the divisor of a
+character); for `k = ℂ`, Tau Ceti
 `TauCeti.Toric.Fan.algebraicRealization`.
 
 ### 4.3 Toric models
@@ -1067,7 +1068,7 @@ the interior and in neither.
 ### Dependencies
 
 Layers 1 to 3; Tau Ceti fans and blow-ups; ShimuraCompactifications §0.10, §0.12,
-§0.16–§0.18, §0.22; AnalyticToricGeometryPartII §0.1; ClusterAlgebras §3.3;
+§0.16–§0.18; AnalyticToricGeometryPartII §0.1; ClusterAlgebras §3.3;
 SchemeAndStackFoundations §4.11.
 
 ## Layer 5: surfaces: contraction, minimal rational surfaces, and the boundary of a log Calabi–Yau surface
@@ -1206,8 +1207,8 @@ Let `(Y, D)` be a log Calabi–Yau pair of dimension two over an algebraically c
 4. If `D` has a node, then `H¹(Y, 𝒪_Y) = 0`; hence `Y` is rational and `D` is a single cycle
    (Gross–Hacking–Keel, Mirror symmetry I, Definition 1.1, where rationality is a hypothesis).
    Route: `Y` is birational to `C × ℙ¹` with `g(C) = h¹(𝒪_Y)`
-   (SchemeAndStackFoundations §5.13; Liedtke, Theorem 4.4). Suppose `g(C) ≥ 1`. On a common
-   resolution of `Y ⇢ C × ℙ¹`, the projection to `C` is constant on the connected fibres
+   (NeronModelsAndSemistableAbelianVarietiesPartII §6.4; Liedtke, Theorem 4.4). Suppose
+   `g(C) ≥ 1`. On a common resolution of `Y ⇢ C × ℙ¹`, the projection to `C` is constant on the connected fibres
    over `Y`: their exceptional components are rational, and Lüroth's theorem excludes a
    nonconstant map from a rational curve to `C`. The reduced image of the resolution in
    `Y × C` therefore projects properly and quasi-finitely to `Y`. The projection is finite
@@ -1245,9 +1246,9 @@ imposes `H¹(𝒪_Y) = 0` directly.
   and not normal crossings: outside the definition.
 
 *Needs:* §2.1, §3.4; SchemeAndStackFoundations §2.20, §5.10 (adjunction);
-NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use §4.0 of the same
-roadmap (common resolution), SchemeAndStackFoundations §§2.2, 2.5–2.6, 4.9 and 5.13
-(Leray, vanishing, coherent cohomology, Stein factorisation and ruledness),
+NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use §§4.0 and 6.4 of the
+same roadmap (common resolution and ruledness), SchemeAndStackFoundations §§2.2,
+2.5–2.6 and 4.9 (Leray, vanishing, coherent cohomology and Stein factorisation),
 JacobianChallenge §C.2 (cohomology and base change), AlgebraicCurves §3.5 and §12E
 (the genus of a curve with rational function field), and Mathlib
 `RatFunc.Luroth.eq_adjoin_generator`.
@@ -1260,7 +1261,7 @@ The contraction of the line through two blown-up points; the list of §6.3 as an
 ### Dependencies
 
 Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §§2.2, 2.5–2.6, 2.20,
-4.9, 4.11, 5.9–5.10 and 5.13; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1;
+4.9, 4.11 and 5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1 and 6.4;
 GroebnerGeometry §6.2; JacobianChallenge §C.2; AlgebraicCurves §3.5 and §12E;
 `RatFunc.Luroth.eq_adjoin_generator`.
 
@@ -1541,7 +1542,7 @@ all coefficient fields. Prove the following over any field and with integer coef
 - The presentation on the triangle: `ℤ³` modulo `(1, 0, −1)` and `(0, 1, −1)`, free of rank
   one, the same group as the imported one.
 
-*Needs:* §4.2; AnalyticToricGeometryPartII §0.1, §0.6; ShimuraCompactifications §0.16, §0.18, §0.22;
+*Needs:* §4.2; AnalyticToricGeometryPartII §0.1, §0.6; ShimuraCompactifications §0.16, §0.18;
 SchemeAndStackFoundations §5.9.
 
 ### 7.2 Toric coordinates on the orthogonal complement of the boundary
@@ -2127,7 +2128,7 @@ the degree five del Pezzo surface with its pentagon, `D^⊥` of rank `0`.
 ### Dependencies
 
 Layers 3 to 6; AnalyticToricGeometryPartII §0.1, §0.5, §0.6; ShimuraCompactifications §0.16,
-§0.18, §0.22; SchemeAndStackFoundations §0.3, §2.6, §2.20, §4.3 to §4.6, §4.9, §5.9, §5.10;
+§0.18; SchemeAndStackFoundations §0.3, §2.6, §2.20, §4.3 to §4.6, §4.9, §5.9, §5.10;
 StableReduction §2.5; JacobianChallenge §C.2; AlgebraicModuliForArithmeticGeometryPartII §3.2;
 NeronModelsAndSemistableAbelianVarietiesPartII §4.0;
 RootSystems §§1.1–1.3, §3.1, §§4.1–4.2; `TauCeti.IntegralLattice`;
@@ -3585,8 +3586,7 @@ It does not own, and imports by name and section:
   a field; modifications and blow-ups (§4.11); regular schemes and
   Serre's criterion (§4.13); the dualising sheaf (§2.20); Picard groups and Picard stacks
   (§3.4, §3.7); `K_0` (§5.7); the surface pairing (§5.9); adjunction, Riemann–Roch, Noether's
-  formula, the Hodge index theorem and Nakai–Moishezon (§5.10); Enriques' ruledness theorem
-  (§5.13); deformation functors (§4.3–§4.6);
+  formula, the Hodge index theorem and Nakai–Moishezon (§5.10); deformation functors (§4.3–§4.6);
 - the contraction of an exceptional curve of the first kind over a noetherian base and the
   resolution of an excellent surface (EllipticKTheory §6.5 `globalExceptionalContraction`, §6.2
   `excellentSurfaceResolution`);
@@ -3613,7 +3613,8 @@ It does not own, and imports by name and section:
   except §11.4;
 - fans (Tau Ceti `TauCeti.Toric.Fan`), toric schemes over an arbitrary coefficient ring, their
   regular coordinates, the ideals of their boundary intersections, their properness and their
-  boundary (ShimuraCompactifications §0.10, §0.12, §0.16–§0.18, §0.22), invariant divisors, character
+  boundary (ShimuraCompactifications §0.10, §0.12, §0.16–§0.18), prime invariant divisors
+  (Tau Ceti `TauCeti.Toric.Fan.rayGenericPoint`), character
   frames of invariant line bundles and the presentation of the class group over a field
   (AnalyticToricGeometryPartII §0.1, §0.5, §0.6; the orbit–cone correspondence of §0.7 there
   is a statement about complex analytic orbits and is not used: §4.2 derives the intersections
@@ -3625,8 +3626,9 @@ It does not own, and imports by name and section:
 - the common resolution of a birational map of surfaces by point blow-ups, the Picard group
   and coherent cohomology of a point blow-up, rational elliptic surfaces and their global
   Weierstrass cubic, the restriction of regular non-smooth curves of genus one to
-  characteristics two and three, and the Castelnuovo–Zariski criterion
-  (NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §4.4–§4.9, §4.13–§4.14, §4.16, §6.1); the
+  characteristics two and three, the Castelnuovo–Zariski criterion and Enriques' ruledness theorem
+  (NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §4.4–§4.9, §4.13–§4.14, §4.16,
+  §6.1 and §6.4); the
   Picard lattice of a rational elliptic surface is §4.5 there, and §5.2 above states the rank
   and unimodularity for every rational surface, with no fibration;
 - Riemann's existence theorem (ComplexComparisonPartII C6.2), GAGA for line bundles (C1.9),
@@ -3754,6 +3756,11 @@ end TauCetiRoadmap.LogCalabiYauPairs
 - `TauCeti.Toric.Fan`: fans (§4.2, Layer 7). `TauCeti.Toric.Fan.algebraicRealization` and
   `TauCeti/Geometry/Toric/Algebraic/`: the toric scheme of a fan with complex coefficients
   (its affine charts are monoid algebras over `ℂ`), used only as the case `k = ℂ` of §4.2.
+- `TauCeti.Toric.Fan.geometricallyIntegral_finiteFanSchemeToSpec` and
+  `TauCeti.Toric.Fan.isNormalScheme_finiteFanScheme` give geometric integrality and
+  normality of the toric variety over a field. `TauCeti.Toric.Fan.rayGenericPoint` and
+  `TauCeti.Toric.Fan.rayGenericPoint_injective` give the distinct codimension-one
+  generic points of the boundary divisors (§4.2, §7.1).
 - `TauCeti/RingTheory/Node/`: nodes, their branches and their blow-up (§6.1, §6.2).
 - `TauCeti.IntegralLattice`, `TauCeti.IntegralLattice.IsUnimodular`: lattices (Layers 7 to 9).
 - `TauCeti.DynkinType.norm_rootLattice_eq_two_iff` and
@@ -3783,8 +3790,7 @@ notions, defined by regular intersections, which the notions of §1.1 imply and 
 agree over a perfect field); §5.7 and §5.8 (`K_0`, `Chow.K0.det`, the resolution property and
 `Chow.K0.toG0_bijective`, Riemann–Roch); §5.9 (`Chow.intersectionNumber`); §5.10
 (`adjunction`, `surface_riemann_roch`, `hodge_index`, `nakai_moishezon`, numerical
-equivalence); §5.13 (Enriques' ruledness theorem over an algebraically closed field of any
-characteristic, used in §5.3, item 4).
+equivalence).
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
@@ -3855,8 +3861,8 @@ boundary components indexed by `J` has ideal `(x_j : j ∈ J)`); §0.16
 (`TauCeti.Toric.finiteFanScheme`: the toric scheme of a finite fan over every commutative
 ring, its charts, their gluing along faces, torus action and coefficient change, and its
 agreement with the complex realisation); §0.17 (properness for a complete fan); §0.18 (the
-boundary in regular charts); §0.22 (normal and geometrically integral field fibres, prime ray
-divisors and their compatibility with field extension): §4.2 and Layer 7.
+boundary in regular charts): §4.2 and Layer 7. Use §§0.7 and 0.16 for coefficient change
+on the stratum ideals and the finite-fan scheme.
 
 ### From TauCetiRoadmap.LogPluricanonicalForms
 
@@ -3942,7 +3948,8 @@ proper, geometrically integral, regular curve of dimension one and arithmetic ge
 a field that is not smooth exists only in characteristics two and three; §9.1 verifies these
 hypotheses for the generic member of the anticanonical pencil); §6.1 (the Castelnuovo–Zariski criterion over an
 algebraically closed field of any characteristic; its table of models is quoted in a Check
-of §8.2).
+of §8.2); §6.4 (Enriques' ruledness theorem and the irregularity of a birationally ruled
+surface, used in §5.3, item 4).
 
 ### From TauCetiRoadmap.RootSystems
 
