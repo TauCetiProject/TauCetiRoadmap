@@ -3673,6 +3673,9 @@ Define *StackInGroupoids*: a `SchPseudofunctor` whose fibre categories are group
 4.41.2 (004B)), `isFiberedInGroupoids` (the Grothendieck construction is fibred in
 groupoids), `limit` (stacks in groupoids are closed under limits). The trivial-torsor
 prestack is compared with its stackification in the Checks below.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.StackInGroupoids`, `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom`, `TauCeti.AlgebraicGeometry.StackInGroupoids.Hom.IsFiberwiseEquiv`, `TauCeti.AlgebraicGeometry.StackInGroupoids.ofSheaf`, `TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`, `TauCeti.AlgebraicGeometry.StackInGroupoids.yonedaEquiv`, `TauCeti.AlgebraicGeometry.StackInGroupoids.isFiberedInGroupoids`, `TauCeti.AlgebraicGeometry.StackInGroupoids.limit`.
+
 Define the generic, site-level stackification first, and the scheme/fppf/groupoid version as
 its specialisation: for any small site `(C, J)` (a category `C : Type u` with `Category.{u} C` and
 `J : GrothendieckTopology C`) and any category-valued pseudofunctor
