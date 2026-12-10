@@ -1593,6 +1593,44 @@ Retain the paper’s supercuspidal hypothesis, coefficient action, and normaliza
 
 *Needs:* [Dimensions of standard Banach–Colmez spaces](#dimensions-of-standard-banachcolmez-spaces); [Dimension and the abelian BC category](#dimension-and-the-abelian-bc-category); [Two-term Banach–Colmez geometry](#two-term-banachcolmez-geometry); PadicHodgeTheory §3.5.
 
+### Countable limits and bounded period targets
+
+These targets use the fixed-C/countability hypotheses of the conventions. The first concerns countable towers of BC objects, the second arbitrary VS maps from a BC object to `B_dR`.
+
+#### Countable inverse systems of BC objects
+
+Let `(W_n)_{n≥0}` be BC objects with BC morphisms `f_n:W_{n+1}→W_n`, and write `f_{n,m}:W_m→W_n` for the composite when `m≥n`. For every n the images `im(f_{n,m})`, `m≥n`, form a descending chain of BC subobjects of `W_n` that is eventually constant, so the tower is Mittag–Leffler. For a sympathetic algebra `Λ` let `δ_Λ:∏_n W_n(Λ)→∏_n W_n(Λ)` send `(a_n)` to `(a_n−f_n(a_{n+1}))`. Then for every `Λ`:
+
+- `δ_Λ` is surjective and `ker δ_Λ=lim_n W_n(Λ)`. Limits and exactness in VS are computed at each algebra, so the VS limit of the tower is `Λ↦lim_n W_n(Λ)` and its first derived limit, the cokernel of `δ`, is zero.
+- With the Banach topologies of the exact faithful Banach realization, `∏_n W_n(Λ)` is a Fréchet space and `δ_Λ` is a continuous open surjection; `lim_n W_n(Λ)=ker δ_Λ` is closed, and its induced topology is the projective-limit topology.
+- In the left heart of nonarchimedean locally convex `ℚ_p`-spaces, the complex `[∏_n W_n(Λ)→∏_n W_n(Λ)]` given by `δ_Λ` in degrees 0 and 1 has left cohomology `H̃¹=0` and `H̃⁰` the classical object `lim_n W_n(Λ)`. So the first derived limit of the tower of Banach spaces `W_n(Λ)`, computed by this complex, vanishes in the left heart as well, the underlying `ℚ_p`-space of `H̃⁰` is the VS limit at `Λ`, and these identifications commute with the `ℚ_p`-linear maps induced by an algebra map `Λ→Λ′`.
+
+Images of BC morphisms are BC subobjects and `im(f_{n,m+1})⊆im(f_{n,m})`, so the Artinian property makes the chain stationary. Evaluation at `Λ` carries the BC short exact sequences `0→ker f_{n,m}→W_m→im f_{n,m}→0` and `0→im f_{n,m}→W_n→coker f_{n,m}→0` to exact sequences. Hence `im(f_{n,m})(Λ)` is the image of `f_{n,m}(Λ)`, the tower of `ℚ_p`-vector spaces `W_n(Λ)` is Mittag–Leffler, and its shift map `δ_Λ` is surjective. Each `f_n(Λ)` is continuous, so `δ_Λ` is a continuous surjection of Fréchet spaces, and the Fréchet open mapping theorem makes it open. By the truncations of LocallyAnalyticDistributions §0.0, `H̃¹` is the monomorphism `∏_n W_n(Λ)/ker δ_Λ→∏_n W_n(Λ)`, which is a topological isomorphism and so represents zero, and `H̃⁰=[0→ker δ_Λ]`. An algebra map `u:Λ→Λ′` induces `ℚ_p`-linear maps of the two products that commute with `δ`; they are continuous, and so are maps of the two-term complexes of locally convex spaces, whenever each `W_n(Λ)→W_n(Λ′)` is continuous.
+
+([CN (author copy)][CN-author], Remark 3.15, p. 16.)
+
+*Needs:* [Artinian property of BC](#artinian-property-of-bc); [Dimension and the abelian BC category](#dimension-and-the-abelian-bc-category); [Exact faithful Banach realization](#exact-faithful-banach-realization); [Sympathetic Vector Spaces](#sympathetic-vector-spaces); LocallyAnalyticDistributions §0.0 (Left hearts and strict exactness); LocallyAnalyticDistributions §0.2 (Fréchet open mapping); Tau Ceti `TauCeti.ModuleTower.shift_surjective_of_isMittagLeffler`.
+
+**Checks.**
+
+- Constant tower `W_n=ℚ_p` with identity transitions: `δ` has the section `(b_n)↦(a_n)` with `a_0=0` and `a_n=−Σ_{k<n}b_k`, so it is onto, and its kernel, the constant sequences, is the limit `ℚ_p`.
+- `W_n=ℚ_p^n` with the projections forgetting the last coordinate: every transition is onto, and the limit at every `Λ` is `ℚ_p^ℕ` with the product topology. It contains `(p^{−n})_n`, which a sup-norm topology on bounded sequences would exclude.
+- Negative control: for the constant VS `V_n=⊕_{j≥n}ℚ_p` with the inclusions, the images `V_m⊆V_n` never stabilize, so by the Artinian property this is not a tower of BC objects. Its first derived limit is `ℚ_p^ℕ/ℚ_p^{(ℕ)}`, which contains the nonzero class of `(1,1,1,…)`.
+
+#### Bounded period targets of BC maps
+
+Let `W` be a BC object and `f:W→B_dR` a VS map, that is, a natural transformation to the period functor `B_dR` of [Sympathetic Vector Spaces](#sympathetic-vector-spaces), not assumed continuous or `B_dR⁺`-linear. There is an integer `N≥0`, depending on `f` but not on the sympathetic algebra, such that `f_Λ(W(Λ))⊆t^{−N}B_dR⁺(Λ)` for every sympathetic `Λ`; equivalently `f=t^{−N}g` for a VS map `g:W→B_dR⁺`. For each `Λ` and each element separately such an N exists trivially, since `B_dR(Λ)` is the union of the `t^{−N}B_dR⁺(Λ)`; the content is that one N serves every `Λ`. The statement rests on the source below and is not derived from the targets above. For W carrying a `B_dR⁺`-Module structure killed by a power of t it is the bounded-image step of [VS Hom vanishing from torsion period modules](#vs-hom-vanishing-from-torsion-period-modules).
+
+([CN (author copy)][CN-author], Corollary 3.18 and proof, p. 18.)
+
+*Needs:* [Sympathetic Vector Spaces](#sympathetic-vector-spaces); [Finite-Dimensional Banach–Colmez presentations](#finite-dimensional-banachcolmez-presentations).
+
+**Checks.**
+
+- `W=ℚ_p`: C is initial among sympathetic algebras, so `f` is determined by `b=f_C(1)∈B_dR(C)` and `f_Λ(ℚ_p)=ℚ_p·b`. For `b=t^{−3}` the bound holds with `N=3` and fails with `N=2`, so N depends on `f`.
+- If W carries a `B_dR⁺`-Module structure with `t^rW=0` for some `r≥1`, then `f=0` and `N=0` serves.
+- The BC hypothesis cannot be dropped: on the constant VS `ℚ_p^{(ℕ)}` with basis `(e_k)_{k≥0}`, the natural map determined by `e_k↦t^{−k}` has image in no single `t^{−N}B_dR⁺`.
+
 ### Examples
 
 The constant sheaf on two connected components has sections `E²`. The complex `[𝒪(−1) → 0]` contributes nonzero `H¹`, despite having zero raw degree-zero sections. Classical presentation dimensions are `(1,0)` for the additive object, `(0,1)` for `ℚ_p`, and `(1,−1)` for its nonzero additive quotient. The reciprocal BC slope of `𝒪(1/2)` is `−2`; the rational object has slope `−∞`, and zero has no slope.
@@ -2000,7 +2038,7 @@ The trivial bundle has slope zero and a global integral étale model. Local puri
 
 ## Downstream consumers
 
-The bundle classification, relative HN filtration, integral boundary comparisons and Banach–Colmez geometry supply vector-bundle and local-system foundations for `Bun_G`, local shtukas, period maps and geometric Langlands. The tensor isocrystal category supplies the underlying objects of filtered `G`-isocrystals in [GLX][GLX], §5.1, pp. 31–32. The sympathetic category and curvature results supply VectorBundlesAndIsocrystalsPartII's period-valued functor and rank/height theorem. Divisor and Weil-map constructions consume the degree-one section quotient and the finite étale curve-algebra theorem, with their arithmetic input from ClassFieldTheory.
+The bundle classification, relative HN filtration, integral boundary comparisons and Banach–Colmez geometry supply vector-bundle and local-system foundations for `Bun_G`, local shtukas, period maps and geometric Langlands. The tensor isocrystal category supplies the underlying objects of filtered `G`-isocrystals in [GLX][GLX], §5.1, pp. 31–32. The sympathetic category and curvature results supply VectorBundlesAndIsocrystalsPartII's period-valued functor and rank/height theorem. Divisor and Weil-map constructions consume the degree-one section quotient and the finite étale curve-algebra theorem, with their arithmetic input from ClassFieldTheory. CstConjectureForDaggerVarieties §§4.1 and 4.3 use *Countable inverse systems of BC objects*, and VectorBundlesAndIsocrystalsPartII §§6.1 and 6.4 use *Bounded period targets of BC maps*.
 
 ## Scope and ownership
 
@@ -2052,6 +2090,8 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28 supplies the
 From PhiGammaModulesAndIwasawaCohomology §1.0b, consume `TwistedLocalSystem`, `TwistedLocalSystem.frobenius`, `TwistedLocalSystem.iterate`, `TwistedLocalSystem.pullback` and `TwistedLocalSystem.reindex`, together with `isogenyLocalSystem` and its coefficient-descent comparison. For `c∈ℤ` and `d>0`, the rational carrier is a finite-rank étale `ℚ_{p^d}` local system with arithmetic-Frobenius-semilinear τ satisfying `p^cτ^d=1`; the scheme-side carrier retains an integral lattice up to isogeny. Simultaneous positive rescaling of `(c,d)` gives equivalent categories by unramified coefficient extension and descent, without identifying the coefficient fields. The rational carrier does not require a global integral lattice. Consume §0.4's finite-level Artin–Schreier–Witt descent and projectivity, and §1.5's global pure equivalence over perfect uniform adic Banach `𝔽_{p^d}`-algebras, including complete inverse-perfection subrings and the specified untilts. Its slope-zero specialization is the comparison after taking isogenies; it requires a global integral model and does not include every rational sheaf local system. (KL Definition 8.5.7 and Theorems 8.5.6–8.5.8, pp. 170–172.)
 
 LocalFieldsRamification Layer 2 supplies the local-field unramified tower. ReductiveGroupsPartII §RG2.0.4 supplies its completion `L`, arithmetic Frobenius `σ` and `L^σ = E`; §§RG2.3.1 and RG2.3.7 supplies the smooth integral models and Lang input. ReductiveGroups Layer 1 supplies the field-valued tensor dictionary. The pinned crossed-product modules supply the algebraic cyclic algebra and algebraic-to-cohomological comparison; ClassFieldTheory Layer 5 supplies `invMap` with arithmetic Frobenius, and Layers 8–9 supplies local reciprocity in its finite-`K/ℚ_p` domain. RepresentationTheory/SemisimpleAlgebras' “What Mathlib already has” and central-simple-algebra layer supplies the endomorphism and matrix-algebra conventions, with the opposite ring in the Wedderburn block dictionary. The curve-slope invariant sign and integral tensor reconstruction are the targets here.
+
+LocallyAnalyticDistributions §0.0 supplies the category of nonarchimedean locally convex `ℚ_p`-spaces, its left heart with the fully faithful classical embedding, and the left cohomology of a two-term complex; §0.2 supplies the Fréchet open mapping theorem. Layer 5's *Countable inverse systems of BC objects* applies them to the Banach realizations `W_n(Λ)` of a tower of BC objects.
 
 [Suggested.lean](Suggested.lean) states the equal-characteristic Dieudonné–Manin classification in Layer 1 on Mathlib's Laurent-series carrier. Its declarations are `coefficientFrobenius`, `CyclicSlopeDecomposition`, `CyclicSlopeDecomposition.slopes` and `dieudonneManinEqualChar`, in the namespace `TauCetiRoadmap.VectorBundlesAndIsocrystals`. The module docstring identifies the objects needed to state the geometric headline theorems against the pins. The API lists and Checks above specify mathematical requirements in prose.
 
