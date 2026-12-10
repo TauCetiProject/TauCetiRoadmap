@@ -230,7 +230,7 @@ For M∈MFₜₒᵣ[0,r] killed by p, U=Uₛ(M) and L its kernel field, its larg
 
 Assume p is prime, k is perfect of characteristic p, K=Frac W(k), and v₀(p)=1; let r be an integer with 0<r<p−1.
 
-A proof route is as follows. Apply the refined all-m ramification implication in the refined approximate-embedding contract (gap:pm-remove-inverse-e) with c=1+r/(p−1), which satisfies its hypotheses since c>1 and (p−1)c=p−1+r is an integer; taking the infimum in the unrefined 1/e estimate alone would be insufficient. For a ramified finite Galois L/K use the imported identity v₀(𝔇)=u−i with i>0; handle the unramified case separately. This proves the strict theorem of the letter. The alternative proof on p. 12 first gives a weak different bound; it does not license replacing the strict target by equality.
+A proof route is as follows. Apply the refined all-m ramification implication of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.6.11 with c=1+r/(p−1), which satisfies its hypotheses since c>1 and (p−1)c=p−1+r is an integer; taking the infimum in the unrefined 1/e estimate alone would be insufficient. For a ramified finite Galois L/K use the imported identity v₀(𝔇)=u−i with i>0; handle the unramified case separately. This proves the strict theorem of the letter. The alternative proof on p. 12 first gives a weak different bound; it does not license replacing the strict target by equality.
 
 (Fontaine93, Theorem 2 and §3.8, printed pp. 3, 11–12.)
 
@@ -241,7 +241,7 @@ A proof route is as follows. Apply the refined all-m ramification implication in
 - For an unramified kernel field the different is 0<1+r/(p−1). At p=2 there is no positive integral r<1; at p=3 exactly r=1 occurs.
 - The integrality step behind the contract: for ℚ₂(√2)/ℚ₂ the shifted break is u=3 with lower groups G₀=G₁=G₂ of order two, and 2·3=2+2+2; for ℚ₃(ζ₉)/ℚ₃, u=2, e=6, the lower groups have orders 6, 3, 3 and 6·2=6+3+3. Without the hypothesis (p−1)c∈ℤ the route stalls: at p=2, c=2.9 and e(L/K)=4 the estimate u≤c+1/e and the multiples-of-p argument give only u≤3.
 
-*Needs:* §1.6; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.6.2–R07.6.3 and the refined approximate-embedding contract (gap:pm-remove-inverse-e) for the ramification route; PadicPeriodRings §0.3 for Serre’s lower and upper numbering and the different formula over the perfect residue field k.
+*Needs:* §1.6; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.6.2–R07.6.3 and R07.6.11 for the ramification route; PadicPeriodRings §0.3 for Serre’s lower and upper numbering and the different formula over the perfect residue field k.
 
 ### 1.8 The ramification bound for crystalline subquotients
 
@@ -267,7 +267,7 @@ At p=3,r=1 and π²=−3, v₀(π)=1/2, φ₁([π])=[π], and the weight-one exa
 
 ### Dependencies
 
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17 and R07.6.2–R07.6.3, the killed-p A_cris truncation contract (gap:fl-acris-truncation) and the refined approximate-embedding contract (gap:pm-remove-inverse-e); PadicPeriodRings §0.3; PadicHodgeTheory §§0.1, 0.4, 3.2–3.5; ArithmeticGaloisRepresentations §1.16; SchemeAndStackFoundations §§0.12, 0.14 for henselian étale lifting.
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17, R07.6.2–R07.6.3 and R07.6.11, and the killed-p A_cris truncation contract (gap:fl-acris-truncation); PadicPeriodRings §0.3; PadicHodgeTheory §§0.1, 0.4, 3.2–3.5; ArithmeticGaloisRepresentations §1.16; SchemeAndStackFoundations §§0.12, 0.14 for henselian étale lifting.
 
 ## Layer 2: Global seven-adic devissage and filtration
 
@@ -341,7 +341,7 @@ A proof route is as follows. Translate the sequence contravariantly to FL module
 - For U=0 the action is trivial and the finite kernel field is ℚ, of degree one and root discriminant one.
 - On 𝔽₇² let G_ℚ act by matrices ((1,a(g)),(0,1)), where a(g)=(χ₇(g)⁶−1)/7 modulo 7. This is an ambient extension of trivial characters, unramified outside seven; an inertia element with χ₇(g)=8 modulo 49 has a(g)=6 and matrix of order seven. Its ramification excludes the middle term from C₇[0,3], since a weight-zero FL middle term would be unramified.
 
-*Needs:* §2.1 for the statement; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.5 and the weight-zero unramified contract (gap:fl-weight-zero-unramified), Mathlib `NumberField.finrank_eq_one_of_unramified` and ArithmeticGaloisRepresentations §2.2 for the route.
+*Needs:* §2.1 for the statement; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.5 and R07.3.20, Mathlib `NumberField.finrank_eq_one_of_unramified` and ArithmeticGaloisRepresentations §2.2 for the route.
 
 ### 2.4 The four simple global crystalline objects
 
@@ -379,7 +379,7 @@ A proof route is as follows. For equal characters twist into weight zero and use
 - In the unramified relative case the exponent is 35 and the root discriminant is 7^(35/42)=7^(5/6)<5.72; degree 42 contradicts the bound eight.
 - In the tame-conjugation calculation with θ₀(t)=3 and normalized wild value 1, breaks b=1,2 give conjugated values 3 and 2. Inverting the tame character instead gives 5 and 4, reversing the required exponent congruence.
 
-*Needs:* §§2.3–2.4 for the global category and simple characters; §1.7 with interval [0,a]; the oriented mod-p splitting contract (gap:fl-oriented-mod-p-splitting) of FiniteFlatGroupsAndIntegralPadicHodgeTheory; LocalFieldsRamification Layer 3 tame conjugation and different formulas; SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.9.
+*Needs:* §§2.3–2.4 for the global category and simple characters; §1.7 with interval [0,a]; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.22 for the oriented mod-p splitting; LocalFieldsRamification Layer 3 tame conjugation and different formulas; SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.9.
 
 ### 2.6 Cyclotomic decomposition without a trivial quotient
 
@@ -397,7 +397,7 @@ A proof route is as follows. Induct on the order of U, using the four simple obj
 - For U=𝔽₇(1)⊕𝔽₇(2), g₀=0 and g₁,g₂ have orders seven, giving 7·7=49 elements in the direct sum.
 - A permitted nonsplit extension with quotient 1 and sub χ³ has a trivial quotient; it lies outside the hypothesis. Removing that hypothesis would incorrectly force it to split.
 
-*Needs:* §§2.3–2.5; the rank-one inertia character contract (gap:fl-rank-one-inertia) of FiniteFlatGroupsAndIntegralPadicHodgeTheory for arbitrary 7-power rank one; Mathlib `NumberField.finrank_eq_one_of_unramified` and ArithmeticGaloisRepresentations §2.2 for the global unramified ratio.
+*Needs:* §§2.3–2.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.21 for the inertia character in arbitrary 7-power rank one; Mathlib `NumberField.finrank_eq_one_of_unramified` and ArithmeticGaloisRepresentations §2.2 for the global unramified ratio.
 
 ### 2.7 The finite global cyclotomic filtration is exhaustive
 
@@ -441,7 +441,7 @@ The pure χ²-line has filtration dimensions (0,0,1,1,1) from index four to zero
 
 ### Dependencies
 
-Layer 1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17 and the weight-zero unramified contract (gap:fl-weight-zero-unramified), the rank-one inertia character contract (gap:fl-rank-one-inertia) and the oriented mod-p splitting contract (gap:fl-oriented-mod-p-splitting); SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.7, 1.9 (including row (b)); LocalFieldsRamification Layer 3; ArithmeticGaloisRepresentations §§1.1–1.3, 1.6, 1.9, 1.16, 2.2; EtaleCohomologyFoundations §F.4.0; Mathlib representations, submodules and the unramified degree-one theorem; Tau Ceti p-group invariant theorem.
+Layer 1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.4–R07.3.17 and R07.3.20–R07.3.22; SmallRamificationAndAbelianVarietyBaseCases §§1.1, 1.7, 1.9 (including row (b)); LocalFieldsRamification Layer 3; ArithmeticGaloisRepresentations §§1.1–1.3, 1.6, 1.9, 1.16, 2.2; EtaleCohomologyFoundations §F.4.0; Mathlib representations, submodules and the unramified degree-one theorem; Tau Ceti p-group invariant theorem.
 
 
 ## Layer 3: Low-degree cohomology and Hodge vanishing
@@ -627,13 +627,13 @@ Consume §§R07.3.4–R07.3.5 for the filtered Frobenius and finite-length categ
 
 What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:fl-acris-truncation), the killed-p A_cris truncation contract: For prime p, perfect characteristic-p k, K=Frac W(k) and 0<r<p−1, supply the killed-p A_cris realization: the explicit divided-power presentation of A_cris/p over O(K̄)/p with its filtration and divided Frobenius maps φᵢ for 0≤i≤r (Fontaine93 §3.1), and its identification with the existing contravariant torsion functor Uₛ on the objects of MFₜₒᵣ[0,r] killed by p.
 
-What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:fl-weight-zero-unramified), the weight-zero unramified contract: For prime p, perfect characteristic-p k and K=Frac W(k), inertia in G(K) acts trivially on Uₛ(M) for every M∈MFₜₒᵣ[0,0] of arbitrary finite p-power length.
+Consume §R07.3.20 for weight-zero objects: for prime p, perfect characteristic-p k and K=Frac W(k), inertia in G(K) acts trivially on Uₛ(M) for every M∈MFₜₒᵣ[0,0] of arbitrary finite p-power length.
 
-What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:fl-rank-one-inertia), the rank-one inertia character contract: For prime p, perfect characteristic-p k, K=Frac W(k), n≥1 and integers 0≤i≤r<p−1, the inertia character of Uₛ(M) is χₚⁱ modulo pⁿ for every rank-one W(k)/pⁿ object M∈MFₜₒᵣ[0,r] with unique filtration weight i; its full G(K) character may have an unramified twist.
+Consume §R07.3.21 for the rank-one inertia character: for prime p, perfect characteristic-p k, K=Frac W(k), n≥1 and integers 0≤i≤r<p−1, the inertia character of Uₛ(M) is χₚⁱ modulo pⁿ for every rank-one W(k)/pⁿ object M∈MFₜₒᵣ[0,r] with unique filtration weight i; its full G(K) character may have an unramified twist.
 
-What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:fl-oriented-mod-p-splitting), the oriented mod-p splitting contract: For prime p, perfect characteristic-p k, K=Frac W(k) and integers 0≤j<i≤r<p−1, every exact sequence 0→𝔽ₚ(j)→U→𝔽ₚ(i)→0 with pU=0 and U in the local Fontaine–Laffaille essential image on [0,r] splits as a G(K)-module sequence.
+Consume §R07.3.22 for oriented mod-p splitting: for prime p, perfect characteristic-p k, K=Frac W(k) and integers 0≤j<i≤r<p−1, every exact sequence 0→𝔽ₚ(j)→U→𝔽ₚ(i)→0 with pU=0 and U in the local Fontaine–Laffaille essential image on [0,r] splits as a G(K)-module sequence.
 
-What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:pm-remove-inverse-e), the refined approximate-embedding contract: For every finite Galois L/K over a complete mixed-characteristic discretely valued field K with perfect residue field of characteristic p, and every real c≥1 with (p−1)c∈ℤ, Pₘ(L/K) for all real m>c implies Fontaine’s shifted upper break u(L/K)≤c. The route is the integrality step of §R07.6.4(c) at this c: §R07.6.3(ii) gives u(L/K)≤c+1/e(L/K); an unramified L/K has u=0 and a tamely ramified one has u=1≤c; when p divides e(L/K), the integer e(L/K)·u(L/K) is the sum of the orders of Serre’s lower ramification groups G_j over 0≤j<i_G, with i_G the largest lower index, so e(L/K)(p−1)u(L/K) and e(L/K)(p−1)c are both multiples of p, and the first exceeds the second by at most p−1.
+Consume §R07.6.11 for the refined approximate-embedding bound: for every finite Galois L/K over a complete mixed-characteristic discretely valued field K with perfect residue field of characteristic p, and every real c≥1 with (p−1)c∈ℤ, Pₘ(L/K) for all real m>c implies Fontaine’s shifted upper break u(L/K)≤c. The route is the integrality step of §R07.6.4(c) at this c: §R07.6.3(ii) gives u(L/K)≤c+1/e(L/K); an unramified L/K has u=0 and a tamely ramified one has u=1≤c; when p divides e(L/K), the integer e(L/K)·u(L/K) is the sum of the orders of Serre’s lower ramification groups G_j over 0≤j<i_G, with i_G the largest lower index, so e(L/K)(p−1)u(L/K) and e(L/K)(p−1)c are both multiples of p, and the first exceeds the second by at most p−1.
 
 The last export is the generic criterion used in Fontaine93 §3.8 (printed p. 11), where the sharp bound is obtained from §R07.6.3(ii) by the integrality argument and not by taking m down to c alone; the contract does not ask that Pₘ hold exactly for m>u(L/K). The new work in §1.6 proves Pₘ for this specific higher-weight period field. The generic approximate-embedding theorem and its refinement enter through this supplier contract.
 

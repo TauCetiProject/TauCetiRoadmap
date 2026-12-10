@@ -945,15 +945,15 @@ forget-supports square of §RD.4.59 (which makes specialization map the de Rham 
 onto the rigid one, an isomorphism by equality of dimensions, as in §3.2) and faithful
 flatness; so on `U` the Taylor stratification of the analytified module
 is that of `Kl_W^rig` with Frobenius forgotten. Apply the
-convergence-detection contract below to the connection, which is defined over the entire
+dense-open convergence criterion §RD.3.54 to the connection, which is defined over the entire
 dagger lift of `X`; this is the analytic input of Xu–Zhu §4.2.7, (4.2.7.1)–(4.2.7.2),
 p. 45, and it precedes any use of Frobenius transport. Then prove
 `(Kl_W^dR(−πφ))† ≅ Kl_W^rig(ψφ)` on `X` by full faithfulness for underlying
 overconvergent isocrystals (PadicDifferentialEquationsAndRigidCohomology §RD.5.102(a),
 also distinguished in §RD.5.112(ii)). Neither forgetting overconvergence nor convergent
 F-isocrystal full faithfulness is this restriction theorem.
-*Needs:* §§3.1–3.3; gap:dense-convergence-detection;
-PadicDifferentialEquationsAndRigidCohomology §§RD.3.37, RD.4.59, RD.5.102(a).
+*Needs:* §§3.1–3.3;
+PadicDifferentialEquationsAndRigidCohomology §§RD.3.37, RD.3.54, RD.4.59, RD.5.102(a).
 
 **Checks.**
 
@@ -990,8 +990,8 @@ compatibility. For a nontrivial tame character only the rational-Kummer comparis
 
 ### Dependencies
 
-Layers 1–2; PadicDifferentialEquationsAndRigidCohomology §§RD.3.8, RD.3.37, RD.4.58, RD.4.59,
-RD.5.102(a); gap:dense-convergence-detection; gap:relative-level-geometry; gap:arithmetic-d-module-operations;
+Layers 1–2; PadicDifferentialEquationsAndRigidCohomology §§RD.3.8, RD.3.37, RD.3.54, RD.4.58, RD.4.59,
+RD.5.102(a); gap:relative-level-geometry; gap:arithmetic-d-module-operations;
 SpringerResolutionAndCharacteristicCycles Layer 9; ReductiveGroups Layer 1.
 
 ## Layer 4: Bessel Frobenius structures
@@ -2317,8 +2317,8 @@ It leaves to other roadmaps, by section:
   duality, the Grothendieck–Ogg–Shafarevich formula, Tannakian generation, weights and the scalar
   Kloosterman F-isocrystal at every prime and every rank: **PadicDifferentialEquationsAndRigidCohomology**
   Layers RD.0–RD.6;
-  arithmetic `D`-module operations, detection of convergence of a connection on a curve over a
-  dense open, Newton semicontinuity and slope filtrations for log-convergent F-isocrystals,
+  arithmetic `D`-module operations, Newton semicontinuity and slope filtrations for
+  log-convergent F-isocrystals,
   Baldassarri's slope comparison, D'Addezio's monodromy
   comparison, the Adolphson–Sperber degree and Hodge bound and Wan's facial and diagonal ordinarity
   criteria for exponential sums of nondegenerate Laurent polynomials are supplier gaps there; the minimal-slope reconstruction on curves:
@@ -2531,11 +2531,11 @@ Frobenius classes at closed points.
   (Crew's theorem, proved by Crew on curves; D'Addezio Theorem 3.4.4, p. 17); and, for an overconvergent F-isocrystal on `𝔾_m` that is
   unipotent at `0`, its logarithmic fibre at `0` (§RD.5.103) is isomorphic, compatibly with Frobenius, to its
   nearby cycles at `0` along the coordinate (Xu–Zhu Proposition 2.9.4, p. 24).
-- What PadicDifferentialEquationsAndRigidCohomology must provide (gap:dense-convergence-detection):
-  for a smooth curve with smooth formal lift, a finite locally free module with integrable
-  connection on its tube is convergent if its restriction over a Zariski dense open of the
-  special fibre is convergent; this criterion does not assume Frobenius (the precise input used
-  in Xu–Zhu §4.2.7, p. 45, and Miyatani proof of Theorem 4.1.3, p. 30).
+- RD.3, detection of convergence on a dense open (§RD.3.54): for a smooth curve with smooth formal
+  lift, a finite locally free module with integrable connection on its tube is convergent if its
+  restriction over a Zariski dense open of the special fibre is convergent; this criterion does not
+  assume Frobenius (the precise input used in Xu–Zhu §4.2.7, p. 45, and Miyatani proof of
+  Theorem 4.1.3, p. 30).
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:log-newton-semicontinuity):
   for a finite locally free convergent log-F-isocrystal with nilpotent residues on a smooth pair `(X, D)`
   over a finite field (§RD.5.101), with coefficients in a finite extension of `ℚ_p`, the conclusions of
@@ -2547,7 +2547,10 @@ Frobenius classes at closed points.
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:formal-slope-comparison):
   Baldassarri's comparison: for an algebraic connection on a punctured disc over a `p`-adic field
   whose analytification is solvable at the boundary, every `p`-adic break at the puncture is at most
-  the largest formal (characteristic-zero) slope of the algebraic connection.
+  the largest formal (characteristic-zero) slope of the algebraic connection. §RD.6.99 states the bound
+  of the boundary breaks of an algebraic connection by its formal slopes when the coefficients lie in a
+  subfield algebraic over `ℚ`; this contract is for the rest: the same comparison for coefficients in an
+  arbitrary `p`-adic field, which the connection of §§6.3–6.4 has.
 - What PadicDifferentialEquationsAndRigidCohomology must provide (gap:companion-monodromy):
   D'Addezio's theorem that for an `E`-compatible system of semisimple coefficient objects on a smooth
   connected variety over a finite field, after a finite extension of `E` there is one connected

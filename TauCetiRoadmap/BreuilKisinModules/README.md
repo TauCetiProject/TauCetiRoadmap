@@ -207,7 +207,7 @@ Frobenius by `(c_E E^{−1})^b`, which gives the two bounds. Optimality: by Kisi
 `i` as a filtration jump of `D*_st(V(−b)^∨)`, so `E^{a+b−1}` does not kill it when some weight equals
 `−a`; the dual statement gives optimality of `b`. (a) is PrismaticCohomologyPartIII §7.25 (3) with
 uniqueness of 1.1. *Needs:* 1.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.6, R07.4.12,
-R07.4.13, R07.4.15, R07.4.16; gap:bk-twist-frobenius-pole; PrismaticCohomologyPartIII §7.25.
+R07.4.13, R07.4.15, R07.4.16, R07.4.41; PrismaticCohomologyPartIII §7.25.
 
 **Checks.**
 
@@ -291,7 +291,7 @@ Remark 1.1.6 and Definition 1.1.15; Bhatt–Morrow–Scholze, Theorem 4.4; Prism
 
 ### Dependencies
 
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.1–R07.4.16 (with gap:bk-twist-frobenius-pole);
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.1–R07.4.16 and R07.4.41;
 PrismaticCohomologyPartIII §§7.4, 7.12, 7.21, 7.23, 7.25; AInfCohomology §§AI.2.2, AI.7.1.
 
 ## Layer 2: Recognising the Breuil–Kisin module
@@ -1277,12 +1277,9 @@ Nothing: the pinned Tau Ceti has no Breuil–Kisin, Kisin or `(φ, Ĝ)`-module m
   §R07.4.16 (the maps `ι₀, ι₁` and the crystalline functor), §R07.4.18 (Breuil modules of Kisin
   modules of height `≤ 1`), §R07.4.19, §R07.4.21, §R07.4.31 (for finite `K/ℚ_p`: `Fil^{k−1}S`,
   `φ_{k−1}`, `Â_st` with its `G_K`-action, Frobenius, monodromy and filtration), §R07.3.1.
-- Assumed of §R07.4.15: the Frobenius of `𝔖{1}` has a simple pole along `E`, as its construction from
-  the divided conormal transitions gives, as §R07.4.16 (*Checks*) and AInfCohomology §AI.7 use, and as
-  *Conventions* pins.
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:bk-twist-frobenius-pole):
-  §R07.4.15 must state the Frobenius of `𝔖{1}` in a basis as `x ↦ c_E E^{−1} φ(x)`, a simple pole along
-  `E`. Needed first by 1.2.
+- §R07.4.41 (the Frobenius of `𝔖{1}` in a basis is `x ↦ c_E E^{−1} φ(x)` with `c_E ∈ 𝔖^×`, a simple
+  pole along `E`, as its construction from the divided conormal transitions of §R07.4.15 gives, as
+  §R07.4.16 (*Checks*) and AInfCohomology §AI.7 use, and as *Conventions* pins). Used first by 1.2.
 
 ### From TauCetiRoadmap.PrismaticCohomologyPartIII
 

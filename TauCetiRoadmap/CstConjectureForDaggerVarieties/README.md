@@ -702,7 +702,7 @@ The defining data and their natural maps have the following API.
 - For an exhaustion of the dagger open disc, `F_n^(1,1)` can have a nonzero torsion kernel although `Fbar_n^(1,1)`=0; replacing F by F̄ loses that kernel.
 - Unbounded amplitude: for X the disjoint union of the polyannuli Aᵐ, m≥0, with A a dagger annulus, and X_n the union of those with m≤n, each X_n is quasi-compact with nonnegative de Rham slopes and Hⁿ_dR(X_n) contains the nonzero class of dT₁/T₁∧⋯∧dT_n/T_n. No common upper bound exists, so the derived limits are formed in the bounded-below category; in each degree i the truncations τ_≤i RΓ_dR(X_n) have the common amplitude [0,i] and compute the same degree-i group.
 
-*Needs:* §§1.1 and 3.1; the strict-countable-derived-limits contract, Roos derived limits of towers of bounded-below complexes in the left heart and their truncation compatibility; the analytic-exhaustion-descent contract, exhaustion descent and period-limit vanishing; the bc-countable-inverse-limits contract, finite BC inverse-limit vanishing.
+*Needs:* §§1.1 and 3.1; the strict-countable-derived-limits contract, Roos derived limits of towers of bounded-below complexes in the left heart and their truncation compatibility; the analytic-exhaustion-descent contract, exhaustion descent and period-limit vanishing; VectorBundlesAndIsocrystals VB3, Countable inverse systems of BC objects, finite BC inverse-limit vanishing.
 
 **4.2 The inverse-limit obstruction sequence.** For the chosen exhaustion and a fixed r, in each integer degree 0≤i≤r the Milnor sequences are 0→R¹lim `F_n^(r,i-1)`→`F^(r,i)`→lim `F_n^(r,i)`→0 and 0→R¹lim `H_n^(r,i-1)`→`H^(r,i)`→lim `H_n^(r,i)`→0. The stagewise comparison sequences give 0→lim `H_n^(r,i)`→lim `X_n^(r,i)`⊕lim `F_n^(r,i)`→lim B_n^i→R¹lim `H_n^(r,i)`→R¹lim `F_n^(r,i)`→0. If R¹lim `H_n^(r,j)`=0 for every 0≤j≤r, with negative-degree terms zero, the global sequence 0→`H^(r,i)`→`X^(r,i)`⊕`F^(r,i)`→B^i→0 is exact and R¹lim `F_n^(r,i)`=0 in that range.
 
@@ -730,7 +730,7 @@ A proof route uses the following steps. The de Rham long exact sequence expresse
 - Constant exhaustion of a dagger disc at r=i=1: A_n¹¹=H_n¹¹=O(D)/C and the quotient H_n¹¹/A_n¹¹=0 is trivially finite BC, so its R¹lim vanishes with no hypothesis on DR.
 - The tower ⊕_(j≥n)Q_p of §4.2 has R¹lim≠0, so the criterion depends on the de Rham towers and their finite BC quotients, not on a property of all towers of Q_p-spaces.
 
-*Needs:* §§4.1–4.2; the filtered long exact sequence of §1.1; R²lim=0 and the six-term lim/R¹lim sequence from the strict-countable-derived-limits contract; the finite BC quotient realization of §2.3 and countable BC inverse-limit vanishing from the bc-countable-inverse-limits contract.
+*Needs:* §§4.1–4.2; the filtered long exact sequence of §1.1; R²lim=0 and the six-term lim/R¹lim sequence from the strict-countable-derived-limits contract; the finite BC quotient realization of §2.3 and countable BC inverse-limit vanishing from VectorBundlesAndIsocrystals VB3, Countable inverse systems of BC objects.
 
 ### 4.4 Künneth and R¹lim vanishing for proper times Stein
 
@@ -806,7 +806,7 @@ For a constant exhaustion, every derived inverse-limit error is 0. For Y=P¹ and
 
 ### Dependencies
 
-Layers 1–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.7–F1.8; AdicSpacesPartIII R3.4; LocallyAnalyticDistributions §§0.0 and 0.2; ClassicalAdicEtaleCohomology §§1.3–1.4, 8.4 and 9.7; strict-countable-derived-limits, analytic-exhaustion-descent, bc-countable-inverse-limits and proper-rigid-integral-etale contracts.
+Layers 1–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.7–F1.8; AdicSpacesPartIII R3.4; LocallyAnalyticDistributions §§0.0 and 0.2; ClassicalAdicEtaleCohomology §§1.3–1.4, 8.4 and 9.7; VectorBundlesAndIsocrystals VB3, Countable inverse systems of BC objects; strict-countable-derived-limits, analytic-exhaustion-descent and proper-rigid-integral-etale contracts.
 
 ## Layer 5: arithmetic and geometric period recovery
 
@@ -867,7 +867,7 @@ A proof route uses the following steps. Use the constructed functorial qBC filtr
 - Point: Hom_TVS(Q_p,B_st)=B_st=Hom_(Fⁿʳ)(Fⁿʳ,B_st) and Hom_TVS(Q_p,B_dR)=B_dR=Hom_(B_dR⁺)(B_dR⁺,B_dR).
 - Dagger disc in degree one: H=O(D)/C is a torsion Pair with no nonzero natural maps to B_st or B_dR, matching M=0 and B=0, although continuous Q_p-linear maps of its C-points to Q_p⊆B_dR exist by Hahn–Banach.
 
-*Needs:* §2.3; §2.7; §§0.8–0.9; VectorBundlesAndIsocrystalsPartII §§2.7–2.8, with its additional dense finite-torsion presentation contract qbc-pairs; VectorBundlesAndIsocrystals VB3, VS Hom vanishing from torsion period modules, for the finite torsion pieces; the VS/TVS comparison in the VectorBundlesAndIsocrystalsPartII natural-period-hom contract.
+*Needs:* §2.3; §2.7; §§0.8–0.9; VectorBundlesAndIsocrystalsPartII §§2.7–2.8; VectorBundlesAndIsocrystalsPartII §2.15, dense finite-torsion presentations and their vanishing test; VectorBundlesAndIsocrystals VB3, VS Hom vanishing from torsion period modules, for the finite torsion pieces; the VS/TVS comparison in the VectorBundlesAndIsocrystalsPartII natural-period-hom contract.
 
 **5.5 Positive crystalline recovery for affinoids.** For a smooth dagger affinoid X/C in degree i, put M=Hⁱ_HK(X), B=Hⁱ_dR(X/B_dR⁺) and r=i. Monodromy untwisting identifies X_st^i(M) with X_cris^i(M). The strengthened affinoid comparison target is Hom_TVS(Hⁱ_proét(X,Q_p(i)),B_cris⁺)≅Hom_TVS(X_cris^i(M),B_cris⁺)=M^∨⊗B_cris⁺. After the stated completed unramified scalar extension and duality it recovers φ on M⊗_(Fⁿʳ)F̂ⁿʳ. Also Filⁱ⁺ᵏB=t^kB for k≥0. The equality with positive crystalline coefficients is an exact target of Remark 9.9(ii), subject to the positive-crystalline-hom contract; the weaker sandwich M^∨⊗B_cris⁺⊆Hom_VS(X_cris^i(M),B_cris⁺)⊆M^∨⊗t⁻ⁱB_cris⁺ alone does not prove that equality. The contract asks that every λ∈M∨⊗t⁻ⁱB_cris⁺ pairing X_cris^i(M)(C) into B_cris⁺ lie in M∨⊗B_cris⁺.
 
@@ -907,7 +907,7 @@ For X a point over K the arithmetic Hom values are Fⁿʳ and K; over C the geom
 
 ### Dependencies
 
-Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; VectorBundlesAndIsocrystalsPartII §§0.9, 2.3, 2.7–2.8, 5.1 and 6.6–6.7; its natural-period-hom and qbc-pairs presentation contracts; the acyclic-arithmetic-period-hom contract. Only the positive crystalline refinement uses positive-crystalline-hom.
+Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; VectorBundlesAndIsocrystalsPartII §§0.9, 2.3, 2.7–2.8, 2.15, 5.1 and 6.6–6.7; its natural-period-hom contract; the acyclic-arithmetic-period-hom contract. Only the positive crystalline refinement uses positive-crystalline-hom.
 
 ## Downstream consumers
 
@@ -937,7 +937,7 @@ The following mathematical objects have one supplier and are not reconstructed h
 - CohomologyComparisons §§4.8–4.9 owns algebraic period comparison and dual descriptions. Its §4.9a owns analytic Hyodo–Kato realization, and the overconvergent crystalline complex of §2.8 is an exact contract below; §§4.10–4.11 state proper rigid comparison over K and C. Those two comparison targets are imported, including their induced filtration, and have no duplicate theorem section here. The proper fundamental square remains an application in Layer 1.
 - ClassicalAdicEtaleCohomology §§1.3–1.4, 8.4 and 9.7 owns the analytic coefficient, proper-base-change and trace framework. Its integral proper-factor contract below is stronger than a prime-to-p torsion statement.
 
-Dense period-Pair presentations, VS-to-TVS period-Hom compatibility and the model-free dagger extension of the comparison direction are exact supplier contracts. They are not replaced by generic propositions standing for their conclusions. The positive crystalline affinoid equality and the continuous splitting each retain a separate proof obligation. Neither is an input to the geometric comparison classes or to the two principal recovery theorems.
+VS-to-TVS period-Hom compatibility and the model-free dagger extension of the comparison direction are exact supplier contracts; the dense period-Pair presentations are VectorBundlesAndIsocrystalsPartII §2.15. They are not replaced by generic propositions standing for their conclusions. The positive crystalline affinoid equality and the continuous splitting each retain a separate proof obligation. Neither is an input to the geometric comparison classes or to the two principal recovery theorems.
 
 ## Exact supplier contracts
 
@@ -995,7 +995,7 @@ What VectorBundlesAndIsocrystals must provide (gap:period-lattice-gluing): Provi
 
 VB3, Curvature, the tilted coherent heart and HN invariants, target Artinian property of BC, supplies stationarity of every descending chain of BC subobjects of a BC object.
 
-What VectorBundlesAndIsocrystals must provide (gap:bc-countable-inverse-limits): Provide, from the Artinian property of BC (VB3, Curvature, the tilted coherent heart and HN invariants), that R¹lim vanishes for every countable inverse system of finite BC objects with BC transition maps, in the natural VS realization and in the left heart, compatibly with the realization functors (CN25 Remark 3.15, line 764).
+VB3, Countable limits and bounded period targets, target Countable inverse systems of BC objects, supplies, from the Artinian property of BC, that R¹lim vanishes for every countable inverse system of finite BC objects with BC transition maps, in the natural VS realization and, at every sympathetic algebra, in the left heart, where H̃⁰ of the Roos complex is the classical limit whose underlying Q_p-space is the VS limit, compatibly with the maps induced by algebra maps (CN25 Remark 3.15, line 764).
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
@@ -1009,7 +1009,7 @@ Section 3.1 gives the density of the image of the canonical `G_K`-equivariant li
 
 §6.6, Vanishing and exactness in nonpositive curvature, supplies Ext¹_VS(W,B_dR)=0 for finite BC W of curvature ≤0, in particular for finite-length B_dR⁺-modules. §6.7, Height and period Hom/Ext ranks, supplies rank_B_dR Hom_VS(W,B_dR)=ht(W) in that range; for general finite BC W the right side is ht(W)+rank_B_dR Ext¹_VS(W,B_dR). These are natural VS maps, rather than arbitrary Q_p-linear maps of C-points (CN25 Lemma 3.26 and Proposition 3.27, pp.19–20, CN25 lines 921–955).
 
-What VectorBundlesAndIsocrystalsPartII must provide (gap:qbc-pairs): For every torsion period Pair represented by W₁→W₂, supply the dense finite-length period-Module presentations of its model terms after completed base change to sympathetic algebras, with continuous natural transition maps, so that vanishing on the finite-length pieces tests vanishing of continuous natural maps from the Pair to B_dR or B_st. No reasonableness assumption is imposed. This is the presentation input to geometric recovery (CN25 Theorem 9.8 proof, p.57, CN25 lines 2829–2835); the TVS, Pair and qBC constructions themselves are the sections specified above.
+§2.15, Finite-length exhaustion of period Pairs, supplies, for every torsion period Pair represented by W₁→W₂, the dense finite-length period-Module presentations of its model terms after completed base change to sympathetic algebras, with continuous natural transition maps, and the test that a natural map from the Pair to a functor valued in Hausdorff locally convex Q_p-spaces with continuous transition maps vanishes if and only if it vanishes on every finite-length piece; geometric recovery applies it to maps to B_dR and B_st. No reasonableness assumption is imposed. This is the presentation input to geometric recovery (CN25 Theorem 9.8 proof, p.57, CN25 lines 2829–2835); the TVS, Pair and qBC constructions themselves are the sections specified above.
 
 What VectorBundlesAndIsocrystalsPartII must provide (gap:natural-period-hom): For finite BC W with its natural TVS realization and P=B_dR or B_st, prove that forgetting topology induces Hom_TVS(W,P)≅Hom_VS(W,P), compatible with evaluation and period scalar multiplication. This includes the eigenspaces and bounded kernels of §§0.5–0.8 and the finite-length period Modules used in geometric recovery; the VS Ext vanishing and rank formula are §§6.6–6.7 (CN25 Proposition 5.20, p.38, CN25 line 1896; Theorem 9.8 proof, p.57, CN25 lines 2841–2853).
 

@@ -1709,7 +1709,7 @@ Consume §§7.5–7.6, strong non-embedded resolution (§7.5) and functoriality 
 
 Consume GF.0, prime-supported positive degrees, algebraic extensions, P-closed and separably P-closed fields and maximal P-extensions; GF.1, valued henselization and tensor decomposition by prolongations; GF.2, unramified/tame extensions after henselization, the valuation-ring étale criterion, tower and compositum laws and the separable tame tower under perfection; GF.5, unramifiedness under composition of valuations (GF.5/unramified-composition) and Abhyankar's inequality (GF.5/abhyankar-and-rank); GF.6, general tameness and the full and separable prime-supported closed-field exports. Full P-closedness implies tameness of every algebraic extension at residue primes in P, and algebraic extensions of that field retain this tameness; separable P-closedness gives only the finite separable conclusion (temkin17 Lemma 3.2.5 and Remark 3.2.6, p. 116, temkin17 line 796).
 
-What LocalFieldsRamificationPartII must provide (gap:maximal-separable-p-extension): Every separable P-extension inside a fixed separable closure is contained in a maximal separable P-extension whose top field is separably P-closed, with every finite subextension separable of P-number degree.
+Consume GF.0/maximal-p-extension in its separable form: every separable P-extension inside a fixed separable closure is contained in a maximal separable P-extension whose top field is separably P-closed, with every finite subextension separable of P-number degree.
 
 **Checks.**
 

@@ -266,15 +266,17 @@ torsion-semistable conditions at `p`, to the rank-two deformation ring (nt21b Le
 p. 7; the construction of `P → R` from it, p. 8).
 
 *Proof sketch.* The `ℤ_p[G_{F_v}]`-dual `(A²)^∨` of `A²` is the generic fibre of a finite flat group
-scheme `𝒢` over `𝒪_{F_v}` (Kisin's construction of `R_v`). Raynaud's embedding of `𝒢`, dualised, gives
-a Galois-stable lattice `L` in a crystalline representation with Hodge–Tate weights in `{0, 1}` and a
-`G_{F_v}`-equivariant surjection `L ↠ A²` (FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4,
-supplier contracts): the quotient is `A²` itself, not its dual. Hence
-`Sym^{n−1}_{ℤ_p} L ↠ Sym^{n−1}_{ℤ_p} A² ↠ Sym^{n−1}_A A² = A^n`, the second map being the change of
-coefficient ring from `ℤ_p` to `A`, and `Sym^{n−1}_{ℤ_p} L` is a lattice in a crystalline representation
-with weights in `[0, n − 1]` (ArithmeticGaloisRepresentations §7.1). The pseudodeformation ring `P` is
-defined by exactly this torsion-semistable condition (PotentialAutomorphyInfrastructurePartII Layer
-9; LocalGaloisDeformationRings §8.14), so its universal property gives `P → R`.
+scheme `𝒢` over `𝒪_{F_v}` (Kisin's construction of `R_v`). Raynaud's embedding of `𝒢`, dualised,
+gives a Galois-stable lattice `L` in a crystalline representation with Hodge–Tate weights in
+`{0, 1}` and a `G_{F_v}`-equivariant surjection `L ↠ A²`
+(FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4, supplier contracts): the quotient is `A²`
+itself, not its dual. Hence `Sym^{n−1}_{ℤ_p} L ↠ Sym^{n−1}_{ℤ_p} A² ↠ Sym^{n−1}_A A² = A^n`, the
+second map being the change of coefficient ring from `ℤ_p` to `A`, and `Sym^{n−1}_{ℤ_p} L` is a
+lattice in a crystalline representation with weights in `[0, n − 1]`
+(ArithmeticGaloisRepresentations §7.1 for the symmetric power; PadicHodgeTheory §§3.1–3.2 for its
+crystallinity and weights). The pseudodeformation ring `P` is defined by exactly this
+torsion-semistable condition (PotentialAutomorphyInfrastructurePartII Layer 9;
+LocalGaloisDeformationRings §8.14), so its universal property gives `P → R`.
 
 **Checks.**
 
@@ -289,8 +291,8 @@ defined by exactly this torsion-semistable condition (PotentialAutomorphyInfrast
 
 *Needs:* §9.1; PotentialAutomorphyInfrastructurePartII Layer 9 ("Semistable conjugate self-dual
 pseudodeformation rings"); FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.20
-(gap:artinian-crystalline-quotients); LocalGaloisDeformationRings §8.14;
-ArithmeticGaloisRepresentations §7.1.
+and §R07.4.43; LocalGaloisDeformationRings §8.14;
+ArithmeticGaloisRepresentations §7.1; PadicHodgeTheory §§3.1–3.2.
 
 ### 9.3 Taylor–Wiles data for symmetric powers and the rings P_Q
 
@@ -561,7 +563,7 @@ PotentialModularityAndCompatibleSystems §2.16; GlobalGaloisDeformations §§4.6
 Layer R07.4; LocalGaloisDeformationRings §8.14; IntegralHeckeAndGaloisDeterminants §§1.4, 4.1;
 GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra §§5.4, 5.5, 5.6, 6.1, 6.7;
 EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.29; ArithmeticGaloisRepresentations §§7.1,
-7.6, 7.10; PadicHodgeTheory §4.4; ArithmeticGaloisDuality §R02.3.5; Chebotarev Layer 10.
+7.6, 7.10; PadicHodgeTheory §§3.1–3.2, 4.4; ArithmeticGaloisDuality §R02.3.5; Chebotarev Layer 10.
 
 ## Layer 11: the untwisted tensor product `r_π ⊗ Sym^{r−1} r_σ`
 
@@ -1185,13 +1187,14 @@ pp. 28–29; Corollary 4.3, p. 29).
 *Proof sketch.* At a potentially crystalline place of weights `{0, 1}`, each Artinian rank-two point
 is a quotient of a lattice in a crystalline representation with weights `{0, 1}`
 (FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4, supplier contracts); tensor with the fixed
-semistable lattice and character, which gives a uniform interval. At a non-crystalline ordinary place
-use the closed stable torsion-semistable quotient `R′` of the local ring (LocalGaloisDeformationRings
-§§8.12, 8.14): the reduced local ring has dense characteristic-zero semistable points, all of which
-factor through `R′`, so the whole map does, and every Artinian specialisation is torsion semistable
-(an ordinary filtration alone does not give this). The universal property of the semistable
-pseudodeformation ring (PotentialAutomorphyInfrastructurePartII Layer 9) gives `P → R` and the two
-`𝒪`-points.
+semistable lattice and character (the tensor product is semistable and its weights are the pairwise
+sums, PadicHodgeTheory §§3.1–3.2), which gives a uniform interval. At a non-crystalline ordinary
+place use the closed stable torsion-semistable quotient `R′` of the local ring
+(LocalGaloisDeformationRings §§8.12, 8.14): the reduced local ring has dense characteristic-zero
+semistable points, all of which factor through `R′`, so the whole map does, and every Artinian
+specialisation is torsion semistable (an ordinary filtration alone does not give this). The
+universal property of the semistable pseudodeformation ring (PotentialAutomorphyInfrastructurePartII
+Layer 9) gives `P → R` and the two `𝒪`-points.
 
 **Checks.**
 
@@ -1203,7 +1206,7 @@ pseudodeformation ring (PotentialAutomorphyInfrastructurePartII Layer 9) gives `
 
 *Needs:* §12.1; §9.2; LocalGaloisDeformationRings §§8.12, 8.14; PotentialAutomorphyInfrastructurePartII
 Layer 9 ("Semistable conjugate self-dual pseudodeformation rings");
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.20 (gap:artinian-crystalline-quotients).
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.4.20, R07.4.43; PadicHodgeTheory §§3.1–3.2.
 
 ### 12.3 Taylor–Wiles data and rings for the tensor product
 
@@ -1444,7 +1447,7 @@ LocalGaloisDeformationRings §§8.12, 8.14;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4; IntegralHeckeAndGaloisDeterminants §§1.4, 4.1;
 GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra §5.6;
 EndoscopicTransferAndUnitaryTraceComparison §6.29; ArithmeticGaloisRepresentations §§7.6, 7.10;
-PadicHodgeTheory §4.4; ModularityAndLanglandsExtensions §§0.2, 4.1.
+PadicHodgeTheory §§3.1–3.2, 4.4; ModularityAndLanglandsExtensions §§0.2, 4.1.
 
 ## Layer 13: residual twisted tensors and the induction on n
 
@@ -2507,7 +2510,13 @@ What DeformationAndDerivedPatchingAlgebra must provide (gap:formal-torus-patchin
 `p`-divisible groups), §R07.1.40 (Raynaud's embedding), §R07.5.11 (Fontaine–Laffaille residual
 types).
 
-What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:artinian-crystalline-quotients): in Layer R07.4, Raynaud's embedding theorem (bbm82 Théorème 3.1.1; §R07.1.40: a finite flat group scheme over the ring of integers embeds in an abelian scheme) applied as in Newton–Thorne II Lemma 2.2 (nt21b p. 7) and Newton–Thorne 2026 Lemma 4.2: every finite flat Artinian rank-two point of Hodge type `{0,1}` is a quotient of a Galois-stable lattice in a crystalline representation with Hodge–Tate weights in `{0,1}`, functorially in the coefficient quotient and compatibly with tensor products and symmetric powers with fixed lattices.
+§R07.4.43 (finite flat torsion representations are quotients of crystalline lattices): Raynaud's
+embedding theorem (bbm82 Théorème 3.1.1; §R07.1.40: a finite flat group scheme over the ring of
+integers embeds in an abelian scheme) applied as in Newton–Thorne II Lemma 2.2 (nt21b p. 7) and
+Newton–Thorne 2026 Lemma 4.2: every finite flat Artinian rank-two point of Hodge type `{0,1}` is a
+quotient of a Galois-stable lattice in a crystalline representation with Hodge–Tate weights in
+`{0,1}` (`{−1, 0}` in that roadmap's convention `HT(χ_cyc) = +1`), functorially in the coefficient
+quotient and compatibly with tensor products and symmetric powers with fixed lattices.
 
 ### From TauCetiRoadmap.GL2ModularityLifting
 
@@ -2522,7 +2531,9 @@ with the free determinant torus action and the torsor structure).
 ### From TauCetiRoadmap.PadicHodgeTheory
 
 §4.4 (Sen's theorem: the Lie algebra of the inertia image is the smallest subspace whose extension
-to `ℂ_p` contains the Sen operator).
+to `ℂ_p` contains the Sen operator). §§3.1–3.2 (admissible representations of a regular period ring
+are stable under tensor products, symmetric powers, subobjects and quotients, and Hodge–Tate weights
+add under tensor products), used in 9.2 and 12.2.
 
 ### From TauCetiRoadmap.PotentialModularityAndCompatibleSystems
 
