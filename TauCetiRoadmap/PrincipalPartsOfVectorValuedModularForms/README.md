@@ -137,7 +137,7 @@ in this existence target: integer shifts are part of the allowed lattice
 modification. Arbitrarily prescribing canonical-strip residues in a trivial
 bundle would strengthen the target without justification.
 
-*Source:* Gannon Theorem 3.1 proof, p.9, equation (21) and apparent-pole paragraph, p.10
+*Source:* Gannon Theorem 3.1 proof, p. 9, equation (21) and apparent-pole paragraph, p. 10
 modular specialization. *Needs:* exact three-puncture chart/cover and monodromy
 carriers; the specialized realization target itself, or the supplier/remaining
 trivialization route below. This layer owns the specialized global-trivialization target.
@@ -159,7 +159,7 @@ frame
 `M_c=P_c⁻¹ exp(2πi L_c) P_c`.
 
 The exponential is matrix-diagonal; there is no branch chosen on the entire
-punctured disk. A positive local loop increments Log u by2πi. The exponent
+punctured disk. A positive local loop increments Log u by 2πi. The exponent
 entries are chosen logarithms, including integer shifts; neither a fixed strip
 nor arbitrary specified shifts are promised. At finite elliptic points the
 entries can be chosen in (1/3)ℤ and (1/2)ℤ respectively. Resonant differences
@@ -172,7 +172,7 @@ QSeries logarithmic carrier are separate targets. They are not part of the
 present diagonal-T theorem. The source's claim about choosing N_c+λ_c conjugate
 to a residue is not needed by this target and is not independently asserted.
 
-*Source:* Gannon p.10, equation (22) and its N∞=0/T-diagonal specialization. *Needs:*
+*Source:* Gannon p. 10, equation (22) and its N∞=0/T-diagonal specialization. *Needs:*
 1.2a, local regular-singular solution frames, matrix logarithms/eigenspaces,
 and this semisimple Levelt target. Do not cite ordinary ODE local existence as
 already proving Levelt factorization or prescribed monodromy.
@@ -182,20 +182,20 @@ already proving Levelt factorization or prescribed monodromy.
 Specialize to the full-group integral-weight compatible representation ρ.
 Twist by the exact scalar weight-k multiplier of `Δ^(k/12)` to obtain the
 weight-zero representation ρ'. Its central action is trivial. Consume the
-exact scalar nonvanishing/branch and multiplier statement (Gannon Lemma3.1,
-pp8–9) or state that integral specialization as a local required adapter;
+exact scalar nonvanishing/branch and multiplier statement (Gannon Lemma 3.1,
+pp. 8–9) or state that integral specialization as a local required adapter;
 nonintegral powers must not be assumed native from the native Δ alone.
 
-Use the ONE normalized coordinate `z=J/1728`, where J is the native invariant
-with expansion q⁻¹+744+…. Then z=0 is the order3 elliptic point ξ₆ and z=1
-is the order2 elliptic point i. Local coordinates lift as
+Use the normalized coordinate `z=J/1728`, where J is the native invariant
+with expansion q⁻¹+744+…. Then z=0 is the order 3 elliptic point ξ₆ and z=1
+is the order 2 elliptic point i. Local coordinates lift as
 `z ~ const*(τ−ξ₆)^3` and `z−1 ~ const*(τ−i)^2`, with nonzero constants.
 Choose the loop lifts consistently with ρ' (elliptic generator/inverse and
 cusp T/inverse decided by the actual convention). Pull back Y by z, not by
 the unnormalized J. Finite fractional exponents pull back to integral orders,
-so1.2b gives only meromorphic elliptic germs at first.
+so §1.2b gives only meromorphic elliptic germs at first.
 
-Choose m,n≥0 large enough to clear the finite orders of ALL matrix entries
+Choose m,n≥0 large enough to clear the finite orders of all matrix entries
 at the two elliptic classes. Define
 
 `Φ(τ)=Y(J(τ)/1728) Δ(τ)^(k/12) z(τ)^m (z(τ)−1)^n`.
@@ -210,15 +210,17 @@ frame P∞ can mix repeated T eigenspaces. It does not by itself yield
 `q^η A(q)` with A(0) invertible in the already specified representation basis.
 Section 1.2d supplies that separate normalization.
 
-**Source corrections, not new mathematical claims:** Gannon p.10's assignment
+**Source corrections, not new mathematical claims:** Gannon p. 10's assignment
 of orders 2/3 to z=0/1 is reversed relative to its own J/1728 normalization.
 Its final displayed Φ uses Ψ(J) and J−1 although it previously uses Ψ(J/1728).
 Do not reproduce that inconsistent coordinate. Equivalently use unnormalized
 J and factors J^m(J−1728)^n, with the correspondingly rescaled Y equation.
 The normalized version above keeps the punctures and residues at 0,1.
 
-*Needs:* §§1.2a–1.2b; exact native J normalization and its elliptic chart/orders;
-exact Δ power/multiplier adapter; QSeries §§8.1,8.4a actual cusp expansion
+*Needs:* §§1.2a–1.2b; FuchsianOrbifolds §§6.2–6.4 and the native
+coarse J-coordinate theorems listed in §1.2d; the upstairs elliptic-chart
+adapter using FuchsianOrbifolds §§1.2, 6.1; exact Δ power/multiplier adapter;
+QSeries §§8.1, 8.4a actual cusp expansion
 transport. *Checks:* trivial ρ, k=0 gives Φ=I, η=0; swapping punctures' orders or
 using J−1 leaves the i-pole uncleared; finite formal A(0) does not imply any
 of these actual analytic properties.
@@ -245,10 +247,23 @@ Taking p to be the constant coordinate basis gives actual Φ with
 
 This initial surjectivity construction consumes scalar J and actual Θ only.
 It neither assumes vector `ℂ[J]` freeness nor changes the fixed ρ basis.
-The coarse quotient coordinate `z=J/1728`, its ramification order three at
-zero and two at one, and its simple width-one cusp pole must also be proved
-from the compactified quotient and exact J identities; its first q
-coefficients alone do not establish this geometric coordinate theorem.
+The coarse quotient coordinate and its simple width-one cusp pole are
+already supplied by FuchsianOrbifolds §§6.2–6.4 and pinned Tau Ceti
+`f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. In `TauCeti.ModularGroup`,
+`jBiholomorph`, `jBiholomorph_ρ`, `jBiholomorph_I` and
+`localMultiplicity_jSphere_ofCusp` in
+`TauCeti/Analysis/Complex/Fuchsian/LevelOne/Sphere.lean` give the
+biholomorphic J-coordinate, elliptic values 0 and 1728, and cusp multiplicity
+one. The declarations `localMultiplicity_jQuotient_ρ` and
+`localMultiplicity_jQuotient_I` in
+`TauCeti/Analysis/Complex/Fuchsian/LevelOne/ModularInvariant.lean` give
+multiplicity one at both elliptic orbits downstairs. Consume these results
+and rescale J by 1728. Section 1.2c only needs the adapter through the
+elliptic quotient charts: multiplicity one downstairs and stabilizer orders
+3 and 2 (FuchsianOrbifolds §§1.2, 6.1) yield
+`z ~ const*(τ−ξ₆)^3` and `z−1 ~ const*(τ−i)^2` upstairs, with nonzero
+constants. The coarse-coordinate and cusp-pole theorems are not new targets
+of this roadmap.
 
 **Checks.** Trivial ρ,k=0 admits Φ=I,η=0. Repeated T eigenvalues must retain
 their basis bookkeeping. Pole clearing is on all elliptic orbits before Θ
@@ -299,7 +314,7 @@ Prove that `ker P_λ` and `PP / range P_λ` are finite dimensional, and
 dim ker P_λ - dim coker P_λ = -Tr λ + c(ρ,k).
 ```
 
-This is Gannon Theorem 3.2(a), p.11. Also prove existence of an exponent Λ for
+This is Gannon Theorem 3.2(a), p. 11. Also prove existence of an exponent Λ for
 which `P_Λ` is a complex-linear isomorphism (Theorem 3.2(b)). Export a structure
 containing the chosen Λ and the isomorphism, rather than defining a global
 “canonical exponent” without a specified choice.
@@ -338,7 +353,7 @@ agreeing with Gannon's scalar example. These fix the positive-eigenvalue
 Prove independently of the index formula that `P_λ` is injective whenever
 `min_j Re λ_j ≥ B`, with the explicit sufficient bound
 `B=max(0,(k+d−1)/12)`. This is a required adapter, not the one-sentence
-vanishing assertion in Gannon's p.12 sketch.
+vanishing assertion in Gannon's p. 12 sketch.
 
 For nonzero actual F take its stable actual-value span of dimension
 `1≤s≤d`, consuming VectorValuedModularFunctions §1.2 and the matching
@@ -374,7 +389,7 @@ normal Laurent expansions and derivative-decay transport from §1.1; native
 `ModularForm.sturm_bound_finiteIndex_SL2Z` with the carrier, width and order
 adapters stated above.
 
-**Checks.** Δ has weight12 and cusp order1 and is nonzero; equality at the
+**Checks.** Δ has weight 12 and cusp order 1 and is nonzero; equality at the
 bound cannot prove vanishing. The +1 from the inclusive principal part gives
 the needed strict margin. The determinant-character argument is for the full
 group, and is not extended without hypotheses to arbitrary subgroups.
@@ -388,7 +403,11 @@ Given the structure of §2.1, set
 space basis, and the d elements `X(j;0)` freely generate `M!_k(ρ)` over C[J].
 Here J is the classical full-group invariant with a simple pole
 `J=q⁻¹+744+…` and no poles on H; fix the supplied J normalization once. The
-free-module rank is d. This is Gannon Theorem 3.3(a), pp.13–14.
+free-module rank is d. This is Gannon Theorem 3.3(a), pp. 13–14.
+The Lean headline `polynomial_fundamental_basis` states the existence form:
+some d actual weak forms have polynomial closure and unique expressions.
+Identifying those generators with the specified principal-part preimages
+`X(j;0)` above is an additional implementation target in this subsection.
 
 Form the actual column matrix
 `Ξ=(X(0;0),…,X(d-1;0))=q^Λ(I+χq+…)`. Its determinant is not identically zero,
@@ -418,7 +437,7 @@ Suppose Ψ has **actual columns in `M!_k(ρ)`** and the convergent normalized
 expansion `Ψ=q^λ(I+Σ_(n≥1) B(n)qⁿ)`, and `Trλ=c(ρ,k)`. Prove P_λ is
 surjective using the C[J]-span of those columns and triangular pole-degree
 induction. The index of §2.1 then makes it injective; Ψ is the chosen
-fundamental matrix. This is the criterion stated on Gannon p.15.
+fundamental matrix. This is the criterion stated on Gannon p. 15.
 
 A finite formal prefix, a proposed ODE, or a normalized leading matrix with
 trace equality does not meet these hypotheses: it does not certify an actual
@@ -443,7 +462,7 @@ no indices. Prove the kernel of P_λ identifies with the right nullspace of C_�
 and its cokernel with the cokernel of C_ℓ; the algebraic dual of that cokernel
 identifies with the nullspace of C_ℓᵗ. Thus λ is bijective iff
 C_ℓ is square and invertible, equivalently a linear equivalence between its
-coordinate domain indexed by its columns and coordinate codomain indexed by its rows (Gannon Proposition 3.1, p.13).
+coordinate domain indexed by its columns and coordinate codomain indexed by its rows (Gannon Proposition 3.1, p. 13).
 
 Correct trace is equivalent to the row and column counts agreeing, since
 `Σ max(ℓ_i,0)=Σ max(-ℓ_i,0)` iff Σℓ_i=0. It does not establish invertibility.
@@ -513,7 +532,7 @@ If it is nonzero, no formal coefficient extension satisfies the equation.
 If it is zero, this equation imposes no value on that entry at that stage;
 later equations or global conditions may still constrain it. Record such
 free data rather than dividing by zero or declaring uniqueness from C_0=I.
-Gannon p.15's statement that an integer difference ≥2 cannot occur invokes
+Gannon p. 15's statement that an integer difference ≥2 cannot occur invokes
 uniqueness beyond this formal calculation; it is not a generic consequence
 of the recurrence or of a singular-point normalization.
 
@@ -615,7 +634,7 @@ kernel vanishes. Prove also
 dim M^η_k(ρ) - dim M^(I-η)_(2-k)(ρ*) = c(ρ,k)+d-Trη.
 ```
 
-This is Gannon Theorem 3.5, equations (50)–(51), pp.22–23, with η=λ+I for the
+This is Gannon Theorem 3.5, equations (50)–(51), pp. 22–23, with η=λ+I for the
 kernel formula. The proof uses finite-dimensionality and the paired dual
 index formulas; it is not a general assertion of arbitrary bundle Serre duality.
 
@@ -629,7 +648,7 @@ cancels those poles; this proves actual dual-column holomorphy. Prove
 `c(ρ*,2-k)=-d-c(ρ,k)` from the elliptic multiplicities. The two index identities force
 matching dimensions and hence perfect pairing. All these steps are required;
 vanishing against a nonspanning list of Y is only a necessary test.
-The source's p.22 prose calls the prefactor a simple "pole" at i; its displayed
+The source's p. 22 prose calls the prefactor a simple "pole" at i; its displayed
 formula has a simple **zero** there. Use the actual scalar zero orders,
 not that word, in the cancellation proof.
 
@@ -669,10 +688,12 @@ example without imposing unitarity or finite-image hypotheses on general λ.
 
 ## Dependency DAG and implementation files
 
-Planned implementation namespace: `TauCeti.PrincipalPartsOfVectorValuedModularForms`.
-Modules under `TauCeti/NumberTheory/ModularForms/PrincipalParts/`:
+Proposed implementation namespace: `TauCeti.PrincipalPartsOfVectorValuedModularForms`.
+The following proposed modules would live under
+`TauCeti/NumberTheory/ModularForms/PrincipalParts/`; their names designate
+planned files, not existing modules:
 
-| Module | Targets | Direct predecessors |
+| Proposed module | Targets | Direct predecessors |
 | --- | --- | --- |
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
@@ -788,11 +809,11 @@ does not prove those wider principal-part results.
 
 - Terry Gannon, *The theory of vector-valued modular forms for the modular
   group*, [arXiv:1310.4458](https://arxiv.org/abs/1310.4458), Definition 2.1
-  (p.5), Definition 3.1/equation (40) (p.17); Theorems 3.1–3.3 and Proposition
-  3.1 (pp.9–15); Proposition 3.4 and Theorem 3.5 (pp.21–23).
-  The correction on p.11 explicitly rejects trace-only bijectivity. Proofs of 3.2/3.3 are labeled
+  (p. 5), Definition 3.1/equation (40) (p. 17); Theorems 3.1–3.3 and Proposition
+  3.1 (pp. 9–15); Proposition 3.4 and Theorem 3.5 (pp. 21–23).
+  The correction on p. 11 explicitly rejects trace-only bijectivity. Proofs of 3.2/3.3 are labeled
   sketches and refer to [6], listed as “in preparation” in that PDF. The
-  current mathematical targets require complete proofs despite that source
+  roadmap targets require complete proofs despite that source
   limitation. The proof of 3.5 is displayed, but relies on the earlier
   existence/index/dual matrix results; it is not an independently verified
   native theorem.
@@ -802,13 +823,13 @@ does not prove those wider principal-part results.
   whose restricted reconstruction
   results are prior work; use the 2013 correction of trace sufficiency.
 - Röhrl [30], Bolibruch [7,8], Kimura [16] and Levelt [20], as cited in
-  Gannon pp.9–10, are external analytic existence/local-normal-form proof
+  Gannon pp. 9–10, are external analytic existence/local-normal-form proof
   obligations in §1.2. These citations do not themselves provide a native declaration or a checked supplier for the special targets above.
 - The existing main-roadmap contracts named in Scope provide the automorphic
   and Laurent vocabulary, while Mathlib finite-dimensional linear maps,
   quotients, polynomial modules, matrices and Laurent series provide the
-  algebraic vocabulary. These source-level contracts are distinct from a
-  compile check or proof receipt.
+  algebraic vocabulary. Each implementation must prove the stated adapters
+  and consume the suppliers under their exact hypotheses.
 
 Scope and contributors: Jin-Cheng Guu; the original Sol 6.1-assisted roadmap
 work; Codex; and the public mathematical sources cited above.

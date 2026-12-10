@@ -7,12 +7,20 @@ public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 /-!
 # Actual finite principal parts for every integral weight
 
+README.md is the roadmap: it specifies the source qualifications, suppliers,
+implementation layers and analytic proof obligations. All five named headline
+theorems are stated below; none is omitted because it cannot yet be stated.
+The specialized realization, Levelt and pullback targets of README §§1.2a–1.2d
+remain analytic implementation obligations rather than separate headlines here.
+The production namespace and module names in the README are proposed locations;
+this acceptance file uses the `TauCetiRoadmap` namespace.
+
 The local function predicate is the holomorphy/covariance/growth dictionary of
 ModularFormsPartII §7.3, without its central-one or semisimple-T clauses. Central
 compatibility is an explicit headline hypothesis. No roadmap Lean module is imported.
-All definitions have real bodies. Closure, Laurent linearity, index/existence and
+Definitions have explicit bodies. Closure, Laurent linearity, index/existence and
 perfect pairing are theorem obligations. Exact carrier and coefficient identities
-prevent their quantified linear maps from being unrelated abstract substitutes.
+fix the quantified linear maps to the actual functions and coefficients.
 -/
 
 noncomputable section
@@ -22,6 +30,8 @@ open UpperHalfPlane Matrix
 open scoped BigOperators MatrixGroups Manifold ModularForm
 
 namespace TauCetiRoadmap.PrincipalPartsOfVectorValuedModularForms
+
+/-! ## Layer 1: actual carriers and finite principal parts -/
 
 /-- Full-group finite-dimensional complex representation in fixed coordinates. -/
 abbrev Rep (d : ℕ) := SL(2, ℤ) →* GL (Fin d) ℂ
@@ -56,7 +66,7 @@ structure Exponent {d : ℕ} (ρ : Rep d) where
   t_eq : ((ρ ModularGroup.T : GL (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ) =
     Matrix.diagonal (fun j => Complex.exp (2 * Real.pi * Complex.I * value j))
 
-/-- Polynomials in q^-1, INCLUDING degree zero: finite support, not an infinite product. -/
+/-- Polynomials in q^-1, including degree zero: finite support, not an infinite product. -/
 abbrev PrincipalParts (d : ℕ) := Fin d → (ℕ →₀ ℂ)
 
 /-- Actual demodulated function at width one. -/
@@ -69,7 +79,7 @@ def gaugeCoeff {d : ℕ} {ρ : Rep d} (e : Exponent ρ)
     (F : Values d) (j : Fin d) (n : ℤ) : ℂ :=
   (TauCeti.UpperHalfPlane.laurentQExpansion 1 (gaugeFunction e F j)).coeff n
 
-/-- Formal Laurent support is bounded below for EVERY function. Identifying it with the actual
+/-- Formal Laurent support is bounded below for every function. Identifying it with the actual
 function's analytic expansion is a separate theorem and is not used for this finite-support fact. -/
 theorem principalSupport_finite {d : ℕ} {ρ : Rep d} (e : Exponent ρ)
     (F : Values d) (j : Fin d) :
@@ -114,6 +124,8 @@ def ExactHolomorphicCarrier {d : ℕ} (k : ℤ) (ρ : Rep d) (e : Exponent ρ)
 theorem holomorphicSpace_exists {d : ℕ} (k : ℤ) (ρ : Rep d) (e : Exponent ρ) :
     ∃ H : Submodule ℂ (Values d), ExactHolomorphicCarrier k ρ e H := by sorry
 
+/-! ## Layer 2: index, chosen exponents and polynomial reconstruction -/
+
 /-- Positive elliptic eigenvalue labels at i. -/
 def alphaOne {d : ℕ} (k : ℤ) (ρ : Rep d) : ℕ :=
   Module.finrank ℂ (LinearMap.ker
@@ -128,7 +140,7 @@ def beta {d : ℕ} (k : ℤ) (ρ : Rep d) (j : ℕ) : ℕ :=
         Matrix (Fin d) (Fin d) ℂ) -
       Complex.exp (2 * Real.pi * Complex.I * (j : ℂ) / 3) • LinearMap.id))
 
-/-- Inclusive-principal-part index constant, with NO additional +d. -/
+/-- Inclusive-principal-part index constant, with no additional +d. -/
 def ellipticIndexConstant {d : ℕ} (k : ℤ) (ρ : Rep d) : ℂ :=
   (k : ℂ) * d / 12 - (alphaOne k ρ : ℂ) / 2 -
     ((beta k ρ 1 : ℂ) + 2 * (beta k ρ 2 : ℂ)) / 3
@@ -154,7 +166,8 @@ theorem exists_bijective_exponent {d : ℕ} (k : ℤ) (ρ : Rep d)
       ExactPrincipalMap e W P ∧ Function.Bijective P := by sorry
 
 /-- Third headline: free rank-d polynomial coordinates in the actual function space, with
-closure and uniqueness. The native scalar j has constant term744. -/
+closure and uniqueness. The native scalar j has constant term 744. This is the existence
+form; README §2.2 also requires identification with the specified principal-part preimages. -/
 theorem polynomial_fundamental_basis {d : ℕ} (k : ℤ) (ρ : Rep d)
     (hc : CentralCompatible k ρ) (hd : 0 < d) (e₀ : Exponent ρ) :
     ∃ X : Fin d → Values d, (∀ j, NativeWeak k ρ (X j)) ∧
@@ -162,6 +175,8 @@ theorem polynomial_fundamental_basis {d : ℕ} (k : ℤ) (ρ : Rep d)
         NativeWeak k ρ (fun τ => ∑ j, (p j).eval (TauCeti.ModularForm.j τ) • X j τ)) ∧
       ∀ F : Values d, NativeWeak k ρ F → ∃! p : Fin d → Polynomial ℂ,
         ∀ τ, F τ = ∑ j, (p j).eval (TauCeti.ModularForm.j τ) • X j τ := by sorry
+
+/-! ## Layer 3: constant-term obstruction and cokernel duality -/
 
 /-- Finite bilinear constant-term pairing; degree-zero principal coefficients participate. -/
 def obstructionPairing {d : ℕ} {ρD : Rep d} (eD : Exponent ρD)
