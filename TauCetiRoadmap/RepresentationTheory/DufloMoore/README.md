@@ -47,21 +47,22 @@ unitary Schur lemma and right translation of regular Haar measure; Mathlib L² c
 
 ### 2.1 The operator on the admissible domain
 
-Construct a unique positive self-adjoint partial operator $C$ with domain exactly the
-admissible windows such that, for $u,v∈\operatorname{dom} C$ and all signals $a,b$,
+Construct a unique positive self-adjoint operator $C$ whose domain consists exactly of the
+admissible windows. For every pair of admissible windows $u,v$ and all signals $a,b$, prove
 
-$$
-\int_G \overline{W_u a(x)}\,W_v b(x)\,dμ(x)
-= ⟨C v,C u⟩\,⟨a,b⟩.
-$$
+~~~math
+\int_G \overline{W_u a(x)}\, W_v b(x)\, d\mu(x)
+= \langle C v,C u\rangle \langle a,b\rangle .
+~~~
 
 Give both the integral identity and the inner product of the existing L² coefficient maps.
-For a construction, fix a unit signal $e$ and take the closed **linear** operator
+For a construction, fix a unit signal $e$ and take the closed linear operator
 $Tu=\overline{W_u e}$ into L² on its maximal domain. Layer 1 identifies that domain.
-Use the modulus $C=(T^*T)^{1/2}$. Establish the full-domain modulus identity for a closed,
-densely defined operator between Hilbert spaces: $\operatorname{dom}|T|=\operatorname{dom}T$
-and $\|\,|T|u\|=\|Tu\|$ there. One route compares graph norms on the common core
-$\operatorname{dom}(T^*T)$. Schur's lemma and polarization give the mixed identity.
+Take $C=|T|$, the positive square root of $T^{\ast}T$. Prove that for every closed,
+densely defined operator $T$ between Hilbert spaces, its modulus $C=|T|$ has the same
+domain and satisfies $‖Cu‖=‖Tu‖$ throughout that domain.
+One route compares graph norms on the common core given by the domain of $T^{\ast}T$.
+Schur's lemma and polarization give the mixed identity.
 Positivity and uniqueness of the positive square root give uniqueness on the specified domain.
 
 *Needs:* Layer 1; Tau Ceti unbounded spectral integrals, adjoint products and graph cores;
@@ -78,8 +79,7 @@ C^{-1}π(g)y=δ(g)^{-1/2}π(g)C^{-1}y.
 $$
 
 For the paired right Haar measure prove the orthogonality formula of §2.1 with both
-coefficients evaluated at $x^{-1}$. Its window operator is still $C$. In Halvdansson's
-right Haar notation the operator called $D$ is $C^{-1}$.
+coefficients evaluated at $x^{-1}$. The window operator in this formula is $C$.
 
 *Needs:* §2.1; Tau Ceti modular character and unitary conjugation of partial operators;
 Mathlib inversion of measures.
@@ -121,7 +121,7 @@ for scalar endomorphisms. The polarized scalar relation is in
 
 Use `Measure.modularCharacter` and the regular-Haar right-translation formula in
 `TauCeti.MeasureTheory.Group.ModularCharacter`. Use Mathlib's `LinearPMap` for operators
-with domains. Tau Ceti's `LinearPMap.AdjointComp.Core` supplies the core of $T^*T$ for $T$.
+with domains. Tau Ceti's `LinearPMap.AdjointComp.Core` supplies the core of $T^{\ast}T$ for $T$.
 The reference implementation uses `LinearPMap.ProjValMeasure.SquareRoot` for the positive
 square root of a nonnegative self-adjoint operator. This module is present in Tau Ceti's
 2026-12-09 snapshot, later than this roadmap's dependency pin. The remaining modulus
@@ -132,7 +132,5 @@ target is equality of domains and norms for general closed $T$ as specified in �
 - M. Duflo and C. C. Moore, [*On the regular representation of a nonunimodular locally
   compact group*](https://doi.org/10.1016/0022-1236(76)90079-3), J. Funct. Anal. 21
   (1976), 209–243.
-- S. Halvdansson, [*Quantum harmonic analysis on locally compact groups*](https://arxiv.org/abs/2210.08314),
-  §4, for the right Haar formulation.
 - [Reference Lean formalization](https://github.com/SimonHalvdansson/Tau-Ceti-QHA/tree/48784ef4798b09e9e8b62feb527da5bd8449643d/QHA/DufloMoore)
   of the one-coefficient criterion, mixed orthogonality, and covariance for the operator and its inverse.
