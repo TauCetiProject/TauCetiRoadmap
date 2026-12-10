@@ -9,7 +9,7 @@ Layer 1 proves the correlation-decay bounds for a transfer matrix. Layer 2 build
 ## Conventions
 
 - **Transfer matrices.** `T : Matrix (Fin n) (Fin n) ℝ` with `hT : T.IsHermitian`, eigenvalues `hT.eigenvalues j` and orthonormal eigenvectors `hT.eigenvectorBasis`; `i0` is the leading index, and the component of `x` along it is `‖hT.eigenvectorBasis.repr (WithLp.toLp 2 x) i0‖`.
-- **Plaquette complexes.** A finite plaquette complex is a pair of finite types `P` (plaquettes) and `L` (links) with an incidence `inc : P → L → ZMod 2`. A gauge configuration is `σ : L → ZMod 2`. Its plaquette variable is `plaqVar inc σ p = ∑ l, inc p l * σ l`. The Wilson weight is `z2Weight inc β σ = ∏ p, exp (β · (-1) ^ plaqVar inc σ p)`, with partition function `z2Partition inc β = ∑ σ, z2Weight inc β σ`. The boundary of a set of plaquettes `S` is `plaqBoundary inc S l = ∑ p ∈ S, inc p l`. The Wilson loop of `∂S` has expectation `⟨W(∂S)⟩_β = wilsonExpect inc β S`, and `stringTension β = -log (tanh β)`.
+- **Plaquette complexes.** A finite plaquette complex is a pair of finite types `P` (plaquettes) and `L` (links) with an incidence `inc : P → L → ZMod 2`. A gauge configuration is `σ : L → ZMod 2`. Its plaquette variable is `plaqVar inc σ p = ∑ l, inc p l * σ l`. The Wilson weight is `z2Weight inc β σ = ∏ p, exp (β · (-1) ^ plaqVar inc σ p)`, with partition function `z2Partition inc β = ∑ σ, z2Weight inc β σ`. The boundary of a set of plaquettes `S` is `plaqBoundary inc S l = ∑ p ∈ S, inc p l`. The sign of `x : ZMod 2` is `z2Sign x = (-1) ^ x` (`1` at `0`, `-1` at `1`). The Wilson loop of `∂S` has expectation `⟨W(∂S)⟩_β = wilsonExpect inc β S = (∑ σ, z2Weight inc β σ · z2Sign (∑ l, plaqBoundary inc S l · σ l)) / z2Partition inc β`, and `stringTension β = -log (tanh β)`.
 
 ## Layer 1: Correlation decay from a transfer-matrix spectral gap
 
@@ -36,7 +36,7 @@ The objects are those of the Conventions. Every object is a finite sum over a fi
 
 ### 2.1 Area law with no 3-cells (`wilsonExpect_eq_tanh_pow`, `wilsonExpect_eq_exp`, `stringTension_pos`)
 
-If `σ ↦ plaqVar inc σ` is surjective, the plaquette variables are independent and uniform. Prove `⟨W(∂S)⟩_β = tanh(β) ^ |S|`. For `β > 0`, prove `0 < stringTension β` and the area law `⟨W(∂S)⟩_β = exp (-stringTension β · |S|)`.
+If `σ ↦ plaqVar inc σ` is surjective, then under the counting measure on configurations the plaquette variables are independent and uniform, so under the Gibbs weight `z2Weight` they are independent with mean sign `tanh β`. Prove `⟨W(∂S)⟩_β = tanh(β) ^ |S|`. For `β > 0`, prove `0 < stringTension β` and the area law `⟨W(∂S)⟩_β = exp (-stringTension β · |S|)`.
 
 *Checks.*
 - Two plaquettes of a planar `2 × 1` rectangle (7 links, `plaqVar` surjective): `⟨W(∂S)⟩_β = tanh β` for one plaquette and `tanh(β)²` for both.
@@ -44,27 +44,27 @@ If `σ ↦ plaqVar inc σ` is surjective, the plaquette variables are independen
 
 ### 2.2 High-temperature expansion (`wilsonExpect_eq_highTempSum`)
 
-With `highTempSum inc t c = ∑_{γ ⊆ P, ∂γ = c} t ^ |γ|`, prove `⟨W(∂S)⟩_β = highTempSum inc (tanh β) (∂S) / highTempSum inc (tanh β) 0` for every finite complex, with or without 3-cells. Under the surjectivity of 10.1, the only `γ` with `∂γ = 0` is `∅`, and this recovers §2.1.
+With `highTempSum inc t c = ∑_{γ ⊆ P, ∂γ = c} t ^ |γ|`, prove `⟨W(∂S)⟩_β = highTempSum inc (tanh β) (∂S) / highTempSum inc (tanh β) 0` for every finite complex, with or without 3-cells. Under the surjectivity of §2.1, the only `γ` with `∂γ = 0` is `∅`, and this recovers §2.1.
 
-### 2.3 The transfer matrix in Dirac form (`z2Transfer_mulVec_plus`, `z2Transfer_mulVec_minus`, `z2Transfer_correlation`, `log_cosh_div_sinh_eq_stringTension`, `z2Transfer_posSemidef`)
+### 2.3 The transfer matrix in Dirac form (`z2Transfer_isHermitian`, `z2Transfer_eigenvalues`)
 
-On `ℓ²(ℤ/2)` let `T_β = !![e^β, e^{-β}; e^{-β}, e^β]`, `|+⟩ = (1, 1)` and `|−⟩ = (1, −1)`. Prove:
+On `ℓ²(ℤ/2)` let `T_β = !![e^β, e^{-β}; e^{-β}, e^β]`, `|+⟩ = (1, 1)` and `|−⟩ = (1, −1)`. Prove that `T_β` is symmetric and that its two eigenvalues are `2 cosh β` and `2 sinh β`: there is an index `i0` with `eigenvalues i0 = 2 cosh β` and `eigenvalues j = 2 sinh β` for `j ≠ i0`. For `β > 0` this gives `0 < 2 sinh β < 2 cosh β`, so `T_β` satisfies the hypotheses of `connected_le_exp` (§1.2) with `l1 = 2 sinh β` and leading eigenvalue `2 cosh β`.
+
+*Checks* (sanity checks of `z2Transfer` and `stringTension`, stated in `Suggested.lean` as `z2Transfer_mulVec_plus`, `z2Transfer_mulVec_minus`, `z2Transfer_correlation`, `log_cosh_div_sinh_eq_stringTension`, `z2Transfer_posSemidef` and, in §2.1, `stringTension_pos`):
 - `T_β |+⟩ = 2 cosh β |+⟩` and `T_β |−⟩ = 2 sinh β |−⟩`;
 - `⟨−|T_βⁿ|−⟩ / ⟨+|T_βⁿ|+⟩ = tanh(β)ⁿ`;
 - for `β > 0`, `log (2 cosh β / 2 sinh β) = stringTension β`, so the spectral gap of the transfer matrix, measured as a log-ratio, is the string tension of §2.1;
 - for `β ≥ 0`, `T_β` is positive semidefinite.
 
-This is the situation of Layer 1 with leading eigenvalue `2 cosh β` separated from `2 sinh β`.
-
-*Check:* at `n = 1`, `⟨−|T_β|−⟩ / ⟨+|T_β|+⟩ = 2 sinh β / 2 cosh β = tanh β`.
+At `n = 1`, `⟨−|T_β|−⟩ / ⟨+|T_β|+⟩ = 2 sinh β / 2 cosh β = tanh β`.
 
 ### 2.4 Minimal area and the uniform area law (`wilsonExpect_le_of_minArea`)
 
 Let `PlaqAdj inc p q` say that `p ≠ q` share a link, and `IsSeed inc c p` that `p` touches a link of `c`. Suppose every plaquette has at most `Δ` neighbours, `0 ≤ β`, `tanh β ≤ t'`, `0 < t'`, `0 ≤ a` and `t' (1 + a) ^ Δ ≤ a`. Suppose also that every `γ` with `∂γ = ∂S` has `m ≤ |γ|`. Prove `⟨W(∂S)⟩_β ≤ (tanh β / t') ^ m · (1 + a) ^ #{seeds of ∂S}`.
 
-The route is a polymer bound: the plaquettes of a `γ` attached to the seeds of `∂S` dominate the numerator of §2.2. It is followed by a tree bound on the rooted sums, `∑_{γ rooted at T} t ^ |γ| ≤ (1 + a) ^ |T|`.
+The route is a polymer bound: the plaquettes of a `γ` attached to the seeds of `∂S` dominate the numerator of §2.2. It is followed by a tree bound: for a set `R` of plaquettes, the sum of `t' ^ |γ|` over the sets `γ` each of whose connected components (for `PlaqAdj`) contains a plaquette of `R` is at most `(1 + a) ^ |R|`; it then holds for `t = tanh β ≤ t'`. No source is cited for this route.
 
-On the open box `[0, A] × [0, B] × [0, C]`, prove:
+The open box `[0, A] × [0, B] × [0, C]` (`A, B, C ∈ ℕ`) is the complex whose links `L` are all unit edges with integer endpoints in the box, whose plaquettes `P` are all unit squares with integer vertices in the box (those on its faces included), and whose incidence `inc p l` is `1` exactly when `l` is one of the four edges of `p`; "open" means open boundary conditions, with no periodic identification of opposite faces. For `R ≤ A` and `T ≤ B`, the flat `R × T` rectangle is the set of the `R T` unit squares of `[0, R] × [0, T] × {0}`. On this complex, prove:
 - every plaquette has at most `12` neighbours;
 - every `S` with the boundary of the flat `R × T` rectangle has `R T ≤ |S|`, by projecting chains to the plane, where `ZMod 2` 2-chains have no cycles.
 

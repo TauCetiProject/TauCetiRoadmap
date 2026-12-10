@@ -88,7 +88,7 @@ theorem wilsonExpect_eq_tanh_pow {inc : P → L → ZMod 2}
     wilsonExpect inc β S = Real.tanh β ^ S.card := by
   sorry
 
-/-- `README.md`, `2.1`: the string tension is positive for `β > 0`. -/
+/-- `README.md`, `2.1` (sanity check): the string tension is positive for `β > 0`. -/
 theorem stringTension_pos {β : ℝ} (hβ : 0 < β) : 0 < stringTension β := by
   sorry
 
@@ -132,28 +132,40 @@ end Z2
 noncomputable def z2Transfer (β : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![Real.exp β, Real.exp (-β); Real.exp (-β), Real.exp β]
 
-/-- `README.md`, `2.3`: `T_β |+⟩ = 2 cosh β |+⟩`. -/
+/-- `README.md`, `2.3`: `T_β` is symmetric. -/
+theorem z2Transfer_isHermitian (β : ℝ) : (z2Transfer β).IsHermitian := by
+  sorry
+
+/-- `README.md`, `2.3`: the eigenvalues of `T_β` are `2 cosh β` (at a leading index `i0`) and
+`2 sinh β`; for `β > 0` this is the setting of `connected_le_exp` with `l1 = 2 sinh β`. -/
+theorem z2Transfer_eigenvalues (β : ℝ) :
+    ∃ i0 : Fin 2, (z2Transfer_isHermitian β).eigenvalues i0 = 2 * Real.cosh β ∧
+      ∀ j, j ≠ i0 → (z2Transfer_isHermitian β).eigenvalues j = 2 * Real.sinh β := by
+  sorry
+
+/-- `README.md`, `2.3` (sanity check): `T_β |+⟩ = 2 cosh β |+⟩`. -/
 theorem z2Transfer_mulVec_plus (β : ℝ) :
     z2Transfer β *ᵥ ![1, 1] = (2 * Real.cosh β) • ![(1 : ℝ), 1] := by
   sorry
 
-/-- `README.md`, `2.3`: `T_β |−⟩ = 2 sinh β |−⟩`. -/
+/-- `README.md`, `2.3` (sanity check): `T_β |−⟩ = 2 sinh β |−⟩`. -/
 theorem z2Transfer_mulVec_minus (β : ℝ) :
     z2Transfer β *ᵥ ![1, -1] = (2 * Real.sinh β) • ![(1 : ℝ), -1] := by
   sorry
 
-/-- `README.md`, `2.3`: `⟨−|T_βⁿ|−⟩ / ⟨+|T_βⁿ|+⟩ = tanh(β)ⁿ`. -/
+/-- `README.md`, `2.3` (sanity check): `⟨−|T_βⁿ|−⟩ / ⟨+|T_βⁿ|+⟩ = tanh(β)ⁿ`. -/
 theorem z2Transfer_correlation (β : ℝ) (n : ℕ) :
     (![1, -1] ⬝ᵥ ((z2Transfer β ^ n) *ᵥ ![1, -1])) /
         (![1, 1] ⬝ᵥ ((z2Transfer β ^ n) *ᵥ ![1, 1])) = Real.tanh β ^ n := by
   sorry
 
-/-- `README.md`, `2.3`: the log-ratio of the two eigenvalues is the string tension. -/
+/-- `README.md`, `2.3` (sanity check): the log-ratio of the two eigenvalues is the string
+tension. -/
 theorem log_cosh_div_sinh_eq_stringTension {β : ℝ} (hβ : 0 < β) :
     Real.log ((2 * Real.cosh β) / (2 * Real.sinh β)) = stringTension β := by
   sorry
 
-/-- `README.md`, `2.3`: `T_β` is positive semidefinite for `β ≥ 0`. -/
+/-- `README.md`, `2.3` (sanity check): `T_β` is positive semidefinite for `β ≥ 0`. -/
 theorem z2Transfer_posSemidef {β : ℝ} (hβ : 0 ≤ β) : (z2Transfer β).PosSemidef := by
   sorry
 
