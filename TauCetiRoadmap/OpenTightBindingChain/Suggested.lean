@@ -47,17 +47,17 @@ noncomputable def variance {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ)
 noncomputable def modeOneState (d : ℕ) : EuclideanSpace ℝ (Fin d) :=
   (‖WithLp.toLp 2 (pathSinVec d 1)‖⁻¹ : ℝ) • WithLp.toLp 2 (pathSinVec d 1)
 
-/-- `README.md`, `1.1`: `openChainAdj N` is symmetric. -/
+/-- `README.md`, `1.1` (sanity check): `openChainAdj N` is symmetric. -/
 theorem openChainAdj_isHermitian (N : ℕ) : (openChainAdj N).IsHermitian := by
   let _ := Classical.decRel (SimpleGraph.pathGraph N).Adj
   exact (SimpleGraph.pathGraph N).isHermitian_adjMatrix ℝ
 
-/-- `README.md`, `1.1`: the open tight-binding Hamiltonian is symmetric. -/
+/-- `README.md`, `1.1` (sanity check): the open tight-binding Hamiltonian is symmetric. -/
 theorem openHamiltonian_isHermitian (t : ℝ) (N : ℕ) : (openHamiltonian t N).IsHermitian := by
   unfold openHamiltonian
   exact (openChainAdj_isHermitian N).smul (IsSelfAdjoint.all (-t))
 
-/-- `README.md`, `1.1`: the position observable is symmetric. -/
+/-- `README.md`, `1.1` (sanity check): the position observable is symmetric. -/
 theorem positionOp_isHermitian (a : ℝ) (N : ℕ) : (positionOp a N).IsHermitian := by
   unfold positionOp
   exact Matrix.isHermitian_diagonal _
@@ -69,9 +69,25 @@ theorem openHamiltonian_mulVec_pathSinVec (t : ℝ) (N j : ℕ) :
       (-2 * t * Real.cos (Real.pi * j / (N + 1))) • pathSinVec N j := by
   sorry
 
-/-- `README.md`, `1.3`: `2 cos (π / 5) = φ`. -/
+/-- `README.md`, `1.3` (sanity check): `2 cos (π / 5) = φ`. -/
 theorem two_mul_cos_pi_div_five_eq_goldenRatio :
     2 * Real.cos (Real.pi / 5) = Real.goldenRatio := by
+  sorry
+
+/-- `README.md`, `1.4`: for `1 ≤ N` the fundamental mode is a unit vector. -/
+theorem norm_modeOneState {N : ℕ} (hN : 1 ≤ N) : ‖modeOneState N‖ = 1 := by
+  sorry
+
+/-- `README.md`, `1.4`: the fundamental mode is an eigenvector of `openHamiltonian t N` with
+eigenvalue `-2 t cos (π / (N + 1))`. -/
+theorem openHamiltonian_mulVec_modeOneState (t : ℝ) {N : ℕ} (hN : 1 ≤ N) :
+    openHamiltonian t N *ᵥ (modeOneState N).ofLp =
+      (-2 * t * Real.cos (Real.pi / ((N : ℝ) + 1))) • (modeOneState N).ofLp := by
+  sorry
+
+/-- `README.md`, `1.4`: at `N = 2` the position variance of the fundamental mode is `a² / 4`. -/
+theorem variance_positionOp_modeOneState_two (a : ℝ) :
+    variance (positionOp a 2) (modeOneState 2) = a ^ 2 / 4 := by
   sorry
 
 /-! ## Layer 2: Maximal group velocity, step time, and the step-time convention -/
@@ -93,7 +109,7 @@ theorem tauStep_cancels_lattice_spacing (t a : ℝ) (N : ℕ) (ha : 0 < a) :
 theorem tauStep_pos (t : ℝ) (ht : t ≠ 0) (N : ℕ) (hN : 2 ≤ N) : 0 < tauStep t N := by
   sorry
 
-/-- `README.md`, `2.3`: the maximal group velocity at `N = 4` is `φ |a t|`. -/
+/-- `README.md`, `2.3` (sanity check): the maximal group velocity at `N = 4` is `φ |a t|`. -/
 theorem maxCurrent_four_eq (t a : ℝ) : maxCurrent t a 4 = Real.goldenRatio * |a * t| := by
   sorry
 
@@ -104,9 +120,16 @@ noncomputable def stepTimeEnergyCost (ħ τ : ℝ) : ℝ := ħ / (2 * τ)
 noncomputable def hoppingEnergyScale (ħ t : ℝ) (N : ℕ) : ℝ :=
   ħ * |t| * Real.cos (Real.pi / ((N : ℝ) + 1))
 
-/-- `README.md`, `2.4`: the step-time energy cost of `tauStep` is the hopping energy scale. -/
+/-- `README.md`, `2.4` (sanity check): the step-time energy cost of `tauStep` is the hopping
+energy scale. -/
 theorem hoppingEnergyScale_eq_stepTimeEnergyCost (ħ t : ℝ) (N : ℕ) :
     stepTimeEnergyCost ħ (tauStep t N) = hoppingEnergyScale ħ t N := by
+  sorry
+
+/-- `README.md`, `2.5`: the maximal group velocity is `|a t|` times the largest eigenvalue of
+the path `P_N`. -/
+theorem maxCurrent_eq_abs_mul_largestEigenvalue (t a : ℝ) (N : ℕ) [Nonempty (Fin N)] :
+    maxCurrent t a N = |a * t| * (SimpleGraph.pathGraph N).largestEigenvalue := by
   sorry
 
 /-! ## Layer 3: Travel time on the lattice: the step bound -/
