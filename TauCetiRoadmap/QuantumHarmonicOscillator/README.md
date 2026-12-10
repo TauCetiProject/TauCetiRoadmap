@@ -99,6 +99,8 @@ Let `m` be the least `k` with `aᵏ x = 0`; `m ≥ 1` because `x ≠ 0`. Then
 `0 = ‖aᵐ x‖² = (μ − (m − 1))‖aᵐ⁻¹ x‖²` with `aᵐ⁻¹ x ≠ 0`, so `μ = m − 1 =: n`, and `aⁿ x ≠ 0`,
 `aⁿ⁺¹ x = 0`.
 
+*Needs:* Mathlib inner product spaces and `Module.End`.
+
 **Checks.**
 
 - `μ = 0`: then `‖a x‖² = 0`, `n = 0`, `a⁰ x = x ≠ 0` and `a x = 0`.
@@ -109,8 +111,6 @@ Let `m` be the least `k` with `aᵏ x = 0`; `m ≥ 1` because `x ≠ 0`. Then
 - No finite-dimensional nonzero `V` satisfies the hypotheses (the trace of `ab − ba` is `0`, of the
   identity `dim V`); on the cutoff Fock space `ℂᴹ` with `a e_k = √k e_(k−1)` one has
   `ab − ba = 1 − M |M−1⟩⟨M−1|`, so the cutoff oscillator of QuantumFoundations §6.7 is excluded.
-
-*Needs:* Mathlib inner product spaces and `Module.End`.
 
 ### 1.2 Vacuum towers
 
@@ -134,6 +134,8 @@ commute. For the eigenspace: if `y ∈ ker a` then `N bⁿ y = b (a bⁿ y) = b(
 `x ≠ 0`, 1.1 gives `aⁿ x ≠ 0 = aⁿ⁺¹ x`, so `y := aⁿ x / n!` lies in `ker a`, and the falling
 factorial gives `bⁿ aⁿ x = n(n − 1)⋯1 · x = n! x`, so `x = bⁿ y`.
 
+*Needs:* 1.1.
+
 **Checks.**
 
 - On the Fock basis (`a e_m = √m e_(m−1)`, `b e_m = √(m+1) e_(m+1)`) one has
@@ -145,8 +147,6 @@ factorial gives `bⁿ aⁿ x = n(n − 1)⋯1 · x = n! x`, so `x = bⁿ y`.
   indeed no compactly supported function is an eigenvector of `N` (the eigenvectors in `L²` are the
   multiples of the `hₙ`).
 - `n = 0`: the eigenspace for `0` is `ker a`, since `⟪x, N x⟫ = ‖a x‖²`.
-
-*Needs:* 1.1.
 
 ### Examples
 
@@ -265,6 +265,13 @@ Route (following Dixmier, pp. 265–267, for the first two steps).
    closures of `P̄|X₀` and `Q̄|X₀` self-adjoint. `P̄` is a symmetric extension of the self-adjoint
    operator `closure(P̄|X₀)`, hence equal to it; so `P̄` is self-adjoint, and likewise `Q̄`.
 
+*Needs:* 1.2; UnboundedOperators §5.3 (`CommonInvariantDomain`, `nelson_essential_selfAdjoint`);
+VonNeumannAlgebras V10.ClosedOperators (self-adjointness of `T*T` and `TT*`, polar decomposition of
+a closed densely defined operator); Teschl, Theorem 8.6, pp. 214–215 (step 2); SelfAdjointSpectralTheory
+SA-E01, SA-E03, SA-E08, SA-E09, SA-E10, SA-E13 (spectral measure and projections, support on the
+spectrum, spectral restriction, gap resolvent, form bounds); Mathlib `LinearPMap.closure`,
+`LinearPMap.adjoint`, `IsSelfAdjoint`, `HilbertBasis`, `exists_hilbertBasis`.
+
 **Checks.**
 
 - The Schrödinger pair satisfies the hypotheses with `X` the Schwartz space: `−i d/dx` and `x` are
@@ -285,13 +292,6 @@ Route (following Dixmier, pp. 265–267, for the first two steps).
 - Bookkeeping of phases: Dixmier's basis `ε` satisfies `T ε_j = √(2j) ε_(j−1)`, hence
   `A ε_j = i√j ε_(j−1)`; the basis `(−i)ʲ ε_j` has the real coefficients above, because
   `(−i)ʲ · i = (−i)^(j−1)`.
-
-*Needs:* 1.2; UnboundedOperators §5.3 (`CommonInvariantDomain`, `nelson_essential_selfAdjoint`);
-VonNeumannAlgebras V10.ClosedOperators (self-adjointness of `T*T` and `TT*`, polar decomposition of
-a closed densely defined operator); Teschl, Theorem 8.6, pp. 214–215 (step 2); SelfAdjointSpectralTheory
-SA-E01, SA-E03, SA-E08, SA-E09, SA-E10, SA-E13 (spectral measure and projections, support on the
-spectrum, spectral restriction, gap resolvent, form bounds); Mathlib `LinearPMap.closure`,
-`LinearPMap.adjoint`, `IsSelfAdjoint`, `HilbertBasis`, `exists_hilbertBasis`.
 
 ### Examples
 
@@ -342,6 +342,14 @@ kernel is the point mass at `x`), and `P_t` is linear on `L²(γ)`. (v) Tau Ceti
 continuity of `P_t` gives `P_t g = Σ e^{−nt} bₙ Heₙ/√(n!)`, and applying the isometry `W` with (ii),
 `W(P_t g) = Σ e^{−nt} bₙ hₙ` with `bₙ = ⟪hₙ, W g⟫`.
 
+*Needs:* OrnsteinUhlenbeckSemigroup 1.1 (`ouKernel`, `ouSemigroup`), 1.2
+(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`), 2.4
+(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouSemigroup_hermiteProd`), 3.3
+(`eLpNorm_ouSemigroup_le`); Tau Ceti `TauCeti.gaussianHermiteHilbertBasis`,
+`TauCeti.hermiteFunctionLp`, `TauCeti.weightL2Isometry`; Mathlib
+`ProbabilityTheory.measurePreserving_eval_multivariateGaussian`,
+`ProbabilityTheory.multivariateGaussian_zero_one`.
+
 **Checks.**
 
 - `W(Heₙ/√(n!)) = hₙ` and `‖W Heₙ‖₂² = ‖Heₙ‖²_(L²(γ)) = n!`; a transform without the dilation by `√2` sends `He₂` to a multiple of
@@ -351,14 +359,6 @@ continuity of `P_t` gives `P_t g = Σ e^{−nt} bₙ Heₙ/√(n!)`, and applyin
   pointwise for `C²` functions.
 - `t ≥ 0` is needed: for `t = −1` the copied kernel is the point mass at `e·x`, and
   `P_(−1) He₂ (x) = e² x² − 1` while `e² He₂(x) = e² x² − e²`.
-
-*Needs:* OrnsteinUhlenbeckSemigroup 1.1 (`ouKernel`, `ouSemigroup`), 1.2
-(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`), 2.4
-(`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouSemigroup_hermiteProd`), 3.3
-(`eLpNorm_ouSemigroup_le`); Tau Ceti `TauCeti.gaussianHermiteHilbertBasis`,
-`TauCeti.hermiteFunctionLp`, `TauCeti.weightL2Isometry`; Mathlib
-`ProbabilityTheory.measurePreserving_eval_multivariateGaussian`,
-`ProbabilityTheory.multivariateGaussian_zero_one`.
 
 ### 3.2 Mehler's heat kernel and the partition function
 
@@ -395,6 +395,12 @@ with decreasing `|dₙ|` are `|dₙ|` (`lp.singularValue_diagonalCLM`); so
 `K_t(x, x) = ρ^{1/2}(π(1 − ρ²))^{−1/2} e^{−x²(1−ρ)/(1+ρ)}`, whose integral is `ρ^{1/2}/(1 − ρ)`, the
 same number.
 
+*Needs:* 3.1; OrnsteinUhlenbeckSemigroup 1.2 (`mehlerKernel`,
+`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`); Tau Ceti
+`TauCeti.hermiteHilbertBasis`, `lp.diagonalCLM`, `lp.singularValue_diagonalCLM`,
+`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`, `ContinuousLinearMap.nuclearENorm`;
+Mathlib `integral_withDensity_eq_integral_smul`, `integral_gaussian`.
+
 **Checks.**
 
 - The power series in `ρ` of `ρ^{−1/2} e^{(x²+y²)/2} K_t(x, y)` agrees with
@@ -407,12 +413,6 @@ same number.
 - `t = 0` is excluded: `T` is then the identity, which is not trace class
   (`ContinuousLinearMap.nuclearENorm_id_eq_top`), while `1/(2 sinh 0)` is `0` in Lean and
   `mehlerHeatKernel 0` is identically `0`.
-
-*Needs:* 3.1; OrnsteinUhlenbeckSemigroup 1.2 (`mehlerKernel`,
-`TauCetiRoadmap.OrnsteinUhlenbeckSemigroup.ouKernel_eq_withDensity`); Tau Ceti
-`TauCeti.hermiteHilbertBasis`, `lp.diagonalCLM`, `lp.singularValue_diagonalCLM`,
-`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`, `ContinuousLinearMap.nuclearENorm`;
-Mathlib `integral_withDensity_eq_integral_smul`, `integral_gaussian`.
 
 ### Examples
 
@@ -431,9 +431,9 @@ Hermite basis; 3.2 needs 3.1, OrnsteinUhlenbeckSemigroup 1.2 and Tau Ceti's trac
 This layer gives `e^{−itH}` as an integral operator on `(0, π)` and the exact rotation of position
 and momentum. It is meant for consumers working with the oscillator propagator (fractional Fourier
 transforms, the metaplectic action of rotations at the Archimedean place) and for coherent-state
-dynamics. It begins with the growth of the Schwartz seminorms of the Hermite functions and the
-convergence of Hermite expansions in Schwartz space, which 4.2 uses and which other consumers
-need on their own.
+dynamics. It begins with the convergence of Hermite expansions in Schwartz space, which rests on
+the polynomial growth of the Schwartz seminorms of the Hermite functions proved in Tau Ceti; 4.2
+uses both, and other consumers need the convergence on its own.
 
 ### 4.0 Hermite functions in Schwartz space
 
@@ -441,72 +441,62 @@ Here `hₙ` is `TauCeti.hermiteSchwartzMap n`, the `n`-th Hermite function as an
 Schwartz space `𝓢(ℝ, ℝ)`, and `p_{k,m}(f) = sup_x |x|ᵏ |f⁽ᵐ⁾(x)|` is Mathlib's
 `SchwartzMap.seminorm ℝ k m`.
 
-Prove `exists_seminorm_hermiteSchwartzMap_le`: for all natural numbers `k`, `m` there are a real
-`C ≥ 0` and a natural number `N` with `p_{k,m}(hₙ) ≤ C (1 + n)ᴺ` for every `n`.
-
-Prove `exists_hermiteSchwartzMap_le_of_continuous`: for every continuous seminorm `p` on
-`𝓢(ℝ, ℝ)` there are a real `C ≥ 0` and a natural number `N` with `p(hₙ) ≤ C (1 + n)ᴺ` for every
-`n`.
+The polynomial growth of the seminorms along the Hermite functions is in Tau Ceti, in
+`TauCeti/Analysis/SpecialFunctions/Hermite/Function/Schwartz/Seminorm.lean`, and is cited here,
+not restated: `TauCeti.exists_seminorm_hermiteSchwartzMap_le` says that for all natural numbers
+`k`, `m` there are a real `C ≥ 0` and a natural number `N` with `p_{k,m}(hₙ) ≤ C (1 + n)ᴺ` for
+every `n`, and `TauCeti.exists_hermiteSchwartzMap_le_of_continuous` says the same of every seminorm
+`p` on `𝓢(ℝ, ℝ)` that is continuous. The same file has the uniform bound
+`TauCeti.hermiteFunction_sq_le`, `hₙ(x)² ≤ 2(n + 1)` for every `x`.
 
 Prove `hasSum_hermiteSchwartzMap_expansion`: for every `f ∈ 𝓢(ℝ, ℝ)`, the series
-`Σₙ (∫ hₙ f) hₙ` converges to `f` in the topology of `𝓢(ℝ, ℝ)`, unconditionally.
+`Σₙ (∫ hₙ f) hₙ` converges to `f` in the topology of `𝓢(ℝ, ℝ)`, unconditionally. (Proved here.)
 
-(All three proved here. At the pins Tau Ceti has the first two, with the same names and
-statements, in `TauCeti/Analysis/SpecialFunctions/Hermite/Function/Schwartz/Seminorm.lean`,
-together with the uniform bound of step (a) as `TauCeti.hermiteFunction_sq_le`. They are still
-stated here; they are discharged by citation, and only the third remains.)
-
-Route. (a) `hₙ(x)² ≤ 2(n + 1)` for every `x`. The function `hₙ²` tends to `0` at `−∞` and has the
-integrable derivative `2hₙhₙ′`, so `hₙ(x)² = ∫_(−∞)^x 2hₙhₙ′ ≤ ∫ (hₙ² + hₙ′²) = ‖hₙ‖₂² + ‖hₙ′‖₂²`,
-by `2uv ≤ u² + v²`. Here `‖hₙ‖₂ = 1`, and `‖hₙ′‖₂² ≤ ‖hₙ′‖₂² + ‖x hₙ‖₂² = ⟪hₙ, (−d²/dx² + x²) hₙ⟫
-= 2n + 1` (integration by parts and `TauCeti.hermiteFunction_oscillator`). (b) Say that a
-continuous linear map `T` of `𝓢(ℝ, ℝ)` has degree `N` along `(hₙ)` if
-`sup_x |(T hₙ)(x)| ≤ C (1 + n)ᴺ` for some `C` and every `n`. By (a) the identity has degree `1`,
-with `C = √2`. If `T` has degree `N` with constant `C`, then `T ∘ x` and `T ∘ d/dx` have degree
-`N + 1`: by `TauCeti.mul_hermiteFunction` and `TauCeti.deriv_hermiteFunction`,
-`x hₙ = √(n/2) hₙ₋₁ + √((n+1)/2) hₙ₊₁` and `hₙ′ = √(n/2) hₙ₋₁ − √((n+1)/2) hₙ₊₁` (the first term
-absent for `n = 0`), both square roots are at most `1 + n`, and
-`C nᴺ + C (2 + n)ᴺ ≤ C (1 + 2ᴺ)(1 + n)ᴺ`. (c) The operator `f ↦ xᵏ f⁽ᵐ⁾` is the identity composed
-on the right with `x` (`k` times) and then with `d/dx` (`m` times), so it has degree `1 + k + m`,
-which is the first statement. (d) A continuous seminorm on `𝓢(ℝ, ℝ)` is at most a constant times
-a finite sum of the `p_{k,m}` (`Seminorm.bound_of_continuous` with `schwartz_withSeminorms`),
-which gives the second. (e) For the third, let `cₙ = ∫ hₙ f`. The operator
-`N = (−d²/dx² + x² − 1)/2` maps Schwartz space into itself, is symmetric there, and `N hₙ = n hₙ`,
+Route. Let `cₙ = ∫ hₙ f`. The operator `N = (−d²/dx² + x² − 1)/2` maps Schwartz space into
+itself, is symmetric there, and `N hₙ = n hₙ`,
 so `(n + 1)ʲ cₙ = ∫ hₙ (N + 1)ʲ f` and `|cₙ| ≤ ‖(N + 1)ʲ f‖₂ (n + 1)^(−j)` for every `j`; hence
 `Σₙ (1 + n)ʲ cₙ² < ∞` for every `j`. No completeness of Schwartz space is used: the remainder is
 bounded directly. Fix `k`, `m`, a finite set `F` of indices, and let `u = f − Σ_{n ∈ F} cₙ hₙ`, a
 Schwartz function with `∫ hₙ u = cₙ` for `n ∉ F` and `0` for `n ∈ F`. Let `T` be a word of length
 `ℓ` in `x` and `d/dx`, and `T*` the reversed word with the sign `(−1)^(number of d/dx)`, so that
-`∫ hⱼ T u = ∫ (T* hⱼ) u` by integration by parts. By the two relations of step (b), `T* hⱼ` is a
-sum of at most `2^ℓ` terms `a hᵢ` with `|i − j| ≤ ℓ` and `|a| ≤ (1 + j + ℓ)^ℓ`, so
+`∫ hⱼ T u = ∫ (T* hⱼ) u` by integration by parts. By the ladder relations
+`x hₙ = √(n/2) hₙ₋₁ + √((n+1)/2) hₙ₊₁` and `hₙ′ = √(n/2) hₙ₋₁ − √((n+1)/2) hₙ₊₁`
+(`TauCeti.mul_hermiteFunction`, `TauCeti.deriv_hermiteFunction`; the first term is absent for
+`n = 0`), whose square roots are at most `1 + n`, `T* hⱼ` is a sum of at most `2^ℓ` terms
+`a hᵢ` with `|i − j| ≤ ℓ` and `|a| ≤ (1 + j + ℓ)^ℓ`, so
 `|∫ hⱼ T u|² ≤ 4^ℓ (1 + j + ℓ)^(2ℓ) Σ_{|i − j| ≤ ℓ, i ∉ F} cᵢ²`. Summing over `j`, by Parseval's
 identity for the Hermite basis of `L²(ℝ)` (`TauCeti.hasSum_hermiteFunctionLp_expansion`), each
 `i` occurring for at most `2ℓ + 1` values of `j`, all at most `i + ℓ`,
 `‖T u‖₂² ≤ (2ℓ + 1) 4^ℓ Σ_{i ∉ F} (1 + i + 2ℓ)^(2ℓ) cᵢ²`. Now `v = xᵏ u⁽ᵐ⁾` is a Schwartz function,
-and as in step (a) `sup v² ≤ ‖v‖₂² + ‖v′‖₂²`, where `v = T₁ u` and `v′ = T₂ u` for words of
-lengths `k + m` and `k + m + 1`. So `p_{k,m}(u)²` is at most a constant, depending on `k` and `m`
-only, times `Σ_{i ∉ F} (1 + i)^(2(k + m + 1)) cᵢ²`, the sum over the complement of `F` of a
+and, as in the proof of `TauCeti.hermiteFunction_sq_le` (`v²` tends to `0` at `−∞`, so
+`v(x)² = ∫_(−∞)^x 2vv′`, and `2|vv′| ≤ v² + v′²`), `sup v² ≤ ‖v‖₂² + ‖v′‖₂²`, where `v = T₁ u`
+and `v′ = T₂ u` for words of lengths `k + m` and `k + m + 1`. So `p_{k,m}(u)²` is at most a
+constant, depending on `k` and `m` only, times `Σ_{i ∉ F} (1 + i)^(2(k + m + 1)) cᵢ²`, the sum
+over the complement of `F` of a
 summable family, which tends to `0` along the finite sets `F` (`tendsto_tsum_compl_atTop_zero`).
 As the `p_{k,m}` give the topology of `𝓢(ℝ, ℝ)` (`schwartz_withSeminorms`,
 `WithSeminorms.tendsto_nhds`), the partial sums over finite sets converge to `f`, which is the
-third statement.
+statement.
+
+*Needs:* Tau Ceti `TauCeti.hermiteSchwartzMap`, `TauCeti.exists_seminorm_hermiteSchwartzMap_le`,
+`TauCeti.exists_hermiteSchwartzMap_le_of_continuous`, `TauCeti.hermiteFunction_sq_le`,
+`TauCeti.mul_hermiteFunction`, `TauCeti.deriv_hermiteFunction`,
+`TauCeti.hermiteFunction_oscillator`, `TauCeti.hasSum_hermiteFunctionLp_expansion`; Mathlib
+`SchwartzMap.seminorm`, `schwartz_withSeminorms`, `WithSeminorms.tendsto_nhds`,
+`tendsto_tsum_compl_atTop_zero`.
 
 **Checks.**
+
+The first three Checks concern the cited growth bounds.
 
 - `n = 0`: `h₀(x)² = π^(−1/2) e^{−x²} ≤ π^(−1/2) < 2`, and
   `p_{1,0}(h₀) = π^(−1/4) e^{−1/2}`, attained at `x = ±1`.
 - Polynomial growth cannot be replaced by a bound uniform in `n`: `‖x hₙ‖₂² = n + ½` by the
   three-term relation, and `‖x hₙ‖₂ ≤ (π/2)^(1/2) (p_{1,0}(hₙ) + p_{3,0}(hₙ))`, so
   `p_{1,0}(hₙ) + p_{3,0}(hₙ) ≥ (2/π)^(1/2) (n + ½)^(1/2)`.
-- The bound of step (a) is not sharp (Cramér's inequality gives `|hₙ| ≤ π^(−1/4)`), and the route
-  does not need a sharp one.
-- In the third statement, `f = h₃` has `cₙ = 0` for `n ≠ 3` and `c₃ = 1`.
-
-*Needs:* Tau Ceti `TauCeti.hermiteSchwartzMap`, `TauCeti.mul_hermiteFunction`,
-`TauCeti.deriv_hermiteFunction`, `TauCeti.hermiteFunction_oscillator`,
-`TauCeti.hasSum_hermiteFunctionLp_expansion`; Mathlib `SchwartzMap.seminorm`,
-`Seminorm.bound_of_continuous`, `schwartz_withSeminorms`, `WithSeminorms.tendsto_nhds`,
-`tendsto_tsum_compl_atTop_zero`.
+- The bound `TauCeti.hermiteFunction_sq_le` is not sharp (Cramér's inequality gives
+  `|hₙ| ≤ π^(−1/4)`), and nothing here needs a sharp one.
+- In `hasSum_hermiteSchwartzMap_expansion`, `f = h₃` has `cₙ = 0` for `n ≠ 3` and `c₃ = 1`.
 
 ### 4.1 Mehler's kernel for the unitary group
 
@@ -538,6 +528,10 @@ pointwise convergence of the integrals; dominated convergence in `ℓ²` gives
 limits agree almost everywhere, and the pointwise limit, being measurable and equal a.e. to `U f`,
 is square integrable.
 
+*Needs:* Tau Ceti `TauCeti.hasSum_hermiteFunctionLp_expansion`, `TauCeti.hermiteHilbertBasis`;
+DLMF 18.18.28 for complex `z`; Mathlib dominated convergence. The second Check uses
+`TauCeti.fourier_twoPiHermiteFunctionLp` and `TauCeti.twoPiHermiteFunction_def`.
+
 **Checks.**
 
 - The exact Gaussian integrals `∫ K(t, x, y) hₙ(y) dy = e^{−it(n+½)} hₙ(x)` for `n ≤ 2` and
@@ -550,10 +544,6 @@ is square integrable.
 - `L¹` is needed for the pointwise integral: `|K(x, y)| = (2π sin t)^{−1/2}` does not decay in `y`,
   so for `f(y) = (1 + |y|)^{−1}`, which is in `L²` but not `L¹`, `y ↦ K(x, y) f(y)` is integrable at
   no `x`.
-
-*Needs:* Tau Ceti `TauCeti.hasSum_hermiteFunctionLp_expansion`, `TauCeti.hermiteHilbertBasis`;
-DLMF 18.18.28 for complex `z`; Mathlib dominated convergence. The second Check uses
-`TauCeti.fourier_twoPiHermiteFunctionLp` and `TauCeti.twoPiHermiteFunction_def`.
 
 ### 4.2 The exact Heisenberg evolution
 
@@ -580,18 +570,19 @@ differentiate the covariance on smooth vectors to pass from the Weyl operators t
 and convert the normalisations back. The statement here is that unbounded form for `Q = x`,
 `P = −i d/dx`, proved directly from the Hermite expansion.
 
-Route. Throughout, `hₙ` is taken in the complex Schwartz space `𝓢(ℝ, ℂ)` as the image of
-`TauCeti.hermiteSchwartzMap n ∈ 𝓢(ℝ, ℝ)` under `SchwartzMap.postcompCLM Complex.ofRealCLM`
-(composition with the inclusion `ℝ → ℂ`). Every Schwartz seminorm is unchanged by this map,
-because the inclusion is a real-linear isometry, so `‖(ofReal ∘ f)⁽ᵐ⁾(x)‖ = |f⁽ᵐ⁾(x)|`; and the
-class of the image in `L2` is `TauCeti.hermiteFunctionLp ℂ n`. (Tau Ceti's
+Route. Throughout, `hₙ` is taken in the complex Schwartz space `𝓢(ℝ, ℂ)` as Tau Ceti's
+`TauCeti.complexHermiteSchwartzMap n`, the image of `TauCeti.hermiteSchwartzMap n ∈ 𝓢(ℝ, ℝ)` under
+`SchwartzMap.postcompCLM Complex.ofRealCLM` (composition with the inclusion `ℝ → ℂ`). Its
+Schwartz seminorms are those of the real `hₙ` (`TauCeti.seminorm_complexHermiteSchwartzMap`), and
+its class in `L2` is `TauCeti.hermiteFunctionLp ℂ n` (`TauCeti.toLp_complexHermiteSchwartzMap`).
+(Tau Ceti's
 `TauCeti.twoPiHermiteSchwartzMap` is a complex Schwartz Hermite function with a different scaling
 and is not used.) (i) Coefficients of a Schwartz function decay rapidly.
 `N = (−d²/dx² + x² − 1)/2` maps Schwartz space into itself and is symmetric there, and
 `N hₙ = n hₙ` (`TauCeti.hermiteFunction_oscillator`), so `(n + 1)ᵏ cₙ = ⟪hₙ, (N + 1)ᵏ ψ⟫` and
 `|cₙ| ≤ ‖(N + 1)ᵏ ψ‖₂ (n + 1)^(−k)` for every `k`. (ii) Schwartz seminorms of `hₙ` grow
-polynomially: this is `exists_seminorm_hermiteSchwartzMap_le` (4.0), transferred to the complex
-`hₙ` by the equality of seminorms above. (iii) Hence, with `|cₙ|` decaying faster than every power,
+polynomially: this is `TauCeti.exists_seminorm_complexHermiteSchwartzMap_le`, the transfer of
+`TauCeti.exists_seminorm_hermiteSchwartzMap_le` (cited in 4.0) to the complex `hₙ`. (iii) Hence, with `|cₙ|` decaying faster than every power,
 `Σ e^{−it(n+½)} cₙ hₙ` converges
 absolutely in every Schwartz seminorm. Its sum `φ`, defined pointwise, is smooth with termwise
 derivatives (uniform convergence of every derivative series) and is a Schwartz function, and the
@@ -609,6 +600,16 @@ the analogous ones for `P`. The coefficients of `cos t · Qψ + sin t · Pψ` ar
 multiplying by `e^{−it(m+½)}` gives the same numbers, because `cos t − i sin t = e^{−it}` and
 `cos t + i sin t = e^{it}`. Two elements of `L2` with the same Hermite coefficients are equal.
 
+*Needs:* 4.0; Tau Ceti `TauCeti.hermiteFunction_oscillator`, `TauCeti.mul_hermiteFunction`,
+`TauCeti.deriv_hermiteFunction`, `TauCeti.hasSum_hermiteFunctionLp_expansion`,
+`TauCeti.hermiteSchwartzMap` (`hₙ` as a real Schwartz function),
+`TauCeti.exists_seminorm_hermiteSchwartzMap_le`, `TauCeti.complexHermiteSchwartzMap`,
+`TauCeti.seminorm_complexHermiteSchwartzMap`, `TauCeti.toLp_complexHermiteSchwartzMap`,
+`TauCeti.exists_seminorm_complexHermiteSchwartzMap_le`; Mathlib
+`SchwartzMap.postcompCLM` (with `Complex.ofRealCLM`, to pass to `𝓢(ℝ, ℂ)`),
+`SchwartzMap.smulLeftCLM`, `SchwartzMap.derivCLM`, `SchwartzMap.toLp`. The third Check uses
+`TauCeti.hermiteFunction_neg`.
+
 **Checks.**
 
 - `ψ = hₖ`, `k ≤ 2`: `x e^{−it(k+½)} hₖ` and `U(cos t · x hₖ − i sin t · hₖ′)` agree, and so do the
@@ -620,13 +621,6 @@ multiplying by `e^{−it(m+½)}` gives the same numbers, because `cos t − i si
 - `t = π`: `U f(x) = −i f(−x)` (from `e^{−iπ(n+½)} = −i(−1)ⁿ` and `TauCeti.hermiteFunction_neg`),
   and the rotation reads `U*QU = −Q`, `U*PU = −P`.
 
-*Needs:* 4.0; Tau Ceti `TauCeti.hermiteFunction_oscillator`, `TauCeti.mul_hermiteFunction`,
-`TauCeti.deriv_hermiteFunction`, `TauCeti.hasSum_hermiteFunctionLp_expansion`,
-`TauCeti.hermiteSchwartzMap` (`hₙ` as a real Schwartz function); Mathlib
-`SchwartzMap.postcompCLM` (with `Complex.ofRealCLM`, to pass to `𝓢(ℝ, ℂ)`),
-`SchwartzMap.smulLeftCLM`, `SchwartzMap.derivCLM`, `SchwartzMap.toLp`. The third Check uses
-`TauCeti.hermiteFunction_neg`.
-
 ### Examples
 
 - Parity and its square: `e^{−iπH} f(x) = −i f(−x)` and `e^{−2πiH} = −1`, from
@@ -637,8 +631,8 @@ multiplying by `e^{−it(m+½)}` gives the same numbers, because `cos t − i si
 
 ### Dependencies
 
-4.0 and 4.1 need Tau Ceti's Hermite basis and ladder identities only; 4.2 needs 4.0; none of them
-needs Layers 1–3.
+4.0 and 4.1 need Tau Ceti's Hermite basis, its ladder identities and (4.0) its seminorm bounds
+for the Hermite functions only; 4.2 needs 4.0; none of them needs Layers 1–3.
 
 ## Scope and ownership
 
@@ -647,9 +641,8 @@ Rellich–Dixmier theorem in Hilbert-basis form (Layer 2), the equivalence of th
 Ornstein–Uhlenbeck semigroup with `e^{−t(H − ½)}` under the ground-state transform, Mehler's heat
 kernel with the trace norm and diagonal integral of `e^{−tH}` (Layer 3), Mehler's kernel of
 `e^{−itH}` on `(0, π)`, the exact rotation of position and momentum on Schwartz space, and the
-polynomial growth of the Schwartz seminorms of the Hermite functions with the convergence of
-Hermite expansions in Schwartz space (Layer 4). None of these is stated by a roadmap on main or by
-a pinned library, except the polynomial growth of 4.0, which the pinned Tau Ceti has (see 4.0).
+convergence of Hermite expansions in Schwartz space (Layer 4). None of these is stated by a
+roadmap on main or by a pinned library.
 The metaplectic operator of a rotation, covariant with the Weyl operators, belongs to
 MetaplecticAutomorphicForms (§§1.3, 2.4c),
 and ThetaKernelsForUnitaryDualPairs §3.45(ii) gives its action in the Fock model; 4.2 states how
@@ -662,6 +655,8 @@ Already in the library or on main, and used rather than restated:
   on real Schwartz space with the commutation relation, `H hₙ = (n + ½) hₙ`, and the Fourier
   eigenrelation; the Gaussian Hermite basis of `L²(γ)`; trace-class operators through the nuclear
   gauge.
+- Tau Ceti: the polynomial growth of the Schwartz seminorms of the Hermite functions, in
+  `𝓢(ℝ, ℝ)` and in `𝓢(ℝ, ℂ)`, and the uniform bound `hₙ(x)² ≤ 2(n + 1)` (cited in 4.0 and 4.2).
 - QuantumFoundations §9.2: the closures of the ladder operators with their domains, the closed
   oscillator `2N + 1`, its pure point spectrum, resolvent and functional calculus, and Nelson's
   theorem for `Q`, `P`; §4.2 the uncertainty relations and their Gaussian minimisers; §6.4 Fock
@@ -679,7 +674,8 @@ Already in the library or on main, and used rather than restated:
 
 Not treated here: the Segal–Bargmann transform and coherent states, which
 SpecialFunctionsAffineHeisenbergGroups (§3.4) and ThetaKernelsForUnitaryDualPairs (§3.45) treat,
-and which the roadmap SegalBargmannSpaceAndCoherentStates develops from the ladder theorem here;
+and which the roadmap SegalBargmannSpaceAndCoherentStates develops, with the ladder theorem here
+instantiated on the Fock space as an Example;
 Cramér's inequality `|hₙ(x)| ≤ π^{−1/4}` (DLMF 18.14.9); Plancherel–Rotach asymptotics and the classical (arcsine) limit of `|hₙ|²`;
 multidimensional and anisotropic oscillators; anharmonic perturbations; the metaplectic
 representation.
@@ -701,8 +697,8 @@ and an occupation basis. Nothing here is taken from it.
   `integral_gaussian`.
 - `SchwartzMap.smulLeftCLM` (multiplication by a function of temperate growth),
   `SchwartzMap.derivCLM`, `SchwartzMap.toLp`; `MemLp`, `eLpNorm`, `Lp`.
-- `SchwartzMap.seminorm`, `schwartz_withSeminorms`, `Seminorm.bound_of_continuous` (4.0),
-  `SchwartzMap.postcompCLM`, `Complex.ofRealCLM` (4.2).
+- `SchwartzMap.seminorm`, `schwartz_withSeminorms`, `WithSeminorms.tendsto_nhds`,
+  `tendsto_tsum_compl_atTop_zero` (4.0), `SchwartzMap.postcompCLM`, `Complex.ofRealCLM` (4.2).
 
 ### From Tau Ceti
 
@@ -714,6 +710,12 @@ and an occupation basis. Nothing here is taken from it.
   `TauCeti.hermiteFunction_neg` (`.../Function/Basic.lean`), `TauCeti.hermiteAnnihilationCLM`,
   `TauCeti.hermiteCreationCLM`, `TauCeti.hermiteOscillatorCLM` (`.../Function/Operator.lean`),
   `TauCeti.hermiteSchwartzMap` (`.../Function/Schwartz/Basic.lean`).
+- `TauCeti.exists_seminorm_hermiteSchwartzMap_le`,
+  `TauCeti.exists_hermiteSchwartzMap_le_of_continuous`, `TauCeti.hermiteFunction_sq_le`
+  (`.../Function/Schwartz/Seminorm.lean`), cited in 4.0; `TauCeti.complexHermiteSchwartzMap`,
+  `TauCeti.seminorm_complexHermiteSchwartzMap`, `TauCeti.toLp_complexHermiteSchwartzMap`,
+  `TauCeti.exists_seminorm_complexHermiteSchwartzMap_le` (`.../Function/Schwartz/Complex.lean`),
+  used in 4.2.
 - `TauCeti.twoPiHermiteFunction_def` (`.../Function/Fourier/Basic.lean`),
   `TauCeti.fourier_twoPiHermiteFunctionLp` (`.../Function/Fourier/HilbertBasis.lean`).
 - `TauCeti.gaussianHermiteHilbertBasis` (`Probability/Distributions/Gaussian/Hermite/Basis.lean`),

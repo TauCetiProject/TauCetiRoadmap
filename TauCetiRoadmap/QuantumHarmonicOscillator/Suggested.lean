@@ -9,7 +9,9 @@ import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions they need; every definition has a real body. Every headline theorem of the README is
-statable at the pins and is stated here.
+statable at the pins and is stated here, except the first two statements of README 4.0, which are
+Tau Ceti's `TauCeti.exists_seminorm_hermiteSchwartzMap_le` and
+`TauCeti.exists_hermiteSchwartzMap_le_of_continuous` and are cited there.
 
 The Hamiltonian is `H = ½(P² + Q²) = N + ½`, with `Q = x` and `P = -i d/dx`, so that
 `PQ - QP = -i`. The Hermite functions are Tau Ceti's `TauCeti.hermiteFunction`, and
@@ -216,22 +218,6 @@ theorem heat_eq_mehlerHeatKernel {t : ℝ} (ht : 0 < t) (T : L2 →L[ℂ] L2)
   sorry
 
 /-! ## Layer 4: the unitary group -/
-
-/-- 4.0 Polynomial growth of the Schwartz seminorms of the Hermite functions: for each seminorm
-`p_{k,m}(f) = sup_x |x|ᵏ |f⁽ᵐ⁾(x)|` there are `C ≥ 0` and `N` with `p_{k,m}(hₙ) ≤ C (1 + n)ᴺ` for
-every `n`. -/
-theorem exists_seminorm_hermiteSchwartzMap_le (k m : ℕ) :
-    ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ n : ℕ, SchwartzMap.seminorm ℝ k m (TauCeti.hermiteSchwartzMap n) ≤ C * (1 + n) ^ N := by
-  sorry
-
-/-- 4.0 Polynomial growth of every continuous seminorm of real Schwartz space along the Hermite
-functions. -/
-theorem exists_hermiteSchwartzMap_le_of_continuous (p : Seminorm ℝ (SchwartzMap ℝ ℝ))
-    (hp : Continuous p) :
-    ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
-      ∀ n : ℕ, p (TauCeti.hermiteSchwartzMap n) ≤ C * (1 + n) ^ N := by
-  sorry
 
 /-- 4.0 The Hermite expansion of a real Schwartz function converges to it in the topology of
 Schwartz space: `f = Σₙ (∫ hₙ f) hₙ`. -/
