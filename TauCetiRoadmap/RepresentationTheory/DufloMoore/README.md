@@ -148,5 +148,3 @@ the polar partial isometry with initial space the closure of the range of the mo
 - M. Duflo and C. C. Moore, [*On the regular representation of a nonunimodular locally
   compact group*](https://doi.org/10.1016/0022-1236(76)90079-3), J. Funct. Anal. 21
   (1976), 209–243.
-- [Reference Lean formalization](https://github.com/SimonHalvdansson/Tau-Ceti-QHA/tree/48784ef4798b09e9e8b62feb527da5bd8449643d/QHA/DufloMoore)
-  of the one-coefficient criterion, mixed orthogonality, and covariance for the operator and its inverse.
