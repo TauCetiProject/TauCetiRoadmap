@@ -82,7 +82,8 @@ ordered rulers with finite `Finset.IsSidon` sets of integers. Prove
 `leastRulerDiameter_spec`: rulers exist in every finite size and the least diameter is attained.
 Prove `leastRulerDiameter_le` for every normalized ruler, and
 `card_distance_image_of_isGolomb`: an `n`-gap ruler has exactly `choose (n+1) 2` positive
-distances. Also prove `isGolomb_translate`: integer translation preserves Golombness and diameter.
+distances. Also prove `isGolomb_translate`: integer translation of a Golomb ruler preserves
+Golombness and diameter, so the hypothesis `IsGolomb x` is part of the target.
 
 For every `N > 0` and `n`, prove `sidonNumber_leastRulerDiameter_bridge`:
 `n + 1 ≤ TauCeti.sidonNumber N ↔ leastRulerDiameter n ≤ N − 1`. The direction from a ruler to a
@@ -107,8 +108,9 @@ than copying its Apache-2.0 code.
 - The equivalence at `N = 7` distinguishes sites from diameter: a three-gap, four-mark ruler has
   diameter 6 and occupies 7 sites. PR #7203 leaves the exact 29-mark value open; no 29-mark value
   is assigned here.
-- Sorting `{0,2,3}` is not a Golomb ruler because distance 1 occurs twice, although the set is
-  normalized and has the right number of marks.
+- Sorting `{0,1,2}` is not a Golomb ruler because distance 1 occurs twice, although the set is
+  normalized and has the right number of marks. By contrast `{0,2,3}` is a two-gap Golomb ruler of
+  diameter 3, with distinct positive differences `2,3,1`.
 
 ### 1.2 Windows, starts, and the two occupancy moments
 

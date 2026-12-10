@@ -96,8 +96,8 @@ theorem sidonNumber_leastRulerDiameter_bridge {N k : ℕ} (hN : 0 < N) :
     k + 1 ≤ TauCeti.sidonNumber N ↔ leastRulerDiameter k ≤ N - 1 := by
   sorry
 
-/-- Target 1.1.7: translation preserves ordered Golombness and diameter. -/
-theorem isGolomb_translate {k : ℕ} (x : OrderedRuler k) (a : ℤ) :
+/-- Target 1.1.7: translation of a Golomb ruler preserves Golombness and diameter. -/
+theorem isGolomb_translate {k : ℕ} (x : OrderedRuler k) (a : ℤ) (hx : IsGolomb x) :
     IsGolomb ⟨fun i => x.mark i + a, x.strictMono.add_const a⟩ ∧ x.diameter =
       (⟨fun i => x.mark i + a, x.strictMono.add_const a⟩ : OrderedRuler k).diameter := by
   sorry
@@ -680,9 +680,10 @@ theorem largestGap_gt_of_signedScore_violation {q a b G p : ℕ}
     (hviol : (b : ℤ) * (q ^ 2 + q + 1) > signedScoreCeiling a b G (q + 1) p) : False := by
   sorry
 
-/-- Target 3.2.7: the coefficient is literally `295507/2177280`, with its score fixed. -/
+/-- Target 3.2.7: the coefficient is `295507/2177280` and its two closed forms agree. -/
 theorem binaryC2_exact : binaryC2 = (295507 : ℚ) / 2177280 ∧
-    chainScore 11 27 52456 52456 = 27 * 52456 - 11 * 52456 := by
+    binaryRoot = 2 / ((11 : ℝ) / 27 +
+      Real.sqrt (((11 : ℝ) / 27) ^ 2 + 4 * (binaryC2 : ℝ))) := by
   sorry
 
 /-- Target 3.2.8: the exact binary certificate gives `G≥52457` for every planar set at `q=32768`. -/
@@ -730,8 +731,8 @@ theorem characteristicFiveC5_and_q625_floor :
         977 ≤ largestGap D := by
   sorry
 
-/-- Target 3.3.7: the joint coefficient is exactly `C₂-1/1296`. -/
-theorem jointSixC_exact : jointSixC = (295507 : ℚ) / 2177280 - 1 / 1296 := by
+/-- Target 3.3.7: the joint coefficient in lowest terms, `C₂ - 1/1296 = 293827/2177280`. -/
+theorem jointSixC_exact : jointSixC = (293827 : ℚ) / 2177280 := by
   sorry
 
 /-- Target 3.3.8: the joint floor is uniform over all planar orders divisible by six. -/
