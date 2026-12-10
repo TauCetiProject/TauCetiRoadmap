@@ -331,9 +331,9 @@ on `S = Spec K[ε]` an infinitesimal translation of `E_S` is a morphism differen
 `AbelianScheme.isMonHom_of_zero_preserving`, (2) as
 `AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`.
 (2) is registered as the canonical commutativity instance for abelian schemes: statements about an abelian scheme `A`, including
-base change of `A` and of its endomorphism ring, derive commutativity from this instance rather than take
-`[IsCommMonObj A.toOver]` as an explicit hypothesis. Examples are the base-change declarations
-`isCommMonObj_baseChange`, `commGrpMk_baseChange_toOver`, `endBaseChange` and
+base change of `A` and of its endomorphism ring, take commutativity as the instance argument
+`[IsCommMonObj A.toOver]`, which this instance discharges, rather than as an explicit hypothesis. Examples are
+the base-change instance that makes `A_T` commutative when `A` is, `commGrpMk_baseChange_toOver`, `endBaseChange` and
 `endBaseChange_apply_asHom_hom_hom_hom`, all in the namespace `TauCeti.AlgebraicGeometry.AbelianScheme`, in
 [`TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean` at Tau Ceti commit 0c703d5](https://github.com/TauCetiProject/TauCeti/blob/0c703d54281890e99b303ac2f25914c965a19b0a/TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean).
 *Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
