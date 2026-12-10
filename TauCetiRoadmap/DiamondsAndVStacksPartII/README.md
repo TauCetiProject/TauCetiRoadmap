@@ -70,7 +70,7 @@ For example, for the normalization t ↦ (t², t³) of the cuspidal cubic over K
 
 Applications include DiamondsAndVStacks D6.9, the rigid seminormalization comparison: the finite universal homeomorphism X^sn → X satisfies the residue-field hypothesis of D7.3.
 
-*Needs:* AdicSpacesPartII R0, AdicSpacesPartII R1.7, AdicSpacesPartII R0.13 (gap:finite-residue-and-integral-stalks).
+*Needs:* AdicSpacesPartII R0, AdicSpacesPartII R1.7, AdicSpacesPartII R0.13, AdicSpacesPartII R0.22.
 
 (SW20, Lecture 10, §10.2, paragraph before Proposition 10.2.1, p. 77.)
 
@@ -84,7 +84,7 @@ p is topologically nilpotent on X and X', since both lie over Spa(ℚ_p, ℤ_p).
 
 For example, for the identity of X the comparison is the identity of O⁺_X/p^n. For X' = Spa(ℚ_p, ℤ_p) and X = Spa(ℚ_p(√p), ℤ_p[√p]) the map is a homeomorphism of one-point spaces, the residue fields differ, and ℤ_p/p → ℤ_p[√p]/p is not an isomorphism: the hypothesis is needed.
 
-*Needs:* AdicSpacesPartII R0, Mathlib `Valuation`, AdicSpacesPartII R0.18 (gap:analytic-integral-stalks-mod-p).
+*Needs:* AdicSpacesPartII R0, Mathlib `Valuation`, AdicSpacesPartII R0.21.
 
 (SW20, Lecture 10, §10.2, Lemma 10.2.2 and proof, p. 77.)
 
@@ -272,7 +272,7 @@ For the cuspidal cubic, t ↦ (t²,t³) has residue extension degree one and giv
 
 ### Dependencies
 
-AdicSpacesPartII R0.13, R1.7; ArcTopologyAndDescent §§1.5–1.7, 3.10, 7.8; PrismaticCohomology §2.0; SchemeKTheoryOperations §4.10; DiamondsAndVStacks D0–D6; PerfectoidSpaces P2; SchemeAndStackFoundations §§0.23–0.24.
+AdicSpacesPartII R0.13, R0.21, R0.22, R1.7; ArcTopologyAndDescent §§1.5–1.7, 3.10, 7.8; PrismaticCohomology §2.0; SchemeKTheoryOperations §4.10; DiamondsAndVStacks D0–D6; PerfectoidSpaces P2; SchemeAndStackFoundations §§0.23–0.24.
 
 ## Layer D8: Scheme-theoretic v-sheaves and the reduction functor
 
@@ -1703,6 +1703,26 @@ Applications include AGLR §§4–7: normality of local models; Gleason footnote
 
 (AGLR, §2.3, Proposition 2.39 and proof, pp. 18–19.)
 
+### D11.21 Connected tubes descend along surjections with connected reduction fibres
+
+**Theorem.** Let (F, D) and (G, E) be rich smelted kimberlites and f : (F, D) → (G, E) a map of smelted kimberlites (a morphism F → G carrying D into E) such that |D| → |E| is surjective, every point of |F^red| specializes to a closed point, and for every closed point y of |G^red| the fibre `Z_y` = `(f^red)^(-1)`(y) is a connected constructible closed subset of |F^red|. If (F, D) is topologically normal (D11.12), so is (G, E).
+
+In particular, let f : X → Y be a morphism of π-adic kimberlites over Spd O with |X| → |Y| surjective, such that (X, X_η) and (Y, Y_η) are rich, X^red and Y^red are perfect k-schemes perfectly of finite type, and the fibre of f^red over every closed point of Y^red is connected, as it is when f^red has geometrically connected fibres. If the tube of X at every closed point of X^red is connected, so is the tube of Y at every closed point of Y^red. When k is algebraically closed, these closed points are the geometric points of the reductions.
+
+O is a complete discrete valuation ring, flat over ℤ_p, with uniformizer π, fraction field L, perfect residue field k; X_η = X `×_(Spd O)` Spd L. In the π-adic case X_η is the preimage of Y_η, so |X_η| → |Y_η| is surjective, and the reductions have noetherian Jacobson underlying spaces, so their closed subsets are constructible and every point specializes to a closed point.
+
+*Proof sketch.* Fix a closed point y of |G^red| and put Z = `Z_y`. Base change of formal neighbourhoods (D9.8) gives F ×_G `Ĝ_(/y)` = `F̂_(/Z)`, so the preimage of `E^⊚_(/y)` in D is `D^⊚_(/Z)` (D11.5), and by surjectivity of |D| → |E| the map f carries |`D^⊚_(/Z)`| onto |`E^⊚_(/y)`|. The pair (`F̂_(/Z)`, `D^⊚_(/Z)`) is a rich smelted kimberlite with reduction Z (D11.5, D11.11, D9.8). Its closed points are the closed points of |F^red| lying in Z, every point of Z specializes to one of them, and its tube at such a point x is `D^⊚_(/x)`, because the formal neighbourhood of x in `F̂_(/Z)` is `F̂_(/x)`; so it is topologically normal. D11.14 makes π₀(|`D^⊚_(/Z)`|) → π₀(Z) bijective. Z is connected, hence so is `D^⊚_(/Z)`, and so is its continuous image `E^⊚_(/y)`.
+
+*Needs:* D9.8, D11.5, D11.11, D11.12, D11.14, D11.16, Mathlib `IsConnected.image`.
+
+**Checks.**
+
+- For the identity of (F, D) the theorem returns its hypothesis. For Spd(ℤ_p⟨T⟩) → Spd ℤ_p, with reduction fibre the line over the closed point, the closed-disc tubes of D11.12 give the single tube Spd ℚ_p of Spd ℤ_p, which is connected.
+- Connected fibres cannot be dropped. For 𝔛 = Spf ℤ_p⟨x, y⟩/(x(x − p)) and 𝔛′ the disjoint union of its two components x = 0 and x = p, each Spf ℤ_p⟨y⟩, the map 𝔛′^♢ → 𝔛^♢ is surjective and (𝔛′^♢, 𝔛′^♢_η) is topologically normal (D11.15), but the reduction fibre over each closed point of the line has two points, and 𝔛^♢ is not topologically normal (D11.12).
+- Surjectivity cannot be dropped: the component x = 0 alone maps to the same 𝔛^♢ with one-point reduction fibres and connected tubes, but misses the other disc of the generic fibre, and 𝔛^♢ is not topologically normal.
+
+(GLE, Lemma 5.26, p. 45.)
+
 ### Examples
 
 Spd O is flat with specialization 1 → 1; a nonzero perfect discrete k-algebra gives an empty generic fibre and a nonempty reduction, so it is not flat. For a nontrivial unramified L/ℚ_p, A = ℤ_p+pO_L has normalization O_L, one special point and one connected generic tube, but A ≠ O_L. Over algebraically closed residue field that separable residue extension cannot occur (AGLR Propositions 2.35, 2.39; the negative control in D11.20).
@@ -1713,7 +1733,7 @@ D7–D10, D11a–D11b; SchemeAndStackFoundations §§0.21, 0.23, 0.25 and §0.26
 
 ## Downstream consumers
 
-GeometricSatakeAndFusionPartII applies D10 and D11 to integral local models. Its §0.4 uses the v-closure of D10.9; §§0.5, 3.2, 6.5 and 6.6 use D10.12's proper-scheme recovery theorem; §§3.1 and 7.7 use D10.15; §3.5 uses the kimberlite structure of D11.11, D11.17 and D11.19; §3.6 uses D10.13 and D11.18; §6.4 uses D10.14's flat-closure theorem; §§7.1 and 7.5 use the tubes of D11.5 and the tube theory of D11; and §7.6 uses the normality criterion D11.20. HeckeStacksAndLocalShtukas HS2.16 states a specialization criterion for open components of shtuka moduli that assumes an identification of finite-level components with the components of the special fibre; D11.14's component bijection for topologically normal rich smelted kimberlites whose reduction has closed specializations (as perfectly finite-type reductions do) is a theorem of that kind, as in GLX Theorem 3.9. The general theory here supplies these applications without assuming their local-model or shtuka comparison theorems.
+GeometricSatakeAndFusionPartII applies D10 and D11 to integral local models. Its §0.4 uses the v-closure of D10.9; §§0.5, 3.2, 6.5 and 6.6 use D10.12's proper-scheme recovery theorem; §§3.1 and 7.7 use D10.15; §3.5 uses the kimberlite structure of D11.11, D11.17 and D11.19; §3.6 uses D10.13 and D11.18; §6.4 uses D10.14's flat-closure theorem; §§7.1 and 7.5 use the tubes of D11.5 and the tube theory of D11; and §7.6 uses the normality criterion D11.20. HeckeStacksAndLocalShtukas HS2.16 states a specialization criterion for open components of shtuka moduli that assumes an identification of finite-level components with the components of the special fibre; D11.14's component bijection for topologically normal rich smelted kimberlites whose reduction has closed specializations (as perfectly finite-type reductions do) is a theorem of that kind, as in GLX Theorem 3.9. The general theory here supplies these applications without assuming their local-model or shtuka comparison theorems. GeometricSatakeAndFusionPartII §7.5 also uses D11.21 to transfer connected tubes along the surjective Iwahori-to-parahoric map of local models.
 
 ## Worked examples
 
@@ -1783,11 +1803,11 @@ What SchemeAndStackFoundations must provide (gap:absolute-weak-normality-formal)
 
 R0.6, R0.7, R0.13 supplies adic and finite maps and fibre products; R0.9 supplies K-affinoid Jacobson theory; RigidAnalyticGeometry §8.2 (*classical-points-constructible-density*, imported by R1.7) supplies patch density of the classical points Max A in Spa(A, A°) for a K-affinoid algebra A, used for the cJ property of D11.8; R0.19.1–R0.19.4 supplies patch topology, proconstructible closure and quotient criteria. R1.2, “Huber's fibre product of a scheme and an adic space”, supplies relative analytification over Spa(O,O), by its noetherian-ring-of-definition case, with gluing and universal property; R1.3–R1.4 supplies field-base analytification and compatibilities; R1.7 supplies the rigid–adic comparison. R0.1, *huber-standing-class*, supplies that a complete noetherian ring with the I-adic topology of a finitely generated ideal I is in Huber's standing class, with itself as ring of definition, and that the class is stable under rational localization; R0.16, *open-embedding-etale*, supplies that an open embedding of locally Huber-standard adic spaces is étale; R0.17, *etale-ring-flatness*, supplies flatness of O_Y(Y) → O_X(X) for an étale morphism X → Y of affinoid adic spaces whose target ring is complete Hausdorff and in Huber's standing class. D10.7 combines these three: for B topologically of finite type over O_E, the embedding of a rational chart {|πⁿ| ≤ |t| ≠ 0} into Spa(B[[t]]) is étale, so the rational localization B[[t]] → O(chart) is flat. The finite-morphism criterion is combined with completed residue fields from PerfectoidSpaces and AdicSpaces.
 
-What AdicSpacesPartII must provide (gap:finite-residue-and-integral-stalks): In R0.13, for a finite morphism of analytic adic spaces locally of finite type over a complete nonarchimedean field K, with no residue-characteristic restriction, prove finiteness of completed residue extensions and identify the source valuation subring with the localization of the target valuation subring’s integral closure at the prime selected by the source point; for a unique prolongation this is the integral closure itself.
+R0.22 supplies, for a finite morphism of analytic adic spaces locally of finite type over a complete nonarchimedean field K, with no residue-characteristic restriction, finiteness of completed residue extensions and the identification of the source valuation subring with the localization of the target valuation subring’s integral closure at the prime selected by the source point; for a unique prolongation this is the integral closure itself.
 
 What AdicSpacesPartII must provide (gap:completed-residue-fields-general-universal-homeomorphisms): In R0.18, for arbitrary analytic pre-adic spaces over Spa(ℚ_p,ℤ_p), prove that a universal homeomorphism identifies completed residue fields and their chosen valuation subrings; for every proper extension of complete valued fields K ⊂ L of characteristic zero, its separation input must produce a complete algebraically closed valued extension C/K for which Spa(L,L⁺) ×_(Spa(K,K⁺)) Spa(C,C⁺) has at least two points, with compatible extending valuation subrings, without assuming L/K finite.
 
-What AdicSpacesPartII must provide (gap:analytic-integral-stalks-mod-p): In R0.18, for any analytic pre-adic space X over Spa(ℚ_p,ℤ_p), any point x and integer n ≥ 1, identify the integral stalk O⁺_(X,x)/pⁿ with K(x)⁺/pⁿ naturally in X, using the chosen valuation subring; no finite-type or finite-map assumption is imposed.
+R0.21 supplies, for any analytic pre-adic space X over Spa(ℚ_p,ℤ_p), any point x and integer n ≥ 1, the identification of the integral stalk O⁺_(X,x)/pⁿ with K(x)⁺/pⁿ naturally in X, using the chosen valuation subring, with no finite-type or finite-map assumption.
 
 What AdicSpacesPartII must provide (gap:pseudorigid-jacobson-flatness): In R0.9 / R0.18, for a complete Tate O-algebra A admitting a noetherian ring of definition formally of finite type over the complete DVR O, prove that A is Jacobson–Tate and admits an excellent ring of definition, with maximal-support rank-one valuations dense and rational localizations again pseudoaffinoid (LOU17 Definition 4.1, Lemma 4.2 and Propositions 3.3, 4.6).
 
@@ -1795,7 +1815,7 @@ What AdicSpacesPartII must provide (gap:pseudorigid-jacobson-flatness): In R0.9 
 
 F0.2–F0.5 supplies formal spectra, formal schemes of finite ideal type, adic morphisms and formal completions; in F0.3, `FormalScheme` has no noetherian hypothesis, and `FormalScheme.IsLocallyNoetherian` is a separate predicate. F0.6 supplies coherent formal modules and the formal-functions adapter of SchemeAndStackFoundations §4.9; F0.7–F0.8 supplies the adapters of SchemeAndStackFoundations §4.10 for existence and morphisms between given proper algebraic schemes and their completions. R2.2–R2.4 supplies admissible formal schemes, the locally noetherian formal-scheme comparison, the relative generic-fibre functor, classical specialization and tubes. R2.9 supplies `FormalScheme.FSC` (FS_O for C = O_E) and its rigid generic fibre `rigOfFSC`, with its power-series open-disc example, plus étale formal-scheme lifting and site invariance. D10.2 uses these universal properties to identify the relative Huber generic fibre on all of FS_O. No algebraization of an arbitrary proper formal scheme is consumed.
 
-What AdicSpacesPartIII must provide (gap:finite-ideal-formal-schemes): Using F0.3's `FormalScheme`, for formal schemes over ℤ_p locally represented by complete separated I-adic rings A with finitely generated I containing p, without noetherian hypotheses, construct the reduction locally Spec((A/I)_red), independently of I and compatibly with open gluing, and extend R2.3's fully faithful comparison to pre-adic spaces with affine formula Spf A ↦ Spa(A,A), compatibly with open gluing and with R2.3 on locally noetherian objects (GLE Convention 1 and Proposition 4.16; SW13 Proposition 2.2.1).
+What AdicSpacesPartIII must provide (gap:finite-ideal-formal-schemes): Using F0.3's `FormalScheme`, for formal schemes over ℤ_p locally represented by complete separated I-adic rings A with finitely generated I containing p, without noetherian hypotheses, construct the reduction locally Spec((A/I)_red), independently of I and compatibly with open gluing, and extend R2.3's fully faithful comparison to pre-adic spaces with affine formula Spf A ↦ Spa(A,A), compatibly with open gluing and with R2.3 on locally noetherian objects (GLE Convention 1 and Proposition 4.16; SW13 Proposition 2.2.1). AdicSpacesPartIII F0.11 states the reduction of a formal scheme of finite ideal type: locally the spectrum of the quotient by the radical of an ideal of definition, independent of that ideal, glued, with its universal property and functoriality; this contract is for the rest: the fully faithful functor from these formal schemes to pre-adic spaces.
 
 ### From TauCetiRoadmap.RigidAnalyticGeometry
 
@@ -1823,7 +1843,7 @@ GS0 §0.30, “Integral bounded Grassmannian families”, and §0.32, “Integra
 
 **Contract Checks.**
 
-- For x the ℚ_p-point of Spa(ℚ_p,ℤ_p), the stalk comparison with n = 2 is ℤ_p/p² ≅ ℤ_p/p²; n = 0 is outside the contract. For the unramified quadratic extension the finite residue contract gives degree 2, not equality of residue fields.
+- For x the ℚ_p-point of Spa(ℚ_p,ℤ_p), the stalk comparison of AdicSpacesPartII R0.21 with n = 2 is ℤ_p/p² ≅ ℤ_p/p²; n = 0 is outside R0.21. For the unramified quadratic extension AdicSpacesPartII R0.22 gives degree 2, not equality of residue fields.
 - The finite map Spec 𝔽_(p²) → Spec 𝔽_p has one ordinary fibre point and two geometric fibre points, so it fails the singleton-geometric-fibre condition. Over algebraically closed k, a finite surjection with exactly one geometric point in every closed fibre passes that condition.
 - On the punctured formal chart O[[t]]⟨π/t⟩[1/t], t is invertible, while the ring of definition is noetherian and formally of finite type. Its characteristic-p quotient k((t)) is nonzero and also Tate. Rational localization at the whole space is the identity, hence flat; the zero rational domain has zero ring, also flat. The non-Tate formal source O[[t]] is noetherian with the (π,t)-adic topology, so it is in Huber's standing class with itself as ring of definition; the embedding of the chart {|π| ≤ |t| ≠ 0} is étale (AdicSpacesPartII R0.16) and O[[t]] → O[[t]]⟨π/t⟩[1/t] is flat (AdicSpacesPartII R0.17). A Huber ring of noetherian type that is not finitely generated over its noetherian ring of definition is outside R0.17's hypothesis and is used nowhere here. The pinned flat_toCompletionLoc applies on the resulting complete strongly noetherian Tate charts.
 - For Spf ℤ_p, reduction is Spec 𝔽_p and the pre-adic space is Spa(ℤ_p,ℤ_p); the comparison restricts to R2.3's functor.

@@ -1244,6 +1244,33 @@ The export “Coherent Beck–Chevalley comparisons” is *coherentMate* with th
 
 *Needs:* *adjointFunctorTheorem*; the supplied functor quasicategories; *ringedDiagramDerived*.
 
+### E3.5 Partial adjoints of multisimplicial diagrams
+
+**Multisimplicial sets and their diagonals** (*multisimplicialDiagonal*). For a finite set I, an I-simplicial set is a functor `X : (Δᵒᵖ)^I → Set`, and its diagonal `δ*_I X` is the simplicial set whose n-simplices are `X([n], …, [n])`. For `J ⊆ I`, `X^{op_J}` is X precomposed with the involution `SimplexCategory.rev` (Mathlib) of Δ in the coordinates of J; it has the same diagonal vertices. An element of X of degree `[1]` in the coordinate i and `[0]` in the others gives, through the degeneracies `[1] → [0]` in the other coordinates, an edge of `δ*_I X` in direction i; one of degree `[1]` in two coordinates `i ≠ i′` and `[0]` in the others gives a square `Δ[1] × Δ[1] → δ*_I X` in directions `(i, i′)`.
+
+For a bisimplicial set, the diagonal is Tau Ceti `CategoryTheory.SimplicialObject.diag`, used unchanged; *multisimplicialDiagonal* extends this construction to arbitrary finite sets of directions, with the evident comparison after identifying a bisimplicial set with a simplicial object in simplicial sets.
+
+**Partial right adjoints** (*partialRightAdjoint*). Let `J ⊆ I` be finite sets, X an I-simplicial set and `f : δ*_I X → Cat∞` (Tau Ceti `SSet.catInfty`, in any universe) a map of simplicial sets such that:
+
+1. for every `j ∈ J`, f sends every edge in direction j to a functor admitting a right adjoint;
+2. for every `j ∈ J` and `i ∈ I ∖ J`, f sends every square in directions `(j, i)` to a square whose right mate (*coherentMate*, formed with the right adjoints of its two edges in direction j) is an equivalence.
+
+Then there is a map `g : δ*_I(X^{op_J}) → Cat∞` such that f and g have the same restriction to the diagonal of the `(I ∖ J)`-simplicial set obtained by putting `[0]` in the coordinates of J; g sends the reversed copy of every edge e in direction `j ∈ J` to a right adjoint of `f(e)`; and g sends every square in directions `(j, i)` as in (2) to the square formed by these right adjoints and the images of its two edges in direction i, filled by that mate. (Liu–Zheng, arXiv v4, Proposition 2.2.4, pp. 79–80.) The theorem is that source's and is not derived in this section.
+
+**Partial left adjoints** (*partialLeftAdjoint*). Under the same hypotheses with right adjoints and right mates replaced by left adjoints and left mates, there is a map on `δ*_I(X^{op_J})` with the same restriction in the unselected directions, carrying reversed selected edges to left adjoints and mixed squares to their left-mate squares.
+
+*Proof route.* Apply *partialRightAdjoint* after composing f with the covariant opposite-category involution of Cat∞, and then take opposites again. Opposite categories turn left adjunctions into right adjunctions and left mates into right mates, preserving invertibility and all coherent simplices. Right- and left-adjoint operations may consequently be applied successively, verifying the relevant mixed-square condition at each application.
+
+Provide the finite-index extension *multisimplicialDiagonal* of the supplied bisimplicial diagonal, *multisimplicialOp* (the reversal `X ↦ X^{op_J}`), *partialRightAdjoint* and *partialLeftAdjoint*.
+
+*Needs:* §E0.3; §E0.5; §E3.4; Tau Ceti `SSet.catInfty`, `SSet.quasicategory_op_iff`, `CategoryTheory.SimplicialObject.diag`; Mathlib `SimplexCategory.rev`, `SSet.opFunctor`, `SSet.QCat.bicategory`.
+
+**Checks.**
+
+- For `J = ∅` there is nothing to adjoin and `g = f`.
+- For `I = J` a single point an I-simplicial set is a simplicial set. For `X = Δ[1]` and f the edge given by a functor L with right adjoint R, condition (2) is empty and g is the edge R, in the reversed direction.
+- For `I = {1, 2}`, `J = {1}` and X the exterior product of two copies of `Δ[1]`, `δ*_I X = Δ[1] × Δ[1]` and g is the mate square of *coherentMate*. Condition (2) cannot be dropped: a square of `Cat∞` is filled by an invertible transformation, while for extension and restriction along `ℤ → ℤ/p` in the self-base-change square the mate is not invertible (Section E3.4).
+
 ### Examples
 
 - For the inclusion of the full subcategory `C₀ = {0}` into `N([1])` and `p : D → ∗`, the left Kan extension of an object d is the constant arrow `d → d`, as the slice `(C₀)_{/1}` has final object `0 → 1`.
@@ -1748,6 +1775,69 @@ Provide *TraceClassData*, *IsTraceClass*, *RigidData*, *IsRigid* and *rigidRight
 - The identity of an infinite-dimensional `ℚ`-vector space is not trace-class.
 
 *Needs:* *IsDualizablePresentable*; *IsCompactMorphism*; *presentableTensor*; *leftModuleObjects*; *spectra*.
+
+### E5:presentability.5 Pro-completion of small ∞-categories
+
+**Cofiltered limits and the pro-completion** (*IsCofiltered*, *proCompletion*, *proCompletion_universal*). A simplicial set I is cofiltered when its opposite `I.op` (Mathlib `SSet.opFunctor`) is `ω`-filtered in the sense of Section E0.8, that is, `SSet.IsCardinalFiltered I.op ℵ₀`; a small cofiltered limit is a limit cone (`SSet.slice.IsLimit`) over a diagram indexed by a small cofiltered simplicial set. For a small quasicategory C, its pro-completion is `Pro(C) = Ind(Cᵒᵖ)ᵒᵖ`, the opposite of the supplied `ω`-Ind-completion of the quasicategory `Cᵒᵖ` (Tau Ceti `SSet.quasicategory_op_iff`), and `ι : C → Pro(C)` is the opposite of the supplied Yoneda embedding of `Cᵒᵖ`, so that `ι(c)` is the corepresented functor `Map_C(c, −)`. Then ι is fully faithful (`SSet.IsFullyFaithful`), `Pro(C)` has limits of all small cofiltered diagrams, and every object of `Pro(C)` is the limit of `ι ∘ X` for some diagram `X : I → C` indexed by a small cofiltered simplicial set. For every quasicategory D with limits of all small cofiltered diagrams, restriction along ι is an equivalence from the full subcategory of `Fun(Pro(C), D)` on the functors preserving small cofiltered limits onto `Fun(C, D)`. For an essentially small C, categorically equivalent to a small quasicategory `C₀`, `Pro(C)` is `Pro(C₀)` with ι composed with a chosen equivalence `C → C₀`; an equivalence `e : C₀ → C₁` of small quasicategories induces an equivalence `Pro(C₀) → Pro(C₁)` compatible with ι up to equivalence, so the construction does not depend on `C₀` up to equivalence. (Dual of the supplied Ind constructions, HTT Propositions 5.3.5.10–5.3.5.11.)
+
+Provide *IsCofiltered*, *proCompletion* with its embedding *proCompletion_ι*, *proCompletion_universal* and *proCompletion_equiv* (invariance under categorical equivalence).
+
+*Proof route.* Apply the supplied `ω`-filtered-colimit universal property of `Ind(Cᵒᵖ)` to the quasicategory `Dᵒᵖ`, which has colimits of all small filtered diagrams, and take opposites: `Fun(Aᵒᵖ, Bᵒᵖ)` is isomorphic to `Fun(A, B)ᵒᵖ`, and a cocone in `Dᵒᵖ` is a colimit cocone exactly when the opposite cone in D is a limit cone (Tau Ceti `SSet.coslice.isColimit_iff_isLimit_op`). Full faithfulness of ι is that of the supplied Yoneda embedding, and the presentation of objects is the definition of Ind by filtered colimits of representables. For an equivalence `e : C₀ → C₁`, extend `ι₁ ∘ e` and `ι₀ ∘ e⁻¹` by the universal property; both composites restrict along ι to ι up to equivalence, hence are equivalent to the identities.
+
+*Needs:* §E0.3; §E0.4; §E0.8; §E5:presentability.1; BordismFormalGroups §F6.5; Tau Ceti `SSet.IsCardinalFiltered`, `SSet.quasicategory_op_iff`, `SSet.coslice.isColimit_iff_isLimit_op`, `SSet.IsFullyFaithful`; Mathlib `SSet.opFunctor`.
+
+**Checks.**
+
+- `Pro(Δ[0]) ≃ Δ[0]`, the opposite of `Ind(Δ[0]) ≃ Δ[0]` (Section E5:presentability.1).
+- A cofiltered simplicial set has a vertex (`SSet.IsCardinalFiltered.nonempty` applied to its opposite), so the empty limit is not a cofiltered limit. For the empty quasicategory there are no representables, and `Pro(∅)` is empty: `Pro(C)` has all small cofiltered limits but need not have a terminal object.
+
+**Mapping spaces between pro-objects** (*proCompletion_mapping*). Let `X : I → C` and `Y : J → C` be diagrams indexed by small cofiltered simplicial sets, with limits `X̂ = lim_I ι X` and `Ŷ = lim_J ι Y` in `Pro(C)`. There is an equivalence of spaces
+
+```text
+Map_{Pro(C)}(X̂, Ŷ) ≃ lim_{j ∈ J} colim_{i ∈ Iᵒᵖ} Map_C(X_i, Y_j),
+```
+
+natural in `X ∈ Fun(I, C)` and `Y ∈ Fun(J, C)`, where `(i, j) ↦ Map_C(X_i, Y_j)` is the composite of `Xᵒᵖ × Y` with the mapping-space functor `Cᵒᵖ × C → Spaces` of the supplied Yoneda embedding. The colimit runs over the filtered `Iᵒᵖ` and the limit over J. For `J = Δ[0]` and `Y = c` it reads `Map(X̂, ι c) ≃ colim_{i ∈ Iᵒᵖ} Map_C(X_i, c)`: every map from a pro-object to an object of C factors through a stage, uniquely up to the filtered colimit.
+
+*Proof route.* Since Ŷ is a limit, `Map(X̂, Ŷ) ≃ lim_j Map(X̂, ι Y_j)`. Under `Pro(C)ᵒᵖ = Ind(Cᵒᵖ)`, X̂ is the filtered colimit `colim_{i ∈ Iᵒᵖ} y(X_i)` of representables and `ι(c)` is `y(c)`; representables are compact by the supplied compact-representable comparison, so *compactMappingComparison* and the supplied Yoneda theorem give `Map_{Ind(Cᵒᵖ)}(y c, colim_i y X_i) ≃ colim_i Map_{Cᵒᵖ}(c, X_i) = colim_i Map_C(X_i, c)`. Naturality comes from the naturality of the two universal properties.
+
+*Needs:* §E0.4; §E5:presentability.1; §E5:presentability.5; BordismFormalGroups §F6.5.
+
+**Checks.**
+
+- For `I = J = Δ[0]` the formula is the full faithfulness of ι.
+- For the nerve of a small ordinary category A and diagrams indexed by nerves of small cofiltered categories, every `Map_C(X_i, Y_j)` is discrete, filtered colimits and limits of discrete spaces are discrete, and `π₀` of the formula is the double-limit formula `lim_j colim_i Hom_A(X_i, Y_j)` of Tau Ceti's `TauCeti.Pro.homEquiv` for the ordinary pro-category `TauCeti.Pro A`.
+
+**Change of universe** (*spacesUniverse_comparison*, *proCompletion_universe*). Let `u ≤ v` be universes, C a u-small quasicategory, `C′` a v-small quasicategory and `F : C → C′` a fully faithful functor, and write `Pro_u(C)` and `Pro_v(C′)` for the pro-completions formed in the universes u and v. A u-small cofiltered simplicial set stays cofiltered after the universe lift (Mathlib `SSet.uliftFunctor`), so `Pro_v(C′)` has limits of u-small cofiltered diagrams, and *proCompletion_universal* extends `ι′ ∘ F` to a functor `F_* : Pro_u(C) → Pro_v(C′)` preserving them. Then `F_*` is fully faithful: for diagrams X, Y indexed by u-small cofiltered simplicial sets, `F_*` induces an equivalence `Map_{Pro_u(C)}(X̂, Ŷ) ≃ Map_{Pro_v(C′)}(F_* X̂, F_* Ŷ)`. It is not essentially surjective in general. The comparison rests on the target *spacesUniverse_comparison*: the universe lift `Spaces_u → Spaces_v` is fully faithful and preserves limits and colimits of u-small diagrams.
+
+Provide *spacesUniverse_comparison*, *proCompletion_universeFunctor* (the functor `F_*`) and *proCompletion_universe*.
+
+*Proof route for spacesUniverse_comparison.* Use the Kan-space model and coherent-diagram comparison supplied through §E0.5 by BordismFormalGroups §F6.5, with its owner GeneralizedCohomology §G2.11. For u-small Kan complexes A and B, the simplicial mapping complex from their universe lifts is the universe lift of the mapping complex from A to B; hence the comparison is fully faithful. For a u-small coherent diagram of u-small spaces, use the supplied rectification and homotopy end/bar constructions to compute its homotopy limit and colimit. These constructions use u-small products, coproducts, simplicial mapping objects and Kan replacements, all of which remain u-small and agree after universe lift. The supplied homotopy (co)limit comparison therefore identifies the lifted cones and cocones with the corresponding limits and colimits in Spaces_v, naturally in the diagram.
+
+*Proof route.* For *proCompletion_universe*: by *proCompletion_mapping*, `Map(X̂, Ŷ) ≃ lim_j colim_i Map_C(X_i, Y_j)` in `Spaces_u`; since `F_*` preserves the two u-small cofiltered limits, `Map(F_* X̂, F_* Ŷ) ≃ lim_j colim_i Map_{C′}(F X_i, F Y_j)` in `Spaces_v`. Full faithfulness of F identifies the terms, and *spacesUniverse_comparison* identifies the u-small limit and colimit computed in `Spaces_u` with those computed in `Spaces_v`; naturality of *proCompletion_mapping* identifies the composite with the map induced by `F_*`.
+
+*Needs:* §E0.4; §E0.5; §E5:presentability.5; BordismFormalGroups §F6.5; GeneralizedCohomology §G2.11; Tau Ceti `SSet.IsFullyFaithful`, `SSet.IsCardinalFiltered`; Mathlib `SSet.uliftFunctor`.
+
+**Checks.**
+
+- For `u = v` and F a categorical equivalence, `F_*` is the equivalence of *proCompletion_equiv*.
+- Essential surjectivity fails. Let C be the nerve of a u-small skeleton of the category of finite sets, `C′` its universe lift and F the lift, and let T be a v-small set that is not u-small. The diagram `S ↦ {0, 1}^S` over the finite subsets S of T, ordered by reverse inclusion with restriction maps, is cofiltered; its limit X̂ in `Pro_v(C′)` has `Map(X̂, ι′{0, 1}) = colim_S Hom({0, 1}^S, {0, 1})`, a discrete space with at least `|T|` points, since the coordinate functions of distinct elements of T stay distinct in the colimit. For every object Ŷ of `Pro_u(C)` the space `Map(F_* Ŷ, ι′{0, 1})` is a u-small filtered colimit of finite sets, so X̂ is not in the essential image of `F_*`.
+
+### E5:presentability.6 Filtered colimits and small limits of spaces and spectra
+
+**Interchange of `κ`-filtered colimits and `κ`-small limits** (*kappaFiltered_limit_interchange*, *kappaFiltered_limit_interchange_spectra*). Let `κ` be an infinite regular cardinal, J a small `κ`-filtered quasicategory (`SSet.IsCardinalFiltered J κ`) and K a small simplicial set with fewer than `κ` nondegenerate simplices. For `C = Spaces`, the colimit functor `colim_J : Fun(J, C) → C` preserves K-indexed limits: for every diagram `F : J × K → C` the comparison map `colim_{j ∈ J} lim_{k ∈ K} F(j, k) → lim_{k ∈ K} colim_{j ∈ J} F(j, k)` is an equivalence (HTT Proposition 5.3.3.3, printed p. 394). The case of spaces is that source's theorem and is not derived in this section. The same holds for `C = Sp = Sp(Spaces_∗)` (*spectra*, Section E5:presentability.2).
+
+Provide *kappaFiltered_limit_interchange* (for `Spaces`) and *kappaFiltered_limit_interchange_spectra*.
+
+*Proof route.* Apply the spaces assertion at κ = ω to terminal objects and pullbacks. Filtered colimits of pointed spaces are computed on underlying spaces, and they commute with the pullback defining the loop functor. Thus the levelwise filtered colimit of a diagram of loop towers is again a loop tower and is its colimit: mapping from it into another tower gives the required universal property by interchanging limits of mapping spaces. In the loop-tower presentation of §E5:presentability.2, all limits are also computed levelwise. Since J is ω-filtered by Tau Ceti `SSet.IsCardinalFiltered.of_le`, each level of the spectral comparison is the corresponding comparison for pointed spaces, whose underlying map is an equivalence by the spaces assertion for κ and K. The tower projections jointly detect equivalences, proving the spectra assertion.
+
+*Needs:* §E0.4; §E0.5; §E0.8; §E5:presentability.2; Tau Ceti `SSet.IsCardinalFiltered`, `SSet.IsCardinalFiltered.of_le`.
+
+**Checks.**
+
+- For `κ = ω`, J the nerve of a directed preorder and K the nerve of a finite poset, diagrams of discrete spaces have discrete limits and colimits computed on sets, and the case of spaces recovers Mathlib's `CategoryTheory.Limits.colimitLimitToLimitColimit_isIso` for types.
+- The bound on K cannot be dropped. For `κ = ω`, J the nerve of `ℕ` and K the discrete simplicial set on `ℕ`, which has countably many nondegenerate simplices, put `F(n, k) = ∗` for `k < n` and `F(n, k) = ∅` for `k ≥ n`; then `colim_n ∏_k F(n, k) = ∅` while `∏_k colim_n F(n, k) = ∗`. For `κ = ω₁` this K is allowed, and the nerve of `ℕ` is not `ω₁`-filtered: `ℕ` itself is a countable subset without an upper bound.
+- In `Sp` the same failure appears for `F(n, k) = S` when `k < n` and `0` otherwise: `colim_n ∏_{k<n} S ≃ ⊕_ℕ S` has `π₀ = ⊕_ℕ ℤ`, while `∏_ℕ S` has `π₀ = ∏_ℕ ℤ`.
 
 ### Examples
 
@@ -2509,6 +2599,20 @@ quasicoherent cohomology); finite affine Čech cohomology.
 
 *Needs:* *perfect_hDescent*; *tensor_tot_of_bounded*; *QuasicoherentDerived*; *spaceSheaves*.
 
+### E2.9 Postnikov completeness for replete topoi
+
+**Postnikov completeness of the hypercomplete sheaves of spaces on a replete topos** (*IsReplete.spacePostnikovComplete*). Let X be a replete topos in the sense of the Conventions (its category of sheaves of sets satisfies `TauCeti.IsReplete`), presented by a small site. Then the hypercomplete ∞-topos of sheaves of spaces on X (*hypercompleteSpaceSheaves*) is Postnikov complete in the sense of the Conventions. Postnikov towers converge: `F → lim_n τ_{≤n} F` is an equivalence for every object F. They are effective: every tower `⋯ → F₂ → F₁ → F₀` with each `F_n` n-truncated and each `τ_{≤n} F_{n+1} → F_n` an equivalence has a limit F with `τ_{≤n} F ≃ F_n` for every n, compatibly with the tower. (Mondal–Reinecke, Theorem A, p. 1, with Postnikov completeness in the sense of their Definition 3.5, p. 8.) The theorem is that source's and is not derived in this section. It concerns sheaves of spaces and does not follow from the left completeness of `D(X)` (*IsReplete.leftComplete*). The qualifications about repleteness in §§E2.3 and E2.7 concern the arguments of those sections; the sourced theorem stated here gives convergence and effectivity for hypercomplete sheaves of spaces under repleteness alone.
+
+Provide *IsReplete.spacePostnikovComplete*.
+
+*Needs:* §E2.7; Tau Ceti `TauCeti.IsReplete`.
+
+**Checks.**
+
+- `Set` is replete (`TauCeti.isReplete_type`); its hypercomplete ∞-topos is `Spaces`, and the statement says that every space is the limit of its Postnikov tower and that every tower of n-truncated spaces with `τ_{≤n} F_{n+1} ≃ F_n` is the Postnikov tower of its limit.
+- Postnikov completeness forces hypercompleteness: a map inducing equivalences on all truncations induces an equivalence of the limits of the Postnikov towers, so every `∞`-connective map is an equivalence. The statement is therefore made for the hypercompletion, not for the ∞-topos of all sheaves of spaces where the two differ.
+- A locally weakly contractible topos is replete (`isReplete_of_locallyWeaklyContractible`, `TauCetiRoadmap.SchemeAndStackFoundations` §2.17), so this target contains the convergence of *IsLocallyWeaklyContractible.spacePostnikov* (Section E2.7) and adds effectivity. The presheaf topos of the parallel-arrow Check in Section E2.5 is replete but not locally weakly contractible and is covered only here.
+
 ### Examples
 
 - The pro-étale topos of a scheme and the topos of condensed sets are locally weakly contractible, hence replete; their consuming roadmaps verify this. `Set` is locally weakly contractible through covers by points. Every presheaf topos is replete; it is locally weakly contractible if its representables are quasiseparated, since they are always quasicompact and projective. The parallel-arrow example in E2.5 gives a replete presheaf topos without coherent projective covers. For a nontrivial finite group G, BG shows that the terminal object need not be weakly contractible.
@@ -2922,6 +3026,10 @@ All earlier layers.
 - Layers E5:abstract, E5:presentability and E5:descent (higher algebra, large categories, descent): `GeneralAlgebraicKTheory`, `GeometricSatakeAndFusion`, `HabiroRings`, `HabiroCohomologyFoundations`, `HeckeStacksAndLocalShtukas`, `LanglandsParameterStacks`, `MotivicEtaleKTheory`, `RefinedTraceMethods`, `StableHomotopyKTheory`, `VStackSheavesAndLisseCategories`, `PrismaticCohomology`, `AInfCohomology`.
 - Layer E5:animation (animated rings): `DerivedDeRhamCohomology`, `LanglandsParameterStacks`, `PerfectoidQuotients`, `PrismaticCohomology`, `HabiroCohomologyFoundations`, `RefinedTraceMethods`.
 - Layers E5:cotangent-export and E5:spectra-comparison (animated refinements of the supplied cotangent models): `PrismaticCohomology`, `HabiroRings`, `MotivicEtaleKTheory`, `RefinedTraceMethods`, `StableHomotopyKTheory`.
+- Section E3.5 (partial right and left adjoints of multisimplicial diagrams): `VStackSheavesAndLisseCategoriesPartII` (§§7.4–7.5).
+- Section E2.9 (Postnikov completeness for replete topoi): `MotivesAndAlgebraicCyclesPartII` (§0.7).
+- Section E5:presentability.5 (pro-completion, its mapping spaces and change of universe): `EtaleHomotopyTypes` (§§6.1–6.3, 6.5 and 6.9).
+- Section E5:presentability.6 (interchange of `κ`-filtered colimits and `κ`-small limits in spaces and spectra): `SolidAnalyticRings` (§4.1).
 
 ## Scope and ownership
 
@@ -3108,3 +3216,4 @@ PerfectoidSpaces' algebra contracts in this table are direct inputs here.
 - [Fargues–Scholze] L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, author PDF <https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf>; Lemma IV.2.20 is on printed p. 123.
 - [Scholze, *Berkovich motives*] P. Scholze, *Berkovich motives*, author PDF <https://people.mpim-bonn.mpg.de/scholze/BerkovichMotives.pdf>.
 - [Stacks] The Stacks Project Authors, *The Stacks Project*, <https://stacks.math.columbia.edu>: chapters *Commutative Algebra*, *Modules on Sites*, *Cohomology on Sites*, *Derived Categories*, *More on Algebra*, *Local Cohomology*, *Simplicial Spaces*, *Cohomology of Schemes* and *The Cotangent Complex*; results are cited by tag.
+- [Mondal–Reinecke] Shubhodip Mondal and Emanuel Reinecke, *On Postnikov completeness for replete topoi*, arXiv:2210.14146v2 (27 May 2024); Homology Homotopy Appl. 27 (2025), no. 1, 179–196. Locators use arXiv v2: Theorem A (p. 1; proof, p. 11) and Definition 3.5 (p. 8).

@@ -1326,6 +1326,34 @@ whereas the moduli object is eventually a stack.
 *Needs:* §§8.5–8.6; Tau Ceti `TauCeti.FiniteDVRExtension.nonempty_binaryCofan`,
 `TauCeti.Model.baseChangeFunctor`; Mathlib `AlgebraicGeometry.ValuativeCriterion`.
 
+### 8.8 The tricanonical embedding of a stable curve
+
+Let `C` be a stable curve of arithmetic genus `g ≥ 2` over an algebraically closed field `k` of any
+characteristic: the fibre over `Spec k` of a stable family in the sense of §3.2, so `C` is proper,
+connected and at worst nodal, with neither rational tails nor rational bridges; reducible curves
+and self-nodes are allowed. Let `ω = ω_{C/k}`, the dualizing sheaf of §2.3, invertible since nodal
+curves are Gorenstein. Then:
+
+- `H¹(C, ω^{⊗n}) = 0` for every `n ≥ 2`;
+- `ω^{⊗3}` is very ample: the evaluation `H⁰(C, ω^{⊗3}) ⊗_k 𝒪_C → ω^{⊗3}` is surjective, and the
+  morphism it defines from `C` to the projective space of one-dimensional quotients of
+  `H⁰(C, ω^{⊗3})` is a closed immersion.
+
+This is Deligne–Mumford, Theorem 1.2, p. 77; it is not derived in this section. It strengthens the
+global generation of `ω^{⊗3}` on tail-free curves in §8.1 to an embedding for stable curves.
+
+*Needs:* §2.3, §3.2.
+
+**Checks.**
+- On a smooth curve of genus two, `deg ω^{⊗3} = 6` and `h⁰(ω^{⊗3}) = 6 + 1 − 2 = 5`, so `C` embeds
+  in `ℙ⁴` with degree `6`. The exponent cannot be lowered to `2`: `h⁰(ω^{⊗2}) = 4 + 1 − 2 = 3`, and
+  an embedding by `ω^{⊗2}` would make `C` a plane quartic, of arithmetic genus `3 ≠ 2` (the
+  plane-curve Check of §2.3).
+- The range `n ≥ 2` is sharp: `H¹(C, ω)` is dual to `H⁰(C, 𝒪_C) = k`, so it is one-dimensional.
+- Stability is needed: on two smooth genus-one curves joined by a rational bridge `E` (§3.2),
+  `deg(ω|_E) = 0`, so `ω^{⊗3}|_E` is trivial, every global section is constant on `E`, and the
+  morphism contracts `E`.
+
 ### Examples
 
 - The iterated tail of §8.1's Check, with retained markings on the genus-two component, and for a
@@ -1756,6 +1784,8 @@ their clutching, cutting and stabilization, contraction descent, postcomposition
 - NeronModelsAndSemistableAbelianVarieties consumes Layers 0–7: models, nodes, dual graphs,
   intersection theory, regular and minimal models, numerical types, and nodal reduction after a
   finite separable extension.
+- StableReductionPartII §§1.2–1.3 consume §8.8: very ampleness of `ω^{⊗3}` and vanishing of
+  `H¹(ω^{⊗n})` for `n ≥ 2` on every geometric stable fibre, for its tricanonical Hilbert comparison.
 
 ## Scope and ownership
 

@@ -359,6 +359,50 @@ Lean: `DerivedDeRham.fFiniteCotangent`.
 - `test_f_finite_polynomial`: `F_p[t]` has `L = F_p[t] dt` and finite Frobenius.
 - `test_f_finite_residue`: for `S = F_p(t)`, `L ≅ Ω¹ = S dt`, finite, and `[S : S^p] = p`.
 
+### 0.26 The complete-intersection defect and its additivity along flat local maps
+
+For a Noetherian local ring `(R, 𝔪, k)` define the complete-intersection defect
+`cid(R) = dim R − dim_k D₁(k|R, k) + dim_k D₂(k|R, k)`. Prove that for every surjection `Q → R̂` from a
+regular local ring `Q` onto the `𝔪`-adic completion of `R`, with kernel `I` and `μ(I)` the minimal
+number of generators of `I`, `cid(R) = dim R − dim Q + μ(I)`. Both André–Quillen groups are finite
+dimensional, since such a `Q` exists (apply 0.19 to the map from `ℤ` localized at the residue
+characteristic, `ℚ` in residue characteristic zero); `D₁(k|R, k) ≅ 𝔪/𝔪²`, and the right side of the
+formula does not depend on the presentation. Prove Avramov's additivity: for a flat local homomorphism
+`φ : (R, 𝔪, k) → (S, 𝔫, ℓ)` of Noetherian local rings with closed fibre `F = S/𝔪S`,
+`cid(S) = cid(R) + cid(F)`.
+
+The presentation formula is derived as follows. In the transitivity sequence of `Q → R̂ → k` (0.18),
+`D₂(k|Q, k) = 0` because `Q` is regular (0.22), `D₁(R̂|Q, k) ≅ I/𝔫_Q I` and `D₁(k|Q, k) ≅ 𝔫_Q/𝔫_Q²` by
+the two-term model of a surjection, and `D₀(R̂|Q, k) = 0`; so
+`0 → D₂(k|R̂, k) → I/𝔫_Q I → 𝔫_Q/𝔫_Q² → D₁(k|R̂, k) → 0` is exact, and `dim_k 𝔫_Q/𝔫_Q² = dim Q`.
+Since `R → R̂` is flat with `R̂ ⊗_R k = k`, `L_(R̂/R) ⊗^L_(R̂) k ≃ L_(k/k) = 0` by derived base change,
+and the transitivity sequence of `R → R̂ → k` gives `D_n(k|R, k) ≅ D_n(k|R̂, k)` for every `n`;
+`dim R̂ = dim R`. The additivity is [Avr77], Proposition 3.6, and is not derived in this section.
+
+[Avr77], Proposition 3.6.
+
+*Needs:* §0.18; §0.19; §0.22; DerivedModuleAlgebra §0.7 Degree zero and the naive cotangent complex;
+DerivedModuleAlgebra §0.8 The cotangent transitivity triangle; DerivedModuleAlgebra §0.10 Derived base
+change of the cotangent complex; Mathlib `IsRegularLocalRing`, `AdicCompletion`,
+`Submodule.spanFinrank`, `ringKrullDim`, `Module.Flat`.
+
+Lean: `DerivedDeRham.completeIntersectionDefect`,
+`DerivedDeRham.completeIntersectionDefect_eq_presentation`,
+`DerivedDeRham.completeIntersectionDefect_add_of_flat`.
+
+**Checks.**
+
+- `test_cid_regular`: a regular local ring has `D₂(k|R, k) = 0` and `dim_k D₁(k|R, k) = dim R`, so
+  `cid(R) = 0`.
+- `test_cid_square_zero`: for `R = k[[x,y]]/(x,y)²`, `dim R = 0`, and `Q = k[[x,y]]` with
+  `μ((x,y)²) = 3` gives `cid(R) = 0 − 2 + 3 = 1`.
+- `test_cid_presentation`: presenting `k[[x]]` as `k[[x,y]]/(y)` gives `1 − 2 + 1 = 0`, the value of the
+  identity presentation `1 − 1 + 0`.
+- `test_cid_flat`: `k[[x]] → k[[x,y,z]]/(y,z)²` is flat, being free on `1, y, z`, with closed fibre
+  `k[y,z]/(y,z)²`; both sides of the additivity are `1 − 3 + 3 = 1 = 0 + 1`.
+- `test_cid_not_flat`: the surjection `k[[x,y]] → k[[x,y]]/(x,y)²` is local but not flat; its closed
+  fibre is `k`, so the right side of the additivity is `0 + 0`, while the target has defect `1`.
+
 ### Examples
 
 The identity map has zero cotangent complex. A polynomial line has one degree-zero generator. The
@@ -5274,6 +5318,9 @@ Prismatic and `A_inf`-cohomology,
 p-adic Hodge theory and motivic and K-theoretic applications use cotangent powers,
 quasisyntomic descent, period identifications and the differential-symbol API.
 
+PurityForFlatCohomology §1.2 uses the complete-intersection defect of §0.26 and its additivity
+along flat local homomorphisms for the additivity of its virtual dimension.
+
 ## Provenance: existing formalizations outside Tau Ceti
 
 This section is secondary: it maps existing Lean code to targets and prescribes nothing. The
@@ -5592,6 +5639,8 @@ the induced module action.
   145–237; arXiv:1211.6357v2.
 - **Tat67**: John Tate, *p-divisible groups*. Proc. Conf. Local Fields (Driebergen, 1966), Springer
   (1967), 158–183.
+- **Avr77**: Luchezar L. Avramov, *Homology of local flat extensions and complete intersection
+  defects*. Math. Ann. 228 (1977), 27–37, Proposition 3.6.
 
 [Bhatt12]: https://arxiv.org/pdf/1204.6560v1
 [BMS19]: https://www.numdam.org/item/10.1007/s10240-019-00106-9.pdf

@@ -1328,6 +1328,47 @@ Let `L=1(-1)=H¹_N(𝔾_m,{1})`. Define the pure Tate subcategory as the replete
 - The self-symmetry of `L` is `+1`; exponent one is not cohomological odd degree.
 - A nontrivial unipotent two-dimensional representation of `𝔾_a` has unit subobject and quotient. This abstract example shows why adjoining all extensions would change the pure Tate definition; it is not an asserted Nori realization.
 
+### 6.13 Reduction to the reconstructed subgroup
+
+Let `(C,ω)` be a neutral fiber datum over `K` (§6.1), `G` an affine group scheme over `K` with forgetful fiber `ω_G` on `Rep_fd(G)`, and `A:Rep_fd(G)→C` an exact `K`-linear strong symmetric monoidal functor. A trivialization is a symmetric monoidal isomorphism `ψ:ω∘A≃ω_G`. Let `⟨A⟩⊂C` be the full subcategory of subquotients of objects `A(V)`. Since tensor products are exact in each variable and `A` preserves tensor products, duals, finite sums and the unit, `(⟨A⟩,ω|⟨A⟩)` is a neutral fiber datum; put `H=G_{ω|⟨A⟩}` (§6.2). Prove the following.
+
+1. On every commutative `K`-algebra `R`, `ρ_ψ(h)_V=ψ_V∘h_{A(V)}∘ψ_V⁻¹` defines a homomorphism `ρ_ψ:H(R)→G(R)`, natural in `R`. It is a closed immersion of affine group schemes, because every object of `⟨A⟩` is a subquotient of an object `A(V)` (§6.3). After the comodule identification of §6.2 its coordinate map `O(G)→O(H)` is the Hopf algebra map attached to `A` and `ψ` by Tau Ceti `TauCeti.Tannaka.bialgHomOfFunctor`.
+2. For every `R`, the image `ρ_ψ(H(R))` is the set of `g∈G(R)` with `g(ψ_V(ω(W))⊗R)=ψ_V(ω(W))⊗R` for every `V∈Rep_fd(G)` and every subobject `W⊂A(V)` in `C`. Such a `g` acts on every subquotient of every `A(V)`; a morphism of `⟨A⟩` is respected because its graph is a subquotient of some `A(V⊕V′)`.
+3. The equivalence `⟨A⟩≃Rep_fd(H)` of §6.2 carries `A`, corestricted to `⟨A⟩`, to restriction along `ρ_ψ`, by a monoidal isomorphism whose fiber is `ψ`. As a natural isomorphism of functors to finite comodules it is Tau Ceti `TauCeti.Tannaka.fiberIsoCorestrict`, applied to the composite of `A` with that equivalence; the target here is its monoidality.
+4. Every other trivialization is `gψ` for a unique `g∈G(K)`, and `ρ_{gψ}=int(g)∘ρ_ψ`: changing the trivialization conjugates the image by `g`.
+5. For every commutative `K`-algebra `R`, the base change of `ρ_ψ` to `R` is the map attached in the same way to the scalar-extended fibers `ω_R∘A≃ω_{G,R}`, and its image is described by item 2 over `R`-algebras.
+6. Quotients: for a faithfully flat homomorphism `π:G→Q`, the subgroup `H_Q=G_{ω|⟨A∘π*⟩}` of `A∘π*` with the restricted trivialization receives a faithfully flat homomorphism from `H`, because `⟨A∘π*⟩⊂⟨A⟩` is full and closed under subobjects (§6.3), and `π∘ρ_ψ` is this homomorphism followed by the closed immersion `H_Q→Q` of item 1. Thus `H_Q` is the image of `H` in `Q`.
+7. Tensor functors out of `C`: for a neutral fiber datum `(C′,ω′)` and a `K`-linear strong symmetric monoidal `Φ:C→C′` with a monoidal isomorphism `ω′∘Φ≃ω` (so `Φ` is exact, as `ω′` reflects exactness), the closed immersion attached to `Φ∘A` and the induced trivialization factors as a closed immersion `G_{ω′|⟨Φ∘A⟩}→H` followed by `ρ_ψ`.
+
+These are consequences of §§6.2–6.3 and are not a new reconstruction. (Deligne–Milne, Proposition 2.21, p.25, for the closed-immersion and faithful-flatness criteria used in items 1 and 6.)
+
+*Needs:* §§6.1–6.3; Tau Ceti `TauCeti.Tannaka.bialgHomOfFunctor`, `TauCeti.Tannaka.fiberIsoCorestrict`.
+
+**Checks.**
+
+- For `C=Rep_fd(G)`, `A` the identity and `ψ` the identity, `H=G` and `ρ_ψ` is the identity.
+- For `G=GL₂`, `C=Rep_fd(𝔾_m)`, `A` restriction along `μ(t)=diag(t,1)` and `ψ` the identity, the image is `μ(𝔾_m)`; replacing `ψ` by `gψ` with `g` the permutation matrix gives the different subgroup `{diag(1,t)}`. Only the conjugacy class is independent of the trivialization.
+- For `A` the restriction from `GL₂` to `SL₂`, the subobjects of `A(V)` for the defining representation `V` alone are `0` and `V`, and their stabilizer is all of `GL₂`. The diagonal line in `A(det⊕1)`, where `det` becomes trivial, is stabilized exactly by `SL₂`; item 2 needs all `V`.
+- For the same `A` and `π=det:GL₂→𝔾_m`, every object of `⟨A∘π*⟩` is a trivial representation of `SL₂`, so `H_Q` is trivial, the image of `SL₂` under `det`.
+
+### 6.15 The kernel criterion
+
+Let `L→G→Q` be homomorphisms `q` and `p` of affine group schemes over a field `K`, with `q` a closed immersion and `p` faithfully flat (§6.3). Then `q` identifies `L` with the scheme-theoretic kernel of `p` if and only if the following three conditions hold.
+
+1. For `V∈Rep_fd(G)`, the restriction `q*V` is a trivial representation, a finite sum of units, if and only if `V≅p*U` for some `U∈Rep_fd(Q)`.
+2. For every `V∈Rep_fd(G)`, the largest trivial subobject of `q*V` is `q*V₀` for a subrepresentation `V₀⊂V`.
+3. Every `W∈Rep_fd(L)` is isomorphic to a subobject of `q*V` for some `V∈Rep_fd(G)`; passing to duals, equivalently every `W` is a quotient of such a restriction.
+
+On coordinate Hopf algebras the conclusion is Tau Ceti `TauCeti.CommHopfAlgCat.IsShortExact`. For such a sequence, condition 2 and the implication in condition 1 from trivial `q*V` to `V≅p*U` are Tau Ceti `TauCeti.CommHopfAlgCat.IsShortExact.fixedSubcomodule` and `TauCeti.CommHopfAlgCat.IsShortExact.existsUnique_comoduleFactor`; the rest of the criterion is taken from the source and is not derived in this section. (Esnault–Hai–Sun, Appendix A, Theorem A.1(iii), pp.20–21.)
+
+*Needs:* §§6.2–6.3; Tau Ceti `TauCeti.CommHopfAlgCat.IsShortExact`, `TauCeti.CommHopfAlgCat.IsShortExact.fixedSubcomodule`, `TauCeti.CommHopfAlgCat.IsShortExact.existsUnique_comoduleFactor`.
+
+**Checks.**
+
+- For `L` trivial and `p` the identity, all three conditions hold and the kernel is trivial. For `L=G` and `Q` trivial, they hold and the kernel is `G`.
+- For `G=SL₂`, `L` the upper unipotent subgroup and `Q` trivial: a representation on which `L` acts trivially is trivial, since the kernel of the action is normal and contains `L` and its conjugates, so condition 1 holds. Condition 2 fails: on the defining representation the invariants of `L` are the line of the first basis vector, which is not `SL₂`-stable. Indeed `L` is not the kernel `SL₂`.
+- For `G=SL₂` over a field of characteristic zero, `L` the upper triangular Borel subgroup and `Q` trivial, conditions 1 and 2 hold, since the invariants of `L` on an irreducible nontrivial representation are zero. Condition 3 fails: a character of `L` occurs as a subobject of a restriction only if it is a highest weight, so the character of weight `−1` does not, although it is the quotient of the defining representation by its first basis line.
+
 ### Examples
 
 The Artin and Tate cases test the reconstruction with a finite nontrivial group, a profinite quotient and a group of finite type which is not finite. The off-diagonal coefficient and the integral two-torsion relation test the actual coefficient algebra. The noncommuting two-by-two matrices fix the side of both period actions. All value-algebra statements include disconnected and nonreduced algebras.
@@ -1755,6 +1796,101 @@ The Gross-motive factor `b_{2r}(0)` is positive and almost all normalized local 
 - The all-prime semisimplified Galois identification is distinct from semisimplicity of the full cohomology representation.
 - At odd residue characteristic `q≥3`, the local denominator `q+1` is nonzero. The local formula has both a derivative-density term and a subtraction term; the self-dual formula cannot replace it. Reduced and scheme-theoretic inverse images need not have the same divisor multiplicities.
 
+### 7.20 The torsion-free divisor cokernel
+
+Let `X` be a smooth separated scheme of finite type over `ℝ`, not necessarily proper, and `G=Gal(ℂ/ℝ)`. The cokernel of the equivariant cycle class `cl:Pic(X)=CH¹(X)→H_G²(X(ℂ),ℤ(1))` of §7.6b in codimension one is torsion-free. For proper `X` this is the case `R=ℝ` of the divisor-cokernel statement used in §7.8; it is taken from the source and is not derived in this section. (Benoist–Wittenberg I, Proposition 2.9.)
+
+*Needs:* §§7.6a–7.6b; SchemeAndStackFoundations §5.1.
+
+**Checks.**
+
+- For `X=Spec ℝ`, `Pic(X)=0` and `H_G²(pt,ℤ(1))=H²(G,ℤ(1))=0`, the sign module having no cohomology in positive even degree.
+- For the anisotropic conic `X=V(x²+y²+z²)⊂ℙ²_ℝ`, conjugation acts freely on the sphere `X(ℂ)`, and `Pic(X)=ℤ` is generated by `𝒪_X(1)`, of degree two, since every closed point has residue field `ℂ`. Hochschild–Serre gives `H_G²(X(ℂ),ℤ(1))≅ℤ`, mapping onto `2ℤ⊂H²(X(ℂ),ℤ)`, so `cl(𝒪_X(1))` generates and the cokernel is zero. With the invariants `H²(X(ℂ),ℤ(1))^G=ℤ` as target the cokernel would be `ℤ/2`: the equivariant target is essential.
+
+### 7.21 The Steenrod-conjugated real pushforward in all degrees
+
+Let `R` be real closed, `C=R(i)`, `f:Y→X` a proper morphism of smooth irreducible `R`-varieties, and `c=dim X−dim Y`. For `α∈H_G^n(Y(C),𝔽₂)` write `α|_{Y(R)}=Σ_{p=0}^n ω^{n−p}α_p`, with `α_p∈H^p(Y(R),𝔽₂)` and `ω` the generator of `H¹(G,𝔽₂)`, in the mod-two real-locus decomposition of §7.6b, and put `α_•=Σ_pα_p`. Let `f_*:H_G^n(Y(C),𝔽₂)→H_G^{n+2c}(X(C),𝔽₂)` be the equivariant Gysin map, `f_{R,*}:H^p(Y(R),𝔽₂)→H^{p+c}(X(R),𝔽₂)` the real pushforward of §7.6b, and `Sq=Σ_{i≥0}Sq^i` the total Steenrod square, invertible on these finite-dimensional cohomology rings. Put `m=n+2c` and write `(f_*α)|_{X(R)}=Σ_{p=0}^m ω^{m−p}β_p`. Then `β_p` is the degree-`p` component of `(Sq∘f_{R,*}∘Sq⁻¹)(α_•)` for every `0≤p≤m`, for every integer `n`, compatibly with real closed extension. The real pushforward shifts degree by `c`, the equivariant Gysin map by `2c`. This all-degree formula is taken from the source and is not derived in this section. (Benoist–Wittenberg I, Proposition 1.22.)
+
+*Needs:* §§7.6a–7.6b.
+
+**Checks.**
+
+- For `f` the identity, `Sq∘id∘Sq⁻¹` is the identity and every coordinate is unchanged.
+- For the inclusion of a real point in `ℙ¹_R`, `n=0` and `m=2`: the real pushforward sends `1` to the generator `a` of `H¹(ℙ¹(R),𝔽₂)`, and `Sq(a)=a` since `a²=0`. So the restriction of the class of the point is `ωa`, with coordinate `a` in degree one; a shift of `2` on the real locus would give zero.
+- For `Y=Spec C` over `X=Spec R` (`c=0`), `Y(R)` is empty, so the right side is zero; the Gysin map `H_G⁰(Y(C),𝔽₂)=𝔽₂→H_G⁰(pt,𝔽₂)=𝔽₂` is the norm, multiplication by two, hence zero, and `H_G^n(Y(C),𝔽₂)=0` for `n>0`.
+
+### 7.22 Quotients of complex loci by conjugation
+
+Let `R` be real closed, `C=R(i)`, `G=Gal(C/R)`, `X` a separated scheme of finite type over `R`, and call a `G`-invariant locally closed semialgebraic subset `V⊂X(C)` a *locus subspace*; its site has the open semialgebraic subsets of `V` and finite covers. Extend the equivariant sheaves and derived invariant cohomology with supports of §7.6a to locus subspaces by the same definitions on their sites.
+
+Construct the quotient `π:X(C)→X(C)/G`. For an affine open `X_j=Spec R[x_1,…,x_N]/I_j` of a finite affine cover of `X`, `X_j(C)⊂C^N` is `G`-invariant. Writing `x_k=a_k+ib_k`, conjugation is `(a,b)↦(a,−b)`, and the polynomial map `q_j(a,b)=((a_k)_k,(b_kb_l)_{k≤l})` is proper on the closed set `X_j(C)`, with fibers exactly the `G`-orbits. So `X_j(C)/G=q_j(X_j(C))` is a closed semialgebraic subset of an affine space, and these glue along the invariant opens `(X_j∩X_{j′})(C)` to a separated, locally complete semialgebraic space `X(C)/G` with a finite atlas, containing `X(R)` as a closed subspace. Prove:
+
+1. For every locus subspace `V`, `π(V)=V/G` is locally closed in `X(C)/G`, and `π|_V:V→V/G` is the quotient: every continuous semialgebraic `G`-invariant map out of `V` factors uniquely through it. For an invariant open `W⊂V`, `W/G` is open in `V/G` and is the quotient of `W`.
+2. If `G` acts freely on `V`, that is `V∩X(R)=∅`, then `π|_V` is a two-sheeted covering trivialized by a finite open cover: on each of the finitely many invariant open sets `V∩X_j(C)∩{b_k≠0}`, the half `{b_k>0}` maps homeomorphically onto its image, the other half being its conjugate, and these images cover `V/G`.
+3. The construction is independent of the affine cover and of the coordinates, and commutes with extension of real closed fields.
+
+*Needs:* §7.6a.
+
+**Checks.**
+
+- For `X=𝔸¹`, `q(a,b)=(a,b²)`: `X(C)/G` is the closed half-plane, `X(R)` its boundary line and the free part `U/G` the open upper half-plane.
+- For `X=Spec R[x]/(x²+1)`, the two points `(0,±1)` form one free orbit and `X(C)/G` is a point; for `X=Spec R`, `X(C)/G` is a point that is not a free orbit.
+- The squares `b_k²` alone do not separate orbits; the mixed products `b_kb_l` are needed: on `𝔸²`, `(0,0,1,1)` and `(0,0,1,−1)` in the coordinates `(a_1,a_2,b_1,b_2)` have the same squares `b_1²,b_2²` but lie in different orbits, and `b_1b_2` separates them.
+
+### 7.23 Equivariant sheaves on locus subspaces
+
+For a locus subspace `V` (§7.22) and `G`-equivariant abelian sheaves on its site, prove the following.
+
+1. Extension by zero: for an invariant open semialgebraic `j:W→V` with closed complement `i:Z→V`, the functor `j_!` on equivariant sheaves is exact and left adjoint to `j^*`, with the exact sequence `0→j_!j^*F→F→i_*i^*F→0`, natural in `F`, compatible with restriction to smaller invariant opens and with change of supports.
+2. Free descent: if `G` acts freely on `V`, with the covering `π:V→V/G` of §7.22, then `F↦F_desc=(π_*F)^G` is an equivalence from equivariant sheaves on `V` to sheaves on `V/G`, with inverse `π^*`. For every invariant closed `Z⊂V` it gives `H_{G,Z}^q(V,F)≅H_{Z/G}^q(V/G,F_desc)` for all `q`, natural in `F` and compatible with restriction to invariant opens, change of supports and extension of real closed fields. Route: on each trivializing set of §7.22 (2) an equivariant sheaf is determined by its restriction to one half, and these identifications glue; the equivalence carries `Γ_Z(V,−)^G` to `Γ_{Z/G}(V/G,−)`. More generally, for an invariant open `j:W→V` on which `G` acts freely, with `j′:W/G→V/G`, and an equivariant sheaf `F` on `W`, `H_{G,Z}^q(V,j_!F)≅H_{Z/G}^q(V/G,j′_!F_desc)`: the sheaves `R^q(π_*−)^G(j_!F)` vanish for `q>0`. This vanishing is a target of this item, with the facts it rests on: the prime filters of open semialgebraic subsets of `V/G` are the points of its site and are conservative; at such a point the stalk of `R^q(π_*−)^G(E)` is the cohomology of `G` with coefficients in the stalk of `π_*E`; and for `E=j_!F` that module is zero over a fixed point and induced over a free orbit. For `V=X(C)` and `W=X(C)∖X(R)` this identifies the pair group with `H^q(X(C)/G,j′_!F_desc)`.
+3. Induced coefficients: for every equivariant `F`, with `F⊗ℤ[G]` carrying the diagonal action and `Z⊂V` invariant closed, `H_{G,Z}^q(V,F⊗ℤ[G])≅H_Z^q(V,F)`, the right side forgetting the action, naturally in `F` and compatibly with restriction and change of supports. Route: `f⊗g↦g⁻¹f⊗g` identifies `F⊗ℤ[G]` with the sheaf coinduced from the underlying sheaf of `F`, and derived invariants of a coinduced sheaf are its derived sections.
+
+*Needs:* §§7.6a, 7.22.
+
+**Checks.**
+
+- For `V=X(C)` with `X=Spec R[x]/(x²+1)`, a free orbit, descent of the constant sheaf `ℤ` is `ℤ` on the point `V/G`, so `H_G^q(V,ℤ)` is `ℤ` for `q=0` and zero for `q>0`. Group cohomology of `G` instead would give `𝔽₂` in every positive even degree.
+- For `X=Spec R`, `V=X(C)` is a fixed point, and `H_G²(V,ℤ)=𝔽₂` while `H_G²(V,ℤ[G])=0=H²(V,ℤ)`: the induced coefficients remove the group cohomology, and freeness cannot be dropped from item 2.
+- For `W=U=X(C)∖X(R)` and `Z=X(R)`, item 1 gives the pair group `H_G^q(X(C),j_!j^*ℤ)` and its long exact sequence. For `X=Spec R`, `U` is empty and the pair group vanishes in every degree, while `H_G^q(X(C),ℤ)` is the whole group cohomology.
+
+### 7.25 Finite Borel approximation
+
+Let `V⊂X(C)` be a locus subspace (§7.22), `Z⊂V` an invariant closed semialgebraic subset, `F` an equivariant abelian sheaf on `V` and `s≥1`. Let `S^s={ib : b=(b_0,…,b_s)∈R^{s+1}, Σ_jb_j²=1}⊂𝔸^{s+1}(C)`, on which conjugation is the antipodal map. Then `V×S^s⊂(X×𝔸^{s+1})(C)` is a locus subspace with free action. Put `V_s=(V×S^s)/G` and `Z_s=(Z×S^s)/G` (§7.22), and let `F_s` be the descent (§7.23) of `pr_V^*F`; it retains the action of `G` on `F` as monodromy. The composite of pullback along `pr_V` and the descent isomorphism of §7.23,
+`H_{G,Z}^i(V,F)→H_{G,Z×S^s}^i(V×S^s,pr_V^*F)≅H_{Z_s}^i(V_s,F_s)`,
+is an isomorphism for `i<s` and injective for `i=s`, compatibly with the equatorial inclusions `S^s⊂S^{s+1}` (`b_{s+1}=0`) as `s` increases, with restriction to invariant opens and with extension of real closed fields. This approximation is taken from the source and is not derived in this section. (Benoist–Wittenberg I, §1.1.5, equation (1.17).)
+
+*Needs:* §§7.6a, 7.22–7.23.
+
+**Checks.**
+
+- For `V` a real point, `s=1` and `F=ℤ`: `V_1=S¹/{±1}` is a circle, and `H⁰=ℤ=H⁰(G,ℤ)`; at the excluded degree `i=s=1`, `H¹(V_1,ℤ)=ℤ` while `H¹(G,ℤ)=0`, so only injectivity holds there.
+- For `V` a real point, `s=2` and `F=ℤ(1)`: `F_2` is the nonconstant rank-one sheaf on the real projective plane, with `H¹=𝔽₂=H¹(G,ℤ(1))`; a constant descended sheaf would give `H¹=0`.
+- For `Z=∅` both sides vanish in every degree.
+
+### 7.26 Steenrod squares with supports, and their equivariant form
+
+Let `V` be a locus subspace (§7.22) or the quotient `V′/G` of a locus subspace `V′` with free action (§7.22), `Z⊂V` a closed semialgebraic subset, invariant when `V` is a locus subspace, and `a,b≥0`. The squares of §7.6b extend to additive operations `Sq^a:H_Z^b(V,𝔽₂)→H_Z^{a+b}(V,𝔽₂)`, and likewise on the pair groups `H^b(V,j_!𝔽₂)` for an open semialgebraic `j:W→V`, invariant when `V` is a locus subspace, natural for pullback and change of supports, with `Sq⁰=id`, `Sq^ax=0` for `a>b`, `Sq^bx=x²` for `x` of degree `b`, the Cartan formula `Sq^a(xy)=Σ_{c+e=a}Sq^cx·Sq^ey` with supports in the intersection, the Adem relations `Sq^aSq^b=Σ_{c=0}^{⌊a/2⌋}binom(b−c−1,a−2c)·Sq^{a+b−c}Sq^c` modulo two for `0<a<2b`, and `Sq¹` equal to the Bockstein of `0→ℤ/2→ℤ/4→ℤ/2→0`, the reduction of the integral Bockstein. They commute with extension of real closed fields. On equivariant cohomology of a locus subspace `V` define `Sq^a:H_{G,Z}^b(V,𝔽₂)→H_{G,Z}^{a+b}(V,𝔽₂)` by transporting the squares of `H_{Z_s}^*(V_s,𝔽₂)` through the approximations of §7.25 with `s>a+b`; the result is independent of `s`, commutes with extension of real closed fields and satisfies the same identities. Over `ℝ`, for `V=X(C)` and `V=X(R)`, these are the Steenrod squares of singular and Borel cohomology under the comparisons of §7.6a. These identities are taken from the source and are not derived in this section. (Benoist–Wittenberg I, §§1.6.3–1.6.4.)
+
+*Needs:* §§7.6a–7.6b, 7.22, 7.25.
+
+**Checks.**
+
+- On `ℙ²(R)`, with `a` the generator of `H¹`, `Sq¹a=a²≠0` and `Sq²a=0`; on the circle `ℙ¹(R)` the generator has `Sq¹=0`, since its square vanishes.
+- At a real point, `H_G^*(pt,𝔽₂)=𝔽₂[ω]` and `Sq¹ω=ω²`; the equivariant squares do not vanish above the dimension of the space, unlike the ordinary ones.
+- `Sq^a(1)=0` for `a>0`, and `Sq^a(0)=0`.
+
+### 7.27 Vanishing above twice the dimension
+
+Let `X` be a separated scheme of finite type over a real closed field `R`, of dimension `d`, `U=X(C)∖X(R)` with `j:U→X(C)`, and `F` a `G`-equivariant abelian sheaf on `X(C)`. Then `H_G^q(U,F)=0` and `H_G^q(X(C),j_!j^*F)=0` for `q>2d`; through §7.23 these are the cohomology of `U/G` and the pair cohomology of `(X(C)/G,X(R))` with descended coefficients. Hence restriction `H_G^q(X(C),F)→H_G^q(X(R),F)` is an isomorphism for `q>2d` and surjective for `q=2d`, by the long exact sequence of the pair. This vanishing is taken from the source and is not derived in this section. (Benoist–Wittenberg I, §1.1.3, equations (1.8)–(1.9).)
+
+*Needs:* §§7.6a, 7.22–7.23.
+
+**Checks.**
+
+- For `X=Spec R` (`d=0`), `U` is empty, both groups vanish in every degree, and restriction is the identity of `H^q(G,F)`.
+- For `X=𝔸¹` (`d=1`), `U/G` is the open upper half-plane and `X(C)` contracts equivariantly to the real point `0`, so restriction `H_G^q(X(C),ℤ)→H_G^q(X(R),ℤ)` is an isomorphism `H^q(G,ℤ)→H^q(G,ℤ)` in every degree, consistent with the bound.
+- Injectivity in degree `2d` is not asserted: for `X=Spec C` viewed over `R` (`d=0`), `X(R)` is empty and `H_G⁰(X(C),ℤ)=ℤ` restricts to zero, surjective but not injective in degree `2d=0`.
+
 ### Examples
 
 The point, projective spaces, pointed curves and the two rulings on `ℙ¹×ℙ¹` separate each rational standard predicate from a tempting stronger or weaker one. An elliptic curve with a cubic period separates Grothendieck's level filtration from the rational part of the Hodge filtration. Real-point and empty-real curves separate genus, topological and Hodge tests. The norm coefficient at `n=3`, the quaternionic weight-four quadratic space, and the two-split-place condition are explicit calculations fixing normalization errors which an elaboration check alone cannot detect. The arithmetic application remains conditional on its exact local and global inputs.
@@ -1782,6 +1918,8 @@ PeriodsAndSpecialValues uses the formal period presentation, its marked evaluati
 
 The finite-field Künneth theorem of §7.4 takes the canonical integral factor family as an explicit hypothesis, so that any later roadmap holding such a family can apply the theorem. **WeilConjectures** WC.6.1 constructs, for every smooth proper scheme over a finite field, the unique canonical integral Frobenius factors `Π_i∈ℤ[T]`: constant coefficient one, image `det(1-TF|H^i)` for every `ℓ≠p`, roots of absolute value `q^{-i/2}` in every complex embedding, and `Π_i=1` above twice the dimension. These satisfy the theorem's hypothesis, and applying the theorem to them gives `C_ℚ` for the `ℓ`-adic cohomology of every smooth projective variety over a finite field, at every `ℓ≠p` with one set of rational representatives.
 
+**AdmissiblePairsAndPadicHodgeStructures** §§2.5 and 6.3 use §6.13's reduction of a tensor functor to its reconstructed closed subgroup. **SheafConvolutionOnAbelianVarieties** §2.2 uses §6.15's kernel criterion for its arithmetic–geometric exact sequence. **RealSurfacePeriodIndex** §§5.6, 5.8 and 8.9 use §7.20's torsion-free divisor cokernel. **AlgebraicTopologyPartII** §6.1 uses the quotients and equivariant sheaf operations of §§7.22–7.23 on locus subspaces and the vanishing of §7.27, §8.1 the finite Borel approximation of §7.25, §12.1 the all-degree Steenrod-conjugated real pushforward of §7.21, and Layer 12 the squares with supports of §7.26.
+
 ## Scope and ownership
 
 This roadmap owns graded correspondences, adequate relations on cycles, the contravariant category of pure motives, realization compatibility, numerical semisimplicity, finite correspondences, effective and geometric motives and their higher-Chow comparisons, Nori's diagram construction and its geometric realization, neutral and relative Tannaka reconstruction, and formal periods. It also owns the interfaces that distinguish rational, integral, equivariant, and arithmetic cycle conjectures, including Grothendieck's generalized Hodge conjecture and the coniveau and level filtrations it compares. Building the full constructions and the proof routes above is part of the roadmap: a theorem about an abstract realization does not supply a geometric realization.
@@ -1807,7 +1945,7 @@ The library contracts use Mathlib `6b7abb3` and Tau Ceti `a91d3aa`. Roadmap cont
 
 Use Mathlib's `AlgebraicGeometry.Scheme`, over-categories, proper/smooth/projective morphism predicates, fiber products, `Submodule`, `TensorProduct`, `ModuleCat`, `FGModuleCat`, `LinearMap`, `LinearEquiv`, `Coalgebra`, `Bialgebra`, and `HopfAlgebra`. `CategoryTheory.Idempotents.Karoubi`, its morphisms, `toKaroubi`, preadditivity and idempotent completeness supply the envelope. Section 1.1 equips this envelope with the rational scalar action inherited from correspondences, using the library preadditive structure. `ExactPairing`, `RigidCategory`, `MonoidalCategory`, `SymmetricCategory`, biproducts, `DerivedCategory`, distinguished triangles, and `TStructure` retain their library meaning. For the Nisnevich and cdh sites of Layer 4, `GrothendieckTopology`, `Sheaf`, sheafification, `GrothendieckTopology.MayerVietorisSquare` with its sheaf condition and Mayer–Vietoris sequence, `Sheaf.H` and `GrothendieckTopology.Point` are the generic carriers; §4.3 restricts the supplied Nisnevich topology and squares to `Sm k` and constructs transfer structures; §4.10 constructs the cdh comparison.
 
-Use Tau Ceti's `FGComoduleCat` and its `Finite/Monoidal` modules. The `Algebra/Coalgebra/Comodule/Finite/Abelian` module supplies abelianness and exactness of the forgetful functor over a field; it proves the stronger Noetherian-base, flat-coalgebra statement. This result is a dependency, not another reconstruction target. `Algebra/AlgebraicGroup/Representation/Comodule/Equivalence` and the `Representation/Tannaka` modules supply the known-Hopf comparison, including `TauCeti.Tannaka.tensorAutFunctor` and `pointsFunctorIsoTensorAutFunctor`. They do not imply neutral reconstruction before its coefficient Hopf algebra is constructed.
+Use Tau Ceti's `FGComoduleCat` and its `Finite/Monoidal` modules. The `Algebra/Coalgebra/Comodule/Finite/Abelian` module supplies abelianness and exactness of the forgetful functor over a field; it proves the stronger Noetherian-base, flat-coalgebra statement. This result is a dependency, not another reconstruction target. `Algebra/AlgebraicGroup/Representation/Comodule/Equivalence` and the `Representation/Tannaka` modules supply the known-Hopf comparison, including `TauCeti.Tannaka.tensorAutFunctor` and `pointsFunctorIsoTensorAutFunctor`. They do not imply neutral reconstruction before its coefficient Hopf algebra is constructed. Section 6.13 also uses `TauCeti.Tannaka.bialgHomOfFunctor` from `Representation/Tannaka/Functoriality`, the Hopf algebra map attached to a monoidal functor between finite-comodule categories with a monoidal identification of their fibers, and `TauCeti.Tannaka.fiberIsoCorestrict` from the same module, the natural isomorphism from such a functor to corestriction along that map; both are at the repository's Tau Ceti pin `f98bd9c`.
 
 Use `TauCeti.Hodge.Conjugation`, `HodgeStructureOn`, its `piece` and `F`, `HodgeStructureOn.IsMorphism`, `map_piece_le`, and `tate` with `tate_piece` from `Geometry/Hodge/{Structure,Morphism,Tate/Basic}`. Section 7.1a uses `RationalHodgeSubstructure` from `Geometry/Hodge/RationalSubstructure`, with its lattice operations, its complexification `WC` and the image `ofRationalMorphismRange` of a rational Hodge morphism. The Tate structure `tate m` has weight `-2m` and its only piece is indexed by `-m`. `TauCeti/CategoryTheory/Monoidal/Rigid/Biproduct` already supplies duals of finite biproducts; the corresponding general construction is not repeated. `CategoryTheory/GrothendieckGroup/Triangulated` supplies `TriangulatedK0`, `of`, triangle relations, `of_shift_one`, `lift`, and `map`. The graded carriers are `TauCeti.GradedVectorSpace` from `Algebra/Category/GradedVectorSpace/Basic`, `TauCeti.gradedCochainComplex` from `Algebra/Homology/GradedCochainComplex`, and the tensor signs in `Algebra/Module/GradedModule/KoszulTensor`. Section 2.1 equips integer-graded vector spaces with the categorical Koszul symmetry and restricts to finite total dimension.
 
@@ -1922,3 +2060,4 @@ Locators above use printed pages unless a version or PDF page is stated. The fol
 - K. Künnemann, [Higher Picard varieties and the height pairing](https://doi.org/10.1353/ajm.1996.0033), Amer. J. Math. 118 (1996), pp.781–797; §5, equations (15)–(17), Conjecture 5.2, pp.786–787, and Theorem 6.1, p.788. These give the rational primitive-height formulation and curve normalization used in §7.17.
 - K. Künnemann, [Height pairings for algebraic cycles on abelian varieties](https://www.numdam.org/article/ASENS_2001_4_34_4_503_0.pdf), Ann. Sci. ENS 34 (2001), pp.503–523; §1, Assumptions 1.2–1.3, Lemma 1.5, Theorem 1.6 and Corollary 1.7, pp.505–507, for construction hypotheses, field descent and the abelian case.
 - S.-W. Zhang, [Gross–Schoen cycles and dualising sheaves](https://arxiv.org/pdf/0812.0371v1), §5.3, pp.82–83 of this preprint, for the primitive-height convention in the abelian-variety application; §2.1, pp.19–20, for orthogonal arithmetic lifts.
+- Hélène Esnault, Phùng Hô Hai and Xiaotao Sun, [On Nori’s fundamental group scheme](https://page.mi.fu-berlin.de/esnault/preprints/helene/83nori070514c.pdf), author version (2007), Appendix A, Theorem A.1, pp.20–21.

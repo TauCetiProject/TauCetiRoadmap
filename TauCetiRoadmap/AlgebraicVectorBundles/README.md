@@ -59,6 +59,7 @@ label, with Tau Ceti paths relative to `TauCeti/AlgebraicGeometry/`:
 
 - L0A (sheaves of modules) is Layer 1 for stalks of pullback and strong monoidal pullback; the
   symmetric monoidal closed structure on `X.Modules` is Tau Ceti's Modules/TensorProduct.lean.
+  Its §1.3 gives the coordinates of sections of the free rank-one sheaf.
 - L0B (quasi-coherent and finite locally free sheaves) is Layer 2 for exactness of flat pullback,
   finite presentation of pullback along morphisms of ringed spaces and flat base change of
   internal Hom into an arbitrary target; the rest is Tau Ceti's
@@ -233,6 +234,70 @@ four laws just named.
   objects `a`, `b` to the one-object category, both with the trivial topology and constant
   coefficients `k`, the left adjoint of pushforward sends `(N_a, N_b)` to `N_a ⊕ N_b`, so `δ` at
   `E = F = 𝒪` is a map `k² → k⁴`.
+
+### 1.3 Sections of the free rank-one sheaf in coordinates
+
+For a ringed space `X` (Conventions), `𝒪_X`-modules `E` and `F`, an open `U` and sections
+`s ∈ Γ(U, E)`, `t ∈ Γ(U, F)`, write `s ⊗ t ∈ Γ(U, E ⊗ F)` for the image of the pure tensor under
+the sheafification unit `Γ(U, E) ⊗_{Γ(U, 𝒪_X)} Γ(U, F) → Γ(U, E ⊗ F)`; on schemes this is Tau
+Ceti's `Scheme.Modules.tmulRight`, with its bilinearity, restriction and unitor laws
+(`Scheme.Modules.rightUnitor_hom_app_tmulRight`, `Scheme.Modules.leftUnitor_hom_app_tmulRight`).
+Let `O_X` be the free sheaf on one generator (Mathlib's `SheafOfModules.free PUnit`; on a scheme,
+Tau Ceti's `TauCeti.AlgebraicGeometry.InvertibleSheaf.trivial X`) with tautological global section
+`g_X` (Mathlib's `SheafOfModules.freeSection`), and for `t ∈ Γ(U, O_X)` let `coord(t) ∈ Γ(U, 𝒪_X)`
+be its coefficient in Tau Ceti's basis `TauCeti.SheafOfModules.freeBasis` at `PUnit`;
+`TauCeti.SheafOfModules.freeBasis_apply` identifies the basis vector with `g_X|_U`, so
+`t = coord(t) · g_X|_U` and `coord(g_X) = 1`. Reuse this basis and the cited forward tensor-pullback
+formula; prove the remaining coordinate comparisons below:
+
+- Tau Ceti's `TauCeti.SheafOfModules.freePUnitIsoUnit` sends `t` to `coord(t)`.
+- For every `𝒪_X`-module `E`, the isomorphisms `E ⊗ O_X ≅ E` and `O_X ⊗ E ≅ E` (Tau Ceti's
+  `TauCeti.SheafOfModules.tensorProductFreePUnitIsoRight` and
+  `TauCeti.SheafOfModules.tensorProductFreePUnitIsoLeft`; for invertible sheaves on a scheme,
+  `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso` and
+  `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialLeftIso`) send `s ⊗ t` and `t ⊗ s` to
+  `coord(t) · s`. On `O_X ⊗ O_X ≅ O_X` the tensor of sections is therefore multiplication of
+  coordinates: `t ⊗ t′` goes to the section with coordinate `coord(t) · coord(t′)`, and
+  `g_X ⊗ g_X` to `g_X`.
+- For a morphism of ringed spaces `(f, φ) : Y → X`, let `f^♯ : Γ(U, E) → Γ(f⁻¹U, f^*E)` be the map
+  on sections of the unit of `SheafOfModules.pullbackPushforwardAdjunction φ`. Reuse Tau Ceti's
+  formula that the comparison `δ` of §1.2 sends `f^♯(s ⊗ t)` to `f^♯ s ⊗ f^♯ t` (Tau Ceti's
+  `SheafOfModules.pullback_δ_app_unit_tmul`), so the strong monoidal tensor map `δ⁻¹` sends
+  `f^♯ s ⊗ f^♯ t` to `f^♯(s ⊗ t)`; the unit isomorphism `f^*𝒪_X → 𝒪_Y` (Mathlib's
+  `SheafOfModules.pullbackObjUnitToUnit φ`) sends `f^♯ r` to `φ(r)`; and the isomorphism
+  `f^*O_X ≅ O_Y` (Mathlib's `SheafOfModules.pullbackObjFreeIso φ PUnit`) sends `f^♯ t` to the
+  section with coordinate `φ(coord(t))`, in particular `f^♯ g_X` to `g_Y`.
+
+Route: `freePUnitIsoUnit` is inverse to the basis inclusion `ιFree`, which sends `1` to `g_X`
+(Tau Ceti's `TauCeti.SheafOfModules.freePUnitIsoUnit_inv`). The two tensor isomorphisms are
+`freePUnitIsoUnit` in one factor followed by the unitor, and the unitors send `s ⊗ r` and
+`r ⊗ s` to `r · s`. The unit clause is the adjunction identity
+`SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit` with
+`SheafOfModules.unitToPushforwardObjUnit_val_app_apply`. The free clause is
+`SheafOfModules.pullback_map_ιFree_comp_pullbackObjFreeIso_hom` with the naturality of the unit,
+applied to `t = coord(t) · g_X|_U`, since `f^♯(r · t) = φ(r) · f^♯ t`.
+
+*Needs:* §1.2; Mathlib `SheafOfModules.free`, `SheafOfModules.freeSection`, `SheafOfModules.ιFree`,
+`SheafOfModules.pullbackPushforwardAdjunction`, `SheafOfModules.pullbackObjUnitToUnit`,
+`SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit`,
+`SheafOfModules.unitToPushforwardObjUnit_val_app_apply`, `SheafOfModules.pullbackObjFreeIso`,
+`SheafOfModules.pullback_map_ιFree_comp_pullbackObjFreeIso_hom`; Tau Ceti
+`TauCeti.SheafOfModules.freePUnitIsoUnit`, `TauCeti.SheafOfModules.freePUnitIsoUnit_inv`,
+`TauCeti.SheafOfModules.freeBasis`, `TauCeti.SheafOfModules.freeBasis_apply`,
+`TauCeti.SheafOfModules.tensorProductFreePUnitIsoRight`,
+`TauCeti.SheafOfModules.tensorProductFreePUnitIsoLeft`, `SheafOfModules.pullback_δ_app_unit_tmul`,
+`Scheme.Modules.tmulRight`, `Scheme.Modules.rightUnitor_hom_app_tmulRight`,
+`Scheme.Modules.leftUnitor_hom_app_tmulRight`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.trivial`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialLeftIso`.
+
+**Checks.**
+- Over `Spec ℤ[ε]/(ε²)` the section with coordinate `1 + ε` has tensor square with coordinate
+  `1 + 2ε`; over `Spec ℤ/4` the section `2g` is nonzero but `2g ⊗ 2g` has coordinate `4 = 0`. A
+  coordinate map that reduced coefficients first, or ignored them, would fail one of these.
+- Along `Spec 𝔽_p → Spec ℤ`, the section with coordinate `p` pulls back to the section with
+  coordinate `0`, while `g` pulls back to `g`: the unit section stays the unit section.
 
 ### Examples
 
@@ -665,6 +730,10 @@ and direct-sum compatibilities. GroebnerGeometry, StableReduction, NilpotentOrbi
 and SchubertGeometry cite this roadmap for finite locally free sheaves, graded algebras, relative
 Spec and total spaces, which are the Tau Ceti declarations listed under Scope and ownership; the
 label lines of How to read the build say where each label resolves.
+
+FunctionFieldArithmeticPartII §§1.8, 1.31 and 1.64 take from §1.3 the coordinates of sections of
+the free rank-one sheaf: the tensor of two sections has the product of their coordinates, the
+unit section has coordinate one, and pullback acts on coordinates through the map of rings.
 
 ## Scope and ownership
 
