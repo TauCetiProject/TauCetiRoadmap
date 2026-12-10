@@ -2,11 +2,16 @@
 """Check that every roadmap names its topic, as an arXiv math subject class.
 
 A roadmap is a directory directly under `TauCetiRoadmap/` or `Completed/` that holds a `README.md`.
-Each one carries a `metadata.toml` whose only key is `topic`, one of arXiv's `math.*` classes:
+Each one carries a `metadata.toml` whose `topic` is one of arXiv's `math.*` classes:
 
     topic = "math.NT"
 
 Topics group the roadmaps by area, so that a reader can find the ones in their field.
+
+The file may also name the roadmap's facades, the TauCeti modules a reader imports to get its
+results. The progress reports say, from those modules' import headers, which results they export:
+
+    facades = ["TauCeti.NumberTheory.Chebotarev"]
 
 The topic has a file of its own rather than a line in the README because the progress tooling
 identifies the specification a coverage assessment was made against by a hash of the README
@@ -23,6 +28,7 @@ Exits 1, listing every problem, if any roadmap has no valid topic.
 from __future__ import annotations
 
 import pathlib
+import re
 import sys
 
 try:
@@ -33,6 +39,9 @@ except ModuleNotFoundError:  # Python < 3.11
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_PARENTS = [ROOT / "TauCetiRoadmap", ROOT / "Completed"]
 METADATA = "metadata.toml"
+KEYS = {"topic", "facades"}
+# A TauCeti module name: dot-separated components after the library root, guillemets allowed.
+FACADE = re.compile(r"\ATauCeti(?:\.(?:«[^»]+»|[^\s.«»/]+))+\Z")
 TAXONOMY = "https://arxiv.org/category_taxonomy"
 
 # The `math` archive of the arXiv taxonomy, in arXiv's order. arXiv gives four of these classes a
@@ -102,9 +111,20 @@ def problem(roadmap: pathlib.Path) -> str | None:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (tomllib.TOMLDecodeError, UnicodeDecodeError) as e:
         return f"{rel}: not valid TOML ({e})"
-    extra = sorted(set(data) - {"topic"})
+    extra = sorted(set(data) - KEYS)
     if extra:
-        return f"{rel}: unknown key {', '.join(extra)}; the only key is `topic`"
+        return f"{rel}: unknown key {', '.join(extra)}; the keys are `topic` and `facades`"
+    facades = data.get("facades", [])
+    if not isinstance(facades, list):
+        return f"{rel}: `facades` must be a list of module names such as [\"TauCeti.NumberTheory.Foo\"]"
+    for module in facades:
+        if not isinstance(module, str) or not FACADE.match(module):
+            hint = ""
+            if isinstance(module, str) and module.endswith(".lean"):
+                hint = f"; did you mean {module[:-5].replace('/', '.')!r}?"
+            return f"{rel}: facade {module!r} is not a TauCeti module name{hint}"
+    if len(set(facades)) != len(facades):
+        return f"{rel}: `facades` lists a module twice"
     topic = data.get("topic")
     if topic is None:
         return f"{rel}: no `topic`"

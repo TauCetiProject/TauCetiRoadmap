@@ -1,0 +1,47 @@
+<!--tauceti-status:v1 {"roadmap":"PseudodifferentialOperators","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b","ts":"2026-12-10T01:28:24Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Sym^j connection expansion of symbols; weighted-circle Bochner counterexample","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"independence of the patched global quantization from the atlas; global principal-symbol exact sequence","state":"partial"},{"id":"Layer 5","remaining":"Haar averaging for fibrewise-linear group actions on bundles","state":"partial"},{"id":"Layer 6","remaining":"index independence of s and metric for P itself; the four-dimensional W^(1,3) bootstrap example below the subcritical threshold","state":"partial"},{"id":"Layer 7","remaining":"classical A^z with symbol sigma^z for general positive elliptic and bundle operators; equivariant product index; K5a de Rham comparison","state":"partial"},{"id":"Layer 8","remaining":"normalized pullback on H^2; resolvent and spectral-projection intertwining","state":"partial"},{"id":"Layer 9","remaining":"continuity of pullback of distributional sections on bundles for fixed wave front cones","state":"partial"}],"readme_sha":"1beba27726fd6066fb32d8e4bf4ab512b035dcd25c8d874b8fa6a144672b859b","roadmap":"PseudodifferentialOperators","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b"}-->
+# Status: PseudodifferentialOperators
+
+This file documents the status of the PseudodifferentialOperators roadmap up until `de90b9f` (2026-12-10T01:28:24Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 2 and 3 are done. The Euclidean theory of Layers 4–6 and 9 is essentially complete and largely carried to bundles, where compact bases have Fredholm theory, Hodge theory and semilinear elliptic regularity. Still open: classical A^z beyond scalar Laplace-type operators, the equivariant product index, atlas independence, and the H² and spectral half of Layer 8.
+
+### Named results
+
+- **The Schwartz kernel theorem on vector bundles.** Distributional sections of V ⊠ Hom(W, |Λ|_N) correspond exactly to continuous linear maps from the tests of W to the distributional sections of V ([`sectionKernelOperatorEquiv`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/Section/SchwartzKernel/KernelOperator.html#TauCeti.BundleDistribution.sectionKernelOperatorEquiv)). Every kernel has a unique transposed kernel ([`existsUnique_transposeKernel`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/Section/SchwartzKernel/DistributionTranspose.html#TauCeti.BundleDistribution.existsUnique_transposeKernel)).
+- **Semilinear elliptic regularity.** On a compact n-manifold, a W^(k,p) solution of Pf = Q(f, …, f) is smooth when P is elliptic classical of order m, Q is smooth fibrewise multilinear and (k − m + 1)p > n ([`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Bootstrap.html#TauCeti.IsSectionClassicalElliptic.exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply)).
+- **The Hodge–Kodaira decomposition.** On a compact oriented Riemannian manifold, every L² form of positive degree is Dα + h + δβ, with h weakly closed and coclosed ([`range_adjoint_weakCodifferential_sup_harmonicSpace_sup_range_adjoint_weakExtDeriv`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/L2Form/Laplacian/ClosedRange.html#TauCeti.L2Form.range_adjoint_weakCodifferential_sup_harmonicSpace_sup_range_adjoint_weakExtDeriv)).
+- **Green operators are pseudodifferential.** On a compact manifold, the group inverse of a formally self-adjoint elliptic classical operator is classical, and so is the Green operator of an elliptic complex ([`groupInverse_mem_sectionClassicalPseudodifferentialOperators`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Green.html#TauCeti.IsSectionClassicalElliptic.groupInverse_mem_sectionClassicalPseudodifferentialOperators)).
+- **The product index formula.** For elliptic classical P and Q of positive order with elliptic formal adjoints, the even-to-odd block of D_P ⊗ 1 + Γ ⊗ D_Q is Fredholm with index ind P · ind Q ([`index_evenToOddPart_gradedTensorSum_hermitianDilation`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/GradedTensorSum.html#TauCeti.IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation)). The formula also holds on L² sections of the external tensor product ([`finrank_ker_lpSectionExternalProductBlock_sub`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/GradedTensorSum.html#TauCeti.IsSectionClassicalElliptic.finrank_ker_lpSectionExternalProductBlock_sub)).
+
+### Notable definitions and infrastructure
+
+- **The full-symbol quotient.** Fix charts in which every operator has a full symbol. Then operators modulo order −∞ are exactly compatible families of full symbols modulo smoothing families, and composition is chartwise composition of symbols. This holds on bundles ([`sectionPatchedQuantizationQuotientEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/FullSymbol/Quotient.html#TauCeti.sectionPatchedQuantizationQuotientEquiv)) and in the scalar case ([`patchedQuantizationQuotientEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/FullSymbol/Quotient.html#TauCeti.patchedQuantizationQuotientEquiv)).
+- **Seeley's weakly parametric calculus.** For full expansions, the resolvent integral of an operator-valued parametrix is classical ([`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Symbol/WeakParameter/Expansion/Basic.html#TauCeti.WeakParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight)). It makes scalar Laplace-type powers classical.
+- **The first positive eigenvalue.** For a nonnegative self-adjoint operator with compact resolvent, the first positive eigenvalue is the minimum of the Rayleigh quotient off the kernel, and the Green operator has norm 1/λ₁ ([`firstPositiveEigenvalue`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearPMap/Spectral/FirstPositiveEigenvalue.html#LinearPMap.firstPositiveEigenvalue)).
+
+### Roadmap coverage
+
+Layers 2 and 3 are done; the other seven layers are partial.
+
+- **Layer 1** lacks the Sym^j∇^j connection expansion and the weighted-circle Bochner counterexample.
+- **Layer 3** is complete now that the bundle kernel theorem has its transpose comparison, the last gap.
+- **Layer 4** has full-symbol composition, adjoints, the fixed-chart quotient and square partitions, both scalar and on bundles. Missing: atlas independence and the global principal-symbol exact sequence.
+- **Layer 5** has bundle Besov mapping and the Schauder theorem for distributional sections ([`isLocallyCkHolderAt_extendBundleDistributionCLM_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Besov/BundleDistribution.html#TauCeti.IsSectionClassicalElliptic.isLocallyCkHolderAt_extendBundleDistributionCLM_iff)). Haar averaging covers only scalar operators.
+- **Layer 6** has semilinear regularity above the threshold (k − m + 1)p > n. It lacks index independence from s and the metric for P itself, and the four-dimensional W^(1,3) example sits below that threshold.
+- **Layer 7** has the graded product index on L² sections and the tensor-sum formula for the external-product rough Laplacian. It also has Green operators for complexes and scalar Laplace-type powers. Missing: A^z for general positive elliptic and bundle operators, the equivariant product index, and the comparison with K5a's Hodge objects.
+- **Layer 8** has Sunada isospectrality for weak H¹ eigenspaces, the H² realization of 1 − Δ, and normalized pullback preserving H¹.
+- **Layer 9** is complete on ℝⁿ, with wave front estimates on bundles. Continuity of pullback on bundles is not established.
+
+## The frontier
+
+- **Classical elliptic powers.** A^z should be classical with symbol σ^z for general positive elliptic operators and on bundles. Real powers of positive bundle symbols are in place ([`sectionSymbolRpow`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Rpow.html#TauCeti.sectionSymbolRpow)).
+- **Global symbol calculus.** Atlas independence of the patched quantization, and the principal-symbol exact sequence on bundles.
+- **The equivariant product index.** The equivariant small-cone external product still has to be quantized and its indices compared. Haar averaging on bundles comes first.
+- **The four-dimensional bootstrap.** W^(1,3) solutions of Df = Q(f,f) are known to be continuous. To reach smoothness, they must first be lifted into the range (k − m + 1)p > 4, for example W^(1,6), where the general theorem applies.
+- **Layer 8 transplantation.** What remains is the H² domain identification under normalized pullback and the intertwining of resolvents and spectral projections.

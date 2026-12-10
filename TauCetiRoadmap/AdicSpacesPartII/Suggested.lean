@@ -1,11 +1,15 @@
-import Mathlib
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.RingTheory.RingHom.Etale
+import Mathlib.RingTheory.RingHom.Smooth
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Analytic
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Completion.Homeomorph
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.GlobalSections
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.SheafyRing
 import TauCeti.RingTheory.Huber.Padic.Field
-import TauCeti.RingTheory.Huber.Completion
+import TauCeti.RingTheory.Huber.Completion.Basic
 import TauCeti.Topology.Spectral.ProConstructible
 
 /-!

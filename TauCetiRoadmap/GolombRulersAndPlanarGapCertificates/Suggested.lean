@@ -15,7 +15,7 @@ import TauCeti.Combinatorics.Additive.Sidon.SidonNumber
 # Golomb rulers and planar gap certificates: suggested interfaces
 
 **The roadmap is `README.md`, which is definitive.** This file only checks that its proposed
-mathematical interfaces can be stated at the repository pins. The 96 admitted targets are a
+mathematical interfaces can be stated at the repository pins. The 90 admitted targets are a
 research programme, not a proof of those targets and not a solution of Erdős #30. Every
 definition has a body; `sorry` occurs only at roadmap targets. Numerical statements are narrow
 finite examples in the scopes documented by the roadmap.
@@ -957,7 +957,7 @@ def CoverBound (L j : ℕ) : Prop :=
 
 /-- Target 4.3.2: a certified `CoverBound` row transfers to every planar gap inventory. -/
 theorem rankRow_of_coverBound {q L j : ℕ} {D : Finset (ZMod (q ^ 2 + q + 1))}
-    (hq : 0 < q) (hD : IsCyclicPlanar q D) (h : CoverBound L j) :
+    (hq : 0 < q) (hD : IsCyclicPlanar q D) (hj : j ≤ q + 1) (h : CoverBound L j) :
     j ≤ ((gapInventory D).filter fun g => g ≤ L).card := by
   sorry
 
@@ -980,7 +980,8 @@ theorem inventory_rankWeight_bound {d u : ℤ} {w : ℕ → ℤ} {T : ℕ → �
 /-- Target 4.3.5: an inventory exclusion at cap `M` forces a gap above `M`. -/
 theorem largestGap_gt_of_inventory_exclusion {q M : ℕ} {D : Finset (ZMod (q ^ 2 + q + 1))}
     (hq : 0 < q) (hD : IsCyclicPlanar q D) (hinv : IsMultiplierInvariant D 2)
-    (hM : ∀ I : Finset ℕ, LabelledHalvingInventory (q + 1) I → InventoryCap M I →
+    (T : ℕ → ℕ) (hT : ∀ j ∈ Finset.Icc 1 (q + 1), CoverBound (T j) j)
+    (hM : ∀ I : Finset ℕ, RankedInventory T (q + 1) I → HalvingClosed I → InventoryCap M I →
       I.sum id ≠ q ^ 2 + q + 1) :
     M < largestGap D := by
   sorry

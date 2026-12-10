@@ -36,7 +36,7 @@ import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Code.OrthogonalQuotie
 import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Code.Quadratic
 import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Discriminant
 import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Even
-import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Golay
+import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Golay.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Monomial
 import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Naturality
 import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Real
@@ -790,15 +790,15 @@ theorem coe_monomialAutEquivEuclideanDual_apply [Fintype ι] [DecidableEq ι] (C
 /-- **Hermitian duality** through the sesquilinear-form API, with the pinned orientation
 `hσ(x, y) = ∑ xᵢ σ(yᵢ)`. -/
 theorem sesquilinearForm_apply [Fintype ι] (σ : F ≃+* F) (x y : ι → F) :
-    σ.sesquilinearForm x y = ∑ i, x i * σ (y i) :=
-  RingEquiv.sesquilinearForm_apply σ x y
+    (σ : F →+* F).sesquilinearForm x y = ∑ i, x i * σ (y i) :=
+  RingHom.sesquilinearForm_apply (σ : F →+* F) x y
 
 theorem nondegenerate_sesquilinearForm [Fintype ι] (σ : F ≃+* F) :
-    (σ.sesquilinearForm (ι := ι)).Nondegenerate :=
-  RingEquiv.nondegenerate_sesquilinearForm σ
+    ((σ : F →+* F).sesquilinearForm (ι := ι)).Nondegenerate :=
+  RingHom.nondegenerate_sesquilinearForm (σ : F →+* F) σ.injective
 
 example [Fintype ι] (σ : F ≃+* F) (C : LinearCode F ι) :
-    σ.galoisDual C = C.orthogonalBilin σ.sesquilinearForm :=
+    σ.galoisDual C = C.orthogonalBilin (σ : F →+* F).sesquilinearForm :=
   RingEquiv.galoisDual_def σ C
 
 theorem mem_galoisDual [Fintype ι] (σ : F ≃+* F) (C : LinearCode F ι) (y : ι → F) :
@@ -850,14 +850,14 @@ theorem mem_orthogonalComplement_coordinatePower_iff (A : FiniteBilinearModule) 
 theorem natCard_mul_natCard_orthogonalComplement (A : FiniteBilinearModule) [Fintype ι]
     (hA : A.IsNondegenerate) (C : AdditiveCode A ι) :
     Nat.card C * Nat.card ((A.coordinatePower ι).orthogonalComplement C) = Nat.card (ι → A) :=
-  FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement _
+  FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement
     (hA.coordinatePower ι) C
 
 theorem orthogonalComplement_orthogonalComplement (A : FiniteBilinearModule) [Fintype ι]
     (hA : A.IsNondegenerate) (C : AdditiveCode A ι) :
     (A.coordinatePower ι).orthogonalComplement
         ((A.coordinatePower ι).orthogonalComplement C) = C :=
-  FiniteBilinearModule.IsNondegenerate.orthogonalComplement_orthogonalComplement _
+  FiniteBilinearModule.IsNondegenerate.orthogonalComplement_orthogonalComplement
     (hA.coordinatePower ι) C
 
 theorem coordinatePower_quadratic (A : FiniteQuadraticModule) [Fintype ι] (x : ι → A) :
@@ -1310,7 +1310,7 @@ theorem mem_lattice {C : AdditiveCode (ZMod m) ι} {x : ι → ℚ} :
     x ∈ lattice m C ↔ ∃ z : ι → ℤ, (fun i ↦ (z i : ZMod m)) ∈ C ∧ (fun i ↦ (z i : ℚ)) = x :=
   ConstructionA.mem_lattice m
 
-example [Finite ι] (C : AdditiveCode (ZMod m) ι) : (lattice m C).IsLattice ℚ := inferInstance
+example [Finite ι] (C : AdditiveCode (ZMod m) ι) : (lattice m C).IsFullLattice ℚ := inferInstance
 
 theorem form_apply [Fintype ι] (x y : ι → ℚ) : form m x y = (x ⬝ᵥ y) / m :=
   ConstructionA.form_apply m x y
@@ -1362,7 +1362,7 @@ theorem integralLattice_discriminant [Fintype ι] (C : AdditiveCode (ZMod m) ι)
 
 theorem integralLattice_discriminant_of_prime [Fintype ι] {p : ℕ} [hp : Fact p.Prime]
     (C : Submodule (ZMod p) (ι → ZMod p)) (hC : C ≤ C.euclideanDual) :
-    (integralLattice ⟨p, hp.out.pos⟩ C.toAddSubgroup hC).discriminant =
+    (integralLattice p C.toAddSubgroup hC).discriminant =
       p ^ (Fintype.card ι - 2 * Module.finrank (ZMod p) C) :=
   ConstructionA.integralLattice_discriminant_of_prime C hC
 
@@ -1815,9 +1815,9 @@ theorem coordinatePowerDiscriminant_apply {hL : L.IsEven} {ι : Type*} [Fintype 
 omit [L.IsNondegenerate] in
 theorem discriminantGroupCoordinatePowerEquiv_mk (ι : Type*) [Fintype ι]
     (x : (L.coordinatePower ι).dualCarrier) :
-    L.discriminantGroupCoordinatePowerEquiv ι (Submodule.Quotient.mk x) =
-      fun i ↦ Submodule.Quotient.mk (L.coordinatePowerDualCarrierEquiv ι x i) :=
-  IntegralLattice.discriminantGroupCoordinatePowerEquiv_mk L ι x
+    IntegralLattice.discriminantGroupPiEquiv (fun _ : ι ↦ L) (Submodule.Quotient.mk x) =
+      fun i ↦ Submodule.Quotient.mk (IntegralLattice.piDualCarrierEquiv (fun _ : ι ↦ L) x i) :=
+  IntegralLattice.discriminantGroupPiEquiv_mk (fun _ : ι ↦ L) x
 
 end CoordinatePowerInterface
 

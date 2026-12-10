@@ -1,19 +1,24 @@
 import Mathlib
 import TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Quotient
-import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic
+import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Cardinality
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 import TauCeti.LinearAlgebra.IntegralLattice.Examples
+import TauCeti.LinearAlgebra.IntegralLattice.Dual.Finiteness
+import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.Affine
 import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
 import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Bilinear
 import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.OrthogonalSum
 import TauCeti.LinearAlgebra.IntegralLattice.Overlattice.OrthogonalQuotient.Quadratic
 import TauCeti.LinearAlgebra.IntegralLattice.RadicalQuotient
-import TauCeti.LinearAlgebra.IntegralLattice.RankOne
+import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Basic
+import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Characteristic
+import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Discriminant
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.D8Plus.Isometry
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.SimpleRoots
-import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE
+import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
+import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Roots
 import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 
 /-!
@@ -33,7 +38,7 @@ and the `D₈ ⊂ E₈` isometry. Where an earlier version of this file suggeste
 carried over, its disposition is recorded next to the section it belonged to, so that a removed
 target is dropped in writing rather than silently.
 
-The primary carrier is Mathlib's algebraic `Submodule.IsLattice ℚ`; the real-topological
+The primary carrier is Mathlib's algebraic `Submodule.IsFullLattice ℚ`; the real-topological
 `IsZLattice` API is not used as a replacement. The dual is literally `BilinForm.dualSubmodule`, the
 discriminant group is an actual quotient, and character duals use Mathlib's `CharacterModule`. The
 quadratic form is only constructed from an even lattice and uses `B(x,x) / 2` in
@@ -181,14 +186,14 @@ theorem discriminantGroup_eq (L : IntegralLattice V) :
 
 /-- The dual of a full lattice is again a full lattice exactly when the form is nondegenerate: this
 is where the mixin is load-bearing, since a radical vector spans a rational line inside the dual. -/
-theorem dual_isLattice_iff (L : IntegralLattice V) :
-    L.dualCarrier.IsLattice ℚ ↔ L.IsNondegenerate := by
-  rw [L.isLattice_dualCarrier_iff_nondegenerate]
+theorem dual_isFullLattice_iff (L : IntegralLattice V) :
+    L.dualCarrier.IsFullLattice ℚ ↔ L.IsNondegenerate := by
+  rw [L.isFullLattice_dualCarrier_iff_nondegenerate]
   exact (isNondegenerate_iff_form L).symm
 
-theorem dual_isLattice (L : IntegralLattice V) [L.IsNondegenerate] :
-    L.dualCarrier.IsLattice ℚ :=
-  (dual_isLattice_iff L).mpr ‹_›
+theorem dual_isFullLattice (L : IntegralLattice V) [L.IsNondegenerate] :
+    L.dualCarrier.IsFullLattice ℚ :=
+  (dual_isFullLattice_iff L).mpr ‹_›
 
 /-- The form identifies the dual lattice with the integral module dual. -/
 noncomputable abbrev dualEquivModuleDual (L : IntegralLattice V) [L.IsNondegenerate] :
@@ -297,7 +302,7 @@ theorem isLagrangian_iff (H : AddSubgroup A) :
 /-- The cardinality formula for a subgroup of a nondegenerate finite bilinear module. -/
 theorem natCard_mul_natCard_orthogonalComplement (hA : A.IsNondegenerate) (H : AddSubgroup A) :
     Nat.card H * Nat.card (A.orthogonalComplement H) = Nat.card A :=
-  TauCeti.FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement A hA H
+  TauCeti.FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement hA H
 
 /-- The explicit quotient type `H^⊥/H` used in the gluing theorem: the orthogonal complement
 modulo the copy of `H` inside it. -/
@@ -352,7 +357,7 @@ theorem orthogonalQuotient_toFiniteBilinearModule (H : AddSubgroup A) (hH : A.Is
 nondegenerate. -/
 theorem orthogonalQuotient_isNondegenerate (hA : A.IsNondegenerate) (H : AddSubgroup A)
     (hH : A.IsIsotropic H) : (A.orthogonalQuotient H hH).IsNondegenerate :=
-  TauCeti.FiniteQuadraticModule.IsNondegenerate.isNondegenerate_orthogonalQuotient A hA hH
+  TauCeti.FiniteQuadraticModule.IsNondegenerate.isNondegenerate_orthogonalQuotient hA hH
 
 end FiniteQuadraticModule
 
@@ -554,66 +559,85 @@ section RankOne
 
 variable (m : ℤ)
 
-/-- The lattice `⟨2m⟩` on the standard copy of `ℤ` in `ℚ`: nonvanishing of `m` is carried as a
-`NeZero` instance, so that the degenerate `m = 0` form stays an object of the same type. -/
-theorem rankOne_form_apply (x y : ℚ) : (rankOne m).form x y = 2 * m * x * y :=
-  _root_.TauCeti.IntegralLattice.rankOne_form_apply m x y
+/-- The lattice `⟨2m⟩` on the standard copy of `ℤ` in `ℚ`: at this pin Tau Ceti's `rankOne a` is
+the general `⟨a⟩`, so `⟨2m⟩` is `rankOne (2 * m)`; nonvanishing of `m` is carried as a `NeZero`
+instance, so that the degenerate `m = 0` form stays an object of the same type. -/
+theorem rankOne_form_apply (x y : ℚ) : (rankOne (2 * m)).form x y = 2 * m * x * y := by
+  rw [_root_.TauCeti.IntegralLattice.rankOne_form_apply]
+  push_cast
+  ring
 
-theorem rankOne_isEven : (rankOne m).IsEven := isEven_rankOne m
+theorem rankOne_isEven : (rankOne (2 * m)).IsEven := isEven_rankOne_two_mul m
 
-instance (m : ℤ) [NeZero m] : (rankOne m).IsNondegenerate := inferInstance
+instance (m : ℤ) [NeZero m] : (rankOne (2 * m)).IsNondegenerate :=
+  haveI : NeZero (2 * m) := ⟨mul_ne_zero two_ne_zero (NeZero.ne m)⟩
+  inferInstance
 
 /-- The signature records the sign of `m`, so the negative-definite case is not a special case. -/
 theorem rankOne_signature (hm : m ≠ 0) :
-    (rankOne m).signature = if 0 < m then (1, 0, 0) else (0, 0, 1) := by
+    (rankOne (2 * m)).signature = if 0 < m then (1, 0, 0) else (0, 0, 1) := by
   split_ifs with h
-  · exact rankOne_signature_of_pos h
-  · exact rankOne_signature_of_neg (lt_of_le_of_ne (not_lt.mp h) hm)
+  · exact rankOne_signature_of_pos (by positivity)
+  · exact rankOne_signature_of_neg
+      (mul_neg_of_pos_of_neg two_pos (lt_of_le_of_ne (not_lt.mp h) hm))
 
 /-- The degenerate rank-one lattice, excluded above, is still an object of the type: its signature
 is `(0,1,0)`. -/
-theorem rankOneZero_signature : (rankOne 0).signature = (0, 1, 0) := rankOne_zero_signature
+theorem rankOneZero_signature : (rankOne (2 * 0)).signature = (0, 1, 0) := by
+  rw [mul_zero]
+  exact rankOne_zero_signature
 
 variable [NeZero m]
 
+instance : NeZero (2 * m) := ⟨mul_ne_zero two_ne_zero (NeZero.ne m)⟩
+
 /-- The dual really is `(1/(2m))ℤ`, stated without identifying subtype carriers by coercion. -/
 theorem mem_rankOne_dual_iff (x : ℚ) :
-    x ∈ (rankOne m).dualCarrier ↔ ∃ z : ℤ, x = (z : ℚ) / (2 * (m : ℚ)) := by
+    x ∈ (rankOne (2 * m)).dualCarrier ↔ ∃ z : ℤ, x = (z : ℚ) / (2 * (m : ℚ)) := by
   rw [mem_rankOne_dualCarrier_iff]
+  push_cast
+  rfl
 
 /-- The class of `1/(2m)` in the dual quotient. -/
 theorem coe_rankOneGenerator :
-    ((rankOneDualGen m : (rankOne m).dualCarrier) : ℚ) = 1 / (2 * m) :=
-  coe_rankOneDualGen m
+    ((rankOneDualGen (2 * m) : (rankOne (2 * m)).dualCarrier) : ℚ) = 1 / (2 * m) := by
+  rw [coe_rankOneDualGen]
+  push_cast
+  rfl
 
 /-- The discriminant quotient, not merely its cardinality, is cyclic of order `|2m|`. -/
 noncomputable abbrev rankOneDiscriminantEquivZMod :
-    (rankOne m).DiscriminantGroup ≃+ ZMod (2 * m).natAbs :=
-  rankOneDiscriminantEquiv m
+    (rankOne (2 * m)).DiscriminantGroup ≃+ ZMod (2 * m).natAbs :=
+  rankOneDiscriminantEquiv (2 * m)
 
 /-- The quotient has the expected absolute order for either sign of `m`. -/
 theorem natCard_rankOne_discriminantGroup :
-    Nat.card (rankOne m).DiscriminantGroup = (2 * m).natAbs :=
-  _root_.TauCeti.IntegralLattice.natCard_rankOne_discriminantGroup m
+    Nat.card (rankOne (2 * m)).DiscriminantGroup = (2 * m).natAbs :=
+  _root_.TauCeti.IntegralLattice.natCard_rankOne_discriminantGroup (2 * m)
 
 /-- The generator has self-pairing `1/(2m) mod ℤ`. -/
 theorem rankOne_bilinear_generator :
-    (rankOne m).discriminantPairing (rankOneClass m) (rankOneClass m) =
-      ((1 / (2 * (m : ℚ)) : ℚ) : AddCircle (1 : ℚ)) :=
-  discriminantPairing_rankOneClass_self m
+    (rankOne (2 * m)).discriminantPairing (rankOneClass (2 * m)) (rankOneClass (2 * m)) =
+      ((1 / (2 * (m : ℚ)) : ℚ) : AddCircle (1 : ℚ)) := by
+  rw [discriminantPairing_rankOneClass_self]
+  push_cast
+  rfl
 
 /-- The half-norm convention gives `q(1/(2m)) = 1/(4m) mod ℤ`. -/
 theorem rankOne_quadratic_generator :
-    (rankOne m).discriminantQuadraticMap (isEven_rankOne m) (rankOneClass m) =
-      ((1 / (4 * (m : ℚ)) : ℚ) : AddCircle (1 : ℚ)) :=
-  discriminantQuadraticMap_rankOneClass m
+    (rankOne (2 * m)).discriminantQuadraticMap (isEven_rankOne_two_mul m)
+        (rankOneClass (2 * m)) =
+      ((1 / (4 * (m : ℚ)) : ℚ) : AddCircle (1 : ℚ)) := by
+  rw [discriminantQuadraticMap_rankOneClass (2 * m) (even_two_mul m)]
+  push_cast
+  ring_nf
 
 /-- On the generator, the polar of the displayed quadratic value is the displayed pairing. -/
 theorem rankOne_polar_generator :
-    QuadraticMap.polar ((rankOne m).discriminantQuadraticMap (isEven_rankOne m))
-        (rankOneClass m) (rankOneClass m) =
-      (rankOne m).discriminantPairing (rankOneClass m) (rankOneClass m) :=
-  (rankOne m).polar_discriminantQuadraticMap (isEven_rankOne m) _ _
+    QuadraticMap.polar ((rankOne (2 * m)).discriminantQuadraticMap (isEven_rankOne_two_mul m))
+        (rankOneClass (2 * m)) (rankOneClass (2 * m)) =
+      (rankOne (2 * m)).discriminantPairing (rankOneClass (2 * m)) (rankOneClass (2 * m)) :=
+  (rankOne (2 * m)).polar_discriminantQuadraticMap (isEven_rankOne_two_mul m) _ _
 
 end RankOne
 
@@ -646,26 +670,48 @@ theorem hyperbolicPlane_isIndefinite : hyperbolicPlane.IsIndefinite :=
 /-- The affine `Ã₁` Gram matrix `!![2,-2;-2,2]`: even, positive-semidefinite, and degenerate.  It is
 a lattice of the same type, which is the point of keeping nondegeneracy out of the structure. -/
 theorem affineA1_form_apply (x y : Fin 2 → ℚ) :
-    affineA1.form x y = 2 * (x 0 - x 1) * (y 0 - y 1) :=
-  _root_.TauCeti.IntegralLattice.affineA1_form_apply x y
+    (AffineDynkinType.A 1).rootLattice.form x y = 2 * (x 0 - x 1) * (y 0 - y 1) := by
+  calc
+    _ = ∑ i : Fin 2, x i * ∑ j : Fin 2,
+        (((AffineDynkinType.A 1).cartanMatrix i j : ℤ) : ℚ) * y j :=
+      AffineDynkinType.rootLattice_form_apply (t := .A 1) x y
+    _ = _ := by simp [Fin.sum_univ_two]; ring
 
-theorem affineA1_isEven : affineA1.IsEven := isEven_affineA1
+theorem affineA1_isEven : (AffineDynkinType.A 1).rootLattice.IsEven :=
+  AffineDynkinType.isEven_rootLattice
 
-theorem affineA1_signature : affineA1.signature = (1, 1, 0) :=
-  _root_.TauCeti.IntegralLattice.affineA1_signature
+theorem affineA1_signature : (AffineDynkinType.A 1).rootLattice.signature = (1, 1, 0) := by
+  simpa using AffineDynkinType.signature_rootLattice (t := .A 1) (by decide)
 
-theorem affineA1_isPositiveSemidefinite : affineA1.IsPosSemidef := isPosSemidef_affineA1
+theorem affineA1_isPositiveSemidefinite : (AffineDynkinType.A 1).rootLattice.IsPosSemidef :=
+  AffineDynkinType.isPosSemidef_rootLattice (by decide)
 
-theorem affineA1_not_isNondegenerate : ¬ affineA1.IsNondegenerate := fun h ↦
-  affineA1.isDegenerate_iff_not_nondegenerate.mp isDegenerate_affineA1 h.nondegenerate
+theorem affineA1_not_isNondegenerate : ¬ (AffineDynkinType.A 1).rootLattice.IsNondegenerate :=
+  fun h ↦ (AffineDynkinType.A 1).rootLattice.isDegenerate_iff_not_nondegenerate.mp
+    (AffineDynkinType.isDegenerate_rootLattice (by decide)) h.nondegenerate
 
 /-- Quotienting out the radical of `Ã₁` gives the `A₁` root lattice `⟨2⟩`. -/
 noncomputable abbrev affineA1RadicalQuotientIsometry :
-    affineA1.radicalQuotient.Isometry a1 :=
-  _root_.TauCeti.IntegralLattice.affineA1RadicalQuotientIsometry
+    (AffineDynkinType.A 1).rootLattice.radicalQuotient.Isometry a1 := by
+  refine (AffineDynkinType.radicalQuotientIsometry (t := .A 1) (by decide)).trans ?_
+  change ((DynkinType.A 1).rootLattice (by decide)).Isometry a1
+  refine
+    { toIsometryEquiv :=
+        { LinearEquiv.piUnique ℚ (fun _ : Fin 1 ↦ ℚ) with map_app' := ?_ }
+      map_carrier := ?_ }
+  · intro x y
+    convert (DynkinType.rootLattice_form_apply (.A 1) (by decide) x y).symm using 1
+    change a1.form (x (0 : Fin 1)) (y (0 : Fin 1)) =
+      ∑ i : Fin 1, x i * ∑ j : Fin 1, (((DynkinType.A 1).cartanMatrix i j : ℤ) : ℚ) * y j
+    simp [a1_form_apply, DynkinType.cartanMatrix_A, CartanMatrix.A] <;> ring
+  · ext x
+    rw [Submodule.mem_map_equiv]
+    rw [DynkinType.mem_rootLattice_carrier_iff (.A 1) (by decide), mem_a1_carrier_iff]
+    change (∀ _ : Fin 1, ∃ z : ℤ, (z : ℚ) = x) ↔ ∃ z : ℤ, (z : ℚ) = x
+    simp
 
 /-- `A₁` is the rank-one lattice `⟨2⟩`. -/
-theorem a1_eq_rankOne : a1 = rankOne 1 := (rankOne_one).symm
+theorem a1_eq_rankOne : a1 = rankOne 2 := (rankOne_two).symm
 
 end Definiteness
 
@@ -776,37 +822,44 @@ noncomputable abbrev typeE₇DiscriminantEquiv :
 /-- `E₈` is self-dual; the discriminant group is trivial. -/
 theorem e8_isUnimodular : typeE₈RootLattice.IsUnimodular := isUnimodular_typeE₈RootLattice
 
-/-! ### The `D₈ ⊂ E₈` glue calculation -/
+/-! ### The `D₈ ⊂ E₈` glue calculation
+
+At this pin the rank-eight spinor glue lattice is the `n = 8` member of Tau Ceti's family
+`checkerboardPlusLattice n (hn : 8 ∣ n)`, with spinor subgroup `checkerboardSpinorSubgroup 8` and
+intermediate carrier `checkerboardPlusCarrier 8`. -/
 
 /-- The subgroup generated by the spinor class of `A_{D₈} ≅ (ℤ/2)²` has order two. -/
-theorem natCard_d8SpinorSubgroup : Nat.card d8SpinorSubgroup = 2 :=
-  _root_.TauCeti.IntegralLattice.natCard_d8SpinorSubgroup
+theorem natCard_d8SpinorSubgroup : Nat.card (checkerboardSpinorSubgroup 8) = 2 :=
+  natCard_checkerboardSpinorSubgroup 8 (by decide)
 
 /-- `q(s) = 8/8 = 0`, so the subgroup is quadratic-isotropic. -/
 theorem d8SpinorSubgroup_isIsotropic :
     ((checkerboardLattice 8).discriminantQuadraticModule
-      (isEven_checkerboardLattice 8)).IsIsotropic d8SpinorSubgroup :=
-  isIsotropic_d8SpinorSubgroup
+      (isEven_checkerboardLattice 8)).IsIsotropic (checkerboardSpinorSubgroup 8) :=
+  (isIsotropic_checkerboardSpinorSubgroup_iff 8).mpr (by decide)
 
 /-- `D₈⁺` is produced by the general gluing operation, not by a fresh construction, and its
 carrier is `D₈ ∪ (s + D₈)`. -/
 theorem d8Plus_eq_toIntegralLattice
     (h : TauCeti.IntegralLattice.IntermediateCarrier.IsEven
-      ((checkerboardLattice 8).intermediateCarrierOfDiscriminantSubgroup d8SpinorSubgroup)) :
-    h.isIntegral.toIntegralLattice = d8PlusLattice :=
-  toIntegralLattice_eq_d8PlusLattice h
+      ((checkerboardLattice 8).intermediateCarrierOfDiscriminantSubgroup
+        (checkerboardSpinorSubgroup 8))) :
+    h.isIntegral.toIntegralLattice = checkerboardPlusLattice 8 (by decide) :=
+  toIntegralLattice_eq_checkerboardPlusLattice 8 (by decide) h
 
 theorem mem_d8Plus_carrier_iff (x : Fin 8 → ℚ) :
-    x ∈ d8PlusCarrier.1 ↔
+    x ∈ (checkerboardPlusCarrier 8).1 ↔
       x ∈ (checkerboardLattice 8).carrier ∨
         x - checkerboardSpinor 8 ∈ (checkerboardLattice 8).carrier :=
-  mem_d8PlusCarrier_iff x
+  mem_checkerboardPlusCarrier_iff 8 (by decide) x
 
 /-- The subgroup has order two, so the determinant scales from `4` to `1`: `D₈⁺` is unimodular. -/
-theorem d8Plus_isUnimodular : d8PlusLattice.IsUnimodular := isUnimodular_d8PlusLattice
+theorem d8Plus_isUnimodular : (checkerboardPlusLattice 8 (by decide)).IsUnimodular :=
+  isUnimodular_checkerboardPlusLattice 8 (by decide)
 
 /-- Gluing keeps the ambient form of `D₈`, so `D₈⁺` is positive definite like `D₈`. -/
-theorem d8Plus_isPosDef : d8PlusLattice.IsPosDef := isPosDef_d8PlusLattice
+theorem d8Plus_isPosDef : (checkerboardPlusLattice 8 (by decide)).IsPosDef :=
+  isPosDef_checkerboardPlusLattice 8 (by decide)
 
 /-- The eight glue roots have the `E₈` Cartan matrix as their Gram matrix. -/
 theorem form_e8GlueRoot (i j : Fin 8) :
@@ -815,19 +868,22 @@ theorem form_e8GlueRoot (i j : Fin 8) :
   form_e8GlueRoot_e8GlueRoot i j
 
 /-- **`D₈⁺ ≅ E₈`**, an actual lattice isometry rather than an inference from determinant one. -/
-noncomputable abbrev e8IsometryD8Plus : typeE₈RootLattice.Isometry d8PlusLattice :=
+noncomputable abbrev e8IsometryD8Plus :
+    typeE₈RootLattice.Isometry (checkerboardPlusLattice 8 (by decide)) :=
   typeE₈IsometryD8Plus
 
 /-- The general comparison gives `A_{D₈⁺} ≅ H^⊥/H = 0`, agreeing with the direct `E₈`
 computation. -/
 theorem natCard_orthogonalQuotient_d8Spinor :
     Nat.card (((checkerboardLattice 8).discriminantQuadraticModule
-      (isEven_checkerboardLattice 8)).orthogonalQuotient d8SpinorSubgroup
-        isIsotropic_d8SpinorSubgroup) = 1 :=
+      (isEven_checkerboardLattice 8)).orthogonalQuotient (checkerboardSpinorSubgroup 8)
+        d8SpinorSubgroup_isIsotropic) = 1 :=
   natCard_orthogonalQuotient_d8SpinorSubgroup
 
 noncomputable abbrev d8PlusDiscriminantEquiv :
-    FiniteQuadraticModule.Isometry (d8PlusLattice.discriminantQuadraticModule isEven_d8PlusLattice)
+    FiniteQuadraticModule.Isometry
+      ((checkerboardPlusLattice 8 (by decide)).discriminantQuadraticModule
+        (isEven_checkerboardPlusLattice 8 (by decide)))
       (typeE₈RootLattice.discriminantQuadraticModule isEven_typeE₈RootLattice) :=
   d8PlusDiscriminantQuadraticIsometry
 

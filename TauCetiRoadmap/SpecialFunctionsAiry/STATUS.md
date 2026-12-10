@@ -1,0 +1,40 @@
+<!--tauceti-status:v1 {"roadmap":"SpecialFunctionsAiry","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83","ts":"2026-12-09T12:27:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the Bessel and Kummer relations of 1.7, including Kummer's second transformation","state":"partial"},{"id":"Layer 2","remaining":"real integrals 9.5.1-9.5.3 (2.2), 9.5.7 of 2.3, and the Laplace form of Ai' in 2.4","state":"partial"},{"id":"Layer 3","remaining":"all expansions 3.2-3.6; only the coefficients of 3.1 are in","state":"partial"},{"id":"Layer 4","remaining":"behaviour at the ends 4.4 and the analytic expansions of 4.5","state":"partial"},{"id":"Layer 5","remaining":"location and enumeration of the zeros 5.1-5.3 and the analytic expansions of 5.4","state":"partial"},{"id":"Layer 6","remaining":"complex equation for Gi, values and variation of parameters 6.2, and 6.3-6.7","state":"partial"},{"id":"Layer 7","remaining":"7.2 beyond the integral of Ai over the positive axis, 7.3, and 7.5-7.8","state":"partial"},{"id":"Layer 8","remaining":"the limit in 9.11.3 and the auxiliary representation of 8.3, the integrals of 8.4 and the Airy kernel 8.5","state":"partial"},{"id":"Layer 9","remaining":"uniqueness 9.13.2 of 9.1, and 9.3-9.5: integral representation, asymptotics, other normalizations, Reid's integrals","state":"partial"}],"readme_sha":"e0804115e61254ae8f1e5a8bb9af3db025f821d709730b3b9fe370b95a73222a","roadmap":"SpecialFunctionsAiry","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83"}-->
+# Status: SpecialFunctionsAiry
+
+This file documents the status of the SpecialFunctionsAiry roadmap up until `e84b508` (2026-12-09T12:27:14Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done except for the Bessel and Kummer relations of 1.7. Layer 4 is done through its identities (4.1–4.3), and Layer 9 has its first two sections apart from one uniqueness statement. Layers 2 and 5–8 each have some sections complete and others open. Layer 3 has only its coefficients, so no asymptotic expansion has been proved.
+
+### Named results
+
+- **The connection formulas** — [`airyBi_eq_airyAi_rotations`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/Connection.html#TauCeti.airyBi_eq_airyAi_rotations): `Bi(z) = e^{−πi/6} Ai(z e^{−2πi/3}) + e^{πi/6} Ai(z e^{2πi/3})`, with the rest of DLMF 9.2.10–9.2.15. They build on [Airy's equation and uniqueness](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/Equation.html#TauCeti.eq_airy_combination): every entire solution is an explicit `c₁ Ai + c₂ Bi`.
+- **The cubic integral and `∫₀^∞ Ai = ⅓`** — [`airyAi_eq_cubic_integral`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/CubicIntegral.html#TauCeti.airyAi_eq_cubic_integral): for `|ph z| ≤ π/6`, `Ai(z) = (√3/(2π)) ∫₀^∞ exp(−t³/3 − z³/(3t³)) dt` (DLMF 9.5.6). Integrating this gives [`∫₀^∞ Ai = ⅓`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/CubicIntegral.html#Real.integral_airyAi_Ioi) and shows that `Ai` is positive and decreasing on `[0, ∞)`.
+- **The Laplace integral for `Ai`** — [`airyAi_laplace_integral`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/LaplaceIntegral.html#TauCeti.airyAi_laplace_integral): DLMF 9.5.8, which writes `Ai` as `e^{−ζ}` times a Laplace integral with amplitude `(2 + t/ζ)^{−1/6}`. Watson's lemma needs exactly this form.
+- **The modulus–phase forms** — [`real_airyAi_eq_modulus_mul_sin`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/ModulusPhase/Identities.html#TauCeti.real_airyAi_eq_modulus_mul_sin): on the real line `Ai = M sin θ` and `Bi = M cos θ`, with the same forms for `Ai′` and `Bi′` (DLMF 9.8.1–9.8.8). The identities 9.8.13–9.8.19 follow, including [`M N sin(θ − φ) = 1/π`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/ModulusPhase/Identities.html#TauCeti.airyModulus_mul_airyDerivModulus_mul_sin_sub).
+- **Bessel forms of the generalized Airy functions** — [`generalizedAiryA_eq_besselI`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/Generalized/Bessel.html#TauCeti.generalizedAiryA_eq_besselI): `A_n(z) = p z^{1/2} (I_{−p}(ζ) − I_p(ζ))` for `z ≠ 0` with `−2pπ < ph z ≤ 2pπ` (DLMF 9.13.4). The `J` forms of 9.13.6–9.13.7 for odd `n` come with it.
+
+### Notable definitions and infrastructure
+
+- **Generalized Airy functions** [`generalizedAiryA`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/Generalized/Basic.html#TauCeti.generalizedAiryA) and [`generalizedAiryB`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/Generalized/Basic.html#TauCeti.generalizedAiryB): entire solutions of `w″ = zⁿ w` that reduce to `Ai` and `Bi` at `n = 1`. Their [Wronskian `(2/π) p^{1/2} sin pπ`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/Generalized/Basic.html#TauCeti.generalizedAiry_wronskian) and the [rotation formulas](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Airy/Generalized/Connection.html#TauCeti.generalizedAiryB_eq_generalizedAiryA_rotations) are the generalized Layer 1.
+- **Ordered zeros in a sector** [`sectorZero`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Sector/Zeros.html#TauCeti.sectorZero): lists the zeros of an entire function in a sector and places the `k`th one by [Rouché's theorem](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/Sector/Zeros.html#TauCeti.sectorZero_mem_ball_of_rouche). Section 5.3 will use it once Layer 3 supplies the comparison functions.
+- **Repeated tail integrals** [`iteratedTailIntegral`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IteratedTailIntegral/Basic.html#TauCeti.iteratedTailIntegral), with [`HasOscillatoryDecay`](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Oscillatory.html#TauCeti.HasOscillatoryDecay): the tools 7.7 calls for to evaluate the repeated integrals of `Ai(−t)`.
+
+### Roadmap coverage
+
+- **Done or nearly done:** Layer 1 lacks only 1.7. Layer 4 has 4.1–4.3, while 4.4 is open and 4.5 has only its rational coefficients. Layer 9 has 9.2 and all of 9.1 except the uniqueness statement 9.13.2; 9.3–9.5 are untouched.
+- **Partial:** Layer 2 has 2.1, 9.5.6 from 2.3 (but not 9.5.7), and the `Ai` half of 2.4; 2.2 is untouched. Layer 5 has the sector-zero framework and the coefficient checks of 5.4, but no zero has been located. Layer 6 has `Hi` with its equation and rotations, and `Gi″ = x Gi − 1/π` on the real line only. Layer 7 has 7.1, 7.4 and `∫₀^∞ Ai = ⅓` from 7.2. Layer 8 has 8.1–8.2, while 8.3 has 9.11.4 and only a Gaussian-regularized 9.11.3.
+- **Coefficients only:** Layer 3 has 3.1 and nothing more.
+
+## The frontier
+
+- **The principal expansion (3.2)**: Watson's lemma (AsymptoticExpansions §§4.2–4.3) applied to the new Laplace integral gives 9.7.5 for `Ai`. For 9.7.6, `Ai′` first needs its own Laplace form from 2.4, derived from the ray integral of `−t f_z(t)`. The ends of the phase (4.4) then need 3.2 and 3.6.
+- **Real integrals (2.2) and DLMF 9.11.3**: rotate the rays onto the imaginary axis to get 9.5.1–9.5.3. The locally uniform convergence that comes with them closes the `ε → 0+` limit in the regularized 9.11.3.
+- **Bessel and Kummer relations (1.7)**: at `n = 1` the generalized Bessel forms have the shape of the `I` and `J` forms of `Ai` and `Bi`, but they have not been specialized. The derivative forms, the inverse forms 9.6.10–9.6.14 and Kummer's second transformation remain. The last of these needs SpecialFunctionsParabolicCylinder §1.3.
+- **Generalized Airy uniqueness and integrals (9.1, 9.3)**: prove 9.13.2 by AsymptoticExpansions §10.2 and the identity theorem. Then prove the integral representation that 9.3 needs before the asymptotics 9.13.9–9.13.12.
+- **Scorer 6.1–6.2**: prove the complex equation `Gi″ = z Gi − 1/π`, then the variation-of-parameters formulas and the values 9.12.4–9.12.7.

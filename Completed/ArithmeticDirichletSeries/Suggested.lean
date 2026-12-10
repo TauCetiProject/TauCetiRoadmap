@@ -1,9 +1,8 @@
-import Mathlib
-import TauCeti.Analysis.SpecialFunctions.LogIntegral
+import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.AbelSummation
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Cancellation
-import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
@@ -35,7 +34,7 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.VonMangoldt
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 import TauCeti.NumberTheory.LFunctions.PrimeIdealBoundary
 import TauCeti.NumberTheory.LSeries.Convergence
-import TauCeti.NumberTheory.LSeries.Landau
+import TauCeti.NumberTheory.LSeries.Landau.Basic
 import TauCeti.NumberTheory.LSeries.Nonvanishing
 import TauCeti.NumberTheory.LSeries.ThreeFourOne
 import TauCeti.NumberTheory.LSeries.WienerIkehara.Ordered
@@ -208,8 +207,8 @@ open scoped Classical in
 /-- Restriction away from a finite set of primes kills the ideals not prime to it. -/
 theorem multiplicativeIdealWeight_restrict_apply (χ : TauCeti.MultiplicativeIdealWeight K)
     {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Finite) (I : Ideal (𝓞 K)) :
-    χ.restrict S hS I = if Ideal.IsPrimeTo I S then χ I else 0 :=
-  MultiplicativeIdealWeight.restrict_apply χ hS I
+    χ.restrictAway S hS I = if Ideal.IsPrimeTo I S then χ I else 0 :=
+  MultiplicativeIdealWeight.restrictAway_apply χ hS I
 
 /-- An arbitrary complex norm twist `I ↦ χ(I) N(I)^{-z}` lands in the general carrier. -/
 theorem multiplicativeIdealWeight_normTwist_apply (z : ℂ)
@@ -259,7 +258,7 @@ example (χ ψ : UnitaryIdealWeight K) : (χ * ψ).1 = χ.1 * ψ.1 := rfl
 example (χ : UnitaryIdealWeight K) : (UnitaryIdealWeight.conj χ).1 = χ.1.conj := rfl
 
 example (χ : UnitaryIdealWeight K) (S : Set (HeightOneSpectrum (𝓞 K))) (hS : S.Finite) :
-    (UnitaryIdealWeight.restrict χ S hS).1 = χ.1.restrict S hS :=
+    (UnitaryIdealWeight.restrictAway χ S hS).1 = χ.1.restrictAway S hS :=
   rfl
 
 /-- Both carriers map to `IdealArithmeticFunction` by restriction to the nonzero ideals. -/
@@ -308,7 +307,7 @@ theorem unitaryIdealWeight_val_map (e : K ≃+* L) (χ : UnitaryIdealWeight K) :
   UnitaryIdealWeight.val_map e χ
 
 example (e : K ≃+* L) : IdealArithmeticFunction K ≃ IdealArithmeticFunction L :=
-  IdealArithmeticFunction.mapEquiv e
+  (IdealArithmeticFunction.map e).toEquiv
 
 end Transport
 
@@ -358,12 +357,12 @@ section Layer1
 example : IdealArithmeticFunction K →ₗ[ℂ] ArithmeticFunction ℂ := normCoeff K
 
 theorem normCoeff_eq_sum_normFiber (f : IdealArithmeticFunction K) (n : ℕ) :
-    normCoeff K f n = ∑ I ∈ normFiber K n, f I :=
-  TauCeti.normCoeff_eq_sum_normFiber K f n
+    normCoeff K f n = ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, f I :=
+  TauCeti.normCoeff_eq_sum_absNormFiber K f n
 
 theorem mem_normFiber {I : (Ideal (𝓞 K))⁰} {n : ℕ} :
-    I ∈ normFiber K n ↔ Ideal.absNorm (I : Ideal (𝓞 K)) = n :=
-  TauCeti.mem_normFiber K
+    I ∈ Ideal.absNormFiber (𝓞 K) n ↔ Ideal.absNorm (I : Ideal (𝓞 K)) = n :=
+  Ideal.mem_absNormFiber
 
 theorem normCoeff_apply_zero (f : IdealArithmeticFunction K) : normCoeff K f 0 = 0 :=
   ArithmeticFunction.map_zero
@@ -777,7 +776,8 @@ theorem logDeriv_LSeries_eq_neg_LSeries_normCoeff_vonMangoldt_of_zeroFree
     (hs : σ < s.re) :
     logDeriv (LSeries (normCoeff K D.toIdealArithmeticFunction)) s =
       -LSeries (normCoeff K D.vonMangoldt) s :=
-  D.logDeriv_LSeries_eq_neg_LSeries_normCoeff_vonMangoldt_of_zeroFree hσ hne hs
+  D.logDeriv_LSeries_eq_neg_LSeries_normCoeff_vonMangoldt_of_zeroFree (σ := σ)
+    (hσ.trans (by exact_mod_cast hs)) hne hs
 
 end Layer3
 
@@ -1001,7 +1001,7 @@ theorem summatory_mul_eq_sub_sub_integral_mul {ι : Type*} (N : ι → ℕ) [Nor
     summatory N (fun i ↦ w i * g (N i)) b - summatory N (fun i ↦ w i * g (N i)) a =
       g b * summatory N w b - g a * summatory N w a -
         ∫ t in Set.Ioc a b, deriv g t * summatory N w t :=
-  TauCeti.summatory_mul_eq_sub_sub_integral_mul N w ha hab hg_diff hg_int
+  TauCeti.summatory_mul_eq_sub_sub_integral_mul N w hab hg_diff hg_int
 
 theorem idealSummatory_mul_eq_sub_integral_mul {𝕜 : Type*} [RCLike 𝕜]
     (w : (Ideal (𝓞 K))⁰ → 𝕜) {g : ℝ → 𝕜} (x : ℝ)
@@ -1035,7 +1035,7 @@ theorem primeCount_sub_mul_logIntegral_isLittleO {S : Set (HeightOneSpectrum (�
 theorem primeCount_asymptotic_of_primeTheta {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ}
     (hδ : δ ≠ 0) (h : TauCeti.primeTheta K S ~[atTop] fun x ↦ δ * x) :
     primeCount K S ~[atTop] fun x ↦ δ * TauCeti.Real.logIntegral x :=
-  TauCeti.primeCount_asymptotic_of_primeTheta hδ h
+  TauCeti.primeCount_asymptotic_of_primeTheta h
 
 theorem primeCount_isLittleO_logIntegral {S : Set (HeightOneSpectrum (𝓞 K))}
     (h : TauCeti.primeTheta K S =o[atTop] id) :
@@ -1185,10 +1185,10 @@ theorem continuedLFunctionOfWeight_conj (χ : UnitaryIdealWeight K) (s : ℂ) :
       starRingEnd ℂ (continuedLFunctionOfWeight χ s) :=
   TauCeti.continuedLFunctionOfWeight_conj χ s
 
-theorem HasCancellation.restrict {χ : UnitaryIdealWeight K} (hχ : HasCancellation χ)
+theorem HasCancellation.restrictAway {χ : UnitaryIdealWeight K} (hχ : HasCancellation χ)
     (S : Set (HeightOneSpectrum (𝓞 K))) (hS : S.Finite) :
-    HasCancellation (UnitaryIdealWeight.restrict χ S hS) :=
-  TauCeti.HasCancellation.restrict hχ S hS
+    HasCancellation (UnitaryIdealWeight.restrictAway χ S hS) :=
+  TauCeti.HasCancellation.restrictAway hχ S hS
 
 theorem unitaryIdealWeight_val_pow (χ : UnitaryIdealWeight K) (n : ℕ) : (χ ^ n).1 = χ.1 ^ n :=
   UnitaryIdealWeight.val_pow χ n
@@ -1331,7 +1331,7 @@ theorem primeIdealZetaSum_eq_mul_of_card_fiber {E : Type*} [Field E] [NumberFiel
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal) (hc : c ≠ 0)
     (hfiber : ∀ 𝔭 ∈ S, Nat.card {𝔓 // π 𝔓 = 𝔭 ∧ 𝔓 ∈ T} = c) (s : ℝ) :
     NumberField.Set.primeIdealZetaSum T s = c * NumberField.Set.primeIdealZetaSum S s :=
-  NumberField.Set.primeIdealZetaSum_eq_mul_of_card_fiber hmaps hnorm hc hfiber s
+  NumberField.Set.primeIdealZetaSum_eq_mul_of_card_fiber hmaps hnorm hfiber s
 
 theorem hasDirichletDensity_iff_of_card_fiber_of_negligible {E : Type*} [Field E]
     [NumberField E] {T : Set (HeightOneSpectrum (𝓞 E))} {S Z : Set (HeightOneSpectrum (𝓞 K))}
@@ -1398,8 +1398,10 @@ with no analytic input; `3-4-1` is one such combination. -/
 theorem sum_re_neg_log_one_sub_nonneg {ι : Type*} {s : Finset ι} {c : ι → ℝ} {m : ι → ℕ}
     (h : ∀ z : ℂ, ‖z‖ = 1 → 0 ≤ ∑ i ∈ s, c i * (z ^ m i).re) {a : ℝ} (ha₀ : 0 ≤ a)
     (ha₁ : a < 1) {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    0 ≤ ∑ i ∈ s, c i * (-log (1 - a * z ^ m i)).re :=
-  TauCeti.sum_re_neg_log_one_sub_nonneg h ha₀ ha₁ hz
+    0 ≤ ∑ i ∈ s, c i * (-log (1 - a * z ^ m i)).re := by
+  have h' : TauCeti.IsNonnegativeTrigonometricCombination s (fun i ↦ (c i : ℂ)) m :=
+    fun z hz ↦ by simpa [TauCeti.trigonometricCombination_def, Complex.re_ofReal_mul] using h z hz
+  simpa [Complex.re_ofReal_mul] using TauCeti.sum_re_neg_log_one_sub_nonneg h' ha₀ ha₁ hz
 
 theorem threeFourOne_nonneg {z : ℂ} (hz : ‖z‖ = 1) : 0 ≤ 3 + 4 * z.re + (z ^ 2).re := by
   have h := TauCeti.LSeries.isNonnegativeTrigonometricCombination_threeFourOne z hz
@@ -1419,7 +1421,7 @@ theorem ne_zero_of_threeFourOne {f₀ f₁ f₂ : ℂ → ℂ} {t : ℝ}
     (h₀ : (fun σ : ℝ ↦ f₀ σ) =O[𝓝[>] 1] fun σ : ℝ ↦ (σ - 1)⁻¹)
     (h₁ : DifferentiableAt ℂ f₁ (1 + I * t)) (h₂ : ContinuousAt f₂ (1 + 2 * I * t)) :
     f₁ (1 + I * t) ≠ 0 :=
-  TauCeti.LSeries.ne_zero_of_threeFourOne hbound h₀ h₁ h₂
+  TauCeti.LSeries.ne_zero_of_threeFourOne hbound h₀ (h₁.restrictScalars ℝ) h₂
 
 /-- **Rejection test.** The trivial weight and its imaginary norm twists have no cancellation. -/
 theorem not_hasCancellation_one : ¬ HasCancellation (1 : UnitaryIdealWeight K) :=
@@ -1572,14 +1574,14 @@ theorem primeTheta_asymptotic_of_primePsi {S : Set (HeightOneSpectrum (𝓞 K))}
     (h : HasNegligibleHigherPrimePowers K S)
     (hψ : (fun x ↦ TauCeti.primePsi K S x - δ * x) =o[atTop] fun x : ℝ ↦ x) :
     (fun x ↦ TauCeti.primeTheta K S x - δ * x) =o[atTop] fun x : ℝ ↦ x :=
-  TauCeti.primeTheta_asymptotic_of_primePsi h hψ
+  TauCeti.primeTheta_asymptotic_of_primePsi (K := K) (S := S) (δ := δ) hψ
 
 /-- A general prime-power weight must state its own bound by the standard one. -/
 theorem primePowerSummatory_isLittleO_of_le_higherPrimePowerWeight {E : Type*}
-    [NormedAddCommGroup E] {w : IdealPrimePower K → E} {C : ℝ} (hC : 0 ≤ C)
+    [NormedAddCommGroup E] {w : IdealPrimePower K → E} {C : ℝ} (_hC : 0 ≤ C)
     (hw : ∀ A, ‖w A‖ ≤ C * higherPrimePowerWeight A) :
     (fun x ↦ primePowerSummatory K w x) =o[atTop] fun x : ℝ ↦ x :=
-  TauCeti.primePowerSummatory_isLittleO_of_le_higherPrimePowerWeight K hC hw
+  TauCeti.primePowerSummatory_isLittleO_of_le_higherPrimePowerWeight K hw
 
 /-- **10.3 The summit.** Boundary data returns all three conclusions, for `ψ`, `ϑ` and `π`;
 `primeCount_asymptotic_of_primeTheta` (Layer 6.2) is the last step. -/
@@ -1672,13 +1674,13 @@ theorem exists_forall_normCoeff_nonneg_not_forall_nonneg {A B : (Ideal (𝓞 K))
 theorem exists_normCoeff_eq_zero_not_forall_nonneg_of_gaussian {θ : 𝓞 K}
     (hmin : minpoly ℤ θ = Polynomial.X ^ 2 + 1) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) :
     ∃ f : IdealArithmeticFunction K, f ≠ 0 ∧ normCoeff K f = 0 ∧ ¬ ∀ I, 0 ≤ f I := by
-  have hcard : 1 < (normFiber K 5).card := by
-    rw [TauCeti.card_normFiber_eq_dedekindZetaCoeff K (by norm_num),
+  have hcard : 1 < (Ideal.absNormFiber (𝓞 K) 5).card := by
+    rw [TauCeti.card_absNormFiber_eq_dedekindZetaCoeff K (by norm_num),
       TauCeti.NumberField.GaussianRationals.dedekindZetaCoeff_five hmin hgen]
     norm_num
   obtain ⟨A, hA, B, hB, hAB⟩ := Finset.one_lt_card.mp hcard
   exact TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg K hAB
-    (((TauCeti.mem_normFiber K).mp hA).trans ((TauCeti.mem_normFiber K).mp hB).symm)
+    ((Ideal.mem_absNormFiber.mp hA).trans (Ideal.mem_absNormFiber.mp hB).symm)
 
 end Examples
 

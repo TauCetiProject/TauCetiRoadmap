@@ -131,7 +131,7 @@ than copying its Apache-2.0 code.
 - The equivalence at `N = 7` distinguishes sites from diameter: a three-gap, four-mark ruler has
   diameter 6 and occupies 7 sites. PR #7203 leaves the exact 29-mark value open; no 29-mark value
   is assigned here.
-- Sorting `{0,2,3}` is not a Golomb ruler because distance 1 occurs twice, although the set is
+- Sorting `{0,1,2}` is not a Golomb ruler because distance 1 occurs twice, although the set is
   normalized and has the right number of marks.
 
 ### 1.2 Windows, starts, and the two occupancy moments
@@ -495,15 +495,14 @@ g_{(j)}\le 1+\frac{j(j-1)}2\qquad(1\le j\le k),\tag{4.3.1}
 $$
 by observing that $j-1$ short gaps offer at most $j(j-1)/2$ suppliers, one fewer than the required cutoff.
 
-The interface is a hypothesis, not a computation: `CoverBound L j` means every exact-once cover
-through `L` uses at least `j` gaps, and `rankRow_of_coverBound` turns such a row into
-`j ≤ #{g ∈ gapInventory D : g ≤ L}` for every cyclic planar set. `labelledHalvingInventory_of_coverBound`
-carries a whole staircase of `CoverBound` rows plus doubling invariance to
-`RankedInventory T (q+1) (gapInventory D) ∧ HalvingClosed (gapInventory D)`; and
-`largestGap_gt_of_inventory_exclusion` turns an exclusion of exact-sum labelled halving inventories
-at cap `M` into `M < largestGap D`. More generally, if a rigorous finite computation establishes
-CoverBound $(L,j)$, prove that its output can be used as a rank row in any later inventory without
-reasserting planar realizability. Thus stronger cap sequences obtained from exact-cover searches are **certified inputs to a necessary relaxation**, not cyclic gap sequences. Include a negative control: a proposed cap that lacks the corresponding CoverBound proof must not be inserted into the inventory API.
+For `1 ≤ j ≤ q + 1`, `rankRow_of_coverBound` turns `CoverBound L j` into
+`j ≤ #{g ∈ gapInventory D : g ≤ L}`. A staircase function `T` supplies one hypothesis
+`CoverBound (T j) j` for each `j ∈ Finset.Icc 1 (q + 1)`. With doubling invariance,
+`labelledHalvingInventory_of_coverBound` gives
+`RankedInventory T (q + 1) (gapInventory D) ∧ HalvingClosed (gapInventory D)`.
+If no ranked and halving-closed inventory for the same `T`, with all entries at most `M`,
+sums to `q² + q + 1`, then `largestGap_gt_of_inventory_exclusion` gives
+`M < largestGap D`. The numeric staircase is one instance of the hypotheses.
 
 *Needs:* §4.2; Mathlib `Finset.sort`, `List.Sorted`, finite cardinalities.
 
@@ -560,17 +559,15 @@ Formalize two separate finite facts rather than hiding them in an optimization b
 1. **Witness interface.** A raw family of ordered integer runs, with named run and endpoint indices, certifies every required supplier and no other supplier through the stated cutoff. Prove that restricting the required labels to a smaller cutoff is sound. The single-run witness
    $$0,35,36,44,54,59,66,87,91,93,104,107,133$$
    has $13$ marks and $78$ distinct positive differences. It covers $1,\dots,60$ exactly once and omits $61$.
-2. **Exclusion interface.** A complete split-run traversal, with its capacity bounds and an independent prefix traversal, certifies CoverBound $(L,j)$. Its output must state which run partitions were excluded and must not depend on a heuristic pruning rule.
+2. **Exclusion interface.** Assume no family of runs with at most 12 gaps covers
+   through 61. Together with the 13-mark witness above, this gives `L_max(13) = 60`
+   in `singleRunCoverMaximumMarks_thirteen_of_exclusion`. For the relaxed minimum at
+   cutoff 61, the same exclusion and the separate 13-gap witness give exactly 13 gaps.
+   The minimum of 12 gaps for cutoffs 48 through 60 uses the separate exclusion of
+   all covers through 48 with at most 11 gaps, together with the 60-label witness.
 
-The finite facts are **inputs, not admitted targets**. The values $\operatorname{RelaxMax}(11)=47$,
-$\operatorname{RelaxMax}(12)=60$ and the exhibited $13$-gap cover through $61$ are worked examples
-(W4 below), each carrying the receipt of the exhaustive traversal that established it. What the
-roadmap proves is the deduction: `singleRunCoverMaximumMarks_thirteen_of_exclusion` takes
-$$\neg\,\exists\ \text{runs},\ \operatorname{totalRunGaps}(\text{runs})\le12\ \wedge\
-\operatorname{MultiRunCover}(\text{runs},61)$$
-as a hypothesis and concludes $L_{\max}(13)=60$. From the same premise exactly $12$ gaps are needed
-for every cutoff $48\le L\le60$, while $13$ gaps are needed and suffice at $L=61$; so the finite
-premise can be discharged later by a certified traversal without changing the interface.
+The exclusions enter as hypotheses. The finite instances and their source receipts are
+listed in Worked example 4.
 
 The **cover-maximum** convention uses marks and is stricter than $\operatorname{RunMax}$: for $n\ge1$, $L_{\max}(n)$ is the greatest $L$ for which one normalized $n$-mark **Golomb ruler** supplies each distance $1,\dots,L$ exactly once. Thus $L_{\max}(n)\le\operatorname{RunMax}(n)$. From the same two facts prove the requested deduction
 $$
@@ -652,10 +649,9 @@ The following examples pin conventions and consumers; they are not new census cl
    $0,1,3,6,9,13$ for $0,\dots,5$ gaps (no-pruning enumeration); the $11$-gap and $12$-gap
    exclusions through $48$ and through $61$ are complete traversals over every run split, replayed
    twice with independent programs. Note the vocabulary: $L_{\max}$ counts **marks**, the relaxed
-   maxima count **gaps**, and $T_j=\operatorname{RelaxMax}(j-1)+1$.",
-   '4.1')
-# append a new worked example on the inventories
-rep(6. **Inventory relaxations at $k=129$ and $k=257$.** These are necessary-condition computations,
+   maxima count **gaps**, and the required rank at index `j` uses cutoff `RelaxMax(j−1)+1`.
+5. **Inventory versus exact planar minima.** At $q=128$, the generic-rank inventory threshold $210$, the stronger short-label exact-sum cap $211$, and the all-planar minimum $464$ answer different questions. Likewise $q=32,64,81,128$ have all-planar example values $76,185,245,464$, while the doubling-invariant lower floors at $q=16,32$ are $29,55$. The data must not be merged into one table with a shared heading “exact minimum”.
+6. **Inventory relaxations at $k=129$ and $k=257$.** These are necessary-condition computations,
    not planar minima, and they are premises for `largestGap_gt_of_inventory_exclusion`. Generic
    triangular ranks at $k=129$, $v=16513$: exact integer maximum $16426$ at cap $209$ and $16538$
    at cap $210$, so cap $210$ is the first cap at which the sum $v$ is reachable; the LP value
@@ -664,9 +660,6 @@ rep(6. **Inventory relaxations at $k=129$ and $k=257$.** These are necessary-con
    inventory at cap $210$ reaches $v$ while an exact-sum witness at cap $211$ does; at $k=257$ the
    same pair is $65680$ at cap $417$ and $65914$ at cap $418$. All four maxima were recomputed
    exactly here (0/1 MILP, exact rational dual certificates, and a solver-free branch and bound).
-
-## Downstream consumers
-5. **Inventory versus exact planar minima.** At $q=128$, the generic-rank inventory threshold $210$, the stronger short-label exact-sum cap $211$, and the all-planar minimum $464$ answer different questions. Likewise $q=32,64,81,128$ have all-planar example values $76,185,245,464$, while the doubling-invariant lower floors at $q=16,32$ are $29,55$. The data must not be merged into one table with a shared heading “exact minimum”.
 
 ## Downstream consumers
 
@@ -678,7 +671,7 @@ rep(6. **Inventory relaxations at $k=129$ and $k=257$.** These are necessary-con
 
 ## Scope and ownership
 
-This roadmap owns the new material in Layers 1–4: ordered integer Golomb rulers and the non-cyclic linear-window ledger; general cyclic planar difference sets with oriented gaps, cuts and the common-center multiplier interface; invariant gap division, prime-root scores and their exact coefficients; positional exact-once run covers, two-window envelopes and sound ranked-inventory interfaces. It also owns the finite witness/exclusion statements explicitly marked as targets. **Those targets are roadmap work, not theorems proved by this proposal.**
+This roadmap owns the new material in Layers 1–4: ordered integer Golomb rulers and the non-cyclic linear-window ledger; general cyclic planar difference sets with oriented gaps, cuts and the common-center multiplier interface; invariant gap division, prime-root scores and their exact coefficients; positional exact-once run covers, two-window envelopes and sound ranked-inventory interfaces. The general deductions take finite exclusions as explicit hypotheses. The worked examples record the numerical instances and their scope.
 
 Already in the libraries and used only as suppliers:
 

@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.Algebra.Group.Conj
 import TauCeti.Algebra.Group.ConjFinite
 import TauCeti.Algebra.Group.Subgroup.ZPowers
@@ -448,13 +447,13 @@ theorem galoisCharacterWeight_eq_onIdeals_cyclotomicArtin {m : ℕ} [NeZero m]
   MonoidHom.galoisCharacterWeight_eq_onIdeals_cyclotomicArtin χ I
 
 /-- **Cancellation**, from the class-by-class ray counts, for a nontrivial ray class character. -/
-theorem hasCancellation_restrict_galoisCharacterUnitaryWeight {m : ℕ} [NeZero m]
+theorem hasCancellation_restrictAway_galoisCharacterUnitaryWeight {m : ℕ} [NeZero m]
     [IsCyclotomicExtension {m} K F] (χ : (F ≃ₐ[K] F) →* ℂˣ)
     (hχ : χ.comp (cyclotomicArtin K F m) ≠ 1) :
-    HasCancellation ((MonoidHom.galoisCharacterUnitaryWeight (L := F) χ).restrict
+    HasCancellation ((MonoidHom.galoisCharacterUnitaryWeight (L := F) χ).restrictAway
       ((cyclotomicModulus K m).support : Set (HeightOneSpectrum (𝓞 K)))
       (cyclotomicModulus K m).support.finite_toSet) :=
-  MonoidHom.hasCancellation_restrict_galoisCharacterUnitaryWeight χ hχ
+  MonoidHom.hasCancellation_restrictAway_galoisCharacterUnitaryWeight χ hχ
 
 /-- **The continued series** `cyclotomicCharacterSeriesC` agrees with the `L`-series on
 `Re s > 1`. -/
@@ -714,7 +713,7 @@ theorem cyclotomicCrossing_linearDisjoint (hq : q.Prime)
     (IsScalarTower.toAlgHom K L M).fieldRange.LinearDisjoint K⟮ζ⟯ := by
   have := (hζ.intermediateField_adjoin_isCyclotomicExtension K).isGalois
   have : IsGalois K M :=
-    IsCyclotomicExtension.isGalois_of_isGalois_of_isCyclotomicExtension K L M q
+    IsCyclotomicExtension.isGalois_of_isGalois_of_isCyclotomicExtension K L M {q}
   have : IsGalois K (IsScalarTower.toAlgHom K L M).fieldRange :=
     IsGalois.of_algEquiv (AlgEquiv.ofInjectiveField (IsScalarTower.toAlgHom K L M))
   have hinf := (AlgEquiv.restrictNormalHom_prod_restrictNormalHom_surjective_iff
@@ -732,7 +731,7 @@ end Restriction
 theorem zpowers_inf_top_prod_bot_eq_bot_of_orderOf_dvd {G H : Type*} [Group G] [Group H]
     (σ : G) (τ : H) (hστ : orderOf σ ∣ orderOf τ) :
     Subgroup.zpowers ((σ, τ) : G × H) ⊓ (⊤ : Subgroup G).prod (⊥ : Subgroup H) = ⊥ :=
-  Subgroup.zpowers_inf_top_prod_bot_eq_bot_of_orderOf_dvd σ τ hστ
+  Subgroup.zpowers_inf_top_prod_bot_eq_bot_iff.mpr hστ
 
 section Tagged
 
@@ -876,8 +875,7 @@ theorem inertiaDeg_seventhCyclotomicQuadraticSubfield_eq_three
     Algebra.IsUnramifiedAt.of_restrictScalars (𝓞 ℚ) Q
   obtain ⟨τ, hτ, -, hord⟩ :=
     exists_isArithFrobAt_and_restrictScalars_eq_frobeniusThreeSeven_sq_and_orderOf_eq_three 𝔭 h𝔭 Q
-  rw [← Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt Q
-    (Ideal.ne_bot_of_liesOver_of_ne_bot 𝔭.ne_bot Q) hτ, hord]
+  rw [← Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt Q hτ, hord]
 
 end Seventh
 
@@ -897,13 +895,13 @@ theorem isLeast_pow_mem_inertiaDeg_under_fixedField (Q : Ideal (𝓞 L)) [Q.IsPr
     (hφ : IsArithFrobAt (𝓞 K) φ Q) :
     IsLeast {n : ℕ | 0 < n ∧ φ ^ n ∈ H}
       ((Q.under (𝓞 ↥(fixedField H))).inertiaDeg (𝓞 K)) :=
-  Ideal.isLeast_pow_mem_inertiaDeg_under_fixedField Q hQ H hφ
+  Ideal.isLeast_pow_mem_inertiaDeg_under_fixedField Q H hφ
 
 theorem inertiaDeg_under_fixedField_eq_one_iff (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥)
     [Algebra.IsUnramifiedAt (𝓞 K) Q] (H : Subgroup (L ≃ₐ[K] L)) {φ : L ≃ₐ[K] L}
     (hφ : IsArithFrobAt (𝓞 K) φ Q) :
     (Q.under (𝓞 ↥(fixedField H))).inertiaDeg (𝓞 K) = 1 ↔ φ ∈ H :=
-  Ideal.inertiaDeg_under_fixedField_eq_one_iff Q hQ H hφ
+  Ideal.inertiaDeg_under_fixedField_eq_one_iff Q H hφ
 
 /-- `#C · f ∣ #G`, so the fibre count below is an exact quotient. -/
 theorem card_carrier_mul_orderOf_dvd {G : Type*} [Group G] (C : ConjClasses G) (σ : G)
@@ -967,7 +965,7 @@ theorem fixedField_frobenius_fiber_one_eq_empty_of_generator (σ : L ≃ₐ[K] L
   -- relative Frobenius at `Q`, which is `1`; but `φ` is conjugate to `σ ≠ 1`.
   obtain ⟨φ, hφ⟩ := NumberField.exists_isArithFrobAt (K := K) Q.1 hQ0
   have hdeg : (Q.1.under (𝓞 ↥(fixedField (Subgroup.zpowers σ)))).inertiaDeg (𝓞 K) = 1 :=
-    (Ideal.inertiaDeg_under_fixedField_eq_one_iff Q.1 hQ0 _ hφ).mpr (hσ ▸ Subgroup.mem_top φ)
+    (Ideal.inertiaDeg_under_fixedField_eq_one_iff Q.1 _ hφ).mpr (hσ ▸ Subgroup.mem_top φ)
   obtain ⟨τ, hτ, hτφ⟩ := NumberField.exists_isArithFrobAt_pow_inertiaDeg
     (fixedField (Subgroup.zpowers σ)) Q.1 _ p.asIdeal rfl hQK hur φ hφ
   have hφ1 : φ = 1 := by
@@ -1132,7 +1130,7 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
 /-- **11.1** `Λ_C(n)` is the sum over the ideals of norm `n` of their Frobenius weight. -/
 theorem frobeniusVonMangoldtCoeff_apply (C : ConjClasses (L ≃ₐ[K] L)) (n : ℕ) :
     frobeniusVonMangoldtCoeff K L C n =
-      ∑ I ∈ normFiber K n, frobeniusVonMangoldtWeight K L C I :=
+      ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, frobeniusVonMangoldtWeight K L C I :=
   NumberField.Chebotarev.frobeniusVonMangoldtCoeff_apply C n
 
 /-- The weight vanishes off prime powers. -/
@@ -1304,7 +1302,7 @@ trivial extension `K / K`, whose single fibre accounts for `ψ_K` up to `O(log x
 theorem tendsto_primePsi_univ :
     Tendsto (fun x : ℝ ↦ primePsi K Set.univ x / x) atTop (𝓝 1) := by
   have h1 := NumberField.Chebotarev.tendsto_frobeniusPsi K K 1
-  rw [ConjClasses.one_eq_mk_one, TauCeti.ConjClasses.card_carrier_mk_one, Nat.card_unique,
+  rw [ConjClasses.one_eq_mk_one, ConjClasses.card_carrier_mk_one, Nat.card_unique,
     Nat.cast_one, div_one] at h1
   have h2 := (NumberField.Chebotarev.primePsi_univ_sub_sum_frobeniusPsi_isBigO_log K K
     |>.trans_isLittleO Real.isLittleO_log_id_atTop).tendsto_div_nhds_zero
@@ -1462,7 +1460,7 @@ as the private `TauCeti.NumberField.Chebotarev.tendsto_primeCount_univ` does. -/
 theorem tendsto_primeCount_univ :
     Tendsto (fun x : ℝ ↦ primeCount K Set.univ x / (x / Real.log x)) atTop (𝓝 1) := by
   simpa only [natCast_frobeniusPrimeCount, TauCeti.NumberField.Chebotarev.frobeniusPrimeSet_self,
-    ConjClasses.one_eq_mk_one, TauCeti.ConjClasses.card_carrier_mk_one, Nat.card_unique,
+    ConjClasses.one_eq_mk_one, ConjClasses.card_carrier_mk_one, Nat.card_unique,
     Nat.cast_one, div_one] using NumberField.Chebotarev.tendsto_frobeniusPrimeCount K K 1
 
 /-- **Natural-density Chebotarev**, from the counting theorem, not from Layer 10. -/

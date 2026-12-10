@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MixedAndNonconformingFiniteElements","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907","ts":"2026-12-05T22:30:39Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"discrete kernel, discrete well-posedness, error bounds and uniform quasi-optimality","state":"untouched"},{"id":"Layer 3","remaining":"the adjoint state and optimality system (3.2) and the box-constraint projection formula (3.3)","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","remaining":"the abstract discrete Poincaré inequality from a bounded cochain projection","state":"untouched"}],"readme_sha":"b0ab82cf1081eed0793b0b7871ee9f6fedc85036afb575696080bdf78e261cd2","roadmap":"MixedAndNonconformingFiniteElements","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907"}-->
+# Status: MixedAndNonconformingFiniteElements
+
+This file documents the status of the MixedAndNonconformingFiniteElements roadmap up until `68e6e89` (2026-12-05T22:30:39Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The continuous saddle-point theory of Layer 1 is done. Layer 3 on linear-quadratic control has its existence and uniqueness theorem but not the optimality system. Mixed Galerkin approximation and all of the finite element layers (Layers 2 and 4–8) have not begun.
+
+### Named results
+
+- **The Babuška–Brezzi theorem** — for reflexive `V` and complete `Q`, a saddle-point problem has a unique solution for all data exactly when `a` satisfies the kernel conditions on `ker B` and `b` satisfies an inf-sup condition ([`TauCeti.existsUnique_isMixedSolution_iff`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/SaddlePoint.html#TauCeti.existsUnique_isMixedSolution_iff)). A corollary covers forms that are coercive on the kernel ([`TauCeti.existsUnique_isMixedSolution_of_coercive`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/SaddlePoint.html#TauCeti.existsUnique_isMixedSolution_of_coercive)).
+- **A priori bounds for saddle-point problems** — given the inf-sup constants `α` on the kernel and `β` for `b`, the solution `(u, p)` is bounded by the data ([`TauCeti.norm_le_of_isMixedSolution`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/SaddlePoint.html#TauCeti.norm_le_of_isMixedSolution)).
+- **Lifting under an inf-sup condition** — on a reflexive space, if the transpose of `b` is bounded below by `β`, every functional on `Q` is `B u` for some `u` whose norm is controlled by `1/β` ([`TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Reflexive/Basic.html#TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip)).
+- **Existence of optimal controls** — the linear-quadratic control problem with closed convex admissible sets has an optimal pair whenever the control space is reflexive, which is weaker than the Hilbert space the roadmap asks for ([`TauCeti.exists_isMinOn_lqCost`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/LinearQuadraticControl.html#TauCeti.exists_isMinOn_lqCost)). The pair is unique when `α > 0` and the control space is strictly convex ([`TauCeti.eq_of_isMinOn_lqCost`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/LinearQuadraticControl.html#TauCeti.eq_of_isMinOn_lqCost)).
+- **The direct method for quasiconvex energies** — in a reflexive space, a lower semicontinuous quasiconvex energy with bounded sublevels attains its minimum on a nonempty closed convex set ([`QuasiconvexOn.exists_isMinOn_of_isClosed`](https://taucetiproject.org/docs/TauCeti/Analysis/Variational/DirectMethod.html#QuasiconvexOn.exists_isMinOn_of_isClosed)). The existence of optimal controls is derived from it.
+
+### Notable definitions and infrastructure
+
+- **The saddle-point predicate** [`TauCeti.IsMixedSolution`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/SaddlePoint.html#TauCeti.IsMixedSolution) packages the two equations `a(u, v) + b(v, p) = f(v)` and `b(u, q) = g(q)`. The discrete problem of Layer 2 will be stated in the same shape.
+- **The control-to-state map** [`TauCeti.lqState`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/LinearQuadraticControl.html#TauCeti.lqState) sends a control `u` to the state `A⁻¹(g - B u)`. It turns the constrained problem into the minimization of a reduced cost over controls alone, which is where the adjoint state of 3.2 will enter.
+- **A closed-range theorem for bilinear forms** ([`ContinuousLinearMap.exists_flip_eq_of_isClosed_range`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Reflexive/Basic.html#ContinuousLinearMap.exists_flip_eq_of_isClosed_range)), together with the fact that surjectivity forces an inf-sup bound on the transpose ([`ContinuousLinearMap.exists_pos_mul_norm_le_norm_flip_of_surjective`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Adjoint.html#ContinuousLinearMap.exists_pos_mul_norm_le_norm_flip_of_surjective)). These are the duality facts behind the necessity direction of Babuška–Brezzi.
+
+### Roadmap coverage
+
+Layer 1 is done: the lifting, the Babuška–Brezzi theorem, the coercive-kernel corollary and the a priori bounds have all landed. A second development states sufficiency and necessity separately with reflexivity placed on `Q` instead of `V` ([`TauCeti.existsUnique_mixedSolution_of_infSup_ker`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/BabuskaBrezzi.html#TauCeti.existsUnique_mixedSolution_of_infSup_ker), [`TauCeti.infSup_of_forall_existsUnique_mixedSolution`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/BabuskaBrezzi.html#TauCeti.infSup_of_forall_existsUnique_mixedSolution)). Layer 3 is partial: 3.1 (existence and uniqueness) is done, while the adjoint state, the sufficiency of the optimality system (3.2) and the box-constraint projection formula (3.3) are missing. Layers 2, 4, 5, 6, 7 and 8 are untouched.
+
+## The frontier
+
+- **Discrete mixed well-posedness and error bounds (Layer 2)** — the discrete kernel, the equivalence between unique discrete solvability and the two discrete inf-sup conditions, and the error bounds with explicit constants. Layer 1 is in place. The sibling GalerkinMethodsAndLagrangeFiniteElements §1.2 is the remaining supplier.
+- **The adjoint state and the optimality system (3.2)** — produce the multiplier `p` for an optimal pair without state constraints, and show that the variational inequality is sufficient when `α ≥ 0`. This builds directly on the reduced cost and the convexity lemmas that are already proved.
+- **The box-constraint projection formula (3.3)** — in `L²`, characterise the variational inequality on `[a, b]` by pointwise clamping of `-w/α`. It is self-contained and needs only Mathlib's lattice structure on `Lp`.
+- **The discrete Poincaré inequality (Layer 8)** — the abstract bound `‖v‖ ≤ c_P ‖π₀‖ ‖d v‖` from a commuting projection. It needs only orthogonal projections, so it can be proved now. Applying it to the `L²` de Rham complex waits on SobolevDifferentialForms §7.4.
+- **Raviart–Thomas algebra (Layer 4.1)** — the space `P_k^d + x P̃_k`, its dimension, and its divergence onto `P_k`. This is pure polynomial algebra with no mesh, and everything in Layers 5–7 depends on it.

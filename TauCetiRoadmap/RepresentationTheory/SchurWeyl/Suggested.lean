@@ -1,471 +1,894 @@
 import Mathlib
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basis
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.MurnaghanNakayama
+import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic
+import TauCeti.RepresentationTheory.Symmetric.Specht.Complex
+import TauCeti.RepresentationTheory.Symmetric.Specht.Character
+import TauCeti.RepresentationTheory.Symmetric.ClassSize
+import TauCeti.GroupTheory.Perm.SumCongr
+import TauCeti.RepresentationTheory.Symmetric.SignCharacter
+import TauCeti.RepresentationTheory.LinearCharacter.Basic
+import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
+import TauCeti.Combinatorics.Young.RimHook
+import TauCeti.RepresentationTheory.Symmetric.Symmetrizer
+import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
+import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic
+import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower
 
 /-!
-# Representations of the symmetric group, Specht modules, and Schur-Weyl duality: target signatures
+# Representations of the symmetric group, Specht modules, and Schur–Weyl duality: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`. The
-statements here suggest Lean forms for particular milestones, so that contributors and reviewers converge
-on names and signatures; discharging all of them finishes neither a layer nor the roadmap. `sorry` is
-allowed in this human-owned roadmap library -- these are goals, not proofs.
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions those statements need.
 
-Mathlib has the combinatorics of `YoungDiagram`, `SemistandardYoungTableau`, and `Nat.Partition`; the
-cycle-type/conjugacy map `Equiv.Perm.partition` with `partition_eq_of_isConj`; the symmetric functions
-`MvPolynomial.esymm`, `hsymm`, `psum`, `msymm` and their partition-indexed products; the permutation and
-induced representations `Representation.ofMulAction` and `Representation.ind`; `FDRep`, `FDRep.character`,
-`char_conj`, `char_orthonormal`, `Representation.IsIrreducible`, Maschke, and Schur's lemma; and the
-tensor-power/`GL` machinery `PiTensorProduct` (with `reindex`, `map`, `mapMonoidHom`) and
-`Matrix.GeneralLinearGroup`. It has **no** partition/diagram/class dictionary, **no** standard tableaux,
-**no** dominance order, **no** Young subgroups or permutation modules `M^λ`, **no** Young symmetrizers,
-**no** Specht modules or their classification, **no** hook-length formula, **no** Murnaghan-Nakayama rule,
-**no** RSK, **no** Schur polynomials, **no** Schur-Weyl duality, and **no** Brauer algebra or any diagram
-algebra (see `README.md` for the file-by-file map).
+Stated here: the Specht sign-transpose isomorphism `S^λ ⊗ sgn ≅ S^{λᵗ}` with its character form and
+the Specht self-duality and the induced and Kronecker transpose comparisons (Layer 4); the Littlewood–Richardson rule with the coefficient defined by
+ballot tableaux, the finite Frobenius power-sum/Schur formulas in both directions and the cycle-type formula,
+the character-side Murnaghan–Nakayama rule, the Hall form on the finite-variable
+symmetric polynomials with its power-sum normalisation and the isometry property of the native
+Frobenius characteristic, the integral matrix Newton recurrence and the finite power-sum basis
+(Layer 7); the simultaneous `Sₙ × GLₔ` decomposition of the tensor power and the
+balanced-tensor presentation of each Schur functor
+(Layer 8); the orthogonal first fundamental theorem over infinite fields of characteristic different from
+two and the complex reverse centralizer, the harmonic
+tensors and the orthogonal shape spaces `E_λ` with their nonvanishing criterion, irreducibility and
+the harmonic decomposition (Layer 9); the multilinear trace functions as traces of permutations,
+the kernel of `K[S_N] → End((Kⁿ)^{⊗N})`, the vanishing of equivariant maps between different
+tensor powers, the first and second fundamental theorems for tuples of matrices in characteristic
+zero, the equality of the `SL_n` and `GL_n` invariants, the trace generation of the invariants of
+`SL_n^g`, the Nagata–Higman theorem with Razmyslov's bound, the Razmyslov degree bound and
+Sibirskii's bound for `2 × 2` matrices, Donkin's generation by characteristic coefficients over
+every commutative ring with base change and the surjectivity of restriction to `SL_n^m`, the
+multilinear Cayley–Hamilton identity, the trace polynomials of words in
+`SL_n`, the integral invariants of tuples of `2 × 2` matrices with the polynomial ring for pairs of
+matrices, the centralizer of a matrix with invertible discriminant and the trace of the adjoint
+action on `𝔰𝔩_n`, the invariants of quiver representations by traces (Le Bruyn–Procesi) and by
+characteristic coefficients (Donkin) of oriented cycles, the matrix semi-invariants as
+determinants, and the matrix invariants of the orthogonal and symplectic groups (Layer 10).
 
-The design follows the layers of `README.md`: the partition/diagram/class dictionary and orders (Layer 0);
-Young subgroups and `M^λ` (Layer 1); Young symmetrizers (Layer 2); the Specht modules `S^λ` (Layer 3);
-irreducibility and completeness (Layer 4); the standard basis and hook lengths (Layer 5); the characters
-and Murnaghan-Nakayama rule (Layer 6); Schur functions, the Frobenius characteristic, and RSK (Layer 7);
-Schur-Weyl duality for `GLₔ × Sₙ` (Layer 8); and Schur-Weyl duality for the orthogonal and symplectic groups
-via the Brauer algebra (Layer 9). `README.md` remains the definitive document.
+Not statable at the pins, and therefore not stated: the stable ring `Λ_R` with its Hall form,
+`ω`, the free elementary generators and the stable Frobenius characteristic (no inverse-limit
+carrier of symmetric functions exists at the pins); the stable induction compatibility
+`ch(Ind(f ⊠ g)) = ch(f) ch(g)` (its target is that same missing stable ring); the RSK bijection as an equivalence and its compatibility with evacuation (no carrier
+links `TauCeti.rowInsert` on row lists to `TauCeti.StandardYoungTableau`); the Brauer algebra
+`B_k(δ)`, its loop rule, its semisimplicity for `|δ| ≥ 2k − 2`, the nonsemisimplicity of `B₃(−2)`,
+its cell modules and the trace filtration (no Brauer-algebra carrier exists; only the diagram
+combinatorics and the orthogonal and symplectic generator actions do); the symplectic first
+fundamental theorem, the symplectic harmonic classification `ℓ(λ) ≤ l` and the symplectic
+multiplicity spaces (only the two-strand `TauCeti.symplecticCupCap` exists, no cup-cap at an
+arbitrary pair of slots). Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
+conjugation action on the determinant localization has no carrier at the pins. Nor are Zubkov's
+relations (no carrier for the symbolic ring `N_σ`), the relations for `O_n` of §10.13 item 2 (no
+carrier for its symbolic ring `N_σ` or for Lopatin's elements `σ_(t,r)`), the determinantal
+spanning set of the semi-invariants of a general quiver of §10.12 item 4, of which only the
+Kronecker case `kroneckerSemiInvariants_eq_adjoin_det` is stated (no carrier gives the matrix over
+`K[Rep(Q, α)]` obtained by substituting the generic representation into a map of the additive
+category of paths of `Q`), or the vanishing of `Hⁱ(GL_n, R[M_n^m])` for `i > 0` of §10.8 item 4
+(no carrier for the rational cohomology of `GL_n`). The Vaccarino comparison of §10.8 item 3 is
+not stated separately: Vaccarino's isomorphism is IntegralHeckeAndGaloisDeterminants §0.4's, and
+the equality of `ℤ[M_n^m]^{GL_n}` with its subring `E_X(n)` follows at once from
+`schemeMatrixInvariants_eq_adjoin_charCoeffWord` at `R = ℤ`, since `E_X(n)` consists of invariants
+and contains the `σ_j(w)`. The `PGL_n` statement of §10.4 is the `GL_n` statement, since the action
+factors through `Matrix.ProjGenLinGroup`.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.SchurWeyl
 
-open scoped TensorProduct
 open CategoryTheory
+open scoped TensorProduct DirectSum
 
-/-! ## Layer 0: partitions, diagrams, tableaux, and orders -/
+/-! ## Layer 4: the sign-transpose intertwiner and self-duality -/
 
-/-- **The partition/diagram dictionary**: a partition of `n` is the same data as a Young diagram of size
-`n` (via `YoungDiagram.ofRowLens`/`equivListRowLens`). This connects Mathlib's two unrelated combinatorial
-vocabularies. -/
-def partitionEquivYoungDiagram (n : ℕ) :
-    n.Partition ≃ {μ : YoungDiagram // μ.card = n} := sorry
+/-- **The Specht sign-transpose isomorphism** `S^λ ⊗ sgn_n ≅ S^{λᵗ}` in `FDRep ℚ (Perm (Fin n))`,
+with `sgn_n` the one-dimensional sign representation (Fulton–Harris, Lecture 4, Exercise 4.4;
+James, Chapter 4 and Theorem 8.15). -/
+theorem nonempty_spechtModule_tensor_sign_iso {n : ℕ} (μ : n.Partition) :
+    Nonempty (MonoidalCategoryStruct.tensorObj (TauCeti.spechtModule (R := ℚ) μ)
+        (FDRep.ofLinearCharacter (TauCeti.signLinearCharacter ℚ (Fin n)))
+      ≅ TauCeti.spechtModule (R := ℚ) μ.conjugate) := sorry
 
-/-- **Conjugacy classes of `Sₙ` are partitions of `n`** (via `Equiv.Perm.partition` and
-`partition_eq_of_isConj`); the common index set of classes, characters, and Specht modules. -/
-def partitionEquivConjClasses (n : ℕ) :
-    n.Partition ≃ ConjClasses (Equiv.Perm (Fin n)) := sorry
+/-- **The character form** of the sign-transpose isomorphism: `χ^{λᵗ}(σ) = sgn(σ) · χ^λ(σ)` on the
+integer-valued Specht characters. -/
+theorem spechtChar_conjugate {n : ℕ} (μ : n.Partition) (σ : Equiv.Perm (Fin n)) :
+    TauCeti.spechtChar μ.conjugate σ = (Equiv.Perm.sign σ : ℤ) * TauCeti.spechtChar μ σ :=
+  sorry
 
-theorem card_conjClasses_perm (n : ℕ) :
-    Fintype.card (ConjClasses (Equiv.Perm (Fin n))) = Fintype.card n.Partition := sorry
+/-- **Specht self-duality**: the restriction of the invariant tabloid form to `S^λ` is nondegenerate
+over `ℚ`, so `v ↦ B(v, ·)` is an equivariant linear bijection from `S^λ` onto its dual with the
+contragredient action `(σ · φ)(v) = φ(σ⁻¹ v)` (James, Chapter 4 and Theorem 8.15). -/
+theorem spechtModule_self_dual {n : ℕ} (μ : n.Partition) :
+    ∃ f : TauCeti.spechtModule (R := ℚ) μ →ₗ[ℚ] Module.Dual ℚ (TauCeti.spechtModule (R := ℚ) μ),
+      Function.Bijective f ∧
+        ∀ (σ : Equiv.Perm (Fin n)) (v : TauCeti.spechtModule (R := ℚ) μ),
+          f ((TauCeti.spechtModule (R := ℚ) μ).ρ σ v) = Representation.dual (TauCeti.spechtModule (R := ℚ) μ).ρ σ (f v) := sorry
 
-/-- The Young diagram of a partition, as a convenience for the statements below. -/
-noncomputable def diagramOf {n : ℕ} (μ : n.Partition) : YoungDiagram :=
-  (partitionEquivYoungDiagram n μ).1
+/-- The representation induced from the external product of the rational Specht modules along
+`S_a × S_b → S_(a+b)`, using the two projection pullbacks and native tensor and induction. -/
+noncomputable def inducedSpecht {a b : ℕ} (lam : a.Partition) (mu : b.Partition) :=
+  Representation.ind (Equiv.Perm.finSumPermHom a b)
+    (Representation.tprod
+      ((TauCeti.spechtModule (R := ℚ) lam).ρ.comp (MonoidHom.fst _ _))
+      ((TauCeti.spechtModule (R := ℚ) mu).ρ.comp (MonoidHom.snd _ _)))
 
-/-- **Dominance order** on partitions: `∀ k, ∑_{i<k} μᵢ ≥ ∑_{i<k} νᵢ` with the parts taken in
-decreasing order (a partial order), the order in which Specht modules appear in the permutation
-modules. Stated on sorted parts because `Nat.Partition.parts` is an unordered multiset. -/
-def Dominates {n : ℕ} (μ ν : n.Partition) : Prop :=
-  ∀ k : ℕ, ((ν.parts.sort (· ≥ ·)).take k).sum ≤ ((μ.parts.sort (· ≥ ·)).take k).sum
+/-- Transposing the two inducing shapes and the output shape preserves the induced Specht
+multiplicity space (James, Theorem 16.4; the sign projection formula). -/
+theorem nonempty_inducedSpecht_transpose_equiv {a b : ℕ} (lam : a.Partition) (mu : b.Partition)
+    (nu : (a + b).Partition) :
+    Nonempty (Representation.IntertwiningMap (TauCeti.spechtModule (R := ℚ) nu).ρ (inducedSpecht lam mu)
+      ≃ₗ[ℚ] Representation.IntertwiningMap (TauCeti.spechtModule (R := ℚ) nu.conjugate).ρ
+        (inducedSpecht lam.conjugate mu.conjugate)) := sorry
 
-/-- The **conjugate (transpose) partition** `μᵀ`, read off the transposed Young diagram. -/
-noncomputable def conjugate {n : ℕ} (μ : n.Partition) : n.Partition := sorry
+/-- Transposing both factors of an internal Specht tensor product cancels the two sign twists. -/
+theorem nonempty_kronecker_double_transpose_iso {n : ℕ} (lam mu : n.Partition) :
+    Nonempty (MonoidalCategoryStruct.tensorObj
+      (TauCeti.spechtModule (R := ℚ) lam.conjugate) (TauCeti.spechtModule (R := ℚ) mu.conjugate) ≅
+      MonoidalCategoryStruct.tensorObj (TauCeti.spechtModule (R := ℚ) lam) (TauCeti.spechtModule (R := ℚ) mu)) := sorry
 
-/-- Conjugation of partitions **reverses** dominance: `μ ⊵ ν ↔ νᵀ ⊵ μᵀ`. -/
-theorem dominates_transpose_iff {n : ℕ} (μ ν : n.Partition) :
-    Dominates μ ν ↔ Dominates (conjugate ν) (conjugate μ) := sorry
+/-- Transposing one factor of an internal Specht tensor product twists the product by sign. -/
+theorem nonempty_kronecker_single_transpose_iso {n : ℕ} (lam mu : n.Partition) :
+    Nonempty (MonoidalCategoryStruct.tensorObj
+      (TauCeti.spechtModule (R := ℚ) lam.conjugate) (TauCeti.spechtModule (R := ℚ) mu) ≅
+      MonoidalCategoryStruct.tensorObj
+        (MonoidalCategoryStruct.tensorObj (TauCeti.spechtModule (R := ℚ) lam) (TauCeti.spechtModule (R := ℚ) mu))
+        (FDRep.ofLinearCharacter (TauCeti.signLinearCharacter ℚ (Fin n)))) := sorry
 
-/-- **Standard Young tableaux** of a diagram: bijective, row- and column-increasing fillings (Mathlib has
-only the semistandard `SemistandardYoungTableau`). -/
-def StandardYoungTableau (μ : YoungDiagram) : Type := sorry
+/-! ## Layer 7: Littlewood–Richardson, Murnaghan–Nakayama and the Hall form -/
 
-/-- Standard Young tableaux of a fixed shape are finitely many. -/
-noncomputable instance instFintypeStandardYoungTableau (μ : YoungDiagram) :
-    Fintype (StandardYoungTableau μ) := sorry
+/-- The cells of the skew shape `outer / inner`. -/
+def skewCells (inner outer : YoungDiagram) : Finset (ℕ × ℕ) := outer.cells \ inner.cells
 
-/-- The number of standard Young tableaux of shape `μ`; this is `f^λ`, the dimension of `S^λ`.
-Defined as the cardinality of the tableau type, so the counting statements below
-(`finrank_spechtModule`, `sum_sq_standardCount`) constrain `StandardYoungTableau`, not an
-unattached natural number. -/
-noncomputable def standardCount (μ : YoungDiagram) : ℕ :=
-  Fintype.card (StandardYoungTableau μ)
+/-- The Littlewood–Richardson reading order of the skew cells: rows from the top down, each row from
+right to left. -/
+noncomputable def skewReadingCells (inner outer : YoungDiagram) : List (ℕ × ℕ) :=
+  (skewCells inner outer).toList.mergeSort fun p q =>
+    decide (p.1 < q.1 ∨ (p.1 = q.1 ∧ q.2 ≤ p.2))
 
-/-! ## Layer 1: Young subgroups and the permutation modules `M^λ` -/
+/-- **The ballot (lattice-word) condition** on a word in the letters `0, 1, 2, …`: every prefix
+contains at least as many letters `k` as letters `k + 1`. -/
+def IsBallotWord (w : List ℕ) : Prop :=
+  ∀ t k : ℕ, ((w.take t).count (k + 1)) ≤ ((w.take t).count k)
 
-/-- **The Young subgroup** `Sλ ≤ Sₙ`, the stabilizer of the ordered partition of `Fin n` into consecutive
-blocks of sizes `μ₁, μ₂, …` taken in the decreasing order `μ.parts.sort (· ≥ ·)` (the parts multiset is
-unordered, so the definition must pin a sort; the card/index statements below are order-independent);
-isomorphic to `∏ᵢ Perm (Fin μᵢ)`. -/
-def youngSubgroup {n : ℕ} (μ : n.Partition) : Subgroup (Equiv.Perm (Fin n)) := sorry
+/-- **A semistandard skew tableau** of shape `outer / inner`: an entry function on the cells of the
+plane that vanishes outside the skew cells, weakly increases along rows and strictly increases down
+columns of the skew shape. -/
+structure SkewSemistandardYoungTableau (inner outer : YoungDiagram) where
+  inner_le_outer : inner ≤ outer
+  entry : ℕ × ℕ → ℕ
+  zero_outside : ∀ p, p ∉ skewCells inner outer → entry p = 0
+  row_weak : ∀ p ∈ skewCells inner outer, ∀ q ∈ skewCells inner outer,
+    p.1 = q.1 → p.2 < q.2 → entry p ≤ entry q
+  col_strict : ∀ p ∈ skewCells inner outer, ∀ q ∈ skewCells inner outer,
+    p.2 = q.2 → p.1 < q.1 → entry p < entry q
 
-theorem card_youngSubgroup {n : ℕ} (μ : n.Partition) :
-    Nat.card (youngSubgroup μ) = (μ.parts.map Nat.factorial).prod := sorry
+/-- The content of a skew tableau: the number of skew cells carrying each letter. -/
+noncomputable def skewContent {inner outer : YoungDiagram}
+    (T : SkewSemistandardYoungTableau inner outer) : ℕ →₀ ℕ :=
+  ((skewCells inner outer).val.map T.entry).toFinsupp
 
-theorem youngSubgroup_index_mul {n : ℕ} (μ : n.Partition) :
-    (youngSubgroup μ).index * (μ.parts.map Nat.factorial).prod = n.factorial := sorry
+/-- **Littlewood–Richardson tableaux** of shape `outer / inner` and content `content`: the skew
+semistandard tableaux whose letter `k` occurs `content.rowLen k` times and whose reading word is a
+ballot word. -/
+abbrev LRTableau (inner outer content : YoungDiagram) :=
+  {T : SkewSemistandardYoungTableau inner outer //
+    (∀ k, skewContent T k = content.rowLen k) ∧
+      IsBallotWord ((skewReadingCells inner outer).map T.entry)}
 
-/-- **The permutation module** `M^λ = ℚ[Sₙ/Sλ]` on the `λ`-tabloids, reusing `Rep.ofMulAction`. Its
-dimension is the multinomial coefficient `n! / ∏ᵢ μᵢ!` (`youngSubgroup_index_mul`). -/
-noncomputable def permutationModule {n : ℕ} (μ : n.Partition) : Rep ℚ (Equiv.Perm (Fin n)) :=
-  Rep.ofMulAction ℚ (Equiv.Perm (Fin n)) (Equiv.Perm (Fin n) ⧸ youngSubgroup μ)
+/-- **The Littlewood–Richardson coefficient** `c^κ_{μ,ν}`, the number of Littlewood–Richardson
+tableaux of shape `κ / μ` and content `ν`. -/
+noncomputable def lrCoefficient (μ ν κ : YoungDiagram) : ℕ :=
+  Nat.card (LRTableau μ κ ν)
 
-/-- **Kostka numbers**, defined combinatorially as the number of semistandard tableaux of shape
-`μ`-diagram and content `ν`; `kostkaNumber μ μ = 1` and `kostkaNumber μ ν = 0` unless `Dominates μ ν`. Its
-identification with the multiplicity of `S^λ` in `M^μ` (Young's rule proper) needs the Specht modules and
-their irreducibility, so that statement is deferred to Layer 4. -/
-def kostkaNumber {n : ℕ} (μ ν : n.Partition) : ℕ := sorry
+/-- **The Littlewood–Richardson rule** `s_μ · s_ν = ∑_κ c^κ_{μ,ν} s_κ`, in every finite alphabet and
+over every commutative semiring (Macdonald I.9, (9.2); Fulton, *Young Tableaux*, §5.1,
+Corollary 2). -/
+theorem littlewoodRichardson (σ R : Type*) [Fintype σ] [CommSemiring R]
+    {n m : ℕ} (μ : n.Partition) (ν : m.Partition) :
+    TauCeti.schurPoly σ R μ * TauCeti.schurPoly σ R ν =
+      ∑ κ : (n + m).Partition,
+        (lrCoefficient (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (YoungDiagram.ofPartition κ) : R) •
+          TauCeti.schurPoly σ R κ := by sorry
 
-/-! ## Layer 2: Young symmetrizers -/
+/-- The Littlewood–Richardson rule on the diagram-indexed Schur polynomials. -/
+theorem diagramLittlewoodRichardson (d : ℕ) (R : Type*) [CommSemiring R]
+    (μ ν : YoungDiagram) :
+    TauCeti.diagramSchurPoly d R μ * TauCeti.diagramSchurPoly d R ν =
+      ∑ κ : (μ.card + ν.card).Partition,
+        (lrCoefficient μ ν (YoungDiagram.ofPartition κ) : R) •
+          TauCeti.diagramSchurPoly d R (YoungDiagram.ofPartition κ) := by sorry
 
-/-- A **`λ`-tableau**: a bijective filling of the cells of `μ` by `Fin μ.card`, the datum a Young
-symmetrizer is built from. -/
-def YoungTableau (μ : YoungDiagram) : Type := ↥μ.cells ≃ Fin μ.card
+/-- The integral finite Frobenius formula: a power-sum product expands in Schur polynomials
+with the integer Specht character values as coefficients, over every commutative ring and
+in every finite alphabet (Etingof et al., arXiv:0901.0827v5, Proposition 4.61,
+p. 66, followed by integral descent and coefficient change). -/
+theorem finiteFrobenius (σ R : Type*) [Fintype σ] [CommRing R]
+    {n : ℕ} (ρ : n.Partition) :
+    MvPolynomial.psumPart σ R ρ =
+      ∑ lam : n.Partition, (TauCeti.spechtCharValue lam ρ : R) •
+        TauCeti.schurPoly σ R lam := sorry
 
-/-- The **row group** of a `λ`-tableau: permutations preserving each row. -/
-def rowSubgroup {μ : YoungDiagram} (t : YoungTableau μ) :
-    Subgroup (Equiv.Perm (Fin μ.card)) := sorry
+/-- The integral inverse Frobenius formula, with class-size weights computed in the natural
+numbers before passage to the coefficient ring. It holds in every finite alphabet and over
+every commutative ring, by finite Frobenius and integral row orthogonality. -/
+theorem finiteFrobeniusInverse (σ R : Type*) [Fintype σ] [CommRing R]
+    {n : ℕ} (lam : n.Partition) :
+    (n.factorial : R) • TauCeti.schurPoly σ R lam =
+      ∑ ρ : n.Partition,
+        (((n.factorial / TauCeti.zPart ρ : ℕ) : R) * (TauCeti.spechtCharValue lam ρ : R)) •
+          MvPolynomial.psumPart σ R ρ := sorry
 
-/-- The **column group** of a `λ`-tableau: permutations preserving each column. -/
-def colSubgroup {μ : YoungDiagram} (t : YoungTableau μ) :
-    Subgroup (Equiv.Perm (Fin μ.card)) := sorry
+/-- The cycle-type formula for the native Schur-coordinate Frobenius characteristic:
+each power-sum coefficient is the class-function value divided by its centralizer order
+(finite Frobenius formula and character orthogonality). -/
+theorem finiteFrobeniusCharacteristic (n d : ℕ) (h : n ≤ d)
+    (f : TauCeti.ClassFunction ℂ (Equiv.Perm (Fin n))) :
+    (TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h) f : MvPolynomial (Fin d) ℂ) =
+      ∑ ρ : n.Partition,
+        (TauCeti.ClassFunction.toConjClasses f (TauCeti.partitionEquivConjClasses n ρ) /
+          (TauCeti.zPart ρ : ℂ)) • MvPolynomial.psumPart (Fin d) ℂ ρ := sorry
 
-/-- **The Young symmetrizer** `c_t = a_t · b_t ∈ ℚ[Sₙ]`, where `a_t = ∑_{p ∈ rowSubgroup t} p` and
-`b_t = ∑_{q ∈ colSubgroup t} sign(q) • q` (using `Equiv.Perm.sign`). -/
-noncomputable def youngSymmetrizer {μ : YoungDiagram} (t : YoungTableau μ) :
-    MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card)) := sorry
+open scoped Classical in
+/-- **The Murnaghan–Nakayama rule** on cycle-type partitions: removing one part `r` from the cycle
+type `ρ` of `S_{n+r}` and summing over the rim hooks `κ / μ` of size `r` with the sign
+`(−1)^{height}` (Macdonald I.7, Example 5; James, Theorem 21.1). -/
+theorem murnaghanNakayama {n r : ℕ} (hr : 0 < r)
+    (κ ρ : (n + r).Partition) (ν : n.Partition)
+    (hρ : ρ.parts = Multiset.cons r ν.parts) :
+    TauCeti.spechtCharValue κ ρ =
+      ∑ μ : n.Partition with (YoungDiagram.ofPartition κ).IsRimHook (YoungDiagram.ofPartition μ),
+        (-1 : ℤ) ^ (YoungDiagram.ofPartition κ).rimHookHeight (YoungDiagram.ofPartition μ) *
+          TauCeti.spechtCharValue μ ν := by sorry
 
-/-- **Essential idempotence**: `c_t² = (n! / f^λ) • c_t`, so `(f^λ / n!) • c_t` is idempotent. -/
-theorem youngSymmetrizer_sq {μ : YoungDiagram} (t : YoungTableau μ) :
-    youngSymmetrizer t * youngSymmetrizer t
-      = ((μ.card.factorial : ℚ) / (standardCount μ : ℚ)) • youngSymmetrizer t := sorry
+/-- **The Hall form** on the symmetric homogeneous polynomials of degree `n` in `d` variables: the
+bilinear form for which the Schur basis `TauCeti.schurPolyBasis` is orthonormal (Macdonald I.4,
+(4.8)). For `d ≥ n` this is the degree-`n` part of the Hall inner product. -/
+noncomputable def hallForm (d : ℕ) (R : Type*) [CommRing R] (n : ℕ) :
+    LinearMap.BilinForm R (TauCeti.symmetricHomogeneousSubmodule (Fin d) R n) :=
+  (TauCeti.schurPolyBasis (Fin d) R n).toDual
 
-/-! ## Layer 3: the Specht modules `S^λ` -/
+/-- **The power-sum normalisation of the Hall form**: for `d ≥ n`, `⟨p_μ, p_ν⟩ = δ_{μν} z_μ`
+(Macdonald I.4, (4.7)). The bound `n ≤ d` is needed: in one variable `p_{(2)} = p_{(1,1)}`. -/
+theorem hallForm_psumPart (d : ℕ) (R : Type*) [CommRing R] {n : ℕ} (h : n ≤ d) (μ ν : n.Partition)
+    (f g : TauCeti.symmetricHomogeneousSubmodule (Fin d) R n)
+    (hf : (f : MvPolynomial (Fin d) R) = MvPolynomial.psumPart (Fin d) R μ)
+    (hg : (g : MvPolynomial (Fin d) R) = MvPolynomial.psumPart (Fin d) R ν) :
+    hallForm d R n f g = if μ = ν then (TauCeti.zPart μ : R) else 0 := by sorry
 
-/-- **The Specht module** `S^λ`, the subrepresentation of `M^λ` spanned by the polytabloids, equivalently
-the left ideal `ℚ[Sₙ] c_t`; packaged as a finite-dimensional representation. -/
-noncomputable def spechtModule {n : ℕ} (μ : n.Partition) : FDRep ℚ (Equiv.Perm (Fin n)) := sorry
+/-- **The Frobenius characteristic is an isometry** from the class functions of `Sₙ` with the
+character pairing `(1/n!) ∑_g f(g) h(g⁻¹)` to the Hall form (Macdonald I.7, (7.3)). -/
+theorem hallForm_frobeniusCharacteristic (n d : ℕ) (h : n ≤ d)
+    (f g : TauCeti.ClassFunction ℂ (Equiv.Perm (Fin n))) :
+    hallForm d ℂ n (TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h) f) (TauCeti.frobeniusCharacteristic (Fin d) n (by simpa only [Fintype.card_fin] using h) g)
+      = TauCeti.ClassFunction.characterPairing f g := by sorry
 
--- **The submodule theorem (James)** is the engine of irreducibility: for any `Sₙ`-stable submodule
--- `U ≤ M^λ`, either `S^λ ≤ U` or `U ≤ (S^λ)ᗮ` for the tabloid bilinear form. Its precise Lean statement
--- needs the concrete-submodule presentation of `S^λ` inside `permutationModule μ` and the tabloid form
--- `⟨·,·⟩`, both named in `README.md` Layer 3; pinned once those are fixed.
+/-- Newton's integral trace recurrence for the coefficients of `det(1-tA)`, over any
+commutative ring and in every positive degree (Macdonald I.2, (2.11′), specialized to matrices). -/
+theorem matrixTraceNewton {R : Type*} [CommRing R] {d : ℕ}
+    (A : Matrix (Fin d) (Fin d) R) (r : ℕ) (hr : 0 < r) :
+    (r : R) * A.charpolyRev.coeff r =
+      -(∑ j ∈ Finset.range r,
+        A.charpolyRev.coeff (r - (j + 1)) * Matrix.trace (A ^ (j + 1))) := sorry
 
-/-! ## Layer 4: completeness and irreducibility (the classification) -/
+/-- In degree `r ≤ d`, all partition-indexed power-sum products are a rational basis of the
+symmetric homogeneous polynomials in `d` variables (Macdonald I.2, (2.12)). -/
+theorem finitePowerSumBasis (d r : ℕ) (h : r ≤ d) :
+    LinearIndependent ℚ (fun mu : r.Partition => MvPolynomial.psumPart (Fin d) ℚ mu) ∧
+      Submodule.span ℚ (Set.range fun mu : r.Partition => MvPolynomial.psumPart (Fin d) ℚ mu) =
+        TauCeti.symmetricHomogeneousSubmodule (Fin d) ℚ r := sorry
 
-/-- **Irreducibility** of the Specht modules over `ℚ` (characteristic `0`). -/
-theorem spechtModule_simple {n : ℕ} (μ : n.Partition) : Simple (spechtModule μ) := sorry
+/-! ## Layer 8: Schur–Weyl duality -/
 
-/-- **Absolute irreducibility** over `ℚ`: the endomorphism ring is `ℚ` (Schur index `1`), stated as the
-one-dimensionality of the endomorphism space. This is a genuine milestone: irreducibility over `ℚ` does not
-give it, and rational character values do not force Schur index `1`; it is what makes `ℂ ⊗_ℚ S^λ` stay
-irreducible. -/
-theorem spechtModule_absolutelyIrreducible {n : ℕ} (μ : n.Partition) :
-    Module.finrank ℚ (spechtModule μ ⟶ spechtModule μ) = 1 := sorry
-
-/-- **Distinctness**: non-isomorphic across distinct partitions. -/
-theorem spechtModule_iso_iff {n : ℕ} (μ ν : n.Partition) :
-    Nonempty (spechtModule μ ≅ spechtModule ν) ↔ μ = ν := sorry
-
-/-- **Completeness**: every simple representation of `Sₙ` over `ℚ` is a Specht module. With
-`partitionEquivConjClasses` and #irreducibles = #classes (from `../CharacterTheory`), `μ ↦ S^λ` is a
-bijection onto the irreducibles. -/
-theorem exists_spechtModule_iso {n : ℕ} (V : FDRep ℚ (Equiv.Perm (Fin n))) [Simple V] :
-    ∃ μ : n.Partition, Nonempty (V ≅ spechtModule μ) := sorry
-
-/-! ## Layer 5: the standard basis and the hook-length formula -/
-
-/-- **The standard basis**: the polytabloids indexed by standard Young tableaux form a basis of `S^λ`,
-so `dim S^λ = f^λ`. -/
-noncomputable def spechtStandardBasis {n : ℕ} (μ : n.Partition) :
-    Module.Basis (StandardYoungTableau (diagramOf μ)) ℚ (spechtModule μ) := sorry
-
-theorem finrank_spechtModule {n : ℕ} (μ : n.Partition) :
-    Module.finrank ℚ (spechtModule μ) = standardCount (diagramOf μ) := sorry
-
-/-- **Hook length** of a cell (arm + leg + 1). -/
-def hookLength (μ : YoungDiagram) (c : ℕ × ℕ) : ℕ := sorry
-
-/-- **The hook-length formula** `f^λ · ∏_c hook(c) = n!`. -/
-theorem hookLengthFormula (μ : YoungDiagram) :
-    standardCount μ * ∏ c ∈ μ.cells, hookLength μ c = μ.card.factorial := sorry
-
-/-! ## Layer 6: characters and the Murnaghan-Nakayama rule -/
-
-/-- **The integer-valued Specht character** `χ^λ` (values are integers because the classes of `Sₙ` are
-rational). -/
-noncomputable def spechtChar {n : ℕ} (μ : n.Partition) : Equiv.Perm (Fin n) → ℤ := sorry
-
-theorem spechtChar_cast {n : ℕ} (μ : n.Partition) (g : Equiv.Perm (Fin n)) :
-    ((spechtChar μ g : ℤ) : ℚ) = (spechtModule μ).character g := sorry
-
-/-- The character value on a class, indexed by its cycle-type partition. -/
-noncomputable def spechtCharValue {n : ℕ} (μ ν : n.Partition) : ℤ := sorry
-
-theorem spechtChar_eq_value {n : ℕ} (μ : n.Partition) (g : Equiv.Perm (Fin n)) :
-    spechtChar μ g = spechtCharValue μ ((partitionEquivConjClasses n).symm (ConjClasses.mk g)) := sorry
-
-/-- **The character table of `Sₙ`** as an integer matrix indexed by partitions. It satisfies the
-character-table specification of `../CharacterTheory` (row/column orthogonality with the class sizes). -/
-noncomputable def symmetricCharacterTable (n : ℕ) : Matrix n.Partition n.Partition ℤ :=
-  Matrix.of fun μ ν => spechtCharValue μ ν
-
--- **The Murnaghan-Nakayama rule**: `χ^λ` on a class with an `r`-cycle equals the signed sum over rim
--- hooks `ρ` of size `r`, `∑_ρ (-1)^{height ρ} χ^{λ∖ρ}(σ')`, where `σ'` deletes that `r`-cycle. This
--- recursion computes the whole character table from the empty diagram. Its Lean statement needs the
--- rim-hook (border-strip), height, and skew-shape API named in `README.md` Layer 6; pinned once those
--- combinatorial objects are defined.
-
-/-! ## Layer 7: symmetric functions, the Frobenius characteristic, and RSK -/
-
-/-- **Schur polynomials**, defined combinatorially by semistandard tableaux (and, via Jacobi-Trudi, as a
-determinant of `MvPolynomial.hsymm`); a `ℤ`-basis of the symmetric functions. -/
-noncomputable def schurPoly (σ : Type*) (R : Type*) [Fintype σ] [DecidableEq σ] [CommRing R]
-    {n : ℕ} (μ : n.Partition) : MvPolynomial σ R := sorry
-
-theorem schurPoly_isSymmetric (σ : Type*) (R : Type*) [Fintype σ] [DecidableEq σ] [CommRing R]
-    {n : ℕ} (μ : n.Partition) : (schurPoly σ R μ).IsSymmetric := sorry
-
-/-- **The Frobenius characteristic / power-sum expansion** `p_μ = ∑_λ χ^λ(μ) s_λ`: the character table
-is the change of basis between power sums (`MvPolynomial.psumPart`) and Schur functions. The identity
-holds for every variable set `σ` (setting variables to zero is a ring homomorphism), but it determines
-the character table only when `Fintype.card σ ≥ n` — for fewer variables the rows with `ℓ(λ) > |σ|`
-have `s_λ = 0` and drop out. The "this is the character table" reading of README Layer 7 is the
-`|σ| ≥ n` instance of this statement. -/
-theorem frobenius_powerSum (σ : Type*) [Fintype σ] [DecidableEq σ] {n : ℕ} (ν : n.Partition) :
-    MvPolynomial.psumPart σ ℤ ν
-      = ∑ μ : n.Partition, spechtCharValue μ ν • schurPoly σ ℤ μ := sorry
-
-/-- **The RSK correspondence**: permutations biject with pairs of standard tableaux of the same shape,
-by row insertion. -/
-noncomputable def rsk (n : ℕ) :
-    Equiv.Perm (Fin n) ≃
-      Σ μ : n.Partition,
-        StandardYoungTableau (diagramOf μ) × StandardYoungTableau (diagramOf μ) := sorry
-
-/-- **The sum-of-squares corollary** `∑_λ (f^λ)² = n!` (both sides count `|Sₙ|`). -/
-theorem sum_sq_standardCount (n : ℕ) :
-    ∑ μ : n.Partition, (standardCount (diagramOf μ)) ^ 2 = n.factorial := sorry
-
-/-! ## Layer 8: Schur-Weyl duality -/
-
-/-- **The `Sₙ`-action** on `(ℂᵈ)^{⊗n}` by permuting tensor factors, via `PiTensorProduct.reindex`. -/
-noncomputable def permAction (d n : ℕ) :
-    Equiv.Perm (Fin n) →*
-      ((⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ≃ₗ[ℂ] (⨂[ℂ] (_ : Fin n), (Fin d → ℂ))) := sorry
-
-/-- **The `GLₔ`-action** on `(ℂᵈ)^{⊗n}` diagonally, via `PiTensorProduct.map`/`mapMonoidHom`. -/
-noncomputable def glAction (d n : ℕ) :
-    GL (Fin d) ℂ →*
-      ((⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ≃ₗ[ℂ] (⨂[ℂ] (_ : Fin n), (Fin d → ℂ))) := sorry
-
-/-- **The two actions commute** (`reindex` and a diagonal `map` commute). -/
-theorem permAction_commute_glAction (d n : ℕ) (σ : Equiv.Perm (Fin n)) (g : GL (Fin d) ℂ) :
-    (permAction d n σ).toLinearMap ∘ₗ (glAction d n g).toLinearMap
-      = (glAction d n g).toLinearMap ∘ₗ (permAction d n σ).toLinearMap := sorry
-
-/-- **The `GLₔ × Sₙ` double centralizer, image-level**: inside `End((ℂᵈ)^{⊗n})`, the image subalgebra of
-`ℂ[GLₔ]` and the image subalgebra of `ℂ[Sₙ]` are each other's centralizers. The centralizer of `GLₔ` is the
-*image* of `ℂ[Sₙ]` (a proper quotient of `ℂ[Sₙ]` when `d < n - 1`), not `ℂ[Sₙ]` itself. -/
-theorem permAction_glAction_doubleCentralizer (d n : ℕ) :
-    Subalgebra.centralizer ℂ
-        (Set.range fun g : GL (Fin d) ℂ => (glAction d n g).toLinearMap)
-      = Algebra.adjoin ℂ (Set.range fun σ : Equiv.Perm (Fin n) => (permAction d n σ).toLinearMap)
-    ∧ Subalgebra.centralizer ℂ
-        (Set.range fun σ : Equiv.Perm (Fin n) => (permAction d n σ).toLinearMap)
-      = Algebra.adjoin ℂ (Set.range fun g : GL (Fin d) ℂ => (glAction d n g).toLinearMap) := sorry
-
-/-- The induced **algebra map** `ℂ[Sₙ] → End((ℂᵈ)^{⊗n})`: the `MonoidAlgebra.lift` of `permAction`,
-sending `σ` to `(permAction d n σ).toLinearMap` (pinned by `permActionAlgHom_single`). This, not the
-group homomorphism, is the object whose injectivity is the Layer-8 faithfulness milestone. -/
-noncomputable def permActionAlgHom (d n : ℕ) :
-    MonoidAlgebra ℂ (Equiv.Perm (Fin n)) →ₐ[ℂ]
-      Module.End ℂ (⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) := sorry
-
-/-- The defining property of `permActionAlgHom`: on group elements it is `permAction`. -/
-theorem permActionAlgHom_single (d n : ℕ) (σ : Equiv.Perm (Fin n)) :
-    permActionAlgHom d n (MonoidAlgebra.single σ 1) = (permAction d n σ).toLinearMap := sorry
-
-/-- **Faithfulness refinement**: once `d ≥ n`, the algebra map `ℂ[Sₙ] → End((ℂᵈ)^{⊗n})` is injective,
-so the image of `ℂ[Sₙ]` is all of `ℂ[Sₙ]` rather than a proper quotient. (The group homomorphism
-`permAction` itself is injective already for every `d ≥ 2`; the substantive `n ≤ d` threshold belongs
-to the algebra map, which is why the milestone is stated here and not on `permAction`.) -/
-theorem permActionAlgHom_injective_of_le (d n : ℕ) (h : n ≤ d) :
-    Function.Injective (permActionAlgHom d n) := sorry
-
-/-- **The complex Specht module** `ℂ ⊗ S^λ`, still irreducible (absolute irreducibility over `ℚ`). -/
-noncomputable def spechtModuleℂ {n : ℕ} (μ : n.Partition) :
-    FDRep ℂ (Equiv.Perm (Fin n)) := sorry
-
-/-- **The Schur functor** `𝕊^λ(ℂᵈ)`, the irreducible polynomial `GLₔ`-representation of highest weight
-`λ`, whose character is `schurPoly`. Defined primarily as the range of the Young symmetrizer `c_t` acting on
-`(ℂᵈ)^{⊗n}` (avoiding the balanced-tensor right-module conventions of `(ℂᵈ)^{⊗n} ⊗_{ℂ[Sₙ]} S^λ`). -/
-noncomputable def schurFunctor (d : ℕ) {n : ℕ} (μ : n.Partition) :
-    FDRep ℂ (GL (Fin d) ℂ) := sorry
-
-/-- **The dimension count** behind Schur-Weyl: `dⁿ = ∑_{ℓ(λ) ≤ d} f^λ · dim 𝕊^λ(ℂᵈ)`. -/
-theorem schurWeyl_finrank (d n : ℕ) :
-    d ^ n
-      = ∑ μ : n.Partition, (if μ.parts.card ≤ d then
-          Module.finrank ℚ (spechtModule μ) * Module.finrank ℂ (schurFunctor d μ) else 0) := sorry
-
-/-- **Schur-Weyl duality**: `(ℂᵈ)^{⊗n} ≅ ⊕_{λ ⊢ n, ℓ(λ) ≤ d} S^λ ⊗ 𝕊^λ(ℂᵈ)` as an
-`Sₙ × GLₔ`-representation. The equivariance **is** the theorem — a bare `ℂ`-linear equivalence would
-be equivalent to the dimension count `schurWeyl_finrank` — so the isomorphism is required to
-intertwine `permAction` with the summand-wise Specht actions and `glAction` with the summand-wise
-Schur-functor actions (`DirectSum.lmap` transports the componentwise actions). -/
+/-- **Schur–Weyl duality**: `(ℂᵈ)^{⊗n} ≅ ⊕_{λ ⊢ n, ℓ(λ) ≤ d} S^λ ⊗ 𝕊^λ(ℂᵈ)` as an
+`Sₙ × GLₔ`-representation. The equivariance is the theorem: the isomorphism intertwines the native
+permutation action with the summand-wise complex Specht actions and the native diagonal
+`GLₔ`-action with the summand-wise Schur-functor actions (Fulton–Harris, Theorem 6.3;
+Goodman–Wallach, §9.1.1). -/
 theorem schurWeylDecomposition (d n : ℕ) :
     ∃ e : (⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ≃ₗ[ℂ]
         DirectSum {μ : n.Partition // μ.parts.card ≤ d}
-          (fun μ => TensorProduct ℂ (spechtModuleℂ μ.1) (schurFunctor d μ.1)),
+          (fun μ => TensorProduct ℂ (TauCeti.spechtModuleℂ μ.1)
+            (TauCeti.schurFunctor d (YoungDiagram.ofPartition μ.1))),
       (∀ σ : Equiv.Perm (Fin n),
-        e.toLinearMap ∘ₗ (permAction d n σ).toLinearMap
+        e.toLinearMap ∘ₗ (TauCeti.permTensorAction ℂ d n σ)
           = DirectSum.lmap
-              (fun μ => TensorProduct.map ((spechtModuleℂ μ.1).ρ σ) LinearMap.id)
+              (fun μ : {μ : n.Partition // μ.parts.card ≤ d} =>
+                TensorProduct.map ((TauCeti.spechtModuleℂ μ.1).ρ σ)
+                  (LinearMap.id : (TauCeti.schurFunctor d (YoungDiagram.ofPartition μ.1)) →ₗ[ℂ]
+                    (TauCeti.schurFunctor d (YoungDiagram.ofPartition μ.1))))
             ∘ₗ e.toLinearMap) ∧
       ∀ g : GL (Fin d) ℂ,
-        e.toLinearMap ∘ₗ (glAction d n g).toLinearMap
+        e.toLinearMap ∘ₗ (TauCeti.tensorPowerRep ℂ d n g)
           = DirectSum.lmap
-              (fun μ => TensorProduct.map LinearMap.id ((schurFunctor d μ.1).ρ g))
+              (fun μ : {μ : n.Partition // μ.parts.card ≤ d} =>
+                TensorProduct.map
+                  (LinearMap.id : (TauCeti.spechtModuleℂ μ.1) →ₗ[ℂ] (TauCeti.spechtModuleℂ μ.1))
+                  ((TauCeti.schurFunctor d (YoungDiagram.ofPartition μ.1)).ρ g))
             ∘ₗ e.toLinearMap := sorry
 
-/-! ## Layer 9: Schur-Weyl duality for the orthogonal and symplectic groups (the Brauer algebra) -/
+/-- The balancing relations in the tensor power tensored with a complex Specht module.
+The tensor power is a right symmetric-group module via the inverse permutation action;
+linearity makes these group-element relations generate all group-algebra relations. -/
+noncomputable def balancedSchurRelations (d n : ℕ) (mu : n.Partition) :
+    Submodule ℂ ((⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ⊗[ℂ] (TauCeti.spechtModuleℂ mu)) :=
+  Submodule.span ℂ {x | ∃ (v : ⨂[ℂ] (_ : Fin n), (Fin d → ℂ))
+    (s : TauCeti.spechtModuleℂ mu) (g : Equiv.Perm (Fin n)),
+    x = (TauCeti.permTensorAction ℂ d n g⁻¹ v) ⊗ₜ[ℂ] s -
+      v ⊗ₜ[ℂ] ((TauCeti.spechtModuleℂ mu).ρ g s)}
 
-/-- **A Brauer diagram** on `k` strands: a perfect matching of the `2k` boundary points `Fin k ⊕ Fin k`
-(`k` bottom, `k` top), i.e. a fixed-point-free involution. The `k!` matchings with no horizontal arc are the
-permutation diagrams; the rest carry cups and caps. -/
-abbrev brauerDiagram (k : ℕ) : Type :=
-  {f : Fin k ⊕ Fin k → Fin k ⊕ Fin k // Function.Involutive f ∧ ∀ x, f x ≠ x}
+/-- The balanced tensor of the right tensor power with the left Specht module is the Schur
+functor, as a general-linear-group representation (Fulton–Harris, §6.1). The surjection and
+exact kernel specify the full quotient equivalence, including shapes with more than `d` rows. -/
+theorem balancedSchurPresentation (d n : ℕ) (mu : n.Partition) :
+    ∃ f : ((⨂[ℂ] (_ : Fin n), (Fin d → ℂ)) ⊗[ℂ] (TauCeti.spechtModuleℂ mu)) →ₗ[ℂ]
+        TauCeti.schurFunctor d (YoungDiagram.ofPartition mu),
+      Function.Surjective f ∧ LinearMap.ker f = balancedSchurRelations d n mu ∧
+      ∀ (g : GL (Fin d) ℂ) (v : ⨂[ℂ] (_ : Fin n), (Fin d → ℂ))
+        (s : TauCeti.spechtModuleℂ mu),
+      f ((TauCeti.tensorPowerRep ℂ d n g v) ⊗ₜ[ℂ] s) =
+        (TauCeti.schurFunctor d (YoungDiagram.ofPartition mu)).ρ g (f (v ⊗ₜ[ℂ] s)) := sorry
 
-noncomputable instance (k : ℕ) : Fintype (brauerDiagram k) := Fintype.ofFinite _
+/-! ## Layer 9: orthogonal Schur–Weyl duality and harmonic tensors -/
 
-/-- There are `(2k-1)!!` Brauer diagrams on `k` strands. -/
-theorem card_brauerDiagram (k : ℕ) :
-    Fintype.card (brauerDiagram k) = Nat.doubleFactorial (2 * k - 1) := sorry
+/-- The native diagonal action of the bilinear orthogonal group over a commutative ring on
+the tensor power of its standard coordinate module; the form is the dot product. -/
+noncomputable abbrev orthAction (R : Type*) [CommRing R] (n k : ℕ) :
+    Representation R (Matrix.orthogonalGroup (Fin n) R) (⨂[R] (_ : Fin k), (Fin n → R)) :=
+  (TauCeti.stdOrthogonalRep R n).tensorPower k
 
-/-- A boundary point `x` lies on a **through-strand** of `D`: it is matched to a point on the opposite side
-(bottom `Fin k ⊕ Fin k` is `inl`, top is `inr`). -/
-def brauerDiagram.isThrough {k : ℕ} (D : brauerDiagram k) (x : Fin k ⊕ Fin k) : Prop :=
-  x.isLeft ≠ (D.1 x).isLeft
+/-- The Brauer generators over a commutative ring: permutations of slots and cup-caps on
+distinct slots. Their generated algebra is the image of the orthogonal Brauer action. -/
+noncomputable def brauerGenerators (R : Type*) [CommRing R] (n k : ℕ) :
+    Set (Module.End R (⨂[R] (_ : Fin k), (Fin n → R))) :=
+  Set.range (TauCeti.permTensorAction R n k) ∪
+    {f | ∃ a b : Fin k, a ≠ b ∧ f = TauCeti.orthogonalCupCapAt R n k a b}
 
-/-- A boundary point `x` lies on a **cap** (bottom horizontal arc) of `D`. -/
-def brauerDiagram.isCap {k : ℕ} (D : brauerDiagram k) (x : Fin k ⊕ Fin k) : Prop :=
-  x.isLeft = true ∧ (D.1 x).isLeft = true
+/-- The orthogonal tensor FFT: over an infinite field of characteristic different from two,
+the commutant of the full orthogonal group is generated by permutations and cup-caps in every
+dimension (Doty–Hu, Theorem 1.2(b), with change of form and descent to the dot product). -/
+theorem orthogonal_centralizer_eq_adjoin_brauerGenerators
+    (K : Type*) [Field K] [Infinite K] [NeZero (2 : K)] (n k : ℕ) :
+    Subalgebra.centralizer K
+      (Set.range fun g : Matrix.orthogonalGroup (Fin n) K => orthAction K n k g)
+      = Algebra.adjoin K (brauerGenerators K n k) := sorry
 
-/-- A boundary point `x` lies on a **cup** (top horizontal arc) of `D`. -/
-def brauerDiagram.isCup {k : ℕ} (D : brauerDiagram k) (x : Fin k ⊕ Fin k) : Prop :=
-  x.isLeft = false ∧ (D.1 x).isLeft = false
+/-- **The reverse centralizer**: the centralizer of the Brauer image is the algebra generated by the
+image of `O_n`, the double-centralizer form of orthogonal Schur–Weyl duality (Goodman–Wallach,
+§10.1.1). -/
+theorem centralizer_adjoin_brauerGenerators_eq_adjoin_orthAction (n k : ℕ) :
+    Subalgebra.centralizer ℂ (Algebra.adjoin ℂ (brauerGenerators ℂ n k) : Set _)
+      = Algebra.adjoin ℂ (Set.range fun g : Matrix.orthogonalGroup (Fin n) ℂ => orthAction ℂ n k g) :=
+  sorry
 
-/-- The underlying matching of the vertical composition of `D₁` (placed above) and `D₂`. -/
-def composeDiagram {k : ℕ} (D₁ D₂ : brauerDiagram k) : brauerDiagram k := sorry
+/-- **The harmonic (traceless) tensors** `H^k ⊆ V^{⊗k}`: the common kernel of the contractions of two
+distinct slots against the dot product. The cup is injective for `n ≥ 1`, so the kernel of the
+cup-cap `e_{ab}` is the kernel of the contraction at `(a, b)`; for `n = 0` every positive tensor power is zero, while the empty tensor power is `ℂ`.
+For `k ≤ 1` the intersection is empty and `H^k = V^{⊗k}`. -/
+noncomputable def harmonicTensors (n k : ℕ) : Submodule ℂ (⨂[ℂ] (_ : Fin k), (Fin n → ℂ)) :=
+  ⨅ (a : Fin k) (b : Fin k) (_ : a ≠ b), LinearMap.ker (TauCeti.orthogonalCupCapAt ℂ n k a b)
 
-/-- The number of closed loops formed in the middle when stacking `D₁` above `D₂`; the exponent of `δ` in
-the loop rule. -/
-def middleLoopCount {k : ℕ} (D₁ D₂ : brauerDiagram k) : ℕ := sorry
+/-- The harmonic tensors are stable under `O_n`. -/
+theorem harmonicTensors_orthAction_mem (n k : ℕ) (g : Matrix.orthogonalGroup (Fin n) ℂ)
+    {v : ⨂[ℂ] (_ : Fin k), (Fin n → ℂ)} (hv : v ∈ harmonicTensors n k) :
+    orthAction ℂ n k g v ∈ harmonicTensors n k := sorry
 
-/-- Associativity of the loop-weighted diagram composition (the underlying matching part), from which the
-associativity of `brauerAlgebra` follows. -/
-theorem composeDiagram_assoc {k : ℕ} (D₁ D₂ D₃ : brauerDiagram k) :
-    composeDiagram (composeDiagram D₁ D₂) D₃ = composeDiagram D₁ (composeDiagram D₂ D₃) := sorry
+/-- The harmonic tensors are stable under the permutation action of `S_k`. -/
+theorem harmonicTensors_permTensorAction_mem (n k : ℕ) (σ : Equiv.Perm (Fin k))
+    {v : ⨂[ℂ] (_ : Fin k), (Fin n → ℂ)} (hv : v ∈ harmonicTensors n k) :
+    TauCeti.permTensorAction ℂ n k σ v ∈ harmonicTensors n k := sorry
 
-/-- **The Brauer algebra** `B_k(δ)`: the free `ℂ`-module on `brauerDiagram k`, with multiplication by
-vertical stacking of diagrams weighted by `δ^{#closed loops}` (the `δ`-power loop rule). A unital associative
-`ℂ`-algebra of dimension `(2k-1)!!`. Pinned opaquely with its `Ring`/`Algebra` structure; the loop-rule
-multiplication and its associativity are the load-bearing combinatorics (see `README.md`). -/
-def brauerAlgebra (δ : ℂ) (k : ℕ) : Type := sorry
+/-- **The orthogonal shape space** `E_λ ⊆ V^{⊗|λ|}` of a partition `λ` and a `λ`-tableau `t`: the
+image of the Young symmetrizer `c_t` acting through the permutation action, intersected with the
+harmonic tensors (Goodman–Wallach, §10.2.1). Another tableau gives an `O_n`-isomorphic space. -/
+noncomputable def orthShapeSpace (n : ℕ) {q : ℕ} (lam : q.Partition)
+    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
+    Submodule ℂ (⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)) :=
+  LinearMap.range ((TauCeti.permTensorAction ℂ n (YoungDiagram.ofPartition lam).card).asAlgebraHom
+      (TauCeti.YoungTableau.youngSymmetrizerOver ℂ t)) ⊓
+    harmonicTensors n (YoungDiagram.ofPartition lam).card
 
-noncomputable instance (δ : ℂ) (k : ℕ) : Ring (brauerAlgebra δ k) := sorry
-noncomputable instance (δ : ℂ) (k : ℕ) : Algebra ℂ (brauerAlgebra δ k) := sorry
+/-- **The orthogonal admissibility condition**: the first two columns of `λ` together have at most
+`n` cells, `λᵗ₁ + λᵗ₂ ≤ n`. -/
+def OrthAdmissible {q : ℕ} (n : ℕ) (lam : q.Partition) : Prop :=
+  (YoungDiagram.ofPartition lam).colLen 0 + (YoungDiagram.ofPartition lam).colLen 1 ≤ n
 
-/-- **The diagram basis** of `B_k(δ)`, indexed by Brauer diagrams; hence `finrank = (2k-1)!!`. -/
-noncomputable def brauerBasis (δ : ℂ) (k : ℕ) :
-    Module.Basis (brauerDiagram k) ℂ (brauerAlgebra δ k) := sorry
+/-- The shape space is stable under `O_n`. -/
+theorem orthShapeSpace_orthAction_mem (n : ℕ) {q : ℕ} (lam : q.Partition)
+    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) (g : Matrix.orthogonalGroup (Fin n) ℂ)
+    {v : ⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)}
+    (hv : v ∈ orthShapeSpace n lam t) :
+    orthAction ℂ n (YoungDiagram.ofPartition lam).card g v ∈ orthShapeSpace n lam t := sorry
 
-/-- **The action of `B_k(n)` on `V^{⊗k}`** for `V = ℂⁿ` orthogonal (nondegenerate symmetric form,
-loop value `δ = n = dim V`): through-strands permute tensor factors, bottom arcs contract a pair of slots
-against the form (cap) and top arcs expand against its inverse (cup). -/
-noncomputable def brauerActionOrth (n k : ℕ) :
-    brauerAlgebra (n : ℂ) k →ₐ[ℂ]
-      Module.End ℂ (⨂[ℂ] (_ : Fin k), (Fin n → ℂ)) := sorry
+/-- **Nonvanishing of `E_λ`**: the shape space is nonzero exactly when `λᵗ₁ + λᵗ₂ ≤ n`
+(Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
+theorem orthShapeSpace_ne_bot_iff (n : ℕ) {q : ℕ} (lam : q.Partition)
+    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
+    orthShapeSpace n lam t ≠ ⊥ ↔ OrthAdmissible n lam := sorry
 
-/-- **The complex orthogonal group** `O(n, ℂ) = {A | Aᵀ * A = 1}`, the isometry group of the standard
-symmetric bilinear form. Mathlib's `Matrix.orthogonalGroup (Fin n) ℂ` unfolds to `Matrix.unitaryGroup`, i.e.
-`U(n)` for the conjugate-linear form, so Schur-Weyl duality here uses this honest form-orthogonal group. -/
-def complexOrthogonalGroup (n : ℕ) : Submonoid (Matrix (Fin n) (Fin n) ℂ) := sorry
+/-- **Irreducibility of `E_λ`** for admissible `λ`: every `O_n`-stable subspace of `E_λ` is `0` or
+`E_λ` (Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
+theorem orthShapeSpace_irreducible (n : ℕ) {q : ℕ} (lam : q.Partition)
+    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) (hlam : OrthAdmissible n lam)
+    (W : Submodule ℂ (⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)))
+    (hW : ∀ g : Matrix.orthogonalGroup (Fin n) ℂ, W.map (orthAction ℂ n (YoungDiagram.ofPartition lam).card g) ≤ W)
+    (hWE : W ≤ orthShapeSpace n lam t) :
+    W = ⊥ ∨ W = orthShapeSpace n lam t := sorry
 
-/-- **The diagonal action of the orthogonal group** `O(V) = complexOrthogonalGroup n` on `V^{⊗k}`,
-the restriction of Layer 8's `glAction` along `O(V) ↪ GLₙ`. -/
-noncomputable def orthAction (n k : ℕ) :
-    ↥(complexOrthogonalGroup n) →*
-      ((⨂[ℂ] (_ : Fin k), (Fin n → ℂ)) ≃ₗ[ℂ] (⨂[ℂ] (_ : Fin k), (Fin n → ℂ))) := sorry
+/-- **The harmonic decomposition** `H^q ≅ ⊕_{λ ⊢ q admissible} E_λ ⊗ S^λ` as an
+`O_n × S_q`-representation, for any choice of a `λ`-tableau for each `λ` (Goodman–Wallach,
+§§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). The `O_n`-action on `E_λ` and on `H^q` is the restriction of `orthAction`
+(stable by `orthShapeSpace_orthAction_mem` and `harmonicTensors_orthAction_mem`), the `S_q`-action on
+`H^q` the restriction of the permutation action, and on `S^λ` the complex Specht action. -/
+theorem harmonicTensors_decomposition (n q : ℕ)
+    (t : ∀ lam : q.Partition, TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
+    ∃ e : harmonicTensors n q ≃ₗ[ℂ]
+        DirectSum {lam : q.Partition // OrthAdmissible n lam}
+          (fun lam => TensorProduct ℂ (orthShapeSpace n lam.1 (t lam.1)) (TauCeti.spechtModuleℂ lam.1)),
+      (∀ g : Matrix.orthogonalGroup (Fin n) ℂ,
+        e.toLinearMap ∘ₗ
+            (orthAction ℂ n q g).restrict (fun _ hv => harmonicTensors_orthAction_mem n q g hv)
+          = DirectSum.lmap
+              (fun lam : {lam : q.Partition // OrthAdmissible n lam} =>
+                TensorProduct.map
+                  ((orthAction ℂ n (YoungDiagram.ofPartition lam.1).card g).restrict
+                    (fun _ hv => orthShapeSpace_orthAction_mem n lam.1 (t lam.1) g hv))
+                  LinearMap.id)
+            ∘ₗ e.toLinearMap) ∧
+      ∀ σ : Equiv.Perm (Fin q),
+        e.toLinearMap ∘ₗ
+            (TauCeti.permTensorAction ℂ n q σ).restrict
+              (fun _ hv => harmonicTensors_permTensorAction_mem n q σ hv)
+          = DirectSum.lmap
+              (fun lam : {lam : q.Partition // OrthAdmissible n lam} =>
+                TensorProduct.map LinearMap.id ((TauCeti.spechtModuleℂ lam.1).ρ σ))
+            ∘ₗ e.toLinearMap := sorry
 
-/-- **The two actions commute** (through-strands permute, arcs contract/expand against an `O(V)`-invariant
-form). -/
-theorem brauerActionOrth_commute (n k : ℕ) (g : complexOrthogonalGroup n)
-    (b : brauerAlgebra (n : ℂ) k) :
-    Commute (orthAction n k g).toLinearMap (brauerActionOrth n k b) := sorry
+/-! ## Layer 10: invariants of matrices under simultaneous conjugation -/
 
-/-- **Orthogonal Schur-Weyl, surjectivity onto the commutant** (first fundamental theorem for `O(V)`): the
-centralizer of the image of `O(V)` in `End(V^{⊗k})` is exactly the image of `B_k(n)`. This is the
-invariant-theoretic content and does not require semisimplicity of the Brauer algebra. -/
-theorem brauerActionOrth_surjective_to_commutant (n k : ℕ) :
-    Subalgebra.centralizer ℂ
-        (Set.range fun g : complexOrthogonalGroup n => (orthAction n k g).toLinearMap)
-      = (brauerActionOrth n k).range := sorry
+section MatrixInvariants
 
-/-- **Orthogonal Schur-Weyl, reverse centralizer**: the finite-dimensional bicommutant statement for the two
-image subalgebras. -/
-theorem brauerActionOrth_reverse_centralizer (n k : ℕ) :
-    Subalgebra.centralizer ℂ ((brauerActionOrth n k).range : Set _)
-      = Algebra.adjoin ℂ
-          (Set.range fun g : complexOrthogonalGroup n => (orthAction n k g).toLinearMap) := sorry
+universe u
 
-/-- **The harmonic (traceless) tensors** in `V^{⊗k}`: the common kernel of the contraction (trace) maps
-`V^{⊗k} → V^{⊗(k-2)}` that cap a pair of slots against the invariant form. These are not themselves one
-irreducible; the irreducible `O(V)`-module `E_λ` is the trace-free part of the shape-`λ` Schur piece (the
-range of `c_t` intersected with `harmonicTensors`), and the cups rebuild the rest from lower tensor powers. -/
-noncomputable def harmonicTensors (n k : ℕ) :
-    Submodule ℂ (⨂[ℂ] (_ : Fin k), (Fin n → ℂ)) := sorry
+/-- The coordinate ring `K[M_n^m]` of `m`-tuples of `n × n` matrices: the variable `(i, a, b)` is
+the `(a, b)` entry of the `i`-th matrix. -/
+abbrev TupleCoord (K : Type*) [CommRing K] (m n : ℕ) := MvPolynomial (Fin m × Fin n × Fin n) K
 
-/-- **The symmetric group as the no-arcs subalgebra** `ℂ[Sₖ] ↪ B_k(δ)` (the permutation diagrams,
-those with only through-strands). This exhibits Layer 8's `Sₖ` inside the Brauer algebra. -/
-noncomputable def permToBrauer (δ : ℂ) (k : ℕ) :
-    MonoidAlgebra ℂ (Equiv.Perm (Fin k)) →ₐ[ℂ] brauerAlgebra δ k := sorry
+/-- The generic `m`-tuple of `n × n` matrices over `K[M_n^m]`. -/
+noncomputable def genericTuple (K : Type*) [CommRing K] (m n : ℕ) (i : Fin m) :
+    Matrix (Fin n) (Fin n) (TupleCoord K m n) :=
+  Matrix.of fun a b => MvPolynomial.X (i, a, b)
 
-/-- On the no-arcs subalgebra the Brauer action agrees with Layer 8's `permAction`, so Layer 9 contains the
-`GLₔ × Sₙ` duality of Layer 8. This equality is convention-sensitive (stacking and `PiTensorProduct.reindex`);
-pinned here at the generator level, and if the chosen conventions compose oppositely the correct statement
-carries `σ⁻¹` in place of `σ`. -/
-theorem brauerActionOrth_permToBrauer (n k : ℕ) (σ : Equiv.Perm (Fin k)) :
-    brauerActionOrth n k (permToBrauer (n : ℂ) k (MonoidAlgebra.single σ (1 : ℂ)))
-      = (permAction n k σ).toLinearMap := sorry
+/-- Evaluation of a coordinate function at an `S`-valued tuple of matrices. -/
+noncomputable def evalTuple {K S : Type*} [CommRing K] [CommRing S] [Algebra K S] {m n : ℕ}
+    (A : Fin m → Matrix (Fin n) (Fin n) S) : TupleCoord K m n →ₐ[K] S :=
+  MvPolynomial.aeval fun p => A p.1 p.2.1 p.2.2
 
-/-- **The diagonal action of the symplectic group** `Sp(V) = Matrix.symplecticGroup (Fin l) ℂ` (Mathlib's
-honest form-symplectic submonoid) on `V^{⊗k}`, `V = (Fin l ⊕ Fin l) → ℂ` of dimension `2l`. -/
-noncomputable def sympAction (l k : ℕ) :
-    ↥(Matrix.symplecticGroup (Fin l) ℂ) →*
-      ((⨂[ℂ] (_ : Fin k), ((Fin l ⊕ Fin l) → ℂ)) ≃ₗ[ℂ]
-        (⨂[ℂ] (_ : Fin k), ((Fin l ⊕ Fin l) → ℂ))) := sorry
+/-- Simultaneous conjugation by `g` on coordinate functions: `f ↦ (X ↦ f(g X g⁻¹))`, the action of
+`g⁻¹` for the convention `(g · f)(X) = f(g⁻¹ X g)`; the fixed subalgebras are the same. -/
+noncomputable def conjSubst {K : Type*} [CommRing K] {m n : ℕ} (g : GL (Fin n) K) :
+    TupleCoord K m n →ₐ[K] TupleCoord K m n :=
+  evalTuple fun i => (g : Matrix (Fin n) (Fin n) K).map (algebraMap K (TupleCoord K m n)) *
+    genericTuple K m n i * ((g⁻¹ : GL (Fin n) K) : Matrix (Fin n) (Fin n) K).map
+      (algebraMap K (TupleCoord K m n))
 
-/-- **The action of `B_k(-2l)` on `V^{⊗k}`** for `V` symplectic. The alternating form is antisymmetric, so
-the cap/cup of each pair must be given a definite ordering; with the standard alternating form and that
-ordering fixed, the loop value is `δ = -2l = -dim V` (an ordered closed loop evaluates to the trace of the
-alternating pairing). That this is an algebra map is the check of the Brauer generator relations
-`s² = 1`, `e² = δ e`, `s e = e`, the braid, and the mixed relations at `δ = -2l`. -/
-noncomputable def brauerActionSymp (l k : ℕ) :
-    brauerAlgebra (-(2 * l : ℂ)) k →ₐ[ℂ]
-      Module.End ℂ (⨂[ℂ] (_ : Fin k), ((Fin l ⊕ Fin l) → ℂ)) := sorry
+/-- The functions fixed by simultaneous conjugation by every element of `GL_n(K)`. -/
+noncomputable def matrixInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (TupleCoord K m n) :=
+  ⨅ g : GL (Fin n) K, AlgHom.equalizer (conjSubst g) (AlgHom.id K _)
 
-/-- **Symplectic Schur-Weyl, surjectivity onto the commutant** (first fundamental theorem for `Sp(V)`): the
-centralizer of the image of `Sp(V)` is exactly the image of `B_k(-2l)`; holds regardless of semisimplicity. -/
-theorem brauerActionSymp_surjective_to_commutant (l k : ℕ) :
-    Subalgebra.centralizer ℂ
-        (Set.range fun g : Matrix.symplecticGroup (Fin l) ℂ => (sympAction l k g).toLinearMap)
-      = (brauerActionSymp l k).range := sorry
+/-- The functions fixed by simultaneous conjugation by every element of `SL_n(K)`. -/
+noncomputable def slMatrixInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (TupleCoord K m n) :=
+  ⨅ g : Matrix.SpecialLinearGroup (Fin n) K,
+    AlgHom.equalizer (conjSubst (Matrix.SpecialLinearGroup.toGL g)) (AlgHom.id K _)
 
-/-- **Symplectic Schur-Weyl, reverse centralizer**: the bicommutant statement for the two image subalgebras. -/
-theorem brauerActionSymp_reverse_centralizer (l k : ℕ) :
-    Subalgebra.centralizer ℂ ((brauerActionSymp l k).range : Set _)
-      = Algebra.adjoin ℂ
-          (Set.range fun g : Matrix.symplecticGroup (Fin l) ℂ => (sympAction l k g).toLinearMap) := sorry
+/-- The trace of the word `w` in the generic matrices. -/
+noncomputable def wordTrace (K : Type*) [CommRing K] (m n : ℕ) (w : FreeMonoid (Fin m)) :
+    TupleCoord K m n :=
+  Matrix.trace (FreeMonoid.lift (genericTuple K m n) w)
 
-/-- **Semisimplicity of `B_k(δ)` for large/generic `δ`**: whenever `|δ| ≥ 2k - 2`, the Brauer algebra is
-semisimple, with irreducibles indexed by partitions of `k, k-2, k-4, …`. Stated on `|δ|` with `δ : ℤ` so that
-it covers both geometric values, orthogonal `δ = n` and symplectic `δ = -2l`. The bound is sufficient, not
-sharp (the exact criterion is Wenzl's); before this target is relied on, the constant `2k - 2` must be
-re-checked against Wenzl's / Rui's criterion, since the geometric specializations sit exactly where
-semisimplicity can fail. -/
-theorem brauerAlgebra_isSemisimple_of_large_abs (δ : ℤ) (k : ℕ) (h : (2 * k - 2 : ℤ) ≤ |δ|) :
-    IsSemisimpleRing (brauerAlgebra (δ : ℂ) k) := sorry
+/-- **The first fundamental theorem for matrices** (Procesi 1976; Razmyslov 1974): over a field
+of characteristic zero, the functions on `m`-tuples of `n × n` matrices invariant under
+simultaneous conjugation are generated by the traces of words in the generic matrices. -/
+theorem matrixInvariants_eq_adjoin_wordTrace (K : Type*) [Field K] [CharZero K] (m n : ℕ) :
+    matrixInvariants K m n = Algebra.adjoin K (Set.range (wordTrace K m n)) := sorry
+
+/-- Over an infinite field, `SL_n` and `GL_n` have the same invariants on matrix tuples. -/
+theorem slMatrixInvariants_eq (K : Type*) [Field K] [Infinite K] (m n : ℕ) :
+    slMatrixInvariants K m n = matrixInvariants K m n := sorry
+
+/-- `i` is the least element of its `σ`-cycle. -/
+def IsCycleMin {N : ℕ} (σ : Equiv.Perm (Fin N)) (i : Fin N) : Prop :=
+  ∀ j, σ.SameCycle i j → i ≤ j
+
+instance {N : ℕ} (σ : Equiv.Perm (Fin N)) : DecidablePred (IsCycleMin σ) := fun _ => by
+  unfold IsCycleMin; infer_instance
+
+/-- The product `w i * w (σ i) * w (σ² i) * ⋯` along the `σ`-cycle of `i`. -/
+noncomputable def cycleWord {M : Type*} [Monoid M] {N : ℕ} (σ : Equiv.Perm (Fin N))
+    (w : Fin N → M) (i : Fin N) : M :=
+  ((List.range (Function.minimalPeriod σ i)).map fun r => w ((σ ^ r) i)).prod
+
+/-- The multilinear trace function `tr_σ(X₁, …, X_N)`: the product over the cycles
+`(i, σ i, σ² i, …)` of `σ` of `tr(X_i X_{σ i} X_{σ² i} ⋯)`. -/
+noncomputable def cycleTrace {R : Type*} [CommRing R] {n N : ℕ} (σ : Equiv.Perm (Fin N))
+    (X : Fin N → Matrix (Fin n) (Fin n) R) : R :=
+  ∏ i ∈ Finset.univ.filter (IsCycleMin σ), Matrix.trace (cycleWord σ X i)
+
+/-- **Multilinear invariants are traces of permutations**: `tr_σ(X)` is the trace of
+`σ⁻¹ ∘ (X₁ ⊗ ⋯ ⊗ X_N)` on `(Rⁿ)^{⊗N}`, with `σ` acting through `TauCeti.permTensorAction`. -/
+theorem trace_permTensorAction_comp_map {R : Type*} [CommRing R] {n N : ℕ}
+    (σ : Equiv.Perm (Fin N)) (X : Fin N → Matrix (Fin n) (Fin n) R) :
+    LinearMap.trace R _ (TauCeti.permTensorAction R n N σ⁻¹ ∘ₗ
+        PiTensorProduct.map fun j => Matrix.toLin' (X j)) = cycleTrace σ X := sorry
+
+/-- The antisymmetrizer of the first `n + 1` letters in `K[S_N]`. -/
+noncomputable def firstAntisymmetrizer (K : Type*) [CommRing K] {n N : ℕ} (h : n + 1 ≤ N) :
+    MonoidAlgebra K (Equiv.Perm (Fin N)) :=
+  ∑ τ : Equiv.Perm (Fin (n + 1)),
+    (((Equiv.Perm.sign τ : ℤˣ) : ℤ) : K) • MonoidAlgebra.single (τ.viaEmbedding (Fin.castLEEmb h)) 1
+
+/-- **The kernel of `K[S_N] → End((Kⁿ)^{⊗N})`** in characteristic zero, for `N > n`: the
+two-sided ideal generated by the antisymmetrizer of `n + 1` letters, the sum of the isotypic
+components of the shapes with more than `n` rows. -/
+theorem ker_permTensorActionAlgHom (K : Type*) [Field K] [CharZero K] {n N : ℕ}
+    (h : n + 1 ≤ N) :
+    LinearMap.ker (TauCeti.permTensorActionAlgHom K n N).toLinearMap =
+      Submodule.span K {x | ∃ a b, x = a * firstAntisymmetrizer K h * b} := sorry
+
+/-- **Mixed tensors**: over an infinite field there is no nonzero `GL_n`-equivariant map
+`(Kⁿ)^{⊗p} → (Kⁿ)^{⊗q}` for `p ≠ q`. -/
+theorem intertwiningMap_tensorPowerRep_eq_zero (K : Type*) [Field K] [Infinite K] (n : ℕ)
+    {p q : ℕ} (hpq : p ≠ q)
+    (f : Representation.IntertwiningMap (TauCeti.tensorPowerRep K n p)
+      (TauCeti.tensorPowerRep K n q)) :
+    f.toLinearMap = 0 := sorry
+
+/-- The polynomial ring on trace symbols `t_w`, one for each word `w`, maps onto the invariants. -/
+noncomputable def traceSymbolMap (K : Type*) [CommRing K] (m n : ℕ) :
+    MvPolynomial (FreeMonoid (Fin m)) K →ₐ[K] TupleCoord K m n :=
+  MvPolynomial.aeval (wordTrace K m n)
+
+/-- The fundamental trace identity in `n + 1` words:
+`∑_{σ ∈ S_{n+1}} sgn(σ) ∏_{cycles} t_{w_i w_{σ i} ⋯}`. -/
+noncomputable def fundamentalTraceIdentity (K : Type*) [CommRing K] (m n : ℕ)
+    (w : Fin (n + 1) → FreeMonoid (Fin m)) : MvPolynomial (FreeMonoid (Fin m)) K :=
+  ∑ σ : Equiv.Perm (Fin (n + 1)), (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : K) •
+    ∏ i ∈ Finset.univ.filter (IsCycleMin σ), MvPolynomial.X (cycleWord σ w i)
+
+/-- The relations: `t_1 = n`, cyclicity `t_{uv} = t_{vu}`, and the fundamental trace identities. -/
+noncomputable def traceRelations (K : Type*) [CommRing K] (m n : ℕ) :
+    Ideal (MvPolynomial (FreeMonoid (Fin m)) K) :=
+  Ideal.span ({MvPolynomial.X 1 - MvPolynomial.C (n : K)} ∪
+    Set.range (fun p : FreeMonoid (Fin m) × FreeMonoid (Fin m) =>
+      MvPolynomial.X (p.1 * p.2) - MvPolynomial.X (p.2 * p.1)) ∪
+    Set.range (fundamentalTraceIdentity K m n))
+
+/-- **The second fundamental theorem for matrices** (Procesi 1976; Razmyslov 1974): in
+characteristic zero every relation among traces of words follows from `t_1 = n`, cyclicity and
+the fundamental trace identity. -/
+theorem ker_traceSymbolMap (K : Type*) [Field K] [CharZero K] (m n : ℕ) :
+    RingHom.ker (traceSymbolMap K m n) = traceRelations K m n := sorry
+
+/-- Invariance of a coordinate function under the group scheme `GL_n` acting by simultaneous
+conjugation, tested on points with values in every `R`-algebra `S` in the universe of `R`. -/
+def IsSchemeConjInvariant {R : Type u} [CommRing R] {m n : ℕ} (f : TupleCoord R m n) : Prop :=
+  ∀ (S : Type u) [CommRing S] [Algebra R S] (P : GL (Fin n) S)
+    (A : Fin m → Matrix (Fin n) (Fin n) S),
+    evalTuple (fun i => (P : Matrix (Fin n) (Fin n) S) * A i *
+      ((P⁻¹ : GL (Fin n) S) : Matrix (Fin n) (Fin n) S)) f = evalTuple A f
+
+/-- The scheme invariants `R[M_n^m]^{GL_n}`. -/
+noncomputable def schemeMatrixInvariants (R : Type u) [CommRing R] (m n : ℕ) :
+    Subalgebra R (TupleCoord R m n) where
+  carrier := {f | IsSchemeConjInvariant f}
+  mul_mem' := by
+    intro a b ha hb S _ _ P A
+    simp only [map_mul, ha S P A, hb S P A]
+  add_mem' := by
+    intro a b ha hb S _ _ P A
+    simp only [map_add, ha S P A, hb S P A]
+  algebraMap_mem' := by
+    intro r S _ _ P A
+    simp only [AlgHom.commutes]
+
+/-- Invariance of a coordinate function on the closed subscheme `SL_n^m`, tested on tuples of
+determinant-one matrices. -/
+def IsSLTupleConjInvariant {R : Type u} [CommRing R] {m n : ℕ} (f : TupleCoord R m n) : Prop :=
+  ∀ (S : Type u) [CommRing S] [Algebra R S] (P : GL (Fin n) S)
+    (A : Fin m → Matrix (Fin n) (Fin n) S), (∀ i, (A i).det = 1) →
+    evalTuple (fun i => (P : Matrix (Fin n) (Fin n) S) * A i *
+      ((P⁻¹ : GL (Fin n) S) : Matrix (Fin n) (Fin n) S)) f = evalTuple A f
+
+/-- The ideal of `SL_n^m` in `R[M_n^m]`. -/
+noncomputable def detOneIdeal (R : Type*) [CommRing R] (m n : ℕ) : Ideal (TupleCoord R m n) :=
+  Ideal.span (Set.range fun i => (genericTuple R m n i).det - 1)
+
+/-- **Invariants of `SL_n^m` in characteristic zero** (Procesi 1976): every
+function on `SL_n^m` invariant under simultaneous conjugation by `GL_n`
+agrees on `SL_n^m` with a polynomial in the traces of words in the generic matrices. -/
+theorem exists_wordTrace_of_isSLTupleConjInvariant (K : Type u) [Field K] [CharZero K] (m n : ℕ)
+    (f : TupleCoord K m n) (hf : IsSLTupleConjInvariant f) :
+    ∃ p ∈ Algebra.adjoin K (Set.range (wordTrace K m n)), f - p ∈ detOneIdeal K m n := sorry
+
+/-- **Integral invariants of `2 × 2` matrices** (Procesi 1984; Donkin 1992;
+Domokos–Kuzmin–Zubkov 2002): over every commutative ring, the scheme invariants of `m`-tuples of
+`2 × 2` matrices are generated by the traces of words and the determinants. -/
+theorem schemeMatrixInvariants_fin_two (R : Type u) [CommRing R] (m : ℕ) :
+    schemeMatrixInvariants R m 2 = Algebra.adjoin R
+      (Set.range (wordTrace R m 2) ∪ Set.range fun i => (genericTuple R m 2 i).det) := sorry
+
+/-- The five rank-two generators `tr A, tr B, det A, det B, tr AB`. -/
+noncomputable def rankTwoGenerators (R : Type*) [CommRing R] : Fin 5 → TupleCoord R 2 2 :=
+  ![(genericTuple R 2 2 0).trace, (genericTuple R 2 2 1).trace, (genericTuple R 2 2 0).det,
+    (genericTuple R 2 2 1).det, (genericTuple R 2 2 0 * genericTuple R 2 2 1).trace]
+
+/-- **Pairs of `2 × 2` matrices over every ring**: `R[M_2²]^{GL_2}` is the polynomial ring on
+`tr A, tr B, det A, det B, tr AB`. -/
+theorem schemeMatrixInvariants_two_two (R : Type u) [CommRing R] :
+    schemeMatrixInvariants R 2 2 = Algebra.adjoin R (Set.range (rankTwoGenerators R)) ∧
+      AlgebraicIndependent R (rankTwoGenerators R) := sorry
+
+/-- **Restriction to `SL_n^m` is surjective on invariants, over every ring** (§10.8 item 4, through
+Donkin's good filtration of `k[M_n^m]`): every function on `SL_n^m` invariant under simultaneous
+conjugation by the group scheme `GL_n` agrees on `SL_n^m` with a `GL_n`-scheme invariant of
+`m`-tuples of `n × n` matrices. -/
+theorem exists_schemeMatrixInvariants_of_isSLTupleConjInvariant (R : Type u) [CommRing R]
+    (m n : ℕ) (f : TupleCoord R m n) (hf : IsSLTupleConjInvariant f) :
+    ∃ g ∈ schemeMatrixInvariants R m n, f - g ∈ detOneIdeal R m n := sorry
+
+/-- **The Nagata–Higman theorem with Razmyslov's bound** (§10.7): over a field of characteristic
+zero, if `x ^ n = 0` for every element `x` of a non-unital subalgebra `B`, then every product of
+`n²` elements of `B` vanishes. Every non-unital `K`-algebra is a non-unital subalgebra of its
+unitization, so this is the theorem for all non-unital algebras (Drensky 2007, Theorem 2.6 and the
+discussion after Theorem 2.7). -/
+theorem nagataHigman_sq (K : Type*) [Field K] [CharZero K] {A : Type*} [Ring A] [Algebra K A]
+    (B : NonUnitalSubalgebra K A) (n : ℕ) (h : ∀ x ∈ B, x ^ n = 0)
+    (x : Fin (n ^ 2) → A) (hx : ∀ i, x i ∈ B) : (List.ofFn x).prod = 0 := sorry
+
+/-- **The Razmyslov bound** (§10.7): in characteristic zero the invariants of `m`-tuples of
+`n × n` matrices are generated by the traces of words of length at most `n²`. -/
+theorem matrixInvariants_eq_adjoin_wordTrace_length_le (K : Type*) [Field K] [CharZero K]
+    (m n : ℕ) :
+    matrixInvariants K m n =
+      Algebra.adjoin K (wordTrace K m n '' {w | w.toList.length ≤ n ^ 2}) := sorry
+
+/-- **`2 × 2` matrices in characteristic zero** (Sibirskii; §10.7 with `N(2) = 3`): traces of words
+of length at most three generate. -/
+theorem matrixInvariants_two_eq_adjoin_wordTrace_length_le_three (K : Type*) [Field K]
+    [CharZero K] (m : ℕ) :
+    matrixInvariants K m 2 = Algebra.adjoin K (wordTrace K m 2 '' {w | w.toList.length ≤ 3}) := sorry
+
+/-- The characteristic coefficient `σ_j(Y)`, with `det(t + Y) = ∑_j t^(n - j) σ_j(Y)`: so
+`σ_0 = 1`, `σ_1 = tr` and `σ_n = det`. -/
+noncomputable def charCoeff {S : Type*} [CommRing S] {n : ℕ} (Y : Matrix (Fin n) (Fin n) S)
+    (j : ℕ) : S :=
+  (-1) ^ j * Y.charpoly.coeff (n - j)
+
+/-- The characteristic coefficient `σ_j(w)` of the word `w` in the generic matrices. -/
+noncomputable def charCoeffWord (R : Type*) [CommRing R] (m n : ℕ) (j : ℕ)
+    (w : FreeMonoid (Fin m)) : TupleCoord R m n :=
+  charCoeff (FreeMonoid.lift (genericTuple R m n) w) j
+
+/-- **Donkin's theorem over every commutative ring** (§10.8 item 1): the scheme invariants of
+`m`-tuples of `n × n` matrices are generated by the characteristic coefficients of words. -/
+theorem schemeMatrixInvariants_eq_adjoin_charCoeffWord (R : Type u) [CommRing R] (m n : ℕ) :
+    schemeMatrixInvariants R m n = Algebra.adjoin R
+      {f | ∃ j ∈ Finset.Icc 1 n, ∃ w : FreeMonoid (Fin m), f = charCoeffWord R m n j w} :=
+  sorry
+
+/-- **Base change of the scheme invariants** (§10.8 item 2): for every ring map `R → S`, the map
+`S ⊗_R R[M_n^m]^{GL_n} → S ⊗_R R[M_n^m] = S[M_n^m]` is injective, and its image, the subalgebra
+generated by the images of the invariants over `R`, is `S[M_n^m]^{GL_n}`. -/
+theorem schemeMatrixInvariants_baseChange (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
+    (m n : ℕ) :
+    Function.Injective ((schemeMatrixInvariants R m n).val.toLinearMap.baseChange S) ∧
+      schemeMatrixInvariants S m n = Algebra.adjoin S
+        (MvPolynomial.map (algebraMap R S) '' (schemeMatrixInvariants R m n : Set (TupleCoord R m n))) :=
+  sorry
+
+/-- The left side of the multilinear Cayley–Hamilton identity: the sum over `τ ∈ S_(n+1)` of
+`sgn(τ)` times the product of the traces along the cycles of `τ` not containing `0`, times the
+product `X_(τ 0) X_(τ² 0) ⋯` along the cycle of `0`, with `X_0 = 1`. -/
+noncomputable def multilinearCayleyHamiltonSum {R : Type*} [CommRing R] {n : ℕ}
+    (X : Fin n → Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=
+  let Y : Fin (n + 1) → Matrix (Fin n) (Fin n) R := Fin.cons 1 X
+  ∑ τ : Equiv.Perm (Fin (n + 1)), (((Equiv.Perm.sign τ : ℤˣ) : ℤ) : R) •
+    ((∏ i ∈ Finset.univ.filter (fun i => IsCycleMin τ i ∧ i ≠ 0),
+        Matrix.trace (cycleWord τ Y i)) • cycleWord τ Y 0)
+
+/-- **The multilinear Cayley–Hamilton identity** over every commutative ring (§10.9 item 2). -/
+theorem multilinearCayleyHamilton {R : Type*} [CommRing R] {n : ℕ}
+    (X : Fin n → Matrix (Fin n) (Fin n) R) : multilinearCayleyHamiltonSum X = 0 := sorry
+
+/-- **Trace polynomials of words in `SL_n`** (§10.9 item 3): the trace of every word in `m`
+elements of `SL_n(R)` is a fixed integer polynomial, independent of `R`, in the traces of positive
+words and the characteristic coefficients `σ_j` of the generators. -/
+theorem exists_tracePolynomial_SL (m n : ℕ) (w : FreeGroup (Fin m)) :
+    ∃ P : MvPolynomial (FreeMonoid (Fin m) ⊕ (Fin m × ℕ)) ℤ,
+      ∀ (R : Type) [CommRing R] (A : Fin m → Matrix.SpecialLinearGroup (Fin n) R),
+        ((FreeGroup.lift A w : Matrix.SpecialLinearGroup (Fin n) R) :
+            Matrix (Fin n) (Fin n) R).trace =
+          MvPolynomial.eval₂ (Int.castRingHom R)
+            (Sum.elim
+              (fun u => (FreeMonoid.lift (fun i => (A i : Matrix (Fin n) (Fin n) R)) u).trace)
+              (fun p => charCoeff (A p.1 : Matrix (Fin n) (Fin n) R) p.2)) P := sorry
+
+/-- **Centralizers under an invertible discriminant** (§10.11 item 1): if the characteristic
+polynomial of `g` has invertible discriminant, the matrices commuting with `g` are the polynomials
+in `g`. -/
+theorem centralizer_eq_adjoin_of_isUnit_discr {R : Type*} [CommRing R] {n : ℕ}
+    (g : Matrix (Fin n) (Fin n) R) (hg : IsUnit g.discr) :
+    Subalgebra.centralizer R {g} = Algebra.adjoin R {g} := sorry
+
+/-- **The trace of the adjoint action on `𝔰𝔩_n`** (§10.11 item 2): for `n ≥ 1`, conjugation
+`X ↦ A X A⁻¹` by `A ∈ GL_n(R)` maps `𝔰𝔩_n(R) = ker tr` into itself, and its restriction there has
+trace `tr A · tr A⁻¹ − 1`. -/
+theorem exists_trace_conj_sl {R : Type*} [CommRing R] {n : ℕ} (hn : 1 ≤ n) (A : GL (Fin n) R) :
+    ∃ f : LinearMap.ker (Matrix.traceLinearMap (Fin n) R R) →ₗ[R]
+        LinearMap.ker (Matrix.traceLinearMap (Fin n) R R),
+      (∀ X, (f X : Matrix (Fin n) (Fin n) R) =
+        (A : Matrix (Fin n) (Fin n) R) * (X : Matrix (Fin n) (Fin n) R) *
+          ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R)) ∧
+      LinearMap.trace R _ f =
+        (A : Matrix (Fin n) (Fin n) R).trace *
+          ((A⁻¹ : GL (Fin n) R) : Matrix (Fin n) (Fin n) R).trace - 1 := sorry
+
+/-! ### Quiver representations (§10.12) -/
+
+section QuiverInvariants
+
+variable {V A : Type*} [Fintype V] [DecidableEq V] [Fintype A]
+
+/-- The coordinate ring `K[Rep(Q, α)]` of the representations of dimension vector `α` of the quiver
+with arrows `a : s a → t a`: the variable `⟨a, i, j⟩` is the `(i, j)` entry of the matrix of `a`. -/
+abbrev QuiverCoord (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) :=
+  MvPolynomial (Σ a : A, Fin (α (t a)) × Fin (α (s a))) K
+
+/-- The generic matrix of the arrow `a`. -/
+noncomputable def quiverGenericMatrix (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) (a : A) :
+    Matrix (Fin (α (t a))) (Fin (α (s a))) (QuiverCoord K s t α) :=
+  Matrix.of fun i j => MvPolynomial.X ⟨a, i, j⟩
+
+/-- The block matrix `X̃_a` of size `N = Σ_v α v`, with the generic matrix of `a` in the block
+`(t a, s a)` and zero elsewhere. -/
+noncomputable def quiverBlockMatrix (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) (a : A) :
+    Matrix (Σ v, Fin (α v)) (Σ v, Fin (α v)) (QuiverCoord K s t α) :=
+  fun p q => if h : p.1 = t a ∧ q.1 = s a then
+      quiverGenericMatrix K s t α a (Fin.cast (congrArg α h.1) p.2) (Fin.cast (congrArg α h.2) q.2)
+    else 0
+
+/-- The base change `X_a ↦ g_(t a) X_a g_(s a)⁻¹` on coordinate functions. -/
+noncomputable def quiverConjSubst {K : Type*} [CommRing K] {s t : A → V} {α : V → ℕ}
+    (g : ∀ v, GL (Fin (α v)) K) : QuiverCoord K s t α →ₐ[K] QuiverCoord K s t α :=
+  MvPolynomial.aeval fun p =>
+    let gt : Matrix (Fin (α (t p.1))) (Fin (α (t p.1))) K := (g (t p.1) : GL _ K)
+    let gs : Matrix (Fin (α (s p.1))) (Fin (α (s p.1))) K := ((g (s p.1))⁻¹ : GL _ K)
+    let Y : Matrix (Fin (α (t p.1))) (Fin (α (s p.1))) (QuiverCoord K s t α) :=
+      gt.map (algebraMap K (QuiverCoord K s t α)) * quiverGenericMatrix K s t α p.1 *
+        gs.map (algebraMap K (QuiverCoord K s t α))
+    Y p.2.1 p.2.2
+
+/-- The invariants `I(Q, α)` of `GL(α) = ∏_v GL_(α v)(K)`. -/
+noncomputable def quiverInvariants (K : Type*) [CommRing K] (s t : A → V) (α : V → ℕ) :
+    Subalgebra K (QuiverCoord K s t α) :=
+  ⨅ g : ∀ v, GL (Fin (α v)) K, AlgHom.equalizer (quiverConjSubst g) (AlgHom.id K _)
+
+/-- The characteristic coefficient `σ_j(Y)` of a square matrix with any finite index type, with
+`det(t + Y) = ∑_j t^(card - j) σ_j(Y)`; meaningful for `j ≤ card`. -/
+noncomputable def charCoeffIdx {S ι : Type*} [CommRing S] [Fintype ι] [DecidableEq ι]
+    (Y : Matrix ι ι S) (j : ℕ) : S :=
+  (-1) ^ j * Y.charpoly.coeff (Fintype.card ι - j)
+
+/-- **Le Bruyn–Procesi** (§10.12 item 1): in characteristic zero the invariants of quiver
+representations are generated by the traces of words in the block matrices, that is, by the traces
+of the oriented cycles. -/
+theorem quiverInvariants_eq_adjoin_trace (K : Type*) [Field K] [CharZero K] (s t : A → V)
+    (α : V → ℕ) :
+    quiverInvariants K s t α = Algebra.adjoin K
+      (Set.range fun w : FreeMonoid A => (FreeMonoid.lift (quiverBlockMatrix K s t α) w).trace) :=
+  sorry
+
+/-- **Donkin's theorem for quivers** (§10.12 item 2): over every infinite field the invariants of
+quiver representations are generated by the characteristic coefficients of words in the block
+matrices, that is, of the oriented cycles. -/
+theorem quiverInvariants_eq_adjoin_charCoeff (K : Type*) [Field K] [Infinite K] (s t : A → V)
+    (α : V → ℕ) :
+    quiverInvariants K s t α = Algebra.adjoin K
+      {f | ∃ j ∈ Finset.Icc 1 (∑ v, α v), ∃ w : FreeMonoid A,
+        f = charCoeffIdx (FreeMonoid.lift (quiverBlockMatrix K s t α) w) j} :=
+  sorry
+
+end QuiverInvariants
+
+/-- The substitution `X_i ↦ g X_i h⁻¹` of the Kronecker quiver. -/
+noncomputable def kroneckerSubst {K : Type*} [CommRing K] {m n : ℕ}
+    (g h : GL (Fin n) K) : TupleCoord K m n →ₐ[K] TupleCoord K m n :=
+  evalTuple fun i => (g : Matrix (Fin n) (Fin n) K).map (algebraMap K (TupleCoord K m n)) *
+    genericTuple K m n i * ((h⁻¹ : GL (Fin n) K) : Matrix (Fin n) (Fin n) K).map
+      (algebraMap K (TupleCoord K m n))
+
+/-- The matrix semi-invariants `K[M_n^m]^(SL_n × SL_n)`. -/
+noncomputable def kroneckerSemiInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (TupleCoord K m n) :=
+  ⨅ gh : Matrix.SpecialLinearGroup (Fin n) K × Matrix.SpecialLinearGroup (Fin n) K,
+    AlgHom.equalizer (kroneckerSubst (Matrix.SpecialLinearGroup.toGL gh.1)
+      (Matrix.SpecialLinearGroup.toGL gh.2)) (AlgHom.id K _)
+
+/-- **Matrix semi-invariants as determinants** (§10.12 item 4; Derksen–Weyman, Domokos–Zubkov,
+Schofield–Van den Bergh): over an infinite field, `K[M_n^m]^(SL_n × SL_n)` is generated by the
+`det(X_1 ⊗ T_1 + ⋯ + X_m ⊗ T_m)`. -/
+theorem kroneckerSemiInvariants_eq_adjoin_det (K : Type*) [Field K] [Infinite K] (m n : ℕ) :
+    kroneckerSemiInvariants K m n = Algebra.adjoin K
+      {f | ∃ (d : ℕ) (T : Fin m → Matrix (Fin d) (Fin d) K),
+        f = (∑ i, Matrix.kroneckerMap (· * ·) (genericTuple K m n i)
+          ((T i).map (algebraMap K (TupleCoord K m n)))).det} :=
+  sorry
+
+/-! ### Orthogonal and symplectic groups (§10.13) -/
+
+/-- Coordinates on `m`-tuples of square matrices indexed by `ι`. -/
+abbrev IdxTupleCoord (K : Type*) [CommRing K] (m : ℕ) (ι : Type*) := MvPolynomial (Fin m × ι × ι) K
+
+/-- The generic `m`-tuple of matrices indexed by `ι`. -/
+noncomputable def idxGenericTuple (K : Type*) [CommRing K] (m : ℕ) (ι : Type*) (i : Fin m) :
+    Matrix ι ι (IdxTupleCoord K m ι) :=
+  Matrix.of fun a b => MvPolynomial.X (i, a, b)
+
+/-- Simultaneous conjugation `X ↦ g X g'` on coordinate functions, `g'` the inverse of `g`. -/
+noncomputable def idxConjSubst {K : Type*} [CommRing K] {m : ℕ} {ι : Type*} [Fintype ι]
+    (g g' : Matrix ι ι K) : IdxTupleCoord K m ι →ₐ[K] IdxTupleCoord K m ι :=
+  MvPolynomial.aeval fun p => (g.map (algebraMap K (IdxTupleCoord K m ι)) *
+    idxGenericTuple K m ι p.1 * g'.map (algebraMap K (IdxTupleCoord K m ι))) p.2.1 p.2.2
+
+/-- The invariants of `O_n(K) = {g | g gᵀ = 1}` acting by simultaneous conjugation. -/
+noncomputable def orthMatrixInvariants (K : Type*) [CommRing K] (m n : ℕ) :
+    Subalgebra K (IdxTupleCoord K m (Fin n)) :=
+  ⨅ g : {g : Matrix (Fin n) (Fin n) K // g * g.transpose = 1},
+    AlgHom.equalizer (idxConjSubst g.1 g.1.transpose) (AlgHom.id K _)
+
+/-- The invariants of `Sp_(2l)(K) = Matrix.symplecticGroup (Fin l) K` acting by simultaneous
+conjugation; the inverse of `g` is `-J gᵀ J`. -/
+noncomputable def sympMatrixInvariants (K : Type*) [CommRing K] (m l : ℕ) :
+    Subalgebra K (IdxTupleCoord K m (Fin l ⊕ Fin l)) :=
+  ⨅ g : Matrix.symplecticGroup (Fin l) K,
+    AlgHom.equalizer (idxConjSubst g.1 (-(Matrix.J (Fin l) K * g.1.transpose * Matrix.J (Fin l) K)))
+      (AlgHom.id K _)
+
+/-- The word `w` in the letters `X_i` (`Sum.inl i`) and `X_i^*` (`Sum.inr i`), for an adjoint
+operation `adj`. -/
+noncomputable def adjointWord {K : Type*} [CommRing K] {m : ℕ} {ι : Type*} [Fintype ι]
+    [DecidableEq ι]
+    (adj : Matrix ι ι (IdxTupleCoord K m ι) → Matrix ι ι (IdxTupleCoord K m ι))
+    (w : FreeMonoid (Fin m ⊕ Fin m)) : Matrix ι ι (IdxTupleCoord K m ι) :=
+  FreeMonoid.lift (Sum.elim (idxGenericTuple K m ι) fun i => adj (idxGenericTuple K m ι i)) w
+
+/-- **Matrix invariants of `O_n`** (§10.13 item 1; Procesi, Zubkov): over an infinite field with
+`2 ≠ 0`, generated by the characteristic coefficients of words in the `X_i` and `X_iᵀ`. -/
+theorem orthMatrixInvariants_eq_adjoin_charCoeff (K : Type*) [Field K] [Infinite K]
+    (hK : (2 : K) ≠ 0) (m n : ℕ) :
+    orthMatrixInvariants K m n = Algebra.adjoin K
+      {f | ∃ j ∈ Finset.Icc 1 n, ∃ w : FreeMonoid (Fin m ⊕ Fin m),
+        f = charCoeffIdx (adjointWord Matrix.transpose w) j} :=
+  sorry
+
+/-- **Matrix invariants of `O_n` in characteristic zero** (§10.13 item 1; Procesi 1976): traces
+of words in the `X_i` and `X_iᵀ` generate. -/
+theorem orthMatrixInvariants_eq_adjoin_trace (K : Type*) [Field K] [CharZero K] (m n : ℕ) :
+    orthMatrixInvariants K m n = Algebra.adjoin K
+      (Set.range fun w : FreeMonoid (Fin m ⊕ Fin m) => (adjointWord Matrix.transpose w).trace) :=
+  sorry
+
+/-- **Matrix invariants of `Sp_(2l)`** (§10.13 item 1; Procesi, Zubkov): over every infinite
+field, generated by the characteristic coefficients of words in the `X_i` and their symplectic
+adjoints `X_i^* = -J X_iᵀ J`. -/
+theorem sympMatrixInvariants_eq_adjoin_charCoeff (K : Type*) [Field K] [Infinite K] (m l : ℕ) :
+    sympMatrixInvariants K m l = Algebra.adjoin K
+      {f | ∃ j ∈ Finset.Icc 1 (2 * l), ∃ w : FreeMonoid (Fin m ⊕ Fin m),
+        f = charCoeffIdx (adjointWord (fun X => -((Matrix.J (Fin l) K).map
+          (algebraMap K (IdxTupleCoord K m (Fin l ⊕ Fin l))) * X.transpose *
+          (Matrix.J (Fin l) K).map (algebraMap K (IdxTupleCoord K m (Fin l ⊕ Fin l))))) w) j} :=
+  sorry
+
+end MatrixInvariants
 
 end TauCetiRoadmap.RepresentationTheory.SchurWeyl

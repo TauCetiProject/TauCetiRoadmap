@@ -7,15 +7,19 @@ minimization, and interior regularity of codimension-one minimizers. The same
 integral carrier supports geometric-chain comparisons in Morse theory and the
 minimizing-hypersurface input to nonspin positive mass in ambient dimensions 3–7.
 Every construction includes its restriction, locality, naturality, change-of-chart
-and normalization API. [Suggested.lean](Suggested.lean) gives selected interfaces;
-this README is definitive.
+and normalization API. [Suggested.lean](Suggested.lean) states the Bombieri–De
+Giorgi–Giusti theorem of G7 and names the other headline theorems with the carriers
+the pinned libraries lack to state them; this README is definitive.
 
 The ambient manifold M is Hausdorff, second countable, smooth, boundaryless and
 finite dimensional, with a chosen smooth positive-definite Riemannian metric.
 Compact domains with boundary sit inside this ambient manifold. Integration sources
 may be compact oriented smooth manifolds with boundary or corners. Relative
 homology also includes the closed neighborhood-retract subsets specified in G3.
-Use [HopfRinow L0](../HopfRinow/README.md)'s induced-distance and native
+This roadmap also owns Lipschitz singular chains on arbitrary metric spaces, their
+mass and their filling volumes (G3a); on the ambient manifold they are G3's
+Lipschitz chains.
+Use [HopfRinow L0](../../Completed/HopfRinow/README.md)'s induced-distance and native
 `IsRiemannianManifold` interfaces. No orientation, connectedness, completeness
 or compactness of M is assumed unless
 a theorem needs it. Use native `ModelWithCorners`, `ChartedSpace`, `IsManifold`,
@@ -41,7 +45,7 @@ locally integral, finite integral and compactly supported integral subgroups. Th
 are subobjects of the same current theory, not independent models. Put
 `A_k = Λ^k T* M`, let `D = DensityBundle M`, and put `V_k = A_k* ⊗ D`.
 Consume the early real finite-rank `BundleTest(V_k* ⊗ D)` foundation of
-[ComplexKahlerGeometry K5a](https://github.com/TauCetiProject/TauCetiRoadmap/blob/17de96c131cb4bba925c11191595b59dd39cde98/TauCetiRoadmap/ComplexKahlerGeometry/README.md).
+[ComplexKahlerGeometry K5a](../ComplexKahlerGeometry/README.md) (§5.1).
 The canonical evaluation/bidual and density-dual cancellation give
 `V_k* ⊗ D ≃ A_k`. G1 specializes this test space to forms and owns its
 current-specific differential, boundary and mass. In a Euclidean chart the test
@@ -75,21 +79,21 @@ Consume the following suppliers at their indicated item boundaries:
 
 | Supplier | Input used here |
 | --- | --- |
-| [ComplexKahlerGeometry K5a early real bundle-test foundation](https://github.com/TauCetiProject/TauCetiRoadmap/blob/17de96c131cb4bba925c11191595b59dd39cde98/TauCetiRoadmap/ComplexKahlerGeometry/README.md) | Density line, compactly supported smooth finite-rank bundle tests, fixed-compact derivative seminorms, canonical LF topology, native chart/frame extension maps and their linear universal property, restriction/gluing and real scalar compatibility. G1 owns the real form specialization below; no later PDO, elliptic, Hodge or complex-current comparison is an input. |
+| [ComplexKahlerGeometry K5a early real bundle-test foundation](../ComplexKahlerGeometry/README.md) (§5.1) | Density line, compactly supported smooth finite-rank bundle tests, fixed-compact derivative seminorms, canonical LF topology, native chart/frame extension maps and their linear universal property, restriction/gluing and real scalar compatibility. G1 owns the real form specialization below; no later PDO, elliptic, Hodge or complex-current comparison is an input. |
 | [GeometricMeasureTheory G2–G6](../GeometricMeasureTheory/README.md) | Countable rectifiability, approximate tangents/tangential differentiation, weighted area/coarea, BV/local perimeter, De Giorgi structure, trace and Gauss–Green. Build their manifold/chart and current comparison here. GMT does not own currents or minimizing-current regularity. |
 | [DifferentialGeometry0–2,5,8–9,12](../DifferentialGeometry/README.md) | Generic alternating form bundles, exterior derivative/pullback, orientation, outward-first integration/Stokes/corners, smooth simplices, real smooth-chain comparison and induced metrics/densities. Use its actual form and simplex carriers. |
 | [CalibratedGeometry C1/C2](../CalibratedGeometry/README.md) | Comass; the **single integral finite smooth-chain complex** on DG8.3's `SmoothSimplex →₀ ℤ`, integral smooth-to-singular comparison, and finite oriented relative fundamental chains from GT's smooth triangulation. G2–G3 build their evaluation into currents, not another integral smooth complex. |
 | [AlgebraicTopology2–4/6](../AlgebraicTopology/README.md) | Native singular homology with integral coefficients, subdivision/excision/relative sequences, orientation local systems and manifold fundamental classes. No current homology is assumed. |
 | [DGFloer0](../DGFloer/README.md) | Normalized cubical chains, products, simplicial comparison and coherent topological corner fundamental chains. The smooth/Lipschitz evaluation adapter and rank-drop theorem are constructed here. |
-| [GeometricTopology Layer1 and smoothing-and-triangulation item1](../GeometricTopology/README.md) | Native-compatible embedded normal bundles/tubes, collars and actual ordered locally finite/relative smooth triangulations. These do not supply current compactness. |
+| [GeometricTopology Layer 1 and Layer 11.3](../GeometricTopology/README.md) | Native-compatible embedded normal bundles/tubes, collars and actual ordered locally finite/relative smooth triangulations. These do not supply current compactness. |
 | [MorseTheory M3](../MorseTheory/README.md) | Its early smooth proper bounded-below exhaustion from compact exhaustion and a smooth partition of unity, before Morse approximation. G2 proves the integral sublevel/tail comparisons; no Morse differential or Bott theorem is used. |
 | [TopologicalKTheory T1.5](../TopologicalKTheory/README.md) | The finite coordinate real Grassmannian/submodule carrier used for the auxiliary tangent-plane bundle; GC constructs its intrinsic fibre comparison and proves compactness; no bundle classification or Bott theorem is needed. |
 | [RiemannianGeometry R5](../RiemannianGeometry/README.md) | Earlier immersion geometry B/S/H, Gauss/Codazzi/Ricci and first volume variation; R5a.1's density-volume theorem and R5b's general smooth normal Hessian/Jacobi/stability and Dirichlet API. |
 | [CalibratedGeometry C3](../CalibratedGeometry/README.md) | C3's calibration-minimum/stability consequence and oriented-chain comparison, consuming R5a.1's orientation-free C² relative-volume theorem. C6 retains its specialized Lagrangian Hessian. |
-| [PDE scalar Sobolev/trace, harmonic theory, ABP and non-divergence estimates](https://github.com/TauCetiProject/TauCetiRoadmap/blob/90cd3694d4b5bd2a5b4d3b89652a958b951210a1/TauCetiRoadmap/PDE/README.md) | Lane A Sobolev/trace and Hölder carriers; B.8–10 interpolation and Mihlin–Hörmander/CZ bounds; C.12–13 harmonic comparison and the single generic strong-solution ABP/contact engine with GMT's area input; D16–19 variational/represented operators; the **non-divergence Calderón–Zygmund** and **non-divergence Schauder/classical Dirichlet** families (E.26/E.25 in this edition). G6 constructs the additional Hessian-intersection/common-fixed-point and nonlinear graph upgrade. Divergence-form estimates are not substituted for those non-divergence families. |
-| [RiemannianGeometry R5b](https://github.com/TauCetiProject/TauCetiRoadmap/blob/fe24665114fd3848f928d85e00f717f248bc6c56/TauCetiRoadmap/RiemannianGeometry/README.md), with [VariationalMethods V2.3–V2.4/V3–V5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/515847c411b9f9642d7c1d180b2a6e82bb976e3a/TauCetiRoadmap/VariationalMethods/README.md) and [UnboundedOperators UO-D06](https://github.com/TauCetiProject/TauCetiRoadmap/blob/24e97bb6ab2f84e01c5a3caca0b6cd4d8ec72787/TauCetiRoadmap/OperatorTheory/UnboundedOperators/README.md) | R5b's named normal Hessian/Jacobi/full-scalar stability and boundary-H²/Dirichlet-domain exports consume the single generic closed-form/represented-operator and compact-form comparisons. Use that finite-chart Riemannian metric/normal-bundle specialization, not another generic spectral or Jacobi construction. A compact-boundaryless PDO theorem is not a Dirichlet boundary theorem. All geometric excess/height/iteration and nonlinear minimizing-graph constructions remain targets here. |
+| [PDE scalar Sobolev/trace, harmonic theory, ABP and non-divergence estimates](../PDE/README.md) | Lane A Sobolev/trace and Hölder carriers; B.8–10 interpolation and Mihlin–Hörmander/CZ bounds; C.12–13 harmonic comparison and the single generic strong-solution ABP/contact engine with GMT's area input; D16–19 variational/represented operators; the **non-divergence Calderón–Zygmund** and **non-divergence Schauder/classical Dirichlet** families (E26, §5.7, and E25, §5.6). G6 constructs the additional Hessian-intersection/common-fixed-point and nonlinear graph upgrade. Divergence-form estimates are not substituted for those non-divergence families. |
+| [RiemannianGeometry R5b](../RiemannianGeometry/README.md) | R5b's normal second variation, hypersurface Jacobi operator and full-scalar stability, its Dirichlet realization of the normal Jacobi operator on W¹,²₀ through Tau Ceti's coercive-form solution operator, its boundary H² estimate and its Dirichlet-domain identification. Use that finite-chart Riemannian metric/normal-bundle specialization, not another generic spectral or Jacobi construction. A compact-boundaryless PDO theorem is not a Dirichlet boundary theorem. All geometric excess/height/iteration and nonlinear minimizing-graph constructions remain targets here. |
 
-[CalibratedGeometry C2](../CalibratedGeometry/README.md#c2-calibrated-immersions-and-integration)
+[CalibratedGeometry C2](../CalibratedGeometry/README.md#layer-2-calibrated-immersions-and-integral-smooth-chains-c2)
 supplies the integral smooth-to-singular quasi-isomorphism: integer generator
 maps and both face-compatible chain homotopies from DG8.3's simplex-level
 smoothing data, with coefficient-change agreement to DG's real-only operators.
@@ -97,7 +101,7 @@ GC constructs the evaluation/current and Lipschitz comparisons on that same
 integral smooth complex.
 
 [RiemannianGeometry R5a.1](../RiemannianGeometry/README.md)
-supplies `volumeVariation_isContDiff` through native orientation-free densities,
+supplies the C² relative-volume theorem through native orientation-free densities,
 including finite relative volume for variations fixed outside a compact interior
 set on a noncompact source. R5a.2 supplies first variation; R5b supplies the
 normal Hessian/Jacobi/full-scalar stability and normal-Dirichlet comparison used
@@ -124,15 +128,29 @@ uses a continuous RiemannianBundle, Borel structure, C¹ manifold and Lindelöfn
 it does not require orientation. Compare hypersurface measure and smooth integration
 with this same volume, without defining another Riemannian measure.
 
-Follow [Mathlib's area-formula design #39120](https://github.com/leanprover-community/mathlib4/pull/39120),
-[normalized-measure design #37310](https://github.com/leanprover-community/mathlib4/pull/37310),
-and [the Hausdorff/(co)area discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Hausdorff%20measure%2C%20spherical%20measure%2C%20and%20%28co%29area%20formula).
-Use [Tau Ceti's countable-rectifiability design #16790](https://github.com/TauCetiProject/TauCeti/pull/16790)
-for GMT's underlying predicate and closure API. The injective, injective-derivative
-area formula in [Tau Ceti #15922](https://github.com/TauCetiProject/TauCeti/pull/15922)
-is an input toward GMT's full multiplicity and rank-deficient area theorem, not a
-substitute for it. Implement the required generality in Tau Ceti following those
-shapes; no target waits for an upstream merge.
+Consume Tau Ceti's Euclidean chart model of currents on an open Ω of a
+finite-dimensional real normed space: the exterior derivative of test forms
+`TestFunction.extDerivCLM`, with `TestFunction.extDerivCLM_extDerivCLM`
+(`TauCeti/Analysis/Distribution/TestFunction/ExtDeriv.lean`), so that the boundary
+of a current T is `T∘d`; the extended mass `Distribution.mass`, the local mass
+`Distribution.localMass`, locally finite mass `Distribution.HasLocallyFiniteMass`
+and the unit mass of a degree-zero point current `Distribution.mass_apply_finZero`
+(`TauCeti/Analysis/Distribution/Mass/Basic.lean`); and the mass measure of G1. Its
+pointwise norm on forms is the operator norm, which is the comass when Ω lies in an
+inner-product space. G1 builds the manifold carrier and compares it with this model
+in charts.
+
+Follow [Mathlib's area-formula design #39120](https://github.com/leanprover-community/mathlib4/pull/39120)
+and [the Hausdorff/(co)area discussion](https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Hausdorff%20measure%2C%20spherical%20measure%2C%20and%20%28co%29area%20formula),
+with Mathlib's normalized Hausdorff measure `MeasureTheory.Measure.euclideanHausdorffMeasure`
+(`Mathlib/Geometry/Euclidean/Volume/Measure.lean`).
+Use Tau Ceti's `TauCeti.CountablyRectifiable` and its closure API
+(`TauCeti/Geometry/MeasureTheory/Rectifiable/Basic.lean`) for GMT's underlying predicate. Tau Ceti's area formula with
+multiplicity for Lipschitz maps between finite-dimensional real inner product spaces,
+with no rank hypothesis on the derivative, is
+`LipschitzWith.lintegral_normDet_fderiv_mul_eq_lintegral_tsum`
+(`TauCeti/MeasureTheory/Function/AreaFormula/Multiplicity.lean`). Implement the required
+generality in Tau Ceti following those shapes; no target waits for an upstream merge.
 
 ## G1. Test forms, currents and mass
 
@@ -166,7 +184,7 @@ G1 owns continuous exterior derivative and smooth multiplication on these same
 form tests, consuming DG's form operations and K5a's chart seminorm estimates;
 prove the actual pointwise, chart and restriction equations. Form pullbacks
 retain their actual regularity and support hypotheses. All these constructions
-are real and precede C5.4's downstream real/complex current comparison; neither
+are real and precede ComplexComparisonPartII C5.4's downstream real/complex current comparison; neither
 that comparison nor K5a's later distribution-operator/Hodge theory is an input.
 
 Define real currents as continuous real-linear functionals on these tests.
@@ -187,8 +205,13 @@ restriction/localization. **For locally finite-mass currents** construct the uni
 locally finite Radon mass measure ‖T‖ with minimal evaluation domination. Its measure
 on an open set is the corresponding local supremum, and its total mass is M(T).
 An arbitrary higher-order current need not have such a Radon representation.
-On a Euclidean open Ω the mass measure lives on Ω; it need not be locally finite
-at the frontier of Ω in the ambient space.
+On a Euclidean open Ω the mass measure is Tau Ceti's `Distribution.massMeasure`
+(`TauCeti/Analysis/Distribution/Mass/Measure.lean`), with its values on open sets
+`Distribution.massMeasure_preimage_coe`, total mass `Distribution.massMeasure_univ`,
+domination `Distribution.enorm_apply_le_lintegral_massMeasure`, and minimality and
+uniqueness among outer regular measures `Distribution.massMeasure_le_of_enorm_apply_le`
+and `Distribution.eq_massMeasure_of_preimage_coe`; it lives on Ω and need not be
+locally finite at the frontier of Ω in the ambient space.
 
 Prove the local measure-valued representation in the **native normed dual of
 the comass-form fibre**. Its dual norm is the k-vector mass norm. Identify its
@@ -220,22 +243,23 @@ Own the real constancy theorem: on a connected oriented open m-manifold,
 a real m-current with zero boundary is a constant real multiple of its
 oriented integration current. Include distributional currents, localization,
 orientation reversal, the degree-zero case, and restriction/naturality.
-Prove it by local coordinate test derivatives and the criterion, then connected overlap gluing. Reuse Tau Ceti's `TauCeti.Analysis.Distribution.DuBoisReymond` module's
-`ContDiff.exists_contDiff_deriv_eq_of_integral_eq_zero` and
-`ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero` for the
-one-dimensional mean-zero-test primitive and continuous-function specialization;
-these address one-dimensional continuous functions; the arbitrary-distribution/
-multidimensional criterion is constructed here.
-G1 owns that criterion explicitly:
-for a scalar distribution on a connected Euclidean open set, annihilation of
-every coordinate derivative of compactly supported smooth tests implies it is
-c times Lebesgue integration; include nonempty/uniqueness, local-to-global and
-finite-dimensional componentwise vector-valued `TestFunction` versions. Prove it by local
-localized convolution regularization, including smooth compact mollifiers,
-test-topology convergence and commutation with derivatives, then vanishing
-derivatives of the regularizations and compatibility
-of the resulting constants on overlapping balls; do not assume local finite mass
-as a substitute for that argument.
+On a connected open subset of an oriented real vector space of dimension m ≥ 1 it is
+Tau Ceti's `Orientation.existsUnique_eq_smul_integrationCurrent_of_comp_extDerivCLM_eq_zero`,
+with its local form `Orientation.existsUnique_comp_monoCLM_eq_smul_integrationCurrent`
+and its degree-zero case `Orientation.existsUnique_eq_smul_integrationCurrent_of_finrank_eq_zero`
+(`TauCeti/Analysis/Distribution/Constancy/Current.lean`), with no order-zero or
+finite-mass hypothesis. Prove the manifold theorem from it through the chart
+comparison of test forms above, then glue the constants along connected overlaps.
+G1 supplies the constancy criterion behind it in Tau Ceti's form, not rebuilt here:
+a Banach-valued distribution on a connected open subset of a finite-dimensional real
+normed space whose directional derivatives all vanish is integration against a unique
+constant, for any additive Haar measure
+(`Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero`), with its
+version for functionals on finite-dimensional vector-valued tests
+(`TestFunction.existsUnique_eq_integralAgainstBilinCLM_of_forall_lineDeriv_eq_zero`,
+both in `TauCeti/Analysis/Distribution/Constancy/Basic.lean`) and its local-to-global
+step `Distribution.existsUnique_eq_ofFun_const_of_locally`
+(`TauCeti/Analysis/Distribution/LocalConstancy.lean`).
 
 ## G2. Integer rectifiability, integration, pushforward and slicing
 
@@ -431,10 +455,10 @@ comparison and proves it induces isomorphisms in that smooth/open-pair scope,
 using local chart contractions/cone fillings, subdivision, G4a deformation/
 approximation and relative gluing. For the closed retract pairs (X,A), use the
 Lipschitz subcomplex below; do not assume smooth simplices recover the homology
-of a nonsmooth closed retract. A Lipschitz singular
-complex used in this proof is a new subcomplex of native singular chains with the
-same simplex carrier plus the Lipschitz condition; build its basic API and both
-comparison maps; GC proves the Lipschitz-to-singular inclusion is an integral
+of a nonsmooth closed retract. The Lipschitz singular
+complex used in this proof is G3a's Lipschitz chain complex (below) of M with its
+induced distance, or of X with the restricted distance; build its evaluation
+into currents here; GC proves that G3a's inclusion into singular chains is an integral
 quasi-isomorphism by local contractions/subdivision and compatibility with
 C2's integer smooth comparison. Do not redefine the already-owned integral smooth-to-singular
 comparison. Prove compact smooth simplices are locally/globally Lipschitz on their
@@ -517,6 +541,125 @@ The current comparison is independent of Morse differential/unstable-cell evalua
 Check integer point/interval/circle/disk/sphere and relative fundamental classes,
 and the ℤ/2 torsion class of RP². A comparison only to real homology would fail this
 last check: allowing arbitrary real fillings is not integral-current homology.
+
+### G3a. Lipschitz chains in metric spaces, mass and filling volume
+
+Here `Y` is an arbitrary metric space with its Borel σ-algebra; an extended metric
+space is allowed, which covers a disconnected manifold with its induced extended
+distance (a Lipschitz simplex lies in one component). Hᵈ is the normalized
+`euclideanHausdorffMeasure` fixed above, on Y.
+
+**Lipschitz chains.** A singular d-simplex of Y in native `singularChainComplexFunctor`
+is a continuous map from `SimplexCategory.toTop.obj ⦋d⦌`, whose points are the weight
+vectors of `StdSimplex ℝ (Fin (d+1))`. Call it Lipschitz when it is Lipschitz for the
+distance of a norm on `Fin (d+1) → ℝ` transported along the weight embedding; all norms
+give the same simplices, and constants below use the Euclidean norm, so Δᵈ is the
+Euclidean simplex in its affine hyperplane. Define the group `C^Lip_d(Y)` of Lipschitz
+d-chains, the subgroup of integral singular d-chains spanned by Lipschitz simplices (free
+on them), and the Lipschitz chain complex `C^Lip_•(Y)`, a subcomplex in
+`ChainComplex (ModuleCat ℤ) ℕ`, with the singular boundary `∂σ=Σᵢ(−1)ⁱ σ∘δᵢ`; the face maps `SimplexCategory.toTop.map (δ i)` are affine,
+so faces of Lipschitz simplices are Lipschitz. Prove the inclusion chain map into
+singular chains, the unique expression `α=Σₖ cₖσₖ` with nonzero integers and distinct
+simplices, the compact support `supp α=⋃ₖ σₖ(Δᵈ)`, and pushforward `f_#` along Lipschitz
+`f : Y → Y′`, functorial and commuting with ∂ and with the inclusion
+(Riedweg–Schäppi, §2.2, Definition 2.4, pp. 4–5; Leuzinger–Young, §2.4, p. 15). On a
+smooth Riemannian manifold with its induced distance, and on G3's closed retracts with
+the restricted distance, this complex is the Lipschitz subcomplex of G3: one carrier,
+not a second one.
+
+**Volume and mass.** For a Lipschitz d-simplex σ define its volume
+`vol(σ) = ∫⁻ y, #σ⁻¹(y) dHᵈ(y)`, the Hᵈ-measure of the image counted with
+multiplicity in ℕ∪{∞}. For `α=Σₖ cₖσₖ` as above define its mass
+`mass(α) = Σₖ |cₖ| vol(σₖ)`, the weighted integral
+`∫_α φ = Σₖ |cₖ| ∫ φ(y) #σₖ⁻¹(y) dHᵈ(y)` for bounded Borel φ, and
+`mass_Z(α) = ∫_α 1_Z` for Borel Z (Leuzinger–Young, §2.4, pp. 15–16, define
+these on manifolds and simplicial complexes through the Jacobian; on a manifold the two
+agree by the area formula below). The value depends
+only on the map σ, not on an affine model of Δᵈ, and two distinct simplices with the
+same image are distinct generators. Prove the Lipschitz bound for volume: for
+L-Lipschitz `f : Y → Y′`, `vol(f∘σ) ≤ Lᵈ vol(σ)`. Route: take the closed simplices B
+of the n-th barycentric subdivision of Δᵈ, the images of the simplices of Tau Ceti's
+`TauCeti.AffineChain.subdivision` iterated n times on the identity simplex. Prove that
+they cover Δᵈ, that each lies in a simplex of the previous subdivision, and that a point
+off their (d−1)-dimensional faces lies in exactly one of them; their diameters tend to
+zero, since their vertices are at distance at most `(d/(d+1))ⁿ` in the sup metric of
+the weights (`TauCeti.AffineChain.dist_weights_le_of_mem_support_subdivision_iterate`).
+So `Σ_B 1_σ(B)` increases with n to the multiplicity function off the image of these
+faces, which is Hᵈ-null as a countable union of Lipschitz images of (d−1)-simplices;
+hence `vol(σ) = lim Σ_B Hᵈ(σ(B))` by monotone convergence, the same holds for `f∘σ`,
+and native `LipschitzWith.hausdorffMeasure_image_le`, rescaled to Hᵈ, bounds each term
+for `f∘σ` by Lᵈ times the term for σ. Derive `vol(σ) ≤ Lip(σ)ᵈ Hᵈ(Δᵈ) < ∞`
+(the identity simplex of Δᵈ has multiplicity one), `mass(0) = 0`,
+`mass(nα) = |n| mass(α)`, the triangle inequality,
+`mass(f_#α) ≤ Lᵈ mass(α)` (composites of distinct simplices may
+coincide, then the triangle inequality applies) and `∫_α φ ≤ sup|φ| · mass(α)`.
+
+Prove the Riemannian area formula: for Y a smooth Riemannian manifold with its induced
+distance, `vol(σ) = ∫_Δᵈ √det(Dσₓ* Dσₓ) dx`, with Dσₓ the a.e. derivative
+(native `LipschitzWith.ae_differentiableAt` in charts) from the tangent space
+`{Σᵢtᵢ=0}` of Δᵈ to `T_σ(x)M` and dx Lebesgue measure on the affine hyperplane; this is
+the formula Leuzinger–Young use as the definition (§2.4, p. 16). Route: GMT G2's area
+formula with multiplicity in charts and G2's chart comparisons. On a general metric
+space the integrand is the Jacobian of the metric differential (Ambrosio–Kirchheim,
+§9, item (2), formulas (9.2)–(9.3), stated for Lipschitz maps from ℝᵈ into any metric
+space, where the metric differential exists almost everywhere); that metric form is not a
+target here, since only the definition by multiplicity is used. For Y = M, the
+compactly supported integral current `[α] = Σₖ cₖ σₖ#[[Δᵈ]]` (G2's Lipschitz pushforward
+of the oriented simplex current; G3's evaluation of Lipschitz chains) satisfies
+`∂[α]=[∂α]` and `M([α]) ≤ mass(α)`, by G2's `M(f#T) ≤ ∫ J_k(D^Tan f) d‖T‖`
+and the area formula; the inequality is strict when sheets cancel.
+
+**Filling volume.** For d≥1 and a Lipschitz (d−1)-cycle α define its filling volume
+`FV_d(α) = ⨅ {mass(β) | β ∈ C^Lip_d(Y), ∂β=α}` in [0,∞], the
+infimum of the empty set being ∞, and for V≥0 the filling volume function
+`FV_d(Y, V) = ⨆ {FV_d(α) | ∂α=0, mass(α) ≤ V}`
+(Leuzinger–Young, §2.4, p. 16). Leuzinger–Young define this function only for
+(d−1)-connected Y; here it is the same supremum without that hypothesis, so it is ∞ as
+soon as a cycle of mass at most V does not bound (Checks below). Prove that any filling
+bounds it, `FV_d(α) ≤ mass(β)` whenever `∂β=α`; that `FV_d(α) < ∞` exactly when α is a
+boundary in `C^Lip_•(Y)`; `FV_d(0) = 0`, subadditivity, `FV_d(f_#α) ≤ Lᵈ FV_d(α)`
+for L-Lipschitz f with L > 0 (for L = 0 it can fail in degree one, Checks below),
+and monotonicity of `FV_d(Y, V)` in V. On a smooth
+Riemannian manifold, and on G3's retracts, a Lipschitz (d−1)-cycle has finite filling
+volume iff its singular homology class vanishes, by G3's quasi-isomorphism. Quasi-isometry
+invariance of these functions and the filling invariants of groups acting geometrically
+are not targets of this roadmap.
+
+Checks:
+- Degree zero: Δ⁰ is a point and H⁰ is counting measure, so every Lipschitz 0-simplex
+  has volume one and the mass of a 0-chain is the sum of the absolute values of its
+  coefficients.
+- Normalization: for the inclusion of Δ² in `EuclideanSpace ℝ (Fin 3)`,
+  `vol(σ) = √3/2`, the area of the equilateral triangle of side √2; the raw
+  `μH[2]` would give `(4/π)(√3/2) = 2√3/π`.
+- Multiplicity: the loop σ(s)=(cos 4πs, sin 4πs) in ℝ², parametrized by the second
+  barycentric coordinate s of Δ¹, is a cycle of mass 4π, while H¹ of its image is 2π.
+  A definition by the measure of the image fails this.
+- Mass is not a norm and is not the mass of a current: a constant 1-simplex is a
+  nonzero cycle of mass zero. For an affine segment σ in ℝⁿ of length ℓ>0 and
+  σ′ = σ∘ρ with ρ(1−s,s)=(1−s²,s²), the chain σ−σ′ is a cycle of mass 2ℓ whose current
+  is zero, and its filling volume `FV_2(σ−σ′)` is zero: a prism homotopy inside the
+  segment, completed by constant 2-simplices on the constant edges, fills it with
+  simplices whose images have zero H².
+- In ℝⁿ, writing ⟨y⟩ for the point 0-simplex at y,
+  `FV_1(⟨y₁⟩−⟨y₀⟩) = |y₁−y₀|`, attained by the affine segment. For a filling
+  `β=Σₖcₖσₖ` let p be the 1-Lipschitz orthogonal projection onto the line through y₀, y₁,
+  identified isometrically with ℝ so that y₀<y₁. Since `∂σₖ=⟨σₖ(e₁)⟩−⟨σₖ(e₀)⟩`, every
+  t∈(y₀,y₁) has `Σₖcₖ(1_{pσₖ(e₁)>t}−1_{pσₖ(e₀)>t}) = 1`, and p∘σₖ takes the value t at
+  least `|1_{pσₖ(e₁)>t}−1_{pσₖ(e₀)>t}|` times. Integrating over t gives
+  `Σₖ|cₖ| vol(p∘σₖ) ≥ |y₁−y₀|`, and the left side is at most
+  `mass(β)` by the Lipschitz bound for volume.
+- Degree one, on any nonempty Y: a point 0-cycle ⟨y⟩ has mass 1, while every boundary
+  `∂σ=⟨σ(e₁)⟩−⟨σ(e₀)⟩` of a 1-simplex has coefficient sum 0, so ⟨y⟩ does not bound and
+  `FV_1(Y, V) = ∞` for V≥1, also for connected Y; for V<1 the zero chain is the only
+  0-cycle of mass at most V, so `FV_1(Y, V) = 0`. A constant map f is 0-Lipschitz and
+  sends ⟨y⟩ to a point 0-cycle, so `FV_1(f_#⟨y⟩) = ∞` while `0¹·FV_1(⟨y⟩) = 0·∞ = 0` with
+  the convention 0·∞ = 0 of [0,∞]: the Lipschitz bound for filling volume needs L > 0.
+- Without (d−1)-connectedness: on the unit circle S¹ ⊂ ℝ² with the restricted
+  distance, the loop s ↦ (cos 2πs, sin 2πs), parametrized by the second barycentric
+  coordinate s of Δ¹, is a 1-cycle of mass 2π whose singular homology class generates
+  `H₁(S¹;ℤ) ≅ ℤ`. It is not even a singular boundary, so `FV_2(S¹, V) = ∞` for
+  V≥2π; S¹ is not 1-connected, and Leuzinger–Young do not define the function there.
 
 ## G4. Weak and flat convergence, deformation and compactness
 
@@ -667,6 +810,15 @@ to these existence results.
 
 ## G6. First variation, normal stability and interior regularity
 
+The headline is [G6.6](#g66-interior-regularity-through-ambient-dimension-seven).
+The following subitems share the G1–G5 current carrier. Each gives a theorem or
+comparison that can be claimed and checked on its own.
+
+### G6.1. Intrinsic varifolds and variation
+
+*Needs:* G1–G2; G5 admissible flow variations; Calib C1; TopK T1.5;
+Riem R5a/R5b; PDE C13 for smooth one-sided comparison.
+
 Construct the associated mass/tangent-plane measure of an integral current, on the
 Grassmann bundle. Construct its unoriented fibre from Calib C1's
 finite-dimensional inner-product oriented carrier, using only its topological/
@@ -685,37 +837,15 @@ a measure on M alone is not a tangent-plane varifold.
 Define weak first variation under compactly supported smooth ambient flows. Prove
 its tangent-divergence formula, metric/change-of-chart laws and agreement with
 Riem R5a on a smooth current, with multiplicity. Prove local minimizers are
-stationary. Develop density, monotonicity with actual Riemannian error bounds,
-rescaling, tangent cones and rectifiable/integral limit comparisons; identify the
-Euclidean blow-up metric and orientation/multiplicity normalization.
+stationary.
 
-Before the regularity headline, own the minimizing-limit theorem. On an open U,
-let smooth metrics g_i converge in C∞ on compact subsets to g, with the same
-underlying current carrier; let T_i be locally integral currents, locally minimizing for g_i,
-with ∂T_i=0 in U and locally uniform mass bounds. After the G4b local subsequence,
-prove the limit is locally minimizing and its mass measures converge against
-compactly supported continuous tests. Use G4a splicing/fillings and minimality
-to prove this no-cancellation/mass-convergence statement; weak convergence
-alone is insufficient. Prove the smooth-current/minimizer first-variation
-comparison; once a minimizer is smooth, its normal Hessian is nonnegative
-by R5b/R5a.1, not by differentiating mass at an arbitrary nonsmooth current.
+Prove the smooth-current/minimizer first-variation comparison. On a
+smooth minimizing sheet, transport the R5b normal Hessian via R5a.1 and
+deduce its nonnegativity from local minimality.
 
-Own the strong one-sided maximum principle for smooth minimal hypersurfaces
-before using it to identify coincident sheets: through local minimal graph
-coordinates reduce to PDE's scalar elliptic strong maximum/comparison principle,
-with the actual uniform ellipticity and common metric hypotheses. Establish the
-weak tangent-divergence barrier principle needed for constrained minimizers.
-G7 consumes these results rather than supplying a premise of the G6 headline.
-Use PDE C.12–13 explicitly for harmonic mean-value/regularity and maximum
-principles. Consume PDE B.8's maximal-function theorem with its measure hypotheses and
-native Vitali/Besicovitch coverings for the Lipschitz-approximation selection
-estimates; construct the actual geometric selection and bounds here before
-the excess-decay argument.
-
-Consume Riem R5a.1's `volumeVariation_isContDiff` and R5b's
-`minimalNormalSecondVariation`, `hypersurfaceJacobiOperator`,
-`minimalHypersurface_scalarGauss` and `minimalHypersurface_stability_fullScalar`
-on the same smooth normal bundle. For a two-sided regular minimizing sheet
+Consume Riem R5a.1's C² relative volume and R5b's normal second variation,
+hypersurface Jacobi operator, full-scalar Gauss equation and full-scalar stability
+inequality on the same smooth normal bundle. For a two-sided regular minimizing sheet
 with unit normal ν, use their normalization
 `L=Δ⁺−(|A|²+Ric_N(ν,ν))` and `Q(φ,ψ)=∫φ Lψ`; the trace-mean-curvature
 linearization is `−Lφ`, with averaged version `−Lφ/m` for m>0. R5b's full-scalar
@@ -725,24 +855,106 @@ Gauss identity gives the stability inequality
 
 Transport these smooth formulas to the regular current support with its integer
 multiplicity and native mass/volume comparison. On each relatively compact
-smooth domain of the regular sheet, use R5b's W¹,²₀ form extension,
-`normalJacobi_boundaryH2Estimate` and
-`normalJacobi_dirichletDomain_eq_sobolevTwo_inter_zeroTrace` to identify the
+smooth domain of the regular sheet, use R5b's W¹,²₀ form extension, boundary
+H² estimate and Dirichlet-domain identification to identify the
 Dirichlet realization and deduce nonnegative spectrum from minimizing stability.
 This is an application of the single R5b operator, not another Jacobi construction.
-The nonlinear minimizing-graph proof below consumes PDE directly. One-sided
-sheets use normal sections, or deck-odd scalar tests on the normal cover; they
-do not acquire the two-sided inequality for all scalar functions. All variations
-here are compactly supported in the interior; free-boundary conclusions are not
-inferred. In dimension 2, Scal_Σ=2K gives the surface coefficient 1/2 after dividing
-this displayed inequality by 2.
+For one-sided sheets use normal sections or deck-odd scalar tests on the normal
+cover. All variations here are compactly supported in the interior. In dimension
+2, Scal_Σ=2K gives the surface coefficient 1/2 after dividing the displayed
+inequality by 2.
 
-Construct the minimizing-current regularity proof on this same carrier. Use GMT's
-finite-perimeter structure but build its current-to-perimeter comparison,
-integer-height/sheet decomposition, orientation and minimizing-set localization.
+Own the strong one-sided maximum principle for smooth minimal hypersurfaces
+before using it to identify coincident sheets: through local minimal graph
+coordinates reduce to PDE's scalar elliptic strong maximum/comparison principle,
+with the actual uniform ellipticity and common metric hypotheses. Establish the
+weak tangent-divergence barrier principle needed for constrained minimizers.
+G7 consumes these results rather than supplying a premise of the G6 headline.
+
+**Check.** For a smooth embedded sheet with constant signed multiplicity `q`,
+compare the variation of its current mass under a compactly supported ambient
+flow with `|q|` times the variation of its induced volume. Establish the equality
+for the actual mass measures and use it to transport normal stability on a
+regular minimizing sheet, including the normal-section formulation on a
+one-sided sheet.
+
+### G6.2. Minimizing limits and perimeter layers
+
+*Needs:* G6.1; G4a–G4b splicing, fillings and compactness; G5 local mass
+minimization; GMT finite-perimeter structure and coarea.
+
+Develop density, monotonicity with actual Riemannian error bounds,
+rescaling, tangent cones and rectifiable/integral limit comparisons; identify the
+Euclidean blow-up metric and orientation/multiplicity normalization.
+
+On an open U, let smooth metrics g_i converge in C∞ on compact subsets to g
+on the same current carrier. Let T_i be locally integral currents, locally
+minimizing for g_i, with ∂T_i=0 in U and locally uniform mass bounds. After the G4b local subsequence,
+prove the limit is locally minimizing and its mass measures converge against
+compactly supported continuous tests. Use G4a splicing/fillings and minimality
+to prove this no-cancellation/mass-convergence statement; weak convergence
+alone is insufficient.
+
+Use GMT’s finite-perimeter structure to build the current-to-perimeter
+comparison, orientation and minimizing-set localization. In a relatively
+compact chart ball, construct the local integer BV height and show that each
+superlevel boundary is a minimizing perimeter layer. Construct a finite family
+of layers whose sum agrees with the current on all
+test forms in a smaller ball. Prove the same chart comparisons for the smooth
+metric and its rescaled metrics, with their actual pointwise comasses.
+
+**Check.** For a sequence with varying metrics as above, identify the limit as
+a locally integral minimizer and prove local weak convergence of its mass
+measures. Apply this to rescalings at an interior support point to construct a
+nonzero locally minimizing tangent cone with the stated oriented multiplicity.
+For a perimeter layer, retain its realization as a set boundary in the limit.
+
+### G6.3. Excess decay and graphical ε-regularity
+
+*Needs:* G6.2; PDE B.8, A.7 and C.12–13; the native covering and differentiation
+theorems.
+
+Use PDE C.12–13 explicitly for harmonic mean-value/regularity and maximum
+principles. Consume PDE B.8's maximal-function theorem with its measure hypotheses and
+native Vitali/Besicovitch coverings for the Lipschitz-approximation selection
+estimates; construct the actual geometric selection and bounds here before
+the excess-decay argument.
+
 Establish blow-up compactness, Caccioppoli/excess and height estimates, Lipschitz
-approximation, harmonic approximation, excess decay and epsilon regularity,
-C1,α graphical representations and minimal-graph elliptic bootstrapping.
+approximation, harmonic approximation, excess decay, ε-regularity and
+C1,α graphical representations.
+For harmonic approximation, control the normalized squared error against the
+harmonic approximant on a smaller region, with quantitative control of the
+region omitted by Lipschitz selection. Use the harmonic estimates and the
+reverse inequality for the tilt to prove excess improvement on a fixed smaller
+scale, including a metric error that decays upon rescaling. Iterate the
+improvement while tracking the change in comparison planes.
+
+**Acceptance theorem.** In ambient dimension `m+1`, for `m ≥ 1`, consider the
+multiplicity-one boundary current of a locally perimeter-minimizing set in a
+smooth metric `g` on the Euclidean unit ball. Write `ω_m` for the volume of the
+unit `m`-ball. Assume `0` is in the support, `g(0)` is the Euclidean metric, and
+`‖g−Id‖_{C²}`, the tilt excess relative to a linear `m`-plane `P`, and the upper
+mass-ratio excess `‖T‖_g(B₁)/ω_m−1` are below the smallness threshold. The tilt
+excess here is the integral on `B₁` of the squared operator norm of the difference
+between the Euclidean projections onto the approximate tangent plane and `P`,
+against Euclidean current mass. Produce dimension-dependent `ε>0`, `0<α<1`
+and `0<ρ<1/2` for which these bounds with threshold `ε` give a single `C^{1,α}`
+graph over the `ρ`-disk in `P`, in its height-`ρ` cylinder. Identify the whole
+current there with the oriented graph current of multiplicity one, oriented
+by the set. For the graph function `u`, bound
+`ρ⁻¹‖u‖_∞ + ‖Du‖_∞ + ρ^α[Du]_{C^{0,α}}` by a dimension-dependent modulus tending
+to zero with the tilt excess, the positive part of the upper mass-ratio excess,
+and the metric error. For radius `r`, state the equivalent inputs with the
+rescaled metric and the `r⁻ᵐ` normalization. Prove that convergence to a
+multiplicity-one plane in G6.2 supplies the smallness hypotheses on an interior
+scale.
+
+### G6.4. Smooth regularity of minimizing graphs
+
+*Needs:* the graph and its weak area equation from G6.3; PDE A.7, B10, C13,
+E25 and E26. The analytic upgrades can be proved on their stated scalar inputs.
+
 Use PDE A.7's Hölder carriers. For a C1,α minimal graph first prove the
 interior W²,² estimate by quasilinear difference quotients, using the uniform
 convexity of the area integrand in its bounded-slope regime. Rewrite its equation
@@ -755,7 +967,7 @@ Prove finite-cover gluing: membership on balls forming a finite cover of V̄ ins
 for Hölder seminorms use a Lebesgue number δ for close pairs and
 `2 sup|Dʲu| δ^(−α)` for pairs separated by at least δ. These are local versions
 of the same spaces, not new weak-derivative definitions.
-Prove C² functions belong to W^{2,p}_loc for every finite `1≤p<∞`, with matching
+Prove C² functions belong to `W^{2,p}_loc` for every finite `1≤p<∞`, with matching
 classical/weak derivatives. Consume native
 `TauCeti.hasWeakFDerivOn_of_differentiableOn` at each derivative stage and the
 native Sobolev constructors; bounded derivatives on compact subsets supply the
@@ -794,7 +1006,7 @@ inputs rather than assuming they already assert this qualitative upgrade.
 - Construct `constCoeffHessianOperator A₀ p`, abbreviated R_A₀, as a bounded
   linear map from scalar Lᵖ to matrix-valued Lᵖ using PDE B10's singular-integral
   bounds and its **non-divergence Calderón–Zygmund** constant-coefficient theorem
-  (E26 in the linked edition). For a symmetric positive-definite A₀ its multiplier is
+  (PDE E26, §5.7). For a symmetric positive-definite A₀ its multiplier is
   `ξᵢξⱼ/(A₀ξ·ξ)` away from ξ=0, with value zero there, using the fixed PDE
   Fourier convention. Prove its Lᵖ bounds for `1<p<∞`, real-valued restriction,
   Hessian/inverse identity for compactly supported W²,ᵖ functions,
@@ -813,11 +1025,11 @@ inputs rather than assuming they already assert this qualitative upgrade.
   `u∈W²,ᑫ_loc`. For q≤2 use local finite-volume inclusion; for q>2 the
   iteration stops at q. No W²,ᵖ Dirichlet theorem is assumed here.
 - On a smaller ball use PDE's **non-divergence Schauder/classical Dirichlet**
-  theorem (E25 in the linked edition) for C^{2,α} Dirichlet solvability with smooth
+  theorem (PDE E25, §5.6) for `C^{2,α}` Dirichlet solvability with smooth
   approximations of the continuous boundary data. Apply the consumed ABP theorem
   with g=0 to both signs of the difference of classical approximants; their
   sup-norm difference is bounded by that of the boundary data. This and the same
-  non-divergence interior estimates give a C^{2,α}_loc solution with those boundary
+  non-divergence interior estimates give a `C^{2,α}_loc` solution with those boundary
   values. The strong-solution ABP instance above identifies it with u. Prove the
   approximation, compactness and localization steps, using native Arzelà–Ascoli
   for the functions and derivatives on smaller compact balls and preserving the
@@ -825,7 +1037,7 @@ inputs rather than assuming they already assert this qualitative upgrade.
 - For higher orders use coordinate difference quotients on nested interior balls:
   `aⁱʲDᵢDⱼ(δ_hu)=δ_hf−(δ_haⁱʲ)DᵢDⱼu(·+h)`.
   The same non-divergence Schauder interior estimates bound the quotients uniformly
-  in C^{2,α} when a,f are C^{1,α}. Pass to the derivative limit, retaining the
+  in `C^{2,α}` when a,f are `C^{1,α}`. Pass to the derivative limit, retaining the
   α-seminorm bound; iterate this difference-quotient argument at each order. Do not
   assume a differentiated solution already has the Sobolev regularity one is proving.
 
@@ -836,9 +1048,45 @@ Construct the geometric weak-to-strong
 and coefficient/forcing comparisons, including the ambient metric terms,
 in these same chart Sobolev and Hölder spaces.
 The geometric iteration and nonlinear graph estimates are targets, not an
-uncited consequence of a scalar linear PDE theorem. Build Simons' identity and
-inequality with the chosen curvature/B signs, the stable minimizing-cone
-classification through hypersurface dimension 6, and dimension reduction.
+uncited consequence of a scalar linear PDE theorem.
+
+**Check.** Starting with a `C^{1,α}` minimizing graph in a smooth ambient
+metric, prove classical `C^∞` interior regularity on its graph domain, with the
+coordinate mean-curvature equation and the same induced geometric data. The
+first differentiability gain is the `W²,²_loc` conclusion on the weak graph.
+
+### G6.5. Minimizing-cone descent and flatness
+
+*Needs:* G6.1 normal stability; G6.2 minimizing tangent cones and perimeter
+layers; G6.3–G6.4 regularity from multiplicity-one planar limits.
+
+Prove Simons’ identity and inequality with the chosen curvature and `B` signs.
+For a Euclidean locally mass-minimizing codimension-one integral cone `C`
+with `∂C=0` and dimension at least two, take any tangent current cone `D`
+at a nonzero support point `p` of `C`. With `v = p/‖p‖` and the orthogonal identification
+`(t,y) ↦ tv+y`, construct a locally integral cycle `S` on `v⊥` and identify `D`
+with the oriented product `⟦ℝ⟧ × S` as a current. Identify the associated weight
+and tangent planes, prove conicality of `S`, and prove local mass minimality of
+`S` by lifting compact integral competitors on long bounded intervals with the
+end corrections controlled. When `D` comes from a minimizing perimeter layer,
+recover the corresponding perimeter layer in the transverse space.
+
+**Check.** Under the product identification a plane containing `v` gives its
+oriented transverse plane with the corresponding multiplicity. For the
+classification, start with the one-dimensional hypersurface case and induct on
+ambient dimension. At nonzero support points of a multiplicity-one minimizing
+boundary cone, apply lower-dimensional flatness to the transverse cone, then
+G6.3–G6.4 to obtain regularity away from the vertex. Use stability on the cone’s
+regular part in Simons’ rigidity theorem for cones with smooth link, through
+hypersurface dimension six. Use perimeter layers and their local comparisons to
+show that every nonzero boundaryless minimizing integral hypercone through
+ambient dimension seven is a hyperplane with constant integer multiplicity.
+
+### G6.6. Interior regularity through ambient dimension seven
+
+*Needs:* G6.1–G6.5. Use cone flatness on the minimizing perimeter layers, then
+use one-sided comparison to identify sheets of nested layers that meet. Retain
+the sign and local constancy of the resulting integer coefficient.
 
 Prove `locallyMinimizingIntegralHypersurface_regular`: for a locally integral
 (n−1)-current T in a smooth Riemannian n-manifold, locally minimizing as in G5,
@@ -914,18 +1162,26 @@ and complex calibration. This extends its competitor class; it does not supply
 smoothness of a higher-codimension calibrated minimizer.
 
 Own the ambient 8 sharpness construction as a theorem, not a presumed example.
-In R⁴×R⁴ put a=|x|², b=|y|², E={a>b} and
-`Y=(−a x,b y)/sqrt(a³+b³)` away from 0. Prove |Y|=1, Y is the outward normal
-of E along the cone away from 0, and
-`div Y=−3(a+b)(a−b)³/(a³+b³)^(3/2)`.
+In Rᵐ×Rᵐ with m≥4 put a=|x|², b=|y|², E={a>b} and
+`Y=(−a x,b y)/sqrt(a³+b³)` away from 0, the negative of the unit field of
+De Philippis–Paolini (2009, (10)–(11), pp. 238–239). Prove |Y|=1, Y is the outward
+normal of E along the cone away from 0, and
+`div Y=−(a−b)(a+b)((m−1)(a²+b²)−(m+2)ab)/(a³+b³)^(3/2)`, whose last factor is
+nonnegative for all a,b≥0 exactly when m≥4 and is `3(a−b)²` for m=4
+(De Philippis–Paolini 2009, Proposition 2.1, pp. 239–240).
 Prove its local weak-divergence identity through the origin by the vanishing
 small-sphere flux, and its opposite divergence signs inside/outside E.
 For every locally finite-perimeter F with F∆E compactly contained, apply GMT
 Gauss–Green to the smooth cutoff field `(1−η_ε)Y` with an outer cutoff equal to
 one near the changed set, then let ε→0. Prove the error bound
-`∫|∇η_ε|=O(ε⁷)` uniformly for the competitor; a weak identity only against
-smooth tests is not a Gauss–Green theorem for χ_F. This proves E is locally
-perimeter minimizing. The integral
+`∫|∇η_ε|=O(ε^(2m−1))` uniformly for the competitor; a weak identity only against
+smooth tests is not a Gauss–Green theorem for χ_F. This proves the
+Bombieri–De Giorgi–Giusti theorem `perimeter_simonsRegion_le` (Bombieri–De Giorgi–Giusti
+1969, Theorem A, p. 244): for m≥4, E, the set `simonsRegion m`, is locally perimeter
+minimizing, that is, `P(E;Ω) ≤ P(F;Ω)` for
+every open Ω and every null-measurable F with F∆E inside a compact subset of Ω,
+where P is Tau Ceti's perimeter `TauCeti.perimeter` for Lebesgue measure
+(`TauCeti/Analysis/BoundedVariation/Perimeter.lean`). For m=4, the ambient 8 case, the integral
 height/BV layer decomposition then proves `∂[[E]]` minimizes against **all**
 compactly supported integral-current perturbations, not only set boundaries.
 Construct the cone's local integrality, multiplicity, smooth link S³×S³,
@@ -945,11 +1201,11 @@ Bott-current correspondences require its critical-manifold/orientation-local-sys
 fiber products and all boundary identities. The cascade route is a distinct
 comparison and does not discharge those current formulas.
 
-[PositiveMass P3a](../PositiveMass/README.md) constructs the compact stable-slice
+[PositiveMass §3.1](../PositiveMass/README.md) constructs the compact stable-slice
 torus obstruction using G3–G7 and R5b's full-scalar stability.
-P3b owns the harmonic end capping/Kelvin transform and concave truncation, the
+PositiveMass §3.2 owns the harmonic end capping/Kelvin transform and concave truncation, the
 degree-one map to a torus and its compact positive-scalar-curvature contradiction.
-P3c, independent of P3b, constructs the coordinate-plane Plateau problems and
+PositiveMass §3.3, independent of §3.2, constructs the coordinate-plane Plateau problems and
 confining barriers, AE asymptotics, induced end/mass estimates and the n=3
 logarithmic cutoff, applying G3–G7 and G7's sheeting interface. GC supplies the
 stated current and regularity interfaces, not these end or compactification
@@ -965,20 +1221,25 @@ The item graph is
 `{G1, GMT G2–6, Calib C2 evaluation, HopfRinow L0, Morse M3 early smooth exhaustion} → G2`,
 `{G2, AT local chart topology} → G4a`,
 `{G2, G4a, Calib C2, AT/GT, DGF0 adapter} → G3`,
+`{native singular chains, normalized Hausdorff measure, Lipschitz maps, Tau Ceti's barycentric subdivision of Δᵈ} → G3a chains, mass and filling volume → G3's Lipschitz subcomplex`,
+`{G2, GMT G2 area, G3, G3a chains} → G3a area formula, current comparison and finiteness of filling volume`,
 `{G2, G4a, G3 ordinary comparison, AT2.6/AT3, DG bundles} → G3 orientation-line coefficients → twisted constancy/intersection`,
 `{G2, G4a} → G4b`, `{G3, G4a, G4b} → G5`,
 `R5a immersion geometry → R5a.1 C²-density volume → R5a.2/R5b`,
 `{PDE A Sobolev, GMT G2 area} → PDE C13 generic ABP → G6 compact-contact/local-class instance`,
 `{PDE A Sobolev, B10 multipliers/non-divergence CZ} → constCoeffHessianOperator → simultaneous-exponent interior W²,p upgrade`,
 `{consumed ABP instance, interior W²,p upgrade, non-divergence Schauder/classical Dirichlet} → strong-solution Schauder upgrade`,
-`{G4b, G5, R5a/R5b, GMT perimeter, strong-solution upgrades, PDE harmonic estimates, Calib C1 quotient topology/TopK T1.5} → G6`,
-`{G6, GT collars, Calib C2–C4 comparison} → G7`.
+`{G1–G2, G5, R5a/R5b, PDE C13, Calib C1 quotient topology/TopK T1.5} → G6.1`,
+`{G6.1, G4a–G4b, G5, GMT perimeter} → G6.2`,
+`{G6.2, PDE harmonic estimates, covering and differentiation} → G6.3`,
+`{G6.3, strong-solution upgrades} → G6.4`,
+`{G6.1–G6.4, Riem R5 Gauss/Codazzi} → G6.5 → G6.6`,
+`{G6.1, G6.2, G6.6, GT collars, Calib C2–C4 comparison} → G7`.
 
 K5a's early real density/test foundation precedes all its PDO/elliptic/Hodge
-applications and C5.4's real/complex current comparison. Only that early cut enters
-G1; C5.4 later consumes the G1 specialization. R5b's normal Jacobi and represented
-Dirichlet exports consume VM/UO's single generic form engine and do not require
-current regularity. The finite Euclidean nonproper confinement adapter uses G4
+applications and ComplexComparisonPartII C5.4's real/complex current comparison. Only
+that early cut enters G1; ComplexComparisonPartII C5.4 later consumes the G1 specialization. R5b's normal Jacobi operator and its
+Dirichlet realization do not require current regularity. The finite Euclidean nonproper confinement adapter uses G4
 closure before G5, so its integral limit does not assume Plateau existence.
 
 The local current homology proof uses its deformation/filling portion of G4 before
@@ -993,8 +1254,8 @@ oriented carrier, its GC unoriented quotient, and the isometry-independent compa
 TopK T1.5's coordinate subtype. Derive compactness from orthonormal-frame
 quotients (or its finite CW structure) before Grassmann-bundle compactness. No later smooth graph-chart or
 classifying-space/Bott comparison is required for this fibre construction.
-C1's later smooth comparison targets also consume GenCoh G4.0b, CC C1.1a
-and HomotopySpheres §4A; those comparisons are not prerequisites of its earlier
+C1's later smooth comparison targets also consume GenCoh G4.0b and CC C1.1a;
+those comparisons are not prerequisites of its earlier
 comass algebra or oriented-frame quotient topology used here. The integral
 smooth-chain part of C2 uses DG/AT/GT independently of its calibration bound.
 No characteristic/Bott theorem is a prerequisite of these early constructions. The ordinary Morse and Bott-current comparison consumers follow G3, whereas minimizing
@@ -1036,6 +1297,17 @@ maps and carriers, not just abstract isomorphic groups.
   [*The coincidence of the homologies of integral currents and of integral singular
   chains, via cosheaves*](https://arxiv.org/abs/1304.0152): precise local-contraction
   hypotheses and comparison maps.
+- E. Leuzinger and R. Young, [*Filling functions of arithmetic groups*](https://arxiv.org/abs/1710.00732v1),
+  §2.4, pp. 15–17: Lipschitz chains, their mass and filling volume functions; page
+  locators are to this arXiv version.
+- E. Bombieri, E. De Giorgi and E. Giusti, [*Minimal cones and the Bernstein
+  problem*](https://eudml.org/doc/141966), Invent. Math. 7 (1969), 243–268,
+  Theorem A, p. 244: for m≥4 the region `{|x|² > |y|²}` of ℝᵐ×ℝᵐ minimizes perimeter
+  against compactly supported perturbations (G7).
+- G. De Philippis and E. Paolini, [*A short proof of the minimality of Simons
+  cone*](https://www.numdam.org/item/RSMUP_2009__121__233_0/), Rend. Sem. Mat. Univ.
+  Padova 121 (2009), 233–241, (10)–(11) and Proposition 2.1, pp. 238–240: the unit
+  field and the sign of its divergence for m≥4 used in G7's subcalibration route.
 - N. Wickramasekera, [*A general regularity theory for stable codimension-one integral
   varifolds*](https://annals.math.princeton.edu/2014/179-3/p02): structural hypotheses
   for a stable-varifold proof route; they are not removed here.
