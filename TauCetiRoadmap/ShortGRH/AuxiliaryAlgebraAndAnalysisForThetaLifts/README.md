@@ -9,11 +9,13 @@ of Dirichlet L-functions, and the one-sided bound comes from comparing an upper 
 a lattice of theta lifts (OneSidedPrimeSumBoundsAndAdmissibleData). The formal proof uses the results here at
 scattered places of that comparison and of its background:
 
-- Amitsur's theorem (1.1) puts the characteristic polynomials of a matrix representation over the base ring in
-  Ribet's method (CongruencesOfTwistedThetaLifts, congruences to first order).
-- The statement on multiplicative functions of finite modules (1.2), a consequence of the non-singularity of the
-  Cartan matrices of group algebras over finite fields, gives the exact cocycle counts that the route uses in place of
-  duality and the Greenberg–Wiles formula (IdelicReciprocityCountsAndCyclotomicClassGroups).
+- Amitsur's formula for determinants, through its consequence 1.1 (b), puts the characteristic polynomials of a
+  matrix representation over the base ring in Ribet's method (CongruencesOfTwistedThetaLifts, congruences to first
+  order).
+- The statement on multiplicative functions of finite modules (1.2), a consequence of the modular Artin induction
+  theorem, carries the vanishing of the dual Selmer group strict at auxiliary split primes from projective modules
+  to all modules killed by `ℓ` on which a central element fixes no non-zero vector; in the formal proof it gives
+  exact counts of trivialised cocycles (IdelicReciprocityCountsAndCyclotomicClassGroups).
 - The weighted Combinatorial Nullstellensatz with multiplicity (1.3) enters the bound for the elementary divisors of
   a Hecke operator (CompositeThetaLiftsAndShortForms).
 - Auerbach's lemma for a compact family of linear forms (2.1) gives bases with bounded coordinates for the stable
@@ -28,16 +30,16 @@ scattered places of that comparison and of its background:
 - Hua's integral bound (3.2) enters the bound for the remaining terms of the second moment at one real place
   (RemainingAndMainTermsOfSecondMoments).
 
-Two of these results are stated through objects of the formal proof where the literature has standard ones: 1.2
-through Higman's trace condition and functions multiplicative in exact sequences, where the literature has projective
-modules and the Cartan matrix of a group algebra, and 2.2 through Hecke functions acting on the fixed vectors of a
-representation, where it has the spherical Hecke algebra. The standard theory is the reference, and Layer 4 relates
-the two: the trace condition is projectivity over `𝔽_ℓ[Δ]`; 1.2 follows from the non-singularity of Cartan matrices
-over finite fields of characteristic `ℓ`, and over such a field is equivalent to the non-singularity of the diagonal
-block of the Cartan matrix at the simple modules on which the central element `z` is not the identity; and over a
-non-archimedean local field the Hecke functions form the spherical Hecke algebra, acting on fixed vectors as in the
-general theory. Sections 1.2 and 2.2 state their results on the standard objects as well; the objects of the formal
-proof are one way to prove them, and the proofs of the route are stated on them.
+Two of these results stand next to standard objects of the literature. 1.2 is stated on projective modules over
+`𝔽_ℓ[Δ]` and derived from the modular Artin induction theorem; the trace condition through which the formal proof
+reads projectivity is its equivalent criterion, Higman's criterion for the trivial subgroup. 2.2 is stated through
+Hecke functions acting on the fixed vectors of a representation, where the literature has the spherical Hecke algebra.
+The standard theory is the reference, and Layer 4 relates the two: it proves Higman's criterion; 1.2 also follows from
+the non-singularity of Cartan matrices over finite fields of characteristic `ℓ`, and over such a field is equivalent
+to the non-singularity of the diagonal block of the Cartan matrix at the simple modules on which the central element
+`z` is not the identity; and over a non-archimedean local field the Hecke functions form the spherical Hecke algebra,
+acting on fixed vectors as in the general theory. Section 2.2 states its results on the standard objects as well; the
+objects of the formal proof are one way to prove them, and the proofs of the route are stated on them.
 
 There are four layers. Layer 1 is algebra (1.1–1.3), Layer 2 linear algebra and Hecke operators (2.1, 2.2), Layer 3
 analysis (3.1, 3.2), and Layer 4 the comparison of 1.2 and 2.2 with the standard theory (4.1, 4.2). The two sections
@@ -52,13 +54,16 @@ proof that other roadmaps state, and those that the library already provides.
   where it proves the statement. The names of [ShortProof] occur only on that line, and every name on that line is
   a declaration of [ShortProof], also where it lies outside its namespace `New` (such as `Matrix.IsAccretive` in 3.1).
   In Layer 4, whose statements [ShortProof] does not prove, `*Proof route:*` takes the place of the method line and
-  gives a route for a contributor, and no [ShortProof] line follows.
+  gives a route for a contributor, and no [ShortProof] line follows. Where a statement of Layers 1–3 is a consequence
+  of a theorem of another roadmap (1.1 (b), 1.2), its `*Origin:*` names that theorem, and a `*Proof route:*`
+  paragraph after the method line gives the derivation from it; that derivation is the proof this roadmap asks for,
+  and the method line records how [ShortProof] proves the statement.
 - *Standard terms.* A paragraph beginning **In standard terms.**, after the statement of a section that other roadmaps
   use, gives its result on the standard objects of the literature and names the section of Layer 4 that relates the
   two forms.
-- *Modest statements.* Where a general section of another roadmap also implies a statement here, the section says so
-  in a closing sentence. The statement here is the case that the family uses, and it has a proof that does not pass
-  through the general theorem.
+- *Modest statements.* Elsewhere, where a general section of another roadmap also implies a statement here, the
+  section says so in a closing sentence. The statement here is the case that the family uses, and it has a proof that
+  does not pass through the general theorem.
 - *Data of the argument.* The letters that OneSidedPrimeSumBoundsAndAdmissibleData fixes for the data of the argument
   do not occur here. Each section fixes its own notation, with the conventions below.
 
@@ -72,22 +77,25 @@ proof that other roadmaps state, and those that the library already provides.
 | `M_{m×n}(R)`, `M_n(R)` | matrices over a ring `R` |
 | `χ_A(X)` | the characteristic polynomial `det(X − A)` of a square matrix `A` |
 | `𝔪_z` | in 1.3, for a field `K` and a point `z ∈ K^ι`, the ideal of the polynomials over `K` that vanish at `z` |
-| `cost_κ(α)` | for weights `κ : ι → ℤ_{>0}` and a monomial `X^α`, the weighted degree `Σ_u α_u/κ_u` |
+| `cost_κ(α)` | for `κ : ι → ℤ_{>0}` and a monomial `X^α`, the weighted degree `Σ_u α_u/κ_u` for the weights `1/κ_u` (Mathlib `Finsupp.weight`) |
 | `R[Δ]`-module | for a group `Δ` and a commutative ring `R`, an `R`-module with an `R`-linear action of `Δ` |
+| projective over `𝔽_ℓ[Δ]` | in 1.2, for a module killed by `ℓ`: projective as a module over `𝔽_ℓ[Δ]`, `𝔽_ℓ = ℤ/ℓ`, forgetting the action of `R` |
 | `O`, `K = GL_n(O)` | in 2.2, a valuation ring of a field `F`, and the subgroup of `GL_n(F)` of matrices that have, with their inverse, all entries in `O` |
 | `T_f` | the Hecke operator of a function `f` on `GL_n(F)`, defined in 2.2 |
 | `ᵗg` | the transpose of a matrix `g` |
-| `Irr_z(k)`, `C_k`, `C_z` | in 4.1, for a finite field `k` of characteristic `ℓ`: the simple `k[Δ]`-modules on which `z` is not the identity, the Cartan matrix of `k[Δ]`, and its diagonal block at `Irr_z(k)` |
+| `Irr_z(k)`, `C_k`, `C_z` | in 4.1, for a finite field `k` of characteristic `ℓ`: the simple `k[Δ]`-modules on which `z` is not the identity, the Cartan matrix of `k[Δ]` (Tau Ceti `TauCeti.cartanMatrix` at the families `(P_T)`, `(T)` of 4.1), and its diagonal block at `Irr_z(k)` |
 | `f ∗ f′`, `𝓗(G, K; A)` | in 4.2, the convolution of Hecke functions and the algebra they form |
 
 ## Layer 1: Algebra
 
-### 1.1 Amitsur's theorem on characteristic polynomials over the base ring
+### 1.1 Characteristic polynomials over the base ring: the adjugate and Amitsur's formula
 
-*Origin:* adapted from Amitsur's theorem on the characteristic polynomial of a sum of matrices (Amitsur, *On the
-characteristic polynomial of a sum of matrices*, 1980; Chenevier, *The p-adic analytic space of pseudocharacters of a
-profinite group and pseudorepresentations over arbitrary rings*, 2014, (1.5)): here, the integrality consequence for a
-homomorphism of an algebra to matrices, tested on a spanning set.
+*Origin:* (a) is a consequence of the Cayley–Hamilton theorem: the adjugate of a matrix is a polynomial in the
+matrix whose coefficients are, up to sign, those of its characteristic polynomial, read through a homomorphism to
+matrices. (b) is a consequence of Amitsur's formula for determinants, IntegralHeckeAndGaloisDeterminants §0.5
+(Amitsur, *On the characteristic polynomial of a sum of matrices*, 1980; Chenevier, *The p-adic analytic space of
+pseudocharacters of a profinite group and pseudorepresentations over arbitrary rings*, 2014, (1.5)), applied to the
+determinant of a matrix representation: here, tested on a spanning set that need not be closed under multiplication.
 
 *Method of the formal proof:* for (a), a polynomial `Q` over `B` lifting the characteristic polynomial of `ρ(−w)`
 gives, through the Cayley–Hamilton theorem, `F = Q(0)` and `v` as the value at `−w` of `(Q − Q(0))/X`. For (b), the
@@ -97,37 +105,50 @@ combination of spanning elements `s`, the matrix `1 − t·ρ(w)` is a product o
 `c` from `B[t]`), whose determinants come from `B[t]`, up to corrections of higher order in `t`; a downward induction
 on that order disposes of the corrections.
 
-Let `B` be a commutative ring, `A` a commutative `B`-algebra, `Λ` a `B`-algebra (associative and unital, not
-necessarily commutative) and `ρ : Λ → M_n(A)` a homomorphism of `B`-algebras. Call `w ∈ Λ` *integral for `ρ`* if every
-coefficient of `χ_{ρ(w)}` lies in the image of `B → A`.
+*Proof route:* (a) as in the method line. (b) from Amitsur's formula. Let `D = det ∘ ρ_A` be the determinant of
+degree `n` on the `A`-algebra `A ⊗_B Λ`, `ρ_A` the `A`-linear extension of `ρ` (IntegralHeckeAndGaloisDeterminants
+§0.2, the determinant of a matrix representation), and for `x ∈ Λ` let `c_i(x)` be its `i`-th characteristic
+coefficient at `1 ⊗ x`, so that `χ_{ρ(x)} = Σ_i (−1)^i c_i(x) X^{n−i}`. Show by induction on `i` that `c_i(x)` lies in
+the image of `B → A` for every `x ∈ Λ`; `c_0 = 1`. Write `x = Σ_j b_j s_j` with `b_j ∈ B` and finitely many spanning
+elements `s_j`, and specialise Amitsur's formula (IntegralHeckeAndGaloisDeterminants §0.5) at `t_j = b_j`: `c_i(x)` is
+a sum, with integer coefficients, of products of images of the `b_j` with values `c_m(s_w)`, where `s_w ∈ Λ` is the
+product of the `s_j` along a Lyndon word `w` and `m·|w| ≤ i`. A word of length one gives `c_m(s_j)`, in the image of
+`B` by hypothesis; a word of length at least two gives `m ≤ i/2 < i`, covered by the induction hypothesis.
 
-(a) If `w` is integral for `ρ`, there are `v ∈ Λ` and `F ∈ B` such that `det ρ(w)` is the image of `F` and
+Let `B` be a commutative ring, `A` a commutative `B`-algebra, `Λ` a `B`-algebra (associative and unital, not
+necessarily commutative) and `ρ : Λ → M_n(A)` a homomorphism of `B`-algebras. For `w ∈ Λ`, say that `χ_{ρ(w)}`
+*lifts to `B[X]`* if it is the image of a polynomial over `B` (Mathlib `Polynomial.lifts` for `B → A`), that is, if
+every coefficient of `χ_{ρ(w)}` lies in the image of `B → A` (`Polynomial.lifts_iff_coeff_lifts`).
+
+(a) If `χ_{ρ(w)}` lifts to `B[X]`, there are `v ∈ Λ` and `F ∈ B` such that `det ρ(w)` is the image of `F` and
 `ρ(v)ρ(w) = ρ(w)ρ(v) = F·1`.
 
-(b) If `Λ` is spanned as a `B`-module by elements that are integral for `ρ`, then every element of `Λ` is integral
-for `ρ`.
+(b) If `Λ` is spanned as a `B`-module by elements `s` for which `χ_{ρ(s)}` lifts to `B[X]`, then `χ_{ρ(w)}` lifts to
+`B[X]` for every `w ∈ Λ`.
 
-The formal proof proves the case of (a) in which every element of `Λ` is integral for `ρ`; its argument uses this
-only for `−w`, which is integral for `ρ` when `w` is, since the coefficients of `χ_{ρ(−w)}` are those of `χ_{ρ(w)}`
-up to sign.
+The formal proof proves the case of (a) in which `χ_{ρ(x)}` lifts to `B[X]` for every `x ∈ Λ`; its argument uses this
+only for `x = −w`, for which it holds when it holds for `w`, since the coefficients of `χ_{ρ(−w)}` are those of
+`χ_{ρ(w)}` up to sign.
 
 The applications take spanning sets that are closed under multiplication (matrices over `Λ` with a single non-zero
 row, products of constants with powers of a variable, the elements of a group); for such spanning sets (b) also
-follows from Amitsur's formula for determinants and the descent of a determinant to the subring of its
-coefficients, IntegralHeckeAndGaloisDeterminants §0.5.
+follows from the descent of a determinant to the subring of its coefficients, IntegralHeckeAndGaloisDeterminants
+§0.5.
 
-*Needs:* Mathlib `Matrix.charpoly`, `Matrix.aeval_self_charpoly` (the Cayley–Hamilton theorem),
-`Matrix.reverse_charpoly`, `AdjoinRoot` (the quotient `A[t]/(t^e)`).
+*Needs:* IntegralHeckeAndGaloisDeterminants §0.2 (the determinant of a matrix representation), §0.5 (Amitsur's
+formula for determinants), for (b); Mathlib `Matrix.charpoly`, `Matrix.aeval_self_charpoly` (the Cayley–Hamilton
+theorem), `Polynomial.lifts`, `Polynomial.lifts_iff_coeff_lifts`.
 
 [ShortProof], `Lib/General/LinearAlgebra/Eigenvalues` (`New.exists_adjugate_of_charpoly_mem`,
 `New.amitsur_charpoly_mem_of_span`)
 
 ### 1.2 Multiplicative functions of finite modules that are trivial on projective modules
 
-*Origin:* adapted from the finiteness of the cokernel of the Cartan map of a group algebra in positive
-characteristic (Serre, *Linear Representations of Finite Groups*, 1977, Theorem 35): here, a form for functions with
-values in `ℚ_{≥0}` that are multiplicative in exact sequences, on the finite modules killed by `ℓ` on which a central
-element fixes no non-zero vector, with projectivity read through Higman's criterion.
+*Origin:* a consequence of the modular Artin induction theorem, RepresentationTheory/ModularInduction §4.6, in the
+torsion-free form of §4.7. The statement is a form of the finiteness of the cokernel of the Cartan map of a group
+algebra in positive characteristic (Serre, *Linear Representations of Finite Groups*, 1977, Theorem 35): here, for
+functions with values in `ℚ_{≥0}` that are multiplicative in exact sequences, on the finite modules killed by `ℓ` on
+which a central element fixes no non-zero vector, over any commutative ring of coefficients.
 
 *Method of the formal proof:* a dévissage through permutation modules, in place of Brauer characters and of the
 induction from cyclic subgroups by which Milne, *Arithmetic Duality Theorems*, I 2.10–2.12, treats the local Euler
@@ -135,46 +156,69 @@ characteristic. The group is first replaced by its quotient `Δ̄` by the subgro
 order is prime to `ℓ`, a normal subgroup as `z` is central. For a finite `Δ̄`-set `Y`, the module of maps `Y → M`
 with the diagonal action again lies in `𝒞`, and `φ` of it is the product over the orbits of `Y`. The two affine
 hyperplanes of `(ℤ/ℓ)^{Δ̄}` on which the coordinates sum to `0` and to `1` carry the same linear part of the action,
-so their function modules have the same value of `φ`; those of the second satisfy Higman's criterion. An induction
+so their function modules have the same value of `φ`; those of the second satisfy the trace condition. An induction
 over the subgroups `H` of `Δ̄` then gives `φ = 1` on the maps from every orbit `Δ̄/H`, and `M` is the module of maps
 from a point.
 
+*Proof route:* from the modular Artin theorem at the finite quotient fields of `R`. (1) A simple `R[Δ]`-module `S` of
+`𝒞` is a module over a quotient `k` of `R` that is a finite field of characteristic `ℓ`: `R` is central in `R[Δ]`, so
+it maps into `End_{R[Δ]}(S)`, a finite division ring by Schur's lemma and hence a field (Mathlib `littleWedderburn`),
+and its image there is a finite domain, hence a field. By multiplicativity along a composition series it suffices
+that `φ(S) = 1` for these `S`. (2) Fix such a `k`. For a finite `k[Δ]`-module `N` let `N_z` be the part on which
+`z − 1` is bijective, cut out by a central idempotent of `k[Δ]` (Fitting's lemma for multiplication by `z − 1`); the
+functor `N ↦ N_z` is exact, and `N_z` lies in `𝒞` through `R → k`. (3) For a subgroup `D` of order prime to `ℓ` and a
+finite `k[D]`-module `N`, `Ind_D^Δ N` satisfies the trace condition, with `τ` equal to `|D|⁻¹` times the projection
+onto the summand `N`, which commutes with `D`; so does its summand `(Ind_D^Δ N)_z`, with `τ` compressed to it, which
+is therefore projective over `𝔽_ℓ[Δ]` (`Rep.moduleProjective_of_id_mem_range_norm_linHom`), and
+`φ((Ind_D^Δ N)_z) = 1`. (4) A `k[Δ]`-module `M` of `𝒞` embeds in `(Ind_1^Δ M)_z` by `m ↦ Σ_g g ⊗ g⁻¹m`, so
+`φ(M) ≠ 0` by (3) and multiplicativity. Hence `N ↦ log φ(N_z)` is additive in exact sequences of finite
+`k[Δ]`-modules and induces a homomorphism `G₀(k[Δ]) → ℝ` (RepresentationTheory/ModularInduction §0.4), which by (3)
+vanishes on the classes induced from cyclic subgroups of order prime to `ℓ` (§1.3 there). By
+`TauCeti.eq_of_comp_indK0_eq_of_cyclic_coprime` (§4.7 there) it vanishes, and `φ(S) = φ(S_z) = 1`. The hypothesis on
+`φ` is used only at the modules of (3), for which a trace map is exhibited; so the route proves the form of the
+statement with the trace condition, without the implication from projectivity to the trace condition, and the form
+with projectivity follows from it by the implication from the trace condition to projectivity.
+
 Let `Δ` be a finite group, `z ∈ Δ` a central element, `ℓ` a prime and `R` a commutative ring. Let `𝒞` be the class of
 the finite `R[Δ]`-modules `M` with `ℓM = 0` on which `z` fixes no non-zero vector; if `0 → M′ → M → M″ → 0` is an
-exact sequence of `R[Δ]`-modules with `M ∈ 𝒞`, then `M′` and `M″` lie in `𝒞`. Say that `P ∈ 𝒞` satisfies Higman's
-criterion if some additive map `τ : P → P` has `Σ_{g∈Δ} g∘τ∘g⁻¹ = id_P`. (Higman's criterion is the classical test for
-`P`, a module over `𝔽_ℓ[Δ]` with `𝔽_ℓ = ℤ/ℓ`, to be projective over `𝔽_ℓ[Δ]`; the statement below uses the condition
-on `τ` as written.) Here, as in the formal proof, "satisfies Higman's criterion" names the trace condition on `P`
-itself; in the literature Higman's criterion is a theorem on projectivity relative to a subgroup, and its case of the
-trivial subgroup and the coefficient field `𝔽_ℓ` says that this condition holds exactly for the modules that are
-projective over `𝔽_ℓ[Δ]`; 4.1 (a) states that case.
+exact sequence of `R[Δ]`-modules with `M ∈ 𝒞`, then `M′` and `M″` lie in `𝒞`. An `R[Δ]`-module `P` with `ℓP = 0` is
+a module over `𝔽_ℓ[Δ]`, `𝔽_ℓ = ℤ/ℓ`, through the action of `Δ` alone; `P` is *projective over `𝔽_ℓ[Δ]`* if this
+module is projective (Mathlib `Module.Projective` over `MonoidAlgebra (ZMod ℓ) Δ`), and `P` satisfies the *trace
+condition* if some additive map `τ : P → P` has `Σ_{g∈Δ} g∘τ∘g⁻¹ = id_P`. Projectivity over `𝔽_ℓ[Δ]` forgets the
+action of `R`: it is not projectivity over `R[Δ]`, which for `R = ℤ` no non-zero finite module has.
+
+*Equivalent criterion* (Higman's criterion for the trivial subgroup, 4.1 (a)). A finite `R[Δ]`-module `P` with
+`ℓP = 0` is projective over `𝔽_ℓ[Δ]` if and only if it satisfies the trace condition. This criterion is a theorem
+about projectivity over `𝔽_ℓ[Δ]`, not a second definition; the library proves that the trace condition implies
+projectivity (`Rep.moduleProjective_of_id_mem_range_norm_linHom`), and 4.1 (a) gives a route for both directions.
 
 Let `φ` assign to every `M ∈ 𝒞` a number `φ(M) ∈ ℚ_{≥0}` such that `φ(M) = φ(M′)·φ(M″)` for every exact sequence
-`0 → M′ → M → M″ → 0` of `R[Δ]`-modules with `M ∈ 𝒞`. If `φ(P) = 1` for every `P ∈ 𝒞` that satisfies Higman's
-criterion, then `φ(M) = 1` for every `M ∈ 𝒞`.
+`0 → M′ → M → M″ → 0` of `R[Δ]`-modules with `M ∈ 𝒞`. If `φ(P) = 1` for every `P ∈ 𝒞` that is projective over
+`𝔽_ℓ[Δ]`, then `φ(M) = 1` for every `M ∈ 𝒞`. The same conclusion holds when `φ(P) = 1` is asked only of the `P ∈ 𝒞`
+that satisfy the trace condition. By the criterion the two hypotheses concern the same modules; the form with the
+trace condition does not use the implication from projectivity to the trace condition, and it is the form in which
+the family applies the statement (IdelicReciprocityCountsAndCyclotomicClassGroups 4.4).
 
-**In standard terms.** The modules of `𝒞` that satisfy Higman's criterion are those whose underlying `𝔽_ℓ[Δ]`-module
-is projective, and, when `R` acts through a finite quotient field `k`, those that are projective `k[Δ]`-modules (4.1
-(a)); `𝒞` consists of the finite `R[Δ]`-modules killed by `ℓ` on which `z − 1` is bijective, and their composition
-factors are simple `k[Δ]`-modules, for finite quotient fields `k` of `R` of characteristic `ℓ`, on which `z` is not
-the identity (4.1 (b)). In these terms the statement reads: a function on `𝒞` with values in `ℚ_{≥0}`, multiplicative
-in exact sequences, that is `1` on the modules of `𝒞` projective over `𝔽_ℓ[Δ]`, is `1`. It is a consequence of the
-non-singularity of the Cartan matrix of `k[Δ]` for every finite field `k` of characteristic `ℓ` (4.1 (c), from Brauer
-reciprocity, RepresentationTheory/ModularCharactersAndBlocks §3.1), and for `R = k` a finite field of characteristic
-`ℓ` it is equivalent to the non-singularity of the diagonal block of that matrix at the simple modules on which `z` is
-not the identity (4.1 (d)).
+**In standard terms.** `𝒞` consists of the finite `R[Δ]`-modules killed by `ℓ` on which `z − 1` is bijective, and
+their composition factors are simple `k[Δ]`-modules, for finite quotient fields `k` of `R` of characteristic `ℓ`, on
+which `z` is not the identity (4.1 (b)); a module of `𝒞` on which `R` acts through such a field `k` is projective over
+`𝔽_ℓ[Δ]` exactly when it is a projective `k[Δ]`-module (4.1 (a)). The statement is also a consequence of the
+non-singularity of the Cartan matrix of `k[Δ]` for every finite field `k` of characteristic `ℓ` (4.1 (c), (d)), and for
+`R = k` a finite field of characteristic `ℓ` it is equivalent to the non-singularity of the diagonal block of that
+matrix at the simple modules on which `z` is not the identity (4.1 (d)).
 
 The formal proof states this for a compact topological group `G`, an open normal subgroup `U` and an element `z ∈ G`
 whose commutators with all elements of `G` lie in `U`, on the discrete `R`-linear `G`-modules (as in
-IdelicReciprocityCountsAndCyclotomicClassGroups §3.1) on which `U` acts trivially, with Higman's criterion summed over
-representatives of `G/U`; this is the statement above for `Δ = G/U`. The library has the Cartan map
-(`TauCeti.cartanMap`) and Artin's induction identity in the Grothendieck group of a group algebra
-(`TauCeti.natCard_nsmul_eq_sum_artinCoeff_indK0_resK0`), not the finiteness of the cokernel.
-The statement also follows from the non-singularity of the Cartan matrix over a splitting field,
-RepresentationTheory/ModularCharactersAndBlocks §3.1, applied to the composition factors; 4.1 (c), (d) give that
-route, through a change of the finite field.
+IdelicReciprocityCountsAndCyclotomicClassGroups §3.1) on which `U` acts trivially, with the hypothesis on `φ` asked of
+the modules that satisfy the trace condition summed over representatives of `G/U`; this is the statement above for
+`Δ = G/U`, in its form with the trace condition. The library has the modular Artin theorem in the torsion-free form
+that the proof route uses (`TauCeti.eq_of_comp_indK0_eq_of_cyclic_coprime`) and the Cartan map (`TauCeti.cartanMap`).
 
-*Needs:* Mathlib `QuotientGroup.mk` (quotients of groups), `Representation` (`R[Δ]`-modules), `ZMod`.
+*Needs:* RepresentationTheory/ModularInduction §0.4 (The universal property), §1.3 (Induction), §4.7 (The modular
+Artin theorem with an unspecified multiplier); Tau Ceti `TauCeti.eq_of_comp_indK0_eq_of_cyclic_coprime`,
+`TauCeti.liftFDRepK0`, `TauCeti.indK0_of_indFDRep`, `Rep.moduleProjective_of_id_mem_range_norm_linHom`; Mathlib
+`Module.Projective`, `MonoidAlgebra`, `littleWedderburn`, `LinearMap.eventually_isCompl_ker_pow_range_pow` (Fitting's
+lemma), `QuotientGroup.mk` (quotients of groups), `Representation` (`R[Δ]`-modules), `ZMod`.
 
 [ShortProof], `Lib/General/Algebra/CartanMap` (`New.DiscreteModule.IsHigmanProjective`,
 `New.DiscreteModule.FiniteKilledFixedInj`, `New.DiscreteModule.IsMultiplicative`,
@@ -195,17 +239,21 @@ Chinese remainder theorem the jets of order `< d` at the `#T` distinct points ta
 `#T ≥ ∏ κ_u` there are at least as many jet coordinates as products. Hence the jets of the products are linearly
 independent, and a polynomial of cost `< d` whose jets vanish is `0`.
 
-Let `K` be a field, `ι` a finite set, `κ : ι → ℤ_{>0}` and `cost(α) = cost_κ(α) = Σ_{u∈ι} α_u/κ_u` for exponents
-`α ∈ ℕ^ι`. Let `(z_t)_{t∈T}` be a finite family of pairwise distinct points of `K^ι` with `#T ≥ ∏_{u∈ι} κ_u`, and for
-each `u ∈ ι` let `g_u ∈ K[X_u : u ∈ ι]` be a polynomial all of whose monomials have cost `< 1`, with
-`g_u(z_t) = (z_t)_u^{κ_u}` for every `t ∈ T`. Let `d ≥ 0` be an integer and let `f ≠ 0` be a polynomial with
-`f ∈ 𝔪_{z_t}^d` for every `t ∈ T`. Then some monomial `X^α` with non-zero coefficient in `f` has `cost(α) ≥ d`.
+Let `K` be a field, `ι` a finite set, `κ : ι → ℤ_{>0}`, and for exponents `α ∈ ℕ^ι` let
+`cost(α) = cost_κ(α) = Σ_{u∈ι} α_u/κ_u` be the weighted degree of `X^α` for the weights `1/κ_u` (Mathlib
+`Finsupp.weight`). Let `(z_t)_{t∈T}` be a finite family of pairwise distinct points of `K^ι` with
+`#T ≥ ∏_{u∈ι} κ_u`, and for each `u ∈ ι` let `g_u ∈ K[X_u : u ∈ ι]` be a polynomial all of whose monomials have cost
+`< 1`, with `g_u(z_t) = (z_t)_u^{κ_u}` for every `t ∈ T`. Let `d ≥ 0` be an integer and let `f ≠ 0` be a polynomial
+with `f ∈ 𝔪_{z_t}^d` for every `t ∈ T`. Then some monomial `X^α` with non-zero coefficient in `f` has `cost(α) ≥ d`.
 
 The hypotheses force `#T = ∏ κ_u`: modulo the ideal generated by the polynomials `X_u^{κ_u} − g_u`, which vanish at
 all the `z_t`, every polynomial is congruent to a combination of the monomials with all `α_u < κ_u`, and evaluation at
 distinct common zeros is onto `K^T` on that quotient. For a grid `∏_u S_u` with `#S_u = κ_u` one may take
 `g_u = X_u^{κ_u} − ∏_{s∈S_u}(X_u − s)`. Mathlib has the multiplicity-free theorem on grids
-(`MvPolynomial.combinatorial_nullstellensatz_exists_eval_ne_zero`), which does not give this statement.
+(`MvPolynomial.combinatorial_nullstellensatz_exists_eval_ne_zero`), which does not give this statement. The forms
+with multiplicity on grids do not serve either: in the use, CompositeThetaLiftsAndShortForms §1.4, the points are the
+common zeros of equations whose leading powers are `P^{2r}` or `P` and do not form a product of finite sets, and the
+weights of the variables differ.
 
 *Needs:* Mathlib `MvPolynomial`, `Finsupp.weight` (weighted degree of an exponent), `MvPolynomial.vanishingIdeal`.
 
@@ -295,9 +343,16 @@ algebra, AutomorphicFormsOnReductiveGroups §3.5, through the Satake transform. 
 criterion that a Hecke ring is commutative when an anti-involution fixes every double coset
 (`HeckeCosetModule.mul_comm_of_antiInvolution`), with its instance for `SL_n(ℤ)` and the integral matrices of
 positive determinant in `GL_n(ℚ)` (`HeckeRing.GLn.commSemiringHeckeRing`), and the Smith normal form over a discrete
-valuation ring (`Matrix.exists_smith_normal_form_of_isDiscreteValuationRing`); its Hecke pairs ask finite coset
-decompositions of the double cosets, which a general valuation ring does not give, so the local instance and the
-passage to operators on fixed vectors are missing. On Tau Ceti's main branch, later than the revision pinned here:
+valuation ring (`Matrix.exists_smith_normal_form_of_isDiscreteValuationRing`). By (a) the automorphism `g ↦ ᵗg⁻¹`,
+which preserves `K` and permutes the cosets `hK`, carries `KgK` onto `Kg⁻¹K`; so every `g` in the support of a Hecke
+function lies in the commensurator `Comm_G(K)` of `K`, the Hecke functions are the finitely supported functions on
+`K\Comm_G(K)/K`, and, over every valuation ring, `𝓗(G, K; A)` of 4.2 (a) is the Hecke ring of the pair
+`(K, Comm_G(K))` with coefficients in `A` (Mathlib `HeckeRing`, a Hecke pair by `IsHeckeTriple.of_diagonal`, with Tau
+Ceti's product `HeckeCosetModule.mul`, whose structure constants are the numbers of 4.2 (d)). The library does not have the
+instance for this pair (the transpose as an anti-involution fixing every double coset, which needs (a) over a
+valuation ring, where its Smith normal form covers only discrete valuation rings), nor the operators `T_f` on fixed
+vectors: its `HeckeCoset.heckeSum` sums `q ∘ π(a)` over right cosets `Ka` for a map `q` invariant under `K`, which
+gives operators on coinvariants. On Tau Ceti's main branch, later than the revision pinned here:
 the instance for `GL_n(ℤ) ⊂ GL_n(ℚ)` (`HeckeRing.GLn.mul_comm_fullHeckeRing`).
 
 *Needs:* Mathlib `ValuationSubring`, `Matrix.GeneralLinearGroup`, `Representation`.
@@ -383,35 +438,36 @@ is `γ·π^{#κ}/#κ!`, which exceeds `γ` when `γ > 0` and `1 ≤ #κ ≤ 6` (
 
 ## Layer 4: Comparison with the standard theory
 
-Two sections of the route are stated through objects of the formal proof where the literature has standard ones. 1.2
-uses Higman's trace condition and functions multiplicative in exact sequences, where the literature has projective
-modules over a group algebra and its Cartan matrix; 2.2 uses Hecke functions acting on the fixed vectors of a
-representation, where it has the spherical Hecke algebra and its action. The standard theory is the reference. 4.1
-identifies the trace condition with projectivity, derives 1.2 from the non-singularity of Cartan matrices over finite
-fields of characteristic `ℓ`, and shows that over such a field 1.2 is equivalent to the non-singularity of the
-diagonal block of the Cartan matrix at the simple modules on which `z` is not the identity. 4.2 makes the Hecke
-functions over any valuation ring an algebra under convolution acting through the operators `T_f`, and identifies it,
-over a non-archimedean local field, with the spherical Hecke algebra of the general roadmaps and the operators with
-its action, read through the inversion `g ↦ g⁻¹` (4.2 (b)), so that 2.2 (c), for all representations, is equivalent to
-the commutativity of that algebra, and 2.2 (b), for complex coefficients and an invariant hermitian form, is the
-adjoint formula for its operators on fixed vectors. The sections of this layer are stated and proved on the standard
-objects; [ShortProof] does not prove them.
+This layer compares two sections of the route with the standard theory. 1.2 is stated on projective modules over
+`𝔽_ℓ[Δ]` and derived from the modular Artin theorem, while the formal proof reads projectivity through Higman's trace
+condition; 2.2 uses Hecke functions acting on the fixed vectors of a representation, where the literature has the
+spherical Hecke algebra and its action. The standard theory is the reference. 4.1 proves Higman's criterion, the
+equivalence of the trace condition with projectivity, gives a second derivation of 1.2 from the non-singularity of
+Cartan matrices over finite fields of characteristic `ℓ`, and shows that over such a field 1.2 is equivalent to the
+non-singularity of the diagonal block of the Cartan matrix at the simple modules on which `z` is not the identity.
+4.2 makes the Hecke functions over any valuation ring an algebra under convolution acting through the operators
+`T_f`, and identifies it, over a non-archimedean local field, with the spherical Hecke algebra of the general roadmaps
+and the operators with its action, read through the inversion `g ↦ g⁻¹` (4.2 (b)), so that 2.2 (c), for all
+representations, is equivalent to the commutativity of that algebra, and 2.2 (b), for complex coefficients and an
+invariant hermitian form, is the adjoint formula for its operators on fixed vectors. The sections of this layer are
+stated and proved on the standard objects; [ShortProof] does not prove them.
 
 ### 4.1 Higman's criterion, projective modules and the Cartan matrix
 
 *Origin:* adapted from Higman's criterion for projectivity over the group algebra of a finite group and from the
 finiteness of the cokernel of the Cartan map of a group algebra in positive characteristic (Serre, *Linear
-Representations of Finite Groups*, 1977, Theorem 35): here, the trace condition and the multiplicative functions of
-1.2 compared with projective modules over `𝔽_ℓ[Δ]` and over `k[Δ]`, and with the Cartan matrix of `k[Δ]`, for finite
-fields `k` of characteristic `ℓ`.
+Representations of Finite Groups*, 1977, Theorem 35), which (c) takes from the modular Artin theorem,
+RepresentationTheory/ModularInduction §4.6: here, the trace condition of 1.2 compared with projectivity over
+`𝔽_ℓ[Δ]` and over `k[Δ]`, and the multiplicative functions of 1.2 with the Cartan matrix of `k[Δ]`, for finite fields
+`k` of characteristic `ℓ`.
 
 *Proof route:* (a) An additive map of a group killed by `ℓ` is `𝔽_ℓ`-linear. If `τ` satisfies the condition,
 `p ↦ Σ_{g∈Δ} g ⊗ τ(g⁻¹p)` is an `𝔽_ℓ[Δ]`-linear section of the surjection `𝔽_ℓ[Δ] ⊗_{𝔽_ℓ} P → P`, `g ⊗ p ↦ gp`, where
 `Δ` acts on the free module `𝔽_ℓ[Δ] ⊗_{𝔽_ℓ} P` through the left factor; so `P` is projective (the library has this
-direction, `Rep.projective_of_id_mem_range_norm_linHom`). Conversely, on `𝔽_ℓ[Δ]` the coefficient of `1`,
-`τ(Σ_g a_g g) = a_1·1`, satisfies the condition; the condition passes to finite direct sums, coordinatewise, and to a
-direct summand `P` of `Q`, with equivariant inclusion `j` and projection `r`, through `r∘τ∘j`; and a finite projective
-module is a direct summand of a finite free one. If `R` acts on `P` through a finite field `k`, a projective
+direction, `Rep.moduleProjective_of_id_mem_range_norm_linHom`). Conversely, on `𝔽_ℓ[Δ]` the coefficient of
+`1`, `τ(Σ_g a_g g) = a_1·1`, satisfies the condition; the condition passes to finite direct sums, coordinatewise,
+and to a direct summand `P` of `Q`, with equivariant inclusion `j` and projection `r`, through `r∘τ∘j`; and a finite
+projective module is a direct summand of a finite free one. If `R` acts on `P` through a finite field `k`, a projective
 `k[Δ]`-module is projective over `𝔽_ℓ[Δ]`, as `k[Δ]` is free over `𝔽_ℓ[Δ]`. If `P` is projective over `𝔽_ℓ[Δ]`, then
 `k ⊗_{𝔽_ℓ} P`, with `k` acting on the left factor, is a projective `k[Δ]`-module, and `P` is a direct summand of it
 because `k` is separable over `𝔽_ℓ`: for a separability idempotent `Σ_i x_i ⊗ y_i` of `k ⊗_{𝔽_ℓ} k` (so
@@ -421,52 +477,49 @@ bijective; it is then bijective on every subquotient of `M`, and it is bijective
 of a composition series. On a simple `R[Δ]`-module `S`, `z − 1` is `0` or bijective, its kernel being a submodule. The
 ring `R` acts on `S` by `R[Δ]`-endomorphisms, `R` being central in `R[Δ]`; these form a finite division ring by
 Schur's lemma, hence a field (Mathlib `littleWedderburn`), and the image of `R` in it is a finite domain, hence a
-field `k`, of characteristic `ℓ` as `ℓS = 0`. (c) *Non-singularity.* Let `k₀` be the residue field of the splitting
-`ℓ`-modular system of RepresentationTheory/ModularCharactersAndBlocks §1.1 for `Δ`, at a place above `ℓ`; by Brauer
-reciprocity `det C_{k₀} ≠ 0` (RepresentationTheory/ModularCharactersAndBlocks §3.1). Let `k₁` be a finite field
-containing copies of `k` and of `k₀`. Both `k₀` and `k₁` contain a primitive `e′`-th root of unity, so for each of
-them scalar extension to an algebraic closure is a bijection on the isomorphism classes of simple modules
-(RepresentationTheory/ModularCharactersAndBlocks §2.3), and hence so is scalar extension from `k₀` to `k₁`. Scalar
-extension is exact and carries projective modules to projective modules, so it commutes with the Cartan maps, from the
-Grothendieck group of finitely generated projective modules to that of finite modules; it is an isomorphism on the
-second group, so the image of the Cartan map of `k₁[Δ]` has finite index, and `det C_{k₁} ≠ 0`, the matrix being
-square because the projective indecomposable modules correspond to the simple ones through their tops. Restriction of
-scalars from `k₁` to `k` is exact, carries projective modules to projective modules (`k₁[Δ]` is free over `k[Δ]`), and
-commutes with the Cartan maps, and restriction after extension multiplies the class of a `k[Δ]`-module by `[k₁ : k]`.
-So if `|det C_{k₁}|` times the extension of a class `x` is the Cartan image of `y`, then `[k₁ : k]·|det C_{k₁}|·x` is
-the Cartan image of the restriction of `y`; the image of the Cartan map of `k[Δ]` has finite index, and `det C_k ≠ 0`.
-*The block.* As `z` is central it acts on `P_T` by a `k[Δ]`-endomorphism. The ring `End(P_T)` is local, `P_T` being
-indecomposable of finite length, and the kernel of the surjection `End(P_T) → End(T)` (projectivity of `P_T` lifts
-every endomorphism of its top `T`) is its maximal ideal, which is nilpotent. If `T ∈ Irr_z(k)`, the image `z|_T − 1`
-is nonzero, so `z − 1` is a unit of `End(P_T)` and, by (b), every composition factor of `P_T` lies in `Irr_z(k)`. If
-`T ∉ Irr_z(k)`, `z − 1` lies in the maximal ideal, so it is nilpotent on `P_T` and `z` is the identity on every
-composition factor. Ordering the simple modules with `Irr_z(k)` first makes `C_k` block diagonal, so
+field `k`, of characteristic `ℓ` as `ℓS = 0`. (c) *Non-singularity.* By the modular Artin theorem
+(RepresentationTheory/ModularInduction §4.6), for every `x` in the Grothendieck group `G₀(k[Δ])` of finite
+`k[Δ]`-modules, `|Δ|·x` lies in the subgroup generated by the classes induced from cyclic subgroups `D` of order prime
+to `ℓ`, which are integral combinations of the classes of modules `Ind_D^Δ N` (§1.3 there). These modules are
+projective: `k[D]` is semisimple by Maschke's theorem, and induction carries projective modules to projective modules.
+So `|Δ|·G₀(k[Δ])` lies in the image of the Cartan map, from the Grothendieck group of finitely generated projective
+`k[Δ]`-modules to `G₀(k[Δ])` (`TauCeti.cartanMap`), and `det C_k ≠ 0`, the matrix being square because the projective
+indecomposable modules correspond to the simple ones through their tops. *The block.* As `z` is central it acts on
+`P_T` by a `k[Δ]`-endomorphism. The ring `End(P_T)` is local, `P_T` being indecomposable of finite length, and the
+kernel of the surjection `End(P_T) → End(T)` (projectivity of `P_T` lifts every endomorphism of its top `T`) is its
+maximal ideal, which is nilpotent. If `T ∈ Irr_z(k)`, the image `z|_T − 1` is nonzero, so `z − 1` is a unit of
+`End(P_T)` and, by (b), every composition factor of `P_T` lies in `Irr_z(k)`. If `T ∉ Irr_z(k)`, `z − 1` lies in the
+maximal ideal, so it is nilpotent on `P_T` and `z` is the identity on every composition factor. Ordering the simple
+modules with `Irr_z(k)` first makes `C_k` block diagonal, so
 `det C_k = det C_z·det C_1`, `C_1` the other block, and `det C_z ≠ 0`. The Grothendieck group of the finite
 `k[Δ]`-modules on which `z − 1` is bijective is free on `Irr_z(k)` (Jordan–Hölder and (b)), and the columns of `C_z`
 are the classes of the `P_T`, `T ∈ Irr_z(k)`. (d) Through `R → k`, the finite `k[Δ]`-modules on which `z − 1` is
 bijective are modules of `𝒞`, exact sequences of them are exact sequences of `R[Δ]`-modules, and the projective ones
-satisfy Higman's criterion by (a). For `T ∈ Irr_z(k)`, multiplicativity along a composition series gives
+are projective over `𝔽_ℓ[Δ]` by (a). For `T ∈ Irr_z(k)`, multiplicativity along a composition series gives
 `1 = φ(P_T) = ∏_S φ(S)^{[P_T : S]}`, the product over `S ∈ Irr_z(k)`. As `T` is a composition factor of `P_T`,
 `φ(T) ≠ 0`; so the vector `(log φ(S))_{S∈Irr_z(k)}` is killed by the transpose of `C_z`, hence is `0`. By (b) every
 `M ∈ 𝒞` has a composition series whose factors are such `S`, for quotient fields `k` of `R`, so `φ(M) = 1`. Conversely
 let `R = k`. By the Krull–Schmidt theorem and the block decomposition, a projective `k[Δ]`-module on which `z − 1` is
 bijective is a direct sum of covers `P_T` with `T ∈ Irr_z(k)`. If `det C_z = 0`, an integer vector `v ≠ 0` with
 `Σ_S v_S [P_T : S] = 0` for every `T ∈ Irr_z(k)` gives the function `φ(M) = ∏_S 2^{v_S·[M : S]}` on `𝒞`,
-multiplicative in exact sequences, equal to `1` on every `P_T` and so, by (a), on every module of `𝒞` that satisfies
-Higman's criterion, and different from `1` at a simple module `S` with `v_S ≠ 0`.
+multiplicative in exact sequences, equal to `1` on every `P_T` and so on every module of `𝒞` that is projective over
+`𝔽_ℓ[Δ]`, such a module being a projective `k[Δ]`-module by (a), and different from `1` at a simple module `S` with
+`v_S ≠ 0`.
 
-Let `Δ`, `z`, `ℓ`, `R` and `𝒞` be as in 1.2, and `e′` the largest divisor prime to `ℓ` of the exponent of `Δ`. For a
-finite field `k` of characteristic `ℓ` and a simple `k[Δ]`-module `T`, let `P_T` be the projective cover of `T`; let
-`C_k = ([P_T : S])_{S,T}` be the Cartan matrix of `k[Δ]`, with rows and columns indexed by the isomorphism classes of
-simple `k[Δ]`-modules and `[P_T : S]` the multiplicity of `S` as a composition factor of `P_T`; let `Irr_z(k)` be the
-set of isomorphism classes of simple `k[Δ]`-modules on which `z` is not the identity, and `C_z` the submatrix of `C_k`
-with `S, T ∈ Irr_z(k)`, which by (c) is a diagonal block of the matrix `C_k`. The word *block* has this sense of
-linear algebra here. A block of `k[Δ]` in the sense of modular representation theory is a primitive idempotent of the
-centre of `k[Δ]`; the central element `z − 1` acts invertibly or nilpotently on each such block, so `Irr_z(k)`
-consists of the simple modules of some of the blocks of `k[Δ]`, and `C_z` is in general not the Cartan matrix of a
-single one.
+Let `Δ`, `z`, `ℓ`, `R` and `𝒞` be as in 1.2. For a finite field `k` of characteristic `ℓ` and a simple `k[Δ]`-module
+`T`, let `P_T` be the projective cover of `T`; let `C_k = ([P_T : S])_{S,T}` be the Cartan matrix of `k[Δ]`, with rows
+and columns indexed by the isomorphism classes of simple `k[Δ]`-modules and `[P_T : S]` the multiplicity of `S` as a
+composition factor of `P_T` (Tau Ceti `TauCeti.cartanMatrix` at the families `(P_T)_T` and `(T)_T`, the matrix of
+`TauCeti.cartanMap`, with the same convention: rows for the simple modules, columns for their projective covers); let
+`Irr_z(k)` be the set of isomorphism classes of simple `k[Δ]`-modules on which `z` is not the identity, and `C_z` the
+submatrix of `C_k` with `S, T ∈ Irr_z(k)`, which by (c) is a diagonal block of the matrix `C_k`. The word *block* has
+this sense of linear algebra here. A block of `k[Δ]` in the sense of modular representation theory is a primitive
+idempotent of the centre of `k[Δ]`; the central element `z − 1` acts invertibly or nilpotently on each such block, so
+`Irr_z(k)` consists of the simple modules of some of the blocks of `k[Δ]`, and `C_z` is in general not the Cartan
+matrix of a single one. By (c) it is the Cartan matrix of the product of the blocks on which `z − 1` acts
+invertibly, the ring direct factor of `k[Δ]` whose modules are those on which `z − 1` is bijective.
 
-(a) *Higman's criterion.* A finite `R[Δ]`-module `P` with `ℓP = 0` satisfies Higman's criterion (1.2) if and only if
+(a) *Higman's criterion.* A finite `R[Δ]`-module `P` with `ℓP = 0` satisfies the trace condition of 1.2 if and only if
 `P` is projective as an `𝔽_ℓ[Δ]`-module. If `R` acts on `P` through a quotient of `R` that is a field `k`, this holds
 if and only if `P` is a projective `k[Δ]`-module.
 
@@ -485,17 +538,15 @@ Grothendieck group of the finite `k[Δ]`-modules on which `z − 1` is bijective
 in `ℚ_{≥0}` and multiplicative in exact sequences, that is `1` on the projective ones is `1` everywhere.
 
 For `z = 1`, `Irr_z(k)` is empty and `𝒞` consists of the zero module. For `Δ` of order prime to `ℓ`, every
-`k[Δ]`-module is projective and `C_k` is the identity matrix; every module of `𝒞` then satisfies Higman's criterion,
-with `τ = |Δ|⁻¹·id`, and 1.2 needs no Cartan matrix.
+`k[Δ]`-module is projective and `C_k` is the identity matrix; every module of `𝒞` is then projective over `𝔽_ℓ[Δ]`,
+the trace condition holding with `τ = |Δ|⁻¹·id`, and 1.2 needs no Cartan matrix.
 
-*Needs:* 1.2; RepresentationTheory/ModularCharactersAndBlocks §1.1 (A splitting modular system), §2.3 (Residue-field
-splitting), §3.1 (Projective characters and Brauer reciprocity); Tau Ceti `Rep.projective_of_id_mem_range_norm_linHom`
-(one direction of Higman's criterion), `TauCeti.exists_isProjectiveCover_of_finite` (projective covers),
+*Needs:* 1.2; RepresentationTheory/ModularInduction §1.3 (Induction), §4.6 (The modular Artin theorem); Tau Ceti
+`Rep.moduleProjective_of_id_mem_range_norm_linHom` (one direction of Higman's criterion), `TauCeti.cartanMap`,
+`TauCeti.cartanMatrix` (the Cartan map and matrix), `TauCeti.exists_isProjectiveCover_of_finite` (projective covers),
 `FGModuleCat.isLocalRing_end_of_indecomposable` (local endomorphism rings of indecomposable modules of finite length),
-`RingHom.finiteProjectiveModulesK0Extend` (extension of scalars on the Grothendieck group of finitely generated
-projective modules), `RingHom.finiteModulesK0Restrict` (restriction of scalars on that of finitely generated modules),
 `TauCeti.exists_indecomposable_iso_biproduct` (decomposition into indecomposables); Mathlib `littleWedderburn`,
-`CompositionSeries.jordan_holder` (Jordan–Hölder).
+`CompositionSeries.jordan_holder` (Jordan–Hölder), `MonoidAlgebra.Submodule.exists_isCompl` (Maschke's theorem).
 
 ### 4.2 Hecke functions and the spherical Hecke algebra
 
@@ -610,9 +661,11 @@ algebras and the double-coset ring), §SR.4.1 (The Satake transform and isomorph
   §9.2, the general Cartan decomposition applied to this group, realified as a closed subgroup of `GL_{2n}(ℝ)` stable
   under transpose; the group is not one of the matrix applications that section works out.
 - The Cauchy–Binet formula for `det(AX)`, `A` of size `k × I` and `X` of size `I × k`: PadicMeasuresIwasawaAlgebras §6.4.
-- Splitting `ℓ`-modular systems, the splitting of a finite group by a field of characteristic `ℓ` that contains the
-  prime-to-`ℓ` roots of unity of its exponent, and Brauer reciprocity with the non-singularity of the Cartan matrix:
-  RepresentationTheory/ModularCharactersAndBlocks §1.1, §2.3, §3.1 (in 1.2 and 4.1).
+- Amitsur's formula for the characteristic coefficients of a sum, for the determinant of a matrix representation:
+  IntegralHeckeAndGaloisDeterminants §0.2, §0.5 (in 1.1).
+- The modular Artin theorem in the Grothendieck group of a group algebra over a field of characteristic `ℓ`, with its
+  torsion-free form, the universal property of that group and induction: RepresentationTheory/ModularInduction §0.4,
+  §1.3, §4.6, §4.7 (in 1.2 and 4.1).
 - The convolution algebra of a locally profinite group, the level algebra of a compact open subgroup with its right
   action on fixed vectors and its structure constants, and the Satake transform of the spherical Hecke algebra:
   SmoothRepresentationsOfLocalGroups §SR.1.1, §SR.1.2, §SR.4.1 (in 2.2 and 4.2).

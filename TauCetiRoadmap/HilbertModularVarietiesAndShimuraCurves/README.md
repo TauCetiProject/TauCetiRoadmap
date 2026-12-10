@@ -354,7 +354,8 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ` the `μ_N` inclusion is the Cartier-dual version of the usual `Y₁(N)` marking after the stated isogeny/convention comparison.
+- For `F=ℚ` the `μ_N` inclusion is the direct multiplicative Y_μ(N) marking. The separate point-model
+  comparison uses the specified W_N⁻¹.
 - If N is not invertible, the same level is not silently treated as an étale constant basis.
 - Conjugating the row convention by the standard symplectic matrix converts the marked `e₂` quotient stabilizer to the `e₁` stabilizer.
 
@@ -471,7 +472,7 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ, c=ℤ` recover the good integral `Y₁(N)` moduli problem in the `μ_N` convention.
+- For `F=ℚ, c=ℤ` recover the good integral `Y_μ(N)` moduli problem of ModularCurves §5.1a.
 - For `F=ℚ(√2), p=2, N=5` the DP evaluation functor is allowed; the whole model is not declared smooth.
 - N divisible by p is excluded from this prime-to-p tame construction.
 
@@ -502,7 +503,7 @@ Its API:
 
 **Checks.**
 
-- For `F=ℚ` this gives the integral Y₁(N) scheme in the `μ_N` convention.
+- For `F=ℚ` this gives the integral Y_μ(N) scheme of ModularCurves §5.1a.
 - For `F=ℚ(√2)`, `p=2` and `N=5`, scheme representability holds without asserting smoothness.
 - A finite level group of order divisible by p still admits the torsor/norm-line descent; trivial inertia alone would not prove scheme representability.
 
@@ -1185,13 +1186,34 @@ Normalize the rational case against the modular-curve moduli conventions. Build 
 
 ### H5.1 Rational modular-curve comparison
 
-**Comparison.** For `F=ℚ` both imported Hilbert groups are `GL₂, d=ℤ`, and a c-polarization becomes the elliptic principal polarization after the positive generator of c is fixed. Match `μ_N⊂E[N]` to the marked-point `Y₁(N)` convention by quotienting E by its `μ_N` image and using the Cartier-dual kernel of the dual isogeny; match full and `Γ₀` levels through the explicit dual/polarization maps. Then all three full-level spaces and their quotients agree with §§8.1–8.5, 8.22/§§3.1, 3.14, 8.1 modular curves, with compatible level and Hecke maps. A fixed-root full pairing component has its actual cyclotomic field.
+**Comparison.** For `F=ℚ` both imported Hilbert groups are `GL₂, d=ℤ`, and a c-polarization becomes the elliptic principal polarization after the positive generator of c is fixed. The μ_N-embedding level is directly Y_μ(N) of ModularCurves §5.1a and
+ShimuraVarieties §8.14 at conventional K₁(N)={c≡0,d≡1}; match its family,
+canonical Tate marking and dt/t with the standard frame (τ/N,1/N)ᵗ.
+The point-model comparison to Y₁(N), at `K₁^{pt}(N)={a≡1,c≡0}`, is W_N⁻¹
+of ModularCurves §5.1a, with its kernel-pairing condition, dual-isogeny unit
+and Atkin–Lehner complex parameter.
+Match full and Γ₀ levels through the specified period representation and projections. Then all three full-level spaces and their quotients agree with §§8.1–8.5, 8.22/§§3.1, 3.14, 8.1 modular curves, with compatible level and Hecke maps. A fixed-root full pairing component has its actual cyclotomic field.
 
-*Proof route.* Use the imported rational group equalities and identify the c lattice by its chosen positive generator. Construct the `μ_N`-to-point comparison by A3 quotient/Cartier duality, checking the marked `e₁` versus `e₂` convention rather than dropping it. Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1, 3.14, 8.1; retain the field of a selected root component.
+*Proof route.* Use the imported rational group equalities and identify the c lattice by its chosen positive generator. Use the direct multiplicative comparison, and ModularCurves §5.1a's specified inverse
+only for the separate point-model statement. In full level use ShimuraVarieties §P.4's
+ρ(A)=det(A)A⁻ᵗ. Tame K₀(c,N) retains ⟨Q⟩; last-row K₁(c,N)
+retains the multiplicative marking α with α(e_N(P,Q))=Q. The point Q
+is retained by `K₁^{pt}`, which is a separate level. The source p-level action of
+H4.4 is γ·α=α∘adj(γ) on A∨[pⁿ]; for F=(αe₁,αe₂)ᵗ it is canonical
+right γᵗ. Thus H4.13’s upper-triangular source Γ₀(pᵐ,pⁿ) retains ⟨P⟩,
+whereas canonical upper-triangular K₀ retains ⟨Q⟩. Its comparison uses
+the genuine right J=[[0,1],[-1,0]] translation. At the Tate cusp
+F=(q^(1/pⁿ),ζ_(pⁿ)), these are respectively ⟨q^(1/pⁿ)⟩ and μ_(pⁿ).
+The direct tame Y_μ map preserves its multiplicative marking α.
+Compare every p-level forgetful/isogeny map with §§8.1–8.5, 8.22 and §§3.1, 3.14, 8.1; retain the field of a selected root component.
 
 (Source: [BHW23](#references) Definitions 5.2–5.7 and Remark 5.8, pp.1741–1744, specialized to `F=ℚ.`)
 
-*Needs:* [H0.2 Independent signs and common signs](#h02-independent-signs-and-common-signs), [H1.6 Hilbert tame level functors](#h16-hilbert-tame-level-functors), [H4.6 Arithmetic full Hilbert level](#h46-arithmetic-full-hilbert-level), [H4.8 Integral Iwahori and higher subgroup levels](#h48-integral-iwahori-and-higher-subgroup-levels); [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md) `§§3.1, 3.14, 8.1`; [ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md) `§8.14`, `§8.15`, `§§8.9–8.13`, `§8.21`.
+*Needs:* ModularCurves §5.1a; ShimuraVarieties §P.4;  [H0.2 Independent signs and common signs](#h02-independent-signs-and-common-signs), [H1.6 Hilbert tame level functors](#h16-hilbert-tame-level-functors), [H4.4 Adjugate action on dual levels](#h44-adjugate-action-on-dual-levels), [H4.6 Arithmetic full Hilbert level](#h46-arithmetic-full-hilbert-level), [H4.8 Integral Iwahori and higher subgroup levels](#h48-integral-iwahori-and-higher-subgroup-levels), [H4.13 Effective finite level groups](#h413-effective-finite-level-groups); [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md) `§§3.1, 3.14, 8.1`; [ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md) `§8.14`, `§8.15`, `§§8.9–8.13`, `§8.21`.
+
+**Checks.** At the Tate frame (q^(1/pⁿ),ζ_(pⁿ)), canonical K₀ retains
+μ_(pⁿ), while H4.13’s transposed source p-level retains ⟨q^(1/pⁿ)⟩.
+The direct tame μ_N marking is unchanged by this source p-level comparison.
 
 ### H5.2 Real quadratic domains and minimal cusps
 
@@ -1248,6 +1270,9 @@ Retain Dimitrov's tame-ideal range: 𝔫 is coprime to the discriminant of F and
 Take `F=ℚ(√10), O=ℤ[√10], c=(2,√10), N=7` and `p=5 (§H5.5): c` is not principal, since a generator would have norm ±2, which is impossible modulo 5; `p=5` ramifies because `disc(F)=40`. Over a splitting field `ω` has two lines; over the ramified residue base no splitting is imposed.
 
 ### Dependencies
+
+ModularCurves §5.1a and ShimuraVarieties §P.4 supply the direct tame
+Y_μ comparison and the ρ label dictionary of H5.1.
 
 This layer uses earlier layers H0, H1, H4, H3, H2; AbelianSchemesAndArithmeticModuli (A4); AlgebraicModuliForArithmeticGeometry (§§5.1–5.4); ModularCurvesPartII (§§3.1, 3.14, 8.1); ShimuraVarieties (§§8.1–8.5, 8.9–8.15, 8.18, 8.21, 8.22); the Tau Ceti roadmaps AlgebraicVectorBundles.
 
@@ -3664,7 +3689,7 @@ Its API:
 
 (Source: [MS19](#references) display (1) and §§3.1–3.3, Remark 3.4 and Propositions 3.5–3.7, pp.13–17, for the fixed-determinant conversion, the regular principal-series model and the nodal unipotent model; §3.2, p.14, and §3.6, pp.17–18, for the use of the l-adic quotient and the choice of L′. [Kis08](#references) Theorem (2.7.6), p.534, for the potentially semistable quotient of a given type and Hodge type; Corollary (2.6.2), p.532, and the theorem of the introduction, pp.513–514, for semistability over a given finite extension; §(3.3.3) and Theorem (3.3.4), p.540, for the framed ring, equidimensionality, the dimension formula and the dense formally smooth open.)
 
-*Needs:* [R18.4.18 Auxiliary unipotent prime](#r18418-auxiliary-unipotent-prime); [ArithmeticGaloisDuality](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticGaloisDuality/README.md) `D7.4`; [LocalGaloisDeformationRings, §§1.1, 1.15–1.16](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LocalGaloisDeformationRings/README.md#11-the-local-framed-deformation-ring); [FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md#r0730-finite-k-comparison-of-period-rings-and-realizations).
+*Needs:* [R18.4.18 Auxiliary unipotent prime](#r18418-auxiliary-unipotent-prime); [ArithmeticGaloisDuality](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticGaloisDuality/README.md) `D7.4`; [LocalGaloisDeformationRings, §§1.1, 1.15–1.16](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LocalGaloisDeformationRings/README.md#11-the-local-framed-deformation-ring); [FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md#r0730-comparison-of-period-rings-and-realizations).
 
 ### R18.4.20 Finite-level Taylor–Wiles prime datum
 
@@ -3931,7 +3956,7 @@ The route through cohomological automorphic eigenspaces (§R18.4.25) retains the
 
 (Source: WeightsInEtaleCohomology R34.6, ‘Hilbert eigensummands and local monodromy weights’, for the shared realization, coefficient descent and source-qualified compatibility; [Car86a](#references) §0.3, p.409, for hypothesis (C); §§0.4–0.5, pp.409–410, for the geometric class-field normalization and the Hecke correspondence; Theorem A, pp.410–411; §§0.10–0.11, pp.411–412, for the Shimura-curve construction. [Tay89](#references) Conjecture 1 and Theorem 2, pp.265–266, for existence when `[F:ℚ]` is even. [Sai09](#references) Theorem 0, pp.10–11, and Theorem 1, p.12. [Kis08](#references) §(4.1), p.542, and Theorem (4.3) with proof, pp.543–544. [KW09](#references) §7, p.60, for the arithmetic convention, and Lemma 7.2 with proof, pp.60–61.)
 
-*Needs:* WeightsInEtaleCohomology R34.6 (Carayol/Saito rank-two multiplicity, coefficient-model descent and source-qualified compatibility); ModularCurvesPartII §§14.1–14.4a; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; [R18.3.21 Degree-two global inner-form spectral transfer](#r18321-degree-two-global-inner-form-spectral-transfer), [R18.3.22 Definite Jacquet–Langlands realization](#r18322-definite-jacquetlanglands-realization), [R18.4.2 Quaternionic finite-level cohomology](#r1842-quaternionic-finite-level-cohomology), [R18.4.25 Cohomological automorphic eigenspaces](#r18425-cohomological-automorphic-eigenspaces); [ArithmeticGaloisRepresentations](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md) `§1.6`, `§1.2`, `§1.9`, `§2.4`; [FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md#r0730-finite-k-comparison-of-period-rings-and-realizations); [R18.4.24a Quaternionic geometric semistable comparison](#r18424a-quaternionic-geometric-semistable-comparison).
+*Needs:* WeightsInEtaleCohomology R34.6 (Carayol/Saito rank-two multiplicity, coefficient-model descent and source-qualified compatibility); ModularCurvesPartII §§14.1–14.4a; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; [R18.3.21 Degree-two global inner-form spectral transfer](#r18321-degree-two-global-inner-form-spectral-transfer), [R18.3.22 Definite Jacquet–Langlands realization](#r18322-definite-jacquetlanglands-realization), [R18.4.2 Quaternionic finite-level cohomology](#r1842-quaternionic-finite-level-cohomology), [R18.4.25 Cohomological automorphic eigenspaces](#r18425-cohomological-automorphic-eigenspaces); [ArithmeticGaloisRepresentations](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md) `§1.6`, `§1.2`, `§1.9`, `§2.4`; [FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md#r0730-comparison-of-period-rings-and-realizations); [R18.4.24a Quaternionic geometric semistable comparison](#r18424a-quaternionic-geometric-semistable-comparison).
 
 ### R18.4.27 Early finite-level quaternionic Galois–Hecke realization
 
@@ -3967,7 +3992,7 @@ Every cohomological/automorphic identification used here retains the topological
 
 (Source: [MS19](#references) Lemma 4.11, p.24, and §3.6, pp.17–18; [EGS15](#references) §6.2, pp.34–36, for the Hecke-valued representation and its characteristic polynomials; [Car86a](#references) Theorems A, B′ and §§0.10–0.11, pp.410–412; [Sai09](#references) Theorem 1, p.12; [Kis08](#references) Theorem (4.3), p.543; [KW09](#references) Lemma 9.1 and its proof, pp.80–81, for the factorization through the local quotients.)
 
-*Needs:* [R18.4.10 Non-Eisenstein integral cohomology control](#r18410-non-eisenstein-integral-cohomology-control), [R18.4.19 Local deformation models for quaternionic Ihara](#r18419-local-deformation-models-for-quaternionic-ihara), [R18.4.21 Exact central-character localization](#r18421-exact-central-character-localization), [R18.4.24 Early quaternionic Jacquet–Langlands bridge](#r18424-early-quaternionic-jacquetlanglands-bridge), [R18.4.25 Cohomological automorphic eigenspaces](#r18425-cohomological-automorphic-eigenspaces), [R18.3.29 Early rank-two eigensystem realisation and local compatibility](#r18329-early-rank-two-eigensystem-realisation-and-local-compatibility); [ArithmeticLocallySymmetricSpaces](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md) `ALS.5b.1`, `ALS.5a–ALS.5b`; [AutomorphicSpectralTheory, §§4.5–4.7](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AutomorphicSpectralTheory/README.md#45-finite-multiplicity-in-the-discrete-spectrum); [GL2AutomorphicRepresentationsAndTransfer, §§R16.2.13, R16.4.5, R16.6.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md#r1663-hilbert-cohomological-algebraic-weights); [FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md#r0730-finite-k-comparison-of-period-rings-and-realizations); [IntegralHeckeAndGaloisDeterminants](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md) `§4.1`, `§1.7`, `§3a.1`; Tau Ceti roadmap [Chebotarev, layer 10 dirichlet density chebotarev](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/Completed/Chebotarev/README.md#layer-10-dirichlet-density-chebotarev).
+*Needs:* [R18.4.10 Non-Eisenstein integral cohomology control](#r18410-non-eisenstein-integral-cohomology-control), [R18.4.19 Local deformation models for quaternionic Ihara](#r18419-local-deformation-models-for-quaternionic-ihara), [R18.4.21 Exact central-character localization](#r18421-exact-central-character-localization), [R18.4.24 Early quaternionic Jacquet–Langlands bridge](#r18424-early-quaternionic-jacquetlanglands-bridge), [R18.4.25 Cohomological automorphic eigenspaces](#r18425-cohomological-automorphic-eigenspaces), [R18.3.29 Early rank-two eigensystem realisation and local compatibility](#r18329-early-rank-two-eigensystem-realisation-and-local-compatibility); [ArithmeticLocallySymmetricSpaces](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md) `ALS.5b.1`, `ALS.5a–ALS.5b`; [AutomorphicSpectralTheory, §§4.5–4.7](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AutomorphicSpectralTheory/README.md#45-finite-multiplicity-in-the-discrete-spectrum); [GL2AutomorphicRepresentationsAndTransfer, §§R16.2.13, R16.4.5, R16.6.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md#r1663-hilbert-cohomological-algebraic-weights); [FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md#r0730-comparison-of-period-rings-and-realizations); [IntegralHeckeAndGaloisDeterminants](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md) `§4.1`, `§1.7`, `§3a.1`; Tau Ceti roadmap [Chebotarev, layer 10 dirichlet density chebotarev](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/Completed/Chebotarev/README.md#layer-10-dirichlet-density-chebotarev).
 
 ### R18.4.26 Definite and indefinite Jacquet–Langlands eigenspaces
 
@@ -4451,6 +4476,13 @@ The contracts below distinguish general supplied theory from the specializations
 **[FiniteFlatGroupsAndIntegralPadicHodgeTheory, §§R07.3.0–R07.3.3, R07.4.13, R07.4.27–R07.4.28](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md).** Use period functors, weak admissibility and admissibility, and filtered (φ,N)-modules with descent and their Weil–Deligne normalization for potentially semistable representations. Section R18.4.24a specializes the geometric proper semistable comparison supplied by WeightsInEtaleCohomology R34.3, retaining descent, coefficient embeddings, normalized monodromy and the dual/twist convention. [LocalGaloisDeformationRings, §0.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LocalGaloisDeformationRings/README.md) supplies its finite-coefficient and every-prime descent extension.
 
 **[ShimuraVarieties](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ShimuraVarieties/README.md).** Canonical finite-level models over the reflex field with complex uniformization, finite level maps, datum functoriality and the `GL₂` comparisons at full, `Γ₁` and `Γ₀` level (§§8.1–8.5, 8.22). The canonical models of the one-real-split quaternionic datum are used even though its central weight need not be ℚ-rational. This includes small-level effective quotients, properness and descent along datum maps. Layers used: `§§8.1–8.5, 8.22`, `§8.5`, `§8.3`, `§§8.9–8.13`, `§8.15`, `§8.14`, `§8.21`.
+
+### Convention comparison inputs
+
+ModularCurves §5.1a supplies Y_μ and W_N⁻¹, and ShimuraVarieties §P.4
+supplies the canonical ρ realization and tame projections. The comparison with
+the transposed source p-level action and groups of H4.4 and H4.13 is derived
+in H5.1.
 
 ## References
 
