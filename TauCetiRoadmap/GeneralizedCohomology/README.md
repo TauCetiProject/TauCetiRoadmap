@@ -1038,30 +1038,47 @@ instantiates them on its specified G2 models.
 **Quasicategorical statements of InfinityCategoryTheory.** The
 InfinityCategoryTheory family states part of this item in Kerodon's
 models, and the statements of this item that coincide with them cite
-them. Part InfinityCategoryFoundations: the adjunction `Path ⊣ N^hc`
-(its §1.0.3, §1.0.5; Mathlib's `SimplicialNerve` is `N^hc` of the
-conjugate simplicial category, its §1.0.1); categorical equivalences
-of simplicial sets (§7.6.3), with the agreement of their definition
-with the rigidification definition below (§12.9.10); the Joyal model
-structure, its fibrations and fibrant objects (§7.9.1, §7.9.3,
-§7.10.2); the core of a quasicategory (§7.3); the covariant and
-contravariant model structures over a base (§9.1.4, §9.1.5), with the
-agreement of their weak equivalences with the cone definition below
-(§9.6.5) and their simplicial enrichment (§9.7); and `Path ⊣ N^hc` as
-a Quillen equivalence with the Dwyer–Kan model structure (§12.9.8,
-§12.9.11). Part CartesianFibrations: the mapping-space criterion for
-Cartesian edges (§1.2.1), the fiberwise equivalence criterion
-(§2.2.3), composition and base change (§1.4.3, §1.4.11), the marked
-anodyne extensions (§5.2.2 to §5.2.7), the Cartesian and coCartesian
-marked models over every marked base (§5.3.1, §5.3.2), the case
-S=Δ[0] with its comparison to the Joyal model (§5.5.2), and the
-simplicial enrichment (§5.4.5). Part Straightening classifies
-coCartesian fibrations by functors to Kerodon's `QC`, on isomorphism
-classes and without marked straightening (§4.5.7, §4.5.8, §7.3.3);
-`QC` is isomorphic to `SSet.catInfty`, the Cat∞ of this item, by an
-isomorphism acting by C ↦ Cᵒᵖ on vertices (§3.0.1). Marked
-straightening as a Quillen equivalence and the identification with
-Fun(S,Cat∞) natural in the base are targets of this item.
+them. Part InfinityCategoryFoundations states: the adjunction
+`Path ⊣ N^hc` (Part InfinityCategoryFoundations §1.0.3, §1.0.5;
+Mathlib's `SimplicialNerve` is `N^hc` of the conjugate simplicial
+category, the same §1.0.3); categorical equivalences of simplicial
+sets (Part InfinityCategoryFoundations §7.3.3), with the agreement of
+their definition with the rigidification definition below
+(Part InfinityCategoryFoundations §12.4.12); the Joyal model structure,
+its fibrations and fibrant objects (Part InfinityCategoryFoundations
+§7.6.1, §7.6.3, §7.6.4); the core of a quasicategory
+(Part InfinityCategoryFoundations §7.2); the covariant and
+contravariant model structures over a base
+(Part InfinityCategoryFoundations §9.1.4, §9.1.5), with the agreement
+of their weak equivalences with the cone definition below
+(Part InfinityCategoryFoundations §9.6.5) and their simplicial
+enrichment (Part InfinityCategoryFoundations §9.7); `Path ⊣ N^hc`
+as a Quillen equivalence with the Dwyer–Kan model structure
+(Part InfinityCategoryFoundations §12.4.10, §12.4.13); the pushout-product
+property of the Joyal structure (Part InfinityCategoryFoundations
+§7.7.2); the invariance of slices under equivalence
+(Part InfinityCategoryFoundations §10.3.10); and the recognition of
+equivalences as the fully faithful and essentially surjective functors
+(Part InfinityCategoryFoundations §12.3.1). Part
+CartesianFibrations states: the mapping-space criterion for Cartesian
+edges (Part CartesianFibrations §1.2.1), the fiberwise equivalence
+criterion (Part CartesianFibrations §2.2.3), composition and base
+change (Part CartesianFibrations §1.3.3, §1.3.11), the marked anodyne
+extensions (Part CartesianFibrations §5.2.2 to §5.2.7), the Cartesian
+and coCartesian marked models over every marked base
+(Part CartesianFibrations §5.3.1, §5.3.2), the case S=Δ[0] with its
+comparison to the Joyal model (Part CartesianFibrations §5.5.2), and
+the simplicial enrichment (Part CartesianFibrations §5.4.5). Part
+Straightening classifies coCartesian fibrations by functors to
+Kerodon's `QC` (Part Straightening §4.3.11), left fibrations by
+functors to `𝒮` (Part Straightening §4.3.12) and Cartesian fibrations
+over a simplicial set `B` by functors `Bᵒᵖ → QC`
+(Part Straightening §7.3.3), on isomorphism classes and without marked
+straightening; `QC` is isomorphic to `SSet.catInfty`, the Cat∞ of
+this item, by an isomorphism acting by C ↦ Cᵒᵖ on vertices
+(Part Straightening §3.0.1). Marked straightening as a Quillen
+equivalence and the identification with Fun(S,Cat∞) natural in the
+base are targets of this item.
 
 **Categorical model and functor spaces.** Reuse native
 `EnrichedCat SSet`, `EnrichedFunctor`, `ForgetEnrichment`,
