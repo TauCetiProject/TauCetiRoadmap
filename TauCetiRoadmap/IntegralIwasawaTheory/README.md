@@ -784,13 +784,38 @@ Choose all but one conjugate logarithm as a rationally independent family. A van
 
 Prove `abelianLeopoldt`: for any finite abelian `E/ℚ` and every p, δ(E,p)=0. For real E use the nonvanishing resolvents. For imaginary abelian E, pass to its maximal real subfield: `O_E^×/(μ(E)O_{E^+}^×)` is finite, so rational unit spaces agree. This reduction requires only finite Hasse unit index, not that the index always equals one. In the real cyclotomic tower deduce `principalGlobalUnitClosure_rank=[F(a)^+:ℚ]−1`. (Sharifi, Theorem 1.5.21 and proof, pp. 35–36; CM rank comparison, Lemma 1.4.12, p. 26.)
 
+### 4.6 Leopoldt for abelian extensions of imaginary quadratic fields
+
+Let k be an imaginary quadratic field, M/k a finite abelian extension and `G=Gal(M/k)`; M need not be Galois over ℚ. Prove `imagQuadAbelianLeopoldt`: for every prime p, δ(M,p)=0, that is, the localization of §2.2 is injective on `O_M^×⊗ℤ_p` (Brumer 1967, pp. 121–124). The argument is that of §§4.3–4.4 with G in place of `Gal(E/ℚ)`.
+
+M is totally imaginary of degree `2#G`, so its unit rank is `r=#G−1`. The places of M above the complex place of k are permuted transitively by G, and their stabilizers are trivial because a complex place has trivial decomposition group; so G acts simply transitively on the `#G` complex places of M. Prove `imagQuadAbelian_unitRepresentation`: `(O_M^×/μ(M))⊗ℚ≃ℚ[G]/ℚ·N_G`. The logarithmic embedding at the complex places is G-equivariant and identifies the real extension with the coordinate-sum-zero hyperplane of `ℝ[G]`; descend the isomorphism to ℚ and choose an actual unit α whose conjugates `σα`, `σ∈G`, have just the product relation over ℚ, exactly as in §4.3. Since `N_{M/k}α` is a unit of k, hence a root of unity, `Σ_{σ∈G}log_p(ισα)=0` for every embedding `ι:M→ℂ_p`.
+
+Prove `imagQuadAbelian_resolvent_ne_zero`: for every embedding `ι:M→ℂ_p` and every nontrivial character `χ:G→ℂ_p^×`,
+
+```text
+Σ_{σ∈G} χ(σ)⁻¹ log_p(ισα) ≠ 0.
+```
+
+If integers `n_σ` give `Σ_{σ≠1}n_σlog_p(ισα)=0`, then `algebraicLog_kernel` of §4.2 makes `∏_{σ≠1}(σα)^{n_σ}`, a unit, a root of unity, so every `n_σ` is zero: the logarithms `log_p(ισα)`, `σ≠1`, are linearly independent over ℚ, and their only rational relation with `log_p(ια)` is the product relation. A vanishing resolvent, after substituting `log_p(ια)=−Σ_{σ≠1}log_p(ισα)`, is the relation `Σ_{σ≠1}(χ(σ)⁻¹−1)log_p(ισα)=0` with algebraic coefficients, not all zero since χ is nontrivial, contrary to `bakerBrumer_algebraicNumbers`.
+
+Then the `#G×#G` matrix `A=(log_p(ιτσα))_{τ,σ∈G}` sends the vector `(χ(σ))_σ` of a character χ to `(Σ_{g∈G}χ(g)log_p(ιgα))·(χ(τ)⁻¹)_τ`. The character vectors form a basis of `ℂ_p^G`, and the coefficient vanishes for the trivial character and for no other, so A has rank `#G−1`. Its rows are `#G` of the embeddings of M into `ℂ_p`, and its columns span over ℚ the logarithm vectors of a subgroup of finite index in the units, so the logarithm matrix of §4.1 has rank r, and `leopoldt_iff_logMatrix_fullRank` gives δ(M,p)=0. This includes p=2.
+
+*Needs:* §§2.2, 4.1–4.3; Mathlib `NumberField.Units.rank`; Tau Ceti `Set.jointEval_injective`.
+
+**Checks.**
+
+- For M=k the group G is trivial, the unit rank is zero and δ(k,p)=0 with the empty logarithm matrix of §4.1.
+- For `#G=2`, `G={1,σ}` and `x=log_p(ια)`, A is `[[x,−x],[−x,x]]`. Its rank is one exactly when the nontrivial resolvent `2x` is nonzero; the trivial resolvent `x+(−x)` is zero.
+- For `k=ℚ(√−23)`, of class number 3, and M its Hilbert class field, `Gal(M/ℚ)` is nonabelian of order 6, so §4.4 does not apply. M has three complex places, permuted simply transitively by `G≅ℤ/3`, and unit rank `2=#G−1`.
+- The finite unit group of k is used. Over a real quadratic base k′ the first step fails: for M=k′ the unit rank is one while `ℚ[G]/ℚ·N_G=0`.
+
 ### Examples
 
 In a real quadratic abelian field a fundamental unit ε has nonzero p-adic logarithm. Otherwise its algebraic-unit kernel condition would make it torsion, contradicting its infinite order. In a CM abelian field the unit rank is the real-subfield rank; extra roots of unity and a possible Hasse index 2 disappear after tensoring with `ℚ_p`, including at p=2. Neither argument gives an integral index-one assertion for the completed unit lattices.
 
 ### Dependencies
 
-Layer 2's single defect definition, Dirichlet units and local logarithms, finite character theory, and Tau Ceti's deep-unit exponential and logarithm; §§4.1a–4.1e use only the Mathlib and Tau Ceti inputs listed under *Exponential disc, algebraic sizes and ultrametric interpolation*. This layer proves strong Leopoldt only for abelian extensions of ℚ; weak Leopoldt in Layer 2 was established independently for all cyclotomic towers.
+Layer 2's single defect definition, Dirichlet units and local logarithms, finite character theory, and Tau Ceti's deep-unit exponential and logarithm; §§4.1a–4.1e use only the Mathlib and Tau Ceti inputs listed under *Exponential disc, algebraic sizes and ultrametric interpolation*. This layer proves strong Leopoldt for finite abelian extensions of ℚ and for finite abelian extensions of imaginary quadratic fields; weak Leopoldt in Layer 2 was established independently for all cyclotomic towers.
 
 ## Layer 5: Ferrero–Washington without a main conjecture
 
@@ -1943,13 +1968,35 @@ for every character χ. At degree `d≥2` construct the refined unit with Θ div
 
 Prove `rubinBrumerStark_awayTwo`: u_RBS lies in Rubin's lattice after inverting 2. The ray-class Fitting identity of §12.5, the lattice-dual sharp comparison, and the exterior-cokernel annihilator show that every integral r-tuple of functionals evaluates integrally. No dyadic higher-rank integrality statement is inferred. (Dasgupta–Kakde, Theorem 1.6, p. 9, §3.4, pp. 25–27.)
 
+### 12.7 The rational field and Bernoulli numerators
+
+Let p be odd and `n≥2` even. Prove `rational_specialValueEuler`: `H²_et(ℤ[1/p],ℤ_p(n))` is finite and
+
+```text
+v_p(#H²_et(ℤ[1/p],ℤ_p(n))) = v_p(ζ(1−n)) + v_p(#H⁰(ℚ,ℚ_p/ℤ_p(n))),
+#H⁰(ℚ,ℚ_p/ℤ_p(n)) = p^{1+v_p(n)} if (p−1)∣n,  and 1 otherwise.
+```
+
+This is `oddPrime_specialValueEuler` of §12.3 at `F=ℚ`, `E=ℚ(μ_p)`, `S={p,∞}` and `χ=1`, so that `ψ=ω^n`, `d_χ=1`, and `ℤ_p(n)` is the actual Tate twist by the full cyclotomic character κ. The Euler factor in `L_S(1−n,1)=(1−p^{n−1})ζ(1−n)` is a p-adic unit. The χ=1 component of `H⁰(E,ℚ_p/ℤ_p(n))` is its group of Δ-invariants `H⁰(ℚ,ℚ_p/ℤ_p(n))`. Since κ maps `G_ℚ` onto `ℤ_p^×`, this is the `p^a`-torsion of `ℚ_p/ℤ_p` with `a=min_{u∈ℤ_p^×}v_p(u^n−1)`: a primitive (p−1)-th root of unity gives `a=0` when `(p−1)∤n`, and otherwise `v_p(u^n−1)=v_p(n)+v_p(u^{p−1}−1)`, least at `u=1+p`, so `a=1+v_p(n)`. On the other side, §10.5 identifies `#X_ψ(−n)_Γ` with the order of the χ=1 eigenspace of `H²(ℤ[μ_p,1/p],ℤ_p(n))`, the inversion of the character in duality fixing χ=1. Restriction maps `H²_et(ℤ[1/p],ℤ_p(n))` isomorphically onto the Δ-invariants of that group, because corestriction after restriction is multiplication by `#Δ=p−1` and restriction after corestriction is the norm `Σ_{δ∈Δ}δ`, which is `p−1` on invariants, both invertible on these `ℤ_p`-modules.
+
+Prove `bernoulliNumerator_iff_H2_ne_zero`: for even n with `2≤n≤p−1`, that is `n=m+1` with m odd and `1≤m<p`, `H²_et(ℤ[1/p],ℤ_p(n))≠0` if and only if p divides the numerator of the Bernoulli number `B_n`, Mathlib's `bernoulli n`, which agrees with the other convention in even index. Mathlib's `riemannZeta_neg_nat_eq_bernoulli` at `n−1` gives `ζ(1−n)=−B_n/n`. For `n≤p−3`, `(p−1)∤n` and `p∤n`, so `v_p(#H²)=v_p(B_n)`; this is at least 0 because `#H²` is an integer, and it is positive exactly when p divides the numerator. For `n=p−1`, `v_p(#H²)=v_p(B_{p−1})+1=0`, because von Staudt–Clausen (Mathlib `Bernoulli.vonStaudt_clausen`: `B_{p−1}+1/p` plus a sum of `1/q` over primes `q≠p` is an integer) gives `v_p(B_{p−1})=−1`; so H² is zero, and p divides the denominator, not the numerator, of `B_{p−1}`.
+
+*Needs:* §§10.5, 12.3; ProfiniteCohomology Layer 6; Mathlib `riemannZeta_neg_nat_eq_bernoulli`, `Bernoulli.vonStaudt_clausen`.
+
+**Checks.**
+
+- At p=691 and n=12, `B₁₂=−691/2730` with `691∤2730=2·3·5·7·13`, while `690∤12` and `691∤12`; so `#H²_et(ℤ[1/691],ℤ_691(12))=691`, and `m=11<691` is odd.
+- At p=3 and n=2=p−1, `ζ(−1)=−1/12` has 3-adic valuation −1 and `H⁰(ℚ,ℚ_3/ℤ_3(2))` has order 3, since `2∣2`; so H² is zero, in accordance with the numerator 1 of `B₂=1/6`. Without the H⁰ term the order would have negative valuation.
+- The bound `n≤p−1` is needed. At p=5 and n=10, the numerator of `B₁₀=5/66` is divisible by 5, but `4∤10` and `v_5(10)=1`, so `v_5(#H²)=v_5(B₁₀)−v_5(10)=0` and H² is zero.
+- p must be odd. By `dyadic_specialValueEuler` of §12.3, `H²_et(ℤ[1/2],ℤ₂(2))` has order 2 (Examples below), while `B₂=1/6` has odd numerator.
+
 ### Examples
 
 At F=ℚ and p=2, `ζ_ℚ(−1)=−1/12` has valuation −2 and `w₂(ℚ)=24` has valuation 3. Thus the weight-two H² order is 2; forgetting H³ would give a negative valuation. For an odd p the same example has no p-primary H² unless p=2, with the p=3 denominator cancelled by w₂. The rank-one Rubin lattice over ℤ excludes `1/2` by a single integral functional, illustrating why a rational valuation identity does not by itself give an integral Stark element.
 
 ### Dependencies
 
-Layers 0–11; the supplied higher Fitting and exterior-annihilator algebra; finite S-unit and ray reciprocity; Artin formalism and interpolation uniqueness. The special-value statements stop at étale cohomology and the Iwasawa norm-minus class module; the K-theory interpretation of the Euler characteristics of §12.3 is given downstream by ArithmeticKTheory §7.5.
+Layers 0–11; the supplied higher Fitting and exterior-annihilator algebra; finite S-unit and ray reciprocity; Artin formalism and interpolation uniqueness. The special-value statements stop at étale cohomology and the Iwasawa norm-minus class module; the K-theory interpretation of the Euler characteristics of §12.3 is given downstream by ArithmeticKTheory §7.5. Section 12.7 also uses ProfiniteCohomology Layer 6 for restriction and corestriction.
 
 ## Downstream consumers and comparison boundaries
 
@@ -1972,6 +2019,10 @@ The common domain with AutomorphicGaloisRepresentations §§3.10–3.11, 4.11's 
 The exported locator for the rationally split Eisenstein congruence module is §9.1. SerreWeightAndLevelOptimisation §1.3 concerns the finite-flat augmented-algebra congruence module. An identification requires the specialization, augmentation and pairing data specified in §9.1.
 
 **ArithmeticKTheory** consumes §§3.1, 6.0, 7.4, 7.7–7.8, 10.4–10.5 and 12.3. Its §7.5 combines the rationality of §6.0 and the odd and dyadic Euler characteristics of §12.3 in weight 2k with its own K-theory comparison to obtain `|ζ_F(1−2k)|` as `2^{r₁}` times the ratio of the orders of `K_{4k−2}(O_F)` and `K_{4k−1}(O_F)`, for every totally real F and k≥1. **EulerSystemsAndKolyvaginSystems** can consume the finite ray-class Fitting and Rubin–Stark consequence; its broader higher-rank system theory is not needed for the finite exterior-lattice argument above. More general automorphic main conjectures can use the exact Eisenstein and weighted local extension interfaces in Layer 9, retaining their finite-weight, ordinary, level and coefficient hypotheses.
+
+**ArithmeticKTheoryPartII** uses in its §§3.5 and 8.6 the Bernoulli-numerator criterion `bernoulliNumerator_iff_H2_ne_zero` of §12.7.
+
+**InertAnticyclotomicCMMainConjecture** uses in its §4.3 Leopoldt's conjecture for the finite extensions of an imaginary quadratic field that are abelian over it, `imagQuadAbelianLeopoldt` of §4.6.
 
 ## Scope and ownership
 
