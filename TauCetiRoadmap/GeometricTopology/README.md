@@ -1528,6 +1528,151 @@ collar of Layer 1.1).
 `HomotopyGroup`, `ZerothHomotopy`, `Joined`, `ContractibleSpace`; Layer 1.1 (collars, for
 `Γ₄ = 0`), Layer 3.2 (the reference inclusion).
 
+### 3.12 Smale's disc theorem relative to the boundary
+
+Let `D` be the closed unit disc of `EuclideanSpace ℝ (Fin 2)`, so that `Diff(D, ∂D)` is
+`TauCeti.DiscDiff 2` with the weak Whitney topology of §3.1. Prove that `TauCeti.DiscDiff 2` is
+weakly contractible: it is path connected, and `π_ n (TauCeti.DiscDiff 2) 1` is trivial for every
+`n ≥ 1`. Smale's theorem in §3.4 is about diffeomorphisms equal to the identity on a
+neighbourhood of the boundary, while the elements of `TauCeti.DiscDiff 2` only fix `∂D`
+pointwise; the first target below passes from the one group to the other.
+
+- **Straightening compact families at the boundary.** Let `M` be a compact Hausdorff smooth
+  manifold with boundary, `Diff(M, ∂M) = TauCeti.RelativeDiff I M ∞ (I.boundary M)` as in §3.1,
+  and `K` a compact topological space. Prove that every continuous `F : K → Diff(M, ∂M)` is
+  homotopic, through continuous maps `K → Diff(M, ∂M)`, to a continuous `F'` for which one open
+  neighbourhood `U` of `∂M` has every `F'(k)` equal to the identity on `U`. For `K` a point this
+  follows from §1.1's uniqueness of collars as a diffeotopy relative to `∂M`, applied to a collar
+  `c` of `M` and to the collar `F(k) ∘ c`: with `Φ.final ∘ c = F(k) ∘ c` on `∂M × [0, 1/2)`, the
+  path `u ↦ Φ_u⁻¹ ∘ F(k)` ends at a diffeomorphism equal to the identity on `c(∂M × [0, 1/2))`.
+  For a general `K` the route is two homotopies written in a collar `c` of `M` (§1.1), with
+  coordinates `(x, t)` in `∂M × [0, 1)`. Evaluation being continuous and `K × ∂M` compact, there
+  is `ε₀ > 0` with `F(k)(c(∂M × [0, ε₀])) ⊆ c(∂M × [0, 1))` for every `k`; write
+  `c⁻¹ ∘ F(k) ∘ c = (a_k, b_k)` on `∂M × [0, ε₀]`. Then `a_k(x, 0) = x`, `b_k(x, 0) = 0`,
+  `b_k(x, t) > 0` for `t > 0` and `∂_t b_k(x, 0) > 0`, and `a_k` and `b_k` depend continuously
+  on `k` with all their derivatives.
+  1. *The normal coordinate.* For `0 < ε ≤ ε₀` and `η > 0` choose a smooth
+     `ρ : [0, 1) → [0, 1]`, equal to `1` on `[0, ε₁]` for some `0 < ε₁ < ε` and to `0` on
+     `[ε, 1)`, with `t·|ρ'(t)| ≤ η` for every `t`: for instance `ρ(t) = ψ(log(ε/t)/L)` for
+     `t > 0`, with `ψ` smooth and nondecreasing, `0` on `(−∞, 0]` and `1` on `[1, ∞)`,
+     `L ≥ (sup ψ')/η` and `ε₁ = ε·e^{−L}`. For `s ∈ [0, 1]` let `F_s(k)` be
+     `c ∘ (a_k, (1 − sρ(t))·b_k + sρ(t)·t) ∘ c⁻¹` on `c(∂M × [0, ε₀))` and `F(k)` elsewhere.
+     On `∂M × [0, ε]` the `t`-derivative of the second coordinate is
+     `(1 − sρ)·∂_t b_k + sρ + sρ'·(t − b_k)`, at least `min(m, 1) − Cη` when `∂_t b_k ≥ m > 0`
+     and `|t − b_k| ≤ C·t` there; its `x`-derivative `(1 − sρ)·∂_x b_k` is `O(t)`, `∂_t a_k` is
+     bounded and `∂_x a_k` is invertible for small `t`. `K` being compact, one `m` and one `C`
+     serve every `k`, so for `η` and `ε` small enough every `F_s(k)` has invertible derivative.
+     It fixes `∂M` pointwise, maps the interior of `M` into itself and equals `F(k)` outside
+     `c(∂M × [0, ε))`; so it is a covering map of each component of `M` that meets `∂M` onto
+     itself, with one sheet because the fibre over a point of `∂M` is that point alone, and it
+     is `F(k)` on the other components: it is a diffeomorphism. `F_0 = F`, and `F_1(k)` is
+     `c ∘ (a_k(x, t), t) ∘ c⁻¹` on `c(∂M × [0, ε₁])`.
+  2. *The tangential coordinate.* For `t ≤ ε₁` the map `a_k(·, t)` is a diffeomorphism of `∂M`:
+     it is an injective local diffeomorphism of a compact manifold, joined to `a_k(·, 0) = id`
+     by the maps `a_k(·, τ)`, `τ ≤ t`. Choose a smooth `χ : [0, ε₁] → [0, 1]`, equal to `1` on
+     `[0, ε₁/2]` and to `0` near `ε₁`, and let `G_s(k)` be
+     `c ∘ (a_k(x, (1 − sχ(t))·t), t) ∘ c⁻¹` on `c(∂M × [0, ε₁])` and `F_1(k)` elsewhere. Each
+     `G_s(k)` carries every level `c(∂M × {t})`, `t ≤ ε₁`, onto itself by a diffeomorphism and
+     has invertible derivative, so it is a diffeomorphism of `M` fixing `∂M` pointwise;
+     `G_0 = F_1`, and `G_1(k)` is the identity on `U = c(∂M × [0, ε₁/2))`.
+
+  Both homotopies are continuous in `(k, s)` for the weak Whitney topology, being given in the
+  collar by smooth expressions in `a_k`, `b_k` and fixed functions, and `F' = G_1`. At a `k` for
+  which `F(k)` is the identity on a neighbourhood of `∂M`, every `F_s(k)` and `G_s(k)` is the
+  identity on a neighbourhood of `∂M`.
+- **The disc.** Let `K` be a point or a sphere `Sⁿ`, `n ≥ 1`, and `F : K → TauCeti.DiscDiff 2`
+  continuous.
+  1. By the straightening, `∂D` being compact, `F` is homotopic to an `F'` with every `F'(k)`
+     equal to the identity on `{1 − δ ≤ |z| ≤ 1}` for one `0 < δ < 1`.
+  2. Choose an increasing diffeomorphism `ℓ` of `[0, 1]`, linear near `0`, equal to the identity
+     near `1` and with `ℓ(1 − δ) = 1/3`; put `ℓ_u = (1 − u)·id + u·ℓ` and
+     `λ_u(z) = (ℓ_u(|z|)/|z|)·z`, `λ_u(0) = 0`, for `u ∈ [0, 1]`. Each `λ_u` is a diffeomorphism
+     of `D` fixing `∂D` pointwise, smooth in `(u, z)`, so `u ↦ λ_u` is a path in
+     `TauCeti.DiscDiff 2` (§3.2), and by the continuity of the group operations (§3.1)
+     `(k, u) ↦ λ_u ∘ F'(k) ∘ λ_u⁻¹` is a homotopy from `F'` to an `F''` with every `F''(k)` equal
+     to the identity on `{1/3 ≤ |z| ≤ 1}`.
+  3. The square `Q = [−1/2, 1/2]²` lies in the interior of `D`, its corners having norm
+     `√2/2 < 1`, and every point of `∂Q` has norm at least `1/2`. Each `F''(k)` carries the open
+     disc `{|z| < 1/3}`, which lies in the interior of `Q`, onto itself and is the identity
+     elsewhere, so it restricts to a diffeomorphism of `Q` equal to the identity on a
+     neighbourhood of `∂Q`. Read on `[0, 1]²` through the translation `y ↦ y − (1/2, 1/2)`, these
+     restrictions form a continuous family in §3.4's space of diffeomorphisms of `[0, 1]²` equal
+     to the identity on a neighbourhood of the boundary.
+  4. Smale's contraction of that space (§3.4), followed by extension by the identity outside `Q`,
+     is a homotopy in `TauCeti.DiscDiff 2` from `F''` to the constant family at the identity; the
+     extension is continuous because two extended maps differ only on `Q`.
+
+  For `K` a point this joins every element to the identity. For `K = Sⁿ` every map is freely
+  null-homotopic, which in a path-connected space makes its class in `π_ n` trivial.
+
+*Needs:* §1.1, §3.1, §3.2, §3.4; Tau Ceti `TauCeti.DiscDiff`, `TauCeti.RelativeDiff`,
+`TauCeti.Diffeotopy.toPath`, `Diffeomorph.isTopologicalGroup`, `Diffeomorph.ofSmoothFamily`;
+Mathlib `HomotopyGroup`, `PathConnectedSpace`, `ContinuousMap.Homotopic`.
+
+**Checks.**
+- *Fixing the boundary is weaker than fixing a collar.* Let `φ : [0, 1] → [0, ∞)` be smooth, zero
+  on `[0, 1/2]`, equal to `exp(−1/(1 − r)²)` on `[3/4, 1)` and with `φ(1) = 0`. Then
+  `f(r e^{iθ}) = r e^{i(θ + φ(r))}` lies in `TauCeti.DiscDiff 2` and is the identity on no
+  neighbourhood of `∂D`, since `0 < φ(r) ≤ e^{−16} < 2π` for `3/4 ≤ r < 1`; so it is not in the
+  collar-fixing group `Diffeomorph.nhdsFixingSubgroup` of `∂D`, to which §3.4's form of Smale's
+  theorem applies. Replacing `φ` by `sφ`, `s ∈ [0, 1]`, joins it to the identity in
+  `TauCeti.DiscDiff 2`, as the theorem requires.
+- *Annulus.* For the closed annulus `A = S¹ × [0, 1]` the group `Diff(A, ∂A)` is not path
+  connected: its path components form `Mod(A) ≅ ℤ`, generated by the twist about the core
+  (§1.7.2). The straightening holds for every compact `M`; the contraction on a square is what is
+  special to the disc.
+- *Dimension four.* By Watanabe's theorem (`TauCeti.WatanabeTheorem`, §3.4)
+  `π₁(TauCeti.DiscDiff 4)` has an element of infinite order, so the four-dimensional analogue is
+  false; the three-dimensional analogue is the disc form of the Smale conjecture (§3.4).
+- *The cutoff must be flat.* In the straightening, a cutoff `ρ` equal to `1` on `[0, ε/2]` and
+  to `0` on `[ε, 1)` has `t·|ρ'(t)| > 1` somewhere, the integral of `1/t` over `[ε/2, ε]` being
+  `log 2 < 1`; for `b_k(x, t) = t/20` and `s = 1` the second coordinate
+  `(1 − ρ(t))·t/20 + ρ(t)·t` is then `ε/2` at `t = ε/2` and `ε/20` at `t = ε`, so it is not
+  increasing in `t` and the map is not a diffeomorphism.
+
+### 3.13 Diffeomorphisms preserving a closed set
+
+Let `M` be a compact Hausdorff smooth manifold whose model vector space is locally compact, as in
+§3.1, `s ⊆ M` a set and `P ⊆ M` a closed set. Define `Diff(M, P; s)` as the subgroup of
+`TauCeti.Diff I M ∞` of the diffeomorphisms that fix `s` pointwise and carry `P` onto itself,
+`Diffeomorph.fixingSubgroup s ⊓ MulAction.stabilizer (M ≃ₘ^∞⟮I, I⟯ M) P` for the action on
+subsets induced by `Diffeomorph.applyMulAction`, and read it as a subgroup of
+`TauCeti.RelativeDiff I M ∞ s` (`Subgroup.subgroupOf`). Prove:
+
+- **Closedness.** `Diff(M, P; s)` is closed in `TauCeti.Diff I M ∞`, hence a closed subgroup of
+  `TauCeti.RelativeDiff I M ∞ s` and a topological group with the subspace topology. Route: it is
+  the intersection of the closed fixing subgroup (`Diffeomorph.isClosed_fixingSubgroup`) with the
+  sets `{f | f(p) ∈ P}` and `{f | f⁻¹(p) ∈ P}` for `p ∈ P`, which are closed by the continuity of
+  evaluation at `p` (`Diffeomorph.continuous_eval_const`) and of inversion
+  (`Diffeomorph.continuous_symm`), `P` being closed. For finite `P` the sets `{f | f(p) ∈ P}`
+  suffice, an injective self-map of a finite set being onto.
+- **The permutation of a finite set.** For finite `P`, restriction to `P` is a homomorphism
+  `Diff(M, P; s) → Equiv.Perm P` whose kernel is the group of diffeomorphisms fixing `s ∪ P`
+  pointwise (`Diffeomorph.fixingSubgroup_union`). It is locally constant, since `P` is discrete
+  and evaluation at each point of `P` is continuous, so it is constant on path components.
+- **Marked discs.** For the closed unit disc `D` of `EuclideanSpace ℝ (Fin 2)`, `s = ∂D` and a
+  finite set `P` of interior points, `Diff(D, P; ∂D)` is the closed subgroup of
+  `TauCeti.DiscDiff 2` of the diffeomorphisms that fix `∂D` pointwise and preserve `P` setwise.
+
+*Needs:* §3.1; Tau Ceti `TauCeti.Diff`, `TauCeti.RelativeDiff`, `TauCeti.DiscDiff`,
+`Diffeomorph.fixingSubgroup`, `Diffeomorph.isClosed_fixingSubgroup`,
+`Diffeomorph.fixingSubgroup_union`, `Diffeomorph.applyMulAction`,
+`Diffeomorph.continuous_eval_const`, `Diffeomorph.continuous_symm`; Mathlib
+`MulAction.stabilizer`, `Subgroup.subgroupOf`, `Equiv.Perm`.
+
+**Checks.**
+- *Degenerate sets.* For `P = ∅`, `Diff(M, ∅; s)` is `TauCeti.RelativeDiff I M ∞ s`; for `P = {p}`
+  it is the group fixing `s ∪ {p}` pointwise, and the permutation homomorphism is trivial.
+- *Setwise, not pointwise.* On `Circle` with `s = ∅` and `P = {1, −1}`, the rotation by `π`
+  (`TauCeti.circleRotationHom`) lies in `Diff(S¹, P; ∅)` and exchanges the two points, so the
+  permutation homomorphism is onto `Equiv.Perm P` and its kernel, the pointwise fixer of `P`, is a
+  proper subgroup.
+- *Closedness of `P` is needed.* On `Circle` with `s = ∅`, let `P` be the set of roots of unity.
+  The rotations by `e^{2πiq}`, `q ∈ ℚ`, carry `P` onto itself, and as `q` tends to an irrational
+  `α` they converge in `Diff(S¹)` (the rotations form a smooth family,
+  `Diffeomorph.ofSmoothFamily`) to the rotation by `e^{2πiα}`, which sends `1` to
+  `e^{2πiα} ∉ P`: the stabilizer of the dense, non-closed set `P` is not closed.
+
 ### Examples
 
 `Diff(S¹) ≃ O(2)`; the rotation path and its non-smooth reparametrization; the extension of
@@ -10327,6 +10472,10 @@ Kirby–Siebenmann obstruction theory is GeometricTopology, Part II's and is no 
   not restate.
 - **GeometricTopology, Part II** consumes the foundational layers needed by each of its
   developments and owns the developments listed under *Scope and ownership*.
+- **InverseGaloisAndArithmeticFundamentalGroupsPartII** consumes Layer 3.12's weak
+  contractibility of `TauCeti.DiscDiff 2` in its §2.1, and Layer 3.13's closed subgroup
+  `Diff(D, P; ∂D)` of the diffeomorphisms of the disc preserving a finite set of interior points
+  in its §§2.1 and 2.5.
 
 ## Scope and ownership
 
@@ -10363,8 +10512,11 @@ This roadmap owns the following, by layer.
   the Smale conjecture.
   It also owns the relative groups `Diff(M, ∂M)` with their topology, the orientation-preserving
   subgroup and the degree (Layers 3.1 and 3.2), the comparison of the pinned orientation-free form
-  of Cerf's theorem with `π₀(Diff⁺(S³)) = 0` (Layer 3.4), and the statements of Cerf's theorem and
-  Watanabe's theorem on their pinned carriers.
+  of Cerf's theorem with `π₀(Diff⁺(S³)) = 0` (Layer 3.4), the statements of Cerf's theorem and
+  Watanabe's theorem on their pinned carriers, Smale's disc theorem relative to the boundary, the
+  weak contractibility of `TauCeti.DiscDiff 2`, with the straightening of compact families near the
+  boundary (Layer 3.12), and the closed subgroups `Diff(M, P; s)` of diffeomorphisms fixing a set
+  pointwise and preserving a closed set, with the permutation of a finite set (Layer 3.13).
 - **Layer 4.** Knot and link theory in a general manifold and in `S³`: the geometric
   presentation and its combinatorial presentations (diagrams, braid closures, polygons), the
   equivalence relations of each and the Reidemeister, Alexander and Markov theorems comparing

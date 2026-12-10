@@ -63,8 +63,9 @@ G1 states the axiomatic theories on the pointed CW substrate of AlgebraicTopolog
 of any spectral model. G2 equips Tau Ceti's symmetric spectra with the stable model structure,
 compares them with spaces and sequential spectra, constructs the represented theories, the
 Eilenberg–Mac Lane spectra, the multiplicative infinite-loop machine, the general classifying
-spaces and the mapping-path replacements, and closes with the quasicategorical and monoidal
-foundations of G2.11 that G5.7 and the downstream equivariant roadmaps instantiate. G3 proves
+spaces and the mapping-path replacements, the quasicategorical and monoidal foundations of G2.11
+that G5.7 and the downstream equivariant roadmaps instantiate, and closes with the properness of
+the Kan–Quillen model in G2.12. G3 proves
 Brown representability and the infinite comparisons, using G1 for the axioms and G2 for the
 spectra. G4 proves the generalized Leray–Hirsch and Thom theorems from G1 and G3, with the
 quaternionic adapters of G4.0 built first. G5 constructs duality, Thom spectra, the canonical
@@ -1925,6 +1926,75 @@ EllipticCohomology E2's finite-action towers.
 - For C the finite spectra and D the finite spectra with torsion homotopy, the mapping formula gives `π₀ End_(C/D)(S) = colim(ℤ →2 ℤ →3 ℤ → ⋯) = ℚ`, not ℤ.
 - Left modules over the unit algebra S in Sp∞, the fibre of LM-algebras over S, are all of Sp∞.
 
+### 2.12 Properness of the Kan–Quillen model (G2.12)
+
+The Kan–Quillen model structure of §G2.1, `kanQuillen_modelCategory`, with the monomorphisms as
+cofibrations, the Kan fibrations as fibrations and the maps whose realization is a weak homotopy
+equivalence as weak equivalences, is left proper and right proper, in every universe.
+
+**API.**
+
+- Left properness: for a monomorphism i : A → B and a weak equivalence f : A → A′ of simplicial
+  sets, the map B → B ⊔_A A′ to the pushout is a weak equivalence.
+- Right properness: for a Kan fibration p : E → B and a weak equivalence g : B′ → B, the map
+  B′ ×_B E → E from the pullback is a weak equivalence.
+
+Left properness: realization is a left adjoint (`sSetTopAdj`), so it carries the pushout to a
+pushout in `TopCat`; |i| is the inclusion of a subcomplex of AlgebraicTopology §4.7's realization
+CW structure, hence a closed cofibration, and |f|, a weak homotopy equivalence of CW complexes, is
+a homotopy equivalence (Tau Ceti `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`).
+AlgebraicTopology §4.5's gluing comparison, applied to the map of attachment diagrams from
+|A| ← |A| → |B| to |A′| ← |A| → |B| that is |f| on the first term and the identity on the other
+two, shows that |B| → |B ⊔_A A′| is a homotopy equivalence.
+
+Right properness: for a Kan fibration q : E → B and a subcomplex A of B write E_A for the preimage
+q⁻¹(A), a Kan fibration over A, and E_v for the fibre over a vertex v. First let B = Δ[n] and let v
+be the vertex 0 or the vertex n. The monotone map [n]×[1] → [n] that is the identity on one end and
+constant at v on the other gives a homotopy h : Δ[n]×Δ[1] → Δ[n], constant on {v}×Δ[1]. Lift
+h∘(q×id) along q, starting from the identity of E on the end where h is the identity and extending
+the constant homotopy on E_v×Δ[1] (Tau Ceti `SSet.exists_lift_cylinder_ι₀_of_mono` for v = n and
+`SSet.exists_lift_cylinder_ι₁_of_mono` for v = 0). The other end of the lift is a retraction r : E →
+E_v, and the lift is a simplicial homotopy between the identity of E and r followed by the
+inclusion; its realization is a homotopy (Tau Ceti `SSet.Homotopy.toTop`), so E_v → E is a weak
+equivalence. For any vertex j of Δ[n] let D be the face spanned by the vertices 0, …, j, of which j
+is the last vertex: E_j → E_D, E_0 → E_D and E_0 → E are weak equivalences by the case just treated,
+hence so are E_D → E and E_j → E, by two out of three. Next let X be a union of m ≥ 1 faces of Δ[n],
+of any dimensions, that all contain one vertex k. Then E_k → E_X is a weak equivalence, by induction
+on m: the case m = 1 is the preceding one over the face; for m > 1 write X = X₁ ∪ σ with σ one of
+the faces and X₁ the union of the others; X₁ ∩ σ is a union of at most m−1 faces containing k, so
+E_k → E_(X₁∩σ), E_k → E_(X₁) and E_k → E_σ are weak equivalences, the monomorphism E_(X₁∩σ) → E_σ is
+a trivial cofibration, and so is its pushout E_(X₁) → E_X. The horn Λ[n,k] is the union of the faces
+opposite the vertices other than k, which all contain k; so E_k → E_Λ[n,k] is a weak equivalence,
+and with E_k → E so is E_Λ[n,k] → E. Now let M be the class of monomorphisms i : A → B such that,
+for every Kan fibration E → B, the base change A×_B E → E is a weak equivalence. It contains the
+horn inclusions. It is closed under coproducts, pushouts, transfinite compositions and retracts:
+base change along E → B preserves colimits and monomorphisms of simplicial sets, a base change of a
+Kan fibration is a Kan fibration, and the trivial cofibrations of §G2.1 are closed under these four
+operations. A trivial cofibration lifts against every Kan fibration, so it is a retract of a
+transfinite composition of pushouts of coproducts of horn inclusions (Mathlib
+`SSet.anodyneExtensions_eq_retracts_transfiniteCompositions`) and lies in M. Finally factor the weak
+equivalence g : B′ → B as a trivial cofibration j : B′ → C followed by a trivial fibration t : C →
+B. For a Kan fibration p : E → B the base change C×_B E → E of t is a trivial fibration, C×_B E → C
+is a Kan fibration, and B′×_B E → C×_B E, the base change of j along it, is a weak equivalence; the
+composite is the map B′×_B E → E.
+
+*Needs:* §G2.1; AlgebraicTopology §§4.5 and 4.7; Mathlib `sSetTopAdj` and
+`SSet.anodyneExtensions_eq_retracts_transfiniteCompositions`; Tau Ceti
+`ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`, `SSet.exists_lift_cylinder_ι₀_of_mono`,
+`SSet.exists_lift_cylinder_ι₁_of_mono` and `SSet.Homotopy.toTop`.
+
+**Checks.**
+
+- Right properness needs the fibration: the inclusion of the vertex 1 into Δ[1] is not a Kan
+  fibration, since the edge from 0 to 1 has no lift through the horn at 1, and its pullback along
+  the weak equivalence Δ[0] → Δ[1] at the vertex 0 is empty, not weakly equivalent to Δ[0].
+- Left properness needs the monomorphism: let C = Δ[1]/∂Δ[1], the circle with one vertex and one
+  nondegenerate edge e. The pushout of the weak equivalence Δ[1] → Δ[0] along e : Δ[1] → C, which
+  is not injective on vertices, is Δ[0], and C → Δ[0] is not a weak equivalence.
+- Along the monomorphism Δ[1] → Δ[2] onto the edge from 0 to 1, the pushout of Δ[1] → Δ[0] is Δ[2]
+  with that edge collapsed, whose realization is a disc, so Δ[2] → Δ[2] ⊔_(Δ[1]) Δ[0] is a weak
+  equivalence, as left properness requires.
+
 ### Examples
 
 - The sphere spectrum, HA, F₁S¹ and the map λ : F₁S¹ → F₀S⁰ distinguish naive and derived homotopy.
@@ -1933,7 +2003,7 @@ EllipticCohomology E2's finite-action towers.
 
 ### Dependencies
 
-G2.1 uses Tau Ceti's pointed simplicial sets, Mathlib's generating classes of simplicial sets, AlgebraicTopology Stages 4.7, 4.8, 4.9, 4.10 and 8.2 and CharacteristicClasses C1.2. G2.2 uses Tau Ceti's symmetric spectra. G2.3 and G2.4 use G2.1–2.2. G2.5 uses G2.1–2.4, AlgebraicTopology Stages 2–5 (with 4.4 and 4.8), Tau Ceti's relative homotopy sets of based pairs and Mathlib's CW subcomplexes. G2.6 uses G2.3–2.5. G2.7 uses Tau Ceti's path fibration and AlgebraicTopology Stages 4.5, 5.5, 8.8c and 8.11b. G2.8 uses G2.1–2.4. G2.9 uses CharacteristicClasses C1.1b, AlgebraicTopology Stage 4.5 and Stage 4.8 and RepresentationTheory LieGroups Layer 2; the low-rank homotopy of GL_k(ℝ) that uses G4.0a is G4.6. G2.10 uses G2.1, Tau Ceti's path theory and AlgebraicTopology Stage 5.5. G2.11 uses G2.1–2.5 and G2.9 and precedes G5.7.
+G2.1 uses Tau Ceti's pointed simplicial sets, Mathlib's generating classes of simplicial sets, AlgebraicTopology Stages 4.7, 4.8, 4.9, 4.10 and 8.2 and CharacteristicClasses C1.2. G2.2 uses Tau Ceti's symmetric spectra. G2.3 and G2.4 use G2.1–2.2. G2.5 uses G2.1–2.4, AlgebraicTopology Stages 2–5 (with 4.4 and 4.8), Tau Ceti's relative homotopy sets of based pairs and Mathlib's CW subcomplexes. G2.6 uses G2.3–2.5. G2.7 uses Tau Ceti's path fibration and AlgebraicTopology Stages 4.5, 5.5, 8.8c and 8.11b. G2.8 uses G2.1–2.4. G2.9 uses CharacteristicClasses C1.1b, AlgebraicTopology Stage 4.5 and Stage 4.8 and RepresentationTheory LieGroups Layer 2; the low-rank homotopy of GL_k(ℝ) that uses G4.0a is G4.6. G2.10 uses G2.1, Tau Ceti's path theory and AlgebraicTopology Stage 5.5. G2.11 uses G2.1–2.5 and G2.9 and precedes G5.7. G2.12 uses G2.1 and AlgebraicTopology Stages 4.5 and 4.7.
 
 ## Layer 3: Brown representation, arbitrary CW and infinite comparisons
 
@@ -4588,6 +4658,67 @@ formed within one common filtration level. These maps and paths use the full coh
 - For compact U the whole of U is a cofinal invariant compact subset, so `C_c,R(U) ≃ F_R(R∧Σ∞U₊, R) = D_R(U)`; for U = ℝ with ℓ = 0, the supports [−n,n] give `C_c,R(ℝ) ≃ F_R(R∧Σ∞S¹, R) = Σ^(−1)R`, agreeing with `Σ^(−1)P_R(ℝ) ≃ Σ^(−1)R` from compactSupportModuleDuality with d = 1.
 - For a split triangle, connecting map zero, the constant path gives `B ≃ A ⊕ C`; for A = 0 the section space is contractible, the single section being the inverse of B ≃ C.
 
+### 5.8 Finite p-local spectra and p-local duality (G5.8)
+
+Fix a prime p. A spectrum E is p-local when the unit E → E_(p) of §G3.9's prime localization
+`E_(p) = E∧S_(p)` is an equivalence, equivalently, as π_n E_(p) = π_n E⊗ℤ_(p), when every integer
+prime to p acts invertibly on π_*E. Let Sp_(p) be the full subcategory of §G2.4's stable homotopy
+category on the p-local spectra. It contains S_(p) and is closed under arbitrary wedges, under
+`∧ᴸ` with any spectrum (the localization being smashing) and under `Fᴿ(V,−)` for any V, and
+(Sp_(p), ∧ᴸ, S_(p)) is closed symmetric monoidal with internal hom Fᴿ. A finite p-local spectrum
+is a spectrum P_(p) for a finite cell spectrum P (§G5.1), or a retract of one. For p-local V put
+`D_(p)V = Fᴿ(V,S_(p))`.
+
+**API.**
+
+- For a p-local spectrum V the following are equivalent: V is a finite p-local spectrum; V is
+  compact in Sp_(p), maps out of V commuting with arbitrary wedges of p-local spectra; V is
+  dualizable in (Sp_(p), ∧ᴸ, S_(p)).
+- Every p-local spectrum X is a filtered homotopy colimit of finite p-local spectra: if X is the
+  filtered homotopy colimit of finite cell spectra P_α (§G2.4), then X ≃ hocolim_α (P_α)_(p).
+- For V finite p-local and X p-local the natural map `D_(p)V ∧ᴸ X → Fᴿ(V,X)` is an equivalence,
+  and V → D_(p)D_(p)V is an equivalence; for V = P_(p), `D_(p)V ≃ (DP)_(p)`.
+- Every compact object of Sp_(p) is a retract of P_(p) for some finite cell spectrum P.
+
+For p-local X the unit P → P_(p) induces `Fᴿ(P_(p),X) ≃ Fᴿ(P,X)` by §G3.9's universal property, and
+X ≃ S_(p)∧ᴸX; with §G5.1's `DP∧ᴸX ≃ Fᴿ(P,X)` this gives the duality for V = P_(p), with
+`D_(p)(P_(p)) ≃ Fᴿ(P,S_(p)) ≃ (DP)_(p)` and biduality from that of P; retracts follow by naturality.
+So finite p-local spectra are dualizable. A dualizable V is compact:
+`[V,⋁X_i] = [S_(p),D_(p)V∧ᴸ⋁X_i] = ⊕[S_(p),D_(p)V∧ᴸX_i]`, S_(p) being compact in Sp_(p) since
+[S_(p),X] = π₀X for p-local X. The presentation holds because the localization is smashing and
+smashing commutes with homotopy colimits. For the last item, which closes the equivalences of the
+first, let V be compact in Sp_(p); its integer shifts are compact too. For p-local Y_i the map
+`⋁Fᴿ(V,Y_i) → Fᴿ(V,⋁Y_i)` induces on π_n, S being compact, the map `⊕[ΣⁿV,Y_i] → [ΣⁿV,⋁Y_i]`, an
+isomorphism because ΣⁿV is compact in Sp_(p); so it is an equivalence (§G2.4). Hence the spectra Z
+for which the natural map `D_(p)V∧ᴸZ_(p) → Fᴿ(V,Z_(p))` is an equivalence form a class closed under
+integer shifts, cofibres and arbitrary wedges, both sides being exact in Z and carrying wedges to
+wedges, and the class contains S, for which the map is the unit equivalence
+`D_(p)V∧ᴸS_(p) ≃ D_(p)V`. By §G2.4 every spectrum X is equivalent to the telescope of a sequence 0 =
+X₀ → X₁ → ⋯ in which each X_(n+1) is the cofibre of a map from a wedge of integer shifts of S to
+X_n: this is the cell approximation, which maps a wedge of shifted spheres onto `π_*X` and then kills
+the kernel on `π_*` stage by stage, the telescope mapping to X by an isomorphism on π_* because S is
+compact. A telescope is the cofibre of 1−shift on the wedge of its terms (§G3.4). So the class
+contains every spectrum, and `D_(p)V∧ᴸY → Fᴿ(V,Y)` is an equivalence for every p-local Y, naturally
+in Y. Write `V ≃ hocolim_α (P_α)_(p)` as in the second item, with structure maps `j_α : (P_α)_(p) → V`.
+Then `[V,V] = π₀(D_(p)V∧ᴸV) = π₀ hocolim_α(D_(p)V∧ᴸ(P_α)_(p)) = colim_α [V,(P_α)_(p)]`, the smash
+product commuting with homotopy colimits and maps out of S with filtered ones (§G3.7), and the
+colimit maps to [V,V] by composition with the j_α. So the identity of V is j_α∘s for some α and some
+`s : V → (P_α)_(p)`, and V is a retract of `(P_α)_(p)`.
+
+*Needs:* §§G2.4, G3.4, G3.7, G3.9 and G5.1.
+
+**Checks.**
+
+- V = S_(p): `D_(p)V ≃ S_(p)` and `Fᴿ(S_(p),X) ≃ X` for p-local X. S_(p) is compact in Sp_(p),
+  although it is not a finite spectrum, its H₀ being ℤ_(p), so it is not compact among all
+  spectra.
+- The target must be p-local: for V = S_(p) and X = Hℤ, `π₀Fᴿ(S_(p),Hℤ) = Hom(ℤ_(p),ℤ) = 0`,
+  whereas `π₀(D_(p)V∧ᴸHℤ) = π₀(Hℤ_(p)) = ℤ_(p)`.
+- S/p, the cofiber of p on S, is p-local, its homotopy groups being killed by p², and finite
+  p-local, with `D_(p)(S/p) ≃ Σ⁻¹S/p`.
+- The wedge ⋁_(j≥0) S_(p) is p-local but not compact in Sp_(p): its identity has a nonzero
+  component into every summand, so it does not factor through a finite subwedge.
+
 ### Examples
 
 - `D(Sⁿ₊) ≃ S ∨ S⁻ⁿ`, MU with `π₀MU = ℤ`, KU and KO with their Bott periodicities.
@@ -4596,7 +4727,7 @@ formed within one common filtration level. These maps and paths use the full coh
 
 ### Dependencies
 
-G5.0 uses G2.9, G3.10, G4.0a, G4.5, G4.6, TopologicalKTheory T1.6, T7.0 and T7.1, CharacteristicClasses C1.1b, SpinGeometry G4.1, AlgebraicTopology Stage 4.5 and GeometricTopology Layer 11.3. G5.1–5.3 use G2–G4; G5.2 also uses Tau Ceti's tubular neighbourhoods and GeometricTopology Layer 1.5's uniqueness of tubes. G5.4 uses G2.5, G2.8 and TopologicalKTheory T7.1. G5.5 uses G4.3–4.5, HilbertModules H2 and H4–H6, CStarAlgebras C5, SpinGeometry G1.3 and OperatorTheory SelfAdjointSpectralTheory Parts C–D. G5.6 uses G2.5, G2.7 and AlgebraicTopology Stages 4.10, 5.5 and 8.8d. G5.7 uses G2.1, G2.11, G3.6, G3.8, G4.3, G5.1–5.5, CharacteristicClasses C1.2, C1.5, C2.4 and C2.5, AlgebraicTopology Stages 5.5, 6.4 and 8.2, GeometricTopology Layers 1.1 and 11.3, Tau Ceti's Riemannian metrics and tubular neighbourhoods, SmoothBundlesConnections B1.4, TopologicalKTheory T1.5, ComplexKahlerGeometry K7.1 and RepresentationTheory CompactGroups Layer 0.
+G5.0 uses G2.9, G3.10, G4.0a, G4.5, G4.6, TopologicalKTheory T1.6, T7.0 and T7.1, CharacteristicClasses C1.1b, SpinGeometry G4.1, AlgebraicTopology Stage 4.5 and GeometricTopology Layer 11.3. G5.1–5.3 use G2–G4; G5.2 also uses Tau Ceti's tubular neighbourhoods and GeometricTopology Layer 1.5's uniqueness of tubes. G5.4 uses G2.5, G2.8 and TopologicalKTheory T7.1. G5.5 uses G4.3–4.5, HilbertModules H2 and H4–H6, CStarAlgebras C5, SpinGeometry G1.3 and OperatorTheory SelfAdjointSpectralTheory Parts C–D. G5.6 uses G2.5, G2.7 and AlgebraicTopology Stages 4.10, 5.5 and 8.8d. G5.7 uses G2.1, G2.11, G3.6, G3.8, G4.3, G5.1–5.5, CharacteristicClasses C1.2, C1.5, C2.4 and C2.5, AlgebraicTopology Stages 5.5, 6.4 and 8.2, GeometricTopology Layers 1.1 and 11.3, Tau Ceti's Riemannian metrics and tubular neighbourhoods, SmoothBundlesConnections B1.4, TopologicalKTheory T1.5, ComplexKahlerGeometry K7.1 and RepresentationTheory CompactGroups Layer 0. G5.8 uses G2.4, G3.4, G3.7, G3.9 and G5.1.
 
 ## Downstream consumers
 
@@ -4628,6 +4759,10 @@ G5.0 uses G2.9, G3.10, G4.0a, G4.5, G4.6, TopologicalKTheory T1.6, T7.0 and T7.1
   graded Hilbert modules, the Cl₂ matrix model and the swapped period reduction Cl₁⊗̂Cl₁→Cl₂.
 - GeneralAlgebraicKTheory and StableHomotopyKTheory consume G2.3–2.7: the stable model
   structures, the derived symmetric monoidal category and the sequential comparison.
+- EtaleHomotopyTypes consumes G2.12's left and right properness of the Kan–Quillen model in its
+  §§0.2, 0.3 and 6.2.
+- ChromaticHomotopyTheory consumes G5.8's finite p-local spectra, their compactness and
+  p-local Spanier–Whitehead duality in its Layer 0.
 
 ## Scope and ownership
 
@@ -4923,6 +5058,8 @@ versions. The G2.1, G2.2, G2.10 and G4.0 carriers below are Tau Ceti's.
   representability `ordinaryEMRepresentability`, its universal class and its relative
   representability for CW pairs; Stage 8.11b's ordinary Eilenberg–Mac Lane loop comparison on the
   native fixed-interval loops and its ordinary cohomology suspension.
+- Stage 4.5's homotopy-pushout gluing comparison along closed cofibrations, for G2.12's left
+  properness.
 
 ### From TauCetiRoadmap.TopologicalKTheory
 
