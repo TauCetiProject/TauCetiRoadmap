@@ -13,7 +13,7 @@ Numerical admissibility alone does not give higher-rank exhaustiveness.
 Section 3.3 adds the explicit finite order bound for ranks one through twelve,
 finite raw fibres of each fusion key, conditional total finiteness under an
 independently supplied fusion bound, and finite-list bookkeeping for specified
-complete branches. Section3.3.5 gives the fixed-field proper S-unit
+complete branches. Section 3.3.5 gives the fixed-field proper S-unit
 reduction for a numerical fusion bound, with its independent arithmetic
 providers and effective-enumeration requirements.
 
@@ -375,7 +375,7 @@ Appendix G §§2–11 (Rank 3–Rank 12).
 ### 3.3 Effective order bounds and conditional full numerical coverage
 
 Fix 1≤r≤12. FullAdmissible means exactly the numerical conditions of
-§§1.1–1.2, with all twelve lifts and the original source quantifiers.
+§§1.2, 2.1, with all twelve lifts and the original source quantifiers.
 RawEquivalent is simultaneous permutation fixing the distinguished unit.
 Neither categorical realization, positive dimensions, ExceptionalFree,
 Galois equivalence nor a change of lift is added to this predicate.
@@ -413,12 +413,12 @@ For odd p that subgroup has size p^(e−1)(p−1)/2; for 2^e its size is
 No other odd prime can occur because p−1≤24. These bounds imply n|C,
 including n=1,2,4. Define the explicit finite set
 ```text
-K = {2^a 3^b 5^c ∏_{p∈{7,11,13,17,19,23}} p^(ε_p)
+K_ord = {2^a 3^b 5^c ∏_{p∈{7,11,13,17,19,23}} p^(ε_p)
      | 0≤a≤6, 0≤b≤3, 0≤c≤2, ε_p∈{0,1}}.
 ```
 Unique prime factorization gives exactly 5376 elements, all positive.
-Every FullAdmissible input has raw order N∈K and every n_α∈K, since
-N|n_α. The finite twelve-level family consists of tuples in K^12 satisfying
+Every FullAdmissible input has raw order N∈K_ord and every n_α∈K_ord, since
+N|n_α. The finite twelve-level family consists of tuples in K_ord^12 satisfying
 N|n_α|12N for each α. Levels 5,7,14 are retained. This is an effective
 uniform bound, not an assertion that every divisor occurs or that the
 Appendix G search uses this cutoff.
@@ -477,7 +477,7 @@ model identifications of §3.3.2 are independent of the level bound.
 
 #### 3.3.2 Complete model and compatible-basis hypotheses
 
-For each n∈K specify a finite family of exact unitary irreducible models
+For each n∈K_ord specify a finite family of exact unitary irreducible models
 of SL₂(ℤ/n), in symmetric s/diagonal t bases, together with the theorem
 that every constituent of each considered rank-r lift is equivalent to a
 member. Multiplicity tuples have dimension-weighted sum r and are finite.
@@ -499,14 +499,14 @@ reconstructed parameter. No arbitrary unitary basis change is a raw equivalence.
 *Needs:* §2.1's conditional symmetric-sum lemma and exact selected-model
 identifications when applicable; finite-dimensional unitary equivalence,
 exact unit coordinate and raw normalization. A theorem identifying complete
-models for every n∈K is a separate premise, not supplied by the restricted
+models for every n∈K_ord is a separate premise, not supplied by the restricted
 Weil construction or by conductor finiteness.
 
 #### 3.3.3 Finite raw fibres of bounded fusion keys
 
 Fix rank 1≤r≤12 and an integer H≥0. Assume independently that every
 FullAdmissible rank-r input satisfies N_ij^k≤H. Its fusion key belongs to
-the finite set {0,…,H}^{(Fin r)^3}. Bounds from §2.2 require its positive
+the finite set `{0,…,H}^{(Fin r)^3}`. Bounds from §2.2 require its positive
 integral hypotheses and do not give this H for negative numerical dimensions.
 
 For each fixed key, the spectral conditions of §1.2 and the Verlinde identity
@@ -529,10 +529,14 @@ at most (H+1)^(r³) r^r C^(r−1) such inputs in total. These are finiteness
 and cardinality targets, not a computation of the surviving list. Rank one
 is included; rank zero is outside the distinguished-unit input domain.
 
-The independent missing input here is a uniform fusion bound H. A compatible
+A uniform fusion bound H is supplied by the §3.3.5 reduction after its
+owned arithmetic adapters and the SubspaceTheorem §8.2 supplier are proved. A compatible
 basis parameter space in §3.3.2 may be continuous, but its FullAdmissible raw
 image for a fixed key is finite. No complete-model classification is needed
-for this finite-fibre argument.
+for this finite-fibre argument. The native
+`finite_s_matrices_of_fusion_key` states the S-matrix part under only
+SpectralConditions and an exact integer key; only the twist count and
+§3.3.4 finite-list equivalence need the full predicate.
 
 *Needs:* §1.2's nonzero dimensions, symmetry and normalized orthogonality;
 Verlinde, simultaneous eigenvalue tuples and the reconstruction above;
@@ -566,8 +570,10 @@ Given the fusion bound H, §3.3.3 supplies one finite parameter space of all
 FullAdmissible raw inputs, the identity reconstruction and Z=X; coverage and
 raw-fibre reduction then hold. This proves abstract finiteness, not a specified
 published table or an effective reconstruction of every member. For 3≤r≤12
-the remaining input for this abstract route is H; comparison with an explicit
-list remains a separate classification obligation.
+the remaining implementation obligations are the fixed-field and
+norm-to-ideal-support adapters of §3.3.5, consuming the unit-equation
+supplier SubspaceTheorem §8.2. The fusion bound H follows after these
+are proved; comparison with an explicit list remains separate.
 
 Exclusions are mathematical statements: a specified branch has no
 FullAdmissible reconstructed input; omitted parameters are raw-equivalent
@@ -606,11 +612,11 @@ small-rank lists, and §3.2 for the qualified Appendix G classification.
 #### 3.3.5 Fixed-field S-unit reduction for a numerical fusion bound
 
 Fix rank r≥1, one number field K with a specified complex embedding, and a
-finite set Σ of nonzero prime ideals of O_K. Consider normalized numerical
+finite set P of nonzero prime ideals of O_K. Consider normalized numerical
 inputs whose symmetric raw S entries lie in K, whose d_i=S_0i are real and
 nonzero with d_0=1, and which satisfy SS†=δI and S²=δC for their original
 involutive dual permutation, where δ=Σ_i d_i². Supply exact nonnegative integer
-Verlinde witnesses. Assume the prime-ideal support of δ lies in Σ. These
+Verlinde witnesses. Assume the prime-ideal support of δ lies in P. These
 hypotheses are numerical contracts; no categorical realization, positivity of
 individual d_i or Frobenius–Perron dimension is imposed.
 
@@ -626,23 +632,38 @@ Symmetry, SS†=δI and S²=δC give conjugate S=SC. Hence
 No conjugation automorphism of all of K is assumed: the displayed raw-matrix
 identity supplies the needed conjugate entries. Also δ=Σ_i d_i² is integral.
 
-At every prime outside Σ, v(δ)=0, while v(d_m²) and v(f_m) are nonnegative.
+At every prime outside P, v(δ)=0, while v(d_m²) and v(f_m) are nonnegative.
 The identity δ=d_m² f_m forces both valuations to be zero. Thus
-`x_m=d_m²/δ` is a Σ-unit. This uses integral ideal valuations; the prime support
+`x_m=d_m²/δ` is a P-unit. This uses integral ideal valuations; the prime support
 of the norm of an arbitrary fractional element cannot replace that hypothesis.
 For a literal NRW Cauchy norm clause, the separate adapter must first prove
 integrality and identify its norm with the field norm up to the positive power
-[K:ℚ(δ)]. The fixed K and Σ must cover every allowed input, not one candidate.
+[K:ℚ(δ)]. The fixed K and P must cover every allowed input, not one candidate.
+For FullAdmissible data with 1≤r≤12, take K=ℚ(ζ_C), where C is the
+uniform constant of §3.3.1, and P the finite set of its prime ideals lying
+above the rational primes 2,3,5,7,11,13,17,19,23. The exact raw order N
+divides C, so ℚ(ζ_N) embeds into K and the literal §1.2 entry-integrality
+clause puts S in its ring of integers. The literal norm-prime clause for
+δ and the relative norm power under this extension put its ideal support
+in P after the norm-to-ideal-support adapter is proved. Construct the
+embedding and finiteness of P here; they are uniform over the whole class,
+not separately chosen for each datum. This supplies the fixed-field choice;
+it does not bypass the integral norm/ideal comparison.
 
 Each x_m is positive real in the chosen complex embedding, and Σ_m x_m=1.
-Consequently the projective S-unit equation `(-1,x_0,…,x_(r−1))` is proper:
-a nonempty subsum omitting −1 is positive; a proper subsum containing it is
-minus the positive omitted sum. Include all infinite places when applying
-Evertse's place formulation. The finite-prime ideal definition of Σ-units is
-unchanged by that inclusion. Evertse's proper projective S-unit finiteness
-therefore gives a finite set X of positive ordered normalized tuples.
-The first coordinate −1 fixes projective scaling; neither a permutation nor
-an arbitrary nonzero scalar is an extra raw equivalence. Since d_0=1,
+For the native route consume SubspaceTheorem §8.2's
+`finite_setOf_sum_unit_eq_one` with `ι=Fin r`, coefficients all 1,
+and `x : Fin r → Kˣ` whose coordinates belong to
+`(P : Set (HeightOneSpectrum (𝓞 K))).unit K`.
+The sum is 1; every nonempty subsum is positive under the embedding,
+so `TauCeti.IsNondegenerateSolution` holds. This gives a finite set X
+of positive ordered affine tuples on the same number-field and prime-ideal
+carriers. It needs no added coordinate −1 or projective scaling argument.
+Evertse's Theorem 1 is the primary mathematical source; its proper
+projective formulation is an alternative source comparison, not an extra
+native supplier constructed here. SubspaceTheorem is a roadmap owner
+on main: its stated theorem remains a proof obligation of that supplier.
+Since d_0=1,
 δ=1/x_0 and d_i²=x_i/x_0; each real nonzero d_i has only its two sign choices.
 Thus the actual real dimension tuples belong to a finite set B.
 
@@ -655,10 +676,14 @@ uniform over the specified numerical class. Equivalently the purely spectral
 target `fusion_bound_of_finite_dimensions` consumes a finite set B of real
 dimension tuples and derives ∃H bounding all integer Verlinde witnesses.
 It does not assume the final raw-data classification among its premises.
+The native `fusion_bound_of_prime_support` states the whole fixed-field
+reduction with integral δ and support outside P, consuming the unit-equation
+supplier; no full norm/indicator/Galois carrier is needed for that signature.
 
-The conditional S-unit route still needs the fixed-field/whole-class adapters,
-formal-codegree integrality, ideal-support transport, proper S-unit finiteness
-and exact normalized finite-image construction. These statements do not make
+The S-unit route consumes SubspaceTheorem §8.2 for nondegenerate affine
+unit-equation finiteness. This roadmap still owns fixed-field/whole-class
+adapters, formal-codegree integrality, ideal-support transport and the exact
+normalized finite-image construction. These statements do not make
 H a computed cutoff. To obtain an effective specified enumeration, supply a
 complete exact positive tuple list or a proved height/coordinate bound,
 certified ideal/unit enumeration, and the covering/stopping theorem. A bound
@@ -671,20 +696,24 @@ formal codegrees; existing number-field/ring-of-integers/prime-ideal arithmetic;
 `Set.unit` and `Set.unitEquivUnitsInteger` in
 Mathlib/RingTheory/DedekindDomain/SInteger.lean and the multiplicative
 HeightOneSpectrum valuations in DedekindDomain/AdicValuation/Valuation.lean;
-these supply carriers and valuation identities, not proper equation finiteness;
-fixed-field and norm-to-ideal-support adapters; proper S-unit finiteness and
-projective normalization; the independent finite-dimension spectral target.
+these supply carriers and valuation identities. SubspaceTheorem §8.2
+supplies `finite_setOf_sum_unit_eq_one` with the native
+`TauCeti.IsNondegenerateSolution` predicate. This roadmap owns fixed-field
+and norm-to-ideal-support adapters and the finite-dimension spectral target.
 Sources: J.-H. Evertse, *On sums of S-units and linear recurrences*, Compositio
 Math.53(2)(1984),225–244, Theorem1 with c=1,d=0; Bruillard–Ng–Rowell–Wang,
 *Rank-finiteness for modular categories*, arXiv:1310.7050v3, §3.2/Theorem3.19,
 Algorithm4.1, Proposition4.3 and Question4.6. BNRW's categorical rank-finiteness
 theorem is not an unrestricted numerical classification theorem or an explicit
 height bound. This numerical conditional reduction retains all its stated
-hypotheses; its native number-field/S-unit assembly is a separate obligation.
+hypotheses; the native number-field adapters are owned here and unit-equation
+finiteness is owned by SubspaceTheorem §8.2.
 
 ## Ownership, references and credits
 
-Mathlib supplies cyclotomic fields and finite matrices. This roadmap owns
+Mathlib supplies cyclotomic fields and finite matrices. SubspaceTheorem §8.2
+on roadmap main supplies nondegenerate affine unit-equation finiteness.
+This roadmap owns
 numerical admissibility, raw equivalence, linear lifts and numerical
 classification reductions under their stated hypotheses. BraidedFusionAndModularData
 supplies the specific trace/Verlinde/Gauss/projective interfaces in one direction;

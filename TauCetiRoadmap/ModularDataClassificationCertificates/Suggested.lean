@@ -10,11 +10,15 @@ Galois carriers. Full II.1 admissibility needs number-field norms and indicators
 families. Those constructions are specified in README §§1.2,2–3 and are not
 implied by CoreConditions. README §3.3 additionally specifies an explicit
 finite order bound in ranks one through twelve and the conditional full
-numerical finite-list equivalence for specified complete branches. The finite-list equivalence still requires the full norm, indicator, level
-and Galois carriers and is not stated here. The finite order bound uses only
+numerical finite-list equivalence for specified complete branches. The finite-list
+equivalence still requires the full norm, indicator, level and Galois carriers
+and is not stated here. The finite order bound uses only
 the existing linear congruence-representation carrier. The finite-dimension
 fusion bound uses the stated spectral carrier and an independently supplied
-finite set; number-field/S-unit coverage is separate. `sorry` targets are unproved.
+finite set. The prime-support bound consumes SubspaceTheorem §8.2 and owned
+number-field adapters. Finite S-matrix fibres use only spectral conditions;
+the twist count and full finite-list equivalence require the full predicate.
+All `sorry` targets are unproved.
 -/
 
 namespace TauCetiRoadmap.ModularDataClassificationCertificates
@@ -167,6 +171,34 @@ theorem level_dvd (n r : ℕ) [NeZero n] (hr : r ≤ 12)
       Matrix.GeneralLinearGroup (Fin r) ℂ)
     (hn : orderOf (ρ ⟨!![1, 1; 0, 1], by simp [Matrix.det_fin_two]⟩) = n) :
     n ∣ 2 ^ 6 * 3 ^ 3 * 5 ^ 2 * 7 * 11 * 13 * 17 * 19 * 23 := by
+  sorry
+
+/-- Finite S-matrix fibres of a fixed integer fusion key, before twists or
+full admissibility. The joint spectral tuples give at most r^r matrices. -/
+theorem finite_s_matrices_of_fusion_key
+    (n : Fin r → Fin r → Fin r → ℕ) :
+    let F : Set (Matrix (Fin r) (Fin r) ℂ) :=
+      {s | ∃ a : NumericalInput r, a.S = s ∧ SpectralConditions a ∧
+        ∀ i j k, verlinde a i j k = (n i j k : ℂ)}
+    F.Finite ∧ F.ncard ≤ r ^ r := by
+  sorry
+
+open NumberField IsDedekindDomain in
+/-- A fixed number field and integral prime support give a uniform numerical
+fusion bound. Unit-equation finiteness is supplied by SubspaceTheorem §8.2;
+this roadmap owns the integral/spectral and normalized-image adapters. -/
+theorem fusion_bound_of_prime_support (K : Type) [Field K] [NumberField K]
+    (φ : K →+* ℂ) (P : Finset (HeightOneSpectrum (𝓞 K))) :
+    ∃ H : ℕ, ∀ (a : NumericalInput r)
+      (n : Fin r → Fin r → Fin r → ℕ)
+      (s : Matrix (Fin r) (Fin r) K) (δ : 𝓞 K),
+      (∀ i j, a.S i j = φ (s i j)) → SpectralConditions a →
+      (∀ i, (dimensions a i).im = 0) → Function.Involutive a.dual →
+      a.S * a.S = dimensionSquared a • chargeMatrix a →
+      φ (δ : K) = dimensionSquared a →
+      (∀ v : HeightOneSpectrum (𝓞 K), v ∉ P → δ ∉ v.asIdeal) →
+      (∀ i j k, verlinde a i j k = (n i j k : ℂ)) →
+      ∀ i j k, n i j k ≤ H := by
   sorry
 
 end
