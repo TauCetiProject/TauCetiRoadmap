@@ -489,9 +489,9 @@ The defining construction has the following API.
 
 - Equivalent weights give the same L² carrier with equivalent Hilbert norms and the same smooth-vector topology.
 
-A proof route is as follows. Follow Lemma 2.4.3.1: apply compact generation only to the connected positive real split torus A₀∞, obtaining exponential control in its logarithmic coordinates. Reduce general translations by Iwasawa decomposition, compact representatives for the unipotent quotient and the Siegel covering, then compare these coordinates with the adelic height. No compact generation of G(𝔸) is assumed. Use the quotient-height comparison requested from AdelicAlgebraicGroups §3.5 in quotient-height-comparison; no new group-height carrier is defined here.
+A proof route is as follows. Follow Lemma 2.4.3.1: apply compact generation only to the connected positive real split torus A₀∞, obtaining exponential control in its logarithmic coordinates. Reduce general translations by Iwasawa decomposition, compact representatives for the unipotent quotient and the Siegel covering, then compare these coordinates with the adelic height. No compact generation of G(𝔸) is assumed. Take the proper quotient height and its polynomial comparison with the group height on Siegel sets from AdelicAlgebraicGroups §3.9; no new group-height carrier is defined here.
 
-*Needs:* AdelicAlgebraicGroups §§3.1, 3.4–3.6; quotient-height-comparison.
+*Needs:* AdelicAlgebraicGroups §§3.1, 3.4–3.6; AdelicAlgebraicGroups §3.9 (parabolic-quotient-height).
 
 **Checks.**
 
@@ -515,9 +515,9 @@ The defining construction has the following API.
 
 - For Q⊂P and P-dominant λ the pullbacks obey `d_{Q,λ}≪d_{P,λ}`.
 
-A proof route is as follows. Glue the exponential weights across finitely overlapping Siegel charts using quotient-height-comparison and the finite-overlap control in cusp-fiber-bounds; take positive comparison-class representatives. The dominance inequalities follow on each chamber and hence globally; derive the supremum formula and the nested-parabolic comparison from the same cover.
+A proof route is as follows. Glue the exponential weights across finitely overlapping Siegel charts using the height comparison and the fibre bounds of AdelicAlgebraicGroups §3.9; take positive comparison-class representatives. The dominance inequalities follow on each chamber and hence globally; derive the supremum formula and the nested-parabolic comparison from the same cover.
 
-*Needs:* §2.1; AdelicAlgebraicGroups §§3.1, 3.4–3.6; quotient-height-comparison; cusp-fiber-bounds.
+*Needs:* §2.1; AdelicAlgebraicGroups §§3.1, 3.4–3.6; AdelicAlgebraicGroups §3.9 (parabolic-quotient-height, parabolic-quotient-fibres).
 
 **Checks.**
 
@@ -533,7 +533,7 @@ A proof route is as follows. Glue the exponential weights across finitely overla
 
 ### 2.3 Parabolic depth functions
 
-For proper standard P⊊Q define `d_P^Q=min_{α∈Σ_P^Q}d_{P,α}` and `d_Q^P=min_{α∈Σ_P^Q}d_{Q,α}`, where Σ_P^Q is the finite nonempty root set in n_P/n_Q. On P(F)N_Q(𝔸)\G(𝔸), d_P^Q≪d_Q^P. Write ω_P^Q(C)={d_P^Q>C}. For P⊂Q write `δ_P^Q(x)=exp⟨2ρ_P^Q,H_P(x)⟩` on [G]_P, where 2ρ_P^Q is the sum, with multiplicities, of the roots of A_P on Lie(M_Q∩N_P); on P(𝔸)∩M_Q(𝔸) it is the modulus character of that parabolic of M_Q, δ_P^G=δ_P and δ_P^P=1. It is a weight and is distinct from the depth d_P^Q, which is defined only for P⊊Q (BPCZ §2.2.8, p.199). These are neighborhoods of infinity in the relevant parabolic directions. Their finite-fiber and deep-cusp comparison properties are imported from AdelicAlgebraicGroups §§3.4–3.6. If H⊂G is reductive and P∩H⊊Q∩H are parabolics with the intersected unipotent radicals, restriction satisfies `d_P^Q(h)≪d_{P∩H}^{Q∩H}(h)`; for restriction of scalars along a finite field extension with diagonal H this is an equivalence. Treat P=Q by the identity case of subsequent theorems, not by an empty minimum. (BPCZ §2.4.4, (2.4.4.19), Lemmas 2.4.4.1–2.4.4.2, pp.206–208).
+For proper standard P⊊Q define `d_P^Q=min_{α∈Σ_P^Q}d_{P,α}` and `d_Q^P=min_{α∈Σ_P^Q}d_{Q,α}`, where Σ_P^Q is the finite nonempty root set in n_P/n_Q. On P(F)N_Q(𝔸)\G(𝔸), d_P^Q≪d_Q^P. Write ω_P^Q(C)={d_P^Q>C}. For P⊂Q write `δ_P^Q(x)=exp⟨2ρ_P^Q,H_P(x)⟩` on [G]_P, where 2ρ_P^Q is the sum, with multiplicities, of the roots of A_P on Lie(M_Q∩N_P); on P(𝔸)∩M_Q(𝔸) it is the modulus character of that parabolic of M_Q, δ_P^G=δ_P and δ_P^P=1. It is a weight and is distinct from the depth d_P^Q, which is defined only for P⊊Q (BPCZ §2.2.8, p.199). These are neighborhoods of infinity in the relevant parabolic directions. Their finite-fiber and deep-cusp comparison properties are imported from AdelicAlgebraicGroups §3.9. If H⊂G is reductive and P∩H⊊Q∩H are parabolics with the intersected unipotent radicals, restriction satisfies `d_P^Q(h)≪d_{P∩H}^{Q∩H}(h)`; for restriction of scalars along a finite field extension with diagonal H this is an equivalence. Treat P=Q by the identity case of subsequent theorems, not by an empty minimum. (BPCZ §2.4.4, (2.4.4.19), Lemmas 2.4.4.1–2.4.4.2, pp.206–208).
 
 The defining construction has the following API.
 
@@ -543,9 +543,9 @@ The defining construction has the following API.
 
 - For P∩H⊊Q∩H the specified compatible reductive subgroup map satisfies the depth inequality, with equivalence in the diagonal restriction-of-scalars case. When the intersections coincide, no finite root minimum is defined.
 
-A proof route is as follows. Compare the finite root minima with the simple-root minimum on Siegel charts. Use the AdelicAlgebraicGroups §3.6 contracts cusp-fiber-bounds and deep-cusp-uniqueness for intermediate quotient maps. Restrict root characters under H to prove the subgroup inequality.
+A proof route is as follows. Compare the finite root minima with the simple-root minimum on Siegel charts. Use the fibre bounds and the separation of deep points of AdelicAlgebraicGroups §3.9 for intermediate quotient maps. Restrict root characters under H to prove the subgroup inequality.
 
-*Needs:* §2.2; AdelicAlgebraicGroups §§3.1, 3.4–3.6; cusp-fiber-bounds; deep-cusp-uniqueness.
+*Needs:* §2.2; AdelicAlgebraicGroups §§3.1, 3.4–3.6; AdelicAlgebraicGroups §3.9 (parabolic-quotient-fibres, parabolic-quotient-deep-separation).
 
 **Checks.**
 
@@ -573,7 +573,7 @@ The defining construction has the following API.
 
 A proof route is as follows. Compare orbit-neighborhood volumes on Siegel charts and use finite multiplicity of the cover. Integrate the remaining chamber polynomial against a sufficiently negative power of 1+log n_P.
 
-*Needs:* §2.2; AdelicAlgebraicGroups §§3.1, 3.4–3.6; quotient-neighborhood-volumes; cusp-fiber-bounds.
+*Needs:* §2.2; AdelicAlgebraicGroups §§3.1, 3.4–3.6; AdelicAlgebraicGroups §3.9 (parabolic-quotient-volumes, parabolic-quotient-fibres).
 
 **Checks.**
 
@@ -920,7 +920,7 @@ On the GL₂ modular cusp let n_G≍y and Ξ_G≍y¹ᐟ². A tail y⁻ᵃ fails 
 
 ### Dependencies
 
-Layer 1’s Schwartz-action comparison; AdelicAlgebraicGroups §§2.1–2.3, 3.1, 3.4–3.6, 4.6–4.7; PDE Lane A; OperatorTheory/OperatorIdeals; BanachSpaceTheory B4; AutomorphicSpectralTheory §§0.11–0.15, 1.6–1.10; SpectralManifolds SM3; NoncommutativeGeometry N1; LocallyConvexDuality §§5.1–5.2.
+Layer 1’s Schwartz-action comparison; AdelicAlgebraicGroups §§2.1–2.3, 3.1, 3.4–3.6, 3.9, 4.6–4.7; PDE Lane A; OperatorTheory/OperatorIdeals; BanachSpaceTheory B4; AutomorphicSpectralTheory §§0.11–0.15, 1.6–1.10; SpectralManifolds SM3; NoncommutativeGeometry N1; LocallyConvexDuality §§5.1–5.2.
 
 ## Layer 3: Cuspidal support, wave packets and Schwartz kernels
 
@@ -1556,7 +1556,7 @@ AutomorphicSpectralTheory supplies nuclear Fréchet and LF test spaces, vector i
 
 AutomorphicFormsOnReductiveGroups §§0.1–0.5 owns smooth adelic functions, the adelic test Schwartz algebra, uniform moderate growth and smoothing; §§2.1–2.4 and 2.7 owns real representations, induction, infinitesimal characters, globalizations and the continuous nondegenerate integrated Schwartz action; §§3.4–3.5 owns restricted tensor factorization; §§4.1–4.2 owns constant terms and cuspidal realizations. Here the real/adelic comparisons are topology and multiplier compatibility statements, and the growth spaces add specified quotient weights. The generic Kostant centralizer and principal-series inputs belong to its real representation layer; §1.4 retains only their rational-difference spectral comparison. Generic SF closed-subspace and globalization theory is not rebuilt here. SpectralManifolds SM3 owns the Fréchet open mapping theorem and closed-subspace quotient topology; §§2.5 and 2.18 apply them to the specified SLF stages.
 
-AdelicAlgebraicGroups §§2.1–2.3, 3.1 and 3.4–3.6 owns heights, quotient measures, split-centre conventions, Iwasawa and reduction theory; §§4.6–4.7 owns compact central quotients and character theory. SmoothRepresentationsOfLocalGroups SR.1–SR.4 owns finite-place Hecke algebras, normalized induction, Jacquet modules and Satake theory. AutomorphicLFunctionsAndLocalFactors AL.R.4, **GLₙ isobaric sums**, and AL.3.7.2, **Strong multiplicity one for isobaric sums**, owns the GLₙ construction and uniqueness inputs. The quotient-weight applications and spectral interpolation are owned here.
+AdelicAlgebraicGroups §§2.1–2.3, 3.1, 3.4–3.6 and 3.9 owns heights, quotient measures, split-centre conventions, Iwasawa and reduction theory, and the fibre and volume estimates on parabolic quotients; §§4.6–4.7 owns compact central quotients and character theory. SmoothRepresentationsOfLocalGroups SR.1–SR.4 owns finite-place Hecke algebras, normalized induction, Jacquet modules and Satake theory. AutomorphicLFunctionsAndLocalFactors AL.R.4, **GLₙ isobaric sums**, and AL.3.7.2, **Strong multiplicity one for isobaric sums**, owns the GLₙ construction and uniqueness inputs. The quotient-weight applications and spectral interpolation are owned here.
 
 ReductiveGroups Layer 7 and LieGroups Layer 7 own the group root datum and real descent. The finite involution coset and its shifted spectral lattices in §0.4 specialize those structures. NoncommutativeGeometry N1 owns completed projective tensor products. LocallyConvexDuality §§5.1–5.2 owns the completed injective tensor product and Grothendieck's identification of the projective and injective completions on nuclear spaces; §2.15 applies it only to separate points in its tensor holomorphy criterion. OperatorTheory/SelfAdjointSpectralTheory Parts A–E owns generic spectral calculus; OperatorTheory/OperatorIdeals OI-B32–OI-B41, OI-B84 and Part C owns Hilbert–Schmidt and trace-class tools. BanachSpaceTheory B4 owns the nuclear Banach-operator carrier and its isometric Hilbert trace-class comparison. PDE Lane A owns local Sobolev analysis, and PseudodifferentialOperators Layer 6 owns elliptic parametrices. The quotient nuclear inclusions and spectral realizations here differ by their automorphic weight and support estimates.
 
@@ -1574,7 +1574,7 @@ Use `MeasureTheory.Lp` in Mathlib/MeasureTheory/Function/LpSpace/Basic.lean:89 a
 
 ### From Tau Ceti
 
-No Tau Ceti module is imported by Suggested.lean. The library pin is 2fd255d997f47c0b5d834ee416c7015d55444ce5, with Mathlib 1b1ccf4b088b32fa3f23f2de1127433254a81e1e. The roadmap contracts below are mathematical supply, not declarations claimed at those pins.
+No Tau Ceti module is imported by Suggested.lean. The library pin is f98bd9c3c208db35fc8f57a4d28b8c152fb83008, with Mathlib 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52. The roadmap contracts below are mathematical supply, not declarations claimed at those pins.
 
 ### From TauCetiRoadmap.AutomorphicSpectralTheory
 
@@ -1606,21 +1606,7 @@ Consume §2.14 `dim_le_casimir`, `isotypic_mult_le` and `isotypic_seminorm_le` f
 
 Consume §§2.1–2.3 for rational characters, split-centre quotients, homogeneous measures and integration in stages; §§3.1, 3.4–3.6 for relative roots, Iwasawa coordinates, group heights and Siegel covers; §§4.6–4.7 for compact abelian quotients and Fourier characters. All quotient maps retain their domains and compatible measures.
 
-What AdelicAlgebraicGroups must provide (gap:quotient-height-comparison): Supply proper heights on intermediate adelic parabolic quotients and their polynomial comparison with fixed Siegel-chart group heights. AdelicAlgebraicGroups §3.9 (parabolic-quotient-height) states the proper height on [G]_P and its polynomial comparison with the group height on Siegel sets of P, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
-
-The section contract is §3.5.
-
-What AdelicAlgebraicGroups must provide (gap:cusp-fiber-bounds): Supply, for standard P⊂Q, the polynomial bound c ε^(−r) for fibers of P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q restricted to its Siegel cusp region of threshold ε, uniformly for 0 < ε ≤ 1. AdelicAlgebraicGroups §3.9 (parabolic-quotient-fibres) states this bound for the regions it defines by Siegel sets, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
-
-The section contract is §3.6.
-
-What AdelicAlgebraicGroups must provide (gap:deep-cusp-uniqueness): Supply, for standard P⊂Q, deep-cusp uniqueness for P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q: for every positive Siegel cusp threshold ε there is C > 0 such that points in the ε-region and C-region with the same image coincide. AdelicAlgebraicGroups §3.9 (parabolic-quotient-deep-separation) states this for the regions it defines by Siegel sets, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
-
-The section contract is §3.6.
-
-What AdelicAlgebraicGroups must provide (gap:quotient-neighborhood-volumes): Supply comparison of quotient identity-neighborhood volumes on [G]_P with exp(−2⟨ρ₀,H₀(x)⟩) on fixed Siegel charts, uniformly at each fixed finite level. AdelicAlgebraicGroups §3.9 (parabolic-quotient-volumes) states this comparison on Siegel sets of P, for a maximal compact subgroup K such that K ∩ M_R(𝔸) is admissible in M_R(𝔸) for every standard parabolic R; this contract is for the rest: the same for the admissible maximal compact subgroup fixed in the Conventions, of which that condition is not required.
-
-The section contract is §3.6.
+Consume §3.9 for the parabolic quotients [G]_P and P(F)N_Q(𝔸)∖G(𝔸), standard P⊂Q, with the admissible maximal compact K of the Conventions, admissible in the sense of §3.1, which makes K∩M_R(𝔸) admissible in M_R(𝔸) for every standard parabolic R: parabolic-quotient-height for the proper height n_P on [G]_P and `n_P([g])≤‖g‖≤Cn_P([g])^N` on P-Siegel sets; parabolic-quotient-fibres for the bound cε^(−r), uniform in 0<ε≤1 and in the point of [G]_Q, on the fibres of P(F)N_Q(𝔸)∖G(𝔸)→[G]_Q in its Siegel cusp region of threshold ε; parabolic-quotient-deep-separation for a C, for each ε>0, such that points of the ε-region and the C-region with the same image coincide; and parabolic-quotient-volumes for `vol_{[G]_P}([g]U)≍exp(−2⟨ρ₀,H₀(g)⟩)` on P-Siegel sets, for each compact identity neighbourhood U, for instance U=U_∞J at a fixed finite level J.
 
 Consume §4.15 (levi-central-character-lattice), which identifies the fixed-level norm-one central quotient as a compact abelian Lie quotient and compares its character differentials, the fixed split-central character and normalized unramified twists in i(a_M^G)* (trivial on the split centre Z(𝔸)) with a discrete affine lattice in the remaining central parameter space having complex-linearly independent generators and finitely many component characters at each differential.
 
