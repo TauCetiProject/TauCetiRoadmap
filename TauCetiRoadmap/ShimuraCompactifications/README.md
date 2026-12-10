@@ -2852,7 +2852,8 @@ and Layer 2 (coherent sheaves and their cohomology); Mathlib `localCohomology`.
 Let `(V,ψ)` be a symplectic `ℚ`-space, `p` a prime, `L` a self-dual periodic `ℤ_p`-lattice chain in
 `V_{ℚ_p}` with stabilizer `K′_p=GSp(L)(ℤ_p)`, and `K′^p⊂GSp(V)(𝔸_f^p)` a prime-to-`p` level that is neat
 in the adelic sense of PELModuli M2.2. Pose over `ℤ_(p)` the moduli problem of `L`-indexed chains of
-abelian schemes up to prime-to-`p` isogeny, with the periodicity isomorphisms, a polarization
+abelian schemes up to prime-to-`p` isogeny, in which each `A_Λ→A_{Λ′}` for `Λ⊂Λ′` is an isogeny of
+degree `[Λ′:Λ]`, with the periodicity isomorphisms, a polarization
 identifying the chain with its dual chain up to a scalar in `ℚ^×` (a `ℚ`-homogeneous principal
 polarization), and `K′^p`-level structure. Prove that it is represented by a quasi-projective
 `ℤ_(p)`-scheme carrying the universal polarized chain, whose generic fibre is the Shimura variety
@@ -2899,8 +2900,8 @@ PadicDifferentialEquationsAndRigidCohomology §RD.5.116; NeronModelsAndSemistabl
 Let `(G,X)` be a Shimura datum of Hodge type with a Hodge embedding into `(GSp(V),S^±)`, `v|p` a place
 of its reflex field `E`, `K⊂G(𝔸_f)` and `K′⊂GSp(V)(𝔸_f)` neat levels with `K⊂K′` and `K′_p` the
 stabilizer in `GSp(V_{ℚ_p})` of a self-dual `ℤ_p`-lattice, and `N` the normalization in `Sh_K(G,X)` of
-the principally polarized Siegel moduli scheme of PELModuli M2.8 at level `K′`, base-changed to
-`O_{E,v}`. Prove the following.
+the principally polarized Siegel moduli scheme of PELModuli M2.8 at level `K′`, base-changed to the
+localization `O_{E,v}` of `O_E` at `v`. Prove the following.
 
 (a) *Compactification.* For a smooth complete cone system `Σ′` of the Siegel datum at level `K′` as in
 7.3 and 7.5, the normalization `N^Σ` in `Sh_K(G,X)` of the toroidal model `M^tor_{K′,Σ′}` of 7.3,
@@ -2915,7 +2916,7 @@ ring of `N^Σ` at a geometric point is isomorphic over `O_{E,v}` to a complete l
 (b) *Stein factor.* For a flat proper morphism of finite presentation `f:S→B` of algebraic spaces with
 geometrically reduced fibres, `f_*O_S` is a finite étale `O_B`-algebra and `S→Spec_B f_*O_S` has
 geometrically connected fibres; this is the Stein factor of 7.10 without smoothness ([Stacks], Theorem
-76.36.4 and Lemma 76.36.9, Tags 0A1B and 0E0D).
+76.36.5 and Lemma 76.36.9, Tags 0A1C and 0E0D).
 
 (c) *Components.* If the special fibre of `N` is geometrically reduced, then for every finite extension
 `F/E` and place `w|v` of `F`, with completion `F_w`, valuation ring `O_{F_w}` and residue field `k(w)`,
@@ -2926,29 +2927,99 @@ connected component of `N⊗O_Ĕ` has connected special fibre whose local rings 
 special fibre is irreducible. MP19 states (c) over the localization of `O_F` at `w`, where the map from
 the special fibre need not be injective (Checks).
 
+(d) *Log Dieudonné crystals.* Let `R` be a complete local normal noetherian ring with residue field of
+characteristic `p`, `D⊂Spec R` an effective Cartier divisor with complement `U`, with the log structure
+of the functions invertible on `U`, and `A` a polarizable abelian scheme over `U` that extends to a
+semi-abelian scheme over `Spec R`, with the degeneration data of 6.6. Construct its log Dieudonné
+crystal `𝔻(A)`: a crystal of finite locally free modules on the log crystalline site of `Spec R` over
+`ℤ_p`, with Frobenius and Verschiebung whose composites are `p`, a Hodge filtration on its value on `R`,
+and an increasing filtration by log Dieudonné subcrystals whose graded pieces of weights `0`, `1` and
+`2` are the unit crystal on the dual of the period lattice, the Dieudonné crystal of the abelian part
+and the Tate-twisted unit crystal on the character group of the torus part. Prove that it is functorial,
+compatible with duality, and that its value on `R`, restricted to `U`, is `H¹_dR(A/U)` with its
+Gauss–Manin connection and Hodge and weight filtrations. Let further `k` be an algebraic closure of
+`𝔽_p`, `K₀=W(k)[1/p]`, and `R≅W(k)[[t₁,…,t_j]]⊗̂W(k)[[P]]` for a fine saturated monoid `P` whose only
+unit is `1`, with `U` the locus where every element of `P` is invertible. Prove that the horizontal
+sections of `𝔻(A)` over the rigid generic fibre of `Spf R`, with logarithms of the functions invertible
+on `U` adjoined, form a finite-dimensional `K₀`-space `M₀(A)` with a Frobenius and a monodromy operator
+with values in `M₀(A)` tensored with the units of `R[1/a]` modulo those of `R`, `a` an equation of `D`;
+that at every point `x` off `D` with values in the valuation ring of a finite extension `K/K₀`, `M₀(A)`
+specializes to the module `M₀(A_x)` of the semistable fibre `A_x`, compatibly with the isomorphisms
+`K⊗_{K₀}M₀ ≅ H¹_dR(A_x/K)` fixed by a uniformizer of `K`; and that there is an isomorphism
+`B_st⊗_{ℚ_p}H¹_et(A_{x,K̄},ℚ_p) ≅ B_st⊗_{K₀}M₀(A_x)` preserving Frobenius, monodromy and the Galois
+action whose extension to `B_dR` is the de Rham comparison ([MP19], Proposition 1.3.5, p. 14, and
+Propositions 1.4.8 and 1.4.10, pp. 18–19).
+
+(e) *Boundary torsors.* In the setting of (a), let `Φ` be a cusp label of `(G,X)` (1.4) and `Φ′` its
+image for the Siegel datum, `Ξ′→C′` the torsor under the split torus `E′` over the integral boundary
+base `C′` at `Φ′` whose relative torus embeddings carry the degeneration of 6.7, and `Ξ→C` the
+normalizations of `Ξ′` and `C′`, base-changed to `O_{E,v}`, in the canonical models over `E` of the
+boundary torsor of `(G,X)` at `Φ` and of its base (1.3 and 2.10). Prove that `Ξ→C` is a torsor under the
+split torus `E_Φ` of 1.3 for `(G,X)` at `Φ`, extending the generic one; that for each cone `σ` of `Σ` at
+`Φ` and each cone `σ′` of `Σ′` whose intersection with the cone space of `Φ` is `σ`, the normalization
+of the twisted torus embedding `Ξ′(σ′)` in that of the generic torsor is the twisted torus embedding
+`Ξ(σ)`, whose closed stratum is identified with the stratum of `N^Σ` labelled by `(Φ,σ)`; and that the
+formal completions of `Ξ(σ)` and of `N^Σ` along that stratum are isomorphic, by an isomorphism extending
+that of 2.1–2.3 on generic fibres ([MP19], Theorem 4.1.5(2), (4) and (5), pp. 71–72).
+
 Route. For (a), the generic fibre of `N^Σ` is the normalization of the Siegel toroidal model in
 `Sh_K(G,X)`, which is the toroidal model of 3.1 for `Σ`, mapped to the Siegel one by 5.1. Along the
 inverse image of a stratum of the Siegel model, the completion of `N^Σ` is the normalization of the
-completion of 7.4 in the generic toroidal chart, identified with the completion of a twisted torus
-embedding over the normalized boundary model; Artin approximation (AlgebraicModuliForArithmeticGeometry
-Layer 6) turns these formal identifications into the étale charts. The boundary of a twisted torus
-embedding is the support of a relative effective Cartier divisor, and when `Σ` is smooth the torus torsor
-and its embedding are both smooth over the boundary model, which gives the complete local rings.
-`N^Σ` is proper, being finite over the proper model of 7.5. For (b), argue as in 7.10, where flatness,
-finite presentation and geometrically reduced fibres make the finite factor étale. For (c), take `Σ`
-smooth: the complete local rings make the special fibre of `N^Σ` geometrically reduced, its generic
-fibre is reduced in characteristic zero, and `N^Σ` is flat over `O_{E,v}` because its generic fibre is
-dense, so (b) applies to `N^Σ`. Over the henselian rings `O_{F_w}` and `O_Ĕ` a finite étale algebra
-has as many connected components as its generic and its special fibre, and a proper surjection with
-geometrically connected fibres is bijective on connected components, so the maps are bijections for
-`N^Σ`. Removing the boundary
-changes no `π₀` of a fibre: `N` is dense in every fibre of `N^Σ`, and since a twisted torus embedding is
-Zariski-locally the product of its base with an affine toric variety, the complement of the boundary in
-the strict henselization of a fibre of `N^Σ` at a boundary point is connected. ([MP19], Theorem 1 and the
-description of its strata after it, p. 3, for (a); Corollary 4.1.11 and its proof, p. 73, for (c).)
-*Needs:* 3.1, 5.1, 7.3, 7.4, 7.5 and 7.10; PELModuli M2.8; ShimuraVarieties §P.1 and 8.1;
-AlgebraicModuliForArithmeticGeometry Layer 6 (Artin approximation); SchemeAndStackFoundations §§1.1 and
-1.8 and Layer 4 (relative normalization of algebraic spaces by étale descent, Stein factorization).
+completion of 7.4 in the generic toroidal chart, which (e) identifies with the completion of the twisted
+torus embedding `Ξ(σ)` along its closed stratum; Artin approximation
+(AlgebraicModuliForArithmeticGeometry Layer 6) turns these formal identifications into the étale charts.
+The boundary of a twisted torus embedding is the support of a relative effective Cartier divisor, and
+when `Σ` is smooth the torus torsor and its embedding are both smooth over the boundary model, which
+gives the complete local rings. `N^Σ` is proper, being finite over the proper model of 7.5. For (b),
+argue as in 7.10, where flatness, finite presentation and geometrically reduced fibres make the finite
+factor étale. For (c), take `Σ` smooth: the complete local rings make the special fibre of `N^Σ`
+geometrically reduced, its generic fibre is reduced in characteristic zero, and `N^Σ` is flat over
+`O_{E,v}` because its generic fibre is dense, so (b) applies to `N^Σ`. Over the henselian rings
+`O_{F_w}` and `O_Ĕ` a finite étale algebra has as many connected components as its generic and its
+special fibre, and a proper surjection with geometrically connected fibres is bijective on connected
+components, so the maps are bijections for `N^Σ`. Removing the boundary changes no `π₀` of a fibre: `N`
+is dense in every fibre of `N^Σ`, and since a twisted torus embedding is Zariski-locally the product of
+its base with an affine toric variety, the complement of the boundary in the strict henselization of a
+fibre of `N^Σ` at a boundary point is connected. For (d), pass by 6.6 to the degeneration data, a
+1-motif over `U` that extends over `Spec R`, and build `𝔻(A)` on the log crystalline site of
+CrystallineCohomology §CR.5.3 from the Dieudonné crystal of the abelian part
+(AbelianSchemesAndArithmeticModuli §A4.CR.7.2), the unit crystals on the two lattices and the extension
+classes of the period map and of the trivialized biextension, whose poles along `D` the log structure
+absorbs; over `U` it is the crystal of the 1-motif, compared with `H¹_dR` through the universal vector
+extension. Specialization at `x` evaluates the crystal along a lift of `x` to `W(k)[[u]]` respecting the
+log structures. At `x` the 1-motif is the Raynaud uniformization of `A_x` (6.6 and
+NeronModelsAndSemistableAbelianVarieties 3.13–3.14), and the comparison is built with the period rings
+of PadicHodgeTheory §0.5, as NeronModelsAndSemistableAbelianVarieties §5.3 builds it over finite
+extensions of `ℚ_p`, here from the log Dieudonné crystal and over finite extensions of `K₀`. For (e),
+fix a geometric point of the special fibre of `N^Σ` over the stratum of `(Φ′,σ′)` in the Siegel model,
+with complete local ring `R_G`; let `R′` and `R′^b` be the complete local rings of the Siegel model and
+of its boundary base at its image, and `R_G^b` the normalization of `R′^b` in `R_G`. By 6.6–6.7 and 7.4,
+`R′` is the completion of `Ξ′(σ′)` over `R′^b` and carries Mumford's degeneration. The local theorem is
+that `Ξ′` over `R_G^b` has a canonical reduction of structure group to the subtorus `E_G⊂E′` whose
+cocharacter group is the part of that of `E′` in the Lie algebra of the copy of `G` fixing the
+crystalline tensors constructed below, and that `R_G` is the completion at a point of the twisted torus
+embedding of a torsor, under a torus isogenous to `E_G`, that induces this reduction. The reduction
+amounts to extending over `R_G^b` the canonical trivialization that the `E′/E_G`-torsor `Ξ′/E_G` has
+over the generic chart. Prove it on the rigid generic fibre of `Spf R_G` (AdicSpacesPartIII §R2.9). At a
+point `x` with values in a finite extension `K/K₀`, the absolute Hodge tensors that cut `G` out of
+`GL(V)` (ShimuraVarieties §7.0i) give Galois-invariant `p`-adic tensors on `A_x`, which the de Rham
+comparison carries to their de Rham realizations (PadicHodgeTheory §8.4); so the comparison of (d)
+carries them to Frobenius-invariant tensors of `M₀(A_x)` killed by monodromy. By the specialization of
+(d) and the horizontality of the de Rham tensors these tensors do not depend on `x`, and their pointwise
+stabilizer in `GL(M₀(A))` is isomorphic to `G` over `K₀`. The monodromy operators at the points `x` kill
+them and lie in the cocharacter lattice of `E′`, which gives `E_G` the rank of `E_Φ`, and the tensors
+make the generic trivialization integral over `R_G^b`. Comparing with 2.1–2.3 on generic fibres
+identifies the reduced torsors with `Ξ`, and the local statements glue over the strata. In the PEL case
+the reduction comes directly from the moduli description. ([MP19], Theorem 1 and the description of its
+strata after it, p. 3, for (a); Corollary 4.1.11 and its proof, p. 73, for (c); Appendices A.1–A.2, pp. 89–96,
+for (d); Corollary 3.3.9, pp. 56–57, Theorem 3.4.3, pp. 57–58, §§3.5–3.7, pp. 59–69, and §4.2, pp. 74–79,
+for (e).)
+*Needs:* 0.8, 1.3, 1.4, 2.1–2.3, 2.10, 3.1, 5.1, 6.6, 6.7, 7.3, 7.4, 7.5 and 7.10; PELModuli M2.8;
+ShimuraVarieties §P.1, §7.0i and 8.1; NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3;
+PadicHodgeTheory §§0.5 and 8.4; CrystallineCohomology §CR.5.3; AbelianSchemesAndArithmeticModuli
+§A4.CR.7.2; AdicSpacesPartIII §R2.9; AlgebraicModuliForArithmeticGeometry Layer 6 (Artin approximation);
+SchemeAndStackFoundations §§1.1 and 1.8 and Layer 4 (relative normalization of algebraic spaces by étale
+descent, Stein factorization).
 
 **Checks.**
 
@@ -2977,7 +3048,7 @@ AlgebraicModuliForArithmeticGeometry Layer 6 (Artin approximation); SchemeAndSta
 Layers 0–6; PELModuli M2.8–M2.10 and M4.5–M4.6; AlgebraicModuliForArithmeticGeometry Layer 6;
 NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A2.5,
 A2.8, A3.6; ShimuraVarieties 2.1, 2.5, 2.7; AdicSpacesPartIII F0 and R2; SchemeAndStackFoundations Layer 0,
-Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1 and 8.1.
+Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1, §7.0i and 8.1, NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3, PadicHodgeTheory §§0.5 and 8.4, CrystallineCohomology §CR.5.3, AbelianSchemesAndArithmeticModuli §A4.CR.7.2 and AdicSpacesPartIII §R2.9.
 
 ## Layer 8: Hilbert and modular specializations
 
@@ -4366,6 +4437,7 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   §R2.8 supplies formal-completion-and-algebraic-comparison; §R2.10 fractional-valuation-bound
   and hasse-domain; §R3.7 gaga-comparison-map and proper-gaga. Every use retains the noetherian,
   proper, coherent and complete-base hypotheses of its specified contract.
+  §R2.9 (Berthelot-type generic fibres of locally noetherian formal schemes) is used in 7.36.
 - **AdelicAlgebraicGroups.** 3.2–3.4 (Siegel coordinates, reduction theory, adelic class sets) and
   3.6 (cusps).
 - **ShimuraData.** §1.1 supplies the rational-weight criterion; §4.3 supplies the `SV4` predicate
@@ -4379,15 +4451,15 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   (general data), Layer 8 (canonical models, uniqueness, Hecke spans 8.4, general towers and minimal
   compactifications 8.22–8.23). §P.6 (`TauCeti.Shimura.finite_analytic_quotient`) supplies finite
   analytic quotients, invariant sheaves and gluing; §5.2 (`TauCeti.Shimura.weight_one_algebraization`)
-  algebraizes polarized integral weight-one variations with their lattices and polarizations. §§5.0 and 5.13 (the rational polarized Siegel moduli and the Siegel canonical model) are used in 7.35, and 8.1–8.2 (the canonical algebraic level tower and its right translations) in 7.35–7.36.
+  algebraizes polarized integral weight-one variations with their lattices and polarizations. §§5.0 and 5.13 (the rational polarized Siegel moduli and the Siegel canonical model) are used in 7.35, and 8.1–8.2 (the canonical algebraic level tower and its right translations) in 7.35–7.36. §7.0i (absolute Hodge tensors on abelian varieties) is used in 7.36.
 - **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A2.2–A2.3
   (dual abelian scheme, Poincaré bundle and biextensions), A2.5 (polarizations), A2.8 (projective
   presentations over normal bases), A3.2 (multiplication and torsion), A3.6 (theta groups), A3.9 (Rosati
-  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori). A1.2 (rigidity over arbitrary bases) is used in 7.35.
+  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori). A1.2 (rigidity over arbitrary bases) is used in 7.35, and A4.CR.7.2 (the crystalline Dieudonné crystal) in 7.36.
 - **NeronModelsAndSemistableAbelianVarieties.** Layer 1 (Néron models and extension of morphisms), 3.10
   (semistable reduction after a finite separable extension), 3.13 (the Raynaud extension over a complete
   discrete valuation ring) and 3.14 (polarized rigid uniformization). These are local statements over
-  complete discrete valuation rings; Layer 6 extends them to complete normal bases. 5.1–5.2 (Néron–Ogg–Shafarevich over a henselian discrete valuation ring, and isogeny invariance of good reduction with descent of the model from the henselization) are used in 7.35.
+  complete discrete valuation rings; Layer 6 extends them to complete normal bases. 5.1–5.2 (Néron–Ogg–Shafarevich over a henselian discrete valuation ring, and isogeny invariance of good reduction with descent of the model from the henselization) are used in 7.35, and 5.3 (the semistable `p`-adic comparison for abelian varieties) with 3.13–3.14 in 7.36.
 - **PELModuli.** M0–M1 (PEL data, PEL-type abelian schemes and moduli problems), M2.8–M2.10
   (representability and smoothness at good primes, universal family, Kodaira–Spencer isomorphism),
   M3.6/M4.3 (generic-fibre decomposition into `ker¹(ℚ,G)`-indexed canonical Shimura pieces for
@@ -4427,6 +4499,11 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   (Tate and analytic cusp parameters), 5.2 (integral coarse modular curves), 5.13 (the fixed-pairing
   compactified curve), 9.1 (compactified Hecke degeneracy maps), and its import of ModularCurves
   Layer 10.
+- **PadicHodgeTheory.** §0.5 (semistable periods `B_st`) and §8.4 (absolute Hodge tensors under the de
+  Rham comparison, over complete discretely valued fields of characteristic zero with perfect residue
+  field) are used in 7.36.
+- **CrystallineCohomology.** §CR.5.3 (the log crystalline site and its crystals) is used in 7.36 for the
+  log Dieudonné crystals of degenerating abelian schemes.
 
 ## References
 
@@ -4494,4 +4571,6 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   structure, II*, Forum Math. Pi 14 (2026), e14; publisher PDF: Theorem 7.1.8, p. 74.
 - [MP19] K. Madapusi Pera, *Toroidal compactifications of integral models of Shimura varieties of Hodge
   type*, arXiv:1211.1731v6, published Ann. Sci. Éc. Norm. Supér. 52 (2019); arXiv pagination: Theorem 1,
-  p. 3; Corollary 4.1.11 and its proof, p. 73.
+  p. 3; Proposition 1.3.5, p. 14; Propositions 1.4.8 and 1.4.10, pp. 18–19; Corollary 3.3.9 and Theorem
+  3.4.3, pp. 56–58; §§3.5–3.7, pp. 59–69; Theorem 4.1.5, pp. 71–72; Corollary 4.1.11 and its proof, p. 73;
+  §4.2, pp. 74–79; Appendices A.1–A.2, pp. 89–96.
