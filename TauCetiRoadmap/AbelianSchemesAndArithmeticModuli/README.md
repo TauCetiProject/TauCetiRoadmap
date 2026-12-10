@@ -373,7 +373,8 @@ connected fibres. On points it is a direct summand of the fppf sheaf `Aⁿ`, pro
 assertion without changing its values by sheafification. (Conrad, *Gross–Zagier revisited*, §7,
 Theorem 7.2 and its proof, pp. 101–102, and Theorem 7.5, p. 103; Chai–Conrad–Oort, §1.7.4.)
 *Needs:* A0.1, A1.1–A1.2; finite projective modules and their splittings; Tau Ceti
-`GroupScheme/Kernel`; Mathlib's subcanonical fppf topology.
+`GroupScheme/Kernel`; Mathlib's subcanonical fppf topology; A1.9(1) and (4) for the ring
+`End_S(A)` and its action on points.
 
 **Checks.**
 
@@ -690,8 +691,9 @@ for all abelian schemes, with no commutativity hypothesis. Prove:
    `O ⊗_ℤ O_S`-module. Over `Spec K`, `Lie(f)` corresponds through the field adapters to Tau
    Ceti's `AbelianVariety.tangentSpaceMap` on the Zariski tangent space at zero, which has the
    identity and composition laws `AbelianVariety.tangentSpaceMap_id` and
-   `AbelianVariety.tangentSpaceMap_comp`; that comparison, additivity and the statements over a
-   general base are part of this target.
+   `AbelianVariety.tangentSpaceMap_comp`; that comparison, additivity with the isomorphism
+   `Ω¹_{X ×_S Y/S} ≅ pr₁^*Ω¹_{X/S} ⊕ pr₂^*Ω¹_{Y/S}` for `S`-schemes `X, Y` on which its route above
+   rests, and the statements over a general base are part of this target.
 
 All of this follows from the definitions with A0.1–A0.3, A1.1–A1.3 and A1.7; no source is
 needed. The API is AbelianScheme.homGroup, AbelianScheme.endRing, AbelianScheme.mulBy_eq_intCast,
@@ -2042,6 +2044,7 @@ Apply each additive realization to the split projector defining `B`. Covariant r
 give its tensor summand; contravariant ones give the Hom summand. This deduces the comparisons
 from Conrad, §7, the splitting proof of Theorem 7.2, pp. 101–102, and the realization theories of
 A1.3, A4.1–A4.3 and A4.CR.7.2 with their source locators. *Needs:* A1.3, A1.3a;
+A1.9(6) for the action on `Lie(A/S)`;
 A4.1–A4.3 for the Tate and de Rham comparisons; A4.5–A4.6 and A4.CR.7.2 for the crystalline
 comparison, with CrystallineCohomology CR.1 and CR.7.1 supplying its site and coefficient calculus.
 
