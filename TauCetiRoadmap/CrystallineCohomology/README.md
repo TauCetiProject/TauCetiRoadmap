@@ -397,24 +397,49 @@ In particular the sign remains part of the integral convention at `p=2`.
   `AlgebraicGeometry.Scheme.smallEtaleTopology`, `AlgebraicGeometry.Scheme.IdealSheafData`,
   `AlgebraicGeometry.Proj`, `CategoryTheory.Ind`.
 
-### From Tau Ceti (pinned at `a91d3aafa8cd3e6bc33dfde0d7677ed0f1625039`)
+### From Tau Ceti (pinned at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`)
 
 - `TauCeti.Associative.dividedPower` and `TauCeti.Associative.dividedPower_eq_dpow` (`xⁿ/n!` in a
   `ℚ`-algebra, agreeing with Mathlib's rational divided powers), `TauCeti.nilpotentExpUnit`
   (the exponential of a nilpotent element), and `TauCeti.teichmuller` (Teichmüller units of a local
   field with finite residue field), from `TauCeti.RingTheory.DividedPowers.Associative`,
-  `TauCeti.RingTheory.Nilpotent.Exp` and `TauCeti.RingTheory.Henselian.Teichmuller`, respectively.
+  `TauCeti.RingTheory.Nilpotent.Exp.Basic` and `TauCeti.RingTheory.Henselian.Teichmuller.Basic`,
+  respectively.
   The last map is defined on residue-field units of any Henselian local ring with finite residue
   field; reduction composed with it is the identity.
 - **Witt completeness and Frobenius.** `TauCeti.RingTheory.WittVector.Complete` supplies
   `WittVector.isAdicComplete_span_p_teichmuller`: for a perfect characteristic-p commutative ring
   `R` complete for `(ϖ)`, `W(R)` is complete for `(p, [ϖ])`. It also supplies
   `TauCeti.WittVector.completeSpace_and_t2Space_adicTopology_span_p_teichmuller` for the corresponding
-  complete Hausdorff adic topology. `TauCeti.RingTheory.WittVector.Frobenius` supplies
+  complete Hausdorff adic topology. `TauCeti.RingTheory.WittVector.Frobenius.Basic` supplies
   `WittVector.frobenius_teichmuller` (`F([r]) = [r]^p` in characteristic p),
   `WittVector.frobeniusEquiv_symm_teichmuller` for perfect `R`, and
   `TauCeti.WittVector.continuous_frobenius` and `continuous_frobeniusEquiv_symm` for the
   `(p, [ϖ])`-adic topology. These inputs are consumed as library results.
+- **Local rings for log regularity** (§CR.5:log-algebra.8 and §CR.5:log-algebra.9).
+  `TauCeti.exists_residueFieldSection` (`TauCeti.RingTheory.LocalRing.CoefficientField`): a
+  complete local ring containing a field has a coefficient field. `MvPowerSeries.eval₂_surjective`
+  (`TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic`): let S be complete and Hausdorff for the
+  I-adic topology, `a₁, …, a_r` generate I, and `φ : R → S` be continuous with `R → S/I` onto;
+  then every element of S is a power series over R evaluated through φ at the `a_i`.
+  `AddSubmonoid.FG.ringKrullDim_addMonoidAlgebra` (`TauCeti.Algebra.MonoidAlgebra.KrullDimension`):
+  over a field, the algebra of a finitely generated submonoid of a torsion-free abelian group has
+  Krull dimension the rank of the group it generates.
+  `TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq`
+  (`TauCeti.RingTheory.KrullDimension.Fiber`): a homomorphism of local rings with going down, into a
+  noetherian ring, under which the maximal ideal of the source generates that of the target,
+  preserves Krull dimension. For the colimit of the étale neighbourhoods of a local ring pointed in
+  a field (the strict henselization when the field is a separable closure of the residue field):
+  `TauCeti.StrictHenselization.indEtale` (it is ind-étale),
+  `TauCeti.StrictHenselization.isNoetherianRing` (it is noetherian when the base is),
+  `TauCeti.StrictHenselization.maximalIdeal_eq_map` (the base's maximal ideal generates its
+  maximal ideal), `TauCeti.StrictHenselization.quotientAlgEquiv` (it commutes with quotients by an
+  ideal) and `TauCeti.StrictHenselization.isRegularLocalRing_iff` (it is regular exactly when the
+  base is), from `TauCeti.RingTheory.StrictHenselization.IndEtale`,
+  `TauCeti.RingTheory.StrictHenselization.Noetherian`,
+  `TauCeti.RingTheory.StrictHenselization.MaximalIdeal`,
+  `TauCeti.RingTheory.StrictHenselization.Quotient` and
+  `TauCeti.RingTheory.RegularLocalRing.StrictHenselization`.
 
 ### From TauCetiRoadmap roadmaps
 
@@ -576,8 +601,9 @@ In particular the sign remains part of the integral convention at `p=2`.
   `leray_spectral_sequence`, for general sites.
 - **SchemeAndStackFoundations**, §0.12: *Scheme.isHenselization_strictLocalRing*, the
   identification of the étale local ring at a geometric point with the strict henselization of
-  the Zariski local ring. CR.5:log-algebra.9 uses it to read log regularity at a geometric point
-  on the Zariski local ring of a chart.
+  the Zariski local ring. CR.5:log-algebra.8 (*Kato's structure theorem at a point*) and
+  CR.5:log-algebra.9 use it to read log regularity at a geometric point on the Zariski local ring
+  at its image.
 
 ## How to read the build
 
