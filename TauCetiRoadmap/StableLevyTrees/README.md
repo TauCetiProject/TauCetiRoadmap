@@ -12,14 +12,18 @@ the image of Lebesgue measure as its mass measure.
 Headline theorems:
 
 - **The tree along an ancestral line.** Under `N`, for a time `s` sampled from the local time at
-  level `a`, the subtrees grafted on the ancestral line of `p(s)` are coded by the excursions of the
-  height paths before and after `s` above their running minima. Their law is a mixture: draw
-  `(μ, ν)` from the law `M_a` of `(dU¹, dU²)` on `[0, a]`, `(U¹, U²)` the subordinator of exponent
-  `(u^α − v^α)/(u − v)`; then the grafts before and after `s` are independent Poisson measures of
-  intensities `μ(dt) ⊗ N` and `ν(dt) ⊗ N`. The mixing pair is not identified with the measures
+  level `a > 0`, the subtrees grafted on the ancestral line of `p(s)` are coded by the excursions of
+  the height paths before and after `s` above their running minima, and the line itself carries no
+  mass. With `h` the excursion height under `N`, §1.4 states the Poisson law, of intensity
+  `μ(dt) ⊗ N(h ∈ ·)`, of the grafts of the killed height `H^μ` started from `μ`, and the Laplace
+  functional of the sum of the two graft measures, averaged over the marks:
+  `exp(−α ∫_0^a (N(1 − e^{−Φ(t, h)}))^{α−1} dt)` for Borel `Φ ≥ 0`. With StableHeightProcess §4.5,
+  the first gives the law of the ordered pair as a mixture: draw `(μ, ν)` from the law `M_a` of
+  `(dU¹, dU²)` on `[0, a]`, `(U¹, U²)` the subordinator of exponent `(u^α − v^α)/(u − v)`; given this
+  auxiliary pair, the grafts before and after `s` are independent Poisson measures of intensities
+  `μ(dt) ⊗ N(h ∈ ·)` and `ν(dt) ⊗ N(h ∈ ·)`. The auxiliary pair is not the pair of measures
   `(η_s, ρ_s)` at the mark (in Duquesne and Le Gall's conditional form the past goes with `η_s` and
-  the future with `ρ_s`). The Laplace functional, averaged over the marks, is
-  `exp(−α ∫_0^a (N(1 − e^{−Φ(t, ·)}))^{α−1} dt)`, and the line itself carries no mass.
+  the future with `ρ_s`).
 - **The dimension of `T_α`.** Almost surely the Hausdorff dimension and the lower and upper
   box-counting dimensions of `T_α` equal `α/(α − 1)`; this is `3` at `α = 3/2`.
 - **The forest invariance principle.** Let `ν` be a critical offspring law whose Łukasiewicz walk
@@ -88,9 +92,10 @@ pages); `DLG05`, `DLG06` by arXiv pages; `K`, `D03` by journal pages.
   everywhere at each level `a ≥ 0` (`IsLevelLocalTime.ae_eq`; negative levels are unconstrained).
   Borel versions of `L`, `H`, `h`, `hexc` exist, and any two versions agree almost everywhere.
 - **The case `α = 2` (Checks only).** `ψ(λ) = λ²` gives `X = √2 B` with `B` standard Brownian motion
-  (K, p. 546; D03, p. 1002, writes `X = B/√2`, with `ψ(λ) = λ²/4`). Then `H = X − I` (DLG, (1.7),
-  `β = 1`), `H^exc = √2 e` with `e` the normalized Brownian excursion, and `T₂` is
-  ContinuumRandomTrees' `crtClass e = T_{2e}` with distances multiplied by `2^{−1/2}`.
+  (K, p. 546). D03, p. 1002, writes `X = B/√2`, whose exponent is `λ²/4`, although it fixes
+  `ψ(λ) = λ^α` there and in (H), p. 1005. Then `H = X − I` (DLG, (1.7), `β = 1`), `H^exc = √2 e`
+  with `e` the normalized Brownian excursion, and `T₂` is ContinuumRandomTrees' `crtClass e = T_{2e}`
+  with distances multiplied by `2^{−1/2}`.
 - **Trees** are ContinuumRandomTrees' (ContinuumRandomTrees §§2.1–3.2): `CodedTree g` for
   `g ∈ C([0, 1], ℝ)`, rooted at the class of `0`, with
   `codingDist g s u = g(s) + g(u) − 2 min_{[s∧u, s∨u]} g` and the image of Lebesgue measure;
@@ -192,7 +197,8 @@ Define `excursionCoding h ω = unitTime ζ (h ω)`; `IsLevelOccupation g c L` fo
   `IsLevelOccupation g c` agree at almost every level.
 
 On the tree, `ℓ^a = p_*L^a` is carried by the level `a` and `m = ∫ ℓ^a da`. (DLG05, Theorem 4.2,
-p. 21, `ℓ^a` as the image of `dΛ^a_s`, and (29), p. 26; DLG, Proposition 1.3.3 and (1.25), p. 36.)
+p. 21, and its proof, p. 22, `ℓ^a` as the image of `dΛ^a_s`, and (29), p. 26; DLG, Proposition 1.3.3
+and (1.25), p. 36.)
 Routes (proved here):
 
 1. *Transport.* Take `Λ` from StableHeightProcess §3.3 (`IsExcursionHeight.exists_isLevelLocalTime`):
@@ -356,15 +362,23 @@ Prove:
 p. 28, and its proof, pp. 28–29, with `ψ'(u) = αu^{α−1}` and `e^{−aψ'(0)} = 1`, `ψ'(0)` being
 DLG's drift coefficient, `0` here; DLG06, Theorem 4.2, p. 16.)
 
-**The mixture form.** With StableHeightProcess §4.5 and §1.3 (d), the two items give the law of
-`markedGrafts h s` under `N(dω) Λ^a_ω(ds)`: draw `(μ, ν)` from `M_a`; the grafts before and after
-`s` are independent Poisson measures of intensities `μ(dt) ⊗ N(h ∈ ·)` and `ν(dt) ⊗ N(h ∈ ·)`. It
-is a law of the grafts alone, not a Poisson law given the actual measures at the mark (DLG05's
-conditional form, (17), p. 17, and Corollary 3.5, p. 18, with the future driven by `ρ_s` and the
-past by `η_s`, which is not used here). DLG05, p. 29, states the same mixture with tree marks,
-Poisson with intensity `1_{[0,a]}(t) dU_t Θ(dT)` given an auxiliary subordinator `U` of exponent
-`ψ'`; read on codings, its marks are the path marks of §1.3 (e). The intensity `μ ⊗ N.map h` is
-σ-finite, as `Measure.prod` needs, although a measurable image of a σ-finite measure need not be:
+**The mixture form** (a consequence of the first item, not a target). Give the point measures on
+`ℝ × C(ℝ≥0, ℝ)` the σ-algebra generated by the maps `P ↦ P(B)`, `B` Borel. Route 2 below, with
+`Φ = 1_B`, makes `k ↦ P^k(B)` Borel on `C(ℝ≥0, ℝ)` for every Borel `B`, that is `k ↦ P^k`
+measurable. For measurable `G ≥ 0` on pairs of point measures (product σ-algebra), §1.3 (d)
+applies StableHeightProcess §4.5 to the Borel `F(k, k') = G(P^k, P^{k'})`. For `M_a`-almost every
+`(μ, ν)` both measures satisfy the hypotheses of the first item with `A = a` (§1.3 (a)), so under
+`Q_μ ⊗ Q_ν` the pair `(P^k, P^{k'})` has the product of the Poisson laws of intensities
+`μ(dt) ⊗ N(h ∈ ·)` and `ν(dt) ⊗ N(h ∈ ·)`. Averaged against `M_a`, this product is the law of the
+ordered pair (grafts before `s`, grafts after `s`) under `N(dω) Λ^a_ω(ds)`: draw `(μ, ν)` from
+`M_a`; given this auxiliary pair, the two graft measures are independent Poisson measures of these
+intensities. It is not a Poisson law given the actual measures at the mark: in DLG05's conditional
+form the future goes with `ρ_s` ((17), p. 17) and the past with `η_s` (through the time reversal
+(iii), p. 17), and Corollary 3.5, p. 18, averages over them; that form is not used here. For the
+sum, DLG05, pp. 29–30, reads its Theorem 4.5 with tree marks as a Poisson measure of intensity
+`1_{[0,a]}(t) dU_t Θ(dT)` given an auxiliary subordinator `U` of exponent `ψ'`; read on codings,
+its marks are the path marks of §1.3 (e). The intensity `μ ⊗ N.map h` is σ-finite, as
+`Measure.prod` needs, although a measurable image of a σ-finite measure need not be:
 the windows `{ζ_k > 1/j}` (`ζ_k` Borel, §1.3 (e)) have finite mass `N(ζ > 1/j)`, as `ζ_{h(ω)} = ζ`
 `N`-almost everywhere (StableHeightProcess §2.4), and exhaust `N.map h` up to a null set. Routes:
 
@@ -707,7 +721,7 @@ Prove `tendsto_forest_walk_height_contour`: for every `IsHeightProcess Q H`, und
 in distribution in `D(ℝ≥0, ℝ³)` (`Cadlag (ℝ × ℝ × ℝ)`), with `C` the padded contour of §2.1. The
 height is not a continuous functional of the walk in the Skorokhod topology; its tightness is the
 content of the theorem. (DLG, Theorems 2.2.1, 2.3.1, 2.4.1 and Corollary 2.5.1, indexed by the space
-scale `p` with time scale `pγ_p`; D03, (H) and (10), p. 1006, and Lemma 4.4, p. 1019, for an
+scale `p` with time scale `pγ_p`; D03, (H), p. 1005, (10), p. 1006, and Lemma 4.4, p. 1019, for an
 increasing norming.) Route:
 
 1. *The walk.* SkorokhodSpace §4.5 (`tendstoInDistribution_stepPath_of_domainOfAttraction`, with
@@ -1409,10 +1423,10 @@ Two theorem names are also declared, for the finite-variance case, in ContinuumR
   Lemma 4.2.4, p. 102.
 - [DLG05] T. Duquesne and J.-F. Le Gall, *Probabilistic and fractal aspects of Lévy trees*, Probab.
   Theory Related Fields 131 (2005), 553–603; https://arxiv.org/abs/math/0501079v1. Cited: §1, p. 5;
-  p. 13; p. 16; (17), p. 17; Corollary 3.5, p. 18; Definition 4.1, p. 18; Theorem 4.2, p. 21; (29),
-  p. 26; §4.3 with `M_σ`, Theorem 4.5, (31) and its proof, pp. 28–29; Theorem 4.6 (i) and the
-  mixture reading of Theorem 4.5, p. 29; Proposition 5.2, p. 32; Corollary 5.3, p. 33; Theorem 5.5,
-  p. 35, and its proof, pp. 37–38, (45).
+  p. 13; p. 16; (17) and (iii), p. 17; Corollary 3.5, p. 18; Definition 4.1, p. 18; Theorem 4.2,
+  p. 21, and its proof, p. 22; (29), p. 26; §4.3 with `M_σ`, Theorem 4.5, (31) and its proof,
+  pp. 28–29; Theorem 4.6 (i), p. 29; the mixture reading of Theorem 4.5, pp. 29–30;
+  Proposition 5.2, p. 32; Corollary 5.3, p. 33; Theorem 5.5, p. 35, and its proof, pp. 37–38, (45).
 - [DLG06] T. Duquesne and J.-F. Le Gall, *The Hausdorff measure of stable trees*, ALEA Lat. Am. J.
   Probab. Math. Stat. 1 (2006), 393–415; https://arxiv.org/abs/math/0509690. Cited: (19), p. 13;
   (20)–(21), pp. 14–15; Theorem 4.2, p. 16; Proposition 5.1 and its proof, (23)–(27), pp. 16–18.
@@ -1424,7 +1438,7 @@ Two theorem names are also declared, for the finite-variance case, in ContinuumR
   pp. 553–555, Remark 2, p. 555, §3.3, pp. 555–557.
 - [D03] T. Duquesne, *A limit theorem for the contour process of conditioned Galton–Watson trees*,
   Ann. Probab. 31 (2003), no. 2, 996–1027; https://doi.org/10.1214/aop/1048516543. Cited: (2),
-  p. 1000; p. 1002; p. 1004; p. 1008; (H), Theorem 3.1 and (10), p. 1006; (13), p. 1012;
+  p. 1000; p. 1002; p. 1004; (H), p. 1005; Theorem 3.1 and (10), p. 1006; p. 1008; (13), p. 1012;
   Proposition 4.3, p. 1018; (30), p. 1019; Lemmas 4.4–4.6 and (35)–(37), pp. 1019–1022.
 - Feller, *An introduction to probability theory and its applications*, vol. II, 2nd ed., Wiley,
   1971: §XVII.5, Theorem 3, p. 580 (also cited by K, p. 544).
