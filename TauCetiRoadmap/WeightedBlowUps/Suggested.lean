@@ -31,17 +31,19 @@ Not statable at the pins:
 * that `Proj_X(R)` is the coarse moduli space of the stack-theoretic `𝒫roj_X(R)`, that `P(w)` is the
   coarse space of the weighted projective stack `𝒫(w)` and that `𝒫(d w) → 𝒫(w)` is a relative gerbe
   with relative inertia `μ_d`, and that the classical weighted blow-up is the coarse space of the
-  weighted blow-up `𝒫roj_X(I_•)` (README §§1.3, 2.2, 4.5): the pinned libraries have no algebraic
-  stacks, quotient stacks `[W/𝔾_m]`, gerbes or coarse moduli spaces (SchemeAndStackFoundations
-  §§1.18–1.23);
+  weighted blow-up `𝒫roj_X(I_•)` (README §§1.3, 2.2, 4.5): the pinned Tau Ceti has stacks in
+  groupoids, the fppf quotient stack of an action (`CategoryTheory.Over.actionQuotient`) and
+  relative gerbes (`CategoryTheory.Pseudofunctor.StrongTrans.IsRelativeGerbe`), but the pinned
+  libraries have no algebraic stacks, coarse moduli spaces or relative inertia
+  (SchemeAndStackFoundations §§1.18–1.23);
 * the global form of the coarse-space theorem over a quasi-compact scheme `X` (README §4.5): it
   needs the graded quasi-coherent algebra `⊕ I_n tⁿ` of a filtration of ideal sheaves, a construction
   of README §3.1; the pinned Tau Ceti builds it only for the powers of one ideal sheaf
   (`AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebra`);
 * the model over any base (README §6.1): the weighted blow-up of `𝔸^k_S` is the quotient stack
   `[(𝔸^{k+1}_S ∖ V(x′))/𝔾_m]`, smooth over `S`, Deligne–Mumford exactly where the weights are
-  invertible, compatible with flat pullback; it lacks quotient stacks and the Deligne–Mumford
-  property;
+  invertible, compatible with flat pullback; it lacks algebraic stacks, smooth morphisms of them and
+  the Deligne–Mumford property;
 * the correspondence between nonzero integrally closed Rees algebras and idealistic exponents on an
   integral Noetherian Nagata scheme (README §5.3; Quek, Corollary 2.11): it lacks the
   Zariski–Riemann space of a scheme (AdicCoefficientsAndComparisonsPartII §PA.1) with its sheaf of
