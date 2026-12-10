@@ -201,6 +201,7 @@ body:
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
+        - ContinuumRandomTrees
         - ConvexAnalysisAndDuality
         - ConvexLifting
         - ConvolutionLayersAdjointsAndSpectra
@@ -564,6 +565,7 @@ body:
         - LogSobolevForMarkovChains
         - LogicAndDefinabilityInNumberTheory
         - LogicAndDefinabilityInNumberTheoryPartII
+        - LongitudinalIndexTheory
         - LorentzianGeometry
         - LovaszLocalLemma
         - LovaszThetaFunction
@@ -718,6 +720,7 @@ body:
         - PeriodsAndSpecialValues
         - PhiGammaModulesAndIwasawaCohomology
         - PivotalSpherical
+        - PlanarMaps
         - Poincare3D
         - PoincareBendixson
         - PointProcessLikelihood
@@ -775,6 +778,7 @@ body:
         - QuantumErrorCorrection
         - QuantumFoundations
         - QuantumGroups
+        - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
