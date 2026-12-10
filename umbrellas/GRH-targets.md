@@ -1114,9 +1114,9 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `EtaleCohomologyFoundations.F.10.5` — §F.10.5 Derived coefficient descent along a finite torsor (fp: a70e6ede4ca6; needs: EnhancedDerivedSheaves.0.1, EnhancedDerivedSheaves.0.2, EnhancedDerivedSheaves.0.3, EnhancedDerivedSheaves.0.4, EtaleCohomologyFoundations.F.0.2, EtaleCohomologyFoundations.F.1)
 
 ## EulerSystemsAndKolyvaginSystems
-- [ ] `EulerSystemsAndKolyvaginSystems.1.1` — §1.1 The fields K[q], K[r] and their Galois groups (fp: 0188208dcd85; needs: ClassFieldTheory.13.1)
-- [ ] `EulerSystemsAndKolyvaginSystems.1.2` — §1.2 Finite and singular parts at an unramified prime (serves: SelmerBoundsForAnticyclotomicTwists; fp: ecbc81455a40; needs: ArithmeticGaloisDuality.R02.2.3, ClassFieldTheory.5.1, ClassFieldTheory.7.1, SelmerIwasawaCohomology.2.7)
-- [ ] `EulerSystemsAndKolyvaginSystems.3.1` — §3.1 The norm and Kolyvagin derivative operators (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: 2e27686cb3fa; needs: EulerSystemsAndKolyvaginSystems.1.1)
+- [ ] `EulerSystemsAndKolyvaginSystems.1.1` — §1.1 The fields K[q], K[r] and their Galois groups (fp: 358fdee08ec6; needs: ClassFieldTheory.13.1)
+- [ ] `EulerSystemsAndKolyvaginSystems.1.2` — §1.2 Finite and singular parts at an unramified prime (serves: SelmerBoundsForAnticyclotomicTwists; fp: 07ce5a3f67c2; needs: ArithmeticGaloisDuality.R02.2.3, ClassFieldTheory.5.1, ClassFieldTheory.7.1, SelmerIwasawaCohomology.2.7)
+- [ ] `EulerSystemsAndKolyvaginSystems.3.1` — §3.1 The norm and Kolyvagin derivative operators (serves: IdelicReciprocityCountsAndCyclotomicClassGroups; fp: 5be959898b7d; needs: EulerSystemsAndKolyvaginSystems.1.1)
 
 ## ExplicitCharacterSumsAndSieves
 - [ ] `ExplicitCharacterSumsAndSieves.0.4` — §0.4 the character interval sum and its maximum (fp: 4a350a113907; needs: none)
