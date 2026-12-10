@@ -1,238 +1,92 @@
 # Roadmap: integral quadratic forms and lattices
 
-**Summary.** This roadmap develops the arithmetic of integral symmetric lattices over `ℤ` and
-`ℤ_p` on Tau Ceti's native `TauCeti.IntegralLattice` carrier. The archived
-[integral-lattices foundation](../../Completed/IntegralLattices/README.md) stops at the carrier,
-duality, discriminant groups and forms, overlattice gluing and the ADE discriminant
-calculations, and Tau Ceti implements that foundation together with signature, radical quotient,
-scale and norm ideals, level, minima, successive minima, bounded-norm finiteness, finiteness of
-`O(L)` and Hermite's inequality (§*From Tau Ceti*). Tau Ceti also proves, at the pin, Nikulin's
-relations among his generators, the Gauss-sum invariants of all of them and his classification of
-finite quadratic forms by their bilinear form and Gauss-sum invariant, Milgram's theorem and van
-der Blij's congruence; Minkowski's second theorem and reduction theory; localization, Jordan
-splittings over a discrete valuation ring with the invariance of their ranks and parity types,
-the classification of `ℤ_p`-lattices at odd `p` and of `ℤ₂`-lattices unimodular at `2`, and Cho's
-dyadic density exponents; the genus relation with its finite test, the class sets, class numbers
-and masses, Kneser neighbours and the local stabilizers; the classification of positive definite
-unimodular lattices of rank at most 9, the rank-16 pair, `|O(E₈)|`, the mass of the genus of
-`E₈` and the failure of cancellation; the local densities with their odd-prime values and the
-convergent Euler products of their normalized good-prime factors; and the Euclidean volumes of
-`SO(n)` and `O(n)` (§*From Tau Ceti*, by declaration). This roadmap starts there and consumes
-all of it. It builds the bilinear classification of finite symmetric pairings; the general
-dyadic classification and the Conway–Sloane symbols; the binary dictionary to quadratic orders;
-the adelic class and spinor-genus interfaces; Nikulin's existence theorems and the existence
-theory of primitive embeddings; the classification of indefinite unimodular lattices; and the
-comparison of the Riemannian volume of `SO(n)` with Tau Ceti's Euclidean Haar measure.
+**Summary.** An integral lattice is a full ℤ-submodule L of a rational vector space V, with a
+symmetric rational bilinear form B that takes integer values on L. The lattice is even when every
+norm B(x, x) is even. Two lattices lie in one genus when they have the same signature and are
+isometric over the p-adic integers ℤ_p for every prime p, and in one class when they are isometric
+over ℤ. A genus can hold several classes: E₈ ⊕ E₈ and D₁₆⁺ lie in one genus and are not isometric.
 
-The principal results of this roadmap are:
+This roadmap develops the arithmetic of these lattices over ℤ and ℤ_p, and much of it turns on the
+discriminant form. The dual lattice L^⋆ is the set of vectors of V pairing integrally with L. For
+nondegenerate L the discriminant group L^⋆/L is finite, and for even L it carries the quadratic form
+x̄ ↦ B(x, x)/2 mod ℤ; Nikulin's values, taken modulo 2ℤ, are halved here. L is unimodular when its
+discriminant group is trivial.
 
-1. the classification of indefinite unimodular lattices of both parities;
-2. the Conway–Sloane symbols of the genus and the adelic class and spinor-genus dictionary;
-3. Nikulin's existence theory for even lattices, for `2`-elementary lattices and for primitive
-   embeddings into even unimodular lattices.
+Nikulin's existence theory comes first. Two even nondegenerate lattices lie in one genus exactly
+when they have the same signature and isometric discriminant forms. Evenness cannot be dropped: I₈
+and E₈ have the same signature and trivial discriminant groups, but I₈ is odd. Nikulin's
+Theorem 1.10.1 says that an even lattice of signature (t₊, t₋) with a given nondegenerate
+discriminant form q exists exactly when four explicit conditions hold. The first asks that t₊ − t₋
+be congruent modulo 8 to the Gauss-sum invariant of q, and the second that t₊ + t₋ be at least the
+least number of generators of the group of q. The other two compare determinants at primes where
+this bound is an equality for the p-primary part, the one at 2 lapsing in an explicit exceptional
+case. When the bound is strict, the first two suffice.
 
-**Where this roadmap stops.** Every result whose proof passes through Eichler's theorem is
-outside it. That is Nikulin's uniqueness theorem 1.13.2 with Corollaries 1.13.3–1.13.5, the
-surjectivity theorems 1.14.2 and 3.6.3, the uniqueness of primitive embeddings 1.14.4, and the
-statement of Theorem 3.6.2 that the invariants determine an indefinite 2-elementary lattice up to
-isometry. Eichler's theorem itself, strong approximation for `Spin`, the Smith–Minkowski–Siegel
-mass formula and the dyadic smooth model belong to `OrthogonalTamagawaAndLatticeMass` (OTM), which
-consumes this roadmap. The Eichler-dependent Nikulin theory is `IntegralLatticesPartII`, which
-consumes this roadmap and OTM §0.3; nothing here consumes OTM, so the supply runs one way:
-IntegralLattices, then OTM, then `IntegralLatticesPartII`.
+An embedding of lattices is primitive when its cokernel is torsion-free. Nikulin's Theorem 1.12.4
+decides from signatures alone when such embeddings exist. Every even nondegenerate lattice of
+signature (t₊, t₋) embeds primitively into some even unimodular lattice of signature (l₊, l₋) if and
+only if l₊ − l₋ ≡ 0 (mod 8), t₊ ≤ l₊, t₋ ≤ l₋ and 2(t₊ + t₋) ≤ l₊ + l₋.
 
-Suggested homes, which follow Mathlib's directory conventions:
+The second main theorem classifies indefinite unimodular lattices, those with t₊ and t₋ both
+positive: two of them with the same signature and parity are isometric. An even one is
+`U^{min(t₊,t₋)} ⊕ E₈(±1)^{|t₊−t₋|/8}`, with U the hyperbolic plane, E₈(−1) the lattice E₈ with negated
+form, and the sign that of t₊ − t₋. An odd one is `⟨1⟩^{t₊} ⊕ ⟨−1⟩^{t₋}`. U and ⟨1⟩ ⊕ ⟨−1⟩ show that
+parity matters, and E₈ ⊕ E₈ and D₁₆⁺ that indefiniteness does.
 
-- `TauCeti/LinearAlgebra/IntegralLattice/` for Layers 1 and 2: finite quadratic forms,
-  reduction theory and automorphism groups;
-- `TauCeti/NumberTheory/IntegralLattice/` for Layers 3 to 7 and 9: localizations, Jordan
-  theory, the genus and its symbols, class numbers, spinor genera, Nikulin's existence theory,
-  the unimodular classification, and the local mass ingredients.
+The third is adelic. For nondegenerate L on V, the classes in its genus are in bijection with the
+double cosets O(V)(ℚ) \ O(V)(𝔸_f) / ∏_p K_p(L), with 𝔸_f the finite adeles and K_p(L) the stabilizer
+of the completion L_p in O(V_p). Proper classes correspond likewise to double cosets of SO(V). The
+genus of the binary lattice with norm form 4x² + 2xy + 6y² has two classes and three proper classes.
 
-## Scope and ownership
+The roadmap builds on Tau Ceti's lattice library, which implements the archived [integral-lattices
+foundation](../../Completed/IntegralLattices/README.md). From Global Quadratic Forms it takes the
+Hasse–Minkowski theorem and rational forms with prescribed admissible local invariants. Results
+whose proof passes through Eichler's theorem lie outside this roadmap. Eichler's theorem and the
+mass formula belong to `OrthogonalTamagawaAndLatticeMass`, which builds on this roadmap. Nikulin's
+uniqueness and surjectivity theorems are outside this roadmap; they are planned for a Part II that
+would build on both. Theta Series takes the rank-16 pair from here and gives nothing back.
 
-In scope: the arithmetic of integral lattices over `ℤ` and `ℤ_p`, as listed in the layers
-below. The Jordan theory over a discrete valuation ring and the dyadic Jordan combinatorics that
-3B and 3I record are Tau Ceti's, at that generality; this roadmap consumes them.
+Layers 0 and 2 are already in Tau Ceti. Layer 1 completes the theory of finite quadratic forms,
+Layer 3 builds the Conway–Sloane genus symbols, and Layer B treats binary lattices through quadratic
+orders. Layers 4 to 6 hold the main theorems; Layer 6 also shows that the Leech lattice is isometric
+to none of the 23 other reference lattices of rank 24. Layer 7 gathers the inputs of the mass
+formula, Layer 8 records what Theta Series takes, and Layer 9 tests a list of classes for
+completeness against the mass.
 
-Many milestones of the layers below are proved in Tau Ceti at the pin, and this roadmap consumes
-them rather than restating them: 1H, 1I, 1L, 2F, 2G, 3A, 3B, 3C, 3F, B1, B4, 4E, 4F, 4G, 6B, 6C,
-6D, 6G, 6H, 7A and 9B in full, 7G in ranks 0 and 1, and a part of each of 1G, 3D, 3I, B2, B3, B5,
-N0, N1, 4A, 5A, 5J, 7C and 7E. The rows of §*From Tau Ceti* name the declarations that supply
-each of them, and the paragraph after that table says which part of each partly native milestone
-is native; the rest of such a milestone is its target here. Exactly the milestones of the first
-list other than 7G carry "(native)" in their headings.
+## How to read the build
 
-The arithmetic dependencies are `GlobalQuadraticForms`, `RestrictedProducts`,
-`OrthogonalSpinGroups` and `RepresentationTheory/RootSystems`. What this roadmap uses of
-`QuadraticFormInvariants` (the local classification and the Hilbert symbol with its product
-formula), `ClassFieldTheory` (the cohomological product formula and ring class fields) and
-`GlobalNumberFields` (orders, `Pic` and `NarrowPic` with their finiteness) is implemented in Tau
-Ceti and consumed from there (§*From Tau Ceti*). The real-volume construction additionally consumes the
-native ball/radial measure, smooth metric and volume-density APIs, the early finite-dimensional
-matrix Lie-group construction in `RepresentationTheory/LieGroups`, and `DifferentialGeometry`
-12.1/12.4 for metric/density comparisons. Field, order, adelic, Spin and ADE carriers remain with
-their owners.
+Each layer states its milestones with a label, such as `3E`. Other roadmaps and the tables
+below cite these labels. One layer carries a letter instead of a number: Layer B holds the
+binary theory, and its milestones are `B1` to `B8`. Each layer ends with its Examples and a
+Dependencies table of direct prerequisites. Every prerequisite has one of four kinds:
 
-[Theta Series](../ThetaSeries/README.md) is not among them, because its relation to this
-roadmap runs the other way: it is a **consumer** of Layers 1, 2 and 6 here and supplies nothing
-to this roadmap. Its `Suggested.lean` imports the native Tau Ceti integral-lattice modules
-(the carrier, discriminant forms, orthogonal sums, overlattice index, rationalization and the ADE
-root lattices), not this roadmap's file; it builds the theta series of a positive definite
-lattice on its own real carrier and transports the rational carrier, the duality and
-discriminant-form theory and the reference lattices across its own bridge. This roadmap imports
-nothing from it, states no theta series, and has no milestone whose proof passes through one;
-§*Theta series* and Layer 8 set out exactly what is exported. There is no reverse Theta Series
-or `LFunctions` dependency. Real analysis does enter 7E through native sphere/ball measure, Gamma,
-charts, Jacobians and Fubini. The local/formal density dictionary of 7C is distinct from the
-successor's global Euler-product convergence and nonvanishing obligations.
+- **M**: a declaration that exists in Mathlib.
+- **T**: a declaration that exists in Tau Ceti.
+- **L**: an earlier milestone of this roadmap.
+- **R**: a prerequisite from another roadmap. Where that roadmap has fixed a Lean name, the
+  row names the **declaration**, and §*From other roadmaps* carries its type; a subject is
+  then never a prerequisite, so "the Picard group of an order" is not one and `Pic` is. Where the
+  supplier has fixed a milestone but no name, the row cites the layer, and the supplier table
+  gives the provisional name marked with an asterisk.
 
-### Ownership boundaries
+No prerequisite has any other kind. A Mathlib pull request, an external repository, a
+branch, and a future Mathlib version are all excluded.
 
-Restricted products and orthogonal point groups alone do not supply strong approximation,
-reduction, Tamagawa measures or integral smooth-model comparisons. Their generic arithmetic
-contracts are in `AdelicAlgebraicGroups` (AA0–AA4). OTM owns the following orthogonal
-specializations; the labels in the second column are used in this document only as names for
-the OTM sections in the third:
-
-| Orthogonal specialization | Label | Owner |
-| --- | --- | --- |
-| Eichler's theorem `cls⁺ L = spn⁺ L` for indefinite rank `≥ 3`, and the class-number finiteness that follows from it | 4D, and the rank-`≥ 3` half of 4E | OTM §0.3 |
-| the adelic decomposition of `SO(V)(ℚ) \ SO(V)(𝔸)` into class-indexed pieces | 7B | OTM §1.1 |
-| the identification of a local density with the Haar volume of a stabilizer in the Tamagawa normalization | one bullet of 7C | OTM §1.2 |
-| the volume theorem `vol(SO(V)(ℚ) \ SO(V)(𝔸)) = 2` | 7F | OTM §1.3, over GeometryOfNumbersAndQuadraticArithmetic §3.3 |
-| the Conway–Sloane mass formula and its checks | 7H | OTM §§2.3, 3.1 |
-| the rank-16 completeness statement, that the genus of `E₈²` has exactly two classes | 7I | OTM §4.1 |
-| Cho's smooth affine group scheme `𝒢_L` over `ℤ₂`, its special fibre and unipotent radical, and the closed formula it gives for the dyadic local density | 7D | OTM §§2.1–2.2 |
-
-OTM consumes this roadmap: §§0–4 for the lattice, Jordan, genus and spinor-genus carriers, 5A for
-the genus of an even lattice from its discriminant form, 6C–6D for the reference lattices, 6E for
-the separation of the rank-24 lattices by their root systems (the lattices of two rootful rows
-under the hypothesis that each row's root sublattice is its displayed root lattice, and every
-rootful row lattice from the Leech lattice), 6G for `|O(E₈)|`, 7A, 7C, 7E and 7G for masses,
-local counts, real volumes and low ranks, B1–B8 for the binary branch, and 9B for exhaustion
-from a mass. No milestone of this roadmap consumes OTM. The Nikulin results that need Eichler's
-theorem are therefore not milestones here; they are `IntegralLatticesPartII`'s, in the table
-below.
-
-The Jordan types, the bound/free classification and Cho's exponents `N_M`, `N_Q` and `N` that 3I
-records are Tau Ceti's (`DyadicJordanProfile` and its exponents); the dictionary from them to the
-2-adic symbol of 3E is this roadmap's, and constructing the dyadic model `𝒢_L` from them is OTM
-§2.1.
-
-Two more boundary facts about that successor are recorded here so that neither document drops
-them. First, 6D and 7I are one classification split across the boundary: Tau Ceti constructs
-`E₈²` and `D₁₆⁺` (`e8PowLattice 2`, `checkerboardPlusLattice 16`), proves them even unimodular
-of rank 16, in one genus, and non-isometric, which 6D records and consumes, and OTM §4.1 proves
-that they exhaust the genus; only the pair classifies rank 16. Second, OTM's
-lattice masses and genus-exhaustion statements are positive definite; its Eichler and
-class-finiteness statements concern indefinite lattices. The indefinite Siegel–Narain kernel, its
-theta lifts and indefinite Siegel–Weil identities remain `IndefiniteThetaAndSiegelWeil`'s.
-
-Out of scope, with the owner of each subject:
-
-| Subject | Owner |
-| --- | --- |
-| local quadratic forms, square classes, Witt/Brauer/Hasse/Clifford invariants, the Hilbert symbol, and dyadic classification | [Quadratic Form Invariants](../QuadraticFormInvariants/README.md) |
-| Hasse--Minkowski and global classification, representation, and realization of rational forms | [Global Quadratic Forms](../GlobalQuadraticForms/README.md) |
-| the groups `O(Q)`, `SO(Q)`, and `Spin(Q)`, the spinor norm, transvections, and local and finite-adelic spin groups | [Orthogonal and Spin Groups](../../Completed/OrthogonalSpinGroups/README.md) |
-| generic restricted products, compact-open families, and rational diagonals | [Restricted Products](../../Completed/RestrictedProducts/README.md) |
-| generic algebraic-group adelic points, strong approximation, reduction theory, Tamagawa measures, and the central-isogeny volume comparison | `AdelicAlgebraicGroups` AA0–AA4 and its actual earlier local/model contracts |
-| smoothening of an affine group scheme over `ℤ_p`, its special fibre, unipotent radical and reductive quotient, and the point counts of each | `OrthogonalTamagawaAndLatticeMass`, over the generic successors above |
-| the orthogonal specialization: strong approximation for `Spin`, `τ(SO_Q) = 2`, Eichler's theorem, the genus/spinor-genus comparison in rank `≥ 3`, the dyadic local density of 7D, and the Smith–Minkowski–Siegel mass formula | `OrthogonalTamagawaAndLatticeMass`, the successor that Orthogonal and Spin Groups names |
-| root systems, Weyl groups, `DynkinType`, the ADE classification | [Root Systems](../RepresentationTheory/RootSystems/README.md) |
-| Nikulin's uniqueness theorem 1.13.2 and Corollaries 1.13.3–1.13.5 (uniqueness in a genus, stabilization by `U` and `E₈(−1)`, splitting off `U` and `E₈(−1)`), the surjectivity of `O(T) → O(q_T)` (Theorem 1.14.2 with Proposition 1.14.1, and Theorem 3.6.3), the uniqueness of primitive embeddings (Theorem 1.14.4), the isometry-class half of Theorem 3.6.2, and the odd `p`-elementary classification; each proof passes through Eichler's theorem, together with the local integral spinor-image computations those proofs make | `IntegralLatticesPartII`, which consumes Layers 1, 3, 4 and 5 here and OTM §0.3 |
-| the 24 even unimodular positive definite lattices of rank 24: the 23 rootful glue constructions with their root sublattices, and the Leech lattice by Construction B with minimum 4 | [Rank-24 lattice constructions](../Rank24LatticeConstructions/README.md), Layers 3 and 6; this roadmap does not construct them and consumes none of that roadmap's milestones. 6E here proves, on the native lattices, that no rootful row lattice is isometric to the Leech lattice and that the lattices of two rootful rows are isometric only when the rows agree, the latter with the root sublattice of each row as a hypothesis |
-| the theta series `Θ_L` and the coset series `θ_γ` of a positive definite lattice, their `q`-expansions, their `T` and `S` transformation laws, the vector-valued law on discriminant cosets, every modularity statement about them, and every conclusion drawn from one — the closed formula `r_L(2m) = 240 σ₃(m)` in even unimodular rank 8, the theta identity of the rank-16 pair, the rank-24 identities with the Leech representation numbers | [Theta Series](../ThetaSeries/README.md), which consumes this roadmap and supplies nothing to it; §*Theta series* below and Layer 8 record what it takes |
-| Poisson summation for a full-rank `ℤ`-lattice in a real inner product space, and the Gaussian Fourier transform it is applied to | [Theta Series](../ThetaSeries/README.md), whose Layer 1 is the generic theorem; no milestone here consumes it |
-| the number-field theta kernel of an ideal lattice in the mixed space, its Mellin transform, and the functional equations of zeta and Hecke `L`-functions | [L-functions](../LFunctions/README.md), which consumes Theta Series' Poisson summation and is not a dependency of this roadmap |
-| number-field orders, conductors, raw proper fractional ideals, invertible proper fractional ideals, the ideal class monoid, `Pic`, and `NarrowPic` for the nonsplit binary branch | [Global Number Fields](../../Completed/GlobalNumberFields/README.md) |
-| ring class fields and their Artin isomorphisms, for every order of a number field | Tau Ceti, natively: `TauCeti.ClassFieldTheory.ringClassField` and `TauCeti.ClassFieldTheory.ringClassArtinEquiv` (§*From Tau Ceti*) |
-| modular forms of integral weight, Hecke theory, newforms | [Modular Forms](../ModularForms/README.md) |
-| automorphism groups of indefinite lattices — reflection subgroups, the Eichler criteria for `O(L)`-orbits, arithmeticity and fundamental domains, and Borcherds' method | `IndefiniteLatticeAutomorphisms`, a successor this roadmap names; it consumes 4F, B4 and the discriminant-form machinery of Layer 5, and is not consumed here |
-| the Siegel–Narain theta of an indefinite lattice — parametrized by a maximal positive definite subspace of `L ⊗ ℝ`, with convergence, the discriminant-coset refinement, the `S` and `T` laws, and `O(L)`-equivariance in the parameter — together with theta lifts, the indefinite Siegel–Weil theorem, and the genus averages it evaluates | `IndefiniteThetaAndSiegelWeil`, a successor this roadmap names; it consumes Layer 1 here, and Theta Series' Poisson summation and definite theory, and is not consumed here. ⚠ Theta Series is positive definite by construction — definiteness is the inner product of its ambient space, not a hypothesis it could drop — so the indefinite side is this successor's and is reached by no weakening of any Theta Series declaration |
-| the Witt group of nondegenerate finite quadratic modules — orthogonal sum, metabolic reduction, the Gauss-sign homomorphism to `ℤ/8`, and the equivalence of the trivial Witt class with the existence of a Lagrangian subgroup | `FiniteQuadraticModuleWittTheory`, a successor this roadmap names; it consumes 1G and 1H, whose metabolic predicate and Gauss-sign vanishing are its exact lattice-side inputs, and is not consumed here |
-
-The following subjects have no owner and are not part of this roadmap. They are listed so
-that a reader can see the boundary.
-
-- The Weil representation of `SL(2, ℤ)` on `ℂ[A_L]`, and the `SL(2, ℤ)` presentation
-  `⟨S, T | S⁴ = 1, (ST)³ = S²⟩`. Neither is a milestone here and neither is a milestone of
-  Theta Series, which proves its vector-valued law and its `Γ(N)`-modularity of the coset
-  series directly. A roadmap for the Weil representation would consume 1G and 1H here — the
-  finite-quadratic-module carrier and its Gauss-sign invariant are what the `S`-matrix is
-  stated in — together with Theta Series' Gauss-sum layer and the local formulas of
-  Scheithauer and Strömberg. No milestone of this roadmap acts on `ℂ[A_L]`.
-- Half-integral weight modular forms, hence the modularity of the theta series of a lattice of
-  **odd** rank. Theta Series carries an automorphy factor only in even rank `n = 2k`, where it
-  is the honest integer power `(-i)^k τ^k`, and this roadmap states no automorphy factor at
-  all; Modular Forms owns integral weight. No metaplectic group, theta multiplier or branch of
-  `√τ` appears in this portfolio.
-- The Siegel-Eisenstein/Weil-representation proof of the lattice mass formula is outside this
-  roadmap. OTM assembles the mass from an orthogonal adelic volume comparison; selected
-  generic numerical-volume inputs may have their own value-only Siegel–Weil proof. This does
-  not move the indefinite theta kernel or its identities out of `IndefiniteThetaAndSiegelWeil`,
-  and does not introduce a reverse Theta Series dependency.
-- Alternating integral lattices. The carrier of this roadmap is symmetric-bilinear
-  throughout — `isSymm` is a structure field of `IntegralLattice`, and every milestone reads
-  through it — so integral symplectic lattices, `Sp(2n, ℤ)`, the alternating Dirac pairing of an
-  electric–magnetic charge lattice, and Siegel modular forms are a different subject, not a gap
-  in this one, and are not to be grafted onto this carrier by weakening `isSymm`.
-- Lattices over the ring of integers of a number field. Every statement here is over `ℤ`
-  or `ℤ_p`.
-- Lattice reduction algorithms beyond the bounds that finiteness needs.
-- Sphere packing optimality, and constructions of lattices from codes.
-
-### Theta series
-
-The theta series of a lattice is owned by [Theta Series](../ThetaSeries/README.md), and the
-dependency between the two roadmaps runs one way: that roadmap consumes this one, and this one
-consumes nothing from it.
-
-**Owned there, and not consumed here.** `Θ_L` and the coset series `θ_γ` as holomorphic
-functions on `ℍ`; their convergence, holomorphy and `q`-expansions; Poisson summation for a
-full-rank `ℤ`-lattice in a real inner product space and the Gaussian Fourier transform it
-applies to; the translation law under `T` and the inversion law under `S`, scalar, at a general
-translate, and vector-valued on the discriminant group; the Gauss sums of a lattice with their
-reciprocity law; the level-one theorem and the Hecke–Schoeneberg theorem
-`Θ_L ∈ M_k(Γ₀(N), χ_L)`; every other modularity statement; and every conclusion drawn from one
-of these — that the theta series of an even unimodular lattice of rank 8 is `E₄`, hence
-`r_L(2m) = 240 σ₃(m)`; that the theta series of every even unimodular lattice of rank 16 is
-`E₄²`, so that the theta series does not determine the lattice; and the rank-24 identities
-with the Leech representation numbers. **This roadmap states no theta series of its own and
-proves nothing from one.** No milestone of Layers 0 to 7, B or 9 has a theta series, a modular
-form or a `q`-expansion among its inputs; `Suggested.lean` neither imports Theta Series nor
-names any of its declarations. Where the two roadmaps arrive at the same number, this one
-counts and that one expands: `r_{E₈}(2) = 240` here is the number of roots of `E₈` (2B, 6G),
-and the same value there is the `m = 1` case of a `q`-expansion.
-
-**Consumed there.** The carrier `IntegralLattice`, its predicates, the dual, the discriminant
-group and forms, the overlattice correspondence, the ADE lattices with their discriminant forms,
-shells, representation numbers and the covolume identity are Tau Ceti's native foundation, which
-Theta Series imports directly (§*From Tau Ceti*). From this roadmap it takes the
-generator classification of finite quadratic forms (1G), Milgram's theorem at every signature
-(1I), Jordan splittings and the genus (Layer 3), Nikulin's existence theory (Layer 5), and the
-unimodular classification in low rank, including the rank-16 pair `E₈²` and `D₁₆⁺` (6D). Theta
-Series transports these across its own Layer-2 bridge and adds no competing definition of any of
-them; its `D₁₆⁺` application is stated against 6D here. Layer 8 lists the exports row by row.
-
-**The bridge is theirs.** The two carriers are genuinely different objects — this roadmap's is
-a `ℤ`-submodule of a rational vector space with a rational bilinear form, in which
-definiteness is a predicate and indefinite and degenerate lattices are objects of the same
-type; theirs is a `Submodule ℤ E` in a real inner product space with `IsZLattice ℝ`, in which
-positive definiteness is structural. The comparison that identifies the invariants, the
-discriminant group and the discriminant forms across the two models lives in Theta Series
-(its Layer 2), not here, and is the only place they are compared. This roadmap adds no
-real-model carrier and no second dual-lattice notion.
-
-**Two things that look like duplication and are not.** Milgram's theorem at every signature
-(1I), proved arithmetically from the Gauss-sum invariant, is Tau Ceti's
-(`gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg`), consumed here and not restated;
-Theta Series proves the positive definite instance
-`∑_{γ ∈ A_L} e(q_L(γ)) = |A_L|^{1/2} e(n/8)` by theta asymptotics, for its own Gauss-sum layer.
-Both are wanted, the bridge identifies them, and neither is derived from the other. Likewise the shells `S_k(L)` and representation numbers
-`r_L(k)` are Tau Ceti's native counts in the rational carrier (label 2B); that they are the
-`q`-expansion coefficients of `Θ_L` is Theta Series' theorem, not a second definition here.
+Layer 0 is the native foundation and has no targets. Layer 1 completes the finite quadratic
+forms (the length `l`, the bilinear classification of finite symmetric pairings) over the native
+relations, Gauss-sum values, Theorem 1.11.3, Milgram's theorem and van der Blij's congruence.
+Layer 2 records the native Minkowski second theorem and reduction finiteness and has no target.
+Layer 3 records the native localization, Jordan splittings with their invariants, the odd-prime
+and unimodular dyadic classifications and the dyadic density exponents, and builds the general
+dyadic classification and the Conway–Sloane symbols of the native genus. Layer B is the binary
+theory through quadratic orders. Layer 4 builds the adelic class and spinor-genus interfaces
+that OTM's Eichler theorem consumes, over the native class sets, stabilizers and neighbours. Layer 5 is Nikulin's existence theory. Layer 6 classifies indefinite unimodular lattices
+and separates the rank-24 lattices, over the native definite classification in rank at most 9
+and the native rank-16 pair. Layer 7 records the native masses, local densities, Euler
+products and Euclidean volumes from which OTM assembles the mass formula, and proves the
+Conway–Sloane dictionary of 7C, the rank-2 mass and the Riemannian comparison for the real
+factor. Layer 8 records what Theta Series takes, and Layer 9 records the native
+completeness of a list of classes from the mass.
 
 ## Conventions
 
@@ -405,209 +259,6 @@ stated, is false in dimension at most 1, where a factor 2 becomes 1. The low ran
 are part of the statement of OTM's mass formula (the label 7H above), and 7G proves them here
 independently of it.
 
-## Exact supplier contracts
-
-### From Mathlib
-
-Each row is consumed by the milestones in the last column.
-
-| Declarations | File | Consumed by |
-| --- | --- | --- |
-| `QuadraticMap`, `exists_companion'`, `polar`, `polarBilin`, `ofPolar`, `LinearMap.BilinMap.toQuadraticMap`, `polar_self`, `two_nsmul_associated`, `QuadraticMap.PosDef`, `Matrix.toQuadraticForm'` | `Mathlib/LinearAlgebra/QuadraticForm/Basic.lean` | 0A, 0B, 0E, 2A |
-| `IsSymm`, `IsRefl`, `Nondegenerate`, `restrict`, `flip`, `Isometry`, `IsometryEquiv`, `Equivalent` | `Mathlib/LinearAlgebra/BilinearForm/` | 0A, 0G, 2G |
-| `LinearMap.BilinForm.toMatrix`, `Matrix.toBilin`, `toMatrix_apply`, `toMatrix_mul_basis_toMatrix`, `nondegenerate_iff_det_ne_zero` | `Mathlib/LinearAlgebra/Matrix/BilinearForm.lean` | 0A, 0C |
-| `LinearMap.BilinForm.baseChange`, `baseChange_tmul`, `IsSymm.baseChange` | `Mathlib/LinearAlgebra/BilinearForm/TensorProduct.lean` | 0E, 1A, 3A |
-| `dualSubmodule`, `dualSubmodule_span_of_basis`, `dualSubmodule_dualSubmodule_of_basis`, `dualSubmoduleToDual` | `Mathlib/LinearAlgebra/BilinearForm/DualLattice.lean` | 1B, 1C |
-| `Submodule.basisOfPid`, `Module.Basis.SmithNormalForm`, `Submodule.smithNormalFormOfRankEq` | `Mathlib/LinearAlgebra/FreeModule/PID.lean` | 1C, 4F |
-| `Submodule.natAbs_det_basis_change`, `AddSubgroup.index_eq_natAbs_det`, `AddSubgroup.relIndex_eq_natAbs_det`, `AddSubgroup.relIndex_eq_abs_det` | `Mathlib/LinearAlgebra/FreeModule/Finite/CardQuotient.lean` | 0C, 1C |
-| `Submodule.quotientEquivPiZMod` | `Mathlib/LinearAlgebra/FreeModule/Finite/Quotient.lean` | 1C |
-| `AddCommGroup.equiv_directSum_zmod_of_finite`, character duality | `Mathlib/GroupTheory/FiniteAbelian/Basic.lean`, `Duality.lean` | 1C, 1G |
-| `AddCircle`, `AddCircle.equivAddCircle`, `equivAddCircle_apply_mk` | `Mathlib/Topology/Instances/AddCircle/Defs.lean` | 1D, 1G |
-| `IsOrtho`, `iIsOrtho`, `orthogonal`, `nondegenerate_restrict_of_disjoint_orthogonal` | `Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean` | 0F, 3B |
-| `IsZLattice`, `ZLattice.rank`, fundamental domains | `Mathlib/Algebra/Module/ZLattice/Basic.lean` | 2A, 2D |
-| `ZLattice.covolume`, `covolume_eq_det`, `covolume_div_covolume_eq_relIndex`, `tendsto_card_div_pow` | `Mathlib/Algebra/Module/ZLattice/Covolume.lean` | 2D, 2E |
-| `exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` | `Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean` | 2E |
-| `sigPos`, `sigNeg`, `sigPos_add_sigNeg_add_radical`, `QuadraticForm.sigPos_of_equiv_weightedSumSquares`, `isometryEquivSignWeightedSumSquares` | `Mathlib/LinearAlgebra/QuadraticForm/Signature.lean`, `Real.lean` | 0E |
-| `CartanMatrix.A`, `CartanMatrix.D`, `CartanMatrix.E 6`, `CartanMatrix.E 7`, `CartanMatrix.E 8` | `Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean` | 0G, 6C |
-| `Matrix.PosDef`, `Matrix.PosSemidef`, congruence invariance | `Mathlib/LinearAlgebra/Matrix/PosDef.lean` | 0E |
-| `ℤ_[p]`, `ℚ_[p]`, Hensel's lemma, `PadicInt.unitCoeff` | `Mathlib/NumberTheory/Padics/` | 3A |
-| Gauss sums and quadratic characters | `Mathlib/NumberTheory/GaussSum.lean` | 1H |
-| `AddGroup.rank`, `AddGroup.rank_spec`, `AddGroup.rank_le` (the minimum size of a generating set; a finite group is finitely generated through `Monoid.fg_of_finite`) | `Mathlib/GroupTheory/Rank.lean`, `Mathlib/GroupTheory/Finiteness.lean` | 1G, 5B |
-| `DoubleCoset.Quotient` | `Mathlib/GroupTheory/DoubleCoset.lean` | 4B |
-| `legendreSym` (the Legendre symbol `(a | p)` of an integer `a` at a prime `p`, multiplicative in `a`) | `Mathlib/NumberTheory/LegendreSymbol/Basic.lean` | 7C |
-| `jacobiSym.quadratic_reciprocity` (reciprocity for the Jacobi symbol of odd natural numbers), `Nat.forall_exists_prime_gt_and_eq_mod` (Dirichlet's theorem: infinitely many primes in each invertible residue class), `isCyclic_subgroup_units` (a finite subgroup of the units of a domain is cyclic), `Subgroup.dense_or_isCyclic` (a subgroup of an archimedean ordered group is dense or cyclic) | `Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean`, `Mathlib/NumberTheory/LSeries/PrimesInAP.lean`, `Mathlib/RingTheory/IntegralDomain.lean`, `Mathlib/Topology/Algebra/Order/ArchimedeanDiscrete.lean` | B3 |
-
-Two limits of the Mathlib API shape this roadmap. The eigenvalue and determinant
-characterizations of `Matrix.PosDef` require `RCLike`, so positivity is used over `ℚ` through the
-native `isPosDef_iff` and `isPosDef_ofGramMatrix_iff`, and the real realization enters only
-through the native covolume identity `covolume_range_sq_eq_determinant`. The splitting results in `BilinearForm/Orthogonal.lean` are stated
-over a field, so the native splitting theorem (label 0F) proves the correct statement over `ℤ`, where the hypothesis
-is unimodularity and not nondegeneracy.
-
-### From Tau Ceti
-
-| Declarations | Location | Consumed by |
-| --- | --- | --- |
-| `squareClass`, `squareClass_eq_zero_iff`, `linearIndependent_squareClass_iff` | `TauCeti/FieldTheory/SquareClassGroup/Basic.lean` | 3C, 4C |
-| `Matrix.UnitaryGroup.toLinearIsometryEquiv` | `TauCeti/Analysis/Matrix/EuclideanLin.lean` | 2C |
-| box packing and doubling counts | `TauCeti/NumberTheory/GeometryOfNumbers/Doubling.lean` | 2E, 2G |
-| `TauCeti.IntegralLattice.scale` (the `ℤ`-action `a • L`, the form twist `L(a)`), `TauCeti.IntegralLattice.dualCarrier_smul` | `TauCeti/LinearAlgebra/IntegralLattice/Scaling.lean`, `TauCeti/LinearAlgebra/IntegralLattice/Dual/Scaling.lean` | 0A, 1B, B2, 6A |
-| `TauCeti.IntegralLattice.restrictFull`, `TauCeti.IntegralLattice.restrict`, `TauCeti.IntegralLattice.restrictFullIsometry` | `TauCeti/LinearAlgebra/IntegralLattice/Restriction.lean` | 0A, B1 |
-| `TauCeti.IntegralLattice.IsCharacteristicVector`, `TauCeti.IntegralLattice.isEven_iff_isCharacteristicVector_zero` | `TauCeti/LinearAlgebra/IntegralLattice/Characteristic/Basic.lean` | 1L, 6A, 6C |
-| `TauCeti.expCircle`, `TauCeti.expCircle_coe` | `TauCeti/Analysis/SpecialFunctions/Complex/Circle/Basic.lean` | 1D, 1H |
-| `TauCeti.FiniteQuadraticModule.IsMetabolic` | `TauCeti/LinearAlgebra/FiniteBilinearModule/Metabolic.lean` | 1G |
-| `TauCeti.FiniteQuadraticModule.gaussSign`, `TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_eq`, `TauCeti.FiniteQuadraticModule.gaussSign_prod`, `TauCeti.FiniteQuadraticModule.gaussSign_eq_zero_of_isMetabolic` | `TauCeti/LinearAlgebra/FiniteBilinearModule/GaussSum.lean` | 1H, 1I, 5B |
-| `TauCeti.IntegralLattice` with `ofSubmodule`, `ofBasis`, `ofGramMatrix`, `integralForm`, `IsNondegenerate`; `IntegralLattice.Isometry` and its group, `det`, `specialOrthogonalGroup` | `TauCeti/LinearAlgebra/IntegralLattice/Basic.lean`, `Isometry/Basic.lean`, `Isometry/Group.lean` | 0A, 2C; every layer |
-| `IsEven`, `quadraticForm`, `isEven_iff_exists_polarBilin_eq_integralForm`, `IsUnimodular` with `isUnimodular_iff_discriminant_eq_one` and `isUnimodular_iff_isUnit_gramDet` | `Even.lean`, `Quadratic.lean`, `Unimodular.lean` in `TauCeti/LinearAlgebra/IntegralLattice/` | 0A, 0B |
-| `gramMatrix`, `gramDet`, `determinant`, `discriminant`, `determinant_eq_mul_relIndex_sq`, `rationalFormClass`, `discr_rationalFormClass`, `signedDiscr_rationalFormClass` | `Gram.lean`, `Index.lean`, `RationalInvariants.lean` | 0C |
-| `scaleIdeal`, `normIdeal`, `isEven_iff_normIdeal_le_span_singleton_two`, `level`, `level_dvd_two_mul_determinant`, `IsEven.level_eq_addOrderOf` | `Ideals.lean`, `Level.lean` | 0D, 1J |
-| `radical`, `sigPos`, `sigNull`, `sigNeg`, `signature`, `signature_sum_eq_finrank`, `IsPosDef`, `IsNegDef`, `IsIndefinite`, `isPosDef_iff_isPosSemidef_and_nondegenerate`, `radicalQuotient`, `signature_radicalQuotient` | `Signature.lean`, `RadicalQuotient.lean` | 0E |
-| `orthogonalSum`, `determinant_orthogonalSum`, `orthogonalSplittingIsometry`, `unitNormSplittingIsometry`, `isCompl_orthogonal_of_restrict_bijective` | `Orthogonal/Sum.lean`, `Orthogonal/Isometry.lean`, `Orthogonal/UnitNorm.lean`, `Orthogonal/Splitting.lean` | 0F |
-| `a1`, `negativeA1`, `hyperbolicPlane`, `affineA1`, `affineA1RadicalQuotientIsometry`, `rankOne`, `coordinatePower`, `typeARootLattice`, `checkerboardLattice`, `typeE₆RootLattice`, `typeE₇RootLattice`, `typeE₈RootLattice`, `checkerboardPlusLattice`, `typeE₈IsometryD8Plus` | `Examples.lean`, `RankOne/Basic.lean`, `CoordinatePower.lean`, `RootLattice/` | 0G, 1K |
-| `RootfulNiemeierType` with `lattice`, `rootLattice`, `rootLattice_carrier_le_lattice_carrier`, `components_multiset_injective` and `span_vectorsOfNorm_two_lattice`; `leechLattice` with `vectorsOfNorm_two_leechLattice`; `Isometry.map_span_vectorsOfNorm` | `Rank24/RootSystems.lean`, `Rank24/Niemeier.lean`, `Rank24/Leech/Basic.lean`, `Rank24/Leech/Minimum.lean`, `PosDef/RepresentationNumber.lean` | 6E |
-| `rationalizationIsometry`, `ofIntegralForm`, `carrierIsometry` | `Rationalization.lean` | 1A |
-| `dualCarrier`, `dualPairingEquiv`, `isFullLattice_dualCarrier_iff_nondegenerate`, `dualCarrier_orthogonalSum` | `Dual/Basic.lean`, `Dual/Finiteness.lean`, `Discriminant/Operations.lean` | 1B |
-| `DiscriminantGroup`, `finite_discriminantGroup_iff_nondegenerate`, `natCard_discriminantGroup_eq_natAbs_gramDet`, `discriminantGroupInvariantFactorsEquiv`, `discriminantPairing`, `discriminantBilinearModule`, `discriminantQuadraticMap`, `discriminantQuadraticModule`, `discriminantQuadraticIsometryOrthogonalSum` | `Discriminant/` | 1C, 1D |
-| `IntermediateCarrier`, `intermediateCarrierOrderIsoDiscriminantSubgroup`, `isIntegral_iff_isIsotropic_discriminantSubgroup`, `isEven_iff_isIsotropic_discriminantSubgroup`, `IsIntegral.discriminant_mul_index_sq`, `isMetabolic_discriminantQuadraticModule_iff` | `Overlattice/` | 1E, 1F |
-| `FiniteBilinearModule`, `FiniteQuadraticModule`, their isometries, `restrict`, `prod`, `primaryDecomposition`, `IsIsotropic`, `IsLagrangian`, the orthogonal quotient, and Nikulin's generator decomposition `FiniteQuadraticModule.exists_isometry_prod_pi_generators` (Proposition 1.8.1); `gaussSign_dyadicU`, `gaussSign_dyadicV`, `gaussSign_dyadicCyclic` | `TauCeti/LinearAlgebra/FiniteBilinearModule/` (`Decomposition.lean`, `Primary/`, `Orthogonal/`, `Dyadic/GaussSum.lean`) | 1G, 1H |
-| `IsPosDef.finite_setOf_norm_le`, `IsPosDef.finite_vectorsOfNorm`, `IsPosDef.finite_isometry`, `vectorsOfNorm`, `representationNumber`, `minimum`, `kissingNumber`, `covolume_range_sq_eq_determinant`, `IsPosDef.minimum_le_rpow_mul_determinant_rpow`, `successiveMinimum`, `monotone_successiveMinimum`, `IsPosSemidef.exists_linearIndependent_integralNorm_eq_successiveMinimum` | `Norm.lean`, `PosDef/Finite.lean`, `PosDef/RepresentationNumber.lean`, `PosDef/Minimum.lean`, `PosDef/Covolume.lean`, `PosDef/Hermite.lean`, `PosDef/SuccessiveMinima.lean` | 2A–2F |
-| `TauCeti.IntegralLattice.LocalCarrier`, `TauCeti.IntegralLattice.localIntegralForm`, `TauCeti.IntegralLattice.completedRationalForm`, `TauCeti.IntegralLattice.localizationToCompletion`, `TauCeti.IntegralLattice.localizationToCompletion_injective`, `TauCeti.IntegralLattice.span_range_localizationToCompletion`, `TauCeti.IntegralLattice.completedRationalForm_localizationToCompletion`, `TauCeti.IntegralLattice.localCarrierIsometry`, `TauCeti.IntegralLattice.completedIsometry`, `TauCeti.IntegralLattice.localizationToCompletion_localCarrierIsometry` | `TauCeti/NumberTheory/IntegralLattice/Localization/Basic.lean` | 3A, 3C, N0 |
-| `TauCeti.IntegralLattice.localOrthogonalSumIsometry`, `completedOrthogonalSumIsometry`, `completedOrthogonalSumIsometry_localizationToCompletion`, `localIntegralForm_smul`, `completedRationalForm_smul` (sums and form twists), `localCarrierDilationEquiv`, `localIntegralForm_carrierDilationEquiv` (carrier dilations), `localDualPairingEquiv`, `range_localizationDualToCompletion` (duality), `localScaleIdeal_eq_map`, `localNormIdeal_eq_map`, `isEven_iff_forall_two_dvd_localIntegralForm_apply_self` (scale and norm ideals) | `Operations.lean`, `CarrierDilation.lean`, `Dual.lean`, `Ideals.lean` in `TauCeti/NumberTheory/IntegralLattice/Localization/` | 3A |
-| `LinearMap.BilinForm.IsModular` (`π^i` times a perfect pairing), `LinearMap.BilinForm.IsJordanSplitting`, `IsSymm.exists_isJordanSplitting` (a nondegenerate symmetric form on a finite module over a discrete valuation ring has a Jordan splitting), `IsJordanSplitting.finrank_eq` and `IsJordanSplitting.finrank_eq_of_equivalent` (the constituent ranks are invariants, over any local domain), `IsScaleEven`, `IsJordanSplitting.isScaleEven_iff` and `IsJordanSplitting.isScaleEven_iff_of_equivalent` (the parity of a constituent relative to its own scale is an invariant); `TauCeti.IntegralLattice.exists_isJordanSplitting_localIntegralForm`, `finrank_eq_of_isJordanSplitting_localIntegralForm` | `Modular.lean`, `Ideals.lean`, `JordanSplitting/Basic.lean`, `JordanSplitting/Parity.lean` in `TauCeti/LinearAlgebra/BilinearForm/`; `TauCeti/NumberTheory/IntegralLattice/JordanSplitting.lean` | 3B |
-| `IsSymm.equivalent_iff_isSquare_det_mul_det` (over a Henselian local ring with finite residue field and `2` invertible, unimodular forms are classified by rank and determinant square class), `TauCeti.existsUnique_equivalent_diagonal_snoc` (two classes in each positive rank, one in rank 0), `IsJordanSplitting.equivalent_iff_forall_equivalent_restrict` (there, forms are isometric exactly when their Jordan constituents are); `TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_forall_equivalent_restrict` (the same for localized lattices at odd `p`) | `Henselian.lean`, `UnimodularClasses.lean` in `TauCeti/LinearAlgebra/BilinearForm/`; `TauCeti/NumberTheory/IntegralLattice/JordanSplitting.lean` | 3C |
-| `TauCeti.IntegralLattice.localIntegralForm_two_equivalent_iff` and `localIntegralForm_two_equivalent_iff_of_isCharacteristicVector` (lattices whose determinants are units at `2` have isometric dyadic localizations exactly when rank, type, determinant square class and oddity agree), `localIntegralForm_two_equivalent_iff_of_isEven`; `IsSymm.equivalent_iff_isSquare_det_mul_det_of_even`, `IsJordanSplitting.equivalent_iff_forall_equivalent_restrict_of_even` (even unimodular forms over a Henselian ring with residue field `𝔽₂`); `IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici` (two forms are isometric exactly when the two sides of a break between consecutive type II constituents are) | `TauCeti/NumberTheory/IntegralLattice/Dyadic/Unimodular.lean`; `Even/Henselian.lean`, `JordanSplitting/AdicComplete.lean` in `TauCeti/LinearAlgebra/BilinearForm/` | 3D |
-| `TauCeti.DyadicJordanProfile` with `IsBound`, `IsFree`, `typeICount`, `adjacentTypeICount`, `typeIIRank`, `nM`, `nQ`, `densityExponent`, `densityExponent_eq` (Cho's displayed `N = t + ∑_{i<j} i·n_i·n_j + ∑ d_i − b + c`), `nQ_eq_nM_add_densityExponent` (Cho's Lemma 5.1); `IsJordanSplitting.dyadicJordanProfile`, `IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent` (the profile of a splitting over any local domain is an isometry invariant); `TauCeti.IntegralLattice.dyadicJordanProfile`, `dyadicJordanProfile_eq_of_equivalent`, `SameGenus.dyadicJordanProfile_eq`; `nM_add`, `nQ_add`, `densityExponent_add` (sums whose scales do not interleave), `dyadicJordanProfile_orthogonalSum`; `shift`, `densityExponent_shift`, `dyadicJordanProfile_two_smul` (the twist `L(2)`); `IsEven.densityExponent_dyadicJordanProfile` (`N = n` for an even lattice of odd determinant), `densityExponent_dyadicJordanProfile_rankOne_two_pow_mul` (`N(⟨2^i u⟩) = i + 1`), `densityExponent_dyadicJordanProfile_rankOne_one_orthogonalSum_two` (`N(⟨1⟩ ⊕ ⟨2⟩) = 2`) | `Basic.lean`, `JordanSplitting.lean`, `Sum.lean`, `OrthogonalSum.lean`, `Scaling.lean`, `FormTwist.lean` in `TauCeti/NumberTheory/IntegralLattice/Dyadic/DensityExponent/` | 3I |
-| `exists_basis_iIsOrtho_localIntegralForm`, `exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow` (an orthogonal basis of `L_p` at odd `p`, with entries `u·p^k`) | `TauCeti/NumberTheory/IntegralLattice/Diagonalization.lean` | 3C |
-| `integralOrthogonalSubgroup`, `mem_integralOrthogonalSubgroup_iff_mem_span`, `isCompact_integralOrthogonalSubgroup`, `isOpen_integralOrthogonalSubgroup`, `integralOrthogonalSubgroup_eq_of_span_eq`, `eventually_mem_integralOrthogonalSubgroup`, `eventually_integralOrthogonalSubgroup_baseChange_eq`, `integralSpinSubgroup`, `OrthogonalCompactOpens` with `OrthogonalCompactOpens.integral` and `OrthogonalCompactOpens.specialOrthogonal`, `finiteAdelicOrthogonal`, `finiteAdelicSpecialOrthogonal`, `finiteAdelicSpin` | `TauCeti/NumberTheory/QuadraticForm/OrthogonalGroup/Integral/Basic.lean`, `Integral/Spin.lean`, `Integral/CompactOpen.lean`, `CompactOpen.lean`, `FiniteAdelic.lean` | N0, 4B |
-| `TauCeti.IntegralLattice.localStabilizer` (`K_p(L)`, the isometries of `V_p` carrying the image of `L_p` onto itself), `localStabilizer_eq_integralOrthogonalSubgroup` (in any `ℤ`-basis of `L` it is the integral orthogonal subgroup), `isCompact_localStabilizer`, `isOpen_localStabilizer`, `forall_orthogonalGroupBaseChange_mem_localStabilizer_iff` (a rational isometry lies in every `K_p(L)` exactly when it preserves `L`), `TauCeti.IntegralLattice.orthogonalCompactOpens` (the compact-open family of a nondegenerate `L`, with `orthogonalCompactOpens_orthogonal`); `OrthogonalCompactOpens.finiteAdelicOrthogonalDiagonal`, `finiteAdelicSpecialOrthogonalDiagonal`, `finiteAdelicOrthogonalDoubleCoset` (`O(V)(ℚ) \ O(V)(𝔸_f) / ∏_p U_p`), `finiteAdelicSpecialOrthogonalDoubleCoset` | `TauCeti/NumberTheory/IntegralLattice/Localization/Stabilizer.lean`; `Diagonal/Finite.lean`, `DoubleCoset/Basic.lean` in `TauCeti/NumberTheory/QuadraticForm/OrthogonalGroup/` | N0, 4B |
-| `TauCeti.IntegralLattice.IsNeighbor` with `IsNeighbor.symm`, `IsNeighbor.determinant_eq`, `isNeighbor_one_iff`; `neighbor` (the lattice spanned by `{x ∈ L : p ∣ β(x, v)}` and `v/p`, for `p² ∣ β(v, v)`), `isNeighbor_neighbor`, `isEven_neighbor` (for `2p² ∣ β(v, v)`), `exists_isNeighbor_of_not_dvd_discriminant`; `IsNeighbor.sameGenus` (for `p` prime to `2·det L`) | `Neighbor/Basic.lean`, `Neighbor/Isotropic.lean` in `TauCeti/LinearAlgebra/IntegralLattice/`; `TauCeti/NumberTheory/IntegralLattice/Neighbor.lean` | 4G |
-| `OrthogonalCompactOpens.localSpinorNormImage`, `isOpen_localSpinorNormImage`, `localSpinorNormImage_eq_bot_of_finrank_le_one`, `exists_localSpinorNormImage_ne_unitSquareClasses`, `eventually_localSpinorNormImage_integral_eq_unitSquareClasses`, `integralOrthogonalSubgroup_eq_closure_reflectionOrthogonal`, `reflectionOrthogonal_mem_integralOrthogonalSubgroup` (the reflection in an integral vector `v` with `Q(v)` a unit is integral), `map_spinorNorm_comap_integralOrthogonalSubgroup_eq_unitSquareClasses`, `adelicSpinorNorm`, `finiteAdelicSquareClasses` | `SpinorNormImage.lean`, `LowRank.lean`, `Integral/CompactOpen.lean`, `Integral/SpinorNorm.lean`, `AdelicSpinorNorm/Basic.lean` in `TauCeti/NumberTheory/QuadraticForm/OrthogonalGroup/` | N0, N1, 4C |
-| `orthogonalGroup`, `spinorNorm`, `spinorNorm_reflectionPairSpecialOrthogonal`, `orthogonalGroupBaseChange`, `transvection`, `CliffordAlgebra.transvectionLiftHom` (the Spin lifts `w ↦ L_{u,w}` of the Eichler transvections, from `u^⊥/ℚu`) | `TauCeti/LinearAlgebra/QuadraticForm/OrthogonalGroup/Basic.lean`, `TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinorNorm/Basic.lean`, `TauCeti/LinearAlgebra/QuadraticForm/BaseChange.lean`, `TauCeti/LinearAlgebra/QuadraticForm/Transvection/Basic.lean`, `TauCeti/LinearAlgebra/CliffordAlgebra/Spin/Transvection.lean` | 4B, 4C, 4F, N1 |
-| `RestrictedProductGroup`, `RestrictedProductGroupWithFactor`, `CompactOpenSubgroups`, `integralSubgroup`, `isCompact_integralSubgroup`, `rationalDiagonal` | `TauCeti/Topology/Algebra/RestrictedProduct/Basic.lean`, `Diagonal.lean` | 4B, B7 |
-| `NumberFieldOrder`, `NumberFieldOrder.conductor`, `NumberFieldOrder.IsProperFractionalIdeal`, `NumberFieldOrder.properFractionalIdeals`, `NumberFieldOrder.invertibleProperFractionalIdeals`, `NumberFieldOrder.invertible_isProper`, `NumberFieldOrder.isProperFractionalIdeal_iff_isUnit_of_finrank_eq_two`, `IdealClassMonoid`, `NumberFieldOrder.mkIdealClassMonoid`, `Pic` (`ClassGroup` of the order), `NumberFieldOrder.mkPic`, `NumberFieldOrder.mkPic_surjective`, `NarrowPic`, `NumberFieldOrder.narrowPrincipal`, `NumberFieldOrder.narrowToPic`, `NumberFieldOrder.narrowToPic_surjective`, `finite_pic`, `NumberFieldOrder.finite_narrowPic` (the narrow Picard group of an order is finite), `IdealClassMonoid.picEquivUnits` (`Pic O ≃* (IdealClassMonoid O)ˣ`), `card_narrowPic` | `TauCeti/NumberTheory/NumberField/Global/Orders/` (`Basic.lean`, `Conductor.lean`, `ProperIdeal.lean`, `Quadratic.lean`, `IdealClassMonoid.lean`, `Picard.lean`, `NarrowPic.lean`, `NarrowPic/Kernel.lean`, `NarrowPic/RayClass.lean`, `RayClass.lean`) | B1–B5, 4E |
-| `QuadraticAlgebra.instNumberField` (the rational quadratic algebra of a nonsquare is a number field), `TauCeti.QuadraticOrder.numberFieldOrder` (the order `ℤ[(D + √D)/2]` of a nonsquare `D ≡ 0, 1 (mod 4)`, as a `NumberFieldOrder`), `TauCeti.QuadraticOrder.numberFieldOrder_eq_maximal_iff`, `TauCeti.QuadraticOrder.productSubalgebra`, `TauCeti.QuadraticOrder.equivProductOfSq` | `TauCeti/NumberTheory/NumberField/QuadraticAlgebra.lean`; `Field.lean`, `Product.lean`, `Split/Basic.lean` in `TauCeti/NumberTheory/QuadraticOrder/` | B1, B2 |
-| `binaryNormForm`, `binaryContent`, `binaryDiscriminant`, `discrim_binaryNormForm`, `binaryDiscriminant_emod_four_eq_zero_or_one`, `binaryDiscriminant_neg_of_isPosDef`, `binaryDiscriminant_neg_of_isNegDef`, `binaryDiscriminant_pos_of_isIndefinite`, `binaryContent_smul`, `binaryProperClass`, `binaryOrder`, `discr_binaryOrderBasis`, `binaryNumberFieldOrder`, `binaryNumberFieldOrder_conductor`, `binaryOrderEquivProductOfSq`, `indexTwoSublattices_binaryContent_ne`, `hyperbolicPlane_binarySplitProperClass` | `NormForm.lean`, `Orientation.lean`, `Order.lean`, `Examples.lean`, `SplitClass.lean` in `TauCeti/NumberTheory/IntegralLattice/Binary/` | B1 |
-| `specialOrthogonalGroupEquivNormOneUnits`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare`, `infinite_isometry_of_binaryDiscriminant_pos_of_not_isSquare`, `card_specialOrthogonalGroup_of_isSquare_binaryDiscriminant`, `index_specialOrthogonalGroup_eq_two_iff_reflected`, `index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one`, `IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one`, `binaryDeterminant23`, `card_isometry_binaryDeterminant23`, `picClass_two_one_three_sq_ne_one`, `card_isometry_hyperbolicPlane` | `NormOne.lean`, `Isometry.lean`, `Ambiguous.lean`, `Determinant23.lean` in `TauCeti/NumberTheory/IntegralLattice/Binary/`; `TauCeti/LinearAlgebra/IntegralLattice/Isometry/HyperbolicPlane.lean` | B3, B4, B8 |
-| `TauCeti.BinaryQuadraticForm.PosDefProperClass`, `picClass`, `narrowPicClass`, `posDefProperClassEquivPic`, `properClassEquivNarrowPic`, `posDefProperClassToPic_mk_mul_of_united`, `posDefProperClassToPic_eq_one_iff`, `posDefProperClassToPic_mk_eq_inv_of_eq_reflected`, `properClassToNarrowPic_mk_mul_of_united`, `properClassToNarrowPic_principalForm`, `properClassToNarrowPic_mk_eq_inv_of_eq_reflected`, `exists_eq_smul_reflected_iff_picClass_sq_eq_one`, `exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one`, `discrimTwelvePositiveLeading`, `discrimTwelveNegativeLeading`, `narrowPicClass_discrimTwelvePositiveLeading_ne_negative`, `properClass_discrimTwelvePositiveLeading_ne_negative`, `posDefProperClassEquivGal`, `posDefProperClassEquivGal_mk_mul_of_united`, `posDefProperClassEquivGal_eq_one_iff`, `finrank_ringClassField_neg_twenty_three_eq_three` | `TauCeti/NumberTheory/BinaryQuadraticForm/Content.lean` (`PosDefProperClass`); `Class.lean`, `Narrow/Class.lean`, `PicEquivalence.lean`, `Narrow/Equivalence.lean`, `Composition.lean`, `Narrow/Composition.lean`, `Reflection.lean`, `DiscriminantTwelve.lean`, `RingClassField.lean` in `TauCeti/NumberTheory/BinaryQuadraticForm/Ideal/` | B2, B3, B4 |
-| `splitTriangularForm`, `exists_smul_splitTriangularForm_eq_iff`, `exists_smul_eq_splitTriangularForm_of_discrim_eq_sq`, `SplitProperClass`, `splitProperClassEquivUnits`; `TauCeti.primitiveReducedForms`, `posDefProperClass_mk_primitiveReducedForms_bijective`, `picClass_primitiveReducedForms_bijective`, `nat_card_pic`, `lagrangeReducedForms`, `exists_finset_forall_exists_smul_mem` | `Split/Classes.lean`, `Split/Composition.lean`, `PrimitiveReduced.lean`, `Ideal/ClassNumber.lean`, `LagrangeReduction.lean`, `FiniteClasses.lean` in `TauCeti/NumberTheory/BinaryQuadraticForm/` | B2, B3, B5 |
-| `TauCeti.ClassFieldTheory.ringClassField`, `TauCeti.ClassFieldTheory.ringClassArtinMap`, `TauCeti.ClassFieldTheory.ringClassArtinEquiv` (`Pic O ≃* Gal(H_O/K)`). Each takes a `NumberFieldOrder K` of a number field `K`, so `[Field K]` and `[NumberField K]`, and no degree hypothesis; B1's nonsquare constructor supplies the quadratic `K`, and the split algebra `ℚ × ℚ`, which is not a field, is the `K` of no `NumberFieldOrder K` | `TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RingClass/Field.lean` | B3 |
-| `TauCeti.Multiquadratic.isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one` (the principal genus theorem for `ℚ(√d)`, `d` squarefree: a narrow ideal class is a square exactly when every genus character is trivial on it), `TauCeti.Multiquadratic.mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff` (the realized sign vectors are exactly those of product one), `TauCeti.Multiquadratic.exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq` (their existence, through Dirichlet's theorem), `TauCeti.Multiquadratic.narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one` (the narrow `2`-rank is the number of ramified primes minus one), on the maximal order only | `PrincipalGenus.lean`, `Independence.lean` in `TauCeti/NumberTheory/Multiquadratic/Quadratic/GenusCharacter/`; `TauCeti/NumberTheory/Multiquadratic/Quadratic/TwoRank.lean` | B3 |
-| `TauCeti.IntegralLattice.vanDerBlij` (van der Blij's congruence `t₊ − t₋ ≡ β(w, w) (mod 8)` for a nondegenerate unimodular lattice and a characteristic `w`), `IsUnimodular.exists_isCharacteristicVector`, `IsUnimodular.characteristicVector_integralNorm_modEq` | `TauCeti/LinearAlgebra/IntegralLattice/Characteristic/VanDerBlij.lean`, `Characteristic/Unimodular.lean` | 1L |
-| `TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg` (Milgram's theorem, `sign q_L = t₊ − t₋` in `ℤ/8`, for an even nondegenerate lattice of any signature) | `TauCeti/LinearAlgebra/IntegralLattice/Milgram.lean` | 1I |
-| `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq` (Nikulin's Theorem 1.11.3: for nondegenerate `A`, `A ≅ B` exactly when the bilinear modules are isometric and the Gauss-sum invariants agree), `gaussSign_oddCyclic` (Nikulin's Proposition 1.11.2 at odd `p`: `sign q_θ^{(p)}(p^k) = k²(1 − p) + 2k(1 − (θ|p))` in `ℤ/8`, for `p ∤ θ`), `gaussSign_oddCyclic_pow_add_two` (the odd cyclic invariant depends on `k` modulo 2) | `TauCeti/LinearAlgebra/FiniteBilinearModule/Comparison.lean`, `OddCyclic/GaussSum.lean` | 1H |
-| `exists_isometry_pi_oddCyclic` (a nondegenerate quadratic module of odd order is an orthogonal sum of odd cyclic generators of prime-power order), `nonempty_isometry_pi_oddCyclic_iff` (two such sums with the same exponents are isometric exactly when, for every exponent, the products of the Legendre symbols of their coefficients agree); Nikulin's relations of Proposition 1.8.2 as explicit isometries: `oddCyclicProdSelfIsometry`, `nonempty_isometry_oddCyclic_prod` ((a), (k) at odd `p`), `dyadicUProdSelfIsometryDyadicVProdSelf`, `dyadicCyclicProdIsometryFiveMul`, `dyadicVProdCyclicSuccIsometryUProdFiveMul`, `dyadicCyclicProdVSuccIsometryFiveMulProdU`, `dyadicCyclicProdSelfProdIsometryVProdNegFiveMul`, `dyadicCyclicProdSelfProdIsometryUProdNeg` ((b)–(f), (k)), `dyadicCyclicProdGapTwoIsometryFiveMul`, `dyadicCyclicProdAdjacentIsometry` ((g), (h)), `dyadicCyclicOneIsometryFiveMul`, `dyadicUOneBilinearIsometryDyadicVOne` ((i), (j)) | `OddCyclic/Decomposition.lean`, `OddCyclic/PiClassification.lean`, `OddCyclic/Relations.lean`, `Dyadic/Relations.lean`, `Dyadic/UnequalExponents.lean`, `Dyadic/SmallRelations.lean` in `TauCeti/LinearAlgebra/FiniteBilinearModule/` | 1G |
-| `IsPosDef.prod_successiveMinimum_mul_pi_pow_le` (Minkowski's second theorem, `(∏ λᵢ)·πⁿ ≤ 4ⁿ·Γ(n/2 + 1)²·det L`), `IsMinkowskiReduced`, `IsPosSemidef.exists_isMinkowskiReduced`, `IsMinkowskiReduced.monotone_integralNorm`, `IsMinkowskiReduced.two_mul_abs_integralForm_le`, `IsMinkowskiReduced.abs_gramMatrix_mul_pi_pow_le` (every entry of a reduced Gram matrix is bounded by `(∏ i!)²·4ⁿ·Γ(n/2 + 1)²·det L/πⁿ`), `exists_finset_forall_exists_gramMatrix_mem` (a finite set of Gram matrices meets every positive definite lattice of rank `n` and determinant `≤ D`) | `PosDef/Minkowski.lean`, `PosDef/Reduction.lean`, `PosDef/ReducedGram.lean`, `PosDef/Classes.lean` in `TauCeti/LinearAlgebra/IntegralLattice/` | 2F, 2G |
-| `TauCeti.IntegralLattice.SameGenus` (equal signatures and `Equivalent` integral localizations at every prime, for lattices in any two ambient spaces), `SameGenus.determinant_eq`, `SameGenus.isEven_iff`, `SameGenus.isPosDef_iff`, `Isometry.sameGenus`, `sameGenus_iff_localIntegralForm_equivalent_primeFactors` (for equal nonzero determinants, the genus test is the signature and the localizations at the primes of `2·det`), `sameGenus_iff_of_isUnimodular`, `sameGenus_of_isEven_of_isUnimodular` | `TauCeti/NumberTheory/IntegralLattice/Genus.lean`, `UnimodularGenus.lean`, `EvenUnimodularGenus.lean` | 3F, 4A, 5A, 6D |
-| `IsometryQuotient`, `isometryClass` (the class `cls L`), `ProperIsometryQuotient`, `properIsometryClass` (`cls⁺ L`), `ProperIsometryQuotient.toIsometryQuotient`, `genusClasses` (the classes in `gen L`, a set of `IsometryQuotient V`), `classNumber`, `genusProperClasses`, `properClassNumber`, `IsPosDef.finite_genusClasses`, `IsNegDef.finite_genusClasses`, `classNumber_eq_one_of_finrank_le_one`, `properClassNumber_eq_one_of_finrank_le_one`, `classNumber_le_properClassNumber`, `properClassNumber_le_two_mul_classNumber`, `properClassNumber_add_card_eq_two_mul_classNumber` (`h⁺ + a = 2h`, with `a` the number of classes whose `SO` has index 2), `card_eq_classNumber_iff_of_pairwise_isEmpty_isometry` | `TauCeti/LinearAlgebra/IntegralLattice/Isometry/Class.lean`, `Isometry/Proper.lean`; `TauCeti/NumberTheory/IntegralLattice/ClassNumber.lean`, `ProperClassNumber.lean` | 2G, 4A, 7A, B8 |
-| `finite_genusClasses_of_finrank_eq_two` (a nondegenerate binary genus has finitely many classes, definite or not) | `TauCeti/NumberTheory/IntegralLattice/Binary/ClassNumber.lean` | 4E |
-| `infinite_isometry_of_isIndefinite` (a nondegenerate indefinite lattice of rank at least 3 has infinite isometry group, isotropic and anisotropic cases together) | `TauCeti/NumberTheory/IntegralLattice/IndefiniteIsometry.lean` | 4F |
-| `TwoElementaryAdmissible` (Nikulin's seven conditions on `(δ; t₊, t₋, a)`, one field per clause), `not_twoElementaryAdmissible_boundary_witnesses`, `TwoElementaryLatticeWithInvariants` (an even nondegenerate lattice on `ℚ^{t₊+t₋}` of signature `(t₊, 0, t₋)` with `A_L ≅ (ℤ/2)^a` and parity `δ`), `TwoElementaryLatticeWithInvariants.twoElementaryAdmissible` (the necessity half of Theorem 3.6.2) | `TauCeti/LinearAlgebra/IntegralLattice/TwoElementary.lean` | 5J |
-| `e8PowLattice` (`E₈^k` on `ℚ^{8k}`) with `isEven_e8PowLattice`, `isUnimodular_e8PowLattice`, `isPosDef_e8PowLattice`; `exists_isEven_isUnimodular_isPosDef_iff` (an even unimodular positive definite lattice on `ℚⁿ` exists exactly when `8 ∣ n`); `isEven_checkerboardPlusLattice`, `isUnimodular_checkerboardPlusLattice`, `isPosDef_checkerboardPlusLattice` | `TauCeti/LinearAlgebra/IntegralLattice/PosDef/EvenUnimodular.lean`, `RootLattice/` | 6B, 6D |
-| `IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine` (a positive definite unimodular lattice of rank `≤ 9` is `Iₙ`, `E₈` or `I₁ ⊕ E₈`), `IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven` (`E₈` is the unique even unimodular positive definite lattice of rank 8) | `TauCeti/LinearAlgebra/IntegralLattice/PosDef/SmallRankUnimodular.lean` | 6C |
-| `sameGenus_e8PowLattice_checkerboardPlusLattice` (`E₈^k` and `D_{8k}⁺` lie in one genus), `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice` (for `k ≥ 2` they are not isometric) | `TauCeti/NumberTheory/IntegralLattice/EvenUnimodular/Genus.lean` | 6D |
-| `nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice` (`E₈² ⊕ U ≅ D₁₆⁺ ⊕ U`), `not_forall_nonempty_isometry_of_orthogonalSum` (cancellation fails over `ℤ`) | `TauCeti/NumberTheory/IntegralLattice/Cancellation.lean` | 6H |
-| `card_isometry_typeE₈RootLattice` (`|O(E₈)| = 696729600`); `genusClasses_typeE₈RootLattice`, `classNumber_typeE₈RootLattice`, `mass_typeE₈RootLattice` (the genus of `E₈` is one class, of mass `1/696729600`) | `TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeE/WeylGroup.lean`; `TauCeti/NumberTheory/IntegralLattice/E8Genus.lean` | 6C, 6G, 7A |
-| `mass` (`∑ 1/|O(M)|` over the classes in `gen L`, as a `finsum`, so `0` for an infinite genus or an infinite `O(M)`), `properMass`, `properMass_eq_two_mul_mass` (for a genus with finitely many classes and positive rank), `mass_eq_one_of_finrank_eq_zero`, `properMass_eq_one_of_finrank_eq_zero`, `mass_eq_inv_two_of_finrank_eq_one`, `properMass_eq_one_of_finrank_eq_one`, `sum_inv_natCard_isometry_eq_mass_iff` (pairwise non-isometric lattices of a genus with finitely many classes and finite isometry groups carry the whole mass exactly when they represent every class) | `TauCeti/NumberTheory/IntegralLattice/Mass.lean` | 7A, 7G, 9B |
-| `Matrix.localDensityCount` (the number of `X ∈ Mₙ(ℤ/pʳ)` with `XᵀAX = A`, for `A` over `ℤ_p`), `Matrix.localDensity` (the limit of the normalized counts), `localDensity_transpose_mul_mul` (basis independence), `localDensityCount_div_pow_of_det_ne_zero` (stabilization from `r > 2·v_p(2 det A)` on, at every prime), `tendsto_localDensityCount_div_of_det_ne_zero`, `tendsto_localDensityCount_div_of_card_eq_two_mul_add_one` and `…_two_mul_add_two` (the values at odd `p` with `det A` a unit, in both parities, with `ε = χ_p((−1)^{m+1} det A)` for `n = 2m + 2`), `tendsto_localDensityCount_div_hyperbolicPlane_three` (`α_3(U) = 4/3`) | `TauCeti/NumberTheory/IntegralLattice/LocalDensity/Basic.lean` | 7C |
-| `localDensity_fromBlocks`, `localDensity_fromBlocks_smul` (at odd `p` the density is multiplicative across a unimodular Jordan constituent), `localDensity_diagonal_unit_mul_pow`, `localDensity_toMatrix_of_iIsOrtho` (the density at odd `p` of every nondegenerate lattice from its diagonal Jordan form); `localDensity_one_fin_one_two` (`α_2(⟨1⟩) = 4`), `localDensity_smul_one_fin_one_two` (`α_2(⟨a⟩) = 4·2^{v_2(a)}`), `localDensity_hyperbolicPlane_two` (`α_2(U) = 4`); `hasProd_inv_half_localDensity_of_card_eq_one`, `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one`, `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two` and the two `tprod_inv_half_localDensity_ne_zero_…` (the unconditional, nonzero products of `(α_p(L)/2)⁻¹` over `p ∤ 2 det L`, equal to `1` in rank 1, `∏_{i ≤ m} ζ^{(S)}(2i)` in rank `2m + 1` and `∏_{i ≤ m} ζ^{(S)}(2i)·L(m + 1, χ_L)` in rank `2m + 2 ≥ 4`) | `FromBlocks.lean`, `Diagonal.lean`, `Dyadic.lean`, `EulerProduct.lean` in `TauCeti/NumberTheory/IntegralLattice/LocalDensity/` | 3I, 7C |
-| `TauCeti.orthogonalGroupMeasure` (the Euclidean Haar measure of `O(n)`, built along the fibration over `S^{n−1}`), `orthogonalGroupVolume`, `specialOrthogonalGroupVolume`, `orthogonalGroupVolume_eq_two_mul_specialOrthogonalGroupVolume` (`n ≥ 1`), `orthogonalGroupVolume_eq_prod`, `specialOrthogonalGroupVolume_eq_prod` (`∏_{j=2}^{n} 2π^{j/2}/Γ(j/2)`), `two_mul_pi_rpow_mul_prod_Gamma_eq_two_pow_div_orthogonalGroupVolume` (the Gamma identity of the mass formula), `roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma` (`|S^{j−1}| = 2π^{j/2}/Γ(j/2)`) | `TauCeti/Geometry/Euclidean/Volume/OrthogonalGroup.lean`, `Volume/Sphere.lean` | 7E |
-| `StoredClassNumberCertificate` with `StoredClassNumberCertificate.classNumber_eq_classNumber_lattice` (a stored list of representatives whose reciprocal isometry orders sum to the mass is complete) | `TauCeti/NumberTheory/IntegralLattice/LMFDB/StoredClassNumberCertificate.lean` | 9B |
-| `TauCeti.hilbertSymbol_productFormula` (Hilbert's product formula for the classical symbols of a number field), `TauCeti.ClassFieldTheory.hilbertProductFormula` (the cohomological form) | `TauCeti/NumberTheory/QuadraticForm/Global/ProductFormula.lean`, `TauCeti/NumberTheory/ClassFieldTheory/Global/Hilbert/Reciprocity.lean` | 3G, 5B, 6A |
-| `hasseInvariant`, `hilbertSymbol`, `localHasse`, `exists_of_realization`, `hilbertSymbol_eq_cohomological`, `equivalent_iff_finrank_eq_and_discr_eq_and_localHasse_eq`, `atFinitePlace`, `atRealPlace`, `locallyEquivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq_and_realPositiveIndex_eq` | `TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Hasse/Basic.lean`, `TauCeti/NumberTheory/HilbertSymbol/Basic.lean`, `TauCeti/NumberTheory/LocalField/QuadraticForm/Hasse.lean`, `Realization.lean`, `Classification.lean`, `TauCeti/FieldTheory/GaloisCohomology/MuTwo/LocalSymbol.lean`, `TauCeti/NumberTheory/QuadraticForm/Global/Localization.lean`, `Classification.lean` | 0C, 3G, 3H, 5B, 6A |
-
-The labels 0A–0G, 1A–1F, 1J, 1K and 2A–2E name the native declarations in the rows above:
-the archived foundation roadmap and Tau Ceti own them, they are not targets here, and a later
-prerequisite row that cites one of these labels cites Tau Ceti. The milestones 1H, 1I, 1L,
-2F, 2G, 3A, 3B, 3C, 3F, B1, B4, 4E, 4F, 4G, 6B, 6C, 6D, 6G, 6H, 7A, 7G in ranks 0 and 1 and 9B
-are likewise native in the rows above, as are the relations and the odd-prime quadratic
-classification of 1G, the unimodular case of 3D, all of 3I but its dictionary to the 2-adic
-symbol, the form–ideal dictionary and the split class group of B2, the composition laws, the
-principal genus theorem at a fundamental discriminant and the ring class field of B3, the
-definite reduction, the finite sets of representatives for every `Δ ≠ 0` and the class counts
-for `Δ < 0` and for square `Δ` of B5, the stabilizer comparison of N0, the local spinor images of
-N1 with their values at the odd primes not dividing `det L`, the class sets, class numbers and
-their relations of 4A, the unimodular case of 5A, the necessity half of 5J, the definition,
-stabilization, odd-prime values and convergent Euler products of 7C, and the volume half of 7E:
-each milestone names what it consumes and keeps as a target only what the pin lacks. One
-comparison is not native and is not stated: the equality of the native `successiveMinimum` with
-the real-length minima of the realization in `ℝⁿ` is needed by no milestone. 3A starts
-from `TauCeti.IntegralLattice.localIntegralForm` and `TauCeti.IntegralLattice.localizationToCompletion`
-rather than from a second localization map, the odd-prime splitting of 3C is stated on the
-native local form, the restriction constructors of 0A are `TauCeti.IntegralLattice.restrictFull` and
-`TauCeti.IntegralLattice.restrict` with comparison `TauCeti.IntegralLattice.restrictFullIsometry`, and the
-characteristic-vector calculus of 1L, the metabolic predicate of 1G and the Gauss-sum invariant
-of 1H with its additivity and metabolic vanishing are the native declarations listed.
-
-### From other roadmaps
-
-Each row fixes an owner and, where one exists, the exact Lean declaration consumed. A
-README-only supplier milestone stays a milestone here; `Suggested.lean` does not fabricate a
-structure or carrier for it.
-
-| Consumer milestones | Supplier | Exact declaration or milestone | Contract |
-| --- | --- | --- | --- |
-| 3H, 4B, 6A | Global Quadratic Forms | `hasseMinkowski_equivalent`, `equivalent_of_locallyEquivalent` | global equivalence of rational quadratic spaces from local equivalence; the localizations and the local classification at the places are native |
-| 5B | Global Quadratic Forms | §7.3, `exists_globalForm_of_isAdmissible` | a regular rational quadratic form on `ℚⁿ` whose system of local invariants (rank, discriminant, Hasse signs at the finite places, positive index at the real place) is a prescribed admissible system; the local Hasse invariants and the Hilbert product formula that 5B feeds into it are native (§*From Tau Ceti*) |
-| N0 | Restricted Products | Layers 1–3 | the generic restricted products, compact open reference families and rational diagonals are native (§*From Tau Ceti*), and B7 consumes them from there; Restricted Products is cited for its change-of-family and away-`S` statements. ⚠ Quotient measures and Tamagawa normalization are **not** exported by Restricted Products and are not cited here; the generic quotient integration and Tamagawa normalization are AdelicAlgebraicGroups Layer 2 (§2.3 rational quotients, §2.4 gauge forms and Tamagawa normalization), their orthogonal gauge is OTM §1.2, and they reach the lattice mass only through `OrthogonalTamagawaAndLatticeMass` |
-| 4B, 4C, 4F | Orthogonal and Spin Groups | 0C, 2C, 2F; `orthogonalBaseChangeReal`, `spinorNorm_reflection` | the bilinear/quadratic dictionary, the real base change and the spinor norm of a single reflection; the groups, the spinor norm of a pair of reflections, the `p`-adic base change, the transvection homomorphism and its Spin lift, the compact-open families and the finite adelic groups are native (§*From Tau Ceti*). ⚠ `strongApproximation_finiteAdelicSpin` and the orthogonal volume theorem are **not** exports of Orthogonal and Spin Groups and are not cited; its README states that only `OrthogonalTamagawaAndLatticeMass` may export them |
-| 6C, 6G | Root Systems | Layer 3 §3.1, the classification of irreducible root systems by Dynkin type, and `Nat.card P.weylGroup` | the rank-eight root system with the `E8` Cartan matrix is of type `E8` |
-
-`ThetaSeries` and `LFunctions` are **not** dependencies of this roadmap, and neither has a row
-above. Theta Series is a consumer: its `Suggested.lean` imports the native Tau Ceti carrier,
-discriminant-form, orthogonal-sum, overlattice and root-lattice modules, it takes the results of
-Layers 1, 5 and 6 named in Layer 8 across its own bridge, and nothing comes back. L-functions owns the number-field theta kernel of an ideal lattice in the
-mixed space, its Mellin transform and the resulting functional equations, and it consumes
-generic lattice Poisson summation from Theta Series. No milestone here consumes anything from
-either roadmap, and `Suggested.lean` imports neither and `#check`s no declaration of either.
-The dependency graph through this roadmap is a chain, not a cycle:
-
-```text
-IntegralLattices -> ThetaSeries -> LFunctions
-```
-
-Nothing is defined twice: the real-model carrier and the bridge between the two models are
-Theta Series', the rational carrier and its discriminant-form invariants are Tau Ceti's native foundation,
-and §*Scope and ownership*, §*Theta series* and Layer 8 record what crosses the boundary and in which
-direction.
-
----
-
-## How to read the build
-
-Each layer states its milestones with a label, such as `3E`. Other roadmaps and the tables
-below cite these labels. One layer carries a letter instead of a number: Layer B holds the
-binary theory, and its milestones are `B1` to `B8`. Each layer ends with its Examples and a
-Dependencies table of direct prerequisites. Every prerequisite has one of four kinds:
-
-- **M**: a declaration that exists in Mathlib.
-- **T**: a declaration that exists in Tau Ceti.
-- **L**: an earlier milestone of this roadmap.
-- **R**: a prerequisite from another roadmap. Where that roadmap has fixed a Lean name, the
-  row names the **declaration**, and §*From other roadmaps* carries its type; a subject is
-  then never a prerequisite, so "the Picard group of an order" is not one and `Pic` is. Where the
-  supplier has fixed a milestone but no name, the row cites the layer, and the supplier table
-  gives the provisional name marked with an asterisk.
-
-No prerequisite has any other kind. A Mathlib pull request, an external repository, a
-branch, and a future Mathlib version are all excluded.
-
-Layer 0 is the native foundation and has no targets. Layer 1 completes the finite quadratic
-forms (the length `l`, the bilinear classification of finite symmetric pairings) over the native
-relations, Gauss-sum values, Theorem 1.11.3, Milgram's theorem and van der Blij's congruence.
-Layer 2 records the native Minkowski second theorem and reduction finiteness and has no target.
-Layer 3 records the native localization, Jordan splittings with their invariants, the odd-prime
-and unimodular dyadic classifications and the dyadic density exponents, and builds the general
-dyadic classification and the Conway–Sloane symbols of the native genus. Layer B is the binary
-theory through quadratic orders. Layer 4 builds the adelic class and spinor-genus interfaces
-that OTM's Eichler theorem consumes, over the native class sets, stabilizers and neighbours. Layer 5 is Nikulin's existence theory. Layer 6 classifies indefinite unimodular lattices
-and separates the rank-24 lattices, over the native definite classification in rank at most 9
-and the native rank-16 pair. Layer 7 records the native masses, local densities, Euler
-products and Euclidean volumes from which OTM assembles the mass formula, and proves the
-stabilizer-index and Conway–Sloane dictionaries of 7C, the rank-2 mass and the Riemannian
-comparison for the real factor. Layer 8 records what Theta Series takes, and Layer 9 records the native
-completeness of a list of classes from the mass.
-
-
 ## Layer 0: the native foundation
 
 Layer 0 has no targets. Tau Ceti implements the carrier `IntegralLattice` with its predicates,
@@ -673,6 +324,8 @@ as a list of admissible generators with an actual isometry
 `NikulinGenerator.IsAdmissible`, their modules `NikulinGenerator.toFiniteQuadraticModule`, the
 determinants `NikulinGenerator.realizationDet` of their minimal `p`-adic realizations, and the
 orthogonal sum `orthogonalSumNikulinGenerators`); the native existence theorem produces one.
+The `p`-primary part of a module `A` is `FiniteQuadraticModule.primaryComponent A p`, the
+restriction of `A` to Mathlib's `AddCommGroup.primaryComponent`.
 *Needs:* native generator decomposition, primary decomposition and odd-prime quadratic
 classification; Mathlib `AddGroup.rank`, `AddCommGroup.equiv_directSum_zmod_of_finite`; the
 native Theorem 1.11.3 for the quadratic step.
@@ -707,7 +360,7 @@ orthogonal sums and zero on metabolic modules. Its dyadic values `sign u^{(2)}(2
 nondegenerate finite quadratic forms are isometric exactly when their bilinear forms are
 isometric and their invariants agree mod 8; with the classification of the bilinear forms in 1G
 this classifies nondegenerate finite quadratic forms. Nothing is a target here; the Checks below
-pin the conventions that the consumers of 1H (1G, 5B, Theta Series) read. The converse of
+pin the conventions that the consumers of 1H (1G, 5B) read. The converse of
 metabolic vanishing is false, and the Witt group that repairs it is
 `FiniteQuadraticModuleWittTheory`'s (§*Scope and ownership*).
 
@@ -770,6 +423,7 @@ vector `(0, 1)` of norm 1, signature 9 ≡ 1.
 | 1H | native (`gaussSign`, `gaussSign_dyadicU`, `gaussSign_dyadicV`, `gaussSign_dyadicCyclic`, `gaussSign_oddCyclic`, `nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq`); no prerequisites here |
 | 1I | native (`gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg`); no prerequisites here |
 | 1L | native (`vanDerBlij`, `IsUnimodular.characteristicVector_integralNorm_modEq`); no prerequisites here |
+
 
 ## Layer 2: Minkowski's second theorem and reduction
 
@@ -951,31 +605,163 @@ determinant class alone for even lattices in `localIntegralForm_two_equivalent_i
 O'Meara 93:16). So is the reduction of the general case to a single train: two forms are
 isometric exactly when, on each side of a pair of consecutive constituents of type II, the sums
 of their constituents are (`IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici`).
-The target is the general dyadic classification by O'Meara's fundamental invariants: for each
-constituent its scale, rank and type, together with the norm groups and weights (O'Meara §93,
-93:28 and 93:29). *Needs:* 3B; T the native unimodular classification and single-train
-reduction; the native scale and norm ideals (`scaleIdeal`, `normIdeal`).
+So are the binary moves between two constituents over `ℤ₂`, on diagonal and plane Gram
+matrices: for units `a, b` and `k ≥ 1`, `⟨a, 2ᵏb⟩ ≅ ⟨a', 2ᵏb'⟩` exactly when `aba'b'` is a square
+and `a' ≡ a` or `a + 2ᵏb (mod 8)` (`equivalent_toBilin'_diagonal_two_pow_mul_iff`, which at
+`k = 1` moves oddity between adjacent constituents), `⟨a, 4b⟩ ≅ ⟨5a, 20b⟩`
+(`equivalent_toBilin'_diagonal_four_mul_five_mul`, sign walking across a gap of 4), constituents
+`2ᵏ` apart with `k ≥ 3` do not interact
+(`equivalent_toBilin'_diagonal_two_pow_mul_iff_of_three_le`), and a rank-one constituent next to
+an even plane may exchange `U` and `V` while multiplying its unit by 5, in both scale orders
+(`equivalent_toBilin'_unary_two_hyperbolic`, `equivalent_toBilin'_unary_two_anisotropic`,
+`equivalent_toBilin'_two_unary_hyperbolic`, `equivalent_toBilin'_two_unary_anisotropic`). So is
+one half of the determinant condition below. Index the constituents of a Jordan splitting by
+scale exponent as in 3B, `L_i` being `π^i`-modular for every `i ≥ 0`, a zero constituent included
+and counted as type II. When `L_j` or `L_{j+1}` is of type II, the Gram determinants of the sums
+`L_0 ⊥ … ⊥ L_j` of the constituents of index at most `j`, in Jordan splittings of two isometric
+forms, agree up to a square and a factor in `1 + 2πR`, over any local domain `R` with `π ≠ 0`
+and `2 ∣ π` (`IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent`); over `ℤ₂` their
+unit parts then agree modulo 4. The single-train reduction needs `2 ∣ π` as well, so neither
+statement reaches a Jordan splitting with respect to a uniformizer of a ramified extension of
+`ℚ₂`.
+
+The target is O'Meara's classification of lattices over the integers `𝒪` of a dyadic local field
+`F`, with prime ideal `𝔭`, of which the localizations `L_2` over `ℤ₂` that 3E and 3G read are the
+case `F = ℚ₂` (O'Meara 93:28, restated with O'Meara's notation in Beli, §3, p. 13). Let `L` and
+`K` be lattices on **one** quadratic space over `F`, with Jordan splittings `L = L_1 ⊥ … ⊥ L_t`
+and `K = K_1 ⊥ … ⊥ K_t` numbered as in O'Meara, by position: `L_1, …, L_t` are the nonzero
+constituents in order of strictly decreasing scale, not the scale-indexed constituents above.
+Their partial sums are `L_(k) = L_1 ⊥ … ⊥ L_k` and `K_(k) = K_1 ⊥ … ⊥ K_k`. Write
+`𝔰_k = 𝔭^{r_k}` for the scale of `L_k`, `L^{𝔰_k}` for the sublattice of the `x ∈ L` with
+`B(x, L) ⊆ 𝔰_k`, `a_k` for a norm generator of `L^{𝔰_k}` and `u_k = ord a_k`, and
+`𝔤_k = {B(x, x) : x ∈ L^{𝔰_k}} + 2𝔰_k` for its norm group (O'Meara §93A). The weight `𝔴_k` of
+`L^{𝔰_k}` is the fractional ideal containing `2𝔰_k` with `𝔤_k = a_k𝒪² + 𝔴_k` and with either
+`𝔴_k = 2𝔰_k` or `ord a_k + ord 𝔴_k` odd; these conditions determine it (O'Meara §93A; Beli,
+Lemma 2.10, p. 7). Use `b_k` and the same notation for `K`. Suppose that `L` and `K` have the same
+**fundamental type**: the same number `t` of constituents, and for every `k` the same rank and
+scale of `L_k` and `K_k` and the same norm group `𝔤_k` (equivalently, the same weights `𝔴_k` and
+`a_k ≅ b_k (mod 𝔴_k)`). Then `L ≅ K` exactly when, for every `1 ≤ k ≤ t − 1`:
+
+- `det L_(k)/det K_(k) ≅ 1 (mod 𝔣_k)`;
+- the space `F·L_(k)` is represented by `F·K_(k) ⊥ [a_{k+1}]` whenever `𝔣_k ⊊ 4a_{k+1}𝔴_{k+1}⁻¹`;
+- the space `F·L_(k)` is represented by `F·K_(k) ⊥ [a_k]` whenever `𝔣_k ⊊ 4a_k𝔴_k⁻¹`;
+
+where `[a]` is the line `F` with the form `a·x·y`. In the first condition the ratio is a unit,
+since `L_(k)` and `K_(k)` have constituents of the same ranks and scales, and the condition says
+that it lies in `(𝒪ˣ)²(1 + 𝔣_k)`. The inclusions in the other two are strict: `𝔣_k ⊊ 4a_k𝔴_k⁻¹`
+says `ord 𝔣_k + ord 𝔴_k − ord a_k > 2·ord 2` (Beli, proof of Lemma 3.6, p. 15), and the
+Check on `⟨1⟩ ⊥ ⟨2⟩` below separates the strict reading from the non-strict one.
+
+Here `𝔣_k` is O'Meara's ideal of the adjacent pair `L_k`, `L_{k+1}` (93:26). Write `𝔡(α)` for
+the quadratic defect of `α ∈ Fˣ`, the intersection of the ideals `(α − ξ²)𝒪` over `ξ ∈ F`, which
+is `0` exactly when `α` is a square (O'Meara §63A; Tau Ceti's `TauCeti.quadraticDefect`). Then
+
+    𝔰_k² 𝔣_k = a_k a_{k+1} 𝒪                                            if u_k + u_{k+1} is odd,
+    𝔰_k² 𝔣_k = 𝔡(a_k a_{k+1}) + a_{k+1}𝔴_k + a_k𝔴_{k+1} + 2𝔭^{(u_k+u_{k+1})/2 + r_k}
+                                                                        if u_k + u_{k+1} is even
+
+(Beli, proofs of Lemma 2.12, p. 8, and Lemma 2.15, p. 10, both from O'Meara 93:26). The scales,
+ranks, types, norm groups and weights alone do not classify, even on one quadratic space: the
+conditions on the partial sums are part of the statement, and the first Check below satisfies
+every hypothesis and fails them at `k = 1`.
+
+*Needs:* for the statement, 3B (Jordan splittings over a discrete valuation ring); T
+`LinearMap.BilinForm.scaleIdeal` and `LinearMap.BilinForm.normIdeal` (scale and norm of an
+`𝒪`-lattice), `TauCeti.quadraticDefect`, and the classification of quadratic spaces over a
+nonarchimedean local field in which `2` is invertible,
+`QuadraticForm.equivalent_iff_finrank_eq_and_discr_eq_and_localHasse_eq`, which decides the
+hypothesis `F·L ≅ F·K` and the second and third conditions, since a regular space `U` is
+represented by a space `W` of dimension `dim U + 1` exactly when `W ≅ U ⊥ [det W/det U]`. For
+the route at `F = ℚ₂`: T the native unimodular classification, single-train reduction, binary
+moves and partial-sum determinant comparison named above. Over a general dyadic `F` the native
+unimodular classification and binary moves are proved over `ℤ₂` only, and the single-train
+reduction and determinant comparison need `2 ∣ π`; their forms over `𝒪` (the unimodular case is
+O'Meara 93:16) are steps of O'Meara's proof of 93:28 in §93 and are proved within this target.
 
 **Checks.**
 
+- The fundamental invariants do not classify: `L = ⟨1⟩ ⊥ ⟨56⟩` and `K = ⟨7⟩ ⊥ ⟨8⟩` over `ℤ₂`. Both
+  have constituents of ranks `1, 1`, scales `ℤ₂, 8ℤ₂` and types I, I. Their norm groups agree:
+  `L^{𝔰_1} = L` and `K^{𝔰_1} = K` have `𝔤_1 = ℤ₂`, and `L^{𝔰_2} = 8ℤ₂e₁ ⊕ ℤ₂e₂` has
+  `𝔤_2 = {64x² + 56y²} + 16ℤ₂ = 8ℤ₂`, as does `K^{𝔰_2} = 8ℤ₂e₁ ⊕ ℤ₂e₂`, with
+  `{448x² + 8y²} + 16ℤ₂ = 8ℤ₂`. They lie on one quadratic space: rank 2, determinant `56` and
+  Hasse invariants `(1, 56)₂ = (7, 8)₂ = 1`, since `7 ≡ −1 (mod 8)`. They are not isometric:
+  `x² + 56y²` is `≡ 1 (mod 8)` for odd `x` and divisible by 4 for even `x`, so it never takes the
+  value `7` that `K` takes on `e₁`; equivalently the native
+  `equivalent_toBilin'_diagonal_two_pow_mul_iff_of_three_le` at `k = 3` would need `1·7` to be a
+  square, and the native `IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent` at
+  `j = 0` would need `1 ≡ 7 (mod 4)`: indexed by scale exponent, the constituents of index at most
+  0 are `⟨1⟩` and `⟨7⟩`, and the zero constituent of index 1 counts as type II. In 93:28 the first
+  condition fails at `k = 1`: `u_1 + u_2 = 0 + 3` is odd, so `𝔣_1 = 1·56·ℤ₂ = 8ℤ₂`, and
+  `det L_(1)/det K_(1) = 1/7` does not lie in `(ℤ₂ˣ)²(1 + 8ℤ₂) = (ℤ₂ˣ)²`, since unit squares are
+  `≡ 1 (mod 8)`. A classification by the fundamental type would merge `L` and `K`.
+- The even case of `𝔣_k`: `L = ⟨1⟩ ⊥ ⟨16⟩` and `K = ⟨5⟩ ⊥ ⟨80⟩` over `ℤ₂`. They lie on one quadratic
+  space (determinants `16` and `400 = 16·25`, Hasse invariants `(1, 16)₂ = (5, 80)₂ = (5, 5)₂ = 1`)
+  and have the same fundamental type: ranks `1, 1`, scales `ℤ₂, 16ℤ₂`, `𝔤_1 = ℤ₂` and
+  `𝔤_2 = 16ℤ₂` on both sides (`L^{𝔰_2} = 16ℤ₂e₁ ⊕ ℤ₂e₂`, norms `256x² + 16y²`, and `K^{𝔰_2}`
+  alike with `1280x² + 80y²`). Here `a_1 = 1`, `a_2 = 16`, `u_1 + u_2 = 0 + 4` is even,
+  `𝔴_1 = 2ℤ₂` and `𝔴_2 = 32ℤ₂` (each equals `2𝔰_k` and satisfies `𝔤_k = a_kℤ₂² + 𝔴_k`), and
+  `𝔣_1 = 𝔡(16) + 16·2ℤ₂ + 32ℤ₂ + 2·2²ℤ₂ = 8ℤ₂`, with `𝔡(16) = 0`. So the first condition asks for
+  `1/5 ∈ (ℤ₂ˣ)²`, which fails, and `L ≇ K`: `x² + 16y²` is `≡ 1 (mod 8)` for odd `x` and divisible
+  by 4 for even `x`, so it never takes the value `5`. The odd-case formula `𝔰_1⁻²a_1a_2𝒪 = 16ℤ₂`
+  would give a different ideal, and a last term without its factor `2` would give `𝔣_1 = 4ℤ₂`;
+  then `1/5 ≡ 1 (mod 4)` and both representation conditions hold (`[5] ⊥ [16]` and `[5] ⊥ [1]`
+  both represent `1`), so `L` and `K` would be merged. Rescaled by `2`, the pair
+  `⟨2⟩ ⊥ ⟨32⟩` and `⟨10⟩ ⊥ ⟨160⟩` has `r_1 = 1`, `u_1 = 1`, `u_2 = 5`, `𝔴_1 = 4ℤ₂`,
+  `𝔴_2 = 64ℤ₂` and `𝔰_1²𝔣_1 = 𝔡(64) + 128ℤ₂ + 128ℤ₂ + 2·2⁴ℤ₂ = 32ℤ₂`, so `𝔣_1 = 8ℤ₂` again; without the
+  `r_k` in the exponent it would be `4ℤ₂`, and `𝔣_k` would change under rescaling.
+- Strict inclusions: `⟨1⟩ ⊥ ⟨2⟩ ≅ ⟨3⟩ ⊥ ⟨6⟩` over `ℤ₂`, by the orthogonal vectors `e₁ + e₂` and
+  `−2e₁ + e₂` of norms `3` and `6`, with change of basis of determinant `3`, a unit. Here
+  `u_1 + u_2 = 0 + 1` is odd, `𝔣_1 = 2ℤ₂`, `𝔴_1 = 2ℤ₂` and `𝔴_2 = 4ℤ₂`, so
+  `4a_2𝔴_2⁻¹ = 4·2·¼ℤ₂ = 2ℤ₂` and `4a_1𝔴_1⁻¹ = 2ℤ₂` both equal `𝔣_1`: neither representation
+  condition applies, and the first holds because `1 + 2ℤ₂` is every unit. Read with `⊆`, the
+  second condition would ask `[3] ⊥ [2]` to represent `1`, which it does not, since
+  `(3, 2)₂ = −1` while `(1, 6)₂ = 1`; the non-strict reading would separate two isometric
+  lattices.
 - `U` over `ℤ₂`: every vector `(a, b)` has norm `2ab`, even, while `det U = −1` is a unit, so no
   orthogonal basis exists, since a diagonal unimodular lattice has a unit on its diagonal.
 - `⟨1⟩ ⊕ ⟨4⟩` over `ℤ₂`: the basis `e₁ + e₂`, `−4e₁ + e₂` is orthogonal (`−4 + 4 = 0`) with norms
   `5` and `20`, so `⟨1⟩ ⊕ ⟨4⟩ ≅ ⟨5⟩ ⊕ ⟨20⟩`. The constituents at scales `1` and `4` have unit
   determinants `1` and `5`, which differ in `ℤ₂ˣ/(ℤ₂ˣ)²` because unit squares are `≡ 1 (mod 8)`:
   unlike odd `p`, the unit determinant class of a constituent is not an invariant, while the ranks
-  `1, 1`, the scales `1, 4` and the types I, I are.
+  `1, 1`, the scales `1, 4` and the types I, I are. In 93:28, `u_1 + u_2 = 0 + 2` is even, with
+  `a_1 = 1`, `a_2 = 4`, `𝔴_1 = 2ℤ₂` and `𝔴_2 = 8ℤ₂`, so
+  `𝔣_1 = 𝔡(4) + 4·2ℤ₂ + 8ℤ₂ + 2·2ℤ₂ = 4ℤ₂`; the first condition holds, since `1/5 ≡ 5 ≡ 1 (mod 4)`,
+  and so do the other two, which apply because `4ℤ₂ ⊊ 4a_2𝔴_2⁻¹ = 2ℤ₂` and
+  `4ℤ₂ ⊊ 4a_1𝔴_1⁻¹ = 2ℤ₂`: `[5] ⊥ [4]` and `[5] ⊥ [1]` both represent `1`. This agrees with the
+  isometry.
 - `⟨2⟩ ⊕ ⟨−2⟩` and `U(2)`: both of scale `2`, rank 2 and determinant `−4`, with norm ideals `2ℤ₂`
   and `4ℤ₂`, so of types I and II; they are not isometric, since every norm in `U(2)` is divisible
   by 4, and a classification that forgot the type would merge them.
 
 **3E. Conway–Sloane 2-adic symbols.** The symbol of a dyadic lattice, with the scale, rank,
 sign, type and oddity of each constituent, and with compartments and trains (Conway–Sloane,
-SPLAG Chapter 15, §7). The theorem is that two symbols describe isometric lattices exactly when
-sign walking and oddity fusion relate them, and the canonical form is the corrected one of
-Allcock–Gal–Mark (Theorems 6.2 and 6.3, p. 20, and Corollary 6.4, p. 21, there, which prove the
-canonical symbol a complete invariant, with Theorem 5.1, p. 16, for the unimodular constituents,
-which are determined by dimension, type, sign and oddity). *Needs:* 3D; the native scale and norm ideals (`scaleIdeal`, `normIdeal`).
+SPLAG Chapter 15, §7). The moves themselves are not targets. Oddity fusion and the sign walks of
+2-adic symbols (Allcock–Gal–Mark, Lemma 5.2, pp. 17–18, and Lemma 6.1, p. 19) are assembled
+there from isometries of fine decompositions (their Lemmas 4.2 and 4.3, pp. 12–15), the Jordan
+constituents refined into rank-one terms and even planes, and each of those isometries changes
+terms of at most two scales: it is the orthogonal sum of an identity with one of the native
+binary moves of 3D, or with an isometry of terms of one scale, which the native unimodular
+classification over `ℤ₂` gives
+(`LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd`;
+Allcock–Gal–Mark, Theorem 5.1, p. 16: a unimodular lattice is determined by dimension, type,
+sign and oddity). So symbols related by the moves describe isometric lattices. The targets are
+the two remaining statements:
+
+- the converse: two lattices with Jordan decompositions are isometric only if their 2-adic
+  symbols are related by a sequence of sign walks, oddity fusion being built into the symbol
+  (Allcock–Gal–Mark, Theorem 6.2, p. 20, the "only if" half, through their Theorem 4.4 on fine
+  symbols, p. 15, proved in their §7);
+- the canonical form, the corrected one of Allcock–Gal–Mark: symbols with the same scales,
+  dimensions, types and signs describe isometric lattices exactly when they have the same
+  compartment oddities (Theorem 6.3, p. 20), so two lattices are isometric exactly when their
+  canonical symbols, with every minus sign walked to the smallest scale of its signway, are equal
+  (Corollary 6.4, p. 21).
+
+*Needs:* 3D, with T `equivalent_toBilin'_diagonal_two_pow_mul_iff`,
+`equivalent_toBilin'_diagonal_four_mul_five_mul`, the four mixed-type moves of 3D and
+`LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd`;
+the native scale and norm ideals (`scaleIdeal`, `normIdeal`).
 
 **Checks.**
 
@@ -989,7 +775,8 @@ which are determined by dimension, type, sign and oddity). *Needs:* 3D; the nati
   change of basis of determinant `−9`, a unit. The Jordan symbols `1_7^{+1} 2_1^{+1}` and
   `1_1^{+1} 2_7^{+1}` differ termwise, but the scales `1` and `2` are consecutive and both of type
   I, so they form one compartment, of oddity `7 + 1 = 1 + 7 = 8 ≡ 0`, and the canonical symbol
-  `[1^{+1} 2^{+1}]_0` is the same. A calculus without fusion, comparing the oddities term by
+  `[1^{+1} 2^{+1}]_0` is the same (Allcock–Gal–Mark, Lemma 5.2, pp. 17–18, and Theorem 6.3,
+  p. 20). A calculus without fusion, comparing the oddities term by
   term, separates two isometric lattices; a single rank-2 constituent cannot test this.
 
 **3F. The genus (native).** `gen L = gen M` when `L_p ≅ M_p` for every `p` and the real
@@ -1168,7 +955,7 @@ statement that consumes them.
 | 3A | native (`localIntegralForm`, `localizationToCompletion`, `localOrthogonalSumIsometry`, `localIntegralForm_smul`, `localCarrierDilationEquiv`, `range_localizationDualToCompletion`, `localCarrierIsometry`); no prerequisites here |
 | 3B | native (`IsJordanSplitting`, `IsSymm.exists_isJordanSplitting`, `IsJordanSplitting.finrank_eq_of_equivalent`, `IsJordanSplitting.isScaleEven_iff_of_equivalent`); no prerequisites here |
 | 3C | native (`exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow`, `IsSymm.equivalent_iff_isSquare_det_mul_det`, `existsUnique_equivalent_diagonal_snoc`, `localIntegralForm_equivalent_iff_forall_equivalent_restrict`); no prerequisites here |
-| 3D | T `localIntegralForm_two_equivalent_iff`, `IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici`, `IsJordanSplitting.isScaleEven_iff_of_equivalent`; L 0D, 3B |
+| 3D | T `LinearMap.BilinForm.scaleIdeal`, `LinearMap.BilinForm.normIdeal`, `IsJordanSplitting.isScaleEven_iff_of_equivalent`, `TauCeti.quadraticDefect`, `QuadraticForm.equivalent_iff_finrank_eq_and_discr_eq_and_localHasse_eq`; for the route at `F = ℚ₂` also `localIntegralForm_two_equivalent_iff`, `IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici`, `IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent` and the binary moves `equivalent_toBilin'_diagonal_two_pow_mul_iff`, `equivalent_toBilin'_diagonal_four_mul_five_mul`, `equivalent_toBilin'_diagonal_two_pow_mul_iff_of_three_le`; L 3B |
 | 3E | L 0D, 3D |
 | 3F | native (`SameGenus`, `sameGenus_iff_localIntegralForm_equivalent_primeFactors`); no prerequisites here |
 | 3G | T `hilbertSymbol`, `hilbertSymbol_productFormula`, `TauCeti.ClassFieldTheory.hilbertProductFormula`, `SameGenus`; L 3E |
@@ -1338,6 +1125,11 @@ Number Theory*, §5.2, states the correspondence for both signs (uncertified).
   sends both forms to `ℤ[√3]` and is not injective, the oriented one separates them.
 - `Δ = 1` (`U`, primitive part `xy`): the split branch, with the single proper class principal
   and no `NumberFieldOrder` involved.
+- `Δ = −4`, the sign transport: `⟨−1⟩ ⊕ ⟨−1⟩` has norm form `−x² − y²`, and `L ↦ L(−1)` sends it
+  to `⟨1⟩ ⊕ ⟨1⟩` with `x² + y²`, with the same determinant `1`, discriminant `−4`, content `1`
+  and automorphism group of order 8. There is one negative and one positive definite proper
+  class, matched by the transport; without the twist, `−x² − y²` is not in `PosDefProperClass`
+  and has no image under `posDefProperClassEquivPic`.
 
 **B3. Compatibility, the genus, and the ring class field.** In the nonsquare branch, the
 bijection of B2 — the oriented map, with its sign clause, for `Δ > 0` — carries Gauss
@@ -1389,8 +1181,9 @@ principal genus, contains `C²`. That the kernel is exactly `C²` is proved in f
 2. *Every tuple of that subgroup occurs.* The assigned characters are independent characters of
    `(ℤ/4|Δ|ℤ)ˣ`, so a tuple `t` of the subgroup is their value at some class `a` prime to `4Δ`,
    and Dirichlet's theorem on primes in arithmetic progressions gives a prime `q ≡ a (mod 4|Δ|)`.
-   Then `(Δ | q) = 1`, so some `b` has `b² ≡ Δ (mod 4q)`, and the primitive form
-   `(q, b, (b² − Δ)/4q)` has discriminant `Δ`, represents `q`, and has character tuple `t`. So
+   Then `(Δ | q) = 1`, so some `b` has `b² ≡ Δ (mod 4q)`, and the form
+   `(q, b, (b² − Δ)/4q)`, primitive because `q ∤ b`, has discriminant `Δ`, represents `q`, and
+   has character tuple `t`. So
    there are exactly `2^{μ−1}` genera.
 3. *The ambiguous classes: `#C[2] = 2^{μ−1}`.* For every nonsquare `Δ`, with `C` the group
    `Pic 𝒪_Δ` of positive definite classes when `Δ < 0` and `NarrowPic 𝒪_Δ` of all proper classes
@@ -1431,13 +1224,17 @@ principal genus, contains `C²`. That the kernel is exactly `C²` is proved in f
    `[C : ker Φ] = 2^{μ−1}` by step 2, so `C² ⊆ ker Φ` gives `ker Φ = C²`.
 
 For `Δ < 0` this is Cox, *Primes of the form x² + ny²*, §3.B, Theorem 3.15 (uncertified). For a
-fundamental `Δ`, where `𝒪_Δ` is the maximal order of `ℚ(√Δ)`, the ideal-theoretic statement is
+fundamental `Δ`, where `𝒪_Δ` is the maximal order of `ℚ(√Δ)`
+(`TauCeti.QuadraticOrder.numberFieldOrder_eq_maximal_iff`), the ideal-theoretic statement is
 native in both signs: Tau Ceti's principal genus theorem
 `isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one` on its `NarrowClassGroup`, with steps
 1 and 2 as `mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff` (whose existence half,
 `exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq`, is the Dirichlet input) and step 3
-as `narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`; for such `Δ` the milestone is the comparison
-of the genus of 3F and of B2's `NarrowPic` of the maximal order with these genus characters. The
+as `narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one` and
+`natCard_narrowClassGroup_sq_eq_one_eq_two_pow` (`#C[2] = 2^{t−1}`, `t` the number of ramified
+primes, which is `μ` for a fundamental discriminant); for such `Δ` the milestone is the
+comparison, through `maximalOrderNarrowPicEquiv`, of the genus of 3F and of B2's `NarrowPic` of
+the maximal order with these genus characters. The
 non-fundamental orders with `Δ > 0` are proved here along the four steps. *Needs:* 3C, 3F, B4;
 the native dictionary and composition laws above; Mathlib `jacobiSym.quadratic_reciprocity`
 (step 1) and `Nat.forall_exists_prime_gt_and_eq_mod` (step 2); for step 3, T
@@ -1448,8 +1245,9 @@ order at most 2), `specialOrthogonalGroupEquivNormOneUnits`,
 `infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare`, and Mathlib
 `isCyclic_subgroup_units` and `Subgroup.dense_or_isCyclic` (the structure of `SO(f)`);
 for fundamental `Δ`, T `isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`,
-`mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff` and
-`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`.
+`mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`,
+`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`, `natCard_narrowClassGroup_sq_eq_one_eq_two_pow`
+and `maximalOrderNarrowPicEquiv`.
 
 **Checks (nonsquare branch).**
 
@@ -1531,7 +1329,8 @@ Gal(H_{𝒪_Δ}/K_Δ) ≃ Pic 𝒪_Δ ≃ proper equivalence classes of primitiv
 ```
 
 for `Δ < 0` (hence automatically nonsquare), the first isomorphism being ring-class
-reciprocity, Tau Ceti's `ringClassArtinEquiv`, and the second the dictionary of B2. The
+reciprocity, the inverse of Tau Ceti's `ringClassArtinEquiv`, and the second the dictionary of
+B2. The
 positive definite restriction is needed: at `Δ = −4` the primitive forms `x² + y²` and
 `−x² − y²` are two proper classes while `Pic ℤ[i]` is trivial. Tau Ceti proves the composite as
 `posDefProperClassEquivGal`, which sends the class of `f = (a, b, c)` to the Artin symbol of
@@ -1620,12 +1419,51 @@ unique reduced form, `|b| ≤ a ≤ c` with `b ≥ 0` when `|b| = a` or `a = c` 
 p. 27, and Theorem 2.13, p. 29; `posDefProperClass_mk_primitiveReducedForms_bijective` on Tau
 Ceti's `primitiveReducedForms`), and the ideals of the primitive reduced forms enumerate
 `Pic 𝒪_Δ` (`picClass_primitiveReducedForms_bijective`, `nat_card_pic`). For every nonzero `Δ`,
-finitely many forms meet every proper class (`exists_finset_forall_exists_smul_mem`: Lagrange
-reduced forms `lagrangeReducedForms` for nonsquare `Δ`, triangular forms for square `Δ`). The
-target of this milestone is the `Δ > 0` structure: the reduced forms fall into finitely many
-cycles under the continued-fraction step (Cohen, §5.6), which gives an explicit finite list of
-classes for each `Δ > 0`, and B2 transports the count to `NarrowPic 𝒪_Δ`. *Needs:* the native
-Lagrange reduction and B2's native narrow dictionary. For square `Δ = m²` the class count is
+finitely many forms meet every proper class (`exists_finset_forall_exists_smul_mem`: the
+Lagrange reduced forms `lagrangeReducedForms`, those with `|b| ≤ |a| ≤ |c|`, for nonsquare `Δ`,
+triangular forms for square `Δ`). For `Δ > 0` a proper class can contain several Lagrange reduced
+forms, so this set meets the classes without counting them.
+
+The target of this milestone is the count for nonsquare `Δ > 0`, through Gauss's cycles of
+reduced indefinite forms. Call a form `(a, b, c)` of discriminant `Δ` **reduced** when
+`0 < b < √Δ` and `√Δ − b < 2|a| < √Δ + b`. Then `ac < 0` (since `b² < Δ = b² − 4ac`), and from
+`4|a||c| = Δ − b²` also `√Δ − b < 2|c| < √Δ + b`, so `|a|, |c| < √Δ` and the reduced forms of
+discriminant `Δ` are finitely many. The **reduction step** is
+`ρ(a, b, c) = (c, r, (r² − Δ)/4c)`, where `r ≡ −b (mod 2|c|)` is taken in the open interval
+`(√Δ − 2|c|, √Δ)` when `|c| < √Δ` and in `(−|c|, |c|]` when `|c| > √Δ`; `c ≠ 0` and `|c| ≠ √Δ`
+because `Δ` is not a square, and each interval has length `2|c|` with irrational or half-open
+ends, so `r` is unique. With `r = 2cs − b`, `ρ(f)` is `f` after the substitution `x = −Y`,
+`y = X + sY` of determinant 1, so it is properly equivalent to `f`, of discriminant `Δ` and of the
+same content. Prove, for nonsquare `Δ > 0`:
+
+- `ρ` carries reduced forms to reduced forms and permutes the finite set of primitive reduced
+  forms of discriminant `Δ`;
+- from every primitive form of discriminant `Δ` finitely many steps of `ρ` reach a reduced form,
+  so every proper class contains one;
+- two primitive reduced forms are properly equivalent exactly when they lie in one `ρ`-cycle
+  (Cohen, §5.6, uncertified).
+
+Hence the `ρ`-cycles of primitive reduced forms of discriminant `Δ` are in bijection with the
+proper classes of primitive forms of discriminant `Δ`, and through B2's native
+`properClassEquivNarrowPic` with `NarrowPic 𝒪_Δ`. A statement that the reduced forms fall into
+finitely many cycles, without the third item, says nothing: every permutation of a finite set has
+finitely many cycles. *Needs:* the native `exists_finset_forall_exists_smul_mem`, for finiteness
+only; T `properClassEquivNarrowPic` for the transport. The reduction step and the three
+statements above are proved here.
+
+**Checks (indefinite reduction).**
+
+- `Δ = 12`: the primitive reduced forms are `(1, 2, −2)`, `(−2, 2, 1)`, `(−1, 2, 2)` and
+  `(2, 2, −1)`, and `ρ` exchanges the first two and the last two (for `(1, 2, −2)`, `c = −2`,
+  `r ≡ 2 (mod 4)` in `(√12 − 4, √12)` gives `r = 2` and `ρ = (−2, 2, 1)`). Two cycles, the classes
+  of `x² − 3y²` and `−x² + 3y²`, matching `#NarrowPic ℤ[√3] = 2` of B2. The Lagrange reduced forms
+  `(1, 0, −3)` and `(−1, 0, 3)` are not reduced (`b = 0`), and `ρ(1, 0, −3) = (−3, 0, 1)` is not
+  Lagrange reduced: a cycle statement made on the Lagrange reduced forms is false, the two sets
+  being disjoint.
+- `Δ = 8`: the primitive reduced forms are `(1, 2, −1)` and `(−1, 2, 1)`, and `ρ` exchanges them:
+  one cycle, matching `NarrowPic ℤ[√2] = 1`, since the fundamental unit `1 + √2` has norm `−1`.
+
+For square `Δ = m²` the class count is
 native and uses neither supplier finiteness theorem: it is `φ(m)`, with the representatives
 `(0, m, c)` of B3's split branch (`splitProperClassEquivUnits`). This is the count of all proper
 classes of discriminant `m²`; the count in one genus is B3's `#((ℤ/mℤ)ˣ)²`.
@@ -1776,9 +1614,9 @@ two documents cannot drift apart on the rank-2 constant.
 | --- | --- |
 | B1 | native (`binaryNormForm`, `binaryContent`, `binaryDiscriminant`, `binaryProperClass`, `binaryOrder`, `binaryNumberFieldOrder`, `binaryOrderEquivProductOfSq`); no prerequisites here |
 | B2 | T `scale`, `binaryProperClass`, `posDefProperClassEquivPic`, `properClassEquivNarrowPic`, `SplitProperClass`, `splitProperClassEquivUnits`; L B1 |
-| B3 | T `posDefProperClassToPic_mk_mul_of_united`, `properClassToNarrowPic_mk_mul_of_united`, `exists_smul_splitTriangularForm_eq_iff`, `splitProperClassEquivUnits`, `ringClassArtinEquiv`, `posDefProperClassEquivGal`; for fundamental `Δ` also T `isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`, `mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`, `narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`; M `jacobiSym.quadratic_reciprocity`, `Nat.forall_exists_prime_gt_and_eq_mod` (the bound and the realization of the genus characters); T `exists_eq_smul_reflected_iff_picClass_sq_eq_one`, `exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one`, `specialOrthogonalGroupEquivNormOneUnits`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare` and M `isCyclic_subgroup_units`, `Subgroup.dense_or_isCyclic` (the count `#C[2] = 2^{μ−1}` of ambiguous classes, step 3); L 3C, 3F, B2, B4 for the genus; L B6 for the split torus quotient; no split ring class field, and none is formable |
+| B3 | T `posDefProperClassToPic_mk_mul_of_united`, `properClassToNarrowPic_mk_mul_of_united`, `exists_smul_splitTriangularForm_eq_iff`, `splitProperClassEquivUnits`, `ringClassArtinEquiv`, `posDefProperClassEquivGal`; for fundamental `Δ` also T `isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`, `mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`, `narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`, `natCard_narrowClassGroup_sq_eq_one_eq_two_pow`, `maximalOrderNarrowPicEquiv`; M `jacobiSym.quadratic_reciprocity`, `Nat.forall_exists_prime_gt_and_eq_mod` (the bound and the realization of the genus characters); T `exists_eq_smul_reflected_iff_picClass_sq_eq_one`, `exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one`, `specialOrthogonalGroupEquivNormOneUnits`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare` and M `isCyclic_subgroup_units`, `Subgroup.dense_or_isCyclic` (the count `#C[2] = 2^{μ−1}` of ambiguous classes, step 3); L 3C, 3F, B2, B4 for the genus; L B6 for the split torus quotient; no split ring class field, and none is formable |
 | B4 | native (`specialOrthogonalGroupEquivNormOneUnits`, `index_specialOrthogonalGroup_eq_two_iff_reflected`, `IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one`, `index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one`); no prerequisites here |
-| B5 | T `posDefProperClass_mk_primitiveReducedForms_bijective`, `picClass_primitiveReducedForms_bijective`, `lagrangeReducedForms`, `exists_finset_forall_exists_smul_mem`, `splitProperClassEquivUnits`, `finite_pic`, `NumberFieldOrder.finite_narrowPic`; L B2 for the cycles of indefinite reduced forms |
+| B5 | T `posDefProperClass_mk_primitiveReducedForms_bijective`, `picClass_primitiveReducedForms_bijective`, `lagrangeReducedForms`, `exists_finset_forall_exists_smul_mem`, `splitProperClassEquivUnits`, `finite_pic`, `NumberFieldOrder.finite_narrowPic`, `properClassEquivNarrowPic` (the transport of the cycle count to `NarrowPic`); L B2; the reduction step `ρ` and the cycle theorem of indefinite reduced forms are proved in B5 |
 | B6 | M `ℤ_[p]`, `ℚ_[p]`, `LinearMap.BilinForm.baseChange`; L 3A, B4 |
 | B7 | M `MeasureTheory.Measure.haar`; T `RestrictedProductGroup`, `CompactOpenSubgroups`, `integralSubgroup`, `isCompact_integralSubgroup`, `rationalDiagonal`; L B3, B4, B5, B6 |
 | B8 | T `properMass`, `properMass_eq_two_mul_mass`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `SameGenus.determinant_eq`, `IsPosDef.finite_genusClasses`; L B1 |
@@ -1800,9 +1638,13 @@ double-coset bijections and the proper-spinor-genus count.
 ### N0. Integral and rational carriers
 
 For a nondegenerate lattice `L` use its rational space `V`, the completion `V_p` and the full
-`ℤ_p`-lattice `L_p` of 3A. Fix `B` and `Q = B/2` on `V` for the Clifford and spinor conventions;
-integral parity is read on `B(x, x)`, and the discriminant half-norm `B(x, x)/2 mod ℤ` is used
-only for even `L`. The local stabilizer family is Tau Ceti's. For a basis `b` of `V`, the
+`ℤ_p`-lattice `L_p` of 3A. The groups of this layer are those of the norm form
+`L.norm`, `Q(x) = B(x, x)`, on which Tau Ceti defines `localStabilizer`, `orthogonalCompactOpens`
+and `localSpinorNormImage`; the half-norm `B/2` has the same isometries (Orthogonal and Spin
+Groups 0C), and its spinor norm agrees with that of `Q` on `SO`, since the two differ by the
+square class of `2` on each reflection. Integral parity is read on `B(x, x)`, and the
+discriminant half-norm `B(x, x)/2 mod ℤ` is used only for even `L`. The local stabilizer family
+is Tau Ceti's. For a basis `b` of `V`, the
 integral orthogonal subgroup `integralOrthogonalSubgroup` of `b ⊗ ℚ_p` is the group of isometries
 of `V_p` whose matrix and inverse matrix in `b` are `p`-adically integral, which is the stabilizer
 of the `ℤ_p`-span of `b` (`mem_integralOrthogonalSubgroup_iff_mem_span`); it is compact and open
@@ -1828,16 +1670,18 @@ exceptional coordinates (O'Meara 81:14). *Needs:* 3A; T `localizationToCompletio
 
 N0 also owns the improper element of a local stabilizer, which 4B and 7C use. For a
 nondegenerate `L` of positive rank and every prime `p`, `p = 2` included, `K_p(L)` contains an
-element of determinant `−1`, so `[K_p(L) : K_p⁺(L)] = 2`. Choose `v ∈ L_p` whose norm `β(v, v)`
-generates the norm ideal `𝔫(L_p)` of 0D: the norms span `𝔫(L_p)`, which is nonzero because a
-nondegenerate symmetric form over `ℚ_p` is not alternating, and over the discrete valuation ring
-`ℤ_p` a norm of least valuation generates it. The reflection
-`s_v(x) = x − (2β(x, v)/β(v, v))·v` has determinant `−1` and preserves `L_p`, because
-`2β(x, v) ∈ 2𝔰(L_p) ⊆ 𝔫(L_p) = β(v, v)ℤ_p`, the inclusion coming from
-`2β(x, y) = β(x + y, x + y) − β(x, x) − β(y, y)`. This is proved here. When `Q(v) = β(v, v)/2` is
-a `p`-adic unit it is Tau Ceti's `reflectionOrthogonal_mem_integralOrthogonalSubgroup`, whose
-unit-norm hypothesis fails for `⟨3⟩` at `3` and for `⟨1⟩` and `⟨4⟩` at `2`, where no vector has
-`Q(v)` a unit. *Needs:* T `scaleIdeal`, `normIdeal`; T `localStabilizer_eq_integralOrthogonalSubgroup`,
+element of determinant `−1`, so `[K_p(L) : K_p⁺(L)] = 2`; in rank 0, `K_p(L) = {1}` and the index
+is 1. Choose `v ∈ L_p` whose norm `β(v, v)` generates the norm ideal `𝔫(L_p)` of 0D: the norms
+span `𝔫(L_p)`, which is nonzero because a nondegenerate symmetric form over `ℚ_p` of positive rank
+is not alternating, and over the discrete valuation ring `ℤ_p` a norm of least valuation
+generates it. The reflection `s_v(x) = x − (2β(x, v)/β(v, v))·v` has determinant `−1` and
+preserves `L_p`, because `2β(x, v) ∈ 2𝔰(L_p) ⊆ 𝔫(L_p) = β(v, v)ℤ_p`, the inclusion coming from
+`2β(x, y) = β(x + y, x + y) − β(x, x) − β(y, y)`. This is proved here. When `β(v, v)` is a
+`p`-adic unit it is Tau Ceti's `reflectionOrthogonal_mem_integralOrthogonalSubgroup`, applied to
+the norm form `Q = L.norm` of `K_p(L)`: its polar form `2β` is integral on a basis of `L_p`, and its
+hypothesis `‖Q v‖ = 1` asks for `β(v, v)` to be a unit. That hypothesis fails for `⟨3⟩` at `3` and
+for `⟨4⟩` and `U` at `2`, where no vector of `L_p` has unit norm `β(v, v)`, and holds for `⟨1⟩` at
+`2`. *Needs:* T `scaleIdeal`, `normIdeal`; T `localStabilizer_eq_integralOrthogonalSubgroup`,
 `reflectionOrthogonal_mem_integralOrthogonalSubgroup` for the unit-norm case.
 
 **Checks.**
@@ -1853,12 +1697,17 @@ unit-norm hypothesis fails for `⟨3⟩` at `3` and for `⟨1⟩` and `⟨4⟩` 
   (basis `(3/5, −4/5)`, `(−4/5, −3/5)`), `M_p = L_p` otherwise, the intersection is that
   neighbour: full, of determinant 1, not equal to `L` (`(3/5, −4/5) ∉ ℤ²`), with
   `[L : L ∩ M] = 5`.
+- Improper element, `⟨1⟩` at `2`: `𝔫(L_2) = ℤ₂`, `v = e` has `β(e, e) = 1`, a unit, and
+  `s_e = −1`; this is the native unit-norm lemma on `L.norm`, at `p = 2` as well. Reading the
+  lemma on `β/2` instead would give the non-unit `1/2` and wrongly exclude this case.
 - Improper element, `⟨4⟩` at `2`: `𝔫(L_2) = 4ℤ₂`, `v = e`, and `s_e = −1 ∈ K_2(L)` has
-  determinant `−1`, although `Q(e) = 2` is not a unit and the native unit-norm lemma does not
+  determinant `−1`, although `β(e, e) = 4` is not a unit and the native unit-norm lemma does not
   apply.
 - Improper element, `U` at `2`: every norm `β(v, v) = 2ab` is even, so no vector has unit norm
   `β(v, v)`; `v = e − f` has norm `−2`, which generates `𝔫(U_2) = 2ℤ₂`, and `s_v` exchanges `e`
-  and `f`, of determinant `−1`. Here `Q(v) = −1` is a unit, so this instance is native.
+  and `f`, of determinant `−1`. The primitive vector `e` has norm 0 and gives no reflection. Here
+  `β(v, v) = −2` is not a unit, so the native unit-norm lemma does not apply and this instance is
+  one of the cases proved here.
 - Improper element, `⟨1⟩ ⊕ ⟨2⟩` at `3`: `𝔫 = ℤ₃`, and the reflection in `e₁`, of norm 1,
   preserves `L_3`, while the reflection in `e₁ + e₂`, of norm 3, which does not generate `𝔫`,
   sends `e₁` to `e₁ − (2/3)(e₁ + e₂) ∉ L_3`: the choice of `v` matters.
@@ -1894,9 +1743,15 @@ the finiteness statement of 4C. *Needs:* 3C–3E, N0; T `localSpinorNormImage` a
 
 **Checks.**
 
-- `p` odd, `L_p` unimodular of rank `≥ 2`: `H_p(L) = ℤ_pˣ(ℚ_pˣ)²`, of order 2, the native value; a
-  definition through the full group `SO(V_p)` would give all of `ℚ_pˣ/(ℚ_pˣ)²`, of order 4, and
-  lose the integral constraint.
+- `p` odd, `L_p` unimodular of rank `≥ 2`: `H_p(L) = ℤ_pˣ(ℚ_pˣ)²`, of order 2, the native value.
+  When `V_p` has rank `≥ 3`, or is an isotropic plane, a definition through the full group
+  `SO(V_p)` would give all of `ℚ_pˣ/(ℚ_pˣ)²`, of order 4, and lose the integral constraint: for
+  `⟨1⟩ ⊕ ⟨−1⟩` at any odd `p`, `SO(V_p) ≅ ℚ_pˣ` has spinor norms of every square class, and so
+  does `SO(V_3)` for `⟨1⟩³` at `p = 3`.
+- `⟨1⟩ ⊕ ⟨1⟩` at `p = 3`, where the two definitions agree: `V_3` is anisotropic, `SO(V_3)` is the
+  norm-one torus of the unramified `ℚ₃(i)`, and its spinor norms, the norms from `ℚ₃(i)`, are the
+  classes of even valuation, `{1, 2}·(ℚ₃ˣ)²`, of order 2, which is `H_3(L)`. A binary anisotropic
+  example of this kind does not separate `H_p(L)` from `θ(SO(V_p))`.
 - `L = ⟨1⟩ ⊕ ⟨1⟩` at `p = 2`: `K_2⁺(L)` is the rotation group of the Gaussian lattice and
   `H_2(L)` is the norm group of `ℚ₂(i)` modulo squares, `{1, 2, 5, 10}·(ℚ₂ˣ)²`, of index 2 in
   `ℚ₂ˣ/(ℚ₂ˣ)²`.
@@ -1944,9 +1799,10 @@ statements carry the hypothesis of exactly one branch in their type, `IsPosDef` 
 **4B. Stabilizers and the adelic dictionary.** This roadmap is bilinear-first, and the supplier
 states its groups for a quadratic form over a field. The first part of the milestone is the
 transport. Over `ℚ_p` the element 2 is invertible, so the automorphism group of the bilinear
-form `β_p` and the orthogonal group of the half-norm form `Q_p = ½ β_p(x, x)` are the same
-group, by Orthogonal and Spin Groups 0C. The same holds for the determinant-one subgroups.
-Everything below is stated for the transported group.
+form `β_p`, the orthogonal group of the norm form `β_p(x, x)` (Tau Ceti's `L.norm`, on which the
+native groups below are defined, as in N0) and that of the half-norm form `½ β_p(x, x)` are the
+same group, by Orthogonal and Spin Groups 0C. The same holds for the determinant-one subgroups.
+Everything below is stated for the group of the norm form.
 
 For `V = ℚ ⊗ L`, the stabilizers are `K_p(L) = {g ∈ O(V_p) : g L_p = L_p}` and
 `K_p⁺(L) = K_p(L) ∩ SO(V_p)`, the native family of N0: compact, open, and for all but finitely
@@ -2004,6 +1860,16 @@ isometry is wanted. *Needs:* 3A, 3H, N0; T `SameGenus`, `genusClasses`, `genusPr
   `K_5⁺(L) ≅ ℤ_5ˣ`. (At `p = 2` the two agree: `a² + b² = 1` forces `a, b ∈ ℤ₂`, since otherwise
   `a'² + b'² = 4^k` with `a', b'` odd and `k ≥ 1`, while `a'² + b'² ≡ 2 (mod 8)`.) The spinor-norm
   image, not the stabilizer itself, is what 4C reads.
+- `LocallyCarries` in both directions: `L = ℤ²` with `x² + y²` and `M` the 5-neighbour of 4G,
+  with basis `(3/5, −4/5)`, `(−4/5, −3/5)`. The rational matrix `σ` with these columns is
+  orthogonal, of determinant `−9/25 − 16/25 = −1`, and maps `ℤ²` onto `M`, so its diagonal adele
+  satisfies `LocallyCarries L M σ`; so does `σ·diag(1, −1)`, with columns `(3/5, −4/5)` and
+  `(4/5, 3/5)`, of determinant `+1`, the adele the proper version uses. The identity adele does
+  not: at `p = 5` it fixes `(3/5, −4/5) ∈ M_5 ∖ L_5`, while `M_p = L_p` at every `p ≠ 5`. Both
+  double cosets are those of rational elements, hence the base point, which is the single point
+  of both double coset spaces of the genus of `x² + y²`, and `M ≅ L` through `σ`. A definition of
+  `LocallyCarries` that compared `g_p L_p` with `L_p` instead of `M_p` would accept the identity
+  here and reject `σ`.
 
 **4C. Spinor genera.** The images `θ_p(K_p⁺(L))` of the local spinor norm on the stabilizers,
 computed from the Jordan data of Layer 3. The spinor genus `spn L` and the proper spinor genus
@@ -2222,7 +2088,8 @@ conditions of `NikulinExistenceConditions` necessary, from the completions, the 
 Milgram's theorem 1I. For sufficiency construct local Jordan lattices of rank `t₊ + t₋` with the
 prescribed discriminant forms, enforcing both equality-case determinant clauses; choose the real
 signature; convert the local invariants into a rational global form with the realization theorem
-of Global Quadratic Forms and the native Hilbert product formula `hilbertSymbol_productFormula`;
+of Global Quadratic Forms (`exists_globalForm_of_isAdmissible`) and the native Hilbert product
+formula `hilbertSymbol_productFormula`;
 and produce the integral lattice and its discriminant-form isometry by the adelic
 reconstruction of N0.
 
@@ -2230,11 +2097,16 @@ reconstruction of N0.
 `(t₊, t₋, q_L)`, which is Nikulin Corollary 1.9.4, on the native genus relation:
 `sameGenus_iff_of_isEven` says that two even nondegenerate lattices, in any two ambient spaces,
 satisfy `SameGenus` exactly when they have equal signature triples and isometric half-norm
-discriminant forms, in both directions; the unimodular case is native
-(`sameGenus_iff_of_isUnimodular`, `sameGenus_of_isEven_of_isUnimodular`). The odd analogue is Corollary 1.16.3: the
-genus of any nondegenerate lattice over `ℤ` is determined by its parity together with
-`(t₊, t₋, b_L)`, where `b_L` is the discriminant bilinear form of 1D. Both statements are
-milestones. So is the translation between the Conway–Sloane symbols of 3E and the invariants
+discriminant forms. The direction from the genus to the invariants is native: the signature is
+part of `SameGenus`, and lattices in one genus have isometric discriminant forms prime by prime,
+hence isometric ones (`SameGenus.nonempty_isometry_discriminantQuadraticModule`). The unimodular
+case is native as well (`sameGenus_iff_of_isUnimodular`, `sameGenus_of_isEven_of_isUnimodular`).
+The odd analogue is Corollary 1.16.3: the genus of any nondegenerate lattice over `ℤ` is
+determined by its parity together with `(t₊, t₋, b_L)`, where `b_L` is the discriminant bilinear
+form of 1D; its direction from the genus to the invariants is native too
+(`SameGenus.isEven_iff`, `SameGenus.nonempty_isometry_discriminantBilinearModule`). The two
+converses, from the invariants to the genus, are milestones. So is the translation between the
+Conway–Sloane symbols of 3E and the invariants
 `(t₊, t₋, q)`, in both directions, since the K3 work uses the second and the mass formula
 uses the first. *Needs:* 1D, 1G; 3C and 3D for the local lattices; 3E; 3F; N0 for the local
 completions.
@@ -2452,7 +2324,7 @@ predicates and with no local copy of either. Conditions 4 to 7 are boundary clau
 
 | Milestone | Direct prerequisites |
 | --- | --- |
-| 5A | T `SameGenus`, `sameGenus_iff_of_isUnimodular`; L 1D, 1G, 3C, 3D, 3E, N0 |
+| 5A | T `SameGenus`, `SameGenus.nonempty_isometry_discriminantQuadraticModule`, `SameGenus.nonempty_isometry_discriminantBilinearModule`, `sameGenus_iff_of_isUnimodular`; L 1D, 1G, 3C, 3D, 3E, N0 |
 | 5B | L 1G, 1H, 1I, 3C, 3D, 5A, N0; T `localHasse`, `hilbertSymbol_productFormula`; R Global Quadratic Forms §7.3 `exists_globalForm_of_isAdmissible` |
 | 5F | M `Submodule.basisOfPid`, `IsCompl` |
 | 5G | L 1E, 1F, 5B, 5F |
@@ -2608,12 +2480,14 @@ declarations of §*From Tau Ceti*.
   24, so they lie in one genus (5A) and no genus invariant separates them; the shell of norm 2
   does, with minimum 4 against 2.
 
-**6F. Two models of `E₈`.** The Gram matrix model of 0G and the coordinate model
-`{x ∈ ℤ⁸ ∪ (ℤ+½)⁸ : ∑ x ∈ 2ℤ}` are isometric (Serre V.1.4.3; Conway–Sloane, SPLAG Chapter 4).
-The proof gives Tau Ceti one `E₈` and one isometry, rather than two unrelated lattices; the native
-`typeE₈IsometryD8Plus` is that isometry for the spinor coset of `D₈`, and the milestone identifies
-the coordinate model above with `D₈⁺`. *Needs:* the native root lattices, `D₈⁺ ≅ E₈` and representation
-numbers (§*From Tau Ceti*).
+**6F. Two models of `E₈` (native).** The Gram matrix model of 0G and the coordinate model
+`{x ∈ ℤ⁸ ∪ (ℤ+½)⁸ : ∑ x ∈ 2ℤ}` are isometric (Serre V.1.4.3; Conway–Sloane, SPLAG Chapter 4),
+so Tau Ceti has one `E₈` and one isometry rather than two unrelated lattices. Both halves are
+native: `typeE₈IsometryD8Plus` is an isometry from `typeE₈RootLattice` onto
+`checkerboardPlusLattice 8`, and `mem_checkerboardPlusCarrier_iff` describes `D₈⁺` as
+`D₈ ∪ (h + D₈)` with `h = (½, …, ½)`. That union is the coordinate model:
+`D₈ = {x ∈ ℤ⁸ : ∑ x ∈ 2ℤ}`, and `h + D₈ = {x ∈ (ℤ+½)⁸ : ∑ x ∈ 2ℤ}` because `∑ h = 4`, so
+`∑ (h + d) = 4 + ∑ d`. Nothing is a target here.
 
 **Checks.**
 
@@ -2624,6 +2498,10 @@ numbers (§*From Tau Ceti*).
   `E₈` by a sign change; the odd coset `e₁ + D₈` gives `ℤ⁸ = I₈`, which is not `E₈`, so the
   choice of coset is part of the definition.
 - `D₈` itself is not unimodular and has only 112 roots.
+- The coset identity: `∑ (h + d) = 4 + ∑ d`, so `h` (sum 4) and `h + e₁ − e₂` (sum 4) lie in the
+  coordinate model, while `h + e₁`, with `e₁ ∉ D₈`, has sum 5 and does not; a model written with
+  `∑ x ∈ ℤ` in place of `∑ x ∈ 2ℤ` would be `ℤ⁸ ∪ (h + ℤ⁸) = D₈*`, the union of all four cosets
+  of `D₈`, which is not integral (`β(h, h + e₁) = 5/2`).
 
 **6G. The order of `O(E₈)` (native).** Reflections in the 240 roots of `E₈` generate `O(E₈)`, and
 `−1` lies in that group, so `O(E₈) = W(E₈)`. The order is computed by orbits and
@@ -2681,7 +2559,7 @@ and 240 roots; `U³ ⊕ E₈(−1)²` is the K3 lattice `Λ_{K3}` of signature `
 | 6C | native (`IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine`, `IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`); no prerequisites here |
 | 6D | native (`sameGenus_e8PowLattice_checkerboardPlusLattice`, `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice`); no prerequisites here |
 | 6E | T `Isometry.map_span_vectorsOfNorm`, `RootfulNiemeierType.lattice`, `RootfulNiemeierType.components_multiset_injective`, `leechLattice`, `vectorsOfNorm_two_leechLattice`; the native orthogonal sums, root lattices and representation numbers |
-| 6F | T the native root lattices and representation numbers |
+| 6F | native (`typeE₈IsometryD8Plus`, `mem_checkerboardPlusCarrier_iff`); no prerequisites here |
 | 6G | native (`card_isometry_typeE₈RootLattice`); no prerequisites here |
 | 6H | native (`nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice`, `not_forall_nonempty_isometry_of_orthogonalSum`); no prerequisites here |
 
@@ -2822,7 +2700,7 @@ the mass `1/696729600` of the genus of `E₈` (7A), the local density with its s
 every prime, its values at odd `p` from the Jordan form, its dyadic values for `⟨1⟩`, `⟨2⟩` and
 `U`, and the convergent Euler products of its normalized good-prime factors outside rank 2 (7C),
 the Euclidean real factor (7E) and the low-rank values (7G), together with the dyadic Jordan data
-and exponents of 3I. Its targets are the stabilizer-index and Conway–Sloane dictionaries of 7C,
+and exponents of 3I. Its targets are the Conway–Sloane dictionary of 7C,
 the Riemannian comparison of 7E and the rank-2 mass of 7G through B8. None of them uses an adelic
 volume or a group scheme.
 
@@ -2930,8 +2808,27 @@ records:
     and equal to `1`;
   - `n = 0`: `α_p(L) = 1` at every `p` and there is no factor of two to remove, the same rank-0
     exception that 7A and 7G record for the mass;
-- the dictionary to the Conway–Sloane local mass `m_p` at odd `p`, in their section 12,
-  including every factor of 2.
+- the dictionary to the Conway–Sloane local mass `m_p` at odd `p` (their section 12, cited by
+  locator), with every factor of 2. Let `p` be odd and `L_p = ⊥_j p^j M_j` a Jordan splitting of
+  3C, with `M_j` unimodular of rank `n_j` (`n_j = 0` for an empty constituent), so that
+  `n = ∑_j n_j` and `v_p(det L) = ∑_j j·n_j`. The `p`-mass is the product of one diagonal factor
+  per constituent, the standard factor `α_p(M_j)⁻¹` of its unimodular rescaling from the display
+  above (`1` when `n_j = 0`), and one cross factor per pair of scales:
+
+      m_p(L) = ∏_j α_p(M_j)⁻¹ · ∏_{j<j'} p^{(j'−j)·n_j·n_{j'}/2}.
+
+  The target is the identity
+
+      m_p(L) = p^{v_p(det L)·(n+1)/2} · α_p(L)⁻¹
+
+  for every nondegenerate `L_p` at odd `p`; at `p ∤ det L` it is `std_p = α_p⁻¹` above. The route:
+  the native diagonal formula `α_p(L) = p^E · ∏_j α_p(M_j)`, with
+  `E = ∑_{j ≥ 0} C(N_{>j} + 1, 2)` and `N_{>j} = ∑_{j'>j} n_{j'}`
+  (`localDensity_diagonal_unit_mul_pow`, `localDensity_toMatrix_of_iIsOrtho`), and the exponent
+  identity `E = (v_p(det L)·(n + 1) − ∑_{j<j'} (j' − j)·n_j·n_{j'})/2`, which follows from
+  `∑_j N_{>j} = v_p(det L)` and `∑_j N_{>j}² = ∑_{j,j'} min(j, j')·n_j·n_{j'}`. Each nonempty
+  constituent contributes one factor `1/2`, so the factor `2m_p(L)` of the product
+  `∏_p 2m_p(f)` carries `2^{1−s}`, with `s` the number of nonempty constituents.
 
 The values at odd `p` with `p ∣ det L` are native too: the density is multiplicative across a
 unimodular Jordan constituent (`localDensity_fromBlocks`, `localDensity_fromBlocks_smul`), and the
@@ -2943,11 +2840,29 @@ the normalized good-prime factors in rank 1 and in every rank at least 3, as unc
 nonzero products (`hasProd_inv_half_localDensity_of_card_eq_one`,
 `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one`,
 `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two` and the two
-`tprod_inv_half_localDensity_ne_zero_…`; Conway–Sloane, equation (6)). The targets of this
-milestone are the stabilizer-index statement and the Conway–Sloane dictionary at odd `p`; the
-conditional rank-2 product is OTM §1.4's, and the definition, stabilization, values and the
-other products are consumed. *Needs:* T the native density declarations above; L 3C, 4B for the
+`tprod_inv_half_localDensity_ne_zero_…`; Conway–Sloane, equation (6)). The target of this
+milestone is the Conway–Sloane dictionary at odd `p`; the stabilizer index is N0's and is cited
+here, the conditional rank-2 product is OTM §1.4's, and the definition, stabilization, values
+and the other products are consumed. *Needs:* T the native density declarations above; L 3C, 4B for the
 stabilizers, N0 for the stabilizer index.
+
+**Checks.** The densities below are read off the native diagonal formula; for the lattices of rank
+at most 2 they agree with a direct count of the solutions of `XᵀAX ≡ A (mod 3^r)` for
+`r = 3, 4, 5`.
+
+- `⟨3⟩` at 3: one constituent, `M_1 = ⟨1⟩`; the solutions of `3x² ≡ 3 (mod 3^r)` are
+  `x ≡ ±1 (mod 3^{r−1})`, six residues, so `α_3 = 6` and `m_3 = 3^{1·2/2}/6 = 1/2`, the diagonal
+  factor `α_3(⟨1⟩)⁻¹` alone. The good-prime rule `m_p = α_p⁻¹` would give `1/6`.
+- `⟨1⟩ ⊕ ⟨3⟩` at 3: `E = C(2, 2) = 1` and `α_3 = 3·2·2 = 12`, so
+  `m_3 = 3^{1·3/2}/12 = √3/4 = (1/2)·(1/2)·3^{1/2}`: two diagonal factors and the cross factor of
+  one pair at distance 1.
+- `⟨1⟩ ⊕ ⟨9⟩` at 3: `E = C(2, 2) + C(2, 2) = 2` and `α_3 = 9·4 = 36`, so
+  `m_3 = 3^{2·3/2}/36 = 3/4 = (1/2)·(1/2)·3^{2/2}`; a cross factor that ignored the gap `j' − j = 2`
+  would give `√3/4`.
+- `⟨1⟩ ⊕ ⟨1⟩ ⊕ ⟨3⟩` at 3: `α_3(⟨1⟩ ⊕ ⟨1⟩) = 2(1 + 1/3) = 8/3`, since `ε = (−1 | 3) = −1`, and
+  `α_3 = 3·(8/3)·2 = 16` (a direct count at `r = 3` gives 16 as well), so
+  `m_3 = 3^{1·4/2}/16 = 9/16 = (3/8)·(1/2)·3^{2·1/2}`: the cross exponent counts the rank 2 of the
+  unimodular constituent.
 
 **7E. The archimedean factor.** The Euclidean-volume lane below is constructed before any
 Tamagawa comparison. On the native real groups `SO(n)` and `O(n)` use the bi-invariant metric
@@ -3024,10 +2939,13 @@ this lane and proves its explicit odd-rank scalar and the global integral/real c
 Nothing here uses an orthogonal Tamagawa value, a positive definite mass, strong approximation,
 a Cartan or `KAN` decomposition or a homotopy long exact sequence as a premise. The native
 covolume identity `covolume(L)² = det L` (2D) is a separate theorem and proves neither a sphere
-area nor this quotient-volume identity. *Needs:* M native ball volume, `volume.toSphere` and
-the Gamma function; T `inducedRiemannianMetric`, `riemannianVolume`; R
-RepresentationTheory/LieGroups finite-dimensional matrix Lie groups; R DifferentialGeometry 12.1
-and 12.4.
+area nor this quotient-volume identity. The statements assume the `C¹` charted structure and the
+immersion; they construct none, so no smooth structure on the matrix groups is consumed
+(`RepresentationTheory/LieGroups` Layer 2 gives one to a consumer who instantiates them). *Needs:* M
+`InnerProductSpace.volume_ball`, `volume.toSphere` and `Real.Gamma`; T `inducedRiemannianMetric`,
+`riemannianVolume`, `eq_riemannianVolume_iff`, the native volumes above; R DifferentialGeometry
+12.1 (pullback metrics) and 12.4 (the bridge from `TauCeti.riemannianVolume` to densities and
+integration).
 
 **Checks.**
 
@@ -3085,7 +3003,7 @@ Rank 0 and rank 1 masses `1` and `1/2` (7G); `α_3(U) = 4/3` and `α_2(U) = 4` (
 | --- | --- |
 | 7A | native (`mass`, `properMass`, `properMass_eq_two_mul_mass`, `mass_typeE₈RootLattice`); no prerequisites here |
 | 7C | T `Matrix.localDensityCount`, `Matrix.localDensity`, `localDensityCount_div_pow_of_det_ne_zero`, `tendsto_localDensityCount_div_of_card_eq_two_mul_add_one`, `tendsto_localDensityCount_div_of_card_eq_two_mul_add_two`, `localDensity_diagonal_unit_mul_pow`, `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one`, `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two`; L 3C, 4B, N0 |
-| 7E | M native ball/radial measure and Gamma; T `orthogonalGroupMeasure`, `specialOrthogonalGroupVolume`, `specialOrthogonalGroupVolume_eq_prod`, `inducedRiemannianMetric`, `riemannianVolume`; R RepresentationTheory/LieGroups finite-dimensional matrix Lie groups; R DifferentialGeometry 12.1 and 12.4 |
+| 7E | M `InnerProductSpace.volume_ball`, `MeasureTheory.Measure.toSphere`, `Real.Gamma`, `Matrix.orthogonalGroup`, `Matrix.specialOrthogonalGroup`; T `orthogonalGroupMeasure`, `specialOrthogonalGroupVolume`, `specialOrthogonalGroupVolume_eq_prod`, `inducedRiemannianMetric`, `riemannianVolume`, `eq_riemannianVolume_iff`; R DifferentialGeometry 12.1 and 12.4 |
 | 7G | T `mass_eq_one_of_finrank_eq_zero`, `mass_eq_inv_two_of_finrank_eq_one`, `mass`, `properMass`, `properMass_eq_two_mul_mass`, `IsPosDef.finite_isometry`, `classNumber`; L B8 |
 
 ## Layer 8: what this roadmap supplies to Theta Series
@@ -3099,15 +3017,13 @@ scope section records it from its side.
 
 **8S. What this roadmap supplies to Theta Series.** The traffic is the arithmetic of the
 rational lattice. Theta Series' bridge — its `ratModel`, which builds an
-`IntegralLattice (ℚ ⊗[ℤ] L)` out of its real carrier — reads the following. Rows marked native
-are Tau Ceti's foundation, which Theta Series imports directly; the others are milestones of this
-roadmap:
+`IntegralLattice (ℚ ⊗[ℤ] L)` out of its real carrier — reads the following. Both rows are Tau
+Ceti's, which Theta Series imports directly; the second is cited there by this roadmap's label
+6D, which records the native declarations:
 
 | Milestone | Supplied | Declarations here |
 | --- | --- | --- |
 | 0A–0E, 1A–1F, 1J, 1K, 2A–2E (native) | the carrier and its predicates, the dual and discriminant group with `|A_L| = |det L|`, the discriminant forms in the half-norm convention, the overlattice correspondences, the level, the ADE lattices with `D₈⁺ ≅ E₈`, shells, representation numbers and the covolume identity | Tau Ceti's declarations in §*From Tau Ceti*, and the character `TauCeti.expCircle` |
-| 1G | `l(A)`, the relations among Nikulin's generators, the bilinear classification, and generator decompositions | Mathlib's `AddGroup.rank`; `FiniteQuadraticModule.primaryComponent`, `FiniteQuadraticModule.NikulinDecomposition`, with the native generator decomposition and relations |
-| 1H, 1I | the Gauss-sum invariant on the generators, Nikulin's Theorem 1.11.3, and Milgram's theorem at every signature | native `gaussSign`, `gaussSign_oddCyclic`, `nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq` and `gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg` |
 | 6D | the rank-16 pair `E₈²` and `D₁₆⁺` — even unimodular, in one genus, non-isometric | native `e8PowLattice 2`, `checkerboardPlusLattice 16`, `sameGenus_e8PowLattice_checkerboardPlusLattice`, `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice`, which 6D records |
 
 Theta Series transports these across **its own** Layer-2 bridge from its real carrier
@@ -3149,9 +3065,19 @@ neither roadmap by weakening a hypothesis. It is `IndefiniteThetaAndSiegelWeil`'
 averages it evaluates; that successor consumes Layer 1 here and Theta Series' definite theory,
 and neither roadmap consumes it.
 
+### Examples
+
+The rank-16 pair of 6D is what crosses to Theta Series: `E₈²` and `D₁₆⁺` are even, unimodular and
+positive definite of rank 16, lie in one genus (`sameGenus_e8PowLattice_checkerboardPlusLattice`)
+and are not isometric (`isEmpty_isometry_e8PowLattice_checkerboardPlusLattice`), and `E₈` has
+`r_{E₈}(2) = 240` roots (2B, 6G); the equality of their theta series is Theta Series' conclusion,
+not a statement here.
+
+### Dependencies
+
 | Milestone | Direct prerequisites |
 | --- | --- |
-| 8S | L 1G, 1H; the native 1I and 6D and the native rows above — supplied to Theta Series, consumed by no milestone here |
+| 8S | the native 6D and the native rows above — supplied to Theta Series, consumed by no milestone here |
 
 ## Layer 9: completeness of a list of classes from the mass
 
@@ -3334,7 +3260,9 @@ native API is checked against.
 
 - `A₂`: content 2, primitive part `x² + xy + y²`, `Δ = −3`, `𝒪 = ℤ[ζ₃]` with 6 units.
 - `U`: content 2, primitive part `xy`, `Δ = 1`, split branch `ℤ × ℤ`, never a `NumberFieldOrder`.
-- `⟨1, −2⟩`: content 1, `Δ = 8`, `ℤ[√2]`, infinite `O(L)` from the unit `1 + √2`.
+- `⟨1, −2⟩`: content 1, `Δ = 8`, `ℤ[√2]`, infinite `O(L)` from the norm-one unit
+  `(1 + √2)² = 3 + 2√2`, which with `−1` generates `SO(L) = {±(3 + 2√2)^k}`; multiplication by
+  `1 + √2` itself, of norm `−1`, negates the form and is not an isometry.
 
 ### The mass (7A)
 
@@ -3372,10 +3300,11 @@ native API is checked against.
 | Milgram's theorem (1I, native) | Nikulin Thm 1.3.3; Milnor–Husemoller App. 4 | `L` is even and nondegenerate | "every unimodular lattice has `8 ∣ t₊ − t₋`". The odd lattice `⟨1⟩` is unimodular with `t₊ − t₋ = 1`. |
 | Van der Blij's congruence (1L, native) | van der Blij, Indag. Math. 21 (1959); Milnor–Husemoller App. 4 | `L` is unimodular, and `w` is characteristic: `β(w,x) ≡ β(x,x) (mod 2)` for all `x` | "for nondegenerate integral `L` and characteristic `w`, `t₊ − t₋ ≡ β(w,w) (mod 8)`". For `⟨2⟩` every vector is characteristic, because every value of `β` is even; `t₊ − t₋ = 1` while every `β(w,w) = 2k²` is even, so the congruence fails for every characteristic `w`. |
 | The Gauss sign of a metabolic module (1H) | Wall, Topology 2 (1963); Milnor–Husemoller App. 4 | the Lagrangian subgroup is isotropic for `q`, not merely for its polar `b` | "a subgroup with `H = H^⊥` on which `b` vanishes forces `sign q = 0`". The discriminant form of `A₁ ⊕ A₁` has such an `H` with `q = ½` on its generator and `sign = 2`. The converse "`sign q = 0` makes a nondegenerate module metabolic" is also false: `q_θ^{(5)}(5)` with `(θ\|5) = −1` has `sign = 0` and order 5, which is no `#H²`. |
-| Finiteness of `O(L)` (2C) | O'Meara §102 | `L` is definite | "`O(L)` is finite for every nondegenerate `L`". `O(⟨1,−2⟩)` is infinite, being carried by the unit group of `ℤ[√2]` (B4), and 4F gives infinitude in every indefinite rank at least 3. |
+| Finiteness of `O(L)` (2C) | O'Meara §102 | `L` is definite | "`O(L)` is finite for every nondegenerate `L`". `O(⟨1,−2⟩)` is infinite, its `SO` being the norm-one units `±(3 + 2√2)^k` of `ℤ[√2]` (B4), and 4F gives infinitude in every indefinite rank at least 3. |
 | Diagonalization over `ℤ_p` (3C, native) | O'Meara 92:1 | `p` is odd | "every symmetric form over `ℤ_2` has an orthogonal basis". The hyperbolic plane `U` has none. |
 | Two unimodular classes per rank (3C, native) | O'Meara 92:1a | `p` odd and rank at least 1 | "exactly two for every rank". In rank 0 there is one. |
 | Uniqueness of Jordan invariants (3C, native) | O'Meara 91:9 | `p` is odd | "Jordan invariants are unique for every `p`". At `p = 2` they are not, which is why 3E states the moves. |
+| The dyadic classification (3D) | O'Meara 93:28; Beli §3 | `L` and `K` on one quadratic space, of the same fundamental type, with the determinant and representation conditions on the partial sums `L_(k)`, `K_(k)` | "over `ℤ₂` the scales, ranks, types, norm groups and weights of the constituents classify". `⟨1⟩ ⊥ ⟨56⟩` and `⟨7⟩ ⊥ ⟨8⟩` share all of them and one quadratic space, and are not isometric: the first never takes a value `≡ 7 (mod 8)`. |
 | Existence of an even lattice (5B) | Nikulin Thm 1.10.1 | conditions 3 and 4 apply exactly when `t₊ + t₋ = l(A_{q_p})` | "conditions 1 and 2 suffice". They suffice only under the strict inequality `t₊ + t₋ > l(A_q)`, which is Corollary 1.10.2. |
 | Eichler's theorem (4D, not owned here) | O'Meara 104:5 | indefinite, and rank at least 3 | "every indefinite lattice satisfies `cls⁺ = spn⁺`". Rank 2 is excluded, and the rank-2 half of 4E — which stays here — proves that case by a different argument. |
 | Strong approximation for `Spin` (not owned here) | O'Meara 104:4 | dimension at least 3, and a noncompact place | "it also proves the Tamagawa volume theorem". It does not: 7F is a separate theorem, and both belong to `OrthogonalTamagawaAndLatticeMass`. |
@@ -3387,6 +3316,7 @@ native API is checked against.
 | Improper binary automorphisms (B4) | Cox, Theorem 3.9, p. 50 (uncertified) | the proper class of the primitive part is fixed by inversion | "`[O(L) : SO(L)] = 2` for every nondegenerate binary `L`". `!![4,1;1,6]` has `Δ = −23` and only `±e₁` of norm 4, so `O(L) = SO(L) = {±I}` has order 2, while `2·#𝒪ˣ = 4`. |
 | Forms to ideals for `Δ > 0` (B2) | Cohen, *Computational ANT*, §5.2 (uncertified); the oriented branch is Tau Ceti's `properClassEquivNarrowPic` | the image of `f = (a,b,c)` is `𝔞_f` for `a > 0` and `√Δ·𝔞_f` for `a < 0` | "`f ↦ [𝔞_f] ∈ NarrowPic 𝒪_Δ` is well defined on proper classes". For `Δ = 12`, `x² − 3y²` and `−x² + 3y²` give the same ideal `𝒪_{12}`, hence the same narrow class, yet are not properly equivalent, since `x² − 3y²` does not represent `−1` modulo 3; the oriented map sends the second to `√3·𝒪_{12}`, the other narrow class. |
 | The principal genus theorem (B3) | Cox, §3.B, Theorem 3.15 (uncertified), for `Δ < 0`; native for fundamental `Δ` (`isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`); proved here for every nonsquare `Δ` along B3's four steps | the characters at `2` are assigned by `Δ/4` modulo 8; every tuple allowed by the Kronecker character `(Δ \| ·)` is realized, through Dirichlet's theorem; and `#C[2] = 2^{μ−1}`, by counting the normalized ambiguous forms | "the genus characters take exactly the tuples of product one". At `Δ = −36` the two classes `(1,0,9)` and `(2,2,5)` have tuples `(+,+)` and `(−,+)` in `(χ₃, δ)`: the relation among the characters is `(−36 \| ·) = δ`, which involves `δ` alone. Likewise "the characters at `2` are `δ` and `ε`": at `Δ = −8` neither is constant on `x² + 2y²`, which represents `1` and `3`, and only `δε` is. |
+| Indefinite reduction (B5) | Cohen, §5.6 (uncertified) | the cycles are of Gauss-reduced forms, `0 < b < √Δ` and `\|√Δ − 2\|a\|\| < b`, under `ρ`, and proper equivalence of two reduced forms is equality of cycles | "the Lagrange reduced forms, `\|b\| ≤ \|a\| ≤ \|c\|`, fall into `ρ`-cycles, one per class". For `Δ = 12` they are `(±1, 0, ∓3)`, disjoint from the four reduced forms, and `ρ(1, 0, −3) = (−3, 0, 1)` is not Lagrange reduced. |
 | The rank-2 mass (B8) | Conway–Sloane, equation (1) for the mass, with B4's native `|SO(M)| = #𝒪ˣ` and the native `m⁺ = 2m` of 7A | the count is of **proper** classes | "`m(gen L) = h(gen L)/(2·#𝒪ˣ)` with `h` the class number". The genus of `!![4,1;1,6]` has `h = 2`, `h⁺ = 3` and `w = 2`, and its mass is `1/4 + 1/2 = 3/4 = h⁺/(2w)`, not `1/2`. |
 | Eichler transvections (4F) | O'Meara §104; Cassels ch. 13 | `w` is taken modulo `ℤu`, and `N_L(w)` is even | "`w ↦ E_{u,w}` is injective on a finite-index subgroup of `u^⊥ ∩ L`". `E_{u,w+au} = E_{u,w}` for every `a`, and every finite-index subgroup contains a nonzero multiple of `u`. |
 | The odd local density type (7C) | Conway–Sloane §12; Gan–Yu Thm 7.3 | `ε` is the type of the reduction, `((−1)^m det \| p)` | "`ε = +1` exactly when `det L_p` is a square". The hyperbolic plane over `p = 3` has `det = −1`, a nonsquare, and is split, with `α_3 = 4/3`. |
@@ -3493,13 +3423,12 @@ The rest of the order follows the prerequisite tables:
 - Layer 5 (5A, 5B, 5F, 5G, 5I, 5J) needs Layers 1 and 3 and N0's adelic lattice
   reconstruction, together with the realization theorem of Global Quadratic Forms and the
   native Hilbert product formula named at the start of Layer 5;
-- Layer 6 follows its separate odd/characteristic/even construction order above, and 6C
-  additionally needs Root Systems;
+- Layer 6 follows its separate odd/characteristic/even construction order above;
 - Layer 7 — the targets of 7C, 7E and 7G — needs Layers 3, 4 and B, and nothing adelic; 7A
   is native;
 - Layer 8 is a contract and orders nothing here: it imports nothing, no milestone of Layers 0
   to 7, B or 9 has a theta series among its prerequisites, and nothing here waits on Theta
-  Series. What that roadmap waits on from here is 8S — 1G, 1H, 1I and 6D;
+  Series. What that roadmap waits on from here is 8S, which is 6D;
 - Layer 9 is native and needs nothing here.
 
 The K3 results run `1 → 3 → N0 → 5A, 5B, 5G`: existence of an even lattice with given signature
@@ -3516,9 +3445,368 @@ of Layers 2, 6 or 7, and of Layer 4 only N0. Their uniqueness statements are
   milestone names the Tau Ceti declarations it should consume directly for the native part.
 - `IntegralLatticesPartII` consumes Layers 1, 3, 4 and 5 here and OTM §0.3 for Nikulin's
   uniqueness, splitting and surjectivity theorems.
-- [Theta Series](../ThetaSeries/README.md) consumes Layer 8's exports.
+- [Theta Series](../ThetaSeries/README.md) consumes 6D, as Layer 8 records.
 - `IndefiniteLatticeAutomorphisms`, `IndefiniteThetaAndSiegelWeil` and
   `FiniteQuadraticModuleWittTheory` consume the layers named in §*Scope and ownership*.
+
+## Scope and ownership
+
+In scope: the arithmetic of integral lattices over `ℤ` and `ℤ_p`, as listed in the layers
+above. The Jordan theory over a discrete valuation ring and the dyadic Jordan combinatorics that
+3B and 3I record are Tau Ceti's, at that generality; this roadmap consumes them.
+
+Many milestones of the layers above are proved in Tau Ceti at the pin, and this roadmap consumes
+them rather than restating them: 1H, 1I, 1L, 2F, 2G, 3A, 3B, 3C, 3F, B1, B4, 4E, 4F, 4G, 6B, 6C,
+6D, 6F, 6G, 6H, 7A and 9B in full, 7G in ranks 0 and 1, and a part of each of 1G, 3D, 3I, B2, B3, B5,
+N0, N1, 4A, 5A, 5J, 7C and 7E. The rows of §*From Tau Ceti* name the declarations that supply
+each of them, and the paragraph after that table says which part of each partly native milestone
+is native; the rest of such a milestone is its target here. Exactly the milestones of the first
+list other than 7G carry "(native)" in their headings.
+
+The arithmetic dependencies are `GlobalQuadraticForms`, `RestrictedProducts` and
+`OrthogonalSpinGroups`. What this roadmap uses of
+`QuadraticFormInvariants` (the local classification and the Hilbert symbol with its product
+formula), `ClassFieldTheory` (the cohomological product formula and ring class fields) and
+`GlobalNumberFields` (orders, `Pic` and `NarrowPic` with their finiteness) is implemented in Tau
+Ceti and consumed from there (§*From Tau Ceti*). The real-volume construction additionally consumes the
+native ball/radial measure, smooth metric and volume-density APIs, and `DifferentialGeometry`
+12.1/12.4 for metric/density comparisons. Field, order, adelic, Spin and ADE carriers remain with
+their owners.
+
+[Theta Series](../ThetaSeries/README.md) is not among them, because its relation to this
+roadmap runs the other way: it is a **consumer** of 6D here and supplies nothing to this
+roadmap. Its `Suggested.lean` imports the native Tau Ceti integral-lattice modules
+(the carrier, discriminant forms, orthogonal sums, overlattice index, rationalization and the ADE
+root lattices), not this roadmap's file; it builds the theta series of a positive definite
+lattice on its own real carrier and transports the rational carrier, the duality and
+discriminant-form theory and the reference lattices across its own bridge. This roadmap imports
+nothing from it, states no theta series, and has no milestone whose proof passes through one;
+§*Theta series* and Layer 8 set out exactly what is exported. There is no reverse Theta Series
+or `LFunctions` dependency. Real analysis does enter 7E through native sphere/ball measure, Gamma,
+charts, Jacobians and Fubini. The local/formal density dictionary of 7C is distinct from the
+successor's global Euler-product convergence and nonvanishing obligations.
+
+### Ownership boundaries
+
+Restricted products and orthogonal point groups alone do not supply strong approximation,
+reduction, Tamagawa measures or integral smooth-model comparisons. Their generic arithmetic
+contracts are in `AdelicAlgebraicGroups` (AA0–AA4). OTM owns the following orthogonal
+specializations; the labels in the second column are used in this document only as names for
+the OTM sections in the third:
+
+| Orthogonal specialization | Label | Owner |
+| --- | --- | --- |
+| Eichler's theorem `cls⁺ L = spn⁺ L` for indefinite rank `≥ 3`, and the class-number finiteness that follows from it | 4D, and the rank-`≥ 3` half of 4E | OTM §0.3 |
+| the adelic decomposition of `SO(V)(ℚ) \ SO(V)(𝔸)` into class-indexed pieces | 7B | OTM §1.1 |
+| the identification of a local density with the Haar volume of a stabilizer in the Tamagawa normalization | one bullet of 7C | OTM §1.2 |
+| the volume theorem `vol(SO(V)(ℚ) \ SO(V)(𝔸)) = 2` | 7F | OTM §1.3, over GeometryOfNumbersAndQuadraticArithmetic §3.3 |
+| the Conway–Sloane mass formula and its checks | 7H | OTM §§2.3, 3.1 |
+| the rank-16 completeness statement, that the genus of `E₈²` has exactly two classes | 7I | OTM §4.1 |
+| Cho's smooth affine group scheme `𝒢_L` over `ℤ₂`, its special fibre and unipotent radical, and the closed formula it gives for the dyadic local density | 7D | OTM §§2.1–2.2 |
+
+OTM consumes this roadmap: §§0–4 for the lattice, Jordan, genus and spinor-genus carriers, 5A for
+the genus of an even lattice from its discriminant form, 6C–6D for the reference lattices, 6E for
+the separation of the rank-24 lattices by their root systems (the lattices of two rootful rows
+under the hypothesis that each row's root sublattice is its displayed root lattice, and every
+rootful row lattice from the Leech lattice), 6G for `|O(E₈)|`, 7A, 7C, 7E and 7G for masses,
+local counts, real volumes and low ranks, B1–B8 for the binary branch, and 9B for exhaustion
+from a mass. No milestone of this roadmap consumes OTM. The Nikulin results that need Eichler's
+theorem are therefore not milestones here; they are `IntegralLatticesPartII`'s, in the table
+below.
+
+The Jordan types, the bound/free classification and Cho's exponents `N_M`, `N_Q` and `N` that 3I
+records are Tau Ceti's (`DyadicJordanProfile` and its exponents); the dictionary from them to the
+2-adic symbol of 3E is this roadmap's, and constructing the dyadic model `𝒢_L` from them is OTM
+§2.1.
+
+Two more boundary facts about that successor are recorded here so that neither document drops
+them. First, 6D and 7I are one classification split across the boundary: Tau Ceti constructs
+`E₈²` and `D₁₆⁺` (`e8PowLattice 2`, `checkerboardPlusLattice 16`), proves them even unimodular
+of rank 16, in one genus, and non-isometric, which 6D records and consumes, and OTM §4.1 proves
+that they exhaust the genus; only the pair classifies rank 16. Second, OTM's
+lattice masses and genus-exhaustion statements are positive definite; its Eichler and
+class-finiteness statements concern indefinite lattices. The indefinite Siegel–Narain kernel, its
+theta lifts and indefinite Siegel–Weil identities remain `IndefiniteThetaAndSiegelWeil`'s.
+
+Out of scope, with the owner of each subject:
+
+| Subject | Owner |
+| --- | --- |
+| local quadratic forms, square classes, Witt/Brauer/Hasse/Clifford invariants, the Hilbert symbol, and dyadic classification | [Quadratic Form Invariants](../QuadraticFormInvariants/README.md) |
+| Hasse--Minkowski and global classification, representation, and realization of rational forms | [Global Quadratic Forms](../GlobalQuadraticForms/README.md) |
+| the groups `O(Q)`, `SO(Q)`, and `Spin(Q)`, the spinor norm, transvections, and local and finite-adelic spin groups | [Orthogonal and Spin Groups](../../Completed/OrthogonalSpinGroups/README.md) |
+| generic restricted products, compact-open families, and rational diagonals | [Restricted Products](../../Completed/RestrictedProducts/README.md) |
+| generic algebraic-group adelic points, strong approximation, reduction theory, Tamagawa measures, and the central-isogeny volume comparison | `AdelicAlgebraicGroups` AA0–AA4 and its actual earlier local/model contracts |
+| smoothening of an affine group scheme over `ℤ_p`, its special fibre, unipotent radical and reductive quotient, and the point counts of each | `OrthogonalTamagawaAndLatticeMass`, over the generic successors above |
+| the orthogonal specialization: strong approximation for `Spin`, `τ(SO_Q) = 2`, Eichler's theorem, the genus/spinor-genus comparison in rank `≥ 3`, the dyadic local density of 7D, and the Smith–Minkowski–Siegel mass formula | `OrthogonalTamagawaAndLatticeMass`, the successor that Orthogonal and Spin Groups names |
+| root systems, Weyl groups, `DynkinType`, the ADE classification | [Root Systems](../RepresentationTheory/RootSystems/README.md) |
+| Nikulin's uniqueness theorem 1.13.2 and Corollaries 1.13.3–1.13.5 (uniqueness in a genus, stabilization by `U` and `E₈(−1)`, splitting off `U` and `E₈(−1)`), the surjectivity of `O(T) → O(q_T)` (Theorem 1.14.2 with Proposition 1.14.1, and Theorem 3.6.3), the uniqueness of primitive embeddings (Theorem 1.14.4, label 5H), the isometry-class half of Theorem 3.6.2, and the odd `p`-elementary classification; each proof passes through Eichler's theorem, together with the local integral spinor-image computations those proofs make | `IntegralLatticesPartII`, which consumes Layers 1, 3, 4 and 5 here and OTM §0.3 |
+| the 24 even unimodular positive definite lattices of rank 24: the 23 rootful glue constructions with their root sublattices, and the Leech lattice by Construction B with minimum 4 | [Rank-24 lattice constructions](../Rank24LatticeConstructions/README.md), Layers 3 and 6; this roadmap does not construct them and consumes none of that roadmap's milestones. 6E here proves, on the native lattices, that no rootful row lattice is isometric to the Leech lattice and that the lattices of two rootful rows are isometric only when the rows agree, the latter with the root sublattice of each row as a hypothesis |
+| the theta series `Θ_L` and the coset series `θ_γ` of a positive definite lattice, their `q`-expansions, their `T` and `S` transformation laws, the vector-valued law on discriminant cosets, every modularity statement about them, and every conclusion drawn from one — the closed formula `r_L(2m) = 240 σ₃(m)` in even unimodular rank 8, the theta identity of the rank-16 pair, the rank-24 identities with the Leech representation numbers | [Theta Series](../ThetaSeries/README.md), which consumes this roadmap and supplies nothing to it; §*Theta series* below and Layer 8 record what it takes |
+| Poisson summation for a full-rank `ℤ`-lattice in a real inner product space, and the Gaussian Fourier transform it is applied to | [Theta Series](../ThetaSeries/README.md), whose Layer 1 is the generic theorem; no milestone here consumes it |
+| the number-field theta kernel of an ideal lattice in the mixed space, its Mellin transform, and the functional equations of zeta and Hecke `L`-functions | [L-functions](../LFunctions/README.md), which consumes Theta Series' Poisson summation and is not a dependency of this roadmap |
+| number-field orders, conductors, raw proper fractional ideals, invertible proper fractional ideals, the ideal class monoid, `Pic`, and `NarrowPic` for the nonsplit binary branch | [Global Number Fields](../../Completed/GlobalNumberFields/README.md) |
+| ring class fields and their Artin isomorphisms, for every order of a number field | Tau Ceti, natively: `TauCeti.ClassFieldTheory.ringClassField` and `TauCeti.ClassFieldTheory.ringClassArtinEquiv` (§*From Tau Ceti*) |
+| modular forms of integral weight, Hecke theory, newforms | [Modular Forms](../ModularForms/README.md) |
+| automorphism groups of indefinite lattices — reflection subgroups, the Eichler criteria for `O(L)`-orbits, arithmeticity and fundamental domains, and Borcherds' method | `IndefiniteLatticeAutomorphisms`, a successor this roadmap names; it consumes 4F, B4 and the discriminant-form machinery of Layer 5, and is not consumed here |
+| the Siegel–Narain theta of an indefinite lattice — parametrized by a maximal positive definite subspace of `L ⊗ ℝ`, with convergence, the discriminant-coset refinement, the `S` and `T` laws, and `O(L)`-equivariance in the parameter — together with theta lifts, the indefinite Siegel–Weil theorem, and the genus averages it evaluates | `IndefiniteThetaAndSiegelWeil`, a successor this roadmap names; it consumes Layer 1 here, and Theta Series' Poisson summation and definite theory, and is not consumed here. ⚠ Theta Series is positive definite by construction — definiteness is the inner product of its ambient space, not a hypothesis it could drop — so the indefinite side is this successor's and is reached by no weakening of any Theta Series declaration |
+| the Witt group of nondegenerate finite quadratic modules — orthogonal sum, metabolic reduction, the Gauss-sign homomorphism to `ℤ/8`, and the equivalence of the trivial Witt class with the existence of a Lagrangian subgroup | `FiniteQuadraticModuleWittTheory`, a successor this roadmap names; it consumes 1G and 1H, whose metabolic predicate and Gauss-sign vanishing are its exact lattice-side inputs, and is not consumed here |
+
+The following subjects have no owner and are not part of this roadmap. They are listed so
+that a reader can see the boundary.
+
+- The Weil representation of `SL(2, ℤ)` on `ℂ[A_L]`, and the `SL(2, ℤ)` presentation
+  `⟨S, T | S⁴ = 1, (ST)³ = S²⟩`. Neither is a milestone here and neither is a milestone of
+  Theta Series, which proves its vector-valued law and its `Γ(N)`-modularity of the coset
+  series directly. A roadmap for the Weil representation would consume 1G and 1H here — the
+  finite-quadratic-module carrier and its Gauss-sign invariant are what the `S`-matrix is
+  stated in — together with Theta Series' Gauss-sum layer and the local formulas of
+  Scheithauer and Strömberg. No milestone of this roadmap acts on `ℂ[A_L]`.
+- Half-integral weight modular forms, hence the modularity of the theta series of a lattice of
+  **odd** rank. Theta Series carries an automorphy factor only in even rank `n = 2k`, where it
+  is the honest integer power `(-i)^k τ^k`, and this roadmap states no automorphy factor at
+  all; Modular Forms owns integral weight. No metaplectic group, theta multiplier or branch of
+  `√τ` appears in this portfolio.
+- The Siegel-Eisenstein/Weil-representation proof of the lattice mass formula is outside this
+  roadmap. OTM assembles the mass from an orthogonal adelic volume comparison; selected
+  generic numerical-volume inputs may have their own value-only Siegel–Weil proof. This does
+  not move the indefinite theta kernel or its identities out of `IndefiniteThetaAndSiegelWeil`,
+  and does not introduce a reverse Theta Series dependency.
+- Alternating integral lattices. The carrier of this roadmap is symmetric-bilinear
+  throughout — `isSymm` is a structure field of `IntegralLattice`, and every milestone reads
+  through it — so integral symplectic lattices, `Sp(2n, ℤ)`, the alternating Dirac pairing of an
+  electric–magnetic charge lattice, and Siegel modular forms are a different subject, not a gap
+  in this one, and are not to be grafted onto this carrier by weakening `isSymm`.
+- Lattices over the ring of integers of a number field. Every target here is over `ℤ` or `ℤ_p`,
+  except the dyadic classification of 3D, which is stated over the integers of any dyadic local
+  field and read at `ℚ₂`.
+- Lattice reduction algorithms beyond the bounds that finiteness needs.
+- Sphere packing optimality, and constructions of lattices from codes.
+
+### Theta series
+
+The theta series of a lattice is owned by [Theta Series](../ThetaSeries/README.md), and the
+dependency between the two roadmaps runs one way: that roadmap consumes this one, and this one
+consumes nothing from it.
+
+**Owned there, and not consumed here.** `Θ_L` and the coset series `θ_γ` as holomorphic
+functions on `ℍ`; their convergence, holomorphy and `q`-expansions; Poisson summation for a
+full-rank `ℤ`-lattice in a real inner product space and the Gaussian Fourier transform it
+applies to; the translation law under `T` and the inversion law under `S`, scalar, at a general
+translate, and vector-valued on the discriminant group; the Gauss sums of a lattice with their
+reciprocity law; the level-one theorem and the Hecke–Schoeneberg theorem
+`Θ_L ∈ M_k(Γ₀(N), χ_L)`; every other modularity statement; and every conclusion drawn from one
+of these — that the theta series of an even unimodular lattice of rank 8 is `E₄`, hence
+`r_L(2m) = 240 σ₃(m)`; that the theta series of every even unimodular lattice of rank 16 is
+`E₄²`, so that the theta series does not determine the lattice; and the rank-24 identities
+with the Leech representation numbers. **This roadmap states no theta series of its own and
+proves nothing from one.** No milestone of Layers 0 to 7, B or 9 has a theta series, a modular
+form or a `q`-expansion among its inputs; `Suggested.lean` neither imports Theta Series nor
+names any of its declarations. Where the two roadmaps arrive at the same number, this one
+counts and that one expands: `r_{E₈}(2) = 240` here is the number of roots of `E₈` (2B, 6G),
+and the same value there is the `m = 1` case of a `q`-expansion.
+
+**Consumed there.** The carrier `IntegralLattice`, its predicates, the dual, the discriminant
+group and forms, the overlattice correspondence, the ADE lattices with their discriminant forms,
+shells, representation numbers and the covolume identity are Tau Ceti's native foundation, which
+Theta Series imports directly (§*From Tau Ceti*). From this roadmap its 8E takes 6D alone, the
+rank-16 pair `E₈²` and `D₁₆⁺`, even unimodular, in one genus and non-isometric, across the
+converse direction of its Layer-2 bridge, and gives neither lattice a second construction; 6E is
+available to it on the same terms and is consumed by no milestone there. No other milestone of
+this roadmap (1G, 1I, Layers 3 and 5, the rest of Layer 6) is consumed there. Layer 8 records
+the export.
+
+**The bridge is theirs.** The two carriers are genuinely different objects — this roadmap's is
+a `ℤ`-submodule of a rational vector space with a rational bilinear form, in which
+definiteness is a predicate and indefinite and degenerate lattices are objects of the same
+type; theirs is a `Submodule ℤ E` in a real inner product space with `IsZLattice ℝ`, in which
+positive definiteness is structural. The comparison that identifies the invariants, the
+discriminant group and the discriminant forms across the two models lives in Theta Series
+(its Layer 2), not here, and is the only place they are compared. This roadmap adds no
+real-model carrier and no second dual-lattice notion.
+
+**Two things that look like duplication and are not.** Milgram's theorem at every signature
+(1I), proved arithmetically from the Gauss-sum invariant, is Tau Ceti's
+(`gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg`), consumed here and not restated;
+Theta Series proves the positive definite instance
+`∑_{γ ∈ A_L} e(q_L(γ)) = |A_L|^{1/2} e(n/8)` by theta asymptotics, for its own Gauss-sum layer.
+Both are wanted, the bridge identifies them, and neither is derived from the other. Likewise the shells `S_k(L)` and representation numbers
+`r_L(k)` are Tau Ceti's native counts in the rational carrier (label 2B); that they are the
+`q`-expansion coefficients of `Θ_L` is Theta Series' theorem, not a second definition here.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+Each row is consumed by the milestones in the last column.
+
+| Declarations | File | Consumed by |
+| --- | --- | --- |
+| `QuadraticMap`, `exists_companion'`, `polar`, `polarBilin`, `ofPolar`, `LinearMap.BilinMap.toQuadraticMap`, `polar_self`, `two_nsmul_associated`, `QuadraticMap.PosDef`, `Matrix.toQuadraticForm'` | `Mathlib/LinearAlgebra/QuadraticForm/Basic.lean` | 0A, 0B, 0E, 2A |
+| `IsSymm`, `IsRefl`, `Nondegenerate`, `restrict`, `flip`, `Isometry`, `IsometryEquiv`, `Equivalent` | `Mathlib/LinearAlgebra/BilinearForm/` | 0A, 0G, 2G |
+| `LinearMap.BilinForm.toMatrix`, `Matrix.toBilin`, `toMatrix_apply`, `toMatrix_mul_basis_toMatrix`, `nondegenerate_iff_det_ne_zero` | `Mathlib/LinearAlgebra/Matrix/BilinearForm.lean` | 0A, 0C |
+| `LinearMap.BilinForm.baseChange`, `baseChange_tmul`, `IsSymm.baseChange` | `Mathlib/LinearAlgebra/BilinearForm/TensorProduct.lean` | 0E, 1A, 3A |
+| `dualSubmodule`, `dualSubmodule_span_of_basis`, `dualSubmodule_dualSubmodule_of_basis`, `dualSubmoduleToDual` | `Mathlib/LinearAlgebra/BilinearForm/DualLattice.lean` | 1B, 1C |
+| `Submodule.basisOfPid`, `Module.Basis.SmithNormalForm`, `Submodule.smithNormalFormOfRankEq` | `Mathlib/LinearAlgebra/FreeModule/PID.lean` | 1C, 4F |
+| `Submodule.natAbs_det_basis_change`, `AddSubgroup.index_eq_natAbs_det`, `AddSubgroup.relIndex_eq_natAbs_det`, `AddSubgroup.relIndex_eq_abs_det` | `Mathlib/LinearAlgebra/FreeModule/Finite/CardQuotient.lean` | 0C, 1C |
+| `Submodule.quotientEquivPiZMod` | `Mathlib/LinearAlgebra/FreeModule/Finite/Quotient.lean` | 1C |
+| `AddCommGroup.equiv_directSum_zmod_of_finite`, character duality | `Mathlib/GroupTheory/FiniteAbelian/Basic.lean`, `Duality.lean` | 1C, 1G |
+| `AddCircle`, `AddCircle.equivAddCircle`, `equivAddCircle_apply_mk` | `Mathlib/Topology/Instances/AddCircle/Defs.lean` | 1D, 1G |
+| `IsOrtho`, `iIsOrtho`, `orthogonal`, `nondegenerate_restrict_of_disjoint_orthogonal` | `Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean` | 0F, 3B |
+| `IsZLattice`, `ZLattice.rank`, fundamental domains | `Mathlib/Algebra/Module/ZLattice/Basic.lean` | 2A, 2D |
+| `ZLattice.covolume`, `covolume_eq_det`, `covolume_div_covolume_eq_relIndex`, `tendsto_card_div_pow` | `Mathlib/Algebra/Module/ZLattice/Covolume.lean` | 2D, 2E |
+| `exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` | `Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean` | 2E |
+| `sigPos`, `sigNeg`, `sigPos_add_sigNeg_add_radical`, `QuadraticForm.sigPos_of_equiv_weightedSumSquares`, `isometryEquivSignWeightedSumSquares` | `Mathlib/LinearAlgebra/QuadraticForm/Signature.lean`, `Real.lean` | 0E |
+| `CartanMatrix.A`, `CartanMatrix.D`, `CartanMatrix.E 6`, `CartanMatrix.E 7`, `CartanMatrix.E 8` | `Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean` | 0G, 6C |
+| `Matrix.PosDef`, `Matrix.PosSemidef`, congruence invariance | `Mathlib/LinearAlgebra/Matrix/PosDef.lean` | 0E |
+| `ℤ_[p]`, `ℚ_[p]`, Hensel's lemma, `PadicInt.unitCoeff` | `Mathlib/NumberTheory/Padics/` | 3A |
+| Gauss sums and quadratic characters | `Mathlib/NumberTheory/GaussSum.lean` | 1H |
+| `AddGroup.rank`, `AddGroup.rank_spec`, `AddGroup.rank_le` (the minimum size of a generating set; a finite group is finitely generated through `Monoid.fg_of_finite`) | `Mathlib/GroupTheory/Rank.lean`, `Mathlib/GroupTheory/Finiteness.lean` | 1G, 5B |
+| `DoubleCoset.Quotient` | `Mathlib/GroupTheory/DoubleCoset.lean` | 4B |
+| `legendreSym` (the Legendre symbol `(a | p)` of an integer `a` at a prime `p`, multiplicative in `a`) | `Mathlib/NumberTheory/LegendreSymbol/Basic.lean` | 7C |
+| `jacobiSym.quadratic_reciprocity` (reciprocity for the Jacobi symbol of odd natural numbers), `Nat.forall_exists_prime_gt_and_eq_mod` (Dirichlet's theorem: infinitely many primes in each invertible residue class), `isCyclic_subgroup_units` (a finite subgroup of the units of a domain is cyclic), `Subgroup.dense_or_isCyclic` (a subgroup of an archimedean ordered group is dense or cyclic) | `Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean`, `Mathlib/NumberTheory/LSeries/PrimesInAP.lean`, `Mathlib/RingTheory/IntegralDomain.lean`, `Mathlib/Topology/Algebra/Order/ArchimedeanDiscrete.lean` | B3 |
+| `MeasureTheory.Measure.haar` (a left Haar measure of a locally compact group) | `Mathlib/MeasureTheory/Measure/Haar/Basic.lean` | B7 |
+| `IsCompl` (complementary elements of a bounded lattice, here of submodules) | `Mathlib/Order/Disjoint.lean` | 5F |
+| `MeasureTheory.Measure.toSphere` (the radial measure on the unit sphere, used as `volume.toSphere`), `InnerProductSpace.volume_ball`, `Real.Gamma`, `Matrix.orthogonalGroup`, `Matrix.specialOrthogonalGroup` | `Mathlib/MeasureTheory/Constructions/HaarToSphere.lean`, `Mathlib/MeasureTheory/Measure/Lebesgue/VolumeOfBalls.lean`, `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean`, `Mathlib/LinearAlgebra/UnitaryGroup.lean` | 7E |
+
+Two limits of the Mathlib API shape this roadmap. The eigenvalue and determinant
+characterizations of `Matrix.PosDef` require `RCLike`, so positivity is used over `ℚ` through the
+native `isPosDef_iff` and `isPosDef_ofGramMatrix_iff`, and the real realization enters only
+through the native covolume identity `covolume_range_sq_eq_determinant`. The splitting results in `BilinearForm/Orthogonal.lean` are stated
+over a field, so the native splitting theorem (label 0F) proves the correct statement over `ℤ`, where the hypothesis
+is unimodularity and not nondegeneracy.
+
+### From Tau Ceti
+
+| Declarations | Location | Consumed by |
+| --- | --- | --- |
+| `squareClass`, `squareClass_eq_zero_iff`, `linearIndependent_squareClass_iff` | `TauCeti/FieldTheory/SquareClassGroup/Basic.lean` | 3C, 4C |
+| `Matrix.UnitaryGroup.toLinearIsometryEquiv` | `TauCeti/Analysis/Matrix/EuclideanLin.lean` | 2C |
+| box packing and doubling counts | `TauCeti/NumberTheory/GeometryOfNumbers/Doubling.lean` | 2E, 2G |
+| `TauCeti.IntegralLattice.scale` (the `ℤ`-action `a • L`, the form twist `L(a)`), `TauCeti.IntegralLattice.dualCarrier_smul` | `TauCeti/LinearAlgebra/IntegralLattice/Scaling.lean`, `TauCeti/LinearAlgebra/IntegralLattice/Dual/Scaling.lean` | 0A, 1B, B2, 6A |
+| `TauCeti.IntegralLattice.restrictFull`, `TauCeti.IntegralLattice.restrict`, `TauCeti.IntegralLattice.restrictFullIsometry` | `TauCeti/LinearAlgebra/IntegralLattice/Restriction.lean` | 0A, B1 |
+| `TauCeti.IntegralLattice.IsCharacteristicVector`, `TauCeti.IntegralLattice.isEven_iff_isCharacteristicVector_zero` | `TauCeti/LinearAlgebra/IntegralLattice/Characteristic/Basic.lean` | 1L, 6A, 6C |
+| `TauCeti.expCircle`, `TauCeti.expCircle_coe` | `TauCeti/Analysis/SpecialFunctions/Complex/Circle/Basic.lean` | 1D, 1H |
+| `TauCeti.FiniteQuadraticModule.IsMetabolic` | `TauCeti/LinearAlgebra/FiniteBilinearModule/Metabolic.lean` | 1G |
+| `TauCeti.FiniteQuadraticModule.gaussSign`, `TauCeti.FiniteQuadraticModule.IsNondegenerate.gaussSum_eq`, `TauCeti.FiniteQuadraticModule.gaussSign_prod`, `TauCeti.FiniteQuadraticModule.gaussSign_eq_zero_of_isMetabolic` | `TauCeti/LinearAlgebra/FiniteBilinearModule/GaussSum.lean` | 1H, 1I, 5B |
+| `TauCeti.IntegralLattice` with `ofSubmodule`, `ofBasis`, `ofGramMatrix`, `integralForm`, `IsNondegenerate`; `IntegralLattice.Isometry` and its group, `det`, `specialOrthogonalGroup` | `TauCeti/LinearAlgebra/IntegralLattice/Basic.lean`, `Isometry/Basic.lean`, `Isometry/Group.lean` | 0A, 2C; every layer |
+| `IsEven`, `quadraticForm`, `isEven_iff_exists_polarBilin_eq_integralForm`, `IsUnimodular` with `isUnimodular_iff_discriminant_eq_one` and `isUnimodular_iff_isUnit_gramDet` | `Even.lean`, `Quadratic.lean`, `Unimodular.lean` in `TauCeti/LinearAlgebra/IntegralLattice/` | 0A, 0B |
+| `gramMatrix`, `gramDet`, `determinant`, `discriminant`, `determinant_eq_mul_relIndex_sq`, `rationalFormClass`, `discr_rationalFormClass`, `signedDiscr_rationalFormClass` | `Gram.lean`, `Index.lean`, `RationalInvariants.lean` | 0C |
+| `scaleIdeal`, `normIdeal`, `isEven_iff_normIdeal_le_span_singleton_two`, `level`, `level_dvd_two_mul_determinant`, `IsEven.level_eq_addOrderOf` | `Ideals.lean`, `Level.lean` | 0D, 1J |
+| `radical`, `sigPos`, `sigNull`, `sigNeg`, `signature`, `signature_sum_eq_finrank`, `IsPosDef`, `IsNegDef`, `IsIndefinite`, `isPosDef_iff_isPosSemidef_and_nondegenerate`, `radicalQuotient`, `signature_radicalQuotient` | `Signature.lean`, `RadicalQuotient.lean` | 0E |
+| `orthogonalSum`, `determinant_orthogonalSum`, `orthogonalSplittingIsometry`, `unitNormSplittingIsometry`, `isCompl_orthogonal_of_restrict_bijective` | `Orthogonal/Sum.lean`, `Orthogonal/Isometry.lean`, `Orthogonal/UnitNorm.lean`, `Orthogonal/Splitting.lean` | 0F |
+| `a1`, `negativeA1`, `hyperbolicPlane`, `affineA1`, `affineA1RadicalQuotientIsometry`, `rankOne`, `coordinatePower`, `typeARootLattice`, `checkerboardLattice`, `typeE₆RootLattice`, `typeE₇RootLattice`, `typeE₈RootLattice`, `checkerboardPlusLattice`, `typeE₈IsometryD8Plus` (an isometry from `E₈` onto `D₈⁺`), `mem_checkerboardPlusCarrier_iff` (`x ∈ Dₙ⁺` exactly when `x ∈ Dₙ` or `x − h ∈ Dₙ`, for even `n`) | `Examples.lean`, `RankOne/Basic.lean`, `CoordinatePower.lean`, `RootLattice/` (`TypeD/Plus.lean`, `D8Plus/Isometry.lean`) | 0G, 1K, 6F |
+| `RootfulNiemeierType` with `lattice`, `rootLattice`, `rootLattice_carrier_le_lattice_carrier`, `components_multiset_injective` and `span_vectorsOfNorm_two_lattice`; `leechLattice` with `vectorsOfNorm_two_leechLattice`; `Isometry.map_span_vectorsOfNorm` | `Rank24/RootSystems.lean`, `Rank24/Niemeier.lean`, `Rank24/Leech/Basic.lean`, `Rank24/Leech/Minimum.lean`, `PosDef/RepresentationNumber.lean` | 6E |
+| `rationalizationIsometry`, `ofIntegralForm`, `carrierIsometry` | `Rationalization.lean` | 1A |
+| `dualCarrier`, `dualPairingEquiv`, `isFullLattice_dualCarrier_iff_nondegenerate`, `dualCarrier_orthogonalSum` | `Dual/Basic.lean`, `Dual/Finiteness.lean`, `Discriminant/Operations.lean` | 1B |
+| `DiscriminantGroup`, `finite_discriminantGroup_iff_nondegenerate`, `natCard_discriminantGroup_eq_natAbs_gramDet`, `discriminantGroupInvariantFactorsEquiv`, `discriminantPairing`, `discriminantBilinearModule`, `discriminantQuadraticMap`, `discriminantQuadraticModule`, `discriminantQuadraticIsometryOrthogonalSum` | `Discriminant/` | 1C, 1D |
+| `IntermediateCarrier`, `intermediateCarrierOrderIsoDiscriminantSubgroup`, `isIntegral_iff_isIsotropic_discriminantSubgroup`, `isEven_iff_isIsotropic_discriminantSubgroup`, `IsIntegral.discriminant_mul_index_sq`, `isMetabolic_discriminantQuadraticModule_iff` | `Overlattice/` | 1E, 1F |
+| `FiniteBilinearModule`, `FiniteQuadraticModule`, their isometries, `restrict`, `prod`, `primaryDecomposition`, `IsIsotropic`, `IsLagrangian`, the orthogonal quotient, and Nikulin's generator decomposition `FiniteQuadraticModule.exists_isometry_prod_pi_generators` (Proposition 1.8.1); `gaussSign_dyadicU`, `gaussSign_dyadicV`, `gaussSign_dyadicCyclic` | `TauCeti/LinearAlgebra/FiniteBilinearModule/` (`Decomposition.lean`, `Primary/`, `Orthogonal/`, `Dyadic/GaussSum.lean`) | 1G, 1H |
+| `IsPosDef.finite_setOf_norm_le`, `IsPosDef.finite_vectorsOfNorm`, `IsPosDef.finite_isometry`, `vectorsOfNorm`, `representationNumber`, `minimum`, `kissingNumber`, `covolume_range_sq_eq_determinant`, `IsPosDef.minimum_le_rpow_mul_determinant_rpow`, `successiveMinimum`, `monotone_successiveMinimum`, `IsPosSemidef.exists_linearIndependent_integralNorm_eq_successiveMinimum` | `Norm.lean`, `PosDef/Finite.lean`, `PosDef/RepresentationNumber.lean`, `PosDef/Minimum.lean`, `PosDef/Covolume.lean`, `PosDef/Hermite.lean`, `PosDef/SuccessiveMinima.lean` | 2A–2F |
+| `TauCeti.IntegralLattice.LocalCarrier`, `TauCeti.IntegralLattice.localIntegralForm`, `TauCeti.IntegralLattice.completedRationalForm`, `TauCeti.IntegralLattice.localizationToCompletion`, `TauCeti.IntegralLattice.localizationToCompletion_injective`, `TauCeti.IntegralLattice.span_range_localizationToCompletion`, `TauCeti.IntegralLattice.completedRationalForm_localizationToCompletion`, `TauCeti.IntegralLattice.Isometry.localCarrierIsometry`, `TauCeti.IntegralLattice.Isometry.completedIsometry`, `TauCeti.IntegralLattice.Isometry.localizationToCompletion_localCarrierIsometry` | `TauCeti/NumberTheory/IntegralLattice/Localization/Basic.lean` | 3A, 3C, N0 |
+| `TauCeti.IntegralLattice.localOrthogonalSumIsometry`, `completedOrthogonalSumIsometry`, `completedOrthogonalSumIsometry_localizationToCompletion`, `localIntegralForm_smul`, `completedRationalForm_smul` (sums and form twists), `localCarrierDilationEquiv`, `localIntegralForm_carrierDilationEquiv` (carrier dilations), `localDualPairingEquiv`, `range_localizationDualToCompletion` (duality), `localScaleIdeal_eq_map`, `localNormIdeal_eq_map`, `isEven_iff_forall_two_dvd_localIntegralForm_apply_self` (scale and norm ideals) | `Operations.lean`, `CarrierDilation.lean`, `Dual.lean`, `Ideals.lean` in `TauCeti/NumberTheory/IntegralLattice/Localization/` | 3A |
+| `LinearMap.BilinForm.IsModular` (`π^i` times a perfect pairing), `LinearMap.BilinForm.IsJordanSplitting`, `IsSymm.exists_isJordanSplitting` (a nondegenerate symmetric form on a finite module over a discrete valuation ring has a Jordan splitting), `IsJordanSplitting.finrank_eq` and `IsJordanSplitting.finrank_eq_of_equivalent` (the constituent ranks are invariants, over any local domain), `IsScaleEven`, `IsJordanSplitting.isScaleEven_iff` and `IsJordanSplitting.isScaleEven_iff_of_equivalent` (the parity of a constituent relative to its own scale is an invariant), `LinearMap.BilinForm.scaleIdeal` and `LinearMap.BilinForm.normIdeal` (the ideals generated by all `B(x, y)` and by all `B(x, x)`, over any commutative ring); `TauCeti.IntegralLattice.exists_isJordanSplitting_localIntegralForm`, `finrank_eq_of_isJordanSplitting_localIntegralForm` | `Modular.lean`, `Ideals.lean`, `JordanSplitting/Basic.lean`, `JordanSplitting/Parity.lean` in `TauCeti/LinearAlgebra/BilinearForm/`; `TauCeti/NumberTheory/IntegralLattice/JordanSplitting.lean` | 3B, 3D |
+| `IsSymm.equivalent_iff_isSquare_det_mul_det` (over a Henselian local ring with finite residue field and `2` invertible, unimodular forms are classified by rank and determinant square class), `TauCeti.existsUnique_equivalent_diagonal_snoc` (two classes in each positive rank, one in rank 0), `IsJordanSplitting.equivalent_iff_forall_equivalent_restrict` (there, forms are isometric exactly when their Jordan constituents are); `TauCeti.IntegralLattice.localIntegralForm_equivalent_iff_forall_equivalent_restrict` (the same for localized lattices at odd `p`) | `Henselian.lean`, `UnimodularClasses.lean` in `TauCeti/LinearAlgebra/BilinearForm/`; `TauCeti/NumberTheory/IntegralLattice/JordanSplitting.lean` | 3C |
+| `TauCeti.IntegralLattice.localIntegralForm_two_equivalent_iff` and `localIntegralForm_two_equivalent_iff_of_isCharacteristicVector` (lattices whose determinants are units at `2` have isometric dyadic localizations exactly when rank, type, determinant square class and oddity agree), `localIntegralForm_two_equivalent_iff_of_isEven`; `IsSymm.equivalent_iff_isSquare_det_mul_det_of_even`, `IsJordanSplitting.equivalent_iff_forall_equivalent_restrict_of_even` (even unimodular forms over a Henselian ring with residue field `𝔽₂`); `IsJordanSplitting.equivalent_iff_equivalent_restrict_biSup_Iic_and_Ici` (two forms are isometric exactly when the two sides of a break between consecutive type II constituents are); `IsJordanSplitting.exists_sq_mul_det_toMatrix_eq_of_equivalent` (constituents indexed by scale exponent from `0`, a zero constituent counting as type II: when `L_j` or `L_{j+1}` is of type II, the Gram determinants of the sums `L_0 ⊥ … ⊥ L_j` of the constituents of index at most `j` in Jordan splittings of isometric forms agree up to a square and a factor in `1 + 2πR`; this and the single-train reduction assume `2 ∣ π`) | `TauCeti/NumberTheory/IntegralLattice/Dyadic/Unimodular.lean`; `Even/Henselian.lean`, `JordanSplitting/AdicComplete.lean`, `JordanSplitting/Determinant.lean` in `TauCeti/LinearAlgebra/BilinearForm/` | 3D |
+| The binary moves over `ℤ₂`, for units `a, b`: `TauCeti.equivalent_toBilin'_diagonal_two_pow_mul_iff` (`⟨a, 2ᵏb⟩ ≅ ⟨a', 2ᵏb'⟩` for `k ≥ 1` exactly when `aba'b'` is a square and `a' ≡ a` or `a + 2ᵏb (mod 8)`; at `k = 1`, oddity fusion and adjacent sign walking), `TauCeti.equivalent_toBilin'_diagonal_four_mul_five_mul` (`⟨a, 4b⟩ ≅ ⟨5a, 20b⟩`, sign walking across a gap of 4), `TauCeti.equivalent_toBilin'_diagonal_two_pow_mul_iff_of_three_le` (no interaction at gap `≥ 8`), the mixed-type sign walks `TauCeti.equivalent_toBilin'_unary_two_hyperbolic`, `TauCeti.equivalent_toBilin'_unary_two_anisotropic`, `TauCeti.equivalent_toBilin'_two_unary_hyperbolic`, `TauCeti.equivalent_toBilin'_two_unary_anisotropic` (`⟨2ᵏa⟩ ⊕ 2ᵏ⁺¹U ≅ ⟨2ᵏ·5a⟩ ⊕ 2ᵏ⁺¹V` and the three variants); `TauCeti.not_exists_orthogonal_basis_hyperbolic_padicInt_two` (`U` over `ℤ₂` has no orthogonal basis); `LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd` (unimodular forms over `ℤ₂` are classified by type, determinant square class and oddity) | `BinaryDiagonal.lean`, `MixedSignWalking/Basic.lean`, `MixedSignWalking/EvenLower.lean`, `Basic.lean`, `Unimodular.lean` in `TauCeti/NumberTheory/Padics/BilinearForm/` | 3D, 3E |
+| `TauCeti.DyadicJordanProfile` with `IsBound`, `IsFree`, `typeICount`, `adjacentTypeICount`, `typeIIRank`, `nM`, `nQ`, `densityExponent`, `densityExponent_eq` (Cho's displayed `N = t + ∑_{i<j} i·n_i·n_j + ∑ d_i − b + c`), `nQ_eq_nM_add_densityExponent` (Cho's Lemma 5.1); `IsJordanSplitting.dyadicJordanProfile`, `IsJordanSplitting.dyadicJordanProfile_eq_of_equivalent` (the profile of a splitting over any local domain is an isometry invariant); `TauCeti.IntegralLattice.dyadicJordanProfile`, `dyadicJordanProfile_eq_of_equivalent`, `SameGenus.dyadicJordanProfile_eq`; `nM_add`, `nQ_add`, `densityExponent_add` (sums whose scales do not interleave), `dyadicJordanProfile_orthogonalSum`; `shift`, `densityExponent_shift`, `dyadicJordanProfile_two_smul` (the twist `L(2)`); `IsEven.densityExponent_dyadicJordanProfile` (`N = n` for an even lattice of odd determinant), `densityExponent_dyadicJordanProfile_rankOne_two_pow_mul` (`N(⟨2^i u⟩) = i + 1`), `densityExponent_dyadicJordanProfile_rankOne_one_orthogonalSum_two` (`N(⟨1⟩ ⊕ ⟨2⟩) = 2`) | `Basic.lean`, `JordanSplitting.lean`, `Sum.lean`, `OrthogonalSum.lean`, `Scaling.lean`, `FormTwist.lean` in `TauCeti/NumberTheory/IntegralLattice/Dyadic/DensityExponent/` | 3I |
+| `exists_basis_iIsOrtho_localIntegralForm`, `exists_basis_iIsOrtho_localIntegralForm_eq_unit_mul_pow` (an orthogonal basis of `L_p` at odd `p`, with entries `u·p^k`) | `TauCeti/NumberTheory/IntegralLattice/Diagonalization.lean` | 3C |
+| `integralOrthogonalSubgroup`, `mem_integralOrthogonalSubgroup_iff_mem_span`, `isCompact_integralOrthogonalSubgroup`, `isOpen_integralOrthogonalSubgroup`, `integralOrthogonalSubgroup_eq_of_span_eq`, `eventually_mem_integralOrthogonalSubgroup`, `eventually_integralOrthogonalSubgroup_baseChange_eq`, `integralSpinSubgroup`, `OrthogonalCompactOpens` with `OrthogonalCompactOpens.integral` and `OrthogonalCompactOpens.specialOrthogonal`, `finiteAdelicOrthogonal`, `finiteAdelicSpecialOrthogonal`, `finiteAdelicSpin` | `TauCeti/NumberTheory/QuadraticForm/OrthogonalGroup/Integral/Basic.lean`, `Integral/Spin.lean`, `Integral/CompactOpen.lean`, `CompactOpen.lean`, `FiniteAdelic.lean` | N0, 4B |
+| `TauCeti.IntegralLattice.localStabilizer` (`K_p(L)`, the isometries of `V_p` carrying the image of `L_p` onto itself), `localStabilizer_eq_integralOrthogonalSubgroup` (in any `ℤ`-basis of `L` it is the integral orthogonal subgroup), `isCompact_localStabilizer`, `isOpen_localStabilizer`, `forall_orthogonalGroupBaseChange_mem_localStabilizer_iff` (a rational isometry lies in every `K_p(L)` exactly when it preserves `L`), `TauCeti.IntegralLattice.orthogonalCompactOpens` (the compact-open family of a nondegenerate `L`, with `orthogonalCompactOpens_orthogonal`); `OrthogonalCompactOpens.finiteAdelicOrthogonalDiagonal`, `finiteAdelicSpecialOrthogonalDiagonal`, `finiteAdelicOrthogonalDoubleCoset` (`O(V)(ℚ) \ O(V)(𝔸_f) / ∏_p U_p`), `finiteAdelicSpecialOrthogonalDoubleCoset` | `TauCeti/NumberTheory/IntegralLattice/Localization/Stabilizer.lean`; `Diagonal/Finite.lean`, `DoubleCoset/Basic.lean` in `TauCeti/NumberTheory/QuadraticForm/OrthogonalGroup/` | N0, 4B |
+| `TauCeti.IntegralLattice.IsNeighbor` with `IsNeighbor.symm`, `IsNeighbor.determinant_eq`, `isNeighbor_one_iff`; `neighbor` (the lattice spanned by `{x ∈ L : p ∣ β(x, v)}` and `v/p`, for `p² ∣ β(v, v)`), `isNeighbor_neighbor`, `isEven_neighbor` (for `2p² ∣ β(v, v)`), `exists_isNeighbor_of_not_dvd_discriminant`; `IsNeighbor.sameGenus` (for `p` prime to `2·det L`) | `Neighbor/Basic.lean`, `Neighbor/Isotropic.lean` in `TauCeti/LinearAlgebra/IntegralLattice/`; `TauCeti/NumberTheory/IntegralLattice/Neighbor.lean` | 4G |
+| `OrthogonalCompactOpens.localSpinorNormImage`, `isOpen_localSpinorNormImage`, `localSpinorNormImage_eq_bot_of_finrank_le_one`, `exists_localSpinorNormImage_ne_unitSquareClasses`, `eventually_localSpinorNormImage_integral_eq_unitSquareClasses`, `integralOrthogonalSubgroup_eq_closure_reflectionOrthogonal`, `reflectionOrthogonal_mem_integralOrthogonalSubgroup` (the reflection in an integral vector `v` with `Q(v)` a unit is integral; on the norm form `Q = L.norm` of N0, `β(v, v)` a unit), `map_spinorNorm_comap_integralOrthogonalSubgroup_eq_unitSquareClasses`, `adelicSpinorNorm`, `finiteAdelicSquareClasses` | `SpinorNormImage.lean`, `LowRank.lean`, `Integral/CompactOpen.lean`, `Integral/SpinorNorm.lean`, `AdelicSpinorNorm/Basic.lean` in `TauCeti/NumberTheory/QuadraticForm/OrthogonalGroup/` | N0, N1, 4C |
+| `orthogonalGroup`, `spinorNorm`, `spinorNorm_reflectionPairSpecialOrthogonal`, `orthogonalGroupBaseChange`, `transvection`, `CliffordAlgebra.transvectionLiftHom` (the Spin lifts `w ↦ L_{u,w}` of the Eichler transvections, from `u^⊥/ℚu`) | `TauCeti/LinearAlgebra/QuadraticForm/OrthogonalGroup/Basic.lean`, `TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinorNorm/Basic.lean`, `TauCeti/LinearAlgebra/QuadraticForm/BaseChange.lean`, `TauCeti/LinearAlgebra/QuadraticForm/Transvection/Basic.lean`, `TauCeti/LinearAlgebra/CliffordAlgebra/Spin/Transvection.lean` | 4B, 4C, 4F, N1 |
+| `RestrictedProductGroup`, `RestrictedProductGroupWithFactor`, `CompactOpenSubgroups`, `integralSubgroup`, `isCompact_integralSubgroup`, `rationalDiagonal` | `TauCeti/Topology/Algebra/RestrictedProduct/Basic.lean`, `Diagonal.lean` | 4B, B7 |
+| `NumberFieldOrder`, `NumberFieldOrder.conductor`, `NumberFieldOrder.IsProperFractionalIdeal`, `NumberFieldOrder.properFractionalIdeals`, `NumberFieldOrder.invertibleProperFractionalIdeals`, `NumberFieldOrder.invertible_isProper`, `NumberFieldOrder.isProperFractionalIdeal_iff_isUnit_of_finrank_eq_two`, `IdealClassMonoid`, `NumberFieldOrder.mkIdealClassMonoid`, `Pic` (`ClassGroup` of the order), `NumberFieldOrder.mkPic`, `NumberFieldOrder.mkPic_surjective`, `NarrowPic`, `NumberFieldOrder.narrowPrincipal`, `NumberFieldOrder.narrowToPic`, `NumberFieldOrder.narrowToPic_surjective`, `finite_pic`, `NumberFieldOrder.finite_narrowPic` (the narrow Picard group of an order is finite), `IdealClassMonoid.picEquivUnits` (`Pic O ≃* (IdealClassMonoid O)ˣ`), `card_narrowPic` | `TauCeti/NumberTheory/NumberField/Global/Orders/` (`Basic.lean`, `Conductor.lean`, `ProperIdeal.lean`, `Quadratic.lean`, `IdealClassMonoid.lean`, `Picard.lean`, `NarrowPic.lean`, `NarrowPic/Kernel.lean`, `NarrowPic/RayClass.lean`, `RayClass.lean`) | B1–B5, 4E |
+| `QuadraticAlgebra.instNumberField` (the rational quadratic algebra of a nonsquare is a number field), `TauCeti.QuadraticOrder.numberFieldOrder` (the order `ℤ[(D + √D)/2]` of a nonsquare `D ≡ 0, 1 (mod 4)`, as a `NumberFieldOrder`), `TauCeti.QuadraticOrder.numberFieldOrder_eq_maximal_iff`, `TauCeti.QuadraticOrder.productSubalgebra`, `TauCeti.QuadraticOrder.equivProductOfSq` | `TauCeti/NumberTheory/NumberField/QuadraticAlgebra.lean`; `Field.lean`, `Product.lean`, `Split/Basic.lean` in `TauCeti/NumberTheory/QuadraticOrder/` | B1, B2 |
+| `binaryNormForm`, `binaryContent`, `binaryDiscriminant`, `discrim_binaryNormForm`, `binaryDiscriminant_emod_four_eq_zero_or_one`, `binaryDiscriminant_neg_of_isPosDef`, `binaryDiscriminant_neg_of_isNegDef`, `binaryDiscriminant_pos_of_isIndefinite`, `binaryContent_smul`, `binaryProperClass`, `binaryOrder`, `discr_binaryOrderBasis`, `binaryNumberFieldOrder`, `binaryNumberFieldOrder_conductor`, `binaryOrderEquivProductOfSq`, `indexTwoSublattices_binaryContent_ne`, `hyperbolicPlane_binarySplitProperClass` | `NormForm.lean`, `Orientation.lean`, `Order.lean`, `Examples.lean`, `SplitClass.lean` in `TauCeti/NumberTheory/IntegralLattice/Binary/` | B1 |
+| `specialOrthogonalGroupEquivNormOneUnits`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare`, `infinite_isometry_of_binaryDiscriminant_pos_of_not_isSquare`, `card_specialOrthogonalGroup_of_isSquare_binaryDiscriminant`, `index_specialOrthogonalGroup_eq_two_iff_reflected`, `index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one`, `IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one`, `binaryDeterminant23`, `card_isometry_binaryDeterminant23`, `picClass_two_one_three_sq_ne_one`, `card_isometry_hyperbolicPlane` | `NormOne.lean`, `Isometry.lean`, `Ambiguous.lean`, `Determinant23.lean` in `TauCeti/NumberTheory/IntegralLattice/Binary/`; `TauCeti/LinearAlgebra/IntegralLattice/Isometry/HyperbolicPlane.lean` | B3, B4, B8 |
+| `TauCeti.BinaryQuadraticForm.PosDefProperClass`, `picClass`, `narrowPicClass`, `posDefProperClassEquivPic`, `properClassEquivNarrowPic`, `posDefProperClassToPic_mk_mul_of_united`, `posDefProperClassToPic_eq_one_iff`, `posDefProperClassToPic_mk_eq_inv_of_eq_reflected`, `properClassToNarrowPic_mk_mul_of_united`, `properClassToNarrowPic_principalForm`, `properClassToNarrowPic_mk_eq_inv_of_eq_reflected`, `exists_eq_smul_reflected_iff_picClass_sq_eq_one`, `exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one`, `discrimTwelvePositiveLeading`, `discrimTwelveNegativeLeading`, `narrowPicClass_discrimTwelvePositiveLeading_ne_negative`, `properClass_discrimTwelvePositiveLeading_ne_negative`, `posDefProperClassEquivGal`, `posDefProperClassEquivGal_mk_mul_of_united`, `posDefProperClassEquivGal_eq_one_iff`, `finrank_ringClassField_neg_twenty_three_eq_three` | `TauCeti/NumberTheory/BinaryQuadraticForm/Content.lean` (`PosDefProperClass`); `Class.lean`, `Narrow/Class.lean`, `PicEquivalence.lean`, `Narrow/Equivalence.lean`, `Composition.lean`, `Narrow/Composition.lean`, `Reflection.lean`, `DiscriminantTwelve.lean`, `RingClassField.lean` in `TauCeti/NumberTheory/BinaryQuadraticForm/Ideal/` | B2, B3, B4 |
+| `splitTriangularForm`, `exists_smul_splitTriangularForm_eq_iff`, `exists_smul_eq_splitTriangularForm_of_discrim_eq_sq`, `SplitProperClass`, `splitProperClassEquivUnits`; `TauCeti.primitiveReducedForms`, `posDefProperClass_mk_primitiveReducedForms_bijective`, `picClass_primitiveReducedForms_bijective`, `nat_card_pic`, `lagrangeReducedForms`, `exists_finset_forall_exists_smul_mem` | `Split/Classes.lean`, `Split/Composition.lean`, `PrimitiveReduced.lean`, `Ideal/ClassNumber.lean`, `LagrangeReduction.lean`, `FiniteClasses.lean` in `TauCeti/NumberTheory/BinaryQuadraticForm/` | B2, B3, B5 |
+| `TauCeti.ClassFieldTheory.ringClassField`, `TauCeti.ClassFieldTheory.ringClassArtinMap`, `TauCeti.ClassFieldTheory.ringClassArtinEquiv` (`Pic O ≃* Gal(H_O/K)`). Each takes a `NumberFieldOrder K` of a number field `K`, so `[Field K]` and `[NumberField K]`, and no degree hypothesis; B1's nonsquare constructor supplies the quadratic `K`, and the split algebra `ℚ × ℚ`, which is not a field, is the `K` of no `NumberFieldOrder K` | `TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RingClass/Field.lean` | B3 |
+| `TauCeti.Multiquadratic.isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one` (the principal genus theorem for `ℚ(√d)`, `d` squarefree, either sign: a narrow ideal class is a square exactly when every genus character is trivial on it), `TauCeti.Multiquadratic.mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff` (the realized sign vectors are exactly those of product one), `TauCeti.Multiquadratic.exists_genusCharFunElementaryTwoQuotientFamilyLinearMap_eq` (their existence, through Dirichlet's theorem), `TauCeti.Multiquadratic.narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one` (the narrow `2`-rank is the number of ramified primes minus one), `TauCeti.Multiquadratic.natCard_narrowClassGroup_sq_eq_one_eq_two_pow` (`2^{t−1}` narrow classes of order at most 2, `t` the number of ramified primes); `TauCeti.GlobalNumberFields.maximalOrderNarrowPicEquiv` (`NarrowPic` of the maximal order is `NarrowClassGroup`). All are on the maximal order only; B3 extends them to non-maximal orders and to the lattice genus | `PrincipalGenus.lean`, `Independence.lean` in `TauCeti/NumberTheory/Multiquadratic/Quadratic/GenusCharacter/`; `TauCeti/NumberTheory/Multiquadratic/Quadratic/TwoRank.lean`; `TauCeti/NumberTheory/Multiquadratic/Quadratic/AmbiguousClassNumber.lean`; `TauCeti/NumberTheory/NumberField/Global/Orders/Maximal.lean` | B3 |
+| `TauCeti.IntegralLattice.vanDerBlij` (van der Blij's congruence `t₊ − t₋ ≡ β(w, w) (mod 8)` for a nondegenerate unimodular lattice and a characteristic `w`), `IsUnimodular.exists_isCharacteristicVector`, `IsUnimodular.characteristicVector_integralNorm_modEq` | `TauCeti/LinearAlgebra/IntegralLattice/Characteristic/VanDerBlij.lean`, `Characteristic/Unimodular.lean` | 1L |
+| `TauCeti.IntegralLattice.gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg` (Milgram's theorem, `sign q_L = t₊ − t₋` in `ℤ/8`, for an even nondegenerate lattice of any signature) | `TauCeti/LinearAlgebra/IntegralLattice/Milgram.lean` | 1I |
+| `TauCeti.FiniteQuadraticModule.nonempty_isometry_iff_bilinear_isometry_and_gaussSign_eq` (Nikulin's Theorem 1.11.3: for nondegenerate `A`, `A ≅ B` exactly when the bilinear modules are isometric and the Gauss-sum invariants agree), `gaussSign_oddCyclic` (Nikulin's Proposition 1.11.2 at odd `p`: `sign q_θ^{(p)}(p^k) = k²(1 − p) + 2k(1 − (θ|p))` in `ℤ/8`, for `p ∤ θ`), `gaussSign_oddCyclic_pow_add_two` (the odd cyclic invariant depends on `k` modulo 2) | `TauCeti/LinearAlgebra/FiniteBilinearModule/Comparison.lean`, `OddCyclic/GaussSum.lean` | 1H |
+| `exists_isometry_pi_oddCyclic` (a nondegenerate quadratic module of odd order is an orthogonal sum of odd cyclic generators of prime-power order), `nonempty_isometry_pi_oddCyclic_iff` (two such sums with the same exponents are isometric exactly when, for every exponent, the products of the Legendre symbols of their coefficients agree); Nikulin's relations of Proposition 1.8.2 as explicit isometries: `oddCyclicProdSelfIsometry`, `nonempty_isometry_oddCyclic_prod` ((a), (k) at odd `p`), `dyadicUProdSelfIsometryDyadicVProdSelf`, `dyadicCyclicProdIsometryFiveMul`, `dyadicVProdCyclicSuccIsometryUProdFiveMul`, `dyadicCyclicProdVSuccIsometryFiveMulProdU`, `dyadicCyclicProdSelfProdIsometryVProdNegFiveMul`, `dyadicCyclicProdSelfProdIsometryUProdNeg` ((b)–(f), (k)), `dyadicCyclicProdGapTwoIsometryFiveMul`, `dyadicCyclicProdAdjacentIsometry` ((g), (h)), `dyadicCyclicOneIsometryFiveMul`, `dyadicUOneBilinearIsometryDyadicVOne` ((i), (j)) | `OddCyclic/Decomposition.lean`, `OddCyclic/PiClassification.lean`, `OddCyclic/Relations.lean`, `Dyadic/Relations.lean`, `Dyadic/UnequalExponents.lean`, `Dyadic/SmallRelations.lean` in `TauCeti/LinearAlgebra/FiniteBilinearModule/` | 1G |
+| `IsPosDef.prod_successiveMinimum_mul_pi_pow_le` (Minkowski's second theorem, `(∏ λᵢ)·πⁿ ≤ 4ⁿ·Γ(n/2 + 1)²·det L`), `IsMinkowskiReduced`, `IsPosSemidef.exists_isMinkowskiReduced`, `IsMinkowskiReduced.monotone_integralNorm`, `IsMinkowskiReduced.two_mul_abs_integralForm_le`, `IsMinkowskiReduced.abs_gramMatrix_mul_pi_pow_le` (every entry of a reduced Gram matrix is bounded by `(∏ i!)²·4ⁿ·Γ(n/2 + 1)²·det L/πⁿ`), `exists_finset_forall_exists_gramMatrix_mem` (a finite set of Gram matrices meets every positive definite lattice of rank `n` and determinant `≤ D`) | `PosDef/Minkowski.lean`, `PosDef/Reduction.lean`, `PosDef/ReducedGram.lean`, `PosDef/Classes.lean` in `TauCeti/LinearAlgebra/IntegralLattice/` | 2F, 2G |
+| `TauCeti.IntegralLattice.SameGenus` (equal signatures and `Equivalent` integral localizations at every prime, for lattices in any two ambient spaces), `SameGenus.determinant_eq`, `SameGenus.isEven_iff`, `SameGenus.isPosDef_iff`, `Isometry.sameGenus`, `sameGenus_iff_localIntegralForm_equivalent_primeFactors` (for equal nonzero determinants, the genus test is the signature and the localizations at the primes of `2·det`), `sameGenus_iff_of_isUnimodular`, `sameGenus_of_isEven_of_isUnimodular`, `SameGenus.nonempty_isometry_discriminantBilinearModule` and `SameGenus.nonempty_isometry_discriminantQuadraticModule` (nondegenerate lattices in one genus have isometric discriminant bilinear modules, and even ones isometric discriminant quadratic modules), `SameGenus.exists_isometry` (a lattice in the genus of `L`, in any rational space, is isometric to a lattice on the space of `L` in that genus, with the transported form) | `TauCeti/NumberTheory/IntegralLattice/Genus.lean`, `UnimodularGenus.lean`, `EvenUnimodular/Genus.lean`, `Localization/Discriminant/Form.lean`, `ClassNumber.lean` | 3F, 4A, 4B, 5A, 6D |
+| `IsometryQuotient`, `isometryClass` (the class `cls L`), `ProperIsometryQuotient`, `properIsometryClass` (`cls⁺ L`), `ProperIsometryQuotient.toIsometryQuotient`, `genusClasses` (the classes in `gen L`, a set of `IsometryQuotient V`), `classNumber`, `genusProperClasses`, `properClassNumber`, `IsPosDef.finite_genusClasses`, `IsNegDef.finite_genusClasses`, `classNumber_eq_one_of_finrank_le_one`, `properClassNumber_eq_one_of_finrank_le_one`, `classNumber_le_properClassNumber`, `properClassNumber_le_two_mul_classNumber`, `properClassNumber_add_card_eq_two_mul_classNumber` (`h⁺ + a = 2h`, with `a` the number of classes whose `SO` has index 2), `card_eq_classNumber_iff_of_pairwise_isEmpty_isometry` | `TauCeti/LinearAlgebra/IntegralLattice/Isometry/Class.lean`, `Isometry/Proper.lean`; `TauCeti/NumberTheory/IntegralLattice/ClassNumber.lean`, `ProperClassNumber.lean` | 2G, 4A, 7A, B8 |
+| `finite_genusClasses_of_finrank_eq_two` (a nondegenerate binary genus has finitely many classes, definite or not) | `TauCeti/NumberTheory/IntegralLattice/Binary/ClassNumber.lean` | 4E |
+| `infinite_isometry_of_isIndefinite` (a nondegenerate indefinite lattice of rank at least 3 has infinite isometry group, isotropic and anisotropic cases together) | `TauCeti/NumberTheory/IntegralLattice/IndefiniteIsometry.lean` | 4F |
+| `TwoElementaryAdmissible` (Nikulin's seven conditions on `(δ; t₊, t₋, a)`, one field per clause), `not_twoElementaryAdmissible_boundary_witnesses`, `TwoElementaryLatticeWithInvariants` (an even nondegenerate lattice on `ℚ^{t₊+t₋}` of signature `(t₊, 0, t₋)` with `A_L ≅ (ℤ/2)^a` and parity `δ`), `TwoElementaryLatticeWithInvariants.twoElementaryAdmissible` (the necessity half of Theorem 3.6.2) | `TauCeti/LinearAlgebra/IntegralLattice/TwoElementary.lean` | 5J |
+| `e8PowLattice` (`E₈^k` on `ℚ^{8k}`) with `isEven_e8PowLattice`, `isUnimodular_e8PowLattice`, `isPosDef_e8PowLattice`; `exists_isEven_isUnimodular_isPosDef_iff` (an even unimodular positive definite lattice on `ℚⁿ` exists exactly when `8 ∣ n`); `isEven_checkerboardPlusLattice`, `isUnimodular_checkerboardPlusLattice`, `isPosDef_checkerboardPlusLattice` | `TauCeti/LinearAlgebra/IntegralLattice/PosDef/EvenUnimodular.lean`, `RootLattice/` | 6B, 6D |
+| `IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine` (a positive definite unimodular lattice of rank `≤ 9` is `Iₙ`, `E₈` or `I₁ ⊕ E₈`), `IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven` (`E₈` is the unique even unimodular positive definite lattice of rank 8) | `TauCeti/LinearAlgebra/IntegralLattice/PosDef/SmallRankUnimodular.lean` | 6C |
+| `sameGenus_e8PowLattice_checkerboardPlusLattice` (`E₈^k` and `D_{8k}⁺` lie in one genus), `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice` (for `k ≥ 2` they are not isometric) | `TauCeti/NumberTheory/IntegralLattice/EvenUnimodular/Genus.lean` | 6D |
+| `nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice` (`E₈² ⊕ U ≅ D₁₆⁺ ⊕ U`), `not_forall_nonempty_isometry_of_orthogonalSum` (cancellation fails over `ℤ`) | `TauCeti/NumberTheory/IntegralLattice/Cancellation.lean` | 6H |
+| `card_isometry_typeE₈RootLattice` (`|O(E₈)| = 696729600`); `genusClasses_typeE₈RootLattice`, `classNumber_typeE₈RootLattice`, `mass_typeE₈RootLattice` (the genus of `E₈` is one class, of mass `1/696729600`) | `TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeE/WeylGroup.lean`; `TauCeti/NumberTheory/IntegralLattice/E8Genus.lean` | 6C, 6G, 7A |
+| `mass` (`∑ 1/|O(M)|` over the classes in `gen L`, as a `finsum`, so `0` for an infinite genus or an infinite `O(M)`), `properMass`, `properMass_eq_two_mul_mass` (for a genus with finitely many classes and positive rank), `mass_eq_one_of_finrank_eq_zero`, `properMass_eq_one_of_finrank_eq_zero`, `mass_eq_inv_two_of_finrank_eq_one`, `properMass_eq_one_of_finrank_eq_one`, `sum_inv_natCard_isometry_eq_mass_iff` (pairwise non-isometric lattices of a genus with finitely many classes and finite isometry groups carry the whole mass exactly when they represent every class) | `TauCeti/NumberTheory/IntegralLattice/Mass.lean` | 7A, 7G, 9B |
+| `Matrix.localDensityCount` (the number of `X ∈ Mₙ(ℤ/pʳ)` with `XᵀAX = A`, for `A` over `ℤ_p`), `Matrix.localDensity` (the limit of the normalized counts), `localDensity_transpose_mul_mul` (basis independence), `localDensityCount_div_pow_of_det_ne_zero` (stabilization from `r > 2·v_p(2 det A)` on, at every prime), `tendsto_localDensityCount_div_of_det_ne_zero`, `tendsto_localDensityCount_div_of_card_eq_two_mul_add_one` and `…_two_mul_add_two` (the values at odd `p` with `det A` a unit, in both parities, with `ε = χ_p((−1)^{m+1} det A)` for `n = 2m + 2`), `tendsto_localDensityCount_div_hyperbolicPlane_three` (`α_3(U) = 4/3`) | `TauCeti/NumberTheory/IntegralLattice/LocalDensity/Basic.lean` | 7C |
+| `localDensity_fromBlocks`, `localDensity_fromBlocks_smul` (at odd `p` the density is multiplicative across a unimodular Jordan constituent), `localDensity_diagonal_unit_mul_pow`, `localDensity_toMatrix_of_iIsOrtho` (the density at odd `p` of every nondegenerate lattice from its diagonal Jordan form); `localDensity_one_fin_one_two` (`α_2(⟨1⟩) = 4`), `localDensity_smul_one_fin_one_two` (`α_2(⟨a⟩) = 4·2^{v_2(a)}`), `localDensity_hyperbolicPlane_two` (`α_2(U) = 4`); `hasProd_inv_half_localDensity_of_card_eq_one`, `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_one`, `hasProd_inv_half_localDensity_of_card_eq_two_mul_add_two` and the two `tprod_inv_half_localDensity_ne_zero_…` (the unconditional, nonzero products of `(α_p(L)/2)⁻¹` over `p ∤ 2 det L`, equal to `1` in rank 1, `∏_{i ≤ m} ζ^{(S)}(2i)` in rank `2m + 1` and `∏_{i ≤ m} ζ^{(S)}(2i)·L(m + 1, χ_L)` in rank `2m + 2 ≥ 4`) | `FromBlocks.lean`, `Diagonal.lean`, `Dyadic.lean`, `EulerProduct.lean` in `TauCeti/NumberTheory/IntegralLattice/LocalDensity/` | 3I, 7C |
+| `TauCeti.orthogonalGroupMeasure` (the Euclidean Haar measure of `O(n)`, built along the fibration over `S^{n−1}`), `orthogonalGroupVolume`, `specialOrthogonalGroupVolume`, `orthogonalGroupVolume_eq_two_mul_specialOrthogonalGroupVolume` (`n ≥ 1`), `orthogonalGroupVolume_eq_prod`, `specialOrthogonalGroupVolume_eq_prod` (`∏_{j=2}^{n} 2π^{j/2}/Γ(j/2)`), `two_mul_pi_rpow_mul_prod_Gamma_eq_two_pow_div_orthogonalGroupVolume` (the Gamma identity of the mass formula), `roundSphereVolume_eq_two_mul_pi_rpow_div_Gamma` (`|S^{j−1}| = 2π^{j/2}/Γ(j/2)`) | `TauCeti/Geometry/Euclidean/Volume/OrthogonalGroup.lean`, `Volume/Sphere.lean` | 7E |
+| `TauCeti.inducedRiemannianMetric` (the metric induced on `M` by a `C^(n+1)` map into an inner product space whose differential is injective at every point), `TauCeti.riemannianVolume` (the Riemannian measure of a manifold with a continuous Riemannian metric, chart volume weighted by the square root of the Gram determinant), `TauCeti.eq_riemannianVolume_iff` (its characterization chart by chart) | `TauCeti/Geometry/Manifold/Riemannian/Induced.lean`, `TauCeti/Geometry/Manifold/Riemannian/VolumeDensity/Volume.lean` | 7E |
+| `StoredClassNumberCertificate` with `StoredClassNumberCertificate.classNumber_eq_classNumber_lattice` (a stored list of representatives whose reciprocal isometry orders sum to the mass is complete) | `TauCeti/NumberTheory/IntegralLattice/LMFDB/StoredClassNumberCertificate.lean` | 9B |
+| `TauCeti.hilbertSymbol_productFormula` (Hilbert's product formula for the classical symbols of a number field), `TauCeti.ClassFieldTheory.hilbertProductFormula` (the cohomological form) | `TauCeti/NumberTheory/QuadraticForm/Global/ProductFormula.lean`, `TauCeti/NumberTheory/ClassFieldTheory/Global/Hilbert/Reciprocity.lean` | 3G, 5B, 6A |
+| `hasseInvariant`, `hilbertSymbol`, `localHasse`, `exists_of_realization`, `hilbertSymbol_eq_cohomological`, `equivalent_iff_finrank_eq_and_discr_eq_and_localHasse_eq`, `atFinitePlace`, `atRealPlace`, `locallyEquivalent_iff_finrank_eq_and_discr_eq_and_finiteHasse_eq_and_realPositiveIndex_eq` | `TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/Hasse/Basic.lean`, `TauCeti/NumberTheory/HilbertSymbol/Basic.lean`, `TauCeti/NumberTheory/LocalField/QuadraticForm/Hasse.lean`, `Realization.lean`, `Classification.lean`, `TauCeti/FieldTheory/GaloisCohomology/MuTwo/LocalSymbol.lean`, `TauCeti/NumberTheory/QuadraticForm/Global/Localization.lean`, `Classification.lean` | 0C, 3D, 3G, 3H, 5B, 6A |
+| `TauCeti.quadraticDefect` (O'Meara's quadratic defect `𝔡(a)` of `a ∈ Kˣ` over a nonarchimedean local field `K`, the greatest fractional ideal contained in every `(a − ξ²)𝒪`), `quadraticDefect_eq_zero_iff` (it is `0` exactly on squares), `quadraticDefect_mul_sq` (it scales by `c²` when `a` does) | `TauCeti/NumberTheory/LocalField/QuadraticForm/Defect/Basic.lean` | 3D |
+
+The labels 0A–0G, 1A–1F, 1J, 1K and 2A–2E name the native declarations in the rows above:
+the archived foundation roadmap and Tau Ceti own them, they are not targets here, and a later
+prerequisite row that cites one of these labels cites Tau Ceti. The milestones 1H, 1I, 1L,
+2F, 2G, 3A, 3B, 3C, 3F, B1, B4, 4E, 4F, 4G, 6B, 6C, 6D, 6F, 6G, 6H, 7A, 7G in ranks 0 and 1 and
+9B are likewise native in the rows above, as are the relations and the odd-prime quadratic
+classification of 1G, the unimodular case of 3D over `ℤ₂`, all of 3I but its dictionary to the
+2-adic symbol, the form–ideal dictionary and the split class group of B2, the composition laws, the
+principal genus theorem at a fundamental discriminant and the ring class field of B3, the
+definite reduction, the finite sets of representatives for every `Δ ≠ 0` and the class counts
+for `Δ < 0` and for square `Δ` of B5, the stabilizer comparison of N0, the local spinor images of
+N1 with their values at the odd primes not dividing `det L`, the class sets, class numbers and
+their relations of 4A, the unimodular case of 5A and its direction from the genus to the
+invariants, the necessity half of 5J, the definition, stabilization, odd-prime values and
+convergent Euler products of 7C, and the volume half of 7E:
+each milestone names what it consumes and keeps as a target only what the pin lacks. One
+comparison is not native and is not stated: the equality of the native `successiveMinimum` with
+the real-length minima of the realization in `ℝⁿ` is needed by no milestone. 3A starts
+from `TauCeti.IntegralLattice.localIntegralForm` and `TauCeti.IntegralLattice.localizationToCompletion`
+rather than from a second localization map, the odd-prime splitting of 3C is stated on the
+native local form, the restriction constructors of 0A are `TauCeti.IntegralLattice.restrictFull` and
+`TauCeti.IntegralLattice.restrict` with comparison `TauCeti.IntegralLattice.restrictFullIsometry`, and the
+characteristic-vector calculus of 1L, the metabolic predicate of 1G and the Gauss-sum invariant
+of 1H with its additivity and metabolic vanishing are the native declarations listed.
+
+### From other roadmaps
+
+Each row fixes an owner and, where one exists, the exact Lean declaration consumed. A
+README-only supplier milestone stays a milestone here; `Suggested.lean` does not fabricate a
+structure or carrier for it.
+
+| Consumer milestones | Supplier | Exact declaration or milestone | Contract |
+| --- | --- | --- | --- |
+| 3H, 4B, 6A | Global Quadratic Forms | `hasseMinkowski_equivalent`, `equivalent_of_locallyEquivalent` | global equivalence of rational quadratic spaces from local equivalence; the localizations and the local classification at the places are native |
+| 5B | Global Quadratic Forms | §7.3, `exists_globalForm_of_isAdmissible` | a regular rational quadratic form on `ℚⁿ` whose system of local invariants (rank, discriminant, Hasse signs at the finite places, positive index at the real place) is a prescribed admissible system; the local Hasse invariants and the Hilbert product formula that 5B feeds into it are native (§*From Tau Ceti*) |
+| N0 | Restricted Products | Layers 1–3 | the generic restricted products, compact open reference families and rational diagonals are native (§*From Tau Ceti*), and B7 consumes them from there; Restricted Products is cited for its change-of-family and away-`S` statements. ⚠ Quotient measures and Tamagawa normalization are **not** exported by Restricted Products and are not cited here; the generic quotient integration and Tamagawa normalization are AdelicAlgebraicGroups Layer 2 (§2.3 rational quotients, §2.4 gauge forms and Tamagawa normalization), their orthogonal gauge is OTM §1.2, and they reach the lattice mass only through `OrthogonalTamagawaAndLatticeMass` |
+| 7E | Differential Geometry | 12.1, 12.4 | pullback metrics, and the bridge from the native `TauCeti.riemannianVolume` to Riemannian densities and their integrals (`integral_riemannianVolume_eq_integralDensity` there); no second Riemannian measure is defined |
+| 4B, 4C | Orthogonal and Spin Groups | 0C (4B); Layers 1 and 2, in particular 1D and the local spinor-norm table 2F (4C) | the bilinear/quadratic dictionary, and the local images `θ_v(SO(V_v))` at the finite and real places (the table of 2F, including `θ_p(SO(V_p)) = ℚ_pˣ/(ℚ_pˣ)²` in rank at least 3) that 4C reads; the groups, the spinor norm with its value on a pair of reflections (which evaluates it on `SO`), the base change to `ℚ_p` and to `ℝ` (`orthogonalGroupBaseChange`, over any algebra), the transvection homomorphism and its Spin lift (the Eichler transvections of 2C, which 4F's description follows), the compact-open families and the finite adelic groups are native (§*From Tau Ceti*). ⚠ `strongApproximation_finiteAdelicSpin` and the orthogonal volume theorem are **not** exports of Orthogonal and Spin Groups and are not cited; its README states that only `OrthogonalTamagawaAndLatticeMass` may export them |
+
+`ThetaSeries` and `LFunctions` are **not** dependencies of this roadmap, and neither has a row
+above. Theta Series is a consumer: its `Suggested.lean` imports the native Tau Ceti carrier,
+discriminant-form, orthogonal-sum, overlattice and root-lattice modules, it takes the results of
+6D, named in Layer 8, across its own bridge, and nothing comes back. L-functions owns the number-field theta kernel of an ideal lattice in the
+mixed space, its Mellin transform and the resulting functional equations, and it consumes
+generic lattice Poisson summation from Theta Series. No milestone here consumes anything from
+either roadmap, and `Suggested.lean` imports neither and `#check`s no declaration of either.
+The dependency graph through this roadmap is a chain, not a cycle:
+
+```text
+IntegralLattices -> ThetaSeries -> LFunctions
+```
+
+Nothing is defined twice: the real-model carrier and the bridge between the two models are
+Theta Series', the rational carrier and its discriminant-form invariants are Tau Ceti's native foundation,
+and §*Scope and ownership*, §*Theta series* and Layer 8 record what crosses the boundary and in which
+direction.
+
+---
 
 ## References
 
@@ -3544,20 +3832,29 @@ of Layers 2, 6 or 7, and of Layer 4 only N0. Their uniqueness statements are
 - D. Allcock, I. Gal, A. Mark, *The Conway–Sloane calculus for 2-adic lattices*,
   arXiv:1511.04614. The proof of the symbol calculus and the corrected canonical form, used
   in 3E.
+- C. N. Beli, *A new approach to classification of integral quadratic forms over dyadic local
+  fields*, arXiv:0903.3726 (v1, 2009). Section 3, p. 13, restates O'Meara's 93:28 with its
+  fundamental type and its three conditions on the partial sums of the Jordan splittings;
+  Lemma 2.10, p. 7, determines the weight by the norm group; the proofs of Lemma 2.12, p. 8,
+  and Lemma 2.15, p. 10, give O'Meara's ideal `𝔣_k` when `u_k + u_{k+1}` is even and when it is
+  odd; and the proof of Lemma 3.6, p. 15, reads the strict inclusions of the second and third
+  conditions as inequalities of orders. All are used in 3D.
 - V. V. Nikulin, *Integer symmetric bilinear forms and some of their geometric
   applications*, Izv. Akad. Nauk SSSR 43 (1979) 111–177; translation Math. USSR-Izv. 14
   (1980) 103–167. Source for Layers 1 and 5: Theorem 1.3.3 (1I); Propositions 1.8.1 and
   1.8.2 (1G); Proposition 1.11.2 and Theorem 1.11.3 (1H); Corollary 1.9.4 (5A); Theorem
   1.10.1 and Corollary 1.10.2 (5B); Theorems 1.12.2 and 1.12.4 with Corollary 1.12.3 (5G);
   Proposition 1.15.1 and Corollary 1.15.2 (5I); Theorem 3.6.2 (5J). Theorems 1.13.1 and
-  1.13.2 with Corollaries 1.13.3–1.13.5, Proposition 1.14.1 with Theorems 1.14.2 and 1.14.4,
-  Theorem 3.6.3 and the isometry-class half of Theorem 3.6.2 are `IntegralLatticesPartII`'s
+  1.13.2 with Corollaries 1.13.3–1.13.5, Proposition 1.14.1 with Theorems 1.14.2 and 1.14.4
+  (5H), Theorem 3.6.3 and the isometry-class half of Theorem 3.6.2 are `IntegralLatticesPartII`'s
   (§*Scope and ownership*).
 - O. T. O'Meara, *Introduction to Quadratic Forms*, Grundlehren 117, Springer (1963). This
   is the source for Layers 0, 3, 4 and 6:
   - section 82E (0D);
   - section 91C with 91:9 (3B, 3C), and 92:1 to 92:2 (3C);
-  - sections 93A and 93E with 93:16, 93:28 and 93:29 (3D);
+  - section 63A (the quadratic defect) and sections 93A and 93E with 93:16, 93:26 and 93:28
+    (3D), and 93:28 and 93:29 for the
+    invariance of the constituent types (3B, 3I);
   - section 102A with 102:7 (4A, 4C);
   - 103:4 (2G, 4E), and 104:5 (4D);
   - 105:1 and 106:13 (6C), and 106:1 (6B).

@@ -14,7 +14,7 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `GeometryOfNumbersAndQuadraticArithmetic.3.3` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:841): unresolved reference GeometryOfNumbersAndQuadraticArithmetic §3.3.7. Goals: GRH.
 - `IntegralIwasawaTheory.7.1` (TauCetiRoadmap/IntegralIwasawaTheory/README.md:1044): unresolved reference LocalFieldsRamification Layer 3. Goals: GRH.
 - `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:160): Dependencies line 182 names sections of the layer in more than one place. Goals: GRH.
-- `QuadraticFormInvariants.7B` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1961): unresolved reference QuadraticFormInvariants §2.8. Goals: GRH.
+- `QuadraticFormInvariants.7B` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1833): unresolved reference QuadraticFormInvariants §2.8. Goals: GRH.
 - `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3929): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4398): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
 - `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4493): Dependencies line 5429 names sections of the layer in more than one place. Goals: GRH.
@@ -35,7 +35,7 @@ names no unit of that roadmap, so the item is held until the README is corrected
 - TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5261: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:1026: GeometryOfNumbersAndQuadraticArithmetic §3.3.7: in a heading or label, in a form the reader does not take as its definition. Goals: GRH.
 - TauCetiRoadmap/IntegralIwasawaTheory/README.md:1063: LocalFieldsRamification Layer 3: mentioned in the README, never defined. Goals: GRH.
-- TauCetiRoadmap/QuadraticFormInvariants/README.md:2169: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/QuadraticFormInvariants/README.md:2041: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/RepresentationTheory/QuiverRepresentations/README.md:254: SemisimpleAlgebras Layer 1.5: mentioned in the README, never defined. Goals: GRH.
 - TauCetiRoadmap/SchemeAndStackFoundations/README.md:2812: ModularCurves §0E: mentioned in the README, never defined. Goals: GRH, LMFDB.
 - TauCetiRoadmap/SchemeAndStackFoundations/README.md:3187: ModularCurves §0C: mentioned in the README, never defined. Goals: GRH, LMFDB.

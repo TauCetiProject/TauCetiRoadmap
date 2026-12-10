@@ -1968,6 +1968,26 @@ Establish this as follows. `𝒳_{Γ(m)}` is a projective scheme because m is no
 
 ([Česnavičius, modular description](https://arxiv.org/pdf/1511.07475v2), Proposition 4.3.4, p.38; Proposition 4.3.6, p.39; [Conrad, generalized elliptic curves](https://math.stanford.edu/~conrad/papers/kmpaper.pdf), Theorem 4.2.1(2) and Remark 4.2.2, pp.35–36.)
 
+### 5.22 Mixed `Γ₀(N)`, `Γ₁(M)` structures and the forgetful map at stabiliser-free points
+
+Let `N≥1` and `M≥4`, put `n=lcm(N,M)`, and let `𝒴` be the stack over `ℤ[1/n]` of triples `(E,C,Q)` of an elliptic curve E, a cyclic subgroup C of order N and a point Q of exact order M, with no condition relating C and Q: the fibre product over `Ell_{ℤ[1/n]}` of the elliptic `Γ₀(N)` stack and `Y₁(M)` ([§3.9](#39-level-h-structures-away-from-the-level)). Let `φ:𝒴→Y₀(N)[1/n]` be the projection to the elliptic `Γ₀(N)` stack followed by its coarse map ([§5.10](#510-degree-of-the-j-map-and-the-cusp-divisor)). Prove:
+
+1. `𝒴` is a scheme, finite étale over `Y₁(M)[1/n]` and smooth of relative dimension one over `ℤ[1/n]`, with universal triple `(𝓔,𝒞,𝒬)`.
+2. At a geometric point `x̄=(E,C,Q)` of `𝒴` with image `ȳ=(E,C)`, φ identifies `Ô^{sh}_{Y₀(N),ȳ}` with the ring of invariants of `Aut(E,C)/{±1}`, which acts faithfully on `Ô^{sh}_{𝒴,x̄}`. In particular φ induces an isomorphism `Ô^{sh}_{Y₀(N),ȳ}≅Ô^{sh}_{𝒴,x̄}` exactly when `Aut(E,C)={±1}`.
+3. Let p be a prime with `p∤n`, k a finite field of characteristic p, `W=W(k)`, and `x∈𝒴(k)` with image `y∈Y₀(N)(k)` such that `Aut(E_x,C_x)={±1}` over `k̄`. Then φ induces an isomorphism of complete local W-algebras `Ô_{Y₀(N)_W,y}≅Ô_{𝒴_W,x}`, both isomorphic to `W[[t]]`. Transporting the pullback of `(𝓔,𝒞,𝒬)` along this isomorphism gives a triple over `Spec Ô_{Y₀(N)_W,y}` whose pair `(𝓔,𝒞)` has as coarse image the canonical morphism `Spec Ô_{Y₀(N)_W,y}→Y₀(N)_W`. For a finite extension `k′/k` with `W′=W(k′)`, the isomorphism and the triple at the induced `k′`-points are their base changes along `W→W′`, and reduction modulo p gives the isomorphism `Ô_{Y₀(N)_k,y}≅Ô_{𝒴_k,x}` of k-algebras isomorphic to `k[[t]]`.
+4. Suppose that 4 divides N or N has a prime factor `≡3 mod 4`, and that 9 divides N or N has a prime factor `≡2 mod 3`. Then for every algebraically closed field κ of characteristic not dividing N and every pair `(E,C)` over κ with C cyclic of order N, `Aut(E,C)={±1}`. This holds for `N=27` and `N=32`, so at these levels the hypothesis on `Aut` in (3) holds at every point.
+
+Establish this as follows. (1) For `M≥4`, `Y₁(M)[1/M]` is a fine scheme and the elliptic `Γ₀(N)` stack is representable finite étale over Ell ([§3.9](#39-level-h-structures-away-from-the-level)); `𝒴` is the base change of the latter to the scheme `Y₁(M)[1/n]`. (2) The projection of `𝒴` to the `Γ₀(N)` stack is étale, being a base change of `Y₁(M)→Ell`, so the completed strict henselizations of `𝒴` at x̄ and of the stack at ȳ agree; [§5.9](#59-local-structure-of-coarse-level-curves) (b)–(d) for `H=Γ₀(N)`, where `−I∈H̄`, describe `Ô^{sh}_{Y₀(N),ȳ}` as the invariants of `Aut(E,C)`, acting faithfully through `Aut(E,C)/{±1}`. (3) Completed strict henselizations at geometric points of characteristic p do not change under the base change `ℤ[1/n]→W`, and at a k-point they are the completed local rings tensored completely over W with `W(k̄)`, a faithfully flat extension; so the isomorphism of (2) descends. `𝒴_W` is smooth of relative dimension one over W at x, so its completed local ring there is `W[[t]]`. Base change along the finite étale `W→W′` and reduction modulo p commute with these completions. (4) Let `α∈Aut(E,C)` with `α≠±1`. By ModularCurves §2.6, `α²−[s]α+1=0` with `s=tr α` and `s²≤4`; `s=±2` would give `(α∓1)²=0`, hence `α=±1`, degree being multiplicative and zero only on 0. So `α²+1=0` or `α²∓α+1=0`, and `ℤ[α]` is `ℤ[i]` or `ℤ[ω]`. Let ℓ be a prime with `ℓ^k∥N`, `k≥1`, and `R=ℤ_ℓ⊗ℤ[α]`. If ℓ is inert in `ℤ[α]` (`ℓ≡3 mod 4` for `ℤ[i]`, `ℓ≡2 mod 3` for `ℤ[ω]`) or ramified (`ℓ=2` for `ℤ[i]`, `ℓ=3` for `ℤ[ω]`), R is a discrete valuation ring; the Tate module `T_ℓE`, free of rank two over `ℤ_ℓ` (ModularCurves §2.1), is then a torsion-free R-module of rank one, so `E[ℓ^k]≅R/ℓ^kR`, whose R-submodules are the `π^jR/ℓ^kR` for a uniformizer π. The ℓ-part of C is α-stable, hence such a submodule of order `ℓ^k`. For inert ℓ these submodules are isomorphic to `(ℤ/ℓ^{k−j})²` and none is cyclic of order `ℓ^k`; for ramified ℓ the submodule of order `ℓ^k` is `π^kR/π^{2k}≅R/π^k`, cyclic only when `k=1`. The two hypotheses on N exclude α of each type.
+
+**Checks.**
+
+- `N=27`, `M=6`, `p=5`: `n=54` and `p∤6n=324`, and (4) applies since `3≡3 mod 4` and `9∣27`; so (3) holds at every k-point of `𝒴`. Likewise `N=32`, `M=8`, `p=7`: `6n=192`, `4∣32` and `2≡2 mod 3`.
+- `N=13` satisfies neither hypothesis: 13 splits in `ℤ[i]`, and on `y²=x³−x` an eigenline of `[i]` on `E[13]` is an `[i]`-stable cyclic subgroup C, so `Aut(E,C)≠{±1}` and (2) gives a proper ring of invariants there.
+- `N=3`: on `y²=x³+1` with ω of order three, `ker(1−ω)` is cyclic of order `deg(1−ω)=3` and ω-stable; the condition `k≥2` at a ramified prime cannot be dropped.
+- `N=1`: at `j=1728` in characteristic `p≥5`, `Aut(E)/{±1}` has order two and (2) shows that `Y₁(M)→𝔸¹_j` does not induce an isomorphism of completed strictly henselian local rings there; the stabiliser hypothesis of (3) cannot be removed.
+
+*Needs:* [§3.9](#39-level-h-structures-away-from-the-level); [§5.9](#59-local-structure-of-coarse-level-curves); [§5.10](#510-degree-of-the-j-map-and-the-cusp-divisor); ModularCurves §2.1; ModularCurves §2.6.
+
 ### Examples
 
 `X(1)=ℙ¹_ℤ` with its j coordinate.
@@ -1978,7 +1998,7 @@ Over `ℂ` honest full level 5 has four determinant components; fixed pairing ha
 
 ### Dependencies
 
-Use Layer 0, Layer 2, Layers 3 and 4. External contracts: AlgebraicModuliForArithmeticGeometry, SchemeAndStackFoundations. The subsection prerequisites identify the precise objects and maps consumed.
+Use Layer 0, Layer 2, Layers 3 and 4. External contracts: AlgebraicModuliForArithmeticGeometry, SchemeAndStackFoundations. The subsection prerequisites identify the precise objects and maps consumed. §5.22 also uses ModularCurves §§2.1 and 2.6.
 
 ## Layer 6: Compact complex uniformization and twists
 
@@ -2093,13 +2113,35 @@ The theorem is `twistedGeometricIrreducibility`.
 
 ([Fermat’s Last Theorem](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf), §1.1–§1.2, pp.17–25; [Conrad, analytic families](https://math.stanford.edu/~conrad/248BPage/handouts/modularcurves.pdf), Theorem 17.21, p.42.)
 
+### 6.8 Twisted curves over a field of characteristic zero and their mod-p monodromy
+
+Let F be a field of characteristic zero with algebraic closure `F̄`, let `r≥3`, and let `V/F` be a finite étale group scheme, étale locally isomorphic to `(ℤ/r)²`, with a perfect alternating Galois-equivariant pairing `⟨ , ⟩:V×V→μ_r`. Equivalently, V is given by a continuous `ρ:Gal(F̄/F)→GL₂(ℤ/r)` whose determinant is the mod-r cyclotomic character, with `V=(ℤ/r)²` and `⟨x,y⟩=ζ^{det(x,y)}` for a fixed primitive `ζ∈μ_r(F̄)`; the determinant condition is exactly the Galois equivariance of this pairing. Prove:
+
+1. The functor on F-schemes T of pairs `(E,ι)`, with E/T an elliptic curve and `ι:E[r]≅V_T` carrying the Weil pairing `e_r` to `⟨ , ⟩`, is represented by a smooth affine curve `Y(ρ)` over F with universal pair `(𝓔,ι)`; its formation commutes with extension of F.
+2. The normalization `X(ρ)` of `ℙ¹_{j,F}` in `Y(ρ)→𝔸¹_j⊂ℙ¹_j` is a smooth proper curve over F with `Y(ρ)=X(ρ)×_{ℙ¹}𝔸¹`, and for every finite extension `L/F` over which V has a symplectic frame of pairing value `ζ′`, `X(ρ)_L≅X(r,ζ′)_L` over `ℙ¹_L`.
+3. `Y(ρ)` and `X(ρ)` are geometrically connected and geometrically irreducible over F.
+4. For every prime `p∤r` and every geometric point ȳ of `Y(ρ)_{F̄}`, the image of the monodromy action of `π₁^{ét}(Y(ρ)_{F̄},ȳ)` on `𝓔_ȳ[p]` is the group of automorphisms of `𝓔_ȳ[p]` preserving `e_p`, which is `SL₂(𝔽_p)` in every basis.
+
+For `F=ℚ`, (1) is ModularCurves §5.3, (2) is [§5.14](#514-compactified-twisted-curves-xρ), and (3) for `Y(ρ)` is [§6.5](#65-geometric-irreducibility-of-the-twisted-curve) here.
+
+Establish this as follows. (1) Carry out the six steps of ModularCurves §5.3 over F in place of ℚ: V enters through the Galois equivalence of ModularCurves §0.4 over the field F, and the frame torsor `W=Isom((ℤ/r)²,V)`, the open and closed pairing locus in `Y_full(r)_F×W` (ModularCurves §5.2), the diagonal `GL₂(ℤ/r)`-action, free by the rigidity of ModularCurves §3.3, and finite étale descent (ModularCurves §0.5) use only that r is invertible on the base. (2) As in [§5.14](#514-compactified-twisted-curves-xρ): over L, `Y(ρ)_L≅Y(r,ζ′)_L`; normalization commutes with the étale base change `Spec L→Spec F`; `X(r,ζ′)_L` is the normal proper curve of [§5.13](#513-the-fixed-pairing-compactified-curve); smoothness and properness descend. (3) `Y(ρ)_{F̄}≅Y(r,ζ′)_{F̄}` is connected and irreducible by [§4.10](#410-geometric-connectedness-of-a-fixed-pairing-curve), and `X(ρ)_{F̄}` is normal and contains it as a dense open. (4) Identify `Y=Y(ρ)_{F̄}` with `Y(r,ζ′)_{F̄}` and fix a primitive `ζ_p∈μ_p(F̄)`. The frames `ψ:(ℤ/p)²≅𝓔[p]` with `e_p(ψ(e₁),ψ(e₂))=ζ_p` form a finite étale Y-scheme `S_p`, a torsor under `SL₂(𝔽_p)` ([§3.9](#39-level-h-structures-away-from-the-level); the pairing value of a frame is locally constant). By the Chinese remainder theorem an `rp`-frame is a pair of an r-frame and a p-frame, and by the change-of-level law `e_{rp}(x,y)=e_r(x,y)^p` on r-torsion and `e_{rp}(x,y)=e_p(x,y)^r` on p-torsion (ModularCurves §2.5, item 3) its pairing value determines and is determined by those of its two components; so `S_p` is the fixed-pairing curve `Y(rp,ζ″)_{F̄}` for the corresponding primitive `ζ″`, connected by [§4.10](#410-geometric-connectedness-of-a-fixed-pairing-curve). Since `μ_p` is constant on Y, the monodromy preserves `e_p`, so its image lies in the group of `e_p`-preserving automorphisms, which acts simply transitively on the fibre of `S_p` over ȳ; connectedness of `S_p` makes the monodromy transitive on that fibre, so the image is the whole group.
+
+**Checks.**
+
+- For `p∣r` the geometric monodromy on `𝓔[p]` is trivial: over `F̄` the level structure identifies `𝓔[r]`, hence `𝓔[p]`, with a constant group. The hypothesis `p∤r` cannot be dropped.
+- Over F itself the action on `𝓔[p]` at an F-point has determinant the mod-p cyclotomic character, which is nontrivial when `ζ_p∉F`; the image `SL₂(𝔽_p)` is a statement about `Y(ρ)_{F̄}`.
+- At `r=2`, `[−1]` acts trivially on `E[2]`, the diagonal action of ModularCurves §5.3 is not free, and the construction is excluded.
+- For `p=2` and odd r, every frame of `𝓔[2]` has pairing value −1, so the `e_2`-preserving group is all of `GL₂(𝔽₂)`, of order 6.
+
+*Needs:* [§3.9](#39-level-h-structures-away-from-the-level); [§4.10](#410-geometric-connectedness-of-a-fixed-pairing-curve); [§5.13](#513-the-fixed-pairing-compactified-curve); [§5.14](#514-compactified-twisted-curves-xρ); [§6.5](#65-geometric-irreducibility-of-the-twisted-curve); ModularCurves §0.4; ModularCurves §0.5; ModularCurves §2.5; ModularCurves §3.3; ModularCurves §5.2; ModularCurves §5.3.
+
 ### Examples
 
 Use the negative controls in the subsections to check the component labels, hypotheses and directions of maps before transporting the interfaces.
 
 ### Dependencies
 
-Use Layers 3–5. External contracts: ComplexComparisonPartII, TauCetiRoadmap FuchsianOrbifolds. The subsection prerequisites identify the precise objects and maps consumed.
+Use Layers 3–5. External contracts: ComplexComparisonPartII, TauCetiRoadmap FuchsianOrbifolds. The subsection prerequisites identify the precise objects and maps consumed. §6.8 also uses ModularCurves §§0.4, 0.5, 2.5, 3.3, 5.2 and 5.3.
 
 ## Layer 7: Hodge sections and the normalized Hecke pairing
 
@@ -2421,6 +2463,24 @@ The theorem is `genericBaseChangeAndLevelCompatibility`.
 *Needs:* [§4.5](#45-level-maps-and-diamond-operators); [§5.2](#52-integral-coarse-modular-curves); [§5.3](#53-base-change-for-coarse-modular-curves); [§6.2](#62-cusp-ramification-under-level-maps); [§7.4](#74-the-pullbacktrace-hecke-normalization); [§8.1](#81-canonical-generic-models-and-coefficient-descent); [ModularCurves Layer 0.5](https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/ModularCurves#05-effective-descent-and-spreading-out); `ComplexComparisonPartII` C−1.1–C−1.3 and C1.9 (analytification and proper coherent GAGA); `ComplexComparisonPartII` C2.1 (`gagaBaseChange`).
 
 ([Les schémas de modules de courbes elliptiques](https://publications.ias.edu/sites/default/files/Number22.pdf), VII §§4.1–4.8, pp.310–313; [Conrad, q-expansions](https://math.stanford.edu/~conrad/248BPage/handouts/qexp.pdf), pp.3–6.)
+
+### 8.8 The rational cusp of the twisted curve of `ℤ/m×μ_m`
+
+Let `m≥3`, let `V=ℤ/m×μ_m` over ℚ with the pairing `⟨(a,x),(b,y)⟩=y^a/x^b` of the Checks of [§5.14](#514-compactified-twisted-curves-xρ), and let `Y(V)⊂X(V)` be its twisted curves ([§5.14](#514-compactified-twisted-curves-xρ)). Over `ℚ((t))` let `𝔼` be the Tate curve with parameter `q=t^m`; its m-torsion is generated by the image of t and by `μ_m`. Let `ι:𝔼[m]→V` send t to `(1,1)` and `ζ∈μ_m` to `(0,ζ)`. Prove:
+
+1. ι is an isomorphism defined over `ℚ((t))` that preserves pairings, so `(𝔼,ι)∈Y(V)(ℚ((t)))`. The corresponding morphism extends to `Spec ℚ[[t]]→X(V)`; its closed point is a ℚ-rational point ∞ over `j=∞`, and it induces an isomorphism `Ô_{X(V),∞}≅ℚ[[t]]`. Thus the cusp ∞ is ℚ-rational and split, with parameter t.
+2. Let `ζ_m=exp(2πi/m)` and identify `X(V)_ℂ` with `X(m,ζ_m)_ℂ` by the symplectic frame `((1,1),(0,ζ_m))` of V over `ℚ(ζ_m)`, of pairing value `ζ_m` ([§5.14](#514-compactified-twisted-curves-xρ)). Through [§6.4](#64-the-analytic-comparison-for-a-symplectic-twist) and its compact extension [§6.1](#61-compact-analyticalgebraic-modular-comparison), `X(V)_ℂ^{an}≅Γ(m)\(ℍ∪ℙ¹(ℚ))`, with ∞ going to the cusp `i∞` and t to `exp(2πiτ/m)`.
+3. Under (2), the rational functions `ℚ(X(V))` are exactly the meromorphic functions on `Γ(m)\(ℍ∪ℙ¹(ℚ))` whose expansion at `i∞` in `exp(2πiτ/m)` has rational coefficients.
+
+Establish this as follows. (1) The Galois group of `ℚ((t))` fixes t and acts on `μ_m` through the cyclotomic character, so ι is equivariant. The pairing of V gives `⟨ι(t),ι(ζ)⟩=ζ`, and `e_m(t,ζ)=ζ` because the full frame `(q^{1/m},ζ_m)` at infinity has pairing `ζ_m` ([§4.8](#48-tate-and-analytic-cusp-parameters)); both pairings are alternating and t, `ζ_m` generate `𝔼[m]`, so ι preserves pairings. Since `1/j(𝔼)` lies in `t^mℚ[[t]]` and `X(V)→ℙ¹_j` is finite, the morphism extends by the valuative criterion. After base change to `ℚ(ζ_m)` along the frame of (2), `(𝔼,ι)` becomes the Tate curve with the full frame `(t,ζ_m)` of pairing `ζ_m`, the formal cusp chart of `X(m,ζ_m)` at ∞ with parameter `q^{1/m}=t` ([§4.1](#41-formal-level-structures-at-cusps); [§5.8](#58-geometry-of-the-level-h-stacks) (c)), which identifies the completed local ring there with `ℚ(ζ_m)[[t]]`; the isomorphism descends along the faithfully flat `ℚ→ℚ(ζ_m)`. (2) [§4.8](#48-tate-and-analytic-cusp-parameters) identifies the frame `(τ/m,1/m)` of [§6.4](#64-the-analytic-comparison-for-a-symplectic-twist) with `(q^{1/m},ζ_m)` and the parameter `q^{1/m}` at the cusp ∞ of `Γ(m)`, of width m, with `exp(2πiτ/m)`. (3) The meromorphic functions on the compact Riemann surface are the rational functions of `X(V)_ℂ` (proper GAGA, `ComplexComparisonPartII` C1.9), and `Ô_{X(V),∞}=ℚ[[t]]` puts the expansions of `ℚ(X(V))` in `ℚ((t))`. Conversely, `X(V)` is geometrically integral ([§6.5](#65-geometric-irreducibility-of-the-twisted-curve)) and `j:X(V)→ℙ¹` is finite flat, so `ℂ(X(V)_ℂ)=ℚ(X(V))⊗_{ℚ(j)}ℂ(j)`. Write a function g as `Σc_ie_i` for a `ℚ(j)`-basis `(e_i)` of `ℚ(X(V))` and `c_i∈ℂ(j)`. Each `σ∈Aut(ℂ/ℚ)`, acting on coefficients, fixes the expansions of j and of the `e_i`; if the expansion of g is rational, `Σ(σ(c_i)−c_i)e_i` has expansion zero, hence is zero because expansion at a point of an integral curve is injective. So every `c_i` is fixed by `Aut(ℂ/ℚ)` and lies in `ℚ(j)`.
+
+**Checks.**
+
+- j has expansion `t^{−m}+744+196884t^m+⋯` with rational coefficients and lies in `ℚ(X(V))`; `ζ_m·j` has coefficients outside ℚ for `m≥3` and does not lie in `ℚ(X(V))`, since ℚ is algebraically closed in the function field of the geometrically integral `X(V)`.
+- Sending `ζ` to `(0,ζ^{−1})` instead gives `⟨ι(t),ι(ζ)⟩=ζ^{−1}≠e_m(t,ζ)` for primitive ζ and `m≥3`, so that map does not preserve pairings and gives no point of `Y(V)`.
+- The unrestricted full-level curve `X(m)_ℚ` maps onto `Spec ℚ(ζ_m)` ([§5.13](#513-the-fixed-pairing-compactified-curve)) and has no ℚ-rational point for `m≥3`; the ℚ-rational cusp lives on the twisted form `X(V)`.
+
+*Needs:* [§4.1](#41-formal-level-structures-at-cusps); [§4.8](#48-tate-and-analytic-cusp-parameters); [§5.8](#58-geometry-of-the-level-h-stacks); [§5.13](#513-the-fixed-pairing-compactified-curve); [§5.14](#514-compactified-twisted-curves-xρ); [§6.1](#61-compact-analyticalgebraic-modular-comparison); [§6.4](#64-the-analytic-comparison-for-a-symplectic-twist); [§6.5](#65-geometric-irreducibility-of-the-twisted-curve); `ComplexComparisonPartII` C1.9 (proper coherent GAGA).
 
 ### Examples
 
@@ -4484,13 +4544,40 @@ Establish this as follows. On the Shapiro free-group complex, augmentation is co
 
 ([Taylor–Wiles](https://virtualmath1.stanford.edu/~rltaylor/hecke.pdf), Proof of Proposition 1, author pp. 7–8; [Calegari–Geraghty](https://arxiv.org/pdf/1207.4224), Lemma 9.6, pp. 88–90.)
 
+### 17.11 Good-prime Hecke action on points of `X₀(N)` and the newform-quotient eigenrelation
+
+Let `N≥1`, let p be a prime with `p∤N`, and let K be a field of characteristic zero with algebraic closure `K̄`. Use the smooth proper curve `X₀(N)_K` with its rational cusp ∞ ([§6.3](#63-cusp-fields-and-pairing-components)) and the cyclic-level maps `π₁,π₂:X₀(Np)_K→X₀(N)_K` of [§9.1](#91-compactified-hecke-degeneracy-maps): writing a cyclic subgroup of order Np as `C+D` with `|C|=N` and `|D|=p`, they send `(A,C+D)` to `(A,C)` and to `(A/D,ψ_D(C))`, where `ψ_D:A→A/D` is the quotient isogeny. For `z∈Y₀(N)(K̄)` represented by `(A,C)` and each of the `p+1` subgroups `D⊂A[p]` of order p, put `z_D=(A/D,ψ_D(C))`; `ψ_D(C)` is cyclic of order N because `p∤N`. Prove:
+
+1. On divisors, `π₂*π₁^*[z]=Σ_D[z_D]`, the sum running over all `p+1` subgroups D, so that a point is counted once for each subgroup giving it; and `π₂*π₁^*[∞]=(p+1)[∞]`.
+2. For the lower operator `(T_p)_*=π₂*π₁^*` of [§13.2](#132-upper-and-lower-jacobian-hecke-operators) on `J₀(N)` and the Abel–Jacobi map `AJ_∞` of [§17.3](#173-cusp-normalised-abeljacobi-maps), `(T_p)_*AJ_∞(z)=Σ_D AJ_∞(z_D)` in `J₀(N)(K̄)` for every `z∈Y₀(N)(K̄)`.
+3. Let f be a normalized weight-two newform of primitive level N with trivial character, `q_f⁰:J₀(N)→A_f⁰` the quotient of [§16.5](#165-trivial-character-the-quotient-of-j₀n), `λ:A_f⁰→B` a homomorphism of abelian varieties over K, and `φ=λ∘q_f⁰∘AJ_∞:X₀(N)_K→B`. If `a_p(f)∈ℤ`, in particular if `K_f=ℚ`, then `Σ_Dφ(z_D)=[a_p(f)]φ(z)` in `B(K̄)` for every `z∈Y₀(N)(K̄)`.
+4. For `σ∈Gal(K̄/K)`, `σ(z_D)=(σz)_{σ(D)}`. Consequently, for a finite extension `L/K` inside `K̄`, a point `z∈Y₀(N)(L)` and `Tr_{L/K}P=Σ_τ τ(P)` over the K-embeddings `τ:L→K̄`, summing (3) over τ gives `Σ_τΣ_Dφ((τz)_D)=[a_p(f)]Tr_{L/K}φ(z)` in `B(K)`.
+
+The statements concern points in characteristic zero; a point of `X₀(N)` over a valuation ring of K is determined by its generic point, `X₀(N)` being proper.
+
+Establish this as follows. (1) By [§5.9](#59-local-structure-of-coarse-level-curves) (d), the ramification index of `X₀(N)_K→ℙ¹_j` at `(A,C)` is `[Aut(A)/{±1}:Aut(A,C)/{±1}]`, and likewise for `X₀(Np)_K`; in the tower `X₀(Np)_K→X₀(N)_K→ℙ¹_j` the ramification index of `π₁` at `w=(A,C+D)` is therefore `[Aut(A,C):Aut(A,C,D)]`. Two triples `(A,C,D)` and `(A,C,D′)` are isomorphic exactly when `D′=αD` for some `α∈Aut(A,C)` ([§3.9](#39-level-h-structures-away-from-the-level)), so this index is the number of subgroups `D′` giving w. Hence `π₁^*[z]=Σ_D[(A,C+D)]`, and `π₂*` sends each `[(A,C+D)]` to `[z_D]`. At the cusp, `π₁` has degree `[±K₀(N):±K₀(Np)]=p+1` ([§5.15](#515-level-maps-between-coarse-curves)), and every point of `X₀(Np)_{K̄}` over ∞ is represented on the split Tate cover by the Tate curve with its subgroup `μ_N` and an order-p subgroup D, namely `μ_p` or one of the p subgroups generated by `ζ_p^bq^{1/p}` ([§9.9](#99-full-and-cyclic-isogeny-correspondences)); the quotient by D carries `μ_N` onto the `μ_N` of the quotient Tate curve, which represents ∞, the q-adic place at which the target invariant is `j(q^N)` ([§8.2](#82-the-rational-function-field-of-x₀n)). So `π₂*π₁^*[∞]` is supported at ∞ and has degree `p+1`. (2) `AJ_∞(z)=[z−∞]`, and by `abelJacobi_hecke` of [§17.3](#173-cusp-normalised-abeljacobi-maps), `(T_p)_*[z−∞]=[π₂*π₁^*(z−∞)]=[Σ_Dz_D−(p+1)∞]=Σ_D[z_D−∞]`. (3) The eigenvalue map of [§16.5](#165-trivial-character-the-quotient-of-j₀n) sends `(T_p)_*` to `a_p(f)`; when `a_p(f)∈ℤ`, `(T_p)_*−[a_p(f)]` lies in `p_f⁰`, its image lies in `B_f⁰`, and `q_f⁰∘(T_p)_*=[a_p(f)]∘q_f⁰`. Apply λ and (2), all maps being base-changed from ℚ to K. (4) `π₁`, `π₂`, `AJ_∞`, `q_f⁰` and λ are defined over K, and σ carries the subgroup D of `A[p]` to the subgroup `σ(D)` of `(σA)[p]`.
+
+The public interface should expose:
+
+- `heckeOnPoints_divisor`: `π₂*π₁^*[z]=Σ_D[z_D]` and `π₂*π₁^*[∞]=(p+1)[∞]` for `p∤N`.
+- `heckeOnPoints_abelJacobi`: `(T_p)_*AJ_∞(z)=Σ_D AJ_∞(z_D)`.
+- `heckeOnPoints_newformQuotient`: `Σ_Dφ(z_D)=[a_p(f)]φ(z)` when `a_p(f)∈ℤ`.
+- `heckeOnPoints_trace`: the Galois-conjugate and trace form (4).
+
+**Checks.**
+
+- At `N=1`, `p=2` and `A:y²=x³−x` over `K̄` (`j=1728`), the automorphism `(x,y)↦(−x,iy)` fixes the subgroup generated by `(0,0)` and exchanges those generated by `(1,0)` and `(−1,0)`. The fibre of `π₁:X₀(2)→X₀(1)` over this point has two points, of ramification indices 1 and 2, and `π₁^*[z]` has degree 3; counting distinct points would give 2.
+- At `N=11`, `p=2`: the Hecke image ring of `J₀(11)` has rank one ([§13.3](#133-the-geometric-integral-hecke-algebra)), so `p_f⁰=0` and `q_f⁰` is an isomorphism, and `(T₂)_*=[−2]` (§17.2). Thus `Σ_DAJ_∞(z_D)=−2·AJ_∞(z)` for the three points `z_D`, in the group of `X₀(11)` with origin ∞, and `π₂*π₁^*[∞]=3[∞]` has `AJ_∞`-image zero.
+
+*Needs:* [§3.9](#39-level-h-structures-away-from-the-level); [§5.9](#59-local-structure-of-coarse-level-curves); [§5.15](#515-level-maps-between-coarse-curves); [§6.3](#63-cusp-fields-and-pairing-components); [§8.2](#82-the-rational-function-field-of-x₀n); [§9.1](#91-compactified-hecke-degeneracy-maps); [§9.9](#99-full-and-cyclic-isogeny-correspondences); [§13.1](#131-modular-jacobians-and-norms); [§13.2](#132-upper-and-lower-jacobian-hecke-operators); [§13.3](#133-the-geometric-integral-hecke-algebra); [§16.5](#165-trivial-character-the-quotient-of-j₀n); [§17.3](#173-cusp-normalised-abeljacobi-maps).
+
 ### Examples
 
 For a supersingular set with one element the degree-zero character lattice is zero; for two elements it is `ℤ` generated by `[s]−[t]`. Positive thicknesses change its monodromy index. For the swap involution on `O²` the minus vectors are `(a,−a)`; for `ξ=−id` the minus module is all of M, and for `ξ=id` it is zero when 2 is invertible. In characteristic 2 plus and minus cease to split. With Q empty the cover and augmentation are identity maps. For Q nonempty, rank agreement is checked only after the geometric augmentation and selected-root maps have been proved.
 
 ### Dependencies
 
-Use Layers 3 and 4, Layer 6, Layer 8, Layer 9, Layer 11, Layer 12, Layer 13, Layer 14, Layer 15. External contracts: AbelianSchemesAndArithmeticModuli, NeronModelsAndSemistableAbelianVarieties. The subsection prerequisites identify the precise objects and maps consumed.
+Use Layers 3 and 4, Layer 6, Layer 8, Layer 9, Layer 11, Layer 12, Layer 13, Layer 14, Layer 15. External contracts: AbelianSchemesAndArithmeticModuli, NeronModelsAndSemistableAbelianVarieties. The subsection prerequisites identify the precise objects and maps consumed. §17.11 also uses Layer 5 and Layer 16.
 
 ## Scope and ownership
 
@@ -4712,6 +4799,7 @@ subgroup K₁^pt(N) and identify both curve quotients in the specified ρ realiz
 - **Layer 9E**: The coarse j-line `Spec ℤ[j]` and its arbitrary ring-base versions (`coarseJLine_int`, coarseJLine), and `M([Γ₀(N)])⊗ℤ[1/N]≅Y_full(N)/B` for `N≥3`, with source/quotient-invariant maps.
 - **Layer 10**: Only prime `N≥5` diamond quotients `X_H` over `ℤ[1/N]`, constructed as normalizations of `ℙ¹_j` in `Y₁(N)/H`, with their cusp divisor, Tate level covers, integral closures, labels, widths, characteristic-2/3 ramification and stabilizers, and Shimura covering. Sections 5.18–5.19 prove identity-compatible agreement on this range; no composite or bad-level extension is inferred.
 - **Layer 6**: The integral level problems `[Γ(N)]`, `[Γ₁(N)]` and balanced `[Γ₁(N)]` over `ℤ`.
+- **§§2.1, 2.6**: The geometric N-torsion `(ℤ/N)²` over an algebraically closed field in which N is invertible, and the identities `α²−[tr α]α+[deg α]=0` and `(tr α)²≤4 deg α` for an endomorphism α; §5.22 applies them to automorphisms fixing a cyclic subgroup.
 
 ### TauCetiRoadmap ModularForms
 
@@ -4841,7 +4929,7 @@ Its description of the field of `Γ(N)`-modular functions over ℂ by Fricke fun
 
 ## Downstream consumers
 
-ShimuraVarieties uses Layers 1–10 for its `GL₂` comparison, and ShimuraCompactifications uses Layers 2–10 for dimension-one degeneration. GrossZagierAndArithmeticHeights uses the integral curves, local models and correspondences of Layers 2–13 and 17. KatoEulerSystems, HeegnerPointEulerSystems, EllipticRegulators and ModularSymbolsPadicLFunctions use the cusp, Hecke and cohomological interfaces of Layers 3–17. AutomorphicGaloisRepresentations and GL2AutomorphicRepresentationsAndTransfer use Layers 13–17; SerreWeightAndLevelOptimisation and AutomorphyLiftingBeyondTaylorWiles use Layers 11–17. AnabelianGeometryAndNonabelianChabauty NC.5 uses the level-13 split-Cartan model in Layer 11. CompletedCohomologyPartII, PadicFamilies, PadicHodgeTheory, PeriodsAndSpecialValues and WeightsInEtaleCohomology use the curve and coefficient carriers of Layers 3–6 and 14.
+ShimuraVarieties uses Layers 1–10 for its `GL₂` comparison, and ShimuraCompactifications uses Layers 2–10 for dimension-one degeneration. GrossZagierAndArithmeticHeights uses the integral curves, local models and correspondences of Layers 2–13 and 17. KatoEulerSystems, HeegnerPointEulerSystems, EllipticRegulators and ModularSymbolsPadicLFunctions use the cusp, Hecke and cohomological interfaces of Layers 3–17. AutomorphicGaloisRepresentations and GL2AutomorphicRepresentationsAndTransfer use Layers 13–17; SerreWeightAndLevelOptimisation and AutomorphyLiftingBeyondTaylorWiles use Layers 11–17. AnabelianGeometryAndNonabelianChabauty NC.5 uses the level-13 split-Cartan model in Layer 11. CompletedCohomologyPartII, PadicFamilies, PadicHodgeTheory, PeriodsAndSpecialValues and WeightsInEtaleCohomology use the curve and coefficient carriers of Layers 3–6 and 14. AnticyclotomicLocalUnits §5.8 uses §5.22, and its §§6.3–6.4 use §17.11. ModularFormsPartII §§5.1 and 5.4 use §8.8. PotentialAutomorphyDworkMotivesPartII §§9.11–9.12 use §6.8.
 
 The level-lowering and integral-intersection uses have the following scope. The coefficient characteristic is distinct from the geometric residue characteristic wherever an étale Tate module is used.
 

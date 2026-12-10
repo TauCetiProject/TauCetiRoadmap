@@ -18,7 +18,7 @@ Layer 0 computes the real and finite-adelic points of the Hilbert groups. Layer 
 
 ## How to read the build
 
-Layer 0 fixes the real and adelic Hilbert comparisons. Layer 1 isolates rational weight and the Mumford–Tate construction before genericity. Layer 2 proves uniqueness of the supplied complex structure and constructs its Hermitian-group adapter. Layer 3 first treats general variations, then passes from filtration parabolics to compact duals and integral flags. Within Layer 4, build §4.1, then §§4.3, 4.4, 4.5 and 4.2, in that order; then build §§4.6–4.9. Layer 5 fixes all conventions through Hilbert and Siegel examples and proves the local-to-adelic neatness result. Each dependency below refers to a native declaration, an exact supplier contract below, or a local target preceding it in this build order; the representability and arithmetic extensions are explicit local auxiliary targets.
+Layer 0 fixes the real and adelic Hilbert comparisons. Layer 1 isolates rational weight and the Mumford–Tate construction before genericity. Layer 2 proves uniqueness of the supplied complex structure and constructs its Hermitian-group adapter. Layer 3 first treats general variations, then passes from filtration parabolics to compact duals and integral flags. Within Layer 4, build §4.1, then §§4.3, 4.4, 4.5 and 4.2, in that order; then build §§4.6–4.9. Layer 5 fixes all conventions through Hilbert and Siegel examples and proves the local-to-adelic neatness result. Each dependency below refers to a native declaration, an exact supplier contract below, or a local target preceding it in this build order; the representability and arithmetic extensions are explicit local auxiliary targets. In Layer 4, §§4.10 and 4.11 follow §4.9.
 
 ## Conventions
 
@@ -686,13 +686,35 @@ If `X^w` meets `Cv` then it meets Xv, so `v≥w`. All excluded cells lie in its 
 
 *Needs:* §3.17; §3.16; §3.15.
 
+### 3.19 Bounded-norm Hodge classes and orbit Hodge loci
+
+Construct `integralClassSpace` and prove `boundedNormHodgeClasses` and `orbitHodgeLocus`. Let `S` be a smooth complex algebraic variety and `V` a polarized integral variation of weight `0` on `S^an` (§3.4), with lattice `V_ℤ`, parallel polarizing form `Q` and Hodge filtration `F`. Let `p:Ṽ→S^an` be the étalé space of the local system `V_ℤ`, a covering map whose points are the pairs `(s,u)` with `u∈V_{ℤ,s}`. A class `u∈V_{ℚ,s}=V_{ℤ,s}⊗ℚ` has type `(0,0)` when `u∈F⁰_s`; as `u` is real, this says `u∈H^{0,0}_s`, and then `Q(u,u)>0` unless `u=0`, by the positivity of §3.3 at `p=q=0`. For a real number `K` let `S^{(K)}⊂Ṽ` be the set of `(s,u)` with `u` of type `(0,0)` and `Q(u,u)≤K`.
+
+- `integralClassSpace`: `Ṽ` is the set of pairs `(s,u)` with `s∈S^an` and `u∈V_{ℤ,s}`, with the topology whose basic open sets are the graphs of the families `(u_t)_{t∈U}`, `u_t∈V_{ℤ,t}`, that parallel transport along paths in `U` carries to one another, for `U⊆S^an` open and simply connected. Its projection `p` is a covering map, and `Ṽ` has a unique structure of complex manifold for which `p` is a local biholomorphism. The function `(s,u)↦Q(u,u)` is locally constant on `Ṽ`, and the connected component of `Ṽ` through `(s,u)` is the set of pairs `(s′,u′)` with `u′` the parallel transport of `u` along a path from `s` to `s′`.
+- `boundedNormHodgeClasses`: `S^{(K)}` is a closed complex analytic subset of `Ṽ`, and there are a reduced complex algebraic variety `Z_K`, a finite morphism `π_K:Z_K→S` and an isomorphism over `S^an` between `Z_K^an` and `S^{(K)}` with its reduced structure. Thus the integral `(0,0)` classes of polarization norm at most `K` form a variety finite over `S`. This is the theorem of Cattani, Deligne and Kaplan; it is not derived in this section.
+- `orbitHodgeLocus`: for `s₀∈S^an` and `u₀∈V_{ℚ,s₀}=V_{ℤ,s₀}⊗ℚ`, let `Z(u₀)⊆S^an` be the set of points `s` such that the parallel transport of `u₀` along some path from `s₀` to `s` has type `(0,0)`. Then `Z(u₀)` is the set of complex points of a closed algebraic subset of `S`.
+
+`S` is a smooth complex algebraic variety, not necessarily connected; `V` is a polarized integral variation in the sense of §3.4 on the complex manifold `S^an`.
+
+Derive `orbitHodgeLocus` from `boundedNormHodgeClasses`. Choose an integer `m≥1` with `mu₀∈V_{ℤ,s₀}`; parallel transport and the type `(0,0)` condition are `ℚ`-linear, so `Z(u₀)=Z(mu₀)`. If `u₀=0`, `Z(u₀)` is the connected component of `S^an` through `s₀`, which is the analytification of a connected component of `S` (ComplexComparisonPartII §C4.5). Otherwise put `K=Q(mu₀,mu₀)`, the norm of every transport of `mu₀` because `Q` is parallel. If `K≤0`, `Z(u₀)` is empty by the positivity above. If `K>0`, the transports of `mu₀` are the points of the connected component `O` of `Ṽ` through `(s₀,mu₀)`, which is open and closed in `Ṽ`; so `O∩S^{(K)}` is open and closed in `S^{(K)}`, hence, by ComplexComparisonPartII §C4.5 applied to `Z_K`, the analytification of a union `Z′` of some of the finitely many connected components of `Z_K`. Then `Z(u₀)=p(O∩S^{(K)})` is the set of complex points of `π_K(Z′)`, which is closed because a finite morphism is closed.
+
+**Checks.**
+
+- For the constant variation `ℤ` of type `(0,0)` on `S=𝔸¹`, with `F⁰=ℂ`, `F¹=0` and `Q(x,y)=xy`, `S^{(4)}` consists of the five sections `u∈{−2,−1,0,1,2}`; `S^{(K)}` is empty for `K<0` and is the zero section for `0≤K<1`; and `Z(u₀)=S^an` for every `u₀∈ℚ`.
+- The denominator must be cleared before choosing `K`: in the same example `u₀=1/2` has `Q(u₀,u₀)=1/4`, and `S^{(1/4)}` is only the zero section, whereas `m=2` gives `K=1` and the section `u=1`.
+- The bound on the norm is needed: in the same example the union of all `S^{(K)}` has infinitely many components over `S`, so it is not finite over `S`.
+
+(Eduardo Cattani; Pierre Deligne; Aroldo Kaplan, [On the locus of Hodge classes](https://arxiv.org/abs/alg-geom/9402009v1), Theorem 1.1 and Corollary 1.3, p.2 (arXiv v1).)
+
+*Needs:* §3.3; §3.4; HodgeStructures, L1 (polarization and semisimplicity); ComplexComparisonPartII §C−1.1; ComplexComparisonPartII §C4.5.
+
 ### Examples
 
 For `GL₂` the compact dual is `ℙ¹`, with a point and an affine line as its Bruhat cells. For the Picard signature `(2,1)` it is `Gr(2,3)≅ℙ²`; its three cells have dimensions `0,1,2`. These examples distinguish left/right and ordinary/opposite closure conventions.
 
 ### Dependencies
 
-StableReduction Layer 2; ComplexComparisonPartII §C−1.1; ArithmeticLocallySymmetricSpaces §ALS.4.5; ShimuraVarieties §§P.1–P.5; `TauCeti.Hodge.HodgeStructureOn.IsMorphism.isSubstructure_ker`; `TauCeti.Hodge.HodgeStructureOn.IsMorphism.isSubstructure_range`; `TauCeti.Hodge.HodgeStructureOn.IsSubstructure`; `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure`; `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.isMorphism_subtype`; `TauCeti.Hodge.IsPolarization`; `TauCeti.Hodge.RationalHodgeSubstructure.isCompl_orthogonal`; `TauCeti.Hodge.RationalHodgeSubstructure.orthogonal`; `TauCeti.LocalCoefficientSystem`; HodgeStructures, L0 (pure Hodge structures); HodgeStructures, L1 (polarization and semisimplicity); ReductiveGroups, Layer 1 (representations and comodules); ReductiveGroups, Layer 7 (structure theory); ReductiveGroups, Layer 9 (pinned Chevalley–Demazure group schemes); RepresentationTheory/LieGroups, Layer 8 (Borel–Weil, flag manifolds and Bruhat).
+StableReduction Layer 2; ComplexComparisonPartII §C−1.1; ArithmeticLocallySymmetricSpaces §ALS.4.5; ShimuraVarieties §§P.1–P.5; `TauCeti.Hodge.HodgeStructureOn.IsMorphism.isSubstructure_ker`; `TauCeti.Hodge.HodgeStructureOn.IsMorphism.isSubstructure_range`; `TauCeti.Hodge.HodgeStructureOn.IsSubstructure`; `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.hodgeStructure`; `TauCeti.Hodge.HodgeStructureOn.IsSubstructure.isMorphism_subtype`; `TauCeti.Hodge.IsPolarization`; `TauCeti.Hodge.RationalHodgeSubstructure.isCompl_orthogonal`; `TauCeti.Hodge.RationalHodgeSubstructure.orthogonal`; `TauCeti.LocalCoefficientSystem`; HodgeStructures, L0 (pure Hodge structures); HodgeStructures, L1 (polarization and semisimplicity); ReductiveGroups, Layer 1 (representations and comodules); ReductiveGroups, Layer 7 (structure theory); ReductiveGroups, Layer 9 (pinned Chevalley–Demazure group schemes); RepresentationTheory/LieGroups, Layer 8 (Borel–Weil, flag manifolds and Bruhat). Section 3.19 also uses ComplexComparisonPartII §C4.5.
 
 ## Layer 4: types, additional axioms and distinguished data
 
@@ -979,6 +1001,62 @@ Subtori and their real and rational splitting are ReductiveGroups layer 4's; ima
 (Tom Lovering, [Integral canonical models for automorphic vector bundles of abelian type](https://arxiv.org/pdf/1605.02717v3), Lemma 4.6.2, p.38 (arXiv v3).)
 
 *Needs:* §4.8; §4.2; §4.3; §3.7; ReductiveGroups, Layer 4 (Jordan decomposition, diagonalizable groups and tori).
+
+### 4.10 Multiplier sequences of Hodge-type data
+
+Prove `hodgeTypeMultiplierSequences`. For a connected reductive `ℚ`-group `H` with centre `Z_H`, let `Z_{H,0}` be the largest subtorus of `Z_H` that is anisotropic over `ℝ`, equivalently whose group of real points is compact; it exists because the product of two such subtori is again one. Put `H^κ=H^der·Z_{H,0}`, a connected normal subgroup, and `Z_H^κ=Z_{H^der}·Z_{H,0}`, a central subgroup, `Z_{H^der}` being the finite centre of the derived group. (Kisin, Pappas and Zhou write `G^c` and `Z^c_G` for these groups; they are unrelated to the quotients `H^c` of §4.9.) Let `(G,X)` be of Hodge type (ShimuraVarieties §P.1), with a Hodge embedding `ρ:G→GSp(V,ψ)`, `V≠0`, and multiplier `c=ν∘ρ:G→G_m`. No simplicity hypothesis on `G^ad` is made. Then:
+
+- (a) `Z_G°=w_X(G_m)·Z_{G,0}` with `w_X(G_m)∩Z_{G,0}` finite, and `G=G^κ·w_X(G_m)`;
+- (b) `1→G^κ→G→G_m→1`, with second map `c`, is exact;
+- (c) `Z_G∩G^κ=Z_G^κ`, and `1→Z_G^κ→Z_G→G_m→1`, with second map the restriction of `c`, is exact;
+- (d) for an integer `r≥1` and data `(G_i,X_i)`, `1≤i≤r`, of Hodge type with Hodge embeddings `ρ_i:G_i→GSp(V_i,ψ_i)` and multipliers `c_i`, the common-multiplier subgroup `G={(g_i)∈∏G_i : c_1(g_1)=⋯=c_r(g_r)}` is connected reductive with `G^der=∏G_i^der`. Choose `h_i∈X_i`, replacing `ψ_i` by `−ψ_i` where needed, which changes neither `GSp(V_i,ψ_i)` nor `c_i`, so that every symmetric form `ψ_i(x,h_i(i)y)` is positive definite. Then the `G(ℝ)`-class `X` of `(h_i)_i` makes `(G,X)` a datum of Hodge type through `⊕ρ_i:G→GSp(⊕V_i,⊕ψ_i)`, whose multiplier is the common value of the `c_i`; and `Z_G^κ=∏Z_{G_i}^κ`, so that `1→∏Z_{G_i}^κ→Z_G→G_m→1` is exact.
+
+`(G,X)` and the `(G_i,X_i)` are pure data of Hodge type in the sense of ShimuraVarieties §P.1; `w_X` is the weight of §4.3, and tori, their real and rational forms and their cocharacter groups are those of ReductiveGroups Layer 4.
+
+(a) A datum of Hodge type satisfies `SV2*` and has rational weight (§4.2); here `w_X` acts on `V` by `t↦t⁻¹`, and the torus `T=Z_G°` has `T/w_X(G_m)` anisotropic over `ℝ` because `Z(ℝ)/w_X(ℝ^×)` is compact (§4.2). Let `Γ` be the Galois group of a finite Galois splitting field of `T`, `σ_∞∈Γ` a complex conjugation and `N=X_*(T)⊗ℚ`. Then `w_X` is a nonzero `Γ`-fixed vector of `N`, and `σ_∞` acts by `−1` on `N/ℚw_X`. By Maschke's theorem `ℚw_X` has a `Γ`-stable complement `N′`, on which `σ_∞` acts by `−1`; the subtorus with rational cocharacters `N′` is anisotropic over `ℝ`, and with `w_X(G_m)` it generates `T` with finite intersection. The cocharacters of an `ℝ`-anisotropic subtorus lie in the `(−1)`-eigenspace of `σ_∞`, which meets `ℚw_X` only in `0`, so such a subtorus has dimension at most `dim N′`; hence `Z_{G,0}` is that subtorus. As `G=G^der·Z_G°`, this proves (a).
+
+(b) `c` kills `G^der`, and it kills `Z_{G,0}` because a character defined over `ℚ` of an `ℝ`-anisotropic torus is fixed by `Γ` and negated by `σ_∞`, hence trivial; so `G^κ⊆ker c`. Since `c(w_X(t))=t^{−2}`, `c` is surjective, and by (a) `ker c=G^κ·w_X(μ₂)`. Finally `w_X(−1)∈G^κ`: the quotient `G/G^κ` is a quotient of `w_X(G_m)`, a torus split over `ℚ`, and the composite of `h∈X` with `G→G/G^κ` is trivial on the norm-one circle `S¹⊂S`, which has no nontrivial character over `ℝ`; so `h(i)∈G^κ(ℝ)`, and `w_X(−1)=h(−1)=h(i)²` lies in `G^κ(ℝ)∩G(ℚ)=G^κ(ℚ)`.
+
+(c) `Z_{G^der}` is central in `G=G^der·Z_G°`, so `Z_G^κ⊆Z_G∩G^κ`. Conversely a point of `Z_G∩G^κ` over `ℚ̄` is `dz` with `d∈G^der` and `z∈Z_{G,0}`; then `d` is central in `G`, so `d∈Z_{G^der}`. As `w_X(G_m)⊆Z_G`, (b) makes the restriction of `c` to `Z_G` surjective with kernel `Z_G∩G^κ`.
+
+(d) The common multiplier `G→G_m` is surjective, through the diagonal weight `(w_{X_i}(t))_i` of common multiplier `t^{−2}`, with kernel `∏G_i^κ` by (b), which is connected; so `G` is connected. It contains `∏G_i^der` with commutative quotient, so `G^der=∏G_i^der`. Each projection `G→G_i` is surjective, its image containing `G_i^κ` and `w_{X_i}(G_m)`; so the unipotent radical of `G` maps trivially to every `G_i` and `G` is reductive. The `h_i` have the common multiplier `z↦zz̄`, the Hodge types of each `V_i` being `(−1,0)` and `(0,−1)`, so `(h_i)_i` lies in `G_ℝ`; it lies in the Siegel domain of `(⊕V_i,⊕ψ_i)`, and `G^ad=∏G_i^ad` gives `SV1–SV3`. The centre is `Z_G=G∩∏Z_{G_i}`, the projections being surjective. It contains the `ℝ`-anisotropic torus `∏Z_{G_i,0}`, of codimension one in `Z_G°` by (a) for each factor, while (a) for `(G,X)` bounds `Z_{G,0}` by that dimension; so `Z_{G,0}=∏Z_{G_i,0}`, `Z_G^κ=∏Z_{G_i}^κ`, and (c) for `(G,X)` is the stated sequence.
+
+- `hodgeTypeCompactCentre`: (a), the decomposition of `Z_G°` and of `G`.
+- `hodgeTypeMultiplierExact`: the exact sequences (b) and (c).
+- `commonMultiplierHodgeType`: (d), the common-multiplier datum, its Hodge embedding and its centre.
+
+**Checks.**
+
+- For the Siegel datum `GSp_{2g}`, `Z_G=w_X(G_m)` is the group of scalars, `Z_{G,0}=1`, `G^κ=Sp_{2g}` and `Z_G^κ=μ₂`; the sequences are `1→Sp_{2g}→GSp_{2g}→G_m→1` and `1→μ₂→G_m→G_m→1`, the last map `t↦t²`. Here `Z_G^κ` is not a torus.
+- For an imaginary quadratic field `K` acting on `V=K` with the torus datum of an elliptic curve with complex multiplication by `K`, `G=Res_{K/ℚ}G_m`, `G^der=1`, `G^κ=Z_G^κ=Z_{G,0}` is the norm-one torus and `c` is the norm `N_{K/ℚ}`.
+- For two copies of the genus-one Siegel datum `(GL₂,ℍ^±)`, with `GSp₂=GL₂` and multiplier `det`, the common-multiplier group is `{(g₁,g₂) : det g₁=det g₂}`. Its centre `{(a,b) scalars : a²=b²}` has two connected components, `Z_G^κ=μ₂×μ₂`, and `(a,b)↦a²` gives `1→μ₂×μ₂→Z_G→G_m→1`.
+- In the Siegel case `w_X(−1)=−1` lies in `Sp_{2g}`; without `w_X(−1)∈G^κ` the kernel of `c` would be `G^κ⊔w_X(−1)G^κ`, and (b) would fail.
+
+(Mark Kisin; Georgios Pappas; Rong Zhou, [Integral models of Shimura varieties with parahoric level structure, II](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6C2640CC5856BDF975AF97EE30CA7906/S2050508626100316a.pdf/div-class-title-integral-models-of-shimura-varieties-with-parahoric-level-structure-ii-div.pdf), Lemma 7.2.5, p.78, stated there for `G^ad` `ℚ`-simple; Mark Kisin; Rong Zhou, [Independence of ℓ for Frobenius conjugacy classes attached to abelian varieties](https://arxiv.org/pdf/2103.09945v2), proof of Lemma 4.3.8(1), p.40, applying it without simplicity.)
+
+*Needs:* §1.1; §4.2; §4.3; ShimuraVarieties §§P.1–P.5; ReductiveGroups, Layer 4 (Jordan decomposition, diagonalizable groups and tori); ReductiveGroups, Layer 6 (reductive and semisimple groups).
+
+### 4.11 Matched fibre products of Hodge-type data
+
+Prove `matchedFibreProductCentre`. Let `(G,X)` and `(G₂,X₂)` be of Hodge type with Hodge embeddings and multipliers `c` and `c₂`, in the notation `Z_{H,0}`, `H^κ`, `Z_H^κ` of §4.10. Let `α:G^der→G₂^der` be a central isogeny inducing an isomorphism of adjoint data `(G^ad,X^ad)≅(G₂^ad,X₂^ad)`, through which `G₂^ad` is identified with `G^ad`. Let `G₃` be the identity component of the fibre product `G×_{G^ad×G_m}G₂` of `(ad,c)` and `(ad₂,c₂)`. Then:
+
+- (a) `G₃` is connected reductive and both projections `G₃→G` and `G₃→G₂` are surjective; `G₃^der={(d,α(d)) : d∈G^der}`, so the first projection restricts to an isomorphism `G₃^der≅G^der`, and `Z_{G₃^der}={(z,α(z)) : z∈Z_{G^der}}`, the diagonal image of `Z_{G^der}`; and `Z_{G₃,0}=Z_{G,0}×Z_{G₂,0}`.
+- (b) If `Z_G^κ` and `Z_{G₂}^κ` are tori, then `Z_{G₃}^κ=Z_G^κ×Z_{G₂}^κ` inside `G×G₂`, and `1→Z_{G₂}^κ→Z_{G₃}^κ/Z_{G₃^der}→Z_G^κ/Z_{G^der}→1`, with first map `z₂↦(1,z₂)` and second map induced by the first projection, is exact.
+
+`(G,X)` and `(G₂,X₂)` are pure data of Hodge type in the sense of ShimuraVarieties §P.1, with the adjoint data of §P.1.
+
+(a) The multipliers are trivial on derived groups, so the points of the fibre product with both coordinates in the derived groups are the `(d,α(d)ζ)` with `ζ∈Z_{G₂^der}`. The identity component of this subgroup is the graph of `α`, a connected semisimple group isomorphic to `G^der`; it lies in `G₃` and equals its own derived group, while `G₃^der` is a connected subgroup of it. So `G₃^der` is the graph of `α`, and its centre is the diagonal image of `Z_{G^der}`. `G₃` also contains the connected central subgroup `Z_{G,0}×Z_{G₂,0}`, killed by both multipliers, and the weights `(w_X(t),w_{X₂}(t))`, of common multiplier `t^{−2}`; by §4.10(a) the projections are surjective, so the unipotent radical of `G₃` maps trivially to `G` and `G₂`, and `G₃` is reductive. Its centre is `G₃∩(Z_G×Z_{G₂})`, whose Lie algebra is the kernel of `(z,z₂)↦dc(z)−dc₂(z₂)` on `Lie Z_G⊕Lie Z_{G₂}`, of codimension one; by §4.10(a), `dim Z_{G₃}°=dim Z_{G,0}+dim Z_{G₂,0}+1`. The `ℝ`-anisotropic torus `Z_{G,0}×Z_{G₂,0}` lies in `Z_{G₃}°`, and, as in §4.10(a), an `ℝ`-anisotropic subtorus of `Z_{G₃}°` has dimension at most `dim Z_{G₃}°−1`, its cocharacters meeting the rational cocharacter `(w_X,w_{X₂})` only in `0`; so `Z_{G₃,0}=Z_{G,0}×Z_{G₂,0}`.
+
+(b) The group `Z_G^κ=Z_{G^der}·Z_{G,0}` has component group `Z_{G^der}/(Z_{G^der}∩Z_{G,0})`, so it is a torus exactly when `Z_{G^der}⊆Z_{G,0}`, and then `Z_G^κ=Z_{G,0}`; likewise for `G₂`. As `α` maps `Z_{G^der}` into `Z_{G₂^der}`, `Z_{G₃^der}` lies in `Z_{G,0}×Z_{G₂,0}`, and (a) gives `Z_{G₃}^κ=Z_{G,0}×Z_{G₂,0}`. The first projection maps `Z_{G₃}^κ/Z_{G₃^der}` onto `Z_G^κ/Z_{G^der}`. A class in the kernel is represented by `(z,z₂)` with `z∈Z_{G^der}`, which is congruent modulo `(z,α(z))` to `(1,α(z)⁻¹z₂)`; and `(1,z₂)` lies in the diagonal image of `Z_{G^der}` only for `z₂=1`. This is exactness.
+
+**Checks.**
+
+- For `G=G₂=GL₂` and `α` the identity, the fibre product is `{(g,±g)}`, with two components, and `G₃` is the diagonal `GL₂`. Then `Z_{G₃}^κ` is the diagonal `μ₂`, of order 2, while `Z_G^κ×Z_{G₂}^κ=μ₂×μ₂` has order 4: the torus hypothesis of (b) cannot be dropped. Part (a) still holds: the first projection maps the diagonal `SL₂` isomorphically onto `SL₂`.
+- For an imaginary quadratic `K` and `G=G₂=Res_{K/ℚ}G_m` with the datum of the second check of §4.10, `α` is trivial, `G₃={(a,b) : N_{K/ℚ}(a)=N_{K/ℚ}(b)}`, `Z_{G₃}^κ` is the product of the two norm-one tori, and the sequence of (b) is `1→K¹→K¹×K¹→K¹→1`, `K¹` being the norm-one torus.
+
+(Mark Kisin; Rong Zhou, [Independence of ℓ for Frobenius conjugacy classes attached to abelian varieties](https://arxiv.org/pdf/2103.09945v2), Lemma 4.3.8 and its proof, pp.40–41 (arXiv v2).)
+
+*Needs:* §4.10; ShimuraVarieties §§P.1–P.5; ReductiveGroups, Layer 4 (Jordan decomposition, diagonalizable groups and tori); ReductiveGroups, Layer 6 (reductive and semisimple groups).
 
 ### Examples
 
@@ -1450,7 +1528,7 @@ AutomorphicFormsOnReductiveGroups §§6.1, 6.3, 6.7; AdelicAlgebraicGroups §§1
 
 ## Downstream consumers
 
-AutomorphicBundles uses rational weight summands, the intrinsic filtration parabolic, the compact-dual map and tangent transversality. HigherHidaAndColemanTheory uses the left-coset comparison, integral ordinary/opposite cells and the explicit `C₂` coordinate dictionaries. Its Hermitian interface, root/chamber data and general Siegel Kostant indices come from AutomorphicFormsOnReductiveGroups §§6.1, 6.3 and 6.7; Kostant’s Lie-cohomology theorem comes from ArithmeticLocallySymmetricSpaces §ALS.4.5. The geometric adapter `PureDatum.toHermitianGroupDatum` realizes the supplied interface, and §§5.9–5.17 identify its objects with the CG torus, centralizer, compact Cartan and Cayley basis. AutomorphicBundles also uses the general variations of §§3.1–3.6, their filtered flat bundles, real-analytic Hodge projections, kernels and polarized orthogonal splittings, for its Betti coefficient local systems. HilbertModularVarietiesAndShimuraCurves uses the full/star domain comparison and product reflex fields; its PEL trace pairing comes directly from PELModuli. PerfectoidShimuraVarieties uses preabelian type and the distinguished `B₁→B` diagram with its common adjoint datum, compact dual and Levi fibre products. ShimuraCompactifications uses the integral polarized variation interface. CM reflex comparisons and canonical models use ShimuraVarieties directly.
+AutomorphicBundles uses rational weight summands, the intrinsic filtration parabolic, the compact-dual map and tangent transversality. HigherHidaAndColemanTheory uses the left-coset comparison, integral ordinary/opposite cells and the explicit `C₂` coordinate dictionaries. Its Hermitian interface, root/chamber data and general Siegel Kostant indices come from AutomorphicFormsOnReductiveGroups §§6.1, 6.3 and 6.7; Kostant’s Lie-cohomology theorem comes from ArithmeticLocallySymmetricSpaces §ALS.4.5. The geometric adapter `PureDatum.toHermitianGroupDatum` realizes the supplied interface, and §§5.9–5.17 identify its objects with the CG torus, centralizer, compact Cartan and Cayley basis. AutomorphicBundles also uses the general variations of §§3.1–3.6, their filtered flat bundles, real-analytic Hodge projections, kernels and polarized orthogonal splittings, for its Betti coefficient local systems. HilbertModularVarietiesAndShimuraCurves uses the full/star domain comparison and product reflex fields; its PEL trace pairing comes directly from PELModuli. PerfectoidShimuraVarieties uses preabelian type and the distinguished `B₁→B` diagram with its common adjoint datum, compact dual and Levi fibre products. ShimuraCompactifications uses the integral polarized variation interface. CM reflex comparisons and canonical models use ShimuraVarieties directly. ShimuraVarietiesPartII uses the multiplier sequences of §4.10 in its §§2.3–2.5, 5.2 and 5.3 and the matched fibre products of §4.11 in its §§5.2, 5.3 and 5.6. SheafConvolutionOnAbelianVarieties §9.3 uses the bounded-norm Hodge classes and orbit Hodge loci of §3.19.
 
 ## Scope and ownership
 
@@ -1524,6 +1602,7 @@ The library baseline is Mathlib `6b7abb3c7686292736be2955bd3eb9ebf63b456a` and T
 - LocalFieldsRamification Layer 0: Finite extensions of `ℚ_ℓ`, ramification index, and extension of the normalized valuation to an algebraic closure. This is combined with the cyclotomic distance theorem from AdelicAlgebraicGroups, not replaced by an assumed torsion-freeness predicate.
 - ComplexComparisonPartII §C−1.1: `complexSchemeAnalytification`, with its smooth-chart, separated-implies-Hausdorff, open-restriction and fibre-product comparisons: scheme analytification with complex manifold charts for smooth schemes, Hausdorffness for separated schemes, and natural open and fibre-product identifications. Section 3.8 applies these to the projective parabolic quotient.
 - HodgeStructures, L0–L1: pure real, rational and integral Hodge structures, opposed filtrations, tensor/dual/Tate operations, polarization and semisimplicity. Fibrewise substructures and orthogonal complements use the native declarations above.
+- ComplexComparisonPartII §C4.5: connected components of a complex scheme locally of finite type correspond to those of its analytification. Section 3.19 applies this to the variety of bounded-norm Hodge classes and to the base.
 
 ## References
 
@@ -1546,4 +1625,7 @@ The library baseline is Mathlib `6b7abb3c7686292736be2955bd3eb9ebf63b456a` and T
 - J. S. Milne and K.-y. Shih, [Conjugates of Shimura varieties](https://www.jmilne.org/math/articles/1982d.pdf), in Hodge Cycles, Motives, and Shimura Varieties, LNM 900 (1982), Proposition 3.1, Lemma 3.2 and Remark 3.3(a), pp.297–299.
 
 - J. C. Jantzen, *Representations of Algebraic Groups*, second edition, AMS, 2003, Part II §§13.1–13.8, pp.353–362; Propositions 14.15–14.16 and the partial-flag remark, pp.376–378. [Publisher record](https://doi.org/10.1090/surv/107).
+- CDK: Eduardo Cattani, Pierre Deligne and Aroldo Kaplan, [On the locus of Hodge classes](https://arxiv.org/abs/alg-geom/9402009v1), arXiv v1 (1994), Theorem 1.1 and Corollary 1.3, p.2.
+- KZ: Mark Kisin; Rong Zhou. Independence of ℓ for Frobenius conjugacy classes attached to abelian varieties. arXiv:2103.09945v2; printed preprint pagination, 63 pages; not collated with Annals 202 (2025). [Legal text](https://arxiv.org/pdf/2103.09945v2).
+- KPZ: Mark Kisin; Georgios Pappas; Rong Zhou. Integral models of Shimura varieties with parahoric level structure, II. Published Forum Math. Pi 14 (2026), e14; 89-page publisher PDF. [Legal text](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6C2640CC5856BDF975AF97EE30CA7906/S2050508626100316a.pdf/div-class-title-integral-models-of-shimura-varieties-with-parahoric-level-structure-ii-div.pdf).
 
