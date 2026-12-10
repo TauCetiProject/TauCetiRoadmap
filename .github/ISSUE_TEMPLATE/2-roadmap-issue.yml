@@ -119,6 +119,7 @@ body:
         - BianchiModularForms
         - BienaymeGaltonWatsonTrees
         - BilinearComplexityAndBorderRank
+        - BinomialToBlackScholes
         - BochnerSpaces
         - BooleanFunctionAnalysis
         - BordismFormalGroups
@@ -324,6 +325,7 @@ body:
         - ExpanderCodes
         - ExpanderConstructions
         - ExpanderGraphs
+        - ExpanderGraphsPartII
         - ExplicitCharacterSumsAndSieves
         - ExplicitMultiplicativeFunctions
         - ExplicitNumberFields
@@ -765,6 +767,7 @@ body:
         - PolynomialRemainderSequencesAndResultants
         - PolynomialsOverFiniteFields
         - PopulationDynamics
+        - PortfolioTheory
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
         - PositiveScalarCurvature
@@ -974,6 +977,7 @@ body:
         - StableReduction
         - StableReductionPartII
         - StableRegularity
+        - StableSupremumLadder
         - StackPointsAndResidualGerbes
         - StandardDistributions
         - StatisticalLearningTheory
