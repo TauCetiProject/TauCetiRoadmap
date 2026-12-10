@@ -183,4 +183,23 @@ theorem recession_ray_unbounded (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
     (∀ s : ℚ, 0 ≤ s → Feasible A b E f (x0 + s • dir)) ∧
       ∀ M : ℚ, ∃ s : ℚ, 0 ≤ s ∧ M < (x0 + s • dir) t := by sorry
 
+/-- Actual target objects are exactly translates of independently verified representative
+lifts. The dependent lift avoids requiring an arbitrary object when R or X is empty.
+No injectivity outside Target, key surjectivity, or finite G hypothesis is imposed. -/
+theorem target_iff_orbit_of_verified_lift {X G : Type*}
+    [Group G] [MulAction G X] [MulAction G (ι → ℤ)]
+    (Target : X → Prop) (key : X → ι → ℤ) (C R : Finset (ι → ℤ))
+    (lift : (r : ι → ℤ) → r ∈ R → X)
+    (hNoLoss : ∀ x, Target x → key x ∈ C)
+    (hCover : ∀ c ∈ C, ∃ (r : ι → ℤ) (hr : r ∈ R) (g : G), g • r = c)
+    (hStable : ∀ (g : G) x, Target x → Target (g • x))
+    (hEquivariant : ∀ (g : G) x, Target x → key (g • x) = g • key x)
+    (hInjective : ∀ x y, Target x → Target y → key x = key y → x = y)
+    (hLiftTarget : ∀ (r : ι → ℤ) (hr : r ∈ R), Target (lift r hr))
+    (hLiftKey : ∀ (r : ι → ℤ) (hr : r ∈ R), key (lift r hr) = r)
+    (x : X) :
+    Target x ↔ ∃ (r : ι → ℤ) (hr : r ∈ R) (g : G), x = g • lift r hr := by
+  sorry
+
+
 end TauCetiRoadmap.FiniteLinearConstraintCertificates

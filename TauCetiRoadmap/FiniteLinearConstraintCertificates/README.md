@@ -540,7 +540,51 @@ quotient. A row missing the outward error term may exclude an actual endpoint.
 
 *Needs:* §§2.2–2.3, 3.4, 4.4–4.5 and the explicit examples below.
 
-### 4.8 Direct dependencies
+### 4.8 Actual finite-list equivalence
+
+The preceding candidate-superset theorem has a one-way conclusion. For the
+bidirectional theorem, C is the retained set after all independently sound
+exclusions; it is not automatically the raw outward-polyhedron filter. Any
+unrealizable key still in C prevents the complete lift/cover providers below
+from holding and keeps this assembly obligation open. To obtain
+an exact classification of actual objects, independently supply a genuine
+G-action on X and on the integer keys, a predicate Target on X, finite key
+sets C and R, and dependent actual lifts `lift(r,hr)` for every `hr:r∈R`.
+The lift is not an arbitrary value at unrealizable keys.
+
+Require: every target key lies in C; every c∈C equals g•r for some r∈R;
+Target is stable under the actual action; the key is equivariant on Target;
+and the key is injective on Target. For each representative, separately prove
+`Target(lift(r,hr))` and `key(lift(r,hr))=r`. Then the acceptance target is
+
+`Target(x) ↔ ∃ r, ∃ hr:r∈R, ∃ g:G, x=g•lift(r,hr)`.
+
+For the forward implication choose a covered key, transport its actual lift,
+and apply restricted key injectivity. For the reverse implication use the
+actual lift's Target witness and actual-action stability. This conditional
+composition does not prove any of its providers. It assumes neither the
+final equivalence nor key surjectivity onto every integer vector.
+
+The group need not be finite for this equivalence. Empty R and empty X are
+allowed by the dependent lift. R⊆C follows from the lift-key and no-loss
+witnesses; it is not an extra forward-cover premise. Distinct representatives
+can describe the same orbit unless pairwise orbit inequivalence is proved.
+To identify an orbit quotient with the intended equivalence of actual objects,
+prove that equivalence is exactly existence of an actual g-translate.
+
+A symmetry of the outer polyhedron or of coefficient keys alone is not an
+action on actual objects. Analytic reconstruction, full transformation laws,
+normalization, all-index admissibility, multiplicity and actual-lift existence
+remain independent downstream provider obligations. A fixed representation
+also remains a relative classification unless a separate input-coverage
+and exact input-transport theorem covers the stated larger allowed class.
+
+*Needs:* §§4.4–4.6 for no-loss/key cover when their hypotheses are established;
+native group-action laws and independent actual-object providers. No reverse
+analytic dependency is introduced. `target_iff_orbit_of_verified_lift` in
+Suggested.lean states the exact conditional theorem with a `sorry` proof.
+
+### 4.9 Direct dependencies
 
 The actual-relative outer-row theorem in §3.4 part 1 feeds §4.2. Native rational
 witness soundness in §1.2 feeds §4.3. §§2.2 and 2.3 feed exact filter equality
