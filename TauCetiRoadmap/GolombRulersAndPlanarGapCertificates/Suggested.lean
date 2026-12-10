@@ -585,7 +585,7 @@ theorem gap_division_of_invariant_not_planar {v p : ℕ} [NeZero v] {D : Finset 
 
 /-! ### 3.2 Prime-root chains and signed integer scores -/
 
-/-- Remove every factor `p` from `g`; for `g=0` this has the conventional value zero. -/
+/-- Remove every factor `p` from `g`, for a prime `p`; `0` at `g = 0`. -/
 def primeRoot (p g : ℕ) : ℕ := g / p ^ g.factorization p
 
 /-- Roots indexing chains below a cap. -/
@@ -642,12 +642,12 @@ def binaryRoot : ℝ := quadraticRoot binaryC2 (11 / 27)
 def jointSixRoot : ℝ := quadraticRoot jointSixC (11 / 27)
 
 /-- Target 3.2.1: every nonzero integer has a unique `p`-free root and exponent. -/
-theorem eq_primeRoot_mul_pow_factorization {p g : ℕ} (hp : 1 < p) (hg : 0 < g) :
+theorem eq_primeRoot_mul_pow_factorization {p g : ℕ} (hp : p.Prime) (hg : 0 < g) :
     g = primeRoot p g * p ^ g.factorization p ∧ ¬ p ∣ primeRoot p g := by
   sorry
 
 /-- Target 3.2.2: a chain-closed capped inventory is exactly a union of root prefixes. -/
-theorem primeChainClosed_iff_prefix_selection {p G : ℕ} (hp : 1 < p) (I : Finset ℕ) :
+theorem primeChainClosed_iff_prefix_selection {p G : ℕ} (hp : p.Prime) (I : Finset ℕ) :
     I ⊆ Finset.Icc 1 G ∧ PrimeChainClosed p I ↔
       ∀ r ∈ chainRoots p G, ∃ m, m ≤ chainLength p G r ∧
         I.filter (fun g => primeRoot p g = r) = rootPrefixWithin p G r m := by
