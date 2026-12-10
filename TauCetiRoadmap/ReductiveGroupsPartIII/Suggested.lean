@@ -13,16 +13,21 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 public import TauCeti.Topology.Algebra.PointTopology.Group
+public import TauCeti.Algebra.AlgebraicGroup.Hopf.ClassFunction.Basic
+public import TauCeti.Algebra.AlgebraicGroup.PrimeUnit
+public import TauCeti.Algebra.AlgebraicGroup.Representation.PrimeWeilPoint
+public import TauCeti.Algebra.AlgebraicGroup.Representation.NeatPoint
 
 /-!
 # Reductive groups, part III: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib and
 Tau Ceti, the headline theorems of the roadmap that are statable at the pins, each with `sorry`, and
-the definitions they need: the algebra of regular class functions of a commutative Hopf algebra,
-presented as an equalizer of two coordinate maps (README §0.1), and, for an affine group of finite
-type over `ℚ`, the Serre condition, prime-units, prime-Weil numbers, prime-Weil points and neat
-points (README §§3.1–3.5).
+the one definition they need that the pinned Tau Ceti lacks: the Serre condition on an affine group
+of finite type over `ℚ` (README §3.1). The algebra of regular class functions (README §0.1),
+prime-units, prime-Weil points and neat points (README §§3.2–3.5) are Tau Ceti's
+`TauCeti.HopfAlgebra.classFunctions`, `IsPrimeUnit`, `IsPrimeWeilPoint` and `IsNeatPoint`, the last
+applied to a rational point viewed as a complex point.
 
 Stated here:
 
@@ -74,21 +79,11 @@ public section
 namespace TauCetiRoadmap.ReductiveGroupsPartIII
 
 open TensorProduct WithConv NumberField IsDedekindDomain
+open TauCeti.HopfAlgebra (classFunctions IsPrimeUnit IsPrimeWeilPoint IsNeatPoint)
 
 universe u
 
 /-! ## Layer 0: Conjugacy quotients and semisimple classes -/
-
-/-- The algebra of regular class functions of a commutative Hopf algebra `H` over `k`: the
-equalizer of the coordinate map of left conjugation `H → H ⊗ H` (conjugating point in the first
-factor) and the second-factor inclusion `h ↦ 1 ⊗ h`. An element lies in it exactly when its values at
-`g x g⁻¹` and at `x` agree for all points with values in every commutative `k`-algebra; it is the
-arity-one invariant coordinate algebra of IntegralHeckeAndGaloisDeterminants §0.7, and the
-coordinate ring of the conjugacy quotient `Conj(G)` (KZ25 §5.1.3). -/
-noncomputable def classFunctions (k : Type*) (H : Type*) [CommRing k] [CommRing H]
-    [HopfAlgebra k H] : Subalgebra k H :=
-  AlgHom.equalizer (TauCeti.HopfAlgebra.conjugationAlgHom (R := k) (H := H))
-    (Algebra.TensorProduct.includeRight (R := k) (A := H) (B := H))
 
 /-- Characters separate semisimple classes: for a connected reductive group over an algebraically
 closed field `Ω`, two semisimple `Ω`-points are conjugate if and only if they have the same trace on
@@ -169,45 +164,6 @@ def IsSerreTorus (H : TauCeti.FiniteTypeCommHopfAlgCat.{0, 0} ℚ) : Prop :=
             (TauCeti.FiniteTypeCommHopfAlgCat.baseChange (K := ℝ) H) I))
       (TauCeti.CommHopfAlgCat.baseChangeHopfIdeal (K := ℝ) J)
 
-/-- A rational point `γ` of an affine group of finite type over `ℚ` is an `l`-unit: for every prime
-`v ≠ l` the subgroup `{γⁿ : n ∈ ℤ}` is relatively compact in the group of `ℚ_v`-points, for Tau
-Ceti's point topology. No condition is imposed at the real place (KMPS22 §2.2.3; README §3.2, the
-case `F = ℚ`). -/
-def IsPrimeUnit (l : ℕ) (H : TauCeti.FiniteTypeCommHopfAlgCat.{0, 0} ℚ)
-    (γ : WithConv (H →ₐ[ℚ] ℚ)) : Prop :=
-  ∀ (v : ℕ) [Fact v.Prime], v ≠ l →
-    IsCompact (closure (Set.range fun n : ℤ =>
-      (toConv ((Algebra.ofId ℚ ℚ_[v]).comp (γ ^ n).ofConv) : WithConv (H →ₐ[ℚ] ℚ_[v]))))
-
-/-- A complex number `α` is an `l`-Weil number of weight `w`: it is algebraic, every conjugate has
-absolute value `l ^ (w / 2)`, and it is a unit at every finite place not above `l`, that is, `lⁿ α`
-and `lⁿ α⁻¹` are algebraic integers for some `n`. The weight may be negative and `α` need not be
-integral at `l`; `0` is excluded by the absolute values (KMPS22 §2.2.1; README §3.3). -/
-def IsPrimeWeilNumber (l : ℕ) (w : ℤ) (α : ℂ) : Prop :=
-  IsIntegral ℚ α ∧ (∀ β ∈ (minpoly ℚ α).aroots ℂ, ‖β‖ = (l : ℝ) ^ ((w : ℝ) / 2)) ∧
-    ∃ n : ℕ, IsIntegral ℤ ((l : ℂ) ^ n * α) ∧ IsIntegral ℤ ((l : ℂ) ^ n * α⁻¹)
-
-/-- A rational point `γ` of an affine group of finite type over `ℚ` is an `l`-Weil point: on every
-finite-dimensional comodule each eigenvalue of `γ` is an `l`-Weil number, of a weight that may
-depend on the eigenvalue. By README §3.4 it suffices to test one faithful representation
-(KMPS22 §2.2.1). -/
-def IsPrimeWeilPoint (l : ℕ) (H : TauCeti.FiniteTypeCommHopfAlgCat.{0, 0} ℚ)
-    (γ : WithConv (H →ₐ[ℚ] ℚ)) : Prop :=
-  ∀ M : TauCeti.FGComoduleCat.{0, 0, 0} ℚ H,
-    ∀ α ∈ (LinearMap.charpoly (TauCeti.Comodule.endOfPoint M γ.ofConv)).aroots ℂ,
-      ∃ w : ℤ, IsPrimeWeilNumber l w α
-
-/-- A rational point `γ` of an affine group of finite type over `ℚ` is neat: on every
-finite-dimensional comodule its eigenvalues generate a torsion-free subgroup of `ℂˣ`. This is the
-eigenvalue condition of AdelicAlgebraicGroups §4.3 imposed on every representation; for a
-semisimple point it says that the Zariski closure of `{γⁿ}` is a torus (README §3.5, the case
-`F = ℚ`). -/
-def IsNeatPoint (H : TauCeti.FiniteTypeCommHopfAlgCat.{0, 0} ℚ) (γ : WithConv (H →ₐ[ℚ] ℚ)) : Prop :=
-  ∀ M : TauCeti.FGComoduleCat.{0, 0, 0} ℚ H,
-    ∀ u ∈ Subgroup.closure
-      {u : ℂˣ | (u : ℂ) ∈ (LinearMap.charpoly (TauCeti.Comodule.endOfPoint M γ.ofConv)).aroots ℂ},
-      IsOfFinOrder u → u = 1
-
 /-- The Serre-unit criterion: on a `ℚ`-torus satisfying the Serre condition, a rational point is an
 `l`-Weil point if and only if it is an `l`-unit. The Serre condition is needed: `2 + √3` in the
 norm-one torus of `ℚ(√3)` is an `l`-unit for every `l` and is not a Weil point
@@ -215,12 +171,13 @@ norm-one torus of `ℚ(√3)` is an `l`-unit for every `l` and is not a Weil poi
 theorem isPrimeWeilPoint_iff_isPrimeUnit (H : TauCeti.FiniteTypeCommHopfAlgCat.{0, 0} ℚ)
     (hT : TauCeti.torusCommHopfAlgProperty ℚ H) (hS : IsSerreTorus H)
     (l : ℕ) [Fact l.Prime] (γ : WithConv (H →ₐ[ℚ] ℚ)) :
-    IsPrimeWeilPoint l H γ ↔ IsPrimeUnit l H γ := by
+    IsPrimeWeilPoint l γ ↔ IsPrimeUnit l γ := by
   sorry
 
 /-- Density of neat Weil points: let `T` be a `ℚ`-torus satisfying the Serre condition and `l` a
 prime at which `T` is split. There is `m > 0` such that the `m`-th power of every `l`-Weil point is
-neat, and a regular function vanishing at the `m`-th powers of all `l`-Weil points is zero: these
+neat (viewed as a complex point, its eigenvalues on every finite-dimensional comodule generate a
+torsion-free subgroup of `ℂˣ`), and a regular function vanishing at the `m`-th powers of all `l`-Weil points is zero: these
 powers, themselves `l`-Weil points, are Zariski dense in `T`, and so are the `l`-Weil points. The
 splitting at `l` is needed: in the norm-one torus of an imaginary quadratic field in which `l` is
 inert the `l`-Weil points are roots of unity (KMPS22 Lemma 2.2.10; README §3.7). -/
@@ -230,8 +187,9 @@ theorem exists_pow_isNeatPoint_dense (H : TauCeti.FiniteTypeCommHopfAlgCat.{0, 0
     (hl : TauCeti.splitTorusCommHopfAlgProperty ℚ_[l]
       (TauCeti.FiniteTypeCommHopfAlgCat.baseChange (K := ℚ_[l]) H)) :
     ∃ m : ℕ, 0 < m ∧
-      (∀ γ : WithConv (H →ₐ[ℚ] ℚ), IsPrimeWeilPoint l H γ → IsNeatPoint H (γ ^ m)) ∧
-      ∀ f : H.obj, (∀ γ : WithConv (H →ₐ[ℚ] ℚ), IsPrimeWeilPoint l H γ → (γ ^ m).ofConv f = 0) →
+      (∀ γ : WithConv (H →ₐ[ℚ] ℚ), IsPrimeWeilPoint l γ →
+        IsNeatPoint (AlgHom.mapValue (Algebra.ofId ℚ ℂ) (γ ^ m))) ∧
+      ∀ f : H.obj, (∀ γ : WithConv (H →ₐ[ℚ] ℚ), IsPrimeWeilPoint l γ → (γ ^ m).ofConv f = 0) →
         f = 0 := by
   sorry
 

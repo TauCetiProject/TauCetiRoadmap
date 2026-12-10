@@ -67,7 +67,7 @@ realizations to a rational torus embedding. Layer 5 specializes to Mumford–Tat
 varieties: it fixes the cohomological conventions and proves the common rational Frobenius class from an
 auxiliary group, the real elliptic representative and the rational representative away from one prime.
 Layer 1 needs only Layer 0; Layer 2 uses its own localization and local openness targets; Layer 3 needs Layer 0; Layer 4 needs Layers 0–3; Layer 5 needs
-Layers 0–2.
+Layers 0–2 and, for §5.11, §3.5.
 
 ## Conventions
 
@@ -117,11 +117,11 @@ connected reductive.
 
 ### 0.1 Regular class functions as an equalizer
 
-For a commutative ring `k` and a commutative Hopf `k`-algebra `H`, `Suggested.lean` defines
-`classFunctions k H` as the equalizer `AlgHom.equalizer` of `TauCeti.HopfAlgebra.conjugationAlgHom` and
+For a commutative ring `k` and a commutative Hopf `k`-algebra `H`, define the algebra
+`TauCeti.HopfAlgebra.classFunctions k H` as the equalizer `AlgHom.equalizer` of `TauCeti.HopfAlgebra.conjugationAlgHom` and
 `Algebra.TensorProduct.includeRight`: an element `f∈H` lies in it exactly when `c*(f)=1⊗f`, where `c*`
 is the coordinate map of left conjugation with the conjugating point in the first factor. Prove that
-`classFunctions k H` identifies with the arity-one invariant coordinate algebra of IntegralHeckeAndGaloisDeterminants
+it identifies with the arity-one invariant coordinate algebra of IntegralHeckeAndGaloisDeterminants
 §0.7: `f` lies in it if and only if `f(gxg⁻¹)=f(x)` for every commutative `k`-algebra `A` and all
 points `g,x∈G(A)`. For the forward direction evaluate `c*(f)=1⊗f` under
 `Algebra.TensorProduct.productMap g x`, using `productMap_comp_conjugationAlgHom`. For the converse take
@@ -753,7 +753,8 @@ ReductiveGroupsPartII §RG2.3.4 (*central-extensions-of-parahorics*); ReductiveG
 Let `F` be a nonarchimedean local field of characteristic zero, `H` a connected split reductive
 `F`-group and `I⊂H` a closed `F`-subgroup. Prove: (a) if `I(F)\H(F)` is compact, then `I` contains a
 Borel subgroup of `H`; (b) if moreover the identity component of `I` is reductive, then `I=H`. Route:
-(a) is the theorem of Borel and Tits on compact homogeneous quotients; for (b), `H/I` is proper because
+(a) is the theorem of Borel and Tits on compact homogeneous quotients (BT65 Proposition 9.3, p.126, (ii)⇒(i):
+a maximal connected `F`-split solvable subgroup of the split group `H` is a Borel subgroup); for (b), `H/I` is proper because
 `I` contains a Borel subgroup, affine because the identity component of `I` is reductive, and
 geometrically connected because `H` is, hence a point. (K17 Corollary 2.1.7 and its proof, p.31, which
 takes (a) from Borel–Tits.)
@@ -836,7 +837,7 @@ The API consists of the following facts.
 For a number field `F`, a linear algebraic group `H` over `F`, a prime `l` and `γ∈H(F)`, `γ` is an
 `l`-unit when, for every finite place `v` of `F` not dividing `l`, the subgroup `{γⁿ : n∈ℤ}` is relatively
 compact in `H(F_v)` for the point topology `TauCeti.PointTopology.topology`, in which `H(F_v)` is
-locally compact. `IsPrimeUnit` is this predicate for `F=ℚ`, where the finite places not
+locally compact. Tau Ceti's `TauCeti.HopfAlgebra.IsPrimeUnit` is this predicate for `F=ℚ`, where the finite places not
 dividing `l` are the primes `v≠l` and `F_v=ℚ_v`: the closure of `{γⁿ}` in `H(ℚ_v)` is compact. No condition is imposed at
 archimedean places: the source writes "every place `v∤l`", but its Lemma 2.2.4 needs finite places only,
 since `l` itself is an `l`-unit of `G_m`. Prove: relative compactness may be tested in one faithful closed
@@ -878,8 +879,8 @@ The API consists of the following facts.
 For a prime `l` and `w∈ℤ`, an `l`-Weil number of weight `w` is an `α∈ℚ̄^×` that is a Weil `l`-number of
 weight `w` in the sense of DeligneWeightsAndPurity §0.1 (`|σ(α)|=l^{w/2}` for every embedding
 `σ:ℚ(α)→ℂ`) and is a unit at every finite place of `ℚ(α)` not above `l`. Negative weights are allowed and
-`α` need not be integral at `l`. `IsPrimeWeilNumber` is this predicate on complex numbers, through the
-fixed embedding `ℚ̄→ℂ`: `α` is algebraic, every root of its minimal polynomial has absolute value `l^{w/2}`,
+`α` need not be integral at `l`. On complex numbers, through the fixed embedding `ℚ̄→ℂ`, this predicate,
+Tau Ceti's `TauCeti.IsPrimeWeilNumber`, says: `α` is algebraic, every root of its minimal polynomial has absolute value `l^{w/2}`,
 and `lⁿα` and `lⁿα⁻¹` are algebraic integers for some `n≥0`, which says that `α` is a unit of the ring of
 integers with `l` inverted. Zero is excluded by the absolute values. Prove that the unit condition is independent of the number field
 containing `α`, and that the `l`-Weil numbers of all weights form a subgroup of `ℚ̄^×`, with weights adding
@@ -914,7 +915,7 @@ For a linear algebraic group `H` over `ℚ` and a prime `l`, `γ∈H(ℚ)` is an
 faithful finite-dimensional representation over a field of characteristic zero, every eigenvalue of `γ`
 is an `l`-Weil number; different eigenvalues may have different weights. A Weil point is an `l`-Weil point
 for some `l`. Semisimplicity is not part of the definition. Prove independence of the faithful
-representation. `IsPrimeWeilPoint` imposes the eigenvalue condition on every finite-dimensional
+representation. Tau Ceti's `TauCeti.HopfAlgebra.IsPrimeWeilPoint` imposes the eigenvalue condition on every finite-dimensional
 comodule over `ℚ`; by this independence it is the same predicate, and it needs no choice of a
 faithful representation. Route: by AdelicAlgebraicGroups §4.3, every eigenvalue of `γ` in any algebraic
 representation lies in the multiplicative group generated by its eigenvalues in a faithful one, and the
@@ -951,7 +952,7 @@ in general over `F`. Prove that `S` is connected, hence an `F`-torus, exactly wh
 the eigenvalues of `γ` in a faithful `F`-representation generate a torsion-free subgroup of `ℂ^×`, that is,
 when `γ` is neat in the sense `Neat.IsNeatAut` of AdelicAlgebraicGroups §4.3. So "neat" in the sense of
 KMPS22 §2.1.8 (semisimple with connected cyclic closure) means semisimple and neat. For `F=ℚ`,
-`IsNeatPoint` is this eigenvalue condition imposed on every finite-dimensional comodule of `H`; by the
+Tau Ceti's `TauCeti.HopfAlgebra.IsNeatPoint`, applied to `γ` viewed as a `ℂ`-point, is this eigenvalue condition imposed on every finite-dimensional comodule of `H`; by the
 independence of the representation in AdelicAlgebraicGroups §4.3 it agrees with the condition in one
 faithful representation. For a `ℚ`-torus `T`
 split by `L` and every `γ∈T(ℚ)`, `γ^m` is neat for `m=#μ(L)`. Route: after scalar extension `S` lies in a
@@ -963,7 +964,7 @@ Lemma 2.2.10, p.29, KMPS22 lines 1317–1322.)
 *Needs:* AdelicAlgebraicGroups §4.3 (`Neat.IsNeatAut` and its independence of the representation);
 ReductiveGroups Layer 4 (diagonalizable groups `D(M)`); Tau Ceti `TauCeti.HopfAlgebra.IsSemisimplePoint`.
 
-*In Tau Ceti:* `TauCeti.HopfAlgebra.IsNeatPoint`, the eigenvalue condition for points with values in any field over the base; by `TauCeti.HopfAlgebra.isNeatPoint_mapValue_ofId_iff` a rational point, viewed as a `ℂ`-point, satisfies it exactly when it is neat in the sense of `IsNeatPoint`. `TauCeti.HopfAlgebra.isNeatPoint_mapValue_ofId_iff_of_isFaithful` tests it in one faithful representation, and `TauCeti.HopfAlgebra.isNeatPoint_pow_of_isFaithful` makes `γ^m` neat when the eigenvalues of `γ` in a faithful representation lie in a group, such as `L^×`, whose torsion is killed by `m`. The equivalence with connectedness of the cyclic closure is not among them.
+*In Tau Ceti:* `TauCeti.HopfAlgebra.IsNeatPoint`, the eigenvalue condition for points with values in any field over the base; by `TauCeti.HopfAlgebra.isNeatPoint_mapValue_ofId_iff` a rational point, viewed as a `ℂ`-point, satisfies it exactly when its eigenvalues on every finite-dimensional comodule generate a torsion-free subgroup of `ℂ^×`. `TauCeti.HopfAlgebra.isNeatPoint_mapValue_ofId_iff_of_isFaithful` tests it in one faithful representation, and `TauCeti.HopfAlgebra.isNeatPoint_pow_of_isFaithful` makes `γ^m` neat when the eigenvalues of `γ` in a faithful representation lie in a group, such as `L^×`, whose torsion is killed by `m`. The equivalence with connectedness of the cyclic closure is not among them.
 
 **Checks.**
 
@@ -1663,20 +1664,20 @@ pp.60–61, KZ25 lines 2694–2718; for the compactness, KZ25 lines 2635–2638.
 
 ### 5.10 Integral stabilizer schemes for identical derived groups
 
-Let `p>2`, `K` a finite extension of `ℚ_p`, `G→G′` a closed immersion of connected reductive
+Let `K` be a finite extension of `ℚ_p`, `G→G′` a closed immersion of connected reductive
 `K`-groups inducing an isomorphism `G^der≅G′^der`, with `G` R-smooth (§2.6), `K̃/K` a finite
 extension, `x∈B(G,K)` and `x′` the image of `x` in `B(G′,K̃)` under the maps of buildings induced by
 `G→G′` and by the extension `K̃/K` (ReductiveGroupsPartII §RG2.2.3,
-*building-field-extension-embedding*). Prove that `G→Res_{K̃/K}G′_K̃` extends to a closed immersion of
+*building-field-extension-embedding*). Prove that, if `p>2` or `K̃=K`, `G→Res_{K̃/K}G′_K̃` extends to a closed immersion of
 Bruhat–Tits stabilizer schemes `𝒢_x→Res_{O_K̃/O_K}𝒢′_{x′}`. For `K̃=K` this is the scheme form of the
 equality `G(K)∩𝒢′_{x′}(O_K)=𝒢_x(O_K)` of full fixers of §5.3a. Route: over `K̆`, with `T` the
 centralizer of a maximal `K̆`-split torus `S` whose apartment contains `x` and `T′` the centralizer in
 `Res_{K̃/K}G′_K̃` of a maximal `K̆`-split torus containing the image of `S`, the closure of `G` in the
 target contains the big cell built from the finite-type Néron model of `T` and the integral root
 subgroups; `T→T′` extends to a closed immersion of finite-type Néron models because `T` is R-smooth,
-and for `p>2` each root subgroup embeds as a closed subgroup after reduction to Weil restrictions of
+and each integral root subgroup maps isomorphically when `K̃=K` and, for `p>2`, embeds as a closed subgroup after reduction to Weil restrictions of
 tamely ramified groups of rank one, so the closure is smooth and equals `𝒢_x`. (KPZ Proposition
-2.1.5(3), p.10; KZ25 Propositions 2.4.8 and 2.4.10, pp.15–16.)
+2.1.5(3), p.10, and KZ25 Proposition 2.4.10, p.16, for `p>2`; KZ25 Proposition 2.4.8, p.15, for `K̃=K`.)
 *Needs:* §5.3a; §2.6; ReductiveGroupsPartII §RG2.2.3 (*building-field-extension-embedding*);
 ReductiveGroupsPartII §RG2.3.1 (*schematic-closure*, *big-cell-criteria*); ReductiveGroupsPartII
 §RG2.3.2 (*neron-finite-type-and-connected-models*); ReductiveGroupsPartII §RG2.3.3
@@ -1707,7 +1708,7 @@ divisible positive `m`, so that such a frame exists and `γ^m` is neat (§3.5), 
 `γ_ℓ^m`, `ℓ≠p`, and of `γ_{p,m}` in `Conj′(G)` (§0.7) lie in `Conj′(G)(ℚ)` and coincide. The frame
 exists over `ℚ_{q^m}` for `m` divisible by a framing degree, because the torsor of tensor-preserving
 frames is trivial over the completed maximal unramified extension. (KMPS22, proof of Corollary 2.1.9,
-p.24, from the theorems of Noot09 cited there; KMPS22 §2.1.8, p.24, for `Conj′` and neatness.) In the
+p.24, from Noot09 Theorems 1.8 and 4.2; KMPS22 §2.1.8, p.24, for `Conj′` and neatness.) In the
 cohomological convention of §5.1, `G` acts on `H¹=V^∨` through the contragredient, and the common class
 is replaced by its image under inversion on `Conj′(G)`.
 *Needs:* §0.7; §3.5; §5.1; ShimuraVarieties §7.0i; AbelianSchemesAndArithmeticModuli §§A4.1 and A6.21;
@@ -1873,9 +1874,9 @@ EndoscopicTransferAndUnitaryTraceComparison §1.15 states the case `G₀=G`).
   **DeligneWeightsAndPurity** §§0.1–0.2. An `l`-Weil number here is such a number for `q=l` that is in
   addition a unit at every finite place not above `l`.
 - Neatness of elements and the generation of eigenvalues of algebraic tensor subquotients are
-  **AdelicAlgebraicGroups** §4.3; finiteness of class numbers is §3.4. `IsNeatPoint` here is that
-  eigenvalue condition for a rational point of a `ℚ`-group, imposed on all its finite-dimensional
-  comodules instead of one complex matrix; it is kept to state §3.7.
+  **AdelicAlgebraicGroups** §4.3; finiteness of class numbers is §3.4. Tau Ceti's `IsNeatPoint`, applied
+  to a rational point of a `ℚ`-group viewed as a `ℂ`-point, is that eigenvalue condition, imposed on all
+  its finite-dimensional comodules instead of one complex matrix; §3.7 is stated with it.
 - Nonabelian Galois cohomology, Tate–Nakayama for tori, stable conjugacy and centralizers, abelianized
   cohomology, inner twists and quasi-split inner forms, Kneser and Hasse principles, Kottwitz duality,
   rational classes in a stable class and the global obstruction are
@@ -2034,7 +2035,7 @@ hypothesis is imposed on this field statement.
 §0.7, *Connected reductive invariant evaluations*, paragraph *Invariant coordinate algebras under conjugation*: for a commutative Hopf algebra `C` and `n≥0`,
 the subalgebra of the arity-`n` tensor coordinates invariant under simultaneous conjugation over every
 commutative coefficient algebra. Section 0.1 of this roadmap identifies the arity-one algebra with
-`classFunctions`.
+`TauCeti.HopfAlgebra.classFunctions`.
 
 ### From TauCetiRoadmap.SchemeKTheoryOperations
 
@@ -2154,10 +2155,12 @@ PadicHodgeTheory §8.3: the crystalline comparison `D_cris(V_p(A))=H¹_cris(A₀
 - **Shin11.** S. W. Shin, *Galois representations arising from some compact Shimura varieties*, Ann. of Math.
   173 (2011); author version: §3.1, Lemma 3.1 (published Lemma 3.1.1) and Remark 3.2, pp.12–14.
 - **Noot09.** R. Noot, *Frobenius conjugacy classes and Mumford–Tate groups*, J. London Math. Soc. 79 (2009),
-  53–71: §1.5, Theorem 2.4, Lemmas 2.5–2.6, §3 (cited by its locator).
+  53–71: §1.5, Theorems 1.8, 2.4 and 4.2, Lemmas 2.5–2.6, §3 (cited by its locator).
 - **KPZ.** M. Kisin, G. Pappas, R. Zhou, *Integral models of Shimura varieties with parahoric level structure, II*,
   Forum Math. Pi 14 (2026), e14: §2.1.4 and Proposition 2.1.5, p.10; §7.1.12, p.75; Lemma 7.2.11, pp.80–81.
 - **KP.** M. Kisin, G. Pappas, *Integral models of Shimura varieties with parahoric level structure*, Publ. Math.
   IHÉS 128 (2018), 121–218: Lemma 4.6.2(2), p.198.
 - **K17.** M. Kisin, *Mod p points on Shimura varieties of abelian type*, J. Amer. Math. Soc. 30 (2017); author
   manuscript of 27 August 2016: Corollary 2.1.7 and its proof, p.31.
+- **BT65.** A. Borel, J. Tits, *Groupes réductifs*, Publ. Math. IHÉS 27 (1965), 55–150: Proposition 9.3,
+  p.126.
