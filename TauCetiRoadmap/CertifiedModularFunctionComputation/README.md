@@ -771,13 +771,15 @@ does not establish these arithmetic inputs, convergence of a formal sequence,
 or the prescribed global transformation laws.
 
 *Needs:* §§4.1–4.4; native PowerSeries coefficient maps, finite convolution,
-`PowerSeries.isUnit_iff_constantCoeff`, `coeff_invOfUnit`, `mul_invOfUnit`
-and `invOfUnit_mul`; exact ℤ-module maps, integer divisibility and induction.
+`PowerSeries.isUnit_iff_constantCoeff`, `PowerSeries.coeff_invOfUnit`,
+`PowerSeries.mul_invOfUnit` and `PowerSeries.invOfUnit_mul` in
+Mathlib/RingTheory/PowerSeries/Inverse.lean; exact ℤ-module maps,
+integer divisibility and induction.
 ModularCovariantDifferentialEquations §3.5 supplies its separately qualified
 scalar coefficient equation when used, not an integer-divisibility theorem.
 The lattice membership, product stabilization, scalar-change/actual equality,
 denominator clearing, all-n divisibility and resonant-data providers are
-**OPEN** until independently proved for the stated actual sequence.
+hypotheses, proved separately for each stated actual sequence.
 
 **Controls.** `1/(1+X)` has integer coefficients and alternating signs.
 `1+X/2` has nonnegative real coefficients and fails integrality. For any
@@ -836,7 +838,7 @@ upper bounds and conditional error bounds for already existing functions.
 They do not supply a positive main term, its sign, or the whole-tail domination.
 A particular asymptotic or exact-expansion provider must prove its coefficient
 formula, all contributions of the same growth, effective error constants,
-cutoff, and exceptional-set identities. Those providers remain **OPEN**;
+cutoff, and exceptional-set identities. Those providers are hypotheses;
 none is inferred from the present Fourier bounds or from an MLDE recurrence.
 
 *Needs:* §§4.1–4.2; exact actual coefficient identities and independently
@@ -863,14 +865,14 @@ The dependency directions are separate:
 `both conclusions → natural coefficient witnesses`.
 
 Formal-to-actual transport remains an independently proved input when formal
-series are used. FLC finite candidate inclusion remains a downstream necessary
+series are used. FiniteLinearConstraintCertificates finite candidate inclusion
+remains a downstream necessary
 condition; candidate survival is not an all-degree arithmetic or tail provider.
 External computation may produce exact witnesses or proposed cutoffs, but each
-certificate acceptance theorem must prove `checker_sound`: accepted exact data
-imply its precisely stated arithmetic or whole-tail bound. Generic soundness
-does not assert that any actual sequence has such certificates. Verification
-uses kernel-checkable proof terms; `native_decide` is prohibited, and external
-producer output is not a proof oracle. No all-n or whole-tail conclusion follows
+acceptance theorem must prove that accepted exact data imply its precisely
+stated arithmetic or whole-tail bound. This soundness implication does not
+assert that any actual sequence has such exact witnesses. The acceptance
+and implication require kernel-checkable proofs. No all-n or whole-tail conclusion follows
 from accepting a finite collection of sampled coefficient tests.
 
 
