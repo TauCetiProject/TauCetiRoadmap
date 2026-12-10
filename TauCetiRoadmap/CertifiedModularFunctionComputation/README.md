@@ -53,7 +53,7 @@ For each retained exponent `t=n+r_i`, put
 
 The two endpoints are needed because retained exponents may be negative. The S-image of `x+iy₀`, with `|x|≤1/2`, has height in `[r₀,1/y₀]`. Thus its retained finite sum has norm at most `A‖u‖∞`.
 
-*Needs:* §1.1; CertifiedFourierApproximation's geometric tail estimates; elementary complex exponential and finite-sum inequalities.
+*Needs:* §1.1; CertifiedFourierApproximation §§1.2–1.3; elementary complex exponential and finite-sum inequalities.
 
 ### 1.3 Global bound in terms of retained coefficients
 
@@ -93,7 +93,7 @@ The retained-length hypothesis makes this 1 when m=n and 0 otherwise. It is
 finite character orthogonality with an explicit origin phase, not Parseval.
 
 *Needs:* SamplingAndDiscreteFourierAnalysis Conventions for the negative-
-exponent unnormalized DFT; native finite cyclic-character orthogonality and
+exponent unnormalized DFT; native finite cyclic-character orthogonality (`AddChar.sum_eq_ite`) and
 the displayed origin-phase transport; CertifiedFourierApproximation §§2.1–2.2.
 
 ### 2.2 Rigorous residual bound
@@ -113,6 +113,14 @@ radius in §3.4 is R_exp. Section 3.5 uses p for its independently specified
 principal key, ε_T for matrix approximation error and d_T for its combined
 bound. The tail δ(h) and output error δ_n have different stated meanings;
 M₀(F) always denotes the horocycle supremum, never a matrix center.
+Local letters are scoped by section: β_i(n) is the retained-mode endpoint
+weight in §1.2, whereas ω_n is the output error accumulator in §3.5; Q_inv
+is the approximate inverse in §3.4, q_alias the geometric ratio in §3.5,
+and 𝒬_seed the extra predicate in §4.5. The exponent t of §1.2 differs from
+the matrix bound t_T. N_exp denotes the Taylor-order role of §3.4; retained
+cutoffs and finite-prefix lengths are separately specified. A,B,C in Layer 4
+are formal-series variables local to their subsections, separate from the
+analytic constants and selected matrix block in Layers 1–3.
 
 ### 3.1 A certified finite minor
 
@@ -120,9 +128,9 @@ Partition I into free positions P and dependent positions D. Choose rows ℛ wit
 
 `‖M⁻¹‖∞≤b`, `‖M⁻¹C‖∞≤c`.
 
-Consume native `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` and CertifiedFourierApproximation §3.2 for direct complex residual bounds. The optional real-coordinate route consumes IntervalArithmeticAndVerifiedEnclosures §5.1 and CertifiedFourierApproximation §3.1 for its norm transport. If the certificate uses rational interval entries, it must enclose the actual exponential and matrix entries and prove the norm inequalities for that entire family. A floating-point inverse, rank estimate or generator's Boolean flag is insufficient.
+Consume native `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` and CertifiedFourierApproximation §3.2 for direct complex residual bounds. The real-coordinate variant consumes IntervalArithmeticAndVerifiedEnclosures §5.1 and CertifiedFourierApproximation §3.1 for its norm transport. If the certificate uses rational interval entries, it must enclose the actual exponential and matrix entries and prove the norm inequalities for that entire family. A floating-point inverse, rank estimate or generator's Boolean flag is insufficient.
 
-*Needs:* §2.1; native `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` in `TauCeti/Analysis/Matrix/ApproximateInverse.lean`; CertifiedFourierApproximation §3.2, with §3.1 and IntervalArithmeticAndVerifiedEnclosures §5.1 only for the optional real-coordinate route.
+*Needs:* §2.1; native `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` in `TauCeti/Analysis/Matrix/ApproximateInverse.lean`; CertifiedFourierApproximation §3.2, with §3.1 and IntervalArithmeticAndVerifiedEnclosures §5.1 only for the real-coordinate variant.
 
 ### 3.2 Injectivity and finite-dimensionality
 
@@ -152,7 +160,7 @@ Other finite coefficients may be extracted at a higher sampling height using Cer
 
 Neither injectivity nor enclosure proves that arbitrary p_free is realizable, that the function-space dimension equals |P|, or that a proposed finite series has modularity. Those are independent existence or dimension-lower-bound obligations.
 
-*Needs:* §§1.2, 1.3, 2.2, 3.1–3.2; CertifiedFourierApproximation coefficient extraction and unscaling; independently proved integrality if integer identification is requested.
+*Needs:* §§1.2, 1.3, 2.2, 3.1–3.2; CertifiedFourierApproximation §§2.1–2.3 (coefficient extraction and unscaling); independently proved integrality if integer identification is requested.
 
 **Checks.** If P is empty and the full minor certificate satisfies κ<1, the specified function space is zero. A contradictory nonzero known form refutes the certificate assumptions or their verification. Empty D is allowed with the empty inverse and residual conventions. The conclusion requires the stated strict inequality.
 
@@ -167,9 +175,9 @@ neither an approximate matrix nor advertised eigenvalues establish a representat
 
 For a complex rectangle Z with nonempty closed rational coordinate intervals, set
 `R_exp=max(|Re endpoints|)+max(|Im endpoints|)`. Every z in Z satisfies `|z|≤R_exp`.
-Choose an integer `N≥1` with `2R_exp≤N+1`, and set
+Choose an integer `N_exp≥1` with `2R_exp≤N_exp+1`, and set
 
-`P_N(z)=Σ_(0≤m<N) z^m/m!`, `ε=2R_exp^N/N!`.
+`P_N(z)=Σ_(0≤m<N_exp) z^m/m!`, `ε=2R_exp^N_exp/N_exp!`.
 
 The existing native `Complex.exp_bound'` proves
 `|exp z-P_N(z)|≤ε` uniformly on Z. Evaluate the real and imaginary polynomial
@@ -196,8 +204,8 @@ To transport rectangles to induced complex infinity-norm bounds, choose a
 rational complex center M_c. If coordinate errors are bounded by
 `e^Re_ij,e^Im_ij≥0`, set `e_ij=e^Re_ij+e^Im_ij` and
 `a=max_i Σ_j e_ij`. Then `|M-M_c|∞≤a`. Row sums, rather than the largest
-entry error alone, are required. Supply a rational complex matrix Q and exact
-rational upper bounds `q≥|Q|∞`, `r≥|I-QM_c|∞`. If
+entry error alone, are required. Supply a rational complex matrix Q_inv and exact
+rational upper bounds `q≥|Q_inv|∞`, `r≥|I-QM_c|∞`. If
 
 `θ=r+qa<1`,
 
@@ -206,7 +214,7 @@ over ℂ in the induced row-sum norm, giving nonsingularity and the residual
 bound for every right-hand side. Its finite-dimensional induced-norm transport
 gives `|M⁻¹|∞≤q/(1-θ)`; CertifiedFourierApproximation §3.2 consumes the same
 native complex residual principle. No restriction of scalars is needed.
-For the optional rational real-coordinate route, IntervalArithmeticAndVerifiedEnclosures
+For the rational real-coordinate variant, IntervalArithmeticAndVerifiedEnclosures
 §5.1 supplies the real induced-norm theorem and CertifiedFourierApproximation
 §3.1 supplies the explicit realification constants. The ordinary real-coordinate
 sup norm is not silently substituted for the original complex sup norm.
@@ -234,7 +242,7 @@ ordinary-coordinate realification.
 
 **Checks.** At z=0 the finite polynomial contains the constant term and the
 exponential remainder is zero. The Taylor estimate assumes
-`2R_exp≤N+1`; a pair with `2R_exp>N+1` does not meet it. An inverse bound assumes
+`2R_exp≤N_exp+1`; a pair with `2R_exp>N_exp+1` does not meet it. An inverse bound assumes
 `θ<1`, and `θ≥1` supplies no conclusion. If each of d
 entries in a row has error e, the norm error bound is de, not e. Bounds on all
 members of an enclosing family are sound even when most members do not arise
@@ -280,7 +288,7 @@ columnwise bounds below, without an existence assumption for other keys.
 Choose rational-complex matrices/vectors hatT,hatG,hatg (coordinates in ℚ+iℚ),
 and checked nonnegative rational upper bounds
 
-`‖T−hatT‖≤ε_T`, `‖hatT‖≤t`,
+`‖T−hatT‖≤ε_T`, `‖hatT‖≤t_T`,
 `‖g0‖∞≤μ0`, `‖G[:,j]‖∞≤μj`,
 `‖g0−hatg‖∞≤γ0`, `‖G[:,j]−hatG[:,j]‖∞≤γj`.
 
@@ -298,7 +306,7 @@ Assume a nonnegative rational d_T≥ε_T+bηBK. Define
 
 `hatU_P=hatG`, `hatu0_P=hatg`,
 `hatU_D=hatT hatG`, `hatu0_D=hatT hatg`,
-`d0=max(γ0,d_T μ0+t γ0)`, `dj=max(γj,d_T μj+t γj)`.
+`d0=max(γ0,d_T μ0+t_T γ0)`, `dj=max(γj,d_T μj+t_T γj)`.
 
 Then the exact block identity and triangle inequality give
 
@@ -317,7 +325,7 @@ form would contradict those hypotheses.
 
 For an output coefficient a_i(n), assume n≥n0,i and choose h>y0 and J≥1
 with J>n−n0,i. Use the specified sample origin x_j=−1/2+j/J. Set
-w_n=exp(2π(n+r_i)h)>0 and Q=exp(−2πJ(h−y0))∈(0,1).
+w_n=exp(2π(n+r_i)h)>0 and q_alias=exp(−2πJ(h−y0))∈(0,1).
 Define the exact finite linear functional on retained scaled u:
 
 `H_n u=(w_n/J)Σ_j exp(−2πi(n+r_i)x_j) F_i^I(x_j+ih)`.
@@ -335,14 +343,14 @@ The condition J>n−n0,i excludes all negative ℓ. The sample-origin phases
 have modulus one. From the supplier's coefficient bound, the total alias
 norm is at most
 
-`M0(F) exp(2π(n+r_i)y0) Q/(1−Q)`.
+`M0(F) exp(2π(n+r_i)y0) q_alias/(1−q_alias)`.
 
 Replacing the full sample by F^I contributes at most
 `w_n δ_i(h) M0(F)`. Therefore the finite-row transport has the exact form
 
 `a_i(n)=H_n u+ξ_n`,
 `|ξ_n|≤t_n M0(F)`,
-`t_n=w_n δ_i(h)+exp(2π(n+r_i)y0)Q/(1−Q)`.
+`t_n=w_n δ_i(h)+exp(2π(n+r_i)y0)q_alias/(1−q_alias)`.
 
 These are safe possibly loose bounds. They separately include discarded
 full-series sample tails and actual full-series DFT aliases. Both denominators
@@ -374,10 +382,10 @@ Define the exact rational-complex centers
 
 `C_n=hatH_n hatU`, `c_n=hatH_n hatu0`.
 
-Choose a nonnegative rational β_n≥t_n BK+h_n K, using proved rational upper
+Choose a nonnegative rational ω_n≥t_n BK+h_n K, using proved rational upper
 bounds for B,K,t_n,h_n and positive-denominator hypotheses. Set
 
-`δ_n=β_n μ0+v_n d0`, `e_nj=β_n μj+v_n dj`.
+`δ_n=ω_n μ0+v_n d0`, `e_nj=ω_n μj+v_n dj`.
 
 Then for every actual F with its independently specified p≥0,
 
@@ -391,7 +399,7 @@ For finite output rows choose rational ε_n≥max(δ_n,max_j e_nj), with
 the empty-column case ε_n≥δ_n. Then the same error is at most
 `ε_n(1+Σ_j p_j)`. Neither formula is obtained only on a finite box.
 
-For rational real centers supplied to FiniteLinearConstraintCertificates §3.3,
+For rational real centers supplied to FiniteLinearConstraintCertificates §3.4, part 1,
 take Re(C_n),Re(c_n). The real-part error is at most the complex modulus
 error. The necessary constraint is independently `Re(a_i(n;F))≥0`.
 An unknown imaginary part, coefficient integrality or modular membership
@@ -404,7 +412,7 @@ At a retained target with sufficient J, exact DFT selector H_n verifies the
 phase convention; the tail/alias bound may still be loose. At a nonretained
 target, a too-small J can bring a large lower retained mode into the sample:
 the negative-alias exclusion fails and the displayed alias bound cannot be used.
-At h=y0, Q=1 and there is no geometric alias bound. Omitting the pulled-back
+At h=y0, q_alias=1 and there is no geometric alias bound. Omitting the pulled-back
 collocation tail underestimates η. A rounded w_n without its error changes
 the final coefficient units. A nominal matrix residual that misses actual
 entry intervals does not bound ε_T. κ≥1 supplies no K.
@@ -428,11 +436,11 @@ two-tail residual, finite minor and entry enclosure contracts;
 CertifiedFourierApproximation §§2.1–2.3 supplies shifted sample transport and
 geometric alias estimates; finite character orthogonality is the native input
 of §2.1; IntervalArithmeticAndVerifiedEnclosures §5.1
-supplies the optional real residual inverse bound; the direct complex form is
+supplies the real-coordinate residual inverse bound; the direct complex form is
 the native Tau Ceti theorem. No generic DFT, interval or Neumann owner
 is duplicated. The bounded target is their actual-key affine transport.
 
-Downstream consumer: FiniteLinearConstraintCertificates §3.3 uses the real-part
+Downstream consumer: FiniteLinearConstraintCertificates §3.4, part 1 uses the real-part
 coefficient bound to form outward rational rows. That direction is
 §3.5 → FiniteLinearConstraintCertificates; there is no reverse supplier edge.
 
@@ -459,8 +467,8 @@ use the normally convergent expansion
 `F_i(tau)=exp(2pi i (n0_i+r_i)tau) sum_(n>=0) c_i(n)q^n`.
 
 The formal coefficient predicate is applied to this fixed ordinary factor.
-Changing the exponent lift changes the integer label and must use the existing
-exact reindexing adapter. A component coefficient in one basis is not a
+Changing the exponent lift changes the integer label and must use the exact integer-lift transport of
+VectorValuedModularFunctions §2.2. A component coefficient in one basis is not a
 basis-independent invariant. Multiplying by a complex phase or rescaling a
 function does not automatically preserve its coefficient integrality or sign.
 
@@ -469,8 +477,8 @@ Define separately:
 - Integral: `forall i,n, exists z:Z, c_i(n)=(z:C)`.
 - Nonnegative real: `forall i,n, Im(c_i(n))=0 and Re(c_i(n))>=0`.
 - Nonnegative integral: `forall i,n, exists m:N, c_i(n)=(m:C)`.
-- Optional strict positivity on a specified index set A: the same natural
-  witnesses satisfy `m>0` at every `(i,n) in A`.
+- Strict positivity on a specified index set I_pos: the same natural
+  witnesses satisfy `m>0` at every `(i,n) in I_pos`.
 
 Nonnegative integral implies the first two; those two imply it using the
 integer witness and ordered-field cast reflection. These are all-index
@@ -510,23 +518,37 @@ Given `b_m:N` for every positive integer m, consider the formal product
 
 `C(X)=product_(m>=1) (1-X^m)^(-b_m)`.
 
-Consume the existing coefficientwise product/stabilization machinery. At degree
-n only factors with m<=n matter; factors of larger degree are1 modulo X^(n+1).
+Construct the series over ℕ using `Nat.Partition.genFun` with
+`f m l=Nat.multichoose (b m) l`. The values at m=0 or l=0 are ignored; only
+positive parts and positive multiplicities enter the factors.
+`Nat.Partition.hasProd_genFun` gives its coefficient-topology product
+`Π_(m≥1)(1+Σ_(l≥1) multichoose(b_m,l)X^(ml))`. Its exact native context is a
+commutative semiring R with a T2 topology and the power-series Pi topology;
+take R=ℕ with the discrete topology. This is formal convergence, not complex
+analytic convergence. Each coefficient is a finite sum of products in ℕ.
+
+The bounded colored-factor adapter identifies a factor with b_m copies of
+the geometric series, by finite convolution and weak-composition counting.
+This proves the factor identity with `(1-X^m)^(-b_m)` after scalar change
+to ℤ and multiplication by its finite denominator. At degree
+n only factors with m<=n matter; factors of larger degree are 1 modulo X^(n+1).
 Every retained exponent b_m is finite, but no bounded growth of b_m is assumed
 for this formal statement. Each inverse factor is b_m copies of the geometric
 series `sum_(l>=0)X^(m l)`. Its coefficients are nonnegative integers, as are
 finite convolutions. Thus every stabilized coefficient of C is a natural
 number, C(0)=1, and scalar change to Z/C preserves that coefficient identity.
 For b_m>0 its degree-m*l coefficient counts weak compositions of l into b_m
-parts; for b_m=0 the factor is1. The binomial expression with b_m−1 applies only for b_m>0; the b_m=0
-case has factor1.
+parts; for b_m=0 the factor is 1. The binomial expression with b_m−1 applies only for b_m>0; the b_m=0
+case has factor 1.
 
 A native formal specification can consume the stabilized series C over ℤ
 via the exact finite-prefix identities: for every N and every n≤N,
 
 `coeff_n(C · Π_(m=1..N)(1-X^m)^(b_m)) = [n=0]`.
 
-These are the existing product/stabilization output, with an empty product
+These prefix identities follow from the native generating-function product
+and the colored-factor adapter by multiplication with the finite denominator: 
+factors m>N have no nonconstant term of degree ≤N. The product is empty
 at N=0. Prove C(0)=1 and every coefficient is a natural number. This is the
 headline `natural_coefficients_of_colored_euler_product` in `Suggested.lean`;
 its finite-prefix identities specify the same formal Euler product, without
@@ -539,20 +561,23 @@ supplier. There is no m=0 factor and no inverse of a zero constant series.
 Negative or nonintegral b_m requires a different theorem and is not included.
 
 For strict positivity at n, independently exhibit such an occupation. If
-b_1>=1, one color of weight1 gives a witness at every n, including the empty
+b_1>=1, one color of weight 1 gives a witness at every n, including the empty
 occupation at n=0. Without that hypothesis strict positivity can fail: when
 only even m have nonzero b_m, every odd coefficient is zero.
 
 An analytic infinite-product equality to F and normal convergence must be
 proved separately. Arbitrarily rapid b_m growth need not yield convergence
-anywhere with0<|q|<1. The formal stabilization theorem does not certify an
+anywhere with 0<|q|<1. The formal stabilization theorem does not certify an
 analytic product or membership from its coefficients.
 
-*Needs:* QSeriesPartitionsAndMockModularForms §1.4 formal stabilization and scalar
-change, §3.5 native partition-series/geometric-factor adapters; HabiroCyclotomicCompletions §1.1 for coefficientwise product stabilization
-and scalar change; ClassicalArithmeticCompletion §2.31 only for its separate
-formal-to-analytic specialization when that input is used; native
-finite products and power-series convolution.
+*Needs:* `Nat.Partition.genFun`, `Nat.Partition.coeff_genFun` and
+`Nat.Partition.hasProd_genFun` in `Mathlib/Combinatorics/Enumerative/Partition/GenFun.lean`
+for the series and coefficient-topology product; finite geometric convolution
+and `Nat.multichoose` weak-composition counting for the colored-factor adapter;
+QSeriesPartitionsAndMockModularForms §1.4 and HabiroCyclotomicCompletions §1.1
+for coefficientwise stabilization/scalar transport; QSeriesPartitionsAndMockModularForms §3.5 for the
+ordinary partition specialization; ClassicalArithmeticCompletion §2.31 only
+for its separate formal-to-analytic specialization when that input is used.
 
 The generalized colored-factor coefficient/counting transport is the bounded
 adapter, not ownership of another infinite-product construction.
@@ -561,7 +586,7 @@ adapter, not ownership of another infinite-product construction.
 
 #### 1. Integral unit denominator
 
-Let A,D be formal series over Z and D(0)=1 or-1. The native unit inverse gives
+Let A,D be formal series over Z and D(0)=1 or -1. The native unit inverse gives
 C=A/D over Z, so its complex realization has integral coefficients only after
 §4.2's equality/analytic inputs. Equivalently,
 
@@ -583,16 +608,16 @@ the exact identity C(1−B)=A in ℤ⟦X⟧. For this unit quotient, the recurre
 
 has only previously established coefficients and nonnegative summands.
 Its initial coefficient is c0=a0. Induction gives natural coefficients at
-EVERY degree. Consume the native formal unit identity and coefficient product
+every degree. Consume the native formal unit identity and coefficient product
 rule; equality to an actual normally convergent function is §4.2's input.
 Strict positivity still needs a witness of a positive summand: for example
-c0>0 and b1>0 force c_n>0 at every n by induction. When A=0 all quotient coefficients are0, so no unconditional strict-positivity
+c0>0 and b1>0 force c_n>0 at every n by induction. When A=0 all quotient coefficients are 0, so no unconditional strict-positivity
 assertion is valid.
 
 #### 3. General divisibility and resonant recurrences
 
 For an integral denominator with nonzero d0 not a unit, require exact
-`d0 divides a_n-sum_(m=1..n)d_m*c_(n-m)` at EVERY degree, including n=0.
+`d0 divides a_n-sum_(m=1..n)d_m*c_(n-m)` at every degree, including n=0.
 To deduce natural coefficients also require the quotient's nonnegativity
 with the denominator's correct sign. Initial coefficients and divisibility
 through a fixed cutoff do not supply the all-index induction step.
@@ -629,7 +654,7 @@ is supplied, §4.2's actual realization must still be checked. If seed
 exponent grids differ, supply an exact common-grid/reindexing adapter before
 adding coefficients; do not silently align fractional powers by their labels.
 
-A multiplicity contract may additionally specify exact normalization or equality predicates Q(m); each must have its own checked proof. Natural multiplicities alone do not establish these extra predicates.
+A multiplicity contract may additionally specify exact normalization or equality predicates 𝒬_seed(m); each must have its own checked proof. Natural multiplicities alone do not establish these extra predicates.
 
 No linear independence of seeds is needed for this forward theorem. Repeated
 or dependent seeds can give different multiplicity witnesses for the same F.
@@ -641,10 +666,10 @@ A natural multiplicity vector is an input witness, not a consequence of a
 numerical rank estimate. For vector-valued seeds, the fixed representation and
 membership hypotheses must make their sum a member of the intended carrier.
 
-**Controls.** H1=H2=1 gives distinct decompositions (1,0) and(0,1); forward
+**Controls.** H1=H2=1 gives distinct decompositions (1,0) and (0,1); forward
 coefficient admissibility holds and uniqueness fails. Nonnegative integral
 seeds with multiplicity -1 cannot use this natural-multiplicity theorem. A
-nonzero positive seed times multiplicity0 has zero output and no unconditional
+nonzero positive seed times multiplicity 0 has zero output and no unconditional
 strict positivity. Exact coefficient equality at every degree plus normal
 convergence gives function equality; equality through N does not.
 
@@ -659,7 +684,8 @@ A proved enclosure disjoint from all allowed coefficient values contradicts
 the required coefficient predicate. An interval containing one integer identifies it only with
 independently known integrality; it cannot prove integrality itself.
 
-The candidate-superset theorem may therefore retain every admissible object's
+The downstream candidate-superset theorem of FiniteLinearConstraintCertificates
+§4.6 may therefore retain every admissible object's
 independently integral key while excluding candidates with a rigorously failed
 finite necessary condition. A survivor need not have an actual realization,
 all-degree coefficient positivity, a multiplicity decomposition, convergence
@@ -668,9 +694,9 @@ an existence/classification theorem. A finite empty candidate superset may
 exclude all actual objects only after the complete forward no-loss theorem.
 
 **Controls.** For every fixed cutoff N, `1-X^(N+1)` has the same coefficients
-through N as1 but a negative later coefficient. `1+X^(N+1)/2` has the same
+through N as 1 but a negative later coefficient. `1+X^(N+1)/2` has the same
 prefix and a nonintegral later coefficient. `1/(1+X)` separates integrality
-from positivity. With all b_m=0, the Euler product is1 and higher coefficients
+from positivity. With all b_m=0, the Euler product is 1 and higher coefficients
 are zero. A formal positive Euler series with no analytic realization proof
 does not establish modular-function membership.
 
@@ -683,8 +709,9 @@ identification; the separately established actual-object forward key map.
 The coefficient proof routes above are elementary formal identities/induction,
 explicitly derived here. Public QSeriesPartitionsAndMockModularForms §§1.4,3.5 already records the positive-tail
 formal product and ordinary partition-series inverse, with qualified Pak2002
-and its native `Nat.Partition.genFun`/`hasProd_genFun` suppliers. The colored-factor
-adapter consumes those existing contracts; no additional primary-paper
+and its native `Nat.Partition.genFun`/`hasProd_genFun` suppliers. The independent-color series is constructed by native `Nat.Partition.genFun`
+with its `hasProd_genFun` theorem as specified in §4.3; the bounded colored-factor
+adapter then consumes finite convolution/counting and scalar-change contracts; no additional primary-paper
 all-degree theorem is claimed. Generic products and analytic realization
 remain with their existing owners. PrincipalPartsOfVectorValuedModularForms reconstruction
 and exact monic equations provide actual functions only under their distinct
@@ -717,7 +744,7 @@ plus strict positivity or decomposition uniqueness wherever requested.
 `Layer 1 + SamplingAndDiscreteFourierAnalysis finite identities → Layer 2`.
 
 `Layer 2 + native Tau Ceti approximate-inverse theorem + CertifiedFourierApproximation §3.2 → Layer 3`.
-The optional real-coordinate route additionally consumes IntervalArithmeticAndVerifiedEnclosures §5.1 and CertifiedFourierApproximation §3.1.
+The real-coordinate variant additionally consumes IntervalArithmeticAndVerifiedEnclosures §5.1 and CertifiedFourierApproximation §3.1.
 
 Within Layer 3, §3.4 builds entry enclosures and verified minor bounds, which
 can supply the hypotheses of §3.1; then `§3.1 → §3.2 → §3.3`. Section 3.4
@@ -743,7 +770,7 @@ Planned modules under `TauCeti/NumberTheory/ModularForms/CertifiedComputation/` 
 | all degree coefficient witnesses | Qualified Euler-product or all-index recurrence data → the separately stated integral/natural/strict predicates |
 | admissibility of exact natural seed sum | Exact natural multiplicities, certified seed membership and coefficient witnesses, same-grid sum identity → forward coefficient admissibility; additional predicates require their own witnesses |
 
-These are prose mathematical interfaces. The two Layer4 formal headlines
+These are prose mathematical interfaces. The two Layer 4 formal headlines
 are stated in `Suggested.lean` with `sorry` placeholders. The actual-function
 headlines require the imported vector-valued modular-function carrier and its
 shifted coefficient map; no substitute carrier is defined here.
@@ -774,3 +801,7 @@ shifted coefficient map; no substitute carrier is defined here.
 - Native complex matrix residual interface:
   `Matrix.det_ne_zero_and_norm_inv_mulVec_sub_le` in
   [Matrix/ApproximateInverse.lean](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Matrix/ApproximateInverse.lean).
+
+
+Scope and contributors: Jin-Cheng Guu; the original Sol 6.1-assisted roadmap
+work; Codex; and the public mathematical sources cited above.
