@@ -82,8 +82,7 @@ ordered rulers with finite `Finset.IsSidon` sets of integers. Prove
 `leastRulerDiameter_spec`: rulers exist in every finite size and the least diameter is attained.
 Prove `leastRulerDiameter_le` for every normalized ruler, and
 `card_distance_image_of_isGolomb`: an `n`-gap ruler has exactly `choose (n+1) 2` positive
-distances. Also prove `isGolomb_translate`: integer translation of a Golomb ruler preserves
-Golombness and diameter, so the hypothesis `IsGolomb x` is part of the target.
+distances. Also prove `isGolomb_translate`: integer translation preserves Golombness and diameter.
 
 For every `N > 0` and `n`, prove `sidonNumber_leastRulerDiameter_bridge`:
 `n + 1 ≤ TauCeti.sidonNumber N ↔ leastRulerDiameter n ≤ N − 1`. The direction from a ruler to a
@@ -108,9 +107,8 @@ than copying its Apache-2.0 code.
 - The equivalence at `N = 7` distinguishes sites from diameter: a three-gap, four-mark ruler has
   diameter 6 and occupies 7 sites. PR #7203 leaves the exact 29-mark value open; no 29-mark value
   is assigned here.
-- Sorting `{0,1,2}` is not a Golomb ruler because distance 1 occurs twice, although the set is
-  normalized and has the right number of marks. By contrast `{0,2,3}` is a two-gap Golomb ruler of
-  diameter 3, with distinct positive differences `2,3,1`.
+- Sorting `{0,2,3}` is not a Golomb ruler because distance 1 occurs twice, although the set is
+  normalized and has the right number of marks.
 
 ### 1.2 Windows, starts, and the two occupancy moments
 
@@ -148,9 +146,11 @@ LAG      = 2T Δ_A(u)/u²,
 INTERIOR = T V_int/u².
 ```
 
-For a Sidon `A`, prove `r_A(d) ∈ {0,1}` for `1 ≤ d < u`, hence
-`P_A(u) + Δ_A(u) = u(u−1)/2`. Prove `window_ledger_identity`: for every `1 ≤ u ≤ N`,
-`k² − N = BOUND − EDGE − LAG − INTERIOR` over `ℚ`. The route is substitution of the two moments,
+The identity `P_A(u) + Δ_A(u) = u(u−1)/2` is `∑_{d<u}(u−d)(r_A(d) + 1 − r_A(d))` and holds
+for **every** finite `A`; so does `window_ledger_identity`, for every `1 ≤ u ≤ N`:
+`k² − N = BOUND − EDGE − LAG − INTERIOR` over `ℚ`. Sidonness enters only at `LAG ≥ 0`, where it
+supplies `r_A(d) ≤ 1`. Neither `usedLagWeight_add_shortLagDeficit` nor `window_ledger_identity`
+carries an `IsSidon` hypothesis; adding one would state less than the arithmetic gives. The route is substitution of the two moments,
 the edge/interior variance split and the lag identity; clearing denominators is exact rational
 algebra.
 
@@ -181,8 +181,9 @@ Define `IsCyclicPlanar q D` by unique directed differences. Prove
 invariance under translation and dilation by a unit. Singer's existence theorem and every claim
 classifying planar sets remain outside this section.
 
-Define the sorted representatives, cyclic successor, `gap`, `maxGap`, and fixed-width
-`orientedBlockSum`. For `q ≥ 2`, prove positivity, `∑_i g_i = v`, and `gap_injective`: equality
+Define the sorted representatives, cyclic successor, `nextMark`, `largestGap`, and fixed-width
+`orientedBlockSum`. For `q ≥ 2`, prove positivity, `∑_i g_i = v`, and the gap-length
+injectivity `card_gapInventory_of_isCyclicPlanar`: equality
 `g_i = g_j` supplies the same nonzero directed difference twice, so `i = j`. Consequently the
 largest gap has a unique oriented index. For each `1 ≤ w < k`, prove that the `k` width-`w`
 forward spans are positive and pairwise distinct, and that their sum is `wv`. For any nonempty
@@ -204,16 +205,55 @@ copies or ports of its definitions or proofs.
 - `{0,1,2} ⊆ ℤ/7` is not planar: difference 1 has more than one ordered supplier. A proposed gap
   definition returning natural zero at the wrap must fail the positivity check.
 
+#### The four exact all-planar minima
+
+For `q = 32, 64, 81, 128` the target `planar_census_examples_scoped` quantifies over **every**
+cyclic planar set of that order, not over one Singer orbit. It asserts the lower bounds
+76, 185, 245, 464 and an attained equality at each order. The universal quantifier is justified by
+a completeness argument that needs no classification of cyclic planes:
+
+1. **A unit mark is forced.** Write `v = q²+q+1`. If no mark of `D` were a unit modulo `v`, each
+   mark would be divisible by some prime `ℓ ∣ v`. The directed differences of marked multiples of
+   `ℓ` are distinct nonzero elements of the subgroup of order `v/ℓ`, so `h_ℓ(h_ℓ−1) ≤ v/ℓ − 1`
+   for the number `h_ℓ` of marked multiples. The bounds sum below `q+1`:
+
+   | q | primes and largest allowed h_ℓ | sum | q+1 |
+   |---|---|---|---|
+   | 32 | 7: 12, 151: 3 | 15 | 33 |
+   | 64 | 3: 37, 19: 15, 73: 8 | 60 | 65 |
+   | 81 | 7: 31, 13: 23, 73: 10 | 64 | 82 |
+   | 128 | 7: 49, 337: 7 | 56 | 129 |
+
+   so some mark of `D` is a unit.
+2. **Hall centring reduces the set to a multiplier orbit.** With `p = 2` for `q = 32, 64, 128` and
+   `p = 3` for `q = 81`, Hall–Ryser gives `pD = D + b`. The centre `c = −q∑D` is well defined
+   because `−(q+1)q ≡ 1 (mod v)`; summing `pD = D + b` gives `b = (p−1)c`; hence the zero-sum
+   translate `E = D − c` is exactly `p`-invariant. Translation leaves the gap multiset unchanged.
+3. **The forced unit normalises the orbit union.** If `a ∈ E` is a unit then `a⁻¹E` is again
+   zero-sum and `p`-invariant and contains 1, so it is a union of `p`-orbits including the orbit of
+   1; conversely every centred planar set is a unit dilate of such a normalised set.
+4. **Enumeration is therefore exhaustive.** Listing every admissible orbit union and then every
+   unit dilate of each normalised completion covers every cyclic planar set up to translation.
+   Admissibility is exact, not approximate: `v` is odd, so a `k`-mark set is planar exactly when
+   its `C(k,2) = (v−1)/2` folded distances `min(|x−y|, v−|x−y|)` are distinct.
+
+The censuses hold 60, 144, 432 and 672 distinct centred planar sets with two minimisers each. At
+`q = 32, 64, 128` the census is set-for-set equal to the centred unit dilates of the Singer set — a
+finite proof that at those orders every cyclic planar set is a translate of a unit dilate of
+Singer's — and at `q = 81` it reproduces the value 245 rather than the earlier sampled 272. Replay:
+`replay/atlas-cyclic-planar-multiplier-dot/` of the source repository. In Lean this obligation is a
+certified exhaustive check rather than a citation: the target records the statement, and
+discharging it requires the enumeration as a certificate.
+
 ### 2.2 Oriented cuts, exact subgaps, and normalized rulers
 
 Define `cutAtGap D i` by starting at the successor of mark `i` and unwrapping in the forward
-orientation. Prove `cutAtGap_isOrderedGolombRuler`: it has `k` marks, begins at 0, and has diameter
-`v − g_i`. Prove `cutAtGap_gaps`: its successive linear gaps are the other cyclic gaps in their
-original order.
+orientation, on the representative `cutAt D x d` of a marked gap `(x, x+d)`. Prove
+`cutAt_diameter_sites`: it has `k` marks, begins at 0, and has diameter `v − g_i`; and prove that
+its successive linear gaps are the other cyclic gaps in their original order.
 
-Prove the exact subgap statements `subCutGap_mem_differences` and
-`cutGap_not_mem_differences`: every integer `1 ≤ t < g_i` occurs as a positive difference of the
-cut ruler, but `g_i` does not. For existence, take the unique directed supplier modulo `v` and use
+Prove the exact subgap statements `mex_differences_cutAtGap` and `cutGap_not_mem_differences`:
+every integer `1 ≤ t < g_i` occurs as a positive difference of the cut ruler, but `g_i` does not. For existence, take the unique directed supplier modulo `v` and use
 `0 ≤ a_m ≤ v−g_i`; for omission, compare a putative supplier with the pair forming the cut gap and
 use directed uniqueness. Conclude `mex_differences_cutAtGap`: the least missing positive distance
 is exactly `g_i`. No restriction to the maximum gap and no assertion about arbitrary integer
@@ -236,8 +276,8 @@ notice.
 ### 2.3 Hall multipliers and one common zero-sum center
 
 Let `D` be planar of order `q` and let `p` be any prime with `p ∣ q`. Prove
-`hall_multiplier_translate`: multiplication by `p` is an automorphism of `ZMod v` and there is
-`b : ZMod v` such that `pD = D + b`. This is the planar case `λ = 1` of Hall–Ryser, Theorem 3.1.
+`exists_translate_dilate_prime_of_dvd`: multiplication by `p` is an automorphism of `ZMod v` and
+there is `b : ZMod v` such that `pD = D + b`. This is the planar case `λ = 1` of Hall–Ryser, Theorem 3.1.
 
 Use the following group-ring route, with `D` also denoting its coefficient-one sum and `*` denoting
 reflection. From `DD* = q·1 + J` and `pD ≡ D^p (mod p)`, the coefficients of `C = (pD)D*` are
@@ -254,7 +294,7 @@ zero-sum normalization in Corey Jones, Example 2.7, simplified using `q(q+1) = v
 
 Translation preserves oriented gaps, so the translate and dilate operations of §2.1 apply to the
 centered set. Later prime-root gap division must instead be proved from the invariance hypothesis
-itself and must not cite `hall_multiplier_translate` or this section. Hall–Ryser Theorem 3.1 and
+itself and must not cite `exists_translate_dilate_prime_of_dvd` or this section. Hall–Ryser Theorem 3.1 and
 Jones Example 2.7 are proof sources, not admitted axioms.
 
 *Needs:* §2.1; Mathlib `ZMod`, finite group rings over `ℤ` and `ZMod p`, `Finset.sum`,
@@ -285,7 +325,7 @@ For an invariant **inventory** $A\subset\{1,\dots,v-1\}$, define division closur
 
 ### 3.2 Prime-root chains and prefix closure
 
-Fix a prime $p$, a trial cap $M$, and a division-closed inventory of positive gaps. Every $g\le M$ has a unique **$p$-free root** $r$ and exponent $i\ge0$ such that $g=p^ir$ and $p\nmid r$. Define its chain and length by
+Fix a prime $p$, a trial cap $M$, and a division-closed inventory of positive gaps. Every $g\le M$ has a unique **$p$-free root** $r$ and exponent $i\ge0$ such that $g=p^ir$ and $p\nmid r$; this is Mathlib's `ordCompl`/`ordProj` pair, with `primeRoot p g` definitionally `ordCompl[p] g` and `p ^ g.factorization p` equal to `ordProj[p] g`. The existence, uniqueness and `p`-freeness are `Nat.ordProj_mul_ordCompl_eq_self` and `Nat.not_dvd_ordCompl` under `p.Prime`, so the roadmap cites them under **From Mathlib** rather than restating them as a target. Define its chain and length by
 $$
 C_{p,M}(r)=\{r,pr,\dots,p^{m-1}r\},\qquad p^{m-1}r\le M<p^mr,
 $$
@@ -366,12 +406,21 @@ This quantifies over all even cyclic planar orders and all cyclic planar differe
 
 For comparison with the recorded fixed-characteristic scores, the suggested interface
 also fixes the ternary coefficient $C_3=152063/1010880$ and the
-characteristic-five coefficient $C_5=458299/2615625$, together with their finite
-floors at $q=81$ and $q=625$. It separately records the joint binary–ternary
-coefficient $C_6=C_2-1/1296$ for orders divisible by six; that refinement has
-weaker independent-receipt coverage than the single-prime even floor, so it
-remains a later target and does not replace (3.5.3). None of these specialized
-constants asserts a coefficient uniform in the multiplier `p`.
+characteristic-five coefficient $C_5=458299/2615625$, with their finite floors at $q=81$ and
+$q=625$: every cyclic planar set of order $81$ has $G_{\max}\ge129$
+(`ternaryC3_and_q81_floor`) and every one of order $625$ has $G_{\max}\ge977$
+(`characteristicFiveC5_and_q625_floor`).
+
+Define the joint binary–ternary coefficient $C_6=C_2-1/1296=293827/2177280$, and let $c_6$ be the
+positive root of $C_6x^2+(11/27)x=1$. State the corresponding floor for orders divisible by six,
+$$
+\exists B\ge0\ \forall q\ \forall D,\quad 6\mid q\ \Longrightarrow\
+G_{\max}(D)\ge c_6q-B,\tag{3.5.4}
+$$
+as `exists_add_const_six_order_gap_floor`, with `jointSixC` and `jointSixRoot` as the coefficient
+and the root. This refinement has weaker independent-receipt coverage than the single-prime even
+floor and does not replace (3.5.3). None of these specialized constants asserts a coefficient
+uniform in the multiplier `p`.
 
 *Needs:* §3.4; Mathlib `Real.sqrt`, exact rational arithmetic.
 
@@ -398,6 +447,13 @@ For a cyclic planar set $D\subset\mathbb Z/v\mathbb Z$, a **cyclic supplier** of
 
 Fix $L<v$ and assume that some gap exceeds $L$. Choose that gap as the rotation anchor and cut there. Prove that the directed supplier of every $1\le d\le L$ lies wholly within one maximal run of gaps of length at most $L$; it cannot cross the removed gap. Hence those runs, with their original positional endpoints, form an exact-once cover through $L$. Prove the capacity count: a run with $t$ gaps has $\binom{t+1}{2}$ positional suppliers, and several runs with $s$ gaps altogether have at most $\binom{s+1}{2}$ suppliers. The transfer is only necessary. Neither an abstract exact-once cover nor its mask supplies a cyclic order, compatible endpoints, or a planar set.
 
+The predicate `ShortArcSupplier` does **not** encode the anchor. Its last clause (every gap
+starting at a mark of the closed arc, other than `x + d`, has length at most `L`) already follows
+from `x + d ∈ D` and `d.val ≤ L`, since such a gap ends at or before `x + d`. After the transfer
+the anchor is therefore redundant: the predicate is "the supplier of `d`, and `d.val ≤ L`", and the
+hypothesis `hL` of `existsUnique_shortArcSupplier` is not used. What the anchor buys is the *cut*,
+not the predicate; record that rather than letting the name imply more than the definition says.
+
 *Needs:* §§2.1–2.2, §4.1; `Finset.IsSidon.existsUnique_sub_of_card_mul_card_sub_one_eq` through §2.1.
 
 **Checks.**
@@ -415,7 +471,15 @@ g_{(j)}\le 1+\frac{j(j-1)}2\qquad(1\le j\le k),\tag{4.3.1}
 $$
 by observing that $j-1$ short gaps offer at most $j(j-1)/2$ suppliers, one fewer than the required cutoff.
 
-More generally, if a rigorous finite computation establishes CoverBound $(L,j)$, prove that its output can be used as a rank row in any later inventory without reasserting planar realizability. Thus stronger cap sequences obtained from exact-cover searches are **certified inputs to a necessary relaxation**, not cyclic gap sequences. Include a negative control: a proposed cap that lacks the corresponding CoverBound proof must not be inserted into the inventory API.
+The interface is a hypothesis, not a computation: `CoverBound L j` means every exact-once cover
+through `L` uses at least `j` gaps, and `rankRow_of_coverBound` turns such a row into
+`j ≤ #{g ∈ gapInventory D : g ≤ L}` for every cyclic planar set. `labelledHalvingInventory_of_coverBound`
+carries a whole staircase of `CoverBound` rows plus doubling invariance to
+`RankedInventory T (q+1) (gapInventory D) ∧ HalvingClosed (gapInventory D)`; and
+`largestGap_gt_of_inventory_exclusion` turns an exclusion of exact-sum labelled halving inventories
+at cap `M` into `M < largestGap D`. More generally, if a rigorous finite computation establishes
+CoverBound $(L,j)$, prove that its output can be used as a rank row in any later inventory without
+reasserting planar realizability. Thus stronger cap sequences obtained from exact-cover searches are **certified inputs to a necessary relaxation**, not cyclic gap sequences. Include a negative control: a proposed cap that lacks the corresponding CoverBound proof must not be inserted into the inventory API.
 
 *Needs:* §4.2; Mathlib `Finset.sort`, `List.Sorted`, finite cardinalities.
 
@@ -452,7 +516,7 @@ x-1/2,&1\le x\le\sqrt2,\\
 x/\sqrt2-(\sqrt2-1)^2/2,&x\ge\sqrt2.
 \end{cases}\tag{4.4.3}
 $$
-Prove continuity at $1$ and $\sqrt2$, that $f(x)/x$ is nondecreasing for $x>0$, and that $\lambda=5/\sqrt2-2$ is the unique solution of $f(\lambda)=1$ in the third piece. Use $H=\sqrt L+O(L^{1/4})$ and $K=\sqrt{2L}+O(L^{1/4})$ from the elementary bounded-Sidon estimate, sum the short gaps as in the source proof, and obtain the fully quantified asymptotic target: there is a constant $B$ such that for every cyclic planar order $q$ and every cyclic planar set $D$ of that order,
+Prove continuity at $1$ and $\sqrt2$, that $f(x)/x$ is nondecreasing for $x>0$, and that $\lambda=5/\sqrt2-2$ is the unique solution of $f(\lambda)=1$ in the third piece. Use $H=\sqrt L+O(L^{1/4})$ and $K=\sqrt{2L}+O(L^{1/4})$ from the elementary bounded-Sidon estimate and sum the short gaps: the envelope gives at least $\lambda\sqrt L-O(L^{1/4})$ gaps of length at most $L$, so $g_{(j)}\le(j/\lambda)^2+O(j^{3/2})$; against the distinctness caps $g_{(j)}\le G-(k-j)$ this costs $(2\lambda/3)(q/2)^{3/2}+O(q^{5/4})$ in the count $(q+1)G-q(q+1)/2\ge v$, which yields $G\ge3q/2+\lambda\sqrt q/(3\sqrt2)-O(q^{1/4})$. The two stated constants are the two values of $\lambda$: $\lambda=5/\sqrt2-2$ gives $(5-2\sqrt2)/6$, and the one-window case $\lambda=3/2$ gives $1/(2\sqrt2)$. Obtain the fully quantified asymptotic target: there is a constant $B$ such that for every cyclic planar order $q$ and every cyclic planar set $D$ of that order,
 $$
 G_{\max}(D)\ge\frac32q+\frac{5-2\sqrt2}{6}\sqrt q-Bq^{1/4}.\tag{4.4.4}
 $$
@@ -474,13 +538,24 @@ Formalize two separate finite facts rather than hiding them in an optimization b
    has $13$ marks and $78$ distinct positive differences. It covers $1,\dots,60$ exactly once and omits $61$.
 2. **Exclusion interface.** A complete split-run traversal, with its capacity bounds and an independent prefix traversal, certifies CoverBound $(L,j)$. Its output must state which run partitions were excluded and must not depend on a heuristic pruning rule.
 
-Set as finite certificate targets $\operatorname{RelaxMax}(11)=47$ and $\operatorname{RelaxMax}(12)=60$, together with the exhibited $13$-gap cover through $61$. Deduce that exactly $12$ gaps are needed for every cutoff $48\le L\le60$, while $13$ gaps are needed and suffice at $L=61$. Deduce also the strengthened rank-$13$ input used in §4.3.
+The finite facts are **inputs, not admitted targets**. The values $\operatorname{RelaxMax}(11)=47$,
+$\operatorname{RelaxMax}(12)=60$ and the exhibited $13$-gap cover through $61$ are worked examples
+(W4 below), each carrying the receipt of the exhaustive traversal that established it. What the
+roadmap proves is the deduction: `singleRunCoverMaximumMarks_thirteen_of_exclusion` takes
+$$\neg\,\exists\ \text{runs},\ \operatorname{totalRunGaps}(\text{runs})\le12\ \wedge\
+\operatorname{MultiRunCover}(\text{runs},61)$$
+as a hypothesis and concludes $L_{\max}(13)=60$. From the same premise exactly $12$ gaps are needed
+for every cutoff $48\le L\le60$, while $13$ gaps are needed and suffice at $L=61$; so the finite
+premise can be discharged later by a certified traversal without changing the interface.
 
 The **cover-maximum** convention uses marks and is stricter than $\operatorname{RunMax}$: for $n\ge1$, $L_{\max}(n)$ is the greatest $L$ for which one normalized $n$-mark **Golomb ruler** supplies each distance $1,\dots,L$ exactly once. Thus $L_{\max}(n)\le\operatorname{RunMax}(n)$. From the same two facts prove the requested deduction
 $$
 L_{\max}(13)=60.\tag{4.5.1}
 $$
-Indeed, the displayed one-run $13$-mark witness gives $L_{\max}(13)\ge60$. If a one-run $13$-mark cover reached $61$, it would be a $12$-gap relaxed cover through $61$, contradicting $\operatorname{RelaxMax}(12)=60$. The stronger exclusion over all run splits is exactly what discharges the upper bound; the raw witness alone cannot do so. Do not confuse this with older values at fewer marks or with the number of gaps, which is $12$ here.
+Indeed, the displayed one-run $13$-mark witness gives $L_{\max}(13)\ge60$. If a one-run $13$-mark
+cover reached $61$, it would be a $12$-gap relaxed cover through $61$, contradicting the exclusion
+hypothesis. The stronger exclusion over all run splits is exactly what discharges the upper bound;
+the raw witness alone cannot do so. Do not confuse this with older values at fewer marks or with the number of gaps, which is $12$ here.
 
 *Needs:* §4.3; Mathlib `List`, `Finset`, decidable finite comparisons.
 
@@ -505,7 +580,11 @@ d\sum_{g\in A}g\le uk-\sum_{(j,T,w)}jw+
 $$
 including the empty prefix. This independently maximizes each odd-root contribution and is therefore only an upper bound. If $A$ models a planar gap inventory, $\sum A=v$. Consequently $dv>\mathrm{RHS}$, where $\mathrm{RHS}$ denotes the right-hand side of (4.6.1), refutes cap $M$; equality or the reverse inequality draws no planar conclusion. Prove the corresponding threshold test: if $J(k,M)$ is the exact maximum sum of all rank-admissible halving-prefix inventories at cap $M$ and $J(k,M)<v$, then every doubling-invariant planar set has a gap of at least $M+1$.
 
-Define separate LP-relaxation and integer-inventory predicates. Exact rational dual feasibility may certify the former; exact integer maxima require an integral witness and a complete integer argument. Never infer cyclic order, compatible arcs, planar realization, or an exact all-planar minimum from these predicates.
+Define separate LP-relaxation and integer-inventory predicates. Exact rational dual feasibility may
+certify the former; exact integer maxima require an integral witness and a complete integer
+argument. The four exact maxima quoted below (16426 and 16538 generic, 16450 and 16569 labelled at
+`k = 129`; 65680 and 65914 at `k = 257`) are **premises** of these interfaces, recorded with their
+receipts in the worked examples; none of them is an admitted target, and none is a planar minimum. Never infer cyclic order, compatible arcs, planar realization, or an exact all-planar minimum from these predicates.
 
 *Needs:* §§3.1–3.2, §4.3; Mathlib `Finset`, `Int`, `Rat`, exact finite sums.
 
@@ -514,6 +593,22 @@ Define separate LP-relaxation and integer-inventory predicates. Exact rational d
 - With the stronger short-label ranks, exact-sum inventory cap $210$ at $q=128$ is rejected and the first allowed exact-sum cap is $211$; the analogous exact-sum cap at $q=256$ is $418$. At $q=512$, cap $829$ is only a threshold-feasible record with witness sum $262760\ge262657$, not an exact-sum witness.
 - Small exact maxima include $J(17,28)=270<273$ and $J(17,29)=283$, and $J(33,54)=1051<1057$ and $J(33,55)=1077$. Thus the corresponding doubling-invariant lower floors are $29$ at $q=16$ and $55$ at $q=32$. At $q=64$, the floor remains $107$.
 - None of these inventory caps replaces the all-planar values $76,185,245,464$ at $q=32,64,81,128$.
+
+### 4.7 Sanity checks, not mathematics
+
+Several admitted declarations exist to pin a convention or to make a later computation re-usable, and
+prove nothing a reader would quote. They are listed here so that none of them is mistaken for a
+result: `jointSixC_exact` and the arithmetic conjunct of `binaryC2_exact` (definitional unfoldings;
+the content of (3.5.1) is the *evaluation* of (3.4.1), not the bare fraction);
+`cutAt_excess_identity` (a rearrangement of `k² − N = q + G − 1`, true for every integer `q, G`);
+`runSupplyCount_eq_one_iff` (a cardinality unfolding); `MultiRunCover.mono` (monotonicity in the
+cutoff); `gap_division_of_invariant_not_planar` and its specialisations
+`exists_gap_halving_of_doubling_invariant` and `exists_gap_odd_root` (the `p = 2` instances of
+`exists_gap_prime_division` and `exists_gap_primePow_division`); `atLeastOnce_not_exactOnce_example`,
+`window_ledger_014`, `window_014_moments` and the separate `611` comparison (worked instances);
+`rotationAnchoredSuppliers_not_all_infixes` (true because `2 > 1`, not because an anchor is encoded);
+and `relaxedCoverMaximumMarks`, which no statement uses. None of them certifies an inequality, an
+optimality claim or a planar statement, and none should be cited as one.
 
 ## Worked examples
 
@@ -524,7 +619,28 @@ The following examples pin conventions and consumers; they are not new census cl
    and the exact identity is $k^2-N=4=7-0-0-3$.
 2. **A common center on the Fano clock.** For $D=\{0,1,3\}\subset\mathbb Z/7\mathbb Z$, $q=2$ and $\sum D=4$, so $c=-q\sum D=-8=6$. Then $D-c=\{1,2,4\}$, its coordinate sum is zero, and $2(D-c)=D-c$. Its oriented gaps remain $1,2,4$; cutting at $4$ supplies the run $(0,1,3)$ and the exact short cover through $3$.
 3. **A strict integer score.** The $q=32768$ example in §3.3 is deliberately not an asymptotic fit: direct chain summation gives $28991824944<28991914011=bv$, hence $G\ge52457$. The same method at a non-strict boundary would prove nothing about existence.
-4. **Staircase versus planar census.** The one-run $13$-mark witness at cutoff $60$ and the two-run $13$-gap witness at cutoff $61$ demonstrate why marks and gaps must be named separately. Together with the complete exclusion they give $L_{\max}(13)=60$ and relaxed minimum $13$ at $61$, respectively. Neither example constructs a cyclic planar set.
+4. **Staircase versus planar census.** The one-run $13$-mark witness at cutoff $60$ and the two-run
+   $13$-gap witness at cutoff $61$ demonstrate why marks and gaps must be named separately. Together
+   with the complete exclusion they give $L_{\max}(13)=60$ and relaxed minimum $13$ at $61$,
+   respectively. Neither example constructs a cyclic planar set. **Receipts:** the six-gap word
+   $(1,3,6,2,5,14)$ supplies $1,\dots,14$ exactly once; the small relaxed maxima are
+   $0,1,3,6,9,13$ for $0,\dots,5$ gaps (no-pruning enumeration); the $11$-gap and $12$-gap
+   exclusions through $48$ and through $61$ are complete traversals over every run split, replayed
+   twice with independent programs. Note the vocabulary: $L_{\max}$ counts **marks**, the relaxed
+   maxima count **gaps**, and $T_j=\operatorname{RelaxMax}(j-1)+1$.",
+   '4.1')
+# append a new worked example on the inventories
+rep(6. **Inventory relaxations at $k=129$ and $k=257$.** These are necessary-condition computations,
+   not planar minima, and they are premises for `largestGap_gt_of_inventory_exclusion`. Generic
+   triangular ranks at $k=129$, $v=16513$: exact integer maximum $16426$ at cap $209$ and $16538$
+   at cap $210$, so cap $210$ is the first cap at which the sum $v$ is reachable; the LP value
+   $49621/3$ at cap $210$ is fractional data and its floor is $16540$, which is why an integrality
+   argument is needed. Labelled ranks: $16450$ at cap $210$ and $16569$ at cap $211$, so no labelled
+   inventory at cap $210$ reaches $v$ while an exact-sum witness at cap $211$ does; at $k=257$ the
+   same pair is $65680$ at cap $417$ and $65914$ at cap $418$. All four maxima were recomputed
+   exactly here (0/1 MILP, exact rational dual certificates, and a solver-free branch and bound).
+
+## Downstream consumers
 5. **Inventory versus exact planar minima.** At $q=128$, the generic-rank inventory threshold $210$, the stronger short-label exact-sum cap $211$, and the all-planar minimum $464$ answer different questions. Likewise $q=32,64,81,128$ have all-planar example values $76,185,245,464$, while the doubling-invariant lower floors at $q=16,32$ are $29,55$. The data must not be merged into one table with a shared heading “exact minimum”.
 
 ## Downstream consumers

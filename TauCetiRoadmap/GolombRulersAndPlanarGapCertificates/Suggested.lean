@@ -184,7 +184,7 @@ theorem lagCount_le_one_of_isSidon {A : Finset ℤ} (hA : A.IsSidon) {d : ℤ} (
   sorry
 
 /-- Target 1.2.7: in a Sidon set, used and missing short lags give the triangular budget. -/
-theorem usedLagWeight_add_shortLagDeficit {A : Finset ℤ} (hA : A.IsSidon) (u : ℕ) :
+theorem usedLagWeight_add_shortLagDeficit (A : Finset ℤ) (u : ℕ) :
     usedLagWeight A u + shortLagDeficit A u = (u : ℚ) * (u - 1) / 2 := by
   sorry
 
@@ -217,7 +217,7 @@ def INTERIOR (A : Finset ℤ) (N u : ℕ) : ℚ :=
 
 /-- Target 1.3.1: the exact concrete ledger `k²-N=BOUND-EDGE-LAG-INTERIOR`. -/
 theorem window_ledger_identity {A : Finset ℤ} {N u : ℕ} (hu : 0 < u) (huN : u ≤ N)
-    (hA : A ⊆ Finset.Icc 0 ((N : ℤ) - 1)) (hSidon : A.IsSidon) :
+    (hA : A ⊆ Finset.Icc 0 ((N : ℤ) - 1)) :
     (A.card : ℚ) ^ 2 - N = BOUND N u A.card - EDGE A N u - LAG A N u - INTERIOR A N u := by
   sorry
 
@@ -641,14 +641,10 @@ def binaryRoot : ℝ := quadraticRoot binaryC2 (11 / 27)
 /-- Leading root for the joint chains when `6|q`. -/
 def jointSixRoot : ℝ := quadraticRoot jointSixC (11 / 27)
 
-/-- Target 3.2.1: every nonzero integer has a unique `p`-free root and exponent. -/
-theorem eq_primeRoot_mul_pow_factorization {p g : ℕ} (hp : p.Prime) (hg : 0 < g) :
-    g = primeRoot p g * p ^ g.factorization p ∧ ¬ p ∣ primeRoot p g := by
-  sorry
-
 /-- Target 3.2.2: a chain-closed capped inventory is exactly a union of root prefixes. -/
-theorem primeChainClosed_iff_prefix_selection {p G : ℕ} (hp : p.Prime) (I : Finset ℕ) :
-    I ⊆ Finset.Icc 1 G ∧ PrimeChainClosed p I ↔
+theorem primeChainClosed_iff_prefix_selection {p G : ℕ} (hp : p.Prime) (I : Finset ℕ)
+    (hI : I ⊆ Finset.Icc 1 G) :
+    PrimeChainClosed p I ↔
       ∀ r ∈ chainRoots p G, ∃ m, m ≤ chainLength p G r ∧
         I.filter (fun g => primeRoot p g = r) = rootPrefixWithin p G r m := by
   sorry
@@ -819,20 +815,10 @@ theorem exists_multiRunCover_planar_short_gaps {q L : ℕ}
       totalRunGaps runs = ((gapInventory D).filter fun g => g ≤ L).card := by
   sorry
 
-/-- Target 4.1.5: the bounded-cardinality relaxed maxima are `47` and `60`. -/
-theorem relaxedCoverMaximum_eleven_and_twelve :
-    relaxedCoverMaximum 11 = 47 ∧ relaxedCoverMaximum 12 = 60 ∧
-      MultiRunCover [staircase60Gaps] 60 ∧ IsGolombWord staircase60Gaps ∧
-      runSupplyCount staircase60Gaps 61 = 0 := by
-  sorry
-
-/-- Target 4.1.6: no configuration with at most twelve gaps covers cutoff `61`. -/
-theorem relaxed_staircase_sixty_one_exclusion :
-    ¬ ∃ runs, totalRunGaps runs ≤ 12 ∧ MultiRunCover runs 61 := by
-  sorry
-
-/-- Target 4.1.7: consequently one normalized thirteen-mark Golomb ruler has `L_max = 60`. -/
-theorem singleRunCoverMaximumMarks_thirteen : singleRunCoverMaximumMarks 13 = 60 := by
+/-- Target 4.1.5: the thirteen-mark witness and the twelve-gap exclusion give `L_max(13) = 60`. -/
+theorem singleRunCoverMaximumMarks_thirteen_of_exclusion
+    (h : ¬ ∃ runs, totalRunGaps runs ≤ 12 ∧ MultiRunCover runs 61) :
+    singleRunCoverMaximumMarks 13 = 60 := by
   sorry
 
 /-- Target 4.1.8: difference bases differ, while thirteen relaxed gaps do cover cutoff `61`. -/
@@ -965,17 +951,22 @@ theorem rankedInventory_triangular_planar_gaps {q : ℕ}
     RankedInventory triangularRankThreshold (q + 1) (gapInventory D) := by
   sorry
 
-/-- Target 4.3.2: the exact multi-run cap transfer makes the stronger labelled rows sound. -/
-theorem rankedInventory_labelled_planar_gaps {q : ℕ}
-    {D : Finset (ZMod (q ^ 2 + q + 1))} (hq : 0 < q) (hD : IsCyclicPlanar q D) :
-    RankedInventory labelledRankThreshold (q + 1) (gapInventory D) := by
+/-- A cap `L` forces `j` gaps: every exact-once cover through `L` uses at least `j` gaps. -/
+def CoverBound (L j : ℕ) : Prop :=
+  ∀ runs : List (List ℕ), MultiRunCover runs L → j ≤ totalRunGaps runs
+
+/-- Target 4.3.2: a certified `CoverBound` row transfers to every planar gap inventory. -/
+theorem rankRow_of_coverBound {q L j : ℕ} {D : Finset (ZMod (q ^ 2 + q + 1))}
+    (hq : 0 < q) (hD : IsCyclicPlanar q D) (h : CoverBound L j) :
+    j ≤ ((gapInventory D).filter fun g => g ≤ L).card := by
   sorry
 
-/-- Target 4.3.3: adding doubling invariance gives a sound labelled halving inventory. -/
-theorem labelledHalvingInventory_planar_gaps {q : ℕ}
-    {D : Finset (ZMod (q ^ 2 + q + 1))} (hq : 0 < q) (hD : IsCyclicPlanar q D)
-    (hinv : IsMultiplierInvariant D 2) :
-    LabelledHalvingInventory (q + 1) (gapInventory D) := by
+/-- Target 4.3.3: a certified staircase of `CoverBound` rows, with doubling invariance,
+gives a sound labelled halving inventory. -/
+theorem labelledHalvingInventory_of_coverBound {q : ℕ} {D : Finset (ZMod (q ^ 2 + q + 1))}
+    (hq : 0 < q) (hD : IsCyclicPlanar q D) (hinv : IsMultiplierInvariant D 2)
+    (T : ℕ → ℕ) (hT : ∀ j ∈ Finset.Icc 1 (q + 1), CoverBound (T j) j) :
+    RankedInventory T (q + 1) (gapInventory D) ∧ HalvingClosed (gapInventory D) := by
   sorry
 
 /-- Target 4.3.4: nonnegative rank multipliers give the signed weighted inventory inequality. -/
@@ -986,26 +977,12 @@ theorem inventory_rankWeight_bound {d u : ℤ} {w : ℕ → ℤ} {T : ℕ → �
       ∑ g ∈ I, rankWeight d u w T J g := by
   sorry
 
-/-- Target 4.3.5: generic rank-plus-halving inventories at cap `209` cannot reach `16513`. -/
-theorem generic_k129_cap209_exclusion : ¬ ∃ I,
-    GenericHalvingInventory 129 I ∧ InventoryCap 209 I ∧ 16513 ≤ I.sum id := by
-  sorry
-
-/-- Target 4.3.6: the scoped generic cap-`210` witness has sum `16538`. -/
-theorem generic_k129_cap210_witness : ∃ I,
-    GenericHalvingInventory 129 I ∧ InventoryCap 210 I ∧ I.sum id = 16538 := by
-  sorry
-
-/-- Target 4.3.7: the stronger labelled model has exact-sum relaxation cap `211` at order `128`. -/
-theorem labelled_q128_exactSum_cap211 :
-    (¬ ∃ I, LabelledHalvingInventory 129 I ∧ InventoryCap 210 I ∧ 16513 ≤ I.sum id) ∧
-      ∃ I, LabelledHalvingInventory 129 I ∧ InventoryCap 211 I ∧ I.sum id = 16513 := by
-  sorry
-
-/-- Target 4.3.8: the stronger labelled model has exact-sum relaxation cap `418` at order `256`. -/
-theorem labelled_q256_exactSum_cap418 :
-    (¬ ∃ I, LabelledHalvingInventory 257 I ∧ InventoryCap 417 I ∧ 65793 ≤ I.sum id) ∧
-      ∃ I, LabelledHalvingInventory 257 I ∧ InventoryCap 418 I ∧ I.sum id = 65793 := by
+/-- Target 4.3.5: an inventory exclusion at cap `M` forces a gap above `M`. -/
+theorem largestGap_gt_of_inventory_exclusion {q M : ℕ} {D : Finset (ZMod (q ^ 2 + q + 1))}
+    (hq : 0 < q) (hD : IsCyclicPlanar q D) (hinv : IsMultiplierInvariant D 2)
+    (hM : ∀ I : Finset ℕ, LabelledHalvingInventory (q + 1) I → InventoryCap M I →
+      I.sum id ≠ q ^ 2 + q + 1) :
+    M < largestGap D := by
   sorry
 
 end TauCetiRoadmap.GolombRulersAndPlanarGapCertificates
