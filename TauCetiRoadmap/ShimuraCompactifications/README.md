@@ -32,14 +32,14 @@ primes and `p = 2`. Koecher's principle holds for g > 1 and a regular admissible
 algebra over a suitable ring inverting the discriminant and the norm of the level: sections of the
 weight-κ line on the open moduli space extend uniquely to the toroidal model.
 
-The arithmetic input to Koecher's principle is stated in `Suggested.lean`. Let g > 1 and let U have
+The arithmetic input to Koecher's principle is a theorem of Tau Ceti. Let g > 1 and let U have
 finite index in the units of the integers of F. For any commutative ring R, suppose a : F → R
 satisfies a(u²ξ) = c(u, ξ)·a(ξ) for u in U, with each c(u, ξ) a unit of R. Suppose also that a fixed
 positive combination of the real embeddings of ξ is bounded below where a(ξ) ≠ 0. Then every such ξ
 is 0 or totally positive. For F = ℚ(√5), the traces of the multiples u²ξ of a nonzero, not totally
 positive ξ are unbounded below.
 
-`Suggested.lean` also states the scheme theorem used for global functions on the boundary. For a
+`Suggested.lean` states the scheme theorem used for global functions on the boundary. For a
 proper flat morphism of finite presentation with geometrically reduced, geometrically connected
 fibres, after any base change, the functions on an open of the base are exactly those on its
 preimage.
@@ -70,7 +70,7 @@ Klingen correspondence, uses Layer 4). Layer 7 assembles Layers 0–6 into integ
 compactifications. Layer 8 uses Layers 0, 1, 4 and 6 and the generic results 7.32–7.33, but not the
 good-prime models of Layer 7: its Hilbert models at primes dividing the discriminant are built
 directly, by Layer 0 charts, Layer 6 families and the gluing theorem 8.57. The elementary arithmetic of 8.1–8.8 and 8.16–8.20 is independent of everything else.
-Its Koecher support theorem 8.5 is stated in `Suggested.lean`.
+Its Koecher support theorem 8.5 is a theorem of Tau Ceti.
 
 Numerical labels are reference labels. Build 0.21 before 0.8; 2.8 before 2.5 and 2.10 before
 2.9; 6.8 before 6.6; 7.32–7.33 before 7.13–7.16, and 7.31 before 7.20–7.22. In Layer 8,
@@ -568,7 +568,7 @@ p. 445). *Needs:* 0.10, 0.12; SchemeAndStackFoundations Layer 0.
 
 ### 0.19 Completed regular charts
 
-Prove `TauCeti.Toric.completedChart_coeff`: for `r > 0` the `t`-adic completion
+Prove that for `r > 0` the `t`-adic completion
 `lim_h A_R/(t^h)` is identified with families `c_{a,b}`, `(a, b) ∈ ℕ^r × ℤ^s`, such that for each
 `h > 0` only finitely many nonzero `c_{a,b}` have `a ∉ (h, …, h) + ℕ^r`, with multiplication the
 convolution, finite in each quotient. Sections with finite poles belong to the localization
@@ -580,6 +580,10 @@ morphism) under that layer's hypotheses. The condition is finiteness outside eve
 is not the full power-series ring, and arbitrary localizations or tensor products are not claimed to
 commute with completion. The quotient `A_R/(t^h)` has the monomial basis with some `a_i < h`
 ([Dimitrov], §2, pp. 529–530). *Needs:* 0.16, 0.18; AdicSpacesPartIII F0.
+
+*In Tau Ceti:* `TauCeti.Toric.completedChartCoeffEquiv`, `TauCeti.Toric.completedChartFamilies`,
+`TauCeti.Toric.completedChartCoeff_mul` (the coefficient families and their convolution product; the
+localization, the naturality in `R` and the comparison with AdicSpacesPartIII F0 are not part of them).
 
 **Checks.**
 
@@ -3172,6 +3176,8 @@ positive power lies in `U` (`Subgroup.exists_pow_mem_of_index_ne_zero`) ([Dimitr
 `NumberField.Units.sum_mult_mul_log`, `NumberField.Units.pos_at_place`,
 `NumberField.IsTotallyReal.mult_eq`, `Subgroup.exists_pow_mem_of_index_ne_zero`.
 
+*In Tau Ceti:* `NumberField.Units.exists_mem_one_lt_and_forall_ne_lt_one`.
+
 **Checks.**
 
 - Over `ℚ` every unit has absolute value `1`, so the hypothesis on the number of places is needed.
@@ -3184,6 +3190,8 @@ Prove that a nonzero element of `F` that is not totally positive has a negative 
 (`NumberField.isTotallyPositive_iff`) and use injectivity of `τ_w`. Dimitrov's argument needs `ξ ≠ 0`
 explicitly: the exponent `0` is not excluded in the printed contradiction ([Dimitrov], proof of
 Théorème 8.3, p. 547). *Needs:* Tau Ceti `NumberField.isTotallyPositive_iff`.
+
+*In Tau Ceti:* `NumberField.not_isTotallyPositive_iff_exists_lt_zero`.
 
 **Checks.**
 
@@ -3198,6 +3206,8 @@ not totally positive and `y_w > 0` for all `w`, then for every real `B` some `u 
 (8.1); for `u = v^n` the `w_0` term tends to `−∞` and the others to `0` ([Dimitrov], proof of
 Théorème 8.3, p. 547). The vector `y` lies in the open positive cone; it need not come from `F`.
 *Needs:* 8.1, 8.2; Mathlib `tendsto_pow_atTop_atTop_of_one_lt`, `tendsto_pow_atTop_nhds_zero_of_lt_one`.
+
+*In Tau Ceti:* `TauCeti.HilbertCusp.exists_mem_sum_lt_of_not_isTotallyPositive`.
 
 **Checks.**
 
@@ -3220,13 +3230,16 @@ definition of `R_C^{(κ)}(R)` after it, p. 546). *Needs:* Mathlib `Units.mul_rig
 
 ### 8.5 Koecher support for coefficient families
 
-Prove `HilbertCusp.bounded_cusp_support_is_positive`: with `[F : ℚ] > 1`, `U` of finite index, `a`
+Prove that with `[F : ℚ] > 1`, `U` of finite index, `a`
 unit-covariant as in 8.4, and `y` with all `y_w > 0` and `B` such that `B ≤ ∑_w τ_w(ξ) y_w` whenever
 `a(ξ) ≠ 0`, every `ξ` with `a(ξ) ≠ 0` is `0` or totally positive. A nonzero coefficient at a nonzero,
 not totally positive `ξ` would propagate along the unit orbit (8.4) to pairings below `B` (8.3)
 ([Dimitrov], proof of Théorème 8.3, p. 547). This is a statement about coefficient families; the
-geometric bound comes from 8.9. This arithmetic theorem is stated in `Suggested.lean`.
+geometric bound comes from 8.9.
 *Needs:* 8.3, 8.4.
+
+*In Tau Ceti:* `TauCeti.HilbertCusp.bounded_cusp_support_is_positive` (coefficients in any monoid with
+zero).
 
 **Checks.**
 
@@ -3256,6 +3269,8 @@ Prove the constant-coefficient identity: under the covariance of 8.4, `(c(u, 0) 
 for every `u`, since `u² · 0 = 0`. For Dimitrov's weight law the cyclotomic phase at `0` is `1`
 ([Dimitrov], Proposition 8.5(iii), p. 548). *Needs:* 8.4.
 
+*In Tau Ceti:* `TauCeti.HilbertCusp.sub_one_mul_apply_zero_eq_zero`.
+
 **Checks.**
 
 - This does not give `a(0) = 0` over a ring with zero divisors.
@@ -3266,6 +3281,8 @@ for every `u`, since `u² · 0 = 0`. For Dimitrov's weight law the cyclotomic ph
 Prove that the constant term vanishes: if for some `u` multiplication by `c(u, 0) − 1` on
 `R` is injective, then `a(0) = 0`. Injectivity cannot be replaced by `c(u, 0) ≠ 1` over a general ring
 ([Dimitrov], Proposition 8.5(iii), p. 548). *Needs:* 8.7.
+
+*In Tau Ceti:* `TauCeti.HilbertCusp.apply_zero_eq_zero_of_isLeftRegular`.
 
 **Checks.**
 
