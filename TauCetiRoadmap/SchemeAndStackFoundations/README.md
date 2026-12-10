@@ -6155,15 +6155,16 @@ use:
 - `charEigenspace_eq_ker`: for a generating set `S` of `G`, `M^ψ` is the kernel of the `R`-linear
   map `M → ∏_{g ∈ S} M`, `m ↦ (g · m − ψ(g) m)_g`; for finitely generated `G`, `S` can be chosen
   finite, and then the product is finite.
-- `charEigenspace_eq_weightSpace`, `charEigenspaceHomEquiv`: the library has the `R`-linear
+- `charEigenspaceHomEquiv`: the library has the `R`-linear
   equivalence `f ↦ f(1)` from intertwining maps `R(ψ) → M` onto the weight space
   `Representation.weightSpace ρ ((Units.coeHom R).comp ψ)`
   (`Representation.intertwiningMapOfLinearCharacterEquiv ψ ρ`,
   `TauCeti/RepresentationTheory/LinearCharacter/Intertwining.lean`), and
   `Representation.weightSpace_eq_iInf_eigenspace` (`TauCeti/RepresentationTheory/WeightSpace.lean`)
-  writes that weight space as `⨅ g, Module.End.eigenspace (ρ g) (ψ g)`. The targets are the
-  equality of that weight space with `Representation.charEigenspace ρ ψ`, the equivalence
-  `f ↦ f(1)` from intertwining maps `R(ψ) → M` onto `M^ψ` obtained by transport along it, and its
+  writes that weight space as `⨅ g, Module.End.eigenspace (ρ g) (ψ g)`, which is
+  `Representation.charEigenspace ρ ψ` by definition. The targets are the equivalence
+  `f ↦ f(1)` from intertwining maps `R(ψ) → M` onto `M^ψ` obtained by transport along that
+  equality, and its
   naturality in `M`: for an intertwining map `u : M → M'` it carries `f ↦ u ∘ f` to
   `Representation.IntertwiningMap.charEigenspaceMap u` (for `ψ = 1` this follows from Mathlib's
   `Rep.invariantsAdjunction`). Hence `M ↦ M^ψ` preserves all limits, in particular it is left exact
@@ -6249,7 +6250,8 @@ by `EquivariantModules.pullbackOfInvariant` and `G` acting trivially on `E`, the
 (for `q` finite, `Y` locally Noetherian, `F` coherent and `G` finitely generated, `q_* F` and
 `(q_* F)^ψ` are coherent).
 
-*Needs:* §1.17 (the quotient `X/G` with `O_{X/G} = (q_* O_X)^G`), §2.23; Mathlib `Representation`,
+*Needs:* §0.4 (quasi-coherence of `q_* F`), §1.17 (the quotient `X/G` with `O_{X/G} = (q_* O_X)^G`),
+§2.23; Mathlib `Representation`,
 `Representation.invariants`, `Representation.IntertwiningMap`, `Representation.linHom`,
 `Representation.tprod`, `Rep.invariantsAdjunction`, `Module.End.eigenspace`, `Module.Flat`,
 `AdicCompletion.flat_of_isNoetherian`, `SheafOfModules`; Tau Ceti `Representation.charEigenspace`
@@ -6260,6 +6262,8 @@ and the lemmas on it named above, `Representation.ofLinearCharacter`, `Represent
 `Representation.invariantsBaseChangeEquivOfIsUnit`,
 `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel`,
 `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
+`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite` (coherence of `q_* F`
+for `q` finite and `Y` locally Noetherian),
 `TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf` (coherent sheaves).
 
 **Checks.**
@@ -9969,6 +9973,10 @@ comparison `ν` with its change of coefficient universe (§2.10).
   `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
   `TauCeti/AlgebraicGeometry/Modules/Biprod.lean`: kernels and binary direct sums of quasi-coherent
   modules are quasi-coherent; §2.23a's `eigenSheaf_isQuasicoherent`.
+- `AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite`,
+  `TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Pushforward/Finite.lean`: the push-forward of a
+  quasi-coherent module of finite type along a finite morphism to a locally Noetherian scheme is
+  finitely presented; §2.23a's `quotientEigenSheaf_coherent`.
 - `AdicCompletion.faithfullyFlat_of_le_jacobson`,
   `TauCeti/RingTheory/AdicCompletion/Flat/Basic.lean`, and
   `Module.exists_flat_localizedModule_away_of_finiteType`,
