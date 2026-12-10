@@ -1,0 +1,12 @@
+# Progress log: SteinFunctionAlgebras
+
+An append-only record of what landed on the SteinFunctionAlgebras roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"3e9fb93d70281d8d07e6575307899573a0266e0a","prs":[55029],"roadmap":"SteinFunctionAlgebras","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883"}-->
+## SteinFunctionAlgebras: 2026-12-09 to 2026-12-09 (`3e9fb93` to `2843bb3`)
+
+The first work recorded for this roadmap is a set of explicit holomorphic-hull computations in Layer 0, all from TauCeti#55029. The main bound is that [the holomorphic hull of any subset of a complex normed space lies in its closed real convex hull](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Stein/Hull.html#TauCeti.mholomorphicHull_subset_closedConvexHull). It follows that [every closed convex set is its own hull](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Stein/Hull.html#Convex.mholomorphicHull_eq). This settles the roadmap's own checks: [the hull of a closed ball is the ball](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Stein/Hull.html#TauCeti.mholomorphicHull_closedBall), and so is [the hull of a closed polydisc](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Stein/Hull.html#TauCeti.mholomorphicHull_pi_closedBall), while [the hull of a sphere is the closed ball it bounds](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Stein/Hull.html#TauCeti.mholomorphicHull_sphere). On any Stein manifold, [a point is its own hull](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Stein/Hull.html#TauCeti.mholomorphicHull_singleton). There are also versions relative to an open set `Ω ⊆ ℂ`: there, for example, [the hull of a closed convex set is its intersection with `Ω`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Stein/Hull.html#Convex.holomorphicHull_eq_inter), and the real axis is its own hull under entire functions.
+
+The general Layer 0 statements do not appear here: the compact-hull criterion and the basic Stein API (Hausdorffness, the zero-dimensional case, finiteness of compact Stein manifolds). Neither does the `ℂ^*` annulus check. This window adds nothing to the embedding, character, automatic-holomorphy, Cousin II or reconstruction layers.
