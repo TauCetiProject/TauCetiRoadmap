@@ -1246,11 +1246,11 @@ The export “Coherent Beck–Chevalley comparisons” is *coherentMate* with th
 
 ### E3.5 Partial adjoints of multisimplicial diagrams
 
-**Multisimplicial sets and their diagonals** (*multisimplicialDiagonal*). For a finite set I, an I-simplicial set is a functor `X : (Δᵒᵖ)^I → Set`, and its diagonal `δ*_I X` is the simplicial set whose n-simplices are `X([n], …, [n])`. For `J ⊆ I`, `X^{op_J}` is X precomposed with the involution `SimplexCategory.rev` (Mathlib) of Δ in the coordinates of J; it has the same diagonal vertices. An element of X of degree `[1]` in the coordinate i and `[0]` in the others gives, through the degeneracies `[1] → [0]` in the other coordinates, an edge of `δ*_I X` in direction i; one of degree `[1]` in two coordinates `i ≠ i′` and `[0]` in the others gives a square `Δ[1] × Δ[1] → δ*_I X` in directions `(i, i′)`.
+**Multisimplicial sets and their diagonals** (*multisimplicialDiagonal*). For a set I, an I-simplicial set is a functor `X : (Δᵒᵖ)^I → Set`, and its diagonal `δ*_I X` is the simplicial set whose n-simplices are `X([n], …, [n])`. For `J ⊆ I`, `X^{op_J}` is X precomposed with the involution `SimplexCategory.rev` (Mathlib) of Δ in the coordinates of J; it has the same diagonal vertices. An element of X of degree `[1]` in the coordinate i and `[0]` in the others gives, through the degeneracies `[1] → [0]` in the other coordinates, an edge of `δ*_I X` in direction i; one of degree `[1]` in two coordinates `i ≠ i′` and `[0]` in the others gives a square `Δ[1] × Δ[1] → δ*_I X` in directions `(i, i′)`.
 
-For a bisimplicial set, the diagonal is Tau Ceti `CategoryTheory.SimplicialObject.diag`, used unchanged; *multisimplicialDiagonal* extends this construction to arbitrary finite sets of directions, with the evident comparison after identifying a bisimplicial set with a simplicial object in simplicial sets.
+For a bisimplicial set, the diagonal is Tau Ceti `CategoryTheory.SimplicialObject.diag`, used unchanged; *multisimplicialDiagonal* extends this construction to arbitrary sets of directions, with the evident comparison after identifying a bisimplicial set with a simplicial object in simplicial sets.
 
-**Partial right adjoints** (*partialRightAdjoint*). Let `J ⊆ I` be finite sets, X an I-simplicial set and `f : δ*_I X → Cat∞` (Tau Ceti `SSet.catInfty`, in any universe) a map of simplicial sets such that:
+**Partial right adjoints** (*partialRightAdjoint*). Let `J ⊆ I` be sets, X an I-simplicial set and `f : δ*_I X → Cat∞` (Tau Ceti `SSet.catInfty`, in any universe) a map of simplicial sets such that:
 
 1. for every `j ∈ J`, f sends every edge in direction j to a functor admitting a right adjoint;
 2. for every `j ∈ J` and `i ∈ I ∖ J`, f sends every square in directions `(j, i)` to a square whose right mate (*coherentMate*, formed with the right adjoints of its two edges in direction j) is an equivalence.
@@ -1261,7 +1261,7 @@ Then there is a map `g : δ*_I(X^{op_J}) → Cat∞` such that f and g have the 
 
 *Proof route.* *partialLeftAdjoint* is proved as Liu–Zheng prove Proposition 2.2.4 (pp. 79–81). For *partialRightAdjoint*, run the same proof with left and right adjoints exchanged and with coCartesian fibrations in place of Cartesian ones and conversely. Right- and left-adjoint operations may be applied successively, verifying the relevant mixed-square condition at each application.
 
-Provide the finite-index extension *multisimplicialDiagonal* of the supplied bisimplicial diagonal, *multisimplicialOp* (the reversal `X ↦ X^{op_J}`), *partialRightAdjoint* and *partialLeftAdjoint*.
+Provide the extension *multisimplicialDiagonal* of the supplied bisimplicial diagonal, *multisimplicialOp* (the reversal `X ↦ X^{op_J}`), *partialRightAdjoint* and *partialLeftAdjoint*.
 
 *Needs:* §E0.3; §E0.5; §E3.4; Tau Ceti `SSet.catInfty`, `CategoryTheory.SimplicialObject.diag`; Mathlib `SimplexCategory.rev`, `SSet.opFunctor`, `SSet.QCat.bicategory`.
 
