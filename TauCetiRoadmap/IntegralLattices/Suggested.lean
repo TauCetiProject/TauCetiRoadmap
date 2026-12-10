@@ -118,6 +118,11 @@ them is restated here.
 
 Headline theorems that are **not statable at the pins**, and what each lacks:
 
+* O'Meara's classification of lattices over a dyadic local field, 93:28, by the fundamental type
+  of a Jordan splitting together with the determinant and representation conditions on its
+  partial sums (3D): the scale and norm ideals, the Jordan splittings and the quadratic defect
+  (`TauCeti.quadraticDefect`) are native, but the norm groups, weights and the ideals `𝔣_k` of
+  adjacent constituents have no carrier;
 * the Conway–Sloane genus symbol, the 2-adic symbol calculus, and the oddity formula and sign
   product conditions on a symbol (3E, 3G): no carrier for genus symbols; the Hilbert symbol the
   oddity formula uses is native;
@@ -305,7 +310,9 @@ genus (Tau Ceti's `SameGenus`: equal signatures and isometric integral localizat
 prime) exactly when they have the same signature and isometric half-norm discriminant forms.
 `E₈ ⊕ E₈` and `D₁₆⁺` have invariants `(16, 0, 0)` and lie in one genus; `I₈` and `E₈` have equal
 signature and trivial discriminant group but `I₈` is odd, so evenness cannot be dropped. The
-unimodular case is native (`sameGenus_iff_of_isUnimodular`). -/
+direction from the genus to the invariants is native
+(`SameGenus.nonempty_isometry_discriminantQuadraticModule`), as is the unimodular case
+(`sameGenus_iff_of_isUnimodular`); the content is the converse. -/
 theorem sameGenus_iff_of_isEven {V : Type u} {W : Type v} [AddCommGroup V] [Module ℚ V]
     [AddCommGroup W] [Module ℚ W] (L : IntegralLattice V) (M : IntegralLattice W)
     [L.IsNondegenerate] [M.IsNondegenerate] (hL : L.IsEven) (hM : M.IsEven) :

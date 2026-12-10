@@ -105,6 +105,7 @@ body:
         - AxKochenErshov
         - BackwardErrorAnalysisOfMatrixAlgorithms
         - BallQuotientsAndComplexHyperbolicLattices
+        - BallsIntoBinsAndTwoChoices
         - BanachAlgebras
         - BanachSpaceTheory
         - BanachValuedMartingales
@@ -223,6 +224,7 @@ body:
         - DGFloerPartII
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
+        - DefectOfValuedFields
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
         - DeligneWeightsAndPurity
@@ -489,6 +491,7 @@ body:
         - IntervalArithmeticAndVerifiedEnclosures
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
+        - IrreducibilityCriteriaAndPrimeDivisors
         - Isoperimetry
         - IterativeMethodsForLinearSystems
         - JacobianChallenge
@@ -629,6 +632,7 @@ body:
         - MultiArmedBandits
         - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
+        - MultivariateMomentProblemsAndPositivstellensatze
         - NBodyProblemAndCentralConfigurations
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
@@ -721,10 +725,12 @@ body:
         - PolyaUrnsAndExchangeableSequences
         - PolylogarithmFunctions
         - Polylogarithms
+        - PolynomialDecompositionAndRittTheory
         - PolynomialGaloisGroupsPartII
         - PolynomialGaloisGroupsPartIII
         - PolynomialInterpolationAndBestApproximation
         - PolynomialMethodInCombinatorics
+        - PolynomialRemainderSequencesAndResultants
         - PolynomialsOverFiniteFields
         - PopulationDynamics
         - PositiveDefiniteSequencesAndToeplitzForms
@@ -798,6 +804,7 @@ body:
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
         - RealFunctionsDerivativesAndVariation
+        - RealRootCountingAndIsolation
         - RealSemisimpleLieGroups
         - RealSurfacePeriodIndex
         - ReductiveGroups
@@ -825,6 +832,7 @@ body:
         - RiemannianManifoldsWithConvexBoundary
         - RiffleShufflesAndFiniteFieldPolynomials
         - RigidAnalyticGeometry
+        - RiskMeasures
         - RobustnessCertificates
         - RootSystemsPartII
         - RotationDiscrepancy
@@ -954,6 +962,7 @@ body:
         - SymmetricFunctions
         - SymmetricGroupBlocks
         - SymmetricHyperbolicSystems
+        - SymmetricPolynomialsAndBinaryForms
         - SymplecticFieldTheory
         - SymplecticGeometry
         - SymplecticReidemeisterTorsionModSquares
