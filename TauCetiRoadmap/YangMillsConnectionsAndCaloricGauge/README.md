@@ -1353,7 +1353,7 @@ splitting into simple ideals is replaced by this one, which needs no `π₃` com
 - Rescaling the inner product by `c` multiplies `E_GS` by `c` and `γ₀^{−2}` by `c`.
 - Commutative `G`: the set is empty and `E_GS = +∞`.
 
-*Needs:* LieGroups §6.10; 1.6, 7.5, 7.6.
+*Needs:* LieGroups §6.6 and §6.10; 1.6, 7.5, 7.6.
 
 ### Examples
 
@@ -1362,7 +1362,7 @@ gap; `E_GS(SU(2)) = 8π²`.
 
 ### Dependencies
 
-Layers 1, 3–6; Yamabe Y2; PDE §1.4 and §2.3; LieGroups §6.10.
+Layers 1, 3–6; Yamabe Y2; PDE §1.4 and §2.3; LieGroups §6.6 and §6.10.
 
 ## Layer 8: homogeneous spaces and linear covariant flows on `ℝ⁴`
 
@@ -2573,9 +2573,8 @@ sum to `1` at every `ξ ≠ 0`.
   if the Lie algebra is noncommutative, the bracket constant γ₀ equals the largest root length,
   and its restriction to the normalised compact su(2) subalgebra of a longest root has the same
   value. Root lengths are measured in the inner product dual to the prescribed one on the Lie
-  algebra of a maximal torus. The root-space operator bound and the rank-one bracket calculation
-  are the argument of OhTataru-TopClass line 2381–2401, applied in each simple ideal with its
-  prescribed metric. Consumed by §7.7.
+  algebra of a maximal torus. For simple `𝔤` normalised so that the highest roots have length
+  `√2`, this is OhTataru-TopClass Lemma 6.4. Consumed by §7.7.
 
 ### From TauCetiRoadmap.Yamabe
 
