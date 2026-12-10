@@ -657,7 +657,7 @@ for `w=((0,1),(−1,0))`, composing with `Sym^n(w)⁻¹` identifies the left act
 `Sym^n(std)⊗det^{−n−v}`, the twist `Representation.charTwist` of `TauCeti.symPowerRep` by
 `det^{−n−v}`. When `n!` is a unit in `R` this is the contragredient of `Sym^n(std)⊗det^v`, the form
 used in §2.5. The dictionary to the sources' weights is `k_σ=n_σ+2`, `w_σ=v_σ+n_σ+1` (Buzzard,
-*Eigenvarieties*, §8, p. 70). *Needs:* §§0.4, 1.2; Mathlib `MvPolynomial.restrictSupport`,
+*Eigenvarieties*, §9, p. 70). *Needs:* §§0.4, 1.2; Mathlib `MvPolynomial.restrictSupport`,
 `SymmetricPower`; Tau Ceti `TauCeti.symPowerRep`, `Representation.charTwist`.
 
 - A scalar `uI` in the factor `σ` acts by `u^{n_σ+2v_σ}`.
@@ -1964,7 +1964,7 @@ Layers 0–4; RestrictedPowerSeries §2.3; CompactOperators §§1.4, 1.6; Mathli
 - R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, arXiv:1412.2584v4:
   Proposition 3.14, p. 21 (Mahler matrix estimates); §5.4, p. 34 (integral models); Example 5.2
   and Remark 5.3 (limits of unweighted continuous coefficients).
-- K. Buzzard, *Eigenvarieties*, author's copy: §8, p. 70 (weights), §10 (`r`-overconvergent forms),
+- K. Buzzard, *Eigenvarieties*, author's copy: §9, p. 70 (weights), §10 (`r`-overconvergent forms),
   Proposition 11.1, p. 75 (level/radius), Lemma 12.1, p. 78, Lemma 12.2, pp. 78–79 (compactness),
   Lemma 13.1, pp. 79–80 (links).
 - K. Buzzard, *On p-adic families of automorphic forms*, author's copy: §7, p. 19, Bol's identity,
