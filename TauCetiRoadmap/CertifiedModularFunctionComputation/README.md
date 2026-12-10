@@ -691,7 +691,190 @@ convergence gives function equality; equality through N does not.
 *Needs:* §§4.1–4.2; native finite coefficient linearity; the exact
 same-grid seed/multiplicity identity and all-degree witnesses specified above.
 
-### 4.6 Finite filters and coverage remain one-way
+### 4.6 All-degree integrality from exact arithmetic inputs
+
+Fix the actual coefficient coordinates of §§4.1–4.2, including basis, cusp,
+exponent lift, finite principal part and normalization. Write c_i(n) for the
+ordinary nonnegative-degree factor. The target is
+
+`∀i,n, ∃z:ℤ, c_i(n)=(z:ℂ)`.
+
+This target is independent of §4.7's nonnegativity target. An error interval,
+a nonnegative real value, or agreement with integer coefficients through a
+cutoff does not imply integrality. When a formal argument is used, §4.2 must
+separately identify its normally convergent realization with the actual
+function in these exact coordinates.
+
+#### 1. Integer coefficient lattices and formal products
+
+Specify exact series H_1,…,H_s with all-degree integer coefficient witnesses,
+and an exact same-grid expansion `C=Σ_j z_j H_j`, with z_j∈ℤ. Coefficient
+linearity gives an integer witness at every degree. This gives an integer
+coefficient ℤ-module; a lattice description additionally specifies its ℤ-basis
+and rank. No positivity of the z_j or H_j is required. More
+abstractly, an independently constructed ℤ-module L of series may be used
+when every coefficient map restricts to `L→ℤ` and C∈L is proved. Membership
+in a finite coefficient truncation of L is insufficient. If coordinates are
+changed, prove that the change preserves the specified coefficient lattice;
+an arbitrary complex or rational basis change need not preserve it.
+
+Consume the existing formal-series unit inverse and finite convolution
+suppliers. Products of integer series and inverses of integer series with
+constant coefficient ±1 remain over ℤ. In particular, for arbitrary signed
+integer exponents e_m at positive weights m≥1, the formal units
+`(1-X^m)^(e_m)` have integer coefficients. At each degree n only the factors
+m≤n contribute nonconstant terms, so their coefficientwise stabilized
+product has integer coefficients. Integer powers here are powers of formal
+units; they are not division by a series of constant coefficient zero.
+This is a formal integrality route, including positive powers and inverse
+powers; it does not assert a sign condition or analytic convergence. Exact
+stabilization and scalar-change identities must be proved at every degree.
+
+A quotient `A/D`, with A,D∈ℤ⟦X⟧ and D(0)=±1, uses precisely the native
+unit theorem of §4.4. If D(0) is a nonzero nonunit, integrality instead needs
+all-degree divisibility as below. If D(0)=0, first prove a valid cancellation
+of a specified power of X and the resulting shifted quotient identity, or
+use a separately justified Laurent-series statement. The native inverse
+operation over a coefficient field for a zero-constant power series is not
+that Laurent inverse.
+
+#### 2. Variable-denominator recurrences and resonance
+
+For an already specified coefficient sequence, prove an exact recurrence
+
+`d_n c_i(n)=R_i,n(c(<n))`, with d_n∈ℤ.
+
+A rational recurrence may be used only after exact nonzero denominator
+clearing identifies this integer equation. The step must depend on strictly
+earlier degrees, and its integer polynomial/finite-sum operations must send
+integer earlier coefficients to an integer residual r_i,n. At every n with
+d_n≠0, prove **all-n divisibility** `d_n∣r_i,n`. An exact quotient witness
+`r_i,n=d_n z_i,n` and cancellation in ℂ then give c_i(n)=z_i,n. This includes
+n=0; any initial coefficients not determined by such a step need their own
+integer witnesses. No sign assumption on d_n is needed for integrality.
+
+At d_n=0, the residual must be exactly zero. The equation then places no
+integrality constraint on c_i(n): supply an independent integer witness for
+that free/resonant coefficient and retain all later compatibility equations.
+A nonzero residual rejects that extension. A zero residual alone proves
+neither integrality of a free coefficient nor existence of a global solution.
+The same separation applies to a matrix recurrence: the exact image/cokernel
+obstruction and an integral lattice choice for the kernel must be supplied;
+a singular matrix must not be replaced by an inverse.
+
+For the scalar MLDE of ModularCovariantDifferentialEquations §3.5, the
+coefficient `I_L(α+n)` is not automatically an integer or a unit. Its exact
+coefficient-field arithmetic, denominator clearing, residual integrality,
+all-n divisibility and every resonant free datum remain separate inputs.
+A leading indicial root, a finite recurrence fit or a local Frobenius solution
+does not establish these arithmetic inputs, convergence of a formal sequence,
+or the prescribed global transformation laws.
+
+*Needs:* §§4.1–4.4; native PowerSeries coefficient maps, finite convolution,
+`PowerSeries.isUnit_iff_constantCoeff`, `coeff_invOfUnit`, `mul_invOfUnit`
+and `invOfUnit_mul`; exact ℤ-module maps, integer divisibility and induction.
+ModularCovariantDifferentialEquations §3.5 supplies its separately qualified
+scalar coefficient equation when used, not an integer-divisibility theorem.
+The lattice membership, product stabilization, scalar-change/actual equality,
+denominator clearing, all-n divisibility and resonant-data providers are
+**OPEN** until independently proved for the stated actual sequence.
+
+**Controls.** `1/(1+X)` has integer coefficients and alternating signs.
+`1+X/2` has nonnegative real coefficients and fails integrality. For any
+fixed B, `1+X^(B+1)/2` passes integer checks through B. At `2c_n=1`,
+divisibility fails; at `0c_n=0`, c_n may be 1/2. A zero-constant denominator
+such as X requires the exact index shift; the native coefficient-field inverse
+operation in the PowerSeries carrier returns zero, not X⁻¹.
+
+### 4.7 Nonnegativity from an exact prefix and an effective whole-tail bound
+
+For the same fixed coordinates, prove reality independently and target
+
+`∀i,n, Im(c_i(n))=0 ∧ 0≤Re(c_i(n))`.
+
+Integrality is not a prerequisite for this real nonnegativity theorem and is
+not a conclusion of it. Only after both independent targets hold may ordered
+cast reflection supply the natural-number witnesses of §4.1.
+
+For every component give an explicit cutoff B_i. For n<B_i, prove the actual
+coefficients are nonnegative in the fixed coordinates by exact coefficient
+identities or sound lower enclosures, together with their reality proof. For
+every n≥B_i, independently establish a real main expression M_i(n), a
+nonnegative effective error bound E_i(n), and
+
+`|c_i(n)-(M_i(n):ℂ)|≤E_i(n)`, `E_i(n)≤M_i(n)`.
+
+Real-part contraction gives `Re(c_i(n))≥M_i(n)-E_i(n)≥0`. The prefix and
+whole-tail implications cover every n, including the boundary n=B_i.
+Strict inequality M_i(n)>E_i(n) gives strict positivity only at those indices;
+it does not strengthen a zero coefficient to a positive one.
+
+The cutoff must come with a proof of the displayed domination for **every**
+n≥B_i, using exact constants and the specified n-dependence. An unspecified
+asymptotic threshold, domination at finitely many large n, or a numerical plot
+does not provide an effective whole-tail theorem. Monotonicity or analytic
+remainder comparisons must be proved on their actual domain; denominators,
+exponent lifts and unscaling factors must retain their stated signs and bounds.
+
+#### Main-term vanishing and cancellation
+
+The leading contribution can vanish for a component or an infinite residue
+class, or several contributions of equal growth can cancel. Group all terms
+of that growth exactly before choosing a main term; an absolute-value upper
+bound on individual contributions gives no positive lower bound on their sum.
+For a proved exceptional set Z_i, separately establish either c_i(n)=0
+throughout Z_i∩{n≥B_i}, or a different valid nonnegative lower bound there.
+On its complement prove the main/error domination above. An infinite residue
+class cannot be absorbed into the finite prefix. If the leading sum vanishes
+but the coefficient is not proved zero, a next nonvanishing term and its full
+remainder bound are needed. Zero main term with a positive error radius yields
+only `Re(c_i(n))≥-E_i(n)` and supplies no nonnegativity conclusion.
+
+The available Fourier inequalities in CertifiedFourierApproximation
+§§1.1–1.3 and CertifiedModularFunctionComputation §§1.1–3.5 are absolute
+upper bounds and conditional error bounds for already existing functions.
+They do not supply a positive main term, its sign, or the whole-tail domination.
+A particular asymptotic or exact-expansion provider must prove its coefficient
+formula, all contributions of the same growth, effective error constants,
+cutoff, and exceptional-set identities. Those providers remain **OPEN**;
+none is inferred from the present Fourier bounds or from an MLDE recurrence.
+
+*Needs:* §§4.1–4.2; exact actual coefficient identities and independently
+proved reality; real-part/norm comparison and order; the effective main term,
+whole-tail error, domination, cutoff and exceptional-set providers above.
+§§1.1–3.5 may bound a specified residual only when its own hypotheses hold.
+No integer-lattice, all-n divisibility, finite-candidate or reconstruction
+conclusion is assumed in order to prove this nonnegativity theorem.
+
+**Controls.** For any B, `1-X^(B+1)` passes a nonnegative prefix through B.
+An identically zero component has no positive leading main term. A series
+supported only at even degrees needs an exact odd-degree zero theorem, not
+strict positivity at every degree. With M=0,E=1/10, a negative coefficient
+-1/20 satisfies the error bound. With a cancelled leading sum, its unsigned
+contributions cannot be added to create a positive main term.
+
+The dependency directions are separate:
+
+`exact lattice/product/recurrence arithmetic → all-degree integrality`;
+
+`exact coefficient reality + exact prefix + effective whole-tail lower bound
+→ all-degree real nonnegativity`;
+
+`both conclusions → natural coefficient witnesses`.
+
+Formal-to-actual transport remains an independently proved input when formal
+series are used. FLC finite candidate inclusion remains a downstream necessary
+condition; candidate survival is not an all-degree arithmetic or tail provider.
+External computation may produce exact witnesses or proposed cutoffs, but each
+certificate acceptance theorem must prove `checker_sound`: accepted exact data
+imply its precisely stated arithmetic or whole-tail bound. Generic soundness
+does not assert that any actual sequence has such certificates. Verification
+uses kernel-checkable proof terms; `native_decide` is prohibited, and external
+producer output is not a proof oracle. No all-n or whole-tail conclusion follows
+from accepting a finite collection of sampled coefficient tests.
+
+
+### 4.8 Finite filters and coverage remain one-way
 
 If a genuine actual object has the all-degree predicates above, any tested
 finite coefficient subset necessarily satisfies the corresponding checks.
@@ -719,7 +902,7 @@ does not establish modular-function membership.
 necessary finite condition; independently known integrality for integer
 identification; the separately established actual-object forward key map.
 
-### 4.7 Ownership, sources and DAG
+### 4.9 Ownership, sources and DAG
 
 The coefficient proof routes above are elementary formal identities/induction,
 explicitly derived here. Public QSeriesPartitionsAndMockModularForms §§1.4,3.5 already records the positive-tail
