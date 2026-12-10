@@ -372,7 +372,7 @@ MartioRickmanVaisala1969 Definition 2.20, with `ACLⁿ` in place of
 - In dimension one, `t ↦ max(0, t)` on `ℝ` has `Df = 1` on `t > 0` and `Df = 0` on `t < 0`. It
   is `1`-quasiregular, non-constant, and constant on `(−∞, 0]`.
 
-*Needs:* §1.2, §1.3; SobolevMapsBetweenManifolds §4.2, §4.3, §5.1, §6.1–§6.3.
+*Needs:* §1.2, §1.3; SobolevMapsBetweenManifolds §3.1, §4.2, §4.3, §5.1, §6.1–§6.3.
 
 ### 2.2 The outer distortion of a map
 
@@ -399,7 +399,7 @@ Define the outer distortion `K_O(f) ∈ [1, ∞]`. For continuous `f ∈ W^{1,n}
 - The fold has `K_O = ∞`, while the essential supremum of the naive ratio `‖Df‖ⁿ/J_f = ±1` is `1`.
 
 *Needs:* §1.2, §2.1; Mathlib `essSup`; Tau Ceti `TauCeti.riemannianVolume`;
-SobolevMapsBetweenManifolds §4.2, §4.3, §5.1, §6.2.
+SobolevMapsBetweenManifolds §3.1, §4.2, §4.3, §5.1, §6.2.
 
 ### 2.3 Attainment of the outer distortion
 
@@ -422,7 +422,7 @@ everywhere (`ae_le_essSup`).
   `[1, ∞)`.
 
 *Needs:* §1.3, §2.1, §2.2; Mathlib `ae_le_essSup`, `essSup_le_of_ae_le`;
-SobolevMapsBetweenManifolds §4.3, §6.2.
+SobolevMapsBetweenManifolds §3.1, §4.3, §6.2.
 
 ### 2.4 The Jacobian of a quasiregular map
 
@@ -496,7 +496,7 @@ second statement follows with §2.4.
 *Needs:* §2.4; Tau Ceti `TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`; for the
 Cantor Check only, §5.2 (Layer 5 does not use Layer 2 before §5.3), `TauCeti.cantorFunction` and
 `TauCeti.not_absolutelyContinuousOnInterval_cantorFunction`;
-SobolevMapsBetweenManifolds §4.2–§4.3.
+SobolevMapsBetweenManifolds §3.1, §4.2–§4.3.
 
 ### 2.7 `C¹` maps
 
@@ -556,7 +556,7 @@ Stokes' theorem; this statement holds on every `M` and is what Layer 6 uses.
   `p < 2`, so the conclusion "every `p`" is specific to Lipschitz maps.
 
 *Needs:* §2.1; Tau Ceti `LocallyLipschitzOn.ae_differentiableAt_of_mem`,
-`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`; SobolevMapsBetweenManifolds §1.2, §4.2, §4.3.
+`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`; SobolevMapsBetweenManifolds §1.2, §3.1, §4.2, §4.3.
 
 ### 2.9 Euclidean domains
 
