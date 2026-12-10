@@ -1065,17 +1065,16 @@ again integral (§3.2; stacks, Tag 02ND), Noetherian and quasi-excellent (Scheme
 §0.21); the resolution of `X₁` by ResolutionOfSingularitiesCharacteristicZero §7.5 is a finite sequence
 of blow-ups, whose composite with `X₁ → X` is a blow-up of `X` (§3.2; stacks, Tag 080B), regular
 everywhere. For the logarithmic form, let `Y₂` be the centre of the resolution `X₂ → X` and `J` the ideal
-of the preimage in `X₂` of `D ∪ Y₂`, nonzero since `D ∪ Y₂` is nowhere dense, and apply §7.7 there to the
-regular `X₂` and `J`. Realised by blow-ups `X₃ → X₂` whose centres lie over `V(J)`, the principalizing
-modification makes `J·O_{X₃}` invertible with strict normal crossings support containing its exceptional
-locus. The composite `f : X₃ → X` is the blow-up along a `Y` equal as a set to `Y₂` together with the
+of the preimage in `X₂` of `D ∪ Y₂`, nonzero since `D ∪ Y₂` is nowhere dense, and apply
+ResolutionOfSingularitiesCharacteristicZero §7.15 to the regular `X₂` and `J`: a finite composite of
+blow-ups `X₃ → X₂` whose centres lie over `V(J)` makes `J·O_{X₃}` invertible with strict normal crossings
+support containing its exceptional locus. The composite `f : X₃ → X` is the blow-up along a `Y` equal as a set to `Y₂` together with the
 images of all these centres (§3.2; stacks, Tag 080B (1)); these images lie in `D ∪ Y₂`, so
 `D ∪ Y = D ∪ Y₂`, the reduced `f⁻¹(D ∪ Y)` is the support of `J·O_{X₃}`, and the composite is a log
 desingularization.
 
-*Needs:* §§3.2–3.3; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7 (gap:principalization-by-blowups:
-on a regular scheme, principalizing blow-ups centred over `V(J)`); SchemeAndStackFoundations §§0.21,
-4.17.
+*Needs:* §§3.2–3.3; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7, 7.15 (on a regular scheme,
+principalizing blow-ups centred over `V(J)`); SchemeAndStackFoundations §§0.21, 4.17.
 
 **Checks.**
 - `X = A²_ℚ`, `D = V(xy(x − y))` and the order valuation at the origin: `X` is regular but `D`, three
@@ -1158,8 +1157,8 @@ The plane cusp in characteristic zero, with and without its boundary; quasi-mono
 
 ### Dependencies
 
-Layers 0–5; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; AdicCoefficientsAndComparisonsPartII
-§§PA.0.10–PA.0.12; SchemeAndStackFoundations §§0.21, 4.13, 4.17;
+Layers 0–5; ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7, 7.15;
+AdicCoefficientsAndComparisonsPartII §§PA.0.10–PA.0.12; SchemeAndStackFoundations §§0.21, 4.13, 4.17;
 IntegralClosureOfIdealsAndReductionsPartII §8.1; Mathlib
 `AlgebraicGeometry.IsProper.eq_valuativeCriterion`.
 
@@ -1326,7 +1325,7 @@ from a polynomial ring: GroebnerGeometry §4.2. Cohen's dimension inequality, th
 and Ratliff's theorem, the bounds for the analytic spread, Rees valuations and divisorial valuations:
 IntegralClosureOfIdealsAndReductionsPartII §§8.1, 9.6, 12.2, 12.5, 12.7. Strong resolution and
 principalization of Noetherian quasi-excellent `ℚ`-schemes: ResolutionOfSingularitiesCharacteristicZero
-§§7.5, 7.7. Universal resolvability in dimension at most three, strict normal crossings supports and
+§§7.5, 7.7, 7.15. Universal resolvability in dimension at most three, strict normal crossings supports and
 valuative points: AdicCoefficientsAndComparisonsPartII §§PA.0.8, PA.0.10–PA.0.12, PA.1.3. Modifications,
 strict transforms, regular schemes, strict normal crossings divisors and quasi-excellence:
 SchemeAndStackFoundations §§0.21, 4.11, 4.13, 4.17; `IsQuasiExcellentRing` and
@@ -1480,9 +1479,9 @@ principalization of §7.7 on a regular scheme realised by blow-ups centred over 
 (T08) constructs it (Theorem 1.1 (iii) with Definitions 2.2.6 and 2.2.10 (iii): a blow-up centred off
 the strictly monomial locus, which contains `X ∖ V(J)` when `X` is regular).
 
-What ResolutionOfSingularitiesCharacteristicZero must provide (gap:principalization-by-blowups): The
-statement of §7.7 asserting that, on a regular X, the principalizing modification is a finite
-composite of blow-ups whose centres lie, as sets, over V(J).
+§7.15 (principalization of a coherent ideal `J` on a regular Noetherian quasi-excellent `ℚ`-scheme `X`
+by a finite composite of blow-ups whose centres lie, as sets, over `V(J)`, with every stage regular
+and the strict normal crossings support of `J·O` containing the exceptional locus).
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
 
