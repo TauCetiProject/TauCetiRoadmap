@@ -1,0 +1,14 @@
+# Progress log: NBodyProblemAndCentralConfigurations
+
+An append-only record of what landed on the NBodyProblemAndCentralConfigurations roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"4322a1ae87339c6ad45bd031cf1c1e3bbddc2552","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#14427"],"roadmap":"NBodyProblemAndCentralConfigurations","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883"}-->
+## NBodyProblemAndCentralConfigurations: 2026-12-09 to 2026-12-09 (`4322a1a` to `2843bb3`)
+
+The n-body roadmap opens with all three classical first integrals, proved for arbitrary real masses in any real inner product space (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/14427). Along a solution on an interval, [conservation of momentum](https://taucetiproject.org/docs/TauCeti/Dynamics/NBody/Basic.html#TauCeti.NBody.totalMomentum_eq) keeps the total momentum constant and moves the first moment `Σ mⱼ xⱼ` on a line, so the centre of mass drifts uniformly. [Conservation of energy](https://taucetiproject.org/docs/TauCeti/Dynamics/NBody/Basic.html#TauCeti.NBody.energy_eq) keeps `T − U` constant. [Conservation of angular momentum](https://taucetiproject.org/docs/TauCeti/Dynamics/NBody/Basic.html#TauCeti.NBody.angularMomentum_eq) holds for the angular momentum taken as an antisymmetric bilinear form, so no dimension or cross product is needed.
+
+Underneath sit the design note's carriers: the [Newtonian acceleration](https://taucetiproject.org/docs/TauCeti/Dynamics/NBody/Basic.html#TauCeti.NBody.newtonAccel), the [force function](https://taucetiproject.org/docs/TauCeti/Dynamics/NBody/Basic.html#TauCeti.NBody.forceFunction), kinetic energy, and [solutions on a set of times](https://taucetiproject.org/docs/TauCeti/Dynamics/NBody/Basic.html#TauCeti.NBody.IsSolutionOn), which use one-sided derivatives and are collision-free at every time. There are also the two identities that the later layers lean on: the forces cancel in pairs, and [Euler's identity](https://taucetiproject.org/docs/TauCeti/Dynamics/NBody/Basic.html#TauCeti.NBody.sum_mul_inner_newtonAccel) `Σ mⱼ ⟨xⱼ, aⱼ⟩ = −U` holds about every origin. A small calculus addition gives the derivative of the norm of a curve away from the origin, for example [`HasFDerivAt.norm`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/FDeriv/Norm.html#HasFDerivAt.norm), and this is what differentiating the force function along a motion needs.
+
+The centre of mass, the moment of inertia and the squared angular momentum `|C|²` from the design note have not been defined yet. Without them the Lagrange–Jacobi identity and Sundman's inequality cannot even be stated.
