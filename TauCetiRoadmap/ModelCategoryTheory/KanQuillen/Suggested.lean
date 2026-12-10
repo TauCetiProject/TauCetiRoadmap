@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakEquivalence
+public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 
 /-!
@@ -10,19 +11,16 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib
 and, from the pinned Tau Ceti, the homotopy groups `SSet.KanComplex.π` of Kan complexes, the
-weakly contractible simplicial sets `SSet.IsWeaklyContractible`, and the realization weak
-equivalences, the scoped instance `SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`,
-which is active here since `SSet.modelCategoryQuillen` is open.
+weakly contractible simplicial sets `SSet.IsWeaklyContractible`, the weak homotopy equivalences
+`SSet.IsWeakHomotopyEquivalence`, and the realization weak equivalences, the scoped instance
+`SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`, which is active here since
+`SSet.modelCategoryQuillen` is open.
 
 Cofibrations are the monomorphisms and fibrations the Kan fibrations, Mathlib's scoped classes in
-`SSet.modelCategoryQuillen`. Weak equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence`,
-which is on Tau Ceti `main` (file
-`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`) and not yet at the pin. This
-file therefore restates that definition as `IsWeakHomotopyEquivalence` below, with the same body,
-and the statements are to be read with Tau Ceti's class in its place.
+`SSet.modelCategoryQuillen`. Weak equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence`.
 
-The file contains that class and the class of morphisms `weakHomotopyEquivalences`, and states,
-each admitted with `sorry`: the existence of the model structure (README §1.2.1, §2.3.2), the
+The file defines the class of morphisms `weakHomotopyEquivalences` and states, each admitted with
+`sorry`: the existence of the model structure (README §1.2.1, §2.3.2), the
 characterizations of trivial fibrations and of anodyne extensions (§2.3.2), left properness
 (§1.2.2), right properness (§2.3.1), Whitehead's theorem for Kan complexes (§3.2.3), stability
 under filtered colimits (§3.3.2), the simplexwise criterion (§3.4.1) and the comparison with the
@@ -33,12 +31,13 @@ fibrations are Mathlib's.
 Headline statements not stated here, with what is missing at the pins:
 * combinatoriality (§1.2.2): no class of combinatorial model categories exists at the pins (Part
   ModelCategories §4.1.1 defines one); for this structure its content is that the cofibrations
-  are `modelCategoryQuillen.I.rlp.llp`, Tau Ceti's `SSet.modelCategoryQuillen.llp_rlp_I` (on
-  Tau Ceti `main`, not yet at the pin), and the trivial cofibrations
-  `modelCategoryQuillen.J.rlp.llp`, Mathlib's `SSet.anodyneExtensions_eq_llp_rlp` with
-  `anodyneExtensions_eq` below;
-* the second clause of §3.2.3, through `Ex^∞`: `SSet.exInfty` (§2.2.1) is built from the
-  last-vertex map, which is not at the pin;
+  are `modelCategoryQuillen.I.rlp.llp`, Tau Ceti's `SSet.modelCategoryQuillen.llp_rlp_I`, and the
+  trivial cofibrations `modelCategoryQuillen.J.rlp.llp`, Mathlib's
+  `SSet.anodyneExtensions_eq_llp_rlp` with `anodyneExtensions_eq` below;
+* the second clause of §3.2.3, through `Ex^∞`: `SSet.exInfty` (§2.2.1) is the sequential colimit
+  of the iterates of Mathlib's `SSet.ex` along the comparison `X ⟶ Ex X` adjoint to Tau Ceti's
+  last-vertex map `TauCeti.SSet.lastVertex` (§2.1.3); neither the comparison nor the colimit is in
+  either library;
 * the connectivity of diagonals (§4.4.3): it needs the `n`-connective maps of §4.1.2, defined
   through `SSet.exInfty`;
 * the hypercover statement (§4.4.4): it needs the matching objects of an augmented simplicial
@@ -55,16 +54,8 @@ universe u
 
 namespace TauCetiRoadmap.ModelCategoryTheory.KanQuillen
 
-/-- A map `f : X ⟶ Y` of simplicial sets is a weak homotopy equivalence if, for every Kan complex
-`Z`, precomposition with `f` induces a bijection `π₀ Fun(Y, Z) → π₀ Fun(X, Z)`. This is the
-definition of Tau Ceti's `SSet.IsWeakHomotopyEquivalence`, stated against Mathlib alone. (README,
-Conventions; Kerodon, Def. 3.1.7.12.) -/
-class IsWeakHomotopyEquivalence {X Y : SSet.{u}} (f : X ⟶ Y) : Prop where
-  bijective_mapπ₀_pre_app (Z : SSet.{u}) [KanComplex Z] :
-    Function.Bijective (mapπ₀ ((MonoidalClosed.pre f).app Z))
-
-/-- The weak homotopy equivalences, as a class of morphisms. (README, Conventions; Kerodon,
-Def. 3.1.7.12.) -/
+/-- The weak homotopy equivalences `SSet.IsWeakHomotopyEquivalence`, as a class of morphisms.
+(README, Conventions; Kerodon, Def. 3.1.7.12.) -/
 def weakHomotopyEquivalences : MorphismProperty SSet.{u} :=
   fun _ _ f ↦ IsWeakHomotopyEquivalence f
 

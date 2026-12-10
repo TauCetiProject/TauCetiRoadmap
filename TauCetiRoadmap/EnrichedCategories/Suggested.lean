@@ -1,12 +1,14 @@
 module
 
 public import Mathlib
+public import TauCeti.CategoryTheory.Enriched.EnrichedCat
 
 /-!
 # Enriched categories: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It suggests forms,
-against Mathlib only, for the following.
+against Mathlib and Tau Ceti's category `CategoryTheory.EnrichedCat.category` of `V`-categories and
+`V`-functors, for the following.
 
 * `CenterUnitGradedNatTrans`, the `V`-natural transformations of the README Conventions and §1.1.1,
   for `V` monoidal: Mathlib's `GradedNatTrans` at the unit of the Drinfeld center. Its identity
@@ -19,9 +21,6 @@ against Mathlib only, for the following.
   sanity check), and bijective when `𝟙_ V` is a separator (`toEnrichedNatTrans_bijective`).
 * `IsEnrichedFullyFaithful` and the statement `IsEnrichedFullyFaithful.full_and_faithful_forget`
   that the underlying functor of a `V`-fully faithful `V`-functor is fully faithful (§1.3.1).
-* `enrichedCatCategory`, the category of `V`-categories and `V`-functors on Mathlib's
-  `EnrichedCat V`. It stands in for Tau Ceti's `CategoryTheory.EnrichedCat.category` (README,
-  supplier contracts), which has the same morphisms, identities and composition.
 * The fourth headline theorem: the category of small `V`-categories is cocomplete
   (`hasColimits_enrichedCat`, §7.2.1) and locally presentable (`isLocallyPresentable_enrichedCat`,
   §7.2.2).
@@ -212,33 +211,6 @@ theorem IsEnrichedFullyFaithful.full_and_faithful_forget {F : EnrichedFunctor V 
   sorry
 
 end NatTrans
-
-section EnrichedCat
-
-variable (V : Type v) [Category.{w} V] [MonoidalCategory V]
-
-/-- The category of `V`-categories and `V`-functors on Mathlib's `EnrichedCat V`, used from
-README §7.1.1 on. It stands in for Tau Ceti's `CategoryTheory.EnrichedCat.category` (README,
-supplier contracts), which has the same morphisms, identities and composition, until that instance
-is available at the pinned revision. -/
-instance enrichedCatCategory : Category (EnrichedCat.{w, v, u} V) where
-  Hom C D := EnrichedFunctor V C D
-  id C := EnrichedFunctor.id V C
-  comp F G := EnrichedFunctor.comp V F G
-  id_comp F := by
-    change EnrichedFunctor.comp V (EnrichedFunctor.id V _) F = F
-    cases F
-    simp [EnrichedFunctor.comp, EnrichedFunctor.id]
-  comp_id F := by
-    change EnrichedFunctor.comp V F (EnrichedFunctor.id V _) = F
-    cases F
-    simp [EnrichedFunctor.comp, EnrichedFunctor.id]
-  assoc F G H := by
-    change EnrichedFunctor.comp V (EnrichedFunctor.comp V F G) H =
-      EnrichedFunctor.comp V F (EnrichedFunctor.comp V G H)
-    simp [EnrichedFunctor.comp]
-
-end EnrichedCat
 
 /-- For `V` cocomplete with `⊗` cocontinuous in each variable, the category of small
 `V`-categories is cocomplete. (README §7.2.1.) -/

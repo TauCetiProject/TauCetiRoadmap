@@ -73,7 +73,7 @@ Simplicial sets are Mathlib's `SSet.{u}` with `Δ[n]`, `∂Δ[n]`, `Λ[n, i]`; `
   `∂Δ[1] ⊆ Δ[1]` is not.
 - **Weak homotopy equivalences.** `f : X ⟶ Y` is one when precomposition with `f` is a bijection
   `π₀ Fun(Y, Z) ⟶ π₀ Fun(X, Z)` for every Kan complex `Z` (Kerodon, Def. 3.1.7.12; Tau Ceti
-  `SSet.IsWeakHomotopyEquivalence`, on Tau Ceti `main` and not yet at the pin, see the supplier contracts).
+  `SSet.IsWeakHomotopyEquivalence`).
   Check: `∂Δ[1] ⟶ Δ[0]` is not one: for `Z = Δ[0] ⊔ Δ[0]` the two sets have two and four elements.
 - **The cylinder.** The functorial cylinder is `X ↦ X ⊗ Δ[1]` with ends Mathlib's `ι₀`, `ι₁`. The comparison
   with Part CylinderModelStructures, written there with `I X`, is through this functor; `∂₁` is `ι₁`.
@@ -744,16 +744,15 @@ BousfieldLocalization uses §1.2.1, §1.2.2 and §2.3.2, and §5.1.2 in a Check.
   diagonal of the simplicial replacement computes the homotopy colimit for the Kan–Quillen structure.
 - **Already in the library, cited and not planned.** Mathlib: Kan complexes and Kan fibrations, anodyne
   extensions with the pushout-product theorem, the subdivision adjunction, `π₀`, the fundamental groupoid,
-  skeleta and the cell structure of monomorphisms, coskeleta, nerves, the Dold–Kan correspondence. Tau Ceti at
-  the pin: weakly contractible simplicial sets; trivial fibrations as Kan fibrations
-  with a shrinking; the homotopy groups of a Kan complex with their group structure; simplicial groups are
-  Kan; the homotopy groups of the Dold–Kan simplicial module; diagonals, matching maps and hypercovers of
-  simplicial objects; the realization weak equivalences as a scoped class of weak equivalences. Tau Ceti
-  `main`, not yet at the pin: the two weak factorization systems; weak homotopy equivalences and their
-  characterization between Kan complexes; the identification of trivial fibrations and of anodyne extensions
-  among Kan fibrations and monomorphisms *with Kan target*; the long exact sequence of a Kan fibration with its
-  connecting map; fibers; the last-vertex map; weak homotopy equivalences realize to weak homotopy
-  equivalences. The supplier contracts list the declarations.
+  skeleta and the cell structure of monomorphisms, coskeleta, nerves, the Dold–Kan correspondence. Tau Ceti:
+  weakly contractible simplicial sets; trivial fibrations as Kan fibrations with a shrinking; the homotopy
+  groups of a Kan complex with their group structure; simplicial groups are Kan; the homotopy groups of the
+  Dold–Kan simplicial module; diagonals, matching maps and hypercovers of simplicial objects; the realization
+  weak equivalences as a scoped class of weak equivalences; the two weak factorization systems; weak homotopy
+  equivalences and their characterization between Kan complexes; the identification of trivial fibrations and
+  of anodyne extensions among Kan fibrations and monomorphisms *with Kan target*; the long exact sequence of a
+  Kan fibration with its connecting map; fibers; the last-vertex map; weak homotopy equivalences realize to
+  weak homotopy equivalences. The supplier contracts list the declarations.
 - **Not here.** The simplicial monoidal structure of the model category (Part MonoidalModelCategories §5.1);
   model structures on other presheaf categories; left and right fibrations.
 
@@ -777,39 +776,41 @@ BousfieldLocalization uses §1.2.1, §1.2.2 and §2.3.2, and §5.1.2 in a Check.
 
 ### From Tau Ceti
 
-At the pin, under `TauCeti/AlgebraicTopology/`:
+Under `TauCeti/AlgebraicTopology/`, at the pinned revision:
 
 - `SimplicialSet/WeaklyContractible.lean`: `SSet.IsWeaklyContractible`.
 - `SimplicialSet/WeakEquivalence.lean`: the scoped instance
   `SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences` (realization weak equivalences).
-- `SimplicialSet/TrivialFibration.lean`: `SSet.rlp_monomorphisms_iff`, `SSet.exists_homotopy_of_rlp_monomorphisms`.
+- `SimplicialSet/TrivialFibration.lean`: `SSet.rlp_monomorphisms_iff`,
+  `SSet.exists_homotopy_of_rlp_monomorphisms`.
 - `SimplicialSet/KanComplex/HomotopyGroup.lean`: `SSet.KanComplex.π`, `SSet.KanComplex.π.map`,
-  `SSet.KanComplex.π.mapHom`, `SSet.KanComplex.π.mul_mk_eq_iff`, the group structure `SSet.KanComplex.π.group`.
+  `SSet.KanComplex.π.mapHom`, `SSet.KanComplex.π.mul_mk_eq_iff`, the group structure
+  `SSet.KanComplex.π.group`.
 - `SimplicialSet/KanComplex/SimplicialGroup.lean`: `SSet.kanComplex_of_group`. `DoldKan/HomotopyGroups.lean`:
   `ChainComplex.doldKanPiAddEquivHomology`.
-- `SimplicialObject/Bisimplicial.lean`: `CategoryTheory.SimplicialObject.diag`. `SimplicialObject/Matching.lean`:
-  `CategoryTheory.SimplicialObject.matchingMap`. `SimplicialObject/Hypercover.lean`:
-  `CategoryTheory.SimplicialObject.IsHypercover`.
-
-Not yet at the pin, on Tau Ceti `main`, under `TauCeti/AlgebraicTopology/SimplicialSet/`:
-
-- `Factorization.lean`: `SSet.modelCategoryQuillen.hasSmallObjectArgument_I`,
+- `SimplicialObject/Bisimplicial.lean`: `CategoryTheory.SimplicialObject.diag`.
+  `SimplicialObject/Matching.lean`: `CategoryTheory.SimplicialObject.matchingMap`.
+  `SimplicialObject/Hypercover.lean`: `CategoryTheory.SimplicialObject.IsHypercover`.
+- `SimplicialSet/Factorization.lean`: `SSet.modelCategoryQuillen.hasSmallObjectArgument_I`,
   `SSet.modelCategoryQuillen.llp_rlp_I`, `SSet.modelCategoryQuillen.isWeakFactorizationSystem_monomorphisms`,
   `SSet.modelCategoryQuillen.isWeakFactorizationSystem_anodyneExtensions`,
   `SSet.anodyneExtensions_le_monomorphisms`.
-- `WeakHomotopyEquivalence.lean`: `SSet.IsWeakHomotopyEquivalence`, `SSet.isWeakHomotopyEquivalence_iff_homotopy`,
-  `SSet.IsWeakHomotopyEquivalence.of_homotopy`, `SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`,
+- `SimplicialSet/WeakHomotopyEquivalence.lean`: `SSet.IsWeakHomotopyEquivalence`,
+  `SSet.isWeakHomotopyEquivalence_iff_homotopy`, `SSet.IsWeakHomotopyEquivalence.of_homotopy`,
+  `SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`,
   `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`.
-- `AnodyneExtensions/WeakHomotopyEquivalence.lean`: `SSet.rlp_monomorphisms_pre_app`.
-  `AnodyneExtensions/Cylinder.lean`: `SSet.anodyneExtensions_ι₀`, `SSet.anodyneExtensions_ι₁`.
-- `WeakHomotopyEquivalence/TrivialFibration.lean`: `SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence` (Kan
-  fibrations with Kan target), `SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence` (monomorphisms with Kan
-  target). `WeakHomotopyEquivalence/Realization.lean`:
+- `SimplicialSet/AnodyneExtensions/WeakHomotopyEquivalence.lean`: `SSet.rlp_monomorphisms_pre_app`.
+  `SimplicialSet/AnodyneExtensions/Cylinder.lean`: `SSet.anodyneExtensions_ι₀`, `SSet.anodyneExtensions_ι₁`.
+- `SimplicialSet/WeakHomotopyEquivalence/TrivialFibration.lean`:
+  `SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence` (Kan fibrations with Kan target),
+  `SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence` (monomorphisms with Kan target).
+  `SimplicialSet/WeakHomotopyEquivalence/Realization.lean`:
   `SSet.modelCategoryQuillen.weakEquivalence_of_isWeakHomotopyEquivalence`.
-- `KanComplex/HomotopySequence.lean`: `SSet.KanComplex.HomotopySequence.δ`,
+- `SimplicialSet/KanComplex/HomotopySequence.lean`: `SSet.KanComplex.HomotopySequence.δ`,
   `SSet.KanComplex.HomotopySequence.δ_eq_one_iff`, `SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`,
   `SSet.KanComplex.HomotopySequence.map_eq_one_iff`.
-- `Fiber.lean`: `SSet.fiber`. `Subdivision.lean`: `TauCeti.SSet.lastVertex`.
+- `SimplicialSet/Fiber.lean`: `SSet.fiber`. `SimplicialSet/Subdivision.lean`:
+  `TauCeti.SSet.lastVertex`.
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part ModelCategories
 
