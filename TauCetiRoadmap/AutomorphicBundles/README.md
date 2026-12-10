@@ -4303,6 +4303,7 @@ The API:
 11.1 (`classicalForms`); 11.15 (`ramifiedHilbertLine`); ShimuraCompactifications §4.10
 (`ToroidalRefinement.cohomology_iso`); SchemeAndStackFoundations §1.22 (quasi-coherent modules on
 stacks).
+
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -5379,9 +5380,9 @@ The API:
   finitely generated) applied to that twist, with `flatComplexCoefficient_baseChange`, gives
   `κ_d(B ⊗_R R′)[ψ] = κ_d(B)[ψ] ⊗_R R′`. The target is `B ↦ κ_d(B)[ψ]` as a functor: it is left
   exact and commutes with filtered colimits, composing these properties of `κ_d` with those of
-  eigenparts of modules (§2.23a, `Δ` being finitely generated), and the dévissage applies to it. If
-  `Δ` acts through `P⁰` and `P¹`, then `κ_d(B)[ψ] = κ_{d_ψ}(B)` for the map of flat modules
-  `d_ψ : P⁰ → P¹ × ∏_{s∈S} P⁰`, `x ↦ (dx, (sx − ψ(s)x)_{s∈S})`.
+  eigenparts of modules (SchemeAndStackFoundations §2.23a, `Δ` being finitely generated), and the
+  dévissage applies to it. If `Δ` acts through `P⁰` and `P¹`, then `κ_d(B)[ψ] = κ_{d_ψ}(B)` for the
+  map of flat modules `d_ψ : P⁰ → P¹ × ∏_{s∈S} P⁰`, `x ↦ (dx, (sx − ψ(s)x)_{s∈S})`.
 
 *Needs:* Mathlib `Module.Flat` (tensoring with a flat module preserves injections); Mathlib
 `Module.Flat.lTensor_exact`; Mathlib `LinearMap.tensorKer`, `LinearMap.tensorKerEquiv`; Mathlib
@@ -5395,6 +5396,7 @@ The API:
 `Representation.mem_invariants_iff_of_closure_eq_top`, `Representation.invariantsBaseChangeEquiv`;
 Tau Ceti `Representation.charSum`, `TauCeti.charIdempotent`; SchemeAndStackFoundations §2.23a
 (character eigenparts of modules: left exactness and commutation with filtered colimits).
+
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -5501,6 +5503,7 @@ The API:
 (`ramifiedHilbertLine`); 11.22 (`integralForms_mul`); 12.17 (`HilbertQExpansion.map`); 12.19
 (`HilbertQExpansion.cusp_iff_constantTerms`); 12.24 (`flatComplexCoefficient`); Tau Ceti
 `Representation.charEigenspace`.
+
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -5524,10 +5527,10 @@ The API:
 ### 12.26 Level-group eigen-submodules of integral forms
 
 Prove `integralForms_levelEigen`. In the good-prime PEL setting of 11.20, with coefficient base `R`
-as in 11.22, let `K′ ⊂ K` be open compact subgroups of `G(Ẑ^□)` with `K′` neat and normal in `K`,
-put `Δ = K/K′`, fix a smooth projective cone decomposition at level `K′` invariant under `K`, and
-write `AF_{K′}` for the modules of 11.20 at level `K′`, on
-`M^tor_{K′,R} = M^tor_{K′} ×_{S₀} Spec R`.
+(`O_{F₀,(□)}` for scalar weights, an `R₀`-algebra for representations of `M₀` as in 5.10), let
+`K′ ⊂ K` be open compact subgroups of `G(Ẑ^□)` with `K′` neat and normal in `K`, put `Δ = K/K′`,
+fix a smooth projective cone decomposition at level `K′` invariant under `K`, and write `AF_{K′}`
+for the modules of 11.20 at level `K′`, on `M^tor_{K′,R} = M^tor_{K′} ×_{S₀} Spec R`.
 
 Presentation. Choose a smooth surjection `V₀ → M^tor_{K′,R}` from an affine scheme and an étale
 surjection `V₁ → V₀ ×_{M^tor_{K′,R}} V₀` from an affine scheme; they exist because the model is
@@ -5547,23 +5550,14 @@ for elements normalizing `K′`, and `H_δ` is the identity for `δ ∈ K′`; s
 representation of `Δ` (a left action), whose invariants are the level-`K` forms of 12.13. The
 action is natural in `M` and compatible with fan refinement (12.11).
 
-Multiplicativity for the products of 11.22 is a target under one input, which 0.4, 5.10 and 12.11
-do not state integrally: for each `δ ∈ K`, an isomorphism of principal `M₀`-bundles
-`φ_δ : p₂^*E^can_{M₀} ≅ E^can_{M₀}` on `M^tor_{K′,R}` whose induced maps of associated bundles
-(through 0.4's construction) are the maps `θ_δ` for all `W`. Given it, `H_δ(f·g) = H_δf · H_δg`:
-pullback along `p₂` and the maps induced by `φ_δ` commute with the tensor isomorphisms of 0.4,
-both being induced on the torsor from `O_P ⊗ (W ⊗ W′) = (O_P ⊗ W) ⊗_{O_P} (O_P ⊗ W′)`, and
-tensoring with `M` and `M′` preserves this identity.
-
 Eigen-submodules. For a character `ψ : Δ → R^×` put
 `AF_{K′}(W, M)[ψ] = ⨅_{δ∈Δ} Module.End.eigenspace (H_δ) (ψ δ)`, the `f` with `H_δf = ψ(δ)f` for
 all `δ ∈ Δ` (Tau Ceti's `Representation.charEigenspace` of `δ ↦ H_δ`, as in 12.24), and likewise
 for cusp forms; for `ψ = 1` this is the module of level-`K` forms of 12.13. As functors of `M`
 these are left exact, commute with filtered colimits, satisfy
 `AF_{K′}(W, M ⊗_R R′)[ψ] = AF_{K′}(W, M)[ψ] ⊗_R R′` for flat `R → R′`, and admit the dévissage of
-12.24. Under the input on `θ_δ`, products map `AF_{K′}(W, M)[ψ] ⊗ AF_{K′}(W′, M′)[ψ′]` into
-`AF_{K′}(W ⊗ W′, M ⊗ M′)[ψψ′]`. With `N_ψ = Σ_δ ψ(δ)⁻¹H_δ`, Tau Ceti's `Representation.charSum`
-(12.24), `|Δ|·AF_{K′}(W, M)[ψ] ⊂ N_ψ AF_{K′}(W, M) ⊂ AF_{K′}(W, M)[ψ]`, and
+12.24. With `N_ψ = Σ_δ ψ(δ)⁻¹H_δ`, Tau Ceti's `Representation.charSum` (12.24),
+`|Δ|·AF_{K′}(W, M)[ψ] ⊂ N_ψ AF_{K′}(W, M) ⊂ AF_{K′}(W, M)[ψ]`, and
 `AF_{K′}(W, M)[ψ] = e_ψ AF_{K′}(W, M)` when `|Δ|` is invertible in `R`.
 
 Recognition. Under the hypotheses of 12.9 for scalar weights, or of 12.16 for vector weights, at
@@ -5574,19 +5568,19 @@ puts `f` in `AF_{K′}(W, M₁)`, and the eigen-condition descends because
 
 *Hypotheses.* `K′` is neat and normal in `K` and the cone decomposition is `K`-invariant; `K` need
 not be neat. The order of `Δ` is inverted only for the idempotent description. Base change of
-eigen-submodules is asserted for flat `R → R′` only. Multiplicativity of the action and the product
-of eigen-submodules are asserted only under the input on `θ_δ` stated in the Action paragraph.
+eigen-submodules is asserted for flat `R → R′` only.
 
 *Source:* none; the presentation is the sheaf condition on a quasi-compact separated stack, and the
 remaining assertions are derived above from 12.11–12.13, 12.24 and 12.9 or 12.16.
 
-*Needs:* 11.20 (`integralForms`); 11.22 (`integralForms_mul`); 5.10 (`integralLeviCoefficient`); 0.4
-(`associatedCoefficient`); 12.24 (`flatComplexCoefficient`); 12.11 (`ClassicalHecke.operator`);
-12.12 (`ClassicalHecke.convolution`); 12.13 (`ClassicalHecke.nonNeatDescent`); 12.9
-(`FourierJacobi.coefficientRecognition`); 12.16 (`VectorFourierJacobi.expansionPrinciple`);
+*Needs:* 11.20 (`integralForms`); 5.10 (`integralLeviCoefficient`); 12.24
+(`flatComplexCoefficient`); 12.11 (`ClassicalHecke.operator`); 12.12 (`ClassicalHecke.convolution`);
+12.13 (`ClassicalHecke.nonNeatDescent`); 12.9 (`FourierJacobi.coefficientRecognition`); 12.16
+(`VectorFourierJacobi.expansionPrinciple`);
 ShimuraCompactifications §7.3 (`IntegralToroidalModel`), §4.3 (`ToroidalHeckeSpan`);
 SchemeAndStackFoundations §1.22 (quasi-coherent modules on stacks); Tau Ceti
 `Representation.charEigenspace`, `Representation.charSum`, `TauCeti.charIdempotent`.
+
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -5597,9 +5591,6 @@ SchemeAndStackFoundations §1.22 (quasi-coherent modules on stacks); Tau Ceti
   Check, `p₁` having degree `1`), so `1` is `Δ`-invariant and `N_1(1) = |Δ|·1`; over a residue
   field of `R` whose characteristic divides `|Δ|`, the invariant form `1` is killed by `N_1`, and no
   averaging operator `|Δ|⁻¹N_1` exists there.
-- (computation) Under the input on `θ_δ`, for `f ∈ AF_{K′}(W, M)[ψ]` and
-  `g ∈ AF_{K′}(W′, M′)[ψ′]`, `H_δ(f·g) = H_δf · H_δg = ψ(δ)ψ′(δ) f·g`; the eigenspace definition
-  makes sense over every `R`, while a definition through `e_ψ` needs `|Δ|` invertible.
 
 ### Examples
 
