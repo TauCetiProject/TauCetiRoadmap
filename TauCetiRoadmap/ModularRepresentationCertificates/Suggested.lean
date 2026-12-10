@@ -88,7 +88,7 @@ theorem invariant_form_of_generator_witness
   sorry
 
 /-- Formal monomial sign control, following from the coefficient rule for a single
-monomial. Actual exponent transport remains source-owned by Vector §2.2. -/
+monomial. Actual exponent transport remains source-owned by VectorValuedModularFunctions §2.2. -/
 theorem reindex_exponent_lifts
     {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     (P : κ → ι → ℂ) (m : κ → ι → ℤ)

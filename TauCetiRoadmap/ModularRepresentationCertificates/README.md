@@ -171,6 +171,22 @@ Equivalently, consume a separately proved containment directly. A caller with Ve
 
 **Checks.** L=1 forces the trivial quotient representation and A=B=I. Matching only the reduced translation is insufficient. There is no uniform implication from translation order alone. At L=1, B=I and the relations force A=I, giving containment directly; level-specific small-level implications must not be excluded by a blanket claim. At L=6 let ω be a primitive cube root, `A=diag(-1,1)`, `R=[[ω,1],[0,1]]`, `B=AR`. Then `A⁴=(AB)³=A²=I`, `B⁶=I`, but `ARA⁻¹R⁻¹=[[1,-2],[0,1]]` has infinite order. The image is infinite and cannot factor through the finite mod-6 quotient. Thus this exact rejection control suffices; the adapter needs no new small-level classification theorem.
 
+### 4.3 Relative classification and independently covered input data
+
+A classification with fixed ρ, or within a specified finite catalogue of input data, is relative to that input class. It does not enumerate all representations. Fix a datum carrier D recording the representation, weight, compatible space, chosen basis, exponent lifts and normalization. Define `AllowedInput : D → Prop` independently of the proposed catalogue. For a finite type I and `catalogue : I → D`, the following are separate targets:
+
+- **Entry soundness:** `∀i, AllowedInput(catalogue i)`, with every defining input condition proved.
+- **Catalogue no-loss:** `∀d, AllowedInput d → ∃i, Nonempty(DatumTransport d (catalogue i))`. The exact transport witness type must be defined independently of catalogue membership and the final classification. Entry soundness does not supply this target.
+- **Exact datum transport:** a supplied invertible intertwiner with both generator equations and inverse witnesses, together with exact chosen-lift, basis, exponent and normalization transport; prove preservation of AllowedInput. A projective scalar correction must retain its choices and corrected central compatibility. Equal translation eigenvalues alone do not specify this transport.
+- **Actual Target transport:** for the actual object spaces X(d), supply the analytic equivalence `T_w : X(d) ≃ X(e)` and prove `Target(d,x) ↔ Target(e,T_w(x))`. This remains a downstream actual-function obligation of VectorValuedModularFunctions and the relevant membership suppliers; matrix equations alone do not establish it.
+- **Relative assembly:** consume an independently proved classification for each fixed catalogue entry, `Target(catalogue i,y) ↔ ∃j,g, y=g•r_ij`, with its genuine prescribed action and finite representative index. With the preceding providers, prove `AllowedInput d ∧ Target(d,x) ↔ ∃i,w,j,g, T_w(x)=g•r_ij`. This conditional composition does not assume its final iff as an input.
+
+The present roadmap supplies coordinate inputs to these transport interfaces; actual-function transport does not become a prerequisite of §§1.1–4.2. Catalogue enumeration, its no-loss proof and any broader finiteness or classification theorem are independent obligations. Native generator relations and uniqueness supply none of them. The dependency order is exact coordinate witnesses plus independently covered inputs plus supplied actual transport and fixed-entry classifications, followed by relative assembly; no reverse analytic-to-matrix edge is added.
+
+*Needs:* §§1.1–1.3, 2.1, 2.3, 3.1–3.3 for the applicable exact coordinate witnesses; independently defined AllowedInput and proved entry soundness/no-loss; Mathlib finite types, equivalences and genuine group actions; VectorValuedModularFunctions' existing actual-function/coordinate-transport interfaces and separately supplied Target preservation and fixed-entry classification. Each supplier must retain its exact input scope; no broader input-class completeness is inferred.
+
+**Checks.** A finite list of valid entries may omit an allowed equivalence class. Empty AllowedInput makes no-loss vacuous and does not assert existence. An intertwiner checked only on translation is insufficient by §2.1; basis or exponent changes without exact reindexing do not preserve the declared datum automatically. A fixed-entry orbit classification remains valid relative to that entry even when broader catalogue coverage is unproved.
+
 ## Examples and interface prototypes
 
 For scalar `A=-i`, `B=exp(2πi/12)`, the central action is -1, so a nonzero form can have only odd compatible weight. The exponent lifts 1/12 and 13/12 represent the same translation eigenvalue and the coefficient conversion is exactly `a'(n)=a(n+1)`.
