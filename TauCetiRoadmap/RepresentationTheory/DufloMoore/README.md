@@ -28,7 +28,8 @@ invariant subspaces. All layers use the hypotheses in the summary.
 
 Define a window $u$ to be admissible if $W_u a∈L²(μ)$ for every signal $a$, including
 the zero window in this linear space. Use the existing submodule
-`ContRepresentation.squareIntegrableVectors` and the bounded map `coeffLp` for such a window.
+`ContRepresentation.squareIntegrableVectors` and its linear coefficient map `coeffLp`.
+For an admissible window, `continuous_coeffLp` gives boundedness.
 Prove the one-coefficient criterion: if $a≠0$ and $W_u a∈L²(μ)$, then $u$ is admissible.
 Prove that admissible windows form a dense, translation-invariant subspace when one
 such window is nonzero.
@@ -58,15 +59,19 @@ admissible windows. For every pair of admissible windows $u,v$ and all signals $
 Give both the integral identity and the inner product of the existing L² coefficient maps.
 For a construction, fix a unit signal $e$ and take the closed linear operator
 $Tu=\overline{W_u e}$ into L² on its maximal domain. Layer 1 identifies that domain.
-Take $C=|T|$, the positive square root of $T^{\ast}T$. Prove that for every closed,
-densely defined operator $T$ between Hilbert spaces, its modulus $C=|T|$ has the same
-domain and satisfies $‖Cu‖=‖Tu‖$ throughout that domain.
-One route compares graph norms on the common core given by the domain of $T^{\ast}T$.
-Schur's lemma and polarization give the mixed identity.
-Positivity and uniqueness of the positive square root give uniqueness on the specified domain.
+Apply the closed-operator polar decomposition to this map from the representation space
+to L². Its modulus $C=|T|$ has the same domain as $T$, and $‖Cu‖=‖Tu‖$ because the polar
+factor is isometric on the closure of the range of $C$. Schur's lemma and polarization
+give the mixed identity. For uniqueness, evaluate the identity at $a=b=e$. Two candidate
+operators then have the same domain and the same closed form. Their adjoint products
+represent that form and hence coincide. Taking the unique positive square root gives
+equality of the operators.
 
-*Needs:* Layer 1; Tau Ceti unbounded spectral integrals, adjoint products and graph cores;
-Mathlib complex polarization.
+*Needs:* Layer 1; VonNeumannAlgebras V10.ClosedOperators; Mathlib complex polarization.
+
+**Check.** Let the trivial group act on ℂ with Haar mass one. The identity operator
+satisfies the formula. With windows $u=1$, $v=i$ and signals $a=b=1$, the integral
+is $-i$, agreeing with $⟨i,1⟩$. Interchanging the windows on the right would give $i$.
 
 ### 2.2 Modular covariance and the inverse
 
@@ -84,14 +89,22 @@ coefficients evaluated at $x^{-1}$. The window operator in this formula is $C$.
 *Needs:* §2.1; Tau Ceti modular character and unitary conjugation of partial operators;
 Mathlib inversion of measures.
 
-**Check.** Right translation sends $W_u a(x)$ to $W_{π(g)u}a(x)$, so its squared
-L² norm is multiplied by $δ(g)$. Squaring the covariance factor must give this same scalar.
+**Check.** In the positive affine group, right multiplication by the dilation $(2,0)$
+sends $(a,b)$ to $(2a,b)$. The pushforward of the left Haar density $a^{-2}da db$ is
+twice that density. Thus right translation doubles the squared coefficient norm, and the
+covariance factors for $C$ and its inverse are respectively $√2$ and $1/√2$.
+See [SpecialFunctionsGroupModels §0.2](../../SpecialFunctionsGroupModels/README.md#02-solvable-and-nilpotent-groups-in-coordinates).
 
 ### 2.3 Agreement with scalar formal degree
 
 Given `ContRepresentation.HasFormalDegree π μ d`, prove that $C$ has full domain and
-$Cu=d^{-1/2}u$ everywhere. For unimodular $G$, apply the existing scalar formal-degree
-theorem to the nonzero admissible window from Layer 1. Positivity fixes the square root.
+$Cu=d^{-1/2}u$ everywhere. For unimodular $G$, take a nonzero admissible window $u$ from Layer 1.
+Admissibility fixes $u$ in the first slot of the coefficient. The scalar formal-degree
+theorem fixes it in the second. Inversion preserves Haar measure here, so
+`IsUnitary.lintegral_enorm_inner_sq_comm` interchanges the two slots in the squared
+integral and supplies the hypothesis of `IsTopologicallyIrreducible.exists_hasFormalDegree`.
+The positive scalar operator with factor $d^{-1/2}$ then satisfies §2.1 by polarized
+Schur orthogonality, so uniqueness identifies it with $C$.
 
 *Needs:* §2.1; Tau Ceti scalar formal degree and polarized Schur orthogonality.
 
@@ -102,7 +115,7 @@ acts by $1/\sqrt n$, and two unit vectors have squared coefficient integral $1/n
 ## Scope and ownership
 
 The representation-specific results belong alongside `Continuous.Unitary.SquareIntegrable`.
-The general closed-operator modulus identity belongs with the unbounded operator API.
+VonNeumannAlgebras V10.ClosedOperators supplies the general polar decomposition.
 VonNeumannAlgebras Layer 9 uses the scalar formal degree for its lattice dimension formula.
 The compatibility theorem in §2.3 uses that same normalization.
 
@@ -121,11 +134,14 @@ for scalar endomorphisms. The polarized scalar relation is in
 
 Use `Measure.modularCharacter` and the regular-Haar right-translation formula in
 `TauCeti.MeasureTheory.Group.ModularCharacter`. Use Mathlib's `LinearPMap` for operators
-with domains. Tau Ceti's `LinearPMap.AdjointComp.Core` supplies the core of $T^{\ast}T$ for $T$.
-The reference implementation uses `LinearPMap.ProjValMeasure.SquareRoot` for the positive
-square root of a nonnegative self-adjoint operator. This module is present in Tau Ceti's
-2026-12-09 snapshot, later than this roadmap's dependency pin. The remaining modulus
-target is equality of domains and norms for general closed $T$ as specified in §2.1.
+with domains.
+
+### From VonNeumannAlgebras
+
+Use the closed-operator contract in [V10.ClosedOperators](../../VonNeumannAlgebras/README.md#layer-10-affiliated-operators-and-tomitatakesaki-theory)
+for the densely defined coefficient operator from the representation space to L². It supplies
+the positive modulus, equality of its domain with the coefficient operator's domain, and
+the polar partial isometry with initial space the closure of the range of the modulus.
 
 ## References
 
