@@ -2152,21 +2152,21 @@ changes the rational value by an integer), `zero_left`, `zero_right`, `functoria
 (`⟨f_* a, b⟩_B = ⟨a, (f^∨)_* b⟩_A`) and `good` (good reduction has the zero pairing on zero
 groups). Perfectness beyond the semistable case is not asserted. At the lattice level construct `LatticePairing.discriminantPairing` for finite free
 `ℤ`-modules `X,Y`, an integral pairing `u : Y →ₗ[ℤ] X →ₗ[ℤ] ℤ`, an injective adjoint
-`u♯` and finite cokernel. Its intended signature is
+`u♯` and finite cokernel. Its signature is
 `componentGroup u →+ (componentGroup u.flip →+ AddCircle (1 : ℚ))`, where the second
-cokernel uses the transpose and no symmetry of `u` is assumed. This construction and
-its comparison are README targets. Its defining evaluation theorem is
+cokernel uses the transpose and no symmetry of `u` is assumed. Its comparison is a
+README target. Its defining evaluation theorem is
 `discriminantPairing_mk`: if `u♯ y = m a` with `m ≠ 0`, the value on the specified functional
 classes `[a], [b]` is `b(y)/m` modulo `ℤ`. The rank-one classes `rankOneClass n r` and
 `rankOneDualClass n s` are the classes of the functionals `x ↦ r x` and `y ↦ s y`; their API gives zero
 at representative zero, equality after adding `n`, and nonvanishing of the class of
 `1` for `n > 1`, using Mathlib's quotient operations. In particular,
-`discriminantPairing_rankOne` gives `rs/n` for `n > 0`;
-`discriminantPairing_zero_left` and `zero_right` state vanishing on either zero class.
-`LatticePairing.exists_discriminantPairing` states existence of the biadditive pairing with
-this evaluation formula and bijective adjoint maps in both directions.
-`LatticePairing.discriminantPairing_perfect` states perfectness of the chosen pairing.
+`discriminantPairing_rankOne` gives `rs/n` for `n > 0`. The pairing vanishes on either
+zero class, both of its adjoints being additive. The biadditive pairing with this evaluation
+formula exists, and its adjoint maps in both directions are bijective: the pairing is perfect.
 These statements use the same injectivity and finite-cokernel hypotheses. *Needs:* 4.3, 4.5.
+
+*In Tau Ceti:* `TauCeti.LatticePairing.discriminantPairing`, `TauCeti.LatticePairing.discriminantPairing_mk`, `TauCeti.LatticePairing.bijective_discriminantPairing`, `TauCeti.LatticePairing.bijective_discriminantPairing_flip` (perfectness, for reflexive `X` and `Y`, which finite free modules are), `TauCeti.LatticePairing.discriminantPairing_rankOne`, `TauCeti.LatticePairing.rankOneClass`, `TauCeti.LatticePairing.rankOneDualClass`, `TauCeti.LatticePairing.rankOneClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneClass_eq_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_iff`.
 
 The sign is fixed by Werner’s comparison, not by Theorem 11.5 alone. In Werner’s
 notation, the positive valuation form gives a Yoneda class map `σ`, and the connecting
