@@ -2519,7 +2519,9 @@ is then an isomorphism of `Gal(k̄/k)`-modules, `σ` acting on a homomorphism `f
 `(σf)(x) = f(σ⁻¹x)`, and `#Φ_A(k̄) = #Φ_{A^∨}(k̄)`. For semistable `A` this is the perfectness
 proved in 4.6; for general `A` the statement is taken from the literature and is not derived in
 this section (Lorenzini, *Torsion and Tamagawa numbers*, the paragraph before Proposition 4.3,
-p. 2032, where it is credited to McCallum). *Needs:* 2.2, 4.6.
+p. 2032, where it is credited to McCallum). For complete `R` with finite residue field this
+section thus drops the semistability hypothesis that the introduction to this layer places on
+its pairing statements and 4.6 on perfectness. *Needs:* 2.2, 4.6.
 
 **Checks.**
 
