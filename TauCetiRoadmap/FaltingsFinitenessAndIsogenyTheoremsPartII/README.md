@@ -998,9 +998,9 @@ The function-field Tate comparison is a target of this subsection: for every fin
 
 For A/K with K/ℚ finitely generated, after a finite extension making all geometric endomorphisms rational and a normal model over a number field, there is a closed fibre A₀/F such that the generic and special adelic Tate modules are identified, the specialized adelic image U_F embeds in U_K, and specialization identifies End_K̄(A) with End_F̄(A₀). At a chosen auxiliary prime ℓ₀ one may require equality of ℓ₀-adic images; simultaneous equality at every prime is not asserted. (noot95, §1.2, Proposition 1.3 and Corollary 1.5 pp163–165; ry25, Proposition 4.8 and proof pp263–265; noot95 line 130).
 
-*Proof route.* Use compatible finite-étale torsion specialization to identify every Tate module and obtain adelic image inclusion. Full-image specialization at one auxiliary prime is supplied by the finite Frattini quotient and Hilbertianity. After making generic End rational, apply §8.1 to compare generic and special End after tensoring with ℤ_ℓ₀. The specialization cokernel is torsion-free by AbelianSchemesAndArithmeticModuli §A6.39; equality of ranks then gives integral equality. A finite definition extension on the special fibre retains geometric End.
+*Proof route.* Use compatible finite-étale torsion specialization to identify every Tate module and obtain adelic image inclusion. Full-image specialization at one auxiliary prime is supplied by the finite Frattini quotient and Hilbertianity. After making generic End rational, apply §8.1 to compare generic and special End after tensoring with ℤ_ℓ₀. The specialization cokernel is torsion-free by AbelianSchemesAndArithmeticModuli §A6.40; equality of ranks then gives integral equality. A finite definition extension on the special fibre retains geometric End.
 
-*Needs:* §8.1; NeronModelsAndSemistableAbelianVarieties §6.0; InverseGaloisAndArithmeticFundamentalGroups §IG.2.6; InverseGaloisAndArithmeticFundamentalGroups §IG.2.4; AbelianSchemesAndArithmeticModuli §§A6.7, A6.39.
+*Needs:* §8.1; NeronModelsAndSemistableAbelianVarieties §6.0; InverseGaloisAndArithmeticFundamentalGroups §IG.2.6; InverseGaloisAndArithmeticFundamentalGroups §IG.2.4; AbelianSchemesAndArithmeticModuli §§A6.7, A6.40.
 
 **Checks.**
 
@@ -1082,7 +1082,7 @@ Let K/ℚ be finitely generated, A/K with End_K=End_K̄, U its adelic image and 
 
 ### Dependencies
 
-Layer 7; AbelianSchemesAndArithmeticModuli A4.1, A6.7, A6.25, A6.39; NeronModelsAndSemistableAbelianVarieties §6.0; ArithmeticGaloisRepresentations §§6.4a, 7.6; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6; number-field Tate comparison for the starting case of §8.1.
+Layer 7; AbelianSchemesAndArithmeticModuli A4.1, A6.7, A6.25, A6.40; NeronModelsAndSemistableAbelianVarieties §6.0; ArithmeticGaloisRepresentations §§6.4a, 7.6; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6; number-field Tate comparison for the starting case of §8.1.
 
 ## Downstream consumers
 
@@ -1134,7 +1134,7 @@ Consume `TauCeti.zHat.ringEquivPiPadicInt`, its two continuity theorems and `Tau
 
 A3.9 gives the rational Rosati anti-involution and its adjoint convention; integral preservation is used under a principal polarization. A3.3–A3.5 give finite-flat quotients, divisibility by torsion and dual isogenies. A3.11 gives, over an algebraically closed field and for an ample L, an isogeny u:A→A₀ of degree h⁰(L) to a principally polarized A₀ with L≅u*L₀, built from a maximal isotropic subgroup scheme of K(L) with a splitting of the theta extension, and descended with L₀ to a finite field of definition; for a polarization of map-degree δ=h⁰(L)² the quotient has degree √δ. A3.11 bounds no degree of that field of definition; §2.8 states that bound. A4.1 gives the integral Tate module, its finite-level reductions and continuous Galois action. A2.4 gives χ(L)=c₁(L)^g/g! for every line bundle L, and H^i(A,L)=0 for i>0 and h⁰(A,L)=χ(L)>0 for ample L, in every dimension g≥0. A5.1 gives V/Λ, the rank-2g lattice and Betti–Tate comparison; A5.2–A5.4 give the stated Riemann form and normalized intersection degree. A6.1 and A6.6 give degree, rational degree and its homogeneous law; A6.4–A6.8 give simple Hom spaces, reducibility, finite free Hom and semisimplicity; A6.10–A6.14 give the abelian characteristic polynomial, trace and Rosati positivity. A6.20 defines all geometric Hom over k(A[3],B[3]); A6.22 gives coefficient Hom and its units; A6.25 gives relative Hom rigidity and extension over a normal base.
 
-A6.39 gives, for abelian schemes A,B over a connected locally Noetherian base S, a geometric point s̄ of S and n≥1 invertible on S, that the cokernel of the injective specialization Hom_S(A,B)→Hom(A_s̄,B_s̄) of A6.25(1) has no n-torsion, compatibly with restriction to n-torsion; over a base of characteristic zero the cokernel is torsion-free, and over a normal base A6.25(2) identifies Hom_S(A,B) with the Hom of the generic fibres.
+A6.40 gives, for abelian schemes A,B over a connected locally Noetherian base S, a geometric point s̄ of S and n≥1 invertible on S, that the cokernel of the injective specialization Hom_S(A,B)→Hom(A_s̄,B_s̄) of A6.25(1) has no n-torsion, compatibly with restriction to n-torsion; over a base of characteristic zero the cokernel is torsion-free, and over a normal base A6.25(2) identifies Hom_S(A,B) with the Hom of the generic fibres.
 
 ### From TauCetiRoadmap.ArakelovGeometryAndAbelianHeights and TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.SlopesOfHermitianVectorBundles
 
@@ -1215,7 +1215,7 @@ Section 5.8, Compact subgroup charts, gives the closed-subgroup theorem for comp
 
 ### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarieties
 
-Section 6.0 gives finite-extension Serre independence, with adelic image a product of local groups of connected Zariski closure, and Noot's torsion specialization comparisons over a normal geometrically irreducible model. All finite torsion levels are identified compatibly. A selected auxiliary prime can have full specialized image. InverseGaloisAndArithmeticFundamentalGroups IG.2.4 and IG.2.6 supply Hilbertianity of number fields and rational function fields, finite-extension permanence and the finite full-group specialization used in that route, including the constant-field part; §6.0 imports Hilbertianity of finitely generated characteristic-zero fields from IG.2.8 and owns the Noether-normalization bridge to closed points with connected fibre. Section 8.2 adds integral End preservation using §8.1 and AbelianSchemesAndArithmeticModuli §A6.39.
+Section 6.0 gives finite-extension Serre independence, with adelic image a product of local groups of connected Zariski closure, and Noot's torsion specialization comparisons over a normal geometrically irreducible model. All finite torsion levels are identified compatibly. A selected auxiliary prime can have full specialized image. InverseGaloisAndArithmeticFundamentalGroups IG.2.4 and IG.2.6 supply Hilbertianity of number fields and rational function fields, finite-extension permanence and the finite full-group specialization used in that route, including the constant-field part; §6.0 imports Hilbertianity of finitely generated characteristic-zero fields from IG.2.8 and owns the Noether-normalization bridge to closed points with connected fibre. Section 8.2 adds integral End preservation using §8.1 and AbelianSchemesAndArithmeticModuli §A6.40.
 
 ### From TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups
 
