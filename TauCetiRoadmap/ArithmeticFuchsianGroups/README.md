@@ -74,7 +74,12 @@ Layer 1 and the Lie-theoretic and boundary-theoretic inputs, and passes to `PGL�
 quotient topology. Layer 3 identifies the isometries of `ℍ` and lifts isometries between quotient
 surfaces to them, verifies the finite order-32 pair, which depends on nothing in Layers 1 and 2,
 and assembles the isospectral covers from §1.4's standard presentation, Layer 2's maximality
-consequence and the analytic transplantation suppliers.
+consequence and the analytic transplantation suppliers. §1.8 gives the basic theory of a real
+splitting from Tau Ceti's real-splitting API alone, without the rest of §1.1: traces, conjugates
+and signs, the positive unit group, its map to `PSL₂(ℝ)` and its action on `ℍ`. §1.9 treats the
+positive units of an order, the stabilizers of subgroups with discrete image, the free action of
+neat subgroups and the norm-one congruence subgroups, neat or with torsion-free image according
+to the norm of the level.
 
 ## Conventions
 
@@ -740,6 +745,266 @@ kernel in the explicit formula of SmallRamificationAndAbelianVarietyBaseCases §
 `NumberField.IsTotallyReal`. (Odlyzko, unpublished Tables 2 and 4 of November 29, 1976; Table 4's
 `b = 0.42` and `b = 6.1` rows are `odlyzko1976tables` lines 23 and 105.)
 
+### 1.8 Traces, signs and the positive unit group of a real splitting
+
+Let `k` be a field, `a, b ∈ k`, `B = ℍ[k,a,b]` and `S` a real splitting with place `place`, Tau
+Ceti's `TauCeti.RealSplitting` (the structure of §1.1); write `S(x)` for `S.splitting(x)` and
+`x̄ = trd x − x` for the conjugate of `x ∈ B`. Tau Ceti's `TauCeti.RealSplitting.realAlgEquiv` is
+an `ℝ`-algebra isomorphism `f : ℍ[ℝ, place(a), place(b)] ≃ M₂(ℝ)` with `S = f ∘ ι`
+(`TauCeti.RealSplitting.realAlgEquiv_map`), where `ι` applies `place` to the four coordinates
+(`TauCeti.QuaternionAlgebra.map`). So `S(1), S(i), S(j), S(ij)` is an `ℝ`-basis of `M₂(ℝ)`, and
+`f` is itself a real splitting of `ℍ[ℝ, place(a), place(b)]`, with the identity as place. Tau
+Ceti also has the injectivity of `S` (`TauCeti.RealSplitting.splitting_injective`), the
+determinant `det S(x) = place(Nrd x)` (`TauCeti.RealSplitting.det_splitting`), the split place,
+`place(a) > 0` or `place(b) > 0` (`TauCeti.RealSplitting.place_a_pos_or_place_b_pos`), and, for
+real splittings `S₁, S₂` with the same place, some `u ∈ GL₂(ℝ)` with `S₂(x) = u S₁(x) u⁻¹` for
+every `x` (`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`), unique up to `ℝ^×`
+(`TauCeti.RealSplitting.conj_splitting_eq_iff`). What is proved here is the following.
+
+- Trace and conjugate: for every `x ∈ B`, `tr S(x) = place(trd x)` and `S(x̄) = adj S(x)`, the
+  adjugate. `S(x)` is a scalar matrix exactly when `x ∈ k`, and `x ∈ B^×` exactly when
+  `Nrd x ≠ 0` (Tau Ceti `QuaternionAlgebra.isUnit_iff_normForm_isUnit`), so the injective `S`
+  restricts to an injective homomorphism `B^× → GL₂(ℝ)`. Route: `ι(x̄)` is the conjugate of `ι(x)`
+  (`TauCeti.QuaternionAlgebra.map_star`), and `f` carries conjugation to the adjugate (Tau Ceti
+  `QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`); then
+  `S(x) + S(x̄) = S(trd x) = place(trd x) · 1`, while `S(x) + adj S(x) = tr S(x) · 1` (Tau Ceti
+  `Matrix.adjugate_fin_two_eq_trace_smul_one_sub`). If `S(x) = r · 1`, then `ι(x) = r` as `f` is
+  injective, so the coordinates `x₁, x₂, x₃` of `x` vanish under `place`, hence vanish.
+- Signs at the ramified places: for every ring homomorphism `σ : k → ℝ` other than `place` and
+  every nonzero `x ∈ B`, `σ(Nrd x) > 0`. Indeed
+  `σ(Nrd x) = σ(x₀)² − σ(a)σ(x₁)² − σ(b)σ(x₂)² + σ(a)σ(b)σ(x₃)²` is a sum of nonnegative terms,
+  as `σ(a), σ(b) < 0`, and vanishes only if every `σ(x_m)` does (Tau Ceti
+  `QuaternionAlgebra.posDef_normForm_of_neg` with `TauCeti.QuaternionAlgebra.normForm_map`). At
+  `place` the reduced norm of a unit takes both signs: `Nrd 1 = 1`, and `Nrd i = −a` or
+  `Nrd j = −b` is negative at `place` by `TauCeti.RealSplitting.place_a_pos_or_place_b_pos`.
+- Norm to `ℚ`: if `k` is a totally real number field of degree `n`, then for every `x ∈ B`,
+  `N_(k/ℚ)(Nrd x) = det S(x) · ∏_(σ ≠ place) σ(Nrd x)`, the product running over the `n − 1` ring
+  homomorphisms `σ : k → ℝ` other than `place`, and empty for `n = 1`. For `x ≠ 0` the product is
+  positive, so `N_(k/ℚ)(Nrd x)` and `det S(x)` have the same sign for every `x ∈ B`. Route:
+  Mathlib's `Algebra.norm_eq_prod_embeddings` with values in `ℂ`, every embedding of `k` in `ℂ`
+  having real image, and `TauCeti.RealSplitting.det_splitting` for the factor at `place`.
+- The positive unit group: define `posUnits S`, written `B^×₊`, the subgroup of the `g ∈ B^×` with
+  `place(Nrd g) > 0`. It depends on `place` only. By the signs above it is also the subgroup of
+  units whose reduced norm is positive under every ring homomorphism `k → ℝ`, that is, totally
+  positive (Tau Ceti `NumberField.IsTotallyPositive`) when `k` is a totally real number field. It
+  contains `k^×` (`Nrd c = c²` for `c ∈ k`), it is the preimage under `S` of Mathlib's
+  `GL(2, ℝ)⁺` (`Matrix.GLPos`), and it has index two in `B^×`: it is the kernel of
+  `g ↦ sign place(Nrd g)`, which is onto because `i` or `j` lies outside it.
+- The map to `PSL₂(ℝ)`: define `toPSL S : B^×₊ → PSL₂(ℝ)` as Tau Ceti's `Matrix.GLPos.toPSL`
+  after `S`, `g ↦ projSL(S(g)/√(det S(g)))`. It is a group homomorphism with kernel `k^×`, so it
+  induces an injective homomorphism `B^×₊/k^× → PSL₂(ℝ)`: `toPGL(toPSL g)` is the class of `S(g)`
+  in `PGL₂(ℝ)` (Tau Ceti `Matrix.GLPos.toPGL_toPSL`), `toPGL` is injective (Mathlib
+  `Matrix.ProjectiveSpecialLinearGroup.toPGL_injective`), and that class is trivial exactly when
+  `S(g)` is scalar.
+- The action on `ℍ`: `B^×` acts on `ℍ` through `S` and Mathlib's `UpperHalfPlane.glAction`, by
+  isometries (Tau Ceti's instance `IsIsometricSMul (GL (Fin 2) ℝ) ℍ`) and with kernel `k^×`: an
+  element acting trivially has trivial class in `PGL₂(ℝ)` by Mathlib's `FaithfulSMul PGL(2, ℝ) ℍ`,
+  so `S(g)` is scalar. For `S(g) = (α β; γ δ)`, an element `g ∈ B^×₊` acts by
+  `z ↦ (αz + β)/(γz + δ)`, which is the action of `toPSL(g)` through
+  `UpperHalfPlane.instMulActionPSL2` (Tau Ceti `Matrix.GLPos.toPSL_smul`); an element outside
+  `B^×₊` acts by the antiholomorphic map `z ↦ (α z̄ + β)/(γ z̄ + δ)`.
+- Independence of the splitting: let `S₁, S₂` be real splittings with the same place, `u ∈ GL₂(ℝ)`
+  with `S₂(x) = u S₁(x) u⁻¹` for every `x`, and `toPSL₁, toPSL₂` their maps. The sign of `det u`
+  depends only on `S₁, S₂`, as `u` is unique up to `ℝ^×`. In `PGL₂(ℝ)`,
+  `toPGL(toPSL₂ g) = [u] toPGL(toPSL₁ g) [u]⁻¹`, and `u · (S₁(g) · z) = S₂(g) · (u · z)` for
+  `g ∈ B^×` and `z ∈ ℍ`. In `PSL₂(ℝ)`: if `det u > 0`, `toPSL₂(g) = κ toPSL₁(g) κ⁻¹` with
+  `κ = projSL(u/√(det u))`; if `det u < 0`, `toPSL₂(g) = θ(κ′ toPSL₁(g) κ′⁻¹)` with `u′ = J u` for
+  Mathlib's `UpperHalfPlane.J = diag(−1, 1)`, `κ′ = projSL(u′/√(det u′))` and `θ` Tau Ceti's
+  `TauCeti.UpperHalfPlane.pslConjJ`, the automorphism of `PSL₂(ℝ)` induced by conjugation by `J`,
+  `(α β; γ δ) ↦ (α −β; −γ δ)`, which satisfies `θ(h) · (−z̄) = −w̄` for `w = h · z`
+  (`TauCeti.UpperHalfPlane.J_smul_smul`). Consequently, for every subgroup `Γ ≤ B^×₊`, `z ↦ u · z`
+  induces a homeomorphism `ℍ/toPSL₁(Γ) → ℍ/toPSL₂(Γ)` of orbit spaces; `toPSL₁(Γ)` is discrete
+  exactly when `toPSL₂(Γ)` is, `θ` and conjugations being homeomorphisms of `PSL₂(ℝ)`; and, when
+  `Γ` is countable (every `Γ` when `k` is countable, for instance a number field), the two have
+  the same covolume: `z ↦ u · z` carries each measurable fundamental domain of one onto one of
+  the other and preserves hyperbolic area (Mathlib's instance
+  `SMulInvariantMeasure (GL (Fin 2) ℝ) ℍ volume`), and the covolume of a countable group is the
+  area of any of its measurable fundamental domains
+  (`MeasureTheory.IsFundamentalDomain.covolume_eq_volume`).
+
+`B^×₊` is cut out by the positivity condition `v₀(Nrd g) > 0` of §1.2, so §1.2's positive
+normalizer `N_B⁺(O)` is a subgroup of `B^×₊/k^×`, and the restriction to it of the injective
+homomorphism `B^×₊/k^× → PSL₂(ℝ)` above is the map by which §1.2 sends it into `PSL₂(ℝ)`. No
+statement of this section uses §1.2.
+
+**Checks.**
+
+- Over `ℚ` with `(a,b) = (1,1)` and §1.1's `S₁` (`i ↦ diag(1, −1)`, `j ↦ (0 1; 1 0)`): `S₁(i)` has
+  trace `0 = trd i` and determinant `−1 = Nrd i = −a`, and `S₁(ij) = (0 1; −1 0)` has determinant
+  `1 = Nrd(ij) = ab`. `S₁(1 + i) = diag(2, 0)` has determinant `0 = Nrd(1 + i)`: a nonzero element
+  of reduced norm zero, so no positivity holds at the split place. `ij ∈ B^×₊` acts by `z ↦ −1/z`,
+  while `i ∉ B^×₊` acts by `z ↦ −z̄`. Here `S₁(B) = M₂(ℚ)`, and `toPSL(B^×₊)` is the image of
+  `GL₂(ℚ)⁺` in `PSL₂(ℝ)`, which is not discrete (§1.1).
+- Over `ℚ(√2)` with `(a,b) = (−1, √2)` and `place : √2 ↦ 1.414…` (§1.1), let `σ` be the other
+  embedding. `Nrd j = −√2`, so `det S(j) = −1.414… < 0` and `j ∉ B^×₊`, while
+  `σ(Nrd j) = 1.414… > 0`; `N_(k/ℚ)(Nrd j) = −2 = det S(j) · σ(Nrd j)`, negative like `det S(j)`.
+  `Nrd i = −a = 1` is totally positive and `S(i)² = −1`, so `toPSL(i)` has order two.
+- The kernel of `toPSL` is `k^×`, not `{±1}`: over `ℚ(√2)`, `c = 1 + √2` has `Nrd c = 3 + 2√2`,
+  positive at both places although `σ(c) = 1 − √2 < 0`, so `c ∈ B^×₊` and `toPSL(c) = 1`.
+- A conjugating matrix of negative determinant: over `ℚ` with `(1,1)`, the splitting `S₃` with
+  `S₃(x) = diag(−1, 1) S₁(x) diag(−1, 1)` sends `j` to `(0 −1; −1 0)`, and `toPSL₃ = θ ∘ toPSL₁`
+  (`u′ = 1`); no rescaling of `u = diag(−1, 1)` has positive determinant. For the order mapped to
+  `M₂(ℤ)` by `S₁`, `θ` preserves the image of `SL₂(ℤ)`, so both splittings give the same `Γ(O)`.
+
+*Needs:* Mathlib `Matrix.GLPos`, `UpperHalfPlane.glAction`, `UpperHalfPlane.J`,
+`FaithfulSMul PGL(2, ℝ) ℍ`, `SMulInvariantMeasure (GL (Fin 2) ℝ) ℍ volume`,
+`Matrix.ProjectiveSpecialLinearGroup.toPGL`, `Matrix.ProjectiveSpecialLinearGroup.toPGL_injective`,
+`Algebra.norm_eq_prod_embeddings`, `NumberField.IsTotallyReal`, `MeasureTheory.IsFundamentalDomain`,
+`MeasureTheory.covolume`, `MeasureTheory.IsFundamentalDomain.covolume_eq_volume`; Tau Ceti
+`TauCeti.RealSplitting`, `TauCeti.RealSplitting.realAlgEquiv`,
+`TauCeti.RealSplitting.realAlgEquiv_map`, `TauCeti.RealSplitting.splitting_injective`,
+`TauCeti.RealSplitting.det_splitting`, `TauCeti.RealSplitting.place_a_pos_or_place_b_pos`,
+`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`, `TauCeti.RealSplitting.conj_splitting_eq_iff`,
+`QuaternionAlgebra.normForm`, `QuaternionAlgebra.isUnit_iff_normForm_isUnit`,
+`QuaternionAlgebra.posDef_normForm_of_neg`,
+`QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`, `TauCeti.QuaternionAlgebra.map`,
+`TauCeti.QuaternionAlgebra.map_star`, `TauCeti.QuaternionAlgebra.normForm_map`,
+`Matrix.adjugate_fin_two_eq_trace_smul_one_sub`, `NumberField.IsTotallyPositive`,
+`Matrix.GLPos.toPSL`, `Matrix.GLPos.toPGL_toPSL`, `Matrix.GLPos.toPSL_smul`,
+`UpperHalfPlane.instMulActionPSL2`, `IsIsometricSMul (GL (Fin 2) ℝ) ℍ`,
+`TauCeti.UpperHalfPlane.pslConjJ`, `TauCeti.UpperHalfPlane.J_smul_smul`.
+
+### 1.9 Positive units of orders, stabilizers and neat subgroups
+
+The notation is that of §1.8. The statements under Stabilizers and Neat subgroups hold for every
+field `k`, `a, b ∈ k` and real splitting `S` of `B = ℍ[k,a,b]` with place `place`. In the other
+statements `k` is a totally real number field of degree `n`, `O` an order (Conventions), and
+`𝓞_k^×₊` the group of totally positive units of `𝓞_k`, Tau Ceti's
+`NumberField.totallyPositiveIntegerUnits`. For a nonzero ideal `𝔫` of `𝓞_k`, `N𝔫` is its absolute
+norm, Mathlib's `Ideal.absNorm`, and `𝔫O` is the two-sided ideal of `O` generated by `𝔫`: the set
+of finite sums of products `cy` with `c ∈ 𝔫` and `y ∈ O`, a two-sided ideal as `𝔫` is central.
+
+- Integrality, which Tau Ceti has: for `x ∈ O`, `trd x` and `Nrd x` lie in `𝓞_k`
+  (`TauCeti.IntegralOrder.IsOrder.two_mul_re_add_mul_imI_mem_range`,
+  `TauCeti.IntegralOrder.IsOrder.normForm_mem_range`), and `x̄ ∈ O`
+  (`TauCeti.IntegralOrder.IsOrder.star_mem`).
+- The norm-one group: `O¹ = O ∩ B¹` is Tau Ceti's `TauCeti.QuaternionAlgebra.normOne O`
+  (`TauCeti.IntegralOrder.IsOrder.mem_normOne_iff_mem_unitary`), and `Γ(O)` is Tau Ceti's
+  `TauCeti.RealSplitting.normOneImage`, the image of `O¹` in `PSL₂(ℝ)`. `O¹` is a subgroup of
+  `B^×₊`, and `Γ(O) = toPSL(O¹)`, as `det S(g) = 1` for `g ∈ O¹`, so `toPSL(g) = projSL(S(g))`.
+- Positive units: define `orderPosUnits S O`, written `O^×₊`, the intersection of `B^×₊` with the
+  unit group `O.toSubmonoid.units` of `O`, that is, the `g ∈ B^×₊` with `g ∈ O` and `g⁻¹ ∈ O`. Tau
+  Ceti's `TauCeti.IntegralOrder.IsOrder.unitsReducedNorm` maps `O.toSubmonoid.units` to `𝓞_k^×`
+  with kernel `O¹` (`TauCeti.IntegralOrder.IsOrder.ker_unitsReducedNorm`); on `O^×₊` it takes
+  values in `𝓞_k^×₊`, by §1.8's signs. Since `𝓞_k^×` lies in `O^×₊` and is the kernel of `toPSL`
+  on `O^×₊`, and the `g ∈ O^×₊` with `Nrd g ∈ (𝓞_k^×)²` form `𝓞_k^× O¹` (if `Nrd g = c²` then
+  `c⁻¹g ∈ O¹`), `Γ(O)` is normal in `toPSL(O^×₊)` and `toPSL(O^×₊)/Γ(O) ≃ Nrd(O^×₊)/(𝓞_k^×)²`, a
+  subgroup of `𝓞_k^×₊/(𝓞_k^×)²`, which has order at most `2^(n−1)`: `𝓞_k^×/(𝓞_k^×)²` has order
+  `2^(rank + 1) = 2^n` by Tau Ceti's `NumberField.units_sq_index_eq`, Mathlib's
+  `NumberField.Units.rank` being `n − 1` for a totally real field, and `−1` is not totally
+  positive.
+- Discreteness: `toPSL(O^×₊)` is a lattice containing `Γ(O)` with that finite index. It contains
+  `Γ(O)`, discrete by Tau Ceti's `TauCeti.RealSplitting.discreteTopology_normOneImage` and a
+  lattice by §1.1's `isCofinite_normOneImage`, with finite index, so it is discrete, and
+  `Subgroup.isCofinite_iff_isCofinite_and_finiteIndex` makes it cofinite. Hence for every subgroup
+  `Γ ≤ O^×₊` the image `toPSL(Γ)` is discrete, and it is a lattice when `[O^×₊ : Γ]` is finite, for
+  instance for the kernel of reduction `O^×₊ → (O/𝔫O)^×` at a nonzero ideal `𝔫` of `𝓞_k`, the ring
+  `O/𝔫O` being finite.
+- Stabilizers: let `Γ ≤ B^×₊` be a subgroup with `toPSL(Γ)` discrete, for instance any
+  `Γ ≤ O^×₊` when `k` is a totally real number field and `O` an order, and `z ∈ ℍ`. The
+  stabilizer `Γ_z = {g ∈ Γ : g · z = z}` contains the central subgroup `Γ ∩ k^×`, and
+  `Γ_z/(Γ ∩ k^×)` is finite and cyclic: `toPSL` identifies it with the stabilizer of `z` in
+  `toPSL(Γ)`, its kernel being `k^×` (§1.8), and that stabilizer is finite (Tau Ceti's
+  `TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul`, every discrete subgroup of `PSL₂(ℝ)`
+  acting properly discontinuously on `ℍ` by an instance of Tau Ceti) and cyclic (Tau Ceti's
+  `Subgroup.instIsCyclicStabilizer`). For `Γ ≤ O^×₊`, `Γ ∩ k^× ≤ 𝓞_k^×`.
+- Neat subgroups: call `Γ ≤ B^×` neat, `IsNeat S Γ`, when for every `g ∈ Γ` the matrix
+  `A = S(g)`, acting on `ℂ²`, is neat in the sense of Tau Ceti's
+  `LinearMap.GeneralLinearGroup.IsNeat`, that is,
+  `IsNeat (Matrix.GeneralLinearGroup.toLin (Matrix.GeneralLinearGroup.map (algebraMap ℝ ℂ) A))`:
+  the eigenvalues of `S(g)` in `ℂ` generate a torsion-free subgroup of `ℂ^×`. By §1.8 these
+  eigenvalues are the complex roots of `X² − place(trd g) X + place(Nrd g)`, so the condition
+  depends on `place` only.
+  `free_of_isNeat`: if `Γ ≤ B^×₊` is neat and `toPSL(Γ)` is discrete, in particular if `Γ ≤ O^×₊`
+  is neat, then `Γ_z = Γ ∩ k^×` for every `z ∈ ℍ`, so `toPSL(Γ)` acts freely on `ℍ`. Route: for
+  `g ∈ Γ_z` the stabilizer statement gives `m ≥ 1` with `g^m ∈ k^×`. If `g ∉ k`, `toPSL(g)` is a
+  nontrivial element of `PSL₂(ℝ)` fixing `z`, so `S(g)/√(det S(g))` is conjugate in `SL₂(ℝ)` to a
+  rotation `(cos φ  −sin φ; sin φ  cos φ)` with `φ ∉ πℤ`, and the eigenvalues `μ, μ̄` of `S(g)` are
+  distinct. As `S(g)^m = S(g^m)` is scalar, `μ^m = μ̄^m`, so `μ/μ̄ ≠ 1` is a root of unity in the
+  group generated by `μ` and `μ̄`, contradicting neatness.
+- Congruence subgroups: for a nonzero ideal `𝔫` of `𝓞_k` let
+  `O¹(𝔫) = {g ∈ O¹ : g − 1 ∈ 𝔫O}`, the kernel of reduction `O¹ → (O/𝔫O)^×`; it has finite index
+  in `O¹`, so `toPSL(O¹(𝔫))` is a lattice of finite index in `Γ(O)`. `isNeat_normOneCongruence`:
+  if `N𝔫 > 2^n`, then `O¹(𝔫)` is neat, so `toPSL(O¹(𝔫))` acts freely on `ℍ` (`free_of_isNeat`).
+  This covers every `𝔫 ⊆ ℓ𝓞_k` with `ℓ ≥ 3` an integer, as then `N(ℓ𝓞_k) = ℓ^n > 2^n` divides
+  `N𝔫`. `isMulTorsionFree_toPSL_normOneCongruence`: if `N𝔫 ≥ 2^n`, then `toPSL(O¹(𝔫))` is
+  torsion-free (Mathlib's `IsMulTorsionFree`), so it acts freely on `ℍ`, its point stabilizers
+  being finite (Stabilizers). Route: for `g = 1 + x` with `x ∈ 𝔫O`,
+  `1 = Nrd g = 1 + trd x + Nrd x` gives `2 − trd g = Nrd x`, and `Nrd(𝔫O) ⊆ 𝔫²` by
+  `Nrd(cy) = c² Nrd y` and `Nrd(y + y′) = Nrd y + Nrd y′ + trd(y ȳ′)`, `trd` and `Nrd` being
+  integral on `O`; so `(N𝔫)²` divides `N_(k/ℚ)(2 − trd g)` (Mathlib's
+  `Ideal.absNorm_dvd_norm_of_mem`). The eigenvalues of `S(g)` are `λ` and `λ⁻¹`, generating `⟨λ⟩`,
+  with `λ + λ⁻¹ = place(trd g)`. If `λ ≠ 1` is a root of unity, `trd g` has the minimal polynomial
+  of `λ + λ⁻¹` over `ℚ`, so its conjugates are the `ζ + ζ⁻¹` for conjugates `ζ` of `λ`, roots of
+  unity of the same order and so `≠ 1`; the conjugates of `2 − trd g` then lie in `(0, 4]`, and in
+  `(0, 4)` when `λ ≠ −1`. Neatness: for such `λ`, Tau Ceti's
+  `NumberField.RingOfIntegers.absNorm_le_pow_of_mem`, applied to the nonzero `2 − trd g ∈ 𝔫²`,
+  gives `(N𝔫)² = N(𝔫²) ≤ 4^n`. Torsion: if `toPSL(g) ≠ 1` has finite order, then `g ∉ k` and
+  `g^m ∈ k ∩ O¹`, which is `{±1}`, for some `m ≥ 1`; so `λ^(2m) = 1`, and `λ ≠ ±1`, as `S(g)` is
+  diagonalizable (`S(g)^(2m) = 1`) and not scalar (§1.8). Tau Ceti's
+  `NumberField.RingOfIntegers.abs_norm_mem_Ioo_pow` then gives `0 < |N_(k/ℚ)(2 − trd g)| < 4^n`,
+  so `(N𝔫)² < 4^n`. Tau Ceti has the same argument for the principal congruence subgroups of
+  `SL(2, 𝓞_K)` over a number field `K` (`Ideal.absNorm_mem_Ioo_of_isOfFinOrder_mk`, and
+  `TauCeti.SpecialLinearGroup.isMulTorsionFree_projectiveImage_principalCongruence_of_absNorm`:
+  torsion-free image in `PSL(2, 𝓞_K)` when `2^[K:ℚ] ≤ N(I)`), not for orders of quaternion
+  algebras.
+
+**Checks.**
+
+- Over `ℚ` with `(a,b) = (1,1)`, §1.1's `S₁` and the order `O` mapped to `M₂(ℤ)`: `O^×` maps to
+  `GL₂(ℤ)` and `O^×₊ = O¹` to `SL₂(ℤ)`, since a positive determinant in `ℤ^× = {±1}` is `1`; so
+  `toPSL(O^×₊) = Γ(O)`, as the bound `[ℤ^×₊ : (ℤ^×)²] = 1 = 2⁰` requires. The stabilizer of `i` in
+  `SL₂(ℤ)` is `{±1, ±W}` with `W = (0 −1; 1 0)`; modulo `Γ ∩ ℚ^× = {±1}` it has order two, as in
+  FuchsianOrbifolds §0.2. `SL₂(ℤ)` is not neat: `−1` has eigenvalue `−1`, and `W` has eigenvalues
+  `±i`.
+- `Γ(3) = {g ∈ SL₂(ℤ) : g ≡ 1 mod 3}` is neat: for `g = 1 + 3Y`, `det g = 1 + 3 tr Y + 9 det Y = 1`
+  gives `tr g = 2 − 9 det Y ≡ 2 (mod 9)`. The eigenvalues `λ, λ⁻¹` generate `⟨λ⟩`, which has
+  torsion only if `λ ≠ 1` is a root of unity, and then `tr g = λ + λ⁻¹ ∈ {−2, −1, 0, 1}`, none of
+  which is `≡ 2 (mod 9)`. This is `isNeat_normOneCongruence` for the order mapped to `M₂(ℤ)` and
+  `𝔫 = 3ℤ` (`N𝔫 = 3 > 2¹`), whose `O¹(3ℤ)` maps onto `Γ(3)`; so the image of `Γ(3)` acts freely.
+- The strict inequality cannot be weakened for neatness: for every order, `−1 ∈ O¹(2𝓞_k)`, as
+  `−1 − 1 = −2 ∈ 2O`, and `S(−1) = −1` has the eigenvalue `−1`, while `N(2𝓞_k) = 2^n`. In the
+  route, `g = −1` gives `2 − trd g = 4`, all of whose conjugates are the endpoint `4`, and
+  `N_(k/ℚ)(4) = 4^n = (N(2𝓞_k))²`. The weak inequality covers `2𝓞_k`, where `toPSL(−1) = 1`. For
+  `k = ℚ` the two conditions on `𝔫 = mℤ`, `m ≥ 1`, are `m ≥ 3` and `m ≥ 2`; for the order mapped
+  to `M₂(ℤ)`, `toPSL(O¹(2ℤ))` is the image of `Γ(2) = {g ∈ SL₂(ℤ) : g ≡ 1 mod 2}`, whose traces
+  are `2 − 4 det Y ≡ 2 (mod 4)` for `g = 1 + 2Y`, never in `{−1, 0, 1}`, so it has no torsion.
+- Over `ℚ(√2)`, where `2^n = 4`, `𝔫 = 2√2 𝓞_k = (√2)³` has `N𝔫 = |N_(k/ℚ)(2√2)| = 8 > 4`, so
+  `O¹(𝔫)` is neat for every order, although `𝔫` lies in no `ℓ𝓞_k` with `ℓ ≥ 3`: `2√2/ℓ ∈ 𝓞_k`
+  forces `ℓ | 2`. `2𝓞_k = (√2)²` has norm `4`, so `toPSL(O¹(2𝓞_k))` is torsion-free.
+- Neatness is not necessary for freeness: `Γ₁(4)` (lower-left entry divisible by `4`, diagonal
+  entries `≡ 1 mod 4`) contains `(−3 −1; 4 1)`, of trace `−2` with the double eigenvalue `−1`, so
+  it is not neat; yet every trace in `Γ₁(4)` is `≡ 2 (mod 4)`, never in `{−1, 0, 1}`, so no element
+  is elliptic and its image acts freely.
+- Discreteness cannot be dropped: in `B^×₊`, which `S₁` maps onto `GL₂(ℚ)⁺`, the element mapped to
+  `(3 −4; 4 3)` fixes `i`, and its eigenvalue ratio `(3 + 4i)/(3 − 4i) = (−7 + 24i)/25` is a root
+  of `X² + (14/25) X + 1`, not an algebraic integer and so not a root of unity: the stabilizer of
+  `i` in `B^×₊` is infinite modulo `ℚ^×`.
+- The unit bound: over `ℚ(√3)` the unit `2 + √3` is totally positive and not the square of a unit,
+  so `𝓞_k^×₊/(𝓞_k^×)²` has order `2 = 2^(n−1)`; over `ℚ(cos 2π/7)` every totally positive unit is
+  a square (§1.2), so `toPSL(O^×₊) = Γ(O)` for every order `O` over that field.
+
+*Needs:* for the integrality, norm-one, positive-unit, discreteness and congruence statements
+§1.8, and §1.1 for the lattice clauses of the discreteness and congruence statements; Mathlib
+`NumberField.IsTotallyReal`, `NumberField.RingOfIntegers`, `NumberField.Units.rank`,
+`Ideal.absNorm`, `Ideal.absNorm_dvd_norm_of_mem`, `IsMulTorsionFree`; Tau Ceti
+`TauCeti.IntegralOrder.IsOrder`, `TauCeti.IntegralOrder.IsOrder.two_mul_re_add_mul_imI_mem_range`,
+`TauCeti.IntegralOrder.IsOrder.normForm_mem_range`, `TauCeti.IntegralOrder.IsOrder.star_mem`,
+`TauCeti.QuaternionAlgebra.normOne`, `TauCeti.IntegralOrder.IsOrder.mem_normOne_iff_mem_unitary`,
+`TauCeti.IntegralOrder.IsOrder.unitsReducedNorm`,
+`TauCeti.IntegralOrder.IsOrder.ker_unitsReducedNorm`, `NumberField.totallyPositiveIntegerUnits`,
+`NumberField.units_sq_index_eq`, `TauCeti.RealSplitting.normOneImage`,
+`TauCeti.RealSplitting.discreteTopology_normOneImage`, `Subgroup.IsCofinite`,
+`Subgroup.isCofinite_iff_isCofinite_and_finiteIndex`,
+`NumberField.RingOfIntegers.absNorm_le_pow_of_mem`,
+`NumberField.RingOfIntegers.abs_norm_mem_Ioo_pow`, `Ideal.absNorm_mem_Ioo_of_isOfFinOrder_mk`,
+`TauCeti.SpecialLinearGroup.isMulTorsionFree_projectiveImage_principalCongruence_of_absNorm`; for
+the stabilizer and neatness statements §1.8; Tau Ceti
+`TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul`, `ProperlyDiscontinuousSMul Γ ℍ` for
+discrete `Γ ≤ PSL₂(ℝ)`, `Subgroup.instIsCyclicStabilizer`,
+`LinearMap.GeneralLinearGroup.IsNeat`; Mathlib `Matrix.GeneralLinearGroup.toLin`,
+`Matrix.GeneralLinearGroup.map`.
+
 ### Examples
 
 - `PSL₂(ℤ)` is `Γ(M₂(ℤ))` for `k = ℚ`, `(a,b) = (1,1)`: a cusped arithmetic lattice of area `π/3`, with
@@ -1181,6 +1446,12 @@ PseudodifferentialOperators P7a.
   `PGL₂(ℝ)`, finiteness of maximal-order type classes, the finiteness up to conjugacy of arithmetic
   lattices of bounded covolume and Takeuchi's fixed-signature finiteness (§1.4), and an explicit
   totally real discriminant bound (§1.5);
+- the trace, conjugate and sign rules of a real splitting, the norm to `ℚ` of a reduced norm,
+  the positive unit group `B^×₊` with its homomorphism `toPSL` to `PSL₂(ℝ)` and its action on `ℍ`,
+  and their independence of the splitting (§1.8); the positive units `O^×₊` of an order and the
+  index of `Γ(O)` in their image, the stabilizers of subgroups of `B^×₊` with discrete image, the
+  free action of neat subgroups, the neatness of the norm-one congruence subgroups `O¹(𝔫)` for
+  `N𝔫 > 2^n`, and the torsion-freeness of their images in `PSL₂(ℝ)` for `N𝔫 ≥ 2^n` (§1.9);
 - the commensurator dichotomy and the dense-commensurator arithmeticity criterion for lattices of
   `PSL₂(ℝ)`, with the specialized boundary-map, characteristic-map and extension lemmas they use,
   and the passage to `PGL₂(ℝ)` with its quotient topology (Layer 2);
@@ -1283,6 +1554,20 @@ arithmetic lattices by covolume.
   `isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul` (`Topology/Covering/Quotient.lean`:
   the orbit projection of a free, properly discontinuous action by homeomorphisms on a locally
   compact Hausdorff space is a covering map whose fibres are the orbits);
+- `Matrix.GLPos` (`GL(n, R)⁺`, the matrices of positive determinant),
+  `Matrix.GeneralLinearGroup.map` and `Matrix.GeneralLinearGroup.toLin`
+  (`LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean`), the `GL (Fin 2) ℝ` action
+  `UpperHalfPlane.glAction` and `UpperHalfPlane.J = diag(−1, 1)`, which acts by `z ↦ −z̄`
+  (`Analysis/Complex/UpperHalfPlane/MoebiusAction.lean`), the instance
+  `SMulInvariantMeasure (GL (Fin 2) ℝ) ℍ volume` (`Analysis/Complex/UpperHalfPlane/Measure.lean`),
+  `Algebra.norm_eq_prod_embeddings` (`RingTheory/Norm/Transitivity.lean`: for a finite separable
+  extension, the image of the norm in an algebraically closed field is the product of the images
+  under the embeddings), and `NumberField.Units.rank`
+  (`NumberTheory/NumberField/Units/DirichletTheorem.lean`), which is `n − 1` for a totally real
+  field of degree `n`;
+- `Ideal.absNorm_dvd_norm_of_mem` (`RingTheory/Ideal/Norm/AbsNorm.lean`: the absolute norm of an
+  ideal divides the norm to `ℤ` of each of its elements) and the class `IsMulTorsionFree`
+  (`Algebra/Group/Monoid.lean`);
 - `Complex.digamma`, `Real.eulerMascheroniConstant`, `MeasureTheory.convolution`.
 
 ### From Tau Ceti
@@ -1339,6 +1624,67 @@ arithmetic lattices by covolume.
   `TauCeti.RiemannianIsometry.riemannianEDist_eq`
   (`TauCeti/Geometry/Manifold/Riemannian/Isometry/Distance.lean`): a Riemannian isometry preserves
   the Riemannian extended distance;
+- `TauCeti.RealSplitting` with `TauCeti.RealSplitting.realAlgEquiv`, `realAlgEquiv_map`,
+  `splitting_injective`, `det_splitting`, `place_a_pos_or_place_b_pos`,
+  `exists_conj_eq_of_place_eq` and `conj_splitting_eq_iff`
+  (`TauCeti/NumberTheory/Quaternion/Fuchsian/RealSplitting.lean`): the real splittings of §1.1,
+  the induced isomorphism `ℍ[ℝ, place(a), place(b)] ≃ M₂(ℝ)`, injectivity, the determinant as the
+  reduced norm read through `place`, the split place, and the conjugacy of two splittings with the
+  same place by an element of `GL₂(ℝ)` unique up to `ℝ^×`; `TauCeti.RealSplitting.normOneImage`
+  (`TauCeti/NumberTheory/Quaternion/Fuchsian/NormOneImage.lean`), §1.1's `Γ(O)`, and
+  `TauCeti.RealSplitting.discreteTopology_normOneImage`
+  (`TauCeti/NumberTheory/Quaternion/Fuchsian/Discrete.lean`), its discreteness;
+- `QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`
+  (`TauCeti/Algebra/Quaternion/SpecialLinear.lean`: an algebra equivalence `ℍ[R,c₁,c₂,c₃] ≃ M₂(R)`
+  carries conjugation to the adjugate), `QuaternionAlgebra.isUnit_iff_normForm_isUnit` and
+  `QuaternionAlgebra.posDef_normForm_of_neg` (`TauCeti/Algebra/Quaternion/NormForm.lean`: a
+  quaternion is a unit exactly when its norm is, and the norm form of `ℍ[R,a,b]` is positive
+  definite for `a, b < 0`), `TauCeti.QuaternionAlgebra.map` with `map_star` and `normForm_map`
+  (`TauCeti/Algebra/Quaternion/Map.lean`: the coefficientwise map along a ring homomorphism, which
+  commutes with conjugation and carries the norm form to its image), and
+  `Matrix.adjugate_fin_two_eq_trace_smul_one_sub`
+  (`TauCeti/LinearAlgebra/Matrix/Adjugate/FinTwo.lean`: `adj A = tr A · 1 − A` for `2 × 2` `A`);
+- `Matrix.GLPos.toPSL` and `Matrix.GLPos.toPGL_toPSL`
+  (`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/GLPos.lean`: `g ↦ projSL(g/√(det g))` on
+  `GL(2, ℝ)⁺`, a lift of the class of `g` in `PGL₂(ℝ)`), `Matrix.GLPos.toPSL_smul`
+  (`TauCeti/Analysis/Complex/UpperHalfPlane/PSL/Action.lean`: `toPSL g` acts on `ℍ` as `g` does),
+  `TauCeti.UpperHalfPlane.pslConjJ` and `TauCeti.UpperHalfPlane.J_smul_smul`
+  (`TauCeti/Analysis/Complex/UpperHalfPlane/PSL/ConjJ.lean`: conjugation by `diag(−1, 1)` on
+  `PSL₂(ℝ)` and its intertwining with `z ↦ −z̄`), and the instance
+  `IsIsometricSMul (GL (Fin 2) ℝ) ℍ` (`TauCeti/Analysis/Complex/UpperHalfPlane/ProperAction.lean`);
+- `TauCeti.IntegralOrder.IsOrder.two_mul_re_add_mul_imI_mem_range`,
+  `TauCeti.IntegralOrder.IsOrder.normForm_mem_range` and `TauCeti.IntegralOrder.IsOrder.star_mem`
+  (`TauCeti/NumberTheory/Quaternion/Order/Basic.lean`: an element of an order has reduced trace and
+  reduced norm in `R`, and its conjugate lies in the order); `TauCeti.QuaternionAlgebra.normOne`,
+  `TauCeti.IntegralOrder.IsOrder.mem_normOne_iff_mem_unitary`,
+  `TauCeti.IntegralOrder.IsOrder.unitsReducedNorm` and
+  `TauCeti.IntegralOrder.IsOrder.ker_unitsReducedNorm`
+  (`TauCeti/NumberTheory/Quaternion/Order/Units.lean`: the norm-one group `O¹ = O ∩ B¹` and the
+  reduced norm from the unit group of `O` to `R^×`, with kernel `O¹`);
+- `NumberField.IsTotallyPositive` and `NumberField.totallyPositiveIntegerUnits`
+  (`TauCeti/NumberTheory/NumberField/TotallyPositive.lean`), and `NumberField.units_sq_index_eq`
+  (`TauCeti/NumberTheory/NumberField/Units/ElementaryTwoQuotient.lean`:
+  `[𝓞_k^× : (𝓞_k^×)²] = 2^(rank + 1)`);
+- `TauCeti.finite_stabilizer_of_properlyDiscontinuousSMul`
+  (`TauCeti/Topology/Algebra/ConstMulAction.lean`: the point stabilizers of a properly
+  discontinuous action are finite), the instance `ProperlyDiscontinuousSMul Γ ℍ` for discrete
+  `Γ ≤ PSL₂(ℝ)` (`TauCeti/Analysis/Complex/Fuchsian/ProperAction.lean`), and
+  `Subgroup.instIsCyclicStabilizer` (`TauCeti/Analysis/Complex/Fuchsian/Stabilizer.lean`: the point
+  stabilizers of a discrete subgroup of `PSL₂(ℝ)` are cyclic);
+- `LinearMap.GeneralLinearGroup.IsNeat` (`TauCeti/LinearAlgebra/GeneralLinearGroup/Neat.lean`: a
+  linear automorphism over a field `K` is neat when its eigenvalues in `K` generate a torsion-free
+  subgroup of `K^×`);
+- `NumberField.RingOfIntegers.absNorm_le_pow_of_mem` and
+  `NumberField.RingOfIntegers.abs_norm_mem_Ioo_pow`
+  (`TauCeti/NumberTheory/NumberField/RingOfIntegers/Norm.lean`: an ideal of `𝓞_K` containing a
+  nonzero element all of whose conjugates have absolute value at most `C` has absolute norm at most
+  `C^[K:ℚ]`, and an algebraic integer all of whose conjugates have absolute value in `(0, C)` has
+  norm of absolute value in `(0, C^[K:ℚ])`), and `Ideal.absNorm_mem_Ioo_of_isOfFinOrder_mk` and
+  `TauCeti.SpecialLinearGroup.isMulTorsionFree_projectiveImage_principalCongruence_of_absNorm`
+  (`TauCeti/NumberTheory/NumberField/ProjectiveCongruence.lean`: an element of `SL(2, 𝓞_K)`
+  congruent to `1` modulo `I` whose class in `PSL(2, 𝓞_K)` is nontrivial of finite order forces
+  `0 < N(I) < 2^[K:ℚ]`, so the image in `PSL(2, 𝓞_K)` of the principal congruence subgroup of
+  level `I` is torsion-free when `I = 0` or `2^[K:ℚ] ≤ N(I)`);
 - `TauCeti.UpperHalfPlane.poincareRiemannianMetric`
   (`TauCeti/Analysis/Complex/UpperHalfPlane/Riemannian/Basic.lean`), the Poincaré metric
   `(Re v Re w + Im v Im w)/y²` on `ℍ` over the real model `𝓘(ℝ, ℂ)`, whose distance FuchsianOrbifolds
