@@ -706,7 +706,7 @@ Derive `orbitHodgeLocus` from `boundedNormHodgeClasses`. Choose an integer `m≥
 
 (Eduardo Cattani; Pierre Deligne; Aroldo Kaplan, [On the locus of Hodge classes](https://arxiv.org/abs/alg-geom/9402009v1), Theorem 1.1 and Corollary 1.3, p.2 (arXiv v1).)
 
-*Needs:* §3.3; §3.4; HodgeStructures, L1 (polarization and semisimplicity); ComplexComparisonPartII §C4.5.
+*Needs:* §3.3; §3.4; HodgeStructures, L1 (polarization and semisimplicity); ComplexComparisonPartII §C−1.1; ComplexComparisonPartII §C4.5.
 
 ### Examples
 
