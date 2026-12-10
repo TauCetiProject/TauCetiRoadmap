@@ -11521,42 +11521,93 @@ coefficients*; *Filtered logarithmic PD de Rham complexes* (Layer CR.5); Derived
 **Berthelot–Ogus isomorphisms are Gauss–Manin parallel transport.** Let k be a perfect field of
 characteristic p, W=W(k), K₀=W[1/p], R a formally smooth complete local noetherian W-algebra with
 residue field k (so R≅W[[t₁,…,t_n]]), and f:X→Spf R a proper smooth formal scheme with closed fibre
-X₀ over k. For a finite extension K/K₀ and a point s:R→O_K, a point of the rigid generic fibre of
-Spf R, which is the open unit polydisc, let X_s be the generic fibre of the base change of X along s
-and β_s:H^i_dR(X_s/K)≅K⊗_W H^i_crys(X₀/W) the Berthelot–Ogus isomorphism, obtained by evaluating the
-convergent isocrystal R^if_crys*O after inverting p at the thickening O_K→k. The relative de Rham
-cohomology H^i_dR(X/R)[1/p] with its Gauss–Manin connection of §CR.7.3 has, on the open unit
-polydisc, a basis of horizontal sections, which defines parallel transport
-τ_{s,s′}:L⊗_K H^i_dR(X_s/K)≅L⊗_{K′}H^i_dR(X_{s′}/K′) for two such points s, s′ and a common
-finite extension L of K and K′. Prove that τ_{s,s′}=(L⊗β_{s′})⁻¹∘(L⊗β_s). For an abelian scheme over
-the formal deformation space of A₀[p^∞], in degree one, this is the comparison used in the proof of
-Kisin–Madapusi Pera–Shin, Proposition 1.3.7, pp.17–18.
+X₀ over k. Write H^i_dR(X/R) for the i-th cohomology of the completed de Rham complex Ω̂^•_(X/R),
+with the Gauss–Manin connection described in *Relative Gauss–Manin connections* (§CR.7.3): the
+boundary map of the first step of the filtration of Ω̂^•_(X/W) by base forms, an integrable
+connection H^i_dR(X/R)→Ω̂¹_(R/W)⊗_R H^i_dR(X/R). As Ω̂¹_(R/W) is free on dt₁,…,dt_n, this
+construction applies in every degree, without the hypotheses of §CR.7.3 that H^i be locally free and
+commute with base change. For a finite extension K/K₀ and a point s:R→O_K, a point of the rigid
+generic fibre of Spf R, which is the open unit polydisc, let X_s=X×_(Spf R,s)Spf O_K, a proper
+smooth formal scheme over O_K, and put H^i_dR(X_s/K)=K⊗_(O_K)H^i_dR(X_s/O_K). Let
+β_s:H^i_dR(X_s/K)≅K⊗_W H^i_crys(X₀/W) be the Berthelot–Ogus isomorphism, the inverse of the map ρ_π
+of *Uniformizer-dependent Hyodo–Kato maps* (§CR.6.2) for X_s with the log structure pulled back from
+the base. By the *Hyodo–Kato comparison theorem* ρ_π is an isomorphism, and by *Good reduction
+monodromy* (§CR.6.3) it is the crystalline–de Rham comparison and does not depend on the uniformizer
+π. When the residue field k_K of K is larger than k, the closed fibre of X_s is X₀⊗_k k_K, and
+crystalline base change identifies K⊗_(W(k_K))H^i_crys(X₀⊗_k k_K/W(k_K)) with K⊗_W H^i_crys(X₀/W).
+For a formal X_s these maps are taken with the target K⊗_(O_K)H^i_dR(X_s/O_K), which their
+construction reaches through the rational inverse-limit comparison before passing to an algebraic
+generic fibre by proper formal functions; when X_s is algebraizable, that passage identifies this
+target with the de Rham cohomology of the generic fibre of its algebraization. Prove that, for every
+i, H^i_dR(X/R)[1/p] is a finite projective R[1/p]-module whose fibre at every such s is
+H^i_dR(X_s/K), and that on the open unit polydisc it has a basis of horizontal sections, which
+defines parallel transport τ_(s,s′):L⊗_K H^i_dR(X_s/K)≅L⊗_(K′)H^i_dR(X_(s′)/K′) for two such points
+s, s′ and a common finite extension L of K and K′. Prove that τ_(s,s′)=(L⊗β_(s′))⁻¹∘(L⊗β_s). For an
+abelian scheme over the formal deformation space of A₀[p^∞], in degree one, this is the comparison
+used in the proof of Kisin–Madapusi Pera–Shin, Proposition 1.3.7, pp.17–18.
 
-*Proof sketch.* The Gauss–Manin connection is the connection of the crystal R^if_crys*O on the
-formally smooth Spf R (crystal–connection equivalence of Layer CR.1), so it is topologically
-quasi-nilpotent and its Taylor series converge on the open unit polydisc after inverting p; the
-resulting horizontal trivialization identifies the fibre at every point of the polydisc with the value
-of the convergent isocrystal at the closed point, K⊗_W H^i_crys(X₀/W), and this identification is β_s
-by the definition of the Berthelot–Ogus isomorphism through that convergent isocrystal. Composing at s
-and s′ gives the claim. *Needs:* §CR.7.3 (*Relative Gauss–Manin connections*, *Horizontal Gauss–Manin
-base change*); §§CR.1.2 and CR.1.3 (crystals, stratifications and quasi-nilpotent connections);
-Layer CR.3 (base change); AdicSpacesPartIII Layer R2 (generic fibres).
+*Proof sketch.* Connection: X is smooth over Spf R, so 0→f^*Ω̂¹_(R/W)→Ω̂¹_(X/W)→Ω̂¹_(X/R)→0 is
+locally split and the base-form filtration of Ω̂^•_(X/W) has graded pieces
+f^*Ω̂^j_(R/W)⊗Ω̂^(•−j)_(X/R); as Ω̂^j_(R/W) is free of finite rank, the connecting map of its first
+two steps is a connection on H^i_dR(X/R) (*Modules with integrable connection and their de Rham
+complexes*, §CR.1.3), integrable because the first differential of the spectral sequence of the
+filtration squares to zero. Frobenius: let φ be the endomorphism of R that is σ on W and sends t_j
+to t_j^p. For the PD rings A_m=R/(t₁,…,t_n)^m with the divided powers of p, X⊗A_m/p is a proper
+smooth scheme over A_m/p, and the *Rational crystalline Frobenius isogeny* (Layer
+CR.3:Frobenius-isogeny), with σ the reduction of φ, and the smooth-lift comparison of Layer CR.2
+give a φ-linear Frobenius on the de Rham complexes of X⊗A_m over A_m whose cone has cohomology
+killed by a power of p independent of m (in degree q, p^(d(q+1)) by *p-power control for purely
+inseparable pullback*, d the relative dimension). In the limit over m, φ being flat on R, this is a
+map F:φ^*H^i_dR(X/R)→H^i_dR(X/R), an isomorphism after inverting p; it is horizontal, being induced
+locally on X by Frobenius lifts over φ, which respect the base-form filtration. Horizontal basis:
+writing ∇=Σ_jθ_j dt_j, the Taylor series Σ_Kθ_K(h)(−t)^K/K! (h∈H^i_dR(X/R)) converge on the polydisc
+of radius p^(−1/(p−1)) and identify H^i_dR(X/R) there with the constant module on its fibre at t=0.
+Since φ maps the polydisc of radius r^(1/p) onto that of radius r, F carries this horizontal basis
+to the polydisc of radius p^(−1/(p^N(p−1))) for every N, hence to the open unit polydisc. So, in
+every degree, H^i_dR(X/R)[1/p] has the same fibre dimension at every point and is finite projective.
+The derived base change of the perfect complex RΓ_dR(X/R) along s (modulo p^e, s factors through
+R/(p^e,(t₁,…,t_n)^m) for m large, where *Proper smooth crystalline base change* applies with I₀=0;
+then derived limits over e; *Proper smooth crystalline perfectness and reductions*, Layer CR.3)
+identifies its fibre at s with H^i_dR(X_s/K), and its fibre at t=0 with K₀⊗_W H^i_crys(X₀/W)
+(*Smooth-lift comparison and PD filtration*). Comparison: when p and the s(t_j) lie in an ideal J of
+O_K with divided powers, as they lie in the ideal of elements of valuation at least v(p)/(p−1) when
+s is in the polydisc of radius p^(−1/(p−1)), then X_s⊗O_K/J=X₀⊗_k O_K/J, and β_s and the Taylor
+trivialization at s are both the crystalline identification of H^i_dR(X_s/K) with K⊗_W
+H^i_crys(X₀/W) along the PD thickening (O_K,J) (*Good reduction monodromy*; *Crystals,
+stratifications and quasi-nilpotent connections*; *Derived crystalline base change*). Both are
+compatible with F: β_s through the Frobenius iteration in the construction of ρ_π, the
+trivialization because F is horizontal and φ fixes t=0. For N large the point s∘φ^N lies in that
+polydisc, so the two agree at every s, and composing at s and s′ gives the claim. *Needs:* §CR.7.3
+(*Relative Gauss–Manin connections*, *Proper smooth crystalline base change*); §CR.1.3 (*Modules
+with integrable connection and their de Rham complexes*, *Crystals, stratifications and
+quasi-nilpotent connections*); Layer CR.2 (*Smooth-lift comparison and PD filtration*); Layer CR.3
+(*Derived crystalline base change*, *Proper smooth crystalline perfectness and reductions*); Layer
+CR.3:Frobenius-isogeny (*Rational crystalline Frobenius isogeny*, *p-power control for purely
+inseparable pullback*); §§CR.6.2–CR.6.3 (*Uniformizer-dependent Hyodo–Kato maps*, *Hyodo–Kato
+comparison theorem*, *Good reduction monodromy*); AdicSpacesPartIII Layer R2 (generic fibres).
 
 **Checks.**
 
 - For the constant family X=X₀′×_W Spf R of a proper smooth W-scheme X₀′, the Gauss–Manin connection
-  is d on the R factor, horizontal sections are the constant classes, and τ_{s,s′} is the identity of
-  K⊗_W H^i_dR(X₀′/W), as is the composite of the two Berthelot–Ogus isomorphisms.
-- τ_{s,s′} need not respect Hodge filtrations: for the universal deformation of an ordinary
-  elliptic curve over R=W[[t]], the Kodaira–Spencer map is an isomorphism, so the Hodge line
-  H⁰(Ω¹) of the family is not horizontal and its transport from s differs from the Hodge line at
-  s′≠s. The Berthelot–Ogus isomorphisms are accordingly not filtered, and a version of the statement
-  asking for filtered isomorphisms would be false.
+  is d on the R factor, horizontal sections are the constant classes, and τ_(s,s′) is the identity
+  of L⊗_W H^i_dR(X₀′/W), as is the composite of the two Berthelot–Ogus isomorphisms.
+- The horizontal basis on the open unit polydisc needs the Frobenius: on R=W[[t]], the rank-one
+  module M=R·e with ∇e=p·t^(p²−1)e⊗dt is (k[[t]],d) modulo p, where (d/dt)^p=0, so θ^k(M)⊂pM for
+  every k≥p, as in the quasi-nilpotence condition of §CR.1.3; but its horizontal sections are the
+  multiples of exp(−t^(p²)/p)·e, whose radius of convergence is p^(−1/(p(p−1)))<1 (2^(−1/2) for
+  p=2). Taylor series alone, which converge on the polydisc of radius p^(−1/(p−1)), do not reach the
+  open unit disc.
+- τ_(s,s′) need not respect Hodge filtrations: for the universal deformation of an ordinary elliptic
+  curve over R=W[[t]], the Kodaira–Spencer map is an isomorphism, so the Hodge line H⁰(Ω¹) of the
+  family is not horizontal, and its transport from s differs from the Hodge line at some point s′ of
+  the disc: were the two equal at every point, the Hodge line would be the horizontal line through
+  its fibre at s. The Berthelot–Ogus isomorphisms are accordingly not filtered, and a version of the
+  statement asking for filtered isomorphisms would be false.
 
 ### Dependencies
 
 Layers CR.1, CR.3, CR.5, CR.6; EnhancedDerivedSheaves (Layer E1, Layer E2);
-DerivedDeRhamCohomology (Layer 1); Mathlib. §CR.7.4 also uses AdicSpacesPartIII Layer R2 (generic fibres).
+DerivedDeRhamCohomology (Layer 1); Mathlib. §CR.7.4 also uses Layers CR.2 and CR.3:Frobenius-isogeny and AdicSpacesPartIII Layer R2 (generic fibres).
 
 ## Downstream consumers
 
