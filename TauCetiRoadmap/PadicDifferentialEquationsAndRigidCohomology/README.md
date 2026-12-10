@@ -6604,16 +6604,16 @@ The API:
 
 ### RD.3.55 Consecutive generic slopes of an indecomposable convergent F-isocrystal (Drinfeld–Kedlaya)
 
-**Theorem.** Let `k` be a perfect field of characteristic `p`, `K = W(k)[1/p]` with `σ` the Witt-vector Frobenius (so `q = p`), `X` a smooth irreducible `k`-variety, and `M` a convergent F-isocrystal on `X/K` (§RD.3.34) of rank `n ≥ 1` that is indecomposable: `M` is not isomorphic to `M_1 ⊕ M_2` with `M_1` and `M_2` nonzero convergent F-isocrystals. Let `a_1 ≥ ⋯ ≥ a_n` be the slopes of the Newton polygon of `M` at the generic point of `X`, with `v_p(p) = 1` as in §RD.3.43. Then `a_i − a_{i+1} ≤ 1` for `1 ≤ i < n`.
+**Theorem.** Let `k` be a perfect field of characteristic `p`, `K = W(k)[1/p]` with `σ` the Witt-vector Frobenius (so `q = p`), `X` a smooth irreducible `k`-variety, and `M` a convergent F-isocrystal on `X/K` (§RD.3.34) of rank `n ≥ 1` that is indecomposable: `M` is not isomorphic to `M_1 ⊕ M_2` with `M_1` and `M_2` nonzero convergent F-isocrystals. Let `a_1 ≥ ⋯ ≥ a_n` be the slopes of the Newton polygon of `M` at the generic point of `X`, with `v_p(p) = 1` as in §RD.3.43. Then `a_i − a_{i+1} ≤ 1` for `1 ≤ i < n`. The same bound holds with coefficients: let `L` be a finite extension of `ℚ_p` and `M` a convergent F-isocrystal with an action of `L`, a homomorphism of `ℚ_p`-algebras `L → End(M)`, that is indecomposable among such objects (no decomposition `M ≅ M_1 ⊕ M_2` into nonzero `L`-stable summands); put `n = rk(M)/[L : ℚ_p]` and let `a_1 ≥ ⋯ ≥ a_n` be the generic slopes of `M` with every multiplicity divided by `[L : ℚ_p]`. Then `a_i − a_{i+1} ≤ 1` for `1 ≤ i < n`, and so also for objects with coefficients in `ℚ̄_p`, the direct limit of these categories over the finite extensions `L ⊂ ℚ̄_p`.
 
 *Hypotheses.*
 
-- `X` smooth and irreducible; indecomposability is taken in the category of convergent F-isocrystals on `X`.
+- `X` smooth and irreducible; indecomposability is taken in the category of convergent F-isocrystals on `X`, with `L`-action in the coefficient form, where it is a weaker hypothesis than indecomposability of the underlying F-isocrystal.
 - `K = W(k)[1/p]` with the Witt-vector Frobenius, the setting of the source; in this normalisation the constant object with Frobenius `p` has slope 1.
 
-*Proof sketch.* The inequality is Drinfeld–Kedlaya's theorem; it is taken from the source and is not derived from the sections cited here. The generic polygon is the Newton polygon of the fibre at the generic point in the sense of §RD.3.43.
+*Proof sketch.* The inequality is Drinfeld–Kedlaya's theorem, and its coefficient form their Proposition 4.2.3 and Corollary 4.2.4; they are taken from the source and are not derived from the sections cited here. The generic polygon is the Newton polygon of the fibre at the generic point in the sense of §RD.3.43.
 
-*Sources.* Drinfeld–Kedlaya, *Slopes of indecomposable F-isocrystals*, Theorem 1.1.5, arXiv v11 p. 3.
+*Sources.* Drinfeld–Kedlaya, *Slopes of indecomposable F-isocrystals*, Theorem 1.1.5, arXiv v11 p. 3; Proposition 4.2.3 and Corollary 4.2.4, arXiv v11 p. 11.
 
 *Needs:* §RD.3.34 *Convergent F-isocrystals `F^a`-`Isoc(X/K)`*; §RD.3.43 *Semicontinuity of Newton polygons in families*.
 
@@ -10983,23 +10983,24 @@ The API:
 
 ### RD.5.119 Horizontal sections of docile isocrystals restrict isomorphically to complete-intersection curves (Abe–Esnault)
 
-**Theorem.** Let `k` be a perfect field, `X̄` a smooth connected projective `k`-variety of dimension `d ≥ 2`, `Z ⊂ X̄` a strict normal crossings divisor and `X = X̄ ∖ Z`. Let `D_1, …, D_{d−1}` be effective ample divisors on `X̄` such that for `1 ≤ j ≤ d − 1` the intersection `Y_j = D_1 ∩ ⋯ ∩ D_j` is smooth of pure dimension `d − j` and `Z ∩ Y_j` is a strict normal crossings divisor of `Y_j`. Put `C̄ = Y_{d−1}`, a smooth curve that meets each component of `Z` transversally and misses their pairwise intersections, and `C = C̄ ∩ X`. Then for every overconvergent isocrystal `E` on `X/K` with unipotent monodromy along `Z` (§RD.5.100), restriction `H⁰_rig(X/K, E) → H⁰_rig(C/K, E|_C)` is an isomorphism. No Frobenius structure is assumed.
+**Theorem.** Let `k` be a perfect field, `σ_K` a Frobenius lift on `K` lifting the `q`-power map of `k` with `F^*` the Frobenius pullback of §RD.3.25, `X̄` a smooth connected projective `k`-variety of dimension `d ≥ 2`, `Z ⊂ X̄` a strict normal crossings divisor and `X = X̄ ∖ Z`. Let `D_1, …, D_{d−1}` be effective ample divisors on `X̄` such that for `1 ≤ j ≤ d − 1` the intersection `Y_j = D_1 ∩ ⋯ ∩ D_j` is smooth of pure dimension `d − j` and `Z ∩ Y_j` is a strict normal crossings divisor of `Y_j`. Put `C̄ = Y_{d−1}`, a smooth curve that meets each component of `Z` transversally and misses their pairwise intersections, and `C = C̄ ∩ X`. Then for every overconvergent isocrystal `E` on `X/K` with unipotent monodromy along `Z` (§RD.5.100) such that every constituent `N` of `E` in `Isoc†(X/K)` admits an isomorphism `(F^n)^*N ≅ N` for some `n ≥ 1`, restriction `H⁰_rig(X/K, E) → H⁰_rig(C/K, E|_C)` is an isomorphism. No Frobenius structure is part of the data: only its existence on each constituent, for some power of `F^*`, is assumed.
 
 *Hypotheses.*
 
 - `d ≥ 2` and every `D_j` ample; the smoothness and normal-crossings conditions are imposed on every `Y_j`, not only on `C̄`.
 - Unipotent monodromy along `Z`, that is, `E` is docile with respect to `X̄` (§RD.5.100); a wildly ramified `E` is a counterexample (Checks).
+- Every constituent of `E` admits a Frobenius structure for some power of `F^*`: this is the category in which Abe–Esnault work (§1.1, p. 1247), which differs from Berthelot's category of all overconvergent isocrystals (their Remark (ii), p. 1248). The source proves nothing for an `E` with a constituent that admits none.
 
 *Proof sketch.* The isomorphism is Abe–Esnault's Corollary 2.4 with Remark 2.5; it is taken from the source and is not derived from the sections cited here. `H⁰_rig` is the space of horizontal sections (§RD.4.10), and the map is restriction along `C → X` (§RD.4.11).
 
-*Sources.* Abe–Esnault, *A Lefschetz theorem for overconvergent isocrystals with Frobenius structure*, Corollary 2.4 and Remark 2.5.
+*Sources.* Abe–Esnault, *A Lefschetz theorem for overconvergent isocrystals with Frobenius structure*, §1.1, Corollary 2.4 and Remark 2.5.
 
-*Needs:* §RD.5.100 *Constant and unipotent monodromy along a boundary divisor; docile isocrystals*; §RD.3.24 *The category `Isoc†(X/K)` of a separated finite type `k`-scheme*; §RD.4.10 *Rigid cohomology `Hⁱ_rig(X/K, E)`*; §RD.4.11 *Functoriality of rigid cohomology in the variety and the coefficient*.
+*Needs:* §RD.5.100 *Constant and unipotent monodromy along a boundary divisor; docile isocrystals*; §RD.3.24 *The category `Isoc†(X/K)` of a separated finite type `k`-scheme*; §RD.3.25 *Overconvergent F-isocrystals*; §RD.4.10 *Rigid cohomology `Hⁱ_rig(X/K, E)`*; §RD.4.11 *Functoriality of rigid cohomology in the variety and the coefficient*; for the Checks only, §RD.6.42 *The Dwork (Artin–Schreier) isocrystal `L_π`*.
 
 **Checks.**
 
 - `E = O_X` with `X̄` geometrically connected over `k`: both sides are `K`, since `C` is geometrically connected, as a complete intersection of ample divisors of positive dimension minus finitely many points.
-- Docility cannot be dropped: on `X̄ = P²` with `Z` the line at infinity and `D_1` the line `x = 0`, let `E` be `j†O·e` on `A²` with `∇e = π e dx` (`π^{p−1} = −p`), the pullback along `x` of the Dwork isocrystal of `A¹`, wildly ramified along `Z`. Its horizontal sections are `c·exp(−πx)e` with `c ∈ K`, and `exp(−πx)` is not overconvergent, so `H⁰_rig(A², E) = 0`; but `E|_C` is the unit object of the line `x = 0`, with `H⁰_rig = K`.
+- Docility cannot be dropped: over `k = 𝔽_p` and `K = ℚ_p(π)` with `σ_K = id`, on `X̄ = P²` with `Z` the line at infinity and `D_1` the line `x = 0`, let `E` be `j†O·e` on `A²` with `∇e = π e dx` (`π^{p−1} = −p`), the pullback along `x` of the Dwork isocrystal of `A¹` (§RD.6.42), which carries a Frobenius structure and is wildly ramified along `Z`. Its horizontal sections are `c·exp(−πx)e` with `c ∈ K`, and `exp(−πx)` is not overconvergent, so `H⁰_rig(A², E) = 0`; but `E|_C` is the unit object of the line `x = 0`, with `H⁰_rig = K`.
 
 ### Examples
 
@@ -13362,7 +13363,7 @@ By the trace formula of §RD.6.95, (d) bounds the sum under every `ι`: `|ι(Kl_
 
 ### RD.6.99 Boundary breaks of an algebraic connection are bounded by its formal slopes (André)
 
-**Theorem.** Let `F ⊂ K` be a subfield algebraic over `ℚ` and `V` a finite-dimensional differential module over `F(z)` for `d/dz`, given in some basis by a matrix with entries in `F(z)` none of whose poles `z_0 ∈ K^alg` has `|z_0| > 1`. In the coordinate `u = 1/z`, `V ⊗_{F(z)} K(z)` defines a `∇`-module `V^an` on the punctured open unit disc `0 < |u| < 1`, meromorphic at `u = 0`; let `V^an_1` be its restriction to an annulus `A(ε, 1)` in `u` (§RD.1.1). If `V^an_1` is solvable at 1 (§RD.1.14), then every element of its break multiset (§RD.1.19), in particular its highest break `b(V^an_1)` (§RD.1.17), is at most the largest formal slope of `V ⊗_{F(z)} F((u))` at `u = 0`, the point `z = ∞` (§RD.6.52a).
+**Theorem.** Let `F ⊆ K` be a subfield algebraic over `ℚ` (the largest is `K ∩ ℚ̄`), `u = 1/z` the coordinate at `z = ∞`, and `B_F ⊂ F((u))` the ring of Laurent series with coefficients in `F` that converge on the punctured open unit disc `0 < |u| < 1`, that is, on `|z| > 1`. Let `V` be a finite free `B_F`-module with a connection for `d/du` (equivalently for `d/dz = −u² d/du`, `u` being a unit of `B_F`). Extending scalars to the analytic functions on `0 < |u| < 1` over `K` gives a `∇`-module `V^an`, meromorphic at `u = 0`; let `V^an_1` be its restriction to an annulus `A(ε, 1)` in `u` (§RD.1.1). If `V^an_1` is solvable at 1 (§RD.1.14), then every element of its break multiset (§RD.1.19), in particular its highest break `b(V^an_1)` (§RD.1.17), is at most the largest formal slope of `V ⊗_{B_F} F((u))` at `u = 0`, the point `z = ∞` (§RD.6.52a). The main instance is an algebraic connection: a finite-dimensional differential module `V_0` over `F(z)` for `d/dz`, given in some basis by a matrix with entries in `F(z)` none of whose poles `z_0 ∈ K^alg` has `|z_0| > 1`; these entries expand at `z = ∞` into elements of `B_F`, and the theorem applies to `V = V_0 ⊗_{F(z)} B_F`.
 
 *Hypotheses.*
 
@@ -13373,7 +13374,7 @@ By the trace formula of §RD.6.95, (d) bounds the sum under every `ι`: `|ι(Kl_
 
 *Sources.* André, *Représentations galoisiennes et opérateurs de Bessel p-adiques*, Proposition 3.2 and proof, pp. 788–789.
 
-*Needs:* §RD.1.1 *Differential (`∇`-)modules over annuli, the Robba ring and differential fields*; §RD.1.14 *`∇`-modules solvable at the boundary (overconvergent, 'soluble en 1')*; §RD.1.17 *Highest break `b(E)` of a solvable `∇`-module (differential irregularity)*; §RD.1.19 *Break multiset and differential Swan conductor of a solvable `∇`-module*; §RD.6.52a *Formal irregularity and good lattice pairs on algebraic curves*.
+*Needs:* §RD.1.1 *Differential (`∇`-)modules over annuli, the Robba ring and differential fields*; §RD.1.14 *`∇`-modules solvable at the boundary (overconvergent, 'soluble en 1')*; §RD.1.17 *Highest break `b(E)` of a solvable `∇`-module (differential irregularity)*; §RD.1.19 *Break multiset and differential Swan conductor of a solvable `∇`-module*; §RD.6.52a *Formal irregularity and good lattice pairs on algebraic curves*; for the Checks only, §RD.1.46 *The rank-one exponential connection (Dwork's exponential): radius, highest break 1, Swan conductor 1, unit-root Frobenius structure* and §RD.3.17 *The coordinate criterion for convergence and overconvergence of a connection*.
 
 **Checks.**
 
@@ -13999,7 +14000,7 @@ The API:
 - For `k` divisible by 4 both boundary slopes 0 and `k/2` must be retained; omitting the second changes the endpoint and the coefficient estimates.
 - Small `n`: the bound is empty for `n = 0`, 1 and for `n = 2` asserts `p^2 | c_2`.
 
-### RD.7.23 Characteristic polynomials of endomorphisms of an abelian variety on crystalline and `ℓ`-adic `H¹` (Katz–Messing)
+### RD.7.23 Characteristic polynomials of endomorphisms of an abelian variety on crystalline and `ℓ`-adic `H¹`
 
 **Theorem.** Let `A` be an abelian variety of dimension `g` over `𝔽_q, q = p^f`, `W = W(𝔽_q)`, `K_0 = W[1/p]`, `ℓ ≠ p` a prime and `α ∈ End(A)` an endomorphism defined over `𝔽_q`, with `P_α(T) = det(T − V_ℓα | V_ℓA) ∈ Z[T]` its characteristic polynomial on the Tate module (AbelianSchemesAndArithmeticModuli §A6.11). Let `α^*` be the `K_0`-linear endomorphism of `H¹_crys(A/W) ⊗ K_0` induced by `α` through the contravariant functoriality of crystalline cohomology, with the conventions of §RD.7.17. Then `det(T − α^* | H¹_crys(A/W) ⊗ K_0) = P_α(T)`. In particular the trace and determinant of `α^*` are the integers `Tr α` and `deg α`, and for `α = π_A` the statement is §RD.7.17 (1).
 
@@ -14008,11 +14009,13 @@ The API:
 - `α` is defined over `𝔽_q`; an endomorphism defined over `𝔽_{q^r}` is covered by applying the theorem to `A ⊗ 𝔽_{q^r}` over `W(𝔽_{q^r})`.
 - `ℓ ≠ p`: for `ℓ = p` the Tate module can have rank less than `2g` (AbelianSchemesAndArithmeticModuli §A6.11), while rational crystalline `H¹` has dimension `2g`.
 
-*Proof sketch.* The equality is Katz–Messing's Theorem 2; it is taken from the source and is not derived from the sections cited here. §RD.7.17 obtains the case `α = π_A` from weight separation of zeta functions, an argument specific to the Frobenius endomorphism.
+*Proof sketch.*
 
-*Sources.* Katz–Messing, *Some consequences of the Riemann hypothesis for varieties over finite fields*, Theorem 2.
+1. For the structure map `f : A → Spec 𝔽_q`, `H¹_crys(A/W)` is the value on `W` of `R¹f_crys* O_A`, which is the Dieudonné crystal of `A[p^∞]` (FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.27); its value on `W` is the contravariant Dieudonné module `M(A[p^∞])` of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.10, free of rank `2g` over `W` (§R07.2.20 there identifies the two normalisations). The identification is natural in `A`, so `α^*` is the Dieudonné map `M(α)` of the endomorphism of `A[p^∞]` induced by `α`.
+2. The characteristic polynomial of `M(α)` is the integer characteristic polynomial `P_α` of AbelianSchemesAndArithmeticModuli §A6.10 (AbelianSchemesAndArithmeticModuliPartII §F1.3), and §A6.11 there identifies `P_α` with `det(T − V_ℓα | V_ℓA)`. Extending scalars from `W` to `K_0` does not change a characteristic polynomial.
+3. Katz–Messing's Theorem 2 (pp. 76–77) does not give the crystalline equality: its part 2, on characteristic polynomials of correspondences, is stated for Weil cohomologies, and its part 1, which also admits crystalline cohomology, concerns only the Künneth components of the diagonal. §RD.7.17 obtains the case `α = π_A` independently, from weight separation of zeta functions.
 
-*Needs:* AbelianSchemesAndArithmeticModuli §A6.11 *The characteristic polynomial on the Tate module*; §RD.7.17 *The crystalline Frobenius polynomial of an abelian variety is its Weil polynomial*.
+*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.27 *de Jong: the crystalline Dieudonné functor over smooth bases and finitely generated fields*; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.10 *Dieudonné classification of `p`-divisible groups*; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.20 *The covariant Dieudonné module and the comparison of conventions*; AbelianSchemesAndArithmeticModuliPartII §F1.3 *Characteristic polynomial on the p-realization*; AbelianSchemesAndArithmeticModuli §A6.10 *The characteristic polynomial and the trace*; AbelianSchemesAndArithmeticModuli §A6.11 *The characteristic polynomial on the Tate module*; §RD.7.17 *The crystalline Frobenius polynomial of an abelian variety is its Weil polynomial*.
 
 **Checks.**
 
@@ -14028,7 +14031,7 @@ The API:
 
 ### Dependencies
 
-Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchemesAndArithmeticModuli, ArithmeticGaloisRepresentations, CrystallineCohomology, DeligneWeightsAndPurity, FiniteFlatGroupsAndIntegralPadicHodgeTheory, InverseGaloisAndArithmeticFundamentalGroups, PadicPeriodRings. Libraries: Mathlib and Tau Ceti.
+Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchemesAndArithmeticModuli, ArithmeticGaloisRepresentations, CrystallineCohomology, DeligneWeightsAndPurity, FiniteFlatGroupsAndIntegralPadicHodgeTheory, InverseGaloisAndArithmeticFundamentalGroups, PadicPeriodRings. Libraries: Mathlib and Tau Ceti. RD.7.23 also uses AbelianSchemesAndArithmeticModuliPartII §F1.3.
 
 ## Downstream consumers
 
@@ -14037,8 +14040,8 @@ Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchem
 
 - **The comparison roadmaps** (the semistable comparison `C_st`) use the Kloosterman realisation §RD.7.21 and §RD.7.22, which are stated here with the comparison isomorphisms as hypotheses, and Mieda's map §RD.7.20.
 - **The Weil conjectures and point counting** use the Weil factors §RD.7.9, their `ℓ`-adic comparison, and the hyperelliptic and finite-cover denominator and coefficient-congruence bounds (§RD.7.16, §RD.7.18); the Chabauty methods use Tuitman's Frobenius structure for the Frobenius matrix on `H¹_rig`.
-- **KloostermanSheavesAndBesselIsocrystals** uses the dense-open convergence criterion §RD.3.54 in its §3.4 and the bound of boundary breaks by formal slopes §RD.6.99 in its §§6.3–6.4.
-- **PadicDifferentialEquationsAndRigidCohomologyPartII** uses the descent of `(σ,∇)`-submodules from `R^bd` to the bounded disc ring §RD.5.118 in its §MS.1.5 and the restriction of horizontal sections of docile isocrystals to complete-intersection curves §RD.5.119 in its §MS.5.8.
+- **KloostermanSheavesAndBesselIsocrystals** uses the dense-open convergence criterion §RD.3.54 in its §3.4.
+- **PadicDifferentialEquationsAndRigidCohomologyPartII** uses the descent of `(σ,∇)`-submodules from `R^bd` to the bounded disc ring §RD.5.118 in its §MS.1.5.
 - **PotentialAutomorphyDworkMotivesPartII** uses the Drinfeld–Kedlaya bound on consecutive generic slopes §RD.3.55 in its §7.12.
 - **ProetaleCohomologyOfPAdicCurvesAndTowers** uses the crystalline characteristic polynomials of endomorphisms of abelian varieties §RD.7.23 in its §4.6.
 
@@ -14538,6 +14541,11 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - §§A1.1, A2.2 (*Products, relative dimension, duals*): used in RD.5.116.
 - §§A3.3, A3.6, A3.11 (*Finite-flat quotients, theta descent, principal quotients*): used in RD.5.116; the specified graph descent over the base is proved there.
 - §A6.11 (*The characteristic polynomial on the Tate module*): used in RD.7.17. It is also used in RD.7.23.
+- §A6.10 (*The characteristic polynomial and the trace*): the integer characteristic polynomial `P_α` of an endomorphism. Used in RD.7.23.
+
+**AbelianSchemesAndArithmeticModuliPartII.**
+
+- §F1.3 (*Characteristic polynomial on the p-realization*): for an abelian variety over a perfect field of characteristic `p` and every endomorphism `u`, the `W(k)`-linear map that `u` induces on the contravariant Dieudonné module has characteristic polynomial the integer characteristic polynomial of `u`. Used in RD.7.23.
 
 **AdicCoefficientsAndComparisons.**
 
@@ -14691,6 +14699,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 **FiniteFlatGroupsAndIntegralPadicHodgeTheory.**
 
 - §§R07.3.2–R07.3.3: used in RD.7.22.
+- §§R07.2.10, R07.2.20 and R07.2.27 (*Dieudonné classification of `p`-divisible groups*; *The covariant Dieudonné module and the comparison of conventions*; *de Jong: the crystalline Dieudonné functor over smooth bases and finitely generated fields*): for an abelian variety `A` over a perfect field `k`, `H¹_crys(A/W(k))` is the value on `W(k)` of the Dieudonné crystal of `A[p^∞]`, the contravariant Dieudonné module of `A[p^∞]`, free of rank `2g`, functorially in `A`. Used in RD.7.23.
 
 **FormalConnectionsOpers.**
 
@@ -14899,4 +14908,4 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - Y. André, *Représentations galoisiennes et opérateurs de Bessel p-adiques*, Ann. Inst. Fourier 52 (2002), 779–808, [open text](https://www.numdam.org/item/AIF_2002__52_3_779_0/).
 - V. Drinfeld and K. S. Kedlaya, *Slopes of indecomposable F-isocrystals*, Pure Appl. Math. Q. 13 (2017); [arXiv:1604.00660v11](https://arxiv.org/abs/1604.00660v11).
 - N. M. Katz and W. Messing, *Some consequences of the Riemann hypothesis for varieties over finite fields*, Invent. Math. 23 (1974), 73–77, [doi:10.1007/BF01405203](https://doi.org/10.1007/BF01405203).
-- T. Abe and H. Esnault, *A Lefschetz theorem for overconvergent isocrystals with Frobenius structure*, Ann. Sci. Éc. Norm. Supér. 52 (2019), 1243–1264. Page locators refer to the author's PDF, not to the journal's pagination.
+- T. Abe and H. Esnault, *A Lefschetz theorem for overconvergent isocrystals with Frobenius structure*, Ann. Sci. Éc. Norm. Supér. (4) 52 (2019), 1243–1264, [doi:10.24033/asens.2408](https://doi.org/10.24033/asens.2408), [open text](https://www.numdam.org/item/10.24033/asens.2408.pdf); locators follow the journal's numbering and pagination, which differ from those of arXiv:1607.07112v1.
