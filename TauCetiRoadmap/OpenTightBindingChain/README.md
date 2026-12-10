@@ -76,7 +76,7 @@ For `0 < v ≤ maxCurrent t a N`, prove `n * tauStep t N ≤ n * |a| / v`: cross
 ### 3.2 Saturation at the speed limit (`natCast_mul_tauStep_eq_iff`)
 
 For `1 ≤ n` and `0 < v ≤ maxCurrent t a N`, prove `n * tauStep t N = n * |a| / v ↔ v = maxCurrent t a N`.
-*Source:* the computation of §2.1. For the many-body bound see Lieb–Robinson (1972).
+*Source:* the computation of §2.1. For the many-body bound see Lieb–Robinson (1972), §3 (*Local Commutativity*, unnumbered Theorem, p. 253), and in commutator form Nachtergaele–Sims (2006), Theorem 1, eq. (4), with the bound on `‖[τ_t(A), B]‖` in eq. (7); cited for context only, not used in the proofs.
 
 *Needs:* §2.1.
 
@@ -98,5 +98,6 @@ For `1 ≤ n` and `0 < v ≤ maxCurrent t a N`, prove `n * tauStep t N = n * |a|
 ## References
 
 - A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), DOI `10.1007/978-1-4614-1939-6`, §1.4.4 (*The path*, p. 9).
-- E. H. Lieb and D. W. Robinson, *The finite group velocity of quantum spin systems*, Commun. Math. Phys. 28 (1972), no. 3, 251–257, DOI `10.1007/BF01645779`.
+- E. H. Lieb and D. W. Robinson, *The finite group velocity of quantum spin systems*, Commun. Math. Phys. 28 (1972), no. 3, 251–257, DOI `10.1007/BF01645779`, §3, p. 253.
+- B. Nachtergaele and R. Sims, *Lieb-Robinson bounds and the exponential clustering theorem*, Commun. Math. Phys. 265 (2006), 119–130, DOI `10.1007/s00220-006-1556-1`, arXiv `math-ph/0506030`, Theorem 1.
 - `leanprover-community/physlib` (prior formalization): `PhyslibAlpha/CondensedMatter/TightBindingChain/Current/SpeedLimit.lean` (`TightBindingChain.maxCurrent`, `TightBindingChain.abs_expectation_current_le`).
