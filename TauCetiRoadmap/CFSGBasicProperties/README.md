@@ -1226,6 +1226,28 @@ minimum-norm bound, and surjectivity from the definition of type 2. Match the qu
 `Co0` with the mod-two action of `Co1` under this bijection and identify its stabilizers. A
 permutation group of the same order does not provide this interface. *Needs:* §§6.4, 8.2–8.3.
 
+### 8.5 The conjugacy classes of Co0 and its average characteristic polynomial
+
+Construct complete conjugacy data for `Co0 = Aut(Λ)` in the sense of §4.5, as Tau Ceti
+`TauCeti.ClassData` on a list of words in the Conway generators of §8.2, with the order and the
+centralizer order of each representative and its characteristic polynomial on `Λ ⊗ ℚ = ℚ²⁴`. Prove
+from these data that the average characteristic polynomial of `Co0` is
+`(1/|Co0|) Σ_{γ ∈ Co0} det(t − γ | Λ ⊗ ℚ) = t²⁴ + t¹⁶ + t¹² + t⁸ + 1`, each class contributing its
+size `|Co0|/|C_{Co0}(γ)|` times the characteristic polynomial of its representative. For a finite group `G`
+acting on an `n`-dimensional rational space `W`, `det(t − γ) = Σ_j (−1)^j tr(γ | ⋀^j W) t^{n−j}`, so the
+average is `Σ_j (−1)^j dim (⋀^j W)^G t^{n−j}`; hence the `Co0`-invariants in `⋀^j(Λ ⊗ ℚ)` are a line for
+`j ∈ {0, 8, 12, 16, 24}` and zero for every other `j`, and in degree `24` every element of `Co0` has
+determinant `1`. (Chenevier–Taïbi, *Siegel modular forms of weight 13 and the Leech lattice*,
+formula (1).) *Needs:* §§4.5, 8.2; Tau Ceti `TauCeti.ClassData`; Mathlib `Matrix.charpoly`.
+
+**Checks.**
+- The odd-degree coefficients vanish: `−1 ∈ Co0` and `tr(−γ | ⋀^j W) = (−1)^j tr(γ | ⋀^j W)`, so the
+  classes of `γ` and `−γ` cancel in odd `j`; for the subgroup `{±1}` alone the average is
+  `((t − 1)²⁴ + (t + 1)²⁴)/2`, whose `t²²` coefficient is `C(24, 2) = 276`, while for `Co0` it is `0`:
+  `⋀²(Λ ⊗ ℚ)` has no `Co0`-invariant.
+- At `t = 0` the average is the mean of `det(γ)`, `1`; for the isometry group of a rooted even
+  unimodular lattice of rank 24, which contains reflections of determinant `−1`, the mean is `0`.
+
 ### Examples
 
 The vector `(4, 4, 0, …, 0)/2` (raw coordinates `a = (4, 4, 0, …, 0)`) is a minimal vector of the
@@ -1770,6 +1792,8 @@ theorems (octads and codeword counts). Consumed in §§8.1–8.2.
 - [FiniteSimpleGroups](https://github.com/KitaKen1/finite-simple-groups-lean) for independent formal
   permutation models of the fourteen groups of Layer 6; its results apply to Tau Ceti's carriers only
   through a proved presentation equivalence.
+- G. Chenevier and O. Taïbi, [*Siegel modular forms of weight 13 and the Leech lattice*](https://arxiv.org/abs/1907.08781),
+  arXiv:1907.08781v1, formula (1), for the average characteristic polynomial of `Co0` in §8.5.
 
 The source labels of Layer 7 refer to these presentations and construction arguments:
 

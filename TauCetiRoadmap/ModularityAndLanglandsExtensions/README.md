@@ -1980,6 +1980,22 @@ This is part (b) of Arthur's Theorem 1.5.3, proved in Arthur's book together wit
 
 *Needs:* §3.4; ET §11.0h; AutomorphicLFunctionsAndLocalFactors §AL.3.6.2; [Trace inputs].
 
+### 3.34 Packet characters of the scalar lowest-weight modules of `Sp_{2g}(ℝ)` (Mœglin–Renard)
+
+Let `ψ` and `π_g(k)`, `0≤k≤g`, be as in §3.22 with `π_g(k)∈Π_ψ`, and write `ψ=ψ_u⊕⊕_{i=1}^sδ_{t_i}⊠R[a_i]` with `t₁≥⋯≥t_s`. The contragredient `π_g(k)^∗`, the scalar lowest-weight module of positive weight `k`, lies in `Π_ψ` as well. Fix the Whittaker datum `Wh_δ`, `δ∈{±1}`, one of the two classes for `Sp_{2g}(ℝ)`, and identify the character of the local component group that the packet attaches to `π_g(k)^∗` with a function `ε` on the blocks of `ψ`, equal on equal blocks, the product of all its values being `1`. Put `δ_i=δ(−1)^{a₁+⋯+a_{i−1}}` and `δ′=δ(−1)^{a₁+⋯+a_s}`. Then `ε(δ_{t_i}⊠R[a_i])=(−1)^{⌊δ_ia_i/2⌋}` for every `i`. In branch (ii) of §3.22 with `ψ_u` reducible, `ψ_u` consists of a long block, `sgn^k⊠R[2(g−k)+1]` (case (2)) or `sgn^{k−1}⊠R[2(g−k)+3]` (case (3)), with value `ε₃`, and two blocks `η₁⊠R[1]` and `η₂⊠R[2a−1]` with values `ε₁`, `ε₂`. Then `ε₁ε₂=(−1)^{⌊δ′a/2⌋}`; in case (2), `ε₂ε₃=1` if `η₂=sgn^k` and `ε₂ε₃=δ′(−1)^{a+1}` if `η₂=sgn^{k+1}`; in case (3), `ε₂ε₃=−1` if `η₂=sgn^{k−1}` and `ε₂ε₃=δ′(−1)^a` if `η₂=sgn^k`. For `a=1` the two short blocks are not distinguished, `ε₁ε₂=δ′`, and the formulas agree under exchanging them. If `ψ_u` is irreducible, its value is the product of the values on the blocks `δ_{t_i}⊠R[a_i]`.
+
+Proof route: the unipotent case, from the Howe correspondence with the compact orthogonal group, transported to general `ψ` by the reduction of Mœglin–Renard Thms. 7.1–7.2 used in §3.22, keeping track of the Whittaker datum.
+
+**Checks.**
+
+- For even `a_i` the value `(−1)^{a_i/2}` does not depend on `δ_i`; for odd `a_i` the two Whittaker data give opposite values, since `⌊a_i/2⌋+⌊−a_i/2⌋=−1`: for `a_i=1` the value is `δ_i`.
+- `g=2`, `k=2`, `ψ=1⊕δ₁⊠R[2]` (§3.22's second Check) has `s=1`, `a₁=2` and value `(−1)^{⌊2δ/2⌋}=−1` on `δ₁⊠R[2]` for both `δ`, hence `−1` on the block `1`.
+- Counting dimensions, `2g+1=(2(g−k)+1)+1+(2a−1)+2(a₁+⋯+a_s)` in case (2), so `a₁+⋯+a_s=k−a` and `δ′=(−1)^{k−a}δ`; in case (3) the long block has length `2(g−k)+3` and `δ′=(−1)^{k−a−1}δ`.
+
+([Mœglin–Renard](#reference-moeglin-renard-2018), Proposition 18.3 and Remarque 18.4, p. 46.)
+
+*Needs:* §3.22; ET §11.0g (local packets and their characters under a fixed Whittaker datum); [Trace inputs].
+
 ### Examples
 
 For `G=SO₃` the dual is `Sp₂`. The block `1⊠ν₂` has the required symplectic parity and trivial component group. Two one-dimensional quadratic blocks with `b=1` have orthogonal parity and are excluded. For dual `SO₃` a single odd-dimensional block has determinant-one sign kernel {0}; imposing only the central quotient would leave a spurious `ℤ/2`. With two odd blocks, the kernel is the diagonal {(0,0),(1,1)}. With no blocks it is the trivial full group.
@@ -2807,7 +2823,7 @@ Siegel modularity and abelian-surface modularity consume the classical packet, d
 
 CompletedCohomologyAndLocalGlobalCompatibilityPartII §5.2 uses §2.53 for a regular crystalline lift with prescribed determinant on each component of the framed generic fibre.
 
-LevelOneAutomorphicFormsForClassicalGroups §1.8 uses §3.33 for the root numbers of self-dual pairs of the same type.
+LevelOneAutomorphicFormsForClassicalGroups §1.8 uses §3.33 for the root numbers of self-dual pairs of the same type. Its §§3.9 and 3.11–3.12 use §3.34 for the packet characters of the scalar lowest-weight modules.
 
 ## Scope and ownership
 

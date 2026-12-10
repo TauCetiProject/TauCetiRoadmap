@@ -1040,7 +1040,7 @@ and `(−1)^{e_δ(π_i)}` when `d_i` is odd; the value does not depend on `δ` b
 `e₁ + e_{−1} = n_i/2` is even for odd `d_i` (CT20 §5.2.2, (5.2.2)–(5.2.3)). The proof uses the sign
 identity `(−1)^{⌊εa/2⌋} = ∏_{j=1}^{a} (−1)^{j−1}ε` for `ε = ±1` and `a ≥ 1`.
 
-*Needs:* §§3.2, 3.8; ModularityAndLanglandsExtensions §3.22 with the packet character requested there.
+*Needs:* §§3.2, 3.8; ModularityAndLanglandsExtensions §§3.22 and 3.34.
 
 **Checks.**
 
@@ -1073,7 +1073,7 @@ same list with `g − k + 1` omitted, renumbered `1, …, k′ − 1`. Prove `r(
 `χ(s_i) = (−1)^{e_δ(π_i)} δ(−1)^{k′−1}`; if `i₀ ∈ I_even` then (H1) holds and `χ(s_{i₀}) = (−1)^{e_δ(π_{i₀})}`
 times `δ(−1)^{k−1}` when `n_{i₀} ≡ 0 mod 4`, and times `1` otherwise.
 
-*Needs:* §§3.2, 3.10; ModularityAndLanglandsExtensions §3.22 with the packet character requested there.
+*Needs:* §§3.2, 3.10; ModularityAndLanglandsExtensions §§3.22 and 3.34.
 
 **Checks.**
 
@@ -1088,7 +1088,7 @@ that `L(π_{i₀},∞) + L(π_{i₂},∞)` contains both `1` and `e`. Then
 `χ(s_{i₁}s_{i₂}) = (−1)^{e_δ(π_{i₁}) + e_δ(π_{i₂}) + ⌊δ(−1)^{k′−a}a/2⌋}`, and `χ(s_{i₀}s_{i₂})` is
 `(−1)^{e_δ(π_{i₀}) + e_δ(π_{i₂})}` times `δ(−1)^{k−1}` if `P` holds and times `(−1)^{k−k′}` otherwise.
 
-*Needs:* §§3.2, 3.11; ModularityAndLanglandsExtensions §3.22 with the packet character requested there.
+*Needs:* §§3.2, 3.11; ModularityAndLanglandsExtensions §§3.22 and 3.34.
 
 **Checks.**
 
@@ -1188,8 +1188,8 @@ three with weights `0, ±(k − 1)`, the adjoint `Sym²Δ_{k−1}` of an ellipti
 
 ### Dependencies
 
-ModularityAndLanglandsExtensions §§3.4, 3.8, 3.15, 3.17, 3.20–3.22, 3.33 with its standing premises and the
-packet character requested from §3.22; AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 6.7–6.9; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
+ModularityAndLanglandsExtensions §§3.4, 3.8, 3.15, 3.17, 3.20–3.22, 3.33 and 3.34 with its standing
+premises; AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 6.7–6.9; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
 Layer 1.
 
 ## Layer 4: geometric torsion classes and exact mass recovery
@@ -1235,17 +1235,25 @@ characteristic function of `G(Ẑ)`, with `vol(G(ℤ_p)) = 1` and the Euler–Po
 
 ### 4.2 Rationality of the masses
 
-Prove that every `m_c` is rational (CT20 §1.4 after (1.4.5); Tai17 §3.2). The centralizer volumes are
-products of rational local factors and special values of Artin `L`-functions of the Gross motive of the
-centralizer at non-positive critical integers, which are rational. No sign or positivity is asserted.
+Prove that every `m_c` is rational (CT20 §1.4 after (1.4.5); Tai17 §3.2), by induction on the rank of
+`G`. For each dominant `λ`, `EP(G; λ)` is an integer, the Euler characteristic of the finite-dimensional
+`L²` cohomology of AutomorphicSpectralTheory §6.20, and equals `T_geom(G; λ)`; by §4.3 its proper Levi
+terms are rational combinations of `T_ell(G′; λ′)` for groups `G′` of smaller rank, rational by
+induction (and zero when `G′(ℝ)` has no discrete series), so `T_ell(G; λ) = Σ_{c ∈ C(G)} m_c tr(c | V_λ)`
+is rational. Each `tr(c | V_λ)` is rational, as `c` meets `G(ℚ)` and `V_λ` is defined over `ℚ`, and the
+characters of the `V_λ` span the regular class functions on `G`, which separate the finitely many
+semisimple classes of `C(G)`. So the `m_c` are the unique solution of a linear system with rational
+coefficients. No sign or positivity is asserted.
 
-*Needs:* §4.1; AutomorphicSpectralTheory §6.17 with the rationality requested there.
+*Needs:* §§4.1, 4.3; AutomorphicSpectralTheory §6.20; LieHighestWeight Layer 6 and ClassicalGroups
+Layers 3–5 for the characters of the `V_λ`.
 
 **Checks.**
 
 - The normalization reproduces `m = −1/12` for the identity of `SO₃`, which equals `ζ(−1)`.
-- The special values used are at non-positive integers: `ζ(−1) = −1/12` is rational while `ζ(2) = π²/6`
-  is not, so a statement at positive integers would be false.
+- All `λ` are needed: in `SO₃` the identity and an element of order `2` have traces `2j + 1` and `(−1)^j`
+  on the representation of dimension `2j + 1`, independent functions of `j`, while `λ = 0` alone gives
+  only the sum of their masses.
 - Rationality says nothing about nonvanishing: the masses of `SO₃` at orders `4` and `6` are `0`.
 
 ### 4.3 The trace formula and the proper Levi terms
@@ -1893,8 +1901,7 @@ Prove the following statements:
   §5.5, from Weissauer's Satz 3).
 - Resnikoff and Freitag: `S_k(Γ_g) = 0` for `g > 2k` (CT20 (5.5.2)).
 
-*Needs:* §6.1; AutomorphicSpectralTheory §4.10; AutomorphicFormsOnReductiveGroups §7.2a with the
-extension requested there.
+*Needs:* §6.1; AutomorphicSpectralTheory §4.10; AutomorphicFormsOnReductiveGroups §7.8.
 
 **Checks.**
 
@@ -2107,8 +2114,8 @@ elements, listed below, and the degrees follow from the rule. In rank 16 the onl
 - An eigenvector of degree `1 ≤ g₀ < k` has `ψ_G = ψ_F ⊕ [n − 1 − 2g₀]`, where `ψ_F`, the parameter of
   `θ_{g₀}(v)`, has no trivial block of length at least three.
 
-*Needs:* §§3.1, 3.3, 3.5, 3.7–3.8, 5.3, 6.3–6.5, 6.8; AutomorphicFormsOnReductiveGroups §7.2a with the
-extension requested there, and §7.4; ModularityAndLanglandsExtensions §3.8 with its standing premises.
+*Needs:* §§3.1, 3.3, 3.5, 3.7–3.8, 5.3, 6.3–6.5, 6.8; AutomorphicFormsOnReductiveGroups §§7.4 and
+7.8; ModularityAndLanglandsExtensions §3.8 with its standing premises.
 
 **Checks.**
 
@@ -2159,16 +2166,19 @@ ComputationalNumberTheory §4.18.
 
 ### 6.12 Böcherer's criterion in five cases
 
-For a weight-13 cusp eigenform `F_g` of genus `g` with parameter as in §7.10, and
-`(g, n, ν) ∈ {(8, 16, 5), (8, 24, 1), (12, 24, 1), (16, 24, 1), (24, 24, 1)}`, put
+Let `n ≡ 0 mod 8`, `g ≥ 1`, `ν ≥ 1`, `k = n/2 + ν`, and let `F ∈ S_k(Γ_g)` be a Hecke eigenform. Put
 `Γ_g(s) = ∏_{i=0}^{g−1} Γ(s − i/2)`, `γ_g^k(s) = 4^{−gs} Γ_g(k + s − (g + 1)/2)/Γ_g(k + s)`,
 `ω_g(s) = ζ(s) ∏_{i=1}^{g} ζ(2s − 2i)`, `C_g(s) = ∏_{i=0}^{g−1} (s + i/2)` and `C_g(s, ν) = ∏_{i=0}^{ν−1} C_g(−s − i)`,
-each up to a nonzero constant. Then `F_g` lies in the image of `θ_{ν,g,n}` exactly when
-`R(s) = γ_g^k(s) C_g(n/2 + s, ν) L(n/2 − g + 2s, F_g, St)/ω_g(n/2 + 2s)` has a finite nonzero value at `s = 0`
-(BoechererNote p. 1; CT20 Proposition 5.12). This is the specialization of the criterion requested from
-MetaplecticAutomorphicForms; the five cases are the ones used in §8.8.
+each up to a nonzero constant. Prove Böcherer's criterion: `F` lies in the image of the harmonic theta map
+`θ_{ν,g,n}` of §6.7 exactly when
+`R(s) = γ_g^k(s) C_g(n/2 + s, ν) L(n/2 − g + 2s, F, St)/ω_g(n/2 + 2s)` has a finite nonzero value at `s = 0`
+(BoechererNote p. 1, which states Böcherer's Theorem 5; CT20 Proposition 5.12 and its proof). Its
+adelic counterpart is the global theta nonvanishing criterion of MetaplecticAutomorphicForms §6.14 for
+the dual pair `(O_n, Sp_{2g})`. Section 8.8 uses it for the weight-13 cusp eigenforms `F_g` of genus `g`
+with parameter as in §7.10, in the five cases
+`(g, n, ν) ∈ {(8, 16, 5), (8, 24, 1), (12, 24, 1), (16, 24, 1), (24, 24, 1)}`.
 
-*Needs:* §6.7; MetaplecticAutomorphicForms §6.14 with the criterion requested there.
+*Needs:* §§6.1, 6.7; MetaplecticAutomorphicForms §6.14.
 
 **Checks.**
 
@@ -2186,7 +2196,7 @@ MetaplecticAutomorphicForms; the five cases are the ones used in §8.8.
 ### Dependencies
 
 AutomorphicBundles §§11.1–11.2, 11.9, 11.16, 12.10–12.11, 12.13, 12.15; AutomorphicSpectralTheory §4.10;
-AutomorphicFormsOnReductiveGroups §§7.2a, 7.4–7.5; MetaplecticAutomorphicForms §§0.15, 2.4c, 3.1, 3.4, 3.5,
+AutomorphicFormsOnReductiveGroups §§7.4–7.5, 7.8; MetaplecticAutomorphicForms §§0.15, 2.4c, 3.1, 3.4, 3.5,
 3.7, 3.10, 3.21, 5.1, 5.6, 6.14; ComputationalNumberTheory §4.18;
 OrthogonalTamagawaAndLatticeMass §§3.1, 4.1–4.2; ThetaSeries Layers 1, 5, 8; Completed/IntegralLattices
 Layer 1; IntegralLattices §4G; AutomorphicLFunctionsAndLocalFactors §§AL.3.6.2, AL.3.7;
@@ -2207,8 +2217,8 @@ assume it. In genus 7 and 8 the dimension formula (§7.3) involves the masses of
 
 Prove: for dominant `k` with `ρ_k` existing (§3.4), `dim L²_k(Γ_g)` equals the number of discrete automorphic
 representations of `Sp_{2g}` unramified at every prime with archimedean component `ρ_k`, counted with
-multiplicity, and `dim S_k(Γ_g)` the number of cuspidal ones (AutomorphicFormsOnReductiveGroups §7.2a with
-the extension requested there). In the range `k_g > g` and in the scalar case, every realized level-one
+multiplicity, and `dim S_k(Γ_g)` the number of cuspidal ones (AutomorphicFormsOnReductiveGroups §7.8). In
+the range `k_g > g` and in the scalar case, every realized level-one
 parameter contributes exactly one eigenline, by §§3.3, 3.5 and 3.8, and Hecke eigenforms with the same
 eigenvalues are proportional. For `k_g > g`, `L²_k = S_k` (§6.2, Wallach); for odd scalar `k`,
 `M_k = S_k` (§6.2) (CT20 §5.2 and §5.3).
@@ -2218,7 +2228,7 @@ eigenvalues are proportional. For `k_g > g`, `L²_k = S_k` (§6.2, Wallach); for
 - Equal standard parameters imply proportional eigenforms.
 - For `k_g > g` no residual eigenline has to be subtracted.
 
-*Needs:* §§3.3–3.5, 3.8, 6.1–6.2; AutomorphicFormsOnReductiveGroups §7.2a.
+*Needs:* §§3.3–3.5, 3.8, 6.1–6.2; AutomorphicFormsOnReductiveGroups §7.8.
 
 **Checks.**
 
@@ -2508,7 +2518,7 @@ lattice (§8.6).
 
 ### Dependencies
 
-Layers 3–6 (§§3.3–3.16, 4.3, 4.5, 4.13, 5.3–5.10, 6.1–6.2, 6.9, 6.10); AutomorphicFormsOnReductiveGroups §7.2a.
+Layers 3–6 (§§3.3–3.16, 4.3, 4.5, 4.13, 5.3–5.10, 6.1–6.2, 6.9, 6.10); AutomorphicFormsOnReductiveGroups §7.8.
 
 ## Layer 8: harmonic theta realizations and the stable range
 
@@ -2628,7 +2638,7 @@ Prove:
   the multiplicity of the trivial representation of `O(Leech)` in `⋀^g(Leech ⊗ ℚ)`, which is `(−1)^g`
   times the coefficient of `t^{24−g}` in the average characteristic polynomial
   `(1/|O(Leech)|) Σ_{γ ∈ O(Leech)} det(t − γ)`; that average is `t²⁴ + t¹⁶ + t¹² + t⁸ + 1` (CT19a formula
-  (1)), imported from CFSGBasicProperties P2-L (gap:conway-group-average-charpoly). The `N`-invariants
+  (1)), imported from CFSGBasicProperties §8.5. The `N`-invariants
   of §8.4 bound the dimension above by `1` for `g ∈ {0, 8, 12, 16, 24}` and by `0` otherwise, so the
   `O(Leech)`-invariants are `ℚω_g` in those degrees: `ω_g` is `O(Leech)`-invariant, and for `g = 24`
   every element of `O(Leech)` has determinant `1`, which also follows from the simplicity of
@@ -2645,7 +2655,7 @@ The definition is a submodule: invariance is preserved by sums and scalar multip
 - The invariant forms for `L` and for an isometric lattice correspond under the isometry.
 - Every element of `O(Leech)` has determinant `1`, the case `g = 24`.
 
-*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties P2-L (gap:conway-group-average-charpoly);
+*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties P2-L and §8.5;
 OrthogonalTamagawaAndLatticeMass §4.2; Rank24LatticeConstructions Layer 6; `TauCeti.IntegralLattice`,
 `TauCeti.IntegralLattice.Isometry`, `TauCeti.IntegralLattice.vectorsOfNorm`, `TauCeti.leechLattice`;
 Mathlib `AlternatingMap`.
@@ -2871,8 +2881,8 @@ spinor obstruction on the characteristic polynomials of torsion classes, resting
 Zassenhaus spinor-norm formula; Taïbi's explicit evaluation of the geometric side of the level-one
 `L²`-Lefschetz formula in terms of masses and Levi terms; the low-weight classifications; the
 genus-`g` unweighted theta map on even unimodular lattices, the harmonic theta map, first occurrence
-and the Rallis parameter relation at level one; the Siegel-modular-form inputs needed at level one
-(the Siegel operator and its standard-`L`-function relation, the vanishing and spanning theorems of
+and the Rallis parameter relation at level one, with Böcherer's criterion for the image of the
+harmonic theta map; the Siegel-modular-form inputs needed at level one (the Siegel operator and its standard-`L`-function relation, the vanishing and spanning theorems of
 the singular range, odd-weight boundary vanishing); the classification of Siegel eigenforms in low
 weight; the invariant alternating forms of Niemeier lattices, the Mathieu orbit-sum forms on the
 Leech lattice, the sublattices `Q_g` and the harmonic Leech theta series; and the stable range.
@@ -2882,9 +2892,9 @@ It leaves to named roadmaps, by section:
 - The adelic group, cuspidal and automorphic representations, restricted tensor products, the real
   Weil group and the local Langlands correspondence for `GL_n(ℝ)`, Clozel purity, holomorphic
   discrete series, the unitary lowest-weight modules of `Sp_{2g}(ℝ)` and their Enright–Howe–Wallach
-  criterion, the `GL₂` adelization and algebraic modular forms for groups compact at
+  criterion, the `GL₂` and `Sp_{2g}` adelizations and algebraic modular forms for groups compact at
   infinity: AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 2.5, 3.2, 3.4, 3.5, 4.2, 5.1, 5.5, 6.7,
-  6.8, 6.9, 7.2, 7.2a, 7.4 and 7.5.
+  6.8, 6.9, 7.2, 7.2a, 7.4, 7.5 and 7.8.
 - Archimedean gamma and epsilon factors, the Jacquet–Shalika bound on Satake parameters,
   Rankin–Selberg `L`-functions, their poles and functional equations, and strong multiplicity one for
   isobaric sums: AutomorphicLFunctionsAndLocalFactors, Conventions, §§AL.1.4, AL.3.3.8, AL.3.6, AL.3.7
@@ -2898,25 +2908,23 @@ It leaves to named roadmaps, by section:
   field of characteristic different from `2`: SymplecticReidemeisterTorsionModSquares §4.1.
 - The identification of the permutation automorphism group of the Golay code with `M24`, Conway's
   group `Co₀ = O(Leech)` as the isometry group of the Leech lattice, its Conway generators and
-  order, and the simplicity of `Co₁ = Co₀/{±1}`: CFSGBasicProperties P2-L; the
-  average characteristic polynomial of `Co₀` on `Leech ⊗ ℚ` is requested from the same section
-  (Exact supplier contracts).
+  order, and the simplicity of `Co₁ = Co₀/{±1}`: CFSGBasicProperties P2-L; the conjugacy classes
+  of `Co₀` and its average characteristic polynomial on `Leech ⊗ ℚ`: CFSGBasicProperties §8.5.
 - Finite multiplicities of the discrete spectrum, the residual spectrum, Wallach's tempered
   cuspidality criterion, Euler–Poincaré functions and Arthur's `L²`-Lefschetz trace formula:
   AutomorphicSpectralTheory §§4.4, 4.5, 4.10, 6.9, 6.17, 6.19 and 6.20.
 - Global Arthur parameters, component groups, the epsilon character, the root numbers of self-dual
   cuspidal pairs of the same type, local Arthur packets, the multiplicity formula, Adams–Johnson
   packets and the Mœglin–Renard description of packets with a
-  scalar unitary lowest-weight module, with the packet character of that module requested from the same
-  section (Exact supplier contracts), together with the standing premises under which they are
-  stated: ModularityAndLanglandsExtensions, Exact supplier contracts, and §§3.4, 3.8, 3.15, 3.17,
-  3.20, 3.21, 3.22 and 3.33.
+  scalar unitary lowest-weight module and of the packet character of that module, together with the
+  standing premises under which they are stated: ModularityAndLanglandsExtensions, Exact supplier
+  contracts, and §§3.4, 3.8, 3.15, 3.17, 3.20, 3.21, 3.22, 3.33 and 3.34.
 - Classical automorphic forms on Shimura varieties, their cusp forms, Hecke operators and
   Fourier–Jacobi expansions: AutomorphicBundles §§11.1, 11.2, 11.9, 11.16, 12.10, 12.11, 12.13 and
   12.15.
-- Oscillator representations, dual pairs, local theta correspondence, the theta kernel and the
-  Rallis unramified computation: MetaplecticAutomorphicForms §§0.15, 2.4c, 3.1, 3.4, 3.5, 3.7,
-  3.10, 3.21, 5.1, 5.6 and 6.14.
+- Oscillator representations, dual pairs, local theta correspondence, the theta kernel, the
+  Rallis unramified computation and the global theta nonvanishing criterion:
+  MetaplecticAutomorphicForms §§0.15, 2.4c, 3.1, 3.4, 3.5, 3.7, 3.10, 3.21, 5.1, 5.6 and 6.14.
 - Classes of even unimodular lattices of ranks 16 and 24, the uniqueness of the rootless rank-24
   class, the mass of even unimodular lattices and automorphism orders: OrthogonalTamagawaAndLatticeMass
   §§3.1, 4.1 and 4.2. Genus theory and integral spinor norms: GeometryOfNumbersAndQuadraticArithmetic
@@ -3048,11 +3056,11 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   `v = #{i : k_i = k_g + 1}`), its infinitesimal character `0, ±(k_i − i)`, and its identification
   with the holomorphic discrete series when `k_g > g`.
 - §§7.2 and 7.2a: the `GL₂` adelization of elliptic newforms and the shared adelic-lift predicate.
-- What AutomorphicFormsOnReductiveGroups must provide (gap:siegel-adelic-lift): the `Sp_{2g}`
-  analogue of §7.2a at level one, identifying square-integrable vector-valued Siegel modular forms of
-  weight `k` for `Sp_{2g}(ℤ)` with `(𝔤, K)`-homomorphisms from `ρ_k` into the square-integrable
-  automorphic forms of `Sp_{2g}` fixed by `Sp_{2g}(Ẑ)`, compatibly with Hecke operators and with
-  cusp forms going to cuspidal automorphic forms.
+- §7.8: the `Sp_{2g}` analogue of §7.2a, the adelization `F ↦ φ_F` of vector-valued Siegel modular
+  forms of weight `k`, which at level `Sp_{2g}(Ẑ)` identifies the square-integrable forms for
+  `Sp_{2g}(ℤ)` with `(𝔤, K)`-homomorphisms from `ρ_k` into the square-integrable automorphic forms of
+  `Sp_{2g}` fixed by `Sp_{2g}(Ẑ)`, compatibly with Hecke operators and with cusp forms going to
+  cuspidal automorphic forms.
 - §§7.4–7.5: algebraic modular forms for groups compact at infinity with their coefficient
   action, Hecke operators, finite stabilizers and automorphic realization.
 
@@ -3100,11 +3108,6 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
 - §§6.9, 6.17, 6.19 and 6.20: invariant orbital integrals, the trace formula for compact
   quotients with centralizer volumes, Euler–Poincaré test functions and Arthur's `L²`-Lefschetz
   formula for Hecke operators, with residual spectrum included.
-- What AutomorphicSpectralTheory must provide (gap:gross-volume-rationality): for the centralizer
-  `H` of a semisimple element of finite order in a split classical group over `ℚ`, with Euler–Poincaré
-  measure at infinity and the measures giving `H(ℤ_p)`-type maximal compact subgroups volume one at
-  finite places, the rationality of the global volume of `H(ℚ)\H(𝔸)` through Gross's motive of `H`
-  and the values of its Artin `L`-functions at non-positive critical integers.
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 
@@ -3120,10 +3123,10 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   Adams–Johnson parameters and the identification of real Arthur packets of cohomological
   parameters with Adams–Johnson packets. §3.22: the Mœglin–Renard criterion for a scalar unitary
   lowest-weight module of `Sp_{2g}(ℝ)` to lie in a real Arthur packet, with multiplicity one.
-- What ModularityAndLanglandsExtensions must provide (gap:scalar-lowest-weight-packet-character): for
-  `ψ` and the scalar module `π_g(k)` as in its §3.22, in both of its branches and for each of the two
-  classes of Whittaker datum, the value of the packet character of `π_g(k)` on every element of the
-  component group of `ψ` (MR18 Proposition 18.3 and Remarque 18.4, p. 46).
+- §3.34: for `ψ` and the scalar module `π_g(k)` as in its §3.22, in both of its branches and for each
+  of the two classes of Whittaker datum, the value on every block of `ψ` of the packet character of the
+  contragredient `π_g(k)^∗`, the lowest-weight module `ρ_k^{(g)}` here (MR18 Proposition 18.3 and
+  Remarque 18.4, p. 46).
 
 ### From TauCetiRoadmap.AutomorphicBundles
 
@@ -3140,13 +3143,8 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   orthogonal–symplectic dual pair; §§3.4–3.5: big and small theta modules; §3.7: Howe duality;
   §3.10: first occurrence in a Witt tower; §3.21: Rallis's unramified computation of the Satake
   parameters of a theta lift; §5.1: the theta kernel; §5.6: the global theta lift.
-- §6.14: the global theta nonvanishing criterion.
-- What MetaplecticAutomorphicForms must provide (gap:boecherer-theta-image): Böcherer's criterion
-  (Böcherer 1989, Theorem 5) that a Siegel cusp eigenform `F` of weight `k = n/2 + ν` for
-  `Sp_{2g}(ℤ)` lies in the image of the theta map with pluriharmonic coefficients of determinant
-  weight `ν` from the even unimodular lattices of rank `n` exactly when
-  `γ_g^k(s) C_g(n/2 + s, ν) L(n/2 − g + 2s, F, St) / ω_g(n/2 + 2s)` has a finite nonzero value at
-  `s = 0`, in the normalization of §6.12.
+- §6.14: the global theta nonvanishing criterion, the adelic counterpart of Böcherer's criterion
+  (§6.12).
 
 ### From TauCetiRoadmap.SymplecticReidemeisterTorsionModSquares
 
@@ -3216,10 +3214,9 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   `Co₀ = O(Leech)`, the isometry group of the Leech lattice of Rank24LatticeConstructions Layer 6, its
   Conway generators and the proof that they generate it, its order, and the simplicity of
   `Co₁ = Co₀/{±1}`.
-- What CFSGBasicProperties must provide (gap:conway-group-average-charpoly): the average
-  characteristic polynomial of Conway's group on `Leech ⊗ ℚ`,
-  `(1/|O(Leech)|) Σ_{γ ∈ O(Leech)} det(t − γ) = t²⁴ + t¹⁶ + t¹² + t⁸ + 1`, from the conjugacy classes
-  of `O(Leech)` and the character of its 24-dimensional representation.
+- §8.5: complete conjugacy data of `Co₀ = O(Leech)` and its average characteristic polynomial on
+  `Leech ⊗ ℚ`, `(1/|O(Leech)|) Σ_{γ ∈ O(Leech)} det(t − γ) = t²⁴ + t¹⁶ + t¹² + t⁸ + 1`, so that the
+  `Co₀`-invariants in `⋀^g(Leech ⊗ ℚ)` are a line for `g ∈ {0, 8, 12, 16, 24}` and zero otherwise.
 
 ### From TauCetiRoadmap.RepresentationTheory and ReductiveGroups
 
