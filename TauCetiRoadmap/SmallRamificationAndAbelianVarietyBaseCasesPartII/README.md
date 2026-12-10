@@ -80,7 +80,7 @@ A proof route is as follows. Use proper smooth base change on the W(F̄_q)-schem
 - For ℙ¹ and q=2, degree-two geometric Frobenius is 2, dual Frobenius is 1/2, and the only Hodge–Tate fixed piece has i=1. Arithmetic Frobenius would interchange these two scalars.
 - For two disjoint rational points, H⁰ has dimension two and all positive groups vanish; imposing geometric connectedness would exclude a valid input.
 
-*Needs:* §0.1, EtaleCohomologyFoundations §§F.2.1–F.2.2 and F.4.5–F.4.6 for the realizations; PadicHodgeTheory §§3.3–3.5, 8.1 and the Witt proper smooth comparison contract (gap:witt-proper-smooth-comparison) for comparison; the completed unramified inertia contract (gap:completed-unramified-inertia) of LocalFieldsRamification; SchemeAndStackFoundations §§0.9, 4.8 and DeligneWeightsAndPurity §7.15 for the route.
+*Needs:* §0.1, EtaleCohomologyFoundations §§F.2.1–F.2.2 and F.4.5–F.4.6 for the realizations; PadicHodgeTheory §§3.3–3.5, 8.1 for the proper smooth comparison over Witt rings; the completed unramified inertia contract (gap:completed-unramified-inertia) of LocalFieldsRamification; SchemeAndStackFoundations §§0.9, 4.8 and DeligneWeightsAndPurity §7.15 for the route.
 
 ### Examples
 
@@ -88,7 +88,7 @@ A proof route is as follows. Use proper smooth base change on the W(F̄_q)-schem
 
 ### Dependencies
 
-SchemeAndStackFoundations §§0.11, 4.8; Mathlib Witt vectors, native schemes and base-change stability of proper and smooth morphisms; PadicHodgeTheory §§0.1, 3.3–3.5, 8.1 and the Witt proper smooth comparison contract (gap:witt-proper-smooth-comparison); EtaleCohomologyFoundations §§F.2.1–F.2.2, F.3a, F.4.1–F.4.6; the completed unramified inertia contract (gap:completed-unramified-inertia) of LocalFieldsRamification; DeligneWeightsAndPurity §7.15; ArithmeticGaloisRepresentations §§1.1–1.3; SchemeAndStackFoundations §0.9.
+SchemeAndStackFoundations §§0.11, 4.8; Mathlib Witt vectors, native schemes and base-change stability of proper and smooth morphisms; PadicHodgeTheory §§0.1, 3.3–3.5, 8.1; EtaleCohomologyFoundations §§F.2.1–F.2.2, F.3a, F.4.1–F.4.6; the completed unramified inertia contract (gap:completed-unramified-inertia) of LocalFieldsRamification; DeligneWeightsAndPurity §7.15; ArithmeticGaloisRepresentations §§1.1–1.3; SchemeAndStackFoundations §0.9.
 
 ## Layer 1: Higher-weight torsion crystalline ramification
 
@@ -619,9 +619,7 @@ Consume §§F.2.1–F.2.2 for proper and smooth finite-coefficient base change, 
 
 ### From TauCetiRoadmap.PadicHodgeTheory
 
-Consume §§0.1, 0.4 and 3.2–3.5 for the complete unramified period-field domain, normalized weights, crystalline objects, duals, Hodge–Tate fixed spaces, and detection of crystallinity by completed maximal unramified base change. Section 8.1 supplies proper smooth rational de Rham and crystalline comparison over finite p-adic base fields. The application at Frac W(F̄ₚ) needs the following domain extension, without descent of a scheme model.
-
-What PadicHodgeTheory must provide (gap:witt-proper-smooth-comparison), the Witt proper smooth comparison contract: For every perfect characteristic-p field k and proper smooth W(k)-scheme, supply rational crystalline comparison for its generic fibre, compatible with completion and the proper smooth de Rham/Hodge–Tate comparison, including k=F̄ₚ.
+Consume §§0.1, 0.4 and 3.2–3.5 for the complete unramified period-field domain, normalized weights, crystalline objects, duals, Hodge–Tate fixed spaces, and detection of crystallinity by completed maximal unramified base change. Section 8.1 supplies proper smooth rational crystalline comparison over `W(k)[1/p]` for any perfect `k`, including `F̄_p`, compatibly with p-adic completion and the de Rham and Hodge–Tate comparisons.
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
