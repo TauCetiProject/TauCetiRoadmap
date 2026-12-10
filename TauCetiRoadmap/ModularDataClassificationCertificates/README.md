@@ -10,10 +10,12 @@ Ng–Rowell–Wen. Higher-rank exhaustiveness is conditional on realization
 by a modular tensor category and the categorical inputs named in §3.2.
 The rank-twelve target also retains its exceptional-level hypothesis.
 Numerical admissibility alone does not give higher-rank exhaustiveness.
-Section 3.3 adds the explicit finite order bound for ranks one through twelve
+Section 3.3 adds the explicit finite order bound for ranks one through twelve,
 finite raw fibres of each fusion key, conditional total finiteness under an
 independently supplied fusion bound, and finite-list bookkeeping for specified
-complete branches.
+complete branches. Section3.3.5 gives the fixed-field proper S-unit
+reduction for a numerical fusion bound, with its independent arithmetic
+providers and effective-enumeration requirements.
 
 ## Conventions
 
@@ -601,6 +603,85 @@ proved for the specified branches. Sources: II.1, II.4, Definition II.5/(41)
 and §III for the numerical contracts/reconstruction, §3.1 for the fixed
 small-rank lists, and §3.2 for the qualified Appendix G classification.
 
+#### 3.3.5 Fixed-field S-unit reduction for a numerical fusion bound
+
+Fix rank r≥1, one number field K with a specified complex embedding, and a
+finite set Σ of nonzero prime ideals of O_K. Consider normalized numerical
+inputs whose symmetric raw S entries lie in K, whose d_i=S_0i are real and
+nonzero with d_0=1, and which satisfy SS†=δI and S²=δC for their original
+involutive dual permutation, where δ=Σ_i d_i². Supply exact nonnegative integer
+Verlinde witnesses. Assume the prime-ideal support of δ lies in Σ. These
+hypotheses are numerical contracts; no categorical realization, positivity of
+individual d_i or Frobenius–Perron dimension is imposed.
+
+The target is abstract uniform finiteness of the fusion coefficients, and
+hence of raw inputs once §3.3.3 is proved. The argument separates its arithmetic
+and numerical ingredients as follows.
+
+Each χ_m(i)=S_mi/d_m is an eigenvalue of the corresponding integer fusion matrix N_i
+by the Verlinde contraction of §3.3.3. Its characteristic polynomial is monic
+over ℤ, so χ_m(i) is integral over ℤ; in particular d_i=χ_0(i) is integral.
+Symmetry, SS†=δI and S²=δC give conjugate S=SC. Hence
+`f_m=Σ_i χ_m(i)χ_m(i*)=δ/d_m²` is an algebraic integer in K.
+No conjugation automorphism of all of K is assumed: the displayed raw-matrix
+identity supplies the needed conjugate entries. Also δ=Σ_i d_i² is integral.
+
+At every prime outside Σ, v(δ)=0, while v(d_m²) and v(f_m) are nonnegative.
+The identity δ=d_m² f_m forces both valuations to be zero. Thus
+`x_m=d_m²/δ` is a Σ-unit. This uses integral ideal valuations; the prime support
+of the norm of an arbitrary fractional element cannot replace that hypothesis.
+For a literal NRW Cauchy norm clause, the separate adapter must first prove
+integrality and identify its norm with the field norm up to the positive power
+[K:ℚ(δ)]. The fixed K and Σ must cover every allowed input, not one candidate.
+
+Each x_m is positive real in the chosen complex embedding, and Σ_m x_m=1.
+Consequently the projective S-unit equation `(-1,x_0,…,x_(r−1))` is proper:
+a nonempty subsum omitting −1 is positive; a proper subsum containing it is
+minus the positive omitted sum. Include all infinite places when applying
+Evertse's place formulation. The finite-prime ideal definition of Σ-units is
+unchanged by that inclusion. Evertse's proper projective S-unit finiteness
+therefore gives a finite set X of positive ordered normalized tuples.
+The first coordinate −1 fixes projective scaling; neither a permutation nor
+an arbitrary nonzero scalar is an extra raw equivalence. Since d_0=1,
+δ=1/x_0 and d_i²=x_i/x_0; each real nonzero d_i has only its two sign choices.
+Thus the actual real dimension tuples belong to a finite set B.
+
+For any such actual tuple, row orthogonality gives |S_li|≤√δ. The exact
+Verlinde triangle bound yields
+`|N_ij^k|≤√δ Σ_l 1/|d_l|=Σ_l 1/√x_l`.
+For nonempty finite X take H to be the ceiling of the maximum of this last
+expression; for empty X take H=0. This supplies an abstract integer bound
+uniform over the specified numerical class. Equivalently the purely spectral
+target `fusion_bound_of_finite_dimensions` consumes a finite set B of real
+dimension tuples and derives ∃H bounding all integer Verlinde witnesses.
+It does not assume the final raw-data classification among its premises.
+
+The conditional S-unit route still needs the fixed-field/whole-class adapters,
+formal-codegree integrality, ideal-support transport, proper S-unit finiteness
+and exact normalized finite-image construction. These statements do not make
+H a computed cutoff. To obtain an effective specified enumeration, supply a
+complete exact positive tuple list or a proved height/coordinate bound,
+certified ideal/unit enumeration, and the covering/stopping theorem. A bound
+on the number of solutions alone provides neither their heights nor an
+exhaustive stopping rule. Full member soundness, raw-orbit representatives and
+comparison with the specified published lists remain separate targets.
+
+*Needs:* §§1.1–1.2,2.1,3.3.1,3.3.3; integer fusion-matrix eigenvalues and
+formal codegrees; existing number-field/ring-of-integers/prime-ideal arithmetic;
+`Set.unit` and `Set.unitEquivUnitsInteger` in
+Mathlib/RingTheory/DedekindDomain/SInteger.lean and the multiplicative
+HeightOneSpectrum valuations in DedekindDomain/AdicValuation/Valuation.lean;
+these supply carriers and valuation identities, not proper equation finiteness;
+fixed-field and norm-to-ideal-support adapters; proper S-unit finiteness and
+projective normalization; the independent finite-dimension spectral target.
+Sources: J.-H. Evertse, *On sums of S-units and linear recurrences*, Compositio
+Math.53(2)(1984),225–244, Theorem1 with c=1,d=0; Bruillard–Ng–Rowell–Wang,
+*Rank-finiteness for modular categories*, arXiv:1310.7050v3, §3.2/Theorem3.19,
+Algorithm4.1, Proposition4.3 and Question4.6. BNRW's categorical rank-finiteness
+theorem is not an unrestricted numerical classification theorem or an explicit
+height bound. This numerical conditional reduction retains all its stated
+hypotheses; its native number-field/S-unit assembly is a separate obligation.
+
 ## Ownership, references and credits
 
 Mathlib supplies cyclotomic fields and finite matrices. This roadmap owns
@@ -628,6 +709,14 @@ generic categorical theorems retain their existing owners.
   [DOI10.1090/proc/16205](https://doi.org/10.1090/proc/16205), with the
   explicit construction locators above taken from
   [arXiv2203.15701v1](https://arxiv.org/abs/2203.15701v1).
+
+- J.-H. Evertse, *On sums of S-units and linear recurrences*, Compositio
+  Mathematica 53(2) (1984),225–244,
+  [Theorem1](https://www.numdam.org/item/CM_1984__53_2_225_0/).
+- P. Bruillard, S.-H. Ng, E.C. Rowell and Z. Wang, *Rank-finiteness for modular
+  categories*, J. Amer. Math. Soc.29(3)(2016),857–881; source locators above
+  use [arXiv:1310.7050v3](https://arxiv.org/abs/1310.7050v3), §3.2/Theorem3.19
+  and §4.1. The categorical theorem retains its categorical hypotheses.
 
 Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
 campaign. Mathematical sources: the papers and textbook above.

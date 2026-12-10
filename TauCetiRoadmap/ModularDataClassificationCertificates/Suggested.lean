@@ -12,7 +12,9 @@ implied by CoreConditions. README §3.3 additionally specifies an explicit
 finite order bound in ranks one through twelve and the conditional full
 numerical finite-list equivalence for specified complete branches. The finite-list equivalence still requires the full norm, indicator, level
 and Galois carriers and is not stated here. The finite order bound uses only
-the existing linear congruence-representation carrier. `sorry` targets are unproved.
+the existing linear congruence-representation carrier. The finite-dimension
+fusion bound uses the stated spectral carrier and an independently supplied
+finite set; number-field/S-unit coverage is separate. `sorry` targets are unproved.
 -/
 
 namespace TauCetiRoadmap.ModularDataClassificationCertificates
@@ -143,13 +145,26 @@ theorem rank_two_classification (a : NumericalInput 2) :
     a ∈ rankTwoMembers := by
   sorry
 
+/-- A supplied finite set of real dimension tuples gives a uniform bound
+for the integer Verlinde witnesses of the actual normalized spectral data.
+Number-field/S-unit coverage of this finite set is a separate target. -/
+theorem fusion_bound_of_finite_dimensions (B : Set (Fin r → ℝ))
+    (hB : B.Finite) :
+    ∃ H : ℕ, ∀ (a : NumericalInput r)
+      (n : Fin r → Fin r → Fin r → ℕ),
+      SpectralConditions a →
+      (∀ i, (dimensions a i).im = 0) →
+      (fun i => (dimensions a i).re) ∈ B →
+      (∀ i j k, verlinde a i j k = (n i j k : ℂ)) →
+      ∀ i j k, n i j k ≤ H := by
+  sorry
 
 /-- An exact translation order for a rank-at-most-twelve linear congruence
 representation divides the uniform square-unit bound. This does not assert
 that any divisor is realized or supply a complete modular-data list. -/
-open Matrix in
 theorem level_dvd (n r : ℕ) [NeZero n] (hr : r ≤ 12)
-    (ρ : SpecialLinearGroup (Fin 2) (ZMod n) →* GL (Fin r) ℂ)
+    (ρ : Matrix.SpecialLinearGroup (Fin 2) (ZMod n) →*
+      Matrix.GeneralLinearGroup (Fin r) ℂ)
     (hn : orderOf (ρ ⟨!![1, 1; 0, 1], by simp [Matrix.det_fin_two]⟩) = n) :
     n ∣ 2 ^ 6 * 3 ^ 3 * 5 ^ 2 * 7 * 11 * 13 * 17 * 19 * 23 := by
   sorry
