@@ -1,47 +1,42 @@
-<!--tauceti-status:v1 {"roadmap":"InfinitelyDivisibleLawsAndTriangularArrays","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the atom formula and diffuseness criterion (§1.1) and the convergence-of-types theorem (§1.3)","state":"partial"},{"id":"Layer 2","remaining":"infinite divisibility and its closure (§2.1), unique roots and compound Poisson approximation (§2.3), size constraints (§2.4)","state":"partial"},{"id":"Layer 3","remaining":"existence, representation and uniqueness of the triplet (§3.2) and §§3.3–3.7 built on it","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"00a1544b0df8ca451f5cfa969100555ba99e4bb870274968622e4f3e2d9c5a22","roadmap":"InfinitelyDivisibleLawsAndTriangularArrays","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+<!--tauceti-status:v1 {"roadmap":"InfinitelyDivisibleLawsAndTriangularArrays","to_sha":"8794d864a7faca36e5107626fa42b9d16d70154c","ts":"2026-12-10T06:04:47Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the atom formula and the diffuseness criterion (§1.1)","state":"partial"},{"id":"Layer 2","remaining":"the size constraints of §2.4: the Gaussian lower bound and no bounded support","state":"partial"},{"id":"Layer 3","remaining":"the representation theorem (§3.2) and §§3.3–3.7 built on it","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"Khintchine's theorem (§5.2) and §§5.3–5.6, which need Layer 4","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"4def0266a13a90abfaa82c4b3d50f28c4c30b17ee28450fd75bba513b1f6d826","roadmap":"InfinitelyDivisibleLawsAndTriangularArrays","to_sha":"8794d864a7faca36e5107626fa42b9d16d70154c"}-->
 # Status: InfinitelyDivisibleLawsAndTriangularArrays
 
-This file documents the status of the InfinitelyDivisibleLawsAndTriangularArrays roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+This file documents the status of the InfinitelyDivisibleLawsAndTriangularArrays roadmap up until `8794d86` (2026-12-10T06:04:47Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The roadmap is in its foundations. Lévy's inversion formula, the continuity estimates for characteristic functions, the distinguished logarithm and the Lévy–Khintchine exponent are done. Infinite divisibility itself, the representation theorem and everything in Layers 4–8 have not begun.
+**At a glance.** The characteristic-function foundations are done apart from the atom formula. Infinite divisibility now exists, with its closure properties, unique roots and the compound Poisson approximation, and the first section of the triangular-array layer is done. The Lévy–Khintchine representation theorem, the Gaussian lower bound, and everything that depends on them have not begun. Neither have regular variation, stable limits or self-decomposability.
 
 ### Named results
 
-- **Lévy's inversion formula** — for a finite measure on `ℝ` and `a < b`, the truncated inversion integral of the characteristic function tends to `μ (a, b) + (μ {a} + μ {b}) / 2` ([`tendsto_levyInversionIntegral`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/CharacteristicFunction/Inversion.html#TauCeti.tendsto_levyInversionIntegral)). It is stated for finite measures, not only laws.
-- **The doubling inequality** — `1 - |φ(2t)|² ≤ 4 (1 - |φ(t)|²)` for every law on the line. The roadmap uses it for tightness of roots and for the Gaussian lower bound ([`one_sub_norm_charFun_two_mul_sq_le`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/CharacteristicFunction/Modulus.html#MeasureTheory.Measure.one_sub_norm_charFun_two_mul_sq_le)).
-- **Existence and uniqueness of the distinguished logarithm** — a continuous nonvanishing `φ : ℝ → ℂ` with `φ 0 = 1` has exactly one continuous logarithm vanishing at `0` ([`existsUnique_distLog`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/ContinuousLog/DistLog.html#TauCeti.existsUnique_distLog)).
-- **Continuity of the distinguished logarithm** — if the functions converge locally uniformly to a nonvanishing limit, so do their distinguished logarithms ([`tendstoLocallyUniformly_distLog`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/ContinuousLog/DistLog.html#TauCeti.tendstoLocallyUniformly_distLog)).
-- **Uniqueness of continuous roots** — `exp (distLog φ / n)` is the only continuous `n`-th root of `φ` equal to `1` at `0` ([`existsUnique_continuous_pow_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/ContinuousLog/DistLog.html#TauCeti.existsUnique_continuous_pow_eq)). The unique-roots theorem of §2.3 needs only this, once infinite divisibility is defined.
+- **Lévy's inversion formula**: for a finite measure on `ℝ` and `a < b`, the truncated inversion integral of the characteristic function tends to `μ (a, b) + (μ {a} + μ {b}) / 2` ([`tendsto_levyInversionIntegral`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/CharacteristicFunction/Inversion.html#TauCeti.tendsto_levyInversionIntegral)).
+- **Khintchine's convergence of types**: if laws and their affine rescalings both converge to nondegenerate limits, then the scale and shift constants converge and the two limits differ by an affine map ([`convergence_of_types`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/CharacteristicFunction/ConvergenceOfTypes.html#TauCeti.convergence_of_types)).
+- **No zeros**: the characteristic function of an infinitely divisible law on a finite-dimensional real inner product space never vanishes ([`IsInfinitelyDivisible.charFun_ne_zero`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Basic.html#TauCeti.IsInfinitelyDivisible.charFun_ne_zero)). Closure under weak limits on the line builds on it ([`isInfinitelyDivisible_of_tendsto`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Basic.html#TauCeti.isInfinitelyDivisible_of_tendsto)).
+- **The compound Poisson approximation**: an infinitely divisible law on the line is the weak limit of the compound Poisson laws with jump measures `n • ν n`, where `ν n` is its `n`-th root ([`tendsto_compoundPoissonMeasure_root`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Root.html#TauCeti.IsInfinitelyDivisible.tendsto_compoundPoissonMeasure_root)). That root is unique, with characteristic function `exp (distLog φ / n)` ([`charFun_root`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Basic.html#TauCeti.IsInfinitelyDivisible.charFun_root)).
+- **The characteristic-function form of infinitesimality**: a triangular array in a finite-dimensional real inner product space is infinitesimal iff `max_j |1 - φ_{n j}(t)| → 0` for every `t` (Kallenberg, Lemma 6.6) ([`isInfinitesimalArray_iff_charFun`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitesimalArray.html#TauCeti.isInfinitesimalArray_iff_charFun)).
 
 ### Notable definitions and infrastructure
 
-- **The distinguished logarithm** ([`distLog`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/ContinuousLog/DistLog.html#TauCeti.distLog)) is additive over products and comes with an explicit stability bound. It is the tool every later layer uses to take roots and logarithms of characteristic functions.
-- **The Lévy–Khintchine exponent and `HasLevyTriplet`** ([`LevyTriplet.exponent`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Exponent.html#TauCeti.LevyTriplet.exponent), [`HasLevyTriplet`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Exponent.html#TauCeti.HasLevyTriplet)) use the truncation `1{|x| ≤ 1}`. The exponent is continuous, and its integrand is integrable under the quadratic bound `(t²/2 + 2) min 1 x²`. Together they give the existence and uniqueness theorems of §3.2 something to state.
-- **The sine-integral limit** ([`Real.tendsto_sineIntegral_mul_atTop`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/SineIntegral.html#Real.tendsto_sineIntegral_mul_atTop)) is what the inversion proof runs on. The atom formula should be able to reuse the same kernel analysis.
+- **The distinguished logarithm** ([`distLog`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/ContinuousLog/DistLog.html#TauCeti.distLog)): the unique continuous logarithm vanishing at `0`. It is additive and stable under locally uniform convergence. Roots and the limit `n (φ_{ν n} - 1) → distLog φ` are expressed through it, and that limit is the input to the representation theorem.
+- **Infinite divisibility** ([`IsInfinitelyDivisible`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Basic.html#TauCeti.IsInfinitelyDivisible)) is defined through the `n`-fold independent sum law [`iidSumLaw`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Basic.html#TauCeti.iidSumLaw), which is identified with convolution powers. This makes both the probabilistic and the analytic arguments available.
+- **The Lévy–Khintchine exponent** ([`LevyTriplet.exponent`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Exponent.html#TauCeti.LevyTriplet.exponent)) is built on the shared truncation [`truncOne`](https://taucetiproject.org/docs/TauCeti/Data/Real/Truncation.html#Real.truncOne). The same `x 1{|x| ≤ 1}` will appear in the drift conditions of Layer 5, so triplets and array conditions use one convention.
 
 ### Roadmap coverage
 
-Layer 1 is partial:
-- §1.1 has Lévy's inversion formula but not the atom formula.
-- §1.2 is done. Locally uniform convergence ([`tendstoLocallyUniformly_charFun`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/CharacteristicFunction/LocallyUniform.html#TauCeti.tendstoLocallyUniformly_charFun)) was already present, and the doubling inequality is new.
-- §1.3, convergence of types, is untouched.
-
-Layer 2 is partial: §2.2 is done, prose targets included, but §§2.1, 2.3 and 2.4 are untouched because `IsInfinitelyDivisible` does not yet exist.
-
-Layer 3 is partial: §3.1 is done, while §§3.2–3.7 are untouched.
-
-Nothing toward Layers 4–8 appears in the supplied material. That covers convergence through triplets, triangular arrays, regular variation, i.i.d. sums and stable limits, and self-decomposability.
+- **Layer 1 is partial.** §§1.2 and 1.3 are done. §1.1 has the inversion formula but not the atom formula or the diffuseness criterion.
+- **Layer 2 is partial.** §§2.1–2.3 are done, including the prose targets on affine images and on compound Poisson laws. §2.4, the size constraints, is untouched.
+- **Layer 3 is partial.** Only §3.1, triplets and the exponent, is done.
+- **Layer 5 is partial.** §5.1 is done, and §§5.2–5.6 are untouched.
+- **Layers 4, 6, 7 and 8 are untouched.**
 
 ## The frontier
 
-- **Infinite divisibility and nonvanishing (§2.1)** — define `iidSumLaw` and `IsInfinitelyDivisible`, then prove the characteristic function never vanishes. Closure under weak limits uses the doubling inequality, now available. With this in place, unique roots (§2.3) follows quickly from the continuous-root theorem.
-- **The atom formula (§1.1)** — `(2T)⁻¹ ∫_{-T}^{T} e^{-ita} φ(t) dt → μ {a}`. It has the same Fubini and dominated-convergence shape as the inversion formula just proved.
-- **Convergence of types (§1.3)** — needs only §1.2, which is complete. Layer 7's characterisation of stable limits depends on it.
-- **The Lévy–Khintchine representation (§3.2)** — existence, representation and uniqueness of the triplet. It is blocked on §§2.1 and 2.3. The exponent it needs is in place.
-- **Regular variation (Layer 6)** — independent real analysis with no prerequisites in this roadmap. It could start in parallel at any time.
+- **The Lévy–Khintchine representation (§3.2)**: existence, representation and uniqueness of the triplet. Its prerequisites, §§2.1–2.3, are now all in place. The convergence `n (φ_{ν n} - 1) → distLog φ` ([`tendsto_mul_charFun_root_sub_one`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Root.html#TauCeti.IsInfinitelyDivisible.tendsto_mul_charFun_root_sub_one)) is the starting point of the representation proof. Layer 4, §§3.3–3.7 and most of Layers 5 and 7 wait on it.
+- **Size constraints (§2.4)**: the Gaussian lower bound `|φ(t)| ≥ e^{-γ t²} / 2` and the theorem that no nondegenerate infinitely divisible law has bounded support. Its input is in place: `|φ|^{2/(n+1)}` is a characteristic function ([`exists_charFun_eq_norm_rpow`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/Basic.html#TauCeti.IsInfinitelyDivisible.exists_charFun_eq_norm_rpow)), and the doubling inequality applies to it.
+- **Khintchine's theorem (§5.2)**: limits of row sums of infinitesimal arrays are infinitely divisible. §§2.1, 2.3 and 5.1 are done. What remains is the asymptotic equivalence with compound Poisson laws after centring (Kallenberg, Proposition 7.11).
+- **The atom formula (§1.1)**: `(2T)⁻¹ ∫_{-T}^{T} e^{-ita} φ(t) dt → μ {a}`, with the same Fubini and dominated-convergence shape as the inversion formula. Doeblin's criterion (§3.5) needs it.
+- **Lattice infinite divisibility (§8.2)**: it needs only §2.3, which is now done, so it can start before the representation theorem. Regular variation (Layer 6) is similarly independent.
