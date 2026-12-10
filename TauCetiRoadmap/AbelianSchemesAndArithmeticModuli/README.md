@@ -173,6 +173,26 @@ abelian schemes are morphisms of `Over S` satisfying `IsMonHom`; by A1.2 a zero-
 is automatically one. *Needs:* Mathlib `GrpObj`, `IsProper`, `Smooth`, `GeometricallyConnected`,
 `GeometricallyIntegral`, `Over.pullback`, `Functor.grpObjObj`; Tau Ceti `AbelianVariety`.
 
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.AbelianScheme`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toScheme`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.zeroSection`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.zeroSection_comp_toOver_hom`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.baseChange_toOver`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety_ofAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety_toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.identity`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.isLocallyConstant_relativeDimension`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.fieldEquivalence`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.homEquivIsMonHom`.
+
 Use the following points API for every `G : Over S` with `GrpObj G`, over an arbitrary scheme
 `S`. Its `T`-points are exactly `T ⟶ G` in `Over S`, with Mathlib's `Hom.group`: the unit is
 `toUnit T ≫ η[G]`, multiplication is `lift x y ≫ μ[G]`, and inversion is `x ≫ ι[G]`.
@@ -373,7 +393,8 @@ connected fibres. On points it is a direct summand of the fppf sheaf `Aⁿ`, pro
 assertion without changing its values by sheafification. (Conrad, *Gross–Zagier revisited*, §7,
 Theorem 7.2 and its proof, pp. 101–102, and Theorem 7.5, p. 103; Chai–Conrad–Oort, §1.7.4.)
 *Needs:* A0.1, A1.1–A1.2; finite projective modules and their splittings; Tau Ceti
-`GroupScheme/Kernel`; Mathlib's subcanonical fppf topology.
+`GroupScheme/Kernel`; Mathlib's subcanonical fppf topology; A1.9(1) and (4) for the ring
+`End_S(A)` and its action on points.
 
 **Checks.**
 
@@ -492,7 +513,7 @@ torsion included. The proof restricts `[n]^*L` (A1.5) to the kernel, where it is
 retained rigidification; the general bound avoids dividing by two in `Pic` (Xie–Yuan, Lemma 4.1(2)
 and its proof, p. 20). No reduced-points argument is used on `μ_p` or `α_p`. Here `A[n]` is the
 scheme-theoretic kernel of `[n]`, the fibre product of `[n]` with the zero section, which
-`TauCeti.GroupScheme.isPullback_kernel_scheme` identifies with Tau Ceti's kernel of a group-scheme
+`TauCeti.GroupScheme.isPullback_kernel_left` identifies with Tau Ceti's kernel of a group-scheme
 homomorphism; the statement does not need its finite flatness, which is A3.2, and it holds for
 every integer `n` (`A[0] = A` with exponent `0`, and `A[−n] = A[n]`). *Needs:* A1.5; Tau Ceti
 `GroupScheme/Kernel`.
@@ -589,6 +610,146 @@ valuative criterion and subcanonicity of the fpqc topology; Tau Ceti
   `t ↦ (t, −t, 0)` and `t ↦ (t, 0, −t)` it is constant with the different values `[1 : −1 : 0]` and
   `[1 : 0 : −1]`. Its domain is dense in `X` but misses the fibre over `v`, so it is not `S`-rational
   and (1) does not apply.
+
+### A1.9 Additive Hom groups, endomorphism rings and ring actions
+
+Define AbelianScheme.homGroup. For abelian schemes `A, B` over any `S`, `Hom_S(A, B)` is the set
+of homomorphisms `A → B`, the morphisms of `Over S` satisfying `IsMonHom`. Tau Ceti makes the
+homomorphisms between commutative group objects an additive group:
+`CategoryTheory.CommGrp.instPreadditive` (in `TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp`)
+makes `CommGrp (Over S)` preadditive. The sum of `f` and `g` is their pointwise product
+`lift f g ≫ μ[B]` in the point group `A.toOver ⟶ B.toOver` of A0.1
+(`CategoryTheory.CommGrp.add_hom_hom_hom`), the zero is `toUnit A ≫ η[B]` and the negative is
+`f ≫ ι[B]`, so that `f + g` sends a `T`-point `x` to `f(x) + g(x)`; the endomorphisms form the
+ring `End` of a preadditive category, in which the integer `n` is multiplication by `n`
+(`CategoryTheory.CommGrp.intCast_hom_hom_hom`). These statements take commutativity as an
+`IsCommMonObj` instance, and Tau Ceti's category `AbelianScheme S` (namespace
+`TauCeti.AlgebraicGeometry.AbelianScheme`) carries no additive structure. The target is the
+transfer: with the commutativity instance of A1.2(2), `A ↦ CommGrp.mk A.toOver` identifies
+`Hom_S(A, B)` with the Hom group of `CommGrp (Over S)`, which makes `AbelianScheme S` preadditive
+for all abelian schemes, with no commutativity hypothesis. Prove:
+
+1. *Composition.* `(f + f′) ∘ h = f ∘ h + f′ ∘ h` for every `S`-morphism `h`, and
+   `u ∘ (f + f′) = u ∘ f + u ∘ f′` for every homomorphism `u`. Hence AbelianScheme.endRing:
+   `End_S(A)` is a ring with product `αβ = α ∘ β` and unit `id_A`, and abelian schemes over `S`
+   with their homomorphisms form an additive category, with zero object the identity scheme `S`
+   and biproduct `A ×_S B` (A1.1). Tau Ceti's `AbelianScheme.identityIsTerminal` and
+   `AbelianScheme.prod` give the terminal object and the binary products; that they are a zero
+   object and biproducts is part of this target.
+2. *Integers.* `[n]` is the image of `n` under the unique ring map `ℤ → End_S(A)`. It sends a
+   `T`-point `x` to `n x`; `[0] = 0`, `[1] = id_A`, `[−1]` is the inversion of `A`,
+   `[m + n] = [m] + [n]`, `[mn] = [m] ∘ [n]`, and `f ∘ [n]_A = [n]_B ∘ f` for every homomorphism
+   `f`. Over `Spec K` the field adapters of A0.1–A0.2 (Tau Ceti's
+   `AbelianScheme.fieldEquivalence`) identify `Hom_S(A, B)` with Tau Ceti's Hom group made
+   additive and `End_S(A)` with the ring `End A`, sending `[n]` to `mulBy A n`.
+   Torsion-freeness of `Hom_S(A, B)` is A3.4.
+3. *Base change.* For `b : T → S`, Tau Ceti's base-change functor
+   `AbelianScheme.baseChangeFunctor b : AbelianScheme S ⥤ AbelianScheme T` (in
+   `TauCeti.AlgebraicGeometry.AbelianScheme.Basic`) sends a homomorphism `f` to its pullback
+   `f_T` (`AbelianScheme.toOverHom_baseChangeFunctor_map`) and, being a functor, preserves
+   identities and composition. The target is that `f ↦ f_T` is a group homomorphism
+   `Hom_S(A, B) → Hom_T(A_T, B_T)`, so that `End_S(A) → End_T(A_T)` is a unital ring map sending
+   `[n]` to `[n]`. On endomorphisms this ring map is Tau Ceti's `AbelianScheme.endBaseChange`
+   (with `AbelianScheme.endBaseChange_apply_asHom_hom_hom_hom`), stated there under an
+   `IsCommMonObj` hypothesis that A1.2(2) discharges; additivity on Hom groups and `[n] ↦ [n]` are
+   `CategoryTheory.Functor.additive_mapCommGrp` and `CategoryTheory.Functor.mapCommGrp_map_intCast`
+   for the pullback functor on commutative group objects, and the target carries them through the
+   identification above to the maps of `baseChangeFunctor b`. Through the canonical isomorphisms
+   `A_S ≅ A` and `(A_T)_{T′} ≅ A_{T′}` of abelian schemes, which are part of this target,
+   `f ↦ f_T` is the identity for `b = id_S` and compatible with iterated base change. It is
+   injective whenever the image of `T → S` meets every connected component of `S`, in particular
+   when `T → S` is surjective (for instance faithfully flat) and when `S` is connected and `T` is
+   nonempty: if `f_T = 0`, then `f` vanishes on the geometric fibre of `A` at every geometric
+   point of `S` that factors through `T`, and A1.2(3) gives `f = 0`. Over a reduced base Tau Ceti
+   has the residue-fibre criterion `AbelianScheme.eq_of_baseChange_eq_on_connectedComponents`: two
+   homomorphisms are equal if their base changes to `Spec κ(t)` agree for one point `t` in each
+   connected component of `S`; and `AbelianScheme.injective_baseChange_map_of_field` makes base
+   change to a field-valued point of a preconnected reduced base injective. Applied to one point
+   of `T` over each connected component, the two give, with the comparison for iterated base
+   change, the injectivity over a reduced base. Along
+   a surjective `T → S` Tau Ceti proves it when the regular functions of `A` over the affine opens
+   of `S` come from `S` (`AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`, whose
+   hypothesis A0.3(1) supplies); the case of a nonsurjective `T → S` over a nonreduced base is the
+   content here. It need not be surjective.
+4. *Ring actions.* For an associative ring `O` with identity, an `O`-action on `A` is a unital
+   ring map `ι : O → End_S(A)`. It is the same datum as a left `O`-module structure on the
+   additive group `A(T)` for every `S`-scheme `T`, such that every restriction map is `O`-linear:
+   `ι` gives `a · x = ι(a) ∘ x`; conversely the natural additive endomorphism `x ↦ a · x` of the
+   point groups is a unique homomorphism `ι(a)` by `yonedaGrpFullyFaithful` (A0.1), and the module
+   axioms make `ι` a unital ring map; the two constructions are mutually inverse. An `O`-linear
+   homomorphism `u : (A, ι_A) → (B, ι_B)` satisfies `u ∘ ι_A(a) = ι_B(a) ∘ u` for every `a ∈ O`,
+   equivalently every `u(T)` is `O`-linear. These form a subgroup `Hom_O(A, B)` closed under
+   composition, `End_O(A)` is the commutant of `ι(O)` in `End_S(A)`, and for commutative `O`,
+   `Hom_O(A, B)` is an `O`-module by `a · u = ι_B(a) ∘ u = u ∘ ι_A(a)`. The product `A ×_S B`
+   carries the diagonal action. Base change gives the action `ι_T` on `A_T`, the composite of `ι`
+   with the ring map of (3); the comparison groupPointsBaseChange of A0.1 is `O`-linear, and
+   `O`-linear homomorphisms base change to `O`-linear homomorphisms. This is the ring and the
+   module structure on points that A1.3a uses.
+5. *Kernels of ideals.* For a left ideal `𝔞 ⊆ O`, `A[𝔞]` is the subfunctor
+   `T ↦ {x ∈ A(T) : a · x = 0 for all a ∈ 𝔞}`. It is represented by the closed subgroup scheme
+   `⋂_{a ∈ 𝔞} ker ι(a)`, cut out by the sum of the ideal sheaves of the scheme-theoretic kernels
+   (Tau Ceti `GroupScheme/Kernel`); if `a₁, …, a_r` generate `𝔞` as a left ideal, it is
+   `ker ι(a₁) ∩ ⋯ ∩ ker ι(a_r)`. Its formation commutes with base change, `𝔞 ⊆ 𝔟` gives
+   `A[𝔟] ⊆ A[𝔞]`, and `A[𝔞 + 𝔟] = A[𝔞] ∩ A[𝔟]`. If `𝔞` is two-sided, `A[𝔞]` is stable under
+   `ι(O)` and its point groups are `O/𝔞`-modules. For `n ∈ ℤ`, `A[nO] = A[n]`, the kernel of `[n]`
+   of A1.7, because `nO = On` and `ι(n) = [n]`; thus `A[0] = A`, and `A[O]` is the zero section.
+   If `𝔞` contains a nonzero integer `n`, then `A[𝔞] ⊆ A[n]`. Tau Ceti has the integer case:
+   `TauCeti.GroupScheme.torsion` (in `TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic`),
+   applied to `CommGrp.mk A.toOver`, is `A[n]`, the kernel of the integer `n` of the endomorphism
+   ring, and `TauCeti.GroupScheme.torsionBaseChangeIso` is its base change. The target is `A[𝔞]`
+   for every left ideal, with its comparison with `TauCeti.GroupScheme.torsion` for `𝔞 = nO`.
+6. *Differentials and Lie algebra.* A homomorphism `f : A → B` induces the `O_S`-linear map
+   `f^* : ω_B → ω_A` on the invariant differentials of A1.3 (pull back `Ω¹_{B/S}` along `f` and
+   restrict along `e_A`, using `f ∘ e_A = e_B`), and dually `Lie(f) : Lie(A/S) → Lie(B/S)`. Then
+   `id^* = id`, `(g ∘ f)^* = f^* ∘ g^*` and `(f + f′)^* = f^* + f′^*`: `Ω¹` of a fibre product is
+   the sum of the two pulled-back `Ω¹`, so `ω_{B ×_S B} = ω_B ⊕ ω_B`, and
+   `μ ∘ (id, 0) = μ ∘ (0, id) = id` forces `μ^*η = (η, η)`. These maps commute with the base-change
+   identifications of A1.3. Hence `Lie(A/S)` is a left and `ω_A` a right `End_S(A)`-module,
+   `O_S`-linearly, the duality `ω_A = Lie(A/S)^∨` satisfies `⟨f^*η, v⟩ = ⟨η, Lie(f)v⟩`, and `[n]`
+   acts on both by `n`. An `O`-action makes `Lie(A/S)` a left `O ⊗_ℤ O_S`-module and `ω_A` a right
+   `O`-module by `η · a = ι(a)^*η`, the convention of A4.7a; for commutative `O`, `ω_A` is an
+   `O ⊗_ℤ O_S`-module. Over `Spec K`, `Lie(f)` corresponds through the field adapters to Tau
+   Ceti's `AbelianVariety.tangentSpaceMap` on the Zariski tangent space at zero, which has the
+   identity and composition laws `AbelianVariety.tangentSpaceMap_id` and
+   `AbelianVariety.tangentSpaceMap_comp`; that comparison, additivity with the isomorphism
+   `Ω¹_{X ×_S Y/S} ≅ pr₁^*Ω¹_{X/S} ⊕ pr₂^*Ω¹_{Y/S}` for `S`-schemes `X, Y` on which its route above
+   rests, and the statements over a general base are part of this target.
+
+All of this follows from the definitions with A0.1–A0.3, A1.1–A1.3 and A1.7; no source is
+needed. The API is AbelianScheme.homGroup, AbelianScheme.endRing, AbelianScheme.mulBy_eq_intCast,
+AbelianScheme.homBaseChange (the maps of `AbelianScheme.baseChangeFunctor` as group
+homomorphisms; on endomorphisms Tau Ceti's `AbelianScheme.endBaseChange`) with
+homBaseChange_injective, AbelianScheme.RingAction with RingAction.equivPointModules and
+RingAction.baseChange, AbelianScheme.idealKernel with idealKernel_baseChange and
+idealKernel_intCast, and AbelianScheme.invariantDifferentialAction.
+
+*Needs:* A0.1, A0.2, A0.3, A1.1, A1.2, A1.3, A1.7; Mathlib `yonedaGrpFullyFaithful`; Tau Ceti
+`GroupScheme/Kernel`, `CategoryTheory.CommGrp.instPreadditive`, `AbelianScheme.baseChangeFunctor`,
+`AbelianScheme.endBaseChange`, `AbelianScheme.eq_of_baseChange_eq_on_connectedComponents`,
+`AbelianScheme.injective_baseChange_map_of_field`,
+`AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`, `AbelianScheme.identityIsTerminal`,
+`AbelianScheme.prod`, `AbelianScheme.fieldEquivalence`, `AbelianVariety.tangentSpaceMap`,
+`TauCeti.GroupScheme.torsion`, `TauCeti.GroupScheme.torsionBaseChangeIso`.
+
+**Checks.**
+
+- For the dimension-zero abelian scheme `S`, `End_S(S)` is the zero ring, every ring acts, and
+  `A[𝔞] = S` for every `𝔞`.
+- In this additive notation the Check of A3.2 reads `[m + n] = [m] + [n]`; the multiplicative Hom
+  group writes the same identity as a product.
+- For `S = Spec k ⊔ Spec k` and `A = E ⊔ E`, the endomorphism that is `0` on the first copy and
+  the identity on the second vanishes after base change to the first copy `T`, which misses a
+  component: the hypothesis of (3) cannot be dropped.
+- For `E : y² = x³ − x` over `ℚ`, `End_ℚ(E) = ℤ`, while over `ℚ(i)` the automorphism
+  `(x, y) ↦ (−x, iy)` appears: base change to a connected base is injective but not surjective.
+- For `E = ℂ/ℤ[i]` with `ℤ[i]` acting by multiplication, `E[(1 + i)](ℂ) = {0, (1 + i)/2}` has
+  order `2` and lies in `E[(2)](ℂ) = E[2](ℂ)` of order `4`; `i` acts on `Lie(E) = ℂ` by `i` and
+  pulls `dz` back to `i dz`.
+- For `O = M₂(ℤ)` acting on `E²` by matrices and the left ideal `𝔞 = O e₁₁`, `A[𝔞] = 0 × E`,
+  which `e₁₂ + e₂₁` moves to `E × 0`: a left ideal gives a subgroup scheme that need not be
+  `O`-stable.
+- Over a base of characteristic `p` with `g > 0`, `[p]^* = p = 0` on `ω_A` although `[p] ≠ 0`, so
+  the action on `ω_A` does not determine an endomorphism.
 
 ### Examples
 
@@ -1903,6 +2064,7 @@ Apply each additive realization to the split projector defining `B`. Covariant r
 give its tensor summand; contravariant ones give the Hom summand. This deduces the comparisons
 from Conrad, §7, the splitting proof of Theorem 7.2, pp. 101–102, and the realization theories of
 A1.3, A4.1–A4.3 and A4.CR.7.2 with their source locators. *Needs:* A1.3, A1.3a;
+A1.9(6) for the action on `Lie(A/S)`;
 A4.1–A4.3 for the Tate and de Rham comparisons; A4.5–A4.6 and A4.CR.7.2 for the crystalline
 comparison, with CrystallineCohomology CR.1 and CR.7.1 supplying its site and coefficient calculus.
 
@@ -3498,6 +3660,92 @@ L0C.
 - `λ_H` is not a chosen theta line bundle on `A` and descends without a theta
   characteristic.
 
+### A6.39 Powers of the Hodge line and their sections
+
+Define AbelianHodgeLine.pow A k for an abelian scheme `π : A → S` of relative dimension `g` and
+`k ∈ ℤ`, with `ω_A` and `λ_H = det ω_A` as in A1.3 and A6.38, as Tau Ceti's integer tensor power
+`InvertibleSheaf.tensorZPow` of `λ_H` (in `TauCeti.AlgebraicGeometry.LineBundle.Power`): for
+`k ≥ 0` the `k`-th tensor power, with `λ_H^{⊗0} = O_S`, and for `k < 0` the power
+`(λ_H^∨)^{⊗(−k)}` of the dual `InvertibleSheaf.dual`, `λ_H^∨ = Hom(λ_H, O_S)`. The dual is
+identified with `det Lie(A/S)` by the perfect pairing
+`(η₁ ∧ ⋯ ∧ η_g) ⊗ (v₁ ∧ ⋯ ∧ v_g) ↦ det(η_i(v_j))`. Its sections form the `H⁰(S, O_S)`-module
+`H⁰(S, λ_H^{⊗k})`, an invertible module when `S` is affine. For every line bundle `L` Tau Ceti
+also supplies the comparisons `InvertibleSheaf.tensorZPowAddIso`, `L^{⊗k} ⊗ L^{⊗l} ≅ L^{⊗(k+l)}`,
+and `InvertibleSheaf.pullbackTensorZPowIso`, `f^*(L^{⊗k}) ≅ (f^*L)^{⊗k}`, the latter with identity
+and composition laws for `k ≥ 0` only; the laws below that it does not state are targets. Prove:
+
+1. *Products.* The isomorphisms `InvertibleSheaf.tensorZPowAddIso`,
+   `λ_H^{⊗k} ⊗ λ_H^{⊗l} → λ_H^{⊗(k+l)}` for all `k, l ∈ ℤ`, which use the evaluation
+   `λ_H ⊗ λ_H^∨ → O_S` when the signs of `k` and `l` differ, are associative, commutative and
+   unital with unit `O_S`, for every line bundle in place of `λ_H`. The left unit law, that for
+   `k = 0` the isomorphism is the left unitor `O_S ⊗ λ_H^{⊗l} ≅ λ_H^{⊗l}`, is Tau Ceti's
+   `InvertibleSheaf.tensorZPowAddIso_zero_left`; the targets are the right unit law, associativity
+   and commutativity. Commutativity needs no sign, because the symmetry of `N ⊗ N` is the
+   identity for an invertible sheaf `N`. On sections they make `⊕_{k ∈ ℤ} H⁰(S, λ_H^{⊗k})` a
+   commutative `ℤ`-graded `H⁰(S, O_S)`-algebra. The product
+   isomorphism `λ_{A×B} ≅ λ_A ⊗ λ_B` of A6.38 gives `λ_{A×B}^{⊗k} ≅ λ_A^{⊗k} ⊗ λ_B^{⊗k}`,
+   compatibly with these products.
+2. *Base change of sections.* For `b : T → S`, `InvertibleSheaf.pullbackTensorZPowIso` followed
+   by the power (`InvertibleSheaf.tensorZPowMapIso`) of the comparison `b^*λ_{H,A} ≅ λ_{H,A_T}` of
+   A6.38 gives `b^*(λ_{H,A}^{⊗k}) ≅ λ_{H,A_T}^{⊗k}` and the map
+   `b^♯ : H⁰(S, λ_{H,A}^{⊗k}) → H⁰(T, λ_{H,A_T}^{⊗k})`, `s ↦ b^*s`. It is linear over
+   `H⁰(S, O_S) → H⁰(T, O_T)`, multiplicative and unital for the products of (1), the identity for
+   `b = id_S`, and `(b ∘ c)^♯ = c^♯ ∘ b^♯` for `c : T′ → T`, through the base-change cocycle of
+   A6.38 and, for `k < 0`, the identity and composition laws of
+   `InvertibleSheaf.pullbackTensorZPowIso`, which are part of this target.
+3. *Pullback along homomorphisms.* For a homomorphism `f : A → B` of abelian schemes of the same
+   relative dimension, `det(f^*) : λ_{H,B} → λ_{H,A}`, with `f^*` of A1.9(6) (Tau Ceti's determinant
+   functor `FiniteLocallyFreeSheaf.determinant` in rank `g` applied to `f^*`), and its tensor
+   powers give `f^* : λ_{H,B}^{⊗k} → λ_{H,A}^{⊗k}` for `k ≥ 0`, contravariantly functorial,
+   multiplicative and compatible with (2). For `k < 0` the map is defined, as the inverse
+   transpose, when `f^* : ω_B → ω_A` is an isomorphism, and the maps are then isomorphisms for
+   every `k`. This holds for isomorphisms, so `Aut_S(A)` acts on every `H⁰(S, λ_H^{⊗k})`, and for
+   isogenies whose degree is invertible on `S`. For the latter, work where the degree is a
+   constant `N`: the kernel of `f` is finite locally free of rank `N` (A3.1) inside the
+   commutative `A` (A1.2), so it is killed by `N` (Deligne's theorem, Tau Ceti's
+   `TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`); hence `[N]_A = h ∘ f` for a
+   homomorphism `h : B → A` (A3.1, A3.3), and `f^* ∘ h^* = [N]_A^* = N` on `ω_A` (A1.9) makes
+   `f^*` a surjection between locally free sheaves of the same rank, hence an isomorphism. The
+   multiplication `[n]` acts on `λ_H^{⊗k}` by `n^{gk}`, for `k < 0` when `n` is invertible on `S`.
+4. *Coefficients.* For an action of a commutative ring `O` (A1.9), `ω_A` is an
+   `O ⊗_ℤ O_S`-module. For orthogonal idempotents `e₁, …, e_m` with sum one in
+   `H⁰(S, O ⊗_ℤ O_S)`, `ω_A = e₁ω_A ⊕ ⋯ ⊕ e_mω_A` with finite locally free summands, whose ranks
+   `r_i = rk(e_iω_A)` are locally constant functions on `S`, and in this order
+   `λ_H ≅ det(e₁ω_A) ⊗ ⋯ ⊗ det(e_mω_A)` by the direct-sum compatibility of the determinant
+   (AlgebraicVectorBundles §3.2); exchanging the adjacent summands `e_iω_A` and `e_jω_A`
+   multiplies the comparison by the locally constant sign `(−1)^{r_i r_j}`. The ranks of the
+   summands depend on the action, not only on `O`.
+5. *Siegel factor.* For the Siegel family (A5.8) the transition factor of `λ_H^{⊗k}` in the frame
+   of A6.38 is `det(CΩ + D)^k`, for every `k ∈ ℤ`.
+
+These are elementary consequences of A1.3, A1.9 and A6.38 with the linear algebra of invertible
+sheaves; the isogeny case uses in addition A1.2, A3.1, A3.3 and Deligne's theorem. The API is
+AbelianHodgeLine.pow, AbelianHodgeLine.mul, AbelianHodgeLine.sectionBaseChange,
+AbelianHodgeLine.pullback, AbelianHodgeLine.pullback_isIso_of_degree_invertible and
+AbelianHodgeLine.coefficientSplitting.
+
+*Needs:* A1.2, A1.3, A1.9, A3.1, A3.3, A5.8, A6.38; AlgebraicVectorBundles §3.2; Tau Ceti
+`InvertibleSheaf.tensorZPow`, `InvertibleSheaf.dual`, `InvertibleSheaf.tensorZPowAddIso`,
+`InvertibleSheaf.tensorZPowAddIso_zero_left`, `InvertibleSheaf.tensorZPowMapIso`,
+`InvertibleSheaf.pullbackTensorZPowIso`, `FiniteLocallyFreeSheaf.determinant`,
+`TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`.
+
+**Checks.**
+
+- For `g = 0`, `λ_H = O_S`, every power is `O_S`, and the graded algebra of (1) is
+  `H⁰(S, O_S)[t, t^{-1}]` with `t = 1` in degree one.
+- `[−1]` acts on `λ_H^{⊗k}` by `(−1)^{gk}`: on an elliptic curve every section `s` of odd weight
+  `k` satisfies `[−1]^*s = −s`.
+- The automorphism of `E × E` exchanging the factors acts on `ω_{E×E} = ω_E ⊕ ω_E` by the swap,
+  of determinant `−1`, hence on `λ_H^{⊗k}` by `(−1)^k`; under `λ_{E×E} ≅ ω_E ⊗ ω_E` it is minus
+  the exchange of tensor factors.
+- For `E = ℂ/ℤ[i]` and `ℤ[i] ⊗ ℂ ≅ ℂ × ℂ`, the action by multiplication puts `ω_E` in the summand
+  where `i` acts by `i`, the conjugate action `a ↦ [ā]` in the other summand.
+- In characteristic `p` with `g > 0`, `[p]^*` is zero on `λ_H^{⊗k}` for `k > 0` and undefined for
+  `k < 0`, although `[p]` is an isogeny: the invertibility of the degree cannot be dropped.
+- For `n` invertible on `S`, `[n]^*` is multiplication by the unit `n^{gk}` on every
+  `H⁰(S, λ_H^{⊗k})`, `k ∈ ℤ`.
+
 ### Examples
 
 For an elliptic curve `E/𝔽_q` with `#E(𝔽_q) = q + 1 − a`: `deg π = q`, `deg(1 − π) = #E(𝔽_q)`, `P_π = X² − aX + q`,
@@ -3514,6 +3762,7 @@ A0–A5; Tau Ceti `AbelianVariety`, `End`, `IsIsogeny`, `prod`, `ClosedSubgroupS
 `leftComp`, `rightComp`; JacobianChallenge Layers D, E and F; AlgebraicModuli Layers 1–3, 5 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; StableReduction Layer 2; AlgebraicVectorBundles L0C; Mathlib polynomial, matrix,
 semisimplicity and `p`-adic libraries.
+A6.39 uses AlgebraicVectorBundles §3.2.
 
 
 ## Worked examples
@@ -3622,6 +3871,9 @@ semisimplicity, coefficient Hom spaces and isogeny torsors, real isometries, loc
 categories, weak polarizations, torsor twists and their realizations, Weil restriction of abelian
 schemes and its Tate module, quadratic twists, curve-generated subvarieties, the
 Matsusaka–Morikawa endomorphism, the CM isotypic decomposition and the Hodge line bundle.
+Over a base: additive Hom groups, endomorphism rings and ring actions, with the kernels of ideals
+and the induced actions on invariant differentials and Lie algebras (A1.9); integral powers of the
+Hodge line with their section maps (A6.39).
 
 The abelian-specific prime-to-characteristic torsion (A3.2), integral Tate module (A4.1),
 algebraic characteristic polynomial and trace, and their Tate-module and finite-level comparisons
@@ -3846,12 +4098,17 @@ its additional carriers are used in the README statements.
 
 ### From Tau Ceti (pinned)
 
+The relative carrier `TauCeti.AlgebraicGeometry.AbelianScheme` is in
+`TauCeti.AlgebraicGeometry.AbelianScheme.Basic`: a group object of `Over S` whose structure
+morphism is proper and smooth with geometrically connected fibres, with no commutativity in its
+data. The headlines of `Suggested.lean` about abelian schemes over a base are stated on it.
+
 The field carrier, additive endomorphism ring, multiplication and products are in
 `TauCeti.AlgebraicGeometry.AbelianVariety.Basic`, `.End.Basic`, `.Isogeny`,
 `.MorphismGroup` and `.Product`; the pointed-morphism comparison is in `.Hom.Rigidity`
 and the tangent-dimension comparison in `.TangentSpace`. Relative kernels use
 `TauCeti.GroupScheme.kernelBaseChangeSchemeIso` and
-`TauCeti.GroupScheme.isPullback_kernel_scheme` from
+`TauCeti.GroupScheme.isPullback_kernel_left` from
 `TauCeti.AlgebraicGeometry.GroupScheme.Kernel`, on `Grp (Over S)` over any scheme `S`. The affine-base
 isogeny predicate is in `TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic`.
 Rigidified line bundles and their classes are in
@@ -3893,6 +4150,51 @@ kernel of a group-scheme homomorphism over `S` is a closed subgroup scheme whose
 commutes with base change. The Hodge library is consumed as stated: weight `n`
 Hodge structures on a lattice with complexification, their duals, and polarizations as integral
 forms satisfying the Hodge–Riemann relations.
+
+`CategoryTheory.CommGrp.instPreadditive` in `TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp`
+makes the commutative group objects of a braided cartesian monoidal category, such as `Over S`,
+a preadditive category, with the pointwise sum `CategoryTheory.CommGrp.add_hom_hom_hom`, integers
+acting as multiplication maps (`CategoryTheory.CommGrp.intCast_hom_hom_hom`), and additive induced
+functors (`CategoryTheory.Functor.additive_mapCommGrp`,
+`CategoryTheory.Functor.mapCommGrp_map_intCast`); commutativity is an `IsCommMonObj` instance. In
+the namespace `TauCeti.AlgebraicGeometry.AbelianScheme`, the base-change functor
+`AbelianScheme.baseChangeFunctor`, whose map on a homomorphism is its pullback
+(`AbelianScheme.toOverHom_baseChangeFunctor_map`), is in
+`TauCeti.AlgebraicGeometry.AbelianScheme.Basic`, the products and terminal object
+`AbelianScheme.prod` and `AbelianScheme.identityIsTerminal` in `.Product`, the field equivalence
+`AbelianScheme.fieldEquivalence` in `.AbelianVariety`, the ring map
+`AbelianScheme.endBaseChange` (for `A` with an `IsCommMonObj A.toOver` instance) in
+`.BaseChange`, the residue-fibre criterion over a reduced base
+(`AbelianScheme.eq_of_baseChange_eq_on_connectedComponents`: homomorphisms whose base changes to
+the residue field of one point in each connected component agree are equal) and injectivity of
+base change to a field-valued point of a preconnected reduced base
+(`AbelianScheme.injective_baseChange_map_of_field`) in `.Rigidity`, and injectivity of base
+change along a surjection when the regular functions of `A` come from the base
+(`AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`) in `.InfinitesimalRigidity`. The
+`n`-torsion `TauCeti.GroupScheme.torsion` of a commutative group object of `Over S`, the kernel
+of the integer `n` of its endomorphism ring, and its base-change isomorphism
+`TauCeti.GroupScheme.torsionBaseChangeIso` are in
+`TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic`. Over a field,
+`AbelianVariety.tangentSpaceMap` with `AbelianVariety.tangentSpaceMap_id` and
+`AbelianVariety.tangentSpaceMap_comp` is in
+`TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace`. A1.9 consumes these.
+
+For a line bundle `L` on a scheme, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow` is the
+integer tensor power, with negative powers taken of the internal-Hom dual `InvertibleSheaf.dual`
+(in `TauCeti.AlgebraicGeometry.LineBundle.Dual`), and `InvertibleSheaf.tensorZPowMapIso`,
+`InvertibleSheaf.tensorZPowAddIso` and `InvertibleSheaf.pullbackTensorZPowIso` are its transport
+along isomorphisms, the comparison `L^{⊗k} ⊗ L^{⊗l} ≅ L^{⊗(k+l)}` and the pullback comparison,
+all in `TauCeti.AlgebraicGeometry.LineBundle.Power`; of the unit, associativity and
+commutativity laws of the comparison only the left unit law
+`InvertibleSheaf.tensorZPowAddIso_zero_left` is stated there, and identity and composition
+laws of the pullback comparison are stated there for natural exponents only. The determinant
+functor `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinant`, in
+`TauCeti.AlgebraicGeometry.VectorBundle.Determinant.Basic`, takes a finite locally free sheaf of
+constant rank `r` to its `r`-th exterior power and a morphism of such sheaves to its `r`-th
+exterior power. Deligne's theorem `TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`, in
+`TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank`, says that a finite locally free subgroup
+scheme of constant rank `n` of a commutative group scheme over any base is killed by `n`. A6.39
+consumes these.
 
 ### From TauCetiRoadmap roadmaps
 
