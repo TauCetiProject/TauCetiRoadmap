@@ -115,6 +115,8 @@ semi-invariants of quiver representations (§10.12) and the matrix invariants of
 symplectic groups (§10.13). The order of construction is Layers 4–6, then §§7.1–7.4, §7.5,
 §§7.6–7.9, Layer 8, §§9.1–9.9, §§10.1–10.6, §10.9 items 1–2, §§10.7–10.13; of Layer 9, only §10.13
 uses §9.3.
+Layer 7 ends with the Littlewood–Richardson rule in `Λ_R` (§7.10, after §7.5) and the
+reverse-complement law for evacuation (§7.11, after §7.2).
 
 ## Conventions
 
@@ -836,6 +838,82 @@ parameter and not a generator (Macdonald I.2, (2.12)). *Needs:* §7.5; Tau Ceti
 - `r = 2`, `d = 1`: `p_((2)) = p_((1,1)) = x²`, dependent; the Schur basis `{s_((2))}` has one
   element.
 - `r = 2`, `d = 2`: `p_((2)) = x² + y²` and `p_((1,1)) = (x + y)²` are independent.
+
+### 7.10 The Littlewood–Richardson rule in `Λ_R`
+
+For every commutative ring `R`, every `μ ⊢ n` and every `ν ⊢ m`, prove `stableLittlewoodRichardson`:
+in the ring `Λ_R` of §7.5, `s_μ s_ν = ∑_(κ ⊢ n+m) c^κ_(μ,ν) s_κ`, where `s_λ` is the stable Schur
+function of §7.5 (the Schur basis vector of the degree-`|λ|` part) and
+`c^κ_(μ,ν) = lrCoefficient μ ν κ` of §7.2 acts by `ℕ`-scalar multiplication; equivalently, the
+degree-`(n+m)` multiplication map of §7.5 sends `(s_μ, s_ν)` to this sum. Both sides lie in degree
+`n + m`. The specialisation to `d = n + m` variables is an `R`-algebra map sending each stable `s_λ` to
+`TauCeti.schurPoly (Fin d) R λ`, so it sends the two sides to the two sides of `littlewoodRichardson`
+(§7.2, read over `R` as a commutative semiring), which agree; projection in degree `n + m` to
+`d ≥ n + m` variables is injective (§7.5), so the two sides are equal. *Needs:* §7.2, §7.5; Tau Ceti
+`TauCeti.SymmetricFunction`, `TauCeti.SymmetricFunction.specialization`, `TauCeti.stableSchur`,
+`TauCeti.stableSymmetricProj_injective`,
+`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`.
+
+- `stableLittlewoodRichardson`: `s_μ s_ν = ∑_(κ ⊢ n+m) c^κ_(μ,ν) s_κ` in `Λ_R`.
+- In the stable Schur basis of `Λ_R`, the coordinate of `s_μ s_ν` at `s_κ` is the image of
+  `c^κ_(μ,ν)` in `R` for `κ ⊢ n + m`, and `0` for `κ` of any other size.
+
+**Checks.**
+
+- `s_((1)) s_((1)) = s_((2)) + s_((1,1))` in `Λ_R`, with
+  `c^((2))_((1),(1)) = c^((1,1))_((1),(1)) = 1`. In one variable `s_((1,1))` specialises to `0` and
+  the identity reads `x · x = x²`, which does not determine the coefficient of `s_((1,1))`: the
+  injectivity used needs `d ≥ n + m = 2`.
+- `μ = ∅`: `s_∅ = 1` and `c^κ_(∅,ν)` is `1` for `κ = ν` and `0` otherwise (the only ballot filling
+  of a straight shape puts `k` in row `k`), so the rule reads `s_ν = s_ν`.
+- `c^((3,2,1))_((2,1),(2,1)) = 2` (§7.2): the coefficient of `s_((3,2,1))` in `s_((2,1))²` is `2` in
+  `Λ_ℤ` and `0` in `Λ_(𝔽₂)`, while in two variables `s_((3,2,1))` specialises to `0`.
+
+### 7.11 Evacuation and the reverse complement of a permutation
+
+For `σ ∈ Equiv.Perm (Fin n)`, with one-line word `σ(0) σ(1) ⋯ σ(n−1)`, put `w₀(i) = n − 1 − i`; then
+`reverse σ = σ w₀`, the complement of `σ` is `w₀ σ`, and the reverse complement `σ^♯ = w₀ σ w₀` has
+as one-line word that of `σ` read backwards with each letter `j` replaced by `n − 1 − j`. Write
+`RSK(σ) = (P(σ), Q(σ))`, `evac` for the evacuation of §7.2 on standard tableaux of straight shape
+and `Tᵗ` for the transpose of §7.1. Prove the following.
+
+1. `evac_transpose`: `evac(Tᵗ) = evac(T)ᵗ` for every standard tableau `T` of straight shape. The
+   entries of a standard tableau are distinct, so in each step of an inward slide the neighbour that
+   moves is the strictly smaller one, or the only one; transposition exchanges the right and lower
+   neighbours and keeps their entries, so every slide of `Tᵗ` is the transpose of the corresponding
+   slide of `T`, the vacated cells are transposed, and induction on the number of entries gives the
+   claim.
+2. `rsk_reverseComplement`: `RSK(σ^♯) = (evac P(σ), evac Q(σ))`. Since
+   `(w₀ σ)⁻¹ = σ⁻¹ w₀ = reverse(σ⁻¹)`, the two permutation identities of §7.2 give
+   `RSK(reverse(σ⁻¹)) = (Q(σ)ᵗ, evac(P(σ))ᵗ)`, hence `RSK(w₀ σ) = (evac(P(σ))ᵗ, Q(σ)ᵗ)`; as
+   `σ^♯ = reverse(w₀ σ)`, the reversal identity of §7.2 gives
+   `RSK(σ^♯) = (evac(P(σ))ᵗᵗ, evac(Q(σ)ᵗ)ᵗ)`, which is `(evac P(σ), evac Q(σ))` by item 1.
+3. `evac_eq_semistandardEvac`: for every standard tableau `T` with `n` cells, read as a semistandard
+   tableau on `Fin n` with content `(1ⁿ)`, the semistandard evacuation `evac_n` of §7.2 is `evac T`.
+   Choose `σ` with `P(σ) = T`, by the permutation bijection of §7.2. The insertion tableau of `σ` is
+   that of its one-line word, a word on `Fin n` with distinct letters, both being built by
+   iterating `TauCeti.rowInsert` on `σ(0), …, σ(n−1)`; the reverse complement of that word on
+   `Fin n` is the one-line word of `σ^♯`. So `evac_n(T) = P(σ^♯) = evac T`, by
+   `P(reverseComplement w) = evac_d(P(w))` of §7.2 and item 2.
+
+*Needs:* §§7.1–7.2; Tau Ceti `TauCeti.rowInsert`.
+
+- RSK carries the reverse complement of a permutation to the evacuation of both of its tableaux.
+- On standard tableaux with `n` cells the evacuation of §7.2 is the semistandard evacuation `evac_n`.
+
+**Checks.**
+
+- `σ = 1 0 2`: `P(σ) = Q(σ) = 0 2 / 1` and `σ^♯ = 0 2 1`, with `P = Q = 0 1 / 2`. Evacuating
+  `0 2 / 1` vacates `(1,0)`, `(0,1)`, `(0,0)` in turn, labelled `2, 1, 0`, which gives `0 1 / 2`.
+- `σ = 1 0 2 3`: `P(σ) = Q(σ) = 0 2 3 / 1` and `σ^♯ = 0 1 3 2`, with `P = Q = 0 1 2 / 3`, which is
+  `evac(0 2 3 / 1)`. For item 1, `evac((0 2 3 / 1)ᵗ) = evac(0 1 / 2 / 3) = 0 3 / 1 / 2`, the
+  transpose of `0 1 2 / 3`.
+- The identity permutation is its own reverse complement and its tableaux are one row, which
+  evacuation fixes; its plain reversal `n−1 ⋯ 1 0` has one-column tableaux, so it is the complement
+  that restores the shape.
+- `evac_3(0 2 / 1)`: rotating inside the `2 × 2` bounding rectangle and complementing by
+  `i ↦ 2 − i` gives the skew rows `· 1` and `0 2`, which rectify to `0 1 / 2 = evac(0 2 / 1)`.
+- `n = 0`: the empty permutation has empty tableaux, fixed by evacuation.
 
 ### Examples
 
@@ -2093,6 +2171,7 @@ LanglandsParameterStacks §4.1; QuiverRepresentations Layer 1; Tau Ceti
 - LieHighestWeight Layer 9 consumes Layer 7's Schur polynomials and interlacing identities.
 - TensorProductCombinatorics consumes the skew tableaux, jeu de taquin, Littlewood–Richardson
   tableaux and rule, evacuation and the stable ring of §§7.1–7.2, 7.5.
+  Its §6.5 uses the rule in `Λ_R` of §7.10, and its §8.2 the evacuation law of §7.11.
 - TypeAHeckeAlgebras, KacMoody and CountingBundlesAndHallAlgebrasOfCurves consume Layer 7's stable
   ring and Hall form.
 - §10.10 provides what NonabelianLevelStructures §5.1's `gap:integral-rank-two-invariants` asks for
@@ -2138,7 +2217,7 @@ finite Frobenius formulas and character-side Murnaghan–Nakayama rule, the Hall
 symmetric polynomials and the isometry property of the native Frobenius characteristic, the stable ring `Λ_R` with its Hall form,
 `ω`, free generators, Hopf structure and rational power-sum presentation, the stable Frobenius
 characteristic with its induction product, and the matrix specialization of Newton's identities
-(Layer 7, §§7.1–7.9); the simultaneous equivariant decomposition of `(ℂᵈ)^(⊗n)` and its balanced
+(Layer 7, §§7.1–7.11); the simultaneous equivariant decomposition of `(ℂᵈ)^(⊗n)` and its balanced
 tensor presentation and transpose comparisons (Layer 8, §§8.1–8.3); the Brauer algebra `B_k(δ)`
 with its loop rule, the
 orthogonal and symplectic Brauer actions, the first fundamental theorem on tensors and the reverse

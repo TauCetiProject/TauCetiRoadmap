@@ -904,6 +904,27 @@ The contraction/Mautner propagation theorem used by SRU.4.5 is also a target: fo
 
 *Needs:* finite-dimensional representation and compact-operator APIs; SmoothRepresentationsOfLocalGroups SR.1.5; ReductiveGroups Layer 7; ReductiveGroupsPartII RG2.3–RG2.4; CIK71 §4.
 
+### 4.10 The Steinberg representation on a maximal unipotent subgroup (*steinberg-unipotent-restriction*)
+
+Let G = 𝐆(F) with 𝐆 a split connected reductive group over a nonarchimedean local field F of characteristic zero, B = TU a Borel subgroup of 𝐆 defined over F with unipotent radical U, and St_G the Steinberg representation of SmoothRepresentationsOfLocalGroups §SR.3.4 (*steinberg*). Its abstract quotient construction is Tau Ceti `TauCeti.TitsSystem.generalizedSteinberg` at J = ∅ for the standard Tits system; inversion identifies its G/B convention with the B∖G convention of §SR.3.4. Write U also for the locally profinite group U(F), and C_c^∞(U) for the locally constant compactly supported complex functions on it, with U acting by left translation, (λ(u)f)(x) = f(u⁻¹x). For a closed subgroup N of U, a smooth character χ : N → ℂ^× and a smooth representation (π, V) of U, the twisted coinvariants are `V_(N,χ)` = V/span{π(n)v − χ(n)v : n ∈ N, v ∈ V}. A linear functional on V factors through `V_(N,χ)` exactly when it lies in Hom_N(V, χ), so `V_(N,χ)` ≠ 0 exactly when Hom_N(V, χ) ≠ 0.
+
+(i) The restriction of St_G to U is isomorphic, as a smooth representation of U, to (λ, C_c^∞(U)) (GS23, proof of Lemma 10.3, p. 28). This assertion rests on that source and is not derived here.
+
+(ii) For every closed subgroup N of U and every smooth character χ of N, `(St_G)_(N,χ)` ≠ 0.
+
+G = 𝐆(F) with 𝐆 split connected reductive over a nonarchimedean local field F of characteristic zero; B = TU a Borel subgroup defined over F; N a closed subgroup of U(F); χ smooth.
+
+One proof route for (ii) is as follows. By (i) it suffices to give a nonzero Λ ∈ Hom_N(C_c^∞(U), χ). As a closed subgroup of U, N is locally compact and Hausdorff; fix a left Haar measure dn on N and put Λ(f) = ∫_N χ(n) f(n) dn, which is finite because the restriction of f to N is locally constant with compact support. Left invariance gives Λ(λ(n₀)f) = ∫_N χ(n) f(n₀⁻¹n) dn = χ(n₀)Λ(f). The kernel of χ is open in N and the compact open subgroups of U form a basis at 1 (SR.0.1 van-dantzig), so some compact open subgroup U₀ of U has χ trivial on N ∩ U₀. For f the indicator function of U₀, Λ(f) = vol(N ∩ U₀) > 0, since N ∩ U₀ is a nonempty compact open subset of N.
+
+*Needs:* SmoothRepresentationsOfLocalGroups §SR.3.4; SmoothRepresentationsOfLocalGroups §SR.0.1; ReductiveGroups Layer 7; Tau Ceti `TauCeti.TitsSystem.generalizedSteinberg`; Mathlib `MeasureTheory.Measure.haar`.
+
+**Checks.**
+
+- For 𝐆 = T a split torus, U = 1 and St_T is the trivial character (SR.3.4); C_c^∞(U) = ℂ, and for N = 1 with Haar mass 1, Λ is evaluation at 1, with Λ(1_U) = 1.
+- For N = U and χ = 1, (ii) says that the Jacquet module of St_G along B is nonzero, as `r_B(St_G)` ≅ `δ_B^(1/2)` of SR.3.4 requires. For N = U and χ a generic character, it says that St_G is generic for every generic character of U, which SRU.4.3 shows for the character compatible with K.
+- (i) fails for the trivial representation when 𝐆 has positive semisimple rank: its restriction to U is the trivial character, whose twisted coinvariants for a generic character ψ of U are ℂ/(1 − ψ(n))ℂ = 0 for any n with ψ(n) ≠ 1, while the functional Λ above shows that C_c^∞(U) has nonzero ψ-coinvariants.
+- The choice of U₀ with χ trivial on N ∩ U₀ is needed: for GL₂(ℚ_p), U ≅ ℚ_p, N = U and χ = ψ trivial on ℤ_p and nontrivial on p⁻¹ℤ_p, the indicator function of p⁻¹ℤ_p has Λ = 0, the integral of a nontrivial character over a compact group, whereas that of ℤ_p has Λ = vol(ℤ_p) > 0.
+
 ### Examples
 
 For GL₂(𝔽₃), the permutation representation on ℙ¹ has dimension 4 = 1+3, and the finite Steinberg constituent has dimension 3. For SL₃(𝔽₂), its degree is 2³ = 8. On S₃, identified with GL₂(𝔽₂), the degree-two type has projector eigenvalue 1, whereas the character average without its degree has eigenvalue ½. Rank-one p-adic St is a complementary-series limit; rank-two split St is isolated.
@@ -1582,7 +1603,7 @@ The statement carriers and the proposed proof inputs are the individual Needs li
 
 ## Downstream consumers
 
-GlobalShtukasAndFunctionFieldLanglandsPartII uses the local generic temperedness tests, geometric weight patterns and complementary-series constraints in its Ramanujan–Arthur argument; it must retain the real or central-compact hypothesis when it uses the finite lists. MetaplecticAutomorphicFormsPartII uses relative isolation and the isolated-summand theorem for local-global comparisons. LocalLanglandsCorrespondenceForG2 uses the characteristic-zero isolation and weak-containment inputs. These are consumers, not prerequisites. The analytic results also apply directly to finite covers such as Mp₂ₙ(F) and to finite products with compact factors.
+GlobalShtukasAndFunctionFieldLanglandsPartII uses the local generic temperedness tests, geometric weight patterns and complementary-series constraints in its Ramanujan–Arthur argument; it must retain the real or central-compact hypothesis when it uses the finite lists. MetaplecticAutomorphicFormsPartII uses relative isolation and the isolated-summand theorem for local-global comparisons. LocalLanglandsCorrespondenceForG2 uses the characteristic-zero isolation and weak-containment inputs. These are consumers, not prerequisites. The analytic results also apply directly to finite covers such as Mp₂ₙ(F) and to finite products with compact factors. ExceptionalThetaCorrespondencesForG2 §9.5 uses SRU.4.10 for the nonvanishing of twisted coinvariants of the Steinberg representation.
 
 Types and Moy–Prasad extensions, parahoric centers, density and trace Paley–Wiener, mod-p Bernstein centers, GLₙ newforms and Newton cocenters are separate continuations of the base smooth-representation roadmap. They enter none of the Needs lines here.
 
