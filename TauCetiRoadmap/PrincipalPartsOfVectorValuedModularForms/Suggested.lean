@@ -12,6 +12,9 @@ implementation layers and analytic proof obligations. All five named headline
 theorems are stated below; none is omitted because it cannot yet be stated.
 The specialized realization, Levelt and pullback targets of README §§1.2a–1.2d
 remain analytic implementation obligations rather than separate headlines here.
+README Layer 4 gives auxiliary bounded-space parameterization and finite equality,
+with independent congruence and normal finite-index kernel specializations.
+These auxiliary targets are specified in the README, not as Lean statements here.
 The production namespace and module names in the README are proposed locations;
 this acceptance file uses the `TauCetiRoadmap` namespace.
 

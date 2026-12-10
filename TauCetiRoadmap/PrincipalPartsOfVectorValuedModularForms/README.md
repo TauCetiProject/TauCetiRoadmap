@@ -8,6 +8,9 @@ exponent, and the resulting free rank-d `ℂ[J]` basis and actual-column
 reconstruction. Identify the cokernel with the algebraic dual of
 `M^(-λ)_(2−k)(ρ*)`: realizability is exactly vanishing of its finite bilinear
 constant-term pairings, and all realizations differ by `M^(λ+I)_k(ρ)`.
+Layer 4 gives auxiliary bounded-space parameterization and finite equality,
+including independent congruence or normal finite-index kernel specializations
+with native Sturm keys; it does not assume the general index formula.
 
 ## Conventions
 
@@ -787,6 +790,7 @@ enumeration; integrality alone leaves infinitely many integer vectors.
 | --- | --- | --- |
 | Actual carrier, exact coefficient linearity and analytic separation | PrincipalPartsOfVectorValuedModularForms §1.1 / acceptance dictionary; VectorValuedModularFunctions §2.1 with QSeriesPartitionsAndMockModularForms §§8.1,8.4a | Actual-function and coefficient providers |
 | Finite kernel for arbitrary λ; some chosen bijective Λ | PrincipalPartsOfVectorValuedModularForms §2.1, Gannon Theorem 3.2(a),(b) | Gannon gives a sketch referring to an in-preparation source |
+| Specialized finite kernel | This roadmap §4.4 when Γ(n)⊆kerρ; §4.6 when a normal finite-index H≤kerρ is supplied | Existing native scalar Sturm key plus exact actual scalar/gauge/pole adapters; independent of the general index and chosen-bijectivity theorems |
 | Q_N support adapter, bounded preimage/image/kernel sequence, actual lifts and parameter basis | This layer; native submodules/Finsupp/finite-dimensional linear algebra | Consumes finite kernel, not the explicit index formula or polynomial freeness |
 | Finite positive-coefficient augmentation | This layer; analytic separation plus finite-dimensional kernel duality; Gannon 3.5 proof's coefficient-pivot argument gives source context | No explicit cutoff or numeric rank supplied |
 | Actual chosen-bijective reconstruction | PrincipalPartsOfVectorValuedModularForms §§2.2–2.4, Gannon Theorem 3.3(a) and Proposition 3.1 | Normalized actual columns and the separate index/trace criterion retain their hypotheses |
@@ -794,7 +798,8 @@ enumeration; integrality alone leaves infinitely many integer vectors.
 | Uniform bounds and any integer lattice/finite box | Independently specified Allowed-input class and its exact transport | Not obtained from fixed ρ, finite rank or finite translation order |
 
 DAG: actual carrier/coefficients + independent bounds → Q_N and W_N;
-finite kernel + finite Q_N → bounded parameterization; analytic coefficient
+finite kernel (general §2.1, or the independently qualified specializations
+of §§4.4/4.6) + finite Q_N → bounded parameterization; analytic coefficient
 separation + finite kernel → augmentation. A chosen-bijective reconstruction is
 an alternative after its own existence theorem, not a prerequisite of bounded
 finite-dimensionality. Scalar-Sturm and exact-ODE comparison remain separate
@@ -929,15 +934,15 @@ the native scalar comparison conventions. Mathlib
 `CongruenceSubgroup.strictWidthInfty_Gamma` in
 `Mathlib/NumberTheory/ModularForms/Cusps.lean` supplies width n;
 `ModularForm.discriminant_ne_zero`, `CuspForm.discriminant` and
-`ModularForm.discriminant_qExpansion_coeff_one` in Discriminant.lean supply
+`ModularForm.discriminant_qExpansion_coeff_one` in `Mathlib/NumberTheory/ModularForms/Discriminant.lean` supply
 pointwise nonvanishing and the width-one leading term. TauCeti's
 `Subgroup.card_quotient_mapGL_eq_index` in
 `TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Basic.lean` transports
 the SL₂ index to the native real-image subgroup. `TauCeti.exists_modularForm_coe_eq_iff`
-in WeakForm.lean converts actual weak membership and every-cusp boundedness;
-`ModularForm.discriminant_slash` in MulDiscriminant.lean and
+in `TauCeti/NumberTheory/ModularForms/WeakForm.lean` converts actual weak membership and every-cusp boundedness;
+`ModularForm.discriminant_slash` in `TauCeti/NumberTheory/ModularForms/MulDiscriminant.lean` and
 `TauCeti.UpperHalfPlane.laurentQExpansion_pnat_mul`, `laurentQExpansion_mul`
-and `laurentQExpansion_pow` in QExpansion/Laurent.lean supply the exact
+and `laurentQExpansion_pow` in `TauCeti/NumberTheory/ModularForms/QExpansion/Laurent.lean` supply the exact
 same-period discriminant transport. The scalar key and its injectivity are
 in `TauCeti/NumberTheory/ModularForms/SturmBound.lean`.
 
@@ -945,8 +950,8 @@ DAG: exact actual carrier/gauge + independent kernel and uniform pole bounds
 → fixed-m clearing and every-cusp scalar membership → existing native Sturm
 key → bounded dimension and proper-image parameters → specialized finite
 principal kernel and §4.1's image/kernel coordinates. The local coefficient,
-scalar-bundling and linear-map compositions must be proved; the unproved
-`compare_via_scalar_sturm` acceptance headline is not a supplier. Proposed
+scalar-bundling and linear-map compositions must be proved.
+VectorValuedModularFunctions' headline `compare_via_scalar_sturm` is not a supplier. Proposed
 BoundedCongruence.lean adds this specialization and consumes the existing
 scalar theorems; it does not recreate Sturm or the automorphic carrier.
 
@@ -1013,7 +1018,8 @@ equivalence are assembly obligations, not existing acceptance proofs.
 The DAG is actual scalar membership plus normality → finite Sturm covariance
 → full law and supported cutoffs → actual Δ^(−m) realization; a complete
 actual scalar basis then gives the finite linear presentation. This branch
-does not consume general IndexBasic or a fitted MLDE to prove existence.
+does not consume the general finite-kernel theorem of §2.1 or a fitted
+modular linear differential equation to prove existence.
 
 ### 4.6 Internal finite-index kernels and the actual bounded space
 
@@ -1023,7 +1029,7 @@ need not be a principal congruence subgroup. Independently give a finite-index
 normal H≤SL₂(ℤ) with H≤kerρ. In particular, finite image of the actual ρ
 supplies finite index of H=kerρ via SL₂(ℤ)/kerρ≃imρ. Finite order of ρ(T) alone
 supplies neither finite image nor a congruence kernel. No general representation
-or chosen exponent in Layers1–3 is silently restricted to this branch.
+or chosen exponent in Layers 1–3 is silently restricted to this branch.
 
 Use the positive integer strict cusp width w of the real image of H; identify
 it with the least positive w with T^w∈H. This is a strict period, even when
@@ -1055,7 +1061,7 @@ complete-basis column anti-action of §4.5 remain required. No extra factor w
 multiplies B, and no automatic odd-weight exclusion is made when −I∉H.
 
 This also supplies the specialized finite ker P_λ by zero gauge pole bounds,
-and can feed §4.1's actual image/kernel coordinates without IndexBasic. It does
+and can feed §4.1's actual image/kernel coordinates without the general finite-kernel theorem of §2.1. It does
 not prove an arbitrary principal datum realizable, a general index/cokernel or
 obstruction formula, or a finite integer catalogue. Pole bounds, arithmetic
 lattices, exact basis computations and additional predicates stay independent.
@@ -1063,7 +1069,7 @@ The Γ(n) formulas of §4.4 remain a computable special case; no congruence kern
 is deduced from finite image. Normalizer, width, gauge and linear-map compositions
 are source-qualified implementation obligations.
 
-*Needs:* §§1.1,4.1,4.5; `ModularForm.sturm_bound_finiteIndex_SL2Z`,
+*Needs:* §§1.1, 4.1, 4.5; `ModularForm.sturm_bound_finiteIndex_SL2Z`,
 `sturmCoeffsₗ_injective` and `TauCeti.finiteDimensional_modularForm_finiteIndex`
 in TauCeti/NumberTheory/ModularForms/SturmBound.lean; actual scalar conversion
 `TauCeti.exists_modularForm_coe_eq_iff` in TauCeti/NumberTheory/ModularForms/WeakForm.lean;
@@ -1149,7 +1155,7 @@ bundle results or a general xi-surjectivity theorem.
 operators; none is reconstructed here. [VectorValuedModularFunctions §3.2](../VectorValuedModularFunctions/README.md)
 owns all-cusp polar-plus-zero uniqueness for unitary weight-zero forms using
 a local maximum argument; that statement is not duplicated or used here.
-Its congruence-kernel coefficient comparison remains independent. Section4.6
+Its congruence-kernel coefficient comparison remains independent. Section 4.6
 here uses an internal finite-index kernel for functions and representations
 whose domain is still the full modular group. Actual automorphy on general
 finite-index subgroup domains, other genus-zero groups, nondiagonal T and general
