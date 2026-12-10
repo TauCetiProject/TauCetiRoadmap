@@ -607,13 +607,20 @@ The hypotheses are as follows. Those of the Auslander clause of §0.5. A good fi
 
 **Theorem.** Let `k` be a field and `𝔤` a finite-dimensional Lie algebra over `k`. Then `U=U_k(𝔤)` is Auslander regular: `U` is left and right noetherian, has finite left and right global dimension, and for every finitely generated left `U`-module `M`, every `i≥0`, every right `U`-submodule `N⊆Ext^i_U(M,U)` and every `j<i`, `Ext^j_(U^op)(N,U)=0`; the same holds with left and right exchanged. This is the target envelopingAlgebra_auslanderRegular.
 
-The PBW filtration of `U` is increasing and exhaustive, with `F_0U=k`, and its associated graded ring is the symmetric algebra `Sym_k(𝔤)`, a commutative polynomial ring in `dim_k 𝔤` variables; this identification and the noetherianity of `U` on both sides are Tau Ceti results. The transfer of §0.5 does not apply to the PBW filtration, since the filtrations there are descending, complete and nonnegative.
+The PBW filtration of `U` is increasing and exhaustive, with `F_0U=k`, and its associated graded ring is the symmetric algebra `Sym_k(𝔤)`, a commutative polynomial ring in `dim_k 𝔤` variables; this identification and the noetherianity of `U` on both sides are Tau Ceti results. The transfer of §0.5 does not apply to the PBW filtration, since the filtrations there are descending, complete and nonnegative; the transfer of Venjakob 2002, Theorem 3.21 (after Björk), for increasing filtrations indexed by `ℤ`, does.
 
-Source: BHHMS23, proof of Theorem 5.3.4, p. 54, where the statement is used for the graded pro-`p` Iwahori algebra. The finite global dimension and the Auslander condition rest on that source and are not derived here.
+Source: Venjakob 2002, Remark 3.4, p. 10, and §3.3, Definition 3.19 and Theorem 3.21(i), p. 16. BHHMS23, proof of Theorem 5.3.4, p. 54, uses the statement for the graded pro-`p` Iwahori algebra.
 
 The hypotheses are as follows. `k` is any field, of any characteristic; `𝔤` is finite-dimensional, with no nilpotence, solvability or semisimplicity assumption.
 
-*Needs:* Tau Ceti `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`, `TauCeti.UniversalEnvelopingAlgebra.isNoetherianRing_universalEnvelopingAlgebra`, `TauCeti.UniversalEnvelopingAlgebra.instIsNoetherianRingMulOpposite`; Mathlib `UniversalEnvelopingAlgebra`.
+*Proof.*
+
+1. Put `Σ_i=F_iU` for `i≥0` and `Σ_i=0` for `i<0`. Then `Σ_iΣ_j⊆Σ_(i+j)`, `⋃_iΣ_i=U` and `⋂_iΣ_i=0`, so `Σ` is a filtration in the sense of Venjakob's §3.3, and its associated graded ring is `Sym_k(𝔤)`.
+2. Since `Σ_(−1)=0`, the topology defined by `Σ` is discrete, so every additive subgroup of `U` is closed and `Σ` satisfies the closure condition of Definition 3.19.
+3. `Sym_k(𝔤)` is commutative, regular and of Krull dimension `dim_k 𝔤`, hence Auslander regular (Remark 3.4). Theorem 3.21(i) then makes `U` Auslander regular: noetherian, of finite global dimension, and satisfying the Auslander condition for finitely generated left modules.
+4. Sending `x∈𝔤` to `−x` gives a ring isomorphism `U≅U^op`, which carries the left statements to the right ones: finite right global dimension and the Auslander condition for finitely generated right modules.
+
+*Needs:* Tau Ceti `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv`, `TauCeti.UniversalEnvelopingAlgebra.isNoetherianRing_universalEnvelopingAlgebra`, `TauCeti.UniversalEnvelopingAlgebra.instIsNoetherianRingMulOpposite`, `UniversalEnvelopingAlgebra.antipodeEquiv`; Mathlib `UniversalEnvelopingAlgebra`.
 
 **Checks.**
 
@@ -647,19 +654,30 @@ The hypotheses are as follows. Every nontrivial element of `H` has infinite orde
 
 **Definition.** Let `G` be compact `p`-adic analytic of dimension `d`, `O` the ring of integers of a finite extension `L` of `ℚ_p`, and `A_G=L⊗_O O[[G]]`, Auslander regular of left and right global dimension `d` (§0.12). For a finitely generated left `A_G`-module `M`, let `j_(A_G)(M)` be the least `i` with `Ext^i_(A_G)(M,A_G)≠0`, with value `∞` on the zero module as in §F.1, and define the rational canonical dimension `δ_(A_G)(M)=d−j_(A_G)(M)` for `M≠0` and `δ_(A_G)(0)=−∞`. It is normalized by the rational global dimension `d` of §0.12, not by the integral `d+1` of §0.11. For `M≠0`, `0≤δ_(A_G)(M)≤d`, since `Ext^n_(A_G)(M,A_G)≠0` for `n` the projective dimension of `M`: otherwise the last map of a resolution of `M` of length `n` by finitely generated projectives splits.
 
-**Theorem.** Let `p` be odd, `m≥1`, `G=∏_(i=1)^m ker(SL₂(ℤ_p)→SL₂(𝔽_p))`, compact `p`-adic analytic of dimension `3m` (§0.13a, item 1: its Lie algebra is `sl₂(ℚ_p)^m`), and `A=ℚ_p⊗_(ℤ_p)ℤ_p[[G]]`. A nonzero finitely generated left `A`-module `M` has `δ_A(M)=0` if and only if `dim_(ℚ_p)M<∞`. This is the target rationalCanonicalDimension_eq_zero_iff.
+**Theorem.** Let `G` be compact `p`-adic analytic of dimension `d` whose Lie algebra `L(G)` (§0.13a, item 1) is split semisimple over `ℚ_p`, and let `p` be very good for its root system: `p≠2` if a simple factor has type `B`, `C` or `D`, `p∉{2,3}` if one has type `E₆`, `E₇`, `F₄` or `G₂`, `p∉{2,3,5}` if one has type `E₈`, and `p∤n+1` if one has type `A_n`. With `O`, `L` and `A_G` as in the Definition, a nonzero finitely generated left `A_G`-module `M` has `δ_(A_G)(M)=0` if and only if `dim_L M<∞`. This is the target rationalCanonicalDimension_eq_zero_iff. Its named case: `p` odd, `m≥1`, `G=∏_(i=1)^m ker(SL₂(ℤ_p)→SL₂(𝔽_p))`, compact `p`-adic analytic of dimension `3m` with Lie algebra `sl₂(ℚ_p)^m`, and `A=ℚ_p⊗_(ℤ_p)ℤ_p[[G]]`: a nonzero finitely generated left `A`-module `M` has `δ_A(M)=0` if and only if `dim_(ℚ_p)M<∞`.
 
-Source: Ardakov–Wadsley, §2.5, Definition, p. 9, for grade and canonical dimension, and Lemma 10.13, p. 77, for the criterion. The criterion rests on that source and is not derived here.
+Source: Ardakov–Wadsley, §2.5, Definition, p. 9, for grade and canonical dimension; §2.6, Lemma, p. 10, for the change of coefficient field; §10.12, p. 77, for the congruence kernels, and Lemma 10.13, p. 77, for the criterion on them; proof of Theorem A, p. 78, for the passage to `G`. The existence of the subgroup in step 2 and the criterion of step 4 rest on that source and are not derived here.
 
-The hypotheses are as follows. The criterion is stated for the group above. `M` is finitely generated and nonzero; the zero module is finite-dimensional with `δ=−∞`.
+The hypotheses are as follows. `L(G)` is split semisimple over `ℚ_p` and `p` is very good for its root system; `p`-torsion in `G` is allowed. `M` is finitely generated and nonzero; the zero module is finite-dimensional with `δ=−∞`.
 
-*Needs:* §0.12; §F.1; §0.13a.
+*Proof.*
+
+1. Reduction to `L=ℚ_p`. By the finite free coefficient comparison of §0.3, `A_G=L⊗_(ℚ_p)A′_G` with `A′_G=ℚ_p⊗_(ℤ_p)ℤ_p[[G]]`. Both rings are Auslander regular of global dimension `d` (§0.12), so their self-injective dimensions are `d`, and Ardakov–Wadsley's §2.6 Lemma gives `δ_(A_G)(M)=δ_(A′_G)(M)` for `M` restricted to `A′_G`. Since `[L:ℚ_p]<∞`, `dim_L M<∞` exactly when `dim_(ℚ_p)M<∞`.
+2. Choice of a subgroup. There is a split semisimple group scheme `𝐆` over `ℤ_p` with Lie algebra `𝔤` such that `L(G)=ℚ_p⊗𝔤`, and an open uniform subgroup `H⊆G` with `p^(n+1)𝔤=L_H` for some `n≥0`, where `L_H` is the `ℤ_p`-Lie algebra of the uniform group `H`; this is §10.12 with `R=ℤ_p` (proof of Theorem A).
+3. Restriction to `H`. By §0.3, `A′_G` is free of rank `[G:H]` over `A′_H` on coset representatives, so `M` is finitely generated over `A′_H`, and the Frobenius-extension `Ext` comparison of §F.1, with `p` inverted, gives `Ext^i_(A′_G)(M,A′_G)≅Ext^i_(A′_H)(M,A′_H)` for every `i`. Hence `j_(A′_G)(M)=j_(A′_H)(M)`, and since `dim H=d`, `δ_(A′_G)(M)=δ_(A′_H)(M)`.
+4. Lemma 10.13 for `H`: `δ_(A′_H)(M)=0` if and only if `M` is finite-dimensional over `ℚ_p`.
+5. The named case. Take `𝐆=SL₂^m` over `ℤ_p`. Then `L_G=p·sl₂(ℤ_p)^m`, which is §10.12 with `n=0`, `G` is uniform because `p` is odd, and `p∤2` is very good for type `A₁^m`; so `H=G` in step 2 and `L=ℚ_p` in step 1.
+
+*Needs:* §0.3; §0.12; §F.1; §0.13a.
 
 **Checks.**
+
+In the first three Checks `G` and `A` are those of the named case.
 
 - For `M=A`, `Hom_A(A,A)=A≠0`, so `j_A(A)=0` and `δ_A(A)=3m>0`; `A` is infinite-dimensional over `ℚ_p`.
 - `G` is torsion-free because `p` is odd, so `ℤ_p[[G]]` and its localization `A` have no zero divisors (§0.18). For `f∈A` nonzero and not a unit, right multiplication by `f` gives `0→A→A→A/Af→0`; then `Hom_A(A/Af,A)=0` and `Ext¹_A(A/Af,A)=A/fA≠0`, so `j_A(A/Af)=1` and `δ_A(A/Af)=3m−1≥2`, and `A/Af` is infinite-dimensional.
 - The trivial module `ℚ_p` is finite-dimensional, so `j_A(ℚ_p)=3m`; the integral normalization `(3m+1)−j` of §0.11 would assign it `1` instead of `0`.
+- The named group meets §10.12 itself: `L_G=p·sl₂(ℤ_p)^m=p^(n+1)sl₂(ℤ_p)^m` holds for `n=0` and for no `n≥1`. `SL₂(ℤ_3)` contains `((0,−1),(1,−1))`, of trace `−1`, determinant `1` and order `3`, so it is not uniform, and step 2 passes to an open subgroup such as its first congruence kernel, of index `24`. For type `A₁` the prime `2` is not very good, so the theorem says nothing about `SL₂(ℤ_2)`.
 
 ### Examples
 
@@ -1025,13 +1043,13 @@ API:
 
 ### 1.15 Skew rank over a left noetherian domain
 
-**Definition.** Let `R` be a left noetherian domain and `R⁰=R∖{0}`. By Mathlib, `R` has the strong rank condition and `R⁰` is a left Ore set (for `r∈R` and `s∈R⁰` there are `r′∈R` and `s′∈R⁰` with `s′r=r′s`), so the Ore localization `Q(R)=R[R⁰⁻¹]` is a division ring and, for a left `R`-module `M`, the Ore localization `M[R⁰⁻¹]` is a left `Q(R)`-module. Define `skewRank R M=dim_(Q(R))M[R⁰⁻¹]`. For finitely generated left `R`-modules prove:
+**Definition.** Let `R` be a left noetherian domain and `R⁰=R∖{0}`. By Mathlib, `R` has the strong rank condition and `R⁰` is a left Ore set (for `r∈R` and `s∈R⁰` there are `r′∈R` and `s′∈R⁰` with `s′r=r′s`), so the Ore localization `Q(R)=R[R⁰⁻¹]` is a division ring and, for a left `R`-module `M`, the Ore localization `M[R⁰⁻¹]` is a left `Q(R)`-module. Define the skew rank of `M`, written `rk_R(M)`, as `dim_(Q(R))M[R⁰⁻¹]`. For finitely generated left `R`-modules prove:
 
-- `skewRank R M` is finite, at most the number of generators of `M`;
-- `skewRank R M=skewRank R M′+skewRank R M″` for every short exact sequence `0→M′→M→M″→0`;
-- `skewRank R M=0` if and only if every `m∈M` satisfies `rm=0` for some nonzero `r∈R`;
-- `skewRank R (R^a)=a` for every `a≥0`, and `skewRank` is invariant under isomorphism;
-- `skewRank R M` equals Mathlib's `Module.rank R M`, the supremum of the cardinalities of `R`-linearly independent families in `M`.
+- `rk_R(M)` is finite, at most the number of generators of `M`;
+- `rk_R(M)=rk_R(M′)+rk_R(M″)` for every short exact sequence `0→M′→M→M″→0`;
+- `rk_R(M)=0` if and only if every `m∈M` satisfies `rm=0` for some nonzero `r∈R`;
+- `rk_R(R^a)=a` for every `a≥0`, and the skew rank is invariant under isomorphism;
+- `rk_R(M)` equals Mathlib's `Module.rank R M`, the supremum of the cardinalities of `R`-linearly independent families in `M`.
 
 See Fu, §6, pp. 21–23, (33)–(34): the rank of modules over the rational Iwasawa algebra used there.
 
@@ -1040,7 +1058,7 @@ The hypotheses are as follows. `R` is a domain and left noetherian; no commutati
 *Proof.*
 
 1. Mathlib's strong rank condition for nontrivial left noetherian rings, its Ore criterion for domains with that condition, and its division-ring structure on `R[R⁰⁻¹]` give the setting.
-2. Ore localization of modules is exact (§1.12) and dimension over a division ring is additive, so `skewRank` is additive.
+2. Ore localization of modules is exact (§1.12) and dimension over a division ring is additive, so the skew rank is additive.
 3. The kernel of `M→M[R⁰⁻¹]` is the `R⁰`-torsion submodule (§1.12); hence `M[R⁰⁻¹]=0` exactly when every element of `M` is killed by a nonzero element of `R`.
 4. The images of generators of `M` span `M[R⁰⁻¹]`, and `R^a[R⁰⁻¹]=Q(R)^a`.
 5. A family `(x_i)` in `M` is `R`-linearly independent if and only if `(x_i/1)` is `Q(R)`-linearly independent. Bring the coefficients of a relation over `Q(R)` to a common left denominator `s` (left Ore condition), so that `s⁻¹·(Σr_ix_i)/1=0`; by step 3, `tΣr_ix_i=0` for some `t∈R⁰`, and independence of the `x_i` gives `tr_i=0`, so `r_i=0`. Conversely the numerator map `R→Q(R)` is injective. A `Q(R)`-basis `(s_i⁻¹x_i)` of `M[R⁰⁻¹]` yields the independent family `(x_i/1)`, which gives the comparison with `Module.rank`.
@@ -1049,7 +1067,7 @@ The hypotheses are as follows. `R` is a domain and left noetherian; no commutati
 
 **Checks.**
 
-- For a division ring `R`, `Q(R)=R` and `skewRank R (R^a)=a`, including `a=0`.
+- For a division ring `R`, `Q(R)=R` and `rk_R(R^a)=a`, including `a=0`.
 - For `R=ℚ_p[X,Y]`, the ideal `(X,Y)` has skew rank `1`, the kernel `R·(Y,−X)` of `R²→(X,Y)`, `(a,b)↦aX+bY`, has skew rank `1`, and `R/(X,Y)` has skew rank `0`; additivity reads `2=1+1` and `1=1+0`.
 - For nonzero `f` in a noncommutative noetherian domain, such as `ℤ_p[[U]]` for a nonabelian uniform `U` (§§0.5, 0.8), `R/Rf` has skew rank `0`: the class of `r` is killed by the Ore denominator `s′` with `s′r=r′f`, not in general by `f`, which kills the class of `1`.
 - `M₂(ℚ_p)` is left noetherian but `E₁₁E₂₂=0`, so it has no division ring of fractions; the domain hypothesis excludes it.
@@ -2583,79 +2601,19 @@ For this Eisenstein family construct its nonzero denominator ideal `D(ℰ)={d∈
 
 *Needs:* IntegralIwasawaTheory §9.3 (`groupRingHilbertCuspSpace`, `hilbertCuspGeometry`); GlobalNumberFields Layers 0–3 and 9 for ideals and ray characters; ModularForms Layer 0 for the degree-one comparison; Mathlib holomorphic functions, products of upper half-planes and `PowerSeries`; PadicMeasuresIwasawaAlgebras §§1.7, 4.1–4.2 for coefficient coordinates and finite-module algebra; IntegralHeckeAndGaloisDeterminants §2.3 for finite-quotient factorial-power idempotents. The classical slash-action and cusp constructions, their rational structure, and the full parallel-weight ordinary construction are targets here.
 
-### F.7 Parallel weight one and products of classical Hilbert forms
-
-**Construction.** Extend the classical constructions of the first two paragraphs of §F.5 to integral parallel weight `k=1`. For every totally real `F`, fractional-ideal polarization component, congruence level and finite-order character whose sign at every real place is `−1` (the weight-compatible parity for `k=1`), construct `hilbertForms`, `hilbertCuspForms` and `hilbertQExpansion` in parallel weight one: the transformation law and cusp expansions of Deligne–Ribet §5 at `k=1`, using the existing Tau Ceti slash action at parallel weight one restricted to `SL₂(F)` and the existing `TauCeti.HilbertModularForm.IsHolomorphic` predicate, with holomorphy at the cusps imposed when `F=ℚ`; the expansions at every cusp of every narrow-class component; the rational structure and, for a coefficient valuation ring `O`, the all-cusp and standard-component integral lattices; the normalized ideal coefficients `c(𝔞,f)` and standard constants `c_λ(0,f)`, with every weight-dependent differential and representative factor of the ideal dictionary taken at `k=1`; scalar extensions and the coefficientwise inverse-limit comparison for each lattice, with no nonflat lifting asserted; expansion injectivity using one cusp on each component, and the `q`-expansion principle for descent to a coefficient subring in the source's coefficient regime; and the Hecke and level-dividing operators by their double cosets, with their Fourier formulas on ideal coefficients, composition and change-of-level maps. Deligne–Ribet define the modular forms, their slash action and the `q`-expansion principles (5.4)–(5.5) in every positive weight, so the constructions of §F.5 apply at `k=1`. (Deligne–Ribet, §5, (5.1)–(5.7), pp. 259–262.)
-
-**Products.** For parallel weights `k,k′≥1`, integral ideals `𝔟`, `𝔠` and finite-order characters `η`, `ψ` of moduli `𝔟`, `𝔠` with the weight-compatible parities, write `M_k(𝔟,η)` for the space `hilbertForms` of parallel weight `k`, level `𝔟` and character `η`. Construct `hilbertForms.mul : M_k(𝔟,η)×M_(k′)(𝔠,ψ)→M_(k+k′)(lcm(𝔟,𝔠),ηψ)`, given on every narrow-class component `λ`, with a representative `𝔱_λ` prime to `lcm(𝔟,𝔠)`, by `(fg)_λ=f_λg_λ`. Prove:
-
-- the product is bilinear, associative and commutative, and compatible with scalar extension;
-- `(fg)|_(k+k′)γ=(f|_kγ)(g|_(k′)γ)` for every `γ∈SL₂(F)` on every component;
-- at every cusp of every component, with the same cusp data and differential, the expansion of `fg` is the product of the expansions of `f` and `g`; in particular `c_λ(0,fg)=c_λ(0,f)c_λ(0,g)` for every `λ`, a product with a cusp form is a cusp form, and the normalized ideal coefficients of `fg` are those of the product of expansions, not the Dirichlet convolution of the two coefficient functions;
-- both integral lattices are closed under the product.
-
-(Dasgupta–Kakde–Ventullo, §3.2, (28)–(30), pp. 848–849; Dasgupta–Darmon–Pollack, (68), p. 465, for the classical product.)
-
-The positive-weight construction rests on Deligne–Ribet §5 and is not derived here. Products use pointwise multiplication and evaluation on identical cusp data; holomorphy uses `TauCeti.HilbertModularForm.IsHolomorphic.mul`. HilbertModularForms §2.3 also specifies analytic parallel-weight-one spaces in degree at least two; that overlapping case uses the present carriers and pointwise multiplication.
-
-*Needs:* §F.5; Tau Ceti `TauCeti.HilbertModularForm.slash_apply`, `TauCeti.HilbertModularForm.mdifferentiable_slash`, `TauCeti.HilbertModularForm.IsHolomorphic`, `TauCeti.HilbertModularForm.IsHolomorphic.mul`.
-
-**Checks.**
-
-- For `F=ℚ` and `θ=Σ_(n∈ℤ)q^(n²)`, `θ²=1+4q+4q²+4q⁴+8q⁵+⋯` lies in the weight-one space of level `4` and odd character `χ₄` modulo `4`, and `T₅θ²=2θ²`. In the weight-one Fourier formula for `T₅` the factor `N𝔩^(k−1)` is `1`: the coefficient of `T₅θ²` at `n=1` is `c(5)=8=2·4`, and at `n=5` it is `c(25)+χ₄(5)c(1)=12+4=16=2·8`.
-- Its square `θ⁴` lies in the weight-two space of level `4` and trivial character `χ₄²`. Its constant is `1=1·1` and its first coefficient is `8=2·1·4`, the number of representations of `1` as a sum of four squares; the Dirichlet convolution of the coefficient functions would give `4·4=16`.
-- For `F=ℚ` and an even character `ψ` the weight-one space is `0`: `−I` acts by `(−1)^(−1)=−1` through the slash action and by `ψ(−1)=1` through the character.
-
-### F.8 Reversed ordinary Eisenstein families
-
-**Construction.** With `F`, odd `p`, `O`, `Λ=O[[T]]`, `u`, the specializations `ν_k:T↦u^(k−1)−1`, `Q(Λ)=Frac(Λ)` and the family modules `M`, `M′`, `M°=eM` and `M′°=eM′` of §F.5, let `χ` be a totally odd `O`-valued narrow ray class character of conductor `𝔫` prime to `p` with `χ(𝔮)=1` for every prime `𝔮|p`. For an integral ideal `𝔯` prime to `p` put `ε(𝔯)=(1+T)^(log_p⟨N𝔯⟩/log_p u)∈Λ^×`, with `⟨x⟩=x/ω(x)`, so that `ν_k(ε(𝔯))=⟨N𝔯⟩^(k−1)`; write `ω(𝔯)=ω(N𝔯)`. Let `ℒ∈Q(Λ)` be the element with `ν_k(ℒ)=L_p(χ⁻¹ω,1−k)` for every integer `k≥1`, the value at `1−k` of the `L`-function of `χ⁻¹ω^(1−k)` with its Euler factors at the primes above `p` removed. It is the branch `χ⁻¹ω` of the Deligne–Ribet function of IntegralIwasawaTheory §6.3 (`deligneRibet_characterNumerator`), written in the weight coordinate of §F.5; it is regular at every integer `k≥1`, its only possible pole being at `k=0` on the branch `χ⁻¹ω=1`, and it is unique because a nonzero element of `Q(Λ)` vanishes at only finitely many `ν_k`. Construct the reversed ordinary Eisenstein family `E(χ,1)∈M⊗_ΛQ(Λ)` with coordinates `c(𝔞)=Σ_(𝔯|𝔞,(𝔯,p)=1)χ(𝔞𝔯⁻¹)ε(𝔯)` for every nonzero integral ideal `𝔞`, standard constants `c_λ(0)=0` for every `λ` when `𝔫≠1`, and `c_λ(0)=2^(−[F:ℚ])χ⁻¹(𝔱_λ)ℒ` when `𝔫=1`, with `𝔱_λ` the fixed representative of `λ`. Prove:
-
-1. For every integer `k≥2`, `ν_k(E(χ,1))` is the tuple of normalized coefficients and standard constants of the classical Eisenstein series `E_k(χ,ω^(1−k))` of parallel weight `k`, level `𝔫∏_(𝔮|p)𝔮` and character `χω^(1−k)`, the second character taken with modulus `∏_(𝔮|p)𝔮`. Its coefficients are `Σ_(𝔯|𝔞)χ(𝔞𝔯⁻¹)ω^(1−k)(𝔯)N𝔯^(k−1)`, where `ω^(1−k)(𝔯)N𝔯^(k−1)=⟨N𝔯⟩^(k−1)` for `𝔯` prime to `p` and `0` otherwise, and its standard constants are `0` when `𝔫≠1` and `2^(−[F:ℚ])χ⁻¹(𝔱_λ)L_p(χ⁻¹ω,1−k)` when `𝔫=1`. The existence of this classical series with these coefficients and constants rests on Dasgupta–Darmon–Pollack, Proposition 2.1, (48)–(49), p. 459, and is not derived here.
-2. `E(χ,1)` is regular at every integer `k≥1`, lies in `M′°` and in `M°⊗_ΛQ(Λ)`, and lies in `M°` when `𝔫≠1`. For `𝔫=1` write `ℒ=a/b` in lowest terms in the factorial ring `Λ`, so that `ν_k(b)≠0` for `k≥1`; then `bE(χ,1)` has coordinates in `Λ` and specializations `ν_k(b)E_k(χ,ω^(1−k))` in the standard-component lattice, and item 3 makes it ordinary.
-3. `E(χ,1)` is a Hecke eigenfamily: `T_𝔩E(χ,1)=(χ(𝔩)+ε(𝔩))E(χ,1)` for `𝔩∤𝔫p`, `U_𝔩E(χ,1)=ε(𝔩)E(χ,1)` for `𝔩|𝔫`, and `U_𝔮E(χ,1)=E(χ,1)` for `𝔮|p`. Through the Fourier formulas of §F.5 these are, on positive coefficients, the divisor-sum identities `c(𝔩𝔞)+χ(𝔩)ε(𝔩)c(𝔞𝔩⁻¹)=(χ(𝔩)+ε(𝔩))c(𝔞)` (with `c(𝔞𝔩⁻¹)=0` unless `𝔩|𝔞`), `c(𝔩𝔞)=ε(𝔩)c(𝔞)` because `χ(𝔩)=0`, and `c(𝔮𝔞)=χ(𝔮)c(𝔞)=c(𝔞)`. The difference of the two sides of each identity therefore specializes at every `k≥2` to a classical form of positive weight whose positive coefficients vanish; such a form is constant on each component and hence zero, so its standard constants vanish at every `k≥2`, hence in `Q(Λ)`.
-4. At weight one, `ν_1(c(𝔞))=Σ_(𝔯|𝔞,(𝔯,𝔫p)=1)χ(𝔯)`, because `χ(𝔮)=1` for `𝔮|p` and `χ` vanishes on ideals not prime to `𝔫`, and every standard constant specializes to `0`, for `𝔫=1` because `ν_1(ℒ)=L(χ⁻¹,0)∏_(𝔮|p)(1−χ⁻¹(𝔮))=0`. Put `χ_S=χ` with modulus `𝔫∏_(𝔮|p)𝔮`. For these data there exists a classical holomorphic form `E_1(1,χ_S)` of parallel weight one, level `𝔫∏_(𝔮|p)𝔮` and character `χ`, in the spaces of §F.7, with normalized coefficients `Σ_(𝔯|𝔞,(𝔯,𝔫p)=1)χ(𝔯)` and zero standard constants. This existence assertion is a sourced target, not derived here, resting on Dasgupta–Darmon–Pollack, Proposition 2.1, (48), (50) and (51), pp. 459–460. Its coefficient tuple equals `ν_1(E(χ,1))`.
-
-OrdinaryAutomorphicFormsAndModularityLifting §2.12(a) specifies the general classical two-character series in weights at least two. Item 1 specifies the same normalized classical series for the pair `(χ,ω^(1−k))`; the construction here assembles its reversed coefficient family and identifies its weight-one specialization.
-
-Source: Dasgupta–Kakde–Ventullo, §3.1, p. 847, and (30), p. 849, for the family; Dasgupta–Darmon–Pollack, Proposition 2.1, (48)–(49), p. 459, for the classical series.
-
-*Needs:* §F.5; §F.7; IntegralIwasawaTheory §6.3.
-
-**Checks.**
-
-- `F=ℚ`, `p=5` and `χ=χ₄` of conductor `4`, with `χ₄(5)=1`. At `k=5`, where `ω^(1−k)=1`, `ν_5(c(n))=Σ_(d|n,5∤d)χ₄(n/d)d⁴`, the coefficients of `E_5(χ₄,1)−5⁴E_5(χ₄,1)(5z)`: `c(1)=1`; `c(2)=2⁴=16=ν_5(ε(2))`, the `U₂`-eigenvalue at `2|𝔫`; `c(3)=χ₄(3)+3⁴=80`, the `T₃`-eigenvalue; and `c(5)=c(1)=1`, the `U₅`-eigenvalue. At `k=1` the coefficients at `n=1,2,3,5` are `1,1,0,1`, those of `E_1(1,χ₄)` with modulus `20`, namely `Σ_(d|n,(d,10)=1)χ₄(d)`.
-- In the same example `ℰ(1,χ₄)` of §F.5 has at `k=5` the `T₃`-eigenvalue `1+χ₄(3)3⁴=−80`, while `E(χ₄,1)` has `80`; both families have the weight-one coefficients above.
-- The hypothesis `χ(𝔮)=1` cannot be dropped: for `F=ℚ`, `p=3` and `χ=χ₄`, with `χ₄(3)=−1`, the formula gives `c(3)=χ₄(3)=−1` at every weight, so `U₃` acts by `−1`, and at `k=1` this differs from the coefficient `1` at `n=3` of `E_1(1,χ₄)` with modulus `12`.
-
 ### F.9 Coefficient families at `p=2` and for characters ramified above `p`
 
-**Construction.** Let `F` be totally real and `p` any prime, including `2`. Let `O` be the integer ring of a finite extension of `ℚ_p`, `Λ=O[[T]]`, `u` a topological generator of `1+2pℤ_p` (for instance `u=5` when `p=2`), `ν_k:T↦u^(k−1)−1` and `Q(Λ)=Frac(Λ)`. Let `ω` be the Teichmüller character, with values in `μ_(p−1)` for odd `p` and in `{±1}` for `p=2`, read on ideals `𝔯` prime to `p` as `ω(𝔯)=ω(N𝔯)`; put `⟨x⟩=x/ω(x)∈1+2pℤ_p` and `ε(𝔯)=(1+T)^(log_p⟨N𝔯⟩/log_p u)`, so that `ν_k(ε(𝔯))=⟨N𝔯⟩^(k−1)`. Put `𝔠_p=∏_(𝔮|p)𝔮` for odd `p` and `𝔠_2=4O_F`, a modulus of `ω` in both cases. Let `χ` be a totally odd `O`-valued narrow ray class character of conductor `𝔫𝔣_p`, with `𝔫` prime to `p` (the tame level) and `𝔣_p` supported on the primes above `p`, possibly `1`; `χ=ω⁻¹` is included. By the constructions of §F.5 with these data, construct hilbertCoefficientFamily `M`, the positive-coefficient lattice `M′` and the cuspidal submodule `S`, whose specializations at every integer `k≥2` are classical forms of parallel weight `k`, level `𝔫·lcm(𝔣_p,𝔠_p)` and character `χω^(1−k)`, the finite character above `p` being retained; the operators `T_𝔩` for `𝔩∤𝔫p` and `U_𝔮` for every `𝔮|𝔫p`, the operators `T_𝔞` and coefficient recovery; the ordinary projector `e=lim_n(∏_(𝔮|p)U_𝔮)^(n!)` and the ordinary tower; ordinary control at every `k≥2`; the Hecke images `T̃→T`, the perfect pairings `M′°≅Hom_Λ(T̃,Λ)` and `S°≅Hom_Λ(T,Λ)`, and the restricted pairing on `M°` with its constant obstruction `C`; and finite freeness of `M′°`, `M°` and `S°`. For odd `p` and `𝔣_p=1` these are the objects of §F.5. Prove:
+**Construction.** Let `F` be totally real and `p` any prime, including `2`. Let `O` be the integer ring of a finite extension of `ℚ_p`, `Λ=O[[T]]`, `u` a topological generator of `1+2pℤ_p` (for instance `u=5` when `p=2`), `ν_k:T↦u^(k−1)−1` and `Q(Λ)=Frac(Λ)`. Let `ω` be the Teichmüller character, with values in `μ_(p−1)` for odd `p` and in `{±1}` for `p=2`, read on ideals `𝔯` prime to `p` as `ω(𝔯)=ω(N𝔯)`; put `⟨x⟩=x/ω(x)∈1+2pℤ_p` and `ε(𝔯)=(1+T)^(log_p⟨N𝔯⟩/log_p u)`, so that `ν_k(ε(𝔯))=⟨N𝔯⟩^(k−1)`. Put `𝔠_p=∏_(𝔮|p)𝔮` for odd `p` and `𝔠_2=4O_F`, a modulus of `ω` in both cases. Let `χ` be a totally odd `O`-valued narrow ray class character of conductor `𝔫𝔣_p`, with `𝔫` prime to `p` (the tame level) and `𝔣_p` supported on the primes above `p`, possibly `1`; `χ=ω⁻¹` is included. By the constructions of §F.5 with these data, construct hilbertCoefficientFamily `M`, the positive-coefficient lattice `M′` and the cuspidal submodule `S`, whose specializations at every integer `k≥2` are classical forms of parallel weight `k`, level `𝔫·lcm(𝔣_p,𝔠_p)` and character `χω^(1−k)`, the finite character above `p` being retained; the operators `T_𝔩` for `𝔩∤𝔫p` and `U_𝔮` for every `𝔮|𝔫p`, the operators `T_𝔞` and coefficient recovery; the ordinary projector `e=lim_n(∏_(𝔮|p)U_𝔮)^(n!)` and the ordinary tower; ordinary control at every `k≥2`; the Hecke images `T̃→T`, the perfect pairings `M′°≅Hom_Λ(T̃,Λ)` and `S°≅Hom_Λ(T,Λ)`, and the restricted pairing on `M°` with its constant obstruction `C`; and finite freeness of `M′°`, `M°` and `S°`. For odd `p` and `𝔣_p=1` these are the objects of §F.5. Prove that there is a fractional ordinary Eisenstein family `ℰ(1,χ)∈M′°`, with denominator ideal and clearing factor as in §F.5, whose coordinates are `c(𝔞)=Σ_(𝔯|𝔞,(𝔯,p)=1)χ(𝔯)ε(𝔯)` and whose standard constants specialize at every `k≥2` to `2^(−[F:ℚ])L_p(χω,1−k)`, the value at `1−k` of the `L`-function of `χω^(1−k)` with its Euler factors at the primes above `p` removed. For every `k≥2`, `ν_k(ℰ(1,χ))` is the classical Eisenstein series `E_k(1,χω^(1−k))`, the character taken with modulus `𝔫·lcm(𝔣_p,𝔠_p)`. It is a Hecke eigenfamily, with `T_𝔩`-eigenvalue `1+χ(𝔩)ε(𝔩)` for `𝔩∤𝔫p` and `U_𝔮`-eigenvalue `1` for every `𝔮|𝔫p`.
 
-1. There is a fractional ordinary Eisenstein family `ℰ(1,χ)∈M′°`, with denominator ideal and clearing factor as in §F.5, whose coordinates are `c(𝔞)=Σ_(𝔯|𝔞,(𝔯,p)=1)χ(𝔯)ε(𝔯)` and whose standard constants specialize at every `k≥2` to `2^(−[F:ℚ])L_p(χω,1−k)`, the value at `1−k` of the `L`-function of `χω^(1−k)` with its Euler factors at the primes above `p` removed. For every `k≥2`, `ν_k(ℰ(1,χ))` is the classical Eisenstein series `E_k(1,χω^(1−k))`, the character taken with modulus `𝔫·lcm(𝔣_p,𝔠_p)`. It is a Hecke eigenfamily, with `T_𝔩`-eigenvalue `1+χ(𝔩)ε(𝔩)` for `𝔩∤𝔫p` and `U_𝔮`-eigenvalue `1` for every `𝔮|𝔫p`.
-2. When `p=2`, `𝔣_2=1` and `χ(𝔮)=1` for every `𝔮|2`, the reversed family `E(χ,1)` of §F.8 is constructed with the same coordinates and standard constants, `ℒ` being the branch `χ⁻¹ω` of IntegralIwasawaTheory §6.3 with `ω` valued in `{±1}`. Items 1–4 of §F.8 hold with these data, the level being `𝔫𝔠_2` and the second character `ω^(1−k)` of item 1 being taken with modulus `𝔠_2`.
+Dasgupta–Kakde–Ventullo, §3.1, (25)–(27), pp. 846–847, recall these families, their ordinary projector and Hecke algebras and the family `ℰ(1,χ)` for every prime `p`, with `u` a generator of `1+2pℤ_p` and with `𝔫` there denoting the full conductor of `χ`. The route is that of §F.5 at the level `𝔫·lcm(𝔣_p,𝔠_p)`. The weight-raising form of the control argument is a level-one Hasse lift of IntegralIwasawaTheory §9.3, whose weight `w` is divisible by `(p−1)p^N` and so is even when `p=2`; hence `ω^w=1`, and the weights `k` and `k+w` carry the same character `χω^(1−k)`.
 
-Dasgupta–Kakde–Ventullo, §3.1, (25)–(27), pp. 846–847, recall these families, their ordinary projector and Hecke algebras and the family `ℰ(1,χ)` for every prime `p`, with `u` a generator of `1+2pℤ_p` and with `𝔫` there denoting the full conductor of `χ`. The route is that of §§F.5 and F.8 at the level `𝔫·lcm(𝔣_p,𝔠_p)`. The weight-raising form of the control argument is a level-one Hasse lift of IntegralIwasawaTheory §9.3, whose weight `w` is divisible by `(p−1)p^N` and so is even when `p=2`; hence `ω^w=1`, and the weights `k` and `k+w` carry the same character `χω^(1−k)`.
-
-*Needs:* §F.5; §F.8; IntegralIwasawaTheory §§6.3, 9.3.
+*Needs:* §F.5; IntegralIwasawaTheory §§6.3, 9.3.
 
 **Checks.**
 
 - The level at `p=2` carries `4`. For `F=ℚ` and `χ=χ₋₇`, odd of conductor `7` with `χ₋₇(2)=1`, the weight-two member has character `χ₋₇ω=χ₂₈`, of conductor `28`, so its level is `28`. That character is not defined modulo `14=7·2`, the level `𝔫∏_(𝔮|2)𝔮` that the odd-`p` formula would give.
 - In the same example, `⟨3⟩=−3` and `χ₋₇(3)=−1`, so the `T₃`-eigenvalue of `ℰ(1,χ₋₇)` at `k=2` is `1+(−1)(−3)=4=1+χ₂₈(3)·3`. With `ω` trivial at `p=2` it would be `1−3=−2`: the eigenvalue of a weight-two series with the odd character `χ₋₇`, and no nonzero form of weight two over `ℚ` has an odd character.
 - A character ramified above `p`: `F=ℚ`, `p=3` and `χ=ω⁻¹=χ₋₃`, of tame level `1` with `𝔣_3=(3)`, so the level is `lcm(3,3)=3`. At `k=2` the character `ω⁻²` is trivial with modulus `3`, and `ν_2(ℰ(1,χ))=(3E₂(3z)−E₂(z))/24`. Its coefficients are `Σ_(d|n,3∤d)d`, so `c(3n)=c(n)` and `U₃` acts by `1`, and its standard constant is `2⁻¹(1−3)ζ(−1)=1/12`. On this branch `χω=1`, so the constants have the zeta pole at `k=0` that the clearing factor of §F.5 cancels.
-
-### F.10 Hilbert Eisenstein series of parallel weight one
-
-**Construction.** For every totally real `F` and every totally odd narrow ray class character `η` of modulus `𝔟`, possibly imprimitive and read as `0` on the ideals not prime to `𝔟`, construct the holomorphic form `E_1(1,η)∈M_1(𝔟,η)` of §F.7, of parallel weight one, level `𝔟` and character `η`, as the value at `s=0` of Hecke's regularized Eisenstein series. Prove that its normalized coefficients are `c(𝔪,E_1(1,η))=Σ_(𝔯|𝔪,(𝔯,𝔟)=1)η(𝔯)` for every nonzero integral ideal `𝔪`. Prove that its standard constants are `c_λ(0,E_1(1,η))=2^(−[F:ℚ])L_𝔟(η,0)` for every `λ` when `𝔟≠1`, the Euler factors at the primes dividing `𝔟` being removed, and `2^(−[F:ℚ])(L(η,0)+η⁻¹(𝔱_λ)L(η⁻¹,0))` when `𝔟=1`, with `𝔱_λ` the fixed representative of `λ`. For `η=χ_S` as in item 4 of §F.8 this is the form `E_1(1,χ_S)` there. For `F=ℚ` and primitive `η` of conductor `N`, it is Tau Ceti's `TauCeti.EisensteinSeries.normalizedCharE1MF` for the trivial character of modulus `1` and `η`, at level `N`: `TauCeti.EisensteinSeries.qExpansion_normalizedCharE1MF_coeff` gives the same positive coefficients `Σ_(d|n)η(d)`, and these determine a form of weight one.
-
-The existence of this form with these coefficients and constants is a sourced target and is not derived here: Dasgupta–Darmon–Pollack, Proposition 2.1, (48), (50) and (51), pp. 459–460, whose statement includes `k=1`; Dasgupta–Kakde–Ventullo, §3.1, p. 847, and footnote 6, which prints the modulus-one constant with `χ` in place of `η`.
-
-*Needs:* §F.7; LFunctions Layer 5.
-
-**Checks.**
-
-- `F=ℚ` and `η=χ₄` of modulus `4`: `E_1(1,χ₄)=θ²/4` with the `θ` of §F.7. Its coefficients `Σ_(d|n)χ₄(d)` are `1,1,0,1,2` at `n=1,…,5`, and its constant is `2⁻¹L(χ₄,0)=1/4`. With modulus `12` the form is `θ²(z)/4+θ²(3z)/4`: its coefficient at `n=3` is `1`, and its constant is `2⁻¹L(χ₄,0)(1−χ₄(3))=1/2`, not the constant `1/4` of the primitive series.
-- Modulus one: `F=ℚ(√3)`, whose narrow class group has order `2` and whose narrow Hilbert class field is `F(i)`, and `η` its character of order two, which is totally odd. Then `L(η,s)=L(χ₋₄,s)L(χ₋₃,s)` and `L(η,0)=(1/2)(1/3)=1/6`, so the constants are `1/12` on the trivial class and `0` on the other. The one-term formula `2⁻²L(η,0)` would give `1/24` on both.
 
 ## Layer 6: The main theorems for totally real fields
 
@@ -4599,7 +4557,9 @@ ArithmeticLocallySymmetricSpacesPartII §§1.3, 2.1 and 3.4 use the skew rank of
 
 CompletedCohomologyAndLocalGlobalCompatibilityPartII §3.3 uses the domain property of §0.18 for torsion-free compact `p`-adic analytic groups.
 
-IntegralIwasawaTheoryPartII §§2.2, 2.2b, 2.3 and 2.5a use the parallel-weight-one spaces and products of §F.7, and its §§2.2, 2.4, 2.5, 2.5a, 2.6 and 3.7 use the reversed Eisenstein family of §F.8. Its §§2.2, 2.2b and 2.3 use the families of §F.9 at `p=2` and for characters ramified above `p`, and its §§2.2, 2.2b and 2.5a the weight-one series of §F.10.
+IntegralIwasawaTheoryPartII §§2.2, 2.2b and 2.3 use the families of §F.9 at `p=2` and for characters ramified above `p`.
+
+PadicFamilies §5.15 takes its data `u`, `ω`, `ε`, `𝔠_p` and `χ` and the families `M(𝔫,χ)`, `M′(𝔫,χ)` and `S(𝔫,χ)` from §F.9, with their Hecke operators, ordinary projector, control, pairings and finite freeness.
 
 ModpRepresentationsOfGL2OverLocalFields §4.2 uses the equality of grades of §0.16, and its §4.4 uses the Auslander regularity of enveloping algebras of §0.17.
 
@@ -4652,15 +4612,13 @@ The following are conjectural statements, used only as named hypotheses or as st
 
 **From TauCetiRoadmap LFunctions, Layer 3 (Dedekind zeta).** Consume `dedekindZetaC`, its agreement with `NumberField.dedekindZeta` on `Re(s)>1`, `meromorphicOrderAt_dedekindZetaC_one`, `tendsto_sub_one_mul_dedekindZetaC` with residue constant `NumberField.dedekindZeta_residue`, and `eventuallyEq_of_meromorphic_of_eqOn_halfPlane`. Equality is equality of meromorphic germs, including at the pole, not equality of arbitrary total representatives at the pole.
 
-**From TauCetiRoadmap LFunctions, Layer 5 (finite-order Hecke `L`-functions).** §F.10 uses the `L`-function of a finite-order narrow ray class character, continued to `s=0`, for its standard constants.
-
 ### From Mathlib at the pin
 
 `Subgroup.closure`, `Subgroup.topologicalClosure` and `commutatorElement` (closed power subgroups and powerfulness); `OpenNormalSubgroup`; `IsPGroup`; `IsLocalRing`; `IsNoetherianRing` (left noetherian; right noetherian through the opposite ring); `MvPolynomial` and `MvPolynomial.isNoetherianRing` (graded rings); `Module.Finite`; `Submodule.span` (the left ideal `Λf`); `FractionRing` (commutative fraction fields only, never used for a noncommutative localization); `LinearMap.injective_iff_surjective` (finite-dimensional endomorphisms, used only under finiteness); the left Ore localization `OreLocalization` with `OreLocalization.OreSet`, `ore_right_cancel`, `numeratorRingHom`, `numeratorHom_inj`, `numerator_isUnit`, `universalHom` and `universalHom_unique`; `HomologicalComplex`; `Ideal.Quotient.mk`; `Matrix` (the target of `Φ_ρ`); `MonoidAlgebra` (the group ring; the twisted ring agrees with it for the trivial cocycle); `ConjClasses` (indexing the cocentre `R[Conj Ḡ]^τ`); `MonoidHom.transfer` (the transfer `ver`); `Algebra.norm` and `Algebra.trace` (norms and traces of finite free algebras); `Abelianization`; `IsPrimitiveRoot.geom_sum_eq_zero` (for `η_P`); `sub_pow_char_of_commute` (`p`-th powers of commuting differences in characteristic `p`); `Complex.Gamma` (for `Γ*(j)`); `Padic`. Each is used only in the scope just stated. No noncommutative `K₁`, relative perfect-complex `K₀` or noncommutative determinant functor exists in these APIs.
 
 ### From Tau Ceti at the pin
 
-At `a91d3aa`, use `TauCeti.IsProP`; `TauCeti.pLowerCentralSeries`; `TauCeti.IsProP.padicPow`; and `TauCeti.completedGroupAlgebra` from `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Basic`, with the finite quotient projections and the procyclic coordinate from its `PowerSeries` module. The `Module` module supplies `TauCeti.IsCompactModule.completedGroupAlgebraModule`, extending commuting continuous coefficient and group actions on a compact module. `TauCeti.twistedMonoidAlgebra` and `TauCeti.TwistedMonoidAlgebra.basis`, `of_mul_of`, `isUnit_of` are in `Algebra/MonoidAlgebra/Twisted/Basic`; `TauCeti.fittingIdeal`, `fittingIdeal_eq_minorsIdeal_ker`, `fittingIdeal_le_of_surjective` are in `RingTheory/FittingIdeal/Basic`. Swan's theorem for finitely generated projective `ℤ_p[Δ]`-modules over every finite group `Δ` is `TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat` in `NumberTheory/Padics/GroupAlgebra/Swan` (consumed in §2.3). The completed group algebra, factor-set algebra and commutative Fitting ideal are supplied objects, not new definitions here. The completed-group-algebra map induced by a continuous group homomorphism is `TauCeti.completedGroupAlgebra.map` in `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Map`. `Suggested.lean` uses these native algebras for exact integral, residual and rational global dimensions and for the canonical and saturated Ore theorems. The nilpotent-group monomiality input is supplied by the pinned induction library described below.
+At `a91d3aa`, use `TauCeti.IsProP`; `TauCeti.pLowerCentralSeries`; `TauCeti.IsProP.padicPow`; and `TauCeti.completedGroupAlgebra` from `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Basic`, with the finite quotient projections and the procyclic coordinate from its `PowerSeries` module. The `Module` module supplies `TauCeti.IsCompactModule.completedGroupAlgebraModule`, extending commuting continuous coefficient and group actions on a compact module. `TauCeti.twistedMonoidAlgebra` and `TauCeti.TwistedMonoidAlgebra.basis`, `of_mul_of`, `isUnit_of` are in `Algebra/MonoidAlgebra/Twisted/Basic`; `TauCeti.fittingIdeal`, `fittingIdeal_eq_minorsIdeal_ker`, `fittingIdeal_le_of_surjective` are in `RingTheory/FittingIdeal/Basic`. Swan's theorem for finitely generated projective `ℤ_p[Δ]`-modules over every finite group `Δ` is `TauCeti.nonempty_linearEquiv_of_projective_of_tensorRat` in `NumberTheory/Padics/GroupAlgebra/Swan` (consumed in §2.3). The completed group algebra, factor-set algebra and commutative Fitting ideal are supplied objects, not new definitions here. The completed-group-algebra map induced by a continuous group homomorphism is `TauCeti.completedGroupAlgebra.map` in `Topology/Algebra/Group/Profinite/CompletedGroupAlgebra/Map`. `Suggested.lean` uses these native algebras for exact integral, residual and rational global dimensions and for the canonical and saturated Ore theorems. The nilpotent-group monomiality input is supplied by the pinned induction library described below. Section 0.17 uses `TauCeti.UniversalEnvelopingAlgebra.pbwAssociatedGradedEquiv` (the associated graded ring of the PBW filtration is the symmetric algebra), `TauCeti.UniversalEnvelopingAlgebra.isNoetherianRing_universalEnvelopingAlgebra`, `TauCeti.UniversalEnvelopingAlgebra.instIsNoetherianRingMulOpposite` and `UniversalEnvelopingAlgebra.antipodeEquiv` (the isomorphism of `U(𝔤)` with its opposite ring), in `Algebra/Lie/UniversalEnveloping/PBW` and `Algebra/Lie/UniversalEnveloping/Antipode`.
 
 ### TauCetiRoadmap ProfiniteProPGroups, Layer 9; ProfiniteArithmetic; PadicMeasuresIwasawaAlgebras
 
