@@ -22,6 +22,12 @@ totally definite algebras over totally real fields (§5.3); the realisation of d
 forms by cuspidal automorphic representations of `Dˣ` (§2.5); and, for `M₂(F)` over an imaginary
 quadratic field, the comparison of weight-`(k,k)` Bianchi cusp forms with Williams's adelic forms
 and with cuspidal cohomology of Bianchi threefolds (§2.6).
+For a quaternion division algebra `D` over a totally real field the roadmap also builds the
+finite-dimensional spaces of forms holomorphic in one upper half-plane variable for each real place
+where `D` splits (§2.8), identifies them with the definite forms when `D` is totally definite and,
+in general, with the automorphic forms on `Dˣ` of matching weight killed by the lowering operators
+(§2.9), and gives their Hermitian pairings, Hecke adjoints and orthonormal bases of simultaneous
+eigenvectors of the Hecke operators at good places (§3.5).
 
 ## Scope and ownership
 
@@ -47,6 +53,11 @@ This roadmap owns:
   `F_v`, the annular Mahler model and its estimates (Layer 4), and Bol's identity, partial theta
   maps, the partial determinant identity and small-slope classicality over totally real fields
   (Layer 5).
+- holomorphic forms on `𝔥^{Σ_s}×D_fˣ`, `Σ_s` the split real places of a quaternion division algebra
+  over a totally real field: slash action, levels, components, central units, twists, change of
+  splittings and finiteness (§2.8); their comparison with the definite forms of §§2.1 and 2.5 and
+  with the automorphic forms of §2.4 (§2.9); and their Hermitian pairings, Hecke adjoints and
+  simultaneous eigenbases (§3.5).
 
 It consumes and does not restate:
 
@@ -82,7 +93,7 @@ It consumes and does not restate:
 
 Quaternionic local and global Jacquet–Langlands, Galois representations, eigenvariety gluing,
 weight-space representability, Atkin–Lehner slope symmetries, comparison with Hilbert modular
-forms, holomorphic realisations at real split places, `p`-adic families of Bianchi forms, Bianchi
+forms, `p`-adic families of Bianchi forms, Bianchi
 modular symbols and several-variable BGG classicality belong to the consumers listed under
 Downstream consumers. Geometric modular forms on stacks, characteristic-`p` theta operators and
 Serre weights belong to AlgebraicModularFormsAndSerreWeights; the characteristic-zero coefficient
@@ -96,7 +107,9 @@ places where they are used. The stabiliser finiteness consumed from AdelicAlgebr
 totally real and `D` ramified at every real place; this condition makes `Dˣ(F⊗ℝ)` compact modulo
 its centre (Loeffler, Assumption 3.1.3 and Proposition 3.1.4, p. 15). At a complex place
 `D⊗_Fℂ≃M₂(ℂ)` and compactness fails, so nondefinite forms use the archimedean realisation of
-§2.4; Layers 3–5 are the definite theory.
+§2.4; Layers 3–5 are the definite theory, except §§3.1–3.2, which carry no definiteness
+hypothesis, and §3.5, which treats the holomorphic forms of §2.8 on every quaternion division
+algebra over a totally real field.
 
 ## Conventions
 
@@ -109,7 +122,8 @@ its centre (Loeffler, Assumption 3.1.3 and Proposition 3.1.4, p. 15). At a compl
 2. `D_fˣ = (D ⊗[F] 𝔸_{F,f})ˣ` with the topology of AdelicAlgebraicGroups §5.3 (the units topology
    of the finite free `𝔸_{F,f}`-algebra with its module topology). `Dˣ` is embedded diagonally.
    An arbitrary topology is not an admissible hypothesis for a finiteness statement.
-3. Field-valued analysis uses a complete ultrametric extension `K/ℚ_p` containing the local
+3. Nonarchimedean field-valued analysis uses a complete ultrametric extension `K/ℚ_p`
+   containing the local
    embeddings required at the selected places, with `|p|=p⁻¹`. Families use a complete commutative
    Banach–Tate `K`-algebra `R`, possibly nonreduced. Contractivity, invertibility of finite group
    orders and Noetherian hypotheses are stated at the theorem that needs them. Integral variants
@@ -167,6 +181,16 @@ its centre (Loeffler, Assumption 3.1.3 and Proposition 3.1.4, p. 15). At a compl
 - `SymmetricPower` (`Mathlib/LinearAlgebra/TensorPower/Symmetric.lean`), `Representation`.
 - `ContinuousLinearMap`, `IsCompactOperator`, `ZeroAtInftyContinuousMap` (`C₀(ℕ,R)`),
   `Matrix.det`, `Matrix.charpoly`.
+- `UpperHalfPlane` with its `GL (Fin 2) ℝ`-invariant measure `dx dy/y²`
+  (`UpperHalfPlane.volume_def`, `Mathlib/Analysis/Complex/UpperHalfPlane/Measure.lean`), the
+  Petersson integrand `UpperHalfPlane.petersson` and its transformation law
+  `UpperHalfPlane.petersson_slash` (`Mathlib/NumberTheory/ModularForms/Petersson.lean`), the
+  weight-`k` slash `ModularForm.slash_def` of `GL (Fin 2) ℝ`
+  (`Mathlib/NumberTheory/ModularForms/SlashActions.lean`), `MeasureTheory.IsFundamentalDomain`
+  with `MeasureTheory.IsFundamentalDomain.setIntegral_eq`, `MeasureTheory.Measure.pi`,
+  `InnerProductSpace`, `LinearMap.adjoint` and the joint eigenspaces
+  `LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute`
+  (`Mathlib/Analysis/InnerProductSpace/JointEigenspace.lean`), for §§2.8, 2.9 and 3.5.
 
 ### From Tau Ceti
 
@@ -218,6 +242,10 @@ its centre (Loeffler, Assumption 3.1.3 and Proposition 3.1.4, p. 15). At a compl
   equivalences.
 - `TauCeti.SU2.symPower` (`TauCeti/RepresentationTheory/SU2/SymmetricPower.lean`) and
   `TauCeti.SU2.isIrreducible_symPower` (`TauCeti/RepresentationTheory/SU2/Irreducible.lean`).
+  `Representation.isIrreducible_externalTensor` (`TauCeti/RepresentationTheory/Tensor/External.lean`):
+  over an algebraically closed field, the external tensor product of a finite-dimensional
+  irreducible representation of a monoid `G` and an irreducible representation of a monoid `H` is
+  an irreducible representation of `G×H`; §3.5 uses it for `W`.
 - `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower/Basic.lean`), the
   symmetric-power representation of `GL n k` over a commutative ring, and
   `Representation.charTwist` (`TauCeti/RepresentationTheory/Character/Twist.lean`), the twist by a
@@ -225,6 +253,41 @@ its centre (Loeffler, Assumption 3.1.3 and Proposition 3.1.4, p. 15). At a compl
 - `TauCeti.skolemNoether` (`TauCeti/Algebra/CentralSimple/SkolemNoether.lean`): two algebra maps
   from a central simple algebra to a finite-dimensional simple algebra over a field are conjugate
   by a unit.
+- `TauCeti.montel` (`TauCeti/Analysis/Complex/HolomorphicFunctions/Montel/Basic.lean`): a locally
+  bounded sequence of holomorphic maps on an open subset of a finite-dimensional complex normed
+  space into another has a locally uniformly convergent subsequence with holomorphic limit; and
+  `MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`
+  (`TauCeti/MeasureTheory/Group/ProperlyDiscontinuous.lean`): a countable group acting properly
+  discontinuously on a second countable locally compact Hausdorff space has a measurable
+  fundamental domain for every measure under which the points with nontrivial stabiliser are null.
+- The real splittings of
+  `TauCeti/NumberTheory/Quaternion/Fuchsian/{RealSplitting,NormOneImage,Discrete}.lean`:
+  `TauCeti.RealSplitting`, a splitting of `ℍ[F,a,b]` at one real place, the algebra being ramified
+  at every other real place, with `TauCeti.RealSplitting.det_splitting` (the determinant
+  is the reduced norm read through the place), `TauCeti.RealSplitting.exists_conj_eq_of_place_eq`
+  (two splittings at one place are conjugate in `GL₂(ℝ)`), and the image
+  `TauCeti.RealSplitting.normOneImage` in `PSL₂(ℝ)` of the reduced-norm-one units of an order,
+  discrete by `TauCeti.RealSplitting.discreteTopology_normOneImage`.
+- The compact Cartan basis of `𝔤𝔩₂(ℂ)` (`TauCeti/RepresentationTheory/GL2/CompactCartan.lean`):
+  `TauCeti.compactCartanH=((0,−i),(i,0))`, `TauCeti.compactCartanX=½((1,i),(i,−1))` and
+  `TauCeti.compactCartanY=½((1,−i),(−i,−1))` with the brackets
+  `TauCeti.lie_compactCartanH_compactCartanX`, `TauCeti.lie_compactCartanH_compactCartanY` and
+  `TauCeti.lie_compactCartanX_compactCartanY` (`[H,X]=2X`, `[H,Y]=−2Y`, `[X,Y]=H`), the rotation
+  generator `TauCeti.gl2RotationGenerator=((0,1),(−1,0))`, the reflection
+  `TauCeti.compactCartanReflection=diag(1,−1)`, and the Casimir operator `TauCeti.gl2Casimir`
+  of a `𝔤𝔩₂(ℂ)`-module, `Ω=(H²+2XY+2YX)/4` by `TauCeti.gl2Casimir_apply`.
+- The definite pairings of `TauCeti/GroupTheory/DoubleCoset/{WeightedPairing,ClassSum,Mass}.lean`:
+  the bilinear stabiliser-weighted pairing `TauCeti.stabilizerWeightedPairing` on functions on an
+  orbit space, the trace `TauCeti.levelTrace` and the operator `TauCeti.heckeOperator` with the
+  adjunctions `TauCeti.stabilizerWeightedPairing_levelTrace` and
+  `TauCeti.stabilizerWeightedPairing_heckeOperator`, the class sum `TauCeti.doubleCosetClassSum`
+  with its change of level `TauCeti.doubleCosetClassSum_comp_mul_right`, and the mass index formula
+  `TauCeti.orbitMass_eq_relIndex_mul_of_le`; the coefficient-valued class-sum inner product
+  `Representation.weightSpaceCoindClassSumInnerCore`
+  (`TauCeti/RepresentationTheory/Coinduced/ClassSum.lean`) and class-integral pairing
+  `Representation.coindPairing` (`TauCeti/RepresentationTheory/Coinduced/Pairing.lean`), both for
+  finite stabilisers; and the Petersson pairing over a set `UpperHalfPlane.peterssonInner`
+  (`TauCeti/NumberTheory/ModularForms/Petersson/Basic.lean`).
 
 ### From TauCetiRoadmap.AdelicAlgebraicGroups
 
@@ -238,6 +301,13 @@ its centre (Loeffler, Assumption 3.1.3 and Proposition 3.1.4, p. 15). At a compl
   *definite-quaternion-stabilizers*. Assumed: the class set is finite for every compact open level
   and every quaternion algebra over every number field; for totally definite `D` and compact `U`,
   `Γ_x/(Γ_x∩Fˣ)` is finite, and `Γ_x` is finite when `F=ℚ`.
+- §3.4 *Arithmetic quotients of anisotropic groups are compact*: for connected reductive `G` over
+  `F` and `Γ=G(F)∩U`, `U` compact open, `Γ\(G(F_∞)/A_G(ℝ)^0)` is compact exactly when `G^der` is
+  `F`-anisotropic, and `Γ\SL_1(D)(F_∞)` is compact for a division algebra `D`; §§2.8–2.9 apply it
+  to `GL_1(D)`.
+- §4.1 *weak-approximation-gln* for `G_m`: `Fˣ` is dense in `∏_{τ real}ℝˣ`, so it has elements of
+  every sign pattern at the real places; with §4.6's global norm image, §§2.8–2.9 use it to find
+  `y∈Dˣ` with `τ(nrd y)` of prescribed signs on `Σ_s`.
 
 ### From TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
 
@@ -299,7 +369,10 @@ automorphic theory to `Dˣ`, realises definite algebraic forms automorphically a
 forms. Layer 3 defines the Hecke operators, their certified matrices and proves compactness. Layer 4
 applies the Fredholm and slope theory, including families and the annular model. Layer 5 proves
 Bol's identity, the partial theta–Hecke relations, the partial determinant identity and small-slope
-classicality over totally real fields, with Buzzard's factorisation over `ℚ`.
+classicality over totally real fields, with Buzzard's factorisation over `ℚ`. Section 2.8 defines
+holomorphic forms at the split real places of a quaternion division algebra over a totally real
+field, §2.9 compares them with definite forms and with the automorphic forms of §2.4, and §3.5
+gives their Hermitian pairings and Hecke adjoints.
 
 ## Layer 0: quaternion algebras, levels and certificates
 
@@ -584,7 +657,7 @@ for `w=((0,1),(−1,0))`, composing with `Sym^n(w)⁻¹` identifies the left act
 `Sym^n(std)⊗det^{−n−v}`, the twist `Representation.charTwist` of `TauCeti.symPowerRep` by
 `det^{−n−v}`. When `n!` is a unit in `R` this is the contragredient of `Sym^n(std)⊗det^v`, the form
 used in §2.5. The dictionary to the sources' weights is `k_σ=n_σ+2`, `w_σ=v_σ+n_σ+1` (Buzzard,
-*Eigenvarieties*, §8, p. 70). *Needs:* §§0.4, 1.2; Mathlib `MvPolynomial.restrictSupport`,
+*Eigenvarieties*, §9, p. 70). *Needs:* §§0.4, 1.2; Mathlib `MvPolynomial.restrictSupport`,
 `SymmetricPower`; Tau Ceti `TauCeti.symPowerRep`, `Representation.charTwist`.
 
 - A scalar `uI` in the factor `σ` acts by `u^{n_σ+2v_σ}`.
@@ -1084,6 +1157,217 @@ space.) *Needs:* ALS.F.5, F.7, 1.1, 1.3, 5b.1, 5b.5.
   restricts to two functions on `H^3`, not to one per ideal class; for `𝔫=𝒪_F` the two counts
   agree.
 
+### 2.8 Holomorphic forms at the split real places
+
+Let `F` be totally real and `D` a quaternion division algebra over `F`, definite or not; §§2.8,
+2.9 and 3.5 treat only such `D`, and their analysis is over `ℂ`. For them the quotients
+`Γ̄_i\𝔥^{Σ_s}` below are compact (Finiteness), so no condition at cusps arises. Write `Σ_s` for
+the real places `τ` with `D⊗_{F,τ}ℝ≃M₂(ℝ)` and `Σ_r` for those with `D⊗_{F,τ}ℝ≃ℍ`; either set
+may be empty. Fix `ℝ`-algebra isomorphisms `ι_τ:D⊗_{F,τ}ℝ≃M₂(ℝ)` for `τ∈Σ_s` and `ℂ`-algebra
+isomorphisms `ι_τ:D⊗_{F,τ}ℂ≃M₂(ℂ)` for `τ∈Σ_r`. Write `𝔥` for the upper half-plane (Mathlib
+`UpperHalfPlane`; `ℍ` stays Hamilton's quaternions) and `Dˣ₊` for the elements of `Dˣ` whose
+reduced norm is positive at every `τ∈Σ_s`, a normal subgroup of index at most `2^{#Σ_s}`
+containing `Fˣ`; it acts on `𝔥^{Σ_s}` by `(γz)_τ=ι_τ(γ)z_τ`, as `det ι_τ(γ)=τ(nrd γ)`
+(AdelicAlgebraicGroups §4.6). A weight consists of `k:Σ_s→ℤ`, `n:Σ_r→ℕ` and `v` from the real
+places to `ℤ`. The coefficient module is §1.3's `W=L_{n,v}(ℂ)` on the label set `Σ_r`, a right
+`Dˣ`-module through `γ↦(ι_τ(γ))_{τ∈Σ_r}`; for `Σ_r=∅` it is `ℂ` with the trivial action. For
+`x=(x_τ)` in
+`G⁺=∏_{τ∈Σ_s}GL₂⁺(ℝ)×∏_{τ∈Σ_r}GL₂(ℂ)`, `x_τ=((a_τ,b_τ),(c_τ,d_τ))`, and `f:𝔥^{Σ_s}→W` put
+
+```text
+(f|_{k,v}x)(z) = ∏_{τ∈Σ_s} det(x_τ)^{v_τ}(c_τz_τ+d_τ)^{−k_τ} · f(xz)|(x_τ)_{τ∈Σ_r},
+```
+
+with `xz` formed from the components at `Σ_s`, and `f|_{k,v}γ=f|_{k,v}(ι_τ(γ))_τ` for `γ∈Dˣ₊`. For a
+compact open `U⊂D_fˣ`, `M^{hol}_{k,n,v}(U)` is the `ℂ`-vector space of the `φ:𝔥^{Σ_s}×D_fˣ→W` such
+that, writing `φ_g=φ(·,g)`: (i) every `φ_g` is holomorphic; (ii) `φ_{gu}=φ_g` for `u∈U`; (iii)
+`φ_{γg}|_{k,v}γ=φ_g` for `γ∈Dˣ₊`, that is
+`φ(γz,γg)|γ=∏_{τ∈Σ_s}τ(nrd γ)^{−v_τ}(c_τz_τ+d_τ)^{k_τ}·φ(z,g)` with `ι_τ(γ)=((a_τ,b_τ),(c_τ,d_τ))`.
+At `τ∈Σ_s` with `v_τ=k_τ−1` the factor of the slash is `det(x_τ)^{k_τ−1}(c_τz_τ+d_τ)^{−k_τ}`,
+Mathlib's `ModularForm.slash_def` on `GL₂⁺(ℝ)`. The
+**central exponent** is `ξ_τ=2v_τ−k_τ` for `τ∈Σ_s` and `ξ_τ=n_τ+2v_τ` for `τ∈Σ_r`; by §1.3's rule
+for scalars, `f|_{k,v}t=∏_ττ(t)^{ξ_τ}·f` for `t∈Fˣ`.
+
+- **Actions.** `|_{k,v}` is a right action of `G⁺` preserving holomorphy: `f|_{k,v}1=f` and
+  `(f|_{k,v}x)|_{k,v}y=f|_{k,v}(xy)`, by `j(xy,z)=j(x,yz)j(y,z)` for `j(x,z)=cz+d`, multiplicativity
+  of `det` and the right-action law of §1.3. Right translation `(r_hφ)(z,g)=φ(z,gh)`, `h∈D_fˣ`,
+  commutes with the slash, satisfies `r_hr_{h′}=r_{hh′}`, and is an isomorphism
+  `M^{hol}_{k,n,v}(U)→M^{hol}_{k,n,v}(hUh⁻¹)` with inverse `r_{h⁻¹}`.
+- **Levels.** For compact open `U′⊂U`, `M^{hol}_{k,n,v}(U)⊂M^{hol}_{k,n,v}(U′)` as sets of
+  functions, and the trace `(tr φ)(z,g)=Σ_{u∈U/U′}φ(z,gu)` maps back with `tr∘res=[U:U′]·id`. The
+  union over all `U` is a representation of `D_fˣ` through `r` whose `U`-invariants are
+  `M^{hol}_{k,n,v}(U)`.
+- **Components.** `Dˣ₊\D_fˣ/U` is finite: it maps onto `Cl(U)` (§0.3, AdelicAlgebraicGroups §5.3),
+  with fibre over the class of `x` the quotient of `Dˣ/Dˣ₊` by the image of `Dˣ∩xUx⁻¹`. For
+  representatives `c_1,…,c_h` put `Γ_i⁺=Dˣ₊∩c_iUc_i⁻¹`, which contains `Fˣ∩U`. Then
+  `φ↦(φ_{c_i})_i` is an isomorphism onto `⊕_iM_{k,n,v}(Γ_i⁺)`, where `M_{k,n,v}(Γ)` consists of the
+  holomorphic `f:𝔥^{Σ_s}→W` with `f|_{k,v}γ=f` for `γ∈Γ`. The inverse is
+  `φ(z,γc_iu)=(f_i|_{k,v}γ⁻¹)(z)`, well defined because `γc_iu=γ′c_iu′` forces `γ′⁻¹γ∈Γ_i⁺`. So a
+  function satisfying (ii) and (iii) is a form exactly when each `φ_{c_i}` is holomorphic.
+  Replacing `c_i` by `δc_iu`, `δ∈Dˣ₊`, `u∈U`, replaces `Γ_i⁺` by `δΓ_i⁺δ⁻¹` and `φ_{c_i}` by
+  `φ_{c_i}|_{k,v}δ⁻¹`.
+- **Central units.** `Fˣ∩U` is a subgroup of finite index of `𝒪_Fˣ`, and for `ε` in it (ii) and
+  (iii) give `(∏_ττ(ε)^{ξ_τ}−1)φ=0`. So `M^{hol}_{k,n,v}(U)=0` unless `∏_ττ(ε)^{ξ_τ}=1` on `Fˣ∩U`,
+  which forces `ξ` to be parallel by Dirichlet's unit theorem, as in §1.3.
+- **Twist.** For `γ∈Dˣ₊` the reduced norm is totally positive (AdelicAlgebraicGroups §4.6), so
+  `|nrd γ|_f=∏_ττ(nrd γ)⁻¹` (§0.2). Hence `φ↦|nrd|_fφ`, `(z,g)↦|nrd g|_fφ(z,g)`, is an isomorphism
+  `M^{hol}_{k,n,v}(U)→M^{hol}_{k,n,v+1}(U)`, where `v+1` raises `v` by one at every real place and
+  `ξ` by two, and `r_h(|nrd|_fφ)=|nrd h|_f·|nrd|_f·r_hφ`.
+- **Splittings.** Every other choice is `ι′_τ=x_τι_τx_τ⁻¹` with `x_τ` in `GL₂(ℝ)`, resp. `GL₂(ℂ)`
+  (Tau Ceti `TauCeti.skolemNoether`). For `D` not split and `x∈G⁺` (so `det x_τ>0` on `Σ_s`),
+  `φ↦((z,g)↦(φ_g|_{k,v}x⁻¹)(z))` carries the space formed with `ι` onto the space formed with `ι′`
+  and commutes with every `r_h`, because the slash on `G⁺` does not involve `ι` and
+  `ι′(γ)=xι(γ)x⁻¹`. For `y∈Dˣ`, `φ↦((z,g)↦φ(z,yg))` carries the space formed with `ι` onto the
+  space formed with `γ↦ι(yγy⁻¹)` and commutes with every `r_h`: (iii) for the new function at `γ`
+  is (iii) for `φ` at `yγy⁻¹`, which lies in `Dˣ₊` as `Dˣ₊` is normal. Given any `x`, choose
+  `y∈Dˣ` with `τ(nrd y)` of the sign of `det x_τ` for `τ∈Σ_s` (AdelicAlgebraicGroups §4.6's global
+  norm image, with weak approximation in `F`, AdelicAlgebraicGroups §4.1); then
+  `x′=xι(y)⁻¹∈G⁺` and `ι′(γ)=x′ι(yγy⁻¹)x′⁻¹`, so the two maps together identify the spaces formed
+  with `ι` and `ι′`, compatibly with every `r_h`: up to these isomorphisms the space does not
+  depend on the splittings. A conjugator of negative determinant at `τ∈Σ_s` does not act through
+  the slash (Checks).
+- **Finiteness.** `M^{hol}_{k,n,v}(U)` is finite dimensional. For
+  `Σ_s=∅` the components are the invariants `W^{Γ_i⁺}`. Let `Σ_s≠∅` and `ξ` be parallel (otherwise
+  the space is `0`). The group `Γ̄_i=Γ_i⁺/(Fˣ∩U)` acts faithfully on `𝔥^{Σ_s}` (an element acting
+  trivially is scalar under some `ι_τ`, hence lies in `F`) and properly discontinuously: it contains
+  with finite index the image of the reduced-norm-one elements of `Γ_i⁺`, which is discrete in
+  `∏_{τ∈Σ_s}SL₂(ℝ)` because `Γ_i⁺` lies in the unit group of an order and `∏_{τ∈Σ_r}(D⊗_{F,τ}ℝ)¹`
+  is compact (for `#Σ_s=1` and `D=ℍ[F,a,b]`, the discreteness of the image in `PSL₂(ℝ)` is Tau
+  Ceti `TauCeti.RealSplitting.discreteTopology_normOneImage`). The quotient is
+  compact: AdelicAlgebraicGroups §3.4 (*Arithmetic quotients of anisotropic groups are compact*),
+  applied to `SL_1(D)` and then to `GL_1(D)`, whose derived group is `D¹` (§0.1), makes
+  `(Dˣ∩c_iUc_i⁻¹)\(D_∞ˣ/A)` compact for `A` the positive real scalars, and `x↦x·(i,…,i)` maps the
+  open and closed subgroup of `D_∞ˣ` of reduced norm positive at `Σ_s` onto `𝔥^{Σ_s}`, equivariantly
+  for the finite-index subgroup `Γ_i⁺`. Fix a positive definite Hermitian form `⟨,⟩_W` on `W`
+  invariant under the compact group `∏_{τ∈Σ_r}ι_τ((D⊗_{F,τ}ℝ)¹)` (average any one over it); as a
+  positive scalar `t` acts on the factor `τ` by `t^{n_τ+2v_τ}` (§1.3),
+  `‖a|x‖_W=∏_{τ∈Σ_r}nrd(x_τ)^{ξ_τ/2}‖a‖_W` for `x∈∏_{τ∈Σ_r}(D⊗_{F,τ}ℝ)ˣ`. With
+  `Im(γz)_τ=τ(nrd γ)Im z_τ/|c_τz_τ+d_τ|²` and `∏_ττ(nrd γ)=|nrd γ|_f⁻¹=1` for `γ` in the compact
+  `c_iUc_i⁻¹` (§0.2), the function `‖f(z)‖_W∏_{τ∈Σ_s}(Im z_τ)^{k_τ/2}` is `Γ_i⁺`-invariant for
+  `f∈M_{k,n,v}(Γ_i⁺)`, so its supremum `‖f‖_∞` is finite. The closed unit ball of `‖·‖_∞` is
+  compact: by Montel's theorem (Tau Ceti `TauCeti.montel`, on the open set `𝔥^{Σ_s}⊂ℂ^{Σ_s}` with
+  values in `W`, where the ball is locally bounded) a sequence in it has a subsequence converging
+  locally uniformly to a holomorphic `f` in the ball, and the convergence is uniform on a compact
+  set whose `Γ̄_i`-translates cover `𝔥^{Σ_s}`, hence in `‖·‖_∞`. So `M_{k,n,v}(Γ_i⁺)` is finite
+  dimensional.
+
+*Needs:* §§0.1–0.3, 1.3; AdelicAlgebraicGroups §§3.4, 4.1, 4.6, 5.3; Mathlib `UpperHalfPlane`,
+`ModularForm.slash_def`, `NumberField.Units.dirichletUnitTheorem.unitLattice_span_eq_top`; Tau Ceti
+`TauCeti.skolemNoether`, `TauCeti.montel`, `TauCeti.RealSplitting.discreteTopology_normOneImage`.
+
+**Checks.**
+- For `Σ_s=∅`, `n=0` and `v=0` the space is the `ℂ`-valued functions on `Cl(U)`, of dimension
+  `#Cl(U)`, as for §2.2's classical forms.
+- For an indefinite division algebra over `ℚ` (`Σ_s` the real place, `Σ_r=∅`, `ξ=2v−k`) and `U`
+  the units of an order, `−1∈Fˣ∩U`; for odd `k`, `ξ` is odd and (ii), (iii) at `ε=−1` give
+  `φ=−φ`, so the space is `0` at every such level.
+- For Hamilton's algebra over `ℚ` (`Σ_s=∅`) with `n=1`, `v=0`, `ξ=1` is odd and `−1∈Fˣ∩U` kills the
+  space at every level containing `−1`, as in §1.3's Check on `−I`.
+- Orientation: conjugating `ι_τ`, `τ∈Σ_s`, by `diag(1,−1)` sends `((a,b),(c,d))` to
+  `((a,−b),(−c,d))`; `z_τ↦−z̄_τ` intertwines the two Möbius actions but replaces `c_τz_τ+d_τ` by its
+  complex conjugate, so it carries forms for one splitting to antiholomorphic solutions of the other
+  transformation law. So the slash map of Splittings needs `det x_τ>0`, and the two spaces are
+  identified through the translation by a `y∈Dˣ` whose reduced norm is negative at this `τ` and
+  positive at the other places of `Σ_s`.
+
+### 2.9 Comparisons of holomorphic forms
+
+Keep §2.8's notation.
+
+- **Definite algebras.** Let `Σ_s=∅`, that is `D` totally definite: `𝔥^∅` is a point, (i) is empty
+  and (iii) reads `φ(γgu)=ρ(γ)φ(g)` with `ρ(γ)a=a|γ⁻¹`, so `M^{hol}_{k,n,v}(U)` is
+  AutomorphicFormsOnReductiveGroups §7.4's rational covariance model over `ℂ` for `ρ`. If each `ι_τ`
+  is the base change along `ι:E↪ℂ` of a splitting `D⊗_{F,τ′}E≃M₂(E)`, `τ=ι∘τ′`, for a field `E` as
+  in §2.5, evaluation at the `c_i` identifies it with `M_E(U,λ)⊗_{E,ι}ℂ`, `λ_τ=(n_τ+v_τ,v_τ)`, the
+  space that §2.5 realises by cuspidal automorphic representations; for `n=0`, `v=0` it is §2.1's
+  `M(U,ℂ)`, the `ℂ`-valued functions on `Cl(U)`.
+- **One split place.** Let `#Σ_s=1`: the `Γ̄_i\𝔥` are compact Shimura curves and the components
+  are their `W`-valued holomorphic forms, `W` carrying the coefficients of the `[F:ℚ]−1` ramified
+  real places. For `D=ℍ[F,a,b]`, Tau Ceti's
+  `TauCeti.RealSplitting` is such a splitting at the split place, with `det ι_τ=τ∘nrd`
+  (`TauCeti.RealSplitting.det_splitting`), any two at one place conjugate in `GL₂(ℝ)`
+  (`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`), and the image in `PSL₂(ℝ)` of the
+  reduced-norm-one units of an order (`TauCeti.RealSplitting.normOneImage`) discrete
+  (`TauCeti.RealSplitting.discreteTopology_normOneImage`).
+- **Automorphic forms.** Let `G=GL_1(D)` (§0.1), `G(F_∞)=D_∞ˣ=∏_τ(D⊗_{F,τ}ℝ)ˣ` (§2.4), `D_∞ˣ₊`
+  its elements whose reduced norm is positive at every `τ∈Σ_s`, `K_∞` the maximal compact subgroup
+  (ALS.F.1) with component `ι_τ⁻¹(O(2))` at `τ∈Σ_s` and `(D⊗_{F,τ}ℝ)¹` at `τ∈Σ_r`, and
+  `z₀=(i)_{τ∈Σ_s}`. By AdelicAlgebraicGroups §4.6's global norm image and weak approximation in
+  `F` (its §4.1), `Dˣ` meets every coset of `D_∞ˣ₊` in `D_∞ˣ`, so every element of `D_𝔸ˣ` is
+  `γg_∞g_f` with `γ∈Dˣ`, `g_∞∈D_∞ˣ₊` and `g_f∈D_fˣ`. For `φ∈M^{hol}_{k,n,v}(U)` put
+
+      Φ_φ(γ g_∞ g_f) = (φ_{g_f} |_{k,v} (ι_τ(g_∞))_τ)(z₀) ∈ W;
+
+  two decompositions differ by some `δ∈Dˣ₊`, and (iii) with the right-action law gives the same
+  value. Write `R(X)` for the derivative of right translation along `X∈Lie(D_∞ˣ)`, extended
+  `ℂ`-linearly to `𝔤`, and at `τ∈Σ_s` put `κ_θ=((cos θ,sin θ),(−sin θ,cos θ))`,
+  `H_τ=ι_τ⁻¹((0,−i),(i,0))` and `X_τ^±=ι_τ⁻¹(½((1,±i),(±i,−1)))`, so that `[H_τ,X_τ^±]=±2X_τ^±`
+  and `[X_τ^+,X_τ^−]=H_τ`. Through `ι_τ` these are Tau Ceti's `TauCeti.compactCartanH`,
+  `TauCeti.compactCartanX` and `TauCeti.compactCartanY`, with the brackets
+  `TauCeti.lie_compactCartanH_compactCartanX`, `TauCeti.lie_compactCartanH_compactCartanY` and
+  `TauCeti.lie_compactCartanX_compactCartanY`; `κ_θ=exp(θJ)` for `J=TauCeti.gl2RotationGenerator`,
+  and `diag(1,−1)` is `TauCeti.compactCartanReflection`
+  (`TauCeti/RepresentationTheory/GL2/CompactCartan.lean`). The target is their action through `R`
+  on the `Φ_φ` below: (3) and the value of the Casimir. Then:
+  (1) `Φ_φ` is left `Dˣ`-invariant, right `U`-invariant and smooth, `Φ_{r_hφ}(g)=Φ_φ(gh)`, and
+  `Φ_{|nrd|_fφ}=|nrd|_𝔸·Φ_φ` by the product formula (§0.2);
+  (2) `Φ_φ(g·ι_τ⁻¹(tκ_θ))=t^{ξ_τ}e^{ik_τθ}Φ_φ(g)` for `τ∈Σ_s` and `t∈ℝˣ`, and
+  `Φ_φ(gx)=Φ_φ(g)|ι_τ(x)` for `τ∈Σ_r` and `x∈(D⊗_{F,τ}ℝ)ˣ`;
+  (3) `R(X_τ^−)Φ_φ=0` for `τ∈Σ_s`, since for `F_f(x)=(f|_{k,v}x)(i)` on `GL₂⁺(ℝ)`, `R(X^−)F_f` is
+  the function `F_h` formed in weight `(k−2,v−1)` from `h=−2iy²∂f/∂z̄`;
+  (4) `φ_{g_f}(z)=∏_{τ∈Σ_s}y_τ^{−k_τ/2}·Φ_φ(g_f·ι⁻¹(b_z))` with `z_τ=x_τ+iy_τ` and
+  `b_{z,τ}=((y_τ^{1/2},x_τy_τ^{−1/2}),(0,y_τ^{−1/2}))`, so `φ↦Φ_φ` is injective, and this formula
+  inverts it on the smooth `W`-valued functions with the invariances of (1), (2) and (3): (iii)
+  follows from left `Dˣ`-invariance, (2) and `xb_z=b_{xz}·det(x)^{1/2}κ_θ` for `x∈GL₂⁺(ℝ)` and
+  some `θ`, and holomorphy from (3).
+  The coordinates `λ∘Φ_φ`, `λ∈W^∨`, are automorphic forms (ALS.F.6),
+  hence cusp forms (§2.4): they are `K_∞`-finite by (2), the translates by `ι_τ⁻¹(diag(1,−1))`
+  having weight `−k_τ`; `Z(𝔤)` acts on them by the character below; and they are `|nrd|_𝔸^{ξ/2}`
+  times bounded functions, as `|nrd g|_𝔸^{−ξ/2}Φ_φ(g)` is continuous on the compact
+  `A_∞Dˣ\D_𝔸ˣ/U`, the finite union of §2.8's compact quotients, so they have moderate growth.
+  Hence `φ↦Φ_φ` is an isomorphism onto the `W`-valued functions with coordinates in `𝒜(Dˣ)` that
+  are right `U`-invariant and satisfy (2) and (3).
+  In §2.4's terms, `Z(𝔤)` acts on `Φ_φ` through `R` by a character. At `τ∈Σ_s` the centre `ℂ·1_τ`
+  of `𝔤_τ` acts by `ξ_τ` and the Casimir `Ω_τ=H_τ²/4+(X_τ^+X_τ^−+X_τ^−X_τ^+)/2` (Tau Ceti
+  `TauCeti.gl2Casimir`, `TauCeti.gl2Casimir_apply`) by `(k_τ/2)(k_τ/2−1)`, from
+  `R(H_τ)Φ_φ=k_τΦ_φ` and (3); at `τ∈Σ_r` it acts through `x·λ=λ(·|x)` on `W^∨`, which is
+  `Sym^{n_τ}⊗det^{v_τ}` through `ι_τ` (§2.5). As `Sym^m⊗det^b` has Casimir `(m/2)(m/2+1)` and
+  central exponent `m+2b`, if `k_τ≥2` for every `τ∈Σ_s` this is the character of `ι(V_μ)`
+  (ALS.F.7) with `μ_τ=(v_τ−1,v_τ−k_τ+1)` at `τ∈Σ_s` and `μ_τ=(n_τ+v_τ,v_τ)` at
+  `τ∈Σ_r`, so `J_{V_μ}Φ_φ=0`; a weight `k_τ=1` gives `−1/4`, the Casimir of no `Sym^m`. Let `ξ` be
+  parallel. By (ii) and (iii), `r_z` acts on `M^{hol}_{k,n,v}(U)` by
+  `∏_ττ(a)^{−ξ_τ}` for `z=au`, `a∈Fˣ`, `u∈𝔸_{F,f}ˣ∩U`, and these `z` form a subgroup of finite index
+  of `𝔸_{F,f}ˣ`; so `M^{hol}_{k,n,v}(U)` is the sum of the subspaces `M^{hol}_{k,n,v}(U,ω)` on which
+  `r_z=ω(z)` for `z∈𝔸_{F,f}ˣ`, over the finitely many continuous `ω:Fˣ\𝔸_Fˣ→ℂˣ` trivial on
+  `𝔸_{F,f}ˣ∩U` with archimedean component `t↦∏_τt_τ^{ξ_τ}`, which is the central character of
+  `ι(V_μ)` when `μ` is defined. When `k_τ≥2` for every `τ∈Σ_s`, the `K_∞`-map sending `e_k⊗λ` to
+  `λ∘Φ_φ` identifies `M^{hol}_{k,n,v}(U,ω)` with the maps in
+  `Hom_{K_∞}(σ_k⊗W^∨,𝒜_{V_μ}(U,ω))` whose values on `e_k⊗W^∨` are killed by every `R(X_τ^−)`; here
+  `σ_k=⊗_{τ∈Σ_s}σ_{k_τ}`, `σ_{k_τ}` is the two-dimensional representation of `O(2)` with
+  `SO(2)`-weights `±k_τ`, `e_k` is its vector of weights `(k_τ)_τ`, and `K_∞` acts on `W^∨` through
+  its factors at `Σ_r`, by `⊗_{τ∈Σ_r}Sym^{n_τ}`. For `Σ_s=∅`, `μ` is §2.5's `λ` and `σ_k⊗W^∨` is
+  `ι(V_λ)` restricted to `K_∞`.
+
+*Needs:* §§0.1–0.3, 1.3, 2.1, 2.4, 2.5, 2.8; AdelicAlgebraicGroups §§3.4, 4.1, 4.6, 5.3;
+ArithmeticLocallySymmetricSpaces §§ALS.F.1, ALS.F.6, ALS.F.7; AutomorphicFormsOnReductiveGroups §7.4;
+Tau Ceti `TauCeti.compactCartanH`, `TauCeti.compactCartanX`, `TauCeti.compactCartanY`,
+`TauCeti.lie_compactCartanH_compactCartanX`, `TauCeti.lie_compactCartanH_compactCartanY`,
+`TauCeti.lie_compactCartanX_compactCartanY`, `TauCeti.gl2RotationGenerator`,
+`TauCeti.compactCartanReflection`, `TauCeti.gl2Casimir`, `TauCeti.gl2Casimir_apply`,
+`TauCeti.RealSplitting`, `TauCeti.RealSplitting.det_splitting`,
+`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`, `TauCeti.RealSplitting.normOneImage`,
+`TauCeti.RealSplitting.discreteTopology_normOneImage`.
+
+**Checks.**
+- For `D` indefinite over `ℚ`: at `k=2`, `v=1` the centre acts by `ξ=0` and the Casimir by
+  `1·0=0`, the values on `Sym^0`, so `μ=(0,0)` and `V_μ` is trivial; at `k=12`, `v=11` they are
+  `ξ=10` and `6·5=30=(10/2)(10/2+1)`, so `μ=(10,0)` and `V_μ|_{SL₂}=Sym^{10}=Sym^{k−2}`.
+- The holomorphy condition is the lowering one: with `k=v=0`, `R(X^−)F_f` at the identity is `0`
+  for `f(z)=z` and `−2i` for `f(z)=z̄`, the value of `−2iy²∂f/∂z̄` at `i`, while with `k=2`, `v=1`
+  and `f=1`, `R(X^+)F_f` at the identity is `2`.
+- Weight one: `(1/2)(1/2−1)=−1/4`, whereas `(m/2)(m/2+1)≥0` for `m≥0`; so the forms with some
+  `k_τ=1` are automorphic forms in no `𝒜_W(U,ω)` of §2.4.
+
 ### Examples
 
 The infinite stabilisers of Layer 0's Examples are conjugates of the `Γ_x` of §2.6; no
@@ -1098,6 +1382,10 @@ AdelicAlgebraicGroups §§4.5, 5.3; ArithmeticLocallySymmetricSpaces ALS.F.1, F.
 1.1, 1.3, 3.1, 5b.1, 5b.4, 5b.5; PadicFunctionalAnalysis §§0.3, 1.1, 2.2; KleinianGroups Layers 0
 and 3; Tau Ceti `TauCeti.SU2.symPower`, `TauCeti.skolemNoether`, `TauCeti.HasPr.of_retract`;
 Mathlib `Representation.averageMap`, `Representation.isProj_averageMap`.
+§§2.8–2.9 also use AdelicAlgebraicGroups §§3.4, 4.1, 4.6; Mathlib `UpperHalfPlane`,
+`ModularForm.slash_def`; Tau Ceti `TauCeti.montel`, the real splittings `TauCeti.RealSplitting`, and
+the compact Cartan basis and Casimir `TauCeti.gl2Casimir` of
+`TauCeti/RepresentationTheory/GL2/CompactCartan.lean`.
 
 ## Layer 3: Hecke operators and compactness
 
@@ -1205,6 +1493,144 @@ CompactOperators §§0.1–0.3; Tau Ceti `ContinuousLinearMap.IsRowCompact`.
 - An individual `U_v` at one of two analytic places is not compact: it leaves the other place's
   infinite-dimensional factor uncontracted.
 
+### 3.5 Hermitian pairings and Hecke adjoints over `ℂ`
+
+Keep §2.8's notation with `D` a division algebra, so that the spaces `M^{hol}_{k,n,v}(U)` are finite
+dimensional; `Σ_s=∅` is the definite case, with complex coefficients in every weight `(n,v)`. Assume
+`ξ` parallel with value `ξ`, the spaces being `0` otherwise (§2.8), and take §2.8's invariant form
+`⟨,⟩_W` conjugate-linear in the first variable, as Mathlib's `inner`. It is unique up to a positive
+scalar: `∏_{τ∈Σ_r}ι_τ((D⊗_{F,τ}ℝ)¹)` is conjugate to a product of copies of `SU(2)` (Tau Ceti
+`TauCeti.skolemNoether`), under which `W` is irreducible: each factor `Sym^{n_τ}` is (Tau Ceti
+`TauCeti.SU2.isIrreducible_symPower`), and over `ℂ` an external tensor product of a
+finite-dimensional irreducible representation of one group and an irreducible representation of
+another is irreducible (Tau Ceti `Representation.isIrreducible_externalTensor`), applied by
+induction on `#Σ_r`. For `φ,ψ∈M^{hol}_{k,n,v}(U)` put
+
+```text
+P(φ,ψ)(z,g) = ⟨φ(z,g),ψ(z,g)⟩_W · ∏_{τ∈Σ_s}(Im z_τ)^{k_τ} · |nrd g|_f^{−ξ}.
+```
+
+Under `(z,g)↦(γz,γg)`, `γ∈Dˣ₊`, the first two factors are multiplied by
+`∏_ττ(nrd γ)^{−ξ}=|nrd γ|_f^{ξ}`, by (iii), `Im(γz)_τ=τ(nrd γ)Im z_τ/|c_τz_τ+d_τ|²`, §2.8's rule
+for `‖a|x‖_W` and §0.2, and the last by `|nrd γ|_f^{−ξ}`; so `P(φ,ψ)` is invariant under
+`(z,g)↦(γz,γgu)`, `u∈U`. For a continuous function `Φ` with this invariance and the `c_i`, `Γ_i⁺` of
+§2.8, with `Γ̄_i=Γ_i⁺/(Fˣ∩U)`, put
+
+```text
+I_U(Φ) = Σ_i (#Γ̄_i)⁻¹ · Φ(c_i)                       if Σ_s = ∅,
+I_U(Φ) = Σ_i ∫_{Γ̄_i\𝔥^{Σ_s}} Φ(z,c_i) dμ(z)          if Σ_s ≠ ∅,
+```
+
+and `⟨φ,ψ⟩_U=I_U(P(φ,ψ))`. For `Σ_s=∅` the group `Γ̄_i` is finite (AdelicAlgebraicGroups §5.3; after
+conjugation by `c_i` it is `Γ_{c_i}/(Fˣ∩U)` of Convention 7). For `Σ_s≠∅` the integral is over a
+measurable fundamental domain (Mathlib `MeasureTheory.IsFundamentalDomain`) of the faithful,
+properly discontinuous action of `Γ̄_i` with compact quotient (§2.8), for the `∏GL₂⁺(ℝ)`-invariant
+measure `dμ=∏_{τ∈Σ_s}(Im z_τ)^{−2}dx_τdy_τ`, `z_τ=x_τ+iy_τ`, the product (Mathlib
+`MeasureTheory.Measure.pi`) of Mathlib's invariant measure on `UpperHalfPlane`
+(`UpperHalfPlane.volume_def`). Such a domain exists by Tau Ceti
+`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`: `Γ̄_i` is
+countable, and the points of `𝔥^{Σ_s}` with nontrivial stabiliser in `Γ̄_i` form a countable, hence
+`μ`-null, set, because a nontrivial element of `Γ̄_i` lies outside `F` and so is nonscalar under
+every `ι_τ` (§2.8, Finiteness), and a nonscalar element of `GL₂⁺(ℝ)` fixes at most one point of
+`𝔥`.
+
+For `Σ_s=∅`, `I_U(Φ)` is Tau Ceti's class sum `TauCeti.doubleCosetClassSum` for the images of `Dˣ`
+and `U` in `D_fˣ/Fˣ`, whose stabilisers are the `Γ̄_i`, and its change of level
+`TauCeti.doubleCosetClassSum_comp_mul_right` gives `⟨φ,ψ⟩_{U′}=[U:U′(Fˣ∩U)]·⟨φ,ψ⟩_U` below, with
+the mass formula `TauCeti.orbitMass_eq_relIndex_mul_of_le` as its case `Φ=1`. For trivial
+coefficients (`n=0`, `v=0`, `⟨a,b⟩_W=āb`), `⟨φ,ψ⟩_U` is Tau Ceti's bilinear
+`TauCeti.stabilizerWeightedPairing` of `φ̄` and `ψ` for the action `h·(Dˣx)=Dˣxh⁻¹` of `D_fˣ/Fˣ`,
+and the trace adjunction and `T_η^*=T_{η⁻¹}` below are
+`TauCeti.stabilizerWeightedPairing_levelTrace` and `TauCeti.stabilizerWeightedPairing_heckeOperator`
+for `TauCeti.levelTrace` and `TauCeti.heckeOperator` (whose trace runs over `U/U′(Fˣ∩U)`, §2.8's
+over `U/U′`). When the `Γ_{c_i}` are finite (`F=ℚ`) and the coefficient action preserves `⟨,⟩_W`
+(`ξ=0`), Tau Ceti's `Representation.weightSpaceCoindClassSumInnerCore` is the `W`-valued inner
+product with the weights `1/#Γ_{c_i}=1/(#Γ̄_i·#(Fˣ∩U))`, and `Representation.coindPairing` its
+class-integral form. For `#Σ_s=1`, `W=ℂ` and `⟨a,b⟩_W=āb`, the first two factors of `P` are
+Mathlib's `UpperHalfPlane.petersson k_τ φ_g ψ_g` (for `⟨a,b⟩_W=cāb` they are `c` times it), with
+transformation law `UpperHalfPlane.petersson_slash`, and Tau Ceti's `UpperHalfPlane.peterssonInner`
+is its integral over a set. The targets here go beyond these: the Hermitian pairing with
+coefficients over every totally real `F`, for every central exponent `ξ` and every `Σ_s`, its
+exact dependence on the level, and the adjoint formula with the factor `|nrd η|_f^{−ξ}`.
+
+- **Inner product.** `I_U` does not depend on the representatives or on the fundamental domain
+  (Mathlib `MeasureTheory.IsFundamentalDomain.setIntegral_eq`, as `μ` is invariant), and
+  `⟨,⟩_U` is conjugate-linear in the first variable, linear in the second, Hermitian and positive
+  definite: `P(φ,φ)` is continuous and nonnegative, and it vanishes on every `𝔥^{Σ_s}×{c_i}` only
+  for `φ=0` (§2.8). So `M^{hol}_{k,n,v}(U)` is a finite-dimensional inner product space (Mathlib
+  `InnerProductSpace`).
+- **Level and translation.** For compact open `U′⊂U` and `Φ` invariant at level `U′`,
+  `I_{U′}(Φ)=[Fˣ∩U:Fˣ∩U′]⁻¹·I_U(Σ_{u∈U/U′}Φ(·,·u))`. Indeed the classes of `Dˣ₊\D_fˣ/U′` over `c_i`
+  correspond to the orbits `O` of `c_i⁻¹Γ_i⁺c_i` on `U/U′` (§0.3), on which `Fˣ∩U` acts freely
+  through `(Fˣ∩U)/(Fˣ∩U′)`, and the class of `O` contributes `[Fˣ∩U:Fˣ∩U′]⁻¹` times the term of
+  `c_i` for the function `Σ_{u∈O}Φ(·,·u)` (by orbit and stabiliser for `Σ_s=∅`, by unfolding the
+  covering of `Γ̄_i\𝔥^{Σ_s}` for `Σ_s≠∅`). Also `I_{hUh⁻¹}(r_hΦ)=I_U(Φ)` for `h∈D_fˣ`. Hence, with
+  §2.8's trace, `⟨tr f,ψ⟩_U=[Fˣ∩U:Fˣ∩U′]·⟨f,ψ⟩_{U′}` for `f` of level `U′` and `ψ` of level `U`;
+  `⟨φ,ψ⟩_{U′}=[U:U′(Fˣ∩U)]·⟨φ,ψ⟩_U` for `φ,ψ` of level `U`, where
+  `[U:U′(Fˣ∩U)]=[U:U′]/[Fˣ∩U:Fˣ∩U′]`; and `⟨r_hφ,r_hψ⟩_{hUh⁻¹}=|nrd h|_f^{ξ}⟨φ,ψ⟩_U`.
+- **Adjoints.** ArithmeticLocallySymmetricSpaces ALS.3.1 makes `M^{hol}_{k,n,v}(U)`, the
+  `U`-invariants of the representation `r` of §2.8, a module over the Hecke ring of `(D_fˣ,U)`. Put
+  `T_η=[Uη⁻¹U]` there, that is `(T_ηφ)(z,g)=Σ_tφ(z,gx_t⁻¹)` for `UηU=⊔_tUx_t`: §3.1's operator with
+  trivial coefficient action at the finite places (Convention 9). Then
+
+      ⟨T_ηφ,ψ⟩_U = |nrd η|_f^{−ξ}·⟨φ,T_{η⁻¹}ψ⟩_U,   that is   T_η^* = |nrd η|_f^{−ξ}·T_{η⁻¹}
+
+  (Mathlib `LinearMap.adjoint`), because `T_η` is `r_{η⁻¹}` followed by the trace from `U∩η⁻¹Uη` to
+  `U` (ALS.3.1), `Fˣ∩η⁻¹Uη=Fˣ∩U`, and the level and translation identities apply.
+- **Good places.** Let `S` be a finite set of finite places such that for `v∉S`, `D` splits at `v`,
+  the splitting is fixed and `U=U_vU^v` with `U_v=GL₂(𝒪_v)`, and let `T_v=T_{η_v}`,
+  `η_v=diag(ϖ_v,1)`, and `S_v=T_{ϖ_v}` be as in §3.1. §3.1's inversion formula `T_{η_v⁻¹}=S_v⁻¹T_v`
+  holds here by the same identity `Uη_v⁻¹U=ϖ_v⁻¹Uη_vU`, and `|nrd η_v|_f=q_v⁻¹`,
+  `|nrd ϖ_v|_f=q_v⁻²`, so
+
+      T_v^* = q_v^{ξ}·S_v⁻¹T_v,        S_v^* = q_v^{2ξ}·S_v⁻¹.
+
+  The subalgebra `𝕋^S` of `End_ℂ M^{hol}_{k,n,v}(U)` generated by `T_v`, `S_v`, `S_v⁻¹` for `v∉S` is
+  commutative (as in §3.1: double cosets at distinct places commute and `ϖ_v` is central in `D_fˣ`)
+  and closed under adjoints, so every element of `𝕋^S` is normal and `M^{hol}_{k,n,v}(U)` has an
+  orthonormal basis of simultaneous eigenvectors of `𝕋^S` (Mathlib
+  `LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute`, applied to the commuting
+  self-adjoint `(T+T^*)/2` and `(T−T^*)/2i`, `T∈𝕋^S`). Each `q_v^{−ξ}S_v` is unitary, so the
+  eigenvalues of `S_v` have absolute value `q_v^{ξ}`.
+- **Definite comparison.** For `Σ_s=∅`, under §2.9's identification with `M_E(U,λ)⊗_{E,ι}ℂ`, `T_η`
+  is `T^E_{η⁻¹}⊗1` of §2.5.
+
+*Needs:* §§0.2, 0.3, 2.5, 2.8, 2.9, 3.1; AdelicAlgebraicGroups §5.3;
+ArithmeticLocallySymmetricSpaces §ALS.3.1; Mathlib `MeasureTheory.IsFundamentalDomain`,
+`MeasureTheory.IsFundamentalDomain.setIntegral_eq`, `MeasureTheory.Measure.pi`,
+`UpperHalfPlane.volume_def`, `UpperHalfPlane.petersson`, `UpperHalfPlane.petersson_slash`,
+`InnerProductSpace`, `LinearMap.adjoint`,
+`LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute`; Tau Ceti `TauCeti.skolemNoether`,
+`TauCeti.SU2.isIrreducible_symPower`, `Representation.isIrreducible_externalTensor`,
+`MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`,
+`TauCeti.doubleCosetClassSum`, `TauCeti.doubleCosetClassSum_comp_mul_right`,
+`TauCeti.orbitMass_eq_relIndex_mul_of_le`, `TauCeti.stabilizerWeightedPairing`,
+`TauCeti.levelTrace`, `TauCeti.stabilizerWeightedPairing_levelTrace`, `TauCeti.heckeOperator`,
+`TauCeti.stabilizerWeightedPairing_heckeOperator`,
+`Representation.weightSpaceCoindClassSumInnerCore`, `Representation.coindPairing`,
+`UpperHalfPlane.peterssonInner`.
+
+**Checks.**
+- Hamilton's algebra over `ℚ` at the Hurwitz level `U`: one class, `Γ_1` the 24 Hurwitz units and
+  `Fˣ∩U={±1}`, so the weight is `1/12` and, with `⟨a,b⟩_W=āb` on `W=ℂ`, `⟨1,1⟩_U=1/12` for `n=0`,
+  `v=0`. At `U′=U∩U₁(3)` there is again one class (§0.3, Checks); its stabiliser is that of a
+  nonzero row of `𝔽₃²` in
+  `SL₂(𝔽₃)`, of order `24/8=3`, and `−1∉U′`, so `⟨1,1⟩_{U′}=1/3=4·(1/12)` with
+  `[U:U′(Fˣ∩U)]=8/2=4`. The index `[U:U′]=8` would give `2/3`, and a weight `1/#Γ_{c_i}` is not
+  defined over a real quadratic field, where `Γ_{c_i}` contains the infinite group `Fˣ∩U`.
+- For `D` definite over `ℚ`, `n=0` and `v=1` (`ξ=2`), `φ(g)=|nrd g|_f` is a form at every level,
+  since `|nrd γ|_f=nrd(γ)⁻¹` for `γ∈Dˣ`. At a good prime `p`, `T_p` multiplies it by `p(p+1)` and
+  `T_{η_p⁻¹}` by `(p+1)/p`, and `p^{ξ}·(p+1)/p=p(p+1)`, as a real scalar on a line is self-adjoint;
+  without `|nrd η|_f^{−ξ}` the adjoint would be `(p+1)/p`. Here `S_p` acts by `p²=p^{ξ}`.
+- Over `ℚ`, `γ=2∈Dˣ₊` acts trivially on `𝔥^{Σ_s}`, and (iii) gives `φ(z,2g)=2^{−ξ}φ(z,g)`, so
+  `⟨φ,ψ⟩_W` at `(z,2g)` is `4^{−ξ}` times its value at `(z,g)` while
+  `|nrd(2g)|_f^{−ξ}=4^{ξ}|nrd g|_f^{−ξ}`: without the last factor of `P` the integrand is not
+  invariant once `ξ≠0`.
+- For `D` an indefinite division algebra over `ℚ` split at `3`, `U` the units of a maximal order
+  and `U′=U∩U₁(3)` at `3`, `−1∈U∖U′` acts trivially on `𝔥`, so at `k=0`, `v=0` the constant `1`
+  has `⟨1,1⟩_{U′}=4⟨1,1⟩_U`: the curves of level `U′` cover those of level `U` with degree `4`,
+  not `[U:U′]=8` (§0.2, Checks).
+
 ### Examples
 
 At `p=3` with the family of Layer 1's Examples, a class set of size `h` and trivial stabiliser
@@ -1215,6 +1641,13 @@ and the row bound is `|3|^m`.
 
 Layers 0–2; AutomorphicFormsOnReductiveGroups §7.4; CompactOperators §§0.1–0.3; Tau Ceti Hecke
 ring and `ContinuousLinearMap.IsRowCompact`.
+§3.5 also uses AdelicAlgebraicGroups §5.3; ArithmeticLocallySymmetricSpaces §ALS.3.1; Mathlib
+`MeasureTheory.IsFundamentalDomain`, `MeasureTheory.Measure.pi`, `UpperHalfPlane.petersson`,
+`InnerProductSpace`, `LinearMap.adjoint` and the joint eigenspaces of commuting symmetric
+operators; Tau Ceti `MeasureTheory.Measure.exists_isFundamentalDomain_of_properlyDiscontinuousSMul`,
+the definite pairings of `TauCeti/GroupTheory/DoubleCoset/{WeightedPairing,ClassSum,Mass}.lean`,
+`Representation.weightSpaceCoindClassSumInnerCore`, `Representation.coindPairing` and
+`UpperHalfPlane.peterssonInner`.
 
 ## Layer 4: Fredholm theory for the forms spaces
 
@@ -1531,7 +1964,7 @@ Layers 0–4; RestrictedPowerSeries §2.3; CompactOperators §§1.4, 1.6; Mathli
 - R. Liu, D. Wan and L. Xiao, *The eigencurve over the boundary of weight space*, arXiv:1412.2584v4:
   Proposition 3.14, p. 21 (Mahler matrix estimates); §5.4, p. 34 (integral models); Example 5.2
   and Remark 5.3 (limits of unweighted continuous coefficients).
-- K. Buzzard, *Eigenvarieties*, author's copy: §8, p. 70 (weights), §10 (`r`-overconvergent forms),
+- K. Buzzard, *Eigenvarieties*, author's copy: §9, p. 70 (weights), §10 (`r`-overconvergent forms),
   Proposition 11.1, p. 75 (level/radius), Lemma 12.1, p. 78, Lemma 12.2, pp. 78–79 (compactness),
   Lemma 13.1, pp. 79–80 (links).
 - K. Buzzard, *On p-adic families of automorphic forms*, author's copy: §7, p. 19, Bol's identity,

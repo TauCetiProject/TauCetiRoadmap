@@ -1167,8 +1167,13 @@ Prove compatibility with coefficient inclusions `R⊆R'`, re-rooting,
 reindexing and ambient C-algebra isomorphisms. When `I=K`, this gives
 `L_{R,t}`, `A_R` and `U_R`; in the integral universal pattern, `A,U,L_t`
 mean `R=ℤ[P]`. The inclusion `A_R≤U_R` is a separate theorem for each R.
-Cluster monomials are `∏_i x_{i;t}^{a_i}`, `a:K→ℕ`; their multiples by P
-form a separate set. Prove the same transport laws for these sets.
+
+For `S⊆J`, the cluster monomials of s relative to S are the normalized
+monomials `M_t(a)`, for t reachable and `a:I→ℤ` with `a_k≥0` for `k∈K` and
+`a_j≥0` for `j∈J∖S`. Prove that they generate `A_S` as an R-algebra.
+When `I=K` and `u=1`, they are the products `∏_i x_{i;t}^{a_i}`, `a:K→ℕ`; in the
+integral universal pattern, their multiples by P form a separate set.
+Prove the same transport laws for these sets.
 
 **Checks.**
 
@@ -1373,10 +1378,10 @@ these algebras, not part of their definitions.
 
 For an ordinary quantum seed in D, write `A_{v,S}` and `U_v` for these
 algebras, with reachable variables `X_{k;t}` and frozen `X_j=M(e_j)`.
-Frozen variables need not be central. Quantum cluster monomials are `M_t(a)`, the image
-of `X^a` under `t`'s chart, with `a_k≥0` (`k∈K`), `a_j≥0` (`j∈J∖S`). Prove these objects
-invariant under re-rooting and reindexing, and transport them along `Z_v`-algebra
-isomorphisms `D≃D'`.
+Frozen variables need not be central. Quantum cluster monomials are the cluster
+monomials relative to S of §1.3, where `M_t(a)` is the image of `X^a` under `t`'s
+chart. Prove these objects invariant under re-rooting and reindexing, and transport
+them along `Z_v`-algebra isomorphisms `D≃D'`.
 
 For a quantum polynomial frame, a polynomial coordinate realization in an
 R-algebra A is an injective map from the quantum polynomial subalgebra of
