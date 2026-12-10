@@ -10,9 +10,9 @@ Galois carriers. Full II.1 admissibility needs number-field norms and indicators
 families. Those constructions are specified in README §§1.2,2–3 and are not
 implied by CoreConditions. README §3.3 additionally specifies an explicit
 finite order bound in ranks one through twelve and the conditional full
-numerical finite-list equivalence for specified complete branches. The full
-predicate still requires the norm, indicator, level and Galois carriers above;
-no full-predicate statement is introduced here. `sorry` targets are unproved.
+numerical finite-list equivalence for specified complete branches. The finite-list equivalence still requires the full norm, indicator, level
+and Galois carriers and is not stated here. The finite order bound uses only
+the existing linear congruence-representation carrier. `sorry` targets are unproved.
 -/
 
 namespace TauCetiRoadmap.ModularDataClassificationCertificates
@@ -141,6 +141,17 @@ theorem rank_two_classification (a : NumericalInput 2) :
       ∃ n : Fin 2 → Fin 2 → Fin 2 → ℕ,
         (∀ i j k, verlinde a i j k = (n i j k : ℂ)) ∧ SourceBalancing a n) ↔
     a ∈ rankTwoMembers := by
+  sorry
+
+
+/-- An exact translation order for a rank-at-most-twelve linear congruence
+representation divides the uniform square-unit bound. This does not assert
+that any divisor is realized or supply a complete modular-data list. -/
+open Matrix in
+theorem level_dvd (n r : ℕ) [NeZero n] (hr : r ≤ 12)
+    (ρ : SpecialLinearGroup (Fin 2) (ZMod n) →* GL (Fin r) ℂ)
+    (hn : orderOf (ρ ⟨!![1, 1; 0, 1], by simp [Matrix.det_fin_two]⟩) = n) :
+    n ∣ 2 ^ 6 * 3 ^ 3 * 5 ^ 2 * 7 * 11 * 13 * 17 * 19 * 23 := by
   sorry
 
 end

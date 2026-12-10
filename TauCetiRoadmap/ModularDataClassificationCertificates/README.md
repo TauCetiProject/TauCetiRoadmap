@@ -11,8 +11,9 @@ by a modular tensor category and the categorical inputs named in §3.2.
 The rank-twelve target also retains its exceptional-level hypothesis.
 Numerical admissibility alone does not give higher-rank exhaustiveness.
 Section 3.3 adds the explicit finite order bound for ranks one through twelve
-and a full-numerical finite-list equivalence for specified complete branches
-with independently proved finite raw-fiber reduction.
+finite raw fibres of each fusion key, conditional total finiteness under an
+independently supplied fusion bound, and finite-list bookkeeping for specified
+complete branches.
 
 ## Conventions
 
@@ -154,9 +155,9 @@ constructs a linear representation. Native: `lift_relations`.
 For T of finite order `N=ord(T)>0`, prove unitarity, symmetry and
 `N|ord(ρ_α(t))`, using T₀₀=1 for the last divisibility. CoreConditions
 alone allows an arbitrary twist exponent and does not give this divisibility.
-The minus sign in ζ₄^(−α) is essential: equation (16) has the conjugate
-ζ₄ phase and agrees with equation (39); equation (17) prints the conflicting
-positive phase. Do not attribute that conflict to both equations (16) and (17).
+In Ng–Rowell–Wen v2, equations (16), (17) and (39) agree on the phase
+ζ₄^(−α): (16) and (17) carry the conjugate fourth-root phase, and
+p⁺=D exp(2πic/8) reduces the normalization in (17) to 1/D.
 
 Define the proposed predicate LiftConditions by existence of these twelve
 lifts satisfying **all items 1–13 of Proposition II.4**. Beyond the derived
@@ -175,8 +176,8 @@ by all ratios and fusion outputs, has nonzero entries throughout its row,
 and that entire row is either all real or all imaginary, not independently
 chosen entry by entry. The II.4(3) decomposition quantifier must address the
 source's implicit nonzero-summand convention; II.4(9)'s conditional integral
-antecedent needs its source dictionary. These remain source-qualification
-gates, not permission to replace full admissibility by a weaker predicate.
+antecedent needs its source dictionary. The full predicate retains all these
+clauses; the representation identities alone do not imply them.
 
 Prove the following parameterized symmetric-sum lemma. For any finite level
 n>0, any finite-dimensional unitary representation ρ of SL₂(ℤ/n), and every
@@ -409,8 +410,10 @@ For odd p that subgroup has size p^(e−1)(p−1)/2; for 2^e its size is
 
 No other odd prime can occur because p−1≤24. These bounds imply n|C,
 including n=1,2,4. Define the explicit finite set
-`K={2^a 3^b 5^c ∏_{p∈{7,11,13,17,19,23}}p^(ε_p)
- | 0≤a≤6, 0≤b≤3, 0≤c≤2, ε_p∈{0,1}}`.
+```text
+K = {2^a 3^b 5^c ∏_{p∈{7,11,13,17,19,23}} p^(ε_p)
+     | 0≤a≤6, 0≤b≤3, 0≤c≤2, ε_p∈{0,1}}.
+```
 Unique prime factorization gives exactly 5376 elements, all positive.
 Every FullAdmissible input has raw order N∈K and every n_α∈K, since
 N|n_α. The finite twelve-level family consists of tuples in K^12 satisfying
@@ -459,24 +462,16 @@ The proposed finite-arithmetic targets are:
 | 11 | 263 | 10920 |
 | 12 | 298 | 18480 |
 
-Prove these finite integer targets by exact enumeration or the nine-prime,
-thirteen-budget recurrence: for prime prefix j and exact cost b, counts sum
-the preceding counts at b−w_p(e), while maximal products maximize
-p^e times the preceding product over reachable states. Absent and present
-zero-cost exponents are distinct choices. The rank-twelve maximum is
-2^4·3·5·7·11 with cost 12. External exact arithmetic has been crosschecked;
-the representation/orbit assembly and kernel verification remain obligations.
-No surviving level is asserted to occur. In rank one the budget retains
-8 and 24, while the scalar S/T presentation forces exact order to divide 12;
-this explicitly tests the difference between a necessary set and realization.
-This is a derived spectral bound, not the published complete modular-data
-list or an irreducible-model completeness theorem. Levels 5,7,14 remain.
+The rank-twelve maximum is 2^4·3·5·7·11 with cost 12. No member of
+these necessary level sets is asserted to occur. In rank one the budget
+retains 8 and 24, while the scalar S/T presentation forces exact order to
+divide 12. The table does not assert irreducible-model completeness or
+identify a complete modular-data list. Levels 5,7,14 remain.
 
 *Needs:* the preceding exact-order/congruence and prime-cardinality suppliers,
 orbit partition, assigned primitive parts, CRT injection and the integer
-product/sum lemma. The original conductor/model proof owner is retained;
-the arithmetic table does not discharge §3.3.2's complete models or finite
-raw-fiber hypotheses.
+product/sum lemma. Each table entry is a finite arithmetic target. The complete
+model identifications of §3.3.2 are independent of the level bound.
 
 #### 3.3.2 Complete model and compatible-basis hypotheses
 
@@ -505,21 +500,43 @@ exact unit coordinate and raw normalization. A theorem identifying complete
 models for every n∈K is a separate premise, not supplied by the restricted
 Weil construction or by conductor finiteness.
 
-#### 3.3.3 Bounded fusion keys do not by themselves classify raw inputs
+#### 3.3.3 Finite raw fibres of bounded fusion keys
 
-For any specified integer H≥0, under the independently proved hypothesis
-`∀a, FullAdmissible a → ∀i,j,k, 0≤N_ij^k(a)≤H`, the integer fusion key
-lies in the explicit finite set `{0,…,H}^{(Fin r)^3}`. This is a quantified
-conditional theorem, not an assertion that such an H has been obtained from
-a completed candidate list. Bounds from §2.2 apply only with its positive
-integral hypotheses; they do not cover negative numerical dimensions.
+Fix rank 1≤r≤12 and an integer H≥0. Assume independently that every
+FullAdmissible rank-r input satisfies N_ij^k≤H. Its fusion key belongs to
+the finite set {0,…,H}^{(Fin r)^3}. Bounds from §2.2 require its positive
+integral hypotheses and do not give this H for negative numerical dimensions.
 
-Each fixed fusion key may still have multiple or continuously many raw
-solutions. Exact reconstruction and raw-orbit finiteness of its fibers
-are separate hypotheses. Neither fixed level, finite model multiplicities,
-normalized unitarity nor a finite fusion key implies that finiteness.
+For each fixed key, the spectral conditions of §1.2 and the Verlinde identity
+determine finitely many raw S matrices. Put N_i=(N_ij^k)_(j,k). The row
+w_m=(S_mk)_k satisfies
+`Σ_k N_ij^k S_mk = (S_mi/d_m) S_mj`.
+Indeed substitute Verlinde and use symmetry and SS†=D²I; the inner sum is
+the (m,l) entry of SS†. The r independent rows form a joint eigenbasis.
+Thus the joint eigenvalue tuples λ^(m)=(S_mi/d_m)_i belong to a fixed set
+of at most r tuples determined by the fusion key. Since d_0=S_00=1 and
+S is symmetric, d_m=λ^(0)_m and S_mi=λ^(0)_m λ^(m)_i. Choosing the tuple
+for each labeled row gives at most r^r S matrices; not every choice satisfies
+the source identities. Nonzero d_m also gives D²=Σ_m |d_m|²>0, so S²=D²C
+determines the dual permutation uniquely.
 
-#### 3.3.4 A determinate finite-branch classification theorem
+By §3.3.1 the exact raw twist order divides C, and θ_0=1. There are at
+most C^(r−1) twist tuples. Hence each fixed fusion key has at most
+r^r C^(r−1) FullAdmissible raw inputs, and the specified fusion bound gives
+at most (H+1)^(r³) r^r C^(r−1) such inputs in total. These are finiteness
+and cardinality targets, not a computation of the surviving list. Rank one
+is included; rank zero is outside the distinguished-unit input domain.
+
+The independent missing input here is a uniform fusion bound H. A compatible
+basis parameter space in §3.3.2 may be continuous, but its FullAdmissible raw
+image for a fixed key is finite. No complete-model classification is needed
+for this finite-fibre argument.
+
+*Needs:* §1.2's nonzero dimensions, symmetry and normalized orthogonality;
+Verlinde, simultaneous eigenvalue tuples and the reconstruction above;
+S²=D²C; §3.3.1's raw-order divisibility; and the independently supplied H.
+
+#### 3.3.4 Finite-branch classification bookkeeping
 
 Fix a finite branch index set I, parameter spaces X_i, reconstruction maps
 f_i:X_i→NumericalInput r, and finite subsets Z_i⊆X_i. Define the finite
@@ -532,16 +549,23 @@ The target quantifies over **every** such specified collection and assumes:
 2. For every i and x with FullAdmissible(f_i(x)), there is z∈Z_i with
    RawEquivalent (f_i(x)) (f_i(z)); this is exact raw-fiber reduction.
 3. Every f_i(z), z∈Z_i, is FullAdmissible; membership is independent.
-4. FullAdmissible is invariant under the stated raw permutation equivalence.
+4. FullAdmissible is invariant under the stated raw permutation equivalence;
+   this is a separate target to prove for every literal source clause.
 
 Then prove the precise theorem
 `∀a, FullAdmissible a ↔ ∃b∈L, RawEquivalent a b`.
 The forward implication uses 1, invariance, 2 and transitivity; the reverse
 uses 3 and invariance. To obtain a classification without duplicates,
 separately select one member of each orbit and prove pairwise raw inequivalence.
-This theorem makes no assertion that suitable finite Z_i exist for every r;
-that numerical existence/fiber-finiteness claim requires its own proof.
-It does not assume the final iff among its premises.
+This is a bookkeeping lemma assembling independently proved branch statements.
+Its hypotheses do not replace the substantive targets: full relabeling
+invariance, the uniform fusion bound, finite raw fibres and exact membership.
+Given the fusion bound H, §3.3.3 supplies one finite parameter space of all
+FullAdmissible raw inputs, the identity reconstruction and Z=X; coverage and
+raw-fibre reduction then hold. This proves abstract finiteness, not a specified
+published table or an effective reconstruction of every member. For 3≤r≤12
+the remaining input for this abstract route is H; comparison with an explicit
+list remains a separate classification obligation.
 
 Exclusions are mathematical statements: a specified branch has no
 FullAdmissible reconstructed input; omitted parameters are raw-equivalent
@@ -562,11 +586,13 @@ necessary finite Z_i or unrestricted numerical completeness.
 
 The dependencies are full numerical contracts → explicit finite order sets;
 complete selected model hypotheses → compatible-basis branch coverage;
-independent fusion bounds and exact fiber reduction → finite Z_i;
+spectral reconstruction plus explicit order bounds → finite raw fibres;
+an independent fusion bound H → total finiteness;
+exact branch reduction and member identification → specified finite Z_i;
 full member soundness plus raw invariance → the finite-list iff.
 An infinite parameter space alone is no obstruction, because different
-parameters can have the same raw image. An infinite collection of pairwise
-raw-inequivalent FullAdmissible images, if proved, rules out finite Z_i.
+parameters can have the same raw image. For a fixed fusion key, §3.3.3 bounds the number of raw images. Without a
+uniform fusion bound, that argument does not bound all keys simultaneously.
 
 *Needs:* §§1.1–1.2 raw relabeling/invariance; §3.3.1's finite order sets,
 §3.3.2's exact branch-coverage hypotheses and §3.3.3's independently bounded
