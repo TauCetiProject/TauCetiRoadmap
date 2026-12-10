@@ -9454,13 +9454,41 @@ Define `nonarchEtaleQuotient R U` for an étale equivalence relation in this ana
 - The full relation on two equal chart copies returns one copy with its nilpotent structure.
 - Separated finite-type spaces satisfy the closed diagonal hypothesis; the smooth locally separated nonanalytifiable surface of Conrad–Temkin Example 3.1.1, pp. 14–15, does not justify dropping it.
 
+### 7.10.3 Smooth charts through rational points
+
+Prove that a rational point of an algebraic stack lifts to a rational point of a smooth scheme chart
+without extending the field. Let `k` be a field, `𝒳` a quasi-separated algebraic stack locally of
+finite type over `k` and `x∈𝒳(k)`. Then there are an affine scheme `Y`, a smooth morphism `f:Y→𝒳` and
+`y∈Y(k)` with a 2-isomorphism `f(y)≅x`; when `𝒳` is smooth over `k`, so is `Y`. Route: choose a smooth
+chart `V→𝒳` by a scheme. The fibre `V×_{𝒳,x}Spec k` is a nonempty algebraic space smooth over `k`, so it
+has a point over a finite separable extension of `k`, which may be enlarged to a finite Galois
+extension `k′/k` with group `Γ`. On the fibre power of `|Γ|` copies of `V` over `𝒳`, indexed by `Γ`,
+the `k′`-point formed by the Galois conjugates of that point, with the 2-isomorphisms to `x` they
+inherit, is fixed by the semilinear action of `Γ` that permutes the factors; Galois descent of the
+fibre power with this action gives an algebraic space smooth over `𝒳` with a `k`-point over `x`, and
+an affine étale neighbourhood of that point with the same residue field gives `Y` and `y`. A chart
+fixed in advance need not have a `k`-point over `x`. For `k=F_q` this is the step of the proof of
+Kisin–Zhou, Corollary 5.2.7 (p.53), that keeps the residue field `F_q`.
+
+*Needs:* §7.8 (Artin charts); SchemeAndStackFoundations §§1.6–1.9 (étale presentations and points
+of algebraic spaces, étale-local properties and their descent) and §§1.17–1.23 (algebraic stacks,
+their presentations and descent).
+
+**Checks.**
+
+- For `𝒳=B(ℤ/2)` over `F_q` and `x` the nontrivial torsor `Spec F_{q²}`, the chart `Spec F_q→B(ℤ/2)`
+  of the trivial torsor has fibre `Spec F_{q²}` over `x`, with no `F_q`-point; the chart
+  `x:Spec F_q→B(ℤ/2)` itself is étale and has the required point.
+- For `𝒳=Spec k` the statement holds with `Y=Spec k`; for `𝒳` a smooth `k`-scheme with no `k`-point
+  there is no `x`, and nothing is asserted.
+
 ### Examples
 
 For the identity family the Picard stack is B`G_m` while its relative Picard sheaf is zero. For two points its trivial line has automorphism group `(k×)²`, so scalar automorphisms require universal functions. The dual numbers distinguish full `μ₂` in characteristic two from its reduction. In `K/O` a class of π⁻¹ is nonzero and killed by π; no division by a ramification index is used in boundary trace.
 
 ### Dependencies
 
-Layers 3–6; SchemeAndStackFoundations §0.9 (limits and Noetherian approximation), §0.21 (excellence), §1.10 (ringed small étale sites), §2.2 (Leray), §2.11 (Hilbert 90), §2.18 (derived categories) and §4.10 (formal existence); StableReduction Layer 2 (coherent cohomology and base change); JacobianChallenge Layers A and D (Picard theory of curves); EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`); AdicSpacesPartII R0–R1 and AdicSpacesPartIII F0.5–F0.`7/R3`.7 (affinoid algebras, formal existence, rigid spaces and proper GAGA).
+Layers 3–6; SchemeAndStackFoundations §0.9 (limits and Noetherian approximation), §0.21 (excellence), §1.10 (ringed small étale sites), §2.2 (Leray), §2.11 (Hilbert 90), §2.18 (derived categories) and §4.10 (formal existence); StableReduction Layer 2 (coherent cohomology and base change); JacobianChallenge Layers A and D (Picard theory of curves); EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`); AdicSpacesPartII R0–R1 and AdicSpacesPartIII F0.5–F0.`7/R3`.7 (affinoid algebras, formal existence, rigid spaces and proper GAGA). §7.10.3 also uses SchemeAndStackFoundations §§1.6–1.9 and 1.17–1.23 (points of algebraic spaces, algebraic stacks, their presentations and descent).
 
 ## Layer 8: framed deformation and completed local comparisons
 
@@ -10218,7 +10246,7 @@ consumption comparisons of its §§5.5, 5.6 and 6.2 (local-isomorphism resolutio
 embedded resolution with an initial boundary and SNC compactification). The algebraic vanishing and numerical boundedness applications
 of §§9.10–9.11 remain exports of this roadmap. FiniteEquivalenceRelations §4.2 states the pure-map
 (Joyal–Tierney) form of module descent and reads its descent data through the dictionary of
-§§3.2–3.3; §3.1 is its faithfully flat case.
+§§3.2–3.3; §3.1 is its faithfully flat case. ShimuraVarietiesPartII uses the smooth charts through rational points of §7.10.3 for its curves over the original residue field.
 
 ## Scope and ownership
 
@@ -10505,3 +10533,4 @@ here needs one of their carriers, the README states it and the Lean does not.
 - Stefan Schröer; [Enriques surfaces over the integers](https://arxiv.org/pdf/2004.07025).
 - The Stacks Project authors; [The Stacks Project: Smoothing Ring Maps](https://stacks.math.columbia.edu/download/smoothing.pdf).
 - The Stacks Project authors; [The Stacks Project: Derived Categories of Spaces](https://stacks.math.columbia.edu/download/spaces-perfect.pdf).
+- Mark Kisin; Rong Zhou; [Independence of ℓ for Frobenius conjugacy classes attached to abelian varieties](https://arxiv.org/pdf/2103.09945v2), arXiv v2: proof of Corollary 5.2.7, p.53.

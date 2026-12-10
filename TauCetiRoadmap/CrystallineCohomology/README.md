@@ -11516,10 +11516,47 @@ coefficients*; *Filtered logarithmic PD de Rham complexes* (Layer CR.5); Derived
 - Under a compatible PD map f:A⟨t⟩→D′, the preceding relation becomes
   `dδ′₂(f(t))=f(t) d(f(t))`; the base change of the trivial coefficient connection preserves it.
 
+### CR.7.4 Berthelot–Ogus transport over formally smooth bases
+
+**Berthelot–Ogus isomorphisms are Gauss–Manin parallel transport.** Let k be a perfect field of
+characteristic p, W=W(k), K₀=W[1/p], R a formally smooth complete local noetherian W-algebra with
+residue field k (so R≅W[[t₁,…,t_n]]), and f:X→Spf R a proper smooth formal scheme with closed fibre
+X₀ over k. For a finite extension K/K₀ and a point s:R→O_K, a point of the rigid generic fibre of
+Spf R, which is the open unit polydisc, let X_s be the generic fibre of the base change of X along s
+and β_s:H^i_dR(X_s/K)≅K⊗_W H^i_crys(X₀/W) the Berthelot–Ogus isomorphism, obtained by evaluating the
+convergent isocrystal R^if_crys*O after inverting p at the thickening O_K→k. The relative de Rham
+cohomology H^i_dR(X/R)[1/p] with its Gauss–Manin connection of §CR.7.3 has, on the open unit
+polydisc, a basis of horizontal sections, which defines parallel transport
+τ_{s,s′}:L⊗_K H^i_dR(X_s/K)≅L⊗_{K′}H^i_dR(X_{s′}/K′) for two such points s, s′ and a common
+finite extension L of K and K′. Prove that τ_{s,s′}=(L⊗β_{s′})⁻¹∘(L⊗β_s). For an abelian scheme over
+the formal deformation space of A₀[p^∞], in degree one, this is the comparison used in the proof of
+Kisin–Madapusi Pera–Shin, Proposition 1.3.7, pp.17–18.
+
+*Proof sketch.* The Gauss–Manin connection is the connection of the crystal R^if_crys*O on the
+formally smooth Spf R (crystal–connection equivalence of Layer CR.1), so it is topologically
+quasi-nilpotent and its Taylor series converge on the open unit polydisc after inverting p; the
+resulting horizontal trivialization identifies the fibre at every point of the polydisc with the value
+of the convergent isocrystal at the closed point, K⊗_W H^i_crys(X₀/W), and this identification is β_s
+by the definition of the Berthelot–Ogus isomorphism through that convergent isocrystal. Composing at s
+and s′ gives the claim. *Needs:* §CR.7.3 (*Relative Gauss–Manin connections*, *Horizontal Gauss–Manin
+base change*); §§CR.1.2 and CR.1.3 (crystals, stratifications and quasi-nilpotent connections);
+Layer CR.3 (base change); AdicSpacesPartIII Layer R2 (generic fibres).
+
+**Checks.**
+
+- For the constant family X=X₀′×_W Spf R of a proper smooth W-scheme X₀′, the Gauss–Manin connection
+  is d on the R factor, horizontal sections are the constant classes, and τ_{s,s′} is the identity of
+  K⊗_W H^i_dR(X₀′/W), as is the composite of the two Berthelot–Ogus isomorphisms.
+- τ_{s,s′} need not respect Hodge filtrations: for the universal deformation of an ordinary
+  elliptic curve over R=W[[t]], the Kodaira–Spencer map is an isomorphism, so the Hodge line
+  H⁰(Ω¹) of the family is not horizontal and its transport from s differs from the Hodge line at
+  s′≠s. The Berthelot–Ogus isomorphisms are accordingly not filtered, and a version of the statement
+  asking for filtered isomorphisms would be false.
+
 ### Dependencies
 
 Layers CR.1, CR.3, CR.5, CR.6; EnhancedDerivedSheaves (Layer E1, Layer E2);
-DerivedDeRhamCohomology (Layer 1); Mathlib.
+DerivedDeRhamCohomology (Layer 1); Mathlib. §CR.7.4 also uses AdicSpacesPartIII Layer R2 (generic fibres).
 
 ## Downstream consumers
 
@@ -11535,7 +11572,7 @@ DerivedDeRhamCohomology (Layer 1); Mathlib.
 - **PadicDifferentialEquationsAndRigidCohomology** imports Layers CR.1–CR.3,
   CR.3:Frobenius-isogeny, CR.3:duality, §CR.4.7, §§CR.5.1–CR.5.4 and Layer CR.6;
   **FiniteFlatGroupsAndIntegralPadicHodgeTheory** imports §CR.4.7 and §§CR.7.1, CR.7.3;
-  **VectorBundlesAndIsocrystals** imports §CR.4.7.
+  **VectorBundlesAndIsocrystals** imports §CR.4.7. **ShimuraVarietiesPartII** imports the Berthelot–Ogus transport of §CR.7.4 for its lift-independent crystalline tensors.
 - **ComplexComparisonPartII** imports the ordinary connection carrier of CR.1.3,
   prelog rings, CR.5:log-algebra.1–CR.5:log-algebra.4 and CR.5.1.
   **FormalConnectionsOpers** imports the shared ordinary connection carrier (CR.1.3).
@@ -11554,6 +11591,8 @@ DerivedDeRhamCohomology (Layer 1); Mathlib.
 
 ## References
 
+- [Kisin–Madapusi Pera–Shin, *Honda–Tate theory for Shimura varieties*](https://math.berkeley.edu/~swshin/HT.pdf),
+  author PDF dated 27 January 2021, published Duke Math. J. 171 (2022); proof of Proposition 1.3.7, pp.17–18.
 - [Du–Moon–Shimizu, *On log crystalline higher direct image*](https://arxiv.org/abs/2603.00559v1),
   28 February 2026, Lemma 5.9 and Theorems 8.1–9.1, 10.11–10.13;
   only their ordinary trivial-log specializations are used for relative cohomology here.

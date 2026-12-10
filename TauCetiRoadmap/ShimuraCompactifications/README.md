@@ -2847,6 +2847,66 @@ and Layer 2 (coherent sheaves and their cohomology); Mathlib `localCohomology`.
   and the cone is normal of dimension three but not Cohen–Macaulay.
 - For `X = ℤ_p[[x, y]]` (Cohen–Macaulay of dimension three) and `Z` its closed point, `ℋ^2_Z(O) = 0`.
 
+### 7.35 Siegel moduli at lattice-chain level
+
+Let `(V,ψ)` be a symplectic `ℚ`-space, `p` a prime, `L` a self-dual periodic `ℤ_p`-lattice chain in
+`V_{ℚ_p}` with stabilizer `K′_p=GSp(L)(ℤ_p)`, and `K′^p⊂GSp(V)(𝔸_f^p)` a prime-to-`p` level that is neat
+in the adelic sense of PELModuli M2.2. Pose over `ℤ_(p)` the moduli problem of `L`-indexed chains of
+abelian schemes up to prime-to-`p` isogeny, with the periodicity isomorphisms, a polarization
+identifying the chain with its dual chain up to a scalar in `ℚ^×` (a `ℚ`-homogeneous principal
+polarization), and `K′^p`-level structure. Prove that it is represented by a quasi-projective
+`ℤ_(p)`-scheme carrying the universal polarized chain, whose generic fibre is the Shimura variety
+`Sh_{K′}(GSp(V),S^±)` of ShimuraVarieties 8.1 for `K′=K′_pK′^p`, with finite étale transition maps for
+open `K″^p⊂K′^p`, compatible with prime-to-`p` Hecke translation; and that when `L` consists of the
+lattices `p^nΛ`, `n∈ℤ`, for one self-dual lattice `Λ`, so that `K′_p` is hyperspecial, it is the
+principally polarized Siegel moduli scheme of PELModuli M2.8, quasi-projective by 7.18. Route: a chain
+is determined by one member and finite flat subgroup schemes of bounded order of it, so forgetting the
+other members maps the moduli problem to a moduli space of polarized abelian schemes of fixed degree
+with level `K′^p` (PELModuli M6.3–M6.4), and the chain data form a closed condition of finite type over
+it; the generic fibre is identified with the canonical model through the complex uniformization of the
+chain. This is the Siegel moduli scheme with parahoric level given by `L` of [KPZ], Theorem 7.1.8,
+p. 74. *Needs:* 7.18; PELModuli M2.2, M2.8 and M6.1–M6.4; ShimuraVarieties §P.1, 8.1 and 8.2;
+SchemeAndStackFoundations Layer 1.
+
+**Checks.**
+
+- For `V` of dimension two, `GSp(V)=GL₂`, and `L` the chain `p^nℤ_p²`, the moduli problem is that of
+  elliptic curves with prime-to-`p` level `K′^p` over `ℤ_(p)`, the modular curve with good reduction.
+- For `V` of dimension two and `L` the Iwahori chain `⋯⊂pΛ₀⊂Λ₁⊂Λ₀⊂⋯` with `[Λ₀:Λ₁]=p`, a point is an
+  isogeny of degree `p` between elliptic curves with level `K′^p`, the `Γ₀(p)` moduli problem; its
+  special fibre has two components, so the scheme is not smooth over `ℤ_(p)`, as a parahoric level
+  that is not hyperspecial requires.
+
+### 7.36 Connected components of normalized Hodge-type models
+
+Let `(G,X)` be a Shimura datum of Hodge type with a Hodge embedding into `(GSp(V),S^±)`, `v|p` a place
+of its reflex field `E`, `K⊂G(𝔸_f)` and `K′⊂GSp(V)(𝔸_f)` neat levels with `K⊂K′` and `K′_p` the
+stabilizer in `GSp(V_{ℚ_p})` of a self-dual `ℤ_p`-lattice, and `N` the normalization in `Sh_K(G,X)` of
+the principally polarized Siegel moduli scheme of PELModuli M2.8 at level `K′`, base-changed to
+`O_{E,v}`. Assume the special fibre of `N` is geometrically reduced. Prove that for every finite
+extension `F/E` and place `w|v` of `F` the natural maps
+`π₀(Sh_K(G,X)⊗_E F) ← π₀(N⊗O_{F,w}) → π₀(N⊗k(w))` are bijections, and that the same holds for `N⊗O_Ĕ`
+and its special fibre. Hence, when the geometric special fibre of `N` is locally integral, every
+connected component of `N⊗O_Ĕ` has connected special fibre whose local rings are domains, so that
+special fibre is irreducible. Route: the normalization of the toroidal compactification of 7.3 in
+`Sh_K(G,X)` is a proper flat compactification of `N` in which `N` is dense in every fibre, and its
+special fibre is again geometrically reduced; for a flat proper algebraic space over `O_{E,v}` with
+geometrically reduced special fibre, the global functions form a finite étale `O_{E,v}`-algebra, whose
+spectrum computes the connected components of every fibre. The statement names
+only the canonical model of ShimuraVarieties 8.1 and the Siegel model of PELModuli M2.8. ([MP19],
+Corollary 4.1.11 and its proof, p. 73, with Theorem 1, p. 3, for the compactification.) *Needs:* 7.3,
+7.5, 7.7 and 7.10; 7.19 (normalizations); PELModuli M2.8; ShimuraVarieties §P.1 and 8.1;
+SchemeAndStackFoundations Layer 4 (normalization, Stein factorization).
+
+**Checks.**
+
+- For the Siegel datum itself and `K=K′`, `N` is the smooth Siegel moduli scheme of PELModuli M2.8,
+  and the statement gives the same set `ℚ^×_{>0}\𝔸_f^×/ν(K′)` of geometric connected components in
+  the generic and the special fibre.
+- Reducedness is needed: for `S=Spec O_{E,v}[t]/(t²−ϖ)`, `ϖ` a uniformizer, and `F=E_v(√ϖ)`, the
+  generic fibre of `S⊗O_F` has two connected components and its special fibre `k[t]/(t²)` one, which is
+  not reduced.
+
 ### Examples
 
 - Modular curves over `ℤ[1/N]`: `M^tor = M^min` is the compactified modular curve, the Hodge line is
@@ -2859,7 +2919,7 @@ and Layer 2 (coherent sheaves and their cohomology); Mathlib `localCohomology`.
 Layers 0–6; PELModuli M2.8–M2.10 and M4.5–M4.6; AlgebraicModuliForArithmeticGeometry Layer 6;
 NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A2.5,
 A2.8, A3.6; ShimuraVarieties 2.1, 2.5, 2.7; AdicSpacesPartIII F0 and R2; SchemeAndStackFoundations Layer 0,
-Layer 1, Layer 2 and Layer 4.
+Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2 and M6.1–M6.4 and ShimuraVarieties 8.1–8.2; 7.36 uses ShimuraVarieties §P.1 and 8.1.
 
 ## Layer 8: Hilbert and modular specializations
 
@@ -4051,6 +4111,8 @@ Mathlib's units of number fields and trace duals; Tau Ceti's total positivity.
 - **AnalyticToricGeometryPartII**: face projections and stratum quotients (0.1, 0.4–0.7), face
   charts and regular coordinates (0.9, 0.10), toric schemes over arbitrary rings, the support
   criterion and the integral boundary (0.16–0.18).
+- **ShimuraVarietiesPartII**: Siegel moduli at lattice-chain level (7.35) and connected components of
+  normalized Hodge-type models (7.36).
 
 ## Scope and ownership
 
@@ -4259,7 +4321,7 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   (general data), Layer 8 (canonical models, uniqueness, Hecke spans 8.4, general towers and minimal
   compactifications 8.22–8.23). §P.6 (`TauCeti.Shimura.finite_analytic_quotient`) supplies finite
   analytic quotients, invariant sheaves and gluing; §5.2 (`TauCeti.Shimura.weight_one_algebraization`)
-  algebraizes polarized integral weight-one variations with their lattices and polarizations.
+  algebraizes polarized integral weight-one variations with their lattices and polarizations. 8.1–8.2 (the canonical algebraic level tower and its right translations) are used in 7.35–7.36.
 - **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A2.2–A2.3
   (dual abelian scheme, Poincaré bundle and biextensions), A2.5 (polarizations), A2.8 (projective
   presentations over normal bases), A3.2 (multiplication and torsion), A3.6 (theta groups), A3.9 (Rosati
@@ -4272,7 +4334,7 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   (representability and smoothness at good primes, universal family, Kodaira–Spencer isomorphism),
   M3.6/M4.3 (generic-fibre decomposition into `ker¹(ℚ,G)`-indexed canonical Shimura pieces for
   connected data satisfying SV3 in type A/C), and M4.5–M4.6 (normal integral models at higher
-  `p`-level for the fixed lattice).
+  `p`-level for the fixed lattice). M2.2 (adelic neatness) and M6.1–M6.4 (moduli stacks of polarized abelian schemes of any degree) are used in 7.35.
 - **FiniteFlatGroupsAndIntegralPadicHodgeTheory.** R07.1.1 supplies `frobeniusHom`, `verschiebungHom`,
   their naturality, base change and `VF = FV = [p]` on flat affine commutative groups; 6.18 extends
   this interface to nonaffine groups. R07.2.21 (`Ha(G) = det V^*` for a truncated
@@ -4370,3 +4432,8 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   with morphisms of formal schemes).
 - [Stacks] The Stacks Project, Tags 0CBN (normal crossings divisors), 0A18 (Stein factorization for
   algebraic spaces), 0E0L (Lemma 36.32.6: global functions of proper flat families).
+- [KPZ] M. Kisin, G. Pappas and R. Zhou, *Integral models of Shimura varieties with parahoric level
+  structure, II*, Forum Math. Pi 14 (2026), e14; publisher PDF: Theorem 7.1.8, p. 74.
+- [MP19] K. Madapusi Pera, *Toroidal compactifications of integral models of Shimura varieties of Hodge
+  type*, arXiv:1211.1731v6, published Ann. Sci. Éc. Norm. Supér. 52 (2019); arXiv pagination: Theorem 1,
+  p. 3; Corollary 4.1.11 and its proof, p. 73.

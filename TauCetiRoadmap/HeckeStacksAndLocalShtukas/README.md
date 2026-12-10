@@ -1628,6 +1628,92 @@ Provide the following API.
 - For `G=G_m`, `μ=id` and `b=π⁻¹`, the right-frame component torsor has Weil action through `rec_HS`. Inertia acts through the Lubin–Tate character, and the Frobenius lift fixing the Lubin–Tate extension acts by `π⁻¹`, of valuation `−1` and component shift `+1`. For `E/ℚ_p` finite and `u∈O_E^×`, `rec_HS(Art_ar(u))=u⁻¹`; for `E=ℚ_7`, a unit reducing to a generator of `𝔽_7^×` and a character with `χ(u)` of order three give `χ(rec_HS(Art_ar(u)))=χ(u)⁻¹≠χ(u)`.
 
 
+### HS2.19 — Integral local Shimura varieties of quasi-parahoric models
+
+Let `G` be a connected reductive group over `ℚ_p`, `𝒢` a quasi-parahoric model of `G`
+(**ReductiveGroupsPartII**, §RG2.3.4, *quasi-parahoric*: a smooth open subgroup scheme of the full
+fixer of a point of the extended building containing the connected parahoric, whose special fibre
+may be disconnected), `μ` a minuscule cocharacter with local reflex field `E`, and `k` an algebraic
+closure of the residue field of `E`.
+
+1. Extend the framed shtukas of HS2.1 to `𝒢`, and define, for `b∈G(Q̆_p)` with `[b]` in `B(G,μ)`,
+   the integral local Shimura variety `M^int_(𝒢,b,μ)` over `Spd O_Ĕ`: framed `𝒢`-shtukas with one
+   leg bounded by `μ`, with its base point and universal `𝒢`-shtuka. Its generic fibre is the local
+   Shimura variety of HS2.10 at the level `𝒢(ℤ_p)`.
+2. Purity for `𝒢`-torsors: for an algebraically closed nonarchimedean field `C` of characteristic
+   `p` with open bounded valuation ring `C⁺` and pseudo-uniformizer `ϖ`, and for products of such
+   points, every `𝒢`-torsor over `Spec W(C⁺)∖V(p,[ϖ])` extends to `Spec W(C⁺)` and is trivial.
+3. To a de Rham pro-étale `𝒢(ℤ_p)`-torsor bounded by `μ` over a smooth `E`-scheme `X` attach its
+   `𝒢`-shtuka over `X^♢` with one leg bounded by `μ`, compatibly with change of group; and a
+   pro-étale torsor over a smooth connected `X` that is de Rham at one classical point is de Rham.
+4. For `X` normal, flat, separated and of finite type over `O_E`, a homomorphism between the
+   restrictions to the generic fibre of two `𝒢`-shtukas over `X` extends uniquely over `X`.
+5. For `p>2` and `(G,{μ})` of abelian type, the formal completion of `M^int_(𝒢,b,μ)` at a `k`-point
+   `x`, in the sense of **DiamondsAndVStacksPartII**, §D9.8, is isomorphic to the formal completion
+   at a `k`-point `y` of the v-sheaf local model `M^v_(𝒢,μ)`, where `y` is obtained from a
+   trivialization of the `𝒢`-torsor underlying the shtuka at `x`.
+6. For a homomorphism `f:G→G′` carrying centre to centre and inducing an isomorphism of adjoint
+   groups, extended to quasi-parahoric models `𝒢→𝒢′` whose neutral components belong to the same
+   point of the common adjoint building, with `b′=f(b)` and `{μ′}={f∘μ}`, `f` induces an isomorphism
+   from the formal completion of `M^int_(𝒢,b,μ)` at `x` onto that of `M^int_(𝒢′,b′,μ′)` at `f(x)`,
+   after base change of the reflex rings.
+
+No statement about a global Shimura variety or its integral model is part of this section; the
+scheme representative of `M^v_(𝒢,μ)` is not used.
+
+*Needs:* HS2.1; HS2.10; HS2.13; **ReductiveGroupsPartII**, §RG2.3.4 (*quasi-parahoric*) and §RG2.3.3
+(*bruhat-tits-group-scheme*); **DiamondsAndVStacksPartII**, §§D9.8 and D10.11; **GeometricSatakeAndFusion**,
+GS4, §4.17 “Integral local models and admissible special fibres” (the v-sheaf local model);
+**PadicHodgeTheory**, Layer 7 (relative de Rham objects); **BunGAndNewtonStrata**, Layer 1 (`B(G,μ)`).
+
+(Sources: [PaRa26], §2.4, Definition 2.4.1, pp. 7–8; Propositions 3.2.1–3.2.2, pp. 12–13; Theorem
+2.5.5, p. 9; Proposition 5.3.1, p. 35. [PaRa24], §2.6, Proposition 2.6.3, p. 40, and Proposition
+4.1.2, p. 77, with the rigidity theorem of Liu and Zhu cited there; Theorem 2.7.7, p. 48, and
+Corollary 2.7.10, p. 50.)
+
+**Checks.**
+
+- For `G=G_m`, `𝒢=G_{m,ℤ_p}`, `μ(z)=z` and `b=p⁻¹`, `M^int` is the constant v-sheaf `ℚ_p^×/ℤ_p^×≅ℤ`
+  over `Spd O_Ĕ`, as the one-leg torus Check of HS2.1 computes on the generic fibre; the completion
+  at every `k`-point is `Spd O_Ĕ`, which is the completion of the local model `M^v=Spd O_Ĕ` at its
+  unique point, as 5 requires.
+- For `GL_n` and a lattice-chain stabilizer the quasi-parahoric is connected; for the norm-one torus of
+  a ramified quadratic extension, the full fixer `𝒢` has special fibre with two components and the
+  connected parahoric is a proper open subgroup, so 1–6 are statements about a group scheme that HS2.1
+  does not cover.
+
+### HS2.20 — Component groups of full fixers and local-model maps
+
+Let `G` be a connected reductive group over `ℚ_p`, `G^fix` the full fixer of a point of its extended
+building (**ReductiveGroupsPartII**, §RG2.3.3), `G°` its relative identity component, the connected
+parahoric, `π₀(G^fix)` the finite étale component group of its special fibre over `𝔽_p`, and `i` the
+inclusion of the special fibre into `Spec ℤ_p`.
+
+1. `1→G°→G^fix→i_*π₀(G^fix)→1` is an exact sequence of sheaves of groups on the big étale site of
+   `Spec ℤ_p`, and the corresponding sequence of v-sheaves of groups over `Spd ℤ_p` is exact.
+2. For a quasi-parahoric model `𝒢` (HS2.19), a minuscule `μ` and a `𝒢`-shtuka with one leg bounded
+   by `μ` over the v-sheaf of a flat `O_E`-scheme, construct its local-model map to the quotient
+   `M^v_(𝒢,μ)/𝒢^♢` of the v-sheaf local model, functorial in `𝒢`, so that the maps for `G°` and
+   `G^fix` are 2-compatible under the equality of their v-sheaf local models, which depend only on
+   `(G,{μ})` and the point.
+
+No statement about a global Shimura variety is part of this section.
+
+*Needs:* HS2.1; HS2.19; **ReductiveGroupsPartII**, §§RG2.3.3–RG2.3.4 (*bruhat-tits-group-scheme*,
+*parahoric-group-scheme*, *quasi-parahoric*); **GeometricSatakeAndFusion**, GS4, §4.17 “Integral local
+models and admissible special fibres”; **DiamondsAndVStacksPartII**, §D10.11.
+
+(Sources: [PaRa26], proof of Proposition 3.2.1, p. 12; [DvHKZ], Lemma 4.3.4, p. 39, and diagram
+(4.3.1), p. 37; [PaRa24], §4.9.1, p. 99.)
+
+**Checks.**
+
+- For `G` with connected full fixer, for instance `GL_n` at any point, `π₀(G^fix)` is trivial and 1
+  says `G°=G^fix`.
+- For `G=PGL₂` at the midpoint of an edge, `π₀(G^fix)=ℤ/2`, generated by the class of
+  `[[0,1],[p,0]]`, and `G°` is the Iwahori group scheme: `G^fix(ℤ_p)/G°(ℤ_p)` has order two while
+  `G^fix(𝔽̄_p)` has two components; on `ℤ_p`-points the map to `π₀(G^fix)(𝔽_p)=ℤ/2` is onto.
+
 ### Examples
 
 For `G_m`, bound `1` and `b=π⁻¹`, infinite level is `Z×Spd Ĕ_∞`; replacing `b` by `π` makes it empty. At the unit level this is a family indexed by `Z`, whereas principal-unit levels retain the nontrivial Lubin–Tate extension. For the norm-one unramified quadratic torus, the nontrivial `Z/2` Kottwitz class has Newton point zero and an empty admissible locus. These Checks in HS2.1, HS2.3 and HS2.18 fix both orientation and the integral invariant.
@@ -1635,6 +1721,8 @@ For `G_m`, bound `1` and `b=π⁻¹`, infinite level is `Z×Spd Ĕ_∞`; replac
 ### Dependencies
 
 *Needs:* HS0–HS1; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”; **RelativeFarguesFontaine**, Layers 0–4 and 6–7; **BunGAndNewtonStrata**, Layers 0–4; **VectorBundlesAndIsocrystals**, Layers 0, 5 and 6; **GeometricSatakeAndFusion**, GS0; **DiamondsAndVStacks**, D3–D6; **AdicEtaleGeometry**, A2; **AdicSpacesPartII**, R0; **ReductiveGroupsPartII**, RG2.0; **PadicHodgeTheory**, §§0.1 and 3.2–3.5; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.4.13; **DiamondSixOperations**, S0; **ClassFieldTheory**, §4 Layer 9.
+
+HS2.19–HS2.20 also use **ReductiveGroupsPartII**, §§RG2.3.3–RG2.3.4 (full fixers and quasi-parahoric models), **DiamondsAndVStacksPartII**, §§D9.8 and D10.11 (formal neighbourhoods and v-sheaves of formal schemes), **GeometricSatakeAndFusion**, GS4, §4.17 (the v-sheaf local model) and **PadicHodgeTheory**, Layer 7 (relative de Rham objects).
 
 ## Layer HS3: Cohomology and smooth representations
 
@@ -2446,7 +2534,7 @@ HS2.12 and the nonemptiness and connectedness of HS2.15. The geometric spectral 
 excursion operators, spectral centre and finite wild levels are owned upstream by
 AutomorphicGaloisRepresentationsPartII AG2.6 on the Hecke functor this roadmap imports;
 the adjoint-map, product, Weil-restriction and Levi diagrams of HS4 are stated here as
-targets on that functor.
+targets on that functor. ShimuraVarietiesPartII consumes the integral local Shimura varieties of HS2.19 and the component groups and local-model maps of HS2.20 for its canonical integral models and its connected-level reduction.
 
 ## Scope and ownership
 
@@ -2653,6 +2741,10 @@ strata, lisse categories and the geometric Hecke action”; AutomorphicGaloisRep
 geometric spectral action”; AutomorphicGaloisRepresentationsPartII
 AG2.6, “Minuscule local Shimura spaces and their Hecke realization”.
 
+### From TauCetiRoadmap.DiamondsAndVStacksPartII
+
+§D9.8 supplies the formal neighbourhoods of points of the reduction of a prekimberlite, which are the formal completions of HS2.19, and §D10.11 the full faithfulness of the v-sheaf functor on flat normal formal schemes locally formally of finite type, used in HS2.19 and HS2.20.
+
 ## References
 
 Page numbers refer to the versions below;
@@ -2698,3 +2790,12 @@ prove from the imported interfaces.
 - **[Stacks]** The Stacks project authors,
   [*The Stacks project*](https://stacks.math.columbia.edu), Tag 0906 (the connected
   components of a spectral space form a profinite space).
+- **[PaRa24]** Georgios Pappas and Michael Rapoport,
+  [*p-adic shtukas and the theory of global and local Shimura varieties*](https://arxiv.org/pdf/2106.08270v6),
+  arXiv:2106.08270v6, published Cambridge J. Math. 12 (2024); arXiv pagination.
+- **[PaRa26]** Georgios Pappas and Michael Rapoport,
+  [*On integral local Shimura varieties*](https://arxiv.org/pdf/2204.02829v4),
+  arXiv:2204.02829v4, published J. Inst. Math. Jussieu 25 (2026); arXiv numbering and pagination.
+- **[DvHKZ]** Patrick Daniels, Pol van Hoften, Dongryul Kim and Mingjia Zhang,
+  [*On a conjecture of Pappas and Rapoport*](https://arxiv.org/pdf/2403.19771v4),
+  arXiv:2403.19771v4, published Math. Ann. 395 (2026); arXiv pagination.

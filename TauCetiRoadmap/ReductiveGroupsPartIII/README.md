@@ -669,6 +669,103 @@ for simply connected groups); ReductiveGroupsPartII §RG2.0a.3 (the Deligne toru
 - At `p` the conclusion is `G_sc(ℚ_p)`-conjugacy of the tori with exact transport of `μ`, not equality of
   `T_{ℚ_p}` and `T′_{ℚ_p}`.
 
+### 2.6 R-smooth tori
+
+Let `F` be a finite extension of `ℚ_p` and `T` an `F`-torus with lft Néron model `𝒯`
+(ReductiveGroupsPartII §RG2.3.2, *neron-lft-model-of-torus*). For a finite Galois extension `F̃/F`
+splitting `T`, with `𝒯̃` the lft Néron model of `T_F̃`, let `𝒯^c` be the schematic closure of `T` in
+`Res_{O_F̃/O_F}𝒯̃`, which is the lft Néron model of `Res_{F̃/F}T_F̃`; `𝒯^c` does not depend on `F̃`. Call
+`T` *R-smooth* when `𝒯^c` is smooth; then `𝒯^c≅𝒯`, and `T` is R-smooth exactly when `T_F̆` is. Call a
+connected reductive `F`-group R-smooth when the centralizer of one, equivalently every, maximal
+`F̆`-split torus is an R-smooth torus. Prove: (1) a finite product `∏_i Res_{K_i/F}S_i`, with `K_i/F`
+finite and each `S_i` a `K_i`-torus split by a tamely ramified extension of `K_i`, is R-smooth; in
+particular every quasi-tame torus (ReductiveGroupsPartII §RG2.3.2, *quasi-tame-group*) is R-smooth;
+(2) an extension of an R-smooth torus by an R-smooth torus is R-smooth. Route: for (1), Weil
+restriction carries lft Néron models to lft Néron models, so the case of one factor reduces to the
+closed immersion of the Néron model of a tamely split torus into the Weil restriction of its split
+form; for (2), over `F̆`, the lft Néron model of the subtorus is a closed subgroup of `𝒯`, Steinberg's
+theorem identifies the quotient with the lft Néron model of the quotient torus, and comparing both
+with their closures in the Weil restrictions over a common splitting field shows that `𝒯` is closed
+in `Res_{O_F̃/O_F}𝒯̃`. (KZ25 Proposition 2.4.6, p.14; KPZ §2.1.4 and Proposition 2.1.5(1)–(2), p.10.)
+*Needs:* ReductiveGroupsPartII §RG2.3.2 (*neron-lft-model-of-torus*,
+*neron-finite-type-and-connected-models*, *quasi-tame-group*); ReductiveGroupsPartII §RG2.1
+(*steinberg-quasi-split*); ReductiveGroupsPartII §RG2.0a.2 (Weil restriction of group schemes);
+ReductiveGroups Layer 4 (tori).
+
+**Checks.**
+
+- A split torus is R-smooth: for `T=G_m` and `F̃=F`, `𝒯^c=𝒯` is the lft Néron model of `G_m`, whose
+  special fibre has component group `ℤ`.
+- The norm-one torus `T` of a ramified quadratic extension `K/ℚ_p`, `p` odd, is quasi-tame, hence
+  R-smooth by (1), although it is not split by an unramified extension; its cocharacter group has
+  inertia coinvariants `ℤ/2`, which is the component group of the special fibre of `𝒯`.
+
+### 2.7 R-smooth centralizers
+
+Let `G` be a connected reductive group over a finite extension `F` of `ℚ_p` whose adjoint group is
+quasi-tame (ReductiveGroupsPartII §RG2.3.2: `G^ad≅∏_iRes_{K_i/F}H_i`, each `H_i` split by a tamely
+ramified extension of `K_i`) and whose centre `Z_G` is an R-smooth torus (§2.6). Prove that `G` is
+R-smooth. Route: for the centralizer `T` of a maximal `F̆`-split torus, `1→Z_G→T→T^ad→1` is exact,
+where `T^ad`, the image of `T` in `G^ad`, is the centralizer of a maximal `F̆`-split torus of `G^ad` and
+hence a product of Weil restrictions of tamely split tori; it is R-smooth by §2.6(1), and `T` is
+R-smooth by §2.6(2). (KPZ Lemma 7.2.11 and its proof, pp.80–81, stated there for `p>2` and the group
+of a Shimura datum of abelian type, whose adjoint group over `ℚ_p` is then quasi-tame.)
+*Needs:* §2.6; ReductiveGroupsPartII §RG2.3.2 (*quasi-tame-group*); ReductiveGroupsPartII §RG2.1
+(*rational-maximal-unramified-split-torus*); ReductiveGroups Layers 4 and 6.
+
+**Checks.**
+
+- For `G=GL₂` over `ℚ_p`, `Z_G=G_m` and `T` the diagonal torus: both are split, and `G` is R-smooth.
+- For a torus `G`, `G^ad=1`, the centralizer of a maximal `F̆`-split torus is `G` itself and the exact
+  sequence of the route is `1→G→G→1→1`: the statement reduces to the hypothesis on `Z_G=G`.
+
+### 2.8 Central quotients of fixer schemes
+
+Let `G` be a connected reductive group over a finite extension `F` of `ℚ_p` whose centre `Z_G` is an
+R-smooth torus (§2.6), `x` a point of its extended building with full fixer scheme `𝒢_x`
+(ReductiveGroupsPartII §RG2.3.3, *bruhat-tits-group-scheme*), and `x_ad` its image in the building of
+`G^ad`. Prove that the schematic closure `𝒵` of `Z_G` in `𝒢_x` is smooth, that `𝒢_x/𝒵` is a smooth
+affine `O_F`-group scheme with generic fibre `G^ad`, and that its neutral component is the parahoric
+group scheme of `G^ad` at `x_ad` (ReductiveGroupsPartII §RG2.3.3, *parahoric-group-scheme*). The
+quotient `𝒢_x/𝒵` itself need not be the full fixer scheme of `x_ad`. Route: over `F̆`, the closure of
+`Z_G` in the connected Néron model of the centralizer `T` of a maximal `F̆`-split torus whose apartment
+contains `x` is smooth and fits into an fppf exact sequence with the connected Néron models of `T` and
+of its image in `G^ad`; the big-cell construction of parahoric group schemes then gives the fppf exact
+sequence `1→𝒵°→𝒢_x°→𝒢^ad_{x_ad}°→1` of connected parahorics, `𝒵°` the closure of `Z_G` in `𝒢_x°`;
+as `𝒢_x°` is open in `𝒢_x`, `𝒵∩𝒢_x°=𝒵°` and the neutral component of `𝒢_x/𝒵` is `𝒢_x°/𝒵°`. (KZ25 Proposition 2.4.13, p.17, for the parahoric of a
+central extension with R-smooth torus kernel; KPZ §7.1.12, p.75, with KP Lemma 4.6.2(2), p.198, for the
+full fixer.)
+*Needs:* §2.6; ReductiveGroupsPartII §RG2.3.2 (*neron-finite-type-and-connected-models*);
+ReductiveGroupsPartII §RG2.3.3 (*bruhat-tits-group-scheme*, *parahoric-group-scheme*);
+ReductiveGroupsPartII §RG2.3.4 (*central-extensions-of-parahorics*); ReductiveGroupsPartII §RG2.3.1
+(*quotients-over-a-dvr*).
+
+**Checks.**
+
+- For `G=GL₂` over `ℚ_p` and `x` the hyperspecial vertex of `GL₂(ℤ_p)`, `𝒢_x=GL_{2,ℤ_p}`, `𝒵=G_{m,ℤ_p}`
+  and `𝒢_x/𝒵=PGL_{2,ℤ_p}`, the hyperspecial group scheme of `PGL₂`.
+- For `G=GL₂` and `x` the midpoint of an edge, `𝒢_x/𝒵` is the Iwahori group scheme of `PGL₂`, connected,
+  while the full fixer of `x_ad` in `PGL₂(ℚ_p)` also contains the class of `[[0,1],[p,0]]`, which swaps
+  the two vertices of the edge; so `𝒢_x/𝒵` is not the full fixer of `x_ad`.
+
+### 2.9 Compact homogeneous quotients over local fields
+
+Let `F` be a nonarchimedean local field of characteristic zero, `H` a connected split reductive
+`F`-group and `I⊂H` a closed `F`-subgroup. Prove: (a) if `I(F)\H(F)` is compact, then `I` contains a
+Borel subgroup of `H`; (b) if moreover the identity component of `I` is reductive, then `I=H`. Route:
+(a) is the theorem of Borel and Tits on compact homogeneous quotients; for (b), `H/I` is proper because
+`I` contains a Borel subgroup, affine because the identity component of `I` is reductive, and
+geometrically connected because `H` is, hence a point. (K17 Corollary 2.1.7 and its proof, p.31, which
+takes (a) from Borel–Tits.)
+*Needs:* ReductiveGroups Layers 3, 6 and 7 (quotients, reductive groups, Borel subgroups and parabolic
+quotients); ReductiveGroupsPartII §RG2.0.2 (the topological group of points over a local field).
+
+**Checks.**
+
+- For `H=G_m` and `I=1` the quotient `F^×` is not compact, and `I` contains no Borel subgroup of `G_m`.
+- For `H=GL₂` and `I` a Borel subgroup the quotient `ℙ¹(F)` is compact, but the identity component of
+  `I` is not reductive and `I≠H`: (b) needs its reductivity hypothesis.
+
 ### Examples
 
 - `GL₂` over `ℚ` with `S={∞,p}`: the torus `Res_{E/ℚ}G_m` of an imaginary quadratic `E` in which `p` splits
@@ -681,7 +778,7 @@ for simply connected groups); ReductiveGroupsPartII §RG2.0a.3 (the Deligne toru
 
 EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.2 and 1.9. Chebotarev Layer 10. GlobalNumberFields Layer 1. ShimuraVarieties
 §P.5. ReductiveGroups Layers 2, 4, 6 and 7 and §3A.5. ReductiveGroupsPartII §§RG2.0.2 and RG2.0a.3. Tau Ceti
-maximal-torus, Hopf-ideal conjugation and base-change APIs.
+maximal-torus, Hopf-ideal conjugation and base-change APIs. §§2.6–2.9 also use ReductiveGroupsPartII §§RG2.0.2, RG2.0a.2, RG2.1, RG2.3.1–RG2.3.4 and ReductiveGroups Layer 3.
 
 ## Layer 3: Serre tori, prime-units, Weil points and rigidity
 
@@ -1564,6 +1661,72 @@ pp.60–61, KZ25 lines 2694–2718; for the compactness, KZ25 lines 2635–2638.
 - The hypotheses are used: KZ25 Remark 6.3.5(1) (KZ25 lines 2702–2704) records that without quasi-splitness
   at `p` there is no reason to expect a rational lift.
 
+### 5.10 Integral stabilizer schemes for identical derived groups
+
+Let `p>2`, `K` a finite extension of `ℚ_p`, `G→G′` a closed immersion of connected reductive
+`K`-groups inducing an isomorphism `G^der≅G′^der`, with `G` R-smooth (§2.6), `K̃/K` a finite
+extension, `x∈B(G,K)` and `x′` the image of `x` in `B(G′,K̃)` under the maps of buildings induced by
+`G→G′` and by the extension `K̃/K` (ReductiveGroupsPartII §RG2.2.3,
+*building-field-extension-embedding*). Prove that `G→Res_{K̃/K}G′_K̃` extends to a closed immersion of
+Bruhat–Tits stabilizer schemes `𝒢_x→Res_{O_K̃/O_K}𝒢′_{x′}`. For `K̃=K` this is the scheme form of the
+equality `G(K)∩𝒢′_{x′}(O_K)=𝒢_x(O_K)` of full fixers of §5.3a. Route: over `K̆`, with `T` the
+centralizer of a maximal `K̆`-split torus `S` whose apartment contains `x` and `T′` the centralizer in
+`Res_{K̃/K}G′_K̃` of a maximal `K̆`-split torus containing the image of `S`, the closure of `G` in the
+target contains the big cell built from the finite-type Néron model of `T` and the integral root
+subgroups; `T→T′` extends to a closed immersion of finite-type Néron models because `T` is R-smooth,
+and for `p>2` each root subgroup embeds as a closed subgroup after reduction to Weil restrictions of
+tamely ramified groups of rank one, so the closure is smooth and equals `𝒢_x`. (KPZ Proposition
+2.1.5(3), p.10; KZ25 Propositions 2.4.8 and 2.4.10, pp.15–16.)
+*Needs:* §5.3a; §2.6; ReductiveGroupsPartII §RG2.2.3 (*building-field-extension-embedding*);
+ReductiveGroupsPartII §RG2.3.1 (*schematic-closure*, *big-cell-criteria*); ReductiveGroupsPartII
+§RG2.3.2 (*neron-finite-type-and-connected-models*); ReductiveGroupsPartII §RG2.3.3
+(*bruhat-tits-group-scheme*); ReductiveGroupsPartII §RG2.0a.2 (*integral-weil-restriction*).
+
+**Checks.**
+
+- For `G=SL₂⊂G′=GL₂`, `K̃=K` and `x` the hyperspecial vertex fixed by `SL₂(O_K)`, `𝒢_x=SL_{2,O_K}`,
+  `𝒢′_{x′}=GL_{2,O_K}` and the map is the closed immersion `SL_{2,O_K}⊂GL_{2,O_K}`.
+- For `G=G′=G_m` and `K̃/K` totally ramified of degree `e`, `𝒢_x=G_{m,O_K}` and the target is
+  `Res_{O_K̃/O_K}G_m`, whose special fibre is the group of units of `k[t]/(t^e)`, the product of `G_m`
+  and a unipotent group of dimension `e−1`; the map is the inclusion of `G_m` as constants, a closed
+  immersion although the target has dimension `e`.
+
+### 5.11 Frobenius classes of abelian varieties in Conj′
+
+Let `A` be an abelian variety over a number field `F⊂ℂ` and `(s_α)` absolute Hodge tensors on
+`V=H₁(A(ℂ),ℚ)` (ShimuraVarieties §7.0i) whose pointwise stabilizer `G⊂GL(V)` is connected reductive;
+enlarge `F` so that its absolute Galois group fixes the `ℓ`-adic realizations of the `s_α` for every
+`ℓ`. Let `v|p` be a place of good reduction with residue field `F_q`, `π` the `q`-Frobenius endomorphism
+of the reduction `A_v` and `γ=π⁻¹∈(End(A_v)⊗ℚ)^×`. For `ℓ≠p` let `γ_ℓ∈G(ℚ_ℓ)` be the action of `γ` on
+`V_ℓ(A_v)=V_ℓ(A)` read through a tensor-preserving isomorphism `V⊗ℚ_ℓ≅V_ℓ(A)`. At `p`, let `D` be the
+isocrystal of `A_v` over `ℚ_q=W(F_q)[1/p]` with the crystalline realizations of the `s_α`, and for
+`m≥1` such that these tensors admit a tensor-preserving frame `V^∨⊗ℚ_{q^m}≅D⊗ℚ_{q^m}` let
+`γ_{p,m}∈G(ℚ_{q^m})` be the element whose dual representation the frame carries to the linear
+`q^m`-power Frobenius of `D`; each is defined up to conjugacy. Prove that for every sufficiently
+divisible positive `m`, so that such a frame exists and `γ^m` is neat (§3.5), the images of the
+`γ_ℓ^m`, `ℓ≠p`, and of `γ_{p,m}` in `Conj′(G)` (§0.7) lie in `Conj′(G)(ℚ)` and coincide. The frame
+exists over `ℚ_{q^m}` for `m` divisible by a framing degree, because the torsor of tensor-preserving
+frames is trivial over the completed maximal unramified extension. (KMPS22, proof of Corollary 2.1.9,
+p.24, from the theorems of Noot09 cited there; KMPS22 §2.1.8, p.24, for `Conj′` and neatness.) In the
+cohomological convention of §5.1, `G` acts on `H¹=V^∨` through the contragredient, and the common class
+is replaced by its image under inversion on `Conj′(G)`.
+*Needs:* §0.7; §3.5; §5.1; ShimuraVarieties §7.0i; AbelianSchemesAndArithmeticModuli §§A4.1 and A6.21;
+PadicHodgeTheory §§8.3–8.4 (the crystalline comparison for abelian varieties with good reduction, which
+gives the isocrystal `D` of `A_v`, and the crystalline realizations of absolute Hodge tensors); PadicHodgeTheory §5.5 (the tensor-isomorphism
+torsor); ReductiveGroupsPartII §RG2.1 (*steinberg-quasi-split*).
+
+**Checks.**
+
+- For `G` a torus, `Out′(G)=1` and `Conj′(G)=G`: the statement says that `γ^m`, a rational point of `G`,
+  has the same image at every `ℓ` and at `p`; for a CM elliptic curve over `F⊃K` it is the `m`-th power of
+  `π⁻¹∈K^×`, independent of `ℓ`.
+- For `G=GL(V)` (no tensor beyond the identity), `Out′=1` and `Conj′(G)=Conj(GL(V))` records
+  characteristic polynomials: for every sufficiently divisible `m` the statement says that
+  `det(T−π^{−m})` on `V_ℓ(A_v)` has rational coefficients independent of `ℓ≠p` and equals the
+  characteristic polynomial of `γ_{p,m}`, whose dual is the linear `q^m`-Frobenius of `D`. For the curve
+  `y²=x³+x` over `F₅`, `π` has characteristic polynomial `T²−2T+5`, so for `m=1` the common value is
+  `T²−(2/5)T+1/5`.
+
 ### Examples
 
 - Non-CM elliptic curves: `G=GL₂`, `γ_v` is the characteristic polynomial `X²−aX+q`, the real representative
@@ -1580,7 +1743,7 @@ pp.60–61, KZ25 lines 2694–2718; for the compactness, KZ25 lines 2635–2638.
 A3.7, A3.9, A4.1, A5.1, A5.7, A6.11, A6.21. EndoscopicTransferAndUnitaryTraceComparison §§1.1, 1.2, 1.5, 1.6, 1.9, 1.11, 1.14, 1.15.
 ReductiveGroups Layers 4, 6 and 7. ReductiveGroupsPartII §§RG2.0a, RG2.2,
 RG2.3.3 and RG2.3.4. NeronModelsAndSemistableAbelianVarieties §§5.0a–5.0b.
-Chebotarev Layer 10.
+Chebotarev Layer 10. §§5.10–5.11 also use §§0.7, 2.6, 3.5 and 5.3a, ReductiveGroupsPartII §§RG2.1, RG2.2.3 and RG2.3.1–RG2.3.3, ShimuraVarieties §7.0i and PadicHodgeTheory §§5.5 and 8.3–8.4.
 
 ## Downstream consumers
 
@@ -1591,7 +1754,7 @@ combines its theorems with §4.5 and §5.5 to obtain the rational torus embeddin
 Corollary 2.2.14 and the unconditional common Frobenius class of KZ25 Theorem 6.2.7.
 The non-emptiness of Newton strata (KMPS22 Proposition 1.2.5 and §1.3) consumes §§2.3 and 2.5. The
 Honda–Tate theory for Shimura varieties (CM lifts of isogeny classes, KMPS22 §2.3) consumes §2.5,
-§4.5 and §4.6.
+§4.5 and §4.6. ShimuraVarietiesPartII uses §§2.6–2.9 for the R-smooth auxiliary Hodge covers, central quotients and compact quotients of its Layers 2–5, §5.10 for its integral stabilizer schemes and §5.11 for its Tate comparison with tensors.
 
 ## Worked examples
 
@@ -1854,7 +2017,7 @@ their central functoriality. §RG2.3.3:
 a hyperspecial parahoric over a finite splitting extension) and *fixer-versus-parahoric* (5) (the
 fixer of a very special point is the connected parahoric when `G_der` is a product of Weil
 restrictions of split groups and `X_*(G_ab)_I` is torsion free). §RG2.3.4: very special points and
-parahorics.
+parahorics. §RG2.0a.2 (*integral-weil-restriction*), §RG2.1 (*steinberg-quasi-split*, *rational-maximal-unramified-split-torus*), §RG2.2.3 (*building-field-extension-embedding*), §RG2.3.1 (*schematic-closure*, *big-cell-criteria*, *quotients-over-a-dvr*), §RG2.3.2 (lft, finite-type and connected Néron models of tori, *quasi-tame-group*), §RG2.3.3 (Bruhat–Tits stabilizer and parahoric group schemes) and §RG2.3.4 (*central-extensions-of-parahorics*): the Néron models and stabilizer schemes on which §§2.6–2.8 and 5.10 build.
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
@@ -1913,7 +2076,7 @@ tori, and real tori compact modulo the centre. ShimuraVarieties §5.8: the Shimu
 calculation for CM abelian varieties, used only in a Check of §5.5. ShimuraVarieties §7.0i.1 supplies
 simultaneous Mumford–Tate factorization after one finite extension, its independence of `ℓ`,
 the inner-form transport of the quotient under a change of complex embedding and the integral
-`ℓ`-independent characteristic polynomial of good-reduction Frobenius.
+`ℓ`-independent characteristic polynomial of good-reduction Frobenius. ShimuraVarieties §7.0i: absolute Hodge tensors on abelian varieties, whose stabilizer is the group of §5.11.
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
@@ -1957,16 +2120,20 @@ infinite and stable under finite changes. GlobalNumberFields Layer 1, implemente
 (`TauCeti/NumberTheory/NumberField/Global/Approximation/Weak.lean`): density of a number field in finitely
 many mixed completions.
 
+### From TauCetiRoadmap.PadicHodgeTheory
+
+PadicHodgeTheory §8.3: the crystalline comparison `D_cris(V_p(A))=H¹_cris(A₀/W(k))[1/p]^∨` for an abelian variety with good reduction; §8.4: the correspondence of the `p`-adic étale and de Rham components of absolute Hodge tensors under the de Rham comparison; §5.5: the tensor-isomorphism torsor. They give the isocrystal of the reduction, the crystalline realizations of the tensors and the frames of §5.11.
+
 ## References
 
 - **KZ25.** M. Kisin, R. Zhou, *Independence of ℓ for Frobenius conjugacy classes attached to abelian
   varieties*, arXiv:2103.09945v2; published Ann. of Math. 202 (2025). Locators use the arXiv v2 pages:
   §5.1.3 and Theorem 5.1.4, pp.47–48; §5.3.2, Proposition 5.3.5 and §5.3.6, pp.53–55; §6.1 and Lemma 6.1.4,
   pp.55–56; Proposition 6.2.4, §6.2.5 and Lemma 6.2.6, pp.57–59; Theorem 6.2.7 and Remark 6.2.8, p.59;
-  Lemma 6.3.3, Corollary 6.3.4 and Remarks 6.3.5, pp.60–61.
+  Lemma 6.3.3, Corollary 6.3.4 and Remarks 6.3.5, pp.60–61. Also Propositions 2.4.6, 2.4.8, 2.4.10 and 2.4.13, pp.14–17.
 - **KMPS22.** M. Kisin, K. Madapusi Pera, S. W. Shin, *Honda–Tate theory for Shimura varieties*, Duke Math.
   J. 171 (2022); author PDF of 27 January 2021: Lemmas 1.2.1–1.2.2 and Proposition 1.2.5, pp.13–15; §2.1.8,
-  p.24; §§2.2.1–2.2.14, pp.24–30; Remarks 2.3.16, p.36.
+  p.24; §§2.2.1–2.2.14, pp.24–30; Remarks 2.3.16, p.36. Also the proof of Corollary 2.1.9, p.24.
 - **Steinberg65.** R. Steinberg, *Regular elements of semisimple algebraic groups*, Publ. Math. IHÉS 25
   (1965), 49–80: §6, 6.1–6.6 and 6.11, printed pp.62–64.
 - **Kottwitz86.** R. E. Kottwitz, *Stable trace formula: elliptic singular terms*, Math. Ann. 275 (1986),
@@ -1988,3 +2155,9 @@ many mixed completions.
   173 (2011); author version: §3.1, Lemma 3.1 (published Lemma 3.1.1) and Remark 3.2, pp.12–14.
 - **Noot09.** R. Noot, *Frobenius conjugacy classes and Mumford–Tate groups*, J. London Math. Soc. 79 (2009),
   53–71: §1.5, Theorem 2.4, Lemmas 2.5–2.6, §3 (cited by its locator).
+- **KPZ.** M. Kisin, G. Pappas, R. Zhou, *Integral models of Shimura varieties with parahoric level structure, II*,
+  Forum Math. Pi 14 (2026), e14: §2.1.4 and Proposition 2.1.5, p.10; §7.1.12, p.75; Lemma 7.2.11, pp.80–81.
+- **KP.** M. Kisin, G. Pappas, *Integral models of Shimura varieties with parahoric level structure*, Publ. Math.
+  IHÉS 128 (2018), 121–218: Lemma 4.6.2(2), p.198.
+- **K17.** M. Kisin, *Mod p points on Shimura varieties of abelian type*, J. Amer. Math. Soc. 30 (2017); author
+  manuscript of 27 August 2016: Corollary 2.1.7 and its proof, p.31.
