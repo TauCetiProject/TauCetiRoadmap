@@ -6,13 +6,13 @@ per period, and the price of a claim is its discounted mean under the unique pro
 makes the discounted stock a martingale. This roadmap proves that, when the horizon `T` is fixed,
 the tree is refined with `u = e^(σ√(T/N))`, `d = 1/u` and a bank factor `e^(rT/N)` per period,
 and `N` tends to infinity, the tree prices converge to the Black–Scholes prices. Throughout, the
-volatility `σ` is positive, the interest rate `r` is any real number, and the initial spot `s` is
-positive.
+volatility `σ` is positive, the interest rate `r` is any real number, the horizon `T` is
+nonnegative, and the initial spot `s` is positive.
 
 The headline theorems are these.
 
-- *The risk-neutral probability.* The up-probability of the tree with `N` periods is
-  `1/2 + ((r − σ²/2)/(2σ)) √(T/N)` up to an error that, multiplied by `N^(3/2)`, tends to
+- *The risk-neutral probability.* For `T > 0` the up-probability of the tree with `N` periods
+  is `1/2 + ((r − σ²/2)/(2σ)) √(T/N)` up to an error that, multiplied by `N^(3/2)`, tends to
   `(12r² − 4rσ² + σ⁴) T^(3/2)/(48σ)`. There is no term of order `1/N`.
 - *The log-return in law.* Under that probability the logarithm of the terminal stock price
   divided by the initial one converges in law to the Gaussian law with mean `(r − σ²/2) T` and
@@ -27,9 +27,8 @@ The headline theorems are these.
 The tree, its no-arbitrage criterion and its unique martingale measure come from
 DiscreteTimeFinance, whose price process and product measure are used here as they are. The
 limit objects are the Black–Scholes prices of Tau Ceti's finance library, the closed forms that
-FinancialMathematics treats in the continuous-time market. The convergence in law rests on the
-Lindeberg–Feller theorem of MathematicalStatisticsAsymptotic, applied to a triangular array of
-two-point laws.
+FinancialMathematics treats in the continuous-time market. The convergence in law rests on Tau
+Ceti's Lindeberg–Feller theorem, applied to a triangular array of two-point laws.
 
 Layer 1 below fixes the tree with `N` periods and proves the expansion of its risk-neutral
 probability. Layer 2 proves the convergence in law of the log-return. Layer 3 proves the
@@ -111,16 +110,21 @@ convergence of prices: bounded continuous payoffs first, then the call.
   `e^(−rT) ∫ h(e^(rT) · crrPrice N s a b N ω 0) d(crrMeasure N q)(ω)`,
   the tree price at time `0` of the claim paying `h(S_N)` at `T` from the spot `s`.
 
-Facts used below:
+Prove, for `N ≥ 1`, with `a`, `b`, `q` as above, `h = √(T/N)` and `x = σh`:
 
 - `crrPrice N s a b N ω 0 = s · crrPrice N 1 a b N ω 0`, and `e^(rT) · crrPrice N 1 a b N ω 0`
   is `e^(σh(2k − N))` for a path with `k` up moves, so `crrLogReturn r σ T N ω = σh(2k − N)`
   exactly.
-- Under `crrMeasure N q` with `0 ≤ q ≤ 1` the log-return is `x(ε₁ + ⋯ + ε_N)` with `x = σh` and
-  independent signs `ε_k = ±1`, `P(ε_k = 1) = q`. Its mean is `N x (2q − 1)` and its variance is
-  `N x² · 4q(1 − q)`; here `N x² = σ² T`.
-- `q(1 + b) + (1 − q)(1 + a) = 1` whenever `b ≠ a`, so the mean of the discounted terminal price
-  under `crrMeasure N q`, for `0 ≤ q ≤ 1`, is the initial price.
+- For `0 ≤ p ≤ 1`, `crrMeasure N p` is a probability measure under which the log-return has mean
+  `N x (2p − 1)` and variance `N x² · 4p(1 − p)`; for `T ≥ 0`, `N x² = σ² T`.
+- `q(1 + b) + (1 − q)(1 + a) = 1` whenever `b ≠ a`; so if moreover `0 ≤ q ≤ 1`, the mean of the
+  discounted terminal price `crrPrice N s a b N ω 0` under `crrMeasure N q` is the initial
+  price `s`.
+
+The definitions are made here, and the three facts are proved here.
+
+*Needs:* DiscreteTimeFinance §4.1 (`crrPrice`, `crrMeasure`, copied); Mathlib `Real.exp`,
+`Real.log`, `Real.sqrt`, `ProbabilityTheory.variance`.
 
 **Checks.**
 - With `σ = log 2`, `T = 2`, `N = 2`, `r = 0` (`q = 1/3`): the log-return takes the values
@@ -130,9 +134,6 @@ Facts used below:
   undiscounted terminal price is `4, 1, 1/4` with probabilities `1/4, 1/2, 1/4`; the call price is
   `(16/25)(3/4) = 12/25`, the put price is `(16/25)(3/16) = 3/25`, and their difference is
   `9/25 = 1 − 16/25 = s − K e^(−rT)`, put–call parity in the tree.
-
-*Needs:* DiscreteTimeFinance 4.1 (`crrPrice`, `crrMeasure`, copied); Mathlib `Real.exp`,
-`Real.log`, `Real.sqrt`. (Definitions.)
 
 ### 1.2 The expansion of the risk-neutral probability
 
@@ -147,7 +148,7 @@ mean and variance of the log-return have the limits of 2.1.
 Bingham (Lecture 17, p. 3) expands `1 − 2p*` to first order for a different refinement: the
 gross moves divided by the simple bank factor `1 + ρT/N` are `e^(±σ/√N)` (the variance per unit
 time enters afterwards, by replacing `σ²` with `σ²T`), `p*` is the probability of the down move,
-and the remainder is written as dots. The refinement here,
+and the remainder is given as `O(1/N)`. The refinement here,
 the vanishing of the term of order `1/N` and the third-order coefficient are derived here.
 (Proved here.)
 
@@ -169,6 +170,8 @@ Route.
 - The consequences: `N x_N (2q_N − 1) = 2σ√(TN) (q_N − 1/2)`, and `√(TN) √(T/N) = T`; and
   `4q_N(1 − q_N) = 1 − (2q_N − 1)² → 1`.
 
+*Needs:* §1.1; Mathlib `Real.exp_bound`, `Real.cosh_eq`, `Real.sinh_eq`.
+
 **Checks.**
 - The exact expansion of `q` in powers of `h` gives the coefficients `1/2`,
   `(2r − σ²)/(4σ)`, `0`, `(12r² − 4rσ² + σ⁴)/(48σ)`, `0` of `h⁰` to `h⁴`, and
@@ -179,9 +182,7 @@ Route.
   `−N√N/2`.
 - The bank factor matters at third order: with `1 + rT/N` in place of `e^(rT/N)` the same exact
   expansion gives the coefficients `1/2`, `(2r − σ²)/(4σ)`, `0`, `−σ(4r − σ²)/48`, which differs
-  from the limit above by `−r²/(4σ)`; for `r = 0` the two refinements coincide.
-
-*Needs:* 1.1; Mathlib `Real.exp_bound`, `Real.cosh_eq`, `Real.sinh_eq`. (Proved here.)
+  from the cubic coefficient above by `−r²/(4σ)`; for `r = 0` the two refinements coincide.
 
 ### Examples
 
@@ -190,8 +191,7 @@ The trees with `σ = log 2`, `T = N = 2` and `r = 0` or `r = log(5/4)`; the cons
 
 ### Dependencies
 
-DiscreteTimeFinance 4.1 (`crrPrice`, `crrMeasure`, copied); Mathlib `Real.exp_bound`,
-`Real.cosh_eq`, `Real.sinh_eq`.
+DiscreteTimeFinance §4.1; Mathlib `Real.exp_bound`, `Real.cosh_eq`, `Real.sinh_eq`.
 
 ## Layer 2: the log-return in law
 
@@ -209,22 +209,20 @@ recalled in 1.2; Bingham states the Lemma for an arbitrary row-wise i.i.d. array
 `N µ_N → µ` and variance `σ²(1 + o(1))/N`, which needs in addition a condition such as
 Lindeberg's; here every summand is bounded by `2σ√(T/N)`, so that condition holds).
 
-Route (the triangular-array central limit theorem for two-point laws, through
-MathematicalStatisticsAsymptotic 1.2).
+Route (the Lindeberg–Feller theorem of Tau Ceti for the two-point laws of the tree).
 - `T = 0`: every `crrMeasure N 0` is a point mass, the log-return is `0`, and the limit law is
   `gaussianReal 0 0 = Measure.dirac 0` (Mathlib `gaussianReal_zero_var`).
 - `T > 0`: choose `N₀` with `r² T < σ² N` for `N ≥ N₀`. For such `N`, `0 < q_N < 1`, and
   `crrMeasure N q_N` equals `Measure.pi` of the law `q_N δ_true + (1 − q_N) δ_false` on each
   coordinate (both give every path its product mass; Mathlib `Measure.ext_iff_singleton`), so the
   coordinates are independent (Mathlib `iIndepFun_pi`).
-- Put `x_N = σ√(T/N)`, `m_N = x_N(2q_N − 1)` and `Y_(N,k) = (±x_N − m_N)` (the sign of the
-  coordinate `k`), viewed in `EuclideanSpace ℝ (Fin 1)`. The `Y_(N,k)`, `k < N`, are independent,
-  centred and bounded by `2x_N`, so for every `ε > 0` the Lindeberg sum vanishes once `2x_N ≤ ε`;
-  their covariance matrices sum to the `1 × 1` matrix `N x_N² · 4q_N(1 − q_N)`, which tends to
-  `σ² T` by 1.2. MathematicalStatisticsAsymptotic 1.2 (`tendstoInDistribution_sum_of_lindeberg`,
-  with `k = 1`, along the sequence `N₀ + n`) gives `∑_k Y_(N,k) → N(0, σ²T)` in law; Mathlib's
-  `measurePreserving_eval_multivariateGaussian` and `TendstoInDistribution.continuous_comp` turn
-  the limit in `EuclideanSpace ℝ (Fin 1)` into `gaussianReal 0 (σ² T)` on the line.
+- Put `x_N = σ√(T/N)`, `m_N = x_N(2q_N − 1)` and `Y_(N,k) = ±x_N − m_N` (the sign of the
+  coordinate `k`). For `N ≥ N₀` the `Y_(N,k)`, `k < N`, are independent and centred, and
+  `|Y_(N,k)| < 2x_N` since `0 < q_N < 1`, so for every `ε > 0` the Lindeberg sum vanishes once
+  `2x_N ≤ ε`; their variances sum to `N x_N² · 4q_N(1 − q_N)`, which tends to `σ² T` by 1.2. Tau
+  Ceti's `ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg` (row `n` the tree with
+  `N₀ + n` periods, `v = (σ² T).toNNReal`, and `Y = id` on `ℝ` with law `gaussianReal 0 v` by
+  Mathlib's `HasLaw.id`) gives `∑_k Y_(N,k) → N(0, σ²T)` in law.
 - The sum is `crrLogReturn r σ T N − N m_N`, and `N m_N → (r − σ²/2)T` by 1.2. The
   characteristic function of the log-return is `e^(itNm_N)` times that of the sum (Mathlib
   `charFun_map_add_const`), so it tends to `e^(it(r − σ²/2)T − σ²Tt²/2)`, the characteristic
@@ -236,6 +234,12 @@ MathematicalStatisticsAsymptotic 1.2).
   function of the log-return is exactly `(q_N e^(itx_N) + (1 − q_N) e^(−itx_N))^N`, and 1.2 gives
   that this is `(1 + (it(r − σ²/2)T − σ²Tt²/2)/N + o(1/N))^N`, so Mathlib's
   `Complex.tendsto_pow_exp_of_isLittleO_sub_add_div` and Lévy's theorem apply.
+
+*Needs:* §1.1, §1.2; Tau Ceti `ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg`;
+Mathlib `Measure.pi`, `Measure.ext_iff_singleton`, `iIndepFun_pi`, `HasLaw.id`,
+`charFun_map_add_const`, `charFun_gaussianReal`, `gaussianReal_zero_var`,
+`ProbabilityMeasure.tendsto_iff_tendsto_charFun`,
+`ProbabilityMeasure.tendsto_iff_forall_integral_tendsto`, `integral_map`.
 
 **Checks.**
 - An exact symbolic expansion gives
@@ -250,14 +254,6 @@ MathematicalStatisticsAsymptotic 1.2).
 - The mean of the limit is `(r − σ²/2)T`, not `rT`: the discounted terminal price has mean `1`
   for every `N` with `r²T < σ²N`, and `E e^Y = e^(rT)` for `Y ∼ N((r − σ²/2)T, σ²T)`.
 
-*Needs:* 1.1, 1.2; MathematicalStatisticsAsymptotic 1.2 (`tendstoInDistribution_sum_of_lindeberg`);
-Tau Ceti `TauCeti.covMatrix`; Mathlib `Measure.pi`, `Measure.ext_iff_singleton`, `iIndepFun_pi`,
-`multivariateGaussian`, `measurePreserving_eval_multivariateGaussian`,
-`TendstoInDistribution.continuous_comp`, `charFun_map_add_const`, `charFun_gaussianReal`,
-`gaussianReal_zero_var`, `ProbabilityMeasure.tendsto_iff_tendsto_charFun`,
-`ProbabilityMeasure.tendsto_iff_forall_integral_tendsto`, `integral_map`; for the second route
-`Complex.tendsto_pow_exp_of_isLittleO_sub_add_div`.
-
 ### Examples
 
 The tree with `σ = log 2`, `T = N = 2`, `r = 0` and its three log-returns; the constant trees at
@@ -265,8 +261,8 @@ The tree with `σ = log 2`, `T = N = 2`, `r = 0` and its three log-returns; the 
 
 ### Dependencies
 
-Layer 1 (1.1, 1.2); MathematicalStatisticsAsymptotic 1.2; Tau Ceti `TauCeti.covMatrix`; the
-Mathlib declarations of 2.1.
+§§1.1–1.2; Tau Ceti `ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg`; the
+Mathlib declarations of §2.1.
 
 ## Layer 3: prices
 
@@ -298,6 +294,11 @@ Route.
   `T ≥ 0`), and `s e^((r − σ²/2)T + σ√T z) = TauCeti.BlackScholes.terminalSpot s r σ T z`. Multiply
   by `e^(−rT)`.
 
+*Needs:* §1.1, §2.1; Tau Ceti `TauCeti.BlackScholes.riskNeutralPrice`,
+`TauCeti.BlackScholes.terminalSpot`, `TauCeti.BlackScholes.riskNeutralPrice_zero`; Mathlib
+`ContinuousOn.comp_continuous`, `BoundedContinuousFunction.mkOfBound`,
+`gaussianReal_map_const_mul`, `gaussianReal_map_add_const`, `integral_map`.
+
 **Checks.**
 - Boundedness on `(0, ∞)` cannot be dropped: for `h(x) = e^(x²)`, `s = 1` and `T > 0`, every tree
   price is at least `e^(−rT)` (as `h ≥ 1`) once `crrMeasure N q_N` is a probability measure, while
@@ -312,20 +313,15 @@ Route.
 - For the put with `σ = log 2`, `T = N = 2`, `r = log(5/4)`, `s = K = 1`, the tree price at
   `N = 2` is `3/25` (1.1).
 
-*Needs:* 1.1, 2.1; Tau Ceti `TauCeti.BlackScholes.riskNeutralPrice`,
-`TauCeti.BlackScholes.terminalSpot`, `TauCeti.BlackScholes.riskNeutralPrice_zero`; Mathlib
-`ContinuousOn.comp_continuous`, `BoundedContinuousFunction.mkOfBound`,
-`gaussianReal_map_const_mul`, `gaussianReal_map_add_const`, `integral_map`.
-
 ### 3.2 The call
 
 Prove `tendsto_crrEuropeanPrice_call`: for `s > 0`, `σ > 0`, `K > 0` and `T > 0`,
 
     crrEuropeanPrice (fun x => (x − K)⁺) s r σ T N → TauCeti.BlackScholes.callPrice s r σ K T,
 
-the Black–Scholes call price `s Φ(d₊) − K e^(−rT) Φ(d₋)` (Bingham, Lecture 18, p. 1, which
-identifies the limit with a Gaussian integral and evaluates it; the passage to the limit for the
-unbounded call payoff is the route below). (Proved here.)
+the Black–Scholes call price `s Φ(d₊) − K e^(−rT) Φ(d₋)` (Bingham, Lecture 18, pp. 1–2,
+which identifies the limit with a Gaussian integral on p. 1 and evaluates it at the top of p. 2;
+the passage to the limit for the unbounded call payoff is the route below). (Proved here.)
 
 Route.
 - The put: by 3.1 and Tau Ceti's `TauCeti.BlackScholes.riskNeutralPrice_put`, the tree prices of
@@ -338,6 +334,10 @@ Route.
   Hence the tree call price minus the tree put price is `s − K e^(−rT)` for all such `N`.
 - In the limit the call prices tend to `putPrice s r σ K T + s − K e^(−rT)`, which is
   `callPrice s r σ K T` by Tau Ceti's `TauCeti.BlackScholes.putPrice_eq_callPrice`.
+
+*Needs:* §1.1, §3.1; DiscreteTimeFinance §4.3 (`crr_equivMartingaleMeasures`); Tau Ceti
+`TauCeti.BlackScholes.callPrice`, `TauCeti.BlackScholes.putPrice`,
+`TauCeti.BlackScholes.riskNeutralPrice_put`, `TauCeti.BlackScholes.putPrice_eq_callPrice`.
 
 **Checks.**
 - In the tree with `σ = log 2`, `T = N = 2`, `r = log(5/4)`, `s = K = 1` the call price is
@@ -354,10 +354,6 @@ Route.
   for `r = 0` every `crrMeasure N q_N`, `N ≥ 1`, is a probability measure and every tree price of
   the call is nonnegative.
 
-*Needs:* 1.1, 3.1; DiscreteTimeFinance 4.3 (`crr_equivMartingaleMeasures`); Tau Ceti
-`TauCeti.BlackScholes.callPrice`, `TauCeti.BlackScholes.putPrice`,
-`TauCeti.BlackScholes.riskNeutralPrice_put`, `TauCeti.BlackScholes.putPrice_eq_callPrice`.
-
 ### Examples
 
 The two-period tree with `u = 2`, `d = 1/2`, `B = 5/4` and its call and put; the constant tree
@@ -365,8 +361,8 @@ at `T = 0` against the closed form.
 
 ### Dependencies
 
-Layers 1 and 2 (1.1, 2.1, via 3.1); DiscreteTimeFinance 4.3; Tau Ceti's Black–Scholes prices and
-their risk-neutral identities.
+§1.1, §2.1 (through §3.1); DiscreteTimeFinance §4.3; Tau Ceti's Black–Scholes prices and their
+risk-neutral identities.
 
 ## Scope and ownership
 
@@ -385,9 +381,10 @@ Stated by other roadmaps and not restated here:
   (pricing of attainable claims, completeness) identify `crrEuropeanPrice` with the replication
   price; they are cited in the conventions and used in no route. DiscreteTimeFinance lists the
   limit of binomial prices to Black–Scholes prices as not treated there.
-- MathematicalStatisticsAsymptotic 1.2 owns the Lindeberg–Feller theorem for triangular arrays.
-  The central limit theorem for the two-point arrays of the tree is a step of the route of 2.1,
-  not a target.
+- Tau Ceti's `Probability/CentralLimitTheorem/Lindeberg.lean` has the Lindeberg–Feller theorem
+  for real triangular arrays, and MathematicalStatisticsAsymptotic 1.2 states its multivariate
+  form. The central limit theorem for the two-point arrays of the tree is a step of the route of
+  2.1, through Tau Ceti's theorem, not a target.
 - FinancialMathematics M0.4 (Black–Scholes calls and puts) treats the call and put of the
   continuous-time Brownian market; its closed-form call price `s Φ(d₊) − K e^(−rτ) Φ(d₋)` is the
   expression of Tau Ceti's `TauCeti.BlackScholes.callPrice` used here. Nothing of the stochastic
@@ -400,9 +397,9 @@ Stated by other roadmaps and not restated here:
 
 Not treated here: the convergence of the hedge ratio of the tree to the Black–Scholes delta,
 American options (for the call, DiscreteTimeFinance 5.3 identifies the American with the European
-price when the bank account is nondecreasing), rates of convergence of option prices, other
-refinements of the tree (for instance with a drift in `u` and `d`), and the convergence of the
-price process of the tree to geometric Brownian motion.
+price when the bank account is nondecreasing and the strike is nonnegative), rates of convergence
+of option prices, other refinements of the tree (for instance with a drift in `u` and `d`), and
+the convergence of the price process of the tree to geometric Brownian motion.
 
 ## Exact supplier contracts
 
@@ -414,17 +411,13 @@ price process of the tree to geometric Brownian motion.
 - `MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_charFun`
   (`MeasureTheory/Measure/LevyConvergence.lean`): Lévy's continuity theorem on finite-dimensional
   spaces.
-- `MeasureTheory.TendstoInDistribution` and `MeasureTheory.TendstoInDistribution.continuous_comp`
-  (`MeasureTheory/Function/ConvergenceInDistribution.lean`): convergence in law on varying spaces,
-  every measure a probability measure, and the continuous mapping theorem.
+- `MeasureTheory.TendstoInDistribution` (`MeasureTheory/Function/ConvergenceInDistribution.lean`):
+  convergence in law on varying spaces, every measure a probability measure;
+  `ProbabilityTheory.HasLaw` and `ProbabilityTheory.HasLaw.id` (`Probability/HasLaw.lean`).
 - `MeasureTheory.charFun_map_add_const` (`MeasureTheory/Measure/CharacteristicFunction/Basic.lean`);
   `ProbabilityTheory.charFun_gaussianReal`, `ProbabilityTheory.gaussianReal_zero_var`,
   `ProbabilityTheory.gaussianReal_map_add_const`, `ProbabilityTheory.gaussianReal_map_const_mul`
   (`Probability/Distributions/Gaussian/Real.lean`; `gaussianReal μ v` has variance `v : ℝ≥0`).
-- `ProbabilityTheory.multivariateGaussian`,
-  `ProbabilityTheory.measurePreserving_eval_multivariateGaussian` (for `S` positive semidefinite
-  the coordinate `i` has law `gaussianReal (μ i) (S i i).toNNReal`)
-  (`Probability/Distributions/Gaussian/Multivariate.lean`).
 - `MeasureTheory.Measure.pi`, `MeasureTheory.Measure.ext_iff_singleton`
   (`MeasureTheory/Measure/Dirac/Basic.lean`, countable spaces), `ProbabilityTheory.iIndepFun_pi`
   (`Probability/Independence/Basic.lean`), `MeasureTheory.integral_map`.
@@ -444,28 +437,26 @@ price process of the tree to geometric Brownian motion.
   `TauCeti.BlackScholes.putPrice`, `TauCeti.BlackScholes.riskNeutralPrice_put` (for `0 < s`,
   `0 < σ`, `0 < K`, `0 < τ`) and `TauCeti.BlackScholes.putPrice_eq_callPrice` (all parameters);
   `TauCeti.BlackScholes.riskNeutralPrice_call` is named in the scope only.
-- `TauCeti/Probability/Moments/Covariance.lean`: `TauCeti.covMatrix`, the covariance matrix of a
-  measure on `EuclideanSpace ℝ ι`.
+- `TauCeti/Probability/CentralLimitTheorem/Lindeberg.lean`:
+  `ProbabilityTheory.HasLaw.tendstoInDistribution_sum_of_lindeberg`: for real random variables
+  `X n i`, `i : ι n` with `ι n` finite, the row `n` on a probability space `(Ω n, P n)`, each row
+  independent (`iIndepFun`), each `X n i` in `L²` and centred, the row variances
+  `∑ i, Var[X n i; P n]` tending to `v : ℝ≥0`, and Lindeberg's condition
+  `∑ i, E[X n i ^ 2; ε ≤ |X n i|] → 0` for every `ε > 0`: the row sums converge in law
+  (`TendstoInDistribution`) to every `Y` on a probability space with law `gaussianReal 0 v`. Used in
+  2.1.
 
 ### From TauCetiRoadmap.DiscreteTimeFinance
 
 - 4.1: `crrPrice` and `crrMeasure`, copied verbatim into `Suggested.lean`.
 - 4.2: `crr_noArbitrage_iff` (for `N ≥ 1`, a reference measure charging every path, `S₀ > 0` and
   `a < b`: no arbitrage iff `a < 0 < b`), used in the conventions.
-- 4.3: `crr_equivMartingaleMeasures` (for a reference measure charging every path, `S₀ > 0` and
-  `−1 < a < 0 < b`: the equivalent martingale measures are `{crrMeasure N (−a/(b − a))}`), used in
-  the conventions and in 3.2.
+- 4.3: `crr_equivMartingaleMeasures` (for a reference measure charging every path, `S₀ > 0`,
+  `a ≠ −1` and `a < 0 < b`: the equivalent martingale measures are
+  `{crrMeasure N (−a/(b − a))}`), used in the conventions and in 3.2.
 - 1.3 (`integral_eq_and_condExp_eq_of_attainable`) and 2.2
   (`isCompleteMarket_iff_subsingleton_trim`), cited in the conventions for the meaning of
   `crrEuropeanPrice`; 5.3 (`snellEnvelope_call_eq_condExp`) is named in the scope only.
-
-### From TauCetiRoadmap.MathematicalStatisticsAsymptotic
-
-- 1.2: `tendstoInDistribution_sum_of_lindeberg`: for row-wise independent, centred,
-  square-integrable random vectors `Y n i`, `i : Fin (m n)`, in `EuclideanSpace ℝ (Fin k)` on
-  probability spaces `Ωn n`, whose covariance matrices (`TauCeti.covMatrix` of the laws) sum to a
-  limit `S` and which satisfy Lindeberg's condition, the row sums converge in law to a variable
-  with law `multivariateGaussian 0 S`. Used with `k = 1` in 2.1.
 
 ## References
 
@@ -474,7 +465,21 @@ price process of the tree to geometric Brownian motion.
   https://www.ma.imperial.ac.uk/~bin06/M3A22/2016/m3a22l17.pdf (§6, the Lemma on p. 2 and the
   expansion of `1 − 2p*` on p. 3); Lecture 18 (17 November 2016),
   https://www.ma.imperial.ac.uk/~bin06/M3A22/2016/m3a22l18.pdf (the limit of the call price and
-  formula (∗) for a general payoff, p. 1).
-- J. C. Cox, S. A. Ross and M. Rubinstein introduced the binomial tree and its limit; F. Black and
-  M. Scholes, and R. C. Merton, the continuous-time formula. Attributed in prose, without
-  locators.
+  formula (∗) for a general payoff, p. 1; the closed form, top of p. 2).
+- J. C. Cox, S. A. Ross and M. Rubinstein, Option pricing: a simplified approach, *Journal of
+  Financial Economics* 7 (1979), no. 3, 229–263: the binomial tree and its limit, cited without a
+  locator. F. Black and M. Scholes, and R. C. Merton, introduced the continuous-time formula;
+  attributed in prose, without locators.
+- Prior formalization. The Lean 4 library formal-mathfin (R. Coelho,
+  https://github.com/formal-applied-math/formal-mathfin, Apache-2.0, described in
+  arXiv:2606.01356; read at commit `f2673c31e`) proves the limit of the call for the same tree,
+  with per-period rate `rT/n` and exponential discounting:
+  `MathFin.binomialPrice_call_tendsto_bs_closed` (`MathFin/Models/Binomial/CRRClosedForm.lean`)
+  gives convergence to `S₀Φ(d₁) − Ke^(−rT)Φ(d₂)` for `σ, T, S₀, K > 0`, assuming that the tree is
+  free of arbitrage for every `n ≥ 1`. That assumption holds exactly when `|r|√T < σ`, and
+  `MathFin.binomialNoArb_crr` (`MathFin/Models/Binomial/CRRConvergence.lean`) proves that this
+  suffices. Like 3.2 it proves the put first and passes to the call by put–call parity in the
+  tree; it obtains the limit in law from characteristic functions
+  (`MathFin.crr_charFun_pow_tendsto`, `MathFin/Models/Binomial/CRRCharFun.lean`) and Lévy's
+  theorem, where 2.1 uses the Lindeberg–Feller theorem. It is not a dependency of Tau Ceti; 3.2
+  here holds for every real `r`.
