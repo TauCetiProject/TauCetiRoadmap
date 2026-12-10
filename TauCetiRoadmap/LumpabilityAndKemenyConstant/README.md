@@ -27,10 +27,10 @@ The headline theorems are these.
 - *Lumping lowers Kemeny's constant.* Lumping an irreducible chain on `n` states along an onto map
   to `m` blocks lowers the trace of the fundamental matrix by at least `(n − m)/2`.
 
-The roadmap builds on Tau Ceti's path law of a Markov chain, its prefix laws and the matrix of a
-kernel, and on Mathlib's characteristic polynomials, Gershgorin discs and block determinants.
-MarkovChainMixing supplies the transition matrix, MCMCAsymptoticVariance the fundamental matrix,
-MarkovChainsAndRenewal the stationary law of an irreducible chain, and HittingAndCoverTimes the
+The roadmap builds on Tau Ceti's path law of a Markov chain, its prefix laws and the path law of a
+function of a chain; on its finite Markov chain theory, which supplies the transition, stationary
+and fundamental matrices, the invertibility of `I − P + Π` and the bound `|λ| ≤ 1` on eigenvalues;
+and on the characteristic polynomials of Mathlib and Tau Ceti. HittingAndCoverTimes supplies the
 reading of the trace of `Z` as a mean hitting time.
 
 Layer 1 is strong lumpability, Layer 2 lumping from one initial law, Layer 3 Kemeny's constant.
@@ -52,9 +52,9 @@ Layer 1 is strong lumpability, Layer 2 lumping from one initial law, Layer 3 Kem
 - **Stationarity and reversibility** are Mathlib's `κ.Invariant π` and `κ.IsReversible π`, for any
   measure `π` unless a statement says otherwise. Irreducibility is Mathlib's
   `Kernel.IsIrreducible Measure.count κ`: every state reaches every state in some `n ≥ 0` steps.
-- **Matrices.** `P = transitionMatrix κ` (MarkovChainMixing 2.1), `Π = stationaryMatrix π` and
-  `Z = fundamentalMatrix κ π` (MCMCAsymptoticVariance 1.1), with Mathlib's matrix inverse, which is
-  `0` at a singular matrix. `χ_A` is `A.charpoly`, and `X` is the polynomial variable. Kemeny's
+- **Matrices.** `P = κ.transitionMatrix`, `Π = π.stationaryMatrix` and `Z = κ.fundamentalMatrix π`
+  are Tau Ceti's, with Mathlib's matrix inverse, which is `0` at a singular matrix, so that
+  `Z = −Π` there. `χ_A` is `A.charpoly`, and `X` is the polynomial variable. Kemeny's
   constant is `trace Z`; for the stationary law it is the target time of HittingAndCoverTimes 2.3.
   In Layer 3 the law `π` may be any probability, not only the stationary one: the trace does not
   depend on it.
@@ -81,7 +81,9 @@ identity for every `ν`. Conversely, let `κ'` witness strong lumpability and ta
 at `x`. The mass of the word `(f x, t)` in the law of `(f(X_0), f(X_1))` is `κ x (f⁻¹ {t})` on the
 left, by the prefix formula `markovChainLaw_map_prefix_apply_singleton` summed over the words of `S`
 above it, and `κ' (f x) {t}` on the right, by the same formula for `κ'`. So
-`κ x (f⁻¹ {t}) = κ' (f x) {t}` for every `x`, which gives the block condition.
+`κ x (f⁻¹ {t}) = κ' (f x) {t}` for every `x`, which gives the block condition. (Proved here.)
+
+*Needs:* §1.2; Tau Ceti `markovChainLaw_map_prefix_apply_singleton`.
 
 **Checks.**
 - The lazy walk on `{0, 1}²` (stay with probability `1/2`, else flip a uniform coordinate) lumps by
@@ -90,32 +92,21 @@ above it, and `κ' (f x) {t}` on the right, by the same formula for `κ'`. So
 - The chain `P = [[0, 1/2, 1/2], [1/2, 0, 1/2], [0, 3/4, 1/4]]` on `{0, 1, 2}` with blocks `{0}`
   and `{1, 2}` fails the condition: `P(1, {0}) = 1/2` and `P(2, {0}) = 0`.
 
-*Needs:* 1.2; Tau Ceti `markovChainLaw_map_prefix_apply_singleton`. (Proved here.)
-
 ### 1.2 The lumped path law
 
 Prove `map_markovChainLaw_of_isLumping`: if `IsLumping κ f κ'` with `κ'` Markov, then for every
 finite measure `ν` on `S`, `(markovChainLaw ν κ).map (image path) = markovChainLaw (ν.map f) κ'`.
 
-Route. By Tau Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton`, applied to the process
-`n ↦ f (ω n)` under `markovChainLaw ν κ`, it suffices that for every `n` and every word
-`w = (w_0, …, w_n)` of `T` the probability that `f(X_i) = w_i` for `i ≤ n` is
-`ν(f⁻¹ {w_0}) Π_{i<n} κ' (w_i) {w_(i+1)}`. By `markovChainLaw_map_prefix_apply_singleton` that
-probability is the finite sum, over words `u` of `S` with `f(u_i) = w_i`, of
-`ν {u_0} Π_{i<n} κ (u_i) {u_(i+1)}`. Sum over the last letter first: for fixed `u_0, …, u_(n−1)` the
-sum over `u_n` in `f⁻¹ {w_n}` is `κ (u_(n−1)) (f⁻¹ {w_n})`, which is `κ' (w_(n−1)) {w_n}` because
-`f(u_(n−1)) = w_(n−1)`. This factor does not depend on the remaining letters; repeat down to `u_1`,
-and the sum over `u_0` in `f⁻¹ {w_0}` leaves `ν(f⁻¹ {w_0}) = (ν.map f) {w_0}`.
-If some `w_j` is not a value of `f`, there is no such word `u` and the sum is `0`; the product is
-`0` as well: take the least such `j`; either `j = 0` and `ν(f⁻¹ {w_0}) = 0`, or `w_(j−1) = f x` for
-some `x` and `κ' (w_(j−1)) {w_j} = κ x (f⁻¹ {w_j}) = 0`.
+Route. `IsLumping κ f κ'` says that `(κ x).map f` and `κ' (f x)` agree on singletons, so they are
+equal for every `x` (Mathlib `Measure.ext_iff_singleton`). Tau Ceti
+`Measure.markovChainLaw_map_comp`, the path law of a function of a chain whose rows are intertwined,
+which holds for every initial measure, concludes. (Proved here, after LPW, Lemma 2.5.)
+
+*Needs:* Tau Ceti `Measure.markovChainLaw_map_comp`; Mathlib `Measure.ext_iff_singleton`.
 
 **Checks.**
 - On the lazy walk of 1.1 started at `(0, 0)`, the masses of all words of length at most four agree
   with the lazy Ehrenfest chain started at `0`.
-
-*Needs:* Tau Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton`,
-`markovChainLaw_map_prefix_apply_singleton`. (Proved here, after LPW, Lemma 2.5.)
 
 ### 1.3 What a lumping inherits
 
@@ -124,41 +115,42 @@ Prove `isLumping_invariant_isReversible_isIrreducible`: if `IsLumping κ f κ'` 
 `κ'.IsReversible (π.map f)`, for every measure `π` on `S`, and (c) if `κ` is irreducible and `f` is
 onto, `κ'` is irreducible.
 
-Route. (a) On a finite type, `(μ.bind η) {t} = Σ_s μ {s} η s {t}`. So
-`((π.map f).bind κ') {t} = Σ_x π {x} κ' (f x) {t} = Σ_x π {x} κ x (f⁻¹ {t})`, which is
-`(π.bind κ) (f⁻¹ {t}) = π (f⁻¹ {t}) = (π.map f) {t}`; two measures on `T` that agree on singletons
-are equal. (b) By the singleton test (MarkovChainsAndRenewal §3.1, `isReversible_iff_singletons`),
-detailed balance `π {x} κ x {y} = π {y} κ y {x}` holds for all states. Then
-`(π.map f) {a} · κ' a {b} = Σ_{x ∈ f⁻¹{a}, y ∈ f⁻¹{b}} π {x} κ x {y}` (both sides `0` when `f⁻¹ {a}`
-is empty), and this is symmetric in `a`, `b`; the singleton test on `T` gives (b). (c) For
-`a = f x`, the law of `f(X_n)` under the chain from `x` is `(κ' ^ n) a` by 1.2 and Tau Ceti
-`markovChainLaw_map_eval`, so `(κ' ^ n) a {b} = (κ ^ n) x (f⁻¹ {b}) ≥ (κ ^ n) x {y}` for `y` with
-`f y = b`. As `f` is onto, choose such `x` and `y`; irreducibility of `κ` (Tau Ceti
-`isIrreducible_count_iff_forall_reaches`, `reaches_def`) gives `n` with `(κ ^ n) x {y} > 0`.
+Route. `IsLumping κ f κ'` gives `(κ x).map f = κ' (f x)` for every `x`, as in 1.2. (a) Tau Ceti
+`Kernel.Invariant.map_of_map_apply` gives `κ'.Invariant (π.map f)`. (b) By the singleton test (Tau
+Ceti `Kernel.isReversible_iff_singleton`), detailed balance `π {x} κ x {y} = π {y} κ y {x}` holds
+for all states. Then `(π.map f) {a} · κ' a {b} = Σ_{x ∈ f⁻¹{a}, y ∈ f⁻¹{b}} π {x} κ x {y}` (both
+sides `0` when `f⁻¹ {a}` is empty), and this is symmetric in `a`, `b`; the singleton test on `T`
+gives (b). (c) By Tau Ceti `Kernel.map_pow_apply_of_map_apply`,
+`((κ ^ n) x).map f = (κ' ^ n) (f x)`, so `(κ' ^ n) (f x) {b} = (κ ^ n) x (f⁻¹ {b}) ≥ (κ ^ n) x {y}`
+for `y` with `f y = b`. As `f` is onto, choose such `x` and `y`; irreducibility of `κ` (Tau Ceti
+`isIrreducible_count_iff_forall_reaches`, `reaches_def`) gives `n` with `(κ ^ n) x {y} > 0`. (Proved
+here.)
+
+*Needs:* Tau Ceti `Kernel.Invariant.map_of_map_apply`, `Kernel.isReversible_iff_singleton`,
+`Kernel.map_pow_apply_of_map_apply`, `isIrreducible_count_iff_forall_reaches`, `reaches_def`;
+Mathlib `Measure.ext_iff_singleton`.
 
 **Checks.**
 - (c) needs `f` onto: lump the uniform chain on `{0, 1}` by the inclusion into `{0, 1, 2}`, with
   `κ' 2` the point mass at `2`. Then `IsLumping` holds and `2` reaches nothing else.
 
-*Needs:* 1.2; MarkovChainsAndRenewal §3.1 (`isReversible_iff_singletons`); Tau Ceti
-`markovChainLaw_map_eval`, `isIrreducible_count_iff_forall_reaches`, `reaches_def`. (Proved here.)
-
 ### 1.4 The spectrum of a lumped chain
 
-Copy verbatim `transitionMatrix` (MarkovChainMixing 2.1). Prove `charpoly_dvd_of_isLumping`: if
-`IsLumping κ f κ'` with `κ'` Markov and `f` onto, then `χ_(P̂)` divides `χ_P` in `ℝ[X]`, where
-`P̂ = transitionMatrix κ'`. LPW, Lemma 12.9, p. 167, gives the inclusion of eigenvalues by lifting
-eigenfunctions; the divisibility counts multiplicities.
+Prove `charpoly_dvd_of_isLumping`: if `IsLumping κ f κ'` with `κ'` Markov and `f` onto, then
+`χ_(P̂)` divides `χ_P` in `ℝ[X]`, where `P = κ.transitionMatrix` and `P̂ = κ'.transitionMatrix` are
+Tau Ceti's transition matrices. LPW, Lemma 12.9, p. 167, gives the inclusion of eigenvalues by
+lifting eigenfunctions; the divisibility counts multiplicities.
 
-Route. Let `U` be the `S × T` matrix with `U x t = 1` when `f x = t` and `0` otherwise. Entry
-`(x, t)` of `P U` is `κ x (f⁻¹ {t})` and that of `U P̂` is `κ' (f x) {t}`, so `IsLumping` reads
-`P U = U P̂`. Pick a section `s : T → S` of `f` and let `S'` be the states not in its range. The
-columns of `U` together with the unit vectors `e_x`, `x ∈ S'`, form a basis of `ℝ^S`: in the
-coordinates `s(T)` and `S'`, the matrix `M` with these columns, reindexed along `S ≃ T ⊕ S'`, is
-block lower unitriangular, so `det M = ±1`. Since `M⁻¹ U` is the first `T` columns of the identity,
-`M⁻¹ P M = fromBlocks P̂ B 0 D` for some `B` and `D`. The characteristic polynomial is invariant
-under conjugation and reindexing, and `det_fromBlocks_zero₂₁` applied to `X · 1 − M⁻¹ P M` gives
-`χ_P = χ_(P̂) · χ_D`.
+Route. Let `U` be the `S × T` matrix with `U x t = 1` when `f x = t` and `0` otherwise. By Tau Ceti
+`Kernel.transitionMatrix_apply`, entry `(x, t)` of `P U` is the real mass `κ x (f⁻¹ {t})` and that
+of `U P̂` is `κ' (f x) {t}`, so `IsLumping` gives `P U = U P̂`. As `f` is onto, `g ↦ U g = g ∘ f` is
+injective. Tau Ceti `LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp`, applied to the linear
+maps of `P̂`, `P` and `U` (Mathlib `Matrix.mulVecLin_mul`), gives `χ_(P̂) ∣ χ_P` after Mathlib
+`Matrix.charpoly_mulVecLin`. (Proved here.)
+
+*Needs:* Tau Ceti `Kernel.transitionMatrix_apply`,
+`LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp`; Mathlib `Matrix.mulVecLin_mul`,
+`Matrix.charpoly_mulVecLin`.
 
 **Checks.**
 - The walk on the cube `{0, 1}³` (flip a uniform coordinate; period `2`) lumps by the number of
@@ -168,20 +160,17 @@ under conjugation and reindexing, and `det_fromBlocks_zero₂₁` applied to `X 
   with reflection at both ends; the quotient is `X² − 1/4`.
 - `f` must be onto: for the example of 1.3, `χ_P = X (X − 1)` and `χ_(P̂) = X (X − 1)²`.
 
-*Needs:* Mathlib `Matrix.det_fromBlocks_zero₂₁`, `Matrix.charpoly_units_conj`,
-`Matrix.charpoly_reindex`; Tau Ceti `Kernel.coe_toMatrix_apply`. (Proved here.)
-
 ### Examples
 
 The square and the cube lumped onto Ehrenfest chains; the cycle of length `6` onto a path.
 
 ### Dependencies
 
-MarkovChainMixing 2.1 (the definition of `transitionMatrix`); MarkovChainsAndRenewal §3.1; Tau Ceti
-`markovChainLaw_map_prefix_apply_singleton`, `hasLaw_markovChainLaw_iff_prefixLaw_singleton`,
-`markovChainLaw_map_eval`, `isIrreducible_count_iff_forall_reaches`, `reaches_def`,
-`Kernel.coe_toMatrix_apply`; Mathlib `Matrix.det_fromBlocks_zero₂₁`, `Matrix.charpoly_units_conj`,
-`Matrix.charpoly_reindex`.
+Tau Ceti `markovChainLaw_map_prefix_apply_singleton`, `Measure.markovChainLaw_map_comp`,
+`Kernel.Invariant.map_of_map_apply`, `Kernel.isReversible_iff_singleton`,
+`Kernel.map_pow_apply_of_map_apply`, `isIrreducible_count_iff_forall_reaches`, `reaches_def`,
+`Kernel.transitionMatrix_apply`, `LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp`; Mathlib
+`Measure.ext_iff_singleton`, `Matrix.mulVecLin_mul`, `Matrix.charpoly_mulVecLin`.
 
 ## Layer 2: lumping from one initial law
 
@@ -210,7 +199,10 @@ Markov: `Σ_b π̂(b) c(b, a) = Σ_{y} Σ_{x ∈ f⁻¹{a}} π {x} κ x {y} = π
 `π̂(a_n) Π c(a_(i+1), a_i)` telescopes to `π̂(a_0) Π κ' a_i {a_(i+1)}` when every `π̂(a_i)` is
 positive; when one is zero both sides are `0`, the left because a block not charged by `π` contains
 no state of `S₊`, the right because the first such factor `κ' a_(j−1) {a_j}` has `π̂(a_j) = 0`. Tau
-Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton` concludes.
+Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton` concludes. (Proved here.)
+
+*Needs:* Tau Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton`,
+`markovChainLaw_map_prefix_apply_singleton`.
 
 **Checks.**
 - `P = [[0, 1/2, 1/2], [1/2, 0, 1/2], [0, 3/4, 1/4]]`, blocks `{0}` and `{1, 2}`:
@@ -220,9 +212,6 @@ Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton` concludes.
   at most six agree. So lumping from `π` does not imply strong lumpability.
 - In that example `P` is not reversible: `π {0} P(0, 1) = 1/10` and `π {1} P(1, 0) = 1/5`.
 
-*Needs:* Tau Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton`,
-`markovChainLaw_map_prefix_apply_singleton`. (Proved here.)
-
 ### 2.2 Reversible chains: the theorem of Burke and Rosenblatt
 
 Prove `lumping_condition_of_isLumpableFrom`: if `κ` is reversible with respect to a probability `π`
@@ -231,15 +220,18 @@ of 1.1, and so is strongly lumpable. This is CGRW, Theorem 2.23, p. 27, after Bu
 
 Route. Write `π̂ = π.map f`, `g_a(y) = κ y (f⁻¹ {a})`, and for a block `b` charged by `π` let `E_b`
 be the average over `f⁻¹ {b}` with weights `π {y} / π̂(b)`. Let `κ'` witness lumping from `π`, and
-write `p(a_0, …, a_n)` for the probability of a block word. Reversibility holds pointwise
-(MarkovChainsAndRenewal §3.1), and gives three identities. From words of length two,
+write `p(a_0, …, a_n)` for the probability of a block word. Reversibility holds pointwise (Tau
+Ceti `Kernel.isReversible_iff_singleton`), and gives three identities. From words of length two,
 `p(b, c) = π̂(b) E_b g_c` and `p(a, b) = p(b, a)`. From words of length three,
 `p(a, b, c) = Σ_{y ∈ f⁻¹{b}} (Σ_{x ∈ f⁻¹{a}} π {x} κ x {y}) g_c(y) = π̂(b) E_b (g_a g_c)`, replacing
 `π {x} κ x {y}` by `π {y} κ y {x}`. Lumping from `π` with kernel `κ'` gives
 `p(a, b, c) = p(a, b) κ' b {c}` and `p(b, c) = π̂(b) κ' b {c}`; so `E_b g_c = κ' b {c}` and
 `π̂(b) E_b (g_a g_c) = p(b, a) κ' b {c} = π̂(b) E_b g_a · E_b g_c`. With `c = a` the variance of
 `g_a` under the weights of `E_b` vanishes; all weights are positive, so `g_a` is constant on
-`f⁻¹ {b}`. This is the block condition; 1.1 gives strong lumpability.
+`f⁻¹ {b}`. This is the block condition; 1.1 gives strong lumpability. (Proved here.)
+
+*Needs:* §1.1; Tau Ceti `Kernel.isReversible_iff_singleton`,
+`markovChainLaw_map_prefix_apply_singleton`.
 
 **Checks.**
 - Full support is needed: `P = [[1/2, 1/2, 0], [1/2, 1/2, 0], [1, 0, 0]]`, `π = (1/2, 1/2, 0)`,
@@ -249,40 +241,35 @@ write `p(a_0, …, a_n)` for the probability of a block word. Reversibility hold
 - Reversibility is needed: the chain of 2.1 lumps from its stationary law of full support and fails
   the block condition.
 
-*Needs:* 1.1; MarkovChainsAndRenewal §3.1 (`isReversible_iff_singletons`); Tau Ceti
-`markovChainLaw_map_prefix_apply_singleton`. (Proved here.)
-
 ### Examples
 
 A chain whose reversal, but not itself, meets the block condition; a reversible counterexample.
 
 ### Dependencies
 
-1.1; MarkovChainsAndRenewal §3.1; Tau Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton`,
-`markovChainLaw_map_prefix_apply_singleton`.
+§1.1; Tau Ceti `hasLaw_markovChainLaw_iff_prefixLaw_singleton`,
+`markovChainLaw_map_prefix_apply_singleton`, `Kernel.isReversible_iff_singleton`.
 
 ## Layer 3: Kemeny's constant and the spectrum
 
 ### 3.1 The spectrum of `P − Π`
 
-Copy verbatim `stationaryMatrix` and `fundamentalMatrix` (MCMCAsymptoticVariance 1.1). Prove
-`charpoly_sub_stationaryMatrix`: for a Markov kernel `κ` and any probability `π`,
-`(X − 1) · χ_(P − Π) = X · χ_P`. Stationarity is not needed.
+Prove `charpoly_sub_stationaryMatrix`: for a Markov kernel `κ` and any probability `π`,
+`(X − 1) · χ_(P − Π) = X · χ_P`, with `Π = π.stationaryMatrix`. Stationarity is not needed.
 
-Route. Work over the field of rational functions `ℝ(X)`. The matrix `A = X · 1 − P` is invertible
-there, its determinant being the monic polynomial `χ_P`. Write `Π = 𝟙 πᵀ`, with `𝟙` the constant
-vector. The determinant lemma for a rank one perturbation (`det_add_replicateCol_mul_replicateRow`)
-gives `χ_(P − Π) = det(A + 𝟙 πᵀ) = χ_P · (1 + πᵀ A⁻¹ 𝟙)`. Row sums of `P` are `1`, so
-`A 𝟙 = (X − 1) 𝟙` and `A⁻¹ 𝟙 = (X − 1)⁻¹ 𝟙`; as `πᵀ 𝟙 = 1`, the factor is `X / (X − 1)`. Clear the
-denominator and use that `ℝ[X] → ℝ(X)` is injective.
+Route. Write `P − Π = P + 𝟙 vᵀ` with `𝟙` the constant vector and `v y = −π {y}`. Since `P 𝟙 = 𝟙`
+(Tau Ceti `Kernel.transitionMatrix_mulVec_const`), Tau Ceti
+`Matrix.charpoly_add_vecMulVec_of_mulVec_eq_smul` with `u = 𝟙` and `c = 1` gives
+`(X − 1) χ_(P − Π) = (X − (1 + v·𝟙)) χ_P`, and `v·𝟙 = −1` because `π` is a probability.
+(Proved here.)
+
+*Needs:* Tau Ceti `Matrix.charpoly_add_vecMulVec_of_mulVec_eq_smul`,
+`Kernel.transitionMatrix_mulVec_const`, `Measure.stationaryMatrix`.
 
 **Checks.**
 - The two-state chain `P = [[2/3, 1/3], [1/2, 1/2]]`: `χ_P = (X − 1)(X − 1/6)`. For the stationary
   `π = (3/5, 2/5)` and for the point mass `π = (1, 0)` alike, `P − Π` has trace `1/6` and
   determinant `0`, so `χ_(P − Π) = X (X − 1/6)`.
-
-*Needs:* MCMCAsymptoticVariance 1.1 (definitions); Mathlib
-`Matrix.det_add_replicateCol_mul_replicateRow`, `Matrix.charpoly_monic`. (Proved here.)
 
 ### 3.2 The eigenvalue formula
 
@@ -293,18 +280,18 @@ complex roots `λ` of `χ_P` with one copy of `1` removed. With the stationary l
 and Loizou, to his 2006 paper and to Doyle.
 
 Route. `P 𝟙 = 𝟙`, so `χ_P = (X − 1) q` for a monic `q`, and by 3.1 `χ_(P − Π) = X q` for every
-probability `π`. Simplicity: by MarkovChainsAndRenewal §3.2 (`existsUnique_invariant_probability`)
-the chain has a stationary probability `π₀`. Then `I − P + Π₀` has trivial kernel: if
-`(I − P + Π₀) v = 0`, multiplying by `π₀ᵀ` on the left gives `π₀ᵀ v = 0`, so `P v = v`; a function
-with `P v = v` attains its maximum on a set that is closed under the transitions, which is
-everything by irreducibility, so `v` is constant, and its `π₀`-mean is `0`, so `v = 0`. (This
-argument is the one listed in MCMCAsymptoticVariance 1.1.) Hence
-`0 ≠ det(I − P + Π₀) = χ_(P − Π₀)(1) = q(1)`, and `1` is a simple root of `χ_P`. For any probability
-`π`, `M = I − P + Π` then has `det M = q(1) ≠ 0`, and `χ_M(X) = (−1)^n χ_(P − Π)(1 − X)`, so the
-complex roots of `χ_M` are `1` and the numbers `1 − λ`, `λ` a root of `q`. The roots of `χ_(M⁻¹)`
-are their inverses (`Matrix.charpoly_inv`: it is a multiple of the reversed polynomial), and
+probability `π`. For an irreducible chain, `M = I − P + Π` is invertible (Tau Ceti
+`Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix`, for any nonzero finite `π`), so
+`0 ≠ det M = χ_(P − Π)(1) = q(1)`, and `1` is a simple root of `χ_P`. Moreover
+`χ_M(X) = (−1)^n χ_(P − Π)(1 − X)`, so the complex roots of `χ_M` are `1` and the numbers `1 − λ`,
+`λ` a root of `q`. The roots of `χ_(M⁻¹)` are their inverses (`Matrix.charpoly_inv`: it is a
+multiple of the reversed polynomial), and
 `Matrix.trace_eq_sum_roots_charpoly` over `ℂ` gives `trace M⁻¹ = 1 + Σ_λ 1/(1 − λ)`. Finally
-`trace Π = Σ_y π {y} = 1`.
+`trace Π = Σ_y π {y} = 1`. (Proved here.)
+
+*Needs:* §3.1; Tau Ceti `Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix`,
+`Kernel.fundamentalMatrix`; Mathlib `Matrix.isUnit_iff_isUnit_det`, `Matrix.eval_charpoly`,
+`Matrix.charpoly_inv`, `Matrix.trace_eq_sum_roots_charpoly`, `Polynomial.roots_mul`.
 
 **Checks.**
 - The two-state chain of 3.1: the other root is `1/6` and `trace Z = 6/5 = 1/(1 − 1/6)`, for the
@@ -315,9 +302,6 @@ are their inverses (`Matrix.charpoly_inv`: it is a multiple of the reversed poly
 - Irreducibility is needed: for the identity on two states and uniform `π`, `1` is a double root,
   `Z = −Π` (junk) has trace `−1`, and the sum is `1/(1 − 1) = 0`.
 
-*Needs:* 3.1; MarkovChainsAndRenewal §3.2 (`existsUnique_invariant_probability`); Mathlib
-`Matrix.charpoly_inv`, `Matrix.trace_eq_sum_roots_charpoly`, `Polynomial.roots_mul`. (Proved here.)
-
 ### 3.3 Hunter's lower bound
 
 Prove `card_sub_one_div_two_le_trace`: for an irreducible chain on `n` states and any probability
@@ -327,10 +311,10 @@ Prove `card_sub_one_div_two_le_trace`: for an irreducible chain on `n` states an
 BHLMT, Remark 4.2, p. 7, restate it as `Σ_j π_j E_i τ_j ≥ (n − 1)/2`, with hitting times counted
 from time `0`. The characterization of equality is proved here.
 
-Route. Every complex root `λ` of `χ_P` has `|λ| ≤ 1`: it is an eigenvalue of `P` over `ℂ`
-(`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_mulVecLin`,
-`Module.End.hasEigenvalue_iff_mem_spectrum`), and the Gershgorin disc of row `x`
-(`eigenvalue_mem_ball`) has centre `P(x, x) ≥ 0` and radius `1 − P(x, x)`. For `λ ≠ 1` with
+Route. Every complex root `λ` of `χ_P` has `|λ| ≤ 1`: it is a root of the characteristic
+polynomial of `P` mapped to `ℂ` (`Matrix.charpoly_map`), hence in its spectrum
+(`Matrix.mem_spectrum_iff_isRoot_charpoly`), and Tau Ceti `Kernel.norm_le_one_of_mem_spectrum`
+bounds it. For `λ ≠ 1` with
 `|λ| ≤ 1`, writing `λ = a + b i`, the real part of `1/(1 − λ)` is `(1 − a)/((1 − a)² + b²)`, which
 is at least `1/2` because `(1 − a)² + b² ≤ 2(1 − a)` is `a² + b² ≤ 1`; equality holds exactly when
 `|λ| = 1`. By 3.2 the `n − 1` roots in the sum all differ from `1`, and `trace Z` is real, so taking
@@ -342,7 +326,10 @@ terms `Π_x P(x, g x)`; the first sum runs over bijections only, with signs, so
 `1 = |det P| ≤ Σ_{g bijective} Π_x P(x, g x) ≤ 1`, and every non-bijective `g` has a zero term. Take
 a bijection `σ` with positive term. If some row `x` had a second positive entry `y ≠ σ x`, the map
 equal to `σ` except `x ↦ y` would be non-bijective with positive term. So row `x` is the point mass
-at `σ x`.
+at `σ x`. (Proved here, after Hunter.)
+
+*Needs:* §3.2; HittingAndCoverTimes §2.3; Tau Ceti `Kernel.norm_le_one_of_mem_spectrum`; Mathlib
+`Matrix.charpoly_map`, `Matrix.mem_spectrum_iff_isRoot_charpoly`.
 
 **Checks.**
 - Equality: the rotation `x ↦ x + 1` on `ℤ/n` has `trace Z = (n − 1)/2` (checked for
@@ -351,10 +338,6 @@ at `σ x`.
 - Strict inequality: the two-state chain of 3.1 (`6/5 > 1/2`), the triangle walk of 3.2
   (`9/7 > 1`).
 - Irreducibility is needed: the identity kernel on two states gives `−1 < 1/2`.
-
-*Needs:* 3.2; HittingAndCoverTimes 2.3 (in a Check); Mathlib `eigenvalue_mem_ball`,
-`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_mulVecLin`,
-`Module.End.hasEigenvalue_iff_mem_spectrum`. (Proved here, after Hunter.)
 
 ### 3.4 Lumping lowers Kemeny's constant
 
@@ -369,8 +352,13 @@ those of `R` (`Polynomial.roots_mul`). `1` is a root of `χ_(P̂)` (`P̂ 𝟙 = 
 `χ_P` (3.2), so it is not a root of `R`, and removing one copy of `1` from both sides leaves
 `roots(χ_P).erase 1 = roots(χ_(P̂)).erase 1 + roots(R)`. By 3.2 for `κ` and for `κ'`,
 `trace Z(κ, π) − trace Z(κ', π.map f) = Σ_{roots λ of R} 1/(1 − λ)`. Each such `λ` is a root of
-`χ_P` other than `1`, so `|λ| ≤ 1` by Gershgorin and the real part of its term is at least `1/2`
-(the computation in the route of 3.3, repeated here); there are `n − m` of them.
+`χ_P` other than `1`, so `|λ| ≤ 1` as in the route of 3.3, and the real part of its term is at
+least `1/2` (the computation in the route of 3.3, repeated here); there are `n − m` of them.
+(Proved here.)
+
+*Needs:* §1.3, §1.4, §3.2; Tau Ceti `Kernel.norm_le_one_of_mem_spectrum`; Mathlib
+`Polynomial.roots_mul`, `Multiset.erase_add_left_pos`, `Matrix.charpoly_map`,
+`Matrix.mem_spectrum_iff_isRoot_charpoly`.
 
 **Checks.**
 - The cycle of length `6` lumped onto the path (1.4): `35/6` and `19/6`, difference `8/3 ≥ 1`.
@@ -384,9 +372,6 @@ those of `R` (`Polynomial.roots_mul`). `1` is a root of `χ_(P̂)` (`P̂ 𝟙 = 
 - Irreducibility is needed: the identity kernel on two states lumped onto one point gives `0 + 1/2`
   on the left and `−1` on the right.
 
-*Needs:* 1.3, 1.4, 3.2; Mathlib `Polynomial.roots_mul`, `Multiset.erase_add_left_pos`,
-`eigenvalue_mem_ball`, `Matrix.mem_spectrum_iff_isRoot_charpoly`. (Proved here.)
-
 ### Examples
 
 Two-state, exchange, rotation and triangle chains; the cycle, the cube and a biased walk on `ℤ/4`
@@ -394,11 +379,13 @@ lumped, with the constants before and after.
 
 ### Dependencies
 
-1.3, 1.4; MCMCAsymptoticVariance 1.1; MarkovChainsAndRenewal §3.2; HittingAndCoverTimes 2.3 (in a
-Check); Mathlib `Matrix.det_add_replicateCol_mul_replicateRow`, `Matrix.charpoly_monic`,
-`Matrix.charpoly_inv`, `Matrix.trace_eq_sum_roots_charpoly`,
-`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.spectrum_mulVecLin`,
-`Module.End.hasEigenvalue_iff_mem_spectrum`, `eigenvalue_mem_ball`, `Polynomial.roots_mul`,
+§1.3, §1.4; HittingAndCoverTimes §2.3 (in a Check of §3.3); Tau Ceti `Kernel.transitionMatrix`,
+`Measure.stationaryMatrix`, `Kernel.fundamentalMatrix`,
+`Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix`,
+`Matrix.charpoly_add_vecMulVec_of_mulVec_eq_smul`, `Kernel.transitionMatrix_mulVec_const`,
+`Kernel.norm_le_one_of_mem_spectrum`; Mathlib `Matrix.isUnit_iff_isUnit_det`,
+`Matrix.eval_charpoly`, `Matrix.charpoly_inv`, `Matrix.trace_eq_sum_roots_charpoly`,
+`Matrix.charpoly_map`, `Matrix.mem_spectrum_iff_isRoot_charpoly`, `Polynomial.roots_mul`,
 `Multiset.erase_add_left_pos`.
 
 ## Scope and ownership
@@ -407,28 +394,35 @@ This roadmap owns, for finite chains, the theorems 1.1–3.4: strong lumpability
 chain inherits, lumping from the stationary law, simplicity of the eigenvalue `1`, the eigenvalue
 formula for `trace Z`, Hunter's bound with its equality case, and the effect of lumping on it.
 
-Already in the libraries and therefore not targets: Tau Ceti's path law, its prefix laws, the matrix
-of a kernel and reachability; Mathlib's kernels, characteristic polynomials, Gershgorin discs and
-block determinants. Nothing at the pins treats lumping or the fundamental matrix.
+Already in the libraries and therefore not targets: Tau Ceti's path law, its prefix laws,
+reachability, the singleton tests for invariance and reversibility, the path law, the invariant
+measures and the powers of a function of a chain whose rows are intertwined
+(`(κ x).map f = κ' (f x)`), the transition and stationary matrices, the fundamental matrix with its
+identities and the invertibility of `I − P + Π`, the bound `|λ| ≤ 1` on the eigenvalues of `P`, the
+rank-one identity for characteristic polynomials and the divisibility of characteristic polynomials
+along an injective intertwining map; Mathlib's kernels and characteristic polynomials. So 1.2,
+1.3(a), 1.4 and 3.1 are short corollaries of library statements, kept as targets because they are
+stated here for `IsLumping` and for the Markov case. Nothing at the pins treats the Kemeny–Snell
+criterion, lumping from one initial law, reversibility or irreducibility of a lumped chain, or
+`trace Z`.
 
 Left to other roadmaps:
 
-- MarkovChainMixing owns the transition matrix, copied verbatim, the spectral decomposition of a
-  reversible chain and mixing times.
-- MCMCAsymptoticVariance owns the fundamental matrix with its identities and its series form; its
-  definitions are copied verbatim in 3.1, and the invertibility argument listed in its 1.1 is kept
-  inline in 3.2.
+- MarkovChainMixing owns the spectral decomposition of a reversible chain and mixing times.
+- MCMCAsymptoticVariance owns the series form of the fundamental matrix and the asymptotic variance.
 - HittingAndCoverTimes owns mean hitting times, the mean hitting time formula through `Z` and the
   random target lemma `Σ_y π {y} E_x τ_y = trace Z`, which makes `trace Z` Kemeny's constant; it is
   quoted in a Check of 3.3 and not restated.
-- MarkovChainsAndRenewal owns stationary laws of irreducible chains and the singleton test for
-  detailed balance, consumed in 1.3, 2.2 and 3.2.
+- MarkovChainsAndRenewal owns stationary laws of irreducible chains and convergence to
+  equilibrium; this roadmap consumes none of it.
 
-EquitableOperatorReduction (an open roadmap, not on main) plans equitable partitions of general
-real and complex matrices, with lifted eigenvectors and the inclusion of the quotient spectrum in
-the spectrum of the matrix, and an adapter to stochastic matrices. This roadmap works with kernels
-and path laws, and its 1.4 is the divisibility of characteristic polynomials, with algebraic
-multiplicities, for the transition matrix of a lumping; this roadmap does not depend on that one.
+EquitableOperatorReduction (Layer 5) and DiscreteQuantumWalks (Layer 4) both plan strong
+lumpability of a stochastic matrix with its quotient matrix, that is the block condition
+`P U = U P̂` on matrices; EquitableOperatorReduction also plans equitable partitions of general real
+and complex matrices with the inclusion of the quotient spectrum. This roadmap owns the kernel
+predicate `IsLumping`, its path-law meaning (1.1, 1.2) and the divisibility of characteristic
+polynomials of 1.4; the two forms agree through Tau Ceti `Kernel.transitionMatrix_apply`, by which
+`IsLumping κ f κ'` reads `P U = U P̂` (route of 1.4). This roadmap does not depend on either.
 
 Not treated here: exact lumpability as a property in its own right, the characterization of all
 initial laws from which a chain lumps (Gurvits and Ledoux, as presented by CGRW), lumpings to
@@ -439,22 +433,20 @@ constant and its relation to the Kirchhoff index of graphs.
 
 ### From Mathlib
 
-- `Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`: `Matrix.det_fromBlocks_zero₂₁`
-  (`det (fromBlocks A B 0 D) = det A * det D`).
-- `Mathlib/LinearAlgebra/Matrix/SchurComplement.lean`:
-  `Matrix.det_add_replicateCol_mul_replicateRow` (for `IsUnit A.det`,
-  `det (A + col u * row v) = det A * det (1 + row v * A⁻¹ * col u)`).
-- `Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean`: `Matrix.charpoly_units_conj`,
-  `Matrix.charpoly_reindex`; `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean`:
-  `Matrix.charpoly_monic`, `Matrix.charpoly_inv` (for a unit `A`, `A⁻¹.charpoly` is a constant
-  multiple of `A.charpolyRev`); `Mathlib/LinearAlgebra/Eigenspace/Matrix.lean`:
-  `Matrix.spectrum_mulVecLin`; `Module.End.hasEigenvalue_iff_mem_spectrum`.
+- `Mathlib/LinearAlgebra/Matrix/ToLin.lean`: `Matrix.mulVecLin_mul`
+  (`(M * N).mulVecLin = M.mulVecLin ∘ₗ N.mulVecLin`);
+  `Mathlib/LinearAlgebra/Charpoly/ToMatrix.lean`: `Matrix.charpoly_mulVecLin`
+  (`A.mulVecLin.charpoly = A.charpoly`).
+- `Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean`: `Matrix.charpoly_map`
+  (`(M.map f).charpoly = M.charpoly.map f`),
+  `Matrix.eval_charpoly` (`M.charpoly.eval t = det (scalar t − M)`);
+  `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean`: `Matrix.charpoly_monic`, `Matrix.charpoly_inv`
+  (for a unit `A`, `A⁻¹.charpoly` is a constant multiple of `A.charpolyRev`).
 - `Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean`: `Matrix.trace_eq_sum_roots_charpoly` (over an
   algebraically closed field), `Matrix.mem_spectrum_iff_isRoot_charpoly`.
-- `Mathlib/LinearAlgebra/Matrix/Gershgorin.lean`: `eigenvalue_mem_ball` (an eigenvalue lies in the
-  disc of some row: centre `A k k`, radius `Σ_{j ≠ k} ‖A k j‖`).
-- `Polynomial.roots_mul` (for `p * q ≠ 0` over a domain), `Multiset.erase_add_left_pos`;
-  `Kernel.Invariant`, `Kernel.IsReversible`, `Kernel.IsIrreducible`.
+- `Polynomial.roots_mul` (for `p * q ≠ 0` over a domain), `Multiset.erase_add_left_pos`,
+  `Matrix.isUnit_iff_isUnit_det`, `Measure.ext_iff_singleton` (countable space: equality on
+  singletons); `Kernel.Invariant`, `Kernel.IsReversible`, `Kernel.IsIrreducible`.
 
 ### From Tau Ceti
 
@@ -462,28 +454,36 @@ constant and its relation to the Kirchhoff index of graphs.
   `markovChainLaw_map_prefix_apply_singleton` (for every initial `ν`, the mass of the word
   `w_0, …, w_n` is `ν {w_0} Π κ (w_i) {w_(i+1)}`);
   `hasLaw_markovChainLaw_iff_prefixLaw_singleton` (for a finite `ν` and a countable state space, a
-  process has the path law of the chain exactly when its prefix laws are given by that formula);
-  `Measure.markovChainLaw_map_eval` (the law at time `n` is `(κ ^ n) ∘ₘ ν`).
-- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `Kernel.toMatrix`, `Kernel.coe_toMatrix_apply`
-  (for a finite kernel, the entry is `κ a {b}`).
+  process has the path law of the chain exactly when its prefix laws are given by that formula).
+- `TauCeti/Probability/MarkovChain/MarkovProperty.lean`: `Measure.markovChainLaw_map_comp` (for
+  Markov kernels `η`, `κ`, a measurable `f` with `(η s).map f = κ (f s)` for every `s` and any
+  initial `ν`, the image path of the chain of `η` from `ν` is the chain of `κ` from `ν.map f`).
+- `TauCeti/Probability/Kernel/Composition/Power.lean`: `Kernel.map_pow_apply_of_map_apply` (under
+  the same intertwining, `((η ^ n) s).map f = (κ ^ n) (f s)` for every `n`).
 - `TauCeti/Probability/Kernel/Reachability.lean`: `Kernel.isIrreducible_count_iff_forall_reaches`,
   `Kernel.reaches_def` (`x` reaches `y` when `(κ ^ n) x {y} > 0` for some `n`).
-
-### From TauCetiRoadmap.MarkovChainMixing
-
-- 2.1: the definition `transitionMatrix κ = κ.toMatrix.map (↑)`, copied verbatim.
-
-### From TauCetiRoadmap.MCMCAsymptoticVariance
-
-- 1.1: the definitions `stationaryMatrix` and `fundamentalMatrix`, copied verbatim; the
-  invertibility argument of its 1.1 list, with its proof kept in 3.2.
-
-### From TauCetiRoadmap.MarkovChainsAndRenewal
-
-- §3.1 `isReversible_iff_singletons` (countable state space, any measure `π`: reversibility is
-  `π {x} κ x {y} = π {y} κ y {x}` for all states), used in 1.3 and 2.2.
-- §3.2 `existsUnique_invariant_probability` (a finite irreducible chain has exactly one invariant
-  probability), used in 3.2.
+- `TauCeti/Probability/Kernel/Invariance.lean`: `Kernel.Invariant.map_of_map_apply` (a measurable
+  `f` with `(κ x).map f = η (f x)` for every `x` sends `κ`-invariant measures to `η`-invariant
+  ones); `Kernel.isReversible_iff_singleton` (countable space, any kernel and measure: reversibility
+  is `π {x} κ x {y} = π {y} κ y {x}` for all states).
+- `TauCeti/Probability/Kernel/Matrix/Transition.lean`: `Kernel.transitionMatrix`
+  (`κ.transitionMatrix = κ.toMatrix.map (↑)`), `Kernel.transitionMatrix_apply` (its entries are
+  `(κ x).real {y}`),
+  `Kernel.transitionMatrix_mulVec_const` (a Markov kernel fixes the constants),
+  `Measure.stationaryMatrix` (every row is `y ↦ π.real {y}`).
+- `TauCeti/Probability/MarkovChain/FundamentalMatrix.lean`: `Kernel.fundamentalMatrix`
+  (`κ.fundamentalMatrix π = (1 − κ.transitionMatrix + π.stationaryMatrix)⁻¹ − π.stationaryMatrix`,
+  equal to `−Π` where `1 − P + Π` is singular, `Kernel.fundamentalMatrix_of_not_isUnit`);
+  `Kernel.isUnit_one_sub_transitionMatrix_add_stationaryMatrix` (for an irreducible Markov kernel
+  and a nonzero finite measure `π`, stationary or not, `1 − P + Π` is a unit).
+- `TauCeti/Probability/Kernel/Matrix/Spectral.lean`: `Kernel.norm_le_one_of_mem_spectrum` (every
+  complex eigenvalue of the transition matrix of a Markov kernel has modulus at most `1`).
+- `TauCeti/LinearAlgebra/Charpoly/Quotient.lean`:
+  `LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp` (over a field, for finite-dimensional
+  spaces, an injective linear `j` with `j ∘ f = g ∘ j` gives `f.charpoly ∣ g.charpoly`).
+- `TauCeti/LinearAlgebra/Matrix/Charpoly/RankOne.lean`:
+  `Matrix.charpoly_add_vecMulVec_of_mulVec_eq_smul` (over a commutative ring, if `A u = c u` then
+  `(X − c) χ_(A + u vᵀ) = (X − (c + v·u)) χ_A`).
 
 ### From TauCetiRoadmap.HittingAndCoverTimes
 
@@ -493,10 +493,10 @@ constant and its relation to the Kirchhoff index of graphs.
 ## References
 
 - [BHLMT] D. Bini, J. J. Hunter, G. Latouche, B. Meini and P. Taylor, *Why is Kemeny's constant a
-  constant?*, arXiv:1711.03313v2: Theorem 3.2, p. 4; Remark 4.2, p. 7.
+  constant?*, arXiv:1711.03313v2: Remark 4.2, p. 7.
 - [CGRW] E. Crane, Á. Gutiérrez, E. Russell and M. Wildon, *Weak lumping of left-invariant random
-  walks on left cosets of finite groups*, arXiv:2412.19742v1: Definitions 2.2 and 2.3, p. 16;
-  Definitions 2.18 and 2.19, p. 25; Theorem 2.23, p. 27; Theorem 10.1, p. 65; Corollary 10.2, p. 67.
+  walks on left cosets of finite groups*, arXiv:2412.19742v1: Definitions 2.18 and 2.19, p. 25;
+  Theorem 2.23, p. 27; Corollary 10.2, p. 67.
 - [GT] B. C. Geiger and C. Temmel, *Lumpings of Markov chains, entropy rate preservation, and
   higher-order lumpability*, arXiv:1212.4375v6: Definition 7, p. 7.
 - [Hunter] J. J. Hunter, *The role of Kemeny's constant in properties of Markov chains*,
