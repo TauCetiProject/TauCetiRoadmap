@@ -528,6 +528,57 @@ objects. Lean:
 `CategoryTheory.Center.sphericalCategory`.
 
 
+
+### 11.6 Frobenius–Perron dimension of the fusion centre
+
+**Credits for 11.6:** Jin-Cheng Guu; sol 6.1-assisted drafting; the EGNO
+and ENO textbook/paper sources cited below.
+
+For a fusion category `C` over an algebraically closed field of characteristic
+zero, with the canonical centre and the finiteness, Hom-finiteness and
+simple-unit interfaces of 11.3, assume the essential smallness of the centre
+as in `globalDim_center` and prove
+`TauCeti.frobeniusPerronGlobalDim k (Center C) =
+ (TauCeti.frobeniusPerronGlobalDim k C)^2`.
+Lean: `frobeniusPerronGlobalDim_center`.
+No pivotal, spherical or pseudo-unitary structure on `C` is assumed.
+
+For the forgetful `F : Center C → C` and adjoint `I` of 11.1, first prove
+`FPdim(F(Z)) = FPdim(Z)` by
+`TauCeti.SplitK0.eq_frobeniusPerronChar`: the composite positive dimension
+character is nonnegative on simples. The induction decomposition of 11.1
+gives `F(I(S)) = ⊕_X X ⊗ S ⊗ X*`, hence
+`FPdim(I(S)) = FPdim(C) · FPdim(S)`. For the positive regular elements,
+adjunction gives `[F(Z):S] = [I(S):Z]`; comparing coefficients therefore gives
+`F(R_{Center C}) = FPdim(C) · R_C`. Apply the dimension character to obtain
+the square formula. This proof uses the induction decomposition and the
+character comparison directly, without a dominance premise.
+Compare the regular-element identity with [EGNO] Theorem 6.2.1 and its
+adjoint-dimension consequence Lemma 6.2.4; the centre induction calculation
+is Proposition 7.16.5(ii), followed by Theorem 7.16.6 (p. 168).
+See also [ENO] Propositions 5.4, 8.8 and 8.12.
+
+*Needs:* 11.1, 11.3; `TauCeti.frobeniusPerronGlobalDim`,
+`TauCeti.SplitK0.eq_frobeniusPerronChar`,
+`TauCeti.frobeniusPerronDim_tensorObj` and
+`TauCeti.frobeniusPerronDim_rightDual`. No module-dual FP invariance is used:
+in these sources it is a later corollary of the square formula.
+
+**Checks.** `Vec_k` gives 1; `Vec_G` in characteristic zero gives
+`FPdim C=|G|` and `FPdim Z(C)=|G|²`. For the Yang–Lee category with
+`φ=(1+√5)/2`, the FP square is `(1+φ²)² ≈ 13.09`, whereas the
+categorical-dimension square is `(1+φ⁻²)² ≈ 1.91`. In characteristic two,
+`Z(Vec(C₂))` has two one-dimensional simples but is not semisimple; its
+simple-square sum is two, while the projective-weighted FP dimension is four.
+Thus 11.6 is the characteristic-zero fusion assertion, not a simple-square
+formula for every finite centre.
+
+**Consumer.** BraidedFusionAndModularData 1.2 uses this equality after its
+full-faithfulness proof. TensorMoritaAndCentres states a separate general
+finite-tensor statement; it is a consumer of existing fusion comparisons,
+not a prerequisite of this fusion induction proof.
+
+
 ### Examples
 
 - `Vec(C₂)` over `ℂ`: `I δ_e = 2 δ_e` underlying, decomposing as `(e, +) ⊕ (e, −)`; the averaging
@@ -541,7 +592,10 @@ objects. Lean:
 
 ### Dependencies
 
-Layers 3, 6 and 10; supplier contracts of Layer 10.
+Layers 3, 6 and 10; supplier contracts of Layer 10. The native
+`TauCeti.SplitK0.frobeniusPerronChar` and
+`TauCeti.frobeniusPerronGlobalDim` declarations in the Layer 6 supplier
+contracts supply the character and global dimension used in 11.6.
 
 ## Downstream consumers
 
@@ -656,10 +710,11 @@ Each item is implemented at the pin and is consumed, not rebuilt.
   pp. 40–43 (duals); §§3.2–3.3, pp. 51–56 (Perron–Frobenius, based rings); §4.7, pp. 73–76
   (pivotal and spherical structures, traces); §7.21, pp. 179–183 (global dimension); §1.11, §4.6
   (Deligne product); §§7.9, 7.18, 7.19 (canonical algebra, Hopf bimodules, the Radford
-  isomorphism).
+  isomorphism); Theorem 6.2.1 and Lemma 6.2.4 (positive regular element
+  and adjoint dimensions); §7.16, p. 168 (centre Frobenius–Perron dimension).
 - [ENO] P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. 162 (2005),
   arXiv:math/0203060: Proposition 2.1, Definition 2.2, Theorem 2.3, §2.4, Theorem 2.15,
-  Remark 3.1, Proposition 8.23.
+  Remark 3.1, Propositions 5.4, 8.8, 8.12, 8.23.
 - [ENO04] P. Etingof, D. Nikshych, V. Ostrik, *An analogue of Radford's S⁴ formula for finite
   tensor categories*, Int. Math. Res. Not. 2004, no. 54, arXiv:math/0404504v1: Theorem 3.3,
   Theorem 7.3 and Corollary 7.6 (p. 11).
