@@ -614,6 +614,21 @@ A proof route is as follows. Use NonordinaryCMSpecialValues NCM.4 to choose a no
 
 *Needs:* §4.4; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues NCM.4–NCM.5.
 
+### 4.6 Wiles reciprocity in dual-exponential form for every local unit
+
+Let L/Φ be a finite extension in the fixed closure with native integer ring R, and write O*=Hom_O(T,O) as in the star convention. For x∈U∞*⊗_O R and n≥0, the finite Kummer class κ_n(x)∈H¹(Φ_n,O*(1))⊗_O R is the image of x under the Kummer map of §4.2 into (lim_m H¹(Φ_m,ℤ_p(1)))⊗_ℤp O*⊗_O R, followed by the twisting isomorphism onto (lim_m H¹(Φ_m,O*(1)))⊗_O R and projection to level n. Extend δ_n and δ_χ R-linearly, as the tensor-valued derivatives of §1.5, and let ω_F be the invariant differential of F with λ′(0)=1. Then the dual exponential of κ_n(x) is π^(−n−1)δ_n(x)·ω_F, and for every finite character χ of Γ with values in L, inflated to Gal(Φ_n/Φ) with n large enough for χ as in §1.3, Σ_(g∈Gal(Φ_n/Φ)) χ(g)·exp*(g·κ_n(x))=δ_χ(x)·ω_F. This is §4.3 with its projected class replaced by an arbitrary element: no auxiliary field, CM character or CM coefficient identification enters, and §4.3 is the case of the projected class, read through the comparison that matches ω_E with ω_F.
+
+(Kato93, Chapter II, Theorem 2.1.7, uncertified; BKO21, equations (3.5)–(3.6), pp.952–953.)
+
+A proof route is as follows. Both sides are R-linear in x and compatible with enlarging L, so it suffices to take R=O and x∈U∞*. The twisting isomorphism is cup product with the reduction of an O-basis of O* at the levels m≥k−1, over which T/π^k is a trivial Galois module, compatibly in m and k. Then run the route of §4.3 on κ_n(x) itself: apply PadicHodgeRegulators §1.4 with its ordered positive adjunction, after converting its geometric reciprocity identity to Art_Φ as in the supplier contract, and prove finite explicit reciprocity with the π^(−n−1) factor through the Coleman series of §1.1 and the Cartier comparison of §2.1, with no CM transport and no semilocal trace. The character formula follows from the level-n formula, the Galois equivariance of the dual exponential, under which ω_F, defined over Φ, is fixed, and the definition of δ_χ in §1.3.
+
+**Checks.**
+
+- At p=5, n=0 and χ=1 the sum runs over Δ, of order 24, which permutes the nonzero points of F[π] simply transitively. The norm identity of §1.4 gives Tr_(Φ_0/Φ)δ_0(x)=(π−1)δ(x)=−6δ(x), so the left side is π⁻¹·(−6)δ(x)·ω_F=(6/5)δ(x)ω_F, which is δ_1(x)ω_F by §1.4. The coefficient π^(−n)=1 would give −6δ(x)ω_F, and p^(−n−1)=1/5 would give −(6/5)δ(x)ω_F.
+- For σ a topological generator of Γ⁺, x=(σ−1)y and χ trivial on Γ⁺, the right side is (χ(σ)⁻¹−1)δ_χ(y)ω_F=0 by §1.3, matching the descent of §1.4; for χ with χ(σ)=ζ≠1 it is (ζ⁻¹−1)δ_χ(y)ω_F, which need not vanish. The law is a statement on U∞*⊗_O R, not only on V∞*⊗_O R.
+
+*Needs:* §4.2; §4.3; §1.1; §1.2; §1.3; §1.5; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7.
+
 ### Examples
 
 For p=5 take discriminant −7 and h=1. Exact order l means conductor l², and ν evaluates a basis group-ring element [g] as ν(g). In the unramified coefficient tensor a unit derivative forces a unit coordinate; scalar multiplication on a ramified tensor need not be injective.
@@ -1048,7 +1063,7 @@ The subsection *Needs:* lines give the internal dependencies. External inputs: `
 
 ## Downstream consumers
 
-InertAnticyclotomicCMMainConjecture imports §0.1’s conductor parity, §2.4’s anticyclotomic Kummer pairing, §§3.1–3.2’s character logarithms and signed points, §3.6’s annihilators, §§4.2–4.4’s projected CM class and its reciprocity values, §8.2’s integral decomposition, §8.4’s generator nonvanishing and §8.5’s finite Kummer images. Its global signed p-adic L-functions, Selmer conditions and main-conjecture arguments use these actual carriers and normalizations. HeegnerPointEulerSystems and SelmerIwasawaCohomologyPartII are prospective consumers of §8.5 when their scope includes inert supersingular signed local conditions. Their global constructions retain their own ownership. The early CM argument uses the supplier contracts above; the local cohomology calculation uses the primitive system of Layer 6.
+InertAnticyclotomicCMMainConjecture imports §0.1’s conductor parity, §2.4’s anticyclotomic Kummer pairing, §§3.1–3.2’s character logarithms and signed points, §3.6’s annihilators, §§4.2–4.4’s projected CM class and its reciprocity values, §8.2’s integral decomposition, §8.4’s generator nonvanishing and §8.5’s finite Kummer images. Its global signed p-adic L-functions, Selmer conditions and main-conjecture arguments use these actual carriers and normalizations. HeegnerPointEulerSystems and SelmerIwasawaCohomologyPartII are prospective consumers of §8.5 when their scope includes inert supersingular signed local conditions. Their global constructions retain their own ownership. The early CM argument uses the supplier contracts above; the local cohomology calculation uses the primitive system of Layer 6. InertAnticyclotomicCMMainConjecture §2.2 also uses §4.6 for the special values of its primitive class.
 
 ## Worked examples
 
