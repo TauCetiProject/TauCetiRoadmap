@@ -1122,7 +1122,7 @@ pp.19–20, GH line 931 and GH line 953; Gao–Ax, Theorem 5.2 proof, PDF pp.17�
 - For Z={0}×[0,1], the first projection of the resulting arc is constant and semialgebraic,
   while the second must be nonconstant; demanding variation in the rational coordinates is wrong.
 
-*Needs:* ShimuraVarieties §3.5a, o-minimal definable sets, dimension, cell decomposition and definable choice; B2.25, block covering of rational points in definable families.
+*Needs:* ShimuraVarieties §§3.4b–3.4e, o-minimal definable sets, uniform finiteness and cell decomposition, dimension, definable choice and curve selection; B2.25, block covering of rational points in definable families.
 
 ### B2.7 Free matrix word growth at bounded height
 
@@ -3200,7 +3200,7 @@ The prerequisite extensions have the following ownership boundaries.
   semirational block counting, derived from B2.25; B3.1 owns connected
   Kuga data, their definable uniformization and normal-quotient dictionary.
   These extend the pure data and definable foundations of ShimuraVarieties
-  P.1, §§3.4b–3.4d and §§3.5a–3.5d.
+  P.1, §§3.4b–3.4e and §§3.5a–3.5d.
 - B4.1 owns fine full-level curve moduli, its universal curve and quasi-finite
   Torelli map. PELModuli M6 supplies abelian level and coarse-moduli interfaces;
   JacobianChallengePartII §7.2 supplies differences for a given curve family.
@@ -3475,7 +3475,7 @@ Consume §§5.5–5.8 `TauCeti.Shimura.cm_number_field_model`,
 number-field definition and a Galois field containing all CM conjugates when
 using the last two; at a good prime of residue cardinality q₀ they give arithmetic
 q₀-Frobenius π₀ and ord_w(π₀)/ord_w(q₀)=#(Φ∩H_w)/#H_w, also at ramified primes.
-B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension. B2.25 consumes ShimuraVarieties §§3.4b–3.4d for o-minimal structures, cell decomposition and definable dimension.
+B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension. B2.25 consumes ShimuraVarieties §§3.4b–3.4d for o-minimal structures, cell decomposition and definable dimension. B2.6 consumes §§3.4b–3.4e for the same together with uniform finiteness, definable choice and curve selection.
 
 ### From TauCetiRoadmap.LieGroupoidsPoisson and SmoothBundlesConnections
 
