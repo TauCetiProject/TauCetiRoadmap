@@ -118,6 +118,7 @@ body:
         - BeilinsonFlach
         - BelyiMaps
         - BernoulliPercolation
+        - BernsteinKushnirenkoRootCounts
         - BestArmIdentification
         - BianchiModularForms
         - BienaymeGaltonWatsonTrees
@@ -148,6 +149,7 @@ body:
         - CapacityAndFinePotentialTheory
         - CategoricalOperatorAlgebras
         - CerfTheory
+        - CertifiedFourierApproximation
         - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
@@ -358,6 +360,7 @@ body:
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
         - FlagVarieties
+        - FlatCohomologyOfHenselianAndCompleteRings
         - FloatingPointArithmetic
         - FlowMatching
         - Foams
