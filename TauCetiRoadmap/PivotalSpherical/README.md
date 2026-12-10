@@ -248,56 +248,228 @@ Layer 3; Mathlib `Mat_`.
 
 ### 6.5 The canonical algebra and Hopf bimodules
 
-([EGNO] Definition 7.9.12 and Example 7.9.14,
-p. 150; Proposition 7.18.5, p. 173). For `C` fusion, `MonoidalLeftAction (C ⊠ Cᴹᵒᵖ) C` with
-`(X ⊠ Y) ⊙ Z = X ⊗ Z ⊗ Y`, and the canonical algebra `A := ⨁ S, S.repr ⊠ ᘁS.repr`, which represents
-`X ⊠ Y ↦ Hom (X ⊗ Y, 𝟙_ C)` and is a `MonObj` with the internal-endomorphism multiplication of
-`𝟙_ C` (Tau Ceti `Monoidal/Mod/InternalHom.lean`). `V ↦ (V ⊠ 𝟙) ⊗ A` is an equivalence from `C` to
-right `A`-modules in `C ⊠ Cᴹᵒᵖ`, and `ρ_V : (V ⊠ 𝟙) ⊗ A ≅ (𝟙 ⊠ V) ⊗ A` is an isomorphism of right
-`A`-modules, monoidal in `V` ([EGNO] (7.55), (7.57)). *Needs:* 6.4.
+([EGNO] Definition 7.9.12, Example 7.9.14, Theorem 7.10.1 and Proposition
+7.18.5; [ENO04] §2, Proposition 2.3 and §7.) Let `C` be fusion over an
+algebraically closed field `k`. Write `B = C ⊠ Cᴹᵒᵖ`, where `Cᴹᵒᵖ` reverses
+the tensor order, not the arrows. Keep the tensor product of `B`, denoted `⊗`,
+distinct from the action on `C`, denoted `⋅`, and from the kernel-composition
+product `⊙` below. No braiding or fibre functor on `C` is assumed.
+
+**The action and internal end.** Construct the `k`-linear monoidal left action
+`(X ⊠ Y) ⋅ Z = X ⊗ Z ⊗ Y`, including its associator, unit and coherence laws,
+and the internal end `A = internalEnd_B(𝟙_ C)`. In the split semisimple model,
+its underlying object is `⨁ S, S.repr ⊠ ᘁS.repr`. Supply the natural `k`-linear
+representing isomorphisms
+`Hom_B(X ⊠ Y, A) ≃ Hom_C(X ⊗ Y, 𝟙_ C)` and their extension to all objects of
+`B`. Construct the evaluation, multiplication and unit from internal-end
+composition; prove associativity, both unit laws and their compatibility
+with representability. The dual-basis description of multiplication must
+agree with this construction. Give the comparison isomorphisms under changes
+of simple representatives and dual bases, with their compatibility with the
+algebra structure. Lean headline: `canonicalAlgebra`.
+
+**Right-module reconstruction.** Let `H` be the category of right `A`-modules
+in `B`. Construct the internal-Hom functor for the action with first argument
+`𝟙_ C`, its right `A`-action, and the equivalence `C ≌ H`. Prove the two
+reconstruction hypotheses: this internal-Hom functor is right exact, and
+every `Z` is a quotient of `T ⋅ 𝟙_ C` for some `T : B`. The second follows
+from `(Z ⊠ 𝟙_ C) ⋅ 𝟙_ C ≅ Z`; the first uses representability and
+semisimplicity. Supply the unit and counit and both triangle identities.
+The resulting functor is naturally isomorphic to
+`Fₗ(V) = (V ⊠ 𝟙_ C) ⊗ A`. This is the special case of [EGNO] Theorem 7.10.1
+needed here; its proof, including the hypotheses, belongs to this target.
+A left-module API may be reused through a proved right-module comparison,
+not through an identification that requires an unprovided braiding.
+
+**Kernel composition and the comparison.** Identify `B` with the category of
+`k`-linear left-exact endofunctors of `C` as in [ENO04] Remark 2.2. On a pure
+external tensor, the corresponding functor is
+`Z ↦ Hom_C(ᘁZ, Y) ⊗[k] X` for `X ⊠ Y`; tensoring a finite-dimensional
+vector space with an object means its finite copower. Supply this copower
+API and its basis-independent comparison. Transport endofunctor composition
+to `⊙` on `B`, with unit `A`, associator and unitors. Restrict it to `H`,
+constructing the right-module structures on products and proving closure.
+Construct strong monoidal equivalences `Fₗ, Fᵣ : C ≌ H`, with
+`Fᵣ(V) = (𝟙_ C ⊠ V) ⊗ A`, and the natural right-module isomorphism
+`ρ_V : Fₗ(V) ≅ Fᵣ(V)`. Prove its tensor and unit compatibility, including
+the exchange diagram [ENO04] (8). The displayed formulas use `⊗` to build
+the modules; the monoidal structures on these functors use `⊙`. They do not
+assert that `A` is commutative or that `H` uses the ordinary tensor product
+of `B`. Lean headline: `hopfBimoduleComparison`.
+
+*Needs:* 6.4; Layer 3 for dual bases, completeness and split simple families;
+Layer 0 for left and right duality; finite copowers and the representing,
+reconstruction and kernel-composition APIs specified in this subsection.
+`Monoidal/Mod/InternalHom.lean` supplies internal Homs for algebra-object
+modules, not representability for this action on `C`.
 
 ### 6.6 Unimodularity
 
-([EGNO] Remark 6.5.9, p. 128, and (7.66)). For `C` fusion there is an
-isomorphism of right `A`-modules `A ≅ Aᘁ`, unique up to `Aut (𝟙_ C)`: the distinguished invertible
-object is `𝟙`. *Needs:* 6.5.
+([EGNO] Remark 6.5.9, Proposition 7.18.5, Theorem 7.18.7 and (7.66);
+[ENO04] §3.) Equip the right dual `Aᘁ` with the right `A`-module structure
+of the Hopf-bimodule construction. Prove an isomorphism of right modules
+`A ≅ Aᘁ`, and that the set of such isomorphisms is a torsor under
+`Aut (𝟙_ C) = kˣ`, acting through scalar multiplication. Specify the action
+and prove freeness and transitivity; an isomorphism of underlying objects
+alone is not this statement. Lean headline: `canonicalAlgebraUnimodular`.
+
+Prove that the induced identification of the right-double-dual and
+left-double-dual functors is independent of this scalar choice and is
+compatible with the tensor and unit comparisons of 6.5. This is the fusion
+specialization of the distinguished-invertible-object construction: the
+object `D` characterized by `(D ⊠ 𝟙) ⊗ A ≅ Aᘁ` is the tensor unit.
+If the distinguished object is named using [EGNO] §6.5, give its comparison
+with this `D`, including the dual convention in Theorem 7.18.7. The target
+is the fusion construction; it does not require a general nonsemisimple
+finite-tensor-category Radford theorem.
+
+*Needs:* 6.5; rigid duality for algebra objects and the right-module
+structure on `Aᘁ` constructed here. Semisimple unimodularity and the
+choice-independence statement are proof targets, not extra assumptions.
 
 ### 6.7 The Radford isomorphism
 
-([EGNO] Theorem 7.19.1 and Corollary 7.19.3, p. 177; [ENO04]
-Theorem 3.3). For `C` fusion, a monoidal natural isomorphism
-`radfordIso C : 𝟭 C ≅ doubleRightDualFunctor C ⋙ doubleRightDualFunctor C` (Lean:
-`exists_radfordIso`). It is a theorem about
-fusion categories, not structure on rigid categories: in a general rigid category the double
-right and double left duals are inverse to each other, and need not be isomorphic.
-- Relation to EGNO: for EGNO's `δ_X : Xᘁᘁ ≅ ᘁᘁX`, `(radfordIso C).hom.app X = (δ_X⁻¹)ᘁᘁ`, read
-  through `(ᘁᘁX)ᘁᘁ = X`.
-- Characterization on simples ([EGNO] Theorem 7.21.7, p. 180; [ENO04] Theorem 7.3): for simple `L`
-  and any `a : L ≅ Lᘁᘁ`, `doubleDualTrace a.hom • (radfordIso C).hom.app L =
-  doubleDualTrace (a.inv)ᘁ • (a.hom ≫ (a.hom)ᘁᘁ)`.
-- For any pivotal structure with components `j`, `j ≫ jᘁᘁ` composed with `(radfordIso C).inv` lies
-  in `Aut (LaxMonoidalFunctor.of (𝟭 C))` ([EGNO] Remark 7.19.4, p. 177).
+([EGNO] Theorem 7.19.1, Corollary 7.19.3, Remark 7.19.4, Theorem 7.21.7
+and Corollary 7.21.8; [ENO04] Theorems 3.3 and 7.3.) For fusion `C`, construct
+`radfordIso C : 𝟭 C ≅ doubleRightDualFunctor C ⋙ doubleRightDualFunctor C`
+and prove `NatTrans.IsMonoidal (radfordIso C).hom`, with the unit and tensor
+components spelled out. Lean headline: `exists_radfordIso`.
 
-*Needs:* 6.1, 6.6; Layer 0.
+Construct it from the module comparisons of 6.5 and the choice-independent
+unimodularity comparison of 6.6. With [EGNO]'s
+`δ_X : Xᘁᘁ ≅ ᘁᘁX`, its component is `(δ_X⁻¹)ᘁᘁ`, transported along the
+canonical right-left dual cancellation isomorphisms. These cancellations
+are specified natural isomorphisms, not definitional equalities.
+
+Prove the canonical trace characterization: for every simple `L` and every
+`a : L ≅ Lᘁᘁ`,
+`doubleDualTrace a.hom • (radfordIso C).hom.app L =
+ doubleDualTrace (a.inv)ᘁ • (a.hom ≫ (a.hom)ᘁᘁ)`.
+Here the endomorphism ring of the simple unit is identified with `k`, so
+`doubleDualTrace` is read as a scalar acting on the displayed morphism.
+Supply the translation between this scalar notation and the unit-endomorphism
+API. Prove the characterization from the construction and its uniqueness
+on simple objects; extend equality to all objects by split semisimplicity.
+An arbitrary monoidal fourth-dual isomorphism is not a substitute.
+
+For a pivotal structure `j`, prove that
+`j ≫ jᘁᘁ ≫ (radfordIso C).inv` is a monoidal automorphism of the identity.
+For a spherical pivotal structure, prove
+`(radfordIso C).hom = j ≫ jᘁᘁ`, first on simples by the trace
+characterization, then on all objects. Supply component formulas and
+compatibility with the chosen left/right-dual comparisons.
+
+*Needs:* 6.1 for double-dual traces and their nonvanishing on simples;
+6.5–6.6 for the normalized construction; Layer 0 for dual cancellation;
+Layer 3 for extension from simple objects. Fusion is essential: general
+unimodularity alone does not imply the trace characterization
+([ENO04] Remark 7.5).
 
 ### 6.8 The pivotalization
 
-([EGNO] Definition 7.21.9 and Corollary 7.21.10, p. 181; [ENO04]
-Corollary 7.6). `Pivotalization C` has objects `(X, f)` with `f : X ≅ Xᘁᘁ` and
-`f.hom ≫ (f.hom)ᘁᘁ = (radfordIso C).hom.app X`, morphisms commuting with the `f`, tensor product
-through the tensorator of `doubleRightDualFunctor`, right duals `(Xᘁ, (f.inv)ᘁ)`, and the
-tautological pivotal structure. The forgetful functor to `C` is monoidal and preserves
-`squaredNorm`. When `char k ≠ 2`: every simple `S` has exactly two lifts `(S, ±f_S)`, and
-`Pivotalization C` is fusion and spherical. *Needs:* 6.7.
+([EGNO] Definition 7.21.9, Corollary 7.21.10 and Remark 7.21.11;
+[ENO04] Corollary 7.6.) Over an algebraically closed field of characteristic
+not two, specialize the pivotalization along the canonical `radfordIso C`.
+Its objects are `(X, f)` with `f : X ≅ Xᘁᘁ` and
+`f.hom ≫ (f.hom)ᘁᘁ = (radfordIso C).hom.app X`; its morphisms commute with
+these isomorphisms. Use the monoidal structure through the double-dual
+tensorator, right duals `(Xᘁ, (f.inv)ᘁ)` and the tautological pivotal
+structure. Reuse the category, monoidal, rigid, pivotal and forgetful APIs
+for pivotalization along a monoidal fourth-dual isomorphism.
+
+Prove that this category is abelian and `k`-linear, with finite-dimensional
+Hom spaces, finite semisimplicity, finitely many simple classes and a simple
+unit. Construct kernels, cokernels and biproducts with their universal
+properties and show that the forgetful functor preserves them. Classify
+its simple objects: a simple object has simple underlying object, and each
+simple `S` of `C` has exactly two nonisomorphic lifts `(S, ±f_S)`. The result
+must classify simple isomorphism classes, not only give two structures on
+one chosen representative. Reuse the existing two-lift result, and prove
+every object is a finite direct sum of these lifts. Characteristic not two
+is needed to split the two eigenspaces.
+
+Prove that the tautological pivotal structure is spherical using the
+canonical trace characterization of 6.7, and extend trace equality from
+simple scalar endomorphisms to arbitrary endomorphisms using direct sums.
+Do not assume that pivotality of the construction implies sphericality.
+
+The monoidal forgetful functor preserves the squared norm of a simple
+lift. Prove the resulting global-dimension identity
+`normGlobalDim (Pivotalization C) = 2 * normGlobalDim C`, with any choices
+of double-dual isomorphisms on the simple representatives, and its pivotal
+form using 6.2. The unit object has the positive tautological lift, but the
+negative lift of its underlying object is a distinct simple object; it is
+not excluded from the category.
+
+*Needs:* 6.2 and 6.7; the general pivotalization APIs of the Layer 6 supplier
+contracts; split simple families and scalar endomorphisms from Layer 3.
+The abelian structure, classification, sphericality and factor-two identity
+are targets of this subsection.
 
 ### 6.9 Nonvanishing in characteristic zero
 
-([ENO] Theorem 2.3 and Remark 3.1, preprint pp. 4, 10–11).
-Let `char k = 0` and `C` be fusion. For every simple `S` and every ring homomorphism `σ` from the
-algebraic closure of `ℚ` in `k` to `ℂ`, `σ (squaredNorm S)` is a nonnegative real number, and
-`σ (normGlobalDim C) ≥ 1`; so `normGlobalDim_ne_zero`. The proof applies
-`TauCeti.SplitK0.ringHom_apply_dual` and the argument of `TauCeti.globalDim_ne_zero` to
-`Pivotalization C`, and transports along its forgetful functor with 6.2. *Needs:* 6.2, 6.8.
+([ENO] Theorem 2.3 and Remark 3.1; [EGNO] Theorem 7.21.12.) For fusion `C`
+over an algebraically closed field `k` of characteristic zero, prove
+`normGlobalDim_ne_zero` without assuming a pivotal structure. The squared
+norms of simple objects lie in the algebraic closure of `ℚ` inside `k`;
+for every embedding `σ` of that algebraic closure into `ℂ`, their images
+are nonnegative real numbers and `σ (normGlobalDim C) ≥ 1`. All assertions
+about `σ` apply to algebraic scalars after their membership has been proved,
+not to an assumed embedding of the whole field `k`.
+
+**The complex-field argument.** Over `ℂ`, prove the nonnegative-real squared
+norm statement for pivotal fusion categories using the fusion matrices
+and `TauCeti.SplitK0.ringHom_apply_dual`. Apply it to 6.8 and use the
+forgetful squared-norm comparison to obtain the statement for each simple
+of `C`. Together with nonvanishing of the simple squared norms from 6.1, this
+gives strict positivity on simples. The unit contributes one, giving
+`normGlobalDim C ≥ 1`; translate
+this real inequality into nonvanishing in `ℂ`. The global-dimension
+comparison through pivotalization has the factor two of 6.8, not equality.
+The existing pivotal `globalDim_ne_zero` is a supplier for its conditional
+statement, not a proof of the pivot-free result.
+
+**Algebraicity and characteristic-zero transport.** Build the finite-data
+transport needed by [ENO]'s argument. Use the extraction, reconstruction, base-change and rigidity contracts of
+[PresentationsOfMonoidalCategories](../PresentationsOfMonoidalCategories/README.md),
+§§0.2, 1.1–1.3, 2.2–2.4 and 5.1–5.3. They give the split skeletal model with
+finitely many simple labels and finitely many tensor, unit, associator and
+duality matrices. Do not rebuild its F-symbol definitions or round trip.
+Prove that these structure maps
+and their inverses are defined over a finitely generated subfield `K ⊆ k`.
+Supply scalar extension and the comparison with `C` after extending to
+`k`, including the monoidal and rigid equivalence and the induced
+bijection of simple classes. The scalar-extension statements must preserve
+the specified split Hom spaces, not assume that every nonsplit category
+has the same simple classes after extension.
+
+Prove that squared norms and their sum commute with this extension and
+with changes of the chosen dual data. Establish algebraicity of the simple
+squared norms by applying the based-ring character argument to the
+pivotalization: pivotal dimensions are eigenvalues of the integral fusion
+matrices, and squared norms are products of the dimensions of a simple and
+its dual. Use 6.8 to descend those squared norms to `C`. For a given embedding of their algebraic field into `ℂ`, extend it to
+an embedding into `ℂ` of a finitely generated field containing the required
+structure constants. Extend the presentation along that embedding, apply
+the complex-field result, and transport the norm equalities back. Include
+the field-extension existence lemma and injectivity used for nonvanishing.
+This descent/extension API and its comparison theorems are targets here;
+neither `k → ℂ` nor compatibility of norms with scalar extension is an
+unprovided hypothesis.
+
+**Consumer.** Apply nonvanishing to
+`isFiniteSemisimpleCategory_of_normGlobalDim_ne_zero` and the centre's
+simple-class finiteness result to obtain the pivot-free characteristic-zero
+claims of 11.3. This uses the induction and averaging constructions of
+11.1–11.2, which do not assume centre semisimplicity. The dimension-square
+statement of 11.4 retains its own proof obligation; a theorem assuming a
+pivotal structure on `C` does not discharge its pivot-free form.
+
+*Needs:* 6.1–6.2, 6.8; the fusion-ring, matrix and pivotal nonvanishing
+supplier contracts of Layers 4–6; the cited F-symbol extraction, reconstruction, base-change and rigidity
+contracts; the finite-field descent, norm compatibility, algebraicity and
+field-embedding results specified here;
+11.1–11.2 only for the centre consumer, not for nonvanishing itself.
 
 ### Examples
 
@@ -687,6 +859,21 @@ Each item is implemented at the pin and is consumed, not rebuilt.
   `TauCeti.globalDim_pivotalCategory_eq`, `TauCeti.globalDim_ne_zero`,
   `TauCeti.norm_leftDim_le_frobeniusPerronDim`, `TauCeti.IsPseudoUnitary`,
   `TauCeti.IsPseudoUnitary.existsUnique_pivotalCategory`.
+- **Split Deligne products** (Layer 6):
+  `TauCeti/CategoryTheory/Linear/DeligneProduct/Semisimple.lean` supplies
+  `simpleClassesEquiv`, the split-simple-family construction, the abelian
+  and finite-semisimple instances, Hom-finiteness and the simple unit for
+  the split/fusion Deligne product. These are the inputs to 6.5; the
+  universal property and monoidal/rigid structure remain those of 6.4.
+- **General pivotalization** (Layer 6):
+  `TauCeti/CategoryTheory/Monoidal/Pivotal/Pivotalization.lean` supplies
+  `TauCeti.Pivotalization` along a specified monoidal fourth-dual
+  isomorphism, its faithful monoidal forgetful functor, rigid and pivotal
+  structures, `Pivotalization.squaredNorm_hom`,
+  `Pivotalization.squaredNorm_iso` and
+  `Pivotalization.exists_two_lifts_of_bijective`. These do not assert
+  canonical Radford normalization, whole-category semisimplicity or
+  sphericality; those are 6.7–6.8.
 - **`FDRep k G`** (Layer 7): `TauCeti.symmetricPivotalCategory`, `TauCeti.symmetricSphericalCategory`,
   `FDRep.drinfeldIso_hom_hom_hom_hom`, `FDRep.trace_eq_smul`
   (`trace f = LinearMap.trace k V f.hom.hom.hom • 𝟙 _`), `FDRep.quantumDim_eq_smul`; the general
@@ -703,6 +890,17 @@ Each item is implemented at the pin and is consumed, not rebuilt.
   (`Monoidal/Center/Preadditive.lean`, for Hom-finite `C` over a division ring) and the simple unit
   `CategoryTheory.Center.instSimpleUnit` (`Monoidal/Center/Simple.lean`, when `𝟙_ C` is simple and
   the forgetful functor preserves monomorphisms).
+
+### From presentations of monoidal categories
+
+[PresentationsOfMonoidalCategories](../PresentationsOfMonoidalCategories/README.md)
+§§0.2, 1.1–1.3, 2.2–2.4 and 5.1–5.3 supply entrywise base change of
+F-symbols, the split matrix model, extraction and reconstruction from a
+split simple family, comparison with the abelian field-based model and
+rigidity through the standard simple duals. The use in 6.9 needs no
+pivotal structure, separability, Ocneanu rigidity or characteristic-zero
+nonvanishing. This roadmap supplies finite-field descent, transport of
+squared norms and the field-embedding argument on top of those contracts.
 
 ## References
 
