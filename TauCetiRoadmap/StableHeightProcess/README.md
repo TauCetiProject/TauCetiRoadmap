@@ -55,7 +55,8 @@ declares every Lean name the README gives as this roadmap's; the names taken fro
 StableSupremumLadder (`reverseAt`, `map_reverseAt`, `supApprox`, `IsSupLocalTime`, `IsGoodSequence`
 and the targets cited with them) are declared there. Sources (References): `DLG` in the authors'
 revised version, by theorem and equation numbers (the printed monograph's) and that version's
-pages; `DLG05` by the pages of arXiv version 1; `LGLJ`, `K`, `D03` by journal pages.
+pages; `DLG05` by the pages of arXiv version 1; `LGLJ`, `K`, `D03` by published pages, with the
+pages of arXiv version 3 of `K` in its reference.
 
 ## Conventions
 
@@ -486,8 +487,16 @@ evaluating Layer 1 there. Write `H_ε(x, t)` for `heightApprox ε x t`, `g_b = T
    `E ∑_{b≤M} 1{ζ_b > s₀}(1 ∧ H_ε(X, T_{b−})) ≤ M N(ζ > s₀) E[1 ∧ T_ε/ε] → 0`.
 3. *Integration over ages, on bounded windows.* Fixed-time convergence in probability (§1.6) and
    dominated convergence give convergence in `(Leb|_{[0,T]} ⊗ Q)`-measure for each `T`, not on all of
-   `[0, ∞)` (compare `1_{[n,n+1]}`). `{X = I}` is Lebesgue-null (SpectrallyPositiveLevyProcesses
-   §4.3, route step 1 with drift `0`), so time is `∑_b ∫_0^{ζ_b} ds`. Fix `M`, `s₁` and the window measure
+   `[0, ∞)` (compare `1_{[n,n+1]}`). *Almost surely `{X = I}` is Lebesgue-null.* For `a, q > 0`, the
+   Laplace functional of the Poisson excursions (SpectrallyPositiveLevyProcesses §4.2;
+   SpatialPointProcessFoundations §5.2) and SpectrallyPositiveLevyProcesses §§4.3, 2.2, with `d = 0`
+   (unbounded variation, its §1.4), give
+   `E e^{−q∑_{b≤a} ζ_b} = exp(−aN(1 − e^{−qζ})) = e^{−aΦ(q)} = E e^{−qT_a}`. The excursion intervals
+   at levels `b ≤ a` are disjoint, of lengths `ζ_b`, inside `[0, T_a]`, so `∑_{b≤a} ζ_b ≤ T_a`, and
+   equality holds almost surely, as `e^{−q∑ζ_b} − e^{−qT_a} ≥ 0` has mean `0`; `X > I` inside them
+   (`IsSpectrallyPositive.ae_excursionAt`), so `{X = I} ∩ [0, T_a]` is null. Integer `a ↑ ∞` gives
+   `T_a ↑ ∞`, a càdlàg path being bounded on compacts. So time is `∑_b ∫_0^{ζ_b} ds`. Fix `M`, `s₁`
+   and the window measure
    `μ_M = ∑_{b≤M} ∫_0^{ζ_b ∧ s₁} ds ⊗ Q`, of mass `M∫_0^{s₁} N(ζ > s) ds` (compensation formula), and
    truncate physical time by `{T_M ≤ T}`, `T → ∞`. Pairs of age `s ≤ s₀` have `μ_M`-mass at most
    `M∫_0^{s₀} N(ζ > s) ds`; on the others `ζ_b > s₀` and step 2 applies. With step 1,
@@ -545,7 +554,7 @@ evaluating Layer 1 there. Write `H_ε(x, t)` for `heightApprox ε x t`, `g_b = T
 `IsExcursionMeasure.lintegral_excursionPointMeasure`), §4.3
 (`IsExcursionMeasure.lintegral_one_sub_exp_lifetime`, `IsExcursionMeasure.ae_apply_zero`), §4.4
 (`IsExcursionMeasure.lintegral_stop_mul_shift`), §5.1 (`scale`, `IsExcursionMeasure.map_scale`,
-`IsExcursionMeasure.measure_lt_lifetime`).
+`IsExcursionMeasure.measure_lt_lifetime`); SpatialPointProcessFoundations §5.2.
 
 ### 2.2 The excursions of the height process
 
@@ -617,7 +626,8 @@ construction of the normalized excursion from the excursion straddling `1`.) Rou
    sequence converging `N`-almost everywhere on `{t < ζ}` (§2.1) is a function of the path stopped at
    `t` (`heightApprox_stop`); §1.7 is a statement under `Q`. Under `e` the stopped path has density
    `q_{1−t}(ω(t))/p₁(0)` with respect to `N` on `{ζ > t}` (SpectrallyPositiveLevyProcesses §5.3,
-   `IsNormalizedExcursionLaw.lintegral_stop`), with `q_{1−t}` bounded (K, p. 548), so
+   `IsNormalizedExcursionLaw.lintegral_stop`), with `q_{1−t}` bounded (K, §2.2, after
+   Proposition 5, p. 548), so
    `e(|heightApprox ε · t − G_t| ≥ δ) ≤ C N(|heightApprox ε · t − h · t| ≥ δ; ζ > t) → 0`. The same
    density gives a version `ĥ(ω, ·)` continuous on every `[0, t']`, `t' < 1`.
 3. *Agreement before lifetime `a`, for almost every `a`.* `N^{(a)} = scale α a (e)` (field
@@ -655,7 +665,8 @@ construction of the normalized excursion from the excursion straddling `1`.) Rou
 Prove `IsExcursionHeight.ae_shape_of_excursionMeasure`: `N`-almost every `h ω` vanishes at `0` (and
 from `ζ` on), is positive on `(0, ζ)` and is Hölder on `ℝ≥0` with every exponent `γ < 1 − 1/α`. Prove
 `IsExcursionHeight.ae_shape`: `e`-almost surely `H^exc = hexc ω` vanishes at `0` and on `[1, ∞)`, is
-positive on `(0, 1)`, and is Hölder with every exponent `γ < 1 − 1/α`. (K, p. 547; D03, p. 1005;
+positive on `(0, 1)`, and is Hölder with every exponent `γ < 1 − 1/α`. (K, p. 547, for the
+continuous height at lifetime one; D03, p. 1005;
 positivity from DLG05, p. 13.) Route (proved here): `h(0) = 0` because `heightApprox ε · 0 = 0`;
 positivity from §1.9, read on excursion intervals by §2.2, with the positivity of excursions
 (SpectrallyPositiveLevyProcesses §4.2, `IsExcursionMeasure.ae_inf_pos`); Hölder regularity under `N`
@@ -675,8 +686,8 @@ almost every lifetime, and scaling: Hölder exponents and positivity are invaria
 
 ### Dependencies
 
-Layer 2 uses Layer 1 and SpectrallyPositiveLevyProcesses §§1.4, 2.1–2.2, 2.4, 4.1–4.4 and
-5.1–5.4. Inside the layer: §2.2 and §2.3 use §2.1; §2.4 uses §§2.1–2.3.
+Layer 2 uses Layer 1, SpatialPointProcessFoundations §5.2 and SpectrallyPositiveLevyProcesses
+§§1.4, 2.1–2.2, 2.4, 4.1–4.4 and 5.1–5.4. Inside the layer: §2.2 and §2.3 use §2.1; §2.4 uses §§2.1–2.3.
 
 ## Layer 3: local times at a level and the Ray–Knight theorem
 
@@ -693,11 +704,11 @@ law of `(ρ_t)_t` and is independent of the process `(X_{τ̃^a_t}, ρ_{τ̃^a_t
 (DLG, Proposition 1.3.1 and its proof, pp. 32–34.) Route, DLG's proof, with `Y_s = ρ_s((a, ∞))`:
 
 1. *Both clocks are unbounded.* The time that `H` spends in `(a, ∞)` during the excursions of
-   `X − I` at levels in `(k, k + 1]` (§2.2; `{X = I}` is Lebesgue-null) is independent and
-   identically distributed in `k` (SpectrallyPositiveLevyProcesses §4.2), and positive with
-   probability `1 − exp(−N(∫_0^ζ 1{h > a} > 0)) > 0` (§1.5: the occupation measure of `h` under `N` is
-   Lebesgue measure). So infinitely many exceed some `c > 0` and `τ^a_t < ∞`; likewise with
-   `{0 < h ≤ a}` for `τ̃^a_t`. An infinite expected occupation alone would not do.
+   `X − I` at levels in `(k, k + 1]` (§2.2; `{X = I}` is Lebesgue-null, §2.1, step 3) is
+   independent and identically distributed in `k` (SpectrallyPositiveLevyProcesses §4.2), and
+   positive with probability `1 − exp(−N(∫_0^ζ 1{h > a} > 0)) > 0` (§1.5: the occupation measure
+   of `h` under `N` is Lebesgue measure). So infinitely many exceed some `c > 0` and `τ^a_t < ∞`;
+   likewise with `{0 < h ≤ a}` for `τ̃^a_t`. An infinite expected occupation alone would not do.
 2. *The mass above `a`.* `Y` is càdlàg and jumps by `ΔX_s` exactly at the jump times with `H_s > a`
    (`ae_explorationProcess_cadlag`, §1.4, at the heights `H`, §1.6); `Y_s > 0` iff `H_s > a`, as
    `ρ_s` has support `[0, H_s]` (§§1.3, 1.6). Let `S^ε_k` be the successive times at which `Y`
@@ -757,7 +768,7 @@ law of `(ρ_t)_t` and is independent of the process `(X_{τ̃^a_t}, ρ_{τ̃^a_t
   `{H > a}` its restriction to `[0, a]` is `ρ_p`, a function of the process time-changed below `a`.
   The cut removes exactly that part.
 
-*Needs:* §§1.3–1.7, §2.2; LevyProcesses §5.1; SpectrallyPositiveLevyProcesses §3.2, §4.2;
+*Needs:* §§1.3–1.7, §§2.1–2.2; LevyProcesses §5.1; SpectrallyPositiveLevyProcesses §3.2, §4.2;
 Mathlib `IdentDistrib`, `IndepFun`, `MeasurableSpace.pi`.
 
 ### 3.2 Local times under `Q`
@@ -910,9 +921,9 @@ over the excursions `ω_j` of `X − I` at the levels `b_j < μ(ℝ)`, with `r_j
 limit is DLG's `L^a_{τ₀}(ρ^μ)`; for `μ = rδ_0` it is `∑_j Λ^a_ζ(ω_j)` over the excursions before
 `T_r`, DLG's (1.30).
 
-(DLG, (1.30)–(1.31) and the paragraph before (1.31), p. 38; Proposition 1.2.6, p. 31; DLG05, p. 16.)
+(DLG, (1.30), p. 38; (1.31) and the paragraph before it, p. 39; Proposition 1.2.6, p. 31; DLG05, p. 16.)
 Route, DLG's: on the excursion interval of `ω_j`, `−I = b_j` and `H^μ = r_j + h(ω_j)` (§2.2), and
-`{X = I}` is Lebesgue-null. Every `b_j` is positive, and for `b > 0` erasing mass `b` from the top
+`{X = I}` is Lebesgue-null (§2.1, step 3). Every `b_j` is positive, and for `b > 0` erasing mass `b` from the top
 of `μ`, carried by `[0, a)`, leaves `H(k_bμ) < a`; at `b = 0` this can fail (Lebesgue measure on
 `[0, a)` has top `a`), but no excursion has level `0`.
 
@@ -939,10 +950,10 @@ of `μ`, carried by `[0, a)`, leaves `H(k_bμ) < a`; at `b = 0` this can fail (L
 - `μ = rδ_0`: `H^μ = H` up to `T_r` (`k_{−I_t}μ` is carried by `{0}`), and `E ∑_j Λ^a_ζ(ω_j) = r`,
   the criticality of §3.6.
 - The hypothesis `μ([a, ∞)) = 0` keeps every level `a − r_j` positive, where §3.3's local times are
-  defined; DLG, p. 38, make the same restriction.
+  defined; DLG, p. 39, make the same restriction.
 
-*Needs:* §1.3, §1.5, §2.2, §3.3; SpectrallyPositiveLevyProcesses §2.1 (`firstPassageBelow`), §4.2
-(`excursionPointMeasure`, `IsExcursionMeasure.lintegral_excursionPointMeasure`).
+*Needs:* §1.3, §1.5, §§2.1–2.2, §3.3; SpectrallyPositiveLevyProcesses §2.1 (`firstPassageBelow`),
+§4.2 (`excursionPointMeasure`, `IsExcursionMeasure.lintegral_excursionPointMeasure`).
 
 ### 3.5 The Markov property at the marks of the level local time
 
@@ -1036,9 +1047,9 @@ Define `csbpExponent α b λ = u_b(λ) = (λ^{1−α} + (α − 1)b)^{−1/(α�
   measurable function of `(Λ^c_ζ)_{0<c≤a}`.
 
 The statements fix finite-dimensional laws only: each `Z_c` is determined almost surely at its own
-level, and no statement chooses a version with càdlàg paths in `a`. (DLG, Theorem 1.4.1, p. 39, with
-(1.32)–(1.34), p. 40; LGLJ, Theorem 4.2, p. 236; DLG05, p. 13 and (13), p. 14, for `N`.) Route, DLG's
-proof:
+level, and no statement chooses a version with càdlàg paths in `a`. (DLG, Theorem 1.4.1 and (1.32),
+p. 39, and (1.33)–(1.34), p. 40; LGLJ, Theorem 4.2, p. 236; DLG05, p. 13 and (13), p. 14, for `N`.)
+Route, DLG's proof:
 
 1. *Measurability.* `Z_a` is `H_a`-measurable, by the approximation from below (§3.2). Each `Z_c` is
    a.e.-measurable (§3.2, at the random time `T_r`) and determined almost surely
@@ -1058,7 +1069,9 @@ proof:
    so at `T_r`; §3.4 at `μ = rδ_0` gives (1.30), `Z_a = ∑_j Λ^a_ζ(ω_j)` over the excursions before
    `T_r`, and Poisson excursion theory gives `E e^{−λZ_a} = e^{−r u_a(λ)}` (1.33); at `a = 0`,
    `Z_0 = r` (§3.2) and `u_0(λ) = λ`.
-5. *Transitions* (DLG, p. 40). Let `ρ^a` be the cut process of §3.1, `l^a` the local time at `0` of
+5. *Transitions* (DLG, p. 40). At `a = 0`, where there is no cut process (§3.1 takes `a > 0`),
+   `Z_0 = r` almost surely (step 4): `G` reads the constant `r`, and both sides are `G(r)e^{−r u_b(λ)}`
+   by (1.33). For `a > 0`, let `ρ^a` be the cut process of §3.1, `l^a` the local time at `0` of
    `⟨ρ^a, 1⟩` and `L̃^c` the local times of its height, built from `ρ^a` by the same measurable
    functionals (limits of approximations along a fixed sequence) as `−I` and `ℓ` from `ρ`, so that
    equality in law transfers. In the cut time `∫_0^s 1{H_r > a} dr`, `{b < H ≤ b + ε}` is
@@ -1083,7 +1096,7 @@ proof:
 **Checks.**
 
 - `u_0(λ) = λ`; `∂_λ u_b(0+) = 1`, so `E Z_b = r` (criticality) and `N(Λ^a_ζ) = 1` (§3.3).
-- `λ → ∞`: `u_b → v(b) = ((α − 1)b)^{−1/(α−1)} = N(sup h > b)` (DLG, Corollary 1.4.2, p. 40, with
+- `λ → ∞`: `u_b → v(b) = ((α − 1)b)^{−1/(α−1)} = N(sup h > b)` (DLG, Corollary 1.4.2 (ii), pp. 40–41, with
   `∫_{v(b)}^∞ du/u^α = b`); at `α = 3/2`, `v(2) = 1`, and `P(sup_{[0,T_r]} H ≤ b) = e^{−r v(b)}`.
 - `α = 3/2`, `λ = 1`, `b = 2`: `u_2 = (1 + 1)^{−2} = 1/4` and `∫_0^2 (1 + c/2)^{−3} dc = 3/4`, total
   `1 = λ`. At `α = 2`, `u_b(λ) = λ/(1 + bλ)`, the Feller diffusion. Negative control: Lean's
@@ -1232,16 +1245,23 @@ Prove `IsExcursionHeight.lintegral_height_pair`: for measurable `F ≥ 0` on pai
 for `ψ(u) = u²` it is Bismut's decomposition of the Brownian excursion.) Route, DLG05's proof: take
 `F = F₁ ⊗ F₂`; §4.3 replaces `F₂(future)` by `Q_{ρ_t}(F₂)`, `F₁(past)` being a function of `ω`
 stopped at `t` through the prefix versions of `h` (§2.1 at rational ages, survival read as
-`ω(u) > 0`); §4.2 exchanges past and future and `ρ` with `η`; §4.3 again replaces `F₁` by
-`Q_{η_t}(F₁)`; §4.1 integrates `Q_{ρ_t}(F₂) Q_{η_t}(F₁)` against `∫ da M_a`, and the symmetry of
-`M_a` gives the past the first measure; a monotone class argument extends to all `F`.
+`ω(u) > 0`); §4.2 exchanges past and future and `ρ` with `η`, giving
+`N(∫_0^ζ F₁(future at t) Q_{η_t}(F₂) dt)`; §4.3 again replaces `F₁(future)`, now by `Q_{ρ_t}(F₁)`
+(`η_t` is read on `ω` stopped at `t`, like the past);
+§4.1 integrates `Q_{ρ_t}(F₁) Q_{η_t}(F₂)` against `∫ da M_a`, which gives the past the first
+measure. Both sides are measures in `F`, possibly infinite (Checks): localize first. They agree on
+products and are finite on the products `{b < h'(0) ≤ c}`, which exhaust both sides up to null sets
+as `b ↓ 0`, `c ↑ ∞` (`h(t) > 0` for almost every `t < ζ`, §§1.5, 2.2; `H(ν) = a > 0` under `M_a`).
+So the uniqueness of σ-finite measures that agree on a π-system extends the identity to all `F`.
 
 **Checks.**
 
-- `F = 1`: both sides are `N(ζ) = ∞`. `F(h, h') = 1{h'(0) > b}` gives `N(∫_0^ζ 1{h(t) > b} dt) =
-  ∫_b^∞ da` on both sides, since `h'(0) = H(ν) = a` under `M_a`.
+- `F = 1`: both sides are `N(ζ) = ∞`. For `0 ≤ b < c`, `F(h, h') = 1{b < h'(0) ≤ c}` gives
+  `N(∫_0^ζ 1{b < h(t) ≤ c} dt) = c − b` on the left, as the occupation measure of `h` under `N` is
+  Lebesgue measure (§§1.5, 2.2), and `∫_b^c da = c − b` on the right, since `h'(0) = H(ν) = a`
+  under `M_a`. A wrong normalization of `M_a` or of the occupation measure would change one side.
 
-*Needs:* §2.1, §§4.1–4.3.
+*Needs:* §1.5, §§2.1–2.2, §§4.1–4.3.
 
 ### 4.5 The two height paths at a mark of the level local time
 
@@ -1412,7 +1432,7 @@ roadmap's take `α ∈ (1, 2)` and apply them there.
 ### From TauCetiRoadmap.SpatialPointProcessFoundations
 
 - §5.1 `IsPoissonRandomMeasure` (the construction of `M_a`, §1.5); §5.2 the Laplace functional of a
-  Poisson random measure (§§1.5, 3.6, 4.1); §5.3 `IsPoissonRandomMeasure.lintegral_mecke`, the Mecke
+  Poisson random measure (§§1.5, 2.1, 3.6, 4.1); §5.3 `IsPoissonRandomMeasure.lintegral_mecke`, the Mecke
   equation (§4.2).
 
 ### From TauCetiRoadmap.StochasticCalculus
@@ -1454,7 +1474,8 @@ supremum-local-time modules are prior work for StableSupremumLadder.
   §4.3, (4.5) and Theorem 4.2, p. 236; Propositions 4.3–4.4, pp. 238–240; Theorem 4.7, p. 243.
 - [K] I. Kortchemski, *A simple proof of Duquesne's theorem on contour processes of conditioned
   Galton–Watson trees*, in Séminaire de Probabilités XLV, Lecture Notes in Math. 2078, Springer,
-  2013, 537–558; https://arxiv.org/abs/1109.4138. Cited: §2.1, p. 547; p. 548.
+  2013, 537–558; https://arxiv.org/abs/1109.4138v3. Cited: §2.1, p. 547 (arXiv p. 8), for the
+  height process; §2.2, after Proposition 5, p. 548 (arXiv p. 9), for the bound on `q_s`.
 - [D03] T. Duquesne, *A limit theorem for the contour process of conditioned Galton–Watson trees*,
   Ann. Probab. 31 (2003), no. 2, 996–1027; https://doi.org/10.1214/aop/1048516543. Cited:
   Remark 3.1 and the scaling of the height, p. 1003; §3.2, p. 1004; (7)–(8), p. 1005.

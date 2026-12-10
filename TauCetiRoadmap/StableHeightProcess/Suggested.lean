@@ -18,8 +18,9 @@ but not the stable process, its excursion theory or the local time at the suprem
 stated in the `Suggested.lean` files of SpectrallyPositiveLevyProcesses (on its own path carrier,
 with SkorokhodSpace, LevyProcesses and SpatialPointProcessFoundations behind it) and of
 StableSupremumLadder (the local time `L` of `S - X`, `IsSupLocalTime`, `IsGoodSequence`,
-`reverseAt`), which are imported; nothing of them is redeclared. The theorems here live in this roadmap's namespace, so none is named in the dot
-namespaces `IsSupLocalTime` or `IsGoodSequence` of StableSupremumLadder.
+`reverseAt`), which are imported; nothing of them is redeclared. The theorems here live in this
+roadmap's namespace, so none is named in the dot namespaces `IsSupLocalTime` or `IsGoodSequence`
+of StableSupremumLadder.
 
 Every theorem is a target.
 -/
@@ -52,7 +53,8 @@ theorem heightApprox_stop (ε : ℝ) (x : Cadlag ℝ) (t : ℝ≥0) :
     heightApprox ε (Cadlag.stop t x) t = heightApprox ε x t := by
   sorry
 
-/-- 1.1 **Exact scaling**, for every `α`: `A_ε(scale α c x, c t) = c^{1-1/α} A_{ε c^{-1/α}}(x, t)`. -/
+/-- 1.1 **Exact scaling**, for every `α`:
+`A_ε(scale α c x, c t) = c^{1-1/α} A_{ε c^{-1/α}}(x, t)`. -/
 theorem heightApprox_scale {c : ℝ} (hc : 0 < c) (ε : ℝ) (x : Cadlag ℝ) (t : ℝ≥0) :
     heightApprox ε (scale α c x) (c.toNNReal * t) =
       c ^ (1 - 1 / α) * heightApprox (ε * c ^ (-1 / α)) x t := by
@@ -144,7 +146,8 @@ theorem ae_explorationProcess_restart (hα : α ∈ Ioo 1 2)
   sorry
 
 /-- 1.4 **`ρ` is càdlàg in variation, with the jumps of `X`** (DLG, Proposition 1.2.3 and (1.12)):
-a.s., uniformly over Borel sets, `ρ_s → ρ_t` as `s ↓ t` and `ρ_s → ρ_t - ΔX_t δ_{H°_t}` as `s ↑ t`. -/
+a.s., uniformly over Borel sets, `ρ_s → ρ_t` as `s ↓ t` and `ρ_s → ρ_t - ΔX_t δ_{H°_t}` as
+`s ↑ t`. -/
 theorem ae_explorationProcess_cadlag (hα : α ∈ Ioo 1 2)
     (hQ : IsStableSpectrallyPositive α coord Q) (hL : IsSupLocalTime Q L)
     (hε : IsGoodSequence Q L ε) :
@@ -164,7 +167,8 @@ def ancestralExponent (α u v : ℝ) : ℝ :=
   if u = v then α * u ^ (α - 1) else (u ^ α - v ^ α) / (u - v)
 
 /-- 1.5 `M` is the law `M_a` of `(1_{[0,a]} dU¹, 1_{[0,a]} dU²)`, `(U¹, U²)` the subordinator of
-exponent `ancestralExponent α` (DLG, p. 75): carried by finite pairs, with this Laplace functional. -/
+exponent `ancestralExponent α` (DLG, p. 75): carried by finite pairs, with this Laplace
+functional. -/
 def IsAncestralPairLaw (α a : ℝ) (M : Measure (Measure ℝ × Measure ℝ)) : Prop :=
   (∀ᵐ p ∂M, p.1 univ < ⊤ ∧ p.2 univ < ⊤) ∧
   ∀ f g : ℝ → ℝ, Measurable f → Measurable g → (∀ r, 0 ≤ f r) → (∀ r, 0 ≤ g r) →
@@ -228,7 +232,8 @@ theorem IsHeightProcess.ae_scale (hα : α ∈ Ioo 1 2) (hQ : IsStableSpectrally
     ∀ᵐ x ∂Q, H (scale α c x) = heightScale α c (H x) := by
   sorry
 
-/-- 1.8 **Hölder regularity** (DLG, Theorem 1.4.4): every `γ < 1 - 1/α` locally, no `γ > 1 - 1/α`. -/
+/-- 1.8 **Hölder regularity** (DLG, Theorem 1.4.4): every `γ < 1 - 1/α` locally, no
+`γ > 1 - 1/α`. -/
 theorem IsHeightProcess.ae_holder (hα : α ∈ Ioo 1 2) (hQ : IsStableSpectrallyPositive α coord Q)
     (hH : IsHeightProcess Q H) :
     ∀ᵐ x ∂Q, (∀ γ : ℝ≥0, (γ : ℝ) < 1 - 1 / α → ∀ T : ℝ≥0,
@@ -344,12 +349,14 @@ theorem IsExcursionHeight.ae_shape (hα : α ∈ Ioo 1 2) {e : Measure (Cadlag �
 
 /-! ## Layer 3: local times at a level and the Ray–Knight theorem -/
 
-/-- 3.1 The inverse `inf {s | t < ∫_0^s 1{g r ∈ A} dr}` of the time `g` spends in `A` (DLG, p. 32). -/
+/-- 3.1 The inverse `inf {s | t < ∫_0^s 1{g r ∈ A} dr}` of the time `g` spends in `A`
+(DLG, p. 32). -/
 def occupationInverse (A : Set ℝ) (g : C(ℝ≥0, ℝ)) (t : ℝ≥0) : ℝ≥0∞ :=
   ⨅ (s : ℝ≥0) (_ : (t : ℝ≥0∞) < volume {r : ℝ | r ∈ Icc 0 (s : ℝ) ∧ g r.toNNReal ∈ A}),
     (s : ℝ≥0∞)
 
-/-- 3.1 The part of `μ` above `a`, shifted down by `a`: `⟨levelCut a μ, f⟩ = ∫_{(a,∞)} f(r - a) dμ`. -/
+/-- 3.1 The part of `μ` above `a`, shifted down by `a`:
+`⟨levelCut a μ, f⟩ = ∫_{(a,∞)} f(r - a) dμ`. -/
 def levelCut (a : ℝ) (μ : Measure ℝ) : Measure ℝ :=
   (μ.restrict (Ioi a)).map (· - a)
 
