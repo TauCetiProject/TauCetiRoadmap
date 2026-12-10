@@ -31,9 +31,9 @@ apply them with their actual domains.
 
 The targets are grouped into five milestones, which other roadmaps cite by name and which follow the layer order:
 
-- UO1 is Layer 1 (UO-A01–UO-A08, with UO-A02a).
-- UO2 is Layers 2–3 (UO-B01–UO-B05, UO-B03a and UO-C01–UO-C05).
-- UO3 is Layer 4 and §§5.2–5.3 (UO-D01–UO-D07, with UO-D01a, and UO-E02–UO-E03).
+- UO1 is Layer 1 (UO-A01–UO-A08, with UO-A02a). It also contains UO-A09 (§1.9).
+- UO2 is Layers 2–3 (UO-B01–UO-B05, UO-B03a and UO-C01–UO-C05). It also contains UO-C06 (§3.6).
+- UO3 is Layer 4 and §§5.2–5.3 (UO-D01–UO-D07, with UO-D01a, and UO-E02–UO-E03). It also contains UO-D08 (§4.10).
 - UO4 is §5.1 and §§5.4–5.7 (UO-E01, UO-E04, UO-E04a, UO-E05 and UO-E06).
 - UO5 is Layer 6 (UO-F01–UO-F04).
 
@@ -175,6 +175,19 @@ The positive and signed density adapters are interfaces to Mathlib's measure the
 **Acceptance examples.** Exact norm of `A P_A([−α,α])` as the essential supremum of `|λ|` on that spectral window (zero when the projection is zero); self-adjoint operators agreeing on a dense subspace versus the uniqueness of a self-adjoint operator vanishing on a dense subspace; Borel reindexing of point and continuous spectrum; continuous spectral-family transport under a continuous function; and spectral projections of a diagonal multiplication operator.
 
 *Needs:* §1.1–§1.3 and §1.7; HilbertModules H6 continuous calculus.
+
+### 1.9 Resolvent and spectral measure of a coordinate integral (UO-A09)
+
+Let `P` be a normalized projection-valued measure on `ℝ` on a complex Hilbert space H (`TauCeti.ProjValMeasure ℝ H`, so `P(ℝ)=I`), with `μˣ=P.diag x`, and let `A_P=id[P]` be the spectral integral of the coordinate `s↦s` (§1.1), self-adjoint with domain `{x : ∫ s² dμˣ(s)<∞}` by §1.2. For `z∈ℂ` with `Im z≠0` let `R_z` be the bounded integral (SA-B44) of the bounded Borel symbol `r_z(s)=(z−s)⁻¹`, `|r_z|≤|Im z|⁻¹`. Prove: (i) `R_z` maps H into `dom A_P`, with `∫ s² dμ^(R_z x)(s)≤(1+|z|/|Im z|)²‖x‖²` for every `x∈H`; (ii) `(zI−A_P)R_z x=x` for every `x∈H` and `R_z(zI−A_P)x=x` for every `x∈dom A_P`, so z is a resolvent point of `A_P` with `R_(A_P)(z)=R_z` (Tau Ceti `LinearPMap.IsResolventAt`); (iii) `⟪x,R_(A_P)(z)x⟫=∫(z−s)⁻¹ dμˣ(s)` for every `x∈H`, the resolvent formula of SA-E05 for the pair `(A_P,P)`, hence the spectral measure of `A_P` is `P`: `P_(A_P)=P`. With `A=id[P_A]` of §1.2, the maps `A↦P_A` and `P↦id[P]` are mutually inverse bijections between self-adjoint partial operators on H and normalized projection-valued measures on `ℝ` on H, so every statement about the spectral measure of a self-adjoint operator applies to a normalized projection-valued measure on `ℝ` through `id[P]`. SchrodingerOperatorsAndSpectralTypes §1.1 restates `P_(id[P])=P` among the laws of its vector spectral measures; the identification is owned here.
+
+A route: for a bounded Borel symbol g the diagonal measure of `g[P]x` is `|g|²·μˣ` (Tau Ceti `TauCeti.ProjValMeasure.diag_integral`), so `∫ s² dμ^(R_z x)(s)=∫ s²|z−s|⁻² dμˣ(s)`; for real s, `s/(z−s)=z/(z−s)−1` and `|z−s|≥|Im z|`, so `|s/(z−s)|≤1+|z|/|Im z|`, and `μˣ(ℝ)=‖x‖²`, which gives (i). Each `μˣ` is finite, so the symbol `z−s` has the second-moment domain of `s`, and the sum law of §1.3 makes `(z−s)[P]` equal to `zI−A_P`. The product law of §1.3 (Tau Ceti `TauCeti.ProjValMeasure.spectralIntegral_apply_spectralIntegral_apply`), applied to `(z−s)·r_z(s)=1` with `1[P]=P(ℝ)=I`, gives the first identity of (ii) on all of H, using (i), and the second on `dom A_P`. The matrix elements of the bounded integral (SA-B45) give (iii), which is `IsSpectralMeasure A_P P` in the sense of SA-E05, and the uniqueness SA-E44 (Tau Ceti `IsSelfAdjoint.eq_spectralPVM_iff`) identifies `P_(A_P)` with P.
+
+*Needs:* §1.1–§1.3; SelfAdjointSpectralTheory SA-B44, SA-B45, SA-E01, SA-E05 and SA-E44; Tau Ceti `TauCeti.ProjValMeasure.diag_integral`, `TauCeti.ProjValMeasure.spectralIntegral_apply_spectralIntegral_apply`, `LinearPMap.IsResolventAt`, `IsSelfAdjoint.eq_spectralPVM_iff`.
+
+**Checks.**
+
+- For the Dirac measure `P(B)=1_B(2)·I` on `H=ℂ`, `A_P=2I` on all of ℂ and `R_i=(i−2)⁻¹=(−2−i)/5`; indeed `(i−2)(−2−i)/5=5/5=1`, and the bound of (i) reads `|2/(i−2)|=2/√5≤2`. The kernel `(s−z)⁻¹` gives `(2+i)/5`, the inverse of `2−i`, which inverts `A_P−iI` and not `iI−A_P`.
+- For the coordinate measure `P(B)=M_(1_B)` on `L²(ℝ)`, `A_P` is multiplication by s on `{f : ∫ s²|f(s)|² ds<∞}`. The vector `f(s)=(1+|s|)⁻¹` lies in `L²(ℝ)`, with `‖f‖²=2`, but not in `dom A_P`, since `s²(1+|s|)⁻²→1` as `|s|→∞`; its image `R_i f=(i−s)⁻¹f` lies in `dom A_P`, since `|s/(i−s)|=|s|/√(1+s²)≤1`.
 
 ### Examples
 
@@ -399,6 +412,21 @@ Develop the reusable point/continuous/residual spectrum API for multiplication a
   Treat the remaining cases explicitly. With exactly m>0 distinct eigenvalues and a total eigenbasis on nonzero H, the possible spectral sets of g(A) are exactly the nonempty finite F⊆ℂ of cardinality at most m; the point spectrum is F and the continuous/residual spectra are empty. On the zero Hilbert space the spectrum and all three spectral subsets are empty. The zero operator on a nonzero space instead has spectral/point set{0}. Retain the general multiplication/diagonal operator API and the separate prescribed-domain and rational diagonal examples of the Worked examples; this realization theorem does not narrow them.
 
 *Needs:* §1.4, §1.7, §3.1; Mathlib countable dense subsets of closed subsets of ℂ.
+
+### 3.6 Weyl's criterion (UO-C06)
+
+Let A be self-adjoint on a complex Hilbert space H and `λ∈ℂ`. Prove that `λ∈essentialSpectrum A` (§3.2) exactly when there are vectors `u_n∈dom A` with `‖u_n‖=1`, `⟨y,u_n⟩→0` for every `y∈H`, and `‖λu_n−Au_n‖→0`; that such a sequence can then be chosen orthonormal; and that every orthonormal sequence `(u_n)` in `dom A` with `‖λu_n−Au_n‖→0` is one, because Bessel's inequality `Σ_n|⟨y,u_n⟩|²≤‖y‖²` forces `⟨y,u_n⟩→0`. Hence `λ∈essentialSpectrum A` exactly when `dom A` contains an orthonormal sequence with `‖λu_n−Au_n‖→0` (Teschl (2009), Lemma 6.17, p.145).
+
+A route: for nonreal λ both sides fail, since `essentialSpectrum A⊆σ(A)⊆ℝ` (SA-D18) and `‖λx−Ax‖²=(Im λ)²‖x‖²+‖(Re λ)x−Ax‖²` (Tau Ceti `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq`) gives `‖λu−Au‖≥|Im λ|` for unit vectors u. Let λ be real and `W_ε=(λ−ε,λ+ε)`. For `x∈dom A`, `‖λx−Ax‖²=∫(λ−s)² dμˣ(s)` with `μˣ=P_A.diag x` (§1.1–§1.3, with `A=id[P_A]` of §1.2), and the diagonal measure of `P_A(B)x` is the restriction of `μˣ` to B; so the range of `P_A(W_ε)` lies in `dom A` with `‖λx−Ax‖≤ε‖x‖` there, and `‖λx−Ax‖≥ε‖x‖` for every x in `dom A` and in the range of `P_A(ℝ∖W_ε)`. If `λ∈essentialSpectrum A`, every `P_A(W_(1/n))` has infinite rank by §3.2's spectral-projection characterization, and unit vectors `u_n` in its range, each orthogonal to `u_1,…,u_(n−1)`, form an orthonormal sequence in `dom A` with `‖λu_n−Au_n‖≤1/n`. If `λ∉essentialSpectrum A`, §3.2 gives `ε>0` with `Q=P_A(W_ε)` of finite rank. For a sequence as in the statement, `Qu_n→0` in norm, since Q is a finite sum of maps `x↦⟨e_k,x⟩e_k`; and `I−Q=P_A(ℝ∖W_ε)` maps `dom A` into itself and commutes with A there (SA-E07), so `ε‖(I−Q)u_n‖≤‖(I−Q)(λu_n−Au_n)‖≤‖λu_n−Au_n‖→0`. Then `1=‖u_n‖≤‖Qu_n‖+‖(I−Q)u_n‖→0`, a contradiction.
+
+*Needs:* §1.1–§1.3 and §3.2; SelfAdjointSpectralTheory SA-D18 and SA-E07; Tau Ceti `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq`; Mathlib `Orthonormal.inner_products_summable`.
+
+**Checks.**
+
+- For `A=0` on `H=ℂ` the constant sequence `u_n=1` has `‖u_n‖=1` and `0·u_n−Au_n=0`, but `⟨1,u_n⟩=1`, and `0∉essentialSpectrum A`, since 0 is an isolated eigenvalue of multiplicity one: without the weak limit every eigenvalue would satisfy the criterion. On a finite-dimensional H both sides are false for every λ.
+- For `A=0` on infinite-dimensional `ℓ²`, the basis vectors `e_n` are orthonormal with `Ae_n=0`, so `0∈essentialSpectrum A`, as in §3.2's Checks; for `λ≠0`, `‖λu−Au‖=|λ|` on unit vectors.
+- For the diagonal `1/n` on `ℓ²(ℕ≥1)`, `‖0·e_n−Ae_n‖=1/n→0`, so `0∈essentialSpectrum A` although 0 is not an eigenvalue; for `λ=1/m` and `0<ε<1/(m(m+1))` the window `W_ε` contains only the eigenvalue `1/m`, `P_A(W_ε)` has rank 1, and `1/m∉essentialSpectrum A`.
+- For `λ=i`, `‖iu−Au‖²=‖u‖²+‖Au‖²≥1` on unit vectors, so no sequence exists, matching `essentialSpectrum A⊆ℝ`.
 
 ### Examples
 
@@ -698,6 +726,53 @@ extension by the semibounded scalar theorem.
 
 *Needs:* §4.5 and §4.7; PDE local weak derivatives and integration; local integral-equation construction stated here.
 
+### 4.10 Form cores and Rayleigh infima of closed forms (UO-D08)
+
+Work over `[RCLike 𝕜]` with a closed form in the model of §4.7: Hilbert spaces H and V over 𝕜, a
+continuous injective `j:V→H` with dense range, and a bounded Hermitian sesquilinear form q on V,
+conjugate-linear in its first slot, with a real α and `c>0` such that
+`RCLike.re q(u,u)+α‖j(u)‖²≥c‖u‖²` for every u∈V. Let γ be a lower bound,
+`RCLike.re q(u,u)≥γ‖j(u)‖²` for every u∈V (`γ=−α` is one), and let A be the self-adjoint operator
+represented by q (§4.7, `existsUnique_selfAdjoint_of_closed_form`): `j(u)∈dom A` iff some h∈H has
+`q(u,v)=⟨h,j(v)⟩` for every v∈V, and then `A j(u)=h`. Put `D={u∈V : j(u)∈dom A}`. Prove:
+
+- **Form core.** D is dense in V, that is, `dom A=j(D)` is a form core of q: D is the range of the coercive solution map of the shifted form, which is dense in V (Tau Ceti `ContinuousLinearMap.range_formSolutionOperator_shiftedForm` and `InnerProductSpace.denseRange_formSolutionMap`). Consequently q is determined by A: `j(V)` is the set of limits in H of sequences in `dom A` that are Cauchy for the norm `(RCLike.re⟨A x,x⟩+α‖x‖²)^(1/2)`, and `q(u,v)` is the limit of `⟨A x_n,y_n⟩` along such sequences with `x_n→j(u)` and `y_n→j(v)`.
+- **Rayleigh infima on a reducing subspace.** Let `K≠0` be a closed subspace of H that reduces A in the sense of Tau Ceti's `LinearPMap.IsReducing A K`: the orthogonal projection `P_K` maps `dom A` into itself, A maps `dom A∩K` into K and `dom A∩K^⊥` into `K^⊥`. Then the sets `{RCLike.re⟨A x,x⟩/‖x‖² : x∈dom A∩K, x≠0}` and `{RCLike.re q(u,u)/‖j(u)‖² : u∈V, j(u)∈K, u≠0}` are nonempty, bounded below by γ, and have the same infimum `m(K)`.
+- **Spectral form.** For `𝕜=ℂ`, the reduced part `A_K` of A on K, the restriction of A to `dom A∩K` as an operator on K, is self-adjoint and bounded below by γ, `m(K)` is the bottom `λ₀(A_K)=inf σ(A_K)` of its spectrum and the least point of `σ(A_K)`, and for real t, `t≤m(K)` exactly when the spectral measure of `A_K` vanishes on `(−∞,t)`. These are Tau Ceti's `LinearPMap.IsReducing.isSelfAdjoint_restrict`, `IsSelfAdjoint.isLeast_spectralBottom`, `IsSelfAdjoint.isGLB_spectralBottom` and `IsSelfAdjoint.le_spectralBottom_iff_spectralPVM_proj_Iio_eq_zero` applied to `A_K`, whose spectrum is bounded below by `IsSelfAdjoint.bddBelow_realSpectrum_iff`.
+
+For `K=H` and `𝕜=ℂ` the equality of the operator-domain and form-domain infima is the form-domain
+clause of SchrodingerOperatorsAndSpectralTypes §2.1; this section owns it for every 𝕜 and every
+reducing K.
+
+A route: the shifted form `q_α(u,v)=q(u,v)+α⟨j(u),j(v)⟩` is Hermitian with
+`c‖u‖²≤q_α(u,u)≤(‖q‖+|α|‖j‖²)‖u‖²`, an inner product on V equivalent to its norm. The coercive
+solution map of §4.7 sends h∈H to the `u_h∈V` with `q_α(u_h,v)=⟨h,j(v)⟩` for every v∈V; then
+`q(u_h,v)=⟨h−α j(u_h),j(v)⟩`, so `u_h∈D`, and every u∈D is `u_h` for `h=A j(u)+α j(u)` (Tau Ceti
+`ContinuousLinearMap.range_formSolutionOperator_shiftedForm`, with j injective). The range of
+`h↦u_h` is dense in V (Tau Ceti `InnerProductSpace.denseRange_formSolutionMap`): D is dense, and the
+description of q follows from this norm equivalence, the injectivity of j and the continuity of j
+and q. For u∈D, `q(u,u)=⟨A j(u),j(u)⟩`, so every operator quotient is a form quotient and is at
+least γ (Tau Ceti `ContinuousLinearMap.mul_norm_sq_le_re_inner_closedFormOperator`); the operator
+set is nonempty because `P_K(dom A)⊆dom A∩K` is dense in `K≠0`. Conversely, for u∈V with `j(u)∈K`
+and u≠0, take `u_n∈D` with `u_n→u` in V, `x_n=P_K j(u_n)` and `y_n=j(u_n)−x_n`: both lie in `dom A`,
+`A x_n∈K` and `A y_n∈K^⊥`, so `⟨A j(u_n),j(u_n)⟩=⟨A x_n,x_n⟩+⟨A y_n,y_n⟩` and
+`RCLike.re⟨A x_n,x_n⟩≤RCLike.re q(u_n,u_n)−γ‖y_n‖²`. As `n→∞`, `q(u_n,u_n)→q(u,u)`, `x_n→j(u)≠0` and
+`y_n→0`, so the operator infimum is at most `RCLike.re q(u,u)/‖j(u)‖²`.
+
+*Needs:* §4.7; Tau Ceti `LinearPMap.IsReducing`, `LinearPMap.IsReducing.isSelfAdjoint_restrict`,
+`LinearPMap.spectralBottom`, `IsSelfAdjoint.bddBelow_realSpectrum_iff`,
+`IsSelfAdjoint.isLeast_spectralBottom`, `IsSelfAdjoint.isGLB_spectralBottom`,
+`IsSelfAdjoint.le_spectralBottom_iff_spectralPVM_proj_Iio_eq_zero`,
+`ContinuousLinearMap.range_formSolutionOperator_shiftedForm`,
+`InnerProductSpace.denseRange_formSolutionMap`,
+`ContinuousLinearMap.mul_norm_sq_le_re_inner_closedFormOperator`.
+
+**Checks.**
+
+- On `H=ℓ²(ℕ≥1)` take `V={u : Σ n|u_n|²<∞}` with norm `(Σ n|u_n|²)^(1/2)`, j the inclusion and `q(u,v)=Σ n·conj(u_n)v_n` (α=0, c=1, γ=1). The represented operator is `A=diag(1,2,3,…)` with `dom A={u : Σ n²|u_n|²<∞}`. The vector `w_n=n^(−3/2)` lies in V, `Σ n·n^(−3)=π²/6`, but not in `dom A`, `Σ n²·n^(−3)=Σ 1/n=∞`; its truncations to the first N coordinates lie in `dom A` and converge to w in V, since `Σ_(n>N) n^(−2)→0`. The form domain is strictly larger than the operator domain, and the operator domain is nevertheless dense in it.
+- In the same model the reducing hypothesis cannot be dropped: the line `K=ℂw` does not reduce A, since `P_K e₁=w/Σ n^(−3)` is not in `dom A`, and `dom A∩K=0`, so the operator set is empty while the form set is `{(π²/6)/Σ n^(−3)}`.
+- In the same model the closed span K of the `e_n` with n even reduces A, and `m(K)=2`, attained at `e₂`, while `m(H)=1`; the reduced part `A_K=diag(2,4,6,…)` has spectrum `{2,4,6,…}` with least point 2.
+
 ### Examples
 
 The interval and half-line momentum examples give (1,1) and (1,0); the boundary and closed-form checks distinguish maximal isotropy, self-adjointness and representation.
@@ -936,6 +1011,12 @@ map). Roadmaps for physical quantum models (measurement and state probabilities,
 models, Coulomb and Dirac Hamiltonians) consume Layers 1–6 and §4.8's endpoint theory as
 generic operator theory and add their own carriers; none is a supplier here. These
 consumers add no hypotheses to the generic targets here.
+
+CongruenceSpectralGap 0.4 applies §4.10 to the closed quotient energy and its mean-zero
+subspace: the operator domain is a form core, and the operator-domain, form-domain and spectral
+infima agree on that reducing subspace. SchrodingerOperatorsAndSpectralTypes 1.1 uses §1.9 to
+apply its statements about `P_A` to a bare normalized projection-valued measure on `ℝ`, and its
+3.10 uses the direction of §3.6 from an orthonormal sequence to the essential spectrum.
 
 ## Worked examples
 
