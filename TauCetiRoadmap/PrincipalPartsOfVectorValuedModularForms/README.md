@@ -712,7 +712,8 @@ indices. Changing the basis or exponent requires exact transport of these bounds
 Let Q_N⊆PP consist of vectors supported at gauge indices −N_i,…,0, including
 zero, and let W_N=P_λ⁻¹(Q_N). The finite space Q_N has dimension Σ_i(N_i+1).
 Assuming the finite-kernel theorem of §2.1, or the independently proved
-bounded congruence specialization of §4.4, define
+bounded congruence specialization of §4.4 or the internal finite-index-kernel
+specialization of §4.6, define
 `K=ker P_λ` and `R_N=range(P_λ)∩Q_N`.
 The target is the exact sequence `0→K→W_N→R_N→0`, hence
 `dim W_N=dim K+dim R_N≤dim K+Σ_i(N_i+1)`.
@@ -1014,6 +1015,62 @@ The DAG is actual scalar membership plus normality → finite Sturm covariance
 actual scalar basis then gives the finite linear presentation. This branch
 does not consume general IndexBasic or a fitted MLDE to prove existence.
 
+### 4.6 Internal finite-index kernels and the actual bounded space
+
+The full modular group remains the domain of the actual F and representation
+ρ. An auxiliary subgroup used to clear poles and compare scalar components
+need not be a principal congruence subgroup. Independently give a finite-index
+normal H≤SL₂(ℤ) with H≤kerρ. In particular, finite image of the actual ρ
+supplies finite index of H=kerρ via SL₂(ℤ)/kerρ≃imρ. Finite order of ρ(T) alone
+supplies neither finite image nor a congruence kernel. No general representation
+or chosen exponent in Layers1–3 is silently restricted to this branch.
+
+Use the positive integer strict cusp width w of the real image of H; identify
+it with the least positive w with T^w∈H. This is a strict period, even when
+−I is absent from H. In a fixed diagonal translation basis require real λ_i
+with exp(2πiλ_i)=ρ(T)_ii. Kernel triviality gives wλ_i∈ℤ. For the same
+independently bounded W_N of §4.1 choose one uniform natural m≥1 such that
+m+λ_i−N_i≥0 for every component and K=k+12m>0. The actual tuple
+h_i=Δ^m F_i has convergent q_w coefficients and is bounded at infinity.
+Full-group covariance transports this bound to every cusp. H acts trivially,
+so each h_i is an actual scalar ModularForm_K on H, with its function equality
+retained. The subgroup/kernel/width and actual bundling adapters must be proved.
+
+Put I=[SL₂(ℤ):H] and B=floor(KI/12). The existing general finite-index
+`ModularForm.sturmCoeffsₗ` supplies a linear key recording q_w coefficients
+0,…,B in each component. Its injectivity and Δ's pointwise nonvanishing
+make the key on W_N injective; hence dim W_N≤d(B+1). Equality in this bounded
+actual space is equivalent to equality of the finite key. For H=kerρ one may
+identify I with the finite cardinality of imρ; a computed bound or enumeration
+requires its own exact group/image data. Neither rank nor the order of ρ(T) determines I.
+
+Normality of H keeps actual scalar S/T slash residuals on the same subgroup.
+Thus the finite covariance tests of §4.5 apply using this general Sturm key.
+For s_i=w(m+λ_i−N_i)∈ℕ, the low-zero tests are j<min(s_i,B+1): when s_i>B,
+the complete key forces h_i=0; otherwise every required low coefficient is
+included. T covariance fixes the residue class wλ_i modulo w. The exact
+Δ^-m function/gauge inverse then yields the bounded actual F. All other
+coefficient identities, all-cusp growth, central-compatible zero branches and
+complete-basis column anti-action of §4.5 remain required. No extra factor w
+multiplies B, and no automatic odd-weight exclusion is made when −I∉H.
+
+This also supplies the specialized finite ker P_λ by zero gauge pole bounds,
+and can feed §4.1's actual image/kernel coordinates without IndexBasic. It does
+not prove an arbitrary principal datum realizable, a general index/cokernel or
+obstruction formula, or a finite integer catalogue. Pole bounds, arithmetic
+lattices, exact basis computations and additional predicates stay independent.
+The Γ(n) formulas of §4.4 remain a computable special case; no congruence kernel
+is deduced from finite image. Normalizer, width, gauge and linear-map compositions
+are source-qualified implementation obligations.
+
+*Needs:* §§1.1,4.1,4.5; `ModularForm.sturm_bound_finiteIndex_SL2Z`,
+`sturmCoeffsₗ_injective` and `TauCeti.finiteDimensional_modularForm_finiteIndex`
+in TauCeti/NumberTheory/ModularForms/SturmBound.lean; actual scalar conversion
+`TauCeti.exists_modularForm_coe_eq_iff` in TauCeti/NumberTheory/ModularForms/WeakForm.lean;
+finite-index kernel/image and strict-width dictionaries, exact discriminant
+clearing and existing actual gauge coefficients. Existing general Sturm and
+scalar carriers are consumed rather than reconstructed.
+
 ## Dependency DAG and implementation files
 
 Proposed implementation namespace: `TauCeti.PrincipalPartsOfVectorValuedModularForms`.
@@ -1026,8 +1083,9 @@ planned files, not existing modules:
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
 | `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
+| `BoundedFiniteIndex.lean` | §4.6 internal normal finite-index kernel, fixed-m actual Sturm key and scalar realization | `Basic`, exact kernel/index/strict-width and actual gauge/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
 | `BoundedCongruence.lean` | §§4.4–4.5 fixed-m Sturm/gauge keys, exact basis/cutoff transport, finite scalar covariance and actual realization, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm/normality and full SL₂ generation suppliers; no `IndexBasic` |
-| `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel or `BoundedCongruence` specialized kernel, `Basic`, finite-dimensional submodule algebra |
+| `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel or the `BoundedCongruence`/`BoundedFiniteIndex` specialized kernel, `Basic`, finite-dimensional submodule algebra |
 | `AugmentedCoordinates.lean` | finite positive-coefficient kernel separation and injective augmented coordinates | `BoundedPrincipalParts`, `Basic`, actual coefficient separation and kernel duality |
 | `IndexFormula.lean` | explicit c and trace/index formula | `IndexBasic`, `Reconstruction` basic free-basis theorem, elliptic multiplicity computation |
 | `Reconstruction.lean` | basis and C[J]-freeness | `IndexBasic`, scalar J, determinant algebra |
@@ -1045,7 +1103,9 @@ precedes the finite matrix test and does not depend on that test. This general
 existence/index/reconstruction branch has no dependency on unitary weight-zero
 uniqueness, harmonic Maass surjectivity, congruence kernels or minimal scalar
 differential operators. The separate `BoundedCongruence` specialization in §4.4
-requires its independently proved congruence kernel.
+requires its independently proved congruence kernel. The `BoundedFiniteIndex`
+branch in §4.6 instead requires an independently proved normal finite-index
+subgroup inside the actual kernel, without a congruence-kernel conclusion.
 
 The recurrence branch follows the established free-basis/actual-column
 interfaces. Neither `IndexBasic` nor `IndexFormula` uses a formally fitted
@@ -1089,17 +1149,21 @@ bundle results or a general xi-surjectivity theorem.
 operators; none is reconstructed here. [VectorValuedModularFunctions §3.2](../VectorValuedModularFunctions/README.md)
 owns all-cusp polar-plus-zero uniqueness for unitary weight-zero forms using
 a local maximum argument; that statement is not duplicated or used here.
-Its congruence-kernel coefficient comparison remains independent. Finite-index
-subgroups, other genus-zero groups, nondiagonal T and general complex weights
-require separate explicit source/hypothesis extensions and are outside this
-roadmap. A statement on the full modular group does not establish those cases.
+Its congruence-kernel coefficient comparison remains independent. Section4.6
+here uses an internal finite-index kernel for functions and representations
+whose domain is still the full modular group. Actual automorphy on general
+finite-index subgroup domains, other genus-zero groups, nondiagonal T and general
+complex weights remains outside this roadmap and needs separate explicit
+source/hypothesis extensions. A statement on the full modular group does not establish those cases.
 
 ## Exact supplier contracts
 
 **Qualified finite comparisons.** VectorValuedModularFunctions §2.1 supplies
 actual coefficient uniqueness and §§4.1–4.2 the separately qualified
 finite-comparison routes. Layer 4 retains their actual membership, exact
-coefficient transport, congruence and all-cusp pole-clearing hypotheses;
+coefficient transport and all-cusp pole-clearing hypotheses; each scalar
+Sturm branch additionally retains its specified congruence or finite-index
+kernel hypotheses;
 finite principal data do not supply those hypotheses. ModularCovariantDifferentialEquations
 §§2.2, 3.1 supplies the actual value-span/Wronskian interfaces, and its Layer 4
 the regular-ODE comparison route with exact common coefficients and complete
