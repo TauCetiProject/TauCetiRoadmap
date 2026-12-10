@@ -1162,10 +1162,10 @@ almost-simple automorphic group the centre is finite; for a reductive group the 
 tame and central datum makes the eigenfunction invariant under the degree lattice of
 the connected centre. Thus its central character is finite order, and the Satake class
 has zero central Newton projection, including after products and compatible central quotients;
-apply gap:cuspidal-newton-bound; transfer to `Be_H†` by §1.8. Purity of weight zero alone does not give
+apply GlobalShtukasAndFunctionFieldLanglands §1.22; transfer to `Be_H†` by §1.8. Purity of weight zero alone does not give
 `ν_a ≤ ρ`. *Needs:* §§1.6, 1.8, 5.1; GlobalShtukasAndFunctionFieldLanglands §0.14, §1.4 (the
 trace formula on the Hecke stacks, for the function-sheaf dictionary) and §1.12 (normalized spherical Satake,
-identifying the Hecke eigenvalues with the Frobenius classes); gap:cuspidal-newton-bound.
+identifying the Hecke eigenvalues with the Frobenius classes); GlobalShtukasAndFunctionFieldLanglands §1.22.
 
 **Checks.**
 
@@ -1203,7 +1203,7 @@ PadicDifferentialEquationsAndRigidCohomology §§RD.3.43, RD.5.101.
 ### Dependencies
 
 Layers 1, 4; BunGAndNewtonStrata §§1.5, 1.22; GlobalShtukasAndFunctionFieldLanglands §§0.14, 1.4, 1.12 and
-gap:cuspidal-newton-bound; gap:log-newton-semicontinuity; PadicDifferentialEquationsAndRigidCohomology §§RD.3.43,
+1.22; gap:log-newton-semicontinuity; PadicDifferentialEquationsAndRigidCohomology §§RD.3.43,
 RD.5.101.
 
 ## Layer 6: Local and global monodromy
@@ -2304,8 +2304,8 @@ It leaves to other roadmaps, by section:
   sheaves on the stacks involved with their Grothendieck–Lefschetz trace formula over `𝔽_q`, fusion
   and the `ℓ`-adic geometric Satake equivalence over finite
   fields: **GlobalShtukasAndFunctionFieldLanglands** Layers 0–1; the relative geometry over a
-  mixed-characteristic base, Gaitsgory's equal-characteristic central sheaves and V. Lafforgue's
-  `p`-adic estimate are supplier gaps there;
+  mixed-characteristic base and Gaitsgory's equal-characteristic central sheaves are supplier gaps
+  there, and V. Lafforgue's `p`-adic estimate is its §1.22;
 - Bruhat–Tits and parahoric group schemes, Moy–Prasad filtrations and the Iwahori–Weyl group:
   **ReductiveGroupsPartII** RG2.3.3, RG2.3.6, RG2.4.1;
 - pinned Chevalley–Demazure groups, representations, structure theory and highest weights:
@@ -2446,9 +2446,9 @@ Frobenius classes at closed points.
   bounded Hecke stacks of §§0.1, 0.3, 1.1–1.3 for a smooth affine model with connected fibres of a split group over `ℙ¹_S`, for a noetherian base `S` (in particular
   the spectrum of a complete mixed-characteristic discrete valuation ring and its fraction field),
   compatibly with base change to every fibre and to finite residue-field extensions.
-- What GlobalShtukasAndFunctionFieldLanglands must provide (gap:cuspidal-newton-bound):
-  V. Lafforgue's estimate that for a split reductive group over a global function field and a
-  nonzero cuspidal Hecke eigenform with coefficients in `ℚ̄_p` and finite-order central character, the Newton point of the Satake parameter at
+- §1.22: V. Lafforgue's estimate that for a split reductive group over a global function field and a
+  nonzero cuspidal Hecke eigenform of level `N` modulo a central lattice `Ξ`, with coefficients in `ℚ̄_p`
+  and finite-order central character, the Newton point of the Satake parameter at
   every unramified place `v`, normalized by `v(q_v) = 1`, is dominated by half the sum of the
   positive coroots of the dual group (V. Lafforgue 2011, Proposition 2.1).
 - What GlobalShtukasAndFunctionFieldLanglands must provide (gap:equal-characteristic-central-sheaves):
