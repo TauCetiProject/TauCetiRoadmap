@@ -80,8 +80,8 @@ missing.
 What remains is:
 
 - in Layers 0–7: Layer 1.6's label semantics in degrees `6` to `11` and the `6T6` group
-  certificate of 14.6, both behind the supplier gap
-  `gap:transitive-groups-degree-six-to-eleven`; the equivalence of categories of ribbon graphs
+  certificate of 14.6, both resting on PolynomialGaloisGroupsPartIII Layer 1.3; the equivalence
+  of categories of ribbon graphs
   with finite `FreeGroup (Fin 2)`-sets in 2.4; Layer 3.5's comparison of the
   degree-at-most-four table with the database records; in Layer 5, the edge cases and the chart
   description of `D∞*` in 5.1, and the examples, edge cases and general pullback of
@@ -104,9 +104,7 @@ outer-automorphism carrier, are not Belyi mathematics, and are not owned here. T
 [ProfiniteArithmetic](../../Completed/ProfiniteArithmetic/README.md), the generic successor of
 ProfiniteProPGroups, and Tau Ceti implements them; Layer 12 records the contract.
 
-No Belyi-local copy of a supplier's object is exported. Where a supplier lacks something this
-roadmap needs, the gap is declared under §What Tau Ceti supplies with what the supplier must
-provide.
+No Belyi-local copy of a supplier's object is exported, and no supplier gap is declared.
 
 ## Prerequisites
 
@@ -127,7 +125,7 @@ outer-automorphism carrier.
 
 ## Boundaries
 
-Eleven roadmaps supply material to this one. The boundaries are stated once here.
+Twelve roadmaps supply material to this one. The boundaries are stated once here.
 
 There is no dependency on `LocalGaloisGroups`, `ClassFieldTheory` or `PeripheralActions`. The
 supply between this roadmap and PeripheralActions runs one way: PeripheralActions consumes from
@@ -228,8 +226,9 @@ and 6), and are Tau Ceti's `Equiv.Perm.fullCycleType`, `TauCeti.TransitiveGroupI
 `TauCeti.referenceSubgroup`, `TauCeti.numTransitiveGroups` and `TauCeti.TransitiveGroupLabel`.
 Its Layer 6 supplies the reference family in degrees `1` to `5`, and at the Tau Ceti pin
 `numTransitiveGroups n = 0` above degree five. The same family in degrees `6` to `11`, which
-Layer 1.6 and the `6T6` record of Layer 14.6 need, is a declared gap of that supplier
-(`gap:transitive-groups-degree-six-to-eleven`, §What Tau Ceti supplies); this roadmap adds no
+Layer 1.6 and the `6T6` record of Layer 14.6 need, is stated by
+[PolynomialGaloisGroupsPartIII](../PolynomialGaloisGroupsPartIII/README.md) Layer 1.3, which
+extends it in place (§What Tau Ceti supplies); this roadmap adds no
 second family. Layer 1 here consumes them for LMFDB label semantics and adds no second `nTj`
 predicate and no second cycle-type-with-fixed-points definition. Blocks, primitivity, and transitivity are
 always Mathlib's `MulAction.IsBlock`, `MulAction.IsPreprimitive`, `MulAction.IsPretransitive`,
@@ -288,7 +287,8 @@ branch-point `S₃`-action on ordered passports; the executable
 enumeration and the small complete tables; the Frobenius product-one formula, generating
 counts and the normalizer counting formula; `TriangleGroup` with its trichotomy.
 *Imports:* Mathlib permutations, group actions, free and presented groups;
-PolynomialGaloisGroups' `fullCycleType` and transitive-group data; CharacterTheory's class
+PolynomialGaloisGroups' `fullCycleType` and transitive-group data, with
+PolynomialGaloisGroupsPartIII Layer 1.3 in degrees `6` to `11`; CharacterTheory's class
 sums, structure constants, character table and central characters. **Nothing topological.**
 
 **B. Topology and geometry — Layers 5–11.**
@@ -562,7 +562,7 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | Consumer | Supplier | Object | Exact name, or local interface signature |
 | --- | --- | --- | --- |
 | 0.5, 1.1 | `PolynomialGaloisGroups` Layer 0 | cycle type with fixed points | `Equiv.Perm.fullCycleType`, computed by `Equiv.Perm.computedCycleType` (`Equiv.Perm.computedCycleType_eq_fullCycleType`) |
-| 1.6, 14.1, 14.5 | `PolynomialGaloisGroups` Layer 6 | the transitive reference family and label predicate in degrees `1` to `5` | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`; `numTransitiveGroups n = 0` for `n > 5` at the pin, and degrees `6` to `11` are the gap below |
+| 1.6, 14.1, 14.5 | `PolynomialGaloisGroups` Layer 6 | the transitive reference family and label predicate in degrees `1` to `5` | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`; `numTransitiveGroups n = 0` for `n > 5` at the pin, and degrees `6` to `11` are the `PolynomialGaloisGroupsPartIII` row below |
 | 3.2 | CharacterTheory Layer 1 | class sums and structure constants | `TauCeti.classSum`, `TauCeti.structureConstant`, `TauCeti.classSum_mul` |
 | 3.2 | CharacterTheory Layer 3 | the character table and column orthogonality | `TauCeti.characterTable`, `TauCeti.card_conjClass_mul_sum_characterTable_mul_characterTable_inv` |
 | 3.2 | CharacterTheory Layer 4 | central characters, and the conversion to class sizes | `TauCeti.Representation.centralCharacter`; the character formula for structure constants that the conversion feeds is proved directly as `TauCeti.structureConstant_eq_sum_characterTable` |
@@ -584,13 +584,7 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | 9.1, 9.5 | `AlgebraicCurves` Layer 12 | the regular projective model and the anti-equivalence | prose milestones of that roadmap; **this roadmap never analytifies a scheme** — Layer 9.6 works with places, so only the place set and its `(e,f)` data are consumed, never a scheme-theoretic fiber |
 | 12.7, 13.1 | Tau Ceti | free profinite and free pro-`p` groups, the maximal pro-`p` quotient, and the maximal pro-`ℓ` quotient of `ẑ`, as `ProfiniteProPGroups` Layers 3 and 4 specify them | exact declarations: `TauCeti.freeProfiniteGroup`, `TauCeti.freeProfiniteGroup.of`, `TauCeti.freeProP`, `TauCeti.freeProP.of`, `TauCeti.freeProP.lift`, `TauCeti.proPKernel`, `TauCeti.map_proPKernel_eq`, `TauCeti.maximalProPQuotient`, `TauCeti.zHat.maximalProPQuotientEquivPadicInt`; this roadmap exports no aliases or copies. |
 | 12.1–12.3 | `ProfiniteArithmetic`, the generic successor of `ProfiniteProPGroups` | the ring structure on Tau Ceti's `TauCeti.zHat`, the `ẑ`-power `x ^ᶻ a = TauCeti.zHat.lift x a` with its `ℤ_ℓ` comparison, and the continuous outer-automorphism carrier | implemented in Tau Ceti: the projections `TauCeti.zHat.toZMod` at positive moduli `n : ℕ+`, their compatibility `TauCeti.zHat.castHom_comp_toZMod`, the assembly `TauCeti.zHat.ringLift`, and the powers `TauCeti.zHat.lift`; these are generic group theory, not Belyi mathematics, and no alias or copy is exported here. |
-
-What PolynomialGaloisGroups must provide (gap:transitive-groups-degree-six-to-eleven): the same
-family `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`,
-`TauCeti.TransitiveGroupLabel` extended through degree `11`, with one proved generator row per
-conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to
-`11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5`
-unchanged.
+| 1.6, 14.1, 14.3, 14.5, 14.6 | `PolynomialGaloisGroupsPartIII` Layer 1.3 | the same reference family and label predicate extended through degree `11`, with one proved generator row per conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to `11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5` unchanged | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`, extended in place; degrees `6` to `11` are a prose milestone of that roadmap |
 
 Every row naming a Tau Ceti declaration, and every *Tau Ceti:* line of a milestone, names
 declarations that exist at Tau Ceti revision `2fd255d997f4`, with Mathlib revision
@@ -1002,8 +996,8 @@ passport row.
 
 For every degree `n` at which the PolynomialGaloisGroups reference family has entries,
 interpret the group component of an LMFDB passport label through that single family: degrees
-`1` to `5` through its Layer 6, and degrees `6` to `11` once the declared gap
-`gap:transitive-groups-degree-six-to-eleven` is filled. The external string `nTj` denotes native
+`1` to `5` through its Layer 6, and degrees `6` to `11` through PolynomialGaloisGroupsPartIII
+Layer 1.3. The external string `nTj` denotes native
 zero-based index `j-1`; validity requires `1 ≤ j ≤ numTransitiveGroups n` and ambient
 conjugacy of the passport's monodromy subgroup to `referenceSubgroup n (j-1)`. The
 label-semantics predicate is the existing `PassportSpec.HasLabel` on the stable data:
@@ -1013,7 +1007,7 @@ of the label fields read from any connected triple in the passport. A final orbi
 is an external enumeration inside that passport, not a mathematical invariant (14.5).
 
 The degree `6` to `11` representatives, their completeness and their label order belong to
-PolynomialGaloisGroups through that gap (§What Tau Ceti supplies); this roadmap adds no second
+PolynomialGaloisGroupsPartIII Layer 1.3 (§What Tau Ceti supplies); this roadmap adds no second
 `nTj` predicate or subgroup table. The extension has counts `16, 7, 50, 34, 45, 8` in degrees
 `6` to `11` and keeps the fourteen reference groups of degrees `1` to `5` unchanged. The
 `6T6` record of 14.6 is identified with the subgroup generated, in zero-based cycles, by
@@ -1027,12 +1021,12 @@ not merely of the same order or abstract type.
 - At degree `6`, where `numTransitiveGroups 6 = 0` at the pin, the index type is empty: no label
   is asserted, and a construction producing an element of it would be a false use of `Fin 0`.
 
-*Prerequisites:* Layer 1.1; PolynomialGaloisGroups Layer 6, and the gap
-`gap:transitive-groups-degree-six-to-eleven` for degrees `6` to `11`.
+*Prerequisites:* Layer 1.1; PolynomialGaloisGroups Layer 6, and PolynomialGaloisGroupsPartIII
+Layer 1.3 for degrees `6` to `11`.
 
 *Tau Ceti:* `TauCeti.PassportLabel`, `TauCeti.PassportSpec.HasLabel` and
 `hasLabel_conjugate_iff` implement these semantics in degrees `1` to `5`. The degrees `6` to
-`11` remain, behind the gap.
+`11` remain; they rest on PolynomialGaloisGroupsPartIII Layer 1.3.
 
 ### Layer 2: dessins as finite bipartite ribbon graphs
 
@@ -5381,8 +5375,8 @@ together with a validity predicate tying each field to this roadmap's mathematic
 - `deg`, `lambdas`, `abc`, `g`, `geomtype` to the Layer 0.5–0.7 invariants of the passport
   (Layer 1.5);
 - `group` to Layer 1.6's label semantics through the single PolynomialGaloisGroups family:
-  for `1 ≤ deg ≤ 5` through its Layer 6, for `6 ≤ deg ≤ 11` through the gap
-  `gap:transitive-groups-degree-six-to-eleven`; above degree `11` it is parsed data with no group
+  for `1 ≤ deg ≤ 5` through its Layer 6, for `6 ≤ deg ≤ 11` through PolynomialGaloisGroupsPartIII
+  Layer 1.3; above degree `11` it is parsed data with no group
   certificate, rather than a false use of `Fin 0`;
 - `pass_size` to Layer 3.4;
 - `is_primitive` to Layer 1.4;
@@ -5523,7 +5517,7 @@ The rows that are easy to get wrong, and what they must say:
 
 | field | level | what the certificate must supply |
 | --- | --- | --- |
-| `group` / `nTj` | finite certificate for `1 ≤ deg ≤ 11` (degrees `6` to `11` behind the gap `gap:transitive-groups-degree-six-to-eleven`); parsed only above degree `11` | an **exact parser** and a proof that the index in the single reference family has `referenceSubgroup` conjugate to the passport's monodromy group (Layer 1.6) — not a string or abstract-name comparison |
+| `group` / `nTj` | finite certificate for `1 ≤ deg ≤ 11` (degrees `6` to `11` through PolynomialGaloisGroupsPartIII Layer 1.3); parsed only above degree `11` | an **exact parser** and a proof that the index in the single reference family has `referenceSubgroup` conjugate to the passport's monodromy group (Layer 1.6) — not a string or abstract-name comparison |
 | `aut_group` | finite certificate **or** carrier only | either parse its generators and prove the generated subgroup equals the triple's centralizer (Layer 0.4), or mark it carrier-only; the roadmap does not accept the name alone as evidence |
 | `curve`, `map` | finite certificate | a parsed algebraic Belyi pair over the stored base field (Layer 9.1) whose invariants match the record; without the parse, carrier-only |
 | `primitivization` | finite certificate | a block system, the quotient triple it induces (Layer 1.4), and a proof that the quotient's passport is the referenced record's — not a label lookup |
@@ -5596,7 +5590,7 @@ which is where the one-representative-per-`S₃`-orbit tabulation is specified.
 
 The grammar of passport and map labels, with the mathematical meaning of each component:
 degree, the `nTj` group through Layer 1.6 for degrees `1` through `11`, degrees `6` to `11`
-behind the gap of Layer 1.6 (above degree `11` the group
+through PolynomialGaloisGroupsPartIII Layer 1.3 (above degree `11` the group
 component is parsed without a group certificate), and the three partitions. Prove that a valid record's
 label components agree with its certified invariants. ⚠ The trailing orbit letter
 is an external enumeration of the Galois orbits inside a passport — carrier-only in 14.3's
@@ -5660,7 +5654,7 @@ None of the following is part of this roadmap, at any layer, and none is "deferr
   `Gal(ℚ̄_p/ℚ_p) → Out`;
 - Grothendieck–Teichmüller theory and anabelian reconstruction;
 - LMFDB `nTj` group certificates above degree `11`; degrees `6` to `11` are in scope, through
-  the gap `gap:transitive-groups-degree-six-to-eleven` of §What Tau Ceti supplies;
+  PolynomialGaloisGroupsPartIII Layer 1.3;
 - the inverse Galois problem beyond the monodromy groups the constructions here realize;
 - formalized counterexamples where Layer 11.6 records a cited structural warning.
 

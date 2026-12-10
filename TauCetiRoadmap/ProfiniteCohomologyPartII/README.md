@@ -274,10 +274,10 @@ degree-zero gauge `G = 1 + U` with `U_{i,i+1} = u_i`, whose inverse is a finite 
 same corner because `G⁻¹E₀ₙG = E₀ₙ`; clearing the corner of `A′` changes the value by a coboundary;
 the inverse gauge gives the reverse inclusion. Only finite sums and products occur, so the argument
 works over `𝔽_p` and `ℤ/8` and preserves continuity. This is the specialization to `C•_cts(Γ, R)` of
-the statement DGAInfinity must provide (gap:integral-gauge-massey-independence). For trivial
+DGAInfinity §8.5. For trivial
 coefficients the statement is empty, every class having one representative. (HW, §7, p. 26, which
 records that changing the cocycles conjugates the adjacent character.)
-*Needs:* 0.3; DGAInfinity Layer 8 (gap:integral-gauge-massey-independence); ProfiniteCohomology
+*Needs:* 0.3; DGAInfinity §8.5; ProfiniteCohomology
 Layer 2.
 
 **Checks.**
@@ -305,8 +305,8 @@ Layer 2.
 
 ### Dependencies
 
-ProfiniteCohomology Layers 0, 1, 2, 3, 10 and 12; DGAInfinity Layers 1 and 8 (with
-gap:integral-gauge-massey-independence); Mathlib `continuousCohomology`, `ContinuousMap`; Tau Ceti's
+ProfiniteCohomology Layers 0, 1, 2, 3, 10 and 12; DGAInfinity Layers 1 and 8; Mathlib
+`continuousCohomology`, `ContinuousMap`; Tau Ceti's
 explicit low-degree cohomology and `ContCohomology.explicitCup11`.
 
 ## Layer 1: unitriangular quotients and Dwyer's criteria
@@ -1945,7 +1945,7 @@ It leaves to named owners, and imports:
   characteristic-`p` vanishing used in Layer 7 is declared as a gap of its Layer 9.
 - DGAInfinity, Layers 1 and 8: DG algebras and DG categories, and the generic matric Massey products
   with their defining systems. Layer 0 specializes them and builds no second generic Massey theory;
-  the integral independence of representatives is declared as a gap of its Layer 8.
+  the integral independence of representatives is its §8.5.
 - ProfiniteProPGroups, Layer 5, implemented by Tau Ceti's `TauCeti.FiniteEmbeddingProblem`: finite
   embedding problems and the obstruction class of an abelian kernel. InverseGaloisAndArithmeticFundamentalGroups
   §IG.4.1 extends the criterion to maps that need not be surjective and adds the torsor of lifts;
@@ -2072,10 +2072,10 @@ roadmap supplies its finite-group and local inputs (see Downstream consumers).
 - Layer 8: matric Massey products and their defining systems, defined only when lower products and
   defining systems make them defined, with their indeterminacy recorded. Layer 0 uses them with all
   degrees one and Kraines' sign.
-- What DGAInfinity must provide (gap:integral-gauge-massey-independence): for a unital DG algebra or
-  DG category over any commutative ring, the set of values of a degree-one matric Massey product
-  depends only on the cohomology classes of its adjacent inputs, proved by the finite unipotent
-  gauge transformation `A ↦ G⁻¹AG + G⁻¹dG` with `G = 1 + U` and no rational coefficients.
+- §8.5: for a unital DG algebra or DG category over any commutative ring, the set of values of a
+  degree-one matric Massey product depends only on the cohomology classes of its adjacent inputs,
+  proved by the finite unipotent gauge transformation `A ↦ G⁻¹AG + G⁻¹dG` with `G = 1 + U` and no
+  rational coefficients.
 
 ### From TauCetiRoadmap.ProfiniteProPGroups
 
