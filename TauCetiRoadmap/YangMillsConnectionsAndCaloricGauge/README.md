@@ -1353,7 +1353,7 @@ splitting into simple ideals is replaced by this one, which needs no `π₃` com
 - Rescaling the inner product by `c` multiplies `E_GS` by `c` and `γ₀^{−2}` by `c`.
 - Commutative `G`: the set is empty and `E_GS = +∞`.
 
-*Needs:* gap `compact-su2-subalgebra` (LieGroups); 1.6, 7.5, 7.6.
+*Needs:* LieGroups §6.10; 1.6, 7.5, 7.6.
 
 ### Examples
 
@@ -1362,7 +1362,7 @@ gap; `E_GS(SU(2)) = 8π²`.
 
 ### Dependencies
 
-Layers 1, 3–6; Yamabe Y2; PDE §1.4 and §2.3; the gap `compact-su2-subalgebra`.
+Layers 1, 3–6; Yamabe Y2; PDE §1.4 and §2.3; LieGroups §6.10.
 
 ## Layer 8: homogeneous spaces and linear covariant flows on `ℝ⁴`
 
@@ -2316,8 +2316,8 @@ It leaves to named roadmaps:
   skew-Hermitian) matrices; `exp(𝔤) ⊆ G` is the defining property of `𝔤`. Here the matrix trace
   metric is an explicit compatible choice; the splitting is consumed on the identity component and
   is not reconstructed. The compact real root planes and normalised root `𝔰𝔲(2)` subalgebras are
-  LieGroups Layer 6’s constructions. The additional norm comparison saying that a longest-root
-  subalgebra attains `γ₀` is requested there under Exact supplier contracts.
+  LieGroups Layer 6’s constructions. The norm comparison saying that a longest-root subalgebra
+  attains `γ₀` is LieGroups §6.10, applied to the identity component (Exact supplier contracts).
 - **Yamabe** owns the sharp Euclidean Sobolev inequality with the constant `Y(Sⁿ)` (Y2 item 1),
   which the energy gap of §7.5 consumes in dimension four.
 - **FourManifolds** states Uhlenbeck's small-curvature Coulomb gauge on the unit Euclidean
@@ -2567,13 +2567,15 @@ sum to `1` at every `ξ ≠ 0`.
   that these ideals and the centre are mutually orthogonal for the prescribed metric.
 - Layer 6, “Compact real roots and the Weyl comparison” and “Rank-one representatives”: the
   real root planes, coroots, normalised compact rank-one Lie subalgebras and integrated
-  `SU(2) → G` maps. §7.7 consumes them; the remaining metric extremality is the following gap.
-
-What LieGroups must provide (gap:compact-su2-subalgebra): For every noncommutative compact real Lie algebra with a prescribed ad-invariant positive inner product, the bracket constant γ₀ equals the largest root length, and its restriction to the normalised compact su(2) subalgebra of a longest root has the same value.
-Consumed by §7.7. It belongs in LieGroups Layer 6, under “Rank-one representatives”, as their
-metric extremality. Root lengths are measured in the inner product dual to the prescribed one on
-the Lie algebra of a maximal torus. The root-space operator bound and the rank-one bracket calculation are the argument of
-OhTataru-TopClass line 2381–2401, applied in each simple ideal with its prescribed metric.
+  `SU(2) → G` maps. §7.7 consumes them.
+- §6.10, “The bracket constant and the longest roots”: for the Lie algebra of a compact connected
+  group, here the identity component of `G`, with a prescribed ad-invariant positive inner product,
+  if the Lie algebra is noncommutative, the bracket constant γ₀ equals the largest root length,
+  and its restriction to the normalised compact su(2) subalgebra of a longest root has the same
+  value. Root lengths are measured in the inner product dual to the prescribed one on the Lie
+  algebra of a maximal torus. The root-space operator bound and the rank-one bracket calculation
+  are the argument of OhTataru-TopClass line 2381–2401, applied in each simple ideal with its
+  prescribed metric. Consumed by §7.7.
 
 ### From TauCetiRoadmap.Yamabe
 
