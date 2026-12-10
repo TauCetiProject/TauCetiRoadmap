@@ -160,8 +160,7 @@ prove. The pinned description of the closed points of an orbit and the pinned ex
 orbits are stated over an algebraically closed field, while the orbit scheme, its immersion and
 the projection onto it, the local closedness of the orbit and the closedness and dimension bound
 of its boundary, and the flatness of that projection for geometrically reduced `G` hold over
-every field; 3A.2 owns the local closedness of orbits over a field that is not algebraically
-closed.
+every field; 3A.2 is the item this local closedness realises.
 The finite root combinatorics, chambers, the Weyl Coxeter presentation, simple transitivity
 of the Weyl group on bases and on open chambers, the Cartan–Killing classification and the
 numbered integral root data are pinned Tau Ceti declarations, listed in the supplier
@@ -1061,9 +1060,12 @@ worked examples consume them.
   `J = TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal e h ρ M hM hnil b wt` the
   largest Hopf ideal killed by every root-subgroup coordinate map and by the weight-torus
   coordinate map. In `ToralClosure/Points.lean`,
-  `TauCeti.UniversalEnvelopingAlgebra.kostantToralSchemePointMulEquiv` identifies the convolution
-  points `WithConv (O(G) →ₐ[ℤ] A)` of that quotient with the scheme points over `Spec A`, for
-  `A : Type`, `TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup` is the subgroup of
+  `TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme_eq_hopfSpec` presents the group
+  scheme as the relative spectrum of that quotient, through which
+  `TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation`
+  (`Algebra/AlgebraicGroup/CommHopfAlgCat/SchemePoints.lean`) identifies the convolution points
+  `WithConv (O(G) →ₐ[ℤ] A)` of that quotient with the scheme points over `Spec A`, for `A : Type`,
+  `TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup` is the subgroup of
   `GLₙ(A)` formed by those points, and
   `TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints` and
   `TauCeti.UniversalEnvelopingAlgebra.kostantToralWeightTorusPoints` are the root-subgroup
@@ -1871,9 +1873,9 @@ connected, and `X` need not be separated, irreducible or reduced. Empty `X` has 
 orbit-existence assertion. Over a nonclosed field apply the geometric statements after the
 specified algebraic closure; do not turn a geometric orbit or closed point into a `k`-rational
 one without a descent argument. No reductivity hypothesis belongs in the orbit-existence theorem.
-The targets of this layer are local closedness of orbits over an arbitrary field (§3A.2),
-the projective, complex and representation-theoretic statements of §§3A.5–3A.7, and the
-homogeneous spaces `G/H` of affine groups as orbits in projective spaces (§3A.8).
+The targets of this layer are the reduced locally closed subscheme on an orbit over an arbitrary
+field (§3A.2), the projective, complex and representation-theoretic statements of §§3A.5–3A.7,
+and the homogeneous spaces `G/H` of affine groups as orbits in projective spaces (§3A.8).
 
 **3A.1 Actual action and orbit maps.** The action is native `GrpObj` and `ModObj` in the
 cartesian monoidal category of schemes over `Spec k`, with native unit and associativity laws;
@@ -1907,10 +1909,10 @@ transitively on its closed points. Its scheme model is the orbit scheme
 `TauCeti.SchemeAction.orbitScheme`, the locally closed scheme image of `μ_x`, with the immersion
 `TauCeti.SchemeAction.orbitι` onto `O_x` and the surjective factorization
 `TauCeti.SchemeAction.toOrbit`; it is reduced when `G` is reduced, even if `X` is not, and
-`TauCeti.SchemeAction.orbitBaseChangeIso` compares it under extension of algebraically closed
-fields. No representability theorem for `G/H` is a premise.
+`TauCeti.SchemeAction.orbitBaseChangeIso` compares it under every extension of fields. No
+representability theorem for `G/H` is a premise.
 
-The target here is the same statement over every field `k`: for `G` and `X` locally of finite
+The same statement holds over every field `k`: for `G` and `X` locally of finite
 type over `k` with quasi-compact underlying spaces, an algebraic action, and `x ∈ X(k)`, the
 orbit `O_x` is locally closed in `X`. Smoothness and affineness of `G`, separatedness of `X`
 and algebraic closedness of `k` are not assumed (Milne, Proposition 1.65(b), pp. 26–27,
@@ -1920,11 +1922,11 @@ and the image of a base-changed morphism is the preimage of the original image, 
 `x` in `X_k̄` is the preimage of `O_x`; the projection `|X_k̄| → |X|` is an open surjection,
 because every scheme over a field is universally open over it, and a subset whose preimage
 under an open surjection is locally closed is itself locally closed (Milne, proof of
-Proposition 1.65(b), p. 27). Construct the reduced locally closed subscheme on `O_x` and its
+Proposition 1.65(b), p. 27).
+*In Tau Ceti:* `TauCeti.SchemeAction.isLocallyClosed_orbit`, `TauCeti.SchemeAction.isOpen_orbitClosure_preimage_orbit`.
+Construct the reduced locally closed subscheme on `O_x` and its
 immersion into `X` over `k`, with the restricted action and its comparison with the orbit
-scheme after base change to `k̄`. The local closedness is the headline `StructureAcceptance.orbit_locallyClosed` of
-`Suggested.lean`, stated on `TauCeti.SchemeAction.orbit` with `G` and `X` locally of finite
-type and quasi-compact over `Spec k`. *Needs:* the pinned
+scheme after base change to `k̄`. *Needs:* the pinned
 `TauCeti.SchemeAction.isLocallyClosed_orbit` and `TauCeti.SchemeAction.orbit`; Mathlib's base
 change of schemes along a field extension and universal openness of schemes over a field.
 
@@ -4767,7 +4769,8 @@ supplies its exponent vector. The coordinate Hopf algebra is exactly
 (TauCeti.UniversalEnvelopingAlgebra.kostantToralDefiningIdeal e h ρ M hM hnil b wt)` and its
 scheme is `TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme`. Points are the
 convolution groups `WithConv (O(G) →ₐ[ℤ] A)`, with
-`TauCeti.UniversalEnvelopingAlgebra.kostantToralSchemePointMulEquiv` and
+`TauCeti.CommHopfAlgCat.mapMulEquivOfPresentation` at the presentation
+`TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme_eq_hopfSpec` and
 `TauCeti.UniversalEnvelopingAlgebra.kostantToralPointsSubgroup` as the scheme and matrix
 comparisons. Root and torus maps are
 `TauCeti.UniversalEnvelopingAlgebra.kostantToralRootSubgroupPoints` and
