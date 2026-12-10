@@ -34,22 +34,23 @@ The headline theorems are these.
   variance `(C r² − 2 B r + A) / D`.
 
 The roadmap builds on Mathlib's integrals, conditional expectations, supermartingale convergence,
-strong law of large numbers and positive definite matrices, and on Tau Ceti's Dirichlet
-distributions, whose law with all parameters `1` is the uniform law on the simplex over which the
-universal portfolio averages.
+strong law of large numbers and positive definite matrices, on Tau Ceti's probability simplex,
+whose points are the portfolios, and on Tau Ceti's Dirichlet distributions, whose law with all
+parameters `1` is the uniform law on the simplex over which the universal portfolio averages.
 
 Layer 1 below treats one period: log-optimality, the Kuhn–Tucker conditions, existence, the
-horse race and Kelly's criterion. Layer 2, which uses Layer 1, proves the asymptotic optimality
-of log-optimal investment. Layer 3 proves Cover's bound for arbitrary market sequences, and
-Layer 4 describes the mean–variance frontier; Layers 3 and 4 use no other layer.
+horse race, Kelly's criterion and log-optimality as the largest growth rate. Layer 2, which uses
+Layer 1, proves the asymptotic optimality of log-optimal investment. Layer 3 proves Cover's bound
+for arbitrary market sequences, and Layer 4 describes the mean–variance frontier; Layer 3 uses
+only the definition of portfolios from Layer 1, and Layer 4 uses no other layer.
 
 ## Conventions
 
 - **Assets and portfolios.** There are `m` assets, indexed by `Fin m`. The portfolios form the
   set `portfolios m` of vectors `b : Fin m → ℝ` with `b j ≥ 0` and `∑ j, b j = 1`, defined as
-  `simplex (Fin m)`, where `simplex ι` is the image of Mathlib's `Convexity.StdSimplex ℝ ι` under
-  its weights; Mathlib's `Convexity.StdSimplex.range_toFun_comp_weights` identifies it with that
-  coordinate description.
+  Tau Ceti's probability simplex `TauCeti.simplex (Fin m)`, the image of Mathlib's
+  `Convexity.StdSimplex ℝ (Fin m)` under its weights; `TauCeti.mem_simplex_iff` identifies it with
+  that coordinate description.
   It is empty for `m = 0` and the single point `1` for `m = 1`. In Layers 1 to 3 no short sale is
   allowed; in Layer 4 the weights sum to `1` and may be negative.
 - **Returns.** The price relative `X j` of asset `j` is the factor by which one unit invested in
@@ -67,8 +68,11 @@ Layer 4 describes the mean–variance frontier; Layers 3 and 4 use no other laye
   positive return the integrand lies in `(−∞, 0]`, so the expectation is either a real number or
   `−∞`, with no integrability assumption on `X`. This is Algoet and Cover's normalization of the
   market by a reference portfolio (§3, equations (20)–(23), p. 882) with the uniform portfolio as
-  reference, up to the constant `log m`. When `log ∑_j X_j` is integrable the ordinary growth
-  rate `growthRate P X b = E log ⟨b, X⟩` differs from it by the constant `E log ∑_j X_j`.
+  reference, up to the constant `log m`. When `b` is admissible (1.1) and `log ∑_j X_j` is
+  integrable, `log ⟨b, X⟩` is the sum of two integrable functions, and the ordinary growth rate
+  `growthRate P X b = E log ⟨b, X⟩` differs from the relative one by the constant
+  `E log ∑_j X_j`; 1.6 states log-optimality in that form. Admissibility is needed: when neither
+  logarithm is integrable, both growth rates are the junk value `0`.
 - **Scores.** The expected score `E[X_j / ⟨b, X⟩]` is computed as a lower integral in `ℝ≥0∞`,
   where `x / 0 = ∞` for `x > 0` and `0 / 0 = 0`. A score therefore detects a portfolio that is
   ruined with positive probability while some asset it does not hold pays.
@@ -86,11 +90,9 @@ Layer 4 describes the mean–variance frontier; Layers 3 and 4 use no other laye
 
 ### 1.1 Growth rates and log-optimality
 
-Define `simplex ι = Set.range (fun p : Convexity.StdSimplex ℝ ι ↦ ⇑p.weights)`, the weight
-vectors of Mathlib's standard simplex (copied verbatim from RegretMinimizationAndEquilibria,
-Layer 1, 1.1), and the abbreviation `portfolios m = simplex (Fin m)`. For a probability measure
-`P` and price relatives
-`X : Ω → Fin m → ℝ`, define:
+Define the abbreviation `portfolios m = TauCeti.simplex (Fin m)`, Tau Ceti's probability
+simplex, whose points are the weight vectors of Mathlib's standard simplex. For a probability
+measure `P` and price relatives `X : Ω → Fin m → ℝ`, define:
 
 - `relGrowthRate P X b`, the integral of `log(b ⬝ᵥ X / ∑_j X_j)`, and `growthRate P X b`, the
   integral of `log(b ⬝ᵥ X)`;
@@ -105,6 +107,8 @@ with positive probability, or its relative log return, which is at most `0`, has
 portfolios, and the definition is Algoet and Cover's log-optimality (Definition (15), p. 881)
 for markets whose total `∑_j X_j` is almost surely positive: there the expectation in (15) is
 the difference of the two relative growth rates.
+
+*Needs:* Tau Ceti `TauCeti.simplex`, `TauCeti.mem_simplex_iff`; Mathlib `Convexity.StdSimplex`.
 
 **Checks.**
 - Cash and one stock: `X = (1, 2)` with probability `0.4` and `X = (1, 0.6)` with probability
@@ -142,6 +146,8 @@ admissible for `0 ≤ λ < 1` (its return is at least `(1 − λ)` times that of
 p. 881, by a truncation). Finally `∑_j b_j score_j = E[⟨b, X⟩ / ⟨b, X⟩] = 1` with every score at
 most `1` forces `score_j = 1` where `b_j > 0`.
 
+*Needs:* §1.1; Mathlib `Real.log_le_sub_one_of_pos`, `lintegral_iSup`.
+
 **Checks.**
 - In the market of 1.1 the scores of `(3/5, 2/5)` are both `1`, while at `(1, 0)` the stock's
   score is `0.4 · 2 + 0.6 · 0.6 = 1.16 > 1`.
@@ -150,8 +156,6 @@ most `1` forces `score_j = 1` where `b_j > 0`.
   `0` and would pass the test.
 - The conditions are an inequality, not an equality: with `X = (1, 1/2)` almost surely the
   log-optimal portfolio is `(1, 0)`, whose scores are `1` and `1/2`.
-
-*Needs:* 1.1; Mathlib `Real.log_le_sub_one_of_pos`, `lintegral_iSup`. (Algoet–Cover, Theorem 1.)
 
 ### 1.3 Existence and uniqueness of the log-optimal return
 
@@ -162,9 +166,10 @@ Under the hypotheses of 1.2:
 - `ae_eq_of_isLogOptimal`: any two log-optimal portfolios have almost surely equal returns
   (Algoet–Cover, p. 882; Breiman, Proposition 1, p. 67, for finitely many outcomes).
 
-Route. On the compact set `portfolios m` the relative growth rate, with value `−∞` at the
-portfolios that are not admissible, is upper semicontinuous by Fatou's lemma, its integrand being
-at most `0`, and it is finite at the uniform portfolio, whose relative return is at least `1/m`;
+Route. On the compact set `portfolios m` (`TauCeti.isCompact_simplex`) the relative growth rate,
+with value `−∞` at the portfolios that are not admissible, is upper semicontinuous by Fatou's
+lemma, its integrand being at most `0`, and it is finite at the uniform portfolio
+(`TauCeti.const_inv_card_mem_simplex`), whose relative return is at least `1/m`;
 a maximizer exists, and its value is finite, so it is admissible. For uniqueness, if `b` and `b'`
 are log-optimal, they have the same relative growth rate, and `(b + b')/2` is admissible: its
 relative log return lies between `0` and the mean of those of `b` and `b'`. With `u`, `v` the two
@@ -173,14 +178,16 @@ of relative log returns), nonnegative, and positive where `u ≠ v`; if the retu
 set of positive probability, its integral would be positive, and `(b + b')/2` would be strictly
 better.
 
+*Needs:* §1.1; Tau Ceti `TauCeti.isCompact_simplex`, `TauCeti.const_inv_card_mem_simplex`;
+Mathlib `UpperSemicontinuousOn.exists_isMaxOn`, `lintegral_liminf_le`, `strictConcaveOn_log_Ioi`,
+`integral_pos_iff_support_of_nonneg_ae`.
+
 **Checks.**
 - The portfolio need not be unique: if two assets have equal price relatives in every outcome,
-  every split between them is log-optimal, and the returns agree.
+  the return of a portfolio depends only on the total weight on the two, so moving weight between
+  them keeps a log-optimal portfolio log-optimal, with the same return.
 - `X = (1, 1/2)` almost surely: the unique log-optimal portfolio is `(1, 0)`, on the boundary of
   the simplex.
-
-*Needs:* 1.1; Mathlib `UpperSemicontinuousOn.exists_isMaxOn`, `lintegral_liminf_le`,
-`strictConcaveOn_log_Ioi`, `integral_pos_iff_support_of_nonneg_ae`.
 
 ### 1.4 The horse race
 
@@ -195,6 +202,8 @@ then `b_j ≥ P{j}` for every `j`, and both vectors sum to `1`; conversely the v
 probabilities has every score `0` or `1`. Apply 1.2; the total `∑_j X_j` is the positive odds
 of the winner.
 
+*Needs:* §1.2.
+
 **Checks.**
 - Kelly's coin as a race: two horses, heads and tails, each paying `2`, with `P{heads} = p`.
   The log-optimal bet `(p, 1 − p)` means betting the fraction `2p − 1` of wealth on heads when
@@ -203,8 +212,6 @@ of the winner.
 - With odds `(10, 1)` and probabilities `(0.1, 0.9)` the bet is still `(0.1, 0.9)`.
 - A horse with `P{j} = 0` and `b_j > 0` gives a portfolio that is not log-optimal: its other
   coordinates are too small, and some horse that can win has score above `1`.
-
-*Needs:* 1.2.
 
 ### 1.5 Kelly's criterion
 
@@ -225,6 +232,8 @@ Route. On `[0, 1)` the function is strictly concave when `p < 1`, with derivativ
 `p o / (1 + o f) − (1 − p)/(1 − f)`, which vanishes at `p − (1 − p)/o` and is at most `0` at
 `f = 0` when that number is not positive.
 
+*Needs:* Mathlib `strictConcaveOn_log_Ioi`.
+
 **Checks.**
 - `p = 0.6`, `o = 1`: `f* = 0.2` and `kellyGrowth = 0.6 log 1.2 + 0.4 log 0.8 ≈ 0.0201355`,
   equal to `log 2 − H(0.6)` as in 1.4.
@@ -233,7 +242,36 @@ Route. On `[0, 1)` the function is strictly concave when `p < 1`, with derivativ
 - The junk value at `f = 1` for `p = 0.9`, `o = 1` is `0.9 log 2 ≈ 0.624`, above the true maximum
   `kellyGrowth 0.9 1 0.8 ≈ 0.368`.
 
-*Needs:* Mathlib `strictConcaveOn_log_Ioi`.
+### 1.6 Log-optimality as the largest growth rate
+
+Under the hypotheses of 1.2, suppose also that `log ∑_j X_j` is integrable. Prove
+`isLogOptimal_iff_growthRate_le`: `IsLogOptimal P X b` holds if and only if `b` is a portfolio
+whose return is almost surely positive and whose log return `log ⟨b, X⟩` is integrable, and
+`growthRate P X b' ≤ growthRate P X b` for every portfolio `b'` with the same two properties. This
+is log-optimality defined by `E log ⟨b, X⟩`, with both restrictions on the competitors made
+explicit. (Proved here.)
+
+Route. For a portfolio whose return is almost surely positive,
+`log(⟨b, X⟩ / ∑_j X_j) = log ⟨b, X⟩ − log ∑_j X_j` almost surely, both arguments being positive
+almost surely. As `log ∑_j X_j` is integrable, the relative log return is integrable exactly when
+the log return is, so the admissible portfolios are exactly those of the class above, and on that
+class `relGrowthRate P X b = growthRate P X b − E log ∑_j X_j`. The two orders agree there.
+
+*Needs:* §1.1; Mathlib `Real.log_div`, `MeasureTheory.Integrable.congr`,
+`MeasureTheory.integral_sub`.
+
+**Checks.**
+- Positivity is needed in the class, because `Real.log 0 = 0`: in Kelly's coin of 1.5 with
+  `p = 0.9` and `o = 1`, the market `X = (1, 2)` with probability `0.9` and `(1, 0)` otherwise,
+  the portfolio `(0, 1)` is ruined with probability `0.1`, yet its log return is a simple
+  function, integrable, with growth rate `0.9 log 2 ≈ 0.624`, above the
+  `0.9 log 1.8 + 0.1 log 0.2 ≈ 0.368` of the log-optimal `(1/5, 4/5)`.
+- The integrability of `log ∑_j X_j` is needed: with `X = (Y, Y)`, `Y > 0`, `(log Y)⁻` integrable
+  and `E (log Y)⁺ = ∞`, every portfolio has relative return `1/2` and is log-optimal, while no
+  portfolio has an integrable log return.
+- The hypotheses of 1.2 are needed: `X = (−1, 1)` almost surely has total `0`, so every relative
+  growth rate is `0`, and `(1/4, 3/4)`, of return `1/2`, is log-optimal, while its growth rate
+  `log(1/2)` is below the `0` of `(0, 1)`.
 
 ### Examples
 
@@ -241,10 +279,12 @@ The cash-and-stock market of 1.1, the fair race and the race with odds `(10, 1)`
 
 ### Dependencies
 
-Mathlib `Convexity.StdSimplex`, `Real.log_le_sub_one_of_pos`, `lintegral_iSup`,
-`lintegral_liminf_le`, `UpperSemicontinuousOn.exists_isMaxOn`, `strictConcaveOn_log_Ioi`,
-`integral_pos_iff_support_of_nonneg_ae`, `Real.binEntropy` (in a Check); `simplex` copied
-verbatim from RegretMinimizationAndEquilibria, Layer 1, 1.1. No other layer.
+Tau Ceti `TauCeti.simplex`, `TauCeti.mem_simplex_iff`, `TauCeti.isCompact_simplex`,
+`TauCeti.const_inv_card_mem_simplex`; Mathlib `Convexity.StdSimplex`,
+`Real.log_le_sub_one_of_pos`, `lintegral_iSup`, `lintegral_liminf_le`,
+`UpperSemicontinuousOn.exists_isMaxOn`, `strictConcaveOn_log_Ioi`,
+`integral_pos_iff_support_of_nonneg_ae`, `Real.log_div`, `MeasureTheory.Integrable.congr`,
+`MeasureTheory.integral_sub`, `Real.binEntropy` (in a Check). No other layer.
 
 ## Layer 2: asymptotic optimality of log-optimal investment
 
@@ -267,7 +307,8 @@ with conditional expectation given `ℱ t` at most `1`. Prove `logOptimal_asympt
 `ℱ t`; that proof uses conditional log-optimality only through the conditional Kuhn–Tucker
 conditions, to which Algoet and Cover note it is equivalent (p. 888), and the hypotheses here are
 those conditions. Breiman, Theorem 2, p. 72, for independent repetitions of a game with finitely
-many outcomes.)
+many outcomes.) The hypotheses are the conditional form of the Kuhn–Tucker conditions of 1.2;
+the statement uses the portfolios of 1.1 and no result of 1.2.
 
 Route. Write `R n` for the ratio and `Q n = (b n ⬝ᵥ X n) / (bstar n ⬝ᵥ X n)`, so that
 `R (n + 1) = R n · Q n` everywhere. Since `Q n = ∑_j b n j · X n j / (bstar n ⬝ᵥ X n)` with weights
@@ -284,6 +325,11 @@ applies for each
 rational `ε`; the positivity hypothesis makes `S*_n > 0` for all `n` almost surely, so that the
 bound on the ratio is the bound on the wealths.
 
+*Needs:* §1.1; Mathlib `Supermartingale`, `supermartingale_nat`,
+`condExp_mul_of_stronglyMeasurable_left`, `lintegral_iSup`,
+`Submartingale.exists_ae_tendsto_of_bdd`, `mul_meas_ge_le_integral_of_nonneg`,
+`measure_limsup_atTop_eq_zero`.
+
 **Checks.**
 - Positivity of the log-optimal return cannot be dropped: with `X t = (0, 1)` for every `t` and
   `bstar t = (1, 0)`, every real quotient `X t j / 0` is the junk value `0`, so the conditional
@@ -292,11 +338,6 @@ bound on the ratio is the bound on the wealths.
   the ratio is a martingale, and `E[S_n / S*_n] = 1` for every nonanticipating `b`: for `n = 1`
   and `b 0 = (1, 0)` it is `0.4 · 1/1.4 + 0.6 · 1/0.84 = 1`.
 - For `n = 0` both wealths are `1`.
-
-*Needs:* 1.2 (for the reading of the hypothesis); Mathlib `Supermartingale`,
-`supermartingale_nat`, `condExp_mul_of_stronglyMeasurable_left`, `lintegral_iSup`,
-`Submartingale.exists_ae_tendsto_of_bdd`, `mul_meas_ge_le_integral_of_nonneg`,
-`measure_limsup_atTop_eq_zero`. (Algoet–Cover, Theorem 5.)
 
 ### 2.2 Breiman's theorem for independent, identically distributed returns
 
@@ -319,6 +360,9 @@ filtration. The relative log return of `bstar` is integrable by admissibility, s
 `log ⟨bstar, X 0⟩ = log(⟨bstar, X 0⟩ / ∑_j X 0 j) + log ∑_j X 0 j` is integrable under the extra
 hypothesis, and the strong law of large numbers gives the rate.
 
+*Needs:* §§1.1–1.2, §2.1; Mathlib `iIndepFun`, `IdentDistrib`, `condExp_indep_eq`,
+`strong_law_ae`.
+
 **Checks.**
 - In the market of 1.1, `(1/n) log S*_n → 0.4 log 1.4 + 0.6 log 0.84 ≈ 0.02998`, while the
   stock alone has growth rate `0.4 log 2 + 0.6 log 0.6 ≈ −0.0292`, so its wealth tends to `0`
@@ -327,9 +371,6 @@ hypothesis, and the strong law of large numbers gives the rate.
   with `(log Y)⁻` integrable and `E (log Y)⁺ = ∞`, every portfolio has the same wealth, the
   first item holds trivially, and `(1/n) log S*_n → +∞` almost surely.
 
-*Needs:* 1.1, 1.2, 2.1; Mathlib `iIndepFun`, `IdentDistrib`, `condExp_indep_eq`,
-`strong_law_ae`.
-
 ### Examples
 
 The cash-and-stock market of 1.1 repeated independently; the degenerate market of the first
@@ -337,7 +378,7 @@ Check of 2.1.
 
 ### Dependencies
 
-Layer 1 (1.1, 1.2); Mathlib `Supermartingale`, `supermartingale_nat`, `lintegral_iSup`,
+§§1.1–1.2; Mathlib `Supermartingale`, `supermartingale_nat`, `lintegral_iSup`,
 `condExp_mul_of_stronglyMeasurable_left`, `Submartingale.exists_ae_tendsto_of_bdd`,
 `mul_meas_ge_le_integral_of_nonneg`, `measure_limsup_atTop_eq_zero`, `iIndepFun`,
 `IdentDistrib`, `condExp_indep_eq`, `strong_law_ae`.
@@ -359,12 +400,22 @@ Define:
 
 Prove `prod_universalPortfolio_eq`: for `m ≥ 1`, the product over `i < n` of
 `universalPortfolio x i ⬝ᵥ x i` equals `universalWealth x n` (Cover, Lemma 1, p. 6; Blum–Kalai,
-equation (1), p. 5).
+equation (1), p. 5). Prove `universalPortfolio_mem_portfolios`: for a market sequence with
+nonnegative entries, if `universalWealth x n > 0`, then `universalPortfolio x n` lies in
+`portfolios m`. (Proved here.)
 
 Route. The `i`-th factor is the ratio `universalWealth x (i + 1) / universalWealth x i`, and the
 product telescopes from `universalWealth x 0 = 1`. If `universalWealth x i = 0` for some `i`, the
 wealths `crpWealth x i b` vanish for almost every `b`, so every later universal wealth is `0`; the
-universal portfolio is then the junk vector `0` and the product is `0` too.
+universal portfolio is then the junk vector `0` and the product is `0` too. For the second
+target, the uniform law is concentrated on the simplex, where `b j ≥ 0` and
+`crpWealth x n b ≥ 0`, so every coordinate is nonnegative; each `b j · crpWealth x n b` is
+continuous and bounded on the simplex, hence integrable, and summing over `j` under the integral
+with `∑_j b j = 1` almost surely gives coordinates summing to `1`.
+
+*Needs:* §1.1; Tau Ceti `dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`,
+`ae_mem_stdSimplex_dirichletMeasure`, `ae_sum_eq_one_dirichletMeasure`,
+`integral_prod_pow_dirichletMeasure` (in a Check); Mathlib `MeasureTheory.integral_finsetSum`.
 
 **Checks.**
 - The first universal portfolio is the uniform portfolio `(1/m, …, 1/m)`, the mean of the uniform
@@ -374,9 +425,10 @@ universal portfolio is then the junk vector `0` and the product is `0` too.
 - For a market whose `i`-th vector is the basis vector `e_(j_i)`, the universal wealth is the
   Dirichlet moment `(m − 1)! ∏_j k_j! / (n + m − 1)!`, `k_j` the number of periods in which asset
   `j` pays.
-
-*Needs:* Tau Ceti `dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`,
-`ae_mem_stdSimplex_dirichletMeasure`, `integral_prod_pow_dirichletMeasure` (in a Check).
+- Nonnegativity is needed for the second target: for `m = 2` and `x 0 = (3/2, −1)`,
+  `universalWealth x 1 = 1/4` and `universalPortfolio x 1 = (4/3, −1/3)`.
+- Positivity of the wealth is needed: if `x 0 = 0` and `m ≥ 1`, then `universalWealth x 1 = 0`
+  and `universalPortfolio x 1` is the junk vector `0`.
 
 ### 3.2 Cover's bound
 
@@ -388,14 +440,19 @@ deficit `(1/n) log(crpWealth x n b / universalWealth x n)` is at most `(m − 1)
 which tends to `0`: this is Cover's universality (Cover, equation (7), p. 3, there for bounded
 market sequences and the best constant rebalanced portfolio; here for every nonnegative sequence).
 
-Route (Blum and Kalai). If `b' = (1 − α) b + α z` with `z` a portfolio, every factor of
-`crpWealth x n b'` is at least `(1 − α)` times the matching factor at `b`, by nonnegativity of
-the entries. Under the uniform law, the portfolios of this form, `α` fixed, have probability
-`α^(m − 1)`, the volume of a copy of the simplex scaled by `α`. Hence
+Route (Blum and Kalai). For `n = 0` both sides are `1`: `crpWealth x 0 b` and the integrand of
+`universalWealth x 0` are empty products, the uniform law is a probability measure because `m ≥ 1`
+(`portfolios 0` is empty), and `(m − 1 choose m − 1) = 1`. Let `n ≥ 1`. If `b' = (1 − α) b + α z`
+with `z` a portfolio, every factor of `crpWealth x n b'` is at least `(1 − α)` times the matching
+factor at `b`, by nonnegativity of the entries. Under the uniform law, the portfolios of this form,
+`α` fixed, have probability `α^(m − 1)`, the volume of a copy of the simplex scaled by `α`. Hence
 `universalWealth x n ≥ E[(1 − α_b)^n] crpWealth x n b`, with `1 − α_b` the minimum of `b'_j / b_j`
-over the `j` with `b_j > 0` (the least `α` for which `b'` has this form), and
-`E[(1 − α_b)^n] = ∫_0^1 (1 − x^(1/n))^(m − 1) dx = 1 / (n + m − 1 choose m − 1)` by repeated
-integration by parts.
+over the `j` with `b_j > 0` (the least `α` for which `b'` has this form), and `E[(1 − α_b)^n] =
+∫_0^1 (1 − x^(1/n))^(m − 1) dx = 1 / (n + m − 1 choose m − 1)` by repeated integration by parts.
+
+*Needs:* §1.1, §3.1; Tau Ceti `dirichletMeasure`,
+`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`, `ae_mem_stdSimplex_dirichletMeasure`;
+Mathlib `Measure.addHaar_smul`, `Nat.choose`.
 
 **Checks.**
 - The bound is attained: if every market vector is `e_1` and `b = e_1`, the constant wealth is
@@ -415,10 +472,6 @@ integration by parts.
   beats the alternatives at a per-period exponential rate above these values; for many assets
   and short horizons it guarantees nothing.
 
-*Needs:* 3.1; Tau Ceti `dirichletMeasure`, `dirichletMeasure_eq_map_withDensity_dirichletChartPDF`,
-`ae_mem_stdSimplex_dirichletMeasure`; Mathlib `Measure.addHaar_smul`, `Nat.choose`.
-(Blum–Kalai, Theorem 1.)
-
 ### Examples
 
 The market of basis vectors (sharpness), the halving-and-doubling market, the market with a
@@ -426,10 +479,10 @@ negative entry.
 
 ### Dependencies
 
-Tau Ceti `dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`,
-`ae_mem_stdSimplex_dirichletMeasure`, `dirichletMeasure_eq_map_withDensity_dirichletChartPDF`,
-`integral_prod_pow_dirichletMeasure` (in a Check); Mathlib `Measure.addHaar_smul`. No other
-layer.
+§1.1; Tau Ceti `dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`,
+`ae_mem_stdSimplex_dirichletMeasure`, `ae_sum_eq_one_dirichletMeasure`,
+`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`, `integral_prod_pow_dirichletMeasure` (in a
+Check); Mathlib `Measure.addHaar_smul`, `MeasureTheory.integral_finsetSum`.
 
 ## Layer 4: the mean–variance frontier
 
@@ -451,6 +504,8 @@ Route. If `S *ᵥ w = a • 1 + c • μ` and `v` is feasible, `d = v − w` sat
 subspace of such `d`, whose orthogonal complement is spanned by `1` and `μ`. No constraint
 qualification is needed: the constraints are linear, and `1` and `μ` may be dependent.
 
+*Needs:* Mathlib `Matrix.PosSemidef`, `Matrix.dotProduct_mulVec`, `Submodule.mem_span_pair`.
+
 **Checks.**
 - Two uncorrelated assets with variances `1`, `4` and means `0`, `1`: the portfolio `(0.8, 0.2)`
   has mean `0.2`, variance `0.64 + 0.16 = 0.8`, and `S *ᵥ w = (0.8, 0.8) = 0.8 • 1`.
@@ -461,9 +516,6 @@ qualification is needed: the constraints are linear, and `1` and `μ` may be dep
   and the frontier portfolios are the global minimum-variance portfolios, characterized by
   `S *ᵥ w ∈ span{1}`.
 
-*Needs:* 4.1's definitions; Mathlib `Matrix.PosSemidef`, `Matrix.dotProduct_mulVec`,
-`Submodule.mem_span_pair`.
-
 ### 4.2 Existence
 
 Prove `exists_isFrontier`: if `S` is positive semidefinite and some portfolio is feasible for
@@ -471,16 +523,16 @@ Prove `exists_isFrontier`: if `S` is positive semidefinite and some portfolio is
 
 Route. Writing `S = Rᵀ R`, the variance is `‖R w‖²`, and the image under `R` of the feasible
 affine subspace is an affine subspace of a finite-dimensional space, hence closed; the point of it
-nearest to `0` is attained. Feasibility can fail: with no asset, or when every asset has mean
+nearest to `0` is attained, by minimizing on a closed ball that meets it. Feasibility can fail:
+with no asset, or when every asset has mean
 `c ≠ r`.
+
+*Needs:* §4.1; Mathlib `Matrix.PosSemidef`, `IsCompact.exists_isMinOn`.
 
 **Checks.**
 - A singular matrix: two assets with identical returns (`S` the all-ones matrix scaled by `σ²`)
   and equal means `c`: every portfolio is feasible for `r = c` and every one is a frontier
   portfolio, of variance `σ²`.
-
-*Needs:* 4.1; Mathlib `Matrix.PosSemidef`, `IsCompact.exists_isMinOn` (on a closed ball meeting
-the subspace).
 
 ### 4.3 The two-fund theorem
 
@@ -495,13 +547,13 @@ exists for `r₁`, so `T` is positive semidefinite on the directions `d` with `�
 `μ ⬝ᵥ d = 0`, and the argument of 4.1 gives `T *ᵥ wₖ ∈ span{1, μ}` for `k = 1, 2`; both facts
 pass to the combination, and the sufficiency half of 4.1 applies on those directions.
 
+*Needs:* §4.1.
+
 **Checks.**
 - With `S = diag(1, 1, −1)`, which is not positive semidefinite, and `μ = (0, 0, 1)`, frontier
   portfolios exist for every `r` and their affine combinations are again frontier portfolios.
 - In the example of 4.1, the frontier portfolios for means `0` and `1` are `(1, 0)` and `(0, 1)`,
   and `α = 0.8` gives the frontier portfolio `(0.8, 0.2)` of mean `0.2`.
-
-*Needs:* 4.1.
 
 ### 4.4 The nondegenerate frontier
 
@@ -521,15 +573,15 @@ Route. By 4.1, `w = S⁻¹ *ᵥ (a • 1 + c • μ)`, and the two constraints r
 inner product `⟨u, v⟩ = u ⬝ᵥ S⁻¹ *ᵥ v`, `D > 0` exactly when `1` and `μ` are linearly
 independent. The variance is `w ⬝ᵥ (a • 1 + c • μ) = a + c r`.
 
+*Needs:* §4.1; Mathlib `Matrix.PosDef`, `Matrix.PosDef.isUnit`.
+
 **Checks.**
 - In the example of 4.1: `A = 1/4`, `B = 1/4`, `C = 5/4`, `D = 1/4`, the variance is
   `5r² − 2r + 1`, equal to `1`, `0.8`, `4` at `r = 0`, `0.2`, `1`, least at `r = B/C = 0.2`.
 - Same means: `μ = c • 1` gives `D = c² C² − c² C² = 0`, and the formula would divide by `0`; the
   hypothesis of independence excludes it, and 4.1 describes that case.
-- One asset: `1` and `μ` are dependent, so the statement assumes nothing; the only portfolio is
-  `1`, feasible only for `r = μ 0`.
-
-*Needs:* 4.1; Mathlib `Matrix.PosDef`, `Matrix.PosDef.isUnit`.
+- One asset: `1` and `μ` are dependent, so the hypothesis fails and 4.4 says nothing; the only
+  portfolio is `1`, feasible only for `r = μ 0`.
 
 ### Examples
 
@@ -552,8 +604,10 @@ mean–variance frontier with the two-fund theorem.
 Already in the libraries and therefore not targets: the standard simplex (Mathlib
 `Convexity.StdSimplex`), monotone convergence and Fatou's lemma, conditional
 expectations and supermartingale convergence, the Borel–Cantelli lemma, the strong law of large
-numbers, binary entropy, positive definite matrices and their inverses (Mathlib); the Dirichlet
-law and its mixed moments (Tau Ceti `TauCeti/Probability/Distributions/Dirichlet/`).
+numbers, binary entropy, positive definite matrices and their inverses (Mathlib); the
+probability simplex with its compactness (Tau Ceti `TauCeti.simplex`, in
+`TauCeti/Analysis/Convex/StdSimplex/ProbabilitySimplex.lean`); the Dirichlet law and its mixed
+moments (Tau Ceti `TauCeti/Probability/Distributions/Dirichlet/`).
 
 Boundaries with other roadmaps:
 
@@ -568,10 +622,10 @@ Boundaries with other roadmaps:
 - OnlineConvexOptimization leaves exp-concave losses and the online Newton step out of its scope
   and states no wealth-ratio bound; Cover's bound above is a statement about wealth ratios of
   constant rebalanced portfolios, not about regret for losses in its sense.
-- RegretMinimizationAndEquilibria 1.1 owns `simplex`, the weight vectors of Mathlib's standard
-  simplex; it is copied verbatim, and the portfolios on `m` assets are `simplex (Fin m)`. Its
-  Hedge (1.2), on the simplex with linear payoffs, is a different algorithm with an additive
-  regret; nothing else of it is used.
+- RegretMinimizationAndEquilibria 1.1 specifies the probability simplex, which Tau Ceti provides
+  as `TauCeti.simplex`; the portfolios on `m` assets are `TauCeti.simplex (Fin m)`, taken from the
+  library. Its Hedge (1.2), on the simplex with linear payoffs, is a different algorithm with an
+  additive regret; nothing of that roadmap is used.
 - EntropyAndSourceCoding leaves universal coding out of its scope; the universal portfolio above is
   not a code.
 - ConvexAnalysisAndDuality 5.2 states the Karush–Kuhn–Tucker theorem for convex programs under
@@ -582,29 +636,35 @@ Boundaries with other roadmaps:
   that theorem's real-valued functions. This roadmap does not depend on that one.
 - FinancialMathematics is the continuous-time model of one stock and a bond; nothing of
   it is used here.
+- DiscreteTimeFinance owns arbitrage pricing, martingale measures, superhedging and option
+  pricing for `d` assets on a finite space in discrete time, and leaves portfolio optimization out
+  of its scope; nothing of it is used here, and nothing here prices a claim.
 
 Outside the scope: arbitrage pricing, martingale measures, superhedging and option pricing in
-discrete time; risk measures, value at risk and expected shortfall; ruin probabilities; utility
-functions, expected-utility representations and comparisons of risk aversion (the logarithm
-appears here only as the growth rate); stochastic dominance; continuous-time portfolio choice;
-the asymptotic equipartition property for stationary ergodic markets (Algoet–Cover, Theorem 6);
-Breiman's expected-time optimality; universal portfolios with transaction costs (Blum–Kalai,
-Theorem 2) or side information and the Dirichlet(½, …, ½) variant; the capital asset pricing
-model, the tangency portfolio and beta; portfolio constraints beyond the budget; and every
-algorithm for computing these portfolios.
+discrete time (DiscreteTimeFinance); risk measures, value at risk and expected shortfall; ruin
+probabilities; utility functions, expected-utility representations and comparisons of risk aversion
+(the logarithm appears here only as the growth rate); stochastic dominance; continuous-time
+portfolio choice; the asymptotic equipartition property for stationary ergodic markets
+(Algoet–Cover, Theorem 6); Breiman's expected-time optimality; universal portfolios with transaction
+costs (Blum–Kalai, Theorem 2) or side information and the Dirichlet(½, …, ½) variant; the capital
+asset pricing model, the tangency portfolio and beta; portfolio constraints beyond the budget; and
+every algorithm for computing these portfolios.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `Mathlib/Geometry/Convex/ConvexSpace/Defs.lean`: `Convexity.StdSimplex` (nonnegative finitely
-  supported weights summing to `1`) and `Convexity.StdSimplex.range_toFun_comp_weights` (for a
-  finite type, the image of the weights is the set of nonnegative vectors with sum `1`).
+  supported weights summing to `1`).
 - `Mathlib/MeasureTheory/Integral/Bochner/Basic.lean`: `integral_pos_iff_support_of_nonneg_ae`
   (an integrable, almost everywhere nonnegative function has positive integral exactly when its
-  support has positive measure).
+  support has positive measure), `MeasureTheory.integral_sub` (the integral of a difference of
+  integrable functions) and `MeasureTheory.integral_finsetSum` (the integral of a finite sum of
+  integrable functions). `Mathlib/MeasureTheory/Function/L1Space/Integrable.lean`:
+  `MeasureTheory.Integrable.congr` (integrability passes to an almost everywhere equal function).
 - `Mathlib/Analysis/Convex/SpecificFunctions/Basic.lean`: `strictConcaveOn_log_Ioi`.
-  `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`: `Real.log_le_sub_one_of_pos`.
+  `Mathlib/Analysis/SpecialFunctions/Log/Basic.lean`: `Real.log_le_sub_one_of_pos` and
+  `Real.log_div` (`log (x / y) = log x − log y` for `x ≠ 0`, `y ≠ 0`).
   `Mathlib/Analysis/SpecialFunctions/BinaryEntropy.lean`: `Real.binEntropy` (in a Check).
 - `Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean`: `lintegral_iSup` (monotone convergence for
   measurable functions) and `lintegral_liminf_le` (Fatou).
@@ -640,12 +700,20 @@ algorithm for computing these portfolios.
 
 ### From Tau Ceti
 
+- `TauCeti/Analysis/Convex/StdSimplex/ProbabilitySimplex.lean`: `TauCeti.simplex` (the weight
+  vectors of `Convexity.StdSimplex ℝ ι` in `ι → ℝ`; `portfolios m` is `TauCeti.simplex (Fin m)`),
+  `TauCeti.mem_simplex_iff` (for a finite type, the nonnegative vectors with sum `1`),
+  `TauCeti.isCompact_simplex` (compact for a finite type) and
+  `TauCeti.const_inv_card_mem_simplex` (the uniform vector lies in it, for a nonempty finite
+  type).
 - `TauCeti/Probability/Distributions/Dirichlet/Basic.lean`:
   `TauCeti.Probability.dirichletMeasure` (the normalized product of Gamma laws on
   `EuclideanSpace ℝ ι`, the zero measure for an empty index type or a nonpositive parameter),
   `TauCeti.Probability.isProbabilityMeasure_dirichletMeasure` (a probability measure for a
   nonempty index type and positive parameters),
-  `TauCeti.Probability.ae_mem_stdSimplex_dirichletMeasure` (concentrated on the standard simplex).
+  `TauCeti.Probability.ae_mem_stdSimplex_dirichletMeasure` (concentrated on the standard simplex),
+  `TauCeti.Probability.ae_sum_eq_one_dirichletMeasure` (the coordinates sum to `1` almost
+  surely).
 - `TauCeti/Probability/Distributions/Dirichlet/Density.lean`:
   `TauCeti.Probability.dirichletMeasure_eq_map_withDensity_dirichletChartPDF` (the law as the
   image of its density in the chart that drops one coordinate; for parameters all `1` the density
@@ -654,33 +722,32 @@ algorithm for computing these portfolios.
   `TauCeti.Probability.integral_prod_pow_dirichletMeasure` (the mixed moments
   `E ∏ x_i^(k_i)` as ratios of Gamma values), used in a Check of 3.1.
 
-### From TauCetiRoadmap.RegretMinimizationAndEquilibria
-
-- 1.1: `simplex ι = Set.range (fun p : Convexity.StdSimplex ℝ ι ↦ ⇑p.weights)`, copied verbatim
-  into `Suggested.lean` (same name in this roadmap's namespace, same docstring and body); here
-  `portfolios m` is the abbreviation `simplex (Fin m)`. Nothing else of that roadmap is used.
-
 ## References
 
-- Paul H. Algoet and Thomas M. Cover, *Asymptotic optimality and asymptotic equipartition
-  properties of log-optimum investment*, Annals of Probability 16 (1988), no. 2, 876–898; read
-  from the scan of the journal pages on Cover's page at Stanford. Definition (15), Theorem 1 and
-  equation (19), p. 881; p. 882 and §3, equations (20)–(23); Theorem 2, p. 883; Theorem 5,
-  p. 888, proof pp. 888–889; §6, equation (41), p. 889; §8, p. 895.
+- Paul H. Algoet and Thomas M. Cover, *Asymptotic optimality and asymptotic equipartition properties
+  of log-optimum investment*, Annals of Probability 16 (1988), no. 2, 876–898,
+  [doi:10.1214/aop/1176991793](https://doi.org/10.1214/aop/1176991793); read from the scan of the
+  journal pages on Cover's page at Stanford. Definition (15), Theorem 1 and equation (19), p. 881;
+  p. 882 and §3, equations (20)–(23); Theorem 2, p. 883; Theorem 5, p. 888, proof pp. 888–889; §6,
+  equation (41), p. 889; §8, p. 895.
 - Leo Breiman, *Optimal gambling systems for favorable games*, Proceedings of the Fourth Berkeley
   Symposium on Mathematical Statistics and Probability, vol. 1 (1961), 65–78; read from the
-  University of California's digital collection of the proceedings. The coin, p. 66;
-  Propositions 1–3, pp. 67–68; Theorem 2, p. 72.
+  University of California's digital collection of the proceedings. The coin, p. 66; Propositions
+  1–3, pp. 67–68; Theorem 2, p. 72.
 - Thomas M. Cover, *Universal portfolios*, Mathematical Finance 1 (1991), 1–29; read in the
-  typescript dated 23 October 1996 on Cover's page at Stanford, whose numbering is cited:
-  equations (3) and (7), p. 3; Lemma 1, p. 6.
+  typescript dated 23 October 1996 on Cover's page at Stanford
+  ([PDF](https://isl.stanford.edu/~cover/papers/universal_portfolios.pdf)), whose numbering is
+  cited: equations (3) and (7), p. 3; Lemma 1, p. 6.
 - Avrim Blum and Adam Kalai, *Universal portfolios with and without transaction costs*, Machine
-  Learning 35 (1999), 193–205; read in the preprint on Blum's page at Carnegie Mellon (pages
-  1–13), whose numbering is cited: the two-asset example, p. 1; Definition 1, equation (1) and
-  Theorem 1, p. 5, with the proof on pp. 5–6; Theorem 2, p. 8.
-- Martin Haugh, *Mean-variance optimization and the CAPM*, lecture notes for IEOR E4706,
-  Columbia University (2016), from the author's page: §1.1, problem (2) and Exercise 2, p. 2.
-- Attributions made in prose: J. L. Kelly (1956), whose horse-race interpretation of
-  investment Algoet and Cover recall in §8; the Kuhn–Tucker conditions for log-optimality, which
-  Algoet and Cover attribute to Bell and Cover (1980); Markowitz's mean–variance analysis (1952),
-  as cited by Haugh and by Algoet and Cover.
+  Learning 35 (1999), 193–205; read in the preprint (pages 1–13) on Blum's page at TTIC
+  ([PDF](https://home.ttic.edu/~avrim/Papers/portfolio.pdf)), whose numbering is cited: the
+  two-asset example, p. 1; Definition 1, equation (1) and Theorem 1, p. 5, with the proof on pp.
+  5–6; Theorem 2, p. 8.
+- Martin Haugh, *Mean-variance optimization and the CAPM*, lecture notes for IEOR E4706, Columbia
+  University (2016), from the author's page
+  ([PDF](https://www.columbia.edu/~mh2078/FoundationsFE/MeanVariance-CAPM.pdf)): §1.1, problem (2)
+  and Exercise 2, p. 2.
+- Attributions made in prose: J. L. Kelly (1956), whose horse-race interpretation of investment
+  Algoet and Cover recall in §8; the Kuhn–Tucker conditions for log-optimality, which Algoet and
+  Cover attribute to Bell and Cover (1980); Markowitz's mean–variance analysis (1952), as cited by
+  Haugh and by Algoet and Cover.

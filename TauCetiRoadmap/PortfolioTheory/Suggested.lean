@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Analysis.Convex.StdSimplex.ProbabilitySimplex
 import TauCeti.Probability.Distributions.Dirichlet.Basic
 
 /-!
@@ -12,9 +13,9 @@ are not restated.
 
 A market with `m` assets is described by price relatives `X : Ω → Fin m → ℝ` (one period) or
 `X : ℕ → Ω → Fin m → ℝ` (period `t`), with nonnegative coordinates; a portfolio is a point of
-`portfolios m = simplex (Fin m)`, the image of Mathlib's `Convexity.StdSimplex ℝ (Fin m)` in
-`Fin m → ℝ`, with `simplex` copied verbatim from RegretMinimizationAndEquilibria, Layer 1, 1.1,
-and its return is the dot product `b ⬝ᵥ X ω`. Since `Real.log`
+`portfolios m = TauCeti.simplex (Fin m)`, Tau Ceti's probability simplex, the image of
+Mathlib's `Convexity.StdSimplex ℝ (Fin m)` in `Fin m → ℝ`, and its return is the dot product
+`b ⬝ᵥ X ω`. Since `Real.log`
 is `0` at `0`, every statement that takes the logarithm of a return either assumes the return
 positive almost surely or excludes the portfolios whose return vanishes with positive
 probability. The expected score of an asset is a lower integral in `ℝ≥0∞`, where a positive
@@ -31,17 +32,11 @@ namespace TauCetiRoadmap.PortfolioTheory
 
 /-! ## Layer 1: log-optimal portfolios for one period -/
 
--- 1.1 (copied verbatim from RegretMinimizationAndEquilibria, Layer 1, 1.1)
-/-- The probability simplex on a finite type, as a set of weight vectors: the weights of
-Mathlib's `Convexity.StdSimplex`. -/
-def simplex (ι : Type*) : Set (ι → ℝ) :=
-  Set.range fun p : Convexity.StdSimplex ℝ ι ↦ ⇑p.weights
-
-/-- 1.1 The portfolios on `m` assets: `simplex (Fin m)`, the image in `Fin m → ℝ` of Mathlib's
-standard simplex `Convexity.StdSimplex ℝ (Fin m)`, that is the nonnegative vectors whose
-coordinates sum to `1`. -/
+/-- 1.1 The portfolios on `m` assets: Tau Ceti's probability simplex `TauCeti.simplex (Fin m)`,
+the image in `Fin m → ℝ` of Mathlib's standard simplex `Convexity.StdSimplex ℝ (Fin m)`, that is
+the nonnegative vectors whose coordinates sum to `1` (`TauCeti.mem_simplex_iff`). -/
 abbrev portfolios (m : ℕ) : Set (Fin m → ℝ) :=
-  simplex (Fin m)
+  TauCeti.simplex (Fin m)
 
 section OnePeriod
 
@@ -122,9 +117,24 @@ theorem kelly_isGreatest {p o : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (ho : 0 < o) 
           f = max 0 (p - (1 - p) / o) := by
   sorry
 
+/-- 1.6 Log-optimality in the textbook form: under the hypotheses of 1.2, when `log ∑ j, X j` is
+integrable, a portfolio is log-optimal if and only if it maximizes the growth rate
+`E log ⟨b, X⟩` among the portfolios with almost surely positive return and integrable log
+return. -/
+theorem isLogOptimal_iff_growthRate_le (P : Measure Ω) [IsProbabilityMeasure P]
+    (X : Ω → Fin m → ℝ) (hXm : Measurable X) (hX : ∀ ω j, 0 ≤ X ω j)
+    (hsum : ∀ᵐ ω ∂P, 0 < ∑ j, X ω j)
+    (hlog : Integrable (fun ω ↦ Real.log (∑ j, X ω j)) P) (b : Fin m → ℝ) :
+    IsLogOptimal P X b ↔
+      (b ∈ portfolios m ∧ (∀ᵐ ω ∂P, 0 < b ⬝ᵥ X ω) ∧
+          Integrable (fun ω ↦ Real.log (b ⬝ᵥ X ω)) P) ∧
+        ∀ b' ∈ portfolios m, (∀ᵐ ω ∂P, 0 < b' ⬝ᵥ X ω) →
+          Integrable (fun ω ↦ Real.log (b' ⬝ᵥ X ω)) P → growthRate P X b' ≤ growthRate P X b := by
+  sorry
+
 end OnePeriod
 
-/-! ## Layer 2: repeated investment and asymptotic optimality -/
+/-! ## Layer 2: asymptotic optimality of log-optimal investment -/
 
 section Repeated
 
@@ -203,6 +213,12 @@ def universalPortfolio (x : ℕ → Fin m → ℝ) (n : ℕ) (j : Fin m) : ℝ :
 /-- 3.1 The wealth of the universal portfolio is the average constant rebalanced wealth. -/
 theorem prod_universalPortfolio_eq [NeZero m] (x : ℕ → Fin m → ℝ) (hx : ∀ i j, 0 ≤ x i j)
     (n : ℕ) : ∏ i ∈ range n, universalPortfolio x i ⬝ᵥ x i = universalWealth x n := by
+  sorry
+
+/-- 3.1 On a market sequence with nonnegative price relatives, the universal portfolio is a
+portfolio whenever the universal wealth is positive. -/
+theorem universalPortfolio_mem_portfolios (x : ℕ → Fin m → ℝ) (hx : ∀ i j, 0 ≤ x i j) (n : ℕ)
+    (hpos : 0 < universalWealth x n) : universalPortfolio x n ∈ portfolios m := by
   sorry
 
 /-- 3.2 Cover's bound in the form of Blum and Kalai: on every market sequence with nonnegative
