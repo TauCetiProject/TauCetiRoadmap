@@ -25,6 +25,15 @@ connected fibres. Field statements use Tau Ceti's `AbelianVariety`, its additive
 and its Tate module of the actual geometric point group. Degrees are finite-flat ranks, including
 inseparable degree.
 
+The local `AbelianScheme` has the five fields of Tau Ceti's
+`TauCeti.AlgebraicGeometry.AbelianScheme`. The Tau Ceti results on that type which README A1.2 and
+A1.9 use belong to Tau Ceti's namespace and are not declared here: the base change of a
+homomorphism is its pullback (`toOverHom_baseChangeFunctor_map`), base change preserves
+commutativity and acts on endomorphisms by pullback (`isCommMonObj_baseChange`,
+`endBaseChange_apply_asHom_hom_hom_hom`), and the residue-fibre and injectivity criteria for base
+change of A1.9(3) (`eq_of_baseChange_eq_on_connectedComponents`,
+`injective_baseChange_map_of_field`, `baseChangeFunctor_map_injective_of_isIso_app`).
+
 The seesaw and cube statements use Tau Ceti's line-bundle classes; the cube hypothesis retains
 an actual zero rigidification. The quotient statement uses a finite locally free group scheme
 and identifies its scheme-theoretic kernel by a pullback square.
