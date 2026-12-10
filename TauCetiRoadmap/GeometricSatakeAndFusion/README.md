@@ -918,7 +918,7 @@ Use rank-one `A¹/G_m` convolution strata and induction on affine reduced words,
 
 ### 0.40 Connected fibres of the Iwahori-to-parahoric admissible projection
 
-Assume `E/ℚ_p` finite. Let `𝓘→𝓚` be a morphism of connected parahoric `O_E`-models of a connected reductive group that extends the identity of the generic fibre, with `𝓘` an Iwahori model, and let μ be a dominant cocharacter class. Pushing torsors along `𝓘→𝓚` gives the projection `Fl_𝓘→Fl_𝓚` of Witt affine flags. It is `L⁺𝓘`-equivariant and sends the Iwahori stratum labelled `w` into the parahoric stratum labelled by the parahoric double coset of `w`, so it restricts to a map `A_{𝓘,μ}→A_{𝓚,μ}` of the reduced admissible loci. Every nonempty fibre of this restricted map over a geometric point is connected.
+Let `𝓘→𝓚` be a morphism of connected parahoric `O_E`-models of a connected reductive group that extends the identity of the generic fibre, with `𝓘` an Iwahori model, and let μ be a dominant cocharacter class. Pushing torsors along `𝓘→𝓚` gives the projection `Fl_𝓘→Fl_𝓚` of affine flags (Witt in mixed characteristic, perfected power-series geometry in equal characteristic). It is `L⁺𝓘`-equivariant and sends the Iwahori stratum labelled `w` into the parahoric stratum labelled by the parahoric double coset of `w`, so it restricts to a map `A_{𝓘,μ}→A_{𝓚,μ}` of the reduced admissible loci. Every nonempty fibre of this restricted map over a geometric point is connected.
 
 The connectedness assertion rests on the cited lemma and is not derived in this section. No surjectivity of `A_{𝓘,μ}→A_{𝓚,μ}` is asserted.
 
@@ -946,7 +946,7 @@ The splitting rests on the cited results and is not derived in this section. The
 - For `SL₂` and a simple affine reflection `s`, `X_s` is a projective line and `X_1⊂X_s` is its base point. A compatible splitting preserves `I_1`; the square `I_1²` defines a double point, and no splitting preserves it, since a compatibly split closed subscheme is reduced.
 - For `SL₂`, the two simple affine reflections `s₀,s₁` and `w=s₀s₁`, the only element below both `s₀` and `s₁` is `1`, so `X_{s₀}∩X_{s₁}⊂X_w` is the reduced base point `Spec k`, not a thickened point.
 
-([GORGL](#source-gorgl), Corollary 3.4.4, p. 19; [GORSP](#source-gorsp), Theorem 3.3, p. 9.)
+([GORGL](#source-gorgl), Corollary 3.4.4, p. 19, for `SL_n`, whose normality hypothesis holds by [PR](#source-pr), Theorem 8.4, p. 37; [GORSP](#source-gorsp), Theorem 3.3, p. 9, for `Sp_2n`.)
 
 *Needs:* [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); ReductiveGroupsPartII RG2.4.1; ReductiveGroupsPartII RG2.4.2; SchubertGeometry §5.2.
 
