@@ -437,7 +437,7 @@ to the exactness of the `G_p`-equivariant sequence `0 → ℚ_p → B_cris^{φ=1
 §7.4; the first statement of (c) for `a ≠ 0` is not part of that sequence.
 
 *Needs:* 1.2, 1.3, 1.4; PadicPeriodRings §§3.1–3.3, 5.1–5.3, 7.4;
-NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne realization)
+NoncommutativeAndEquivariantIwasawa §F.6 (crystalline companion period sequence)
 
 [ShortProof], `Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean` (`New.Period.exists_tPeriod`, `New.Period.tPeriod`,
 `New.Period.BdRPlus.associated_xi_tPeriod`, `New.Period.BdR`, `New.Period.thetaBdR_algebraMap_padicAlgCl`,
@@ -1068,7 +1068,7 @@ arXiv:1908.08424v1), Theorem 4.3.6 for `μ = 1`, where `B_1 = B_max`, and the pa
 the bijection of (c) for crystalline `V`: here admissibility for `B_max` in the sense of 3.1 compared with Fontaine's
 crystalline representations, defined with `B_cris` (PadicPeriodRings §7.3), with the invariants compared for every
 `V`, groups over `G_p` and automatic continuity. (h): this roadmap's own formulation: `D_pcris(T)` compared with
-`D_pst(V)` (NoncommutativeAndEquivariantIwasawa §F.6).
+`D_pst(V)` (NoncommutativeAndEquivariantIwasawa §F.6.4).
 
 *Method of the formal proof:* for (a), 2.5 (a) applied to each coordinate of `w` against `b` shows that `b` divides it,
 `p` being a unit of `B_max`; the quotient is then fixed. For (b), a family of fixed elements that is maximal among the
@@ -1110,7 +1110,7 @@ homomorphism `ρ'` is continuous.
 
 For (h): choose a finite Galois `L/K` with `V` crystalline over `G_L`. Then `D_st,L(V) = D_cris,L(V)`, the second
 being the kernel of `N` on the first and of the same dimension (PadicPeriodRings §§6.2, 7.3), and
-`D_pst(V) = K_0^nr ⊗_{L_0} D_st,L(V)` (NoncommutativeAndEquivariantIwasawa §F.6); so `N = 0` on `D_pst(V)`, which
+`D_pst(V) = K_0^nr ⊗_{L_0} D_st,L(V)` (NoncommutativeAndEquivariantIwasawa §F.6.4); so `N = 0` on `D_pst(V)`, which
 lies in `B_cris ⊗_{ℚ_p} V`, the kernel of `N` on `B_st` being `B_cris` (PadicPeriodRings §5.5), and is the union of
 the `D_cris,L'(V)`; (e) gives the first part of (h), and (c), (d) for `G_L` give the isomorphism.
 
@@ -1164,7 +1164,7 @@ finite extension of `K_Γ`, and those satisfying `MaxAdmissible` are the ones wi
 PadicPeriodRings §7.3.
 
 In (h), `V` is moreover potentially crystalline (3.1, (e)), `D_pst(V)` is the union of the `D_st,L(V)` over the finite
-extensions `L` of `K` in `ℚ̄_p`, Fontaine's potentially semistable periods (NoncommutativeAndEquivariantIwasawa §F.6),
+extensions `L` of `K` in `ℚ̄_p`, Fontaine's potentially semistable periods (NoncommutativeAndEquivariantIwasawa §F.6.4),
 and `K_0^nr ⊆ B_cris⁺` is the union of the fields `W(𝔽_{p^f})[1/p]` of 2.1.
 
 (h) `D_pst(V)` lies in `B_cris ⊗_{ℚ_p} V`, and `ι ⊗ 1` maps it onto `D_pcris(T)`, compatibly with `φ ⊗ 1` and with the
@@ -1177,7 +1177,7 @@ identity `Frac(B_cris)^{G_K} = K_0` of PadicPeriodRings §§7.1–7.2 carried to
 `D_cris(V)` is a `B_max`-basis of `B_max ⊗ V` ((c), (d)): the comparison isomorphism of PadicPeriodRings §7.3 after
 extension of scalars to `B_max`.
 
-*Needs:* 1.3, 1.4, 1.5, 2.1, 2.5, 3.1, 3.2, 3.3; NoncommutativeAndEquivariantIwasawa §F.6;
+*Needs:* 1.3, 1.4, 1.5, 2.1, 2.5, 3.1, 3.2, 3.3; NoncommutativeAndEquivariantIwasawa §F.6.4;
 PadicPeriodRings §§1.1, 5.1–5.3, 5.5, 6.1–6.2, 7.1–7.3; Mathlib `groupCohomology.H1InfRes_exact`
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.fontaine_regularity`,
@@ -1223,7 +1223,7 @@ common finite extension (3.5 (e)).
 (2009), on the Weil–Deligne representation of a potentially semistable representation (Fontaine's recipe): here as
 `B_max`-linear operators `β_{s,m}`, with polynomials killing them in place of the representation, and crystalline descent
 from inertia. (g) and (h): this roadmap's own formulation: the operators `β_{s,m}` compared with the Weil–Deligne
-representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6).
+representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6.4).
 
 *Method of the formal proof:* in a basis of fixed elements (3.5 (b)) the coordinates of an element of `D_pcris(T)` are
 fixed near `1`, so by 2.5 (a) they are Witt vectors over a finite field up to a power of `p`, and `φ^m j(s)` fixes them
@@ -1263,14 +1263,14 @@ equivariant for `g` near `1` and for `g = s`. If `ψ(Q)` kills `(s, m)` on every
 is crystalline.
 
 PadicHodgeTheory §5.3 treats the corresponding objects for `B_cris`: it takes `D_pst` and its Weil–Deligne realization
-from NoncommutativeAndEquivariantIwasawa §F.6, writes the operators as `s̄∘φ^m` by Fontaine's recipe, and states that a
+from NoncommutativeAndEquivariantIwasawa §F.6.4, writes the operators as `s̄∘φ^m` by Fontaine's recipe, and states that a
 potentially semistable representation is semistable over `K` exactly when inertia acts trivially on `D_pst`, and
 crystalline when moreover `N = 0`. With `B_cris` in place of `B_max` these give (a)–(f) for the operators `s̄∘φ^m`;
 the route proves (a)–(f) directly and uses nothing more.
 
 In (g) and (h), `V` is a potentially crystalline continuous representation of `G_K` (3.1, 3.5 (e)), with a commuting
 action of `R`, and `T`, `D_pst(V)` and `K_0^nr` are as in 3.5 (h). Let `D_pst(V)` carry Fontaine's operators
-`r_D(w) = w̄∘φ^{−α(w)}` for `w` in the Weil group `W_K`, as in NoncommutativeAndEquivariantIwasawa §F.6, where
+`r_D(w) = w̄∘φ^{−α(w)}` for `w` in the Weil group `W_K`, as in NoncommutativeAndEquivariantIwasawa §F.6.4, where
 `α(w) = f_K·deg_K(w)` is the exponent of absolute arithmetic Frobenius and `w̄` and `φ` are the restrictions of
 `w ⊗ ρ(w)` and `φ ⊗ 1`. Here `r_D(w)` is taken on all of `D_pst(V)`, while that section, and PadicHodgeTheory §5.3
 after it, take the coefficients of `V` in a field `E'` large enough for `L_0` to embed in it, `L` being a finite Galois
@@ -1305,7 +1305,7 @@ determines neither the conjugacy class of `r_D(s)` nor `r_D`. For `V` linear ove
 `B_max`-linear extension of `r_D(s) ⊗ 1`, and `P ∈ ℚ̄_p[X]` kills `(s, m)` on `W` exactly when `P(r_D(s) ⊗ 1) = 0`.
 
 *Needs:* 1.2, 2.5, 3.1, 3.2, 3.5, 3.6;
-NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne realization)
+NoncommutativeAndEquivariantIwasawa §F.6.4 (potentially semistable periods and Weil realization)
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.linearFrob_eq_tensorAction_of_exists`,
 `New.Period.IsPotentiallyCrystalline.linearFrob_eq`); `Lib/PadicHodge/Crystalline/Regularity.lean`
@@ -2493,7 +2493,7 @@ Sen operators); ArithmeticGaloisRepresentations §1.5 (Descent from `ℚ̄_ℓ`)
 ### 7.4 The linear Frobenius and the Weil–Deligne representation
 
 *Origin:* this roadmap's own formulation: the operators `β_{s,m}` of 3.1 and 3.7 compared with the Weil–Deligne
-representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6).
+representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6.4).
 
 *Proof route:* (a) is 3.5 (h), and (b) and (c) are 3.7 (g) and (h). (d) If `w ∈ W_K` has `α(w) ≤ 0`, then
 `(w, −α(w))` is a Weil pair, and otherwise `(w^{−1}, α(w))` is, with `r_D(w) = r_D(w^{−1})^{−1}`; by (b), and as
@@ -2531,8 +2531,7 @@ class of `r_D(s)` nor the representation `r_D`.
 `r_D(s) ⊗ 1`, and a polynomial `P ∈ ℚ̄_p[X]` kills `(s, m)` on `W` exactly when `P(r_D(s) ⊗ 1) = 0` on
 `D_pst(V) ⊗_E ℚ̄_p`.
 
-*Needs:* 3.1, 3.5, 3.7, 7.2; NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne
-realization)
+*Needs:* 3.1, 3.5, 3.7, 7.2; NoncommutativeAndEquivariantIwasawa §F.6.4 (potentially semistable periods and Weil realization)
 
 ### 7.5 The finite condition and the Bloch–Kato condition
 
@@ -2657,7 +2656,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Semilinear descent, Hodge–Tate representations and their fixed spaces, and the de Rham comparison
   `gr D_dR ≅ D_HT`: PadicHodgeTheory §§0.1, 3.3 (used in 3.4, 5.7); the lift of `ℚ̄_p` to `B_dR⁺`:
   PadicPeriodRings §3.1 (used in 7.1). PadicHodgeTheory §0.3 supplies the full logarithm; `D_pst` and
-  Fontaine's recipe for the Weil–Deligne representation come from NoncommutativeAndEquivariantIwasawa §F.6
+  Fontaine's recipe for the Weil–Deligne representation come from NoncommutativeAndEquivariantIwasawa §F.6.4
   (used in 3.5, 3.7).
 - Labelled Hodge–Tate weights: FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 (used in 3.4), and the label of
   an embedding: §R07.P7.2 (used in 7.3); descent of
