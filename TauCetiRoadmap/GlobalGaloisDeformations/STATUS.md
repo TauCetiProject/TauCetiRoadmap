@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"GlobalGaloisDeformations","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer R04.3","remaining":"global T-framed rings, representability, the local-to-global map, Selmer tangent space, presentation and dimension bound","state":"untouched"},{"id":"Layer R04.4","remaining":"restriction maps, ring-level twisting, representing algebras for formal groups, free quotients, determinant map and torsor (4.1-4.3, 4.6-4.9, 4.11)","state":"partial"},{"id":"Layer R04.5","remaining":"Taylor-Wiles data, residual-image hypotheses, dyadic sets, inertia modules, odd-p primes and generator counts (5.1-5.5, 5.7-5.8)","state":"partial"},{"id":"Layer R04.6","state":"untouched"},{"id":"Layer G8","state":"untouched"},{"id":"Layer G7","state":"untouched"}],"readme_sha":"d9b8d68b6d030fc22cc1e5f87c0b1a592495aaa8d65fd064fc423368625eaf8c","roadmap":"GlobalGaloisDeformations","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"GlobalGaloisDeformations","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2","ts":"2026-12-08T23:35:00Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer R04.3","remaining":"representability, the local-to-global map, Selmer tangent space, presentation and dimension bound (3.4-3.8); 3.3 not yet specialised to G_{F,S}","state":"partial"},{"id":"Layer R04.4","remaining":"restriction maps, ring-level twisting, representing algebras for formal groups, free quotients, determinant map and torsor (4.1-4.3, 4.6-4.9, 4.11)","state":"partial"},{"id":"Layer R04.5","remaining":"Taylor-Wiles data, residual-image hypotheses, dyadic sets, inertia modules, odd-p primes, generator counts (5.1-5.5, 5.7-5.8, 5.13-5.14)","state":"partial"},{"id":"Layer R04.6","state":"untouched"},{"id":"Layer G8","state":"untouched"},{"id":"Layer G7","state":"untouched"}],"readme_sha":"0c71ebeb44ba442ff501e409f6898293ca7dae3a43a77c82e5bd905f10498cdc","roadmap":"GlobalGaloisDeformations","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
 # Status: GlobalGaloisDeformations
 
-This file documents the status of the GlobalGaloisDeformations roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the GlobalGaloisDeformations roadmap up until `d5573ad` (2026-12-08T23:35:00Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Two of the four headline results are proved: freeness of dyadic twisting and shared Chebotarev selection for Taylor–Wiles primes. Twisting and formal diagonalizable groups are partly done, at the level of functors and points. No global deformation ring has been built yet, so the global presentations, finite-level patching data, variable-determinant rings and the ACC presentation have not begun.
+**At a glance.** Two of the four headline results are proved: freeness of dyadic twisting and shared Chebotarev selection for Taylor–Wiles primes. Layers R04.3, R04.4 and R04.5 are partial. The global data of §3.3 now exist as functors, and twisting and formal diagonalizable groups exist at the level of functors and points. No global deformation ring has been built yet, so representability, the presentations, finite-level patching data, variable-determinant rings and the ACC presentation have not begun.
 
 ### Named results
 
@@ -21,31 +21,18 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ### Notable definitions and infrastructure
 
-- **Twisting as a natural isomorphism** of the framed lifting functor ([`TauCeti.Deformation.liftFunctorTwistIso`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/Twist.html#TauCeti.Deformation.liftFunctorTwistIso)) and of the deformation functor ([`TauCeti.Deformation.strictClassFunctorTwistIso`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/Twist.html#TauCeti.Deformation.strictClassFunctorTwistIso)). Once the rings representing these functors are available, these isomorphisms give the ring identifications of §4.4.
-- **Formal points of a diagonalizable group** ([`TauCeti.DiagonalizableGroup.formalPoints`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/DiagonalizableGroup/Formal.html#TauCeti.DiagonalizableGroup.formalPoints)): the points of `D(G)` that reduce to the identity. They are identified with the characters of `G` into `1 + I`, and prime-to-`n` torsion contributes none. This is the point-level form of `D̂(a)(A) = Hom(a, 1 + 𝔪_A)`.
-- **Residue-degree-one Frobenius primes** ([`NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Chebotarev/Density/ResidueDegree.html#NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one)): every Frobenius class contains infinitely many such primes. Selection uses this to keep its primes split over `ℚ`.
+- **Global deformation types** ([`TauCeti.Deformation.DeformationType`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/DeformationType.html#TauCeti.Deformation.DeformationType)): a determinant together with a local problem along each map from a local group. Its lifts are those with that determinant whose restrictions satisfy every local problem ([`TauCeti.Deformation.DeformationType.problem`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/DeformationType.html#TauCeti.Deformation.DeformationType.problem)). Framed deformations of a given type, and the map forgetting their frames, are what §3.4 must represent.
+- **The framed local lift** `α_v⁻¹ ρ|_{G_v} α_v` of a `T`-framed deformation ([`TauCeti.Deformation.FramedStrictClass.localLift`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/LocalLift.html#TauCeti.Deformation.FramedStrictClass.localLift)). It is invariant on classes, unlike the bare restriction, so it can classify the local-to-global map of §3.5.
+- **Twisting as a natural isomorphism** of the framed lifting functor ([`TauCeti.Deformation.liftFunctorTwistIso`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/Twist.html#TauCeti.Deformation.liftFunctorTwistIso)) and of the deformation functor ([`TauCeti.Deformation.strictClassFunctorTwistIso`](https://taucetiproject.org/docs/TauCeti/RingTheory/Deformation/Twist.html#TauCeti.Deformation.strictClassFunctorTwistIso)). Once representing rings exist, these give the ring identifications of §4.4.
 
 ### Roadmap coverage
 
-Layer R04.4 is partial. Done:
-
-- the algebraic freeness theorem of §4.10;
-- twisting and its effect on the determinant, as functor isomorphisms (§4.4);
-- the points, truncation and prime-to-`p` statements of §4.5.
-
-Still open in R04.4:
-
-- restriction and enlargement of `S` (§§4.1–4.3);
-- the representing completed algebras of §4.5;
-- free quotients and truncated actions (§§4.6–4.7);
-- the determinant map, the twisting action of `G_V` and the determinant torsor (§§4.8–4.9, 4.11).
-
-Layer R04.5 is partial: only the §5.6 selection theorem has landed. The Taylor–Wiles data, the residual-image hypotheses, dyadic sets, generator counts and the existence of odd Taylor–Wiles primes (§§5.1–5.5, 5.7–5.8) remain. Layers R04.3, R04.6, G8 and G7 are untouched.
+Layer R04.3 is partial. §3.3 is in place as functors on Artinian coefficient algebras, including the checks for `T = ∅` and for the residue field. It is stated for a general group with maps from local groups and is not yet specialised to `G_{F,S}`. §§3.4–3.8 (representability, the local-to-global map, the Selmer tangent space, the presentation and the dimension bound) are open. Layer R04.4 is partial. Done: the freeness theorem of §4.10, twisting and its effect on the determinant as functor isomorphisms (§4.4), and the points, truncation and prime-to-`p` statements of §4.5. Open: restriction and enlargement of `S` (§§4.1–4.3), the representing algebras of §4.5, free quotients and truncated actions (§§4.6–4.7), and the determinant map, twisting action and torsor (§§4.8–4.9, 4.11). Layer R04.5 is partial: only the §5.6 selection theorem has landed, and §§5.1–5.5, 5.7–5.8 and 5.13–5.14 remain. Layers R04.6, G8 and G7 are untouched.
 
 ## The frontier
 
-- **Global `T`-framed rings (§§3.3–3.5)** — the global deformation data, their representability and the map from the completed tensor product of local rings. They rest on LocalGaloisDeformationRings Layer F, and everything in R04.3, R04.6, G8 and G7 waits on them.
-- **Representing algebra of the formal diagonalizable group (§4.5)** — the points equivalence exists. What remains is the completion of `𝒪[a]` at the identity as the representing object, together with the formal torus as a group functor.
+- **Representability of type-`𝒮` framed deformations (§3.4)** — the functor now exists; what remains is the representing ring `R^{□T}_𝒮` and its universal framed class. This rests on the local ideals, fixed-determinant representability and `Φ_p` from LocalGaloisDeformationRings Layer F, and everything else in R04.3, R04.6, G8 and G7 waits on it.
+- **The local-to-global map (§3.5)** — the invariant framed local lift is available; what remains is the completed tensor product of local condition rings and the map it classifies into `R^{□T}_𝒮`. This needs §3.4.
+- **Representing algebra of the formal diagonalizable group (§4.5)** — the points equivalence exists; what remains is the completion of `𝒪[a]` at the identity as the representing object, together with the formal torus as a group functor.
 - **Ring-level twisting (§4.4)** — turn the functor isomorphisms into isomorphisms of framed and fixed-determinant rings, and transport the local conditions `D_v` to `μ|G_v ⊗ D_v`. This needs the representing rings.
 - **Taylor–Wiles primes for odd `p` (§5.7)** — apply the proved selection theorem. This needs the dual-Selmer detection inputs from ArithmeticGaloisDuality R02.6.
-- **Free quotients and truncated actions (§§4.6–4.7)** — these need formal group actions and torsors on complete local affine functors, plus `ModularCurves` Layer 0C. With them, the proved freeness theorem can feed the dyadic torsor of §4.11.
