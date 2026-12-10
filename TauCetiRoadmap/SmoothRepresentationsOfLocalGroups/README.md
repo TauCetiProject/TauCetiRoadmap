@@ -4552,14 +4552,15 @@ dimension k!, and that T acts on their semisimplification by the characters `δ_
 w ∈ S_k, since the normalised Jacquet module `r_B(π) = δ_B^{−1/2} ⊗ π_U` has the characters wχ
 of *principal-series-jacquet*; when the χ_i are pairwise distinct, the action is semisimple, a
 direct sum of k! distinct characters. Prove that for every nondegenerate character ψ of U(F) the
-Whittaker coinvariants π_{U,ψ} are one-dimensional. Dually, dim Hom_U(π, 1) = k! and
+Whittaker coinvariants `π_{U,ψ}` are one-dimensional. Dually, dim Hom_U(π, 1) = k! and
 dim Hom_U(π, ψ) = 1. Irreducibility and genericity are the case of k one-term segments in
 *modular-generic-segments* over ℂ: two one-term segments with unitary labels are never linked,
 because ν is not unitary. The Whittaker line is the top derivative of the product, the tensor
 product of the top derivatives of the characters ([BZ77] Corollary 2.13(c), p. 449, for the
 Jacquet filtration; [EH] Proposition 3.1.6, p. 15, for the top derivative of an induction).
 *Needs:* *principal-series-jacquet*, *whittaker-functionals*, *casselman-criterion*,
-*modular-generic-segments*, *mirabolic-derivatives*, *twisted-coinvariants*.
+*modular-generic-segments*, *mirabolic-derivatives*, *twisted-coinvariants*, *first-adjointness*;
+ReductiveGroupsPartII RG2.4.
 
 **Checks.**
 
@@ -4576,14 +4577,18 @@ Jacquet filtration; [EH] Proposition 3.1.6, p. 15, for the top derivative of an 
 a nonarchimedean local field of characteristic zero, n ≥ 1, P_n ⊂ GL_n(F) the mirabolic subgroup of
 *mirabolic-derivatives*, U_n the upper unitriangular subgroup and ψ a nondegenerate character of U_n.
 Prove that for every irreducible cuspidal complex representation τ of GL_n(F) the restriction
-τ|_{P_n} is isomorphic to the unnormalised compact induction `c-Ind_{U_n}^{P_n} ψ`, which is
+`τ|_{P_n}` is isomorphic to the unnormalised compact induction `c-Ind_{U_n}^{P_n} ψ`, which is
 `(Φ⁺)^{n−1} Ψ⁺(ℂ)` for the unnormalised functors of *mirabolic-derivatives*; in particular τ is
 generic and its ψ-Whittaker functionals form a line. Route: the derivatives `τ^{(r)}`, 0 < r < n,
 are twisted coinvariants of Jacquet modules for proper parabolic subgroups, so they vanish for
-cuspidal τ, and the top derivative `τ^{(n)}` is a line; the filtration of *derivative-exactness*
-then leaves only the Schwartz submodule J(τ) of *schwartz-submodule*. This is the theorem of
+cuspidal τ; the filtration of *derivative-exactness* then leaves only the Schwartz submodule
+`J(τ) ≅ (Φ⁺)^{n−1} Ψ⁺(τ^{(n)})` of *schwartz-submodule*, so the top derivative `τ^{(n)}` is
+nonzero and is the highest nonzero derivative of τ. By *highest-derivative-adapter* it is
+irreducible; it is a representation of the trivial group GL_0(F), on which the normalised and
+unnormalised derivatives agree, so it is a line. This is the theorem of
 Gelfand and Kazhdan quoted in [GGP09] §15, pp. 62–63. *Needs:* *mirabolic-derivatives*,
-*derivative-exactness*, *schwartz-submodule*, *twisted-coinvariants*, *cuspidal-representations*.
+*derivative-exactness*, *schwartz-submodule*, *twisted-coinvariants*, *cuspidal-representations*,
+*highest-derivative-adapter*.
 
 **Checks.**
 
@@ -4612,7 +4617,7 @@ finiteness of Hecke corners over it) and SR.4 (*spherical-parameter*); from Redu
 RG2.2.4 (the lattice chains that define the hereditary orders of the types); ClassFieldTheory
 layer 9 for the Weil groups, embeddings and degree maps used throughout SR.5.2;
 RepresentationTheory/InductionRestriction layers 0 and 2 on main for the restriction,
-finite-index induction and finite-dimensionality used by *wd-parameter-operations*.
+finite-index induction and finite-dimensionality used by *wd-parameter-operations*. ReductiveGroupsPartII RG2.4 gives the Iwasawa decomposition and integration formula behind the invariant inner product of *unitary-principal-series-gl*.
 
 ## Layer SR.6: finite-wild parameters, center images and stability
 
