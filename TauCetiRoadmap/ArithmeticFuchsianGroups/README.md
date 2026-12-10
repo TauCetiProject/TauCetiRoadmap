@@ -748,18 +748,19 @@ kernel in the explicit formula of SmallRamificationAndAbelianVarietyBaseCases §
 ### 1.8 Traces, signs and the positive unit group of a real splitting
 
 Let `k` be a field, `a, b ∈ k`, `B = ℍ[k,a,b]` and `S` a real splitting with place `place`, Tau
-Ceti's `TauCeti.RealSplitting` (the structure of §1.1); write `S(x)` for `S.splitting(x)` and
+Ceti's `TauCeti.RealSplitting` (the structure of §1.1), whose theorems §§1.8–1.9 cite by their
+names inside the namespace `TauCeti.RealSplitting`; write `S(x)` for `S.splitting(x)` and
 `x̄ = trd x − x` for the conjugate of `x ∈ B`. Tau Ceti's `TauCeti.RealSplitting.realAlgEquiv` is
 an `ℝ`-algebra isomorphism `f : ℍ[ℝ, place(a), place(b)] ≃ M₂(ℝ)` with `S = f ∘ ι`
-(`TauCeti.RealSplitting.realAlgEquiv_map`), where `ι` applies `place` to the four coordinates
+(`realAlgEquiv_map`), where `ι` applies `place` to the four coordinates
 (`TauCeti.QuaternionAlgebra.map`). So `S(1), S(i), S(j), S(ij)` is an `ℝ`-basis of `M₂(ℝ)`, and
 `f` is itself a real splitting of `ℍ[ℝ, place(a), place(b)]`, with the identity as place. Tau
-Ceti also has the injectivity of `S` (`TauCeti.RealSplitting.splitting_injective`), the
-determinant `det S(x) = place(Nrd x)` (`TauCeti.RealSplitting.det_splitting`), the split place,
-`place(a) > 0` or `place(b) > 0` (`TauCeti.RealSplitting.place_a_pos_or_place_b_pos`), and, for
+Ceti also has the injectivity of `S` (`splitting_injective`), the
+determinant `det S(x) = place(Nrd x)` (`det_splitting`), the split place,
+`place(a) > 0` or `place(b) > 0` (`place_a_pos_or_place_b_pos`), and, for
 real splittings `S₁, S₂` with the same place, some `u ∈ GL₂(ℝ)` with `S₂(x) = u S₁(x) u⁻¹` for
-every `x` (`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`), unique up to `ℝ^×`
-(`TauCeti.RealSplitting.conj_splitting_eq_iff`). What is proved here is the following.
+every `x` (`exists_conj_eq_of_place_eq`), unique up to `ℝ^×`
+(`conj_splitting_eq_iff`). What is proved here is the following.
 
 - Trace and conjugate: for every `x ∈ B`, `tr S(x) = place(trd x)` and `S(x̄) = adj S(x)`, the
   adjugate. `S(x)` is a scalar matrix exactly when `x ∈ k`, and `x ∈ B^×` exactly when
@@ -776,13 +777,13 @@ every `x` (`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`), unique up to `�
   as `σ(a), σ(b) < 0`, and vanishes only if every `σ(x_m)` does (Tau Ceti
   `QuaternionAlgebra.posDef_normForm_of_neg` with `TauCeti.QuaternionAlgebra.normForm_map`). At
   `place` the reduced norm of a unit takes both signs: `Nrd 1 = 1`, and `Nrd i = −a` or
-  `Nrd j = −b` is negative at `place` by `TauCeti.RealSplitting.place_a_pos_or_place_b_pos`.
+  `Nrd j = −b` is negative at `place` by `place_a_pos_or_place_b_pos`.
 - Norm to `ℚ`: if `k` is a totally real number field of degree `n`, then for every `x ∈ B`,
   `N_(k/ℚ)(Nrd x) = det S(x) · ∏_(σ ≠ place) σ(Nrd x)`, the product running over the `n − 1` ring
   homomorphisms `σ : k → ℝ` other than `place`, and empty for `n = 1`. For `x ≠ 0` the product is
   positive, so `N_(k/ℚ)(Nrd x)` and `det S(x)` have the same sign for every `x ∈ B`. Route:
   Mathlib's `Algebra.norm_eq_prod_embeddings` with values in `ℂ`, every embedding of `k` in `ℂ`
-  having real image, and `TauCeti.RealSplitting.det_splitting` for the factor at `place`.
+  having real image, and `det_splitting` for the factor at `place`.
 - The positive unit group: define `posUnits S`, written `B^×₊`, the subgroup of the `g ∈ B^×` with
   `place(Nrd g) > 0`. It depends on `place` only. By the signs above it is also the subgroup of
   units whose reduced norm is positive under every ring homomorphism `k → ℝ`, that is, totally
@@ -834,11 +835,10 @@ statement of this section uses §1.2.
 `Matrix.ProjectiveSpecialLinearGroup.toPGL`, `Matrix.ProjectiveSpecialLinearGroup.toPGL_injective`,
 `Algebra.norm_eq_prod_embeddings`, `NumberField.IsTotallyReal`, `MeasureTheory.IsFundamentalDomain`,
 `MeasureTheory.covolume`, `MeasureTheory.IsFundamentalDomain.covolume_eq_volume`; Tau Ceti
-`TauCeti.RealSplitting`, `TauCeti.RealSplitting.realAlgEquiv`,
-`TauCeti.RealSplitting.realAlgEquiv_map`, `TauCeti.RealSplitting.splitting_injective`,
-`TauCeti.RealSplitting.det_splitting`, `TauCeti.RealSplitting.place_a_pos_or_place_b_pos`,
-`TauCeti.RealSplitting.exists_conj_eq_of_place_eq`, `TauCeti.RealSplitting.conj_splitting_eq_iff`,
-`QuaternionAlgebra.normForm`, `QuaternionAlgebra.isUnit_iff_normForm_isUnit`,
+`TauCeti.RealSplitting` (with `realAlgEquiv`, `realAlgEquiv_map`, `splitting_injective`,
+`det_splitting`, `place_a_pos_or_place_b_pos`, `exists_conj_eq_of_place_eq` and
+`conj_splitting_eq_iff` in its namespace), `QuaternionAlgebra.normForm`,
+`QuaternionAlgebra.isUnit_iff_normForm_isUnit`,
 `QuaternionAlgebra.posDef_normForm_of_neg`,
 `QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`, `TauCeti.QuaternionAlgebra.map`,
 `TauCeti.QuaternionAlgebra.map_star`, `TauCeti.QuaternionAlgebra.normForm_map`,
@@ -903,7 +903,7 @@ routes are derived here from the sections and declarations of the needs line.
   `NumberField.Units.rank` being `n − 1` for a totally real field, and `−1` is not totally
   positive.
 - Discreteness: `toPSL(O^×₊)` is a lattice containing `Γ(O)` with that finite index. It contains
-  `Γ(O)`, discrete by Tau Ceti's `TauCeti.RealSplitting.discreteTopology_normOneImage` and a
+  `Γ(O)`, discrete by Tau Ceti's `discreteTopology_normOneImage` and a
   lattice by §1.1's `isCofinite_normOneImage`, with finite index, so it is discrete, and
   `Subgroup.isCofinite_iff_isCofinite_and_finiteIndex` makes it cofinite. Hence for every subgroup
   `Γ ≤ O^×₊` the image `toPSL(Γ)` is discrete, and it is a lattice when `[O^×₊ : Γ]` is finite, for
@@ -968,8 +968,8 @@ routes are derived here from the sections and declarations of the needs line.
 `TauCeti.QuaternionAlgebra.normOne`, `TauCeti.IntegralOrder.IsOrder.mem_normOne_iff_mem_unitary`,
 `TauCeti.IntegralOrder.IsOrder.unitsReducedNorm`,
 `TauCeti.IntegralOrder.IsOrder.ker_unitsReducedNorm`, `NumberField.totallyPositiveIntegerUnits`,
-`NumberField.units_sq_index_eq`, `TauCeti.RealSplitting.normOneImage`,
-`TauCeti.RealSplitting.discreteTopology_normOneImage`, `Subgroup.IsCofinite`,
+`NumberField.units_sq_index_eq`, `TauCeti.RealSplitting.normOneImage` (with
+`discreteTopology_normOneImage` in its namespace), `Subgroup.IsCofinite`,
 `Subgroup.isCofinite_iff_isCofinite_and_finiteIndex`,
 `NumberField.RingOfIntegers.absNorm_le_pow_of_mem`,
 `NumberField.RingOfIntegers.abs_norm_mem_Ioo_pow`, `Ideal.absNorm_mem_Ioo_of_isOfFinOrder_mk`,
@@ -1643,8 +1643,8 @@ arithmetic lattices by covolume.
   the induced isomorphism `ℍ[ℝ, place(a), place(b)] ≃ M₂(ℝ)`, injectivity, the determinant as the
   reduced norm read through `place`, the split place, and the conjugacy of two splittings with the
   same place by an element of `GL₂(ℝ)` unique up to `ℝ^×`; `TauCeti.RealSplitting.normOneImage`
-  (`TauCeti/NumberTheory/Quaternion/Fuchsian/NormOneImage.lean`), §1.1's `Γ(O)`, and
-  `TauCeti.RealSplitting.discreteTopology_normOneImage`
+  (`TauCeti/NumberTheory/Quaternion/Fuchsian/NormOneImage.lean`), §1.1's `Γ(O)`, and, in the
+  same namespace, `discreteTopology_normOneImage`
   (`TauCeti/NumberTheory/Quaternion/Fuchsian/Discrete.lean`), its discreteness;
 - `QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`
   (`TauCeti/Algebra/Quaternion/SpecialLinear.lean`: an algebra equivalence `ℍ[R,c₁,c₂,c₃] ≃ M₂(R)`
