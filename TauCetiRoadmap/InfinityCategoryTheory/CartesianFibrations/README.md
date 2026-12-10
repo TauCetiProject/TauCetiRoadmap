@@ -67,7 +67,7 @@ InfinityCategoryFoundations and the layers before it; inside a layer every label
 Each label is one definition, construction or theorem: the statement with its locators, then either its API
 or the route of its proof, then its *Needs*. A route names the source proof followed and the earlier
 statements it uses; where a statement follows from a model-categorical fact the route says so. Statements
-which the libraries already contain are cited by declaration name and are not targets. The `### Examples` of a
+which the libraries contain are cited by declaration name and are not targets. The `### Examples` of a
 layer pin its definitions and conventions; the `### Dependencies` paragraph lists what the layer consumes.
 
 That cartesian fibrations are isofibrations is stated twice: for ∞-categories in §1.3.5, and over an arbitrary
@@ -3855,7 +3855,7 @@ exponentiability, equivalence and smallness statements for cocartesian fibration
 (§6.3; Kerodon, Prop. 5.6.7.2, tag 029E; Cor. 5.6.7.5, tag 029G; Cor. 5.6.7.6, tag 029H), which it proves from the
 model structure.
 
-The following is already in the libraries and is used through the supplier contracts below, not specified
+The following is in the libraries and is used through the supplier contracts below, not specified
 again:
 - cartesian and cocartesian edges and fibrations (`SSet.Edge.IsCartesian`, `SSet.Edge.IsCoCartesian`,
   `SSet.CartesianFibration`, `SSet.CoCartesianFibration`), with stability under isomorphisms, base change and

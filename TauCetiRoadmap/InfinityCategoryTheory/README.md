@@ -16,7 +16,7 @@ Statements are located by their number in the Kerodon PDF of 25 June 2026 togeth
 
 ## The roadmaps
 
-They are listed in merge order: each consumes only roadmaps above it, Mathlib, Tau Ceti, the
+They are listed in dependency order: each consumes only roadmaps above it, Mathlib, Tau Ceti, the
 [ModelCategoryTheory](../ModelCategoryTheory/README.md) family, the
 [EnrichedCategories](../EnrichedCategories/README.md) roadmap, and the statements of the AlgebraicTopology roadmap, of
 GeneralizedCohomology §2.1 and of the CharacteristicClasses roadmap named in each member's supplier contracts.

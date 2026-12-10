@@ -3838,15 +3838,15 @@ transport representations (§3.3) and the isofibrations of §6.3.3. From this Pa
 - Part InfinityCategoryFoundations §1.0 and §1.1 mention, without using, the simplicial category of a strict
   bicategory (§1.0.5), the homotopy bicategory of a simplicial category (§1.0.7) and the isomorphism of simplicial
   categories `X ↦ Xᵒᵖ` from `SSet` to its conjugate with the isomorphism `QC ≅ SSet.catInfty` (§3.0.1).
-- The planned Part AdjunctionsAndLocalizations of the family is expected to use `QC`, covariant transport
+- The planned Part AdjunctionsAndLocalizations of the family uses `QC`, covariant transport
   representations and the classification of cocartesian and cartesian fibrations (§4.2, §4.3, §7.3) for adjunctions
   between ∞-categories.
-- The planned Part LimitsAndKanExtensions is expected to use `𝒮`, `QC`, `∫_C F` and the transport representations
+- The planned Part LimitsAndKanExtensions uses `𝒮`, `QC`, `∫_C F` and the transport representations
   (§3.1, §3.2, §4.1 to §4.3) for limits and colimits of spaces and of ∞-categories, with §6.7, §6.9 and §7.2 for the
   equivalence `Fun(A, QC) ≃ coCart(A)` natural in `A`.
-- The planned Part YonedaEmbedding is expected to use twisted arrows (§7.1), the opposition functor (§7.2),
+- The planned Part YonedaEmbedding uses twisted arrows (§7.1), the opposition functor (§7.2),
   corepresentable functors (§5.7) and contravariant transport (§7.3).
-- The planned Part AccessibleAndPresentable is expected to use `QC_{<κ}` and `𝒮_{<κ}` (§3.1.6, §5.8.1).
+- The planned Part AccessibleAndPresentable uses `QC_{<κ}` and `𝒮_{<κ}` (§3.1.6, §5.8.1).
 
 ## Scope and ownership
 

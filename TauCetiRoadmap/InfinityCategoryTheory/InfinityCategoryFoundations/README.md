@@ -238,7 +238,7 @@ identification of the fibrations and of the trivial cofibrations, the commutativ
 groups, change of base point, Whitehead's theorem and the stability of weak homotopy equivalences under finite
 products and filtered colimits. Each section names its suppliers; the labelled statements are the complement.
 
-Inside each section a short italic heading introduces each group of statements. Throughout, Fun(B, X) is the internal
+Throughout, Fun(B, X) is the internal
 hom `(ihom B).obj X` of `SSet.{u}`, a trivial Kan fibration is a morphism in `(MorphismProperty.monomorphisms
 SSet).rlp` (equivalently in `SSet.modelCategoryQuillen.I.rlp`, by `rlp_monomorphisms` of Mathlib's
 `CategoryWithFibrations.lean`), a Kan fibration is a morphism `p` with `HomotopicalAlgebra.Fibration p` for the scoped
@@ -1442,7 +1442,7 @@ cocompleteness of the category of small `V`-categories, for §1.0.4. The layer u
 
 The targets of this layer are Mather's two cube theorems for simplicial sets (§2.2.18, §2.2.19) and their
 consequence, the stability of homotopy pullback squares under pushouts along monomorphisms (§2.2.20); the calculus
-of homotopy pullback and homotopy pushout squares built on the way is used by every later layer that works with
+of homotopy pullback and homotopy pushout squares on which they rest is used by every later layer that works with
 Kan complexes. Both kinds of square are defined intrinsically, through Kan fibrations, weak homotopy equivalences
 and Kan complexes, and are identified (§2.1.10, §2.2.5) with the homotopy cartesian and homotopy cocartesian squares
 of the category with weak equivalences (`SSet.{u}`, weak homotopy equivalences) in the sense of
@@ -1454,7 +1454,7 @@ the left and right properness of the Kan–Quillen model structure (ModelCategor
 pushout as explicit constructions, the fiberwise criteria, and the descent properties of pushouts from which the
 cube theorems follow.
 
-The sections are what the cube theorems need. Section 2.0 proves that colimits of simplicial sets are universal,
+Section 2.0 proves that colimits of simplicial sets are universal,
 the set-theoretic input of descent, and identifies the homotopy category of a Kan complex with its fundamental
 groupoid, which Layer 3 uses. Section 2.1 constructs the homotopy fiber product and develops homotopy pullback
 squares. Section 2.2 constructs the homotopy pushout, develops homotopy pushout squares and the gluing lemma, and
@@ -8620,7 +8620,7 @@ homotopy. The layer proves three comparison theorems:
 - the comparison theorem for homotopy coherent nerves (§10.5.6): for a locally Kan simplicial category `C` and
   objects `X`, `Y` the map `sHom X Y → Hom^L_{N^hc(C)}(X, Y)` is a homotopy equivalence of Kan complexes.
 
-The sections are what these theorems need and what they give. §10.1 states the morphism spaces and their relative
+§10.1 states the morphism spaces and their relative
 forms over a base, which every later layer uses. §10.2 constructs the blunt join and proves the first theorem; the
 blunt join is the left adjoint through which oriented fiber products are defined, so the first theorem is the input
 of the second. The same section characterizes isomorphic diagrams through categorical mapping cylinders. §10.3
@@ -8829,7 +8829,7 @@ join is, up to categorical equivalence, the pushout of `X ← X × ∂Δ[1] × Y
 equivalences and that the blunt join has the pushout property of §10.2.6, are the inputs of the slice diagonal
 theorem (§10.3.9) and of the fibration properties of fat slices (§10.3.5).
 
-The section then treats categorical mapping cylinders. Two diagrams `f₀, f₁ : B → C` in an ∞-category are
+The section also treats categorical mapping cylinders. Two diagrams `f₀, f₁ : B → C` in an ∞-category are
 isomorphic as objects of `Fun(B, C)` exactly when they are homotopic for the Joyal model structure (Kerodon,
 Rem. 4.6.3.2, tag 01K4); §10.2.8 makes this usable with an arbitrary cylinder, relative to a subcomplex and over a
 base.
@@ -11896,8 +11896,7 @@ that it uses. Section numbers without a Part name refer to this Part.
 
 The section collects the set-theoretic facts that the size statements of the family use: those of this layer, the
 smallness of ∞-categories of sections in Part CartesianFibrations §7.5.9 and the size estimates of Part
-Straightening §5.8.1. Most of them are Mathlib's; the labelled items are what Mathlib lacks. Each paragraph below
-names one fact, the Mathlib declarations that supply it, and the statements that use it.
+Straightening §5.8.1. Most of them are Mathlib's; the labelled items are what Mathlib lacks.
 
 *κ-small sets.* A set is κ-small (Kerodon, Def. 4.9.3.1, tag 03RC) when `HasCardinalLT X κ`
 (`Mathlib/SetTheory/Cardinal/HasCardinalLT.lean`); for `X` and `κ` in the same universe this is `#X < κ`
