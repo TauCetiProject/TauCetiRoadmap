@@ -476,7 +476,7 @@ evaluating Layer 1 there. Write `H_ε(x, t)` for `heightApprox ε x t`, `g_b = T
    `0 ≤ s ≤ ζ_b`, `H_ε(X, g_b + s) = H_ε(X, g_b) + H_ε(e_b, s)`, because `X ≥ X_{g_b} = −b` on the
    excursion interval (SpectrallyPositiveLevyProcesses §4.2, `IsSpectrallyPositive.ae_excursionAt`).
    Not on every path: its §4.2 allows an excursion starting by a jump, `X_{g_b} > −b`; unbounded
-   variation (its §1.4), `IsExcursionMeasure.ae_apply_zero` (its §4.3) and the compensation formula
+   variation (its §1.2), `IsExcursionMeasure.ae_apply_zero` (its §4.3) and the compensation formula
    exclude this for all excursions at once.
 2. *Pre-start occupation.* For `u ≤ g_b`, `inf_{[u, g_b]} X = −b`, so
    `0 ≤ H_ε(X, T_{b−}) ≤ (T_{b−} − T_{(b−ε)⁺})/ε`. At a fixed level `T_b − T_{(b−ε)⁺}` has the law
@@ -490,7 +490,7 @@ evaluating Layer 1 there. Write `H_ε(x, t)` for `heightApprox ε x t`, `g_b = T
    `[0, ∞)` (compare `1_{[n,n+1]}`). *Almost surely `{X = I}` is Lebesgue-null.* For `a, q > 0`, the
    Laplace functional of the Poisson excursions (SpectrallyPositiveLevyProcesses §4.2;
    SpatialPointProcessFoundations §5.2) and SpectrallyPositiveLevyProcesses §§4.3, 2.2, with `d = 0`
-   (unbounded variation, its §1.4), give
+   (its §4.3, since `X` has unbounded variation, its §1.2), give
    `E e^{−q∑_{b≤a} ζ_b} = exp(−aN(1 − e^{−qζ})) = e^{−aΦ(q)} = E e^{−qT_a}`. The excursion intervals
    at levels `b ≤ a` are disjoint, of lengths `ζ_b`, inside `[0, T_a]`, so `∑_{b≤a} ζ_b ≤ T_a`, and
    equality holds almost surely, as `e^{−q∑ζ_b} − e^{−qT_a} ≥ 0` has mean `0`; `X > I` inside them
@@ -1397,7 +1397,8 @@ local time `−I`, as in §4.3 there.
 ### From TauCetiRoadmap.SpectrallyPositiveLevyProcesses
 
 - §1.1 no negative jumps (§1.2); §1.4 `IsStableSpectrallyPositive`, `coord`,
-  `IsStableSpectrallyPositive.map_scale`, the Lévy measure and unbounded variation (prose, §2.1);
+  `IsStableSpectrallyPositive.map_scale`, the Lévy measure (§2.1); §1.2 the criterion for unbounded variation (§2.1); §4.3 the drift `d`, zero under unbounded
+  variation (§2.1);
   §2.1 `runningInf`,
   `firstPassageBelow`, `isStoppingTime_firstPassageBelow`; §2.2
   `IsSpectrallyPositive.lintegral_exp_firstPassageBelow` (and `T` a subordinator, §4.5); §2.3 the law
