@@ -38,7 +38,7 @@ On XΣ,k over a field k, let D_i be the reduced closure of the codimension-one o
 
 Here k is a field for the Weil-divisor interpretation.
 
-One proof route is the following. Import XΣ,A, torus action and base change from ShimuraCompactifications §0.16, and orbit ideals with their stratum quotients and coefficient change from §0.1 and §§0.4–0.7. Use the normal geometrically integral field-fibre and codimension-one orbit properties of gap:toric-field-fibres; arbitrary-ring chart construction alone does not assert normality. Use the primitive ray chart to identify its boundary coordinate; take its closure and codimension-one generic point. Map ray Finsupp coefficients to the native SchemeWeilDivisor by the injective ray-point map; do not reconstruct the generic divisor carrier. (SCH12, §8, Definition/Proposition 8.4, p. 304; SCH12 line 2381).
+One proof route is the following. Import XΣ,A, torus action and base change from ShimuraCompactifications §0.16, and orbit ideals with their stratum quotients and coefficient change from §0.1 and §§0.4–0.7. Use ShimuraCompactifications §0.22 for normal and geometrically integral field fibres and the codimension-one orbit properties. Use the primitive ray chart to identify its boundary coordinate; take its closure and codimension-one generic point. Map ray Finsupp coefficients to the native SchemeWeilDivisor by the injective ray-point map; do not reconstruct the generic divisor carrier. (SCH12, §8, Definition/Proposition 8.4, p. 304; SCH12 line 2381).
 
 The API records these facts, with the hypotheses of this subsection. (SCH12, §8, Definition/Proposition 8.4, p. 304; SCH12 line 2381).
 
@@ -56,7 +56,7 @@ The API records these facts, with the hypotheses of this subsection. (SCH12, §8
 
 All ray identifications agree on overlaps; coefficients retain multiplicities.
 
-*Needs:* ShimuraCompactifications §0.1, §§0.4–0.7 and §0.16; `TauCeti.Toric.primitiveGenerator`; `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`; ShimuraCompactifications §§0.16–0.18, including gap:toric-field-fibres.
+*Needs:* ShimuraCompactifications §0.1, §§0.4–0.7 and §0.16; `TauCeti.Toric.primitiveGenerator`; `TauCeti.AlgebraicGeometry.SchemeWeilDivisor`; ShimuraCompactifications §§0.16–0.18 and §0.22.
 
 ### 0.2 Divisor character weights
 
@@ -726,7 +726,7 @@ Layer 0, “the algebraic supplier”, supplies dual semigroups, face localizati
 
 §0.1 and §§0.4–0.5 supply the face projections, off-face ideals and stratum quotient algebras of closed strata, and §§0.6–0.7 their coefficient change; §0.9 supplies face open immersions by inverting an exposing character; §0.16 supplies the finite-fan scheme over every commutative ring, its stratum ideals, torus action and coherent arbitrary coefficient change. §0.17 supplies the properness criterion: for the complete fan the structure morphism is proper over every base. §0.18 supplies the regular boundary's integral chart description. §0.10 supplies, for a regular cone of dimension r in rank n and every commutative ring R, the chart isomorphism R[P_σ]≅R[x₁,…,x_r,y₁^(±1),…,y_(n−r)^(±1)]. With the §0.9 and §0.16 open charts and the Mathlib smoothness facts above, XΣ,R is therefore smooth over R for every regular finite fan Σ and every R, including K°; no further supplier statement is needed for this. Completeness is not replaced by projectivity and the coefficient ring may be K°.
 
-What ShimuraCompactifications must provide (gap:toric-field-fibres): For every field k and every nonempty finite rational fan Σ, export that XΣ,k is normal and geometrically integral and that the ray orbit closures D_ρ are prime divisors with pairwise distinct codimension-one generic points, compatibly with the §0.16 chart gluing and with field extension.
+§0.22 supplies normality, geometric integrality, and the prime ray orbit closures with distinct codimension-one points over a field, compatibly with field extension. Section 0.1 uses this for the comparison with Weil divisors.
 
 ### From TauCetiRoadmap.AdicSpaces and TauCetiRoadmap.AdicSpacesPartII
 

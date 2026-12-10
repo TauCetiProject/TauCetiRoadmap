@@ -855,8 +855,8 @@ variety over `k`: the scheme `X_{Φ,k}` of ShimuraCompactifications §0.16
 (`TauCeti.Toric.finiteFanScheme` with coefficient ring `k`), glued from the charts
 `Spec k[σ^∨ ∩ M]`, with torus `T = N ⊗ 𝔾_m`, and `D = X_Φ ∖ T` with its reduced structure, the
 *toric boundary* (ShimuraCompactifications §0.18). It is smooth over `k` because `Φ` is regular,
-proper because `Φ` is complete (§0.17 there), and a variety with prime invariant divisors by
-AnalyticToricGeometryPartII §0.1 (gap:toric-field-fibres). Tau Ceti's
+proper because `Φ` is complete (§0.17 there), and geometrically integral with prime invariant
+divisors by §0.22 there. Tau Ceti's
 `TauCeti.Toric.Fan.algebraicRealization` has complex coefficients (its charts are monoid
 algebras over `ℂ`); it is the case `k = ℂ`, by `finiteFanScheme_complex` of
 ShimuraCompactifications §0.16, and is not the carrier over a general field. Prove:
@@ -909,8 +909,8 @@ ShimuraCompactifications §0.16, and is not the carrier over a general field. Pr
 *Needs:* §1.2, §1.3, §3.1, §3.2; Tau Ceti `TauCeti.Toric.Fan`; ShimuraCompactifications §0.10
 (regular coordinates on a chart), §0.12 (the ideals of intersections of boundary components),
 §0.16 (the toric scheme over `k` and its gluing along faces), §0.17 (properness), §0.18 (the
-boundary in regular charts); AnalyticToricGeometryPartII §0.1 (invariant divisors, the divisor
-of a character; gap:toric-field-fibres); for `k = ℂ`, Tau Ceti
+boundary in regular charts), §0.22 (normality, geometric integrality and prime ray divisors);
+AnalyticToricGeometryPartII §0.1 (the divisor of a character); for `k = ℂ`, Tau Ceti
 `TauCeti.Toric.Fan.algebraicRealization`.
 
 ### 4.3 Toric models
@@ -1067,8 +1067,8 @@ the interior and in neither.
 ### Dependencies
 
 Layers 1 to 3; Tau Ceti fans and blow-ups; ShimuraCompactifications §0.10, §0.12,
-§0.16–§0.18; AnalyticToricGeometryPartII §0.1; ClusterAlgebras §3.3; SchemeAndStackFoundations
-§4.11.
+§0.16–§0.18, §0.22; AnalyticToricGeometryPartII §0.1; ClusterAlgebras §3.3;
+SchemeAndStackFoundations §4.11.
 
 ## Layer 5: surfaces: contraction, minimal rational surfaces, and the boundary of a log Calabi–Yau surface
 
@@ -1206,10 +1206,12 @@ Let `(Y, D)` be a log Calabi–Yau pair of dimension two over an algebraically c
 4. If `D` has a node, then `H¹(Y, 𝒪_Y) = 0`; hence `Y` is rational and `D` is a single cycle
    (Gross–Hacking–Keel, Mirror symmetry I, Definition 1.1, where rationality is a hypothesis).
    Route: `Y` is birational to `C × ℙ¹` with `g(C) = h¹(𝒪_Y)`
-   (gap:enriques-ruledness, Liedtke, Theorem 4.4); if
-   `g(C) ≥ 1` the map to `C` is a morphism with general fibre `f ≅ ℙ¹`, `f² = 0`,
-   `D · f = −K · f = 2`, every rational component of `D` lies in a fibre, a fibre is a tree of
-   rational curves and contains no cycle, so the cycle component cannot exist.
+   (SchemeAndStackFoundations §5.13; Liedtke, Theorem 4.4). If `g(C) ≥ 1`, a minimal model is a
+   `ℙ¹`-bundle over `C` (Liedtke, Theorem 4.5 (1)). The point blow-ups from this model to `Y`
+   give a morphism `Y → C` whose reduced fibres are trees of smooth rational curves, with
+   distinct components meeting transversally at most once. Every rational boundary component
+   maps to a point of `C`, so a boundary cycle would be contained in one of these fibres. This
+   contradicts the description of the reduced fibres.
 
 Items 1 to 3 use no classification of surfaces. Item 4 is the only statement of this roadmap
 that rests on the ruledness theorem, and nothing below uses item 4: cycle pairs are defined in
@@ -1225,7 +1227,8 @@ that rests on the ruledness theorem, and nothing below uses item 4: cycle pairs 
   and not normal crossings: outside the definition.
 
 *Needs:* §2.1, §3.4; SchemeAndStackFoundations §2.20, §5.10 (adjunction);
-NeronModelsAndSemistableAbelianVarietiesPartII §6.1; for item 4, gap:enriques-ruledness.
+NeronModelsAndSemistableAbelianVarietiesPartII §6.1; for item 4, §5.1 and
+SchemeAndStackFoundations §5.13 (Enriques' ruledness theorem).
 
 ### Examples
 
@@ -1234,7 +1237,7 @@ The contraction of the line through two blown-up points; the list of §6.3 as an
 
 ### Dependencies
 
-Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §2.20, §4.11, §5.9, §5.10;
+Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §2.20, §4.11, §5.9, §5.10, §5.13;
 NeronModelsAndSemistableAbelianVarietiesPartII §4.0, §6.1; GroebnerGeometry §6.2.
 
 ## Layer 6: cycle pairs
@@ -1514,7 +1517,7 @@ all coefficient fields. Prove the following over any field and with integer coef
 - The presentation on the triangle: `ℤ³` modulo `(1, 0, −1)` and `(0, 1, −1)`, free of rank
   one, the same group as the imported one.
 
-*Needs:* §4.2; AnalyticToricGeometryPartII §0.1, §0.6; ShimuraCompactifications §0.16, §0.18;
+*Needs:* §4.2; AnalyticToricGeometryPartII §0.1, §0.6; ShimuraCompactifications §0.16, §0.18, §0.22;
 SchemeAndStackFoundations §5.9.
 
 ### 7.2 Toric coordinates on the orthogonal complement of the boundary
@@ -2100,10 +2103,11 @@ the degree five del Pezzo surface with its pentagon, `D^⊥` of rank `0`.
 ### Dependencies
 
 Layers 3 to 6; AnalyticToricGeometryPartII §0.1, §0.5, §0.6; ShimuraCompactifications §0.16,
-§0.18; SchemeAndStackFoundations §0.3, §2.6, §2.20, §4.3 to §4.6, §4.9, §5.9, §5.10;
+§0.18, §0.22; SchemeAndStackFoundations §0.3, §2.6, §2.20, §4.3 to §4.6, §4.9, §5.9, §5.10;
 StableReduction §2.5; JacobianChallenge §C.2; AlgebraicModuliForArithmeticGeometryPartII §3.2;
 NeronModelsAndSemistableAbelianVarietiesPartII §4.0;
-RootSystems §§1.1–1.3, §3.3; `TauCeti.IntegralLattice`.
+RootSystems §§1.1–1.3, §3.1, §§4.1–4.2; `TauCeti.IntegralLattice`;
+`TauCeti.DynkinType.norm_rootLattice_eq_two_iff`.
 
 ## Layer 8: cycle pairs with `D² = 0`
 
@@ -2513,7 +2517,7 @@ index one as the case `φ(δ) = 1`.
 
 Layers 5 to 7; NeronModelsAndSemistableAbelianVarietiesPartII §2.3, §2.5, §4.0, §4.4–§4.9,
 §4.13–§4.14, §6.1; SchemeAndStackFoundations §3.2; ComplexComparisonPartII C6.0, C6.2;
-RootSystems §3.1, §3.3.
+`TauCeti.DynkinType.representationNumber_rootLattice_two`.
 
 ## Layer 9: elliptic pairs and weak del Pezzo surfaces
 
@@ -2660,8 +2664,9 @@ For an elliptic pair with a plane marking, the *full restriction* is
 is `ρ = ℓ|_{R_r} : R_r → Pic⁰(E)`. In terms of the plane model, `ℓ(h)` is the restriction of
 `𝒪(1)` and `ℓ(e_i) = 𝒪_E(p_i)` for the centres `p_i`.
 
-Prove the **wall theorem** in the following generality (Looijenga 1982, appendix; Mérindol, §4.6): let `k` be algebraically closed of any characteristic, `S` a
-smooth connected projective surface with `χ(𝒪_S) = 1`, and `E = ∑ m_i B_i` an effective
+Prove the **wall theorem** (Looijenga 1982, appendix; Mérindol, Théorème 4.5 (1)). Let `k` be
+algebraically closed of any characteristic, `S` a smooth connected projective surface with
+`χ(𝒪_S) = 1`, and `E = ∑ m_i B_i` an effective
 divisor with `𝒪_S(E) ≅ ω_S^{-1}`, `E² > 0` and `E · B_i > 0` for every component (`E` need not
 be smooth or reduced). Put `P_E = E^⊥`, `Δ = {α ∈ P_E : α² = −2}` and
 `ρ : P_E → Pic(E)`, `α ↦ 𝒪_S(α)|_E`. Then:
@@ -2777,9 +2782,9 @@ let `q_C(x) = (rank x, (deg (det x)|_{C_j})_j)`, `Λ_C = ker q_C`, and
 
 - For a perfect complex `F` on `X`, `det(Li^*F) ≅ (det F)|_C`. This is not a new determinant
   comparison: on the smooth projective surface `X` a perfect complex is a bounded complex of
-  finite locally free sheaves (the resolution property and `K0.toG0_bijective` of
+  finite locally free sheaves (the resolution property and `Chow.K0.toG0_bijective` of
   SchemeAndStackFoundations §5.7), `Li^*` is the termwise pullback, the determinant is the
-  alternating tensor product of the determinants of the terms (`K0.det`), and on each term the
+  alternating tensor product of the determinants of the terms (`Chow.K0.det`), and on each term the
   comparison is Tau Ceti's `FiniteLocallyFreeSheaf.pullbackDeterminantIso`, which holds for
   every morphism of schemes with no flatness hypothesis (for a term of locally constant rank,
   `FiniteLocallyFreeSheaf.pullbackDetIso` of AlgebraicVectorBundles §3.2). Hence
@@ -2824,7 +2829,7 @@ characteristic zero, which also proves its additivity.
   trivial determinant, so it lies in the right radical by Riemann–Roch. Here `C · C_j = 0`
   and `φ_C([𝒪_C]) = 𝒪_X(C)|_C` still holds.
 
-*Needs:* §6.1, §7.3, §9.3; SchemeAndStackFoundations §5.7 (`K_0`, `K0.det`, the resolution
+*Needs:* §6.1, §7.3, §9.3; SchemeAndStackFoundations §5.7 (`K_0`, `Chow.K0.det`, the resolution
 property), §5.8, §5.10; Tau Ceti `FiniteLocallyFreeSheaf.pullbackDeterminantIso`;
 AlgebraicVectorBundles §3.2 (`FiniteLocallyFreeSheaf.pullbackDetIso`).
 
@@ -2885,8 +2890,10 @@ surface as an intersection of two quadrics and its cone degenerations (§9.4).
 ### Dependencies
 
 Layers 5 and 7; EllipticKTheory §6.2; SchemeAndStackFoundations §2.20, §4.9, §4.13,
-§5.7–§5.10; AlgebraicModuliForArithmeticGeometryPartII §4.5; AlgebraicVectorBundles §3.2; NeronModelsAndSemistableAbelianVarietiesPartII §4.16; RootSystems
-§3.1, §3.3.
+§5.7–§5.10; AlgebraicModuliForArithmeticGeometryPartII §4.5; AlgebraicVectorBundles §3.2;
+NeronModelsAndSemistableAbelianVarietiesPartII §4.16;
+`TauCeti.DynkinType.norm_rootLattice_eq_two_iff` and
+`TauCeti.DynkinType.representationNumber_rootLattice_two`.
 
 ## Layer 10: families of plane-marked elliptic pairs
 
@@ -3554,8 +3561,8 @@ It does not own, and imports by name and section:
   a field; modifications and blow-ups (§4.11); regular schemes and
   Serre's criterion (§4.13); the dualising sheaf (§2.20); Picard groups and Picard stacks
   (§3.4, §3.7); `K_0` (§5.7); the surface pairing (§5.9); adjunction, Riemann–Roch, Noether's
-  formula, the Hodge index theorem and Nakai–Moishezon (§5.10); deformation functors
-  (§4.3–§4.6);
+  formula, the Hodge index theorem and Nakai–Moishezon (§5.10); Enriques' ruledness theorem
+  (§5.13); deformation functors (§4.3–§4.6);
 - the contraction of an exceptional curve of the first kind over a noetherian base and the
   resolution of an excellent surface (EllipticKTheory §6.5 `globalExceptionalContraction`, §6.2
   `excellentSurfaceResolution`);
@@ -3582,7 +3589,7 @@ It does not own, and imports by name and section:
   except §11.4;
 - fans (Tau Ceti `TauCeti.Toric.Fan`), toric schemes over an arbitrary coefficient ring, their
   regular coordinates, the ideals of their boundary intersections, their properness and their
-  boundary (ShimuraCompactifications §0.10, §0.12, §0.16–§0.18), invariant divisors, character
+  boundary (ShimuraCompactifications §0.10, §0.12, §0.16–§0.18, §0.22), invariant divisors, character
   frames of invariant line bundles and the presentation of the class group over a field
   (AnalyticToricGeometryPartII §0.1, §0.5, §0.6; the orbit–cone correspondence of §0.7 there
   is a statement about complex analytic orbits and is not used: §4.2 derives the intersections
@@ -3661,7 +3668,7 @@ import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 open TauCeti
 open scoped BigOperators
 
-namespace LogCalabiYauPairs
+namespace TauCetiRoadmap.LogCalabiYauPairs
 
 theorem cycle_classes_independent_and_saturation_index_sq_dvd
     {V : Type*} [AddCommGroup V] [Module ℚ V]
@@ -3669,15 +3676,13 @@ theorem cycle_classes_independent_and_saturation_index_sq_dvd
     (n : ℕ) [NeZero n] (D : ZMod n → L)
     (hD : ∀ i j, L (D i) (D j) = (-2 : ℚ) * (if i = j then 1 else 0)
       + (if j = i + 1 then 1 else 0) + (if j = i - 1 then 1 else 0))
-    (hprim : ∀ (k : ℤ) (y : L), (∑ i, D i) = k • y → IsUnit k)
-    (heven : ∀ x : L, L x (∑ i, D i : L) = 0 →
-      ∃ m : ℤ, L x x = 2 * m) :
+    (hprim : ∀ (k : ℤ) (y : L), (∑ i, D i) = k • y → IsUnit k) :
     let M := Submodule.span ℤ (Set.range D)
     let s := Nat.card (Submodule.torsion ℤ (L ⧸ M))
     LinearIndependent ℤ D ∧ s ^ 2 ∣ n := by
   sorry
 
-end LogCalabiYauPairs
+end TauCetiRoadmap.LogCalabiYauPairs
 ```
 
 ## Exact supplier contracts
@@ -3748,16 +3753,11 @@ criterion, and `bertini_smoothness`, used in §11.3); §4.14 (`hilbert_quot_sche
 Hilbert scheme of a projective bundle, separated; §10.4); §4.17 (`IsStrictNormalCrossings`,
 `IsNormalCrossings`, `nc_to_snc`: the absolute
 notions, defined by regular intersections, which the notions of §1.1 imply and with which they
-agree over a perfect field); §5.7 and §5.8 (`K_0`, `K0.det`, the resolution property and
-`K0.toG0_bijective`, Riemann–Roch); §5.9 (`Chow.intersectionNumber`); §5.10
+agree over a perfect field); §5.7 and §5.8 (`K_0`, `Chow.K0.det`, the resolution property and
+`Chow.K0.toG0_bijective`, Riemann–Roch); §5.9 (`Chow.intersectionNumber`); §5.10
 (`adjunction`, `surface_riemann_roch`, `hodge_index`, `nakai_moishezon`, numerical
-equivalence).
-
-What SchemeAndStackFoundations must provide (gap:enriques-ruledness), the contract that
-K3Surfaces also names: for every smooth projective surface `S` over an algebraically closed
-field of any characteristic with `h⁰(S, ω_S^{⊗n}) = 0` for every `n > 0`, `S` is birational to
-`C × ℙ¹` for a smooth projective curve `C`, and `h¹(S, 𝒪_S) = g(C)`. It is used only in §5.3,
-item 4.
+equivalence); §5.13 (Enriques' ruledness theorem over an algebraically closed field of any
+characteristic, used in §5.3, item 4).
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
@@ -3822,14 +3822,8 @@ boundary components indexed by `J` has ideal `(x_j : j ∈ J)`); §0.16
 (`TauCeti.Toric.finiteFanScheme`: the toric scheme of a finite fan over every commutative
 ring, its charts, their gluing along faces, torus action and coefficient change, and its
 agreement with the complex realisation); §0.17 (properness for a complete fan); §0.18 (the
-boundary in regular charts): §4.2 and Layer 7, with the coefficient ring a field.
-
-What ShimuraCompactifications must provide (gap:toric-field-fibres), the contract that
-AnalyticToricGeometryPartII also names: for every field `k` and every nonempty finite rational
-fan, the toric scheme over `k` is normal and geometrically integral and the closures of the ray
-orbits are prime divisors with pairwise distinct generic points, compatibly with the chart
-gluing of §0.16 and with field extension. It is used in §4.2 and §7.1 through
-AnalyticToricGeometryPartII §0.1.
+boundary in regular charts); §0.22 (normal and geometrically integral field fibres, prime ray
+divisors and their compatibility with field extension): §4.2 and Layer 7.
 
 ### From TauCetiRoadmap.LogPluricanonicalForms
 
@@ -3939,7 +3933,7 @@ AlgebraicTopology §6.4 (Poincaré–Lefschetz duality) and DeRhamCohomologyAndD
 ## References
 
 - P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971): (3.1.2), Proposition (3.1.3),
-  (3.1.5), Théorème (3.2.5), Corollaire (3.2.14).
+  (3.1.4), (3.1.5), (3.1.5.2), Théorème (3.2.5), Corollaire (3.2.14).
 - M. Demazure, *Surfaces de Del Pezzo II, III*, Séminaire sur les singularités des surfaces
   1976–1977 (Lecture Notes in Math. 777): II, Théorèmes 1 and 2, Proposition 4; III,
   Définition 1, Théorème 1, Proposition 2, §4; IV, §0 (the correction to III in positive
@@ -3959,20 +3953,21 @@ AlgebraicTopology §6.4 (Poincaré–Lefschetz duality) and DeRhamCohomologyAndD
 - P. Hacking, S. Keel, *Mirror symmetry and cluster algebras*, Proc. ICM 2018, Vol. 2: footnote
   1, Definitions 2-1, 2-3, 2-4, 2-7, 3-1, 3-8, Remark 2-2, Examples 2-5, 2-6, 2-9, 3-3, 3-9,
   3-10, Proposition 2-10, Lemma 3-4, §3.1–§3.4, equation (3-7).
-  [Author's copy](https://paulhacking.github.io/icm.pdf).
+  The [author's copy](https://paulhacking.github.io/icm.pdf) uses dots in these item numbers
+  (for example, Definition 2.1 and equation (3.7)).
 - J. Kollár, S. Mori, *Birational geometry of algebraic varieties* (1998): Definitions 2.25,
   2.34, 2.37, Lemmas 2.29, 2.45.
 - J. Kollár, C. Xu, *The dual complex of Calabi–Yau pairs*, Invent. Math. 205 (2016),
   arXiv:1503.08320: Definition 9.
 - C. Liedtke, *Algebraic surfaces in positive characteristic*, arXiv:0912.4291v4: Theorems
-  4.2, 4.4, 4.5, 4.6, Theorem 5.1, Corollary 5.2, §5.3 (Ogg's formula).
+  4.2, 4.4, 4.5, 4.6, Theorem 5.1, Corollary 5.2, §5.3 (Ogg's formula), Definition 7.5.
 - E. Looijenga, *Rational surfaces with an anti-canonical cycle*, Ann. of Math. 114 (1981):
   Chapter I, Proposition (5.2), Theorem (5.3).
 - E. Looijenga, appendix to I. Naruki, *Cross ratio variety as a moduli space of cubic
   surfaces*, Proc. London Math. Soc. 45 (1982).
 - J.-Y. Mérindol, *Les singularités simples elliptiques, leurs déformations, les surfaces de
   del Pezzo et les transformations quadratiques*, Ann. Sci. ÉNS 15 (1982): Proposition 1.7,
-  §2.1–§2.3, §4.6.
+  §2.1–§2.3, Théorème 4.5 (1).
 - Y. Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*, Selecta Math.
   (N.S.) 30 (2024), article 19, arXiv:2008.11219: Proposition 3.8, Theorems 3.31 and 3.32,
   Appendix A.

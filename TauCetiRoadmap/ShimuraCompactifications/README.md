@@ -637,6 +637,36 @@ morphisms; torsors and their pushout).
 - The `G_m`-torsor with weight-one line `L` is `Spec ⊕_{n ∈ ℤ} L^{⊗n}`; it has a global nonvanishing
   weight-one function only when `L ≅ O_Z`.
 
+### 0.22 Normality and prime boundary divisors over a field
+
+Let `k` be a field and `Σ` a nonempty finite rational fan in the lattice `N` with dual `M`.
+Prove that the scheme `X_{Σ,k}` of 0.16 is normal and geometrically integral. For each ray
+`ρ`, let `O(ρ)` be the closed stratum of the ray chart `U_{ρ,k}` from 0.11. Its closure
+`D_ρ` in `X_{Σ,k}` is a prime divisor. The map from rays to its codimension-one generic
+points is injective, and the divisors commute with field extension under the chart
+identifications of 0.16. Use `finiteFanScheme` and its ray charts throughout.
+
+For a cone `σ`, the ring `k[σ^∨ ∩ M]` inside the fraction field of `k[M]` is the
+intersection of `k[M]` with the subrings `k[ρ^∨ ∩ M]` for rays `ρ` of `σ`, by the
+monomial basis and the ray inequalities. Each ray ring is a polynomial ring in one
+variable over a Laurent polynomial ring, by 0.10, hence integrally closed. The charts
+remain domains over any extension of `k` and share the dense open split torus, giving
+geometric integrality. On each chart for a cone containing `ρ`, the divisor has the
+monomial ideal spanned by characters of strictly positive pairing with the primitive
+generator of `ρ`. Its quotient is the domain for the face monoid of pairing zero, as
+in 0.4–0.5. On a chart whose cone omits `ρ` the divisor is empty. These descriptions
+glue under face localization and commute with field extension by 0.7. On the ray chart
+the ideal is the principal ideal of the boundary coordinate, so its generic point has
+codimension one. Distinct ray charts meet in the torus, which contains neither generic
+point. See [Lan], 6.1.1.7–6.1.2.8 for the chart and stratum construction.
+*Needs:* 0.4–0.5, 0.7, 0.9–0.11, 0.16.
+
+**Checks.**
+
+- The fan of the zero cone gives the split torus with no ray divisors.
+- In the first quadrant of `ℤ²` the two divisors are the two axes of `𝔸²_k`. Their generic
+  points remain distinct over every extension of `k`, even though the axes meet at the origin.
+
 ### Examples
 
 - Over `ℤ/4`, the ray chart `(ℤ/4)[q]` has closed stratum `ℤ/4` and boundary quotient keeping `2`.
