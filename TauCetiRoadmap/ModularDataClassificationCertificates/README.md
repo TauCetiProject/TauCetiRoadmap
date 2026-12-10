@@ -42,6 +42,38 @@ These are arithmetic suppliers rather than new headline targets.
 *Needs:* Mathlib cyclotomic fields, primitive roots, embeddings and matrices.
 Source: Ng–Rowell–Wen v2, Proposition II.1 items 4,6–7.
 
+#### Raw squared-dimension and Galois denominator adapters
+
+Bind the native squared dimension `Σ_j d_j conj(d_j)` to II.1(3).
+The equality with `Σ_j d_j²` consumes the actual real-dimension condition.
+For an exact normalized lift and the same distinguished unit u, II.4(12)
+requires the entire u-row to be all real or all imaginary, with every entry
+nonzero. Its ratios d_j=s_uj/s_uu are therefore real and nonzero, d_u=1,
+and the supplied unit-ratio integrality places them in O_N⊂Q_N, with raw
+N=ord(T). This does not place the normalized s entries or D itself in Q_N.
+
+Using exact field representatives define δ_N=Σ_j d_j² in Q_N. Its fixed
+complex embedding is the raw D², positive and at least 1; closure of O_N
+under sums and products gives δ_N∈O_N. Every raw-field automorphism σ is
+injective, hence σ(δ_N), σ(d_j) and their products are nonzero. Prove exact
+inverse/Galois transport for the existing Verlinde and indicator denominators.
+No extra guarded admissibility condition is needed for these nonzero values.
+The literal distinct-conjugate norm is not an ambient-field norm with repeated
+factors. Transport involving D or normalized entries requires its own field
+extension and embedding adapters; raw N is not replaced by a lift level.
+
+With the additional unitary lift condition, the same row gives
+`D²=1/|s_uu|²`. It is `1/s_uu²` in the real case and `−1/s_uu²` in the
+imaginary case. Rank-one raw S=T=1, D=1 with normalized s_uu=−i tests the
+necessary minus sign. Nonzero ratios σ(δ_N)/δ_N are field units; integrality
+of a quotient and its inverse, hence being an O_N unit, require separate
+proofs. Positive sums of integral real squares alone do not supply them.
+
+*Needs:* exact raw reconstruction, whole-row phase, raw O_N witnesses,
+field embeddings and automorphism injectivity. Source: II.1(3–4,6–9),
+II.4(1,12–13). These are proposed arithmetic adapters, not completed native
+proofs, positivity of every d_j, or categorical-realization criteria.
+
 ### 1.2 Admissibility and numerical fusion
 
 Define the proposed predicate NRWAdmissible by **all ten items of Proposition II.1**, adopting:
@@ -392,6 +424,59 @@ identity, primitive local eigenvalue existence and the square-unit
 cardinalities. Source: II.4(1), equations (14)–(15),(24)–(29). The
 prime-power bound is the elementary derived theorem above. The argument
 also applies with r in place of 12 in the square-unit inequality.
+
+**Refinement by an additive orbit budget.** For an actual rank-r linear
+representation of SL₂(ℤ/n) with exact translation order n, partition its
+distinct eigenvalues into square-unit orbits. For each p^e exactly dividing n
+whose local square-unit cardinality c_p(e)>1, assign one orbit containing an
+eigenvalue with primitive p^e-primary part. Eigenvalue order is constant on
+an orbit, so a representative is simultaneously primitive at all its assigned
+primes. Independent CRT choices give at least the product of their c_p(e)
+elements in that orbit. For factors at least 2, product≥sum. Summing over
+the orbit partition therefore proves
+`Σ_{p^e || n, c_p(e)>1} c_p(e)≤r`.
+Cardinality-one factors must not be charged; no globally primitive eigenvalue
+is assumed. Multiplicities leave the number of distinct eigenvalues at most r.
+
+For d|C let cost(d) be this sum and define
+`K_r^budget={d>0 : d|C and cost(d)≤r}`. This is a necessary level superset.
+Divisibility makes cost nonincreasing, so the actual N|n_α adapter puts raw N
+in the same rank-r set. Every lift must satisfy the condition separately.
+The proposed finite-arithmetic targets are:
+
+| r | cardinality of K_r^budget | largest member |
+| --- | ---: | ---: |
+| 1 | 8 | 24 |
+| 2 | 18 | 120 |
+| 3 | 30 | 168 |
+| 4 | 34 | 240 |
+| 5 | 57 | 840 |
+| 6 | 71 | 840 |
+| 7 | 87 | 1680 |
+| 8 | 124 | 2520 |
+| 9 | 155 | 3360 |
+| 10 | 196 | 9240 |
+| 11 | 263 | 10920 |
+| 12 | 298 | 18480 |
+
+Prove these finite integer targets by exact enumeration or the nine-prime,
+thirteen-budget recurrence: for prime prefix j and exact cost b, counts sum
+the preceding counts at b−w_p(e), while maximal products maximize
+p^e times the preceding product over reachable states. Absent and present
+zero-cost exponents are distinct choices. The rank-twelve maximum is
+2^4·3·5·7·11 with cost 12. External exact arithmetic has been crosschecked;
+the representation/orbit assembly and kernel verification remain obligations.
+No surviving level is asserted to occur. In rank one the budget retains
+8 and 24, while the scalar S/T presentation forces exact order to divide 12;
+this explicitly tests the difference between a necessary set and realization.
+This is a derived spectral bound, not the published complete modular-data
+list or an irreducible-model completeness theorem. Levels 5,7,14 remain.
+
+*Needs:* the preceding exact-order/congruence and prime-cardinality suppliers,
+orbit partition, assigned primitive parts, CRT injection and the integer
+product/sum lemma. The original conductor/model proof owner is retained;
+the arithmetic table does not discharge §3.3.2's complete models or finite
+raw-fiber hypotheses.
 
 #### 3.3.2 Complete model and compatible-basis hypotheses
 
