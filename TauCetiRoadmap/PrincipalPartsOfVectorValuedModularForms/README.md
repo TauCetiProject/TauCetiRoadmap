@@ -248,8 +248,8 @@ Taking p to be the constant coordinate basis gives actual Φ with
 This initial surjectivity construction consumes scalar J and actual Θ only.
 It neither assumes vector `ℂ[J]` freeness nor changes the fixed ρ basis.
 The coarse quotient coordinate and its simple width-one cusp pole are
-already supplied by FuchsianOrbifolds §§6.2–6.4 and pinned Tau Ceti
-`f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. In `TauCeti.ModularGroup`,
+already supplied by FuchsianOrbifolds §§6.2–6.4 and Tau Ceti.
+In `TauCeti.ModularGroup`,
 `jBiholomorph`, `jBiholomorph_ρ`, `jBiholomorph_I` and
 `localMultiplicity_jSphere_ofCusp` in
 `TauCeti/Analysis/Complex/Fuchsian/LevelOne/Sphere.lean` give the
@@ -685,6 +685,120 @@ holomorphic/cusp-growth identification from QSeries §§8.1, 8.4a.
 12: a strict polar coefficient at q⁻¹ pairs with Δ's q coefficient 1, so that
 principal part is not realizable. This supplies a generic non-realizability
 example without imposing unitarity or finite-image hypotheses on general λ.
+
+## Layer 4: independently bounded spaces and finite comparisons
+
+### 4.1 Bounded principal image and kernel coordinates
+
+Fix an integral weight k, an actual full-group representation ρ, its compatible
+value subspace, a specified translation eigenbasis and an arbitrary chosen
+exponent λ with exp(2πiλ)=ρ(T). Retain the actual weak-form carrier W and exact
+principal linear map P_λ of §1.1. A chosen exponent is data; §2.1's existence of
+some bijective exponent Λ does not make the supplied λ bijective. In particular,
+ker P_λ=M^(λ+I)_k(ρ) can be nonzero. Here M^η membership means no negative integer
+indices in the η-gauge; for general η it does not mean bounded at the cusp in
+actual exponents. Constants belong to ker P_(-1) in the trivial weight-zero case.
+
+Independently supply componentwise integers N_i≥0 with the uniform statement
+`∀F, Allowed(F) → ∀i,n, n<−N_i → a^λ_F,i(n)=0`.
+Allowed is defined before selecting parameters, and includes actual membership,
+the prescribed transformation law and any normalization/additional predicates.
+A real bound on actual exponents must first be converted using Re(λ_i+n); an
+integer gauge bound is not silently substituted for it. A positive lower cutoff
+also imposes the corresponding finitely many zero conditions at nonnegative
+indices. Changing the basis or exponent requires exact transport of these bounds.
+
+Let Q_N⊆PP consist of vectors supported at gauge indices −N_i,…,0, including
+zero, and let W_N=P_λ⁻¹(Q_N). The finite space Q_N has dimension Σ_i(N_i+1).
+Assuming the finite-kernel theorem of §2.1, define
+`K=ker P_λ` and `R_N=range(P_λ)∩Q_N`.
+The target is the exact sequence `0→K→W_N→R_N→0`, hence
+`dim W_N=dim K+dim R_N≤dim K+Σ_i(N_i+1)`.
+This is a finite-dimensional complex space. The potentially proper image R_N,
+not all Q_N, indexes realizable bounded principal data; §3.2's complete dual
+obstruction may characterize that image once its own providers are proved.
+
+Choose a basis p_a of R_N and actual lifts X_a∈W_N with P_λ X_a=p_a. Choose an
+actual basis H_b of K. The parameterization target is
+`∀F∈W_N, ∃! (z,t)∈ℂ^a×ℂ^b, F=Σ_a z_a X_a+Σ_b t_b H_b`.
+Its reverse direction proves that every displayed combination belongs to W_N.
+Every Allowed object is therefore covered, with its extra predicates pulled back
+through this exact actual-function identity. No arbitrary principal part is
+assumed realizable, and no additional predicate is inferred merely from the
+linear parameterization. Linear coefficient normalizations give affine equations
+in (z,t); their solution set may be empty or have positive dimension.
+
+The kernel coordinates can be read from finitely many additional positive-index
+coefficients. Prove their linearity on W and the analytic separation statement:
+if P_λF=0 and all positive-index coefficients vanish, F=0. Finite-dimensionality
+of K then permits a finite coefficient set A separating K. With an actual kernel
+basis, the coefficient matrix on A must have full column rank, or a checked left
+inverse. Principal data and these additional coefficients form an injective
+augmented key on W_N. The resulting identity
+`coeff_A(F)=coeff_A(X)z+coeff_A(H)t`
+keeps kernel freedom explicit. Existence of some finite A supplies neither a
+prescribed cutoff nor a numerical rank certificate; both require their own proof.
+For the unitary weight-zero actual-polar convention, VectorValuedModularFunctions §§2.2/3.2 separately use
+an actual-exponent-zero vector to kill invariant constants. That vector is not an
+arbitrary gauge's index-zero coefficient and is not a general-weight substitute.
+
+If a proved bijective Λ is used instead, its kernel is zero and reconstruction
+comes from P_Λ⁻¹. In the same diagonal basis write λ_i=Λ_i+ℓ_i with exact integers
+ℓ_i. The conversion is `a^λ_i(n)=a^Λ_i(n+ℓ_i)`; the original lower bound becomes
+`a^Λ_i(u)=0 for u<ℓ_i−N_i`. If ℓ_i−N_i>0, retain its extra nonnegative-index
+zero conditions. Do not replace the original family by an unrestricted Λ-prefix
+or assume trace equality makes Λ bijective. Identifying the specified preimage
+generators remains stronger than the existential polynomial-basis headline.
+
+Even fixed ρ and k do not give a uniform pole bound: for trivial ρ, k=0,
+`J^m` for m≥0 are actual weak forms with leading term q^(−m), where
+J is the native invariant q^(−1)+744+…. More generally multiplying a nonzero
+actual weak form by J^m preserves ρ and k while increasing its cusp pole.
+Thus rank, translation order, central compatibility and a fixed index constant
+do not bound N_i. If the input class also varies a specified scalar parameter c,
+weights, exponents or their integer lifts, admissible ranges and exact no-loss
+transport need independent bounds. The index constant c(ρ,k) is fixed by ρ,k;
+it is not an extra free parameter. No particular numerical ranges are inserted.
+
+Finite complex coordinates are not a finite integer candidate set. Integrality
+of Fourier coefficients does not make coordinates in an arbitrary complex basis
+integral. An exact lattice/coordinate identification, integral-coordinate witnesses
+and independently proved bounded ranges are needed before finite integer
+enumeration; integrality alone leaves infinitely many integer vectors.
+
+### 4.2 Qualified finite equality and degenerate coordinate cases
+
+| Branch | Required qualified statement | Boundary |
+| --- | --- | --- |
+| Principal/augmented comparison | Both objects are actual members with the same data; use a proved bijective P_Λ or the proved kernel-separating coefficient map above, retaining their cutoffs and exact identities. | This route consumes its own injectivity theorem. It has no unconditional finite-prefix rule and does not require a new congruence hypothesis. |
+| Native scalar finite-coefficient comparison | VectorValuedModularFunctions §§4.1–4.2 require actual holomorphy, full transformation laws, all-cusp growth, independent Γ(L)⊆kerρ, L>0, and all-cusp Δ^m pole clearing with k+12m≥0. | At the native strict width L use B=((k+12m)·index Γ(L)).toNat/12 and compare scalar Laurent indices −mL≤ℓ≤B−mL. Index, width and every cusp bound belong to that same subgroup. An infinity-only bound, finite image or finite T-order does not supply these inputs. |
+| Exact ODE jet comparison | ModularCovariantDifferentialEquations Layer 4 requires two actual solutions of the exact analytic equation, regular-domain coefficients, a regular initial point and matching full initial jets. | A fitted operator, matching q-prefix or local slit-disc solution does not establish the equation, prescribed global representation or global modular membership. |
+| Repeated translation eigenvalues | Keep a fixed eigenbasis and exact inverse/transport maps; allow mixing within an equal-eigenvalue block with its integer-lift coefficient transport. | Do not infer independence of scalar component functions from translation-eigenvalue multiplicities; retain exact component relations and effective value rank. Old component cutoffs require transport after mixing. Jordan blocks require their separate logarithmic carrier. |
+| Zero coordinates / dimension zero | Zero components have all coefficients zero and no leading exponent; a zero compatible space has only the zero form and empty parameter indices. | No indicial-root test is applied to a zero component. A nonzero normalization in the zero space is inconsistent. |
+| Linear value relations | Retain any exact component relations or the actual stable value subspace; choose bases of W_N, K and R_N, not a presumed basis of component functions. | Parameter counts are dim W_N and dim K, not ambient rank. ModularCovariantDifferentialEquations §§2.2/3.1 use the effective value rank for each nonzero function; no full-span assumption is added. |
+| Reducible, direct-sum and tensor data | Retain every allowed reducible representation. A direct-sum identification must transport the exact value spaces, exponents, normalization and bounds; a tensor-product construction must retain the resulting weight, coefficient convolution and pole bounds. | Decomposition is not a new equivalence by default. A finite-list reduction through a decomposition requires both no-loss reconstruction and exact preservation of the independently specified allowed predicate. |
+
+### 4.3 Providers, source qualification and dependency order
+
+| Provider | Direct owner / exact source | Status |
+| --- | --- | --- |
+| Actual carrier, exact coefficient linearity and analytic separation | PrincipalPartsOfVectorValuedModularForms §1.1 / acceptance dictionary; VectorValuedModularFunctions §2.1 with QSeriesPartitionsAndMockModularForms §§8.1,8.4a | OPEN |
+| Finite kernel for arbitrary λ; some chosen bijective Λ | PrincipalPartsOfVectorValuedModularForms §2.1, Gannon Theorem 3.2(a),(b) | OPEN; Gannon gives a sketch referring to an in-preparation source |
+| Q_N support adapter, bounded preimage/image/kernel sequence, actual lifts and parameter basis | This layer; native submodules/Finsupp/finite-dimensional linear algebra | OPEN; consumes finite kernel, not the explicit index formula or polynomial freeness |
+| Finite positive-coefficient augmentation | This layer; analytic separation plus finite-dimensional kernel duality; Gannon 3.5 proof's coefficient-pivot argument gives source context | OPEN; no explicit cutoff or numeric rank supplied |
+| Actual chosen-bijective reconstruction | PrincipalPartsOfVectorValuedModularForms §§2.2–2.4, Gannon Theorem 3.3(a) and Proposition 3.1 | OPEN; normalized actual columns and the separate index/trace criterion retain their hypotheses |
+| Scalar finite comparison and regular ODE comparison | VectorValuedModularFunctions §§4.1–4.2; ModularCovariantDifferentialEquations Layer 4 | OPEN adapters; native Sturm / ordinary ODE suppliers do not discharge membership inputs |
+| Uniform bounds and any integer lattice/finite box | Independently specified Allowed-input class and its exact transport | OPEN; not obtained from fixed ρ, finite rank or finite translation order |
+
+DAG: actual carrier/coefficients + independent bounds → Q_N and W_N;
+finite kernel + finite Q_N → bounded parameterization; analytic coefficient
+separation + finite kernel → augmentation. A chosen-bijective reconstruction is
+an alternative after its own existence theorem, not a prerequisite of bounded
+finite-dimensionality. Scalar-Sturm and exact-ODE comparison remain separate
+qualified consumers. No finite-prefix, sample or integer-candidate result supplies
+an upstream actual membership or uniform-bound theorem.
+
+*Source qualification:* Gannon2013 §3.2/Theorem 3.2(a),(b), equation (23), §3.3/Theorem 3.3(a), Definition 3.1, and Theorem 3.5's coefficient-pivot proof. The bounded preimage and augmentation implications above are conditional finite-dimensional linear algebra targets derived here; the finite kernel, actual coefficient dictionary and analytic separation remain independent obligations. No positive-tail or arithmetic classification theorem is attributed to those statements. Proposed implementation files are BoundedPrincipalParts.lean and AugmentedCoordinates.lean under the existing principal-parts location; neither reimplements the actual carrier or general integer enumeration.
 
 ## Dependency DAG and implementation files
 
