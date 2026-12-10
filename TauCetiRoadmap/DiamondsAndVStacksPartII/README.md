@@ -80,7 +80,7 @@ Applications include DiamondsAndVStacks D6.9, the rigid seminormalization compar
 
 p is topologically nilpotent on X and X', since both lie over Spa(ℚ_p, ℤ_p).
 
-*Proof sketch.* Compare stalks. For a point x of an analytic pre-adic space, the kernel of `O⁺_(X,x)` → κ(x)⁺ consists of germs g with |g(x)| = 0; each lies in p^n `O⁺_(X,x)`, because g/p^n is bounded by 1 on the rational neighbourhood {|g| ≤ |p^n|} of x. Hence `O⁺_(X,x)`/p^n = κ(x)⁺/p^n = K(x)⁺/p^n, the last since K(x)⁺ is the completion of κ(x)⁺ for a topology in which p is topologically nilpotent. The hypothesis identifies K(x')⁺/p^n with K(x)⁺/p^n compatibly with the map of stalks, and f is a homeomorphism, so the sheaf map is an isomorphism.
+*Proof sketch.* Compare stalks; they and the maps between them are computed on affinoid charts Spa(A, A⁺), which are locally affinoid pre-adic spaces in the sense of AdicSpacesPartII R0.21. For a point x of an analytic pre-adic space, the kernel of `O⁺_(X,x)` → κ(x)⁺ consists of germs g with |g(x)| = 0; each lies in p^n `O⁺_(X,x)`, because g/p^n is bounded by 1 on the rational neighbourhood {|g| ≤ |p^n|} of x. Hence `O⁺_(X,x)`/p^n = κ(x)⁺/p^n = K(x)⁺/p^n, the last since K(x)⁺ is the completion of κ(x)⁺ for a topology in which p is topologically nilpotent. The hypothesis identifies K(x')⁺/p^n with K(x)⁺/p^n compatibly with the map of stalks, and f is a homeomorphism, so the sheaf map is an isomorphism.
 
 For example, for the identity of X the comparison is the identity of O⁺_X/p^n. For X' = Spa(ℚ_p, ℤ_p) and X = Spa(ℚ_p(√p), ℤ_p[√p]) the map is a homeomorphism of one-point spaces, the residue fields differ, and ℤ_p/p → ℤ_p[√p]/p is not an isomorphism: the hypothesis is needed.
 
@@ -747,7 +747,7 @@ Applications include Gleason Definition 4.18: formal neighbourhoods of locally c
 
 **Theorem.** Let 𝔛 be a separated formal scheme over ℤ_p, locally Spf A with A complete and separated for a finitely generated ideal of definition I containing p, and let 𝔛^ad = t(𝔛) be its pre-adic space. Then 𝔛^♢ := (𝔛^ad)^♢ is a prekimberlite with (𝔛^♢)^red = (𝔛_red)^perf, its counit is the closed immersion ((𝔛_red)^perf)^⋄ → 𝔛^♢ of the non-analytic locus, and (𝔛^♢)^an = (𝔛^ad_a)^♢ is the diamond of the analytic locus.
 
-Here formal schemes have the Zariski-sheaf description on p-nilpotent algebras of GLE Convention 1, without local noetherianity, using AdicSpacesPartIII F0.3's finite-ideal carrier: a formal scheme is the colimit of its thickenings, locally Spec(A/Iⁿ⁺¹), and its morphisms are the compatible systems of morphisms of thickenings (AdicSpacesPartIII F0.3, *thickening-colimit-finite-ideal-type* and *morphisms-as-compatible-systems-finite-ideal-type*), so Spf A has the value colimₙ Hom(A/Iⁿ, B) on Spec B for B with p nilpotent. Separated means 𝔛_red is a separated scheme. The reduction interface and fully faithful pre-adic comparison t use AdicSpacesPartIII F0.3/R2.3 (gap:finite-ideal-formal-schemes); t restricts on locally noetherian objects to R2.3's functor.
+Here formal schemes have the Zariski-sheaf description on p-nilpotent algebras of GLE Convention 1, without local noetherianity, using AdicSpacesPartIII F0.3's finite-ideal carrier: a formal scheme is the colimit of its thickenings, locally Spec(A/Iⁿ⁺¹), and its morphisms are the compatible systems of morphisms of thickenings (AdicSpacesPartIII F0.3, *thickening-colimit-finite-ideal-type* and *morphisms-as-compatible-systems-finite-ideal-type*), so Spf A has the value colimₙ Hom(A/Iⁿ, B) on Spec B for B with p nilpotent. Separated means 𝔛_red is a separated scheme. The reduction 𝔛_red is that of AdicSpacesPartIII F0.11; the fully faithful pre-adic comparison t uses AdicSpacesPartIII F0.3/R2.3 (gap:finite-ideal-formal-schemes); t restricts on locally noetherian objects to R2.3's functor.
 
 *Proof sketch.* v-locally formal: 𝔛^♢ is covered by the Spd(A) of affine opens Spf A. Reduction: D8.6 gives (𝔛^♢)^red = (𝔛^na,♢)^red = (𝔛_red)^perf; the counit is the map of the non-analytic locus, a closed immersion (Gleason Proposition 1.21(6); DiamondsAndVStacks D6.6 the formal complement comparison). Separatedness over Spd ℤ_p: quasiseparatedness from quasicompactness of affine intersections and representability of the diagonal; the valuative criterion (DiamondsAndVStacks D3) reduces to separatedness of 𝔛_red via maps Spf(K⁺) → 𝔛 as pairs of a map from Spf(O_K) and a map from Spec(K⁺/K°°). The closed counit already established is a monomorphism. Apply D8.12 to obtain formal adicness of the diagonal, and combine it with separatedness proved above. This proves formal separatedness without assuming that the structure map to Spd ℤ_p is formally p-adic.
 
@@ -761,7 +761,7 @@ For example, for 𝔛 = Spf ℤ_p⟨T⟩ the prekimberlite is Spd(ℤ_p⟨T⟩) 
 
 Applications include SW20 Proposition 18.4.1: the source category of the full-faithfulness theorem; Gleason Corollary 4.28: étale formal neighbourhoods of formal schemes are formal schemes.
 
-*Needs:* D9.6, D8.6, D8.11, AdicSpacesPartIII F0.3, AdicSpacesPartIII F0.3 *thickening-colimit-finite-ideal-type*, AdicSpacesPartIII F0.3 *morphisms-as-compatible-systems-finite-ideal-type*, AdicSpacesPartIII R2.3, DiamondsAndVStacks D6.6, DiamondsAndVStacks D3.8, D8.12, AdicSpacesPartIII F0.3/R2.3 (gap:finite-ideal-formal-schemes).
+*Needs:* D9.6, D8.6, D8.11, AdicSpacesPartIII F0.3, AdicSpacesPartIII F0.3 *thickening-colimit-finite-ideal-type*, AdicSpacesPartIII F0.3 *morphisms-as-compatible-systems-finite-ideal-type*, AdicSpacesPartIII R2.3, AdicSpacesPartIII F0.11, DiamondsAndVStacks D6.6, DiamondsAndVStacks D3.8, D8.12, AdicSpacesPartIII F0.3/R2.3 (gap:finite-ideal-formal-schemes).
 
 (GLE, §4.3, Convention 1, Proposition 4.16 and Proposition 4.17 with proof, pp. 30–31; SW13, §2.2, Proposition 2.2.1, p. 15.)
 
@@ -1332,7 +1332,7 @@ For example, for 𝔛 = Spf ℤ_p⟨T⟩, sp on the generic fibre is the reducti
 - For Spf ℤ_p[[T]], two rational charts, using p and T, cover the analytic part; the T-chart has characteristic-p points.
 - For the zero ring there are zero analytic charts with nonempty spectrum and the specialization map ∅ → ∅ is quasicompact. Finite generation cannot be replaced in this proof by an infinite list of generators.
 
-*Needs:* D9.7, D11.1, D11.3, AdicSpacesPartIII R2.4, AdicSpacesPartIII R2.3, DiamondsAndVStacks D6.5, AdicSpacesPartIII F0.3/R2.3 (gap:finite-ideal-formal-schemes).
+*Needs:* D9.7, D11.1, D11.3, AdicSpacesPartIII R2.4, AdicSpacesPartIII R2.3, AdicSpacesPartIII F0.11, DiamondsAndVStacks D6.5, AdicSpacesPartIII F0.3/R2.3 (gap:finite-ideal-formal-schemes).
 
 (GLE, §4.3–4.5, Propositions 4.17 and 4.31, Remark 4.37, pp. 30–35; AGLR, §2.3, footnote 1, p. 14; GLX, §3.1, ¶5–6 and diagram (3.2), pp. 17–18.)
 
@@ -1717,7 +1717,7 @@ O is a complete discrete valuation ring, flat over ℤ_p, with uniformizer π, f
 
 **Checks.**
 
-- For the identity of (F, D) the theorem returns its hypothesis. For Spd(ℤ_p⟨T⟩) → Spd ℤ_p, with reduction fibre the line over the closed point, the closed-disc tubes of D11.12 give the single tube Spd ℚ_p of Spd ℤ_p, which is connected.
+- For the identity of (F, D) the theorem returns its hypothesis. For Spd(ℤ_p⟨T⟩) → Spd ℤ_p, with reduction fibre the line over the closed point, the open-disc tubes of D11.12 at closed points make (Spd(ℤ_p⟨T⟩), closed disc) topologically normal; the tube over the whole fibre is the closed disc, which is connected and maps onto the single tube Spd ℚ_p of Spd ℤ_p, so that tube is connected.
 - Connected fibres cannot be dropped. For 𝔛 = Spf ℤ_p⟨x, y⟩/(x(x − p)) and 𝔛′ the disjoint union of its two components x = 0 and x = p, each Spf ℤ_p⟨y⟩, the map 𝔛′^♢ → 𝔛^♢ is surjective and (𝔛′^♢, 𝔛′^♢_η) is topologically normal (D11.15), but the reduction fibre over each closed point of the line has two points, and 𝔛^♢ is not topologically normal (D11.12).
 - Surjectivity cannot be dropped: the component x = 0 alone maps to the same 𝔛^♢ with one-point reduction fibres and connected tubes, but misses the other disc of the generic fibre, and 𝔛^♢ is not topologically normal.
 
@@ -1807,7 +1807,7 @@ R0.22 supplies, for a finite morphism of analytic adic spaces locally of finite 
 
 What AdicSpacesPartII must provide (gap:completed-residue-fields-general-universal-homeomorphisms): In R0.18, for arbitrary analytic pre-adic spaces over Spa(ℚ_p,ℤ_p), prove that a universal homeomorphism identifies completed residue fields and their chosen valuation subrings; for every proper extension of complete valued fields K ⊂ L of characteristic zero, its separation input must produce a complete algebraically closed valued extension C/K for which Spa(L,L⁺) ×_(Spa(K,K⁺)) Spa(C,C⁺) has at least two points, with compatible extending valuation subrings, without assuming L/K finite.
 
-R0.21 supplies, for any analytic pre-adic space X over Spa(ℚ_p,ℤ_p), any point x and integer n ≥ 1, the identification of the integral stalk O⁺_(X,x)/pⁿ with K(x)⁺/pⁿ naturally in X, using the chosen valuation subring, with no finite-type or finite-map assumption.
+R0.21 supplies, for any locally affinoid pre-adic space X over Spa(ℚ_p,ℤ_p) in Tau Ceti's sense (a presheaf of complete separated topological rings, covered by open affinoid subspaces), any point x and integer n ≥ 1, the identification of the integral stalk O⁺_(X,x)/pⁿ with K(x)⁺/pⁿ naturally in X, using the chosen valuation subring, with no finite-type or finite-map assumption. D7.2 applies it on affinoid charts Spa(A, A⁺) of its analytic pre-adic spaces, which are locally affinoid pre-adic spaces in R0.21's sense; stalks and the maps between them are computed on such charts.
 
 What AdicSpacesPartII must provide (gap:pseudorigid-jacobson-flatness): In R0.9 / R0.18, for a complete Tate O-algebra A admitting a noetherian ring of definition formally of finite type over the complete DVR O, prove that A is Jacobson–Tate and admits an excellent ring of definition, with maximal-support rank-one valuations dense and rational localizations again pseudoaffinoid (LOU17 Definition 4.1, Lemma 4.2 and Propositions 3.3, 4.6).
 
