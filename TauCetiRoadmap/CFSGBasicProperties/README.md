@@ -1238,7 +1238,8 @@ acting on an `n`-dimensional rational space `W`, `det(t − γ) = Σ_j (−1)^j 
 average is `Σ_j (−1)^j dim (⋀^j W)^G t^{n−j}`; hence the `Co0`-invariants in `⋀^j(Λ ⊗ ℚ)` are a line for
 `j ∈ {0, 8, 12, 16, 24}` and zero for every other `j`, and in degree `24` every element of `Co0` has
 determinant `1`. (Chenevier–Taïbi, *Siegel modular forms of weight 13 and the Leech lattice*,
-formula (1).) *Needs:* §§4.5, 8.2; Tau Ceti `TauCeti.ClassData`; Mathlib `Matrix.charpoly`.
+formula (1).) *Needs:* §§4.5, 8.2; Tau Ceti `TauCeti.ClassData`, `LinearMap.trace_exteriorPower_map`;
+Mathlib `Matrix.charpoly`, `FDRep.average_char_eq_finrank_invariants`.
 
 **Checks.**
 - The odd-degree coefficients vanish: `−1 ∈ Co0` and `tr(−γ | ⋀^j W) = (−1)^j tr(γ | ⋀^j W)`, so the
