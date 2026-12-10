@@ -341,8 +341,8 @@ finite index), `(A_{fg})₀` is the localization of `(A_f)₀` at the degree-zer
 ### Dependencies
 
 Mathlib graded rings, homogeneous ideals and `Proj`; Tau Ceti quasi-coherent algebras, relative Spec,
-weight decompositions of comodules and linear reductivity of diagonalizable groups;
-GroupSchemesOverABase §§1.1, 1.4; EquivariantIntersectionTheory §§0.1, 1.4;
+weight decompositions of comodules, linear reductivity of diagonalizable groups and the degrees of
+homogeneous units; GroupSchemesOverABase §§1.1, 1.4; EquivariantIntersectionTheory §1.4;
 SchemeAndStackFoundations §§1.13, 1.16, 1.17, 1.20–1.23, 1.26; AlgebraicVectorBundles §4.1.
 Within the layer,
 0.1 and 0.2 come first, 0.3 and 0.4 need 0.2, and 0.5 needs 0.1–0.3.
@@ -436,12 +436,16 @@ Let `Proj_X(R)` be Tau Ceti's `CategoryTheory.CommMon.relativeProj`. Prove:
   `relativeProjTwistingSheaf 1` (Abramovich–Temkin–Włodarczyk, §3.1; Quek, §4.1 (b));
 - for `d ≥ 1`, `Proj_X(R)` is also the coarse space of the stack-theoretic Proj of the Veronese algebra
   `R^{(d)} = ⊕_n R_{dn}`, through the Veronese invariance of the relative Proj (StableReduction §2.5;
-  SchemeAndStackFoundations §0.3, `relativeProj_veronese`).
+  SchemeAndStackFoundations §0.3, `relativeProj_veronese`; Tau Ceti
+  `CategoryTheory.CommMon.relativeProjVeroneseIso`, over `X` by
+  `CategoryTheory.CommMon.relativeProjVeroneseIso_hom_relativeProjToBase`).
 
 *Needs:* 1.1, 1.2; 0.3; SchemeAndStackFoundations §§0.3, 1.23 (with
 §1.26);
 StableReduction §2.5;
-Tau Ceti `CategoryTheory.CommMon.relativeProj`, `relativeProjToBase`, `relativeProjTwistingSheaf`.
+Tau Ceti `CategoryTheory.CommMon.relativeProj`, `relativeProjToBase`, `relativeProjTwistingSheaf`,
+`CategoryTheory.CommMon.relativeProjVeroneseIso`,
+`CategoryTheory.CommMon.relativeProjVeroneseIso_hom_relativeProjToBase`.
 
 **Checks.**
 - `R = 𝒪_X[T]` with `T` of degree `2`: the coarse space of `Bμ_{2,X}` is `X = Proj_X(R)`, and the
@@ -570,7 +574,9 @@ Prove:
   homogeneous elements, those of degree `m` for `d w` being those of degree `m/d` for `w` when `d ∣ m`,
   and `0` otherwise, so the grading by `w` is the `d`-th Veronese subring of the grading by `d w`,
   regraded, and `Proj` does not change under passage to a Veronese subring (StableReduction §2.5;
-  SchemeAndStackFoundations §0.3, `relativeProj_veronese`, over the affine base);
+  SchemeAndStackFoundations §0.3, `relativeProj_veronese`, over the affine base; Tau Ceti
+  `AlgebraicGeometry.Proj.veroneseIso`, over `Spec R` by
+  `AlgebraicGeometry.Proj.veroneseIso_hom_toSpecCoeff`);
 - the morphism `𝒫_S(d w) → 𝒫_S(w)`, `(L, (s_i)) ↦ (L^{⊗d}, (s_i))`, is a relative gerbe
   (AlgebraicModuliForArithmeticGeometry §4.1, `relativeGerbe`) whose relative inertia is `μ_d`, and it
   induces the isomorphism of coarse spaces above (Abramovich–Hassett, text after Definition 2.1.1); so,
@@ -580,7 +586,8 @@ Prove:
 *Needs:* 2.1; 1.2–1.4; SchemeAndStackFoundations §§0.3, 1.20, 1.21, and §1.23 through 1.3 for the
 coarse spaces (with §1.26); StableReduction §2.5;
 AlgebraicModuliForArithmeticGeometry §4.1; Mathlib `AlgebraicGeometry.Proj`,
-`MvPolynomial.weightedHomogeneousSubmodule`; Tau Ceti `AlgebraicGeometry.Proj.toSpecCoeff`.
+`MvPolynomial.weightedHomogeneousSubmodule`; Tau Ceti `AlgebraicGeometry.Proj.toSpecCoeff`,
+`AlgebraicGeometry.Proj.veroneseIso`, `AlgebraicGeometry.Proj.veroneseIso_hom_toSpecCoeff`.
 
 **Checks.**
 - `P(1, 2) ≅ ℙ¹`, through the Veronese subring `k[x₀², x₁]` of degree two, while `𝒫(1, 2)` has a
@@ -841,20 +848,27 @@ blow-up of `Spec A` along `I_d`, both algebras graded by the power of `t` (Tau C
 `TauCeti.GradedAlgebra.exists_grade_mul_eq_pow` gives `e` with `I_{rd} = (I_d)^r` for every `r ≥ 1`
 and every multiple `d` of `e` (3.2 in ring form), so that the `d`-th Veronese subring of `⊕ I_n tⁿ`,
 regraded, is `A[I_d t]`; and `Proj` does not change under passage to a Veronese subring
-(StableReduction §2.5; SchemeAndStackFoundations §0.3, over the affine base).
+(StableReduction §2.5; SchemeAndStackFoundations §0.3, over the affine base; Tau Ceti
+`AlgebraicGeometry.Proj.veroneseIso`, over `Spec A` by
+`AlgebraicGeometry.Proj.veroneseIso_hom_toSpecCoeff`).
 
 Then prove that if `X` is quasi-compact and `e` is as in 3.2, for every positive multiple `d` of `e`
 the classical weighted blow-up `Proj_X(I_•)` is the blow-up of `X` along `I_d`, and that it is the
 coarse moduli space of `Bl_{I_•}X` relative to `X`. Route: by 1.3 the coarse space is `Proj_X(I_•)`,
 which is `Proj_X` of the `d`-th Veronese subalgebra (StableReduction §2.5; SchemeAndStackFoundations
-§0.3, `relativeProj_veronese`), the Rees algebra of `I_d` (3.2), whose `Proj` is Tau Ceti's blow-up
-(4.3); on an affine `X` this is the affine form above. Abramovich–Quek, Remark 3.11, and
+§0.3, `relativeProj_veronese`; Tau Ceti `CategoryTheory.CommMon.relativeProjVeroneseIso`, over `X` by
+`CategoryTheory.CommMon.relativeProjVeroneseIso_hom_relativeProjToBase`), the Rees algebra of `I_d`
+(3.2), whose `Proj` is Tau Ceti's blow-up (4.3); on an affine `X` this is the affine form above.
+Abramovich–Quek, Remark 3.11, and
 Abramovich–Temkin–Włodarczyk, §3.4 (coarse space of a weighted blow-up), are instances. *Needs:* 1.3
 (for the coarse space only); 3.2; 4.3; SchemeAndStackFoundations §0.3; StableReduction §2.5;
 SchemeAndStackFoundations §1.23 through 1.3, for the coarse space only
 (with §1.26); Tau Ceti `TauCeti.coeffSubalgebra`,
 `TauCeti.coeffSubalgebra.grade`, `reesAlgebra.grade`,
-`TauCeti.GradedAlgebra.exists_grade_mul_eq_pow`, `AlgebraicGeometry.Proj.toSpecCoeff`.
+`TauCeti.GradedAlgebra.exists_grade_mul_eq_pow`, `AlgebraicGeometry.Proj.toSpecCoeff`,
+`AlgebraicGeometry.Proj.veroneseIso`, `AlgebraicGeometry.Proj.veroneseIso_hom_toSpecCoeff`,
+`CategoryTheory.CommMon.relativeProjVeroneseIso`,
+`CategoryTheory.CommMon.relativeProjVeroneseIso_hom_relativeProjToBase`.
 
 **Checks.**
 - For `I_n = (x^{⌈n/2⌉})` on `𝔸¹`, `e = 2` and the coarse space of `[𝔸¹_u/μ₂]` is `Bl_{(x)}𝔸¹ = 𝔸¹`, with
@@ -911,8 +925,8 @@ and `ψ : f^*I_• → I_•𝒪_{𝒳′}` the surjection onto it. For a closed
 (StackPointsAndResidualGerbes §0.3), define the *strict transform* of `𝒵` as `Bl_{I_•𝒪_𝒵}𝒵` (4.7). Prove:
 
 - `I_•𝒪_{𝒳′}` is a Rees algebra on `𝒳′` (3.5); when `𝒳` and `𝒳′` are schemes it is the Rees algebra
-  `I_•𝒪_{𝒳′}` of 3.1, for flat `f` the surjection `ψ` is an isomorphism, and `(I_•𝒪_{𝒳′})𝒪_{𝒳″} =
-  I_•𝒪_{𝒳″}` for every morphism `𝒳″ → 𝒳′` of algebraic stacks;
+  `I_•𝒪_{𝒳′}` of 3.1, for flat `f` the surjection `ψ` is an isomorphism, and
+  `(I_•𝒪_{𝒳′})𝒪_{𝒳″} = I_•𝒪_{𝒳″}` for every morphism `𝒳″ → 𝒳′` of algebraic stacks;
 - `Bl_{I_•}𝒳 ×_𝒳 𝒳′ ≃ 𝒫roj_{𝒳′}(f^*I_•)` contains `Bl_{I_•𝒪_{𝒳′}}𝒳′` as the closed substack of `ψ`, so
   that `Bl_{I_•𝒪_{𝒳′}}𝒳′ ≃ Bl_{I_•}𝒳 ×_𝒳 𝒳′` for flat `f`; when `𝒳` and `𝒳′` are schemes this is the
   second item of 4.4;
@@ -937,8 +951,8 @@ let `V → 𝒳′` be smooth from a scheme, `U → 𝒳` a smooth atlas and `V�
 from a scheme (`V ×_𝒳 U` is an algebraic space, the diagonal of `𝒳` being representable by algebraic
 spaces, SchemeAndStackFoundations §1.19). Then `V′ → V` is smooth and surjective, the pullback of
 `I_•𝒪_{𝒳′} → 𝒪_{𝒳′}[t]` to `V` is injective, and its image pulls back to `V′` as `(I_•𝒪_U)𝒪_{V′}`, a
-Rees algebra on `V′` (3.1). The conditions of 3.1 descend along the faithfully flat `V′ → V`: `I₀ =
-𝒪` and `I_{n+1} ⊆ I_n` because faithfully flat pullback reflects inclusions of quasi-coherent
+Rees algebra on `V′` (3.1). The conditions of 3.1 descend along the faithfully flat `V′ → V`:
+`I₀ = 𝒪` and `I_{n+1} ⊆ I_n` because faithfully flat pullback reflects inclusions of quasi-coherent
 submodules, and finite generation over an affine open `V₀ ⊆ V` because finitely many affine opens of
 the preimage of `V₀` have images covering `V₀`, and the finitely many homogeneous elements of `⊕
 I_n(V₀)tⁿ` needed to write generators of its base change to the product `B` of the rings of those
@@ -970,8 +984,9 @@ StackPointsAndResidualGerbes §§0.3, 0.4.
 
 **Checks.**
 - `𝒳 = 𝔸²_k` over a field, `I_•` the Rees algebra of `(x, y)` and `𝒵` the origin: `I_n𝒪_𝒵 = 0` for
-  `n ≥ 1`, the zero Rees algebra, so the strict transform is empty (4.1), while `Bl_{I_•}𝒳 ×_𝒳 𝒵 =
-  𝒫roj_𝒵(i^*I_•)`, with `i^*I_n = 𝔪ⁿ/𝔪^{n+1}` for `𝔪 = (x, y)`, is the exceptional line `ℙ¹_k`;
+  `n ≥ 1`, the zero Rees algebra, so the strict transform is empty (4.1), while
+  `Bl_{I_•}𝒳 ×_𝒳 𝒵 = 𝒫roj_𝒵(i^*I_•)`, with `i^*I_n = 𝔪ⁿ/𝔪^{n+1}` for `𝔪 = (x, y)`, is the
+  exceptional line `ℙ¹_k`;
   blowing up `i^*I_•` instead of its image gives the total transform.
 - `𝒳 = [𝔸²_k/μ₂]` over a field `k` of characteristic `≠ 2`, with `ζ·(x, y) = (ζx, y)`, `I_•` the Rees
   algebra of the invariant ideal `(x, y)` and `𝒵 = [V(x)/μ₂] = 𝔸¹_y × Bμ₂` (`μ₂` acts trivially on
@@ -1569,10 +1584,9 @@ Stated elsewhere and used above:
   AlgebraicModuliForArithmeticGeometry §4.1. Closed immersions and closed substacks of algebraic stacks,
   their quasi-coherent ideals and images in `Stacks.QCoh`: StackPointsAndResidualGerbes §§0.3, 0.4.
 - Diagonalizable groups over a base and the kernels of their homomorphisms: GroupSchemesOverABase
-  §§1.1, 1.4. The degrees of homogeneous units, shift classes, the `ℤ`-grading of a localization,
-  linearised invertible sheaves and the change of group `[G ×^H Y/G] ≅ [Y/H]`:
-  EquivariantIntersectionTheory §§0.1, 0.3, 1.1, 1.4. The weight grading of an action of the
-  multiplicative monoid `𝔸¹`: AlgebraicVectorBundles §4.1.
+  §§1.1, 1.4. The `ℤ`-grading of a localization, linearised invertible sheaves and the change of group
+  `[G ×^H Y/G] ≅ [Y/H]`: EquivariantIntersectionTheory §§0.3, 1.1, 1.4. The weight grading of an
+  action of the multiplicative monoid `𝔸¹`: AlgebraicVectorBundles §4.1.
 - Integral closure of ideals and of graded rings, the valuative criterion, values of valuations on
   ideals, Newton polyhedra of monomial ideals, smooth base change, finiteness over Nagata rings and
   rational powers, at ring level: IntegralClosureOfIdealsAndReductionsPartII §§5.2, 6.1–6.4, 6.7,
@@ -1590,8 +1604,10 @@ Stated elsewhere and used above:
   quasi-coherent algebras, the structure morphism of `Proj` to the spectrum of its coefficient ring and
   its base change, blow-ups along ideal sheaves with their Rees algebras and exceptional divisors, the
   graded subalgebras `coeffSubalgebra` with their grading and the grading of the Rees algebra of an
-  ideal, the Veronese lemma for graded algebras of finite type, punctured affine space, diagonalizable
-  group schemes and the weight decomposition of comodules; these are cited, not restated.
+  ideal, the Veronese lemma for graded algebras of finite type, the invariance of `Proj` and of the
+  relative Proj under passage to a Veronese subalgebra, the degrees of the homogeneous units of a ring
+  graded by any additive group, punctured affine space, diagonalizable group schemes and the weight
+  decomposition of comodules; these are cited, not restated.
 
 Not in this roadmap:
 
@@ -1646,6 +1662,12 @@ Not in this roadmap:
   `AlgebraicGeometry.Proj.isPullback_baseChange`, `AlgebraicGeometry.Proj.toSpecCoeff` (the
   structure morphism `Proj 𝒜 → Spec R` of an `ℕ`-graded `R`-algebra): relative spectra and
   projective spectra of (graded) quasi-coherent algebras, with base change and properness.
+- `AlgebraicGeometry.Proj.veroneseIso` with `AlgebraicGeometry.Proj.veroneseIso_hom_toSpecCoeff`
+  (`Proj 𝒜^{(d)} ≅ Proj 𝒜` over `Spec R`, for an `ℕ`-graded `R`-algebra and `d ≠ 0`), and
+  `CategoryTheory.CommMon.relativeProjVeroneseIso` with
+  `CategoryTheory.CommMon.relativeProjVeroneseIso_hom_relativeProjToBase` (`Proj_X(A^{(d)}) ≅ Proj_X(A)`
+  over `X`, for a graded algebra `A` on `X` with quasi-coherent homogeneous pieces and `d ≠ 0`): the
+  Veronese invariance of `Proj` and of the relative Proj, for 1.3, 2.2 and 4.5.
 - `AlgebraicGeometry.Scheme.IdealSheafData`, `IdealSheafData.reesAlgebra`, `IdealSheafData.blowup`,
   `IdealSheafData.blowupToBase`, `IdealSheafData.isEffectiveCartier_comap_blowupToBase`: ideal sheaves,
   their Rees algebras, blow-ups and exceptional divisors; `IdealSheafData.isPullback_blowupMap_of_flat`
@@ -1700,7 +1722,7 @@ for every graded quasi-coherent algebra, finitely generated or not), for the Ver
 
 ### From TauCetiRoadmap.EquivariantIntersectionTheory
 
-Conventions items 2–3; §0.1 (`homogeneousUnitDegrees`); §0.3 (`awayGrading`); §1.1 (linearised
+Conventions items 2–3; §0.3 (`awayGrading`); §1.1 (linearised
 invertible sheaves); §1.4 (`Pic [X/G] ≅ Pic^G(X)` and the change of group).
 
 ### From TauCetiRoadmap.GroupSchemesOverABase
