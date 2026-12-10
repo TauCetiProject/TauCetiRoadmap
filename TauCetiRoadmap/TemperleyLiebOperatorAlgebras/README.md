@@ -1680,7 +1680,7 @@ diagram.
   (`TauCeti/LinearAlgebra/CliffordAlgebra/Dimension.lean`).
 - `IsFactorSet`, `twistedMonoidAlgebra`, `TwistedMonoidAlgebra.of`, `.basis`, `.lift`
   (`TauCeti/Algebra/MonoidAlgebra/Twisted/Basic.lean`), `HeisenbergGroup`
-  (`TauCeti/GroupTheory/SpecificGroups/Heisenberg.lean`), and
+  (`TauCeti/GroupTheory/SpecificGroups/Heisenberg/Basic.lean`), and
   `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`
   (`TauCeti/LinearAlgebra/BilinearForm/SymplecticBasis.lean`).
 - No star structure, positivity, quotient, diagram category or affine algebra is supplied.

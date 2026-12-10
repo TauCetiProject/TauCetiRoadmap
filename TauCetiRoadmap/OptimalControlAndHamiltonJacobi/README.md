@@ -633,7 +633,7 @@ Already in the libraries and therefore not targets:
   Lipschitz fields, and Mathlib's `IsPicardLindelof` asks for continuity in time.
 - Mathlib's Lebesgue differentiation theorem on intervals and fundamental theorem of calculus for
   absolutely continuous functions, consumed in Layers 5 and 6.
-- Tau Ceti's Hopf–Lax formula (`TauCeti.hopfLax`, `TauCeti/Analysis/PDE/HopfLax.lean`) is the value
+- Tau Ceti's Hopf–Lax formula (`TauCeti.hopfLax`, `TauCeti/Analysis/PDE/HopfLax/Basic.lean`) is the value
   of the control problem with `ẏ = u`, `u` ranging over the whole space, running cost `L(u)` and an
   initial rather than a final cost, and the file proves its subsolution inequality without
   differentiability. That problem has an unbounded control set and is outside the standing
@@ -705,7 +705,7 @@ method of characteristics; the Hopf–Lax formula; numerical schemes.
   continuous on `[a, b]`, `0 ≤ K` and `φ t ≤ c + K ∫ s in a..t, φ s` on `[a, b]`, then
   `φ t ≤ c exp(K (t − a))` there).
 - Named in the scope only: `TauCeti/Analysis/ODE/GlobalSolution.lean`: `ODE.globalSolution`;
-  `TauCeti/Analysis/PDE/HopfLax.lean`: `TauCeti.hopfLax`;
+  `TauCeti/Analysis/PDE/HopfLax/Basic.lean`: `TauCeti.hopfLax`;
   `TauCeti/Analysis/Convex/MongeAmpere/Viscosity.lean`: `TauCeti.IsMongeAmpereViscositySolution`.
 
 ### From TauCetiRoadmap.DiracScatteringAndNonlinearFourierTransform

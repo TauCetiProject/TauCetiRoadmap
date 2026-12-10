@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
-import TauCeti.RingTheory.PowerSeries.Log
+import TauCeti.RingTheory.PowerSeries.Log.Basic
 
 /-!
 # Stirling, Lah and Bell numbers: suggested statements
