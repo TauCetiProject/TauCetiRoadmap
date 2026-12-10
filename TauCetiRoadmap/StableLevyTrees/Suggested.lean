@@ -52,7 +52,7 @@ open TauCetiRoadmap.GromovHausdorffProkhorov TauCetiRoadmap.ContinuumRandomTrees
 
 /-- 1.1 The restriction to `[0, 1]` of a path of `C(ℝ≥0, ℝ)`, as a coding function. -/
 def toUnit (g : C(ℝ≥0, ℝ)) : C(I, ℝ) :=
-  g.comp ⟨fun s : I ↦ ⟨(s : ℝ), s.2.1⟩, continuous_subtype_val.subtype_mk _⟩
+  g.comp ⟨fun s : I ↦ ⟨(s : ℝ), s.2.1⟩, continuous_induced_dom.subtype_mk _⟩
 
 /-- 1.1 **The stable tree** of the normalized excursion `ω`: the rooted measured class of the
 tree `T_{H^exc(ω)}` coded by its height (ContinuumRandomTrees 2.1). -/
@@ -87,7 +87,7 @@ theorem ae_isRealTree_stableTree {α : ℝ} (hα : α ∈ Ioo 1 2) {Q N e : Meas
 /-- 1.1 The time-normalized coding `s ↦ g(a s)` on `[0, 1]` of a height of lifetime `a`. -/
 def unitTime (a : ℝ) (g : C(ℝ≥0, ℝ)) : C(I, ℝ) :=
   g.comp ⟨fun s : I ↦ Real.toNNReal (a * (s : ℝ)),
-    continuous_real_toNNReal.comp (continuous_const.mul continuous_subtype_val)⟩
+    continuous_real_toNNReal.comp (continuous_const.mul continuous_induced_dom)⟩
 
 /-- 1.1 A check, derived from ContinuumRandomTrees 2.4 (`codedTreeClass_smul`): at every lifetime
 `a > 0` and every path, the tree coded by `h_a ω` (StableHeightProcess's `excursionHeightAt`),

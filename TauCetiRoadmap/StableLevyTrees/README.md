@@ -15,7 +15,8 @@ Headline theorems:
   level `a > 0`, the subtrees grafted on the ancestral line of `p(s)` are coded by the excursions of
   the height paths before and after `s` above their running minima, and the line itself carries no
   mass. With `h` the excursion height under `N`, §1.4 states the Poisson law, of intensity
-  `μ(dt) ⊗ N(h ∈ ·)`, of the grafts of the killed height `H^μ` started from `μ`, and the Laplace
+  `μ(dt) ⊗ N(h ∈ ·)`, of the grafts of the killed height `H^μ` started from a finite `μ`
+  carried by some `[0, A]` and charging every open subinterval of `[0, A]`, and the Laplace
   functional of the sum of the two graft measures, averaged over the marks:
   `exp(−α ∫_0^a (N(1 − e^{−Φ(t, h)}))^{α−1} dt)` for Borel `Φ ≥ 0`. With StableHeightProcess §4.5,
   the first gives the law of the ordered pair as a mixture: draw `(μ, ν)` from the law `M_a` of
