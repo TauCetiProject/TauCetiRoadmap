@@ -830,6 +830,7 @@ body:
         - RiemannianManifoldsWithConvexBoundary
         - RiffleShufflesAndFiniteFieldPolynomials
         - RigidAnalyticGeometry
+        - RiskMeasures
         - RobustnessCertificates
         - RootSystemsPartII
         - RotationDiscrepancy
