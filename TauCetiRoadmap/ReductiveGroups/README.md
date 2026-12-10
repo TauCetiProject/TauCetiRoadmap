@@ -156,10 +156,12 @@ geometric-Frobenius description of rational points (Layer 7a), the signed ADE sh
 algebras with their cover lifts, fixed bases and folded Serre frames (9A.1a–9A.1b), and the
 explicit `G₂`, `F₄` and tripled `D₄` carriers (9B). These are consumed in the supplier
 contracts; Layers 0, 1.1, 3, 3A, 4, 6, 6B, 7, 7a, 9A and 9B retain only what they do not
-prove. The pinned orbit theorems are stated over an algebraically closed field, except the orbit
-scheme, its immersion and the projection onto it, and the flatness of that projection for
-geometrically reduced `G`, which hold over every field; 3A.2 owns the local closedness of orbits
-over a field that is not algebraically closed.
+prove. The pinned description of the closed points of an orbit and the pinned existence of closed
+orbits are stated over an algebraically closed field, while the orbit scheme, its immersion and
+the projection onto it, the local closedness of the orbit and the closedness and dimension bound
+of its boundary, and the flatness of that projection for geometrically reduced `G` hold over
+every field; 3A.2 owns the local closedness of orbits over a field that is not algebraically
+closed.
 The finite root combinatorics, chambers, the Weyl Coxeter presentation, simple transitivity
 of the Weyl group on bases and on open chambers, the Cartan–Killing classification and the
 numbered integral root data are pinned Tau Ceti declarations, listed in the supplier
@@ -731,29 +733,30 @@ its immersion `TauCeti.SchemeAction.orbitι`, whose image is the orbit
 (`TauCeti.SchemeAction.range_orbitι`), and the surjective factorization
 `TauCeti.SchemeAction.toOrbit`, reduced when `G` is reduced; `Orbit/Flat.lean` makes `toOrbit`
 locally of finite presentation (`TauCeti.SchemeAction.locallyOfFinitePresentation_toOrbit`) and,
-for geometrically reduced `G`, flat (`TauCeti.SchemeAction.flat_toOrbit`). Over an algebraically
-closed field `k`, with the same finiteness and again with no smoothness, reducedness,
-separatedness or connectedness hypothesis, the same directory proves:
-`TauCeti.SchemeAction.orbit_inter_closedPoints` (the closed points of an orbit are the
-translates of the base point by rational points of `G`), `TauCeti.SchemeAction.isLocallyClosed_orbit`,
-`TauCeti.SchemeAction.isClosed_orbitBoundary` and
-`TauCeti.SchemeAction.topologicalKrullDim_orbitBoundary_lt` (`LocallyClosed.lean`, for a
+for geometrically reduced `G`, flat (`TauCeti.SchemeAction.flat_toOrbit`); the same directory
+proves `TauCeti.SchemeAction.isLocallyClosed_orbit`, `TauCeti.SchemeAction.isClosed_orbitBoundary`
+and `TauCeti.SchemeAction.topologicalKrullDim_orbitBoundary_lt` (`LocallyClosed.lean`, for a
 reducible orbit closure as well: the boundary is closed of strictly smaller dimension);
+`TauCeti.SchemeAction.isProper_orbitToBase_iff` for proper `X` (`Orbit/Proper.lean`); smoothness
+of the orbit scheme of a geometrically reduced `G` (`Orbit/Smooth.lean`);
+`TauCeti.SchemeAction.smooth_toOrbit_iff` (the orbit projection of a geometrically reduced `G` is
+smooth exactly when the stabilizer is) and, for affine `G` in characteristic zero,
+`TauCeti.SchemeAction.smooth_toOrbit_of_charZero` (`Orbit/Stabilizer.lean`) and
+`TauCeti.SchemeAction.smooth_stabilizer` (`Stabilizer.lean`); and
+`TauCeti.SchemeAction.orbitBaseChangeIso` for every extension of fields (`Orbit/BaseChange.lean`).
+Over an algebraically closed field `k`, with the same finiteness and again with no smoothness,
+reducedness, separatedness or connectedness hypothesis, it proves:
+`TauCeti.SchemeAction.orbit_inter_closedPoints` (`LocallyClosed.lean`: the closed points of an
+orbit are the translates of the base point by rational points of `G`);
 `TauCeti.SchemeAction.exists_isClosed_orbit_subset_orbitClosure`,
 `TauCeti.SchemeAction.topologicalKrullDim_orbit_lt_of_mem_orbitBoundary` (the orbit of a rational
 point of the boundary has strictly smaller dimension),
 `TauCeti.SchemeAction.exists_isClosed_orbit` (for nonempty `X`) and the closed-orbit lemma
 `TauCeti.SchemeAction.isClosed_orbit_of_forall_mem_orbitClosure` (`ClosedOrbit.lean`);
-`TauCeti.SchemeAction.isProper_orbitToBase_iff` and
 `TauCeti.SchemeAction.exists_isProper_orbit_subset_orbitClosure` for proper `X`
-(`Orbit/Proper.lean`); smoothness of the orbit scheme of a reduced `G`, and
+(`Orbit/Proper.lean`); and, for reduced `G`,
 `TauCeti.SchemeAction.smooth_orbitClosureToBase_of_isClosed` for a closed orbit
-(`Orbit/Smooth.lean`); `TauCeti.SchemeAction.smooth_toOrbit_iff` (the orbit projection of a
-reduced `G` is smooth exactly when the stabilizer is) and, for affine `G` in characteristic zero,
-`TauCeti.SchemeAction.smooth_toOrbit_of_charZero` (`Orbit/Stabilizer.lean`) and
-`TauCeti.SchemeAction.smooth_stabilizer` (`Stabilizer.lean`); and
-`TauCeti.SchemeAction.orbitBaseChangeIso` for extensions of algebraically closed fields
-(`Orbit/BaseChange.lean`). These are the orbit theorems of Layer 3A; they are consumed, not
+(`Orbit/Smooth.lean`). These are the orbit theorems of Layer 3A; they are consumed, not
 restated.
 
 §3A.8 also consumes projective orbits of comodules and ampleness of line bundles.
@@ -1859,9 +1862,11 @@ This phase precedes Borel subgroups, reductive classification and Borel–Weil. 
 orbit geometry, §§3A.1–3A.4, is the pinned orbit library of the supplier contracts (*Native orbit
 geometry*), consumed at its own hypotheses: a group scheme `G` locally of finite type over a field
 `k` with quasi-compact underlying space, and a scheme `X` with the same finiteness, with an actual
-algebraic `G`-action, where `k` is algebraically closed except for the orbit scheme, its
-immersion and the projection onto it, and the flatness of that projection for geometrically
-reduced `G`, which hold over every field. `G` need not be smooth, reduced or
+algebraic `G`-action, over the field each pinned theorem states: the description of the closed
+points of an orbit and the existence of closed orbits need `k` algebraically closed, while the
+orbit scheme, its immersion and the projection onto it, the local closedness of the orbit and the
+closedness and dimension bound of its boundary, and the flatness of that projection for
+geometrically reduced `G` hold over every field. `G` need not be smooth, reduced or
 connected, and `X` need not be separated, irreducible or reduced. Empty `X` has no
 orbit-existence assertion. Over a nonclosed field apply the geometric statements after the
 specified algebraic closure; do not turn a geometric orbit or closed point into a `k`-rational
