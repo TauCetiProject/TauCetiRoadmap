@@ -9454,13 +9454,27 @@ Define `nonarchEtaleQuotient R U` for an étale equivalence relation in this ana
 - The full relation on two equal chart copies returns one copy with its nilpotent structure.
 - Separated finite-type spaces satisfy the closed diagonal hypothesis; the smooth locally separated nonanalytifiable surface of Conrad–Temkin Example 3.1.1, pp. 14–15, does not justify dropping it.
 
+### 7.10.3 Flatness of the Picard space when b₁ = 2(h¹(O) − h²(O))
+
+Let S be a locally Noetherian scheme and `f:X→S` a smooth proper morphism from an algebraic space X such that `O_S→f_*O_X` is universally an isomorphism and the relative Picard sheaf `Pic_{X/S}` of §7.6.1 is an algebraic space locally of finite presentation over S. Suppose that every geometric fibre satisfies `b₁(X_s̄)=2(h¹(X_s̄,O)−h²(X_s̄,O))`, where b₁ is the first ℓ-adic Betti number for a prime ℓ invertible at s̄ and hⁱ is the dimension of coherent cohomology over κ(s̄). Prove that `Pic_{X/S}` is flat over S. Let `Pic^τ_{X/S}` be the subfunctor of classes whose restriction to every geometric fibre has a nonzero multiple in the neutral component (§7.9) of `Pic_{X_s̄}`. If `Pic^τ_{X/S}` is open in `Pic_{X/S}`, prove moreover that the fppf quotient `Pic_{X/S}/Pic^τ_{X/S}` is an étale group algebraic space over S, that its formation commutes with base change, and that its geometric fibres are the groups `Pic(X_s̄)/Pic^τ(X_s̄)`. (Ekedahl–Hyland–Shepherd-Barron, Proposition 4.2 and proof, printed pp. 31–32.)
+
+One proof route is as follows. Flatness may be tested over local Artinian bases with algebraically closed residue field k. In characteristic zero the condition forces h²(O)=0, so invertible sheaves deform without obstruction and Pic is smooth. In characteristic p, the hull of the deformations of O_X as an invertible sheaf is a power series ring over the base in h¹(O) variables modulo h²(O) relations. Over k the Picard scheme has dimension b₁/2 and, as a group scheme locally of finite type over a field, is a local complete intersection; so the h²(O)=h¹(O)−b₁/2 relations form a complete intersection, and Pic is flat along its zero section. Flatness there makes the formal Brauer functor `R²f_*Ĝ_m` prorepresentable, and the condition makes it vanish on the closed fibre, hence over the base. So every k-point of Pic lifts after a flat extension of the base, and translation by the lift carries the local ring at zero to the local ring at that point. These two formal-Brauer steps are part of this target. For the quotient, the open subgroup `Pic^τ_{X/S}` is flat and locally of finite presentation, and `Pic_{X/S}` is an fppf torsor under it over the quotient; so the quotient is flat and locally of finite presentation. On each geometric fibre it is a group scheme modulo an open subgroup, hence unramified, and so it is étale.
+
+*Needs:* §7.6.1 for the relative Picard sheaf; §7.9 for neutral components over a field; SchemeAndStackFoundations §§4.4–4.6 for hulls, obstruction theories and deformations of invertible sheaves; SchemeAndStackFoundations §0.9 for the reduction to Noetherian local bases.
+
+**Checks.**
+
+- A smooth proper curve of genus g has b₁=2g, h¹(O)=g and h²(O)=0, so the condition holds; Pic of a family of such curves is smooth, and the quotient by `Pic^τ=Pic⁰` is the degree group ℤ.
+- A K3 surface has b₁=0 while 2(h¹(O)−h²(O))=−2. On a first-order deformation of a complex K3 surface along which an ample line bundle L does not extend, the local ring of Pic at the class of L is ℂ, which is not flat over ℂ[ε]; the condition cannot be dropped.
+- A supersingular Enriques surface in characteristic two has b₁=0 and h¹(O)=h²(O)=1, so the condition holds although `Pic^τ=α₂` is not reduced; the conclusion is flatness, not smoothness.
+
 ### Examples
 
 For the identity family the Picard stack is B`G_m` while its relative Picard sheaf is zero. For two points its trivial line has automorphism group `(k×)²`, so scalar automorphisms require universal functions. The dual numbers distinguish full `μ₂` in characteristic two from its reduction. In `K/O` a class of π⁻¹ is nonzero and killed by π; no division by a ramification index is used in boundary trace.
 
 ### Dependencies
 
-Layers 3–6; SchemeAndStackFoundations §0.9 (limits and Noetherian approximation), §0.21 (excellence), §1.10 (ringed small étale sites), §2.2 (Leray), §2.11 (Hilbert 90), §2.18 (derived categories) and §4.10 (formal existence); StableReduction Layer 2 (coherent cohomology and base change); JacobianChallenge Layers A and D (Picard theory of curves); EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`); AdicSpacesPartII R0–R1 and AdicSpacesPartIII F0.5–F0.`7/R3`.7 (affinoid algebras, formal existence, rigid spaces and proper GAGA).
+Layers 3–6; SchemeAndStackFoundations §0.9 (limits and Noetherian approximation), §0.21 (excellence), §1.10 (ringed small étale sites), §2.2 (Leray), §2.11 (Hilbert 90), §2.18 (derived categories) and §4.10 (formal existence); StableReduction Layer 2 (coherent cohomology and base change); JacobianChallenge Layers A and D (Picard theory of curves); EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`); AdicSpacesPartII R0–R1 and AdicSpacesPartIII F0.5–F0.`7/R3`.7 (affinoid algebras, formal existence, rigid spaces and proper GAGA). §7.10.3 also uses SchemeAndStackFoundations §§4.4–4.6 (hulls, obstruction theories and deformations of invertible sheaves).
 
 ## Layer 8: framed deformation and completed local comparisons
 
@@ -10218,7 +10232,7 @@ consumption comparisons of its §§5.5, 5.6 and 6.2 (local-isomorphism resolutio
 embedded resolution with an initial boundary and SNC compactification). The algebraic vanishing and numerical boundedness applications
 of §§9.10–9.11 remain exports of this roadmap. FiniteEquivalenceRelations §4.2 states the pure-map
 (Joyal–Tierney) form of module descent and reads its descent data through the dictionary of
-§§3.2–3.3; §3.1 is its faithfully flat case.
+§§3.2–3.3; §3.1 is its faithfully flat case. EnriquesSurfacesAndIntegralNonexistence uses §7.10.3 in its §§2.3 and 8.2 for flatness of the Picard space of a family of Enriques surfaces and for its étale numerical quotient.
 
 ## Scope and ownership
 
@@ -10438,6 +10452,7 @@ here needs one of their carriers, the README states it and the Lean does not.
 - Laura DeMarco, Niki Myrto Mavraki, Hexi Ye; [Bounded geometry for PCF-special subvarieties](https://arxiv.org/pdf/2405.17343v3); arXiv:2405.17343v3, 10 January 2026.
 - Alexander Grothendieck and Jean Dieudonné; [Éléments de géométrie algébrique IV, troisième partie](https://www.numdam.org/item/PMIHES_1966__28__5_0/).
 - Esnault–Viehweg; [Lectures on Vanishing Theorems](https://page.mi.fu-berlin.de/esnault/books/esvibuch.pdf).
+- Torsten Ekedahl, J. M. E. Hyland and Nicholas I. Shepherd-Barron; [Moduli and periods of simply connected Enriques surfaces](https://arxiv.org/abs/1210.0342v1); arXiv:1210.0342v1, manuscript version 7 dated 25 February 2018.
 - Najmuddin Fakhruddin and Vincent Pilloni; [Hecke operators and the coherent cohomology of Shimura varieties](https://arxiv.org/abs/1910.03790v1); arXiv:1910.03790v1, 9 October 2019.
 - James Freitag, Wei Li, Thomas Scanlon; [Differential Chow varieties exist](https://math.berkeley.edu/~scanlon/papers/differential-chow-varieties-22apr15.pdf); Author copy, 22 April 2015.
 - Eberhard Freitag; [Complex Spaces (lecture notes, 2017)](https://www.mathi.uni-heidelberg.de/~freitag/skripten/complexspaces.pdf).
