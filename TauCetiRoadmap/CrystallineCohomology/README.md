@@ -11565,9 +11565,13 @@ of radius p^(−1/(p−1)) and identify H^i_dR(X/R) there with the constant modu
 Since φ maps the polydisc of radius r^(1/p) onto that of radius r, F carries this horizontal basis
 to the polydisc of radius p^(−1/(p^N(p−1))) for every N, hence to the open unit polydisc. So, in
 every degree, H^i_dR(X/R)[1/p] has the same fibre dimension at every point and is finite projective.
-The derived base change of the perfect complex RΓ_dR(X/R) along s (modulo p^e, s factors through
-R/(p^e,(t₁,…,t_n)^m) for m large, where *Proper smooth crystalline base change* applies with I₀=0;
-then derived limits over e; *Proper smooth crystalline perfectness and reductions*, Layer CR.3)
+RΓ_dR(X/R) is the derived limit over e and m of the complexes RΓ_dR(X⊗R/(p^e,(t₁,…,t_n)^m)), which
+are perfect (*Proper smooth crystalline perfectness and reductions* (1), Layer CR.3) and each the
+derived reduction of those with larger e and m (*Derived crystalline base change* (2)); as these
+ideals are cofinal with the powers of (p,t₁,…,t_n) and R is complete for them, RΓ_dR(X/R) is perfect
+with these complexes as its derived reductions (Stacks, More on Algebra, Lemma 09AW). Its derived
+base change along s (modulo p^e, s factors through R/(p^e,(t₁,…,t_n)^m) for m large, where *Proper
+smooth crystalline base change* applies with I₀=0; then derived limits over e)
 identifies its fibre at s with H^i_dR(X_s/K), and its fibre at t=0 with K₀⊗_W H^i_crys(X₀/W)
 (*Smooth-lift comparison and PD filtration*). Comparison: when p and the s(t_j) lie in an ideal J of
 O_K with divided powers, as they lie in the ideal of elements of valuation at least v(p)/(p−1) when
@@ -11576,8 +11580,10 @@ trivialization at s are both the crystalline identification of H^i_dR(X_s/K) wit
 H^i_crys(X₀/W) along the PD thickening (O_K,J) (*Good reduction monodromy*; *Crystals,
 stratifications and quasi-nilpotent connections*; *Derived crystalline base change*). Both are
 compatible with F: β_s through the Frobenius iteration in the construction of ρ_π, the
-trivialization because F is horizontal and φ fixes t=0. For N large the point s∘φ^N lies in that
-polydisc, so the two agree at every s, and composing at s and s′ gives the claim. *Needs:* §CR.7.3
+trivialization because F is horizontal and φ fixes t=0. For N large the point s∘φ^N, a point for the
+W-structure of O_K twisted by σ^N (so β_(s∘φ^N) takes values in K⊗_(W,σ^N)H^i_crys(X₀/W), and F^N
+identifies its fibre with the fibre at s), lies in that polydisc, so the two agree at every s, and
+composing at s and s′ gives the claim. *Needs:* §CR.7.3
 (*Relative Gauss–Manin connections*, *Proper smooth crystalline base change*); §CR.1.3 (*Modules
 with integrable connection and their de Rham complexes*, *Crystals, stratifications and
 quasi-nilpotent connections*); Layer CR.2 (*Smooth-lift comparison and PD filtration*); Layer CR.3
