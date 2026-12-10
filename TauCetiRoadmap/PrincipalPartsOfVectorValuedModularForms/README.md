@@ -111,9 +111,9 @@ Let X=P¹(ℂ)\{0,1,∞}, choose a basepoint, universal cover, oriented based
 local loops, and an identification of the fibre with ℂ^d, d>0. Let
 `m : π₁(X) → GL_d(ℂ)` be a specified representation. In the intended normalized
 modular-coordinate specialization require `M₀³=I` and `M₁²=I`, where
-`M_c=m(loop_c)`. This is a conservative SPECIAL finite-order case, not the
+`M_c=m(loop_c)`. This is a conservative special finite-order case, not the
 source's broader arbitrary-monodromy theorem. The two finite-order hypotheses
-imply semisimplicity at 0 and1 over ℂ. A later adapter may use merely finite
+imply semisimplicity at 0 and 1 over ℂ. A later adapter may use merely finite
 orders of both, but no arbitrary strong Riemann–Hilbert theorem is assumed.
 
 Prove there exist constant A₀,A₁ and a holomorphic invertible fundamental
@@ -122,7 +122,7 @@ matrix Y on the universal cover of X such that, in the z coordinate,
 `dY/dz = Y Ω(z)`,  `Ω(z)=A₀/z+A₁/(z−1)`,
 
 with no pole outside {0,1,∞}, and exact prescribed monodromy in the retained
-fibre/frame identification. This RIGHT-matrix differential equation has LEFT
+fibre/frame identification. This right-matrix differential equation has left
 constant monodromy: continuation gives `Y^loop=M_loop Y`. Right multiplication
 by an arbitrary M does not preserve this same Ω unless it commutes with Ω.
 If a native convention uses a transpose or inverse representation, its adapter
@@ -137,22 +137,22 @@ in this existence target: integer shifts are part of the allowed lattice
 modification. Arbitrarily prescribing canonical-strip residues in a trivial
 bundle would strengthen the target without justification.
 
-*Source:* Gannon Theorem3.1 proof, p9 Eq21 and apparent-pole paragraph, p10
+*Source:* Gannon Theorem 3.1 proof, p.9, equation (21) and apparent-pole paragraph, p.10
 modular specialization. *Needs:* exact three-puncture chart/cover and monodromy
 carriers; the specialized realization target itself, or the supplier/remaining
-trivialization route below. This is required implementation work HERE.
+trivialization route below. This layer owns the specialized global-trivialization target.
 
 ### 1.2b Semisimple local Levelt frames and branches
 
 For each c=0,1,∞ assume the realized local monodromy M_c is semisimple.
-At 0 and1 this follows from1.2a's finite orders. At infinity it is the
+At 0 and 1 this follows from §1.2a's finite orders. At infinity it is the
 independent semisimple-T assumption: no finite order, unit-modulus spectrum,
 unitarity, finite image or irreducibility is required there.
 
 Choose `u₀=z`, `u₁=z−1`, `u∞=1/z`, a punctured disk, its universal cover,
 and a holomorphic logarithm Log u on that cover. Prove there are constant
 P_c invertible, a diagonal complex L_c, and H_c holomorphic and holomorphically
-invertible on the WHOLE local disk, including c, such that in the continued
+invertible on the whole local disk, including c, such that in the continued
 frame
 
 `Y=P_c⁻¹ exp(L_c Log u_c) H_c(u_c)`,
@@ -172,7 +172,7 @@ QSeries logarithmic carrier are separate targets. They are not part of the
 present diagonal-T theorem. The source's claim about choosing N_c+λ_c conjugate
 to a residue is not needed by this target and is not independently asserted.
 
-*Source:* Gannon p10 Eq22 and its N∞=0/T-diagonal specialization. *Needs:*
+*Source:* Gannon p.10, equation (22) and its N∞=0/T-diagonal specialization. *Needs:*
 1.2a, local regular-singular solution frames, matrix logarithms/eigenspaces,
 and this semisimple Levelt target. Do not cite ordinary ODE local existence as
 already proving Levelt factorization or prescribed monodromy.
@@ -210,16 +210,16 @@ frame P∞ can mix repeated T eigenspaces. It does not by itself yield
 `q^η A(q)` with A(0) invertible in the already specified representation basis.
 Section 1.2d supplies that separate normalization.
 
-**Source corrections, not new mathematical claims:** Gannon p10's assignment
-of orders2/3 to z=0/1 is reversed relative to its own J/1728 normalization.
+**Source corrections, not new mathematical claims:** Gannon p.10's assignment
+of orders 2/3 to z=0/1 is reversed relative to its own J/1728 normalization.
 Its final displayed Φ uses Ψ(J) and J−1 although it previously uses Ψ(J/1728).
 Do not reproduce that inconsistent coordinate. Equivalently use unnormalized
 J and factors J^m(J−1728)^n, with the correspondingly rescaled Y equation.
-The normalized version above keeps the punctures and residues at0,1.
+The normalized version above keeps the punctures and residues at 0,1.
 
-*Needs:*1.2a–1.2b; exact native J normalization and its elliptic chart/orders;
+*Needs:* §§1.2a–1.2b; exact native J normalization and its elliptic chart/orders;
 exact Δ power/multiplier adapter; QSeries §§8.1,8.4a actual cusp expansion
-transport. *Checks:* trivial ρ,k0 gives Φ=I,η0; swapping punctures' orders or
+transport. *Checks:* trivial ρ, k=0 gives Φ=I, η=0; swapping punctures' orders or
 using J−1 leaves the i-pole uncleared; finite formal A(0) does not imply any
 of these actual analytic properties.
 
@@ -258,16 +258,15 @@ promised by the initial existence theorem.
 
 ### Existing logarithmic supplier and remaining special global step
 
-ComplexComparisonPartII §C5.6 specifies `CanonicalLogExtension` for EVERY finite-rank
+ComplexComparisonPartII §C5.6 specifies `CanonicalLogExtension` for every finite-rank
 complex local system on X\D with smooth proper X and SNC D. It preserves a
 fibre identification and chooses residue-strip representatives. Its local
 monodromy convention is `exp(−2πi Res)`, not the plus sign in Y's right-system
 exponent. The same section also specifies the general Deligne category-equivalence
-target for regular-singular connections. These are public roadmap suppliers,
-not a declaration/Lean-proof receipt in Mathlib or TauCeti.
+target for regular-singular connections. These contracts provide the logarithmic connection and its horizontal local system; the special global frame remains a target of §1.2a.
 
-Consume ONLY the resulting logarithmic connection and retained horizontal local
-system on P¹\{0,1,∞}. To produce1.2a, OWN the remaining theorem here:
+Consume the resulting logarithmic connection and retained horizontal local
+system on P¹\{0,1,∞}. Section 1.2a proves the remaining special theorem:
 
 > For the special finite-order elliptic monodromy data, modify the logarithmic
 > lattices at the three punctures, without changing the restricted horizontal
@@ -277,7 +276,7 @@ system on P¹\{0,1,∞}. To produce1.2a, OWN the remaining theorem here:
 > constant residues A₀,A₁ and no apparent pole.
 
 If one instead starts from a frame with an apparent singularity, its identity
-local monodromy alone does not make that singularity removable in the SAME
+local monodromy alone does not make that singularity removable in the same
 frame. State and prove the meromorphic gauge/lattice modification, invertible
 on X, which removes it without introducing other poles. This is precisely the
 special global trivialization/apparent-pole-removal obligation, not a consequence
@@ -290,6 +289,9 @@ monodromy exp(−2πi Res B); transpose/sign conversion from Y'=YΩ must be expl
 ## Layer 2: index, chosen exponents and reconstruction
 
 ### 2.1 Finite kernel/cokernel and index
+
+The corresponding native headlines are `principalPart_finite_index` and
+`exists_bijective_exponent`.
 
 Prove that `ker P_λ` and `PP / range P_λ` are finite dimensional, and
 
@@ -319,8 +321,9 @@ basis in §2.2 then permits the elliptic determinant/local calculation of
 TrΛ=c(ρ,k); gauge-change indices finish the displayed formula. Do not use
 that formula to obtain the bijective exponent needed by its own calculation.
 
-*Needs:* §§1.1–1.2; finite-dimensional linear algebra; §2.1a's explicit high-cusp-decay injectivity and the source's elliptic local
-exponent calculation. The existence/local calculation obligations remain here.
+*Needs:* §§1.1–1.2; finite-dimensional linear algebra; §2.1a's explicit high-cusp-decay injectivity,
+ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and
+Wronskian), and the source's elliptic local exponent calculation. The existence/local calculation obligations remain here.
 
 **Checks.** A bijective Λ has `TrΛ=c(ρ,k)`. Correct trace only gives index zero:
 nonzero kernel and cokernel of the same dimension are possible. The trivial
@@ -341,7 +344,8 @@ For nonzero actual F take its stable actual-value span of dimension
 `1≤s≤d`, consuming VectorValuedModularFunctions §1.2 and the matching
 ModularFormsPartII §7.3 specialization. Use independent coordinates on that
 span, without assuming irreducibility or independence of all d components.
-ModularCovariantDifferentialEquations' Serre-Wronskian targets give a nonzero
+ModularCovariantDifferentialEquations §2.2 supplies the derivative-stable
+actual value span and its independent coordinates; §3.1 supplies a nonzero
 holomorphic W of weight `w=s(k+s−1)` and character `det(ρ|U)`. Normal Laurent
 expansions and derivative estimates must be transported to those coordinates.
 The full-group relations imply this determinant character's twelfth power
@@ -364,12 +368,20 @@ The contradiction with W≠0 proves injectivity. These scalar membership,
 width/order and derivative-decay adapters are implementation obligations.
 No separate general valence theorem is required for this route.
 
+*Needs:* VectorValuedModularFunctions §1.2; ModularFormsPartII §7.3 for its
+narrower specialization; ModularCovariantDifferentialEquations §§2.2, 3.1;
+normal Laurent expansions and derivative-decay transport from §1.1; native
+`ModularForm.sturm_bound_finiteIndex_SL2Z` with the carrier, width and order
+adapters stated above.
+
 **Checks.** Δ has weight12 and cusp order1 and is nonzero; equality at the
 bound cannot prove vanishing. The +1 from the inclusive principal part gives
 the needed strict margin. The determinant-character argument is for the full
 group, and is not extended without hypotheses to arbitrary subgroups.
 
 ### 2.2 Basis and free C[J]-module from chosen bijectivity
+
+The corresponding native headline is `polynomial_fundamental_basis`.
 
 Given the structure of §2.1, set
 `X(j;n)=P_Λ⁻¹(q⁻ⁿ e_j)` for j∈Fin d and n≥0. Prove these form a complex vector
@@ -584,6 +596,9 @@ Y need not be a cusp form or even bounded at the cusp in actual exponents.
 
 ### 3.2 Complete obstruction and shifted dimension formula
 
+The corresponding native headlines are `principalPart_image_iff_dual_obstruction`
+and `principalPart_cokernel_duality`.
+
 Prove the pairing induces a complex-linear isomorphism
 
 ```
@@ -661,7 +676,7 @@ Modules under `TauCeti/NumberTheory/ModularForms/PrincipalParts/`:
 | --- | --- | --- |
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
-| `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations Wronskian |
+| `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
 | `IndexFormula.lean` | explicit c and trace/index formula | `IndexBasic`, `Reconstruction` basic free-basis theorem, elliptic multiplicity computation |
 | `Reconstruction.lean` | basis and C[J]-freeness | `IndexBasic`, scalar J, determinant algebra |
 | `ActualColumnCriterion.lean` | normalized actual-column plus trace criterion | `Reconstruction`, `IndexFormula` |
@@ -728,25 +743,43 @@ roadmap. A statement on the full modular group does not establish those cases.
 ## Exact supplier contracts
 
 **Scalar full-group invariant.** `TauCeti.ModularForm.j` and its invariance, holomorphy and Laurent-expansion declarations in `TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean` supply the scalar J used here. In the width-one coordinate it has order −1, leading coefficient 1 and constant coefficient 744 (`meromorphicOrderAt_cuspFunction_j`, `laurentQExpansion_j_coeff_neg_one`, `laurentQExpansion_j_coeff_zero`), with a convergent expansion (`hasSum_j_sub_inv_qParam`). Set `J=j`; the `J−984` in §2.5 uses precisely this normalization.
->
-**Scalar derivative.** `Derivative.normalizedDerivOfComplex` and `Derivative.serreDerivative` in `Mathlib/NumberTheory/ModularForms/Derivative.lean` supply `D=(2πi)⁻¹d/dτ` and `∂_k=D−(k/12)E₂`. `Derivative.serreDerivative_slash_equivariant` supplies integral-weight covariance for holomorphic scalar functions. Applying it entrywise and preserving weakly holomorphic cusp growth are adapters in §2.5; the bounded `serreDerivativeMF` is not a replacement for them.
->
-**Quotient charts.** FuchsianOrbifolds §§1.1–1.5 supplies the elliptic invariant-disc coordinates and descent; §§3.3–3.5 supplies the width-normalized cusp q-chart and its extension criterion; §§4.1–4.3 supplies the compactified quotient and compact Riemann-surface atlas. Its §§6.1–6.4 specializes these to the full modular group, with one cusp and elliptic stabilizer orders 2 and 3. These contracts supply the charts in which the pole-clearing and differential-descent adapters are proved here.
->
-**Residues.** ModularForms §10B supplies meromorphic differentials on a nonempty connected compact Riemann surface and the residue theorem. Section 3.1 here proves that a scalar weight-two full-group weak form descends holomorphically through the elliptic charts and has cusp residue equal to its constant coefficient divided by `2πi`; the one-cusp residue theorem then gives zero constant coefficient. This scalar adapter precedes the vector obstruction theorem. Neither generic line-bundle Serre duality nor vector obstruction is needed to prove it.
->
-**Carrier and central restriction.** QSeriesPartitionsAndMockModularForms §§8.1, 8.4a and VectorValuedModularFunctions §§1.1–1.2 supply the imported integral-weight actual-function space, Laurent coordinates and actual-value central compatibility. The even-weight, central-sign +1 dictionary with ModularFormsPartII §7.3 uses the same holomorphy, growth and semisimple-translation hypotheses.
 
-The general QSeries §§8.1/8.4a carrier and Vector §§1.1–1.2 specialization
-are source-owned contracts. The current native Suggested acceptance subset
-reuses ModularFormsPartII's actual holomorphic exponential-growth predicate,
-which requires ρ(-I)=I. Its index, existence, freeness and duality signatures
-therefore explicitly assume even k. General odd-central signatures require
-the full QSeries carrier export and are not replaced by an abstract map.
-That existing predicate is internal to the ModularFormsPartII module; the
-acceptance file uses an explicit `import all` under the module system. This
-exposes its definition for these signatures without duplicating the carrier
-or changing the supplier's source or ownership.
+**Scalar derivative.** `Derivative.normalizedDerivOfComplex` and `Derivative.serreDerivative` in `Mathlib/NumberTheory/ModularForms/Derivative.lean` supply `D=(2πi)⁻¹d/dτ` and `∂_k=D−(k/12)E₂`. `Derivative.serreDerivative_slash_equivariant` supplies integral-weight covariance for holomorphic scalar functions. Applying it entrywise and preserving weakly holomorphic cusp growth are adapters in §2.5; the bounded `serreDerivativeMF` is not a replacement for them.
+
+**Quotient charts.** FuchsianOrbifolds §§1.1–1.5 supplies the elliptic invariant-disc coordinates and descent; §§3.3–3.5 supplies the width-normalized cusp q-chart and its extension criterion; §§4.1–4.3 supplies the compactified quotient and compact Riemann-surface atlas. Its §§6.1–6.4 specializes these to the full modular group, with one cusp and elliptic stabilizer orders 2 and 3. These contracts supply the charts in which the pole-clearing and differential-descent adapters are proved here.
+
+**Residues.** ModularForms §10B supplies meromorphic differentials on a nonempty connected compact Riemann surface and the residue theorem. Section 3.1 here proves that a scalar weight-two full-group weak form descends holomorphically through the elliptic charts and has cusp residue equal to its constant coefficient divided by `2πi`; the one-cusp residue theorem then gives zero constant coefficient. This scalar adapter precedes the vector obstruction theorem. Neither generic line-bundle Serre duality nor vector obstruction is needed to prove it.
+
+**Logarithmic extension.** ComplexComparisonPartII §C5.6 supplies
+`CanonicalLogExtension`, its retained horizontal local system and residue-strip
+convention, together with the regular-singular comparison contract. Section
+1.2a consumes this extension on P¹\{0,1,∞}; the special global
+trivialization and apparent-pole removal are separate targets proved here.
+
+**Carrier and central restriction.** QSeriesPartitionsAndMockModularForms
+§§8.1, 8.4a and VectorValuedModularFunctions §§1.1–1.2 own the general
+actual-function carrier, Laurent coordinates and actual-value central
+compatibility. The local `NativeWeak` predicate in `Suggested.lean` is the
+integral-weight dictionary: component holomorphy, the full-group weight-k
+matrix covariance law, and a componentwise exponential bound on each vertical
+strip above any positive height. These are the conditions of
+ModularFormsPartII §7.3 without its central-sign clause. The predicate has no
+separate central-sign or semisimplicity condition. The headlines assume
+`ρ(-I)=(-1)^k I` for every integral k; an `Exponent` identifies ρ(T) with a
+diagonal matrix. This local dictionary neither changes the general carrier's
+ownership nor requires importing another roadmap's acceptance module.
+
+The linear-algebra interfaces quantify an actual weak-form submodule W and
+its exact membership equivalence with `NativeWeak`. A principal-part linear
+map P is identified with the inclusive gauge coefficients by
+`ExactPrincipalMap`; its linearity and existence are targets, rather than
+admitted fields of a definition. The dual submodule has exact membership in
+the weight-(2-k) contragredient weak forms with no negative coefficients in
+the -λ gauge. It is not replaced by the span of that set. Formal Laurent
+support bounded below makes `principalPart` finitely supported; identifying
+that formal Laurent series with the expansion of the actual function retains
+the analytic hypotheses in §1.1.
+
 Gannon's wider complex-weight and half-integral multiplier results are outside
 this integral-weight implementation scope; the metaplectic carrier alone
 does not prove those wider principal-part results.
@@ -777,6 +810,5 @@ does not prove those wider principal-part results.
   algebraic vocabulary. These source-level contracts are distinct from a
   compile check or proof receipt.
 
-Scope selected by Jin-Cheng Guu, extending the Sol 6.1-assisted
-roadmap work. Codex assistance supports drafting and source review, using the
-public mathematical sources above. The statements above are roadmap implementation targets; the accompanying acceptance signatures deliberately omit proofs.
+Scope and contributors: Jin-Cheng Guu; the original Sol 6.1-assisted roadmap
+work; Codex; and the public mathematical sources cited above.
