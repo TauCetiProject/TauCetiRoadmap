@@ -1519,6 +1519,22 @@ The source is [Pierre Colmez, COLMEZ10](#colmez10), Proposition VI.6.41 and Theo
 
 *Needs:* [§3.11](#311-locally-analytic-vectors-of-πd); [§4.1](#41-the-algebraic-and-smooth-factors-llv-and-algv-of-a-de-rham-v); [§4.2a](#42a-the-differential-equation-action-before-filtration-comparison); [§4.2b](#42b-algebraic-filtration-independence).
 
+### 4.12 Tame types of `GL₂(O_F)` and their finite models
+
+Let `F/ℚ_p` be finite with residue field `k_F` of order `q`, `F₂/F` its unramified quadratic extension with residue field `k₂`, `K_F=GL₂(O_F)`, and `Art_F`, `Art_{F₂}` the local Artin maps normalized to send uniformisers to geometric Frobenius elements, as `rec_geo` of [§1.7](#17-colmezs-classical-correspondence-llm-against-sr52) does on characters; let `L` contain the values of all characters of `k₂^×`. For a character `θ` of `k_F^×` (resp. `k₂^×`) with values in `L^×`, write `θ_F` for the character of `I_F=I_{F₂}` whose composite with `Art_F` on `O_F^×` (resp. with `Art_{F₂}` on `O_{F₂}^×`) is `θ` composed with reduction. A tame inertial type of rank two is isomorphic to exactly one of: `θ₁_F⊕θ₂_F` with `θ₁≠θ₂` characters of `k_F^×` (principal series); `θ_F⊕(θ^q)_F` with `θ` a character of `k₂^×` and `θ^q≠θ` (cuspidal); `θ_F⊕θ_F` (scalar). The type determines `{θ₁,θ₂}`, resp. `{θ,θ^q}`, resp. `θ`.
+
+Prove that for every tame `τ` the types `σ(τ)` and `σ^cr(τ)` of `K_F`, with the occurrence property of §4.4 read for `GL₂(F)` (for absolutely irreducible infinite-dimensional smooth `π`, `Hom_{K_F}(σ(τ),π)≠0` exactly when `r_(rec_geo(π))|_{I_F}≅τ`, and for `σ^cr(τ)` moreover `N=0`), can be taken to be inflated along `K_F→GL₂(k_F)` from: `Ind_{B(k_F)}^{GL₂(k_F)}(θ₁⊗θ₂)`, with `B` upper triangular and `diag(a,d)↦θ₁(a)θ₂(d)`, irreducible of dimension `q+1`, in the principal series case; the cuspidal representation `Θ(θ)` of dimension `q−1` whose character at an element with eigenvalues `x, x^q`, `x∈k₂∖k_F`, is `−θ(x)−θ(x^q)`, in the cuspidal case; and in the scalar case `σ^cr(τ)=θ∘det` and `σ(τ)=st⊗(θ∘det)`, with `st` the Steinberg representation of `GL₂(k_F)`, of dimension `q`. In the first two cases `σ(τ)=σ^cr(τ)`, and the models do not depend on the order: `Ind(θ₁⊗θ₂)≅Ind(θ₂⊗θ₁)` and `Θ(θ)≅Θ(θ^q)`. For a character `χ` of `k_F^×`, `σ(τ⊗χ_F)≅σ(τ)⊗(χ∘det)`, and likewise for `σ^cr`. The semisimplified reduction `σ̄(τ)` (resp. `σ̄^cr(τ)`) of a `K_F`-stable `O`-lattice is a representation of `GL₂(k_F)` independent of the lattice. For `F=ℚ_p` these are the types of §4.4. Route: an infinite-dimensional irreducible `π` with tame inertial parameter is an irreducible principal series, a twist of the Steinberg representation, or a depth-zero supercuspidal representation compactly induced from the inflation of `Θ(θ)` extended to `F^×K_F`; among their `K_F`-constituents the principal series contain the inflation of `Ind_{B(k_F)}^{GL₂(k_F)}(θ₁⊗θ₂)`, the twists of the Steinberg representation that of `st⊗(θ∘det)` and the last that of `Θ(θ)`, and the action on a lattice factors through the finite group `GL₂(k_F)`, so Brauer–Nesbitt gives independence of the lattice.
+
+**Checks.**
+
+- Normalization witness, `F=ℚ_p`, `p≥5`: for `τ=ω̃⊕1`, with `ω̃` the Teichmüller lift of the reduction of the cyclotomic character on inertia, `ω̃(Art_{ℚ_p}(u))=[ū]` for `u∈ℤ_p^×`, so `σ(τ)=Ind_B(θ⊗1)` with `θ(x)=[x]`. The arithmetic normalization would give `Ind_B(θ^{−1}⊗1)`, which is not isomorphic to it since `θ≠θ^{−1}` when `p−1>2`.
+- Dimensions: `q+1`, `q−1`, `q` and `1`; at `F=ℚ_p` and `τ=1` they give `σ(1)=s̃t` of dimension `p` and `σ^cr(1)` trivial, as in §4.4.
+- Twisting a cuspidal type by `χ_F` replaces `θ` by `θ·(χ∘N_{k₂/k_F})`, since `Art_{F₂}` and `Art_F` are compatible with the norm; the character of `Θ` at an elliptic element is then multiplied by `χ(x^{1+q})=χ(det)`, matching `σ(τ)⊗(χ∘det)`.
+
+The source is [Daniel Le, Bao V. Le Hung, Brandon Levin, LLHL19](#llhl19), Propositions 2.3.2 and 2.3.4 and Corollary 2.3.5, p. 15; [Christophe Breuil, Florian Herzig, Yongquan Hu, Stefano Morra, Benjamin Schraen, BHHMS23](#bhhms23), §2.2, p. 13.
+
+*Needs:* [§4.4](#44-henniarts-k-types-στ-σcrτ-and-σw-τ); [§1.7](#17-colmezs-classical-correspondence-llm-against-sr52); [§0.3](#03-coefficient-linear-duality-and-the-residual-ramification-dictionary); SmoothRepresentationsOfLocalGroups SR.3.2 and SR.5.2 for inertial classes and the classical correspondence.
+
 ### Examples
 
 Weights `(0,1)` give `Alg=1`, while weights `(0,2)` give the two-dimensional standard representation. For scalar inertia at weight `(0,1)`, the crystalline `K`-type is trivial and the semistable `K`-type is finite Steinberg. Distinct admissible filtrations can give the same locally algebraic representation and different Banach completions. In the Steinberg family, the projective-line compactification includes the `N=0` endpoint; fixing `N≠0` removes that endpoint.
@@ -2343,6 +2359,8 @@ DeformationAndDerivedPatchingAlgebra §§3.11–3.12 and 6.7 and ArithmeticGaloi
 
 AutomorphicCongruences §§3.1, 3.5, 3.7 and 3.8 use §6.12 for the reducedness of the type rings and the freeness of the type modules at `p = 3`, together with §§5.8–5.9. ModpRepresentationsOfGL2OverLocalFields §1.4 uses §6.13 for the finiteness of `Ext¹` with a fixed central character at every prime.
 
+LocalGaloisDeformationRingsPartII §§0.5 and 4.3 and ModpRepresentationsOfGL2OverLocalFields §5.7 use §4.12 for the tame types of `GL₂(O_K)`, `K/ℚ_p` unramified, and their finite models.
+
 ## Scope and ownership
 
 This roadmap owns Colmez's `GL₂(ℚ_p)` constructions: canonical lattices, restriction and gluing on `ℙ¹`, the Montreal functor, its reconstruction theorem and the construction of `Π(D)`. It also owns the `GL₂`-specific finite-length theorem, locally algebraic-vector comparisons, projective-envelope applications, block-to-Galois dictionary, local cycle arguments and geometric representation comparisons.
@@ -2672,3 +2690,11 @@ Jean-Pierre Serre, [Sur les représentations modulaires de degré 2 de Gal(ℚ̄
 ### BAD02
 
 Alexandru Ioan Badulescu, [Correspondance de Jacquet–Langlands pour les corps locaux de caractéristique non nulle](https://arxiv.org/abs/math/0201117v1), Ann. Sci. ÉNS 35 (2002), 695–747. Theorem 1.1, author pp.2–3, and §5; the characteristic-zero correspondence is recalled with its Deligne–Kazhdan–Vignéras source.
+
+### LLHL19
+
+Daniel Le, Bao V. Le Hung, Brandon Levin, [Weight elimination in Serre-type conjectures](https://arxiv.org/abs/1610.04819v4). Duke Math. J. 168 (2019), 2433–2506; locators refer to the printed pages of arXiv:1610.04819v4.
+
+### BHHMS23
+
+Christophe Breuil, Florian Herzig, Yongquan Hu, Stefano Morra, Benjamin Schraen, [Gelfand–Kirillov dimension and mod p cohomology for GL₂](https://arxiv.org/abs/2009.03127v7). Invent. Math. 234 (2023), 1–128; locators refer to the printed pages of arXiv:2009.03127v7.

@@ -3714,6 +3714,39 @@ For `p>2` and finite-flat `ρ̄⊗ε̄`, all ordinary pure crystalline weight-tw
 
 (Sources: [BCGP25], Lemmas 6.2.5–6.2.6, arXiv v1 pp. 145–146.)
 
+### 6.36 Kisin modules with tame descent in every rank
+
+Let `K` be unramified of degree `f`, `n≥1`, and `τ` a tame inertial type of rank `n` with a 1-generic lowest-alcove presentation `(s,μ)`, so that `τ≅τ(s,μ+η)`. Let `r` be the order of `s_τ=s₀s_{f−1}⋯s₁` in `S_n`, `K′/K` unramified of degree `r` with residue field `k′`, `f′=fr`, `e′=p^{f′}−1`, `L′=K′((−p)^{1/e′})`, `Δ′=Gal(L′/K′)⊆Δ=Gal(L′/K)`, `v=(u′)^{e′}` and `E(u′)=v+p`, with `E` large enough that `k′` embeds in its residue field. Carry out the construction of 6.9 in rank `n`, for every height `h≥0` and every `p`-adically complete Noetherian `𝒪`-algebra `R`, in particular every complete Noetherian local `𝒪`-algebra with residue field `𝔽`:
+
+- the groupoid `Y^{[0,h],τ}(R)` of projective `𝔖_{L′,R}=(W(k′)⊗R)[[u′]]`-modules `𝔐` of rank `n` with an injective Frobenius `φ*𝔐→𝔐` whose cokernel is killed by `(v+p)^h` and a semilinear `Δ`-action commuting with it, such that every summand `𝔐^{(j′)}` reduces modulo `u′` to `τ^∨⊗R` as a `Δ′`-representation;
+- eigenbases, ordered bases of the `𝔐^{(j′)}` on which `Δ′` acts through the inverses of the characters of `τ` in the order fixed by `(s,μ)`, compatible with `Gal(K′/K)`, and the matrix `C^{(j′)}` of `φ*𝔐^{(j′)}→𝔐^{(j′+1)}` in an eigenbasis: `C^{(j′)}` and `(v+p)^h(C^{(j′)})^{−1}` lie in `M_n(R[[u′]])`, and `C^{(j′)}` depends only on `j′` modulo `f`;
+- coefficient base change along `𝒪`-algebra maps, the étale descent to étale `φ`-modules over `𝒪_{ℰ,K,R}`, and for complete local `R` the contravariant `G_{K∞}`-realization `T*_dd`, which over `R=𝔽` is the contravariant realization of an étale `φ`-module over `k((v))⊗𝔽`.
+
+Prove the transformation law: if `β₂^{(j′)}D^{(j′)}=β₁^{(j′)}` for two eigenbases, then `C₂^{(j′)}=D^{(j′+1)}C₁^{(j′)}φ(D^{(j′)})^{−1}`, and removing the descent datum as in 6.9 turns `(D^{(j′)})` into an `f`-periodic tuple in the Iwahori group of `GL_n(R[[v]])`; every such Iwahori tuple comes from a change of eigenbasis. For dominant `λ=(λ_j)_j` with entries in `[0,h]`, construct the closed subfunctor `Y^{≤λ,τ}⊆Y^{[0,h],τ}`: it is `𝒪`-flat with reduced versal rings, and a point with values in the ring of integers `𝒪′` of a finite extension `E′/E` lies in it exactly when its generic fibre has `p`-adic Hodge type `≤λ`, that is, when the matrix of the partial Frobenius at each `j`, with the descent datum removed, has elementary divisors over `E′[[v+p]]` bounded by `(v+p)^{λ_j}`. Prove that for reduced `𝒪`-flat complete Noetherian local `R`, `𝔐∈Y^{≤λ,τ}(R)` exactly when for every `j` the determinant of that matrix is `(v+p)^{|λ_j|}` times a unit of `R[[v]]` and, for `1≤i<n`, its `i×i` minors are divisible by `(v+p)` to the sum of the `i` smallest entries of `λ_j`. Route: the rank enters 6.9 only through the number of characters of `τ` and the size of the matrices; a reduced `𝒪`-flat `R` embeds in the product of its points with values in rings `𝒪′`, and both conditions on an element of `R[[v]]` are tested on these points.
+
+**Checks.**
+
+- `n=1`, `τ` trivial, `R=𝒪`, `h=2`: the module with Frobenius `(v+p)²` lies in `Y^{≤(2),τ}` and not in `Y^{≤(1),τ}`, although `(v+p)²` is divisible by `(v+p)`. A criterion with divisibility of the determinant alone would put it in both.
+- `n=2`, `λ_j=(1,0)` at every `j`: the criterion asks `det=(v+p)×unit` and nothing of the entries; `diag(v+p,1)` passes, while `(v+p)·1₂` has determinant `(v+p)²` and fails, as its Hodge type is `(1,1)`.
+
+*Needs:* [6.9](#69-gl₃-eigenbasis-charts-and-shapes-of-kisin-modules-with-tame-descent); [1.2](#12-the-functor-of-bounded-height-lattices-of-a-deformation-family); [3.1](#31-p-adic-hodge-types-and-galois-types); `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.4.2, R07.4.5, R07.4.36, R07.4.39.
+
+(Sources: LLHLM23, Definitions 5.1.1, 5.1.3 and 5.1.6, pp. 74–75, Proposition 5.1.8, p. 76, §5.3, p. 83, and §5.5, p. 88; LLHL19, Definition 2.2.1, p. 10; BHHMS23, Definitions 2.3.1 and 2.3.3, pp. 14–15, and §3.1.1, pp. 18–19; LLHLM18, Proposition 4.18, arXiv p. 41.)
+
+### 6.37 The monodromy condition on Kisin modules with tame descent
+
+Keep the notation of 6.36. For a `p`-adically complete `𝒪`-flat `𝒪`-algebra `R` that is topologically of finite type over `𝒪` or complete Noetherian local, put `𝒪^rig_R=lim_m R[[u′,(u′)^m/p]][1/p]`, a subring of `R[1/p][[u′]]` stable under `d/du′`, and `𝒪^rig_{K′,R}=lim_m (W(k′)⊗R)[[u′,(u′)^m/p]][1/p]`, the product of copies of `𝒪^rig_R` indexed by the embeddings of `k′`, with the Frobenius `u′↦(u′)^p`, `λ=∏_{m≥0}φ^m(E(u′)/p)` and `N_∇=−u′λ d/du′` of `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.1. A continuous `𝒪`-algebra map from `R` to another such ring, or to a finite flat `𝒪`-algebra, induces a map of these rings compatible with `φ`, `λ` and `N_∇`. For `𝔐∈Y^{[0,h],τ}(R)` put `𝔐^rig=𝔐⊗_{𝔖_{L′,R}}𝒪^rig_{K′,R}`.
+
+Prove, for a finite flat `𝒪`-algebra `Λ` and `𝔐∈Y^{[0,h],τ}(Λ)`: `𝔐^rig[1/λ]` carries a unique derivation `N_𝔐` over `N_∇` with `N_𝔐φ=E(u′)φN_𝔐` and `N_𝔐≡0` modulo `u′`, whose matrices in an eigenbasis lie in `λ^{1−h}M_n(𝒪^rig_Λ)`; and `N_𝔐(𝔐^rig)⊆𝔐^rig` exactly when `T*_dd(𝔐)[1/p]` is the restriction to `G_{K∞}` of a potentially crystalline representation of `G_K` over `Λ[1/p]` with inertial type `τ` and Hodge–Tate weights in `[0,h]`. This is Kisin's theorem with tame descent data. By uniqueness, a derivation of `𝔐^rig[1/λ]` over `N_∇` with the same two properties, for a ring `R` as above, specializes, along every continuous map `R→Λ`, to `N_{𝔐_Λ}`.
+
+**Checks.**
+
+- For `h≤1` every `𝔐` satisfies the condition, its matrices lying in `λ^{1−h}M_n(𝒪^rig_Λ)⊆M_n(𝒪^rig_Λ)`; so by the criterion every Kisin module of height at most one realizes a potentially crystalline representation, with weights in `[0,1]`.
+
+*Needs:* [6.36](#636-kisin-modules-with-tame-descent-in-every-rank); [3.1](#31-p-adic-hodge-types-and-galois-types); `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.4.1, R07.4.6.
+
+(Sources: LLHLM23, Theorem 7.1.1, p. 97, and Proposition 7.1.3 and its proof, pp. 98–99; BHHMS23, §3.1.2 and Proposition 3.1.7, p. 20.)
+
 ### Examples
 
 In the `GL₃` identity chart, use the polynomial matrix `A(v)=[[a+va*,b,c],[vd,e+ve*,f],[vg,vh,i+vi*]]`, where `a*`,`e*`,`i*` are unit coordinates. Its `v²` coefficient is `a e*i*+e a*i*+i a*e*−a*fh−e*cg−i*bd+chd`, and its `v³` coefficient is `a*e*i*`. These equalities hold over every commutative coefficient ring. For `a=e=i=c=d=h=0`, `b=f=g=a*=e*=i*=1`, the determinant is `v³+v`: the cubic `v²` relation holds, while the `v` relation fails. For `a=1` and all other residual coordinates zero, with stars one, the determinant is `v³+v²` and the cubic relation fails. At zero residual coordinates and stars one it is `v³`. Target 6.28 includes the additional relation `c₁₂c₃₃=0` together with that actual cubic coefficient; its prime list cannot be checked using a different matrix chart.
@@ -3723,6 +3756,8 @@ The coordinate ring `ℚ[x,y]/(xy)` has evaluation maps at `(1,0)`, `(0,0)`, `(0
 ### Dependencies
 
 Uses Layers 1–5, `D7` local duality with stable-lattice hypotheses, descent-data Kisin modules, Serre-weight/type representation theory and the completed-coefficient/presentation targets [F.0.1](#f01-completed-coefficient-products-and-dimensions)–[F.0.2](#f02-minimal-relative-presentations-and-obstruction-bounds). Target 6.30 constructs the scoped weak minimal functor needed for the uniform `GL₃` statement.
+
+Targets 6.36–6.37 use `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.4.1, R07.4.2, R07.4.5, R07.4.6, R07.4.36 and R07.4.39.
 
 ## Layer 7: Determinant-ordinary equations and flag comparisons
 
@@ -4021,6 +4056,16 @@ Export the four local patterns for KW `I`'s compatible-system construction: mini
 
 (Sources: [KW109], Theorem 5.1, author copy p. 9.)
 
+### 8.20 Potentially crystalline lifts of prescribed type from extended Fontaine–Laffaille lifts
+
+Let `K/ℚ_p` be unramified with residue field `k`, `n≥1` with `p≠n`, and `r̄:G_K→GL_n(𝔽̄_p)` continuous. In this target Hodge–Tate weights are normalized so that the cyclotomic character has weight `−1`. For `λ=(λ_κ)_κ`, `λ_κ` a non-increasing `n`-tuple of integers for each embedding `κ:K→ℚ̄_p`, a de Rham representation is regular of Hodge type `λ` when its `κ`-labelled weights are `λ_{κ,1}+n−1>λ_{κ,2}+n−2>⋯>λ_{κ,n}`. For an inertial type `τ`, `σ(τ)` is the smooth irreducible representation of `GL_n(𝒪_K)` attached to `τ` by the inertial local Langlands correspondence in the normalization of GHLS17, §1.2.1, which is that of Emerton–Gee, and `σ(λ,τ)=L_λ⊗σ(τ)`, with `L_λ` the tensor product over `κ` of the algebraic representations of highest weight `λ_κ` evaluated on `𝒪_K`; the Jordan–Hölder constituents of its semisimplified reduction `σ̄(λ,τ)` are Serre weights of `GL_n(k)`. For `a=(a_κ)_κ` indexed by the embeddings `κ:k→𝔽̄_p`, with `a_κ` non-increasing and `a_{κ,i}−a_{κ,i+1}≤p−1`, `F_a` is the Serre weight of highest weight `a`; it is **extended Fontaine–Laffaille** if `a_{κ,1}−a_{κ,n}≤p−n` for every `κ`, and `r̄` has a crystalline lift of weight `F_a` if it has a crystalline lift that is regular of Hodge type `λ`, where `λ` is `a_κ` at the embedding of `K` lifting `κ`.
+
+Prove: if `r̄` has a crystalline lift of an extended Fontaine–Laffaille weight `F`, and `F` is a Jordan–Hölder constituent of `σ̄(λ,τ)` for some `λ` and some inertial type `τ`, then `r̄` has a potentially crystalline lift that is regular of Hodge type `λ` and has inertial type `τ`, over the ring of integers of a finite extension of `E`. No condition is imposed on `λ` or `τ`. The proof is global: for `p∤2n` it uses that crystalline representations of extended Fontaine–Laffaille weight are potentially diagonalizable, globalizes `r̄` by potential automorphy and passes between the two weights in spaces of algebraic modular forms on a unitary group; for `n=1` it is local class field theory.
+
+*Needs:* [3.1](#31-p-adic-hodge-types-and-galois-types); [3.4](#34-potentially-semistable-deformation-rings-of-fixed-type).
+
+(Sources: GHLS17, §1.2, pp. 4–6, Theorem D, p. 4, and Theorem 3.1.5 and its proof, p. 21.)
+
 ### Examples
 
 For an odd-prime irreducible weight-two nodal KW branch with unframed ring `𝒪[[T₁,T₂]]/(T₁T₂−p)`, framing gives `𝒪[[T₁,T₂,Z₁,Z₂,Z₃]]/(T₁T₂−p)`. The ring has relative dimension four and a regular generic fibre, but the residual origin is not formally smooth over `𝒪`. A low-weight smooth branch and this nodal branch must retain their separate type choices.
@@ -4041,6 +4086,8 @@ maps. Its local-condition comparisons use F.3.1's jointly injective and truncati
 detection theorems. The fixed-determinant interfaces are those of F.2.9 and F.3.2.
 
 `AbelianSurfacesModularity`, §§4.5 and 6.6, uses §2.31 for the absence of ramified lifts of an unramified residual representation without Frobenius eigenvalue ratio `q`. `AutomorphyLiftingBeyondTaylorWiles`, §§1.4, 1.6 and 2.2, uses §2.33 for its two-scalar Taylor–Wiles local problems when residual Frobenius is not semisimple. §2.34 states part of the minimal conditions at ramified primes that `GL2ModularityLiftingPartII` needs in its conventions and §§3.5, 3.6 and 7.1. `PotentialAutomorphyInfrastructurePartII` uses §4.16 in §1.4 and §1.25 in §§4.4 and 5.3; §F.0.3 states the general lemma behind the component statement it needs in §§4.6 and 7.18.
+
+`LocalGaloisDeformationRingsPartII` uses §6.36 for its Kisin modules with tame descent in every rank (Layers 1, 2, 4, 5 and 7), §6.37 for the monodromy criterion (§§2.1, 2.2 and 5.7) and §8.20 for the nonemptiness of its Hodge profiles (§5.6).
 
 ## References and numbering
 
@@ -4137,6 +4184,14 @@ Locators in the layers refer to the version linked here. Journal numbers are inc
 - **BOOHER19**. Jeremy Booher, [Minimally ramified deformations when ℓ ≠ p](https://arxiv.org/pdf/1807.10743). Compositio Math. 155 (2019), 1–37; locators use arXiv:1807.10743v1.
 
 - **DOTTO25**. Andrea Dotto, [Breuil–Mézard conjectures for central division algebras](https://msp.org/ant/2025/19-2/ant-v19-n2-p01-s.pdf). Algebra & Number Theory 19 (2025), 213–247. Journal page equals PDF page plus 211; arXiv:1808.06851v3 has the same numbering.
+
+- **LLHLM23**. Daniel Le, Bao V. Le Hung, Brandon Levin, Stefano Morra, [Local models for Galois deformation rings and applications](https://arxiv.org/abs/2007.05398v2). Invent. Math. 231 (2023), 1277–1488. Locators use the printed pages of arXiv:2007.05398v2.
+
+- **LLHL19**. Daniel Le, Bao V. Le Hung, Brandon Levin, [Weight elimination in Serre-type conjectures](https://arxiv.org/abs/1610.04819v4). Duke Math. J. 168 (2019), 2433–2506. Locators use the printed pages of arXiv:1610.04819v4.
+
+- **BHHMS23**. Christophe Breuil, Florian Herzig, Yongquan Hu, Stefano Morra, Benjamin Schraen, [Gelfand–Kirillov dimension and mod p cohomology for GL₂](https://arxiv.org/abs/2009.03127v7). Invent. Math. 234 (2023), 1–128. Locators use the printed pages of arXiv:2009.03127v7.
+
+- **GHLS17**. Toby Gee, Florian Herzig, Tong Liu, David Savitt, [Potentially crystalline lifts of certain prescribed types](https://arxiv.org/abs/1506.01050v3). Doc. Math. 22 (2017), 397–422. Locators use the printed pages of arXiv:1506.01050v3.
 
 - **BellovinGee**. Rebecca Bellovin, Toby Gee, [G-valued local deformation rings and global lifts](https://arxiv.org/pdf/1708.04885). Algebra & Number Theory 13 (2019), 333–378. Locators use arXiv:1708.04885v3 (30 December 2018).
 [ACC+]: https://arxiv.org/pdf/1812.09999v2
