@@ -119,8 +119,9 @@ constructs a linear representation. Native: `lift_relations`.
 For T of finite order `N=ord(T)>0`, prove unitarity, symmetry and
 `N|ord(ρ_α(t))`, using T₀₀=1 for the last divisibility. CoreConditions
 alone allows an arbitrary twist exponent and does not give this divisibility.
-The minus sign in ζ₄^(−α) is essential: source equations (16)–(17)
-print the opposite sign, whereas equation (39) has this consistent one.
+The minus sign in ζ₄^(−α) is essential: equation (16) has the conjugate
+ζ₄ phase and agrees with equation (39); equation (17) prints the conflicting
+positive phase. Do not attribute that conflict to both equations (16) and (17).
 
 Define the proposed predicate LiftConditions by existence of these twelve
 lifts satisfying **all items 1–13 of Proposition II.4**. Beyond the derived
@@ -129,6 +130,18 @@ N|n|12N, cyclotomic entry/column restrictions, signed-permutation Galois
 identities and their specified level-dependent exponents are hypotheses.
 They are not claimed consequences of NRWAdmissible. The Cauchy prime
 restriction is likewise already an assumed clause of NRWAdmissible.
+
+Keep the raw twist order N separate from each lifted order n_α. In II.4(2)
+the cyclotomic field/conductor restriction uses n_α; II.4(12)'s unit ratios
+lie in O_N and its arbitrary-entry ratios in Q_N, and II.4(13)'s indicator
+conductor divides both its positive index m and raw N. Field membership is
+not algebraic integrality of normalized s entries. The unit index is shared
+by all ratios and fusion outputs, has nonzero entries throughout its row,
+and that entire row is either all real or all imaginary, not independently
+chosen entry by entry. The II.4(3) decomposition quantifier must address the
+source's implicit nonzero-summand convention; II.4(9)'s conditional integral
+antecedent needs its source dictionary. These remain source-qualification
+gates, not permission to replace full admissibility by a weaker predicate.
 
 Prove the following parameterized symmetric-sum lemma. For any finite level
 n>0, any finite-dimensional unitary representation ρ of SL₂(ℤ/n), and every
