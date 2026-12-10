@@ -1605,10 +1605,14 @@ The route of Esnault–Groechenig and Klevdal–Patrikis has five steps, with th
    (§AL.3.10.4) have the same local `L`- and `ε`-factors. These fix the Swan conductor, the Artin
    conductor less the codimension of the inertia invariants (§AL.3.10.3), so the second sheaf is
    tame as the first is. After a finite extension of the field of constants, every character of tame
-   inertia that occurs in either sheaf at a boundary point is the restriction of a finite-order
-   idele-class character `χ` (§AL.3.10.4), and the twist by `χ⁻¹` has nonzero inertia invariants
-   exactly when `χ` occurs in the semisimplified action of inertia; so the same characters occur in
-   both, and with them the index of quasi-unipotence.
+   inertia that occurs in either sheaf at a boundary point `v` has order dividing `#κ(v) − 1`, so
+   through the Artin map it is a character of the units `O_v^×` of the completion at `v`, trivial on
+   `1 + 𝔪_v`. It is the restriction of a finite-order idele-class character `χ` (§AL.3.10.4): it
+   extends with finite order from the closed subgroup `O_v^×` to the degree-zero idele class group,
+   which is compact and, as a quotient of the ideles, has a basis of open subgroups, and then to all
+   idele classes, trivially on an idele of degree one (ArithmeticGaloisDuality §R02.3.2). The twist
+   by `χ⁻¹` has nonzero inertia invariants exactly when `χ` occurs in the semisimplified action of
+   inertia; so the same characters occur in both, and with them the index of quasi-unipotence.
 4. *Rigidity of the companions.* The adjoint local systems of `ρ_{i,λ,s}` and `ρ_{i,λ′,s}` are
    determinant-finite because `G_{i,λ}` is semisimple, hence pure of weight zero (§5.9a), tame and
    compatible, so their `L`-functions agree. For a tame lisse sheaf `A` on the open `X°_s`, pure of
@@ -1628,8 +1632,9 @@ The route of Esnault–Groechenig and Klevdal–Patrikis has five steps, with th
    `G(ℤ̄_{λ′})`, hence all of them, so every member is integral at `λ′` (Klevdal–Patrikis, §6.2).
 
 *Needs:* §§1.4, 5.9, 5.9a; GlobalShtukasAndFunctionFieldLanglands §§6.1, 6.6;
-AutomorphicLFunctionsAndLocalFactors §§AL.3.10.3, AL.3.10.4, AL.3.10.13;
-InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5; DeligneWeightsAndPurity §§7.8,
+AutomorphicLFunctionsAndLocalFactors §§AL.3.10.3, AL.3.10.4, AL.3.10.13; ArithmeticGaloisDuality
+§R02.3.2; InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5;
+DeligneWeightsAndPurity §§7.8,
 8.14, 8.19; ComplexComparisonPartII §C6.3; ArithmeticGaloisRepresentations §§1.11, 5.13;
 LanglandsParameterStacks
 §2.2; ResolutionOfSingularitiesCharacteristicZero §6.2; SchemeAndStackFoundations Layer 0.
@@ -1759,7 +1764,8 @@ ComplexCurveModuli D3.4;
 ArithmeticGaloisRepresentations §1.11; LanglandsParameterStacks §2.2; SchemeAndStackFoundations
 §2.2; ResolutionOfSingularitiesCharacteristicZero §6.2; AutomorphicLFunctionsAndLocalFactors
 §§AL.3.10.3, AL.3.10.4 and AL.3.10.13–AL.3.10.14; GlobalShtukasAndFunctionFieldLanglands §§6.1, 6.2
-and 6.6; ArithmeticGaloisRepresentations §5.13; DeligneWeightsAndPurity §§5.5, 7.8, 8.14, 8.19;
+and 6.6; ArithmeticGaloisRepresentations §5.13; ArithmeticGaloisDuality §R02.3.2;
+DeligneWeightsAndPurity §§5.5, 7.8, 8.14, 8.19;
 InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5. Section 5.12 uses ShimuraData §§1.2–1.4, 3.3–3.4 and 3.19.
 
 ## Layer 6: higher Prym representations and the Putman–Wieland property
@@ -3075,6 +3081,8 @@ It also owns the following foundational targets:
 - L. Lafforgue's global Langlands correspondence for `GL_r` over function fields at every level:
   AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 (*Leveled shtukas and ramified rank induction*),
   with the local factors, strong multiplicity one and rank-one reciprocity of §§AL.3.10.3–AL.3.10.4;
+  the compact degree-zero idele class group of a global function field and its splitting by the
+  degree: ArithmeticGaloisDuality §R02.3.2;
   coefficient fields and companions on curves: GlobalShtukasAndFunctionFieldLanglands §§6.1, 6.2
   and 6.6; weights,
   purity, geometric semisimplicity and monodromy of lisse sheaves over finite fields:
@@ -3434,6 +3442,16 @@ characters of every modulus are rank-one lisse sheaves, with their local factors
 §5.10, step 3, compares two companions on a curve at its boundary points through these and the
 matching of local factors in §AL.3.10.13 (Klevdal–Patrikis, proof of Proposition 6.2(1) and (4),
 for the comparison at the boundary).
+
+### From TauCetiRoadmap.ArithmeticGaloisDuality
+
+§R02.3.2, *Global function fields: class-field inputs*, its target *Function-field places, ideles
+and `S`-units* (for a global function field `F`: the idele group as the restricted product of the
+`F_v^×` with respect to the `O_v^×`, the idele class group, the degree, which is onto `ℤ`, the
+compactness of the degree-zero idele classes, and the splitting of the idele classes as the
+degree-zero classes times `ℤ` once an idele of degree one is chosen). §5.10, step 3, uses it to
+extend a finite-order character of `O_v^×` at a boundary point to a finite-order idele-class
+character.
 
 ### From TauCetiRoadmap.GlobalShtukasAndFunctionFieldLanglands
 
