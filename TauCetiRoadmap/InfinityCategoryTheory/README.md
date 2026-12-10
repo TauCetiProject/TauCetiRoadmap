@@ -1,7 +1,7 @@
 # Infinity-category theory
 
 A connected family of roadmaps for the theory of ∞-categories, modeled as quasicategories (Mathlib's
-`SSet.Quasicategory`). It follows Lurie's *Kerodon*, chapters 3 to 9, in Kerodon's order and terminology: Kan
+`SSet.Quasicategory`). Its scope is that of Lurie's *Kerodon*, chapters 3 to 9, in Kerodon's terminology: Kan
 complexes and the homotopy theory of ∞-categories, fibrations and their classification, adjunctions and
 localizations, limits and Kan extensions, the Yoneda embedding, and accessible and presentable ∞-categories.
 Each subdirectory is a self-contained roadmap: a definitive `README.md` plus a `Suggested.lean` of target
@@ -9,9 +9,8 @@ signatures. This page is the index and the map of how they fit together. It owns
 
 Within each member, every statement to prove, define or construct carries a label `X.Y.Z` — its layer, its
 section within the layer, then its position within that section — and a single labeled statement, cited as
-`Part CartesianFibrations §2.2.2`, is one target. A layer that follows a section of Kerodon numbers its
-sections as Kerodon numbers its subsections: Kerodon 7.3.5 is `Part LimitsAndKanExtensions §3.5`. Statements
-are located by their number in the Kerodon PDF of 25 June 2026 together with their stable tag, as in
+`Part CartesianFibrations §2.2.3`, is one target. Each member orders its layers by what its main theorems need.
+Statements are located by their number in the Kerodon PDF of 25 June 2026 together with their stable tag, as in
 (Kerodon, Prop. 4.3.6.1, tag 018F).
 
 ## The roadmaps
@@ -28,13 +27,15 @@ They are listed in merge order: each consumes only roadmaps above it, Mathlib, T
    homotopy coherent nerves; truncated objects and higher homotopy categories; full, faithful and essentially
    surjective functors and the Quillen equivalence with simplicial categories; size conditions.
 2. [**CartesianFibrations**](CartesianFibrations/README.md) (Kerodon, §5.1–§5.3): cartesian and cocartesian
-   edges and fibrations, locally cartesian fibrations and fiberwise equivalences; covariant transport, the
-   relative join and the homotopy transport representation; fibrations over ordinary categories, the weighted
-   nerve, relative exponentials, path fibrations and minimal fibrations; marked simplicial sets and the
-   cocartesian and cartesian model structures.
+   edges and fibrations and exponentiation; locally cartesian fibrations, fiberwise equivalences and equivalences
+   over a base; covariant transport and fibrations over `Δ[1]`; fibrations over ordinary categories and the
+   weighted nerve; marked simplicial sets and the cocartesian and cartesian model structures; exponentiability,
+   base change and extension; discrete fibrations, the homotopy transport representation, path fibrations and
+   minimal fibrations.
 3. [**Straightening**](Straightening/README.md) (Kerodon, §5.4–§5.6, §8.1, §8.6.7–§8.6.8; Cisinski–Nguyen):
-   ∞-bicategories; the ∞-categories `𝒮` and `QC`; ∞-categories of elements, transport witnesses and the
-   universality theorem classifying cocartesian fibrations; the universal cocartesian fibration of Cisinski and
+   ∞-bicategories and homotopy coherent nerves of categories enriched in ∞-categories; the ∞-categories `𝒮` and
+   `QC`; ∞-categories of elements, transport witnesses and the universality theorem classifying cocartesian
+   fibrations, with its consequences; the universal cocartesian fibration of Cisinski and
    Nguyen, univalence and directed univalence; twisted arrows, the opposition functor and the classification of
    cartesian fibrations.
 4. **AdjunctionsAndLocalizations** (Kerodon, chapter 6): adjunctions in 2-categories; adjoint functors between
@@ -62,5 +63,9 @@ Every roadmap uses all the roadmaps before it.
   ModelCategoryTheory family. The Joyal, covariant, contravariant, cocartesian and cartesian model structures
   are built here as instances (Parts InfinityCategoryFoundations and CartesianFibrations), following Cisinski
   and Nguyen.
+- **GeneralizedCohomology.** Its item §2.11 plans the quasicategorical foundations of its stable enhancements and
+  cites Parts InfinityCategoryFoundations, CartesianFibrations and Straightening for the statements they share;
+  marked straightening as a Quillen equivalence and the equivalence with `Fun(S, Cat∞)` natural in the base are
+  targets of that item, and each Part's "Scope and ownership" says how its statements relate to it.
 - **No ∞-operads.** Every result here can be stated and proved without the theory of ∞-operads.
 - **No applications.** Topological and geometric uses of the theory belong to the roadmaps that need them.
