@@ -28,7 +28,7 @@ Headline theorems:
 
 Layer 1 sets up values of infinite continued fractions and Lagrange's theorem on periodic
 expansions. Layer 2 treats the Lagrange value, Layer 3 the Markov value and the inclusion
-`𝓛 ⊆ 𝓜`, Layer 4 closedness and Layer 5 Markov's theorem. Layers 4 and 5 rest on Layers 2 and 3;
+`𝓛 ⊆ 𝓜`, Layer 4 closedness and Layer 5 Markov's theorem. Layers 4 and 5 rest on Layers 1–3;
 they are independent of each other except that 5.3 uses 4.1.
 
 ## Conventions
@@ -38,12 +38,13 @@ they are independent of each other except that 5.3 uses 4.1.
   `GenContFract.convs` of the continued fraction with head `a 0` and pairs `(1, a (k + 1))`. It is
   meaningful when `a (k + 1) ≥ 1` for all `k`; otherwise it is a junk value of `limUnder`.
   `[0; a₁, a₂, …]` is `1 / cfValue (a₁, a₂, …)`. Sequences `ℕ → ℕ` carry the product topology.
-- **Partial quotients and convergents.** `partQuot ξ k` is the partial quotient `a_{k+1}` of `ξ`
-  (RotationDiscrepancy 1.1; it is `0` once the expansion of a rational `ξ` has terminated).
-  `convDen ξ n` and `convErr ξ n` are the denominator `qₙ` and the signed error `qₙξ − pₙ` of the
-  `n`-th convergent `Real.convergent ξ n` (Equidistribution, Layer 3, with the numerator
-  `convNum`). `q₀ = 1`. They are copied verbatim in `Suggested.lean`, because a `Suggested.lean`
-  imports no roadmap module.
+- **Partial quotients and convergents.** These are Tau Ceti's declarations in
+  `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Convergents.lean`, written
+  without the namespace `Real` below. `Real.partQuot ξ k` is the partial quotient `a_{k+1}` of `ξ`,
+  as a natural number (`0` once the expansion of a rational `ξ` has terminated).
+  `Real.convDen ξ n` and `Real.convErr ξ n` are the denominator `qₙ` and the signed error
+  `qₙξ − pₙ` of the `n`-th convergent `Real.convergent ξ n = pₙ/qₙ` in lowest terms, with the
+  numerator `Real.convNum ξ n = pₙ`. `q₀ = 1`.
 - **Values in `ℝ≥0∞`.** Lagrange and Markov values are taken in `ℝ≥0∞`, where `0⁻¹ = ⊤` and
   `x / 0 = ⊤` for `x ≠ 0`. A spectrum is the set of FINITE values, as a subset of `ℝ` (the sources
   also admit `∞`).
@@ -79,16 +80,25 @@ they are independent of each other except that 5.3 uses 4.1.
 
 Define `cfValue a` as in Conventions. Prove `cfValue_spec`: if `a (k + 1) ≥ 1` for all `k`, the
 convergents tend to `cfValue a`, `cfValue a = a 0 + 1 / cfValue (a ∘ succ)`,
-`a 0 < cfValue a < a 0 + 1`, and `cfValue a` is irrational (Gyoda, Theorem 2.3.2 for convergence
-and irrationality, Lemma 2.3.5 for the bounds, Proposition 2.4.5 for the recursion); and
-`cfValue` is continuous on the set of such sequences.
+`a 0 < cfValue a < a 0 + 1`, `cfValue a` is irrational, and the digits of `cfValue a` are `a`:
+`⌊cfValue a⌋₊ = a 0` and `partQuot (cfValue a) k = a (k + 1)` for every `k` (Gyoda, Theorem 2.3.2
+for convergence and irrationality, Lemma 2.3.5 for the bounds, Proposition 2.4.5 for the
+recursion, Theorem 2.3.4 for the digits); and `cfValue` is continuous on the set of such sequences.
+
+*Needs:* Mathlib `GenContFract.convs`, `GenContFract.determinant`, `GenContFract.of`; Tau Ceti
+`Real.partQuot`.
 
 Route. Convergence is the alternating nested-interval argument of Gyoda, Theorem 2.3.2, with
 Mathlib's determinant formula `GenContFract.determinant` (`|pₙqₙ₋₁ − pₙ₋₁qₙ| = 1`) and the growth
-`qₙ ≥ n`. Irrationality: a rational value would have a finite expansion
-(`GenContFract.terminates_iff_rat`) differing from the infinite one, against uniqueness (Gyoda,
-Theorem 2.3.4). The recursion passes to the limit in `[a₀; a₁, …, aₙ] = a₀ + 1/[a₁; …, aₙ]`. The
-bounds follow from the recursion and `cfValue (a ∘ succ) > a 1 ≥ 1`, strict by irrationality.
+`qₙ ≥ n`: the even convergents increase strictly, the odd ones decrease strictly, and the value lies
+strictly between any two consecutive convergents. The bounds follow (Gyoda, Lemma 2.3.5): the value
+lies strictly between the convergents `a₀` and `a₀ + 1/a₁ ≤ a₀ + 1`. Irrationality (Gyoda, proof of
+Theorem 2.3.2): from `0 < q₂ₖ · cfValue a − p₂ₖ < 1/q₂ₖ₊₁`, a value `c/d` with `d > 0` would give
+integers `0 < c q₂ₖ − d p₂ₖ < d/q₂ₖ₊₁`, impossible once `q₂ₖ₊₁ > d`. The recursion passes to the
+limit in `[a₀; a₁, …, aₙ] = a₀ + 1/[a₁; …, aₙ]`, using `cfValue (a ∘ succ) > a 1 ≥ 1`. The digits,
+by induction on `k` with the bounds and the recursion applied to the shifted sequences: the
+fractional part of `cfValue a` is `1 / cfValue (a ∘ succ)`, whose inverse has floor `a 1`, so
+Mathlib's `GenContFract.of` computes the entries `a (k + 1)` one by one and never terminates.
 Continuity: two admissible sequences that agree on the indices `0, …, n` have values in the same
 interval between consecutive convergents, of length `1/(qₙ qₙ₊₁) ≤ 1/n²` by the determinant formula;
 a neighbourhood of `a` in the product topology fixes finitely many entries.
@@ -99,37 +109,38 @@ a neighbourhood of `a` in the product topology fixes finitely many entries.
 - The hypothesis is needed: with `a = (0, 0, 0, …)` the partial denominators vanish, the
   convergents involve divisions by `0`, and `cfValue` is a junk value.
 
-*Needs:* Mathlib `GenContFract.convs`, `GenContFract.determinant`,
-`GenContFract.terminates_iff_rat`.
-
 ### 1.2 Complete quotients
 
-Prove `complete_quotients`: for irrational `ξ`, every `partQuot ξ k` is at least `1` and
-`ξ = ⌊ξ⌋ + 1 / cfValue (partQuot ξ)` (Gyoda, Theorem 2.3.3 and Theorem 2.3.4). With 1.1 this gives
+Prove `complete_quotients`: for irrational `ξ`, `ξ = ⌊ξ⌋ + 1 / cfValue (partQuot ξ)` (Gyoda,
+Theorem 2.3.3 and Theorem 2.3.4). That every `partQuot ξ k` is at least `1` is Tau Ceti's
+`Real.one_le_partQuot` with `Irrational.not_of_terminatedAt` (the expansion of an irrational
+number does not terminate), so `cfValue (partQuot ξ)` is meaningful. With 1.1 this gives
 the complete quotients `ξ_{n+1} = cfValue (fun k => partQuot ξ (n + k)) = [a_{n+1}; a_{n+2}, …]`
 and their recursion `ξ_{n+1} = a_{n+1} + 1/ξ_{n+2}`.
 
-Route. Mathlib's `GenContFract.of_one_le_get?_partDen` and `GenContFract.exists_int_eq_of_partDen`
-give integer partial denominators `≥ 1`, defined at every index because the expansion of an
-irrational number does not terminate (Tau Ceti's `Irrational.not_of_terminatedAt`). By 1.1 the
-value `cfValue (partQuot ξ)` is the limit of the convergents of `ξ` with the head removed, and
-Mathlib's `GenContFract.of_convergence` identifies the limit of the convergents of `ξ` with `ξ`.
+*Needs:* 1.1; Mathlib `GenContFract.of`, `GenContFract.of_convergence`,
+`GenContFract.exists_int_eq_of_partDen`; Tau Ceti `Real.partQuot`, `Real.one_le_partQuot`,
+`Irrational.not_of_terminatedAt`.
+
+Route. Mathlib's `GenContFract.exists_int_eq_of_partDen` makes the partial denominators integers,
+defined at every index (`Irrational.not_of_terminatedAt`), so they are the casts of `partQuot ξ k`.
+By 1.1 the value `cfValue (partQuot ξ)` is the limit of the convergents of `ξ` with the head
+removed, and Mathlib's `GenContFract.of_convergence` identifies the limit of the convergents of `ξ`
+with `ξ`.
 
 **Checks.**
-- `partQuot φ k = 1` for all `k` (Equidistribution's `goldenRatio_partDens`), and
+- `partQuot φ k = 1` for all `k` (Tau Ceti's `TauCeti.partDens_of_goldenRatio`), and
   `partQuot √2 k = 2`.
 - For `ξ = 1/2` the expansion terminates: `partQuot (1/2) 0 = 2` and `partQuot (1/2) k = 0` for
   `k ≥ 1`; the irrationality hypothesis is what excludes this.
-
-*Needs:* 1.1; Mathlib `GenContFract.of`, `GenContFract.of_convergence`,
-`GenContFract.of_one_le_get?_partDen`, `GenContFract.exists_int_eq_of_partDen`, `Real.convergent`;
-Tau Ceti `Irrational.not_of_terminatedAt`.
 
 ### 1.3 Lagrange's theorem on periodic expansions
 
 Prove `exists_quadratic_iff_eventually_periodic`: an irrational `ξ` is a root of a quadratic
 `aX² + bX + c` with integer coefficients and `a ≠ 0` exactly when its partial quotients are
 eventually periodic (Gyoda, Theorem 2.5.3 (1), Lagrange's theorem; the "if" direction is Euler's).
+
+*Needs:* 1.1, 1.2.
 
 Route. (Gyoda, Section 2.5.) If `partQuot ξ (n + k) = partQuot ξ n` for `n ≥ N`, the complete
 quotient `y = ξ_{N+1}` satisfies `y = [a_{N+1}; …, a_{N+k}, y]`, so by Gyoda, Proposition 2.4.5 it
@@ -147,8 +158,6 @@ coincide, and 1.2 then makes the expansion eventually periodic.
 - `e = [2; 1, 2, 1, 1, 4, 1, 1, 6, …]` has unbounded partial quotients, so it is not eventually
   periodic, and it is not a quadratic irrational.
 
-*Needs:* 1.1, 1.2.
-
 ### Examples
 
 `[1; 1, 1, …] = φ`, `[1; 2, 2, …] = √2` and `[2; 1, 2, 1, …] = 1 + √3`. The convergent
@@ -156,8 +165,8 @@ denominators of `φ` are the Fibonacci numbers `1, 1, 2, 3, 5, …`.
 
 ### Dependencies
 
-Mathlib `GenContFract`; Tau Ceti `Irrational.not_of_terminatedAt`; RotationDiscrepancy 1.1
-(`partQuot`); Equidistribution, Layer 3 (`goldenRatio_partDens`, in a Check).
+Mathlib `GenContFract`; Tau Ceti `Real.partQuot`, `Real.one_le_partQuot`,
+`Irrational.not_of_terminatedAt`, `TauCeti.partDens_of_goldenRatio` (in a Check).
 
 ## Layer 2: the Lagrange value
 
@@ -167,19 +176,21 @@ Define `lagrangeValue ξ = limsup_{q → ∞} (q |qξ − round(qξ)|)⁻¹` in 
 `lagrangeSpectrum`, the set of `(lagrangeValue ξ).toReal` over irrational `ξ` with
 `lagrangeValue ξ ≠ ⊤` (Matheus, Definitions 4 and 6).
 
+*Needs:* Mathlib `Filter.limsup`, `round`, `Irrational`.
+
 **Checks.**
 - At `q = 0` the term is `0⁻¹ = ⊤`; a single term does not change a `limsup`.
 - `L(e) = ⊤`: the partial quotients `1, 2, 1, 1, 4, 1, 1, 6, …` of `e` are unbounded, and by 2.4
   the Perron values exceed `a_{n+2}`. Numerically the Perron values of `e` reach `19.03` at the
   partial quotient `18`.
 
-*Needs:* Mathlib `Filter.limsup`, `round`, `Irrational`.
-
 ### 2.2 The approximation reading
 
 Prove `lagrangeValue_eq_iSup`: for irrational `ξ`, `L(ξ)` is the supremum of the `L > 0` for which
 infinitely many rationals `r` satisfy `|ξ − r| < 1/(L q²)`, `q` the reduced denominator of `r`
 (Gyoda, Definition 3.1.1, and Matheus, Definition 4, agree).
+
+*Needs:* 2.1; Mathlib `Rat.den`, `Set.Infinite`.
 
 Route. (Proved here.) In `ℝ≥0∞`, the `limsup` of `u_q` is the supremum of the `L` for which
 `u_q > L` for infinitely many `q`. If `r = p/q` is reduced and `|ξ − r| < 1/(Lq²)` then
@@ -196,10 +207,8 @@ infinitely many reduced fractions.
 - At `L = 1` the set of the reading is infinite for every irrational `ξ` (Dirichlet), so the
   supremum is over a nonempty family.
 - With Mathlib's `Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational` the
-  reading gives `L(ξ) ≥ √5`, and with Equidistribution's
-  `finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt` it gives `L(φ) = √5`.
-
-*Needs:* 2.1; Mathlib `Rat.den`, `Set.Infinite`.
+  reading gives `L(ξ) ≥ √5`, and with Tau Ceti's
+  `TauCeti.finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt` it gives `L(φ) = √5`.
 
 ### 2.3 Perron's identity at the convergents
 
@@ -207,6 +216,9 @@ Prove `convDen_mul_abs_convErr`: for irrational `ξ` and every `n`,
 `q_{n+1} |q_{n+1} ξ − p_{n+1}| = 1 / ([a_{n+2}; a_{n+3}, …] + qₙ/q_{n+1})` (Matheus,
 Proposition 21; Gyoda, proof of Theorem 3.1.3, with Lemma 3.1.4 for
 `q_{n+1}/qₙ = [a_{n+1}; aₙ, …, a₁]`).
+
+*Needs:* 1.2; Mathlib `GenContFract.determinant`; Tau Ceti `Real.den_convergent`,
+`Real.num_convergent`, `Real.convDen`, `Real.convErr`, `Real.partQuot`.
 
 Route. By 1.2, `ξ = (ξ_{n+2} p_{n+1} + pₙ)/(ξ_{n+2} q_{n+1} + qₙ)` (Gyoda, Proposition 2.4.5, with
 the complete quotient `ξ_{n+2}`), so `q_{n+1} ξ − p_{n+1} = ±1/(ξ_{n+2} q_{n+1} + qₙ)` by the
@@ -219,14 +231,14 @@ determinant formula; multiply by `q_{n+1}`. Tau Ceti's `Real.den_convergent` and
   `[a_{n+2}; …]`) is off by `0.86` at `n = 3`.
 - For `φ` and `n = 0`: `|φ − 2| = 0.381966…` and `1/(φ + 1/1) = 0.381966…`.
 
-*Needs:* 1.2; Mathlib `GenContFract.determinant`; Tau Ceti `Real.den_convergent`,
-`Real.num_convergent`.
-
 ### 2.4 Perron's formula
 
 Prove `lagrangeValue_eq_limsup`: for irrational `ξ`,
 `L(ξ) = limsup_n ([a_{n+2}; a_{n+3}, …] + qₙ/q_{n+1})` (Gyoda, Theorem 3.1.3; Matheus, (1.4)–(1.5)
 after Proposition 21).
+
+*Needs:* 2.1, 2.3; Mathlib `Real.exists_rat_eq_convergent`; Tau Ceti
+`Real.tendsto_den_convergent`, `Real.monotone_den_convergent`.
 
 Route. (Gyoda, proof of Theorem 3.1.3.) By 2.3 the terms at the convergent denominators are the
 Perron values `λ_{n+1}`. For every `q` with `q‖qξ‖ < 1/2`, the fraction `round(qξ)/q` in lowest
@@ -245,13 +257,12 @@ infinitely often then `λ_{j−1} > 2`; otherwise `λₙ → √5`), so the `lim
 - For `φ` the convergent denominators are `1, 1, 2, …`: the index shift by one in the statement
   avoids the repeated `q₀ = q₁ = 1`.
 
-*Needs:* 2.1, 2.3; Mathlib `Real.exists_rat_eq_convergent`; Tau Ceti
-`Real.tendsto_den_convergent`, `Real.monotone_den_convergent`.
-
 ### 2.5 Finite Lagrange values
 
 Prove `lagrangeValue_lt_top_iff`: for every real `ξ`, `L(ξ) < ⊤` if and only if `ξ` is badly
 approximable (Tau Ceti's `TauCeti.BadlyApproximable`). In particular `L(r) = ⊤` for rational `r`.
+
+*Needs:* 2.1; Tau Ceti `TauCeti.BadlyApproximable`, `TauCeti.badlyApproximable_iff`.
 
 Route. (Proved here.) A `limsup` in `ℝ≥0∞` is finite exactly when the sequence is eventually
 bounded; finitely many `q ≥ 1` with `q‖qξ‖ > 0` change nothing, which is Tau Ceti's
@@ -262,15 +273,16 @@ denominator), and every multiple of the denominator contributes `0⁻¹ = ⊤`.
 - `√2` is badly approximable (Tau Ceti's `TauCeti.badlyApproximable_sqrt_two`) and `L(√2) = √8`.
 - `e` is not badly approximable and `L(e) = ⊤`.
 - With ProbabilisticAndMetricNumberTheory 4.10 (`bounded_partial_denominators_iff_badlyApproximable`)
-  this says that, for irrational `ξ`, `L(ξ) < ⊤` exactly when the partial quotients are bounded
+  this says that, for irrational `ξ` in `(0, 1)`, `L(ξ) < ⊤` exactly when the partial quotients
+  are bounded
   (Gyoda, Proposition 3.2.1, proves this directly from `a_{n+2} < λ_{n+1} < a_{n+2} + 2`).
-
-*Needs:* 2.1; Tau Ceti `TauCeti.BadlyApproximable`, `TauCeti.badlyApproximable_iff`.
 
 ### 2.6 Invariance under equivalence
 
 Prove `lagrangeValue_moebius`: for irrational `ξ` and integers with `ad − bc = ±1`,
 `L((aξ + b)/(cξ + d)) = L(ξ)` (Gyoda, Proposition 3.3.1).
+
+*Needs:* 2.2; Mathlib `Irrational`.
 
 Route. (Proved here, on the approximation reading 2.2.) Put `η = (aξ + b)/(cξ + d)`; `cξ + d ≠ 0`
 because `ξ` is irrational and `(c, d) ≠ (0, 0)`. The unimodular map `p/q ↦ (ap + bq)/(cp + dq)`
@@ -289,8 +301,6 @@ expansions, Gyoda, Theorem 2.4.6) is an alternative.
 - The determinant condition is needed: `2φ = 1 + √5 = [3; 4, 4, …]` has
   `L(2φ) = (2 + √5) + (√5 − 2) = 2√5 ≠ √5`.
 
-*Needs:* 2.2; Mathlib `Irrational`.
-
 ### 2.7 Bi-infinite sequences and the Lagrange spectrum
 
 Define `perronValue`, `markovSupValue` and `lagrangeLimsupValue` as in Conventions. Prove
@@ -298,7 +308,10 @@ Define `perronValue`, `markovSupValue` and `lagrangeLimsupValue` as in Conventio
 `limsup_{n → +∞} ℓₙ(b)` over bi-infinite sequences `b` of positive integers (Gyoda, Corollary 3.1.6,
 Perron's identity).
 
-Route. (Gyoda, proof of Corollary 3.1.6.) Given `b`, put `α = [0; b₁, b₂, …]`; by 2.4 `L(α)` is the
+*Needs:* 1.1, 2.4.
+
+Route. (Gyoda, proof of Corollary 3.1.6.) Given `b`, put `α = [0; b₁, b₂, …]`, whose partial
+quotients are `b₁, b₂, …` by the digits clause of 1.1; by 2.4 `L(α)` is the
 `limsup` of `[bₙ; bₙ₊₁, …] + [0; bₙ₋₁, …, b₁]`, and `ℓₙ(b)` differs from this by at most
 `1/(n(n − 1))` (Gyoda, Lemma 3.1.7, comparing a finite continued fraction with its extension by a
 tail `> 1`). Conversely given `α`, extend its partial quotients by `1` to the left; the integer part
@@ -307,14 +320,14 @@ tail `> 1`). Conversely given `α`, extend its partial quotients by `1` to the l
 **Checks.**
 - The constant sequence `1` has `ℓₙ = [1; 1, …] + [0; 1, 1, …] = φ + 1/φ = √5` for every `n`.
 
-*Needs:* 1.1, 2.4.
-
 ### 2.8 Eventually periodic expansions
 
 Prove `lagrangeValue_of_periodic`: if the partial quotients of an irrational `ξ` satisfy
 `partQuot ξ (n + k) = partQuot ξ n` for `n ≥ N`, with `k ≥ 1`, then `L(ξ) = S(b)` for the periodic
 bi-infinite sequence `b` repeating `partQuot ξ N, …, partQuot ξ (N + k − 1)` (Gyoda, Corollary
 3.3.4 with Theorem 3.3.3).
+
+*Needs:* 1.1, 2.4, 2.7.
 
 Route. (Gyoda, proof of Theorem 3.3.3.) Along each residue class of `n` modulo `k`, the complete
 quotient `ξ_{n+2}` is eventually constant and the reversed finite continued fraction `qₙ/q_{n+1}`
@@ -329,8 +342,6 @@ one period. Invariance 2.6 is not needed: the head `a₀, …, a_N` only shifts 
   for `F = (2 1; 1 0)²(1 1; 1 0)²`, whose trace is `15`.
 - The period need not be the least one: `(1, 1)` and `(1)` give the same value `√5`.
 
-*Needs:* 1.1, 2.4, 2.7.
-
 ### Examples
 
 `L(φ) = √5`, `L(√2) = √8`, `L(1 + √3) = √12` (Gyoda, Example 3.3.7), `L(e) = ⊤`, `L(r) = ⊤` for
@@ -338,10 +349,11 @@ rational `r`. The quadratic irrational `[0; 2, 2, 1, 1, 2, 2, 1, 1, …]` has `L
 
 ### Dependencies
 
-Mathlib `Real.exists_rat_eq_convergent`, `GenContFract.determinant`; Tau Ceti
+§1.1, §1.2; Mathlib `Real.exists_rat_eq_convergent`, `GenContFract.determinant`; Tau Ceti
 `TauCeti.BadlyApproximable`, `TauCeti.badlyApproximable_iff`, `Real.den_convergent`,
-`Real.num_convergent`, `Real.tendsto_den_convergent`; Equidistribution, Layer 3 (`convDen`,
-`convErr`).
+`Real.num_convergent`, `Real.tendsto_den_convergent`, `Real.partQuot`, `Real.convDen`,
+`Real.convErr`; ProbabilisticAndMetricNumberTheory §4.10
+(`bounded_partial_denominators_iff_badlyApproximable`, in a Check of 2.5).
 
 ## Layer 3: the Markov value
 
@@ -351,19 +363,21 @@ Define `formMin f` (the infimum of `|f|` over nonzero integer points), `markovVa
 √(b² − 4ac) / formMin f` in `ℝ≥0∞`, `IsAdmissibleForm` and `markovSpectrum`, for
 `f : TauCeti.BinaryQuadraticForm ℝ` (Gyoda, Definition 4.1.1; Matheus, Definition 8).
 
+*Needs:* Tau Ceti `TauCeti.BinaryQuadraticForm`, `TauCeti.BinaryQuadraticForm.eval`,
+`TauCeti.BinaryQuadraticForm.discrim`; Mathlib `iInf`, `Real.sqrt`.
+
 **Checks.**
 - `x² − xy − y²` has discriminant `5` and minimum `1` (attained at `(1, 0)`): Markov value `√5`.
   `x² − 2xy − y²`: `√8`. `5x² + 11xy − 5y²`: discriminant `221`, minimum `5`, Markov value
   `√221/5`.
 - `xy` has the zero `(1, 0)` and is not admissible; its `markovValue` is `⊤`.
 
-*Needs:* Tau Ceti `TauCeti.BinaryQuadraticForm`, `TauCeti.BinaryQuadraticForm.eval`,
-`TauCeti.BinaryQuadraticForm.discrim`; Mathlib `iInf`, `Real.sqrt`.
-
 ### 3.2 Admissible forms
 
 Prove `isAdmissibleForm_iff`: an indefinite form is admissible exactly when `a ≠ 0` and
 `ax² + bx + c` has no rational root (Gyoda, Corollary 4.1.4, with Propositions 4.1.2 and 4.1.3).
+
+*Needs:* 3.1.
 
 Route. (Gyoda.) A zero `(x, y)` with `y = 0` forces `a = 0`; with `y ≠ 0` it gives the rational
 root `x/y`; a rational root `p/q` gives the zero `(p, q)`; `a = 0` gives the zero `(1, 0)`.
@@ -371,14 +385,15 @@ root `x/y`; a rational root `p/q` gives the zero `(p, q)`; `a = 0` gives the zer
 **Checks.**
 - `x² − 2y²` is admissible (`√2` is irrational); `x² − y²` is not (zero at `(1, 1)`).
 
-*Needs:* 3.1.
-
 ### 3.3 Invariance under `GL₂(ℤ)`
 
 Prove `markovValue_smul`: admissibility and the Markov value are unchanged under the action of
 every `γ ∈ SL(2, ℤ)` (through `SL(2, ℝ)`) and under the reflection `⟨a, b, c⟩ ↦ ⟨a, −b, c⟩`
 (Gyoda, Theorem 4.2.1 and Corollary 4.3.1). The discriminant is Tau Ceti's
 `TauCeti.BinaryQuadraticForm.discrim_smul` and is not restated.
+
+*Needs:* 3.1; Tau Ceti `TauCeti.BinaryQuadraticForm.eval_smul`,
+`TauCeti.BinaryQuadraticForm.discrim_smul`; Mathlib `Matrix.SpecialLinearGroup.map`.
 
 Route. (Gyoda.) By Tau Ceti's `TauCeti.BinaryQuadraticForm.eval_smul`, `(γ • f)(x, y) = f(γ⁻¹(x, y))`,
 and `γ⁻¹` has integer entries and permutes the nonzero integer points; so the zeros and the
@@ -390,9 +405,6 @@ points as well and does not change `b²`.
   (Tau Ceti's `TauCeti.BinaryQuadraticForm.T_smul`: `⟨a, b − 2a, a − b + c⟩`), again of
   discriminant `5` and minimum `1`.
 
-*Needs:* 3.1; Tau Ceti `TauCeti.BinaryQuadraticForm.eval_smul`,
-`TauCeti.BinaryQuadraticForm.discrim_smul`; Mathlib `Matrix.SpecialLinearGroup.map`.
-
 ### 3.4 The bi-infinite formula
 
 Define `cfDigit θ` (`⌊θ⌋₊` followed by `partQuot θ`) and `biDigits θ η`, the bi-infinite sequence
@@ -401,14 +413,19 @@ irrational `θ, η > 1`, the form `(x − θy)(x + y/η) = ⟨1, 1/η − θ, �
 Markov value is `S(b)` (Gyoda, Theorem 4.3.3). Prove `markovSpectrum_eq`: the Markov spectrum is
 the set of finite `S(b)` over bi-infinite sequences of positive integers (Gyoda, Corollary 4.3.4).
 
+*Needs:* 1.1, 1.2, 2.7, 3.2, 3.3.
+
 Route. (Gyoda, Section 4.3.) Admissibility is 3.2: the roots `θ` and `−1/η` are irrational. Every
 admissible form is equivalent to a canonical reduced one, whose roots are `θ > 1` and
-`−1/η ∈ (−1, 0)` (Gyoda, Theorem 4.2.5), and by 3.3 the value is unchanged, up to a positive factor
-that cancels in the quotient. The right and left neighbours `f ∘ F_ε` with `F_ε = (ε 1; 1 0)` and
+`−1/η ∈ (−1, 0)` (Gyoda, Theorem 4.2.5); by 3.3 the value is unchanged by the equivalence, and the
+reduced form is a nonzero multiple `c · (x − θy)(x + y/η)`, possibly with `c < 0` (for example
+`−(x² − xy − y²)`): multiplying a form by `c` multiplies both `√D` and `inf |f|` by `|c|`, so the
+Markov value is unchanged. The right and left neighbours `f ∘ F_ε` with `F_ε = (ε 1; 1 0)` and
 `ε = ⌊θ⌋`, `⌊η⌋` shift the bi-infinite sequence (Lemma 4.3.5, Proposition 4.3.6, Corollary 4.3.8);
 the identity `ℓᵢ(b) = √D / |fᵢ(1, 0)|` holds along the chain (Proposition 4.3.9); and the infimum
 of `|f|` over nonzero integer points is the infimum of `|fᵢ(1, 0)|` along the chain (Proposition
-4.3.10). Conversely every `b` arises from `θ = [b₀; b₁, …]` and `η = [b₋₁; b₋₂, …]` by 1.1.
+4.3.10). Conversely every `b` arises from `θ = [b₀; b₁, …]` and `η = [b₋₁; b₋₂, …]`:
+`biDigits θ η = b` by the digits clause of 1.1.
 
 **Checks.**
 - The discriminant of `(x − θy)(x + y/η)` is `(θ + 1/η)²`, and `θ + 1/η = ℓ₀(b)`.
@@ -416,12 +433,12 @@ of `|f|` over nonzero integer points is the infimum of `|fᵢ(1, 0)|` along the 
   minimum over `|y| ≤ 3000` (with the integers next to `θy` and `−y/η`) giving
   `√D / min = 2.97321374946… = √221/5`, the supremum of the Perron values.
 
-*Needs:* 1.1, 1.2, 2.7, 3.2, 3.3.
-
 ### 3.5 The Lagrange spectrum lies in the Markov spectrum
 
 Prove `lagrangeSpectrum_subset_markovSpectrum` (Gyoda, Theorem 3.2.5 with Corollary 4.3.4; Zhang,
 Theorem 43 and Corollary 47).
+
+*Needs:* 2.4, 2.7, 3.4.
 
 Route. (Gyoda, Section 3.2.) For irrational `α` with bounded partial quotients, take an
 accumulation point `r` of the Perron values realising `L(α)` and a pair `(θ, η)` of limits of the
@@ -432,8 +449,6 @@ gives another accumulation point (Theorem 3.2.4), so `S(b) = r = L(α)`; then 3.
 **Checks.**
 - On the periodic examples of 2.8 the Lagrange value and `S(b)` coincide, as they must.
 
-*Needs:* 2.4, 2.7, 3.4.
-
 ### Examples
 
 `𝓜` contains `√5`, `√8`, `√221/5` from the three forms of 3.1. `𝓜 \ 𝓛` is nonempty (Freiman;
@@ -441,14 +456,16 @@ Gyoda, Theorem 1.1.14), so the inclusion 3.5 is strict; that is not a target.
 
 ### Dependencies
 
-Layers 1 and 2; Tau Ceti `TauCeti.BinaryQuadraticForm` and its `SL(2, R)` action; Mathlib `iInf`,
-`Real.sqrt`.
+§1.1, §1.2, §2.4, §2.7; Tau Ceti `TauCeti.BinaryQuadraticForm` and its `SL(2, R)` action; Mathlib
+`iInf`, `Real.sqrt`.
 
 ## Layer 4: closedness
 
 ### 4.1 Both spectra are closed
 
 Prove `isClosed_spectra` (Zhang, Theorems 45 and 46 with Corollary 47).
+
+*Needs:* 1.1, 2.7, 3.4, 4.2.
 
 Route. (Zhang, Section 4.) For `𝓜`, by 3.4 take bi-infinite sequences `b⁽ʲ⁾` with
 `S(b⁽ʲ⁾) → y` finite. Every entry is below its Perron value, so all entries lie in
@@ -464,28 +481,27 @@ and `ℓ₀(c) = y`, so `S(c) = y` (Zhang, Theorem 45). For `𝓛`, 4.2 exhibits
 - The values `√(9m² − 4)/m` of 5.1 lie in both spectra and tend to `3`; `3` lies in both (5.3), as
   closedness requires.
 
-*Needs:* 1.1, 2.7, 3.4, 4.2.
-
 ### 4.2 Quadratic irrationals are dense in the Lagrange spectrum
 
 Prove `lagrangeSpectrum_eq_closure`: `𝓛` is the closure of the set of Lagrange values of quadratic
 irrationals (Zhang, Theorem 46, which follows Cusick–Flahive, Chapter 3, Theorem 2: the `limsup`
 spectrum is the closure of the values of periodic sequences).
 
+*Needs:* 1.1, 1.3, 2.7, 2.8.
+
 Route. (Zhang, proof of Theorem 46.) By 2.7, `𝓛` is the set of finite values `limsup ℓₙ(b)`. For
 such `b` and `ε > 0` Zhang builds a periodic `p` (repeating a long block of `b` between two
 returns close to an accumulation pattern) whose value is within `ε`; a periodic `p` has
-`limsup ℓₙ(p) = S(p) = L` of the purely periodic irrational with that period (2.8), which is
-quadratic by 1.3. Conversely, given periodic sequences `p⁽ʲ⁾` whose values tend to `y`, Zhang
-concatenates longer and longer blocks of them into one sequence `a` with `limsup ℓₙ(a) = y`. Every
-quadratic irrational has an eventually periodic expansion (1.3), so its value is that of a
-periodic sequence (2.8), and in particular finite.
+`limsup ℓₙ(p) = S(p) = L` of the purely periodic irrational with that period (2.8; its partial
+quotients are the periodic entries by the digits clause of 1.1), which is quadratic by 1.3.
+Conversely, given periodic sequences `p⁽ʲ⁾` whose values tend to `y`, Zhang concatenates longer
+and longer blocks of them into one sequence `a` with `limsup ℓₙ(a) = y`. Every quadratic
+irrational has an eventually periodic expansion (1.3), so its value is that of a periodic
+sequence (2.8), and in particular finite.
 
 **Checks.**
 - `√5, √8, √221/5` are values of quadratic irrationals, and `3 ∈ 𝓛` is the limit of the values
   `√(9m² − 4)/m` of quadratic irrationals.
-
-*Needs:* 1.3, 2.7, 2.8.
 
 ### Examples
 
@@ -494,7 +510,7 @@ periodic sequence (2.8), and in particular finite.
 
 ### Dependencies
 
-Layers 1–3.
+§1.1, §1.3, §2.7, §2.8, §3.4.
 
 ## Layer 5: Markov's theorem
 
@@ -503,6 +519,9 @@ Layers 1–3.
 Define `markovNumbers` and `markovNumberValue`. Prove `markovNumberValue_mem`: for every Markov
 number `m`, `√(9m² − 4)/m` lies in both spectra (Gyoda, Theorems 8.1.1 and 8.1.2 at
 `(k₁, k₂, k₃) = (0, 0, 0)`).
+
+*Needs:* 2.8, 3.4; Tau Ceti `TauCeti.positiveMarkoffTriples`,
+`TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr`, `TauCeti.markoffVieta`.
 
 Route. (Gyoda.) Every positive solution of `x² + y² + z² = 3xyz` occurs in the Markov tree
 (Gyoda, Theorem 5.1.3), and the Farey-tree labelling (Gyoda, Definition 5.3.6) attaches to each
@@ -522,21 +541,20 @@ Vieta moves `TauCeti.markoffVieta`).
   values equal to `√(9m² − 4)/m` to 13 digits; `√(9 − 4) = √5`, `√32/2 = √8`, `√221/5`.
 - `m = 0` and `m = 3` are not Markov numbers: `markovNumberValue 0 = 0` is a junk value.
 
-*Needs:* 2.8, 3.4; Tau Ceti `TauCeti.positiveMarkoffTriples`,
-`TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr`, `TauCeti.markoffVieta`.
-
 ### 5.2 Markov's theorem
 
 Prove `markov_theorem`: `𝓛 ∩ (−∞, 3)` and `𝓜 ∩ (−∞, 3)` both equal the set of
 `√(9m² − 4)/m` over Markov numbers `m` (Gyoda, Theorem 8.3.1, stated with `(0, 3)`; both spectra
 lie above `√5`).
 
+*Needs:* 2.8, 3.4, 3.5, 5.1.
+
 Route. (Gyoda, Section 8.3.) One inclusion is 5.1. For the other, by 3.5 it suffices to treat `𝓜`,
 and by 3.4 a bi-infinite sequence `b` with `S(b) < 3`.
 1. `S(b) ≤ 3` forces every `bᵢ ∈ {1, 2}` (Proposition 8.3.2), excludes the blocks `121` and
    `212`, and imposes a comparison at each block `1122` (Proposition 8.3.4).
-2. Such `b` is degenerate, constant, or a concatenation of blocks `11` and `22` of even lengths
-   (Theorem 8.3.6); the degenerate sequences have `S = 3` (Proposition 8.3.7), so they are
+2. Such `b` is degenerate, constant, or a concatenation of runs of `1`s and of `2`s, each of even
+   length (Theorem 8.3.6); the degenerate sequences have `S = 3` (Proposition 8.3.7), so they are
    excluded when `S(b) < 3`.
 3. Written in the letters `X = 11`, `Y = 22`, the condition `S ≤ 3` is a lexicographic condition
    on characteristic sequences (Propositions 8.3.8, 8.3.9, 8.3.11), preserved by the substitutions
@@ -551,13 +569,14 @@ and by 3.4 a bi-infinite sequence `b` with `S(b) < 3`.
   (Gyoda, Proposition 8.3.7), so `3 ∈ 𝓜` and the strict inequality in the statement is needed.
 - `(…, 2, 1, 2, …)`, the period `(1, 2)`, has `S = [2; 1, 2, 1, …] + [0; 1, 2, …] = √12 > 3`.
 
-*Needs:* 2.8, 3.4, 3.5, 5.1.
-
 ### 5.3 The bottom of the spectra
 
 Prove `spectra_below_three`: `√5` is the least element of `𝓛` and of `𝓜`; for every `t < 3` the
 parts of `𝓛` and `𝓜` in `(−∞, t]` are finite; `3 ∈ 𝓛`, `3 ∈ 𝓜`, and `3` is a limit of elements of
 `𝓛` below `3`.
+
+*Needs:* 3.5, 4.1, 5.2; Tau Ceti `TauCeti.markoffVieta`,
+`TauCeti.markoffVieta_mem_positiveMarkoffTriples_iff`.
 
 Route. (Proved here, from 5.2.) `m ↦ √(9 − 4/m²)` is increasing with value `√5` at `m = 1` and
 limit `3`, and only finitely many `m` satisfy `√(9 − 4/m²) ≤ t < 3`; with 5.2 this gives the least
@@ -571,14 +590,13 @@ smallest coordinate gives `3x₁x₂ − x₀ > x₂` (Tau Ceti's `TauCeti.marko
 - The values for `m = 1, 2, 5, 13, 29` are `2.2360…`, `2.8284…`, `2.9732…`, `2.9960…`,
   `2.9992…`; at most `t = 2.99` only the first three lie.
 
-*Needs:* 3.5, 4.1, 5.2; Tau Ceti `TauCeti.markoffVieta`,
-`TauCeti.markoffVieta_mem_positiveMarkoffTriples_iff`.
-
 ### 5.4 Lagrange values below `3`
 
 Prove `exists_quadratic_of_lagrangeValue_lt_three`: an irrational `ξ` with `L(ξ) < 3` is a root of
 a quadratic polynomial with integer coefficients (Gyoda, Theorem 8.3.16: `ξ` is equivalent to
 `[S(t)]`).
+
+*Needs:* 1.3, 2.4, 5.2.
 
 Route. (Gyoda, proof of Theorem 8.3.16.) `L(ξ) < 3` and `λ_{n+1} > a_{n+2}` (2.4) put all late
 partial quotients in `{1, 2}`; the classification of 5.2, steps 2–4, applied to the limits of
@@ -589,8 +607,6 @@ shifted tails, makes the expansion eventually periodic; 1.3 gives a quadratic ir
 - The bound `3` cannot be raised to `√12`: by 5.3, `3 ∈ 𝓛`, and below `3` the theorem says more,
   namely that the value is one of the `√(9m² − 4)/m`.
 
-*Needs:* 1.3, 2.4, 5.2.
-
 ### Examples
 
 `𝓛 ∩ (−∞, 3) = {√5, √8, √221/5, √1517/13, √7565/29, …}`. The golden ratio and `√2` give the first
@@ -598,8 +614,8 @@ two values.
 
 ### Dependencies
 
-Layers 2–4; Tau Ceti `TauCeti.positiveMarkoffTriples`, `TauCeti.markoffVieta`,
-`TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr`,
+§1.3, §2.4, §2.8, §3.4, §3.5, §4.1; Tau Ceti `TauCeti.positiveMarkoffTriples`,
+`TauCeti.markoffVieta`, `TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr`,
 `TauCeti.markoffVieta_mem_positiveMarkoffTriples_iff`.
 
 ## Scope and ownership
@@ -612,11 +628,10 @@ quadratic forms, admissibility, invariance, the bi-infinite formula and `𝓛 �
 closedness (Layer 4); Markov numbers as the coordinates of the positive Markoff triples, Markov's
 theorem and the bottom of the spectra (Layer 5).
 
-**Used from other roadmaps.** RotationDiscrepancy 1.1 owns `partQuot` and Equidistribution, Layer
-3, owns `convNum`, `convDen` and `convErr`; they are copied verbatim, because a `Suggested.lean`
-imports no roadmap module. Equidistribution owns the sharpness
-of Hurwitz's constant at the golden ratio (`finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt`)
-and the expansion of `φ` (`goldenRatio_partDens`), used in Checks of 2.2 and 1.2.
+**Used from Tau Ceti and other roadmaps.** The partial quotients and the convergent data
+(`Real.partQuot`, `Real.convNum`, `Real.convDen`, `Real.convErr`), the sharpness of Hurwitz's
+constant at the golden ratio (`TauCeti.finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt`) and the
+expansion of `φ` (`TauCeti.partDens_of_goldenRatio`), used in Checks of 2.2 and 1.2, are Tau Ceti's.
 ProbabilisticAndMetricNumberTheory 4.10 owns the equivalence between bounded partial quotients and
 badly approximable numbers; 2.5 is stated through `TauCeti.BadlyApproximable` only and does not
 restate it. ClassicalArithmeticCompletion owns the Markoff surface, the positive Markoff triples,
@@ -629,8 +644,8 @@ both are proved in Lean in K-Yamada-2002/hall-ray (see Prior work), for the Lagr
 its bi-infinite presentation, which 2.7 identifies with `𝓛`. Freiman's constant and the exact start
 of Hall's ray; Moreira's continuity of the Hausdorff dimension of the spectra; the uniqueness
 conjecture of Frobenius for Markov numbers; the generalized Markov numbers and spectra of Gyoda's
-Chapters 5–8 beyond `(0, 0, 0)`; the Lagrange spectra of other lattices and groups. No roadmap on
-main or open pull request is named as a consumer.
+Chapters 5–8 beyond `(0, 0, 0)`; the Lagrange spectra of other lattices and groups. No consumer is
+named.
 
 ## Exact supplier contracts
 
@@ -642,9 +657,7 @@ main or open pull request is named as a consumer.
 - `Mathlib/Algebra/ContinuedFractions/Computation/ApproximationCorollaries.lean`:
   `GenContFract.of_convergence` (the convergents of `GenContFract.of v` tend to `v`).
 - `Mathlib/Algebra/ContinuedFractions/Computation/Approximations.lean`:
-  `GenContFract.of_one_le_get?_partDen`, `GenContFract.exists_int_eq_of_partDen`.
-- `Mathlib/Algebra/ContinuedFractions/Computation/TerminatesIffRat.lean`:
-  `GenContFract.terminates_iff_rat`.
+  `GenContFract.exists_int_eq_of_partDen`.
 - `Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`: `Real.convergent`,
   `Real.exists_rat_eq_convergent` (Legendre: `|ξ − q| < 1/(2 den(q)²)` makes `q` a convergent).
 - `Mathlib/NumberTheory/DiophantineApproximation/Hurwitz.lean`:
@@ -656,9 +669,19 @@ main or open pull request is named as a consumer.
 - `TauCeti/NumberTheory/DiophantineApproximation/BadlyApproximable.lean`:
   `TauCeti.BadlyApproximable` (irrational with `q|qξ − round(qξ)| ≥ c > 0` for `q ≥ 1`),
   `TauCeti.badlyApproximable_iff`, `TauCeti.badlyApproximable_sqrt_two`.
-- `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions.lean`:
+- `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Basic.lean`:
   `Irrational.not_of_terminatedAt`, `Real.den_convergent`, `Real.num_convergent`,
   `Real.monotone_den_convergent`, `Real.tendsto_den_convergent`.
+- `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Convergents.lean`:
+  `Real.partQuot` (`⌊((GenContFract.of ξ).partDens.get? k).getD 0⌋₊`), `Real.one_le_partQuot`
+  (`1 ≤ ξ.partQuot k` when `GenContFract.of ξ` has not terminated at `k`), `Real.convNum`,
+  `Real.convDen` (`(ξ.convergent n).num` and `(ξ.convergent n).den`), `Real.convErr`
+  (`ξ.convDen n * ξ − ξ.convNum n`).
+- `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/GoldenRatio.lean`:
+  `TauCeti.partDens_of_goldenRatio` (every partial denominator of `GenContFract.of φ` is `1`).
+- `TauCeti/NumberTheory/DiophantineApproximation/Hurwitz.lean`:
+  `TauCeti.finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt` (for `c > √5` only finitely many
+  rationals `r` satisfy `|φ − r| < 1/(c den(r)²)`).
 - `TauCeti/NumberTheory/BinaryQuadraticForm/Basic.lean`: `TauCeti.BinaryQuadraticForm`,
   `TauCeti.BinaryQuadraticForm.eval`, `TauCeti.BinaryQuadraticForm.discrim`, the
   `MulAction SL(2, R) (TauCeti.BinaryQuadraticForm R)` instance, `TauCeti.BinaryQuadraticForm.eval_smul`,
@@ -670,21 +693,10 @@ main or open pull request is named as a consumer.
   `TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr` (every positive triple is
   `l.foldr markoffVieta 1`).
 
-### From TauCetiRoadmap.RotationDiscrepancy
-
-- 1.1: `partQuot` (copied verbatim, because a `Suggested.lean` imports no roadmap module).
-
-### From TauCetiRoadmap.Equidistribution
-
-- Layer 3 (namespace `ContFrac`): `convNum`, `convDen`, `convErr` (copied verbatim, because a
-  `Suggested.lean` imports no roadmap module);
-  `finite_setOf_abs_goldenRatio_sub_lt_of_sqrt_five_lt` (for `c > √5` only finitely many
-  rationals `q` satisfy `|φ − q| < 1/(c den(q)²)`) and `goldenRatio_partDens`, cited in Checks of
-  2.2 and 1.2.
-
 ### From TauCetiRoadmap.ProbabilisticAndMetricNumberTheory
 
-- 4.10: `bounded_partial_denominators_iff_badlyApproximable`, cited in a Check of 2.5.
+- 4.10: `bounded_partial_denominators_iff_badlyApproximable` (for irrational `0 < x < 1`), cited in
+  a Check of 2.5.
 
 ## Prior work
 
@@ -712,10 +724,10 @@ stated here.
   (both directions of 1.3, for its own digit function) and a continued-fraction value built from
   continuants, with `Rule30Equivalents.Lagrange.tendsto_conv`, `Rule30Equivalents.Lagrange.cfValue_eq`
   and `Rule30Equivalents.Lagrange.irrational_cfValue` (parts of 1.1).
-- K-Yamada-2002/hall-ray (commit `a584e5620124`, read in the mirror competemath/tengoku at commit
-  `4278ae6274809344af6d91485aa4ab01768b226c`, folder `Tengoku/HallRay`): `HallRay.Cantor.hall_C4`
-  (Hall's lemma) and `HallRay.hall_ray` (`[6, ∞)` in the Lagrange spectrum defined through
-  bi-infinite sequences), without `sorry`; these are why Hall's ray is left out.
+- K-Yamada-2002/hall-ray (commit `a584e5620124d23c709e3bbdc66db8b8b0586310`):
+  `HallRay.Cantor.hall_C4` (Hall's lemma) in `HallRay/Cantor/Hall.lean` and `HallRay.hall_ray`
+  (`Set.Ici (6 : ℝ) ⊆ spectrum`, the Lagrange spectrum defined through bi-infinite sequences) in
+  `HallRay/Theorems/HallRay.lean`, without `sorry`; these are why Hall's ray is left out.
 - K-Yamada-2002/verify-freiman-constant (commit `0ae85a748fc6a95d4352d943bac4145953e15acb`):
   `Berstein.markovSpectrum` (the Markov spectrum through bi-infinite sequences, as in 3.4) and
   `Freiman.ray_subset_markov_of_check` (`[c_F, ∞) ⊆ 𝓜`, conditional on its certificate checker

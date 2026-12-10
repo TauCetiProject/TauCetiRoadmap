@@ -2,16 +2,16 @@ import Mathlib
 import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
 import TauCeti.NumberTheory.Markoff.Basic
 import TauCeti.NumberTheory.DiophantineApproximation.BadlyApproximable
+import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Convergents
 
 /-!
 # Lagrange and Markov spectra: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states its targets
 against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the definitions they
-need; every definition has a real body. The partial quotients `partQuot` (RotationDiscrepancy
-1.1) and the convergent data `convNum`, `convDen`, `convErr` (Equidistribution, Layer 3,
-namespace `ContFrac`) are copied verbatim below, because a `Suggested.lean` imports no roadmap
-module; binary quadratic forms are Tau Ceti's `TauCeti.BinaryQuadraticForm`.
+need; every definition has a real body. The partial quotients `Real.partQuot` and the convergent
+data `Real.convNum`, `Real.convDen`, `Real.convErr` are Tau Ceti's; binary quadratic forms are
+Tau Ceti's `TauCeti.BinaryQuadraticForm`.
 
 Values are taken in `ℝ≥0∞`, where `0⁻¹ = ⊤`; a spectrum is the set of FINITE values, as a subset
 of `ℝ`. The Lagrange value of a rational number is `⊤` (junk; it is excluded from the spectrum by
@@ -26,33 +26,6 @@ open scoped ENNReal MatrixGroups
 
 namespace TauCetiRoadmap.LagrangeAndMarkovSpectra
 
-/-! ## Supplier definitions, copied verbatim -/
-
-/-- 1.1 The partial quotient `a_{k+1}` of `ξ` as a natural number; `0` once the continued
-fraction has terminated. (Copied verbatim from RotationDiscrepancy 1.1; to be replaced by that
-roadmap's or Tau Ceti's declaration.) -/
-def partQuot (ξ : ℝ) (k : ℕ) : ℕ :=
-  ⌊((GenContFract.of ξ).partDens.get? k).getD 0⌋₊
-
-/-- **Layer 3.** The integer numerator `pₙ` of the `n`-th convergent of a real number, so that
-`((convNum ξ n : ℤ) : ℝ) = (GenContFract.of ξ).nums n`. (Copied verbatim from Equidistribution,
-Layer 3, `ContFrac.convNum`; to be replaced by that roadmap's or Tau Ceti's declaration.) -/
-noncomputable def convNum (ξ : ℝ) (n : ℕ) : ℤ :=
-  (Real.convergent ξ n).num
-
-/-- **Layer 3.** The natural-number denominator `qₙ` of the `n`-th convergent of a real number,
-so that `((convDen ξ n : ℕ) : ℝ) = (GenContFract.of ξ).dens n` and `convDen ξ 0 = 1`. (Copied
-verbatim from Equidistribution, Layer 3, `ContFrac.convDen`; to be replaced by that roadmap's or
-Tau Ceti's declaration.) -/
-noncomputable def convDen (ξ : ℝ) (n : ℕ) : ℕ :=
-  (Real.convergent ξ n).den
-
-/-- **Layer 3.** The signed error `qₙ ξ − pₙ` of the `n`-th convergent. (Copied verbatim from
-Equidistribution, Layer 3, `ContFrac.convErr`; to be replaced by that roadmap's or Tau Ceti's
-declaration.) -/
-noncomputable def convErr (ξ : ℝ) (n : ℕ) : ℝ :=
-  convDen ξ n * ξ - convNum ξ n
-
 /-! ## Layer 1: values of infinite continued fractions -/
 
 /-- 1.1 The value `[a₀; a₁, a₂, …]` of the infinite regular continued fraction with entries `a`:
@@ -64,29 +37,32 @@ def cfValue (a : ℕ → ℕ) : ℝ :=
     (⟨(a 0 : ℝ), Stream'.Seq.ofStream fun k => ⟨1, (a (k + 1) : ℝ)⟩⟩ : GenContFract ℝ).convs n
 
 /-- 1.1 For entries `≥ 1` after the head: convergence, the shift recursion, the bounds
-`a₀ < [a₀; a₁, …] < a₀ + 1`, irrationality of the value, and continuity of the value in the
-entries (product topology on `ℕ → ℕ`). -/
+`a₀ < [a₀; a₁, …] < a₀ + 1`, irrationality of the value, recovery of the entries as the digits of
+the value (`⌊[a₀; a₁, …]⌋ = a₀` and the partial quotients are `a₁, a₂, …`), and continuity of the
+value in the entries (product topology on `ℕ → ℕ`). -/
 theorem cfValue_spec :
     (∀ {a : ℕ → ℕ}, (∀ k, 1 ≤ a (k + 1)) →
       Tendsto (fun n =>
           (⟨(a 0 : ℝ), Stream'.Seq.ofStream fun k => ⟨1, (a (k + 1) : ℝ)⟩⟩ :
             GenContFract ℝ).convs n) atTop (𝓝 (cfValue a)) ∧
         cfValue a = a 0 + 1 / cfValue (fun k => a (k + 1)) ∧
-        (a 0 : ℝ) < cfValue a ∧ cfValue a < a 0 + 1 ∧ Irrational (cfValue a)) ∧
+        (a 0 : ℝ) < cfValue a ∧ cfValue a < a 0 + 1 ∧ Irrational (cfValue a) ∧
+        ⌊cfValue a⌋₊ = a 0 ∧ ∀ k, Real.partQuot (cfValue a) k = a (k + 1)) ∧
       ContinuousOn cfValue {a : ℕ → ℕ | ∀ k, 1 ≤ a (k + 1)} :=
   sorry
 
-/-- 1.2 The complete quotients of an irrational `ξ`: every partial quotient is at least `1`, and
-`ξ = ⌊ξ⌋ + 1 / [a₁; a₂, …]`. -/
+/-- 1.2 The complete quotients of an irrational `ξ`: `ξ = ⌊ξ⌋ + 1 / [a₁; a₂, …]`. That every
+partial quotient is at least `1` is Tau Ceti's `Real.one_le_partQuot` with
+`Irrational.not_of_terminatedAt`. -/
 theorem complete_quotients {ξ : ℝ} (hξ : Irrational ξ) :
-    (∀ k, 1 ≤ partQuot ξ k) ∧ ξ = ⌊ξ⌋ + 1 / cfValue (partQuot ξ) :=
+    ξ = ⌊ξ⌋ + 1 / cfValue (Real.partQuot ξ) :=
   sorry
 
 /-- 1.3 Euler and Lagrange: an irrational number is a root of a nonzero integer quadratic
 exactly when its partial quotients are eventually periodic. -/
 theorem exists_quadratic_iff_eventually_periodic {ξ : ℝ} (hξ : Irrational ξ) :
     (∃ a b c : ℤ, a ≠ 0 ∧ a * ξ ^ 2 + b * ξ + c = 0) ↔
-      ∃ N k : ℕ, 0 < k ∧ ∀ n, N ≤ n → partQuot ξ (n + k) = partQuot ξ n :=
+      ∃ N k : ℕ, 0 < k ∧ ∀ n, N ≤ n → Real.partQuot ξ (n + k) = Real.partQuot ξ n :=
   sorry
 
 /-! ## Layer 2: the Lagrange value and the Lagrange spectrum -/
@@ -111,15 +87,17 @@ theorem lagrangeValue_eq_iSup {ξ : ℝ} (hξ : Irrational ξ) :
 /-- 2.3 Perron's identity at the convergents:
 `q_{n+1} |q_{n+1} ξ − p_{n+1}| = 1 / ([a_{n+2}; a_{n+3}, …] + q_n / q_{n+1})`. -/
 theorem convDen_mul_abs_convErr {ξ : ℝ} (hξ : Irrational ξ) (n : ℕ) :
-    (convDen ξ (n + 1) : ℝ) * |convErr ξ (n + 1)| =
-      1 / (cfValue (fun k => partQuot ξ (n + 1 + k)) + convDen ξ n / convDen ξ (n + 1)) :=
+    (Real.convDen ξ (n + 1) : ℝ) * |Real.convErr ξ (n + 1)| =
+      1 / (cfValue (fun k => Real.partQuot ξ (n + 1 + k)) +
+        Real.convDen ξ n / Real.convDen ξ (n + 1)) :=
   sorry
 
 /-- 2.4 Perron's formula: `L(ξ) = limsup ([a_{n+2}; a_{n+3}, …] + [0; a_{n+1}, …, a_1])`, the
 second summand being `q_n / q_{n+1}`. -/
 theorem lagrangeValue_eq_limsup {ξ : ℝ} (hξ : Irrational ξ) :
     lagrangeValue ξ = limsup (fun n : ℕ => ENNReal.ofReal
-      (cfValue (fun k => partQuot ξ (n + 1 + k)) + convDen ξ n / convDen ξ (n + 1))) atTop :=
+      (cfValue (fun k => Real.partQuot ξ (n + 1 + k)) +
+        Real.convDen ξ n / Real.convDen ξ (n + 1))) atTop :=
   sorry
 
 /-- 2.5 The Lagrange value is finite exactly for badly approximable numbers, for every real
@@ -158,8 +136,8 @@ theorem lagrangeSpectrum_eq :
 irrational `ξ` are periodic with period `k` from index `N` on, then `L(ξ) = S(b)` for the
 bi-infinite periodic sequence `b` that repeats the period. -/
 theorem lagrangeValue_of_periodic {ξ : ℝ} (hξ : Irrational ξ) {N k : ℕ} (hk : 0 < k)
-    (hper : ∀ n, N ≤ n → partQuot ξ (n + k) = partQuot ξ n) :
-    lagrangeValue ξ = markovSupValue fun n : ℤ => partQuot ξ (N + (n % (k : ℤ)).toNat) :=
+    (hper : ∀ n, N ≤ n → Real.partQuot ξ (n + k) = Real.partQuot ξ n) :
+    lagrangeValue ξ = markovSupValue fun n : ℤ => Real.partQuot ξ (N + (n % (k : ℤ)).toNat) :=
   sorry
 
 /-! ## Layer 3: the Markov value and the Markov spectrum -/
@@ -201,7 +179,7 @@ theorem markovValue_smul (γ : SL(2, ℤ)) (f : TauCeti.BinaryQuadraticForm ℝ)
 /-- 3.4 The digits `⌊θ⌋, a₁, a₂, …` of `θ` as natural numbers. -/
 def cfDigit (θ : ℝ) : ℕ → ℕ
   | 0 => ⌊θ⌋₊
-  | k + 1 => partQuot θ k
+  | k + 1 => Real.partQuot θ k
 
 /-- 3.4 The bi-infinite sequence `(…, b₋₂, b₋₁ | b₀, b₁, …)` with `θ = [b₀; b₁, …]` and
 `η = [b₋₁; b₋₂, …]`. -/
@@ -262,7 +240,8 @@ theorem markov_theorem :
   sorry
 
 /-- 5.3 The bottom of the spectra: `√5` is the least element of both, each part below any
-`t < 3` is finite, and `3` lies in both and is a limit of smaller elements of both. -/
+`t < 3` is finite, and `3` lies in both and is a limit of smaller elements of the Lagrange
+spectrum. -/
 theorem spectra_below_three :
     IsLeast lagrangeSpectrum √5 ∧ IsLeast markovSpectrum √5 ∧
       (∀ t < 3, (lagrangeSpectrum ∩ Iic t).Finite ∧ (markovSpectrum ∩ Iic t).Finite) ∧
