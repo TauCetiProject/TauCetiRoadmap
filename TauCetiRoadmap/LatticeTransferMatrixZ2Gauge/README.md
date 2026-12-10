@@ -15,6 +15,7 @@ Layer 1 proves the correlation-decay bounds for a transfer matrix. Layer 2 build
 
 *Needs:* Mathlib (`Matrix.IsHermitian.spectral_theorem`, `Matrix.IsHermitian.eigenvalues`, `Matrix.IsHermitian.eigenvectorBasis`, `Real.log`, `Real.exp`).
 *Source:* Spectral theorem for real symmetric matrices (`Mathlib`, `Matrix.IsHermitian.spectral_theorem`).
+*Context:* the Hamiltonian analogue, a spectral gap above the ground state implying exponential decay of connected correlations on a lattice, is Nachtergaele–Sims (2006), Theorem 2, eq. (13), and Hastings–Koma (2006), Theorem 2.8, eq. (2.19), both proved from a Lieb–Robinson bound (Lieb–Robinson 1972; Hastings–Koma, Theorem A.2). Cited for context only, not used in the proofs.
 
 ### 1.1 Spectral-gap bounds on connected correlations (`connected_bounds`)
 
@@ -77,5 +78,8 @@ Hence the rectangular Wilson loop obeys `⟨W⟩_β ≤ (tanh β / t') ^ (R T) �
 
 ## References
 
+- E. H. Lieb and D. W. Robinson, *The finite group velocity of quantum spin systems*, Commun. Math. Phys. 28 (1972), no. 3, 251–257, DOI `10.1007/BF01645779`, §3, p. 253.
+- B. Nachtergaele and R. Sims, *Lieb-Robinson bounds and the exponential clustering theorem*, Commun. Math. Phys. 265 (2006), 119–130, DOI `10.1007/s00220-006-1556-1`, arXiv `math-ph/0506030`, Theorems 1 and 2.
+- M. B. Hastings and T. Koma, *Spectral gap and exponential decay of correlations*, Commun. Math. Phys. 265 (2006), 781–804, DOI `10.1007/s00220-006-0030-4`, arXiv `math-ph/0507008`, Theorems 2.8 and A.2.
 - F. J. Wegner, *Duality in generalized Ising models and phase transitions without local order parameters*, J. Math. Phys. 12 (1971), no. 10, 2259–2272, DOI `10.1063/1.1665530`.
 - K. Osterwalder and E. Seiler, *Gauge field theories on a lattice*, Ann. Phys. 110 (1978), no. 2, 440–471, DOI `10.1016/0003-4916(78)90039-8`.
