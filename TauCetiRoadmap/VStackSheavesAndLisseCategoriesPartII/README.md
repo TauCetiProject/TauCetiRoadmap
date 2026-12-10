@@ -12,7 +12,7 @@ The third main theorem is the relative Lefschetz–Verdier formula: pushforward 
 
 The fourth main theorem concerns the classifying stack [S/G_S] of a locally pro-p group G as in the layers (for instance closed in GL_n(E)), S a geometric point. Its étale sheaves are complexes M of smooth representations of G; M is dualizable exactly when its derived invariants M^K are perfect for every compact open pro-p subgroup K; such M are admissible. Then the characteristic class of M, on the adjoint quotient [G_S//G_S], is its trace distribution. This sends h ⊗ μ, for h locally constant with compact support and μ a Λ-valued Haar measure, to the Euler-characteristic trace of ∫ h(g) g dμ(g) on M^K, for K with h bi-K-invariant. For a quotient [X/G] of a nice diamond X over a decent v-stack S by a cohomologically smooth S-group diamond G, a canonical map carries the characteristic class of an object universally locally acyclic over S to the universal local term. Its restriction to each g ∈ G(S) is the trace class of g on Fix(g).
 
-The first part also supplies universally locally acyclic sheaves. *Six operations, cohomological smoothness and biduality* supplies Scholze's operations. *Enhanced derived categories of sheaves* supplies the ∞-categorical setting and is asked for four extensions, after Liu–Zheng, that the exceptional functors need. *Smooth representations of local groups* supplies smooth representations and Haar measures. The elliptic local trace of *Igusa varieties and torsion concentration* uses the trace formula and local terms.
+The first part also supplies universally locally acyclic sheaves. *Six operations, cohomological smoothness and biduality* supplies Scholze's operations. *Enhanced derived categories of sheaves* supplies the ∞-categorical setting and is asked for two extensions, after Liu–Zheng, that the exceptional functors need. *Smooth representations of local groups* supplies smooth representations and Haar measures. The elliptic local trace of *Igusa varieties and torsion concentration* uses the trace formula and local terms.
 
 ## How to read the build
 
@@ -487,7 +487,7 @@ In the sources it enters as follows: Input I of the first iteration of DESCENT (
 2. Start from the map encoding X ↦ D_ét(X, Λ) with symmetric monoidal ∗-pullbacks (EnhancedDerivedSheaves §E3.4 and E5:abstract/symmetric-monoidal-infinity-category).
 3. Pass to right adjoints in the proper direction (adjointability from proper base change and projection formula, VS7.3) and to left adjoints in the local-isomorphism direction, by Liu–Zheng's partial adjoint theorem; transport along the equivalence of nerves (GHW22 Theorem 3.14).
 4. Descent: D_ét is a v-sheaf of closed symmetric monoidal stable ∞-categories; codescent for smooth surjections follows by twisting !-pullbacks into ∗-pullbacks with the invertible Rf_n^!Λ (GHW22 Proposition 3.16).
-5. Enhanced operation data, partial adjoints and gluing of restricted nerves require the separate supplier contracts gap:vs-pii-enhanced-operation-map, gap:vs-pii-partial-adjoints and gap:vs-pii-restricted-nerves.
+5. Enhanced operation data require the separate supplier contract gap:vs-pii-enhanced-operation-map; partial adjoints are EnhancedDerivedSheaves §E3.5 and the gluing of restricted nerves is AnalyticStacks §0.3.
 
 **Checks.**
 
@@ -497,7 +497,7 @@ In the sources it enters as follows: Input I of the first iteration of DESCENT (
 - For the profinite set T = Z₂, the surjection f : T × Spa C → Spa C is weakly compactifiable (proper of dim.trg 0) but not cohomologically smooth, so the smooth-surjection statement above does not apply to it. With Λ = F_ℓ (ℓ ≠ p) its dualizing object is the sheaf of distributions (VS10.4), and its stalk at t₀ = 0 has dimension at least 2, so it is not invertible. Put U_n = 2ⁿZ₂, x_n = 2ⁿ, y_n = 3·2ⁿ and ν(V) = Σ_n (1_V(x_n) − 1_V(y_n)) for V clopen; the sum is finite (a clopen V contains U_N for large N when 0 ∈ V and misses U_N for large N otherwise), so ν is a distribution. On U_n, δ₀ gives 1 and ν gives 0; on W_n = 2ⁿ + 2^(n+2)Z₂ ⊂ U_n, which contains x_n and no other x_m or y_m, δ₀ gives 0 and ν gives 1. So a·δ₀ + b·ν vanishes on all clopens near 0 only for a = b = 0. The same computation works at any non-isolated point with a countable clopen neighbourhood basis, for instance in any infinite metrizable profinite set; it does not apply as written at the point 0 of {0,1}^I with I uncountable, which has no countable neighbourhood basis, since countably many clopens involve only countably many coordinates.
 - For every nonempty profinite set T, f : T × Spa C → Spa C is of universal !-codescent; for T = Z₂ this is a positive control outside the smooth class. Choose t₀ ∈ T: the section s = (t₀, id) is a closed immersion with f ∘ s = id, so s^!f^! ≅ id, and inserting t₀ as an extra first coordinate gives extra degeneracies of the Čech nerve of f augmented to Spa C; a split augmented cosimplicial diagram of ∞-categories is a limit diagram, and the splitting survives every base change. Cohomological smoothness is a sufficient condition for !-codescent here, not a necessary one.
 
-*Needs:* VS7.3; VS7.1; EnhancedDerivedSheaves §E3.4; EnhancedDerivedSheaves §E5:abstract.1; EnhancedDerivedSheaves §E3.2; EnhancedDerivedSheaves §E2.6; DiamondSixOperations §S4.1; gap:vs-pii-enhanced-operation-map; gap:vs-pii-partial-adjoints; gap:vs-pii-restricted-nerves; gap:vs-pii-descent.
+*Needs:* VS7.3; VS7.1; EnhancedDerivedSheaves §E3.4; EnhancedDerivedSheaves §E5:abstract.1; EnhancedDerivedSheaves §E3.2; EnhancedDerivedSheaves §E2.6; DiamondSixOperations §S4.1; gap:vs-pii-enhanced-operation-map; EnhancedDerivedSheaves §E3.5; AnalyticStacks §0.3; gap:vs-pii-descent.
 
 ### 7.5 Exceptional functors for fine maps of decent v-stacks
 
@@ -520,7 +520,7 @@ Gulotta–Hansen–Weinstein, Theorem 1.4, pp. 3–4; Theorem 2.6, p. 12, states
 - For S a geometric point, G as in VS10.6 and f : [S/G_S] → S, Rf_! is group homology twisted by Haar measures (VS10.9).
 - For f representable in nice diamonds the functors are those of DiamondSixOperations S2–S3.
 
-*Needs:* VS7.4; VS6.6; VS6.7; VS6.4; DiamondSixOperations §S2.3; DiamondSixOperations §S2.4; DiamondSixOperations §S3.1; EnhancedDerivedSheaves §E3.2; VStackSheavesAndLisseCategories §VS0.2 (*enhanced-smooth-descent*); gap:vs-pii-enhanced-operation-map; gap:vs-pii-partial-adjoints; gap:vs-pii-restricted-nerves; gap:vs-pii-descent.
+*Needs:* VS7.4; VS6.6; VS6.7; VS6.4; DiamondSixOperations §S2.3; DiamondSixOperations §S2.4; DiamondSixOperations §S3.1; EnhancedDerivedSheaves §E3.2; VStackSheavesAndLisseCategories §VS0.2 (*enhanced-smooth-descent*); gap:vs-pii-enhanced-operation-map; EnhancedDerivedSheaves §E3.5; AnalyticStacks §0.3; gap:vs-pii-descent.
 
 ### 7.6 The six-functor identities for fine maps
 
@@ -691,7 +691,7 @@ Hansen–Kaletha–Weinstein, Lemma 4.1.11, equation (4.1.3) and proof, pp. 24�
 
 ### Dependencies
 
-This layer uses this roadmap's VS6; VStackSheavesAndLisseCategories §VS0.2, §VS1.2; DiamondSixOperations §S0.1, §S0.2, §S1.1, §S1.2, §S1.4, §S1.5, §S2.3, §S2.4, §S3.1, §S3.2, §S3.3, §S3.4, §S4.1, §S4.2, §S4.3, §S4.5; DiamondsAndVStacks §D4.1, §D4.11, §D5.1, §D5.2, §D5.14, §D5.15; DiamondEtaleCohomology §C8.44; EnhancedDerivedSheaves §E1.4, §E2.6, §E3.2, §E3.4, §E5:abstract.1; the supplier gaps gap:vs-pii-descent, gap:vs-pii-enhanced-operation-map, gap:vs-pii-partial-adjoints, gap:vs-pii-restricted-nerves.
+This layer uses this roadmap's VS6; VStackSheavesAndLisseCategories §VS0.2, §VS1.2; DiamondSixOperations §S0.1, §S0.2, §S1.1, §S1.2, §S1.4, §S1.5, §S2.3, §S2.4, §S3.1, §S3.2, §S3.3, §S3.4, §S4.1, §S4.2, §S4.3, §S4.5; DiamondsAndVStacks §D4.1, §D4.11, §D5.1, §D5.2, §D5.14, §D5.15; DiamondEtaleCohomology §C8.44; EnhancedDerivedSheaves §E1.4, §E2.6, §E3.2, §E3.4, §E3.5, §E5:abstract.1; AnalyticStacks §0.3; the supplier gaps gap:vs-pii-descent, gap:vs-pii-enhanced-operation-map.
 
 ## Layer VS8: categorical traces and cohomological correspondences
 
@@ -1962,7 +1962,8 @@ It imports the following from other roadmaps, and states none of it again:
 - Scholze's six operations for maps representable in locally spatial diamonds, cohomological smoothness, dualizing complexes and Haar-normalised averaging for profinite quotients: *Six operations, cohomological smoothness and biduality* (`DiamondSixOperations`), Layers S0–S5.
 - Diamonds, small v-stacks, proper maps of v-stacks (with their 0-truncatedness, permanence and the valuative criterion), spatial and locally spatial diamonds, relative representability, the maximal Hausdorff quotient with the comparison of its cohomology with that of a qcqs separated diamond, and the diamond of an analytic adic space: *Diamonds and v-stacks* (`DiamondsAndVStacks`), Layers D4–D6, in particular §D4.11 for properness and §D5.15 for the cohomology comparison. VS6.11 defines proper fine and proper nice maps inside that notion of properness.
 - The bound of the cohomological dimension of a spectral space by its Krull dimension: *Étale cohomology of diamonds and its four operations* (`DiamondEtaleCohomology`), §C8.44.
-- Quasicategories, derived ∞-categories of sheaves, hypercover descent, coherent diagrams, mates and adjoint functor theorems, and symmetric monoidal ∞-categories: *Enhanced derived categories of sheaves* (`EnhancedDerivedSheaves`), §§E1.4, E2.6, E3.2, E3.4 and E5:abstract.1.
+- Quasicategories, derived ∞-categories of sheaves, hypercover descent, coherent diagrams, mates and adjoint functor theorems, partial adjoints of multisimplicial diagrams, and symmetric monoidal ∞-categories: *Enhanced derived categories of sheaves* (`EnhancedDerivedSheaves`), §§E1.4, E2.6, E3.2, E3.4, E3.5 and E5:abstract.1.
+- The gluing of restricted multisimplicial nerves: *Analytic stacks and their six-functor formalisms* (`AnalyticStacks`), §0.3.
 - Smooth representations, the derived smooth category, derived invariants, derived smooth duality and admissible complexes, compact generation by compact induction, locally constant compactly supported functions, ring-valued Haar measures, integration and convolution, smooth and compact induction, and the modulus character: *Smooth representations of local groups* (`SmoothRepresentationsOfLocalGroups`), §§SR.0.3, SR.0d.2, SR.1.1, SR.2.1 and SR.2.2. In particular §SR.0d.2 supplies admissibility and §SR.1.1 the ring-valued Haar measures and integration; VS10.5 equips the supplied Haar measures with the module and modulus identifications used by the geometric operations.
 - Cohomological correspondences of schemes, their trace maps and local terms, for finite ℓ-power-torsion coefficient rings and bounded constructible complexes of finite Tor dimension: *Étale duality, cycle classes and perverse sheaves* (`EtaleDualityAndPerverseSheaves`), §§6.1–6.3. The extension to arbitrary prime-to-p torsion coefficient rings, arbitrary complexes for correspondences and f-ULA complexes for local terms is required of that roadmap through the two supplier gaps stated in its contract below; VS9.7–VS9.8 keep that generality. The adic coefficient ranges of §§6.1–6.3 lie outside this roadmap's torsion convention.
 - The functor from perfect schemes to v-sheaves and Scholze's comparison c_X^* (Scholze §27): *Adic coefficients and comparison with schemes* (`AdicCoefficientsAndComparisons`), Layers L1 and L3; perfection as a universal homeomorphism with étale topological invariance: *Scheme, stack, cohomology and intersection foundations* (`SchemeAndStackFoundations`), §§0.24 and 0.23a.
@@ -1971,7 +1972,7 @@ It imports the following from other roadmaps, and states none of it again:
 
 This roadmap also owns the Λ-valued distribution character of VS11.3: for a smooth representation M placed in degree 0 whose invariants M^K are finite projective over Λ (for instance Λ a field and M admissible), tr.dist(M) is h ⊗ μ ↦ tr(I_(h,μ) | M^K). No other roadmap defines it; the complex Harish-Chandra characters of the automorphic roadmaps lie outside the torsion coefficient convention.
 
-Outside this roadmap: the computation of local terms of Satake sheaves on affine Grassmannians and the Kottwitz conjecture (Hansen–Kaletha–Weinstein §§5–6), which consume this roadmap; ℓ-adic sheaf theory on algebraic stacks; and the general ∞-categorical machinery of Liu–Zheng, which is required of `EnhancedDerivedSheaves` through the four supplier gaps stated in its contract below. The elliptic local trace of *Igusa varieties and torsion concentration* (`IgusaVarietiesAndTorsionConcentration`, §7.9b) is a consumer: for coefficient rings killed by an integer prime to p, the category of cohomological correspondences, its trace maps, the relative Lefschetz–Verdier identity and the base change of local terms that it uses for the local Shimura Hecke correspondence are CoCorr_S (VS8.7), the trace class (VS8.10), VS9.1 and VS9.6 here; the passage to rational coefficients, the identification of fixed-locus components through elliptic elements and the computation of the local terms belong to that roadmap.
+Outside this roadmap: the computation of local terms of Satake sheaves on affine Grassmannians and the Kottwitz conjecture (Hansen–Kaletha–Weinstein §§5–6), which consume this roadmap; ℓ-adic sheaf theory on algebraic stacks; and the general ∞-categorical machinery of Liu–Zheng: its partial adjoints are `EnhancedDerivedSheaves` §E3.5, its gluing of restricted nerves is `AnalyticStacks` §0.3, and the rest is required of `EnhancedDerivedSheaves` through the two supplier gaps stated in its contract below. The elliptic local trace of *Igusa varieties and torsion concentration* (`IgusaVarietiesAndTorsionConcentration`, §7.9b) is a consumer: for coefficient rings killed by an integer prime to p, the category of cohomological correspondences, its trace maps, the relative Lefschetz–Verdier identity and the base change of local terms that it uses for the local Shimura Hecke correspondence are CoCorr_S (VS8.7), the trace class (VS8.10), VS9.1 and VS9.6 here; the passage to rational coefficients, the identification of fixed-locus components through elliptic elements and the computation of the local terms belong to that roadmap.
 
 ## Exact supplier contracts
 
@@ -2023,17 +2024,17 @@ Outside this roadmap: the computation of local terms of Satake sheaves on affine
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
-- §E1.4: derived tensor product and internal Hom; §E2.6: enhanced hypercover descent; §E3.2: the adjoint functor theorem and localisations; §E3.4: coherent ringed diagrams and coherent mates with their pasting law; §E5:abstract.1: symmetric monoidal ∞-categories.
+- §E1.4: derived tensor product and internal Hom; §E2.6: enhanced hypercover descent; §E3.2: the adjoint functor theorem and localisations; §E3.4: coherent ringed diagrams and coherent mates with their pasting law; §E3.5: partial right and left adjoints in selected simplicial directions under edge adjointability and mixed-square Beck–Chevalley hypotheses (Liu–Zheng, *Enhanced six operations*, arXiv v4, Proposition 2.2.4, pp. 79–80); §E5:abstract.1: symmetric monoidal ∞-categories.
 
 What EnhancedDerivedSheaves must provide (gap:vs-pii-enhanced-operation-map): in §E3.4, an enhanced operation map on restricted multisimplicial nerves encoding tensor products, pullbacks and exceptional pushforwards with their coherent exchange transformations (Liu–Zheng, *Enhanced six operations*, §§2.3 and 3.4).
 
-What EnhancedDerivedSheaves must provide (gap:vs-pii-partial-adjoints): in §E3.4, partial adjoints in selected simplicial directions under edge adjointability and mixed-square Beck–Chevalley hypotheses (Liu–Zheng, *Enhanced six operations*, arXiv v4, Proposition 2.2.4, pp. 79–80).
-
-What EnhancedDerivedSheaves must provide (gap:vs-pii-restricted-nerves): in §E3.4, the comparison of restricted nerves as a categorical equivalence under the admissibility, factorisation and truncation hypotheses of Liu–Zheng, *Gluing restricted nerves*, arXiv v4, Theorem 5.4, with its Corollary 0.4 as the scheme instance.
-
 What EnhancedDerivedSheaves must provide (gap:vs-pii-descent): in §E3.4, the extension of an input satisfying the hypotheses P0–P5bis to an output with those properties, in the abstract setting of Liu–Zheng, *Enhanced six operations*, Theorem 4.1.8(1), and its specialisation Gulotta–Hansen–Weinstein, Theorem 4.9.
 
-These four are extensions of §E3.4 beyond ringed diagrams; VS7.4 and VS7.5 depend on them.
+These two are extensions of §E3.4 beyond ringed diagrams; VS7.4 and VS7.5 depend on them.
+
+### From TauCetiRoadmap.AnalyticStacks
+
+- §0.3 (2): the comparison of restricted multisimplicial nerves as a categorical equivalence under the admissibility, factorisation and truncation hypotheses of Liu–Zheng, *Gluing restricted nerves*, arXiv v4, Theorem 5.4; a Check there verifies these hypotheses for proper maps and open immersions of qcqs schemes. Used by VS7.4 and VS7.5.
 
 ### From TauCetiRoadmap.EtaleDualityAndPerverseSheaves
 
