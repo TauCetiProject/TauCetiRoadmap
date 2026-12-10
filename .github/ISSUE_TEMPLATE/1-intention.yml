@@ -36,6 +36,7 @@ body:
         - AdicSpacesPartIV
         - AdicSpacesPartV
         - AdmissiblePairsAndPadicHodgeStructures
+        - AffineHeckePolynomialRepresentations
         - AffineLieAlgebras
         - AffineMorseLefschetz
         - AlgebraicCircuitsAndValiantsClasses
@@ -117,6 +118,7 @@ body:
         - BeilinsonFlach
         - BelyiMaps
         - BernoulliPercolation
+        - BernsteinKushnirenkoRootCounts
         - BestArmIdentification
         - BianchiModularForms
         - BienaymeGaltonWatsonTrees
@@ -129,6 +131,7 @@ body:
         - BorelSummabilityAndResurgence
         - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
+        - BraidedFusionAndModularData
         - BranchingProcessesAndRandomGraphs
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
@@ -146,6 +149,7 @@ body:
         - CapacityAndFinePotentialTheory
         - CategoricalOperatorAlgebras
         - CerfTheory
+        - CertifiedFourierApproximation
         - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
@@ -227,6 +231,7 @@ body:
         - CyclicCoverDescent
         - CyclotomicClassGroupsAndStickelberger
         - CyclotomicPolynomialsAndMahlerMeasure
+        - DAHAQuantumInvariants
         - DGAInfinity
         - DGFloer
         - DGFloerPartII
@@ -264,6 +269,7 @@ body:
         - DiscriminantAnalysisAndLogisticRegression
         - DispersiveHarmonicAnalysis
         - DistanceRegularGraphsCodesAndPolygons
+        - DoubleAffineHeckeAlgebras
         - DrinfeldModulesAndTModulesPartII
         - DynamicalDegreesOfRationalMaps
         - DysonBrownianMotion
@@ -343,6 +349,7 @@ body:
         - FiniteDifferenceStabilityAndMethodOfLines
         - FiniteFlatGroupsAndIntegralPadicHodgeTheory
         - FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
+        - FiniteGelfandPairsAndZonalPolynomials
         - FiniteGibbsPointProcesses
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
@@ -353,6 +360,7 @@ body:
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
         - FlagVarieties
+        - FlatCohomologyOfHenselianAndCompleteRings
         - FloatingPointArithmetic
         - FlowMatching
         - Foams
@@ -375,6 +383,7 @@ body:
         - FunctionFieldArithmeticPartII
         - FunctionSpacesOnDomainsAndBoundaries
         - FunctorOfPoints
+        - FusionExtensionsAndBrauerPicard
         - GL2AutomorphicRepresentationsAndTransfer
         - GL2ModularityLifting
         - GL2ModularityLiftingPartII
@@ -395,6 +404,7 @@ body:
         - GeneralEllipticBoundaryProblems
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
+        - GenericQuantumGroupTensorCategories
         - GenusOneCurvesAndJacobians
         - GeometricCurrents
         - GeometricFreyMazur
@@ -472,6 +482,7 @@ body:
         - HolderMapsBetweenManifolds
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
+        - HopfBraidingAndDoubles
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
         - HyperbolicDynamicsAndThermodynamicFormalism
@@ -509,6 +520,7 @@ body:
         - IrreducibilityCriteriaAndPrimeDivisors
         - Isoperimetry
         - IterativeMethodsForLinearSystems
+        - JackIntegralTransforms
         - JacobianChallenge
         - JacobianChallengePartII
         - JetSchemesAndArcSpaces
@@ -588,6 +600,7 @@ body:
         - MCMCAsymptoticVariance
         - MaassForms
         - MacaulayHilbertFunctions
+        - MacdonaldPolynomials
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
         - MarcinkiewiczSpaces
@@ -611,7 +624,9 @@ body:
         - MathematicalStatisticsSemiparametric
         - MatrixFactorizationsAndSparseElimination
         - MatrixFunctionsAndMatrixEquations
+        - MatroidHodgeTheory
         - MatroidOptimization
+        - MatroidZetaFunctions
         - MaxPlusSpectralTheory
         - McKaySkewGroup
         - MeanWidthAndCauchyFormulas
@@ -626,12 +641,14 @@ body:
         - ModelCategoryTheory
         - ModpRepresentationsOfGL2OverLocalFields
         - ModularCharactersAndBlocksPartII
+        - ModularCovariantDifferentialEquations
         - ModularCurves
         - ModularCurvesPartII
         - ModularForms
         - ModularFormsPartII
         - ModularIwasawaMainConjectures
         - ModularIwasawaMainConjecturesPartII
+        - ModularRepresentationCertificates
         - ModularSchurWeyl
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
@@ -690,6 +707,7 @@ body:
         - OptimalStopping
         - OptimalTransport
         - Orbifolds
+        - OrderAndChainPolytopes
         - OrdinaryAutomorphicFormsAndModularityLifting
         - OrdinaryAutomorphicFormsAndModularityLiftingPartII
         - OrnsteinUhlenbeckSemigroup
@@ -794,6 +812,7 @@ body:
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
+        - QuasiHopfAlgebrasAndTwists
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
         - QuasirandomGraphs
@@ -995,6 +1014,8 @@ body:
         - TeichmullerGeometry
         - TemperleyLieb
         - TemperleyLiebOperatorAlgebras
+        - TensorFibreFunctorsAndReconstruction
+        - TensorGroupActionsAndEquivariantization
         - TensorMoritaAndCentres
         - TensorProductCombinatorics
         - ThetaSeries
@@ -1024,6 +1045,7 @@ body:
         - Varifolds
         - VectorBundlesAndIsocrystals
         - VectorBundlesAndIsocrystalsPartII
+        - VectorValuedModularFunctions
         - VertexOperatorAlgebrasAndTensorCategories
         - VirtualFundamentalClass
         - VirtualFundamentalClassPartII
