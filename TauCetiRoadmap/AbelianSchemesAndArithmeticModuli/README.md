@@ -3507,8 +3507,9 @@ restriction `Hom_S(A, B) → Hom(A_s̄, B_s̄)` of A6.25(1) has cokernel without
 for a unique `χ ∈ Hom_S(A, B)`, and `φ` is the restriction of `χ`. Restriction commutes with passage to
 `n`-torsion: the fibre of `ψ|_{A[n]}` at `s̄` is `ψ_s̄|_{A_s̄[n]}`, since the formation of `A[n]` commutes
 with base change (A3.2). Over a base of characteristic zero every `n` is invertible, so the cokernel is
-torsion-free; if `S` is moreover normal, A6.25(2) identifies `Hom_S(A, B)` with the Hom of the generic
-fibres. The proof: `ψ_s̄ = nφ` kills `A_s̄[n]`. The group schemes `A[n]` and `B[n]` are finite étale over
+torsion-free; if `S` is moreover normal, it is integral, and A6.25(2) identifies `Hom_S(A, B)` with the
+Hom of the generic fibres, after spreading a homomorphism of generic fibres over a dense open by finite
+presentation, as in A1.8. The proof: `ψ_s̄ = nφ` kills `A_s̄[n]`. The group schemes `A[n]` and `B[n]` are finite étale over
 `S` (A3.2(1)), and the locus of `A[n]` on which `ψ|_{A[n]}` and `0` agree is open and closed, because
 their target `B[n]` is unramified and separated over `S`. Each connected component of `A[n]` is finite
 étale over the connected `S`, hence maps onto `S` and meets the fibre over `s̄`, where the two maps
