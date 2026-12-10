@@ -1619,7 +1619,7 @@ Images of BC morphisms are BC subobjects and `im(f_{n,m+1})⊆im(f_{n,m})`, so t
 
 #### Bounded period targets of BC maps
 
-Let `W` be a BC object and `f:W→B_dR` a VS map, that is, a natural transformation to the period functor `B_dR` of [Sympathetic Vector Spaces](#sympathetic-vector-spaces), not assumed continuous or `B_dR⁺`-linear. There is an integer `N≥0`, depending on `f` but not on the sympathetic algebra, such that `f_Λ(W(Λ))⊆t^{−N}B_dR⁺(Λ)` for every sympathetic `Λ`; equivalently `f=t^{−N}g` for a VS map `g:W→B_dR⁺`. For each `Λ` and each element separately such an N exists trivially, since `B_dR(Λ)` is the union of the `t^{−N}B_dR⁺(Λ)`; the content is that one N serves every `Λ`. The statement rests on the source below and is not derived from the targets above. For W carrying a `B_dR⁺`-Module structure killed by a power of t it is the bounded-image step of [VS Hom vanishing from torsion period modules](#vs-hom-vanishing-from-torsion-period-modules).
+Let `W` be a BC object and `f:W→B_dR` a VS map, that is, a natural transformation to the period functor `B_dR` of [Sympathetic Vector Spaces](#sympathetic-vector-spaces), not assumed continuous or `B_dR⁺`-linear. There is an integer `N≥0`, depending on `f` but not on the sympathetic algebra, such that `f_Λ(W(Λ))⊆t^{−N}B_dR⁺(Λ)` for every sympathetic `Λ`; equivalently `f=t^{−N}g` for a VS map `g:W→B_dR⁺`. For each `Λ` and each element separately such an N exists trivially, since `B_dR(Λ)` is the union of the `t^{−N}B_dR⁺(Λ)`; the content is that one N serves every `Λ`. The statement rests on the source below and is not derived from the targets above: its proof writes a BC object W with `dim(W)=d` as a quotient of `ℚ_p^r⊕L_{ℓ_1}⊕…⊕L_{ℓ_d}`, each `L_{ℓ_i}` the Graph of an additive element `ℓ_i` in the source's sense (universal covers of p-divisible groups serve as well), and bounds `f_Λ(W(Λ))` through the images under f of these generators; that description of W comes with the source. For W carrying a `B_dR⁺`-Module structure killed by a power of t it is the bounded-image step of [VS Hom vanishing from torsion period modules](#vs-hom-vanishing-from-torsion-period-modules).
 
 ([CN (author copy)][CN-author], Corollary 3.18 and proof, p. 18.)
 
@@ -1637,7 +1637,7 @@ The constant sheaf on two connected components has sections `E²`. The complex `
 
 ### Dependencies
 
-*Needs:* Layers 1–3; the family HN and cohomology targets of Layer 6 for general two-term geometry; PerfectoidSpaces; DiamondsAndVStacks D3–D6; DiamondEtaleCohomology C4; DiamondSixOperations S4–S5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; PadicHodgeTheory §§0.2–0.5, 2.2 and 3.5; AdicEtaleGeometry Layer A1; SchemeAndStackFoundations §2.18.
+*Needs:* Layers 1–3; the family HN and cohomology targets of Layer 6 for general two-term geometry; PerfectoidSpaces; DiamondsAndVStacks D3–D6; DiamondEtaleCohomology C4; DiamondSixOperations S4–S5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; PadicHodgeTheory §§0.2–0.5, 2.2 and 3.5; AdicEtaleGeometry Layer A1; SchemeAndStackFoundations §2.18. *Countable inverse systems of BC objects* also needs LocallyAnalyticDistributions §§0.0 and 0.2.
 
 ## Layer 6: Families, pure models and local systems
 
