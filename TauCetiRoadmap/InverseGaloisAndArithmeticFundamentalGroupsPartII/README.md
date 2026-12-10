@@ -1013,19 +1013,60 @@ Proposition 5.6, p. 25). *Proof sketch.* `F(S; Δ, Λ)` deformation retracts ont
 vertex by Hatcher's surgery flow (HAT91, proof of the Theorem, p. 4; HAT91 lines 101–106), in the
 form of WAH08 Lemma 2.5 (WAH08 lines 302–303), which applies since `∂S` carries only points of `Δ`;
 that the points of `Λ` are interior plays no role (HW10 lines 1632–1638). For `A`, induct on
-`|Λ|`, the cases `|Λ| ≤ 1` being immediate as `Δ` is nonempty. Extend a simplicial map of a
-`k`-sphere, `k ≤ |Λ| − 2`, over a disc into `F(S; Δ, Λ)`. A simplex of the disc is bad when each
-endpoint in `Λ` of its arcs is the endpoint of at least two of them; a bad simplex of maximal
-dimension `p ≥ 1` has `d ≤ p` distinct endpoints, and its link maps into the join of the
-complexes `A(S_i; Δ_i, Λ_i)` of the pieces `S_i` of `S` cut along its arcs (HW10 lines 1654–1663).
+`|Λ|`, the cases `|Λ| ≤ 1` being immediate as `Δ` is nonempty. The discs of the argument are
+combinatorial balls, not only complexes whose realization is a disc, because the argument needs
+the links of their simplices off the boundary to be spheres; two facts provide them. (i) A
+simplicial map from a combinatorial `j`-sphere `L` to a complex whose realization is
+`j`-connected extends simplicially over a combinatorial `(j + 1)`-ball with boundary `L` that is
+obtained from the cone `L * {c}` by starring faces not in `L`. The cone is a combinatorial ball
+with boundary `L`. Homotope the continuous extension over it, relative to `|L|`, so that on a
+collar of `|L|` it factors through the projection onto `|L|`; star the faces `τ ∪ {c}`, `τ ∈ L`,
+at points of the collar in order of decreasing dimension, after which each vertex of `L` has its
+star in the collar, over its star in `L`; then star the faces that do not meet `L`, repeatedly in
+order of decreasing dimension, until each vertex off `L` has its star mapped into the open star
+of a vertex of the target, and send it to that vertex. Starring a face that is not in the
+boundary keeps a combinatorial ball and its boundary. (ii) If `σ` is a `p`-simplex, `p ≤ j`, of a
+combinatorial `(j + 1)`-ball and not in its boundary, its link `Lk(σ)` is a combinatorial
+`(j − p)`-sphere, whose realization is `S^(j−p)`. If `D'` is obtained from the cone
+`Lk(σ) * {c'}` by starring faces not in `Lk(σ)`, each of which contains a vertex outside
+`Lk(σ)`, then replacing the closed star `σ * Lk(σ)` by `∂σ * D'` is the starring at `σ` followed
+by those starrings, so it gives a combinatorial `(j + 1)`-ball with the same boundary; for
+`p = j + 1` the link is void, `D'` is the vertex `c'` and the replacement is the starring at `σ`.
+By AlgebraicTopology §8.21's criterion it is enough, for `0 ≤ k ≤ |Λ| − 2`, to extend a
+simplicial map from an iterated barycentric subdivision `T` of the boundary of the
+`(k + 1)`-simplex into `A(S; Δ, Λ)` over a disc with boundary sphere `|T|`; for `k = −1` the
+criterion asks for a vertex, which `A(S; Δ, Λ)` has. `T` is a combinatorial `k`-sphere, a
+barycentric subdivision being obtained by starring every face in order of decreasing dimension,
+and as `F(S; Δ, Λ)` is contractible, (i) extends the map over a combinatorial `(k + 1)`-ball with
+boundary `T`, whose realization is a disc with boundary sphere `|T|`, into `F(S; Δ, Λ)`. A
+simplex of this disc is bad when each endpoint in `Λ` of its arcs is the endpoint of at least two
+of them; a bad simplex `σ` of maximal dimension `p ≥ 1` has `d ≤ p` distinct endpoints, and its
+link maps into the join of the complexes `A(S_i; Δ_i, Λ_i)` of the pieces `S_i` of `S` cut along
+its arcs (HW10 lines 1654–1663).
 Each `S_i` is a disc, its set `Δ_i` of copies of points of `Δ` on `∂S_i` is nonempty, and
 `Λ_i = Λ ∩ int S_i`, with `Σ |Λ_i| = |Λ| − d`; so the pieces lie in the same family, and by
 induction and the join connectivity the join is `(|Λ| − d − 2)`-connected, at least
-`(|Λ| − p − 2)`-connected, which allows the star of the bad simplex to be replaced by a join.
+`(|Λ| − p − 2)`-connected. As `T` maps into `A(S; Δ, Λ)`, `σ` is not in `T`, so by (ii) its link
+is a `(k − p)`-sphere or void. As `k − p ≤ |Λ| − p − 2`, (i) extends the map on the link over a
+ball `D'` into the join (for a void link, `D'` is one vertex sent to a vertex of the nonempty
+join), and the replacement of (ii), mapped by the old map on `∂σ` and the extension on `D'`,
+gives a combinatorial `(k + 1)`-ball with boundary `T` with one bad simplex fewer and no new one:
+every new simplex contains a vertex of `D'` outside `Lk(σ)`, whose arc lies in the join and ends
+at a point that no other arc of that simplex reaches (HW10 Proposition 7.2, p. 35).
 Cutting `S` along the arcs of a `q`-simplex of `A(S; Δ, Λ)`, which end at distinct points, leaves
 one disc `S'`, and the link of the simplex is `A(S'; Δ', Λ')` with `|Λ'| = |Λ| − q − 1`, which
-gives the Cohen–Macaulay property (HW10 lines 1645–1648). *Needs:* §2.2, §2.5; GeometricTopology
-§3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2; AlgebraicTopology Layer 4, Layer 8 (§8.21).
+gives the Cohen–Macaulay property (HW10 lines 1645–1648). *Needs:* §2.2, §2.5; Tau Ceti
+`PreAbstractSimplicialComplex.IsCombinatorialBall`,
+`PreAbstractSimplicialComplex.IsCombinatorialSphere`,
+`PreAbstractSimplicialComplex.IsCombinatorialSphere.join_ball` (the cone),
+`PreAbstractSimplicialComplex.IsCombinatorialBall.stellarSubdivision`,
+`PreAbstractSimplicialComplex.IsCombinatorialSphere.stellarSubdivision`,
+`PreAbstractSimplicialComplex.IsCombinatorialManifold.manifoldBoundary_stellarSubdivision_of_notMem`,
+`PreAbstractSimplicialComplex.stellarSubdivision_join_inr` (starring commutes with `∂σ * −`),
+`PreAbstractSimplicialComplex.IsCombinatorialManifold.notMem_manifoldBoundary_iff` (the sphere
+links) and `PreAbstractSimplicialComplex.IsCombinatorialSphere.nonempty_homeomorph_sphere`;
+GeometricTopology §3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2; AlgebraicTopology Layer 4,
+Layer 8 (§8.21).
 
 **Checks.**
 
@@ -1054,10 +1095,11 @@ gives the Cohen–Macaulay property (HW10 lines 1645–1648). *Needs:* §2.2, §
 ### Dependencies
 
 Tau Ceti `TauCeti.BraidGroup`, `TauCeti.DiscDiff`, `Diffeomorph.isTopologicalGroup`,
-`TauCeti.TopCat.serreFibrations`, `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`;
-§IG.5.1 (for §2.3); ReductiveGroups Layer 11A; GeometricTopology Layer 1
-(§1.7.2) and Layer 3 (§§3.3, 3.4, 3.12, 3.13); AlgebraicTopology Layers 4, 5, 8.
-Independent of Layer 1.
+`TauCeti.TopCat.serreFibrations`, `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`,
+and the combinatorial balls and spheres `PreAbstractSimplicialComplex.IsCombinatorialBall` and
+`PreAbstractSimplicialComplex.IsCombinatorialSphere` (for §2.6); §IG.5.1 (for §2.3);
+ReductiveGroups Layer 11A; GeometricTopology Layer 1 (§1.7.2) and Layer 3
+(§§3.3, 3.4, 3.12, 3.13); AlgebraicTopology Layers 4, 5, 8. Independent of Layer 1.
 
 ## Layer 3: the arc spectral sequence for Hurwitz homology
 
@@ -1724,6 +1766,31 @@ IG.5 are for one `n` at a time.
   `B`-module to a graded left `A`-module, additively in the module; with `A = k` graded by
   `TauCeti.trivialGrading`, a graded right `R`-module `N` gives the additive functor `N ⊗_R −`
   whose left derived functors are graded `Tor_i^R(N, −)`.
+- `PreAbstractSimplicialComplex.IsCombinatorialBall K n` and
+  `PreAbstractSimplicialComplex.IsCombinatorialSphere K n`
+  (`TauCeti/AlgebraicTopology/SimplicialComplex/CombinatorialManifold/Basic.lean`; the other files
+  named in this item lie under `TauCeti/AlgebraicTopology/SimplicialComplex/`): `K` is stellar
+  equivalent, up to relabelling, to the standard `n`-simplex, respectively to the boundary of the
+  standard `(n + 1)`-simplex; `PreAbstractSimplicialComplex.IsCombinatorialManifold K n` asks, for
+  `n ≥ 1`, every vertex link to be a combinatorial `(n − 1)`-sphere or ball, and
+  `PreAbstractSimplicialComplex.manifoldBoundary K` (`Boundary.lean`, same folder) consists of the
+  faces all of whose nonempty faces have ball links. Used in §2.6:
+  `PreAbstractSimplicialComplex.IsCombinatorialBall.stellarSubdivision` and
+  `PreAbstractSimplicialComplex.IsCombinatorialSphere.stellarSubdivision` (starring a face at a
+  fresh vertex keeps a ball or a sphere);
+  `PreAbstractSimplicialComplex.IsCombinatorialSphere.join_ball` (`Join/Combinatorial.lean`: the
+  join of an `m`-sphere and an `n`-ball is an `(m + n + 1)`-ball);
+  `PreAbstractSimplicialComplex.IsCombinatorialManifold.manifoldBoundary_stellarSubdivision_of_notMem`
+  (starring a nonempty face outside the boundary at a fresh vertex leaves the boundary unchanged);
+  `PreAbstractSimplicialComplex.IsCombinatorialManifold.notMem_manifoldBoundary_iff` (in a
+  combinatorial `n`-manifold a face `σ` with `|σ| ≤ n` lies outside the boundary exactly when its
+  link is a combinatorial `(n − |σ|)`-sphere);
+  `PreAbstractSimplicialComplex.stellarSubdivision_join_inr` (`Subdivision/Stellar/Join.lean`:
+  starring a nonempty face of the second factor of a join gives the join with the starred factor);
+  and `PreAbstractSimplicialComplex.IsCombinatorialSphere.nonempty_homeomorph_sphere`
+  (`CombinatorialManifold/Realization.lean`: the realization of a combinatorial `n`-sphere is
+  homeomorphic to the unit `n`-sphere). That an arbitrary subdivision of a combinatorial ball is one
+  is not pinned, which is why §2.6 builds its discs by starrings.
 
 ### From TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups
 
@@ -1815,7 +1882,8 @@ reflections.
 - §8.21: the connectivity of a join of simplicial complexes, `conn(X * Y) ≥ conn X + conn Y + 2`
   including the empty (`(−2)`-connected) and nonempty (`(−1)`-connected) boundary cases, and the
   criterion that a simplicial complex is `m`-connected when every simplicial map from a
-  triangulated `k`-sphere, `k ≤ m`, extends over a triangulated disc.
+  triangulated `k`-sphere, `k ≤ m`, extends over a triangulated disc, where it is enough to take
+  for the sphere an iterated barycentric subdivision of the boundary of the `(k + 1)`-simplex.
 
 What AlgebraicTopology must provide (gap:algtop-borel-construction): in Layer 5, the Borel
 construction `EΓ ×_Γ X` of a discrete group acting on a space, functorial along a homomorphism
