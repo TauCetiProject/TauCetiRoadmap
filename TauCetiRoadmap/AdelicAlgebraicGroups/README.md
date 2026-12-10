@@ -1121,9 +1121,8 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   `IsDedekindDomain.FiniteAdeleRing.commute_of_forall_map_proj_eq_one_or`, and its extensionality
   is `IsDedekindDomain.FiniteAdeleRing.generalLinearGroup_ext`
   (`TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/GeneralLinearGroup.lean`).
-  *Needs:* AA.1.1; AA.1.2 (*restricted-product-comparison*); AA.1.3; AA.1.4; AA.1.5
-  (*Conjugation changes a level at finitely many places*, *local-congruence-levels*);
-  GlobalNumberFields Layer 4; Mathlib `RestrictedProduct.evalRingHom`,
+
+  *Needs:* §§1.1–1.5; GlobalNumberFields Layer 4; Mathlib `RestrictedProduct.evalRingHom`,
   `RestrictedProduct.evalMonoidHom`, `RestrictedProduct.mulSingleMonoidHom`; Tau Ceti
   `TauCeti.AdelicPoints.finiteLocalProjection`,
   `TauCeti.AdelicPoints.continuous_finiteLocalProjection`, `TauCeti.AdelicPoints.FiniteAwayPoints`,
@@ -1177,9 +1176,9 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   exceptional `w`: by the preceding target, `U_v` and `p_v(U)` are the inverse image of `U` along
   `RestrictedProduct.mulSingleMonoidHom` and its image along `RestrictedProduct.evalMonoidHom`,
   and both are `𝓗(𝒪_v)` for all but finitely many `v`.
-  *Needs:* AA.1.6; AA.1.2 (*restricted-product-comparison*); Mathlib
-  `RestrictedProduct.mulSingleMonoidHom`, `RestrictedProduct.evalMonoidHom`; Tau Ceti
-  `Subgroup.eventually_comap_mulSingle_eq_and_map_eval_eq`,
+
+  *Needs:* §1.2; Mathlib `RestrictedProduct.mulSingleMonoidHom`, `RestrictedProduct.evalMonoidHom`;
+  Tau Ceti `Subgroup.eventually_comap_mulSingle_eq_and_map_eval_eq`,
   `TauCeti.PointTopology.isOpenEmbedding_mapValue_integer`.
 
   *Lean:* none; specified in the README only.
@@ -1202,8 +1201,9 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   `TauCeti.CommHopfAlgCat.baseChangePointsMulEquiv`). A hyperspecial subgroup of `G_{F_v}` is
   the group of `𝒪_v`-points of a reductive `𝒪_v`-model, Tau Ceti
   `TauCeti.IntegralModel.IsHyperspecialSubgroup` at `O = 𝒪_v`, `K = F_v`
-  (`TauCeti/Algebra/AlgebraicGroup/IntegralModel/Reductive.lean`), the predicate of
-  ReductiveGroupsPartII §RG2.3.1. Prove:
+  (`TauCeti/Algebra/AlgebraicGroup/IntegralModel/Reductive.lean`), the predicate
+  *reductive-model* of ReductiveGroupsPartII §RG2.3.1. Prove, with the notation of the preceding
+  targets:
   - for subgroups `U`, `U′ ≤ G(𝔸_{F,f})` and `K_v`, `K′_v ≤ G(F_v)`, if `p_v(U) = U_v = K_v` and
     `p_v(U′) = U′_v = K′_v`, then `p_v(U ∩ U′) = (U ∩ U′)_v = K_v ∩ K′_v`; and if
     `p_v(U) = U_v = K_v`, then `p_v(xUx⁻¹) = ι_v⁻¹(xUx⁻¹) = K_v` whenever `p_v(x)` normalizes
@@ -1224,7 +1224,8 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
 
   For the unit group `GL_1(D)` of a quaternion algebra `D` (AA.5.3) split at `v`, an
   `F_v`-algebra isomorphism `D ⊗_F F_v ≅ M₂(F_v)` induces such a `φ` with `n = 2`.
-  *Needs:* AA.1.6; AA.1.1; ReductiveGroupsPartII §RG2.3.1 (*reductive-model*); Tau Ceti
+
+  *Needs:* §1.1; ReductiveGroupsPartII §RG2.3.1; Tau Ceti
   `TauCeti.CommHopfAlgCat.baseChangePointsMulEquiv`, `TauCeti.IntegralModel.SmoothModel`,
   `TauCeti.IntegralModel.IsHyperspecialSubgroup`,
   `TauCeti.IntegralModel.SmoothModel.isHyperspecialSubgroup_generalLinear`.
@@ -1240,9 +1241,9 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
     (ReductiveGroupsPartII §RG2.3.1, split tori); the level `U` of the preceding Checks has
     `p_q(U) = U_q = ℤ_q^×` at every `q ∉ {3, 5}`, and `p_q(U) ≠ U_q` at `3` and at `5`.
 
-- **Double cosets of elements supported at a place.** Let `U ≤ G(𝔸_{F,f})` be a subgroup with
-  `p_v(U) = U_v`, `U′ ≤ G(𝔸_{F,f})` a subgroup containing `U^{(v)}`, `U′_v = ι_v⁻¹(U′)`, and
-  `a ∈ G(F_v)`. Prove that `b U′_v ↦ ι_v(b) U′` is a well-defined injective map
+- **Double cosets of elements supported at a place.** With the notation of the preceding
+  targets, let `U ≤ G(𝔸_{F,f})` be a subgroup with `p_v(U) = U_v`, `U′ ≤ G(𝔸_{F,f})` a subgroup
+  containing `U^{(v)}`, `U′_v = ι_v⁻¹(U′)`, and `a ∈ G(F_v)`. Prove that `b U′_v ↦ ι_v(b) U′` is a well-defined injective map
   `G(F_v)/U′_v → G(𝔸_{F,f})/U′`, equivariant for left multiplication through `ι_v`, and that it
   restricts to a bijection `U_v a U′_v/U′_v ≃ U ι_v(a) U′/U′`. Hence if
   `U_v a U′_v = ⊔_{i∈I} a_i U′_v` with `a_i ∈ G(F_v)`, then `U ι_v(a) U′ = ⊔_{i∈I} ι_v(a_i) U′`,
@@ -1258,7 +1259,8 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   (`TauCeti/NumberTheory/HeckeRing/Map/SubgroupExtension.lean`) in `G(𝔸_{F,f})`, with
   `H′ = U`, `P = ι_v(G(F_v))` and `H = U ∩ P = ι_v(U_v)`; their hypothesis that `H` meets every
   left coset of `U ∩ ι_v(a) U ι_v(a)⁻¹` in `U` is the factorization `x = ι_v(p_v(x)) y` above.
-  *Needs:* AA.1.6; Tau Ceti `DoubleCoset.decompQuotientEquivOfInf`,
+
+  *Needs:* Tau Ceti `DoubleCoset.decompQuotientEquivOfInf`,
   `HeckeCoset.map_bijective_of_inf`.
 
   *Lean:* none; specified in the README only.
@@ -1285,7 +1287,7 @@ over `ℚ` has closed image of infinite index that is not open. `Res_{ℚ(i)/ℚ
 Layer AA.0; Tau Ceti's Hopf-algebra points, point topology, concrete-group comparisons, Weil
 restriction, adelic base change and congruence subgroups; ReductiveGroupsPartII, RG2.1 and RG2.4;
 GlobalNumberFields, layers 4, 5, 6 and 8; RepresentationTheory/LieGroups, layers 2 and 9;
-ReductiveGroups, layers 1 and 7. AA.1.6 also uses ReductiveGroupsPartII §RG2.3.1 for
+ReductiveGroups, layers 1 and 7. §1.6 also uses ReductiveGroupsPartII §RG2.3.1 for
 hyperspecial subgroups, and Tau Ceti's adelic points at one finite place, single-index maps of
 restricted products, matrices at one finite place, hyperspecial subgroups and Hecke cosets along
 a subgroup intersection.
@@ -5466,7 +5468,8 @@ preceding layers; each item is a target with its own locator.
   with `A = 𝒪_F`, `I = N`. For the surjectivity, a matrix over `Ô_F/NÔ_F = ∏_{v|N} 𝒪_v/N𝒪_v`
   lifts to one with entries in `𝒪_v` at `v | N` and equal to `I₂` at `v ∤ N`; its determinant is
   a unit at `v | N` because `N𝒪_v` lies in the maximal ideal.
-  *Needs:* AA.5.2 (*number-field-congruence-levels*); AA.1.5 (*local-congruence-levels*); Mathlib
+
+  *Needs:* §1.5; §5.2; Mathlib
   `Ideal.quotientInfRingEquivPiQuotient`; Tau Ceti `TauCeti.GL2K0`, `TauCeti.GL2K1`,
   `IsDedekindDomain.FiniteAdeleRing.principalLevel`,
   `IsDedekindDomain.FiniteAdeleRing.level1`, `IsDedekindDomain.FiniteAdeleRing.level0`,
@@ -5506,8 +5509,8 @@ preceding layers; each item is a target with its own locator.
   three levels `U` having `p_v(U) = U_v` at every finite place (AA.1.6). `g ∈ η_𝔮⁻¹ K η_𝔮` iff
   `η_𝔮 g η_𝔮⁻¹ ∈ K`, and at `𝔮` this conjugation replaces `(a b; c d)` by
   `(a ϖ_𝔮b; ϖ_𝔮⁻¹c d)`, leaving the other local components unchanged; `diag(1, ϖ_𝔮)` is the
-  central `ϖ_𝔮` times `diag(ϖ_𝔮, 1)⁻¹`. The index is the ratio of the sizes of `ℙ¹(𝒪_F/N𝔮)` and
-  `ℙ¹(𝒪_F/N)`. The local computations at `𝔮` are Tau Ceti's, with `R = 𝒪_𝔮` and `K = F_𝔮`: for
+  central `ϖ_𝔮` times `diag(ϖ_𝔮, 1)⁻¹`. By the first target of this section, the index is the
+  ratio of the sizes of `ℙ¹(𝒪_F/N𝔮)` and `ℙ¹(𝒪_F/N)`. The local computations at `𝔮` are Tau Ceti's, with `R = 𝒪_𝔮` and `K = F_𝔮`: for
   `w ∈ GL₂(𝒪_𝔮)`, `diag(ϖ_𝔮, 1) w diag(ϖ_𝔮, 1)⁻¹` lies in `K₀(I)` iff the lower left entry of `w`
   lies in `ϖ_𝔮 I`, and in `K₁(I)` iff moreover its lower right entry is `1` modulo `I`
   (`TauCeti.diagGL_mul_map_mul_inv_mem_map_GL2K0_iff`,
@@ -5518,7 +5521,8 @@ preceding layers; each item is a target with its own locator.
   `L = GL₂(𝒪_𝔮)` and `TauCeti.GL2K0.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep` at
   `L = K₀(𝔮^t𝒪_𝔮)`, `t ≥ 1`.
   The adelic statements and the decomposition into left cosets are this target.
-  *Needs:* AA.5.4; AA.5.2; AA.1.5 (*local-congruence-levels*); AA.1.6; Tau Ceti
+
+  *Needs:* §§1.5–1.6; §5.2; Tau Ceti
   `TauCeti.diagGL_mul_map_mul_inv_mem_map_GL2K0_iff`,
   `TauCeti.diagGL_mul_map_mul_inv_mem_map_GL2K1_iff`, `TauCeti.GL2K0.index_maximalIdeal_pow`,
   `TauCeti.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep_union_rightCoset`,
@@ -5585,7 +5589,8 @@ preceding layers; each item is a target with its own locator.
   totally real `F` by the `K₁(N)` conditions with `b ∈ (𝔱_λ𝔡)⁻¹` and `c ∈ 𝔱_λ𝔡N`, for a
   fractional ideal `𝔱_λ` in each narrow class `λ` and the different `𝔡`; these are the groups
   `Γ_{diag(t,1),K₁(N)}` with `(t) = (𝔱_λ𝔡)⁻¹`.
-  *Needs:* AA.3.4 (`Reduction.levelArithmetic`); AA.5.2; AA.5.4; GlobalNumberFields Layer 1;
+
+  *Needs:* §3.4; §5.2; GlobalNumberFields Layer 1;
   GlobalNumberFields Layer 4; Tau Ceti `NumberField.totallyPositiveUnits`,
   `NumberField.totallyPositiveIntegerUnits`, `NumberField.index_totallyPositiveUnits`,
   `TauCeti.HilbertModularForm.gl2Pos`,
@@ -5658,9 +5663,9 @@ preceding layers; each item is a target with its own locator.
   `NumberField.fieldUnitSignature_surjective`). `Ô_F^×(M)` is open because `Ô_F^×` is open in
   `𝔸_{F,f}^×` and `1 + MÔ_F` is open in `𝔸_{F,f}`. The component sets of the standard levels
   follow from their determinants, recalled in the first target of this section.
-  *Needs:* AA.4.2 (*strong-approximation-sufficiency*); AA.5.2; AA.5.4;
-  GlobalNumberFields Layer 1; GlobalNumberFields Layer 2; GlobalNumberFields Layer 4;
-  GlobalNumberFields Layer 7; ReductiveGroups Layer 6; Tau Ceti
+
+  *Needs:* §4.2; §5.2; GlobalNumberFields Layer 1; GlobalNumberFields Layer 2;
+  GlobalNumberFields Layer 4; GlobalNumberFields Layer 7; ReductiveGroups Layer 6; Tau Ceti
   `IsDedekindDomain.FiniteAdeleRing.hasBasis_nhds_one_principalLevel`,
   `IsDedekindDomain.FiniteAdeleRing.map_det_principalLevel`,
   `TauCeti.map_det_le_integralUnits_of_isCompact`,
@@ -5701,7 +5706,7 @@ stabilizers at compact open levels are finite modulo their intersection with the
 Layers AA.1–AA.4; Mathlib's idele class group, unit lattice, upper half-plane action, arithmetic
 subgroups, congruence subgroups and quaternion algebras; Tau Ceti's `G_m` and `SL_2` comparison
 lemmas; GlobalNumberFields, layers 4 and 6; AlgebraicTopology, stage 6; FuchsianOrbifolds,
-layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base change. AA.5.4 also uses
+layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base change. §5.4 also uses
 GlobalNumberFields Layer 1; GlobalNumberFields Layer 2; GlobalNumberFields Layer 7;
 ReductiveGroups Layer 6; and Tau Ceti's adelic congruence levels, `GL₂` levels over a
 commutative ring, totally positive elements and ray class quotients.

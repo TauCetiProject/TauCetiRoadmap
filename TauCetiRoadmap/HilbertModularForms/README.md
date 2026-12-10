@@ -1122,10 +1122,11 @@ counterparts, with explicit bounds: Mathlib's `ModularForm.sturm_bound_levelOne`
 for `SL₂(ℤ)` whose `q`-expansion has order greater than `k/12` is `0`, and Tau Ceti's
 `ModularForm.sturm_bound_finiteIndex`, `ModularForm.eq_of_sturm_bound` and
 `ModularForm.sturmCoeffsₗ_injective` (`TauCeti/NumberTheory/ModularForms/SturmBound.lean`), the same
-for a subgroup `Γ ⊆ GL₂(ℝ)` of finite relative index in `SL₂(ℤ)`, with the bound
-`k·[SL₂(ℤ) : Γ ∩ SL₂(ℤ)]/12` on the expansion at `∞`, and the injectivity of the map recording the
-coefficients up to that bound. The targets here are the existence statements above for Hilbert
-forms.
+for a subgroup `Γ ⊆ GL₂(ℝ)` of finite relative index in `SL₂(ℤ)` with discrete strict periods,
+with the bound `(k·[SL₂(ℤ) : Γ ∩ SL₂(ℤ)]).toNat / 12` on the expansion at `∞` of width
+`Γ.strictWidthInfty`, and, when `Γ` has determinant one, the injectivity of the linear map
+recording the coefficients of index `0 ≤ i ≤` that bound. The targets here are the existence
+statements above for Hilbert forms.
 
 *Needs:* §§2.1–2.5, 3.5; Mathlib `Ring.HasFiniteQuotients.finite_absNorm_le`, `Module.Finite.pi`,
 `ModularForm.sturm_bound_levelOne`; Tau Ceti `Submodule.exists_finset_eq_zero_of_apply_eq_zero`,
@@ -1537,8 +1538,12 @@ The Atkin–Lehner API keeps the component source and target.
 For a commutative ring `A` let `𝓘` be the set of nonzero integral ideals and define the `A`-module of
 *formal expansions* `𝔐(A) := A^𝓘 × A^{NarrowClassGroup F}`, whose elements are pairs
 `ξ = (ξ(·), ξ₀(·))`. To `𝔪 ∈ 𝓘` attach its component `c_𝔪 := [𝔡𝔪⁻¹]`, the class `c` with
-`[𝔪] = [rep(c)⁻¹𝔡]` at which §2.4 reads `c(𝔪, f)`. The *expansion* of `f ∈ M_k(𝔫; R)` is the full
-expansion `𝐞(f) := (c(·, f), c ↦ a_0(f_c)) ∈ 𝔐(ℂ)` of §2.4. It does not depend on `R`: the transport
+`[𝔪] = [rep(c)⁻¹𝔡]` at which §2.4 reads `c(𝔪, f)`. Statements about forms take a weight `k`
+(Conventions) other than weight one and partial weight one, which this roadmap excludes
+(*Explicit scope exclusions*); weight zero and negative weights are included. The formal operators
+below are algebraic and take any integer `k₀` for which their formulas make sense, as stated there.
+The *expansion* of `f ∈ M_k(𝔫; R)` is the full expansion `𝐞(f) := (c(·, f), c ↦ a_0(f_c)) ∈ 𝔐(ℂ)`
+of §2.4. It does not depend on `R`: the transport
 of §2.3 fixes the constants in parallel weight, and in non-parallel weight they vanish (§2.5). The
 first factor of `𝔐(ℂ)` is Tau Ceti's `TauCeti.IdealArithmeticFunction F`
 (`NumberTheory/ArithmeticDirichletSeries/Basic.lean`), in which §2.4 packages `c(·, f)`.
@@ -1575,15 +1580,15 @@ The formal API is:
   `φ_* ∘ T^χ_𝔮 = T^{φ_*χ}_𝔮 ∘ φ_*`, likewise for `U_𝔮` and `V_𝔮`, so every operator maps the
   kernel of `𝔐(A) → 𝔐(A/I)` into itself.
 
-Over `ℂ`, for nonzero level and `n ≥ 2`, the expansion relates to forms as follows.
+Over `ℂ`, for nonzero level, `n ≥ 2` and `k` as above, the expansion relates to forms as follows.
 
-- *Injectivity.* `𝐞` is linear and injective on `M_k(𝔫; R)` in every weight (§2.4). Unless `k` is
-  parallel of weight `0`, `c(·, f)` alone determines `f`: a component without positive coefficients
-  is constant; in parallel weight `k ≠ 0` a nonzero constant is not invariant under `(1 0; ν 1)` for
-  `0 ≠ ν ∈ 𝔫 rep(c)`, and in non-parallel weight the constant term vanishes (§2.5). The unit law of
-  §2.3 makes `a_𝔟(μ) ∏_w σ_w(μ)^{m_w} = c((μ)𝔟⁻¹𝔡, f)` (`𝔟 = rep(c)`) a function of the ideal
-  `(μ)𝔟⁻¹𝔡`, so indexing by ideals loses nothing in any
-  weight. In odd weight the phenomenon is vanishing: if `k₀` is odd and `Γ` contains `u·1` with
+- *Injectivity.* `𝐞` is linear and injective on `M_k(𝔫; R)` in every such weight (§2.4). Unless `k`
+  is parallel of weight `0`, `c(·, f)` alone determines `f`: a component without positive
+  coefficients is constant; in parallel weight `k ≠ 0` a nonzero constant is not invariant under
+  `(1 0; ν 1)` for `0 ≠ ν ∈ 𝔫 rep(c)`, and in non-parallel weight the constant term vanishes
+  (§2.5). The unit law of §2.3 makes `a_𝔟(μ) ∏_w σ_w(μ)^{m_w} = c((μ)𝔟⁻¹𝔡, f)` (`𝔟 = rep(c)`) a
+  function of the ideal `(μ)𝔟⁻¹𝔡`, so indexing by ideals loses nothing in any such weight. In odd
+  weight the phenomenon is vanishing: if `k₀` is odd and `Γ` contains `u·1` with
   `N(u) = −1` (for `Γ₀(𝔫)_𝔟` whenever `𝒪_F` has a unit of norm `−1`, for `Γ₁(𝔫)_𝔟` when such a unit
   is `≡ 1 mod 𝔫`), then `M_k(Γ) = 0` (§2.3); in the second case no character `χ` of modulus `𝔫∞`
   with `sgn_w(χ) = (−1)^{k₀}` for every `w` exists over a ring in which `2 ≠ 0` (§2.8).
@@ -1808,8 +1813,10 @@ product formula), and `Û(𝔪) := {u ∈ 𝒪̂_F^× : u_v ∈ 1 + 𝔪𝒪_v f
 those with moreover `d − 1 ∈ 𝔫𝒪̂_F`, and `K(𝔫)` of those `≡ 1 mod 𝔫𝒪̂_F`. They are Tau Ceti's
 `IsDedekindDomain.FiniteAdeleRing.level0`, `level1` and `principalLevel` at `R = 𝒪_F`
 (`RingTheory/DedekindDomain/FiniteAdeleRing/CongruenceLevel.lean`), and `det K(𝔪) = Û(𝔪)` for every
-nonzero `𝔪` (`map_det_principalLevel`). For a weight `k` and a compact open subgroup `U ⊆ G_f`
-let `M_k(U)` be the space of functions `H : ℍ^Σ × G_f → ℂ`, holomorphic in the first variable, with
+nonzero `𝔪` (`map_det_principalLevel`). For a weight `k` (Conventions) other than weight one and
+partial weight one, which this roadmap excludes (*Explicit scope exclusions*; weight zero and
+negative weights are included), and a compact open subgroup `U ⊆ G_f` let `M_k(U)` be the space of
+functions `H : ℍ^Σ × G_f → ℂ`, holomorphic in the first variable, with
 
     H(·, γg) ∣_k γ = H(·, g)   (γ ∈ GL₂⁺(F), g ∈ G_f),      H(z, gu) = H(z, g)   (u ∈ U);
 
@@ -1896,7 +1903,7 @@ The level API is:
   `γ ∈ Γ₀(𝔫)_{rep c}` with lower-right entry `d`, the component law of §2.7.
 
 *Needs:* §§0.3, 1.1, 1.2, 2.3, 2.6, 2.7, 2.8, 2.9, 5.2, 6.1–6.3; AdelicAlgebraicGroups §§4.2, 5.2
-and 5.4; GlobalNumberFields Layers 1 and 7; GL2AutomorphicRepresentationsAndTransfer R16.1.6;
+and 5.4; GlobalNumberFields Layers 1 and 7; GL2AutomorphicRepresentationsAndTransfer §R16.1.6;
 Tau Ceti `IsDedekindDomain.FiniteAdeleRing.level0`, `IsDedekindDomain.FiniteAdeleRing.level1`,
 `IsDedekindDomain.FiniteAdeleRing.principalLevel`,
 `IsDedekindDomain.FiniteAdeleRing.map_det_principalLevel`,
@@ -1933,7 +1940,9 @@ Tau Ceti `IsDedekindDomain.FiniteAdeleRing.level0`, `IsDedekindDomain.FiniteAdel
 
 ### 6.6 Double-coset operators and the Petersson product at arbitrary level
 
-For compact open `U, U' ⊆ G_f` and `g ∈ G_f`, the double coset `U'gU` is the union of
+The weight `k` is one of §6.5: a weight of the Conventions other than weight one and partial weight
+one, which this roadmap excludes (*Explicit scope exclusions*); weight zero and negative weights
+are included. For compact open `U, U' ⊆ G_f` and `g ∈ G_f`, the double coset `U'gU` is the union of
 `[U' : U' ∩ gUg⁻¹]` cosets `xU` (via `u' ↦ u'gU`). Define
 
     [U'gU] : M_k(U) → M_k(U'),      [U'gU]H := Σ_{xU ⊆ U'gU} ρ(x)H,
@@ -2048,7 +2057,8 @@ Tau Ceti `HeckeCoset.invariantsHecke`, `HeckeCoset.invariantsHecke_eq_sum_of_isC
   element of `Γ₁(3)_𝔟`, and the two groups have the same image in `∏_w PGL₂(ℝ)`; the factor
   `[U : U']` alone would give `8`.
 - At `k₀ = 2` the adjoint factor `|det g|_f^{k₀−2}` is `1`; at `k₀ = 4` and `N𝔭 = 4` it is `16`, and
-  `ρ(ϖ) = 4^{−2}⟨ϖ⟩⁻¹` compensates it, so that `T_𝔭` has adjoint `⟨[𝔭]⟩⁻¹T_𝔭` in every weight.
+  `ρ(ϖ) = 4^{−2}⟨ϖ⟩⁻¹` compensates it, so that `T_𝔭` has adjoint `⟨[𝔭]⟩⁻¹T_𝔭` in every such
+  weight.
 
 ### 6.7 Cusps at an arbitrary compact open level
 
@@ -2210,10 +2220,11 @@ The discriminating examples are the Checks in §6.4: the zero cusp space and con
 ### Dependencies
 
 Layers 1–3 and 5; the exact adelic, local-factor and multiplicity-one suppliers.
-GlobalNumberFields Layers 1 and 7 for the component sets and central characters of §6.5;
-AdelicAlgebraicGroups §§5.2 and 5.4 for the levels, arithmetic groups, components and level-change
-cosets of §§6.5–6.6.
-AdelicAlgebraicGroups §§3.1 and 3.6 for the Iwasawa decomposition and the finiteness of cusps in §6.7.
+§6.5 uses GlobalNumberFields Layers 1 and 7 for its component sets and central characters.
+§§6.5–6.6 use AdelicAlgebraicGroups §§5.2 and 5.4 for the levels, arithmetic groups, components and
+level-change cosets.
+§6.7 uses AdelicAlgebraicGroups §§3.1 and 3.6 for the Iwasawa decomposition and the finiteness of
+cusps.
 
 ## Layer 7: old and new, newforms, and their invariants
 
@@ -3759,8 +3770,9 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
   Noetherian module, cited in §3.6.
 - `ModularForm.sturm_bound_finiteIndex`, `ModularForm.eq_of_sturm_bound` and
   `ModularForm.sturmCoeffsₗ_injective` (`TauCeti/NumberTheory/ModularForms/SturmBound.lean`): the
-  Sturm bound for subgroups of finite relative index in `SL₂(ℤ)` and its injectivity statement, the
-  degree-one counterparts of §3.6.
+  Sturm bound for subgroups of finite relative index in `SL₂(ℤ)` with discrete strict periods, on
+  the expansion of width `Γ.strictWidthInfty`, and its injectivity statement for subgroups of
+  determinant one, the degree-one counterparts of §3.6.
 - `TauCeti.HilbertModular.cuspIdeal` and `TauCeti.HilbertModular.cuspIdeal_mul_mul`
   (`TauCeti/NumberTheory/HilbertModular/CuspIdeal.lean`): the ideal `(a) + (c)𝔟⁻¹` of cusp
   coordinates `(a, c)` and its scaling by `(x)`, compared in §6.7 with the bottom-row ideal.
