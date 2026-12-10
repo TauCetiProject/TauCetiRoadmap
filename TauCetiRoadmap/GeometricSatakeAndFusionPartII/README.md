@@ -996,7 +996,7 @@ Removing the connected-fixer hypothesis changes the orbit indexing and requires 
 
 ### 7.9 Irreducible special fibres at very special level
 
-Let G be connected reductive over a finite extension F of Q_p, 𝒢 a very special parahoric (ReductiveGroupsPartII RG2.3.4) with Iwahori–Weyl group W̃ and parahoric Weyl group W_K, and μ minuscule. Prove that the parahoric μ-admissible set Adm^K(μ)=W_K\Adm(μ)/W_K has a unique maximal element, the double coset of the translation t_μ, so that the geometric special fibre of the normal local model of §§3.1 and 7.6 is irreducible, hence integral, being geometrically reduced (§7.6). The open orbit of that maximal element is the smooth open of §3.7.
+Let G be connected reductive over a finite extension F of Q_p, 𝒢 a very special parahoric (ReductiveGroupsPartII RG2.3.4) with Iwahori–Weyl group W̃ and parahoric Weyl group W_K, and μ minuscule. Prove that the parahoric μ-admissible set Adm^K(μ)=W_K\Adm(μ)/W_K has a unique maximal element, the double coset of the translation t_μ, so that the geometric special fibre of the normal local model of §§3.1 and 7.6 is irreducible, hence integral, being geometrically reduced (§7.6). The open orbit of that maximal element is the geometric special fibre of the smooth open of §3.7.
 
 One proof proceeds as follows. The maximal elements of Adm(μ) are the translations t_λ for λ in the Weyl orbit of μ (ReductiveGroupsPartII RG2.4.3). For a very special parahoric, W_K maps isomorphically onto the relative Weyl group over F̆, which permutes these λ transitively, so all t_λ lie in one W_K-double coset. The geometric special fibre is, as a topological space, the union of the Schubert varieties indexed by Adm^K(μ) (§3.4, and GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres” for the model of §7.6, as in §7.8), each irreducible and contained in that of the maximal element. (KZ, Theorem 4.4.4 and its proof, p.43, and §5.2.1, p.49, stated there for p>2.)
 
@@ -1005,7 +1005,7 @@ One proof proceeds as follows. The maximal elements of Adm(μ) are the translati
 - For hyperspecial GL₂ and μ=(1,0), Adm^K(μ) is the single double coset of t_μ and the special fibre is P¹, irreducible.
 - At Iwahori level for GL₂ and μ=(1,0), which is not very special, Adm(μ) has the two maximal elements t_(1,0) and t_(0,1) and the special fibre is two P¹ meeting at a point: it is reducible, so the very special hypothesis cannot be dropped.
 
-*Needs:* §3.1; §3.4; §3.7; §7.6; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; ReductiveGroupsPartII RG2.3.4 (very special parahorics); ReductiveGroupsPartII RG2.4.3 (admissible sets).
+*Needs:* §3.1; §3.4; §3.7; §7.6; GeometricSatakeAndFusion GS4, §4.17 “Integral local models and admissible special fibres”; GeometricSatakeAndFusion GS0, §0.37 “Bounded admissible affine flag loci”; DiamondsAndVStacksPartII §D11.4; ReductiveGroupsPartII RG2.3.4 (very special parahorics); ReductiveGroupsPartII RG2.4.3 (admissible sets).
 
 ### Examples
 
