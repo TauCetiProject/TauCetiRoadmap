@@ -35,7 +35,7 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 **Layer 6** is partial. Presentations, the unit relation, the finite character, the harmonic polynomial, the conductor, primitive presentations, norm powers and the twisted theta series are in place. The Mellin kernel (§6.8), the cards (§6.6) and the functional equation (§§6.9–6.10) are missing.
 
-**Layer 5** has Gauss sums (§5.3) and lacks §§5.1, 5.2 and 5.4. **Layer 7** has the cancellation packages (§7.2) and §7.1 apart from the quadratic case at s = 1, and lacks §§7.3–7.5.
+**Layer 5** has Gauss sums (§5.3) and lacks §§5.1, 5.2, 5.4 and 5.5. **Layer 7** has the cancellation packages (§7.2) and §7.1 apart from the quadratic case at s = 1, and lacks §§7.3–7.5.
 
 **Layers 0 and 8** are unchanged. Layer 0 lacks the uniform L-series bound and the Dedekind, Hecke and Grossencharacter growth cases. Layer 8 lacks the comparison cards.
 

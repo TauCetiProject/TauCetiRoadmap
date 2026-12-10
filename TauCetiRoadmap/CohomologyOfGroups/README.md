@@ -2406,7 +2406,7 @@ to every coefficient representation, to cohomology and to the universe `u`.
   `Monoid.Coprod.inr`, `IsCyclic`, `IsAddCyclic`, `IsMulCommutative`, `GroupExtension`,
   `ComplexShape.embeddingDownNat` (chain complexes indexed by `ℕ` as cochain complexes in degrees
   `≤ 0`),
-  `Abelianization`, `AddCircle`, `exteriorPower` (written `⋀[R]^n M`), `commutator` (`⁅⊤, ⊤⁆`),
+  `Group.Abelianization`, `AddCircle`, `exteriorPower` (written `⋀[R]^n M`), `commutator` (`⁅⊤, ⊤⁆`),
   `MulAut.conj`,
   `Subgroup.comap`, `Subgroup.subgroupOf`, `Set.BijOn`, `finsum`, `List.TFAE`.
 - `AddCommGroup.primaryComponent` (`GroupTheory/Torsion.lean`): for a commutative additive group
