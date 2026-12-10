@@ -444,6 +444,27 @@ This is forward inclusion only; every further row needs its own admissibility pr
 and reflects the resulting row back to ℚ. It does not state the more general
 real-key implication of §3.4 part 1 as a separate Lean declaration.
 
+For an actual complex coefficient a(F), a complex affine enclosure needs an
+explicit real-projection adapter. Put z(F)=(Re(a(F)):ℂ). If its rational-complex
+centre is Σ_t C_t p_t+c, put q_t=Re(C_t), v=Re(c). Then
+`‖z(F)-(Σ_t q_t p_t+v:ℂ)‖ = |Re(a(F)-(Σ_t C_t p_t+c))|`
+is at most the original complex error norm. Thus the same error radius gives
+the row above, provided Re(a(F))≥0 is independently proved. Keep the same
+integer key, coefficient position and fixed gauge. This changes the scalar
+observer, not the actual modular function. Using a(F) itself with the projected
+centre requires a real original centre or a separate Im(a(F))=0 proof;
+otherwise the same-radius inference is invalid.
+
+CertifiedModularFunctionComputation §3.5 supplies the affine complex enclosure
+interface; its column-norm error budget requires nonnegative parameters and
+must hold without a previously imposed box. Signed keys require a separately
+proved absolute-value budget or another exact encoding. Neither this projection
+nor the enclosure establishes integrality or nonnegativity.
+
+An integer-key control is q=−1, v=1, δ=0, e=1/2, p=2 and z=0.
+The error norm is 1≤e p, and the outward row p/2≤1 holds, whereas omitting
+the error term would incorrectly require p≤1.
+
 *Needs:* §§1.1, 3.4 part 1; rational-to-real ordered-field cast reflection.
 
 ### 4.3 Complete endpoint witnesses
@@ -597,8 +618,8 @@ cover, stability, equivariance, restricted injectivity and actual-lift providers
 §§4.4–4.6 are a possible source of no-loss/key cover when their own hypotheses
 and the action matching are established, not dependencies of the generic
 composition statement. No reverse analytic dependency is introduced.
-`target_iff_orbit_of_verified_lift` in Suggested.lean remains a conditional
-composition target with a `sorry` proof; actual-object providers remain open.
+`target_iff_orbit_of_verified_lift` in Suggested.lean is a conditional
+composition target; the actual-object providers are hypotheses.
 
 ### 4.9 Direct dependencies
 
