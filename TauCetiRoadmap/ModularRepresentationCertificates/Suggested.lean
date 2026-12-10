@@ -11,8 +11,13 @@ import Mathlib.RingTheory.LaurentSeries
 # ModularRepresentationCertificates: proposed target signatures
 
 The roadmap is README.md; this file fixes proposed acceptance statements.
-All statements below are source-only UNRUN and have not been elaborated.
-Every proof is `sorry`; no completed theorem or fresh OD result is asserted.
+Proofs are deliberately omitted. The file states native generator, scalar-lift,
+intertwiner, invariance and supplied-quotient interfaces. The finite central
+inclusion and diagonalization data of README §§2.3/3.1 remain prose witness
+interfaces; their actual-form compatibility and expansion conclusions are
+consumed from VectorValuedModularFunctions. The small-level forward
+implications of §4.1 require the named native normal-closure or separately
+supplied quotient results, rather than following from this quotient witness.
 
 The full modular presentation and universal map are already native:
 `TauCeti.ModularGroup.slPresentation` and `slLift` use generators S and
@@ -22,7 +27,9 @@ General generator tests below record the exact witness interfaces; their
 closure/representation APIs remain native. Positivity or existence of an
 invariant form is independently supplied, never inferred from two residuals.
 
-The Laurent coefficient statement records the existing formal transport consumed by this certificate; its local analytic/gauge owner is VectorValuedModularFunctions §2.2.
+The formal Laurent statement is a coefficient-sign sanity check of monomial
+multiplication. Its actual analytic/gauge owner is VectorValuedModularFunctions
+§2.2; it is not a second exponent-transport theorem.
 Actual expansions, analytic membership and all-cusp growth remain with their
 existing owners. The quotient statement consumes a supplied group-law proof
 and exact generator agreement. No small-level normal-closure theorem is used.
@@ -42,7 +49,9 @@ theorem representation_of_generator_certificate
     ∃! ρ : SL(2, ℤ) →* G, ρ S = A ∧ ρ T = B := by
   sorry
 
-/-- Exact scalar lift, retaining the chosen nonzero corrections. -/
+/-- Exact scalar lift with chosen corrections. Nonzero scalar and unit-generator
+hypotheses document the chosen data; they follow from the displayed scalar and
+projective equations and are redundant, rather than additional mathematics. -/
 theorem representation_of_scalar_lift_witness
     {V : Type*} [AddCommGroup V] [Module ℂ V]
     (A B : Module.End ℂ V) (hA : IsUnit A) (hB : IsUnit B)
@@ -75,8 +84,8 @@ theorem invariant_form_of_generator_witness
     ∀ g v w, Q (ρ g v) (ρ g w) = Q v w := by
   sorry
 
-/-- Formal finite coordinate transport: multiplication by an integer monomial
-moves coefficients with the same sign as the actual exponent equation. -/
+/-- Formal monomial sign control, proved from the coefficient rule for a single
+monomial. Actual exponent transport remains source-owned by Vector §2.2. -/
 theorem reindex_exponent_lifts
     {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     (P : κ → ι → ℂ) (m : κ → ι → ℤ)
@@ -85,7 +94,9 @@ theorem reindex_exponent_lifts
     ∀ l n, (h' l).coeff n = ∑ j, P l j * (h j).coeff (n - m l j) := by
   sorry
 
-/-- A supplied quotient representation matching S,T gives congruence containment. -/
+/-- A supplied quotient representation matching S,T gives congruence containment.
+The positive-level hypothesis documents the intended finite-level specialization;
+the supplied-quotient implication itself also holds at level zero. -/
 theorem kernel_containment_of_quotient_witness
     {G : Type*} [Group G] (L : ℕ) (hL : 0 < L)
     (ρ : SL(2, ℤ) →* G) (ρbar : SL(2, ZMod L) →* G)

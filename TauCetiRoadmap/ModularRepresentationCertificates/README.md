@@ -22,7 +22,10 @@ A certificate here means mathematical data together with proofs of its stated ex
 
 Define a generator relation certificate to consist of invertible A,B and proofs `A⁴=I` and `(AB)³=A²`. The pinned native `TauCeti.ModularGroup.slPresentation` already identifies the full `SL₂(ℤ)` presentation; `slLift A (A*B)` consumes `A⁴=I` and `A²=(AB)³`, with `slLift_S` and `slLift_R` fixing the generator images. Use `TauCeti.ModularGroup.S_inv_mul_R` to recover the translation image B. This universal construction exists for every target group G; it is not a new presentation or homomorphism-existence target.
 
-This section's adapter expresses the invertible linear-map or matrix data in that native target group, passes to `Representation ℂ SL(2, ℤ) V`, and gives the exact word-evaluation equations in the chosen coordinates. Equality on the two modular generators follows from native `MonoidHom.eq_of_eqOn_dense` and `SpecialLinearGroup.SL2Z_generators`; it is consumed by §1.2. The full group is not identified with `PSL₂(ℤ)`.
+This section's adapter expresses the invertible linear-map or matrix data in that native target group, passes to `Representation ℂ SL(2, ℤ) V`, and gives the exact word-evaluation equations in the chosen coordinates. Equality on the two modular generators follows from Mathlib `MonoidHom.eq_of_eqOn_dense` in
+`Mathlib/Algebra/Group/Subgroup/Ker.lean` and
+`SpecialLinearGroup.SL2Z_generators` in
+`Mathlib/LinearAlgebra/Matrix/FixedDetMatrices.lean`; it is consumed by §1.2. The full group is not identified with `PSL₂(ℤ)`.
 
 *Needs:* pinned `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`, `TauCeti.ModularGroup.slPresentation`, `slLift`, `slLift_S`, `slLift_R`; native `TauCeti.ModularGroup.S_inv_mul_R`; `MonoidHom.eq_of_eqOn_dense`, `SpecialLinearGroup.SL2Z_generators`; native invertible linear maps and `Representation`. BraidedFusionAndModularData §3.2 supplies only the independent projective relations consumed by §1.3, not this native presentation.
 
@@ -112,19 +115,35 @@ An exponent is determined modulo ℤ. If its eigenvalue has modulus one, choose 
 
 ### 3.2 Consuming integer-lift reindexing
 
-For the full-group translation B=rho(t) and the exponent witnesses r_j of §3.1, the strict width at infinity is one. The component expansion is F_j(tau)=exp(2pi i r_j tau) sum_n a_j(n)exp(2pi i n tau). Consume VectorValuedModularFunctions §2.2's local integer-lift theorem: replacing r_j by r_j+m_j gives a'_j(n)=a_j(n+m_j), preserving the actual exponent. At another fixed cusp of strict width w, use the monodromy rho_c(t^w) and independently chosen exponents R_j with exp(2pi i R_j) its eigenvalues, as in Vector §2.1. Its gauge is exp(2pi i R_j tau/w). The width-one exponents of B cannot be reused there without conversion.
+For full-group `B=ρ(t)` and the exponent witnesses r_j of §3.1, the strict
+width is one. The component expansion is
+`F_j(τ)=exp(2πi r_jτ) Σ_n a_j(n)exp(2πi nτ)`.
+VectorValuedModularFunctions §2.2 supplies integer-lift transport:
+replacing r_j by r_j+m_j gives `a'_j(n)=a_j(n+m_j)`.
+At a chosen cusp let M be its actual width-w translation monodromy, as in
+Vector §2.1, and choose R_j with `exp(2πi R_j)` its eigenvalues. Its gauge is
+`exp(2πi R_jτ/w)`; width-one exponents cannot be reused without conversion.
 
-If a full-group component is restricted to a positive integer period w, exact diagonal monodromy gives exp(2pi i R_j)=exp(2pi i w r_j). Choose the integer d_j=w r_j-R_j. The width-w integer index is ell=w n+d_j, because (ell+R_j)/w=n+r_j; coefficients outside ell congruent to d_j modulo w are zero. This is a period-change/support adapter, not the assertion R_j=r_j. At the fixed width w, changing R_j by an integer uses the same local coefficient reindexing theorem.
+If a full-group component is restricted to a positive integer period w,
+`exp(2πi R_j)=exp(2πi w r_j)`. Choose the integer `d_j=w r_j−R_j`.
+The width-w index is `ℓ=w n+d_j`, because `(ℓ+R_j)/w=n+r_j`; other
+congruence classes have coefficient zero. This is an explicit period/support
+adapter, and does not assert R_j=r_j. Integer shifts at a fixed width consume
+the same local transport theorem.
 
 Finite principal parts refer to negative actual real exponent, not the bare integer index. In unitary weight zero the actual-zero coefficient remains part of Vector §3.2's augmented data. No general-weight uniqueness or arbitrary principal realization is inferred.
 
 *Needs:* §3.1; VectorValuedModularFunctions §§2.1–2.2, 3.2 for the stated unitary boundary; exact integer period substitution where used. Local coefficient reindexing/uniqueness is consumed from Vector, not reconstructed here.
 
-**Checks.** At width one, the constant function 1 at shift 0 has coefficient a(0)=1; at lift 1 it is a'(-1)=1. Shift 1/12→13/12 moves the leading label 0→-1. For B=i and period2, choose R=1/2 for B^2=-1: ell=2n and (ell+R)/2=n+1/4. Reusing R=1/4 would give the wrong translation law. Fractional powers mean upper-half-plane exponentials, not punctured-disc branch choices.
+**Checks.** At width one, the constant function 1 at shift 0 has coefficient a(0)=1; at lift 1 it is a'(-1)=1. Shift 1/12→13/12 moves the leading label 0→-1. For B=i and period 2, choose R=1/2 for B²=−1: `ℓ=2n` and
+`(ℓ+R)/2=n+1/4`. Reusing R=1/4 would give the wrong translation law. Fractional powers mean upper-half-plane exponentials, not punctured-disc branch choices.
 
 ### 3.3 Intertwiner and shift witnesses in diagonal coordinates
 
-Supply diagonal translation matrices with exact chosen exponents and an intertwiner P from §2.1. For the full-group pair these are the width-one matrices B,B'; at a transported cusp use the actual width-w monodromies and their exponent witnesses as in §3.2. Consume VectorValuedModularFunctions §2.2's exact diagonal-coordinate transport. PB=B'P at width one (or PM=M'P at the chosen cusp) forces zero entries across distinct eigenvalues; for every nonzero entry d_lj=r_j-s_l is an exact integer. Thus h'_l=sum_j P_lj q_w^(d_lj)h_j and a'_l(n)=sum_j P_lj a_j(n-d_lj), with the local exponents understood in the SAME width-w convention. These are the existing transport outputs applied to this certified intertwiner. Conjugate E and P consistently to and from the specified original bases. This section owns the certificate-to-existing-transport input adapter, not another integer-lift theorem.
+Supply diagonal translation matrices with exact chosen exponents and an intertwiner P from §2.1. For the full-group pair these are the width-one matrices B,B'; at a transported cusp use the actual width-w monodromies and their exponent witnesses as in §3.2. Consume VectorValuedModularFunctions §2.2's exact diagonal-coordinate transport. `PB=B'P` at width one (or `PM=M'P` at the chosen cusp) forces zero entries across distinct eigenvalues; for every nonzero entry `d_lj=r_j−s_l` is an exact integer. Thus
+`h'_l=Σ_j P_lj q_w^(d_lj)h_j` and
+`a'_l(n)=Σ_j P_lj a_j(n−d_lj)`, with both local exponents using the same
+width-w convention. These are the existing transport outputs applied to this certified intertwiner. Conjugate E and P consistently to and from the specified original bases. This section owns the certificate-to-existing-transport input adapter, not another integer-lift theorem.
 
 *Needs:* §§2.1, 3.1–3.2; VectorValuedModularFunctions §§2.1–2.2 local coefficient transport; exact supplied basis/inverse/intertwiner witnesses. No reverse dependency from Vector to this generator certificate occurs.
 
@@ -173,11 +192,11 @@ example {G : Type*} [Group G] {f : Fin 2 → G}
 
 | Proposed interface name | Exact inputs | Output |
 | --- | --- | --- |
-| `representation_of_generator_certificate` | Invertible A,B, two relation witnesses, owned presentation equivalence | Unique native representation with specified generators |
+| `representation_of_generator_certificate` | A,B in any target group and the two relation witnesses; native slLift supplies the presentation | Unique native representation with specified generators |
 | `representation_of_scalar_lift_witness` | Exact scalar projective relations and λ⁴a=1, λμ³b=1 | Chosen linear representation with corrected central matrix λ²A² |
 | `intertwiner_of_generator_witness` | Two certified pairs and PA=A'P, PB=B'P | Intertwiner for every group element |
-| `invariant_form_of_generator_witness` | Positive Hermitian Q and A*QA=B*QB=Q | Input for existing invariant-form transport |
-| `reindex_exponent_lifts` | Integer differences of exponent choices and exact coefficients | Laurent monomial shifts preserving actual exponents |
+| `invariant_form_of_generator_witness` | An arbitrary supplied form Q and invariance on a generating set | Invariance under every group element; positivity is independent |
+| `reindex_exponent_lifts` | An exact formal finite monomial-sum identity | Coefficient-sign sanity check; actual exponent transport is owned by Vector §2.2 |
 | `kernel_containment_of_quotient_witness` | Exact finite-quotient representation and matching two generators | Independently justified congruence containment |
 
 ## Dependency DAG
@@ -216,11 +235,12 @@ VectorValuedModularFunctions §§1.2, 1.3, 2.1–2.2 retain value-span compatibi
 ## References and proof obligations
 
 - Keith Conrad, *SL₂(ℤ)*, [public author notes](https://kconrad.math.uconn.edu/blurbs/grouptheory/SL%282%2CZ%29.pdf), p.1 and Theorem 1.1 for the chosen generators/relations; Appendix C, pp.17–19, for the projective normal-form route; Theorem 3.2 and Corollary 3.4, pp.7–8, for the reduction quotient. The full-group presentation is the native supplier described in §1.1.
-- Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik, *Tensor Categories*, AMS (2015), [public author final version](https://math.mit.edu/~etingof/egnobookfinal.pdf), p.231, equation(8.63), as specified by BraidedFusionAndModularData §3.2, for the full modular-group presentation. The full-group adapter consumes the pinned native presentation; this public reference supplies convention context. The scalar-lift adapter uses elementary scalar multiplication of the already supplied projective relations; it does not rederive categorical Gauss-sum identities or select roots canonically.
+- Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik, *Tensor Categories*, AMS (2015), [public author final version](https://math.mit.edu/~etingof/egnobookfinal.pdf), p.231, equation (8.63), as specified by BraidedFusionAndModularData §3.2, for the full modular-group presentation. The full-group adapter consumes the pinned native presentation; this public reference supplies convention context. The scalar-lift adapter uses elementary scalar multiplication of the already supplied projective relations; it does not rederive categorical Gauss-sum identities or select roots canonically.
 - Terry Gannon, *The theory of vector-valued modular forms for the modular group*, [arXiv:1310.4458v1](https://arxiv.org/abs/1310.4458v1), Definition 2.1, pp.5–6, for integral-weight central compatibility, and §2.2, p.6, for exponent choices modulo integers. The generator convention here is fixed independently by the displayed native matrices; no unconverted source matrix convention is used.
 - Marvin Knopp and Geoffrey Mason, *Logarithmic vector-valued modular forms*, [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §2.2, pp.4–6, for polynomial/logarithmic expansions; consumed through QSeriesPartitionsAndMockModularForms. This roadmap treats only certified diagonal translations and does not reproduce that construction.
 - The native source interfaces and the exact owner sections in the supplier table.
 
 Implementation must prove the certificate evaluation and uniqueness equations, generator-to-all-elements intertwining and form invariance, the signs in exponent reindexing, and the quotient-composition identity. Positivity, exact basis inverses, diagonalization, finite image and finite-quotient group laws are explicit witness inputs wherever consumed. These obligations are not discharged by the prose or by numerical examples.
 
-Scope and authorship: Jin-Cheng Guu (@jcguu95), the original Sol 6.1 roadmap campaign, and current Codex drafting/source review, with the credited public textbooks and papers.
+Scope and authorship: Jin-Cheng Guu, Sol 6.1-assisted roadmap work and Codex
+drafting/source review, using the credited public textbooks and papers.
