@@ -216,7 +216,7 @@ and openness follow from the supplied local properties and AdelicAlgebraicGroups
 identity at a single place and inclusion under increasing depths with the corresponding
 restricted-product maps. The product with O(2) and U(2) at infinity is the full adelic
 compact subgroup for this level. Use the product-level interface of AdelicAlgebraicGroups §1.5
-and the local-embedding interface of AdelicAlgebraicGroups §5.4; AdelicAlgebraicGroups §5.2 gives their rational principal-level specialization.
+and the local-embedding interface of AdelicAlgebraicGroups §5.5; AdelicAlgebraicGroups §5.2 gives their rational principal-level specialization.
 There is one local-to-adelic Hecke element at v, written h_v, the extension by identity of
 `diag(ϖ_v,1)`. Its double coset is independent of the uniformizer. At a maximal compact place compare its
 `q_v+1` right cosets with the coset-system and invariant-space action of
@@ -238,7 +238,7 @@ K₀(pⁿ)=K₁(pⁿ)·Z(O) with Z(O) the integral scalars, since g·diag(g₂�
 - Away from the level, the double coset of h_v has `q_v+1` right cosets; at residue size two there are three.
 
 *Needs:* AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors) (the local K₀/K₁ subgroup
-package); Mathlib `Matrix.GeneralLinearGroup`; AdelicAlgebraicGroups §§1.1–1.2, 1.5 and 5.4;
+package); Mathlib `Matrix.GeneralLinearGroup`; AdelicAlgebraicGroups §§1.1–1.2, 1.5 and 5.5;
 ReductiveGroupsPartII RG2.0; AutomorphicSpectralTheory §§0.48–0.49; AutomorphicFormsOnReductiveGroups §0.5; AdelicAlgebraicGroups §5.2.
 
 *Source:* [jl70], §2 p. 12, compact-subgroup convention; AdelicAlgebraicGroups §1.5
