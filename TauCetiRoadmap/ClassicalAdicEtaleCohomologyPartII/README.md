@@ -1225,9 +1225,9 @@ What AdicSpacesPartIII must provide (gap:valuation-formal-proper-mapping): For a
 
 This contract is the coherent formal proper-mapping input of AC Theorem 5.1.5, pp.116–117, AC line 4990; AC Theorem 5.1.6 uses it in the almost-coherent approximation argument (AC line 5058).
 
-Section R2.12 supplies reduced-model cofinality: for a complete rank-one valuation ring O_K with algebraically closed fraction field K, the generic-fibre functor from qcqs admissible formal O_K-schemes with reduced residue special fibre, localized at rig-isomorphisms, is an equivalence with qcqs reduced rigid K-spaces, so these models are cofinal among admissible models of each qcqs reduced rigid K-space (Z Theorem 2.7.1, pp.25–26, Z line 1125).
+Section R2.12 supplies reduced-model cofinality: for a complete rank-one valuation ring O_K with algebraically closed fraction field K, the generic-fibre functor from qcqs admissible formal O_K-schemes with reduced residue special fibre, localized at rig-isomorphisms, is an equivalence with qcqs reduced rigid K-spaces, so these models are cofinal among admissible models of each qcqs reduced rigid K-space (Z Theorem 2.7.1, pp.25–26, Z line 1125, for the equivalence; Z Theorem B.9, p. 90, for cofinality).
 
-Section R2.13 supplies refined algebraization: for a complete rank-one valuation ring O_K and an admissible affine formal scheme Spf B with smooth pure-d generic fibre, there is a flat finitely presented O_K-algebra A with completion B, smooth generic fibre and pure relative dimension d (Z Lemma B.5, pp.88–89, Z line 4217).
+Section R2.13 supplies refined algebraization: for a complete rank-one valuation ring O_K and an admissible affine formal scheme Spf B with smooth pure-d generic fibre, there is a flat finitely presented O_K-algebra A with completion B, smooth generic fibre of pure dimension d, its special fibre being that of Spf B (Z Lemma B.5, pp.88–89, Z line 4217).
 
 What AdicSpacesPartIII must provide (gap:finite-formal-quotients): For a qcqs admissible formal O_K-scheme with quasiprojective residue special fibre over a complete rank-one valuation ring and an action of a finite group G, the geometric formal quotient exists, is admissible, and its quotient map is finite, with generic fibre the geometric G-quotient.
 
