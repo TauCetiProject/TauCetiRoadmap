@@ -173,6 +173,26 @@ abelian schemes are morphisms of `Over S` satisfying `IsMonHom`; by A1.2 a zero-
 is automatically one. *Needs:* Mathlib `GrpObj`, `IsProper`, `Smooth`, `GeometricallyConnected`,
 `GeometricallyIntegral`, `Over.pullback`, `Functor.grpObjObj`; Tau Ceti `AbelianVariety`.
 
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.AbelianScheme`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toScheme`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.zeroSection`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.zeroSection_comp_toOver_hom`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.baseChange_toOver`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety_ofAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety_toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.identity`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.isLocallyConstant_relativeDimension`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.fieldEquivalence`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.homEquivIsMonHom`.
+
 Use the following points API for every `G : Over S` with `GrpObj G`, over an arbitrary scheme
 `S`. Its `T`-points are exactly `T ⟶ G` in `Over S`, with Mathlib's `Hom.group`: the unit is
 `toUnit T ≫ η[G]`, multiplication is `lift x y ≫ μ[G]`, and inversion is `x ≫ ι[G]`.
@@ -493,7 +513,7 @@ torsion included. The proof restricts `[n]^*L` (A1.5) to the kernel, where it is
 retained rigidification; the general bound avoids dividing by two in `Pic` (Xie–Yuan, Lemma 4.1(2)
 and its proof, p. 20). No reduced-points argument is used on `μ_p` or `α_p`. Here `A[n]` is the
 scheme-theoretic kernel of `[n]`, the fibre product of `[n]` with the zero section, which
-`TauCeti.GroupScheme.isPullback_kernel_scheme` identifies with Tau Ceti's kernel of a group-scheme
+`TauCeti.GroupScheme.isPullback_kernel_left` identifies with Tau Ceti's kernel of a group-scheme
 homomorphism; the statement does not need its finite flatness, which is A3.2, and it holds for
 every integer `n` (`A[0] = A` with exponent `0`, and `A[−n] = A[n]`). *Needs:* A1.5; Tau Ceti
 `GroupScheme/Kernel`.
@@ -4078,12 +4098,17 @@ its additional carriers are used in the README statements.
 
 ### From Tau Ceti (pinned)
 
+The relative carrier `TauCeti.AlgebraicGeometry.AbelianScheme` is in
+`TauCeti.AlgebraicGeometry.AbelianScheme.Basic`: a group object of `Over S` whose structure
+morphism is proper and smooth with geometrically connected fibres, with no commutativity in its
+data. The headlines of `Suggested.lean` about abelian schemes over a base are stated on it.
+
 The field carrier, additive endomorphism ring, multiplication and products are in
 `TauCeti.AlgebraicGeometry.AbelianVariety.Basic`, `.End.Basic`, `.Isogeny`,
 `.MorphismGroup` and `.Product`; the pointed-morphism comparison is in `.Hom.Rigidity`
 and the tangent-dimension comparison in `.TangentSpace`. Relative kernels use
 `TauCeti.GroupScheme.kernelBaseChangeSchemeIso` and
-`TauCeti.GroupScheme.isPullback_kernel_scheme` from
+`TauCeti.GroupScheme.isPullback_kernel_left` from
 `TauCeti.AlgebraicGeometry.GroupScheme.Kernel`, on `Grp (Over S)` over any scheme `S`. The affine-base
 isogeny predicate is in `TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic`.
 Rigidified line bundles and their classes are in
