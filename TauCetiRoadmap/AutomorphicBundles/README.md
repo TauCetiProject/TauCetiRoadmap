@@ -5420,11 +5420,19 @@ Tau Ceti `Representation.charSum`, `TauCeti.charIdempotent`; SchemeAndStackFound
 Construct `HilbertConstantTerm.module`. In the prime-to-`p` Hilbert setting of 12.17 (`F ≠ ℚ`
 totally real, `p` possibly ramified, `p = 2` included), let `U` be a sufficiently small level prime
 to `p`, `(k, m) ∈ ℤ^Θ × ℤ^Θ`, and `Cusp(U)` the set of cusps of 7.2, identified there with
-`B(F)_+\GL₂(A_{F,f})/U`. It is finite: `GL₂(A_{F,f}) = B(A_{F,f})·GL₂(Ô_F)`, with `Ô_F` the
-profinite completion of `O_F`, and `GL₂(Ô_F) ∩ U` has finite index in `GL₂(Ô_F)`, which reduces
-finiteness to double cosets of `B(A_{F,f})`, where strong approximation for the unipotent radical
-and finiteness of ray class groups apply. For cusp data `c̃` with a splitting, as in 12.17, and
-`γ = (α β; 0 δ)` in the cusp stabilizer `Γ_{c,U}` of 7.5, written in that splitting, put
+`B(F)_+\GL₂(A_{F,f})/U`, where `B(F)_+` is the group of upper triangular matrices in `GL₂(F)`
+with totally positive determinant. It is finite. The finite part of the adelic Iwasawa
+decomposition (AdelicAlgebraicGroups §3.1, for `GL₂`, its upper Borel `B` and `K_v = GL₂(O_v)` at
+the finite places) gives `GL₂(A_{F,f}) = B(A_{F,f})·GL₂(Ô_F)`, with `Ô_F` the profinite completion
+of `O_F`. For representatives `k_1, …, k_r` of the finitely many left cosets of `GL₂(Ô_F) ∩ U`
+in the compact group `GL₂(Ô_F)`, every cusp is `B(F)_+bk_iU` for some `i` and some
+`b ∈ B(A_{F,f})`, and `b` matters only through its class in `B(F)_+\B(A_{F,f})/V_i`, where
+`V_i = B(A_{F,f}) ∩ k_iUk_i⁻¹` is compact open in `B(A_{F,f})`. Finiteness of class numbers
+(AdelicAlgebraicGroups §3.4) for the linear algebraic group `B` makes `B(F)\B(A_{F,f})/V_i`
+finite, and each of its classes is a union of at most `2^{[F:ℚ]}` classes for `B(F)_+`, whose
+index in `B(F)` is the order `2^{[F:ℚ]}` of `F^×/F^×_+`. For cusp data `c̃` with a splitting, as
+in 12.17, and `γ = (α β; 0 δ)` in the cusp stabilizer `Γ_{c,U}` of 7.5, written in that
+splitting, put
 `ε_c̃(γ) = χ_m(α)χ_{k+m}(δ) ∈ O^×`; it is a character of `Γ_{c,U}`, as the diagonal entries of
 upper triangular matrices are multiplicative. At `t = 0` the splitting phase is `1`, and 7.5's
 coefficient relation says that the constant coefficient `r_0 ∈ D_{k,m,c̃} ⊗_O B` of a descended
@@ -5445,14 +5453,26 @@ For a Noetherian `O`-algebra `R` with `(k, m) ∈ Λ_U(R)` (11.22), the total co
 transports of 12.17 and the descent relation of 7.5, and its kernel is the Hilbert cusp space of
 12.19.
 
+IntegralIwasawaTheory §9.3 (*Integral cusp-constant lifting*) defines a different module,
+`C_{p,k}(ψ, B)`: on its own Hilbert cusp geometry at parallel weight `k`, the eigenmodule, for a
+character `ψ` of the narrow ray group acting by diamond operators, of the sum of the constant lines
+at the admissible `p`-unramified cusps, those whose cusp automorphisms act trivially on the line.
+`C_{k,m}(U; B)` is formed instead on the splitting models of Layer 7 at prime-to-`p` level, where
+every cusp is `p`-unramified, and for all `(k, m)`; at a cusp whose stabilizer acts nontrivially on
+the line it keeps `D_{k,m,c} ⊗_O B[I_c]`, which is zero for `O`-flat `B`, so that on such `B` only
+the full lines at the other cusps remain, as in §9.3, but is nonzero for `B = O/I_c` when
+`I_c ≠ O` (second Check); and its eigen-submodules below are for characters of the level group
+`U/U′`, not of the narrow ray group.
+
 *Hypotheses.* `U` and the levels `U′` below are sufficiently small and prime to `p`; the unit
 condition `(k, m) ∈ Λ_U(R)` is imposed at the larger level `U` wherever forms or the action of
 `U/U′` occur. `C_{k,m}(U; B)` is defined for every `O`-module `B`, `const_U` on the forms of 12.17
 over Noetherian `O`-algebras. Formation of `C_{k,m}(U; −)` commutes with flat base change but not
 with reduction modulo `ϖ` when some `I_c` is a proper nonzero ideal.
 
-*Source:* none; the formula for `C_c̃`, the properties of `const_U` and the level statements are
-derived in the API below from 7.2–7.5, 11.22, 12.17 and 12.24.
+*Source:* none; the finiteness of `Cusp(U)` is derived above from AdelicAlgebraicGroups §§3.1 and
+3.4, and the formula for `C_c̃`, the properties of `const_U` and the level statements in the API
+below from 7.1–7.5, 11.22, 12.17 and 12.24.
 
 The API:
 
@@ -5482,9 +5502,10 @@ The API:
   on `M_{k,m}(U′; R)` by pullback along the right translations by elements of `U`, which are level
   maps of 7.3 descended through 7.5; the action is multiplicative for the products of 11.22, since
   the translations act on the lines of 7.1 through the universal family, compatibly with the tensor
-  isomorphisms of 11.15. `Δ` acts on `Cusp(U′)` by `B(F)_+gU′ ↦ B(F)_+gδU′` and on
-  `C_{k,m}(U′; R)` by permuting the factors through the transports, and `const_{U′}` is
-  `Δ`-equivariant (7.5 `ramifiedHilbertFormalDescent_refine`). For a character `ψ : Δ → R^×`,
+  isomorphisms of 11.15. `Δ` acts on `Cusp(U′)` on the right, `c = B(F)_+gU′ ↦ cδ = B(F)_+gδU′`,
+  and on the left on `C_{k,m}(U′; R)`, `(δx)_c` being the transport of `x_{cδ}` along the right
+  translation by `δ`, so that `(δ(δ′x))_c` and `((δδ′)x)_c` both come from `x_{cδδ′}`; `const_{U′}`
+  is `Δ`-equivariant (7.5 `ramifiedHilbertFormalDescent_refine`). For a character `ψ : Δ → R^×`,
   `M_{k,m}(U′; R)[ψ]` and `C_{k,m}(U′; R)[ψ]` are the eigen-submodules
   `⨅_{δ∈Δ} Module.End.eigenspace (ρ δ) (ψ δ)` of 12.24 for these actions `ρ`, the `x` with
   `δx = ψ(δ)x` for all `δ ∈ Δ`; the second, as a functor of `R`-modules, has the properties of
@@ -5498,10 +5519,13 @@ The API:
   units in `1 + I_c`, by 7.5's relation at `t = 0` and the definition of `I_c`, and `I_c` kills
   `C_c(R)`. No division by `|Δ|` occurs.
 
-*Needs:* 7.2 (`ramifiedHilbertCuspData`); 7.3 (`ramifiedHilbertBoundaryModel`); 7.4
-(`ramifiedBoundaryCoefficientLines`); 7.5 (`ramifiedHilbertFormalDescent`); 11.15
-(`ramifiedHilbertLine`); 11.22 (`integralForms_mul`); 12.17 (`HilbertQExpansion.map`); 12.19
-(`HilbertQExpansion.cusp_iff_constantTerms`); 12.24 (`flatComplexCoefficient`); Tau Ceti
+*Needs:* 7.1 (`ramifiedHilbertOpenSplittingModel`: the lines `ω_θ`, `δ_θ` and their compatibility
+with prime-to-`p` level maps); 7.2 (`ramifiedHilbertCuspData`); 7.3
+(`ramifiedHilbertBoundaryModel`); 7.4 (`ramifiedBoundaryCoefficientLines`); 7.5
+(`ramifiedHilbertFormalDescent`); 11.15 (`ramifiedHilbertLine`); 11.22 (`integralForms_mul`);
+12.17 (`HilbertQExpansion.map`); 12.19 (`HilbertQExpansion.cusp_iff_constantTerms`); 12.24
+(`flatComplexCoefficient`); AdelicAlgebraicGroups §3.1 (*Adelic Iwasawa decomposition and
+integration formula*), §3.4 (*Finiteness of class numbers*); Tau Ceti
 `Representation.charEigenspace`.
 
 *Lean:* none; specified in the README only.
@@ -5609,7 +5633,7 @@ SchemeAndStackFoundations §1.22 (quasi-coherent modules on stacks); Tau Ceti
 
 ### Dependencies
 
-Layers 0–11; ShimuraCompactifications Layers 0–8; AdelicAlgebraicGroups §4.5; AdicSpacesPartIII F0;
+Layers 0–11; ShimuraCompactifications Layers 0–8; AdelicAlgebraicGroups §§3.1, 3.4, 4.5; AdicSpacesPartIII F0;
 SchemeAndStackFoundations Layers 1–2; AlgebraicModularFormsAndSerreWeights R15.1–R15.2;
 HilbertModularVarietiesAndShimuraCurves H2, H3; Tau Ceti Hecke rings;
 7.3–7.6, 8.1–8.5, 9.1–9.3 and 10.6–10.8.
@@ -5715,8 +5739,8 @@ The roadmap owns:
   the Hecke action on expansions, and the classical Siegel Hodge–Tate decompositions (Layer 12).
 - products of integral forms in the good-prime PEL and ramified Hilbert settings (11.22), the
   coefficient functors of flat two-term complexes behind coefficient change, Hilbert constant-term
-  modules with the total constant term, and level-group eigen-submodules of integral forms
-  (12.24–12.26).
+  modules at prime-to-`p` level for weights `(k, m)` with the total constant term, and level-group
+  eigen-submodules of integral forms (12.24–12.26).
 
 It leaves to other roadmaps:
 
@@ -5767,7 +5791,10 @@ It leaves to other roadmaps:
   Torsors, fpqc descent of quasi-coherent sheaves,
   quasi-coherent sheaves on algebraic stacks, coarse moduli spaces and tame stacks are
   SchemeAndStackFoundations Layer 1 and AlgebraicModuliForArithmeticGeometry §§3.1 and 5.3. Formal
-  completion along a closed subset is AdicSpacesPartIII F0.
+  completion along a closed subset is AdicSpacesPartIII F0. The parallel-weight constant-term module
+  `C_{p,k}(ψ, B)` at the admissible `p`-unramified cusps, with characters of the narrow ray group
+  acting by diamond operators, and its integral lifting theorem are IntegralIwasawaTheory §9.3;
+  12.25 says how its own module differs.
 - **Log-adic foundations.** PrismaticCohomologyPartIV §8.60 owns log-adic structures,
   logification, pullback, integral fs charts, the Kummer-étale site and finite-free local systems
   on it. Layer 8 uses these carriers on smooth pairs and their pulled-back closed strata and
@@ -5865,7 +5892,11 @@ It leaves to other roadmaps:
   convention for `μ_h`.
 - **AdelicAlgebraicGroups.** §4.3 (`Neat.IsNeatLevel`), §4.5 (*Hecke correspondences*;
   *Degree of a Hecke correspondence*; *Cartesian squares of level maps*, which
-  needs `U′L = U`): the group-theoretic part of the Hecke targets of Layer 12.
+  needs `U′L = U`): the group-theoretic part of the Hecke targets of Layer 12. §3.1 (*Adelic
+  Iwasawa decomposition and integration formula*, whose finite part for `GL₂` and
+  `K_v = GL₂(O_v)` is `GL₂(A_{F,f}) = B(A_{F,f})·GL₂(Ô_F)`) and §3.4 (*Finiteness of class
+  numbers*, for every linear algebraic group over `F`, applied to the upper Borel `B` of `GL₂`):
+  the finiteness of the cusp set in 12.25.
 
 ### From other roadmaps
 
