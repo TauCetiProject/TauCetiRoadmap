@@ -328,13 +328,13 @@ The operator theory used throughout belongs to OneParameterSemigroups, OperatorT
 
 ### From Tau Ceti
 
-File paths under `TauCeti/`. The declarations of `Analysis/Semigroups/Generation/Form.lean`, `MeasureTheory/Integral/Entropy.lean`, `Probability/Distributions/Gaussian/IsoperimetricProfile.lean` and `Probability/Concentration/Poincare/{LogSobolev, CompactSupport, Gaussian/Basic, Gaussian/LogSobolevSharpness}.lean` are consumed from Tau Ceti after the pinned commit; `Suggested.lean` uses none of them, and restates the Gaussian isoperimetric profile with the formula of `TauCeti.Probability.gaussianIsoperimetricProfile`.
+File paths under `TauCeti/`. `Suggested.lean` restates the Gaussian isoperimetric profile with the formula of `TauCeti.Probability.gaussianIsoperimetricProfile`.
 
 - `TauCeti.Semigroups.StronglyContinuousSemigroup`, `TauCeti.Semigroups.ContractionSemigroup` (`Analysis/Semigroups/Basic.lean`); `StronglyContinuousSemigroup.generator` and `isClosed_generator` (`Analysis/Semigroups/Generator/`); `StronglyContinuousSemigroup.expShift` (`Analysis/Semigroups/ExponentialShift.lean`), all in the namespace `TauCeti.Semigroups`.
 - `TauCeti.hessianOperator`, `TauCeti.fderiv_gradient` (`Analysis/Calculus/Morse/Linearization.lean`, at the pinned commit).
-- `TauCeti.LogConcave.lintegral_prod_right`, `TauCeti.hasPrekopaLeindler_volume` (`MeasureTheory/Integral/PrekopaLeindler.lean`, at the pinned commit).
+- `TauCeti.LogConcave.lintegral_prod_right`, `TauCeti.hasPrekopaLeindler_volume` (`MeasureTheory/Integral/PrekopaLeindler/Basic.lean`).
 - `IsCoercive.formSemigroup`, `IsCoercive.formGenerator`, `IsCoercive.formSemigroup_generator` (`Analysis/Semigroups/Generation/Form.lean`).
-- `MeasureTheory.Measure.entropy` (`MeasureTheory/Integral/Entropy.lean`).
+- `MeasureTheory.Measure.entropy` (`MeasureTheory/Integral/Entropy/Basic.lean`).
 - `TauCeti.Probability.gaussianIsoperimetricProfile`, `TauCeti.Probability.gaussianIsoperimetricProfile_cdf`, `TauCeti.Probability.gaussianIsoperimetricProfile_zero`, `TauCeti.Probability.gaussianIsoperimetricProfile_one`, `TauCeti.Probability.gaussianIsoperimetricProfile_one_sub`, `TauCeti.Probability.continuous_gaussianIsoperimetricProfile`, `TauCeti.Probability.strictConcaveOn_gaussianIsoperimetricProfile`, `TauCeti.Probability.hasDerivAt_deriv_gaussianIsoperimetricProfile` (`Probability/Distributions/Gaussian/IsoperimetricProfile.lean`), built on `MeasureTheory.Measure.quantile` (`Probability/Quantile.lean`).
 - `MeasureTheory.Measure.PoincareInequality`, `MeasureTheory.Measure.LogSobolevInequality` (`Probability/Concentration/Poincare/LogSobolev.lean`); `MeasureTheory.Measure.poincareInequality_iff_forall_hasCompactSupport` (`Probability/Concentration/Poincare/CompactSupport.lean`); `TauCeti.Probability.poincareInequality_stdGaussian` (`Probability/Concentration/Poincare/Gaussian/Basic.lean`); `TauCeti.Probability.entropy_exp_half_sq_eq_two_energy_gaussianReal` (`Probability/Concentration/Poincare/Gaussian/LogSobolevSharpness.lean`).
 
