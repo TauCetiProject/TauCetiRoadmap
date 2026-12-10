@@ -38,7 +38,7 @@ The other headline results require constructions absent at the pins:
   NoncommutativeAndEquivariantIwasawa §F.6 on its §F.3 cochains. The supplied
   exponential has image H¹_e under a de Rham hypothesis. The all-level
   exponential-image theorem uses this package together with de Rham differential
-  lattices and cyclotomic localization supplied by §F.6 stage 3.
+  lattices and cyclotomic localization supplied by §F.6.3.
 * Layer 6's Wach existence, good-basis and Iwasawa-interface theorems need the
   embedded Wach lattices, their filtered crystalline reduction and the positive
   analytic scalar extension B_rig,E^+ ⊗_(B_E^+) N(V).

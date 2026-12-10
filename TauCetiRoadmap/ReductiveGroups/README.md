@@ -123,6 +123,12 @@ duality of diagonalizable groups. The generic isometry subgroup is
 Layer 9A specializes it to the ADE lattice and constructs the new lift action.
 The generic finite-index induction dimension formula is `TauCeti.finrank_indFDRep`;
 Layer 7c uses its complex specialization.
+§10A.2 owns the integration equivalence for split connected reductive groups over a field: rational
+`G`-modules are locally finite `Dist(G)`-`T`-modules, monoidally and symmetrically, and, for `G`
+semisimple simply connected, locally finite `Dist(G)`-modules. Quantum groups, including the
+specialization of Lusztig's `U_A` at `v = 1` and its type-1 modules, are not targets here:
+QuantumGroupsAtRootsOfUnity Layer 1 owns the identification of type-1 modules at `q = 1` with
+rational `G`-modules, for every root datum, from §10A.2 and QuantumEnvelopingAlgebras 3.3.
 
 The embedding theorem and the matrix-coefficient criterion for faithfulness of a
 finite-dimensional comodule, the fppf homogeneous quotient sheaf of an affine group by a
@@ -280,6 +286,12 @@ prove them equivalent** rather than committing.
   finite subcomodule whose coefficients generate a finite-type algebra-coalgebra over a
   field. The remaining Layer 1 targets are the rational-representation/comodule dictionary
   and the Tannakian transport.
+- `TauCeti.FGComoduleCat` (`TauCeti/Algebra/Coalgebra/Comodule/Finite/Basic.lean`), the category
+  of finitely generated comodules, with `TauCeti.FGComoduleCat.instMonoidalCategory`
+  (`Monoidal.lean`), over a commutative bialgebra `TauCeti.FGComoduleCat.instSymmetricCategory`
+  (`Symmetric.lean`) and, over a field and a commutative Hopf algebra,
+  `TauCeti.FGComoduleCat.instRigidCategory` (`Rigid.lean`). §10A.2
+  consumes these as the target of the integration equivalence.
 - **Embedding theorem and faithfulness.**
   `TauCeti/Algebra/AlgebraicGroup/Representation/Embedding.lean` proves
   `TauCeti.Comodule.exists_coordinateBialgHom_surjective`: for a field `k` and a commutative
@@ -5998,6 +6010,83 @@ are applications in SchubertGeometry, not premises of distributions or integrati
 - The zero module contracts to zero; Frobenius pullback of the weight −1 line
   has weight −p and contracts back to weight −1, including its torus action.
 
+##### 10A.2 The integration equivalence: rational modules as `Dist(G)`-`T`-modules
+
+Let `G` be a split connected reductive group over a field `k`, built in §9B from its root datum
+`(X, Y)`, with split maximal torus `T` and `Dist(G) = k ⊗_ℤ U_ℤ` (§9C). A **`Dist(G)`-`T`-module**
+is a `Dist(G)`-module `M` with a rational `T`-module structure, that is an `X`-grading
+`M = ⊕_(λ∈X) M_λ` (§10A), such that (i) the two `Dist(T)`-actions agree: `binom(H_y, n)` acts on
+`M_λ` by `binom(⟨λ, y⟩, n)`; and (ii) `E_α^(n) M_λ ⊆ M_(λ+nα)` for every root `α` and `n ∈ ℕ`
+(the infinitesimal form of `t(μ m) = (Ad(t)μ)(t m)`). It is locally finite if every element lies
+in a finite-dimensional `Dist(G)`-`T`-submodule. Prove the following, stated as equivalences of
+categories with explicit functors and natural isomorphisms.
+
+1. **Integration.** Differentiation (§10A: `E_α^(n)` is the coefficient of `tⁿ` in the action
+   of `x_α(t)`, `binom(H_y, n)` acts on `M_λ` by `binom(⟨λ, y⟩, n)`, the grading is the `T`-weight
+   decomposition) is an isomorphism of categories from rational `G`-modules (Layer 1's
+   `O(G)`-comodules) to locally finite `Dist(G)`-`T`-modules, commuting with the forgetful functors
+   to `k`-vector spaces; it restricts to an equivalence of finite-dimensional comodules
+   `TauCeti.FGComoduleCat k O(G)` with finite-dimensional `Dist(G)`-`T`-modules. Faithfulness
+   and fullness: a linear map between `G`-modules commuting with `Dist(G)` and `T` commutes with
+   the coactions of `T` and of every `U_α`, because `Dist(G)`-`T`-submodules are `T`-submodules and
+   `U_α`-submodules; hence it commutes with the coaction restricted to the big cell
+   `Ω = U⁻TU⁺` of §9B.1, and `O(G) → O(Ω)` is injective (`G` is integral and `Ω` is a nonempty
+   open), so it is a comodule map. Essential surjectivity: by local finiteness reduce to a
+   finite-dimensional `Dist(G)`-`T`-module `M`. Only finitely many `E_α^(n)` act nontrivially on
+   `M`, so the `U_α`-coactions `m ↦ Σ_n E_α^(n) m ⊗ sⁿ` (`s` the coordinate of `x_α`) and the
+   `T`-coaction are defined; their ordered products along §9B.1's chart `U⁻ × T × U⁺ ≅ Ω` give a
+   map `ρ_Ω : M → M ⊗ O(Ω)`. On the open `V ⊆ Ω × Ω` of pairs whose product lies in `Ω`, where
+   §9B.1 gives the group law in chart coordinates, the two sides of the comodule identity are
+   regular functions on an integral scheme containing `(1, 1)` with the same pairing against
+   `Dist(G × G) = Dist(G) ⊗ Dist(G)` (the given action is an action, condition (ii) holds, and
+   §9C's pairing of `Dist(G)` with `O(G)` is a Hopf pairing), so they agree: a function on an
+   integral noetherian scheme killed by all distributions at a point lies in `⋂ mⁿ = 0`. The
+   multiplication `Ω × Ω → G` is smooth and surjective (`gΩ⁻¹ ∩ Ω` is a nonempty open of every
+   geometric fibre), and `ρ_Ω(a)ρ_Ω(b)` depends only on `ab` (an identity of regular functions on
+   an integral scheme that holds on a nonempty open, by the identity on `V`), so `ρ_Ω` descends
+   to a `G`-coaction whose differential is the given action. This is §10A's integration
+   interface made into an equivalence (Jantzen 2003, Part II, 1.20; 1.19 for the toral action).
+2. **Monoidal, rigid and symmetric.** The evaluation pairing `Dist(G) ⊗ O(G) → k` (distributions
+   are functionals on `O(G)` supported at the identity, §9C) is a Hopf pairing: the product of
+   `Dist(G)` is dual to the coproduct of `O(G)`, the coproduct of `Dist(G)` dual to the product,
+   and the antipodes and counits correspond. Hence the differentiated action on `M ⊗ N` is the
+   action through `Δ` of `Dist(G)` with the tensor grading, on `M*` it is through the antipode
+   with the negated grading, and on `k` through the counit with weight `0`. So the equivalence of
+   item 1 is strong monoidal with identity structure maps over the forgetful functors, preserves
+   duals, and is symmetric: `Dist(G)` is cocommutative, the symmetric structure on
+   `Dist(G)`-`T`-modules is the flip, and it matches `TauCeti.FGComoduleCat.instSymmetricCategory`.
+3. **Semisimple simply connected groups.** If `G` is semisimple and simply connected (`X` is the
+   weight lattice, `Y = Q^∨`), every locally finite `Dist(G)`-module carries a unique compatible
+   `X`-grading, so rational `G`-modules are equivalent, monoidally and symmetrically, to locally
+   finite `Dist(G)`-modules (Jantzen 2003, Part II, 1.20). Route: on a finite-dimensional
+   `Dist(G)`-module each `Dist(SL₂)` attached to a simple root (§9B) acts locally finitely, and its
+   `binom(H_i, n)` act semisimply with integral eigenvalue sequences (rank one, from the
+   `E^(n)`/`F^(n)` relations of 9A); as the `H_i` are a basis of `Y`, the joint eigenspaces give the
+   grading by `X = Hom(Y, ℤ)`. For `G` not simply connected the grading is extra data (Checks).
+
+The equivalences hold over every field and in every characteristic; in characteristic `0`,
+`Dist(G) = U(Lie G)` and item 3 is the classical integration of finite-dimensional modules of a
+semisimple Lie algebra.
+
+*Needs:* Layer 1's comodules; §9A's Kostant form and basis; §9B's root subgroups and §9B.1's big
+cell with the group law in chart coordinates; §9C's distributions and the
+identification `k ⊗ U_ℤ ≅ Dist(G)`; §10A's weight decomposition, differentiation and integration
+interface; Tau Ceti `TauCeti.FGComoduleCat` with its monoidal, rigid and symmetric structure.
+
+**Checks.**
+- The `T`-structure is needed for `G = 𝔾_m`: §10A's Check gives a one-dimensional locally finite
+  `Dist(𝔾_m)`-module over a field of characteristic `2` that is the differential of no rational
+  character.
+- It is needed for semisimple groups that are not simply connected: in characteristic `0`,
+  `Dist(SL₂) → Dist(PGL₂)` is an isomorphism (§9C: the kernel `μ₂` has invertible order), so the
+  standard module of `SL₂` is a locally finite `Dist(PGL₂)`-module; its `H`-eigenvalues are the
+  weights `±α/2 ∉ X(PGL₂) = ℤα`, so it admits no compatible `X`-grading and is not a
+  `PGL₂`-module.
+- `SL₂`, standard module `k²` in every characteristic: `E = E^(1)` acts by `E₁₂`, `E^(n)` by `0`
+  for `n ≥ 2`, `binom(H, n)` by `binom(±1, n)` on the weight vectors `e₀`, `e₁`; on `k² ⊗ k²` the
+  action of `E^(2)` through the coproduct is `E ⊗ E`, which sends `e₁ ⊗ e₁` to `e₀ ⊗ e₀`, matching
+  the coefficient of `t²` in `x_α(t)^(⊗2)`.
+
 #### 10B. Induction, Weyl modules and simple heads
 
 For a split connected reductive G over a field fix B⁺ and its opposite B⁻,
@@ -6866,6 +6955,12 @@ identification.
 The rational-cohomology and cotensor-induction interfaces of Layer 1.1 are outputs
 for IntegralHeckeAndGaloisDeterminants §0.7.
 
+The integration equivalence of §10A.2 (items 1 and 2) is consumed by QuantumGroupsAtRootsOfUnity
+Layer 1, which combines it with QuantumEnvelopingAlgebras 3.3 and 4.2 to identify, for every root
+datum, the finite-dimensional type-1 modules at `q = 1` (and, by the sign comparison of
+QuantumEnvelopingAlgebras 5.3, at `q = −1`) with rational modules of the split reductive group of
+the same root datum, and the specialized Weyl lattices with the Weyl modules of §10B.
+
 The classical group schemes of §§9B.5–9B.8 are consumed by the automorphic roadmaps that need
 split `Sp`, `SO` and `GSpin` with explicit tori, Borels and root data:
 AutomorphicLFunctionsAndLocalFactorsPartII §0.0 (`GSpin_c` with its central cocharacter `ε₀∨`,
@@ -6953,7 +7048,10 @@ immersion into a projective space and the `GLₙ`-linearized ample `O(1)`.
 - S. Riche, [*Lectures on modular representation theory of reductive algebraic groups*](https://riche.perso.math.cnrs.fr/curso-riche-total.pdf),
   Chapter 1, §2.9.1, p. 50, and Remark 1.23, p. 27.
 - J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003),
-  Part II, §§3.18–3.19, for the algebraic Steinberg module.
+  Part II, §§3.18–3.19, for the algebraic Steinberg module; Part II, 1.12 (`Dist(G)` and its
+  triangular basis), 1.19 (the action of `Dist(T)` on weight spaces) and 1.20 (`G`-modules as
+  locally finite `Dist(G)`-`T`-modules, and as locally finite `Dist(G)`-modules for `G`
+  semisimple simply connected), for §10A.2.
   For Layer 1.1, *Representations of Algebraic Groups I*, SFB/MPI 85-9 (1985),
   §§3.3–3.9 and 4.2–4.16, pp. 52–60 and 69–79a,
   [institutional preprint](https://archive.mpim-bonn.mpg.de/id/eprint/607/1/preprint_1985_9.pdf);
