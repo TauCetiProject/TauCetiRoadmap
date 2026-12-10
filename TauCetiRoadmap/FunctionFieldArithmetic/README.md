@@ -216,7 +216,7 @@ Tau Ceti `Divisor.degreeClass`, `Divisor.finite_ker_degreeClass`, `Divisor.class
 
 ### 0.4 Rational theta characteristics
 
-Prove exists_thetaCharacteristic: let `p` be odd, `F = k(X)` with finite exact constants `k`, and
+Prove exists_thetaCharacteristic: let `F = k(X)` with finite exact constants `k`, and
 `K` the divisor of a nonzero Weil differential of `F`, so that `deg K = 2g − 2`
 (`TauCeti.degree_weilDifferentialDivisor`) and the class of `K` is the canonical class of
 AlgebraicCurves §4.3. Then there is `D : TauCeti.Divisor k F` with `2D − K` principal; necessarily
@@ -225,10 +225,15 @@ AlgebraicCurves §4.3. Then there is `D : TauCeti.Divisor k F` with `2D − K` p
 form one coset of the `2`-torsion subgroup `Cl(F)[2]`, which equals `Cl⁰(F)[2] ≅ J(k)[2]` (§0.3).
 No rational point of `X` is assumed, and `D` need not be effective.
 
-*Source and proof sketch.* The existence of `D` is taken from Arm67, pp. 238–246, as cited by
-Dor23, Remark A.2, p. 50, for a rational theta characteristic on a curve over a finite field of
-odd characteristic; it is not derived in this section. The other assertions follow from the cited
-sections. Principal divisors have degree zero (`TauCeti.Divisor.degree_principal`), so
+*Source and proof sketch.* For odd `p` the existence of `D` is taken from Arm67, pp. 238–246, as
+cited by Dor23, Remark A.2, p. 50, for a rational theta characteristic on a curve over a finite
+field of odd characteristic; it is not derived in this section. For `p = 2` it is derived here. As
+`k` is perfect, `F` has a separating element `f`, and at a place `P` every uniformizer `t` is
+separating with `dt` of order zero at `P`; so the order of `df` at `P` is that of `df/dt`, whose
+expansion in `κ(P)((t))` is the formal derivative of that of `f` and, in characteristic `2`, has
+only even powers of `t`. Hence `(df) = 2D` for a divisor `D`, and `2D − K = (df) − K` is principal
+(AlgebraicCurves §4.3). The other assertions follow from the cited sections. Principal divisors
+have degree zero (`TauCeti.Divisor.degree_principal`), so
 `2 deg D = 2g − 2`. Through §0.3, JacobianChallenge §A.2 identifies divisor classes with
 isomorphism classes of invertible sheaves, sums with tensor products, so
 `𝒪_X(D) ⊗ 𝒪_X(D) ≅ 𝒪_X(2D) ≅ 𝒪_X(K)`; JacobianChallenge §B.2 reads `Ω_{X/k}` as `𝒪_X(K′)` for
@@ -237,7 +242,12 @@ If `2D − K` and `2D′ − K` are both principal, the class of `D − D′` is
 degree zero; conversely, adding such a class to `D` preserves the condition.
 
 *Needs:* Layer 0.3; AlgebraicCurves §4.3; JacobianChallenge §§A.2 and B.2; Tau Ceti
-`degree_weilDifferentialDivisor` and `Divisor.degree_principal`.
+`degree_weilDifferentialDivisor` and `Divisor.degree_principal`; for `p = 2`, Tau Ceti
+`IsFunctionField.exists_transcendental_and_isSeparable_adjoin_of_perfectField`,
+`Place.transcendental_and_isSeparable_adjoin_of_ord_eq_one`,
+`weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero`,
+`Place.ord_derivativeOfSeparating_eq_sub` and
+`Place.laurentSeriesExpansionResidueField_derivativeOfSeparating`.
 
 **Checks.**
 
