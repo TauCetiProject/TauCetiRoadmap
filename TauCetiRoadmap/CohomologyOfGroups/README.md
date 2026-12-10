@@ -2313,7 +2313,9 @@ to every coefficient representation, to cohomology and to the universe `u`.
   resolution of the generalised quaternion groups with its period class in `Ĥ⁴`, the invertibility
   of cup product with that class in Tate cohomology (which, with the associativity and unit of the
   Tate cup product, is the four-periodicity of `Ĥ*(Q_{2^s}, M)` for every `M`) and Swan's theorem
-  on `r`-periods. Here 7.2 is the stable-element theorem for arbitrary coefficient representations,
+  on `r`-periods; its §5.9 owns the statement that the period Swan's theorem computes is the least
+  `d ≥ 2` with `H_{d−1}(G, ℤ_(r))` cyclic of order `|G|_r`. Here 7.2 is the stable-element theorem
+  for arbitrary coefficient representations,
   in homology and in Tate cohomology; 8.1 is Tate duality for arbitrary coefficients, of which
   §5.2's duality is the integral instance; 8.4 defines the `p`-period, proves the all-degree cup
   periodicity of cyclic groups and compares the period with §5.2's, and the generalised quaternion
