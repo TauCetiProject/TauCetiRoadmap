@@ -2439,8 +2439,8 @@ approximation theorem enters: the factorization is chosen place by place.
 
 *Proof sketch.* Let `g_v = (a b; c d)` be the component of `g` at `v`. If `c` is a unit of `O_v`
 (when `g_v ∈ SL₂(O_v)`) or nonzero (otherwise), put `s_v = 0`. If not, `a` is a unit (resp.
-nonzero) because `ad − bc = 1`; put `s_v = 1`, so that the lower left entry `c + s_v a` of `u⁻(s_v)
-g_v` is a unit (resp. nonzero). A matrix `(a′ b′; c′ d′)` of determinant one with `c′` invertible
+nonzero) because `ad − bc = 1`; put `s_v = 1`, so that the lower left entry `c + s_v a` of `u⁻(s_v) g_v`
+is a unit (resp. nonzero). A matrix `(a′ b′; c′ d′)` of determinant one with `c′` invertible
 equals `u((a′ − 1)/c′) u⁻(c′) u((d′ − 1)/c′)`, by multiplying out and using `a′d′ − b′c′ = 1`. At
 almost all places `g_v ∈ SL₂(O_v)` (§6.1), and there the four parameters `s_v`, `(a′ − 1)/c′`, `c′`
 and `(d′ − 1)/c′` lie in `O_v`; so they are the components of adeles, the `s`, `x`, `c` and `y` of
@@ -2475,26 +2475,26 @@ compactly supported complex functions on `C_K`. Prove the following.
    fibre over `Kˣ det g` of the map `Γ∖G(𝔸) → C_K` induced by `det`, and that fibre is closed.
 2. **Measures.** `G(𝔸)` and `G¹(𝔸)` are unimodular, and conjugation by any element of `G(𝔸)`
    preserves Haar measure on `G¹(𝔸)`. For Haar measures `dg` on `G(𝔸)` and `dh` on `G¹(𝔸)` there is
-   a unique Haar measure `d^×a` on `𝔸ˣ` with `∫_{G(𝔸)} φ(g) dg = ∫_{𝔸ˣ} ∫_{G¹(𝔸)} φ(h·diag(a, 1))
-   dh d^×a` for every compactly supported continuous `φ`. Let `dġ`, `dḣ` and `d^×ȧ` be the quotient
-   measures on `Γ∖G(𝔸)`, `Γ¹∖G¹(𝔸)` and `C_K` obtained from `dg`, `dh`, `d^×a` and counting
-   measure.
+   a unique Haar measure `d^×a` on `𝔸ˣ` with
+   `∫_{G(𝔸)} φ(g) dg = ∫_{𝔸ˣ} ∫_{G¹(𝔸)} φ(h·diag(a, 1)) dh d^×a` for every compactly supported
+   continuous `φ`. Let `dġ`, `dḣ` and `d^×ȧ` be the quotient measures on `Γ∖G(𝔸)`, `Γ¹∖G¹(𝔸)` and `C_K`
+   obtained from `dg`, `dh`, `d^×a` and counting measure.
 3. **Pushforward.** For `f ∈ C_c^∞(Γ∖G(𝔸))` and `a ∈ 𝔸ˣ` put `p(f)(a) = ∫_{Γ¹∖G¹(𝔸)} f(hg) dḣ` for
    any `g ∈ G(𝔸)` with `det g ∈ Kˣa`. The integrand is continuous with compact support, the value
    does not depend on `g`, and `p(f) ∈ C_c^∞(C_K)`: it is invariant under the open subgroup
    `det(U)` when `f` is right `U`-invariant, and its support lies in the image under `det` of the
    support of `f`. For `x ∈ G(𝔸)`, `p(f(·x))(a) = p(f)(a·det x)`.
-4. **Disintegration.** For every locally constant function `φ` on `C_K`, `∫_{Γ∖G(𝔸)} f(g) φ(det g)
-   dġ = ∫_{C_K} p(f)(a) φ(a) d^×ȧ`. In particular `∫ f dġ = ∫ p(f) d^×ȧ`, so `p(f) ≠ 0` whenever `f
-   ≥ 0` and `f ≠ 0`.
+4. **Disintegration.** For every locally constant function `φ` on `C_K`,
+   `∫_{Γ∖G(𝔸)} f(g) φ(det g) dġ = ∫_{C_K} p(f)(a) φ(a) d^×ȧ`. In particular `∫ f dġ = ∫ p(f) d^×ȧ`, so
+   `p(f) ≠ 0` whenever `f ≥ 0` and `f ≠ 0`.
 
 *Proof sketch.* (1) The map `(h, a) ↦ h·diag(a, 1)` is a homeomorphism `G¹(𝔸) × 𝔸ˣ → G(𝔸)`, with
 inverse `g ↦ (g·diag(det g, 1)⁻¹, det g)`, continuous because the point topology of §6.1 is
 functorial for every map of coordinate algebras, and `det` corresponds to the second projection; so
 `det` is open. `Kˣ` is closed and discrete in `𝔸ˣ` (§6.1 for `𝔾_m`), so `det⁻¹(Kˣ)` is closed, and
 `G¹(𝔸) = det⁻¹(Kˣ) ∩ det⁻¹(V)` for an open `V ∋ 1` with `V ∩ Kˣ = {1}`. Thus every `γG¹(𝔸)` is open
-in `ΓG¹(𝔸)`, the bijection `Γ¹∖G¹(𝔸) → Γ∖ΓG¹(𝔸)` is continuous and open, and the fibre over `Kˣ det
-g` is the right translate by `g` of the closed `Γ`-saturated set `Γ∖ΓG¹(𝔸)`. (2) `G(𝔸)` is the
+in `ΓG¹(𝔸)`, the bijection `Γ¹∖G¹(𝔸) → Γ∖ΓG¹(𝔸)` is continuous and open, and the fibre over `Kˣ det g`
+is the right translate by `g` of the closed `Γ`-saturated set `Γ∖ΓG¹(𝔸)`. (2) `G(𝔸)` is the
 union of the open subgroups `G_S = ∏_{v∈S} G(K_v) × ∏_{v∉S} G(O_v)` over finite sets `S` of places
 (§6.1). The modular character of `G(𝔸)` restricts on `G_S` to that of `G_S`, the product of the
 trivial modular characters of the `G(K_v)` (ReductiveGroupsPartII §RG2.4.4) and of a compact group
@@ -2505,18 +2505,18 @@ the centre, so it factors through `G(𝔸)/(Z(𝔸)G¹(𝔸)) ≅ 𝔸ˣ/(𝔸ˣ
 trivial. AnalyticNumberTheoryPartII §5.3k applies to `G¹(𝔸) ≤ G(𝔸)` and to the countable discrete
 subgroups `Γ ≤ G(𝔸)`, `Γ¹ ≤ G¹(𝔸)` and `Kˣ ≤ 𝔸ˣ`. Its quotient measure on `G¹(𝔸)∖G(𝔸)`, carried to
 `𝔸ˣ` by `det` through (1), is `d^×a`, because `G¹(𝔸)g = G¹(𝔸)·diag(det g, 1)`. (3) The integrand is
-`f` composed with the embedding of (1). If `det g′ ∈ Kˣ det g`, then `g′ = h₁γg` with `γ = diag(c,
-1) ∈ Γ` and `h₁ ∈ G¹(𝔸)`, and left `Γ`-invariance gives `f(hg′) = f((γ⁻¹hγ)(γ⁻¹h₁γ)g)`; conjugation
-by `γ` preserves `Γ¹` and `dh`, hence `dḣ` by the uniqueness in §5.3k, and right translation by
-`γ⁻¹h₁γ ∈ G¹(𝔸)` preserves `dḣ`. Invariance under `det(U)` follows by taking `gu`, `u ∈ U`, as the
+`f` composed with the embedding of (1). If `det g′ ∈ Kˣ det g`, then `g′ = h₁γg` with
+`γ = diag(c, 1) ∈ Γ` and `h₁ ∈ G¹(𝔸)`, and left `Γ`-invariance gives `f(hg′) = f((γ⁻¹hγ)(γ⁻¹h₁γ)g)`;
+conjugation by `γ` preserves `Γ¹` and `dh`, hence `dḣ` by the uniqueness in §5.3k, and right translation
+by `γ⁻¹h₁γ ∈ G¹(𝔸)` preserves `dḣ`. Invariance under `det(U)` follows by taking `gu`, `u ∈ U`, as the
 representative over `a·det u`, and `det(U)` is open by (1). The support statement and the
 equivariance are immediate. (4) By §5.3k, `f(g) = Σ_{γ∈Γ} F(γg)` for a compactly supported
-continuous `F` on `G(𝔸)`, and by (2) the left side equals `∫_{G(𝔸)} F(g) φ(det g) dg = ∫_{𝔸ˣ} φ(a)
-∫_{G¹(𝔸)} F(h·diag(a, 1)) dh d^×a`. Fold the outer integral over `Kˣ` and the inner one over `Γ¹`
-(§5.3k). Conjugation invariance of `dh` moves `diag(c, 1)`, `c ∈ Kˣ`, to the left of `h`, and `Γ =
-⊔_{c∈Kˣ} diag(c, 1)Γ¹` turns the double sum into `Σ_{γ∈Γ} F(γh·diag(a, 1)) = f(h·diag(a, 1))`, so
-the result is `∫_{C_K} φ(a) p(f)(a) d^×ȧ`. Sums and integrals are interchanged for `F ≥ 0` by
-Tonelli and in general by linearity.
+continuous `F` on `G(𝔸)`, and by (2) the left side equals
+`∫_{G(𝔸)} F(g) φ(det g) dg = ∫_{𝔸ˣ} φ(a) ∫_{G¹(𝔸)} F(h·diag(a, 1)) dh d^×a`. Fold the outer integral
+over `Kˣ` and the inner one over `Γ¹` (§5.3k). Conjugation invariance of `dh` moves `diag(c, 1)`,
+`c ∈ Kˣ`, to the left of `h`, and `Γ = ⊔_{c∈Kˣ} diag(c, 1)Γ¹` turns the double sum into
+`Σ_{γ∈Γ} F(γh·diag(a, 1)) = f(h·diag(a, 1))`, so the result is `∫_{C_K} φ(a) p(f)(a) d^×ȧ`. Sums and
+integrals are interchanged for `F ≥ 0` by Tonelli and in general by linearity.
 
 *Needs:* Layer 6.1; AnalyticNumberTheoryPartII §5.3k; AdelicAlgebraicGroups §1.5;
 ReductiveGroupsPartII §RG2.4.4.
