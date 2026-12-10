@@ -321,6 +321,127 @@ Sources: v2 abstract and §I.C; §§III,VI.A–VI.C, equations (152)–(153),
 Lemmas VI.1, VI.3–VI.4, Proposition VI.2, §VI.B/Table VII;
 Appendix G §§2–11 (Rank 3–Rank 12).
 
+### 3.3 Unrestricted numerical coverage for 1 ≤ r ≤ 12 — stronger target, unproved
+
+Fix r:ℕ with 1≤r≤12, use labels Fin r, and specify a finite family L_r of
+exact raw rank-r inputs. The parameterized target is
+
+`∀r, 1≤r → r≤12 → ∀a:NumericalInput r,
+ FullAdmissible a ↔ ∃b∈L_r, RawEquivalent a b`.
+
+Verify membership and pairwise raw inequivalence separately for each L_r.
+The notation uses the **same complete numerical FullAdmissible contract**;
+it does not define a replacement predicate. Preserve the original r1/r2
+numerical statements of §3.1, r3–11's categorical exhaustive direction of
+§3.2, and rank12's additional ExceptionalFree restriction. This stronger
+unrestricted numerical family is **a target to prove**, not a consequence of
+those restricted results, Appendix G membership, or a bounded search.
+
+Retain real nonzero dimensions, including negative dimensions, a fixed complex
+embedding, the distinguished unit, inverse-twist balancing, and simultaneous
+raw relabeling. Do not impose MTC realization, positivity of the unit row,
+exclusion of lifted levels 5, 7 or 14, or equivalence by Galois conjugation or
+change of linear lift. Numerical unitarity already required by the source
+matrix conditions is different from categorical realization.
+
+The proof requires complete admissibility carriers; exact conductor and
+all-twelve-lift coverage; complete congruence-model coverage; treatment of the
+continuous basis parameters; independently proved finite integer fusion
+bounds; exact solution and exclusion certificates for every branch; and raw
+orbit coverage. Each is an independent **OPEN provider**, as specified below.
+A candidate list may be delivered and checked before completeness is proved.
+Neither that check nor a generic finite-list composition proves the missing
+bounds, model completeness, continuous-parameter reduction or exclusions.
+
+*Needs:* §§1.1–1.2 and 2.1 under their numerical contracts, together with the
+new providers below. Section 2.2 applies only in its positive integral branch;
+its categorical exclusions are not numerical providers for this target.
+*Sources:* Ng–Rowell–Wen v2, Proposition II.1 (all items 1–10), Proposition
+II.4 (all items 1–13), Definition II.5/(41), §III, §VI and Appendix G; the
+restrictions of the public theorem and §3.2 remain explicit.
+
+The rank-specific boundaries are:
+
+| Rank | Original public-roadmap scope retained | New numerical completeness obligation |
+| --- | --- | --- |
+| r=1 | §3.1's normalized raw core statement is the single rank-one datum; the core exponent parameter need not be its exact order. | Full admissibility membership still requires every II.1/II.4 clause. The stronger FullAdmissible iff is obtained only after that verification and the exact-order adapter. |
+| r=2 | §3.1's eight raw members retain dimension signs/spin embeddings; its numerical core-plus-integer-fusion-plus-balancing statement is independent of categorical realization. | Full membership of every retained member and Full→core/fusion/balancing must be proved. No `sorry` headline is treated as a proof receipt. |
+| 3≤r≤11 | §3.2 gives numerical membership/inequivalence targets and a separate exhaustive direction with MTC realization and its listed categorical inputs. | For every such r, independently supply K_r, all twelve levels, complete rank-r model tuples, continuous gauge coverage, B_(r,branch), exact exclusions and L_r raw orbit coverage. T0–T7 remain OPEN at each rank; no categorical case exclusion is imported. |
+| r=12 | §3.2 additionally assumes ExceptionalFree on all twelve lifts, besides the same realized/categorical restrictions. | T0–T7 cover every numerical branch, including n_α=5,7,14; neither MTC realization nor ExceptionalFree is added to the stronger target. |
+
+A uniform theorem may discharge several ranks only if its quantified coverage
+is proved. A completed r12 candidate check or a small-rank boundary does not
+discharge any r3–11 provider. Conversely this extension does not weaken or
+replace the existing r1/r2 numerical source statements. All implementation
+claims remain source-only/UNRUN unless their own kernel receipts are supplied.
+
+#### Complete carriers, branches and raw equivalence
+
+FullAdmissible is the existing proposed NRWAdmissible ∧ LiftConditions contract of §1.2. Its implementation must retain every literal Proposition II.1(1–10) and II.4(1–13) clause and original quantifier, rather than substituting CoreConditions or a tested prefix. Exact embedding, twist order, nonzero dimensions, all-twelve lifted levels, indicator/Galois quantifiers and raw-relabel invariance remain explicit implementation and source-qualification gates. The raw equivalence remains simultaneous permutation fixing the distinguished unit; Galois conjugation, a new lift, arbitrary unitary basis changes and tensor decomposition do not enlarge that equivalence without a separate stated theorem. Reducible representations and repeated translation eigenvalues must be included in model/gauge coverage, and any tensor/direct-sum reduction must preserve the original admissibility and reconstruct every raw member.
+
+#### Independent numerical providers and dependency order
+
+All interfaces in this table are proposed and **OPEN**. The supplier column gives mathematical ownership; the existing roadmap retains its canonical scope.
+
+| Target | Required provider and quantified conclusion | Direct supplier scope |
+| --- | --- | --- |
+| T0 — full source contract | Implement the original numerical carrier with literal II.1(1–10) and II.4(1–13) fields; prove the exact embedding/order/norm/indicator adapters and raw-relabel invariance. Record unresolved source quantifiers rather than defining a substitute. | §§1.1–1.2: literal numerical admissibility and raw relabeling. |
+| T1 — finite conductor and twelve-level coverage | For every 1≤r≤12, supply finite K_r of exact raw conductors and finite twelve-level tuple set Levels_r, with a theorem that every rank-r FullAdmissible input has its actual N and entire `(n_α)_α` in those sets. A proved bound on N for each r (or a proved uniform bound over this rank range) is one sufficient route. Include every admissible branch with any n_α=5,7,14. | §2.1: conductor and the entire twelve-level family. |
+| T2 — complete congruence models | For every r and covered n, supply finite exact irreducible models needed in dimensions ≤r; prove every constituent of every covered rank-r ρ_α is represented, with dimension-weighted multiplicities summing to r. Prove the applicable prime-power, CRT, tensor-product and symmetric-basis identifications. | §2.1: complete prime-power/CRT and congruence models. |
+| T3 — continuous gauge coverage | For each r, every covered model tuple, every α:Fin12 and every possible distinguished unit-row choice u:Fin r in model coordinates, supply exact parameter spaces and maps to rank-r raw inputs covering every compatible unitary intertwiner/basis U. Keep all repeated t-eigenspace rotations, unit choices and normalization constraints; none is replaced by one chosen model unit. Establish any finite reduction of these parameters by an exact theorem, after the required independent bounds; a grid is not coverage. | §2.1 and exact raw-data reconstruction: compatible bases and unit choices. |
+| T4 — finite integer fusion bounds | For each rank-r covered branch give explicit finite B_(r,branch) and prove `0≤N_ij^k≤B_(r,branch)` for every FullAdmissible raw input in that branch, for all i,j,k. Prove any needed D/height/separation bound independently. No positivity of the raw d_i is added. | §2.2 only where its hypotheses hold; independent numerical bounds otherwise. |
+| T5 — exact branch solutions and exclusions | For every r, give complete bounded integer enumeration, exact reconstruction/solution coverage for S/θ/dual, and a contradiction certificate for every excluded rank-r branch. Certify all admissibility items, with a proved finite reduction of any universal source clauses. Every unresolved or unsearched branch remains OPEN. | Exact bounded enumeration and kernel-checkable branch certificates. |
+| T6 — raw orbit coverage and inequivalence | For every r, supply entrywise exact Fin r permutation witnesses fixing 0; prove every accepted rank-r raw solution is covered by L_r and selected representatives are pairwise raw-inequivalent. Keep Galois/sign members separately unless a literal raw relabel witness exists. | Exact raw permutation action and independent orbit certificates. |
+| T7 — finite-list iff | For every 1≤r≤12, combine the rank-r coverage proofs and member certificates into `FullAdmissible a ↔ ∃ b∈L_r, RawEquivalent a b`. Reverse direction uses certified membership and raw-relabel invariance; forward direction requires every earlier coverage/exclusion provider. | This section: assembly from all earlier numerical coverage providers. |
+
+T1 is a genuinely stronger completeness obligation, not a declared consequence
+of `N|n|12N`. A fixed cyclotomic field is infinite and does not itself bound
+coefficient height. A normalized unitary matrix does not by itself bound the
+raw scale D or ratios with a nonzero denominator approaching zero. T2 does
+not dispose of T3; repeated eigenspaces have continuous basis parameters.
+T4 cannot use an assumed finished L_r as its own bound proof.
+
+The exact raw reconstruction in T5 must recover S, twists and dual. Fusion
+coefficients, dimension types or a shorter key alone need a proved reconstruction
+and coverage theorem; a bounded fusion-key list is not a raw-data list.
+A continuous parameter component obstructs a finite raw list only if its
+raw image contains infinitely many distinct RawEquivalent classes. Prove that
+property before reporting such an obstruction. A central phase on U can leave
+both conjugated generator matrices unchanged, and different U may give the
+same raw datum or a single raw orbit. Parameter redundancy is not an infinite
+numerical family. Retain every compatible parameter component until exact
+image/orbit coverage is proved; do not discard it merely because it is continuous.
+
+Proposed proof order: T0 → T1 → T2 → structural T3 parameterization;
+that parameterization with independently proved dimension/height bounds → T4;
+T3's parameter space and T4's fusion bounds → exact T5 solution/exclusion;
+T5 → T6 → T7. The finite gauge reduction belongs to the exact solution stage;
+the initial structural parameterization does not assume a finished finite list.
+No unrestricted completeness or categorical case exclusion is an input to its
+own proof. Appendix G is a source of exact candidate data for r≥3; T7 may require
+additional rank-r numerical members if they survive the complete checks.
+No assertion that Appendix G already supplies the unrestricted L_r is made.
+
+
+#### Exact certificates and verification boundary
+
+An exact candidate certificate must identify its raw input and complex
+embedding, cyclotomic/algebraic coordinates, denominator nonzero witnesses,
+exact N, D and phase, integer Verlinde witnesses, the complete twelve-lift
+packet, and witnesses for every literal admissibility clause. A finite
+indicator/Galois test requires its own theorem reducing the source universal
+quantifiers; testing a prefix is insufficient.
+
+Separate global certificates must identify the covered conductor/model/gauge
+branches, bounds, enumeration coverage, exact exclusions and raw orbit cover.
+An independent checker should have a kernel-proved contract of the form
+`checkCandidate(cert)=true → FullAdmissible(cert.input)`; complete-list soundness
+additionally consumes the global coverage certificates. Candidate checker
+soundness alone does not prove global completeness. These are proposed
+`checker_sound` interfaces, not existing declarations.
+
+External computation may produce exact candidate, bound, exclusion and orbit certificates. Their consequences require kernel-proved checker_sound and kernel-checkable acceptance terms; native_decide is prohibited by TauCeti policy. A candidate check, a conditional composition theorem or a hosted build does not discharge numerical completeness. Before asserting finite raw-list feasibility, prove the finite reduction of raw equivalence classes: a continuous parameter space alone is not an obstruction, but infinitely many pairwise raw-inequivalent admissible images would be. Any such obstruction must be stated explicitly, without dropping branches or strengthening FullAdmissible.
+
 ## Ownership, references and credits
 
 Mathlib supplies cyclotomic fields and finite matrices. This roadmap owns
