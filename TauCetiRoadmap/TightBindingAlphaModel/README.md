@@ -9,7 +9,7 @@
 - **Dimensional bit-gate.** `Nreal d = (d : ℝ) + 1` is a local abbreviation; with it, `theta d = Real.pi / Nreal d` and `coherenceConstantSq d = 2 * (d - 1) / (Nreal d * Real.cos (theta d) ^ 2) * (((Nreal d ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)` are the supplier's definitions (`TightBindingDiscreteLatticeAlphaModelDimensionlessGap`, Conventions, where `(d : ℝ) + 1` is written in full), and `CM d = coherenceConstantSq d - 1` is the supplier's `massConstantSq d` (same roadmap, Conventions and §5.2).
 - **Planck bit area and boundary bits.** `planckLengthSq G hbar c = G * hbar / c ^ 3` and `bitArea G hbar c = 4 * planckLengthSq G hbar c * Real.log 2` (from `HorizonThermodynamicsAndUnruh`, Conventions and Layer 3), and `bitsAvailable G hbar c d A = if 2 ≤ d ∧ 0 < CM d then ⌊A / bitArea G hbar c⌋₊ else 0`.
 - **Curvature and cosmological constant.** `sphereNormalCurvature n = 2 / n` (principal / normal curvature of a 2-sphere of diameter `n`), `sphereGaussianCurvature n = 4 / n²`, `sphereChordStep n a = n * Real.sin (a / n)`, and `cosmologicalConstantBits N ℓ = 3 * Real.pi / (ℓ ^ 2 * (N * Real.log 2))`.
-- **Soft-coupling and dark-ring transfer.** `softCoupling κ = 1 / (1 + κ)` and, on an index type `ι` and for `v : ι → ℝ`, `darkRingTransfer κ v = softCoupling κ • Matrix.vecMulVec v v`: the attenuated rank-one coupling through the single mode `v` (rank at most one, exactly one when `v ≠ 0`). It is not the transfer matrix `(ψ (n + 1), ψ n) ↦ (ψ (n + 2), ψ (n + 1))` of a one-dimensional recursion, which is invertible; for `v ≠ 0` and at least two indices it is singular.
+- **Soft-coupling and dark-ring transfer.** `softCoupling κ = 1 / (1 + κ)` and, on an index type `ι` and for `v : ι → ℝ`, `darkRingTransfer κ v = softCoupling κ • Matrix.vecMulVec v v`: the attenuated rank-one coupling through the single mode `v` (rank at most one; for `0 ≤ κ`, exactly one when `v ≠ 0`, while at `κ = -1` the junk value `softCoupling (-1) = 0` makes it the zero matrix). It is not the transfer matrix `(ψ (n + 1), ψ n) ↦ (ψ (n + 2), ψ (n + 1))` of a one-dimensional recursion, which is invertible; for `v ≠ 0` and at least two indices it is singular.
 
 ## Layer 1: Elemental dimensional uncertainty bit threshold (`BitThreshold`)
 
@@ -46,7 +46,7 @@ Sanity check: for `0 ≤ κ`, prove `0 < softCoupling κ ∧ softCoupling κ ≤
 
 ### 3.2 Positive semidefiniteness of the dark-ring transfer matrix (`posSemidef_darkRingTransfer`)
 
-For `0 ≤ κ`, an index type `ι` and `v : ι → ℝ`, prove `(darkRingTransfer κ v).PosSemidef` (sanity check using `Matrix.posSemidef_vecMulVec_self_star` and `Matrix.PosSemidef.smul`).
+For `0 ≤ κ`, an index type `ι` and `v : ι → ℝ`, prove `(darkRingTransfer κ v).PosSemidef` (sanity check). For finite `ι` this is `Matrix.posSemidef_vecMulVec_self_star` (stated under `[Finite n]` at the pin) and `Matrix.PosSemidef.smul`; for a general `ι`, `Matrix.PosSemidef` quantifies over finitely supported `x`, and the quadratic form is `softCoupling κ * (∑ i, x i * v i) ^ 2 ≥ 0`.
 *Needs:* Layer 3.1 (`0 < softCoupling κ` for `0 ≤ κ`).
 *Source:* New framework definition (`Tight-Binding Alpha Model`), proved directly over `Mathlib` (`Mathlib/LinearAlgebra/Matrix/PosDef.lean`).
 
