@@ -9499,8 +9499,7 @@ Spaces, Definition 6.1 (03I8), p. 12). Prove that a quasi-separated algebraic sp
 (03K4) and Definition 11.2 (0EMW), p. 26); and that every such `x` has an étale morphism
 `(U,u)→(X,x)` with `U` an affine scheme, `u` the only point of `U` over `x` and `κ(x)→κ(u)` an
 isomorphism (Lemma 11.4 (0BBP), p. 27). For a decent `X` over a field `k` and `w∈X(k)`, the residue
-field of the point of `w` is `k`, so `u` is a `k`-point of `U` lying over `w`. This belongs with the points of
-algebraic spaces of SchemeAndStackFoundations §1.7 (Layer 1), which does not state it.
+field of the point of `w` is `k`, so `u` is a `k`-point of `U` lying over `w`.
 
 *Needs:* SchemeAndStackFoundations §1.3 (étale atlases), §1.6 (presentations), §1.7 (points of an
 algebraic space), §1.8 (fibre products) and §1.9 (`QuasiSeparatedSpace`); Mathlib
