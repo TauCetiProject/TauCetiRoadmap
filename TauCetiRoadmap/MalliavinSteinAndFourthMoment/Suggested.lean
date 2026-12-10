@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
-public import TauCeti.MeasureTheory.Measure.TotalVariation
+public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Multivariate
 public import TauCeti.Probability.Distributions.Gaussian.Hermite.Parseval
 

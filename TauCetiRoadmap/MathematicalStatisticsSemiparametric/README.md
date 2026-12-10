@@ -1655,7 +1655,7 @@ Every result that is not listed in a layer belongs to the
   `ProbabilityTheory.Kernel.covariance_comp` (`TauCeti/Probability/Moments/Mixture.lean`), for 8.1
   and 8.3.
 - **Sample means:** `TauCeti.integral_norm_finiteMean_sub_sq` and `integral_finiteMean_sub_sq`
-  (`TauCeti/Probability/Moments/SampleMean.lean`), the mean-square error of an average of
+  (`TauCeti/Probability/Moments/Sample/Mean.lean`), the mean-square error of an average of
   pairwise independent variables, for 8.3.
 
 ### From MathematicalStatisticsFoundations

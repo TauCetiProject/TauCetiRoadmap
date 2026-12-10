@@ -1129,7 +1129,7 @@ the image of the inclusion being the kernel of the projection, and the kernel is
 extensions of `G` by an abelian group inducing the same action are equivalent exactly when the
 factor sets of normalized sections have the same class, so `H²(G, kˣ)` classifies the central
 extensions of `G` by `kˣ` up to equivalence.
-*In Tau Ceti:* `TauCeti.FactorSet.Extension`, `TauCeti.FactorSet.Extension.equivProd`, `TauCeti.FactorSet.groupExtension`, `TauCeti.FactorSet.range_inl_eq_ker_rightHom`, `TauCeti.FactorSet.inl_range_le_center`, `TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`.
+*In Tau Ceti:* `TauCeti.FactorSet.Extension`, `TauCeti.FactorSet.Extension.equivProd`, `TauCeti.FactorSet.groupExtension`, `TauCeti.FactorSet.range_inl_eq_ker_rightHom`, `TauCeti.FactorSet.range_inl_le_center_iff`, `TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`.
 
 **Representation groups.** A representation group (Schur cover) of a finite group `G` is a central
 extension `Ĝ → G` with kernel inside `[Ĝ, Ĝ]` through which every projective representation of `G`

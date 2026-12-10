@@ -824,7 +824,7 @@ A proof route uses the following steps. Reduce smooth B_st maps to B_dR maps equ
 
 - i=0: Ω⁻¹=0 and both Hom groups vanish trivially. Dagger disc over K, i=1: the class of T in O(X)/K is nonzero, but for a continuous G_K-equivariant map ψ the map c↦ψ(T⊗c) is a continuous G_K-map C→B_dR, hence zero; density of algebraic tensors then gives ψ=0.
 
-*Needs:* AdicSpacesPartIV F1.9, strict differential quotients; LocallyAnalyticDistributions §0.0, completed tensors and density; VectorBundlesAndIsocrystalsPartII §§0.8–0.9, density and continuous equivariant period-Hom vanishing over every finite L/K; the smooth Galois Hom interface of acyclic-arithmetic-period-hom.
+*Needs:* AdicSpacesPartIV F1.9, strict differential quotients; LocallyAnalyticDistributions §0.0, completed tensors and density; VectorBundlesAndIsocrystalsPartII §0.9, continuous equivariant period-Hom vanishing over every finite L/K; the smooth Galois Hom interface of acyclic-arithmetic-period-hom.
 
 **5.2 Vanishing on the arithmetic torsion kernel.** For a small smooth dagger X/K whose base change to C has nonnegative de Rham slopes, set `A^(r,i)`=ker(Hⁱ(FʳRΓ_dR(X_C/B_dR⁺))→Hⁱ_dR(X_C/B_dR⁺)), i≤r. Then `Hom^sm_(G_K)`(`A^(r,i)`,B_st)=`Hom_(G_K)`(`A^(r,i)`,B_dR)=0. The topology and G_K action are the natural ones. The quasi-compact proof extends to the other small cases through the finite-free cohomology and strict Čech presentations used in §9.1.3.
 
@@ -907,7 +907,7 @@ For X a point over K the arithmetic Hom values are Fⁿʳ and K; over C the geom
 
 ### Dependencies
 
-Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; VectorBundlesAndIsocrystalsPartII §§0.8–0.9, 2.3, 2.7–2.8, 5.1 and 6.6–6.7; its natural-period-hom and qbc-pairs presentation contracts; the acyclic-arithmetic-period-hom contract. Only the positive crystalline refinement uses positive-crystalline-hom.
+Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; VectorBundlesAndIsocrystalsPartII §§0.9, 2.3, 2.7–2.8, 5.1 and 6.6–6.7; its natural-period-hom and qbc-pairs presentation contracts; the acyclic-arithmetic-period-hom contract. Only the positive crystalline refinement uses positive-crystalline-hom.
 
 ## Downstream consumers
 
@@ -997,9 +997,13 @@ VB3, Curvature, the tilted coherent heart and HN invariants, target Artinian pro
 
 What VectorBundlesAndIsocrystals must provide (gap:bc-countable-inverse-limits): Provide, from the Artinian property of BC (VB3, Curvature, the tilted coherent heart and HN invariants), that R¹lim vanishes for every countable inverse system of finite BC objects with BC transition maps, in the natural VS realization and in the left heart, compatibly with the realization functors (CN25 Remark 3.15, line 764).
 
+### From TauCetiRoadmap.PadicPeriodRings
+
+Section 3.1 gives the density of the image of the canonical `G_K`-equivariant lift `K̄→B_dR⁺` for the inverse limit of the Banach quotient topologies, for every complete discretely valued `K` of characteristic zero with perfect residue field. This roadmap’s §5.1 uses this through VectorBundlesAndIsocrystalsPartII §0.9 (CN25, Proposition 2.13(ii), p. 11).
+
 ### From TauCetiRoadmap.VectorBundlesAndIsocrystalsPartII
 
-§0.9, Continuous equivariant Hom in de Rham periods, gives Hom_G_L(C,B_dR)=0 and Hom_G_L(tʲB_dR⁺/tᵏB_dR⁺,B_dR)=0 for integers j<k and every finite extension L/K, by applying its general-base statement to L. Maps are continuous Q_p-linear and G_L-equivariant, with the natural topologies and actions, and are not assumed period-linear; its density input is §0.8 (CN25 Proposition 2.14(iv), p.11, CN25 line 500).
+§0.9, Continuous equivariant Hom in de Rham periods, gives Hom_G_L(C,B_dR)=0 and Hom_G_L(tʲB_dR⁺/tᵏB_dR⁺,B_dR)=0 for integers j<k and every finite extension L/K, by applying its general-base statement to L. Maps are continuous Q_p-linear and G_L-equivariant, with the natural topologies and actions, and are not assumed period-linear; its density input is PadicPeriodRings §3.1 (CN25 Proposition 2.14(iv), p.11, CN25 line 500).
 
 §2.3, Topological Vector Spaces, and §§2.7–2.8, Completed balanced period Modules and Period Pairs in the left heart, supply the sympathetic functors, their pointwise exact structure, and torsion period Pairs. §§4.2–4.3 supply reasonable models and same-type presentations. §5.1, Filtered quasi–Banach–Colmez spaces, supplies qBC with its specified three-piece filtration, signed height and compatibility with finite BC; §§5.2–5.3 supply positive-BC orthogonality and intrinsic uniqueness when the middle Pair is reasonable. Height is the sum of the two finite-BC heights; no finite dimension is assigned to the middle Pair (CN25 Definitions 4.4–4.5, pp.21–22, CN25 lines 992–1025; Proposition 4.26, p.28, CN25 line 1432).
 

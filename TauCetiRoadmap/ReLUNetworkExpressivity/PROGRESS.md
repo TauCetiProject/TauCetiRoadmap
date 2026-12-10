@@ -1,0 +1,14 @@
+# Progress log: ReLUNetworkExpressivity
+
+An append-only record of what landed on the ReLUNetworkExpressivity roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ecfdf4e9111865aa921af4deeeeb59963669efb0","prs":[46716,52608,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#10890","forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#11755"],"roadmap":"ReLUNetworkExpressivity","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+## ReLUNetworkExpressivity: 2026-11-30 to 2026-12-04 (`ecfdf4e` to `cf3aa02`)
+
+The roadmap's first two theorems about networks have landed. The first is the easy half of Arora, Basu, Mianjy and Mukherjee's exact representation theorem: [every function computed by a ReLU network is continuous piecewise linear](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/ReLU/PiecewiseAffine.html#TauCeti.isPiecewiseAffineOn_of_reluNetComputes), meaning it agrees with an affine map on each cell of a finite cover of the input space by convex polyhedra (TauCeti#46716). It rests on new definitions of [ReLU networks](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/ReLU/Basic.html#TauCeti.reluSpec) and of [what it means for one to compute a function](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/ReLU/Basic.html#TauCeti.ReLUNetComputes), and on a more general fact: [any multilayer perceptron with piecewise-affine activations has a piecewise-affine realization](https://taucetiproject.org/docs/TauCeti/Geometry/Neuromanifold/MLP/PiecewiseAffine.html#TauCeti.Neuromanifold.MLPSpec.isPiecewiseAffineOn_realize).
+
+The second is the piece-counting bound in one variable. A network on ℝ with hidden widths d₁, …, d_(L−1) [is affine off fewer than (d₁ + 1)⋯(d_(L−1) + 1) points](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/ReLU/AffinePieces.html#TauCeti.exists_affineOffFinset_card_lt_prod), so it has at most that many affine pieces (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/11755). The proof goes by induction through the hidden layers, using the calculus of breakpoint sets that also landed in this window. That calculus covers sums, scalar multiples and finite sums of functions that are affine off a finite set, and it shows that applying the rectifier adds at most one breakpoint on each interval where the function is not constant. It also adds a few order-theoretic counting lemmas for finite sets.
+
+None of the converse directions has been proved yet. That includes the networks for composition and parallel sums, and the one-hidden-layer representation of univariate piecewise linear functions. Neither has any of the later material: the Wang–Sun representation, logarithmic depth, the tent map, Telgarsky's separation or Yarotsky's approximation.
