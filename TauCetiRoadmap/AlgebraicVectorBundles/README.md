@@ -242,6 +242,12 @@ For a ringed space `X` (Conventions), `𝒪_X`-modules `E` and `F`, an open `U` 
 the sheafification unit `Γ(U, E) ⊗_{Γ(U, 𝒪_X)} Γ(U, F) → Γ(U, E ⊗ F)`; on schemes this is Tau
 Ceti's `Scheme.Modules.tmulRight`, with its bilinearity, restriction and unitor laws
 (`Scheme.Modules.rightUnitor_hom_app_tmulRight`, `Scheme.Modules.leftUnitor_hom_app_tmulRight`).
+The isomorphisms of the second bullet below are stated on Tau Ceti's sheafified tensor product
+`TauCeti.SheafOfModules.tensorProduct`, while the comparison `δ` of §1.2,
+`Scheme.Modules.tmulRight` and its unitor laws are stated on the monoidal product;
+`SheafOfModules.tensorUnderlyingIso` identifies the two, and matches their `s ⊗ t`
+(`TauCeti.SheafOfModules.forget_μ_comp_tensorUnderlyingIso_hom`; on schemes
+`Scheme.Modules.tensorUnderlyingIso_hom_app_tmulRight`).
 Let `O_X` be the free sheaf on one generator (Mathlib's `SheafOfModules.free PUnit`; on a scheme,
 Tau Ceti's `TauCeti.AlgebraicGeometry.InvertibleSheaf.trivial X`) with tautological global section
 `g_X` (Mathlib's `SheafOfModules.freeSection`), and for `t ∈ Γ(U, O_X)` let `coord(t) ∈ Γ(U, 𝒪_X)`
@@ -264,7 +270,9 @@ formula; prove the remaining coordinate comparisons below:
   formula that the comparison `δ` of §1.2 sends `f^♯(s ⊗ t)` to `f^♯ s ⊗ f^♯ t` (Tau Ceti's
   `SheafOfModules.pullback_δ_app_unit_tmul`), so the strong monoidal tensor map `δ⁻¹` sends
   `f^♯ s ⊗ f^♯ t` to `f^♯(s ⊗ t)`; the unit isomorphism `f^*𝒪_X → 𝒪_Y` (Mathlib's
-  `SheafOfModules.pullbackObjUnitToUnit φ`) sends `f^♯ r` to `φ(r)`; and the isomorphism
+  `SheafOfModules.pullbackObjUnitToUnit φ`) sends `f^♯ r` to `φ(r)` (on schemes this is Tau Ceti's
+  `Scheme.Hom.pullbackObjUnitIso_hom_app_pullbackSections_ε`, with `f^♯` the map
+  `Scheme.Hom.pullbackSections`); and the isomorphism
   `f^*O_X ≅ O_Y` (Mathlib's `SheafOfModules.pullbackObjFreeIso φ PUnit`) sends `f^♯ t` to the
   section with coordinate `φ(coord(t))`, in particular `f^♯ g_X` to `g_Y`.
 
@@ -290,7 +298,11 @@ applied to `t = coord(t) · g_X|_U`, since `f^♯(r · t) = φ(r) · f^♯ t`.
 `Scheme.Modules.leftUnitor_hom_app_tmulRight`,
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.trivial`,
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso`,
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialLeftIso`.
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialLeftIso`,
+`TauCeti.SheafOfModules.tensorProduct`, `SheafOfModules.tensorUnderlyingIso`,
+`TauCeti.SheafOfModules.forget_μ_comp_tensorUnderlyingIso_hom`,
+`Scheme.Modules.tensorUnderlyingIso_hom_app_tmulRight`, `Scheme.Hom.pullbackSections`,
+`Scheme.Hom.pullbackObjUnitIso_hom_app_pullbackSections_ε`.
 
 **Checks.**
 - Over `Spec ℤ[ε]/(ε²)` the section with coordinate `1 + ε` has tensor square with coordinate
