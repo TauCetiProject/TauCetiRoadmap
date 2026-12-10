@@ -96,7 +96,7 @@ by Koecher) would be wrong for it.
 | Atkin–Lehner | For `𝔮 = 𝔭^{v_𝔭(𝔫)}` exactly dividing `𝔫` and `ψ = 1`, `W_𝔮` is the normalized involution of 5.6 and `ε_𝔮(f) ∈ {±1}` its eigenvalue on a newform (7.7). For `𝔭 ‖ 𝔫`, `c(𝔭, f) = -ε_𝔭(f) N𝔭^{k₀/2 - 1}`; in parallel weight `2`, `c(𝔭, f) = -ε_𝔭(f)`. The LMFDB's `AL_eigenvalues` are the `ε_𝔮(f)`. |
 | Coefficient field | `CoefficientField f := ℚ({c(𝔪, f)}) ⊆ ℂ`, an `IntermediateField ℚ ℂ`, as in the Modular Forms roadmap; the LMFDB's `dimension` is `finrank ℚ (CoefficientField f)`. |
 | `L`-function | `L(f, s) = Σ_𝔪 c(𝔪, f) N𝔪^{-s}`, regrouped by norm into Mathlib's `LSeries` through `normCoeff`. Arithmetic normalization, centre `k₀/2`, motivic weight `k₀ - 1`; the card's analytic gamma shifts are `(k_w - 1)/2` at each `w` (all complex), the conductor is `N(𝔫) · |d_F|²`, the degree `2n`. |
-| Twist | `(f ⊗ χ)` for any finite-order Hecke character `χ` is the form with `c(𝔪, f ⊗ χ) = χ(𝔪) c(𝔪, f)` for `𝔪` prime to the conductor of `χ` (9.1), `χ(𝔪)` being `HeckeCharacter.idealCharacter`. The twist lies in the nebentypus ψχ² space of §2.7; if χ² is ramified, this is not the unramified specialization of §5.2. |
+| Twist | `(f ⊗ χ)` for any finite-order Hecke character `χ` is the form with `c(𝔪, f ⊗ χ) = χ(𝔪) c(𝔪, f)` for `𝔪` prime to the conductor of `χ` (9.1), `χ(𝔪)` being `HeckeCharacter.idealCharacter`. The twist lies in the nebentypus ψχ² space of §2.7; if χ² is ramified, this is not the unramified specialization of §5.2, and `c(𝔪, f ⊗ χ)` there is the coefficient of §6.3's representation `π_f ⊗ χ∘det`, not a Fourier coefficient of the tuple: the Whittaker coefficients of the twist (§6.6) are proportional to `χ(𝔪)⁻¹ a_W(𝔪, H_f)`. |
 | CM | `f` has CM when `f` and `f ⊗ χ` have the same good coefficients for some nontrivial finite-order `χ` — the knowl `mf.cm`. Such `χ` is quadratic and cuts out a totally imaginary quadratic extension (9.4). |
 | Base change | `g` over `K` is a base change of `f` over `F ⊆ K` when `L_𝔮(g, T) = L_𝔭^{(r)}(f, T)` for all but finitely many primes `𝔮 ∣ 𝔭` of `K`, `r` the residue degree — the knowl `mf.base_change`. `f` *is a base change* when it is a base change of a newform over a proper subfield `F₀ ⊊ F`, the case `F₀ = ℚ` using the Modular Forms roadmap's `Newform`. |
 | Sign of the functional equation | `Λ(f, s) = ε(f) Λ(f^ρ, k₀ - s)`, `f^ρ` the form with conjugate coefficients; for `ψ = 1`, `f^ρ = f`, and `ε(f) = i^{Σ_w k_w} ∏_{𝔭 ∣ 𝔫} ε_{𝔭^{v_𝔭(𝔫)}}(f)` where the product runs over prime ideals dividing the level, each contributing its full prime-power Atkin–Lehner sign; in parallel weight `2`, `ε(f) = (-1)^n ∏_{𝔭 ∣ 𝔫} ε_{𝔭^{v_𝔭(𝔫)}}(f)`. |
@@ -645,9 +645,22 @@ The character-space API is:
 - Addition and scalar multiplication preserve the character law; its cusp forms are a submodule.
 - Restriction to higher levels divisible by the character conductor and representative
   transport preserve the law.
-- The classical–adelic comparison preserves this precise character action. Extend the Hecke and newform dictionary to these
-spaces, using η(𝔭) at good primes and the full local parameter at bad primes. The
-unramified-central-character conclusions of §§7.6–7.7 keep that explicit hypothesis.
+- The classical–adelic comparison preserves this precise character action. Extend
+  the Hecke and newform dictionary to these spaces, using η(𝔭) at good primes for the
+  inverse coset of §6.3, whose eigenvalues are the data of π_f, and the full local
+  parameter at bad primes; on the Whittaker coefficients of Layer 6 the operator with
+  the formulas of §5.4 is N𝔭^(k₀−2)[K₁(𝔫)diag(ϖ,1)K₁(𝔫)], with η(𝔭)⁻¹ in place of
+  ψ([𝔭]). The unramified-central-character conclusions of §§7.6–7.7 keep that explicit
+  hypothesis.
+- In degree one (F=ℚ, 𝔫=(N), the setting of the Modular Forms roadmap) the component
+  law is the classical lower-right law `f∣γ=χ_η(d)f` on Γ₀(N), with the Dirichlet
+  character `χ_η(d):=∏_{v|N}η_v(d)`, the χ of GL2AutomorphicRepresentationsAndTransfer
+  R16.6.7. For a prime p∤N, η is trivial on the principal idele p, `η_∞(p)=sgn(p)^k=1`
+  and `η_ℓ(p)=1` for ℓ∤Np, so `χ_η(p)=η_p(p)⁻¹=η((p))⁻¹`; at −1, where
+  `η_∞(−1)=(−1)^k` and `η_ℓ(−1)=1` for ℓ∤N, the same computation gives
+  `χ_η(−1)=(−1)^k`. Over F it gives `∏_{v|𝔫}η_v(a)=η((a))⁻¹` for a≫0 prime to 𝔫. The
+  good-prime coefficient χ(p)p^(k−1) of R16.4.4's Eig(f) is therefore η((p))⁻¹p^(k−1),
+  not η((p))p^(k−1).
 
 **Checks.**
 
@@ -662,11 +675,14 @@ unramified-central-character conclusions of §§7.6–7.7 keep that explicit hyp
   whereas η requires −1. The constant tuple lies in the trivial central space
   and is rejected by η.
 - If χ has order three and ζ=χ(u) is primitive, twisting a trivial-character form
-  gives multiplier χ(u)²=ζ²≠1 on the scalar unit u, and lands in the χ² space.
+  gives multiplier χ(u)²=ζ²≠1 for the inverse scalar action of the unit u, that is
+  χ(u)⁻²=ζ for right translation by u in the central law above, and lands in the χ²
+  space. In degree one this twist is Σχ((n))⁻¹a_nqⁿ, the classical twist by the
+  lower-right Dirichlet character of χ.
 - For quadratic χ, χ(u)²=1 and the twisted central character is unchanged.
 
 *Needs:* the parallel-weight supplier in Scope and ownership; §§1.2, 2.3–2.6; GL2AutomorphicRepresentationsAndTransfer R16.1,
-finite-level comparison; §§5.2, 6.1–6.2.
+finite-level comparison, R16.4.4 and R16.6.7; §§5.2, 6.1–6.2.
 
 The Γ₁ scalar correspondence construction uses §5.2; the adelic identification
 is proved in Layer 6. Neither the untwisted spaces nor §5.2 use this comparison.
@@ -1630,6 +1646,17 @@ Over `ℂ`, for nonzero level, `n ≥ 2` and `k` as above, the expansion relates
   above). In parallel weight `0` all forms are constant tuples (§3.5), `T_𝔮` multiplies the constant
   of `f_{c[𝔮]⁻¹}` by `(N𝔮 + 1)/N𝔮`, `⟨[𝔮]⟩` moves the constant of `f_{c[𝔮]⁻²}` to the component `c`,
   and the identity is the central-character law `a_0(f_{c[𝔮]⁻¹}) = ψ([𝔮]) a_0(f_{c[𝔮]})`.
+- *Double cosets.* These are the operators of §6.6: on `M_k(𝔫, ψ; R)`, `T_𝔮` is the inverse coset
+  `[K₀(𝔫) diag(1, ϖ)⁻¹ K₀(𝔫)] = ψ([𝔮]) N𝔮^{k₀−2} [K₀(𝔫) diag(ϖ, 1) K₀(𝔫)]` at every prime `𝔮`,
+  `𝔮 ∣ 𝔫` included, so `T^{ψ_𝔫}_𝔮` is the effect of that double coset on `𝐞`. On the character
+  spaces `M_k(K₁(𝔫), χ)` of §§2.7 and 6.5 the coefficients are read through the Whittaker
+  coefficients `a_W(𝔪, H)` of §6.6, which are `ψ([𝔡𝔪⁻¹]) c(𝔪, f)` on `M_k(𝔫, ψ; R)`. There the
+  operator with coefficient `1` on `U_𝔮` is `N𝔮^{k₀−2} [K₁(𝔫) diag(ϖ, 1) K₁(𝔫)]`: it acts on
+  `(a_W(𝔪, H))_𝔪` as the ideal part of `T^{χ⁻¹}_𝔮`, at good primes and at primes dividing `𝔫`, and
+  the inverse coset is `η_𝔮(ϖ)` times it. In degree one `a_W((n), H) = a_n`, `χ⁻¹` is the
+  lower-right Dirichlet character `χ_η` of §2.7, and `T^{χ_η}_p` is
+  `a_n ↦ a_{np} + χ_η(p) p^{k−1} a_{n/p}` for `p ∤ N` and `a_n ↦ a_{np}` for `p ∣ N`, the operator
+  on the coefficients of GL2AutomorphicRepresentationsAndTransfer R16.6.7 (§6.6, *Degree one*).
 - *Scope.* On parallel weights `k ≥ 2` these statements are comparisons with the
   `hilbertQExpansion`, normalized ideal dictionary and Hecke operators of
   NoncommutativeAndEquivariantIwasawa §F.5 (Scope and ownership). Forms with coefficients in a
@@ -1649,8 +1676,8 @@ dividing `𝔫`. They use Shimura's normalization: their coefficients and consta
 are the Fourier coefficients of `(N t_λ)^{−k/2} f_λ` on the component `𝔟 = t_λ𝔡`, so their class `λ`
 is the class `c = λ[𝔡]` here and their shift `λ ↦ λ𝔮` is `c ↦ c[𝔮]`.
 
-*Needs:* §§2.1, 2.3–2.6, 2.8, 3.5, 5.1–5.4, 7.1; NoncommutativeAndEquivariantIwasawa §F.5; Tau Ceti
-`TauCeti.IdealArithmeticFunction`.
+*Needs:* §§2.1, 2.3–2.8, 3.5, 5.1–5.4, 6.5, 6.6, 7.1; NoncommutativeAndEquivariantIwasawa §F.5;
+GL2AutomorphicRepresentationsAndTransfer R16.6.7; Tau Ceti `TauCeti.IdealArithmeticFunction`.
 
 **Checks.**
 
@@ -1773,8 +1800,12 @@ Here R16.4.4 divides the raw spherical eigenvalue by √q and the scalar eigenva
 by q. Undoing that root scaling gives the arithmetic shared coordinates
 (t,s)=(a,b), so q s=ψ([𝔭])q^(k₀−1). Use π_f with this specified dual and
 norm twist in every transfer, local-factor and central-character comparison below.
-For ramified nebentypus use η in place of ψ at good primes and the full local
+For ramified nebentypus use η in place of ψ at good primes, with a the eigenvalue of
+the inverse coset, η(𝔭)q^(k₀−2) times that of A⁺ by the scalar law, and the full local
 parameter elsewhere. This constructs the Hilbert counterpart of R16.4.4's newform adapter.
+For §2.7's lower-right law in degree one, R16.4.4's Eig(f) is the adapter of
+π_f∨=Π_Ψ⊗|det|_𝔸^(−(k₀−2)/2), with t the eigenvalue of q^(k₀−2)A⁺ and
+q s=η(𝔭)⁻¹q^(k₀−1)=χ_η(p)p^(k−1) (§2.7); π_f gives that of the conjugate form.
 
 **Checks.**
 
@@ -1787,7 +1818,7 @@ parameter elsewhere. This constructs the Hilbert counterpart of R16.4.4's newfor
 - For N𝔟=1 and N𝔠=1/2, extraction divides N𝔠 by N𝔟 and gives 1/2;
   in the reverse direction it gives 2, with product 1 as in §5.6.
 
-*Needs:* §§5.1–5.4, 6.2; GL2AutomorphicRepresentationsAndTransfer R16.4.4,
+*Needs:* §§2.7, 5.1–5.4, 6.2; GL2AutomorphicRepresentationsAndTransfer R16.4.4,
 R16.3 (duals and norm twists of parameters).
 
 ### 6.4 What the dictionary transports
@@ -1913,9 +1944,38 @@ The level API is:
   `M_k(K₁(𝔫), χ) ≅ M_k(𝔫, η; R)`, carrying `S_k(K₁(𝔫), χ)` onto `S_k(𝔫, η; R)`, with `Ψ_H` the
   adelic function of the image. On components, `H(·, g_c) ∣_k γ = (∏_{v∣𝔫} η_v(d)) H(·, g_c)` for
   `γ ∈ Γ₀(𝔫)_{rep c}` with lower-right entry `d`, the component law of §2.7.
+- *Level-group eigen-submodules.* AutomorphicBundles §12.25 (`HilbertConstantTerm.levelGroup`,
+  `HilbertConstantTerm.levelGroup_lowerRight`) lets `δ ∈ K₀(𝔫)` act on its forms of level `K₁(𝔫)` by
+  pullback along right translation by `δ`, a left action with the identity on the lines, and forms
+  the eigen-submodule `M_{k,m}(K₁(𝔫); R)[ψ]` for `ψ(δ) = ϑ(d_δ)`, with `d_δ` the lower-right entry
+  and `ϑ` (its `χ`) a character of `(𝒪_F/𝔫)^×`. It attaches no function on `GL₂(𝔸_F)` to a form and
+  fixes no uniformization. The comparison therefore takes as its hypothesis an identification
+  `f ↦ H_f` of its forms of weight `(k, m)`, `k` the weight here, over a field of characteristic
+  zero embedded in `ℂ` and for a sufficiently small `K₁(𝔫)` prime to `p`, with the `H ∈ M_k(K₁(𝔫))`
+  of this section, such that `H_{δ·f} = ρ(δ)H_f` for `δ ∈ K₀(𝔫)`. §7.5 uses AutomorphicBundles §11.9
+  for the analytic comparison of forms; this `K₀(𝔫)`-equivariance is not established in this README.
+  Under it `[ψ]` is the space of the `H` with `H(·, gu) = ϑ(d_u)H(·, g)` for `u ∈ K₀(𝔫)`. Writing
+  `u = zu₁` as in *The level `K₁(𝔫)`*, with `z ∈ 𝒪̂_F^×` scalar and `z ≡ d_u mod 𝔫`, and using
+  `H(·, gz) = χ(z)⁻¹H(·, g)` on `M_k(K₁(𝔫), χ)`, this is the sum of the `M_k(K₁(𝔫), χ)` over the
+  characters `χ` of `C_{K₁(𝔫)}` with `χ(z) = ϑ(z mod 𝔫)⁻¹` on `𝒪̂_F^×`. Two such `χ` differ by a
+  character of `C_{K₁(𝔫)}` trivial on `𝒪̂_F^×`, that is of `NarrowClassGroup F`, and by the sign
+  condition of *Central action* both spaces are nonzero only if it factors through
+  `ClassGroup (𝓞 F)`. Hence the space of nebentypus `η` of §2.7 lies in the eigen-submodule for
+  `ϑ(d) = ∏_{v∣𝔫} η_v(d)⁻¹`, not `∏_{v∣𝔫} η_v(d)`; that eigen-submodule is the sum of the spaces of
+  nebentypus `ηθ` over the characters `θ` of `ClassGroup (𝓞 F)`, and is the space of nebentypus `η`
+  when `h_F = 1`. The constant term at `∞` of `H(·, xu)`, the `a_0(H, xu)` of §6.7, is
+  `∏_{v∣𝔫} η_v(d_u)⁻¹` times that of `H(·, x)`: the direction of §12.25's
+  `const_{c̃δ}(f) = ϑ(d_δ)·const_c̃(f)`, on the same cusps `B⁺(F)\G_f/K₁(𝔫)`. The ranges differ.
+  §12.25 imposes its unit condition at `K₀(𝔫)`, which for its parallel `k + 2m ≡ k₀ mod 2` is
+  `N(ε)^{k₀} = 1` for every `ε ∈ 𝒪_F^×`, and its eigen-submodules then vanish unless `ϑ` is trivial
+  on the image of `𝒪_F^×`. Here `ε·1 ∈ GL₂⁺(F)`, whose finite part lies in `K₀(𝔫)`, acts on `[ψ]` by
+  `ϑ(ε)` and, by §0.3, by `N(ε)^{k₀}`, so `[ψ]` vanishes unless `ϑ(ε) = N(ε)^{k₀}`. For odd `k₀` and
+  a unit of norm `−1` the spaces here, such as that of the `ℚ(√5)`, `𝔫 = (3)` Check below, lie
+  outside §12.25.
 
 *Needs:* §§0.3, 1.1, 1.2, 2.3, 2.6, 2.7, 2.8, 2.9, 5.2, 6.1–6.3; AdelicAlgebraicGroups §§4.2, 5.2
-and 5.4; GlobalNumberFields Layers 1 and 7; GL2AutomorphicRepresentationsAndTransfer §R16.1.6;
+and 5.4; AutomorphicBundles §12.25; GlobalNumberFields Layers 1 and 7;
+GL2AutomorphicRepresentationsAndTransfer §R16.1.6;
 Tau Ceti `IsDedekindDomain.FiniteAdeleRing.level0`, `IsDedekindDomain.FiniteAdeleRing.level1`,
 `IsDedekindDomain.FiniteAdeleRing.principalLevel`,
 `IsDedekindDomain.FiniteAdeleRing.map_det_principalLevel`,
@@ -1949,6 +2009,17 @@ Tau Ceti `IsDedekindDomain.FiniteAdeleRing.level0`, `IsDedekindDomain.FiniteAdel
   without the factor `|det g|_f` it would be `N(rep c)² f_c f'_c`.
 - Over `ℚ(√5)`, `w ∈ Z_U` for `U = GL₂(𝒪̂_F)` and `⟨w⟩ = (−1)^{k₀}`, so `M_k(U) = 0` for odd `k₀`:
   the parity lemma of §2.3.
+- Over `ℚ(√5)` with `7 ∣ 𝔫`, `K₁(𝔫)` sufficiently small, and `k = (2, 2)`, as in AutomorphicBundles
+  §12.25's Check: `𝒪_F/7 = 𝔽₄₉`, as `5` is not a square modulo `7`; the image of `𝒪_F^× = ±φ^ℤ`,
+  `φ = (1 + √5)/2`, is `⟨φ⟩` of order `16`, as `φ⁸ = φφ̄ = −1`; and `ϑ`, through `(𝒪_F/7)^×`, is
+  trivial on it with `ϑ(2) = ζ`, a primitive cube root of unity. `N(ε)^{k₀} = N(ε)² = 1` for every
+  unit, so both ranges contain this case. The `η` with `η_∞ = 1`, conductor `(7)` and
+  `η_7(d) = ϑ(d)⁻¹` on `𝒪_7^×` exists, as `ϑ` is trivial on the units and `h_F = 1`, and
+  `η_7(2) = ζ²`. For `s` the idele that is `2` at `7` and `1` elsewhere and
+  `δ = diag(1, s) ∈ K₀(𝔫)`, every `H` of nebentypus `η` has `ρ(δ)H = η_7(2)⁻¹H = ζH`, §12.25's
+  `ψ(δ) = ζ`, and `a_0(H, xδ) = ζ a_0(H, x)`; nebentypus `η⁻¹` gives `ζ²`, the eigen-submodule of
+  `ϑ²`, and `δ' = diag(s, 1) ∈ K₁(𝔫)` acts trivially. As `h_F = 1`, the `ϑ`-eigen-submodule is the
+  space of nebentypus `η`.
 
 ### 6.6 Double-coset operators and the Petersson product at arbitrary level
 
@@ -2003,6 +2074,100 @@ The operator API is:
 - *Agreement with Layer 5.* For `U = K₀(𝔫)` and `H = H_f` (§6.5), `[K₀(𝔫) diag(1, ϖ_𝔭)⁻¹ K₀(𝔫)]` is
   `T_𝔭` and `ρ(ϖ_𝔭⁻¹)` is `S_𝔭` at every prime `𝔭`, including `𝔭 ∣ 𝔫`: this is §6.3 transported by
   `Ψ_{H_f} = Ψ_f`, and the cosets above are those counted in §5.1 (`N𝔭 + 1` or `N𝔭`).
+- *Inverse and positive cosets.* For `U` equal to `K₀(𝔫)` or `K₁(𝔫)`, any prime `𝔭` and a
+  uniformizer `ϖ` at `𝔭`, put `A⁺ := [U diag(ϖ, 1) U]` and `A⁻ := [U diag(1, ϖ)⁻¹ U]`. As
+  `diag(1, ϖ)⁻¹ = ϖ⁻¹ diag(ϖ, 1)` with `ϖ⁻¹` central, `A⁻ = ρ(ϖ⁻¹)A⁺ = N𝔭^{k₀−2}⟨ϖ⟩A⁺` (§6.5,
+  `|ϖ|_f = N𝔭⁻¹`) at every prime and for both levels. Only the centrality of the scalar enters, not
+  the Weyl interchange that §6.3 does not assert at `𝔭 ∣ 𝔫`. On `M_k(K₁(𝔫), χ)`,
+  `⟨ϖ⟩ = χ(ϖ) = η_𝔭(ϖ)` (§6.5), so `A⁻ = η_𝔭(ϖ) N𝔭^{k₀−2} A⁺`; on `M_k(𝔫, ψ; R)` at `K₀(𝔫)`,
+  `⟨ϖ⟩ = ψ([𝔭])`, so `T_𝔭 = A⁻ = ψ([𝔭]) N𝔭^{k₀−2} A⁺`. `A⁺` does not depend on `ϖ`. Replacing `ϖ` by
+  `uϖ`, `u ∈ 𝒪_𝔭^×`, multiplies `A⁻` by `⟨u⟩ = η_𝔭(u)` (*Hecke cosets*) and `η_𝔭(ϖ)` by the same
+  `η_𝔭(u)`, so the identity, and every statement made through `N𝔭^{k₀−2}A⁺`, is independent of the
+  choice; at `𝔭` prime to the conductor of `η`, `η_𝔭(ϖ) = η(𝔭)`.
+- *Whittaker coefficients.* Let `ψ_ℚ` be the additive character of
+  GL2AutomorphicRepresentationsAndTransfer R16.6.7 (`ψ_∞(x) = exp(2πix)`, `ψ_p` of conductor `ℤ_p`)
+  and `ψ_Tr := ψ_ℚ ∘ Tr_{F/ℚ}`, the trace character of R16.5.4; both are additive characters, not
+  class characters. At a finite place `v`, `ψ_{Tr,v}` is trivial on `x𝒪_v` exactly when
+  `Tr(x𝒪_v) ⊆ ℤ_p`, that is, when `x ∈ 𝔡⁻¹𝒪_v`. For `H ∈ M_k(U)`, `U` as above, put
+  `W_H(g) := ∫_{F\𝔸_F} Ψ_H(n(x)g) ψ_Tr(−x) dx` with `n(x) := (1 x; 0 1)` and `vol(F\𝔸_F) = 1`
+  (R16.4.2). For a finite idele `y` and `y_∞ ∈ (ℝ_{>0})^Σ`,
+  `n(x_f) diag(y, 1) = diag(y, 1) n(y⁻¹x_f)` with `n(y⁻¹x_f) ∈ U` for `x_f ∈ y𝒪̂_F`, and `D × y𝒪̂_F`
+  is a fundamental domain of `F\𝔸_F` when `D` is a fundamental domain of `F_∞` modulo the ideal
+  `(y) = F ∩ y𝒪̂_F` of `y`. As
+  `Ψ_H(n(x) diag(yy_∞, 1)) = ∏_w y_w^{k_w+m_w−1} H(x_∞ + iy_∞, diag(y, 1))` for `x_f ∈ y𝒪̂_F`, this
+  gives
+
+      W_H(diag(y y_∞, 1)) = ∏_w y_w^{k_w+m_w−1} e^{−2π Tr y_∞} · |y|_f^{k₀−1} a_W(𝔪, H),  𝔪 := (y)𝔡,
+
+  where `|y|_f^{k₀−1} a_W(𝔪, H)` is the coefficient of `e(Tr z)` in `H(·, diag(y, 1))`, and
+  `a_W(𝔪, H) := 0` unless `𝔪` is integral, as `ψ_Tr` is otherwise nontrivial on `y𝒪̂_F`. It depends
+  only on `𝔪`, since `diag(u, 1) ∈ K₁(𝔫)` for `u ∈ 𝒪̂_F^×`. So the Whittaker value at an idele of
+  ideal `𝔪𝔡⁻¹`, not `𝔪𝔡`, carries the index `𝔪`. For `f ∈ M_k(𝔫, ψ; R)`, the class `c := [𝔡𝔪⁻¹]` at
+  which §2.4 reads `c(𝔪, f)` and `μ ≫ 0` with `(μ) = 𝔪 rep(c) 𝔡⁻¹`, take `y = μ t_c⁻¹`: then
+  `diag(y, 1) = diag(μ, 1) g_c t_c⁻¹`, the central action gives
+  `H_f(·, g t_c⁻¹) = N(rep c)^{k₀−2} ψ(c) H_f(·, g)`, and `N(rep c) f_c ∣_k diag(μ⁻¹, 1)` has
+  coefficient `N(rep c) N(μ)^{1−k₀} c(𝔪, f)` at `e(Tr z)`, so
+
+      a_W(𝔪, H_f) = ψ([𝔡𝔪⁻¹]) c(𝔪, f).
+
+  The factor comes from moving `diag(y, 1)`, whose component is the class of `(y) = 𝔪𝔡⁻¹`, to the
+  component `c` of its inverse through the scalar `t_c`; it is `1` when `h⁺_F = 1`. For
+  `H ∈ M_k(K₁(𝔫), χ)` with image `f` in `M_k(𝔫, η; R)` (§6.5) the same computation gives
+  `a_W(𝔪, H) = η(t_c) c(𝔪, f)`; for ramified `η` the tuple coefficients depend on the components of
+  `t_c` at the places dividing the conductor, and `a_W(𝔪, H)` does not. For `U = K₁(𝔫)`,
+  `H ∈ M_k(U, χ)` and the cosets listed under *Hecke cosets*,
+
+      (A⁺W_H)(diag(y, 1)) = Σ_b ψ_{Tr,𝔭}(y_𝔭 b) W_H(diag(yϖ, 1)) + [𝔭 ∤ 𝔫] ω(ϖ) W_H(diag(yϖ⁻¹, 1)),
+
+  with `ω(ϖ) = η_𝔭(ϖ)⁻¹ N𝔭^{2−k₀}` the central character of `Ψ_H` (§2.7) and the sum equal to `N𝔭`
+  when `𝔪` is integral. Hence, the last term read as `0` when `𝔭 ∤ 𝔪`,
+
+      a_W(𝔪, N𝔭^{k₀−2}A⁺H) = a_W(𝔪𝔭, H) + η(𝔭)⁻¹ N𝔭^{k₀−1} a_W(𝔪𝔭⁻¹, H)   (𝔭 ∤ 𝔫),
+      a_W(𝔪, N𝔭^{k₀−2}A⁺H) = a_W(𝔪𝔭, H)                                    (𝔭 ∣ 𝔫).
+
+  On `M_k(𝔫, ψ; R)` the same computation at `K₀(𝔫)` holds with `η(𝔭) = ψ([𝔭])`; through
+  `a_W(𝔪, H_f) = ψ([𝔡𝔪⁻¹]) c(𝔪, f)` and `T_𝔭 = ψ([𝔭]) N𝔭^{k₀−2}A⁺` it is the pair of formulas of
+  §5.4.
+- *Casselman comparison.* Let `H ∈ S_k(K₁(𝔫), χ)` lie in an irreducible cuspidal `Π_Ψ` (§6.3) whose
+  conductor exponent (AutomorphicLFunctionsAndLocalFactors AL.2.2.3) at every `𝔭` is `v_𝔭(𝔫)`. Its
+  local components are the Casselman vectors of `π_unit := Π_Ψ ⊗ |det|_𝔸^{−(k₀−2)/2}`, of central
+  character `η⁻¹` by §2.7's central law; on the new line `K₀(𝔫)_𝔭` acts by
+  `η_𝔭(d)⁻¹ = ω_{π_unit}(d)`, the lower-last-row convention of AL.2.2.4. No contragredient is taken:
+  `π_unit = π_f∨` for the `π_f` of §6.3. Fix a generator `δ_𝔭` of `𝔡𝒪_𝔭` and
+  `ψ°_𝔭(x) := ψ_{Tr,𝔭}(δ_𝔭⁻¹x)`, of conductor `𝒪_𝔭`. `W ↦ W(diag(δ_𝔭⁻¹, 1) ·)` carries the
+  `ψ_{Tr,𝔭}`-model to the `ψ°_𝔭`-model, commutes with right translation, and turns an argument of
+  ideal `𝔪𝔡⁻¹` into one of ideal `𝔪`. Let `W°_𝔭` be the value-one `K₁`-fixed vector of the
+  `ψ°_𝔭`-model of `π_unit,𝔭` (AL.2.2.5) and `W°_unit := ⊗_𝔭 W°_𝔭`. By *Hecke cosets*,
+  `A⁺W°_𝔭(1) = Σ_b ψ°_𝔭(b) W°_𝔭(diag(ϖ, 1)) + [𝔭 ∤ 𝔫] W°_𝔭(diag(1, ϖ)) = N𝔭 W°_𝔭(diag(ϖ, 1))`: the
+  `N𝔭` upper-triangular cosets give equal values as `ψ°_𝔭(b) = 1` for `b ∈ 𝒪_𝔭`, and
+  `W°_𝔭(diag(1, ϖ)) = ω_{π_unit}(ϖ) W°_𝔭(diag(ϖ⁻¹, 1)) = 0` because `W°_𝔭(g n(b)) = W°_𝔭(g)` for
+  `b ∈ 𝒪_𝔭` while `ψ°_𝔭` is nontrivial on `ϖ⁻¹𝒪_𝔭`. `A⁺` preserves the `K₁`-fixed line, of dimension
+  one (AL.2.2.4), so it acts on `π_unit` by `N𝔭 W°_𝔭(diag(ϖ, 1))` and on `Π_Ψ` by `N𝔭^{−(k₀−2)/2}`
+  times that: at every prime, `𝔭 ∣ 𝔫` included, `N𝔭^{k₀/2−1}A⁺` on `π_unit` and `N𝔭^{k₀−2}A⁺` on `H`
+  both act by `N𝔭^{k₀/2} W°_𝔭(diag(ϖ, 1))`. The factorization of `W_H` (R16.4.3), the translation by
+  `diag(δ⁻¹, 1)` and the twist give `a_W(𝔪, H) = a_W(𝒪_F, H) N𝔪^{k₀/2} W°_unit(diag(y_𝔪, 1))` for
+  every finite idele `y_𝔪` of ideal `𝔪`, the Hilbert form of R16.6.7, item 1. On `M_k(𝔫, ψ; R)`,
+  where `η` is unramified, `π_f = π_unit ⊗ η∘det` has value-one vector `η(det g) W°_unit(g)`, and
+  since `η(y_𝔪) = ψ([𝔪])`, `c(𝔪, f) = c(𝒪_F, f) N𝔪^{k₀/2} W°_{π_f}(diag(y_𝔪, 1))`: §6.3's `π_f` is
+  the representation of the Layer 5 coefficients, `π_unit` that of the Whittaker coefficients.
+- *Degree one.* The definitions of §§2.7 and 6.5–6.6 make sense for `F = ℚ` and `𝔫 = (N)`, the
+  setting of the Modular Forms roadmap, whose forms carry the growth condition that Koecher's
+  principle supplies here. There `𝔡 = ℤ`, the narrow class group is trivial, `rep = ℤ`, `t_c = 1`,
+  and for `𝔪 = (n)` §2.4 takes `μ = n` and `m = 0`, so `c((n), f) = a_n`, the coefficient of
+  `e(nz)`; by the unfolding above `a_W((n), H) = a_n` for `H ∈ M_k(K₁(N), χ)` and `f = H(·, 1)`. For
+  a normalized primitive newform `f` of level `N` and nebentypus `χ_η` they are the coefficients
+  `a_n(f)` of `qexp_∞(f_E)` on R16.6.7's canonical `μ_N`-marked `Tate(q)` with `dt/t` (its item 3).
+  With the lower-right Dirichlet character `χ_η` of §2.7 (`χ_η(p) = η_p(p)⁻¹` for `p ∤ N`),
+  `p^{k−2}A⁺` is `a_n ↦ a_{np} + χ_η(p) p^{k−1} a_{n/p}` for `p ∤ N` and `a_n ↦ a_{np}` for `p ∣ N`.
+  On a primitive form with `a_1 = 1` its eigenvalue is `a_p`, zero included, and equals
+  `p^{k/2} W°_unit(diag(p_f, 1))` with `W°_unit` the vector of R16.6.7; for `k ≥ 2` it is also the
+  eigenvalue `p W°_alg(diag(p_f, 1))` of `A⁺` on R16.6.7's `π_alg = π_unit,f ⊗ |det|_f^{−(k−2)/2}`.
+  The inverse coset `A⁻ = η_p(ϖ) p^{k−2} A⁺` is `χ_η(p)⁻¹` times this operator at `p ∤ N` and
+  `η_p(ϖ)` times it at `p ∣ N`. Layer 5 sees only `ψ = 1` over `ℚ`, where `T_(p)` gives the case
+  `χ_η = 1`; a nontrivial nebentypus enters only through §2.7. `π_unit` is R16.6.7's `π`: its
+  `K₀(N)`-character is R16.6.7's `χ(d)⁻¹ = χ_η(d)⁻¹`, and its good data `(a_p, χ_η(p) p^{k−1})` are
+  R16.4.4's `Eig(f)`; §6.3's `π_f = π_unit∨` has `(χ_η(p)⁻¹ a_p, χ_η(p)⁻¹ p^{k−1})`, the data of the
+  conjugate form.
 
 For `H, H' ∈ M_k(U)`, one of them in `S_k(U)`, and representatives `g_i` as in §6.5, put
 
@@ -2045,7 +2210,9 @@ level `Z_U` (Tau Ceti's `Subgroup.levelUnits`,
   the adjoint of `U_𝔭` is `N𝔭^{k₀−2}[K₀ diag(1, ϖ) K₀]`, whose cosets are not those of `U_𝔭`; §5.6
   expresses it through the Atkin–Lehner operator.
 
-*Needs:* §§3.4, 5.1, 5.2, 5.5, 5.6, 6.3, 6.5; AdelicAlgebraicGroups §5.4; Mathlib `HeckeCoset`;
+*Needs:* §§2.4, 2.7, 3.4, 5.1, 5.2, 5.4–5.6, 6.3, 6.5; AdelicAlgebraicGroups §5.4;
+GL2AutomorphicRepresentationsAndTransfer R16.4.2–R16.4.4, R16.5.4, R16.6.1–R16.6.2 and R16.6.7;
+AutomorphicLFunctionsAndLocalFactors AL.2.2.1 and AL.2.2.3–AL.2.2.5; Mathlib `HeckeCoset`;
 Tau Ceti `HeckeCoset.invariantsHecke`, `HeckeCoset.invariantsHecke_eq_sum_of_isCosetSystem`,
 `HeckeCoset.invariantsHecke_comp`, `Representation.heckeOperator`,
 `IsHeckeTriple.top_of_isCompact_of_isOpen`, `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL`,
@@ -2071,6 +2238,31 @@ Tau Ceti `HeckeCoset.invariantsHecke`, `HeckeCoset.invariantsHecke_eq_sum_of_isC
 - At `k₀ = 2` the adjoint factor `|det g|_f^{k₀−2}` is `1`; at `k₀ = 4` and `N𝔭 = 4` it is `16`, and
   `ρ(ϖ) = 4^{−2}⟨ϖ⟩⁻¹` compensates it, so that `T_𝔭` has adjoint `⟨[𝔭]⟩⁻¹T_𝔭` in every such
   weight.
+- For `Δ` (`F = ℚ`, `N = 1`, `k = 12`) R16.6.7 gives `W°_unit(diag(2_f, 1)) = −3/8`. The cosets
+  `(2 b; 0 1)`, `b ∈ {0, 1}`, contribute `−3/8` each and `(1 0; 0 2)` contributes `0`, since
+  `W°(diag(1/2, 1)) = W°(diag(1/2, 1) n(1)) = ψ_2(1/2) W°(diag(1/2, 1))` with `ψ_2(1/2) = −1`. So
+  `A⁺` acts on `π_unit` by `−3/4`, and `2^{12/2−1}·(−3/4) = −24 = τ(2)`; on `H` it acts by
+  `2^{−5}·(−3/4)`, and `2^{10}` times this is `−24`; on `π_alg`, `2·(−12) = −24`.
+- Over `ℚ` with `N = 5`, odd `k` and `η` of conductor `5` with `χ_η(2) = i` (order four;
+  `χ_η(−1) = χ_η(4) = −1 = (−1)^k`, as `η_∞ = sgn^k`): `η_5(2) = χ_η(2) = i`,
+  `η_2(2) = χ_η(2)⁻¹ = −i`, and indeed `η(2) = η_∞(2) η_2(2) η_5(2) = 1·(−i)·i = 1`. At `p = 2` and
+  `k = 3`, `2A⁺` is `a_n ↦ a_{2n} + 4i a_{n/2}` and `A⁻ = −2iA⁺` is `a_n ↦ −i a_{2n} + 4a_{n/2}`;
+  putting the ideal value `η((2)) = η_2(2) = −i` in place of `χ_η(2)` in `2A⁺` would give
+  `a_{2n} − 4i a_{n/2}`, off by `8i a_{n/2}`. The central value of `π_unit` at `2` is
+  `η_2(2)⁻¹ = i`, R16.6.1's `α_2β_2 = χ(2)`; that of `π_f` is `−i`.
+- Same data at `p = 5`: `η(5) = 1`, `η_∞(5) = 1` and `η_ℓ(5) = 1` for `ℓ ≠ 5` give `η_5(5) = 1`, so
+  for `ϖ = 5`, `A⁻ = 5^{k−2}A⁺ = U_5`, `a_n ↦ a_{5n}`; for `ϖ = 10`, `η_5(10) = η_5(2) = i` and
+  `A⁻ = i·5^{k−2}A⁺`, the factor `⟨2⟩ = χ(2) = i` of *Hecke cosets* (`2` placed at `5`), while
+  `5^{k−2}A⁺ = U_5` for both. For a primitive form of level `25` with this `χ_η`
+  (`v_5(25) = 2 ≠ max(1, 1)`), R16.6.2 gives `a_5 = 0`, and so `5^{k/2} W°_5(diag(5, 1)) = 0`.
+- Same data, `u ∈ K₀(5)` with lower-right entry `2`: `H(·, gu) = η_5(2)⁻¹ H(·, g) = −i H(·, g)`
+  (§6.5), R16.6.7's `χ(2)⁻¹`; on the new line of `π_f = π_unit∨` the same `u` acts by `η_5(2) = i`.
+- Over `ℚ(√6)`, `𝔡 = (2√6)` with `N(2√6) = −24`, and the fundamental unit `5 + 2√6` has norm `1`, so
+  `𝔡` has no totally positive generator and the class `[𝔡]` at which `c(𝒪_F, f)` is read is the
+  nontrivial narrow class. For odd `k₀` and `ψ([(√6)]) = −1`,
+  `a_W(𝒪_F, H_f) = ψ([𝔡]) c(𝒪_F, f) = −c(𝒪_F, f)`; over `ℚ(√5)`, `h⁺_F = 1` and the factor is `1`.
+  Here `y` has ideal `𝔡⁻¹` and `|y|_f = 24`; an idele of ideal `𝔡` would read
+  `a_W(𝔡², H) = a_W((24), H)`.
 
 ### 6.7 Cusps at an arbitrary compact open level
 
@@ -2258,9 +2450,13 @@ The discriminating examples are the Checks in §6.4: the zero cusp space and con
 ### Dependencies
 
 Layers 1–3 and 5; the exact adelic, local-factor and multiplicity-one suppliers.
-§6.5 uses GlobalNumberFields Layers 1 and 7 for its component sets and central characters.
+§6.5 uses GlobalNumberFields Layers 1 and 7 for its component sets and central characters, and
+compares its character spaces with AutomorphicBundles §12.25.
 §§6.5–6.6 use AdelicAlgebraicGroups §§5.2 and 5.4 for the levels, arithmetic groups, components and
 level-change cosets.
+§6.6 uses GL2AutomorphicRepresentationsAndTransfer R16.4.2–R16.4.4 and R16.6.7 and
+AutomorphicLFunctionsAndLocalFactors AL.2.2 for the Whittaker coefficients and normalized
+newvectors.
 §6.7 uses AdelicAlgebraicGroups §§3.1 and 3.6 for the Iwasawa decomposition and the finiteness of
 cusps, and OrdinaryAutomorphicFormsAndModularityLifting §2.13 for the cusps and normalised constant
 terms at the level `K₁(𝔫)`.
@@ -2858,6 +3054,11 @@ Layers 3–7; ArithmeticDirichletSeries Layers 0–5 and LFunctions Layer 0.
 For any finite-order Hecke character χ of F with finite conductor 𝔣₀, and a newform f
 of level 𝔫 and character η in §2.7, construct the coefficient twist with
 c(𝔪,f⊗χ)=χ(𝔪)c(𝔪,f) for ideals prime to 𝔣₀ and zero otherwise.
+On a ramified space of §2.7 these are the coefficients of §6.3's π_f, at good primes
+the eigenvalues of the inverse cosets on a normalized newform, equal to
+η(𝔪)a_W(𝔪,H_f)/a_W(𝒪_F,H_f) at 𝔪 prime to the conductor of η (§6.6); the Whittaker
+coefficients of the twist are proportional to χ(𝔪)⁻¹a_W(𝔪,H_f), and in degree one the
+twist is Σχ((n))⁻¹a_nqⁿ.
 Prove it is a cusp form with character ηχ² at level dividing
 lcm(𝔫,𝔣₀²,𝔣₀ cond(ηχ)_finite). The route uses finite Gauss sums and translations
 on the Γ₁ character space, retaining every local conductor. When η is unramified
@@ -2944,7 +3145,10 @@ ideal-character exponents have sum k₀−1. Define the coefficients
 coefficients of a newform `θ_ξ` of weight `k`, level `𝔡_{K/F} N_{K/F}(𝔣_ξ)`, and central
 character η determined on good primes by
 `η(𝔭) N𝔭^(k₀-1) = χ_{K/F}(𝔭) ξ(𝔭𝒪_K)`, equivalently the finite-order
-part of the idelic character `ξ|_F · χ_{K/F}` after removing its norm factor, in the space of §2.7, and that HasCM θ_ξ with inner twist `χ_{K/F}`. Existence is
+part of the idelic character `ξ|_F · χ_{K/F}` after removing its norm factor, in the space of §2.7,
+the c(𝔪) being the coefficients of π_f when η is ramified; the Whittaker coefficients of §6.6 are
+then η(𝔪)⁻¹c(𝔪) at 𝔪 prime to the level, those of the conjugate form, and that HasCM θ_ξ with inner
+twist `χ_{K/F}`. Existence is
 **consumed**: automorphic induction from `GL₁(𝔸_K)` to `GL₂(𝔸_F)`
 ([GL₂ automorphic representations and transfer](../GL2AutomorphicRepresentationsAndTransfer/README.md)
 R17.4.16, applied in unitary normalization to ξᵘ=ξ|·|_𝔸_K^((k₀−1)/2),
@@ -3598,7 +3802,9 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
   additive character and discriminant-square conductor are R16.5.4, with
   archimedean factors R16.3.6. All enter through the dictionary of Layer 6. General local newvectors are supplied by
   AutomorphicLFunctionsAndLocalFactors AL.2.2, and local factors by GL2AutomorphicRepresentationsAndTransfer
-  R16.3. The Hilbert comparison with these is owned here; the classical R16.6.2 has base field ℚ.
+  R16.3. The Hilbert comparison with these is owned here, using the Whittaker expansion R16.4.2; the
+  classical R16.6.1–R16.6.2 and R16.6.7 have base field ℚ, and §6.6 states the comparison with
+  R16.6.7 in degree one.
 - From [Automorphic Galois representations](../AutomorphicGaloisRepresentations/README.md): the
   Galois representation of a Hilbert newform (its Layer 3, §3.10) and the characterization of CM
   by virtual reducibility (§§3.15–3.16). Layer 9 here defines CM by self-twist, as the LMFDB does,
@@ -3607,7 +3813,8 @@ parallel-weight theory. Weight zero and negative weights are additional analytic
   (§11.9, geometric and analytic classical forms), their rational
   structures over the defining field and field base change (§11.18), the Hilbert expansions
   (§12.17), expansion principle (§12.18) and cusp criterion (§12.19). Layer 7 here consumes them for the
-  rationality of Fourier coefficients and the Galois action on newforms.
+  rationality of Fourier coefficients and the Galois action on newforms. §6.5 compares its character
+  spaces with the level-group eigen-submodules and constant terms of §12.25.
 - From [Hilbert modular varieties and Shimura curves](../HilbertModularVarietiesAndShimuraCurves/README.md):
   the moduli-theoretic components and Hecke isogenies of its H3 (H3.6, H3.8), the component
   comparison H1.10 and the real-quadratic cusps H5.2. The components here are the classical
