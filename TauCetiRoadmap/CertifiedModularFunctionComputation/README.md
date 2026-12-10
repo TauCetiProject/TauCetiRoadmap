@@ -900,10 +900,71 @@ are retained. At κ=0 this matches the existing principal-part-plus-constant
 principle. The higher-weight basis/key/gauge specialization remains an assembly
 obligation; it does not construct another scalar basis or integer lattice.
 
+#### All-even-weight scalar specialization
+
+For an even integer weight κ, choose ε∈{0,1} with 4∣(κ−6ε), and put
+T_ε=floor((κ−6ε)/12). In the actual full-group scalar weak space with
+physical coefficients zero below S∈ℤ, the proposed complete bounded basis is
+`G_t=E₆^ε E₄^((κ−6ε−12t)/4)Δ^t`, for S≤t≤T_ε.
+The E₄ exponent is a nonnegative integer; the Δ exponent is signed.
+The E₄-only specialization above is ε=0, and does not justify ε=1 by itself.
+
+This completeness route consumes the existing actual level-one dimension
+formula rather than assuming an E₆ division theorem. For a cleared holomorphic
+weight K≥0 with the same ε, the actual monomials E₆^ε E₄^aΔ^b with
+4a+12b=K−6ε and a,b≥0 have distinct leading degrees b and leading coefficient
+one. Their coefficient maps prove linear independence. The existing dimension
+formula, with its integer-weight finite-dimensional instance and rank-to-finrank
+conversion, gives exactly max(0,floor((K−6ε)/12)+1) dimensions, so this family spans.
+Weight two has an empty family and zero holomorphic space; negative holomorphic
+weights likewise give zero. These statements use the actual modular-form
+module and its finite dimension, not a formal polynomial carrier.
+
+Choose one m∈ℕ with m+S≥0 and K=κ+12m≥0. The exact actual weak-form clearing
+supplier must place Δ^mF in this holomorphic space and transport every zero
+below m+S. Low unit-triangular coefficients then force b<m+S coordinates to
+vanish. Since ε is unchanged and floor((K−6ε)/12)=T_ε+m, dividing by Δ^m
+recovers exactly t=b−m in [S,T_ε]. Actual Δ has no upper-half-plane zeros;
+its cancellation and the complete Laurent product/order identities are retained.
+This is a derived composition of existing scalar and dimension suppliers,
+not an implemented new all-even basis theorem.
+
+Normalized E₄ and E₆ have constant one and all integer coefficients, and Δ=qU
+with U an integer power-series unit of constant one. Existing integer unit
+powers together with the full actual Laurent identities give every G_t all-index
+integer coefficients, zero below t and coefficient one at t. Thus the selected
+physical indices S,…,T_ε form an integer unit-triangular key. Inside the
+independently established bounded actual space, selected integrality, integer
+basis coordinates and all-index integrality are equivalent. The dimension is
+max(0,T_ε−S+1); an empty interval forces the zero space only after the complete
+actual basis argument. Negative T_ε is not replaced by zero.
+
+For an integer chosen exponent λ and original lower label L, retain S=λ+L
+and exactly the selected labels L,…,T_ε−λ. Every below-cutoff zero survives
+clearing and gauge transport. At κ=2, T_ε=−1: S=0 gives the zero space,
+while S=−1 gives G_(−1)=E₆E₄²/Δ. This actual function has leading coefficient
+one at −1 and constant zero; G_(−1)/2 passes a constant-only integer check
+but fails integrality at −1. At κ=14,S=0 the single basis member is E₆E₄²,
+not a two-dimensional family. At κ=−10, T_ε=−2: S=−1 gives zero and S=−2
+one member E₆E₄²/Δ². These cases retain the signed upper endpoint and genuine
+weight-two exception. At κ=6,S=0, E₆ has selected coefficient one but its
+q coefficient is −504, so the arithmetic key proves no all-tail sign condition.
+
+*Needs:* the preceding actual integral-key and signed-product interfaces;
+`ModularForm.dimension_level_one`, `levelOne_weight_two_rank_zero` and the
+integer-weight finite-dimensional instance in
+Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean;
+`ModularForm.levelOne_neg_weight_rank_zero` in LevelOne/Basic.lean;
+normalized actual E₄/E₆/Δ membership and all-index integer coefficients in
+TauCeti/NumberTheory/ModularForms/LevelOne/QExpansion.lean; exact discriminant
+clearing, no-zero cancellation, Laurent-order and chosen-gauge transport.
+These native suppliers retain their owners. The new complete-basis/key/gauge
+compositions remain UNRUN; they do not construct a general VVMF integral basis,
+prove positivity or supply a finite classification.
+
 These are arithmetic implications. At weight12 the actual Δ has nonnegative
 selected coefficients (0,1) and nonnegative basis coordinates, but its q²
-coefficient is −24. No sign or finite-catalogue theorem follows. General VVMFs,
-other scalar weights or subgroup kernels require their own complete actual
+coefficient is −24. No sign or finite-catalogue theorem follows. General VVMFs and subgroup kernels require their own complete actual
 integral basis and exact selected-key data; a coefficient-field basis is not
 an integer lattice. Existing all-cusp integral modules retain their full cusp
 conditions and are not replaced by a single-cusp selected-key claim.
