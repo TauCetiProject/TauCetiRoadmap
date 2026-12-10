@@ -1892,8 +1892,9 @@ Let k be a commutative ring and [ι_q] ∈ H_q(Δ^q,∂Δ^q;k) the class of the 
 
 Filter the singular chains `C_*(‖X‖;k)` by the subcomplexes `F_q = C_*(‖X‖_q;k)`. §5.0's homological
 spectral sequence of this filtration is Tau Ceti's
-`TauCeti.filteredSpaceHomologicalSpectralSequence` for the family `q ↦ ‖X‖_q`, empty for q < 0: its
-first page is `E¹_(q,p) = H_(p+q)(‖X‖_q,‖X‖_(q−1);k)`
+`TauCeti.filteredSpaceHomologicalSpectralSequence` for the family `q ↦ ‖X‖_q`, empty for q < 0.
+Here the filtration degree is q and is written first, so the letters p and q are exchanged
+relative to §5.0's `E^r_(p,q)`. Its first page is `E¹_(q,p) = H_(p+q)(‖X‖_q,‖X‖_(q−1);k)`
 (`TauCeti.filteredSpaceHomologicalSpectralSequenceFirstPageXIso`), its first differential is the
 connecting map of the triple `(‖X‖_q,‖X‖_(q−1),‖X‖_(q−2))`
 (`TauCeti.filteredSpaceHomologicalSpectralSequence_first_page_d_eq`), and a map of semi-simplicial
@@ -4900,11 +4901,20 @@ boundary complex of the (k+1)-simplex (Tau Ceti
 `PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.homotopic`), and the extension
 of f over D gives a nullhomotopy; for k = −1 the extension over a single vertex says that X has a
 vertex. Conversely, if |X| is m-connected, |f| extends over the cone on |S|, the realization of the
-cone S*{c}, a disc with boundary |S|. The relative simplicial approximation theorem that §8.2 owns
-is used in this form: for a finite complex C with a subcomplex S and a map |C| → |X| whose
-restriction to |S| is the realization of a simplicial map f : S → X, some subdivision D of C in
-which S remains a subcomplex carries a simplicial map D → X extending f. Applied to C = S*{c} it
-gives D.
+cone S*{c}, a disc with boundary |S|; call the extension g. A simplicial approximation φ of g from
+an iterated barycentric subdivision E of S*{c} sends each vertex w of E lying in |S| to a vertex of
+f(σ), for σ the simplex of S whose interior contains w, since g(w) = |f|(w) lies in the interior of
+f(σ) (`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.apply_mem_support`).
+Shrink E towards c by the factor 1/2, onto the points (1−t)x + tc with x ∈ |S| and t ≥ 1/2, and
+triangulate the collar t ≤ 1/2 by coning: for each simplex σ of S, in order of increasing dimension,
+the part of the collar over σ, the points (1−t)x + tc with x ∈ σ and t ≤ 1/2, is a convex polytope
+whose boundary is already triangulated, by σ, by the shrunk subdivision of σ and by the parts over
+the proper faces of σ, and it is triangulated as the cone on that boundary from an interior point.
+The two together form a subdivision D of S*{c} in which S remains a subcomplex. Send each vertex of
+S to its image under f, each vertex of the shrunk E to its image under φ, and the cone point of the
+part over σ to a vertex of f(σ). A simplex of D either lies in the shrunk E, where φ is simplicial,
+or lies in the part over one simplex σ of S, and then all its vertices go to vertices of f(σ); so
+this vertex map is a simplicial map D → X extending f.
 
 For the join connectivity, the cases a = −2 and b = −2 reduce to the others: if K is void then `K*L`
 is L relabelled, and if K has a vertex then |K| is (−1)-connected and the bound (−1)+b+2 is at least
@@ -4939,10 +4949,11 @@ and realized cones are contractible
 nullhomotopic and `|K*L|` is simply connected. §8.3's `hurewicz_bijective`, applied in the degrees 2
 to a+b+2 in turn, then gives `π_i(|K*L|) = 0` for every i ≤ a+b+2.
 
-*Needs:* §§8.2 and 8.3; Tau Ceti `AbstractSimplicialComplex.join`,
+*Needs:* §8.3; Tau Ceti `AbstractSimplicialComplex.join`,
 `PreAbstractSimplicialComplex.bot_join`, `PreAbstractSimplicialComplex.join_bot`,
 `AbstractSimplicialComplex.eventually_exists_isSimplicialApproximation`,
 `PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.homotopic`,
+`PreAbstractSimplicialComplex.SimplicialMap.IsSimplicialApproximation.apply_mem_support`,
 `TauCeti.orderedSimplicialChainComplex`, `TauCeti.orderedSimplicialHomologyIsoSingularHomology`,
 `HomologicalComplex.homologyKunnethShortComplex_shortExact` and
 `AbstractSimplicialComplex.contractibleSpace_realization_of_isCone`; Mathlib
