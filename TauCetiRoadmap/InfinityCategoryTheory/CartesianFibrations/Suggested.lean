@@ -27,56 +27,76 @@ Ceti with `sorry` proofs; they are not an exhaustive checklist, and every label 
 whether or not it appears here.
 
 Stated here:
-* locally cartesian and locally cocartesian edges and fibrations (README §1.3.1, §2.1.1), with a sanity
-  check of the definition (cartesian edges are locally cartesian, §1.3.1);
-* transitivity of cartesian edges (§1.2.6), detection of cartesian fibrations over simplices (§1.4.4), the
-  characterization of right fibrations (§1.4.9), the composition theorem (§1.4.11), the criterion for a locally
+* locally cartesian and locally cocartesian edges and fibrations (README §1.2.7, §2.1.1), with a sanity
+  check of the definition (cartesian edges are locally cartesian, §1.2.7);
+* transitivity of cartesian edges (§1.2.6), detection of cartesian fibrations over simplices (§1.3.4), the
+  characterization of right fibrations (§1.3.9), the composition theorem (§1.3.11), the criterion for a locally
   cartesian fibration to be cartesian (§2.1.4);
-* the fiberwise equivalence theorem (§2.2.3), equivalences of inner fibrations over a base (§2.3.1), and the
-  fiberwise criterion for equivalences (§2.3.10);
-* exponentiation (§1.5.4) and existence of covariant transport (§3.1.6);
+* the fiberwise equivalence theorem (§2.2.3), equivalences of inner fibrations over a base (§2.3.1), their
+  comparison with categorical equivalences (§2.3.2), and the fiberwise criterion for equivalences (§2.3.10);
+* exponentiation (§1.4.4), with the description (2′) of the cocartesian edges, and existence and uniqueness of
+  covariant transport (§3.1.6 (1), (2));
 * the oriented fiber product `C ×⃗_D D` with its projection and diagonal, and its universal property (§7.4.9);
 * minimal inner fibrations (§7.5.1), with a copy of the prototype of minimal ∞-categories of Part
   InfinityCategoryFoundations (its README §8.1.1, §8.1.2), and the existence of minimal models (§7.5.6);
-* the natural marking (§5.1.7), a sanity check on the library's marked anodyne class (§5.2.2), and the
-  reduction of cocartesian fibrations to ∞-categories (§6.3.2).
+* the natural marking (§5.1.7), a sanity check on the library's marked anodyne class (§5.2.2), the existence
+  of the cocartesian and cartesian model structures over `S^♯` with their cofibrations and fibrant objects
+  (§5.3.1 (a), §5.3.2), the cartesian one also with its fibrant objects as the right lifting class of
+  `MarkedSSet.markedAnodyneExtensions` (§5.2.7 (b)), and the cartesian model structure over an arbitrary
+  marked base `B⁺` with its cofibrations and that description of its fibrant objects (§5.3.1 (a), (b), dual
+  form, with §5.2.7 (b));
+* categorical equivalences and isofibrations of simplicial sets, copied from the prototype of Part
+  InfinityCategoryFoundations (its README §7.3.3, §7.3.5) as `IsIsoRel` and `IsMinimal` are; the extension of
+  cocartesian fibrations along monic categorical equivalences (§6.3.1), with its smallness clause, `κ`-small
+  being Mathlib's `HasCardinalLT` on nondegenerate simplices (Part InfinityCategoryFoundations, its README
+  §14.1.1); the reduction of cocartesian fibrations to ∞-categories with its left-fibration clause (§6.3.2),
+  cocartesian fibrations are isofibrations (§6.3.3) and exponentiable (§6.3.4), the first two clauses of §6.3.5,
+  the smallness criterion (§6.3.6), with essentially `κ`-small simplicial sets copied from the prototype of Part
+  InfinityCategoryFoundations (its README §14.2.1) as `IsEssentiallyCardinalSmall`, the extension of morphisms
+  preserving cocartesian edges (§6.3.7, second clause), and the existence of the localized model structure over
+  `S^♯` with its cofibrations and fibrant objects (§6.4.2).
 
-Not stated, because the notions they need are targets of Part InfinityCategoryFoundations or of this roadmap
-and are not in Mathlib or Tau Ceti:
+Not stated, for the reason given in each item:
 * the morphism-space criterion (§1.2.1) and everything involving homotopy pullback squares or the Kan
-  complexes `Hom_C(X, Y, Z)`;
-* the comparison of equivalences of inner fibrations with categorical equivalences (§2.3.2): it needs
-  categorical equivalences of arbitrary simplicial sets (Part InfinityCategoryFoundations §7.6, tag 01E8);
-* the classification of mapping cylinders (§3.3.3): it needs categorical pushout squares (Part
-  InfinityCategoryFoundations §8.3);
-* the homotopy transport representation (§3.4.2, §7.3.8): it needs `hQCat` and its `hKan`-enrichment;
-* the classification of left covering maps (§7.2.2): it needs left covering maps (Part
-  InfinityCategoryFoundations §5.7) and the transport representation `hTr` of §3.4.5;
-* everything about the homotopy colimit and the weighted nerve of a diagram `C ⥤ SSet` (§4.2 to §4.5):
-  the fibration theorem for weighted nerves (§4.3.4, §4.3.6), the taut scaffold (§4.4.4), levelwise
-  equivalence and the classification of cocartesian fibrations over `nerve C` (§4.5.1, §4.5.4, §4.5.5), and
-  scaffolds being the categorical equivalences (§4.5.2): the homotopy colimit (§4.2.1) and the weighted nerve
-  (§4.3.1) are constructions in neither library, and §4.5.2 also needs categorical equivalences of
-  simplicial sets (Part InfinityCategoryFoundations §7.6.3, tag 01E8);
-* relative exponentials of cartesian fibrations are cartesian fibrations (§6.1.5): it needs the relative
-  exponential `Fun(C/B, D)` (Part InfinityCategoryFoundations §8.5, tag 046N), a construction which is in
+  complexes `Hom_C(X, Y, Z)`: these are targets of Part InfinityCategoryFoundations (its §2.1, §10.4), in
   neither library;
-* the Quillen equivalences between diagrams of spaces and left fibrations (§4.5.8): they need the projective
-  model structure on `C ⥤ SSet` and the covariant model structure over `nerve C` (Part
-  InfinityCategoryFoundations Layer 9) as terms of `HomotopicalAlgebra.ModelCategory`;
-* the marked left anodyne class, the cocartesian and cartesian model structures and all statements about
-  their classes (§5.2 to §6.4, except §6.3.1 and §6.3.2): they need the generating set of §5.2.3, the
-  functor `μ`, relative mapping objects, and terms of `HomotopicalAlgebra.ModelCategory (Over B)` with stated
-  classes;
-* the extension of cocartesian fibrations along categorical equivalences (§6.3.1) and the statements about
-  isofibrations, exponentiability and categorical equivalences (§6.3.3 to §6.3.5): they need categorical
-  equivalences of arbitrary simplicial sets (Part InfinityCategoryFoundations §7.6.3, tag 01E8); the pinned
-  `SSet.QCat.IsCategoricalEquivalence` is for ∞-categories only.
+* the classification of mapping cylinders (§3.2.14): it needs categorical pushout squares (Part
+  InfinityCategoryFoundations §8.2), in neither library;
+* the homotopy transport representation (§3.3.2, §7.3.8): §3.3.2 needs `hQCat` (Part
+  InfinityCategoryFoundations §7.9); §7.3.8 also needs the `hKan`-enriched `hQCat` of §7.3.7, a construction of
+  this roadmap; neither is in either library;
+* the classification of left covering maps (§7.2.2): it needs left covering maps (Part
+  InfinityCategoryFoundations §5.3) and the transport representation `hTr` of §3.3.5, in neither library;
+* everything about the homotopy colimit and the weighted nerve of a diagram `C ⥤ SSet` (§4.2, §4.3 and §6.1.1
+  to §6.1.3): the fibration theorem for weighted nerves (§4.2.14, §4.2.16), the taut scaffold (§4.3.4),
+  levelwise equivalence and the classification of cocartesian fibrations over `nerve C` (§4.3.8, §4.3.11,
+  §4.3.12), scaffolds being the categorical equivalences (§4.3.9) and their base change (§6.1.1 to §6.1.3): the
+  homotopy colimit (§4.2.1) and the weighted nerve (§4.2.11) are constructions of this roadmap in neither
+  library;
+* relative exponentials (§6.1.5 to §6.1.8): they need the relative exponential `Fun(C/B, D)` (Part
+  InfinityCategoryFoundations §8.3, tag 046N), a construction in neither library; the exponentiability of
+  cocartesian fibrations of ∞-categories (§6.1.4) is the special case of
+  `categoricalEquivalences_of_isPullback_coCartesianFibration` (§6.3.4) and is not stated separately;
+* the Quillen adjunctions and Quillen equivalences (§4.3.15, §5.5.2 (a), (b), §6.2.1, §6.2.7 (a), §6.2.8,
+  §6.2.9, §6.4.1, §6.4.3): neither Mathlib nor Tau Ceti has Quillen adjunctions or Quillen equivalences; they
+  are targets of ModelCategoryTheory, Part ModelCategories §2.1.1, §2.2.1. §4.3.15 also needs the projective
+  model structure on `C ⥤ SSet` (ModelCategoryTheory, Part ModelCategories §6.1.2) and the covariant model
+  structure (Part InfinityCategoryFoundations §9.1.5) as terms of `HomotopicalAlgebra.ModelCategory`, and
+  §5.5.2 and §6.4.1 the Joyal model structure (Part InfinityCategoryFoundations §7.6.1);
+* the cocartesian model structure over a general marked base `B⁺`, the marked left anodyne extensions and the
+  statements resting on them (§5.2.1 to §5.2.6, §5.2.7 (a), (c), (d), §5.2.8, §5.3.4, §5.4, §5.5.2 (c),
+  §5.5.3, §6.2.2 to §6.2.6, §6.2.7 (b), the first clause of §6.3.7): Tau Ceti's
+  `MarkedSSet.markedAnodyneExtensions` is the right-handed class, and
+  the left-handed class over `B⁺`, its generating set (§5.2.3), the functor `μ` and the relative mapping
+  objects `Map^♭_S`, `Map^♯_S` (§5.4.1) are constructions of this roadmap in neither library;
+* the statements comparing two model structures or naming their weak equivalences (§5.3.3, §5.5.1,
+  §5.5.2 (d), the last clause of §6.3.5, §6.4.2 (a) to (c)): the file states each model structure as an
+  existence statement `∃ M`, which gives no term to compare and no class of weak equivalences to name.
 -/
 
 @[expose] public section
 
-universe u
+universe w u
 
 namespace TauCetiRoadmap.InfinityCategoryTheory.CartesianFibrations
 
@@ -84,20 +104,20 @@ open CategoryTheory Limits MonoidalCategory MonoidalClosed Simplicial SSet TauCe
 
 /-! ## Layer 1: Cartesian edges and cartesian fibrations -/
 
-/-- README §1.3.1: an edge is locally `q`-cartesian when, in every pullback of `q` along the edge
+/-- README §1.2.7: an edge is locally `q`-cartesian when, in every pullback of `q` along the edge
 `q(e) : Δ[1] ⟶ S`, the edges lying over `e` are cartesian. -/
 def IsLocallyCartesian {X S : SSet.{u}} {x y : X _⦋0⦌} (e : Edge x y) (q : X ⟶ S) : Prop :=
   ∀ ⦃X' : SSet.{u}⦄ (t : X' ⟶ X) (q' : X' ⟶ Δ[1]),
     IsPullback t q' q (yonedaEquiv.symm (e.map q).edge) →
       ∀ ⦃x' y' : X' _⦋0⦌⦄ (e' : Edge x' y'), (e'.map t).edge = e.edge → e'.IsCartesian q'
 
-/-- README §1.3.1, dual form. -/
+/-- README §1.2.7, dual form. -/
 def IsLocallyCoCartesian {X S : SSet.{u}} {x y : X _⦋0⦌} (e : Edge x y) (q : X ⟶ S) : Prop :=
   ∀ ⦃X' : SSet.{u}⦄ (t : X' ⟶ X) (q' : X' ⟶ Δ[1]),
     IsPullback t q' q (yonedaEquiv.symm (e.map q).edge) →
       ∀ ⦃x' y' : X' _⦋0⦌⦄ (e' : Edge x' y'), (e'.map t).edge = e.edge → e'.IsCoCartesian q'
 
-/-- README §1.3.1, sanity check of the definition `IsLocallyCartesian`: cartesian edges are locally
+/-- README §1.2.7, sanity check of the definition `IsLocallyCartesian`: cartesian edges are locally
 cartesian (Kerodon, Rem. 5.1.3.3, tag 01U0). It follows from the library's base change for cartesian edges. -/
 theorem isLocallyCartesian_of_isCartesian {X S : SSet.{u}} {x y : X _⦋0⦌} (e : Edge x y) (q : X ⟶ S)
     (h : e.IsCartesian q) : IsLocallyCartesian e q := by
@@ -110,29 +130,37 @@ theorem isCartesian_comp_iff {C D E : SSet.{u}} (p : C ⟶ D) (q : D ⟶ E) [Inn
     e.IsCartesian p ↔ e.IsCartesian (p ≫ q) := by
   sorry
 
-/-- README §1.4.4: cartesian fibrations are detected over simplices (Kerodon, Prop. 5.1.4.8, tag 023J). -/
+/-- README §1.3.4: cartesian fibrations are detected over simplices (Kerodon, Prop. 5.1.4.8, tag 023J). -/
 theorem cartesianFibration_iff_forall_simplex {X S : SSet.{u}} (q : X ⟶ S) :
     CartesianFibration q ↔
       ∀ (n : ℕ) (σ : Δ[n] ⟶ S) ⦃X' : SSet.{u}⦄ (t : X' ⟶ X) (q' : X' ⟶ Δ[n]),
         IsPullback t q' q σ → CartesianFibration q' := by
   sorry
 
-/-- README §1.4.9: right fibrations are the cartesian fibrations with Kan fibers (Kerodon, Prop. 5.1.4.15,
+/-- README §1.3.9: right fibrations are the cartesian fibrations with Kan fibers (Kerodon, Prop. 5.1.4.15,
 tag 01UM). -/
 theorem rightFibration_iff_cartesianFibration_and_kanComplex_fiber {X S : SSet.{u}} (q : X ⟶ S) :
     RightFibration q ↔ CartesianFibration q ∧ ∀ s : S _⦋0⦌, KanComplex (fiber q s : SSet) := by
   sorry
 
-/-- README §1.4.11: cartesian edges of a composite of cartesian fibrations (Kerodon, Prop. 5.1.4.14,
+/-- README §1.3.11: cartesian edges of a composite of cartesian fibrations (Kerodon, Prop. 5.1.4.14,
 tag 01UL). -/
 theorem isCartesian_comp_iff_of_cartesianFibration {X Y Z : SSet.{u}} (p : X ⟶ Y) (q : Y ⟶ Z)
     [CartesianFibration p] [CartesianFibration q] {x y : X _⦋0⦌} (e : Edge x y) :
     e.IsCartesian (p ≫ q) ↔ e.IsCartesian p ∧ (e.map p).IsCartesian q := by
   sorry
 
-/-- README §1.5.4: exponentiation (Kerodon, Thm 5.2.1.1, tag 01VG), cocartesian form. -/
+/-- README §1.4.4: exponentiation (Kerodon, Thm 5.2.1.1, tag 01VG), cocartesian form, clause (1′). -/
 theorem coCartesianFibration_ihom_map {X S : SSet.{u}} (p : X ⟶ S) [CoCartesianFibration p]
     (B : SSet.{u}) : CoCartesianFibration ((ihom B).map p) := by
+  sorry
+
+/-- README §1.4.4, clause (2′) (Kerodon, Thm 5.2.1.1, tag 01VG): for a cocartesian fibration `p`, an edge of
+`Fun(B, X)` is cocartesian for postcomposition with `p` if and only if its value at every vertex `b` of `B`,
+its image under evaluation `SSet.evalAt b X`, is `p`-cocartesian. -/
+theorem isCoCartesian_ihom_map_iff {X S : SSet.{u}} (p : X ⟶ S) [CoCartesianFibration p]
+    (B : SSet.{u}) {x y : ((ihom B).obj X) _⦋0⦌} (e : Edge x y) :
+    e.IsCoCartesian ((ihom B).map p) ↔ ∀ b : B _⦋0⦌, (e.map (SSet.evalAt b X)).IsCoCartesian p := by
   sorry
 
 /-! ## Layer 2: Locally cartesian fibrations and equivalences over a base -/
@@ -191,6 +219,33 @@ def IsEquivalenceOverBase {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) (F : C 
     ∃ e : Edge ((ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨G ≫ F, by rw [Category.assoc, hF, hG]⟩)
         ((ihomOver.obj₀Equiv (p := V) (f := V)).symm ⟨𝟙 D, Category.id_comp V⟩), e.IsEquivalence
 
+/-- Part InfinityCategoryFoundations, README §7.3.3 (Kerodon, Def. 4.5.4.1, tag 01E8), copied from that Part's
+prototype: a morphism `f : A ⟶ B` of simplicial sets is a categorical equivalence when precomposition with `f`
+induces a bijection on isomorphism classes of functors `B ⟶ C`, `A ⟶ C`, for every ∞-category `C`. -/
+def categoricalEquivalences : MorphismProperty SSet.{u} := fun _ _ f ↦
+  ∀ (C : SSet.{u}) [Quasicategory C],
+    Function.Bijective (SSet.mapπ₀ (SSet.core.map ((MonoidalClosed.pre f).app C)))
+
+/-- Part InfinityCategoryFoundations, README §7.3.5 (Kerodon, Def. 4.5.6.5, tag 01FV), copied from that Part's
+prototype: isofibrations of simplicial sets, the maps with the right lifting property against every
+monomorphism which is a categorical equivalence. -/
+def isofibrations : MorphismProperty SSet.{u} :=
+  (MorphismProperty.monomorphisms SSet.{u} ⊓ categoricalEquivalences.{u}).rlp
+
+/-- README §2.3.2 (1) (Kerodon, Prop. 5.1.7.5, tag 0285): an equivalence of inner fibrations over `E` is a
+categorical equivalence. -/
+theorem categoricalEquivalences_of_isEquivalenceOverBase {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E)
+    [InnerFibration U] [InnerFibration V] (F : C ⟶ D) (hF : F ≫ V = U)
+    (h : IsEquivalenceOverBase U V F hF) : categoricalEquivalences F := by
+  sorry
+
+/-- README §2.3.2 (2) (Kerodon, Prop. 5.1.7.5, tag 0285): between isofibrations of simplicial sets, a
+categorical equivalence over `E` is an equivalence of inner fibrations over `E`. -/
+theorem isEquivalenceOverBase_of_categoricalEquivalences {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E)
+    (hU : isofibrations U) (hV : isofibrations V)
+    (F : C ⟶ D) (hF : F ≫ V = U) (h : categoricalEquivalences F) : IsEquivalenceOverBase U V F hF := by
+  sorry
+
 /-- README §2.3.10: the fiberwise criterion for equivalences of locally cartesian fibrations (Kerodon,
 Prop. 5.1.7.15, tag 028B; HTT, Cor. 2.4.4.4). -/
 theorem isEquivalenceOverBase_iff {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E) [LocallyCartesianFibration U]
@@ -203,9 +258,21 @@ theorem isEquivalenceOverBase_iff {C D E : SSet.{u}} (U : C ⟶ E) (V : D ⟶ E)
 
 /-! ## Layer 3: Covariant transport and fibrations over `Δ[1]` -/
 
-/-- README §3.1.6: existence of covariant transport (Kerodon, Prop. 5.2.2.8, tag 01VS). -/
+/-- README §3.1.6 (1): existence of covariant transport (Kerodon, Prop. 5.2.2.8, tag 01VS). -/
 theorem nonempty_coCartesianTransport {X S : SSet.{u}} (p : X ⟶ S) [CoCartesianFibration p]
     {s t : S _⦋0⦌} (e : Edge s t) : Nonempty (CoCartesianTransport p e) := by
+  sorry
+
+/-- README §3.1.6 (2): uniqueness of covariant transport (Kerodon, Prop. 5.2.2.8, tag 01VS). Given a
+covariant transport `T` along `e`, a functor `F'` of fibers is the functor of a covariant transport along `e`
+if and only if it is isomorphic to `T.functor` as a vertex of `Fun(X_s, X_t)`. The implication from left to
+right is Tau Ceti's `SSet.CoCartesianTransport.exists_isEquivalence`. -/
+theorem exists_coCartesianTransport_functor_eq_iff {X S : SSet.{u}} (p : X ⟶ S) [CoCartesianFibration p]
+    {s t : S _⦋0⦌} {e : Edge s t} (T : CoCartesianTransport p e)
+    (F' : (fiber p s : SSet) ⟶ (fiber p t : SSet)) :
+    (∃ T' : CoCartesianTransport p e, T'.functor = F') ↔
+      ∃ α : Edge ((SSet.ihomObj₀Equiv _ _).symm T.functor) ((SSet.ihomObj₀Equiv _ _).symm F'),
+        α.IsEquivalence := by
   sorry
 
 /-! ## Layer 5: Marked simplicial sets and the cocartesian and cartesian model structures -/
@@ -222,14 +289,163 @@ theorem markedAnodyneExtensions_lastEdgeHornι_zero :
     MarkedSSet.markedAnodyneExtensions (MarkedSSet.lastEdgeHornι.{u} 0) := by
   sorry
 
+open HomotopicalAlgebra in
+/-- README §5.3.1 (a) and §5.3.2 (Nguyen, Thm 4.29; HTT, Prop. 3.1.3.7): for a simplicial set `S` there is a
+model structure on marked simplicial sets over `S^♯` whose cofibrations are the morphisms with monomorphic
+underlying map and whose fibrant objects are the `X^♮ ⟶ S^♯` for `X ⟶ S` a cocartesian fibration, that is the
+objects whose underlying map is a cocartesian fibration and whose marked edges are exactly its cocartesian
+edges. -/
+theorem exists_coCartesianModelCategory (S : SSet.{u}) :
+    ∃ M : ModelCategory (Over (MarkedSSet.sharp.obj S)),
+      @cofibrations _ _ M.categoryWithCofibrations =
+        (fun _ _ f ↦ Mono (MarkedSSet.forget.map f.left)) ∧
+      ∀ X : Over (MarkedSSet.sharp.obj S), @IsFibrant _ _ M.categoryWithFibrations _ X ↔
+        CoCartesianFibration (MarkedSSet.forget.map X.hom) ∧
+          ∀ e : X.left.toSSet _⦋1⦌, e ∈ X.left.marked ↔
+            (Edge.mk' e).IsCoCartesian (MarkedSSet.forget.map X.hom) := by
+  sorry
+
+open HomotopicalAlgebra in
+/-- README §5.3.1 (a), §5.3.2 and §5.2.7 (b), cartesian form (HTT, Prop. 3.1.3.7, Prop. 3.1.1.6): the cartesian
+model structure over `S^♯` has the morphisms with monomorphic underlying map as cofibrations, and its fibrant
+objects are the `X^♮ ⟶ S^♯` for `X ⟶ S` a cartesian fibration, with the cartesian edges marked; equivalently
+the objects whose structure map has the right lifting property against Tau Ceti's
+`MarkedSSet.markedAnodyneExtensions`, which are the marked right anodyne extensions. -/
+theorem exists_cartesianModelCategory (S : SSet.{u}) :
+    ∃ M : ModelCategory (Over (MarkedSSet.sharp.obj S)),
+      @cofibrations _ _ M.categoryWithCofibrations =
+        (fun _ _ f ↦ Mono (MarkedSSet.forget.map f.left)) ∧
+      ∀ X : Over (MarkedSSet.sharp.obj S),
+        (@IsFibrant _ _ M.categoryWithFibrations _ X ↔
+          CartesianFibration (MarkedSSet.forget.map X.hom) ∧
+            ∀ e : X.left.toSSet _⦋1⦌, e ∈ X.left.marked ↔
+              (Edge.mk' e).IsCartesian (MarkedSSet.forget.map X.hom)) ∧
+        (@IsFibrant _ _ M.categoryWithFibrations _ X ↔
+          (MarkedSSet.markedAnodyneExtensions).rlp X.hom) := by
+  sorry
+
+open HomotopicalAlgebra in
+/-- README §5.3.1 (a), (b), cartesian form, with §5.2.7 (b) (Nguyen, Thm 4.29; HTT, Prop. 3.1.1.6): for
+every marked simplicial set `B⁺` the cartesian model structure on marked simplicial sets over `B⁺` has the
+morphisms with monomorphic underlying map as cofibrations, and its fibrant objects are the marked right
+fibrations `X⁺ ⟶ B⁺`, that is the objects whose structure map has the right lifting property against Tau
+Ceti's `MarkedSSet.markedAnodyneExtensions`. -/
+theorem exists_cartesianModelCategory_of_marked (B : MarkedSSet.{u}) :
+    ∃ M : ModelCategory (Over B),
+      @cofibrations _ _ M.categoryWithCofibrations =
+        (fun _ _ f ↦ Mono (MarkedSSet.forget.map f.left)) ∧
+      ∀ X : Over B, @IsFibrant _ _ M.categoryWithFibrations _ X ↔
+        (MarkedSSet.markedAnodyneExtensions).rlp X.hom := by
+  sorry
+
 /-! ## Layer 6: Exponentiability, base change and extension -/
 
+/-- README §6.3.1 (Kerodon, Prop. 5.6.7.2, tag 029E; Cisinski–Nguyen, Cor. 2.5): a cocartesian fibration over
+`K` extends along a monomorphism `i : K ⟶ L` which is a categorical equivalence: it is the pullback along `i` of
+a cocartesian fibration over `L`. The smallness clause is
+`exists_isPullback_coCartesianFibration_of_categoricalEquivalence_of_hasCardinalLT`. -/
+theorem exists_isPullback_coCartesianFibration_of_categoricalEquivalence {K L X : SSet.{u}} (i : K ⟶ L)
+    [Mono i] (hi : categoricalEquivalences i) (p : X ⟶ K) [CoCartesianFibration p] :
+    ∃ (Y : SSet.{u}) (q : Y ⟶ L) (j : X ⟶ Y), CoCartesianFibration q ∧ IsPullback j p q i := by
+  sorry
+
+/-- README §6.3.1, smallness clause (Cisinski–Nguyen, Cor. 2.5 with Rem. 3.6): for an uncountable regular cardinal `κ`,
+if the pullbacks of `p` to simplices are `κ`-small, the extension `q` can be chosen with the same property.
+`κ`-small means `HasCardinalLT` on nondegenerate simplices (Part InfinityCategoryFoundations, README §14.1.1). -/
+theorem exists_isPullback_coCartesianFibration_of_categoricalEquivalence_of_hasCardinalLT
+    {K L X : SSet.{u}} (i : K ⟶ L) [Mono i] (hi : categoricalEquivalences i) (p : X ⟶ K)
+    [CoCartesianFibration p] (κ : Cardinal.{w}) (hκ : Cardinal.aleph0 < κ) (hκr : κ.IsRegular)
+    (hp : ∀ (n : ℕ) (σ : Δ[n] ⟶ K) ⦃X' : SSet.{u}⦄ (t : X' ⟶ X) (p' : X' ⟶ Δ[n]),
+      IsPullback t p' p σ → HasCardinalLT X'.N κ) :
+    ∃ (Y : SSet.{u}) (q : Y ⟶ L) (j : X ⟶ Y), CoCartesianFibration q ∧ IsPullback j p q i ∧
+      ∀ (n : ℕ) (σ : Δ[n] ⟶ L) ⦃Y' : SSet.{u}⦄ (t : Y' ⟶ Y) (q' : Y' ⟶ Δ[n]),
+        IsPullback t q' q σ → HasCardinalLT Y'.N κ := by
+  sorry
+
 /-- README §6.3.2: every cocartesian fibration is a pullback of a cocartesian fibration of ∞-categories
-along an inner anodyne map (Kerodon, Cor. 5.6.7.3, tag 029F). -/
+along an inner anodyne map, which is a left fibration if the given one is (Kerodon, Cor. 5.6.7.3, tag 029F;
+Rem. 5.6.7.4, tag 02LR). -/
 theorem exists_isPullback_coCartesianFibration_of_quasicategory {E₀ C₀ : SSet.{u}} (U₀ : E₀ ⟶ C₀)
     [CoCartesianFibration U₀] :
     ∃ (E C : SSet.{u}) (U : E ⟶ C) (F : C₀ ⟶ C) (G : E₀ ⟶ E),
-      Quasicategory C ∧ CoCartesianFibration U ∧ innerAnodyneExtensions F ∧ IsPullback G U₀ U F := by
+      Quasicategory C ∧ CoCartesianFibration U ∧ innerAnodyneExtensions F ∧ IsPullback G U₀ U F ∧
+        (LeftFibration U₀ → LeftFibration U) := by
+  sorry
+
+/-- README §6.3.3 (Kerodon, Cor. 5.6.7.5, tag 029G; HTT, Prop. 3.3.1.7): a cocartesian fibration of
+simplicial sets is an isofibration of simplicial sets. -/
+theorem isofibrations_of_coCartesianFibration {E C : SSet.{u}} (U : E ⟶ C) [CoCartesianFibration U] :
+    isofibrations U := by
+  sorry
+
+/-- README §6.3.4 (Kerodon, Cor. 5.6.7.6, tag 029H): a cocartesian fibration `U : E ⟶ C` of simplicial sets is
+exponentiable. For maps `g : C′ ⟶ C` and a categorical equivalence `f : C″ ⟶ C′`, the map induced by `f` from
+the pullback of `U` along `f ≫ g` to its pullback along `g` is a categorical equivalence. -/
+theorem categoricalEquivalences_of_isPullback_coCartesianFibration {E C C' C'' E' E'' : SSet.{u}}
+    (U : E ⟶ C) [CoCartesianFibration U] (g : C' ⟶ C) (f : C'' ⟶ C') (hf : categoricalEquivalences f)
+    {t' : E' ⟶ E} {U' : E' ⟶ C'} (h' : IsPullback t' U' U g) {t'' : E'' ⟶ E'} {U'' : E'' ⟶ C''}
+    (h'' : IsPullback t'' U'' U' f) : categoricalEquivalences t'' := by
+  sorry
+
+/-- README §6.3.5 (Kerodon, Cor. 5.6.7.8, tag 029K), first clause: a morphism over `C` between cocartesian
+fibrations of simplicial sets is an equivalence of inner fibrations over `C` if and only if it is a categorical
+equivalence. The second clause is `isCoCartesian_map_of_categoricalEquivalences`; the last, on cocartesian
+equivalences over `C^♯`, is not stated. -/
+theorem isEquivalenceOverBase_iff_categoricalEquivalences {C D E : SSet.{u}} (V : D ⟶ C) (U : E ⟶ C)
+    [CoCartesianFibration V] [CoCartesianFibration U] (F : D ⟶ E) (hF : F ≫ U = V) :
+    IsEquivalenceOverBase V U F hF ↔ categoricalEquivalences F := by
+  sorry
+
+/-- README §6.3.5 (Kerodon, Cor. 5.6.7.8, tag 029K), second clause: a categorical equivalence `F` over
+`C` between cocartesian fibrations of simplicial sets carries `V`-cocartesian edges to `U`-cocartesian edges
+and is a categorical equivalence on every fiber. -/
+theorem isCoCartesian_map_of_categoricalEquivalences {C D E : SSet.{u}} (V : D ⟶ C) (U : E ⟶ C)
+    [CoCartesianFibration V] [CoCartesianFibration U] (F : D ⟶ E) (hF : F ≫ U = V)
+    (h : categoricalEquivalences F) :
+    (∀ ⦃x y : D _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian V → (e.map F).IsCoCartesian U) ∧
+      ∀ c : C _⦋0⦌, categoricalEquivalences (fiber.map F hF c) := by
+  sorry
+
+/-- Part InfinityCategoryFoundations, README §14.2.1 (Kerodon, Def. 4.9.5.1, tag 03SJ), copied from that Part's
+prototype: essentially `κ`-small simplicial sets, for an uncountable cardinal `κ`. -/
+def IsEssentiallyCardinalSmall (C : SSet.{u}) (κ : Cardinal.{w}) : Prop :=
+  Cardinal.aleph0 < κ ∧ ∃ (D : SSet.{u}) (_ : SSet.Quasicategory D) (f : C ⟶ D),
+    categoricalEquivalences f ∧ HasCardinalLT D.N κ
+
+/-- README §6.3.6 (Kerodon, Cor. 5.6.7.7, tag 03TX): for an uncountable regular cardinal `κ` and a cocartesian
+fibration `U : E ⟶ C` of simplicial sets with `C` essentially `κ`-small, `E` is essentially `κ`-small if and
+only if every fiber of `U` is. -/
+theorem isEssentiallyCardinalSmall_iff_forall_fiber {E C : SSet.{u}} (U : E ⟶ C) [CoCartesianFibration U]
+    (κ : Cardinal.{w}) (hκ : Cardinal.aleph0 < κ) (hκr : κ.IsRegular)
+    (hC : IsEssentiallyCardinalSmall C κ) :
+    IsEssentiallyCardinalSmall E κ ↔ ∀ c : C _⦋0⦌, IsEssentiallyCardinalSmall (fiber U c : SSet) κ := by
+  sorry
+
+/-- README §6.3.7, second clause (Cisinski–Nguyen, Prop. 2.7): let `i : K ⟶ L` be a monomorphism which is a
+categorical equivalence and `p : X ⟶ L`, `q : Y ⟶ L` cocartesian fibrations, with pullbacks `p₀ : X₀ ⟶ K` and
+`q₀ : Y₀ ⟶ K` along `i`. Every morphism `f₀ : X₀ ⟶ Y₀` over `K` which carries `p₀`-cocartesian edges to
+`q₀`-cocartesian edges extends to a morphism `f : X ⟶ Y` over `L` which carries `p`-cocartesian edges to
+`q`-cocartesian edges. The first clause, on marked left anodyne maps, is not stated. -/
+theorem exists_extension_of_categoricalEquivalence {K L X Y X₀ Y₀ : SSet.{u}} (i : K ⟶ L) [Mono i]
+    (hi : categoricalEquivalences i) (p : X ⟶ L) (q : Y ⟶ L) [CoCartesianFibration p]
+    [CoCartesianFibration q] {jX : X₀ ⟶ X} {p₀ : X₀ ⟶ K} (hX : IsPullback jX p₀ p i) {jY : Y₀ ⟶ Y}
+    {q₀ : Y₀ ⟶ K} (hY : IsPullback jY q₀ q i) (f₀ : X₀ ⟶ Y₀) (hf₀ : f₀ ≫ q₀ = p₀)
+    (hcc : ∀ ⦃x y : X₀ _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian p₀ → (e.map f₀).IsCoCartesian q₀) :
+    ∃ f : X ⟶ Y, f ≫ q = p ∧ jX ≫ f = f₀ ≫ jY ∧
+      ∀ ⦃x y : X _⦋0⦌⦄ (e : Edge x y), e.IsCoCartesian p → (e.map f).IsCoCartesian q := by
+  sorry
+
+open HomotopicalAlgebra in
+/-- README §6.4.2, existence clause (HTT, Prop. 3.1.5.2, in dual form): for a simplicial set `S` there is a
+model structure on marked simplicial sets over `S^♯` whose cofibrations are the morphisms with monomorphic
+underlying map and whose fibrant objects are the `X^♯ ⟶ S^♯` for `X ⟶ S` a left fibration, that is the objects
+whose underlying map is a left fibration and all of whose edges are marked. -/
+theorem exists_localizedCoCartesianModelCategory (S : SSet.{u}) :
+    ∃ M : ModelCategory (Over (MarkedSSet.sharp.obj S)),
+      @cofibrations _ _ M.categoryWithCofibrations =
+        (fun _ _ f ↦ Mono (MarkedSSet.forget.map f.left)) ∧
+      ∀ X : Over (MarkedSSet.sharp.obj S), @IsFibrant _ _ M.categoryWithFibrations _ X ↔
+        LeftFibration (MarkedSSet.forget.map X.hom) ∧ ∀ e : X.left.toSSet _⦋1⦌, e ∈ X.left.marked := by
   sorry
 
 /-! ## Layer 7: Discrete fibrations, parametrized transport, path fibrations and minimal fibrations -/
@@ -283,7 +499,7 @@ def IsMinimalInnerFibration {E C : SSet.{u}} (U : E ⟶ C) : Prop :=
 /-- README §7.5.6: existence of minimal models (Kerodon, Prop. 5.3.8.11, tag 05PY; HTT, Prop. 2.3.3.8). Every
 inner fibration `U : E ⟶ C` restricts to a minimal inner fibration on a simplicial subset `E₀ ⊆ E` whose
 inclusion is an equivalence of inner fibrations over `C`. The consequence for categorical equivalences after base
-change is not stated, for want of categorical equivalences of simplicial sets in the libraries. -/
+change is not stated here; it reads with `categoricalEquivalences` above. -/
 theorem exists_isMinimalInnerFibration {E C : SSet.{u}} (U : E ⟶ C) [InnerFibration U] :
     ∃ E₀ : E.Subcomplex, IsMinimalInnerFibration (E₀.ι ≫ U) ∧
       IsEquivalenceOverBase (E₀.ι ≫ U) U E₀.ι rfl := by
