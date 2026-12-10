@@ -105,10 +105,12 @@ body:
         - AxKochenErshov
         - BackwardErrorAnalysisOfMatrixAlgorithms
         - BallQuotientsAndComplexHyperbolicLattices
+        - BallsIntoBinsAndTwoChoices
         - BanachAlgebras
         - BanachSpaceTheory
         - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
+        - BeilinsonFlach
         - BelyiMaps
         - BernoulliPercolation
         - BestArmIdentification
@@ -223,6 +225,7 @@ body:
         - DGFloerPartII
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
+        - DefectOfValuedFields
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
         - DeligneWeightsAndPurity
@@ -830,6 +833,7 @@ body:
         - RiemannianManifoldsWithConvexBoundary
         - RiffleShufflesAndFiniteFieldPolynomials
         - RigidAnalyticGeometry
+        - RiskMeasures
         - RobustnessCertificates
         - RootSystemsPartII
         - RotationDiscrepancy
