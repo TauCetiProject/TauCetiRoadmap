@@ -1161,7 +1161,7 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
     `xUx⁻¹ ∩ G^{(v)} = y U^{(v)} y⁻¹`, where `y = ι_v(p_v(x))⁻¹ x ∈ G^{(v)}`, so conjugation by an
     `x` with `p_v(x) = 1` keeps `U_v` and conjugation by an `x ∈ ι_v(G(F_v))` keeps `U^{(v)}`;
     and if `p_v(U) = U_v`, then `p_v(xUx⁻¹) = ι_v⁻¹(xUx⁻¹)`;
-  - if `U` is compact open with `p_v(U) = U_v`, then `U_v` is compact open in `G(F_v)` and
+  - if `U` is compact open, then `U_v` is compact open in `G(F_v)` and
     `U^{(v)}` is compact open in `G^{(v)}`; conversely `ι_v(A) B` is compact open for compact open
     `A ≤ G(F_v)` and `B ≤ G^{(v)}`;
   - for compact open `U` and an integral model `𝓗` of `H`, `p_v(U) = U_v = 𝓗(𝒪_v)` for all but
