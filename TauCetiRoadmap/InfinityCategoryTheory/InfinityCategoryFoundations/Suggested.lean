@@ -141,7 +141,7 @@ def isofibrations : MorphismProperty SSet.{u} :=
   (MorphismProperty.monomorphisms SSet.{u} ⊓ categoricalEquivalences.{u}).rlp
 
 /-- README §9.4.1: the Joyal model structure, a term. -/
-noncomputable def joyalModelCategory : ModelCategory SSet.{u} := sorry
+@[instance_reducible] noncomputable def joyalModelCategory : ModelCategory SSet.{u} := sorry
 
 /-- README §9.4.1 (C). -/
 theorem joyalModelCategory_cofibrations :
@@ -228,6 +228,7 @@ theorem exists_isMinimal (X : SSet.QCat.{u}) :
 /-! ## Layer 11 -/
 
 /-- README §11.1.4: the contravariant model structure over `A`, a term. -/
+@[instance_reducible]
 noncomputable def contravariantModelCategory (A : SSet.{u}) : ModelCategory (Over A) := sorry
 
 /-- README §11.1.4: the cofibrations of the contravariant model structure are the maps whose underlying
@@ -244,6 +245,7 @@ theorem contravariantModelCategory_isFibrant_iff {A : SSet.{u}} (X : Over A) :
   sorry
 
 /-- README §11.1.5: the covariant model structure over `A`, a term. -/
+@[instance_reducible]
 noncomputable def covariantModelCategory (A : SSet.{u}) : ModelCategory (Over A) := sorry
 
 /-- README §11.1.5: the cofibrations of the covariant model structure are the maps whose underlying map
