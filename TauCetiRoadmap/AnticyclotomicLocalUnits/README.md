@@ -91,7 +91,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - The zero additive family is the coordinatewise unit 1 and has norm 1. For a base unit a viewed in a degree-p² extension its norm is a^(p²), whereas a general nonfixed unit has a product of conjugates; after tensoring N(u⊗b)=N(u)⊗b.
 - On an ω-eigenvector the projector is (p²−1)⁻¹(p²−1)=1; on an η-eigenvector with η≠ω its character sum is 0. The zero family projects to zero.
 
-*Needs:* `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §5.3; PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3.
+*Needs:* `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §5.3; PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification §0.2; `TauCeti.unitFiltration_one_isProP`; ProfiniteArithmetic §1.3.
 
 ### 0.3 Two-variable omega-unit freeness
 
@@ -165,7 +165,7 @@ At p=5, [Φ_0:Φ]=24 and Ψ_0=Φ; the first wild anticyclotomic degree is 5. The
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, LT.8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; SelmerIwasawaCohomology §4.30; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; SelmerIwasawaCohomology §§3.0, 3.22.
+The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, LT.8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification §0.2; `TauCeti.unitFiltration_one_isProP`; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; SelmerIwasawaCohomology §4.30; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; SelmerIwasawaCohomology §§3.0, 3.22.
 
 ## Layer 1: Coleman derivatives and signed units
 
@@ -1068,7 +1068,7 @@ This roadmap owns the arithmetic inverse limit and its ω-component, the inverse
 
 The general objects below have these owners; the targets here are their arithmetic applications.
 
-- The unit filtration, its compact-open topology, the principal-unit pro-p theorem and the formal-to-elliptic point homomorphism are already in Tau Ceti. LocalFieldsRamification Layer 1 specifies their local-field interface; ProfiniteArithmetic §1.3 supplies continuous p-adic scalar powers. No second filtration, formal-point homomorphism or scalar-power construction is defined here.
+- The unit filtration, its compact-open topology, the principal-unit pro-p theorem and the formal-to-elliptic point homomorphism are already in Tau Ceti. LocalFieldsRamification's supplier contracts name the local-field declarations among them, and its §0.2 states the norm inclusion on the unit filtration; ProfiniteArithmetic §1.3 supplies continuous p-adic scalar powers. No second filtration, formal-point homomorphism or scalar-power construction is defined here.
 - The completed group algebra and its compact-module action are already in Tau Ceti. PadicMeasuresIwasawaAlgebras §§1.7, 4.2–4.5 and 5.2–5.3 supply measure comparison, coefficient extension, also of compact inverse limits, the continuous one-variable O-coordinate with generator comparison, one-variable ring and module structure, and topological Nakayama. SelmerIwasawaCohomology §§3.0 and 3.22 own multivariable coordinates, their coefficient and generator changes, regular sequences, closed-subgroup quotients and continuous character twists; its §4.30 owns norm control for local units in abelian ℤ_p^r-towers. CompletedCohomologyPartII §§3.1–3.2 owns continuous coefficient duals and compact/discrete biduality. The generic algebra and generic ring-theoretic generation criterion are not targets here. Section 8.1 applies them to the actual derivative and optimal unit.
 - IntegralIwasawaTheory §7.1 owns the multiplicative determinant norm and unramified cyclotomic interpolation; ColemanPowerSeries Layer 1 supplies its explicit norm/evaluation refinements. Section 1.1 differs by its height-two formal module, rank-p² scalar algebra and π-division points.
 - LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2 own formal O-modules, logarithms, torsion, Tate modules and reciprocity, and its §0.4 the number-field models of local fields carrying the elliptic formal-point map; LT.4 owns the scalar-Frobenius and unramified Honda comparison; LT.5–LT.8 own integral lattice quotients, quasi-canonical fields, neighboring lattices and the tame/anticyclotomic field comparisons; LT.9 owns formal traces. Section 5.3 applies scalar Frobenius to cyclic-level subgroup descent, §6.1 builds modular images of the supplied quotients, and §6.3 identifies their supplied lattice orbits with the Hecke trace. None rebuilds those foundations.
@@ -1099,7 +1099,7 @@ Use `TauCeti.TateCohomology.H0IsoNormQuotient` and `TauCeti.TateCohomology.HNegO
 
 ### From TauCetiRoadmap.LocalFieldsRamification and TauCetiRoadmap.ProfiniteArithmetic
 
-LocalFieldsRamification Layers 0–3 supply native finite-extension fields, their integer rings, residue fields, principal-unit filtration/topology, pro-p property and ramification. ProfiniteArithmetic §1.3 supplies the continuous ℤ_p scalar action on abelian pro-p groups. At p=5 a degree-p² base scalar norm has exponent 25; finite Galois transport and coefficient tensoring retain that norm, not a guessed scalar endomorphism on arbitrary units.
+LocalFieldsRamification's supplier contracts name the declarations for native finite-extension fields and their topology, integer rings, residue fields, the principal-unit filtration, its pro-p property and ramification. Its §0.2 states the norm inclusion N(U(L,i))⊆U(K,⌊φ_(L/K)(i)⌋) for finite Galois L/K; each Φ_(n+1)/Φ_n is totally ramified of degree p², so φ(1)=1 and the norm maps P_(n+1) into P_n. ProfiniteArithmetic §1.3 supplies the continuous ℤ_p scalar action on abelian pro-p groups. At p=5 a degree-p² base scalar norm has exponent 25; finite Galois transport and coefficient tensoring retain that norm, not a guessed scalar endomorphism on arbitrary units.
 
 ### From TauCetiRoadmap.PadicMeasuresIwasawaAlgebras
 
