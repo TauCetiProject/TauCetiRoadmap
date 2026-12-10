@@ -29,6 +29,30 @@ multipliers, and Layer 4 joins exact-once covers to sound inventory deductions. 
 and inventory values are checks within their stated scopes, not a solution of Erdős #30 or an
 improvement of its exponent.
 
+**Implementation order.** Prove in the order the sections appear. Each section's `*Needs:*` line
+names what it takes from earlier ones, and no target needs a result proved later.
+
+1. §1.1 needs only `SidonSetsAndLinearEquations` and Mathlib: ordered rulers, `marks`, the Sidon
+   bridge, `leastRulerDiameter`. Everything after this uses those four names.
+2. §1.2–§1.3 need §1.1: the window and lag definitions, the two occupancy moments, then the ledger
+   identity. `windowVariance_split` is the only substantive step; the ledger is its substitution.
+3. §2.1–§2.2 need the `ZMod` API only, and are independent of Layer 1: planarity, oriented gaps,
+   `nextMark`, block sums, cuts, and the subgap/mex statements.
+4. §2.3 needs §2.1 and Hall–Ryser Theorem 3.1. This is the only section where the multiplier
+   theorem is invoked; the centre `c = −q ∑D` is computed, not assumed.
+5. §3.1 needs §2.1 only: gap division under an assumed invariance, with no Hall step and no
+   planarity.
+6. §3.2–§3.3 need §3.1 and Mathlib's `ordCompl`: root chains, the score maximum, the coefficient
+   system and the `q = 32768` certificate. §3.4–§3.5 then instantiate §3.3's comparison.
+7. §4.1 needs §1.1 for runs; §4.2 needs §2.1 for the cyclic word. §4.2's transfer uses planarity
+   and nothing from Layer 3.
+8. §4.3 needs §4.1 and §4.2: `CoverBound`, the rank transfer, the halving inventory, and the
+   inventory exclusion. The finite searches enter as hypotheses, so no target waits on one.
+9. §4.4 needs §4.2; §4.5 needs §4.1 and §4.3; §4.6 needs §4.3.
+
+Two consequences worth checking cheaply: `primeRoot` is used only in Layer 3, and a multiplier is
+invoked only in §2.3 — elsewhere invariance is an assumption, never a conclusion.
+
 ## Conventions
 
 - **Sets and order.** A finite set is a `Finset`. An ordered ruler with `n` gaps has `n + 1`
@@ -607,7 +631,8 @@ cutoff); `gap_division_of_invariant_not_planar` and its specialisations
 `exists_gap_prime_division` and `exists_gap_primePow_division`); `atLeastOnce_not_exactOnce_example`,
 `window_ledger_014`, `window_014_moments` and the separate `611` comparison (worked instances);
 `rotationAnchoredSuppliers_not_all_infixes` (true because `2 > 1`, not because an anchor is encoded);
-and `relaxedCoverMaximumMarks`, which no statement uses. None of them certifies an inequality, an
+`relaxedCoverMaximumMarks`, which no statement uses; and the `611` comparison, which is an anonymous
+`example` and so cannot be cited by name at all. None of them certifies an inequality, an
 optimality claim or a planar statement, and none should be cited as one.
 
 ## Worked examples
