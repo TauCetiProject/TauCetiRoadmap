@@ -407,7 +407,7 @@ Apply matrix-coefficient bounds by Ξ times powers of the proper logarithmic nor
 
 - (non-example) For split GL₂×GL₁ with both representations trivial, I(1,1)=∫_(F×)1 dt diverges; temperedness cannot be dropped.
 
-Use this interface for Normalized local forms, local relative characters and the unitary portion of the microlocal G8 obligation.
+Use this interface for Normalized local forms, local relative characters and the unitary Ξ-integrability used by QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups.
 
 ### 2.7a Polynomially weighted adjacent integrability
 
