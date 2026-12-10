@@ -11,11 +11,11 @@ by a modular tensor category and the categorical inputs named in §3.2.
 The rank-twelve target also retains its exceptional-level hypothesis.
 Numerical admissibility alone does not give higher-rank exhaustiveness.
 Section 3.3 adds the explicit finite order bound for ranks one through twelve,
-finite raw fibres of each fusion key, conditional total finiteness under an
-independently supplied fusion bound, and finite-list bookkeeping for specified
-complete branches. Section 3.3.5 gives the fixed-field proper S-unit
-reduction for a numerical fusion bound, with its independent arithmetic
-providers and effective-enumeration requirements.
+finite raw fibres of each fusion key, total finiteness conditional on the
+fusion bound derived by §3.3.5 from SubspaceTheorem §8.2 and the owned
+arithmetic adapters, and finite-list bookkeeping for specified complete
+branches. Section 3.3.5 retains those unproved adapters and the separate
+effective-enumeration requirements.
 
 ## Conventions
 
@@ -504,10 +504,11 @@ Weil construction or by conductor finiteness.
 
 #### 3.3.3 Finite raw fibres of bounded fusion keys
 
-Fix rank 1≤r≤12 and an integer H≥0. Assume independently that every
-FullAdmissible rank-r input satisfies N_ij^k≤H. Its fusion key belongs to
-the finite set `{0,…,H}^{(Fin r)^3}`. Bounds from §2.2 require its positive
-integral hypotheses and do not give this H for negative numerical dimensions.
+Fix rank 1≤r≤12 and an integer H≥0. For this counting statement assume
+that every FullAdmissible rank-r input satisfies N_ij^k≤H; §3.3.5 derives
+such a bound using SubspaceTheorem §8.2 after its owned adapters are proved.
+Each input's fusion key belongs to the finite set `{0,…,H}^{(Fin r)^3}`.
+Bounds from §2.2 require its positive integral hypotheses and do not give this H for negative numerical dimensions.
 
 For each fixed key, the spectral conditions of §1.2 and the Verlinde identity
 determine finitely many raw S matrices. Put N_i=(N_ij^k)_(j,k). The row
@@ -540,7 +541,7 @@ SpectralConditions and an exact integer key; only the twist count and
 
 *Needs:* §1.2's nonzero dimensions, symmetry and normalized orthogonality;
 Verlinde, simultaneous eigenvalue tuples and the reconstruction above;
-S²=D²C; §3.3.1's raw-order divisibility; and the independently supplied H.
+S²=D²C; §3.3.1's raw-order divisibility; and the bound H of §3.3.5.
 
 #### 3.3.4 Finite-branch classification bookkeeping
 
@@ -639,10 +640,11 @@ of the norm of an arbitrary fractional element cannot replace that hypothesis.
 For a literal NRW Cauchy norm clause, the separate adapter must first prove
 integrality and identify its norm with the field norm up to the positive power
 [K:ℚ(δ)]. The fixed K and P must cover every allowed input, not one candidate.
-For FullAdmissible data with 1≤r≤12, take K=ℚ(ζ_C), where C is the
-uniform constant of §3.3.1, and P the finite set of its prime ideals lying
+For FullAdmissible data with 1≤r≤12, write C_ord for §3.3.1's uniform
+order constant C, distinct from charge conjugation C above. Take K=ℚ(ζ_C_ord)
+and P the finite set of its prime ideals lying
 above the rational primes 2,3,5,7,11,13,17,19,23. The exact raw order N
-divides C, so ℚ(ζ_N) embeds into K and the literal §1.2 entry-integrality
+divides C_ord, so ℚ(ζ_N) embeds into K and the literal §1.2 entry-integrality
 clause puts S in its ring of integers. The literal norm-prime clause for
 δ and the relative norm power under this extension put its ideal support
 in P after the norm-to-ideal-support adapter is proved. Construct the
@@ -661,8 +663,8 @@ of positive ordered affine tuples on the same number-field and prime-ideal
 carriers. It needs no added coordinate −1 or projective scaling argument.
 Evertse's Theorem 1 is the primary mathematical source; its proper
 projective formulation is an alternative source comparison, not an extra
-native supplier constructed here. SubspaceTheorem is a roadmap owner
-on main: its stated theorem remains a proof obligation of that supplier.
+native supplier constructed here. SubspaceTheorem §8.2 states the affine
+unit-equation theorem; its proof remains an obligation of that supplier.
 Since d_0=1,
 δ=1/x_0 and d_i²=x_i/x_0; each real nonzero d_i has only its two sign choices.
 Thus the actual real dimension tuples belong to a finite set B.
@@ -712,7 +714,8 @@ finiteness is owned by SubspaceTheorem §8.2.
 ## Ownership, references and credits
 
 Mathlib supplies cyclotomic fields and finite matrices. SubspaceTheorem §8.2
-on roadmap main supplies nondegenerate affine unit-equation finiteness.
+states nondegenerate affine unit-equation finiteness, with its proof obligation
+retained.
 This roadmap owns
 numerical admissibility, raw equivalence, linear lifts and numerical
 classification reductions under their stated hypotheses. BraidedFusionAndModularData
