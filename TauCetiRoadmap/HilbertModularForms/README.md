@@ -142,6 +142,8 @@ read the matrix and its nonzero determinant. Define the componentwise action thr
 *Needs:* Mathlib `UpperHalfPlane.glAction`, the displayed Möbius declarations,
 `Matrix.GeneralLinearGroup.map`; Tau Ceti `NumberField.IsTotallyPositive`.
 
+*In Tau Ceti:* `TauCeti.HilbertModularForm.UpperHalfSpace`, `NumberField.InfinitePlace.realEmbedding`, `NumberField.InfinitePlace.toGLReal`, `TauCeti.HilbertModularForm.gl2Pos`, `TauCeti.HilbertModularForm.entry`, `TauCeti.HilbertModularForm.det₀`, `TauCeti.HilbertModularForm.smul_apply`, `TauCeti.HilbertModularForm.coe_smul_apply`, `TauCeti.HilbertModularForm.im_smul_apply`, `TauCeti.HilbertModularForm.forall_smul_eq_self_iff`, `TauCeti.HilbertModularForm.mdifferentiable_const_smul`.
+
 ### 0.2 Holomorphy on ℍ^Σ
 
 Define `IsHolomorphic` by complex differentiability of the coordinatewise
@@ -173,6 +175,8 @@ Define `IsHolomorphic` by complex differentiability of the coordinatewise
 *Needs:* §0.1; Mathlib `UpperHalfPlane.ofComplex`, `UpperHalfPlane.mdifferentiable_iff`,
 `piChartedSpace`, and the Cauchy declarations above.
 
+*In Tau Ceti:* `TauCeti.HilbertModularForm.IsHolomorphic`, `TauCeti.HilbertModularForm.IsHolomorphic.add`, `TauCeti.HilbertModularForm.IsHolomorphic.mul`, `TauCeti.HilbertModularForm.IsHolomorphic.const_smul`, `TauCeti.HilbertModularForm.IsHolomorphic.comp_smul`, `TauCeti.HilbertModularForm.isHolomorphic_iff_mdifferentiable`, `TauCeti.HilbertModularForm.isHolomorphic_expTrace`, `TendstoLocallyUniformlyOn.differentiableOn_of_locallyCompactSpace` (the predicate, its algebra and invariance under the action, its agreement with manifold differentiability, the exponentials, and locally uniform limits on an open subset of a finite-dimensional space; the Cauchy bounds are not among them).
+
 ### 0.3 The weight-k slash
 
 Define `Weight` as an integer vector with common parity, `Weight.IsParallel` as
@@ -201,6 +205,8 @@ Define `slash` by the arithmetic formula in Conventions (Dembélé–Voight,
 
 *Needs:* §§0.1–0.2; Mathlib `UpperHalfPlane.denom_cocycle`,
 `ModularForm.slash_def`, finite nonempty infinite places.
+
+*In Tau Ceti:* `TauCeti.HilbertModularForm.Weight`, `TauCeti.HilbertModularForm.Weight.IsParallel`, `TauCeti.HilbertModularForm.Weight.top`, `TauCeti.HilbertModularForm.Weight.m`, `TauCeti.HilbertModularForm.Weight.exists_apply_eq_top`, `TauCeti.HilbertModularForm.Weight.m_nonneg`, `TauCeti.HilbertModularForm.Weight.apply_add_two_mul_m`, `TauCeti.HilbertModularForm.slashFactor`, `TauCeti.HilbertModularForm.slash_def`, `TauCeti.HilbertModularForm.slashFactor_mul`, `TauCeti.HilbertModularForm.slashLinearMap`, `TauCeti.HilbertModularForm.slash_scalar`, `TauCeti.HilbertModularForm.mdifferentiable_slash`, `TauCeti.HilbertModularForm.slash_parallel_prod_apply`.
 
 ### 0.4 The unitary normalization
 
