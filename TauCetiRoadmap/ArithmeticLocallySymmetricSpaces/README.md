@@ -828,9 +828,22 @@ involution is Cartan iff `(X, Y) ↦ −B(X, dθ(Y))` is positive definite. For 
 criterion tests only the derived subgroup; compactness of the twisted central torus is a separate
 condition.
 
-`Suggested.lean` defines `IsCartanInvolution` on Tau Ceti's finite-type coordinate Hopf algebras,
-that is, on affine real algebraic groups, by compactness of the twisted complex points in the
-evaluation topology, which for finite type is the usual topology on complex points. Its
+*In Tau Ceti:* `TauCeti.IsCartanInvolution`, the same predicate on every real coordinate Hopf
+algebra, finite type not assumed; for the transpose-inverse item,
+`TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeCoordinateIso` (`GL_n`),
+`TauCeti.GeneralLinear.toConv_comp_inverseTransposeCoordinateIso_eq_self_iff` (its fixed points are
+the orthogonal matrices) and `TauCeti.GeneralLinear.isCartanInvolution_inverseTransposeQuotientIso`
+(a closed subgroup of `GL_n` stable under transpose); for the product item,
+`TauCeti.isCartanInvolution_tensorProductCongr_iff`; for the Checks below,
+`TauCeti.SpecialLinear.isCartanInvolution_innerConjugationIso_S_inv` (`SL_2`),
+`TauCeti.isCartanInvolution_refl_iff` (the identity is Cartan exactly when the real points are
+compact) and `TauCeti.GeneralLinear.not_isCartanInvolution_refl` (`GL_n`, `n ≠ 0`). Existence,
+conjugacy, the restriction-of-scalars clause of the product item, the Killing-form criterion and
+the fact that the identity is the only Cartan involution when `G(ℝ)` is compact are not among them.
+
+`Suggested.lean` uses Tau Ceti's `TauCeti.IsCartanInvolution` on finite-type coordinate Hopf
+algebras, that is, on affine real algebraic groups, where it asks compactness of the twisted complex
+points in the evaluation topology, which for finite type is the usual topology on complex points. Its
 `IsCartanInvolution.exists` states existence for every connected reductive real algebraic group,
 and `IsCartanInvolution.conj` states conjugacy by a real point. The latter uses Tau Ceti's
 `CommHopfAlgCat.innerConjugationIso`, retaining the contravariance of coordinate pullback.

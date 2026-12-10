@@ -1,6 +1,7 @@
 import Mathlib
 import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.InnerConjugation
+import TauCeti.Algebra.AlgebraicGroup.CartanInvolution
 
 /-!
 # Arithmetic locally symmetric spaces: headline target signatures
@@ -11,9 +12,11 @@ finishes neither a layer nor the roadmap.
 
 The ALS.0.1 existence and conjugacy theorems for Cartan involutions are stated below for every
 connected reductive real algebraic group, using Tau Ceti's finite-type coordinate Hopf algebras,
-its reductivity predicate and its algebraic inner conjugation. The compact-twist definition uses
-actual complex algebra-valued points. Their evaluation maps into the product of copies of `ℂ`
-give the usual topology on complex points of an affine algebraic group of finite type.
+its Cartan-involution predicate `TauCeti.IsCartanInvolution`, its reductivity predicate and its
+algebraic inner conjugation. That predicate uses actual complex algebra-valued points. Their
+evaluation maps into the product of copies of `ℂ` give the usual topology on complex points of an
+affine algebraic group of finite type. The pinned Tau Ceti also proves the `GL_n`,
+transpose-stable-subgroup and product items of ALS.0.1, so they are not restated.
 The comparison `IsCartanInvolution.iff_inverseAdjoint` requires the rational inverse-adjoint
 Cartan datum of AdelicAlgebraicGroups, which is absent at the pin, so it is not stated.
 
@@ -38,27 +41,18 @@ namespace TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
 
 open CategoryTheory
 
-/-- ALS.0.1: an involution of a real affine algebraic group of finite type is Cartan when its
-twisted real form is compact. For the finitely generated coordinate Hopf algebra `H`, a complex
-point is an algebra homomorphism `H →ₐ[ℝ] ℂ`. The equation cuts out `g = θ(ḡ)`; since `H` is of
-finite type, its evaluation image carries the usual topology on complex points. -/
-def IsCartanInvolution {H : TauCeti.FiniteTypeCommHopfAlgCat ℝ} (θ : H.obj ≅ H.obj) : Prop :=
-  θ.hom ≫ θ.hom = 𝟙 H.obj ∧
-    IsCompact ((fun p : H.obj →ₐ[ℝ] ℂ => (p : H.obj → ℂ)) ''
-      {p | ∀ h : H.obj, p (θ.hom.hom h) = star (p h)})
-
 /-- ALS.0.1 (Satake): every connected reductive real algebraic group has a Cartan involution.
 Tau Ceti's reductivity predicate includes smoothness and geometric connectedness. -/
 theorem IsCartanInvolution.exists (H : TauCeti.FiniteTypeCommHopfAlgCat ℝ)
     (hH : TauCeti.reductiveCommHopfAlgProperty ℝ H) :
-    ∃ θ : H.obj ≅ H.obj, IsCartanInvolution θ := by
+    ∃ θ : H.obj ≅ H.obj, TauCeti.IsCartanInvolution θ := by
   sorry
 
 /-- ALS.0.1: any two Cartan involutions are conjugate by a real point.
 Coordinate pullback reverses composition: this is `θ' = ad(g) ∘ θ ∘ ad(g)⁻¹` on points. -/
 theorem IsCartanInvolution.conj (H : TauCeti.FiniteTypeCommHopfAlgCat ℝ)
     (hH : TauCeti.reductiveCommHopfAlgProperty ℝ H) (θ θ' : H.obj ≅ H.obj)
-    (hθ : IsCartanInvolution θ) (hθ' : IsCartanInvolution θ') :
+    (hθ : TauCeti.IsCartanInvolution θ) (hθ' : TauCeti.IsCartanInvolution θ') :
     ∃ g : TauCeti.HopfAlgebra.points (R := ℝ) (H := H) (CommAlgCat.of ℝ ℝ),
       θ' = ((CommHopfAlgCat.innerConjugationIso H.obj g).trans θ).trans
         (CommHopfAlgCat.innerConjugationIso H.obj g).symm := by
