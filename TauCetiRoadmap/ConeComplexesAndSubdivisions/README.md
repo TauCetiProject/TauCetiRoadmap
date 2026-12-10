@@ -1496,7 +1496,7 @@ Layers 2, 4, 5, 9 and 10.
 
 ## Downstream consumers
 
-- The toroidal family, under proposed names (no roadmap states these subjects):
+- The toroidal family:
   ToricWeakFactorization (cone complexes, subdivisions, star subdivisions, projectivity,
   barycentric subdivisions of generalized complexes, Layers 1–6), ToroidalEmbeddings (cone
   complexes, morphisms, subdivisions, slicing functions and projective subdivisions, Layers 1–4),
@@ -1568,7 +1568,7 @@ Owned elsewhere and cited:
   6.1 and 2.1 is not stated here: it is a statement about that roadmap's `Σ(D)` and belongs with
   it.
 - Outside this roadmap, and the subjects of the toroidal consumers named under Downstream
-  consumers above (no roadmap states them): cobordisms of fans, π-desingularization and the
+  consumers above: cobordisms of fans, π-desingularization and the
   factorization of projective subdivisions into star subdivisions, including the functoriality of
   Abramovich–Temkin, Lemmas 3.3.1, 3.4.2 and 3.5.1 (for ToricWeakFactorization); the dictionary
   between subdivisions and toroidal modifications (for ToroidalEmbeddings); semistable reduction
