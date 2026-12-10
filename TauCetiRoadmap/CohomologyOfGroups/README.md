@@ -1382,8 +1382,7 @@ representations of `Q`. The second sequence of 2.3 is then the natural spectral 
 HS53 Ch. I §7, p. 118).
 *Needs:* 1.2, 2.3; Mathlib `Rep.quotientToCoinvariantsFunctor`, `Rep.standardResolution`;
 Tau Ceti `HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`,
-`groupHomology.isZero_indBot_succ`; DerivedModuleAlgebra §S.1;
-`gap:homological-low-degree`.
+`groupHomology.isZero_indBot_succ`; DerivedModuleAlgebra §§S.1, 0.26.
 
 **Checks.**
 
@@ -1403,7 +1402,7 @@ Route in homology: naturality of 6.3 for the morphisms of extensions `(N, N) →
 `(G, N) → (Q, 1)`, with Tau Ceti's `MonoidHom.groupHomologyIso_hom_naturality` matching the maps
 induced on resolutions with `groupHomology.map`. *Needs:* 6.2, 6.3; Mathlib
 `groupCohomology.infNatTrans`, `groupHomology.coresNatTrans`, `groupHomology.coinfNatTrans`; Tau
-Ceti `MonoidHom.groupHomologyIso_hom_naturality`; `gap:homological-low-degree`;
+Ceti `MonoidHom.groupHomologyIso_hom_naturality`; DerivedModuleAlgebra §0.26;
 IntegralIwasawaTheoryPartII §0.7 for the comparison.
 
 **Checks.**
@@ -1538,7 +1537,7 @@ Prove:
 
 *Needs:* 6.2, 6.3, 6.4, 6.6; MappingClassGroupsAndCanonicalRepresentations §1.1; Tau Ceti
 `TauCeti.groupCohomology.HInfRes_exact`; Mathlib `groupHomology.H1CoresCoinf`;
-`gap:homological-low-degree`.
+DerivedModuleAlgebra §0.26.
 
 **Checks.**
 
@@ -1647,7 +1646,7 @@ invisible mod `2`). By 6.6, `d₂y = x²`, the scalarised extension class `c_{�
 Layers 1, 2 and 4; Tau Ceti's vanishing of the homology of free groups with trivial coefficients,
 for 6.8; MappingClassGroupsAndCanonicalRepresentations §1.1; Tau Ceti's filtered spectral sequences,
 inflation–restriction, transgression lift and the naturality of `groupHomologyIso` in the group;
-DerivedModuleAlgebra §S.1 with `gap:homological-low-degree`; SpectralSequencesAndConvergencePartII
+DerivedModuleAlgebra §§S.1, 0.26; SpectralSequencesAndConvergencePartII
 §5.2 for the pairings of 6.5; ProfiniteCohomology §§3.1, 5.5 for 6.9; K2SymbolsBrauer §1.1 for the
 normalisation of the map of 6.8; StableHomotopyKTheory §3.29 for a Check of 6.8;
 IntegralIwasawaTheoryPartII §0.7 for a Check of 6.4.
@@ -2219,8 +2218,8 @@ to every coefficient representation, to cohomology and to the universe `u`.
   abelian category: the identification of `E₂` with iterated cohomology, convergence, the edge
   morphisms, the five-term and extended sequences, the exact-rows comparison and naturality. Every
   double-complex spectral sequence here is an instance of it; no spectral-sequence machinery is
-  built here. The homological edge morphisms and five-term sequence are recorded as what §S.1 must
-  provide (Exact supplier contracts).
+  built here. DerivedModuleAlgebra §0.26 owns the edge morphisms and the five-term sequence in
+  homological indexing.
 - SpectralSequencesAndConvergencePartII, Layer 2, owns the hypercohomology spectral sequences of a
   left exact functor on a bounded-below complex, built from Cartan–Eilenberg resolutions, and the
   hyperhomology spectral sequences of a right exact functor obtained from them; it leaves the
@@ -2703,12 +2702,11 @@ to every coefficient representation, to cohomology and to the universe `u`.
   `E₂^{pq} = H^p_I(H^q_II) ⇒ Hⁿ(Tot)`, its convergence and stabilisation bound, the edge
   morphisms, the five-term and extended sequences, the exact-rows comparison and naturality; and
   the homological form with `E²_{p,q} = H_p(H_q(C))` abutting to `H_{p+q}(Tot C)`.
-- What DerivedModuleAlgebra must provide (gap:homological-low-degree): in §S.1, for a
-  first-quadrant homological double complex `C`, the edge morphisms `H_n(Tot C) → E²_{n,0}` and
-  `E²_{0,n} → H_n(Tot C)` and the exact five-term sequence
-  `H₂(Tot C) → E²_{2,0} → E²_{0,1} → H₁(Tot C) → E²_{1,0} → 0`. §S.1 states the edge
-  morphisms and the five-term sequence in cohomological indexing; its homological form stops at
-  the second page and convergence. Targets 6.3, 6.4 and 6.7 use them.
+- §0.26 (*Homological edge morphisms and the five-term sequence*): for a first-quadrant chain
+  double complex `C` in an abelian category, with the homological form of §S.1, the edge
+  morphisms `H_n(Tot C) → E²_{n,0}` and `E²_{0,n} → H_n(Tot C)`, natural in `C`, and the exact
+  sequence `H₂(Tot C) → E²_{2,0} → E²_{0,1} → H₁(Tot C) → E²_{1,0} → 0` whose middle map is `d²`
+  and whose other maps are the edge morphisms. Used in 6.3, 6.4 and 6.7.
 
 ### From TauCetiRoadmap.SpectralSequencesAndConvergencePartII
 
