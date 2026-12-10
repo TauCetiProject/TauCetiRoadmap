@@ -446,18 +446,20 @@ real-key implication of §3.4 part 1 as a separate Lean declaration.
 
 For an actual complex coefficient a(F), a complex affine enclosure needs an
 explicit real-projection adapter. Put z(F)=(Re(a(F)):ℂ). If its rational-complex
-centre is Σ_t C_t p_t+c, put q_t=Re(C_t), v=Re(c). Then
+centre (each coefficient lies in ℚ+iℚ) is Σ_t C_t p_t+c, put
+q_t=Re(C_t), v=Re(c). Then
 `‖z(F)-(Σ_t q_t p_t+v:ℂ)‖ = |Re(a(F)-(Σ_t C_t p_t+c))|`
 is at most the original complex error norm. Thus the same error radius gives
 the row above, provided Re(a(F))≥0 is independently proved. Keep the same
-integer key, coefficient position and fixed gauge. This changes the scalar
-observer, not the actual modular function. Using a(F) itself with the projected
+integer key, coefficient position and fixed gauge (the normalization in which
+a(F) is read). The scalar observer is the complex quantity z(F) to which
+the row is applied; changing it retains the actual modular function. Using a(F) itself with the projected
 centre requires a real original centre or a separate Im(a(F))=0 proof;
 otherwise the same-radius inference is invalid.
 
-CertifiedModularFunctionComputation §3.5 supplies the affine complex enclosure
-interface; its column-norm error budget requires nonnegative parameters and
-must hold without a previously imposed box. Signed keys require a separately
+The complex affine enclosure is a hypothesis of §4.1. An error budget
+of the form δ+Σ_t e_t p_t requires nonnegative parameters and must hold
+without a previously imposed box. Signed keys require a separately
 proved absolute-value budget or another exact encoding. Neither this projection
 nor the enclosure establishes integrality or nonnegativity.
 
