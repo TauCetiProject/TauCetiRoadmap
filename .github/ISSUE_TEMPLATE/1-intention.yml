@@ -114,6 +114,7 @@ body:
         - BanachSpaceTheory
         - BanachValuedMartingales
         - BayesianInverseProblemsAndGaussianPriors
+        - BeilinsonFlach
         - BelyiMaps
         - BernoulliPercolation
         - BestArmIdentification
