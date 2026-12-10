@@ -9,6 +9,7 @@ Layer 1 proves the values, the monotonicity, the two-sided bound and the limit o
 ## Conventions
 
 - **The coherence constant.** `theta d = Real.pi / ((d : ℝ) + 1)`, `coherenceConstantSq d = 2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) * (((((d : ℝ) + 1) ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)` and `coherenceConstant d = Real.sqrt (coherenceConstantSq d)`, together with `coherenceConstantInf = Real.sqrt (Real.pi ^ 2 / 3 - 2)`, `geometricGap d = coherenceConstant d - 1` and `deltaInf = coherenceConstantInf - 1`. At `d = 0, 1` the closed form takes the values `2` and `0`; every statement about its meaning is for `2 ≤ d`.
+- **The label `N`.** The subscript in `C_N(d)` is a label, not a parameter: the argument is `d`, and `N` is used in Layer 2 for the number of vertices of the path `P_N`.
 - **Gaps and ratio.** `chainSpectralGap N = 2 * Real.cos (Real.pi / (N + 1)) - 2 * Real.cos (2 * Real.pi / (N + 1))`, `massConstantSq d = coherenceConstantSq d - 1`, `latticeUnifiedGap N d = min (chainSpectralGap N) (massConstantSq d)` and `mandelstamTammRatio d = 1 / coherenceConstantSq d`.
 
 ## Layer 1: The coherence constant
@@ -16,7 +17,7 @@ Layer 1 proves the values, the monotonicity, the two-sided bound and the limit o
 ### 1.1 Saturation at `d = 2, 3` and the closed form at `d = 4` (`coherenceConstantSq_two`, `coherenceConstantSq_three`, `coherenceConstantSq_four_eq`, `coherenceConstantSq_eq_one_iff`)
 
 Prove `coherenceConstantSq 2 = 1`, `coherenceConstantSq 3 = 1`, `coherenceConstantSq 4 = (99 - 42 * Real.sqrt 5) / 5`, and, for `2 ≤ d`, `coherenceConstantSq d = 1 ↔ d = 2 ∨ d = 3`.
-*Source:* `leanprover-community/physlib`, `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`).
+*Source:* `leanprover-community/physlib`, `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/Variances.lean` (`uncertaintyRatio_sq_eq`: for `t ≠ 0` and `2 ≤ N` the squared ratio of the maximal-current state equals this closed form) and `MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`). The value at `d = 4` is in none of the cited files; it is computed from `Real.cos_pi_div_five` (`cos²(π/5) = (3 + √5)/8`, `sin²(π/5) = (5 − √5)/8`).
 
 *Needs:* Mathlib `Real.cos_pi_div_three`, `Real.cos_pi_div_four`, `Real.cos_pi_div_five`.
 
@@ -39,9 +40,9 @@ Prove `Tendsto coherenceConstant atTop (𝓝 coherenceConstantInf)` and `0 < del
 
 ## Layer 2: The path gap, the mass constant, and the unified gap
 
-### 2.1 Spectral gap of the path (`chainSpectralGap_pos`, `chainSpectralGap_four`)
+### 2.1 Spectral gap of the path (`chainSpectralGap_pos`, `chainSpectralGap_four`, `chainSpectralGap_eq_adjSpectrum_gap`)
 
-The two largest eigenvalues of the adjacency matrix of `P_N` are `2 cos(π / (N + 1))` and `2 cos(2π / (N + 1))`, so `chainSpectralGap N` is the gap between them (for the open tight-binding chain `-t A(P_N)` with `t > 0`, the gap between its two lowest energies in units of `t`). Prove `0 < chainSpectralGap N` for `2 ≤ N`, and `chainSpectralGap 4 = 1`, from `2 cos(π / 5) = φ` and `2 cos(2π / 5) = φ − 1`.
+The two largest eigenvalues of the adjacency matrix of `P_N` are `2 cos(π / (N + 1))` and `2 cos(2π / (N + 1))`, so `chainSpectralGap N` is the gap between them (for the open tight-binding chain `-t A(P_N)` with `t > 0`, the gap between its two lowest energies in units of `t`). Prove that reading: for `2 ≤ N` there are `l₁, l₂` in `(pathGraph N).adjSpectrum`, with `l₂` in the spectrum with one copy of `l₁` removed, such that `l₁` bounds the spectrum, `l₂` bounds what remains, and `l₁ − l₂ = chainSpectralGap N` (the values `2 cos(π j / (N + 1))`, `j = 1, …, N`, of `adjSpectrum_pathGraph` strictly decrease in `j`). Prove also `0 < chainSpectralGap N` for `2 ≤ N`, and `chainSpectralGap 4 = 1`, from `2 cos(π / 5) = φ` and `2 cos(2π / 5) = φ − 1`.
 *Source:* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.4.4 (*The path*, p. 9).
 
 *Needs:* Tau Ceti `SimpleGraph.adjSpectrum_pathGraph`, `SimpleGraph.largestEigenvalue_pathGraph_four`; Mathlib `Real.cos_lt_cos_of_nonneg_of_le_pi`.
@@ -62,7 +63,7 @@ For `2 ≤ N` and `4 ≤ d`, prove `0 < latticeUnifiedGap N d`, and prove `latti
 
 ### 2.4 The Mandelstam–Tamm ratio (`mandelstamTammRatio_two`, `mandelstamTammRatio_three`, `mandelstamTammRatio_lt_one`, `one_sub_mandelstamTammRatio`)
 
-Prove `mandelstamTammRatio 2 = 1`, `mandelstamTammRatio 3 = 1`, `mandelstamTammRatio d < 1` for `4 ≤ d`, and `1 - mandelstamTammRatio d = massConstantSq d / coherenceConstantSq d` when `coherenceConstantSq d ≠ 0`. With nonzero hopping, `1 / C_N(d)²` is the ratio `⟨J⟩² / (4 Var H · Var X)` of the maximal-current state of the open chain, so the Mandelstam–Tamm and Cramér–Rao bounds of that state are attained exactly at `d = 2, 3`. That identification is `TightBindingAlphaModel` §5.3.
+Prove `mandelstamTammRatio 2 = 1`, `mandelstamTammRatio 3 = 1`, `mandelstamTammRatio d < 1` for `4 ≤ d`, and `1 - mandelstamTammRatio d = massConstantSq d / coherenceConstantSq d` when `coherenceConstantSq d ≠ 0`. With nonzero hopping and `2 ≤ d`, `1 / C_N(d)²` is the ratio `⟨J⟩² / (4 Var H · Var X)` of the maximal-current state of the open chain, so the Mandelstam–Tamm and Cramér–Rao bounds of that state are attained exactly at `d = 2, 3`. That ratio follows from the two identities of `TightBindingAlphaModel` §5.3 for the maximal-current state, `|⟨J⟩| = maxCurrent = 2 |a t| cos θ_d` and `Var H · Var X = C_N(d)² (a t cos θ_d)²`.
 *Source:* `leanprover-community/physlib`, `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/MandelstamTamm.lean` (`mandelstamTammRatio_maxCurrentState`) and `Current/MandelstamTamm.lean` (`mandelstam_tamm`, `cramer_rao`).
 
 *Needs:* §§1.1–1.2, §2.2.
@@ -83,7 +84,8 @@ Prove `mandelstamTammRatio 2 = 1`, `mandelstamTammRatio 3 = 1`, `mandelstamTammR
 ## References
 
 - A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), DOI `10.1007/978-1-4614-1939-6`, §1.4.4 (*The path*, p. 9).
-- `leanprover-community/physlib` (prior formalization):
+- `leanprover-community/physlib` (prior formalization; paths at commit `7e0bd142f6`, 2026-12-10):
+  - `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/Variances.lean` (`uncertaintyRatio_sq_eq`)
   - `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/UncertaintyRatio.lean` (`uncertaintyRatio_eq_one_iff`, `one_lt_uncertaintyRatio`)
   - `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainMonotonicity.lean` (`uncertaintyRatioSqForm_strictMonoOn`)
   - `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainLimit.lean` (`tendsto_uncertaintyRatio`, `one_lt_sqrt_pi_sq_div_three_sub_two`)

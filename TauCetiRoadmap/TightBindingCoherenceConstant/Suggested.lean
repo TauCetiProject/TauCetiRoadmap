@@ -1,13 +1,14 @@
 module
 
 public import Mathlib
+public import TauCeti.Combinatorics.SimpleGraph.PathGraph.AdjSpectrum
 
 /-!
 # The dimensionless coherence constant and the lattice mass gap: suggested statements
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states suggested forms of the roadmap's definitions and headline theorems against
-Mathlib, with proofs left as `sorry`.
+Mathlib and Tau Ceti, with proofs left as `sorry`.
 -/
 
 @[expose] public section
@@ -96,6 +97,16 @@ noncomputable def massConstantSq (d : ℕ) : ℝ := coherenceConstantSq d - 1
 
 /-- Unified lattice gap: the smaller of the chain spectral gap and the mass constant. -/
 noncomputable def latticeUnifiedGap (N d : ℕ) : ℝ := min (chainSpectralGap N) (massConstantSq d)
+
+/-- `README.md`, `2.1`: for `2 ≤ N`, `chainSpectralGap N` is the gap between the two largest
+eigenvalues of the adjacency matrix of the path `P_N`, counted with multiplicity. -/
+theorem chainSpectralGap_eq_adjSpectrum_gap {N : ℕ} (hN : 2 ≤ N) :
+    ∃ l₁ l₂ : ℝ, l₁ ∈ (SimpleGraph.pathGraph N).adjSpectrum ∧
+      l₂ ∈ (SimpleGraph.pathGraph N).adjSpectrum.erase l₁ ∧
+      (∀ μ ∈ (SimpleGraph.pathGraph N).adjSpectrum, μ ≤ l₁) ∧
+      (∀ μ ∈ (SimpleGraph.pathGraph N).adjSpectrum.erase l₁, μ ≤ l₂) ∧
+      l₁ - l₂ = chainSpectralGap N := by
+  sorry
 
 /-- `README.md`, `2.1`: the open-chain spectral gap is positive for `2 ≤ N`. -/
 theorem chainSpectralGap_pos {N : ℕ} (hN : 2 ≤ N) : 0 < chainSpectralGap N := by
