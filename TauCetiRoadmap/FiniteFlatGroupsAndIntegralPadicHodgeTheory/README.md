@@ -8951,7 +8951,7 @@ polynomial in `x` of degree `< pⁿ`. The left side is a combination of the basi
 with `s + t < pⁿ`, the right side a nonzero combination of basis vectors with `s + t = pⁿ` and
 `s, t < pⁿ`: a contradiction. For (b), `L = L_lr ⊕ L_ll` over the perfect field `k` (§R07.2.1, `L`
 being local), so a summand `α_{pⁿ}` of `L_ll` is a direct factor of `L`. (Schröer 2021, Proposition
-4.2, pp. 15–16, for local `L` over an algebraically closed field.)
+4.2, pp. 15–16, for local `L` over a perfect field.)
 
 *Needs:* §R07.2.4; §R07.2.1; Mathlib `TruncatedWittVector`.
 
@@ -9749,11 +9749,16 @@ height-one realization, including all groups at `p = 2`, is §R07.4.20.
 - **Česnavičius 2019.** Kęstutis Česnavičius, *Purity for the Brauer group*, Duke Math. J. 168
   (2019). <https://arxiv.org/abs/1711.06456>
 - **Barthel–Livné 1994.** L. Barthel, R. Livné, *Irreducible modular representations of GL₂ of a
-  local field*, Duke Math. J. 75 (1994), 261–292; Proposition 18, Theorem 30, Theorems 33–34 and
-  Corollary 36, numbered as Yongquan Hu, *Diagrammes canoniques et représentations modulo p de
-  GL₂(F)*, J. Inst. Math. Jussieu 11 (2012) (pp. 16, 29 of arXiv:0904.3991v3), and Breuil–Paškūnas,
-  *Towards a modulo p Langlands correspondence for GL₂*, Mem. Amer. Math. Soc. 216 (2012), no. 1016
-  (pp. 43–44 of the author copy), cite them; the classification is recorded in
+  local field*, Duke Math. J. 75 (1994), 261–292; Theorem 30, Theorems 33–34 and Corollary 36,
+  numbered as Yongquan Hu, *Diagrammes canoniques et représentations modulo p de GL₂(F)*, J. Inst.
+  Math. Jussieu 11 (2012) (pp. 16, 29–30 of arXiv:0904.3991v3), and Breuil–Paškūnas, *Towards a
+  modulo p Langlands correspondence for GL₂*, Mem. Amer. Math. Soc. 216 (2012), no. 1016
+  (pp. 43–44 of the author copy), cite them, and Proposition 18 as Vytautas Paškūnas, *The image of
+  Colmez's Montreal functor*, Publ. Math. IHÉS 118 (2013), 1–191 (proof of Proposition 5.16, p. 57
+  of arXiv:1005.2008v3), cites it. Colmez–Dospinescu–Nizioł 2023 cites the same statement as
+  Proposition 18 (proof of Proposition 1.17, p. 20) under the key of Barthel–Livné's J. Number
+  Theory 55 (1995) paper, to which it also gives Proposition 8 and Theorem 19, numbers that
+  Breuil–Paškūnas (pp. 39–40) give to the Duke paper. The classification is recorded in
   Colmez–Dospinescu–Nizioł 2023, §1.2.1.
 - **Le–Le Hung–Levin–Morra 2023 (LLHLM23).** Daniel Le, Bao V. Le Hung, Brandon Levin, Stefano
   Morra, *Local models for Galois deformation rings and applications*, Invent. Math. 231 (2023),
