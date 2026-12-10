@@ -3210,6 +3210,33 @@ stated here as the specification). *Needs:* the maximal ideal (ϖ, T) of Λ (§4
   generated.
 - The lemma fails for the discrete module ℚ_p/ℤ_p, whose quotient by p is zero.
 
+### 5.3 Finite free coefficient extension of inverse limits
+
+Standing assumptions: A is a commutative topological ring and W an A-module that is free of finite
+rank d. For a topological A-module N (continuous addition and scalar multiplication), W ⊗_A N
+carries the topology transported from N^d along an A-basis of W; it does not depend on the basis,
+since a change of basis acts on N^d through a matrix in GL_d(A).
+
+**Coefficient extension commutes with inverse limits.** For every inverse system (M_i) of
+topological A-modules with continuous A-linear transition maps, indexed by a directed set, prove
+that the canonical map W ⊗_A lim_i M_i → lim_i (W ⊗_A M_i), w ⊗ (m_i) ↦ (w ⊗ m_i), is an A-linear
+homeomorphism, natural in the system; that it is W-linear when W is a commutative A-algebra; and
+that it commutes with every family of continuous A-linear endomorphisms of the M_i compatible with
+the transitions, acting on W ⊗_A − through the second factor, so that it is equivariant for a group
+or a profinite ring acting continuously and A-linearly on the system. When every M_i is compact
+Hausdorff, so are both sides. The arithmetic cases are A = ℤ_p with W = O, and A = O with W the ring
+of integers of a finite unramified extension of the fraction field of O. A proof route: an A-basis
+of W identifies W ⊗_A N with N^d naturally in N, and inverse limits of topological modules commute
+with finite products. *Needs:* Mathlib `TensorProduct`, `Module.Free`, `Module.Finite`,
+`Module.Basis`.
+
+**Checks.**
+- Finite freeness is needed: for A = ℤ_p, the flat but not finitely generated W = ℚ_p and M_n = ℤ/p^n
+  with the reduction maps, W ⊗ lim M_n = ℚ_p ⊗ ℤ_p = ℚ_p, while every ℚ_p ⊗ ℤ/p^n is zero.
+- For A = ℤ_p, W = O unramified quadratic and M_n = ℤ/p^n, both sides are O = lim O/p^nO, with
+  25^n elements at level n when p = 5, and the transported topology is the p-adic topology of O.
+  The discrete topology on W ⊗_A N would keep the map bijective but not a homeomorphism.
+
 ### Examples
 
 - The two-term complex [Λ --a--> Λ] in degrees −1, 0 has even parity, H⁰ = Λ/(a), and its
@@ -4149,6 +4176,9 @@ every consumer of minors.
 - Tau Ceti StableReduction, layer 1, consumes `TauCeti.fittingIdeal` with the identities of §4.5;
   Tau Ceti AlgebraicVectorBundles, layer 0C, consumes the line-module foundation of §5.1 at the
   level of rings.
+- AnticyclotomicLocalUnits §§0.2, 1.3 and 2.3–2.4 consume the finite free coefficient extension of
+  inverse limits of §5.3, along ℤ_p → O for its norm limit of principal units and along finite
+  unramified O → W for the compact limits of its §2.3, with the Galois action on the second factor.
 
 | Downstream consumer | Supplied target | Convention and consumer work |
 |---|---|---|
