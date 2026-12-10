@@ -1491,8 +1491,8 @@ Corollary 5.2.9, p. 57); and for an ideal `I ⊂ R` whose elements are nilpotent
 `H^i(R, G) → H^i(R/I, G)` is surjective for `i ≥ 0` (resp. `i ≥ 1`) and bijective for `i ≥ 1` (resp.
 `i ≥ 2`) ([CS24] Corollary 5.2.10, p. 57). Route: `e^*L_{G/R}` is perfect of Tor-amplitude `[−1, 0]`,
 and a finite projective module in degree `0` for smooth `G` ([CS24] §5.1.11, p. 52), so
-`RHom_R(e^*L_{G/R}, M[1])` lives in degrees `≤ 1`, resp. `≤ 0`, for connective `M`; the Postnikov
-tower `τ_{≤n}A → τ_{≤n−1}A` consists of square-zero extensions, and Postnikov convergence (§3.2) gives
+`RHom_R(e^*L_{G/R}, M[1])` lives in degrees `≤ −n`, resp. `≤ −n − 1` for smooth `G`, for `n`-connective `M`; the Postnikov
+tower `τ_{≤n}A → τ_{≤n−1}A` consists of square-zero extensions with ideal `π_n(A)[n]`, and Postnikov convergence (§3.2) gives
 the first statement; for the second, `R/I` is the filtered colimit of `R/I′` over finitely generated
 `I′ ⊂ I`, each nilpotent, and a nilpotent ideal is reached by finitely many square-zero steps
 `R/I′^{k+1} → R/I′^k`, the Bégueri resolution reducing finite locally free `G` to smooth `G`; the
