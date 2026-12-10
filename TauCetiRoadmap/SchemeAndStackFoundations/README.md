@@ -4416,19 +4416,20 @@ family of morphisms `R_x → R′_x` of graded algebras commuting with these iso
   description, with the isomorphisms given by Tau Ceti `GradedQuasicoherentAlgebra.degree` and
   `GradedQuasicoherentAlgebra.pullbackDegreeIso`;
 - *GradedQCohAlg.pullback f* `: Stacks.GradedQCohAlg X ⥤ Stacks.GradedQCohAlg Y` for a strong
-  transformation `f : Y → X` (for stacks in groupoids, a 1-morphism *StackInGroupoids.Hom* of
-  §1.18), the composite with `f`, so that `(f^*R)_y = R_{f(y)}` for `y` in `Y(T)`; with
-  isomorphisms `𝟙^* ≅ 𝟭` and `(f ∘ g)^* ≅ g^* ∘ f^*`, the isomorphism `f^*R ≅ f′^*R` induced by a
+  transformation `f : Y → X` (for stacks in groupoids, a 1-morphism of §1.18, Tau Ceti
+  `StackInGroupoids.Hom`), the composite with `f`, so that `(f^*R)_y = R_{f(y)}` for `y` in
+  `Y(T)`; with isomorphisms `𝟙^* ≅ 𝟭` and `(f ∘ g)^* ≅ g^* ∘ f^*`, the isomorphism `f^*R ≅ f′^*R` induced by a
   2-isomorphism `f ≅ f′`, and, for stacks in groupoids, the isomorphism of the degree-`n`
   components of `f^*R` with §1.22's *QCoh.pullback* `f` of those of `R`;
-- *GradedQCohAlg.ofSchemeEquiv*: for a scheme `T` and its stack `h_T` (*StackInGroupoids.ofSheaf*),
-  evaluation at `𝟙_T` is an equivalence `Stacks.GradedQCohAlg h_T ≌ GradedQuasicoherentAlgebra T`,
-  under which *GradedQCohAlg.pullback* along a morphism of schemes `g : T′ → T` is
+- *GradedQCohAlg.ofSchemeEquiv*: for a scheme `T` and its stack `h_T` (Tau Ceti
+  `TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`), evaluation at `𝟙_T` is an equivalence
+  `Stacks.GradedQCohAlg h_T ≌ GradedQuasicoherentAlgebra T`, under which *GradedQCohAlg.pullback* along a morphism of schemes `g : T′ → T` is
   `GradedQuasicoherentAlgebra.pullback g`. Use Tau Ceti `CategoryTheory.Pseudofunctor.yonedaEquiv`
   with `F = GradedQCohAlg.pseudofunctor` for this equivalence; *GradedQCohAlg.ofSchemeEquiv* is its
   specialization. Its inverse sends `R` to the family `g ↦ g^*R`, so the pullback comparison follows
   from `pullbackComp`. For a stack in groupoids `X` and a scheme point `x : T → X`, an object of
-  `X(T)` through `yonedaEquiv`, the pullback `x^*R` therefore corresponds to the value `R_x`;
+  `X(T)` through Tau Ceti `StackInGroupoids.yonedaEquiv`, the pullback `x^*R` therefore
+  corresponds to the value `R_x`;
 - the polynomial algebra `O_X[t]`, *GradedQCohAlg.polynomial X*: the pullback, along the morphism
   from `X` to the stack of the terminal scheme `Spec ℤ` (Mathlib
   `AlgebraicGeometry.specULiftZIsTerminal`), of the family that *ofSchemeEquiv* attaches to
@@ -4447,6 +4448,9 @@ morphism `ψ_x : R_x → O_T[t]` of `GradedQuasicoherentAlgebra T`.
 `AlgebraicGeometry.Scheme.Modules.pseudofunctor`, `AlgebraicGeometry.Scheme.Modules.pullbackId`,
 `AlgebraicGeometry.Scheme.Modules.pullbackComp`, `AlgebraicGeometry.specULiftZIsTerminal`; Tau Ceti
 `TauCeti.AlgebraicGeometry.SchPseudofunctor`, `CategoryTheory.Pseudofunctor.yonedaEquiv`,
+`TauCeti.AlgebraicGeometry.StackInGroupoids.Hom`,
+`TauCeti.AlgebraicGeometry.StackInGroupoids.ofScheme`,
+`TauCeti.AlgebraicGeometry.StackInGroupoids.yonedaEquiv`,
 `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra`,
 `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback`,
 `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackId`,
@@ -9444,7 +9448,7 @@ consume nothing from this roadmap.
 WeightedBlowUps §0.3 uses §1.26 (*finiteLocallyFree_quotient_coarse*) for the coarse spaces of
 quotients of affine schemes by finite diagonalizable groups, and through it its §§1.3, 2.2, 2.3,
 4.5 and 6.3; its §§1.5 and 3.5 use §1.27 (*Stacks.GradedQCohAlg*, *GradedQCohAlg.pullback* and
-`O_X[t]`), and through them its §§4.7 and 6.5.
+`O_X[t]`), and through them its §§4.7, 4.8 and 6.5.
 
 ## Scope and ownership
 
