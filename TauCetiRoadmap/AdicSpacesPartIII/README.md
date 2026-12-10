@@ -3068,10 +3068,10 @@ topologies on the `H^n(X, F_k)` (EGA III₁ Ch. III, 3.4.4 Corollaire, p. 120).
 The statement is EGA's and is not derived in this section. Unlike *formal-direct-image-comparison*,
 `f` need not be the completion of a morphism of schemes (EGA III₁ Ch. III, 5.4.3, recalled in
 *proper-formal-morphism*).
-Suggested names: `FormalScheme.Hom.IsProper.coherent_higherDirectImage`,
-`FormalScheme.Hom.IsProper.higherDirectImage_isoLimit`,
-`FormalScheme.Hom.IsProper.higherDirectImage_mittagLeffler`,
-`FormalScheme.Hom.IsProper.finite_cohomology`.
+Suggested names: *FormalScheme.Hom.IsProper.coherent_higherDirectImage*,
+*FormalScheme.Hom.IsProper.higherDirectImage_isoLimit*,
+*FormalScheme.Hom.IsProper.higherDirectImage_mittagLeffler*,
+*FormalScheme.Hom.IsProper.finite_cohomology*.
 
 *Needs:* §F0.3 *ideal-of-definition*; §F0.4 *proper-formal-morphism*; §F0.6
 *coherent-formal-module*, *coherent-as-inverse-system*, *graded-cohomology-finiteness*,
@@ -3116,8 +3116,8 @@ ideal type induces a unique `f_red : X_red → Y_red` with `ι_Y ∘ f_red = f �
 subscheme of the scheme `X_𝒥 = (X, O_X/𝒥)` (*ideal-of-definition*); if `X` is locally noetherian,
 `X_red` is the reduction `FormalScheme.reduction` of *ideal-of-definition*.
 
-Suggested names: `FormalScheme.reductionOfFiniteIdealType`,
-`FormalScheme.reductionOfFiniteIdealTypeι`, `FormalScheme.reductionOfFiniteIdealType.homEquiv`.
+Suggested names: *FormalScheme.reductionOfFiniteIdealType*,
+*FormalScheme.reductionOfFiniteIdealTypeι*, *FormalScheme.reductionOfFiniteIdealType.homEquiv*.
 
 *Proof sketch.* (ii) `A/J` is discrete, so the completion in `A_{g}` does not change
 `(A/J)_g`, and the nilradical commutes with localization. (iii) Locally, a morphism from an affine
@@ -8170,11 +8170,13 @@ fibre are cofinal among the quasi-compact admissible formal models of `X_K`;
 quasi-compact quasi-separated reduced rigid `K`-spaces is defined and is an equivalence of
 categories.
 
-(Zavyalov-PD, Theorem 2.7.1, pp. 25–26.) This is the reduced fibre theorem over an algebraically
-closed field; it is taken from that source and is not derived in this section. Raynaud's theorem
-(*raynaud-theorem*) is the corresponding equivalence for all quasi-compact admissible models,
-localized at admissible blow-ups. Suggested names: `FormalScheme.exists_reducedSpecialFibre_model`,
-`FormalScheme.reducedSpecialFibreRigFunctor_isEquivalence`.
+(Zavyalov-PD, Theorem 2.7.1, pp. 25–26, for (ii); Theorem B.9, p. 90, for (i), on which the proof
+of Theorem 2.7.1 rests.) Clause (i) is the reduced fibre theorem over an algebraically closed
+field; both clauses are taken from that source and are not derived in this section. Raynaud's
+theorem (*raynaud-theorem*) is the corresponding equivalence for all quasi-compact admissible
+models, localized at admissible blow-ups. Suggested names:
+*FormalScheme.exists_reducedSpecialFibre_model*,
+*FormalScheme.reducedSpecialFibreRigFunctor_isEquivalence*.
 
 *Needs:* §R2.2 *admissible-formal-scheme*; §R2.3 *raynaud-generic-fibre*; §R2.5
 *admissible-blow-up*, *raynaud-theorem*; §R2.6 *formal-model-fibre-comparison*; AdicSpacesPartII
@@ -8212,7 +8214,7 @@ The statement is taken from that source and is not derived in this section. Adic
 (*elkik-lifting-algebraisation* (b)) states Elkik's algebraization for noetherian henselian pairs,
 among them complete discrete valuation rings; this section is the case of a complete rank-one
 valuation ring, noetherian or not, together with the smoothness and the dimension of the algebraic
-generic fibre. Suggested name: `FormalScheme.exists_finitePresentation_smooth_algebraization`.
+generic fibre. Suggested name: *FormalScheme.exists_finitePresentation_smooth_algebraization*.
 
 *Needs:* §R2.1 *topologically-finitely-presented-algebra*; §R2.2 *admissible-formal-scheme*; §R2.3
 *raynaud-generic-fibre*; AdicSpacesPartII §R0.16; Mathlib `Algebra.Smooth`,
@@ -8225,12 +8227,13 @@ generic fibre. Suggested name: `FormalScheme.exists_finitePresentation_smooth_al
   dimension `1`: `A = O_K[T, U]/(TU − ϖ)`, which is `ϖ`-torsion free, with
   `A[1/ϖ] = K[T, T⁻¹]`.
 
-### R2.14 rigid points of the generic fibre of a complete local noetherian algebra
+### R2.14 rigid points of the generic fibre of an affine noetherian formal scheme with finite-type reduction
 
 **The rigid points of `(Spf A)^rig` are the maximal ideals of `A[1/π]`.**
-(*complete-local-rig-points*) Let `R` be a complete discrete valuation ring with uniformizer `π`,
-fraction field `K` and residue field `κ`, and `A` a complete local noetherian `R`-algebra, with
-its `𝔪_A`-adic topology, whose residue field is finite over `κ`. Then `Spf A` is an object of
+(*affine-berthelot-rig-points*) Let `R` be a complete discrete valuation ring with uniformizer `π`,
+fraction field `K` and residue field `κ`, and `A` a noetherian adic `R`-algebra whose structure map
+`R → A` is continuous (equivalently, `π` lies in the largest ideal of definition `I` of `A`) and
+such that `A/I` is a finitely generated `κ`-algebra. Then `Spf A` is an affine object of
 `FS_R`, and `(Spf A)^rig` is the rigid `K`-space of *berthelot-type-rig-functor-nonnoetherian-base*
 (`C = R`, `k = K`). Its universal property gives a homomorphism `A → O((Spf A)^rig)`, which extends
 to `A[1/π]` because `π` is invertible on a rigid `K`-space. Prove:
@@ -8243,15 +8246,19 @@ and `x ↦ 𝔫_x` is a bijection from the rigid points of `(Spf A)^rig` onto th
 induces an isomorphism of their completions.
 
 ([deJ], Lemma 7.1.9, p. 78.) The statement is taken from that source and is not derived in this
-section. Suggested names: `FormalScheme.rigOfFSC.rigidPointsEquivMaximalSpectrum`,
-`FormalScheme.rigOfFSC.completion_localRing_iso`.
+section. Suggested names: *FormalScheme.rigOfFSC.rigidPointsEquivMaximalSpectrum*,
+*FormalScheme.rigOfFSC.completion_localRing_iso*.
 
-*Needs:* §F0.2 *formal-spectrum*; §R2.9 *berthelot-type-rig-functor-nonnoetherian-base*;
-AdicSpacesPartII §R1.1 *rigid-analytic-space*; Mathlib `IsLocalRing`, `IsNoetherianRing`,
-`IsAdicComplete`, `MaximalSpectrum`.
+*Needs:* §F0.2 *formal-spectrum*; §F0.3 *ideal-of-definition*; §R2.9
+*berthelot-type-rig-functor-nonnoetherian-base*; AdicSpacesPartII §R1.1 *rigid-analytic-space*;
+Mathlib `IsNoetherianRing`, `IsAdicComplete`, `MaximalSpectrum`.
 
 **Checks.**
 
+- Complete local `A`: a complete local noetherian `R`-algebra with its `𝔪_A`-adic topology whose
+  residue field is finite over `κ` satisfies the hypotheses with `I = 𝔪_A` (`π ∈ 𝔪_A`, since
+  `A/𝔪_A` is a `κ`-algebra), and for such `A` the condition that `A/I` be finitely generated over
+  `κ` is the finiteness of the residue field over `κ`, by Zariski's lemma.
 - `A = R`: `(Spf R)^rig = Sp K` has one rigid point, and `R[1/π] = K` has one maximal ideal.
 - `A = R[[q]]`: `(Spf A)^rig` is the open unit disc (*berthelot-type-rig-functor-nonnoetherian-base*).
   By Weierstrass preparation the maximal ideals of `R[[q]][1/π]` are generated by the irreducible
@@ -11892,7 +11899,7 @@ DiamondsAndVStacksPartII D9.7 and D11.1 use F0.11 (*reduction-finite-ideal-type*
 ClassicalAdicEtaleCohomologyPartII §§1.7 and 5.1 use R2.12 (*reduced-special-fibre-models*), and
 its §§1.4 and 1.6 use R2.13 (*smooth-generic-fibre-algebraization*).
 CompletedCohomologyAndLocalGlobalCompatibilityPartII §§5.2 and 6.1 use R2.14
-(*complete-local-rig-points*).
+(*affine-berthelot-rig-points*).
 
 ## Scope and ownership
 
@@ -12500,7 +12507,7 @@ identified with their adic forms through Part II R1's *rigid-adic-quasi-separate
 - [BGR] S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, Grundlehren der mathematischen Wissenschaften 261, Springer 1984.
 - [Mumford] D. Mumford, *Abelian Varieties*, Tata Institute / Oxford University Press 1970 (2nd ed. 1974).
 - [Hu4] Roland Huber, *Bewertungsspektrum und rigide Geometrie*, Regensburger Mathematische Schriften 23, 1993 (Huber96's reference [Hu4]; cited through Huber96; not available online).
-- [deJ] A. J. de Jong, *Crystalline Dieudonné module theory via formal and rigid geometry*, Publ. Math. IHÉS 82 (1995) 5–96 (cited through Conrad-MR as [deJ]).
+- [deJ] A. J. de Jong, *Crystalline Dieudonné module theory via formal and rigid geometry*, Publ. Math. IHÉS 82 (1995) 5–96 (cited through Conrad-MR as [deJ] at R2.9; Lemma 7.1.9, p. 78, is cited directly at R2.14).
 - [Te] Michael Temkin, *On local properties of non-Archimedean analytic spaces*, Math. Ann. 318 (2000) 585–607 (cited through Conrad-MR as [Te]).
 - [L1] Werner Lütkebohmert, *Formal-algebraic and rigid-analytic geometry*, Math. Ann. 286 (1990) 341–371 (cited through Conrad-MR and Huber96 as [L1]).
 - [Liu] Qing Liu, *Un contre-exemple au « critère cohomologique d'affinoïdicité »*, C. R. Acad. Sci. Paris Sér. I 307 (1988) 83–86 (cited through Conrad-MR as [Liu]).
