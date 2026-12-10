@@ -8,7 +8,11 @@ the full LiftConditions predicate additionally needs level, conductor and
 Galois carriers. Full II.1 admissibility needs number-field norms and indicators;
 §2.2 needs an integral fusion-ring carrier, and ranks 3–12 need explicit table
 families. Those constructions are specified in README §§1.2,2–3 and are not
-implied by CoreConditions. `sorry` targets are unproved.
+implied by CoreConditions. README §3.3 additionally specifies an explicit
+finite order bound in ranks one through twelve and the conditional full
+numerical finite-list equivalence for specified complete branches. The full
+predicate still requires the norm, indicator, level and Galois carriers above;
+no full-predicate statement is introduced here. `sorry` targets are unproved.
 -/
 
 namespace TauCetiRoadmap.ModularDataClassificationCertificates
