@@ -9104,7 +9104,7 @@ Let η be the quadratic idele character associated with the given double cover, 
 Throughout this subsection, k is finite of characteristic p≠2; X/k is smooth, projective and geometrically connected; R⊂X is a reduced finite divisor, possibly empty; ρ=deg R, and g is the curve genus. Coefficients are ℚ̄_ℓ with ℓ≠p; geometric Frobenius is used. ν:X′→X is finite flat of degree two, X′ smooth projective geometrically connected, R its reduced branch divisor, R′≃R. H is the image of O_(√R)^× in the idele group I_F and Q=I_F/(F^×·H), as in §10.13.
 
 A proof route uses the following steps. Import the finite global Artin norm quotient, which supplies principal triviality. The quadratic representation takes its values in the two signs.
-At unramified places integral units act trivially. At a tame ramified place the determinant chart shows that the residue of the norm of a unit is a square. Conversely a square-residue unit is a square in the complete local field by Hensel with 2 invertible, hence is the norm of its invariant square root. A unit norm can only come from a unit in this totally ramified degree-two extension. The local norm quotient from FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 therefore gives exactly the residue quadratic character. Request the completion/Hensel/residue adapter there.
+At unramified places integral units act trivially. At a tame ramified place the determinant chart shows that the residue of the norm of a unit is a square. Conversely a square-residue unit is a square in the complete local field by Hensel with 2 invertible, hence is the norm of its invariant square root. A unit norm can only come from a unit in this totally ramified degree-two extension. The local norm quotient from FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 therefore gives exactly the residue quadratic character. ClassicalArithmeticCompletion §1.14 at n=2 states this identification.
 Multiply the local values in the finite quotient; only finitely many are nontrivial. Invert the arithmetic uniformizer action to get geometric Frobenius. On the two geometric points above an unramified x this action is the identity in the split case and exchanges the points in the inert case, hence acts on their anti-invariant line by +1 and −1 respectively. This argument does not assume the quadratic-input conclusion of §10.17 that η kills H.
 
 No isomorphism between the uncompleted idele class group and the absolute Galois group is asserted. The same sign formula holds for ℓ=2, since ℚ̄_2 has characteristic 0.
@@ -9117,7 +9117,7 @@ No isomorphism between the uncompleted idele class group and the absolute Galois
 
 ([YZ19](https://math.mit.edu/~zyun/GZW_ramified_published.pdf) line 7896 — A.3.4, p. 525, first paragraph and proof of Proposition A.12)
 
-*Needs:* gap:quadratic-root-residue-character; FunctionFieldArithmetic §0.1; FunctionFieldArithmetic §§2–4; §6.1 (modified local units at ramified places); §10.9 (ramified determinant and residue square).
+*Needs:* ClassicalArithmeticCompletion §1.14; FunctionFieldArithmetic §0.1; FunctionFieldArithmetic §§2–4; §6.1 (modified local units at ramified places); §10.9 (ramified determinant and residue square).
 
 ### 10.15 Étale-local surjectivity of the root norm on units
 
@@ -9441,7 +9441,7 @@ For t²=a, multiplication by c+dt has matrix ((c,ad),(d,c)), determinant c²−a
 
 ### Dependencies
 
-Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.10 for finite Artin/norm quotients and ray characters; approximation.
+Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.10 for finite Artin/norm quotients and ray characters; ClassicalArithmeticCompletion §1.14 for the quadratic norm-residue symbol; approximation.
 
 ## Downstream consumers
 
@@ -9529,7 +9529,9 @@ What AlgebraicCurves must provide (gap:completed-lattice-root-dictionary): Compa
 
 Consume §2.1's completed adelic lattices and §§0.1, 4.1–4.2 and 4.5’s local Artin and norm-quotient comparisons, and §§4.5–4.10's ray characters, rigidified Picard objects and finite ray covers. This extension uses their modified-unit image and arithmetic reciprocity: by FunctionFieldArithmetic §0.1, π_x maps to arithmetic Frobenius and π_x⁻¹ maps to geometric Frobenius, without assuming a unit inclusion or a rational point of degree one. FunctionFieldArithmetic §4.8 uses b↦O(E(b)), while this roadmap uses a↦O(−E(a)); the comparison sends a to b=a⁻¹ and inverts its local rigidification. For a local unit 2 over 𝔽₅, b=3 and its inverse rigidification is 2. A divisor idele π_x⁻¹ here corresponds to b=π_x there, and both give O(x).
 
-What FunctionFieldArithmetic must provide (gap:quadratic-root-residue-character): For a ramified quadratic extension of local function fields in odd characteristic, identify its local Artin unit character with the quadratic character of the residue field.
+### From TauCetiRoadmap.ClassicalArithmeticCompletion
+
+Consume §1.14 at n=2 for the local Artin unit character of a ramified quadratic extension F(√b) of local function fields in odd characteristic, with v(b) odd: the Artin symbol of a unit u acts on √b by (u,b)_(F,2), which the tame formula identifies with the quadratic character of the residue of u. At a branch place the extension has this form with b=a, the local equation of the reduced branch divisor in the chart t²=a of §10.9.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
