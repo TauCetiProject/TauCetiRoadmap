@@ -3828,6 +3828,48 @@ claimed (Qian, arXiv:2103.00106, Theorem 1.8, pp. 3–4, and Proposition 3.6 and
 *Needs:* `LogDeRham`; `logAnalytification`; `logDifferentialTransitivitySplit`; `boundedOperatorHyperGaga`;
 `DifferentialOperatorAnalytification`.
 
+### C5.8 Griffiths's residue description of the Hodge filtration of a hypersurface
+
+Prove: let `X = {F = 0}` be a smooth hypersurface of degree `d ≥ 1` in `ℙ^(m+1)_ℂ`, `m ≥ 1`, with
+`F ∈ ℂ[X₀, …, X_(m+1)]` homogeneous, let `U = ℙ^(m+1) ∖ X`, let
+`Ω₀ = Σ_i (−1)^i X_i dX₀ ∧ ⋯ ∧ dX_i^ ∧ ⋯ ∧ dX_(m+1)` (the factor `dX_i` omitted), and let
+`H^m(X, ℂ)_prim` be the kernel of the Gysin map `H^m(X, ℂ) → H^(m+2)(ℙ^(m+1), ℂ)`, with the Hodge
+filtration `F` of `properPureHodge`. For `0 ≤ q ≤ m` and `P` homogeneous of degree
+`(q + 1)d − m − 2`, the form `P·Ω₀/F^(q+1)` is a closed algebraic `(m+1)`-form on `U`; the Poincaré
+residue of its de Rham class lies in `F^(m−q)H^m(X, ℂ)_prim`, and the induced map from the
+degree-`((q + 1)d − m − 2)` piece of the Jacobian ring `ℂ[X₀, …, X_(m+1)]/(∂F/∂X₀, …, ∂F/∂X_(m+1))`
+to `gr_F^(m−q) H^m(X, ℂ)_prim` is an isomorphism of complex vector spaces. A negative degree gives the
+zero piece on both sides. This is Griffiths's theorem; Batyrev–Cox prove it for quasi-smooth ample
+hypersurfaces of complete simplicial toric varieties, of which `ℙ^(m+1)` is one (BC, Theorem 10.13,
+PDF p. 34). Route: `U` is affine, so `regularSingularDeRhamComparison` for `(O_U, d)` computes
+`H^(m+1)(U, ℂ)` by global algebraic forms on `U`, which are the forms `A·Ω₀/F^k`; the logarithmic
+de Rham complex along the smooth divisor `X` of `CanonicalLogExtension` and its residue sequence
+`0 → Ω^•_(ℙ^(m+1)) → Ω^•_(ℙ^(m+1))(log X) → Ω^(•−1)_X → 0` give the Gysin sequence, and since the
+restriction `H^(m+1)(ℙ^(m+1)) → H^(m+1)(U)` vanishes, the residue identifies `H^(m+1)(U, ℂ)` with
+`H^m(X, ℂ)_prim`; the truncations of the logarithmic complex induce the Hodge filtration on the
+residue, and Bott's vanishing of `H^i(ℙ^(m+1), Ω^j(k))` for `i, k > 0` identifies them with the
+filtration by pole order; Griffiths's reduction of pole order then shows that a form
+`A·Ω₀/F^(q+1)` with `A` in the Jacobian ideal is, up to an exact form, of pole order at most `q`, and
+the graded comparison is the isomorphism of the statement, as in the proof of BC, Theorem 10.13.
+*Needs:* `properPureHodge`; `regularSingularDeRhamComparison`; `CanonicalLogExtension`;
+`properDeRhamBetti`.
+
+**Checks.**
+
+- For a smooth quartic surface (`m = 2`, `d = 4`) the Jacobian ring of four variables has Hilbert
+  series `(1 + t + t²)⁴ = 1 + 4t + 10t² + 16t³ + 19t⁴ + 16t⁵ + 10t⁶ + 4t⁷ + t⁸`; the degrees `0, 4, 8`
+  (`q = 0, 1, 2`) give `gr_F²`, `gr_F¹`, `gr_F⁰` of `H²(X)_prim` of dimensions `1, 19, 1`, which are the
+  Hodge numbers of the primitive cohomology of a K3 surface (`h^(1,1) = 20` less the hyperplane class).
+- For a smooth plane cubic (`m = 1`, `d = 3`) the degrees `0` and `3` give `gr_F¹` and `gr_F⁰` of
+  `H¹(X)`, each of dimension `1`, the genus, and the Jacobian ring `(1 + t)³` has dimension `1` in
+  both degrees.
+- For a smooth quadric (`d = 2`) the Jacobian ring is `ℂ` in degree `0`, and the degree
+  `2(q + 1) − m − 2 = 2q − m` vanishes only for `q = m/2`: for `m` even `H^m(X)_prim` is one line of
+  type `(m/2, m/2)`, and for `m` odd it is zero, as the cohomology of an odd-dimensional quadric is.
+- The pole order cannot be lowered: with `F^q` in place of `F^(q+1)` the case `q = 0` would ask for a
+  nonzero regular `(m+1)`-form on `ℙ^(m+1)`, and there is none, whereas `H^(m,0)(X)` is nonzero for
+  `d ≥ m + 2`.
+
 ### Examples (C5.5–C5.7)
 
 - On `P¹`, `dz/z` has residues `1` at `0` and `−1` at `∞`; on `G_m` the ordinary `H¹` is `ℂ`, its
@@ -4501,6 +4543,8 @@ an instance of the named targets, not a separate theorem.
   C4.5 owns; **InverseGaloisAndArithmeticFundamentalGroups** and **ModularCurvesPartII** use C4.5's
   affine-curve interfaces `affineCurveCompletionInterface`, `puncturedRiemannSurfaceConnected` and
   `affineCurveConnectedness`.
+- **MordellLawrenceVenkateshPartII §8.6** uses C5.8's residue description of the Hodge filtration of
+  a smooth projective hypersurface by the graded pieces of its Jacobian ring.
 
 ## Existing formalizations outside Tau Ceti
 
@@ -5464,3 +5508,6 @@ as explained in C5.1); the two names denote the same target.
   varieties*, Ann. of Math. 186 (2017); arXiv:1511.02418v1.
 - TauCetiRoadmap: every supplier roadmap named in *Exact supplier contracts*, at the sections
   and targets cited there.
+- V. V. Batyrev and D. A. Cox, *On the Hodge structure of projective hypersurfaces in toric
+  varieties*, arXiv:alg-geom/9306011v1 (1993) (<https://arxiv.org/abs/alg-geom/9306011v1>); cited
+  as BC by theorem and PDF page.

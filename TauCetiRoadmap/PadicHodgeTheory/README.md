@@ -891,13 +891,26 @@ Finally every finite-dimensional semilinear `B_dR`-representation is a finite su
 - In the two-term B-pair complex the diagonal `(x,x)` is killed by `x-y`; using `x+y` would fail already on `(1,1)`.
 - A length-two zero-orbit block is almost de Rham but not de Rham; a nonzero orbit block cannot be made de Rham merely by changing its lift by an integer.
 
+### 4.6 The Hodge–Tate cocharacter of the image
+
+For a p-adic field `K` (complete discretely valued of mixed characteristic `(0,p)` with perfect residue field) and a Hodge–Tate representation `ρ:G_K→GL(V)` on a finite-dimensional `ℚ_p`-vector space, let `G⊂GL(V)` be the Zariski closure of `ρ(G_K)` and `Θ` the Sen operator on `C⊗V` of §4.4, semisimple with integral eigenvalues. Prove that `μ(t)=t^Θ`, acting by `t^i` on the `i`-eigenspace of `Θ`, is a cocharacter `𝔾_m→G_C` defined over `C`, with image in the identity component of `G_C`; its weights on `C⊗V`, with multiplicities, are the Hodge–Tate weights of `V`, and its weight-`i` space is the `C(i)`-isotypic part of `C⊗V`. Route: Hodge–Tate representations are stable under tensor products, duals and subquotients, and the category they generate from `V` is the category of representations of `G`, a `G_K`-stable subspace of a tensor construction on `V` and a `G_K`-equivariant map between two being `G`-stable and `G`-equivariant because `ρ(G_K)` is Zariski dense in `G`; the Sen operator is natural and satisfies the tensor and dual formulas of §4.4, so `t^Θ` is a tensor automorphism of the forgetful functor of that category extended to `C`, which is a `C`-point of `G` by ReductiveGroups Layer 1's identification of the points of a group with the tensor automorphisms of its forgetful functor, and its entries are monomials in `t` in an eigenbasis. This is the step in the proof of LS, Lemma 3.14, p. 26.
+
+**Checks.**
+
+- For `V=ℚ_p(1)`, `Θ=1`, `G=𝔾_m` (the cyclotomic character has infinite image) and `μ(t)=t`. The inverse convention `t^(−Θ)` would give the weight `−1`, not the Hodge–Tate weight `1` that §4.4 assigns to `ℚ_p(1)`.
+- For `V=ℚ_p⊕ℚ_p(1)`, `G` is the image of `t↦diag(1,t)` and `μ(t)=diag(1,t)` lies in it, while `diag(t,1)`, with the same weights `{0,1}`, does not.
+- For an unramified character of infinite image, `Θ=0` and `μ` is trivial although `G=𝔾_m`: the cocharacter need not generate `G`.
+- The nontrivial `logχ` extension of `ℚ_p` by `ℚ_p` is not Hodge–Tate: its Sen operator `[[0,1],[0,0]]` is not semisimple and `t^Θ` is not a cocharacter, so the hypothesis is needed.
+
+*Needs:* §4.4; ReductiveGroups Layer 1.
+
 ### Examples
 
 The ramified quadratic coefficient-field example, the two-dimensional logarithmic unipotent connection, and the length-two Sen block distinguish constants, monodromy and semisimplicity. Tate twists compare the Robba, Sen, differential and filtered realizations on the same rank-one representation.
 
 ### Dependencies
 
-PhiGammaModulesAndIwasawaCohomology §§1.0 and 1.3 supply the cyclotomic norm field, its Cohen, overconvergent and Robba rings, the étale realization with its overconvergence and radius models and the integral overconvergent lattices; §1.6 supplies Galois B-pairs and their equivalence with Robba `(φ,Γ_K)`-modules; §3.9 supplies the Herr/B-pair cohomology comparison; §4.1 adds only the cyclotomic Laurent presentation of those rings on Layer 1's carriers. §4.4 uses PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 for the Wach modules, reconstruction and filtered reduction and adds their integral crystalline-image comparisons. LocalGaloisDeformationRings §0.4 supplies finite-coefficient Robba modules, overconvergence, the rational étale equivalence and Herr/Ext/Galois, coefficient-change and Tate-duality comparisons; §§4.3 and 4.5 identify their field specializations with the supplied realizations and with the displayed conventions. PadicLocalLanglandsForGL2Qp §0.2 supplies `D_dif^±(V)`, the Sen operator on `C⊗V`, `D_log(V)`, the horizontal-basis criterion and the crystalline and semistable invariant identities. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.3 supply the rational Sen theory that §4.4 extends to arbitrary semilinear `C`-representations. PadicDifferentialEquationsAndRigidCohomology supplies its extended Robba carrier and slope theory. Layers `0`, 1 and 3 supply period rings, analytic norms and admissibility. The sign adapters, the semilinear Sen extension, simple Sen blocks, the `B_dR` block classification and logarithmic transcendence are proved in this layer where the supplier contracts do not cover them.
+PhiGammaModulesAndIwasawaCohomology §§1.0 and 1.3 supply the cyclotomic norm field, its Cohen, overconvergent and Robba rings, the étale realization with its overconvergence and radius models and the integral overconvergent lattices; §1.6 supplies Galois B-pairs and their equivalence with Robba `(φ,Γ_K)`-modules; §3.9 supplies the Herr/B-pair cohomology comparison; §4.1 adds only the cyclotomic Laurent presentation of those rings on Layer 1's carriers. §4.4 uses PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 for the Wach modules, reconstruction and filtered reduction and adds their integral crystalline-image comparisons. LocalGaloisDeformationRings §0.4 supplies finite-coefficient Robba modules, overconvergence, the rational étale equivalence and Herr/Ext/Galois, coefficient-change and Tate-duality comparisons; §§4.3 and 4.5 identify their field specializations with the supplied realizations and with the displayed conventions. PadicLocalLanglandsForGL2Qp §0.2 supplies `D_dif^±(V)`, the Sen operator on `C⊗V`, `D_log(V)`, the horizontal-basis criterion and the crystalline and semistable invariant identities. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.3 supply the rational Sen theory that §4.4 extends to arbitrary semilinear `C`-representations. PadicDifferentialEquationsAndRigidCohomology supplies its extended Robba carrier and slope theory. Layers `0`, 1 and 3 supply period rings, analytic norms and admissibility. The sign adapters, the semilinear Sen extension, simple Sen blocks, the `B_dR` block classification and logarithmic transcendence are proved in this layer where the supplier contracts do not cover them. Section 4.6 uses §4.4's Sen operator and ReductiveGroups Layer 1's identification of the points of a group with the tensor automorphisms of its forgetful functor.
 
 ## Layer 5: Monodromy, weak admissibility and Weil–Deligne parameters
 
@@ -1364,6 +1377,18 @@ For good elliptic reduction `E₀/F_q` put `a=q+1−#E₀(F_q)`. The covariant p
 - For `g=2,f=2` the determinant is `p⁻⁴`.
 - A polarization divisible by `p` can be degenerate mod `p` while its rational period pairing is perfect.
 
+### 8.4 Relative crystalline comparison over an absolutely unramified base
+
+Let `κ` be a perfect field of characteristic `p`, `𝔛` a smooth formal scheme over `W(κ)` with generic fibre `X`, and `f:𝔜→𝔛` a proper smooth morphism of formal schemes with generic fibre `f_η:Y→X`, and fix a degree `i` in which `Rⁱf_η,*ℤ_p` is lisse. Prove that `Rⁱf_η,*ℚ_p` is a crystalline local system associated with the filtered convergent F-isocrystal `Rⁱf_crys,*` of CrystallineCohomology §CR.7.3, filtered by the Hodge filtration of `Rⁱf_dR,*` through the crystalline–de Rham identification: there is a natural isomorphism `Rⁱf_η,*ℚ_p⊗𝒪𝔹_cris≅Rⁱf_crys,*⊗𝒪𝔹_cris` of sheaves on `X_proét`, with §2.5's structural crystalline sheaf, compatible with Frobenius, filtration and connection, whose extension to `𝒪𝔹_dR` is the de Rham comparison of §7.3 for the constant coefficient `ℤ_p`. At a point `x` of `X` with values in `W(κ′)[1/p]`, `κ′/κ` finite, its fibre identifies `D_cris(Hⁱ(Y_(x,C),ℚ_p))` with `Hⁱ_cris(𝔜_(x̄)/W(κ′))[1/p]`, compatibly with Frobenius and, through Berthelot–Ogus, with the Hodge filtration of `Hⁱ_dR(Y_x)`, as §8.1 does for the good-reduction model `𝔜_x`. Consequently, on a residue disk of `𝔛` these fibrewise identifications are compatible with transport by the Gauss–Manin connection, and the `D_cris` of all such points of the disk are one φ-module carrying the transported Hodge filtrations. Route: as for §7.3, compute `Rf_η,*` of the structural crystalline sheaf through §2.5's strict crystalline Poincaré lemma and its relative form (TT, Prop. 5.1(1), p.43), using the primitive comparison of §2.7 for the lisse `Rⁱf_η,*ℤ_p`; Frobenius compatibility comes from §2.5's structural Frobenius, independent of the lift on horizontal sections, and the filtration and connection from §7.3. LS, Example 5.10, p. 43, uses this comparison for the crystalline realization of the cohomology of a smooth projective family.
+
+**Checks.**
+
+- For `f=id`, `R⁰f_η,*ℚ_p=ℚ_p` is associated with the unit isocrystal, trivial filtration and Frobenius `σ`.
+- For a constant family `Y₀×𝔛→𝔛` the local system is the constant `Hⁱ(Y₀)`, the isocrystal is `Hⁱ_cris(Y₀,κ)⊗O` with zero Gauss–Manin connection, and the fibrewise identifications on a residue disk are all the same one.
+- For an elliptic scheme over `𝔛`, `R¹f_η,*ℚ_p` has rank 2 and Hodge–Tate weights `0,−1` in the convention of §8.1, matching the jumps `0,1` of the Hodge filtration of `R¹f_dR,*`.
+
+*Needs:* §§2.5, 2.7, 7.3, 8.1; CrystallineCohomology §CR.7.3.
+
 ### Examples
 
 `P¹` fixes the cohomological sign, while elliptic curves fix the Tate-module duality and reciprocal polynomial. Tate curves and potentially good additive curves separate semistable, crystalline and potential conclusions. No good-reduction hypothesis is used to obtain the weights of an abelian variety.
@@ -1371,6 +1396,8 @@ For good elliptic reduction `E₀/F_q` put `a=q+1−#E₀(F_q)`. The covariant p
 ### Dependencies
 
 Layer 7 supplies the rational de Rham map. AInfCohomology, §§AI.5.1 and AI.6.4–AI.6.6, supplies the integral-to-rational maps and their agreement. PrismaticCohomology §§1.14 and 1.21–1.23 supplies the crystalline and Frobenius-twisted de Rham specializations and proper smooth perfectness; §8.2 compares their common specializations with the rational maps. CrystallineCohomology §§CR.5.4 and CR.6.1–CR.6.3 supplies finite-dimensional log crystalline/Hyodo–Kato cohomology, ramified base change, product and uniformizer-change maps. RigidAnalyticGeometry §8.4 and AdicSpacesPartIII §R3.7 supply de Rham GAGA; ClassicalAdicEtaleCohomology §§8.2, 9.5 and 9.7 supplies étale analytification and trace normalization. FiniteFlatGroupsAndIntegralPadicHodgeTheory supplies height-two Dieudonné slopes and the `H¹` comparison; AbelianSchemesAndArithmeticModuli supplies abelian Hodge sequences. Rational assembly and the model-independent potential conclusion are owned here.
+
+Section 8.4 uses §§2.5, 2.7 and 7.3 and CrystallineCohomology §CR.7.3, relative crystalline cohomology with its Gauss–Manin connection.
 
 ## Layer 9: Kummer extensions, Tate curves and reduction criteria
 
@@ -1481,6 +1508,8 @@ Supplier identifiers: `R06.4` denotes §6.4, including its residual-ordinary cry
 
 CohomologyComparisons uses the rational maps, normalized Hyodo–Kato agreement and early primitive theorem, and extends them to log coefficients, compact support and integral diagrams. Automorphic and deformation roadmaps use labelled weights, ordinary flags, the normalized Weil–Deligne parameter and rank-two types; local Langlands/Jacquet–Langlands formation is their work. Regulator and Selmer roadmaps use the period fundamental complexes and the signed Herr comparison. Higher relative Fargues–Fontaine and bundle roadmaps use §§7.5–7.6’s adapters on the period and patching objects supplied by PhiGammaModulesAndIwasawaCohomology §§1.0b–1.0c, 1.5–1.6; they are not prerequisites. Abelian and Shimura applications use the relative degree-one comparison with its cup product and normalized Tate line. The same-bundle integral/prismatic comparisons agree with this roadmap's rational comparison through the supplier maps just specified.
 
+MordellLawrenceVenkateshPartII uses §4.6's Hodge–Tate cocharacter in its §7.2 and §8.4's relative crystalline comparison in its §§0.1, 0.5 and 0.7.
+
 ## Scope and ownership
 
 This roadmap extends the supplied field periods to relative coefficients and stronger integral presentations (Layer 0), cyclotomic adapters on supplied analytic annuli (1), period sheaves and primitive comparison (2), Hodge–Tate descent and extra filtered APIs (3), Robba comparison (4), the localization presentation of the supplied differential lattice, Robba modifications and normalization adapters (5), integral weight dictionaries and ordinary lifting (6), filtered connections and relative period cohomology (7), rational geometric assembly (8), and explicit Kummer/reduction applications (9).
@@ -1560,7 +1589,7 @@ Sections 1.0b–1.0c, 1.5–1.6 supply the perfect-uniform relative period rings
 
 ### From ReductiveGroups
 
-Layer 1 supplies finite-dimensional algebraic representations and comodules, faithful closed embeddings and reconstruction of an affine group scheme from its tensor category of representations. The pinned `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` identifies the group points with tensor automorphisms of scalar extension of the forgetful functor. Section 5.5 uses this identification in its finite-type specialization of the tensor-isomorphism torsor supplied by MotivesAndAlgebraicCycles §6.8.
+Layer 1 supplies finite-dimensional algebraic representations and comodules, faithful closed embeddings and reconstruction of an affine group scheme from its tensor category of representations. The pinned `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` identifies the group points with tensor automorphisms of scalar extension of the forgetful functor. Section 5.5 uses this identification in its finite-type specialization of the tensor-isomorphism torsor supplied by MotivesAndAlgebraicCycles §6.8. Section 4.6 uses the same identification for the Zariski closure of the image of a Hodge–Tate representation, whose representations are generated by the faithful one.
 
 ### From MotivesAndAlgebraicCycles
 
@@ -1582,9 +1611,13 @@ Section 2.4 supplies the arithmetic Weil–Deligne carrier. **ArithmeticGaloisDu
 
 Sections AI.0.1, AI.0:integral.2, AI.0:period-comparison.1 and AI.3.1 supply the cyclotomic elements `μ`, `ξ`, `ξ̃` with `ker θ=(ξ)`, integral crystalline coefficients, the rational period maps with finite de Rham quotients, and integral pro-étale period sheaves with their derived/classical comparison and independence of the chosen `ε`. Import AI.3.1’s targets *Primitive mod-p comparison and finiteness*, *Vector bundles and change of site*, *Rational pro-étale de Rham period sheaves*, *Structural de Rham period sheaf and Poincaré lemma*, *The first higher direct image of the completed structure sheaf* and *Constant-coefficient rational de Rham comparison*. The local formulas in Layers 2 and 7 describe these supplied structures, including the corrected tensor completion and strict Poincaré lemma; their additional relative/coefficient interfaces and the singular-proper extension are targets here. Section 8.1 identifies the coefficient construction with the supplied constant comparison map. Section AI.5.1 supplies the global `A_crys`, Witt and de Rham specializations of proper `A_inf` cohomology with their Frobenius and products, rationalized here to `B_cris`; §§AI.6.4–AI.6.6 supply the log crystalline specialization, the monodromy normalization *Rational normalization of Hyodo–Kato monodromy* dividing the raw Hyodo–Kato operator by `e_K`, and the `B_dR⁺` and étale comparisons. The top Tate line is fixed by their multiplicativity together with ClassicalAdicEtaleCohomology §9.7's normalized trace. Sections AI.2.2–AI.2.3 supply classical BKF lattice pairs and patching; §7.5 adds the relative chartwise extension. **PrismaticCohomology**, §§1.14, 1.21–1.23, supplies crystalline comparison with its Frobenius twist, bounded-prism base change, the de Rham comparison under `W(A/I)` p-torsion-freeness, and proper smooth perfectness. Section 8.2 owns agreement with these specializations. **PerfectoidQuotients**, §§0.0, 0.3 and 0.6, supplies perfectoid Tor independence, bounded Witt torsion and ordinary completed perfectoid operations. PerfectoidSpaces §P4.15.1 and DerivedModuleAlgebra §§1.3–1.8 supply the corresponding derived-completion comparison, with its bounded-torsion hypotheses; PerfectoidSpaces Layer P0 supplies the almost category and its tensor/limit operations. These are the integral inputs to the primitive theorem of §2.7 and the rational comparisons of Layer 8.
 
+### From CrystallineCohomology
+
+Section CR.7.3 supplies relative crystalline cohomology of a proper smooth morphism, its base change and its Gauss–Manin connection; §8.4 uses it as the filtered convergent F-isocrystal `Rⁱf_crys,*` associated with `Rⁱf_η,*ℚ_p`.
+
 ## References
 
-Abbreviations: BC `=` Brinon–Conrad; FO `=` Fontaine–Ouyang; KL `=` Kedlaya–Liu; BI `=` Berger introduction; B02 `=` Berger 2002; B04 `=` Berger 2004; B08 `=` Berger 2008; BE `=` Berger errata; S13 `=` Scholze 2013; TT `=` Tan–Tong; CF `=` Colmez–Fontaine; FL `=` Fontaine–Laffaille; KW1/2 `=` Khare–Wintenberger I/II; BLGHT `=` Barnet-Lamb–Geraghty–Harris–Taylor.
+Abbreviations: BC `=` Brinon–Conrad; FO `=` Fontaine–Ouyang; KL `=` Kedlaya–Liu; BI `=` Berger introduction; B02 `=` Berger 2002; B04 `=` Berger 2004; B08 `=` Berger 2008; BE `=` Berger errata; S13 `=` Scholze 2013; TT `=` Tan–Tong; CF `=` Colmez–Fontaine; FL `=` Fontaine–Laffaille; KW1/2 `=` Khare–Wintenberger I/II; BLGHT `=` Barnet-Lamb–Geraghty–Harris–Taylor. LS `=` Lawrence–Sawin.
 
 Page numbers refer to the linked versions; a published-page locator is explicitly identified where it differs. Berger's errata are used in the version dated 13 October 2026. Scholze's structural de Rham ring uses the 2016 erratum, including the p-adic tensor completion.
 
@@ -1654,3 +1687,5 @@ Page numbers refer to the linked versions; a published-page locator is explicitl
 - [Mazur–Rubin, *Selmer companion curves*](https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/a/189/files/2023/01/SELMER-COMPANION-CURVES.pdf), §2, Definition 2.1 and Proposition 2.2, author-version p.3; proof of Lemma 2.5, p.4.
 
 - [Bierstone–Milman, *Canonical desingularization in characteristic zero by blowing up the maximum strata of a local invariant*](https://arxiv.org/abs/alg-geom/9508005), Invent. Math. 128 (1997), 207–302, DOI 10.1007/s002220050141; in the arXiv version, situation (0.1), p.2, Theorems 1.6 and 1.10, pp.5–7, and Theorem 13.2.
+
+- [Lawrence–Sawin, *The Shafarevich conjecture for hypersurfaces in abelian varieties*](https://arxiv.org/abs/2004.09046v5), arXiv v5; proof of Lemma 3.14, p.26, and Example 5.10, p.43.

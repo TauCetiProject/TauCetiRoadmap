@@ -1731,13 +1731,58 @@ under Aut(ℂ/ℚbar) and effective descent of the resulting closed subset separ
 abelian-subscheme/monodromy-submodule and quotient-modular-map dictionary is supplied by the
 polarized fixed-part contract B2’s polarized fixed-part theorem and the Kuga interface, with finite covers explicit.
 
+### B3.11 Ax–Schanuel for pure polarized integral variations in the monodromy-orbit form
+
+Let X be a smooth irreducible complex algebraic variety and V a pure polarized integral variation
+of Hodge structure on X^an, with reference point x₀, universal cover X̃ and lifted period map φ̃.
+Let G_mon be the identity component of the Zariski closure of the monodromy group in GL(V_(ℚ,x₀)),
+and D_mon the orbit of G_mon(ℂ) through the Hodge filtration of V_(x₀) in the flag variety of
+V_(ℂ,x₀). It is the quotient of G_mon(ℂ) by a parabolic subgroup, hence projective, and contains the
+values of φ̃: the Hodge cocharacter normalizes G_mon and all Hodge filtrations along X̃ are
+G_mon(ℂ)-conjugate (MappingClassGroupsAndCanonicalRepresentations §§5.4 and 5.12). Let
+Δ ⊂ X × D_mon be the image of x̃ ↦ (x, φ̃(x̃)). A weakly special subvariety of X is an irreducible
+closed Y ⊂ X maximal among the irreducible closed subvarieties of X containing Y
+whose restricted variation has the same connected monodromy group as Y. Prove: for every algebraic
+subvariety W ⊂ X × D_mon and every irreducible analytic component U of W ∩ Δ,
+`codim U ≥ codim W + codim Δ`, all codimensions taken in X × D_mon (so codim Δ = dim D_mon), unless
+the projection of U to X lies in a proper weakly special subvariety of X. The ambient is the
+monodromy orbit, not the product with a larger compact dual (Bakker–Tsimerman's theorem, in the form
+applied in LS, proof of Lemma 6.3, p. 64, which takes the compact dual to be the monodromy orbit).
+
+Route: transpose the o-minimal argument of B3.3–B3.5 from Kuga data to period domains. The period map
+on a fundamental set is `R_an,exp`-definable (ShimuraVarieties §3.5c). For a counterexample U of
+maximal dimension, the monodromy elements γ for which γW meets Δ in a component of dimension dim U
+form a definable set; volume growth of Δ in the period domain, as B3.2 gives for Kuga data, and the
+block counting of B2.6 give at least T^ε of them of height at most T, so the stabilizer of W in G_mon
+has positive dimension; definable Chow (ShimuraVarieties §3.5d) keeps the loci met algebraic; and the
+induction on dim X passes to the quotient by the normal subgroup of G_mon that this stabilizer
+generates, the normality of MappingClassGroupsAndCanonicalRepresentations §5.12 making that quotient
+again a variation of the same kind.
+
+**Checks.**
+
+- For X a curve carrying the H¹ of a nonisotrivial family of elliptic curves, D_mon ≅ ℙ¹, and for
+  W = X × D_mon the component U = Δ gives `1 ≥ 0 + 1` in X × D_mon.
+- The ambient matters. On a curve X carrying a varying elliptic H¹ plus a constant elliptic H¹,
+  D_mon ≅ ℙ¹ has dimension 1 inside the three-dimensional Lagrangian Grassmannian of the rank-four
+  fibre. For W = X × D_mon and U = Δ the inequality in X × D_mon is `1 ≥ 0 + 1`, while in the product
+  with the Lagrangian Grassmannian it would read `3 ≥ 2 + 3`, which is false although the projection
+  of U is all of X.
+- For X a curve with nonconstant period map and W = X × {F} with F a point of D_mon,
+  codim W = dim D_mon and a point U has codimension 1 + dim D_mon; when dim D_mon ≥ 2 the inequality
+  fails, and indeed the projection of U is a point, a proper weakly special subvariety, since
+  dim D_mon ≥ 2 forces G_mon ≠ 1 on X while a point has trivial monodromy.
+
+*Needs:* B2, Semirational block counting; B3.2, Quantitative estimates on the pure projection;
+ShimuraVarieties §§3.5a, 3.5c–3.5d; MappingClassGroupsAndCanonicalRepresentations §§5.4, 5.12.
+
 ### Examples
 
 The graph of a branched C→E has empty zero-degeneracy locus although its Betti differential vanishes at branch points. For the graph of Bl_0(B)→B in B×Bl_0(B), the exceptional ℙ¹ belongs to the zero-degeneracy locus (Gao–Betti Definitions 1.5–1.6 and Lemma 9.1).
 
 ### Dependencies
 
-The prerequisite interfaces for each target are the *Needs* clauses above. Mixed Kuga inputs precede pure height and volume bounds, then growth, stabilizer, quotient induction, finite data and general-family degeneracy.
+The prerequisite interfaces for each target are the *Needs* clauses above. Mixed Kuga inputs precede pure height and volume bounds, then growth, stabilizer, quotient induction, finite data and general-family degeneracy. B3.11 uses ShimuraVarieties §§3.5a and 3.5c–3.5d and MappingClassGroupsAndCanonicalRepresentations §§5.4 and 5.12.
 
 ## Layer B4: Fibre powers and differences
 
@@ -3091,7 +3136,7 @@ The completed coefficient sheaves, moments and ordinary CM translations supply
 Eisenstein–Kronecker constructions. Intrinsic Betti ranks, degeneracy loci and curve-difference
 non-degeneracy supply height and Mordell–Lang applications. Finite-field realization and lattice
 classification supply polarized moduli, arithmetic point counting and integral isogeny arguments.
-All consumers use the complete maps and all-prime realization interfaces stated above. LogicAndDefinabilityInNumberTheory §§6.14–6.16 use the block covering B2.25.
+All consumers use the complete maps and all-prime realization interfaces stated above. LogicAndDefinabilityInNumberTheory §§6.14–6.16 use the block covering B2.25. MordellLawrenceVenkateshPartII §3.3 uses B3.11.
 
 ## Scope and ownership
 
@@ -3551,6 +3596,13 @@ Consume DeligneWeightsAndPurity DWP.0 targets 0.1–0.3 and DWP.1 targets
 1.4–1.5 for purity, root bounds and `#A(𝔽_(q^r))=det(1−π^r)` for every r≥1.
 F0 keeps only its isogeny and product corollaries.
 
+### From TauCetiRoadmap.MappingClassGroupsAndCanonicalRepresentations
+
+Consume §5.4, the theorem of the fixed part for admissible graded-polarizable real variations on
+a smooth quasi-projective variety, and §5.12, the normality of the identity component of the
+Zariski closure of the monodromy group of a polarized integral variation in the derived generic
+Mumford–Tate group. B3.11 uses them for the monodromy orbit and its induction.
+
 ## References
 
 Page numbers above refer to the linked version. Printed journal pages are identified
@@ -3581,6 +3633,8 @@ misprint; F5 derives 1/2 from (39) rather than using the printed 1.
 - **Gao–Betti**: Ziyang Gao, *Generic rank of Betti maps and unlikely intersections*. arXiv:1810.12929v6. [Gao–Betti][Gao–Betti].
 
 - **Gao–Ax**: Ziyang Gao, *Ax–Schanuel for the universal abelian variety*. arXiv:1806.01408v2. [Gao–Ax][Gao–Ax].
+
+- **LS**: Brian Lawrence and Will Sawin, *The Shafarevich conjecture for hypersurfaces in abelian varieties*. arXiv:2004.09046v5, proof of Lemma 6.3, p.64. [arXiv:2004.09046v5](https://arxiv.org/abs/2004.09046v5).
 
 - **Lee**: Jungin Lee, *On the lower bound of the number of abelian varieties over F_p*. arXiv:2002.04420v3. [Lee][Lee].
 

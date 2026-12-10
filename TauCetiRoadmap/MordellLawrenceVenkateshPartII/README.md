@@ -49,7 +49,7 @@ exceptional degrees of SheafConvolutionOnAbelianVarieties, the first of which is
 
 Besides its first part, the roadmap builds on SheafConvolutionOnAbelianVarieties for character sheaves
 and the big monodromy of their twists. The Ax–Schanuel theorem for period maps, which turns codimension
-bounds into non-density, is to be provided by AbelianSchemesAndArithmeticModuliPartII.
+bounds into non-density, comes from AbelianSchemesAndArithmeticModuliPartII.
 LogicAndDefinabilityInNumberTheory states, for the objects defined here, the complex codimension
 consequence of Ax–Schanuel.
 
@@ -158,7 +158,7 @@ API:
   comparison cannot be an isomorphism.
 
 *Needs:* ShimuraData §§3.1, 3.3; ComplexComparisonPartII §C5.6; PadicHodgeTheory §§7.3, 8.1–8.2 with
-gap:relative-crystalline-comparison; EtaleCohomologyFoundations §F.3; ClassicalAdicEtaleCohomology
+§8.4; EtaleCohomologyFoundations §F.3; ClassicalAdicEtaleCohomology
 §8.2; DeligneWeightsAndPurity §§0.1, 0.7.
 
 ### 0.2 Integral, polarized and integral-Frobenius systems
@@ -303,7 +303,7 @@ API:
 - The zero projector gives the rank-zero system and the identity projector the original system.
 
 *Needs:* §§0.2–0.3; ComplexComparisonPartII §§C5.2–C5.3; PadicHodgeTheory §§7.3, 8.1–8.2 with
-gap:relative-crystalline-comparison; EtaleCohomologyFoundations §F.3; ClassicalAdicEtaleCohomology
+§8.4; EtaleCohomologyFoundations §F.3; ClassicalAdicEtaleCohomology
 §8.2; CrystallineCohomology §CR.7.3; DeligneWeightsAndPurity §§4.3–4.4; WeilConjectures Layer WC.3.
 
 ### 0.6 Differential monodromy from a tensor generator
@@ -364,7 +364,7 @@ API:
   MordellLawrenceVenkatesh §2.11.
 
 *Needs:* §§0.1, 0.5; MordellLawrenceVenkatesh §§2.5–2.6, 2.11; CrystallineCohomology §CR.7.3;
-PadicHodgeTheory §§7.3, 8.1 with gap:relative-crystalline-comparison; EtaleCohomologyFoundations
+PadicHodgeTheory §§7.3, 8.1, 8.4; EtaleCohomologyFoundations
 §F.3; ClassicalAdicEtaleCohomology §8.2.
 
 ### Examples
@@ -783,8 +783,7 @@ characteristic zero, `G` an affine algebraic group of finite type over `k̄` wit
 representation `G → GL_M` (no condition on `G°` is needed here), `Γ` a group and `ρ₀ : Γ → GL_M(k̄)` a
 semisimple representation. Then the homomorphisms `ρ : Γ → G(k̄)` whose composite with `G → GL_M` is
 `GL_M(k̄)`-conjugate to `ρ₀` form finitely many `G(k̄)`-conjugacy classes (LV, Lemma 2.6 and proof,
-printed pp. 906–907, for connected reductive `G`, with the double cosets taken for the
-centralizer of the image as in LS, proof of Lemma 5.49, pp. 61–62; see Source
+printed pp. 906–907, for connected reductive `G`, with the double cosets taken for the centralizer of the image as in LS, proof of Lemma 5.49, pp. 61–62; see Source
 corrections).
 
 A route: let `L ⊂ GL_M` be the Zariski closure of `ρ₀(Γ)`. Its unipotent radical is normal in `L`, so
@@ -1190,7 +1189,7 @@ The complex statement comes first (LS, proof of Lemma 6.1, p. 63). A route: tran
 cocharacters at the points of the universal cover of `X(ℂ)` factor through the generic Mumford–Tate group
 `M`, connected and reductive, and are `M(ℂ)`-conjugate, because conjugacy classes of cocharacters are
 discrete; on a finite étale cover the monodromy lies in `G_mon°`, which is normal in `M^der`
-(gap:andre-monodromy-normality); the Lie algebra of the centralizer `H′` of `G_mon°` in `M^der` is then a
+(MappingClassGroupsAndCanonicalRepresentations §5.12); the Lie algebra of the centralizer `H′` of `G_mon°` in `M^der` is then a
 polarized integral subvariation of `End(V)` with trivial monodromy, so its Hodge structure is constant by
 the theorem of the fixed part (MappingClassGroupsAndCanonicalRepresentations §5.4); as
 `M^ad = (G_mon°)^ad × (H′)^ad` and the image of a Hodge cocharacter in the torus `M/M^der` is constant, any
@@ -1232,7 +1231,7 @@ connection, not the Hodge filtrations: a horizontal tensor need not be a Hodge t
   MordellLawrenceVenkatesh §3.8 in rank two.
 
 *Needs:* §§0.2, 0.6–0.7, 2.5; MotivesAndAlgebraicCycles §6.8; ShimuraData §§1.2–1.4, 3.4–3.6 with
-gap:andre-monodromy-normality; MappingClassGroupsAndCanonicalRepresentations §5.4; ReductiveGroups
+MappingClassGroupsAndCanonicalRepresentations §§5.4, 5.12; ReductiveGroups
 Layer 4.
 
 ### 3.2 Parabolic stabilizers of period orbits
@@ -1262,7 +1261,7 @@ connected orbit (LS, Lemma 6.2, p. 64).
   `SO(2)`, so the conclusion still holds, but the route does not apply. No nonintegral extension is
   claimed (as in §3.3).
 
-*Needs:* §§0.2, 0.6, 3.1; ShimuraData §§1.2, 3.4, 3.7 with gap:andre-monodromy-normality;
+*Needs:* §§0.2, 0.6, 3.1; ShimuraData §§1.2, 3.4, 3.7; MappingClassGroupsAndCanonicalRepresentations §5.12;
 `TauCeti.Cocharacter.parabolic`.
 
 ### 3.3 Algebraic degeneracy from period codimension
@@ -1297,7 +1296,7 @@ positive-dimensional component has degenerate projection.
   `X × D_mon`, but `3 ≥ 2 + 3`, false, in the product with the Lagrangian Grassmannian, although the
   projection of `U` is all of `X`, which is not a proper weakly special subvariety.
 
-*Needs:* §3.2; AbelianSchemesAndArithmeticModuliPartII Layer B3 with gap:period-map-ax-schanuel.
+*Needs:* §3.2; AbelianSchemesAndArithmeticModuliPartII §B3.11.
 
 ### 3.4 Transfer to p-adic non-density
 
@@ -1688,8 +1687,7 @@ A route: let `χ` be a character of `P` (equivalently of `M`, the unipotent radi
 over `ℚ_p` and trivial on `Z(G)`. Then `χ ∘ ρ` is crystalline at `p` and pure of weight 0: an element of
 `P` acting by a scalar in the faithful representation is central in `G` and so acts trivially on `χ`,
 which gives a multiplicative relation between the Frobenius eigenvalues of `ρ` and of `χ ∘ ρ` in which
-`χ` occurs and the exponents of the eigenvalues of `ρ` sum to zero (LS, proof of Lemma 8.7,
-pp. 76–77). MordellLawrenceVenkatesh §1.13 then gives `χ ∘ ρ` Hodge weight 0, that is `⟨χ, F_M⟩ = 0`,
+`χ` occurs and the exponents of the eigenvalues of `ρ` sum to zero (LS, proof of Lemma 8.7, pp. 76–77). MordellLawrenceVenkatesh §1.13 then gives `χ ∘ ρ` Hodge weight 0, that is `⟨χ, F_M⟩ = 0`,
 transported through the inner form of §2.6, whose characters are those of `M`.
 
 **Checks.**
@@ -1864,8 +1862,7 @@ integer `e > 0` assume `A ≥ e/c` and `B > T(e/c) + T((h⁰ − t)/2 + e/c)`, b
 semibalanced filtrations in the orbit `G·F₀` with that induced filtration form a locus of codimension at
 least `e`. In the single connected group case (`c = 1`) the stronger hypotheses `A ≥ e` and
 `B > T(e) + T(h⁰/2 + e)` give codimension strictly greater than `e` for weakly balanced filtrations, in
-particular for balanced ones (LS, Lemma 8.12 and proof, pp. 79–80; LV, Proposition 11.3,
-pp. 990–993, whose proof uses only the vanishing (11.14) of the modular character).
+particular for balanced ones (LS, Lemma 8.12 and proof, pp. 79–80; LV, Proposition 11.3, pp. 990–993, whose proof uses only the vanishing (11.14) of the modular character).
 
 A route: stratify by the finitely many `P–Q` double cosets and compute the dimension of each fibre;
 semibalance is a nonpositive modular sum, whose root contributions are paired by §5.9; the largest `e/c`
@@ -2033,7 +2030,7 @@ contains a torus conjugate over `ℚ̄_p`, inside the similitude group of the in
 image of the Hodge cocharacter transported by §7.1 (LV, proof of Lemma 10.4 and footnote 11, printed
 pp. 976–978).
 
-A route: by gap:hodge-tate-image-cocharacter the Zariski closure of the image contains, over `C_p`, a
+A route: by PadicHodgeTheory §4.6 the Zariski closure of the image contains, over `C_p`, a
 cocharacter whose weights on `V` are the Hodge–Tate weights; every maximal torus of the identity
 component over `C_p` is conjugate to the base change of one defined over `ℚ̄_p`, so the closure contains
 over `ℚ̄_p` a cocharacter with the same weights, whose inverse has the de Rham jumps as weights
@@ -2064,7 +2061,7 @@ Levi projection preserves the conjugacy class.
   and the Galois image `χ_cyc⁻¹(G_(ℚ_p)) = ℤ_p^×` is Zariski dense in `𝔾_m`. The image of a cocharacter
   does not see its sign, so the Hodge–Tate cocharacter `t ↦ t⁻¹` gives the same torus.
 
-*Needs:* §§2.3, 7.1; PadicHodgeTheory §4.4 with gap:hodge-tate-image-cocharacter.
+*Needs:* §§2.3, 7.1; PadicHodgeTheory §§4.4, 4.6.
 
 ### 7.3 A bounded prime with small Frobenius centralizer
 
@@ -2327,8 +2324,8 @@ API:
 ### 8.3 Second moment and log-concavity
 
 Prove that for `n ≥ 2` the Eulerian difference law has mean zero, second moment `Σ_j j² β_j = (n + 1)/6`
-and log-concave masses on its contiguous support `−(n − 1) ≤ j ≤ n − 1` (LS, Lemmas A.2–A.3, p. 91;
-LV, (10.9)–(10.10), printed p. 972).
+and log-concave masses on its contiguous support `−(n − 1) ≤ j ≤ n − 1` (LS, Lemmas A.2–A.3, p. 91,
+and LV, (10.9)–(10.10), printed p. 972).
 
 A route: the descent count has variance `(n + 1)/12`, and the difference of two independent copies has
 twice that; log-concavity of each row and its preservation under reflection and convolution give
@@ -2394,7 +2391,7 @@ number `h^(p, n−1−p)_prim` is the coefficient of `t^((p+1)d−n−1)` in `(1
 `0 ≤ p < n` (Batyrev–Cox, Theorems 10.6 and 10.13 and Remark 10.14, PDF pp. 30–34, specialized to
 projective space; this justifies LV (10.6), printed pp. 970–971).
 
-A route: Griffiths's residue description (gap:griffiths-residue-hodge-filtration on
+A route: Griffiths's residue description (§C5.8 of
 ComplexComparisonPartII, with `m = n − 1` and `q = p`) identifies the graded piece of degree
 `(p+1)d − n − 1` of the Jacobian ring `ℂ[x₀, …, x_n]/(∂F/∂x_i)` with
 `gr_F^(n−1−p) H^(n−1)_prim = H^(n−1−p, p)_prim`, the residue of `AΩ/F^(p+1)` lying in `F^(n−1−p)`
@@ -2417,7 +2414,7 @@ series is `(1 − t^(d−1))^(n+1)/(1 − t)^(n+1)`. Hodge numbers are those of 
   `H^(n−1−p, p)`. The degrees `0, 4, 8` give `1, 19, 1`, so the numerical formula is unaffected, but the
   residue map lands in the conjugate Hodge piece.
 
-*Needs:* ComplexComparisonPartII §C5.3 with gap:griffiths-residue-hodge-filtration; Mathlib
+*Needs:* ComplexComparisonPartII §§C5.3, C5.8; Mathlib
 `RingTheory.Sequence.IsRegular`.
 
 ### 8.7 Eulerian asymptotics of projective hypersurface cohomology
@@ -2499,7 +2496,7 @@ primitive projector.
 ### Dependencies
 
 Layer 2; ClassicalArithmeticCompletion §§2.18, 2.39, 2.56, 2.82–2.85; SheafConvolutionOnAbelianVarieties
-§§3.1, 3.3; ComplexComparisonPartII §C5.3 with gap:griffiths-residue-hodge-filtration; Mathlib
+§§3.1, 3.3; ComplexComparisonPartII §§C5.3, C5.8; Mathlib
 `RingTheory.Sequence.IsRegular`.
 
 ## Layer 9: Projective hypersurface application
@@ -2862,8 +2859,7 @@ For a `K`-defined smooth ample divisor `H` with finite stabilizer `T`, prove tha
 in its geometric translation orbit are parametrized by `(A/T)(K)`, and that their `A(K)`-translation classes
 inject into `(A/T)(K)/π(A(K))`, which is finite. For primitive `H`, `T = 0` and the translating point between
 two `K`-defined divisors is unique and `K`-rational. Hence finitely many geometric classes give finitely many
-`A(K)`-classes. The `A(K)`-orbit form of the finiteness is that of LS, proof of Theorem 9.2, p. 85;
-the finite cokernel supplies the step that LS, Corollary 9.3, pp. 87–88, omits (Source
+`A(K)`-classes. The `A(K)`-orbit form of the finiteness is that of LS, proof of Theorem 9.2, p. 85; the finite cokernel supplies the step that LS, Corollary 9.3, pp. 87–88, omits (Source
 corrections).
 
 A route: identify the proper orbit with `A/T`; `(A/T)(K)` is finitely generated
@@ -2958,7 +2954,7 @@ subvarieties as in §7.7) consumes Layers 3–7 as stated here.
 LogicAndDefinabilityInNumberTheory §7.6 states the complex period codimension consequence of §3.3
 with the Ax–Schanuel theorem of Bakker and Tsimerman carried as a named hypothesis. Here §3.3 is a
 target whose Ax–Schanuel input is a supplier theorem (AbelianSchemesAndArithmeticModuliPartII,
-gap:period-map-ax-schanuel), and the objects that statement names are owned here: Hodge–Deligne
+§B3.11), and the objects that statement names are owned here: Hodge–Deligne
 systems and their integral and polarized forms (§§0.1–0.2), the differential monodromy group (§0.6),
 the monodromy period orbit (§3.1) and its parabolic stabilizer (§3.2).
 
@@ -3007,8 +3003,7 @@ the others correct misprints, and their bullets give the corrected formula.
   but give the chains `0 ⊂ ℚe₊ ⊂ V` and `0 ⊂ ℚe₋ ⊂ V` on `V = ℚe₊ ⊕ ℚe₋`. The criterion
   of the same passage (equal parabolics and conjugacy in them) is the one used in §2.5.
 - **LS, Lemma 6.5, p. 67.** The index-class lemma needs `H` to have finite centre and simple adjoint
-  quotient, so among special orthogonal groups only `SO₃` and `SO_N` with `N ≥ 5` qualify; the statement
-  places no condition on `N`, and its proof uses the finite centre. For `H = SO₂ = 𝔾_m` the
+  quotient, so among special orthogonal groups only `SO₃` and `SO_N` with `N ≥ 5` qualify; the statement places no condition on `N`, and its proof uses the finite centre. For `H = SO₂ = 𝔾_m` the
   subgroup `{(a, b, ab)} ⊂ H³` surjects onto every pair of factors, so it has three singleton classes,
   but it has dimension 2 and does not surject onto `H³`. For `H = SO₄ = (SL₂ × SL₂)/μ₂`, writing `[x, y]`
   for the image of `(x, y)`, the image `G ⊂ H²` of `(x, y, z) ↦ ([x, y], [x, z])` from `SL₂³` surjects
@@ -3040,8 +3035,7 @@ the others correct misprints, and their bullets give the corrected formula.
   `ℚ_p(−1)` by `ℚ_p` attached to `2` (`p` odd) give graded de Rham degrees `0` and `1` against the
   average `1/2`.
 - **LS, Definition 8.4 and Lemma 8.7, pp. 75–77.** Lemma 8.7 asserts balance in the sense of Definition 8.4,
-  which tests every character of the identity component of the Levi, while
-  its proof shows the vanishing only for the characters of `P` over `ℚ_p` trivial on `Z(G)`.
+  which tests every character of the identity component of the Levi, while its proof shows the vanishing only for the characters of `P` over `ℚ_p` trivial on `Z(G)`.
   The stronger assertion fails for the coefficient normalizer `GL₂² ⋊ C₂` and the `H¹` of `y² = x³ − x`
   tensored with `ℚ(i)`, `p ≡ 1 mod 4`: the induced degrees `(0, 1 | 1, 0)` differ from the central weight
   `(½, ½ | ½, ½)`, while every character of `M` trivial on `Z(G)` pairs to zero with them (§5.3, Checks).
@@ -3054,8 +3048,7 @@ the others correct misprints, and their bullets give the corrected formula.
   reduction to an identity component, since the geometric finiteness of §2.3 allows a disconnected image
   closure, and §2.11 passes to rational classes.
 - **LV, proof of Lemma 2.6, printed pp. 906–907.** The transporter `{g : Ad(g)L ⊂ G}` is a finite union of
-  double cosets of `G` and of the centralizer `Z_(GL_n)(L)` of the image, not of `G` and `L`,
-  and the passage to `L°` loses classes. For `Γ = ℤ/2`, `ρ₀(1) = diag(1, 1, −1, −1)`
+  double cosets of `G` and of the centralizer `Z_(GL_n)(L)` of the image, not of `G` and `L`, and the passage to `L°` loses classes. For `Γ = ℤ/2`, `ρ₀(1) = diag(1, 1, −1, −1)`
   and `G = GL₂ × GL₂ ⊂ GL₄`, the orbit of `G × Z_(GL₄)(L)` through the transposition of `e₂` and `e₃` has
   dimension `16 − 4 = 12`, more than `dim(G × L) = 8`, so there are infinitely many `(G, L)`-double cosets;
   the conjugates of `ρ₀` into `G` form three `G`-classes, while the trivial group `L°` gives one. The
@@ -3196,7 +3189,7 @@ It uses, and does not redevelop:
   algebras (§5.2); **ComplexComparisonPartII** owns the Gauss–Manin connection (§C5.2), geometric
   Hodge theory (§C5.3), regular singular connections with Deligne's Riemann–Hilbert theory (§C5.6)
   and the Artin comparison (§C6.6), and Griffiths's residue description of the Hodge filtration of a
-  smooth projective hypersurface is asked of it in the supplier contracts; §8.6 owns only the
+  smooth projective hypersurface is its §C5.8, cited in the supplier contracts; §8.6 owns only the
   resulting formula for the primitive Hodge numbers.
 - **SchemeAndStackFoundations** owns spreading out (§§0.8–0.9), torsors and torsor classes (§§1.15,
   2.3), contracted products and twisted forms (§1.16) and Hilbert and Quot schemes (§4.14), and
@@ -3228,7 +3221,7 @@ It uses, and does not redevelop:
   **FaltingsFinitenessAndIsogenyTheorems** §R28.5.15 owns Shafarevich finiteness for curves of
   genus at least two.
 - **AbelianSchemesAndArithmeticModuliPartII** Layer B3 owns the o-minimal Ax–Schanuel machinery for
-  Kuga mixed Shimura varieties; the pure Ax–Schanuel theorem for period maps is asked of it in the
+  Kuga mixed Shimura varieties; the pure Ax–Schanuel theorem for period maps is its §B3.11, cited in the
   supplier contracts.
 - **MappingClassGroupsAndCanonicalRepresentations** §5.4 owns the limit theorem for polarizable real
   variations on a punctured disc and the theorem of the fixed part for admissible graded-polarizable real
@@ -3447,7 +3440,7 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
   Hodge decomposition and Hodge numbers of smooth projective varieties), §C5.6 (regular singular
   connections and Deligne's Riemann–Hilbert equivalence) and §C6.6 (integral and rational Artin
   comparison between étale and Betti cohomology). Consumed in Layer 0, §8.6 and §9.2.
-- What ComplexComparisonPartII must provide (gap:griffiths-residue-hodge-filtration): for a smooth hypersurface `X = {F = 0}` of degree `d` in `ℙ^(m+1)_ℂ`, `m ≥ 1`, and `0 ≤ q ≤ m`, the Poincaré residue of the forms `P·Ω₀/F^(q+1)`, with `Ω₀ = Σ_i (−1)^i X_i dX₀ ∧ ⋯ ∧ dX_i^ ∧ ⋯ ∧ dX_(m+1)` (the factor `dX_i` omitted) and `P` homogeneous of degree `(q + 1)d − m − 2`, induces an isomorphism from the degree-`((q + 1)d − m − 2)` piece of the Jacobian ring `ℂ[X₀, …, X_(m+1)]/(∂F/∂X₀, …, ∂F/∂X_(m+1))` onto `gr_F^(m−q) H^m(X, ℂ)_prim` (Griffiths; Batyrev–Cox, Theorem 10.13, PDF p. 34, in the toric generality). Consumed in §8.6 with `m = n − 1`. For the quartic surface (`m = 2`, `d = 4`) the degrees `0, 4, 8` give the pieces `gr_F², gr_F¹, gr_F⁰` of dimensions `1, 19, 1`.
+- §C5.8 (Griffiths's residue description of the Hodge filtration of a hypersurface): for a smooth hypersurface `X = {F = 0}` of degree `d` in `ℙ^(m+1)_ℂ`, `m ≥ 1`, and `0 ≤ q ≤ m`, the Poincaré residue of the forms `P·Ω₀/F^(q+1)`, with `Ω₀ = Σ_i (−1)^i X_i dX₀ ∧ ⋯ ∧ dX_i^ ∧ ⋯ ∧ dX_(m+1)` (the factor `dX_i` omitted) and `P` homogeneous of degree `(q + 1)d − m − 2`, induces an isomorphism from the degree-`((q + 1)d − m − 2)` piece of the Jacobian ring `ℂ[X₀, …, X_(m+1)]/(∂F/∂X₀, …, ∂F/∂X_(m+1))` onto `gr_F^(m−q) H^m(X, ℂ)_prim` (Griffiths; Batyrev–Cox, Theorem 10.13, PDF p. 34, in the toric generality). Consumed in §8.6 with `m = n − 1`. For the quartic surface (`m = 2`, `d = 4`) the degrees `0, 4, 8` give the pieces `gr_F², gr_F¹, gr_F⁰` of dimensions `1, 19, 1`.
 
 ### From TauCetiRoadmap.ShimuraData
 
@@ -3459,14 +3452,12 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
   Mumford–Tate group of a rational pure Hodge structure is connected) and §1.4 (that of a polarizable
   one is reductive). §3.2 is consumed in §0.3 and §§1.3–1.4 in §3.1; all of them are consumed in
   Layers 0 and 3.
-- What ShimuraData must provide (gap:andre-monodromy-normality): for a polarized integral variation of Hodge structure on a connected smooth complex algebraic variety, the identity component of the Zariski closure of its monodromy group is a normal subgroup of the derived group of its generic Mumford–Tate group (Deligne–André).
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuliPartII
 
 - Layer B2 §B2.6 (semirational Pila–Wilkie block counting) and Layer B3 (definable uniformization
   and the Ax–Schanuel theorem for Kuga mixed Shimura varieties) are the o-minimal machinery on
-  which the Ax–Schanuel request below rests.
-- What AbelianSchemesAndArithmeticModuliPartII must provide (gap:period-map-ax-schanuel): the Ax–Schanuel theorem for pure polarized integral variations of Hodge structure (Bakker–Tsimerman) in the monodromy-orbit form: for such a variation on a smooth irreducible complex algebraic variety `X`, with `D_mon` the orbit, in the flag variety of a reference fibre, of the identity component of the Zariski closure of monodromy through a Hodge filtration, every irreducible analytic component `U` of the intersection of an algebraic subvariety `W ⊂ X × D_mon` with the graph of a local lift of the period map satisfies `codim_(X×D_mon) U ≥ codim_(X×D_mon) W + codim_(X×D_mon)(graph)` unless the projection of `U` to `X` lies in a proper weakly special subvariety of `X`; all codimensions are taken in `X × D_mon`, not in the product with a larger compact dual.
+  which §B3.11 rests: the Ax–Schanuel theorem for pure polarized integral variations of Hodge structure (Bakker–Tsimerman) in the monodromy-orbit form: for such a variation on a smooth irreducible complex algebraic variety `X`, with `D_mon` the orbit, in the flag variety of a reference fibre, of the identity component of the Zariski closure of monodromy through a Hodge filtration, every irreducible analytic component `U` of the intersection of an algebraic subvariety `W ⊂ X × D_mon` with the graph of a local lift of the period map satisfies `codim_(X×D_mon) U ≥ codim_(X×D_mon) W + codim_(X×D_mon)(graph)` unless the projection of `U` to `X` lies in a proper weakly special subvariety of `X`; all codimensions are taken in `X × D_mon`, not in the product with a larger compact dual. Consumed in §3.3.
 
 ### From TauCetiRoadmap.MappingClassGroupsAndCanonicalRepresentations
 
@@ -3485,6 +3476,7 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
   a polarized integral variation with trivial monodromy is constant. On a smooth connected variety that
   is not quasi-projective this is applied on a dense affine open subset, which has the same flat
   sections because its fundamental group surjects onto that of the variety. Consumed in §3.1.
+- §5.12 (normality of the connected monodromy group): for a polarized integral variation of Hodge structure on a connected smooth complex algebraic variety, the identity component of the Zariski closure of its monodromy group is a semisimple normal subgroup of the derived group of its Mumford–Tate group at a Hodge-generic point (Deligne–André). Consumed in §§3.1–3.2.
 
 ### From TauCetiRoadmap.MotivesAndAlgebraicCycles
 
@@ -3514,7 +3506,6 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
   representations. Consumed in §§0.3, 1.2, 2.6, 7.1 and 7.5.
 - §4.4: the Sen operator on `C ⊗ V` of a finite-dimensional continuous `ℚ_p`-representation `V` of
   `G_K`, whose eigenvalues are the generalized Hodge–Tate weights, with its tensor and dual formulas.
-  Consumed in §7.2, together with gap:hodge-tate-image-cocharacter.
 - §5.5: the finite-type specialization of the tensor-isomorphism torsor, and the local torsor
   theorem: for a finite extension `F/ℚ_p` and a connected reductive group `G` over `F`, a pointed
   bijection `H¹(F, G) ≃ (π₁(G)_(Γ_F))_tors`, natural in `G` (Kottwitz), so that `H¹(F, G)` is finite.
@@ -3530,14 +3521,13 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
   invertible there (EtaleCohomologyFoundations §F.3), and its analytification is the analytic higher
   direct image (ClassicalAdicEtaleCohomology §8.2). For a constant family `Y₀ × X → X` this gives the
   constant local system `Hⁱ(Y₀)`, zero Gauss–Manin connection and identity transport. Consumed in
-  §§0.1, 0.5 and 0.7 through gap:relative-crystalline-comparison.
+  §§0.1, 0.5 and 0.7 through §8.4.
 - §§8.1–8.2: for proper smooth `X` with good reduction at `p`, `D_cris(H^i_et(X_C, ℚ_p))` is
   crystalline cohomology of the special fibre with its Frobenius and, over `K`, de Rham cohomology
   with its Hodge filtration; the comparisons commute with pullback, cup product and Tate twists,
   and a cohomological projector restricts them when it is given geometrically on both sides.
   Consumed in §§0.1, 0.5, 0.7, 1.2 and 7.5.
-- What PadicHodgeTheory must provide (gap:relative-crystalline-comparison): for a smooth projective morphism `f : 𝒴 → 𝒳` of smooth `W(k)`-schemes with `k` finite and `p` unramified, the fibrewise crystalline comparisons of §8.1 at the points of a residue disk of `𝒳`, which are horizontal for the Gauss–Manin connection on `R^i f_* Ω^•` by the proper smooth pushforward of de Rham local systems of §7.3 applied to the constant coefficient `ℤ_p`, whose higher direct images are lisse, are compatible with the Frobenius of the convergent F-isocrystal `R^i f_crys,*` of CrystallineCohomology §CR.7.3, so that `R^i f_*ℚ_p` and that filtered F-isocrystal are associated in the sense of Faltings.
-- What PadicHodgeTheory must provide (gap:hodge-tate-image-cocharacter): for a Hodge–Tate representation `ρ : G_K → GL(V)` of a finite extension `K/ℚ_p` on a finite-dimensional `ℚ_p`-vector space, comparing the graded Hodge–Tate fibre functor with the forgetful fibre functor extended to `C_p`, on the tensor category generated by `V`, gives a cocharacter of the Zariski closure of `ρ(G_K)` over `C_p` that acts by `t^i` on the `C_p(i)`-isotypic part of `V ⊗ C_p`, so that its weights on `V ⊗ C_p` are the Hodge–Tate weights of `V` with their multiplicities (Serre; Sen; the step used in the proof of LS, Lemma 3.14, p. 26).
+- §8.4 (relative crystalline comparison over an absolutely unramified base): for the p-adic completion of a smooth projective morphism `f : 𝒴 → 𝒳` of smooth `W(k)`-schemes with `k` finite and `p` unramified, and a degree in which `R^i f_*ℤ_p` is lisse, `R^i f_*ℚ_p` and the filtered convergent F-isocrystal `R^i f_crys,*` of CrystallineCohomology §CR.7.3 are associated in the sense of Faltings, compatibly with Frobenius, filtration and the Gauss–Manin connection of the de Rham comparison of §7.3, and on a residue disk of `𝒳` the fibres identify the `D_cris` of the unramified points with one φ-module carrying the transported Hodge filtrations, as §8.1 does point by point. Consumed in §§0.1, 0.5 and 0.7, with lisseness from EtaleCohomologyFoundations §F.3 and ClassicalAdicEtaleCohomology §8.2. §4.6 (the Hodge–Tate cocharacter of the image): for a Hodge–Tate representation `ρ : G_K → GL(V)` of a p-adic field `K`, in particular a finite extension of `ℚ_p`, on a finite-dimensional `ℚ_p`-vector space, `t ↦ t^Θ`, with `Θ` the Sen operator of §4.4, is a cocharacter of the Zariski closure of `ρ(G_K)` over `C_p` that acts by `t^i` on the `C_p(i)`-isotypic part of `V ⊗ C_p`, so that its weights on `V ⊗ C_p` are the Hodge–Tate weights of `V` with their multiplicities (the step used in the proof of LS, Lemma 3.14, p. 26). Consumed in §7.2, with §4.4.
 
 ### From TauCetiRoadmap.CrystallineCohomology
 

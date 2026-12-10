@@ -1677,6 +1677,49 @@ least `2√(g + 1)` (Landesman–Litt 2022, Corollary 1.2.7, p. 3). *Needs:* §�
   hypothesis of the finiteness criterion fails there, as it must.
 - `g = 0`: the bound `2√1 = 2` forces rank one, where variations are unitary.
 
+### 5.12 Normality of the connected monodromy group
+
+Prove: let `S` be a smooth connected complex algebraic variety, `V` a polarized integral variation of
+Hodge structure on `S^an` (ShimuraData §3.4) and `s ∈ S^an` a Hodge-generic point, one at which the
+Mumford–Tate group `M = MT(V_(ℚ,s))` of ShimuraData §1.2 contains the parallel transport of the
+Mumford–Tate group of every fibre over a neighbourhood of `s`. Let `H` be the identity component of
+the Zariski closure in `GL(V_(ℚ,s))` of the image of the monodromy representation of `π₁(S^an, s)`.
+Then `H` is semisimple and is a normal subgroup of the derived group `M^der` of the connected
+reductive group `M` (ShimuraData §§1.3–1.4). This is André's theorem, used in LS, proof of Lemma 6.2,
+p. 64. The points that are not Hodge-generic lie in a countable union of proper closed analytic
+subsets of `S^an`, so Hodge-generic points are dense, and parallel transport along any path between
+two of them carries one Mumford–Tate group onto the other. Route: replacing `S` by a dense affine open
+subset, whose fundamental group surjects onto that of `S`, and by the connected finite étale cover on
+which the monodromy lies in `H(ℚ)`, changes neither `H` nor `M`. (i) A Hodge tensor of `V_s` stays of
+type `(0,0)` along every path; after scaling it is integral, its transports have the same
+polarization norm, and by the positivity of ShimuraData §3.3 they form a finite set, so a subgroup of
+finite index of the monodromy fixes it; as the reductive group `M` is the subgroup fixing its Hodge
+tensors, `H ⊂ M`. (ii) The monodromy permutes the Mumford–Tate groups of the Hodge-generic points of
+the universal cover, which all equal `M` after transport, so it normalizes `M` and `M^der`; the
+`M^der`-invariants of each tensor construction of `V` form a subvariation whose generic Mumford–Tate
+group is a quotient of the torus `M/M^der`, so its period map is constant, its monodromy preserves a
+polarized Hodge structure and a lattice and is finite, and `H` maps trivially to `M/M^der`: `H ⊂ M^der`.
+(iii) By the theorem of the fixed part (§5.4), applied to the tensor constructions of `V`, which are
+polarized and so admissible, the `H`-invariants of each form a sub-Hodge structure of the fibre, so
+`M` preserves them; the same theorem with the orthogonal splitting of ShimuraData §3.3 makes the
+local system semisimple and `H` reductive, so `H` is the subgroup fixing those invariants and `M`
+normalizes `H`. A connected normal subgroup of the semisimple group `M^der` is semisimple.
+*Needs:* §5.4; ShimuraData §§1.2–1.4, 3.3–3.4.
+
+**Checks.**
+
+- For a constant variation `H` is trivial, a normal subgroup of every `M^der`.
+- For the Legendre family `y² = x(x − 1)(x − λ)` over `ℙ¹ ∖ {0, 1, ∞}` and its `H¹`, the monodromy
+  is the congruence subgroup `Γ(2)`, Zariski dense in `SL₂`, and at a point without complex
+  multiplication `M = GL₂`, so `H = SL₂ = M^der`.
+- Hodge-genericity is needed: at `λ = −1` the curve `y² = x³ − x` has complex multiplication by
+  `ℤ[i]`, its Mumford–Tate group is the torus `Res_(ℚ(i)/ℚ) 𝔾_m`, whose derived group is trivial,
+  and `H = SL₂` is not contained in it.
+- Integrality is needed: the rank-two rational variation of weight `0` and type `(0,0)` on `𝔾_m`,
+  polarized by `x² + y²`, with monodromy the rotation `[[3/5, −4/5], [4/5, 3/5]]` of infinite order,
+  has `H = SO(2)` and trivial Mumford–Tate group; the eigenvalues `(3 ± 4i)/5` are not algebraic
+  integers, so no lattice is stable.
+
 ### Examples
 
 - For the universal curve over a level cover of `M_{g,1}` and `V` trivial of rank one, §5.6 says
@@ -1695,7 +1738,7 @@ ComplexCurveModuli D3.4;
 ArithmeticGaloisRepresentations §1.11; LanglandsParameterStacks §2.2; SchemeAndStackFoundations
 §2.2; ResolutionOfSingularitiesCharacteristicZero §6.2; AutomorphicLFunctionsAndLocalFactors
 §§AL.3.10.13–AL.3.10.14 and gap:curve-companions; DeligneWeightsAndPurity §§5.5, 7.8, 8.14, 8.19;
-InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5.
+InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5. Section 5.12 uses ShimuraData §§1.2–1.4 and 3.3–3.4.
 
 ## Layer 6: higher Prym representations and the Putman–Wieland property
 
@@ -2880,6 +2923,8 @@ Layers 0–3, 5 and 9; Mathlib `FreeGroup`.
   rank bound and the Putman–Wieland theorem for small groups.
 - Roadmaps on rigid local systems and variations of Hodge structure use Layer 5's rank bound,
   Artinian vanishing and rigidity on versal families, and Layer 1's representation schemes.
+- MordellLawrenceVenkateshPartII §§3.1–3.2 and AbelianSchemesAndArithmeticModuliPartII B3.11 use
+  §5.12's normality of the connected monodromy group, with the theorem of the fixed part of §5.4.
 
 ## Worked examples
 
@@ -3418,7 +3463,7 @@ and states the theorem of the fixed part for real admissible variations with non
 system as its own target. LefschetzPencilsAndVanishingCycles §1.5 (the relative monodromy filtration
 of a nilpotent endomorphism with respect to a finite increasing filtration, unique when it exists
 and unchanged by a nonzero scalar multiple of the endomorphism; existence is a hypothesis), used in
-condition (b) of §5.4's admissibility.
+condition (b) of §5.4's admissibility. Section 5.12 uses ShimuraData §1.2 (Mumford–Tate groups), §§1.3–1.4 (connectedness and, for polarizable structures, reductivity), §3.3 (the orthogonal splitting of a polarized rational variation) and §3.4 (polarized integral variations).
 
 ### From TauCetiRoadmap.RepresentationTheory
 
@@ -3501,6 +3546,8 @@ and Schur multipliers of finite groups). Schur's lemma itself is Mathlib's (*Fro
 - **LL19** B. Lawrence, D. Litt, *Representations of surface groups with universally finite mapping
   class group orbit*; [arXiv:1907.03941v3](https://arxiv.org/abs/1907.03941v3).
 - **Kat96** N. M. Katz, *Rigid Local Systems*, Annals of Mathematics Studies 139, Princeton (1996).
+- **LS** B. Lawrence, W. Sawin, *The Shafarevich conjecture for hypersurfaces in abelian varieties*;
+  [arXiv:2004.09046v5](https://arxiv.org/abs/2004.09046v5). Page numbers are those of this version.
 
 ### Corrections to the sources
 
