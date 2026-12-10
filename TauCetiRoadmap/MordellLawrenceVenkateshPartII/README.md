@@ -774,7 +774,7 @@ ReductiveGroups Layer 6A are the `U_λ`-conjugates of `L_λ`, so a reductive sub
 Zariski closure of a semisimple element, a torus) is unipotently conjugate into `L_λ`.
 
 In characteristic zero a closed subgroup `H ⊂ G` is G-completely reducible exactly when its identity
-component `H°` is reductive (LS, Lemma 5.37, p. 56, LS lines 2574–2577;
+component `H°` is reductive (LS, Lemma 5.37, p. 56;
 LanglandsParameterStacks §2.16); such an `H` is then linearly reductive (ReductiveGroups
 Layer 6), so for a faithful representation `G → GL_M` the composite of a G-completely reducible
 homomorphism with it is semisimple.
@@ -3416,8 +3416,8 @@ finiteness for the quotient of the hypersurface parameter space by `PGL_(n+1)`.
 - LanglandsParameterStacks §2.16: for an algebraic group `G` over a field of characteristic zero
   whose identity component is reductive, a closed subgroup `H ⊂ G` is G-completely reducible, all
   R-parabolics of §2.3 being tested, exactly when its identity component `H°` is reductive (Serre for
-  connected `G`; Bate–Martin–Röhrle for reductive identity component; LS, Lemma 5.37, p. 56, LS lines
-  2574–2577). Consumed in §2.3.
+  connected `G`; Bate–Martin–Röhrle for reductive identity component; LS, Lemma 5.37, p. 56).
+  Consumed in §2.3.
 
 ### From TauCetiRoadmap.RestrictedPowerSeries and TauCetiRoadmap.ComplexKahlerGeometry
 
