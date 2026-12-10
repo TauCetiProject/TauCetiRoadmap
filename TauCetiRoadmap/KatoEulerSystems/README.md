@@ -1634,7 +1634,8 @@ dimension `2[E:ℚ_p]`, give `dim H¹ = 2[E:ℚ_p]` and `dim H¹_f = dim D_dR(V)
 two-dimensional `D_dR(V_λ(f))`. All these groups are E-vector spaces.
 
 *Needs:* §3.1; `AutomorphicGaloisRepresentations` §§1.5, 4.5, 7.2; `PadicHodgeRegulators`
-§§0.1, 1.1, 1.5; `ArithmeticGaloisDuality` §D7.4.
+§§0.1, 1.1, 1.5; `ArithmeticGaloisDuality` §D7.4. The Checks below also use 7.2 and 7.9 of
+this roadmap; the statement and its proof do not.
 
 **Checks.**
 
@@ -2674,8 +2675,8 @@ generates `H¹(V(f))_𝔭`, the local term of 7.2 vanishes at 𝔭 (it can be no
 `k = 2`, and then `r = 1` and 𝔭 is the kernel of `κ^(−1)`, which is not of the form `κ^(−2)χ`),
 and 7.2 gives `H²(V(f))_𝔭 = 0`. Specialization at 𝔭 gives `H²(ℤ[1/p], V(f)(r)) = 0`, so
 `H²(ℤ[1/p],T)` is finite and `H¹(ℤ[1/p],T)` has rank one, its `H⁰` being zero. Locally,
-`H¹(ℚ_p, V(f)(r))` has dimension two, `H¹_f` has dimension one, and `H⁰` and `H²` vanish (Kato
-Proposition 14.12, pp. 241–242, from the local computation in the proof of 12.5(3)); the dual
+`H¹(ℚ_p, V(f)(r))` has dimension two, `H¹_f` has dimension one, and `H⁰` and `H²` vanish (4.10;
+Kato Proposition 14.12, pp. 241–242, from the local computation in the proof of 12.5(3)); the dual
 exponential kills `H¹_f`, so z is nonzero in the one-dimensional quotient. The Poitou–Tate
 sequences with Bloch–Kato conditions at p (`SelmerIwasawaCohomology` §§2.19–2.20 with §4.9; Kato
 (14.9.3)–(14.9.4), pp. 239–240, exact for p odd and exact up to multiplication by 2 for `p = 2`,
@@ -2878,7 +2879,7 @@ conjugate of `L(f,s)` at real s.
 - For `m = 1` the union of the m-power cyclotomic layers is `A(ℚ)`, and the statement is
   Mordell–Weil.
 
-*Needs:* 4.1–4.2, 5.1, 5.3, 7.2–7.3; `PadicFamilies` §4.0.3; `SelmerIwasawaCohomology` §§2.12a,
+*Needs:* 4.1–4.2, 4.10, 5.1, 5.3, 7.2–7.3; `PadicFamilies` §4.0.3; `SelmerIwasawaCohomology` §§2.12a,
 2.19–2.20, 4.9, 4.26; `AutomorphicGaloisRepresentations` §6.1;
 `ModularCurvesPartII` §16.2; `EllipticCurveModularity` R29.4–R29.6 for the elliptic
 specializations; `HeightsRationalPointsAndObstructions` §1.7; `ModularForms` Layers 7 and 9.
@@ -2920,8 +2921,12 @@ classes of its own §4.0, and the general Euler-system theorems leave each appli
 its classes. The modular Euler system of 2.1 and the passage from Kato's hypotheses to Rubin's in
 4.3 are this roadmap's application of that theory.
 
-`CMRankZeroConverse` uses in its §1.4 the local dimensions of 4.10 for f and `f*` at the central
-twist.
+`CMRankZeroConverse` uses in its §§1.2 and 1.4 the local dimensions of 4.10 for f and `f*` at
+the central twist.
+
+`EllipticCurveModularityPartII` §6.0e uses the weight-two labelled classes of 2.0, the admissible
+coefficient places of 4.1, and the reciprocity law of 5.3 at `n = 0`, read through the generator
+values of 5.1, for its class at conductor one.
 
 ## Scope and ownership
 
@@ -2994,6 +2999,7 @@ including `p = 2, 3`, is `NoncommutativeAndEquivariantIwasawa` §4.0, and the su
 that image for all but finitely many p is `AdelicImagesAndModularCurves` §4.3; 4.7 imports
 both over ℚ and proves only their cyclotomic consequences. The
 finiteness of `A_f(ℚ)` for a weight-two newform f with trivial character and `L(f,1) ≠ 0`,
+in every coefficient degree and including CM forms,
 in particular of `E(ℚ)` when `L(E,1) ≠ 0`, is `EllipticCurveModularityPartII` §6.0e; 7.9
 keeps Kato's general theorem, over every finite abelian K, for the χ-parts of Selmer and
 Mordell–Weil groups at every admissible p, for arbitrary nebentypus and every critical
@@ -3310,13 +3316,6 @@ the inertia images at ℓ, the finiteness of the isogeny class and Hermite's fin
 it at `K = ℚ`, with the non-CM hypothesis read as: every endomorphism of E over `ℚ̄` is
 multiplication by an integer. It is cited by section: its `Suggested.lean` declares no name for
 this theorem.
-
-### From EllipticCurveModularityPartII
-
-§6.0e, “Unconditional rank zero for modular abelian factors”: for a weight-two newform f with
-trivial character and `L(f,1) ≠ 0`, the group `A_f(ℚ)` is finite, in every coefficient degree
-and including CM forms. It is the owner of that statement; 7.9 cites it and keeps the general
-theorem of which it is the case `K = ℚ`, `χ = 1`.
 
 ### From EllipticCurves
 
