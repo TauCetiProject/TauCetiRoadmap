@@ -21,7 +21,7 @@
 
 ### 1.2 Boundary-bit availability (`one_le_bitsAvailable_iff`, `one_le_bitsAvailable_four_iff`)
 
-For `0 < G, hbar, c` and `4 ≤ d`, prove `1 ≤ bitsAvailable G hbar c d A ↔ bitArea G hbar c ≤ A`, and its instance `d = 4`.
+For `0 < G, hbar, c` and `4 ≤ d`, prove `1 ≤ bitsAvailable G hbar c d A ↔ bitArea G hbar c ≤ A`, and its instance `d = 4` (sanity check: one application of `one_le_bitsAvailable_iff`).
 *Needs:* §1.1; `TightBindingCoherenceConstant` §2.2; `HorizonThermodynamicsAndUnruh` Layer 3.
 *Source:* New framework definition combining Layer 1.1 with `HorizonThermodynamicsAndUnruh`.
 
@@ -127,9 +127,9 @@ With `TightBindingCoherenceConstant` §1.1, for `a t ≠ 0` the Robertson bound 
 - Negative control: the bound needs `2 ≤ d`. At `d = 0` both variances are empty sums while `maxCurrent t a 0 = 2 |a t| cos π = −2 |a t|`, so at `a = t = 1` it reads `1 ≤ 0`. At `d = 1` it holds with both sides `0`.
 
 
-*Needs:* `OpenTightBindingChain` Layers 1–2; `TightBindingCoherenceConstant` §1.1; Mathlib `Matrix.map`, `Complex.I`.
+*Needs:* `OpenTightBindingChain` Layers 1–2; `TightBindingCoherenceConstant` §1.1; `QuantumFoundations` §4.2 (the general Robertson inequality); Mathlib `Matrix.map`, `Complex.I`.
 
-*Source:* M. H. Al-Hashimi and U.-J. Wiese (2009), eq. (2.13) (`Δx Δv ≥ ½ |⟨∂²_p E⟩|`) and, for the lattice dispersion of eq. (3.10), eq. (3.11) (`Δx Δv ≥ (a²/2) |⟨E⟩|`): the position–velocity relation of `[X, J] = −i a² H` on the infinite lattice.
+*Source:* [AW09] M. H. Al-Hashimi and U.-J. Wiese (2009), eq. (2.13) (`Δx Δv ≥ ½ |⟨∂²_p E⟩|`) and, for the lattice dispersion of eq. (3.10), eq. (3.11) (`Δx Δv ≥ (a²/2) |⟨E⟩|`): the position–velocity relation of `[X, J] = −i a² H` on the infinite lattice. Eq. (3.11) is printed with `≤`; the bound is `≥`, as eq. (2.13) with `∂²_p E = −a² E` gives.
 
 ### 5.3 The velocity band of c (`abs_diracExpect_currentOp_maxCurrentVec`, `diracVariance_mul_diracVariance_maxCurrentVec`, `uncertaintyDefect_pos_of_mem_velocityBand`, `velocityBand_eq_empty`, `maxCurrent_mem_velocityBand`, `three_div_two_mul_abs_le_speedThreshold`)
 
@@ -161,7 +161,7 @@ The band is the dynamical form of the dimensional gap `CM` of §1.1 (`TightBindi
 
 On `ℂ^(N³)`, put each chain operator on one axis with `alongX`, `alongY` and `alongZ`, and let `cubeModeOneVec N` be the product of the three chain modes. Prove:
 - operators on different axes commute, so position and transport of two different axes have no uncertainty relation (`alongX_mul_alongY_comm`, a sanity check of the definitions);
-- along each axis, the cube's fundamental mode has the Robertson ratio `C_N(N)²` of §5.2.
+- along the `x` axis, the cube's fundamental mode has the Robertson ratio `C_N(N)²` of §5.2 (`diracVariance_alongX_modeOne`); the `y` and `z` cases follow by permuting the three factors of `cubeModeOneVec N`, and are not stated separately.
 
 *Needs:* §5.2; Mathlib `Matrix.kroneckerMap`, `Matrix.mul_kronecker_mul`.
 
@@ -175,4 +175,7 @@ On `ℂ^(N³)`, put each chain operator on one axis with `alongX`, `alongY` and 
 
 ## References
 
+- [AW09] M. H. Al-Hashimi and U.-J. Wiese, *Minimal Position-Velocity Uncertainty Wave Packets in Relativistic and Non-relativistic Quantum Mechanics*, Ann. Physics 324 (2009), 2599–2621, doi:10.1016/j.aop.2009.09.001, arXiv:0907.5178. Eqs. (2.13), (3.10), (3.11) (numbering of arXiv v1), used in 5.2.
+- `leanprover-community/physlib` (Apache 2.0): `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/LongChainLimit.lean` (5.1) and `PhyslibAlpha/CondensedMatter/TightBindingChain/VelocityBand/Basic.lean`, `VelocityBand/Width.lean` (5.3).
+- `naype888-cloud/Proper-Time-General-Relativity` (Apache 2.0), `Mass.lean` (3.3).
 - Standard `Mathlib` analysis and matrix modules (`tendsto_const_div_atTop_nhds_zero_nat`, `Real.hasDerivAt_sin`, `Matrix.posSemidef_vecMulVec_self_star`).

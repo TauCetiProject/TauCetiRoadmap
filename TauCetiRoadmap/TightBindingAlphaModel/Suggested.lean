@@ -62,7 +62,8 @@ theorem one_le_bitsAvailable_iff {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) 
     1 ≤ bitsAvailable G hbar c d A ↔ bitArea G hbar c ≤ A := by
   sorry
 
-/-- `README.md`, Layer 1, `1.2`: the instance `d = 4` of `one_le_bitsAvailable_iff`. -/
+/-- `README.md`, Layer 1, `1.2` (sanity check): the instance `d = 4` of
+`one_le_bitsAvailable_iff`. -/
 theorem one_le_bitsAvailable_four_iff {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c)
     (A : ℝ) :
     1 ≤ bitsAvailable G hbar c 4 A ↔ bitArea G hbar c ≤ A := by
