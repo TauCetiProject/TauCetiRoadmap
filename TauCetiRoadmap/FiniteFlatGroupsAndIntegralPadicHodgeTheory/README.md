@@ -963,18 +963,19 @@ Lemma 1, pp. 164–165: the discriminant formula `disc(G(v)) = (p^{n v p^{hv}})`
 
 ### R07.P2 Crystalline period ring and its structures
 
-Throughout §§R07.P2–R07.P5a, `p` is prime, `K/ℚ_p` is finite inside `PadicAlgCl p`,
-`G_K` has its Krull topology, `C_p` is `PadicComplex p` with the supplied continuous Galois
-action, `k` is the residue field of `K`, and `K₀ = Frac W(k)`. All period rings carry their
-canonical period topologies; `V` is a finite-dimensional continuous `ℚ_p`-representation.
+Throughout §§R07.P2–R07.P5a, use a p-adic field `K` in the sense of PadicPeriodRings, with
+perfect residue field `k`, `K₀=Frac W(k)` and native algebraic-closure completion `C_K`.
+The Galois group has its Krull topology. A specified valued embedding into Mathlib’s `PadicComplex p`
+gives the comparison of PadicPeriodRings §2.1. All period rings carry their canonical period
+topologies; `V` is a finite-dimensional continuous `ℚ_p`-representation.
 
-Import the principal `O_{ℂ_p}` envelope, its divided-power presentation, separated `p`-adic
+Import the principal `O_{C_K}` envelope, its divided-power presentation, separated `p`-adic
 completion, initial property, `θ_cris` and logarithmic period from PadicPeriodRings §§4.1–4.3.
 Import `B_cris^+=A_cris[1/p], B_cris=B_cris^+[1/t]` and their topological period
 structures from PadicPeriodRings §§3.1–3.3, 5.1–5.6: the continuous `G_K`-action, Witt Frobenius,
 `φ(t)=pt`, the `K₀`-embedding with `σ`-semilinear Frobenius, the injective maps
 `B_cris→B_dR` and `K⊗_{K₀}B_cris→B_dR`, and the pullback filtration.
-Use these supplied objects and identities at finite `K` throughout this roadmap.
+Use these supplied objects and identities over the general base.
 The arithmetic realization comparisons are specified in §R07.3.0.
 
 (Fontaine, Le corps des périodes, Theorem 2.2.1 and proof, pp. 76–77;
@@ -1022,7 +1023,7 @@ coefficient extensions, and the supplied boundary
 hypothesis. The sections and topologies are part of the supplied interface, not consequences
 of algebraic exactness alone.
 
-For a `p`-divisible group `G` of arbitrary height over `O_K`, use
+For a `p`-divisible group `G` of arbitrary height over the integers `O_K` of a p-adic field, use
 `T = BarsottiTate.tateModule G` and `V = T⊗_{ℤ_p}ℚ_p` from §R07.1.8, whose
 finite levels satisfy `T/pⁿT ≅ G[pⁿ](K̄)` for `n≥1`. Identify the supplied sequences
 and boundaries on the realization interfaces of §R07.P5. The tensor flip
@@ -1049,8 +1050,8 @@ Example 3.9, p. 359, for the rank-one boundary cases.)
 - For `V = ℚ_p`, the diagonal scalar pair maps to zero under the difference map; the sign is `x−y`.
 - On a Tate twist, tensoring and the boundary commute with the twist and retain the period's continuous Galois action.
 - For `G=ℚ_p/ℤ_p`, `V=ℚ_p` and `D_dR(V)/Fil⁰=0`, so the exponential image
-  `H¹_e(K,V)` is zero, while `H¹_f(K,V)` contains the nonzero unramified class.
-- For `G=μ_{p^∞}`, `V=ℚ_p(1)` and the two specialized boundaries agree on
+  `H¹_e(K,V)` is zero. For finite `K/ℚ_p`, `H¹_f(K,V)` contains the nonzero unramified class.
+- For finite `K/ℚ_p` and `G=μ_{p^∞}`, `V=ℚ_p(1)` and the two specialized boundaries agree on
   `D_dR(V)/Fil⁰`; their image is the rational Kummer image of `O_K^×` and excludes
   a uniformizer class. Here `T/pⁿT=μ_{pⁿ}(K̄)`.
 - For the nonzero finite flat group `μ_p`, its generic points tensor to zero over
@@ -1065,10 +1066,10 @@ exact sequence); §§R07.P2 and R07.P5 (period and realization interfaces);
 
 ### R07.P4 Period fixed fields and dimension bounds
 
-Import PadicPeriodRings §§7.1–7.2's fixed fields and regularity at finite `K/ℚ_p: (B_dR^+)^G_K=B_dR^G_K=K` and `B_cris^G_K=K₀`, injectivity of the invariant
+Import PadicPeriodRings §§7.1–7.2’s fixed fields and regularity over a p-adic field `K`: (B_dR^+)^G_K=B_dR^G_K=K` and `B_cris^G_K=K₀`, injectivity of the invariant
 comparison maps, the dimension bounds `dim_K D_dR(V)≤dim_ℚp V` and
 `dim_K₀ D_cris(V)≤dim_ℚp V`, and the period-line invertibility criterion.
-Use these supplied identities on the finite-`K` interfaces of §§R07.P2 and R07.P5;
+Use these supplied identities on the interfaces of §§R07.P2 and R07.P5;
 §R07.3.0 supplies their compatibility with the arithmetic realization comparisons.
 
 (Fontaine, Le corps des périodes, §1.5.7, p. 74; §4.1, pp. 83–84; Fontaine, Représentations semi-stables, Proposition 1.4.2, pp. 123–124; Proposition 5.1.2 and Lemma 5.1.3, pp. 155–156; Nizioł, §2, pp. 749–750.)
@@ -1083,7 +1084,7 @@ Use these supplied identities on the finite-`K` interfaces of §§R07.P2 and R07
 
 ### R07.P5 Crystalline and de Rham realization data
 
-Import the finite-`K` specializations of PadicPeriodRings §§6.1–6.3, 7.1–7.4's invariant
+Import the general-base period structures of PadicPeriodRings §§6.1–6.3, 7.1–7.4's invariant
 functors and rational predicates. In the tensor order used here,
 `D_cris(V)=(V⊗B_cris)^G_K` over `K₀` and `D_dR(V)=(V⊗B_dR)^G_K` over `K`,
 with inherited Frobenius and filtration. The tensor flip identifies these with the
@@ -1091,9 +1092,9 @@ supplier's `(B⊗V)^G_K`, naturally in `V` and compatibly with coefficient exten
 Tate twists and comparison maps. Use the supplied crystalline and de Rham predicates,
 defined by their comparison-map isomorphisms, with dimension equality as a theorem on finite-dimensional continuous representations.
 Finite coefficient fields `E/ℚ_p` act through scalar restriction and the commuting
-`E`-action on invariants. The finite-`K` arithmetic comparisons are §R07.3.0.
+`E`-action on invariants. The arithmetic comparisons are in §R07.3.0 on the same base.
 
-Import `crystalline_isDeRham` from PadicPeriodRings §7.3, proved there for every complete discretely valued mixed-characteristic `K` with perfect residue field and every linear representation via comparison isomorphisms. Specialize it to this finite-`K` arithmetic interface; this roadmap does not own or reprove the implication. Retain the inherited filtration jump `−1` on `ℚ_p(1)`;
+Import `crystalline_isDeRham` from PadicPeriodRings §7.3, proved there for every complete discretely valued mixed-characteristic `K` with perfect residue field and every linear representation via comparison isomorphisms. Use this implication on the general-base arithmetic interface. Retain the inherited filtration jump `−1` on `ℚ_p(1)`;
 §R07.P7.1 defines its labelled Hodge–Tate weight as `+1`. The semistable interface
 uses §R07.3.0, and §R07.P5a supplies the integral coefficient predicates.
 
@@ -1123,7 +1124,7 @@ criterion) and `crystalline_isDeRham` (the imported implication above). They are
 
 ### R07.P5a Crystalline predicates for integral coefficients
 
-**Integral crystalline coefficient predicates.** For unramified `K/ℚ_p`, define `IsTorsionCrystalline` for a finite `ℤ_p`-Galois module `R` in `[a,b]` by existence of stable lattices `R′⊆R″` in a crystalline rational representation of weights `[a,b]` and a Galois-equivariant isomorphism `R≅R″/R′`. Define `IsIntegralCrystalline` for a finite-type integral module by this predicate on every `R/p^mR, m≥1`. For `O`-coefficients first restrict scalars to `ℤ_p`. These definitions use §R07.P5's rational crystalline predicate and no small-weight realization. Prove invariance under equivariant isomorphisms, scalar restriction, and closure under finite products and subquotients with the same interval; a stable lattice in a crystalline rational representation has crystalline finite reductions.
+**Integral crystalline coefficient predicates.** For `K=W(k)[1/p]` with perfect `k`, define `IsTorsionCrystalline` for a finite `ℤ_p`-Galois module `R` in `[a,b]` by existence of stable lattices `R′⊆R″` in a crystalline rational representation of weights `[a,b]` and a Galois-equivariant isomorphism `R≅R″/R′`. Define `IsIntegralCrystalline` for a finite-type integral module by this predicate on every `R/p^mR, m≥1`. For `O`-coefficients first restrict scalars to `ℤ_p`. These definitions use §R07.P5's rational crystalline predicate and no small-weight realization. Prove invariance under equivariant isomorphisms, scalar restriction, and closure under finite products and subquotients with the same interval; a stable lattice in a crystalline rational representation has crystalline finite reductions.
 
 Here `[a,b]` is always a Hodge–Tate interval with `HT(χ_p)=+1`: the witnessing rational
 representation has covariant crystalline filtration jumps in `[−b,−a]`. Torsion modules carry
@@ -1147,9 +1148,9 @@ source's Hodge–Tate interval `[c,d]`, with `HT(χ_p)=−1`, becomes `[−d,−
 
 ### R07.P7.1 Period functors with finite coefficients
 
-Let `K/ℚ_p` inside `ℂ_p` and `E/ℚ_p` be finite, with `E`
-containing all embeddings of `K`, and `V` a finite-dimensional continuous `E`-representation of
-`G_K`. Consume the topological period rings and actions of PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3,
+Let `K` be a p-adic field in the sense of PadicPeriodRings, `E/ℚ_p` a finite
+coefficient extension, and `V` a finite-dimensional continuous `E`-representation of `G_K`.
+Retain the action of `K⊗_{ℚ_p}E` on the period module. Consume the topological period rings and actions of PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3,
 the fixed fields of §R07.P4 and the realization and predicate of §R07.P5. Write `D_dR(V)` for the supplied
 `dDeRham(Res_{ℚ_p} V)` and use its `IsDeRham` predicate, filtration and canonical comparison map.
 Prove the named adapter `GaloisRep.deRhamSupplierEquiv`: the tensor flip
@@ -1162,11 +1163,11 @@ It commutes with every finite coefficient extension `E'/E`, identifying
 De Rham admissibility and its dimension bound are inherited from the supplier;
 use the bound to prove that admissibility is equivalent to freeness of rank `dim_E V` over
 `K ⊗_{ℚ_p} E`.
-Set `B_HT = ⨁_{i∈ℤ} ℂ_p(i)` as a graded Galois algebra, define
+Set `B_HT = ⨁_{i∈ℤ} C_K(i)` as a graded Galois algebra, define
 `D_HT(V) = (B_HT ⊗_{ℚ_p} V)^{G_K}` and Hodge–Tate by its canonical comparison isomorphism,
 equivalently freeness of the same rank over `K ⊗ E`. Prove its dimension bounds, the natural
 injection `gr D_dR(V) → D_HT(V)` and its being an isomorphism for de Rham `V`, hence de Rham
-implies Hodge–Tate. Split `K ⊗ E = ∏_{τ:K→E} E` to define the labelled weight multisets: a jump
+implies Hodge–Tate. When `K/ℚ_p` is finite and `E` contains all embeddings of `K`, split `K ⊗ E = ∏_{τ:K→E} E` to define the labelled weight multisets: a jump
 at filtration index `i` has weight `−i` with multiplicity `dim_E gr^i(e_τ D_dR(V))` in the de Rham
 case, so `HT_τ(χ_p) = +1`. The adapter preserves the filtration and assigns weight `+1` to the cyclotomic character
 at this labelled-weight step. For crystalline `V`, prove the interval identity
@@ -1196,7 +1197,7 @@ these properties and weight multisets, independently of the model
 
 ### R07.P7.2 Labelled Sen operators
 
-For the finite-coefficient inputs above, use the Sen operator of PadicLocalLanglandsForGL2Qp
+For the finite-base, embedding-labelled specialization above, use the Sen operator of PadicLocalLanglandsForGL2Qp
 §0.2, constructed from `D_dif(V)` on the Sen module over `K_∞ = K(μ_{p^∞})`, with its
 labelled decomposition over
 `K ⊗_{ℚ_p} E`, one factor for each embedding, its functoriality and its compatibility with
@@ -4143,7 +4144,7 @@ The first three targets fix the linear algebra of `p`-adic Hodge theory used by 
 roadmap: filtered `(φ, N)`-modules, their Hodge and Newton numbers, weak admissibility, and
 Fontaine's theorem that the module of a semistable representation is weakly admissible, with full
 faithfulness of `D_st`. PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply the general-base period rings
-and functors; §R07.3.0 compares their finite-`K` specializations with §§R07.P2–R07.P5a. The rest of the
+and functors; §R07.3.0 compares them with §§R07.P2–R07.P5a on the general base. The rest of the
 layer is Fontaine–Laffaille theory over `W(k)` for a perfect field `k`: the abelian categories of
 torsion filtered Dieudonné modules, the ring `S` and the contravariant functor `U_S`, exactness, the
 simple objects and their tame inertia, full faithfulness on the safe interval `[0, p − 2]` and the
@@ -4151,27 +4152,25 @@ endpoint, strongly divisible lattices and the lattice functor, the admissibility
 admissible modules of filtration length `< p`, and the dictionary with finite flat group schemes
 over `W(k)`.
 
-### R07.3.0 Finite-`K` comparison of period rings and realizations
+### R07.3.0 Comparison of period rings and realizations
 
-Prove `finiteKPeriodComparison`. Let `K/ℚ_p` be finite, `k` its residue field and
+Prove `periodComparison`. Let `K` be a p-adic field, `k` its perfect residue field and
 `K₀ = W(k)[1/p]`. Consume PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 for the completed
 algebraic closure, topological period rings, structure maps, invariant functors and
-period identities. Use the imported finite-`K` crystalline structures, fixed fields,
+period identities. Use the imported crystalline structures, fixed fields,
 functors and rational predicates of §§R07.P2, R07.P4–R07.P5 on these same carriers.
 Identify their arithmetic realization interfaces, the supplied continuous-sequence
-contracts specialized in §R07.P3 and the integral coefficient predicates of §R07.P5a. Give canonical topological algebra isomorphisms on `A_inf, A_cris, B_cris⁺, B_cris, B_dR⁺` and `B_dR` and their induced natural isomorphisms on realizations.
+contracts specialized in §R07.P3 and, over the unramified base of §R07.P5a, its integral coefficient predicates. Give canonical topological algebra isomorphisms on `A_inf, A_cris, B_cris⁺, B_cris, B_dR⁺` and `B_dR` and their induced natural isomorphisms on realizations.
 The comparisons commute with `θ` on plus carriers, `φ`, Galois action, filtration and
 continuous valued embeddings with compatible algebraic closures.
 
-Use the supplied `B_st` and `D_st` to give the finite-`K` semistable realization interface,
+Use the supplied `B_st` and `D_st` to give the semistable realization interface,
 with `D*_st(V) = D_st(V^∨)` and `D*_cris(V) = D_cris(V^∨)`. Retain the logarithm branch
 in `B_st → B_dR` and the `p`-normalized monodromy `N_p`; for `ord_K(π) = 1`, uniformizer-normalized
 monodromy is `N = e N_p, e = ord_K(p)`. Identify `D_cris(V)` with `D_st(V)^{N=0}`, and
 identify the crystalline and de Rham dimension-equality predicates and comparison maps
 with §§R07.P5–R07.P5a. Identity and composition of field embeddings, Tate twists,
-duality and changes of logarithm branch commute with these identifications. General-`K`
-uses in Layers R07.3–R07.4 consume PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; this target compares
-only their finite-`K` specializations.
+duality and changes of logarithm branch commute with these identifications. Layers R07.3–R07.4 use the same comparison on the general base.
 
 *Construction.* Use PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6's canonical envelope and localization
 identifications, preserving their supplied continuous structure maps. Apply the
@@ -4188,7 +4187,7 @@ of the supplied continuous sections and boundary maps and §R07.P5a for integral
 - `K = ℚ_p`: the comparison gives Mathlib's PadicComplex, BDeRhamPlus and BDeRham
   with the supplied crystalline and semistable rings and functors, preserving topology.
 - `K = Frac W(F_p(t)^perf)` is a general-`K` input of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4,
-  with `K₀ = K`; no finite-`K` comparison is asserted for this field.
+  with `K₀ = K`; the arithmetic comparison preserves the structures on the native period carriers.
 - For `ℚ_p(1)`, covariant `D_cris` has `φ = p^{−1}σ` and jump `−1`; `D*_cris` has `φ = pσ`
   and jump `1`. The comparison preserves `g(t) = χ(g)t` and `φ(t) = pt`.
 
@@ -5274,7 +5273,7 @@ TauCetiRoadmap.LocalFieldsRamification Layer 3.
 ### R07.4.4 Fontaine's equivalence for étale `φ`-modules over a Cohen ring
 
 State `etalePhiModulesCohenRing` as the Kummer-frame instance of the general theorem of
-NoncommutativeAndEquivariantIwasawa §F.6 stage 1 (*Field Robba and étale prefix*). There, for
+NoncommutativeAndEquivariantIwasawa §F.6.1 (*Field Robba and étale realization*). There, for
 every field `F` of characteristic `p` with separable closure `F^s`, `H = Gal(F^s/F)`, every Cohen
 ring `𝒪_ℰ` of `F` with Frobenius lift `φ`, and `𝒪̂_{ℰ^ur}` the `p`-adic completion of its strict
 henselisation, the fixed-vector functor `M ↦ (𝒪̂_{ℰ^ur} ⊗_{𝒪_ℰ} M)^{φ=1}` and its inverse
@@ -5288,7 +5287,7 @@ equivalence on `p`-torsion objects. This target states only the instance
 (Fontaine, A.1.2.6–A.1.2.7, as cited by Kisin 2006, §2.1, Lemma (2.1.2) and Corollary (2.1.4),
 p. 21, and Kisin 2009, §1.1.12, pp. 8–9.)
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 1 (the Cohen-ring étale equivalence);
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.1 (the Cohen-ring étale equivalence);
 §R07.4.3; §R07.4.1; Mathlib `Field.absoluteGaloisGroup`; TauCetiRoadmap.ProfiniteCohomology
 Layer 9.
 
@@ -5371,11 +5370,11 @@ with the filtration induced by `ξ_{[0,r)}` (1.2.6). Theorem (1.2.15): essential
 
 Define `robba`, `robbaBounded`, `robbaInt` and `PhiModule.slope` as adapters of
 NoncommutativeAndEquivariantIwasawa §F.6. Keep the notation of §R07.4.1 (`k` perfect, `W = W(k)`,
-`K₀ = W[1/p]`). Stage 1 (*Field Robba and étale prefix*) of the supplier, at the complete discretely
+`K₀ = W[1/p]`). Stage 1 (*Field Robba and étale realization*) of the supplier, at the complete discretely
 valued field `C = K₀` with residue field `k`, supplies the full Robba ring `ℛ` (germs at the boundary
 of Laurent series converging on annuli `r < |u| < 1`, `|p| = p^{−1}`), its bounded subring
 `ℛ^b = ℛ^int[1/p]` and integral subring `ℛ^int` (series with coefficients in `W`), and the completed
-Amice ring `𝒪_ℰ`; stage 2 (*Slope and local-monodromy prefix*), applied with `q = p`, the Witt vector
+Amice ring `𝒪_ℰ`; stage 2 (*Field slopes and local monodromy*), applied with `q = p`, the Witt vector
 Frobenius `σ` as coefficient endomorphism and the overconvergent lift `φ(u) = u^p`, supplies the
 Frobenius on these rings, `φ`-modules (finite free modules with `φ`-semilinear `φ_M` whose
 linearisation is an isomorphism), their degree and slope `μ(M) = deg M / rank M`, and purity. The
@@ -5390,7 +5389,7 @@ saturated `φ`-submodule `M′`), and the lattice form of purity (pure of slope 
 imported rings: `𝒪 = ℛ ∩ K₀⟦u⟧` is the ring of rigid functions on the open unit `disc` of §R07.4.1,
 `ℛ^b` is the overconvergent subfield `ℰ^† = ℰ ∩ ℛ` of `ℰ = 𝒪_ℰ[1/p]`, `ℛ^int` is a henselian
 discrete valuation ring with uniformiser `p` and residue field `k((u))` that is not `p`-adically
-complete, and `ℛ^× = (ℛ^b)^×`. (NoncommutativeAndEquivariantIwasawa §F.6, stages 1–2; Kedlaya 2005,
+complete, and `ℛ^× = (ℛ^b)^×`. (NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2; Kedlaya 2005,
 Definition 2.2.13, p. 9, and Definition 2.4.8, p. 15: the rings; Lemma 2.1.12, p. 7: henselian;
 Corollary 2.5.12, p. 19: units of the annulus rings; Definition 3.4.1, p. 36: degree and slope;
 Definition 3.4.5, p. 37: semistability; Definition 4.6.1, p. 52: pure (isoclinic) modules;
@@ -5410,7 +5409,7 @@ The API:
   lattice form, and a module is pure of slope `0` iff it comes from an étale `φ`-module over
   `ℛ^int`.
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stages 1–2 (the Robba carriers, degrees and
+*Needs:* NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2 (the Robba carriers, degrees and
 slopes); §R07.4.1; Mathlib `WittVector`; Mathlib `PowerSeries`; Mathlib `LaurentSeries`.
 
 **Checks.**
@@ -5426,8 +5425,8 @@ slopes); §R07.4.1; Mathlib `WittVector`; Mathlib `PowerSeries`; Mathlib `Lauren
 
 ### R07.4.8 Kedlaya's slope filtration theorem
 
-State `kedlayaSlopeFiltration` as the adapter of NoncommutativeAndEquivariantIwasawa §F.6 stage 2
-(*Slope and local-monodromy prefix*) in the setting of §R07.4.7 (`C = K₀`, `q = p`, coefficient
+State `kedlayaSlopeFiltration` as the adapter of NoncommutativeAndEquivariantIwasawa §F.6.2
+(*Field slopes and local monodromy*) in the setting of §R07.4.7 (`C = K₀`, `q = p`, coefficient
 Frobenius `σ`, `φ(u) = u^p`, `e_C = 1`). The supplier proves the Dieudonné–Manin decomposition over
 the extended Robba ring `ℛ^alg` (built from the completed algebraic closure of `k((u))`), the unique
 saturated increasing slope filtration of every `φ`-module over `ℛ`, and descent of pure modules to
@@ -5446,7 +5445,7 @@ Proved here from these supplied statements, on the imported carrier: the filtrat
 Harder–Narasimhan filtration for the slope of §R07.4.7 and is compatible with base change to `ℛ^alg`
 (both by its uniqueness); base change from pure modules over `ℛ^b` to `φ`-modules over `ℰ` is fully
 faithful; and a `φ`-module over `ℛ` is semistable if and only if it is pure (a semistable module has
-a one-step Harder–Narasimhan filtration, hence a one-step filtration in `2`). (NoncommutativeAndEquivariantIwasawa §F.6, stage 2; Kedlaya 2004,
+a one-step Harder–Narasimhan filtration, hence a one-step filtration in `2`). (NoncommutativeAndEquivariantIwasawa §F.6.2; Kedlaya 2004,
 Theorem 4.16, p. 57, and Theorem 6.10, p. 77; Kedlaya 2005, Definition 4.1.1, p. 40: standard
 modules; Theorem 4.5.7, p. 50: Dieudonné–Manin over `ℛ^alg`; Theorem 6.3.3, p. 64: part `3`;
 Theorem 6.4.1, p. 65: part `2`; Corollary 6.4.3, p. 66: semistable equals pure; Kisin 2006, §1.3.2,
@@ -5460,7 +5459,7 @@ The API:
   compatibility with base change are proved here.
 - Part `3` is supplied; semistable equals pure is proved here.
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 2 (Dieudonné–Manin, slope filtration and
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.2 (Dieudonné–Manin, slope filtration and
 bounded descent); CrystallineCohomology §CR.4.7 (*Slope decomposition on the existing isocrystal
 carrier*); §R07.4.7; §R07.2.15; Mathlib `WittVector`.
 
@@ -5511,7 +5510,7 @@ whose base change to `ℛ` is pure of slope `0`.
 The setting is the Kummer frame of §R07.4.1. Conventions: Kisin's contravariant functors and `HT(χ) = +1`, as in *Conventions*. The Robba ring and slopes are §R07.4.7, and Kedlaya's slope filtration
 with the descent of pure modules to `ℛ^b` is §R07.4.8; the auxiliary lemmas Kisin quotes from
 Kedlaya 2004 (Lemma 4.1, Propositions 4.4, 4.5, 5.13 and 6.5) are steps of the supplier's slope
-theory (NoncommutativeAndEquivariantIwasawa §F.6 stage 2), reached through those adapters.
+theory (NoncommutativeAndEquivariantIwasawa §F.6.2), reached through those adapters.
 
 *Proof sketch.* Rank one: for `D = K₀e` with `φ(e) = αe, 𝓜(D) = λ^{−t_H(D)}·𝒟₀`, and its slope is `v_p(α) − t_H(D) = t_N(D) − t_H(D)` (Kisin 2006, 1.3.8, first part). The slope filtration of `𝓜(D) ⊗ ℛ`
 (Kedlaya) descends to a filtration of `𝓜(D)` by saturated, `φ`- and `N_∇`-stable submodules (Kisin 2006,
@@ -7116,7 +7115,7 @@ Layers R07.2 and R07.3; AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (Dieudonn�
 §§R07.P2–R07.P5 and PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; §R07.3.0;
 TauCetiRoadmap.LocalFieldsRamification Layer 3; TauCetiRoadmap.ProfiniteCohomology Layer 9;
 TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2 (the semistable equivalence);
-NoncommutativeAndEquivariantIwasawa §F.6 stages 1–2 (Cohen-ring étale equivalence, Robba
+NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.2 (Cohen-ring étale equivalence, Robba
 carriers and slope theory); CrystallineCohomology §CR.4.7; RestrictedPowerSeries §7.1 (open-disc
 scalar algebra); DerivedDeRhamCohomology §§PD.1–PD.7 and 0.20 (PD envelopes and syntomic
 morphisms); DerivedModuleAlgebra §0.4 (cotangent complexes); Tau Ceti
@@ -8782,11 +8781,11 @@ Galois and cohomological Frobenius conventions and their bridge to scheme pullba
   and the general-base topological period carriers, actions, invariant functors, rational
   predicates, fixed fields, regularity and underlying fundamental sequence (§§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4).
   Its §§1.3–1.4, 2.2–2.4 supply the trace-ideal formula, upper-break spacing, Sen tower estimates and their base-change comparisons.
-  Sections R07.P2–R07.P5 import their finite-`K` specializations, including
+  Sections R07.P2–R07.P5 import these structures over p-adic fields, including
   the crystalline-to-de Rham implication of PadicPeriodRings §7.3. Section R07.P3 specializes the continuous sections,
   both period-sequence long exact sequences and `blochKatoExp` supplied by
   NoncommutativeAndEquivariantIwasawa §F.6, *Period sequences and exponential*, to the
-  finite-flat realization interfaces. Sections R07.4.4, R07.4.7 and R07.4.8 restate §F.6 stage 1
+  finite-flat realization interfaces. Sections R07.4.4, R07.4.7 and R07.4.8 use §§F.6.1–F.6.2
   (the Cohen-ring étale equivalence and the Robba carriers) and stage 2 (degrees, slopes,
   Dieudonné–Manin and the slope filtration) at the Kummer frame.
   Section R07.P5a owns the integral coefficient predicates. Sections R07.P7.1–R07.P7.5 give finite-coefficient de Rham and
@@ -9026,11 +9025,11 @@ laws) with `FormalGroup.IsComm`.
   Sections 4.1–4.3 supply the canonical `O_C` envelope, its principal presentation and completion,
   `θ_cris` and logarithm. Sections 3.1–3.3, 5.1–5.6, 6.1–6.3 and 7.1–7.4 supply the crystalline and semistable carriers, actions,
   period maps, invariant functors, rational predicates, fixed fields, regularity and underlying
-  fundamental exact sequence. Sections R07.P2–R07.P5 import their finite-`K` specializations;
+  fundamental exact sequence. Sections R07.P2–R07.P5 import these structures over p-adic fields;
   §R07.P3 identifies the supplied continuous sequences and boundaries on the finite-flat
   realization interfaces, §R07.P5 imports the crystalline-to-de Rham implication from PadicPeriodRings §7.3.
   FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P5a owns integral coefficient predicates.
-  Section R07.3.0 gives the finite-`K` arithmetic realization comparisons.
+  Section R07.3.0 gives the general-base arithmetic realization comparisons.
 - **NoncommutativeAndEquivariantIwasawa.** Section F.6, *Period sequences and exponential*,
   supplies continuous nonequivariant sections of the fundamental period sequence, its pullback
   and its companion, their tensor-cochain long exact sequences and `blochKatoExp` for every
