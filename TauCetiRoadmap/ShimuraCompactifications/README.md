@@ -2859,23 +2859,40 @@ polarization), and `K′^p`-level structure. Prove that it is represented by a q
 `Sh_{K′}(GSp(V),S^±)` of ShimuraVarieties 8.1 for `K′=K′_pK′^p`, with finite étale transition maps for
 open `K″^p⊂K′^p`, compatible with prime-to-`p` Hecke translation; and that when `L` consists of the
 lattices `p^nΛ`, `n∈ℤ`, for one self-dual lattice `Λ`, so that `K′_p` is hyperspecial, it is the
-principally polarized Siegel moduli scheme of PELModuli M2.8, quasi-projective by 7.18. Route: a chain
-is determined by one member and finite flat subgroup schemes of bounded order of it, so forgetting the
-other members maps the moduli problem to a moduli space of polarized abelian schemes of fixed degree
-with level `K′^p` (PELModuli M6.3–M6.4), and the chain data form a closed condition of finite type over
-it; the generic fibre is identified with the canonical model through the complex uniformization of the
-chain. This is the Siegel moduli scheme with parahoric level given by `L` of [KPZ], Theorem 7.1.8,
-p. 74. *Needs:* 7.18; PELModuli M2.2, M2.8 and M6.1–M6.4; ShimuraVarieties §P.1, 8.1 and 8.2;
-SchemeAndStackFoundations Layer 1.
+principally polarized Siegel moduli scheme of PELModuli M2.8, quasi-projective by 7.18. Route: choose
+a member `Λ` of `L` with `Λ⊂Λ^∨⊂p⁻¹Λ`. Forgetting the other members maps the moduli problem to the
+moduli of abelian schemes with a polarization of degree `[Λ^∨:Λ]` and level `K′^p`, an algebraic space
+at neat level (PELModuli M2.2–M2.3 and M6.1–M6.4). Suppose first that the image of `K′^p` in the
+similitude group of the Zarhin space `(V⊕V^∨)^4` lies in a neat level. Then `A↦(A×A^∨)^4`, with the
+principal polarization of PadicDifferentialEquationsAndRigidCohomology §RD.5.116 and the induced level,
+maps this algebraic space to the principally polarized Siegel moduli of `(V⊕V^∨)^4` at that level, a
+quasi-projective scheme by 7.18. The map is proper, because `A` has good reduction over a discrete
+valuation ring when `(A×A^∨)^4` has, its Tate modules being direct summands
+(NeronModelsAndSemistableAbelianVarieties §§5.1–5.2), and quasi-finite, because over a connected base a family in a fibre is cut out of a constant
+family by an idempotent endomorphism, which like the polarization is constant by rigidity
+(AbelianSchemesAndArithmeticModuli §A1.2), while the level is locally constant. So it is finite, and the
+moduli of `A_Λ` is a quasi-projective scheme. A chain is determined by `A_Λ` and the kernels of its
+isogenies to the members `A_{Λ′}`, `Λ⊂Λ′⊂p⁻¹Λ`, finite flat subgroup schemes of `A_Λ[p]` of orders
+`[Λ′:Λ]`; with the polarization condition these form a closed subscheme of a relative Hilbert scheme of
+`A_Λ[p]`, projective over the moduli of `A_Λ` (SchemeAndStackFoundations §4.14), so the chain moduli is
+quasi-projective. Every neat `K′^p` contains a level of this kind with finite index, and the norm of an
+ample line bundle along the finite étale level map is ample. Over `ℚ` the chain of Tate-module lattices
+is a `K′_p`-orbit of `p`-adic level structure, so the generic fibre is the rational Siegel moduli of
+ShimuraVarieties §5.0 at level `K′`, which is the canonical model of `Sh_{K′}(GSp(V),S^±)` by §5.13.
+This is the Siegel moduli scheme with parahoric level given by `L` of [KPZ], Theorem 7.1.8, p. 74.
+*Needs:* 7.18; PELModuli M2.2–M2.3, M2.8 and M6.1–M6.4; ShimuraVarieties §P.1, 5.0, 5.13, 8.1 and 8.2;
+PadicDifferentialEquationsAndRigidCohomology §RD.5.116; NeronModelsAndSemistableAbelianVarieties
+§§5.1–5.2; AbelianSchemesAndArithmeticModuli §A1.2; SchemeAndStackFoundations Layer 1 and §4.14.
 
 **Checks.**
 
 - For `V` of dimension two, `GSp(V)=GL₂`, and `L` the chain `p^nℤ_p²`, the moduli problem is that of
   elliptic curves with prime-to-`p` level `K′^p` over `ℤ_(p)`, the modular curve with good reduction.
 - For `V` of dimension two and `L` the Iwahori chain `⋯⊂pΛ₀⊂Λ₁⊂Λ₀⊂⋯` with `[Λ₀:Λ₁]=p`, a point is an
-  isogeny of degree `p` between elliptic curves with level `K′^p`, the `Γ₀(p)` moduli problem; its
-  special fibre has two components, so the scheme is not smooth over `ℤ_(p)`, as a parahoric level
-  that is not hyperspecial requires.
+  isogeny of degree `p` between elliptic curves with level `K′^p`, the `Γ₀(p)` moduli problem. Its
+  special fibre is two copies of the special fibre of the curve of the first Check, crossing at the
+  supersingular points, where the complete local ring is `W(k̄)[[x,y]]/(xy−p)`; so the scheme is not
+  smooth over `ℤ_(p)` there, unlike the curve of the first Check.
 
 ### 7.36 Connected components of normalized Hodge-type models
 
@@ -2883,29 +2900,70 @@ Let `(G,X)` be a Shimura datum of Hodge type with a Hodge embedding into `(GSp(V
 of its reflex field `E`, `K⊂G(𝔸_f)` and `K′⊂GSp(V)(𝔸_f)` neat levels with `K⊂K′` and `K′_p` the
 stabilizer in `GSp(V_{ℚ_p})` of a self-dual `ℤ_p`-lattice, and `N` the normalization in `Sh_K(G,X)` of
 the principally polarized Siegel moduli scheme of PELModuli M2.8 at level `K′`, base-changed to
-`O_{E,v}`. Assume the special fibre of `N` is geometrically reduced. Prove that for every finite
-extension `F/E` and place `w|v` of `F` the natural maps
-`π₀(Sh_K(G,X)⊗_E F) ← π₀(N⊗O_{F,w}) → π₀(N⊗k(w))` are bijections, and that the same holds for `N⊗O_Ĕ`
-and its special fibre. Hence, when the geometric special fibre of `N` is locally integral, every
+`O_{E,v}`. Prove the following.
+
+(a) *Compactification.* For a smooth complete cone system `Σ′` of the Siegel datum at level `K′` as in
+7.3 and 7.5, the normalization `N^Σ` in `Sh_K(G,X)` of the toroidal model `M^tor_{K′,Σ′}` of 7.3,
+base-changed to `O_{E,v}`, is a proper normal algebraic space over `O_{E,v}` containing `N` as a dense
+open subspace, whose generic fibre is the toroidal model of 3.1 for the cone system `Σ` that `Σ′`
+induces. Its boundary `N^Σ∖N` is the support of a relative effective Cartier divisor over `O_{E,v}`,
+and each point of the boundary has an étale neighbourhood `U→N^Σ` with an étale map to a twisted torus
+embedding `Ξ(σ)` of a torsor `Ξ` under a split torus over a normal `O_{E,v}`-scheme, under which
+`U×_{N^Σ}N` is the inverse image of `Ξ`. After refining `Σ′` so that `Σ` is smooth, every complete local
+ring of `N^Σ` at a geometric point is isomorphic over `O_{E,v}` to a complete local ring of `N`.
+
+(b) *Stein factor.* For a flat proper morphism of finite presentation `f:S→B` of algebraic spaces with
+geometrically reduced fibres, `f_*O_S` is a finite étale `O_B`-algebra and `S→Spec_B f_*O_S` has
+geometrically connected fibres; this is the Stein factor of 7.10 without smoothness ([Stacks], Theorem
+76.36.4 and Lemma 76.36.9, Tags 0A1B and 0E0D).
+
+(c) *Components.* If the special fibre of `N` is geometrically reduced, then for every finite extension
+`F/E` and place `w|v` of `F`, with completion `F_w`, valuation ring `O_{F_w}` and residue field `k(w)`,
+the maps `π₀(Sh_K(G,X)⊗_E F_w) → π₀(N⊗O_{F_w}) ← π₀(N⊗k(w))` induced by the inclusions of the fibres
+are bijections, and so are those for `N⊗O_Ĕ` and its special fibre, `Ĕ` the completion of the maximal
+unramified extension of `E_v`. Hence, when the geometric special fibre of `N` is locally integral, every
 connected component of `N⊗O_Ĕ` has connected special fibre whose local rings are domains, so that
-special fibre is irreducible. Route: the normalization of the toroidal compactification of 7.3 in
-`Sh_K(G,X)` is a proper flat compactification of `N` in which `N` is dense in every fibre, and its
-special fibre is again geometrically reduced; for a flat proper algebraic space over `O_{E,v}` with
-geometrically reduced special fibre, the global functions form a finite étale `O_{E,v}`-algebra, whose
-spectrum computes the connected components of every fibre. The statement names
-only the canonical model of ShimuraVarieties 8.1 and the Siegel model of PELModuli M2.8. ([MP19],
-Corollary 4.1.11 and its proof, p. 73, with Theorem 1, p. 3, for the compactification.) *Needs:* 7.3,
-7.5, 7.7 and 7.10; 7.19 (normalizations); PELModuli M2.8; ShimuraVarieties §P.1 and 8.1;
-SchemeAndStackFoundations Layer 4 (normalization, Stein factorization).
+special fibre is irreducible. MP19 states (c) over the localization of `O_F` at `w`, where the map from
+the special fibre need not be injective (Checks).
+
+Route. For (a), the generic fibre of `N^Σ` is the normalization of the Siegel toroidal model in
+`Sh_K(G,X)`, which is the toroidal model of 3.1 for `Σ`, mapped to the Siegel one by 5.1. Along the
+inverse image of a stratum of the Siegel model, the completion of `N^Σ` is the normalization of the
+completion of 7.4 in the generic toroidal chart, identified with the completion of a twisted torus
+embedding over the normalized boundary model; Artin approximation (AlgebraicModuliForArithmeticGeometry
+Layer 6) turns these formal identifications into the étale charts. The boundary of a twisted torus
+embedding is the support of a relative effective Cartier divisor, and when `Σ` is smooth the torus torsor
+and its embedding are both smooth over the boundary model, which gives the complete local rings.
+`N^Σ` is proper, being finite over the proper model of 7.5. For (b), argue as in 7.10, where flatness,
+finite presentation and geometrically reduced fibres make the finite factor étale. For (c), take `Σ`
+smooth: the complete local rings make the special fibre of `N^Σ` geometrically reduced, its generic
+fibre is reduced in characteristic zero, and `N^Σ` is flat over `O_{E,v}` because its generic fibre is
+dense, so (b) applies to `N^Σ`. Over the henselian rings `O_{F_w}` and `O_Ĕ` a finite étale algebra
+has as many connected components as its generic and its special fibre, and a proper surjection with
+geometrically connected fibres is bijective on connected components, so the maps are bijections for
+`N^Σ`. Removing the boundary
+changes no `π₀` of a fibre: `N` is dense in every fibre of `N^Σ`, and since a twisted torus embedding is
+Zariski-locally the product of its base with an affine toric variety, the complement of the boundary in
+the strict henselization of a fibre of `N^Σ` at a boundary point is connected. ([MP19], Theorem 1 and the
+description of its strata after it, p. 3, for (a); Corollary 4.1.11 and its proof, p. 73, for (c).)
+*Needs:* 3.1, 5.1, 7.3, 7.4, 7.5 and 7.10; PELModuli M2.8; ShimuraVarieties §P.1 and 8.1;
+AlgebraicModuliForArithmeticGeometry Layer 6 (Artin approximation); SchemeAndStackFoundations §§1.1 and
+1.8 and Layer 4 (relative normalization of algebraic spaces by étale descent, Stein factorization).
 
 **Checks.**
 
 - For the Siegel datum itself and `K=K′`, `N` is the smooth Siegel moduli scheme of PELModuli M2.8,
   and the statement gives the same set `ℚ^×_{>0}\𝔸_f^×/ν(K′)` of geometric connected components in
   the generic and the special fibre.
-- Reducedness is needed: for `S=Spec O_{E,v}[t]/(t²−ϖ)`, `ϖ` a uniformizer, and `F=E_v(√ϖ)`, the
-  generic fibre of `S⊗O_F` has two connected components and its special fibre `k[t]/(t²)` one, which is
-  not reduced.
+- The completion in (c) is needed: for the Siegel datum of dimension two with `K=K′` the principal
+  congruence level of `n≥3`, `p∤n` and `p≡1 mod n`, the Weil pairing maps the Siegel moduli scheme
+  over `ℤ[1/n]` to `Spec ℤ[1/n,ζ_n]` with geometrically connected fibres. So its base change to `ℤ_(p)`
+  and its generic fibre over `ℚ` are connected, while its special fibre over `𝔽_p` has `φ(n)` connected
+  components, as have its base changes to `ℤ_p` and `ℚ_p`; for `n=5` and `p=11` the counts are one and
+  four.
+- Reducedness is needed: for `S=Spec O_{E,v}[t]/(t²−ϖ)`, `ϖ` a uniformizer, and `F_w=E_v(√ϖ)`, the
+  generic fibre of `S⊗O_{F_w}` has two connected components and its special fibre `k[t]/(t²)` one, which
+  is not reduced.
 
 ### Examples
 
@@ -2919,7 +2977,7 @@ SchemeAndStackFoundations Layer 4 (normalization, Stein factorization).
 Layers 0–6; PELModuli M2.8–M2.10 and M4.5–M4.6; AlgebraicModuliForArithmeticGeometry Layer 6;
 NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A2.5,
 A2.8, A3.6; ShimuraVarieties 2.1, 2.5, 2.7; AdicSpacesPartIII F0 and R2; SchemeAndStackFoundations Layer 0,
-Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2 and M6.1–M6.4 and ShimuraVarieties 8.1–8.2; 7.36 uses ShimuraVarieties §P.1 and 8.1.
+Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1 and 8.1.
 
 ## Layer 8: Hilbert and modular specializations
 
@@ -4286,7 +4344,7 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   existence and algebraization. Effective descent of affine schemes is ModularCurves §0E;
   coherent proper direct images and finiteness are JacobianChallenge Layer C, as in
   SchemeAndStackFoundations §§2.6 and 4.9. The character decomposition of torus torsors (0.21),
-  Rapoport's formal gluing (8.57) and the universal global-function theorem (8.55) are proved here.
+  Rapoport's formal gluing (8.57) and the universal global-function theorem (8.55) are proved here. §4.14 (Hilbert schemes) is used in 7.35.
 - **AlgebraicModuliForArithmeticGeometry.** Layer 6 supplies Artin approximation:
   `Approximation.HasArtinApproximation` and the approximation theorem for henselian noetherian
   local G-rings.
@@ -4321,20 +4379,20 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
   (general data), Layer 8 (canonical models, uniqueness, Hecke spans 8.4, general towers and minimal
   compactifications 8.22–8.23). §P.6 (`TauCeti.Shimura.finite_analytic_quotient`) supplies finite
   analytic quotients, invariant sheaves and gluing; §5.2 (`TauCeti.Shimura.weight_one_algebraization`)
-  algebraizes polarized integral weight-one variations with their lattices and polarizations. 8.1–8.2 (the canonical algebraic level tower and its right translations) are used in 7.35–7.36.
+  algebraizes polarized integral weight-one variations with their lattices and polarizations. §§5.0 and 5.13 (the rational polarized Siegel moduli and the Siegel canonical model) are used in 7.35, and 8.1–8.2 (the canonical algebraic level tower and its right translations) in 7.35–7.36.
 - **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A2.2–A2.3
   (dual abelian scheme, Poincaré bundle and biextensions), A2.5 (polarizations), A2.8 (projective
   presentations over normal bases), A3.2 (multiplication and torsion), A3.6 (theta groups), A3.9 (Rosati
-  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori).
+  involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori). A1.2 (rigidity over arbitrary bases) is used in 7.35.
 - **NeronModelsAndSemistableAbelianVarieties.** Layer 1 (Néron models and extension of morphisms), 3.10
   (semistable reduction after a finite separable extension), 3.13 (the Raynaud extension over a complete
   discrete valuation ring) and 3.14 (polarized rigid uniformization). These are local statements over
-  complete discrete valuation rings; Layer 6 extends them to complete normal bases.
+  complete discrete valuation rings; Layer 6 extends them to complete normal bases. 5.1–5.2 (Néron–Ogg–Shafarevich over a henselian discrete valuation ring, and isogeny invariance of good reduction with descent of the model from the henselization) are used in 7.35.
 - **PELModuli.** M0–M1 (PEL data, PEL-type abelian schemes and moduli problems), M2.8–M2.10
   (representability and smoothness at good primes, universal family, Kodaira–Spencer isomorphism),
   M3.6/M4.3 (generic-fibre decomposition into `ker¹(ℚ,G)`-indexed canonical Shimura pieces for
   connected data satisfying SV3 in type A/C), and M4.5–M4.6 (normal integral models at higher
-  `p`-level for the fixed lattice). M2.2 (adelic neatness) and M6.1–M6.4 (moduli stacks of polarized abelian schemes of any degree) are used in 7.35.
+  `p`-level for the fixed lattice). M2.2–M2.3 (adelic neatness and the absence of automorphisms at neat level) and M6.1–M6.4 (moduli stacks of polarized abelian schemes of any degree) are used in 7.35.
 - **FiniteFlatGroupsAndIntegralPadicHodgeTheory.** R07.1.1 supplies `frobeniusHom`, `verschiebungHom`,
   their naturality, base change and `VF = FV = [p]` on flat affine commutative groups; 6.18 extends
   this interface to nonaffine groups. R07.2.21 (`Ha(G) = det V^*` for a truncated
@@ -4363,7 +4421,7 @@ Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Laye
 - **PadicDifferentialEquationsAndRigidCohomology.** §RD.5.116 supplies relative Zarhin's trick: the abelian
   scheme `(A ×_S A^∨)^4` carries a principal polarization when `A` is polarizable étale locally on
   `S`. 7.32–7.33 apply it on the polarized abelian locus, retaining its
-  étale-local polarization hypotheses, and extend the comparisons by 6.8.
+  étale-local polarization hypotheses, and extend the comparisons by 6.8. 7.35 uses it to map the moduli of one member of a lattice chain finitely to principally polarized moduli.
 - **ModularCurvesPartII.** 3.5 (fine loci and bad-level inertia), 3.6 (generalized Tate `n`-gons
   and `du/u`), 3.7 (power isogenies at the boundary), 3.11 (the compactified coarse `j`-line), 4.8
   (Tate and analytic cusp parameters), 5.2 (integral coarse modular curves), 5.13 (the fixed-pairing
