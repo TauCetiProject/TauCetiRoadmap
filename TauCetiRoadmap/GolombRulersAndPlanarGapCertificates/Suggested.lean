@@ -791,7 +791,7 @@ def singleRunCoverMaximumMarks (k : ℕ) : ℕ :=
 def relaxedCoverMaximum (g : ℕ) : ℕ :=
   sSup {L : ℕ | ∃ runs, totalRunGaps runs ≤ g ∧ MultiRunCover runs L}
 
-/-- In marks notation, `L_max(k)` for this relaxed multi-run model has `k-1` gaps. -/
+/-- The multi-run relaxed maximum with gap budget `k-1`; not the one-run `L_max(k)`. -/
 def relaxedCoverMaximumMarks (k : ℕ) : ℕ := relaxedCoverMaximum (k - 1)
 
 /-- Target 4.1.1: summing all positive supplier counts counts all positional pairs once. -/
@@ -904,9 +904,10 @@ theorem monotoneOn_twoWindowEnvelope_div_self :
     MonotoneOn (fun x => twoWindowEnvelope x / x) (Set.Ioi 0) := by
   sorry
 
-/-- Target 4.2.6: `λ=5/√2-2` lies on the third branch and satisfies `f(λ)=1`. -/
+/-- Target 4.2.6: `λ=5/√2-2` is the unique third-branch solution of `f(λ)=1`. -/
 theorem twoWindowEnvelope_lambda :
-    Real.sqrt 2 ≤ twoWindowLambda ∧ twoWindowEnvelope twoWindowLambda = 1 := by
+    Real.sqrt 2 < twoWindowLambda ∧ twoWindowEnvelope twoWindowLambda = 1 ∧
+      ∀ x, Real.sqrt 2 ≤ x → twoWindowEnvelope x = 1 → x = twoWindowLambda := by
   sorry
 
 /-- Target 4.2.7: the coefficient is exactly `λ/(3√2)=(5-2√2)/6`. -/
