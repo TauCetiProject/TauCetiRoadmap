@@ -297,11 +297,18 @@ For the general embedding, the neutral component is the
 de-equivariantization of the centralizer of Rep(G) in D. Prove the
 G-grading is faithful if D is nondegenerate, and
 D is nondegenerate iff the grading is faithful and (D_G)_e is
-nondegenerate. The faithful-grading hypothesis is essential.
+nondegenerate. The faithful-grading hypothesis is essential. More precisely,
+let H be the support of the G-grading, namely the set of g for which
+(D_G)_g contains a nonzero object. Prove H is a normal subgroup and
+identify D′ ∩ Rep(G) with the inflated subcategory Rep(G/H) inside
+Rep(G). Thus the grading is faithful iff this intersection is Vec;
+this criterion alone does not imply that D is nondegenerate without
+the neutral-component condition above. Supply the subgroup, inflation
+functor and both inclusion comparisons, retaining the marked embedding.
 *Needs:* 2.1–2.2, 3.1 and centralizer/nondegeneracy results of
 BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
 characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
-[DGNO] Theorem 4.44 and Proposition 4.56(i)–(ii).
+[DGNO] Theorem 4.44 and Proposition 4.56(i)–(ii), (iv).
 
 ## Layer 4: vertex operator algebra extensions and local modules
 
