@@ -1581,9 +1581,9 @@ Owned elsewhere and cited:
   IntegralClosureOfIdealsAndReductionsPartII owns the integral closure of ideals and of Rees algebras
   (§§5.1, 6.5) and the monomial case over a field (§6.4).
 - Kato's structure theorem for completed local rings of log regular schemes, the generization of log
-  regularity and the Tor-independence of log regular charts belong with log regularity,
-  CrystallineCohomology CR.5:log-algebra.4; the cancellation property of log étale morphisms with
-  CR.5:log-algebra.3 (CR.5:log-algebra.8–10 and .7). Log differentials are CrystallineCohomology CR.5.1; the log
+  regularity and the Tor-independence of log regular charts are CrystallineCohomology
+  CR.5:log-algebra.8, .9 and .10; the cancellation property of log étale morphisms is
+  CR.5:log-algebra.7. Log differentials are CrystallineCohomology CR.5.1; the log
   Jacobian criterion for toroidal schemes over fields of characteristic 0 is stated here (9.3).
 - Outside this roadmap: factorization of subdivisions (ToricWeakFactorization); toroidal weak
   factorization, torification and toroidal group actions (the planned WeakFactorizationOfBirationalMaps);
