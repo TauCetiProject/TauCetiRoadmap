@@ -35,7 +35,7 @@ From §1.1 and `S² = 1`, `(m S − t A_G)² = m² + t² A_G²`, so `‖(m S −
 ### 1.3 The bound is attained for odd `N` (`exists_staggeredPathHamiltonian_mulVec_eq_smul`)
 
 For odd `N`, `pathSinVec N ((N + 1) / 2)` has eigenvalue `2 cos(π / 2) = 0` under `A(P_N)` and vanishes on the odd vertices, so it is fixed by `pathSublattice N` and is an eigenvector of `staggeredPathHamiltonian t m N` with eigenvalue `m`. Prove that `m` is an eigenvalue: `∃ v ≠ 0, staggeredPathHamiltonian t m N *ᵥ v = m • v`; the bound `|E| = |m|` of §1.2 is attained by it. Only `m` is attained: `−m` is not an eigenvalue when `t ≠ 0` and `m ≠ 0`, so the spectrum-free interval around `0` is wider than `2 |m|` (at `N = 3`, `t = m = 1` it is `(−√3, 1)`).
-*Source:* J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, cited for the staggered mass term only; the statement for the open path with odd `N` is the computation above.
+*Source:* J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, and L. Susskind, *Lattice fermions*, Phys. Rev. D 16 (1977), 3031–3039 (the lattice formulation of staggered fermions), cited for the staggered mass term only; the statement for the open path with odd `N` is the computation above.
 
 *Needs:* §1.2; Tau Ceti `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec`.
 
@@ -98,4 +98,5 @@ Every eigenvalue `E` of `staggeredCubeHamiltonian t m N` satisfies `|m| ≤ |E|`
 ## References
 
 - J. Kogut and L. Susskind, *Hamiltonian formulation of Wilson's lattice gauge theories*, Phys. Rev. D 11 (1975), 395–408, DOI `10.1103/PhysRevD.11.395`.
+- L. Susskind, *Lattice fermions*, Phys. Rev. D 16 (1977), 3031–3039, DOI `10.1103/PhysRevD.16.3031`.
 - A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), DOI `10.1007/978-1-4614-1939-6`, §1.3.6 (*Bipartite graphs*), §1.4.4 (*The path*, p. 9), §1.4.6 (*Cartesian products*, p. 10), Proposition 3.4.1.
