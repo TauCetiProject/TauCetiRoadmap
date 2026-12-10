@@ -2627,6 +2627,36 @@ Source: Dasgupta–Kakde–Ventullo, §3.1, p. 847, and (30), p. 849, for the fa
 - In the same example `ℰ(1,χ₄)` of §F.5 has at `k=5` the `T₃`-eigenvalue `1+χ₄(3)3⁴=−80`, while `E(χ₄,1)` has `80`; both families have the weight-one coefficients above.
 - The hypothesis `χ(𝔮)=1` cannot be dropped: for `F=ℚ`, `p=3` and `χ=χ₄`, with `χ₄(3)=−1`, the formula gives `c(3)=χ₄(3)=−1` at every weight, so `U₃` acts by `−1`, and at `k=1` this differs from the coefficient `1` at `n=3` of `E_1(1,χ₄)` with modulus `12`.
 
+### F.9 Coefficient families at `p=2` and for characters ramified above `p`
+
+**Construction.** Let `F` be totally real and `p` any prime, including `2`. Let `O` be the integer ring of a finite extension of `ℚ_p`, `Λ=O[[T]]`, `u` a topological generator of `1+2pℤ_p` (for instance `u=5` when `p=2`), `ν_k:T↦u^(k−1)−1` and `Q(Λ)=Frac(Λ)`. Let `ω` be the Teichmüller character, with values in `μ_(p−1)` for odd `p` and in `{±1}` for `p=2`, read on ideals `𝔯` prime to `p` as `ω(𝔯)=ω(N𝔯)`; put `⟨x⟩=x/ω(x)∈1+2pℤ_p` and `ε(𝔯)=(1+T)^(log_p⟨N𝔯⟩/log_p u)`, so that `ν_k(ε(𝔯))=⟨N𝔯⟩^(k−1)`. Put `𝔠_p=∏_(𝔮|p)𝔮` for odd `p` and `𝔠_2=4O_F`, a modulus of `ω` in both cases. Let `χ` be a totally odd `O`-valued narrow ray class character of conductor `𝔫𝔣_p`, with `𝔫` prime to `p` (the tame level) and `𝔣_p` supported on the primes above `p`, possibly `1`; `χ=ω⁻¹` is included. By the constructions of §F.5 with these data, construct hilbertCoefficientFamily `M`, the positive-coefficient lattice `M′` and the cuspidal submodule `S`, whose specializations at every integer `k≥2` are classical forms of parallel weight `k`, level `𝔫·lcm(𝔣_p,𝔠_p)` and character `χω^(1−k)`, the finite character above `p` being retained; the operators `T_𝔩` for `𝔩∤𝔫p` and `U_𝔮` for every `𝔮|𝔫p`, the operators `T_𝔞` and coefficient recovery; the ordinary projector `e=lim_n(∏_(𝔮|p)U_𝔮)^(n!)` and the ordinary tower; ordinary control at every `k≥2`; the Hecke images `T̃→T`, the perfect pairings `M′°≅Hom_Λ(T̃,Λ)` and `S°≅Hom_Λ(T,Λ)`, and the restricted pairing on `M°` with its constant obstruction `C`; and finite freeness of `M′°`, `M°` and `S°`. For odd `p` and `𝔣_p=1` these are the objects of §F.5. Prove:
+
+1. There is a fractional ordinary Eisenstein family `ℰ(1,χ)∈M′°`, with denominator ideal and clearing factor as in §F.5, whose coordinates are `c(𝔞)=Σ_(𝔯|𝔞,(𝔯,p)=1)χ(𝔯)ε(𝔯)` and whose standard constants specialize at every `k≥2` to `2^(−[F:ℚ])L_p(χω,1−k)`, the value at `1−k` of the `L`-function of `χω^(1−k)` with its Euler factors at the primes above `p` removed. For every `k≥2`, `ν_k(ℰ(1,χ))` is the classical Eisenstein series `E_k(1,χω^(1−k))`, the character taken with modulus `𝔫·lcm(𝔣_p,𝔠_p)`. It is a Hecke eigenfamily, with `T_𝔩`-eigenvalue `1+χ(𝔩)ε(𝔩)` for `𝔩∤𝔫p` and `U_𝔮`-eigenvalue `1` for every `𝔮|𝔫p`.
+2. When `p=2`, `𝔣_2=1` and `χ(𝔮)=1` for every `𝔮|2`, the reversed family `E(χ,1)` of §F.8 is constructed with the same coordinates and standard constants, `ℒ` being the branch `χ⁻¹ω` of IntegralIwasawaTheory §6.3 with `ω` valued in `{±1}`. Items 1–4 of §F.8 hold with these data, the level being `𝔫𝔠_2` and the second character `ω^(1−k)` of item 1 being taken with modulus `𝔠_2`.
+
+Dasgupta–Kakde–Ventullo, §3.1, (25)–(27), pp. 846–847, recall these families, their ordinary projector and Hecke algebras and the family `ℰ(1,χ)` for every prime `p`, with `u` a generator of `1+2pℤ_p` and with `𝔫` there denoting the full conductor of `χ`. The route is that of §§F.5 and F.8 at the level `𝔫·lcm(𝔣_p,𝔠_p)`. The weight-raising form of the control argument is a level-one Hasse lift of IntegralIwasawaTheory §9.3, whose weight `w` is divisible by `(p−1)p^N` and so is even when `p=2`; hence `ω^w=1`, and the weights `k` and `k+w` carry the same character `χω^(1−k)`.
+
+*Needs:* §F.5; §F.8; IntegralIwasawaTheory §§6.3, 9.3.
+
+**Checks.**
+
+- The level at `p=2` carries `4`. For `F=ℚ` and `χ=χ₋₇`, odd of conductor `7` with `χ₋₇(2)=1`, the weight-two member has character `χ₋₇ω=χ₂₈`, of conductor `28`, so its level is `28`. That character is not defined modulo `14=7·2`, the level `𝔫∏_(𝔮|2)𝔮` that the odd-`p` formula would give.
+- In the same example, `⟨3⟩=−3` and `χ₋₇(3)=−1`, so the `T₃`-eigenvalue of `ℰ(1,χ₋₇)` at `k=2` is `1+(−1)(−3)=4=1+χ₂₈(3)·3`. With `ω` trivial at `p=2` it would be `1−3=−2`: the eigenvalue of a weight-two series with the odd character `χ₋₇`, and no nonzero form of weight two over `ℚ` has an odd character.
+- A character ramified above `p`: `F=ℚ`, `p=3` and `χ=ω⁻¹=χ₋₃`, of tame level `1` with `𝔣_3=(3)`, so the level is `lcm(3,3)=3`. At `k=2` the character `ω⁻²` is trivial with modulus `3`, and `ν_2(ℰ(1,χ))=(3E₂(3z)−E₂(z))/24`. Its coefficients are `Σ_(d|n,3∤d)d`, so `c(3n)=c(n)` and `U₃` acts by `1`, and its standard constant is `2⁻¹(1−3)ζ(−1)=1/12`. On this branch `χω=1`, so the constants have the zeta pole at `k=0` that the clearing factor of §F.5 cancels.
+
+### F.10 Hilbert Eisenstein series of parallel weight one
+
+**Construction.** For every totally real `F` and every totally odd narrow ray class character `η` of modulus `𝔟`, possibly imprimitive and read as `0` on the ideals not prime to `𝔟`, construct the holomorphic form `E_1(1,η)∈M_1(𝔟,η)` of §F.7, of parallel weight one, level `𝔟` and character `η`, as the value at `s=0` of Hecke's regularized Eisenstein series. Prove that its normalized coefficients are `c(𝔪,E_1(1,η))=Σ_(𝔯|𝔪,(𝔯,𝔟)=1)η(𝔯)` for every nonzero integral ideal `𝔪`. Prove that its standard constants are `c_λ(0,E_1(1,η))=2^(−[F:ℚ])L_𝔟(η,0)` for every `λ` when `𝔟≠1`, the Euler factors at the primes dividing `𝔟` being removed, and `2^(−[F:ℚ])(L(η,0)+η⁻¹(𝔱_λ)L(η⁻¹,0))` when `𝔟=1`, with `𝔱_λ` the fixed representative of `λ`. For `η=χ_S` as in item 4 of §F.8 this is the form `E_1(1,χ_S)` there. For `F=ℚ` and primitive `η` of conductor `N`, it is Tau Ceti's `TauCeti.EisensteinSeries.normalizedCharE1MF` for the trivial character of modulus `1` and `η`, at level `N`: `TauCeti.EisensteinSeries.qExpansion_normalizedCharE1MF_coeff` gives the same positive coefficients `Σ_(d|n)η(d)`, and these determine a form of weight one.
+
+The existence of this form with these coefficients and constants is a sourced target and is not derived here: Dasgupta–Darmon–Pollack, Proposition 2.1, (48), (50) and (51), pp. 459–460, whose statement includes `k=1`; Dasgupta–Kakde–Ventullo, §3.1, p. 847, and footnote 6, which prints the modulus-one constant with `χ` in place of `η`.
+
+*Needs:* §F.7; LFunctions Layer 5.
+
+**Checks.**
+
+- `F=ℚ` and `η=χ₄` of modulus `4`: `E_1(1,χ₄)=θ²/4` with the `θ` of §F.7. Its coefficients `Σ_(d|n)χ₄(d)` are `1,1,0,1,2` at `n=1,…,5`, and its constant is `2⁻¹L(χ₄,0)=1/4`. With modulus `12` the form is `θ²(z)/4+θ²(3z)/4`: its coefficient at `n=3` is `1`, and its constant is `2⁻¹L(χ₄,0)(1−χ₄(3))=1/2`, not the constant `1/4` of the primitive series.
+- Modulus one: `F=ℚ(√3)`, whose narrow class group has order `2` and whose narrow Hilbert class field is `F(i)`, and `η` its character of order two, which is totally odd. Then `L(η,s)=L(χ₋₄,s)L(χ₋₃,s)` and `L(η,0)=(1/2)(1/3)=1/6`, so the constants are `1/12` on the trivial class and `0` on the other. The one-term formula `2⁻²L(η,0)` would give `1/24` on both.
+
 ## Layer 6: The main theorems for totally real fields
 
 This layer proves the main conjecture for totally real fields (§6.34) for odd `p` under `μ = 0`, following Kakde's reductions and algebraic theorems, with the analytic congruences supplied by the full Möbius congruences of Ritter–Weiss and the canonical descent of §6.31. The Ritter–Weiss theorem, its conditional uniqueness reduction and the unconditional abelian minus theorem of Gambheera–Popescu are stated in their own hypotheses and do not strengthen one another. Modules `TauCeti/NumberTheory/NoncommIwasawa/TotallyReal`, `.../KakdeCongruences` and `.../Layer6`.
@@ -4569,7 +4599,7 @@ ArithmeticLocallySymmetricSpacesPartII §§1.3, 2.1 and 3.4 use the skew rank of
 
 CompletedCohomologyAndLocalGlobalCompatibilityPartII §3.3 uses the domain property of §0.18 for torsion-free compact `p`-adic analytic groups.
 
-IntegralIwasawaTheoryPartII §§2.2, 2.2b, 2.3 and 2.5a use the parallel-weight-one spaces and products of §F.7, and its §§2.2, 2.4, 2.5, 2.5a, 2.6 and 3.7 use the reversed Eisenstein family of §F.8.
+IntegralIwasawaTheoryPartII §§2.2, 2.2b, 2.3 and 2.5a use the parallel-weight-one spaces and products of §F.7, and its §§2.2, 2.4, 2.5, 2.5a, 2.6 and 3.7 use the reversed Eisenstein family of §F.8. Its §§2.2, 2.2b and 2.3 use the families of §F.9 at `p=2` and for characters ramified above `p`, and its §§2.2, 2.2b and 2.5a the weight-one series of §F.10.
 
 ModpRepresentationsOfGL2OverLocalFields §4.2 uses the equality of grades of §0.16, and its §4.4 uses the Auslander regularity of enveloping algebras of §0.17.
 
@@ -4621,6 +4651,8 @@ The following are conjectural statements, used only as named hypotheses or as st
 ## Exact supplier contracts
 
 **From TauCetiRoadmap LFunctions, Layer 3 (Dedekind zeta).** Consume `dedekindZetaC`, its agreement with `NumberField.dedekindZeta` on `Re(s)>1`, `meromorphicOrderAt_dedekindZetaC_one`, `tendsto_sub_one_mul_dedekindZetaC` with residue constant `NumberField.dedekindZeta_residue`, and `eventuallyEq_of_meromorphic_of_eqOn_halfPlane`. Equality is equality of meromorphic germs, including at the pole, not equality of arbitrary total representatives at the pole.
+
+**From TauCetiRoadmap LFunctions, Layer 5 (finite-order Hecke `L`-functions).** §F.10 uses the `L`-function of a finite-order narrow ray class character, continued to `s=0`, for its standard constants.
 
 ### From Mathlib at the pin
 
