@@ -138,8 +138,7 @@ for finite-principal-part preservation; no unitary conclusion is inferred.
 
 ### 2.1 Iterates with their exact weights
 
-The corresponding native acceptance definitions are `serreIter`.
-
+The corresponding native acceptance definition is `serreIter`.
 
 Define `∂_k^[0]F=F` and
 `∂_k^[j+1]F=∂_(k+2j)(∂_k^[j]F)`.
@@ -179,8 +178,7 @@ assumption. Zero is handled without assuming a nonzero Wronskian of positive ran
 
 ### 3.1 Wronskian and multiplier
 
-The corresponding native acceptance definitions are `wronskian`.
-
+The corresponding native acceptance definition is `wronskian`.
 
 For s>0 and U-coordinates f₁,…,f_s, define the square matrix with rows indexed
 by component and columns j=0,…,s-1 by `C_i,j=∂_k^[j]f_i`. Put W=det C.
@@ -207,8 +205,7 @@ principles.
 
 ### 3.2 Cofactor operator with a fixed sign
 
-The corresponding native acceptance definitions are `cofactorOperator` and `cofactorCoeff`; `cofactorOperator_eq_sum` states their expansion identity. The native `cofactorMatrix` definition fixes the last-row determinant convention.
-
+The corresponding native acceptance definitions are `cofactorOperator` and `cofactorCoeff`; `cofactorOperator_eq_sum` states their expansion identity. The definition `cofactorMatrix` fixes the last-row determinant convention.
 
 Append the row `(y,∂_k y,…,∂_k^[s]y)` **after** the s component rows.
 Define L_F y as this (s+1)-square determinant. Expansion in the last row gives
@@ -385,7 +382,6 @@ above applies only after both functions are proved solutions of the exact ODE.
 by their value at a regular point. A polynomial or convergent series with an
 added sufficiently high q-power shares a finite prefix but need not be a
 solution. A zero of W is excluded from the initial-point theorem.
-
 
 ## Ownership and dependency DAG
 
