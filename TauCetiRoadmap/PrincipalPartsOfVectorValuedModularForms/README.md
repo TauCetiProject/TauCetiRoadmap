@@ -711,7 +711,8 @@ indices. Changing the basis or exponent requires exact transport of these bounds
 
 Let Q_N⊆PP consist of vectors supported at gauge indices −N_i,…,0, including
 zero, and let W_N=P_λ⁻¹(Q_N). The finite space Q_N has dimension Σ_i(N_i+1).
-Assuming the finite-kernel theorem of §2.1, define
+Assuming the finite-kernel theorem of §2.1, or the independently proved
+bounded congruence specialization of §4.4, define
 `K=ker P_λ` and `R_N=range(P_λ)∩Q_N`.
 The target is the exact sequence `0→K→W_N→R_N→0`, hence
 `dim W_N=dim K+dim R_N≤dim K+Σ_i(N_i+1)`.
@@ -801,6 +802,98 @@ an upstream actual membership or uniform-bound theorem.
 
 *Source qualification:* Gannon2013 §3.2/Theorem 3.2(a),(b), equation (23), §3.3/Theorem 3.3(a), Definition 3.1, and Theorem 3.5's coefficient-pivot proof. The bounded preimage and augmentation implications above are conditional finite-dimensional linear algebra targets derived here; the finite kernel, actual coefficient dictionary and analytic separation remain independent obligations. No positive-tail or arithmetic classification theorem is attributed to those statements. Proposed implementation files are BoundedPrincipalParts.lean and AugmentedCoordinates.lean under the proposed principal-parts location; neither reimplements the actual carrier or general integer enumeration.
 
+### 4.4 Bounded congruence spaces and the native finite Sturm key
+
+Retain the actual full-group integral-weight carrier and exact coefficient
+linearity of §1.1. Independently fix n≥1 with Γ(n)⊆kerρ, a translation
+eigenbasis, real exponents λ_i with exp(2πiλ_i)=ρ(T)_ii, and exact integers
+nλ_i. The latter follow from the kernel clause and exponential periodicity;
+the adapter must prove that identity in the retained basis. Finite T order,
+finite image or unitarity alone does not supply a congruence kernel. Integer
+lifts are not restricted to [0,1), and the specified λ need not be bijective.
+
+For fixed N_i≥0 use the actual linear space W_N of §4.1: its members have
+convergent gauge expansions and a_i(ℓ)=0 for ℓ<−N_i. Choose one integer m≥1,
+independent of F∈W_N, with m+λ_i−N_i≥0 for every i and K=k+12m>0. Fixed
+finite λ, N and k permit such a choice; fixed ρ and n alone do not bound N.
+The scalar discriminant has expansion Δ=q(1+O(q)) and is nonzero on ℍ.
+In q_n=exp(2πiτ/n), Δ has order n and Δ^m has order mn. The exact coefficient
+transport shows h_i(F)=Δ^m F_i is holomorphic and bounded at infinity: its
+lowest possible q_n exponent is n(m+λ_i−N_i)≥0. This uses the locally
+convergent actual expansion, not formal support or an approximate exponent.
+
+The full-group transformation laws give h(F)|_K γ=ρ(γ)h(F) for every
+γ∈SL₂(ℤ). A fixed finite matrix sends bounded components to bounded
+components, so each cusp translate is bounded at infinity. Thus the same m
+clears every Γ(n) cusp, without requiring ρ to be unitary. Component
+holomorphy, scalar Γ(n) invariance and these all-cusp bounds identify every
+h_i(F) with an actual weight-K scalar modular form on the native real image
+of Γ(n). An infinity bound for a merely subgroup-automorphic function would
+not give this conclusion. Individual existential pole clearing likewise does
+not give a common linear map on the whole W_N.
+
+Put I=[SL₂(ℤ):Γ(n)] and B=(K·I).toNat/12=floor(K·I/12). The exact native
+strict width at infinity is n. Define the complex-linear key
+
+`J_N(F)=(coeff_(q_n,j)(Δ^m F_i))_(i,0≤j≤B)`.
+
+The endpoint B and the constant coefficient are included. Consume the existing
+native `ModularForm.sturmCoeffsₗ` and `sturmCoeffsₗ_injective` on that same
+subgroup and weight. Their bound is B; it is not multiplied by n or replaced
+by a projective index. Equal keys give equal cleared scalar components;
+pointwise nonvanishing of Δ then gives equality of the actual vector forms.
+The resulting targets are
+
+`J_N injective`, `dim_ℂ W_N≤d(B+1)`, and `W_N≅range J_N`.
+
+The last range can be a proper subspace of the finite jet space. A basis of
+that range and its unique actual preimages parameterize every W_N member;
+arbitrary jets are not asserted realizable. Additional allowed predicates
+remain conditions on those actual functions. Finite complex coordinates do
+not supply an integral lattice or a finite integer catalogue.
+
+Since P_λ includes every gauge index ℓ≤0, ker P_λ⊆W_0. Applying this route
+with zero pole cutoffs proves the congruence-specialized finite-kernel theorem,
+without consuming the general §2.1 index or existence theorem. It can supply
+§4.1's bounded image/kernel sequence and parameterization in this subcase.
+It does not supply a general noncongruence finite cokernel, obstruction
+completeness, chosen bijective exponent or free ℂ[J] basis. Those targets and
+their source limitations remain independent.
+
+**Controls.** For trivial ρ, n=1, k=0, λ=0, N=0 and m=1, F=1 gives h=Δ
+and B=1: degree zero alone misses F, while the included degree-one coefficient
+is 1. For n=1 or 2, Γ(n) contains −I; the kernel clause and odd k force the
+actual space to be zero. This does not exclude odd weights at n≥3. Repeated
+T eigenvalues, mixed ambient central signs, zero components and exact linear
+relations retain their fixed-basis/value-subspace transport; the upper bound
+d(B+1) is not an assertion of component independence or dimension equality.
+
+**Suppliers and proof order.** VectorValuedModularFunctions §§4.1–4.2 supplies
+the native scalar comparison conventions. Mathlib
+`CongruenceSubgroup.strictWidthInfty_Gamma` in
+`Mathlib/NumberTheory/ModularForms/Cusps.lean` supplies width n;
+`ModularForm.discriminant_ne_zero`, `CuspForm.discriminant` and
+`ModularForm.discriminant_qExpansion_coeff_one` in Discriminant.lean supply
+pointwise nonvanishing and the width-one leading term. TauCeti's
+`Subgroup.card_quotient_mapGL_eq_index` in
+`TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Basic.lean` transports
+the SL₂ index to the native real-image subgroup. `TauCeti.exists_modularForm_coe_eq_iff`
+in WeakForm.lean converts actual weak membership and every-cusp boundedness;
+`ModularForm.discriminant_slash` in MulDiscriminant.lean and
+`TauCeti.UpperHalfPlane.laurentQExpansion_pnat_mul`, `laurentQExpansion_mul`
+and `laurentQExpansion_pow` in QExpansion/Laurent.lean supply the exact
+same-period discriminant transport. The scalar key and its injectivity are
+in `TauCeti/NumberTheory/ModularForms/SturmBound.lean`.
+
+DAG: exact actual carrier/gauge + independent kernel and uniform pole bounds
+→ fixed-m clearing and every-cusp scalar membership → existing native Sturm
+key → bounded dimension and proper-image parameters → specialized finite
+principal kernel and §4.1's image/kernel coordinates. The local coefficient,
+scalar-bundling and linear-map compositions must be proved; the unproved
+`compare_via_scalar_sturm` acceptance headline is not a supplier. Proposed
+BoundedCongruence.lean adds this specialization and consumes the existing
+scalar theorems; it does not recreate Sturm or the automorphic carrier.
+
 ## Dependency DAG and implementation files
 
 Proposed implementation namespace: `TauCeti.PrincipalPartsOfVectorValuedModularForms`.
@@ -813,7 +906,8 @@ planned files, not existing modules:
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
 | `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
-| `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel, `Basic`, finite-dimensional submodule algebra |
+| `BoundedCongruence.lean` | §4.4 actual congruence-space fixed-m Sturm key, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
+| `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel or `BoundedCongruence` specialized kernel, `Basic`, finite-dimensional submodule algebra |
 | `AugmentedCoordinates.lean` | finite positive-coefficient kernel separation and injective augmented coordinates | `BoundedPrincipalParts`, `Basic`, actual coefficient separation and kernel duality |
 | `IndexFormula.lean` | explicit c and trace/index formula | `IndexBasic`, `Reconstruction` basic free-basis theorem, elliptic multiplicity computation |
 | `Reconstruction.lean` | basis and C[J]-freeness | `IndexBasic`, scalar J, determinant algebra |
@@ -827,9 +921,11 @@ is the proof order. In particular the existence of a bijective exponent
 does not use the explicit c formula; the free basis may be used to compute
 it. There is no dependency from these modules to the obstruction theorem.
 Obstruction uses the completed formula. The construction of a chosen exponent
-precedes the finite matrix test and does not depend on that test. No dependency on
-unitary weight-zero uniqueness, harmonic Maass surjectivity, congruence kernels
-or minimal scalar differential operators is introduced.
+precedes the finite matrix test and does not depend on that test. This general
+existence/index/reconstruction branch has no dependency on unitary weight-zero
+uniqueness, harmonic Maass surjectivity, congruence kernels or minimal scalar
+differential operators. The separate `BoundedCongruence` specialization in §4.4
+requires its independently proved congruence kernel.
 
 The recurrence branch follows the established free-basis/actual-column
 interfaces. Neither `IndexBasic` nor `IndexFormula` uses a formally fitted
