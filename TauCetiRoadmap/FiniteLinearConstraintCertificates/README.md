@@ -2,9 +2,11 @@
 
 **Summary.** Complete rational upper/lower witnesses for every coordinate put
 all integer solutions of the specified finite system `Ax≤b, Ex=f` in its integer
-box (`integer_solution_mem_box`). A uniform actual-object affine error bound
-and nonnegative actual real part imply the rational outward row
-`−(q+e)·key≤v+δ` (`actual_relative_affine_outer`). Actual integer-key outer
+box (`integer_solution_mem_box`). For independently integral actual keys, a
+uniform actual-object affine error bound and nonnegative actual real part imply
+the rational outward row `−(q+e)·key≤v+δ` (`actual_relative_affine_outer`,
+§§4.1–4.2). This specializes the real-key implication of §3.4 part 1 and reflects
+the rational-to-real casts. Actual integer-key outer
 inclusion, complete coordinate witnesses, an independently necessary key predicate Q
 and exact filtered-box equality imply candidate inclusion
 (`actual_key_mem_checked_candidates`); an explicit finite orbit cover then gives
@@ -14,7 +16,9 @@ in `TauCeti/Geometry/Convex/Cone/Farkas.lean`.
 Completeness is relative to the specified finite constraints and certified
 coordinate bounds. A candidate superset does not assert survivor realization
 or actual-object existence. Validator equivalences are sanity checks on the
-exact Bool/Prop interfaces; the end-to-end targets compose the finite-box theorem.
+exact Bool/Prop interfaces; the two §4.6 targets compose the finite-box theorem.
+The generic §4.8 equivalence is a separate conditional composition of supplied
+no-loss, cover, action, injectivity and actual-lift hypotheses.
 
 ## Conventions
 
@@ -261,8 +265,8 @@ nonnegative actual real part. Nonnegative parameters are used for the additional
 rows −p_k≤0 and the finite sup-norm-to-sum estimate. δ,e≥0 are conventions
 for nonnegative error radii; multiplying the sup-norm estimate requires its
 nonnegative coefficient c_j. They are not needed as
-extra hypotheses for the single derived row. The Lean row theorem accordingly
-omits those three redundant sign binders.
+extra hypotheses for the single derived row. The integer-key declaration in
+§§4.1–4.2 accordingly omits those three redundant sign binders.
 
 Now consume §1.2's supplied upper witness for a coordinate t of this exact
 rational outer system: check `λ ≥ 0`, unrestricted equality multipliers μ,
@@ -327,14 +331,6 @@ Add explicit rows `-p_k≤0` and any separately proved exact equalities `E p=f`.
 Every admissible actual object's key satisfies this same rational-data system
 cast to ℝ. No reverse inclusion, integrality, zero imaginary part or realizability
 of an outer feasible key follows.
-
-The row rearrangement itself uses only the given error inequality and
-nonnegative actual real part. Nonnegative parameters are used for the additional
-rows −p_k≤0 and the finite sup-norm-to-sum estimate. δ,e≥0 are conventions
-for nonnegative error radii; multiplying the sup-norm estimate requires its
-nonnegative coefficient c_j. They are not needed as
-extra hypotheses for the single derived row. The Lean row theorem accordingly
-omits those three redundant sign binders.
 
 The argument uses only the error estimate at the actual key being considered.
 An estimate valid solely inside a proposed box cannot establish this global
@@ -443,6 +439,10 @@ Put A_jt=−(q_jt+e_jt), b_j=v_j+δ_j; include the nonnegativity rows
 gives p in the real-cast outer system. Since key and all defining data are
 rational, cast reflection gives `(key F : ι→ℚ)∈P` for every admissible F.
 This is forward inclusion only; every further row needs its own admissibility proof.
+`actual_relative_affine_outer` is the integer-key affine-row declaration of
+§§4.1–4.2: it specializes §3.4 part 1 to the real cast of `key : X → ι → ℤ`
+and reflects the resulting row back to ℚ. It does not state the more general
+real-key implication of §3.4 part 1 as a separate Lean declaration.
 
 *Needs:* §§1.1, 3.4 part 1; rational-to-real ordered-field cast reflection.
 
@@ -493,10 +493,13 @@ an explicit sufficient assumption. `checkedCandidates_stable_of_completeBounds`
 states the stronger certified-box composition, using no separate box-preservation
 hypothesis. Neither theorem weakens the full P∧Q requirement.
 
-An invariant predicate transfers from R to all actual keys. Realizing every r
-requires a separate action on X preserving Adm and intertwining key; applying
-the inverse to an actual F then realizes its representative. Key injectivity
-or an equivalence theorem is also separate from coverage.
+An invariant predicate transfers from R to all actual keys. Realizing every
+representative of an actual key requires a separate action on X preserving Adm
+and intertwining key; applying the inverse to an actual F then realizes its
+representative. This argument does not establish a lift for a representative
+whose orbit contains no actual key: an empty admissible family can coexist
+with nonempty R. Key injectivity or an equivalence theorem is also separate
+from coverage.
 
 *Needs:* §§2.3, 4.4; the specified finite subgroup and explicit cover. Only the
 stable-quotient conclusion needs full P∧Q preservation, plus either complete
@@ -508,8 +511,9 @@ R⊆C concerns the quotient interpretation; finite ι already makes G finite.
 `actual_key_mem_checked_candidates` is a composition target taking arbitrary X, Adm and an integer key,
 actual-key outer inclusion, complete endpoint witnesses, a necessary Q, and
 C equal to the exact filtered box. It concludes `∀F, Adm F→key F∈C`.
-Its route is outer inclusion → bounds → box → P∧Q filter → C. The actual-relative
-error theorem in §§3.4, 4.2 supplies the outer inclusion when its hypotheses hold.
+Its route is outer inclusion → bounds → box → P∧Q filter → C. The integer-key
+`actual_relative_affine_outer` in §§4.1–4.2 supplies the affine inequality rows
+when its hypotheses hold; other rows retain their independent admissibility proofs.
 
 `actual_key_orbit_covered` is the subsequent composition with a specified subgroup, R and an
 explicit orbit cover of C. It concludes
@@ -535,7 +539,7 @@ preservation alone does not give stability of the box filter. In contrast, the
 **certified** outward box [0,2]×[0,3] contains all six integer triangle points;
 swap does not preserve that entire box, but it preserves the candidate set.
 The complete upper bound for y is 2≤3. These are different hypotheses.
-A subgroup preserving P but not a necessary Q does not preserve its filtered
+A subgroup preserving P but not a necessary Q need not preserve its filtered
 quotient. A row missing the outward error term may exclude an actual endpoint.
 
 *Needs:* §§2.2–2.3, 3.4, 4.4–4.5 and the explicit examples below.
@@ -559,6 +563,15 @@ and the key is injective on Target. For each representative, separately prove
 
 `Target(x) ↔ ∃ r, ∃ hr:r∈R, ∃ g:G, x=g•lift(r,hr)`.
 
+`target_iff_orbit_of_verified_lift` is a generic **conditional composition**:
+C and R are arbitrary finite sets, and the key action is an arbitrary
+`MulAction`. Its signature does not require complete bounds,
+`C = checkedCandidates …`, or the specified `permute` action, so this target
+does not test the finite-box construction or prove any actual-object provider.
+For a concrete instance, §§4.4–4.6 can supply no-loss and key cover only after
+their bound, filter and action contracts are established and matched to this
+instance. Every remaining provider is still independently required.
+
 For the forward implication choose a covered key, transport its actual lift,
 and apply restricted key injectivity. For the reverse implication use the
 actual lift's Target witness and actual-action stability. This conditional
@@ -579,14 +592,18 @@ remain independent downstream provider obligations. A fixed representation
 also remains a relative classification unless a separate input-coverage
 and exact input-transport theorem covers the stated larger allowed class.
 
-*Needs:* §§4.4–4.6 for no-loss/key cover when their hypotheses are established;
-native group-action laws and independent actual-object providers. No reverse
-analytic dependency is introduced. `target_iff_orbit_of_verified_lift` in
-Suggested.lean states the exact conditional theorem with a `sorry` proof.
+*Needs:* native group-action laws and the independently supplied no-loss,
+cover, stability, equivariance, restricted injectivity and actual-lift providers.
+§§4.4–4.6 are a possible source of no-loss/key cover when their own hypotheses
+and the action matching are established, not dependencies of the generic
+composition statement. No reverse analytic dependency is introduced.
+`target_iff_orbit_of_verified_lift` in Suggested.lean remains a conditional
+composition target with a `sorry` proof; actual-object providers remain open.
 
 ### 4.9 Direct dependencies
 
-The actual-relative outer-row theorem in §3.4 part 1 feeds §4.2. Native rational
+The real-key implication in §3.4 part 1 specializes and cast-reflects in
+§§4.1–4.2 to the integer-key `actual_relative_affine_outer`. Native rational
 witness soundness in §1.2 feeds §4.3. §§2.2 and 2.3 feed exact filter equality
 and orbit coverage. The actual carrier, integer key and pointwise error facts
 are hypotheses, not names of further suppliers. No reverse dependency from

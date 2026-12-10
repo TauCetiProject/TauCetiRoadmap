@@ -100,7 +100,34 @@ theorem mem_checkedCandidates_iff (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
     z ∈ checkedCandidates A b E f L U Q ↔ Feasible A b E f (integerCast z) ∧ Q z := by
   sorry
 
-/-! ## Layer 4: actual-key composition and orbit interfaces -/
+/-! ## Layer 3: supplied recession witnesses (Layer 3.4 part 3) -/
+
+/-- A base point is necessary for unboundedness of the outer system. These rational witnesses
+produce a feasible rational ray and arbitrarily large coordinate values, not actual objects. -/
+theorem recession_ray_unbounded (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
+    (E : Matrix σ ι ℚ) (f : σ → ℚ) (x0 dir : ι → ℚ) (t : ι)
+    (hx : Feasible A b E f x0) (hA : A *ᵥ dir ≤ 0) (hE : E *ᵥ dir = 0)
+    (ht : 0 < dir t) :
+    (∀ s : ℚ, 0 ≤ s → Feasible A b E f (x0 + s • dir)) ∧
+      ∀ M : ℚ, ∃ s : ℚ, 0 ≤ s ∧ M < (x0 + s • dir) t := by sorry
+
+/-! ## Layer 4: integer affine rows, actual-key composition and orbit interfaces -/
+
+/-- Layers 4.1-4.2: integer-key affine-row specialization of Layer 3.4 part 1,
+followed by rational-to-real cast reflection. The quantities z_j(F) may differ
+for two objects sharing a key.
+No coefficient function at unrealizable parameters, prior box, or key injectivity is assumed.
+Only actual real-part nonnegativity and the stated error inequality are needed for this row;
+parameter/radius signs belong to separately supplied nonnegativity rows and sup-norm transports. -/
+theorem actual_relative_affine_outer {X : Type*} (Adm : X → Prop)
+    (key : X → ι → ℤ) (z : ρ → X → ℂ) (q e : Matrix ρ ι ℚ)
+    (v delta : ρ → ℚ)
+    (hreal : ∀ F, Adm F → ∀ r, 0 ≤ (z r F).re)
+    (herr : ∀ F, Adm F → ∀ r,
+      ‖z r F - (((∑ j, (q r j : ℝ) * (key F j : ℝ)) + (v r : ℝ) : ℝ) : ℂ)‖ ≤
+        (delta r : ℝ) + ∑ j, (e r j : ℝ) * (key F j : ℝ)) :
+    ∀ F, Adm F → ∀ r,
+      ∑ j, (-(q r j + e r j)) * (key F j : ℚ) ≤ v r + delta r := by sorry
 
 /-- Layer 4.6 composition: arbitrary admissible objects, ACTUAL integer key, rational outer inclusion,
 complete witness family and exhaustive finite equality. No realization/injectivity is assumed. -/
@@ -158,34 +185,12 @@ theorem checkedCandidates_stable_of_completeBounds (A : Matrix ρ ι ℚ) (b : �
     ∀ g : G, ∀ z ∈ checkedCandidates A b E f L U Q,
       permute g z ∈ checkedCandidates A b E f L U Q := by sorry
 
-/-! ## Layer 3: actual-relative affine rows and recession -/
-
-/-- Actual-relative affine rows: the quantities z_j(F) may differ for two objects sharing a key.
-No coefficient function at unrealizable parameters, prior box, or key injectivity is assumed.
-Only actual real-part nonnegativity and the stated error inequality are needed for this row;
-parameter/radius signs belong to nonnegativity rows and sup-norm transports. -/
-theorem actual_relative_affine_outer {X : Type*} (Adm : X → Prop)
-    (key : X → ι → ℤ) (z : ρ → X → ℂ) (q e : Matrix ρ ι ℚ)
-    (v delta : ρ → ℚ)
-    (hreal : ∀ F, Adm F → ∀ r, 0 ≤ (z r F).re)
-    (herr : ∀ F, Adm F → ∀ r,
-      ‖z r F - (((∑ j, (q r j : ℝ) * (key F j : ℝ)) + (v r : ℝ) : ℝ) : ℂ)‖ ≤
-        (delta r : ℝ) + ∑ j, (e r j : ℝ) * (key F j : ℝ)) :
-    ∀ F, Adm F → ∀ r,
-      ∑ j, (-(q r j + e r j)) * (key F j : ℚ) ≤ v r + delta r := by sorry
-
-/-- A base point is necessary for unboundedness of the outer system. These rational witnesses
-produce a feasible rational ray and arbitrarily large coordinate values, not actual objects. -/
-theorem recession_ray_unbounded (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
-    (E : Matrix σ ι ℚ) (f : σ → ℚ) (x0 dir : ι → ℚ) (t : ι)
-    (hx : Feasible A b E f x0) (hA : A *ᵥ dir ≤ 0) (hE : E *ᵥ dir = 0)
-    (ht : 0 < dir t) :
-    (∀ s : ℚ, 0 ≤ s → Feasible A b E f (x0 + s • dir)) ∧
-      ∀ M : ℚ, ∃ s : ℚ, 0 ≤ s ∧ M < (x0 + s • dir) t := by sorry
-
-/-- Actual target objects are exactly translates of independently verified representative
-lifts. The dependent lift avoids requiring an arbitrary object when R or X is empty.
-No injectivity outside Target, key surjectivity, or finite G hypothesis is imposed. -/
+/-- Layer 4.8 generic conditional composition of the supplied no-loss, cover, action,
+restricted injectivity and actual-lift hypotheses. C and R are arbitrary finite sets
+and the key action is an arbitrary MulAction: this target does not test the finite-box
+construction or prove an actual-object provider. The dependent lift avoids requiring
+an arbitrary object when R or X is empty. No injectivity outside Target,
+key surjectivity, or finite G hypothesis is imposed. -/
 theorem target_iff_orbit_of_verified_lift {X G : Type*}
     [Group G] [MulAction G X] [MulAction G (ι → ℤ)]
     (Target : X → Prop) (key : X → ι → ℤ) (C R : Finset (ι → ℤ))
