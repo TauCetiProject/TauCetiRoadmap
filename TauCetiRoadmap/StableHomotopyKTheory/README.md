@@ -2580,7 +2580,7 @@ Construct the filtration spectral object and apply the homological π-functor to
 - The spectral sequence agrees with that of the exact couple (§7.22).
 - The constant nonzero filtration has E¹=0 and nonzero colimit π. It is exhaustive but not bounded below, so its zero pages do not compute the abutment.
 
-(HA §1.2.2, Construction 1.2.2.6 and Proposition 1.2.2.7, p. 49, and Definition 1.2.2.9, p. 52; W IV Exercise 3.7, p. IV.34.)
+(HA §1.2.2, Construction 1.2.2.6 and Proposition 1.2.2.7, p. 49, and Definition 1.2.2.9, p. 52.)
 
 *Needs:* §7.21, §7.22, GeneralizedCohomology G2.4, M.
 
