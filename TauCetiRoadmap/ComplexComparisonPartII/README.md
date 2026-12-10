@@ -4863,7 +4863,7 @@ whose kernel may be infinite-dimensional, so it is not a statement about Fredhol
 the two Riesz theorems are its complex Banach case `g = id`, `h = −K`, and the headline extends them to
 an arbitrary continuous surjection `g` between Fréchet spaces.
 The cochain and cup suppliers are in `TauCeti.AlgebraicTopology.Cohomology.Basic` and
-`TauCeti.AlgebraicTopology.Cohomology.Cup`; subdivision and the inclusion equivalence are in
+`TauCeti.AlgebraicTopology.Cohomology.Cup.Basic`; subdivision and the inclusion equivalence are in
 `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Homotopy` and
 `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv`. The Fredholm supplier is in
 `TauCeti.Analysis.Fredholm.CompactPerturbation` and the Riesz theorems are in

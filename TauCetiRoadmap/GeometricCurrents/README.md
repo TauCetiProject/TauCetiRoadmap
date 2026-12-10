@@ -810,6 +810,15 @@ to these existence results.
 
 ## G6. First variation, normal stability and interior regularity
 
+The headline is [G6.6](#g66-interior-regularity-through-ambient-dimension-seven).
+The following subitems share the G1–G5 current carrier. Each gives a theorem or
+comparison that can be claimed and checked on its own.
+
+### G6.1. Intrinsic varifolds and variation
+
+*Needs:* G1–G2; G5 admissible flow variations; Calib C1; TopK T1.5;
+Riem R5a/R5b; PDE C13 for smooth one-sided comparison.
+
 Construct the associated mass/tangent-plane measure of an integral current, on the
 Grassmann bundle. Construct its unoriented fibre from Calib C1's
 finite-dimensional inner-product oriented carrier, using only its topological/
@@ -828,32 +837,11 @@ a measure on M alone is not a tangent-plane varifold.
 Define weak first variation under compactly supported smooth ambient flows. Prove
 its tangent-divergence formula, metric/change-of-chart laws and agreement with
 Riem R5a on a smooth current, with multiplicity. Prove local minimizers are
-stationary. Develop density, monotonicity with actual Riemannian error bounds,
-rescaling, tangent cones and rectifiable/integral limit comparisons; identify the
-Euclidean blow-up metric and orientation/multiplicity normalization.
+stationary.
 
-Before the regularity headline, own the minimizing-limit theorem. On an open U,
-let smooth metrics g_i converge in C∞ on compact subsets to g, with the same
-underlying current carrier; let T_i be locally integral currents, locally minimizing for g_i,
-with ∂T_i=0 in U and locally uniform mass bounds. After the G4b local subsequence,
-prove the limit is locally minimizing and its mass measures converge against
-compactly supported continuous tests. Use G4a splicing/fillings and minimality
-to prove this no-cancellation/mass-convergence statement; weak convergence
-alone is insufficient. Prove the smooth-current/minimizer first-variation
-comparison; once a minimizer is smooth, its normal Hessian is nonnegative
-by R5b/R5a.1, not by differentiating mass at an arbitrary nonsmooth current.
-
-Own the strong one-sided maximum principle for smooth minimal hypersurfaces
-before using it to identify coincident sheets: through local minimal graph
-coordinates reduce to PDE's scalar elliptic strong maximum/comparison principle,
-with the actual uniform ellipticity and common metric hypotheses. Establish the
-weak tangent-divergence barrier principle needed for constrained minimizers.
-G7 consumes these results rather than supplying a premise of the G6 headline.
-Use PDE C.12–13 explicitly for harmonic mean-value/regularity and maximum
-principles. Consume PDE B.8's maximal-function theorem with its measure hypotheses and
-native Vitali/Besicovitch coverings for the Lipschitz-approximation selection
-estimates; construct the actual geometric selection and bounds here before
-the excess-decay argument.
+Prove the smooth-current/minimizer first-variation comparison. On a
+smooth minimizing sheet, transport the R5b normal Hessian via R5a.1 and
+deduce its nonnegativity from local minimality.
 
 Consume Riem R5a.1's C² relative volume and R5b's normal second variation,
 hypersurface Jacobi operator, full-scalar Gauss equation and full-scalar stability
@@ -871,19 +859,102 @@ smooth domain of the regular sheet, use R5b's W¹,²₀ form extension, boundary
 H² estimate and Dirichlet-domain identification to identify the
 Dirichlet realization and deduce nonnegative spectrum from minimizing stability.
 This is an application of the single R5b operator, not another Jacobi construction.
-The nonlinear minimizing-graph proof below consumes PDE directly. One-sided
-sheets use normal sections, or deck-odd scalar tests on the normal cover; they
-do not acquire the two-sided inequality for all scalar functions. All variations
-here are compactly supported in the interior; free-boundary conclusions are not
-inferred. In dimension 2, Scal_Σ=2K gives the surface coefficient 1/2 after dividing
-this displayed inequality by 2.
+For one-sided sheets use normal sections or deck-odd scalar tests on the normal
+cover. All variations here are compactly supported in the interior. In dimension
+2, Scal_Σ=2K gives the surface coefficient 1/2 after dividing the displayed
+inequality by 2.
 
-Construct the minimizing-current regularity proof on this same carrier. Use GMT's
-finite-perimeter structure but build its current-to-perimeter comparison,
-integer-height/sheet decomposition, orientation and minimizing-set localization.
+Own the strong one-sided maximum principle for smooth minimal hypersurfaces
+before using it to identify coincident sheets: through local minimal graph
+coordinates reduce to PDE's scalar elliptic strong maximum/comparison principle,
+with the actual uniform ellipticity and common metric hypotheses. Establish the
+weak tangent-divergence barrier principle needed for constrained minimizers.
+G7 consumes these results rather than supplying a premise of the G6 headline.
+
+**Check.** For a smooth embedded sheet with constant signed multiplicity `q`,
+compare the variation of its current mass under a compactly supported ambient
+flow with `|q|` times the variation of its induced volume. Establish the equality
+for the actual mass measures and use it to transport normal stability on a
+regular minimizing sheet, including the normal-section formulation on a
+one-sided sheet.
+
+### G6.2. Minimizing limits and perimeter layers
+
+*Needs:* G6.1; G4a–G4b splicing, fillings and compactness; G5 local mass
+minimization; GMT finite-perimeter structure and coarea.
+
+Develop density, monotonicity with actual Riemannian error bounds,
+rescaling, tangent cones and rectifiable/integral limit comparisons; identify the
+Euclidean blow-up metric and orientation/multiplicity normalization.
+
+On an open U, let smooth metrics g_i converge in C∞ on compact subsets to g
+on the same current carrier. Let T_i be locally integral currents, locally
+minimizing for g_i, with ∂T_i=0 in U and locally uniform mass bounds. After the G4b local subsequence,
+prove the limit is locally minimizing and its mass measures converge against
+compactly supported continuous tests. Use G4a splicing/fillings and minimality
+to prove this no-cancellation/mass-convergence statement; weak convergence
+alone is insufficient.
+
+Use GMT’s finite-perimeter structure to build the current-to-perimeter
+comparison, orientation and minimizing-set localization. In a relatively
+compact chart ball, construct the local integer BV height and show that each
+superlevel boundary is a minimizing perimeter layer. Construct a finite family
+of layers whose sum agrees with the current on all
+test forms in a smaller ball. Prove the same chart comparisons for the smooth
+metric and its rescaled metrics, with their actual pointwise comasses.
+
+**Check.** For a sequence with varying metrics as above, identify the limit as
+a locally integral minimizer and prove local weak convergence of its mass
+measures. Apply this to rescalings at an interior support point to construct a
+nonzero locally minimizing tangent cone with the stated oriented multiplicity.
+For a perimeter layer, retain its realization as a set boundary in the limit.
+
+### G6.3. Excess decay and graphical ε-regularity
+
+*Needs:* G6.2; PDE B.8, A.7 and C.12–13; the native covering and differentiation
+theorems.
+
+Use PDE C.12–13 explicitly for harmonic mean-value/regularity and maximum
+principles. Consume PDE B.8's maximal-function theorem with its measure hypotheses and
+native Vitali/Besicovitch coverings for the Lipschitz-approximation selection
+estimates; construct the actual geometric selection and bounds here before
+the excess-decay argument.
+
 Establish blow-up compactness, Caccioppoli/excess and height estimates, Lipschitz
-approximation, harmonic approximation, excess decay and epsilon regularity,
-C1,α graphical representations and minimal-graph elliptic bootstrapping.
+approximation, harmonic approximation, excess decay, ε-regularity and
+C1,α graphical representations.
+For harmonic approximation, control the normalized squared error against the
+harmonic approximant on a smaller region, with quantitative control of the
+region omitted by Lipschitz selection. Use the harmonic estimates and the
+reverse inequality for the tilt to prove excess improvement on a fixed smaller
+scale, including a metric error that decays upon rescaling. Iterate the
+improvement while tracking the change in comparison planes.
+
+**Acceptance theorem.** In ambient dimension `m+1`, for `m ≥ 1`, consider the
+multiplicity-one boundary current of a locally perimeter-minimizing set in a
+smooth metric `g` on the Euclidean unit ball. Write `ω_m` for the volume of the
+unit `m`-ball. Assume `0` is in the support, `g(0)` is the Euclidean metric, and
+`‖g−Id‖_{C²}`, the tilt excess relative to a linear `m`-plane `P`, and the upper
+mass-ratio excess `‖T‖_g(B₁)/ω_m−1` are below the smallness threshold. The tilt
+excess here is the integral on `B₁` of the squared operator norm of the difference
+between the Euclidean projections onto the approximate tangent plane and `P`,
+against Euclidean current mass. Produce dimension-dependent `ε>0`, `0<α<1`
+and `0<ρ<1/2` for which these bounds with threshold `ε` give a single `C^{1,α}`
+graph over the `ρ`-disk in `P`, in its height-`ρ` cylinder. Identify the whole
+current there with the oriented graph current of multiplicity one, oriented
+by the set. For the graph function `u`, bound
+`ρ⁻¹‖u‖_∞ + ‖Du‖_∞ + ρ^α[Du]_{C^{0,α}}` by a dimension-dependent modulus tending
+to zero with the tilt excess, the positive part of the upper mass-ratio excess,
+and the metric error. For radius `r`, state the equivalent inputs with the
+rescaled metric and the `r⁻ᵐ` normalization. Prove that convergence to a
+multiplicity-one plane in G6.2 supplies the smallness hypotheses on an interior
+scale.
+
+### G6.4. Smooth regularity of minimizing graphs
+
+*Needs:* the graph and its weak area equation from G6.3; PDE A.7, B10, C13,
+E25 and E26. The analytic upgrades can be proved on their stated scalar inputs.
+
 Use PDE A.7's Hölder carriers. For a C1,α minimal graph first prove the
 interior W²,² estimate by quasilinear difference quotients, using the uniform
 convexity of the area integrand in its bounded-slope regime. Rewrite its equation
@@ -977,9 +1048,45 @@ Construct the geometric weak-to-strong
 and coefficient/forcing comparisons, including the ambient metric terms,
 in these same chart Sobolev and Hölder spaces.
 The geometric iteration and nonlinear graph estimates are targets, not an
-uncited consequence of a scalar linear PDE theorem. Build Simons' identity and
-inequality with the chosen curvature/B signs, the stable minimizing-cone
-classification through hypersurface dimension 6, and dimension reduction.
+uncited consequence of a scalar linear PDE theorem.
+
+**Check.** Starting with a `C^{1,α}` minimizing graph in a smooth ambient
+metric, prove classical `C^∞` interior regularity on its graph domain, with the
+coordinate mean-curvature equation and the same induced geometric data. The
+first differentiability gain is the `W²,²_loc` conclusion on the weak graph.
+
+### G6.5. Minimizing-cone descent and flatness
+
+*Needs:* G6.1 normal stability; G6.2 minimizing tangent cones and perimeter
+layers; G6.3–G6.4 regularity from multiplicity-one planar limits.
+
+Prove Simons’ identity and inequality with the chosen curvature and `B` signs.
+For a Euclidean locally mass-minimizing codimension-one integral cone `C`
+with `∂C=0` and dimension at least two, take any tangent current cone `D`
+at a nonzero support point `p` of `C`. With `v = p/‖p‖` and the orthogonal identification
+`(t,y) ↦ tv+y`, construct a locally integral cycle `S` on `v⊥` and identify `D`
+with the oriented product `⟦ℝ⟧ × S` as a current. Identify the associated weight
+and tangent planes, prove conicality of `S`, and prove local mass minimality of
+`S` by lifting compact integral competitors on long bounded intervals with the
+end corrections controlled. When `D` comes from a minimizing perimeter layer,
+recover the corresponding perimeter layer in the transverse space.
+
+**Check.** Under the product identification a plane containing `v` gives its
+oriented transverse plane with the corresponding multiplicity. For the
+classification, start with the one-dimensional hypersurface case and induct on
+ambient dimension. At nonzero support points of a multiplicity-one minimizing
+boundary cone, apply lower-dimensional flatness to the transverse cone, then
+G6.3–G6.4 to obtain regularity away from the vertex. Use stability on the cone’s
+regular part in Simons’ rigidity theorem for cones with smooth link, through
+hypersurface dimension six. Use perimeter layers and their local comparisons to
+show that every nonzero boundaryless minimizing integral hypercone through
+ambient dimension seven is a hyperplane with constant integer multiplicity.
+
+### G6.6. Interior regularity through ambient dimension seven
+
+*Needs:* G6.1–G6.5. Use cone flatness on the minimizing perimeter layers, then
+use one-sided comparison to identify sheets of nested layers that meet. Retain
+the sign and local constancy of the resulting integer coefficient.
 
 Prove `locallyMinimizingIntegralHypersurface_regular`: for a locally integral
 (n−1)-current T in a smooth Riemannian n-manifold, locally minimizing as in G5,
@@ -1122,8 +1229,12 @@ The item graph is
 `{PDE A Sobolev, GMT G2 area} → PDE C13 generic ABP → G6 compact-contact/local-class instance`,
 `{PDE A Sobolev, B10 multipliers/non-divergence CZ} → constCoeffHessianOperator → simultaneous-exponent interior W²,p upgrade`,
 `{consumed ABP instance, interior W²,p upgrade, non-divergence Schauder/classical Dirichlet} → strong-solution Schauder upgrade`,
-`{G4b, G5, R5a/R5b, GMT perimeter, strong-solution upgrades, PDE harmonic estimates, Calib C1 quotient topology/TopK T1.5} → G6`,
-`{G6, GT collars, Calib C2–C4 comparison} → G7`.
+`{G1–G2, G5, R5a/R5b, PDE C13, Calib C1 quotient topology/TopK T1.5} → G6.1`,
+`{G6.1, G4a–G4b, G5, GMT perimeter} → G6.2`,
+`{G6.2, PDE harmonic estimates, covering and differentiation} → G6.3`,
+`{G6.3, strong-solution upgrades} → G6.4`,
+`{G6.1–G6.4, Riem R5 Gauss/Codazzi} → G6.5 → G6.6`,
+`{G6.1, G6.2, G6.6, GT collars, Calib C2–C4 comparison} → G7`.
 
 K5a's early real density/test foundation precedes all its PDO/elliptic/Hodge
 applications and ComplexComparisonPartII C5.4's real/complex current comparison. Only
