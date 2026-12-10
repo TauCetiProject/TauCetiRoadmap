@@ -188,8 +188,7 @@ of characters distinct on units, the Galois representation is de Rham with the w
 representation with `N = 0` (AutomorphicGaloisRepresentationsPartII §AG2.6, *Full polarized local–global compatibility at `l`*,
 whose hypothesis ModularityAndLanglandsExtensions §2.43 proves), hence potentially crystalline, and the unit-root characters
 attached by Hida's lemma give crystalline characters of the right weights: the valuations of Frobenius lie on the Hodge polygon,
-so it has a full flag with the characters `ψ_{v,i}` (PadicHodgeTheory §3.6, after Berger's theorem, NoncommutativeAndEquivariantIwasawa
-§F.6; when the base change of the point is cuspidal this is PotentialAutomorphyInfrastructurePartII §0.4, and at a non-Eisenstein
+so it has a full flag with the characters `ψ_{v,i}` (PadicHodgeTheory §3.6, after Berger's theorem, NoncommutativeAndEquivariantIwasawa §F.6.3; when the base change of the point is cuspidal this is PotentialAutomorphyInfrastructurePartII §0.4, and at a non-Eisenstein
 maximal ideal it is PotentialAutomorphyInfrastructurePartII §3.13 (3)).
 (a) The determinants at the dense points glue to `D_𝕋` (Chenevier's gluing of determinants over a compact ring which the
 dense points separate, `𝕋` being reduced and finite over `Λ`; IntegralHeckeAndGaloisDeterminants §4.1), the characters `ψ^𝕋_{v,i}` come from local class
@@ -237,7 +236,7 @@ and `J` is closed. The twisting endomorphism exists and is unique by the univers
 IntegralHeckeAndGaloisDeterminants Layers 0–1, §4.1; LocalGaloisDeformationRings §§1.3, F.2.1, F.2.2, F.2.11;
 EndoscopicTransferAndUnitaryTraceComparison §6.29; AutomorphicGaloisRepresentationsPartII §§AG2.3, AG2.5, AG2.6;
 BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1; ModularityAndLanglandsExtensions §2.43; PadicHodgeTheory §§3.5, 3.6;
-NoncommutativeAndEquivariantIwasawa §F.6; AutomorphicLFunctionsAndLocalFactors §AL.3.3.8.
+NoncommutativeAndEquivariantIwasawa §F.6.3; AutomorphicLFunctionsAndLocalFactors §AL.3.3.8.
 
 **Checks.**
 
@@ -277,7 +276,7 @@ NoncommutativeAndEquivariantIwasawa §F.6; AutomorphicLFunctionsAndLocalFactors 
 PotentialAutomorphyInfrastructurePartII §§0.5, 3.1, 3.5–3.14; IntegralHeckeAndGaloisDeterminants Layers 0–1, §4.1;
 LocalGaloisDeformationRings §§1.3, F.2.1, F.2.2, F.2.11; EndoscopicTransferAndUnitaryTraceComparison §6.29;
 AutomorphicGaloisRepresentationsPartII §§AG2.3, AG2.5, AG2.6; BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1; ModularityAndLanglandsExtensions §2.43; PadicHodgeTheory §§3.5, 3.6;
-NoncommutativeAndEquivariantIwasawa §F.6; AutomorphicLFunctionsAndLocalFactors §AL.3.3.8.
+NoncommutativeAndEquivariantIwasawa §F.6.3; AutomorphicLFunctionsAndLocalFactors §AL.3.3.8.
 
 ## Layer 4: Automorphic patching data at a reducible determinant
 
@@ -857,7 +856,7 @@ The users of these targets in this family are UniformWildKernelBounds, Bernoulli
 
 ### From TauCetiRoadmap.NoncommutativeAndEquivariantIwasawa
 
-- §F.6: the comparison after Berger's theorem used with PadicHodgeTheory §3.6 in the route of 3.13a (c).
+- §F.6.3: the comparison after Berger's theorem used with PadicHodgeTheory §3.6 in the route of 3.13a (c).
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
