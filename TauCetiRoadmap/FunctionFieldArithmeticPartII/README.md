@@ -248,7 +248,7 @@ The exponent-one comparison is the right-unit map, not an arbitrarily chosen sca
 
 ([AGV08](https://arxiv.org/pdf/math/0603151v2) line 2404 — Appendix B.1–B.2, pp. 52–54, root triples and trivial-bundle quotient calculation)
 
-*Needs:* AlgebraicVectorBundles L0A–L0B; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrLeft`; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso`; SchemeAndStackFoundations §§3.3–3.7.
+*Needs:* AlgebraicVectorBundles L0A–L0B; AlgebraicVectorBundles §1.3; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrLeft`; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso`; SchemeAndStackFoundations §§3.3–3.7.
 
 ### 1.9 Inverse of a unit-chart root
 
@@ -736,7 +736,7 @@ At n=0 the result is 1 even for t=0. At positive n zero gives zero. Over ℤ/4 t
 
 ([AGV08](https://arxiv.org/pdf/math/0603151v2) line 2404 — Appendix B.1–B.2, pp. 52–54, root triples and trivial-bundle quotient calculation)
 
-*Needs:* AlgebraicVectorBundles L0A; §1.8 (canonical coordinates for powers of the trivial line); `TauCeti.SheafOfModules.freePUnitIsoUnit`; SchemeAndStackFoundations §§3.3–3.7; §1.16 (isomorphism transport of section powers).
+*Needs:* AlgebraicVectorBundles L0A; AlgebraicVectorBundles §1.3; §1.8 (canonical coordinates for powers of the trivial line); `TauCeti.SheafOfModules.freePUnitIsoUnit`; SchemeAndStackFoundations §§3.3–3.7; §1.16 (isomorphism transport of section powers).
 
 ### 1.32 The unit coefficient of a root identification
 
@@ -1440,7 +1440,7 @@ Full faithfulness is a bijection of labelled arrows, including at y=0. No n-th r
 
 ([AGV08](https://arxiv.org/pdf/math/0603151v2) line 2404 — Appendix B.1–B.2, printed pp. 52–54)
 
-*Needs:* §1.43 (root objects with chosen line frames); §1.32 (the unit coefficient of a root identification); §1.44 (the root equation in coordinates); §1.45 (scalar equations for arrows of root objects); §1.31 (section powers in coordinates); §1.16 (isomorphism transport of section powers); §1.11 (the groupoid of framed root coordinates); SchemeAndStackFoundations §§3.3–3.7; `AlgebraicGeometry.Scheme.ΓSpecIso`; `TauCeti.SheafOfModules.freePUnitIsoUnit`.
+*Needs:* §1.43 (root objects with chosen line frames); §1.32 (the unit coefficient of a root identification); §1.44 (the root equation in coordinates); §1.45 (scalar equations for arrows of root objects); §1.31 (section powers in coordinates); §1.16 (isomorphism transport of section powers); §1.11 (the groupoid of framed root coordinates); AlgebraicVectorBundles §1.3; SchemeAndStackFoundations §§3.3–3.7; `AlgebraicGeometry.Scheme.ΓSpecIso`; `TauCeti.SheafOfModules.freePUnitIsoUnit`.
 
 ### 1.65 Weighted comparison determinant
 
