@@ -15,7 +15,8 @@ Mathlib's modules, cochain complexes, homotopy category and derived category. Lo
 complete-flatness and existence of a finite projective model have explicit definitions below.
 
 The arithmetic headlines require carriers absent from the pins: the Katz/Igusa and integral
-ordinary Hecke towers for ordinary control (Layer 0); trace-compatible integral family homology,
+ordinary Hecke towers for ordinary control (Layer 0, including the unsplit dyadic tower
+and its integral error modules in §0.18); trace-compatible integral family homology,
 period lattices and family measures for period freeness and interpolation (Layer 1); Fredholm
 spectral spaces, linked family distribution modules and their Hecke-image sheaves for the
 Buzzard eigenvariety, global symbol eigencurve and classicality comparisons (Layers 2a–2);

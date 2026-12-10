@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"WeightsInEtaleCohomology","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883","ts":"2026-12-09T17:58:42Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"exterior and symmetric powers; the §1.4 induction formula; §1.5 characters; the §1.6 equivalence; the §§1.7–1.8 sheaf and complex comparisons","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"the Ramanujan bound for the newform Hecke polynomial; compatible families; the Hilbert local theorem","state":"untouched"}],"readme_sha":"5065405de10e8f33463c3d0c481de48e633a57c053ea773fa488ce49843be49d","roadmap":"WeightsInEtaleCohomology","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883"}-->
+# Status: WeightsInEtaleCohomology
+
+This file documents the status of the WeightsInEtaleCohomology roadmap up until `2843bb3` (2026-12-09T17:58:42Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is partial. Its numerical core is in place: the purity, ι-purity and integral-polynomial predicates of §1.2, and §1.3 apart from exterior and symmetric powers. Layers 2–6 have not begun, apart from the Hecke polynomial in which the Ramanujan bound is stated. None of the three main theorems has been reached: purity at good reduction, the Ramanujan bound, and the local theorem for Hilbert modular forms.
+
+### Named results
+
+- **Tensor products add weights** — if σ and τ are pure of weights w and w′ outside T, then σ ⊗ τ is pure of weight w + w′ ([`IsPureOutside.tprod`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Purity/Operations.html#Representation.IsPureOutside.tprod)). Likewise for ι-purity and integral polynomials.
+- **Weight of the determinant** — the determinant of a representation pure of weight w is pure of weight dim V · w, once residue sizes outside T exceed 1 ([`IsPureOutside.ofLinearCharacter_detChar`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Purity/Operations.html#Representation.IsPureOutside.ofLinearCharacter_detChar)). Likewise for ι-purity and integral polynomials.
+- **Tate twists shift the weight** — twisting by a character that sends each Frobenius to q_v^(−n), as ℚ_ℓ(n) does, turns weight w into w − 2n ([`IsPureOutside.charTwist_of_apply_eq_zpow`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Purity/Operations.html#Representation.IsPureOutside.charTwist_of_apply_eq_zpow)). Nonpositive twists also [preserve integral polynomials](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Purity/Operations.html#Representation.HasIntegralCharpolyOutside.charTwist_of_apply_eq_pow).
+- **Purity along a short exact sequence** — given an exact sequence 0 → σ → ρ → τ → 0, ρ is pure of weight w outside T exactly when it is unramified there and σ and τ are both pure of weight w ([`isPureOutside_iff_of_exact`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Purity/Operations.html#Representation.isPureOutside_iff_of_exact)).
+- **The cyclic-block determinant** — a map cycling through f summands of equal rank has the characteristic polynomial of its f-th power on one summand, with X^f substituted for X. It underlies §1.4 ([`charpoly_eq_expand_charpoly_restrict_pow`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Charpoly/CyclicBlock.html#LinearMap.charpoly_eq_expand_charpoly_restrict_pow)).
+
+### Notable definitions and infrastructure
+
+- **Purity outside a set of places** ([`IsPureOutside`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Purity.html#Representation.IsPureOutside)): the representation is unramified away from T, and every Frobenius eigenvalue there is a Weil number of weight w. Its companion [`IsIotaPureOutside`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/Purity.html#Representation.IsIotaPureOutside) reads a real weight through one chosen complex embedding and makes no claim of algebraicity.
+- **Characteristic polynomials of tensor products** ([`charpoly_tensorProduct_of_splits`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Charpoly/TensorProduct.html#LinearMap.charpoly_tensorProduct_of_splits)): when both factors' polynomials split, the roots of f ⊗ g are the pairwise products of their roots, with multiplicity. Over an arbitrary commutative ring the polynomial is [determined by the factors' polynomials](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Kronecker/Charpoly.html#Matrix.charpoly_kronecker_eq_companion).
+- **The Hecke polynomial of a newform** ([`newformHeckePolynomial`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/HeckePolynomial.html#TauCeti.newformHeckePolynomial)): the GL₂ Hecke polynomial over the newform's coefficient field, whose complex roots are [the Satake parameters](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/HeckePolynomial.html#TauCeti.roots_map_newformHeckePolynomial). The Ramanujan bound is a statement about these roots.
+
+### Roadmap coverage
+
+Layer 1 is partial. §1.2 is done in its numerical form, including uniqueness of the weight in positive rank. §1.3 now has subquotients, extensions, direct sums, duals, tensor products, determinants and Tate twists for both purity predicates. For integral polynomials it has direct sums, tensor products, determinants, nonpositive twists and rational subquotients. Exterior and symmetric powers are missing. The twists are by any character with the prescribed Frobenius values. The arithmetic adapter is not established here: it would identify that character with the cyclotomic one, adjoin the places above ℓ, and connect the predicates to actual number-field places. §1.4 has the cyclic-block determinant, but neither the restriction statement nor the induction formula. §1.6 has the Weil-number embedding criteria and the quartic X⁴ − X³ − X² − X + 1, but not the equivalence for representations. §1.1 has only the trivial-representation check, and §§1.5, 1.7 and 1.8 are untouched. Layers 2–5 are untouched. In Layer 6 only the Hecke polynomial has landed; no theorem is proved.
+
+## The frontier
+
+- **Exterior and symmetric powers (§1.3)**: these are the last missing operations in §1.3. The README derives them from the spectral operations of DeligneWeightsAndPurity.
+- **Restriction and induction (§1.4)**: prove that P_v of an induced representation is the product of P_u(τ; X^f) over the places u above v. The determinant identity is ready. Continuous induction and decomposition groups, from ArithmeticGaloisRepresentations Layer 1 and §§2.1–2.2, are still missing.
+- **Every embedding versus a chosen embedding (§1.6)**: prove that all-embeddings purity is equivalent to ι-purity for every ι. The reverse direction has to obtain algebraicity from DeligneWeightsAndPurity §0.6, and the quartic still has to be realised as a character.
+- **Good reduction (Layer 2)**: show that H¹ of an abelian variety with good reduction is pure of weight 1 with integral polynomials. This needs rational adic cohomology with Frobenius and specialization maps.
+- **The Ramanujan bound (§6.1)**: bounding the roots of the Hecke polynomial needs two inputs. The first is a rank-two realization of the newform from AlgebraicModularFormsAndSerreWeights, whose Frobenius polynomial matches the Hecke polynomial. The second is the Layer 5 purity of parabolic cohomology.
