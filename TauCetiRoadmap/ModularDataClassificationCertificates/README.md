@@ -523,10 +523,11 @@ for each labeled row gives at most r^r S matrices; not every choice satisfies
 the source identities. Nonzero d_m also gives D²=Σ_m |d_m|²>0, so S²=D²C
 determines the dual permutation uniquely.
 
-By §3.3.1 the exact raw twist order divides C, and θ_0=1. There are at
-most C^(r−1) twist tuples. Hence each fixed fusion key has at most
-r^r C^(r−1) FullAdmissible raw inputs, and the specified fusion bound gives
-at most (H+1)^(r³) r^r C^(r−1) such inputs in total. These are finiteness
+Write C_ord for §3.3.1's uniform order constant, distinct from charge
+conjugation C. The exact raw twist order divides C_ord, and θ_0=1. There
+are at most C_ord^(r−1) twist tuples. Hence each fixed fusion key has at most
+r^r C_ord^(r−1) FullAdmissible raw inputs, and the specified fusion bound gives
+at most (H+1)^(r³) r^r C_ord^(r−1) such inputs in total. These are finiteness
 and cardinality targets, not a computation of the surviving list. Rank one
 is included; rank zero is outside the distinguished-unit input domain.
 
@@ -541,7 +542,10 @@ SpectralConditions and an exact integer key; only the twist count and
 
 *Needs:* §1.2's nonzero dimensions, symmetry and normalized orthogonality;
 Verlinde, simultaneous eigenvalue tuples and the reconstruction above;
-S²=D²C; §3.3.1's raw-order divisibility; and the bound H of §3.3.5.
+S²=D²C and §3.3.1's raw-order divisibility. H is a hypothesis of the
+total-count statement; the per-key fibre argument needs no H. Only the
+unconditional total-count corollary additionally consumes the bound derived
+in §3.3.5 after its arithmetic adapters and supplier theorem are proved.
 
 #### 3.3.4 Finite-branch classification bookkeeping
 
@@ -596,7 +600,8 @@ necessary finite Z_i or unrestricted numerical completeness.
 The dependencies are full numerical contracts → explicit finite order sets;
 complete selected model hypotheses → compatible-basis branch coverage;
 spectral reconstruction plus explicit order bounds → finite raw fibres;
-an independent fusion bound H → total finiteness;
+the H-hypothesis count of §3.3.3 plus the §3.3.5 bound → unconditional
+total finiteness;
 exact branch reduction and member identification → specified finite Z_i;
 full member soundness plus raw invariance → the finite-list iff.
 An infinite parameter space alone is no obstruction, because different
@@ -604,8 +609,8 @@ parameters can have the same raw image. For a fixed fusion key, §3.3.3 bounds t
 uniform fusion bound, that argument does not bound all keys simultaneously.
 
 *Needs:* §§1.1–1.2 raw relabeling/invariance; §3.3.1's finite order sets,
-§3.3.2's exact branch-coverage hypotheses and §3.3.3's independently bounded
-keys when used. All raw-fiber reduction and membership assumptions must be
+§3.3.2's exact branch-coverage hypotheses and §3.3.3's H-hypothesis
+key count when used; §3.3.5 supplies H for the unconditional corollary. All raw-fiber reduction and membership assumptions must be
 proved for the specified branches. Sources: II.1, II.4, Definition II.5/(41)
 and §III for the numerical contracts/reconstruction, §3.1 for the fixed
 small-rank lists, and §3.2 for the qualified Appendix G classification.
@@ -693,7 +698,8 @@ on the number of solutions alone provides neither their heights nor an
 exhaustive stopping rule. Full member soundness, raw-orbit representatives and
 comparison with the specified published lists remain separate targets.
 
-*Needs:* §§1.1–1.2,2.1,3.3.1,3.3.3; integer fusion-matrix eigenvalues and
+*Needs:* §§1.1–1.2,2.1,3.3.1 and the Verlinde contraction of §3.3.3,
+not its H-hypothesis total-count conclusion; integer fusion-matrix eigenvalues and
 formal codegrees; existing number-field/ring-of-integers/prime-ideal arithmetic;
 `Set.unit` and `Set.unitEquivUnitsInteger` in
 Mathlib/RingTheory/DedekindDomain/SInteger.lean and the multiplicative
