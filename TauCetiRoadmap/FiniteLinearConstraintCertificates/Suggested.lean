@@ -8,7 +8,7 @@ import Mathlib.Analysis.Complex.Basic
 /-!
 # Finite rational witnesses, integer boxes and actual-key coverage
 
-Acceptance statements with `sorry` proof obligations. Generic witness soundness/Farkas and
+The roadmap is README.md. This file gives acceptance signatures with `sorry` proof obligations. Generic witness soundness/Farkas and
 rational-real feasibility transfer are existing Matrix declarations in the imported native file.
 The targets here are concrete validator equivalences and finite/actual-key transport, not new
 Farkas proofs. Principal conclusions are conditional on every stated bound and coverage input.
@@ -22,41 +22,51 @@ namespace TauCetiRoadmap.FiniteLinearConstraintCertificates
 variable {ι ρ σ : Type*} [Fintype ι] [Fintype ρ] [Fintype σ]
 variable [DecidableEq ι] [DecidableEq ρ] [DecidableEq σ]
 
+/-- Layer 1: actual finite rational inequality/equality predicate. -/
 abbrev Feasible (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι ℚ)
     (f : σ → ℚ) (x : ι → ℚ) : Prop := A *ᵥ x ≤ b ∧ E *ᵥ x = f
 
+/-- Exact Bool form of the rational feasibility predicate. -/
 def checkFeasible (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι ℚ)
     (f : σ → ℚ) (x : ι → ℚ) : Bool := decide (Feasible A b E f x)
 
+/-- Actual nonnegative inequality multipliers and unrestricted equality multipliers. -/
 abbrev UpperWitness (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι ℚ)
     (f : σ → ℚ) (c : ι → ℚ) (u : ℚ) (lam : ρ → ℚ) (mu : σ → ℚ) : Prop :=
   0 ≤ lam ∧ lam ᵥ* A + mu ᵥ* E = c ∧ lam ⬝ᵥ b + mu ⬝ᵥ f ≤ u
 
+/-- Exact Bool form of the supplied rational upper-witness conditions. -/
 def checkUpper (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι ℚ)
     (f : σ → ℚ) (c : ι → ℚ) (u : ℚ) (lam : ρ → ℚ) (mu : σ → ℚ) : Bool :=
   decide (UpperWitness A b E f c u lam mu)
 
-/-- Layer 1.1: exact validator equivalence on actual finite rational data. -/
+/-! ## Layer 1: validator sanity and native transport -/
+
+/-- Layer 1.1: sanity check of exact Bool/Prop validator equivalence on actual finite rational data. -/
 theorem checkFeasible_iff (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι ℚ)
     (f : σ → ℚ) (x : ι → ℚ) :
     checkFeasible A b E f x = true ↔ Feasible A b E f x := by sorry
 
-/-- Layer 1.2: mu is unrestricted. Soundness below consumes the native Matrix theorem. -/
+/-- Layer 1.2: Bool/Prop sanity check; mu is unrestricted. Soundness below consumes the native Matrix theorem. -/
 theorem checkUpper_iff (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι ℚ)
     (f : σ → ℚ) (c : ι → ℚ) (u : ℚ) (lam : ρ → ℚ) (mu : σ → ℚ) :
     checkUpper A b E f c u lam mu = true ↔ UpperWitness A b E f c u lam mu := by
   sorry
 
-/-- Concrete validator transport, using Matrix.vecMul_add_vecMul_dotProduct_le. -/
+/-- Native witness transport composition, using Matrix.vecMul_add_vecMul_dotProduct_le. -/
 theorem checkUpper_sound (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι ℚ)
     (f : σ → ℚ) (c : ι → ℚ) (u : ℚ) (lam : ρ → ℚ) (mu : σ → ℚ)
     (h : checkUpper A b E f c u lam mu = true) (x : ι → ℚ)
     (hx : Feasible A b E f x) : c ⬝ᵥ x ≤ u := by sorry
 
+/-- Coordinatewise integer-to-rational embedding. -/
 def integerCast (z : ι → ℤ) : ι → ℚ := fun j => (z j : ℚ)
 
+/-- Layer 2: the actual finite product of integer closed intervals. -/
 def integerBox (L U : ι → ℤ) : Finset (ι → ℤ) :=
   Fintype.piFinset (fun j => Finset.Icc (L j) (U j))
+
+/-! ## Layer 2: complete bounds and exact finite filtering -/
 
 /-- Complete upper/lower rational witnesses for every coordinate, already compared with
 outward INTEGER endpoints; no rounding convention is hidden in this predicate. -/
@@ -81,6 +91,7 @@ def checkedCandidates (A : Matrix ρ ι ℚ) (b : ρ → ℚ) (E : Matrix σ ι 
     (f : σ → ℚ) (L U : ι → ℤ) (Q : (ι → ℤ) → Prop) [DecidablePred Q] :
     Finset (ι → ℤ) := (integerBox L U).filter (fun z => Feasible A b E f (integerCast z) ∧ Q z)
 
+/-- Complete bounds turn the finite box filter into ALL integer solutions satisfying Q. -/
 theorem mem_checkedCandidates_iff (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
     (E : Matrix σ ι ℚ) (f : σ → ℚ) (L U : ι → ℤ)
     (lamU lamL : ι → ρ → ℚ) (muU muL : ι → σ → ℚ)
@@ -89,7 +100,9 @@ theorem mem_checkedCandidates_iff (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
     z ∈ checkedCandidates A b E f L U Q ↔ Feasible A b E f (integerCast z) ∧ Q z := by
   sorry
 
-/-- Layer 4.6: arbitrary admissible objects, ACTUAL integer key, rational outer inclusion,
+/-! ## Layer 4: actual-key composition and orbit interfaces -/
+
+/-- Layer 4.6 composition: arbitrary admissible objects, ACTUAL integer key, rational outer inclusion,
 complete witness family and exhaustive finite equality. No realization/injectivity is assumed. -/
 theorem actual_key_mem_checked_candidates {X : Type*} (Adm : X → Prop)
     (key : X → ι → ℤ) (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
@@ -104,8 +117,9 @@ theorem actual_key_mem_checked_candidates {X : Type*} (Adm : X → Prop)
 /-- Explicit inverse-precomposition, matching arrowAction without an undeclared local instance. -/
 def permute (g : Equiv.Perm ι) (z : ι → ℤ) : ι → ℤ := fun j => z (g⁻¹ j)
 
-/-- Forward orbit coverage needs only the actual checked cover, not stability. The specified
-subgroup has the actual finite group carrier, not an advertised generator list. -/
+/-- Forward orbit composition needs only the actual checked cover, not stability. The specified
+subgroup is finite from finite ι. R⊆C is only needed for the quotient reading,
+not this forward cover conclusion. -/
 theorem actual_key_orbit_covered {X : Type*} (Adm : X → Prop)
     (key : X → ι → ℤ) (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
     (E : Matrix σ ι ℚ) (f : σ → ℚ) (L U : ι → ℤ)
@@ -114,11 +128,12 @@ theorem actual_key_orbit_covered {X : Type*} (Adm : X → Prop)
     (houter : ∀ F, Adm F → Feasible A b E f (integerCast (key F)))
     (Q : (ι → ℤ) → Prop) [DecidablePred Q] (hQ : ∀ F, Adm F → Q (key F))
     (C : Finset (ι → ℤ)) (hC : C = checkedCandidates A b E f L U Q)
-    (G : Subgroup (Equiv.Perm ι)) [Fintype G] (R : Finset (ι → ℤ))
-    (hR : R ⊆ C) (hcover : ∀ z ∈ C, ∃ r ∈ R, ∃ g : G, permute g r = z) :
+    (G : Subgroup (Equiv.Perm ι)) (R : Finset (ι → ℤ))
+    (hcover : ∀ z ∈ C, ∃ r ∈ R, ∃ g : G, permute g r = z) :
     ∀ F, Adm F → ∃ r ∈ R, ∃ g : G, permute g r = key F := by sorry
 
-/-- Stable quotient branch: preservation must apply to the FULL P-and-Q predicate on B.
+/-- Uncertified-box finite-filter composition: without CompleteBounds, preservation must apply
+to the FULL P-and-Q predicate on B.
 Forward coverage above remains valid if this independent hypothesis is unavailable. -/
 theorem checkedCandidates_stable (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
     (E : Matrix σ ι ℚ) (f : σ → ℚ) (L U : ι → ℤ)
@@ -130,12 +145,28 @@ theorem checkedCandidates_stable (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
     ∀ g : G, ∀ z ∈ checkedCandidates A b E f L U Q,
       permute g z ∈ checkedCandidates A b E f L U Q := by sorry
 
+/-- Certified-box stability composition: complete bounds already put every integer P-point
+inside B, so forward preservation of FULL P-and-Q suffices without preserving all of B. -/
+theorem checkedCandidates_stable_of_completeBounds (A : Matrix ρ ι ℚ) (b : ρ → ℚ)
+    (E : Matrix σ ι ℚ) (f : σ → ℚ) (L U : ι → ℤ)
+    (lamU lamL : ι → ρ → ℚ) (muU muL : ι → σ → ℚ)
+    (hb : CompleteBounds A b E f L U lamU lamL muU muL)
+    (Q : (ι → ℤ) → Prop) [DecidablePred Q] (G : Subgroup (Equiv.Perm ι))
+    (hPQ : ∀ g : G, ∀ z ∈ integerBox L U,
+      Feasible A b E f (integerCast z) ∧ Q z →
+        Feasible A b E f (integerCast (permute g z)) ∧ Q (permute g z)) :
+    ∀ g : G, ∀ z ∈ checkedCandidates A b E f L U Q,
+      permute g z ∈ checkedCandidates A b E f L U Q := by sorry
+
+/-! ## Layer 3: actual-relative affine rows and recession -/
+
 /-- Actual-relative affine rows: the quantities z_j(F) may differ for two objects sharing a key.
-No coefficient function at unrealizable parameters, prior box, or key injectivity is assumed. -/
+No coefficient function at unrealizable parameters, prior box, or key injectivity is assumed.
+Only actual real-part nonnegativity and the stated error inequality are needed for this row;
+parameter/radius signs belong to nonnegativity rows and sup-norm transports. -/
 theorem actual_relative_affine_outer {X : Type*} (Adm : X → Prop)
     (key : X → ι → ℤ) (z : ρ → X → ℂ) (q e : Matrix ρ ι ℚ)
-    (v delta : ρ → ℚ) (hdelta : ∀ r, 0 ≤ delta r) (he : ∀ r j, 0 ≤ e r j)
-    (hkey : ∀ F, Adm F → ∀ j, 0 ≤ key F j)
+    (v delta : ρ → ℚ)
     (hreal : ∀ F, Adm F → ∀ r, 0 ≤ (z r F).re)
     (herr : ∀ F, Adm F → ∀ r,
       ‖z r F - (((∑ j, (q r j : ℝ) * (key F j : ℝ)) + (v r : ℝ) : ℝ) : ℂ)‖ ≤

@@ -1,13 +1,20 @@
 # Roadmap: finite linear-constraint certificates
 
-**Summary.** This roadmap states exact rational validators for supplied rational linear-constraint
-witnesses and complete enumeration of a **specified bounded finite integer
-system**. Its main result is a transport theorem, including conditional coverage of actual-object parameter keys: checked bounds and checked
-finite coverage imply coverage of that system's integer solutions. The conclusions depend on the stated witness identities and finite-set equalities,
-not on how the supplied data were obtained.
+**Summary.** Complete rational upper/lower witnesses for every coordinate put
+all integer solutions of the specified finite system `Ax≤b, Ex=f` in its integer
+box (`integer_solution_mem_box`). A uniform actual-object affine error bound
+and nonnegative actual real part imply the rational outward row
+`−(q+e)·key≤v+δ` (`actual_relative_affine_outer`). Actual integer-key outer
+inclusion, complete coordinate witnesses, an independently necessary key predicate Q
+and exact filtered-box equality imply candidate inclusion
+(`actual_key_mem_checked_candidates`); an explicit finite orbit cover then gives
+representatives. These consume the existing witness soundness/Farkas declarations
+in `TauCeti/Geometry/Convex/Cone/Farkas.lean`.
 
 Completeness is relative to the specified finite constraints and certified
-coordinate bounds. The interfaces below specify the finite systems and certificates precisely.
+coordinate bounds. A candidate superset does not assert survivor realization
+or actual-object existence. Validator equivalences are sanity checks on the
+exact Bool/Prop interfaces; the end-to-end targets compose the finite-box theorem.
 
 ## Conventions
 
@@ -137,17 +144,20 @@ zero coordinates and the rationally feasible system `x = 1/2`.
 ### 2.3 Finite permutation quotient coverage
 
 Let G be a specified finite subgroup of `Equiv.Perm ι`, acting by
-`permute g z j = z (g⁻¹ j)`. For R⊆S require
+`permute g z j = z (g⁻¹ j)`. For a finite R require
 `∀z∈S, ∃r∈R, ∃g∈G, permute g r=z`. This relation and §2.2 imply
 that R covers every feasible integer point; forward coverage requires no
 preservation hypothesis. An invariant predicate Q transfers from R to all
 such points when `Q (permute g z) ↔ Q z` for every specified g,z.
 
-For a quotient *inside S*, additionally require preservation of B and of
-feasibility on B. These give the converse: every translate of a representative
-in S is still in S. To obtain one representative per orbit also require
-pairwise orbit inequivalence of distinct representatives. The group is the
-specified subgroup, not an unproved list of generators.
+For a quotient *inside S*, require feasibility preservation on B. Under the
+complete bounds of §§2.1–2.2, every feasible integer point already belongs to B;
+therefore every feasible translate returns to B, without global preservation of
+the entire box. For an uncertified box, box preservation is a sufficient extra
+hypothesis. R⊆S is needed for representatives to be inside this quotient, not for
+the forward cover implication alone. Pairwise orbit inequivalence gives one
+representative per orbit. G is the specified subgroup; its finiteness follows
+from finite ι, without a separate finite-group hypothesis in the cover theorem.
 
 *Needs:* §2.2; finite permutation subgroups and inverses;
 Mathlib `Algebra/Group/Action/Basic.lean`, `arrowAction`, is the corresponding
@@ -246,6 +256,14 @@ nonnegative sum. This transport needs the nonnegative-parameter
 hypothesis explicitly; the inequality is false for arbitrary signed p.
 The global error estimate is an explicit hypothesis.
 
+The row rearrangement itself uses only the given error inequality and
+nonnegative actual real part. Nonnegative parameters are used for the additional
+rows −p_k≤0 and the finite sup-norm-to-sum estimate. δ,e≥0 are conventions
+for nonnegative error radii; multiplying the sup-norm estimate requires its
+nonnegative coefficient c_j. They are not needed as
+extra hypotheses for the single derived row. The Lean row theorem accordingly
+omits those three redundant sign binders.
+
 Now consume §1.2's supplied upper witness for a coordinate t of this exact
 rational outer system: check `λ ≥ 0`, unrestricted equality multipliers μ,
 `λA+μE=e_t`, and `λb+μf ≤ u`. Its real-cast soundness and the inclusion
@@ -309,6 +327,14 @@ Add explicit rows `-p_k≤0` and any separately proved exact equalities `E p=f`.
 Every admissible actual object's key satisfies this same rational-data system
 cast to ℝ. No reverse inclusion, integrality, zero imaginary part or realizability
 of an outer feasible key follows.
+
+The row rearrangement itself uses only the given error inequality and
+nonnegative actual real part. Nonnegative parameters are used for the additional
+rows −p_k≤0 and the finite sup-norm-to-sum estimate. δ,e≥0 are conventions
+for nonnegative error radii; multiplying the sup-norm estimate requires its
+nonnegative coefficient c_j. They are not needed as
+extra hypotheses for the single derived row. The Lean row theorem accordingly
+omits those three redundant sign binders.
 
 The argument uses only the error estimate at the actual key being considered.
 An estimate valid solely inside a proposed box cannot establish this global
@@ -395,7 +421,8 @@ positive recession witness for the same system and coordinate cannot coexist.
 Let X be any type, Adm : X→Prop, key : X→(ι→ℤ). Require nonnegativity
 of every admissible key. Its integer-valued type expresses independently proved
 integrality; no enclosure establishes it. No injectivity, realization at every
-key, or coefficient function on the whole orthant is required.
+key, or coefficient function on the whole orthant is required. Nonnegativity is
+used for the separately included −p_t≤0 rows, not the raw affine-row implication.
 
 For every admissible F let p be the real cast of key F. Supply complex quantities
 z_j(F), rational affine data q_jt,v_j, and nonnegative rational δ_j,e_jt, with
@@ -450,15 +477,21 @@ for the Q branch, its independent necessary-key theorem.
 
 ### 4.5 Forward orbit cover and stable quotients
 
-Use G≤Equiv.Perm ι and `permute g p t=p(g⁻¹t)`. With R⊆C and the explicit
+Use G≤Equiv.Perm ι and `permute g p t=p(g⁻¹t)`. With the explicit
 cover `∀p∈C, ∃r∈R, ∃g∈G, permute g r=p`, every admissible key has a
 representative. Forward coverage itself needs no preservation assumption.
 
-To describe a quotient of C, additionally require preservation of B and of
-the full restricted predicate `p∈P ∧ Q p` on B. Preservation of P alone is
-insufficient for a Q-filtered set. For the unfiltered case take Q=True.
-These conditions make every representative translate remain in C. Pairwise
-orbit inequivalence gives exactly one representative per key orbit.
+To describe a quotient of C, require R⊆C and preservation of the full predicate
+`p∈P ∧ Q p` at points of B. With §4.3's complete bounds, a translate satisfying P
+is an integer point of P and therefore lies in B. Thus full P∧Q preservation
+suffices for stability of C, even when the entire outward box is not preserved.
+Preservation of P alone is insufficient for a Q-filtered set. For the unfiltered
+case take Q=True. Pairwise orbit inequivalence gives one representative per key orbit.
+
+For an uncertified box, `checkedCandidates_stable` retains box preservation as
+an explicit sufficient assumption. `checkedCandidates_stable_of_completeBounds`
+states the stronger certified-box composition, using no separate box-preservation
+hypothesis. Neither theorem weakens the full P∧Q requirement.
 
 An invariant predicate transfers from R to all actual keys. Realizing every r
 requires a separate action on X preserving Adm and intertwining key; applying
@@ -466,17 +499,19 @@ the inverse to an actual F then realizes its representative. Key injectivity
 or an equivalence theorem is also separate from coverage.
 
 *Needs:* §§2.3, 4.4; the specified finite subgroup and explicit cover. Only the
-stable-quotient conclusion needs full P∧Q preservation and box preservation.
+stable-quotient conclusion needs full P∧Q preservation, plus either complete
+coordinate bounds or the separate uncertified-box preservation hypothesis.
+R⊆C concerns the quotient interpretation; finite ι already makes G finite.
 
 ### 4.6 End-to-end theorem
 
-`actual_key_mem_checked_candidates` takes arbitrary X, Adm and an integer key,
+`actual_key_mem_checked_candidates` is a composition target taking arbitrary X, Adm and an integer key,
 actual-key outer inclusion, complete endpoint witnesses, a necessary Q, and
 C equal to the exact filtered box. It concludes `∀F, Adm F→key F∈C`.
 Its route is outer inclusion → bounds → box → P∧Q filter → C. The actual-relative
 error theorem in §§3.4, 4.2 supplies the outer inclusion when its hypotheses hold.
 
-`actual_key_orbit_covered` additionally takes a specified subgroup, R and an
+`actual_key_orbit_covered` is the subsequent composition with a specified subgroup, R and an
 explicit orbit cover of C. It concludes
 `∀F, Adm F→∃r∈R, ∃g∈G, permute g r=key F`.
 Neither conclusion implies survivor realization, key injectivity or actual
@@ -494,7 +529,12 @@ is empty. In zero coordinates B contains one empty function; contradictory
 constant rows can exclude it. An empty admissible family permits a nonempty
 candidate superset; distinct objects can share a key.
 
-A subgroup preserving P but not B does not give the restricted stable quotient.
+For the triangle and the **uncertified** box [0,2]×[0,1], (2,0) belongs to
+B∩P but its swap (0,2) is outside B: without complete bounds, feasibility
+preservation alone does not give stability of the box filter. In contrast, the
+**certified** outward box [0,2]×[0,3] contains all six integer triangle points;
+swap does not preserve that entire box, but it preserves the candidate set.
+The complete upper bound for y is 2≤3. These are different hypotheses.
 A subgroup preserving P but not a necessary Q does not preserve its filtered
 quotient. A row missing the outward error term may exclude an actual endpoint.
 
