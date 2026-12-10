@@ -1351,6 +1351,77 @@ prime-field hypotheses every overorder is realizable, so this poset is the full 
 - For q=5 and P=T²−2T+5, both overorders ℤ[2i] and ℤ[i] occur.
 - For S=ℤ[2i] the conductor is 2ℤ[i], so ℤ+𝔣_S=S and R+𝔣_S=S; conjugation fixes both orders.
 
+### 8.8 Discriminants of orders in a finite étale `ℚ`-algebra
+
+**API.**
+
+- The discriminant of an order is `Algebra.discr ℤ` of any `ℤ`-basis; the library gives its
+  change under nested orders.
+- Under `E ≅ ∏ F_i` the maximal order has discriminant `∏ disc F_i`.
+- Under `E ≅ ∏ F_i` every order has discriminant `index² · ∏ disc F_i`, product or not.
+
+Let `E` and an order `Λ` of `E` be as in 8.1. `Λ` is a free `ℤ`-module of finite rank, and its
+**discriminant** `disc Λ ∈ ℤ` is `Algebra.discr ℤ b` for a `ℤ`-basis `b` of `Λ`, the determinant
+of the matrix `Algebra.trace ℤ Λ (b_i b_j)`. The library has the following, none of it a target
+here. `disc Λ` does not depend on the basis (Mathlib `Algebra.discr_eq_discr`). Its image in `ℚ`
+is the Gram determinant `det (Algebra.trace ℚ E (b_i b_j))` of the trace form of `E` (Tau Ceti
+`Algebra.algebraMap_regularDiscr` for the inclusion of `Λ` in `E`, with
+`Algebra.regularDiscr_eq_discr` on both sides). It is not `0` (Tau Ceti
+`Algebra.regularDiscr_ne_zero`; `E` is a finite product of fields, hence semisimple). For orders
+`Λ ⊆ Λ'` of `E`, `disc Λ = [Λ' : Λ]² · disc Λ'`, where `[Λ' : Λ] = Nat.card (Λ' ⧸ Λ)` is the
+relative index of the additive groups (Tau Ceti `Subring.regularDiscr_eq_relIndex_sq_mul`, stated
+for subrings of any ring with `ℤ`-bases of one size, with `Algebra.regularDiscr_eq_discr`).
+Milestones:
+
+- **The maximal order of a product.** Let `e : E ≃ₐ[ℚ] (∀ i, F i)` be an isomorphism onto a
+  finite product of number fields (8.1 obtains one from Mathlib `IsArtinianRing.equivPi`). Then
+  `disc 𝓞_E = ∏ i, NumberField.discr (F i)`. Under `e`, `𝓞_E` corresponds to `∏ i, 𝓞 (F i)`
+  (8.1); integral bases of the `𝓞 (F i)`, each placed in its own coordinate, form a `ℤ`-basis of
+  the product; the trace of `E` is the sum of the traces of the factors (Tau Ceti
+  `TauCeti.Algebra.trace_pi`, carried along `e` by Mathlib `Algebra.trace_eq_of_algEquiv`), so
+  the Gram matrix of the trace form of `E` in this basis is block diagonal, with blocks the Gram
+  matrices of the trace forms of the `F i` in the integral bases, whose determinants are the
+  `NumberField.discr (F i)` (Mathlib `NumberField.discr_eq_discr`, with
+  `Algebra.algebraMap_regularDiscr` for `𝓞 (F i)` in `F i`).
+- **Every order.** With `e` as above and every order `Λ` of `E`,
+  `disc Λ = (index Λ)² · ∏ i, NumberField.discr (F i)`, with `index Λ = Nat.card (𝓞_E ⧸ Λ)` as
+  in 8.1: the library formula for `Λ ⊆ 𝓞_E` and the product formula. In particular
+  `|disc Λ| = (index Λ)² · ∏ i, |NumberField.discr (F i)|`. `Λ` need not be a product of orders
+  of the `F i`.
+- **Comparison.** For `E = F` a number field and `Λ` the subalgebra of an `O : NumberFieldOrder F`
+  (8.1), `disc Λ = O.discr` (Tau Ceti
+  `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_discr`), and the formula for every order
+  is Tau Ceti `TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul`.
+
+For `Λ = frobeniusOrder A` the formula for every order is the identity
+`disc ℤ[π, V] = zfv_index² · disc 𝓞_{E_A}` of 8.3.
+
+*Needs:* §8.1; Tau Ceti `Algebra.regularDiscr_eq_discr`, `Algebra.algebraMap_regularDiscr`,
+`Algebra.regularDiscr_ne_zero`, `Subring.regularDiscr_eq_relIndex_sq_mul`,
+`TauCeti.Algebra.trace_pi`, `TauCeti.GlobalNumberFields.NumberFieldOrder.discr`,
+`TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_discr`,
+`TauCeti.GlobalNumberFields.NumberFieldOrder.discr_eq_index_sq_mul`; Mathlib `Algebra.discr`,
+`Algebra.discr_eq_discr`, `Algebra.trace_eq_of_algEquiv`, `IsArtinianRing.equivPi`,
+`NumberField.discr`, `NumberField.discr_eq_discr`.
+
+**Checks.**
+
+- For `E = ℚ × ℚ` and `Λ = {(a, b) ∈ ℤ² : a ≡ b mod 2}` with basis `(1, 1)`, `(0, 2)`, the trace
+  is `a + b` and the Gram matrix is `[[2, 2], [2, 4]]`, of determinant `4 = 2² · 1 · 1`, the index
+  being 2. Both projections of `Λ` are `ℤ`, of discriminant 1, so a formula read off the
+  projections, or one assuming `Λ = Λ₁ × Λ₂`, would give 1.
+- For the Frobenius order of 8.1, `ℤ[π, V] = {(a, b) ∈ ℤ[α]² : a ≡ b mod 2}` of index 4 in
+  `ℤ[α]²` with `E ≅ ℚ(√−7)²`: `disc ℤ[π, V] = 4² · (−7) · (−7) = 784`, positive though both
+  field discriminants are negative. With `[ℤ[π, V] : ℤ[π]] = 2`, the library formula for nested
+  orders gives `disc ℤ[π] = 2² · 784 = 3136 = 8² · 49`, the value of 8.1, which is also the
+  discriminant `16 · 4 · (3² − 4 · 4)²` of `T⁴ + 3T² + 4`.
+- For `E = 0` the only order is `0 = 𝓞_E`, with empty basis, discriminant `1` (the determinant
+  of the empty matrix), index 1 and an empty product of field discriminants: `1 = 1² · 1`.
+- For `E = ℚ[ε]/(ε²)`, which is not étale, `Λ = ℤ[ε] ⊆ Λ' = ℤ + ℤ · ε/2` has index 2; the trace
+  of `ε` is 0, the Gram matrices in the bases `1, ε` and `1, ε/2` are both `[[2, 0], [0, 0]]`, and
+  the library formula for nested orders reads `0 = 2² · 0`. The integral closure of `ℤ` contains
+  `ℚ ε` and is not a lattice, so the nonvanishing and the formula for every order need étaleness.
+
 ### Examples
 
 The order ℤ[2i] has index 2, conductor 2ℤ[i], one Picard class and two ideal classes.
@@ -1943,6 +2014,10 @@ polynomial predicate for `q = p` and `q = p²` by polynomial identities, and the
 `q = p^r` on the traces that occur is 6.3 here (through Waterhouse's list, 4.6); that roadmap
 consumes neither.
 
+ComplexMultiplicationAndExplicitReciprocityPartII consumes 8.8 in its 12.1 and 12.4: the
+discriminant of the centre of the endomorphism ring of a CM point, an order in a finite product
+of CM fields that need not be a product of orders, is `(index)² · ∏ |disc K_i|` in absolute value.
+
 ## Worked examples
 
 The examples use roots, factorizations, Newton slopes and multiplicative relations for angle
@@ -2311,6 +2386,10 @@ DWP.1 §1.4, for which the second has only the Riemann hypothesis for all smooth
   group law, base change, splitting, quaternion classes, the real Brauer group, Wedderburn,
   Skolem–Noether, centralizers, degree and index.
 - `TauCeti.NumberTheory.NumberField.ComplexConjugation.CMField`: CM fields and their involution.
+- `TauCeti.RingTheory.Discriminant.Regular`: `Algebra.regularDiscr_eq_discr`,
+  `Algebra.algebraMap_regularDiscr`, `Algebra.regularDiscr_ne_zero`,
+  `Subring.regularDiscr_eq_relIndex_sq_mul`; `TauCeti.RingTheory.NormTrace.Pi`:
+  `TauCeti.Algebra.trace_pi` (used in 8.8).
 
 ### From supplier roadmaps
 

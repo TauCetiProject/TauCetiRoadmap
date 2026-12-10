@@ -1021,6 +1021,77 @@ the exact-rows comparison while the statements here stay on Mathlib's
   the sole nonzero `E^∞` term. A chain map `R →id R` in degrees `1,0` has both
   `E² = 0` and `H_*(Tot) = 0`, also after cochain reindexing to degrees `−1,0`.
 
+### S.2 Edge morphisms and the five-term sequence in homological indexing
+
+**Homological edge morphisms and five-term sequence.** Let `C_(p,q)` be a first-quadrant chain
+double complex in an abelian category, with the spectral sequence of its increasing column
+filtration as in the homological form of §S.1: `E²_(p,q) = H_p(H_q(C))`, identified through
+`E¹_(p,q) = H_q(C_(p,•))` and the horizontal differential, `d_r : E^r_(p,q) → E^r_(p−r,q+r−1)`,
+abutment `H_n = H_n(Tot C)` filtered by the images `F_p H_n` of `H_n(F_p Tot C)`, and
+`E^∞_(p,q) ≅ F_p H_(p+q) / F_(p−1) H_(p+q)`. For every `n ≥ 0`:
+
+- `F_(−1) H_n = 0` and `F_n H_n = H_n`.
+- For `r ≥ 2` no differential `d_r` leaves `E^r_(0,n)` and none enters `E^r_(n,0)`, so
+  `E^∞_(0,n)` is a quotient of `E²_(0,n)` and `E^∞_(n,0)` is a subobject of `E²_(n,0)`.
+- The edge morphisms are the composites `e_n : E²_(0,n) ↠ E^∞_(0,n) ≅ F_0 H_n ↪ H_n` and
+  `e′_n : H_n ↠ H_n / F_(n−1) H_n ≅ E^∞_(n,0) ↪ E²_(n,0)`. The image of `e_n` is `F_0 H_n` and
+  the kernel of `e′_n` is `F_(n−1) H_n`. In degree `0` they are mutually inverse isomorphisms.
+- On classes: `e_n`, composed with the projection `H_n(C_(0,•)) ↠ E²_(0,n)`, is the map on `H_n`
+  of the inclusion of the column `C_(0,•)` into `Tot C`, a chain map because the horizontal
+  differential vanishes on the column `0`. With `H_0^v(C)` the chain complex
+  `p ↦ H_0(C_(p,•))` with the differential induced by the horizontal one, so that
+  `E²_(n,0) = H_n(H_0^v(C))`, `e′_n` is the map on `H_n` of the chain map `Tot C → H_0^v(C)`
+  that projects `Tot_n C` onto `C_(n,0)` and then onto `H_0(C_(n,•))`.
+- The five-term sequence
+
+  ```text
+  H₂(Tot C) → E²_(2,0) → E²_(0,1) → H₁(Tot C) → E²_(1,0) → 0,
+  ```
+
+  with maps `e′_2`, `d_2`, `e_1` and `e′_1`, is exact. In it `E^∞_(2,0) = ker d_2`,
+  `E^∞_(0,1) = coker d_2` and `E^∞_(1,0) = E²_(1,0)`.
+- Naturality: a morphism `f : C → C′` of first-quadrant chain double complexes commutes, through
+  the maps it induces on the pages and on `H_n(Tot)`, with `e_n`, `e′_n` and every map of the
+  five-term sequence.
+
+*Proof sketch.* The argument of §S.1 in homological indexing. The pages vanish outside the first
+quadrant and `d_r` has bidegree `(−r, r − 1)`: a differential leaving `(0, n)` ends in column
+`−r < 0`, and one entering `(n, 0)` starts in row `1 − r < 0`. The filtration
+`F_p Tot_n C = ⊕_(i≤p) C_(i,n−i)` is zero for `p < 0` and all of `Tot_n C` for `p ≥ n`, which
+gives the two ends and `E^∞_(0,n) ≅ F_0 H_n`, `E^∞_(n,0) ≅ H_n / F_(n−1) H_n`. In total degree one
+no differential with `r ≥ 2` enters or leaves `(1, 0)`, so `H₁ / F_0 H₁ ≅ E²_(1,0)`; at `(0, 1)`
+and `(2, 0)` the only such differential is `d_2 : E²_(2,0) → E²_(0,1)`, so `F_0 H₁ ≅ coker d_2`
+and `H₂ / F_1 H₂ ≅ ker d_2`. Splicing `H₂ ↠ ker d_2 ↪ E²_(2,0)`, `d_2`,
+`E²_(0,1) ↠ coker d_2 ≅ F_0 H₁ ↪ H₁` and `H₁ ↠ E²_(1,0)` gives exactness at each term. The
+description on classes holds because `F_0 Tot C` is the column `C_(0,•)` and
+`F_n Tot_n C / F_(n−1) Tot_n C = C_(n,0)`: the edge morphisms are the maps of the spectral
+sequence of a filtered complex at the bottom and at the top of the filtration, computed on the
+classes of the first page. Naturality is that of the spectral sequence and of the filtration in
+§S.1.
+
+*Needs:* §S.1; Tau Ceti `HomologicalComplex₂.columnFiltrationSpectralSequence`,
+`HomologicalComplex₂.columnFiltrationSpectralSequenceSecondPageXIso`,
+`HomologicalComplex₂.columnFiltrationAbutmentIso`,
+`HomologicalComplex₂.columnFiltrationSpectralSequenceMap`,
+`CategoryTheory.Abelian.SpectralObject.EInftyToAbutment`,
+`CategoryTheory.Abelian.SpectralObject.abutmentToEInfty` and
+`CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`.
+
+**Checks.**
+
+- If only `C_(0,0)` is nonzero, `e_0` and `e′_0` are the identity of `C_(0,0)` and all other terms
+  of the five-term sequence vanish.
+- A single column (`C_(p,q) = 0` for `p > 0`): `E²_(n,0) = 0` for `n > 0`, and exactness of the
+  five-term sequence makes `e_1 : E²_(0,1) = H_1(C_(0,•)) → H₁(Tot C)` an isomorphism, as it is,
+  the column being the whole total complex.
+- A single row (`C_(p,q) = 0` for `q > 0`): `E²_(0,n) = 0` for `n > 0`, and `e′_n` is the
+  identity of `H_n(C_(•,0)) = H_n(Tot C)`.
+- `d_2` cannot be omitted. For the four generators of the last two Checks of §S.1 in homological
+  bidegrees `(2,0), (1,1), (1,0), (0,1)` over a nonzero commutative ring `R`, the total homology
+  vanishes, `E²_(1,0) = 0` and `E²_(2,0) ≅ E²_(0,1) ≅ R`; exactness forces `d_2` to be an
+  isomorphism, as `d₂[a] = [−e]` there shows, and with `d_2` replaced by zero the sequence is not
+  exact at `E²_(2,0)`.
+
 ### 0.2.2 Simplicial module tensor and diagonal comparisons
 
 **Simplicial module tensor comparison.** Tau Ceti proves the Eilenberg–Zilber theorem for the free
@@ -2379,6 +2450,110 @@ Tau Ceti `TauCeti.ComplexTower` (Milnor sequences).
 - For `ℤ_p → ℤ_p × ℤ_p`, the Čech complex splits and recovers every derived p-complete `M`.
 - For `ℤ_p → F_p`, faithful ordinary reduction modulo p does not suffice: the nonzero `Tor₁^ℤ_p(F_p,F_p)` violates complete flatness.
 
+### 1.10 Completion of unbounded complexes with bounded torsion
+
+**Degreewise completion and the cohomology of derived completion.** Let `A` be a commutative
+ring and `f, g ∈ A`. An `A`-module `N` has bounded `f`-power torsion if there is `c ≥ 0` such that
+`f^n x = 0` implies `f^c x = 0` for all `n` and `x ∈ N`; write `N^∧_f = lim_n N/f^nN` for its
+`f`-adic completion (Mathlib `AdicCompletion`), `Λ_f` for the completion reflector `Λ_(f)` of §1.3
+and `K_A(f^n)` for the Koszul complex `[A --f^n→ A]` in degrees `−1, 0` with the transitions of
+§1.4. A complex is a cochain complex `M` of `A`-modules, possibly unbounded in both directions,
+regarded in `D(A)`; the termwise tensor product `M ⊗ K_A(f^n)` computes `M ⊗^L_A K_A(f^n)`. Every
+torsion bound below is allowed to depend on the degree; no bound uniform in the degree is assumed.
+
+Prove the following laws, each natural in maps of complexes.
+
+- *The Koszul unit.* For every `M`, the map `M → Rlim_n(M ⊗ K_A(f^n))` induced by the maps
+  `A[0] → K_A(f^n)` that are the identity in degree `0` is a completion unit: there is a unique
+  isomorphism `Λ_f M ≅ Rlim_n(M ⊗ K_A(f^n))` carrying `η_M` to it.
+- *Degreewise completion.* If every term `M^i` has bounded `f`-power torsion, the termwise
+  completion maps `M^i → (M^i)^∧_f` form a chain map `M → M^∧` to the complex
+  `M^∧ = (i ↦ (M^i)^∧_f)`, and this chain map is the completion unit: `M^∧` represents `Λ_f M`.
+  In particular `Λ_f(N[0]) ≅ N^∧_f[0]` for every module `N` with bounded `f`-power torsion.
+- *Cohomology.* If `H^i(M)` and `H^(i+1)(M)` have bounded `f`-power torsion, then `H^i(η_M)`
+  induces an isomorphism `H^i(M)^∧_f ≅ H^i(Λ_f M)`; by the previous law
+  `H^i(M)^∧_f[0] = Λ_f(H^i(M)[0])`.
+- *Torsion conditions.* Let `N` have its `f`-power torsion killed by `f^c`, be `g`-torsion-free,
+  and let `N/gN` have bounded `f`-power torsion. Then the completion map carries the `f`-power
+  torsion of `N` isomorphically onto that of `N^∧_f`, which is therefore killed by `f^c`;
+  `N^∧_f` is `g`-torsion-free; and the completion map induces `N^∧_f / gN^∧_f ≅ (N/gN)^∧_f`. So
+  `N^∧_f` again satisfies the three conditions.
+- *Two parameters.* If every `H^j(M)` satisfies the three conditions on `N` above, then for every
+  `i` the unit of `Λ_(g,f)` induces `H^i(Λ_(g,f) M) ≅ (H^i(M)^∧_f)^∧_g`, and
+  `Λ_(g,f)(H^i(M)[0]) ≅ (H^i(M)^∧_f)^∧_g[0]`. If moreover every term `M^i` satisfies them, the
+  terms of `M^∧` and the cohomology modules `H^i(M^∧) ≅ H^i(M)^∧_f` satisfy them too, and
+  `Λ_(g,f) M` is represented by the complex `i ↦ ((M^i)^∧_f)^∧_g`.
+
+*Proof sketch.* Koszul unit: multiplication by `f^n` is null-homotopic on `K_A(f^n)`, so every
+`H^j(M ⊗ K_A(f^n))` is killed by `f^n` and is derived `f`-complete; derived limits of complete
+objects are complete (§1.2). The cokernel of the map from the constant tower `M` to the tower
+`M ⊗ K_A(f^n)` is the tower `M[1]` with transitions `f`. After tensoring with `K_A(f)`, on which
+`f` is null-homotopic, every transition of that tower is null-homotopic, so the difference map of
+its homotopy limit (§1.1) is homotopic to the identity and its derived limit vanishes. The derived
+limit is exact and commutes with the cone of `f` (§1.1), so the map becomes an isomorphism after
+`⊗ K_A(f)`. The octahedral axiom for `f^n = f · f^(n−1)` then gives `C ⊗ K_A(f^n) = 0` for its
+cone `C` and every `n`, hence `Λ_f C = 0` by §1.4, and the map is the unit by §1.3.
+
+Degreewise completion: the tower map `M ⊗ K_A(f^n) → M/f^nM`, the quotient in degree `0`, has in
+each column `M^i` the kernel `[M^i --f^n→ f^nM^i]`, quasi-isomorphic to the `f^n`-torsion of
+`M^i` in degree `−1`; its kernel is therefore quasi-isomorphic to the tower of the `f^n`-torsion
+subcomplexes, shifted by one, with transitions `f`. In each degree `i` the composite of `c_i`
+transitions is multiplication by `f^(c_i)`, which kills the `f`-power torsion of `M^i`, so the
+tower has vanishing `lim` and `lim¹` in each degree, the difference map of §1.1 is bijective in
+each degree, and the derived limit vanishes. Hence `Rlim_n(M ⊗ K_A(f^n)) ≅ Rlim_n(M/f^nM)`, whose
+transitions are surjective, so it is the termwise limit `M^∧`. The composite
+`M → M ⊗ K_A(f^n) → M/f^nM` is the quotient map, so the Koszul unit becomes the termwise
+completion map.
+
+Cohomology: the triangle `M --f^n→ M → M ⊗ K_A(f^n)` gives exact sequences
+`0 → H^i(M)/f^n → H^i(M ⊗ K_A(f^n)) → H^(i+1)(M)_(f^n) → 0`, with `N_(f^n)` the `f^n`-torsion of
+`N`. The towers `H^(i+1)(M)_(f^n)` and `H^i(M)_(f^n)` with transitions `f` have vanishing `lim`
+and `lim¹` by the bounds, and `H^i(M)/f^n` has surjective transitions; the six-term sequences of
+Tau Ceti's module towers give `lim_n H^i(M ⊗ K_A(f^n)) = H^i(M)^∧_f` and
+`lim¹_n H^(i−1)(M ⊗ K_A(f^n)) = 0`, and the Milnor sequence of §1.1 with the Koszul unit gives the
+isomorphism, compatibly with `η_M`.
+
+Torsion conditions: with `T` the `f`-power torsion of `N`, killed by `f^c`, the triangle
+`T → N → N/T` and the second law give `0 → T → N^∧_f → (N/T)^∧_f → 0`; here `T^∧_f = T`, and
+`(N/T)^∧_f` is `f`-torsion-free because `N/T` is. `Λ_f` is exact and commutes with the cone of
+`g`, and `N ⊗ K_A(g) = (N/gN)[0]` because `N` is `g`-torsion-free, so
+`Λ_f(N[0]) ⊗ K_A(g) ≅ Λ_f((N/gN)[0]) = (N/gN)^∧_f[0]`, whose vanishing `H^(−1)` is the
+`g`-torsion of `N^∧_f`.
+
+Two parameters: an object is `(g, f)`-complete exactly when it is `g`-complete and `f`-complete
+(§1.2), and `Λ_g` preserves `f`-completeness, by the Koszul unit for `g` and the closure of
+`f`-complete objects under cones and derived limits (§1.2); so `Λ_(g,f) ≅ Λ_g Λ_f` compatibly with
+the units (§1.3). Apply the cohomology law for `f` to `M`, the torsion law to each `H^j(M)`, and the
+cohomology law for `g` to `Λ_f M`, whose cohomology modules `H^j(M)^∧_f` are `g`-torsion-free; for
+the terms apply the degreewise law for `f` and then for `g`.
+
+*Needs:* §0.K.1; §§1.1–1.4; Tau Ceti `TauCeti.derivedComplete_singleFunctor_of_pow_le_annihilator`,
+`TauCeti.derivedComplete_iff_isDerivedComplete_homology`, `TauCeti.ModuleTower.derivedLimit`,
+`TauCeti.ModuleTower.derivedLimitIsoLimComplex`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`, the six-term sequence of
+`TauCeti.ModuleTower` and the Milnor sequences of `TauCeti.ComplexTower`; Mathlib `AdicCompletion`.
+
+**Checks.**
+
+- Bounded torsion of the terms cannot be dropped. Over `A = ℤ` with `f = p` prime, the module
+  `N = ℤ[1/p]/ℤ` is `p`-divisible, so `N^∧_p = 0`, while the Koszul tower of `N[0]` has
+  `H^(−1) = N_(p^n)` with surjective transitions `p` and `H^0 = 0`, so `Λ_p(N[0]) ≅ ℤ_p[1] ≠ 0`.
+- Read in degree `i = −1`, the same complex has `H^(−1) = 0`, with bounded torsion, but
+  `H^(−1)(Λ_p(N[0])) = ℤ_p` is not the completion `0` of `H^(−1)`: the hypothesis on `H^(i+1)`
+  cannot be dropped.
+- No uniform bound is needed: over `ℤ`, the complex with zero differential and term `ℤ/p^i` in
+  each degree `i ≥ 1` has no common torsion bound; each term is its own completion and the
+  complex, whose cohomology modules are killed by powers of `p`, is derived `p`-complete (§1.2),
+  so `M^∧ = M = Λ_p M`.
+- At `f = 1` every completion is zero and `Λ_(1) = 0` (§1.3); at `f = 0` every module has
+  bounded torsion with `c = 1`, `N^∧_0 = N` and `Λ_(0)` is the identity.
+- Over `A = ℤ[q]` with `f = q − 1` and `g = 2`, the module `N = ℤ[q]/(q² − 1)` is
+  `{(a, b) ∈ ℤ² : a ≡ b mod 2}` with `q` acting as `(1, −1)`. Its `f`-power torsion
+  `{(a, 0) : a even}` is killed by `f`, `N` is `2`-torsion-free, and `N/2N = 𝔽₂[f]/(f²)` has
+  `f`-power torsion killed by `f²` and not by `f`. The completion
+  `N^∧_f = {(a, β) ∈ ℤ × ℤ₂ : a ≡ β mod 2}` has the same `f`-power torsion, is `2`-torsion-free,
+  and `N^∧_f / 2N^∧_f` has four elements, as `(N/2N)^∧_f = 𝔽₂[f]/(f²)` requires.
+
 ### Examples
 
 For a prime `p`, the multiplication-by-`p` tower has `H⁰(Rlim) = 0` and `H¹(Rlim) = ℤ_p/ℤ`. For
@@ -2746,6 +2921,9 @@ limits of §1.1 and, with AdicSpacesPartIV, the double-complex comparison of §S
 roadmap of RepresentationTheory uses the Matlis duality of §1.M.2. Sheaf enhancement,
 point-site identification and the affine/Spec comparison use the scope contracts above. Arithmetic
 cochains, determinants, crystalline sites and period rings use these general module constructions.
+CohomologyOfGroups uses the homological edge morphisms and five-term sequence of §S.2 in its
+§§6.3, 6.4 and 6.7. QWittVectors uses the completion of unbounded complexes with bounded torsion
+of §1.10 in its §9.5.
 
 ## Scope and ownership
 

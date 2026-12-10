@@ -1524,6 +1524,55 @@ differential vanish, the algebra is formal, over every commutative ring. For a s
 *Needs:* §§3.3, 8.1; Tau Ceti `TauCeti.AInfinityAlgebra.IsMinimal.isFormal`,
 `TauCeti.AInfinityAlgebra.IsFormal.of_isQuasiIso`.
 
+### 8.5 Gauge invariance of degree-one matric Massey products
+
+Let `A` be a DG algebra over a commutative ring `k` (§1.1), with or without unit, let `n ≥ 2` and
+`p₀, …, p_n ≥ 1`, and for `1 ≤ i ≤ n` let `a_i` be a `p_{i−1} × p_i` matrix of cocycles of
+degree one. A defining system with adjacent blocks `a = (a_1, …, a_n)` is a block matrix
+`δ = (δ_{ij})_{0 ≤ i < j ≤ n}`, strictly upper triangular, with `δ_{ij}` a `p_i × p_j` matrix of
+elements of degree one, `δ_{i−1,i} = a_i` and `δ_{0n} = 0`, whose curvature `κ(δ) = dδ + δ²`
+(differential entrywise, matrix product) vanishes in every block other than `(0, n)`. The corner
+`κ(δ)_{0n} = Σ_{0<m<n} δ_{0m} δ_{mn}` is then a matrix of cocycles of degree two, and the value of
+`δ` is the matrix of their classes. Write `V(a)` for the set of values of the defining systems with
+adjacent blocks `a`; it is empty when there is none. This is the degree-one matric Massey product
+in the sign of the twisted objects of Convention 10; for the sign `dα = α²` apply the statements to
+`α = −δ`, which replaces `a` by `−a` and every value by its negative.
+
+Prove that for all matrices `u_i` of size `p_{i−1} × p_i` with entries of degree zero,
+`V(a) = V(a + du)`, where `(a + du)_i = a_i + du_i`. Hence `V(a)` depends only on the classes of
+the entries of the `a_i`, and the union of the sets `V(a′)` over all choices of representatives
+`a′` of these classes is `V(a)`. The same holds for a DG category (§1.2): for finite families of
+objects `X_0, …, X_n` and blocks `δ_{ij}` of morphisms of degree one from the objects of `X_j` to
+those of `X_i`, composed in Keller's order (Convention 7), apply the algebra case to the unital DG
+algebra of matrices of morphisms between the objects of all the families.
+
+Route: let `U` be the block matrix with the blocks `u_i` in the positions `(i − 1, i)` and zero
+elsewhere, and `G = 1 + U`, with `1` the identity matrix (for nonunital `A`, of the unitalization
+`k ⊕ A`). Since `U^{n+1} = 0`, `G⁻¹ = Σ_{0 ≤ m ≤ n} (−U)^m` has integer coefficients. Put
+`δ′ = G⁻¹δG + G⁻¹dG`; it is strictly upper triangular with entries in `A`, its adjacent blocks
+are `a_i + du_i`, and the Leibniz rule, with `G` of degree zero, gives
+`κ(δ′) = G⁻¹κ(δ)G`, which equals `κ(δ)` because `κ(δ)` is supported in the block `(0, n)` and `G`
+is block unitriangular. With `b = δ′_{0n}`, the matrix `δ″ = δ′ − bE_{0n}` has
+`κ(δ″) = κ(δ′) − (db)E_{0n}`, since column `0` and row `n` of `δ′` vanish; so `δ″` is a defining
+system with adjacent blocks `a + du` and the value of `δ`. This proves `V(a) ⊆ V(a + du)`, and the
+gauge of `−u` gives the reverse inclusion. Only finite sums of products with integer
+coefficients occur, so no denominator enters, over any `k`.
+
+*Needs:* §§1.1–1.2; Tau Ceti `TauCeti.IsDGAlgebra`, `TauCeti.IsNonUnitalDGAlgebra` and
+`TauCeti.DGCategory`.
+
+**Checks.**
+- For `n = 2` the only defining system has value the class of `a_1a_2`. The gauge gives
+  `δ′_{02} = a_1u_2 − u_1a_2 − u_1du_2`, and clearing it gives the value
+  `(a_1 + du_1)(a_2 + du_2) = a_1a_2 + d(u_1a_2 − a_1u_2 + u_1du_2)`; the sign of `a_1u_2` comes
+  from `d(a_1u_2) = −a_1du_2`, the Leibniz rule with `|a_1| = 1`.
+- No division: already for `n = 2`, `U²` has the block `u_1u_2` in the position `(0, 2)`, so an
+  exponential gauge `exp(U) = 1 + U + U²/2` would need `2` invertible, while `G = 1 + U` and
+  `G⁻¹ = 1 − U + U²` do not; the statement holds over `𝔽₂` and `ℤ/8`.
+- For a DG algebra with zero differential every class has a single representative and the
+  statement is empty; for `A = Λ(x)` over `k` with `|x| = 1`, `dx = 0` and `n = 2`, `V(x, x) = {0}`
+  since `x² = 0`.
+
 ### Examples
 
 For the Heisenberg algebra `A = Λ(a, b, c)`, `dc = ab`, of the Layer 3 examples, over a field `k`:
@@ -1847,6 +1896,8 @@ Layers 3–5; GrothendieckEulerForms §3.7; Tau Ceti as named in the sections.
   pretriangulated envelopes, derived Morita theory and DG quotients of Layers 5–7.
 - [McKaySkewGroup](../McKaySkewGroup/README.md) §3.3 instantiates the relative quadratic duality of
   §11.1 at the base `k[Γ]`.
+- [ProfiniteCohomologyPartII](../ProfiniteCohomologyPartII/README.md) §0.4 specializes the gauge
+  invariance of degree-one matric Massey products of §8.5 to continuous cochains.
 
 ## Scope and ownership
 
