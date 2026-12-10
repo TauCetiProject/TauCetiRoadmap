@@ -241,7 +241,8 @@ from the section named instead of planning it.
   FlatCohomologyOfHenselianAndCompleteRings (its animated point and support interfaces, finite-ideal excision
   and fpqc hyperdescent).
 - The Brauer comparison of Gabber and de Jong for schemes with an ample line bundle (§7.10): to be
-  imported by FlatCohomologyOfHenselianAndCompleteRings (its Layer 1 Brauer comparison).
+  imported by FlatCohomologyOfHenselianAndCompleteRings (the comparison its Conventions use for
+  schemes with an ample invertible sheaf).
 
 ## Conventions
 
