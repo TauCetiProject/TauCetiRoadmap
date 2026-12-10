@@ -1194,11 +1194,11 @@ The formulas `E_p(C)^n={x:dx∈pC^(n+1)}` and `δ(x)=dx/p` are the CR.4 definiti
 
 **Flat base change of filtered décalage**. Let `g:(T′,O′)→(T,O)` be a flat morphism of ringed topoi, `I⊂O` as in (T), `I′=g^*I`, and `K` an object of the enhanced derived category of `O`. Then `I′` is an invertible ideal of `O′` as in (T), and the natural map `g^*τ_B^{≤0}(I^•⊗K)→τ_B^{≤0}(I′^•⊗g^*K)` of filtered objects is an equivalence: every step of the décalage filtration of *Filtered décalage as Beilinson truncation* (§AI.1.4) pulls back to the corresponding step for `g^*K`, and on underlying objects the equivalence is `g^*Lη_I K≃Lη_{I′}(g^*K)` of *Base-change criterion for décalage* (§AI.1.6). These equivalences are natural in `K`, are the identity for `g=id`, are compatible with the identification `(g∘h)^*≃h^*g^*` for a second flat morphism `h`, and are compatible with the lax symmetric monoidal structures and units of `τ_B^{≤0}` and `g^*`. If `(T,O)` and `(T′,O′)` are the topoi of rings `A→B` and `B` is a finite projective `A`-module, then for every finitely generated ideal `J⊂A` and every `M∈D(A)`, `B⊗^L_A M^∧_J≃(B⊗^L_A M)^∧_{JB}`, so these equivalences pass to derived `J`-adic completions of `K`, of the filtration steps and of `Lη_I K`.
 
-Standing hypotheses (T); `g` flat, so that `g^*` is exact on module sheaves. The Beilinson t-structure is that of DerivedDeRhamCohomology §1.18. Flatness alone does not give the completion clause (last Check); finite projectivity does.
+Standing hypotheses (T); `g` flat, so that `g^*` is exact on module sheaves. On filtered objects of `D(O)` the Beilinson t-structure is given by the two conditions of DerivedDeRhamCohomology §1.18 (stated there for a ring), as *Filtered décalage as Beilinson truncation* (§AI.1.4) uses it. Flatness alone does not give the completion clause (last Check); finite projectivity does.
 
 Because `g^*` is exact it preserves the standard t-structure, hence both halves of the Beilinson t-structure, which are defined by bounds on the graded pieces and on the filtration steps; so it commutes with `τ_B^{≤0}`. It carries `I^i⊗K` to `I′^i⊗g^*K` and commutes with the colimit over `i→−∞`, which gives the underlying objects. The comparison map is the mate of `g^*` applied to the counit of `τ_B^{≤0}`, so naturality, the identity, the composition law and monoidality follow from the adjunction and from `g^*` being symmetric monoidal. A finite projective `B` is a direct summand of some `A^n`, and derived completion commutes with finite direct sums.
 
-*Needs:* *Filtered décalage as Beilinson truncation* (§AI.1.4); *Base-change criterion for décalage* (§AI.1.6); *Lax symmetric monoidal structure* (§AI.1.3); DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*); DerivedDeRhamCohomology, §1.19 (*The Beilinson heart is the category of complexes*); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*); EnhancedDerivedSheaves, E4 (*Derived complete sheaves*).
+*Needs:* *Filtered décalage as Beilinson truncation* (§AI.1.4); *Base-change criterion for décalage* (§AI.1.6); *Lax symmetric monoidal structure* (§AI.1.3); DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*); DerivedDeRhamCohomology, §1.19 (*The Beilinson heart is the category of complexes*); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*; *Enhanced pullback and pushforward of ringed topoi*); EnhancedDerivedSheaves, E4 (*Derived complete sheaves*).
 
 **Checks.**
 
@@ -1925,7 +1925,7 @@ Standing hypotheses (C). Strict containment is the valuative condition above; it
 
 This is (Sch13, Lemma 5.6(ii)), with the valuative strict containment of (SCH18, Lemma 3.5, p. 12); it is not derived in this section.
 
-*Needs:* PerfectoidSpaces, P3, P6 (almost purity and affinoid perfectoid acyclicity); AdicEtaleGeometry, A1 (corrected site and toric covers); ClassicalAdicEtaleCohomology, §1.3 (étale–pro-étale comparison and Čech descent); *Continuous cochains and Koszul complexes* (§AI.1.7); PerfectoidSpaces, P0 (almost finitely generated and presented modules).
+*Needs:* PerfectoidSpaces, P3, P6 (almost purity and affinoid perfectoid acyclicity); AdicEtaleGeometry, A1 (corrected site and toric covers); ClassicalAdicEtaleCohomology, §1.3 (étale–pro-étale comparison and Čech descent); *Continuous cochains and Koszul complexes* (§AI.1.7); PerfectoidSpaces, P0 (almost finitely generated and presented modules); AdicSpacesPartIII, R3.6 (relative compactness and completely continuous restriction).
 
 **Checks.**
 
@@ -1940,7 +1940,7 @@ For `𝔛 = Spf O_C`, `AΩ_𝔛 = A_inf` in degree `0`; for the torus `O_C⟨T^{
 
 ### Dependencies
 
-Earlier layers: AI.0, AI.1. Other roadmaps: AdicEtaleGeometry A1, AdicSpacesPartIII R2, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, EnhancedDerivedSheaves E5, EnhancedDerivedSheaves E5:abstract, PerfectoidSpaces P3, PerfectoidSpaces P6, PerfectoidSpaces P7.16. Mathlib: `PreTilt`, `WittVector`. §AI.3.4 also uses ClassicalAdicEtaleCohomology §1.3 and PerfectoidSpaces P0.
+Earlier layers: AI.0, AI.1. Other roadmaps: AdicEtaleGeometry A1, AdicSpacesPartIII R2, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, EnhancedDerivedSheaves E5, EnhancedDerivedSheaves E5:abstract, PerfectoidSpaces P3, PerfectoidSpaces P6, PerfectoidSpaces P7.16. Mathlib: `PreTilt`, `WittVector`. §AI.3.4 also uses ClassicalAdicEtaleCohomology §1.3, PerfectoidSpaces P0 and AdicSpacesPartIII R3.6.
 
 ## Layer AI.4: Local specializations of `AΩ`
 
@@ -4257,7 +4257,8 @@ unimplemented carrier is already available for a Lean declaration.
   Berthelot generic fibres, specialization, étale-site comparisons, admissible blow-ups,
   flattening, saturated finite submodules and the Raynaud–Gruson projective-module input.
   Sections R3.1–R3.2, R3.5 and R3.7 supply associated coherent sheaves, affinoid acyclicity,
-  Kiehl gluing and proper coherent GAGA.
+  Kiehl gluing and proper coherent GAGA. R3.6 supplies relative compactness of affinoid
+  subdomains and the completely continuous restriction to them (§AI.3.4).
 - **PerfectoidSpaces**, P0.2 and P0.5–P0.15: the basic almost setup of a nondiscrete
   valuation ring, almost modules, algebras and their operations. P1.17–P1.18 supply
   Fontaine's map for a perfectoid pair and its primitive nonzerodivisor kernel;
