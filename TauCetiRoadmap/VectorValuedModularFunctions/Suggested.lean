@@ -8,7 +8,7 @@ import TauCeti.NumberTheory.ModularForms.SturmBound
 /-!
 # VectorValuedModularFunctions: target signatures
 
-The roadmap is README.md; this file supplies its acceptance signatures.
+The roadmap is README.md; this file is not the roadmap and supplies its acceptance signatures.
 The bounded unitary weight-zero statement uses native manifold and
 isometric-representation carriers. The strict-width comparison starts from
 an actual representation's scalar-slash automorphy law, component holomorphy
@@ -16,9 +16,11 @@ and all-cusp exponential growth. Independent kernel containment yields
 native scalar weak forms on Γ(N); supplied all-cusp boundedness after Δ^m
 clears their poles. Its Laurent cutoff is an integer B-mN, with B the native
 finite-index Sturm bound and N the principal subgroup's strict width.
+The hweight hypothesis is kept to match §4.1's nonnegative clearing-weight
+convention; it is redundant for truth of the comparison theorem.
 
-The general augmented principal-part headline is not statable with a native
-fixed-gauge cusp-coefficient carrier: QSeriesPartitionsAndMockModularForms
+The general augmented principal-part headline is not statable because no native
+fixed-gauge cusp-coefficient carrier exists at the pins. QSeriesPartitionsAndMockModularForms
 §§8.1, 8.4a must supply the integral holomorphic space and semisimple shifted
 expansions, including their coefficient vector at actual exponent zero in
 the translation-fixed eigenspace. Ordinary scalar Laurent coefficient zero
