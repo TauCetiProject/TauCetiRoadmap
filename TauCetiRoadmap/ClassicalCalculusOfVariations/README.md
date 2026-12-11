@@ -38,33 +38,40 @@ variation, Legendre's condition, and, for `E = ℝ`, Jacobi's sufficient conditi
 (coercivity from a positive solution of the accessory equation, existence of such a solution, the
 sufficiency theorem). Layer 3 treats strong minima over piecewise `C¹` curves.
 
-For a curve in one chart and fixed-endpoint variations `y + αη`, 1.1 and 1.2 with `E = ℝⁿ` give
-the stationarity half of what SymplecticGeometry/IntegrableSystems §3.2 asks for, without its
-endpoint term. The Legendre and Weierstrass conditions here are classical analogues, for curves
-with fixed endpoints and `y′ = u`, of the minimum condition in Pontryagin's principle in
-OptimalControlAndHamiltonJacobi Layer 6.
+The statements use Tau Ceti's action functional and its notion of a piecewise `C¹` curve. Tau
+Ceti also proves the first-variation formula along `C²` variations and Hamilton's principle for `C²`
+curves along which the Lagrangian is `C²` (stationarity under fixed-endpoint variations is
+equivalent to the differentiated Euler–Lagrange equations), in a normed space and on a manifold: the
+first-variation part of SymplecticGeometry/IntegrableSystems §3.2. Layer 1 extends that first-order
+theory to `C¹` curves and Lagrangians that are `C¹` on an open set of jets, in du Bois-Reymond's
+integrated form, and Layers 2 and 3 go beyond it. The Legendre and Weierstrass conditions here are
+classical analogues, for curves with fixed endpoints and `y′ = u`, of the minimum condition in
+Pontryagin's principle in OptimalControlAndHamiltonJacobi Layer 6.
 
 ## Conventions
 
 - `E` is a real normed space, with no completeness or finite dimension assumed. A Lagrangian is
-  `L : ℝ → E → E → ℝ`, written `L(x, y, z)` with `y` the value and `z` the slope. `onJets L` is
-  `L` read on `ℝ × E × E` (with the max norm of the product), and "`L` is `Cᵏ` on `U`" means
-  `ContDiffOn ℝ k (onJets L) U`. In Layers 1 and 2, `U ⊆ ℝ × E × E` is open and contains the jet
-  `(x, y(x), y′(x))` of the curve `y` under study for every `x ∈ [a, b]` (for every `x` between `a`
-  and `b` in 1.1 and 2.1). In Layer 3, the set is `V × E = {(x, y, z) : (x, y) ∈ V}` for an open
-  `V ⊆ ℝ × E` containing the graph `(x, y(x))`, `x ∈ [a, b]`, since slopes are not controlled
-  there.
+  `L : ℝ → E × E → ℝ`, the shape that Tau Ceti's action takes, written `L(x, y, z)` for
+  `L x (y, z)`, with `y` the value and `z` the slope. `Function.uncurry L` is `L` read on
+  `ℝ × E × E` (with the max norm of the product), and "`L` is `Cᵏ` on `U`" means
+  `ContDiffOn ℝ k (Function.uncurry L) U`. In Layers 1 and 2, `U ⊆ ℝ × E × E` is open and contains
+  the jet `(x, y(x), y′(x))` of the curve `y` under study for every `x ∈ [a, b]` (for every `x`
+  between `a` and `b` in 1.1 and 2.1). In Layer 3, the set is `V × E = {(x, y, z) : (x, y) ∈ V}` for
+  an open `V ⊆ ℝ × E` containing the graph `(x, y(x))`, `x ∈ [a, b]`, since slopes are not
+  controlled there.
 - `partialY L x y z` and `partialZ L x y z` are the partial Fréchet derivatives `L_y` and `L_z`,
-  elements of the dual `StrongDual ℝ E` (Mathlib `fderiv` in one argument). Where `onJets L` is
-  differentiable at `p`, `fderiv ℝ (onJets L) p (0, u, v) = L_y(u) + L_z(v)` (chain rule for the
-  affine maps `w ↦ (x, w, z)` and `w ↦ (x, y, w)`). `D²L(p)` is
-  `fderiv ℝ (fderiv ℝ (onJets L)) p`, a bilinear form applied as `D²L(p) v₁ v₂`; `L_zz(e, e)` means
-  `D²L(p) (0, 0, e) (0, 0, e)`. "Along `y`" means evaluated at `(x, y(x), y′(x))`.
+  elements of the dual `StrongDual ℝ E` (Mathlib `fderiv` in one argument). Where
+  `Function.uncurry L` is differentiable at `p`,
+  `fderiv ℝ (Function.uncurry L) p (0, u, v) = L_y(u) + L_z(v)` (chain rule for the affine maps
+  `w ↦ (x, w, z)` and `w ↦ (x, y, w)`). `D²L(p)` is `fderiv ℝ (fderiv ℝ (Function.uncurry L)) p`, a
+  bilinear form applied as `D²L(p) v₁ v₂`; `L_zz(e, e)` means `D²L(p) (0, 0, e) (0, 0, e)`. "Along
+  `y`" means evaluated at `(x, y(x), y′(x))`.
 - A curve is a function `ℝ → E` and `y′` is Mathlib's `deriv y`. "`C¹`" means `C¹` on all of `ℝ`.
   A function that is `C¹` on `[a, b]` with one-sided derivatives at the ends extends to a `C¹`
   function on `ℝ` by its tangent lines at `a` and `b`, and every quantity below depends only on
   values and slopes on `[a, b]`; so the convention loses nothing.
-- `actionIntegral L a b y = ∫ x in a..b, L x (y x) (deriv y x)` is the action `J(y)`.
+- The action `J(y)` is Tau Ceti's
+  `TauCeti.lagrangianAction L y a b = ∫ x in a..b, L x (y x, deriv y x)`.
   `firstVariation L a b y η = ∫ₐᵇ (L_y(η) + L_z(η′))` and
   `secondVariation L a b y η = ∫ₐᵇ D²L (0, η, η′) (0, η, η′)`, with `L_y`, `L_z`, `D²L` along `y`.
   The second variation is the second derivative of `α ↦ J(y + α η)` at `0`; Liberzon's `δ²J` is
@@ -77,18 +84,25 @@ OptimalControlAndHamiltonJacobi Layer 6.
   `z(a) = y(a)`, `z(b) = y(b)` and `‖z(x) − y(x)‖ < ε`, `‖z′(x) − y′(x)‖ < ε` for all
   `x ∈ [a, b]`. `IsStrictWeakLocalMin` asks `J(y) < J(z)` for those `z` that differ from `y`
   somewhere on `[a, b]`. `IsConstrainedWeakLocalMin L M a b y` asks `J(y) ≤ J(z)` only for those
-  `z` with `actionIntegral M a b z = actionIntegral M a b y`.
+  `z` with `TauCeti.lagrangianAction M z a b = TauCeti.lagrangianAction M y a b`.
 - Piecewise `C¹`. `IsC1OnPartition z t` for `t : Fin (n + 1) → ℝ` says that `t` is strictly
-  increasing and `z` is `C¹` on each closed piece `[t_i, t_{i+1}]` (Mathlib `ContDiffOn` on
-  `Icc`, so with one-sided derivatives at the ends of the piece). `IsPiecewiseC1On z a b` says
-  this holds for some partition with `t_0 = a` and `t_n = b`; then `a ≤ b`. On an open piece
-  `z′` equals the derivative of `z` within the closed piece, which is continuous on the closed
-  piece. So the slopes of `z` on the open pieces lie in a compact set, and if `L` is continuous
-  on `V × E` and the graph of `z` over `[a, b]` lies in `V`, the integrand `x ↦ L(x, z(x), z′(x))`
-  is bounded on `[a, b]` and, off the finitely many partition points, equal to a function
-  continuous on each open piece, hence almost everywhere strongly measurable for Lebesgue
-  measure restricted to `[a, b]`. So the action of such a curve is a genuine integral, whatever
-  `deriv` returns at the corners.
+  increasing and `z` is `C¹` on each closed piece `[t_i, t_{i+1}]` (Mathlib `ContDiffOn` on `Icc`,
+  so with one-sided derivatives at the ends of the piece). A curve is piecewise `C¹` on `[a, b]` in
+  Tau Ceti's sense, `TauCeti.IsPiecewiseC1On z a b`, if it is continuous on the closed interval
+  between `a` and `b` and, for some finite set of breakpoints strictly between them, `C¹` on every
+  closed subinterval whose interior contains no breakpoint. For `a ≤ b` this holds exactly when
+  `IsC1OnPartition z t` for some partition with `t_0 = a` and `t_n = b`. Given the breakpoints, list
+  them with `a` and `b` in increasing order (`n = 0` if `a = b`). Given `t`, `z` is continuous on
+  `[a, b]` (the union of the closed pieces if `n ≥ 1`, a point if `n = 0`), and the breakpoints
+  `t_1, …, t_{n−1}` work: a closed subinterval `[c, d]` of `[a, b]` with `c < d` whose interior
+  avoids them lies in one piece (take the last `t_i ≤ c`; then `d ≤ t_{i+1}`), and one with `c ≥ d`
+  has at most one point. On an open piece `z′` equals the derivative of `z` within the closed piece,
+  which is continuous on the closed piece. So the slopes of `z` on the open pieces lie in a compact
+  set, and if `L` is continuous on `V × E` and the graph of `z` over `[a, b]` lies in `V`, the
+  integrand `x ↦ L(x, z(x), z′(x))` is bounded on `[a, b]` and, off the finitely many partition
+  points, equal to a function continuous on each open piece, hence almost everywhere strongly
+  measurable for Lebesgue measure restricted to `[a, b]`. So the action of such a curve is a genuine
+  integral, whatever `deriv` returns at the corners.
 - `IsStrongLocalMin L a b y`: there is `ε > 0` such that `J(y) ≤ J(z)` for every piecewise `C¹`
   curve `z` on `[a, b]` with `z(a) = y(a)`, `z(b) = y(b)` and `‖z(x) − y(x)‖ < ε` on `[a, b]`.
 - At a partition point `c`, the one-sided slopes are `p⁻ = derivWithin y (Iic c) c` and
@@ -107,26 +121,26 @@ OptimalControlAndHamiltonJacobi Layer 6.
 
 ### 1.1 The first variation
 
-`hasDerivAt_actionIntegral_add_smul`. Let `L` be `C¹` on an open `U` containing the jets of `y`
-at every `x` between `a` and `b`, and let `y`, `η` be `C¹`. Then `α ↦ J(y + α η)` has derivative
-`firstVariation L a b y η` at `α = 0`. No order between `a` and `b` is needed.
+`hasDerivAt_lagrangianAction_add_smul_of_contDiffOn`. Let `L` be `C¹` on an open `U` containing the
+jets of `y` at every `x` between `a` and `b`, and let `y`, `η` be `C¹`. Then `α ↦ J(y + α η)` has
+derivative `firstVariation L a b y η` at `α = 0`. No order between `a` and `b` is needed.
 
 Source: Liberzon §2.3.1, (2.12)–(2.14), p. 29, and (2.21), p. 32, for several unknowns. (Proved
 here.)
 
 Route. Write `I = [min a b, max a b]` and `j(x) = (x, y(x), y′(x))`. The set `j(I)` is compact
-(continuous image of a compact set) and contained in `U`, so some thickening of radius `δ₀ > 0`
-lies in `U` (Mathlib `IsCompact.exists_thickening_subset_open`). Let `B` bound `‖η‖` and `‖η′‖` on
-`I` and `r = δ₀/(2B + 1)`. For `x ∈ I` and `|α| ≤ r` put
+(continuous image of a compact set) and contained in `U`, so some thickening of radius `δ₀ > 0` lies
+in `U` (Mathlib `IsCompact.exists_thickening_subset_open`). Let `B` bound `‖η‖` and `‖η′‖` on `I`
+and `r = δ₀/(2B + 1)`. For `x ∈ I` and `|α| ≤ r` put
 `F(α, x) = L(x, y(x) + α η(x), y′(x) + α η′(x))`; the point lies within `δ₀` of `j(x)`, so in `U`,
-where `onJets L` is differentiable with continuous derivative (Mathlib
-`ContDiffOn.continuousOn_fderiv_of_isOpen`). By the chain rule
-`∂F/∂α = L_y(η) + L_z(η′)` evaluated at `(x, y + α η, y′ + α η′)`. These points form the compact
-image of `[−r, r] × I`, on which the derivative of `onJets L` is bounded, so `|∂F/∂α|` is bounded
-by a constant on `(−r, r) × I`. Every `F(α, ·)` is continuous on `I`. Mathlib's
+where `Function.uncurry L` is differentiable with continuous derivative (Mathlib
+`ContDiffOn.continuousOn_fderiv_of_isOpen`). By the chain rule `∂F/∂α = L_y(η) + L_z(η′)` evaluated
+at `(x, y + α η, y′ + α η′)`. These points form the compact image of `[−r, r] × I`, on which the
+derivative of `Function.uncurry L` is bounded, so `|∂F/∂α|` is bounded by a constant on
+`(−r, r) × I`. Every `F(α, ·)` is continuous on `I`. Mathlib's
 `intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le`, with the neighbourhood
-`(−r, r)` of `0` and the constant bound, gives the derivative at `0`. The derivative of `y + α η`
-is `y′ + α η′` because both are differentiable.
+`(−r, r)` of `0` and the constant bound, gives the derivative at `0`. The derivative of `y + α η` is
+`y′ + α η′` because both are differentiable.
 
 **Checks.**
 - `E = ℝ²`, `L = sin(y₁) z₂ + y₂² z₁² + x y₁ z₁ z₂`, `y = (x², sin x)`, `η = (x(1 − x), x³)`: a
@@ -151,11 +165,11 @@ Source: Liberzon §2.3.3, (2.21)–(2.23) and Lemma 2.2, pp. 32–33; Lemma 2.2 
 and its content is Tau Ceti's du Bois-Reymond lemma. (Proved here.)
 
 Route. Write `A(x) = L_y(x, y(x), y′(x))` and `B(x) = L_z(x, y(x), y′(x))`, functions
-`ℝ → StrongDual ℝ E`. As in 1.1 they are continuous at every point of `[a, b]` (the jets lie in
-the open `U`, where the derivative of `onJets L` is continuous); off `[a, b]` they play no role.
-Put `F(x) = ∫ₐˣ A`, continuous on `[a, b]` with derivative `A(x)` at every `x ∈ [a, b]` (Mathlib
-`intervalIntegral.integral_hasDerivAt_right`). For a `C¹` `η` with `η(a) = η(b) = 0`, the scalar
-function `x ↦ F(x)(η(x))` has derivative `A(x)(η(x)) + F(x)(η′(x))` on `[a, b]` (Mathlib
+`ℝ → StrongDual ℝ E`. As in 1.1 they are continuous at every point of `[a, b]` (the jets lie in the
+open `U`, where the derivative of `Function.uncurry L` is continuous); off `[a, b]` they play no
+role. Put `F(x) = ∫ₐˣ A`, continuous on `[a, b]` with derivative `A(x)` at every `x ∈ [a, b]`
+(Mathlib `intervalIntegral.integral_hasDerivAt_right`). For a `C¹` `η` with `η(a) = η(b) = 0`, the
+scalar function `x ↦ F(x)(η(x))` has derivative `A(x)(η(x)) + F(x)(η′(x))` on `[a, b]` (Mathlib
 `HasDerivAt.clm_apply`), so by the fundamental theorem of calculus (Mathlib
 `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le`)
 `∫ₐᵇ (A(η) + F(η′)) = F(b)(η(b)) − F(a)(η(a)) = 0`, and
@@ -234,16 +248,16 @@ variations of the actions of `L` and of `M` at `y`.
   `0 · L + 1 · M` are those of `M` at the jets of `y`, where `L` is differentiable).
 - *Two-parameter family.* Otherwise fix an admissible `η₂` with `δC(η₂) ≠ 0`, and let `η₁` be any
   admissible curve. For `α = (α₁, α₂) ∈ ℝ²` put `y_α = y + α₁ η₁ + α₂ η₂`,
-  `f(α) = actionIntegral M a b y_α` and `φ(α) = actionIntegral L a b y_α`. As in 1.1 there is
-  `r > 0` such that the jets of `y_α` on `[a, b]` lie in `U` for `‖α‖ < 2r`, and the derivative in
-  `α` of the integrand is bounded on `[a, b] × {‖α‖ ≤ r}` (a compact image). Mathlib's
-  `intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le`, applied at each `α` of the
-  ball `‖α‖ < r` with the domination on that ball, shows that `f` has at each such `α` the
-  derivative `v ↦ v₁ δC_α(η₁) + v₂ δC_α(η₂)`, the first variations at `y_α`. These are continuous
-  in `α` on the ball (continuity of an integral of a jointly continuous integrand over a compact
-  interval), so `f` is strictly differentiable at `0` (Mathlib
-  `hasStrictFDerivAt_of_hasFDerivAt_of_continuousAt`); likewise `φ`. For `α` small, `y_α` is a
-  competitor whenever `f(α) = f(0)`, so `φ` has a local minimum at `0` on `{f = f(0)}`. Mathlib's
+  `f(α) = TauCeti.lagrangianAction M y_α a b` and `φ(α) = TauCeti.lagrangianAction L y_α a b`. As in
+  1.1 there is `r > 0` such that the jets of `y_α` on `[a, b]` lie in `U` for `‖α‖ < 2r`, and the
+  derivative in `α` of the integrand is bounded on `[a, b] × {‖α‖ ≤ r}` (a compact image). Mathlib's
+  `intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le`, applied at each `α` of the ball
+  `‖α‖ < r` with the domination on that ball, shows that `f` has at each such `α` the derivative
+  `v ↦ v₁ δC_α(η₁) + v₂ δC_α(η₂)`, the first variations at `y_α`. These are continuous in `α` on the
+  ball (continuity of an integral of a jointly continuous integrand over a compact interval), so `f`
+  is strictly differentiable at `0` (Mathlib `hasStrictFDerivAt_of_hasFDerivAt_of_continuousAt`);
+  likewise `φ`. For `α` small, `y_α` is a competitor whenever `f(α) = f(0)`, so `φ` has a local
+  minimum at `0` on `{f = f(0)}`. Mathlib's
   `IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt_1d` gives `(s, r') ≠ (0, 0)` with
   `s δC(ηᵢ) + r′ δJ(ηᵢ) = 0` for `i = 1, 2`.
 - *One multiplier.* If `r′ = 0`, then `s ≠ 0` and `s δC(η₂) = 0`, a contradiction. So `r′ ≠ 0`, and
@@ -298,14 +312,14 @@ every `x` between `a` and `b`, and let `y`, `η` be `C¹`. Then
 Source: Liberzon §2.6.1, (2.57), p. 47 (there with `L ∈ C³`, one unknown and the factor `1/2`).
 (Proved here.)
 
-Route. As in 1.1, with `r` such that the jets `j_α(x) = (x, y + α η, y′ + α η′)` lie in `U` for
-`x` between `a` and `b` and `|α| ≤ r`. With `v(x) = (0, η(x), η′(x))`, the integrand of
-`firstVariation L a b (y + α η) η` is `fderiv ℝ (onJets L) (j_α(x)) (v(x))` (Conventions). Since
-`fderiv ℝ (onJets L)` is differentiable on `U` with continuous derivative `D²L` (`L` is `C²` on the
-open `U`), its `α`-derivative is `D²L (j_α(x)) (v(x)) (v(x))`, the derivative of
-`α ↦ fderiv ℝ (onJets L) (j_α(x))` in the direction `v(x)`, applied to `v(x)`. It is bounded on the
-compact image of `[−r, r] × I`, and 1.1's lemma gives the derivative at `0`. No symmetry of `D²L`
-is used.
+Route. As in 1.1, with `r` such that the jets `j_α(x) = (x, y + α η, y′ + α η′)` lie in `U` for `x`
+between `a` and `b` and `|α| ≤ r`. With `v(x) = (0, η(x), η′(x))`, the integrand of
+`firstVariation L a b (y + α η) η` is `fderiv ℝ (Function.uncurry L) (j_α(x)) (v(x))` (Conventions).
+Since `fderiv ℝ (Function.uncurry L)` is differentiable on `U` with continuous derivative `D²L` (`L`
+is `C²` on the open `U`), its `α`-derivative is `D²L (j_α(x)) (v(x)) (v(x))`, the derivative of
+`α ↦ fderiv ℝ (Function.uncurry L) (j_α(x))` in the direction `v(x)`, applied to `v(x)`. It is
+bounded on the compact image of `[−r, r] × I`, and 1.1's lemma gives the derivative at `0`. No
+symmetry of `D²L` is used.
 
 **Checks.**
 - `E = ℝ²`, `L = y₁ z₂ + y₂² z₁² + cos(y₁) z₂²`, `y = (x², sin x)`, `η = (x(1 − x), x³)`: a central
@@ -522,7 +536,8 @@ supplies it. (Proved here.)
 
 Route. If `n = 0` there is no open piece. Let `n ≥ 1`, so `a < b`. Let `ψ` be smooth with
 `tsupport ψ ⊆ (a, b)` and `e ∈ E`. For every `α`, `y + α ψ e` is `C¹` on the pieces of `t`, so it
-is piecewise `C¹` on `[a, b]` with the same endpoints, and `‖α ψ e‖ < ε` for small `α`; so
+is piecewise `C¹` on `[a, b]` (Conventions; Tau Ceti `TauCeti.IsPiecewiseC1On.of_breakpoints`)
+with the same endpoints, and `‖α ψ e‖ < ε` for small `α`; so
 `α ↦ J(y + α ψ e)` has a local minimum at `0`.
 - *Differentiation.* At every `x ∈ [a, b]` other than the partition points, `y` is differentiable
   and `deriv (y + α ψ e) x = y′(x) + α ψ′(x) e`; at a partition point where `y` is not
@@ -554,7 +569,8 @@ is piecewise `C¹` on `[a, b]` with the same endpoints, and `‖α ψ e‖ < ε`
 `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le`,
 `intervalIntegral.integral_add_adjacent_intervals`, `ContinuousLinearMap.integral_apply`,
 `MeasureTheory.Measure.eqOn_open_of_ae_eq`; Tau Ceti
-`MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`.
+`MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`,
+`TauCeti.IsPiecewiseC1On.of_breakpoints`.
 
 ### 3.2 The Weierstrass necessary condition
 
@@ -571,26 +587,26 @@ scalar function `x ↦ L_z(x, y, y′)(u)` is `C¹` there with derivative `L_y(x
 `0 < ε < d − x̄` put `β(ε) = (y(x̄) + ε w − y(x̄ + ε))/(d − x̄ − ε) ∈ E` and let `y_ε` equal `y`
 outside `[x̄, d]`, `y(x̄) + (x − x̄) w` on `[x̄, x̄ + ε]`, and `y(x) + (d − x) β(ε)` on
 `[x̄ + ε, d]` (Liberzon (3.8)).
-- *Competitor.* `y_ε` is continuous, `C¹` on the pieces of `t` refined by `x̄ < x̄ + ε < d`, has the
-  endpoints of `y`, and `sup ‖y_ε − y‖ → 0` as `ε → 0⁺` since `β(ε) → 0` and `y` is continuous at
-  `x̄`; so for small `ε` its graph lies in `V`. So `D(ε) = J(y_ε) − J(y) ≥ 0` for small `ε > 0`, and
-  `D(0) = 0` with `y₀ = y`.
+- *Competitor.* `y_ε` is continuous and `C¹` on the pieces of `t` refined by `x̄ < x̄ + ε < d`, so
+  piecewise `C¹` on `[a, b]` (Conventions); it has the endpoints of `y`, and `sup ‖y_ε − y‖ → 0` as
+  `ε → 0⁺` since `β(ε) → 0` and `y` is continuous at `x̄`; so for small `ε` its graph lies in `V`.
+  So `D(ε) = J(y_ε) − J(y) ≥ 0` for small `ε > 0`, and `D(0) = 0` with `y₀ = y`.
 - *Right derivative.* `D(ε) = D₁(ε) + D₂(ε)` with
   `D₁(ε) = ∫ x in x̄..x̄+ε, (L(x, y(x̄) + (x − x̄) w, w) − L(x, y, y′))` and
-  `D₂(ε) = ∫ x in x̄+ε..d, (L(x, y + (d − x) β(ε), y′ − β(ε)) − L(x, y, y′))`. `D₁` has
-  right derivative `L(x̄, y(x̄), w) − L(x̄, y(x̄), y′(x̄))` at `0` (the integrand is continuous at
-  `x̄`, since `(x̄, y(x̄), w) ∈ V × E`). `β` is differentiable at `0` with `β(0) = 0` and
-  `β′(0) = (w − y′(x̄))/(d − x̄)`. The derivative of `onJets L` is uniformly continuous near the
-  compact set of jets of `y` on `[x̄, d]` (Mathlib `IsCompact.uniformContinuousAt_of_continuousAt`,
-  which needs no local compactness of `E`), so by the mean value inequality (Mathlib
-  `Convex.norm_image_sub_le_of_norm_fderiv_le'`) the integrand of `D₂` is
-  `L_y((d − x) β(ε)) − L_z(β(ε)) + o(ε)` uniformly in `x ∈ [x̄, d]`, and shortening the interval by
-  `ε` changes the integral by `O(ε²)` since the integrand is `O(ε)`. So the right derivative of `D₂`
-  at `0` is `∫ x in x̄..d, ((d − x) L_y(u) − L_z(u))` with `u = β′(0)`, and integrating
-  `(d − x) L_y(u) = (d − x) (L_z(u))′` by parts gives
+  `D₂(ε) = ∫ x in x̄+ε..d, (L(x, y + (d − x) β(ε), y′ − β(ε)) − L(x, y, y′))`. `D₁` has right
+  derivative `L(x̄, y(x̄), w) − L(x̄, y(x̄), y′(x̄))` at `0` (the integrand is continuous at `x̄`,
+  since `(x̄, y(x̄), w) ∈ V × E`). `β` is differentiable at `0` with `β(0) = 0` and
+  `β′(0) = (w − y′(x̄))/(d − x̄)`. The derivative of `Function.uncurry L` is uniformly continuous
+  near the compact set of jets of `y` on `[x̄, d]` (Mathlib
+  `IsCompact.uniformContinuousAt_of_continuousAt`, which needs no local compactness of `E`), so by
+  the mean value inequality (Mathlib `Convex.norm_image_sub_le_of_norm_fderiv_le'`) the integrand of
+  `D₂` is `L_y((d − x) β(ε)) − L_z(β(ε)) + o(ε)` uniformly in `x ∈ [x̄, d]`, and shortening the
+  interval by `ε` changes the integral by `O(ε²)` since the integrand is `O(ε)`. So the right
+  derivative of `D₂` at `0` is `∫ x in x̄..d, ((d − x) L_y(u) − L_z(u))` with `u = β′(0)`, and
+  integrating `(d − x) L_y(u) = (d − x) (L_z(u))′` by parts gives
   `∫ x in x̄..d, ((d − x) L_y(u) − L_z(u)) = −(d − x̄) L_z(x̄, y(x̄), y′(x̄))(u)`. Altogether
-  `D′(0⁺) = L(x̄, y(x̄), w) − L(x̄, y(x̄), y′(x̄)) − L_z(x̄, y(x̄), y′(x̄))(w − y′(x̄))`,
-  the excess.
+  `D′(0⁺) = L(x̄, y(x̄), w) − L(x̄, y(x̄), y′(x̄)) − L_z(x̄, y(x̄), y′(x̄))(w − y′(x̄))`, the
+  excess.
 - Since `D ≥ 0 = D(0)` to the right of `0`, `D′(0⁺) ≥ 0`.
 
 **Checks.**
@@ -655,7 +671,8 @@ Route.
 
 ### Dependencies
 
-3.1 uses Tau Ceti's almost-everywhere du Bois-Reymond lemma; 3.2 uses 3.1; 3.3 uses 3.1 and 3.2.
+3.1 uses Tau Ceti's almost-everywhere du Bois-Reymond lemma and its piecewise `C¹` curves; 3.2 uses
+3.1; 3.3 uses 3.1 and 3.2.
 
 ## Scope and ownership
 
@@ -684,7 +701,18 @@ its continuous and almost-everywhere forms for functions valued in a Banach spac
 `Analysis/Distribution/DuBoisReymond`), whose zeroth-order form is Mathlib's fundamental lemma;
 solutions of linear equations with continuous coefficients by the Dyson series (Tau Ceti
 `Analysis/ODE/DysonSeries`); differentiation under the integral sign, integration by parts and the
-Lagrange multiplier theorem in Banach spaces (Mathlib).
+Lagrange multiplier theorem in Banach spaces (Mathlib). The statements here are made on Tau Ceti's
+action `TauCeti.lagrangianAction` and its piecewise `C¹` curves `TauCeti.IsPiecewiseC1On` (Tau Ceti
+`Geometry/Symplectic/Hamiltonian/LagrangianAction`, `Analysis/Calculus/ContDiff/PiecewiseC1On`). The
+same Tau Ceti file proves the first variation along `C²` variations
+(`TauCeti.hasDerivAt_lagrangianAction`) and Hamilton's principle
+(`TauCeti.isActionStationary_iff_eulerLagrange`): for `C²` curves `y` and `η`, 1.1 follows from the
+first, applied to the variation `α ↦ y + αη`, whose integrand, the derivative of `L(x, ·, ·)` at
+`(y(x), y′(x))` applied to `(η(x), η′(x))`, is `L_y(η) + L_z(η′)`; and the differentiated equation
+in the second conclusion of 1.3 is, after unfolding `partialY` and `partialZ`, the Euler–Lagrange
+equation of the second, which assumes a `C²` curve along which `L` is `C²`. The targets here assume
+only `C¹` curves and Lagrangians that are `C¹` (Layer 1) on an open set of jets, and 1.2 and 1.3
+state the integrated form, so no target as stated is a case of these theorems.
 
 **Boundaries with other roadmaps.**
 - VariationalMethods (on main) works with abstract energies on Banach and Hilbert spaces: the direct
@@ -694,10 +722,12 @@ Lagrange multiplier theorem in Banach spaces (Mathlib).
 - SymplecticGeometry/IntegrableSystems (on main) §3.2 asks for the first-variation formula for
   smooth variations of curves in a manifold `Q`, with the endpoint term, and the equivalence, for
   `C²` curves, between the Euler–Lagrange equations and stationarity under fixed-endpoint
-  variations. For a curve in one chart and fixed-endpoint variations `y + αη`, 1.1 and 1.2 with
-  `E = ℝⁿ` give the stationarity half, for `C¹` curves and Lagrangians `C¹` on an open set of
-  jets, in du Bois-Reymond's integrated form; the endpoint term, general smooth variations and
-  the manifold are not treated here.
+  variations. Tau Ceti proves both, in a normed space
+  (`Geometry/Symplectic/Hamiltonian/LagrangianAction`) and on a manifold (the `FirstVariation` and
+  `Manifold` files of the folder of the same name). For fixed-endpoint variations `y + αη`, 1.1 and
+  1.2 extend the stationarity half to `C¹` curves and Lagrangians `C¹` on an open set of jets, in
+  du Bois-Reymond's integrated form; the endpoint term, general variations and the manifold are
+  not treated here.
 - LocalVariationalFieldTheory (on main) treats Lagrangians on jet bundles over manifolds, the
   Euler operator and Noether's theorems; it compares its one-dimensional case with
   IntegrableSystems.
@@ -841,6 +871,17 @@ domination bound as a hypothesis.
 
 ### From Tau Ceti
 
+- `TauCeti.lagrangianAction` (`TauCeti/Geometry/Symplectic/Hamiltonian/LagrangianAction.lean`):
+  for `L : ℝ → E × E → ℝ` and `q : ℝ → E`,
+  `TauCeti.lagrangianAction L q a b = ∫ t in a..b, L t (q t, deriv q t)`; the action in every
+  statement.
+- `TauCeti.IsPiecewiseC1On` (`TauCeti/Analysis/Calculus/ContDiff/PiecewiseC1On.lean`): `γ` is
+  continuous on `uIcc a b`, and for some finite `p ⊆ Ioo (min a b) (max a b)`, `γ` is `C¹` on
+  every `Icc c d ⊆ uIcc a b` with `Ioo c d` disjoint from `p`; the competitors of
+  `IsStrongLocalMin`.
+- `TauCeti.IsPiecewiseC1On.of_breakpoints` (same file): continuity on `uIcc a b`, a finite
+  breakpoint set in `Ioo (min a b) (max a b)` and `C¹` on every breakpoint-free closed
+  subinterval give `TauCeti.IsPiecewiseC1On γ a b`.
 - `ContinuousOn.exists_eqOn_const_Ioo_of_integral_deriv_smul_eq_zero`
   (`TauCeti/Analysis/Distribution/DuBoisReymond.lean`): `f` continuous on `Ioo a b` with
   `∫ deriv ψ • f = 0` for every smooth `ψ` with `tsupport ψ ⊆ Ioo a b` is constant on `Ioo a b`.
