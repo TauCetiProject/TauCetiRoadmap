@@ -2179,7 +2179,8 @@ the dual pair `(O_n, Sp_{2g})`. Section 8.8 uses it for the weight-13 cusp eigen
 with parameter as in §7.10, in the five cases
 `(g, n, ν) ∈ {(8, 16, 5), (8, 24, 1), (12, 24, 1), (16, 24, 1), (24, 24, 1)}`.
 
-*Needs:* §§6.1, 6.7; MetaplecticAutomorphicForms §6.14.
+*Needs:* §§6.1, 6.7; MetaplecticAutomorphicForms §6.14 only for the adelic comparison (the criterion itself is
+Böcherer's Theorem 5).
 
 **Checks.**
 
