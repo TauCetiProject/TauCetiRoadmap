@@ -863,7 +863,7 @@ One proof route proceeds as follows. Use properness to extend across the finitel
 
 - A degree-q map onto a rational image still reduces to gonality 1; do not assume the original map has degree one.
 
-*Needs:* §0.2; AlgebraicCurves Layer 12; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AlgebraicCurves §12G; SchemeAndStackFoundations §4.13 (finite normalization of integral curves); SchemeAndStackFoundations §3.5 (section norms and divisors).
+*Needs:* §0.2; AlgebraicCurves Layer 12; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AlgebraicCurves §12G; ResolutionOfSingularitiesCharacteristicZero §6.2 (smooth compactification); SchemeAndStackFoundations §4.13 (finite normalization of integral curves); SchemeAndStackFoundations §3.5 (section norms and divisors).
 
 ### 6.3 The gonality-pencil cycle map
 
@@ -1111,7 +1111,7 @@ One proof route proceeds as follows. Étale-locally choose a full level basis of
 
 - A nontrivial quadratic twist gives a projective torsion identification but need not supply the Ψ required by this constructor.
 
-*Needs:* §0.1; §0.2; ModularCurves §0D; ModularCurves §0E; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; AbelianSchemesAndArithmeticModuli A1.6; AbelianSchemesAndArithmeticModuli A3.2; AbelianSchemesAndArithmeticModuli A3.7; ModularCurvesPartII §5.7; ModularCurvesPartII §3.9; AlgebraicCurves §12G.
+*Needs:* §0.1; §0.2; ModularCurves §0D; ModularCurves §0E; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; AbelianSchemesAndArithmeticModuli A1.6; AbelianSchemesAndArithmeticModuli A3.2; AbelianSchemesAndArithmeticModuli A3.7; ModularCurvesPartII §5.7; ModularCurvesPartII §3.9; AlgebraicCurves §12G; ResolutionOfSingularitiesCharacteristicZero §6.2 (smooth compactification).
 
 ### 9.2 The rank-one geometric Hom lattice
 
@@ -1197,7 +1197,7 @@ One proof route proceeds as follows. Form the nonconstant classifying map, exten
 
 - The theorem assumes actual F_p-local systems and both families are nonisotrivial; it makes no assertion in positive characteristic or over Q at p>17.
 
-*Needs:* §9.1; §9.5; §9.3; §9.4; AbelianSchemesAndArithmeticModuli A1.8, A3.1–A3.5; NeronModelsAndSemistableAbelianVarieties §§1.3, 1.8.
+*Needs:* §9.1; §9.5; §9.3; §9.4; AbelianSchemesAndArithmeticModuli A1.8, A3.1–A3.5; NeronModelsAndSemistableAbelianVarieties §§1.3, 1.8; ResolutionOfSingularitiesCharacteristicZero §6.2 (smooth compactification).
 
 ### 9.8 Equivalent geometric function-field formulation
 
@@ -1589,6 +1589,10 @@ What SchemeAndStackFoundations must provide (gap:surface-contraction-intersectio
 Use Layers 3–5 for divisors, Riemann–Roch and pencils; Layer 7 for the different and the function-field Hurwitz formula; and Layer 12, especially 12B–12E, for finite normalization, smooth proper models, extension of finite field embeddings and comparison with scheme genus and Hurwitz. SchemeAndStackFoundations §3.2 gives the scheme formula, with ramification degree equal to Σ(e−1) in the characteristic-zero setting here. Its §3.5 supplies sectionNorm and lineBundleNorm_divisor for finite locally free maps; these give the norm/principal-divisor compatibility used in §6.2. A nonconstant finite map between smooth proper curves is finite locally free.
 
 Section 12G supplies, for a smooth connected curve over an algebraically closed characteristic-zero field and a proper separated finite-type target, the unique extension of a morphism to its smooth proper model, the factorization of the resulting nonconstant map through the finite normalization of its reduced integral image supplied by SchemeAndStackFoundations §4.13, and the equality of the normalization genera of birational integral proper curves.
+
+### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
+
+Section 6.2 supplies, for a smooth quasiprojective variety over a field of characteristic zero, a smooth projective variety containing it as a dense open subscheme; only this open embedding is used, not the strict-SNC boundary. For a curve of the Conventions this compactification is a smooth projective connected curve with the same function field, hence, by AlgebraicCurves 12C, its smooth proper model. It is the dense open embedding from which AlgebraicCurves §12G (i) extends the morphisms of §§6.2, 9.1 and 9.7.
 
 ### From TauCetiRoadmap.FuchsianOrbifolds
 
