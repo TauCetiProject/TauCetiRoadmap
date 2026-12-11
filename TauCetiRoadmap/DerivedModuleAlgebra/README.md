@@ -1021,77 +1021,6 @@ the exact-rows comparison while the statements here stay on Mathlib's
   the sole nonzero `E^∞` term. A chain map `R →id R` in degrees `1,0` has both
   `E² = 0` and `H_*(Tot) = 0`, also after cochain reindexing to degrees `−1,0`.
 
-### S.2 Edge morphisms and the five-term sequence in homological indexing
-
-**Homological edge morphisms and five-term sequence.** Let `C_(p,q)` be a first-quadrant chain
-double complex in an abelian category, with the spectral sequence of its increasing column
-filtration as in the homological form of §S.1: `E²_(p,q) = H_p(H_q(C))`, identified through
-`E¹_(p,q) = H_q(C_(p,•))` and the horizontal differential, `d_r : E^r_(p,q) → E^r_(p−r,q+r−1)`,
-abutment `H_n = H_n(Tot C)` filtered by the images `F_p H_n` of `H_n(F_p Tot C)`, and
-`E^∞_(p,q) ≅ F_p H_(p+q) / F_(p−1) H_(p+q)`. For every `n ≥ 0`:
-
-- `F_(−1) H_n = 0` and `F_n H_n = H_n`.
-- For `r ≥ 2` no differential `d_r` leaves `E^r_(0,n)` and none enters `E^r_(n,0)`, so
-  `E^∞_(0,n)` is a quotient of `E²_(0,n)` and `E^∞_(n,0)` is a subobject of `E²_(n,0)`.
-- The edge morphisms are the composites `e_n : E²_(0,n) ↠ E^∞_(0,n) ≅ F_0 H_n ↪ H_n` and
-  `e′_n : H_n ↠ H_n / F_(n−1) H_n ≅ E^∞_(n,0) ↪ E²_(n,0)`. The image of `e_n` is `F_0 H_n` and
-  the kernel of `e′_n` is `F_(n−1) H_n`. In degree `0` they are mutually inverse isomorphisms.
-- On classes: `e_n`, composed with the projection `H_n(C_(0,•)) ↠ E²_(0,n)`, is the map on `H_n`
-  of the inclusion of the column `C_(0,•)` into `Tot C`, a chain map because the horizontal
-  differential vanishes on the column `0`. With `H_0^v(C)` the chain complex
-  `p ↦ H_0(C_(p,•))` with the differential induced by the horizontal one, so that
-  `E²_(n,0) = H_n(H_0^v(C))`, `e′_n` is the map on `H_n` of the chain map `Tot C → H_0^v(C)`
-  that projects `Tot_n C` onto `C_(n,0)` and then onto `H_0(C_(n,•))`.
-- The five-term sequence
-
-  ```text
-  H₂(Tot C) → E²_(2,0) → E²_(0,1) → H₁(Tot C) → E²_(1,0) → 0,
-  ```
-
-  with maps `e′_2`, `d_2`, `e_1` and `e′_1`, is exact. In it `E^∞_(2,0) = ker d_2`,
-  `E^∞_(0,1) = coker d_2` and `E^∞_(1,0) = E²_(1,0)`.
-- Naturality: a morphism `f : C → C′` of first-quadrant chain double complexes commutes, through
-  the maps it induces on the pages and on `H_n(Tot)`, with `e_n`, `e′_n` and every map of the
-  five-term sequence.
-
-*Proof sketch.* The argument of §S.1 in homological indexing. The pages vanish outside the first
-quadrant and `d_r` has bidegree `(−r, r − 1)`: a differential leaving `(0, n)` ends in column
-`−r < 0`, and one entering `(n, 0)` starts in row `1 − r < 0`. The filtration
-`F_p Tot_n C = ⊕_(i≤p) C_(i,n−i)` is zero for `p < 0` and all of `Tot_n C` for `p ≥ n`, which
-gives the two ends and `E^∞_(0,n) ≅ F_0 H_n`, `E^∞_(n,0) ≅ H_n / F_(n−1) H_n`. In total degree one
-no differential with `r ≥ 2` enters or leaves `(1, 0)`, so `H₁ / F_0 H₁ ≅ E²_(1,0)`; at `(0, 1)`
-and `(2, 0)` the only such differential is `d_2 : E²_(2,0) → E²_(0,1)`, so `F_0 H₁ ≅ coker d_2`
-and `H₂ / F_1 H₂ ≅ ker d_2`. Splicing `H₂ ↠ ker d_2 ↪ E²_(2,0)`, `d_2`,
-`E²_(0,1) ↠ coker d_2 ≅ F_0 H₁ ↪ H₁` and `H₁ ↠ E²_(1,0)` gives exactness at each term. The
-description on classes holds because `F_0 Tot C` is the column `C_(0,•)` and
-`F_n Tot_n C / F_(n−1) Tot_n C = C_(n,0)`: the edge morphisms are the maps of the spectral
-sequence of a filtered complex at the bottom and at the top of the filtration, computed on the
-classes of the first page. Naturality is that of the spectral sequence and of the filtration in
-§S.1.
-
-*Needs:* §S.1; Tau Ceti `HomologicalComplex₂.columnFiltrationSpectralSequence`,
-`HomologicalComplex₂.columnFiltrationSpectralSequenceSecondPageXIso`,
-`HomologicalComplex₂.columnFiltrationAbutmentIso`,
-`HomologicalComplex₂.columnFiltrationSpectralSequenceMap`,
-`CategoryTheory.Abelian.SpectralObject.EInftyToAbutment`,
-`CategoryTheory.Abelian.SpectralObject.abutmentToEInfty` and
-`CochainComplex.homologyMap_comp_spectralSequencePageXToEInfty_EInftyToAbutment`.
-
-**Checks.**
-
-- If only `C_(0,0)` is nonzero, `e_0` and `e′_0` are the identity of `C_(0,0)` and all other terms
-  of the five-term sequence vanish.
-- A single column (`C_(p,q) = 0` for `p > 0`): `E²_(n,0) = 0` for `n > 0`, and exactness of the
-  five-term sequence makes `e_1 : E²_(0,1) = H_1(C_(0,•)) → H₁(Tot C)` an isomorphism, as it is,
-  the column being the whole total complex.
-- A single row (`C_(p,q) = 0` for `q > 0`): `E²_(0,n) = 0` for `n > 0`, and `e′_n` is the
-  identity of `H_n(C_(•,0)) = H_n(Tot C)`.
-- `d_2` cannot be omitted. For the four generators of the last two Checks of §S.1 in homological
-  bidegrees `(2,0), (1,1), (1,0), (0,1)` over a nonzero commutative ring `R`, the total homology
-  vanishes, `E²_(1,0) = 0` and `E²_(2,0) ≅ E²_(0,1) ≅ R`; exactness forces `d_2` to be an
-  isomorphism, as `d₂[a] = [−e]` there shows, and with `d_2` replaced by zero the sequence is not
-  exact at `E²_(2,0)`.
-
 ### 0.2.2 Simplicial module tensor and diagonal comparisons
 
 **Simplicial module tensor comparison.** Tau Ceti proves the Eilenberg–Zilber theorem for the free
@@ -1243,6 +1172,37 @@ Prove the following laws.
   `F₂`-modules, but `LF(V) = V**[0]` and the evaluation map `V → V**` is not surjective. Thus this
   `F` differs from the filtered-colimit extension of its finite free values, whose derived functor
   is the identity.
+
+### 0.26 Homological edge morphisms and the five-term sequence
+
+Let `C_(p,q)` be a first-quadrant chain double complex in an abelian category, with the spectral
+sequence `E²_(p,q) = H_p(H_q(C)) ⇒ H_(p+q)(Tot C)` of the homological form of §S.1 and the
+filtration `F_p H_n` of `H_n = H_n(Tot C)` induced by `F_p Tot_n`, so that `F_(−1) H_n = 0`,
+`F_n H_n = H_n` and `E^∞_(p,q) ≅ F_p H_(p+q) / F_(p−1) H_(p+q)`. Prove:
+
+- **Edge morphisms.** For every `n ≥ 0` there are morphisms
+  `E²_(0,n) ↠ E^∞_(0,n) ≅ F_0 H_n ↪ H_n` and `H_n ↠ H_n / F_(n−1) H_n ≅ E^∞_(n,0) ↪ E²_(n,0)`,
+  both natural in `C`.
+- **Five-term sequence.** The sequence
+  `H₂(Tot C) → E²_(2,0) → E²_(0,1) → H₁(Tot C) → E²_(1,0) → 0`, whose middle map is
+  `d² : E²_(2,0) → E²_(0,1)` and whose other maps are the edge morphisms, is exact.
+
+Route: since `E^r_(p,q) = 0` for `p < 0` or `q < 0` and `d_r` has bidegree `(−r, r − 1)`, no `d_r`
+with `r ≥ 2` enters `E^r_(n,0)` or leaves `E^r_(0,n)`, so `E^∞_(n,0)` is a subobject of `E²_(n,0)`
+and `E^∞_(0,n)` a quotient of `E²_(0,n)`. Every `d_r` with `r ≥ 2` leaving `(1,0)`, and every one
+with `r ≥ 3` leaving `(2,0)`, lands in a negative column, and the only one entering `(0,1)` is
+`d²` from `(2,0)`; so `E^∞_(1,0) = E²_(1,0)`, `E^∞_(2,0) = ker d²` and `E^∞_(0,1) = coker d²`.
+Splicing these with `0 → F_0 H₁ → H₁ → H₁ / F_0 H₁ → 0` and `H₂ ↠ E^∞_(2,0)` gives the five-term
+sequence, as §S.1 does in cohomological indexing. Naturality follows from that of the spectral
+sequence and of the filtration (§S.1).
+*Needs:* §S.1 (The spectral sequence of a first-quadrant double complex).
+
+**Checks.**
+
+- On the homological four-generator double complex of §S.1's Checks, over a nonzero commutative
+  ring `R`, `E²` is `R` at `(2,0)` and `(0,1)` and zero elsewhere, and `H_*(Tot C) = 0`; the
+  sequence reads `0 → R → R → 0 → 0 → 0`, exact because its middle map `d²[a] = [−e]` is an
+  isomorphism. With the zero map in the middle it would fail to be exact at `E²_(2,0)`.
 
 ### Examples
 
@@ -2921,9 +2881,10 @@ limits of §1.1 and, with AdicSpacesPartIV, the double-complex comparison of §S
 roadmap of RepresentationTheory uses the Matlis duality of §1.M.2. Sheaf enhancement,
 point-site identification and the affine/Spec comparison use the scope contracts above. Arithmetic
 cochains, determinants, crystalline sites and period rings use these general module constructions.
-CohomologyOfGroups uses the homological edge morphisms and five-term sequence of §S.2 in its
-§§6.3, 6.4 and 6.7. QWittVectors uses the completion of unbounded complexes with bounded torsion
-of §1.10 in its §9.5.
+CohomologyOfGroups uses the double-complex spectral sequence of §S.1 and the homological edge
+morphisms and five-term sequence of §0.26.
+QWittVectors uses the completion of unbounded complexes with bounded torsion of §1.10 in its
+§9.5.
 
 ## Scope and ownership
 
