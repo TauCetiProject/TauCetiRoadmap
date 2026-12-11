@@ -274,6 +274,61 @@ counts as a weak form. Normalized Φ need not have nonzero determinant at
 every point of H. No prescribed exponent or prescribed residue lift is
 promised by the initial existence theorem.
 
+### 1.2e Unit-circle alternative for initial principal-part surjectivity
+
+In the subcase where the diagonal T eigenvalues have absolute value one,
+consume ModularCovariantDifferentialEquations §3.6's compatible-weight weak
+frame G. Its columns are actual elements of M!_k(ρ) and det G is not
+identically zero. That construction is an open supplier from the original
+MLDE roadmap, not an already proved Tau Ceti theorem. It requires no
+irreducibility, finite image or congruence kernel. Its high-weight existence
+input is Knopp–Mason2009 Theorem3.11; the free-module theorem3.13 is not used.
+
+This weaker frame suffices for the initial surjectivity step of §1.2d.
+Choose real diagonal r with exp(2πi r)=T in the retained translation basis.
+The exact translation and finite-cusp Laurent laws give a single-valued
+meromorphic matrix B=q^(-r)G near q=0. Its determinant is not identically
+zero there, by analytic continuation from the actual upper-half-plane
+frame. Therefore B⁻¹ is meromorphic near q=0; no holomorphic inverse at
+every upper-half-plane point is required.
+
+Choose integer m_j no greater than every Laurent valuation in row j of B,
+ignoring identically zero entries. Each row has a nonzero entry because
+det B is not identically zero. Then C=q^(-m)B is holomorphic at q=0 and
+η=r+m is a compatible exponent. For any p∈PP, including degree zero, put
+h=B⁻¹q^m p. Each component of h has a finite nonpositive Laurent part.
+Using J=q⁻¹+744+… with leading coefficient one, triangular induction gives
+polynomials a_j(J) with h−a(J)=O(q). The actual function F=G a(J) is
+holomorphic on H and weakly holomorphic at the cusp, since G is and J has
+no poles on H. It retains weight k and representation ρ. The identity
+
+```
+q^(-η)F = C a(J) = p − C(h−a(J)) = p+O(q)
+```
+
+proves P_ηF=p. Taking the constant coordinate vectors p=e_j yields actual
+columns Φ with q^(-η)Φ=I+O(q). All gauge, Laurent-inverse, multiplication
+and scalar-polynomial matching adapters remain proof targets here.
+
+*Needs:* §§1.1,1.2d's scalar-J matching and actual gauge adapters;
+ModularCovariantDifferentialEquations §3.6 (open compatible-weight frame
+supplier, consuming its own derivative/Wronskian targets and the 2009
+high-weight construction). The dependence on §1.2d is only its scalar
+matching argument and gauge identities, not its RH-supplied Θ. This branch
+does not depend on §§1.2a–1.2c, IndexBasic, vector C[J]-freeness or a fitted
+formal fundamental matrix.
+
+**Checks and boundary.** Determinant zeros on H do not introduce poles in
+F=G a(J); the inverse was used only in the local cusp calculation. The
+chosen η depends on the constructed frame and is not a prescribed exponent
+or an effective rank-only bound. This proves an initial surjectivity target,
+not injectivity, a kernel formula, bijectivity or the index formula. Repeated
+T eigenvalues retain their fixed coordinates. The original non-unit-circle
+translation scope and its special global RH/Levelt obligations remain in
+§§1.2a–1.2d; they are not replaced by this subcase. This alternative is the
+roadmap's own argument and is not attributed to Knopp–Mason as a stated
+principal-part theorem.
+
 ### Existing logarithmic supplier and remaining special global step
 
 ComplexComparisonPartII §C5.6 specifies `CanonicalLogExtension` for every finite-rank
@@ -1087,7 +1142,7 @@ planned files, not existing modules:
 | Proposed module | Targets | Direct predecessors |
 | --- | --- | --- |
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
-| `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization | `Basic`, specialized analytic existence/elliptic pole clearing |
+| `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization; §1.2e's alternative initial surjectivity for unit-circle T | `Basic`, specialized analytic existence/elliptic pole clearing; the alternative uses ModularCovariantDifferentialEquations §3.6 and scalar-J/gauge adapters instead of the special RH frame |
 | `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
 | `BoundedFiniteIndex.lean` | §4.6 internal normal finite-index kernel, fixed-m actual Sturm key and scalar realization | `Basic`, exact kernel/index/strict-width and actual gauge/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
 | `BoundedCongruence.lean` | §§4.4–4.5 fixed-m Sturm/gauge keys, exact basis/cutoff transport, finite scalar covariance and actual realization, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm/normality and full SL₂ generation suppliers; no `IndexBasic` |
@@ -1112,6 +1167,12 @@ differential operators. The separate `BoundedCongruence` specialization in §4.4
 requires its independently proved congruence kernel. The `BoundedFiniteIndex`
 branch in §4.6 instead requires an independently proved normal finite-index
 subgroup inside the actual kernel, without a congruence-kernel conclusion.
+
+The optional §1.2e branch has the one-way edge
+`ModularCovariantDifferentialEquations §3.6 → Existence initial surjectivity`.
+The frame supplier does not consume this roadmap's initial surjectivity,
+bijective exponent, index formula or reconstruction. The original general
+RH branch remains available independently, including outside unit-circle T.
 
 The recurrence branch follows the established free-basis/actual-column
 interfaces. Neither `IndexBasic` nor `IndexFormula` uses a formally fitted
