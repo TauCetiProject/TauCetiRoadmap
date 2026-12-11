@@ -1063,10 +1063,20 @@ gives the Cohen–Macaulay property (HW10 lines 1645–1648). *Needs:* §2.2, §
 `PreAbstractSimplicialComplex.IsCombinatorialSphere.stellarSubdivision`,
 `PreAbstractSimplicialComplex.IsCombinatorialManifold.manifoldBoundary_stellarSubdivision_of_notMem`,
 `PreAbstractSimplicialComplex.stellarSubdivision_join_inr` (starring commutes with `∂σ * −`),
+`PreAbstractSimplicialComplex.IsCombinatorialBall.isCombinatorialManifold` (a ball is a
+combinatorial manifold),
 `PreAbstractSimplicialComplex.IsCombinatorialManifold.notMem_manifoldBoundary_iff` (the sphere
-links) and `PreAbstractSimplicialComplex.IsCombinatorialSphere.nonempty_homeomorph_sphere`;
+links), `PreAbstractSimplicialComplex.IsCombinatorialBall.nonempty_homeomorph_closedBall` (the
+ball is a disc) and `PreAbstractSimplicialComplex.IsCombinatorialSphere.nonempty_homeomorph_sphere`;
 GeometricTopology §3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2; AlgebraicTopology Layer 4,
-Layer 8 (§8.21).
+Layer 8 (§8.21). Two steps are proved here. The boundary of the cone `L * {c}` is `L`: a face `τ`
+of `L` has link `Lk_L(τ) * {c}`, a ball, while a face `τ ∪ {c}`, `τ` in `L` or empty, has link
+`Lk_L(τ)`, a sphere or void. The balls with boundary `T` arise from the cone `T * {c}` by starrings
+at faces not in `T`, and the barycentric identification of a starring with the complex before it
+(Tau Ceti `PreAbstractSimplicialComplex.exists_homeomorph_stellarSubdivision`) fixes every point
+with no weight on the new vertex, so `|T|` pointwise; as the cone on `|T| ≅ S^k` is a disc with
+boundary sphere `|T|`, each ball has a homeomorphism onto `D^(k+1)` carrying `|T|` onto the
+boundary sphere, as §8.21's criterion asks.
 
 **Checks.**
 
