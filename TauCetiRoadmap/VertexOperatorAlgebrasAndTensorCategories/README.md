@@ -1925,6 +1925,65 @@ fusing coefficient F_a used to normalize e_a=F_a⁻¹·hat_e_a is nonzero.
 Source: Huang, *Vertex operator algebras and the Verlinde conjecture*,
 Proposition 5.1, Theorem 5.2, Corollary 5.4 and Theorem 5.5.
 
+10.0c Make the maintained-to-canonical genus-one comparison explicit before
+using 10.0b to normalize duality. Retain the ordinary headline hypotheses;
+the complete irredundant family, the specified vacuum identification,
+actual fusion-product choice and the same associator of 9.2a–9.2b. This
+roadmap owns the comparison; it consumes the actual analytic suppliers of
+10.0a and the genus-zero transformations of Layers 8–9.
+
+- Geometric insertion: identify the normalized positive-Virasoro coordinate
+  conjugation of an intertwiner, on all three modules, with its independently
+  defined substituted field. Compare it with Huang's insertion
+  `Y(U(q_z)w,q_z)`, where `q_z=exp(2πiz)`, retaining the 2πi factors,
+  inverse coordinate map and branch choices. Transported truncation,
+  derivative, energy and Jacobi laws do not by themselves prove this
+  equality. Establish it coefficientwise and then on the actual convergent
+  blocks, with the same intertwiner and insertion states.
+- Product/iterate transport: produce the product Euler system with one
+  polynomial kernel family common to the finite channels, its degree bound
+  `deg P_fgp≤c·p+d`, actual product summability, iterate weighted-sup bounds
+  and the real-segment associativity identity. Only then consume the
+  maintained `transport_system` theorem to obtain the formal Laurent system
+  for every traced level n. The theorem assumes these analytic identities;
+  it supplies neither their trace realization nor genus-one modularity.
+  Prove the row coefficients are those of 10.0a's same analytic block;
+  a matching recurrence for a separately chosen series is insufficient.
+- Vacuum-channel transport: compute the actual B-cycle continuation of the
+  two-intertwiner block and its S transformation on the same branch-normalized
+  block space. Identify its transfer coefficients with the actual
+  fusion-summand morphisms. Retain the nonzero scalar and every quantified
+  transfer choice in the maintained `VacuumChannelTransportInput`, rather
+  than replacing it by a numerical S-matrix identity alone. For every
+  specified transfer choice and its actual transfer scalars β, produce Ω
+  with Ω_0≠0 and `Σ_y S_xy·B_yz=Ω_x·S_xz`, where B is that choice's
+  transfer matrix. To consume `vacuumChannelTransport_of_functions`, build
+  the actual block space, its S-stable non-vacuum remainder R, independence
+  of the vacuum-channel blocks modulo R, and `T_B S=S T_A` on those blocks.
+  Prove the A/B continuation identities modulo R and retain the common
+  nonzero B-cycle normalization κ; the abstract bridge yields Ω/κ, so
+  compare this normalization before identifying its output with Ω above.
+  Genus-zero
+  coherence and finite Hom traces then identify the transfer matrix with
+  the zigzag scalar times the actual fusion matrix; they allow that scalar
+  to vanish before the independent genus-one argument is supplied.
+
+The maintained conditional implication from vacuum-channel transport to
+fusion eigenvalues, and its equivalence with fusion eigenvalues plus
+nonzero zigzag, are comparison tools. They are not an independent producer
+of vacuum-channel transport. Follow the acyclic order: actual analytic
+blocks/continuation → vacuum-channel transport → nonzero zigzag and fusion
+eigenvalues → normalized duality. Do not use 10.1's later rigidity or an
+assumed Verlinde formula to discharge this route's prerequisite.
+
+**Acceptance:** State the actual coordinate and trace equalities, all
+summability/degree hypotheses and the full vacuum-channel quantifiers;
+prove the source-to-canonical comparisons for the same blocks, module
+family, fusion choice and associator. Preserve the separate one-point
+zero-mode interfaces of 5.1–5.3 and the full logarithmic Layer 8/9 targets.
+Source: Huang math/0303049v4, Theorems 4.1/4.3/7.2/7.3, and
+math/0406291v3, Proposition 5.1 and Theorem 5.2, with their stated hypotheses.
+
 10.1 Construct actual evaluation/coevaluation and both triangle identities,
 left/right dualities and naturality, with contragredients as the specified duals.
 Use the nonzero fusing coefficients proved in 10.0b to normalize the
@@ -2599,6 +2658,17 @@ and completed product/iterate scaling identities retain every finite Jordan
 contribution. They do not construct path-indexed P(z)-tensor morphisms or
 prove summability of the scalar tsums. The canonical universal-property,
 path-lift and analytic comparisons remain separate obligations.
+
+For 10.0c, read Foundations/Dependencies/Huang/GenusOneIntCoordTransport
+and GenusOneG1bTransport, and Characters/Huang/VerlindeTransportGenusZero
+and VerlindeTransportHeadline, together with VerlindeTransportSplit, at the
+maintained pin. The first separates
+conjugated-mode laws from the independent substituted-field equality;
+the second explicitly assumes the common Euler system, summability,
+weighted-sup and associativity inputs. The latter files supply actual
+genus-zero comparison material and conditional genus-one implications.
+Their source statements do not discharge the canonical analytic producer
+or the transitive native qualification required by this roadmap.
 
 ## References
 
