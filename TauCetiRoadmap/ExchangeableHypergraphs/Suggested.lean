@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import TauCeti.Probability.Kernel.Randomization
+public import TauCeti.Probability.Kernel.ConditionalRandomization
+public import TauCeti.MeasureTheory.Constructions.ProdProjective
 
 /-!
 # Exchangeable arrays of finite arity: target signatures
@@ -35,13 +37,15 @@ enrichment and the top colours, in a sampled form, and in arity three.
 Proved here: codings by symmetric functions are jointly exchangeable; the explicit arity-three
 coding is the general coding at `k = 3`, through `tripleViewEquiv`; the arity-three
 representation from the general one; measurability of the enrichment; pointwise symmetry of a
-symmetric kernel sampled by Tau Ceti's `unitIntervalCoding`; the sampled form of rank reduction
-from the joint-law form and invariance under restriction; the measurable equivalence
-`localViewThreeEquiv`, which commutes with the local views (`localToThree_view`); that two triples
-through a pair read the same pair entry (`viewThree_pair_eq`); and rank reduction in arity three
-from the general theorem. Admitted: the representation theorem in general arity, invariance under
-restriction, exchangeability of the enrichment, relative independence, locality, and rank
-reduction in general.
+symmetric kernel sampled by Tau Ceti's `unitIntervalCoding`; rank reduction as a joint law, from
+relative independence and locality, through Tau Ceti's finite-family gluing
+`iCondIndepFun.map_prod_pi_eq_of_map_prod_eq` and uniqueness from finite-dimensional marginals;
+the sampled form of rank reduction from the joint-law form and invariance under restriction; the
+measurable equivalence `localViewThreeEquiv`, which commutes with the local views
+(`localToThree_view`); that two triples through a pair read the same pair entry
+(`viewThree_pair_eq`); and rank reduction in arity three from the general theorem. Admitted: the
+representation theorem in general arity, invariance under restriction, exchangeability of the
+enrichment, relative independence and locality.
 -/
 
 @[expose] public section
@@ -531,18 +535,49 @@ colours independently from a symmetric kernel on local views of the enrichment g
 law of the enrichment and the true top colours on the even vertices. It combines relative
 independence with locality. Keeping the enrichment in the conclusion rules out kernels that
 reproduce the law of the array but predict wrongly from the reservoir. -/
-theorem LayeredExchangeable.exists_rankReduction [StandardBorelSpace β] [Nonempty β]
-    [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
+theorem LayeredExchangeable.exists_rankReduction [∀ i, StandardBorelSpace (α i)]
+    [StandardBorelSpace β] [Nonempty β] [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
     ∃ P : LocalView n (Enriched α β) → ProbabilityMeasure β,
       Measurable P ∧ IsSymmetricKernel P ∧
       ((ρ.map enrich).prod (Measure.infinitePi fun _ : KSet (n + 1) => (volume : Measure I))).map
         (fun p => (p.1, sampleTop P p.1 p.2)) = ρ.map fun x => (enrich x, topEven x) := by
-  sorry
+  obtain ⟨P, hPm, hPs, hP⟩ := hρ.exists_localKernel
+  refine ⟨P, hPm, hPs, ?_⟩
+  have hCI := hρ.iCondIndepFun_topEven
+  have hS := measurable_sampleTop (Z := Enriched α β) hPm
+  have hEm := measurable_enrich (α := α) (β := β)
+  refine TauCeti.MeasureTheory.Measure.ext_prod_pi_of_forall_finset_map_restrict_eq fun F => ?_
+  have hR : Measurable (Prod.map (id : GradedArray n (Enriched α β) → _)
+      (F.restrict (π := fun _ : KSet (n + 1) => β))) :=
+    measurable_id.prodMap F.measurable_restrict
+  rw [Measure.map_map hR (measurable_fst.prodMk hS),
+    Measure.map_map hR (hEm.prodMk measurable_topEven)]
+  -- Restrict the noise to `F`.
+  have hnoise : (ρ.map enrich).prod
+      (Measure.pi fun _ : F => (volume : Measure I)) =
+      ((ρ.map enrich).prod (Measure.infinitePi fun _ : KSet (n + 1) => (volume : Measure I))).map
+        (Prod.map id F.restrict) := by
+    rw [← Measure.map_prod_map _ _ measurable_id F.measurable_restrict, Measure.map_id,
+      Measure.infinitePi_map_restrict]
+  have hf : ∀ i : F, Measurable (Function.uncurry fun (y : GradedArray n (Enriched α β)) (t : I) =>
+      TauCeti.Probability.unitIntervalCoding β (P (view i.1 y)) t) := fun i =>
+    (TauCeti.Probability.measurable_uncurry_unitIntervalCoding β).comp
+      ((hPm.comp ((measurable_view i.1).comp measurable_fst)).prodMk measurable_snd)
+  have hX : ∀ i : F, Measurable fun x : Layered n α β => topEven x i.1 := fun i =>
+    (measurable_pi_apply i.1).comp measurable_topEven
+  have hglue := ProbabilityTheory.iCondIndepFun.map_prod_pi_eq_of_map_prod_eq (μ := ρ)
+    (X := fun (i : F) x => topEven x i.1) hEm
+    (ProbabilityTheory.Kernel.iIndepFun.precomp Subtype.val_injective hCI) hX
+    (ρ := fun _ => (volume : Measure I)) hf (fun i => hP i.1)
+  rw [hnoise, Measure.map_map (measurable_fst.prodMk
+    (TauCeti.Probability.measurable_pi_uncurry_prod hf))
+    (measurable_id.prodMap F.measurable_restrict)] at hglue
+  exact hglue
 
 /-- **Rank reduction, sampled form**: the law is recovered by sampling the top level and keeping
 the original lower colours. This is the form the iteration uses. -/
-theorem LayeredExchangeable.exists_rankReduction_assemble [StandardBorelSpace β] [Nonempty β]
-    [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
+theorem LayeredExchangeable.exists_rankReduction_assemble [∀ i, StandardBorelSpace (α i)]
+    [StandardBorelSpace β] [Nonempty β] [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
     ∃ P : LocalView n (Enriched α β) → ProbabilityMeasure β,
       Measurable P ∧ IsSymmetricKernel P ∧
       ((ρ.map enrich).prod (Measure.infinitePi fun _ : KSet (n + 1) => (volume : Measure I))).map
