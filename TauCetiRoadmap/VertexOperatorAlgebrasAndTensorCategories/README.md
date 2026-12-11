@@ -1845,9 +1845,112 @@ left/right dualities and naturality, with contragredients as the specified duals
 Use the nonzero fusing coefficients proved in 10.0b to normalize the
 evaluation maps. Source: Huang, math/0502533v2, §3 and Theorem 3.8.
 
+10.1a Compare the maintained actual pairings and rigid structure with 10.1,
+retaining the monoidal structure and associator of 9.2a–9.2b. For a complete,
+irredundant family of actual irreducible modules with a specified vacuum
+isomorphism, choose a label a and an actual isomorphism `M_a≅M_b'`.
+Construct nonzero `ε:M_a⊠M_b→V` and `η:V→M_b⊠M_a` from the vacuum
+fusion channels. Set X=M_b and Y=M_a. On this same pair define
+`zig_X=l_X⁻¹ ≫ (η⊠id_X) ≫ a_(X,Y,X) ≫ (id_X⊠ε) ≫ r_X`,
+`zig_Y=r_Y⁻¹ ≫ (id_Y⊠η) ≫ a_(Y,X,Y)⁻¹ ≫ (ε⊠id_Y) ≫ l_Y`.
+Prove the exact equality `(zig_Y⊠id_X) ≫ ε=(id_Y⊠zig_X) ≫ ε`.
+The genus-one input must show that this actual zig_X is nonzero: compare
+vacuum S covariance, conjugation, channel S stability and channel
+independence with 10.0a's geometrically modified blocks and the same
+normalized four-point maps. A nonzero fusion multiplicity alone does not
+prove nonzero zig_X.
+
+By Schur write `zig_X=s id_X` and prove s≠0. Replacing η by s⁻¹η gives
+zig_X=id; Schur makes zig_Y scalar, and the displayed snake equality with
+ε≠0 forces its scalar to be 1. Thus construct the exact pairing, not merely
+its existence dimension. Compare this rescaling with 10.0b/10.1's fusing
+coefficient convention, including the chosen vacuum and intertwiner bases;
+prove the equality of the resulting normalized maps rather than identify
+the scalar s with a differently normalized F_a by naming.
+
+For a finite biproduct `X=⊕_j X_j`, use `X*=⊕_j X_j*`, inclusions
+`i_j:X_j→X`, `d_j:X_j*→X*` and projections `p_j:X→X_j`, `q_j:X*→X_j*`.
+Use `η_X=Σ_j (i_j⊠d_j) η_j` and
+`ε_X=Σ_j ε_j (q_j⊠p_j)` (function-composition notation).
+Prove both snakes with the biproduct projection/inclusion identities and
+separate linearity of tensor morphisms; include the empty sum/zero object.
+Transport along each actual semisimple decomposition and prove the dual is
+isomorphic to the restricted contragredient, with evaluation and
+coevaluation preserved. Use uniqueness of right duals to identify the
+induced dual morphism with the restricted transpose. Derive left duals
+through the same braiding, then prove the analogous comparison and both
+left snakes. Transport these exact pairings through 6.3a's actual monoidal
+equivalence to obtain canonical right/left rigid structures.
+
+HuangRigidAbstract proves snake_eval, scalar normalization and the explicit
+finite-biproduct pairing; HuangRigidG1 supplies named genus-one channel
+inputs and zigzagNonzeroInput_holds; HuangRigidOrdinary constructs the
+family pairings, rightRigid_ordinary and structural-model transport.
+RigidOrdinary uses the later proved braiding to construct two-sided rigidity.
+This source branch assumes Nice=StronglyRational∧PseudoUnitary and uses
+its PBW-dependent Zhu family and analytic modularity supplier. Compare every
+premise before using it; it does not discharge 10.1 at the original Huang
+hypotheses by omitting the extra condition. Retain the original general
+10.0–10.1 targets and use their nonzero-fusing proof to supply any required
+pairing step outside this specialization. An earlier named genus-one input
+or assembly record does not establish that its later producer is absent.
+**Needs:** 1.3a contragredient/all-state morphism comparisons; 6.2a/6.3a;
+9.2a/9.2b; 10.0a/10.0b; finite biproduct and Schur APIs; separately qualified
+source PBW, Zhu family and genus-one supplier chains.
+
 10.2 Construct the canonical twist, balance, pivotal/ribbon coherence and
 categorical dimension comparisons. Prove monoidality of the pivotal structure;
 double-dual naturality alone does not supply it.
+
+10.2a Construct the twist and double-dual comparisons on those actual rigid
+objects. The source BraidRibbonTwist uses the internal weight decomposition
+to define `θ_X|X_α=exp(2πiα) id`, with inverse scalar exp(−2πiα).
+Prove every integer-weight mode commutes with this periodic diagonal map
+and prove naturality on all module morphisms. On each homogeneous
+universal coefficient, compare its output weight `α+β−n−1` and 9.2b's
+double-braiding scalar exp(−2πi(n+1)); universal spanning proves the actual
+balancing identity `θ_(X⊠Y)=(θ_X⊠θ_Y) ≫ c_(X,Y) ≫ c_(Y,X)`.
+The categorical twist remains exp(2πih_i); character T additionally
+contains exp(−2πic/24), as in 5.3d. Preserve this distinction in every
+matrix comparison.
+
+For any chosen right duals, compare the two right duals of X*: the given
+X** and X with twisted swapped evaluation
+`ε'_X=(θ_X⊠id_(X*)) ≫ c_(X,X*) ≫ ε_X`.
+Construct `p_X:X≅X**` by uniqueness of the right dual and prove
+`(p_X⊠id_(X*)) ≫ ε_(X*)=ε'_X`.
+Prove transpose injectivity, all-morphism naturality and uniqueness of this
+family under that evaluation identity. Compare to the canonical Drinfeld
+and twist isomorphisms with the same direction and braiding convention.
+HuangRigidPivotal proves these actual evaluation/naturality/uniqueness
+statements. Its PivotalStructure does not impose tensor monoidality:
+construct the canonical anti-monoidal dual comparison and resulting
+`γ_(X,Y):X**⊠Y**≅(X⊠Y)**`, prove
+`p_(X⊠Y)=(p_X⊠p_Y) ≫ γ_(X,Y)` and the corresponding unit identity,
+using balancing and coherence of these same duality maps. Dimension
+multiplicativity on labelled simples is not a substitute for these maps.
+
+For twist-dual compatibility, compare the contragredient weight α piece
+with the dual of the same weight α piece, without complex-conjugating α.
+On each simple the twist of its actual dual is the same scalar exp(2πih).
+Prove additivity and complex linearity of the categorical mate. A split
+finite presentation with `Σ_j i_j p_j=id_X` then gives
+`θ_(X*)=(θ_X)*` for every object. Compare any choice of right dual to the
+contragredient pairing by uniqueness, including the counit of the actual
+equivalence; prove the result for arbitrary chosen right duals, not only a
+preferred object name. HuangRigidTwistDual provides the same-scalar,
+finite-split and model transport route under its stated Nice hypotheses.
+
+Build the canonical ribbon structure only after the tensor/unit pivotal
+coherence and dual compatibility hold. Transport the same evaluation,
+coevaluation, twist and pivotal maps; prove equality of the categorical
+traces and dimensions under that comparison. The source modelPivotal and
+its uniqueness theorem in HuangRigidAssembly provide an actual candidate,
+not a certificate of the stronger canonical monoidality field. Source
+RibbonStructure and the full canonical ribbon API must be compared field
+by field; retain 10.2's original hypotheses outside the Nice specialization.
+**Needs:** 9.2b actual braiding; 10.1/10.1a exact pairings; canonical
+anti-monoidal dual and double-dual coherence; finite-split/all-weight APIs.
 
 10.3 Construct the categorical Hopf-link matrix H using the duality and
 ribbon structures of 10.1–10.2. Specify the contragredient labels and
@@ -1861,6 +1964,38 @@ Source: Huang, math/0502533v2, §2 display s-form-3, Corollary 4.4 and
 Theorems 4.5–4.6.
 Do not add positive nonvacuum conformal weights or a
 PseudoUnitary premise absent from Huang's stated theorem.
+
+10.3a Compare the maintained structural realization and numerical residual
+with the full theorem of 10.3. RepPackagingFrame constructs a small braided
+model equivalent to actual ordinary modules, preserving tensor maps,
+unit, braiding and the conformal twist. Fix the actual simple-label
+isomorphisms, the contragredient permutation and that same equivalence.
+With the canonical ribbon structure of 10.2a, compute the closed
+double-braiding diagram using the specified evaluation and coevaluation;
+prove transport of the diagram and scalar of the unit endomorphism.
+Identify it with the normalized analytic S from 10.0–10.3 in one explicit
+orientation, including all conjugation/dual-label conversions. Prove the
+full matrix equality and S_00≠0; then derive determinant nonvanishing.
+
+The source RepPackagingAssembly's SMatchInput permits for each entry
+`S_ab=S_00·S̃_ab` or `S_ab=S_00·conj(S̃_ab)`; its quantifiers do not select
+one common orientation for the entire matrix. This weaker consumer field
+must be supplied by the coherent full comparison, not used to infer that
+comparison or nondegeneracy. Its QDimMatchInput and QDimTensorInput concern
+one fixed pivotal structure and its actual labelled objects; prove both
+from the canonical trace calculation, not from unrelated numerical data.
+HuangRigidAssembly reduces the residual to HuangModularityInput for the
+unique twist-pivotal candidate, uniformly over choices of right duals.
+That equivalence and huangRepInput_of_modularity consume the numerical
+modularity theorem; they do not prove it. Qualify any later producer before
+using it, without inferring source-wide absence from these assembly files.
+Do not assume a positive modular-data record to prove existence of that
+same record, or silently import Nice/PseudoUnitary into the general Huang
+endpoint. Preserve 10.3's precise analytic/categorical normalization and
+its original hypotheses throughout.
+**Needs:** 10.0a/10.0b, 10.1a, 10.2a; same-label structural comparison;
+canonical ribbon traces and finite matrix APIs. Sources: the maintained
+HuangRigid/RepPackaging files above and 10.3's cited Huang theorem.
 
 ## Worked examples and downstream consumers
 
