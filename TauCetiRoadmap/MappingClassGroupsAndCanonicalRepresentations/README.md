@@ -140,8 +140,8 @@ is an isomorphism and `cⱼ` is freely homotopic to the positively oriented boun
 neighbourhood of the `j`-th puncture or boundary circle. The closed case is the cell structure with
 one 2-cell attached along `∏ [aᵢ, bᵢ]` and van Kampen (Hatcher, §1.2, printed p. 51); removing a
 point of the 2-cell and collapsing gives the punctured case, and a collar retraction identifies a
-boundary circle with a puncture (Landesman–Litt 2022, proof of Lemma 7.5.1, LL22 line 2048; Landesman–Litt,
-proof of Lemma 7.2.5, LL24 line 1500). Through the isomorphism, FreeGroupsAndLimitGroups §6.2 gives
+boundary circle with a puncture (Landesman–Litt 2022, proof of Lemma 7.5.1; Landesman–Litt,
+proof of Lemma 7.2.5). Through the isomorphism, FreeGroupsAndLimitGroups §6.2 gives
 that `π₁(Σ_{g,b,p}, x)` is free on `a₁, …, b_g, c₁, …, c_{b+p−1}`, of rank `2g + b + p − 1`, when
 `b + p ≥ 1`. *Needs:* FreeGroupsAndLimitGroups §§6.1–6.2; MordellLawrenceVenkatesh §§5.1, 5.4;
 AlgebraicTopology Layer 1; Mathlib `PresentedGroup`, `FreeGroup`, `FundamentalGroup`.
@@ -231,7 +231,7 @@ TeichmullerGeometry §§0.0d, 5.4; FreeGroupsAndLimitGroups §§4.7, 6.3; Geomet
   (FreeGroupsAndLimitGroups §6.2), and in a free group `h w h⁻¹ = w⁻¹` forces `w = 1`: `h²`
   commutes with `w`, centralizers of nontrivial elements are cyclic and the group is torsion-free
   (two elements of a free group commute exactly when they are powers of one element,
-  `IsFreeGroup.commute_iff_exists_common_zpow`).
+  `IsFreeGroup.commute_iff_exists_zpow`).
   For `(g, n) = (0, 1)` the group is trivial and `c₁ = c₁⁻¹ = 1`.
 
 **Checks.**
@@ -336,7 +336,7 @@ MordellLawrenceVenkatesh §5.21.
 Prove that for a connected oriented surface of genus `g` with `r` boundary circles and `n`
 punctures, the first homology `H₁(PMod; ℤ)` of its pure mapping class group (fixing boundary
 pointwise and each puncture) is `ℤ/10` for `g = 2` and `0` for `g ≥ 3`, for all `r, n ≥ 0`; for
-`g = 1` it is `ℤ/12` if `r = 0` and `ℤ^r` if `r ≥ 1` (Korkmaz, Theorem 5.1, Kor02 line 357). In
+`g = 1` it is `ℤ/12` if `r = 0` and `ℤ^r` if `r ≥ 1` (Korkmaz, Theorem 5.1). In
 particular every homomorphism from `PMod` to `ℂ^×` has finite image of order dividing `10` when
 `g ≥ 2`. The route is Gervais's presentation and the lantern relation, which express the twist about
 a nonseparating curve through twists about curves of the same type; generation of the pure
@@ -366,7 +366,7 @@ coordinates).
 MordellLawrenceVenkatesh §§5.1, 5.4, 5.9–5.12, 5.16, 5.19–5.21; GeometricTopology §§1.7.2, 11.2.1;
 TeichmullerGeometry §§0.0d, 5.4; FreeGroupsAndLimitGroups §§4.7, 6.1–6.3; AlgebraicTopology
 Layers 1 and 6; Mathlib `PresentedGroup`,
-`FreeGroup`, `MulAut`, `FundamentalGroup`; Tau Ceti `IsFreeGroup.commute_iff_exists_common_zpow`.
+`FreeGroup`, `MulAut`, `FundamentalGroup`, `IsFreeGroup.commute_iff_exists_zpow`.
 
 ## Layer 1: group cohomology, central isogenies, Artinian deformations and representation schemes
 
@@ -518,7 +518,7 @@ proofs, the determinant condition being dropped from the first. Prove:
   `Γ → GL_r(O(X))` of determinant `χ`;
 - the `GL_r(ℂ)`-orbit of a `ℂ`-point is closed if and only if the representation is semisimple
   (ArithmeticGaloisRepresentations §1.11, *Complete reducibility and closed tuples*; Sikora,
-  Theorem 30, Sik12 line 572), and each fibre of `π` over a `ℂ`-point contains exactly one closed
+  Theorem 30), and each fibre of `π` over a `ℂ`-point contains exactly one closed
   orbit (LanglandsParameterStacks §2.2), that of the semisimplification;
 - `π` is surjective, connected components of `R_r(Γ)_χ` are `GL_r`-stable, and `π` induces a
   bijection between connected components of `R_r(Γ)_χ` and of `M_r(Γ)_χ`: images of disjoint closed
@@ -1006,8 +1006,8 @@ decomposition, not a unitary reduction modulo `m_A`. Extend the irreducible cons
 for the freeness of `Wᵢ` and the isomorphism. *Needs:* §§4.3, 4.4; Mathlib
 `Representation.IsIrreducible.bijective_or_eq_zero`; Tau Ceti
 `TauCeti.LocalCoefficientSystem`, `TauCeti.LocalCoefficientSystem.pullback`,
-`ContRepresentation.IsUnitary.isSemisimpleRepresentation`; ComplexComparisonPartII §C6.1
-(*gap:local-system-direct-images* for `π°_*` of local systems of `A`-modules).
+`ContRepresentation.IsUnitary.isSemisimpleRepresentation`; ComplexComparisonPartII §C6.1 and
+§C6.7 (for `π°_*` of local systems of `A`-modules).
 
 - The sum of the evaluation maps `Uᵢ ⊗ π°^* Wᵢ → V` is an isomorphism, and `Wᵢ` carries its actual
   induced `A`-monodromy.
@@ -1096,12 +1096,12 @@ ComplexComparisonPartII §C5.2 (`relativeBettiLocalSystem`).
 
 - A rank-one complex PVHS has a single bidegree and is therefore unitary.
 - On every closed curve of genus `g ≥ 2` the uniformizing representation underlies a rank-two
-  complex PVHS of infinite monodromy (Landesman–Litt 2022, Remark 1.2.6, LL22 line 108). Whether it is
+  complex PVHS of infinite monodromy (Landesman–Litt 2022, Remark 1.2.6). Whether it is
   an integral PVHS depends on the curve. For the quaternion algebra `B = (−1, 3)/ℚ` of discriminant
   `6` the order `ℤ[1, i, j, ij]` embeds by `i ↦ diag(i, −i)`, `j ↦ [[0, 3], [1, 0]]`, and a
   torsion-free finite-index subgroup of its norm-one group uniformizes a closed curve with integral
   monodromy. On an analytically very general curve of genus `g ≥ 2`, Landesman–Litt 2022,
-  Theorem 1.2.5 (LL22 line 100, §5.11), would force `2 ≥ 2√(g + 1) ≥ 2√3`, which is false, so there
+  Theorem 1.2.5 (§5.11), would force `2 ≥ 2√(g + 1) ≥ 2√3`, which is false, so there
   the rank-two variation is not an integral PVHS: integrality is a genuine condition.
 - A non-real character of finite order `ℤ/3 → ℂ^×` is an integral PVHS over `ℤ[ζ₃]` but preserves
   no rank-one `ℤ`-lattice; a reading of "integral" as an invariant `ℤ`-lattice would exclude this
@@ -1113,27 +1113,26 @@ Let `C` be a smooth projective connected curve of genus `g` and `D = x₁ + ⋯ 
 divisor. Define a *parabolic bundle* `E⋆ = (E, {E_{ij}}, {α_{ij}})` on `(C, D)` as a vector bundle
 `E` with, at each `x_j`, a strictly decreasing filtration
 `E_{x_j} = E_{1j} ⊋ E_{2j} ⊋ ⋯ ⊋ E_{n_j + 1, j} = 0` and weights `0 ≤ α_{1j} < ⋯ < α_{n_j j} < 1`, the
-weight `α_{ij}` belonging to the step `E_{ij}` (Landesman–Litt 2022, Definition 2.1.1, LL22 line 401,
+weight `α_{ij}` belonging to the step `E_{ij}` (Landesman–Litt 2022, Definition 2.1.1,
 p. 10). Define its *parabolic degree*
 `par-deg(E⋆) = deg E + Σ_j Σ_i α_{ij} · dim(E_{ij}/E_{i+1,j})` and, when `rk E ≥ 1`, its *parabolic
-slope* `µ⋆(E⋆) = par-deg(E⋆)/rk E` (Definition 2.1.2, LL22 line 414, p. 11). A subbundle `F ⊂ E`
+slope* `µ⋆(E⋆) = par-deg(E⋆)/rk E` (Definition 2.1.2, p. 11). A subbundle `F ⊂ E`
 carries the induced structure, the filtration `E_{ij} ∩ F_{x_j}` with repetitions removed and each
-step weighted by the largest `α_{kj}` producing it, and a quotient the analogous one (§2.3, LL22
-line 504, p. 13). `E⋆` is *parabolically semistable* when `µ⋆(F⋆) ≤ µ⋆(E⋆)` for every nonzero
-subbundle `F` (Definition 2.4.1, LL22 line 525, p. 14). The *coparabolic zero term* `Ê₀ ⊂ E` is the
+step weighted by the largest `α_{kj}` producing it, and a quotient the analogous one (Landesman–Litt
+2022, §2.3, p. 13). `E⋆` is *parabolically semistable* when `µ⋆(F⋆) ≤ µ⋆(E⋆)` for every nonzero
+subbundle `F` (Definition 2.4.1, p. 14). The *coparabolic zero term* `Ê₀ ⊂ E` is the
 subsheaf of sections whose value at each `x_j` lies in the largest step of positive weight: no
 condition at `x_j` when `α_{1j} > 0`, and value in `E_{2j}` when `α_{1j} = 0`. It is the value at `0`
 of the coparabolic bundle `Ê⋆`, `Ê_α = colim_{β > α} E_β`, whose slope is by definition `µ⋆(E⋆)` and
 which is coparabolically semistable exactly when `E⋆` is semistable (Example 2.2.4 and
-Definitions 2.2.8, 2.2.9 and 2.4.2, LL22 lines 462, 490, 496 and 529; Landesman–Litt, Remark 5.2.5,
-LL24 line 1289).
+Definitions 2.2.8, 2.2.9 and 2.4.2; Landesman–Litt, Remark 5.2.5).
 
 For a flat bundle `(E, ∇)` with regular singularities along `D`, its *parabolic Deligne extension*
 is the canonical logarithmic extension of ComplexComparisonPartII §C5.6 (`CanonicalLogExtension`,
 residue eigenvalues with real parts in `[0, 1)`; Deligne 1970, Remarques 5.5(i)) with, at `x_j`, the
 distinct real parts `λ_{1j} < ⋯ < λ_{n_j j}` of the eigenvalues of `Res_{x_j} ∇` as weights and
 `E_{ij}` the sum of the generalized eigenspaces whose eigenvalues have real part `≥ λ_{ij}`
-(Landesman–Litt 2022, Definition 3.3.1, LL22 line 742, p. 20). Prove:
+(Landesman–Litt 2022, Definition 3.3.1, p. 20). Prove:
 
 - for a unitary local system on `C ∖ D` the parabolic Deligne extension is parabolically polystable
   of parabolic degree zero (Mehta–Seshadri, Theorem 4.1; Simpson 1990, Theorem 5; Landesman–Litt,
@@ -1149,12 +1148,12 @@ ComplexKahlerGeometry K4–K5.
 
 - Parabolic degree is additive for a parabolic subbundle with the induced structure and the quotient
   with the induced structure, so semistability may be tested on quotients: `µ⋆(E⋆) ≤ µ⋆(Q⋆)` for
-  every nonzero quotient (LL22 Lemma 2.4.5, line 541).
+  every nonzero quotient (Landesman–Litt 2022, Lemma 2.4.5).
 - With all weights zero, `par-deg(E⋆) = deg E`, parabolic semistability is ordinary semistability
   and `Ê₀ = E(−D)`; with all weights positive, `Ê₀ = E`.
 - Tensoring with a line bundle `L` adds `deg L` to the parabolic slope and preserves semistability;
   dualizing negates it, so for `µ⋆(E⋆) = 0` the parabolic bundle `(E⋆)^∨ ⊗ ω_C(D)` has slope
-  `2g − 2 + n`, the case used in §5.5 (Landesman–Litt, proof of Proposition 5.2.3, LL24 line 1298).
+  `2g − 2 + n`, the case used in §5.5 (Landesman–Litt, proof of Proposition 5.2.3).
 
 **Checks.**
 
@@ -1184,18 +1183,18 @@ central fibre; its restriction to another fibre is an isomonodromic deformation 
 (Landesman–Litt 2022, Definitions 3.4.3–3.4.4, p. 22). The *parabolic structure of `∇`* on the
 given lattice `E` has at `x_j` the distinct fractional parts `λ_{ij}` of the real parts of the
 eigenvalues of `Res_{x_j} ∇` as weights and, as `E_{ij}`, the sum of the generalized eigenspaces
-whose eigenvalues have fractional real part `≥ λ_{ij}` (Landesman–Litt 2022, Definition 3.3.1, LL22
-line 742); on the canonical lattice it is the parabolic Deligne extension of §5.2. A parabolic
+whose eigenvalues have fractional real part `≥ λ_{ij}` (Landesman–Litt 2022, Definition 3.3.1,
+p. 20); on the canonical lattice it is the parabolic Deligne extension of §5.2. A parabolic
 structure on `E` is *refined by* it when each of its steps is a step of that structure carrying the
 same weight, so that it arises by deleting steps together with their weights, a point where only
 `E_{x_j}` with weight `0` is kept counting as a point with trivial structure (Definition 3.4.8 and
-Remark 3.4.9, LL22 lines 871–882). Such a structure deforms with `(E, ∇)`, with constant weights and
-constant ranks of the graded pieces of the filtrations (Remark 3.4.7, LL22 line 861). Prove:
+Remark 3.4.9). Such a structure deforms with `(E, ∇)`, with constant weights and
+constant ranks of the graded pieces of the filtrations (Remark 3.4.7). Prove:
 
 - *Irreducible monodromy.* If the monodromy of `(E, ∇)` is irreducible and `rk E < 2√(g + 1)`, then
   for every parabolic structure `E⋆` refined by the one of `∇`, the isomonodromic deformation of `E⋆`
   to an analytically general nearby curve is parabolically semistable (Landesman–Litt 2022,
-  Theorem 6.1.1(1), LL22 line 1296, pp. 34–35, with the inequality of arithmetic and geometric
+  Theorem 6.1.1(1), pp. 34–35, with the inequality of arithmetic and geometric
   means: a nonsemistable deformation has two Harder–Narasimhan pieces of ranks `a`, `b` with
   `ab ≥ g + 1` and `a + b ≤ rk E`, whence `rk E ≥ 2√(g + 1)`).
 - *Equal-slope filtrations.* Let `rk E < 2√(g + 1)` and `E⋆` be refined by the parabolic structure of
@@ -1219,19 +1218,19 @@ constant ranks of the graded pieces of the filtrations (Remark 3.4.7, LL22 line 
   `rk E < 2√(g + 1)` and every flat bundle with regular singularities along `D`, the isomonodromic
   deformation of its parabolic Deligne extension to an analytically general nearby curve is
   parabolically semistable. This is the case used in §5.11 (Landesman–Litt 2022, proof of
-  Theorem 1.2.12, LL22 line 1896).
+  Theorem 1.2.12).
 
 Without the equal-slope hypothesis the conclusion fails for reducible monodromy, both on
 noncanonical lattices and for coarsened structures on the canonical lattice (Checks): Landesman–Litt
-2022, Corollary 6.1.2 (LL22 line 1310), and its special case Corollary 1.3.6 (LL22 line 252) assert
-it for every refined structure, and the reduction to irreducible monodromy in their proof (§6.4.10,
-LL22 line 1834) presupposes that the graded pieces have equal slopes (References, *Corrections to
-the sources*). The main input of the irreducible case is the parabolic Clifford bound: for a nonzero
+2022, Corollary 6.1.2, and its special case Corollary 1.3.6, assert
+it for every refined structure, and the reduction to irreducible monodromy in their proof
+(Landesman–Litt 2022, §6.4.10) presupposes that the graded pieces have equal slopes (References,
+*Corrections to the sources*). The main input of the irreducible case is the parabolic Clifford bound: for a nonzero
 parabolically semistable parabolic bundle `E⋆` on `(C, D)` (§5.2), a subbundle `U ⊂ Ê₀` of its
 coparabolic zero term, `c = rk E − rk U` and `δ = h⁰(Ê₀) − h⁰(U)`, the parabolic slope
 `µ⋆(E⋆) = µ⋆(Ê⋆) > 2g − 2 + n` forces `rk E > gc − δ` and `µ⋆(E⋆) = 2g − 2 + n` forces
-`rk E ≥ gc − δ` (Landesman–Litt 2022, Proposition 6.3.6, LL22 line 1538, p. 41; Landesman–Litt,
-Proposition 5.2.4, LL24 line 1283). Here *analytically general* means off a nowhere dense closed
+`rk E ≥ gc − δ` (Landesman–Litt 2022, Proposition 6.3.6, p. 41; Landesman–Litt,
+Proposition 5.2.4). Here *analytically general* means off a nowhere dense closed
 analytic subset, and *analytically very general* off a locally countable union of such subsets
 (Landesman–Litt 2022, Definition 1.2.3, p. 2). *Needs:* §§2.3, 5.2; ComplexComparisonPartII §C5.6.
 
@@ -1291,20 +1290,20 @@ unipotent, `N = (2πi)⁻¹ log T_u`, and `Φ(z)` the Hodge filtration on `Ψ` a
 `Re z < 0`. Then:
 
 - every eigenvalue of `T` has absolute value one, so the residue eigenvalues of the canonical
-  extension are real (Sabbah–Schnell, §14 Proposition, proved in §64, SS22 lines 228 and 1366);
+  extension are real (Sabbah–Schnell, §14 Proposition, proved in §64);
 - the Hodge bundles extend to holomorphic subbundles of the canonical extension `Ē` with residue
   eigenvalues in `[0, 1)` (*Conventions*), and the limit `F_lim = lim e^{−zN} Φ(z)`, as `Re z → −∞`
   with `Im z` bounded, exists and satisfies `T_s F^p_lim = F^p_lim` and `N F^p_lim ⊂ F^{p−1}_lim`
-  (Sabbah–Schnell, §24 Theorem and §28, SS22 lines 407–415 and 476–490);
+  (Sabbah–Schnell, §24 Theorem and §28);
 - `Ψ` carries a mixed Hodge structure with Hodge filtration `F_lim` and weight filtration
   `M_j = W(N)_{j−k}`, the monodromy weight filtration of `N` centred at `k`, for which
-  `N : Ψ → Ψ(−1)` and `T_s` are morphisms (Sabbah–Schnell, §39 Theorem, SS22 line 710).
+  `N : Ψ → Ψ(−1)` and `T_s` are morphisms (Sabbah–Schnell, §39 Theorem).
 
 Identifying `Ψ` with the fibre `Ē(0)`, `F_lim` is obtained from the fibre at `0` of the extended
 Hodge bundles by passing to the graded pieces of the filtration of `Ψ` by residue eigenvalues: its
 part in the generalized eigenspace of the residue for the eigenvalue `α` consists of the components
 there of the vectors of the fibre whose components in the generalized eigenspaces for eigenvalues
-`< α` vanish (Sabbah–Schnell, §24, p. 10, SS22 line 413). It equals that fibre when `T` is
+`< α` vanish (Sabbah–Schnell, §24, p. 10). It equals that fibre when `T` is
 unipotent, and differs from it in general (Checks). For rationally polarized variations with
 quasi-unipotent monodromy this is the setting of MixedHodgeModulesAndIrregularHodgeTheory §3.2,
 which this statement extends without passing to a cover.
@@ -1324,10 +1323,10 @@ graded-polarizable real variation of mixed Hodge structure on `M` with weights i
 `W₁ = R¹π_* j_* V_ℝ`, and Hodge filtration
 `F¹ = im(π_*(E ⊗ Ω¹_{C/M}(log D)) → R¹π°_* V ⊗ O_M)`, where `(E, ∇)` is the canonical logarithmic
 extension and `R¹π°_* V ⊗ O_M ≅ R¹π_*(E → E ⊗ Ω¹_{C/M}(log D))` (Landesman–Litt, Theorem 4.1.1,
-pp. 24–25; Timmerscheidt, Theorem 7.1; Schnell, Theorem 21.1, Sch19 line 1493). Landesman–Litt
+pp. 24–25; Timmerscheidt, Theorem 7.1; Schnell, Theorem 21.1). Landesman–Litt
 deduce graded-polarizability and admissibility from Saito's mixed Hodge modules through Schnell's
-Theorem 21.1, and that theory is stated for quasi-unipotent local monodromy (Schnell, §9, p. 11,
-Sch19 line 520); the route covers the `V` whose local monodromies along the boundary divisors of
+Theorem 21.1, and that theory is stated for quasi-unipotent local monodromy (Schnell, §9,
+p. 11); the route covers the `V` whose local monodromies along the boundary divisors of
 a smooth compactification of `C°` are quasi-unipotent, and for general `V` admissibility is the
 condition defined above with the limit theorem of this section (References, *Corrections to the
 sources*). For an arbitrary
@@ -1336,7 +1335,7 @@ the complex conjugate local system `V̄`, and so gives a complex-antilinear isom
 `c_V : H_V → H_{V^∨}`. Let `F̄¹ ⊂ H_V` be the preimage of `F¹H_{V^∨}` under `c_V`, the conjugate
 Hodge filtration. Prove that `H_V = H^{1,0}_V ⊕ H^{0,1}_V ⊕ H^{1,1}_V` with
 `H^{1,0}_V = F¹ ∩ W₁`, `H^{0,1}_V = F̄¹ ∩ W₁` and `H^{1,1}_V = F¹ ∩ F̄¹`, and that `c_V` carries
-`H^{i,j}_V` onto `H^{j,i}_{V^∨}` (Landesman–Litt, Lemma 4.1.2, p. 25, LL24 lines 1044–1060, where
+`H^{i,j}_V` onto `H^{j,i}_{V^∨}` (Landesman–Litt, Lemma 4.1.2, p. 25, where
 the identification `H_V ≅ H_{V^∨}` is this antilinear one). Prove the theorem of the fixed part:
 for an admissible graded-polarizable real variation `W` on a smooth quasi-projective variety `X`,
 `H⁰(X, W)` carries a real mixed Hodge structure making `H⁰(X, W) ⊗ ℝ → W` a morphism of variations
@@ -1348,8 +1347,7 @@ irreducible complex local system with `Hom(L, W_ℂ) ≠ 0`, then `L̃` (`L` if 
 `Q ⊗ L̃ → W` from a nonzero constant real mixed Hodge structure `Q` (Landesman–Litt,
 Proposition 4.2.2, p. 26). *Needs:* §§5.1–5.2; ShimuraData §§3.1–3.3;
 MixedHodgeModulesAndIrregularHodgeTheory §§3.1–3.3, 5.6; LefschetzPencilsAndVanishingCycles §1.5;
-ComplexComparisonPartII §§C5.2, C5.6; Completed/HodgeStructures (mixed Hodge structures);
-gap:local-system-direct-images.
+ComplexComparisonPartII §§C5.2, C5.6, C6.7; Completed/HodgeStructures (mixed Hodge structures).
 
 **Checks.**
 
@@ -1366,7 +1364,7 @@ gap:local-system-direct-images.
   monodromy with eigenvalues `exp(±2πi√2)`, since the family is smooth over that disc.
 - The limit is not the fibre at `0`: for `0 < α < 1`, the complex weight-one variation of rank two
   on `Δ^*` whose Hodge line at `t = e^z` is spanned by `(1, e^{αz})` in a basis of multivalued flat
-  sections (Sabbah–Schnell, §190 Example, SS22 line 4053) has `N = 0` and residues `0` and `α`. The
+  sections (Sabbah–Schnell, §190 Example) has `N = 0` and residues `0` and `α`. The
   extended Hodge line has fibre at `0` spanned by `(1, 1)`, which meets both residue eigenspaces in
   zero and so is not `T_s`-stable, while `F¹_lim`, the leading term for the smaller residue, is
   spanned by `(1, 0)`. A definition of the limit as the fibre of the extended bundle would give a
@@ -1420,7 +1418,7 @@ underlies a variation by §5.4, and after possibly replacing `V` and `L` by thei
 there is a nonzero `v ∈ L_m ∩ F¹H_m` with `∇̄_m(v)` of rank at most `rk L / 2`
 (Landesman–Litt, Lemma 6.1.1); §5.5 then gives `rk V ≥ g − rk L / 2`. In particular
 `H⁰(M, R¹π°_* V) = 0` when `g > rk V`. *Needs:* §§2.2, 5.2, 5.4, 5.5;
-gap:local-system-direct-images.
+ComplexComparisonPartII §C6.7.
 
 **Checks.**
 
@@ -1439,7 +1437,7 @@ and `rk_A V < g`, one has `H⁰(M, R¹π°_* V) = 0` (Landesman–Litt, Theorem 
 dominant base change §4.5 writes `V ≅ ⊕ Uᵢ ⊗ π°^* Wᵢ`; the `m_A`-adic filtration reduces to
 `A = ℂ`, and a nonzero section of `R¹π°_* U ⊗ W` gives a map `W^∨ → R¹π°_* U`, so §5.6 forces
 `rk W + 2 rk U ≥ 2g`, hence `rk U · rk W ≥ g`. *Needs:* §§4.5, 5.6;
-gap:local-system-direct-images.
+ComplexComparisonPartII §C6.7.
 
 **Checks.**
 
@@ -1459,11 +1457,11 @@ Let `X` be a smooth projective variety, `Z ⊂ X` a strict normal crossings divi
 `X° = X ∖ Z`. Prove that every representation `ρ : π₁(X°) → GL_r(ℂ)` with finite determinant lies in
 the same connected component of the representation scheme `R_r(π₁(X°))_{det ρ}` (§1.4) as a
 representation underlying a complex PVHS (Landesman–Litt, Theorem 4.3.1, p. 27; Mochizuki,
-Theorem 10.5, Moc06 line 4707): one route deforms `ρ` to its semisimplification, takes a tame
+Theorem 10.5): one route deforms `ρ` to its semisimplification, takes a tame
 pure imaginary harmonic bundle, flows its Higgs field by `t → 0` in the Betti quotient, and lifts
 the limit to the same component by §1.4. Prove also that a semisimple `ρ` with finite determinant and
 `H¹(X°, ad ρ) = 0` itself underlies a complex PVHS (Landesman–Litt, Lemma 4.3.2, p. 27; Mochizuki,
-Lemma 10.13, Moc06 line 4821). *Needs:* §§1.4, 5.1; ComplexComparisonPartII §C5.6;
+Lemma 10.13). *Needs:* §§1.4, 5.1; ComplexComparisonPartII §C5.6;
 ComplexKahlerGeometry K4–K5; ArithmeticGaloisRepresentations §1.11; LanglandsParameterStacks §2.2.
 
 **Checks.**
@@ -1490,7 +1488,7 @@ strongly cohomologically rigid (Landesman–Litt, Proposition 8.2.1, p. 39): by 
 suffices that `H⁰(M, R¹π°_* ad V) = 0`, which is §5.7 with `A = ℂ` since `rk ad V = r² − 1 < g`, and
 `π°_* ad V = 0` by Schur's lemma. *Needs:* §§2.2, 5.7; SchemeAndStackFoundations §2.2
 (`leray_spectral_sequence`); Mathlib `Representation.IsIrreducible.bijective_or_eq_zero`;
-gap:local-system-direct-images.
+ComplexComparisonPartII §C6.7.
 
 **Checks.**
 
@@ -1505,45 +1503,46 @@ gap:local-system-direct-images.
 
 Let `X₀` be an irreducible smooth variety over a finite field `k` of characteristic `p`, with a
 universal cover, `Π = π₁^ét(X₀)` and `Π_Fr ⊂ Π` the set of positive powers of the geometric Frobenius
-elements at closed points of the universal cover (Drinfeld 2018, §1.1, Dri18 line 111). For a
+elements at closed points of the universal cover (Drinfeld 2018, §1.1). For a
 non-archimedean place `λ ∤ p` of `ℚ̄`, the `λ`-adic pro-semisimple completion `Π̂_λ` is the limit of
 the semisimple, not necessarily connected, groups `H` over `ℚ̄_λ` carrying a continuous
 homomorphism `Π → H(ℚ̄_λ)` with Zariski-dense image; it descends along `ℚ̄ ⊂ ℚ̄_λ` to an object
 `Π̂(λ)` of the groupoid `Pro-ss(ℚ̄)` of pro-semisimple groups, whose morphisms are isomorphisms
 modulo conjugation by the identity component, and `[G]` is the quotient of `G` by conjugation by
-`G°` (Drinfeld 2018, §§1.2.1–1.2.4, Dri18 lines 132–169). Call a continuous semisimple
+`G°` (Drinfeld 2018, §§1.2.1–1.2.4). Call a continuous semisimple
 representation of `Π` on a finite-dimensional `ℚ̄_λ`-vector space *determinant-finite* when each of
 its irreducible constituents has finite-order determinant; these form Drinfeld's category `T_λ(X₀)`
-(Dri18 lines 1164–1167). Prove:
+(Drinfeld 2018, §§3.6 and 5.1). Prove:
 
 - *Weights.* The characteristic polynomials `det(1 − t F_x)` of a determinant-finite representation
   at closed points `x` have coefficients in `ℚ̄`, their roots are pure of weight zero, and the roots and
   their inverses are integral over `ℤ[1/p]`, so they are units at every finite place not above `p`
-  (Drinfeld 2018, Proposition 1.3.1 and Theorem 5.1.1(i), Dri18 lines 175 and 1168; Drinfeld 2012,
-  §1.2, Dri12 lines 33–42; Klevdal–Patrikis, proof of Proposition 6.2(2), KP20 line 728). On curves
-  this is gap:curve-companions; in higher dimension it follows from the curve case by a Bertini
-  argument (Drinfeld 2012, §1.2, Dri12 line 41).
+  (Drinfeld 2018, Proposition 1.3.1 and Theorem 5.1.1(i); Drinfeld 2012,
+  §1.2; Klevdal–Patrikis, proof of Proposition 6.2(2)). On curves
+  this is GlobalShtukasAndFunctionFieldLanglands §6.2; in higher dimension it follows from the
+  curve case by a Bertini argument (Drinfeld 2012, §1.2).
 - *Companions.* For every non-archimedean `λ′ ∤ p` and every determinant-finite `λ`-adic `E` there
   is a determinant-finite `λ′`-adic `E′` with the same Frobenius characteristic polynomials, unique
   up to isomorphism and irreducible exactly when `E` is (Drinfeld 2018, Theorem 5.1.1(ii) and Remark 5.1.2,
-  Dri18 lines 1170–1181; Drinfeld 2012, Theorem 1.1, Dri12 line 20, deduced there from the curve case,
-  Remark 1.2, Dri12 line 27).
+  and the paragraph after it; Drinfeld 2012, Theorem 1.1, deduced there from the curve case,
+  Remark 1.2).
 - *The pro-semisimple comparison.* For non-archimedean `λ, λ′ ∤ p` there is a unique isomorphism
   `Π̂(λ) ≅ Π̂(λ′)` in `Pro-ss(ℚ̄)` carrying the map `Π_Fr → [Π̂(λ)](ℚ̄)` to the corresponding map for
-  `λ′`, compatibly with the projections onto `Π` (Drinfeld 2018, Theorem 1.4.1, Dri18 line 182;
-  Klevdal–Patrikis, Theorem 6.1, KP20 line 666).
+  `λ′`, compatibly with the projections onto `Π` (Drinfeld 2018, Theorem 1.4.1;
+  Klevdal–Patrikis, Theorem 6.1).
 - *`G`-valued companions.* Let `G` be a split connected reductive group over `ℤ` and
   `ρ_λ : Π → G(ℚ̄_λ)` continuous with semisimple, not necessarily connected, Zariski closure `G_λ`.
   Choose a reductive group `H` over `ℚ̄` with an isomorphism `H ⊗ ℚ̄_λ ≅ G_λ` and an embedding
   `α : H → G_ℚ̄` whose base change is `G(ℚ̄_λ)`-conjugate to `G_λ ⊂ G`. Then `ρ_λ` induces a surjection
-  `Π̂(λ) → H` defined up to `H°`-conjugation (Drinfeld 2018, Proposition 2.3.3, Dri18 line 447), and
+  `Π̂(λ) → H` defined up to `H°`-conjugation (Drinfeld 2018, Proposition 2.3.3), and
   composing with the comparison gives a continuous `ρ_{λ′} : Π → G(ℚ̄_{λ′})` whose Zariski closure is
   `α(H) ⊗ ℚ̄_{λ′}` and with `ρ_λ(F)` and `ρ_{λ′}(F)` having the same image in `[H](ℚ̄)` for every
-  `F ∈ Π_Fr` (Klevdal–Patrikis, §6.1, KP20 lines 669–681).
+  `F ∈ Π_Fr` (Klevdal–Patrikis, §6.1).
 
 The `G`-valued statement is not a consequence of the companions of `r ∘ ρ_λ` for one faithful
 representation `r` of `G`: equal characteristic polynomials in `r` fix neither the image of a
-Frobenius element in `[H]` nor the algebraic monodromy group. *Needs:* gap:curve-companions;
+Frobenius element in `[H]` nor the algebraic monodromy group. *Needs:*
+GlobalShtukasAndFunctionFieldLanglands §6.2;
 AutomorphicLFunctionsAndLocalFactors §§AL.3.10.13–AL.3.10.14; DeligneWeightsAndPurity §§5.5, 8.14,
 8.19; InverseGaloisAndArithmeticFundamentalGroups §IG.1.3.
 
@@ -1568,21 +1567,20 @@ Prove: let `X°` be a connected smooth quasi-projective complex variety, `G` a s
 reductive group over `ℤ`, and `ρ : π₁(X°) → G(ℂ)` `G`-irreducible and `G`-cohomologically rigid,
 with quasi-unipotent local monodromy and finite image in the maximal abelian quotient of `G`; then
 the identity component of the Zariski closure of the image is semisimple and `ρ` is
-`G(ℂ)`-conjugate into `G(O_L)` for a number field `L` (Klevdal–Patrikis, Theorem 1.2, KP20 line 62;
+`G(ℂ)`-conjugate into `G(O_L)` for a number field `L` (Klevdal–Patrikis, Theorem 1.2;
 Esnault–Groechenig, Theorem 1.1, for `G = GL_n`). Fix a strict normal crossings compactification
 `j : X° → X` (ResolutionOfSingularitiesCharacteristicZero §6.2); rigidity is read on `X` as in §5.9.
 The route of Esnault–Groechenig and Klevdal–Patrikis has five steps, with these inputs.
 
 1. *Finiteness and models.* Reduce to `G` simple and adjoint through the projectivization
-   (Klevdal–Patrikis, Lemma 5.1, KP20 line 407). Fix `h ≥ 1` such that every local monodromy of `ρ`
+   (Klevdal–Patrikis, Lemma 5.1). Fix `h ≥ 1` such that every local monodromy of `ρ`
    is quasi-unipotent of index dividing `h`, the index being the order of the semisimple part. The
    set `S(G, h)` of conjugacy classes of `G`-irreducible, `G`-cohomologically rigid representations
    with local monodromy quasi-unipotent of index dividing `h` is finite, and every member is
    represented over `O_{K,Σ}` for one number field `K` and one finite set `Σ` of finite places:
    rigid classes are isolated points of a finite-type moduli space whose tangent space is
-   `H¹(X, j_{!*} 𝔤^{der})` (Klevdal–Patrikis, Proposition 4.7 and Lemma 5.3, KP20 lines 390 and 449;
-   §1.4 for `GL_n`). Integrality at the places of `Σ` suffices (Klevdal–Patrikis, Proposition 3.1,
-   KP20 line 184).
+   `H¹(X, j_{!*} 𝔤^{der})` (Klevdal–Patrikis, Proposition 4.7 and Lemma 5.3;
+   §1.4 for `GL_n`). Integrality at the places of `Σ` suffices (Klevdal–Patrikis, Proposition 3.1).
 2. *Spreading out and descent.* Fix a finite place `λ ∉ Σ` above a prime `ℓ`, so that each member
    `ρ_i` takes values in `G(O_{K_λ})` and extends to `π₁^ét(X°)`. Spread `j : X° → X` out over a
    finitely generated subring of `ℂ`, keeping the boundary strict normal crossings, write
@@ -1591,15 +1589,30 @@ The route of Esnault–Groechenig and Klevdal–Patrikis has five steps, with th
    orders of the residual images and to `h`. The `ρ_{i,λ}` factor through the prime-to-`p`
    quotient, which §IG.1.3's tame specialization identifies with that of `X°_s̄`; after a finite
    extension of `k(s)` each descends to `π₁^ét(X°_s)` with the same Zariski closure `G_{i,λ}` as
-   on the geometric fibre (Klevdal–Patrikis, Proposition 5.6, KP20 line 567), and `G_{i,λ}°` is
+   on the geometric fibre (Klevdal–Patrikis, Proposition 5.6), and `G_{i,λ}°` is
    semisimple, being also the identity component of the geometric monodromy group of a pure lisse
-   sheaf (Klevdal–Patrikis, Corollary 5.7, KP20 line 632; DeligneWeightsAndPurity §§8.14, 8.19).
+   sheaf (Klevdal–Patrikis, Corollary 5.7; DeligneWeightsAndPurity §§8.14, 8.19).
 3. *Companions.* For every finite place `λ′ ∤ p`, in particular those above `Σ`, §5.9a gives
    companions `ρ_{i,λ′,s}` with Zariski closure the `λ′`-form of the same `ℚ̄`-group and the same
    Frobenius images in `[G_i]`. On a curve through the boundary meeting each component
-   transversally, a faithful representation of `G_i` turns the two into compatible lisse sheaves, and
-   gap:curve-companions transfers tameness and the index of quasi-unipotence, tameness being
-   detected on such curves (Klevdal–Patrikis, Proposition 6.2(1), (4), KP20 line 682).
+   transversally, a faithful representation of `G_i` turns the two into compatible lisse sheaves,
+   and tameness and the index of quasi-unipotence pass from the first to the second, tameness being
+   detected on such curves (Klevdal–Patrikis, Proposition 6.2(1), (4)): after constant twists
+   (GlobalShtukasAndFunctionFieldLanglands §6.1) the irreducible constituents of the two
+   semisimplifications are companions of one another (§6.6 there; ArithmeticGaloisRepresentations
+   §5.13) attached to the same cuspidal representations (AutomorphicLFunctionsAndLocalFactors
+   §§AL.3.10.3, AL.3.10.13), so at each boundary point their twists by rank-one characters
+   (§AL.3.10.4) have the same local `L`- and `ε`-factors. These fix the Swan conductor, the Artin
+   conductor less the codimension of the inertia invariants (§AL.3.10.3), so the second sheaf is
+   tame as the first is. After a finite extension of the field of constants, every character of tame
+   inertia that occurs in either sheaf at a boundary point `v` has order dividing `#κ(v) − 1`, so
+   through the Artin map it is a character of the units `O_v^×` of the completion at `v`, trivial on
+   `1 + 𝔪_v`. It is the restriction of a finite-order idele-class character `χ` (§AL.3.10.4): it
+   extends with finite order from the closed subgroup `O_v^×` to the degree-zero idele class group,
+   which is compact and, as a quotient of the ideles, has a basis of open subgroups, and then to all
+   idele classes, trivially on an idele of degree one (ArithmeticGaloisDuality §R02.3.2). The twist
+   by `χ⁻¹` has nonzero inertia invariants exactly when `χ` occurs in the semisimplified action of
+   inertia; so the same characters occur in both, and with them the index of quasi-unipotence.
 4. *Rigidity of the companions.* The adjoint local systems of `ρ_{i,λ,s}` and `ρ_{i,λ′,s}` are
    determinant-finite because `G_{i,λ}` is semisimple, hence pure of weight zero (§5.9a), tame and
    compatible, so their `L`-functions agree. For a tame lisse sheaf `A` on the open `X°_s`, pure of
@@ -1609,18 +1622,21 @@ The route of Esnault–Groechenig and Klevdal–Patrikis has five steps, with th
    `H^i(X°_s̄, A)` has weights `≥ i`. The cokernel is a boundary term: on the complement `U_s` of the
    singular locus of the boundary, `j_{s,!*} A` restricts to `a_{s,*} A` for `a_s : X°_s → U_s`, and
    `R¹a_{s̄,*} A` has weights `≥ 2`, as seen on curves where `A` is tame (Esnault–Groechenig,
-   Lemma 3.4, EG18 line 410, through DeligneWeightsAndPurity §7.8 and duality). Hence the companions
+   Lemma 3.4, through DeligneWeightsAndPurity §7.8 and duality). Hence the companions
    are again `G`-cohomologically rigid, `G`-irreducible and pairwise non-conjugate (Klevdal–Patrikis,
    Proposition 6.2(2)–(3)).
 5. *Return to `ℂ`.* Pull the companions back along the tame specialization surjection
-   (gap:tame-specialization) and transport them by the Betti–étale comparison (ComplexComparisonPartII
+   (InverseGaloisAndArithmeticFundamentalGroups §IG.1.5) and transport them by the Betti–étale
+   comparison (ComplexComparisonPartII
    §C6.3, `artinComparison`): they are `N = #S(G, h)` distinct members of `S(G, h)` with values in
-   `G(ℤ̄_{λ′})`, hence all of them, so every member is integral at `λ′` (Klevdal–Patrikis, §6.2,
-   KP20 line 761).
+   `G(ℤ̄_{λ′})`, hence all of them, so every member is integral at `λ′` (Klevdal–Patrikis, §6.2).
 
-*Needs:* §§1.4, 5.9, 5.9a; gap:curve-companions; gap:tame-specialization;
-InverseGaloisAndArithmeticFundamentalGroups §IG.1.3; DeligneWeightsAndPurity §§7.8, 8.14, 8.19;
-ComplexComparisonPartII §C6.3; ArithmeticGaloisRepresentations §1.11; LanglandsParameterStacks
+*Needs:* §§1.4, 5.9, 5.9a; GlobalShtukasAndFunctionFieldLanglands §§6.1, 6.6;
+AutomorphicLFunctionsAndLocalFactors §§AL.3.10.3, AL.3.10.4, AL.3.10.13; ArithmeticGaloisDuality
+§R02.3.2; InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5;
+DeligneWeightsAndPurity §§7.8,
+8.14, 8.19; ComplexComparisonPartII §C6.3; ArithmeticGaloisRepresentations §§1.11, 5.13;
+LanglandsParameterStacks
 §2.2; ResolutionOfSingularitiesCharacteristicZero §6.2; SchemeAndStackFoundations Layer 0.
 
 **Checks.**
@@ -1661,7 +1677,7 @@ lattice with its full parabolic structure enters, never a coarsened structure or
 Prove that a representation `ρ : Γ → GL_m(O_K)`, `K` a number field, whose scalar extension
 `ρ ⊗_{O_K, ι} ℂ` is unitary for every field embedding `ι : K → ℂ`, the real embeddings included, has
 finite image, since its image is discrete in a compact group (Landesman–Litt 2022, Lemma 7.2.1,
-p. 51, LL22 lines 1908–1911). Deduce: on an analytically very general
+p. 51). Deduce: on an analytically very general
 hyperbolic pointed curve of genus `g`, an `O_K`-local system with infinite monodromy all of whose
 complex conjugates underlie complex PVHS has rank at least `2√(g + 1)` (Landesman–Litt 2022,
 Theorem 1.2.5, p. 3), and a local system of geometric origin with infinite monodromy has dimension at
@@ -1679,6 +1695,57 @@ least `2√(g + 1)` (Landesman–Litt 2022, Corollary 1.2.7, p. 3). *Needs:* §�
   hypothesis of the finiteness criterion fails there, as it must.
 - `g = 0`: the bound `2√1 = 2` forces rank one, where variations are unitary.
 
+### 5.12 Normality of the connected monodromy group
+
+Prove: let `S` be a smooth connected complex algebraic variety, `V` a polarized integral variation of
+Hodge structure on `S^an` (ShimuraData §3.4) and `s ∈ S^an` a Hodge-generic point, one at which the
+Mumford–Tate group `M = MT(V_(ℚ,s))` of ShimuraData §1.2 contains the parallel transport of the
+Mumford–Tate group of every fibre over a neighbourhood of `s`. Let `H` be the identity component of
+the Zariski closure in `GL(V_(ℚ,s))` of the image of the monodromy representation of `π₁(S^an, s)`.
+Then `H` is semisimple and is a normal subgroup of the derived group `M^der` of the connected
+reductive group `M` (ShimuraData §§1.3–1.4). This is André's theorem (André, §5, Theorem 1, p. 10,
+for polarizable good variations of mixed Hodge structure, with the semisimplicity of `H` in the pure
+case as Corollary 1, p. 11), used by Lawrence–Sawin in the proof of their Lemma 6.2, p. 64. The
+points that are not Hodge-generic lie in a countable union of proper closed analytic subsets of
+`S^an`, by the closedness of Hodge loci (ShimuraData §3.19, applied to the weight-zero Tate twists of
+the tensor constructions of `V`), so Hodge-generic points are dense, and parallel transport along
+any path between two of them carries one Mumford–Tate group onto the other. Route: replacing `S` by
+a dense affine open subset, whose fundamental group surjects onto that of `S`, and by the connected
+finite étale cover on which the monodromy lies in `H(ℚ)`, changes neither `H` nor `M`. (i) A Hodge
+tensor of `V_s` stays of
+type `(0,0)` along every path; after scaling it is integral, its transports have the same
+polarization norm, and by the positivity of ShimuraData §3.3 they form a finite set, so a subgroup of
+finite index of the monodromy fixes it; as the reductive group `M` is the subgroup fixing its Hodge
+tensors, `H ⊂ M`. (ii) The monodromy permutes the Mumford–Tate groups of the Hodge-generic points of
+the universal cover, which all equal `M` after transport, so it normalizes `M` and `M^der`; the
+`M^der`-invariants of each tensor construction of `V` form a subvariation whose generic Mumford–Tate
+group is a quotient of the torus `M/M^der`, so its period map is constant, its monodromy preserves a
+polarized Hodge structure and a lattice and is finite, and `H` maps trivially to `M/M^der`: `H ⊂ M^der`.
+(iii) By the theorem of the fixed part (§5.4), applied to the tensor constructions of `V`, which are
+polarized and so admissible, the `H`-invariants of each form a sub-Hodge structure of the fibre, so
+`M` preserves them; the same theorem with the orthogonal splitting of ShimuraData §3.3 makes the
+local system semisimple and `H` reductive, so `H` is the subgroup fixing those invariants and `M`
+normalizes `H`. A connected normal subgroup of the semisimple group `M^der` is semisimple.
+*Needs:* §5.4; ShimuraData §§1.2–1.4, 3.3–3.4, 3.19.
+
+**Checks.**
+
+- For a constant variation `H` is trivial, a normal subgroup of every `M^der`.
+- For the Legendre family `y² = x(x − 1)(x − λ)` over `ℙ¹ ∖ {0, 1, ∞}` and its `H¹`, the monodromy
+  is, in a suitable basis, generated by the local monodromies `[[1, 2], [0, 1]]` at `0` and
+  `[[1, 0], [−2, 1]]` at `1`: it is the subgroup of index two in `Γ(2)` of matrices with diagonal
+  entries `≡ 1 mod 4`, which does not contain `−1`. It is not `Γ(2) = {±1} × F₂` itself, which needs
+  three generators, whereas the fundamental group of the base is free of rank two. It has finite
+  index in `SL₂(ℤ)`, so it is Zariski dense in `SL₂`, and at a point without complex multiplication
+  `M = GL₂`, so `H = SL₂ = M^der`.
+- Hodge-genericity is needed: at `λ = −1` the curve `y² = x³ − x` has complex multiplication by
+  `ℤ[i]`, its Mumford–Tate group is the torus `Res_(ℚ(i)/ℚ) 𝔾_m`, whose derived group is trivial,
+  and `H = SL₂` is not contained in it.
+- Integrality is needed: the rank-two rational variation of weight `0` and type `(0,0)` on `𝔾_m`,
+  polarized by `x² + y²`, with monodromy the rotation `[[3/5, −4/5], [4/5, 3/5]]` of infinite order,
+  has `H = SO(2)` and trivial Mumford–Tate group; the eigenvalues `(3 ± 4i)/5` are not algebraic
+  integers, so no lattice is stable.
+
 ### Examples
 
 - For the universal curve over a level cover of `M_{g,1}` and `V` trivial of rank one, §5.6 says
@@ -1690,14 +1757,16 @@ least `2√(g + 1)` (Landesman–Litt 2022, Corollary 1.2.7, p. 3). *Needs:* §�
 
 ### Dependencies
 
-Layers 1–2 and 4; ComplexComparisonPartII §§C5.2, C5.6, C6.3 and gap:local-system-direct-images;
+Layers 1–2 and 4; ComplexComparisonPartII §§C5.2, C5.6, C6.3 and C6.7;
 Completed/HodgeStructures; ShimuraData §§3.1–3.3; MixedHodgeModulesAndIrregularHodgeTheory
 §§3.1–3.3, 5.6; LefschetzPencilsAndVanishingCycles §1.5; ComplexKahlerGeometry K4–K5;
 ComplexCurveModuli D3.4;
 ArithmeticGaloisRepresentations §1.11; LanglandsParameterStacks §2.2; SchemeAndStackFoundations
 §2.2; ResolutionOfSingularitiesCharacteristicZero §6.2; AutomorphicLFunctionsAndLocalFactors
-§§AL.3.10.13–AL.3.10.14 and gap:curve-companions; DeligneWeightsAndPurity §§5.5, 7.8, 8.14, 8.19;
-InverseGaloisAndArithmeticFundamentalGroups §IG.1.3 and gap:tame-specialization.
+§§AL.3.10.3, AL.3.10.4 and AL.3.10.13–AL.3.10.14; GlobalShtukasAndFunctionFieldLanglands §§6.1, 6.2
+and 6.6; ArithmeticGaloisRepresentations §5.13; ArithmeticGaloisDuality §R02.3.2;
+DeligneWeightsAndPurity §§5.5, 7.8, 8.14, 8.19;
+InverseGaloisAndArithmeticFundamentalGroups §§IG.1.3 and IG.1.5. Section 5.12 uses ShimuraData §§1.2–1.4, 3.3–3.4 and 3.19.
 
 ## Layer 6: higher Prym representations and the Putman–Wieland property
 
@@ -1851,7 +1920,7 @@ compact Poincaré duality transfers subspace bounds to compact `H₁` (Landesman
 Theorem 7.2.1, pp. 37–38). Refining to a finite étale cover of the base with `π₁`-image in a given
 finite-index `Γ′` makes the comparison `Γ′`-equivariant. *Needs:* §§4.4, 4.5, 6.1;
 InverseGaloisAndArithmeticFundamentalGroups §IG.5.4; AlgebraicTopology Layer 6;
-gap:local-system-direct-images.
+ComplexComparisonPartII §C6.7.
 
 **Checks.**
 
@@ -1904,7 +1973,7 @@ subgroup of `Γ` has finite index in `prymStabilizer φ`. Its case of a line `W 
 Prove that if every irreducible complex representation of a finite group `H` has dimension `< g`,
 then `PW(H, g, b, p)` holds for all `b, p ≥ 0`: a fixed vector of a finite-index `Γ′` projects to a
 nonzero fixed line in some isotypic component, contradicting `2g − 2 dim σ ≥ 2` (Landesman–Litt,
-Corollary 7.2.3, p. 36, LL24 line 1481). In the algebraic form of the Lean file,
+Corollary 7.2.3, p. 36). In the algebraic form of the Lean file,
 `putmanWieland_of_irreducible_dim_lt`: for all `g, n ≥ 0`, a finite group `H` such that every
 irreducible representation of `H` on `Fin d → ℂ` has `d < g`, a surjection
 `φ : surfaceGroup g n → H`, a subgroup `Γ′ ≤ prymStabilizer φ` of finite relative index and an
@@ -1971,7 +2040,7 @@ file this is `higherPrym_rank_bound` for the line `W = ℂ f` of a class `f` of
 Layers 0, 4 and 5; InverseGaloisAndArithmeticFundamentalGroups §IG.5.4; AlgebraicTopology Layers 2,
 5 and 6; RepresentationTheory/CharacterTheory Layer 2; Mathlib `isotypicComponent`,
 `MulAut.conjNormal`; Tau Ceti `TauCeti.sum_characterDegree_sq_eq_card`;
-gap:local-system-direct-images.
+ComplexComparisonPartII §C6.7.
 
 ## Layer 7: unitary rigidity, integrality and the unitary case
 
@@ -2019,10 +2088,10 @@ conjugate of a multitwist about pairwise disjoint simple closed curves with nonn
 Construct `C̄` by blowing up boundary strata of `M̄_{g,n+1}` to a strict normal crossings
 compactification `M̄′`, normalizing in the function field of `C°`, and taking a log resolution that
 is an isomorphism over `C°` (Landesman–Litt, proof of Lemma 8.3.3, p. 40, with the compactification
-paragraph replaced as in the authors' erratum, LL-P04 line 2848). The monodromy around a
+paragraph replaced as in the authors' erratum). The monodromy around a
 boundary divisor of `M̄_{g,n+1}` is the Dehn twist about the vanishing cycle of the node, and the
 inertia of the exceptional divisor over a boundary stratum is generated by the multitwist about the
-curves of its dual graph (Li–Litt–Salter–Srinivasan, Lemma 2.1.1, LLSS20 line 321, stated for
+curves of its dual graph (Li–Litt–Salter–Srinivasan, Lemma 2.1.1, stated for
 `M̄_g`; the pointed case is the same local computation at a normal-crossings stratum); a meridian of a
 component of `C̄ ∖ C°` maps to a product of nonnegative powers of the meridians of the components of
 `M̄′ ∖ M_{g,n+1}` through its image. *Needs:* §§0.3, 2.4; SchemeAndStackFoundations §4.15
@@ -2346,6 +2415,8 @@ Remark 1.6.3). Under `FreeGroup.lift`, precomposition with these is the operatio
 route is Nielsen reduction of a basis. The transvection is Tau Ceti's
 `TauCeti.FreeGroup.nielsenMul x₁ x₂ _ 1`, the automorphism `x₁ ↦ x₁ x₂` fixing the other generators.
 *Needs:* Mathlib `FreeGroup`, `FreeGroup.lift`; Tau Ceti `TauCeti.FreeGroup.nielsenMul`.
+
+*In Tau Ceti:* `TauCeti.FreeGroup.closure_nielsenGenerators_eq_top`, `TauCeti.FreeGroup.closure_invertAut_fin_one_eq_top`.
 
 **Checks.**
 
@@ -2738,7 +2809,7 @@ which fails because the commutator `I/I² × I/I² → I²/I³` is nonzero for a
 Prove that for `g ≥ 2`, `H¹(Mod_{g,*}; H₁(Σ_g; ℤ))` is infinite cyclic, generated by the class of
 Morita's crossed homomorphism `f`, whose image under restriction to the point-pushing subgroup is
 `2 − 2g` times the generator of `Hom(π₁(Σ_g), H₁(Σ_g))^{Mod_g} ≅ ℤ` given by the intersection pairing
-(Morita 1989, Proposition 6.4, p. 804, Mor89 line 886). Over `ℚ` the corresponding non-split
+(Morita 1989, Proposition 6.4, p. 804). Over `ℚ` the corresponding non-split
 extension `0 → H₁(Σ_g, ℚ) → W → ℚ → 0` restricts on the point-pushing subgroup, after rescaling by
 `1/(2 − 2g)`, to the representation `U` of §12.1 (Landesman–Litt, Example 10.1.6(3), p. 51). The
 surface example §12.1 does not depend on this global extension. *Needs:* §§0.3, 1.1, 12.1.
@@ -2775,12 +2846,12 @@ non-split examples. *Needs:* §2.1.
 
 **12.6 Rank two in genus at least two.**
 Prove that for `g ≥ 2` and every `n ≥ 0`, every MCG-finite representation `π₁(Σ_{g,n}) → GL₂(ℂ)` has
-finite image (Landesman–Litt, Remark 10.2.2, p. 52, LL24 line 2192). Reducible ones are sums of
-finite characters by Cousin–Heu, Theorem B (CH19 line 268, for actual conjugacy classes
+finite image (Landesman–Litt, Remark 10.2.2, p. 52). Reducible ones are sums of
+finite characters by Cousin–Heu, Theorem B (for actual conjugacy classes
 `Hom(π₁, GL₂(ℂ))/GL₂(ℂ)` and orientation-preserving mapping classes). For irreducible `ρ`, the
 determinant is a finite character (§3.3) with a finite-order square root `χ` (the abelianization is
 free abelian); `ρ ⊗ χ⁻¹` lands in `SL₂(ℂ)` and is MCG-finite on the finite-index stabilizer of `χ`,
-hence finite by Biswas–Gupta–Mj–Whang, Theorem A (BGMW17 line 53, for semisimple representations
+hence finite by Biswas–Gupta–Mj–Whang, Theorem A (for semisimple representations
 of surfaces of genus `≥ 2` with any number of punctures). These two classification theorems are
 part of this target. For `g = 2, 3` this goes beyond §9.3, which needs `r² < g + 1`. In the algebraic
 form of the Lean file, `rankTwo_mcgFinite_finite_image`: for `g ≥ 2`, all `n ≥ 0` and
@@ -2800,8 +2871,8 @@ image is finite; it is equivalent to the topological form as for §9.3 (§2.1). 
 Prove that there is a real constant `C > 1` such that for every `g ≥ 2` there are a rank
 `r ≤ C^g` and a semisimple MCG-finite representation `π₁(Σ_g) → GL_r(ℂ)` with infinite image; the
 constant comes first and does not depend on `g` (Landesman–Litt, Example 10.2.4, p. 52;
-Koberda–Santharoubane, Corollary 4.5, KS16 line 552, with one prime `p` for all genera, KS16
-lines 546–550). One route: for an odd prime `p ≫ 0` the integral quantum `SO(3)` representation
+Koberda–Santharoubane, Corollary 4.5, with one prime `p` for all genera by
+their §4.4). One route: for an odd prime `p ≫ 0` the integral quantum `SO(3)` representation
 `ρ_p` of the pointed mapping class group `PMod(g, 1)` restricts on the point-pushing subgroup to a
 projective representation into `PGL_d(ℂ)`, `d ≤ C₀^g`, whose image contains a nonabelian free group
 (Koberda–Santharoubane, Corollaries 4.3 and 4.4; Biswas–Koberda–Mj–Santharoubane, Theorem 5.1);
@@ -2880,6 +2951,8 @@ Layers 0–3, 5 and 9; Mathlib `FreeGroup`.
   rank bound and the Putman–Wieland theorem for small groups.
 - Roadmaps on rigid local systems and variations of Hodge structure use Layer 5's rank bound,
   Artinian vanishing and rigidity on versal families, and Layer 1's representation schemes.
+- MordellLawrenceVenkateshPartII §§3.1–3.2 and AbelianSchemesAndArithmeticModuliPartII B3.11 use
+  §5.12's normality of the connected monodromy group, with the theorem of the fixed part of §5.4.
 
 ## Worked examples
 
@@ -2985,8 +3058,9 @@ It also owns the following foundational targets:
   ComplexCurveModuli D5–D8;
 - the Ehresmann fibration theorem for proper holomorphic submersions, the relative Betti local
   systems, Deligne's regular-singular theory with the canonical logarithmic extension and residue
-  normalization, Riemann existence and the Artin comparison: ComplexComparisonPartII §§C5.2, C5.6,
-  C6.0–C6.3;
+  normalization, Riemann existence and the Artin comparison, and the direct images of local systems
+  of `A`-modules along smooth fibre bundles with the projection formula: ComplexComparisonPartII
+  §§C5.2, C5.6, C6.0–C6.3 and C6.7;
 - arithmetic representations of geometric étale fundamental groups, exactness of the étale
   sequence of the universal punctured curve with its moduli outer action, Artin neighbourhoods as
   `K(π, 1)` spaces with their cohomology comparisons, density of topological fundamental groups of
@@ -3006,11 +3080,15 @@ It also owns the following foundational targets:
   §6.2;
 - L. Lafforgue's global Langlands correspondence for `GL_r` over function fields at every level:
   AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 (*Leveled shtukas and ramified rank induction*),
-  with the compatible systems on curves it implies requested there (gap:curve-companions); weights,
+  with the local factors, strong multiplicity one and rank-one reciprocity of §§AL.3.10.3–AL.3.10.4;
+  the compact degree-zero idele class group of a global function field and its splitting by the
+  degree: ArithmeticGaloisDuality §R02.3.2;
+  coefficient fields and companions on curves: GlobalShtukasAndFunctionFieldLanglands §§6.1, 6.2
+  and 6.6; weights,
   purity, geometric semisimplicity and monodromy of lisse sheaves over finite fields:
   DeligneWeightsAndPurity §§5.5, 7.8, 8.14 and 8.19; tame and prime-to-`p` specialization of
   fundamental groups: InverseGaloisAndArithmeticFundamentalGroups §§IG.1.2–IG.1.3, with the
-  surjection onto the tame group requested there (gap:tame-specialization);
+  surjection onto the tame group of §IG.1.5;
 - local coefficients, relative homology, cup and cap products, Poincaré duality and the
   intersection pairing, transfer for finite covers and Serre fibrations: AlgebraicTopology
   Layers 1, 2, 5 and 6; the homotopy exact sequence of a Serre fibration: DGFloer Layer 1
@@ -3070,6 +3148,8 @@ Conjecture 10.2.8 are not targets of this roadmap.
   value `0` encodes infinite relative index. `MulAut.conjNormal`
   (`Mathlib/GroupTheory/GroupAction/ConjAct.lean`): conjugation `k ↦ x k x⁻¹` on a normal subgroup,
   through which `prymIsotypic` reads the deck-group action on `Hom(ker φ, ℂ)`.
+- `IsFreeGroup.commute_iff_exists_zpow` (`Mathlib/GroupTheory/FreeGroup/Center.lean`): two elements
+  of a free group commute exactly when both are integer powers of one element (used in §0.2).
 - `Matrix.GeneralLinearGroup` (`Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean`),
   including rank zero; Mathlib's projective linear group `PGL`.
 - `Representation.IsIrreducible` (`Mathlib/RepresentationTheory/Irreducible.lean`), the simple
@@ -3097,7 +3177,7 @@ Conjecture 10.2.8 are not targets of this roadmap.
   path-connectedness together with the vanishing of the homotopy groups in degrees at least two (no
   CW structure is part of the predicate), the form in which the asphericity of Artin neighbourhoods
   (§IG.3.1) is consumed in §4.1, and that of the punctured fibres of a versal family
-  (MordellLawrenceVenkatesh §5.15) by gap:local-system-direct-images.
+  (MordellLawrenceVenkatesh §5.15) by ComplexComparisonPartII §C6.7.
 - `TauCeti.TopCat.serreFibrations` (`TauCeti/Topology/Homotopy/SerreFibration/Basic.lean`), the
   morphisms of `TopCat` with the homotopy lifting property for all discs, and
   `TauCeti.TopCat.mem_serreFibrations_of_exists_trivialization`
@@ -3107,12 +3187,9 @@ Conjecture 10.2.8 are not targets of this roadmap.
   family.
 - `TauCeti.socle` and `TauCeti.isSemisimpleModule_socle` (`TauCeti/RingTheory/SimpleModule/Socle.lean`):
   the socle as the supremum of simple submodules, and its semisimplicity.
-- `IsFreeGroup.commute_iff_exists_common_zpow` (`TauCeti/GroupTheory/FreeGroup/Commuting.lean`): two
-  elements of a free group commute exactly when both are integer powers of one element, used for the
-  non-inversion property of peripheral loops in §0.2; `TauCeti.FreeGroup.nielsenMul`
-  (`TauCeti/GroupTheory/FreeGroup/Nielsen.lean`): the automorphism `a ↦ a bⁿ` of a free group fixing
-  the other generators, the transvection among the Nielsen generators of §9.6. The generation
-  theorem itself is not at the pin.
+- `TauCeti.FreeGroup.nielsenMul`
+  (`TauCeti/GroupTheory/FreeGroup/Nielsen/Basic.lean`): the automorphism `a ↦ a bⁿ` of a free group fixing
+  the other generators, the transvection among the Nielsen generators of §9.6.
 - `ContRepresentation.IsUnitary.isSemisimpleRepresentation`
   (`TauCeti/RepresentationTheory/Continuous/InvariantComplement.lean`): a finite-dimensional unitary
   representation of an arbitrary group is semisimple.
@@ -3259,10 +3336,10 @@ and `deligneRiemannHilbert`. §C6.0: `complexAlgebraicTopology`;
 §C6.1: `topologicalCoefficientComparison` (finite coefficient rings); §C6.2: `riemannExistence`;
 §C6.3: `artinComparison`.
 
-What ComplexComparisonPartII must provide (gap:local-system-direct-images): extend §C6.1's
-dictionary between `TauCeti.LocalCoefficientSystem` and locally constant sheaves to coefficients in
-`ℂ` and in finite-dimensional commutative `ℂ`-algebras, and for a smooth fibre bundle `f : T → S`
-of manifolds and a locally constant sheaf `V` of finite free `A`-modules on `T` prove that
+§C6.7, *Direct images of local systems along fibre bundles*, extends §C6.1's dictionary between
+`TauCeti.LocalCoefficientSystem` and locally constant sheaves to coefficients in `ℂ` and in
+finite-dimensional commutative `ℂ`-algebras `A`, and for a smooth fibre bundle `f : T → S` of
+manifolds and a locally constant sheaf `V` of finite free `A`-modules on `T` proves that
 `R^q f_* V` is locally constant with stalk `H^q(f⁻¹(s), V)`, equal to the group cohomology of the
 fibre group when the fibre is a `K(π, 1)`, together with the projection formula
 `R^q f_*(V ⊗_A f^*W) ≅ R^q f_* V ⊗_A W` for a local system `W` of finite free `A`-modules on `S`.
@@ -3295,13 +3372,14 @@ families with specified topological monodromy* (a chart dominant and étale over
 `H`-cover of its universal punctured curve with prescribed topological monodromy, and the refinement
 carrying a section).
 
-What InverseGaloisAndArithmeticFundamentalGroups must provide (gap:tame-specialization): in the
-setting of §IG.1.3's *Tame specialization with a relative boundary*, prove that the specialization
-homomorphism `π₁^ét(U_η̄) → π₁^t(U_s̄)` onto the tame fundamental group of the special fibre (§IG.1.2)
-is surjective, compatibly with the prime-to-`p` identification (Klevdal–Patrikis, §5.2, footnote 3,
-KP20 line 549, and its use in §6.2, KP20 line 761). In residue characteristic zero it
-is the identification itself; for an ordinary elliptic curve over `ℤ_p^{ur}` with `U = X` it is
-surjective but not injective on maximal pro-`p` quotients (`ℤ_p² → ℤ_p`).
+§IG.1.5, *Tame specialization onto the tame group*: in the setting of §IG.1.3's *Tame
+specialization with a relative boundary*, in every relative dimension, the specialization
+homomorphism `π₁^ét(U_η̄) → π₁^t(U_s̄)` onto the tame fundamental group of the special fibre (for a
+relative curve the tame group of §IG.1.2) is surjective, compatibly with the prime-to-`p`
+identification (Klevdal–Patrikis, §5.2, footnote 3, and its use in §6.2). In residue
+characteristic zero it is the identification itself; for an ordinary elliptic
+curve over `ℤ_p^{ur}` with `U = X` it is surjective but not injective on maximal pro-`p` quotients
+(`ℤ_p² → ℤ_p`).
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
@@ -3311,7 +3389,10 @@ the generated subgroup is completely reducible; for `GL(V)` complete reducibilit
 semisimplicity). This needs no integrality: an orbit in a closed `G`-stable subscheme of `G(k)ⁿ` is
 closed there exactly when it is closed in `G(k)ⁿ`. Its *Reductive quotients over fields and DVRs*
 is stated for integral affine varieties and is used here only through LanglandsParameterStacks
-§2.2.
+§2.2. §5.13, *Function fields over finite fields*, its recognition statement (two continuous
+representations of the fundamental group of a smooth curve over `𝔽_q`, `ℓ ≠ p`, with the same
+Frobenius characteristic polynomials at its closed points have isomorphic semisimplifications), is
+used in §5.10, step 3.
 
 ### From TauCetiRoadmap.LanglandsParameterStacks
 
@@ -3353,18 +3434,38 @@ character, unramified outside `supp D`, and irreducible rank-`r` lisse `ℚ̄_�
 Satake parameters and local factors at every place; the sheaves it constructs are pure of weight
 zero.
 
-What AutomorphicLFunctionsAndLocalFactors must provide (gap:curve-companions): deduce from
-§AL.3.10.13's `GL_r` correspondence that for an irreducible lisse `ℚ̄_ℓ`-sheaf `E` of rank `r ≥ 1`
-with finite-order determinant on a smooth geometrically connected curve over `𝔽_q`, the
-characteristic polynomials of the geometric Frobenius elements at closed points have coefficients in
-one number field, their roots are pure of weight zero and are units at every finite place not above
-`p`, and for every finite place `λ′ ∤ p` of `ℚ̄` and isomorphism of the coefficient fields there is
-an irreducible lisse `ℚ̄_{λ′}`-sheaf with finite-order determinant and the same Frobenius
-characteristic polynomials whose Frobenius-semisimplified Weil–Deligne representation at every point
-of the boundary is isomorphic to that of `E`, so tameness and the orders of the eigenvalues of local
-monodromy are the same (Drinfeld 2012, Remark 1.2, Dri12 line 27, for the companions on curves;
-Klevdal–Patrikis, proof of Proposition 6.2(1) and (4), KP20 lines 694–725, for the local
-compatibility at the boundary).
+§AL.3.10.3, *Function-field local factors, multiplicity one and converse theorem* (at every place
+of `𝔽_q(X)` the local `L`- and `ε`-factors of `ℓ`-adic representations, with the Artin conductor
+`Sw + dim V − dim V^I` read off from the `ε`-factor by its norm-twist law, and strong multiplicity
+one over `𝔽_q(X)`), and §AL.3.10.4, *Ramified rank-one curve reciprocity* (finite-order idele-class
+characters of every modulus are rank-one lisse sheaves, with their local factors at every place).
+§5.10, step 3, compares two companions on a curve at its boundary points through these and the
+matching of local factors in §AL.3.10.13 (Klevdal–Patrikis, proof of Proposition 6.2(1) and (4),
+for the comparison at the boundary).
+
+### From TauCetiRoadmap.ArithmeticGaloisDuality
+
+§R02.3.2, *Global function fields: class-field inputs*, its target *Function-field places, ideles
+and `S`-units* (for a global function field `F`: the idele group as the restricted product of the
+`F_v^×` with respect to the `O_v^×`, the idele class group, the degree, which is onto `ℤ`, the
+compactness of the degree-zero idele classes, and the splitting of the idele classes as the
+degree-zero classes times `ℤ` once an idele of degree one is chosen). §5.10, step 3, uses it to
+extend a finite-order character of `O_v^×` at a boundary point to a finite-order idele-class
+character.
+
+### From TauCetiRoadmap.GlobalShtukasAndFunctionFieldLanglands
+
+§6.1, *Constant twists and coefficient fields* (an irreducible lisse `ℚ̄_ℓ`-sheaf on a smooth curve
+over `𝔽_q` whose Frobenius eigenvalues are algebraic and units at every finite place not above `p`
+has finite-order determinant after a constant twist by a scalar of the same kind), §6.2, *Compatible
+systems on curves* (for an irreducible lisse `ℚ̄_ℓ`-sheaf of rank `r ≥ 1` with finite-order
+determinant on a smooth curve over `𝔽_q`, the Frobenius characteristic polynomials have coefficients
+in one number field, their roots are pure of weight zero and units at every finite place not above
+`p`, and for every finite place `λ′ ∤ p` there is an irreducible `λ′`-adic companion with the same
+polynomials), and §6.6, *Semisimple companions on open curves* (the same for a semisimple sheaf
+whose Frobenius eigenvalues are algebraic units away from `p`, its companion being the sum of the
+companions of its constituents). Section 5.9a uses §6.2 on curves (Drinfeld 2012, Remark 1.2), and
+§5.10, step 3, uses §§6.1 and 6.6.
 
 ### From TauCetiRoadmap.DeligneWeightsAndPurity
 
@@ -3418,7 +3519,7 @@ and states the theorem of the fixed part for real admissible variations with non
 system as its own target. LefschetzPencilsAndVanishingCycles §1.5 (the relative monodromy filtration
 of a nilpotent endomorphism with respect to a finite increasing filtration, unique when it exists
 and unchanged by a nonzero scalar multiple of the endomorphism; existence is a hypothesis), used in
-condition (b) of §5.4's admissibility.
+condition (b) of §5.4's admissibility. Section 5.12 uses ShimuraData §1.2 (Mumford–Tate groups), §§1.3–1.4 (connectedness and, for polarizable structures, reductivity), §3.3 (the orthogonal splitting of a polarized rational variation), §3.4 (polarized integral variations) and §3.19 (the closedness of Hodge loci, for the density of Hodge-generic points).
 
 ### From TauCetiRoadmap.RepresentationTheory
 
@@ -3501,6 +3602,11 @@ and Schur multipliers of finite groups). Schur's lemma itself is Mathlib's (*Fro
 - **LL19** B. Lawrence, D. Litt, *Representations of surface groups with universally finite mapping
   class group orbit*; [arXiv:1907.03941v3](https://arxiv.org/abs/1907.03941v3).
 - **Kat96** N. M. Katz, *Rigid Local Systems*, Annals of Mathematics Studies 139, Princeton (1996).
+- **LS** B. Lawrence, W. Sawin, *The Shafarevich conjecture for hypersurfaces in abelian varieties*;
+  [arXiv:2004.09046v5](https://arxiv.org/abs/2004.09046v5). Page numbers are those of this version.
+- **And92** Y. André, *Mumford–Tate groups of mixed Hodge structures and the theorem of the fixed
+  part*, Compositio Math. 82 (1992), 1–24;
+  [Numdam](https://www.numdam.org/item/CM_1992__82_1_1_0/).
 
 ### Corrections to the sources
 

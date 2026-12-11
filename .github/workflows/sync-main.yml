@@ -4,7 +4,7 @@ name: Sync main
 #
 # Three things are written to `main` without a pull request of their own: the `area` dropdowns of
 # the issue templates and the README's roadmap list (check_roadmap_areas.py), the umbrellas
-# (gen_umbrella.py), and the generated progress reports. Each such move makes the merge queue
+# (gen_umbrella.py) with the goals' items files (gen_goals.py), and the generated progress reports. Each such move makes the merge queue
 # rebuild every candidate. So they are prepared here together and land together: the regenerated
 # files as one commit, the waiting reports as a second on top of it, `main` moved once to both.
 #
@@ -32,8 +32,10 @@ on:
     paths:
       - "TauCetiRoadmap/**"
       - "umbrellas/**"
+      - "goals/**"
       - ".github/scripts/check_roadmap_areas.py"
       - ".github/scripts/gen_umbrella.py"
+      - ".github/scripts/gen_goals.py"
       - ".github/workflows/sync-main.yml"
   schedule:
     # Whatever a busy queue held back.
@@ -97,6 +99,18 @@ jobs:
           git add umbrellas
           git diff --cached --quiet -- umbrellas || echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # The goals' items files land with the umbrellas, on the same schedule. A problem the check reports
+      # (a cycle nothing sets aside, a root a README no longer defines) is a warning here: the files are
+      # written all the same, and goals.yml fails the next pull request that touches the goals.
+      - name: Regenerate the goals
+        id: goals
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/gen_goals.py --fix || echo "::warning::gen_goals.py reports a problem; see its output"
+          git add goals
+          git diff --cached --quiet -- goals || echo "changed=true" >> "$GITHUB_OUTPUT"
+
       # Writes `subject`, what the generators changed, empty if nothing; `go`, whether anything lands
       # in this run; `hold`, whether the gate is to look at the queue itself before it moves `main`;
       # and `prs`, a JSON list of at most fifty reports for the gate, oldest first.
@@ -114,7 +128,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LISTS: ${{ steps.lists.outputs.changed }}
-          UMBRELLAS: ${{ steps.umbrellas.outputs.changed }}
+          UMBRELLAS: ${{ steps.umbrellas.outputs.changed || steps.goals.outputs.changed }}
           EVENT: ${{ github.event_name }}
           LISTS_WAIT_SECONDS: 7200
           UMBRELLAS_WAIT_SECONDS: 86400
@@ -269,12 +283,12 @@ jobs:
       contents: read
       pull-requests: write
     # Pinned to a full TauCetiProgress SHA, and `progress_ref` must be the SAME SHA.
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@ed07a894796dab44241ca799c147c51017f6c9cb
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
     with:
       runs_on: '"ubuntu-latest"'
       prs: ${{ needs.prepare.outputs.prs || '[]' }}
       onto: ${{ needs.prepare.outputs.onto }}
-      progress_ref: ed07a894796dab44241ca799c147c51017f6c9cb
+      progress_ref: f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
       # `tau-ceti-roadmap-sync`; see progress-merge.yml for why it must be this App.
       app_id: ${{ vars.SYNC_BOT_APP_ID }}
       hold_while_queue_busy: ${{ needs.prepare.outputs.hold == 'true' }}

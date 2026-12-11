@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ExoticMonoidalStructuresAndAbstractAutomorphicity","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"rigidified triality lift, full S3 x G^3 kernel module with commuting actions, threefold Bernstein balance","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","remaining":"exotic tensor product, Whittaker unit, Whittaker trace and unit symmetry","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"Whittaker and spherical generation, the exotic associator, trace and the generic and spherical algebras","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"49b72f6368129b77ebca88623eb66b1696d7fafe7a6f807cb9d2b342dcc540ae","roadmap":"ExoticMonoidalStructuresAndAbstractAutomorphicity","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: ExoticMonoidalStructuresAndAbstractAutomorphicity
+
+This file documents the status of the ExoticMonoidalStructuresAndAbstractAutomorphicity roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Work so far covers the opening sections of three layers. The triality symplectic action, the transpose right action, weak symmetric tensor data and the idempotent coherence theorem are in place, and the triality kernel has its explicit generator formulas. The kernel is not yet a full S₃ ⋉ G³-module, and nothing past the local foundations has begun: no exotic product, Whittaker unit, Bernstein centre or adelic theory.
+
+### Named results
+
+- **The idempotent coherence theorem**: in a unit-free tensor category with a pentagon associator, an automorphism of P that intertwines an isomorphism P ⊗ P ≅ P and measures its failure of associativity is the identity ([`eq_id_of_defect`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Semigroupal.html#TauCeti.SemigroupalStructure.eq_id_of_defect)). The dual form for an invertible comultiplication is also proved ([`eq_id_of_codefect`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Semigroupal.html#TauCeti.SemigroupalStructure.eq_id_of_codefect)).
+- **The stabiliser of the triality form**: an element of GL₂ ≀ S₃ preserves the form on M₂ ⊗ R² exactly when the determinants of its three matrices multiply to one, so the stabiliser is S₃ ⋉ H ([`compl₁₂_symplecticForm_representation_eq_iff`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/GL2/Triality/SymplecticAction.html#TauCeti.GL2Triality.compl₁₂_symplecticForm_representation_eq_iff)).
+- **Triality as a tensor cube**: identifying M₂ ⊗ R² with the triple tensor power of R² intertwines the triality representation with the tensor cube of the standard representation ([`tripleTensorEquiv_representation`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/GL2/Triality/Action.html#TauCeti.GL2Triality.tripleTensorEquiv_representation)).
+- **The middle Weyl operator squares to −I**: for the self-dual measure, the |y|²-scaled negative Fourier transform on the kernel squares to the reflection m ↦ −m, and so is a bijection ([`middleWeyl_middleWeyl`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/GL2/Triality/MiddleWeyl.html#TauCeti.GL2Triality.middleWeyl_middleWeyl)).
+- **Partial Fourier inversion**: transforming a function in S(V × X) in its first variable for (μ, B) and then for a dual measure and B.flip returns the function ([`compactlySupportedPartialFourier_compactlySupportedPartialFourier`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/AddChar/PartialFourier.html#LocallyConstant.compactlySupportedPartialFourier_compactlySupportedPartialFourier)).
+
+### Notable definitions and infrastructure
+
+- **Weak symmetric tensor structures and functors**: a tensor bifunctor with unit, involutive symmetry and left unitor, but no associator ([`WeakSymmetricTensorStructure`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/WeakSymmetric.html#TauCeti.WeakSymmetricTensorStructure), [`WeakSymmetricFunctor`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/WeakSymmetric.html#TauCeti.WeakSymmetricFunctor)). The exotic product will live in this setting until the associator of Layer 5 is constructed.
+- **The transpose right action**: an equivalence between smooth left and smooth right representations of GL_n, given by v · g = ρ(gᵀ)v ([`transposeEquiv`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Smooth/Transpose.html#TauCeti.SmoothRep.transposeEquiv)). It turns both inputs of the exotic product into right modules.
+- **The triality kernel space with its generator actions**: S(M₂ × units) with the outer actions of GL₂ × GL₂, the middle mirabolic action and the transpose symmetry ([`KernelSpace`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/GL2/Triality/Kernel.html#TauCeti.GL2Triality.KernelSpace)). The outer and middle mirabolic actions are proved to commute, and the transpose is proved to exchange the two outer actions.
+
+### Roadmap coverage
+
+Layer 0 is partial. The symplectic action of §0.2 is done. Of §0.4, the generator formulas and their basic relations are in place, but not the induced module with three commuting G actions and the S₃ symmetry. The rigidified lift (§0.3) and the threefold Bernstein balance (§0.5) are untouched. This record does not show the interface of the determinant pairing in §0.1 itself, although the triality form built from it is in use. Layer 2 is partial: the transpose action (§2.1) and the weak symmetric tensor data (§2.3) are done, while the exotic product, the Whittaker unit and the trace (§§2.2, 2.4, 2.5) are untouched. Layer 5 is partial: the idempotent coherence theorem (§5.1) is done, and generation, the symmetric monoidal structure, the trace and the algebras (§§5.2–5.6) are untouched. Layers 1, 3, 4 and 6–12 are untouched.
+
+## The frontier
+
+- **Three commuting GL₂ actions on the kernel (§0.4)**: assemble the outer actions, the middle mirabolic action and the middle Weyl operator into a smooth S₃ ⋉ G³-module, and prove that the three copies commute and that S₃ permutes them. The intended route goes through the rigidified lift.
+- **Rigidified triality lift (§0.3)**: the unique lift of the S₃ ⋉ H action to the scalar metaplectic extension, with transpose as the operator of (13). This needs the Weil representation and Schrödinger model from MetaplecticAutomorphicForms.
+- **Threefold Bernstein balance (§0.5)**: show that the Bernstein centre acts identically through all three actions. This needs the transpose-invariant distributions of SmoothRepresentationsOfLocalGroups §SR.3.2.
+- **Exotic tensor product (§2.2)**: the transpose action and the kernel actions are ready. What remains is the smooth balanced tensor product, with colimit preservation and the transpose symmetry. This depends on the smooth-balanced-tensor contract of SmoothRepresentationsOfLocalGroups.
+- **Open triality kernel (§1.1)**: extension by zero from S(G × F×) and its outer and mirabolic stability are within reach. Generation under the middle action needs the mirabolic derivatives of SmoothRepresentationsOfLocalGroups §SR.5.1.
