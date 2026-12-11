@@ -111,6 +111,42 @@ constructions, including zero spaces and degenerate forms. Conformal/Sugawara
 extensions state their noncritical-level, nonzero-level or nondegeneracy hypotheses;
 all-level grading does not assert an all-level conformal extension.
 
+0.3a Compare the maintained affine vacuum with the canonical A6.2 vacuum
+on the actual cyclic induced-module carrier. The source uses the κ-central
+extension with its central generator acting by k; the canonical kκ-extension
+has its central generator acting by 1. Construct mutually inverse maps
+preserving the vacuum and every loop mode, with common central term
+m k κ(x,y) δ_(m+n,0). Use the induced-module universal properties and PBW,
+not division by k or an invertible central-generator rescaling. Extend
+polynomial loop actions to completed positive loops by smoothness, proving
+that each action on a fixed state is a finite sum and respects brackets.
+Preserve the internal grading, finite pieces, negative-degree vanishing and
+vacuum line. Compare all state fields and translation using A6.1's
+uniqueness wherever the source supplies a full reconstruction. The source
+Assembly route assumes k+h≠0; its conditional field map is not an all-level
+supplier. The canonical all-level reconstruction stays with A6.1–A6.2. Keep
+k=0 and the zero Lie algebra in the underlying vacuum/grading comparison.
+
+For the conformal source branch, retain its finite-dimensional complex Lie
+algebra, invariant form, finite basis with dual family, and explicit adjoint
+Casimir identity Σ_a [x_a,[x^a,x]]=2h x. Nondegeneracy alone does not supply
+that identity or identify h with a normalized dual Coxeter number. Under
+k+h≠0 transport ω, c=k dim(g)/(k+h), every Virasoro mode and L(−1), and prove
+that L(0) is the negative affine degree operator on the same grading.
+Prove basis independence and the compatible form rescaling
+(κ,k,h)↦(sκ,k/s,h/s) for s≠0, retaining the same kκ, conformal vector and
+central charge. The generic affine construction and critical undivided
+Sugawara state stay with A6.2; a total inverse at k=−h is not its conformal
+extension. On a nonzero degree-one current state the zero divided candidate
+fails the required L(0) grading law. The original degenerate-form Fock and
+all-level branches of 0.3 remain separate from these conformal hypotheses.
+
+*Needs:* 0.2a–0.3; AffineLieAlgebras A6.1–A6.2 and its actual PBW/vacuum
+suppliers; canonical smooth actions, linear maps and grading. Maintained
+AffineGeneral LieData, Currents, Grading, Assembly, SugawaraEnergy and
+Virasoro at the recorded source pin provide proof provenance for these
+comparisons, not a second supplier or completed native transport.
+
 ## Layer 1: modules, categories and contragredients
 
 **Needs:** Native weak actions/morphisms/restrictions/quotients use the formal VA
