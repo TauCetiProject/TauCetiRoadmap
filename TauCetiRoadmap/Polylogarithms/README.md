@@ -213,6 +213,18 @@ Each argument has norm one. For the Checks write `S_N(w)=∑_{k=1}^N Im(w^k)/k²
 - For real `z≠0,1`, all three arguments are one and `D(z)=0`. The endpoints have `D(0)=D(1)=0` by continuity and are outside the displayed divisions.
 - At `z=(1+i)/2`, the middle argument is `i`; replacing `(1-conj z)/(1-z)` by its inverse reverses that contribution.
 
+### 2.6 Rational injectivity of the weight-two regulator
+
+Let F be a number field and `B(F)_ℚ = B(F)⊗ℚ ⊆ B₂(F)` its rational Bloch kernel, the kernel of the rational boundary; the antisymmetric and exterior kernels of K3BlochGroups §§3.5 and 3.8 have the same rationalization. Prove weightTwoRegulator_injective: the restriction of weightTwoRegulator to `B(F)_ℚ` is injective, so a rational Bloch class is zero exactly when `D` vanishes on its image under every complex embedding. The route composes injective maps. K3BlochGroups §§4.20 and 6.6 give natural isomorphisms `K₃(F)⊗ℚ ≃ K₃^ind(F)⊗ℚ ≃ B(F)_ℚ`; read through them, weightTwoRegulator is by §2.3 a nonzero real multiple of the rational Borel regulator r_Bo,ℚ of BorelRegulators §2.3 followed by the real linear isomorphism from its target to the selected complex coordinates; and BorelRegulators §2.3 makes r_Bo,ℚ injective.
+
+Prove blochRational_restriction_injective: for every algebraic extension E of F, finite or not, the map `B(F)_ℚ → B(E)_ℚ` induced by the inclusion is injective. Every embedding σ:F→ℂ extends to an embedding σ̃:E→ℂ, and by the functoriality of §2.1 the σ-coordinate of a class is the value of blochWignerDesc on the image under σ̃ of its class in `B₂(E)`; a class that vanishes in `B(E)_ℚ` therefore has every coordinate zero, and it is zero by the first statement. The integral Bloch groups of K3BlochGroups §§3.5, 3.8 and 3.13–3.16 become isomorphic after tensoring with ℚ (its §§3.8 and 3.16), so an integral class β of any of them has finite order exactly when weightTwoRegulator vanishes on its rational class, and exactly when its image over an algebraic closure of F has finite order. *Needs:* §§2.1 and 2.3, K3BlochGroups §§3.5, 3.8, 3.13–3.16, 4.20 and 6.6, and BorelRegulators §2.3.
+
+**Checks.**
+
+- Over `ℚ` the target is `ℝ⁰` and `B(ℚ)⊗ℚ=0`, while `B(ℚ)` is cyclic of order six (K3BlochGroups §6.6). The injectivity is rational: an integral version would force `B(ℚ)=0`.
+- Over `ℚ(√−3)` the class `2[w]`, `w=(1+√−3)/2`, lies in the Bloch kernel (§2.1, Checks), and its value at the identity embedding is `2D(w)≈2.0298832`, so it has infinite order. Over `ℚ(ζ₁₂)` its image has the value `2D(w)` at both complex embeddings extending the identity, as the restriction statement requires.
+- For the cubic field `ℚ(x)`, `x³+x−1=0`, one has `1−x=x³`, so `2[x]` is a Bloch cycle. `D` vanishes at the real embedding and is `≈±0.7915833` on the complex pair, so the class has infinite order; a test at the real embedding alone would call it torsion.
+
 ### Examples
 
 For `F=ℚ(i)` the weight-two cycle `[i]₂` has `Z₂=π²D(i)/2=3ζ_F(2)`. This simultaneously checks the selected complex row, discriminant four, exponent two and nonzero rational factor. The same analytic value is the positive volume of `(∞,0,1,i)`.
@@ -1492,6 +1504,8 @@ This layer uses PolylogarithmFunctions and Layers 2–3 and 5 for exact regulato
 Polylogarithms, Part II: the weight-four Zagier theorem (`ZagierConjecturePolylogarithms`) imports the explicit trilogarithmic presentation, the configuration complexes, the projected and triple ratios and Gale duality (§§3.1–3.6), the inductive complexes, the Zagier determinant and its existence and every-family predicates, the explicit weight-four cycles and the obstruction criterion (§§4.1–4.6), and the current and Deligne models of Layer 5. It constructs the weight-four complex, the canonical period and the regulator input, and proves the weight-four theorem with its transfer to inductive cycles. The weight-two and weight-three regulators and explicit rational cycles of §§2.1–3.8 go to the special-value roadmaps built on them, among them HabiroNahmSeries. Consumers needing every-cycle regulator-image containment must use the comparison and lifting hypotheses of §§3.8 and 4.6; existence alone does not supply those hypotheses.
 
 Arakelov-comparison and higher-regulator consumers use the explicit higher Chow chain regulator, its cubical–simplicial homotopy and its universal Chern comparison, with the dictionary in §5.2 fixed. They do not import a freely renormalized current map. Elliptic special-value consumers receive the explicit current and Fourier pairing of §5.18, with its analytic-limit obligation kept separate from the conjectural elliptic Beilinson statement.
+
+HabiroNahmSeries evaluates blochWignerDesc and weightTwoRegulator of §2.1 on its Nahm Bloch classes, with the Borel normalization of §2.3, and uses the rational injectivity of §2.6 to read the torsion of those classes from their embedding values and their vanishing from an algebraic closure.
 
 Polylogarithms, Part II (`ZagierConjecturePolylogarithms`) uses in its §§4.2–4.4 the decorated flags of length `N−3`, the exactness of their generic complexes and the comparison maps of §3.9.
 
