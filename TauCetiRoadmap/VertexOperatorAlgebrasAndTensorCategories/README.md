@@ -160,6 +160,46 @@ supplies neither finite generation of every module nor tensor rigidity.
 maps. Formal module comparisons precede the finite C₂ and tensor-product
 branches and do not depend on their eventual existence theorems.
 
+1.2b Make the matched ordinary-module comparison of 1.2a commute with
+actual submodules, quotient actions and exact sequences. First prove that
+an all-mode map commutes with the conformal L(0) operator and hence preserves
+each actual eigenspace. Compare the maintained `OrdVModule.Hom`, whose
+weight preservation is an explicit field, with the canonical all-mode Hom;
+prove identity/composition and underlying-linear-map formulas in both directions.
+Prove naturality of the finite-support weight projections, not just equality
+of the dimensions of their images.
+
+For a mode-stable P≤M, compare the restricted weak action on its subtype.
+Polynomial isolation of the finitely many L(0) eigenvalues in each vector's
+support proves P is homogeneous. Compare ordinary weight intersections
+`P_α=P∩M_α` and quotient weight images `(M/P)_α=q(M_α)`, proving internality,
+finite-dimensionality and preservation of the actual support/lower bounds.
+Do not infer grading from a distributive submodule lattice. Compare every
+quotient mode on representatives by `Y_(M/P)(u)_n(qx)=q(Y_M(u)_n x)`;
+finite Jacobi support justifies pushing the identity through q.
+Construct the natural module equivalences for the transported subtype and
+quotient, with inclusion/projection squares and the quotient universal property.
+
+Compare stable kernels, images and generated submodules and prove
+`0→P→M→M/P→0` is actually short exact. More generally, compare pointwise
+range=kernel, injectivity and surjectivity with the canonical exact-sequence
+interfaces. Weight-projection naturality gives exactness at every α and the
+finite-dimensional rank identity there. These statements use no rationality,
+C₂, module induction or tensor existence. A source lower bound on all real
+parts is retained; the general per-coset and generalized-weight closure of 1.2
+has its separate suppliers and comparison. The source quotient declarations
+in ZhuVermaAnArchVModQuot/Graded are formal module constructions; their
+file location adds no mathematical dependence on Zhu's correspondence.
+
+1.2c Compare restriction along a matched conformal sub-VOA with the
+canonical restriction functor. Prove the all-state inclusion formula,
+identity/composition and the corresponding module-map/submodule squares.
+For ordinary restriction, require the same conformal vector so the actual
+L(0), weights, finite pieces and existing lower bound are unchanged.
+Restriction along a different conformal structure requires its own weight
+comparison. Restriction constructs no new module from arbitrary local fields
+and proves no exactness of a particular complex.
+
 1.3 Construct the restricted dual M′=⊕_α(M_[α])* and its contragredient action,
 transpose maps and natural restricted double-dual isomorphism. Prove the full
 pairing identity using e^(zL(1))(−z^(−2))^L(0), Jacobi and truncation for all states,
@@ -197,6 +237,16 @@ all-mode isomorphism from a fully invariant, weight-orthogonal,
 nondegenerate form. Compare its weightwise bijection and action transport.
 The source `SelfContragredient` predicate records a linear equivalence;
 the canonical self-duality target requires an actual module equivalence.
+
+1.3b For a short exact sequence in the finite-piece categories covered by
+1.2b and 1.3a, prove contragredient exactness in the reversed order:
+`0→C′→B′→A′→0` from `0→A→B→C→0`. Use the actual transpose module maps,
+finite-dimensional dual exactness at every weight and finite-support direct
+sum lifts; do not replace the restricted dual with the full product dual.
+Prove naturality with the source/canonical comparison and the double-dual
+maps. The required ordinary/generalized closure and support bounds retain
+their 1.3a hypotheses. This formal exactness statement gives no tensor duality
+or rigidity by itself.
 
 1.4 For ordinary and grading-restricted generalized modules, prove finite
 generation implies finite weight cosets, and prove the lower-bound equivalences
@@ -640,6 +690,25 @@ prefactor, and justify the finite-tower/sum interchange. Character equality
 does not identify the modules. A generalized or pseudo-trace counterpart
 requires its own Jordan/functional comparison; the ordinary source theorem
 does not supply it by renaming weights.
+
+5.1d For an actual short exact sequence `0→A→B→C→0` of ordinary modules
+over the same VOA, use 1.2b to prove exactness of every finite weight block.
+For each state v, the all-mode maps intertwine the zero modes and preserve
+the invariant subspace; prove
+`tr_(B_α)(o_B(v))=tr_(A_α)(o_A(v))+tr_(C_α)(o_C(v))`.
+The vacuum gives the dimension identity and coefficientwise graded-character
+additivity with the same α and c/24 shift. Compare the maintained
+`ShortExact.finrank_weight_eq` and `gradedDim_eq_add` under the actual module
+comparison; those source dimension formulas alone do not prove the
+arbitrary-insertion trace identity.
+
+On a shared convergence domain, prove equality of the complete analytic
+one-point evaluations using 5.1's summability/HasSum suppliers and the same
+exponential normalization. Preserve finite weight-coset decompositions;
+ordinary finite-dimensional pieces do not themselves supply convergence.
+Exactness here is the actual input sequence, not rationality, a splitting,
+an assumed resolution, or an equality of characters from which exactness
+could be inferred.
 
 5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
 ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
@@ -1100,6 +1169,19 @@ Modules/Modules/ZeroModeMult.lean, at the same maintained pin.
 specified bottom action. Their CFT positivity and h+ℕ conditions remain
 explicit. Selected source bodies and assembly were checked; the complete
 transitive native closure and canonical comparisons are still unverified.
+
+For 1.2b–1.2c and 5.1d, read Modules/Modules/WeakModule.lean,
+OrdSubmodule.lean, OrdinaryExact.lean, ModuleRestrict.lean and
+ModuleRestrictOrd.lean at the same maintained pin. The formal quotient
+providers are Zhu/Modules/ZhuVermaAnArchVModQuot.lean and
+ZhuVermaAnArchVModQuotGraded.lean; the eigenvalue-isolation proof is in
+ZhuVermaAnArchL0Semisimple.lean. Compare `quotient_action_mk`,
+`quotient_weight`, `component_mem_of_invariant`, `weightProj_naturality`
+and the actual short-exact weight identities. Reuse 1.3a's contragredient
+providers for 1.3b. Source CFT/global-bound conditions and canonical
+ordinary/generalized distinctions remain explicit. Exact source bodies
+and finite-support assembly provide comparison material; native transport
+and analytic trace proofs remain unfinished.
 
 ## References
 
