@@ -619,7 +619,7 @@ the cocycle condition, and the `Y_i` glue (Mathlib `Scheme.GlueData`) to a finit
 ### 2.3 Restriction across a closed subset nowhere dense in the fibres
 
 Prove *restrictOpen_fullyFaithful_of_flat_geometricallyReduced* (*API*; SGA 2, Exposé XIV,
-Corollary 1.19): let `f : X ⟶ S` be a morphism of locally Noetherian schemes with `Flat f` and
+Corollaries 1.19 and 1.4): let `f : X ⟶ S` be a morphism of locally Noetherian schemes with `Flat f` and
 `GeometricallyReduced f`, and let `Y ⊆ X` be a closed subset such that, for every `s ∈ f(Y)`, the
 set `Y ∩ f⁻¹{s}` is nowhere dense in `f⁻¹{s}` (Mathlib `IsNowhereDense`, on the fibre
 `f.fiber s` through `Scheme.Hom.fiberHomeo`). Assume one of the following: (a) the closure of
@@ -627,10 +627,14 @@ set `Y ∩ f⁻¹{s}` is nowhere dense in `f⁻¹{s}` (Mathlib `IsNowhereDense`,
 unibranch (`Scheme.IsGeometricallyUnibranchAt`) at the point corresponding to `y`. Then, for the
 open `U = X ∖ Y`, restriction from finite étale schemes over `X` to finite étale schemes over
 `U`, `TauCeti.FiniteEtaleScheme.pullback U.ι`, is fully faithful. The statement is taken from
-SGA 2, Exposé XIV, Corollary 1.19, and is not derived here. It is not a case of
-*restrictOpen_fullyFaithful_of_depth* (§2.2): over a nonreduced base the local rings of `X` along
-`Y` can have depth one (Checks). For `S` the spectrum of a field, clause (a) holds only for
-`Y = ∅`, and clause (b) asks that `X` be geometrically unibranch at the points of `Y`.
+SGA 2, Exposé XIV, and is not derived here: Corollary 1.19 gives étale depth at least 2 of `X`
+along `Y`, which by the last sentence of Corollary 1.4 means that, for every `X′` étale over `X`,
+restriction of finite étale covers of `X′` to the preimage of `U` is fully faithful; the statement
+takes `X′ = X`. It is not a case of *restrictOpen_fullyFaithful_of_depth* (§2.2): under clause
+(b) the local rings of `X` along `Y` can have depth one over any base, for instance at the origin
+of `𝔸¹` over a field or over `k[ε]/(ε²)` (the last Check); under clause (a) this needs a
+nonreduced base. For `S` the spectrum of a field, clause (a) holds only for `Y = ∅`, and clause
+(b) asks that `X` be geometrically unibranch at the points of `Y`.
 
 *Needs:* Tau Ceti `TauCeti.FiniteEtaleScheme.pullback`,
 `AlgebraicGeometry.Scheme.IsGeometricallyUnibranchAt`; Mathlib `Flat`, `GeometricallyReduced`,
@@ -990,8 +994,9 @@ and `completionFunctor`. Assumed as stated there.
 - A. Grothendieck, *Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et
   globaux* (SGA 2), Exposé X: Définitions 3.1–3.2 (pure pairs and pure local rings), Proposition
   3.3 (purity of a pair is purity of the local rings along the closed subset) and Théorème 3.4 (i)
-  (a regular Noetherian local ring of dimension `≥ 2` is pure). Exposé XIV, Corollary 1.19
-  (relative étale depth along a closed subset).
+  (a regular Noetherian local ring of dimension `≥ 2` is pure). Exposé XIV, Corollary 1.4
+  (étale depth along a closed subset through restriction of étale covers to its complement) and
+  Corollary 1.19 (relative étale depth along a closed subset).
 - A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé X: Corollaire 3.2 (a
   local form of clause (2) of 0BMA, stated there as a consequence of the purity theorem and proved
   there only in dimension two) and Corollaire 3.3 (for `X` locally Noetherian regular and `Z`
