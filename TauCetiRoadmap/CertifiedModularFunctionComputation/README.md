@@ -400,8 +400,9 @@ the empty-column case ε_n≥δ_n. Then the same error is at most
 `ε_n(1+Σ_j p_j)`. Neither formula is obtained only on a finite box.
 
 For rational real centers supplied to FiniteLinearConstraintCertificates §3.4, part 1,
-take Re(C_n),Re(c_n). The real-part error is at most the complex modulus
-error. The necessary constraint is independently `Re(a_i(n;F))≥0`.
+take Re(C_n), Re(c_n), and set the consumer coefficient
+`a_j(F)=(Re(a_i(n;F)):ℂ)`. This real-valued coefficient, cast to ℂ,
+has error at most the original complex modulus error. The necessary constraint is independently `Re(a_i(n;F))≥0`.
 An unknown imaginary part, coefficient integrality or modular membership
 is not proved by this reduction or by a small residual. Exact p integrality
 is an additional caller theorem when integer candidate enumeration is used.
@@ -566,9 +567,7 @@ For a coefficient function χ:ℂ→ℂ and α∈ℂ, use the actual evaluation
 `E_α(τ)=exp(2πiατ) Σ_(n≥0)χ(α+n)q(τ)^n`, with q(τ)=exp(2πiτ).
 At each τ require the complete summability of the displayed sequence;
 for uniform coefficient comparisons retain §4.2's radius majorants.
-This is the `qEvalAt` convention in the maintained source after exact
-parameter and coefficient comparison. A total `tsum` definition is not
-a replacement for these hypotheses.
+A total `tsum` definition is not a replacement for these hypotheses.
 
 For m∈ℕ define the finite correction
 `B_(α,m)(τ)=exp(2πiατ) Σ_(0≤n<m)χ(α+n)q(τ)^n`.
@@ -616,7 +615,8 @@ realization follows from changing the evaluation start.
 
 Fix a vertex operator algebra V of central charge c∈ℂ and an ordinary
 V-module N, using VertexOperatorAlgebrasAndTensorCategories §1.1's internal
-L(0)-eigenspace decomposition and finite-dimensional weight pieces N_β.
+L(0)-eigenspace decomposition. Assume each weight piece N_β is
+finite-dimensional over ℂ.
 Fix α∈ℂ and define the natural numbers
 
 `a_n=dim_ℂ N_(α+n+c/24)`, for every n∈ℕ.
@@ -638,13 +638,27 @@ claim about all ordinary modules or a theorem deduced from C₂-cofiniteness.
 VertexOperatorAlgebrasAndTensorCategories §5.1 owns any proof providing
 this growth premise from its exact module-theoretic hypotheses.
 
-**Quantitative sufficient growth input.** The canonical VOA supplier may instead
-provide fixed g,b∈ℕ and, for every n, the dimension bound
-`a_n≤b p_g(n)`, where p_g(n) counts g-colored multiplicity functions at
-positive weights 1,…,n with total weight at most n. This is a cumulative
-count, not the coefficient of exact weight n. Consume its all-n estimate
+**Quantitative sufficient growth input and counting target.** Assume fixed
+g,b∈ℕ with `a_n≤b p_g(n)` for every n∈ℕ, where p_g(n) counts
+g-colored multiplicity functions at positive weights with total weight at
+most n. This dimension comparison is an explicit premise here.
+VertexOperatorAlgebrasAndTensorCategories §5.1 owns any proof of it from
+its exact module-theoretic hypotheses; it is not inferred from ordinariness.
 
-`p_g(n)t^n≤exp(g t/(1−t)^2)`, for every 0<t<1.
+Let P_g(k) be the number of those multiplicity functions of exact weight k.
+Then `p_g(n)=Σ_(k≤n)P_g(k)`. Own here the following elementary all-index
+counting bound, including convergence of its generating product: for 0<t<1,
+
+`p_g(n)t^n ≤ Σ_(k≤n)P_g(k)t^k ≤ Π_(m≥1)(1−t^m)^(−g) ≤ exp(g t/(1−t)^2)`.
+
+The first inequality uses t^n≤t^k for k≤n. Finite products enumerate
+multiplicities of bounded positive weights, with nonnegative coefficients;
+their increasing limit supplies the full generating sum. For the final
+bound use `−log(1−x)≤x/(1−x)` for 0≤x<1 and
+`Σ_(m≥1)t^m/(1−t^m)≤t/(1−t)^2`. The summable logarithmic majorant
+both proves product convergence and bounds its logarithm, before taking the
+exponential. No module-theoretic spanning theorem is used in this counting
+argument.
 
 Taking t=1/R gives the explicit positive growth constant
 `C_R=max(1,b exp(g R/(R−1)^2))` for every R>1. For 0<r<1 and
@@ -654,14 +668,10 @@ These bounds apply to the same actual weight spaces and all n, supplying
 the radius majorants consumed below. They impose no effective bound on
 central charge or pole order and prove no transformation law.
 
-The count and its dimension comparison are VOA-supplier results, not new
-C₂ or spanning-set constructions in this consumer. Transporting the
-maintained source requires a linear equivalence of each actual weight piece,
-preserving its index and finite dimension. In that source the module
-C₂-to-growth result additionally requires a conformal weight and a finite
-homogeneous lowest-weight generating bottom family. The adjoint result has
-its own nonzero-vacuum hypothesis. These premises cannot be dropped by
-calling the module ordinary or irreducible. For g=0 the cumulative count
+Any module-theoretic proof supplying the dimension premise must retain its
+conformal-weight, homogeneous generation and other hypotheses. Adapting
+such a proof requires a linear equivalence of each actual weight piece,
+preserving its index and finite dimension. For g=0 the cumulative count
 is 1 at every n; for b=0 the stipulated dimension bound forces every a_n=0.
 
 For q(τ)=exp(2πiτ) and τ∈ℍ define the actual function
@@ -683,7 +693,7 @@ fractional powers is used: the prefactor is the displayed complex exponential.
 
 For another actual component F in the same α gauge, lower cutoff and
 normalization, require its complete HasSum with coefficients c_n, its radius
-majorants, and F=F_N on the nonempty cusp domain. Section4.2's same-object
+majorants, and F=F_N on the nonempty cusp domain. Section 4.2's same-object
 bridge then gives `c_n=(coeff_n C:ℂ)` for every n, including zero.
 Finite samples, a matching prefix, an indicial root or numerical S/T equality
 do not give F=F_N. Conversely, complete coefficient equality and the two
@@ -694,11 +704,13 @@ function, with its independently proved growth and support inputs; it
 neither realizes an arbitrary candidate nor proves its representation law.
 
 *Needs:* VertexOperatorAlgebrasAndTensorCategories §1.1 for ordinary-module
-weight spaces and §§5.1–5.2 for graded traces and normalization; the explicit
-all-n growth premise above; §4.2's same-object coefficient bridge, geometric
+weight spaces and §§5.1–5.2 for graded traces and normalization; finite
+dimensionality of every N_β; either the explicit all-n growth premise, or
+the stipulated dimension comparison `a_n≤b p_g(n)` together with this
+section's all-index counting/product bound; §4.2's same-object coefficient bridge, geometric
 summability, exact coefficient casts and fixed support/gauge transport.
 C₂ finite generation, homogeneous generating families and their growth
-consequences belong to that VOA roadmap's Layers4–5, not this consumer.
+consequences belong to that VOA roadmap's Layers 4–5, not this consumer.
 Principal-part existence/kernel, effective pole bounds, enumeration and
 candidate realization retain their separate owners and hypotheses.
 
@@ -946,7 +958,7 @@ normalized integer coefficient series above and let P₂₄=Π^24, the finite
 24th power of the existing natural partition series Π. The common-cutoff
 series is `C=Σ_j z_j X^(S−s_j) A₄^(a_j) A₆^(b_j) P₂₄^(s_j)` over ℤ.
 Absolute-radius majorants and finite Cauchy products give the complete
-identity `q^S F=Σ_n (coeff_n C:ℂ)q^n`. Section4.2 then identifies every
+identity `q^S F=Σ_n (coeff_n C:ℂ)q^n`. Section 4.2 then identifies every
 actual Laurent coefficient: at signed ℓ≥−S it is coeff_(ℓ+S) C, and below
 −S it is zero. S is a guaranteed bound, not an exact valuation; empty
 expressions and cancellation are retained. A higher lower label requires
@@ -997,7 +1009,7 @@ membership in the specified lattice Σ_jℤH_j exactly when every coordinate
 of adj(A)y is divisible by D. This need not characterize all integral-coefficient
 functions: in V=ℂ·1 with basis H=2, actual F=1 is integral at every index
 but fails membership in 2ℤ·1. Singular selected maps require their exact
-kernel/image conditions. In the actual weight12 basis (E₄³,Δ), selecting q⁰
+kernel/image conditions. In the actual weight 12 basis (E₄³,Δ), selecting q⁰
 and q² gives A=[[1,0],[179280,−24]], with determinant −24. Actual Δ/24 has
 selected integral coefficients (0,−1), but its q¹ coefficient is 1/24.
 Thus even an injective selected key inside a known actual modular-form space
@@ -1111,7 +1123,7 @@ of this scalar commentary, not additional headline declarations. This
 transport neither constructs a general VVMF integral basis nor proves
 positivity or a finite classification.
 
-These are arithmetic implications. At weight12 the actual Δ has nonnegative
+These are arithmetic implications. At weight 12 the actual Δ has nonnegative
 selected coefficients (0,1) and nonnegative basis coordinates, but its q²
 coefficient is −24. No sign or finite-catalogue theorem follows. General VVMFs and subgroup kernels require their own complete actual
 integral basis and exact selected-key data; a coefficient-field basis is not
@@ -1321,7 +1333,7 @@ multiplicity, indicial root or formal coefficient sequence to actual existence.
 The ordinary-module instance in §4.2 uses the mathematical carriers of
 VertexOperatorAlgebrasAndTensorCategories §1.1 and its graded-trace
 normalization in §§5.1–5.2. Any sufficient C₂/generation theorem for the
-explicit growth premise remains owned by that roadmap's Layers4–5. The
+explicit growth premise remains owned by that roadmap's Layers 4–5. The
 external maintained source is provenance only; it defines no additional
 carrier or supplier inside this consumer.
 
@@ -1395,12 +1407,12 @@ shifted coefficient map; no substitute carrier is defined here.
 - D. Berghaus, H. Monien and D. Radchenko, *On the computation of modular forms on noncongruence subgroups*, [arXiv:2207.13365](https://arxiv.org/abs/2207.13365), §3.1: Hejhal’s method and its numerical formulation. Fourier collocation is the terminology defined here for the finite transformation-law equations. The paper explicitly warns that choosing truncation from asymptotic estimates at machine precision is non-rigorous; Remark 3.2 calls a second-height check heuristic. The uniform inequalities above are explicit proof targets derived from automorphy and Fourier extraction, not asserted as that paper's certified theorem. Its PSL₂ conventions do not replace the SL₂ representation assumed here.
 - T. Magnusson and M. Raum, *On the Computation of General Vector-valued Modular Forms*, [arXiv:2202.06676](https://arxiv.org/abs/2202.06676): a separate algebraic computation route for weight at least two and congruence-kernel representations. Those hypotheses and that algorithm do not supply this analytic collocation certificate or arbitrary finite-image membership.
 - Ordinary-module carriers and graded traces: VertexOperatorAlgebrasAndTensorCategories
-  [§1.1 and §§5.1–5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/ce5d0be84a73cad514909f84263e373d02dada3a/TauCetiRoadmap/VertexOperatorAlgebrasAndTensorCategories/README.md).
+  [§1.1 and §§5.1–5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/VertexOperatorAlgebrasAndTensorCategories/README.md).
   This is the specification and owner for §4.2's module/weight-space/trace
-  inputs; growth from C₂ or finite generation belongs to its Layers4–5.
+  inputs; growth from C₂ or finite generation belongs to its Layers 4–5.
 - Secondary proof provenance for that instance:
   [jcguu95/Lean_VOA, maintained source](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained),
-  at commit72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+  at commit 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
   Relevant files are Characters/Modules/Character.lean,
   Characters/Modularity/ConvergenceBridge.lean, BuhlSpanningC2.lean,
   LowestWeightExistence.lean and LiFiltration.lean, and
