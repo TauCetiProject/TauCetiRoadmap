@@ -341,6 +341,26 @@ Here κ is Kummer, and the second −1 is the nontrivial element of μ₂, not t
 
 *Needs:* §§1.1–1.6, §1.8's independent early Chern construction, ReductiveGroupsPartII RG2.3.7's Lang theorem, the compact-classical and Lang comparison, and group-homology UCT.
 
+### 1.11 Coefficient Bocksteins and slant components of the étale classes
+
+Let A be a commutative ring, ℓ a prime invertible in A, G a discrete group, ρ:G→GL_N(A) a representation and i ≥ 1. For m ∈ {ℓ,ℓ²} write cᵢ^(m)(ρ) ∈ H²ⁱ_et(Spec A,G;μ_m^⊗i) for the equivariant class of §1.8, the group hypercohomology class in H²ⁱ(G;RΓ_et(Spec A,μ_m^⊗i)) given by SchemeKTheoryOperations §7.3a (T2). For k ≥ 0 and z ∈ H_k(G;𝔽_ℓ) let `z∖cᵢ^(ℓ)(ρ) ∈ H^(2i−k)_et(Spec A,μ_ℓ^⊗i)` be the slant product: the component in Hom(C_k(G),RΓ^(2i−k)) of a cocycle representing cᵢ^(ℓ)(ρ), evaluated on a cycle of C_k(G)⊗𝔽_ℓ representing z, where `C_•(G)` is the complex of inhomogeneous chains of G with ℤ coefficients, the coinvariants of the standard resolution (Mathlib `groupHomology.inhomogeneousChains` for the trivial representation ℤ), so that C_•(G)⊗𝔽_ℓ computes H_•(G;𝔽_ℓ) and a cocycle representing cᵢ^(ℓ)(ρ) is a cocycle of the total complex of Hom(C_•(G),RΓ), whose differential sends a map f of degree n to d∘f − (−1)^n f∘∂; the value is a well-defined class because RΓ_et(Spec A,μ_ℓ^⊗i) consists of 𝔽_ℓ-modules, and groups of negative degree are zero. Let β_G:H_k(G;𝔽_ℓ)→H_(k−1)(G;𝔽_ℓ) be the Bockstein of 0→ℤ/ℓ→ℤ/ℓ²→ℤ/ℓ→0, and β_et:H^j_et(Spec A,μ_ℓ^⊗i)→H^(j+1)_et(Spec A,μ_ℓ^⊗i) the connecting map of 0→μ_ℓ^⊗i→μ_(ℓ²)^⊗i→μ_ℓ^⊗i→0, the sequence 0→ℤ/ℓ→ℤ/ℓ²→ℤ/ℓ→0 tensored over ℤ/ℓ² with μ_(ℓ²)^⊗i, which is exact because μ_(ℓ²)^⊗i is étale-locally free of rank one over ℤ/ℓ². Prove that for every k ≥ 1 and z ∈ H_k(G;𝔽_ℓ)
+
+```text
+β_et(z∖cᵢ^(ℓ)(ρ)) = (β_G z)∖cᵢ^(ℓ)(ρ)   in H^(2i−k+1)_et(Spec A,μ_ℓ^⊗i).
+```
+
+For ℓ = 2, A = ℝ and i = 2 the two sides compare the component of the mod-two class c₂(ρ) on H₃(G;𝔽₂), with values in H¹_et(ℝ,μ₂^⊗2), and its component on H₂(G;𝔽₂), with values in H²_et(ℝ,μ₂^⊗2).
+
+The proof is a cochain computation. The reduction μ_(ℓ²)^⊗•→μ_ℓ^⊗•, the tensor powers of ζ↦ζ^ℓ, respects products and carries the Kummer boundary of 1→μ_(ℓ²)→𝔾_m→𝔾_m→1 (ℓ²-th powers) to that of 1→μ_ℓ→𝔾_m→𝔾_m→1 (ℓ-th powers), through the map of sequences that is ζ↦ζ^ℓ on μ_(ℓ²), x↦x^ℓ on the middle term and the identity on the right. It is therefore a morphism of theories, and T7 carries cᵢ^(ℓ²)(ρ) to cᵢ^(ℓ)(ρ). Compute RΓ_et by Godement resolutions, which turn the coefficient sequence into a short exact sequence of complexes R_ℓ→R_(ℓ²)→R_ℓ. Let x̃ be a cocycle with values in R_(ℓ²) representing cᵢ^(ℓ²)(ρ), so that its reduction x represents cᵢ^(ℓ)(ρ), and lift z to an integral chain z̃ with ∂z̃ = ℓw̃, so that w̃ reduces to a cycle representing β_G z. Then x̃_k(z̃) reduces to x_k(z), and since x̃ is a cocycle of even degree 2i its coboundary is x̃_(k−1)(∂z̃) = ℓx̃_(k−1)(w̃), the image under R_ℓ→R_(ℓ²) of x_(k−1)(w̃), because multiplication by ℓ on μ_(ℓ²)^⊗i is the reduction followed by the inclusion. By the definition of the connecting map, β_et(z∖cᵢ^(ℓ)(ρ)) = (β_G z)∖cᵢ^(ℓ)(ρ), with sign +; the differential d∘f + (−1)^n f∘∂ on the Hom complex would give the sign −.
+
+*Needs:* §1.8; SchemeKTheoryOperations §7.3a (T2 and T7); Mathlib `groupHomology.inhomogeneousChains`.
+
+**Checks.**
+
+- At ℓ = 2, over ℝ complex conjugation inverts μ₄, so it acts trivially on μ₄^⊗2: μ₂^⊗2 = ℤ/2 and μ₄^⊗2 = ℤ/4 are constant, and for i = 2, β_et is the Bockstein of 0→ℤ/2→ℤ/4→ℤ/2→0 on H*(Gal(ℂ/ℝ);𝔽₂) = 𝔽₂[t]; it sends t to t² and is bijective from H¹ onto H². For i = 1 the sequence 0→μ₂→μ₄→μ₂→0 is twisted, and β_et sends −1 ∈ H⁰(ℝ,μ₂) to the nonzero class, since a square root s of −1 satisfies conj(s)/s = −1; for the constant sequence this map would be zero.
+- The identity uses the lift of cᵢ^(ℓ)(ρ) to μ_(ℓ²)^⊗i coefficients and fails for a class without one. At ℓ = 2, over ℝ, H*_et(Spec ℝ,G;μ₂^⊗2) = H*(G×Gal(ℂ/ℝ);𝔽₂); for G = ℤ/2, with H*(G;𝔽₂) = 𝔽₂[x], take the degree-two class x⊗t and z the generator of H₂(G;𝔽₂). Then z∖(x⊗t) = 0, whereas β_G z generates H₁(G;𝔽₂) and (β_G z)∖(x⊗t) = t ≠ 0. Accordingly x⊗t has nonzero Bockstein x²⊗t + x⊗t² and does not lift to ℤ/4 coefficients.
+- At ℓ = 3 the sign is visible. Let A = 𝔽₇, i = 1, G = ℤ/3 with generator g, and χ:G→GL₁(𝔽₇) with χ(g) = ω a primitive cube root of unity; μ₃ ⊂ 𝔽₇, so H¹(𝔽₇,μ₃) = Hom(Gal(𝔽̄₇/𝔽₇),μ₃). The chain [g|1]+[g|g]+[g|g²] has boundary 3[g], so it reduces to a generator z of H₂(G;𝔽₃) with β_G z the class of [g]. Lifting the cocycle [g^a] ↦ ω^a, 0 ≤ a ≤ 2, of χ to [g^a] ↦ η^a with η³ = ω and taking its coboundary gives a cocycle for c₁(χ), up to the sign of the Kummer normalization, with component [g^a|g^b] ↦ ω^c on C₂(G), c the carry of a+b in base 3, and component [g^a] ↦ (Frob ↦ η^(6a)) on C₁(G), where Frob, the arithmetic Frobenius, raises η to its seventh power. So u = z∖c₁(χ) is ω or ω⁻¹; β_et(u) is the class of Frob ↦ v⁶ = u² for a cube root v of u, and (β_G z)∖c₁(χ) is the same nonzero class. With the differential d∘f + (−1)^n f∘∂ the component on C₂(G) changes sign and the one on C₁(G) does not, so the left side would become Frob ↦ u⁻² = u while the right side stays Frob ↦ u².
+
 ### Examples
 
 The groups in degrees one, two and three are respectively 0,0,ℤ/3 for 𝔽₂ and ℤ/2,0,ℤ/8 for 𝔽₃. These force the fibre model to retain odd homotopy even when determinant is trivial. Over 𝔽₅, finite coefficients modulo four have two adjacent positive groups ℤ/4; the integral even group remains zero. Under 𝔽₂ ⊂ 𝔽₄, the degree-three transfer/restriction pair distinguishes the geometric-series multiplier 5 from the degree 2.
@@ -897,9 +917,9 @@ by the image of ω ↦ (p^(n−1)ω,−dω). The API includes the two structure 
 - Over ℤₚ in length two, hW₂ω¹ has the expected extension by ω⁰/p, so dropping the first summand loses the orbit contribution.
 - For R = 𝔽p[x,y] with trivial log structure, W₁Ω² contains the nonzero p-torsion class dx∧dy. Unique divisibility would fail; the DVR hypothesis on that conclusion is essential.
 
-### 5.6 A basis for log-Witt forms modulo p
+### 5.6 Spanning relations for log-Witt forms modulo p
 
-For the DVR of §5.2 at odd p, prove Wₙω*/p is concentrated in degrees zero and one, both of k-dimension ne. Set r(i) = v_p(i−pe/(p−1)) for 0 ≤ i < e; this argument is nonzero, so its p-adic valuation is finite. A degree-one basis consists of Vπ^s(π^i dlog π) when s ≤ r(i), and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n. Prove the complementary vanishing statements and, with r=r(i)<n,
+For the DVR of §5.2 at odd p, prove Wₙω*/p is concentrated in degrees zero and one. Set r(i) = v_p(i−pe/(p−1)) for 0 ≤ i < e; this argument is nonzero, so its p-adic valuation is finite. Prove that degree one is spanned by Vπ^s(π^i dlog π) when s ≤ r(i), and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n. Prove the complementary vanishing statements and, with r=r(i)<n,
 
 ```text
 dVπ^r(π^i) = p^(−r)(i−pe/(p−1)) Vπ^r(π^i dlog π).
@@ -913,11 +933,10 @@ s=0:   dVπ^t(π^(p^t i+j)) − i Vπ^t(π^(p^t i+j)dlog π),
 s≥t:    j Vπ^s(θ(π)^(p^(s−t)B_t) π^(i+p^(s−t)j)dlog π).
 ```
 
-The overlapping cases agree. Products with Vπ^t(π^j dlog π) are Vπ^t(π^(p^t i+j)dlog π) if s = 0, Vπ^s(π^(i+p^s j)dlog π) if t = 0, and zero if s,t > 0. Reduce large exponents using §5.3 (HM03 Proposition 3.4.1 pp.58–59). The linear independence here ultimately uses §5.14's TR dimension computation; first establish the spanning relations without it, then return to independence. *Needs:* §§5.3–5.5 and, for the final dimension, §5.14. This ordering avoids assuming the desired basis to prove that same dimension.
+The overlapping cases agree. Products with Vπ^t(π^j dlog π) are Vπ^t(π^(p^t i+j)dlog π) if s = 0, Vπ^s(π^(i+p^s j)dlog π) if t = 0, and zero if s,t > 0. Reduce large exponents using §5.3 (HM03 Proposition 3.4.1 pp.58–59). These are spanning relations, established independently of §5.14's TR dimension computation; §5.18 uses them to prove linear independence. *Needs:* §§5.3–5.5.
 
 **Checks.**
 
-- At n=1 the degree-zero and degree-one spaces each have dimension e, while degree two is zero. Confusing integral forms with their mod-p quotient would fail the last assertion.
 - For p=3,e=1 the sole exponent i=0 has r(0)=1; level s=1 uses Vπ(dlog π), whereas s=2 uses dVπ²(1). Replacing the cutoff s≤r(i) by s<r(i) chooses the wrong generator at s=1.
 - For p=3,e=1,s=t=1,i=j=0, both overlapping formulas give zero for Vπ(1)dVπ(1). At s=t=0 the two expressions give jπ^(i+j)dlog π. Omitting the −i term in the first expression would fail this degree-zero-level calculation.
 
@@ -976,7 +995,7 @@ Prove first the low-degree short exact sequence and unique divisibility of TRⁿ
 ∂κ = dV(1) − V(dlog(−p))
 ```
 
-of Addendum 3.3.9 pp.56–57 without using the all-level Frobenius-surjectivity theorem of §5.14. Use it in the Tate induction in §§5.12–5.13; then return to prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §§5.5,5.7–5.9, the orbit spectral sequence and Layer 4 localization. The all-level conclusion is proved in §5.14, after Frobenius surjectivity has an independent proof.
+of Addendum 3.3.9 pp.56–57 independently of the all-level Frobenius-surjectivity theorem of §5.14. The Tate induction in §§5.12–5.13 uses it, and §5.19 uses it for the all-level statements. *Needs:* §§5.5,5.7–5.9, the orbit spectral sequence and Layer 4 localization.
 
 **Checks.**
 
@@ -1065,7 +1084,7 @@ In the unramified case obtain the successive nonzero differentials on t^(p^(v−
 
 ### 5.14 Bott multiplication and the pro-Witt comparison
 
-Deduce integral surjectivity of F:TRⁿ_(2i+1)(A|K;p)→TRⁿ⁻¹_(2i+1)(A|K;p), for i ≥ 0, n ≥ 2, from the Tate calculation. This completes the all-level argument of §5.10. If μ_p ⊂ K or K = K₀, prove dim_k TRⁿ_q(A|K;p,ℤ/p) = ne for every q ≥ 0 (HM03 Lemma 5.6.1 pp.95–96 and Proposition 6.1.1 p.97).
+Deduce integral surjectivity of F:TRⁿ_(2i+1)(A|K;p)→TRⁿ⁻¹_(2i+1)(A|K;p), for i ≥ 0, n ≥ 2, from the Tate calculation; §5.19 uses it to complete the all-level argument begun in §5.10. If μ_p ⊂ K or K = K₀, prove dim_k TRⁿ_q(A|K;p,ℤ/p) = ne for every q ≥ 0 (HM03 Lemma 5.6.1 pp.95–96 and Proposition 6.1.1 p.97).
 
 For μ_p ⊂ K, compute Bott multiplication on the final-page basis. If r+e/(p−1) = a′e+r′, 0 ≤ r′ < e, multiplication by b sends the monomial τ^aπ^rα^d(dlog π)^δ to a nonzero unit times
 
@@ -1229,6 +1248,18 @@ These groups are uniquely divisible and the relative spectrum admits its rationa
 - For A[ε] in characteristic zero, K₁ relative is A and K₂ relative is Ω¹_A.
 - For λ = 0, the inequality with ℓ_(−1) = ∞ preserves every nonnegative σ exponent.
 - For e prime to p the first map is eV⁰ on its indicated weight summands, not multiplication by p.
+
+### 5.18 Bases for log-Witt forms modulo p
+
+For the DVR of §5.2 at odd p, prove that the degree-one spanning family of §5.6, Vπ^s(π^i dlog π) when s ≤ r(i) and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n, is linearly independent, so it is a basis, and that the degree-zero and degree-one parts of Wₙω*/p both have k-dimension ne. The spanning relations of §5.6 bound the dimension above; independence uses §5.14's TR dimension computation. This ordering avoids assuming the desired basis to prove that same dimension (HM03 Proposition 3.4.1 pp.58–59). *Needs:* §5.6, §5.14.
+
+**Checks.**
+
+- At n=1 the degree-zero and degree-one spaces each have dimension e, while degree two is zero. Confusing integral forms with their mod-p quotient would fail the last assertion.
+
+### 5.19 Low-degree TR at every level
+
+Prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree. The argument of §5.10 for n ≤ 3 extends to all n once §5.14 has deduced integral surjectivity of F from the Tate calculation, independently of the all-level statements (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §5.10, §5.14.
 
 ### Examples
 
@@ -1552,6 +1583,20 @@ For finite L/ℚ₂ and its valuation ring V, with residue field 𝔽_q, q even,
 - The finite-even-field input controls the residue term, while §6.12a's dyadic field comparison controls the fraction-field term; neither term can be omitted from localization.
 - Uncountable uniquely divisible integral K-groups from §6.10 are consistent with a 2-adic comparison and forbid calling integral K(V) itself derived complete.
 
+### 6.15 Rigidity for extensions of separably closed fields
+
+Let F ⊂ E be separably closed fields and n ≥ 1 an integer invertible in F. Prove that restriction K(F;ℤ/n) → K(E;ℤ/n) is an equivalence, and that for every prime ℓ invertible in F restriction K(F;ℤ_ℓ) → K(E;ℤ_ℓ) of the completed spectra of §1.6 is an equivalence. Every extension of algebraically closed fields is included. Prove also that for an extension F ⊂ E of perfect fields of characteristic p > 0 restriction is an equivalence with ℤ/p^ν coefficients, ν ≥ 1, and with ℤ_p coefficients; with the coprime decomposition of §1.1, restriction along an extension of algebraically closed fields is then an equivalence with ℤ/n coefficients for every n ≥ 1.
+
+By the coprime decomposition of §1.1, natural in ring maps, it suffices to take n = ℓ^ν with ℓ a prime invertible in F. Both fields have cd_ℓ = 0, so by §6.5a the comparison from K(−;ℤ/ℓ^ν) to periodic étale K-theory is an isomorphism in every nonnegative degree, and the separably closed coefficient identification gives K_(2i)(−;ℤ/ℓ^ν) ≃ μ_(ℓ^ν)^⊗i and K_(2i+1)(−;ℤ/ℓ^ν) = 0 for i ≥ 0; negative groups vanish (§1.1). The groups μ_(ℓ^ν)(F)^⊗i and μ_(ℓ^ν)(E)^⊗i are cyclic of order ℓ^ν: x^(ℓ^ν) − 1 is separable because ℓ is invertible, so it has ℓ^ν roots in a separably closed field. So in every degree the source and the target of restriction are finite groups of the same order, and it suffices that restriction is injective. The field E is the filtered union of its finitely generated F-subalgebras A, and K(−;ℤ/ℓ^ν) preserves filtered colimits (§1.1), so a class x of K_n(F;ℤ/ℓ^ν) that vanishes in K_n(E;ℤ/ℓ^ν) vanishes in K_n(A;ℤ/ℓ^ν) for some A. The quotient of A by a maximal ideal is a finite extension F′ of F, purely inseparable because F is separably closed; its degree q is a power of the characteristic exponent of F, prime to ℓ. The image of x in K_n(F′;ℤ/ℓ^ν) vanishes. Restriction along F → F′ followed by the transfer of §1.1 (GeneralAlgebraicKTheory §7.7) is induced by the functor V ↦ F′ ⊗_F V on finite-dimensional F-vector spaces, which is isomorphic to V ↦ V^q, so it is multiplication by q on K(F;ℤ/ℓ^ν). Hence qx = 0, and x = 0 because x is killed by a power of ℓ. Restriction is therefore an isomorphism on every homotopy group, hence an equivalence, and the completed statement follows by taking homotopy limits over ν. For perfect fields of characteristic p, §1.5 makes multiplication by p bijective on Kₙ for n ≥ 1, so by the coefficient sequence of §1.1 both K(F;ℤ/p^ν) and K(E;ℤ/p^ν) have homotopy ℤ/p^ν in degree zero, where restriction preserves rank, and zero in every other degree; the ℤ_p statement follows by taking homotopy limits over ν.
+
+*Needs:* §§1.1, 1.5, 1.6, 6.5a; GeneralAlgebraicKTheory §7.7.
+
+**Checks.**
+
+- ℝ ⊂ ℂ is excluded, since ℝ is not separably closed: K₁(ℝ;ℤ/2) contains K₁(ℝ)/2 = ℝˣ/(ℝˣ)² ≅ ℤ/2 (§1.1), whereas K₁(ℂ;ℤ/2) = 0.
+- Invertibility of n cannot be dropped when E is imperfect. Let E be a separable closure of 𝔽̄_p(t) and n = p. Then K₁(𝔽̄_p;ℤ/p) = 0 by §1.6, whereas K₁(E;ℤ/p) contains Eˣ/(Eˣ)^p, which is nonzero because t has no p-th root in E: t^(1/p) is purely inseparable of degree p over 𝔽̄_p(t). For an algebraic closure of 𝔽̄_p(t) in place of E, the perfect case gives K₁ = 0 with ℤ/p coefficients, every element being a p-th power.
+- The integral groups are not compared. For ℚ̄ ⊂ ℂ the map ℚ̄ˣ → ℂˣ on K₁ is not onto, ℂˣ being uncountable, while K₁(−;ℤ/n) = 0 on both sides, every unit of a separably closed field with n invertible being an n-th power, and K₂(−;ℤ/n) ≅ μ_n on both sides.
+
 ### Examples
 
 Compute the displayed completed groups for ℚ₂, ℚ₃, an unramified quadratic extension and ℚ₅(ζ₅); compare their integral torsion and completion kernels. For E = 𝔽₃((t)), retain the order-two K₂ quotient and the uncountable divisible kernel even though completed K₂ is zero. Use the dense inclusion P = ℤ_(p) ↪ T = ℤₚ from §0.0 as an elementary model of a dense integral image with a nontrivial rational cokernel. These examples distinguish integral, finite-coefficient, ordinary-completed and derived-completed information.
@@ -1671,6 +1716,10 @@ Section 3.0a supplies the shared integral cycle complexes and higher Chow groups
 Global arithmetic applications use the finite residue groups, transfer normalization, integral local torsion/divisibility and completion maps supplied here. Global number-field w-invariants are outside this roadmap. K3BlochGroups uses the finite-field K₃ group and its compatible local weight-two edge, while HabiroNumberFields uses the prime-to-residue-characteristic reduction square.
 
 P-adic regulator applications use completed K₃ of unramified local factors and the semilocal map λ_(F,p), with the p = 2,3 torsion retained; their regulator construction and analytic/de Rham comparison are outside this roadmap. PadicHodgeRegulators and AnabelianGeometryAndNonabelianChabauty use the ℓ-adic classes of §1.8 over fields and rings of S-integers in their inverse-limit form; §1.8 gives their compatibility with transfer only after multiplication by the weight or rationally. Hermitian applications may consume the early edge and local/finite-field comparisons. Profinite arithmetic applications may use the Tate-module comparison but must distinguish the integral completion kernel from the full divisible subgroup.
+
+SymplecticReidemeisterTorsionModSquares §§8.1–8.2 use §1.11 at ℓ = 2 over ℝ in weight two for the discrete group Sp₂ᵣ(ℝ) and its standard representation: §8.1 takes from it the slant component of c₂ on H₂(G;𝔽₂), and §8.2 the identity that the coefficient Bockstein of the component of c₂ on H₃(G;𝔽₂) is the component on H₂(G;𝔽₂) evaluated on homological Bocksteins.
+
+MotivesAndAlgebraicCyclesPartII §7.6 uses §6.15 for extensions of algebraically closed fields, with coefficients invertible in the smaller field.
 
 ## Provenance
 

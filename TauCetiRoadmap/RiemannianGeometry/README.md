@@ -3916,10 +3916,11 @@ Introduction, pp. 84–85.
   and at the complex point (1,i) the value of r² is 0 while the Hermitian
   squared norm is 2.
 
+R8.2 spectral completeness is not an input to this finite construction.
+
 *Needs:* Tau Ceti's harmonic-polynomial algebra (supplier contract); R4.7 round
 metric and polar-coordinate divergence; native homogeneous polynomials and
-finite-dimensional linear algebra. R8.2 spectral completeness is not an input to
-this finite construction.
+finite-dimensional linear algebra.
 
 ### R8.2. Spectral completeness and eigenspace identification
 

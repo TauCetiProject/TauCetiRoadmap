@@ -40,7 +40,7 @@ Build the site and cohomology inputs §§2.1–2.3,2.6,2.9,2.12,2.10–2.11 befo
 §4.12's Chow lemma; its strict-transform package uses
 supported sections and the existing blow-up API. In Layer 5, build pushforward, flat
 pullback and localization (§5.2), then projective bundles (§5.4), then the affine-bundle
-isomorphism of §5.2, then Gysin maps and products (§§5.5–5.6). The blow-up decomposition
+isomorphism of §5.13, then Gysin maps and products (§§5.5–5.6). The blow-up decomposition
 of §5.7 precedes GRR (§5.8).
 
 ## How to read the build
@@ -1478,7 +1478,7 @@ instance `TauCeti.IsFiniteEtaleSplit.of_henselianLocalRing` and
 `Algebra.IsFiniteSplit.of_henselianLocalRing` (finite étale algebras split;
 `TauCeti/RingTheory/Henselian/Etale.lean`). Prove *henselian_smooth_lifting* (Elkik): for a
 henselian pair `(R, I)` and a smooth `R`-algebra `A`, every `R`-algebra map `A → R/I` lifts to
-`A → R` (Stacks, Lemma 15.13.3 (0H74), p. 1229). *Needs:* §0.12, §0.13; Tau Ceti
+`A → R` (Stacks, Lemma 15.13.3 (0H74), p. 1229). *Needs:* §0.12; Tau Ceti
 `TauCeti.henselianRing_iff_forall_comp_surjective`, `TauCeti.HenselianRing.comp_bijective`,
 `TauCeti.HenselianRing.bijOn_quotient_mk_isIdempotentElem`,
 `TauCeti.HenselianRing.injOn_quotient_mk_map_isIdempotentElem`,
@@ -2843,7 +2843,7 @@ Prove, for such `p` and `D : TauCeti.DescentDatum p X`:
 - The canonical datum on `X₀ ×_S S'` is effective with model `X₀`; the empty datum descends to the
   empty scheme.
 
-### 1.2 Fppf descent of quasi-finite morphisms and of algebraic spaces
+### 1.2 Fppf descent of quasi-finite morphisms
 
 Prove `quasiFiniteDescent`: for an fppf sheaf `F` with a map `f : F → h_S` and an fppf covering
 `{S_i → S}` such that every base change `F ×_S S_i → S_i` is representable by a separated locally
@@ -2862,15 +2862,7 @@ properties by Mathlib's `MorphismProperty.of_isPullback_of_descendsAlong` with t
 `LocallyOfFiniteType` (Mathlib), `IsSeparated` (§0.2a) and `LocallyQuasiFinite` (§1.1a), hence so
 do its base changes, which represent the base changes of `F → h_S` (Stacks, Lemmas 35.23.6 (02KU),
 35.23.26 (02VI); the argument of Bootstrap, Lemma 80.5.2 (046J)).
-Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
-algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
-every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
-holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
-Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
-algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
-set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)).
-*Needs:* §0.2a, §1.1a, §1.3; §1.17 `artinBootstrap` for `spaceFppfDescent` (both Lemma 80.11.1
-(04SK) and Lemma 80.11.3 (0ADV) are proved from Theorem 80.10.1 (04S6)); Tau Ceti
+*Needs:* §0.2a, §1.1a, §1.3; Tau Ceti
 `TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
 `MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
 `IsSeparated`, `Scheme.fppfTopology`.
@@ -2910,7 +2902,7 @@ Mathlib's `relativelyRepresentable.of_diag`, `diag_iff`, `respectsIso`, `Morphis
 representable diagonal admitting a family of representable étale maps `h_{U_j} → F`, indexed by a type
 of the universe of the site and jointly surjective after every base change to a scheme, is an algebraic
 space, with atlas `h_{∐ U_j} → F`; the argument of Stacks, Spaces, Lemma 65.8.4 (02WQ), used by
-§1.2). *Needs:* Tau Ceti
+§1.14a). *Needs:* Tau Ceti
 `TauCeti/AlgebraicGeometry/AlgebraicSpace/Basic.lean`; Mathlib `Functor.relativelyRepresentable`,
 `yoneda`, `MorphismProperty.presheaf`, `Etale`, `Surjective`, `Presheaf.IsSheaf`, `fppfTopology`.
 
@@ -3023,9 +3015,8 @@ p. 5297); `points_atlas_surjective` (an étale atlas is surjective on points, Le
 p. 5298, and open on points, Lemma 66.4.6 (03BX) (3), p. 5299); `opensEquiv` (open subspaces of
 `F`, the representable open immersions into `F`, correspond to the opens of `|F|`; Lemma 66.4.8
 (03BZ) (1), p. 5300); `points_pullback` (the map `|F ×_H G| → |F| ×_{|H|} |G|` is surjective;
-Lemma 66.4.3 (03H4), p. 5298). *Needs:*
-§1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
-The stack extension of this construction is `Stacks.points` in §1.20.
+Lemma 66.4.3 (03H4), p. 5298). The stack extension of this construction is `Stacks.points` in
+§1.20. *Needs:* §1.3, §1.6; Mathlib `TopCat`, `Scheme.residueField`.
 
 **Checks.**
 - `|h_{Spec k}|` is one point.
@@ -3412,6 +3403,31 @@ Mathlib `IsGroupoid`, `pullback`.
 - For `μ_p` acting on `𝔸¹` by scaling in characteristic `p`, the
   stabilizer at the origin is `Spec k[λ]/(λ^p − 1) = Spec k[λ]/((λ − 1)^p)`, one nonreduced point.
 
+### 1.14a Artin's bootstrap and fppf descent of algebraic spaces
+
+Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
+from an algebraic space that is representable by algebraic spaces, flat, locally of finite
+presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
+Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)). The bootstrap does not use §1.15.
+*Needs:* for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
+`quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
+`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)).
+
+Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
+algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that
+every `F_i = h_{S_i} × F` is an algebraic space and the coproduct `∐ F_i` is an algebraic space (which
+holds when étale covers `U_i → F_i` can be chosen with `∐ U_i` a scheme of the site, Stacks, Spaces,
+Lemma 65.8.4 (02WQ)), `F` is an algebraic space (Lemma 80.11.1 (04SK)); and a descent datum for
+algebraic spaces along an fppf covering `{X_i → X}` of algebraic spaces is effective when the index
+set is countable, or when every `Y_i → X_i` of the datum is of finite type (Lemma 80.11.3 (0ADV)).
+*Needs:* §0.2a, §1.1a, §1.3; `artinBootstrap` for `spaceFppfDescent` (both Lemma 80.11.1
+(04SK) and Lemma 80.11.3 (0ADV) are proved from Theorem 80.10.1 (04S6)); Tau Ceti
+`TauCeti.DescentDatum`; Mathlib `Presheaf.IsSheaf`, `MorphismProperty.presheaf`,
+`MorphismProperty.of_isPullback_of_descendsAlong`, `LocallyOfFiniteType`, `LocallyQuasiFinite`,
+`IsSeparated`, `Scheme.fppfTopology`.
+
+*Lean:* `Groups.artinBootstrap`.
+
 ### 1.15 Torsors, torsor classes and the multiplicative group
 
 Define `IsTorsor G P` for a group space `G` over `S` and `P` over `h_S` with an action: `P` is an
@@ -3452,10 +3468,10 @@ sheaf `P` over `S` with an `h_G`-action that is a pseudo-torsor and trivial over
 of `S`, with no algebraicity assumed on `P`, is an algebraic space and a torsor in the sense of
 `IsTorsor`: it is fppf-locally the algebraic space `G ×_S S_i`, the coproduct of these pieces is the
 algebraic space `G ×_S ∐ S_i`, and with that coproduct hypothesis the algebraic-space predicate is
-fppf local (§1.2; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
+fppf local (§1.14a; Stacks, Lemma 80.11.1 (04SK); Poonen 2017, Remark 6.5.11, p. 182; Poonen's
 Theorem 6.5.10 (i), representability by a scheme, is the narrower case of an fppf group scheme `G`
 affine over a locally Noetherian `S`).
-*Needs:* §1.2, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
+*Needs:* §1.14a, §1.13, §2.3, §2.11; Mathlib `PresheafOfGroups.H1`, `fppfTopology`; Tau Ceti
 `LineBundleClass`, `CommHopfAlgCat.isPullback_fppfQuotientTorsor`.
 
 **Checks.**
@@ -3539,7 +3555,7 @@ forms it uses the same isomorphism relation (Poonen 2017, Theorem 4.5.2, §§5.1
   twisted by itself, the contracted product is `Spec K ⊔ Spec K`, with `K`-points, while the presheaf
   quotient has none.
 
-### 1.17 Categorical and geometric quotients, and Artin's bootstrap
+### 1.17 Categorical and geometric quotients
 
 For a pre-relation `s, t : R → U` of algebraic spaces over `B` (for instance the action groupoid),
 define `IsInvariant s t φ` (`s ≫ φ = t ≫ φ`) and `IsCategoricalQuotient s t φ`: `φ : U → X` is
@@ -3567,10 +3583,6 @@ pullback functor. The invariant
 sheaf is the native categorical equalizer of `pushforwardStructureSheafMap s` and
 `pushforwardStructureSheafMap t`; `structureSheafToInvariants` is its lift of
 `structureSheafMap φ` (Stacks, Definition 83.8.1 (04AA), Definition 83.10.1 (04AE)).
-Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
-from an algebraic space that is representable by algebraic spaces, flat, locally of finite
-presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
-Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)).
 
 Prove `finiteGroupQuotient_projective`: let `S` be a Noetherian scheme, `f : Y → S` projective, and
 `Γ` a finite group acting on `Y` by `S`-automorphisms; the action need not be free and `|Γ|` need
@@ -3593,9 +3605,7 @@ Proposition (4.7), case (B′), and its proof, pp. 20–22, Remark (4.9)(4), pp.
 Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base change on `S` only
 (Stacks, Lemma 15.112.7 (0BRH)). *Needs:* for the quotient predicates and
 `finiteGroupQuotient_projective`, §0.3, §1.7, §1.9, §1.10, §1.14, §1.15 and Tau Ceti
-`TauCeti.AffineInvariantQuotient`; for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
-`quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
-`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)), and not §1.15.
+`TauCeti.AffineInvariantQuotient`.
 
 **Checks.**
 - For `Y=S=ℙ¹_k`, `f=id`, `Γ=1`, and `L=O(−1)`,
@@ -3659,7 +3669,7 @@ Section 39.23 (03BE)). Formation of `Y/Γ` is asserted to commute with flat base
   over `A_0` and not over `k`, `relativeProj A = Y` and `q` is the identity. The algebra is the one
   of §0.3's two-component projective-line Check.
 
-*Lean:* `Groups.artinBootstrap`. The invariant and categorical quotient predicates,
+The invariant and categorical quotient predicates,
 invariant sections, `IsGeometricQuotient`, *IsCategoricalQuotient.unique* and
 `finiteGroupQuotient_projective` are specified in this README only.
 
@@ -5591,9 +5601,9 @@ restriction and refinement of `B` give the same solution up to the unique compat
 isomorphism, with identity and composition compatibility. Source:
 [Stacks, Situation 20.45.3 (0D67)](https://stacks.math.columbia.edu/tag/0D67), p. 1896, and
 [Theorem 20.45.8 (0D6C), the BBD gluing lemma](https://stacks.math.columbia.edu/tag/0D6C),
-pp. 1899–1900. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
-comparisons above. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
-sheaves.
+pp. 1899–1900. This is the object-gluing input to §2.20, distinct from §1.1's descent of module
+sheaves. *Needs:* `derivedHom_isSheaf`, the ambient derived category and the restriction
+comparisons above.
 
 **Checks.**
 - On `ℙ¹_k` the standard affine restrictions of `O(−2)[1]=Ω¹[1]`, with coordinates
@@ -6116,6 +6126,289 @@ sequence; and the two spectral sequences `H^p(Γ, H^q(X, F)) ⇒ H^{p+q}_Γ(X, F
 - For `Γ` finite acting freely on `X` with quotient
   `Y = X/Γ` and `F = π^* G`, `H^n_Γ(X, F) = H^n(Y, G)`.
 
+### 2.23a Character eigenparts of modules and quasi-coherent sheaves
+
+This subsection continues the strand `Equivariant` of §2.23 and is specified in this README only
+(`Suggested.lean` has no declaration for it).
+
+Modules. Let `R` be a commutative ring, `G` a group and `ψ : G → R^×` a character (a group
+homomorphism); `R(ψ)` is `R` with `g` acting as `ψ(g)`, Tau Ceti's
+`Representation.ofLinearCharacter ψ`. For an `R`-module `M` with an `R`-linear left action `ρ` of
+`G` (Mathlib's `Representation R G M`), the `ψ`-eigenpart
+`M^ψ = {m ∈ M : g · m = ψ(g) m for every g ∈ G}` is Tau Ceti's `Representation.charEigenspace ρ ψ`,
+defined as `⨅ g, Module.End.eigenspace (ρ g) (ψ g)`, with no condition on `G` or on its order in
+`R`; it is `G`-stable, `g` acting on it as `ψ(g)`. EulerSystemsCyclotomicMainConjecture §0.18
+defines its `χ`-components by the same expression, so the two carriers agree by definition; no
+result of that roadmap or of PadicMeasuresIwasawaAlgebras §4.6 (character idempotents and isotypic
+decompositions) is an input here. The library has, in
+`TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.lean`, the membership criterion
+`Representation.mem_charEigenspace_iff`, the kernel form `Representation.charEigenspace_eq_iInf_ker`,
+functoriality in intertwining maps (`Representation.IntertwiningMap.charEigenspaceMap`, with
+`Representation.IntertwiningMap.charEigenspaceMap_id`,
+`Representation.IntertwiningMap.charEigenspaceMap_comp` and
+`Representation.IntertwiningMap.charEigenspaceMap_injective`), the twist
+`Representation.charEigenspace_eq_invariants_charTwist` (`M^ψ` is the module of invariants of `ρ`
+twisted by `ψ⁻¹`, `Representation.charTwist`) and `Representation.charEigenspace_one` (`M^1` is
+Mathlib's `Representation.invariants`); and, for finite `G`, the character sum
+`Representation.charSum`, `N_ψ = Σ_g ψ(g)⁻¹ ρ(g)`, which lands in `M^ψ` and acts on it as `|G|`, so
+that `|G|⁻¹ N_ψ` is an idempotent with range `M^ψ` when `|G|` is a unit
+(`Representation.range_charSum`), and then `M ↦ M^ψ` is exact
+(`Representation.IntertwiningMap.charEigenspaceMap_surjective`,
+`Representation.IntertwiningMap.exact_charEigenspaceMap`). Invariance is tested on a generating set
+(`Representation.mem_invariants_iff_of_closure_eq_top`,
+`TauCeti/RepresentationTheory/Invariants.lean`), and invariants commute with flat base change for
+`G` finitely generated (`Representation.invariantsBaseChangeEquiv`) and with every base change
+when `G` is finite and `|G|` is a unit (`Representation.invariantsBaseChangeEquivOfIsUnit`). The
+module-level targets are the eigenpart forms of these and the statements that the sheaves below
+use:
+
+- `charEigenspace_eq_ker`: for a generating set `S` of `G`, `M^ψ` is the kernel of the `R`-linear
+  map `M → ∏_{g ∈ S} M`, `m ↦ (g · m − ψ(g) m)_g`; for finitely generated `G`, `S` can be chosen
+  finite, and then the product is finite.
+- `charEigenspaceHomEquiv`: the library has the `R`-linear
+  equivalence `f ↦ f(1)` from intertwining maps `R(ψ) → M` onto the weight space
+  `Representation.weightSpace ρ ((Units.coeHom R).comp ψ)`
+  (`Representation.intertwiningMapOfLinearCharacterEquiv ψ ρ`,
+  `TauCeti/RepresentationTheory/LinearCharacter/Intertwining.lean`), and
+  `Representation.weightSpace_eq_iInf_eigenspace` (`TauCeti/RepresentationTheory/WeightSpace.lean`)
+  writes that weight space as `⨅ g, Module.End.eigenspace (ρ g) (ψ g)`, which is
+  `Representation.charEigenspace ρ ψ` by definition. The targets are the equivalence
+  `f ↦ f(1)` from intertwining maps `R(ψ) → M` onto `M^ψ` obtained by transport along that
+  equality, and its
+  naturality in `M`: for an intertwining map `u : M → M'` it carries `f ↦ u ∘ f` to
+  `Representation.IntertwiningMap.charEigenspaceMap u` (for `ψ = 1` this follows from Mathlib's
+  `Rep.invariantsAdjunction`). Hence `M ↦ M^ψ` preserves all limits, in particular it is left exact
+  (`0 → M' → M → M''` exact gives `0 → M'^ψ → M^ψ → M''^ψ` exact), and for finitely generated `G`,
+  `R(ψ)` being then finitely presented over `R[G]`, it commutes with filtered colimits.
+- `charEigenspace_linHom`, `charEigenspace_tprod`: for an `R`-module `N` with trivial action,
+  `Hom_R(N, M)^ψ = Hom_R(N, M^ψ)` (Mathlib's `Representation.linHom`, `G` acting through `M`) for
+  every `G`, and the natural map `N ⊗_R M^ψ → (N ⊗_R M)^ψ` (Mathlib's `Representation.tprod`) is an
+  isomorphism when `N` is flat and `G` finitely generated, a flat tensor product preserving the
+  kernel of a map to a finite product.
+- `charEigenspaceBaseChangeEquiv`: for an `R`-algebra `R'` and `ψ'` the composite
+  `G → R^× → R'^×`, the natural `R'`-linear map `R' ⊗_R M^ψ → (R' ⊗_R M)^{ψ'}` is an isomorphism
+  when `R'` is flat over `R` and `G` is finitely generated, and for every `R'` when `G` is finite
+  and `|G|` is a unit of `R`. So eigenparts commute with localisation and, for `R` Noetherian, `M`
+  finite and `G` finitely generated, with adic completion (Mathlib's
+  `AdicCompletion.flat_of_isNoetherian`). For non-flat `R'` the map need not be surjective, already
+  for `G` of prime order (Checks).
+
+Linearisations. Let `G` act on a scheme `X` by `act : G →* Aut X`, so `act(gh) = act(g) ∘ act(h)`;
+write `g^*` for pull-back along `act(g)`, so that `(gh)^* ≅ h^* g^*`. For an `O_X`-module `F` with
+`φ_g : g^* F ≅ F` (§2.23) the cocycle condition reads `φ_{gh} = φ_h ∘ h^*(φ_g)` for all `g, h`, and
+it forces `φ_1 = id`. For a section `s` of `F` over an open `U`, `φ_g(g^* s)` is a section over
+`act(g)⁻¹(U)`, and `s ↦ φ_g(g^* s)` is a right action; the left action used in this subsection and
+in §2.23b is `g · s := φ_{g⁻¹}((g⁻¹)^* s)`, a section over `act(g)(U)`. On `O_X` with its canonical
+linearisation (the canonical isomorphisms `g^* O_X ≅ O_X`) it is `g · f = f ∘ act(g)⁻¹`, and on `F`
+it is semilinear, `g · (f s) = (g · f)(g · s)`. When `G` acts trivially on `X` the cocycle
+condition reads `φ_{gh} = φ_h ∘ φ_g`, and `g` acts on `F` as `φ_g⁻¹`, by `O_X`-linear automorphisms.
+A closed subscheme `i : Z → X` with ideal sheaf `I` is `G`-stable as a closed subscheme if
+`act(g)⁻¹(Z) = Z` as closed subschemes for every `g`, that is `g · I = I` in `O_X`; stability of the
+underlying closed set does not suffice (Checks). The following constructions in
+`EquivariantModules`, with this action on sections, are API:
+
+- `EquivariantModules.tensor`: `E ⊗ F` with `g^*(E ⊗ F) ≅ g^* E ⊗ g^* F` followed by
+  `φ^E_g ⊗ φ^F_g`, so that `g · (e ⊗ s) = (g · e) ⊗ (g · s)`; in particular the powers `L^{⊗k}` of an
+  equivariant invertible `L`.
+- `EquivariantModules.idealSheaf`, `EquivariantModules.restrict`: for `Z` `G`-stable as a closed
+  subscheme, `I` and `I·F` are equivariant submodules of `O_X` and of `F`; `G` acts on `Z` by the
+  `act_Z(g)` with `i ∘ act_Z(g) = act(g) ∘ i`, and `i^* F` is equivariant on `Z` with
+  `act_Z(g)^* i^* F ≅ i^* g^* F` followed by `i^*(φ_g)`, so that `F/I F = i_* i^* F` as equivariant
+  modules.
+- `EquivariantModules.pullbackOfInvariant`: for a `G`-invariant `q : X → Y` (`q ∘ act(g) = q` for
+  every `g`) and an `O_Y`-module `E`, `q^* E` with the canonical isomorphisms
+  `g^* q^* E ≅ (q ∘ act(g))^* E = q^* E`; its sections `q^* e` are invariant, `q^* O_Y = O_X` with
+  the canonical linearisation, and `q^*` takes tensor products to `EquivariantModules.tensor`.
+
+Sheaves. Let `F` be an `O_X`-module with a left action of `G` by `O_X`-linear automorphisms (for `G`
+acting trivially on `X`, an object of `EquivariantModules` with the action above) and
+`ψ : G → Γ(X, O_X)^×` a character (for an `R`-scheme, a character with values in `R^×` composed
+with the structure map). Define `eigenSheaf F ψ`, written `F^ψ`, as the subsheaf `U ↦ Γ(U, F)^ψ` of
+the representations `Γ(U, F)` over `Γ(U, O_X)` (with `ψ` restricted to `U`), whose restriction maps
+are intertwining maps: the kernel of the `O_X`-linear map `F → ∏_{g ∈ G} F`,
+`s ↦ (g · s − ψ(g) s)_g`, a `G`-stable `O_X`-submodule. API:
+
+- For every `G`: `eigenSheaf_sections` (`Γ(U, F^ψ) = Γ(U, F)^ψ` for every open `U`);
+  `eigenSheaf_hom` (for an `O_X`-module `E` with trivial action, the `ψ`-eigenpart of the sheaf
+  `Hom(E, F)`, `G` acting through `F`, is the sheaf `Hom(E, F^ψ)`); `eigenSheaf_pushforward`
+  (`f_*(F^ψ) = (f_* F)^ψ` for `f : X → S` and `ψ` with values in `Γ(S, O_S)^×`, as `f_*` preserves
+  limits).
+- For finitely generated `G`: `eigenSheaf_stalk` (`(F^ψ)_x = (F_x)^ψ`, taking stalks being exact);
+  `eigenSheaf_isQuasicoherent` (`F` quasi-coherent implies `F^ψ` quasi-coherent, and on an affine
+  open `U = Spec A` it is the sheaf associated with the `A`-module `Γ(U, F)^ψ`);
+  `eigenSheaf_coherent` (`X` locally Noetherian and `F` coherent imply `F^ψ` coherent, as a
+  quasi-coherent submodule of a coherent module); `eigenSheaf_flatPullback` (for flat `h : X' → X`
+  and `ψ` pulled back along `h`, the map `h^*(F^ψ) → (h^* F)^ψ` is an isomorphism, `h^*` being exact;
+  for `X` over `R` and flat `R → R'` this is the compatibility of `F^ψ` with base change to `X_{R'}`);
+  `eigenSheaf_tensor` (`E ⊗ F^ψ ≅ (E ⊗ F)^ψ` for a flat `O_X`-module `E` with trivial action, for
+  instance `E` locally free).
+- For finite `G` with `|G|` invertible on `X`: `|G|⁻¹ N_ψ` is an `O_X`-linear idempotent
+  endomorphism of `F` with image `F^ψ` (`Representation.range_charSum` on sections), so `F^ψ` is a
+  direct summand of `F`, and `(−)^ψ` is exact on `O_X`-modules and commutes with every pullback.
+
+Push-forward to a quotient. Let `q : X → Y` be `G`-invariant. For `F` in
+`EquivariantModules X G act` and `V ⊆ Y` open, `q⁻¹V` is `G`-stable and the left action maps
+`Γ(q⁻¹V, F)` to itself; the functions `q^* f`, `f ∈ Γ(V, O_Y)`, being invariant, this makes `q_* F`
+an `O_Y`-module with a left action of `G` by `O_Y`-linear automorphisms. Define
+`quotientEigenSheaf q F ψ := (q_* F)^ψ` for `ψ : G → Γ(Y, O_Y)^×`, with `quotientEigenSheaf_one`
+(`Γ(Y, (q_* F)^1) = Γ(X, F)^G`, §2.23's `invariantSections F`; for the quotient `q : X → X/G` of
+§1.17, with `G` finite and `X` projective over a Noetherian scheme, `(q_* O_X)^1 = O_{X/G}`),
+`quotientEigenSheaf_projection` (for `E` locally free of finite rank on `Y`, with `q^* E` linearised
+by `EquivariantModules.pullbackOfInvariant` and `G` acting trivially on `E`, the projection map
+`E ⊗ q_* F → q_*(q^* E ⊗ F)` is a `G`-equivariant isomorphism, as one sees where `E` is free; hence
+`(q_*(q^* E ⊗ F))^ψ ≅ E ⊗ (q_* F)^ψ` for finitely generated `G`) and `quotientEigenSheaf_coherent`
+(for `q` finite, `Y` locally Noetherian, `F` coherent and `G` finitely generated, `q_* F` and
+`(q_* F)^ψ` are coherent).
+
+*Needs:* §0.4 (quasi-coherence of `q_* F`), §1.17 (the quotient `X/G` with `O_{X/G} = (q_* O_X)^G`),
+§2.23; Mathlib `Representation`,
+`Representation.invariants`, `Representation.IntertwiningMap`, `Representation.linHom`,
+`Representation.tprod`, `Rep.invariantsAdjunction`, `Module.End.eigenspace`, `Module.Flat`,
+`AdicCompletion.flat_of_isNoetherian`, `SheafOfModules`; Tau Ceti `Representation.charEigenspace`
+and the lemmas on it named above, `Representation.ofLinearCharacter`, `Representation.charTwist`,
+`Representation.weightSpace`, `Representation.weightSpace_eq_iInf_eigenspace`,
+`Representation.intertwiningMapOfLinearCharacterEquiv`,
+`Representation.mem_invariants_iff_of_closure_eq_top`, `Representation.invariantsBaseChangeEquiv`,
+`Representation.invariantsBaseChangeEquivOfIsUnit`,
+`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel`,
+`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
+`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite` (coherence of `q_* F`
+for `q` finite and `Y` locally Noetherian),
+`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf` (coherent sheaves).
+
+**Checks.**
+- `G = ℤ/2 = ⟨σ⟩` acting on `M = ℤ[t]` by `t ↦ −t`: `M^1 = ℤ[t²]`, `M^{sgn} = t ℤ[t²]` and
+  `M = M^1 ⊕ M^{sgn}`, although `2` is not invertible. The image of the character sum `N_1 = 1 + σ`
+  is `2ℤ[t²] ≠ M^1`: defining the eigenpart as the image of `N_ψ` gives the wrong module when `|G|`
+  is not invertible. Over `ℤ[1/2]` the two eigenparts are the images of `(1 ± σ)/2`.
+- For the trivial group `M^ψ = M`; over the zero ring every eigenpart is zero. For `ψ = 1` the
+  eigenpart is Mathlib's `Representation.invariants` (`Representation.charEigenspace_one`).
+- Non-flat base change: `R = ℤ[ζ_p]`, `G = ℤ/p = ⟨σ⟩`, `ψ(σ) = ζ_p` and `M = R` with trivial action.
+  Then `M^ψ = 0`, since `(ζ_p − 1) m = 0` forces `m = 0` in the domain `R`. Along
+  `R → R/(1 − ζ_p) = 𝔽_p`, where `p` becomes `0`, the character becomes trivial and
+  `(𝔽_p)^{ψ'} = 𝔽_p ≠ 0 = 𝔽_p ⊗_R M^ψ`. For `p = 2` this is `ℤ` with `ψ(σ) = −1`, reduced modulo `2`.
+- Over `𝔽_p` with `G = ℤ/p`, the augmentation `𝔽_p[G] → 𝔽_p` is surjective, but its restriction
+  to invariants, from `𝔽_p · Σ_g g` to `𝔽_p`, is zero (`Σ_g g ↦ p = 0`): `(−)^1` is not right exact,
+  so no idempotent of `𝔽_p[G]` computes it.
+- Let `ζ` be a primitive cube root of unity, `R = ℤ[ζ]`, and `G = ℤ/3 = ⟨σ⟩` act on
+  `X = 𝔸¹_R = Spec R[t]` by `act(σ)^♯ t = ζ t`. With the canonical linearisation of `O_X`,
+  `σ · t = t ∘ act(σ)⁻¹ = ζ⁻¹ t`, and `Γ(X, O_X)^ψ = t · R[t³]` for `ψ(σ) = ζ⁻¹`; the right action
+  `s ↦ φ_σ(σ^* s)` sends `t` to `ζ t`, so it would put `t` in the eigenpart of `ψ(σ) = ζ` instead.
+- Over `R = κ[ε]/(ε²)`, `κ` a field of characteristic `p > 0`, let `G = ℤ/p = ⟨σ⟩` act on
+  `X = 𝔸¹_R = Spec R[u]` by `act(σ)^♯ u = u + ε` (of order `p`, as `pε = 0`). The zero section
+  `Z = V(u)` and `act(σ)⁻¹(Z) = V(u + ε)` have the same underlying closed set, but
+  `(u + ε) ≠ (u)`, so `Z` is `G`-stable as a set and not as a closed subscheme.
+- On `X = Spec A` with `F` associated with `M` and `G` finitely generated, `F^ψ` is associated with
+  `M^ψ`. For
+  `F = O_X ⊕ O_X` with `G = ℤ/2` exchanging the summands, `F^1` is the diagonal and `F^{sgn}` the
+  antidiagonal `{(a, −a)}`, both isomorphic to `O_X`; they span `F` when `2` is invertible on `X`,
+  and on a scheme of characteristic `2` both are the diagonal.
+- `G = ℤ/2` acting on `X = 𝔸¹_ℤ` by `t ↦ −t` with `q : X → Y = Spec ℤ[t²]`: `(q_* O_X)^1 = O_Y` and
+  `(q_* O_X)^{sgn} = t · O_Y` is invertible. Along the non-flat `ℤ → 𝔽_2` the action becomes trivial,
+  and `𝔽_2 ⊗ (q_* O_X)^1 = 𝔽_2[t²]` is not `(𝔽_2 ⊗ q_* O_X)^1 = 𝔽_2[t]`.
+
+### 2.23b Equivariant surjectivity of restriction to finitely many sections
+
+This subsection is specified in this README only. Let `R` be a Noetherian ring, `X → Spec R`
+projective, `G` a finite group acting on `X` by `R`-automorphisms, `L` an ample invertible
+`O_X`-module with a `G`-linearisation and `F` a `G`-equivariant coherent `O_X`-module (§2.23); the
+tensor products `L^{⊗k} ⊗ F` carry the linearisation of §2.23a's `EquivariantModules.tensor`, and
+`G` acts `R`-linearly on sections by the left action of §2.23a. Let `x_1, …, x_r` be sections of
+`X → Spec R` with pairwise disjoint images, `i : Z → X` the closed immersion of their union (so
+`Z ≅ ⨿_{j ≤ r} Spec R`), assumed `G`-stable as a closed subscheme (§2.23a), and `I ⊆ O_X` its ideal
+sheaf. For an equivariant coherent `E`, `G` acts on `H⁰(Z, i^* E)` (`EquivariantModules.restrict`)
+and on `Ê_Z := lim_n H⁰(X, E/IⁿE)`, the sections of the completion of `E` along `Z`, and the
+restriction `Ê_Z → H⁰(Z, i^* E)` (the term `n = 1`) is `G`-equivariant. Prove
+`equivariant_restriction_surjective`: if each of the restrictions `F̂_Z → H⁰(Z, i^* F)` and
+`L̂_Z → H⁰(Z, i^* L)` has a `G`-equivariant `R`-linear section, then for every character
+`ψ : G → R^×` there is `k_0` such that for all `k ≥ k_0` the restriction
+`H⁰(X, L^{⊗k} ⊗ F)^ψ → H⁰(Z, i^*(L^{⊗k} ⊗ F))^ψ` of §2.23a's eigenparts is surjective (Silliman
+2020, Proposition 8.2 and its proof, pp. 37–38). No condition is put on the order of `G` in `R`, on
+stabilisers, or on flatness of `X` or `F` over `R`. One `k_0` serves all characters when `G` has
+finitely many characters with values in `R^×`, as for reduced `R`, which embeds in the finite
+product of the fields `R_𝔭` at its minimal primes `𝔭`, each containing at most `|G|` roots of
+`T^{|G|} − 1`; and when `R` is finite over a field (Route, (d)). Prove also
+`equivariant_restriction_surjective_of_isUnit`: if `|G|` is a unit of `R`, there is `k_0` such
+that for all `k ≥ k_0` and every character `ψ : G → R^×` the same restriction is surjective, with
+no hypothesis on sections. Beyond these cases the unit makes no claim on one `k_0` for all
+characters.
+
+Route. By §1.17, `q : X → Y := X/G` is finite, its fibres are `G`-orbits, `Y` is projective over
+`R`, and for some `N > 0` an ample `L_Q` on `Y` has `q^* L_Q ≅ L^{⊗N|G|}` compatibly with the
+linearisations (§1.17's norm `⊗_g g^* L` is `L^{⊗|G|}` through the linearisation of `L`). Put
+`E_k := L^{⊗k} ⊗ F`, so that `I E_k = L^{⊗k} ⊗ I F`.
+(a) Identifying `H⁰(Z, i^* E_k)` with the summand of `H⁰(Z, i^* L)^{⊗_R k} ⊗_R H⁰(Z, i^* F)` cut
+out by the `G`-invariant diagonal idempotent of `H⁰(Z, O_Z)^{⊗_R (k+1)} ≅ R^{r^{k+1}}`, then
+applying the `R`-tensor product of the two given sections and multiplying,
+`L̂_Z^{⊗_R k} ⊗_R F̂_Z → (Ê_k)_Z`, gives a `G`-equivariant `R`-linear section `s_k` of
+`(Ê_k)_Z → H⁰(Z, i^* E_k)`.
+(b) Apply the left exact functor `(q_*(−))^ψ` (§2.23a) to `0 → I E_k → E_k → i_* i^* E_k → 0`; the
+last map stays surjective. Its cokernel `C` is coherent and supported on `q(Z)`, and
+`q⁻¹(q(Z)) = Z` as sets, `Z` being `G`-stable. Fix `y ∈ q(Z)` over `𝔭 ∈ Spec R`, put
+`A := O_{Y,y}`, `M := (q_* E_k)_y` and `T := (q_* i_* i^* E_k)_y = M/IM`, and let `Â` be the
+completion of `A` along the ideal of `q(Z)`, faithfully flat over `A`
+(`AdicCompletion.flat_of_isNoetherian`, `AdicCompletion.faithfullyFlat_of_le_jacobson`). On `M`
+that ideal and `I` define the same topology, so `M ⊗_A Â = lim_n M/IⁿM`, which receives `(Ê_k)_Z`
+equivariantly, and `T ⊗_A Â = T`. As eigenparts commute with stalks and with `⊗_A Â` (§2.23a),
+`C_y = 0` once `(M ⊗_A Â)^ψ → T^ψ` is onto. Now `T` is the `G`-stable summand of
+`H⁰(Z, i^* E_k)_𝔭` at the points `x_j(𝔭)` with `q(x_j(𝔭)) = y`, so every element of `T^ψ` is the
+image of some `t/b` with `t ∈ H⁰(Z, i^* E_k)^ψ` and `b ∈ R ∖ 𝔭`, and `s_k(t)/b ∈ (M ⊗_A Â)^ψ` maps
+to it, `b` being a unit of `A`.
+(c) For `k = a + mN|G|` with `0 ≤ a < N|G|`, `I E_k ≅ q^* L_Q^{⊗m} ⊗ I E_a` equivariantly, so
+`(q_*(I E_k))^ψ ≅ L_Q^{⊗m} ⊗ (q_*(I E_a))^ψ` (`quotientEigenSheaf_projection`), with
+`(q_*(I E_a))^ψ` coherent (`quotientEigenSheaf_coherent`). By `ample_serre_vanishing` (§2.6) on
+`Y` its `H¹` vanishes for `m ≥ m_a`, and then
+`H⁰(X, E_k)^ψ = H⁰(Y, (q_* E_k)^ψ) → H⁰(Y, (q_* i_* i^* E_k)^ψ) = H⁰(Z, i^* E_k)^ψ` is onto by
+(b); so `k_0 := max_a (a + m_a N|G|)` works. When there are finitely many characters, the largest
+of these `k_0` over all `ψ` serves them all.
+(d) When `R` is finite over a field `κ`, the `m_a` of (c) can be chosen independently of `ψ`. The
+characters `G → R^×` are the `κ`-points of the affine `κ`-scheme `C` of finite type that represents
+`κ' ↦ Hom(G, (R ⊗_κ κ')^×)`, and the universal character defines, on `Y ×_κ C`, a map
+`φ : 𝒜 → ∏_{g ∈ G} 𝒜`, `s ↦ (g · s − ψ(g) s)_g`, where `𝒜` is the pull-back of `q_*(I E_a)`, flat
+over `C`. Noetherian induction with Tau Ceti's generic flatness
+`Module.exists_flat_localizedModule_away_of_finiteType`, applied on a finite affine cover of `Y`,
+covers `C(κ)` by finitely many affine integral locally closed `C_i ⊆ C` over which `coker φ` is
+flat; then `ker φ` on `Y ×_κ C_i` is flat over `C_i`, and its fibre at `ψ ∈ C_i(κ)` is
+`(q_*(I E_a))^ψ`. `Y ×_κ C_i` is proper over the Noetherian ring `R ⊗_κ O(C_i)` with the
+pull-back of `L_Q` ample, so for `m ≫ 0`, depending on `i` and `a`, the twist of `ker φ` by
+`L_Q^{⊗m}` has no cohomology in positive degrees (§2.6). Its Čech complex on an
+affine cover (`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`), augmented by
+its `H⁰`, is then an exact complex of flat `O(C_i)`-modules, so it stays exact after `⊗ κ(ψ)`, and
+`H¹(Y, (q_*(I E_a))^ψ ⊗ L_Q^{⊗m}) = 0` for every `ψ ∈ C_i(κ)`.
+(e) When `|G|` is a unit of `R`, `ample_serre_vanishing` (§2.6) gives `k_0` with
+`H¹(X, L^{⊗k} ⊗ I F) = 0` for `k ≥ k_0`, so `H⁰(X, E_k) → H⁰(Z, i^* E_k)` is onto, and
+`Representation.IntertwiningMap.charEigenspaceMap_surjective` makes it onto on every `ψ`-part.
+
+*Needs:* §1.17 (`finiteGroupQuotient_projective`), §2.6 (`ample_serre_vanishing`), §2.23, §2.23a;
+Mathlib `AdicCompletion.flat_of_isNoetherian`; Tau Ceti
+`AdicCompletion.faithfullyFlat_of_le_jacobson`,
+`Module.exists_flat_localizedModule_away_of_finiteType`,
+`AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`,
+`Representation.IntertwiningMap.charEigenspaceMap_surjective`.
+
+**Checks.**
+- For `G = 1` the conclusion holds without the hypotheses on sections: `ample_serre_vanishing`
+  (§2.6) gives `H¹(X, L^{⊗k} ⊗ IF) = 0` for `k ≫ 0`, so
+  `H⁰(X, L^{⊗k} ⊗ F) → H⁰(Z, i^*(L^{⊗k} ⊗ F))` is onto. For `r = 0` the target is zero.
+- `G = ℤ/2 = ⟨σ⟩` acting on `ℙ¹_ℤ` by `[x : y] ↦ [−x : y]`, as in §1.17's Checks, with
+  `Z = {0, ∞}`, `0 = [0 : 1]`, `∞ = [1 : 0]`, `F = O` and `L = O(1)` with `σ · x = −x`, `σ · y = y`.
+  The constants, the completion of `y` at `0` and that of `x` at `∞` give equivariant sections,
+  although `2` is not invertible. In degree `k ≥ 1`, for `ψ = 1` the target is the fibre at `0`,
+  together with the fibre at `∞` when `k` is even, and for `ψ = sgn` it is the fibre at `∞` when `k`
+  is odd; the invariant `y^k`, the invariant `x^k` (`k` even) and the anti-invariant `x^k` (`k` odd)
+  give surjectivity. In degree `0` the constants reach only the diagonal of the two fibres.
+- On `ℙ¹_{𝔽_2}` let `G = ℤ/2 = ⟨σ⟩` act by `[x : y] ↦ [x + y : y]`, which fixes `∞ = [1 : 0]`, with
+  `Z = {∞}`, `F = O` and `L = O(1)` linearised by `x ↦ x + y`, `y ↦ y`. For a form `f` of
+  degree `k`, the coefficient of `x^{k−1} y` in `σ · f − f` is `k` times the coefficient of `x^k` in
+  `f`, so for odd `k` invariant forms have no `x^k` term and vanish at `∞`, while `G` acts trivially
+  on the fibre `𝔽_2` of `O(k)` there: surjectivity fails for every odd `k`. The constant `1` is an
+  invariant formal function at `∞`, so the hypothesis on `F` holds and the one on `L` fails; it
+  cannot be dropped. For `L = O(2)` the invariant form `x² + xy` has value `1` at `∞`, the
+  hypothesis on `L` holds, and its powers give surjectivity in every degree.
+- Over `R = κ[ε]/(ε²)`, `κ` an infinite field of characteristic `p`, `G = ℤ/p = ⟨σ⟩` has the
+  infinitely many characters `σ ↦ 1 + aε`, `a ∈ κ`, since `(1 + aε)^p = 1`, so the finiteness of
+  the characters fails; as `R` is finite over `κ`, one `k_0` still serves all of them (Route, (d)).
+
 ### Examples
 
 The standing computations: `H¹(ℙ¹, 𝔾_m) = ℤ`, `H¹(Spec ℝ, μ_2) = ℤ/2`, `Br(ℝ) = ℤ/2` with the
@@ -6129,7 +6422,8 @@ Layer 0: §0.4–§0.5 (quasi-coherent modules, pseudo-coherence), §0.9 (limits
 (henselization and henselian pairs), §0.17–§0.18 (depth and Cohen–Macaulay). Layer 1: §1.1 (descent,
 in §2.22) and §1.18 (stacks in groupoids). Mathlib and Tau Ceti as listed;
 StableReduction Layers 1–2; JacobianChallenge Layer C (proper coherence); ProfiniteCohomology Layers 9–10;
-AlgebraicVectorBundles L0B.
+AlgebraicVectorBundles L0B. Layer 1 also supplies §1.17 (the quotient of a projective scheme by a
+finite group, in §§2.23a–2.23b).
 
 ## Layer 3: curves, divisors and Picard objects
 
@@ -8495,23 +8789,18 @@ is flat of relative dimension `n`, `g' : X' → X` is proper, and `f^* g_* = g'_
 two pushforwards are `g_*` and `g'_*`, each shifting dimension as stated
 (`flatPullback_properPushforward`). Prove `localization_exact`: for `Y ⊆ X` closed with complement
 `U`, `CH_k(Y) → CH_k(X) → CH_k(U) → 0` is exact (Fulton 1998, Proposition 1.8; Stacks, Section 42.19
-(02RV)). This subsection owns `chow_affine_bundle`: for the total space `p : E → X` of a finite
-locally free sheaf `E` of constant rank `r` (Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X`
-applied to an object of `FiniteLocallyFreeSheaf.FixedRank X r`),
-`p^* : CH_k(X) → CH_{k+r}(E)` is an isomorphism. Construct surjectivity here by localization and
-the affine case (Fulton 1998, Proposition 1.9); construct injectivity using the projective
-completion `ℙ(E ⊕ 1)` and §5.4's projective bundle theorem (Theorem 3.3(a); Stacks,
-Lemma 42.36.3 (02TY), with the dual convention of this layer). This construction
-precedes and uses no Gysin map. §5.5 consumes this isomorphism and identifies its inverse with
-zero-section Gysin. *Needs:* §5.1 and, for injectivity, §5.4 (which uses only the pushforward,
-flat-pullback and localization targets here); Mathlib `AlgebraicCycle.map`, `IsProper`, `Flat`,
-`Scheme.Hom.residueDegree`; Tau Ceti `totalSpaceScheme`, `FiniteLocallyFreeSheaf.FixedRank`.
+(02RV)). For the total space `p : E → X` of a finite locally free sheaf `E` of constant rank `r`
+(Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X` applied to an object of
+`FiniteLocallyFreeSheaf.FixedRank X r`), prove that `p^* : CH_k(X) → CH_{k+r}(E)` is surjective,
+by localization and the affine case (Fulton 1998, Proposition 1.9). Its injectivity, and with it
+the isomorphism `chow_affine_bundle`, are §5.13's. *Needs:* §5.1; Mathlib `AlgebraicCycle.map`,
+`IsProper`, `Flat`, `Scheme.Hom.residueDegree`; Tau Ceti `totalSpaceScheme`,
+`FiniteLocallyFreeSheaf.FixedRank`.
 
 **Checks.**
 - For `ℙ¹ → Spec k`, `f_*[P] = [κ(P) : k][pt]`.
 - On `𝔸¹`, `[0] ∼ 0` but `deg [0] = 1`; the pushforward along
   `𝔸¹ → Spec k` is not defined on `CH_0`.
-- For `pr : X × 𝔸¹ → X`, `pr^*` is the isomorphism `CH_k(X) ≅ CH_{k+1}(X × 𝔸¹)`.
 - For `g : Spec k' → Spec k` finite of degree `d` and `f : 𝔸¹_k → Spec
   k`, both sides of `f^* g_* = g'_* f'^*` on `[pt]` are `d [𝔸¹_k]`.
 - `CH_0(𝔸¹) → CH_0(𝔾_m) → 0` with kernel generated by `[0] = 0`.
@@ -8622,7 +8911,7 @@ Prove `specialization_eq_cartier_lift` for every lift of the open flat pullback,
 `specialization_pushforward` for proper maps of closed pairs, and
 `specializationCycle_locallyFinite` for locally finite input supports. No pullback along `M → Y`
 is used: that morphism need not be flat. Use the locally finite rational equivalence of §5.1
-throughout. Here `homotopy_invariance` is an alias for §5.2's `chow_affine_bundle`, on the same
+throughout. Here `homotopy_invariance` is an alias for §5.13's `chow_affine_bundle`, on the same
 carriers, Tau Ceti's `totalSpaceScheme` on `FiniteLocallyFreeSheaf.FixedRank X r`; its inverse is
 supplied before Gysin is defined.
 After constructing Gysin, prove *zeroSection_gysin_eq_homotopy_inverse*: for the zero section of
@@ -8632,7 +8921,7 @@ external product *Chow.externalProduct* (`CH_k(X) ⊗ CH_l(Y) → CH_{k+l}(X ×_
 `functoriality` (`(j i)^! = i^! j^!`; Theorem 6.5), *divisor_case* (agreement with §5.3 for `d =
 1`), `gysin_self_intersection` (`i^! i_* α = c_d(N) ∩ α` for `α ∈ CH_*(X)` and
 `N = N_{X/Y}` on `X`) (Fulton 1998, Theorems 6.2, 6.3, 6.5). *Needs:*
-§0.2, §0.3, §5.2, §5.3, §5.4; Mathlib `reesAlgebra`, `RingTheory.Sequence.IsRegular`; StableReduction Layer
+§0.2, §0.3, §5.2, §5.3, §5.4, §5.13; Mathlib `reesAlgebra`, `RingTheory.Sequence.IsRegular`; StableReduction Layer
 4; Tau Ceti `totalSpaceScheme`.
 
 A regular immersion need not be closed. It is an immersion `i : X → Y` that is a closed regular
@@ -9239,6 +9528,21 @@ Theorem 12.3, Example 12.3.1). *Needs:* §5.2, §5.3, §5.6.
 - The twisted cubic and a plane have scheme-theoretic intersection of length three,
   which need not consist of three distinct points.
 
+### 5.13 Homotopy invariance for vector bundles
+
+This subsection owns `chow_affine_bundle`: for the total space `p : E → X` of a finite locally free
+sheaf `E` of constant rank `r` (Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceScheme X` applied to
+an object of `FiniteLocallyFreeSheaf.FixedRank X r`), `p^* : CH_k(X) → CH_{k+r}(E)` is an
+isomorphism. Surjectivity is §5.2's; construct injectivity using the projective completion
+`ℙ(E ⊕ 1)` and §5.4's projective bundle theorem (Fulton 1998, Theorem 3.3(a); Stacks, Lemma 42.36.3
+(02TY), with the dual convention of this layer). This construction precedes and uses no Gysin map.
+§5.5 consumes this isomorphism and identifies its inverse with zero-section Gysin. *Needs:* §5.2
+(flat pullback, localization and the surjectivity of `p^*`); §5.4 (`chow_basis`); Tau Ceti
+`totalSpaceScheme`, `FiniteLocallyFreeSheaf.FixedRank`.
+
+**Checks.**
+- For `pr : X × 𝔸¹ → X`, `pr^*` is the isomorphism `CH_k(X) ≅ CH_{k+1}(X × 𝔸¹)`.
+
 ### Examples
 
 `A(ℙ^n) = ℤ[h]/(h^{n+1})`, Bézout in the plane, `C × C` with `Δ² = 2 − 2g`, Noether's formula on
@@ -9333,7 +9637,12 @@ Chern classes, refined Gysin maps, intersection products, a K-theoretic pushforw
 Riemann–Roch, and surfaces. Formal geometry here uses chosen ideals and level-preserving adic thickening
 systems. Comparison with the category of topologically locally ringed formal schemes and
 independence from ideals of definition are outside this scope. Polarized algebraization of
-formal schemes and a category equivalence for polarized systems are also outside this scope.
+formal schemes and a category equivalence for polarized systems are also outside this scope. The
+character eigenparts of equivariant `O_X`-modules and of their push-forwards to a quotient, the
+linearisations of tensor products, ideal sheaves, restrictions and pull-backs that they use, and
+the statements on Tau Ceti's module-level carrier `Representation.charEigenspace` that they need
+(§2.23a), and the equivariant surjectivity of restriction to finitely many disjoint sections of a
+projective scheme over a Noetherian ring (§2.23b) are owned here.
 
 **Owned elsewhere and consumed here.** The following objects have one owner; this roadmap states
 comparisons to them and never a second carrier.
@@ -9656,6 +9965,44 @@ comparison `ν` with its change of coefficient universe (§2.10).
   `Mathlib/AlgebraicGeometry/AlgebraicCycle/Basic.lean`: cycles with locally finite support.
   Tau Ceti's `TauCeti.AlgebraicGeometry.Chow.cyclesOfDimension` restricts this carrier to support of
   one dimension (§5.1).
+- `Representation.charEigenspace`, `TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.lean`:
+  the eigenpart `⨅ g, Module.End.eigenspace (ρ g) (ψ g)` of a representation for a character
+  `ψ : G →* R^×`, with its membership, kernel, functoriality, twist and character-sum lemmas and,
+  for `|G|` a unit, `Representation.range_charSum` and
+  `Representation.IntertwiningMap.charEigenspaceMap_surjective`; the module-level carrier of §2.23a
+  and the last step of §2.23b. The twist is `Representation.charTwist`,
+  `TauCeti/RepresentationTheory/Character/Twist.lean`.
+- `Representation.intertwiningMapOfLinearCharacterEquiv`,
+  `TauCeti/RepresentationTheory/LinearCharacter/Intertwining.lean`, and `Representation.weightSpace`
+  with `Representation.weightSpace_eq_iInf_eigenspace`,
+  `TauCeti/RepresentationTheory/WeightSpace.lean`: evaluation at `1` as a linear equivalence from
+  intertwining maps out of the line of a character `ψ : G →* R^×` onto the weight space of
+  `(Units.coeHom R).comp ψ`, over a commutative semiring and for a monoid `G`, and, over a ring,
+  that weight space as the intersection of the eigenspaces `Module.End.eigenspace (ρ g) (ψ g)`;
+  §2.23a's `charEigenspaceHomEquiv` transports the equivalence to `Representation.charEigenspace`.
+- `Representation.mem_invariants_iff_of_closure_eq_top`,
+  `TauCeti/RepresentationTheory/Invariants.lean`, `Representation.invariantsBaseChangeEquiv`,
+  `TauCeti/RepresentationTheory/BaseChange.lean`, and
+  `Representation.invariantsBaseChangeEquivOfIsUnit`,
+  `TauCeti/RepresentationTheory/BaseChange/InvertibleOrder.lean`: invariance tested on a
+  generating set, and invariants commuting with flat base change for a group finitely generated as
+  a monoid and with every base change for a finite group of invertible order; §2.23a transfers them
+  to eigenparts through the twist.
+- `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel`,
+  `TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Kernels.lean`, and
+  `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
+  `TauCeti/AlgebraicGeometry/Modules/Biprod.lean`: kernels and binary direct sums of quasi-coherent
+  modules are quasi-coherent; §2.23a's `eigenSheaf_isQuasicoherent`.
+- `AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pushforward_of_isFinite`,
+  `TauCeti/AlgebraicGeometry/Modules/Quasicoherent/Pushforward/Finite.lean`: the push-forward of a
+  quasi-coherent module of finite type along a finite morphism to a locally Noetherian scheme is
+  finitely presented; §2.23a's `quotientEigenSheaf_coherent`.
+- `AdicCompletion.faithfullyFlat_of_le_jacobson`,
+  `TauCeti/RingTheory/AdicCompletion/Flat/Basic.lean`, and
+  `Module.exists_flat_localizedModule_away_of_finiteType`,
+  `TauCeti/RingTheory/Spectrum/Prime/GenericFreeness.lean`: a flat adic completion along an ideal in
+  the Jacobson radical is faithfully flat, and a finite module over a finite-type algebra over a
+  domain is flat after inverting one nonzero element of the domain; §2.23b, steps (b) and (d).
 
 `Submodule.baseChange_map` in `TauCeti/LinearAlgebra/TensorProduct/Submodule.lean`
 supplies compatibility of extension of submodules with linear-map images; §0.27 uses
@@ -9873,7 +10220,7 @@ and base change `totalSpaceSchemeBaseChangeIso` (`:229`), with the graded form
 forgetting the grading of `totalSpace X` gives `totalSpaceScheme X`). `Suggested.lean` imports no
 roadmap module: its bundles of rank `r` are objects of Tau Ceti's `FiniteLocallyFreeSheaf.FixedRank X r`,
 whose defining predicate `isConstantRank X r` is the owner's rank predicate; the total space and
-projection of §§5.2–5.5 are Tau Ceti's `totalSpaceScheme`, and the finite-presentation condition is
+projection of §§5.2–5.5 and §5.13 are Tau Ceti's `totalSpaceScheme`, and the finite-presentation condition is
 exactly the owner’s. **From StableReduction**: Layer 0 (`FamilyOfCurves`, relative dimension,
 models), Layer 1 (nodal families and the local normal form over a DVR, normalization, dual graphs),
 Layer 2 (coherent curve theory, the Gorenstein `ω_{X/S}`, projective morphisms and relative Proj of
@@ -10026,3 +10373,5 @@ for §1.1a.
 - Milne CA 2020: J. S. Milne, [*A Primer of Commutative Algebra*](https://www.jmilne.org/math/xnotes/CA.pdf),
   v4.03 (2020); Theorem 8.1 and Remark 8.4, pp. 34–35.
 - The Tau Ceti roadmaps cited by name are those of https://github.com/TauCetiProject/TauCetiRoadmap.
+- Silliman 2020: Jesse Silliman, *Group Ring Valued Hilbert Modular Forms*, arXiv:2009.14353 (2020),
+  https://arxiv.org/abs/2009.14353; locators are to v2.

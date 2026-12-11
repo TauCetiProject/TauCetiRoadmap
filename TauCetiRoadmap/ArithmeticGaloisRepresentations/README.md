@@ -228,11 +228,11 @@ continuity on a finite generating family); *ContinuousRep.trivial*; and *Continu
 - The forgetful map to `ContRepresentation` is injective and its image is exactly the jointly
   continuous `ContRepresentation`s; a definition that forgot joint continuity would make it surjective.
 
-**Exterior powers of projective modules.** Use Tau Ceti's exterior-power scalar-extension
-comparison from `TauCeti.LinearAlgebra.ExteriorPower.BaseChange`:
-`TauCeti.exteriorPower.equivBaseChange`, its inverse's pure-tensor formula
-`TauCeti.exteriorPower.equivBaseChange_symm_tmul_ιMulti`, and naturality
-`TauCeti.exteriorPower.equivBaseChange_map`. For commutative `A`, an `A`-module `M`, `r ∈ ℕ`
+**Exterior powers of projective modules.** Use Mathlib's exterior-power scalar-extension
+comparison `exteriorPower.baseChangeEquiv`, its pure-tensor formula
+`exteriorPower.baseChangeEquiv_tmul_ιMulti`, and Tau Ceti's naturality
+`TauCeti.exteriorPower.baseChangeEquiv_symm_map` from
+`TauCeti.LinearAlgebra.ExteriorPower.BaseChange`. For commutative `A`, an `A`-module `M`, `r ∈ ℕ`
 and a commutative `A`-algebra `B`, this identifies `B ⊗_A ⋀^r_A M` with
 `⋀^r_B (B ⊗_A M)` without flatness. Using this comparison, prove that `⋀^r_A M` is
 finitely generated projective when `M` is; and that `M` of
@@ -832,7 +832,8 @@ of this model with the split integral model after further coefficient enlargemen
 group conjugates hyperspecial points and the conjugator lifts to `Ĝ` after finite extension
 (BHKT, proof of Theorem 4.8(ii), p. 17, using Larsen 1995, Lemma 2.4).
 *Needs:* ReductiveGroupsPartII RG2.2 *bruhat-tits-fixed-point-theorem*, RG2.2.3
-*building-field-extension-embedding*, and RG2.3 hyperspecial models and stabilizers;
+*building-field-extension-embedding*, RG2.2.3 *fixed-points-under-field-extension*, and RG2.3
+hyperspecial models and stabilizers;
 ReductiveGroups central isogenies.
 
 **Checks.**
@@ -2448,14 +2449,16 @@ restriction of `χ` to `I_K ≅ G_{K̂^ur}` (§3.0) has finite abelian image, so
 breaks are the upper jumps of a finite abelian extension of `K̂^ur`, integers by Hasse–Arf over
 the perfect residue field `k̄` (Serre 1961, n° 3.7, (33), p. 138; Serre, *Local Fields*, VI §2).
 Prove that for `K` a nonarchimedean local field and `χ` of finite order,
-`a(χ) = characterConductorExp (χ ∘ artinMap)`: by gap:unit-filtration-reciprocity,
+`a(χ) = characterConductorExp (χ ∘ artinMap)`: by ClassFieldTheory §7.1,
 `χ ∘ artinMap` is trivial on `U_K^n` iff `χ` is trivial on `G_K^n`, iff
 `n ≥ 1 + u(χ)` for ramified `χ` and `n ≥ 0` for unramified `χ`, and `characterConductorExp` is
 the least such `n`. At the completion of a number field this comparison is
 AnalyticNumberTheoryPartI §2.2a's character value; here `K` may have characteristic `p`.
 *Needs:* RamificationOfCompleteDiscretelyValuedFields §3a.3 (Hasse–Arf in both characteristics) and §4a.3 (the completed maximal-unramified comparison), as recorded in
-§3.0; §3.1 (breaks); ClassFieldTheory Layer 7 (`artinMap`, `characterConductorExp`) and
-gap:unit-filtration-reciprocity for the local-field character-conductor comparison.
+§3.0, and RamificationOfCompleteDiscretelyValuedFields §4a.1 (on a nonarchimedean local field,
+the agreement of the absolute upper filtration with that of ClassFieldTheory §7.1); §3.1
+(breaks); ClassFieldTheory Layer 7 (`artinMap`, `characterConductorExp`) and
+ClassFieldTheory §7.1 for the local-field character-conductor comparison.
 
 **Checks.**
 - A nontrivial tame quadratic character over `ℚ_p`, `p` odd, has break `0` and Artin conductor `1`;
@@ -2731,7 +2734,8 @@ Layers 1 and 2; `TauCetiRoadmap.RamificationOfCompleteDiscretelyValuedFields` §
 functions and the completed maximal-unramified comparison);
 `TauCetiRoadmap.LocalFieldsRamification` (unramified extensions and Frobenius, the ramification
 filtration, the absolute Galois group);
-`TauCetiRoadmap.ClassFieldTheory` layers 7 (with gap:unit-filtration-reciprocity) and 9;
+`TauCetiRoadmap.ClassFieldTheory` layers 7 (with the unit-filtration reciprocity of
+ClassFieldTheory §7.1) and 9;
 `TauCetiRoadmap.NumberFieldArithmetic` layer 5;
 `TauCetiRoadmap.AnalyticNumberTheoryPartI` §2.2a (finite-level Artin and Swan conductors, their
 integrality, the induction and conductor–discriminant formulas);
@@ -5473,7 +5477,7 @@ The roadmap owns:
   comparison), representation break decompositions on that absolute upper-numbering filtration
   of `G_K`, the derived eventual Herbrand formula used for induction, the
   representation-theoretic character-conductor comparison given by the unit-filtration
-  reciprocity declared on ClassFieldTheory as gap:unit-filtration-reciprocity, Swan and Artin
+  reciprocity of ClassFieldTheory §7.1, Swan and Artin
   conductors of representations of `G_K` with finite wild image, with integrality, induction
   and twist formulas, on the finite-level conductors of AnalyticNumberTheoryPartI §2.2a,
   the conductor of a Weil–Deligne representation,
@@ -5532,8 +5536,7 @@ characteristics, with the structure of the lower quotients, Hilbert's different 
 Hasse–Arf, the absolute upper filtration with its inertia `G_K^0` and wild inertia `G_K^{0+}`,
 the finite-separable transition functions and the completed maximal-unramified comparison, is
 `TauCetiRoadmap.RamificationOfCompleteDiscretelyValuedFields` §§3a.1–3a.3 and 4a.1–4a.3, and
-unit-filtration reciprocity at every depth is what `TauCetiRoadmap.ClassFieldTheory` must
-provide, declared as gap:unit-filtration-reciprocity in the supplier contracts; §3.0
+unit-filtration reciprocity at every depth is `TauCetiRoadmap.ClassFieldTheory` §7.1; §3.0
 records the part of these contracts the conductor theory uses, and §§3.1–3.2 use them for
 representation breaks and conductors.
 Other supplied inputs are
@@ -5842,16 +5845,15 @@ the ones §2.7 uses, so no conversion factor enters.
 Layer 7: `artinMap` with its normalisation (a uniformiser maps to an arithmetic Frobenius lift,
 `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`), finite-quotient and norm compatibility,
 `normResidue` and `characterConductorExp` with its attained minimum and unramified criterion.
-What ClassFieldTheory must provide (gap:unit-filtration-reciprocity): for a nonarchimedean local
-field `F` of either characteristic, every finite abelian `L/F` inside a fixed separable closure
-and every integer `n ≥ 0`, depth zero included, `normResidue` carries the image of `U_F^n` in
-`F^×/N(L^×)` onto the image of the upper ramification group `Gal(L/F)^n`, and the closure of
-`artinMap(U_F^n)` in `G_F^{ab}` is the image of the absolute upper group `G_F^n` of
-RamificationOfCompleteDiscretelyValuedFields §4a.1. Section 3.2 here compares the
-representation-theoretic Artin conductor of a finite-order character with
-`characterConductorExp` through gap:unit-filtration-reciprocity; the conductor targets Layer 7
-does state (the attained minimum `characterConductorExp` and the norm-group bounds) do not give
-the depth-by-depth identification that comparison needs.
+ClassFieldTheory §7.1: unit-filtration reciprocity at every depth
+(`normResidue_map_unitFiltration`, `map_artinMap_unitFiltration_eq_upper`): for a nonarchimedean
+local field `F` of either characteristic, every finite abelian `L/F` inside a fixed separable
+closure and every integer `n ≥ 0`, depth zero included, `normResidue` carries the image of `U_F^n`
+in `F^×/N(L^×)` onto the image of the upper ramification group `Gal(L/F)^n`, and the closure of
+`artinMap(U_F^n)` in `G_F^{ab}` is the image of the absolute upper group `G_F^n`, which
+RamificationOfCompleteDiscretelyValuedFields §4a.1 identifies on a local field with its own.
+Section 3.2 here compares the representation-theoretic Artin conductor of a finite-order
+character with `characterConductorExp` through this depth-by-depth identification.
 Layer 9: `WeilGroup K` with the Weil
 topology in which inertia is open (`isOpenEmbedding_inertiaToWeil`), `weilDegree` (kernel inertia, value
 `1` on arithmetic lifts through `unramifiedCoordinate_weilDegree`), `weilTransfer` with
@@ -5871,6 +5873,18 @@ its bijectivity onto the decomposition group with Frobenius and conjugation comp
 localisation of the different (§5.9) and the valuation of the relative discriminant (§5.10). Layer 6:
 the different-exponent formula (§6.3). The sum formula `v(𝔡_{F'/F}) = Σ_{w|v} δ(F'_w/F_v)` is §3.5
 here.
+
+### From `TauCetiRoadmap.SubspaceTheorem`
+
+Section 0.1, for a finite extension `F/K` of number fields and a place `v` of `K`: the real
+absolute values of `F` lying over `v` are, over a finite place, the `(e f)`-th roots of the finite
+places of `F` at the primes above it, and, over an infinite place, the underlying absolute values
+of the infinite places of `F` above it; such an absolute value is nonarchimedean exactly when `v`
+is finite. Section 0.2: a group `G` acting on a field `F` by ring automorphisms acts on
+`AbsoluteValue F ℝ` by `(g • w) x = w (g⁻¹ • x)`, and for an `R`-algebra `F` with
+`SMulCommClass G R F` the action does not change the restriction to `R`. The absolute-value places
+of §2.1 here carry the restriction of that action, and §2.1 takes from §0.1, with `K = ℚ`, the
+description of the places of a number field and of the restriction to `F` of a place of `F̄`.
 
 ### From `TauCetiRoadmap.Chebotarev` and `TauCetiRoadmap.ArithmeticDirichletSeries`
 

@@ -37,6 +37,16 @@ Suggested home: `TauCeti/NumberTheory/Quaternion/`, with subdirectories `Ramific
   finite and real places of a number field, read off Tau Ceti's Hilbert symbol; the finite
   ramification set and the discriminant ideal `disc B`; over `ℚ` the integer `D`; definite and
   indefinite; and the comparison of these predicates with the abstract local division criterion.
+- **The symbol algebra over a commutative ring** (0.8), beyond the pinned coefficient change, base
+  change, conjugation, reduced trace and norm, and the pinned coordinate homeomorphism and
+  continuity of the norm for the module topology: the reduced norm as a homomorphism on `Q` and on
+  `Q^×` with the inverse formula; the semilinearity, injectivity, trace compatibility and
+  naturality of coefficient change and base change; the invariance of trace, norm and conjugation
+  under algebra isomorphisms of symbol algebras without `2` regular, and of the trace under one
+  with `M₂(A)`; the necessity of `2, a, b ∈ A^×` for `Q ≃ M₂(A)`; the embedding of `A` in `Q` and
+  the topological properties of coefficient change; the unit-group topology with the subspace
+  criterion; and `B̂`, `B̂^×` as restricted products over the finite places, the second being the
+  case `GL_1(B)` of AdelicAlgebraicGroups AA.1.2, derived here from the first.
 - **Lattices and orders in `ℍ[F,a,b]`** (Layer 1): the comparison with generic multiplier orders, the trace discriminant and
   determinant reduced discriminant of a lattice, and the cubic discriminant of an order, the trace dual and codifferent, maximal orders and the
   criterion `discrd O = disc B`, the discriminant data of local maximal orders, the statements on
@@ -348,6 +358,10 @@ milestone under *Scope and ownership*.
   level change for a definite algebra over ℚ. Layer 3 identifies `Cls O` with `Cl(Ô^×)`. The Hurwitz order's maximality, its
   `24` units, its single class and its mass `1/12` are proved here (1.7, 1.13, 3.8, 5.6), not
   consumed.
+  AA.1.2 *restricted-product-comparison* (`G(𝔸_{F,f}) ≃ₜ* Πʳ v, [G(F_v), 𝓗(𝒪_v)]` for an integral
+  model `𝓗` over the ring of integers) is not consumed either: its case `GL_1(B)`, with the
+  integral model given by `O`, is the unit-group comparison of §0.8, which derives it from the
+  ring isomorphism for `B̂`.
 - **From Fuchsian orbifolds:** Layers 0–5 supply the effective action, the elliptic points and
   coarse quotient (Layer 1), measurable fundamental domains, covolume and cofiniteness (Layer 2,
   item 1), the compactification (Layer 4), and the genus through `χ = 2 − 2g` and Riemann–Hurwitz
@@ -404,6 +418,56 @@ milestone under *Scope and ownership*.
   groups: Tau Ceti's `Modulus`, `IsCongrOne` and `RayClassGroup`, the carrier of `Cl_Ω R` in 4.1),
   Layer 4 (finite adeles and the finite-idele description of the class group, used in 3.4), Layer 6
   (ideles and the idele class group), Layer 11 (`NumberFieldOrder`, `Pic`, the conductor).
+- **From Mathlib, for §0.8:** `QuaternionAlgebra.linearEquivTuple`, `basisOneIJK`, `star_mk`,
+  `self_add_star'`, `star_smul`, `star_coe` and `star_eq_two_re_sub`
+  (`Mathlib/Algebra/Quaternion.lean`); `QuadraticMap.map_zero`, `QuadraticMap.map_smul`;
+  `Matrix.trace_fin_two`, `Matrix.det_fin_two`;
+  the module topology, `IsModuleTopology` with `IsModuleTopology.instPi`,
+  `IsModuleTopology.isTopologicalRing`, `IsModuleTopology.toContinuousSMul`,
+  `IsModuleTopology.continuous_of_linearMap` and `IsModuleTopology.continuous_of_linearMapₛₗ`
+  (`Mathlib/Topology/Algebra/Module/ModuleTopology.lean`), and `isModuleTopologyOfFiniteDimensional`
+  (`Mathlib/Topology/Algebra/Module/FiniteDimension.lean`); `Quaternion.linearIsometryEquivTuple`
+  (`Mathlib/Analysis/Quaternion.lean`); the unit-group topology through `Units.embedProduct`, with
+  `Units.continuous_map` and `Units.isEmbedding_val_mk'`
+  (`Mathlib/Topology/Algebra/Constructions.lean`) and `Units.isEmbedding_val₀`;
+  `RestrictedProduct.unitsEquiv` (`Mathlib/Topology/Algebra/RestrictedProduct/Units.lean`);
+  `IsDedekindDomain.FiniteAdeleRing`.
+- **From Tau Ceti at the pin, for §0.8** (module paths under `TauCeti/`), beyond the entries above:
+  `QuaternionAlgebra.reducedTrace` with `coe_reducedTrace`, `reducedTrace_one`, `reducedTrace_star`,
+  `reducedTrace_mul_comm`, `polar_normForm_eq_reducedTraceForm`,
+  `toMatrix_reducedTraceForm_eq_diagonal` and `det_toMatrix_reducedTraceForm`
+  (`Algebra/Quaternion/ReducedTrace.lean`); `self_mul_star`, `star_mul_self`, `normForm_one`,
+  `normForm_coe`, `normForm_star` and `mem_unitary_iff_normForm_eq_one`
+  (`Algebra/Quaternion/NormForm.lean`); `QuaternionAlgebra.aeval_X_sq_sub_C_mul_X_add_C_eq_zero`
+  (`Algebra/Quaternion/Integral.lean`); the coefficient change `TauCeti.QuaternionAlgebra.map` with
+  `map_id`, `map_comp`, `map_star`, `map_coe`, `normForm_map` and `mem_range_map`
+  (`Algebra/Quaternion/Map.lean`); `baseChangeTwoParams_tmul` and `baseChangeTwoParams_symm_mk`
+  (`Algebra/Quaternion/BaseChange.lean`);
+  `QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix` and
+  `QuaternionAlgebra.det_apply_eq_normForm_of_algEquiv_matrix`, with no hypothesis on the ring
+  (`Algebra/Quaternion/SpecialLinear.lean`); `Matrix.adjugate_fin_two_eq_trace_smul_one_sub`
+  (`LinearAlgebra/Matrix/Adjugate/FinTwo.lean`); `TauCeti.ModuleTopology.equivFunHomeomorph`,
+  `IsModuleTopology.instMatrix` and `LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`
+  (`Topology/Algebra/Module/ModuleTopology.lean`); `QuadraticMap.continuous`
+  (`Topology/Algebra/QuadraticForm/Continuity.lean`); `TauCeti.QuaternionAlgebra.standardOrder` with
+  `TauCeti.QuaternionAlgebra.toSubmodule_standardOrder` (`NumberTheory/Quaternion/Order/Basic.lean`) and
+  `TauCeti.QuaternionAlgebra.hurwitzOrder` with `relIndex_standardOrder_hurwitzOrder`
+  (`NumberTheory/Quaternion/Order/Hurwitz/Basic.lean`);
+  `TauCeti.piRestrictedProductContinuousMulEquiv`, `TauCeti.restrictedProductCongrRight` with
+  `continuous_restrictedProductCongrRight` and `continuous_restrictedProductCongrRight_symm`, each
+  with its additive form, `TauCeti.integralSubgroup` with `isOpen_integralSubgroup` and
+  `isCompact_integralSubgroup`, and `ContinuousMulEquiv.restrictedProductUnits`
+  (`Topology/Algebra/RestrictedProduct/{Pi,Congr/Right,Basic,Units}.lean`);
+  `IsDedekindDomain.FiniteAdeleRing.unitsContinuousMulEquiv` and `not_isEmbedding_val`
+  (`RingTheory/DedekindDomain/FiniteAdeleRing/Units.lean`); `TauCeti.eventually_baseChange_le`
+  (`RingTheory/DedekindDomain/AdicValuation/Gluing.lean`);
+  `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv`
+  (`RingTheory/DedekindDomain/AdicValuation/TensorFractionField.lean`); the finite ideles of an
+  order, `TauCeti.OrderIdeles.FiniteIdeles` with `unitIdeles` and `principal`
+  (`RingTheory/IntegralOrder/Ideles/Basic.lean`), which carry classical arithmetic completion 7.72
+  with the completion of `B` at `v` taken as `R_v ⊗[R] B`; and
+  `TauCeti.OrderIdeles.unitIdeles_eq_integralSubgroup` and `TauCeti.OrderIdeles.changeOrder`
+  (`RingTheory/IntegralOrder/Ideles/ChangeOrder.lean`).
 
 The native bundle instances `instSetLikeQuatOrder` and `instPartialOrderQuatOrder` expose order
 membership and inclusion; `instNormalScalars` supplies the central scalar quotient of §9.2.
@@ -544,7 +608,9 @@ and IsRamifiedAtReal B w ↔ infiniteInvAt F w [B] = 1/2, where `[B] ∈ Br F` i
 Tau Ceti's `quaternionClass a b` under the comparison `brauerGroupEquivBr`; Tau Ceti's
 `TauCeti.BrauerGroup.invMap_brauerGroupEquivBr_quaternionClass_eq_half_iff` in
 `NumberTheory/LocalField/Quaternion/Invariant.lean` supplies the nonarchimedean identification at the pin. *Needs:* 0.2; ArithmeticFuchsianGroups §1.2; Tau Ceti
-`QuadraticForm/Global/HilbertSymbol`, `anisotropic_normForm_iff`; global quadratic forms 4.4; class field theory Layers 10, 14.
+`QuadraticForm/Global/HilbertSymbol`, `anisotropic_normForm_iff`, and the localized product formula
+`TauCeti.hilbertSymbol_productFormula`, to which the global quadratic forms roadmap's section map
+resolves it; class field theory Layers 10, 14.
 
 Its API:
 
@@ -662,6 +728,276 @@ Prove, as named examples: `ℍ[ℚ,-1,-1]` has `D = 2` and is definite; `ℍ[ℚ
 quadratic form invariants 6C items 10 and 12 (`(−1,−1)_2 = -1`, `(2,5)_2 = -1`, `(5,5)_2 = 1`,
 `(3,−1)_2 = -1`) and the odd ones from item 9. *Needs:* 0.4, 0.5; QFI 6C.
 
+### 0.8 The symbol algebra over a commutative ring
+
+In this section `A` is any commutative ring and `a, b ∈ A`; a statement asks `a`, `b` or `2` to be
+units only where it says so. `Q = ℍ[A,a,b] = QuaternionAlgebra A a 0 b` is the free `A`-module on
+`1, i, j, k` with `i² = a`, `j² = b`, `ji = −ij` and `k = ij`, so `k² = −ab`. When `A` is an algebra
+over a field `F` and `a, b ∈ F^×`, `ℍ[A,a,b]` is formed with the images of `a` and `b` in `A`.
+Mathlib's structure has three parameters, `ℍ[A,c₁,c₂,c₃]` with `i² = c₁ + c₂i`, `j² = c₃`, `ij = k`
+and `ji = c₂j − k`; this roadmap uses only `c₁ = a`, `c₂ = 0`, `c₃ = b`, where Mathlib's
+`star (x₀ + x₁i + x₂j + x₃k) = (x₀ + c₂x₁) − x₁i − x₂j − x₃k` (`star_mk`) and
+`x + star x = 2·re x + c₂·imI x` (`self_add_star'`) become the conjugation and trace below.
+
+For `x = x₀ + x₁i + x₂j + x₃k ∈ Q` the conjugation is `x̄ = star x = x₀ − x₁i − x₂j − x₃k`, the
+reduced trace `trd x = x + x̄ = 2x₀ ∈ A` and the reduced norm
+`nrd x = x·x̄ = x₀² − a·x₁² − b·x₂² + ab·x₃² ∈ A`; at `A = F` these are the `trd` and `nrd` of 0.1
+and the Conventions. For a ring homomorphism `φ : A → A'` the coefficient change
+`φ_* : ℍ[A,a,b] → ℍ[A',φ(a),φ(b)]`, `x ↦ φ(x₀) + φ(x₁)i + φ(x₂)j + φ(x₃)k`, is Tau Ceti's
+`TauCeti.QuaternionAlgebra.map a 0 b φ` (target parameters `φ(a)`, `0`, `φ(b)`).
+
+Over every commutative ring the pin supplies (Tau Ceti module paths under `TauCeti/`):
+
+- conjugation: Mathlib's `star`, with `QuaternionAlgebra.star_smul` (it is `A`-linear), `star_star`,
+  `star_mul`, `QuaternionAlgebra.star_coe` (`star t = t` for `t ∈ A`) and
+  `QuaternionAlgebra.star_eq_two_re_sub` (`x̄ = trd(x) − x`);
+- the reduced trace `QuaternionAlgebra.reducedTrace a 0 b : Q →ₗ[A] A`, with `coe_reducedTrace`
+  (`trd x = x + x̄`), `reducedTrace_one`, `reducedTrace_star`, `reducedTrace_mul_comm`,
+  `toMatrix_reducedTraceForm_eq_diagonal` (the form `(x, y) ↦ trd(xy)` has Gram matrix
+  `diag(2, 2a, 2b, −2ab)` in `1, i, j, k`, the matrix of 0.1, over every `A`) and
+  `det_toMatrix_reducedTraceForm` (the Gram determinant `−(c₃(c₂² + 4c₁))²`, here `−16a²b²`)
+  (`Algebra/Quaternion/ReducedTrace.lean`);
+- the reduced norm `QuaternionAlgebra.normForm a 0 b`, with `self_mul_star` and `star_mul_self`
+  (`x·x̄ = x̄·x = nrd x`), `normForm_mul`, `normForm_one`, `normForm_coe`, `normForm_star`,
+  `isUnit_iff_normForm_isUnit` (`x ∈ Q^×` iff `nrd x ∈ A^×`) and `mem_unitary_iff_normForm_eq_one`
+  (the elements of norm `1` form Mathlib's `unitary Q`) (`Algebra/Quaternion/NormForm.lean`);
+  `nrd 0 = 0` and `nrd(t·x) = t²·nrd x` are `QuadraticMap.map_zero` and `QuadraticMap.map_smul`, and
+  `nrd(x + y) − nrd x − nrd y = trd(x·ȳ)` is `polar_normForm_eq_reducedTraceForm`;
+- `x² − trd(x)·x + nrd(x) = 0` in `Q`, `QuaternionAlgebra.aeval_X_sq_sub_C_mul_X_add_C_eq_zero`
+  (`Algebra/Quaternion/Integral.lean`);
+- `φ_*` is a ring homomorphism, with `map_id`, `map_comp`, `map_star`, `map_coe`, `normForm_map`
+  (`nrd(φ_* x) = φ(nrd x)`) and `mem_range_map` (`Algebra/Quaternion/Map.lean`);
+- for an `A`-algebra `A'` with structure map `φ`, base change
+  `baseChangeTwoParams A A' a b : A' ⊗[A] ℍ[A,a,b] ≃ₐ[A'] ℍ[A',φ(a),φ(b)]`, with
+  `baseChangeTwoParams_tmul` (`t ⊗ x ↦ t·φ_*(x)`) and `baseChangeTwoParams_symm_mk`
+  (`Algebra/Quaternion/BaseChange.lean`); at `A = F` and `A' = F_v` it is the `F_v ⊗_F B ≃ B_v` of
+  the Conventions, and at `A' = 𝔸_{F,f}` it identifies `ℍ[𝔸_{F,f},a,b]` with the
+  `B̂ = B ⊗ 𝔸_{F,f}` of 3.4;
+- for an isomorphism of `A`-algebras `σ : Q ≃ M₂(A)`, with no hypothesis on `A`,
+  `σ(x̄) = adj σ(x)` (`QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix`) and
+  `det σ(x) = nrd x` (`QuaternionAlgebra.det_apply_eq_normForm_of_algEquiv_matrix`)
+  (`Algebra/Quaternion/SpecialLinear.lean`).
+
+Its API, beyond the pin:
+
+- `nrd` as a homomorphism of monoids with zero `Q → A` and as a group homomorphism `Q^× → A^×`,
+  whose kernel is the norm-one group `Q¹ = {x : nrd x = 1}`, Mathlib's `unitary Q` by
+  `mem_unitary_iff_normForm_eq_one`; for `x ∈ Q^×`, `x⁻¹ = nrd(x)⁻¹·x̄`; a one-sided inverse in
+  `Q` is two-sided (`xy = 1` gives `nrd x · nrd y = 1`, so `x ∈ Q^×` and `y = x⁻¹`); and `t ∈ A` is
+  a unit of `Q` iff it is a unit of `A` (`normForm_coe`).
+- For `u ∈ Q^×`, `trd(u·x·u⁻¹) = trd x` and `nrd(u·x·u⁻¹) = nrd x` (from `reducedTrace_mul_comm`
+  and `normForm_mul`).
+- `φ_*` is semilinear, `φ_*(t·x) = φ(t)·φ_*(x)` for `t ∈ A`; it is injective, surjective or
+  bijective exactly when `φ` is; `trd(φ_* x) = φ(trd x)`; and `nrd ∘ φ_* = φ ∘ nrd` as
+  homomorphisms `Q^× → A'^×`.
+- Base change is natural in `A'`: for a homomorphism of `A`-algebras `ψ : A' → A''`,
+  `ψ_*(baseChangeTwoParams A A' a b y) = baseChangeTwoParams A A'' a b ((ψ ⊗ id) y)` for every
+  `y ∈ A' ⊗[A] ℍ[A,a,b]`.
+
+Other presentations and matrices. For an isomorphism of `A`-algebras `σ : Q ≃ M₂(A)`, the pinned
+adjugate statement gives `σ(x) + adj σ(x) = σ(x + x̄) = trd(x)·1`, and `adj X = tr(X)·1 − X`
+for `X ∈ M₂(A)` (Tau Ceti's `Matrix.adjugate_fin_two_eq_trace_smul_one_sub`,
+`LinearAlgebra/Matrix/Adjugate/FinTwo.lean`), so `tr σ(x) = trd x`, again with no hypothesis on
+`A`. For an isomorphism of `A`-algebras `σ : Q ≃ ℍ[A,a′,b′]`, `a′, b′ ∈ A`, `trd ∘ σ = trd`,
+`nrd ∘ σ = nrd` and `σ(x̄)` is the conjugate of `σ(x)`, also with no hypothesis on `A`; the pinned
+`reducedTrace_eq_of_algEquiv`, `normForm_eq_of_algEquiv` and `map_star_of_algEquiv` of the supplier
+contracts assume `2` regular, which this argument does not use. By the identity
+`x² − trd(x)·x + nrd(x) = 0` in `Q` and in `ℍ[A,a′,b′]`, the `A`-linear map
+`c(x) = trd(σ x) − trd x` and the function `d(x) = nrd(σ x) − nrd x` satisfy `c(x)·σ(x) = d(x)·1`.
+When `σ(x)` is `i`, `j` or `k`, comparing coordinates gives `c(x) = d(x) = 0`, and
+`c(1) = 2 − 2 = 0`. So `c` vanishes on the `A`-basis `σ⁻¹(1), σ⁻¹(i), σ⁻¹(j), σ⁻¹(k)` of `Q`,
+hence everywhere, and then `d(x)·1 = 0` gives `d = 0`; the conjugation statement follows from
+`x̄ = trd(x) − x`. A `σ : Q ≃ M₂(A)` exists only if `2, a, b ∈ A^×`: it carries the form `trd(xy)`
+to `tr(XY)`, whose Gram determinant in the matrix units is `−1`, so `16a²b²` is the square of a
+unit. With coefficient change: for every `A`-algebra `A'` with structure map `φ` and every
+isomorphism of `A'`-algebras `ψ : ℍ[A',φ(a),φ(b)] ≃ M₂(A')`, `tr(ψ(φ_* x)) = φ(trd x)` and
+`det(ψ(φ_* x)) = φ(nrd x)` for `x ∈ Q`.
+
+Topology. Let `A` be a topological commutative ring with continuous ring operations. `Q` carries
+Mathlib's module topology over `A`, the finest topology making addition and scalar multiplication
+by `A` continuous: a statement takes a topology on `Q` with `IsModuleTopology A Q`
+(`Mathlib/Topology/Algebra/Module/ModuleTopology.lean`). No topology instance is declared on
+`QuaternionAlgebra`: Mathlib's `Quaternion ℝ` abbreviates `QuaternionAlgebra ℝ (−1) 0 (−1)`,
+and `Mathlib/Analysis/Quaternion.lean` already gives `ℍ[ℝ]` its norm topology, with which a global
+instance would compete. That norm topology satisfies `IsModuleTopology ℝ ℍ[ℝ]`
+(`isModuleTopologyOfFiniteDimensional`), and `Quaternion.linearIsometryEquivTuple` makes the
+coordinates a homeomorphism onto `ℝ⁴`, so at `A = ℝ`, `a = b = −1` the topology here is Mathlib's.
+Mathlib supplies: `Q` is a topological ring (`IsModuleTopology.isTopologicalRing`, `Q` being a
+finite `A`-module); scalar multiplication `A × Q → Q` is continuous
+(`IsModuleTopology.toContinuousSMul`); every `A`-linear map from `Q` to a topological `A`-module
+with continuous addition and scalar multiplication is continuous
+(`IsModuleTopology.continuous_of_linearMap`), so conjugation, `trd` and the coordinates are;
+every semilinear map from `Q` along a continuous ring homomorphism `A → A'` to a topological
+`A'`-module with continuous addition and scalar multiplication is continuous
+(`IsModuleTopology.continuous_of_linearMapₛₗ`); and a finite product of modules with the module
+topology carries the module topology (`IsModuleTopology.instPi`). Tau Ceti supplies, in
+`Topology/Algebra/Module/ModuleTopology.lean`: the coordinates through a finite `A`-basis are a
+homeomorphism onto the product topology (`TauCeti.ModuleTopology.equivFunHomeomorph`), whose
+underlying map for Mathlib's basis `QuaternionAlgebra.basisOneIJK a 0 b` is
+`QuaternionAlgebra.linearEquivTuple : Q ≃ₗ[A] (Fin 4 → A)`; the entrywise topology of `M₂(A)` is
+the module topology (`IsModuleTopology.instMatrix`); and every `A`-linear equivalence between
+modules with the module topology is a homeomorphism
+(`LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`). So the topology does not depend on the
+chosen `A`-basis, every `A`-linear map between two of `Q`, `ℍ[A,a′,b′]` and `M₂(A)` is continuous,
+and every `σ` above is a homeomorphism. `nrd : Q → A` is continuous by Tau Ceti's
+`QuadraticMap.continuous` (`Topology/Algebra/QuadraticForm/Continuity.lean`: a quadratic map on a
+finite module with the module topology, into a module with continuous addition and scalar
+multiplication, is continuous, with no hypothesis on `2`). `Q^×` carries Mathlib's unit-group
+topology, induced by `x ↦ (x, x⁻¹)` into `Q × Qᵐᵒᵖ` (`Units.embedProduct`), a group topology by
+Mathlib's `IsTopologicalGroup` instance on the units of a monoid with continuous multiplication.
+
+- `t ↦ t·1` is a topological embedding `A → Q`, with closed image when `A` is Hausdorff.
+- For a continuous ring homomorphism `φ : A → A'` of topological commutative rings, `φ_*` is
+  continuous (by its semilinearity and `IsModuleTopology.continuous_of_linearMapₛₗ`), and it is a
+  topological embedding, an open map or a homeomorphism when `φ` is.
+- `nrd : Q^× → A^×` and the restriction of `φ_*` to units are continuous for the unit-group
+  topologies, by Mathlib's `Units.continuous_map`, `nrd` and `φ_*` being continuous homomorphisms
+  of monoids.
+- `Units.val : Q^× → Q` is a topological embedding, that is the unit-group topology on `Q^×` is
+  the subspace topology from `Q`, iff `Units.val : A^× → A` is one, that is iff inversion on `A^×`
+  is continuous for the subspace topology from `A`. If it is, `x ↦ nrd(x)⁻¹·x̄` is continuous on
+  `Q^×` for the subspace topology, so `x ↦ (x, x⁻¹)` is continuous for it, and the unit-group
+  topology, which is never coarser, coincides with it (Mathlib's `Units.isEmbedding_val_mk'`).
+  Conversely `t ↦ t·1 : A^× → Q^×` and the first coordinate `Q → A` are continuous for the
+  subspace topologies, and their composite with inversion on `Q^×` is inversion on `A^×`. The
+  criterion holds for `F_v`, `ℝ` and every topological field with continuous inversion on its
+  nonzero elements (`Units.isEmbedding_val₀`), and fails for `A = 𝔸_{F,f}` by Tau Ceti's
+  `IsDedekindDomain.FiniteAdeleRing.not_isEmbedding_val`
+  (`RingTheory/DedekindDomain/FiniteAdeleRing/Units.lean`), stated for the finite adeles of every
+  Dedekind domain with infinitely many height-one primes, such as `𝓞 F` (Checks).
+
+Finite adeles. Let `F` be a number field, `R = 𝓞 F`, `a, b ∈ F^×` and `B = ℍ[F,a,b]`, and for a
+finite place `v` let `R_v ⊆ F_v` be the valuation ring. Let `𝔸_{F,f}` be Mathlib's
+`IsDedekindDomain.FiniteAdeleRing (𝓞 F) F`, the restricted product of the `F_v` with respect to the
+`R_v`, and `B̂ = ℍ[𝔸_{F,f},a,b]` with the topology above. Coefficient change along the diagonal
+`F → 𝔸_{F,f}` and along the projections `𝔸_{F,f} → F_v` gives an injective ring homomorphism
+`B → B̂` and continuous ring homomorphisms `B̂ → B_v`. Put
+`Λ_v = R_v + R_v·i + R_v·j + R_v·k ⊆ B_v`, a compact open `R_v`-submodule; it is a subring exactly
+when `a, b ∈ R_v`, so at all but finitely many `v`, and then it is `ℍ[R_v,a,b]`, the image of the
+coefficient change along `R_v → F_v` (`mem_range_map`) and Tau Ceti's
+`TauCeti.QuaternionAlgebra.standardOrder R_v a 0 b` (`TauCeti.QuaternionAlgebra.toSubmodule_standardOrder`,
+`NumberTheory/Quaternion/Order/Basic.lean`), with unit group `{x ∈ Λ_v : nrd x ∈ R_v^×}`
+(`isUnit_iff_normForm_isUnit` over `R_v`). For an `R`-order `O ⊆ B` (Conventions) let
+`O_v = R_v·O ⊆ B_v`, a compact open subring; as inversion is continuous on `B_v^×`, `O_v^×` is a
+compact open subgroup of `B_v^×`. Tau Ceti's finite ideles of an order,
+`TauCeti.OrderIdeles.FiniteIdeles F O` with its unit ideles `TauCeti.OrderIdeles.unitIdeles F O` and
+diagonal `TauCeti.OrderIdeles.principal` (`RingTheory/IntegralOrder/Ideles/Basic.lean`), are the
+finite parts of ClassicalArithmeticCompletion §7.72's `J(B)` and `U(O)`, with the completion of
+`B` at `v` taken as `R_v ⊗[R] B` and that of `O` as its `R_v`-span `O.baseChange R_v`. Inverting
+the nonzero elements of `R` in `R_v` gives `F_v`: Tau Ceti's
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv F v : R_v ⊗[R] F ≃ₐ[R_v] F_v`
+(`RingTheory/DedekindDomain/AdicValuation/TensorFractionField.lean`), `c ⊗ x ↦ c·x`. So
+`R_v ⊗[R] B = (R_v ⊗[R] F) ⊗_F B = F_v ⊗_F B`, which `baseChangeTwoParams` identifies with `B_v`,
+carrying `O.baseChange R_v` onto `O_v`.
+
+- `O_v = Λ_v` for all but finitely many `v`: `O` and `Λ_R = R + R·i + R·j + R·k` are finitely
+  generated `R`-modules spanning `B`, so `r·O ⊆ Λ_R` and `r·Λ_R ⊆ O` for some nonzero `r ∈ R`, and
+  `O_v = Λ_v` wherever `r ∈ R_v^×`. With the completions taken in `R_v ⊗[R] B` this is Tau Ceti's
+  `TauCeti.eventually_baseChange_le` (`RingTheory/DedekindDomain/AdicValuation/Gluing.lean`),
+  applied in both directions.
+- The product of the projections is an isomorphism of topological rings from `B̂` onto the
+  restricted product of the `B_v` with respect to the `O_v`. As a homeomorphism of additive groups
+  it is the identification of `𝔸_{F,f}⁴` with the restricted product of the `F_v⁴` with respect to
+  the `R_v⁴`, Tau Ceti's `TauCeti.piRestrictedProductContinuousMulEquiv`
+  (`Topology/Algebra/RestrictedProduct/Pi.lean`), followed by the coordinate isomorphisms
+  `F_v⁴ ≃ B_v`, which carry `R_v⁴` onto `Λ_v` and so onto `O_v` at all but finitely many `v`, Tau
+  Ceti's `TauCeti.restrictedProductCongrRight` with `continuous_restrictedProductCongrRight` and
+  `continuous_restrictedProductCongrRight_symm`
+  (`Topology/Algebra/RestrictedProduct/Congr/Right.lean`), both in their additive forms; it is
+  multiplicative because each projection is.
+- With the unit-group topology on `B̂^×`, it restricts to an isomorphism of topological groups from
+  `B̂^×` onto the restricted product of the `B_v^×` with respect to the `O_v^×`: the units of the
+  ring isomorphism, followed by Tau Ceti's `ContinuousMulEquiv.restrictedProductUnits`
+  (`Topology/Algebra/RestrictedProduct/Units.lean`, for open `O_v`), whose underlying group
+  isomorphism is Mathlib's `RestrictedProduct.unitsEquiv`; for `F` in place of `B` this is Tau
+  Ceti's `IsDedekindDomain.FiniteAdeleRing.unitsContinuousMulEquiv`. Through the identification of
+  `R_v ⊗[R] B` with `B_v` above, this restricted product is, as a group, `FiniteIdeles F O`, the
+  finite part of ClassicalArithmeticCompletion §7.72's `J(B)` at `Λ = O`, and the diagonal
+  `B^× → B̂^×` is `TauCeti.OrderIdeles.principal`. This isomorphism of topological groups is the
+  case `G = GL_1(B)` of AdelicAlgebraicGroups AA.1.2 *restricted-product-comparison*, for the
+  integral model over `R` whose points in a commutative `R`-algebra `C` are `(O ⊗_R C)^×`, so
+  that its local integral points are the `O_v^×`, with the point topology read as the unit-group
+  topology as in AA.5.3; here it is derived from the ring isomorphism for `B̂`, which AA.1.2 does
+  not state.
+- `∏_v O_v^×`, the finite part of ClassicalArithmeticCompletion §7.72's `U(O)` and the image of
+  `unitIdeles F O`, is a compact open subgroup of `B̂^×`: it is the everywhere-integral subgroup
+  `TauCeti.integralSubgroup` of the restricted product, as `unitIdeles F O` is that of
+  `FiniteIdeles F O` (`TauCeti.OrderIdeles.unitIdeles_eq_integralSubgroup`,
+  `RingTheory/IntegralOrder/Ideles/ChangeOrder.lean`), open and compact by
+  `TauCeti.isOpen_integralSubgroup` and `TauCeti.isCompact_integralSubgroup`
+  (`Topology/Algebra/RestrictedProduct/Basic.lean`).
+
+The `Ô = O ⊗ ℤ̂` of 3.4 is the subring `∏_v O_v` of `B̂`, of the elements with every component in
+`O_v` (`O` is a finitely generated projective `R`-module and `R ⊗_ℤ ℤ̂ = ∏_v R_v`, so
+`O ⊗_ℤ ℤ̂ = O ⊗_R ∏_v R_v = ∏_v O_v`), and `Ô^× = ∏_v O_v^×`. This is the form in which 3.4 takes
+`B̂^×` and `Ô^×`; the double-coset statements are 3.4's.
+
+*Needs:* §0.1; Mathlib `QuaternionAlgebra.linearEquivTuple`, `QuaternionAlgebra.basisOneIJK`,
+`QuaternionAlgebra.star_mk`, `QuaternionAlgebra.self_add_star'`, `QuaternionAlgebra.star_smul`,
+`QuaternionAlgebra.star_coe`, `QuaternionAlgebra.star_eq_two_re_sub`, `QuadraticMap.map_zero`,
+`QuadraticMap.map_smul`, `Matrix.trace_fin_two`, `Matrix.det_fin_two`, `Algebra.TensorProduct`,
+`IsModuleTopology` with
+`IsModuleTopology.instPi`, `IsModuleTopology.isTopologicalRing`,
+`IsModuleTopology.toContinuousSMul`, `IsModuleTopology.continuous_of_linearMap` and
+`IsModuleTopology.continuous_of_linearMapₛₗ`, `isModuleTopologyOfFiniteDimensional`,
+`Quaternion.linearIsometryEquivTuple`, `Units.embedProduct`, `Units.continuous_map`,
+`Units.isEmbedding_val_mk'`, `Units.isEmbedding_val₀`, `RestrictedProduct.unitsEquiv`,
+`IsDedekindDomain.FiniteAdeleRing`; Tau Ceti `QuaternionAlgebra.reducedTrace`,
+`QuaternionAlgebra.normForm`, `QuaternionAlgebra.aeval_X_sq_sub_C_mul_X_add_C_eq_zero`,
+`TauCeti.QuaternionAlgebra.map`, `baseChangeTwoParams`,
+`QuaternionAlgebra.map_star_eq_adjugate_of_algEquiv_matrix` and
+`QuaternionAlgebra.det_apply_eq_normForm_of_algEquiv_matrix` with the lemmas named above
+(`Algebra/Quaternion/{ReducedTrace,NormForm,Integral,Map,BaseChange,SpecialLinear}.lean`),
+`Matrix.adjugate_fin_two_eq_trace_smul_one_sub` (`LinearAlgebra/Matrix/Adjugate/FinTwo.lean`),
+`TauCeti.ModuleTopology.equivFunHomeomorph`, `IsModuleTopology.instMatrix`,
+`LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`
+(`Topology/Algebra/Module/ModuleTopology.lean`), `QuadraticMap.continuous`
+(`Topology/Algebra/QuadraticForm/Continuity.lean`),
+`TauCeti.QuaternionAlgebra.standardOrder`, `TauCeti.QuaternionAlgebra.hurwitzOrder`
+(`NumberTheory/Quaternion/Order/{Basic,Hurwitz/Basic}.lean`),
+`TauCeti.piRestrictedProductContinuousMulEquiv`, `TauCeti.restrictedProductCongrRight`,
+`TauCeti.integralSubgroup`, `ContinuousMulEquiv.restrictedProductUnits`
+(`Topology/Algebra/RestrictedProduct/{Pi,Congr/Right,Basic,Units}.lean`),
+`IsDedekindDomain.FiniteAdeleRing.not_isEmbedding_val`
+(`RingTheory/DedekindDomain/FiniteAdeleRing/Units.lean`), `TauCeti.eventually_baseChange_le`
+(`RingTheory/DedekindDomain/AdicValuation/Gluing.lean`),
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersTensorEquiv`
+(`RingTheory/DedekindDomain/AdicValuation/TensorFractionField.lean`),
+`TauCeti.OrderIdeles.FiniteIdeles` (`RingTheory/IntegralOrder/Ideles/Basic.lean`),
+`TauCeti.OrderIdeles.unitIdeles_eq_integralSubgroup`, `TauCeti.OrderIdeles.changeOrder`
+(`RingTheory/IntegralOrder/Ideles/ChangeOrder.lean`); GlobalNumberFields Layer 4;
+ClassicalArithmeticCompletion §7.72.
+
+**Checks.**
+
+- `x = 1 + i` in `ℍ[ℤ,−1,−1]`: `trd x = 2`, `nrd x = 2`, `x² = 2i`, and `2i − 2(1 + i) + 2 = 0`.
+  `x` is not a unit (`2 ∉ ℤ^×`), but `φ_* x` is one for `φ : ℤ → ℤ[1/2]`, with inverse `(1 − i)/2`;
+  conjugation by it sends `j` to `k`, and `trd j = trd k = 0`, `nrd j = nrd k = 1`.
+- (every `A`) `i ↦ diag(1, −1)`, `j ↦ [[0, 1], [1, 0]]` defines an `A`-algebra homomorphism
+  `ℍ[A,1,1] → M₂(A)`, `x ↦ [[x₀ + x₁, x₂ + x₃], [x₂ − x₃, x₀ − x₁]]`, with trace `2x₀ = trd x` and
+  determinant `x₀² − x₁² − x₂² + x₃² = nrd x`. Its coordinate matrix has determinant `4`, so it is
+  an isomorphism iff `2 ∈ A^×`; over `ℤ` its image has index `4`, and no isomorphism
+  `ℍ[ℤ,1,1] ≃ M₂(ℤ)` exists, as `2 ∉ ℤ^×`.
+- (residue characteristic 2) `A = 𝔽₂`, `a = b = 1`: `ji = −ij = ij`, so `Q` is commutative;
+  `trd = 0`, `x² = nrd x = (x₀ + x₁ + x₂ + x₃)²`, and `x` is a unit iff `x₀ + x₁ + x₂ + x₃ = 1`.
+  `Q ≄ M₂(𝔽₂)`, as the criterion `2 ∈ A^×` requires.
+- (no unit hypothesis on `a`) In `ℍ[A,0,b]`, `i² = 0` and `nrd i = 0`, while `nrd(1 + i) = 1` and
+  `(1 + i)(1 − i) = 1`.
+- (reject the subspace topology) `A = 𝔸_{ℚ,f}`: let `x_n` be the `n`-th prime `p_n` at `p_n` and
+  `1` at every other prime. Every basic neighbourhood of `1` contains `x_n` for large `n`, so
+  `x_n → 1`, but no `x_n⁻¹` lies in the neighbourhood `∏_p ℤ_p` of `1`. So inversion on
+  `𝔸_{ℚ,f}^×` is not continuous for the subspace topology (the argument of
+  `not_isEmbedding_val`, for `R = ℤ`), `∏_p ℤ_p^×` is open for the unit-group topology but not
+  for the subspace topology, and by the criterion above the two topologies on `B̂^×` differ for
+  every `B` over `ℚ`.
+- (`F = ℚ`) For `B = ℍ[ℚ,−1,−1]`, `Λ_p = ℍ[ℤ_p,−1,−1]` at every `p`. Tau Ceti's Hurwitz order
+  `O = TauCeti.QuaternionAlgebra.hurwitzOrder = Λ_ℤ + ℤ·(1 + i + j + k)/2` contains the Lipschitz
+  order `Λ_ℤ = standardOrder ℤ (−1) 0 (−1)` with index `2` (`relIndex_standardOrder_hurwitzOrder`),
+  so `2O ⊆ Λ_ℤ ⊆ O` and `O_p = Λ_p` for odd `p`, while `(1 + i + j + k)/2` has norm `1` and lies
+  in `O_2^×` but not in `Λ_2`: the restricted products of the `B_p^×` with respect to the `O_p^×`
+  and to the `Λ_p^×` are the same group (Tau Ceti's `TauCeti.OrderIdeles.changeOrder`, the identity
+  in every coordinate, for the orders `O` and `Λ_ℤ`), although `∏_p O_p^× ≠ ∏_p Λ_p^×`.
+
 ### Examples
 
 Hamilton symbols give D = 2; the split symbol (1,7) gives D = 1; (3,−1) gives D = 6.
@@ -669,6 +1005,7 @@ Hamilton symbols give D = 2; the split symbol (1,7) gives D = 1; (3,−1) gives 
 ### Dependencies
 
 Pinned quaternion/Hilbert-symbol theory; the pinned restriction square of the local invariant and the naturality of the Brauer–cohomology comparison under scalar extension (0.6); ArithmeticFuchsianGroups §1.2; QuadraticFormInvariants Layer 6C, GlobalQuadraticForms §4.4, completed NFA Layer 5 (0.6) and GL2AutomorphicRepresentationsAndTransfer R17.1.5.
+§0.8 uses GlobalNumberFields Layer 4 and ClassicalArithmeticCompletion §7.72.
 
 ## Layer 1: lattices and orders
 
@@ -1298,7 +1635,8 @@ set `Cl(U)` (*quaternion-class-sets*) at `U = Ô^×` and, for totally definite `
 modular varieties R18.3.1's central quotient of `Cl(U)` by the finite ideles of the centre; this milestone states
 the comparison and proves it, and it is the only place a second description of `Cls O` appears.
 *Needs:* 3.1, 3.2; global number fields Layers 4, 6; CAC 7.72, 7.78; AA.5.3;
-HilbertModularVarietiesAndShimuraCurves §R18.5.16a for the Eichler case.
+HilbertModularVarietiesAndShimuraCurves §R18.5.16a for the Eichler case; 0.8 for `B̂^×` as a
+restricted product and `Ô^× = ∏_v O_v^×` in it.
 
 ### 3.5 Finiteness of class and type sets
 
@@ -1434,6 +1772,7 @@ D = 11 has two ideal classes and two types; D = 37 has three classes and two typ
 ### Dependencies
 
 Layer 1; ClassicalArithmeticCompletion §§7.72, 7.78; AdelicAlgebraicGroups §§3.4, 5.3; ArithmeticFuchsianGroups §§1.2, 1.4; HilbertModularVarietiesAndShimuraCurves §§R18.5.16a–R18.5.16b (3.4, 3.9); GlobalNumberFields Layers 4 and 6.
+3.4 also uses §0.8.
 
 ## Layer 4: indefinite algebras — Eichler's theorems from strong approximation
 
@@ -2726,6 +3065,8 @@ Layer 9 for every invariant appearing in the prefix.
 
 - No quaternion algebras in characteristic `2`, and no algebras over function fields; the base is
   a number field (Layers 0, 3–7) or a characteristic-zero Dedekind domain (Layers 1–2).
+  The API of §0.8 is stated over every commutative ring, characteristic `2` included; it
+  classifies nothing.
 - No Shimura curves over totally real fields other than `ℚ`, no Shimura curves attached to
   non-Eichler orders beyond what Layer 9's `(O,μ)` with `O` Eichler covers, and no selectivity.
 - No canonical models, fields of definition, integral models, Čerednik–Drinfeld uniformization,
@@ -2860,6 +3201,7 @@ untwisted, one pair for each `S`: two classes, the LMFDB's `39.1` being the pair
 
 - **Layer 0** (ramification, discriminant) rests on Tau Ceti, the consumed classification and
   ArithmeticFuchsianGroups §1.2's ramification set; it is independent of the other layers and can start at once.
+  §0.8 also uses GlobalNumberFields Layer 4 and ClassicalArithmeticCompletion §7.72.
 - **Layer 1** (orders) rests on Mathlib's `IsFullLattice` and 0.1; 1.6 and 1.11 consume
   ArithmeticFuchsianGroups §§1.1–1.2; 1.8, 1.9 and 1.11 consume HilbertModularVarietiesAndShimuraCurves
   §R18.5.16a; 1.7 and 1.9 need 0.4, 1.9 needs CAC 7.60; 1.11 uses elementary divisors over a DVR;
@@ -2869,6 +3211,7 @@ untwisted, one pair for each `S`: two classes, the LMFDB's `39.1` being the pair
   7.72, 7.78, global number fields Layers 4–6 and AA.5.3; 3.5 needs AA.3.4, AA.5.3 and
   ArithmeticFuchsianGroups §1.4; 3.4 and 3.9 consume HilbertModularVarietiesAndShimuraCurves
   §§R18.5.16a–R18.5.16b; 3.6 and 4.6 consume ArithmeticFuchsianGroups §1.2; 3.8 needs 1.13.
+  3.4 also needs §0.8.
 - **Layer 4** (indefinite) needs Layer 3, AA.4.2, AA.4.6 and CAC 7.44, 7.60, 7.98. **Layer 5** (mass)
   needs Layer 3, 2.4, AA.5.3 and, for the weights of Eichler orders in 5.1,
   HilbertModularVarietiesAndShimuraCurves §R18.5.16a; Layers 4 and 5 are independent of each other.
