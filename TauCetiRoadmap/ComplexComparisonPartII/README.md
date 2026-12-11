@@ -78,12 +78,14 @@ analytic image theorems and uses them, with EtaleCohomologyFoundations §§G.1�
 refinements, to algebraize analytic subspaces and
 holomorphic maps out of proper schemes, and compares connected components and irreducibility of
 complex schemes with those of their analytifications. C5 is the
-de Rham layer, in seven parts: ordinary proper comparison (C5.1), families (C5.2), geometric Hodge
+de Rham layer, in eight parts: ordinary proper comparison (C5.1), families (C5.2), geometric Hodge
 theory (C5.3), integration over analytic cycles (C5.4), logarithmic structures (C5.5), regular
-singular connections and the Riemann–Hilbert correspondence (C5.6), and curves with the proper
-logarithmic comparison (C5.7). C6 develops stratified topology and topological coefficients,
+singular connections and the Riemann–Hilbert correspondence (C5.6), curves with the proper
+logarithmic comparison (C5.7), and Griffiths's residue description of the Hodge filtration of a
+hypersurface (C5.8). C6 develops stratified topology and topological coefficients,
 Riemann existence, finite-level ordinary/compact-support/relative Artin comparison, then adic
-comparison using the supplied normalized étale systems. C6.0–C6.5 use the finite-level
+comparison using the supplied normalized étale systems, and ends with direct images of local
+systems along fibre bundles (C6.7). C6.0–C6.5 use the finite-level
 foundations independently of adic realization. Each layer ends with its checks and dependencies.
 
 ## Conventions
@@ -2170,11 +2172,12 @@ connected components and manifolds.
 
 ## Layer C5: de Rham–Betti comparison, Hodge theory and logarithmic comparison
 
-The de Rham layer. Its seven parts are: the ordinary comparison for proper smooth schemes (C5.1);
+The de Rham layer. Its eight parts are: the ordinary comparison for proper smooth schemes (C5.1);
 families, the Gauss–Manin connection and Ehresmann's theorem (C5.2); geometric Hodge theory (C5.3);
 integration over analytic cycles and the Chern normalisation (C5.4); logarithmic structures (C5.5);
 regular singular connections and Deligne's Riemann–Hilbert theory (C5.6); curves and the proper
-logarithmic comparison (C5.7). Throughout, de Rham complexes are complexes of sheaves of
+logarithmic comparison (C5.7); Griffiths's residue description of the Hodge filtration of a
+hypersurface (C5.8). Throughout, de Rham complexes are complexes of sheaves of
 `ℂ`-vector spaces (relative ones of `f⁻¹O_S`-modules) whose terms are coherent, and they are compared
 through differential operators, never by applying coherent GAGA to a `ℂ`-linear differential.
 
@@ -4495,17 +4498,35 @@ Prove:
 
 Route: over a contractible open `U ∋ s` a trivialization identifies `f⁻¹(U)` with `U × F_s`, and `V`
 with the pullback of `V|_{F_s}`, since the inclusion of `F_s` is a homotopy equivalence; by the
-homotopy invariance of cohomology with local coefficients (Hatcher, §3.H, printed p. 333) the
+homotopy invariance of cohomology with local coefficients (Hatcher, §3.H, printed pp. 333–334) the
 restriction from `f⁻¹(U′)` to `F_s` is an isomorphism for every contractible open `U′ ∋ s` in `U`, so
-`R^q f_* V` is constant on `U` with value `H^q(F_s, V|_{F_s})`. A connected aspherical manifold has a
-contractible universal cover, whose singular chains are a free resolution of `ℤ` over the group ring
-of `π₁(F_s, t)`, so the cohomology with coefficients in `V` is the group cohomology of `V_t`. On a
+`R^q f_* V` is constant on `U` with value `H^q(F_s, V|_{F_s})`. For `F_s` connected and aspherical,
+let `F̃` be its universal cover, on which `π₁(F_s, t)` acts freely by deck transformations. `F̃` is
+simply connected and the covering map is an isomorphism on `π_n` for `n ≥ 2` (UniversalCovers
+Stage 3, item 10; Tau Ceti's `IsCoveringMap.homotopyGroupMulEquiv`), so every homotopy group of `F̃`
+vanishes. By the absolute Hurewicz theorem (AlgebraicTopology §8.3; Tau Ceti's
+`HomotopyGroup.bijective_hurewicz`, and `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` in degree
+one) the reduced integral homology of `F̃` vanishes, and, the integral singular chain groups being
+free, so does its reduced homology with coefficients in `A`. The singular chains of `F̃` with
+coefficients in `A` are free over the group ring `A[π₁(F_s, t)]`, the action on singular simplices
+being free (`TauCeti.projective_singularChainsRep_X`), so they are a projective resolution of the
+trivial module `A`. The local system `V|_{F_s}` is the one associated with its monodromy
+representation on `V_t` (`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`), and the direct
+cochains of `F_s` with values in it are the `π₁(F_s, t)`-equivariant maps from these chains to `V_t`
+(`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`), whose cohomology is the group cohomology
+`H^q(π₁(F_s, t), V_t)` (Mathlib's `groupCohomologyIso`, for this resolution). On a
 contractible `U` the sheaf `W` is isomorphic to `A^n`, both sides of the projection formula are
 `(R^q f_* V)^n` there, and the natural map is that identification. For `V` constant and `f` proper the
 first statement is the stalk description of §C5.2's `relativeBettiLocalSystem`; here `f` need not be
 proper.
 *Needs:* §C6.1; the native `TauCeti.LocalCoefficientSystem`; AlgebraicTopology Stages 2.6 and 6.1
-(cohomology with local coefficients and its homotopy invariance); UniversalCovers Stages 0–2;
+(cohomology with local coefficients and its homotopy invariance); UniversalCovers Stages 0–2 and
+Stage 3, item 10 (the universal cover, its deck action, and its higher homotopy groups);
+AlgebraicTopology §8.3 (the absolute Hurewicz theorem); Tau Ceti's
+`IsCoveringMap.homotopyGroupMulEquiv`, `HomotopyGroup.bijective_hurewicz`,
+`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`, `TauCeti.projective_singularChainsRep_X`,
+`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso` and
+`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`; Mathlib's `groupCohomologyIso`;
 SchemeAndStackFoundations §§2.1–2.2 (direct images and their stalks).
 
 **Checks.**
@@ -4548,8 +4569,8 @@ RealAlgebraicGeometry Layers 3, 6, AffineMorseLefschetz Layer 5 (A4.1) §5.1
 and AlgebraicTopology Stages 2.6 and 6.1 supply the specified topology. C6.1’s
 `FiniteModuleLocalSystem` restricts the native functor carrier to finite fibres.
 LefschetzPencilsAndVanishingCycles §0.8a consumes C6 for its nearby-cycle/inertia application.
-C6.7 uses §C6.1, AlgebraicTopology Stages 2.6 and 6.1, UniversalCovers Stages 0–2 and
-SchemeAndStackFoundations §§2.1–2.2.
+C6.7 uses §C6.1, AlgebraicTopology Stages 2.6 and 6.1 and §8.3, UniversalCovers Stages 0–2 and
+Stage 3, item 10, and SchemeAndStackFoundations §§2.1–2.2.
 
 ## Worked examples
 
@@ -5109,6 +5130,8 @@ as explained in C5.1); the two names denote the same target.
   `CategoryTheory.IsIso`, `CategoryTheory.inv` and `CategoryTheory.asIso`.
 - Projective spectra (C5.8): `AlgebraicGeometry.Proj.basicOpenIsoSpec`, the basic open `D_+(f)` of a
   homogeneous element of positive degree as the spectrum of the degree-zero part of the localization.
+- Group cohomology (C6.7): `groupCohomologyIso`, the group cohomology of a representation as the
+  cohomology of `Hom` from any projective resolution of the trivial representation into it.
 
 ### From Tau Ceti (pinned)
 
@@ -5298,6 +5321,22 @@ as explained in C5.1); the two names denote the same target.
   the Cartier dual of the pullback along `Spec R′ ⟶ Spec R` is the pullback of the Cartier dual).
   These are affine statements; their globalization to an arbitrary base scheme is ModularCurves
   §0B's construction, and to an algebraic-space base it is part of C3.2d.5.
+- Covers, Hurewicz and group cohomology, used by C6.7: `IsCoveringMap.homotopyGroupMulEquiv` in
+  `TauCeti.Topology.Homotopy.HomotopyGroup.Covering` (a covering map is an isomorphism on `π_n` for
+  `n ≥ 2`); `HomotopyGroup.bijective_hurewicz` in `TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute`
+  and `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` in
+  `TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic` (the absolute Hurewicz theorem for spaces in
+  `Type`, and its degree-one form `π₁ᵃᵇ ≅ H₁` for path-connected spaces);
+  `TauCeti.projective_singularChainsRep_X` in `TauCeti.AlgebraicTopology.Singular.ModuleChains.Resolution`
+  (the singular chains of a space with a free action of a group `G` by homeomorphisms are
+  projective representations of `G`); `TauCeti.UniversalCover.associatedLocalSystemMonodromyIso` in
+  `TauCeti.AlgebraicTopology.LocalCoefficient.UniversalCover` (on a path-connected, locally
+  path-connected, semilocally simply connected space, a local system is the one associated with its
+  monodromy representation through the universal cover); and
+  `IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj` in
+  `TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.GroupCohomology` (for the quotient covering of
+  an action of `G` and a representation `M` of `G`, the direct cochains of the base with values in the
+  associated local system are `Hom_G` from the singular chains of the cover to `M`).
 
 ### From TauCetiRoadmap roadmaps
 
@@ -5515,6 +5554,9 @@ as explained in C5.1); the two names denote the same target.
   polynomial-sign, cell decomposition and projection theory; **AlgebraicTopology** supplies
   simplicial/CW topology and ordinary constant singular coefficients. C6.0 adds triangulation;
   C6.1 adds local and stratified cochains on these existing foundations.
+- **UniversalCovers Stage 3, item 10, and AlgebraicTopology §8.3.** C6.7 uses the first (a covering
+  map is an isomorphism on `π_n` for `n ≥ 2`) and the absolute Hurewicz theorem of the second to see
+  that the universal cover of a connected aspherical manifold has vanishing reduced homology.
 
 ## References
 
