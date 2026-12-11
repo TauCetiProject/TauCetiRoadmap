@@ -20,7 +20,7 @@ The following headline families are not statable at the pins:
 * twisted q-Witt deformation, Nygaard comparison and the functorial obstruction
   (§§3.14–3.29) lack differential q-Witt systems and prismatic Nygaard objects;
 * the no-section theorem, symmetric monoidal Habiro descent, smooth décalage, étale
-  identification and conditional finite-projective transport (§§4.2, 4.19, 4.21–4.27)
+  identification and finite-projective transport (§§4.2, 4.19, 4.21–4.27)
   lack the enhanced category of pairs, qHdg and its Habiro descent functor;
 * canonical locally admissible smooth and quasi-regular sections, scheme cohomology,
   proper perfectness and powerful-integer pairs (§§5.8–5.26) lack the relevant
