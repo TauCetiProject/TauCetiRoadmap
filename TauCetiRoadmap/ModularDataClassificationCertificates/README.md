@@ -215,6 +215,22 @@ enumerated family is claimed. This model construction is separate from the
 lemma whose input models are already symmetric, and consumes no §3.2
 list-completeness theorem.
 
+For an actual selected Φ-fixed t-eigenbasis, normalize within equal t phases
+using a real positive-definite Gram matrix, or the existing complex
+Gram–Schmidt process. Φ antiisometry makes the relevant inner products real;
+unitarity makes different t phases orthogonal. Real projection coefficients
+and real inverse-norm scaling therefore preserve Φ-fixedness and each
+original t phase, including repeated phases. Prove independence and exact
+spanning before using this route. In Lemma2.9 use the actual source operator
+Φ(x)=overline(Ux), with U unitary commuting with the ambient symmetric
+representation. The normalized basis map to the actual subspace is an
+isometry; the raw change-of-basis matrix need not be Euclidean-unitary.
+Mathlib's `InnerProductSpace.gramSchmidtNormed_orthonormal`,
+`span_gramSchmidtNormed_range` and `span_gramSchmidt` supply the general
+normalization and span statements; the Φ/t preservation and actual-model
+adapters remain targets. This does not replace subspace preservation,
+irreducibility or complete-family identification.
+
 Ng–Wang–Wilson Theorem2.10 proves the stronger symmetrizability of every
 finite-dimensional congruence representation. That general result is source
 context, not the target proved by the restricted route here. Its proof uses
@@ -485,6 +501,39 @@ The conditional symmetric-sum lemma of §2.1 then supplies an actual unitary
 intertwiner for each such lift. The finite model family and its complete
 identification theorem are inputs here; §2.1's selected Weil models are not
 silently asserted to classify every irreducible representation.
+
+A source construction of this separate complete-family premise must include
+Nobs–Wolfart Hauptsatz2 (printed493) and the complete §9 tables
+(printed521–525), not just the selected models of §2.1. Hauptsatz2 retains18
+p=2 exceptions to binary-Weil occurrence, expressed as tensor products of
+binary-Weil constituents. The starred table counts by exact level exponent
+and degree are (2,3,1), (3,6,1), (4,6,2), (4,12,2), (5,12,4), (6,12,8),
+where each tuple is (exponent,degree,count). They sum to18; rank≤12 alone
+excludes none. Prove the full parameter dictionary, actual tensor models,
+irreducibility, inequivalence and character/conjugacy count comparison used
+by the source to establish completeness. A checked set of models alone does
+not prove that every constituent is captured. This is a separate construction
+obligation, not a new input silently added to the restricted §2.1 target.
+
+For an actual irreducible complex representation of exact local level p^λ
+and degree≤12, the §9 degree tables give the following necessary level set:
+`{2,4,8,16,32,64,3,9,27,5,25,7,11,13,17,19,23}`, with the trivial level1
+case separate. For odd p at λ=1 the minimum table degree is (p−1)/2;
+for λ>1 every row is at least (p²−1)p^(λ−2)/2. For p=2 and λ>5 every row,
+including the exceptional branch, is at least3·2^(λ−4). Thus exponent6
+must be retained, while exponent≥7 is excluded. Exact level means the least
+local exponent, rather than an arbitrary larger ring used for inflation.
+These are necessary bounds, not assertions that every candidate occurs or
+satisfies full modular-data admissibility.
+
+To transport these bounds to a rank≤12 linear congruence representation,
+prove same-carrier complete reducibility, CRT irreducible tensor
+factorization, the local-factor dimension bound and the exact kernel
+intersection/max-exponent identity. Only after these interfaces does its
+level divide the existing C=321253732800 of §3.3.1. Finite image alone is
+not a congruence hypothesis; projective data still needs its exact linear
+lift. This source route neither proves the raw finite-list classification
+nor replaces §3.3.5's fusion bound and effective-enumeration obligations.
 
 Compatible intertwiners retain all repeated t-eigenspace rotations and every
 possible unit-coordinate choice. A branch parameter space may be continuous.
