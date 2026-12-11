@@ -8,6 +8,7 @@ exclude = [
   { roadmap = "ThetaLiftChainsAndTheSeesawIdentity", layer = "4" },
   { roadmap = "CompositeThetaLiftsAndShortForms", layer = "6" },
   { roadmap = "SecondMomentsOfPoincareSeries", layer = "6" },
+  { roadmap = "RemainingAndMainTermsOfSecondMoments", layer = "9" },
   { roadmap = "NormsOfThetaLiftsAndExchangeIdentities", layer = "8" },
   { roadmap = "CongruencesOfTwistedThetaLifts", layer = "8" },
   { roadmap = "SelmerBoundsForAnticyclotomicTwists", layer = "6" },
