@@ -1393,7 +1393,7 @@ Tr^{ss}(F, (Rf_*K)_ȳ) = Σ_{x ∈ X(k), f(x) = y} Tr^{ss}(F, K_x̄).
 
 Applied over the unramified extension of `S` of degree `r`, the same identity holds for points over the extension
 `k_r` of degree `r`, with `F^r`. This theorem is taken from the source and is not derived in this section.
-(Pappas–Zhu, §9.d.1–§9.d.2, pp. 74–75.)
+(Haines–Ngô 2002, §3.1, Proposition 10(2), p. 128; recalled in Pappas–Zhu, §9.d.1, (9.8), p. 75.)
 *Needs:* §§0.2, 0.8, 1.1, 1.10; EtaleCohomologyFoundations §F.3 (finiteness); InverseGaloisAndArithmeticFundamentalGroups
 §IG.0.T3 (rational trace formula).
 
@@ -3569,10 +3569,10 @@ images); Mathlib `Algebra.trdeg`.
 
 **Checks.**
 
-- For `X = S`, `Y = η` and `f = j` the inclusion (an affine morphism), `F = ℤ/n`: `j_*F` is nonzero at `η`, with
+- For `X = S`, `Y = η` and `f = j` the inclusion (an affine morphism), `F = ℤ/n` with `n ≥ 2`: `j_*F` is nonzero at `η`, with
   `δ = 1 = δ_Y(F)`, and `R^1j_*F` is nonzero at `s` (tame inertia), with `δ = 0 = δ_Y(F) − 1`. The bound is sharp
   in degree one; it would fail for the constant function `δ_S = 0`, which is not a dimension function.
-- For `Y = 𝔾_{m,S} → X = S` and `F = ℤ/n`, `δ_Y(F) = 2`, and `R^1f_*F = ℤ/n(−1)` is nonzero at `s` and at `η`, so
+- For `Y = 𝔾_{m,S} → X = S` and `F = ℤ/n` with `n ≥ 2`, `δ_Y(F) = 2`, and `R^1f_*F = ℤ/n(−1)` is nonzero at `s` and at `η`, so
   `δ_X(R^1f_*F) = 1 = 2 − 1`; `R^2f_*F = 0`.
 - For `f` the identity, `R^0f_*F = F` and the bound is an equality; the higher direct images vanish.
 
