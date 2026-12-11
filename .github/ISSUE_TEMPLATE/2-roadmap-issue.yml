@@ -423,6 +423,7 @@ body:
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
         - GlauberDynamicsOfTheIsingModel
         - GlaubermanZStar
+        - GlimmEffros
         - GlobalFields
         - GlobalGaloisDeformations
         - GlobalGaloisDeformationsPartII
@@ -1047,6 +1048,7 @@ body:
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
+        - TypeTwoComputability
         - UMDSpaces
         - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
