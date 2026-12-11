@@ -948,14 +948,20 @@ DGAInfinity Layer 5 (semi-free modules, derived tensor products).
   and the relative comparison, and record the finite coefficients of `a` as the Brown row `m_x`.
   Carry out this induction with the attaching and basepoint-change homotopies. An arbitrary
   choice of a matrix satisfying the Maurer–Cartan equation is not this constructor.
-- Build the comparison first on finite subcomplexes and relative cell attachments, with
-  compatible maps and homotopies under inclusions; prove independence of the paths,
-  characteristic data and representatives. Extend to arbitrary cell sets by the filtered-colimit
-  and direct-sum comparison. Each chain and differential row has finite support; no completion
-  or product over all cells is introduced. Since `R` is homologically nonnegative and cell
-  degrees are nonnegative, the base-skeleton filtration in each total degree has the bounded
-  range needed for the relative-cell comparison. Keep the separate arbitrary-cell-set colimit
-  proof, not an unstated finite-type assumption.
+- Build the comparison on an arbitrary cell set, with no finite-type assumption, and prove
+  independence of the paths, characteristic data and representatives. Tau Ceti does this
+  directly, without a colimit over finite subcomplexes: the model
+  (`TauCeti.exists_semifreeModel_pathFromChain`, chosen as `TauCeti.brownModel`) is attached
+  along the filtration of `C_*(P_b B; A)` by the skeleta of `B`, one dimension of cells at a
+  time, and is a quasi-isomorphism onto all of `C_*(P_b B; A)` because a chain on the based path
+  space lies over a finite skeleton (`TauCeti.iSup_pathFromChainSkeleton_eq_top`); two choices
+  are homologous (`TauCeti.nonempty_rowFiniteHomologous_brownModel_brownModel`). Each chain and
+  differential row has finite support; no completion or product over all cells is introduced.
+  Since `R` is homologically nonnegative and cell degrees are nonnegative, the base-skeleton
+  filtration in each total degree has the bounded range needed for the relative-cell
+  comparison. Still own the relative version over a CW pair and the compatibility of the
+  models, their maps and homotopies under subcomplex inclusions, which the direct construction
+  does not give.
 - Prove `P_B → C_*(P_b B; A)` is a quasi-isomorphism from that relative-cell construction.
   Contract `P_b B` to its constant path by rescaling and truncating Moore paths, construct the
   induced chain homotopy, and conclude that its augmentation and `P_B → A` are
