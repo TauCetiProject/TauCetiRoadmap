@@ -44,7 +44,8 @@ def wordDinv {n m : ℕ} (a : Fin n → Fin n) (w : Fin n → Fin m) : ℕ := by
   exact (Finset.univ.filter (fun ij : Fin n × Fin n =>
     attack a ij.1 ij.2 ∧ w ij.2 < w ij.1)).card
 
-/-- The finite sum precedes the stable symmetric-function comparison. -/
+/-- Sum over all Dyck area sequences and their decreasing-column parking words,
+weighted by q^dinv t^area and the product of word-label variables. -/
 def parkingPolynomial (n m : ℕ) : ParkingPoly m := by
   classical
   exact ∑ a ∈ (Finset.univ.filter (fun a : Fin n → Fin n => DyckArea a)),

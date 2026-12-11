@@ -14,7 +14,9 @@ creation-operator expression, not an individual basis polynomial.
 | --- | --- |
 | Stable ring, Schur basis, elementary/complete/power sums, Hall form | RepresentationTheory/SchurWeyl §7.5 |
 | Stable monomial basis and completion | SymmetricFunctions §§1.1,1.4 |
-| Plethysm, line-element substitutions and plethystic exponential | SymmetricFunctions §§4.3–4.5 |
+| Rational power-sum presentation and algebra-map extensionality | RepresentationTheory/SchurWeyl §7.5 |
+| Complete/elementary identities and degreewise exponential | SymmetricFunctions §§2.1,4.3–4.5, with the explicit substitutions below |
+| Integral Macdonald form J and its hook factor | DAHAQuantumInvariants §1.2; only the definition and generic nonzero factor are consumed |
 | QSym and fundamental functions | SymmetricFunctions §§5.1–5.3 |
 | Stable monic Macdonald P, skew/Cauchy and parameter involution | MacdonaldPolynomials §§1.2,2.1–2.2 |
 | Closed Macdonald Pieri and stable Hall norm | DoubleAffineHeckeAlgebras §3.2 |
@@ -28,19 +30,63 @@ descend to F. Do not rebuild generic symmetric
 functions, QSym, Hopf theory, or affine Hecke/DAHA foundations. Construct the
 specialized Dyck-path operators here. The construction suppliers are MacdonaldPolynomials and
 DoubleAffineHeckeAlgebras, one-way; their existing
-Macdonald-to-DAHA merge order is retained. DAHAQuantumInvariants owns the
-knot and geometric-operator comparisons and is not an input to this theorem.
+Macdonald-to-DAHA merge order is retained. DAHAQuantumInvariants §1.2
+supplies the integral-form definition; its knot and geometric-operator
+comparisons are not inputs to this theorem. The modified Htilde basis and
+its explicit alphabet adapter are owned here; the modified-Macdonald adapter
+mentioned in DAHAQuantumInvariants §3.2 does not define this basis.
 
 ## Conventions
 
-Write n(μ)=Σ_i(i−1)μ_i. Define the rational-field integral normalization
-J_μ=c_μ(q,t)P_μ, where c_μ=∏_(s∈μ)(1−q^a(s)t^(l(s)+1)), and
+Write n(μ)=Σ_i(i−1)μ_i. Use J_μ of DAHAQuantumInvariants §1.2;
+its h_μ is written c_μ here. Only J_μ=c_μP_μ and c_μ≠0 over F are
+consumed, not its polynomial-integrality theorem. Define the modified basis by
 
 `Htilde_μ[X;q,t]=t^n(μ) J_μ[X/(1−t⁻¹);q,t⁻¹]`.
 
 Prove this is a basis from the supplied P basis, nonzero hook factors and the
 invertible power-sum alphabet substitution. Defining this basis over F does
 not require polynomial integrality or Haiman positivity.
+
+**Exact meaning of brackets.** Use SchurWeyl §7.5's rational presentation
+Λ_F≃F[p₁,p₂,…], with deg p_k=k for k≥1. Every bracket here is the
+unique F-algebra map defined by its displayed images of these generators;
+coefficients of the outer symmetric function are fixed. No λ-ring structure
+on F or F[z^{±1}] is assumed. Use these images:
+
+| Alphabet | Image of p_k, k≥1 |
+| --- | --- |
+| X/(1−t⁻¹) | p_k/(1−t^(−k)) |
+| X/(q−1) | p_k/(q^k−1) |
+| X+(q⁻¹−1)/z | p_k+(q^(−k)−1)z^(−k) |
+| X−(q−1)/z | p_k−(q^k−1)z^(−k) |
+| X+M/z | p_k+(1−q^k)(1−t^k)z^(−k) |
+| X−Mtilde/z | p_k−(1−q^(−k))(1−t^(−k))z^(−k) |
+| −X | −p_k |
+| zX; −zX | z^k p_k; −z^k p_k |
+
+Here M=(1−q)(1−t) and Mtilde=(1−q⁻¹)(1−t⁻¹). For every other
+finite alphabet expression, a letter q^a t^b y^γ z^δ contributes
+q^(ak)t^(bk)y^(kγ)z^(kδ); alphabet addition/subtraction adds/subtracts
+these contributions, and alphabet products multiply them. A formal
+geometric alphabet 1/(1−u), for a monomial u, contributes 1/(1−u^k)
+where that denominator is a unit in the specified target. An integer
+multiplicity is kept as a multiplicity, not raised to the k-th power.
+For instance p_k[X+y_i]=p_k+y_i^k. The targets for operator substitutions
+are Λ_F[y₁,…,y_l,z^{±1}], or the explicitly localized/degreewise-completed
+rings needed by the displayed denominator or exponential. In particular,
+1−t^(−k) and q^k−1 are nonzero in F; the inverse modified-basis
+substitution sends p_k to (1−t^(−k))p_k.
+
+Prove existence, uniqueness, composition and finite-alphabet compatibility
+from that polynomial presentation. Extend each map degreewise to the
+completion only where the required coefficient is a finite sum. The
+coefficient inversion q↦q⁻¹,t↦t⁻¹ is a separate semilinear operation;
+it does not change the rule that a bracket fixes the outer F coefficients.
+Exp[zX]=Σ_m z^m h_m[X] and Exp[−zX]=Σ_m(−z)^m e_m[X].
+These complete/elementary identities use SymmetricFunctions, with the
+explicit generator maps above. GHT Introduction (I.1) and §1 (1.8) spell
+out precisely this power-sum interpretation over Q(q,t).
 
 Prove the modified-basis transpose/parameter identity
 `Htilde_μ[X;q,t]=Htilde_(μ′)[X;t,q]`. Transport the supplied P/Q duality
@@ -108,8 +154,9 @@ They do not state the full operator shuffle theorem.
 
 ### 1.2 Dyck-attack characteristic functions
 
-Construct the characteristic functions of complete and partial paths from
-CM §3 and §4.2, with fixed initial labels for partial paths.
+Construct the characteristic functions of complete paths from CM §3.
+The restricted partial-path word sums and their normalization are defined
+in §2.1a.
 Prove adjacent-variable symmetry by restricting a word sum to the positions
 of two adjacent labels and fixing every other label. Their outside attack
 contribution is constant. For the resulting interval-closed attack set R,
@@ -175,7 +222,7 @@ The Δ/Δ* numerators vanish at equal variables, proving divisibility before
 forming a polynomial operator. For d_-, a y_k^r coefficient contributes
 −h_(r+1)[−X]; only finitely many nonnegative r occur. Prove both the
 ordinary-degree shifts and the path grading G=2D+k on a degree-D element
-of V_k: T_i has degree0, multiplication by y_i degree2, and d_± degree1.
+of V_k: T_i has degree 0, multiplication by y_i degree 2, and d_± degree 1.
 This gives finite pieces and bounds for all normal-form inductions.
 
 Prove the Dyck path algebra relations of Definition 5.1 with
@@ -249,7 +296,9 @@ as the left submodule J of Atilde e₀ generated by
 `(d_+^* d_+^m−d_+^(m+1))e₀`, m≥0, and prove
 `V_*≅Atilde e₀/J` as left modules. The source's word "ideal" must not be
 implemented as a two-sided annihilator of the whole representation:
-`(d_+^*−d_+)e₁=(q−1)(t−1)y₁` on V₀, although the same difference kills1.
+`(d_+^*−d_+)(e_1[X])=(q−1)(t−1)y₁` on V₀, applied to the
+symmetric function e_1 rather than a vertex idempotent; the same difference
+kills 1.
 Use the bounded path grading and Lemma 5.6 for the cyclic-kernel proof.
 Show J is preserved by the generator-swapping semilinear involution:
 modulo J, `(d_+^*)^m e₀=d_+^m e₀`; this also kills the swapped generators.
@@ -280,7 +329,7 @@ P of degree n>0 has P=D₁* A+e₁B with A,B of degree n−1. Over F,
 M=(1−q)(1−t) is nonzero; the source bounds denominators by M^(n−1).
 Its proof is descending induction on the largest elementary-basis part,
 followed by parameter inversion for D₁*. Therefore 1 is cyclic in the
-linear span of words in e₁,D₁*, and the two commutations plus value on1
+linear span of words in e₁,D₁*, and the two commutations plus value on 1
 identify the operators by degree induction. Scalar linearity is essential;
 this does not claim each symmetric function is a single operator word.
 GHT's Theorem 1.2 eigenoperator proof is in §4, pp. 40–43: its finite
@@ -299,8 +348,9 @@ This is the coefficient used with GHT Theorem 1.2 (1.12) to normalize the
 D₀ eigenfunction in the eigenoperator-to-modified-basis adapter, not a
 coefficient assertion about P_μ. Treat μ=empty separately as Htilde_empty=1.
 
-*Needs:* §§2.1,2.2, the modified basis above, and DoubleAffineHeckeAlgebras §3.2
-for the supplied Pieri input. Sources: CM §§6–7, HMZ Propositions 3.5/5.2,
+*Needs:* §§2.1,2.2, the modified basis above, MacdonaldPolynomials
+§§1.1–1.2 for the finite difference operators and their joint eigenvalues,
+and DoubleAffineHeckeAlgebras §3.2 for the supplied Pieri input. Sources: CM §§6–7, HMZ Propositions 3.5/5.2,
 and GHT §1, Theorem 2.1/its pp. 21–22 proof, and §4 Theorem 4.2/the proof
 of Theorem 1.2. These are new specialized
 operator obligations, not generic DAHA homomorphisms.
@@ -364,7 +414,7 @@ then prove the explicit Frobenius/Htilde normalization adapter. Consume
 SchemeAndStackFoundations §4.14 for general Hilbert/Quot representability
 rather than duplicate it; that roadmap statement is not an implemented
 plane-points construction. None of these geometric targets is a prerequisite
-for Layers1–3 or for defining the rational Htilde basis.
+for Layers 1–3 or for defining the rational Htilde basis.
 
 The separate diagonal-coinvariant comparison is Haiman
 arXiv:math/0201148v1. For H_n=Hilb^n(C²), n≥1, its zero Hilbert–Chow fibre
@@ -391,7 +441,7 @@ localization. These are separate geometric implementation obligations;
 none is used as an input to the combinatorial shuffle proof above.
 
 The full §5 argument also needs polygraph freeness and its strengthened
-finite-resolution consequences (Theorem 5.6/Corollaries5.7–5.9), the
+finite-resolution consequences (Theorem 5.6/Corollaries 5.7–5.9), the
 split-support product comparison of Proposition 5.10, and the finite-complex
 support criterion of the new intersection theorem, Theorem 5.11. The mapping
 cone has locally free length n. Split-support induction leaves a closed locus
@@ -408,9 +458,9 @@ implemented consequences of generic Hilbert representability.
 
 Gordon–Stafford's rational-Cherednik/Hilbert-scheme comparison is a further
 geometric direction, not a supplied generic-DAHA interpretation of these
-operators. In arXiv:math/0407516v2, Hypothesis3.12 excludes half-integers and
+operators. In arXiv:math/0407516v2, Hypothesis 3.12 excludes half-integers and
 specified exceptional rationals; the explicit forward-shift algebra B(c)
-additionally uses Hypothesis6.2, c not in Q_(≤−1). Theorem 6.4 (p. 26) gives
+additionally uses Hypothesis 6.2, c not in Q_(≤−1). Theorem 6.4 (p. 26) gives
 U_c-mod ≃ B-qgr and ogr B-qgr ≃ Coh(Hilb(n)), preserving the filtration
 and associated-graded distinction. Its following corollary permits alternative
 B′/B″ with different parameter scopes; it does not extend the same forward
@@ -449,7 +499,7 @@ silently identified with the operator representation above.
   *A combinatorial formula for the character of the diagonal coinvariants*,
   [arXiv:math/0310424v2](https://arxiv.org/abs/math/0310424v2),
   Proposition 2.4.2/Corollary 2.4.3, pp. 5–6. Its shuffle assertion is historical
-  Conjecture3.1.2, not a proved replacement for CM Theorem 7.5.
+  Conjecture 3.1.2, not a proved replacement for CM Theorem 7.5.
 - I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed.,
   Ch. VI, for the supplier's P/J normalization, Pieri and Hall norm.
 - M. Haiman, *Hilbert schemes, polygraphs and the Macdonald positivity
@@ -460,7 +510,7 @@ silently identified with the operator representation above.
   [arXiv:math/0201148v1](https://arxiv.org/abs/math/0201148v1),
   Theorems 2.1–2.2, Proposition 2.4, Propositions 3.3–3.4,
   Theorem 3.10/Proposition 3.11 and §5, including
-  Theorems 5.1/5.6/5.11, Corollaries5.2/5.7–5.9,
+  Theorems 5.1/5.6/5.11, Corollaries 5.2/5.7–5.9,
   Propositions 5.3–5.5/5.10 and Lemmas 5.12–5.13;
   separate diagonal-coinvariant comparison.
 - I. Gordon and J. T. Stafford, *Rational Cherednik algebras and Hilbert
