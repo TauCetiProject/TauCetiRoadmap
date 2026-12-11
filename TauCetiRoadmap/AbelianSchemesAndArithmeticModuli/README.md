@@ -351,9 +351,9 @@ on `S = Spec K[ε]` an infinitesimal translation of `E_S` is a morphism differen
 `AbelianScheme.isMonHom_of_zero_preserving`, (2) as
 `AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`.
 (2) is registered as the canonical commutativity instance for abelian schemes: statements about an abelian scheme `A`, including
-base change of `A` and of its endomorphism ring, derive commutativity from this instance rather than take
-`[IsCommMonObj A.toOver]` as an explicit hypothesis. Examples are the base-change declarations
-`isCommMonObj_baseChange`, `commGrpMk_baseChange_toOver`, `endBaseChange` and
+base change of `A` and of its endomorphism ring, take commutativity as the instance argument
+`[IsCommMonObj A.toOver]`, which this instance discharges, rather than as an explicit hypothesis. Examples are
+the base-change instance that makes `A_T` commutative when `A` is, `commGrpMk_baseChange_toOver`, `endBaseChange` and
 `endBaseChange_apply_asHom_hom_hom_hom`, all in the namespace `TauCeti.AlgebraicGeometry.AbelianScheme`, in
 [`TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean` at Tau Ceti commit 0c703d5](https://github.com/TauCetiProject/TauCeti/blob/0c703d54281890e99b303ac2f25914c965a19b0a/TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean).
 *Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
@@ -3746,6 +3746,38 @@ AbelianHodgeLine.coefficientSplitting.
 - For `n` invertible on `S`, `[n]^*` is multiplication by the unit `n^{gk}` on every
   `H⁰(S, λ_H^{⊗k})`, `k ∈ ℤ`.
 
+### A6.40 Saturation of Hom under specialization
+
+Prove homSpecializationSaturation. Let `S` be a connected locally Noetherian scheme, `A, B` abelian
+schemes over `S`, `s̄` a geometric point of `S` and `n ≥ 1` an integer invertible on `S`. The injective
+restriction `Hom_S(A, B) → Hom(A_s̄, B_s̄)` of A6.25(1) has cokernel without `n`-torsion: if
+`φ : A_s̄ → B_s̄` is a homomorphism and `nφ` is the restriction of some `ψ ∈ Hom_S(A, B)`, then `ψ = nχ`
+for a unique `χ ∈ Hom_S(A, B)`, and `φ` is the restriction of `χ`. Restriction commutes with passage to
+`n`-torsion: the fibre of `ψ|_{A[n]}` at `s̄` is `ψ_s̄|_{A_s̄[n]}`, since the formation of `A[n]` commutes
+with base change (A3.2). Over a base of characteristic zero every `n` is invertible, so the cokernel is
+torsion-free; if `S` is moreover normal, it is integral, and A6.25(2) identifies `Hom_S(A, B)` with the
+Hom of the generic fibres, after spreading a homomorphism of generic fibres over a dense open by finite
+presentation, as in A1.8. The proof: `ψ_s̄ = nφ` kills `A_s̄[n]`. The group schemes `A[n]` and `B[n]` are finite étale over
+`S` (A3.2(1)), and the locus of `A[n]` on which `ψ|_{A[n]}` and `0` agree is open and closed, because
+their target `B[n]` is unramified and separated over `S`. Each connected component of `A[n]` is finite
+étale over the connected `S`, hence maps onto `S` and meets the fibre over `s̄`, where the two maps
+agree; so `ψ` kills `A[n]`, and `ψ = nχ` by A3.4. Then `n(φ − χ_s̄) = 0`, and `φ = χ_s̄` because
+`Hom(A_s̄, B_s̄)` is torsion-free (A3.4). *Needs:* A3.2, A3.4, A6.25.
+
+**Checks.**
+
+- For the Legendre family `y² = x(x − 1)(x − λ)` over `S = Spec ℚ[λ, 1/(λ(λ − 1))]` and `s̄` over
+  `λ = −1`, where the fibre `y² = x³ − x` has `End = ℤ[i]`: `End_S(E) = ℤ` because `j` is not
+  constant, and the cokernel `ℤ[i]/ℤ` is torsion-free though nonzero, so saturation does not assert
+  surjectivity.
+- The hypothesis that `n` is invertible cannot be dropped. Over a complete discrete valuation ring `R`
+  of characteristic zero with residue characteristic `p`, let `E` have supersingular reduction, let `C`
+  be a cyclic subgroup of order `p²` of the generic fibre (after a finite extension of `R`) and `E″` the
+  quotient of `E` by its closure (A3.3). The special fibre of that closure is a finite subgroup scheme
+  of order `p²` of the supersingular `E_s̄`, hence equals `E_s̄[p]`, so the special fibre of `ψ : E → E″`
+  is `p` times an isomorphism, while `ψ`, whose generic kernel `C` does not contain the generic `E[p]`,
+  is not divisible by `p`: the cokernel has `p`-torsion.
+
 ### Examples
 
 For an elliptic curve `E/𝔽_q` with `#E(𝔽_q) = q + 1 − a`: `deg π = q`, `deg(1 − π) = #E(𝔽_q)`, `P_π = X² − aX + q`,
@@ -3831,6 +3863,8 @@ A6.39 uses AlgebraicVectorBundles §3.2.
   decomposition (A6.37); **NeronModelsAndSemistableAbelianVarieties** §1.8 uses the relative Weil
   extension theorem (A1.8), over a connected Dedekind base, to identify an abelian scheme with its
   marked Néron model. Its further relative Hom applications use A6.25.
+- **FaltingsFinitenessAndIsogenyTheoremsPartII** uses the saturation of Hom under specialization
+  (A6.40), with A6.25, for its endomorphism-preserving specialization over finitely generated fields.
 
 ## Scope and ownership
 

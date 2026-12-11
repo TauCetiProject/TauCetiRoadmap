@@ -91,7 +91,7 @@ Its API consists of the following facts on these same carriers and with these sa
 - The zero additive family is the coordinatewise unit 1 and has norm 1. For a base unit a viewed in a degree-p² extension its norm is a^(p²), whereas a general nonfixed unit has a product of conjugates; after tensoring N(u⊗b)=N(u)⊗b.
 - On an ω-eigenvector the projector is (p²−1)⁻¹(p²−1)=1; on an η-eigenvector with η≠ω its character sum is 0. The zero family projects to zero.
 
-*Needs:* `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §5.3; PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3.
+*Needs:* `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §5.3; PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification §0.2; `TauCeti.unitFiltration_one_isProP`; ProfiniteArithmetic §1.3.
 
 ### 0.3 Two-variable omega-unit freeness
 
@@ -165,7 +165,7 @@ At p=5, [Φ_0:Φ]=24 and Ψ_0=Φ; the first wild anticyclotomic degree is 5. The
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, Layer 8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification Layer 1; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; SelmerIwasawaCohomology §4.30; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2; SelmerIwasawaCohomology §§3.0, 3.22.
+The subsection *Needs:* lines give the internal dependencies. External inputs: Mathlib normal basis; PadicMeasuresIwasawaAlgebras §§1.7, 5.2–5.3; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, Layer 8; `TauCeti.unitFiltration`; `TauCeti.unitFiltration_one`; Tau Ceti completed-group-algebra modules (supplier contract); PadicMeasuresIwasawaAlgebras §§4.2–4.5; PadicMeasuresIwasawaAlgebras §5.2; LocalFieldsRamification §0.2; `TauCeti.unitFiltration_one_isProP`; ProfiniteArithmetic §1.3; ClassFieldTheory Layer 6; ClassFieldTheory Layer 8; SelmerIwasawaCohomology §4.30; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2; SelmerIwasawaCohomology §§3.0, 3.22.
 
 ## Layer 1: Coleman derivatives and signed units
 
@@ -535,7 +535,7 @@ For every odd prime p, construct an imaginary quadratic K in which 2 splits, p i
 
 (BKO21, Lemma 3.1 and §3.0.1, pp.950–951; Theorem 3.4, pp.953–954; BKO21 line 339.)
 
-A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k≤7 with a+kp≡7 modulo 8. The squarefree part d of −(a+kp) is 1 modulo 8, has (d/p)=−1 and |d|<8p. The class-number bound in the supplier contract gives h(d)<p for p≥53. The explicit reduced-form and Euler-criterion examples below handle 3≤p≤47. Apply the early CM contracts to that field.
+A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k≤7 with a+kp≡7 modulo 8. The squarefree part d of −(a+kp) is 1 modulo 8, has (d/p)=−1 and |d|<8p. The class-number bound of ImaginaryQuadraticClassNumber §2.3 gives h(d)<p for p≥53. The explicit reduced-form and Euler-criterion examples below handle 3≤p≤47. Apply the early CM contracts to that field.
 
 **Checks.**
 
@@ -544,7 +544,7 @@ A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k�
 - At p=3 the route takes a=1 and k=2, so a+kp=7 and d=−7: modulo 3 the discriminant is 2, a nonsquare, so (3) is prime in ℚ(√−7), and 3∤1. At p=2 no field qualifies: if (2)=PQ with P,Q prime and (2) itself prime, then (2) contains P or Q and is contained in both, so it equals that factor; cancelling the nonzero principal ideal (2) makes the other factor the unit ideal, which is not prime. Hence the hypothesis p≠2 cannot be dropped.
 - The complete small-prime discriminant choices and the class numbers 1,2,3 are computed in the worked examples. At p=53, sqrt(424)(2+log(424))/π_real≈52.7612<53, and the corresponding ratio is decreasing.
 
-*Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6.
+*Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6.
 
 ### 4.2 Projection of the early CM zeta class
 
@@ -620,7 +620,7 @@ For p=5 take discriminant −7 and h=1. Exact order l means conductor l², and �
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3 (gap:quadratic-class-number-upper-bound); NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
+The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
 
 ## Layer 5: A primitive modular formal point
 
@@ -632,13 +632,13 @@ There is E/ℚ with good reduction at p and a_p(E)=0. At p=5 or 11 choose the j=
 
 (BKO21, §5.0.1, p.955 and Lemma 5.1(ii), p.956, with the sign correction explained in §5.3; BKO21 line 554.)
 
-A proof route is as follows. Use the trace-zero existence theorem in the finite-field supplier contract, lift a nonsingular Weierstrass equation to ℤ and apply unconditional modularity. Replace E by the optimal representative; isogeny preserves good reduction and a_p. Apply the supplied unramified elliptic Honda comparison to its formal group.
+A proof route is as follows. Take a trace-zero curve over 𝔽_p from Waterhouse's list in AbelianVarietiesOverFiniteFields §4.6 (the case a=0), lift a nonsingular Weierstrass equation to ℤ and apply unconditional modularity. Replace E by the optimal representative; isogeny preserves good reduction and a_p. Apply the supplied unramified elliptic Honda comparison to its formal group.
 
 **Checks.**
 
 - For y²+y=x³ over 𝔽₅ the point count is 6, so a₅=0; over 𝔽₁₁ it is 12, so a₁₁=0. For y²=x³−x over 𝔽₇ it is 8, so a₇=0. These lift to the indicated conductor-27 and conductor-32 isogeny classes.
 
-*Needs:* EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4.
+*Needs:* EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3; AbelianVarietiesOverFiniteFields §4.6; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4.
 
 ### 5.2 The optimal parametrization has separable reduction
 
@@ -670,7 +670,7 @@ A proof route is as follows. Scalar multiplication preserves every geometric pri
 
 ### 5.4 Applying the supersingular mass and twist counts
 
-At q=p² let d indicate supersingularity of j=0 and e that of j=1728, and let m count the other geometric supersingular invariants. ModularCurvesPartII §12.1 gives d=1 exactly when p≡2 mod 3, e=1 exactly when p≡3 mod 4, and `gammaZeroPrime_mass` gives m+e/2+d/3=(p−1)/12, equivalently p−1=12m+4d+6e. Choose a scalar-Frobenius representative above each invariant using the finite-field trace-class contract. Retain the distinction between geometric invariants and 𝔽_(p²)-isomorphism classes: a generic invariant has the two twists of traces ±2p. The trace-class formulas, including the exceptional twists, belong to the EllipticCurves Layer 3 supplier contract.
+At q=p² let d indicate supersingularity of j=0 and e that of j=1728, and let m count the other geometric supersingular invariants. ModularCurvesPartII §12.1 gives d=1 exactly when p≡2 mod 3, e=1 exactly when p≡3 mod 4, and `gammaZeroPrime_mass` gives m+e/2+d/3=(p−1)/12, equivalently p−1=12m+4d+6e. Choose a scalar-Frobenius representative above each invariant using the twist classes of EllipticCurves Layer 5 (Supersingular twist classes over 𝔽_(p²)). Retain the distinction between geometric invariants and 𝔽_(p²)-isomorphism classes: a generic invariant has the two twists of traces ±2p. The trace-class formulas, including the exceptional twists, belong to that statement of EllipticCurves Layer 5.
 
 (BKO21, Proof of Lemma 5.2(ii)–(iii), p.957; BKO21 line 617.)
 
@@ -680,7 +680,7 @@ A proof route is as follows. Use the supplied mass and twist counts, keeping j-i
 
 - At p=5: (m,d,e)=(0,1,0), mass 1/3=4/12, N(±10)=1, N(±5)=2, N(0)=0. At p=7: (0,0,1), mass 1/2=6/12, N(±14)=1, N(±7)=0, N(0)=2. At p=47: (3,1,1), mass 3+1/2+1/3=46/12, N(±94)=5, N(±47)=2, N(0)=2.
 
-*Needs:* §5.3; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes).
+*Needs:* §5.3; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (Supersingular invariants and the Frobenius over 𝔽_(p²)); EllipticCurves Layer 5 (Supersingular twist classes over 𝔽_(p²)).
 
 ### 5.5 The ramification bound for the parametrization
 
@@ -780,7 +780,7 @@ At p=5 use the conductor-27 class: μ=36, exceptional fibre bound 12, different 
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3 (gap:supersingular-trace-classes); LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7; GrossZagierAndArithmeticHeights §3.7; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (gap:supersingular-trace-classes); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; LubinTateFormalModulesAndQuasiCanonicalLifts §0.4.
+The subsection *Needs:* lines give the internal dependencies. External inputs: EllipticCurveModularity R29.6; EllipticCurveModularity R29.5; EllipticCurves Layer 3; AbelianVarietiesOverFiniteFields §4.6; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; ModularCurvesPartII §§9.9–9.11, 13.2, 16.5; ModularCurves Layer 9; ModularCurvesPartII §§5.2–5.3, 13.7; GrossZagierAndArithmeticHeights §3.7; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; ModularCurves Layers 8–9; ModularCurvesPartII §12.1 (`gammaZeroPrime_mass`); EllipticCurves Layer 3 (Supersingular invariants and the Frobenius over 𝔽_(p²)); EllipticCurves Layer 5 (Supersingular twist classes over 𝔽_(p²)); SchemeAndStackFoundations §3.2; ModularCurvesPartII §§5.2–5.3; ModularForms Layer 10B; ModularCurves Layer 8; ModularCurves Layer 5; ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22; `WeierstrassCurve.formalPointHomAdicCompletion`; `WeierstrassCurve.formalPointHomAdicCompletion_injective`; `WeierstrassCurve.range_formalPointHomAdicCompletion`; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 4; LubinTateFormalModulesAndQuasiCanonicalLifts §0.4.
 
 ## Layer 6: The optimal local trace system
 
@@ -1068,14 +1068,14 @@ This roadmap owns the arithmetic inverse limit and its ω-component, the inverse
 
 The general objects below have these owners; the targets here are their arithmetic applications.
 
-- The unit filtration, its compact-open topology, the principal-unit pro-p theorem and the formal-to-elliptic point homomorphism are already in Tau Ceti. LocalFieldsRamification Layer 1 specifies their local-field interface; ProfiniteArithmetic §1.3 supplies continuous p-adic scalar powers. No second filtration, formal-point homomorphism or scalar-power construction is defined here.
+- The unit filtration, its compact-open topology, the principal-unit pro-p theorem and the formal-to-elliptic point homomorphism are already in Tau Ceti. LocalFieldsRamification's supplier contracts name the local-field declarations among them, and its §0.2 states the norm inclusion on the unit filtration; ProfiniteArithmetic §1.3 supplies continuous p-adic scalar powers. No second filtration, formal-point homomorphism or scalar-power construction is defined here.
 - The completed group algebra and its compact-module action are already in Tau Ceti. PadicMeasuresIwasawaAlgebras §§1.7, 4.2–4.5 and 5.2–5.3 supply measure comparison, coefficient extension, also of compact inverse limits, the continuous one-variable O-coordinate with generator comparison, one-variable ring and module structure, and topological Nakayama. SelmerIwasawaCohomology §§3.0 and 3.22 own multivariable coordinates, their coefficient and generator changes, regular sequences, closed-subgroup quotients and continuous character twists; its §4.30 owns norm control for local units in abelian ℤ_p^r-towers. CompletedCohomologyPartII §§3.1–3.2 owns continuous coefficient duals and compact/discrete biduality. The generic algebra and generic ring-theoretic generation criterion are not targets here. Section 8.1 applies them to the actual derivative and optimal unit.
 - IntegralIwasawaTheory §7.1 owns the multiplicative determinant norm and unramified cyclotomic interpolation; ColemanPowerSeries Layer 1 supplies its explicit norm/evaluation refinements. Section 1.1 differs by its height-two formal module, rank-p² scalar algebra and π-division points.
 - LubinTateFormalModulesAndQuasiCanonicalLifts LT.0–LT.2 own formal O-modules, logarithms, torsion, Tate modules and reciprocity, and its §0.4 the number-field models of local fields carrying the elliptic formal-point map; LT.4 owns the scalar-Frobenius and unramified Honda comparison; LT.5–LT.8 own integral lattice quotients, quasi-canonical fields, neighboring lattices and the tame/anticyclotomic field comparisons; LT.9 owns formal traces. Section 5.3 applies scalar Frobenius to cyclic-level subgroup descent, §6.1 builds modular images of the supplied quotients, and §6.3 identifies their supplied lattice orbits with the Hecke trace. None rebuilds those foundations.
 - NonordinaryCMSpecialValues NCM.0–NCM.4 own canonical CM characters, early normalized zeta classes, semilocal comparisons, root numbers and Finis’s unit-value specialization; NCM.5 owns the canonical unramified coefficient and scalar-to-tensor comparison. Section 4.1 owns the auxiliary field, §4.2 the local-unit projection composite, §4.3 the Coleman/dual-exponential normalization, and §§4.4–4.5 their application before signed freeness.
 - The cyclic Tate and Herbrand formalism is already in Tau Ceti. ClassFieldTheory Layers 5–8 own local duality and local reciprocity. ArithmeticGaloisDuality §§R02.1.2–R02.1.3 own coefficient limits. The finite affine Cartier-dual functor is already in Tau Ceti. Section 2.1 owns its comparison with the specific formal division sequence and its obstruction maps, not generic Cartier duality or a new continuous-cohomology carrier.
 - ModularCurves Layers 5, 8–9 own affine fine level, cyclic subgroups and coarse stabilizers. ModularCurvesPartII §§3.2, 3.9, 5.2–5.3, 5.22, 9.9–9.11, 13.2, 13.7, 16.5 and 17.11 supply composite-level compactifications, good models, correspondences, differential lattices and genuine modular quotients. The genus formula is stated by ModularForms Layer 10B; SchemeAndStackFoundations §3.2 owns scheme Riemann–Hurwitz with different multiplicities, including wild ramification. EllipticCurveModularity R29.5–R29.6 owns the genuine modular parametrization and unconditional modularity. Section 5.2 applies the good-prime Manin-unit theorem for optimal parametrizations, which GrossZagierAndArithmeticHeights §3.7 states.
-- EllipticCurves Layers 1, 3–5 own isogenies, finite-field Frobenius, reduction and twists. Their finite-field extension requested below supplies trace-class counts and scalar-Frobenius representatives; ModularCurvesPartII §12.1 supplies the weighted supersingular mass and exceptional-j criteria. Section 5.4 applies these inputs without introducing a second supersingular predicate. ImaginaryQuadraticClassNumber H1–H2 owns forms, class numbers, splitting and the analytic class-number formula. The extra upper estimate needed for §4.1 is a supplier contract, not a new analytic-number-theory layer.
+- EllipticCurves Layers 1, 3–5 own isogenies, finite-field Frobenius, reduction and twists. Their Layer 3 (Supersingular invariants and the Frobenius over 𝔽_(p²)) supplies the rationality of the supersingular invariants over 𝔽_(p²) and the scalar Frobenius, their Layer 5 (Supersingular twist classes over 𝔽_(p²)) the trace-class counts and scalar-Frobenius representatives, and AbelianVarietiesOverFiniteFields §4.6 the trace-zero curve over 𝔽_p; ModularCurvesPartII §12.1 supplies the weighted supersingular mass and exceptional-j criteria. Section 5.4 applies these inputs without introducing a second supersingular predicate. ImaginaryQuadraticClassNumber H1–H2 owns forms, class numbers, splitting and the analytic class-number formula. The extra upper estimate needed for §4.1 follows from ImaginaryQuadraticClassNumber §2.3 and needs no new analytic-number-theory layer.
 
 ## Exact supplier contracts
 
@@ -1099,7 +1099,7 @@ Use `TauCeti.TateCohomology.H0IsoNormQuotient` and `TauCeti.TateCohomology.HNegO
 
 ### From TauCetiRoadmap.LocalFieldsRamification and TauCetiRoadmap.ProfiniteArithmetic
 
-LocalFieldsRamification Layers 0–3 supply native finite-extension fields, their integer rings, residue fields, principal-unit filtration/topology, pro-p property and ramification. ProfiniteArithmetic §1.3 supplies the continuous ℤ_p scalar action on abelian pro-p groups. At p=5 a degree-p² base scalar norm has exponent 25; finite Galois transport and coefficient tensoring retain that norm, not a guessed scalar endomorphism on arbitrary units.
+LocalFieldsRamification's supplier contracts name the declarations for native finite-extension fields and their topology, integer rings, residue fields, the principal-unit filtration, its pro-p property and ramification. Its §0.2 states the norm inclusion N(U(L,i))⊆U(K,⌊φ_(L/K)(i)⌋) for finite Galois L/K; each Φ_(n+1)/Φ_n is totally ramified of degree p², so φ(1)=1 and the norm maps P_(n+1) into P_n. ProfiniteArithmetic §1.3 supplies the continuous ℤ_p scalar action on abelian pro-p groups. At p=5 a degree-p² base scalar norm has exponent 25; finite Galois transport and coefficient tensoring retain that norm, not a guessed scalar endomorphism on arbitrary units.
 
 ### From TauCetiRoadmap.PadicMeasuresIwasawaAlgebras
 
@@ -1141,11 +1141,11 @@ PadicHodgeRegulators §1.4 supplies the de Rham dual exponential H¹(K,V)→Fil�
 
 The supplier's ordered pairing is normalized geometrically (PadicHodgeRegulators, Conventions). For u∈Φˣ let κ_Kum(u)∈H¹(Φ,ℚ_p(1)) be the Kummer class of the cocycle g↦gα/α on compatible p-power roots α of u, and let P be the supplier's ordered cup-product pairing followed by its invariant. For ψ∈H¹(Φ,ℚ_p)=Hom_cts(G_Φ,ℚ_p) the supplier fixes P(κ_Kum(u),ψ)=ψ(rec_geo(u)), which equals −ψ(Art_Φ(u)) in the arithmetic convention used here; interchanging the two degree-one entries gives P(ψ,κ_Kum(u))=ψ(Art_Φ(u)). The dual exponential is cup product with log χ_cyc and does not depend on the reciprocity normalization, so exp*(log χ_cyc)=1 in both conventions; renormalizing the invariant to arithmetic reciprocity would change the sign of P, and with it the duality side of the adjunction, but not exp*. Section 4.3 transports this ordered identity, the coefficient trace and the Cartier evaluation of §2.1 before it applies the adjunction.
 
-### From TauCetiRoadmap.EllipticCurves
+### From TauCetiRoadmap.EllipticCurves and TauCetiRoadmap.AbelianVarietiesOverFiniteFields
 
 Use Layers 1, 3–5 for isogenies, finite-field point counts and Frobenius polynomials, good reduction and twists. In particular the p²-trace of a trace-zero curve over 𝔽_p is −2p, and its point count over 𝔽_(p²) is (p+1)². For p=5 these values are −10 and 36.
 
-What EllipticCurves must provide (gap:supersingular-trace-classes): Extend Layer 3 by trace-zero existence over every 𝔽_p for p≥5, supersingular j rationality over 𝔽_(p²), and the twist-sensitive 𝔽_(p²)-isomorphism-class counts N(±2p)=(p+6−4(−3/p)−3(−1/p))/12, N(±p)=1−(−3/p) and N(0)=1−(−1/p), with scalar-Frobenius representatives.
+Use Layer 3 (Supersingular invariants and the Frobenius over 𝔽_(p²)) for supersingular j rationality over 𝔽_(p²) and the scalar Frobenius, and Layer 5 (Supersingular twist classes over 𝔽_(p²)) for the twist-sensitive 𝔽_(p²)-isomorphism-class counts N(±2p)=(p+6−4(−3/p)−3(−1/p))/12, N(±p)=1−(−3/p) and N(0)=1−(−1/p), with scalar-Frobenius representatives. Trace-zero existence over every 𝔽_p for p≥5 is the case a=0 of Waterhouse’s list in AbelianVarietiesOverFiniteFields §4.6.
 
 ### From TauCetiRoadmap.ModularCurves, TauCetiRoadmap.ModularCurvesPartII and TauCetiRoadmap.ModularForms
 
@@ -1169,7 +1169,7 @@ Use R29.5’s cusp-normalized modular parametrization X₀(N)→E through the ge
 
 Use H1.3’s reduced primitive form/class-group correspondence, H2.1’s splitting character, and H2.2’s class-number formula, with their actual discriminant and roots-of-unity constants.
 
-What ImaginaryQuadraticClassNumber must provide (gap:quadratic-class-number-upper-bound): Extend H2.3 by the uniform upper estimate h(d)≤sqrt(|d|)(2+log|d|)/π_real for negative fundamental discriminants d≡1 modulo 8, with the specified real logarithm and circle constant, so that |d|<8p implies h(d)<p for every p≥53.
+Use the uniform upper estimate h(d)≤sqrt(|d|)(2+log|d|)/π_real for negative fundamental discriminants d≡1 modulo 8, which follows from §2.3’s h(d)≤sqrt(|d|)(1+log|d|)/π_real, with the specified real logarithm and circle constant, so that |d|<8p implies h(d)<p for every p≥53.
 
 ## References
 

@@ -168,14 +168,14 @@ Assume trace-zero datum, δ and δ∨ étale; finite symmetric levels and their 
 
 (KS-v4, Corollary 2.17, p.19; §2.6, Proposition 2.32 and Corollaries 2.33–2.35, pp.26–27.)
 
-One proof route is to import the top coherent Poincaré calculation and the equivariant spectral sequence. Filter O_A/I^(k+1) by I^j/I^(j+1), use regular immersion duality and support localization. Prove the required exactness/Milnor comparison for these particular pro-systems, using the SchemeAndStackFoundations §2.23 request rather than commuting cohomology and inverse limits formally.
+One proof route is to import the top coherent Poincaré calculation and the equivariant spectral sequence. Filter O_A/I^(k+1) by I^j/I^(j+1), use regular immersion duality and support localization. Prove the required exactness/Milnor comparison for these particular pro-systems from the derived equivariant cohomology of SchemeAndStackFoundations §2.23 and the Milnor sequence of a tower of complexes of modules with surjective shift maps, rather than commuting cohomology and inverse limits formally.
 
 **Checks.**
 
 - The injection and trace square commute before passing to the trace-zero submodule.
 - The assertion is compatible with a nontrivial Γ-action on A over the fixed base S and is not H^i(A,F)^Γ by definition.
 
-*Needs:* §1.1; AbelianSchemesAndArithmeticModuliPartII P2.3/P2.8; AbelianSchemesAndArithmeticModuliPartII P2.8; SchemeAndStackFoundations §§2.19–2.20; SchemeAndStackFoundations §2.7; SchemeAndStackFoundations §2.23; SchemeAndStackFoundations §2.23 (gap:equivariant-poincare-limit).
+*Needs:* §1.1; AbelianSchemesAndArithmeticModuliPartII P2.3/P2.8; AbelianSchemesAndArithmeticModuliPartII P2.8; SchemeAndStackFoundations §§2.19–2.20; SchemeAndStackFoundations §2.7; SchemeAndStackFoundations §2.23; Tau Ceti `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and `TauCeti.ComplexTower.homologyToLim_surjective`.
 
 ### 1.3 Equivariant coherent Eisenstein–Kronecker class
 
@@ -232,7 +232,7 @@ On a three-point kernel the regularizer has values (2,−1,−1) and trace 0. Wi
 
 ### Dependencies
 
-Earlier layers 0; AbelianSchemesAndArithmeticModuliPartII P2.5; SchemeAndStackFoundations §2.7; AbelianSchemesAndArithmeticModuliPartII P2.3/P2.8; AbelianSchemesAndArithmeticModuliPartII P2.8; SchemeAndStackFoundations §§2.19–2.20; SchemeAndStackFoundations §2.23; SchemeAndStackFoundations §2.23 (gap:equivariant-poincare-limit); AbelianSchemesAndArithmeticModuliPartII P2.6; AbelianSchemesAndArithmeticModuliPartII P1.1; AbelianSchemesAndArithmeticModuliPartII P0.4–P0.5; AbelianSchemesAndArithmeticModuliPartII P2.2. The individual statement and proof-route inputs are specified above.
+Earlier layers 0; AbelianSchemesAndArithmeticModuliPartII P2.5; SchemeAndStackFoundations §2.7; AbelianSchemesAndArithmeticModuliPartII P2.3/P2.8; AbelianSchemesAndArithmeticModuliPartII P2.8; SchemeAndStackFoundations §§2.19–2.20; SchemeAndStackFoundations §2.23; Tau Ceti `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and `TauCeti.ComplexTower.homologyToLim_surjective`; AbelianSchemesAndArithmeticModuliPartII P2.6; AbelianSchemesAndArithmeticModuliPartII P1.1; AbelianSchemesAndArithmeticModuliPartII P0.4–P0.5; AbelianSchemesAndArithmeticModuliPartII P2.2. The individual statement and proof-route inputs are specified above.
 
 ## Layer 2: Critical evaluation and integral refinement
 
@@ -289,7 +289,7 @@ One proof route is to use coefficient-invariants. The native logarithmic unit la
 - For d=1 and Γ=1 the cap product is ordinary degree-zero evaluation.
 - For Γ=μ₂ and Γ₀=1, normalized evaluation requires 1/2; it is not an arbitrary integral R-linear operation.
 
-*Needs:* §2.1; §0.3; SchemeAndStackFoundations §2.23 (gap:equivariant-poincare-limit); Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`; AbelianSchemesAndArithmeticModuliPartII P0.4–P0.5; AlgebraicTopology Stage 5 items 3–4 and Stage 8 items 5, 7 and 8; AlgebraicTopology Stage 6 (gap:torus-cap-projection).
+*Needs:* §2.1; §0.3; SchemeAndStackFoundations §2.23; Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`; AbelianSchemesAndArithmeticModuliPartII P0.4–P0.5; AlgebraicTopology Stage 5 items 3–4 and Stage 8 items 5, 7 and 8; AlgebraicTopology Stage 6; Tau Ceti `TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`; Mathlib `groupHomology.H0Iso`.
 
 ### 2.3 Change of unit subgroup with its normalization
 
@@ -299,14 +299,14 @@ Assume both groups fix h and x; β−a−1 is trivial on Γ.
 
 (KS-v4, Corollary 2.29, p.24, restricted or localized as explained for Proposition 2.27.)
 
-One proof route is to use the finite covering BΓ′→BΓ, cap-product projection formula and orientation conventions. For the localized extension reduce to free complements and compare their indices.
+One proof route is to use the finite covering BΓ′→BΓ, cap-product projection formula and orientation conventions: in oriented bases the inclusion of the logarithmic lattices of Γ′ and Γ is an integer matrix of determinant m, so by the torus homology of AlgebraicTopology Stage 5 item 4 the covering sends [BΓ′] to m[BΓ], and naturality of the local-coefficient cap of Stage 6 gives `p_*(p^*c ∩ [BΓ′]) = c ∩ p_*[BΓ′]`. For the localized extension reduce to free complements and compare their indices.
 
 **Checks.**
 
 - A covering of oriented circles of degree m scales the integral by m.
 - The case μ₂⊃1 is not passed off as an integral surjective transfer.
 
-*Needs:* §2.2; AlgebraicTopology Stage 5 items 3–4 and Stage 8 items 5, 7 and 8; AlgebraicTopology Stage 6 (gap:torus-cap-projection).
+*Needs:* §2.2; AlgebraicTopology Stage 5 items 3–4 and Stage 8 items 5, 7 and 8; AlgebraicTopology Stage 6.
 
 ### 2.4 Refined evaluation without inverting the conductor norm
 
@@ -431,7 +431,7 @@ For d=1 the free-group cap is R→R, r↦r. Extending it to Γ=μ₂ with the fu
 
 ### Dependencies
 
-Earlier layers 0, 1; SchemeAndStackFoundations §2.6; AbelianSchemesAndArithmeticModuliPartII P2.5; AbelianSchemesAndArithmeticModuliPartII P2.1; SchemeAndStackFoundations §2.23 (gap:equivariant-poincare-limit); Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`; AbelianSchemesAndArithmeticModuliPartII P0.4–P0.5; AlgebraicTopology Stage 5 items 3–4 and Stage 8 items 5, 7 and 8; AlgebraicTopology Stage 6 (gap:torus-cap-projection); AbelianSchemesAndArithmeticModuliPartII P2.4; AbelianSchemesAndArithmeticModuliPartII P2.7; ComplexMultiplicationAndExplicitReciprocity §1.2; AbelianSchemesAndArithmeticModuliPartII P2.2, P2.6 and P3.3; ComplexComparisonPartII C5.1 and C5.2; SchemeAndStackFoundations §§2.19–2.20. The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1; SchemeAndStackFoundations §2.6; AbelianSchemesAndArithmeticModuliPartII P2.5; AbelianSchemesAndArithmeticModuliPartII P2.1; SchemeAndStackFoundations §2.23; Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`; AbelianSchemesAndArithmeticModuliPartII P0.4–P0.5; AlgebraicTopology Stage 5 items 3–4 and Stage 8 items 5, 7 and 8; AlgebraicTopology Stage 6; Tau Ceti `TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology`; Mathlib `groupHomology.H0Iso`; AbelianSchemesAndArithmeticModuliPartII P2.4; AbelianSchemesAndArithmeticModuliPartII P2.7; ComplexMultiplicationAndExplicitReciprocity §1.2; AbelianSchemesAndArithmeticModuliPartII P2.2, P2.6 and P3.3; ComplexComparisonPartII C5.1 and C5.2; SchemeAndStackFoundations §§2.19–2.20. The individual statement and proof-route inputs are specified above.
 
 ## Layer 3: Analytic representatives and current normalization
 
@@ -449,7 +449,7 @@ The construction has the following API.
 - The Γ-invariant relative Dolbeault complex calculates the stated equivariant coherent cohomology.
 - The ordered coordinates r₁,…,r_(d−1) give the orientation used by critical cap evaluation.
 
-One proof route is to use the generic Borel comparison requested from SchemeAndStackFoundations §2.23. Combine the relative real de Rham resolution on EΓ with AbelianSchemesAndArithmeticModuliPartII P3.4 Dolbeault resolution on A. Verify the product action preserves the r-dependent Hermitian metric and the bidegree.
+One proof route proves the Borel comparison for this action: Γ acts freely and properly on the contractible space EΓ with compact quotient, so a cut-off function on EΓ whose Γ-translates sum to 1 makes the global sections of each fine sheaf of the resolution Γ-acyclic, and, EΓ being contractible, the spectral sequences H^p(Γ,H^q)⇒H^(p+q)_Γ of SchemeAndStackFoundations §2.23 for A(ℂ)×EΓ and for A(ℂ) have the same E₂ page. Combine the relative real de Rham resolution on EΓ with AbelianSchemesAndArithmeticModuliPartII P3.4 Dolbeault resolution on A. Verify the product action preserves the r-dependent Hermitian metric and the bidegree.
 
 **Checks.**
 
@@ -459,11 +459,11 @@ One proof route is to use the generic Borel comparison requested from SchemeAndS
 - For d=1, EΓ is a point and the model reduces to the ordinary Dolbeault complex on A.
 - The group action on z is inverse to that on units, while r scales by absolute squares.
 
-*Needs:* §0.2; §1.2; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; SchemeAndStackFoundations §2.23 (gap:equivariant-poincare-limit); Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`.
+*Needs:* §0.2; §1.2; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; SchemeAndStackFoundations §2.23; Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`.
 
 ### 3.2 Relative currents and residue-normalized integration
 
-For 0≤p≤d and 0≤q≤2d−1, on A(ℂ)×EΓ define D^(p,q) as the continuous dual of compactly supported smooth test forms of bidegree (d−p,2d−1−q), with their usual inductive-limit smooth topology; outside these ranges the current spaces are zero. For a smooth form ω its current is η↦∫η∧ω; extend the differential by (∇″T)(η)=(−1)^(3d−1−p−q)T(∇″η) for a (p,q)-current and dual connection on the tests. This sign follows from Stokes with the order η∧ω; on the (d,q) complex it is (−1)^(2d−1−q). Construct the Γ-equivariant bundle-valued finite-level current complex and prove the inclusion from forms is a quasi-isomorphism. Fix its local Thom/residue normalization to match the algebraic support trace used in Layer 1; in particular the current δ_t·vol has residue the rigidified unit at t. Here δ_t is the Dirac distribution relative to Haar probability on A(ℂ): δ_t·vol=(2πi)^d[t], where [t] is the integration current of the point in the A-direction, extended constantly along EΓ. These are the relative bigraded complexes specific to the unit Borel model; the generic test topology and regularization are the C5.4 current calculus, and the mixed-bidegree connection resolution uses the specified extension contract.
+For 0≤p≤d and 0≤q≤2d−1, on A(ℂ)×EΓ define D^(p,q) as the continuous dual of compactly supported smooth test forms of bidegree (d−p,2d−1−q), with their usual inductive-limit smooth topology; outside these ranges the current spaces are zero. For a smooth form ω its current is η↦∫η∧ω; extend the differential by (∇″T)(η)=(−1)^(3d−1−p−q)T(∇″η) for a (p,q)-current and dual connection on the tests. This sign follows from Stokes with the order η∧ω; on the (d,q) complex it is (−1)^(2d−1−q). Construct the Γ-equivariant bundle-valued finite-level current complex and prove the inclusion from forms is a quasi-isomorphism. Fix its local Thom/residue normalization to match the algebraic support trace used in Layer 1; in particular the current δ_t·vol has residue the rigidified unit at t. Here δ_t is the Dirac distribution relative to Haar probability on A(ℂ): δ_t·vol=(2πi)^d[t], where [t] is the integration current of the point in the A-direction, extended constantly along EΓ. These are the relative bigraded complexes specific to the unit Borel model; the generic test topology and regularization are the C5.4 current calculus, and the mixed-bidegree connection resolution is the quasi-isomorphism stated here.
 
 Assume the Borel model; smooth Poincaré coefficients at finite levels; compact supports for tests.
 
@@ -486,7 +486,7 @@ One proof route is to use C1 local regularization and its homotopy to compare sm
 - For d=1 and Λ=2ℤ+iℤ, covol_Leb=2, C=−π/2 and vol=πi·dx∧dy. A Lebesgue Dirac would give πi at a test function equal to 1 near t, whereas δ_t relative to Haar probability is twice that Dirac and gives 2πi. The current derivative has value 2πi·h(t) on a test supported near t, so the Lebesgue reading fails when h(t)=1.
 - In real dimension two at (p,q)=(1,0), Stokes gives ∫η∧dω=−∫dη∧ω; the differential sign is −1. Reversing the order of the two one-forms reverses their wedge sign.
 
-*Needs:* §3.1; Hyperfunctions §§2.0c–2.0d; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; ComplexComparisonPartII C1.1 (gap:borel-bundle-currents); ComplexComparisonPartII C5.4 (gap:current-residue-trace).
+*Needs:* §3.1; Hyperfunctions §§2.0c–2.0d; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; ComplexComparisonPartII C1.1; ComplexComparisonPartII C5.4.
 
 ### 3.3 Generalized Eisenstein–Kronecker series
 
@@ -594,7 +594,7 @@ For the square lattice, ν=z=w=0, the uncompleted series has residue π at 1 and
 
 ### Dependencies
 
-Earlier layers 0, 1, 2; Hyperfunctions HF2.AnalyticPreparation.CurrentResolution; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; SchemeAndStackFoundations §2.23 (gap:equivariant-poincare-limit); Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`; ComplexComparisonPartII C1.1 (gap:borel-bundle-currents); ComplexComparisonPartII C5.4 (gap:current-residue-trace); ComplexComparisonPartII C5.1 and C5.2; Mathlib `Complex.Gamma_eq_integral`; ThetaSeries Layer 1 (1A, 1E, 1F), 2A and 2C; Mathlib `fourier_gaussian_innerProductSpace`; Mathlib `mellin`; AbelianSchemesAndArithmeticModuliPartII P0.3/P0.5. The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2; Hyperfunctions HF2.AnalyticPreparation.CurrentResolution; AbelianSchemesAndArithmeticModuliPartII P3.2/P3.4; SchemeAndStackFoundations §2.23; Mathlib `NumberField.Units.logEmbeddingEquiv`; Mathlib `NumberField.Units.instZLattice_unitLattice`; ComplexComparisonPartII C1.1; ComplexComparisonPartII C5.4; ComplexComparisonPartII C5.1 and C5.2; Mathlib `Complex.Gamma_eq_integral`; ThetaSeries Layer 1 (1A, 1E, 1F), 2A and 2C; Mathlib `fourier_gaussian_innerProductSpace`; Mathlib `mellin`; AbelianSchemesAndArithmeticModuliPartII P0.3/P0.5. The individual statement and proof-route inputs are specified above.
 
 ## Layer 4: Orbit sums and explicit critical classes
 
@@ -826,7 +826,7 @@ One proof route is to sum §5.6 over ray classes and choose representatives away
 - For E:y²=x³−x over ℚ(i), ω₀=dx/(2y) and χ((λ))=λ⁻⁴, write its period lattice Ω₀ℤ[i]. Then g₂=4 gives Σ_(λ∈Ω₀ℤ[i],λ≠0)λ⁻⁴=1/15, and four generators per ideal give 3!L(χ,0)/Ω₀⁴=(6/4)(1/15)=1/10. Rescaling ω₀ by 2 gives 1/160∈ℚ. Over R=ℤ[i,1/210,t,t⁻¹] with transcendental t, the allowed basis tω₀ gives 1/(10t⁴), which is transcendental. General-R regularized integrality remains meaningful there, but the algebraicity clause does not apply.
 - For χ((λ))=λ⁻⁴ on ℚ(i), c=(7) and c′=(3), the raw distribution factor is 80·(49−2401)=−188160. Multiplying by χ(c)χ(c′)=1/(2401·81) gives (80/81)(49/2401−1)=−1280/1323. These scalars lie in the localization at N(cc′)=441; neither requires division by a smoothing factor that could vanish.
 
-*Needs:* §5.6; §5.1; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel).
+*Needs:* §5.6; §5.1; GlobalNumberFields Layers 2, 7 and 9.
 
 ### 5.8 Katz–Shimura algebraicity for totally imaginary extensions
 
@@ -851,7 +851,7 @@ One proof route is to construct the L-datum by the imported Serre tensor constru
 
 For the Hecke motive M(χ) over L with coefficient field E, assume Res_(L/ℚ)M(χ) is critical in the realization-theoretic sense, and let τ:E→ℂ be the restriction of the fixed embedding of algebraic numbers into ℂ, the embedding through which χ, its infinity type β−α, the CM type Σ and the periods Ω₀ are realized. Its nonzero period satisfies c⁺_τ(Res M(χ))∼[(2πi)^(−|β₀|)Ω₀^(α₀+barβ₀)]^[L:K], where ∼ means equality modulo Qbar×. Consequently L_f(χ,0)/c⁺_τ∈Qbar. The ratio is in Qbar× only if L_f(χ,0)≠0. No assertion of the sharper E-rationality is made here; this is the weaker period statement in Corollary 4.15 allowing a zero special value. τ is not an independent parameter: another embedding E→ℂ replaces χ by a Galois-conjugate character, whose infinity type, CM type and periods are the transported ones.
 
-Assume the Hecke motive, restriction of scalars, realizations and determinant periods of the PeriodsAndSpecialValues requirements PS.0 (gap:hecke-motive-periods) and PS.1 (gap:critical-cm-deligne-period). The CM periods use the number-field differential bases of §§5.7–5.8. The criticality of the restricted motive is an explicit assumption.
+Assume the Hecke motive, restriction of scalars and realizations of the PeriodsAndSpecialValues requirement PS.0 (gap:hecke-motive-periods); the period c⁺ is Deligne's plus period of PeriodsAndSpecialValues PS.0.4, and criticality is in the sense of PS.1.3. The CM periods use the number-field differential bases of §§5.7–5.8. The criticality of the restricted motive is an explicit assumption.
 
 (KS-v4, Corollary 4.15 and Remarks 4.16–4.17, pp.54–55.)
 
@@ -863,7 +863,7 @@ One proof route is to import the motivic norm-pullback and finite-order/Tate com
 - This does not identify an E×-ambiguity from a Qbar×-ambiguity.
 - For L=K=ℚ(i) and χ((λ))=λ⁻⁴, with E=ℚ(i), the fixed embedding gives infinity type −4σ, critical for Σ={σ} with α=4 and β=0. The conjugate embedding of E gives the character (λ)↦barλ⁻⁴ of type −4barσ, which has α=0 on Σ and is not critical for Σ; a statement letting τ vary with Σ and Ω₀ fixed would be ill-posed there.
 
-*Needs:* §5.8; PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.1 (gap:critical-cm-deligne-period).
+*Needs:* §5.8; PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.0.4 and PS.1.3.
 
 ### Examples
 
@@ -871,7 +871,7 @@ At α=(3,2), β=0 the derivative factorial is 2!·1!=2, whereas the factorial of
 
 ### Dependencies
 
-Earlier layers 0, 1, 2, 3, 4; ComplexMultiplicationAndExplicitReciprocity §§1.2 and 2.1; AbelianSchemesAndArithmeticModuli A2.2, A4.3, A5.1 and A5.3; ComplexComparisonPartII C5.1; Mathlib `FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal`; AbelianSchemesAndArithmeticModuliPartII P2.4; GlobalNumberFields Layers 9–10; AnalyticNumberTheoryPartI §2.3a; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel); PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.1 (gap:critical-cm-deligne-period). The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2, 3, 4; ComplexMultiplicationAndExplicitReciprocity §§1.2 and 2.1; AbelianSchemesAndArithmeticModuli A2.2, A4.3, A5.1 and A5.3; ComplexComparisonPartII C5.1; Mathlib `FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal`; AbelianSchemesAndArithmeticModuliPartII P2.4; GlobalNumberFields Layers 9–10; AnalyticNumberTheoryPartI §2.3a; GlobalNumberFields Layers 2, 7 and 9; PeriodsAndSpecialValues PS.0 (gap:hecke-motive-periods); PeriodsAndSpecialValues PS.0.4 and PS.1.3. The individual statement and proof-route inputs are specified above.
 
 ## Layer 6: Ordinary levels and p-adic theta coordinates
 
@@ -900,7 +900,7 @@ One proof route is to specialize the generic connected/étale and Cartier-dual t
 - For L=K the predicate specializes to the CM-field place-separation condition.
 - On an ordinary Gaussian elliptic reduction at 5 with i acting on Lie by 3, 2+i has differential 0 and connected kernel, while 2−i has differential 4 and étale kernel. The latter is the complementary ideal direction of q_n.
 
-*Needs:* §0.2; §5.1; ComplexMultiplicationAndExplicitReciprocity §1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.7/R07.1.9/R07.1.13 (gap:ordinary-cm-pairings); AbelianSchemesAndArithmeticModuliPartII P4.1.
+*Needs:* §0.2; §5.1; ComplexMultiplicationAndExplicitReciprocity §1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.7/R07.1.9/R07.1.13; AbelianSchemesAndArithmeticModuli A3.5; AbelianSchemesAndArithmeticModuliPartII P4.1.
 
 ### 6.2 Canonical differentials and p-adic periods
 
@@ -959,7 +959,7 @@ One proof route is to apply AbelianSchemesAndArithmeticModuliPartII P4.2–P4.3 
 - The cap convention is identical to §2.2, including the determinant factor responsible for α=a+1.
 - For L=ℚ(√−7), p=2, Γ₀=1 and full units μ₂, use E:y²+xy=x³−x²−2x−1, with Δ=−343, j=−3375 and #E(𝔽₂)=2, hence a₂=1. The polynomial X²−X+2 reduces to X(X−1), so 2 is unramified and ordinary. After a finite extension splitting the prime-to-2 torsion, take c=(3), c′=(5), D=E[15] minus e and y=e. The §1.1 function is 8 at 24 points, −1 at 192 points and 0 at 8 points, with trace 24·8−192=0. It is μ₂-invariant, and α=2, β=0 is critical for μ₂. Yet θ_1(h,e) is not in 2O_(ℂ₂)[[T,S]]: its rigidified augmentation at S=0 is the formal expansion of a meromorphic differential with residue −1 at a point of D. Divisibility by 2 would make that expansion vanish after reduction in characteristic 2. Injectivity into the completion on the smooth integral elliptic special fibre would then make the reduced rational differential zero, contradicting its residue 1. No inversion of 2 is permitted in this example (KS-v4, Definition 2.18 and Theorem 2.20, pp.19–20; Definition 5.16, p.64).
 
-*Needs:* §1.3; §2.2; §6.2; AbelianSchemesAndArithmeticModuliPartII P4.3; AbelianSchemesAndArithmeticModuliPartII P4.2; AlgebraicTopology Stage 6 (gap:torus-cap-projection).
+*Needs:* §1.3; §2.2; §6.2; AbelianSchemesAndArithmeticModuliPartII P4.3; AbelianSchemesAndArithmeticModuliPartII P4.2; AlgebraicTopology Stage 6.
 
 ### 6.4 Canonical formal derivatives and embedding monomials
 
@@ -985,7 +985,7 @@ One proof route is to identify invariant differentiation on each formal multipli
 - The invariant derivative is not the ordinary ∂/∂T for higher moments.
 - The determinant contributes the extra Ω_p factor only when relating theta to EK, not inside the definition of t^a.
 
-*Needs:* §6.1; §6.2; AbelianSchemesAndArithmeticModuliPartII P2.1; PadicMeasuresIwasawaAlgebras §§2.1–2.2 (gap:integral-multivariate-amice).
+*Needs:* §6.1; §6.2; AbelianSchemesAndArithmeticModuliPartII P2.1; PadicMeasuresIwasawaAlgebras §§2.1–2.2 and 2.13.
 
 ### Examples
 
@@ -993,7 +993,7 @@ For ℚ(i), p=5 splits into (2+i)(2−i), while p=3 is inert and is rejected by 
 
 ### Dependencies
 
-Earlier layers 0, 1, 2, 3, 4, 5; ComplexMultiplicationAndExplicitReciprocity §1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.7/R07.1.9/R07.1.13 (gap:ordinary-cm-pairings); AbelianSchemesAndArithmeticModuliPartII P4.1; AbelianSchemesAndArithmeticModuliPartII P4.2; AbelianSchemesAndArithmeticModuliPartII P4.3; AlgebraicTopology Stage 6 (gap:torus-cap-projection); AbelianSchemesAndArithmeticModuliPartII P2.1; PadicMeasuresIwasawaAlgebras §§2.1–2.2 (gap:integral-multivariate-amice). The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2, 3, 4, 5; ComplexMultiplicationAndExplicitReciprocity §1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.7/R07.1.9/R07.1.13; AbelianSchemesAndArithmeticModuli A3.5; AbelianSchemesAndArithmeticModuliPartII P4.1; AbelianSchemesAndArithmeticModuliPartII P4.2; AbelianSchemesAndArithmeticModuliPartII P4.3; AlgebraicTopology Stage 6; AbelianSchemesAndArithmeticModuliPartII P2.1; PadicMeasuresIwasawaAlgebras §§2.1–2.2 and 2.13. The individual statement and proof-route inputs are specified above.
 
 ## Layer 7: Eisenstein measures and partial Fourier moments
 
@@ -1001,7 +1001,7 @@ Earlier layers 0, 1, 2, 3, 4, 5; ComplexMultiplicationAndExplicitReciprocity §1
 
 Let μ_Eis,Γ(h,x) be the class in the Γ-coinvariants Meas(O_L⊗ℤ_p,O_(ℂ_p))_Γ of bounded O_(ℂ_p)-valued measures on the additive finite free ℤ_p-module O_L⊗ℤ_p, for the Γ-action of §6.3 including the determinant weight, corresponding to θ_Γ(h,x) under the Γ-equivariant, basis-independent multivariate Amice isomorphism. Use Mathlib AbstractMeasure for the continuous linear functionals representing it. For critical β−a−1 the monomial integral against t^a s^β is a Γ-invariant functional, and its moments satisfy (Ω_p^(a+1)(Ω_p∨)^β)⁻¹∫t^a s^β dμ_Eis=e_(β,a), the coordinate of EK in the algebraic divided-power bases, including the factor ε(d,a,β) of §4.3. Noncritical monomial integrals are not Γ-invariant and are not attached to the class. Dependence on h is linear; for a finite-index torsion-free Γ′⊂Γ the projection to Γ-coinvariants sends μ_Eis,Γ′ to [Γ:Γ′]μ_Eis,Γ.
 
-Assume integral theta data for torsion-free Γ; coefficient ring O_(ℂ_p); finite free rank 2d module. The multivariate, coefficient-complete, equivariant Amice contract in the integral multivariate Amice contract is needed; a one-variable field statement alone is insufficient.
+Assume integral theta data for torsion-free Γ; coefficient ring O_(ℂ_p); finite free rank 2d module. The multivariate Amice transform of PadicMeasuresIwasawaAlgebras §2.13, with O_(ℂ_p) coefficients and its basis change, is needed; a one-variable field statement alone is insufficient.
 
 (KS-v4, Definition 5.21 and Theorem 5.22, pp.65–66; Proposition 5.20 imported from the general Amice owner.)
 
@@ -1023,7 +1023,7 @@ One proof route is to apply the inverse Amice equivalence to θ, which has integ
 - At d=1, β=0 and a=3 the normalized fourth-critical-value coordinate has ε(1,3,0)=−1; the Amice moment equals that signed coordinate. With the same a and β=1 the sign is ε(1,3,1)=+1, and at a=2, β=0 it is ε(1,2,0)=+1. Moment formation introduces no further minus sign.
 - On the dyadic datum of §6.3, μ_Eis,1 is not in 2Meas(O_L⊗ℤ₂,O_(ℂ₂)): integral Amice is linear, so such divisibility would put θ_1 in 2O_(ℂ₂)[[T,S]], contradicting the residue 1 after reduction. The selected critical-coordinate descent does not imply divisibility of this entire measure.
 
-*Needs:* §6.3; §6.4; PadicMeasuresIwasawaAlgebras §§2.1–2.2 (gap:integral-multivariate-amice); Mathlib `AbstractMeasure`.
+*Needs:* §6.3; §6.4; PadicMeasuresIwasawaAlgebras §§2.1–2.2 and 2.13; Mathlib `AbstractMeasure`.
 
 ### 7.2 p-power translation with Weil-pairing weights
 
@@ -1046,7 +1046,7 @@ One proof route is to compare the supported residue functions under the Poincar�
 - The Weil-pairing multiplier is positive: a value ζ₃ remains ζ₃ in the translation sum, while the corresponding Fourier coefficient in §7.3 uses ζ₃⁻¹; these differ.
 - Integrality of the sum is deduced from the left side for Γ_n, never termwise. Projection to Γ multiplies that left side by m_n and does not justify integral division by m_n.
 
-*Needs:* §6.3; §6.1; §2.3; AlgebraicTopology Stage 6 (gap:torus-cap-projection); AbelianSchemesAndArithmeticModuliPartII P4.3; AbelianSchemesAndArithmeticModuliPartII P2.4.
+*Needs:* §6.3; §6.1; §2.3; AlgebraicTopology Stage 6; AbelianSchemesAndArithmeticModuliPartII P4.3; AbelianSchemesAndArithmeticModuliPartII P2.4.
 
 ### 7.3 Normalized partial Fourier transform
 
@@ -1100,7 +1100,7 @@ For ℤ/4→ℤ/2, inflating the zero-point indicator gives values (1,0,1,0); th
 
 ### Dependencies
 
-Earlier layers 0, 1, 2, 3, 4, 5, 6; AutomorphicLFunctionsAndLocalFactors AL.0.1, “Annihilators and compact-open Fourier identities”; PadicMeasuresIwasawaAlgebras §§2.1–2.2 (gap:integral-multivariate-amice); Mathlib `AbstractMeasure`; AbelianSchemesAndArithmeticModuliPartII P4.3; AbelianSchemesAndArithmeticModuliPartII P2.4. The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2, 3, 4, 5, 6; AutomorphicLFunctionsAndLocalFactors AL.0.1, “Annihilators and compact-open Fourier identities”; PadicMeasuresIwasawaAlgebras §§2.1–2.2 and 2.13; Mathlib `AbstractMeasure`; AbelianSchemesAndArithmeticModuliPartII P4.3; AbelianSchemesAndArithmeticModuliPartII P2.4. The individual statement and proof-route inputs are specified above.
 
 ## Layer 8: Ray-class interpolation and bounded desmoothing
 
@@ -1199,13 +1199,13 @@ One proof route uses the native pushforward and PadicMeasuresIwasawaAlgebras §2
 - On ℤ₂× the measure δ_1−δ_(−1) has Amice transform 2T−T²+T³−⋯; half of it has power moments 0,1,0,1,… but takes the indicator of 1+4ℤ₂ to 1/2. Weighting by t⁻¹ gives δ_1+δ_(−1), whose pushforward to the ±1 quotient is 2δ_[1]. Division there gives the integral δ_[1], with mass 1. This is the quotient counterpart to the theta obstruction of §6.3.
 - At subgroup index one ν=μ; for zero residue data both are zero at every finite quotient. In a chain with [U_f:Γ₀]=2 and [Γ₀:Γ₁]=3, ν_(Γ₀)=2η and ν_(Γ₁)=6η give the same normalized η. Thus the subgroup rule and divisibility must hold together, including when p=2 or 3.
 
-*Needs:* §7.1; §7.4; §8.1; §8.2; §5.7; §2.3; §1.1 and §5.5 for the residue distribution; §4.3 for the class sign; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §§1.2 and 2.1 for bounded Artin translation, convolution and pushforward.
+*Needs:* §7.1; §7.4; §8.1; §8.2; §5.7; §2.3; §1.1 and §5.5 for the residue distribution; §4.3 for the class sign; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §§1.2 and 2.1 for bounded Artin translation, convolution and pushforward.
 
 ### 8.4 Bounded removal of auxiliary ideals
 
 Establish a bounded O_(ℂ_p)-valued measure μ_f independent of c such that δ_c*μ_f=μ_(f,c) when f≠O_L, and δ_c*δ′_(c′)*μ_(O_L)=μ_(O_L,c,c′) for the translated conductor-one family of §8.3. The required output is a continuous O_(ℂ_p)-linear functional on C(G_f,O_(ℂ_p)) with norm at most one. Prove it by an integral measure-algebra divisibility argument or by Kummer congruences: for every m≥0, every finite family χ₁,…,χ_r of finite-order twists of a fixed critical avatar and every coefficient family a₁,…,a_r∈ℂ_p, if Σa_iχ_i(g) lies in p^m O_(ℂ_p) for every g∈G_f, then Σa_iM(χ_i) lies in p^m O_(ℂ_p). Here the proposed full character moment is M(χ)=Ω_p^α(Ω_p∨)^β·ε(d,α−1,β)·𝒩_(α,β)(Local(χ,Σ)·∏_(v∈Σ_p)(1−χ(v⁻¹)/Nv)·∏_(v∈barΣ_p)(1−χ(v))·L_f(χ,0)), with the algebraic normalized value transported to ℂ_p as in §8.5. The implication is uniform in r, the common finite level and m. The case m=0 gives the operator bound of one; scaling gives continuity on the dense span. Treat torsion components of G_f, shared zeros of the smoothing factors and conductor one explicitly. Merely knowing that each individual character value is integral, or that the family has greatest common divisor one in an unspecified ring, does not prove this statement. The uniform congruence argument is part of this theorem.
 
-Assume compatible smoothed measures and their cross-relations; the generic pseudomeasure localization and boundedness criterion are imported from PadicMeasuresIwasawaAlgebras §3.1. All density arguments are made for continuous linear functionals with an established bound.
+Assume compatible smoothed measures and their cross-relations; the pseudomeasure localization is that of PadicMeasuresIwasawaAlgebras §3.1, and the boundedness criterion is the uniform congruence statement above, which is part of this theorem. All density arguments are made for continuous linear functionals with an established bound.
 
 (KS-v4, Theorem 5.27, proof Step 2, p.77, and Step 4, p.79.)
 
@@ -1224,7 +1224,7 @@ One proof route is to use finite-order twists of one fixed critical algebraic ch
 - For χ((λ))=λ⁻⁴ in the nonzero example of §8.3, M(χ)=−Ω_p⁴U, so δ_(7)(χ)M(χ)=2352Ω_p⁴U, which is the smoothed moment of §8.3 at that character. In conductor one the translated second factor gives 2352·(80/81) times the corresponding unsigned full moment, agreeing with the defining family relations.
 - A twist-family congruence cannot detect a sign that depends only on the type: if M satisfies the displayed congruences on the twists of χ₀, so does −M. Reading the extension at another type through δ_c*μ_f=μ_(f,c), as above, is what carries ε across types.
 
-*Needs:* §8.3; §8.2; §5.7; PadicMeasuresIwasawaAlgebras §3.1 (gap:bounded-fraction-criterion); Mathlib `AbstractMeasure`.
+*Needs:* §8.3; §8.2; §5.7; PadicMeasuresIwasawaAlgebras §3.1; Mathlib `AbstractMeasure`.
 
 ### 8.5 Critical Hecke-value interpolation over totally imaginary fields
 
@@ -1259,7 +1259,7 @@ For Nc=7 and χ(c)=2, the smoothing atom evaluates to 13/2 and χ(c)Nc−1=13. O
 
 ### Dependencies
 
-Earlier layers 0, 1, 2, 3, 4, 5, 6, 7; AutomorphicLFunctionsAndLocalFactors AL.1.3, “Local epsilon factors and Gauss sums”; Mathlib `AbstractMeasure.dirac` and `AbstractMeasure.diracHom`; Mathlib `AbstractMeasure.dirac`; PadicMeasuresIwasawaAlgebras §1.2; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (gap:ray-tower-tame-unit-kernel); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §2.1; PadicMeasuresIwasawaAlgebras §3.1 (gap:bounded-fraction-criterion); Mathlib `AbstractMeasure`. The individual statement and proof-route inputs are specified above.
+Earlier layers 0, 1, 2, 3, 4, 5, 6, 7; AutomorphicLFunctionsAndLocalFactors AL.1.3, “Local epsilon factors and Gauss sums”; Mathlib `AbstractMeasure.dirac` and `AbstractMeasure.diracHom`; Mathlib `AbstractMeasure.dirac`; PadicMeasuresIwasawaAlgebras §1.2; GlobalNumberFields Layers 2, 7 and 9; ClassFieldTheory Layers 11–13 (§13.2); AutomorphicGaloisRepresentationsPartII AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”; ComplexMultiplicationAndExplicitReciprocity §1.2; PadicMeasuresIwasawaAlgebras §2.1; PadicMeasuresIwasawaAlgebras §3.1; Mathlib `AbstractMeasure`. The individual statement and proof-route inputs are specified above.
 
 ## Downstream consumers
 
@@ -1283,10 +1283,10 @@ The general objects have the following owners:
 
 - Mathlib owns `NumberField.IsCMField`, `IsZLattice`, the logarithmic unit lattice, `AbstractMeasure`, Dirac measures, pushforward and convolution, Mellin and Gamma integrals, Gaussian Fourier transforms and one-dimensional Schwartz Poisson summation. **ThetaSeries**, Layer 1 and §§2A, 2C, owns lattice Poisson summation, its dual and covolume laws. Tau Ceti owns the split comodule weight decomposition and its scalar point action. The continuation here is a lattice-parameter and polynomial-moment application of these analytic results.
 - **GlobalNumberFields**, Layers 2, 7 and 9–10, owns Hecke characters, ideal-side characters, ray classes, algebraic infinity types, unit compatibility and purity. **ClassFieldTheory**, Layers 7 and 11–13, owns local and global arithmetic reciprocity. **ShimuraVarieties**, §5.1, owns CM types. **MordellLawrenceVenkatesh**, §§1.4 and 1.6, owns the maximal CM subfield and the Artin–Weil factorization through it. **AutomorphicGaloisRepresentationsPartII**, AG2.0, owns the p-adic Galois character of an algebraic Hecke character.
-- **AbelianSchemesAndArithmeticModuliPartII**, P0.1–P0.6, P1.1, P2.1–P2.8, P3.2–P3.4 and P4.1–P4.3, owns invariant tensors, shuffle products, universal extensions, completed Poincaré sheaves, their moments, splittings, connections and ordinary trivializations. Its P3.3 ends with the horizontal rigidified isomorphism Log≃P̂♮, and its P2.8 computes coherent cohomology of the ordinary completed sheaf only; the de Rham cohomology of P̂♮ and the polylogarithm class built on it are §§2.6–2.7 here. **ComplexMultiplicationAndExplicitReciprocity**, §§1.2 and 2.1, owns lifted CM types, Serre tensors, eigenspaces, ideal-kernel degrees, the invertibility of H₁(A(ℂ),ℤ) as an O_L-module, the period pairing, the conjugate de Rham pairing and CM-compatible polarizations. **AbelianSchemesAndArithmeticModuli**, A2.2, A4.3, A5.1 and A5.3, owns the dual abelian scheme, de Rham duality, lattice uniformization and the Appell–Humbert description of line bundles; the comparison of the A4.3 duality with the integral Betti duality between H₁(A(ℂ),ℤ) and H₁(A∨(ℂ),ℤ), with its 2πi normalization, is §5.1 here. This roadmap only chooses the based data and applies those maps to the residue class.
-- **SchemeAndStackFoundations**, §§2.6–2.7, 2.19–2.20 and 2.23, owns supports, coherent duality and derived equivariance. **AlgebraicTopology**, Stages 5–6 and Stage 8 items 5, 7 and 8, owns finite covers, torus homology, local-coefficient caps, fundamental classes and classifying models. **DifferentialGeometry**, Layers 0–1 and 5, owns generic forms and integration. **Hyperfunctions**, HF2.AnalyticPreparation.CurrentResolution, owns compact bundle-current regularization and its Dolbeault homotopies. **ComplexComparisonPartII**, C1.1 and C5.1/C5.4, owns the analytic/coherent comparisons; its current-resolution and trace compatibility extensions are named in the contracts.
-- **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1.7, R07.1.9 and R07.1.13, owns Cartier duality and connected–étale/formal group theory. **PadicMeasuresIwasawaAlgebras**, §§0.1, 1.2, 1.7, 2.1–2.2 and 3.1, owns the measure algebra, weighting, bounded Amice theory and pseudomeasures. The integral multivariate and bounded-divisibility extensions remain with that owner.
-- **AutomorphicLFunctionsAndLocalFactors**, AL.0.1, AL.1.3 and AL.1.5, owns finite Fourier identities, local epsilon factors and Gauss sums, and global distributions. **AnalyticNumberTheoryPartI**, §2.3a, owns the continuation and functional equation of Hecke L-functions. **PeriodsAndSpecialValues**, PS.0–PS.1, owns motives and determinant-period interfaces, specified below as supplier requirements.
+- **AbelianSchemesAndArithmeticModuliPartII**, P0.1–P0.6, P1.1, P2.1–P2.8, P3.2–P3.4 and P4.1–P4.3, owns invariant tensors, shuffle products, universal extensions, completed Poincaré sheaves, their moments, splittings, connections and ordinary trivializations. Its P3.3 ends with the horizontal rigidified isomorphism Log≃P̂♮, and its P2.8 computes coherent cohomology of the ordinary completed sheaf only; the de Rham cohomology of P̂♮ and the polylogarithm class built on it are §§2.6–2.7 here. **ComplexMultiplicationAndExplicitReciprocity**, §§1.2 and 2.1, owns lifted CM types, Serre tensors, eigenspaces, ideal-kernel degrees, the invertibility of H₁(A(ℂ),ℤ) as an O_L-module, the period pairing, the conjugate de Rham pairing and CM-compatible polarizations. **AbelianSchemesAndArithmeticModuli**, A2.2, A3.5, A4.3, A5.1 and A5.3, owns the dual abelian scheme, Cartier-dual kernels and Weil pairings, de Rham duality, lattice uniformization and the Appell–Humbert description of line bundles; the comparison of the A4.3 duality with the integral Betti duality between H₁(A(ℂ),ℤ) and H₁(A∨(ℂ),ℤ), with its 2πi normalization, is §5.1 here. This roadmap only chooses the based data and applies those maps to the residue class.
+- **SchemeAndStackFoundations**, §§2.6–2.7, 2.19–2.20 and 2.23, owns supports, coherent duality and derived equivariance. **AlgebraicTopology**, Stages 5–6 and Stage 8 items 5, 7 and 8, owns finite covers, torus homology, local-coefficient caps, fundamental classes and classifying models. **DifferentialGeometry**, Layers 0–1 and 5, owns generic forms and integration. **Hyperfunctions**, HF2.AnalyticPreparation.CurrentResolution, owns compact bundle-current regularization and its Dolbeault homotopies. **ComplexComparisonPartII**, C1.1 and C5.1/C5.4, owns the analytic/coherent comparisons; the current resolution of the unit Borel model and its residue trace are §3.2 here.
+- **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1.7, R07.1.9 and R07.1.13, owns Cartier duality and connected–étale/formal group theory. **PadicMeasuresIwasawaAlgebras**, §§0.1, 1.2, 1.7, 2.1–2.2, 2.13 and 3.1, owns the measure algebra, weighting, bounded Amice theory in one and several variables and pseudomeasures; the uniform congruence criterion for bounded fractions is proved in §8.4 here.
+- **AutomorphicLFunctionsAndLocalFactors**, AL.0.1, AL.1.3 and AL.1.5, owns finite Fourier identities, local epsilon factors and Gauss sums, and global distributions. **AnalyticNumberTheoryPartI**, §2.3a, owns the continuation and functional equation of Hecke L-functions. **PeriodsAndSpecialValues**, PS.0–PS.1, owns motives, Deligne's periods (PS.0.4) and critical integers (PS.1.3); the Hecke-motive interface is specified below as a supplier requirement.
 
 The independent inert-prime CM central-value direction is outside this roadmap; nothing here is supplied by it. An inert imaginary-quadratic prime does not satisfy the ordinary predicate here (BKO-2021, Introduction, pp.943–944). No nonordinary unit decomposition or main conjecture is an input to this build.
 
@@ -1296,9 +1296,9 @@ The independent inert-prime CM central-value direction is outside this roadmap; 
 
 Use `NumberField.IsCMField` in `Mathlib/NumberTheory/NumberField/CMField.lean`: it requires total complexity and quadraticity over the maximal real subfield. Use `NumberField.Units.instZLattice_unitLattice`, `NumberField.Units.logEmbeddingEquiv` and `NumberField.Units.dirichletUnitTheorem.unitLattice_span_eq_top` in `Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean` for the full logarithmic lattice, units modulo torsion and the spanning statement used in Weil's classification (§0.1). Use `ZLattice.summable_norm_sub_rpow` in `Mathlib/Algebra/Module/ZLattice/Summable.lean` for translated norm-power summability below the negative lattice rank; the complex polynomial numerator estimate is the specialization in §3.3. Use `IsZLattice` in `Mathlib/Algebra/Module/ZLattice/Basic.lean` together with its separate `DiscreteTopology` hypothesis; spanning alone is not discreteness. Use `FractionalIdeal.dual`, `FractionalIdeal.dual_eq_mul_inv` and `coeIdeal_differentIdeal` in `Mathlib/RingTheory/DedekindDomain/Different.lean` for the trace dual of a nonzero fractional ideal, dual(a)=dual(1)·a⁻¹ with dual(1) the inverse different; §5.1 uses them for the trace-dual Betti structure.
 
-Use `AbstractMeasure`, `AbstractMeasure.dirac` and `AbstractMeasure.map` in `Mathlib/NumberTheory/Padics/Measure/Basic.lean`. The carrier is a continuous linear functional on continuous maps; its definition imposes neither total mass one nor an operator bound of one. Use convolution and `AbstractMeasure.diracHom` from `Mathlib/NumberTheory/Padics/Measure/Monoid.lean`. `AbstractMeasure.amiceTransformEquiv` in `Mathlib/NumberTheory/Padics/Measure/AmiceTransform.lean` has domain measures on ℤ_p with ℤ_p coefficients; the coefficient-complete multivariate extension consumed here is the supplier gap below.
+Use `AbstractMeasure`, `AbstractMeasure.dirac` and `AbstractMeasure.map` in `Mathlib/NumberTheory/Padics/Measure/Basic.lean`. The carrier is a continuous linear functional on continuous maps; its definition imposes neither total mass one nor an operator bound of one. Use convolution and `AbstractMeasure.diracHom` from `Mathlib/NumberTheory/Padics/Measure/Monoid.lean`. `AbstractMeasure.amiceTransformEquiv` in `Mathlib/NumberTheory/Padics/Measure/AmiceTransform.lean` has domain measures on ℤ_p with ℤ_p coefficients; the multivariate extension with O_(ℂ_p) coefficients consumed here is PadicMeasuresIwasawaAlgebras §2.13.
 
-Use `fourier_gaussian_innerProductSpace` in `Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean` for a finite-dimensional real inner-product space and Re(b)>0, `mellin` in `Mathlib/Analysis/MellinTransform.lean`, and `Complex.Gamma_eq_integral` in `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` only for Re(s)>0. `MeromorphicOn`, `AnalyticAt` and `HasSum` express its acceptance theorems. Use `ZLattice.covolume` in `Mathlib/Algebra/Module/ZLattice/Covolume.lean` with the product Lebesgue measure on Fin d → ℂ; §3.3 multiplies this by ∏h_i to obtain the metric volume. `ZLattice.covolume_pos` in the same file supplies positivity for a full discrete lattice. `Complex.Gamma_neg_nat_eq_zero` in `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` explains the excluded Gamma poles in §3.4.
+Use `fourier_gaussian_innerProductSpace` in `Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean` for a finite-dimensional real inner-product space and Re(b)>0, `mellin` in `Mathlib/Analysis/MellinTransform.lean`, and `Complex.Gamma_eq_integral` in `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` only for Re(s)>0. `MeromorphicOn`, `AnalyticAt` and `HasSum` express its acceptance theorems. Use `ZLattice.covolume` in `Mathlib/Algebra/Module/ZLattice/Covolume.lean` with the product Lebesgue measure on Fin d → ℂ; §3.3 multiplies this by ∏h_i to obtain the metric volume. `ZLattice.covolume_pos` in the same file supplies positivity for a full discrete lattice. `Complex.Gamma_neg_nat_eq_zero` in `Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean` explains the excluded Gamma poles in §3.4. `groupHomology.H0Iso` in `Mathlib/RepresentationTheory/Homological/GroupHomology/LowDegree.lean` identifies H₀(G,A) with the coinvariants A_G; §2.2 uses it for the cap into H₀(Γ;M)=M_Γ.
 
 ### From TauCetiRoadmap.ThetaSeries
 
@@ -1310,11 +1310,13 @@ Use `TauCeti.Comodule.isInternal_weightSpace` and `TauCeti.Comodule.endOfPoint_t
 
 Use `TauCeti.GlobalNumberFields.AlgebraicInfinityType` and `TauCeti.GlobalNumberFields.AlgebraicInfinityType.embeddingCharacter` in `TauCeti/NumberTheory/NumberField/Global/InfinityType/Basic.lean` for integer exponents at the complex embeddings and their monomial x↦∏_σσ(x)^μ(σ), and `TauCeti.GlobalNumberFields.AlgebraicInfinityType.baseChange` in `TauCeti/NumberTheory/NumberField/Global/InfinityType/BaseChange.lean`, whose exponent at τ is the exponent at the restriction of τ, for the norm pullback of §0.1. Use `TauCeti.GlobalNumberFields.HeckeCharacter.IsAlgebraic` in `TauCeti/NumberTheory/NumberField/Global/HeckeCharacter/Algebraic.lean`: algebraicity is agreement of the infinity type with that of an algebraic infinity type n on the identity component. `TauCeti.GlobalNumberFields.HeckeCharacter.idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_inv` in `TauCeti/NumberTheory/NumberField/Global/HeckeCharacter/Ideal.lean` gives χ((λ))=∏_σσ(λ)^(−n(σ)) for λ congruent to 1 modulo the conductor (its total positivity hypothesis is empty for totally imaginary L), so the ideal exponent β−α of this README is −n. `TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart` in `TauCeti/NumberTheory/NumberField/Global/HeckeCharacter/Shift.lean` and its purity interface fix the unitary comparison. These carriers do not by themselves specify the CM period datum of §5.1.
 
+Use `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and `TauCeti.ComplexTower.homologyToLim_surjective` in `TauCeti/Algebra/Category/ModuleCat/Tower/Milnor/Basic.lean`: for a tower of complexes of modules whose shift maps are surjective in every degree, 0→lim¹_n H^(j−1)(C_n)→H^j(lim_n C_n)→lim_n H^j(C_n)→0 is exact; §1.2 applies them to its finite-level equivariant complexes. Use `TauCeti.classifyingSpaceTwistedHomologyIsoGroupHomology` in `TauCeti/AlgebraicTopology/ClassifyingSpace/LocalCoefficients.lean`, which identifies the homology of Milnor's classifying space with local coefficients in a representation A with the group homology H_n(G,A) in every degree, naturally in A; §2.2 uses it in degree zero, transported along the homotopy equivalences of AlgebraicTopology Stage 8.
+
 ### From TauCetiRoadmap.GlobalNumberFields and TauCetiRoadmap.ClassFieldTheory
 
 GlobalNumberFields Layers 2, 7 and 9–10 supply ray classes, the ideal/idelic character comparison, continuous and algebraic infinity types, finite-order twists, unit compatibility, purity and norm base change. ClassFieldTheory Layers 7 and 11–13 supply normalized local/global Artin reciprocity, the finite ray extensions and the inverse-limit identification for the modulus fp∞. The kernel over a fixed tame ray class is the local unit group modulo the closure of units congruent to one modulo f. At f=O_L this becomes the full unit closure. Arithmetic Frobenius, inversion and the norm shift must agree with §§5.3 and 8.3. The kernel identification with local units is ideal-theoretic, inverse to the local idelic Artin map; its avatar formula is χ(q_f(u))=χ_fin(u)u^(β−α), with q_f followed by that inclusion.
 
-What ClassFieldTheory must provide (gap:ray-tower-tame-unit-kernel): Supply the inverse-limit fp∞ ray-class Galois comparison and exact kernel over Cl_f equal to the local p-unit group modulo the closure of O_f×, with arithmetic Artin on ideals, the ideal-theoretic local-unit inclusion inverse to local idelic Artin, and finite-level transition compatibility.
+ClassFieldTheory §13.2 supplies, for f prime to p and a modulus with no infinite part, the inverse-limit fp∞ ray-class Galois comparison and exact kernel over Cl_f equal to the local p-unit group modulo the closure of O_f×, with arithmetic Artin on ideals, the ideal-theoretic local-unit inclusion inverse to local idelic Artin, and finite-level transition compatibility.
 
 ### From TauCetiRoadmap.ShimuraVarieties
 
@@ -1338,21 +1340,17 @@ Consume §1.2, “Embedding eigenspaces and lifted CM types”, “Serre tensori
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
-Consume A2.2 for the dual abelian scheme A∨ with its doubly rigidified Poincaré bundle and the dual of a homomorphism, A4.3 for the perfect de Rham duality between H¹_dR(A/S) and H¹_dR(A∨/S), A5.1 for the uniformization V/Λ≃A(ℂ) with Λ=H₁(A(ℂ),ℤ), and A5.3 for the classification of holomorphic line bundles on V/Λ, in which the topologically trivial ones are given by unitary characters of Λ. Together with proper GAGA these identify H₁(A∨(ℂ),ℤ) with Hom(Λ,ℤ). The 2πi-normalized comparison of that integral duality with the A4.3 pairing is the §5.1 target.
+Consume A2.2 for the dual abelian scheme A∨ with its doubly rigidified Poincaré bundle and the dual of a homomorphism, A4.3 for the perfect de Rham duality between H¹_dR(A/S) and H¹_dR(A∨/S), A5.1 for the uniformization V/Λ≃A(ℂ) with Λ=H₁(A(ℂ),ℤ), and A5.3 for the classification of holomorphic line bundles on V/Λ, in which the topologically trivial ones are given by unitary characters of Λ. Consume A3.5 for dual isogenies with Cartier-dual kernels and the perfect Weil pairings A[n]×A∨[n]→μ_n, natural for homomorphisms and compatible with the transitions for n|m, used by the level structures of §6.1. Together with proper GAGA these identify H₁(A∨(ℂ),ℤ) with Hom(Λ,ℤ). The 2πi-normalized comparison of that integral duality with the A4.3 pairing is the §5.1 target.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 Consume §2.6's affine quasi-coherent acyclicity, §2.7's support localization triangle, §§2.19–2.20's regular-immersion/coherent duality and §2.23's derived equivariant sheaf cohomology and its spectral sequences. Γ acts on A over the fixed base; it need not act trivially on A. At a point the comparison is native discrete group cohomology, and in general equivariant cohomology is not defined by taking invariants after cohomology.
 
-What SchemeAndStackFoundations must provide (gap:equivariant-poincare-limit): Supply the inverse-limit and vanishing R¹lim comparison for finite-level equivariant completed Poincaré complexes and the discrete-unit Borel smooth/coherent comparison.
+The inverse-limit comparison for the finite-level equivariant completed Poincaré complexes, with the vanishing of its lim¹ obstruction, is §1.2 here, from §2.23 and Tau Ceti's Milnor sequences; the comparison of the Γ-invariant smooth relative Borel model with equivariant coherent cohomology is §3.1 here, from §2.23's spectral sequence. Both are stated for these pro-systems and this free action of the unit group.
 
 ### From TauCetiRoadmap.ComplexComparisonPartII
 
-C1.1 supplies the local bundle-valued Dolbeault comparison; C5.1 supplies the ordinary algebraic/analytic de Rham comparison and hypercohomology of bounded-below complexes of sheaves of vector spaces; C5.2 supplies, over a field of characteristic zero, the de Rham complex of a coherent module with integrable connection and its analytification, used for P♮^(n) in §§2.6–2.8 and §3.6; and C5.4 supplies the generic current calculus, its test topology and regularization, real/complex comparison, integration and residue normalizations. Its form-first pairing converts to the test-first pairing here by (−1)^(k(N−k)) in real dimension N and form degree k; at N=2, k=1 this factor is −1. DifferentialGeometry Layers 0–1 and 5 supply the generic forms and integration on which those comparisons operate. The bundle-valued Borel current model uses the following extensions.
-
-What ComplexComparisonPartII must provide (gap:borel-bundle-currents): Extend C5.4’s supplied bundle-test/current calculus to the mixed relative bidegrees on a complex manifold times a real contractible unit cover, with the local form/current resolution natural in finite Poincaré levels and flat connections.
-
-What ComplexComparisonPartII must provide (gap:current-residue-trace): Supply top unit-torus integration and Stokes for that current resolution, with local analytic residue and trace identified with the rigidified algebraic coherent trace.
+C1.1 supplies the local bundle-valued Dolbeault comparison; C5.1 supplies the ordinary algebraic/analytic de Rham comparison and hypercohomology of bounded-below complexes of sheaves of vector spaces; C5.2 supplies, over a field of characteristic zero, the de Rham complex of a coherent module with integrable connection and its analytification, used for P♮^(n) in §§2.6–2.8 and §3.6; and C5.4 supplies the generic current calculus, its test topology and regularization, real/complex comparison, integration and residue normalizations. Its form-first pairing converts to the test-first pairing here by (−1)^(k(N−k)) in real dimension N and form degree k; at N=2, k=1 this factor is −1. DifferentialGeometry Layers 0–1 and 5 supply the generic forms and integration on which those comparisons operate. The bundle-valued Borel current model is built here from these inputs: §3.2 states the mixed-bidegree form/current resolution on A(ℂ)×EΓ at each finite Poincaré level, with its residue normalization matched to the algebraic support trace of Layer 1, and §4.3 states the compatibility of the top fibre integral over BΓ with the oriented cap.
 
 ### From TauCetiRoadmap.Hyperfunctions
 
@@ -1362,21 +1360,19 @@ Consume HF2.AnalyticPreparation.CurrentResolution for finite-rank bundle-valued 
 
 Consume Stage 5 items 3–4 for finite-cover transfer and torus exterior-power homology, Stage 6 for singular local coefficients, cap products and oriented fundamental classes, and Stage 8 items 5, 7 and 8 for Whitehead equivalence, finite CW type of the compact torus and the discrete-group classifying-space/bar comparison. The contract concerns a finite-rank free abelian unit group acting on its contractible logarithmic cover and its actual coefficient representation. It includes finite-index naturality and the top-degree identification with the coefficient line. No surjective transfer through a finite torsion group is part of the contract.
 
-What AlgebraicTopology must provide (gap:torus-cap-projection): Supply the compatibility of the native group-cohomology comparison with the oriented local-coefficient torus cap into H₀(Γ;M)=M_Γ for an arbitrary coefficient module M, its top-degree coefficient-line identification and finite-cover projection formula.
+§2.2 composes the Stage 8 identification of local-system cohomology of BΓ with group cohomology, the cap with the oriented fundamental class of Stage 6, and the identification of H₀(BΓ;M) with the coinvariants M_Γ for every coefficient module M (Tau Ceti and Mathlib contracts above); on a critical coefficient line Γ acts trivially, so M_Γ=M. §2.3's index formula is naturality of the local-coefficient cap together with the push-forward [BΓ′]↦m[BΓ] computed from Stage 5 item 4.
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
-Consume R07.1.7 for Cartier duality, R07.1.9 for the connected–étale sequence over the indicated henselian bases, and R07.1.13 for the formal Lie group comparison. Their CM idempotent and paired-isogeny compatibilities are the following exact requirement, after base change from the noetherian arithmetic model.
-
-What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:ordinary-cm-pairings): Supply the ordinary CM-idempotent connected–étale decomposition and perfect Cartier/Weil pairings over the required bases, with compatibility of paired isogenies and all levels.
+Consume R07.1.7 for Cartier duality, R07.1.9 for the connected–étale sequence over the indicated henselian bases, and R07.1.13 for the formal Lie group comparison. The perfect Weil pairings, their compatibility with paired isogenies and with all levels are AbelianSchemesAndArithmeticModuli A3.5; the splitting of A[p^∞] by the idempotents of O_L⊗ℤ_p=O_L(Σ_p)⊕O_L(barΣ_p) and the resulting ordinary level equivalences are §6.1 here, after base change from the noetherian arithmetic model.
 
 ### From TauCetiRoadmap.PadicMeasuresIwasawaAlgebras
 
 Consume §§0.1, 1.2 and 1.7 for clopen restriction, convolution and the completed-group-algebra comparison; §§2.1–2.2 for continuous weighting, its pushforward projection formula, invariant derivatives and bounded Amice calculus; and §3.1 for localization and admissible evaluation of pseudomeasures. Integral means preservation of the coefficient unit ball, uniformly over all finite quotients. A characterwise integral pseudomeasure does not satisfy this contract merely by its values.
 
-What PadicMeasuresIwasawaAlgebras must provide (gap:integral-multivariate-amice): Supply basis-independent integral Amice for finite-free ℤ_p-modules of arbitrary rank with O_(ℂ_p) coefficients, including products, completed coefficient extension, translations and invariant differential moments.
+Consume §2.13 for the Amice transform of O_(ℂ_p)-valued measures on a finite free ℤ_p-module of any rank: its bijectivity onto power series, convolution and translation, basis change, invariant derivatives and products, applied to X=O_L⊗ℤ_p in §§6.4 and 7.1.
 
-What PadicMeasuresIwasawaAlgebras must provide (gap:bounded-fraction-criterion): Supply localization of the commutative integral measure algebra on profinite abelian ray groups and a uniform Kummer-congruence or integral-divisibility criterion for bounded fractions, including torsion components and common zeros.
+The uniform congruence criterion for the bounded fractions of §8.4, with torsion components and common zeros of the smoothing factors, is proved in §8.4; §3.1 is consumed for the pseudomeasure localization.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
@@ -1388,11 +1384,9 @@ Consume §2.3a for the continuation, completed Euler products and functional equ
 
 ### From TauCetiRoadmap.PeriodsAndSpecialValues
 
-The Hecke-motive realization and period-line contracts consumed by §5.9 are the following requirements; the criticality assumption and the possible vanishing of the special value remain separate.
+§5.9 takes Deligne's plus period from PS.0.4 and criticality in the sense of PS.1.3; the Hecke-motive realization contract it consumes is the following requirement, and the possible vanishing of the special value remains separate.
 
 What PeriodsAndSpecialValues must provide (gap:hecke-motive-periods): Supply rank-one Hecke motives, realizations, period lines and tensor, norm-pullback, restriction-of-scalars, finite-order and Tate-twist comparisons in the ideal infinity-type convention β−α.
-
-What PeriodsAndSpecialValues must provide (gap:critical-cm-deligne-period): Supply criticality of the restricted Hecke motive and the CM expression for its nonzero Deligne c⁺ period modulo Qbar×, separately from algebraicity of the possibly zero L-value.
 
 ## References
 

@@ -2152,21 +2152,21 @@ changes the rational value by an integer), `zero_left`, `zero_right`, `functoria
 (`⟨f_* a, b⟩_B = ⟨a, (f^∨)_* b⟩_A`) and `good` (good reduction has the zero pairing on zero
 groups). Perfectness beyond the semistable case is not asserted. At the lattice level construct `LatticePairing.discriminantPairing` for finite free
 `ℤ`-modules `X,Y`, an integral pairing `u : Y →ₗ[ℤ] X →ₗ[ℤ] ℤ`, an injective adjoint
-`u♯` and finite cokernel. Its intended signature is
+`u♯` and finite cokernel. Its signature is
 `componentGroup u →+ (componentGroup u.flip →+ AddCircle (1 : ℚ))`, where the second
-cokernel uses the transpose and no symmetry of `u` is assumed. This construction and
-its comparison are README targets. Its defining evaluation theorem is
+cokernel uses the transpose and no symmetry of `u` is assumed. Its comparison is a
+README target. Its defining evaluation theorem is
 `discriminantPairing_mk`: if `u♯ y = m a` with `m ≠ 0`, the value on the specified functional
 classes `[a], [b]` is `b(y)/m` modulo `ℤ`. The rank-one classes `rankOneClass n r` and
 `rankOneDualClass n s` are the classes of the functionals `x ↦ r x` and `y ↦ s y`; their API gives zero
 at representative zero, equality after adding `n`, and nonvanishing of the class of
 `1` for `n > 1`, using Mathlib's quotient operations. In particular,
-`discriminantPairing_rankOne` gives `rs/n` for `n > 0`;
-`discriminantPairing_zero_left` and `zero_right` state vanishing on either zero class.
-`LatticePairing.exists_discriminantPairing` states existence of the biadditive pairing with
-this evaluation formula and bijective adjoint maps in both directions.
-`LatticePairing.discriminantPairing_perfect` states perfectness of the chosen pairing.
+`discriminantPairing_rankOne` gives `rs/n` for `n > 0`. The pairing vanishes on either
+zero class, both of its adjoints being additive. The biadditive pairing with this evaluation
+formula exists, and its adjoint maps in both directions are bijective: the pairing is perfect.
 These statements use the same injectivity and finite-cokernel hypotheses. *Needs:* 4.3, 4.5.
+
+*In Tau Ceti:* `TauCeti.LatticePairing.discriminantPairing`, `TauCeti.LatticePairing.discriminantPairing_mk`, `TauCeti.LatticePairing.bijective_discriminantPairing`, `TauCeti.LatticePairing.bijective_discriminantPairing_flip` (perfectness, for reflexive `X` and `Y`, which finite free modules are), `TauCeti.LatticePairing.discriminantPairing_rankOne`, `TauCeti.LatticePairing.rankOneClass`, `TauCeti.LatticePairing.rankOneDualClass`, `TauCeti.LatticePairing.rankOneClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneClass_eq_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_iff`.
 
 The sign is fixed by Werner’s comparison, not by Theorem 11.5 alone. In Werner’s
 notation, the positive valuation form gives a Yoneda class map `σ`, and the connecting
@@ -2506,6 +2506,33 @@ correspondences) and HilbertModularVarietiesAndShimuraCurves R18.5.17–R18.5.18
 these general targets. SerreWeightAndLevelOptimisation §§2.6–2.10 consumes the one-place
 and two-place interfaces (4.14 and 6.0a). These are downstream realizations and applications; this
 roadmap takes none of them as a prerequisite.
+
+### 4.15 Perfectness of Grothendieck's pairing over a finite residue field
+
+Let `R` be a complete discrete valuation ring with fraction field `K` and finite residue field
+`k`, `A` an abelian variety over `K` with dual abelian variety `A^∨`, and `Φ_A`, `Φ_{A^∨}` the
+component groups of their Néron models (2.2). Prove that Grothendieck's pairing of 4.6 on the
+geometric component groups, `Φ_A(k̄) × Φ_{A^∨}(k̄) → ℚ/ℤ`, is perfect, with no semistability
+hypothesis: its adjoint maps `Φ_A(k̄) → Hom(Φ_{A^∨}(k̄), ℚ/ℤ)` and
+`Φ_{A^∨}(k̄) → Hom(Φ_A(k̄), ℚ/ℤ)` are isomorphisms. By the Galois equivariance of 4.6 the first
+is then an isomorphism of `Gal(k̄/k)`-modules, `σ` acting on a homomorphism `f` by
+`(σf)(x) = f(σ⁻¹x)`, and `#Φ_A(k̄) = #Φ_{A^∨}(k̄)`. For semistable `A` this is the perfectness
+proved in 4.6; for general `A` the statement is taken from the literature and is not derived in
+this section (Lorenzini, *Torsion and Tamagawa numbers*, the paragraph before Proposition 4.3,
+p. 2032, where it is credited to McCallum). For complete `R` with finite residue field this
+section thus drops the semistability hypothesis that the introduction to this layer places on
+its pairing statements and 4.6 on perfectness. *Needs:* 2.2, 4.6.
+
+**Checks.**
+
+- For `p ≥ 5` the curve `y² = x³ + p²` over `ℚ_p` has additive reduction of Kodaira type IV
+  (`v_p(Δ) = 4`), so `Φ_E(k̄) = ℤ/3`. With `E = E^∨` through the principal polarisation, the
+  statement says that the pairing is `(a, b) ↦ ±ab/3`; the zero pairing, which nothing in 4.6
+  rules out for this curve, fails it.
+- Perfectness concerns the geometric groups only. For non-split multiplicative reduction of type
+  `I₄`, Frobenius acts on `Φ_E(k̄) = ℤ/4` by `a ↦ −a`, so `Φ_E(k) = {0, 2}`, and the pairing
+  `(a, b) ↦ ab/4` takes the value `4/4 ≡ 0` at `(2, 2)`: its restriction to `Φ_E(k) × Φ_E(k)`
+  is zero. A variant asking for perfectness on rational component groups is false here.
 
 ### Examples
 
@@ -4118,6 +4145,9 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
   connected Néron torsors and localization (6.4b), isogenies and component defects (6.4c) and
   exact cotangents of semistable quotients (6.4d). Its Eisenstein-specific kernels, component maps,
   integral modular differential comparison and formal-immersion theorem remain with the consumer.
+- **LogicAndDefinabilityInNumberTheory** (Néron point counts of dual abelian varieties, its
+  §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
+  residue field 4.15.
 
 ## Provenance
 
@@ -4874,6 +4904,9 @@ formulas are consumed from FreeGroupsAndLimitGroups §2.2a.
 - A. Werner, *On Grothendieck’s pairing of component groups in the semistable reduction case*,
   J. reine angew. Math. 486 (1997), 205–215: §§3–5, pp. 209–214, Proposition 5.1,
   pp. 213–214; [public scan](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0486/LOG_0012.pdf).
+- D. Lorenzini, *Torsion and Tamagawa numbers*, Annales de l'Institut Fourier 61 (2011),
+  1995–2037; [public text](https://aif.centre-mersenne.org/item/10.5802/aif.2664.pdf): the
+  paragraph before Proposition 4.3, p. 2032, for 4.15.
 - X. Yuan and S.-W. Zhang, *On the averaged Colmez conjecture*, Annals of Mathematics 187
   (2018), 533–638: §1.1 (p. 534), §2.3 (pp. 549–550); and their Erratum, Annals of Mathematics
   198 (2023), 867–878 (author version of 18 December 2022, pp. 1–2).

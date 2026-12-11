@@ -36,7 +36,7 @@ The coefficient ring Ẑ is `Additive TauCeti.zHat`, identified with ∏_ℓℤ_
 
 ### 1.1 Rational and complex representations
 
-For a polarized complex abelian variety A=V/Λ of dimension g, a ℤ-basis of Λ and a complex basis of V give injective ring representations ρ:End(A)→Mat(2g,Z) and κ:End(A)→Mat(g,C). For a period matrix P their convention is κ(v)P=Pρ(v). In normalized principally polarized coordinates with P=(I,τ), block signs are chosen so that ρ=[[a,−b],[−c,d]] and κ=a−τc. Extend both representations ℚ-linearly to End⁰(A). Changing either basis conjugates the corresponding representation. (mz20, §4 p653, equation(21), and Lemma 4.1 block notation; mz20 line 783).
+For a polarized complex abelian variety A=V/Λ of dimension g, a ℤ-basis of Λ and a complex basis of V give injective ring representations ρ:End(A)→Mat(2g,Z) and κ:End(A)→Mat(g,C). For a period matrix P their convention is κ(v)P=Pρ(v). In normalized principally polarized coordinates with P=(I,τ), block signs are chosen so that ρ=[[a,−b],[−c,d]] and κ=a−τc. Extend both representations ℚ-linearly to End⁰(A). Changing either basis conjugates the corresponding representation. (mz20, §4 p653, equation(21), and Lemma 4.1 block notation).
 
 *Proof route.* Apply the existing complex-lattice functor to each native homomorphism. Choose bases and write the induced lattice map and complex-linear tangent map; the exponential comparison gives κP=Pρ. Injectivity follows because Λ spans V over ℝ; conjugation follows from ordinary basis change.
 
@@ -74,7 +74,7 @@ The API records the following facts.
 
 ### 1.2 Rosati length
 
-Fix a polarization λ on A. Use the existing involution v†=λ⁻¹v∨λ on End⁰(A). For v∈End⁰(A), set qλ(v)=Tr_A(vv†) and ℓλ(v)=sqrt(qλ(v)), where Tr_A(1)=2g is the A6 abelian trace. This is a norm on the finite-dimensional real scalar extension of End⁰(A). It is not the regular algebra trace and does not require † to preserve the integral order. (mw94-preprint, §2, internal pp 2–4, equation(2.1) and Lemmas2.2–2.3; mw94-preprint line 103).
+Fix a polarization λ on A. Use the existing involution v†=λ⁻¹v∨λ on End⁰(A). For v∈End⁰(A), set qλ(v)=Tr_A(vv†) and ℓλ(v)=sqrt(qλ(v)), where Tr_A(1)=2g is the A6 abelian trace. This is a norm on the finite-dimensional real scalar extension of End⁰(A). It is not the regular algebra trace and does not require † to preserve the integral order. (mw94-preprint, §2, internal pp 2–4, equation(2.1) and Lemmas2.2–2.3).
 
 *Proof route.* Use A6 positivity for the real positive quadratic form. Take its nonnegative square root; derive the norm axioms by the associated inner product. Keep λ explicit; integral adjoint preservation is asserted only for a principal polarization.
 
@@ -106,7 +106,7 @@ The API records the following facts.
 
 ### 1.3 Rosati discriminant
 
-For an order O=End_k(A) or End_k̄(A), choose a ℤ-basis e₁,…,e_r of its finite free underlying group and define Dλ(O)=det(Tr_A(e_i e_j†))>0. For rank zero set the empty determinant equal to 1. It is independent of the basis. Under a principal polarization the pairing is integral, hence Dλ(O) is a positive integer. For a nonprincipal λ the same positive rational determinant is allowed; do not assume integral adjoints. For End_k use a k-defined polarization so the rational involution preserves End⁰_k; the geometric order uses a geometric polarization. (mw94-preprint, §1 and §2 Lemma 2.1, internal pp 1–3; mz20, §4 p655, Gram determinant after Lemma 4.1; mw94-preprint line 90).
+For an order O=End_k(A) or End_k̄(A), choose a ℤ-basis e₁,…,e_r of its finite free underlying group and define Dλ(O)=det(Tr_A(e_i e_j†))>0. For rank zero set the empty determinant equal to 1. It is independent of the basis. Under a principal polarization the pairing is integral, hence Dλ(O) is a positive integer. For a nonprincipal λ the same positive rational determinant is allowed; do not assume integral adjoints. For End_k use a k-defined polarization so the rational involution preserves End⁰_k; the geometric order uses a geometric polarization. (mw94-preprint, §1 and §2 Lemma 2.1, internal pp 1–3; mz20, §4 p655, Gram determinant after Lemma 4.1).
 
 *Proof route.* Use the imported finite free End lattice. A basis change with determinant±1 preserves the Gram determinant. Positivity and principal integrality follow from A6; the covolume identity is the pinned Tau Ceti Gram/covolume-square theorem.
 
@@ -140,7 +140,7 @@ The API records the following facts.
 
 ### 1.4 Rosati submultiplicativity
 
-For v,w∈End⁰(A), qλ(vw)≤qλ(v)qλ(w), equivalently ℓλ(vw)≤ℓλ(v)ℓλ(w). (mw94-preprint, Lemma 2.2, internal p3; mw94-preprint line 138).
+For v,w∈End⁰(A), qλ(vw)≤qλ(v)qλ(w), equivalently ℓλ(vw)≤ℓλ(v)ℓλ(w). (mw94-preprint, Lemma 2.2, internal p3).
 
 *Proof route.* In an orthonormal real basis qλ is the squared Frobenius norm of the real representation. Transport Mathlib `Matrix.frobenius_norm_mul` through this representation and square the resulting nonnegative inequality.
 
@@ -152,7 +152,7 @@ For v,w∈End⁰(A), qλ(vw)≤qλ(v)qλ(w), equivalently ℓλ(vw)≤ℓλ(v)�
 
 ### 1.5 Degree polynomial in coordinates
 
-Let A,B be complex abelian varieties of the same dimension g, with positively oriented ℤ-bases of their period lattices. For f∈Hom(A,B), prove deg(f)=det ρ(f), using finite-flat degree on isogenies and zero on nonisogenies. Identify the supplied homogeneous degree law with det(∑t_iρ(f_i)) in rational Hom coordinates. For g=0 the empty determinant and constant polynomial have value 1. The comparison is compatible with a number-field complex embedding. (mz20, §4 p656, degree-4g polynomial used in Lemma 4.2; mw94-preprint, Lemma 2.3 proof, internal p4, mw94-preprint line 149, for degree as the absolute lattice determinant; mw94-preprint §6, internal p11, mw94-preprint lines 433–438, for the homogeneous degree polynomial; mz20 line 917).
+Let A,B be complex abelian varieties of the same dimension g, with positively oriented ℤ-bases of their period lattices. For f∈Hom(A,B), prove deg(f)=det ρ(f), using finite-flat degree on isogenies and zero on nonisogenies. Identify the supplied homogeneous degree law with det(∑t_iρ(f_i)) in rational Hom coordinates. For g=0 the empty determinant and constant polynomial have value 1. The comparison is compatible with a number-field complex embedding. (mz20, §4 p656, degree-4g polynomial used in Lemma 4.2; mw94-preprint, Lemma 2.3 proof, internal p4, for degree as the absolute lattice determinant; mw94-preprint §6, internal p11, for the homogeneous degree polynomial).
 
 *Proof route.* For an isogeny f:V/Λ→W/Λ′, its kernel has order [Λ′:fΛ]=|det ρ(f)|. Complex-linear maps preserve real orientation, so the determinant is nonnegative with the stated oriented bases. Finite isogenies in characteristic zero are étale, so kernel order equals degree. A nonisogeny between equal-dimensional abelian varieties has rank-deficient real representation and determinant zero. The determinant of a 2g by 2g matrix of linear forms is homogeneous of degree 2g. Extend to rational Hom by clearing denominators. Degree and lattice realization commute with the chosen characteristic-zero base change.
 
@@ -170,7 +170,7 @@ Let A,B be complex abelian varieties of the same dimension g, with positively or
 
 ### 1.6 Rosati degree inequality
 
-For g≥1 and v∈End(A), with degree zero on nonisogenies, deg(v)≤(qλ(v)/(2g))^g. The same inequality holds for rational endomorphisms with the A6 rational degree. (mw94-preprint, Lemma 2.3, internal p4; mw94-preprint line 148).
+For g≥1 and v∈End(A), with degree zero on nonisogenies, deg(v)≤(qλ(v)/(2g))^g. The same inequality holds for rational endomorphisms with the A6 rational degree. (mw94-preprint, Lemma 2.3, internal p4).
 
 *Proof route.* For an isogeny the determinant of the real representation is its positive degree. Apply AM–GM to the 2g squared singular values and take a square root. The nonisogeny case has degree 0; clear denominators for rational endomorphisms.
 
@@ -186,7 +186,7 @@ For g≥1 and v∈End(A), with degree zero on nonisogenies, deg(v)≤(qλ(v)/(2g
 
 ### 1.7 Coordinate trace formula
 
-In normalized principally polarized coordinates write τ=x+iy in Siegel space and let ε be the standard alternating matrix in the chosen symplectic lattice basis. Then qλ(v)=tr(ρ(v)ερ(v)ᵀε⁻¹)=2 Re tr(κ(v)y overline(κ(v))ᵀy⁻¹). The bilinear Gram entry is 2 Re tr(κ(v)y overline(κ(w))ᵀy⁻¹). In orthonormal real coordinates this becomes tr(MMᵀ). (mz20, §4 p653 equation(22) and p655 Gram determinant following Lemma 4.1, corrected by realification; mz20 line 788).
+In normalized principally polarized coordinates write τ=x+iy in Siegel space and let ε be the standard alternating matrix in the chosen symplectic lattice basis. Then qλ(v)=tr(ρ(v)ερ(v)ᵀε⁻¹)=2 Re tr(κ(v)y overline(κ(v))ᵀy⁻¹). The bilinear Gram entry is 2 Re tr(κ(v)y overline(κ(w))ᵀy⁻¹). In orthonormal real coordinates this becomes tr(MMᵀ). (mz20, §4 p653 equation(22) and p655 Gram determinant following Lemma 4.1, corrected by realification).
 
 *Proof route.* Express Rosati as the adjoint for the Riemann form. Compute the rational adjoint matrix and pass to the Hermitian complex matrix. Realify the complex trace; check v=w=1 and v=i on the square CM curve.
 
@@ -202,7 +202,7 @@ In normalized principally polarized coordinates write τ=x+iy in Siegel space an
 
 ### 1.8 Weak Siegel coordinate bounds
 
-Fix g≥1 and 0<δ≤1. Suppose τ=x+iy, y₀=diag(y₁,…,y_g), δy₀≤y≤δ⁻¹y₀, y_i≥δ, and |x_ij|≤δ⁻¹. For ρ(v)=[[a,−b],[−c,d]], each |a_ij|≤C sqrt(y_i/y_j)ℓ(v), |b_ij|≤C sqrt(y_i y_j)ℓ(v), |c_ij|≤C ℓ(v)/sqrt(y_i y_j), and |d_ij|≤C sqrt(y_j/y_i)ℓ(v), where C=C(g,δ). No ordering of the y_i is needed. (mz20, Lemma 4.1, pp 653–655; mz20 line 817).
+Fix g≥1 and 0<δ≤1. Suppose τ=x+iy, y₀=diag(y₁,…,y_g), δy₀≤y≤δ⁻¹y₀, y_i≥δ, and |x_ij|≤δ⁻¹. For ρ(v)=[[a,−b],[−c,d]], each |a_ij|≤C sqrt(y_i/y_j)ℓ(v), |b_ij|≤C sqrt(y_i y_j)ℓ(v), |c_ij|≤C ℓ(v)/sqrt(y_i y_j), and |d_ij|≤C sqrt(y_j/y_i)ℓ(v), where C=C(g,δ). No ordering of the y_i is needed. (mz20, Lemma 4.1, pp 653–655).
 
 *Proof route.* Conjugate the rational adjoint form to a positive Euclidean form. Use δ-comparability and the bound on x to control each block by the Frobenius norm. Retain the reciprocal factors for c and the reversed ratio for d.
 
@@ -234,7 +234,7 @@ Native abelian Hom and End; AbelianSchemesAndArithmeticModuli A3.9, A5.1–A5.4,
 
 ### 2.1 Minimal period subvariety
 
-Let G be an abelian variety over a number field k with an ample line bundle L, σ:k→ℂ a complex embedding, ℚ̄ the algebraic closure of σ(k) in ℂ, and ω∈ker(exp_(G_σ)) a period, where Lie(G_σ)=t_(G_ℚ̄)⊗_ℚ̄ℂ. Then G_ω is the minimal period subvariety A_ω of EllipticCurveModularityPartII §6.0f, taken for A=G_ℚ̄ over the algebraically closed field ℚ̄⊆ℂ: the smallest abelian subvariety of G_ℚ̄ whose complexified tangent space contains ω. Its existence, its minimality, G_0=0 and the image rule φ(G_ω)=G′_(dφ(ω)) under homomorphisms are supplied there. For an abelian subvariety B⊆G_ℚ̄ of dimension b, define the normalized degree Δ_L(B)=c₁(L|_B)^b[B]/b!, so that Δ_L(0)=1 (mw94-preprint, §4, internal p6, restatement of MW period theorem; mw94-preprint line 228).
+Let G be an abelian variety over a number field k with an ample line bundle L, σ:k→ℂ a complex embedding, ℚ̄ the algebraic closure of σ(k) in ℂ, and ω∈ker(exp_(G_σ)) a period, where Lie(G_σ)=t_(G_ℚ̄)⊗_ℚ̄ℂ. Then G_ω is the minimal period subvariety A_ω of EllipticCurveModularityPartII §6.0f, taken for A=G_ℚ̄ over the algebraically closed field ℚ̄⊆ℂ: the smallest abelian subvariety of G_ℚ̄ whose complexified tangent space contains ω. Its existence, its minimality, G_0=0 and the image rule φ(G_ω)=G′_(dφ(ω)) under homomorphisms are supplied there. For an abelian subvariety B⊆G_ℚ̄ of dimension b, define the normalized degree Δ_L(B)=c₁(L|_B)^b[B]/b!, so that Δ_L(0)=1 (mw94-preprint, §4, internal p6, restatement of MW period theorem).
 
 *Needs:* EllipticCurveModularityPartII §6.0f (minimal period subvariety); AbelianSchemesAndArithmeticModuli §A5.1 for the exponential and the period lattice; AbelianSchemesAndArithmeticModuli §A2.4 for Riemann–Roch and ample vanishing, and §§A5.2–A5.4 for the restricted Riemann form, h⁰ and the intersection degree.
 
@@ -254,7 +254,7 @@ The API records the following fact.
 
 ### 2.2 Multiplicity estimate on an abelian variety
 
-Let A be an abelian variety of dimension g≥1 over an algebraically closed characteristic-zero field, L an ample line bundle, S⊂A a finite subscheme, and s a nonzero global section of L. Write S^[g] for the scheme-theoretic image of Sᵍ under addition. If s restricts to zero on S^[g], prove that some proper connected abelian subvariety B⊊A satisfies length(p(S)) d_L(B)≤d_L(A), where p:A→A/B is the quotient, p(S) is its scheme-theoretic image, and d_L(Y)=c₁(L)^(dim Y)[Y] is the unnormalized intersection degree, with d_L(0)=1. This includes nonreduced S (bost95 Theorem 4.1, p. 128, bost95 lines 381–389).
+Let A be an abelian variety of dimension g≥1 over an algebraically closed characteristic-zero field, L an ample line bundle, S⊂A a finite subscheme, and s a nonzero global section of L. Write S^[g] for the scheme-theoretic image of Sᵍ under addition. If s restricts to zero on S^[g], prove that some proper connected abelian subvariety B⊊A satisfies length(p(S)) d_L(B)≤d_L(A), where p:A→A/B is the quotient, p(S) is its scheme-theoretic image, and d_L(Y)=c₁(L)^(dim Y)[Y] is the unnormalized intersection degree, with d_L(0)=1. This includes nonreduced S (bost95 Theorem 4.1, p. 128).
 
 *Proof route.* Use the intersection-theoretic zero estimate on the successive translated vanishing loci; retain scheme-theoretic multiplicities when passing to the stabilizing connected subgroup. Applied to L^D it gives the corresponding factor D^codim B after cancelling D^dim B.
 
@@ -269,7 +269,7 @@ Let A be an abelian variety of dimension g≥1 over an algebraically closed char
 
 ### 2.3 Auxiliary sections and interpolation along a period
 
-Let A/k have dimension g≥2, let L be symmetric ample, choose a finite extension k′/k, a k′-rational hyperplane W⊂Lie(A), an embedding σ₀:k′→ℂ, and a primitive nonzero period γ∈W_σ₀. Use the semistable tangent metric from the supplier contract and define h(W) as minus the normalized Arakelov degree of its saturated integral lattice. Put d=[k:ℚ], h=max(1,h_Del(A),log d_L(A),h(W)) and r=max(1,‖γ‖²_L), where h_Del(A)=h_F(A)+(g/2)log π. For Q∈A_σ₀ and i≥0, define V(Q,W,i) by requiring that every translation-invariant W-derivative of total order at most i vanish at Q. Thus V(Q,W,i) has length binomial(g−1+i,g−1), including length 1 at i=0.
+Let A/k have dimension g≥2, let L be symmetric ample, choose a finite extension k′/k, a k′-rational hyperplane W⊂Lie(A), an embedding σ₀:k′→ℂ, and a primitive nonzero period γ∈W_σ₀. Use the semistable tangent metric of ArakelovGeometryAndAbelianHeights §3.7 and define h(W) as minus the normalized Arakelov degree of its saturated integral lattice. Put d=[k:ℚ], h=max(1,h_Del(A),log d_L(A),h(W)) and r=max(1,‖γ‖²_L), where h_Del(A)=h_F(A)+(g/2)log π. For Q∈A_σ₀ and i≥0, define V(Q,W,i) by requiring that every translation-invariant W-derivative of total order at most i vanish at Q. Thus V(Q,W,i) has length binomial(g−1+i,g−1), including length 1 at i=0.
 
 The jet API is the following (bost95 §5.2, p. 136).
 
@@ -283,11 +283,11 @@ For integers D,M,N≥2 put P=exp(γ/N) and T=V(0,W,2gM)∪⋃_(i=0)^(N−1)V(iP,
     D^g d_L(A) ≥ C_g M^(g−1),
     M² ≥ C_g N^(2g) D d r (D + M h + log N).
 
-The kernel therefore supplies a nonzero auxiliary section with all the stated jet vanishings. This is a sufficient condition, not a characterization of the kernel (bost95 Lemma 5.4, equations (5.9)–(5.10), pp. 136–137, bost95 lines 598–603; proof §§5.3.1–5.3.4, pp. 139–145). Its proof must cover arbitrary reduction: the potentially good case of §5.3 is extended using the semistable cubist-model argument indicated at bost95 lines 624–628, with the semistable cubist model of the symmetric ample line L supplied by the cubist-model contract (bost95 §4.2, p. 130, bost95 lines 450–453). For the arbitrary ample line in §2.4, symmetrization L⊗[−1]*L doubles the Riemann form and the squared period norm, multiplies Δ_L(B) by 2^(dim B), and lowers each tangent slope by ½ log 2 by the metric-rescaling contract; these scalings reduce §2.4 to the symmetric case.
+The kernel therefore supplies a nonzero auxiliary section with all the stated jet vanishings. This is a sufficient condition, not a characterization of the kernel (bost95 Lemma 5.4, equations (5.9)–(5.10), pp. 136–137; proof §§5.3.1–5.3.4, pp. 139–145). Its proof must cover arbitrary reduction: the potentially good case of §5.3 is extended using the semistable cubist-model argument indicated at the beginning of bost95 §5.3, p. 138, with the semistable cubist model of the symmetric ample line L supplied by ArakelovGeometryAndAbelianHeights §5.10 (bost95 §4.2, p. 130). For the arbitrary ample line in §2.4, symmetrization L⊗[−1]*L doubles the Riemann form and the squared period norm, multiplies Δ_L(B) by 2^(dim B), and lowers each tangent slope by ½ log 2 by RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §§1.7, 2.1; these scalings reduce §2.4 to the symmetric case.
 
 *Proof route.* Filter restriction by W-jets, compare the arithmetic degree of the section module with the sum of the norms of the filtered maps, and estimate these norms by Cauchy and Schwarz bounds. Combine the resulting nonzero section with §2.2; induction on a proper abelian subvariety and the tangent-height estimate of bost95 Proposition 5.3 give §2.4. The three inequalities here give only a polynomial exponent; the quadratic elliptic rate consumed in Layer 6 is not derived from them.
 
-*Needs:* §2.2; AbelianSchemesAndArithmeticModuli §§A5.1–A5.4 for exponential, periods, line sections and intersection degree; ArakelovGeometryAndAbelianHeights §§1.1–1.6, 2.4, 2.7, 3.4 for Hermitian bundles, the Hodge line and stable height, and §5.8 for the matrix lemma; the cubist-model contract for the symmetric ample line L, which supplies the semistable model, the cubist Hermitian extension of L and the L²-metrized section lattices π_*ℒ^⊗D with their degree identity and semistability; the precise maximal-slope, symmetric-power, morphism, metric-rescaling and tangent-metric supplier contracts. The filtered jet-norm and section-degree argument is part of the proof of the displayed noninjectivity theorem (bost95 Proposition 4.4 and Lemmas 5.7–5.8). Its tangent-height inputs are targets here with explicit statements: there is c_g>0 depending only on g such that h(Lie B)≤c_g max(1,h_Del(A),log d_L(A),log d_L(B)) for every geometric abelian subvariety B⊂A; and h(F)≥−c_g max(1,h_Del(A),log d_L(A)) for every subspace F⊂Lie(A_k′) over every finite extension k′/k. Both heights use the saturated semistable tangent lattice and the restricted Riemann metrics, and rank-zero height is 0 (bost95 Proposition 5.3(i)–(ii), pp. 134–135, bost95 lines 553–567; proof of (i), Appendix D, pp. 155–157, and of (ii), §5.3.4, pp. 144–145).
+*Needs:* §2.2; AbelianSchemesAndArithmeticModuli §§A5.1–A5.4 for exponential, periods, line sections and intersection degree; ArakelovGeometryAndAbelianHeights §§1.1–1.6, 2.4, 2.7, 3.4 for Hermitian bundles, the Hodge line and stable height, and §5.8 for the matrix lemma; ArakelovGeometryAndAbelianHeights §5.10 for the symmetric ample line L^⊗D, which supplies the semistable model, a cubist Hermitian extension and the L²-metrized section lattice with its degree identity and its isometric theta-group action, irreducible on the generic fibre; RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §§1.3, 1.3a, 1.7, 2.1, 2.2, 2.4, 3.4, 3.5, 4.5 for the maximal slope, the morphism inequality, metric rescaling, the maximal slopes of symmetric powers and, by §3.4 (ii) applied to that action, the semistability of the section lattice; ArakelovGeometryAndAbelianHeights §3.7 for the semistable tangent metric. The filtered jet-norm and section-degree argument is part of the proof of the displayed noninjectivity theorem (bost95 Proposition 4.4 and Lemmas 5.7–5.8). Its tangent-height inputs are targets here with explicit statements: there is c_g>0 depending only on g such that h(Lie B)≤c_g max(1,h_Del(A),log d_L(A),log d_L(B)) for every geometric abelian subvariety B⊂A; and h(F)≥−c_g max(1,h_Del(A),log d_L(A)) for every subspace F⊂Lie(A_k′) over every finite extension k′/k. Both heights use the saturated semistable tangent lattice and the restricted Riemann metrics, and rank-zero height is 0 (bost95 Proposition 5.3(i)–(ii), pp. 134–135; proof of (i), Appendix D, pp. 155–157, and of (ii), §5.3.4, pp. 144–145).
 
 **Checks.**
 
@@ -296,15 +296,15 @@ The kernel therefore supplies a nonzero auxiliary section with all the stated je
 - For g=3 and i=2, the six monomials 1,x,y,x²,xy,y² give length binomial(4,2)=6. Forgetting mixed derivatives would give only 5.
 - For the tangent-height inputs, B=0 and F=0 both give h=0, with d_L(0)=1 and log 1=0. Rescaling L to L⁴ raises the height of a rank-b tangent subspace by b log 2 and log d_L(B) by b log 4. A degree-two field extension doubles the unnormalized degree and its denominator, leaving each normalized height unchanged.
 - For g=2,M=N=2, primitivity makes P a nonzero 2-torsion point. T has lengths 9 at 0 and 5 at P, hence length 14, rather than 9+5+5=19: the smaller jet at 0 is absorbed by the union. For a principally polarized surface and D=4, h⁰(L⁴)=16, so the restriction has kernel dimension at least 2. The arithmetic inequalities are sufficient, not necessary.
-- On E₁×E₂ with the symmetric line pr₁*O(0)⊗pr₂*O(2[0]) of type (1,2), h⁰(L^D)=χ(L^D)=2D², twice the principal value; at D=4 the section space has dimension 32 and the restriction to the same length-14 scheme T has kernel dimension at least 18. The integral section lattice of this nonprincipal line comes from the cubist-model contract; §5.8 of the supplier constructs only the principal case.
+- On E₁×E₂ with the symmetric line pr₁*O(0)⊗pr₂*O(2[0]) of type (1,2), h⁰(L^D)=χ(L^D)=2D², twice the principal value; at D=4 the section space has dimension 32 and the restriction to the same length-14 scheme T has kernel dimension at least 18. The integral section lattice of this nonprincipal line comes from ArakelovGeometryAndAbelianHeights §5.10; its §5.8 constructs only the principal case.
 
 ### 2.4 Masser–Wüstholz period theorem
 
-For each g≥1 and each normalized polarization degree d=Δ_L(G)≥1 there is κ_g>0 depending only on g and C_(g,d)>0 such that for every polarized G/k of dimension g with L ample and Δ_L(G)=d, D=[k:ℚ], every complex embedding and every period ω, Δ_L(G_ω)≤C_(g,d) max(1,D,h_F(G),q_L(ω))^κ_g. Here q_L is the squared Hermitian period norm, and h_F is stable. Replacing q by its square root changes only the exponent. The field of definition of G_ω need not be k. (mw94-preprint, §4 internal p6, restatement of the MW93 period theorem; bost95, Theorem 2.2 pp119–120; §5.1 pp132–136; gr14 lines 63–68).
+For each g≥1 and each normalized polarization degree d=Δ_L(G)≥1 there is κ_g>0 depending only on g and C_(g,d)>0 such that for every polarized G/k of dimension g with L ample and Δ_L(G)=d, D=[k:ℚ], every complex embedding and every period ω, Δ_L(G_ω)≤C_(g,d) max(1,D,h_F(G),q_L(ω))^κ_g. Here q_L is the squared Hermitian period norm, and h_F is stable. Replacing q by its square root changes only the exponent. The field of definition of G_ω need not be k. (mw94-preprint, §4 internal p6, restatement of the MW93 period theorem; bost95, Theorem 2.2 pp119–120; §5.1 pp132–136; gr14, introduction, p. 344).
 
 *Proof route.* Apply the filtered interpolation estimate of §2.3 to produce a nonzero section with prescribed period jets; its arithmetic degree and jet-norm argument supplies noninjectivity without assuming a separate height bound on that section. The tangent-space height estimate and §2.2’s multiplicity theorem then bound the smallest algebraic subgroup carrying the period. Normalize its intersection degree and stable height as stated; the zero period is treated separately.
 
-*Needs:* §2.1; the multiplicity and interpolation targets of §§2.2–2.3; ArakelovGeometryAndAbelianHeights §§3.4, 5.8 and the semistable tangent-metric, slope and cubist-model contracts; AbelianSchemesAndArithmeticModuli §A5.2–A5.4.
+*Needs:* §2.1; the multiplicity and interpolation targets of §§2.2–2.3; ArakelovGeometryAndAbelianHeights §§3.4, 3.7, 5.8, 5.10; RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §§1.3, 1.3a, 1.7, 2.1, 2.2, 2.4, 3.4, 3.5, 4.5; AbelianSchemesAndArithmeticModuli §A5.2–A5.4.
 
 **Checks.**
 
@@ -316,25 +316,26 @@ For each g≥1 and each normalized polarization degree d=Δ_L(G)≥1 there is κ
 
 ### 2.5 Cusp value height bound
 
-For each g≥1 fix once and for all a weight and a finite ℚ-rational Fourier-normalized family of scalar Siegel cusp forms with no common zero on H_g, and the analytic trivialization used for that Fourier normalization. For a ppav A/k represented by τ, at least one nonzero value u from this fixed family satisfies log max(1,|u(τ)|⁻¹)≤C_g D max(1,h_F(A)). The choice and scaling of the family are part of the theorem, not arbitrary input. (mz20, Lemma 4.3 proof pp656–657, citing MW93 periods Lemmas 8.4 p439 and 8.6 p440, equation (7.4) p436; mz20 line 937).
+For each g≥1 fix once and for all a weight and a finite ℚ-rational Fourier-normalized family of scalar Siegel cusp forms with no common zero on H_g, and the analytic trivialization used for that Fourier normalization. For a ppav A/k represented by τ, at least one nonzero value u from this fixed family satisfies log max(1,|u(τ)|⁻¹)≤C_g D max(1,h_F(A)). The choice and scaling of the family are part of the theorem, not arbitrary input. (mz20, Lemma 4.3 proof pp656–657, citing MW93 periods Lemmas 8.4 p439 and 8.6 p440, equation (7.4) p436).
 
-First prove the arithmetic evaluation estimate: for the fixed rational family and Fourier trivialization, at least one nonzero coordinate u at the origin satisfies log max(1,|u(τ)|⁻¹)≤c_g D max(1,h_Θ(A)), with fixed theta level and coordinate system. This is a target here, with no arbitrary rescaling of u (mw93-periods Lemma 8.4, p. 439, Lemma 8.6, p. 440; mz20 lines 945–952). The comparison h_Θ(A)≤c_g max(1,h_F(A)) is consumed from ArakelovGeometryAndAbelianHeights §5.8.
+First prove the arithmetic evaluation estimate: for the fixed rational family and Fourier trivialization, at least one nonzero coordinate u at the origin satisfies log max(1,|u(τ)|⁻¹)≤c_g D max(1,h_Θ(A)), with fixed theta level and coordinate system. This is a target here, with no arbitrary rescaling of u (mw93-periods Lemma 8.4, p. 439, Lemma 8.6, p. 440; mz20, proof of Lemma 4.3, pp. 656–657). The comparison h_Θ(A)≤c_g max(1,h_F(A)) is consumed from ArakelovGeometryAndAbelianHeights §5.8. The existence of the family is also a target here: for every g≥1 there are a weight k≥1 and finitely many cusp forms of weight k for Sp_2g(ℤ) with rational Fourier coefficients and no common zero on H_g. The comparison that makes the coefficients rational is part of this target. Let s be a section over ℚ of the k-th power of the Hodge line on the level-one moduli stack, read on H_g through AutomorphicBundles §11.9 (B4.9) as a holomorphic function in the trivialization of the Hodge line of ℂ^g/(ℤ^g+τℤ^g) by (2πi dz_1)∧⋯∧(2πi dz_g). For g≥2, each Fourier coefficient a_s(T) of SiegelModularForms §2.2 equals the Fourier–Jacobi coefficient of AutomorphicBundles §12.2 (B5.1a) at the standard zero-dimensional cusp in the degree of the character e(tr(Tτ)), taken in the frame dw_1/w_1∧⋯∧dw_g/w_g of the boundary determinant line, computed at a full level n≥3 and descended to level one; hence a_s(T)∈ℚ. For g=1 this comparison is AutomorphicBundles §12.14 (B5.13).
 
-*Proof route.* Choose the common-weight cusp family once. Compare its modular-origin height with stable height, then apply the arithmetic value estimate to a nonzero coordinate in the chosen Fourier trivialization. The constants include the fixed family and cannot vary with the variety.
+*Proof route.* Choose the common-weight cusp family once. Compare its modular-origin height with stable height, then apply the arithmetic value estimate to a nonzero coordinate in the chosen Fourier trivialization. The constants include the fixed family and cannot vary with the variety. For the existence, the ample line L on the minimal compactification A_g^* of ArakelovGeometryAndAbelianHeights §5.0b, pulling back to the m-th power of the Hodge line, has, over ℚ, sections of positive powers whose nonvanishing loci form a basis of the topology; those contained in the open moduli space cover it, finitely many suffice by quasi-compactness, and powers bring them to one weight. Pulled back to the toroidal model, such a section vanishes on the reduced boundary, so it is a cusp section over ℚ (AutomorphicBundles §§B4.2, B4.9), a cusp form for Sp_2g(ℤ) by the level-one comparison of SiegelModularForms §3.2, and its Fourier coefficients are rational by the comparison above. For that comparison, the formal chart at the standard zero-dimensional cusp is Mumford's degeneration chart of ArakelovGeometryAndAbelianHeights §5.0a, which level pullback preserves; near the cusp its complex fibre at τ is the quotient of (ℂ^×)^g by the image of ℤ^g under y↦(e((τy)_i))_i, which w_i=e(z_i) identifies with ℂ^g/(ℤ^g+τℤ^g). Thus dw_i/w_i=2πi dz_i and the monomial of degree T is e(tr(Tτ)), and uniqueness of Fourier coefficients (SiegelModularForms §2.2) identifies the two expansions. Once the level structure is forgotten, the chart and its frame are defined over ℚ, so a section over ℚ has rational coefficients.
 
-*Needs:* the fixed-coordinate arithmetic value estimate in this subsection; ArakelovGeometryAndAbelianHeights §3.4; AutomorphicBundles §§11.2, 11.9, 12.2 (B5.13 for g=1) and its fixed-family contract; ArakelovGeometryAndAbelianHeights §§5.7–5.8.
+*Needs:* the fixed-coordinate arithmetic value estimate in this subsection; ArakelovGeometryAndAbelianHeights §3.4; AutomorphicBundles §§11.2, 11.9, 12.2 (B5.13 for g=1); SiegelModularForms §§2.2, 3.2; ArakelovGeometryAndAbelianHeights §§5.0a–5.0b, 5.7–5.8.
 
 **Checks.**
 
 - For a fixed nonzero value u with |u|=e⁻² the left side is 2; replacing the entire family by e⁻ᴺ times itself makes it N+2, so arbitrary rescaling cannot share the same constant. A zero coordinate is discarded before taking its reciprocal.
+- For g=1 the discriminant section over ℚ of weight 12, whose algebraic q-expansion in the frame (dw/w)^⊗12, w the coordinate of the Tate curve 𝔾_m/q^ℤ, is q−24q²+⋯, is Δ(τ)(2πi dz)^⊗12, with Fourier coefficients 1 and −24 at T=1,2. In the frame dz^⊗12 the same section has coefficients (2π)¹² and −24(2π)¹², which are not rational, so the 2πi in the trivialization is part of the comparison.
 
 ### 2.6 Siegel imaginary-part height bound
 
-For each g and 0<δ≤1 there is C_(g,δ)>0. Let τ=x+iy represent a ppav A/k, with y₀=diag(y_i), y≥δy₀ and y_i≥δ. Then every y_i≤C_(g,δ)D max(1,h_F(A)). No bound on x and no upper comparison y≤δ⁻¹y₀ is required. (mz20, Lemma 4.3 pp 656–657; Igusa Lemma 20 p104 as cited there; mz20 line 937).
+For each g and 0<δ≤1 there is C_(g,δ)>0. Let τ=x+iy represent a ppav A/k, with y₀=diag(y_i), y≥δy₀ and y_i≥δ. Then every y_i≤C_(g,δ)D max(1,h_F(A)). No bound on x and no upper comparison y≤δ⁻¹y₀ is required. (mz20, Lemma 4.3 pp 656–657; Igusa Lemma 20 p104 as cited there). The decay estimate is a target here: for each member u of the family of §2.5, with Fourier coefficients a_u(T), and each 0<δ≤1, |u(x+iy)|≤M exp(−πδ tr y) with M=Σ_T |a_u(T)| exp(−πδ² tr T)<∞, whenever y−δy₀ is positive semidefinite and every y_i≥δ.
 
-*Proof route.* Apply the fixed-family decay estimate |u(τ)|≤M exp(−c tr y) in exactly the stated weak region. The nonzero value bound of §2.5 gives tr y≤C D max(1,h_F(A)); positivity gives y_i≤tr y. Real parts do not enter either estimate.
+*Proof route.* For the decay estimate expand u(τ)=Σ_T a_u(T)exp(2πi tr(Tτ)) over positive definite half-integral T. Here u is a cusp form for Sp_2g(ℤ) (§2.5, through AutomorphicBundles §11.9 (B4.9) and the level-one comparison of SiegelModularForms §3.2); its expansion converges absolutely on H_g (SiegelModularForms §2.2); its coefficients vanish unless T is positive semidefinite (Koecher's principle, SiegelModularForms §2.4, for g≥2; for g=1, Mathlib's q-expansion of a modular form, which SiegelModularForms §2.2 takes as its genus-one case); and they vanish at every singular T≥0 (the cusp criterion at level Sp_2g(ℤ), SiegelModularForms §3.2). For positive definite T, tr(T(y−δy₀))≥0 and every diagonal entry t_ii is an integer ≥1, so tr(Ty)≥δΣ t_ii y_i≥½δ tr y+½δ² tr T; M is the absolutely convergent expansion at τ=(iδ²/2)·1 with every term replaced by its absolute value. Apply this decay estimate in exactly the stated weak region. The nonzero value bound of §2.5 gives tr y≤C D max(1,h_F(A)); positivity gives y_i≤tr y. Real parts do not enter either estimate.
 
-*Needs:* §2.5; AutomorphicBundles §§11.2, 12.2 (B5.13 for g=1) and its fixed-family contract; ArakelovGeometryAndAbelianHeights §§5.7–5.8.
+*Needs:* §2.5; SiegelModularForms §§2.2, 2.4, 3.2; AutomorphicBundles §11.9 (B4.9); ArakelovGeometryAndAbelianHeights §§5.7–5.8.
 
 **Checks.**
 
@@ -344,7 +345,7 @@ For each g and 0<δ≤1 there is C_(g,δ)>0. Let τ=x+iy represent a ppav A/k, w
 
 ### 2.7 Short period bases
 
-For each g≥1 there are C_g,c_g>0: if A/k is principally polarized of dimension≤g and B⊂A is an abelian subvariety, its period lattice has a ℤ-basis ω₁,…,ω_(2dimB) with q_L(ω_i)≤C_g(D max(1,h_F(A)))^c_g Δ_L(B)². B need not be k-defined. Empty bases are allowed for B=0. (mw93-isog-preprint, §4 Lemmas 4.1–4.2, internal pp5–6; mw94-preprint, §4 internal p7, application to the basis of periods; mw93-isog-preprint line 215).
+For each g≥1 there are C_g,c_g>0: if A/k is principally polarized of dimension≤g and B⊂A is an abelian subvariety, its period lattice has a ℤ-basis ω₁,…,ω_(2dimB) with q_L(ω_i)≤C_g(D max(1,h_F(A)))^c_g Δ_L(B)². B need not be k-defined. Empty bases are allowed for B=0. (mw93-isog-preprint, §4 Lemmas 4.1–4.2, internal pp5–6; mw94-preprint, §4 internal p7, application to the basis of periods).
 
 *Proof route.* Use the restricted-polarization degree/covolume identity. The matrix-height lower bound for a nonzero period and Minkowski’s second theorem bound successive minima; the minima form of the bounded-basis theorem of HeightsAndUnits §2.1 then gives a basis of the whole period lattice whose ith vector (i=0,…,2dim B−1) has length at most max(1,(i+1)/2) times the ith minimum, hence at most max(1,dim B) times it. The matrix-height estimate follows by reducing the period matrix and combining its imaginary-part bound with the fixed modular-origin height comparison.
 
@@ -358,13 +359,13 @@ For each g≥1 there are C_g,c_g>0: if A/k is principally polarized of dimension
 
 ### 2.8 Short endomorphism spanning set
 
-For each g≥1 and polarization degree δ there are C_(g,δ),κ_g>0 such that End_k(A)⊗ℚ is spanned over ℚ by integral endomorphisms v with qλ(v)≤C_(g,δ)max(1,D,h_F(A))^κ_g, for A/k of dimension g with a k-defined polarization λ of map-degree δ. For δ=1 the constant depends only on g. This gives a rational spanning set of integral endomorphisms. (mw94-preprint, §§3–5, Proposition in §4 internal pp 6–9 and §5 pp 9–10; mw94-preprint line 245).
+For each g≥1 and polarization degree δ there are C_(g,δ),κ_g>0 such that End_k(A)⊗ℚ is spanned over ℚ by integral endomorphisms v with qλ(v)≤C_(g,δ)max(1,D,h_F(A))^κ_g, for A/k of dimension g with a k-defined polarization λ of map-degree δ. For δ=1 the constant depends only on g. This gives a rational spanning set of integral endomorphisms. (mw94-preprint, §§3–5, Proposition in §4 internal pp 6–9 and §5 pp 9–10).
 
 *Proof route.* For a subvariety in a power, use orthogonal graph projections to construct bounded endomorphism relations; projection denominators are controlled by its polarization degree (Lemmas3.1–3.2). Apply the period theorem to short periods and induct on a proper image subvariety; the dimension decreases at every failure of spanning. For a general polarization apply the principalization target below: pass to the principally polarized quotient of degree √δ over a field of degree≤c_g Dδ^g, where h changes by at most ¼ log δ. Pull back using a quasi-inverse, then average the rational End span over a bounded endomorphism-definition field. Eq(5.3) makes dependence on D polynomial; q bounds use submultiplicativity.
 
 *Needs:* §2.4; §2.7; §1.4; AbelianSchemesAndArithmeticModuli §A6.20; AbelianSchemesAndArithmeticModuli §A3.3; AbelianSchemesAndArithmeticModuli §A3.11; ArakelovGeometryAndAbelianHeights §4.4.
 
-The principalization step is a target of this subsection. For each g≥1 there is c_g>0 such that for an abelian variety A of dimension g over a number field k of degree D and a k-defined polarization λ of map-degree δ, there are a finite extension k₁/k with [k₁:ℚ]≤c_g Dδ^g, a principally polarized abelian variety (A₁,λ₁) over k₁ and a k₁-isogeny u:A→A₁ of degree √δ with λ=u^∨∘λ₁∘u; moreover h_F(A₁)≤h_F(A)+¼ log δ. The geometric quotient and its descent to some finite field of definition are AbelianSchemesAndArithmeticModuli A3.11; the bound on [k₁:ℚ] is the content here (mw94-preprint §5, internal p. 9, mw94-preprint lines 348–350, citing mw93-periods Lemma 5.3).
+The principalization step is a target of this subsection. For each g≥1 there is c_g>0 such that for an abelian variety A of dimension g over a number field k of degree D and a k-defined polarization λ of map-degree δ, there are a finite extension k₁/k with [k₁:ℚ]≤c_g Dδ^g, a principally polarized abelian variety (A₁,λ₁) over k₁ and a k₁-isogeny u:A→A₁ of degree √δ with λ=u^∨∘λ₁∘u; moreover h_F(A₁)≤h_F(A)+¼ log δ. The geometric quotient and its descent to some finite field of definition are AbelianSchemesAndArithmeticModuli A3.11; the bound on [k₁:ℚ] is the content here (mw94-preprint §5, internal p. 9, citing mw93-periods Lemma 5.3).
 
 *Proof route for principalization.* Over k̄, A3.11 gives a maximal isotropic subgroup scheme of the kernel of λ, of order √δ, a splitting of the theta extension over it, and the quotient with its descended principal polarization. The kernel of λ has order δ and exponent dividing δ, so it lies in A[δ]; the Galois group acts on the finitely many pairs (isotropic subgroup, splitting), the splittings over a fixed subgroup forming a torsor under its √δ characters, and the stabilizer of one pair cuts out k₁; the bound c_gδ^g on the orbit length is mw93-periods Lemma 5.3. The height inequality is ArakelovGeometryAndAbelianHeights §4.4 applied to u, since ½ log √δ=¼ log δ, together with base-change invariance of stable height.
 
@@ -385,7 +386,7 @@ The principalization step is a target of this subsection. For each g≥1 there i
 
 ### 2.9 Endomorphism discriminant estimate
 
-For each g≥1 there are C_g,κ_g>0 such that a ppav A/k of dimension g satisfies Dλ(End_k(A))≤C_g max(1,D,h_F(A))^κ_g. The same bound holds for End_k̄(A), after enlarging constants and exponent only in g. Both orders have a ℤ-basis whose squared Rosati lengths satisfy a bound of this form. (mw94-preprint, Main Theorem internal p1, Lemma 2.1 pp2–3, Lemma 5.1 p10; mz20, Lemma 4.4 p657; mw94-preprint line 346).
+For each g≥1 there are C_g,κ_g>0 such that a ppav A/k of dimension g satisfies Dλ(End_k(A))≤C_g max(1,D,h_F(A))^κ_g. The same bound holds for End_k̄(A), after enlarging constants and exponent only in g. Both orders have a ℤ-basis whose squared Rosati lengths satisfy a bound of this form. (mw94-preprint, Main Theorem internal p1, Lemma 2.1 pp2–3, Lemma 5.1 p10; mz20, Lemma 4.4 p657).
 
 *Proof route.* Bound the rank by 4g² and extract from the short spanning set of §2.8 a rationally independent family of integral vectors; the general form of HeightsAndUnits §2.1 turns it into a ℤ-basis of the whole order whose lengths are at most max(1,r/2) times the largest selected length, r≤4g² being the rank. Hadamard bounds the Gram determinant; replace fixed-rank factors by dimension constants. To obtain geometric End pass to k(A[3]) with degree bounded by D|GL_(2g)(F₃)|; use base-change invariance of stable height.
 
@@ -399,7 +400,7 @@ For each g≥1 there are C_g,κ_g>0 such that a ppav A/k of dimension g satisfie
 
 ### 2.10 Short off-diagonal isogeny
 
-For principally polarized isogenous complex A,B of dimension g, there exist isogenies f:A→B and f̃:B→A such that v∈End(A×B), v(x,y)=(f̃(y),f(x)), has ℓ(v)≤C_g sqrt(D(End(A×B))). No arithmetic height assumption is used here. (mz20, Lemma 4.2 pp 655–656; mz20 line 893).
+For principally polarized isogenous complex A,B of dimension g, there exist isogenies f:A→B and f̃:B→A such that v∈End(A×B), v(x,y)=(f̃(y),f(x)), has ℓ(v)≤C_g sqrt(D(End(A×B))). No arithmetic height assumption is used here. (mz20, Lemma 4.2 pp 655–656).
 
 *Proof route.* For the principal integral positive trace lattice, nonzero integral vectors have norm≥1, so every successive minimum is at least 1; Minkowski’s second theorem bounds their product by a dimension constant times sqrtD, hence the largest minimum by C_g sqrtD, and the minima form of HeightsAndUnits §2.1 gives an integral basis of maximum norm≤C_g sqrtD. The product of the two block-degree polynomials is a nonzero polynomial of total degree 4g, since an isogeny and its quasi-inverse exist. A grid with coordinates 0,…,4g contains a nonzero evaluation. Its norm is bounded by a dimension constant times sqrtD. Project the selected endomorphism to its off-diagonal part using the two product idempotents; Rosati submultiplicativity bounds its norm by a dimension constant times the original norm.
 
@@ -411,7 +412,7 @@ For principally polarized isogenous complex A,B of dimension g, there exist isog
 
 ### 2.11 Polarized rational isogeny estimate
 
-Fix dimension g≥1 and map-degrees δ_A,δ_B of k-defined polarizations. There are C_(g,δ_A,δ_B),κ_g>0 such that k-isogenous A,B/k admit a k-isogeny A→B of degree≤C_(g,δ_A,δ_B)max(1,D,h_F(A))^κ_g. The chosen isogeny is not required to preserve the polarizations. (mw94-preprint, §6, internal pp 11–12, equations(6.1)–(6.4); mw94-preprint line 413).
+Fix dimension g≥1 and map-degrees δ_A,δ_B of k-defined polarizations. There are C_(g,δ_A,δ_B),κ_g>0 such that k-isogenous A,B/k admit a k-isogeny A→B of degree≤C_(g,δ_A,δ_B)max(1,D,h_F(A))^κ_g. The chosen isogeny is not required to preserve the polarizations. (mw94-preprint, §6, internal pp 11–12, equations(6.1)–(6.4)).
 
 *Proof route.* Extract the Hom(A,B) block from bounded integral endomorphisms of A×B. Use the homogeneous degree polynomial and a finite coefficient grid to choose a nonzero-degree Hom combination; apply the Rosati degree inequality. For a minimal-degree isogeny use |h_F(B)−h_F(A)|≤½log N to obtain N≤C(H+log N)^κ, then absorb the logarithm. Equation(6.4), together with(5.3), retains polynomial dependence on D.
 
@@ -433,14 +434,14 @@ Fix dimension g≥1 and map-degrees δ_A,δ_B of k-defined polarizations. There 
 
 ### Dependencies
 
-Layer 1; EllipticCurveModularityPartII §6.0f (minimal period subvariety); ArakelovGeometryAndAbelianHeights §§3.4–3.5, 4.4, 5.8 and the precise slope, metric-rescaling, tangent-metric and cubist-model contracts; AbelianSchemesAndArithmeticModuli A2.4, A3.3–A3.4, A3.6, A3.11, A4.1, A5.1–A5.4, A6.20; the exact cusp-family and value-height contracts; SuccessiveMinima §§0.1, 1.5; GeometryOfNumbersAndQuadraticArithmetic §1.3; HeightsAndUnits Layer 2, §2.1.
+Layer 1; EllipticCurveModularityPartII §6.0f (minimal period subvariety); ArakelovGeometryAndAbelianHeights §§3.4–3.5, 3.7, 4.4, 5.0a–5.0b, 5.7–5.8, 5.10; RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §§1.3, 1.3a, 1.7, 2.1, 2.2, 2.4, 3.4, 3.5, 4.5; AbelianSchemesAndArithmeticModuli A2.4, A3.3–A3.4, A3.6, A3.11, A4.1, A5.1–A5.4, A6.20; AutomorphicBundles B4.2, B4.9, B5.1a and B5.13; SiegelModularForms §§2.2, 2.4, 3.2; SuccessiveMinima §§0.1, 1.5; GeometryOfNumbersAndQuadraticArithmetic §1.3; HeightsAndUnits Layer 2, §2.1.
 
 
 ## Layer 3: Order discriminants and class indices
 
 ### 3.1 Regular-trace order discriminant
 
-Let B be a finite-dimensional semisimple ℚ-algebra of ℚ-dimension m, and O⊂B a unital full ℤ-lattice subring. Put tr_B(x)=Tr_ℚ(L_x:B→B), the regular trace, and disc(O)=det(tr_B(e_i e_j)) for a ℤ-basis. Retain the sign and use |disc(O)| in inequalities. Division algebras and isotypic matrix algebras are both included. This refines the existing algebra/lattice carriers and creates no second CSA, order or lattice type. The basis-dependent expression is `regularOrderDiscriminant`; the integral left-multiplication trace equals the rational regular trace because the order is full. The definition itself accepts any finite-free integral ring; nondegeneracy is asserted only when its rational algebra is semisimple. For a commutative order it agrees with the supplied algebra discriminant. (mw95, §2 pp 8–9; mw95 line 148).
+Let B be a finite-dimensional semisimple ℚ-algebra of ℚ-dimension m, and O⊂B a unital full ℤ-lattice subring. Put tr_B(x)=Tr_ℚ(L_x:B→B), the regular trace, and disc(O)=det(tr_B(e_i e_j)) for a ℤ-basis. Retain the sign and use |disc(O)| in inequalities. Division algebras and isotypic matrix algebras are both included. This refines the existing algebra/lattice carriers and creates no second CSA, order or lattice type. The basis-dependent expression is `regularOrderDiscriminant`; the integral left-multiplication trace equals the rational regular trace because the order is full. The definition itself accepts any finite-free integral ring; nondegeneracy is asserted only when its rational algebra is semisimple. For a commutative order it agrees with the supplied algebra discriminant. (mw95, §2 pp 8–9).
 
 *Proof route.* Use the existing full lattice and left multiplication linear map. The determinant changes by the square of an integral basis-change determinant. For nondegeneracy, use Artin–Wedderburn block matrices over finite-dimensional division ℚ-algebras. Given a nonzero entry x_ij in one block, choose the single-entry matrix y_ji=x_ij⁻¹ in that block and zero elsewhere. Then tr_B(xy)=n·dim_ℚ(D)≠0 for that n×n block. This proves the regular-trace pairing nondegenerate without importing a reduced-trace theorem.
 
@@ -474,7 +475,7 @@ The API records the following facts.
 
 ### 3.2 Order class index
 
-Let D be a finite-dimensional division ℚ-algebra and O⊂D a unital full ℤ-lattice subring. For e≥1 consider finitely generated left O-modules M whose underlying abelian group is ℤ-torsion-free and whose rationalization ℚ⊗_ℤ M is a left D-vector space of dimension e. Let b(M) be the least additive index [M:F] among free left O-submodules F≅O^e of full ℤ-rank. Such F exist by clearing denominators in a D-basis. Define i_e(O)=sup_M b(M) in ℕ∪{∞}; also i_0(O)=1. Finiteness is the class-index theorem, not a defining assumption. (mw95, §2 p8, definition after (2.1); mw95, End of §3 pp13–14, equation (3.11); mw95 lines 157–159).
+Let D be a finite-dimensional division ℚ-algebra and O⊂D a unital full ℤ-lattice subring. For e≥1 consider finitely generated left O-modules M whose underlying abelian group is ℤ-torsion-free and whose rationalization ℚ⊗_ℤ M is a left D-vector space of dimension e. Let b(M) be the least additive index [M:F] among free left O-submodules F≅O^e of full ℤ-rank. Such F exist by clearing denominators in a D-basis. Define i_e(O)=sup_M b(M) in ℕ∪{∞}; also i_0(O)=1. Finiteness is the class-index theorem, not a defining assumption. (mw95, §2 p8, definition after (2.1); mw95, End of §3 pp13–14, equation (3.11)).
 
 *Proof route.* Represent M as a lattice in D^e after a rational basis choice. Clear common denominators to embed O^e and take the least positive finite index. Take the supremum in the extended naturals so that the definition does not presuppose Jordan–Zassenhaus finiteness. Transport right modules to left modules over the opposite algebra. For x∈D, the subalgebra ℚ[x] is a field; its left and right actions on D have equal dimension over ℚ[x], so L_x and R_x have equal rational trace. Cyclicity gives tr_D(yx)=tr_D(xy), hence the opposite order has the same regular-trace discriminant.
 
@@ -508,7 +509,7 @@ The API records the following facts.
 
 ### 3.3 Division-algebra norm body
 
-Let D be a finite-dimensional division ℚ-algebra of ℚ-dimension m≥1. Put N_D(x)=det_ℚ(L_x), extended to D_ℝ. In any full rational lattice basis Λ put p(D)=sqrt(|disc(Λ)|) times the supremum of the coordinate volumes of bounded convex bodies C with nonempty interior, C=−C, and C⊂{x:|N_D(x)|<1}. Symmetry is about zero. Strict interior may be replaced by limiting compact bodies. The product is independent of Λ and the chosen basis; it is a positive finite real number, with upper bound supplied by Minkowski applied to any full order lattice. In rational basis coordinates the regular norm is the determinant of the real scalar extension of left multiplication: its ij entry is ∑_k x_k b_i*(b_k b_j), with b_i* the ith coordinate functional. Use the displayed discriminant-normalized volume supremum on these real coordinates. (mw95, §2 pp 8–9, norm body definition; §3 pp 10–13; mw95 line 170).
+Let D be a finite-dimensional division ℚ-algebra of ℚ-dimension m≥1. Put N_D(x)=det_ℚ(L_x), extended to D_ℝ. In any full rational lattice basis Λ put p(D)=sqrt(|disc(Λ)|) times the supremum of the coordinate volumes of bounded convex bodies C with nonempty interior, C=−C, and C⊂{x:|N_D(x)|<1}. Symmetry is about zero. Strict interior may be replaced by limiting compact bodies. The product is independent of Λ and the chosen basis; it is a positive finite real number, with upper bound supplied by Minkowski applied to any full order lattice. In rational basis coordinates the regular norm is the determinant of the real scalar extension of left multiplication: its ij entry is ∑_k x_k b_i*(b_k b_j), with b_i* the ith coordinate functional. Use the displayed discriminant-normalized volume supremum on these real coordinates. (mw95, §2 pp 8–9, norm body definition; §3 pp 10–13).
 
 *Proof route.* Transform the regular-trace determinant and Lebesgue coordinate volume under the same basis change; their factors cancel. Use a sufficiently small Euclidean ball for positivity. For a full order lattice, every nonzero integral vector has nonzero integral regular norm. Minkowski therefore bounds the volume of any eligible symmetric convex body; this proves finiteness of the supremum.
 
@@ -542,11 +543,11 @@ The API records the following facts.
 
 ### 3.4 Division norm-body bound
 
-Every finite-dimensional division ℚ-algebra D of ℚ-dimension m satisfies p(D)≥2^m. (mw95, §3, Lemmas3.1–3.3 pp 10–13, especially Lemma 3.3 p13; mw95 line 319).
+Every finite-dimensional division ℚ-algebra D of ℚ-dimension m satisfies p(D)≥2^m. (mw95, §3, Lemmas3.1–3.3 pp 10–13, especially Lemma 3.3 p13).
 
-*Proof route.* Over the number-field center F use the cyclic maximal subfield E/F, of degree n equal to the index, and the cyclic-algebra presentation D=E⊕uE⊕…⊕u^(n−1)E with uⁿ=a≠0, supplied by the cyclic-maximal-subfield contract. In these coordinates construct the bounded symmetric convex bodies at every real and complex place, apply Hadamard to their regular norms, and multiply the coordinate volumes with the discriminant factor. Only this algebraic presentation is consumed, for every index n, odd or even; no comparison of Brauer classes with Galois cohomology and no restriction of classes along a change of ground field enters the route.
+*Proof route.* Over the number-field center F use the cyclic maximal subfield E/F, of degree n equal to the index, and the cyclic-algebra presentation D=E⊕uE⊕…⊕u^(n−1)E with uⁿ=a≠0, supplied by ArithmeticGaloisDuality §R02.4.8. In these coordinates construct the bounded symmetric convex bodies at every real and complex place, apply Hadamard to their regular norms, and multiply the coordinate volumes with the discriminant factor. Only this algebraic presentation is consumed, for every index n, odd or even; no comparison of Brauer classes with Galois cohomology and no restriction of classes along a change of ground field enters the route.
 
-*Needs:* §3.3; RepresentationTheory/SemisimpleAlgebras Layers 2–3, 6; ClassFieldTheory Layer 10 and its cyclic-maximal-subfield contract.
+*Needs:* §3.3; RepresentationTheory/SemisimpleAlgebras Layers 2–3, 6; ArithmeticGaloisDuality §R02.4.8.
 
 **Checks.**
 
@@ -554,11 +555,11 @@ Every finite-dimensional division ℚ-algebra D of ℚ-dimension m satisfies p(D
 
 - For ℚ, p=2=2¹. For ℚ(i), p=2π≥4=2². In the rational Hamilton division algebra, left norm of x is (a²+b²+c²+d²)²; the Lipschitz basis has |disc|=256 and unit-ball volume π²/2, giving p=8π²≥16.
 
-- The Brauer class over ℚ with local invariants 1/3 at one prime and −1/3 at another has index and order 3: doubling gives invariants 2/3 and −2/3, so it is not 2-torsion. Its division algebra has m=9, the contract supplies a cyclic cubic maximal subfield and presentation directly, and the lemma asserts p(D)≥2⁹=512. A comparison stated only on 2-torsion classes or quaternion symbols would not reach this algebra.
+- The Brauer class over ℚ with local invariants 1/3 at one prime and −1/3 at another has index and order 3: doubling gives invariants 2/3 and −2/3, so it is not 2-torsion. Its division algebra has m=9, ArithmeticGaloisDuality §R02.4.8 supplies a cyclic cubic maximal subfield and presentation directly, and the lemma asserts p(D)≥2⁹=512. A comparison stated only on 2-torsion classes or quaternion symbols would not reach this algebra.
 
 ### 3.5 Masser–Wüstholz class-index bound
 
-For every full order O in a finite-dimensional division ℚ-algebra D and e≥1, i_e(O) is finite and i_e(O)≤|disc(O)|^(e/2). In particular no qualitative finiteness theorem for order lattices is assumed in its definition. The same bound holds for the right class index i′_e(O). Equivalently, every full O-stable lattice M⊂Dᵉ contains the injective image of Oᵉ with positive finite additive index bounded by |disc(O)|^(e/2); this is `class_index_bound`. The order basis, full rational spans and finite generation of M are explicit hypotheses. Applying it to Dᵒᵖ gives the right-module conclusion. (mw95, §2 Class Index Lemma and Lemmas 2.1–2.2 pp8–10; §3 pp13–14, equation (3.11); mw95 line 164).
+For every full order O in a finite-dimensional division ℚ-algebra D and e≥1, i_e(O) is finite and i_e(O)≤|disc(O)|^(e/2). In particular no qualitative finiteness theorem for order lattices is assumed in its definition. The same bound holds for the right class index i′_e(O). Equivalently, every full O-stable lattice M⊂Dᵉ contains the injective image of Oᵉ with positive finite additive index bounded by |disc(O)|^(e/2); this is `class_index_bound`. The order basis, full rational spans and finite generation of M are explicit hypotheses. Applying it to Dᵒᵖ gives the right-module conclusion. (mw95, §2 Class Index Lemma and Lemmas 2.1–2.2 pp8–10; §3 pp13–14, equation (3.11)).
 
 *Proof route.* Minkowski in the regular norm body gives i_1≤2^m sqrt|discO|/p(D). Use p(D)≥2^m to obtain i_1≤sqrt|discO|. Filter a rank-e lattice by a rational D-line; lift a free sublattice of the quotient and combine it with a rank-one sublattice to prove i_e≤i_1 i_(e−1). Apply the same theorem to Oᵒᵖ⊂Dᵒᵖ and use disc(Oᵒᵖ)=disc(O) to obtain the right-module bound, including the rank-one case used in the Hom cross-discriminant argument.
 
@@ -574,7 +575,7 @@ For every full order O in a finite-dimensional division ℚ-algebra D and e≥1,
 
 ### 3.6 Isotypic trace comparison
 
-Let A be isotypic of dimension g≥1 and O=End_k(A) of ℚ-rank m, where the k-isotypic decomposition and its rational endomorphism algebra use the same field. For every k-defined polarization λ, (2g)^m |disc(O)|=m^m Dλ(O), with disc computed using regular trace on End⁰_k(A). The same formula holds geometrically with geometric isotypy and geometric End. No such single proportionality is asserted for arbitrary products of nonisogenous factors. (mw95, Lemma 5.2 p18; mw95 line 485).
+Let A be isotypic of dimension g≥1 and O=End_k(A) of ℚ-rank m, where the k-isotypic decomposition and its rational endomorphism algebra use the same field. For every k-defined polarization λ, (2g)^m |disc(O)|=m^m Dλ(O), with disc computed using regular trace on End⁰_k(A). The same formula holds geometrically with geometric isotypy and geometric End. No such single proportionality is asserted for arbitrary products of nonisogenous factors. (mw95, Lemma 5.2 p18).
 
 *Proof route.* Compare both traces after writing End⁰ as one matrix algebra over a division algebra; the ratio is m/(2g). The Rosati involution is an involutive rational linear map, so its determinant is±1 even if it fails to preserve O. Take determinants of the two bilinear forms and absolute values.
 
@@ -604,13 +605,13 @@ Let A be isotypic of dimension g≥1 and O=End_k(A) of ℚ-rank m, where the k-i
 
 ### Dependencies
 
-Native rational algebras, modules, traces, determinants and real volume; Mathlib `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`; RepresentationTheory/SemisimpleAlgebras Layers 2 and 6; ClassFieldTheory Layer 10 and its cyclic-maximal-subfield contract; Layer 1 and AbelianSchemesAndArithmeticModuli A6.4, A6.8 only for the isotypic comparison.
+Native rational algebras, modules, traces, determinants and real volume; Mathlib `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`; RepresentationTheory/SemisimpleAlgebras Layers 2 and 6; ArithmeticGaloisDuality §R02.4.8; Layer 1 and AbelianSchemesAndArithmeticModuli A6.4, A6.8 only for the isotypic comparison.
 
 ## Layer 4: Cross-discriminants and polarization removal
 
 ### 4.1 Hom cross-discriminant
 
-Let A,B/k be k-simple k-isogenous abelian varieties of dimension g. Put M=Hom_k(B,A), M′=Hom_k(A,B), and D=End⁰_k(A), of ℚ-dimension m. The pairing M×M′→ℚ is (u,v)↦tr_D(u∘v). Define c(M,M′)=det(pairing in ℤ-bases)², a positive rational number independent of bases. It is the square of the determinant, not its absolute value. (mw95, §4 pp 14–16, definition before Lemma 4.2; mw95 line 399).
+Let A,B/k be k-simple k-isogenous abelian varieties of dimension g. Put M=Hom_k(B,A), M′=Hom_k(A,B), and D=End⁰_k(A), of ℚ-dimension m. The pairing M×M′→ℚ is (u,v)↦tr_D(u∘v). Define c(M,M′)=det(pairing in ℤ-bases)², a positive rational number independent of bases. It is the square of the determinant, not its absolute value. (mw95, §4 pp 14–16, definition before Lemma 4.2).
 
 *Proof route.* The rational Hom spaces are one-dimensional over the appropriate division algebra, so the trace pairing is perfect. Choose integral bases and square its determinant. Independent unimodular changes on either side change only its sign before squaring.
 
@@ -642,7 +643,7 @@ The API records the following facts.
 
 ### 4.2 Product endomorphism discriminants
 
-For a k-isotypic A with D=End⁰_k(A) of ℚ-dimension m, disc(End_k(A²))=(−1)^m 2^(4m) disc(End_k(A))^4. For k-simple k-isogenous A,B, disc(End_k(A×B))=(−1)^m 2^(4m)c(Hom(B,A),Hom(A,B)) disc(End_k(A))disc(End_k(B)). All traces are regular traces of the corresponding whole endomorphism algebra. (mw95, Lemma 5.1 pp 17–18; mw95 line 445).
+For a k-isotypic A with D=End⁰_k(A) of ℚ-dimension m, disc(End_k(A²))=(−1)^m 2^(4m) disc(End_k(A))^4. For k-simple k-isogenous A,B, disc(End_k(A×B))=(−1)^m 2^(4m)c(Hom(B,A),Hom(A,B)) disc(End_k(A))disc(End_k(B)). All traces are regular traces of the corresponding whole endomorphism algebra. (mw95, Lemma 5.1 pp 17–18).
 
 *Proof route.* Write the four native Hom blocks of End(A×B). Regular trace on the size-two matrix algebra is twice the regular trace on D. Take the determinant of the diagonal and the off-diagonal paired blocks; the latter contributes(−1)^m times the squared cross determinant.
 
@@ -656,7 +657,7 @@ For a k-isotypic A with D=End⁰_k(A) of ℚ-dimension m, disc(End_k(A²))=(−1
 
 ### 4.3 Simple cross-discriminant isogeny bound
 
-For k-simple k-isogenous A,B of dimension g≥1 there is a k-isogeny B→A of degree≤c(Hom(B,A),Hom(A,B))^g. (mw95, Lemma 4.2 pp 16–17; mw95 line 417).
+For k-simple k-isogenous A,B of dimension g≥1 there is a k-isogeny B→A of degree≤c(Hom(B,A),Hom(A,B))^g. (mw95, Lemma 4.2 pp 16–17).
 
 *Proof route.* Apply the left and right rank-one class-index bounds to the two Hom lattices over the simple End orders, using the opposite-algebra interface for the right action. Use the trace-dual lattice to obtain a composition δ whose squared regular norm is bounded by c. Convert regular norm into abelian degree: deg δ=|N_D(δ)|^(2g/m); select the required factor and use positive integral degrees.
 
@@ -670,7 +671,7 @@ For k-simple k-isogenous A,B of dimension g≥1 there is a k-isogeny B→A of de
 
 ### 4.4 Stable-power isogeny bound
 
-Let A/k be k-simple of dimension g≥1, O=End_k(A), and let B⊂A^N be a k-abelian subvariety k-isogenous to A^e, e≥1. Then some k-isogeny B→A^e has degree≤i_e(O)^(2ge). The bound is independent of N. (mw95, Lemma 4.1 pp 14–16; mw95 line 364).
+Let A/k be k-simple of dimension g≥1, O=End_k(A), and let B⊂A^N be a k-abelian subvariety k-isogenous to A^e, e≥1. Then some k-isogeny B→A^e has degree≤i_e(O)^(2ge). The bound is independent of N. (mw95, Lemma 4.1 pp 14–16).
 
 *Proof route.* Use the left O-action by postcomposition on Hom(B,A), of rational D-rank e. Choose free rows with additive index I≤i_e. The rows define a rationally invertible map B→A^e. The lattice-index relation and the inclusion B⊂A^N force its kernel into B[I]; bound its order by I^(2dimB).
 
@@ -684,7 +685,7 @@ Let A/k be k-simple of dimension g≥1, O=End_k(A), and let B⊂A^N be a k-abeli
 
 ### 4.5 Polarization-free discriminant bounds
 
-For each g≥1 there are C_g,κ_g>0 such that for any k-simple A/k of dimension g the absolute regular discriminant of End_k(A) and the cross-discriminant c(Hom_k(A∨,A),Hom_k(A,A∨)) are at most C_g max(1,D,h_F(A))^κ_g. In the cross pairing use the regular trace on End⁰_k(A). No polarization degree enters the constant. (mw95, Lemma 6.1 pp 18–19; mw95 line 514).
+For each g≥1 there are C_g,κ_g>0 such that for any k-simple A/k of dimension g the absolute regular discriminant of End_k(A) and the cross-discriminant c(Hom_k(A∨,A),Hom_k(A,A∨)) are at most C_g max(1,D,h_F(A))^κ_g. In the cross pairing use the regular trace on End⁰_k(A). No polarization degree enters the constant. (mw95, Lemma 6.1 pp 18–19).
 
 *Proof route.* Use the existing principal polarization on Z=(A×A∨)^4 over k, with dimZ=8g and h_F(Z)=8h_F(A). Bound its Rosati discriminant in dimension 8g, then compare with its ordinary discriminant on the isotypic algebra. Apply the block determinant formulas repeatedly and use nonzero integral discriminant factors to bound the individual factors.
 
@@ -696,7 +697,7 @@ For each g≥1 there are C_g,κ_g>0 such that for any k-simple A/k of dimension 
 
 ### 4.6 Stable subvariety isogeny bound
 
-For each g≥1 there are C_g,κ_g>0. Let A=∏A_i^(e_i) be an actual product over k of pairwise k-nonisogenous k-simple varieties, with dimA=g. If B⊂A^8 is k-defined and k-isogenous to A, some k-isogeny B→A has degree≤C_g max(1,D,h_F(A))^κ_g. (mw95, Lemma 6.2 pp 19–20; mw95 line 533).
+For each g≥1 there are C_g,κ_g>0. Let A=∏A_i^(e_i) be an actual product over k of pairwise k-nonisogenous k-simple varieties, with dimA=g. If B⊂A^8 is k-defined and k-isogenous to A, some k-isogeny B→A has degree≤C_g max(1,D,h_F(A))^κ_g. (mw95, Lemma 6.2 pp 19–20).
 
 *Proof route.* Project B into the pairwise nonisogenous simple powers; cross Hom vanishing decomposes its isotypic pieces. Use the stable-power bound and the polarization-free discriminant estimate on each piece. Height additivity and the dimension-dependent lower bound control the heights of the factors by max(1,h_F(A)); multiply at most g bounds.
 
@@ -708,7 +709,7 @@ For each g≥1 there are C_g,κ_g>0. Let A=∏A_i^(e_i) be an actual product ove
 
 ### 4.7 Small product-dual isogeny
 
-For A an actual product as in the §4.6, there is a k-isogeny A→A∨ of degree≤C_g max(1,D,h_F(A))^κ_g, with constants depending only on g. (mw95, Lemma 6.3 p20; mw95 line 562).
+For A an actual product as in the §4.6, there is a k-isogeny A→A∨ of degree≤C_g max(1,D,h_F(A))^κ_g, with constants depending only on g. (mw95, Lemma 6.3 p20).
 
 *Proof route.* Apply the simple cross-discriminant isogeny estimate to each simple factor and its dual. Reverse the direction by exchanging A_i,A_i∨ where needed; the cross-discriminant is symmetric. Take products and powers, controlling factor heights by the same additive-height lower-bound argument.
 
@@ -736,7 +737,7 @@ Layers 1–3; AbelianSchemesAndArithmeticModuli A3.3–A3.4, A6.4–A6.8; Arakel
 
 ### 5.1 Isogeny to a simple-factor product
 
-Let A/k be an actual product of pairwise nonisogenous k-simple powers, of dimension g, and let A*/k be k-isogenous to A. There is a k-isogeny A*→A of degree≤C_g max(1,D,h_F(A))^κ_g. Only the height of the product target A occurs. (mw95, Lemma 7.1 pp 21–22; mw95 line 593).
+Let A/k be an actual product of pairwise nonisogenous k-simple powers, of dimension g, and let A*/k be k-isogenous to A. There is a k-isogeny A*→A of degree≤C_g max(1,D,h_F(A))^κ_g. Only the height of the product target A occurs. (mw95, Lemma 7.1 pp 21–22).
 
 *Proof route.* Form Z(A) and Z(A*), both ppav; apply the principal-polarized estimate in the direction with source height 8h_F(A). Use a quasi-inverse and the small A→A∨ isogeny to map Z(A*) to A^8 with controlled finite kernel. Restrict to the embedded A*, obtain its image B⊂A^8, and apply the stable subvariety estimate B→A. Bound the kernel of each restricted map by the finite kernel of its ambient isogeny. Do not assign an isogeny degree to a dimension-changing ambient projection.
 
@@ -748,7 +749,7 @@ Let A/k be an actual product of pairwise nonisogenous k-simple powers, of dimens
 
 ### 5.2 Quantitative simple factorization
 
-For each g≥1 there are C_g,κ_g>0 such that A/k of dimension g admits a k-isogeny A→∏A_i^(e_i), where the A_i are pairwise nonisogenous k-simple k-abelian subvarieties of A and degree≤C_g max(1,D,h_F(A))^κ_g. The factors are not assumed principally polarized. (mw95, Theorem I p5; proof §7 pp 22–23; final p23; mw95 line 620).
+For each g≥1 there are C_g,κ_g>0 such that A/k of dimension g admits a k-isogeny A→∏A_i^(e_i), where the A_i are pairwise nonisogenous k-simple k-abelian subvarieties of A and degree≤C_g max(1,D,h_F(A))^κ_g. The factors are not assumed principally polarized. (mw95, Theorem I p5; proof §7 pp 22–23; final p23).
 
 *Proof route.* Use existing qualitative Poincaré reducibility to choose a minimal-degree factorization N:A→A₀. The preceding product-target lemma bounds another map A→A₀ by C max(1,D,h_F(A₀))^κ. Height variation gives h_F(A₀)≤h_F(A)+½log N, so N≤C(H+log N)^κ. Absorb the logarithm for N≥1 and retain polynomial dependence on D from mw94-preprint (5.3), (6.4).
 
@@ -760,7 +761,7 @@ For each g≥1 there are C_g,κ_g>0 such that A/k of dimension g admits a k-isog
 
 ### 5.3 Unpolarized rational isogeny estimate
 
-For each g≥1 there are C_g,κ_g>0: if A,B/k of dimension g are k-isogenous over a number field of degree D, some k-isogeny A→B has degree≤C_g max(1,D,h_F(A))^κ_g. No polarization is included in the input, and the constants depend only on g. (mw95, Theorem II p6, proof §7 pp 22–23 and final p23; mw95 line 629).
+For each g≥1 there are C_g,κ_g>0: if A,B/k of dimension g are k-isogenous over a number field of degree D, some k-isogeny A→B has degree≤C_g max(1,D,h_F(A))^κ_g. No polarization is included in the input, and the constants depend only on g. (mw95, Theorem II p6, proof §7 pp 22–23 and final p23).
 
 *Proof route.* Factor A into a product A₀ by a polynomial-degree isogeny, controlling h_F(A₀). Apply the product-target lemma to B→A₀. A degree N isogeny has a quasi-inverse of degree≤N^(2g−1), because its kernel is killed by N and the quotient property factors[N]. Compose A→A₀→B and absorb the fixed dimension powers.
 
@@ -772,7 +773,7 @@ For each g≥1 there are C_g,κ_g>0: if A,B/k of dimension g are k-isogenous ove
 
 ### 5.4 Relative-field isogeny estimate
 
-Let k be a number field and k⊂K⊂k̄. For K-isogenous A,B defined over k, there is a K-isogeny of degree≤C_g max(1,[k:ℚ],h_F(A))^κ_g. In particular the bound is independent of[K:k], even when K/k is infinite. For an arbitrary field extension K/k, use Hom rigidity to descend its Hom data to the relative algebraic closure of k in K and apply the same bounded torsion-field argument. (mw95, Lemma 7.2 and following proof, p22–23; mw95 line 644).
+Let k be a number field and k⊂K⊂k̄. For K-isogenous A,B defined over k, there is a K-isogeny of degree≤C_g max(1,[k:ℚ],h_F(A))^κ_g. In particular the bound is independent of[K:k], even when K/k is infinite. For an arbitrary field extension K/k, use Hom rigidity to descend its Hom data to the relative algebraic closure of k in K and apply the same bounded torsion-field argument. (mw95, Lemma 7.2 and following proof, p22–23).
 
 *Proof route.* Set L=k(A[3],B[3]); all geometric Hom is defined over L and[L:k]≤|GL_(2g)(F₃)|². Galois descent identifies Hom_K with Hom_(K∩L). Apply the rational estimate over K∩L and absorb its bounded relative degree into dimension constants.
 
@@ -782,7 +783,7 @@ Let k be a number field and k⊂K⊂k̄. For K-isogenous A,B defined over k, the
 
 - For k=ℚ,K=ℚ̄, [K:k] is infinite but [k:ℚ]=1. All Hom descends to K∩k(A[3],B[3]), of relative degree at most |GL_(2g)(ℤ/3)|²; when g=1 this is 48²=2304.
 
-The relative-field factorization theorem is also a target: for every extension K/k and A/k of dimension g≥1, there is a K-isogeny A→∏A_i^(e_i), with A_i⊂A_K pairwise K-nonisogenous K-simple abelian subvarieties and degree≤C_g max(1,[k:ℚ],h_F(A))^κ_g. The constants do not depend on K (mw95 Theorem I, p. 5, and the relative proof on p. 23, mw95 lines 661–671).
+The relative-field factorization theorem is also a target: for every extension K/k and A/k of dimension g≥1, there is a K-isogeny A→∏A_i^(e_i), with A_i⊂A_K pairwise K-nonisogenous K-simple abelian subvarieties and degree≤C_g max(1,[k:ℚ],h_F(A))^κ_g. The constants do not depend on K (mw95 Theorem I, p. 5, and the relative proof on p. 23).
 
 *Proof route for factorization.* For algebraic K take k₁=K∩k(A[3]). Subvariety and Hom descent show that simplicity and nonisogeny over k₁ persist over K; apply §5.2 over the bounded-degree number field k₁. For arbitrary K first descend to the relative algebraic closure of k in K by rigidity, then extend scalars.
 
@@ -796,7 +797,7 @@ The relative-field factorization theorem is also a target: for every extension K
 
 ### 5.5 Geometric isogeny estimate
 
-For every g≥1 there are C_g,κ_g>0 such that geometrically isogenous dimension-g abelian varieties A,B over the same number field k admit a k̄-isogeny A→B of degree≤C_g max(1,h_F(A),[k:ℚ])^κ_g. The map need not be k-defined or preserve a polarization. The same geometric bound holds after any algebraically closed overfield of k̄ by rigidity of Hom. (ts18, Theorem 2.3 pp382–383; mw95, Theorem II p6; final field-degree argument p23; mw95 line 688).
+For every g≥1 there are C_g,κ_g>0 such that geometrically isogenous dimension-g abelian varieties A,B over the same number field k admit a k̄-isogeny A→B of degree≤C_g max(1,h_F(A),[k:ℚ])^κ_g. The map need not be k-defined or preserve a polarization. The same geometric bound holds after any algebraically closed overfield of k̄ by rigidity of Hom. (ts18, Theorem 2.3 pp382–383; mw95, Theorem II p6; final field-degree argument p23).
 
 *Proof route.* Apply the relative estimate to K=k̄. Use stable-height invariance under finite extension and clamp negative heights with 1. Transport geometric Hom along algebraically closed field extension using the existing relative Hom rigidity interface.
 
@@ -822,7 +823,7 @@ Layers 2 and 4; AbelianSchemesAndArithmeticModuli A3.3–A3.4, A6.5, A6.20, A6.2
 
 ### 6.1 Elliptic j-height isogeny bound
 
-The headline `elliptic_isogeny_j_height_bound` states that there is an absolute C>0 such that for every number field k of degree D=[k:ℚ]≥1, any geometrically isogenous elliptic E₁,E₂/k admit a geometric isogeny of degree≤C D² max(1,log D)²(1+h(j(E₁)))², where h is absolute logarithmic Weil height. For D≥2 one has max(1,log D)≤(log D)/log 2, so this gives the form C′D²(log D)²(1+h(j(E₁)))² with C′=C/(log 2)²; at D=1 it reads C(1+h(j(E₁)))²≤4C max(1,h(j(E₁)))². Both CM and non-CM curves are included, and the isogeny is not asserted to be k-rational. (mz20, Lemma 2.2, p. 644, for the D≥2 form; gr14, Theorem 1.4 p347, and EllipticCurveModularityPartII §6.0f for every degree D≥1, including D=1; mz20 line 397).
+The headline `elliptic_isogeny_j_height_bound` states that there is an absolute C>0 such that for every number field k of degree D=[k:ℚ]≥1, any geometrically isogenous elliptic E₁,E₂/k admit a geometric isogeny of degree≤C D² max(1,log D)²(1+h(j(E₁)))², where h is absolute logarithmic Weil height. For D≥2 one has max(1,log D)≤(log D)/log 2, so this gives the form C′D²(log D)²(1+h(j(E₁)))² with C′=C/(log 2)²; at D=1 it reads C(1+h(j(E₁)))²≤4C max(1,h(j(E₁)))². Both CM and non-CM curves are included, and the isogeny is not asserted to be k-rational. (mz20, Lemma 2.2, p. 644, for the D≥2 form; gr14, Theorem 1.4 p347, and EllipticCurveModularityPartII §6.0f for every degree D≥1, including D=1).
 
 *Proof route.* Write C₀=9,781,210,000,000. The quadratic estimate of EllipticCurveModularityPartII §6.0f, in the form recorded in the supplier contract, gives a geometric isogeny of degree≤C₀D²H² with H=max(1,h_F(E₁),log D). Substitute ArakelovGeometryAndAbelianHeights §5.9, h_F(E₁)≤h(j(E₁))/12+3, and use h(j)≥0. Then 1, log D and h_F(E₁) are each at most 3 max(1,log D)(1+h(j)), so H≤3 max(1,log D)(1+h(j)) and C=9C₀ works for every D≥1, including D=1.
 
@@ -852,7 +853,7 @@ EllipticCurveModularityPartII §6.0f; ArakelovGeometryAndAbelianHeights §5.9; n
 
 ### 7.1 Integral image algebra
 
-Let A/K in characteristic zero have all geometric endomorphisms defined over K. Put T=∏_ℓT_ℓ(A), E=End_K̄(A), and Z=Cent_End_Ẑ(T)(E). For a closed subgroup V of the adelic Galois image U define B(V)=Ẑ[V], the unital algebra of finite Ẑ-linear combinations of elements of V inside End_Ẑ(T); products stay in that span because V is a group. Also denote its topological closure by B̄(V). The source product comparison is a separate target, not built into this definition. Use the pinned profinite-integer ring and product decomposition. (ry25, §4.6 Theorem 4.7 pp 260–262; ry25 line 456).
+Let A/K in characteristic zero have all geometric endomorphisms defined over K. Put T=∏_ℓT_ℓ(A), E=End_K̄(A), and Z=Cent_End_Ẑ(T)(E). For a closed subgroup V of the adelic Galois image U define B(V)=Ẑ[V], the unital algebra of finite Ẑ-linear combinations of elements of V inside End_Ẑ(T); products stay in that span because V is a group. Also denote its topological closure by B̄(V). The source product comparison is a separate target, not built into this definition. Use the pinned profinite-integer ring and product decomposition. (ry25, §4.6 Theorem 4.7 pp 260–262).
 
 *Proof route.* Assemble the supplied primewise modules and actions using the pinned profinite-integer ring. Take the unital finite linear span inside the geometric-End centralizer and retain its closure separately. Surjectivity of each coefficient projection gives the projected finite span. The local span is a finite ℤ_ℓ-module and is closed; compactness of the ambient product shows that projecting the closure yields the same span.
 
@@ -886,7 +887,7 @@ The API records the following facts.
 
 ### 7.2 Adelic algebra product comparison
 
-For the adelic Galois image U of A over a number field with all geometric endomorphisms defined, and every open U′⊂U, B(U′) is closed and equals ∏_ℓ Z_ℓ[pr_ℓU′] inside End_Ẑ(T). If the local additive indices in the corresponding factors of Z are finite and equal to 1 outside a finite set, the additive index in Z is finite and is their product. This statement includes the distinction between the algebraic and closed generated algebras. (ry25, proof of Theorem 4.7 p261, product formula, ry25 lines 492–497; deligne84, Theorem 2.7, printed p39, deligne84 line 534, supplies the full-Galois commutant theorem; the product formula for every open subgroup is proved by the route below).
+For the adelic Galois image U of A over a number field with all geometric endomorphisms defined, and every open U′⊂U, B(U′) is closed and equals ∏_ℓ Z_ℓ[pr_ℓU′] inside End_Ẑ(T). If the local additive indices in the corresponding factors of Z are finite and equal to 1 outside a finite set, the additive index in Z is finite and is their product. This statement includes the distinction between the algebraic and closed generated algebras. (ry25, proof of Theorem 4.7 p261, product formula; deligne84, Theorem 2.7, printed p39, supplies the full-Galois commutant theorem; the product formula for every open subgroup is proved by the route below).
 
 *Proof route.* By the imported Serre independence theorem, after a finite number-field extension the image is a product V=∏V_ℓ, open in U. Every open U′⊂U contains an open product W=∏W_ℓ inside V: shrink finitely many local factors in a basic open neighborhood of 1. Each local algebra Z_ℓ[W_ℓ] is a free finite Z_ℓ-module of rank ≤(2g)². Nakayama chooses at most (2g)² generators from W_ℓ itself. Pad with identities and use the product W to assemble that many adelic group elements. They span ∏Z_ℓ[W_ℓ] over Ẑ, so B(W) is this product and is compact. Since [U′:W] is finite, a coset decomposition expresses B(U′) as a finite sum c_jB(W). It is the continuous image of a finite product of compact modules, hence compact and closed. Every closed Ẑ-submodule of ∏End_Zℓ(T_ℓ) equals the product of its coordinate projections: apply the native orthogonal prime idempotents, take finite sums, then take limits. The projections here are exactly Z_ℓ[pr_ℓU′]. Thus the algebraic finite-sum span equals the local product without silently defining brackets as closure.
 
@@ -898,7 +899,7 @@ For the adelic Galois image U of A over a number field with all geometric endomo
 
 ### 7.3 Integral centralizer reduction
 
-Choose an embedding K̄→ℂ, L=H₁(A(ℂ),ℤ), E₀=End_ℤ(L), and generators e₁,…,e_r of E=End_K̄(A). Let ψ:E₀→E₀^r be f↦([f,e_i])_i, Z₀=kerψ, and W⊂E₀∨ the lattice spanned by the rows of ψ. Put sat(W)=(W⊗ℚ)∩E₀∨ and M_A=[sat(W):W]. Unlike the separable-order reduction in FaltingsFinitenessAndIsogenyTheorems R28.6.7, this specifies the exceptional set ℓ∤M_A and proves injectivity at every prime. For every prime ℓ the natural Z₀⊗𝔽_ℓ→End_𝔽ℓ(L/ℓL) is injective. For ℓ∤M_A its image equals Cent_End_𝔽ℓ(L/ℓL)(E⊗𝔽_ℓ), and Z₀⊗ℤ_ℓ identifies with the integral Tate centralizer. (ry25, Proof of Theorem 4.7 pp 262–263; ry25 line 542).
+Choose an embedding K̄→ℂ, L=H₁(A(ℂ),ℤ), E₀=End_ℤ(L), and generators e₁,…,e_r of E=End_K̄(A). Let ψ:E₀→E₀^r be f↦([f,e_i])_i, Z₀=kerψ, and W⊂E₀∨ the lattice spanned by the rows of ψ. Put sat(W)=(W⊗ℚ)∩E₀∨ and M_A=[sat(W):W]. Unlike the separable-order reduction in FaltingsFinitenessAndIsogenyTheorems R28.6.7, this specifies the exceptional set ℓ∤M_A and proves injectivity at every prime. For every prime ℓ the natural Z₀⊗𝔽_ℓ→End_𝔽ℓ(L/ℓL) is injective. For ℓ∤M_A its image equals Cent_End_𝔽ℓ(L/ℓL)(E⊗𝔽_ℓ), and Z₀⊗ℤ_ℓ identifies with the integral Tate centralizer. (ry25, Proof of Theorem 4.7 pp 262–263).
 
 *Proof route.* Z₀ is a saturated kernel in the free abelian group E₀, so reduction is injective at every prime. Apply Smith normal form to ψ: outside the prime divisors of the torsion index of its row lattice, kernel formation commutes with reduction. Flat base change to Z_ℓ and the imported Betti–Tate comparison identify the integral kernel. The row lattice lies in E₀∨, not E₀.
 
@@ -914,7 +915,7 @@ Choose an embedding K̄→ℂ, L=H₁(A(ℂ),ℤ), E₀=End_ℤ(L), and generato
 
 ### 7.4 Fixed-prime uniform index
 
-For A/k over a number field with End_k=End_k̄, fix ℓ and d≥1. There is M_ℓ(A,k,d) such that for every open subgroup V of U_ℓ=ρ_ℓ(G_k) with [U_ℓ:V]≤d, the additive index[Z_ℓ:Z_ℓ[V]] is finite and≤M_ℓ, where Z_ℓ is the integral centralizer of End_k̄(A). (ry25, Theorem 4.7 proof, pp 260–262, fixed-prime paragraph; ry25 line 515).
+For A/k over a number field with End_k=End_k̄, fix ℓ and d≥1. There is M_ℓ(A,k,d) such that for every open subgroup V of U_ℓ=ρ_ℓ(G_k) with [U_ℓ:V]≤d, the additive index[Z_ℓ:Z_ℓ[V]] is finite and≤M_ℓ, where Z_ℓ is the integral centralizer of End_k̄(A). (ry25, Theorem 4.7 proof, pp 260–262, fixed-prime paragraph).
 
 *Proof route.* Every local open image subgroup is the image of the absolute Galois group of a finite extension. Number-field Tate comparison and semisimplicity, with all geometric End rational, give the full rational centralizer by the pinned double-centralizer theorem. Hence each integral index is finite. Compact matrix-group structure gives topological finite generation: finitely many coset representatives of the open uniform subgroup of ArithmeticGaloisRepresentations §5.8, together with a finite topological generating set of that uniform subgroup, generate the group. Then the pinned bounded-index subgroup theorem gives only finitely many subgroups to consider. Take the maximum of their indices.
 
@@ -928,7 +929,7 @@ For A/k over a number field with End_k=End_k̄, fix ℓ and d≥1. There is M_�
 
 ### 7.5 Uniform residual Tate refinement
 
-Let A/k be over a number field with End_k=End_k̄ and d≥1. There is M′(A,k,d) such that for every finite extensionk′/k of degree≤d and every prime ℓ>M′, A[ℓ] is semisimple as an F_ℓ[G_k′]-module and End_Gk′(A[ℓ])=End_k̄(A)⊗𝔽_ℓ inside End_𝔽ℓ(A[ℓ]). The bound is simultaneous in k′ and ℓ. (ry25, Theorem 4.7 proof pp 261–262, invoking MW95 refinements Theorems1–2 and Corollary 1; ry25 line 548).
+Let A/k be over a number field with End_k=End_k̄ and d≥1. There is M′(A,k,d) such that for every finite extensionk′/k of degree≤d and every prime ℓ>M′, A[ℓ] is semisimple as an F_ℓ[G_k′]-module and End_Gk′(A[ℓ])=End_k̄(A)⊗𝔽_ℓ inside End_𝔽ℓ(A[ℓ]). The bound is simultaneous in k′ and ℓ. (ry25, Theorem 4.7 proof pp 261–262, invoking MW95 refinements Theorems1–2 and Corollary 1).
 
 *Proof route.* Apply the quantitative isogeny method to A and its bounded powers to control both residual splitting and the exact reduction of End. In that argument retain [k′:ℚ]≤d[k:ℚ], so the exceptional-prime bound is simultaneous in both variables. Both conclusions of the residual refinement are required before the double-centralizer step.
 
@@ -940,7 +941,7 @@ Let A/k be over a number field with End_k=End_k̄ and d≥1. There is M′(A,k,d
 
 ### 7.6 Large-prime full integral algebra
 
-For A/k and d as above, if ℓ>max(M_A,M′(A,k,d)), then for every open U′⊂U with [U:U′]≤d, Z_ℓ[pr_ℓU′]=Z_ℓ, where Z_ℓ is the integral End centralizer. This extends FaltingsFinitenessAndIsogenyTheorems R28.6.7 by uniformity over subgroups of index at most d. In particular all large-prime local indices are 1. (ry25, Theorem 4.7 proof pp 262–263, finite-field double centralizer and Nakayama step; ry25 line 591).
+For A/k and d as above, if ℓ>max(M_A,M′(A,k,d)), then for every open U′⊂U with [U:U′]≤d, Z_ℓ[pr_ℓU′]=Z_ℓ, where Z_ℓ is the integral End centralizer. This extends FaltingsFinitenessAndIsogenyTheorems R28.6.7 by uniformity over subgroups of index at most d. In particular all large-prime local indices are 1. (ry25, Theorem 4.7 proof pp 262–263, finite-field double centralizer and Nakayama step).
 
 *Proof route.* The preimage of U′ in G_k has index≤d, so the residual refinement applies. A faithful semisimple module over the residual image algebra satisfies the finite-field double-centralizer theorem; its image algebra is the reduction of Z_ℓ. Apply Nakayama to the finite Z_ℓ-module quotient of Z_ℓ by the generated algebra. The threshold is M′, not the unrelated final adelic bound M.
 
@@ -952,7 +953,7 @@ For A/k and d as above, if ℓ>max(M_A,M′(A,k,d)), then for every open U′⊂
 
 ### 7.7 Uniform integral Tate bound
 
-For A/k over a number field with End_k=End_k̄ and every d≥1 there is M(A,k,d)≥1 such that for all open U′⊂U with [U:U′]≤d, the additive index[Z:B(U′)]≤M. Here T=∏T_ℓ(A), U=ρ(G_k), Z is its geometric-End centralizer, and B denotes the algebraic unital Ẑ-generated algebra defined above. (ry25, Theorem 4.7 pp 260–263, number-field part of proof; ry25 line 456).
+For A/k over a number field with End_k=End_k̄ and every d≥1 there is M(A,k,d)≥1 such that for all open U′⊂U with [U:U′]≤d, the additive index[Z:B(U′)]≤M. Here T=∏T_ℓ(A), U=ρ(G_k), Z is its geometric-End centralizer, and B denotes the algebraic unital Ẑ-generated algebra defined above. (ry25, Theorem 4.7 pp 260–263, number-field part of proof).
 
 *Proof route.* For each exceptional prime use the fixed-prime maximum M_ℓ. For every other prime the local algebra is the whole integral centralizer. The adelic algebra product comparison gives M=∏exceptional M_ℓ. This constant depends on A,k,d, not only on dimension.
 
@@ -982,9 +983,9 @@ Layer 5; FaltingsFinitenessAndIsogenyTheorems R28.4.5–R28.4.6, R28.6.7; Abelia
 
 ### 8.1 Tate comparison over finitely generated fields
 
-If K/ℚ is finitely generated as a field, A,B/K are abelian varieties and ℓ is any prime, then Hom_K(A,B)⊗ℤ_ℓ→Hom_GK(T_ℓA,T_ℓB) is an isomorphism, and V_ℓA is semisimple. K need not be a number field. Finite generation as a ℚ-algebra is not the hypothesis. (noot95, Corollary 1.5 proof pp 164–165, citing Faltings–Wüstholz Chapter VI, section 3; noot95 line 164).
+If K/ℚ is finitely generated as a field, A,B/K are abelian varieties and ℓ is any prime, then Hom_K(A,B)⊗ℤ_ℓ→Hom_GK(T_ℓA,T_ℓB) is an isomorphism, and V_ℓA is semisimple. K need not be a number field. Finite generation as a ℚ-algebra is not the hypothesis. (noot95, Corollary 1.5 proof pp 164–165, citing Faltings–Wüstholz Chapter VI, section 3).
 
-The function-field Tate comparison is a target of this subsection: for every finitely generated K/ℚ and every prime ℓ, the natural map Hom_K(A,B)⊗ℚ_ℓ→Hom_GK(V_ℓA,V_ℓB) is bijective. Its algebraicity assertion, that each invariant map is a ℚ_ℓ-linear combination of K-defined homomorphisms, is owned here (fw84 Chapter VI §3, uncertified; the use of that result is explicit in noot95 line 172). It is not inferred from equality of specialized Galois images.
+The function-field Tate comparison is a target of this subsection: for every finitely generated K/ℚ and every prime ℓ, the natural map Hom_K(A,B)⊗ℚ_ℓ→Hom_GK(V_ℓA,V_ℓB) is bijective. Its algebraicity assertion, that each invariant map is a ℚ_ℓ-linear combination of K-defined homomorphisms, is owned here (fw84 Chapter VI §3, uncertified; the use of that result is explicit in noot95, proof of Corollary 1.5, p. 165). It is not inferred from equality of specialized Galois images.
 
 *Proof route.* Spread A and B over a normal geometrically integral finite-type model over a number field, extending to abelian schemes on a dense open. Establish the function-field rational algebraicity theorem just stated, starting from the number-field comparison and the relative Hom scheme and descent of algebraic homomorphisms; this is the substantive function-field step. Independently, specialize A×B at a closed point with full image at the selected ℓ using the torsion specialization and Hilbertian contracts; number-field semisimplicity then transfers to its generic representation. Finally the integral Hom realization is saturated: if the realization of f is divisible by ℓⁿ, f kills A[ℓⁿ], so the quotient property factors f through [ℓⁿ] over K. A saturated inclusion of finite ℤ_ℓ-lattices which becomes bijective over ℚ_ℓ is bijective. None of these steps uses §8.2.
 
@@ -996,11 +997,11 @@ The function-field Tate comparison is a target of this subsection: for every fin
 
 ### 8.2 Endomorphism-preserving specialization
 
-For A/K with K/ℚ finitely generated, after a finite extension making all geometric endomorphisms rational and a normal model over a number field, there is a closed fibre A₀/F such that the generic and special adelic Tate modules are identified, the specialized adelic image U_F embeds in U_K, and specialization identifies End_K̄(A) with End_F̄(A₀). At a chosen auxiliary prime ℓ₀ one may require equality of ℓ₀-adic images; simultaneous equality at every prime is not asserted. (noot95, §1.2, Proposition 1.3 and Corollary 1.5 pp163–165; ry25, Proposition 4.8 and proof pp263–265; noot95 line 130).
+For A/K with K/ℚ finitely generated, after a finite extension making all geometric endomorphisms rational and a normal model over a number field, there is a closed fibre A₀/F such that the generic and special adelic Tate modules are identified, the specialized adelic image U_F embeds in U_K, and specialization identifies End_K̄(A) with End_F̄(A₀). At a chosen auxiliary prime ℓ₀ one may require equality of ℓ₀-adic images; simultaneous equality at every prime is not asserted. (noot95, §1.2, Proposition 1.3 and Corollary 1.5 pp163–165; ry25, Proposition 4.8 and proof pp263–265).
 
-*Proof route.* Use compatible finite-étale torsion specialization to identify every Tate module and obtain adelic image inclusion. Full-image specialization at one auxiliary prime is supplied by the finite Frattini quotient and Hilbertianity. After making generic End rational, apply §8.1 to compare generic and special End after tensoring with ℤ_ℓ₀. The specialization cokernel is torsion-free by the exact supplier contract; equality of ranks then gives integral equality. A finite definition extension on the special fibre retains geometric End.
+*Proof route.* Use compatible finite-étale torsion specialization to identify every Tate module and obtain adelic image inclusion. Full-image specialization at one auxiliary prime is supplied by the finite Frattini quotient and Hilbertianity. After making generic End rational, apply §8.1 to compare generic and special End after tensoring with ℤ_ℓ₀. The specialization cokernel is torsion-free by AbelianSchemesAndArithmeticModuli §A6.40; equality of ranks then gives integral equality. A finite definition extension on the special fibre retains geometric End.
 
-*Needs:* §8.1; NeronModelsAndSemistableAbelianVarieties §6.0; InverseGaloisAndArithmeticFundamentalGroups §IG.2.6; InverseGaloisAndArithmeticFundamentalGroups §IG.2.4; AbelianSchemesAndArithmeticModuli §A6.7; Hom-specialization saturation contract.
+*Needs:* §8.1; NeronModelsAndSemistableAbelianVarieties §6.0; InverseGaloisAndArithmeticFundamentalGroups §IG.2.6; InverseGaloisAndArithmeticFundamentalGroups §IG.2.4; AbelianSchemesAndArithmeticModuli §§A6.7, A6.40.
 
 **Checks.**
 
@@ -1012,7 +1013,7 @@ For A/K with K/ℚ finitely generated, after a finite extension making all geome
 
 ### 8.3 Supported connected adelic image
 
-For the compact closed adelic Galois image U⊂∏_pGL(T_p), embed GL(T_p) as the subgroup acting trivially at all other primes. Put U_p=U∩GL(T_p), let G_p be its ℚ_p-Zariski closure, U_p⁰=U_p∩G_p⁰(ℚ_p), and W(U)=∏_pU_p⁰⊂U. The final inclusion follows by limits of finite products in the compact closed group U. U_p is a supported subgroup, not the projection pr_pU. (ry25, Proposition 4.8 pp 263–264, definitions preceding its statement; ry25 line 602).
+For the compact closed adelic Galois image U⊂∏_pGL(T_p), embed GL(T_p) as the subgroup acting trivially at all other primes. Put U_p=U∩GL(T_p), let G_p be its ℚ_p-Zariski closure, U_p⁰=U_p∩G_p⁰(ℚ_p), and W(U)=∏_pU_p⁰⊂U. The final inclusion follows by limits of finite products in the compact closed group U. U_p is a supported subgroup, not the projection pr_pU. (ry25, Proposition 4.8 pp 263–264, definitions preceding its statement).
 
 *Proof route.* Intersect U with each single-prime factor and take the algebraic identity component of that factor’s closure. Finite products belong to U; their convergent net yields the full product inclusion. Use the native local Tate modules and ArithmeticGaloisRepresentations §7.6's Zariski-closure and identity-component interface. Its subgroup closure and geometric component conventions apply over ℚ_p. The identity component is the geometric algebraic identity component, evaluated on ℚ_p-points.
 
@@ -1046,7 +1047,7 @@ The API records the following facts.
 
 ### 8.4 Uniform supported-image Tate bound
 
-Let K/ℚ be finitely generated, A/K with End_K=End_K̄, U its adelic image and W=W(U). For every d≥1 there is M(A,K,d)≥1 such that for each open W′⊂W with[W:W′]≤d, [Z:B(W′)]≤M, with the same geometric-End centralizer Z. (ry25, Proposition 4.8 proof pp 264–265; ry25 line 620).
+Let K/ℚ be finitely generated, A/K with End_K=End_K̄, U its adelic image and W=W(U). For every d≥1 there is M(A,K,d)≥1 such that for each open W′⊂W with[W:W′]≤d, [Z:B(W′)]≤M, with the same geometric-End centralizer Z. (ry25, Proposition 4.8 proof pp 264–265).
 
 *Proof route.* Specialize to A₀/F preserving End and adelic Tate modules. Replace F by a finite extension so its image V is a product of its local projections with connected closures, using NeronModelsAndSemistableAbelianVarieties §6.0. Each local V_p is then supported in U, hence V⊂W. For W′ of index≤d, V∩W′ has index≤d in V. Apply the number-field theorem to V∩W′ and use B(V∩W′)⊂B(W′).
 
@@ -1058,7 +1059,7 @@ Let K/ℚ be finitely generated, A/K with End_K=End_K̄, U its adelic image and 
 
 ### 8.5 Uniform finitely-generated-field Tate bound
 
-Let K/ℚ be finitely generated, A/K with End_K=End_K̄, U its adelic image and Z its geometric-End centralizer. For every d≥1 there is M(A,K,d)≥1 such that every open U′⊂U with [U:U′]≤d satisfies [Z:B(U′)]≤M. This is the full finitely-generated-field form of ry25 Theorem 4.7. (ry25, Theorem 4.7 p260 and deduction from Proposition 4.8 pp 263–265; ry25 line 652).
+Let K/ℚ be finitely generated, A/K with End_K=End_K̄, U its adelic image and Z its geometric-End centralizer. For every d≥1 there is M(A,K,d)≥1 such that every open U′⊂U with [U:U′]≤d satisfies [Z:B(U′)]≤M. This is the full finitely-generated-field form of ry25 Theorem 4.7. (ry25, Theorem 4.7 p260 and deduction from Proposition 4.8 pp 263–265).
 
 *Proof route.* Set W′=W∩U′. It is open in W and [W:W′]≤[U:U′]≤d. Apply the supported-image bound, then use B(W′)⊂B(U′)⊂Z to decrease the additive index.
 
@@ -1082,7 +1083,7 @@ Let K/ℚ be finitely generated, A/K with End_K=End_K̄, U its adelic image and 
 
 ### Dependencies
 
-Layer 7; AbelianSchemesAndArithmeticModuli A4.1, A6.7, A6.25 with Hom-specialization saturation; NeronModelsAndSemistableAbelianVarieties §6.0; ArithmeticGaloisRepresentations §§6.4a, 7.6; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6; number-field Tate comparison for the starting case of §8.1.
+Layer 7; AbelianSchemesAndArithmeticModuli A4.1, A6.7, A6.25, A6.40; NeronModelsAndSemistableAbelianVarieties §6.0; ArithmeticGaloisRepresentations §§6.4a, 7.6; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6; number-field Tate comparison for the starting case of §8.1.
 
 ## Downstream consumers
 
@@ -1102,9 +1103,9 @@ AbelianSchemesAndArithmeticModuli A3.9, A4.1, A5.1–A5.4 and A6.1–A6.14 own t
 
 ArakelovGeometryAndAbelianHeights §§3.4–3.5, 4.4, 5.9, 6.1–6.2, 6.5 own stable height, its identities and inequalities, elliptic j-height comparison, Zarhin's construction and the dimension-dependent lower bound. SuccessiveMinima §§0.1–0.2, 1.5 and 1.11 own Gram–Hadamard bounds, prescribed integral flags and simultaneous attainment of real body minima. GeometryOfNumbersAndQuadraticArithmetic §§0.2–0.3 own adapted integral bases and projection covolumes; §1.3 owns positivity of those minima and the upper half of Minkowski’s second theorem. HeightsAndUnits Layer 2, §2.1, owns the integral lattice basis with each vector bounded by its successive minimum, which prescribed flags alone do not bound. The integral symmetric-lattice carrier of IntegralLattices Layers 0–1 is supplied at the pins as `TauCeti.IntegralLattice`; its generic form, duality and index theory are consumed without a second carrier. These generic objects are not constructed again.
 
-EllipticCurveModularityPartII §6.0f owns the quadratic elliptic isogeny estimate over every number field, CM and non-CM; Layer 6 here consumes it and keeps only the j-height form. The same subsection owns the explicit Gaudron–Rémond period estimates on its route: the auxiliary-section, jet-norm and slope bounds of gr14 §§3 and 6 together with the multiplicity estimate used there, Nakamaye's estimate for a section vanishing to order gT along the whole tangent space at the origin, whose conclusion bounds T^(codim B) by a ratio of degrees (gr14 Proposition 6.1, p. 369, gr14 lines 1074–1082); the surface estimate for g=2 and c₁(L)²[A]≥10¹⁰ (gr14 Proposition 6.9, p. 380, gr14 lines 1606–1620); and the period graph in E²×E′² (gr14 Théorème 7.5, p. 385, gr14 lines 1813–1817). It also owns the minimal period subvariety A_ω of an abelian variety, in every dimension and for every tangent vector, together with its existence; the E²×E′² period graph is a theorem about one instance of A_ω. Section 2.1 consumes A_ω over ℚ̄ for periods. Layer 2 owns Bost's route to the Masser–Wüstholz period theorem in every dimension g≥1 and for every ample line: the normalized degree Δ_L of the minimal period subvariety A_ω, which §6.0f owns (§2.1); the multiplicity estimate for an arbitrary finite subscheme S, with vanishing on S^[g] and length(p(S)) in its conclusion (§2.2); interpolation along a hyperplane W at the origin and at the N translates iP (§2.3); and the period theorem, with constants depending only on g and the polarization degree (§2.4). These are different statements from those of §6.0f. Neither multiplicity estimate implies the other: §2.2 admits translated points and partial jets, while at the origin it counts the length binomial(T−1+c,c) of a neighbourhood of order T−1 in A/B, where Proposition 6.1 counts T^c, with c=codim B. Sections 2.3–2.4 carry unspecified constants and do not give the 10⁷d² rate, and Proposition 6.9 is a statement for g=2 alone. EllipticCurveModularityPartII is a supplier of Layers 2 and 6, so with a single direction of supply it consumes nothing from Layer 2 and is not a downstream consumer.
+EllipticCurveModularityPartII §6.0f owns the quadratic elliptic isogeny estimate over every number field, CM and non-CM; Layer 6 here consumes it and keeps only the j-height form. The same subsection owns the explicit Gaudron–Rémond period estimates on its route: the auxiliary-section, jet-norm and slope bounds of gr14 §§3 and 6 together with the multiplicity estimate used there, Nakamaye's estimate for a section vanishing to order gT along the whole tangent space at the origin, whose conclusion bounds T^(codim B) by a ratio of degrees (gr14 Proposition 6.1, p. 369); the surface estimate for g=2 and c₁(L)²[A]≥10¹⁰ (gr14 Proposition 6.9, p. 380); and the period graph in E²×E′² (gr14 Théorème 7.5, p. 385). It also owns the minimal period subvariety A_ω of an abelian variety, in every dimension and for every tangent vector, together with its existence; the E²×E′² period graph is a theorem about one instance of A_ω. Section 2.1 consumes A_ω over ℚ̄ for periods. Layer 2 owns Bost's route to the Masser–Wüstholz period theorem in every dimension g≥1 and for every ample line: the normalized degree Δ_L of the minimal period subvariety A_ω, which §6.0f owns (§2.1); the multiplicity estimate for an arbitrary finite subscheme S, with vanishing on S^[g] and length(p(S)) in its conclusion (§2.2); interpolation along a hyperplane W at the origin and at the N translates iP (§2.3); and the period theorem, with constants depending only on g and the polarization degree (§2.4). These are different statements from those of §6.0f. Neither multiplicity estimate implies the other: §2.2 admits translated points and partial jets, while at the origin it counts the length binomial(T−1+c,c) of a neighbourhood of order T−1 in A/B, where Proposition 6.1 counts T^c, with c=codim B. Sections 2.3–2.4 carry unspecified constants and do not give the 10⁷d² rate, and Proposition 6.9 is a statement for g=2 alone. EllipticCurveModularityPartII is a supplier of Layers 2 and 6, so with a single direction of supply it consumes nothing from Layer 2 and is not a downstream consumer.
 
-The matrix trace and determinant, finite-dimensional linear trace, semisimple-algebra structure and group indices are already in the library. The generic Frobenius norm product inequality and Gram/covolume identity are library supplies. PELModuli §M0.3 owns the reduced-trace order discriminant; §3.1 here instead uses the trace of the full regular representation, giving −16 rather than −1 on M₂(ℤ). ClassicalArithmeticCompletion §§7.4 and 7.21 own orders and overorders; no separate order carrier is built here. Tau Ceti's double-centralizer theorem, profinite-integer ring/product decomposition and finiteness of bounded-index open subgroups are already in the library at the pins. RepresentationTheory/SemisimpleAlgebras Layers 2–3 and 6 own their structural assembly and splitting-field theory; ClassFieldTheory Layer 10 owns the cohomological Brauer sequence; §3.4 consumes only the algebraic cyclic presentation of a division algebra over its number-field center, requested from that layer below, and no cohomological-to-algebraic comparison separately. ArithmeticGaloisRepresentations §§5.8, 6.4a, 7.6 own compact matrix-group analytic structure, finite Frattini detection and algebraic monodromy. NeronModelsAndSemistableAbelianVarieties §6.0 owns Serre independence and the torsion specialization comparisons. AutomorphicBundles B4.2, B4.9 and B5.1a (with B5.13 in genus one) own the cusp-form and analytic/algebraic carriers.
+The matrix trace and determinant, finite-dimensional linear trace, semisimple-algebra structure and group indices are already in the library. The generic Frobenius norm product inequality and Gram/covolume identity are library supplies. PELModuli §M0.3 owns the reduced-trace order discriminant; §3.1 here instead uses the trace of the full regular representation, giving −16 rather than −1 on M₂(ℤ). ClassicalArithmeticCompletion §§7.4 and 7.21 own orders and overorders; no separate order carrier is built here. Tau Ceti's double-centralizer theorem, profinite-integer ring/product decomposition and finiteness of bounded-index open subgroups are already in the library at the pins. RepresentationTheory/SemisimpleAlgebras Layers 2–3 and 6 own their structural assembly and splitting-field theory; ArithmeticGaloisDuality §R02.4.8 owns the cyclic maximal subfields of central division algebras over number fields; §3.4 consumes only that algebraic cyclic presentation, and no cohomological-to-algebraic comparison separately. ArithmeticGaloisRepresentations §§5.8, 6.4a, 7.6 own compact matrix-group analytic structure, finite Frattini detection and algebraic monodromy. NeronModelsAndSemistableAbelianVarieties §6.0 owns Serre independence and the torsion specialization comparisons. AutomorphicBundles B4.2, B4.9 and B5.1a (with B5.13 in genus one) own the cusp sections, their analytic realization and the algebraic Fourier–Jacobi expansion; SiegelModularForms §§2.2, 2.4 and 3.2 own the analytic Fourier expansion of a Siegel modular form, Koecher's principle and the cusp criterion at level one. AutomorphicBundles leaves the identification of its expansions with analytic Fourier series beyond rank one to its consumers; for scalar forms of level one in genus g≥2 that identification is part of the existence target of §2.5, and the fixed cusp family of §2.5 and its decay in §2.6 are owned here.
 
 AbelianSchemesAndArithmeticModuliPartII's Betti families and counting in isogeny classes are distinct downstream uses. Elliptic and surface open-image theorems, real multiplication images, and density/automorphy results are outside this roadmap.
 
@@ -1112,49 +1113,49 @@ AbelianSchemesAndArithmeticModuliPartII's Betti families and counting in isogeny
 
 ### From Mathlib
 
-Consume `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` from `Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean`, line 65: in a finite-dimensional real normed space with Haar measure and a countable lattice with fundamental domain F, a symmetric convex set of volume greater than 2^dim times the measure of F contains a nonzero lattice point. The strict inequality is retained. Consume `NumberField.absLogHeight₁` from `Mathlib/NumberTheory/Height/NumberField.lean`, line 145, for the absolute logarithmic Weil height of the elliptic j-invariant; its nonalgebraic junk case never occurs over a number field.
+Consume `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` from `Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean`: in a finite-dimensional real normed space with Haar measure and a countable lattice with fundamental domain F, a symmetric convex set of volume greater than 2^dim times the measure of F contains a nonzero lattice point. The strict inequality is retained. Consume `NumberField.absLogHeight₁` from `Mathlib/NumberTheory/Height/NumberField.lean`, for the absolute logarithmic Weil height of the elliptic j-invariant; its nonalgebraic junk case never occurs over a number field.
 
-Consume `Matrix.trace` from `Mathlib/LinearAlgebra/Matrix/Trace.lean`, `Matrix.det` from `Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`, `LinearMap.trace` from `Mathlib/LinearAlgebra/Trace.lean`, `LinearMap.mulLeft` from `Mathlib/Algebra/Module/LinearMap/Defs.lean`, and `LinearMap.toMatrix` on `Module.Basis`. Trace of left multiplication gives the regular trace also for a noncommutative algebra. `Subring`, `Submodule`, `Module.Finite`, `FiniteDimensional`, tensor products, `Convex`, `Bornology.IsBounded`, `MeasureTheory.volume`, `Real.sqrt` and `Real.rpow` supply the carriers of Layer 3. Lebesgue measure is ordinary real coordinate measure, with value one in dimension zero. `AddSubgroup.index` has the finite/infinite convention of `Mathlib/GroupTheory/Index.lean`. `Submodule.IsFullLattice` expresses finite integral generation and full rational span; `IsZLattice` expresses full real span with an explicit `[DiscreteTopology L]` argument; it does not bundle discreteness as a field. Semisimple decomposition uses `isSemisimpleRing_iff_pi_matrix_divisionRing` in `Mathlib/RingTheory/SimpleModule/WedderburnArtin.lean` with its division-ring and finite-dimensional algebra variants; The real matrix inequality, with the library Frobenius norm instance, is `Matrix.frobenius_norm_mul` in `Mathlib/Analysis/Matrix/Normed.lean`, line 657. In the commutative case use `Algebra.discr` from `Mathlib/RingTheory/Discriminant.lean`, line 67; the order discriminant above extends to noncommutative rings.
+Consume `Matrix.trace` from `Mathlib/LinearAlgebra/Matrix/Trace.lean`, `Matrix.det` from `Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean`, `LinearMap.trace` from `Mathlib/LinearAlgebra/Trace.lean`, `LinearMap.mulLeft` from `Mathlib/Algebra/Module/LinearMap/Defs.lean`, and `LinearMap.toMatrix` on `Module.Basis`. Trace of left multiplication gives the regular trace also for a noncommutative algebra. `Subring`, `Submodule`, `Module.Finite`, `FiniteDimensional`, tensor products, `Convex`, `Bornology.IsBounded`, `MeasureTheory.volume`, `Real.sqrt` and `Real.rpow` supply the carriers of Layer 3. Lebesgue measure is ordinary real coordinate measure, with value one in dimension zero. `AddSubgroup.index` has the finite/infinite convention of `Mathlib/GroupTheory/Index.lean`. `Submodule.IsFullLattice` expresses finite integral generation and full rational span; `IsZLattice` expresses full real span with an explicit `[DiscreteTopology L]` argument; it does not bundle discreteness as a field. Semisimple decomposition uses `isSemisimpleRing_iff_pi_matrix_divisionRing` in `Mathlib/RingTheory/SimpleModule/WedderburnArtin.lean` with its division-ring and finite-dimensional algebra variants; The real matrix inequality, with the library Frobenius norm instance, is `Matrix.frobenius_norm_mul` in `Mathlib/Analysis/Matrix/Normed.lean`. In the commutative case use `Algebra.discr` from `Mathlib/RingTheory/Discriminant.lean`; the order discriminant above extends to noncommutative rings.
 
 ### From Tau Ceti
 
-Consume `TauCeti.AlgebraicGeometry.AbelianVariety` (`TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`, line 95), `TauCeti.AlgebraicGeometry.AbelianVariety.End` (`End/Basic.lean`, line 83) and `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` (`Isogeny.lean`, line 61). The carrier bundles a proper geometrically integral group scheme over a field; IsIsogeny means finite and surjective, and End is the additive reindexing of native Hom with composition multiplication.
+Consume `TauCeti.AlgebraicGeometry.AbelianVariety` (`TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`), `TauCeti.AlgebraicGeometry.AbelianVariety.End` (`End/Basic.lean`) and `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny` (`Isogeny.lean`). The carrier bundles a proper geometrically integral group scheme over a field; IsIsogeny means finite and surjective, and End is the additive reindexing of native Hom with composition multiplication.
 
-Consume `TauCeti.Isogeny` from `TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/Basic.lean`, line 139, and `TauCeti.Isogeny.degree` from `TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/Degree.lean`, line 94, for native affine Weierstrass isogenies and their positive function-field degree, including inseparable degree. The elliptic acceptance statement uses algebraic-closure base change of nonsingular Weierstrass curves.
+Consume `TauCeti.Isogeny` from `TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/Basic.lean`, and `TauCeti.Isogeny.degree` from `TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/Degree.lean`, for native affine Weierstrass isogenies and their positive function-field degree, including inseparable degree. The elliptic acceptance statement uses algebraic-closure base change of nonsingular Weierstrass curves.
 
-Consume `TauCeti.IntegralLattice` from `TauCeti/LinearAlgebra/IntegralLattice/Basic.lean`, line 63: it bundles a full rational ℤ-lattice, a symmetric rational bilinear form and integrality on the lattice. It imposes neither nondegeneracy nor positivity; those remain explicit hypotheses.
+Consume `TauCeti.IntegralLattice` from `TauCeti/LinearAlgebra/IntegralLattice/Basic.lean`: it bundles a full rational ℤ-lattice, a symmetric rational bilinear form and integrality on the lattice. It imposes neither nondegeneracy nor positivity; those remain explicit hypotheses.
 
-Consume `ZLattice.covolume_sq_eq_det_gram` from `TauCeti/Algebra/Module/ZLattice/Covolume.lean`, line 42, for a full discrete lattice in a finite-dimensional real inner-product space with its canonical Borel volume. Its Gram determinant is 1 on the zero-dimensional lattice.
+Consume `ZLattice.covolume_sq_eq_det_gram` from `TauCeti/Algebra/Module/ZLattice/Covolume.lean`, for a full discrete lattice in a finite-dimensional real inner-product space with its canonical Borel volume. Its Gram determinant is 1 on the zero-dimensional lattice.
 
-For the finite faithful semisimple representation step consume `Subalgebra.centralizer_centralizer_of_isSemisimpleModule` and `AlgHom.centralizer_centralizer_range` from `TauCeti/RingTheory/Semisimple/DoubleCentralizer.lean`, in particular line 293: over a field K and finite K-module N, the image of a semisimple K-algebra in End_K(N) equals its double centralizer. The image, rather than an unfaithful source algebra, is recovered. This applies over ℚ_ℓ and ℤ/ℓ after the stated semisimplicity input.
+For the finite faithful semisimple representation step consume `Subalgebra.centralizer_centralizer_of_isSemisimpleModule` and `AlgHom.centralizer_centralizer_range` from `TauCeti/RingTheory/Semisimple/DoubleCentralizer.lean`; the second gives, for a field K and a finite K-module N, that the image of a semisimple K-algebra in End_K(N) equals its double centralizer. The image, rather than an unfaithful source algebra, is recovered. This applies over ℚ_ℓ and ℤ/ℓ after the stated semisimplicity input.
 
-Consume `TauCeti.zHat.ringEquivPiPadicInt`, its two continuity theorems and `TauCeti.zHat.tendsto_sum_idem` from `TauCeti/Topology/Algebra/Group/Profinite/ZHat/Decomposition.lean`. The ring structure on `Additive TauCeti.zHat` is the instance in `ZHat/Ring.lean`; the ℓ-adic component ring homomorphism is `TauCeti.zHat.component` in `ZHat/Component.lean`, line 70, characterized by its reductions modulo every ℓ^k, with continuity and surjectivity at lines 121 and 136. Prime idempotents are 1 in one component and 0 in every other component. For a compact topological group G with continuous multiplication and inverse and a finite set of topological generators, consume `TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq` from `TauCeti/Topology/Algebra/Group/OpenSubgroup/TopologicallyFinitelyGenerated.lean`, line 114; the finite union over indices 1,…,d gives finiteness for index at most d. Compactness and topological finite generation remain hypotheses.
+Consume `TauCeti.zHat.ringEquivPiPadicInt`, its two continuity theorems and `TauCeti.zHat.tendsto_sum_idem` from `TauCeti/Topology/Algebra/Group/Profinite/ZHat/Decomposition.lean`. The ring structure on `Additive TauCeti.zHat` is the instance in `ZHat/Ring.lean`; the ℓ-adic component ring homomorphism is `TauCeti.zHat.component` in `ZHat/Component.lean`, characterized by its reductions modulo every ℓ^k, with continuity `TauCeti.zHat.continuous_component` and surjectivity `TauCeti.zHat.component_surjective`. Prime idempotents are 1 in one component and 0 in every other component. For a compact topological group G with continuous multiplication and inverse and a finite set of topological generators, consume `TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq` from `TauCeti/Topology/Algebra/Group/OpenSubgroup/TopologicallyFinitelyGenerated.lean`; the finite union over indices 1,…,d gives finiteness for index at most d. Compactness and topological finite generation remain hypotheses.
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
 A3.9 gives the rational Rosati anti-involution and its adjoint convention; integral preservation is used under a principal polarization. A3.3–A3.5 give finite-flat quotients, divisibility by torsion and dual isogenies. A3.11 gives, over an algebraically closed field and for an ample L, an isogeny u:A→A₀ of degree h⁰(L) to a principally polarized A₀ with L≅u*L₀, built from a maximal isotropic subgroup scheme of K(L) with a splitting of the theta extension, and descended with L₀ to a finite field of definition; for a polarization of map-degree δ=h⁰(L)² the quotient has degree √δ. A3.11 bounds no degree of that field of definition; §2.8 states that bound. A4.1 gives the integral Tate module, its finite-level reductions and continuous Galois action. A2.4 gives χ(L)=c₁(L)^g/g! for every line bundle L, and H^i(A,L)=0 for i>0 and h⁰(A,L)=χ(L)>0 for ample L, in every dimension g≥0. A5.1 gives V/Λ, the rank-2g lattice and Betti–Tate comparison; A5.2–A5.4 give the stated Riemann form and normalized intersection degree. A6.1 and A6.6 give degree, rational degree and its homogeneous law; A6.4–A6.8 give simple Hom spaces, reducibility, finite free Hom and semisimplicity; A6.10–A6.14 give the abelian characteristic polynomial, trace and Rosati positivity. A6.20 defines all geometric Hom over k(A[3],B[3]); A6.22 gives coefficient Hom and its units; A6.25 gives relative Hom rigidity and extension over a normal base.
 
-What AbelianSchemesAndArithmeticModuli must provide (gap:hom-specialization-saturation): For abelian schemes over a connected normal characteristic-zero variety, the cokernel of the A6.25(1) specialization map on geometric Hom is torsion-free, compatibly with every finite étale torsion realization.
+A6.40 gives, for abelian schemes A,B over a connected locally Noetherian base S, a geometric point s̄ of S and n≥1 invertible on S, that the cokernel of the injective specialization Hom_S(A,B)→Hom(A_s̄,B_s̄) of A6.25(1) has no n-torsion, compatibly with restriction to n-torsion; over a base of characteristic zero the cokernel is torsion-free, and over a normal base A6.25(2) identifies Hom_S(A,B) with the Hom of the generic fibres.
 
-### From TauCetiRoadmap.ArakelovGeometryAndAbelianHeights
+### From TauCetiRoadmap.ArakelovGeometryAndAbelianHeights and TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.SlopesOfHermitianVectorBundles
 
 Sections 3.4–3.5 give stable height, invariance under finite base change, products and duality. Section 4.4 gives |h_F(A)−h_F(B)|≤½log deg f for an isogeny f:A→B. Section 5.9 gives h_F(E)≤h(j(E))/12+3. Sections 6.1–6.2 give Zarhin's principal polarization over k with both multipliers 8; §6.5 gives the dimension-dependent lower height bound used to separate simple-factor heights. These statements apply to the native abelian carriers and use the supplier's Faltings normalization.
 
-Sections 5.7–5.8 give the modular-origin/theta height, its comparison with stable height and Masser’s matrix lemma; §2.7 fixes metric shifts. Section 2.5 above proves the lower bound for a nonzero fixed cusp value from these height inputs.
+Sections 5.7–5.8 give the modular-origin/theta height, its comparison with stable height and Masser’s matrix lemma; §2.7 fixes metric shifts. Section 5.0b gives the minimal compactification A_g^* over ℤ with an ample line pulling back to a power of the Hodge line, used for the cusp family of §2.5. Section 2.5 above proves the lower bound for a nonzero fixed cusp value from these height inputs.
 
-The following slope conventions use normalized degree and all complex embeddings, counting conjugate embeddings separately (gr14 §3.2, pp. 358–359, gr14 lines 607–639; §6.8, p. 377, gr14 lines 1432–1441; bost95 §4.3, pp. 131–132).
+The following slope conventions use normalized degree and all complex embeddings, counting conjugate embeddings separately (gr14 §3.2, pp. 358–359; §6.8, p. 377; bost95 §4.3, pp. 131–132).
 
-What ArakelovGeometryAndAbelianHeights must provide (gap:hermitian-maximal-slope-existence): For a nonzero Hermitian vector bundle Ē over O_K, μ̂_max(Ē)=max_F deĝ(F̄)/([K:ℚ] rank F), over nonzero saturated subbundles with induced metrics, is attained and invariant under finite scalar extension with pulled-back lattices and metrics; for e∈E_K nonzero, −h_Ē(e)≤μ̂_max(Ē), with h the normalized adelic vector height.
+RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §2.1 gives, for a nonzero Hermitian vector bundle Ē over O_K, that μ̂_max(Ē)=max_F deĝ(F̄)/([K:ℚ] rank F), over nonzero saturated subbundles with induced metrics, is attained, and that −h_Ē(e)≤μ̂_max(Ē) for e∈E_K nonzero, with h the normalized adelic vector height; its §3.5 gives invariance of μ̂_max under finite scalar extension with pulled-back lattices and metrics.
 
-What ArakelovGeometryAndAbelianHeights must provide (gap:hermitian-symmetric-power-slope): For a Hermitian bundle Ē of rank r≥1 and every integer n≥0, with the induced quotient Hermitian norms on SymⁿĒ, μ̂_max(SymⁿĒ)≤n(μ̂_max(Ē)+2 log r).
+RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §4.5 (b2) gives, for a Hermitian bundle Ē of rank r≥1 and every integer n≥0, with the quotient Hermitian norms of its §1.3a on SymⁿĒ, μ̂_max(SymⁿĒ)≤n(μ̂_max(Ē)+log r+(r(r−1)/2)log 2). The constant depends only on r, which is all that Bost's route uses (bost95 Proposition A.4, p. 149), and equals 2 log r for r≤2.
 
-What ArakelovGeometryAndAbelianHeights must provide (gap:hermitian-morphism-slope): For a nonzero K-linear map φ:E_K→F_K between nonzero Hermitian bundles, μ̂_min(Ē)≤μ̂_max(F̄)+h(φ), where μ̂_min(Ē)=−μ̂_max(Ē∨) and h(φ) is the normalized sum of log operator norms at all places, using the integral lattice norms at finite places.
+RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §2.4 (a) gives, for a nonzero K-linear map φ:E_K→F_K between nonzero Hermitian bundles, μ̂_min(Ē)≤μ̂_max(F̄)+h(φ), where μ̂_min(Ē)=−μ̂_max(Ē∨) by its §2.2 and h(φ) is the normalized sum of log operator norms at all places of its §1.3, using the integral lattice norms at finite places.
 
-What ArakelovGeometryAndAbelianHeights must provide (gap:hermitian-metric-rescaling): with ArakelovGeometryAndAbelianHeights §1.3’s degree-rescaling law (the rescaling ‖·‖↦e^(−c)‖·‖ adds r[K:ℚ]c to the degree of a rank-r bundle), multiplying every archimedean squared norm on a nonzero Hermitian bundle by c₀>0, with the finite lattices fixed, changes μ̂_max by −½ log c₀, since every saturated subbundle is rescaled by the same factor; the maximal-slope consequence uses the degree law of §1.3.
+RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §2.1 gives that multiplying every archimedean squared norm on a nonzero Hermitian bundle by c₀>0, with the finite lattices fixed, changes μ̂_max by −½ log c₀: every saturated subbundle is rescaled by the same factor, and ArakelovGeometryAndAbelianHeights §1.3’s degree-rescaling law (the rescaling ‖·‖↦e^(−c)‖·‖ adds r[K:ℚ]c to the degree of a rank-r bundle) gives the maximal-slope consequence.
 
-What ArakelovGeometryAndAbelianHeights must provide (gap:semistable-abelian-tangent-metric): For a polarized abelian variety (A,L)/K, use the integral tangent lattice of its Néron model and the Riemann metric after a finite semistable extension; this Hermitian tangent bundle, its dual and their symmetric powers pull back isometrically under further finite extensions, so their normalized slopes are independent of the chosen semistable extension.
+ArakelovGeometryAndAbelianHeights §3.7 gives, for a polarized abelian variety (A,L)/K, the integral tangent lattice of its Néron model with the Riemann metric after a finite semistable extension; this Hermitian tangent bundle, its dual and their symmetric powers pull back isometrically under further finite extensions, so their normalized slopes are independent of the chosen semistable extension.
 
-What ArakelovGeometryAndAbelianHeights must provide (gap:cubist-model-symmetric-ample): Extend the §5.8 Moret–Bailly construction from the symmetric principally polarizing line to every symmetric ample line L on an abelian variety A of dimension g≥1 over a number field K: after a finite extension K′/K there are a smooth separated semistable group scheme model π:𝒜→Spec O_K′, possibly with disconnected fibres, and a cubist Hermitian extension ℒ of L rigidified at zero, whose curvature at each complex place is the translation-invariant form of the Riemann form of L, such that for every n≥1 the pushforward π_*ℒ^⊗n with the L² metric for probability Haar measure is a semistable Hermitian vector bundle of rank ρ=χ(L^⊗n)=n^gχ(L) satisfying the §5.8 degree identity deĝ(π_*ℒ^⊗n)/(ρ[K′:ℚ])=−½h_Del(A)+¼ log(ρ/(2π)^g), with h_Del(A)=h_F(A)+(g/2)log π the Deligne normalization of §2.7, the height of algebraic points defined by ℒ is the Néron–Tate height of L, and all of these data pull back isometrically under further finite extension (bost95 §4.2, Théorème 4.2 and the following remarks, pp. 128–130, bost95 lines 398–453).
+Section 5.10 gives, for every symmetric ample line L on an abelian variety A of dimension g≥1 over a number field K, after a finite extension K′/K, a smooth separated semistable group scheme model π:𝒜→Spec O_K′, possibly with disconnected fibres, and a cubist Hermitian extension ℒ of L rigidified at zero, whose curvature at each complex place is the translation-invariant form of the Riemann form of L, such that π_*ℒ with the L² metric for probability Haar measure is a Hermitian vector bundle of rank ρ=χ(L) with deĝ(π_*ℒ)/(ρ[K′:ℚ])=−½h_Del(A)+¼ log(ρ/(2π)^g), where h_Del(A)=h_F(A)+(g/2)log π is the Deligne normalization of its §2.7. The points of K(L) act on π_*ℒ by isometric automorphisms which on the generic fibre give the irreducible action of the theta group on H⁰(A,L), and all of these data pull back isometrically under further finite extension. Applied to L^⊗n it gives rank ρ=n^gχ(L). RiemannHypothesisForDirichletLFunctions/SlopesOfHermitianVectorBundles §3.4 (ii) then makes the section lattice semistable: its first Harder–Narasimhan step is a nonzero subspace stable under these isometries, hence everything (bost95 §4.2, Théorème 4.2 and the following remarks, pp. 128–130).
 
 **Checks.**
 
@@ -1163,7 +1164,7 @@ What ArakelovGeometryAndAbelianHeights must provide (gap:cubist-model-symmetric-
 - Rescale squared norms of the trivial line by 4. Its slope becomes −log 2; on the dual it becomes +log 2. Thus L↦L⁴ multiplies tangent lengths by 2 and raises the cotangent slope by log 2, matching the tangent-height scaling Check of §2.3. Symmetrization L↦L⊗[−1]*L doubles the Riemann form, so it multiplies squared tangent norms by 2 and lowers each tangent slope by ½ log 2.
 - For the trivial rank-two bundle ℤ² with the standard metric, the quotient norm on Sym²(ℤ²) gives e₁², e₁e₂, e₂² squared norms 1, ½, 1: the shortest lift of e₁e₂ is (e₁⊗e₂+e₂⊗e₁)/2. These three lines are orthogonal, so μ̂_max(Sym²)=−½ log ½=(log 2)/2≈0.3466, and the bound reads (log 2)/2≤2(0+2 log 2)=4 log 2≈2.7726. Giving every monomial unit norm would wrongly give slope 0. Under a degree-two scalar extension both degree and field degree double, leaving the normalized slope (log 2)/2.
 - On the Gaussian elliptic curve with principal Riemann metric, tangent period 1 has length 1. After L↦L⁴ its length is 2 and the cotangent norm is halved. A Néron lattice before semistable extension is not substituted for the pulled-back semistable lattice.
-- On a product E₁×E₂ of elliptic curves, the symmetric line pr₁*O(0)⊗pr₂*O(2[0]) has type (1,2): χ=2, self-intersection c₁(L)²=4 and polarization map-degree 4, against 1, 2 and 1 for the principal product line. Its nth power has type (n,2n) and symmetrization gives type (2,4), so no power is principal and §5.8 alone does not cover it. The cubist-model contract gives π_*ℒ^⊗n rank 2n² and normalized degree −½h_Del+¼ log(2n²/(2π)²), exceeding the principal value at rank n² by ¼ log 2.
+- On a product E₁×E₂ of elliptic curves, the symmetric line pr₁*O(0)⊗pr₂*O(2[0]) has type (1,2): χ=2, self-intersection c₁(L)²=4 and polarization map-degree 4, against 1, 2 and 1 for the principal product line. Its nth power has type (n,2n) and symmetrization gives type (2,4), so no power is principal and §5.8 alone does not cover it. Section 5.10, applied to its nth power, gives a section lattice of rank 2n² and normalized degree −½h_Del+¼ log(2n²/(2π)²), exceeding the principal value at rank n² by ¼ log 2.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -1191,17 +1192,17 @@ Use the main-branch Layers 2–3 for the block/simple-module dictionary and fini
 
 Sections 7.4 and 7.21 supply full finite-module orders in finite-dimensional algebras, overorders and maximality over an integrally closed Noetherian base. Here the base is ℤ and the rational algebra is semisimple; §3.1 uses an ordinary `Subring` with finite integral basis and full rational span to express that supplied notion, without a separate carrier.
 
-### From TauCetiRoadmap.ClassFieldTheory
+### From TauCetiRoadmap.ArithmeticGaloisDuality
 
-Main-branch Layer 10 states the global Brauer sequence and the sum of local invariants for every number field, at all finite and infinite places, in continuous Galois cohomology. Section 3.4 consumes only the algebraic consequence requested below, for division algebras of every index, including odd index; the passage from cohomological classes to algebras, and its compatibility with change of ground field, belong to the fulfilment of that request and are not consumed separately here. The division-algebra index is the algebraic index from RepresentationTheory/SemisimpleAlgebras Layer 6.
-
-What ClassFieldTheory must provide (gap:cyclic-maximal-subfield): Every finite-dimensional central division algebra over a number field F has a cyclic maximal subfield E/F of degree equal to its index and a cyclic presentation with a nonzero twisting parameter.
+Section R02.4.8 gives, for every finite-dimensional central division algebra D of degree n over a number field F, a maximal subfield E⊂D that is cyclic of degree n over F and, for a generator σ of Gal(E/F), u∈Dˣ with uxu⁻¹=σ(x) for x∈E, D=E⊕uE⊕…⊕u^(n−1)E and uⁿ=a∈Fˣ. Section 3.4 consumes only this algebraic presentation, for division algebras of every index, including odd index; the passage through the cohomological Brauer sequence of ClassFieldTheory Layer 10 and the cyclic extensions of §R02.4.7 belongs to the proof of §R02.4.8 and is not consumed separately here. The division-algebra index is the algebraic index from RepresentationTheory/SemisimpleAlgebras Layer 6.
 
 ### From TauCetiRoadmap.AutomorphicBundles
 
-B4.2 gives cusp sections and B4.9 identifies their algebraic and classical analytic realizations. B5.1a, which is §12.2 in the supplier’s own numbering, `ScalarFourierJacobi.torsorDescription`, gives the torsor-level description of the scalar Fourier–Jacobi expansion on the PEL toroidal model; the expansion itself is the `HodgeLineFJ` construction of ShimuraCompactifications §7.15, consumed there, and it carries the rational Fourier coefficients of a scalar Siegel form in every genus; B5.13, the Tate and analytic q-expansion comparison, is its rank-one case and applies only for g=1. The fixed scalar family below uses determinant weight and rational Fourier coefficients.
+B4.2 gives cusp sections and B4.9 identifies their algebraic and classical analytic realizations. B5.1a, which is §12.2 in the supplier’s own numbering, `ScalarFourierJacobi.torsorDescription`, gives the torsor-level description of the scalar Fourier–Jacobi expansion on the PEL toroidal model at neat level; the expansion itself is the `HodgeLineFJ` construction of ShimuraCompactifications §7.15, consumed there. This is an algebraic expansion: AutomorphicBundles does not identify it with the analytic Fourier series of a Siegel form beyond rank one, and for g≥2 that identification, for scalar forms of level one, is part of the existence target of §2.5. B5.13, the Tate and analytic q-expansion comparison, is the rank-one case and is used only for g=1. The fixed scalar family of §2.5 uses determinant weight and rational Fourier coefficients; that family, with no common zero on Siegel space, and its decay |u(x+iy)|≤M exp(−πδ tr y) whenever y≥δdiag(y) and every y_i≥δ, are targets of §§2.5–2.6, built from these cusp sections and expansions, from the analytic expansion of SiegelModularForms and from ArakelovGeometryAndAbelianHeights §§5.0a–5.0b.
 
-What AutomorphicBundles must provide (gap:fixed-siegel-cusp-family): For every g≥1 choose a common positive weight and a finite rational Fourier-normalized scalar Siegel cusp family with no common zero on Siegel space, together with its analytic trivialization and for each 0<δ≤1 positive constants M,c depending only on g,δ and the family such that |u(x+iy)|≤M exp(−c tr y) for every member whenever y≥δdiag(y) and every y_i≥δ.
+### From TauCetiRoadmap.SiegelModularForms
+
+Section 2.2 gives, for a holomorphic function on H_g invariant under τ↦τ+S for every integral symmetric S, the expansion Σ_T a(T)e(tr(Tτ)) over half-integral T, absolutely and locally uniformly convergent, with unique coefficients; for g=1 it is Mathlib's q-expansion. Section 2.4, Koecher's principle, puts the coefficients of a form for an arithmetic group on positive semidefinite T when g≥2. Section 3.2 shows that a form for Sp_2g(ℤ) is a cusp form iff a(T)=0 for every singular T≥0, and identifies, at level one in scalar weight, its cusp forms with those of LevelOneAutomorphicFormsForClassicalGroups §6.1, which are read through AutomorphicBundles §11.9 (B4.9). Sections 2.5 and 2.6 here use these for the forms of the fixed family: the expansion and its support on positive definite T in the decay estimate, and uniqueness of coefficients in the comparison of §2.5.
 
 ### From TauCetiRoadmap.FaltingsFinitenessAndIsogenyTheorems
 
@@ -1219,7 +1220,7 @@ Section 5.8, Compact subgroup charts, gives the closed-subgroup theorem for comp
 
 ### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarieties
 
-Section 6.0 gives finite-extension Serre independence, with adelic image a product of local groups of connected Zariski closure, and Noot's torsion specialization comparisons over a normal geometrically irreducible model. All finite torsion levels are identified compatibly. A selected auxiliary prime can have full specialized image. InverseGaloisAndArithmeticFundamentalGroups IG.2.4 and IG.2.6 supply Hilbertianity of number fields and rational function fields, finite-extension permanence and the finite full-group specialization used in that route, including the constant-field part; §6.0 imports Hilbertianity of finitely generated characteristic-zero fields from IG.2.8 and owns the Noether-normalization bridge to closed points with connected fibre. Section 8.2 adds integral End preservation using §8.1 and the saturation contract.
+Section 6.0 gives finite-extension Serre independence, with adelic image a product of local groups of connected Zariski closure, and Noot's torsion specialization comparisons over a normal geometrically irreducible model. All finite torsion levels are identified compatibly. A selected auxiliary prime can have full specialized image. InverseGaloisAndArithmeticFundamentalGroups IG.2.4 and IG.2.6 supply Hilbertianity of number fields and rational function fields, finite-extension permanence and the finite full-group specialization used in that route, including the constant-field part; §6.0 imports Hilbertianity of finitely generated characteristic-zero fields from IG.2.8 and owns the Noether-normalization bridge to closed points with connected fibre. Section 8.2 adds integral End preservation using §8.1 and AbelianSchemesAndArithmeticModuli §A6.40.
 
 ### From TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups
 
@@ -1251,9 +1252,9 @@ IG.2.4 gives Hilbert subsets, Hilbertianity of number fields and of rational fun
 
 - **bost95**: Jean-Benoît Bost, [Périodes et isogénies des variétés abéliennes sur les corps de nombres](https://www.numdam.org/item/SB_1994-1995__37__115_0.pdf). Astérisque 237 (1996), exp. 795, pp. 115–161 (1995 lecture).
 
-- **mw93-periods**: David Masser and Gisbert Wüstholz, [Periods and minimal abelian subvarieties](https://annals.math.princeton.edu/1993/137-2/p05). Annals 137 (1993),407–458. Cited by its theorem locators; the period-theorem restatement is mw94-preprint, §4, internal p. 6, mw94-preprint line 228.
+- **mw93-periods**: David Masser and Gisbert Wüstholz, [Periods and minimal abelian subvarieties](https://annals.math.princeton.edu/1993/137-2/p05). Annals 137 (1993),407–458. Cited by its theorem locators; the period-theorem restatement is mw94-preprint, §4, internal p. 6.
 
-- **mw95-refine**: David Masser and Gisbert Wüstholz, [Refinements of the Tate conjecture for abelian varieties](https://www.degruyterbrill.com/document/doi/10.1515/9783110889437.211/pdf). In Abelian varieties, de Gruyter (1995), chapter beginning p211. Cited by Theorems 1–2 and Corollary 1, pp. 211–224; the simultaneous residual application is ry25 lines 483, 548.
+- **mw95-refine**: David Masser and Gisbert Wüstholz, [Refinements of the Tate conjecture for abelian varieties](https://www.degruyterbrill.com/document/doi/10.1515/9783110889437.211/pdf). In Abelian varieties, de Gruyter (1995), chapter beginning p211. Cited by Theorems 1–2 and Corollary 1, pp. 211–224; the simultaneous residual application is the number-field case of the proof of ry25 Theorem 4.7, pp. 261–262.
 
 - **igusa**: Jun-ichi Igusa, [Theta Functions](https://doi.org/10.1007/978-3-642-65315-5). Springer (1972). Cited by locator as an uncertified publisher source.
 
