@@ -584,7 +584,7 @@ Prove:
 Prove that an exchangeable law is dissociated if and only if it has a symmetric coding not
 depending on `U_∅`. Then prove the decomposition: every exchangeable law is the mixture, over
 `U_∅`, of the dissociated laws of the codings with `U_∅` frozen. This follows Tau Ceti's
-two-dimensional proofs (`ae_map_jointArray_eq_of_jointlyDissociated`,
+two-dimensional proofs (`AldousHoover.ae_map_jointArray_eq_of_jointlyDissociated`,
 `JointlyExchangeable.exists_dissociated_coding`). A dissociated law equals almost every
 component of its own decomposition.
 
@@ -778,7 +778,7 @@ The following are outside this roadmap:
 - `AldousHoover.jointArray`, `AldousHoover.noiseMeasure`,
   `jointlyExchangeable_iff_exists_map_jointArray_eq`
   (`Probability/Exchangeability/Arrays/AldousHoover/Joint/Representation.lean`);
-  `JointlyDissociated`, `ae_map_jointArray_eq_of_jointlyDissociated`,
+  `JointlyDissociated`, `AldousHoover.ae_map_jointArray_eq_of_jointlyDissociated`,
   `JointlyExchangeable.exists_dissociated_coding`, `jointlyDissociated_iff_ergodicSMul`,
   `jointlyDissociated_iff_mem_extremePoints` (`Probability/Exchangeability/Arrays/`).
 - `RelationalConfiguration` (`ModelTheory/RelationalConfiguration/Basic.lean`);
