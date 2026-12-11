@@ -1,11 +1,11 @@
 # Roadmap: the Segal–Bargmann space and coherent states
 
 **Summary.** The Segal–Bargmann (Fock) space consists of the entire functions `G` on `ℂ` with
-`∫ |G|² dγ < ∞` for the Gaussian probability measure `dγ = π⁻¹ e^{−|ζ|²} dζ`.
-SpecialFunctionsAffineHeisenbergGroups fixes this measure and the Bargmann kernel, states that the
-monomials `ζⁿ/√(n!)` are orthonormal and that their closed span is the space of square-integrable
-entire functions, and gives the Bargmann transform as an isometry of `L²(ℝ)` onto it that sends the
-`n`-th Hermite function `hₙ` to `ζⁿ/√(n!)`. This roadmap develops the analysis of the space and the
+`∫ |G|² dγ < ∞` for the Gaussian probability measure `dγ = π⁻¹ e^{−|ζ|²} dζ`, the standard
+complex Gaussian law. SpecialFunctionsAffineHeisenbergGroups states that the monomials `ζⁿ/√(n!)`
+are orthonormal and that their closed span is the space of square-integrable entire functions, and
+gives the Bargmann transform as an isometry of `L²(ℝ)` onto it that sends the `n`-th Hermite
+function `hₙ` to `ζⁿ/√(n!)`. This roadmap develops the analysis of the space and the
 coherent states on top of that. Its headline results are these.
 
 - **Taylor coefficients and point evaluations.** An entire `G = Σ aₙ ζⁿ` is square integrable
@@ -29,11 +29,15 @@ coherent states on top of that. Its headline results are these.
   bounded operator `U` with `U hₙ = e^{−it(n+½)} hₙ` for all `n` (the oscillator evolution)
   satisfies `B(Uf)(ζ) = e^{−it/2} Bf(e^{−it} ζ)` and `U ψ_α = e^{−it/2} ψ_{e^{−it}α}`.
 
-The roadmap builds on SpecialFunctionsAffineHeisenbergGroups, whose Fock measure, Bargmann kernel
-and Bargmann isometry it uses; on Tau Ceti's Hermite functions and the generating function of the
-Hermite polynomials; and on QuantumHarmonicOscillator, whose abstract ladder theorem the creation
-and annihilation operators here instantiate and whose description of `e^{−itH}` by its action on
-the Hermite functions is the hypothesis of the last theorem. The Fock model in several variables belongs to ThetaKernelsForUnitaryDualPairs.
+The roadmap builds on SpecialFunctionsAffineHeisenbergGroups, whose Bargmann isometry it uses; on
+Tau Ceti's standard complex Gaussian law, which is the measure `γ`; on Tau Ceti's Hermite functions
+and their generating function, which is the Bargmann kernel and which Tau Ceti expands in the
+Hermite functions at every point; and on QuantumHarmonicOscillator, whose abstract ladder theorem
+the creation and annihilation operators here instantiate and whose description of `e^{−itH}` by its
+action on the Hermite functions is the hypothesis of the last theorem. Tau Ceti's Fock model of the
+Weil representation of the unitary groups `U(p, q)`, a space of integrable functions in any number
+of variables, has the Fischer pairing of polynomials and their density;
+ThetaKernelsForUnitaryDualPairs treats the Fock model of a real symplectic space of any dimension.
 
 Layer 1 treats the Gaussian space of entire functions: Taylor coefficients and the reproducing
 kernel. Layer 2 treats multiplication by `ζ` and differentiation on their natural domains. Layer 3
@@ -41,11 +45,13 @@ treats the Bargmann transform pointwise and the coherent states on the line.
 
 ## Conventions
 
-- **Measure and inner products.** `γ = fockMeasure = π⁻¹ e^{−|ζ|²} dζ`, Lebesgue measure on `ℂ`
-  with that density, copied verbatim from SpecialFunctionsAffineHeisenbergGroups 3.4 (it is `µ_t`
-  of Hall, Definition 3.3, at `t = 1`). Inner products are conjugate-linear in the first slot,
-  `⟨F, G⟩ = ∫ conj(F) G dγ`. The Segal–Bargmann space is not given a name here: a statement about
-  it is a statement about an entire `G` with `MemLp G 2 fockMeasure`, or about an element of
+- **Measure and inner products.** `γ` is Tau Ceti's standard proper complex Gaussian law
+  `TauCeti.Probability.properComplexGaussianScalar`, which is Lebesgue measure on `ℂ` with density
+  `π⁻¹ e^{−|ζ|²}` (`TauCeti.Probability.properComplexGaussianScalar_eq_withDensity`). It is the
+  measure `fockMeasure` of SpecialFunctionsAffineHeisenbergGroups 3.4, defined there by that
+  density, and `µ_t` of Hall, Definition 3.3, at `t = 1`. Inner products are conjugate-linear in the
+  first slot, `⟨F, G⟩ = ∫ conj(F) G dγ`. The Segal–Bargmann space is not given a name here: a
+  statement about it is a statement about an entire `G` with `MemLp G 2 γ`, or about an element of
   `L²(γ)` with an entire representative.
 - **Taylor coefficients.** For entire `G`, `aₙ(G) = G⁽ⁿ⁾(0)/n!`, Mathlib's
   `iteratedDeriv n G 0 / n!`, so `G(ζ) = Σ aₙ(G) ζⁿ` for every `ζ`
@@ -53,14 +59,18 @@ treats the Bargmann transform pointwise and the coherent states on the line.
 - **Hermite functions.** `hₙ = TauCeti.hermiteFunction n`,
   `hₙ(u) = Heₙ(√2 u) e^{−u²/2}/√(n! √π)` with Mathlib's probabilists' `Polynomial.hermite`, and
   `TauCeti.hermiteFunctionLp ℂ n` its class in complex `L²(ℝ)`.
-- **Bargmann kernel and transform.** `bargmannKernel ζ u = π^{−1/4} exp(−ζ²/2 + √2 ζu − u²/2)`,
-  copied verbatim from SpecialFunctionsAffineHeisenbergGroups 3.4; it is the kernel of Hall,
-  Theorem 6.2, at `ħ = 1`. For a function `f` on `ℝ`, `bargmannTransform f ζ` is the integral
-  `∫ bargmannKernel ζ u f(u) du` (Mathlib's Bochner integral, `0` where it does not converge).
+- **Bargmann kernel and transform.** The Bargmann kernel is Tau Ceti's generating function of the
+  Hermite functions, `G_ζ(u) = TauCeti.coherentState ζ u = π^{−1/4} exp(−ζ²/2 + √2 ζu − u²/2)`
+  (written there with the factor `1/√√π = π^{−1/4}`). It is the Bargmann kernel of
+  SpecialFunctionsAffineHeisenbergGroups 3.4 and the kernel of Hall, Theorem 6.2, at `ħ = 1`. For a
+  function `f` on `ℝ`, `bargmannTransform f ζ` is the integral `∫ G_ζ(u) f(u) du` (Mathlib's
+  Bochner integral, `0` where it does not converge).
 - **Coherent states.** `coherentState α` is the class in `L²(ℝ)` of
-  `u ↦ e^{−|α|²/2} bargmannKernel α u = π^{−1/4} exp(−u²/2 + √2 αu − α²/2 − |α|²/2)`. It is
-  labelled so that `B ψ_α = e^{−|α|²/2} e^{αζ}` (Layer 3 Examples) and the annihilation operator
-  has eigenvalue `α` on it. `fockKernel w` is the class in `L²(γ)` of `ζ ↦ e^{ζ w̄}`; the two are
+  `u ↦ e^{−|α|²/2} G_α(u) = π^{−1/4} exp(−u²/2 + √2 αu − α²/2 − |α|²/2)`, square integrable
+  because `G_α` is (`TauCeti.memLp_two_coherentState`). Tau Ceti's `TauCeti.coherentState α` is
+  the unnormalised function `G_α`; `coherentState α` is the unit vector `ψ_α`. It is labelled so
+  that `B ψ_α = e^{−|α|²/2} e^{αζ}` (Layer 3 Examples) and the annihilation operator has
+  eigenvalue `α` on it. `fockKernel w` is the class in `L²(γ)` of `ζ ↦ e^{ζ w̄}`; the two are
   related by `ψ_α ↦ e^{−|α|²/2} K_ᾱ` under `B`.
 - **Ladder operators.** On the line `a = (u + d/du)/√2` and `a† = (u − d/du)/√2`, as Tau Ceti's
   `TauCeti.hermiteAnnihilationCLM` and `TauCeti.hermiteCreationCLM` on real Schwartz space and as
@@ -86,20 +96,10 @@ Prove `memLp_two_fockMeasure_iff`: for entire `G`,
 
 (Proved here; Hall, §3.2, Step 2, computes `‖ζⁿ‖² = n!`.)
 
-Route. Write `aₙ = aₙ(G)`. In polar coordinates (`integral_comp_polarCoord_symm`, with
-`Complex.volume_preserving_equiv_real_prod` and the density formula
-`integral_withDensity_eq_integral_toReal_smul`), `∫_{|ζ|<R} |G|² dγ` is
-`π⁻¹ ∫_0^R r e^{−r²} ∫_0^{2π} |G(re^{iθ})|² dθ dr`. On the circle of radius `r` the Taylor series
-`Σ aₙ rⁿ e^{inθ}` converges absolutely and uniformly, so the inner integral is
-`2π Σ |aₙ|² r^{2n}` (orthogonality of `e^{inθ}` on `[0, 2π]`). All terms are nonnegative, so by
-monotone convergence in `r` and then in `R`, `∫ |G|² dγ = Σ |aₙ|² · 2 ∫_0^∞ r^{2n+1} e^{−r²} dr`
-in `[0, ∞]`, and `2 ∫_0^∞ r^{2n+1} e^{−r²} dr = n!` (Gamma integral). `G` is continuous, so it is
-square integrable exactly when this extended sum is finite, which gives both clauses.
-
-Polarization. For entire square-integrable `F₁`, `F₂`, apply the second clause to the entire
-square-integrable `F₁ + iᵏ F₂` (`k = 0, 1, 2, 3`) and use the polarization identity on both sides:
-`⟨F₁, F₂⟩ = Σ n! conj(aₙ(F₁)) aₙ(F₂)`, an absolutely convergent series. In particular
-`⟨ζᵐ, F⟩ = m! a_m(F)`. Layers 1–2 use this consequence of 1.1 under the name "polarization of 1.1".
+*Needs:* Mathlib `Complex.hasSum_taylorSeries_of_entire`, `integral_comp_polarCoord_symm`,
+`Complex.volume_preserving_equiv_real_prod`, `integral_withDensity_eq_integral_toReal_smul`;
+Tau Ceti `TauCeti.Probability.properComplexGaussianScalar_eq_withDensity`,
+`TauCeti.Probability.integral_norm_rpow_properComplexGaussianScalar`.
 
 **Checks.**
 - `‖ζⁿ‖² = n!` for `n ≤ 5`, and `⟨ζ³, ζ²⟩ = 0`, by the polar-coordinate integrals.
@@ -109,9 +109,23 @@ square-integrable `F₁ + iᵏ F₂` (`k = 0, 1, 2, 3`) and use the polarization
 - `G(ζ) = e^{ζ²/2}` is not square integrable: `|G|² e^{−|ζ|²} = e^{−2y²}` for `ζ = x + iy` does
   not depend on `x`, and the series has terms `(2k)!/(4^k (k!)²) ~ (πk)^{−1/2}`.
 
-*Needs:* Mathlib `Complex.hasSum_taylorSeries_of_entire`, `integral_comp_polarCoord_symm`,
-`Complex.volume_preserving_equiv_real_prod`, `integral_withDensity_eq_integral_toReal_smul`;
-`fockMeasure` (copied).
+Route. Write `aₙ = aₙ(G)`. In polar coordinates (`integral_comp_polarCoord_symm`, with
+`Complex.volume_preserving_equiv_real_prod`, the density of `γ` from
+`TauCeti.Probability.properComplexGaussianScalar_eq_withDensity`, and
+`integral_withDensity_eq_integral_toReal_smul`), `∫_{|ζ|<R} |G|² dγ` is
+`π⁻¹ ∫_0^R r e^{−r²} ∫_0^{2π} |G(re^{iθ})|² dθ dr`. On the circle of radius `r` the Taylor series
+`Σ aₙ rⁿ e^{inθ}` converges absolutely and uniformly, so the inner integral is `2π Σ |aₙ|² r^{2n}`
+(orthogonality of `e^{inθ}` on `[0, 2π]`). All terms are nonnegative, so by monotone convergence in
+`r` and then in `R`, `∫ |G|² dγ = Σ |aₙ|² · 2 ∫_0^∞ r^{2n+1} e^{−r²} dr` in `[0, ∞]`. The same polar
+computation for `|ζ|^{2n}` shows `2 ∫_0^∞ r^{2n+1} e^{−r²} dr = ∫ |ζ|^{2n} dγ`, which is
+`Γ(n + 1) = n!` (`TauCeti.Probability.integral_norm_rpow_properComplexGaussianScalar` at `r = 2n`).
+`G` is continuous, so it is square integrable exactly when this extended sum is finite, which gives
+both clauses.
+
+Polarization. For entire square-integrable `F₁`, `F₂`, apply the second clause to the entire
+square-integrable `F₁ + iᵏ F₂` (`k = 0, 1, 2, 3`) and use the polarization identity on both sides:
+`⟨F₁, F₂⟩ = Σ n! conj(aₙ(F₁)) aₙ(F₂)`, an absolutely convergent series. In particular
+`⟨ζᵐ, F⟩ = m! a_m(F)`. Layers 1–2 use this consequence of 1.1 under the name "polarization of 1.1".
 
 ### 1.2 The reproducing kernel and the sharp bound
 
@@ -125,15 +139,7 @@ Define `fockKernel w`, the class in `L²(γ)` of `K_w(ζ) = e^{ζ w̄}`. Prove `
 (Hall, Theorem 3.4 at `d = 1`, `t = 1`, for the kernel and the bound, and Theorem 2.3, Point 5,
 for optimality; the route is proved here.)
 
-Route. `G` is square integrable because `F` is. The partial sums `Σ_{n≤N} (w̄ⁿ/n!) ζⁿ` are
-orthogonal sums with `‖w̄ⁿ ζⁿ/n!‖² = |w|^{2n}/n!` (1.1 at `G = ζⁿ` and polarization of 1.1), so they
-form a Cauchy sequence in `L²(γ)`; a subsequence converges almost everywhere, and pointwise they
-converge to `e^{ζ w̄}`. Hence `K_w` is square integrable (so `fockKernel w` is its class),
-`‖K_w‖² = Σ |w|^{2n}/n! = e^{|w|²}`, and by continuity of the inner product and polarization of
-1.1, `⟨K_w, F⟩ = Σ (wⁿ/n!) ⟨ζⁿ, G⟩ = Σ wⁿ aₙ(G) = G(w)`. The bound is Cauchy–Schwarz
-(`norm_inner_le_norm`). For the equality case: if `F = 0` both sides are `0` and `F = 0 · K_w`;
-otherwise `K_w ≠ 0` and `norm_inner_eq_norm_iff` says equality holds exactly when `F` is a nonzero
-multiple of `K_w`; conversely `F = c K_w` gives `|G(w)| = |c| e^{|w|²} = e^{|w|²/2} ‖F‖`.
+*Needs:* 1.1; Mathlib `norm_inner_le_norm`, `norm_inner_eq_norm_iff`.
 
 **Checks.**
 - `w = 0`: `K_0 = 1` and `⟨1, G⟩ = G(0)`; for `G(ζ) = ζ² + 3` the integral is `3`.
@@ -144,7 +150,15 @@ multiple of `K_w`; conversely `F = c K_w` gives `|G(w)| = |c| e^{|w|²} = e^{|w|
 - `G(ζ) = ζ` and `|w| = 1`: `|G(w)| = 1 < e^{1/2} = e^{|w|²/2} ‖G‖`, strict because `ζ` is not a
   multiple of `K_w`.
 
-*Needs:* 1.1; Mathlib `norm_inner_le_norm`, `norm_inner_eq_norm_iff`.
+Route. `G` is square integrable because `F` is. The partial sums `Σ_{n≤N} (w̄ⁿ/n!) ζⁿ` are
+orthogonal sums with `‖w̄ⁿ ζⁿ/n!‖² = |w|^{2n}/n!` (1.1 at `G = ζⁿ` and polarization of 1.1), so they
+form a Cauchy sequence in `L²(γ)`; a subsequence converges almost everywhere, and pointwise they
+converge to `e^{ζ w̄}`. Hence `K_w` is square integrable (so `fockKernel w` is its class),
+`‖K_w‖² = Σ |w|^{2n}/n! = e^{|w|²}`, and by continuity of the inner product and polarization of
+1.1, `⟨K_w, F⟩ = Σ (wⁿ/n!) ⟨ζⁿ, G⟩ = Σ wⁿ aₙ(G) = G(w)`. The bound is Cauchy–Schwarz
+(`norm_inner_le_norm`). For the equality case: if `F = 0` both sides are `0` and `F = 0 · K_w`;
+otherwise `K_w ≠ 0` and `norm_inner_eq_norm_iff` says equality holds exactly when `F` is a nonzero
+multiple of `K_w`; conversely `F = c K_w` gives `|G(w)| = |c| e^{|w|²} = e^{|w|²/2} ‖F‖`.
 
 ### Examples
 
@@ -155,7 +169,7 @@ multiple of `K_w`; conversely `F = c K_w` gives `|G(w)| = |c| e^{|w|²} = e^{|w|
 
 ### Dependencies
 
-1.1 needs Mathlib only; 1.2 needs 1.1.
+1.1 needs Mathlib and Tau Ceti's complex Gaussian law; 1.2 needs 1.1.
 
 ## Layer 2: creation and annihilation
 
@@ -172,6 +186,13 @@ Prove `memLp_mul_iff_memLp_deriv`: for entire `G`,
 
 (Proved here.)
 
+*Needs:* 1.1.
+
+**Checks.**
+- `G = ζⁿ`, `n ≥ 1`: `‖ζⁿ⁺¹‖² = (n+1)! = n · n! + n! = ‖n ζⁿ⁻¹‖² + ‖ζⁿ‖²`.
+- Holomorphy cannot be dropped: `G(ζ) = ζ̄` is antiholomorphic, so its derivative
+  `∂G/∂ζ = ½(∂_x − i∂_y)G` is `0`, and `‖ζ ζ̄‖² = ∫ |ζ|⁴ dγ = 2` while `‖∂G/∂ζ‖² + ‖ζ̄‖² = 1`.
+
 Route. The Taylor coefficients are `a₀(ζG) = 0`, `aₙ₊₁(ζG) = aₙ(G)` and `aₙ(G′) = (n+1) aₙ₊₁(G)`.
 By 1.1, `ζG` is square integrable exactly when `Σ_m (m+1)! |a_m|²` converges, and `G′` exactly
 when `Σ_n n! (n+1)² |aₙ₊₁|² = Σ_{m≥1} m · m! |a_m|²` converges (`a_m = a_m(G)`). For `m ≥ 1`,
@@ -179,30 +200,23 @@ when `Σ_n n! (n+1)² |aₙ₊₁|² = Σ_{m≥1} m · m! |a_m|²` converges (`a
 together. If they do, `Σ m! |a_m|² ≤ |a₀|² + Σ m · m! |a_m|²` converges, so `G` is square
 integrable, and `(m+1)! = m · m! + m!` together with the sums of 1.1 gives the identity.
 
-**Checks.**
-- `G = ζⁿ`, `n ≥ 1`: `‖ζⁿ⁺¹‖² = (n+1)! = n · n! + n! = ‖n ζⁿ⁻¹‖² + ‖ζⁿ‖²`.
-- Holomorphy cannot be dropped: `G(ζ) = ζ̄` is antiholomorphic, so its derivative
-  `∂G/∂ζ = ½(∂_x − i∂_y)G` is `0`, and `‖ζ ζ̄‖² = ∫ |ζ|⁴ dγ = 2` while `‖∂G/∂ζ‖² + ‖ζ̄‖² = 1`.
-
-*Needs:* 1.1.
-
 ### 2.2 Adjointness
 
 Prove `integral_conj_mul_mul_eq_integral_conj_mul_deriv`: for entire `G`, `H` with `ζG` and `H′`
 square integrable, `∫ conj(ζG) H dγ = ∫ conj(G) H′ dγ`. (Hall, Theorem 6.1, at `ħ = 1` and `d = 1`,
 stated there without domains; Hall, Exercise 6.1, outlines the route below. Proved here.)
 
-Route. By 2.1 `G` and `H` are square integrable, so both integrands are integrable (Hölder,
-`MemLp.integrable_mul`). By polarization of 1.1 and the coefficients in the route of 2.1,
-`⟨ζG, H⟩ = Σ_n (n+1)! conj(aₙ(G)) aₙ₊₁(H)` and
-`⟨G, H′⟩ = Σ_n n! conj(aₙ(G)) (n+1) aₙ₊₁(H)`, the same series.
+*Needs:* 1.1, 2.1; Mathlib `MemLp.integrable_mul`.
 
 **Checks.**
 - `G = 1`, `H = ζ`: both sides are `1`.
 - The weight matters: for the probability measure `2π⁻¹ e^{−2|ζ|²} dζ`, `⟨ζ, ζ⟩ = ½`
   while `⟨1, 1⟩ = 1`, so `G = 1`, `H = ζ` violates the identity.
 
-*Needs:* 1.1, 2.1; Mathlib `MemLp.integrable_mul`.
+Route. By 2.1 `G` and `H` are square integrable, so both integrands are integrable (Hölder,
+`MemLp.integrable_mul`). By polarization of 1.1 and the coefficients in the route of 2.1,
+`⟨ζG, H⟩ = Σ_n (n+1)! conj(aₙ(G)) aₙ₊₁(H)` and
+`⟨G, H′⟩ = Σ_n n! conj(aₙ(G)) (n+1) aₙ₊₁(H)`, the same series.
 
 ### 2.3 The adjoint of creation
 
@@ -212,15 +226,15 @@ square integrable. So the adjoint of multiplication by `ζ`, restricted to the p
 `d/dζ` on the largest domain within the Segal–Bargmann space (2.2 gives the converse inclusion).
 (Proved here.)
 
-Route. By polarization of 1.1, the left side is `(n+1)! aₙ₊₁(H)` and the right side `n! aₙ(K)`, so
-`aₙ(K) = (n+1) aₙ₊₁(H) = aₙ(H′)` for every `n`, and two entire functions with the same Taylor
-coefficients at `0` are equal (`Complex.hasSum_taylorSeries_of_entire`).
+*Needs:* 1.1.
 
 **Checks.**
 - Holomorphy of `K` cannot be dropped: `H = 0` and `K(ζ) = ζ̄²` satisfy the hypothesis (every
   `∫ ζ̄ⁿ⁺² dγ` vanishes) while `K ≠ 0 = H′`.
 
-*Needs:* 1.1.
+Route. By polarization of 1.1, the left side is `(n+1)! aₙ₊₁(H)` and the right side `n! aₙ(K)`, so
+`aₙ(K) = (n+1) aₙ₊₁(H) = aₙ(H′)` for every `n`, and two entire functions with the same Taylor
+coefficients at `0` are equal (`Complex.hasSum_taylorSeries_of_entire`).
 
 ### Examples
 
@@ -249,7 +263,7 @@ anti-Wick quantization) and for transferring statements between `L²(ℝ)` and t
 
 Define `bargmannTransform` and `coherentState` as in the Conventions. Prove
 `bargmannTransform_spec`: for every `f ∈ L²(ℝ)`,
-- for every `ζ`, `u ↦ bargmannKernel ζ u f(u)` is integrable;
+- for every `ζ`, `u ↦ G_ζ(u) f(u)` is integrable;
 - `Bf(ζ) = e^{|ζ|²/2} ⟨ψ_ζ̄, f⟩` for every `ζ`;
 - `|Bf(ζ)| ≤ e^{|ζ|²/2} ‖f‖₂` for every `ζ`;
 - `Bf` is entire.
@@ -258,15 +272,9 @@ Define `bargmannTransform` and `coherentState` as in the Conventions. Prove
 gives the coherent-state form for the invariant form of the transform, and the form for `B` is
 proved here.)
 
-Route. For `ζ = x + iy`, `|bargmannKernel ζ u|² = π^{−1/2} exp(−u² + 2√2 x u − (x² − y²))`, so by
-`integral_cexp_quadratic`, `∫ |bargmannKernel ζ u|² du = e^{2x² − (x² − y²)} = e^{|ζ|²}`: the kernel
-is in `L²(du)` with norm `e^{|ζ|²/2}`. Hölder (`MemLp.integrable_mul`) gives integrability and the
-bound. For real `u`, `conj(bargmannKernel ζ̄ u) = bargmannKernel ζ u` (`Complex.exp_conj`), so
-`⟨ψ_ζ̄, f⟩ = e^{−|ζ|²/2} ∫ bargmannKernel ζ u f(u) du`; the coherent function is square integrable by
-the same computation, so `coherentState ζ̄` is its class. For holomorphy at `ζ₀`, differentiate under
-the integral (`hasDerivAt_integral_of_dominated_loc_of_deriv_le` on the ball `|ζ − ζ₀| < 1`): the
-`ζ`-derivative of the integrand is `(√2 u − ζ) bargmannKernel ζ u f(u)`, bounded there by
-`C (1 + |u|) e^{−u²/2 + √2 (|ζ₀| + 1)|u|} |f(u)|`, the product of two `L²` functions.
+*Needs:* Tau Ceti `TauCeti.coherentState`, `TauCeti.memLp_two_coherentState`; Mathlib
+`integral_cexp_quadratic`, `MemLp.integrable_mul`, `Complex.exp_conj`,
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
 
 **Checks.**
 - `B h₀ = 1`, `B h₁ = ζ`, `B h₂ = ζ²/√2` (Gaussian integrals, for real `ζ` and then for all `ζ`
@@ -276,8 +284,15 @@ the integral (`hasDerivAt_integral_of_dominated_loc_of_deriv_le` on the ball `|�
 - The bound at `f = h₀`: `|B h₀(ζ)| = 1 ≤ e^{|ζ|²/2}`, with equality only at `ζ = 0`, where `h₀` is
   `ψ_0`.
 
-*Needs:* `bargmannKernel` (copied); Mathlib `integral_cexp_quadratic`, `MemLp.integrable_mul`,
-`Complex.exp_conj`, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
+Route. The kernel `G_ζ` is square integrable (`TauCeti.memLp_two_coherentState`). For
+`ζ = x + iy`, `|G_ζ(u)|² = π^{−1/2} exp(−u² + 2√2 x u − (x² − y²))`, so by
+`integral_cexp_quadratic`, `∫ |G_ζ(u)|² du = e^{2x² − (x² − y²)} = e^{|ζ|²}`: the kernel has norm
+`e^{|ζ|²/2}` in `L²(du)`. Hölder (`MemLp.integrable_mul`) gives integrability and the bound. For
+real `u`, `conj(G_ζ̄(u)) = G_ζ(u)` (`Complex.exp_conj`), so
+`⟨ψ_ζ̄, f⟩ = e^{−|ζ|²/2} ∫ G_ζ(u) f(u) du`. For holomorphy at `ζ₀`, differentiate under
+the integral (`hasDerivAt_integral_of_dominated_loc_of_deriv_le` on the ball `|ζ − ζ₀| < 1`): the
+`ζ`-derivative of the integrand is `(√2 u − ζ) G_ζ(u) f(u)`, bounded there by
+`C (1 + |u|) e^{−u²/2 + √2 (|ζ₀| + 1)|u|} |f(u)|`, the product of two `L²` functions.
 
 ### 3.2 Coherent states in the Hermite basis
 
@@ -287,19 +302,13 @@ Prove `hasSum_coherentState`: for every `α ∈ ℂ`,
 - `|⟨hₙ, ψ_α⟩|² = e^{−|α|²} |α|^{2n}/n!` for every `n`;
 - `⟨ψ_α, ψ_β⟩ = exp(−|α|²/2 − |β|²/2 + ᾱβ)` for every `β`.
 
-(Proved here.)
+(Proved here. Tau Ceti has the expansion of `G_α` at every point, which the route uses; the
+first clause is its form in `L²(ℝ)` for the normalised state.)
 
-Route. Tau Ceti's `Polynomial.hasSum_hermite_generating_function` at `x = √2 u`, `t = α`, multiplied
-by `π^{−1/4} e^{−u²/2}`, reads `Σ hₙ(u) αⁿ/√(n!) = bargmannKernel α u` for every real `u`, because
-`hₙ(u) αⁿ/√(n!) = π^{−1/4} e^{−u²/2} Heₙ(√2 u) αⁿ/n!`. The coefficients `αⁿ/√(n!)` are square
-summable (`Σ |α|^{2n}/n! = e^{|α|²}`) and the `hₙ` are orthonormal (`TauCeti.hermiteHilbertBasis`,
-`TauCeti.coe_hermiteHilbertBasis`), so `Σ (αⁿ/√(n!)) hₙ` converges in `L²(ℝ)`; a subsequence of
-the partial sums converges almost everywhere (`TauCeti.coeFn_hermiteFunctionLp`), so the `L²` sum is
-the class of `bargmannKernel α ·`. Multiplying by `e^{−|α|²/2}` gives the first clause, the
-orthonormal expansion gives `‖ψ_α‖² = e^{−|α|²} e^{|α|²} = 1` and
-`⟨hₙ, ψ_α⟩ = e^{−|α|²/2} αⁿ/√(n!)`, and Parseval (`HilbertBasis.tsum_inner_mul_inner`) gives
-`⟨ψ_α, ψ_β⟩ = e^{−|α|²/2 − |β|²/2} Σ (ᾱβ)ⁿ/n!`, an exponential series
-(`NormedSpace.expSeries_div_hasSum_exp`, `Complex.exp_eq_exp_ℂ`).
+*Needs:* Tau Ceti `TauCeti.hasSum_hermiteFunction_mul_pow`, `TauCeti.memLp_two_coherentState`,
+`TauCeti.hermiteFunction`, `TauCeti.hermiteFunctionLp`, `TauCeti.coeFn_hermiteFunctionLp`,
+`TauCeti.hermiteHilbertBasis`, `TauCeti.coe_hermiteHilbertBasis`; Mathlib
+`HilbertBasis.tsum_inner_mul_inner`, `NormedSpace.expSeries_div_hasSum_exp`, `Complex.exp_eq_exp_ℂ`.
 
 **Checks.**
 - `α = 0`: `ψ_0 = h₀ = π^{−1/4} e^{−u²/2}`, and the distribution is the point mass at `n = 0`.
@@ -308,10 +317,15 @@ orthonormal expansion gives `‖ψ_α‖² = e^{−|α|²} e^{|α|²} = 1` and
 - `ψ_α` is a Gaussian, hence a Schwartz function, and `(u + d/du) ψ_α = √2 α ψ_α`: it is an
   eigenvector of `a = (u + d/du)/√2` with eigenvalue `α`.
 
-*Needs:* Tau Ceti `Polynomial.hasSum_hermite_generating_function`, `TauCeti.hermiteFunction`,
-`TauCeti.hermiteFunctionLp`, `TauCeti.coeFn_hermiteFunctionLp`, `TauCeti.hermiteHilbertBasis`,
-`TauCeti.coe_hermiteHilbertBasis`; Mathlib `HilbertBasis.tsum_inner_mul_inner`,
-`NormedSpace.expSeries_div_hasSum_exp`, `Complex.exp_eq_exp_ℂ`.
+Route. Tau Ceti's `TauCeti.hasSum_hermiteFunction_mul_pow` gives `Σ hₙ(u) αⁿ/√(n!) = G_α(u)` for
+every real `u`. The coefficients `αⁿ/√(n!)` are square summable (`Σ |α|^{2n}/n! = e^{|α|²}`) and the
+`hₙ` are orthonormal (`TauCeti.hermiteHilbertBasis`, `TauCeti.coe_hermiteHilbertBasis`), so
+`Σ (αⁿ/√(n!)) hₙ` converges in `L²(ℝ)`; a subsequence of the partial sums converges almost
+everywhere (`TauCeti.coeFn_hermiteFunctionLp`), so the `L²` sum is the class of `G_α`. Multiplying
+by `e^{−|α|²/2}` gives the first clause, the orthonormal expansion gives
+`‖ψ_α‖² = e^{−|α|²} e^{|α|²} = 1` and `⟨hₙ, ψ_α⟩ = e^{−|α|²/2} αⁿ/√(n!)`, and Parseval
+(`HilbertBasis.tsum_inner_mul_inner`) gives `⟨ψ_α, ψ_β⟩ = e^{−|α|²/2 − |β|²/2} Σ (ᾱβ)ⁿ/n!`, an
+exponential series (`NormedSpace.expSeries_div_hasSum_exp`, `Complex.exp_eq_exp_ℂ`).
 
 ### 3.3 The resolution of the identity
 
@@ -320,15 +334,10 @@ for Lebesgue measure on `ℂ` and `⟨f, g⟩ = π⁻¹ ∫ ⟨f, ψ_α⟩⟨ψ_
 invariant form of the transform, attributed in Hall, §6.4, to Klauder (1960); proved here for `B`
 by the same argument.)
 
-Route. By 3.1, `⟨ψ_α, g⟩ = e^{−|α|²/2} Bg(ᾱ)` and `⟨f, ψ_α⟩ = e^{−|α|²/2} conj(Bf(ᾱ))`, so the
-integrand is `e^{−|α|²} conj(Bf(ᾱ)) Bg(ᾱ)`. Conjugation preserves Lebesgue measure on `ℂ`
-(`LinearIsometryEquiv.measurePreserving` for `Complex.conjLIE`), and
-`π⁻¹ e^{−|ζ|²} dζ = dγ` (`integral_withDensity_eq_integral_toReal_smul`), so the claim is that
-`conj(Bf) Bg` is `γ`-integrable with `∫ conj(Bf) Bg dγ = ⟨f, g⟩`.
-SpecialFunctionsAffineHeisenbergGroups 3.4 (`bargmann_spec`) gives a linear isometry
-`B̃ : L²(ℝ) → L²(γ)` with `B̃ f = Bf` almost everywhere for every `f`; so `Bf`, `Bg` are square
-integrable, the product is integrable, and the integral is
-`⟨B̃ f, B̃ g⟩ = ⟨f, g⟩` (`LinearIsometry.inner_map_map`).
+*Needs:* 3.1; SpecialFunctionsAffineHeisenbergGroups 3.4 (`bargmann_spec`); Tau Ceti
+`TauCeti.Probability.properComplexGaussianScalar_eq_withDensity`; Mathlib
+`LinearIsometryEquiv.measurePreserving`, `Complex.conjLIE`,
+`integral_withDensity_eq_integral_toReal_smul`, `LinearIsometry.inner_map_map`.
 
 **Checks.**
 - `f = g = h₀`: `⟨h₀, ψ_α⟩ = e^{−|α|²/2}`, and `π⁻¹ ∫ e^{−|α|²} dα = 1`; the normalisation
@@ -336,9 +345,18 @@ integrable, the product is integrable, and the integral is
 - `f = h₀ + h₁`, `g = h₁ + i h₂`: with the coefficients of 3.2 the integrand is
   `e^{−|α|²}(1 + α)(ᾱ + i ᾱ²/√2)`, whose integral over `ℂ` is `π`, and `⟨f, g⟩ = 1`.
 
-*Needs:* 3.1; SpecialFunctionsAffineHeisenbergGroups 3.4 (`bargmann_spec`); Mathlib
-`LinearIsometryEquiv.measurePreserving`, `Complex.conjLIE`,
-`integral_withDensity_eq_integral_toReal_smul`, `LinearIsometry.inner_map_map`.
+Route. By 3.1, `⟨ψ_α, g⟩ = e^{−|α|²/2} Bg(ᾱ)` and `⟨f, ψ_α⟩ = e^{−|α|²/2} conj(Bf(ᾱ))`, so the
+integrand is `e^{−|α|²} conj(Bf(ᾱ)) Bg(ᾱ)`. Conjugation preserves Lebesgue measure on `ℂ`
+(`LinearIsometryEquiv.measurePreserving` for `Complex.conjLIE`), and
+`π⁻¹ e^{−|ζ|²} dζ = dγ` (`TauCeti.Probability.properComplexGaussianScalar_eq_withDensity`,
+`integral_withDensity_eq_integral_toReal_smul`), so the claim is that
+`conj(Bf) Bg` is `γ`-integrable with `∫ conj(Bf) Bg dγ = ⟨f, g⟩`.
+SpecialFunctionsAffineHeisenbergGroups 3.4 (`bargmann_spec`) gives a linear isometry
+`B̃ : L²(ℝ) → L²(γ)` with `B̃ f = Bf` almost everywhere for every `f` (its Fock measure is
+Lebesgue measure with density `π⁻¹ e^{−|ζ|²}`, so it is `γ`, and its Bargmann kernel
+`π^{−1/4} exp(−ζ²/2 + √2 ζu − u²/2)` is `G_ζ(u)`, since `π^{−1/4} = 1/√√π`); so `Bf`, `Bg` are
+square integrable, the product is integrable, and the integral is
+`⟨B̃ f, B̃ g⟩ = ⟨f, g⟩` (`LinearIsometry.inner_map_map`).
 
 ### 3.4 The ladder operators
 
@@ -346,13 +364,8 @@ Prove `bargmannTransform_ladder`: for a complex Schwartz function `ψ`,
 `B((uψ + ψ′)/√2) = (Bψ)′` and `B((uψ − ψ′)/√2) = ζ Bψ`, as functions on `ℂ`. (Hall, Theorem 6.2,
 Point 3, at `ħ = 1`, in the form (6.4) for smooth rapidly decreasing functions; proved here.)
 
-Route. Write `K(ζ, u) = bargmannKernel ζ u`, so `∂_u K = (√2 ζ − u) K` and `∂_ζ K = (√2 u − ζ) K`.
-Integration by parts on `ℝ` (`integral_mul_deriv_eq_deriv_mul`; `Kψ` tends to `0` at `±∞`) gives
-`∫ K ψ′ du = −∫ (√2 ζ − u) K ψ du`. Differentiation under the integral
-(`hasDerivAt_integral_of_dominated_loc_of_deriv_le` on `|ζ − ζ₀| < 1`, where the `ζ`-derivative
-of the integrand is bounded by `C (1 + |u|) e^{−u²/2 + √2 (|ζ₀| + 1)|u|} |ψ(u)|`, an integrable
-function) gives `(Bψ)′(ζ) = ∫ (√2 u − ζ) K ψ du`. Hence
-`B((uψ + ψ′)/√2) = ∫ (√2 u − ζ) K ψ du = (Bψ)′` and `B((uψ − ψ′)/√2) = ∫ ζ K ψ du = ζ Bψ`.
+*Needs:* 3.1; Mathlib `integral_mul_deriv_eq_deriv_mul`,
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `SchwartzMap`.
 
 **Checks.**
 - `ψ = h₀`: `a h₀ = 0` and `(B h₀)′ = 1′ = 0`; `a† h₀ = h₁` and `B h₁ = ζ = ζ · B h₀`.
@@ -360,9 +373,13 @@ function) gives `(Bψ)′(ζ) = ∫ (√2 u − ζ) K ψ du`. Hence
   (`a hₙ = √n hₙ₋₁`) and `B hₙ = ζⁿ/√(n!)` (3.1 with 3.2) agree with
   `d/dζ (ζⁿ/√(n!)) = √n ζⁿ⁻¹/√((n−1)!)`.
 
-*Needs:* 3.1; Mathlib `integral_mul_deriv_eq_deriv_mul`,
-`hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `SchwartzMap`. The second Check uses
-`TauCeti.hermiteAnnihilationCLM_apply_hermiteSchwartzMap`.
+Route. Write `K(ζ, u) = G_ζ(u)`, so `∂_u K = (√2 ζ − u) K` and `∂_ζ K = (√2 u − ζ) K`.
+Integration by parts on `ℝ` (`integral_mul_deriv_eq_deriv_mul`; `Kψ` tends to `0` at `±∞`) gives
+`∫ K ψ′ du = −∫ (√2 ζ − u) K ψ du`. Differentiation under the integral
+(`hasDerivAt_integral_of_dominated_loc_of_deriv_le` on `|ζ − ζ₀| < 1`, where the `ζ`-derivative
+of the integrand is bounded by `C (1 + |u|) e^{−u²/2 + √2 (|ζ₀| + 1)|u|} |ψ(u)|`, an integrable
+function) gives `(Bψ)′(ζ) = ∫ (√2 u − ζ) K ψ du`. Hence
+`B((uψ + ψ′)/√2) = ∫ (√2 u − ζ) K ψ du = (Bψ)′` and `B((uψ − ψ′)/√2) = ∫ ζ K ψ du = ζ Bψ`.
 
 ### 3.5 The oscillator evolution
 
@@ -374,8 +391,21 @@ Prove `bargmannTransform_evolution`: for real `t` and a bounded operator `U` on 
 (Hall, §10.2, notes that coherent states behave simply under the oscillator evolution; the
 statement and route are proved here.)
 
-Route. First, `B hₙ(ζ) = ζⁿ/√(n!)` for every `ζ`: by 3.1 and 3.2,
-`B hₙ(ζ) = e^{|ζ|²/2} conj(⟨hₙ, ψ_ζ̄⟩) = e^{|ζ|²/2} conj(e^{−|ζ|²/2} ζ̄ⁿ/√(n!))`. Fix `ζ`. By
+*Needs:* 3.1, 3.2; Tau Ceti `TauCeti.hasSum_integral_mul_hermiteFunction_mul_pow`,
+`TauCeti.integral_hermiteFunction_mul_hermiteFunction`, `TauCeti.hermiteHilbertBasis`,
+`TauCeti.coe_hermiteHilbertBasis`; Mathlib `HilbertBasis.dense_span`, `ContinuousLinearMap.ext_on`.
+
+**Checks.**
+- `t = 2π`: `e^{−2πi(n+½)} = −1`, so `U = −1`, and the formula reads `B(−f)(ζ) = −Bf(ζ)`.
+- `t = π`: `e^{−iπ(n+½)} = −i(−1)ⁿ`, so `B(Uf)(ζ) = −i Bf(−ζ)`; this is parity, `Uf(u) = −i f(−u)`,
+  since `G_ζ(−u) = G_{−ζ}(u)`.
+- The direction of rotation: at `t = π/2` and `f = h₁`, `B(U h₁)(ζ) = e^{−3iπ/4} ζ`, which is
+  `e^{−it/2} (e^{−it} ζ)`; `e^{−it/2} (e^{it} ζ)` would give `e^{iπ/4} ζ`.
+
+Route. First, `B hₙ(ζ) = ζⁿ/√(n!)` for every `ζ`: Tau Ceti's
+`TauCeti.hasSum_integral_mul_hermiteFunction_mul_pow` at the square-integrable `f = hₙ` gives
+`B hₙ(ζ) = Σ_m (∫ hₙ h_m du) ζᵐ/√(m!)`, and `∫ hₙ h_m du` is `1` for `m = n` and `0` otherwise
+(`TauCeti.integral_hermiteFunction_mul_hermiteFunction`). Fix `ζ`. By
 3.1 the maps `f ↦ B(Uf)(ζ)` and `f ↦ e^{−it/2} Bf(e^{−it} ζ)` are continuous linear functionals
 on `L²(ℝ)`, and on `hₙ` both give `e^{−it(n+½)} ζⁿ/√(n!)`. The span of the `hₙ` is dense
 (`HilbertBasis.dense_span` with `TauCeti.coe_hermiteHilbertBasis`), so they agree
@@ -383,16 +413,6 @@ on `L²(ℝ)`, and on `hₙ` both give `e^{−it(n+½)} ζⁿ/√(n!)`. The span
 3.2: `U ψ_α = Σ e^{−|α|²/2} (αⁿ/√(n!)) e^{−it(n+½)} hₙ`, which equals
 `e^{−it/2} Σ e^{−|α|²/2} ((e^{−it} α)ⁿ/√(n!)) hₙ` and so, by 3.2 at `e^{−it} α` (of modulus
 `|α|`), is `e^{−it/2} ψ_{e^{−it}α}`.
-
-**Checks.**
-- `t = 2π`: `e^{−2πi(n+½)} = −1`, so `U = −1`, and the formula reads `B(−f)(ζ) = −Bf(ζ)`.
-- `t = π`: `e^{−iπ(n+½)} = −i(−1)ⁿ`, so `B(Uf)(ζ) = −i Bf(−ζ)`; this is parity, `Uf(u) = −i f(−u)`,
-  since `bargmannKernel ζ (−u) = bargmannKernel (−ζ) u`.
-- The direction of rotation: at `t = π/2` and `f = h₁`, `B(U h₁)(ζ) = e^{−3iπ/4} ζ`, which is
-  `e^{−it/2} (e^{−it} ζ)`; `e^{−it/2} (e^{it} ζ)` would give `e^{iπ/4} ζ`.
-
-*Needs:* 3.1, 3.2; Tau Ceti `TauCeti.hermiteHilbertBasis`, `TauCeti.coe_hermiteHilbertBasis`;
-Mathlib `HilbertBasis.dense_span`, `ContinuousLinearMap.ext_on`.
 
 ### Examples
 
@@ -411,9 +431,10 @@ Mathlib `HilbertBasis.dense_span`, `ContinuousLinearMap.ext_on`.
 
 ### Dependencies
 
-3.1 needs Mathlib only; 3.2 needs Tau Ceti's Hermite functions and generating function; 3.3 needs
-3.1 and SpecialFunctionsAffineHeisenbergGroups 3.4; 3.4 needs 3.1; 3.5 needs 3.1 and 3.2. Layer 3
-does not use Layers 1–2.
+3.1 needs Tau Ceti's generating function of the Hermite functions; 3.2 needs Tau Ceti's Hermite
+functions and their generating function; 3.3 needs 3.1 and SpecialFunctionsAffineHeisenbergGroups
+3.4; 3.4 needs 3.1; 3.5 needs 3.1, 3.2 and Tau Ceti's Hermite functions and their generating
+function. Layer 3 does not use Layers 1–2.
 
 ## Scope and ownership
 
@@ -425,8 +446,10 @@ on the line with their Hermite expansion, Poisson law, overlaps and resolution o
 the oscillator evolution in the Bargmann picture (Layer 3).
 
 Already in the library or on main, and used rather than restated:
-- SpecialFunctionsAffineHeisenbergGroups 3.4: the Fock measure and the Bargmann kernel (copied
-  verbatim), the orthonormality of `ζⁿ/√(n!)` and the description of their closed span as the
+- SpecialFunctionsAffineHeisenbergGroups 3.4: the Fock measure (Tau Ceti's
+  `TauCeti.Probability.properComplexGaussianScalar`, used here) and the Bargmann kernel (the
+  function `TauCeti.coherentState` of Tau Ceti, used here), the orthonormality of
+  `ζⁿ/√(n!)` and the description of their closed span as the
   square-integrable entire functions (`fockSpace_spec`), and the Bargmann transform as an isometry
   of `L²(ℝ)` onto that span with `B hₙ = ζⁿ/√(n!)` and its Heisenberg covariance (`bargmann_spec`,
   used in 3.3). Its Examples to 3.4 describe coherent states as `U(g) h₀`, and its Layer 4 the
@@ -448,14 +471,46 @@ Already in the library or on main, and used rather than restated:
   reproducing-kernel Hilbert spaces of functions. 1.2 computes the kernel of this one space, whose
   elements are here classes in `L²(γ)` with an entire representative, and does not use it.
 - Tau Ceti (from the completed roadmap OrthogonalL2Bases): the Hermite functions, their Hilbert
-  basis and expansion, the ladder operators on real Schwartz space, and the generating function of
-  the Hermite polynomials.
+  basis and expansion, and the ladder operators on real Schwartz space.
+- Tau Ceti's standard proper complex Gaussian law
+  (`Probability/Distributions/Gaussian/ProperComplex/`): the measure `γ`, its density
+  `π⁻¹ e^{−|ζ|²}`, and its absolute moments `∫ |ζ|^r dγ = Γ(1 + r/2)` for `r > −2`, which give
+  `‖ζⁿ‖² = n!` in 1.1.
+- Tau Ceti's generating function of the Hermite functions
+  (`Analysis/SpecialFunctions/Hermite/Function/GeneratingFunction.lean`): the kernel
+  `TauCeti.coherentState`, its square integrability, its expansion `Σ hₙ(u) αⁿ/√(n!) = G_α(u)` at
+  every real `u` (`TauCeti.hasSum_hermiteFunction_mul_pow`) and the termwise integrated form
+  `Σ (∫ f hₙ) αⁿ/√(n!) = ∫ f G_α` for square-integrable `f`
+  (`TauCeti.hasSum_integral_mul_hermiteFunction_mul_pow`). These give the kernel of 3.1, the
+  pointwise expansion behind the first clause of 3.2, and `B hₙ = ζⁿ/√(n!)` in 3.5; 3.2 states the
+  expansion in `L²(ℝ)` together with the norm, the number distribution and the overlaps.
+- Tau Ceti's Fock model (`Analysis/HeisenbergModel/Fock/`): for signs `ε` on a finite set `ι`, the
+  Fock space `TauCeti.Fock.FockSpace` of the Weil representation of `U(ε)`, a Banach space, for the
+  `L¹` norm of `π^{−|ι|} dx`, of integrable functions on `ι → ℂ` reproduced by the Gaussian kernel.
+  Its polynomial vectors `x ↦ P(ζ(x)) e^{−|x|²/2}`, with `ζ(x)ᵢ = conj(xᵢ)` where `εᵢ = 1`, are
+  dense (`TauCeti.Fock.denseRange_polyVector`); the monomial vectors are orthogonal with
+  `⟨X^μ, X^μ⟩ = μ!` (`TauCeti.Fock.innerSL_polyVector_monomial`); multiplication by `Xᵢ` is
+  adjoint to `∂ᵢ` on them (`TauCeti.Fock.innerSL_polyVector_X_mul`); and evaluation at a point is
+  the pairing with a translate of the vacuum
+  (`TauCeti.ReproducingModel.innerSL_heisenbergRep_vacuum`).
+  For one variable of sign `1`, the vector of a polynomial `P` has the pairings of `P` in `L²(γ)`
+  (substitute `ζ = x̄`). Those results concern polynomials and the elements of that space; 1.1,
+  1.2 and Layer 2 concern every entire function square integrable for `γ`, with exact domains, and
+  do not use the model.
+- WeilRepresentationsOnBanachSpacesOfData §10.3: the Hilbert space of entire functions on `ℂ^ι`
+  square integrable for `π^{−|ι|} e^{−|z|²} dz`, the map from Tau Ceti's Fock model onto its
+  subspace of entire functions integrable against `e^{−|z|²/2}`, the reproducing formula on that
+  subspace, its density, and the orthonormal basis of normalised monomials. It does not state the
+  Taylor-coefficient criterion of 1.1, the reproducing formula and sharp bound of 1.2 for every
+  square-integrable entire function, or the domain statements of Layer 2.
 - QuantumHarmonicOscillator: the abstract ladder theorem (1.1–1.2), instantiated in an Example of
   Layer 2, and the description of `e^{−itH}` by `U hₙ = e^{−it(n+½)} hₙ` in its Conventions, which
   is the hypothesis of 3.5; its Mehler kernels and Heisenberg rotation are not restated.
-- QuantumFoundations §4.2 (uncertainty relations and their Gaussian minimisers) and §9.2 (the closed ladder operators on `L²(ℝ)`).
+- QuantumFoundations §4.2 (uncertainty relations and their Gaussian minimisers) and §9.2 (the
+  closed ladder operators on `L²(ℝ)`).
 
-Not treated here: Landau levels and the lowest Landau level; several complex variables;
+Not treated here: Landau levels and the lowest Landau level; several complex variables (Tau Ceti's
+Fock model, ThetaKernelsForUnitaryDualPairs §3.45);
 weighted and `L^p` Fock spaces; Toeplitz operators and Berezin quantization; anti-Wick ordering
 beyond the Husimi Example; sampling and interpolation in Fock spaces; the Stone–von Neumann theorem
 (MetaplecticAutomorphicForms §1.2); squeezed states.
@@ -495,9 +550,20 @@ Hermite coefficients with those sequences. Nothing here is taken from either dev
 - `TauCeti.hermiteFunction`, `TauCeti.hermiteFunctionLp`, `TauCeti.coeFn_hermiteFunctionLp`
   (`Analysis/SpecialFunctions/Hermite/Function/{Basic,Lp}.lean`), `TauCeti.hermiteHilbertBasis`,
   `TauCeti.coe_hermiteHilbertBasis` (`.../Function/HilbertBasis.lean`).
-- `Polynomial.hasSum_hermite_generating_function` (for complex `x`, `t`,
-  `Σ Heₙ(x) tⁿ/n! = e^{xt − t²/2}`; `RingTheory/Polynomial/Hermite/GeneratingFunction.lean`), used
-  in 3.2.
+- `TauCeti.Probability.properComplexGaussianScalar`
+  (`Probability/Distributions/Gaussian/ProperComplex/Basic.lean`);
+  `TauCeti.Probability.properComplexGaussianScalar_eq_withDensity` (it is Lebesgue measure with
+  density `e^{−|ζ|²}/π`; `.../ProperComplex/PDF.lean`), used in the Conventions, 1.1 and 3.3;
+  `TauCeti.Probability.integral_norm_rpow_properComplexGaussianScalar` (`∫ |ζ|^r dγ = Γ(1 + r/2)`
+  for `−2 < r`; `.../ProperComplex/Modulus.lean`), used in 1.1.
+- `TauCeti.coherentState` (`G_t(u) = exp(−u²/2 + √2 t u − t²/2)/√√π` for complex `t`, real
+  `u`), `TauCeti.memLp_two_coherentState` (`G_t` is square integrable for every complex `t`),
+  `TauCeti.hasSum_hermiteFunction_mul_pow` (`Σ hₙ(u) tⁿ/√(n!) = G_t(u)` for real `u`, complex
+  `t`) and `TauCeti.hasSum_integral_mul_hermiteFunction_mul_pow` (for `f` square integrable on
+  `ℝ`, `Σ (∫ f hₙ) tⁿ/√(n!) = ∫ f G_t`), in
+  `Analysis/SpecialFunctions/Hermite/Function/GeneratingFunction.lean`; used in the Conventions,
+  3.1, 3.2 and 3.5. `TauCeti.integral_hermiteFunction_mul_hermiteFunction`
+  (`∫ hₘ hₙ = 1` if `m = n` and `0` otherwise; `.../Function/Orthonormal.lean`), used in 3.5.
 - `TauCeti.hermiteAnnihilationCLM`, `TauCeti.hermiteCreationCLM`,
   `TauCeti.hermiteAnnihilationCLM_apply_hermiteSchwartzMap` (`.../Function/Operator.lean`),
   `TauCeti.hermiteSchwartzMap` (`.../Function/Schwartz.lean`), in the Conventions and a Check of
@@ -505,10 +571,11 @@ Hermite coefficients with those sequences. Nothing here is taken from either dev
 
 ### From TauCetiRoadmap.SpecialFunctionsAffineHeisenbergGroups
 
-- 3.4: `fockMeasure` and `bargmannKernel`, copied verbatim; `bargmann_spec` (a linear isometry `B`
-  of `L²(ℝ)` into `L²(fockMeasure)` with range `fockSpace`, `B hₙ = fockMonomial n`, and
-  `B f = ∫ bargmannKernel · u f(u) du` almost everywhere for every `f`), used in 3.3 and in an
-  Example of Layer 3.
+- 3.4: `bargmann_spec` (a linear isometry `B` of `L²(ℝ)` into `L²(fockMeasure)`, where
+  `fockMeasure` is Lebesgue measure with density `π⁻¹ e^{−|ζ|²}` and so equals `γ`, with range
+  `fockSpace`, `B hₙ = fockMonomial n`, and `B f` almost everywhere
+  equal to the integral of `f` against that roadmap's Bargmann kernel, which is `G_ζ(u)`, for every
+  `f`), used in 3.3 and in an Example of Layer 3.
 
 ### From TauCetiRoadmap.QuantumHarmonicOscillator
 

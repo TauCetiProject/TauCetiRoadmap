@@ -1,5 +1,7 @@
 import Mathlib
+import TauCeti.Analysis.SpecialFunctions.Hermite.Function.GeneratingFunction
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Lp
+import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 
 /-!
 # The Segal–Bargmann space and coherent states: target signatures
@@ -9,59 +11,52 @@ the roadmap against the pinned Mathlib and Tau Ceti, each with `sorry`, together
 definitions they need; every definition has a real body. Every headline theorem of the README is
 statable at the pins and is stated here.
 
-The Gaussian measure `fockMeasure = π⁻¹ e^{-|ζ|²} dζ` on `ℂ` and the Bargmann kernel
-`bargmannKernel ζ u = π^{-1/4} exp(-ζ²/2 + √2 ζ u - u²/2)` are copied verbatim from
-SpecialFunctionsAffineHeisenbergGroups (README 3.4), because a roadmap's file does not import
-another roadmap's module. Elements of the Segal–Bargmann space enter as entire functions `G`
-with `MemLp G 2 fockMeasure`; the Hermite functions are Tau Ceti's `TauCeti.hermiteFunctionLp`
-in complex `L²(ℝ)`. Inner products are conjugate-linear in the first slot.
+The Gaussian measure `γ = π⁻¹ e^{-|ζ|²} dζ` on `ℂ` is Tau Ceti's standard proper complex
+Gaussian law `TauCeti.Probability.properComplexGaussianScalar`, the Fock measure of
+SpecialFunctionsAffineHeisenbergGroups (README 3.4). The Bargmann kernel
+`π^{-1/4} exp(-ζ²/2 + √2 ζ u - u²/2)` is Tau Ceti's generating function
+`TauCeti.coherentState ζ u` of the Hermite functions (the unnormalised coherent state);
+`coherentState` in this file is the normalised coherent state, a vector of `L²(ℝ)`. Elements of
+the Segal–Bargmann space enter as entire functions `G` with
+`MemLp G 2 properComplexGaussianScalar`; the Hermite functions are Tau Ceti's
+`TauCeti.hermiteFunctionLp` in complex `L²(ℝ)`. Inner products are conjugate-linear in the first
+slot.
 -/
 
 noncomputable section
 
-open MeasureTheory
+open MeasureTheory TauCeti.Probability
 open scoped Real ComplexConjugate InnerProductSpace SchwartzMap
 
 namespace TauCetiRoadmap.SegalBargmannSpaceAndCoherentStates
 
-/-! ## Conventions -/
-
-/-- Conventions. The Fock measure `π⁻¹ e^{-|ζ|²} dζ` (copied verbatim from
-SpecialFunctionsAffineHeisenbergGroups 3.4). -/
-def fockMeasure : Measure ℂ :=
-  volume.withDensity fun ζ => ENNReal.ofReal (π⁻¹ * Real.exp (-‖ζ‖ ^ 2))
-
-/-- Conventions. The Bargmann kernel `π^{-1/4} exp(-ζ²/2 + √2 ζ u - u²/2)` (copied verbatim
-from SpecialFunctionsAffineHeisenbergGroups 3.4). -/
-def bargmannKernel (ζ : ℂ) (u : ℝ) : ℂ :=
-  ((π ^ (-(1 / 4 : ℝ)) : ℝ) : ℂ) *
-    Complex.exp (-ζ ^ 2 / 2 + (Real.sqrt 2 : ℂ) * ζ * u - (u : ℂ) ^ 2 / 2)
-
 /-! ## Layer 1: point evaluations and Taylor coefficients -/
 
 /-- 1.1 Taylor coefficients and the norm. An entire function `G = Σ aₙ ζⁿ`, `aₙ = G⁽ⁿ⁾(0)/n!`,
-is square integrable for `fockMeasure` exactly when `Σ n! |aₙ|²` converges, and then
-`∫ |G|² dfockMeasure = Σ n! |aₙ|²`. -/
+is square integrable for `γ` exactly when `Σ n! |aₙ|²` converges, and then
+`∫ |G|² dγ = Σ n! |aₙ|²`. -/
 theorem memLp_two_fockMeasure_iff {G : ℂ → ℂ} (hG : Differentiable ℂ G) :
-    (MemLp G 2 fockMeasure ↔
+    (MemLp G 2 properComplexGaussianScalar ↔
         Summable fun n : ℕ => (n.factorial : ℝ) * ‖iteratedDeriv n G 0 / n.factorial‖ ^ 2) ∧
-      (MemLp G 2 fockMeasure →
+      (MemLp G 2 properComplexGaussianScalar →
         HasSum (fun n : ℕ => (n.factorial : ℝ) * ‖iteratedDeriv n G 0 / n.factorial‖ ^ 2)
-          (∫ ζ, ‖G ζ‖ ^ 2 ∂fockMeasure)) := by
+          (∫ ζ, ‖G ζ‖ ^ 2 ∂properComplexGaussianScalar)) := by
   sorry
 
 open scoped Classical in
-/-- 1.2 The reproducing kernel at `w`: the class in `L²(fockMeasure)` of `ζ ↦ exp (ζ conj w)`,
+/-- 1.2 The reproducing kernel at `w`: the class in `L²(γ)` of `ζ ↦ exp (ζ conj w)`,
 and `0` if that function is not square integrable (it is, by the route of 1.2). -/
-def fockKernel (w : ℂ) : Lp ℂ 2 fockMeasure :=
-  if h : MemLp (fun ζ : ℂ => Complex.exp (ζ * conj w)) 2 fockMeasure then h.toLp _ else 0
+def fockKernel (w : ℂ) : Lp ℂ 2 properComplexGaussianScalar :=
+  if h : MemLp (fun ζ : ℂ => Complex.exp (ζ * conj w)) 2 properComplexGaussianScalar then
+    h.toLp _
+  else 0
 
-/-- 1.2 The reproducing kernel and the sharp bound on point evaluations. Let `F ∈ L²(fockMeasure)`
+/-- 1.2 The reproducing kernel and the sharp bound on point evaluations. Let `F ∈ L²(γ)`
 agree almost everywhere with an entire function `G`. For every `w`, `G w = ⟪K_w, F⟫` with
 `K_w(ζ) = exp (ζ conj w)`, `‖K_w‖ = exp (|w|²/2)`, so `|G w| ≤ exp (|w|²/2) ‖F‖`, with equality
 exactly when `F` is a multiple of `K_w`. -/
-theorem fockKernel_spec {F : Lp ℂ 2 fockMeasure} {G : ℂ → ℂ} (hG : Differentiable ℂ G)
-    (hFG : (F : ℂ → ℂ) =ᵐ[fockMeasure] G) (w : ℂ) :
+theorem fockKernel_spec {F : Lp ℂ 2 properComplexGaussianScalar} {G : ℂ → ℂ}
+    (hG : Differentiable ℂ G) (hFG : (F : ℂ → ℂ) =ᵐ[properComplexGaussianScalar] G) (w : ℂ) :
     ⟪fockKernel w, F⟫_ℂ = G w ∧
       ‖fockKernel w‖ = Real.exp (‖w‖ ^ 2 / 2) ∧
       ‖G w‖ ≤ Real.exp (‖w‖ ^ 2 / 2) * ‖F‖ ∧
@@ -74,19 +69,23 @@ theorem fockKernel_spec {F : Lp ℂ 2 fockMeasure} {G : ℂ → ℂ} (hG : Diffe
 integrable exactly when `G'` is; then `G` is square integrable and
 `‖ζ G‖² = ‖G'‖² + ‖G‖²`. -/
 theorem memLp_mul_iff_memLp_deriv {G : ℂ → ℂ} (hG : Differentiable ℂ G) :
-    (MemLp (fun ζ : ℂ => ζ * G ζ) 2 fockMeasure ↔ MemLp (deriv G) 2 fockMeasure) ∧
-      (MemLp (deriv G) 2 fockMeasure →
-        MemLp G 2 fockMeasure ∧
-          ∫ ζ, ‖ζ * G ζ‖ ^ 2 ∂fockMeasure =
-            ∫ ζ, ‖deriv G ζ‖ ^ 2 ∂fockMeasure + ∫ ζ, ‖G ζ‖ ^ 2 ∂fockMeasure) := by
+    (MemLp (fun ζ : ℂ => ζ * G ζ) 2 properComplexGaussianScalar ↔
+        MemLp (deriv G) 2 properComplexGaussianScalar) ∧
+      (MemLp (deriv G) 2 properComplexGaussianScalar →
+        MemLp G 2 properComplexGaussianScalar ∧
+          ∫ ζ, ‖ζ * G ζ‖ ^ 2 ∂properComplexGaussianScalar =
+            ∫ ζ, ‖deriv G ζ‖ ^ 2 ∂properComplexGaussianScalar +
+              ∫ ζ, ‖G ζ‖ ^ 2 ∂properComplexGaussianScalar) := by
   sorry
 
 /-- 2.2 Creation and annihilation are adjoint. For entire `G`, `H` with `ζ G` and `H'` square
-integrable, `⟪ζ G, H⟫ = ⟪G, H'⟫` in `L²(fockMeasure)`. -/
+integrable, `⟪ζ G, H⟫ = ⟪G, H'⟫` in `L²(γ)`. -/
 theorem integral_conj_mul_mul_eq_integral_conj_mul_deriv {G H : ℂ → ℂ}
     (hG : Differentiable ℂ G) (hH : Differentiable ℂ H)
-    (hzG : MemLp (fun ζ : ℂ => ζ * G ζ) 2 fockMeasure) (hH' : MemLp (deriv H) 2 fockMeasure) :
-    ∫ ζ, conj (ζ * G ζ) * H ζ ∂fockMeasure = ∫ ζ, conj (G ζ) * deriv H ζ ∂fockMeasure := by
+    (hzG : MemLp (fun ζ : ℂ => ζ * G ζ) 2 properComplexGaussianScalar)
+    (hH' : MemLp (deriv H) 2 properComplexGaussianScalar) :
+    ∫ ζ, conj (ζ * G ζ) * H ζ ∂properComplexGaussianScalar =
+      ∫ ζ, conj (G ζ) * deriv H ζ ∂properComplexGaussianScalar := by
   sorry
 
 /-- 2.3 The adjoint of creation is the maximal annihilation operator. Let `H`, `K` be entire and
@@ -94,32 +93,29 @@ square integrable with `⟪ζⁿ⁺¹, H⟫ = ⟪ζⁿ, K⟫` for every `n`. The
 square integrable. -/
 theorem deriv_eq_of_forall_integral_conj_pow_mul {H K : ℂ → ℂ}
     (hH : Differentiable ℂ H) (hK : Differentiable ℂ K)
-    (hH2 : MemLp H 2 fockMeasure) (hK2 : MemLp K 2 fockMeasure)
-    (hHK : ∀ n : ℕ, ∫ ζ, conj (ζ ^ (n + 1)) * H ζ ∂fockMeasure =
-      ∫ ζ, conj (ζ ^ n) * K ζ ∂fockMeasure) :
+    (hH2 : MemLp H 2 properComplexGaussianScalar) (hK2 : MemLp K 2 properComplexGaussianScalar)
+    (hHK : ∀ n : ℕ, ∫ ζ, conj (ζ ^ (n + 1)) * H ζ ∂properComplexGaussianScalar =
+      ∫ ζ, conj (ζ ^ n) * K ζ ∂properComplexGaussianScalar) :
     deriv H = K := by
   sorry
 
 /-! ## Layer 3: the Bargmann transform and coherent states -/
 
-/-- 3.1 The Bargmann transform of a function on the line, `ζ ↦ ∫ bargmannKernel ζ u f(u) du`. -/
+/-- 3.1 The Bargmann transform of a function on the line, `ζ ↦ ∫ G_ζ(u) f(u) du` with the
+Bargmann kernel `G_ζ(u) = π^{-1/4} exp(-ζ²/2 + √2 ζ u - u²/2)`. -/
 def bargmannTransform (f : ℝ → ℂ) (ζ : ℂ) : ℂ :=
-  ∫ u, bargmannKernel ζ u * f u
+  ∫ u, TauCeti.coherentState ζ u * f u
 
-open scoped Classical in
-/-- 3.1 The coherent state `ψ_α = e^{-|α|²/2} bargmannKernel α ·`, that is
-`ψ_α(u) = π^{-1/4} exp(-u²/2 + √2 α u - α²/2 - |α|²/2)`, as an element of complex `L²(ℝ)`, and
-`0` if that function is not square integrable (it is, by the route of 3.1). -/
+/-- 3.1 The normalised coherent state `ψ_α = e^{-|α|²/2} G_α`, that is
+`ψ_α(u) = π^{-1/4} exp(-u²/2 + √2 α u - α²/2 - |α|²/2)`, as an element of complex `L²(ℝ)`. -/
 def coherentState (α : ℂ) : Lp ℂ 2 (volume : Measure ℝ) :=
-  if h : MemLp (fun u : ℝ => (Real.exp (-(‖α‖ ^ 2 / 2)) : ℂ) * bargmannKernel α u) 2 volume then
-    h.toLp _
-  else 0
+  ((TauCeti.memLp_two_coherentState α).const_mul (Real.exp (-(‖α‖ ^ 2 / 2)) : ℂ)).toLp _
 
 /-- 3.1 The Bargmann transform is the coherent-state transform. For `f ∈ L²(ℝ)` and every `ζ` the
 integral converges absolutely, `B f ζ = e^{|ζ|²/2} ⟪ψ_{conj ζ}, f⟫`, `|B f ζ| ≤ e^{|ζ|²/2} ‖f‖₂`,
 and `B f` is entire. -/
 theorem bargmannTransform_spec (f : Lp ℂ 2 (volume : Measure ℝ)) :
-    (∀ ζ : ℂ, Integrable (fun u => bargmannKernel ζ u * f u) volume) ∧
+    (∀ ζ : ℂ, Integrable (fun u => TauCeti.coherentState ζ u * f u) volume) ∧
       (∀ ζ : ℂ, bargmannTransform f ζ =
         (Real.exp (‖ζ‖ ^ 2 / 2) : ℂ) * ⟪coherentState (conj ζ), f⟫_ℂ) ∧
       (∀ ζ : ℂ, ‖bargmannTransform f ζ‖ ≤ Real.exp (‖ζ‖ ^ 2 / 2) * ‖f‖) ∧
