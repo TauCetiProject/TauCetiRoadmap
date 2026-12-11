@@ -883,9 +883,9 @@ Prove the following.
 - A smooth connected subgroup of a group with (S) need not have (S): Rosenlicht's group (5.1)
   lies in `𝔾_a²`.
 
-*Needs:* 4.1, 4.3; ReductiveGroups Layer 3; AnabelianGeometryAndNonabelianChabauty, Layer 2,
+*Needs:* 3.6, 4.1, 4.3; ReductiveGroups Layer 3; AnabelianGeometryAndNonabelianChabauty, Layer 2,
 'Unipotent groups and their homogeneous quotients in characteristic zero', (a); for the Checks
-only, 3.6 and 5.2.
+only, 5.2.
 
 **Checks.**
 - **Rosenlicht's group** (Con15, Examples 1.4 and 2.4; Ros57, p. 46, attribution). For `a ∈ k ∖ kᵖ`,
