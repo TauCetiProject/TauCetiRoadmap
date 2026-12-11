@@ -63,9 +63,9 @@ comparison with the actual R and pivotal operators, including the
 opposite-coproduct transport. Establish nonvanishing of the Weyl
 normalizing denominator and of each alcove dimension under the stated
 specialization hypotheses before forming a quotient.
-*Needs:* QuantumGroupsAtRootsOfUnity Layers 1–3 and 8–9, especially
-§0.4 quantum Weyl dimensions, §2.3 ribbon twist, §3.4 double-braiding
-scalars, Weyl filtrations and the simple-family contracts;
+*Needs:* QuantumGroupsAtRootsOfUnity §0.4 for quantum Weyl dimensions
+and Layers 1–3 and 8–9 for the module/alcove/simple-family contracts,
+especially §2.3 ribbon twist and §3.4 double-braiding scalars;
 BraidedFusionAndModularData §1.1; PivotalSpherical Layer 10.
 *Source:* Sawin §1 equation (2), §2 Proposition 2 and §6 Proposition 7.
 
@@ -173,7 +173,7 @@ modularity exactly from that of each factor. Transport compatible
 primitive phases factorwise. Full-P simple-factor Table 1 alone does
 not settle a non-product intermediate lattice.
 *Needs:* §§1.2, 2.2; BraidedFusionAndModularData §0.2's braided
-Deligne product and PivotalSpherical's inherited trace contracts. The
+Deligne product and PivotalSpherical §6.4's inherited trace contracts. The
 unbraided finite Deligne product is supplied by FiniteTensorAndExactModuleCategories.
 
 ## Layer 3: intermediate lattices and ordinary modularization
@@ -210,14 +210,16 @@ for double-braiding identity in a nonunitary trace calculation.
 ### 3.3 Ordinary quotient and fixed-point resolution
 
 Under an identified full transparent centre equivalent to Rep(G),
-with the required Tannakian symmetric structure, d_b=1 and θ_b=1
-for every transparent simple b,
+with the required Tannakian symmetric structure, θ_b=1 and
+d_b equal to the positive integer dimension of the corresponding
+G-representation for every transparent simple b,
 construct ordinary modularization through the regular commutative
 algebra and the de-equivariantization supplier. Prove that the
 resulting braided category has trivial transparent centre, and hence
 is modular. Verify dimensions, tensorators, pivotal/ribbon descent
 and the quotient trace comparison. These are hypotheses to prove
-for the actual centre, not consequences of dimension 1 alone.
+for the actual centre. In the pointed specialization these dimensions
+are 1; that condition is not imposed on a nonpointed Rep(G).
 
 For the pointed centre computed in Layer 2, use ConcreteFusionCategories
 §§2.1–2.2 with its quadratic form q and full centre subgroup B, requiring
@@ -226,12 +228,16 @@ recognition is attributed to that supplier. For a nonpointed centre the
 identified symmetric equivalence with Rep(G) remains an explicit
 hypothesis to prove for the actual category.
 
-For the quotient's trivial centre apply [DGNO] Proposition 4.56(i),
-(iii)–(iv) to E=D′=Rep(G) inside the original braided category D.
-Centrality makes the crossed grading trivial, so C=C₁; (iii) gives
-C′₁=Vec when D′⊆E. Compare the regular-algebra quotient, its braided
-descent and spherical structure with this de-equivariantization. This
-provides the exact nondegeneracy route underlying ordinary modularization;
+For this quantum category C_orig, apply [DGNO] Proposition 4.56(i),
+(iii)–(iv) to E=C_orig′=Rep(G). Centrality makes the crossed grading
+trivial, so the quotient C_quot equals its neutral component; (iii)
+gives C_quot′=Vec. Compare this actual regular-algebra quotient,
+its braided descent and spherical structure with the supplied
+de-equivariantization. The general full-centre de-equivariantization
+statement belongs with TensorGroupActionsAndEquivariantization Layer 3;
+it is recorded here only for this quantum specialization, not claimed
+as a new generic quantum theorem. Its current §3.2 states the adjacent
+faithful-grading criterion, not this full-centre corollary.
 Bruguières' paper is the original modularization reference.
 
 Identify quotient simples through the actual module/stabilizer
@@ -240,8 +246,8 @@ without fixed-point resolution is not a complete quotient S matrix.
 Compute the resulting S, twist and fusion data from the quotient.
 For centres failing these ordinary hypotheses record the obstruction;
 no ordinary modularization is inferred from a spin construction.
-*Needs:* §3.2; TensorGroupActionsAndEquivariantization de-equivariantization
-and braided descent; ConcreteFusionCategories §§2.1–2.2 for pointed
+*Needs:* §3.2; TensorGroupActionsAndEquivariantization §§2.1 and 3.2
+for de-equivariantization and braided descent; ConcreteFusionCategories §§2.1–2.2 for pointed
 centre recognition and the isotropic braided quotient;
 BraidedFusionAndModularData §1.2. The concrete quotient trace and
 fixed-point calculations are owned here.
@@ -258,11 +264,11 @@ and set sMat = S/Δ. The normalized entries lie in ℚ(s,Δ);
 claiming they already lie in ℚ(s) requires an additional proof.
 
 This Weyl-field calculation applies to the original quantum category and
-its X-labelled full subcategories. For an ordinary modularization D,
+its X-labelled full subcategories. For an ordinary modularization C_quot,
 construct a finite extension K_D/K defining the regular algebra, its
 multiplication and the resolved simple-module idempotents. Prove split
 quotient and ribbon descent over K_D and its scalar-extension comparison
-with the actual ℂ category D. Construct this field from the finite
+with the actual ℂ category C_quot. Construct this field from the finite
 algebra/module and stabilizer-cocycle data of §3.3; existence and the
 chosen splitting field are owned targets, not inferred from orbit sums.
 The quotient S and twist lie in this proved K_D; normalized quotient S
@@ -275,24 +281,32 @@ then tMat = κT satisfies (sMat tMat)³ = sMat² and sMat⁴ = I.
 The scalar root choice is explicit. Proving a finite-order scalar,
 a cyclotomic normalized field and an effective congruence conductor
 requires its own arithmetic input; an arbitrary cube root does not
-supply them. Consume the generic modular-data lift/congruence
-roadmap for those statements rather than asserting them from the
-presentation alone. Compare Galois transport with the primitive-root
+supply them. ModularRepresentationCertificates §§1.3 and 4.2
+check supplied scalar-lift and finite-quotient witnesses;
+ModularDataClassificationCertificates §2.1 takes finite level and
+signed-permutation Galois laws as hypotheses. Neither supplier proves
+these hypotheses for the actual quantum data. Prove here that the
+chosen phase τ+/Δ and κ have finite order, and establish the actual
+lift's congruence-kernel containment with a proved level and its
+finite-quotient representation. State and discharge the complete
+hypotheses of any generic modular-category arithmetic theorem used;
+when they have not been proved, the corresponding arithmetic conclusion
+remains conditional. These quantum-specialization targets are not
+consequences of the two-generator relations alone. Compare Galois transport with the primitive-root
 and matrix-basis conventions; ordinary entrywise conjugation does
 not automatically preserve the selected positive normalization.
-*Needs:* Layer 2 or3, BraidedFusionAndModularData §§3.1–3.2;
-ModularRepresentationCertificates for exact lift/congruence interfaces.
-
-First construct a finite split K-linear ribbon model C_K for K = ℚ(s),
-with the same alcove simple labels and a specified ribbon equivalence
-C_K ⊗_K ℂ ≃ C at the chosen embedding. Own this model and comparison:
-use the supplied quantum integral/field specialization, prove absolute
-simplicity of the retained simples, split fusion decompositions over K,
-and finite Hom-space scalar extension. Prove the negligible trace ideal
+Take C_K to be QuantumGroupsAtRootsOfUnity §§9.2–9.4's category
+C(G,q,s) at k=K=ℚ(s), under the same characteristic-zero and Sawin
+bound hypotheses. Its alcove labels, split simple endomorphisms,
+braiding, twist and fusion decompositions are supplied there; §9.1's
+residue-field hypothesis gives splitness. Do not construct a second
+K-linear ribbon category. Own here the specified ribbon equivalence
+C_K ⊗_K ℂ ≃ C_orig at the chosen embedding: compare the actual
+specialized tilting modules and finite Hom spaces under scalar extension. Prove the negligible trace ideal
 commutes with this scalar extension by the finite trace-pairing kernel
 comparison; do not infer it from the numerical matrix formulas alone.
 Identify the scalar-extended braiding, twist, traces and fusion channels
-with the actual supplied category. This construction consumes Layer 1
+with the actual supplied category C_orig. This comparison consumes Layer 1
 and the root specialization suppliers; it does not require the later
 integral matrix model or a characteristic-p category.
 
@@ -301,24 +315,39 @@ this K-model along the specified field embedding, then compare its
 complex scalar extension with the category at the transported primitive
 phase. Prove the semilinear comparison of the actual quantum-group
 operators and induced simple-label action before using a signed-permutation
-description of normalized S. A cyclotomic automorphism is not a specified
+description of normalized S. For the nondegenerate full quantum data prove the
+actual signed-permutation identity σ(sMat)·sMat⁻¹: multiply λ+ρ
+by a, return it to the alcove using the affine Weyl action, and
+retain its Weyl sign and all normalization phases. Establish the
+permutation and any exceptional root-order hypotheses, rather than
+taking them from an admissibility predicate. An X-labelled restriction
+or resolved quotient needs its own label-closure and trace comparison;
+this full-alcove identity is not automatically inherited.
+A cyclotomic automorphism is not a specified
 automorphism of all ℂ, nor by itself an equivalence of arbitrary ℂ-linear
 categories. The raw Weyl-matrix Galois identity follows separately by
 applying σ to its finite formula. The positive real square root in the
 target need not equal σ(Δ). Fusion integers are compared through actual
 multiplicities, not through a rounded Verlinde sum. The generic
-signed-permutation arithmetic retains its existing modular-data owner;
-ModularDataClassificationCertificates §2.1 supplies that arithmetic.
-The split K-model and root/phase realization are owned here. Source for
+signed-permutation certificate arithmetic retains its existing modular-data
+owner; ModularDataClassificationCertificates §2.1 consumes these laws
+as hypotheses. The quantum root/phase realization and scalar-extension
+comparison are owned here, while C_K retains its quantum-root owner. Source for
 the modular-representation Galois laws: Dong–Lin–Ng, Theorem II(ii)–(iv);
 its cyclotomic field, finite-level and representation-normalization
 hypotheses are independently supplied, not consequences of a Weyl sum.
 
-For D use the proved K_D-model and a specified field embedding
+For C_quot use the proved K_D-model and a specified field embedding
 K_D → ℂ extending the cyclotomic embedding. The extension need not
 preserve K_D as a subfield of ℂ. Prove transport of the regular algebra,
 local modules and resolved simple labels before comparing the quotient
 matrices; fixed-point resolution remains part of the comparison.
+
+*Needs:* §§1.2, 2.2 and 3.3; QuantumGroupsAtRootsOfUnity §§9.1–9.4;
+BraidedFusionAndModularData §§3.1–3.2; ModularRepresentationCertificates
+§§1.3 and 4.2; ModularDataClassificationCertificates §2.1. These last
+two suppliers consume the arithmetic witnesses proved or explicitly
+assumed above; they do not supply the missing quantum hypotheses.
 
 ### 4.2 Matrix integral models and exceptional primes
 
@@ -337,16 +366,16 @@ modular-category construction or an integral ribbon-category model
 requires separate categorical base-change and semisimplicity theorems;
 the matrix specialization is not their substitute.
 
-For D, construct a localization of the integer ring of the proved K_D
+For C_quot, construct a localization of the integer ring of the proved K_D
 that contains the regular-algebra structure constants, resolved
 idempotents and quotient matrix entries. Clear their finitely many
 algebraic denominators and state the excluded primes explicitly.
 Prove specialization of these finite data agrees with §3.3. A ring
-model for the original Weyl matrix is not already a ring model for D.
+model for the original Weyl matrix is not already a ring model for C_quot.
 *Needs:* §1.2, §4.1; the exact cyclotomic field and its integer ring
 `NumberField.RingOfIntegers`, and `Localization.Away` for the finitely
 many denominator inversions;
-QuantumEnvelopingAlgebras integral specialization for the semilinear
+QuantumEnvelopingAlgebras §3.2 integral specialization for the semilinear
 operator comparison, with its exact base-change hypotheses.
 
 ### 4.3 Type A1 formulas and native targets
@@ -368,23 +397,23 @@ multiplicities to the existing rank-one root-of-unity category.
 `Suggested.lean` states `normalizedS_square`, `verlinde` and
 `inverseTwist_order` on finite Mathlib matrices. Its proofs are omitted;
 finite-matrix elaboration does not prove the general category comparison.
-*Needs:* Layers1–2; QuantumGroupsAtRootsOfUnity rank-one specialization
-and tensor rule; the finite sine specialization of §1.2.
+*Needs:* Layers 1–2; QuantumGroupsAtRootsOfUnity §10.1 rank-one
+specialization and tensor rule; the finite sine specialization of §1.2.
 
-## Ownership, merge order and acceptance
+## Ownership, layer dependencies and acceptance
 
 Root-system/quantum-algebra constructions, type-1 modules, tilting,
 negligible quotient, alcove simples and fusion rules retain their
 existing owners. Generic tensor-group actions, fusion centralizers,
 modular identities and lift/congruence theorems retain theirs. This
 roadmap owns quantum trace/formula transport, root/lattice modularity,
-concrete transparent-centre and quotient calculations, split field
-models and their quantum/quotient scalar-extension comparisons, and
+concrete transparent-centre and quotient calculations, the quotient
+splitting fields and quantum/quotient scalar-extension comparisons, and
 the A1 finite formulas. External VOA constructions are not required.
 
-Merge order: quantum-root and generic spherical/modular suppliers;
+Layer dependencies: quantum-root and generic spherical/modular suppliers;
 Layer 1; Layer 2 and §3.1; §3.2; §3.3; Layer 4. Within §4.1, the
-split K-model and scalar-extension comparison precede categorical Galois
+supplied split K-model and owned scalar-extension comparison precede categorical Galois
 transport; §4.2 depends on the finite formulas, not conversely. Lift/congruence arithmetic
 consumes quantum modular data after nondegeneracy and does not feed
 back into its own modularity proof. All source hypotheses, phase

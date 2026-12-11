@@ -1,14 +1,14 @@
 import Mathlib
 
 /-!
-# Type A1 quantum modular data
+# Type A1 quantum modular data: target signatures
 
 These finite-matrix targets use the positive root phase and the inverse-twist
 T convention. The general quantum-group trace/formula/centre comparisons
 are separate mathematical targets of the accompanying roadmap.
 The roadmap is README.md. The three proofs below remain omitted.
 The general Weyl trace formula and the root-order modularity/centre statements
-are not statable on the pinned destination: it has no actual tilting category
+are not statable in the pinned libraries: it has no actual tilting category
 or semisimplified C(G,q,s) carrier. The X-labelled quotient comparison lacks
 that same category and ribbon/fusion maps; modularization also requires its
 regular-algebra and resolved-simple carriers. These are mathematical targets
