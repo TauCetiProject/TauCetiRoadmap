@@ -323,6 +323,28 @@ C₁(V) conventions involving translation. Quasi-finite-dimensionality means
 that for every real R the sum of generalized-weight spaces with Re(α)≤R is
 finite-dimensional. Prove it under the finite-coset/lower-bound hypotheses used.
 
+4.0a Construct the Poisson trace quotient HP₀(R_V)=R_V/{R_V,R_V}, where
+the denominator is the linear span of all brackets. It need not be an ideal,
+so this is a quotient vector space, not an asserted quotient algebra. Prove
+functoriality and the identification of its dual with Poisson traces. Prove
+that C₂-cofiniteness implies finite-dimensional HP₀(R_V). Compare the actual
+quotient and bracket span with maintained Modules/Modules/PoissonTrace.lean
+(`HP₀`, `EtingofFinite`); transport finite-dimensionality along the resulting
+linear equivalence. The definition of `EtingofFinite` does not prove any
+geometric finite-leaf hypothesis.
+
+4.0b For a finitely strongly generated complex VA, prove that R_V is a
+finitely generated Poisson algebra. Define its associated affine variety
+X_V=Specm(R_V) and quasi-lisseness by finitely many symplectic leaves; compare
+this closed-point variety with the canonical affine-scheme representation
+without conflating the two. Supply the Etingof–Schedler theorem: for a
+finitely generated complex Poisson algebra R whose Specm has finitely many
+symplectic leaves, dim_ℂ(R/{R,R}) is finite. Specialize it to R_V and feed
+4.0a. The geometric theorem, strong-generation bridge and leaf/closed-point
+comparison remain explicit suppliers, not consequences of the maintained
+finite-dimensionality predicate. Source: Arakawa–Kawasetsu, Definition2.1
+and Theorem2.2. This geometric route does not require tensor products.
+
 4.1 For a C₂-cofinite nonnegatively graded VOA, prove finite Zhu dimension,
 finitely many ordinary simple types, finite length, finite generation and the
 needed module-cofiniteness results. Prove both directions between all
@@ -358,6 +380,17 @@ the higher-Zhu semisimple characterization with all n conditions.
 Source: Dong–Li–Mason, Theorems 4.10–4.11. Semisimplicity of A_0 alone
 is not substituted for the all-n characterization.
 
+4.2c Under the quasi-lisse conformal hypotheses of Arakawa–Kawasetsu
+Theorem4.1, prove finitely many isomorphism classes of simple ordinary
+modules. Construct the filtered Zhu algebra and the Poisson surjection
+R_V→gr A(V), inherit finite symplectic leaves on its associated variety,
+and supply the filtered-quantization finite-simple-representation theorem
+used there (Etingof–Schedler Theorem1.4). Combine it with the actual ordinary
+Zhu correspondence. This quantization supplier is distinct from 4.0a's
+finite-dimensional HP₀ theorem. Preserve ordinary semisimple L(0), finite
+weight pieces and lower truncation on each weight coset; do not infer
+rationality, finite length of every weak module, or tensor rigidity.
+
 4.3 Prove ordinary Hom finiteness by a realized eigenvector evaluation,
 mode-stable kernel and finite target weight piece. Supply finite simple types,
 split decompositions and bounded multiplicities separately. Prove logarithmic
@@ -380,6 +413,48 @@ of 4.2b; the nonsemisimple branch 5.4–5.5 has its separate higher-Zhu supplier
 5.1 Construct square-bracket coordinates, graded traces, formal block
 identities, all-state coefficient growth and analytic block inclusion,
 retaining complex weights and q^h.
+
+5.1a Build the fixed-primary Arakawa–Kawasetsu common-MLDE route using 4.0a,
+without requiring the C₂/rationality branch5.2. For a matched CFT-type VOA V
+with finite-dimensional HP₀(R_V), fix a square-bracket primary state a of
+integer weight Δ. Construct C[E₄,E₆], its exact modular grading, the
+homogeneous square-bracket relation module and the common monic L[−2]
+relation. Prove finite generation of the relation quotient, the Noetherian
+step and the primary-insertion unitriangular Serre conversion. Use the
+canonical scalar Serre derivative θ_k=(2πi)⁻¹d/dτ−kE₂/12 and iterates
+θ_Δ^(i)=θ_(Δ+2i−2)⋯θ_Δ, with θ_Δ^(0)=id. Obtain an order s≥1 and
+coefficients p_i∈M_(2(s−i))(SL₂(ℤ)) such that every eligible analytic
+one-point block F satisfies, on the upper half-plane,
+
+θ_Δ^(s)(F(a,τ))+Σ_(i<s)p_i(τ)θ_Δ^(i)(F(a,τ))=0.
+
+Choose s and all p_i after a and before F. Compare the actual functions,
+relation quotient and weighted differential operators with maintained
+Characters/Modularity/AKMLDE.lean (`MonicMLDEOn`) and
+AKMLDEUnconditional.lean
+(`IsSqPrimary.exists_monicMLDEOn_all_analyticBlocks_of_etingofFinite_uncond`).
+The latter supplies its structural grading, vacuum-weight and Serre-closure
+inputs for the source CFT VOA; prove their canonical transport rather than
+adding them as unexplained target assumptions. The fixed-primary and
+finite-dimensional HP₀ hypotheses remain. The source conclusion is not an
+arbitrary-state primary conversion theorem.
+
+5.1b For a quasi-lisse CFT-type VOA, use 4.0b and the ordinary-module trace
+identity/convergence suppliers to place each actual trace with insertion a
+in the common MLDE of5.1a. Match the all-mode module, weight spaces,
+zero-mode insertion and exp(2πi(h−c/24)τ) prefactor. Prove the formal trace
+annihilates the square-bracket relations, convergence on the upper half-plane
+and normal convergence on compact subsets after removing the exponential
+prefactor, with the remaining power series holomorphic on |q|<1. For support
+in several weight cosets, supply its finite decomposition and sum the actual
+trace blocks; a single h+ℕ support is not assumed for every ordinary module.
+A total tsum or a formal recurrence is insufficient. For the
+vacuum insertion obtain the weight-zero character equation. Source:
+Arakawa–Kawasetsu Proposition5.2, Lemmas5.3–5.6 and Theorems5.1/5.7.
+Their conical fractional-grading setting requires a separate extension of
+the maintained integer-graded comparison. Ordinary traces lie in the common
+solution space; neither equality with that space nor SL₂-stability follows
+from this statement. Those are separate trace-span/transformation targets.
 
 5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
 ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
@@ -661,6 +736,11 @@ supplies the whole analytic tensor theorem.
   the Hom bounds used in 7.2. Dual finite generation uses the proved dual closure.
 - Ordinary genus-one traces are independent of logarithmic coherence. 5.4
   supplies the rational-weight bridge of 5.5 used in 9.3.
+- 4.0a's Poisson trace quotient feeds5.1a directly. The geometric leaf theorem
+  of4.0b supplies its finite-dimensionality for quasi-lisse VOAs. The separate
+  filtered-Zhu quantization theorem feeds4.2c; it is not needed to choose the
+  common MLDE for already supplied analytic blocks. Actual ordinary trace
+  inclusion in5.1b still requires its convergence and module comparisons.
 - Genus-one intertwiner blocks and the Verlinde/nonzero-fusing suppliers of
   10.0 precede duality in 10.1. Categorical S identification follows duality.
 
@@ -743,7 +823,27 @@ still require qualification before being used as providers. This supplement
 adds the comparisons above while preserving all existing general and
 logarithmic endpoints.
 
+For4.0a and5.1a, also use Modules/Modules/PoissonTrace.lean,
+Characters/Modularity/AKMLDE.lean, EisensteinSerreClosure.lean and
+AKMLDEUnconditional.lean at the same maintained pin. Compare quotient maps,
+coefficient weights and complete analytic evaluations. The source finite
+Poisson-trace hypothesis is weaker than C₂-cofiniteness, but does not itself
+formalize finite symplectic leaves. Foundations/Filtered/LiGradedAlgebra.lean
+provides a bidegraded commutative algebra with translation derivation;
+identify its fixed-weight direct sum with a canonical Li filtration before
+using it as associated-graded data. A full vertex-Poisson or associated-variety
+comparison requires its additional mode and filtration proofs, not just this
+algebra structure.
+
 ## References
+
+- Arakawa–Kawasetsu, *Quasi-lisse vertex algebras and modular linear
+  differential equations*, [1610.05865v4](https://arxiv.org/abs/1610.05865v4),
+  Definition2.1, Theorems2.2/4.1/5.1/5.7, Proposition5.2 and Lemmas5.3–5.6.
+- Etingof–Schedler, *Poisson traces and D-modules on Poisson varieties*,
+  Geom. Funct. Anal.20(4) (2010),958–987, with an appendix by Ivan Losev;
+  finite Poisson traces and the filtered-quantization result cited separately
+  in Arakawa–Kawasetsu Theorems2.2 and4.1.
 
 - Zhu, *Modular invariance of characters of vertex operator algebras*, JAMS 9
   (1996), §§1–5.
