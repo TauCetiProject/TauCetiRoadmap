@@ -697,8 +697,8 @@ has locally finite perimeter in an open `Ω ⊆ ℝ`, then `s ∩ Ω` agrees alm
 for a union `W` of nondegenerate intervals with pairwise disjoint closures whose endpoints in `Ω`
 form a locally finite subset of `Ω`, the reduced
 boundary of `s` in `Ω` is that set of endpoints, and the
-statements of this section and of §5.3–§5.4 are proved directly; in dimension zero the reduced
-boundary is empty.
+statements of this section, of De Giorgi's structure theorem and of Federer's theorem (the next two
+sections) are proved directly; in dimension zero the reduced boundary is empty.
 
 **Checks.**
 - `s` the unit ball and `x = e₁`: `ν_s(x) = e₁`, and `(s − e₁)/r` converges to `{y₁ < 0}`.

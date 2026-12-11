@@ -328,10 +328,11 @@ epimorphism of ℕ-modules, because a monoid map out of `ℤ` is determined by t
 it assigns to `1`. Cokernels do not determine exactness: there is no "kernel equals image"
 formulation, and statements about exactness must be phrased with equalizers and coequalizers.
 
-*Needs:* Mathlib `ModuleCon`, semimodule tensor products, linear maps and matching families.
 These concrete constructions establish the hypotheses on `SemimoduleCat.{u} (ULift.{u} ℕ)` used when
 applying §G.0–§G.3; their construction does not depend on that application. The comparison
 with generic internal modules is then supplied by §§G.0–G.1.
+
+*Needs:* Mathlib `ModuleCon`, semimodule tensor products, linear maps and matching families.
 
 ### 0.3 Epimorphisms and regular epimorphisms [D1]
 

@@ -1209,9 +1209,10 @@ singular diagonal is not treated as a continuous kernel. *Needs:* §§9.1–9.2.
 ### 9.4 Equilibrium measures and capacity
 
 Develop the variational characterization: the effective potential `V(x) - 2∫ log|x-y| dμ(y)` of the
-minimizer `μ` equals the equilibrium constant `C` for `μ`-almost every `x` and exceeds `C` at every
-`x` outside the support (AGZ Lemma 2.6.2(e), (2.6.9)–(2.6.10), printed p. 73). Define logarithmic
-capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer as
+minimizer `μ` equals the equilibrium constant `C` for `μ`-almost every `x` and is at least `C` at
+every `x` outside the support (AGZ Lemma 2.6.2(e), (2.6.9)–(2.6.10), printed p. 73; see
+the [authors' errata](https://www.wisdom.weizmann.ac.il/~zeitouni/cormat.pdf#page=1), items 19–20).
+Define logarithmic capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer as
 `semicircleReal 0 1` and evaluate its energy and normalization constants. *Needs:* §9.2, §3.3.
 
 **Checks.**
@@ -1219,7 +1220,7 @@ capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer 
 - `∫ log|x-y| d semicircleReal 0 1 (y) = x²/4 - 1/2` on `[-2,2]`, so the effective potential of
   `V = x²/2` is the constant `1` there.
 - At `x = 3`, outside the support, the effective potential is
-  `1 + 3√5/2 - 2 log((3+√5)/2) ≈ 2.429 > 1`, the strict inequality of (2.6.10).
+  `1 + 3√5/2 - 2 log((3+√5)/2) ≈ 2.429 > 1`; the bound is strict in this Gaussian example.
 - The interval `[-2,2]` has capacity `1` (length over `4`); a point has capacity `0`.
 - `cap(cE) = c · cap(E)` for `c > 0`, so `cap [0,1] = 1/4`, and a finite set has capacity `0`;
   a capacity defined as the energy minimum itself, not its exponential, would not scale
@@ -1445,10 +1446,10 @@ Owned elsewhere and consumed here:
   `P.prod ν`.
 - Scalar concentration: Bernstein's two-sided inequality
   `ProbabilityTheory.iIndepFun.measureReal_abs_sum_ge_le_of_abs_le`
-  (`TauCeti/Probability/Moments/Bernstein.lean`) and McDiarmid's inequality for a product of
+  (`TauCeti/Probability/Moments/Bernstein/Basic.lean`) and McDiarmid's inequality for a product of
   identical coordinate laws, `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences`, with
-  variance proxy `∑ cᵢ²/4` (`TauCeti/Probability/McDiarmid.lean`).
-- Spectral measures (`TauCeti/Analysis/Matrix/SpectralMeasure.lean`): `Matrix.spectralMeasure A hA`,
+  variance proxy `∑ cᵢ²/4` (`TauCeti/Probability/McDiarmid/Basic.lean`).
+- Spectral measures (`TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean`): `Matrix.spectralMeasure A hA`,
   the probability measure `L_A` of a Hermitian matrix with nonempty index type, with
   `measurable_spectralMeasure`, `integral_spectralMeasure_eq_sum_eigenvalues₀`, the moments
   `Matrix.integral_pow_spectralMeasure`, the resolvent transform
@@ -1511,7 +1512,7 @@ Owned elsewhere and consumed here:
   `marchenkoPastur_eq_withDensity`, `marchenkoPastur_singleton_zero`,
   `ae_eq_zero_or_mem_Icc_marchenkoPastur`, `integral_pow_succ_marchenkoPastur`,
   `integral_id_marchenkoPastur` and `integral_sq_marchenkoPastur`.
-- Wigner matrices (`TauCeti/Probability/RandomMatrix/Wigner.lean`): `TauCeti.StrictUpper`,
+- Wigner matrices (`TauCeti/Probability/RandomMatrix/Wigner/Basic.lean`): `TauCeti.StrictUpper`,
   `TauCeti.wignerMatrix` and `TauCeti.wignerMatrix_isHermitian`, with `measurable_wignerMatrix`,
   `submatrix_castLE_wignerMatrix`, `indepFun_wignerMatrix_column` and
   `identDistrib_wignerMatrix`.

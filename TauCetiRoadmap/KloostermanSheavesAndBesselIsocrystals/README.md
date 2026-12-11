@@ -12,7 +12,7 @@ The third is ordinarity. The valuations of the Frobenius eigenvalues at a closed
 
 On traces these theorems give identities between exponential sums over a field F with q elements. For n ≥ 1, `U_n(a)` is the sum of `ψ(x₁ + ⋯ + x_{2n} + a(x₁ + x₂)/(x₁ ⋯ x_{2n}))` over 2n-tuples of units, where ψ is a nontrivial character of 𝔽_p composed with the trace. At `p = 2`, a signed 2-adic refinement of Dwork's congruences leads to `Be_{2n+1}† ≅ Be†_{SO_{2n+1},Std}`. Its trace identity is `U_n(a) − q = R_{2n+1}(a)`, Carlitz's identity at `n = 1`. In odd characteristic, for any nontrivial ψ, the quadratic Gauss sum times U_n(a) − q is a hypergeometric sum at 4a twisted by the quadratic character. In every characteristic, ordinarity makes U_n(a) − |L|, over each finite extension L of F, the sum of the [L:F]-th powers of fixed p-adic numbers β₀, …, `β_{2n}` with v(β_i) = i·v(q).
 
-The roadmap builds on GlobalShtukasAndFunctionFieldLanglands for `Bun_G` and `ℓ`-adic Satake, and needs from it Lafforgue's estimate. It builds on PadicDifferentialEquationsAndRigidCohomology for F-isocrystals and for the operations on arithmetic `D`-modules. KloostermanMomentsAndPotentialAutomorphy provides the classical Kloosterman sheaf, and is to supply the scalar ordinarity behind types A and C. GlobalShtukasAndFunctionFieldLanglandsPartII uses the eigenobject and `Be_H†`.
+The roadmap builds on GlobalShtukasAndFunctionFieldLanglands for `Bun_G` and `ℓ`-adic Satake, and needs from it Lafforgue's estimate. It builds on PadicDifferentialEquationsAndRigidCohomology for F-isocrystals and for the operations on arithmetic `D`-modules. KloostermanMomentsAndPotentialAutomorphy provides the classical Kloosterman sheaf and the scalar ordinarity behind types A and C. GlobalShtukasAndFunctionFieldLanglandsPartII uses the eigenobject and `Be_H†`.
 
 Layers 0 to 4 build the three eigenobjects, compare them and construct `Be_H†`. Layer 5 proves generic ordinarity, and Layers 6 and 7 the monodromy theorems and functoriality. Layers 8 to 11 treat the classical groups, the prime 2 and the identities.
 
@@ -1162,10 +1162,10 @@ almost-simple automorphic group the centre is finite; for a reductive group the 
 tame and central datum makes the eigenfunction invariant under the degree lattice of
 the connected centre. Thus its central character is finite order, and the Satake class
 has zero central Newton projection, including after products and compatible central quotients;
-apply gap:cuspidal-newton-bound; transfer to `Be_H†` by §1.8. Purity of weight zero alone does not give
+apply GlobalShtukasAndFunctionFieldLanglands §1.22; transfer to `Be_H†` by §1.8. Purity of weight zero alone does not give
 `ν_a ≤ ρ`. *Needs:* §§1.6, 1.8, 5.1; GlobalShtukasAndFunctionFieldLanglands §0.14, §1.4 (the
 trace formula on the Hecke stacks, for the function-sheaf dictionary) and §1.12 (normalized spherical Satake,
-identifying the Hecke eigenvalues with the Frobenius classes); gap:cuspidal-newton-bound.
+identifying the Hecke eigenvalues with the Frobenius classes); GlobalShtukasAndFunctionFieldLanglands §1.22.
 
 **Checks.**
 
@@ -1203,7 +1203,7 @@ PadicDifferentialEquationsAndRigidCohomology §§RD.3.43, RD.5.101.
 ### Dependencies
 
 Layers 1, 4; BunGAndNewtonStrata §§1.5, 1.22; GlobalShtukasAndFunctionFieldLanglands §§0.14, 1.4, 1.12 and
-gap:cuspidal-newton-bound; gap:log-newton-semicontinuity; PadicDifferentialEquationsAndRigidCohomology §§RD.3.43,
+1.22; gap:log-newton-semicontinuity; PadicDifferentialEquationsAndRigidCohomology §§RD.3.43,
 RD.5.101.
 
 ## Layer 6: Local and global monodromy
@@ -2136,13 +2136,14 @@ For split `H` of type `A_n`, `B_n`, `C_n`, `D_n` or `G₂`, prove that `ν_a = �
 the logarithmic point `0` (Xu–Zhu Theorem 1.2.4(ii), p. 5, and Theorem 5.4.2(ii), p. 62; Lemma 5.4.3, pp. 62–63). The
 normalized slopes are `−(r−1)/2, …, (r−1)/2` for scalar rank `r ≥ 2` at every prime, with no condition `(r, p) = 1`,
 and `−n, …, n` for the odd orthogonal standard representation of rank `2n + 1`. Route: types `A` and `C` are
-gap:scalar-kloosterman-ordinarity through §8.1; types `B` and `D` use §11.2 with the normalization of §9.2 at odd `p`
+KloostermanMomentsAndPotentialAutomorphy §1.7 through §8.1 here; types `B` and `D` use §11.2 with the normalization of
+§9.2 at odd `p`
 and §10.6 with the scalar case at `p = 2`, together with §8.3; the faithful standard representation detects the
 Newton point (§5.1), and `G₂ ⊂ SO₇` and central pushouts give the rest. On trace functions, for types `B_n` and
 `D_{n+1}`: for a finite field `F` of characteristic `p`, `a ∈ F^×` and `n ≥ 1` there are `β₀, …, β_{2n} ∈ ℂ_p` with
 `v(β_i) = i·v(|F|)` and `U_n(a) − |L| = Σ_i β_i^{[L:F]}` for every finite extension `L/F`, the sums over `L` taken with
 `ψ₀ ∘ Tr_{L/𝔽_p}` (`orthogonalSum_ordinary`). *Needs:* §§5.1, 8.1, 8.3, 9.2–9.3, 10.6, 11.2;
-gap:scalar-kloosterman-ordinarity; Mathlib `PadicComplex`.
+KloostermanMomentsAndPotentialAutomorphy §1.7; Mathlib `PadicComplex`.
 
 **Checks.**
 
@@ -2199,7 +2200,7 @@ through the standard comparison; apply gap:companion-monodromy; transport the co
 
 ### Dependencies
 
-Layers 2, 5–10; KloostermanMomentsAndPotentialAutomorphy §§1.1, 1.3 and gap:scalar-kloosterman-ordinarity;
+Layers 2, 5–10; KloostermanMomentsAndPotentialAutomorphy §§1.1, 1.3, 1.7;
 CongruenceSpectralGap §4.2a; gap:companion-monodromy; PadicDifferentialEquationsAndRigidCohomology
 §§RD.6.4, RD.6.25; gap:toric-exponential-sum-hodge-bound; gap:toric-exponential-sum-ordinarity;
 Mathlib `gaussSum`, `quadraticChar`, `AddChar`, `AddChar.sum_eq_zero_of_ne_one`, `PadicComplex`.
@@ -2297,14 +2298,14 @@ It leaves to other roadmaps, by section:
   one quadratic lower character;
 - the normalized scalar Kloosterman sheaf, Katz's scalar monodromy groups, the scalar Kloosterman
   connections, the Bessel dictionary and the scalar differential Galois groups:
-  **KloostermanMomentsAndPotentialAutomorphy** §§1.1, 1.3, 2.1, 2.5–2.6; scalar ordinarity at every prime and
-  rank is a supplier gap there;
+  **KloostermanMomentsAndPotentialAutomorphy** §§1.1, 1.3, 1.7, 2.1, 2.5–2.6; scalar ordinarity at every prime
+  and rank is its §1.7;
 - `Bun_𝒢` for a smooth affine model, the Beilinson–Drinfeld Grassmannian, Schubert bounds, `ℓ`-adic
   sheaves on the stacks involved with their Grothendieck–Lefschetz trace formula over `𝔽_q`, fusion
   and the `ℓ`-adic geometric Satake equivalence over finite
   fields: **GlobalShtukasAndFunctionFieldLanglands** Layers 0–1; the relative geometry over a
-  mixed-characteristic base, Gaitsgory's equal-characteristic central sheaves and V. Lafforgue's
-  `p`-adic estimate are supplier gaps there;
+  mixed-characteristic base and Gaitsgory's equal-characteristic central sheaves are supplier gaps
+  there, and V. Lafforgue's `p`-adic estimate is its §1.22;
 - Bruhat–Tits and parahoric group schemes, Moy–Prasad filtrations and the Iwahori–Weyl group:
   **ReductiveGroupsPartII** RG2.3.3, RG2.3.6, RG2.4.1;
 - pinned Chevalley–Demazure groups, representations, structure theory and highest weights:
@@ -2374,7 +2375,7 @@ Frobenius classes at closed points.
   over a commutative Hopf algebra and the reconstruction of an affine group from its tensor
   automorphisms; consumed through PadicDifferentialEquationsAndRigidCohomology §RD.2.52. Tau Ceti has no
   Kloosterman sum, F-isocrystal on a curve, Bessel F-isocrystal or Hecke eigensheaf at the pin; its Bessel
-  declarations (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`) are the analytic Bessel functions, and Mathlib's
+  declarations (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`) are the analytic Bessel functions, and Mathlib's
   isocrystals (`Mathlib/RingTheory/WittVector/Isocrystal.lean`) are Frobenius-semilinear vector spaces over the
   fraction field of the Witt vectors of a perfect field, with no connection and no base curve.
 - `TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal` (Herbrand's theorem: for a
@@ -2422,11 +2423,11 @@ Frobenius classes at closed points.
   its cyclic presentation, the identification of the Bessel connection with its pullback along
   `z = λ^r x` with the transpose and sign rule for horizontal solutions, and the differential Galois
   groups `SL_r` (`r` odd) and `Sp_r` (`r` even).
-- What KloostermanMomentsAndPotentialAutomorphy must provide (gap:scalar-kloosterman-ordinarity):
-  for every prime `p`, every rank `r ≥ 2` and every closed point `a` of `𝔾_m` over `𝔽_q`, the Frobenius
-  eigenvalues of the weight-zero Kloosterman sheaf at `a` (equivalently of its `p`-adic companion), with
-  `v(q^{deg a}) = 1`, have valuations `−(r−1)/2, −(r−3)/2, …, (r−1)/2`, each once, with no condition
-  relating `p` and `r` (Sperber 1980, Theorem (2.35), for `p > r + 2`; Wan 1993, by the boundary decomposition, in general).
+- §1.7 (Frobenius slopes): for every prime `p`, every rank `r ≥ 2` and every closed point `a` of `𝔾_m`
+  over `𝔽_q`, the Frobenius eigenvalues of the weight-zero Kloosterman sheaf at `a` (and so of its
+  `p`-adic companion, by §8.1 above), with `v(q^{deg a}) = 1`, have valuations `−(r−1)/2, −(r−3)/2, …, (r−1)/2`,
+  each once, with no condition relating `p` and `r` (Sperber 1980, Theorem (2.35), for `p ≥ r + 2`;
+  for every `p` by the proof sketch of KloostermanMomentsAndPotentialAutomorphy §1.7).
 
 ### From TauCetiRoadmap.GlobalShtukasAndFunctionFieldLanglands
 
@@ -2445,9 +2446,9 @@ Frobenius classes at closed points.
   bounded Hecke stacks of §§0.1, 0.3, 1.1–1.3 for a smooth affine model with connected fibres of a split group over `ℙ¹_S`, for a noetherian base `S` (in particular
   the spectrum of a complete mixed-characteristic discrete valuation ring and its fraction field),
   compatibly with base change to every fibre and to finite residue-field extensions.
-- What GlobalShtukasAndFunctionFieldLanglands must provide (gap:cuspidal-newton-bound):
-  V. Lafforgue's estimate that for a split reductive group over a global function field and a
-  nonzero cuspidal Hecke eigenform with coefficients in `ℚ̄_p` and finite-order central character, the Newton point of the Satake parameter at
+- §1.22: V. Lafforgue's estimate that for a split reductive group over a global function field and a
+  nonzero cuspidal Hecke eigenform of level `N` modulo a central lattice `Ξ`, with coefficients in `ℚ̄_p`
+  and finite-order central character, the Newton point of the Satake parameter at
   every unramified place `v`, normalized by `v(q_v) = 1`, is dominated by half the sum of the
   positive coroots of the dual group (V. Lafforgue 2011, Proposition 2.1).
 - What GlobalShtukasAndFunctionFieldLanglands must provide (gap:equal-characteristic-central-sheaves):

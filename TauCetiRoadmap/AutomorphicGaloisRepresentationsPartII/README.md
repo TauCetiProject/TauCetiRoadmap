@@ -23,11 +23,11 @@ After preliminary layers on p-adic periods and on weights, five layers carry out
 | AG2.0 | Weights, algebraic characters, coefficient fields and good-place attachment |
 | AG2.1a | Actual compact PEL/Kuga–Sato objects, coefficients, raw cohomology and traces |
 | AG2.1b | Mantovan/Igusa comparison, concentration and actual Galois constituents |
-| AG2.2 | Polarization twists, solvable base change and selected discrete sums |
-| AG2.3 | Definite families, effective patching, arbitrary regularity and common realization fields |
+| AG2.2 | Polarization twists, solvable base change, selected discrete sums and the period comparison on the geometric summand |
+| AG2.3 | Definite families, effective patching, arbitrary regularity, the Caraiani–Scholze discrete normalization and the Hodge comparison by descent |
 | AG2.4 | Ordinary boundary rigid cohomology, Hasse approximation and nonselfdual existence |
 | AG2.5 | Local normalization, semisimple comparison, monodromy bounds and full polarized compatibility |
-| AG2.6 | Coefficient-prime comparison, compatible systems and specialization comparisons |
+| AG2.6 | Coefficient-prime comparison, common realization fields, compatible systems, specialization comparisons and the `GSp₄` construction |
 | AG2.7 | Finite local realization, residual Hecke ideals, genericity and arithmetic exports |
 
 AG2.1 comprises its two mathematical producers AG2.1a and AG2.1b. The order below follows these layers; “Needs” records the finer proof order and names external stages explicitly. A target of this roadmap is cited by the id that opens its heading (`§AG2.k.m`, in Layer AG2.k); other internal links refer to each target’s mathematical layer. API and Check names lie in `TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII` unless another namespace is displayed. The tests are required discriminating examples and counterexamples, including geometrically supplied cases; the matrix statements in `Suggested.lean` are the specified algebraic components of these targets.
@@ -52,7 +52,7 @@ For `a∈(ℤⁿ)_w` the purity weight is `W=w+n−1`. If the algebraic multipli
 
 Total oddness therefore requires `χ_v(−1)=(−1)^{n+w}`. The printed BLGGT sign without `w` agrees only for even `w`. Twisting `χ` by the CM quadratic character exchanges the two parity choices.
 
-Three coefficient fields serve different purposes. `M_π` is the rationality field of `π^∞` and the good Frobenius polynomials. A finite local `E_λ/ℚ_ℓ` realizes one member before a lattice is chosen. A possibly larger global `E` is a strong field whose completions realize all members. Rational traces alone need not split the Schur-index obstruction. The common-field argument uses two good distinct-root Frobenius polynomials of different residue characteristics, together with regular de Rham information. Consequently its prerequisite arrows can go from AG2.3 to a particular AG2.6 comparison, then back to a later AG2.6 export; the target-level dependency order is acyclic.
+Three coefficient fields serve different purposes. `M_π` is the rationality field of `π^∞` and the good Frobenius polynomials. A finite local `E_λ/ℚ_ℓ` realizes one member before a lattice is chosen. A possibly larger global `E` is a strong field whose completions realize all members. Rational traces alone need not split the Schur-index obstruction. The common-field argument uses two good distinct-root Frobenius polynomials of different residue characteristics, together with regular de Rham information. Consequently the common-field target is stated in AG2.6, after the polarized admissibility it uses and before the AG2.6 exports that use it.
 
 Good-place attachment, equality of semisimplified Weil parameters, dominance of monodromy partitions and full Frobenius-semisimple Weil–Deligne equality are separate conclusions. Full equality includes `N` in the polarized branch. For arbitrary nonselfdual CM forms at `v|ℓ` the conclusions are de Rham admissibility, the full labelled Hodge multiset, semisimplified compatibility and an upper bound for `N`. Spherical places are crystalline and Iwahori places semistable; general ramified monodromy equality is not asserted.
 
@@ -63,8 +63,8 @@ The imaginary quadratic field in the CS discrete-transfer setup is denoted `𝒦
 ## Layer AG2.P: finite-coefficient period and comparison interfaces
 
 This layer specializes supplied period functors and geometric objects to the finite local
-coefficient fields used in the automorphic construction. The rank-two and `GSp₄` comparisons
-state their independent inputs explicitly.
+coefficient fields used in the automorphic construction. The rank-two comparisons state their
+independent inputs explicitly; the `GSp₄` construction is downstream, at the end of AG2.6.
 
 ### AG2.P.1 Arithmetic p-adic monodromy over finite coefficient fields
 
@@ -109,14 +109,14 @@ Theorems 5.19–5.20 and the proof of 5.19, pp.56–58.)
 
 *Needs:* PhiGammaModulesAndIwasawaCohomology §§1.1–1.2; LocalGaloisDeformationRings §0.4;
 PadicHodgeTheory §§3.3–3.5, 4.3 and 5.1;
-PadicPeriodRings §§4.1–4.3; ArithmeticGaloisRepresentations §§1.1–1.6 and 1.12;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; ArithmeticGaloisRepresentations §§1.1–1.6 and 1.12;
 NeronModelsAndSemistableAbelianVarieties §5.3.
 
 ### AG2.P.2 Finite-coefficient periods, descent and geometric comparison
 
 For a finite extension `K/ℚ_ℓ`, a finite coefficient field `E/ℚ_ℓ` and a continuous finite-dimensional
 `E`-representation `V` of `G_K`, use the actual invariant functors and dimension predicates of
-PadicPeriodRings §§4.2–4.3, carrying the commuting `E`-action.
+PadicPeriodRings §§6.1–6.3, 7.1–7.4, carrying the commuting `E`-action.
 The adapter `finiteCoefficientPeriodAPI` expresses PadicHodgeTheory §§3.3–3.5's exact,
 strict filtered tensor/dual comparisons on the labelled `K⊗E` factors in this roadmap's
 `HT(ε)=−1` convention: the label `h` counts `gr^h D_dR`, so it is the negative of the
@@ -169,7 +169,7 @@ Caraiani-p-published, comparison before Corollary 2.3, p.1609.)
 
 *Needs:* §AG2.P.1 (arithmetic p-adic monodromy);
 PadicHodgeTheory §§3.2–3.5 and 5.1; NeronModelsAndSemistableAbelianVarieties §5.3;
-PadicPeriodRings §§4.1–4.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3;
 CrystallineCohomology CR.6; ArithmeticGaloisRepresentations §§1.1–1.6 and 2.4;
 EtaleCohomologyFoundations §§F.4.1–F.4.6; WeightsInEtaleCohomology §3.10 (*Saito-specific semistable-period identifications*), geometric semistable-period comparison.
 
@@ -233,8 +233,8 @@ polarization carriers with the common weight and multiplier character.
 
 Prove preservation of Weak and Strict under the supplied raw operations, retaining their
 member, polynomial and Hodge formulas. Finite restriction enlarges `S` by ramification;
-purity of a direct sum requires a common weight. Algebraic-character tensor uses the
-supplied tensor operation and the rank-one system from AG2.0's Hecke-character construction.
+purity of a direct sum requires a common weight. Preservation under algebraic-character
+tensor is stated downstream, in AG2.0, after the Hecke-character construction.
 Use the supplier's convention adapters: arithmetic Frobenius replaces `P_v(X)` by
 `X^n P_v(1/X)/P_v(0)`; on WD parameters invert the Frobenius matrix and its conjugation
 relation while keeping inertia and `N`. Changing to `HT(ε)=+1` negates numerical labels
@@ -262,9 +262,7 @@ for the relative splitting criteria and unramified sets used when finite restric
 enlarges `S`, and §2.4, for the Frobenius tower formula `Frob_w=Frob_v^{f(w|v)}` in the
 restricted polynomials;
 §AG2.P.2 (finite-coefficient periods);
-§AG2.P.1 (arithmetic p-adic monodromy), for coefficient-prime WD parameters;
-§AG2.0.4 (algebraic Galois characters),
-for the character-system operation.
+§AG2.P.1 (arithmetic p-adic monodromy), for coefficient-prime WD parameters.
 
 (Sources: ACC+, §7.1, pp.1084–1086;
 BLGGT, §5.1, pp.62–65;
@@ -319,104 +317,10 @@ GL2AutomorphicRepresentationsAndTransfer §§R16.6.3–R16.6.4;
 [Carayol](https://www.numdam.org/article/ASENS_1986_4_19_3_409_0.pdf), §0.5, p.410,
 and Theorem A, pp.410–411.)
 
-### AG2.P.6 `GSp₄` construction and normalization
-
-The targets `gsp4SpinRealization`, `gsp4Construction`, `pilloniGsp4Construction` and
-`gsp4TransferDictionary` assume the exact symplectic classification contract of
-EndoscopicTransferAndUnitaryTraceComparison (Classification prerequisite targets,
-§§11.0g–11.0h) and its §11.1,
-including its independent `Sp₄/SO₅` classification, local intertwining relations, weighted
-twisted stabilization, transfer normalizations and similitude character. Section 13.2’s
-solvable-descent application takes an already constructed Galois realization as input;
-the construction here instead uses the following spin-parameter realization.
-
-Prove `gsp4SpinRealization` for cuspidal `GSp₄` representations over `ℚ` with discrete-series
-infinity component in the domains of CG, Proposition 6.8, and
-Pilloni, Theorem 5.1.7.1. From the conditional classification, determine
-the spin parameter and its isobaric constituents with their central characters and norm
-twists. For general type, §11.1 supplies a cuspidal regular algebraic essentially self-dual
-`GL₄` transfer after normalization. Apply the supplier with `Π` and its twisting character
-unitary, then restore the algebraic norm twists. Construct its Galois member by AG2.3’s totally real polarized existence target,
-including its identification with the normalized CM members after base change. For the remaining packet types, prove the explicit spin
-parameter decomposition into `GL₁` and regular algebraic `GL₂` constituents with Tate twists
-(Pilloni’s six-case discussion following Remark 5.1.7.1); realize them by AG2.0’s characters
-and the same general-rank construction, and take the specified semisimple sums. Prove
-`GSp₄-valuedness` with the required multiplier: in general type transport the symplectic
-sign of the polarized `GL₄` member, computing its totally odd multiplier from the source
-central-character parity; for reducible types construct the alternating pairing
-on the displayed summands, including pairings between dual constituents. This target
-owns the non-general-type decomposition and pairing argument. A self-duality isomorphism
-alone does not specify an alternating pairing. Prove the good spin polynomial,
-coefficient extension and uniqueness up to linear isomorphism for fixed embeddings.
-
-Apply this realization as `gsp4Construction` to the regular cuspidal coherent eigenform
-in CG Proposition 6.8, pp.38–39. Identify its cohomological automorphic representation
-by CG Theorem 5.2(1) and Remark 5.10, retaining the source level, central character and
-weight `(a,b)`, `a≥b≥3`. The coefficient field is finite over `ℚ_ℓ`; the multiplier is the
-source finite character times `ε^(−(a+b−3))`. At each good prime its monic polynomial
-is the degree-four spin Hecke polynomial. Prove Proposition 6.8(1)–(2),(5), using the
-`GL₄` local comparison on the absolutely irreducible/general-type branch and the constituent
-comparisons on the specified reducible domain. Retain absolute irreducibility in the
-full all-prime clause; no general-type transfer is asserted for an endoscopic form. In the
-general-type clause, full coefficient-prime WD comparison at places where the local component
-has no Iwahori-fixed vector assumes `ExtremelyRegularIrreducibility 4`, inherited from AG2.6’s
-totally-real polarized local descent; in the reducible types, a full coefficient-prime comparison
-for a rank-two constituent assumes `ExtremelyRegularIrreducibility 2`. Absolute
-irreducibility of the particular spin member discharges neither, since each quantifies over all
-extremely regular conjugate-self-dual cuspidal forms of its rank. The good-place construction,
-de Rhamness with its Hodge labels and the spherical and Iwahori comparisons do not use them.
-AG2.6 supplies the crystalline and ordinary conclusions with their additional hypotheses.
-
-For Pilloni’s cuspidal discrete-series `π` with parameter `(λ₁,λ₂;−λ₁−λ₂+3)`, apply the
-same spin realization as `pilloniGsp4Construction`. Its spherical eigenvalues generate
-a number field `E`, enlarged once to a strong realization field by AG2.6’s uniform strong
-realization and the character-twist dictionary. Each finite `λ` has a continuous semisimple
-`GSp₄(E_λ)` realization, unramified outside `Nℓ`, where `N` is the product of
-nonspherical primes, with `det(1−Xρ(Frob_q))=Θ_π(Q_q(X))` for `q∤Nℓ`.
-The multiplier retains the finite character and has exponent `ε^(λ₁+λ₂)` in the
-`geometric/HT` convention, consistently with the four Hodge labels of AG2.6.
-Prove `gsp4TransferDictionary` for the CG and Pilloni members: match Harish–Chandra
-parameters and spherical spin polynomials under `λ₁=1−a`, `λ₂=2−b`, using their
-coherent/automorphic identification and the conditional spin decomposition just specified.
-Retain the level, central-character and coefficient embeddings. This dictionary is owned
-here; §13.2 is not its construction theorem.
-
-**Checks.**
-
-- At `(a,b)=(3,3)`, the labels are `{0,1,2,3}`, the multiplier exponent is `−3` and
-  the determinant exponent `−6`, agreeing with their sum 6 and `HT(ε)=−1`.
-- Substitution `λ₁=1−a`, `λ₂=2−b` gives `{0,b−2,a−1,a+b−3}` entry by entry.
-- A Yoshida-type sum of two polarized rank-two constituents with common multiplier is
-  symplectic. It does not satisfy the absolute-irreducibility hypothesis of the all-prime clause.
-- A non-general-type spin parameter is realized by its constituent sum, not by a
-  cuspidal `GL₄` transfer. Without the symplectic classification contract this construction supplies
-  no classification-based existence assertion.
-- A general-type member with supercuspidal `π_p` at a coefficient prime `p` is absolutely
-  irreducible, yet its full WD comparison at `p` still needs `ExtremelyRegularIrreducibility 4`;
-  when the `GL₄` transfer has Iwahori-fixed vectors at `p` the BLGGT Iwahori comparison gives it
-  without that hypothesis.
-
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison, Classification prerequisite targets (symplectic classification contract, §§11.0g–11.0h) and §11.1;
-§AG2.0.4 (algebraic Galois characters);
-§AG2.2.2 (polarization twists);
-§AG2.3.2 (totally real polarized existence);
-§AG2.3.1 (arbitrary regular existence);
-§AG2.3.13 (polarization sign);
-§AG2.5.17 (polarized local comparison);
-§AG2.6.34 (uniform strong realization);
-§AG2.6.29 (totally-real polarized local descent);
-PELModuli Layers M0–M4; ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7;
-ArithmeticGaloisRepresentations §§7.4–7.5; IntegralHeckeAndGaloisDeterminants §3a.1;
-§AG2.P.2 (finite-coefficient periods).
-
-(Sources: CG, Theorem 5.2(1), p.25; Remark 5.10, pp.33–34; Proposition 6.8 with proof,
-pp.38–39; Pilloni, §5.1.7, Theorem and Remark 5.1.7.1 and the
-following packet-type discussion, pp.22–23.)
-
 ### Examples
 
-The Tate line distinguishes the Hodge sign, the Tate curve distinguishes `N` from its
-semisimplification, and the regular weight `(3,3)` fixes the `GSp₄` determinant normalization.
+The Tate line distinguishes the Hodge sign, and the Tate curve distinguishes `N` from its
+semisimplification.
 
 ### Dependencies
 
@@ -641,7 +545,7 @@ The required API is:
 
 Use `fieldOfRationality(π)` as an abbreviation for AutomorphicFormsOnReductiveGroups §5.7's `rationalityField(π^∞)`, specialized to `GL_n` over a CM or totally real field. Thus `M_π = ℂ^{Aut(ℂ/π^∞)}` uses the common finite-part isomorphism stabilizer. Import that section's scalar twist `galoisTwist`, its identity/composition laws, invariance under isomorphism and conjugation formula `M_{σπ}=σ(M_π)`. Import Clozel finiteness under the regular algebraic cuspidal hypotheses in cohomological normalization. For such `π`, prove that every spherical integral Hecke polynomial `P_v(π_v;X)` has coefficients in `M_π`. At good places the traces of any attached `r` therefore lie in `ι^(−1)(M_π)`. This controls traces, not a model of `r` over `(M_π)_λ`: the Schur-index obstruction is supplied by ArithmeticGaloisRepresentations Layer 5.
 
-Throughout this target, the definition uses `π^∞` only. `σπ^∞` is the supplied `galoisTwist(π^∞,σ)`; scalar conjugation acts on the smooth finite part and the labelled algebraic coefficient. The regular algebraic cuspidal conjugate is supplied by AutomorphicFormsOnReductiveGroups §5.7. `M_π` controls traces, not realizations. The field over which `r` can be written may be strictly larger, by a Schur-index obstruction. AG2.3/finite-number-field-of-realization proves a common realization field using the regular labelled Hodge–Tate input supplied by AG2.6; the early rationality theorem does not depend on that late result. Clozel's theorem is used with its exact hypotheses: `π` regular algebraic (cohomological) and cuspidal. It is not claimed for non-cuspidal or non-algebraic `π`.
+Throughout this target, the definition uses `π^∞` only. `σπ^∞` is the supplied `galoisTwist(π^∞,σ)`; scalar conjugation acts on the smooth finite part and the labelled algebraic coefficient. The regular algebraic cuspidal conjugate is supplied by AutomorphicFormsOnReductiveGroups §5.7. `M_π` controls traces, not realizations. The field over which `r` can be written may be strictly larger, by a Schur-index obstruction. AG2.6's “A common finite field of realization in the polarized range” proves a common realization field using the regular labelled Hodge–Tate input of that layer's polarized admissibility; the early rationality theorem does not depend on that late result. Clozel's theorem is used with its exact hypotheses: `π` regular algebraic (cohomological) and cuspidal. It is not claimed for non-cuspidal or non-algebraic `π`.
 
 *Needs:* AutomorphicFormsOnReductiveGroups §5.7; §AG2.0.7 (integral Frobenius polynomial); ArithmeticGaloisRepresentations §§5.5–5.6.
 
@@ -722,13 +626,329 @@ Throughout this target, relevant regular algebraic CSD cuspidal `π` and normali
 
 (Sources: Liu, §3.1, Definition 3.1.1 and Lemma 3.1.2, pp. 138–139 (PDF pp. 32–33).)
 
+### AG2.0.14 Hecke eigensystems and Galois representations attached to them
+
+Let `F` be a number field, `n≥1`, `S` a finite set of finite places of `F` and `A` a commutative
+ring; write `q_v` also for `q_v·1_A`. A rank-`n` Hecke eigensystem of `F` away from `S` with values
+in `A` is a family `t=(t_{v,i})`, indexed by the finite places `v∉S` and `0≤i≤n`, with `t_{v,0}=1`
+and `t_{v,n}∈A^×`. The entry `t_{v,i}` is the value of the operator `T_{v,i}` of AG2.0's integral
+Frobenius polynomial: a ring homomorphism `θ:T^S→A` from a commutative ring `T^S` with elements
+`T_{v,i}` (`v∉S`, `0≤i≤n`), `T_{v,0}=1` and `T_{v,n}` invertible, such as a spherical Hecke algebra
+away from `S`, defines the eigensystem `t_{v,i}=θ(T_{v,i})`. The Hecke polynomial of `t` at `v` is
+the integral polynomial of IntegralHeckeAndGaloisDeterminants §3a.1 with `q=q_v`:
+
+`P_v(t;X) = Σ_{i=0}^n (−1)^i q_v^{i(i−1)/2} t_{v,i} X^{n−i} ∈ A[X]`.
+
+It is monic, of degree `n` when `A≠0`, with constant coefficient `(−1)^n q_v^{n(n−1)/2} t_{v,n}`.
+If `q_v∈A^×` for every `v∉S`, then `t↦(P_v(t;X))_{v∉S}` is a bijection onto the families of
+polynomials `X^n+b_1X^{n−1}+⋯+b_n` with `b_n∈A^×`, inverted by
+`t_{v,i}=(−1)^i q_v^{−i(i−1)/2}b_i`; over `A≠0` these are the monic degree-`n` polynomials with
+unit constant coefficient, and over `A=0` there is one of each. Without that hypothesis the
+polynomial can forget entries, so the eigensystem is the datum. In rank two put `a_v=t_{v,1}` and
+`d_v=q_v t_{v,2}`, so that `P_v(t;X)=X²−a_vX+d_v`; thus `d_v` is `q_v` times the value of the
+central operator `T_{v,2}=[K diag(ϖ_v,ϖ_v) K]`, `K=GL_2(O_{F_v})`.
+
+For a commutative topological ring `A` and a continuous homomorphism `ρ:G_F→GL_n(A)` (units
+topology, ArithmeticGaloisRepresentations §1.2), `ρ` is attached to `t` if at every finite `v∉S`
+it is unramified and `det(X−ρ(Frob_v^geom))=P_v(t;X)`. It is arithmetically attached to `t` if
+instead `det(X−ρ(Frob_v^ar))=P_v(t;X)`, where `Frob_v^ar=(Frob_v^geom)^{−1}`. Since `ρ` kills
+inertia at `v`, both polynomials are independent of the place of `F̄` above `v` and of the
+Frobenius lift. No condition is imposed at the places of `S`, and for a prime `ℓ` the set `S`
+need not contain the places above `ℓ`: over `ℚ_ℓ` the trivial character is attached to
+`t_{v,1}=1` with `S=∅`. For `n≥2` attachment forces `q_v∈A^×` at every `v∉S`, because the
+constant coefficient `(−1)^n q_v^{n(n−1)/2} t_{v,n}` equals `(−1)^n det ρ(Frob_v^geom)`; so for
+`n≥2` and `ℓ` not a unit in `A`, as over `ℤ_ℓ` or `𝔽_ℓ`, `S` contains the places above `ℓ`.
+
+Throughout this target, `Frob_v^geom` is the geometric Frobenius of the Conventions;
+ArithmeticGaloisRepresentations writes its Frobenius polynomials at `Frob_v^ar`. The eigensystem
+needs no topology on `A`. The dual is `ρ^∨(g)=ρ(g^{−1})^T`; twists, coefficient changes and
+restrictions are those of ArithmeticGaloisRepresentations §1.2. Every statement below is a
+definition or follows from the polynomial identities of IntegralHeckeAndGaloisDeterminants §3a.1,
+including its inversion of spherical double cosets, the unramifiedness and Frobenius-polynomial
+API of ArithmeticGaloisRepresentations §2.2, AG2.0's automorphic specialization of the integral
+polynomial and rationality of the good Hecke polynomials, AutomorphicFormsOnReductiveGroups
+§§5.8a–5.8b for the rank-two comparison, and two facts about the operators: `T_{v,n}` is the
+coset of the central element `ϖ_v`, so it acts on `π_v^{GL_n(O_{F_v})}` by `ω_{π_v}(ϖ_v)`, and an
+unramified `ψ_v∘det` is constant with value `ψ_v(ϖ_v)^i` on the double coset of `T_{v,i}`. The
+lemmas that name library declarations rest in addition on those declarations, described in the
+following paragraphs, and the uniqueness of `ρ` on density of Frobenius elements and
+Brauer–Nesbitt.
+
+The library has the polynomial and the Galois-side predicates. `t.heckePoly v` is
+`TauCeti.glnHeckePolynomial n q_v (t_{v,0},…,t_{v,n})`
+(`TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic`); its coefficient formula,
+monicity, degree and constant coefficient are `TauCeti.coeff_glnHeckePolynomial`,
+`TauCeti.monic_glnHeckePolynomial`, `TauCeti.natDegree_glnHeckePolynomial` and
+`TauCeti.coeff_zero_glnHeckePolynomial`, the rank-two form is `TauCeti.glnHeckePolynomial_two`,
+the polynomial formulas of `map`, `smul` and `dual` below follow from
+`TauCeti.map_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_pow_mul_comp` and
+`TauCeti.C_coeff_zero_mul_glnHeckePolynomial_rev_mul_comp`, and
+`TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq` gives the injectivity of
+`equivHeckePoly`. For the representation of `G_F` on `A^n` defined by `ρ`, a
+`TauCeti.ContinuousRep` (`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic`),
+unramifiedness at `v` and outside `S` are
+`TauCeti.ContinuousRep.IsUnramifiedAt` and `TauCeti.ContinuousRep.IsUnramifiedOutside`
+(`TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification`), preserved by duals,
+coefficient changes and tensor products (`TauCeti.ContinuousRep.IsUnramifiedOutside.dual`,
+`TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange`,
+`TauCeti.ContinuousRep.IsUnramifiedOutside.tprod`), and
+`TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq` is the independence of the Frobenius
+polynomial of the place above `v` and the lift. `IsAttachedTo.unique` is
+`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`
+and `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq`
+(`TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition`) applied at the places outside
+`S` to the arithmetic Frobenius polynomials, which the geometric ones determine; these places
+have Dirichlet density one by `NumberField.Set.hasDirichletDensity_one_of_finite_compl`
+(`TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible`).
+
+Over a nontrivial `A`, `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots` (same module as
+`TauCeti.glnHeckePolynomial`) writes the polynomial of `c•t` as `Polynomial.scaleRoots` by `c_v`.
+For `M∈M_n(A)` and a polynomial `p` of degree at most `m`, `Matrix.charpoly_aeval_eq_resultant`
+(`TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant`) gives `det(X−p(M))=Res_Y(det(Y−M),X−p(Y))`,
+the resultant in `Y` with degree bounds `n` and `m`; `LinearMap.charpoly_aeval_eq_resultant` and
+`LinearMap.charpoly_aeval_eq_of_charpoly_eq` (`TauCeti.LinearAlgebra.Charpoly.Aeval.Resultant`)
+are its forms for endomorphisms of finite free modules, and `Polynomial.charpoly_companion`
+(`TauCeti.LinearAlgebra.Matrix.Charpoly.Companion`) gives a monic polynomial as the
+characteristic polynomial of its companion matrix.
+
+In `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly`,
+`TauCeti.ContinuousRep.charpoly_dual_apply` gives the characteristic polynomial of `g` on the
+contragredient as that of `g^{−1}`, `TauCeti.ContinuousRep.charpoly_apply_inv` that of `g^{−1}`
+as `(−1)^n det ρ(g^{−1})` times the reverse of that of `g`, and
+`TauCeti.ContinuousRep.charpoly_baseChange_apply` that on a base change as the image;
+`TauCeti.ContinuousRep.charpoly_twist_apply`
+(`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly.Twist`) scales the roots by the
+value of the twisting character, and `TauCeti.ContinuousRep.charpoly_semisimplification_apply`
+gives the semisimplification `TauCeti.ContinuousRep.semisimplification`
+(`TauCeti.RepresentationTheory.Continuous.Semisimplification`) the characteristic polynomials
+of `ρ`. `TauCeti.ContinuousRep.dualDualIso`
+(`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations`) is `ρ≅ρ^∨∨`, and
+`TauCeti.ContinuousRep.tprodOfCharacterIsoTwist` (same module) is `ρ⊗χ≅ρ.twist χ`;
+`TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff` and
+`TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le`, in the module of the unramifiedness
+predicates, carry unramifiedness outside `S` to isomorphic representations and to
+representations whose kernel contains that of `ρ`; `TauCeti.ContinuousRep.continuousDet`
+(`TauCeti.RepresentationTheory.Continuous.Determinant.Basic`) is the determinant character.
+`TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq` and
+`TauCeti.ContinuousRep.descendS`
+(`TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification.RestrictedRamification`) factor a
+representation on a Hausdorff module that is unramified outside `S` through `G_{F,S}`. For a
+finite extension `L/K` of nonarchimedean local fields of residue degree `f(L/K)`,
+`TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and
+`TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`
+(`TauCeti.NumberTheory.GaloisRepresentation.Unramified.Restriction`) restrict an unramified
+representation of `G_K` to an unramified representation of `G_L` whose geometric Frobenius
+polynomial is that of `ρ(Frob_K^geom)^{f(L/K)}`.
+
+The determinant law of `ρ` is `TauCeti.Determinant.algHomDet`
+(`TauCeti.RingTheory.PolynomialLaw.Determinant`) of the algebra map `A[G_F]→M_n(A)` extending
+`ρ`, with the characteristic polynomials of `ρ` (`TauCeti.Determinant.charpoly_algHomDet`) and
+the values `det ρ(x)` (`TauCeti.Determinant.algHomDet_apply`). For a determinant law whose
+characteristic polynomial at `r` is the Hecke polynomial with parameters `q` and `T_0,…,T_n`,
+`TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial`
+(`TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Determinant`) gives its value
+`q^{n(n−1)/2}T_n` at `r`, and
+`TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and
+`TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two` give its
+characteristic polynomial at `r^{−1}` for a unit `r` in ranks one and two. The library has
+no Hecke-eigensystem carrier and no attachment predicate; the targets are the carrier, its
+operations, the two attachment predicates and the lemmas below, and a lemma that names library
+declarations is their direct consequence, stated for eigensystems.
+
+The required API is:
+
+- `HeckeEigensystem F n S A`: the carrier above; `t.heckePoly v = P_v(t;X)`, defined through
+  `TauCeti.glnHeckePolynomial`, with the specializations to `t` of the library's coefficient,
+  monicity, degree (over a nontrivial `A`) and constant-coefficient lemmas named above.
+- `HeckeEigensystem.equivHeckePoly`: if `q_v∈A^×` for all `v∉S`, the bijection with families of
+  polynomials `X^n+b_1X^{n−1}+⋯+b_n` with `b_n∈A^×`; for `n=2`, with the families of
+  pairs `(a_v,d_v)` with `d_v∈A^×`.
+- `HeckeEigensystem.map`: `(t.map f)_{v,i}=f(t_{v,i})` for a ring homomorphism `f:A→A′`, with
+  `P_v(t.map f)=f(P_v(t))`, `t.map id=t` and `(t.map f).map g=t.map (g∘f)`.
+- `HeckeEigensystem.restrict`: for `S⊆S′`, the subfamily at the `v∉S′`, with the same
+  polynomials; it is transitive and commutes with `map`.
+- `HeckeEigensystem.smul`: `(c•t)_{v,i}=c_v^i t_{v,i}` for units `c=(c_v)_{v∉S}`; then
+  `P_v(c•t;X)=c_v^n P_v(t;c_v^{−1}X)`, whose roots are `c_v` times those of `P_v(t;X)`;
+  `1•t=t` and `c•(c′•t)=(cc′)•t`.
+- `HeckeEigensystem.normTwist`: for `s∈ℤ` and `q_v∈A^×` for all `v∉S`,
+  `t.normTwist s=(q_v^{−s})_v•t`, so `P_v(t.normTwist s;X)=q_v^{−sn}P_v(t;q_v^sX)`.
+- `HeckeEigensystem.dual`: `(t^∨)_{v,i}=t_{v,n−i}t_{v,n}^{−1}`, with `t^∨∨=t`. If `q_v∈A^×`, then
+  `P_v(t^∨;X)=q_v^{n(n−1)}P_v(t)^{rec}(q_v^{1−n}X)` with `P^{rec}(X)=X^nP(X^{−1})/P(0)`
+  (IntegralHeckeAndGaloisDeterminants §3a.1, inversion of spherical double cosets): its roots are
+  `q_v^{n−1}/β` for the roots `β` of `P_v(t;X)`.
+- `HeckeEigensystem.recip`: for `q_v∈A^×` for all `v∉S`, `t.recip=(t^∨).normTwist (n−1)`, so
+  `(t.recip)_{v,i}=q_v^{−i(n−1)}t_{v,n−i}t_{v,n}^{−1}`, `P_v(t.recip)=P_v(t)^{rec}` and
+  `t.recip.recip=t`. In rank one it is `t_{v,1}↦t_{v,1}^{−1}`; in rank two
+  `(a_v,d_v)↦(a_v/d_v,1/d_v)`.
+- `HeckeEigensystem.map_smul`, `map_normTwist`, `map_dual`, `map_recip`, `restrict_smul`,
+  `restrict_normTwist`, `restrict_dual`, `restrict_recip`: `(c•t).map f=(f(c_v))_v•(t.map f)`,
+  `(t.normTwist s).map f=(t.map f).normTwist s`, `(t^∨).map f=(t.map f)^∨` and
+  `t.recip.map f=(t.map f).recip`, the units hypotheses on the right holding because `f` maps
+  `q_v` to `q_v` and units to units; and the same four identities for `restrict h`, with `c`
+  restricted to the `v∉S′`.
+- `IsAttachedTo`, `IsArithAttachedTo`: attachment and arithmetic attachment as defined above.
+- `isAttachedTo_iff_dual_isArithAttachedTo`: `ρ.IsAttachedTo t ↔ ρ^∨.IsArithAttachedTo t`; it
+  rests on `TauCeti.ContinuousRep.charpoly_dual_apply`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.dual` and `TauCeti.ContinuousRep.dualDualIso`.
+- `isAttachedTo_iff_isArithAttachedTo_recip`: if `q_v∈A^×` for all `v∉S`, then
+  `ρ.IsAttachedTo t ↔ ρ.IsArithAttachedTo t.recip` (IntegralHeckeAndGaloisDeterminants §3a.1,
+  arithmetic and geometric Frobenius conversion). It rests on
+  `TauCeti.ContinuousRep.charpoly_apply_inv` and the polynomial formula of `recip`; in ranks one
+  and two its polynomial content is
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two` for the
+  determinant law of `ρ` at `r=Frob_v^geom` and at `r=Frob_v^ar`.
+- `IsAttachedTo.twist`: for a continuous character `ψ:G_F→A^×` unramified outside `S`,
+  `ρ.IsAttachedTo t → (ρ⊗ψ).IsAttachedTo ((ψ(Frob_v^geom))_v•t)`, resting on
+  `TauCeti.ContinuousRep.charpoly_twist_apply`, `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots`
+  and `TauCeti.ContinuousRep.IsUnramifiedOutside.tprod`, carried to the twist by
+  `TauCeti.ContinuousRep.tprodOfCharacterIsoTwist` and
+  `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`; arithmetic attachment twists
+  by `(ψ(Frob_v^ar))_v` instead. If `κ:G_F→A^×` is continuous, unramified outside `S` and
+  `κ(Frob_v^geom)=q_v^{−1}` for all `v∉S` (for `ℓ`-adic coefficients and `S` containing the
+  places above `ℓ`, `κ=ε_ℓ`), then `(ρ⊗κ^s).IsAttachedTo (t.normTwist s)`.
+- `IsAttachedTo.dual`: if `q_v∈A^×` for all `v∉S` (for `n≥2` attachment forces this),
+  `ρ.IsAttachedTo t → ρ^∨.IsAttachedTo t.recip`; and with `κ` as in `IsAttachedTo.twist`,
+  `(ρ^∨⊗κ^{1−n}).IsAttachedTo t^∨`.
+- `IsAttachedTo.map`: for a continuous ring homomorphism `f:A→A′`,
+  `ρ.IsAttachedTo t → (f∘ρ).IsAttachedTo (t.map f)`, resting on
+  `TauCeti.ContinuousRep.charpoly_baseChange_apply`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange` and `TauCeti.map_glnHeckePolynomial`;
+  the converse holds when `f` is injective.
+- `IsAttachedTo.restrict`, `IsAttachedTo.units_conj`: attachment to `t` gives attachment to
+  `t.restrict h`, and `gρg^{−1}` (`g∈GL_n(A)`) is attached to `t` if and only if `ρ` is
+  (Mathlib `Matrix.charpoly_units_conj`, and `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`
+  for the isomorphism given by `g`).
+- `IsAttachedTo.trace_det`: `tr ρ(Frob_v^geom)=t_{v,1}`, and `det ρ`
+  (`TauCeti.ContinuousRep.continuousDet`) is unramified outside `S`
+  with `det ρ(Frob_v^geom)=q_v^{n(n−1)/2}t_{v,n}`. The value is
+  `TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial` for the determinant law of `ρ`
+  at `Frob_v^geom`, read through `TauCeti.Determinant.charpoly_algHomDet` and
+  `TauCeti.Determinant.algHomDet_apply`, and unramifiedness follows from
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le`.
+- `IsAttachedTo.eigensystem_unique`: if `ρ` is attached to `t` and to `t′`, then `t=t′`, by
+  `TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq` and, for `n≥2`, `q_v∈A^×`.
+- `IsAttachedTo.semisimplification`: over a topological field, if `ρ` is attached to `t` then so
+  is `ρ^ss`, since the characteristic polynomials agree and subquotients of an unramified
+  representation are unramified (ArithmeticGaloisRepresentations §§1.7 and 2.2;
+  `TauCeti.ContinuousRep.charpoly_semisimplification_apply` and
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le`). The converse fails.
+- `IsAttachedTo.unique`: over a Hausdorff topological field `E` of any characteristic, continuous
+  `ρ,ρ′:G_F→GL_n(E)` attached to the same `t` have `ρ^ss≅ρ′^ss`, and `ρ≅ρ′` when both are
+  semisimple (ArithmeticGaloisRepresentations §§1.8, 5.1 and 5.3, applied to the places outside
+  `S`, a set of density one).
+- `IsAttachedTo.restrictField`: let `F′⊂F̄` be finite over `F`, `S′` the places of `F′` above `S`
+  and `f(w|v)` the residue degree of `w|v`. For `f≥1` and a polynomial `P` over `A` of degree at
+  most `n` let `P^{[f]}(X)=Res_Y(P(Y),X−Y^f)`, the resultant in `Y` with degree bounds `n` and `f`
+  (Mathlib `Polynomial.resultant`); it is `∏_j(X−β_j^f)` when `P=∏_j(X−β_j)`. Then
+  `det(X−M^f)=(det(X−M))^{[f]}` for every `M∈M_n(A)`: this is `Matrix.charpoly_aeval_eq_resultant`
+  for the polynomial `Y^f`. Taking for `M` a matrix with `det(X−M)=P`, such as the companion
+  matrix (`Polynomial.charpoly_companion`), shows that `P=X^n+b_1X^{n−1}+⋯+b_n` gives
+  `P^{[f]}=X^n+⋯+(−1)^{n(f+1)}b_n^f`. If `ρ` is attached to `t`, then `ρ|_{G_{F′}}` is unramified
+  at every finite `w∉S′` and `det(X−ρ(Frob_w^geom))=P_v(t;X)^{[f(w|v)]}`, because
+  `I_{F′_w}⊆I_{F_v}` and `Frob_w^geom≡(Frob_v^geom)^{f(w|v)}` modulo `I_{F_v}` for compatible
+  decomposition groups (ArithmeticGaloisRepresentations §2.2; on the local Galois groups these are
+  `TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and
+  `TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`).
+  If `q_v∈A^×` for all `v∉S`, `t.restrictField F′` is the eigensystem of `F′` away from `S′` with
+  these polynomials, and `ρ|_{G_{F′}}` is attached to it; where `f(w|v)=1`, in particular above a
+  place that splits completely in `F′`, `(t.restrictField F′)_{w,i}=t_{v,i}`.
+- `HeckeEigensystem.map_restrictField`, `HeckeEigensystem.restrictField_restrictField`: if
+  `q_v∈A^×` for all `v∉S`, then `(t.restrictField F′).map φ=(t.map φ).restrictField F′` for a ring
+  homomorphism `φ:A→A′`, and `(t.restrictField F′).restrictField F″=t.restrictField F″` for a
+  finite extension `F″⊂F̄` of `F′` (the `q_w=q_v^{f(w|v)}` are units). The first holds because
+  resultants commute with ring homomorphisms (Mathlib `Polynomial.resultant_map_map`); the second
+  because the places of `F″` above `S′` are those above `S`, `f(u|v)=f(u|w)f(w|v)` for places
+  `u|w|v`, and `(P^{[f]})^{[f′]}=det(X−M^{ff′})=P^{[ff′]}` for `M` with `det(X−M)=P`.
+- `isGaloisType_iff`: for a commutative ring `T`, a maximal ideal `m` with finite residue field
+  `k` (discrete topology) and `t` with values in `T`, `m` is of Galois type in the sense of
+  IntegralHeckeAndGaloisDeterminants §3b.1 for `G_{F,S}` (the Galois group of the maximal
+  extension of `F` in `F̄` unramified at the finite places outside `S`), the finite places `v∉S`,
+  geometric Frobenius elements and the polynomials `P_v(t.map (T→k);X)` if and only if some
+  continuous semisimple `ρ̄:G_F→GL_n(k)` is attached to `t.map (T→k)`. It rests on
+  `TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq` and
+  `TauCeti.ContinuousRep.descendS`. Write `t̄=t.map (T→k)` and, for a continuous character
+  `χ:G_{F,S}→k^×` (the character `θ` of IntegralHeckeAndGaloisDeterminants §3b.2),
+  `c=(χ(Frob_v^geom))_v`. The twist transport of §3b.2 by `χ` replaces `P_v(t̄;X)` by its
+  `Polynomial.scaleRoots` by `χ(Frob_v^geom)`, which is `P_v(c•t̄;X)`
+  (`TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots`); if every `q_v∈k^×`, its contragredient
+  transport by `χ` replaces `P_v(t̄;X)` by `P_v(c•t̄.recip;X)`, which is `P_v(t̄^∨;X)` when
+  `χ(Frob_v^geom)=q_v^{n−1}` for all `v∉S`, as for `χ=κ^{1−n}`. Through `isGaloisType_iff`
+  these are the residual forms of `IsAttachedTo.twist` and `IsAttachedTo.dual`, with the
+  semisimplicity that §3b.2 preserves.
+- `HeckeEigensystem.ofAutRep`: for an automorphic representation `π` of `GL_n(𝔸_F)` with `π_v`
+  unramified at every finite `v∉S`, the `ℂ`-valued eigensystem whose `t_{v,i}` is the eigenvalue
+  of `T_{v,i}` on `π_v^{GL_n(O_{F_v})}`. Then `P_v(ofAutRep π S;X)=P_v(π_v;X)` and
+  `t_{v,n}=ω_{π_v}(ϖ_v)` for the central character `ω_{π_v}`. For a Hecke character `ψ` unramified
+  outside `S`, `ofAutRep (π⊗ψ∘det) S=(ψ_v(ϖ_v))_v•ofAutRep π S`; moreover
+  `ofAutRep (π⊗‖det‖^s) S=(ofAutRep π S).normTwist s` and `ofAutRep π^∨ S=(ofAutRep π S)^∨`, the
+  latter by the contragredient roots `q_v^{n−1}/β_j` of AG2.0's integral Frobenius polynomial.
+  For `F` CM or totally real and `π` regular algebraic cuspidal, every `t_{v,i}` lies in `M_π`
+  (AG2.0's rationality of the good Hecke polynomials).
+- `isAttached_iff_isAttachedTo`: for `π` regular algebraic cuspidal, `ι:ℚ̄_ℓ≅ℂ` and a continuous
+  semisimple `r:G_F→GL_n(ℚ̄_ℓ)` unramified outside a finite set, `r.IsAttached ι π` holds if and
+  only if there is a finite `S` containing the places above `ℓ` and the finite places where `π_v`
+  is ramified with `r.IsAttachedTo ((ofAutRep π S).map ι^{−1})`. Under it AG2.0's
+  `IsAttached.unique`, `IsAttached.twist` and `IsAttached.dual` are `IsAttachedTo.unique`,
+  `IsAttachedTo.twist` and `IsAttachedTo.dual` with `κ=ε_ℓ`, using
+  `r_{ℓ,ι}(ψ)(Frob_v^geom)=ι^{−1}ψ_v(ϖ_v)` at the places `v∤ℓ` where `ψ` is unramified.
+- `HeckeEigensystem.toAnemicEigenSystem`: for `n=2`, the map `t↦θ_t` to the
+  `AnemicEigenSystem` of AutomorphicFormsOnReductiveGroups §5.8a (index type the finite places
+  of `F`, the same `S`, coefficient ring `ℤ` and `R=A`) with coordinates `t_v=t_{v,1}` and
+  `s_v=t_{v,2}`, so that `P_v(t;X)=X²−t_vX+q_vs_v`. It is injective with image the systems with
+  every `s_v∈A^×`, and it takes `t.map f` to `map f θ_t`, `t.restrict h` to the restriction of
+  `θ_t` and `c•t` to `twist c θ_t`. For continuous `ρ:G_F→GL_2(A)` unramified outside `S`, with
+  `q_v∈A^×` for all `v∉S`, `ρ.IsArithAttachedTo t` holds if and only if
+  `galoisAnemicEigenSystem ρ=θ_t` (§5.8b, whose coordinates are read at arithmetic Frobenius),
+  and so `ρ.IsAttachedTo t` if and only if `galoisAnemicEigenSystem ρ^∨=θ_t`.
+
+*Needs:* §AG2.0.7 (integral Frobenius polynomial); §AG2.0.8 (good-place attachment); §AG2.0.4 (algebraic Galois characters); §AG2.0.9 (Rationality of the good Hecke polynomials); IntegralHeckeAndGaloisDeterminants §3a.1; IntegralHeckeAndGaloisDeterminants §§3b.1–3b.2; ArithmeticGaloisRepresentations §§1.2, 1.7–1.8, 2.1–2.2, 5.1 and 5.3; AutomorphicFormsOnReductiveGroups §§5.8a–5.8b; Mathlib `Matrix.charpoly_map`; Mathlib `Matrix.charpoly_units_conj`; Mathlib `Polynomial.resultant` and `Polynomial.resultant_map_map`; Tau Ceti `TauCeti.glnHeckePolynomial`, `TauCeti.coeff_glnHeckePolynomial`, `TauCeti.monic_glnHeckePolynomial`, `TauCeti.natDegree_glnHeckePolynomial`, `TauCeti.coeff_zero_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_two`, `TauCeti.map_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_pow_mul_comp`, `TauCeti.C_coeff_zero_mul_glnHeckePolynomial_rev_mul_comp` and `TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq`; Tau Ceti `TauCeti.ContinuousRep`, `TauCeti.ContinuousRep.IsUnramifiedAt`, `TauCeti.ContinuousRep.IsUnramifiedOutside`, `TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`, `TauCeti.ContinuousRep.IsUnramifiedOutside.dual`, `TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange` and `TauCeti.ContinuousRep.IsUnramifiedOutside.tprod`; Tau Ceti `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`, `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq` and `NumberField.Set.hasDirichletDensity_one_of_finite_compl`; Tau Ceti `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots`, `Matrix.charpoly_aeval_eq_resultant`, `LinearMap.charpoly_aeval_eq_resultant`, `LinearMap.charpoly_aeval_eq_of_charpoly_eq` and `Polynomial.charpoly_companion`; Tau Ceti `TauCeti.ContinuousRep.charpoly_dual_apply`, `TauCeti.ContinuousRep.charpoly_apply_inv`, `TauCeti.ContinuousRep.charpoly_baseChange_apply`, `TauCeti.ContinuousRep.charpoly_twist_apply`, `TauCeti.ContinuousRep.semisimplification`, `TauCeti.ContinuousRep.charpoly_semisimplification_apply`, `TauCeti.ContinuousRep.dualDualIso`, `TauCeti.ContinuousRep.tprodOfCharacterIsoTwist`, `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`, `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le` and `TauCeti.ContinuousRep.continuousDet`; Tau Ceti `TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq`, `TauCeti.ContinuousRep.descendS`, `TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and `TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`; Tau Ceti `TauCeti.Determinant.algHomDet`, `TauCeti.Determinant.charpoly_algHomDet`, `TauCeti.Determinant.algHomDet_apply`, `TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial`, `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two`.
+
+**Checks.**
+
+- Rank one: for `A=ℚ̄_ℓ` and `S` the places above `ℓ`, `ε_ℓ` is attached to `t_{v,1}=q_v^{−1}`,
+  the `ι^{−1}`-image of `ofAutRep ‖·‖_F S`, and arithmetically attached to `t_{v,1}=q_v`.
+  Attachment through `Frob_v^ar` would pair `ε_ℓ` with `‖·‖_F^{−1}`, against
+  `r_{ℓ,ι}(‖·‖)=ε_ℓ` in AG2.0.
+- For `Δ` at `v=2` the good polynomial `X²+24X+2^{11}` of the Examples gives
+  `(a_2,d_2)=(−24,2^{11})` and `t_{2,2}=2^{10}`. Then `t.recip` has `(a_2,d_2)=(−24·2^{−11},2^{−11})`,
+  the geometric polynomial of `ρ_Δ` in the good-place attachment Checks, whereas `t^∨` has
+  `(a_2,d_2)=(−48·2^{−11},2^{−9})`: the twist `normTwist (n−1)` is part of the conversion.
+- Over `A=𝔽_p` with `n=2` and a place `v|p` outside `S`, `q_v=0`, so `P_v(t;X)=X²−t_{v,1}X` has
+  constant coefficient `0`: no `ρ` is attached, and eigensystems differing only in `t_{v,2}` have
+  the same polynomial.
+- For `(a_v,d_v)=(5,6)` and `c_v=5`, `c•t` has the polynomial `X²−25X+150=(X−10)(X−15)` of the
+  root-multiplier Check of IntegralHeckeAndGaloisDeterminants §3b.2; multiplying every `t_{v,i}`
+  by `c_v` would give `X²−25X+30`.
+- Uniqueness needs semisimplicity: for `F=ℚ`, `A=ℚ_ℓ` and `S={ℓ}`, the trivial representation and
+  `g↦[[1,log_ℓ ε_ℓ(g)],[0,1]]` are both attached to `(a_p,d_p)=(2,1)` and are not isomorphic.
+- For `n=2` and `f(w|v)=2`, `P^{[2]}=X²−(a_v²−2d_v)X+d_v²`, so
+  `(t.restrictField F′)_{w,1}=a_v²−2d_v` and `(t.restrictField F′)_{w,2}=d_v²q_v^{−2}`; squaring
+  each `t_{v,i}` gives the second entry but `a_v²` as the first. For `(a_v,d_v)=(2,1)` the
+  polynomial stays `(X−1)²`.
+- For `n=1` and an algebraic Hecke character `ψ` unramified outside `S`, with `S` containing the
+  places above `ℓ`, `ofAutRep ψ S` has `t_{v,1}=ψ_v(ϖ_v)`, and `isAttached_iff_isAttachedTo`
+  identifies attachment of `r_{ℓ,ι}(ψ)` to its `ι^{−1}`-image with AG2.0's Check
+  `r_{l,ι}(ψ).IsAttached ι ψ`.
+
+### AG2.0.15 Algebraic-character tensor of compatible data
+
+Prove preservation of `Weak` and `Strict` of AG2.P, “Arbitrary-rank compatible data and
+operations”, under tensor with the rank-one system of an algebraic Hecke character: use the
+supplied tensor operation of SmallRamificationAndAbelianVarietyBaseCases §5.0d and the
+rank-one system from this layer's Hecke-character construction, retaining the member,
+polynomial and Hodge formulas.
+
+*Needs:* §AG2.P.4 (Arbitrary-rank compatible data and operations); §AG2.0.4 (algebraic Galois
+characters); SmallRamificationAndAbelianVarietyBaseCases §5.0d.
+
 ### Examples
 
 For `Δ, a=(10,0)` has labels `{11,0}`; its good polynomial at 2 is `X²+24X+2¹¹`. The reciprocal polynomial distinguishes the geometric and arithmetic conventions. Its root-sum and root-product Check uses complex roots with sum `−24` and product `2¹¹`; no pair of rational roots has those values.
 
 ### Dependencies
 
-ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7; AutomorphicFormsOnReductiveGroups §5.7; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 11; IntegralHeckeAndGaloisDeterminants §3a.1; AG2.P.
+ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7; AutomorphicFormsOnReductiveGroups §5.7; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 11; IntegralHeckeAndGaloisDeterminants §3a.1; AG2.P; SmallRamificationAndAbelianVarietyBaseCases §5.0d for the character tensor of compatible data. The Hecke-eigensystem section also uses IntegralHeckeAndGaloisDeterminants §§3b.1–3b.2, ArithmeticGaloisRepresentations §§1.2, 1.7–1.8, 2.1–2.2, 5.1 and 5.3 and AutomorphicFormsOnReductiveGroups §§5.8a–5.8b.
 ## Layer AG2.1a: Compact-unitary geometry and raw cohomology
 
 Construct the actual compact PEL tower and its Kuga–Sato powers with algebraic coefficients. First produce finite continuous geometric Galois actions and raw traces. Neither a virtual automorphic identity nor a later local correspondence can replace these geometric inputs.
@@ -1047,9 +1267,9 @@ AG2.1a; EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and 10.30;
 
 ## Layer AG2.2: Polarization twists, base change and discrete sums
 
-The geometric theorem initially has Shin’s weight and field restrictions. Algebraic twisting passes from essential polarization to unitary type. Assemble discrete parameters only from supplied constituent representations, retaining every block multiplicity and parity/norm correction. The unrestricted constituents needed here are constructed in AG2.3.
+The geometric theorem initially has Shin’s weight and field restrictions. Algebraic twisting passes from essential polarization to unitary type. Assemble discrete parameters only from supplied constituent representations, retaining every block multiplicity and parity/norm correction. The unrestricted constituents fed into the discrete assembly are constructed downstream, in AG2.3, where the Caraiani–Scholze discrete normalization that uses them is stated.
 
-The algebraic-character construction requires the global `ψψ^c` prescription and its infinity/finite parity compatibility (the CHT08 Lemma 4.1.4 input to BLGGT's twisting proof); arbitrary local square roots cannot simply be extended globally. The `GSp₄` construction target in AG2.P supplies, under the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h, `GSp₄-valuedness` and the Iwahori, Klingen, paraspherical and inertia cases of CG Proposition 6.8(1)–(2),(5), and Pilloni Theorem 5.1.7.1(2),(5), before their comparisons can be imported.
+The algebraic-character construction requires the global `ψψ^c` prescription and its infinity/finite parity compatibility (the CHT08 Lemma 4.1.4 input to BLGGT's twisting proof); arbitrary local square roots cannot simply be extended globally. The `GSp₄` construction target at the end of AG2.6 supplies, under the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h, `GSp₄-valuedness` and the Iwahori, Klingen, paraspherical and inertia cases of CG Proposition 6.8(1)–(2),(5), and Pilloni Theorem 5.1.7.1(2),(5), before their comparisons can be imported.
 
 ### AG2.2.1 Geometric existence in the Shin-regular range
 
@@ -1067,7 +1287,19 @@ Throughout this target, shin §7.1 technical datum; `m=1` is supplied by the cha
 
 (Sources: Shin, §7.1, Lemmas 7.1–7.3 and Proposition 7.4, pp. 50–53.)
 
-### AG2.2.2 Twisting an essentially self-dual form into unitary type
+### AG2.2.2 Comparison on the geometric automorphic summand
+
+For the smooth proper PEL/Kuga–Sato realization supplied by AG2.1a, after the stated Schur projector, automorphic isotypic projector and Tate twist, apply `D_cris` and `D_dR` to the actual cohomological summand. The comparison maps are restrictions of geometric comparison and commute with the projectors and cup products. For the member attached to `π` use the `ST/END` transfer datum selected for `σ=π^∨` and `ξ_σ` of AG2.2,
+including its `GL₁/norm` corrections. At good reduction the summand is crystalline; its
+filtered de Rham realization gives `HT_τ={a_{π,τ,i}+n−i : 1≤i≤n}`. At strictly semistable reduction use the filtered `(φ,N)` comparison, with the same projectors. The passage is through a geometric realization, not an assumption that an arbitrary attached representation has period dimensions `n`.
+
+Throughout this target, aG2.1a first supplies the raw smooth proper PEL or Kuga–Sato realization, algebraic coefficient representation, cohomological degree, commuting Schur/isotypic idempotents, multiplicity and Tate twist. A statement of good-place attachment by itself does not supply these geometric data. The claimed good or strictly semistable reduction belongs to that realization and the specified local model. Comparison is applied to its cohomology before any admissibility conclusion about the attached representation.
+
+*Needs:* §AG2.1a.1 (compact unitary PEL instance); §AG2.1a.3 (corrected Kuga–Sato coefficient projector); §AG2.0.6 (Hodge multiset); §AG2.P.2 (finite-coefficient periods and comparison); §AG2.1a.2 (Shin raw-cohomology adapter); §AG2.1a.4 (projector degree identity); §AG2.2.1 (Shin-regular geometric existence).
+
+(Sources: CH, §1.4–1.5, Theorem 1.4 and formula (1.6), pp.5–7.)
+
+### AG2.2.3 Twisting an essentially self-dual form into unitary type
 
 For a CM regular algebraic cuspidal polarized pair `(π,χ)`, choose an algebraic Hecke character `ψ` with `ψψ^c=χ∘N_{F/F⁺}` in the source’s compatible infinity-type and parity convention. Then `π⊗ψ^−1∘det` is conjugate self-dual. Given a good-place attached representation `r₀` for the twisted form, `r=r₀⊗r(ψ)` is attached to `π`. A change of `ψ` gives an isomorphism, by uniqueness of the semisimple good-place attached isomorphism class. The existence of `ψ` uses the idele-character extension compatibility, not a pointwise square root of `χ`.
 
@@ -1087,7 +1319,7 @@ Throughout this target, compatible algebraic infinity types and finite-order par
   supplies no such construction.
 
 
-### AG2.2.3 Galois assembly for discrete unitary transfer
+### AG2.2.4 Galois assembly for discrete unitary transfer
 
 For cohomological square-integrable `Π` on HLTT `G_n(A)`, write `2n=Σ_i m_i n_i` and `BC(Π)_v=⊞_i⊞_{j=0}^{n_i−1} π̃_{i,v}|det|^{(n_i−1)/2−j}` at the source’s good places, where `π̃_i` is conjugate-self-dual cuspidal and `π_i=π̃_i||det||^{(m_i+n_i−1)/2}` is cohomological. Given normalized rank-`m_i` attached `r_i` for `π_i`, form `R(Π)=⊕_i⊕_{j=0}^{n_i−1} r_i⊗ε_ℓ^{−n−j}`. Its rank is `2n` and its good-place WD semisimplification is `rec(BC(Π)_v|det|^{(1−2n)/2})`. The input `r_i` are supplied individually; this assembly does not presume they all lie in the Shin-regular geometric range.
 
@@ -1112,16 +1344,6 @@ The required API is:
 
 (Sources: HLTT, Proposition 1.2 and Corollary 1.3, p. 31.)
 
-### AG2.2.4 The Caraiani–Scholze discrete normalization
-
-For an irreducible admissible `Π^S` in `BC^S[H_c(I_Mant^b,ℚ̄_ℓ)]_Sur` of CS Corollary 5.5.5, Corollary 5.5.2 chooses the specified transfer from `G_{n₁,n₂}`, with `Π⃗=ψ⊗Π₁⊗Π₂` and `n₁+n₂=N`. Let `r_i` be the representation for the L-algebraic parameter `Π_i|det|^{(1−n_i)/2}`. The character `|det|^{(n_i−N)/2}(ϖ∘N_{F/𝒦})^{ε(N−n_i)}` is L-algebraic, with Galois character `ε_i`. Then `r_{Π^S,ℓ}=⊕_{i=1}^2 r_i⊗ε_i` has rank `N`, is unramified outside the places above `S∪{ℓ}`, and at `v` above `q∈Spl_{𝒦/ℚ}` outside `S∪{ℓ}` has the displayed integral Hecke polynomial. The parity `ε` takes values 0 or 1 and `ϖ` has odd infinity exponent. This is the selected two-block cohomological transfer, not an assertion about every abstract discrete `GL_N` representation. The full local normalization at the specified split places is the separate Remark 5.5.6 comparison contract.
-
-Throughout this target, the exact cohomological surjection and transferred packet of Corollaries 5.5.2/5.5.5; published numbering; specified imaginary quadratic `𝒦`, source splitting set, `n₁+n₂=N` and odd `ϖ`.
-
-*Needs:* §AG2.2.3 (Galois assembly for discrete unitary transfer); §AG2.0.10 (attachment operations); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; §AG2.3.1 (arbitrary regular existence).
-
-(Sources: CS, Corollary 5.5.5, pp. 745–746.)
-
 ### AG2.2.5 Attachment under cuspidal solvable base change
 
 If `F′/F` is solvable, `π′=BC_{F′/F}(π)` is cuspidal regular algebraic, and `r` is attached to `π`, then `(r|_{G_{F′}})^ss` is attached to `π′`. If another semisimple representation is attached to `π′`, good Frobenius polynomials identify it with this restriction. This is a specialization of automorphic base change and Galois restriction, distinct from the effective descent theorem used to construct `r` over `F`.
@@ -1134,15 +1356,15 @@ Throughout this target, existence and good-place Satake compatibility of the spe
 
 ### Examples
 
-One rank-one block of multiplicity two gives `rε⁻¹⊕rε⁻²` when `n=1`. Two labelled CS characters have the product of their two twisted linear Frobenius factors and retain a proper invariant summand.
+One rank-one block of multiplicity two gives `rε⁻¹⊕rε⁻²` when `n=1`.
 
 ### Dependencies
 
-AG2.0; AG2.1b; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; the unrestricted constituents constructed in §AG2.3.1.
+AG2.0; AG2.1b; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; AG2.P and AG2.1a for the comparison on the geometric automorphic summand.
 
 ## Layer AG2.3: Definite families, patching and arbitrary regularity
 
-A definite-unitary family interpolates determinant laws on a strongly regular classical locus. Finite-slope specialization, S-general solvable extensions and effective patching remove the initial restrictions. Polarization and its sign follow for the constructed representation. The common-field target additionally imports the regular Hodge theorem from AG2.6, rather than presuming trace-field descent.
+A definite-unitary family interpolates determinant laws on a strongly regular classical locus. Finite-slope specialization, S-general solvable extensions and effective patching remove the initial restrictions. Polarization and its sign follow for the constructed representation.
 
 Strongly regular density needs the definite-unitary classicality and density theorem recalled in CH, not only an abstract Fredholm construction. The inertial/monodromy family comparison in CH Theorem 2.3 uses the bounded local-type specialization argument of Bellaïche–Chenevier §6.5. It is an independent family interface and cannot be replaced by the later Varma nonselfdual theorem.
 
@@ -1152,7 +1374,7 @@ For any CM `F`, regular algebraic conjugate-self-dual cuspidal `π` on `GL_n(A_F
 
 Throughout this target, regular algebraic cuspidal and conjugate self-dual; `n=1` comes from class field theory. The `GSp₄` case uses the AG2.P construction.
 
-*Needs:* §AG2.3.12 (solvable-index induction); §AG2.2.2 (Twisting an essentially self-dual form into unitary type); §AG2.0.4 (algebraic Galois characters); §AG2.0.8 (good-place attachment).
+*Needs:* §AG2.3.12 (solvable-index induction); §AG2.2.3 (Twisting an essentially self-dual form into unitary type); §AG2.0.4 (algebraic Galois characters); §AG2.0.8 (good-place attachment).
 
 (Sources: CH, Theorem 3.2.3 and proof, pp. 11–12.)
 
@@ -1183,7 +1405,7 @@ CHT Proposition 4.3.1 with CH’s unrestricted CM input.
   family disjoint from every prescribed finite extension removes this ambiguity.
 
 *Needs:* §AG2.3.1 (unrestricted CM existence);
-§AG2.2.2 (algebraic polarization twist);
+§AG2.2.3 (algebraic polarization twist);
 §AG2.3.9 (effective patching);
 §AG2.0.8 (attachment and uniqueness);
 ArithmeticGaloisDuality §R02.4.6 for quadratic character prescriptions including real signs;
@@ -1362,29 +1584,37 @@ For the constructed regular algebraic polarized cuspidal pair `(π,χ), r^c≅r�
 
 Throughout this target, the normalized polarized pair and algebraic twisting character; characteristic-zero semisimple `r`; irreducible factors fixed by the dual-conjugation operation as in BC Theorem 1.2.
 
-*Needs:* §AG2.3.1 (arbitrary regular existence); §AG2.2.2 (Twisting an essentially self-dual form into unitary type); §AG2.0.10 (attachment operations); §AG2.0.5 (multiplier parity); ArithmeticGaloisRepresentations §7.4.
+*Needs:* §AG2.3.1 (arbitrary regular existence); §AG2.2.3 (Twisting an essentially self-dual form into unitary type); §AG2.0.10 (attachment operations); §AG2.0.5 (multiplier parity); ArithmeticGaloisRepresentations §7.4.
 
 (Sources: BC, §1.3, Theorem 1.2 and Corollary 1.3, p. 1339 (PDF p. 4).)
 
-### AG2.3.14 A common finite field of realization in the polarized range
+### AG2.3.14 The Caraiani–Scholze discrete normalization
 
-The target `commonFiniteFieldOfRealization` has the following hypotheses and conclusion.
+For an irreducible admissible `Π^S` in `BC^S[H_c(I_Mant^b,ℚ̄_ℓ)]_Sur` of CS Corollary 5.5.5, Corollary 5.5.2 chooses the specified transfer from `G_{n₁,n₂}`, with `Π⃗=ψ⊗Π₁⊗Π₂` and `n₁+n₂=N`. Let `r_i` be the representation for the L-algebraic parameter `Π_i|det|^{(1−n_i)/2}`. The character `|det|^{(n_i−N)/2}(ϖ∘N_{F/𝒦})^{ε(N−n_i)}` is L-algebraic, with Galois character `ε_i`. Then `r_{Π^S,ℓ}=⊕_{i=1}^2 r_i⊗ε_i` has rank `N`, is unramified outside the places above `S∪{ℓ}`, and at `v` above `q∈Spl_{𝒦/ℚ}` outside `S∪{ℓ}` has the displayed integral Hecke polynomial. The parity `ε` takes values 0 or 1 and `ϖ` has odd infinity exponent. This is the selected two-block cohomological transfer, not an assertion about every abstract discrete `GL_N` representation. The full local normalization at the specified split places is the separate Remark 5.5.6 comparison contract.
 
-For the CH polarized `π`, there is a number field `E(π)` containing its trace field such that every coefficient-prime representation has a model over `E(π)_λ`. Obtain two auxiliary good Frobenius polynomials with `n` distinct roots and distinct residue characteristics, adjoin their roots to the trace field, and use ArithmeticGaloisRepresentations Layer 5 rational-eigenvalue descent at a place away from each coefficient prime. This is a field of realization, not an assertion that the minimal trace field itself is sufficient.
+Throughout this target, the exact cohomological surjection and transferred packet of Corollaries 5.5.2/5.5.5; published numbering; specified imaginary quadratic `𝒦`, source splitting set, `n₁+n₂=N` and odd `ϖ`.
 
-Throughout this target, cH regular de Rham/Hodge–Tate input used by the Serre Zariski-closure argument; uniform good polynomials and their number field; two auxiliary residue characteristics.
+*Needs:* §AG2.2.4 (Galois assembly for discrete unitary transfer); §AG2.0.10 (attachment operations); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; §AG2.3.1 (arbitrary regular existence).
 
-*Needs:* §AG2.3.1 (arbitrary regular existence); §AG2.0.9 (Rationality of the good Hecke polynomials); ArithmeticGaloisRepresentations §5.7; §AG2.P.2 (finite-coefficient periods and comparison); §AG2.6.5 (polarized admissibility).
+(Sources: CS, Corollary 5.5.5, pp. 745–746.)
 
-(Sources: CH, Proposition 3.2.5 and proof, p. 12.)
+### AG2.3.15 Hodge comparison through deformation and descent
+
+The target `coefficientHodgeComparisonThroughDescent` has the following hypotheses and conclusion.
+
+For a conjugate-self-dual cohomological cuspidal `Π` over a CM field, the Chenevier–Harris construction passes de Rham, the prescribed regular Hodge multiset, crystallinity at spherical places and semistability at Iwahori places through their bounded family and cyclic patching. Theorem 2.3 varies weights at one chosen coefficient-prime place `v_0` and establishes admissibility at the other coefficient-prime places. Theorem 3.2.3 removes this exclusion by solvable base change and descent, arranging at least two coefficient-prime places. A convergent sequence of de Rham representations with unbounded Hodge weights is not the statement.
+
+*Needs:* §AG2.2.2 (geometric period comparison); §AG2.3.3 (definite-unitary eigenvariety instance); §AG2.3.6 (family determinant); §AG2.3.9 (effective patching); §AG2.3.12 (solvable-index induction); LocallyAnalyticDistributions §§4.2, 4.15–4.16; §AG2.P.2 (finite-coefficient periods and comparison); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
+
+(Sources: CH, Theorem 2.3; §3.1; Theorem 3.2.3, pp.8–12.)
 
 ### Examples
 
-In rank one the character construction gives the finite-slope specialization. In higher rank a rational trace field need not realize the representation; the two distinct-residue-characteristic Frobenius polynomials give a larger simultaneous field.
+In rank one the character construction gives the finite-slope specialization. Two labelled CS characters have the product of their two twisted linear Frobenius factors and retain a proper invariant summand.
 
 ### Dependencies
 
-AG2.0–AG2.2; LocallyAnalyticDistributions §§4.2 and 4.15–4.16; IntegralHeckeAndGaloisDeterminants §4.2; ArithmeticGaloisRepresentations §§5.3 and 5.7. The final realization-field target also uses §AG2.6.5 and, through it, the particular AG2.6 Hodge comparison §AG2.6.4.
+AG2.0–AG2.2; LocallyAnalyticDistributions §§4.2 and 4.15–4.16; IntegralHeckeAndGaloisDeterminants §4.2; ArithmeticGaloisRepresentations §§5.3 and 5.7; for the Caraiani–Scholze normalization and the Hodge comparison through deformation and descent, AG2.P, AG2.2's geometric period comparison and EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
 
 ## Layer AG2.4: Ordinary boundary cohomology and nonselfdual existence
 
@@ -1498,7 +1728,7 @@ For a fixed algebraic `ρ`, sufficiently large determinant twists satisfying `�
 
 Throughout this target, the high-weight inequality and fixed level; all discrete constituent algebraic twists are retained; no torsion Hecke existence is an input.
 
-*Needs:* §AG2.4.7 (Hasse weight-changing congruences); §AG2.2.3 (Galois assembly for discrete unitary transfer); §AG2.3.1 (arbitrary regular existence); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
+*Needs:* §AG2.4.7 (Hasse weight-changing congruences); §AG2.2.4 (Galois assembly for discrete unitary transfer); §AG2.3.1 (arbitrary regular existence); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
 
 (Sources: HLTT, Lemma 6.2 and Corollaries 6.3–6.4, pp. 195–197.)
 
@@ -1889,7 +2119,7 @@ For the semisimple Weil representation shared by the Galois and automorphic side
 
 Throughout this target, characteristic-zero algebraically closed field and semisimple Weil part; equivalence means a Weil-equivariant isomorphism carrying one `N` to the other.
 
-*Needs:* ArithmeticGaloisRepresentations §2.6; §AG2.5.15 (purity transfer from a semisimplified multiple); §AG2.5.12 (temperedness); §AG2.5.14 (purity from the double weight spectral sequence); §AG2.6.4 (Hodge comparison through deformation and descent).
+*Needs:* ArithmeticGaloisRepresentations §2.6; §AG2.5.15 (purity transfer from a semisimplified multiple); §AG2.5.12 (temperedness); §AG2.5.14 (purity from the double weight spectral sequence); §AG2.3.15 (Hodge comparison through deformation and descent).
 
 Source locators: TY, Lemma 1.4(2)–(4), proof of `(4)`, pp. 6–7, and Lemma 1.7, p. 9; Caraiani-away, Published typeset author copy `lgc1.pdf`, proof of Theorem 7.4, pp. 2410–2411; the preprint gives a shorter argument on p. 85.
 
@@ -1909,7 +2139,7 @@ For the RACSDC systems, specialize the normalized away-prime compatibility to th
 
 Throughout this target, relevant means the CSD cohomological infinity type of Liu Definition 1.1.3; the chosen automorphic coefficient field and embeddings; no universal use of Hypothesis 3.2.10.
 
-*Needs:* §AG2.5.3 (full away-prime comparison); §AG2.0.9 (Rationality of the good Hecke polynomials); §AG2.2.4 (Caraiani–Scholze discrete normalization).
+*Needs:* §AG2.5.3 (full away-prime comparison); §AG2.0.9 (Rationality of the good Hecke polynomials); §AG2.3.14 (Caraiani–Scholze discrete normalization).
 
 (Sources: Liu, Definition 1.1.3, p. 110; Proposition 3.2.4, Hypothesis 3.2.10 and Proposition 3.2.11, pp. 145–146 (PDF pp. 4, 39–40); BCGP25, Unnumbered RACSDC `GL_n` summary after equation (1.8.21), pp. 14–15; CS, Theorem 5.5.4, pp. 744–745; CS, Remark 5.5.6, p. 746, and §5.6, pp. 748–750.)
 
@@ -1929,11 +2159,11 @@ For `F=diag(1,2)`, both `N=0` and `N=E₁₂` satisfy `FN=(1/2)NF` and have the 
 
 ### Dependencies
 
-AG2.0–AG2.4; §AG2.6.4 (Hodge comparison through deformation and descent), for de Rhamness in the purity transfer; ArithmeticGaloisRepresentations §§2.4–2.6; LefschetzPencilsAndVanishingCycles LPV.6; EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and 10.30; EndoscopicTransferAndUnitaryTraceComparison Layer 14; DeligneWeightsAndPurity §§7.15 and 8.12.
+AG2.0–AG2.4; §AG2.3.15 (Hodge comparison through deformation and descent), for de Rhamness in the purity transfer; ArithmeticGaloisRepresentations §§2.4–2.6; LefschetzPencilsAndVanishingCycles LPV.6; EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and 10.30; EndoscopicTransferAndUnitaryTraceComparison Layer 14; DeligneWeightsAndPurity §§7.15 and 8.12.
 
 ## Layer AG2.6: Coefficient-prime comparison and compatible systems
 
-Apply period comparison to the actual projected summand, then extend through bounded families and solvable descent. The polarized and nonselfdual CM conclusions have different strengths. Assemble their members into the supplied `AutomorphicSystemData` carrier, keeping purity and polarization as branch predicates. Finally compare rank-two, tensor and `GSp₄` specializations.
+The period comparison on the actual projected summand (AG2.2) and its extension through bounded families and solvable descent (AG2.3) are the starting point. The polarized and nonselfdual CM conclusions have different strengths. Assemble their members into the supplied `AutomorphicSystemData` carrier, keeping purity and polarization as branch predicates. Finally compare rank-two, tensor and `GSp₄` specializations.
 
 The at-`ℓ` tensor-square realization is a separate geometric input from the away-prime AG2.5 instance. Using CrystallineCohomology CR.6’s log-crystalline complexes, AG2.6 constructs the two-boundary sequence and proves projected stratum concentration. AHTW additionally requires quantitative local Shimura-cohomology annihilators (Theorem 2.5.7), bounded potentially semistable/crystalline pseudodeformation quotients with arbitrary residual multiplicities (Theorem 3.3.6), and the bounded-torsion/non-Siegel boundary argument. Generic-only concentration and fixed-representation deformation rings do not supply these interfaces; no general formal GAGA theorem is assumed. Its generic maximal-orbit argument is additional to Varma's partition order. Liu's minimal-field geometric identification retains Hypothesis 3.2.10; outside the proved low-rank range of Proposition 3.2.11 it remains conditional.
 
@@ -1964,19 +2194,7 @@ finite restriction includes the newly ramified places in the exceptional set.
 
 (Sources: ACC+, §7.1, pp.1084–1086.)
 
-### AG2.6.2 Comparison on the geometric automorphic summand
-
-For the smooth proper PEL/Kuga–Sato realization supplied by AG2.1a, after the stated Schur projector, automorphic isotypic projector and Tate twist, apply `D_cris` and `D_dR` to the actual cohomological summand. The comparison maps are restrictions of geometric comparison and commute with the projectors and cup products. For the member attached to `π` use the `ST/END` transfer datum selected for `σ=π^∨` and `ξ_σ` of AG2.2,
-including its `GL₁/norm` corrections. At good reduction the summand is crystalline; its
-filtered de Rham realization gives `HT_τ={a_{π,τ,i}+n−i : 1≤i≤n}`. At strictly semistable reduction use the filtered `(φ,N)` comparison, with the same projectors. The passage is through a geometric realization, not an assumption that an arbitrary attached representation has period dimensions `n`.
-
-Throughout this target, aG2.1a first supplies the raw smooth proper PEL or Kuga–Sato realization, algebraic coefficient representation, cohomological degree, commuting Schur/isotypic idempotents, multiplicity and Tate twist. A statement of good-place attachment by itself does not supply these geometric data. The claimed good or strictly semistable reduction belongs to that realization and the specified local model. Comparison is applied to its cohomology before any admissibility conclusion about the attached representation.
-
-*Needs:* §AG2.1a.1 (compact unitary PEL instance); §AG2.1a.3 (corrected Kuga–Sato coefficient projector); §AG2.0.6 (Hodge multiset); §AG2.P.2 (finite-coefficient periods and comparison); §AG2.1a.2 (Shin raw-cohomology adapter); §AG2.1a.4 (projector degree identity); §AG2.2.1 (Shin-regular geometric existence).
-
-(Sources: CH, §1.4–1.5, Theorem 1.4 and formula (1.6), pp.5–7.)
-
-### AG2.6.3 Geometric interpretation of the central-character dictionary
+### AG2.6.2 Geometric interpretation of the central-character dictionary
 
 Prove `centralCharacterGeometricComparison` for the smooth proper Shin PEL/Kuga realization
 with the corrected projector and the coefficient recipe of AG2.0. Its coefficient sheaf
@@ -2002,31 +2220,21 @@ is the one for `π`, not for `σ`.
 §AG2.1a.4 (coefficient-cohomology identity);
 §AG2.1b.6 (actual constituents);
 §AG2.P.2 (finite-coefficient periods);
-DeligneWeightsAndPurity §7.15 (*Purity for proper smooth varieties and rational homology manifolds over a finite field*); §AG2.6.2 (geometric comparison).
+DeligneWeightsAndPurity §7.15 (*Purity for proper smooth varieties and rational homology manifolds over a finite field*); §AG2.2.2 (geometric comparison).
 
 (Sources: Shin, Proposition 5.3(iii), p.35, and §6.2, Corollary 6.7, p.49.)
 
-### AG2.6.4 Hodge comparison through deformation and descent
-
-The target `coefficientHodgeComparisonThroughDescent` has the following hypotheses and conclusion.
-
-For a conjugate-self-dual cohomological cuspidal `Π` over a CM field, the Chenevier–Harris construction passes de Rham, the prescribed regular Hodge multiset, crystallinity at spherical places and semistability at Iwahori places through their bounded family and cyclic patching. Theorem 2.3 varies weights at one chosen coefficient-prime place `v_0` and establishes admissibility at the other coefficient-prime places. Theorem 3.2.3 removes this exclusion by solvable base change and descent, arranging at least two coefficient-prime places. A convergent sequence of de Rham representations with unbounded Hodge weights is not the statement.
-
-*Needs:* §AG2.6.2 (geometric period comparison); §AG2.3.3 (definite-unitary eigenvariety instance); §AG2.3.6 (family determinant); §AG2.3.9 (effective patching); §AG2.3.12 (solvable-index induction); LocallyAnalyticDistributions §§4.2, 4.15–4.16; §AG2.P.2 (finite-coefficient periods and comparison); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
-
-(Sources: CH, Theorem 2.3; §3.1; Theorem 3.2.3, pp.8–12.)
-
-### AG2.6.5 Polarized admissibility at the coefficient prime
+### AG2.6.3 Polarized admissibility at the coefficient prime
 
 The target `polarizedCoefficientPrimeAdmissibility` has the following hypotheses and conclusion.
 
 Let `F` be CM and `(π,χ)` regular algebraic cuspidal polarized of weight a. For every `λ|ℓ` and `v|ℓ, r_{π,λ}|G_{F_v}` is de Rham with `HT_τ={a_{τ,i}+n−i}`. If `π_v` is spherical it is crystalline; if `π_v` has Iwahori-fixed vectors it is semistable. In the Iwahori case BLGGT Theorem 2.1.1(4) gives full Frobenius-semisimple WD comparison with `rec(π_v|det|^{(1−n)/2})`. The full comparison for general `π_v` is the separate Caraiani theorem below.
 
-*Needs:* §AG2.6.4 (Hodge comparison by descent); §AG2.0.6 (Hodge multiset); ArithmeticGaloisRepresentations §7.4; §AG2.P.2 (finite-coefficient periods and comparison).
+*Needs:* §AG2.3.15 (Hodge comparison by descent); §AG2.0.6 (Hodge multiset); ArithmeticGaloisRepresentations §7.4; §AG2.P.2 (finite-coefficient periods and comparison).
 
 (Sources: BLGGT, Theorem 2.1.1(3)–(4), pp.33–34.)
 
-### AG2.6.6 The coefficient-prime two-signature model
+### AG2.6.4 The coefficient-prime two-signature model
 
 For an even-rank `n≥2` CSD cohomological cuspidal `π` over `L` as in Caraiani-p §2, construct its
 auxiliary solvable CM extensions `F/F′/L` with `F′=EF₁, ℓ` split in `E, p|ℓ` split as `p₁p₂` in `F`,
@@ -2068,7 +2276,7 @@ Caraiani-p-published, §2 and §3A, pp.1600–1611.)
 CrystallineCohomology CR.6; WeightsInEtaleCohomology §3.10 (*Saito-specific semistable-period identifications*);
 §AG2.P.2 (period interfaces).
 
-### AG2.6.7 Log-crystalline purity of the automorphic summand
+### AG2.6.5 Log-crystalline purity of the automorphic summand
 
 The target `logCrystallineAutomorphicPurity` has the following hypotheses and conclusion.
 
@@ -2076,11 +2284,11 @@ In Caraiani’s two-boundary semistable PEL model and its Kuga–Sato projector,
 
 Throughout this target, the even-rank AG2.6 coefficient-prime two-signature model includes the two distinguished coefficient-prime places, the closed two-index strata, cohomological multiplicity and coefficient-system projector/Tate twist. Its projected stratum concentration is proved before degeneration and purity are inferred. The log model used for comparison is proper, fine and saturated, log smooth and vertical over the standard log DVR, with special fiber of Cartier type. The second boundary uses its own divisors and `s` factors. With `m` smooth local coordinates, a nonempty (i,j)-stratum has dimension `2n+m−i−j`; carry this dimension and the Kuga–Sato/Tate shifts into the spectral sequence.
 
-*Needs:* §AG2.6.2 (geometric period comparison); CrystallineCohomology CR.6; WeightsInEtaleCohomology §3.4 (*The crystalline weight spectral sequence*); §AG2.6.6 (coefficient-prime two-signature model).
+*Needs:* §AG2.2.2 (geometric period comparison); CrystallineCohomology CR.6; WeightsInEtaleCohomology §3.4 (*The crystalline weight spectral sequence*); §AG2.6.4 (coefficient-prime two-signature model).
 
 (Sources: Caraiani-p, §§2–4; Theorem 4.6, Remark 4.7, Proposition 5.1, pp.31–32; Caraiani-p-published, §3A, pp.1609–1611, including Lemma 3.2; comparison hypotheses immediately before Corollary 2.3, p.1609.)
 
-### AG2.6.8 The extremely regular irreducibility input
+### AG2.6.6 The extremely regular irreducibility input
 
 For `n≥2`, `ExtremelyRegularIrreducibility n` is the following proposition: for every
 imaginary CM field `F₁` and every regular algebraic conjugate-self-dual cuspidal `Π₁` of
@@ -2105,7 +2313,7 @@ pp.81–82; BLGGT-lp-II, §1, p.5, and §2, pp.6–7, for its use.)
   linear-disjointness argument below.
 - In rank one every member is irreducible, which is why the proposition is stated for `n≥2`.
 
-### AG2.6.9 Descent to soluble non-Galois intermediate fields
+### AG2.6.7 Descent to soluble non-Galois intermediate fields
 
 The target `solubleIntermediateDescent` has the following hypotheses and conclusion.
 
@@ -2142,7 +2350,7 @@ characteristic of `v` and AG2.5's full away-prime comparison over `E` and `F`.
 - For an `S₃` extension `F′/F` and `E` the fixed field of a transposition, `E/F` is cubic and
   not Galois; cyclic base change from `F` does not construct `Π_E`.
 
-### AG2.6.10 The extremely regular Shin-regular coefficient-prime comparison
+### AG2.6.8 The extremely regular Shin-regular coefficient-prime comparison
 
 The target `extremelyRegularCoefficientPrimeComparison` has the following hypotheses and
 conclusion.
@@ -2165,9 +2373,9 @@ closure, so its restriction remains irreducible. With `E` the fixed field in `F�
 `Gal(F′_w/E_v)`, apply `solubleIntermediateDescent`; `BC_{E_v/F_v}(Π_v)` has Iwahori-fixed
 vectors, and the Iwahori comparison over `E` gives the trace of `σ`.
 
-*Needs:* §AG2.6.9 (Descent to soluble non-Galois intermediate fields);
-§AG2.6.5 (polarized admissibility);
-§AG2.2.2 (Twisting an essentially self-dual form into unitary type); §AG2.5.16 (pure WD uniqueness);
+*Needs:* §AG2.6.7 (Descent to soluble non-Galois intermediate fields);
+§AG2.6.3 (polarized admissibility);
+§AG2.2.3 (Twisting an essentially self-dual form into unitary type); §AG2.5.16 (pure WD uniqueness);
 §AG2.5.3 (full away-prime comparison); ArithmeticGaloisRepresentations Layer 2;
 ArithmeticGaloisDuality §R02.4.6, Grunwald–Wang; EndoscopicTransferAndUnitaryTraceComparison
 §§6.24–6.29 and 13.1–13.4.
@@ -2184,7 +2392,7 @@ Proposition 1.1, pp.4–5.)
 - If `Gal(E′_v/F_v)=S₃` and `σ` generates a subgroup of order two modulo inertia, `E_v/F_v` is
   cubic and not Galois, so the descent target, not cyclic base change, produces `Π_E`.
 
-### AG2.6.11 Polarized coefficient-prime domination
+### AG2.6.9 Polarized coefficient-prime domination
 
 The target `polarizedCoefficientPrimeDomination` has the following hypotheses and conclusion.
 
@@ -2209,8 +2417,8 @@ giving the semisimple comparison at `Π`. Pass from `≺_I` to `≺`. The Shin-r
 follows from the purity in the previous target and **Pure Weil–Deligne comparison up to
 equivalence**.
 
-*Needs:* §AG2.6.10 (extremely regular Shin-regular comparison);
-§AG2.6.9 (Descent to soluble non-Galois intermediate fields); §AG2.5.5 (monodromy order);
+*Needs:* §AG2.6.8 (extremely regular Shin-regular comparison);
+§AG2.6.7 (Descent to soluble non-Galois intermediate fields); §AG2.5.5 (monodromy order);
 §AG2.5.16 (pure WD uniqueness);
 §AG2.3.3 (definite-unitary eigenvariety instance), for the construction pattern;
 §AG2.3.5 (classical density); §AG2.3.6 (family determinant);
@@ -2234,7 +2442,7 @@ representations and Selmer groups*, Astérisque 324, Lemma 7.8.11 and Propositio
 - Rank `m=2` with parallel weight `a_τ=(0,0)` is not Shin-regular, so this target gives
   only domination there; equality needs the purity argument of the next target.
 
-### AG2.6.12 Full polarized local–global compatibility at `ℓ`
+### AG2.6.10 Full polarized local–global compatibility at `ℓ`
 
 The target `fullPolarizedCoefficientPrimeComparison` has the following hypotheses and conclusion.
 
@@ -2249,11 +2457,11 @@ For `n≥2`, assume `ExtremelyRegularIrreducibility n`. For a conjugate-self-dua
 - Rank two with parallel weight `a_τ=(0,0)` is outside the Shin-regular range and uses the
   two-signature purity branch.
 
-*Needs:* §AG2.6.11 (polarized coefficient-prime domination); §AG2.6.5 (polarized admissibility); §AG2.6.7 (log-crystalline purity); §AG2.5.15 (purity transfer from a semisimplified multiple); §AG2.5.16 (pure WD uniqueness); §AG2.2.2 (Twisting an essentially self-dual form into unitary type); §AG2.5.3 (full away-prime comparison); ArithmeticGaloisRepresentations Layer 2; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
+*Needs:* §AG2.6.9 (polarized coefficient-prime domination); §AG2.6.3 (polarized admissibility); §AG2.6.5 (log-crystalline purity); §AG2.5.15 (purity transfer from a semisimplified multiple); §AG2.5.16 (pure WD uniqueness); §AG2.2.3 (Twisting an essentially self-dual form into unitary type); §AG2.5.3 (full away-prime comparison); ArithmeticGaloisRepresentations Layer 2; EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
 
 (Sources: BLGGT-lp-II, Theorem A, p.2, and Corollary 3.2, p.7; Caraiani-p, Theorem 1.1, pp.1–2; §§2 and 5.)
 
-### AG2.6.13 Relative Fargues–Fontaine curves and degree-one divisors
+### AG2.6.11 Relative Fargues–Fontaine curves and degree-one divisors
 
 For a nonarchimedean local field `K` with residue field `𝔽_q` of characteristic `p`,
 uniformizer `π` and arbitrary `S∈Perf_{𝔽_q}`, the charts, curve and divisors are
@@ -2286,7 +2494,7 @@ Definition II.1.19, p.56.)
 analytic quotient and marked untilt divisors; FarguesFontaineDiamonds F0–F4, fixed-field
 comparison; AdicSpaces Layers 0–6; PerfectoidSpaces P1–P2; DiamondsAndVStacks D2–D4.
 
-### AG2.6.14 Bundle strata, lisse categories and the geometric Hecke action
+### AG2.6.12 Bundle strata, lisse categories and the geometric Hecke action
 
 For the preceding local `K` and any connected reductive `G/K`, the v-stack `BunG` of
 `G`-torsors on `X_{K,S}`, its Newton strata `newtonStratum` indexed by `B(G)`, the full
@@ -2376,7 +2584,7 @@ Proposition IX.2.1, Theorem IX.2.2 and Corollary IX.2.4, pp.321–324.)
 - Infinitely many nonzero Newton restrictions do not give a compact object merely
   because each individual restriction is compact. Nonbasic strata are retained.
 
-*Needs:* §AG2.6.13 (relative curves and divisors);
+*Needs:* §AG2.6.11 (relative curves and divisors);
 VStackSheavesAndLisseCategories VS3.2, VS4.0 and VS4.4;
 GeometricSatakeAndFusion §§0.2, 0.5, 0.6, 0.13, 2.1, 2.2, 2.3, 2.4, 4.16 and 4.25;
 GeometricSatakeAndFusion GS3–GS4;
@@ -2385,7 +2593,7 @@ AdicCoefficientsAndComparisons L0; EnhancedDerivedSheaves E0 and E5;
 ReductiveGroups Layers 0–3; ReductiveGroupsPartII RG2.5;
 SmoothRepresentationsOfLocalGroups SR.0 and SR.0d.
 
-### AG2.6.15 The parameter stack and geometric spectral action
+### AG2.6.13 The parameter stack and geometric spectral action
 
 For the same `K,G`, import SmoothRepresentationsOfLocalGroups SR.6.1–SR.6.3's crossed
 Weil cocycles, finite-wild schemes, coefficient change and excursion/invariant-function
@@ -2459,12 +2667,12 @@ IX.4.1, Proposition IX.5.3 and Proposition IX.6.5, pp.327–333; Theorem I.10.1,
   no nonzero invariant while its dual has one (the span of `x²,y²` is stable with trivial
   quotient). So `θ*V≇V^∨` integrally, and only `θ*` enters the integral action.
 
-*Needs:* §AG2.6.14 (bundle and Hecke categories);
+*Needs:* §AG2.6.12 (bundle and Hecke categories);
 LanglandsParameterStacks LP1.7–LP1.8 and LP4.1–LP4.3;
 SmoothRepresentationsOfLocalGroups SR.6.1–SR.6.3; SchemeAndStackFoundations, quotient stacks;
 EnhancedDerivedSheaves E5; ReductiveGroupsPartII RG2.5; ClassFieldTheory Layer 9.
 
-### AG2.6.16 Minuscule local Shimura spaces and their Hecke realization
+### AG2.6.14 Minuscule local Shimura spaces and their Hecke realization
 
 For a finite extension `K/ℚ_p`, a connected reductive `G/K`, a conjugacy class `μ` of
 minuscule cocharacters with reflex field `E`, an element `b∈B(G,μ⁻¹)` (Kottwitz's
@@ -2514,12 +2722,12 @@ the tower and its period maps.)
 - If `b∉B(G,μ⁻¹)` the tower is empty, and `i_b* T_μ(j₁!A)` vanishes because
   modifications of type `μ` of the trivial bundle land only in admissible strata.
 
-*Needs:* §AG2.6.13 (relative curves);
-§AG2.6.14 (bundle strata and Hecke action);
+*Needs:* §AG2.6.11 (relative curves);
+§AG2.6.12 (bundle strata and Hecke action);
 DiamondsAndVStacks D2–D4; DiamondEtaleCohomology C2–C5; DiamondSixOperations S1–S4;
 SmoothRepresentationsOfLocalGroups SR.0 and SR.0d.
 
-### AG2.6.17 Local Shimura complexes for the AHTW datum
+### AG2.6.15 Local Shimura complexes for the AHTW datum
 
 For AHTW §2.2’s `U(n,n)` datum, auxiliary split `p≠ℓ`, algebraically closed complete `C/ℚ_p`,
 choose `p^(1/2)` in the coefficient field and a complete DVR `O` finite over
@@ -2581,14 +2789,14 @@ Proposition IX.6.5, p.333, for the torus normalization.)
   For `p=3` and `ℓ=2, O=ℤ₂` is outside the coefficient domain: a unit square is 1 modulo 8,
   whereas 3 is not, so `√3` is unavailable.
 
-*Needs:* §AG2.6.13 (relative curves);
-§AG2.6.14 (bundle strata and Hecke action);
+*Needs:* §AG2.6.11 (relative curves);
+§AG2.6.12 (bundle strata and Hecke action);
 DiamondsAndVStacks D2–D4; DiamondEtaleCohomology C2–C5; DiamondSixOperations Layers S1–S2;
 PELModuli §§M1.7, M1.9, M1.13 and M5.5; PELModuli Layers M2–M4;
 SmoothRepresentationsOfLocalGroups SR.0 and SR.0d;
 EndoscopicTransferAndUnitaryTraceComparison §§7.7–7.10 and 8.2 for finite-level rational Igusa inputs.
 
-### AG2.6.18 Spectral and classical local parameters for the split factors
+### AG2.6.16 Spectral and classical local parameters for the split factors
 
 For every inner Levi `G_b` of the split GL factors in the AHTW datum, and every smooth
 irreducible `ℚ̄_ℓ`-representation `σ` of `G_b(ℚ_p)`, use `semisimpleParameter` from the
@@ -2610,14 +2818,14 @@ inner factor of the source datum, providing the generic-locus exclusion used bel
 - Non-generic unramified parameters are not excluded by this implication. The
   comparison retains only the semisimplification and does not identify monodromy.
 
-*Needs:* §AG2.6.17 (local Shimura complexes and bundle strata);
-§AG2.6.15 (geometric spectral action); SmoothRepresentationsOfLocalGroups SR.3 and SR.5;
+*Needs:* §AG2.6.15 (local Shimura complexes and bundle strata);
+§AG2.6.13 (geometric spectral action); SmoothRepresentationsOfLocalGroups SR.3 and SR.5;
 EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27, §10.30 and §10.31
 for classical LLC and its inner-form standard-data parameter.
 
 (Source: AHTW, §2.3.4 and Theorem 2.3.5 with proof, pp.17–18.)
 
-### AG2.6.19 Integral spectral centre and Newton annihilation
+### AG2.6.17 Integral spectral centre and Newton annihilation
 
 Fix the preceding complete DVR `O` finite over `ℤ_ℓ[p^(1/2)]`, with `ℓ≠p` and the chosen
 square root retained, and local Artinian `O`-algebras `Λ` with `ℓ` nilpotent.
@@ -2653,13 +2861,13 @@ Proposition 2.4.7 and Lemmas 2.5.3–2.5.5, pp.16–17, 22–25.)
   `j₁* T_{μ^∨,C} j_{b_μ}!` sends the trivial character of `M_μ(ℚ_p)` to
   `Ind_{P_μ(ℚ_p)}^{GL_{2n}(ℚ_p)} 𝟙[n²]`, nonzero since it contains the constants; here `d_μ=n²`.
 
-*Needs:* §AG2.6.18 (spectral/classical local compatibility); §AG2.6.17 (local Shimura complexes);
-§AG2.6.15 (geometric spectral action);
+*Needs:* §AG2.6.16 (spectral/classical local compatibility); §AG2.6.15 (local Shimura complexes);
+§AG2.6.13 (geometric spectral action);
 SmoothRepresentationsOfLocalGroups SR.3 and SR.5;
 EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and §10.30;
 IntegralHeckeAndGaloisDeterminants §3a.1.
 
-### AG2.6.20 Quantitative Shimura-cohomology annihilators
+### AG2.6.18 Quantitative Shimura-cohomology annihilators
 
 In the quasi-split unitary Shimura datum of AHTW, §2.2, let `p` be the auxiliary
 split rational prime, `ℓ≠p` the coefficient prime, `O` a complete DVR finite over
@@ -2686,11 +2894,11 @@ at a generic maximal ideal alone is a weaker conclusion.
   `q=d` is outside the asserted degree range.
 
 *Needs:* PELModuli §§M1.7, M1.13, M2.8 and M5.5; PELModuli Layers M3–M4;
-§AG2.6.17 (local Shimura complexes);
-§AG2.6.19 (integral spectral centre);
+§AG2.6.15 (local Shimura complexes);
+§AG2.6.17 (integral spectral centre);
 EtaleCohomologyFoundations §§F.4.1–F.4.6; ArithmeticLocallySymmetricSpaces ALS.3–ALS.5a.
 
-### AG2.6.21 Bounded potentially semistable pseudodeformation quotients
+### AG2.6.19 Bounded potentially semistable pseudodeformation quotients
 
 For a finite `K/ℚ_p`, a finite Galois extension `L/K`, an interval of integers `[a,b]`, a residual
 `n`-dimensional determinant `D` over a finite field `k` and a sufficiently large finite coefficient
@@ -2724,7 +2932,7 @@ uses the finite invariant algebra proved in §3.3.3, rather than a general forma
 *Needs:* LocalGaloisDeformationRings §F.2.11; IntegralHeckeAndGaloisDeterminants Layers 0–1;
 §AG2.P.2 (finite-coefficient periods).
 
-### AG2.6.22 Global stable period quotients and bounded local–global compatibility
+### AG2.6.20 Global stable period quotients and bounded local–global compatibility
 
 For a number field `F`, a prime `p`, a finite set `S` containing its p-adic places,
 `Σ⊆S_p(F)`, finite extensions `L_v/F_v` for `v∈Σ`, integers `h₁≤h₂`, and a continuous
@@ -2797,13 +3005,13 @@ equations (5.2.1)–(5.2.2), p.74.)
   a Tate-curve representation with nonzero monodromy, while the semistable condition
   with a suitable interval admits it.
 
-*Needs:* §AG2.6.21 (local bounded pseudodeformations);
+*Needs:* §AG2.6.19 (local bounded pseudodeformations);
 LocalGaloisDeformationRings §§F.2.2 and F.2.11;
 IntegralHeckeAndGaloisDeterminants Layers 0–1;
 SmoothRepresentationsOfLocalGroups SR.3 and SR.5;
 §AG2.P.2 (finite-coefficient periods).
 
-### AG2.6.23 P-ordinary arithmetic block comparison
+### AG2.6.21 P-ordinary arithmetic block comparison
 
 The target `pOrdinaryArithmeticBlockComparison` has the following hypotheses and conclusion.
 
@@ -2858,8 +3066,8 @@ auxiliary-place conditions and `ExtremelyRegularIrreducibility m` for `2≤m≤2
   line `ker N`. A semisimple comparison leaves `N` on the filtered module undetermined, so it
   does not show that the line selected by slopes is `N`-stable, as a sub-`(φ,N)`-module must be.
 
-*Needs:* §AG2.6.12 (full polarized local–global compatibility at `ℓ`);
-§AG2.6.5 (polarized admissibility at the coefficient prime);
+*Needs:* §AG2.6.10 (full polarized local–global compatibility at `ℓ`);
+§AG2.6.3 (polarized admissibility at the coefficient prime);
 ArithmeticLocallySymmetricSpaces ALS.5b.4 and ALS.5b.9;
 EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4;
 SmoothRepresentationsOfLocalGroups SR.3 and SR.5; ArithmeticGaloisRepresentations Layer 2;
@@ -2869,7 +3077,7 @@ PadicHodgeTheory §§3.4–3.5; §AG2.P.2 (finite-coefficient periods and compar
 pp.69–70; Remark 4.29, p.72. AHTW, Lemma 5.4.12 and the following paragraph, pp.97–98; Theorem
 5.4.13(1)–(4), pp.98–99; proof of Lemma 5.4.18, pp.104–107. ACC+, Theorem 2.3.3, pp.935–937.)
 
-### AG2.6.24 Bounded boundary comparison and degree shifting
+### AG2.6.22 Bounded boundary comparison and degree shifting
 
 Let `F` be a CM field containing an imaginary quadratic field in which `p` splits (AHTW,
 Assumption 5.2.6), so every `p`-adic place of `F⁺` splits in `F`, and take the S-good levels of
@@ -2928,14 +3136,14 @@ pp.937–938.)
   `L` would assert a stronger uniformity than this theorem. Reducible residual systems retain
   boundary terms instead of using non-Eisenstein vanishing.
 
-*Needs:* §AG2.6.20 (quantitative annihilators);
-§AG2.6.21 (bounded pseudodeformations);
-§AG2.6.22 (global stable period quotients and both LGC factorizations);
-§AG2.6.23 (P-ordinary arithmetic block comparison);
+*Needs:* §AG2.6.18 (quantitative annihilators);
+§AG2.6.19 (bounded pseudodeformations);
+§AG2.6.20 (global stable period quotients and both LGC factorizations);
+§AG2.6.21 (P-ordinary arithmetic block comparison);
 ArithmeticLocallySymmetricSpaces ALS.4–ALS.5b;
 IntegralHeckeAndGaloisDeterminants §4.2; the base-change and patching targets §AG2.3.8 and §AG2.3.9.
 
-### AG2.6.25 Nonselfdual de Rham comparison at `ℓ`
+### AG2.6.23 Nonselfdual de Rham comparison at `ℓ`
 
 The target `allCMCoefficientPrimeComparison` has the following hypotheses and conclusion.
 
@@ -2943,7 +3151,7 @@ A’Campo–Hevesi–Thorne–Whitmore v1, Theorem 1.2.1: for every CM `F, n≥1
 
 For `n=1` the target is unconditional and does not use this chain. A regular algebraic cuspidal `π` of `GL₁(𝔸_F)` is an algebraic Hecke character `χ`, and `r_{π,ℓ,ι}=r_{ℓ,ι}(χ)` is AG2.0's character. Its restriction to `G_{F_v}` is Hodge–Tate, hence locally algebraic; after dividing by the crystalline character extending the algebraic part on `O_{F_v}^×` it has finite image on inertia, so it is de Rham with `N=0` and `HT_τ={a_{ιτ}}`. The explicit adelic formula of AG2.0, evaluated at `F_v^×`, cancels the algebraic factor `∏_τ(ι⁻¹τ)(x_v)^{a_τ}` against that crystalline character, giving `ι WD(r_{ℓ,ι}(χ)|G_{F_v}) ∘ Art_{F_v} = χ_v = rec^T(π_v)`. Downstream exports dispatch on the rank: rank one uses this branch, rank `n≥2` the conditional one.
 
-*Needs:* §AG2.0.8 (good-place attachment); §AG2.0.6 (Hodge multiset); §AG2.0.4 (the `l`-adic character of an algebraic Hecke character); §AG2.P.2 (finite-coefficient periods and comparison); AG2.4; §AG2.4.1 (HLTT existence); §AG2.6.22 (global stable period quotients); §AG2.6.23 (P-ordinary arithmetic block comparison); §AG2.6.24 (bounded boundary comparison and degree shifting); §AG2.6.12 (full polarized local–global compatibility at `ℓ`); §AG2.6.11 (polarized coefficient-prime domination).
+*Needs:* §AG2.0.8 (good-place attachment); §AG2.0.6 (Hodge multiset); §AG2.0.4 (the `l`-adic character of an algebraic Hecke character); §AG2.P.2 (finite-coefficient periods and comparison); AG2.4; §AG2.4.1 (HLTT existence); §AG2.6.20 (global stable period quotients); §AG2.6.21 (P-ordinary arithmetic block comparison); §AG2.6.22 (bounded boundary comparison and degree shifting); §AG2.6.10 (full polarized local–global compatibility at `ℓ`); §AG2.6.9 (polarized coefficient-prime domination).
 
 (Sources: AHTW, Theorem 1.2.1, p.5; §1.2.3–1.2.5; Theorem 5.2.9; Theorem 5.4.13, pp.98–99, and Lemma 5.4.18 with its proof, pp.104–107; ACC+, Theorem 2.3.3(c), pp.935–937; for `n=1`, BLGGT §A.2, pp.86–87, and Conrad-lift, Lemma 4.1, pp.11–12, and Proposition B.4, p.35.)
 
@@ -2960,7 +3168,7 @@ For `n=1` the target is unconditional and does not use this chain. A regular alg
 - Equality of semisimple WD parameters permits different monodromy operators. Full
   ramified monodromy equality is not a conclusion of this theorem.
 
-### AG2.6.26 Generic monodromy orbits and local genericity
+### AG2.6.24 Generic monodromy orbits and local genericity
 
 For a finite extension `K/ℚ_ℓ` and continuous semisimple complex Weil representation `r` on `V`,
 construct `P(r)=Hom_{W_K}(V,V(−1))` with the action of the connected reductive centralizer
@@ -2992,37 +3200,37 @@ EndoscopicTransferAndUnitaryTraceComparison §§10.18–10.27 and §10.30;
 ArithmeticLocallySymmetricSpaces §ALS.F.6 for cusp forms;
 AutomorphicFormsOnReductiveGroups §4.3 for the cuspidal Fourier expansion and Whittaker models.
 
-### AG2.6.27 Nonselfdual monodromy bound at `ℓ`
+### AG2.6.25 Nonselfdual monodromy bound at `ℓ`
 
 The target `nonselfdualCoefficientPrimeMonodromyBound` has the following hypotheses and conclusion.
 
 Under the preceding theorem, `WD(r_{π,ℓ,ι}|G_{F_v})^{F-ss} ≺ ι⁻¹rec^T(π_v)`. Equality of the semisimplified Weil representations comes from the preceding comparison theorem, not from the definition of the order. The order compares, for each irreducible Weil representation up to unramified twist, the sums of the largest Jordan-block sizes: every first-`i` sum on the left is `≤` the corresponding sum on the right. It is Varma’s order of §9, Definition 1, used in AHTW Definition 6.0.2. Full equality of `N` is not asserted for a general nonselfdual ramified `π_v`.
 
-*Needs:* §AG2.6.25 (nonselfdual de Rham comparison); §AG2.6.26 (generic WD orbits and local genericity); ArithmeticGaloisRepresentations Layer 2.
+*Needs:* §AG2.6.23 (nonselfdual de Rham comparison); §AG2.6.24 (generic WD orbits and local genericity); ArithmeticGaloisRepresentations Layer 2.
 
 (Sources: AHTW, Corollary 1.2.2, p.6; Definitions 6.0.1–4, Corollary 6.0.6, pp.112–113.)
 
-### AG2.6.28 Nonselfdual spherical and Iwahori admissibility
+### AG2.6.26 Nonselfdual spherical and Iwahori admissibility
 
 The target `allCMCrystallineIwahoriAdmissibility` has the following hypotheses and conclusion.
 
 For arbitrary regular algebraic cuspidal `π` over a CM field, `r_{π,λ}|G_{F_v}` is crystalline when `v|ℓ` and `π_v` is spherical, and is semistable when `π_v` has Iwahori-fixed vectors. In the spherical case its crystalline Frobenius polynomial is the `rec^T` Satake polynomial. Apply AG2.P's `arithmeticPadicMonodromy` to the de Rham local member, then its `potentiallySemistableWD` and inertia/crystallinity criteria. Semisimplified compatibility gives trivial WD inertia for Iwahori `π_v`, and the monodromy bound against `N=0` forces `N=0` in the spherical case. Iwahori semistability does not establish full monodromy equality.
 
-*Needs:* §AG2.6.25 (nonselfdual de Rham comparison); §AG2.6.27 (nonselfdual monodromy bound); §AG2.P.1 (arithmetic p-adic monodromy); §AG2.P.2 (finite-coefficient periods and comparison).
+*Needs:* §AG2.6.23 (nonselfdual de Rham comparison); §AG2.6.25 (nonselfdual monodromy bound); §AG2.P.1 (arithmetic p-adic monodromy); §AG2.P.2 (finite-coefficient periods and comparison).
 
 (Sources: AHTW, Theorem 1.2.1 and Corollary 1.2.2, pp.5–6.)
 
-### AG2.6.29 Totally real polarized coefficient-prime descent
+### AG2.6.27 Totally real polarized coefficient-prime descent
 
 The target `totallyRealPolarizedCoefficientPrimeComparison` has the following hypotheses and conclusion.
 
 For a regular algebraic essentially self-dual cuspidal `π` over a totally real `F`, the attached BLGGT representation has the stated labelled Hodge weights, is de Rham, is crystalline at spherical coefficient-prime places and semistable at Iwahori places. Full coefficient-prime WD comparison is obtained from the polarized CM theorem by choosing a quadratic CM extension split at the target finite place, retaining cuspidality, matching the base-changed Galois representation, and comparing that unchanged local completion; for `n≥2` it therefore assumes `ExtremelyRegularIrreducibility n`. This also covers the totally-real members used by Newton–Thorne; no unrestricted nonpolarized totally-real assertion is added.
 
-*Needs:* §AG2.3.2 (totally real polarized existence); §AG2.0.8 (good-place attachment); §AG2.0.6 (Hodge multiset); §AG2.6.12 (full polarized comparison); §AG2.6.4 (Hodge comparison by descent); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
+*Needs:* §AG2.3.2 (totally real polarized existence); §AG2.0.8 (good-place attachment); §AG2.0.6 (Hodge multiset); §AG2.6.10 (full polarized comparison); §AG2.3.15 (Hodge comparison by descent); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4.
 
 (Sources: BLGGT, Theorem 2.1.1, pp.33–34; §2.1 terminology.)
 
-### AG2.6.30 Embedding independence and semisimple uniqueness
+### AG2.6.28 Embedding independence and semisimple uniqueness
 
 The target `coefficientEmbeddingIndependence` has the following hypotheses and conclusion.
 
@@ -3032,7 +3240,7 @@ Fix `π`, its coefficient field `M_π`, a place `λ` and an actual embedding `e:
 
 (Sources: ACC+, §7.1, pp.1093–1094.)
 
-### AG2.6.31 Compatible system attached to `π`
+### AG2.6.29 Compatible system attached to `π`
 
 For a regular algebraic cuspidal `π` of `GL_n(A_F)`, with `F` CM, or `F` totally real and `π` polarized, assemble `R_π` on the supplied `AutomorphicSystemData`: `M_π` is the field fixed by `σ∈Aut(ℂ)` preserving `π^∞; S_π` is the finite ramification set of `π; P_v(X)` is the common monic `rec^T` geometric Frobenius polynomial; `r_λ` is the attached continuous semisimple representation; `H_τ={a_{τ,i}+n−i}`. Populate weak compatibility using all-CM de Rham admissibility, or the totally-real polarized theorem, and crystallinity for `v` outside `S_π` above `ℓ`. Purity, polarization and all-place strict compatibility are separate branch predicates, not fields asserted for every `π`.
 
@@ -3063,21 +3271,21 @@ The required API is:
 
 - A weak instance with only good-place polynomials cannot supply an equality of monodromy at an unspecified bad place.
 
-*Needs:* §AG2.0.8 (good-place attachment); §AG2.0.7 (integral Frobenius polynomial); §AG2.0.6 (Hodge multiset); §AG2.0.9 (Rationality of the good Hecke polynomials); §AG2.6.30 (embedding independence); §AG2.6.28 (Nonselfdual spherical and Iwahori admissibility); §AG2.6.29 (Totally real polarized coefficient-prime descent); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
+*Needs:* §AG2.0.8 (good-place attachment); §AG2.0.7 (integral Frobenius polynomial); §AG2.0.6 (Hodge multiset); §AG2.0.9 (Rationality of the good Hecke polynomials); §AG2.6.28 (embedding independence); §AG2.6.26 (Nonselfdual spherical and Iwahori admissibility); §AG2.6.27 (Totally real polarized coefficient-prime descent); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
 
 (Sources: ACC+, §7.1, pp.1093–1094; AHTW, Theorem 1.2.1, pp.5–6.)
 
-### AG2.6.32 Complex and local coefficient conjugation
+### AG2.6.30 Complex and local coefficient conjugation
 
 The target `coefficientConjugation` has the following hypotheses and conclusion.
 
 For RAESDC `π` over totally real `F` or RAECSDC `π` over CM `F, σ∈Aut(ℂ), r_{σπ,ι}≅r_{π,σ⁻¹ι}`. If `σ_ℓ∈Gal(ℚ̄_ℓ/ℚ_ℓ)` and `σ=ισ_ℓι⁻¹`, then `σ_ℓ(r_{π,ι})≅r_{π,ισ_ℓ⁻¹}≅r_{π,σ⁻¹ι}≅r_{σπ,ι}`. Coefficient conjugation acts on matrix entries; the absolute Galois group `G_F` is unchanged. Twisted tensor products use the semilinear convention of NT footnote 4.
 
-*Needs:* §AG2.6.30 (embedding independence); §AG2.0.9 (Rationality of the good Hecke polynomials); ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7.
+*Needs:* §AG2.6.28 (embedding independence); §AG2.0.9 (Rationality of the good Hecke polynomials); ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7.
 
 (Sources: NT, Theorem 5.1 and Lemma 5.2, p.38, footnote 4.)
 
-### AG2.6.33 Strong coefficient field
+### AG2.6.31 Strong coefficient field
 
 For `Π` regular cohomological cuspidal conjugate-self-dual (including Liu’s relevant specialization with archimedean principal series `arg^{1−n},arg^{3−n},…,arg^{n−1}`) and a number field `E⊂ℂ` containing `ℚ(Π), E` is a strong coefficient field if for each finite `λ` of `E` there exists a continuous `E_λ`-linear `ρ_{Π,λ}` such that, for every embedding `e:E→ℚ̄_ℓ` inducing `λ` and every `ι:ℚ̄_ℓ≅ℂ` with `ι⁻¹|E=e`, scalar extension along the corresponding completed map `e_λ` identifies `ℚ̄_ℓ⊗_{E_λ,e_λ}ρ_{Π,λ}` with `ρ_{Π,ι}`. Different `e` use different scalar-extension maps and give semilinear conjugates; they need not be linearly isomorphic. Members are unique up to `E_λ`-conjugacy when descended by the semisimple realization theorem. This is a field of definition of the representations, stronger than the field of rationality of good polynomials. It includes a family of descended realizations, not canonical bases or canonical intertwiners. This generalizes Liu’s named definition beyond its relevant specialization, using the simultaneous realization condition justified by Chenevier–Harris Proposition 3.2.5; Liu’s conditional minimal-field assertion remains confined to his specialization and Hypothesis 3.2.10.
 
@@ -3098,105 +3306,213 @@ The required API is:
 
 - Nonzero scalar multiples of an intertwiner remain intertwiners, so uniqueness is of the isomorphism class.
 
-*Needs:* §AG2.6.30 (embedding independence); §AG2.0.9 (Rationality of the good Hecke polynomials); ArithmeticGaloisRepresentations §§5.3 and 5.6 (*Recognition on a dense subset*, *The descent obstruction*); SmallRamificationAndAbelianVarietyBaseCases §5.0d.
+*Needs:* §AG2.6.28 (embedding independence); §AG2.0.9 (Rationality of the good Hecke polynomials); ArithmeticGaloisRepresentations §§5.3 and 5.6 (*Recognition on a dense subset*, *The descent obstruction*); SmallRamificationAndAbelianVarietyBaseCases §5.0d.
 
 (Sources: Liu, Definition 3.2.5 and Remark 3.2.6, printed p.145; CH, Proposition 3.2.5, author-copy p.12.)
 
-### AG2.6.34 Uniform strong realization of polarized systems
+### AG2.6.32 A common finite field of realization in the polarized range
+
+The target `commonFiniteFieldOfRealization` has the following hypotheses and conclusion.
+
+For the CH polarized `π`, there is a number field `E(π)` containing its trace field such that every coefficient-prime representation has a model over `E(π)_λ`. Obtain two auxiliary good Frobenius polynomials with `n` distinct roots and distinct residue characteristics, adjoin their roots to the trace field, and use ArithmeticGaloisRepresentations Layer 5 rational-eigenvalue descent at a place away from each coefficient prime. This is a field of realization, not an assertion that the minimal trace field itself is sufficient.
+
+It imports the regular Hodge theorem of this layer (polarized admissibility), rather than presuming trace-field descent.
+
+Throughout this target, cH regular de Rham/Hodge–Tate input used by the Serre Zariski-closure argument; uniform good polynomials and their number field; two auxiliary residue characteristics.
+
+*Needs:* §AG2.3.1 (arbitrary regular existence); §AG2.0.9 (Rationality of the good Hecke polynomials); ArithmeticGaloisRepresentations §5.7; §AG2.P.2 (finite-coefficient periods and comparison); §AG2.6.3 (polarized admissibility).
+
+(Sources: CH, Proposition 3.2.5 and proof, p. 12.)
+
+### AG2.6.33 Uniform strong realization of polarized systems
 
 The target `existsUniformStrongCoefficientField` has the following hypotheses and conclusion.
 
 For a conjugate-self-dual cohomological cuspidal `Π` over CM `F`, there is one finite number field `E⊂ℂ` which is a strong coefficient field for all `λ`. Chenevier–Harris Proposition 3.2.5 enlarges the coefficient field `E_0` of good polynomials by roots of regular semisimple good Frobenius elements at two places of different residue characteristics. Each `λ` can use one place away from `ℓ`; a split regular Frobenius and `E_0`-valued traces split the semisimple descent obstruction. No assertion that the minimal rationality field itself is strong is included.
 
-*Needs:* §AG2.6.5 (polarized admissibility); §AG2.6.33 (Strong coefficient field); ArithmeticGaloisRepresentations §5.7 (*Realisation over finite fields and trace fields*); §AG2.3.14 (common realization field).
+*Needs:* §AG2.6.3 (polarized admissibility); §AG2.6.31 (Strong coefficient field); ArithmeticGaloisRepresentations §5.7 (*Realisation over finite fields and trace fields*); §AG2.6.32 (common realization field).
 
 (Sources: CH, Proposition 3.2.5, p.12; Liu, Remark 3.2.6, printed p.145.)
 
-### AG2.6.35 Purity and polarization of the polarized system
+### AG2.6.34 Purity and polarization of the polarized system
 
 The target `polarizedSystemPurity` has the following hypotheses and conclusion.
 
 For a regular algebraic polarized cuspidal `(π,χ)` with `a_{τ,i}+a_{τc,n+1−i}=w, R_π` is pure and BLGGT-strictly pure of weight `W=w+n−1`. Its polarization is `r_λ^c≅r_λ^∨⊗μ_λ, μ_λ=ε_ℓ^{1−n}r_{χ,λ}`; the `χ`-system has purity weight `2w`. Total oddness uses `μ_λ(c_v)=(−1)^{n−1+w}χ_v(−1)`, so the required sign is `χ_v(−1)=(−1)^{n+w}`. BLGGT strict purity describes pure common WD parameters away from the coefficient prime; all-place strict compatibility needs the separately proved coefficient-prime theorem, not a change of definition, and for `n≥2` carries its hypothesis `ExtremelyRegularIrreducibility n`.
 
-*Needs:* §AG2.6.31 (automorphic compatible system); §AG2.6.12 (full polarized comparison); ArithmeticGaloisRepresentations §7.4; §AG2.0.5 (multiplier parity); §AG2.5.3 (full away-prime comparison); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
+*Needs:* §AG2.6.29 (automorphic compatible system); §AG2.6.10 (full polarized comparison); ArithmeticGaloisRepresentations §7.4; §AG2.0.5 (multiplier parity); §AG2.5.3 (full away-prime comparison); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
 
 (Sources: BLGGT, Theorem 2.1.1(1)–(2), pp.33–34; §5.1 pp.62–65.)
 
-### AG2.6.36 Very weak compatibility and the density-one DGI route
+### AG2.6.35 Very weak compatibility and the density-one DGI route
 
 The target `veryWeakCompatibilityUnderDGI` has the following hypotheses and conclusion.
 
 The weak compatibility proved for the constructed `R_π` implies very weak compatibility by the implication Weak `⇒` VeryWeak of AG2.6, Weak, very weak and extremely weak automorphic data, on the same data. This gives, in particular, the conclusions of ACC+ Lemmas 7.1.9–7.1.10. Lemma 7.1.9 originally assumes a density-one set of rational `ℓ` for which every residual member is absolutely irreducible and decomposed generic; Lemma 7.1.10 proves very weak compatibility in rank two through its constituent/image arguments. That Fontaine–Laffaille/degree-shifting proof is an arithmetic consumer in PA.1; it is not an input to the all-CM construction here. None of these statements gives residual irreducibility at every coefficient place.
 
-*Needs:* §AG2.6.31 (automorphic compatible system); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations); §AG2.6.1 (Weak, very weak and extremely weak automorphic data).
+*Needs:* §AG2.6.29 (automorphic compatible system); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations); §AG2.6.1 (Weak, very weak and extremely weak automorphic data).
 
 (Sources: ACC+, Lemmas 7.1.9–7.1.10, pp.1093–1094.)
 
-### AG2.6.37 Comparison strength at the coefficient prime
+### AG2.6.36 Comparison strength at the coefficient prime
 
 The target `coefficientPrimeComparisonStrength` has the following hypotheses and conclusion.
 
 The polarized branch has de Rham admissibility and, under `ExtremelyRegularIrreducibility n` for `n≥2`, full pure WD comparison at every coefficient-prime place. The all-CM nonselfdual branch has de Rham admissibility, full labelled Hodge weights, ss compatibility and the monodromy upper bound of AHTW v1, unconditionally in rank one and, in rank `n≥2`, under `ExtremelyRegularIrreducibility m` for every `2≤m≤2n`, inherited from `allCMCoefficientPrimeComparison`; spherical crystallinity and Iwahori semistability follow from WD criteria. Full `N` equality for general nonselfdual ramified places is not supplied by these statements. Fontaine–Laffaille, ordinary lifting and residual-image conclusions retain their separate consumer hypotheses.
 
-*Needs:* §AG2.6.12 (full polarized comparison); §AG2.6.28 (Nonselfdual spherical and Iwahori admissibility); §AG2.6.27 (nonselfdual monodromy bound).
+*Needs:* §AG2.6.10 (full polarized comparison); §AG2.6.26 (Nonselfdual spherical and Iwahori admissibility); §AG2.6.25 (nonselfdual monodromy bound).
 
 (Sources: AHTW, Theorem 1.2.1 and Corollary 1.2.2, pp.5–6; Caraiani-p, Theorem 1.1, pp.1–2.)
 
-### AG2.6.38 Rank-two comparison with the independent rank-two member
+### AG2.6.37 Rank-two comparison with the independent rank-two member
 
 For a fixed classical newform of weight `k≥2` or regular cohomological Hilbert eigenform in the exact independent classical/Hilbert overlap, identify the AG2 `λ`-member with the independent member after converting geometric/arithmetic Frobenius and the stated Tate twist. With AG2.P’s named adapters this is `r_AG2≅M_R19≅(r_R19,arith)^∨`; for classical weight `k` this gives geometric polynomial `X²−a_qX+ψ(q)q^{k−1}, HT_AG2={0,k−1}`, and `det=r_ψ ε^{1−k}` where `r_ψ(Frob_q^geom)=ψ(q)`. For Hilbert `(k_τ,w)` use AG2.P’s central-character/cyclotomic adapters and the
 R16.6.3–R16.6.4 cohomological weight/Frobenius conversion with its integral parity
 hypotheses. In particular `M_R19=ρ`, not `σ_Carayol^∨`. Use AG2.P’s cohomological polarized rank-two comparison from CH Theorem 4.2(b)–(d); comparisons outside that theorem’s spherical/Iwahori conclusions retain their independently proved local hypotheses.
 
-*Needs:* §AG2.6.30 (embedding independence); §AG2.P.5 (independent classical/Hilbert members); §AG2.0.7 (integral Frobenius polynomial).
+*Needs:* §AG2.6.28 (embedding independence); §AG2.P.5 (independent classical/Hilbert members); §AG2.0.7 (integral Frobenius polynomial).
 
 (Sources: CH, §1.5 formula (1.6), p.7; Theorem 3.2.3, pp.11–12.)
 
-### AG2.6.39 Coefficient independence of tensor automorphy
+### AG2.6.38 Coefficient independence of tensor automorphy
 
 Prove `tensorAutomorphyIndependentOfIota` with the following hypotheses.
 
 Let `π_1` and `σ` be RAESDC over a totally real `F`. Suppose `r_{π_1,ι}⊗r_{σ,ι}` is irreducible and automorphic for one `(ℓ,ι)`, in the RAESDC sense used by Newton–Thorne. Then `r_{π_1,j}⊗r_{σ,j}` is automorphic for every prime `q` and `j:ℚ̄_q≅ℂ`. Match the automorphic realization’s good polynomial to the tensor-product polynomial using coefficient conjugation, then use semisimple uniqueness. This does not establish automorphy of an arbitrary tensor product; its initial automorphy and irreducibility are hypotheses.
 
-*Needs:* §AG2.6.32 (coefficient conjugation); §AG2.6.30 (embedding independence); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
+*Needs:* §AG2.6.30 (coefficient conjugation); §AG2.6.28 (embedding independence); SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
 
 (Sources: NT, Proof of Lemma 5.8, pp.42–44, cf. proof of Lemma 2.1.)
 
-### AG2.6.40 `GSp₄` crystalline Hodge comparison
+### AG2.6.39 `GSp₄` crystalline Hodge comparison
 
 The target `gsp4CrystallineHodgeComparison` has the following hypotheses and conclusion.
 
-Assume the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.P’s spin realization. In Calegari–Geraghty Proposition 6.8, for a cuspidal GSp4 eigenform `f` of good `p`-level and weight `(a,b)`, `a≥b≥3`, the `r_f` supplied by the `GSp₄` construction and AG2.P’s `gsp4TransferDictionary` is crystalline at `p` with `HT={0,b−2,a−1,W}, W=a+b−3`. If `f` is also an eigenform for the Hecke operators at `p, det(X−φ)=λ_f(Q_p(X))` in their monic convention. The eigenform-at-`p` condition specifies this polynomial; crystallinity in the proposition’s good-level setting does not depend on that additional condition.
+Assume the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.6’s spin realization. In Calegari–Geraghty Proposition 6.8, for a cuspidal GSp4 eigenform `f` of good `p`-level and weight `(a,b)`, `a≥b≥3`, the `r_f` supplied by the `GSp₄` construction and AG2.6’s `gsp4TransferDictionary` is crystalline at `p` with `HT={0,b−2,a−1,W}, W=a+b−3`. If `f` is also an eigenform for the Hecke operators at `p, det(X−φ)=λ_f(Q_p(X))` in their monic convention. The eigenform-at-`p` condition specifies this polynomial; crystallinity in the proposition’s good-level setting does not depend on that additional condition.
 
-*Needs:* AG2.2; §AG2.P.6 (GSp₄ construction and transfer); §AG2.6.5 (polarized admissibility).
+*Needs:* AG2.2; §AG2.6.42 (GSp₄ construction and transfer); §AG2.6.3 (polarized admissibility).
 
 (Sources: CG, Proposition 6.8(3), author-copy pp.38–39.)
 
-### AG2.6.41 Ordinary `GSp₄` triangular shape
+### AG2.6.40 Ordinary `GSp₄` triangular shape
 
 The target `ordinaryGsp4CoefficientPrimeShape` has the following hypotheses and conclusion.
 
-Retain the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.P’s spin realization. Under CG Proposition 6.8(4), assume `f` is a `p`-Hecke eigenform and ordinary: its `T_{p,1}` and `Q_{p,2}` eigenvalues are units. The roots `α,β,γ,δ` of `λ_f(Q_p(X))` have valuations `0,b−2,a−1,W` and are distinct. `r_f|G_Qp` has the upper-triangular diagonal `unram(α), ε^{−(b−2)}unram(p^{−(b−2)}β), ε^{−(a−1)}unram(p^{−(a−1)}γ), ε^{−W}unram(p^{−W}δ)`. The parameters of the unramified characters are units. Distinctness follows from the four different valuations, not from ordinarity in an unspecified singular weight.
+Retain the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.6’s spin realization. Under CG Proposition 6.8(4), assume `f` is a `p`-Hecke eigenform and ordinary: its `T_{p,1}` and `Q_{p,2}` eigenvalues are units. The roots `α,β,γ,δ` of `λ_f(Q_p(X))` have valuations `0,b−2,a−1,W` and are distinct. `r_f|G_Qp` has the upper-triangular diagonal `unram(α), ε^{−(b−2)}unram(p^{−(b−2)}β), ε^{−(a−1)}unram(p^{−(a−1)}γ), ε^{−W}unram(p^{−W}δ)`. The parameters of the unramified characters are units. Distinctness follows from the four different valuations, not from ordinarity in an unspecified singular weight.
 
-*Needs:* §AG2.6.40 (GSp₄ crystalline Hodge comparison); §AG2.P.2 (finite-coefficient periods and comparison); §AG2.P.6 (GSp₄ construction and transfer).
+*Needs:* §AG2.6.39 (GSp₄ crystalline Hodge comparison); §AG2.P.2 (finite-coefficient periods and comparison); §AG2.6.42 (GSp₄ construction and transfer).
 
 (Sources: CG, Proposition 6.8(4), author-copy p.39.)
 
-### AG2.6.42 Pilloni `GSp₄` normalization comparison
+### AG2.6.41 Pilloni `GSp₄` normalization comparison
 
-Under the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.P’s spin realization, Pilloni Theorem 5.1.7.1 for cuspidal `π` with discrete-series `π_∞` and parameter `(λ_1,λ_2;−λ_1−λ_2+3)` gives a de Rham representation with `HT={0,−λ_2,−λ_1,−λ_1−λ_2}`. At `p` outside the nonspherical set it is crystalline and `det(1−Xφ)=Θ_π(Q_p(X))`. Its geometric Frobenius and `HT(ε)=−1` conventions require reciprocal conversion `X^4Q_p(1/X)` to the monic polynomial. The similitude exponent is `ε^{λ_1+λ_2}`. Pilloni’s item (5) prints `χ_p^{−λ_1−λ_2}`, whereas item (3) pairs the Hodge weights to `−λ_1−λ_2`. Since `HT(χ_p)=−1`, the multiplier has exponent `λ_1+λ_2`; its finite-order factor has Hodge weight zero. For `(λ_1,λ_2)=(1−a,2−b)` this is CG’s `ε^{−(a+b−3)}`. Substitution `λ_1=1−a, λ_2=2−b` gives CG’s four Hodge numbers; identifying the automorphic representations also requires AG2.P’s `gsp4TransferDictionary` on its stated level and coefficient domain.
+Under the symplectic classification contract of EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and AG2.6’s spin realization, Pilloni Theorem 5.1.7.1 for cuspidal `π` with discrete-series `π_∞` and parameter `(λ_1,λ_2;−λ_1−λ_2+3)` gives a de Rham representation with `HT={0,−λ_2,−λ_1,−λ_1−λ_2}`. At `p` outside the nonspherical set it is crystalline and `det(1−Xφ)=Θ_π(Q_p(X))`. Its geometric Frobenius and `HT(ε)=−1` conventions require reciprocal conversion `X^4Q_p(1/X)` to the monic polynomial. The similitude exponent is `ε^{λ_1+λ_2}`. Pilloni’s item (5) prints `χ_p^{−λ_1−λ_2}`, whereas item (3) pairs the Hodge weights to `−λ_1−λ_2`. Since `HT(χ_p)=−1`, the multiplier has exponent `λ_1+λ_2`; its finite-order factor has Hodge weight zero. For `(λ_1,λ_2)=(1−a,2−b)` this is CG’s `ε^{−(a+b−3)}`. Substitution `λ_1=1−a, λ_2=2−b` gives CG’s four Hodge numbers; identifying the automorphic representations also requires AG2.6’s `gsp4TransferDictionary` on its stated level and coefficient domain.
 
-*Needs:* §AG2.6.40 (GSp₄ crystalline Hodge comparison); AG2.2; §AG2.P.6 (GSp₄ construction and transfer).
+*Needs:* §AG2.6.39 (GSp₄ crystalline Hodge comparison); AG2.2; §AG2.6.42 (GSp₄ construction and transfer).
 
 (Sources: Pilloni, Theorem 5.1.7.1(3)–(5), Remark 5.1.7.1, author-copy pp.22–23.)
 
+### AG2.6.42 `GSp₄` construction and normalization
+
+The targets `gsp4SpinRealization`, `gsp4Construction`, `pilloniGsp4Construction` and
+`gsp4TransferDictionary` assume the exact symplectic classification contract of
+EndoscopicTransferAndUnitaryTraceComparison (Classification prerequisite targets,
+§§11.0g–11.0h) and its §11.1,
+including its independent `Sp₄/SO₅` classification, local intertwining relations, weighted
+twisted stabilization, transfer normalizations and similitude character. Section 13.2’s
+solvable-descent application takes an already constructed Galois realization as input;
+the construction here instead uses the following spin-parameter realization.
+
+Prove `gsp4SpinRealization` for cuspidal `GSp₄` representations over `ℚ` with discrete-series
+infinity component in the domains of CG, Proposition 6.8, and
+Pilloni, Theorem 5.1.7.1. From the conditional classification, determine
+the spin parameter and its isobaric constituents with their central characters and norm
+twists. For general type, §11.1 supplies a cuspidal regular algebraic essentially self-dual
+`GL₄` transfer after normalization. Apply the supplier with `Π` and its twisting character
+unitary, then restore the algebraic norm twists. Construct its Galois member by AG2.3’s totally real polarized existence target,
+including its identification with the normalized CM members after base change. For the remaining packet types, prove the explicit spin
+parameter decomposition into `GL₁` and regular algebraic `GL₂` constituents with Tate twists
+(Pilloni’s six-case discussion following Remark 5.1.7.1); realize them by AG2.0’s characters
+and the same general-rank construction, and take the specified semisimple sums. Prove
+`GSp₄-valuedness` with the required multiplier: in general type transport the symplectic
+sign of the polarized `GL₄` member, computing its totally odd multiplier from the source
+central-character parity; for reducible types construct the alternating pairing
+on the displayed summands, including pairings between dual constituents. This target
+owns the non-general-type decomposition and pairing argument. A self-duality isomorphism
+alone does not specify an alternating pairing. Prove the good spin polynomial,
+coefficient extension and uniqueness up to linear isomorphism for fixed embeddings.
+
+Apply this realization as `gsp4Construction` to the regular cuspidal coherent eigenform
+in CG Proposition 6.8, pp.38–39. Identify its cohomological automorphic representation
+by CG Theorem 5.2(1) and Remark 5.10, retaining the source level, central character and
+weight `(a,b)`, `a≥b≥3`. The coefficient field is finite over `ℚ_ℓ`; the multiplier is the
+source finite character times `ε^(−(a+b−3))`. At each good prime its monic polynomial
+is the degree-four spin Hecke polynomial. Prove Proposition 6.8(1)–(2),(5), using the
+`GL₄` local comparison on the absolutely irreducible/general-type branch and the constituent
+comparisons on the specified reducible domain. Retain absolute irreducibility in the
+full all-prime clause; no general-type transfer is asserted for an endoscopic form. In the
+general-type clause, full coefficient-prime WD comparison at places where the local component
+has no Iwahori-fixed vector assumes `ExtremelyRegularIrreducibility 4`, inherited from AG2.6’s
+totally-real polarized local descent; in the reducible types, a full coefficient-prime comparison
+for a rank-two constituent assumes `ExtremelyRegularIrreducibility 2`. Absolute
+irreducibility of the particular spin member discharges neither, since each quantifies over all
+extremely regular conjugate-self-dual cuspidal forms of its rank. The good-place construction,
+de Rhamness with its Hodge labels and the spherical and Iwahori comparisons do not use them.
+AG2.6 supplies the crystalline and ordinary conclusions with their additional hypotheses.
+
+For Pilloni’s cuspidal discrete-series `π` with parameter `(λ₁,λ₂;−λ₁−λ₂+3)`, apply the
+same spin realization as `pilloniGsp4Construction`. Its spherical eigenvalues generate
+a number field `E`, enlarged once to a strong realization field by AG2.6’s uniform strong
+realization and the character-twist dictionary. Each finite `λ` has a continuous semisimple
+`GSp₄(E_λ)` realization, unramified outside `Nℓ`, where `N` is the product of
+nonspherical primes, with `det(1−Xρ(Frob_q))=Θ_π(Q_q(X))` for `q∤Nℓ`.
+The multiplier retains the finite character and has exponent `ε^(λ₁+λ₂)` in the
+`geometric/HT` convention, consistently with the four Hodge labels of AG2.6.
+Prove `gsp4TransferDictionary` for the CG and Pilloni members: match Harish–Chandra
+parameters and spherical spin polynomials under `λ₁=1−a`, `λ₂=2−b`, using their
+coherent/automorphic identification and the conditional spin decomposition just specified.
+Retain the level, central-character and coefficient embeddings. This dictionary is owned
+here; §13.2 is not its construction theorem.
+
+**Checks.**
+
+- At `(a,b)=(3,3)`, the labels are `{0,1,2,3}`, the multiplier exponent is `−3` and
+  the determinant exponent `−6`, agreeing with their sum 6 and `HT(ε)=−1`.
+- Substitution `λ₁=1−a`, `λ₂=2−b` gives `{0,b−2,a−1,a+b−3}` entry by entry.
+- A Yoshida-type sum of two polarized rank-two constituents with common multiplier is
+  symplectic. It does not satisfy the absolute-irreducibility hypothesis of the all-prime clause.
+- A non-general-type spin parameter is realized by its constituent sum, not by a
+  cuspidal `GL₄` transfer. Without the symplectic classification contract this construction supplies
+  no classification-based existence assertion.
+- A general-type member with supercuspidal `π_p` at a coefficient prime `p` is absolutely
+  irreducible, yet its full WD comparison at `p` still needs `ExtremelyRegularIrreducibility 4`;
+  when the `GL₄` transfer has Iwahori-fixed vectors at `p` the BLGGT Iwahori comparison gives it
+  without that hypothesis.
+
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison, Classification prerequisite targets (symplectic classification contract, §§11.0g–11.0h) and §11.1;
+§AG2.0.4 (algebraic Galois characters);
+§AG2.2.3 (polarization twists);
+§AG2.3.2 (totally real polarized existence);
+§AG2.3.1 (arbitrary regular existence);
+§AG2.3.13 (polarization sign);
+§AG2.5.17 (polarized local comparison);
+§AG2.6.33 (uniform strong realization);
+§AG2.6.27 (totally-real polarized local descent);
+PELModuli Layers M0–M4; ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7;
+ArithmeticGaloisRepresentations §§7.4–7.5; IntegralHeckeAndGaloisDeterminants §3a.1;
+§AG2.P.2 (finite-coefficient periods).
+
+(Sources: CG, Theorem 5.2(1), p.25; Remark 5.10, pp.33–34; Proposition 6.8 with proof,
+pp.38–39; Pilloni, §5.1.7, Theorem and Remark 5.1.7.1 and the
+following packet-type discussion, pp.22–23.)
+
 ### Examples
 
-For `k=12` the rank-two Hodge multiset is `{0,11}`, with sum 11. The `GSp₄` regular weight `(3,3)` has labels `{0,1,2,3}`; neither determinant sum alone recovers its full labelled data nor ss WD comparison determines `N`.
+In higher rank a rational trace field need not realize the representation; the two distinct-residue-characteristic Frobenius polynomials give a larger simultaneous field. The regular weight `(3,3)` fixes the `GSp₄` determinant normalization. For `k=12` the rank-two Hodge multiset is `{0,11}`, with sum 11. The `GSp₄` regular weight `(3,3)` has labels `{0,1,2,3}`; neither determinant sum alone recovers its full labelled data nor ss WD comparison determines `N`.
 
 ### Dependencies
 
-AG2.P; AG2.0–AG2.5; CrystallineCohomology CR.6; WeightsInEtaleCohomology §§3.4 and 3.10; the quantitative and bounded targets §AG2.6.20, §AG2.6.21, §AG2.6.22 and §AG2.6.24 stated in this layer; LocalGaloisDeformationRings §F.2.11.
+AG2.P; AG2.0–AG2.5; CrystallineCohomology CR.6; WeightsInEtaleCohomology §§3.4 and 3.10; the quantitative and bounded targets §AG2.6.18, §AG2.6.19, §AG2.6.20 and §AG2.6.22 stated in this layer; LocalGaloisDeformationRings §F.2.11; for the `GSp₄` construction, EndoscopicTransferAndUnitaryTraceComparison §§11.0g–11.0h and §11.1, PELModuli Layers M0–M4, ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7, ArithmeticGaloisRepresentations §§7.4–7.5 and IntegralHeckeAndGaloisDeterminants §3a.1.
 
 ## Layer AG2.7: Residual representations, Hecke ideals and arithmetic exports
 
@@ -3215,7 +3531,7 @@ before the stable-lattice theorem. The coefficient-descent theorem and its Baire
 are supplied by §1.5. A uniform strong number field on the polarized branch is not needed
 for this local specialization.
 
-*Needs:* §AG2.6.31 (automorphic compatible system); ArithmeticGaloisRepresentations §1.5 (`baire_descent`).
+*Needs:* §AG2.6.29 (automorphic compatible system); ArithmeticGaloisRepresentations §1.5 (`baire_descent`).
 
 (Sources: BLGGT, §2.1, after Theorem 2.1.1, p.34; CG, Proof of Proposition 6.8, author-copy p.39.)
 
@@ -3392,7 +3708,7 @@ predicates. Scalar-twist comparisons retain triviality of the twisting character
 
 For a relevant `Π` with a strong coefficient field `E` in Liu et al., choose the regular unramified place used in Chenevier–Harris’s argument, with distinct algebraic Satake roots `α_i` and `α_i≠qα_j`. After a finite extension of `E` containing these roots, exclude the finitely many coefficient places dividing denominators, roots, `α_i−α_j` or `α_i−qα_j`. Their reductions are distinct and nonratio. Liu Appendix D, Corollary D.1.4 then uses Chebotarev to obtain a place `w` split in `F/F⁺` that is locally generic for the reduced Hecke eigencharacter outside this finite set. The cohomological concentration conclusion has its own `F^+≠ℚ` and level hypotheses and belongs to the Igusa/torsion consumer. This conclusion does not itself provide the completely split rational prime, generic at every `v` above it, required by the ACC+ global predicate; that stronger witness needs its separate Chebotarev hypotheses.
 
-*Needs:* §AG2.6.34 (uniform strong realization); §AG2.7.3 (Hecke ideal independence); §AG2.7.8 (Strong local decomposed genericity); ArithmeticGaloisRepresentations §5.1 (*Density of Frobenius elements*).
+*Needs:* §AG2.6.33 (uniform strong realization); §AG2.7.3 (Hecke ideal independence); §AG2.7.8 (Strong local decomposed genericity); ArithmeticGaloisRepresentations §5.1 (*Density of Frobenius elements*).
 
 (Sources: Liu, Corollary D.1.4, printed p.368; Remark 3.2.6.)
 
@@ -3414,7 +3730,7 @@ The required API is:
 
 - The package cannot supply `N` at a ramified place without branch evidence.
 
-*Needs:* §AG2.6.31 (automorphic compatible system);
+*Needs:* §AG2.6.29 (automorphic compatible system);
 SmallRamificationAndAbelianVarietyBaseCases §5.0d.
 
 (Sources: ACC+, §7.1, pp.1093–1094.)
@@ -3440,7 +3756,7 @@ The required API is:
 
 - The export supplies neither a polarized pairing nor full ramified WD equality from an ss comparison alone.
 
-*Needs:* §AG2.7.12 (Good-prime characteristic-zero export); §AG2.6.25 (nonselfdual de Rham comparison); §AG2.6.27 (nonselfdual monodromy bound); §AG2.6.28 (Nonselfdual spherical and Iwahori admissibility).
+*Needs:* §AG2.7.12 (Good-prime characteristic-zero export); §AG2.6.23 (nonselfdual de Rham comparison); §AG2.6.25 (nonselfdual monodromy bound); §AG2.6.26 (Nonselfdual spherical and Iwahori admissibility).
 
 (Sources: AHTW, Theorem 1.2.1 and Corollary 1.2.2, pp.5–6.)
 
@@ -3465,7 +3781,7 @@ The required API is:
 
 - AHTW ss comparison plus an `N` bound does not fulfill a full-WD comparison field.
 
-*Needs:* §AG2.7.12 (Good-prime characteristic-zero export); §AG2.6.12 (full polarized comparison); §AG2.6.29 (Totally real polarized coefficient-prime descent); §AG2.6.35 (system purity/polarization).
+*Needs:* §AG2.7.12 (Good-prime characteristic-zero export); §AG2.6.10 (full polarized comparison); §AG2.6.27 (Totally real polarized coefficient-prime descent); §AG2.6.34 (system purity/polarization).
 
 (Sources: BLGGT, Theorem 2.1.1, pp.33–34; §5.1, pp.63–65; BLGGT-lp-II, Theorem A, p.2; Caraiani-p, Theorem 1.1, pp.1–2.)
 
@@ -3490,7 +3806,7 @@ The required API is:
 
 - For positive `n_1,n_2`, the first block is a nonzero proper invariant subspace, so the block sum is not irreducible. In particular a two-character endoscopic sum cannot certify global irreducibility.
 
-*Needs:* §AG2.2.4 (Caraiani–Scholze discrete normalization); AG2.5; §AG2.0.4 (algebraic Galois characters); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
+*Needs:* §AG2.3.14 (Caraiani–Scholze discrete normalization); AG2.5; §AG2.0.4 (algebraic Galois characters); EndoscopicTransferAndUnitaryTraceComparison §§6.24–6.29 and 13.1–13.4; SmallRamificationAndAbelianVarietyBaseCases §5.0d; §AG2.P.4 (Arbitrary-rank compatible data and operations).
 
 (Sources: CS, Corollary 5.5.5 and Remark 5.5.6, printed pp.745–746.)
 
@@ -3525,7 +3841,7 @@ The required API is:
 
 For the regular classical/Hilbert exact overlap, fixed `λ` and the characteristic-zero dual/twist normalization of AG2.6, semisimple reduction commutes with the identification of the AG2 and independently constructed `λ`-members. In the classical normalization `r̄_AG2≅M̄_R19≅(r̄_R19,arith)^∨`; the geometric good polynomial is `X²−ā_qX+ψ̄(q)q^{k−1}`. The associated maximal Hecke ideals agree under the normalized Hecke algebra identification. The independent member retains its geometry and chosen lattice calculations; only the semisimple isomorphism class, not a preferred lattice, is compared.
 
-*Needs:* §AG2.6.38 (Rank-two comparison with the independent rank-two member); §AG2.7.2 (residual representation); §AG2.7.3 (Hecke ideal independence).
+*Needs:* §AG2.6.37 (Rank-two comparison with the independent rank-two member); §AG2.7.2 (residual representation); §AG2.7.3 (Hecke ideal independence).
 
 (Sources: ACC+, Definition 2.3.6 and following duality statement, p.938.)
 
@@ -3838,13 +4154,13 @@ local Shimura towers with their compactly supported cohomology and Hecke realiza
 arbitrary `(G,b,μ)`. These four AG2.6 sections form a self-contained prefix in the
 dependency order: they use only the suppliers just named and no automorphic, Galois or Igusa target of this roadmap, so a
 roadmap needing these objects on this domain imports these carriers. The citable sections
-are the AG2.6 subsections §AG2.6.13 “Relative Fargues–Fontaine curves and degree-one divisors”,
-§AG2.6.14 “Bundle strata, lisse categories and the geometric Hecke action” (the global Hecke stacks
+are the AG2.6 subsections §AG2.6.11 “Relative Fargues–Fontaine curves and degree-one divisors”,
+§AG2.6.12 “Bundle strata, lisse categories and the geometric Hecke action” (the global Hecke stacks
 `Hck^I_G` with `p₁`, `p₂`, unit, leg repetition, completion and bounded pieces, and the Hecke
 functor `T_V:D_lis(BunG,Λ)→D(BunG×(Div¹_K)^I,Λ)`, its descent to `D_lis(BunG,Λ)^{BW_K^I}`,
 the monoidal structure in `V` on the descended functors, its Weil structure and minuscule
-shift `d_μ=⟨2ρ,μ⟩`), §AG2.6.15 “The parameter stack and geometric spectral action” (excursions and
-the integral centre for `O_L` with `ℓ∤|π₀Z(G)|`) and §AG2.6.16 “Minuscule local Shimura spaces and
+shift `d_μ=⟨2ρ,μ⟩`), §AG2.6.13 “The parameter stack and geometric spectral action” (excursions and
+the integral centre for `O_L` with `ℓ∤|π₀Z(G)|`) and §AG2.6.14 “Minuscule local Shimura spaces and
 their Hecke realization” (points of `Hck_{G,≤μ}` from the trivial source to the target
 `E_b`, `b∈B(G,μ⁻¹)`, `RΓ_c` and its Hecke realization). Solid or enhanced coefficient versions and nonminuscule or
 non-basic-target towers are refinements stated on these carriers. The algebraic
@@ -3854,7 +4170,18 @@ compactification, Newton filtration, local–classical comparison and annihilato
 follow them. The particular families and
 compactifications belong to AG2.3–AG2.4. SmallRamificationAndAbelianVarietyBaseCases owns
 the arbitrary-rank raw carrier and operations; AG2.P owns the compatibility predicates
-and their preservation under those operations.
+and their preservation under those operations. AG2.0 owns rank-`n` Hecke eigensystems
+away from a finite set of places with values in a commutative ring, their coefficient changes,
+twists, duals and restrictions to finite extensions, the attachment of continuous
+representations to them in both Frobenius conventions and the eigensystems of automorphic
+representations; the polynomial identities, the residual Galois-type predicate and its
+transport under character twists and contragredients stay with
+IntegralHeckeAndGaloisDeterminants §§3a.1 and 3b.1–3b.2. In rank two these eigensystems are the
+anemic eigensystems of AutomorphicFormsOnReductiveGroups §5.8a with unit second coordinate;
+that section and §5.8b keep the two-coordinate carrier, its coefficient change, restriction and
+twist and the Galois eigensystem read at arithmetic Frobenius. In rank two AG2.0 owns the
+comparison with them and what they do not state: duals, reciprocals, geometric attachment,
+restriction to finite extensions and the eigensystems of automorphic representations.
 
 The following interfaces retain their supplier's definitions and complete API, including its
 Checks. They are used only after the hypotheses of the named specialization are discharged.
@@ -3875,6 +4202,77 @@ Checks. They are used only after the hypotheses of the named specialization are 
   matrix and representation algebra. `IntermediateField.finiteDimensional_adjoin` supplies
   finite algebraic enlargement by finitely many entries. These are algebraic statements and
   supply no period comparison or automorphic existence.
+- Tau Ceti `TauCeti.glnHeckePolynomial` with `TauCeti.coeff_glnHeckePolynomial`,
+  `TauCeti.monic_glnHeckePolynomial`, `TauCeti.natDegree_glnHeckePolynomial`,
+  `TauCeti.coeff_zero_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_two`,
+  `TauCeti.map_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_pow_mul_comp`,
+  `TauCeti.C_coeff_zero_mul_glnHeckePolynomial_rev_mul_comp` and
+  `TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq` in
+  `TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic` supply the integral `GL_n` Hecke
+  polynomial with its coefficients, monicity, degree, determinant coefficient, rank-two form,
+  coefficient change, twist and inversion formulas, and the recovery of each `q^{i(i−1)/2}T_i`
+  from the polynomial. Tau Ceti `TauCeti.ContinuousRep`
+  (`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic`) is the continuous
+  representation carrier, and `TauCeti.ContinuousRep.IsUnramifiedAt`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside`,
+  `TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.dual`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange` and
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.tprod` in
+  `TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification` supply unramifiedness of a
+  representation of `G_F` at a finite place and outside a set of finite places, its
+  preservation under duals, coefficient changes and tensor products, and the independence of
+  the Frobenius polynomial of the place above `v` and the lift.
+  `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`
+  and `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq` in
+  `TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition` supply recognition by
+  Frobenius polynomials on a set of places of Dirichlet density one, and
+  `NumberField.Set.hasDirichletDensity_one_of_finite_compl` in
+  `TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible` gives cofinite
+  sets of places density one. AG2.0's Hecke-eigensystem section uses these declarations.
+- Tau Ceti `Matrix.charpoly_aeval_eq_resultant` in
+  `TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant`, `LinearMap.charpoly_aeval_eq_resultant` and
+  `LinearMap.charpoly_aeval_eq_of_charpoly_eq` in `TauCeti.LinearAlgebra.Charpoly.Aeval.Resultant`
+  and `Polynomial.charpoly_companion` in `TauCeti.LinearAlgebra.Matrix.Charpoly.Companion` supply
+  the characteristic polynomial of a polynomial in a matrix or endomorphism as a resultant
+  (Mathlib `Polynomial.resultant` and `Polynomial.resultant_map_map` in
+  `Mathlib.RingTheory.Polynomial.Resultant.Basic`) and that of a companion matrix;
+  `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots` in
+  `TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic` supplies the twisted Hecke
+  polynomial as a root scaling. `TauCeti.ContinuousRep.charpoly_dual_apply`,
+  `TauCeti.ContinuousRep.charpoly_apply_inv` and `TauCeti.ContinuousRep.charpoly_baseChange_apply`
+  in `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly`,
+  `TauCeti.ContinuousRep.charpoly_twist_apply` in
+  `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly.Twist`,
+  `TauCeti.ContinuousRep.semisimplification` and
+  `TauCeti.ContinuousRep.charpoly_semisimplification_apply` in
+  `TauCeti.RepresentationTheory.Continuous.Semisimplification`, `TauCeti.ContinuousRep.dualDualIso`
+  and `TauCeti.ContinuousRep.tprodOfCharacterIsoTwist` in
+  `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations` and
+  `TauCeti.ContinuousRep.continuousDet` in
+  `TauCeti.RepresentationTheory.Continuous.Determinant.Basic` supply the characteristic
+  polynomials of contragredients, inverses, base changes, twists and semisimplifications, the
+  double dual, the twist as a tensor product with a character line and the determinant
+  character; `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`
+  and `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le` in
+  `TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification` transport unramifiedness.
+  `TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq` and
+  `TauCeti.ContinuousRep.descendS` in
+  `TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification.RestrictedRamification` supply
+  the factorisation through `G_{F,S}`, and
+  `TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and
+  `TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`
+  in `TauCeti.NumberTheory.GaloisRepresentation.Unramified.Restriction` the restriction of an
+  unramified local representation to a finite extension. `TauCeti.Determinant.algHomDet`,
+  `TauCeti.Determinant.charpoly_algHomDet` and `TauCeti.Determinant.algHomDet_apply` in
+  `TauCeti.RingTheory.PolynomialLaw.Determinant` supply the determinant law of a matrix
+  representation with its characteristic polynomials and values, and
+  `TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial`,
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two` in
+  `TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Determinant` its value, and its rank-one and
+  rank-two characteristic polynomials at the inverse, at a unit whose characteristic polynomial is
+  the Hecke polynomial. AG2.0's Hecke-eigensystem section uses these declarations.
 - GlobalNumberFields Layers 9–10 supply Hecke characters, infinity types and the cyclotomic
   dictionary; ClassFieldTheory Layers 7 and 11 supply local and global reciprocity. Use the
   inverse of their arithmetic Artin maps for geometric Frobenius. AG2.2's S-general extension
@@ -3935,6 +4333,12 @@ Checks. They are used only after the hypotheses of the named specialization are 
   algebraic cuspidal `GL_n` over any number field in cohomological normalization.
   AG2.0 specializes that field to CM and totally real fields and proves the good Hecke polynomial
   and attached Galois trace comparisons.
+- AutomorphicFormsOnReductiveGroups §5.8a supplies `AnemicHeckePresentation` and
+  `AnemicEigenSystem` with its coordinates `t_v` and `s_v`, coefficient transport `map`,
+  restriction on enlarging `S` and `twist`; §5.8b supplies `galoisAnemicEigenSystem` of a
+  rank-two representation, read at arithmetic Frobenius when every `q_v` is a unit, with its
+  characteristic-polynomial, coefficient-change and twist laws. AG2.0's Hecke-eigensystem
+  section compares its rank-two eigensystems with them.
 - EndoscopicTransferAndUnitaryTraceComparison §9.1 (Raw compact-unitary PEL cohomology)
   supplies, for its Harris–Taylor division-algebra datum, the seven operations of its raw
   interface: the raw PEL model at a neat level, the algebraic coefficient local system, the
@@ -3991,7 +4395,7 @@ Checks. They are used only after the hypotheses of the named specialization are 
   AG2.P identifies the compatible normalized systems used here with those supplied objects;
   AG2.1a verifies the compact PEL/Hecke specialization and corrected-projector compatibility.
   AG2.5 constructs the two-chart product comparison and filtration.
-- PadicPeriodRings §§4.1–4.3 supply `B_cris, B_st, B_dR` and their actual invariant functors
+- PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply `B_cris, B_st, B_dR` and their actual invariant functors
   and admissibility predicates. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3
   supply finite-`K` filtered `(φ,N)`-modules, weak admissibility and the semistable realization
   interface. PhiGammaModulesAndIwasawaCohomology §§1.1–1.2 owns the common coefficient Robba

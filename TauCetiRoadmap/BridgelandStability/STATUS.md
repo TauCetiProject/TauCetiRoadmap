@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"BridgelandStability","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b","ts":"2026-12-10T01:28:24Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"uniqueness of HN filtrations and hnFactor (§0.2), interval subcategories and truncation (§0.3), the generalised metric (§0.4)","state":"partial"},{"id":"Layer 1","remaining":"characterisation of bounded hearts (Lemma 3.2), K₀ of a heart, and the t-structures of a slicing (§1.2)","state":"partial"},{"id":"Layer 2","remaining":"abelian structure on slices (§2.1); pre-stability conditions and Lemma 5.2 (§2.2); Proposition 5.3 (§2.3)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"the topology on Stab_Λ(C) and local injectivity (§4.2), Bridgeland's metric (§4.3)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"07e5c06cb029f26ba400572a72268081bf1973b9b39af549a48d1fee76d9a62d","roadmap":"BridgelandStability","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b"}-->
+# Status: BridgelandStability
+
+This file documents the status of the BridgelandStability roadmap up until `de90b9f` (2026-12-10T01:28:24Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The abelian theory of §2.1 is essentially complete: stability functions, the see-saw, unique Harder–Narasimhan filtrations and Bridgeland's Proposition 2.4 are all proved. Layers 0, 1 and 4 are partial. Slicings have their extreme phases, bounded t-structures give slicings, and the space of central charges has its topology. Interval subcategories, pre-stability conditions, the support property, the topology on `Stab_Λ(C)` and the deformation theorem have not begun.
+
+### Named results
+
+- **Bridgeland's Proposition 2.4** — a stability function has the Harder–Narasimhan property if no object has an infinite chain of subobjects with increasing phases or an infinite chain of quotients with decreasing phases. In particular every stability function on Artinian and Noetherian objects has it ([`hasHNProperty_of_wellFounded`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Abelian/StabilityFunction/HNProperty.html#CategoryTheory.StabilityFunction.hasHNProperty_of_wellFounded), [`hasHNProperty_of_isArtinianObject_of_isNoetherianObject`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Abelian/StabilityFunction/HNProperty.html#CategoryTheory.StabilityFunction.hasHNProperty_of_isArtinianObject_of_isNoetherianObject)).
+- **Uniqueness of abelian Harder–Narasimhan filtrations** — an object of an abelian category has at most one HN filtration for a given stability function ([`HNFiltration.instSubsingleton`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Abelian/StabilityFunction/HNFiltration.html#CategoryTheory.StabilityFunction.HNFiltration.instSubsingleton)).
+- **Extreme phases detect semistability** — for a slicing, `φ⁻(E) ≤ φ⁺(E)`, with equality exactly when `E` lies in a single slice ([`Slicing.phiMinus_eq_phiPlus_iff`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Triangulated/Slicing/Phases.html#TauCeti.Slicing.phiMinus_eq_phiPlus_iff)). The shift formulas and the triangle inequalities are proved as well.
+- **A bounded t-structure is determined by its heart** — in a strong form: if the heart of a bounded t-structure is contained in the heart of any other t-structure, the two are equal ([`TStructure.eq_of_heart_le`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Triangulated/TStructure/Bounded.html#CategoryTheory.Triangulated.TStructure.eq_of_heart_le)).
+- **The see-saw property** — in a short exact sequence of nonzero objects, the subobject has phase at most that of the middle term exactly when the middle term has phase at most that of the quotient ([`StabilityFunction.phase_le_phase_iff_of_shortExact`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Abelian/StabilityFunction.html#CategoryTheory.StabilityFunction.phase_le_phase_iff_of_shortExact)).
+
+### Notable definitions and infrastructure
+
+- **Slicings and their extreme phases** — Bridgeland's Definition 3.3 ([`Slicing`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Triangulated/Slicing/Basic.html#TauCeti.Slicing)), with [`phiPlus`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Triangulated/Slicing/Phases.html#TauCeti.Slicing.phiPlus) and [`phiMinus`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Triangulated/Slicing/Phases.html#TauCeti.Slicing.phiMinus). The extreme phases are what interval subcategories (§0.3) and the metric (§0.4) are phrased in.
+- **The slicing of a bounded t-structure** — integer slices are shifted hearts and non-integer slices are zero, with the cohomology filtration as HN filtration ([`TStructure.slicing`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Triangulated/TStructure/Slicing.html#CategoryTheory.Triangulated.TStructure.slicing)). This gives the backward direction of Proposition 5.3 its starting point.
+- **The space of central charges** — `Λ →+ ℂ` with the topology of pointwise convergence ([`PointwiseTopology.addTopology`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/PointwiseTopology/Basic.html#TauCeti.PointwiseTopology.addTopology)). It is identified with `Fin r → ℂ` by evaluation on a basis and is locally compact. The central charges with negative definite kernel form an [open set](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Triangulated/StabilityCondition/CentralCharge.html#TauCeti.isOpen_negDefKernelCharges), which is the base of the effective deformation theorem.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.1 is done. In §0.2 the extreme phases and all their listed properties are proved, but the uniqueness of HN filtrations (equal phases, isomorphic factors) and `hnFactor` are not. §§0.3–0.4 are untouched. Layer 1 is partial. Of §1.1, the heart determines a bounded t-structure and the slicing of a bounded heart exist. The characterisation of bounded hearts (the other direction of Lemma 3.2) and the `K₀` comparison are not done, and §1.2 is untouched. Layer 2 is partial. §2.1 is done except for the abelian structure on each slice, which has only its closure properties. §§2.2–2.3 are untouched. Layer 4 is partial: §4.1 is in place, though the facts do not say whether evaluation on a basis is recorded as `ℂ`-linear, and §§4.2–4.3 are untouched. Layers 3 and 5–8 are untouched.
+
+## The frontier
+
+- **Uniqueness of triangulated HN filtrations (rest of §0.2)** — show that two HN filtrations of an object have the same phases, isomorphic factors and compatible steps, and define `hnFactor`. Everything it needs is in place.
+- **Interval subcategories and truncation (§0.3)** — `s.interval`, extension closure, Bridgeland's Lemma 3.4 and the truncation triangles, which need `[IsTriangulated C]`. The extreme phases it is phrased in now exist.
+- **The rest of Lemma 3.2 and `K₀` of a heart (§1.1)** — the characterisation of hearts of bounded t-structures by hom-vanishing and filtrations, and `AbelianK0 A ≃+ TriangulatedK0 C`. The latter waits on the cohomology functors of EtaleDualityAndPerverseSheaves §2.1.
+- **The t-structures of a slicing (§1.2)** — `s.tStructure a` with heart `P((a, a + 1])`. Waits on §0.3.
+- **Pre-stability conditions and Proposition 5.3 (§§2.2–2.3)** — the mass, Lemma 5.2 and the equivalence with bounded hearts carrying a stability function with the HN property. The abelian side is ready, but this waits on §§0.3 and 1.2.

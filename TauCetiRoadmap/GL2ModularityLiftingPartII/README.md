@@ -8,6 +8,17 @@ Layer 0 fixes the weight-one levels, their arithmetic Hecke data, dual coherent 
 
 ## Conventions
 
+In the Gross/CG18 Jacobian targets of Layer 8, source notation J₁(N*)
+means J_μ(N*)=Pic⁰(X_μ(N*)) with lower Albanese Hecke operators, as
+specified in SerreWeightAndLevelOptimisation §3.10. This convention also
+applies to the full conductor-level ideal and residual-isotypy supplier.
+Write η̄_m for the residual weight-two diamond character, viewed as a
+Galois character through arithmetic reciprocity. It satisfies
+η̄_m=det(ρ̄)ε̄_cyc⁻¹. Thus the Galois constituent on this multiplicative
+Jacobian is ρ̄_μ:=ρ̄⊗η̄_m⁻¹=ρ̄^∨(1). The Hecke eigenvalues and
+multiplicities are unchanged; ε continues to denote the cyclotomic character.
+
+
 Throughout O is the integers of a finite extension K/ℚₚ, with a chosen uniformizer π and finite residue field k of characteristic p ≥ 3. Rings and modules are unital; O and k are nonzero. A finite module means a finitely generated module; finite cardinality is stated separately. All complete Noetherian local O-algebras have the specified residue identification with k, and maps are continuous local O-algebra maps inducing that identification. The finite residue field and finite coefficient extension are essential to finiteness of torsion ideals and universal representation images. Equal-characteristic DVRs and infinite residue fields do not meet these hypotheses. Coefficient extensions may be enlarged finitely to split residual roots and tame characters. No assumption of O-flatness is imposed on a weight-one or Bianchi Hecke image or its patched arithmetic module.
 
 Fix separable closures and compatible embeddings for decomposition groups. Frobenius is arithmetic; the cyclotomic character ε sends good Frobenius at x to the residue cardinality. The unramified character λ(u) sends arithmetic Frobenius to u. Geometric local reciprocity has the inverse normalization: on a uniformizer its value is inverse arithmetic Frobenius. Thus if φ(Frob) = 2 over 𝔽₇, φ(Art_geom(ϖ)) = 4, and 2·4 = 1. In the Bianchi decomposition φε ⊕ φ⁻¹ the selected U eigenvalue from geometric reciprocity is φ(Frob)⁻¹; at residual norm one it selects the other arithmetic eigenline. This conversion is retained in every diamond/inertia comparison.
@@ -148,6 +159,14 @@ The construction has the following API.
 
 ### 0.2 Weight-one arithmetic Hecke data
 
+X₁(Q) denotes the Taylor–Wiles level object of §0.1. Its arithmetic
+coherent modules use the multiplicative realization at conductor level,
+with the specified Taylor–Wiles and harmless-prime structures, from
+AlgebraicModularFormsAndSerreWeights §§1.1, 2.8–2.9 and
+ModularCurvesPartII §5.17. Its characteristic-zero arithmetic sections
+are ModularForms §8.0’s Y_μ sections with canonical multiplicative
+Tate marking and the stated q-expansion operator.
+
 On H⁰(X₁(Q),(ωⁿ)_(K/O)) and its finite π^m-torsion use normalized operators with q-expansion a_j(T_x f)=a_(xj)(f)+x^(n−1)⟨x⟩a_(j/x)(f) for x∤NprQ. The arithmetic Hecke datum is the image of the polynomial algebra on these T_x, the diamonds, and U_x for x∈Q; its anaemic image omits U_x. At weight one let m_∅ be the residual ideal supplied by the minimal Katz eigenform and m_Q add U_x−α_x. Take finite π^m images and then the inverse limit. The resulting local images are finite O-algebras; flatness is not imposed.
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k. The weight-one residual representation is continuous, odd, absolutely irreducible and unramified at p; at a ramified reducible decomposition group its inertia invariants are nonzero. Determinant-normalized minimal lifts have Teichmüller determinant.
@@ -169,7 +188,7 @@ The construction has the following API.
 - For residual U-polynomial (X−1)(X−2) over F₅ the ideals U−1 and U−2 select different factors.
 - For a coefficient calculation at j = 1, x = 2, n = 1, diamond 3, a₂ = 4 and a₀ = 1, the nondivisible-index contribution is zero and the output coefficient is 4. Unguarded natural division would add 3a₀ and give 7.
 
-*Needs:* §0.1; IntegralHeckeAndGaloisDeterminants §§2.1–2.2 (images and local factors); AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); SerreModularityByCompatibleSystems `S5/qualitative-serre-theorem` (qualitative residual modularity); SerreWeightAndLevelOptimisation §3.13 (minimal Katz witness).
+*Needs:* AlgebraicModularFormsAndSerreWeights §§1.1, 2.8–2.9; ModularCurvesPartII §5.17; ModularForms §8.0;  §0.1; IntegralHeckeAndGaloisDeterminants §§2.1–2.2 (images and local factors); AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); SerreModularityByCompatibleSystems `S5/qualitative-serre-theorem` (qualitative residual modularity); SerreWeightAndLevelOptimisation §3.13 (minimal Katz witness).
 
 ### 0.3 Dual coherent homology
 
@@ -625,7 +644,7 @@ A proof route uses these inputs. The preceding three cases and high-weight inter
 - For p = 3 a character value 1+3 in ℤ/9 has the unique square root congruent to 1 given by 7, since 7² = 4 modulo 9. At p = 2 the value 1 has roots 1 and 3 modulo 4, so the normalization is not unique.
 - For determinant 6 and arithmetic roots 2,3 over 𝔽₇ the polynomial is X²−5X+6; replacing Frobenius by its inverse gives trace 2⁻¹+3⁻¹ = 4+5 = 2, which is different from 5.
 
-*Needs:* §3.4; §2.2; LocalGaloisDeformationRings §§2.1–2.5, 2.19 (minimal away-p conditions); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); ClassFieldTheory Layer 7 (arithmetic and geometric local reciprocity); GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations). gap:rational-minimal-conditions; gap:integral-ordinary-hasse.
+*Needs:* §3.4; §2.2; LocalGaloisDeformationRings §§2.1–2.5, 2.19, 2.34 (minimal away-p conditions); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); ClassFieldTheory Layer 7 (arithmetic and geometric local reciprocity); GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations). gap:rational-minimal-conditions; gap:integral-ordinary-hasse.
 
 ### 3.6 Galois representations with vexing coefficients
 
@@ -642,7 +661,7 @@ A proof route uses these inputs. Embed type-coefficient weight-one torsion in th
 - For the x = 5, p = 3 datum of §0.5 the selected type is the inflated depth-zero lattice twisted by the order-five determinant character on GL₂(Z/25). Its minimal-inertia Hom dimension is 1 after untwisting; the untwisted depth-zero selector gives 0 and cannot supply the high-weight component used here.
 - For the trivial type of rank 1, all three Frobenius matrices diag(1,2), [[1,1],[0,1]], I recover the untyped cases with traces 3,2,2 over 𝔽₅.
 
-*Needs:* §0.5; §0.10; §0.9; §3.4; GL2AutomorphicRepresentationsAndTransfer §R16.2.11; GL2AutomorphicRepresentationsAndTransfer §§R16.2.7, R16.2.11, R16.3.9 (newvectors and CDT types); gap:vexing-norm-twist-selector; AutomorphicGaloisRepresentations §§6.8–6.9, 6.12 (integral determinant and reconstruction); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility). gap:integral-ordinary-hasse; gap:rational-minimal-conditions.
+*Needs:* §0.5; §0.10; §0.9; §3.4; GL2AutomorphicRepresentationsAndTransfer §R16.2.11; GL2AutomorphicRepresentationsAndTransfer §§R16.2.7, R16.2.11, R16.3.9 (newvectors and CDT types); gap:vexing-norm-twist-selector; AutomorphicGaloisRepresentations §§6.8–6.9, 6.12 (integral determinant and reconstruction); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); LocalGaloisDeformationRings §2.34 (invariant-summand and vexing-prime conditions). gap:integral-ordinary-hasse; gap:rational-minimal-conditions.
 
 ### Examples
 
@@ -650,7 +669,7 @@ The matrices diag(1,2), [[1,1],[0,1]] and I over 𝔽₅ test distinct, repeated
 
 ### Dependencies
 
-LocalGaloisDeformationRings §6.7 (ordinary eigenvalue ring); ClassFieldTheory Layer 7 (arithmetic and geometric local reciprocity); LocalGaloisDeformationRings §7.5 (doubling and unramified ideals); AutomorphicGaloisRepresentations §§6.8–6.9, 6.12 (integral determinant and reconstruction); AutomorphicGaloisRepresentations §§5.1, 6.12 (ordinary lattice and quotient conditions); LocalGaloisDeformationRings §§2.1–2.5, 2.19 (minimal away-p conditions); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GL2AutomorphicRepresentationsAndTransfer §R16.2.11; GL2AutomorphicRepresentationsAndTransfer §§R16.2.7, R16.2.11, R16.3.9 (newvectors and CDT types); gap:vexing-norm-twist-selector; gap:integral-ordinary-hasse; gap:rational-minimal-conditions. Earlier internal targets are specified individually in the Needs lines.
+LocalGaloisDeformationRings §6.7 (ordinary eigenvalue ring); ClassFieldTheory Layer 7 (arithmetic and geometric local reciprocity); LocalGaloisDeformationRings §7.5 (doubling and unramified ideals); AutomorphicGaloisRepresentations §§6.8–6.9, 6.12 (integral determinant and reconstruction); AutomorphicGaloisRepresentations §§5.1, 6.12 (ordinary lattice and quotient conditions); LocalGaloisDeformationRings §§2.1–2.5, 2.19, 2.34 (minimal away-p conditions); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GL2AutomorphicRepresentationsAndTransfer §R16.2.11; GL2AutomorphicRepresentationsAndTransfer §§R16.2.7, R16.2.11, R16.3.9 (newvectors and CDT types); gap:vexing-norm-twist-selector; gap:integral-ordinary-hasse; gap:rational-minimal-conditions. Earlier internal targets are specified individually in the Needs lines.
 
 ## Layer 4: Bianchi deformation and Hecke data
 
@@ -817,7 +836,7 @@ At Taylor–Wiles primes Q with N(x)≡1 mod p and distinct residual roots, the 
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k. F is imaginary quadratic, p is unramified in F, detρ̄=barε and ρ̄|G_(F(ζ_p)) is absolutely irreducible; the local S/P/M/H and coefficient hypotheses of Layer 4 apply. Integral amplitude is proved here for p≥5; at p=3 it assumes H₃(3) of gap:localized-three-primary-stabilizers. The rank comparison uses duality over K from ArithmeticLocallySymmetricSpaces §ALS.5a.6. A matched P-type summand needs the integral principal-type contract and all its Hecke/cover/duality compatibilities.
 
-A proof route uses these inputs. Use universal coefficients and Pontryagin duality to translate the selected-root cohomology comparison of AutomorphyLiftingBeyondTaylorWiles §3.5 to H₁, with the transposed Hecke action and the corresponding dual residual ideal. The association of m to ρ̄ gives only the residual clause (i) of B^gal, so use gap:selected-root-residual-only rather than the stronger supplier statement; ArithmeticLocallySymmetricSpaces §ALS.3.14 supplies its two degeneracy correspondences. The complementary-newspace elimination belongs to that residual-only supplier contract. No Conjecture A hypothesis enters this comparison. (CG18, Lemma 5.8, p. 376; cg18 line 3205.)
+A proof route uses these inputs. Use universal coefficients and Pontryagin duality to translate the selected-root cohomology comparison of AutomorphyLiftingBeyondTaylorWiles §3.5 to H₁, with the transposed Hecke action and the corresponding dual residual ideal. The association of m to ρ̄ gives only the residual clause (i) of B^gal, so use AutomorphyLiftingBeyondTaylorWiles §3.9 rather than the stronger supplier statement; ArithmeticLocallySymmetricSpaces §ALS.3.14 supplies its two degeneracy correspondences. The complementary-newspace elimination belongs to that residual-only comparison. No Conjecture A hypothesis enters this comparison. (CG18, Lemma 5.8, p. 376; cg18 line 3205.)
 
 **Checks.**
 
@@ -826,7 +845,7 @@ A proof route uses these inputs. Use universal coefficients and Pontryagin duali
 - For roots 2,4 over 𝔽₇ the ALS degeneracy determinant is (1+1)²−6² = 3 = −(2−4)²; the complementary-summand argument also uses U_(x²)−1 ≡ 2²−1 = 3, a unit.
 - At repeated roots 1,1 the same determinant is 0, so this comparison is outside its hypotheses; the whole oldspace cannot be silently selected.
 
-*Needs:* §5.1; AutomorphyLiftingBeyondTaylorWiles §3.5 via gap:selected-root-residual-only (selected-root cohomology); ArithmeticLocallySymmetricSpaces §§ALS.1, ALS.3.14 (universal coefficients and degeneracy maps).
+*Needs:* §5.1; AutomorphyLiftingBeyondTaylorWiles §§3.5, 3.9 (selected-root cohomology and its residual-clause form); ArithmeticLocallySymmetricSpaces §§ALS.1, ALS.3.14 (universal coefficients and degeneracy maps).
 
 ### 5.3 Localized Bianchi amplitude and boundary
 
@@ -867,7 +886,7 @@ The regular coefficient system O[C₃] has rank 3, its coinvariants have rank 1 
 
 ### Dependencies
 
-ArithmeticLocallySymmetricSpaces §§ALS.0.10, ALS.3.14, ALS.4 with gap:non-neat-bianchi-boundary; AutomorphyLiftingBeyondTaylorWiles §3.5 via gap:selected-root-residual-only; gap:localized-three-primary-stabilizers. ArithmeticLocallySymmetricSpaces §ALS.1 (groupoid coefficients and universal coefficients); ArithmeticLocallySymmetricSpaces §§ALS.6.1–ALS.6.3 (finite-cover descent); Mathlib `groupHomology.indIso`; ArithmeticLocallySymmetricSpaces §ALS.3 (Hecke correspondences); ArithmeticLocallySymmetricSpaces §§ALS.2, ALS.4.1–ALS.4.12 (compactification and boundary); ArithmeticLocallySymmetricSpaces §ALS.5a.6 (finite-level duality over K); DeformationAndDerivedPatchingAlgebra §5.1 (balanced presentations). Earlier internal targets are specified individually in the Needs lines.
+ArithmeticLocallySymmetricSpaces §§ALS.0.10, ALS.3.14, ALS.4 with gap:non-neat-bianchi-boundary; AutomorphyLiftingBeyondTaylorWiles §§3.5, 3.9; gap:localized-three-primary-stabilizers. ArithmeticLocallySymmetricSpaces §ALS.1 (groupoid coefficients and universal coefficients); ArithmeticLocallySymmetricSpaces §§ALS.6.1–ALS.6.3 (finite-cover descent); Mathlib `groupHomology.indIso`; ArithmeticLocallySymmetricSpaces §ALS.3 (Hecke correspondences); ArithmeticLocallySymmetricSpaces §§ALS.2, ALS.4.1–ALS.4.12 (compactification and boundary); ArithmeticLocallySymmetricSpaces §ALS.5a.6 (finite-level duality over K); DeformationAndDerivedPatchingAlgebra §5.1 (balanced presentations). Earlier internal targets are specified individually in the Needs lines.
 
 ## Layer 6: Minimal R = T by balanced patching
 
@@ -877,7 +896,7 @@ Let q=dim_k H¹_dual(ad⁰ρ̄(1)) for the unramified-at-p minimal problem over 
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k. The weight-one residual representation is continuous, odd, absolutely irreducible and unramified at p; at a ramified reducible decomposition group its inertia invariants are nonzero. Determinant-normalized minimal lifts have Teichmüller determinant. For the untyped Galois and R = T assertions the vexing set is empty. Auxiliary fine-level copies are compared with the conductor-level module as in Layer 0–Layer 1.
 
-A proof route uses these inputs. Import the CG18 Proposition 3.2/3.3 presentation and prime-selection contract from GlobalGaloisDeformations §§3.3–3.7, 5.1–5.8, 6.2–6.8, retaining ad⁰ρ̄(1) and the exact residual-image hypotheses. Use the selected residual eigenline at every Taylor–Wiles prime to define O[Δ_a]→R_(Q_a); killing its augmentation gives R_min. Use coherent descent and selected-root comparison for coinvariants and balancedness. Identify the algebra image condition on H_a through the diamond characters of ρ_(Q_a). (CG18, Theorem 3.26, pp. 339–340; Propositions 3.2–3.3, pp. 311–312; cg18 line 1706.)
+A proof route uses these inputs. Import the CG18 Proposition 3.2 presentation contract from GlobalGaloisDeformations §§3.3–3.7, 5.1–5.8, 5.14, 6.2–6.8 (with the defect values of gap:defect-one-presentations) and the Proposition 3.3 prime selection from its §5.13, retaining ad⁰ρ̄(1) and the exact residual-image hypotheses. Use the selected residual eigenline at every Taylor–Wiles prime to define O[Δ_a]→R_(Q_a); killing its augmentation gives R_min. Use coherent descent and selected-root comparison for coinvariants and balancedness. Identify the algebra image condition on H_a through the diamond characters of ρ_(Q_a). (CG18, Theorem 3.26, pp. 339–340; Propositions 3.2–3.3, pp. 311–312; cg18 line 1706.)
 
 The construction has the following API.
 
@@ -892,7 +911,7 @@ The construction has the following API.
 - Every group basis element of S_a maps to 1 under TauCeti.MonoidAlgebra.augmentation; augmentation is not coefficient extraction at the identity.
 - A nonzero H killed by a power of π is admissible; requiring O-flat H excludes the main defect-one case.
 
-*Needs:* §3.5; §1.2; §1.5; GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); GlobalGaloisDeformations §§6.2–6.8 (trace rings and auxiliary specialization); Tau Ceti `TauCeti.MonoidAlgebra.augmentation`. gap:taylor-wiles-sets; gap:defect-one-presentations.
+*Needs:* §3.5; §1.2; §1.5; GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); GlobalGaloisDeformations §5.13 (Taylor–Wiles sets); GlobalGaloisDeformations §5.14 (generator counts in terms of local defects); GlobalGaloisDeformations §§6.2–6.8 (trace rings and auxiliary specialization); Tau Ceti `TauCeti.MonoidAlgebra.augmentation`. gap:defect-one-presentations.
 
 ### 6.2 Minimal weight-one R = T
 
@@ -948,7 +967,7 @@ For the Bianchi minimal datum, let q=dim_k H¹_∅(F,ad⁰ρ̄(1)), which is at 
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k. F is imaginary quadratic, p is unramified in F, detρ̄=barε and ρ̄|G_(F(ζ_p)) is absolutely irreducible; the local S/P/M/H and coefficient hypotheses of Layer 4 apply. Integral amplitude is proved here for p≥5; at p=3 it assumes H₃(3) of gap:localized-three-primary-stabilizers. The rank comparison uses duality over K from ArithmeticLocallySymmetricSpaces §ALS.5a.6. A matched P-type summand needs the integral principal-type contract and all its Hecke/cover/duality compatibilities.
 
-A proof route uses these inputs. Import the imaginary-quadratic tangent bound dim t_(R_Q)≤dim dualSelmer−1+Σ_(x∈Q)dim H⁰(F_x,ad⁰ρ̄(1)) and the simultaneous prime-selection theorem from GlobalGaloisDeformations §§3.6–3.7, 5.1–5.8, 6.2–6.8. Choose the q−1-variable surjections onto R_(Q_a), then act on H_a through the Conjecture A surjections. Use localized H₀=0 and Hochschild–Serre for coinvariants, followed by the selected-root comparison. Use Conjecture A(3) and the geometric-Artin diamond comparison for the scalar-image and augmentation conditions. (CG18, Propositions 5.1–5.2, pp. 370–371; proof of Theorem 5.11, pp. 379–380; cg18 line 3333.)
+A proof route uses these inputs. Import the imaginary-quadratic tangent bound dim t_(R_Q)≤dim dualSelmer−1+Σ_(x∈Q)dim H⁰(F_x,ad⁰ρ̄(1)) from GlobalGaloisDeformations §§3.6–3.7, 5.1–5.8, 5.14, 6.2–6.8 (with the defect values of gap:defect-one-presentations) and the simultaneous prime selection from its §5.13. Choose the q−1-variable surjections onto R_(Q_a), then act on H_a through the Conjecture A surjections. Use localized H₀=0 and Hochschild–Serre for coinvariants, followed by the selected-root comparison. Use Conjecture A(3) and the geometric-Artin diamond comparison for the scalar-image and augmentation conditions. (CG18, Propositions 5.1–5.2, pp. 370–371; proof of Theorem 5.11, pp. 379–380; cg18 line 3333.)
 
 The construction has the following API.
 
@@ -963,7 +982,7 @@ The construction has the following API.
 - q=0 is excluded by the tangent bound and existence of R_min; A_∞ is not assigned a negative number of variables.
 - Coinvariants recover the selected H₁(Y₀(Q_a)) factor and then H; using the entire two-copy oldspace gives the wrong rank.
 
-*Needs:* §4.5; §5.2; §5.4; GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); GlobalGaloisDeformations §§6.2–6.8 (trace rings and auxiliary specialization); Tau Ceti `TauCeti.MonoidAlgebra.augmentation`. gap:taylor-wiles-sets; gap:defect-one-presentations. gap:localized-three-primary-stabilizers.
+*Needs:* §4.5; §5.2; §5.4; GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); GlobalGaloisDeformations §5.13 (Taylor–Wiles sets); GlobalGaloisDeformations §5.14 (generator counts in terms of local defects); GlobalGaloisDeformations §§6.2–6.8 (trace rings and auxiliary specialization); Tau Ceti `TauCeti.MonoidAlgebra.augmentation`. gap:defect-one-presentations. gap:localized-three-primary-stabilizers.
 
 ### 6.6 Conditional minimal Bianchi R = T
 
@@ -1019,7 +1038,7 @@ When q = 1, A∞ = O and the group algebra still has one augmentation variable. 
 
 ### Dependencies
 
-GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); GlobalGaloisDeformations §§6.2–6.8 (trace rings and auxiliary specialization); Tau Ceti `TauCeti.MonoidAlgebra.augmentation`; gap:taylor-wiles-sets; gap:defect-one-presentations; DeformationAndDerivedPatchingAlgebra §5.5 (balanced patching); AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); GL2AutomorphicRepresentationsAndTransfer §§R16.2.7, R16.2.11, R16.3.9 (newvectors and CDT types); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); gap:minimal-torsion-bad-hecke; Tau Ceti `HeckeRing.GL2.Newform`, `HeckeRing.GL2.IsEigenformAwayFromLevel` and `HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq` (classical forms and uniqueness); GL2AutomorphicRepresentationsAndTransfer §§R16.6.5–R16.6.6 (conductor and weight-one comparisons); GL2AutomorphicRepresentationsAndTransfer §R16.4 (global multiplicity and contragredients); gap:localized-three-primary-stabilizers; DeformationAndDerivedPatchingAlgebra §§3.4–3.5 (complete intersections and formal dimension criterion); ArithmeticLocallySymmetricSpaces §§ALS.5b.5–ALS.5b.8 (cuspidal comparison); gap:bianchi-classical-dictionary. Earlier internal targets are specified individually in the Needs lines.
+GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); GlobalGaloisDeformations §§5.1–5.8 (Taylor–Wiles selection); GlobalGaloisDeformations §§6.2–6.8 (trace rings and auxiliary specialization); Tau Ceti `TauCeti.MonoidAlgebra.augmentation`; GlobalGaloisDeformations §5.13 (Taylor–Wiles sets); GlobalGaloisDeformations §5.14 (generator counts in terms of local defects); gap:defect-one-presentations; DeformationAndDerivedPatchingAlgebra §5.5 (balanced patching); AlgebraicModularFormsAndSerreWeights §§2.1, 2.5, 2.12 (integral q-expansions and coherent Hecke); GL2AutomorphicRepresentationsAndTransfer §§R16.2.7, R16.2.11, R16.3.9 (newvectors and CDT types); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); gap:minimal-torsion-bad-hecke; Tau Ceti `HeckeRing.GL2.Newform`, `HeckeRing.GL2.IsEigenformAwayFromLevel` and `HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq` (classical forms and uniqueness); GL2AutomorphicRepresentationsAndTransfer §§R16.6.5–R16.6.6 (conductor and weight-one comparisons); GL2AutomorphicRepresentationsAndTransfer §R16.4 (global multiplicity and contragredients); gap:localized-three-primary-stabilizers; DeformationAndDerivedPatchingAlgebra §§3.4–3.5 (complete intersections and formal dimension criterion); ArithmeticLocallySymmetricSpaces §§ALS.5b.5–ALS.5b.8 (cuspidal comparison); gap:bianchi-classical-dictionary. Earlier internal targets are specified individually in the Needs lines.
 
 ## Layer 7: Modularity lifting and finite image
 
@@ -1038,7 +1057,7 @@ A proof route uses these inputs. The minimal lifting datum defines an O′-point
 - For good Frobenius at p with matrix diag(2,3), the matching q-coefficient is 5 and the nebentypus is 6; p is prime to L, so the conclusion includes this prime. Replacing Frobenius by its inverse would give trace 5/6 and determinant 1/6.
 - A finite-order character twist of a finite image of size a by a character of order b gives an image of size at most ab; undoing it preserves finiteness.
 
-*Needs:* §6.2; AlgebraicModularFormsAndSerreWeights §6.4 and AutomorphicGaloisRepresentations §2.10 (weight-one Artin representations); GL2AutomorphicRepresentationsAndTransfer §§R16.6.5–R16.6.6 (conductor and weight-one comparisons); LocalGaloisDeformationRings §§2.1–2.5, 2.19 (minimal away-p conditions). gap:rational-minimal-conditions. Tau Ceti `HeckeRing.GL2.Newform`, `HeckeRing.GL2.IsEigenformAwayFromLevel` and `HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq` (classical forms and uniqueness).
+*Needs:* §6.2; AlgebraicModularFormsAndSerreWeights §6.4 and AutomorphicGaloisRepresentations §2.10 (weight-one Artin representations); GL2AutomorphicRepresentationsAndTransfer §§R16.6.5–R16.6.6 (conductor and weight-one comparisons); LocalGaloisDeformationRings §§2.1–2.5, 2.19, 2.34 (minimal away-p conditions). gap:rational-minimal-conditions. Tau Ceti `HeckeRing.GL2.Newform`, `HeckeRing.GL2.IsEigenformAwayFromLevel` and `HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq` (classical forms and uniqueness).
 
 ### 7.2 Finite image over complete local coefficient rings
 
@@ -1095,7 +1114,7 @@ For good Frobenius at a prime ℓ coprime to the level with matrix diag(2,3) ove
 
 ### Dependencies
 
-AlgebraicModularFormsAndSerreWeights §6.4 and AutomorphicGaloisRepresentations §2.10 (weight-one Artin representations); GL2AutomorphicRepresentationsAndTransfer §§R16.6.5–R16.6.6 (conductor and weight-one comparisons); LocalGaloisDeformationRings §§2.1–2.5, 2.19 (minimal away-p conditions); gap:rational-minimal-conditions; Tau Ceti `HeckeRing.GL2.Newform`, `HeckeRing.GL2.IsEigenformAwayFromLevel` and `HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq` (classical forms and uniqueness); GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); ModularityAndLanglandsExtensions §1.5 (CG18 Lemma 4.14, applied to the quotient R_min); ClassFieldTheory Layers 11–12 (ray-class reciprocity and finiteness); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); AutomorphicGaloisRepresentations §§5.1, 6.12 (ordinary lattice and quotient conditions). Earlier internal targets are specified individually in the Needs lines.
+AlgebraicModularFormsAndSerreWeights §6.4 and AutomorphicGaloisRepresentations §2.10 (weight-one Artin representations); GL2AutomorphicRepresentationsAndTransfer §§R16.6.5–R16.6.6 (conductor and weight-one comparisons); LocalGaloisDeformationRings §§2.1–2.5, 2.19, 2.34 (minimal away-p conditions); gap:rational-minimal-conditions; Tau Ceti `HeckeRing.GL2.Newform`, `HeckeRing.GL2.IsEigenformAwayFromLevel` and `HeckeRing.GL2.Newform.eq_of_forall_prime_eigenvalue_eq` (classical forms and uniqueness); GlobalGaloisDeformations §§3.3–3.7 (condition quotients and presentations); ModularityAndLanglandsExtensions §1.5 (CG18 Lemma 4.14, applied to the quotient R_min); ClassFieldTheory Layers 11–12 (ray-class reciprocity and finiteness); AutomorphicGaloisRepresentations §§3.7, 4.1–4.6, 6.12 (local compatibility); AutomorphicGaloisRepresentations §§5.1, 6.12 (ordinary lattice and quotient conditions). Earlier internal targets are specified individually in the Needs lines.
 
 ## Layer 8: Scalar Frobenius and Jacobian multiplicity
 
@@ -1157,15 +1176,20 @@ A proof route uses these inputs. Construct the map by the universal character tw
 
 ### 8.4 Scalar-Frobenius multiplicity two
 
-Under the restricted scalar hypotheses of the type-three target, J₁(N*)[m]≅ρ̄⊕ρ̄ as k[G_Q]-modules. More generally this conclusion follows whenever the matching full localized ordinary Hecke algebra is finite flat Cohen–Macaulay of type three and the Gross sequence/isotypy hypotheses hold. The unrestricted scalar conclusion retains the nonharmless self-extension primes and assumes gap:scalar-variable-global-type, together with the local family of gap:scalar-variable-determinant and the matching component comparison of gap:scalar-conductor-comparison. Generic-fibre identification alone supplies no integral type.
+Under the restricted scalar hypotheses of the type-three target, J₁(N*)[m]≅ρ̄_μ⊕ρ̄_μ as k[G_Q]-modules. More generally this conclusion follows whenever the matching full localized ordinary Hecke algebra is finite flat Cohen–Macaulay of type three and the Gross sequence/isotypy hypotheses hold. The unrestricted scalar conclusion retains the nonharmless self-extension primes and assumes gap:scalar-variable-global-type, together with the local family of gap:scalar-variable-determinant and the matching component comparison of gap:scalar-conductor-comparison. Generic-fibre identification alone supplies no integral type.
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k.
 
-A proof route uses these inputs. The group algebra O[Φ] is finite flat Gorenstein; tensoring preserves canonical-module type three. Hence Hom_Zp(T_m,Z_p)/m has residue dimension three. The Gross sequence gives dim_k G⁰[m]=3 and dim_k Gᵉ[m]=1, but m-torsion is only left exact. It yields 3≤dim_k G[m]≤4. Use the Cayley–Hamilton annihilation input of gap:jacobian-residual-isotypy (SerreWeightAndLevelOptimisation §§3.10–3.12), with the good-reduction relation of ModularCurvesPartII §17.2. Apply IntegralHeckeAndGaloisDeterminants §1.6, Cayley–Hamilton recognition of isotypic modules, after reduction to k: at this full non-Eisenstein Hecke ideal, J₁(N*)[m] is a direct sum of copies of the absolutely irreducible ρ̄. Reconstruction of one rank-two representation alone does not establish the needed annihilation. Its dimension is even, hence four and the multiplicity is two. Do not assert that the full Tate module is free of rank two over the non-Gorenstein Hecke algebra. (CG18, Theorem 4.8 and closing calculation, pp. 361–366; cg18 line 2801.) The lower bound, multiplicity at least two in the scalar case, is Wiese's and is supplied by SerreWeightAndLevelOptimisation §3.12 (Wiese 2007, Corollary 4.4; wiese07 line 337; CG18, Remark 4.9, p. 361; cg18 line 2604); the target here is the upper bound.
+A proof route uses these inputs. The group algebra O[Φ] is finite flat Gorenstein; tensoring preserves canonical-module type three. Hence Hom_Zp(T_m,Z_p)/m has residue dimension three. The Gross sequence gives dim_k G⁰[m]=3 and dim_k Gᵉ[m]=1, but m-torsion is only left exact. It yields 3≤dim_k G[m]≤4. Use the Cayley–Hamilton annihilation input of gap:jacobian-residual-isotypy (SerreWeightAndLevelOptimisation §§3.10–3.12), with the good-reduction relation of ModularCurvesPartII §17.2. Apply IntegralHeckeAndGaloisDeterminants §1.6, Cayley–Hamilton recognition of isotypic modules, after reduction to k: at this full non-Eisenstein Hecke ideal, J₁(N*)[m] is a direct sum of copies of the absolutely irreducible ρ̄_μ=ρ̄^∨(1). Reconstruction of one rank-two representation alone does not establish the needed annihilation. Its dimension is even, hence four and the multiplicity is two. Do not assert that the full Tate module is free of rank two over the non-Gorenstein Hecke algebra. (CG18, Theorem 4.8 and closing calculation, pp. 361–366; cg18 line 2801.) The lower bound, multiplicity at least two in the scalar case, is Wiese's and is supplied by SerreWeightAndLevelOptimisation §3.12 (Wiese 2007, Corollary 4.4; wiese07 line 337; CG18, Remark 4.9, p. 361; cg18 line 2604); the target here is the upper bound.
 
 **Checks.**
 
-- Taking m-torsion yields only the interval 3≤dimension≤4; the evenness of ρ̄-isotypy must force dimension four.
+- For residual diamond η̄_m(ℓ)=−1, the multiplicative Jacobian polynomial is
+  X²+a_ℓX−ℓ, whereas ρ̄ has X²−a_ℓX−ℓ. Twisting by η̄_m⁻¹ gives the
+  former and preserves its two-dimensionality and multiplicity.
+
+
+- Taking m-torsion yields only the interval 3≤dimension≤4; the evenness of ρ̄_μ-isotypy must force dimension four.
 - The Gross bounds give dimensions in {3,4}; a sum of two-dimensional residual constituents has even dimension, so the intersection {3,4}∩2ℤ is {4} and the multiplicity is 4/2 = 2.
 - For a type-three local order the canonical module needs three generators; replacing it by a free line would give 1 and incorrectly impose a Gorenstein hypothesis.
 
@@ -1173,7 +1197,14 @@ A proof route uses these inputs. The group algebra O[Φ] is finite flat Gorenste
 
 ### 8.5 Diamond-quotient Jacobians
 
-For the same conductor-minimal residual datum, let H be the kernel of the full residual diamond character at m on (ℤ/N*ℤ)ˣ, let X_H(N*) = X₁(N*)/H, and let J_H(N*) be its Jacobian with induced Hecke ideal m_H. Assume p≠3 and ρ̄ is not induced from a character of ℚ(√−3). Under gap:carayol-diamond-quotient, J_H(N*)[m_H] is a sum of r copies of ρ̄, with r equal to the full-level multiplicity: r = 2 in the unramified scalar case and r = 1 otherwise (CG18, Remark 4.12, p. 366; cg18 line 2807). Its scalar branch uses the same matched type-three input and gap:scalar-variable-global-type and the local-family/component-comparison contracts of §8.2.
+Here X_μ(N*) is the multiplicative compactification used by Gross §2
+and CG18 §3.2.1, and J_H is the Jacobian of X_μ(N*)/H. Use the lower
+Albanese operators (T_ℓ^μ)_* and ⟨a⟩_(μ,*). Its Hodge sections and
+rational Tate cusp realize the arithmetic eigensystem of §0.2. Under the
+ℚ-isomorphism W_(N*), this is the point-model Jacobian with upper Picard
+operators, as specified in SerreWeightAndLevelOptimisation §3.10.
+
+For the same conductor-minimal residual datum, let H be the kernel of the full residual diamond character at m on (ℤ/N*ℤ)ˣ, let X_H(N*) = X_μ(N*)/H, and let J_H(N*) be its Jacobian with induced Hecke ideal m_H. Assume p≠3 and ρ̄ is not induced from a character of ℚ(√−3). Under gap:carayol-diamond-quotient, J_H(N*)[m_H] is a sum of r copies of ρ̄_μ=ρ̄^∨(1), with r equal to the full-level multiplicity: r = 2 in the unramified scalar case and r = 1 otherwise (CG18, Remark 4.12, p. 366; cg18 line 2807). Its scalar branch uses the same matched type-three input and gap:scalar-variable-global-type and the local-family/component-comparison contracts of §8.2.
 
 O is the ring of integers in a finite extension of Q_p, p≥3, with uniformizer π, fraction field K and finite residue field k; all CNL maps are continuous local O-algebra maps inducing the identity on k.
 
@@ -1185,7 +1216,7 @@ A proof route uses these inputs. Import the Gross/Edixhoven/Buzzard/Wiese altern
 - At nonscalar repeated Frobenius [[1,1],[0,1]], the discriminant is 0 but the known nonexceptional multiplicity is one; scalar I has the same polynomial and the type-three branch has multiplicity two.
 - For p = 3 or induction from ℚ(√−3), the diamond-quotient comparison has a failed hypothesis; the full-level multiplicities 1 or 2 alone give no quotient multiplicity.
 
-*Needs:* §8.1; §8.4; gap:scalar-variable-global-type (unrestricted scalar branch); SerreWeightAndLevelOptimisation §§3.10–3.13 (Gross sequence, known multiplicities and minimal witness). gap:carayol-diamond-quotient.
+*Needs:* ModularCurvesPartII §§5.17, 9.1–9.2, 13.2, 17.2; ModularForms §8.0;  §8.1; §8.4; gap:scalar-variable-global-type (unrestricted scalar branch); SerreWeightAndLevelOptimisation §§3.10–3.13 (Gross sequence, known multiplicities and minimal witness). gap:carayol-diamond-quotient.
 
 ### Examples
 
@@ -1205,13 +1236,13 @@ The mathematical contract is the README. Suggested.lean records which headline s
 
 GL2ModularityLifting §§1–4 develops the defect-zero arithmetic deformation-to-Hecke comparison. This Part II begins with the arithmetic modules of defect one; it owns their level specializations, doubling arguments, coefficient bundles and resulting minimal theorems. Its full scope includes all three weight-one Frobenius patterns, all rational vexing primes, all Bianchi S/P/M/H types and the odd prime 3. Over F the Bianchi datum excludes vexing primes: residual ramification at x with N(x) ≡ −1 mod p, absolutely irreducible residual decomposition action and reducible residual inertia action (CG18, Theorem 1.3(4), p. 302; cg18 lines 232–233). The weight-one theory over ℚ includes them through the coefficient types of §§0.5–0.10 and their uses in §§1.6–1.7, 3.6, 6.4 and 7.3. The Bianchi datum also excludes nontrivial quadratic twists of ramified unipotent inertia, which are neither S nor semisimple P. Sections 8.2–8.4, 4.2 and 5.3 identify the additional mathematical inputs for the general scalar, principal-type and 3-primary statements; their restrictions are visible in each consequence. Conjecture A in §4.4 is an explicit arithmetic hypothesis, rather than a theorem promised here.
 
-The following objects retain their single earlier owner. DeformationAndDerivedPatchingAlgebra §§5.1–5.5 supplies the balanced predicate, square presentations, Tor defect identity and balanced patching, and §3.9 supplies canonical modules and type. LocalGaloisDeformationRings §§6.7, 6.18, 7.5 supplies the scalar ordinary eigenvalue ring, its type-three calculation and the local doubling/unramified-ideal equality; §§2.1–2.5, 2.19 and 4.1 supply local deformation conditions. GlobalGaloisDeformations §§3.3–3.7, 5.1–5.8, 6.2–6.8 supplies global representability, numerical presentations and auxiliary-prime selection. PotentialModularityAndCompatibleSystems §8.8 owns O-finiteness of the fixed-character scalar ordinary ring and its eigenvalue-adjoined version, including p = 3 and the exceptional nonadequate images. This roadmap specializes those theories, without another generic deformation or patching carrier.
+The following objects retain their single earlier owner. DeformationAndDerivedPatchingAlgebra §§5.1–5.5 supplies the balanced predicate, square presentations, Tor defect identity and balanced patching, and §3.9 supplies canonical modules and type. LocalGaloisDeformationRings §§6.7, 6.18, 7.5 supplies the scalar ordinary eigenvalue ring, its type-three calculation and the local doubling/unramified-ideal equality; §§2.1–2.5, 2.19, 2.34 and 4.1 supply local deformation conditions. GlobalGaloisDeformations §§3.3–3.7, 5.1–5.8, 5.13–5.14, 6.2–6.8 supplies global representability, numerical presentations and auxiliary-prime selection. PotentialModularityAndCompatibleSystems §8.8 owns O-finiteness of the fixed-character scalar ordinary ring and its eigenvalue-adjoined version, including p = 3 and the exceptional nonadequate images. This roadmap specializes those theories, without another generic deformation or patching carrier.
 
 AlgebraicModularFormsAndSerreWeights Layers 1–3 owns Katz forms, Hodge and cusp geometry, small-level descent, q-expansions, normalized Hecke operators, Hasse, theta and twisted coherent duality. IntegralHeckeAndGaloisDeterminants §§1.3, 2.1–2.2 owns determinant reconstruction and represented Hecke images. AlgebraicModularFormsAndSerreWeights §6.4 owns the classical Artin attachment, AutomorphicGaloisRepresentations §2.10 its normalization comparison, and AutomorphicGaloisRepresentations §§4.1–4.6, 5.1, 6.8–6.12 high-weight Galois attachments. GL2AutomorphicRepresentationsAndTransfer §§R16.2.11, R16.3.9, R16.4, R16.6 owns the conductor-minimal CDT type and local/global multiplicity dictionary; gap:vexing-norm-twist-selector requests its norm-twist extension for every vexing prime. SerreWeightAndLevelOptimisation §§3.4, 3.10–3.13 owns field-valued weight-one unramifiedness, the Gross sequence, known multiplicity one, scalar lower bounds and the minimal Katz witness. The new weight-one result is over the entire torsion Hecke image, and the new scalar result is the multiplicity-two upper bound. Full-boundary vanishing is supplied by AlgebraicModularFormsAndSerreWeights §2.16, Eisenstein boundary eigensystems; the construction and injectivity of the finite-coefficient Hasse double are supplied by §3.8, Weight-one Tₚ with torsion coefficients. The arithmetic matrix and localized ordinary-image assertions here differ by computing the action on the selected residual double. SerreWeightAndLevelOptimisation §3.14 owns both individual ordinary-projection injections at fine tame level, including finite coefficients; §1.3 transports these through the harmless-prime comparison, so no second projection-injectivity target is included here. The generic twisted Φ/Ψ identity remains with AlgebraicModularFormsAndSerreWeights §3.12; the weight-one module/rank specialization is the target here.
 
 SerreModularityByCompatibleSystems `S5/qualitative-serre-theorem` owns qualitative modularity of every S-type residual representation. ClassicalSerreModularity's section Arithmetic interfaces for the theorem statements owns the rational Frobenius and unramifiedness interfaces on the algebraic integers. The signature-only specialization here uses the same Mathlib inertia and Frobenius, with no new arithmetic-place carrier. IntegralHeckeAndGaloisDeterminants §1.6 owns Cayley–Hamilton recognition of isotypic modules; ModularCurvesPartII §17.2 owns the good-reduction Eichler–Shimura relation.
 
-ArithmeticLocallySymmetricSpaces §§ALS.0–ALS.6 owns the arithmetic quotient, local systems, groupoid homology comparisons, compactification, Hecke, duality and finite-cover descent. In particular §ALS.0.10 owns the congruence subgroups and diamond levels, §ALS.4.10 the Eisenstein predicate, and §ALS.4.12(b) ordinary/Borel–Moore comparison under its stated neatness and Galois-type hypotheses; gap:non-neat-bianchi-boundary specifies the non-neat specialization needed here. AutomorphyLiftingBeyondTaylorWiles §3.5 owns selected-root cohomology comparison; §5.2 here owns its homological translation. Here the PGL₂ imaginary-quadratic specialization chooses the exact minimal levels and residual ideals. ClassFieldTheory Layers 7 and 11–12 supplies reciprocity and ray-class finiteness. ModularityAndLanglandsExtensions §1.5 owns CG18 Lemma 4.14, reducedness of R[1/p] for the universal deformation ring R whose finitely many Q̄ₚ-points all have finite image; §§7.2 and 7.3 keep its variant for the fixed-determinant minimal quotient R_min, which differs only in that the finiteness hypotheses are verified for R_min rather than for R. Mathlib's matrix characteristic polynomial, Cayley–Hamilton and two-by-two determinant, and Tau Ceti's coefficient-sum augmentation, are already in the library; only the arithmetic correspondence identities are targets here. The analytic modular-form carriers are imported, not used in place of torsion Katz forms. General GLₙ complex patching and nonminimal lifting belong to their own extensions and are not prerequisites of this minimal theory.
+ArithmeticLocallySymmetricSpaces §§ALS.0–ALS.6 owns the arithmetic quotient, local systems, groupoid homology comparisons, compactification, Hecke, duality and finite-cover descent. In particular §ALS.0.10 owns the congruence subgroups and diamond levels, §ALS.4.10 the Eisenstein predicate, and §ALS.4.12(b) ordinary/Borel–Moore comparison under its stated neatness and Galois-type hypotheses; gap:non-neat-bianchi-boundary specifies the non-neat specialization needed here. AutomorphyLiftingBeyondTaylorWiles §3.5 owns selected-root cohomology comparison and §3.9 its residual-clause form; §5.2 here owns its homological translation. Here the PGL₂ imaginary-quadratic specialization chooses the exact minimal levels and residual ideals. ClassFieldTheory Layers 7 and 11–12 supplies reciprocity and ray-class finiteness. ModularityAndLanglandsExtensions §1.5 owns CG18 Lemma 4.14, reducedness of R[1/p] for the universal deformation ring R whose finitely many Q̄ₚ-points all have finite image; §§7.2 and 7.3 keep its variant for the fixed-determinant minimal quotient R_min, which differs only in that the finiteness hypotheses are verified for R_min rather than for R. Mathlib's matrix characteristic polynomial, Cayley–Hamilton and two-by-two determinant, and Tau Ceti's coefficient-sum augmentation, are already in the library; only the arithmetic correspondence identities are targets here. The analytic modular-form carriers are imported, not used in place of torsion Katz forms. General GLₙ complex patching and nonminimal lifting belong to their own extensions and are not prerequisites of this minimal theory.
 
 ## Exact supplier contracts
 
@@ -1273,7 +1304,12 @@ Sections 2.1–2.2 provide represented algebra images, annihilator quotients and
 
 ### From TauCetiRoadmap.ModularCurvesPartII
 
-Section 17.2 supplies the good-reduction Eichler–Shimura relation F²−T_ℓF+ℓ⟨ℓ⟩ = 0 on the Jacobian and on prime-to-ℓ torsion for arithmetic Frobenius at ℓ away from the level. It retains the diamond term at Γ₁ level. Section 8.4 uses this geometric relation with the separately requested full-ideal Cayley–Hamilton annihilation.
+Sections 5.17, 9.1–9.2, 13.2 and 17.2 supply X_μ and its lower Albanese
+arithmetic Hecke operators for §§0.2, 8.4–8.5. At each prime ℓ dividing N*, §13.2 supplies
+(U_ℓ^μ)_*=W_(N*) U_ℓ^(1,*) W_(N*)⁻¹, with the upper point operator.
+This is the lower μ operator for C∩α(μ_ℓ)=0 and has q-expansion a_n↦a_(nℓ).
+
+Section 17.2 supplies the multiplicative-model relation D_μF²−(T_ℓ^μ)_*F+[ℓ]=0 on J_μ and its prime-to-ℓ torsion, where D_μ=⟨ℓ⟩_(μ,*) and F is the ℓ-power Frobenius. This is Gross’s Albanese normalization. The point-model lower relation F²−(T_ℓ^1)_*F+[ℓ]⟨ℓ⟩_(1,*)=0 is a separate statement. Section 8.4 uses this geometric relation with the separately requested full-ideal Cayley–Hamilton annihilation.
 
 ### From TauCetiRoadmap.LocalGaloisDeformationRings
 
@@ -1281,17 +1317,19 @@ Sections 2.1–2.5 and 2.19 supply the away-p minimal and unipotent local condit
 
 What LocalGaloisDeformationRings must provide (gap:scalar-variable-determinant): Provide the conductor-at-most-one local deformation family with variable p-primary inertial determinant over its diamond algebra at a ramified unramified-character self-extension of norm one, and its matching local types for the global type-three comparison.
 
-What LocalGaloisDeformationRings must provide (gap:rational-minimal-conditions): Provide the CG18 Definition 3.1 local minimal deformation conditions over ℚ, including invariant-direct-summand minimality on every Artinian coefficient quotient.
+What LocalGaloisDeformationRings must provide (gap:rational-minimal-conditions): Provide the CG18 Definition 3.1 local minimal deformation conditions over ℚ, including invariant-direct-summand minimality on every Artinian coefficient quotient. Section 2.34 states invariant-direct-summand minimality with Teichmüller determinant as a deformation problem on every Artinian coefficient quotient, and the vexing-prime condition as a deformation problem; this contract is for the rest: the case of a ramified absolutely irreducible restriction to G_ℓ that is not vexing.
 
 What LocalGaloisDeformationRings must provide (gap:bianchi-local-types): Provide the absolute Bianchi S/P/M/H conditions with finite-flat precedence on every Artinian quotient, including the conductor-compatible Steinberg quotient at norm −1.
+
+What LocalGaloisDeformationRings must provide (gap:defect-one-presentations): Provide the local defects δ_v = dim_k L_v − h⁰(G_v, ad⁰ρ̄) of GlobalGaloisDeformations §5.14, where L_v ⊆ H¹(G_v, ad⁰ρ̄) is the tangent space of the local problem at v, for the local problems used here: Σ_(v∈S) δ_v = 0 for the CG18 Definition 3.1 conditions over ℚ unramified at p, and Σ_(v∈S) δ_v ≤ 2 for the CG18 §5.1 conditions over imaginary quadratic F (CG18, proofs of Propositions 3.2 and 5.1, pp. 311 and 370).
 
 ### From TauCetiRoadmap.GlobalGaloisDeformations
 
 Sections 3.3–3.7 supply fixed-determinant global condition quotients, their tangent/obstruction comparison and framed presentations. Sections 5.1–5.8 supply auxiliary data and Chebotarev selection under their stated residual-image hypotheses; §§6.2–6.8 supply trace-generation, inertia/diamond maps and augmentation specialization. In this roadmap the exact specializations are CG18 Definition 3.1 and Propositions 3.2–3.3, 5.1–5.2: the rational tangent equality and imaginary-quadratic inequality have the dual module ad⁰ρ̄(1), and the latter includes the complex-place term −3. Once the dual Selmer group is killed the coefficient source has q−1 variables, not q. No stronger residual-image condition is silently substituted for the source's cyclotomic absolute irreducibility.
 
-What GlobalGaloisDeformations must provide (gap:taylor-wiles-sets): Provide CG18 Propositions 3.3 and 5.2 auxiliary sets of exactly q dual-Selmer-killing distinct-root primes for these unramified-at-p rational and imaginary-quadratic problems, including p=3 under the cyclotomic absolute-irreducibility hypothesis.
+Section 5.13 supplies the CG18 Propositions 3.3 and 5.2 auxiliary sets of exactly q dual-Selmer-killing distinct-root primes for these unramified-at-p rational and imaginary-quadratic problems, including p=3 under the cyclotomic absolute-irreducibility hypothesis.
 
-What GlobalGaloisDeformations must provide (gap:defect-one-presentations): Provide the CG18 Propositions 3.2 and 5.1 tangent equality or inequality and q−1-variable presentations for the CG18 Definition 3.1 minimal problem over ℚ unramified at p and the CG18 §5.1 minimal problem over imaginary quadratic F, with the dual adjoint Tate twist and diamond augmentation quotient.
+Section 5.14 states the tangent formula against the dual Selmer group of ad⁰ρ̄(1) with its archimedean terms, the resulting bound, and the presentations in q − 1 variables with the diamond augmentation quotient, all in terms of the local defects δ_v = dim_k L_v − h⁰(G_v, ad⁰ρ̄) of the local problems. With the defect values of gap:defect-one-presentations (from LocalGaloisDeformationRings, above) it gives the CG18 Propositions 3.2 and 5.1 tangent equality or inequality and q−1-variable presentations for the CG18 Definition 3.1 minimal problem over ℚ unramified at p and the CG18 §5.1 minimal problem over imaginary quadratic F, with the dual adjoint Tate twist and diamond augmentation quotient.
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentations
 
@@ -1315,7 +1353,7 @@ Sections 3.4 and 3.13 supply field-valued Katz weight-one unramifiedness for p >
 
 Section 3.14 supplies injectivity of each individual ordinary projection of Hasse multiplication on fine tame level L ≥ 5 with p∤L and distinct nonzero residual roots α,β. On the whole localized weight-one module, Tₚ−(α+β) and ⟨p⟩−αβ are nilpotent. For O/πᵐ, choose a Hasse power of weight h with all-cusp expansion 1, pʰ = 0 and the stated cyclotomic-power congruences; the target has weight h+1. Apply this theorem to the fine proof model of §0.1, then use §1.3 for its conductor descent. No injection of the entire doubled source into one ordinary factor is asserted (CG20, Lemma 8.14, pp. 865–866; cg20 line 2540).
 
-What SerreWeightAndLevelOptimisation must provide (gap:jacobian-residual-isotypy): Provide annihilation of J₁(N*)[p^∞]_m by the Cayley–Hamilton ideal of its Hecke-valued determinant at the full conductor-minimal non-Eisenstein ideal m, compatibly with the good-reduction Eichler–Shimura relation of ModularCurvesPartII §17.2.
+What SerreWeightAndLevelOptimisation must provide (gap:jacobian-residual-isotypy): Provide annihilation of J₁(N*)[p^∞]_m by the Cayley–Hamilton ideal of the Hecke-valued determinant whose arithmetic-Frobenius polynomial for ℓ∤N*p is X²−D_μ⁻¹(T_ℓ^μ)_*X+ℓD_μ⁻¹, where D_μ=⟨ℓ⟩_(μ,*), at the full conductor-minimal non-Eisenstein ideal m. Its residual representation is ρ̄_μ=ρ̄^∨(1). Compatibility with ModularCurvesPartII §17.2 uses precisely that multiplicative-model polynomial (Gross, before Proposition 12.8, p.490).
 
 What SerreWeightAndLevelOptimisation must provide (gap:carayol-diamond-quotient): Provide the Carayol diamond-quotient comparison with p≠3 and the Q(√−3)-induction exclusion.
 
@@ -1347,9 +1385,7 @@ What ArithmeticLocallySymmetricSpaces must provide (gap:integral-principal-types
 
 ### From TauCetiRoadmap.AutomorphyLiftingBeyondTaylorWiles
 
-Section 3.5, Lemma 9.6, states the n = 2 selected-root cohomology comparison under B^gal, including its Hecke-valued lift clause (ii). The association of m to ρ̄ supplies only clause (i). Section 5.2 uses the residual-only extension requested below and transports it through universal coefficients and Pontryagin duality with the transposed Hecke action.
-
-What AutomorphyLiftingBeyondTaylorWiles must provide (gap:selected-root-residual-only): Provide the n = 2 selected-root comparison of §3.5 for Taylor–Wiles sets with p > 2 and distinct residual roots assuming only the residual part (i) of B^gal, with no Hecke-valued lift from part (ii).
+Section 3.5, Lemma 9.6, states the n = 2 selected-root cohomology comparison under B^gal, including its Hecke-valued lift clause (ii). The association of m to ρ̄ supplies only clause (i). Section 3.9 states the n = 2 selected-root comparison of §3.5 for Taylor–Wiles sets with p > 2 and distinct residual roots assuming only the residual part (i) of B^gal, with no Hecke-valued lift from part (ii). Section 5.2 uses this residual-only comparison and transports it through universal coefficients and Pontryagin duality with the transposed Hecke action.
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 
@@ -1358,6 +1394,10 @@ Section 1.5 states CG18 Lemma 4.14: for a number field F, a finite field k of ch
 ### From TauCetiRoadmap.ClassFieldTheory
 
 Layer 7 supplies arithmetic and geometric Artin maps, norm/conductor compatibility and the uniformizer inversion convention. Layers 11–12 supply global reciprocity, ray-class finiteness and the norm-index/class-field correspondence. These imply in §§7.2 and 7.3 that a torsion-free abelian pro-p extension unramified at every p-adic place and outside finitely many other primes is trivial: the allowed local p-primary unit quotients and the class group are finite. Section 4.6 uses the full order h = pᵇ relation for ray-class splitting; the p-th-power test alone is insufficient for b > 1. The reciprocity witness 2 ↔ 4 over 𝔽₇ is retained at every use of a geometric local character.
+
+### From TauCetiRoadmap.ModularForms
+
+Section 8.0 supplies coefficient-rational arithmetic forms on Y_μ for §0.2.
 
 ## References
 
