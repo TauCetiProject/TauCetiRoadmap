@@ -1722,6 +1722,63 @@ Layer 9's separate statements and analytic suppliers.
 finite split presentations, and 8.1–8.2's coefficient/convergence/uniqueness
 inputs. The general logarithmic endpoint of Layers 7–9 is unchanged.
 
+8.2b Transport the maintained logarithmic analytic producers on the same
+actual coefficients, supplementing 8.2a's ordinary branch. At source pin
+72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1, LogHuangODEConvergence proves
+`summable_log_product_twoVar` and `summable_log_iterate_twoVar` for five
+actual LogVModules, C₂ and finite generation of their underlying weak modules.
+For fixed complex a,b and log degrees k,l, the product terms are
+`f(Y₁_(a+n,k)(x,Y₂_(b−n,l)(y,z))) z₁^(−a−n−1) z₂^(−b+n−1)
+(log z₁)^k (log z₂)^l`, n≥0, and their norms are summable when
+`0<|z₂|<|z₁|`. The iterate theorem retains the corresponding actual Y₃/Y₄
+terms for `0<|z₀|<|z₂|`. Compare complex powers, mode indices and the fixed
+log convention with the canonical completed evaluations of 1.7; identify
+z₀=z₁−z₂ with compatible branches in the product/iterate overlap.
+
+LogAssocConvergence's `summable_log_product_integerCoset` extends the product
+sum to every integer translate of any selected coset and fixed k,l. Its
+actual truncation shifts the coset base and proves the shifted negative tail
+vanishes; it does not assume the original vectors homogeneous or supported
+in one coset. Match this shift and the original all-state modes. To obtain
+whole-block absolute convergence, prove a finite decomposition into relevant
+weight cosets and log degrees, with bounds uniform over the intermediate
+pieces occurring in that block. Reassemble the same scalar matrix coefficient
+and identify its HasSum with the canonical product/iterate. Per-input finite
+log degree or a convergence theorem for each separate coset alone does not
+justify a sum over all cosets/log degrees or interchange infinite sums.
+
+LogHuangODEIterPointAnalytic proves `subexp_of_summable_unitDisc`,
+`analytic_collision_equation` and `collision_frobenius_expansion` for the
+same `Ev κ σ H`. The inputs are a subexponential coefficient series H and
+a polynomial monic collision relation with coefficients in `ratRing 0`.
+The conclusion expresses that same evaluated function, on `overlapDomain`,
+as a finite convergent log-Frobenius family. Prove the actual coset coefficient
+series is this H, its collision relation has the required coefficients,
+and its exponential coordinate/branch agrees with the original analytic
+matrix coefficient. A separately chosen ODE solution or a formal Frobenius
+series is not this equality. This local producer alone does not prove
+product/iterate range equality, global continuation or associativity.
+
+Retain HLZ VII Theorems 11.6/11.8 and Remark 11.7's full scope in 8.2.
+The coefficient system belongs to the same actual multipoint series over
+`ℂ[z_i^±1,(z_i−z_j)^−1]`. Its regular-singular comparison must give the
+required form of solution expansions. Theorem 11.8's uniform log-power bound
+uses finite generation of the coefficient image of T/J; prove the bound for
+the specified family rather than replace it with unrelated per-state ODEs.
+Prove absolute convergence for arbitrary positive numbers of intertwiners,
+including the triple instance needed by HLZ VIII Assumption 12.2. Compare
+actual generalized-weight projections and justify double-sum rearrangements.
+Product/iterate equality, category expansion/realization and collision/branch
+continuation remain distinct obligations; the inspected two-intertwiner
+producers are not the full triple/five-point theorem.
+**Needs:** 1.3's matched restricted duals and actual generalized weights;
+1.6/1.7's full logarithmic operators/evaluations; 4.1 and 5.5a's finite
+category/weight/Jordan suppliers; 7.2/7.3's same products and finite generation;
+8.1's coefficient, ODE and analytic APIs. **Feeds:** 8.3 and Layer 9.
+Retain the general nonnegative C₂ endpoint and qualify the selected source
+objects; do not add semisimplicity or CFT type, or claim independent native
+validation from the presence of these source proof bodies.
+
 8.3 Construct products for every z≠0, parallel transport, homotopy
 invariance and natural associativity/swap isomorphisms.
 
