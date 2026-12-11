@@ -3039,7 +3039,7 @@ f∈C(z), algebraic degree d≥2, acting holomorphically on the compact Riemann 
 
 The corresponding measure is atom-free, hence μ(E)=0 because E is finite. For each continuous ψ, balance says ∫A^nψ dμ=∫ψ dμ. Transfer convergence holds at every point outside E and |A^nψ|≤||ψ||; dominated convergence identifies ∫ψdμ with ∫ψdν. Equality of Radon measures on continuous tests proves μ=ν. The same reasoning proves uniqueness for every exceptional-null balanced probability. Support equality and preimage convergence now transport through the equality.
 
-*Needs:* [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The archimedean canonical measure: mass, invariance, no atoms](#274-the-archimedean-canonical-measure-mass-invariance-no-atoms); [Lyubich transfer limit](#256-lyubich-transfer-limit); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3; `MeasureTheory.Measure.support`; `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
+*Needs:* [The canonical measure at an archimedean place](#266-the-canonical-measure-at-an-archimedean-place); [The archimedean canonical measure: mass, invariance, no atoms](#274-the-archimedean-canonical-measure-mass-invariance-no-atoms); [Lyubich transfer limit](#256-lyubich-transfer-limit); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3 (§§3.2–3.4); `MeasureTheory.Measure.support`; `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`.
 
 ([BakerRumely2004v2](#baker-rumely-2006), Theorem 2.1, p.4; Proposition 3.36(B), p.18 — The potential-theoretic measure is identified with Lyubich’s measure in the archimedean case; balance and the exceptional-null preimage characterization give the comparison; [Lyubich1983](#lyubich1983), Theorems 1–2, pp.358–364 — The transfer limit identifies the balanced exceptional-null measure; [DKYv2](#demarco-krieger-ye-2020), §2.4, p.9 — Legendre Lattès specialization and local canonical-measure normalization; this consuming family is not a proof of the general rational-map theorem.)
 
@@ -3127,7 +3127,7 @@ Separate complex and nonarchimedean specializations of the same power map; d≥2
 
 The corresponding escape-rate formula is log max(|z|,1). Its complex normalized Laplacian is angular probability on the unit circle; its nonarchimedean Laplacian is Gauss Dirac minus infinity Dirac. Iterates converge to 0 or infinity off the complex unit circle, while radial perturbations on the circle are eventually separated. Use good reduction for the nonarchimedean conclusions and exceptional classification for the characteristic-p warning.
 
-*Needs:* [The power map z ↦ z^d on the projective line](#027a-the-power-map-z--zd-on-the-projective-line); [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Empty classical Julia set at good reduction](#234-empty-classical-julia-set-at-good-reduction); [Gauss Julia set at good reduction](#268-gauss-julia-set-at-good-reduction); [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3.
+*Needs:* [The power map z ↦ z^d on the projective line](#027a-the-power-map-z--zd-on-the-projective-line); [Good reduction implies `G_{F,v}` = log ‖·‖_v](#237-good-reduction-implies-g_fv--log-_v); [Good reduction gives `µ_{f,v}` = `δ_{ζ_{0,1}}`](#277-good-reduction-gives-µ_fv--δ_ζ_01); [Empty classical Julia set at good reduction](#234-empty-classical-julia-set-at-good-reduction); [Gauss Julia set at good reduction](#268-gauss-julia-set-at-good-reduction); [Complex canonical measure comparison and support](#280-complex-canonical-measure-comparison-and-support); [Classical exceptional-set dichotomy](#226-classical-exceptional-set-dichotomy); PDE Layer 3 (§§3.2–3.4).
 
 ([Benedetto2010](#benedetto-aws-2010), Proposition 4.22, p.39 and Proposition 6.23, p.68 — Computes the contrasting classical and Berkovich good-reduction behavior; [DKYv2](#demarco-krieger-ye-2020), §2.4, p.9 — Legendre Lattès specialization and local canonical-measure normalization; this consuming family is not a proof of the general rational-map theorem.)
 
@@ -4452,11 +4452,11 @@ Prove `noRationalFourCycle`: there are no c, x ∈ ℚ such that x has exact per
 
 f_c(z) = z² + c with c ∈ ℚ; exact period is Mathlib's `Function.minimalPeriod` of f_c on ℚ (0 for non-periodic points).
 
-A rational point of exact period 4 is a rational point of Φ*₄(x, c) = 0 (Exact period n implies formal period n; Φ*₄ = Morton's degree-12 Φ₄, The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c). Put w = x + f²(x) = x⁴ + 2cx² + x + c + c² ∈ ℚ; the function field of Φ₄ = 0 is ℚ(w, Δ) with Δ² = (w⁴ − 1)(w² + 2w − 1) and x = w/2 ± Δ/(2(w³ − w)) (Morton 1998, Proposition 2); with u = −(w + 1)/(w − 1) and v = (u + 1)³Δ/4 one gets the curve v² = u(u² + 1)(1 + 2u − u²) (Proposition 3), a model of X₁(16). The rational points of v² = u(u² + 1)(1 + 2u − u²) are exactly (0, 0), (±1, ±2) and the point at infinity: this is the declared supplier gap `gap:x1-16-rational-points` of the EffectiveDiophantineMethods contract (Morton 1998, proof of Theorem 4, attributing the list to Washington). The affine curve Φ₄(x, c) = 0 is nonsingular over ℂ ([3.73 Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible) with d = 2, n = 4), so the ideal (Φ₄, ∂Φ₄/∂x, ∂Φ₄/∂c) is the unit ideal of ℂ[x, c], hence of ℚ[x, c], since an identity 1 = aΦ₄ + b∂Φ₄/∂x + e∂Φ₄/∂c with complex polynomial coefficients is a solvable linear system over ℚ (ℂ is faithfully flat over ℚ). Hence every rational point (x, c) is a degree-one place of the function field ℚ(x, c) = ℚ(w, Δ), and Morton's divisor computation (proof of Theorem 4) shows that the six degree-one places are poles of x or c, so no finite (x, c) is rational.
+A rational point of exact period 4 is a rational point of Φ*₄(x, c) = 0 (Exact period n implies formal period n; Φ*₄ = Morton's degree-12 Φ₄, The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c). Put w = x + f²(x) = x⁴ + 2cx² + x + c + c² ∈ ℚ; the function field of Φ₄ = 0 is ℚ(w, Δ) with Δ² = (w⁴ − 1)(w² + 2w − 1) and x = w/2 ± Δ/(2(w³ − w)) (Morton 1998, Proposition 2); with u = −(w + 1)/(w − 1) and v = (u + 1)³Δ/4 one gets the curve v² = u(u² + 1)(1 + 2u − u²) (Proposition 3), a model of X₁(16). The rational points of v² = u(u² + 1)(1 + 2u − u²) are exactly (0, 0), (±1, ±2) and the point at infinity: this is EffectiveDiophantineMethods §3.30 (Morton 1998, proof of Theorem 4, attributing the list to Washington). The affine curve Φ₄(x, c) = 0 is nonsingular over ℂ ([3.73 Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible) with d = 2, n = 4), so the ideal (Φ₄, ∂Φ₄/∂x, ∂Φ₄/∂c) is the unit ideal of ℂ[x, c], hence of ℚ[x, c], since an identity 1 = aΦ₄ + b∂Φ₄/∂x + e∂Φ₄/∂c with complex polynomial coefficients is a solvable linear system over ℚ (ℂ is faithfully flat over ℚ). Hence every rational point (x, c) is a degree-one place of the function field ℚ(x, c) = ℚ(w, Δ), and Morton's divisor computation (proof of Theorem 4) shows that the six degree-one places are poles of x or c, so no finite (x, c) is rational.
 
-*Needs:* [Exact period n implies formal period n](#355-exact-period-n-implies-formal-period-n); [The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c](#328-the-dynatomic-polynomial-φₙx-c-of-the-family-xd--c); [Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible); `gap:x1-16-rational-points`; `Function.minimalPeriod`.
+*Needs:* [Exact period n implies formal period n](#355-exact-period-n-implies-formal-period-n); [The dynatomic polynomial Φ*ₙ(x, c) of the family x^d + c](#328-the-dynatomic-polynomial-φₙx-c-of-the-family-xd--c); [Y₁(n) over ℂ is smooth and irreducible](#373-y₁n-over-ℂ-is-smooth-and-irreducible); EffectiveDiophantineMethods §3.30; `Function.minimalPeriod`.
 
-([morton98](#morton98), §2, Theorem 4, printed p. 93 — The statement; [morton98](#morton98), §2, proof of Theorem 4, printed p. 93 — The point list declared as the supplier gap on X₁(16); [fps95](#fps95), §1, p. 2 — [26] = Morton, Arithmetic properties II (Acta Arith. 87 (1998)).)
+([morton98](#morton98), §2, Theorem 4, printed p. 93 — The statement; [morton98](#morton98), §2, proof of Theorem 4, printed p. 93 — The point list on X₁(16), supplied by EffectiveDiophantineMethods §3.30; [fps95](#fps95), §1, p. 2 — [26] = Morton, Arithmetic properties II (Acta Arith. 87 (1998)).)
 
 **Endpoint checks.** For every c tested by Hutz 2015 (heights up to 10⁶) no rational 4-cycle occurs.
 
@@ -4805,11 +4805,11 @@ Let c ∈ ℚ. (1) z² + c has rational points of period 1 and of period 2 iff c
 
 f_c(z) = z² + c with c ∈ ℚ; exact period is Mathlib's `Function.minimalPeriod` of f_c on ℚ (0 for non-periodic points).
 
-(1) By Rational points of period 1, 2, 3 for z² + c, c = 1/4 − ρ² = −3/4 − σ² with σ ≠ 0; this conic has the rational point (ρ, σ) = (1, 0), and µ = (1 − ρ)/σ parametrises it: ρ = −(µ² + 1)/(µ² − 1), σ = 2µ/(µ² − 1). (2) With period 1 and 3: (τ, 2τ(τ + 1)ρ) lies on y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 (a model of X₁(18)); with period 2 and 3: (τ, 2τ(τ + 1)σ) lies on y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 (X₁(13)). Each of these genus-2 curves has exactly six rational points, the two at infinity and (−1, ±1), (0, ±1): these are the declared supplier gaps `gap:x1-18-rational-points` and `gap:x1-13-rational-points` of the EffectiveDiophantineMethods contract. These points have τ ∈ {0, −1}, excluded.
+(1) By Rational points of period 1, 2, 3 for z² + c, c = 1/4 − ρ² = −3/4 − σ² with σ ≠ 0; this conic has the rational point (ρ, σ) = (1, 0), and µ = (1 − ρ)/σ parametrises it: ρ = −(µ² + 1)/(µ² − 1), σ = 2µ/(µ² − 1). (2) With period 1 and 3: (τ, 2τ(τ + 1)ρ) lies on y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 (a model of X₁(18)); with period 2 and 3: (τ, 2τ(τ + 1)σ) lies on y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 (X₁(13)). Each of these genus-2 curves has exactly six rational points, the two at infinity and (−1, ±1), (0, ±1): for X₁(18) this is EffectiveDiophantineMethods §3.31; for X₁(13) it is EisensteinIdealAndRationalTorsion §8.6 on the model y′² + (x³ + x² + 1)y′ = x² + x of EisensteinIdealAndRationalTorsion §8.1, whose six rational cusps the substitution y = 2y′ + x³ + x² + 1 carries to these six points. These points have τ ∈ {0, −1}, excluded.
 
-*Needs:* [Rational points of period 1, 2, 3 for z² + c](#375-rational-points-of-period-1-2-3-for-z²--c); `gap:x1-13-rational-points`; `gap:x1-18-rational-points`; `Function.minimalPeriod`.
+*Needs:* [Rational points of period 1, 2, 3 for z² + c](#375-rational-points-of-period-1-2-3-for-z²--c); EisensteinIdealAndRationalTorsion §§8.1, 8.6; EffectiveDiophantineMethods §3.31; `Function.minimalPeriod`.
 
-([poonen95](#poonen95), §2, Theorem 2, p. 5 — Part (2); [poonen95](#poonen95), §2, proof of Theorem 2, p. 6 — The two point lists declared as supplier gaps on X₁(13) and X₁(18).)
+([poonen95](#poonen95), §2, Theorem 2, p. 5 — Part (2); [poonen95](#poonen95), §2, proof of Theorem 2, p. 6 — The point lists on X₁(13) and X₁(18), the latter supplied by EffectiveDiophantineMethods §3.31.)
 
 **Endpoint checks.** c = −29/16 has a 3-cycle and no rational fixed point or 2-cycle (Figure 1 of Poonen 1995).
 
@@ -5035,7 +5035,7 @@ For z²+c, Φ₂*(z,c)=z²+z+c+1 has the fixed root z=−1/2 when c=−3/4: form
 
 ### Dependencies
 
-Layers 0–2; AlgebraicCurves Layers 0–3, 6–8, 11–12; ConformalMapping L4; EffectiveDiophantineMethods §0.11, Layer 3 and Layer 4 for finite bounded-height supersets and rational-point theorems, with their rank and local-data hypotheses.
+Layers 0–2; AlgebraicCurves Layers 0–3, 6–8, 11–12; ConformalMapping L4; EffectiveDiophantineMethods §0.11, Layer 3 and Layer 4 for finite bounded-height supersets and rational-point theorems, with their rank and local-data hypotheses; EisensteinIdealAndRationalTorsion §§8.1, 8.6 for the rational points of X₁(13).
 
 ## Layer 4: Adelic equidistribution and dynamical pairings
 
@@ -10334,15 +10334,17 @@ Mordell–Weil certificates for two genus-2 Jacobians: (a) for C₀(5): y² = x�
 
 Consume EffectiveDiophantineMethods §3.26 with its explicit arithmetic-data hypotheses. For E11: y² + y = x³ − x² the supplied torsion subgroup is {O, (0, 0), (0, −1), (1, 0), (1, −1)} ≅ ℤ/5; the additional premise rank E11(ℚ)=0 makes this the complete list E11(ℚ). This rank premise is independent of rank J(C₁(3₂))(ℚ)≤1. The other complete lists are: E15: y² + xy + y = x³ + x² has {O, (0, 0), (−1, 0), (0, −1)}; E17: y² + xy + y = x³ − x² − x has {O, (0, 0), (1, −1), (0, −1)}; E24: y² = x³ − x² + x has {O, (0, 0), (1, 1), (1, −1)}; E40: y² = x³ − 2x + 1 has {O, (0, ±1), (1, 0)}; Morton's Y² = 4X³ − 11X² + 8X has exactly the points ∞, (0, 0), (1, ±1), (2, ±2); for these five models consume the rank-zero and torsion conclusions under the supplier’s stated descent and reduction-data hypotheses. E11’s separate rank datum is retained by §§3.84–3.85, 3.89 and the bound in §3.14; §3.88 uses only the Morton model.
 
-### From TauCetiRoadmap.EffectiveDiophantineMethods — declared gaps (genus-2 modular point lists)
+### From TauCetiRoadmap.EffectiveDiophantineMethods — §§3.30–3.31
 
-EffectiveDiophantineMethods Layer 3 states complete rational-point lists for the elliptic curves of §3.26 and the genus-2 curves C₀(5) and C₁(3₂) of §§3.27–3.28, but not for the three genus-2 modular curves that the quadratic cycle and type reductions above require. Each is a single complete point list on an explicit model; the descent and torsion computation that certify it belong to the supplier.
+Consume EffectiveDiophantineMethods §3.30 and §3.31 under the explicit arithmetic-data hypotheses stated there, as its §3.26 and §3.27 are consumed above. Their rank bound rank J(ℚ) ≤ 0 is an algebraic descent bound from the x − T descent of its §3.23 on supplied tables, a datum in the sense of its §3.21, which admits no bound resting on an unproved hypothesis; the rank-one bound of its §3.27, which §3.58 above uses, is of the same kind. §§3.57 and 3.77 above therefore carry no rank hypothesis, as §3.85 above says of the C₀(5) list, unlike the rank premises §3.85 keeps for E11, C₁(3₂) and X₀^dyn(6).
 
-What EffectiveDiophantineMethods must provide (gap:x1-16-rational-points): the rational points of the genus-2 curve v² = u(u² + 1)(1 + 2u − u²) over ℚ, a model of X₁(16), are exactly (0, 0), (±1, ±2) and the single point at infinity of its smooth projective model (Washington's determination, as used in Morton 1998, Proposition 3 and the proof of Theorem 4, printed p. 93). Consumed by §3.57.
+§3.30: the rational points of the genus-2 curve v² = u(u² + 1)(1 + 2u − u²) over ℚ, a model of X₁(16), are exactly (0, 0), (±1, ±2) and the single point at infinity of its smooth projective model (Washington's determination, as used in Morton 1998, Proposition 3 and the proof of Theorem 4, printed p. 93). Consumed by §3.57.
 
-What EffectiveDiophantineMethods must provide (gap:x1-13-rational-points): the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 over ℚ, a model of X₁(13), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(13) are its cusps). Consumed by §3.77.
+§3.31: the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 over ℚ, a model of X₁(18), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(18) are its cusps). Consumed by §3.77.
 
-What EffectiveDiophantineMethods must provide (gap:x1-18-rational-points): the rational points of the genus-2 curve y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1 over ℚ, a model of X₁(18), are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(18) are its cusps). Consumed by §3.77.
+### From TauCetiRoadmap.EisensteinIdealAndRationalTorsion — §§8.1, 8.6
+
+Consume §8.6 with the model of §8.1: X₁(13)(ℚ) consists of its six rational cusps, which on the model y′² + (x³ + x² + 1)y′ = x² + x of §8.1, identified with X₁(13) over ℚ, are (0, 0), (0, −1), (−1, 0), (−1, −1) and the two points at infinity. The substitution y = 2y′ + x³ + x² + 1 carries this model to the genus-2 curve y² = x⁶ + 2x⁵ + x⁴ + 2x³ + 6x² + 4x + 1 and these cusps to (0, ±1), (−1, ±1) and the two points at infinity, so the rational points of that curve are exactly (−1, ±1), (0, ±1) and the two points at infinity of its smooth projective model (Poonen 1995, proof of Theorem 2, p. 6: the six rational points of X₁(13) are its cusps). Consumed by §3.77.
 
 ### From TauCetiRoadmap.EffectiveDiophantineMethods — Layer 3
 
@@ -10517,9 +10519,9 @@ Consume §1.1, the `Northcott` instances for `Projectivization.mulHeight` and `P
 
 Consume §6.37, `projectiveWeilHeight`, `projectivePowerMap`, their affine and infinity computation rules, the compositional iterate formula and `powerMapCanonicalHeight_eq`. The general rational-map constructor here retains arbitrary characteristic; its characteristic-zero projective action is this supplier's map. Its power-height and algebraic torsion tests are consumed as that section's computations.
 
-### From TauCetiRoadmap.PDE — Lane C
+### From TauCetiRoadmap.PDE — Layer 3, §§3.2–3.4
 
-Consume Lane C, targets 13–15, for the classical Euclidean harmonic and potential-theory input, with Mathlib’s Laplacian sign. The sphere distributional Laplacian, Riesz measures and logarithmic singularities are constructed in Layer 2 on the stated domain of potentials.
+Consume Layer 3, §§3.2–3.4 (C13–C15), for the classical Euclidean harmonic and potential-theory input, with Mathlib’s Laplacian sign. The sphere distributional Laplacian, Riesz measures and logarithmic singularities are constructed in Layer 2 on the stated domain of potentials.
 
 ### From Mathlib and Tau Ceti
 

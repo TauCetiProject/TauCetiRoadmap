@@ -1209,9 +1209,10 @@ singular diagonal is not treated as a continuous kernel. *Needs:* §§9.1–9.2.
 ### 9.4 Equilibrium measures and capacity
 
 Develop the variational characterization: the effective potential `V(x) - 2∫ log|x-y| dμ(y)` of the
-minimizer `μ` equals the equilibrium constant `C` for `μ`-almost every `x` and exceeds `C` at every
-`x` outside the support (AGZ Lemma 2.6.2(e), (2.6.9)–(2.6.10), printed p. 73). Define logarithmic
-capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer as
+minimizer `μ` equals the equilibrium constant `C` for `μ`-almost every `x` and is at least `C` at
+every `x` outside the support (AGZ Lemma 2.6.2(e), (2.6.9)–(2.6.10), printed p. 73; see
+the [authors' errata](https://www.wisdom.weizmann.ac.il/~zeitouni/cormat.pdf#page=1), items 19–20).
+Define logarithmic capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer as
 `semicircleReal 0 1` and evaluate its energy and normalization constants. *Needs:* §9.2, §3.3.
 
 **Checks.**
@@ -1219,7 +1220,7 @@ capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer 
 - `∫ log|x-y| d semicircleReal 0 1 (y) = x²/4 - 1/2` on `[-2,2]`, so the effective potential of
   `V = x²/2` is the constant `1` there.
 - At `x = 3`, outside the support, the effective potential is
-  `1 + 3√5/2 - 2 log((3+√5)/2) ≈ 2.429 > 1`, the strict inequality of (2.6.10).
+  `1 + 3√5/2 - 2 log((3+√5)/2) ≈ 2.429 > 1`; the bound is strict in this Gaussian example.
 - The interval `[-2,2]` has capacity `1` (length over `4`); a point has capacity `0`.
 - `cap(cE) = c · cap(E)` for `c > 0`, so `cap [0,1] = 1/4`, and a finite set has capacity `0`;
   a capacity defined as the energy minimum itself, not its exponential, would not scale
