@@ -2,7 +2,9 @@ import Mathlib
 
 /-! # Finite parking-polynomial signatures
 
-These are finite-alphabet source conventions and symmetry targets. The stable
+These are finite-alphabet source conventions and symmetry targets. The README
+specifies the rational power-sum substitutions and coefficient inversions;
+these signatures encode only the finite parking-word part. The stable
 modified Macdonald basis, plethystic operators, partial-path representation and
 compositional shuffle theorem require the carriers and proofs in README; they
 are not claimed to be available at the pins. Labels in Fin m encode 1,...,m.

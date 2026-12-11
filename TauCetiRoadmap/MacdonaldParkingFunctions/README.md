@@ -15,8 +15,8 @@ creation-operator expression, not an individual basis polynomial.
 | Stable ring, Schur basis, elementary/complete/power sums, Hall form | RepresentationTheory/SchurWeyl §7.5 |
 | Stable monomial basis and completion | SymmetricFunctions §§1.1,1.4 |
 | Rational power-sum presentation and algebra-map extensionality | RepresentationTheory/SchurWeyl §7.5 |
-| Complete/elementary identities and degreewise exponential | SymmetricFunctions §§2.1,4.3–4.5, with the explicit substitutions below |
-| Integral Macdonald form J and its hook factor | DAHAQuantumInvariants §1.2; only the definition and generic nonzero factor are consumed |
+| Complete/elementary identities and degreewise exponential | SymmetricFunctions §§1.4,4.3–4.5, with the explicit substitutions below |
+| Integral Macdonald form J and its hook factor | DAHAQuantumInvariants §1.2; only the definition is consumed, read over F; the hook factor is proved nonzero here |
 | QSym and fundamental functions | SymmetricFunctions §§5.1–5.3 |
 | Stable monic Macdonald P, skew/Cauchy and parameter involution | MacdonaldPolynomials §§1.2,2.1–2.2 |
 | Closed Macdonald Pieri and stable Hall norm | DoubleAffineHeckeAlgebras §3.2 |
@@ -39,8 +39,10 @@ mentioned in DAHAQuantumInvariants §3.2 does not define this basis.
 ## Conventions
 
 Write n(μ)=Σ_i(i−1)μ_i. Use J_μ of DAHAQuantumInvariants §1.2;
-its h_μ is written c_μ here. Only J_μ=c_μP_μ and c_μ≠0 over F are
-consumed, not its polynomial-integrality theorem. Define the modified basis by
+its h_μ is written c_μ here. Consume only J_μ=c_μP_μ, read over F,
+not its polynomial-integrality theorem. Prove c_μ≠0 in F here: each factor
+1−q^a t^(l+1) is nonzero because l+1≥1 and q,t are algebraically
+independent; their finite product is nonzero. Define the modified basis by
 
 `Htilde_μ[X;q,t]=t^n(μ) J_μ[X/(1−t⁻¹);q,t⁻¹]`.
 
@@ -52,7 +54,7 @@ not require polynomial integrality or Haiman positivity.
 Λ_F≃F[p₁,p₂,…], with deg p_k=k for k≥1. Every bracket here is the
 unique F-algebra map defined by its displayed images of these generators;
 coefficients of the outer symmetric function are fixed. No λ-ring structure
-on F or F[z^{±1}] is assumed. Use these images:
+on F or F[z^(±1)] is assumed. Use these images:
 
 | Alphabet | Image of p_k, k≥1 |
 | --- | --- |
@@ -73,7 +75,7 @@ geometric alphabet 1/(1−u), for a monomial u, contributes 1/(1−u^k)
 where that denominator is a unit in the specified target. An integer
 multiplicity is kept as a multiplicity, not raised to the k-th power.
 For instance p_k[X+y_i]=p_k+y_i^k. The targets for operator substitutions
-are Λ_F[y₁,…,y_l,z^{±1}], or the explicitly localized/degreewise-completed
+are Λ_F[y₁,…,y_l,z^(±1)], or the explicitly localized/degreewise-completed
 rings needed by the displayed denominator or exponential. In particular,
 1−t^(−k) and q^k−1 are nonzero in F; the inverse modified-basis
 substitution sends p_k to (1−t^(−k))p_k.
@@ -82,11 +84,14 @@ Prove existence, uniqueness, composition and finite-alphabet compatibility
 from that polynomial presentation. Extend each map degreewise to the
 completion only where the required coefficient is a finite sum. The
 coefficient inversion q↦q⁻¹,t↦t⁻¹ is a separate semilinear operation;
-it does not change the rule that a bracket fixes the outer F coefficients.
+the t-only inversion in J_μ[⋯;q,t⁻¹] fixes q and is distinct from it.
+It does not change the rule that a bracket fixes the outer F coefficients.
 Exp[zX]=Σ_m z^m h_m[X] and Exp[−zX]=Σ_m(−z)^m e_m[X].
 These complete/elementary identities use SymmetricFunctions, with the
-explicit generator maps above. GHT Introduction (I.1) and §1 (1.8) spell
-out precisely this power-sum interpretation over Q(q,t).
+explicit generator maps above. GHT Introduction (I.1), printed pp. 1–2,
+and Carlsson–Mellit §2.1, p. 3, give this power-sum interpretation over
+Q(q,t). GHT §1 (1.8), printed p. 9, instead defines D_k and D_k*;
+its following displayed substitution explains their power-sum reading.
 
 Prove the modified-basis transpose/parameter identity
 `Htilde_μ[X;q,t]=Htilde_(μ′)[X;t,q]`. Transport the supplied P/Q duality
