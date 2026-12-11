@@ -1,18 +1,22 @@
 module
 
 public import Mathlib
+public import TauCeti.AlgebraicGeometry.LocalModel.StandardChain
 
 /-!
 # Geometric Satake and fusion, part II: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It states the
 roadmap's headline theorems against the pinned Mathlib and Tau Ceti whenever every carrier in a
-statement exists at the pins or is a simple definition on native objects. None of the headline
-theorems is statable at the pins, so this file declares nothing. Mathlib and Tau Ceti carry no
-affine Grassmannian or affine flag variety as an ind-scheme, no Witt-vector or twisted loop group,
-no parahoric group scheme, no Schubert variety, no lattice-chain incidence subscheme of a product
-of Grassmannians, no v-sheaf or kimberlite, and no nearby-cycle functor at the pins; every
-headline below mentions at least one of them. Tau Ceti's loop groups are the equal-characteristic
+statement exists at the pins or is a simple definition on native objects. One headline is
+statable at the pins and is stated below: the flatness of the standard `GL` lattice-chain
+incidence model of §2.5, on Tau Ceti's `TauCeti.AlgebraicGeometry.standardChainScheme`, the
+transition scheme (`TauCeti.AlgebraicGeometry.transitionScheme`) of a standard periodic lattice
+chain in a finite product of Grassmannian schemes. Mathlib and Tau Ceti carry no affine
+Grassmannian or affine flag variety as an ind-scheme, no Witt-vector or twisted loop group, no
+parahoric group scheme, no affine Schubert variety, no symplectic lattice-chain incidence model,
+no v-sheaf or kimberlite, and no nearby-cycle functor at the pins; every other headline below
+mentions at least one of them. Tau Ceti's loop groups are the equal-characteristic
 ones of an affine group over a ring (`TauCeti.HopfAlgebra.loopGroup`,
 `TauCeti.HopfAlgebra.positiveLoopGroup`, their polynomial versions and the ind-affine presentation
 by pole-bounded pieces), with presheaves of left cosets (`TauCeti.CategoryTheory.cosetPresheaf`)
@@ -27,12 +31,14 @@ The headline theorems and the carriers each lacks:
   Grassmannians, their schematic Schubert closures and the companion twisted affine flags.
 * The auxiliary prime-to-`p` Hodge cover (§1.5): local cocharacter data, reflex fields and
   parahoric levels on the reductive-group carriers.
-* Flatness of the standard `GL` and `GSp` lattice-chain incidence models (§2.5): the closed
-  incidence subscheme over `O_F` of a finite product of Grassmannian schemes, cut out by the
-  transition and periodicity conditions and, for `GSp`, the annihilator conditions.
+* Flatness of the standard `GSp` lattice-chain incidence model, and the identification of the
+  standard `GL` and `GSp` models with the flat closures of their generic diagonals (§2.5): the
+  `GSp` incidence subscheme cut out by the annihilator conditions between dual lattices, and the
+  diagonal morphism from the Grassmannian over the fraction field to the `GL` incidence scheme.
+  The flatness of the `GL` model is stated below.
 * Closed polynomial Hodge, Weyl-lattice, restriction-of-scalars and tame symplectic model
   embeddings and the period-total embedding (§§2.1–2.4, 2.6–2.7): the polynomial local models and
-  the lattice-chain incidence models.
+  the symplectic lattice-chain incidence models.
 * The canonical local model in the classical abelian-type range, normalization of integral Hodge
   images and good embeddings cut out by descent endomorphisms (§§3.1–3.3): integral local-model
   v-sheaves and their scheme comparison morphisms.
@@ -63,8 +69,24 @@ The nondegeneracy of the trace symplectic form on a finite separable restriction
 rather than a headline, so it stays in the README as a target with its Checks.
 -/
 
+public section
+
+universe u
+
 namespace TauCetiRoadmap.GeometricSatakeAndFusionPartII
 
--- No headline theorem is statable at the pins; see README.md.
+/-- **Flatness of the standard `GL` lattice-chain incidence model** (§2.5). Let `O` be the ring of
+integers of a finite extension of `ℚ_p`, given as a complete discrete valuation ring of
+characteristic zero with finite residue field, and let `π` be a uniformizer. For a strictly
+increasing `a : Fin r → Fin h` with `r ≥ 1`, the standard periodic lattice chain
+`Λ_(a 0) ⊋ ⋯ ⊋ Λ_(a (r-1)) ⊋ π Λ_(a 0)` in `O^h` and a quotient rank `q ≤ h` (subspaces of rank
+`d = h - q`), the incidence scheme `TauCeti.AlgebraicGeometry.standardChainScheme O π q a` is flat
+over `O`. -/
+theorem flat_standardChainScheme_hom {O : Type u} [CommRing O] [IsDomain O]
+    [IsDiscreteValuationRing O] [CharZero O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
+    [Finite (IsLocalRing.ResidueField O)] {π : O} (hπ : Irreducible π) {h r : ℕ} [NeZero r]
+    {q : ℕ} (hq : q ≤ h) {a : Fin r → Fin h} (ha : StrictMono a) :
+    AlgebraicGeometry.Flat (TauCeti.AlgebraicGeometry.standardChainScheme O π q a).hom := by
+  sorry
 
 end TauCetiRoadmap.GeometricSatakeAndFusionPartII
