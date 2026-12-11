@@ -437,6 +437,11 @@ and a weak equivalence of monoids `A ⟶ B`, suppose that for every cofibrant le
 restriction form a Quillen equivalence between left `A`-modules and left `B`-modules. (Schwede–Shipley,
 Thm 4.3.)
 
+*Proof route.* For the first assertion, apply §4.3.1 to `R`-modules under `⊗_R`, a combinatorial model
+category and a symmetric monoidal category in which `⊗_R` satisfies the pushout-product axiom and the monoid
+axiom, by §4.2.1; §4.1.2 and the route of §4.3.1 use these two axioms but not the unit axiom, which §4.2.1
+gives `R`-modules only when `R` or the unit of `V` is cofibrant. (Hovey 1998, proof of Thm 3.1.)
+
 *Needs:* §4.2.1, §4.3.1; Part ModelCategories §2.2.1.
 
 ### 4.4 Sifted homotopy colimits
