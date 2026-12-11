@@ -345,6 +345,67 @@ comparison remain explicit suppliers, not consequences of the maintained
 finite-dimensionality predicate. Source: Arakawa–Kawasetsu, Definition2.1
 and Theorem2.2. This geometric route does not require tensor products.
 
+4.0c Construct the canonical decreasing Li filtration for any complex formal
+VA and weak module M: E_p(M) is spanned by
+u¹_(−1−k₁)⋯uʳ_(−1−kᵣ)m with all k_i≥0 and Σk_i≥p, using all states
+and m∈M; set E_p(M)=M for p≤0. For V use its adjoint module. Prove
+decreasingness, translation E_p(V)→E_(p+1)(V), and the mode estimates
+u_(n)E_s(M)⊆E_(r+s−n−1)(M) for u∈E_r(V), with the stronger
+E_(r+s−n)(M) bound for n≥0. Prove E₁(M)=C₂(M), not merely an inclusion.
+
+On gr_E(V)=⊕_(p≥0)E_p(V)/E_(p+1)(V), descend the (−1)-product to a
+commutative unital associative algebra, translation to a derivation of degree1,
+and the nonnegative products to a Poisson vertex algebra. Its n-th product
+has Li degree r+s−n; negative target degrees are zero. Prove eventual mode
+truncation, sesquilinearity, Leibniz, skew and Jacobi on the actual quotients.
+If using λ-brackets, prove [a_λb]=Σ_(n≥0)λ^n(a_(n)b)/n! and its
+compatibility with the mode identities; truncation makes this a polynomial.
+Identify Li degree zero with R_V as a Poisson algebra using the descended
+(−1)-product and zero mode. This degree is distinct from conformal weight0.
+Build naturality for VA morphisms and the induced gr_E(V)-module action on
+gr_E(M). Source: Li, Definition2.7, Proposition2.11, Theorem2.12,
+Proposition2.13, Corollary3.6 and Proposition3.8.
+
+Compare the maintained vacuum-word filtration with this all-state definition,
+then its fixed-weight external direct sum with gr_E(V) in the matched CFT
+specialization. Preserve the bidegrees: product adds Li and conformal degrees,
+translation shifts both by1, and the n-th Poisson mode has conformal degree
+N+M−n−1. Use Foundations/Filtered/LiAssociatedGraded.lean,
+LiGradedAlgebra.lean, LiPoissonVertexAlgebra.lean and LiC2Bridge.lean.
+The source `liZerothQuotientEquivC2` is linear; prove algebra/bracket
+compatibility separately, including the zero-conformal-weight edge case.
+Finite weight slices are a specialization, not a hypothesis of the generic
+Li filtration theorem. Use the canonical field/mode comparison of0.2a and
+the shared Poisson-vertex APIs rather than creating another VA carrier.
+
+4.0d Construct the natural differential-algebra map
+arcAlgebra ℂ R_V→gr_E(V), sending the order-r jet of [u] to
+∂^r([u])/r!. Consume [JetSchemesAndArcSpaces](../JetSchemesAndArcSpaces/README.md)
+0.2,1.1–1.5,2.4 for
+Hasse–Schmidt jets, arbitrary-algebra arc direct limits and translation.
+Prove the source/target presentation and coordinate normalization, relation
+descent and naturality; a finite-jet algebra map is not an asserted
+differential map on a fixed truncation. On the arc algebra construct or
+consume the generic Poisson-vertex extension of the base Poisson algebra:
+order-zero zero-products are the base brackets, positive products vanish,
+and translation/Leibniz determine derivative and polynomial products.
+Prove well-definedness on presentation relations and compatibility of the
+arc-to-Li map on all products, not just on generators. The source
+InfiniteLiPoisson.lean comparison takes a supplied arc Poisson-vertex
+structure and its normalization; it does not itself prove this generic
+existence theorem. Generic jet/arc constructions remain on their canonical
+supplier carriers; this target owns their VOA comparison.
+
+Prove gr_E(V) is generated as a differential algebra by Li degree zero,
+using Li Lemma4.2 and Corollary4.3. Deduce the generic arc-to-Li map is
+surjective over ℂ, without a C₂-cofiniteness or classical-freeness assumption.
+Treat injectivity/classical freeness as a separate theorem for each stated
+class of VOAs. A presentation map or a Hilbert-series bound does not establish
+it. For a finite graded dimension argument supply a proved graded surjection,
+finite pieces, matching bidegrees and equality of dimensions. Source
+ClassicalFreeness.lean constructs the presentation map; inspect the separate
+generation and no-extra-relations providers before specializing it.
+
 4.1 For a C₂-cofinite nonnegatively graded VOA, prove finite Zhu dimension,
 finitely many ordinary simple types, finite length, finite generation and the
 needed module-cofiniteness results. Prove both directions between all
@@ -741,6 +802,11 @@ supplies the whole analytic tensor theorem.
   filtered-Zhu quantization theorem feeds4.2c; it is not needed to choose the
   common MLDE for already supplied analytic blocks. Actual ordinary trace
   inclusion in5.1b still requires its convergence and module comparisons.
+- 4.0c uses formal VA/weak-module identities and quotient APIs before Zhu
+  induction or genus-one theory. 4.0d consumes canonical Hasse–Schmidt/arc
+  suppliers and Li degree-zero generation. Classical freeness is downstream
+  of its proved surjection and is not a prerequisite for the Li Poisson
+  structure, C₂ quotient comparison, or common-MLDE branch.
 - Genus-one intertwiner blocks and the Verlinde/nonzero-fusing suppliers of
   10.0 precede duality in 10.1. Categorical S identification follows duality.
 
@@ -835,7 +901,22 @@ using it as associated-graded data. A full vertex-Poisson or associated-variety
 comparison requires its additional mode and filtration proofs, not just this
 algebra structure.
 
+For4.0c–4.0d, LiPoissonVertexAlgebra.lean supplies the genuine graded
+Poisson-vertex laws without classical freeness. LiC2Bridge.lean supplies
+E₁=C₂ and degree-zero mode formulas, with their weight-edge hypotheses.
+InfiniteLiPoisson.lean supplies an actual Poisson-vertex morphism from a
+normalized source structure. Compare all quotient and jet maps, retaining
+the divided-translation convention. The generic generation theorem is Li
+Corollary4.3; source support for a presentation-level map alone does not
+replace it or an injectivity theorem.
+
 ## References
+
+- Li, *Abelianizing vertex algebras*,
+  [math/0409140v1](https://arxiv.org/abs/math/0409140v1), Definition2.7,
+  Proposition2.11, Theorem2.12, Proposition2.13, Corollary3.6,
+  Proposition3.8, Lemma4.2 and Corollary4.3. The generic decreasing
+  filtration is distinct from the good increasing filtration of Theorem2.5.
 
 - Arakawa–Kawasetsu, *Quasi-lisse vertex algebras and modular linear
   differential equations*, [1610.05865v4](https://arxiv.org/abs/1610.05865v4),
