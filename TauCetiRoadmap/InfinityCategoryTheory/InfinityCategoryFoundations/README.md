@@ -1806,8 +1806,8 @@ operations commute with fiber products (§2.0.1 for coproducts).
 the exponentiation of Kan fibrations, §1.1). Let `(X₀₁; X₀, X₁; X)` be a homotopy pullback square of Kan complexes and
 `K` a simplicial set. Then `(Fun(K, X₀₁); Fun(K, X₀), Fun(K, X₁); Fun(K, X))` is a homotopy pullback square. The
 route: by §2.1.14 the morphism `θ : X₀₁ ⟶ X₀ ×ʰ_X X₁` is a weak homotopy equivalence of Kan complexes (§2.1.2), hence
-a homotopy equivalence; `Fun(K, −)` preserves homotopy equivalences and limits, and `Fun(K, X₀ ×ʰ_X X₁) ≅ Fun(K, X₀)
-×ʰ_{Fun(K, X)} Fun(K, X₁)` by exchanging `K` and `Δ[1]`; apply §2.1.14 again.
+a homotopy equivalence; `Fun(K, −)` preserves homotopy equivalences and limits, and
+`Fun(K, X₀ ×ʰ_X X₁) ≅ Fun(K, X₀) ×ʰ_{Fun(K, X)} Fun(K, X₁)` by exchanging `K` and `Δ[1]`; apply §2.1.14 again.
 
 *Needs:* §1.1 (tag 00TN), §2.1.2, §2.1.14; Tau Ceti `SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`.
 
@@ -2287,8 +2287,8 @@ tag 04HL). Let `f : X → Y` be a Kan fibration of simplicial sets and `n ≥ 0`
 only if `π₀(f)` is surjective and the relative diagonal `δ_{X/Y} : X → X ×_Y X` is `(n − 1)`-connective.
 Consequently `f` is a weak homotopy equivalence if and only if `π₀(f)` is surjective and `δ_{X/Y}` is a weak
 homotopy equivalence. The route: when `π₀(f)` is surjective every fiber of `f` is a fiber of the first projection
-`q : X ×_Y X → X`, so `f` is `n`-connective if and only if `q` is; apply transitivity (Part KanQuillen §4.1.2) to `q
-∘ δ_{X/Y} = id`.
+`q : X ×_Y X → X`, so `f` is `n`-connective if and only if `q` is; apply transitivity (Part KanQuillen §4.1.2) to
+`q ∘ δ_{X/Y} = id`.
 
 *Needs:* ModelCategoryTheory, Part KanQuillen §4.1.1, §4.1.2, §4.2.1.
 
@@ -4561,8 +4561,8 @@ the first and last summands are the images of `SSet.join.inl` and `SSet.join.inr
 middle summand is the simplex `Δ[n] ≅ Δ[p] ⋆ Δ[q] ⟶ X ⋆ Y` given by `SSet.join.stdSimplexIso p q` and
 `SSet.join.map σ₋ σ₊`. Thus every simplex of `X ⋆ Y` factors through `X`, or through `Y`, or as `σ₋ ⋆ σ₊` with `p`,
 `q`, `σ₋`, `σ₊` unique, and exactly one of the three cases occurs. The face and degeneracy operators act on the
-outer summands as in `X` and `Y`, and on the middle summand by `d_i(σ₋, σ₊) = (d_i σ₋, σ₊)` for `i ≤ p` and `(σ₋,
-d_{i-1-p} σ₊)` for `i > p`, and `s_i(σ₋, σ₊) = (s_i σ₋, σ₊)` for `i ≤ p` and `(σ₋, s_{i-1-p} σ₊)` for `i > p`; here
+outer summands as in `X` and `Y`, and on the middle summand by `d_i(σ₋, σ₊) = (d_i σ₋, σ₊)` for `i ≤ p` and
+`(σ₋, d_{i-1-p} σ₊)` for `i > p`, and `s_i(σ₋, σ₊) = (s_i σ₋, σ₊)` for `i ≤ p` and `(σ₋, s_{i-1-p} σ₊)` for `i > p`; here
 the face of a `0`-simplex is the empty simplex, so that for `p = 0` the face `d_0(σ₋, σ₊)` is the simplex `σ₊` of
 the summand `Y_{n-1}`, and for `q = 0` the face `d_n(σ₋, σ₊)` is the simplex `σ₋` of the summand `X_{n-1}`. The
 route: `SSet.join.objEquiv` identifies a simplex with join data on `Δ[n]`; a map `Δ[n] ⟶ Δ[1]` is an initial
@@ -4725,8 +4725,8 @@ source `x` (`SSet.join.coneEdgeEquiv`).
 categories. Construct isomorphisms of simplicial sets `nerve (Limits.Cone F) ≅ SSet.slice (nerveMap F)` and `nerve
 (Limits.Cocone F) ≅ SSet.coslice (nerveMap F)`, compatible with the projections to `nerve C` (the nerves of
 `Limits.Cone.forget F` and `Limits.Cocone.forget F` on one side, `SSet.slice.π` and `SSet.coslice.π` on the other)
-and natural in `F`. For an object `X` of `C` they give `nerve (Over X) ≅ (nerve C)_{/X}` and `nerve (Under X) ≅
-(nerve C)_{X/}`; the second is Tau Ceti's `CategoryTheory.nerve.cosliceIso`, with which the construction agrees. The
+and natural in `F`. For an object `X` of `C` they give `nerve (Over X) ≅ (nerve C)_{/X}` and
+`nerve (Under X) ≅ (nerve C)_{X/}`; the second is Tau Ceti's `CategoryTheory.nerve.cosliceIso`, with which the construction agrees. The
 route: an `n`-simplex of `SSet.slice (nerveMap F)` is a map `Δ[n] ⋆ nerve K ⟶ nerve C` extending `nerveMap F`, that
 is, by §5.5.5 and the full faithfulness of the nerve (Kerodon, Prop. 1.3.3.1, tag 002Z, a consequence of
 `CategoryTheory.nerveAdjunction`), a functor `Fin (n + 1) ⋆ K ⥤ C` extending `F`, that is, by §4.2.11, a functor `Fin
@@ -5044,8 +5044,8 @@ composition with a base change of `q` for (2), `S = Δ[0]` for (3), and both for
   `X ⋆ Y ≅ Δ[2]` has one.
 - For a preorder `P` and a diagram `p : K ⟶ nerve P`, the coslice `(nerve P)_{p/}` is the nerve of the set of
   upper bounds of the vertices of `p` (`CategoryTheory.nerve.upperBoundsCosliceIso`), an instance of §5.5.17.
-- The slice `C_{/F}` of simplicial sets is not the oriented fibre product `C ×_{Fun(K,C)} Fun(Δ[1] ⊗ K, C)
-  ×_{Fun(K,C)} {F}` that computes the slice of categories (Kerodon, Warning 4.3.5.11, tag 0187). The two are
+- The slice `C_{/F}` of simplicial sets is not the oriented fibre product
+  `C ×_{Fun(K,C)} Fun(Δ[1] ⊗ K, C) ×_{Fun(K,C)} {F}` that computes the slice of categories (Kerodon, Warning 4.3.5.11, tag 0187). The two are
   related by the slice diagonal morphism, which is an isomorphism when `C` is the nerve of a category and in general
   not an isomorphism: for `C = Sing(T)` and `K = Δ[0]`, an `n`-simplex of the slice is a map `|Δ[n + 1]| → T`
   and an `n`-simplex of the oriented fibre product is a map `|Δ[n]| × [0, 1] → T`.
@@ -5525,8 +5525,8 @@ are compatible with composition and identities, so that they make `SSet.toTop` a
 `SSet.Homotopy.toTop`, `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`.
 
 **6.2.7.** Prove that realization is homotopically fully faithful on Kan complexes (Kerodon, Prop. 3.6.5.2, tag
-0149; Rem. 3.6.5.5, tag 014B). Let `X` and `Y` be simplicial sets with `Y` a Kan complex. Then `Θ_{X,Y} : Fun(X, Y)
-⟶ Hom_Top(|X|, |Y|)_•` is a homotopy equivalence of Kan complexes. In particular the simplicial functor
+0149; Rem. 3.6.5.5, tag 014B). Let `X` and `Y` be simplicial sets with `Y` a Kan complex. Then
+`Θ_{X,Y} : Fun(X, Y) ⟶ Hom_Top(|X|, |Y|)_•` is a homotopy equivalence of Kan complexes. In particular the simplicial functor
 `|−| : Kan ⥤ Top_•` between locally Kan simplicial categories induces homotopy equivalences on all mapping
 simplicial sets. The route: by §6.2.6 and §6.1.13, `Θ_{X,Y}` is isomorphic to postcomposition with `u_Y`; `u_Y` is a
 homotopy equivalence of Kan complexes by §6.2.3, and `Fun(X, −)` carries a homotopy equivalence to a homotopy
@@ -6127,11 +6127,11 @@ Cor. 4.4.2.4, tag 01GY; Cor. 4.4.2.5, tag 01GZ). Let `q : X ⟶ S` and `g : B �
 `i : A ⟶ B` be a monomorphism and `f : A ⟶ X` a map with `f ≫ q = i ≫ g`. Let `Fun_{A//S}(B, X)` be the
 simplicial set of maps `B ⟶ X` over `S` extending `f`, realized by `SSet.ihomOver.fixedRestriction i ⟨f, _⟩`,
 the fiber over `f` of the restriction `SSet.ihomOver.pre i : Fun_{/S}(B, X) ⟶ Fun_{/S}(A, X)` (§1.1, tag 01AB). Then:
-(1) if `q` is a left fibration or a right fibration, `Fun_{A//S}(B, X)` is a Kan complex; in particular `Fun_{/S}(B,
-X) = SSet.ihomOver q g` is a Kan complex (the case `A = ∅`); (2) if `q` is a left fibration and `i` is left anodyne,
+(1) if `q` is a left fibration or a right fibration, `Fun_{A//S}(B, X)` is a Kan complex; in particular
+`Fun_{/S}(B, X) = SSet.ihomOver q g` is a Kan complex (the case `A = ∅`); (2) if `q` is a left fibration and `i` is left anodyne,
 or `q` is a right fibration and `i` is right anodyne, then `Fun_{A//S}(B, X)` is a contractible Kan complex. The
-route: `Fun_{A//S}(B, X)` is the fiber over the vertex `(f, g)` of the pullback-power map `Fun(B, X) ⟶ Fun(A, X)
-×_{Fun(A, S)} Fun(B, S)`, which is a left (right) fibration by `SSet.leftFibration_pullbackObjObjπ`
+route: `Fun_{A//S}(B, X)` is the fiber over the vertex `(f, g)` of the pullback-power map
+`Fun(B, X) ⟶ Fun(A, X) ×_{Fun(A, S)} Fun(B, S)`, which is a left (right) fibration by `SSet.leftFibration_pullbackObjObjπ`
 (`SSet.rightFibration_pullbackObjObjπ`), so its fibers are Kan complexes by `SSet.fiber.kanComplex_of_leftFibration`;
 when `i` is left (right) anodyne the map is a trivial Kan fibration (§5.4, tag 0154) and its fibers are contractible.
 
@@ -6494,8 +6494,8 @@ criterion in `Fun(A, C)` and `Fun(B, D)`; the lift is an isomorphism of `Fun(B, 
 Tau Ceti `SSet.Edge.isEquivalence_iff_forall_isEquivalence_map_evalAt`.
 
 **7.2.20.** Prove that exponentiation of isofibrations induces Kan fibrations on cores (Kerodon, Cor. 4.4.5.4, tag
-01F4; Cor. 4.4.5.7, tag 02QZ; Cisinski, Thm 3.5.11). Let `F : C ⟶ D` be an isofibration of ∞-categories and `i : A ⟶
-B` a monomorphism. Then `Fun(B, C)^≃ ⟶ Fun(A, C)^≃ ×_{Fun(A, D)^≃} Fun(B, D)^≃` is a Kan fibration between Kan
+01F4; Cor. 4.4.5.7, tag 02QZ; Cisinski, Thm 3.5.11). Let `F : C ⟶ D` be an isofibration of ∞-categories and
+`i : A ⟶ B` a monomorphism. Then `Fun(B, C)^≃ ⟶ Fun(A, C)^≃ ×_{Fun(A, D)^≃} Fun(B, D)^≃` is a Kan fibration between Kan
 complexes; in particular `Fun(B, C)^≃ ⟶ Fun(A, C)^≃` and `Fun(B, C)^≃ ⟶ Fun(B, D)^≃` are Kan fibrations. The route:
 §7.2.19, `SSet.CategoricalFibration.fibration_core_map` (Kerodon, Prop. 4.4.3.7, tag 01EZ) and the identification of
 the core of a fiber product along an isofibration with the fiber product of the cores (§7.2.9).
@@ -8804,10 +8804,10 @@ CylinderModelStructures §2.1.4, for the structure of Layer 7) and lifts against
 046R). Let `F₀ : C₀ → C`, `F₁ : C₁ → C` be functors of ∞-categories and `C₀₁ = C₀ ×^h_C C₁ =
 C₀ ×_C Isom(C) ×_C C₁` their homotopy fiber product (§8.2, tag 032Z). Let `X₀₁ = (X₀, X₁, e)` and
 `Y₀₁ = (Y₀, Y₁, e')` be objects, with `e : F₀ X₀ → F₁ X₁` and `e' : F₀ Y₀ → F₁ Y₁` isomorphisms of `C`. Then
-`Hom_{C₀₁}(X₀₁, Y₀₁) ≅ Hom_{C₀}(X₀, Y₀) ×_{Hom_C(F₀X₀, F₀Y₀)} Hom_{Isom(C)}(e, e') ×_{Hom_C(F₁X₁, F₁Y₁)}
-Hom_{C₁}(X₁, Y₁)`, and the two evaluation maps out of `Hom_{Isom(C)}(e, e')` are trivial Kan fibrations. When
-`F₀X₀ = X = F₁X₁`, `F₀Y₀ = Y = F₁Y₁`, `e = id_X` and `e' = id_Y`, the map `Hom_C(X, Y) →
-Hom_{Isom(C)}(id_X, id_Y)` induced by the diagonal `C → Isom(C)` is a homotopy equivalence, the map
+`Hom_{C₀₁}(X₀₁, Y₀₁) ≅ Hom_{C₀}(X₀, Y₀) ×_{Hom_C(F₀X₀, F₀Y₀)} Hom_{Isom(C)}(e, e') ×_{Hom_C(F₁X₁, F₁Y₁)} Hom_{C₁}(X₁, Y₁)`,
+and the two evaluation maps out of `Hom_{Isom(C)}(e, e')` are trivial Kan fibrations. When
+`F₀X₀ = X = F₁X₁`, `F₀Y₀ = Y = F₁Y₁`, `e = id_X` and `e' = id_Y`, the map
+`Hom_C(X, Y) → Hom_{Isom(C)}(id_X, id_Y)` induced by the diagonal `C → Isom(C)` is a homotopy equivalence, the map
 `Hom_{Isom(C)}(id_X, id_Y) → Hom_C(X, Y) × Hom_C(X, Y)` is a Kan fibration, and `Hom_{C₀₁}(X₀₁, Y₀₁)` is
 homotopy equivalent, compatibly with the projections, to the homotopy fiber product
 `Hom_{C₀}(X₀, Y₀) ×^h_{Hom_C(X, Y)} Hom_{C₁}(X₁, Y₁)` of Kan complexes. The route: `Fun(Δ[1], −)` and fibers
@@ -13086,13 +13086,13 @@ Supplied results with no target of their own, cited by the sections named:
   `SSet.leftAnodyneExtensions.whiskerRight` and their right analogues (Kerodon, Prop. 4.2.5.3, tag 0153; HTT, Cor.
   2.1.2.7, p. 64).
 - Slices of ∞-categories (used in §5.6 and later). The fibration theorem for slices (Kerodon, Prop. 4.3.6.1, tag
-  018F; HTT, Prop. 1.2.9.3, p. 43, first assertion; Cor. 2.1.2.2, p. 61), that for an ∞-category `C` and a diagram `f
-  : K ⟶ C` the projection `C_{f/} ⟶ C` is a left fibration, the projection `C_{/f} ⟶ C` is a right fibration, and both
+  018F; HTT, Prop. 1.2.9.3, p. 43, first assertion; Cor. 2.1.2.2, p. 61), that for an ∞-category `C` and a diagram
+  `f : K ⟶ C` the projection `C_{f/} ⟶ C` is a left fibration, the projection `C_{/f} ⟶ C` is a right fibration, and both
   slices are ∞-categories, is supplied by `SSet.coslice.leftFibration_π`, `SSet.slice.rightFibration_π`,
   `SSet.coslice.quasicategory` and `SSet.slice.quasicategory`. Its relative form (Kerodon, Prop. 4.3.6.8, tag 01BZ;
   HTT, Prop. 2.1.2.1, p. 60, first assertion), that for an inner fibration `q : X ⟶ S`, a map `f : K ⟶ X` and a
-  monomorphism `i : K₀ ⟶ K` the map `X_{/f} ⟶ X_{/f₀} ×_{S_{/q f₀}} S_{/q f}` is a right fibration and `X_{f/} ⟶
-  X_{f₀/} ×_{S_{q f₀/}} S_{q f/}` is a left fibration, is `SSet.slice.rightFibration_restrictionMap` and
+  monomorphism `i : K₀ ⟶ K` the map `X_{/f} ⟶ X_{/f₀} ×_{S_{/q f₀}} S_{/q f}` is a right fibration and
+  `X_{f/} ⟶ X_{f₀/} ×_{S_{q f₀/}} S_{q f/}` is a left fibration, is `SSet.slice.rightFibration_restrictionMap` and
   `SSet.coslice.leftFibration_restrictionMap`; the absolute case (Kerodon, Cor. 4.3.6.12, tag 018K) is
   `SSet.slice.rightFibration_map` and `SSet.coslice.leftFibration_map`. When `i` is left anodyne the relative slice
   map is a trivial Kan fibration, and when `i` is right anodyne the relative coslice map is one (Kerodon, Prop.
