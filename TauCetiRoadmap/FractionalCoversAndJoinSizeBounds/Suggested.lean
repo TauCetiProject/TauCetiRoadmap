@@ -1,42 +1,30 @@
-import Mathlib
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import TauCeti.Combinatorics.SetFamily.FractionalCover
+import TauCeti.InformationTheory.LabelEntropy
 
 /-!
 # Fractional covers and join size bounds: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-theorems against the pinned Mathlib, each with `sorry`, together with the few definitions they
-need; every definition has a real body.
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need; every definition has a real body.
 
 A hypergraph is a family `F : E → Finset V` of finite sets of vertices indexed by a finite type
 `E` of edges; repeated edges are allowed. A relation on the edge `e` is a finite set
 `R e : Finset ((a : F e) → A a)` of tuples on the vertices of `F e`, where `A a` is the domain of
 the vertex `a`, and the natural join `naturalJoin F R` is the set of total tuples whose
-restriction to every `F e` lies in `R e`. Fractional covers are `IsFractionalCover`, copied
-verbatim from ApproximationGuarantees §1.1; together with the standing hypothesis that every
-vertex lies in some edge they are the fractional edge covers. The entropy `labelEntropy` of a
-label into a finite type and the joint label `subLabel` are copied verbatim from
-EntropyAndSourceCoding §1.1, whose submodularity inequality
-`labelEntropy_subLabel_union_add_inter_le` the routes of Layer 1 use. A roadmap's Lean file does
-not import another roadmap.
+restriction to every `F e` lies in `R e`. Fractional covers are Tau Ceti's
+`TauCeti.IsFractionalCover`; together with the standing hypothesis that every vertex lies in some
+edge they are the fractional edge covers. Entropies are Tau Ceti's `TauCeti.labelEntropy`, and
+the joint label of the members of a family `X` indexed by a finite set `S` is
+`fun ω ↦ S.restrict (fun i ↦ X i ω)`.
 -/
 
 noncomputable section
 
-open MeasureTheory ProbabilityTheory Finset
+open MeasureTheory ProbabilityTheory Finset TauCeti
 
 namespace TauCetiRoadmap.FractionalCoversAndJoinSizeBounds
-
-section SetCover
-
-variable {ι α : Type*}
-
-/-- 1.1 A fractional cover of the set system `S`: nonnegative multipliers `x` on the sets such
-that, for every element `e` of a set of the system, the multipliers of the sets containing `e`
-sum to at least `1`. Copied verbatim from ApproximationGuarantees §1.1. -/
-def IsFractionalCover [Fintype ι] [DecidableEq α] (S : ι → Finset α) (x : ι → ℝ) : Prop :=
-  (∀ j, 0 ≤ x j) ∧ ∀ j, ∀ e ∈ S j, 1 ≤ ∑ i with e ∈ S i, x i
-
-end SetCover
 
 /-! ## Layer 1: fractional Shearer inequalities for entropy -/
 
@@ -44,39 +32,27 @@ section Entropy
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- 1.1 The entropy, in nats, of a label `X : Ω → A` into a finite type:
-`∑ a, negMulLog (μ (X = a))`, the prose definition of ProbabilisticAndMetricNumberTheory §5.1a.
-Copied verbatim from EntropyAndSourceCoding §1.1. -/
-def labelEntropy {A : Type*} [Fintype A] (μ : Measure Ω) (X : Ω → A) : ℝ :=
-  ∑ a, Real.negMulLog (μ.real (X ⁻¹' {a}))
-
-/-- 1.1 The joint label `X_S = (X i)_{i ∈ S}` of the members of a family of labels indexed by a
-finite set `S`. Copied verbatim from EntropyAndSourceCoding §1.1. -/
-def subLabel {ι : Type*} {A : ι → Type*} (X : (i : ι) → Ω → A i) (S : Finset ι) :
-    Ω → ((i : S) → A i) :=
-  fun ω i => X i ω
-
 /-- 1.1 The fractional Shearer inequality: if `x` is a fractional cover of the sets `F e` and
 every index lies in some `F e`, then `H(X) ≤ ∑ e, x e · H(X_(F e))`. -/
-theorem labelEntropy_le_sum_mul_labelEntropy_subLabel {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {A : ι → Type*} [∀ i, Fintype (A i)] [∀ i, MeasurableSpace (A i)]
-    [∀ i, MeasurableSingletonClass (A i)] (μ : Measure Ω) [IsProbabilityMeasure μ]
-    {X : (i : ι) → Ω → A i} (hX : ∀ i, Measurable (X i)) {E : Type*} [Fintype E]
+theorem labelEntropy_le_sum_mul_labelEntropy_restrict {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {A : ι → Type*} [∀ i, Fintype (A i)] (μ : Measure Ω) [IsZeroOrProbabilityMeasure μ]
+    {X : (i : ι) → Ω → A i} (hX : ∀ i a, MeasurableSet (X i ⁻¹' {a})) {E : Type*} [Fintype E]
     (F : E → Finset ι) (hcov : ∀ i, ∃ e, i ∈ F e) {x : E → ℝ} (hx : IsFractionalCover F x) :
-    labelEntropy μ (subLabel X univ) ≤ ∑ e, x e * labelEntropy μ (subLabel X (F e)) := by
+    labelEntropy μ (fun ω i ↦ X i ω) ≤
+      ∑ e, x e * labelEntropy μ (fun ω ↦ (F e).restrict (fun i ↦ X i ω)) := by
   sorry
 
 /-- 1.2 The packing lower bound of Madiman and Tetali: if `β ≥ 0` and the weights `β e` of the
 sets `F e` containing any index sum to at most `1`, then
 `∑ e, β e · (H(X) - H(X_(univ \ F e))) ≤ H(X)`. -/
 theorem sum_mul_sub_labelEntropy_compl_le_labelEntropy {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {A : ι → Type*} [∀ i, Fintype (A i)] [∀ i, MeasurableSpace (A i)]
-    [∀ i, MeasurableSingletonClass (A i)] (μ : Measure Ω) [IsProbabilityMeasure μ]
-    {X : (i : ι) → Ω → A i} (hX : ∀ i, Measurable (X i)) {E : Type*} [Fintype E]
+    {A : ι → Type*} [∀ i, Fintype (A i)] (μ : Measure Ω) [IsZeroOrProbabilityMeasure μ]
+    {X : (i : ι) → Ω → A i} (hX : ∀ i a, MeasurableSet (X i ⁻¹' {a})) {E : Type*} [Fintype E]
     (F : E → Finset ι) {β : E → ℝ} (hβ₀ : ∀ e, 0 ≤ β e)
     (hβ : ∀ i, ∑ e with i ∈ F e, β e ≤ 1) :
-    ∑ e, β e * (labelEntropy μ (subLabel X univ) - labelEntropy μ (subLabel X (univ \ F e))) ≤
-      labelEntropy μ (subLabel X univ) := by
+    ∑ e, β e * (labelEntropy μ (fun ω i ↦ X i ω) -
+        labelEntropy μ (fun ω ↦ (univ \ F e).restrict (fun i ↦ X i ω))) ≤
+      labelEntropy μ (fun ω i ↦ X i ω) := by
   sorry
 
 end Entropy

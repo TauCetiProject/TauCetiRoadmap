@@ -28,10 +28,10 @@ vertices. Throughout, every vertex lies in some edge, except in 1.2, which does 
   any two relations agree on the vertices they share is globally consistent: every tuple of every
   relation is the restriction of a tuple of the join.
 
-Layer 1 rests on the submodularity of entropy of EntropyAndSourceCoding (its §1.1, whose two
-definitions are copied); fractional covers are those of ApproximationGuarantees §1.1, and the
-minimizing cover of Layer 3 comes from the linear-programming duality of ConvexAnalysisAndDuality
-§5.3. Layer 1 is independent of the others; Layer 3 uses Layer 2; Layer 4 uses only the
+Layer 1 rests on the entropy of joint labels in Tau Ceti, which is monotone and submodular in
+the set of labels and satisfies Shearer's lemma for integer multiplicities; fractional covers are
+those of Tau Ceti, and the minimizing cover of Layer 3 comes from Tau Ceti's linear-programming
+duality. Layer 1 is independent of the others; Layer 3 uses Layer 2; Layer 4 uses only the
 definition of the join.
 
 ## Conventions
@@ -41,9 +41,9 @@ definition of the join.
   sets of vertices as edges and no repeated edges; weights here live on edge indices.
 - The standing hypothesis `hcov : ∀ a, ∃ e, a ∈ F e` says that every vertex lies in some edge.
   With `E` finite it makes the vertex type finite.
-- `IsFractionalCover F x` (copied verbatim from ApproximationGuarantees §1.1) says `x ≥ 0` and
-  that for every vertex lying in some edge the weights of the edges containing it sum to at least
-  `1`. Under `hcov` this is the fractional edge cover polytope of Ngo (§3.1) and of Ngo, Ré and
+- Tau Ceti's `TauCeti.IsFractionalCover F x` says `x ≥ 0` and that for every vertex lying in
+  some edge the weights of the edges containing it sum to at least `1`. Under `hcov` this is the
+  fractional edge cover polytope of Ngo (§3.1) and of Ngo, Ré and
   Rudra (§3.1).
 - A vertex `a` has a domain `A a`. A relation on the edge `e` is `R e : Finset ((a : F e) → A a)`,
   and `naturalJoin F R` is the set of `t : (a : V) → A a` with `(F e).restrict t ∈ R e` for every
@@ -53,50 +53,55 @@ definition of the join.
   size.
 - Real powers are `Real.rpow`: `0 ^ 0 = 1` and `0 ^ x = 0` for `x > 0`. Ngo's statement of
   Friedgut's inequality uses `0 ^ 0 = 0`; 2.1 is stated and proved with Mathlib's convention.
-- `labelEntropy μ X` is the entropy in nats of a label with finitely many values on a probability
-  space, and `subLabel X S` is the joint label `X_S` of the members of a family indexed by the
-  finite set `S`; both are copied verbatim from EntropyAndSourceCoding §1.1, whose
-  `labelEntropy` puts into Lean the prose definition of ProbabilisticAndMetricNumberTheory §5.1a.
-  We write
-  `H(X_S) = labelEntropy μ (subLabel X S)` and `H(X) = H(X_univ)`. Labels are measurable and take
-  values in finite types with measurable singletons.
+- Entropy is Tau Ceti's `TauCeti.labelEntropy μ Y`, the entropy in nats of a label `Y` with
+  finitely many values. For a family `X` of labels indexed by `ι` and a finite set `S` of
+  indices, `X_S` is the joint label `ω ↦ S.restrict (fun i ↦ X i ω)` of the members indexed by
+  `S`. We write `H(X_S)` for its entropy and `H(X)` for the entropy of the whole family
+  `ω ↦ (X i ω)_i`. Labels take values in finite types and have measurable fibres
+  `X i ⁻¹' {a}`; the measure is a probability measure or zero, and under the zero measure every
+  entropy is `0`.
 
 ## Layer 1: fractional Shearer inequalities for entropy
 
-Throughout this layer `ι` is a finite type of indices, `X i : Ω → A i` are measurable labels into
-finite types on a probability space `(Ω, μ)`, and `F : E → Finset ι` with `E` finite.
+Throughout this layer `ι` is a finite type of indices, `X i : Ω → A i` are labels with
+measurable fibres into finite types, `μ` is a probability measure on `Ω` or zero, and
+`F : E → Finset ι` with `E` finite.
 
 The route of both targets uses an enumeration `i₁, …, iₙ` of `ι`, the sets
 `P k = {i₁, …, i_(k−1)}`, and the increments `Δ k = H(X_(P k ∪ {i_k})) − H(X_(P k))`, together
-with two facts proved here from the definition of `labelEntropy`:
+with four facts of Tau Ceti about joint labels, whose fibres are measurable because those of the
+`X i` are (`TauCeti.MeasureTheory.measurableSet_preimage_restrict_singleton`):
 
-- (E0) `H(X_∅) = 0`: the label `X_∅` takes its single value with probability `1`, and
-  `negMulLog 1 = 0`.
-- (M) monotonicity, `H(X_S) ≤ H(X_T)` for `S ⊆ T`: `X_S` is the restriction of `X_T`, so
-  `μ (X_S = b)` is the sum of the numbers `p_c = μ (X_T = c)` over the values `c` restricting to
-  `b`, and `negMulLog (∑ p_c) ≤ ∑ negMulLog p_c` for `p_c ≥ 0`, because
-  `log (∑ p_c) ≥ log p_c` whenever `p_c > 0`.
+- (E0) `H(X_∅) = 0` (`TauCeti.labelEntropy_restrict_empty`);
+- (U) the joint label on all of `ι` has entropy `H(X)` (`TauCeti.labelEntropy_restrict_univ`);
+- (M) monotonicity, `H(X_S) ≤ H(X_T)` for `S ⊆ T` (`TauCeti.labelEntropy_restrict_mono`);
+- (S) submodularity, `H(X_(S ∪ T)) + H(X_(S ∩ T)) ≤ H(X_S) + H(X_T)` for all finite sets `S`,
+  `T` of indices (`TauCeti.labelEntropy_restrict_union_add_inter_le`).
 
-By (E0), telescoping gives `H(X) = ∑ k, Δ k`, and by (M) every `Δ k ≥ 0`.
+By (E0) and (U), telescoping gives `H(X) = ∑ k, Δ k`, and by (M) every `Δ k ≥ 0`.
 
 ### 1.1 The fractional Shearer inequality
 
-`labelEntropy_le_sum_mul_labelEntropy_subLabel`: if `IsFractionalCover F x` and every index lies
-in some `F e`, then
+`labelEntropy_le_sum_mul_labelEntropy_restrict`: if `TauCeti.IsFractionalCover F x` and every
+index lies in some `F e`, then
 
 `H(X) ≤ ∑ e, x e * H(X_(F e))`.
 
-(Madiman and Tetali, Proposition II, upper bound, p. 6; for integer multiplicities this is
-Shearer's lemma of EntropyAndSourceCoding §1.2.)
+(Madiman and Tetali, Proposition II, upper bound, p. 6.)
 
 Route (proved here, following the proof of Madiman and Tetali's Corollary I, p. 4). For an edge
 `F e`, telescoping along the indices of `F e` in the order of the enumeration and (E0) give
 `H(X_(F e)) = ∑ over i_k ∈ F e of (H(X_(F e ∩ (P k ∪ {i_k}))) − H(X_(F e ∩ P k)))`. Submodularity
-(EntropyAndSourceCoding §1.1) for `S = F e ∩ (P k ∪ {i_k})` and `T = P k`, for which
+(S) for `S = F e ∩ (P k ∪ {i_k})` and `T = P k`, for which
 `S ∪ T = P k ∪ {i_k}` and `S ∩ T = F e ∩ P k`, bounds each term below by `Δ k`. So
 `∑ e, x e * H(X_(F e)) ≥ ∑ k, (∑ over e with i_k ∈ F e of x e) * Δ k ≥ ∑ k, Δ k = H(X)`, using
 `x ≥ 0`, `Δ k ≥ 0`, and that each `i_k` lies in some `F e`, so that its weights sum to at least
 `1`.
+
+*Needs:* Tau Ceti `TauCeti.IsFractionalCover`, `TauCeti.labelEntropy_restrict_empty`,
+`TauCeti.labelEntropy_restrict_univ`, `TauCeti.labelEntropy_restrict_mono`,
+`TauCeti.labelEntropy_restrict_union_add_inter_le`,
+`TauCeti.MeasureTheory.measurableSet_preimage_restrict_singleton`.
 
 **Checks.**
 - The covering hypothesis is needed: with two indices, `X₁` constant, `X₂` a fair bit, one set
@@ -104,9 +109,6 @@ Route (proved here, following the proof of Madiman and Tetali's Corollary I, p. 
 - Three binary labels uniform on the four words of even weight, with weight `1/2` on each of the
   three pairs: `H(X) = 2 log 2 < 3 log 2`, the right side. For three independent fair bits both
   sides are `3 log 2`.
-
-*Needs:* EntropyAndSourceCoding §1.1 (`labelEntropy_subLabel_union_add_inter_le`); (E0) and (M)
-above; Mathlib `Real.negMulLog`, `Real.negMulLog_one`, `MeasureTheory.probReal_univ`.
 
 ### 1.2 The packing lower bound
 
@@ -119,21 +121,22 @@ The term `H(X) − H(X_(univ \ F e))` is the conditional entropy of `X_(F e)` gi
 labels. (Madiman and Tetali, Proposition II, lower bound, p. 6.)
 
 Route (proved here, as in Madiman and Tetali's Corollary I). Write `G = univ \ F e`. Telescoping
-along the indices of `F e` gives
+along the indices of `F e`, with (U), gives
 `H(X) − H(X_G) = ∑ over i_k ∈ F e of (H(X_(G ∪ (F e ∩ (P k ∪ {i_k})))) − H(X_(G ∪ (F e ∩ P k))))`.
-Submodularity for `S = P k ∪ {i_k}` and `T = G ∪ (F e ∩ P k)`, for which `S ∪ T` is the larger
+Submodularity (S) for `S = P k ∪ {i_k}` and `T = G ∪ (F e ∩ P k)`, for which `S ∪ T` is the larger
 set of the term and `S ∩ T = P k` (as `i_k ∉ G`), bounds each term above by `Δ k`. So the left
 side is at most `∑ k, (∑ over e with i_k ∈ F e of β e) * Δ k ≤ ∑ k, Δ k = H(X)`, using `β ≥ 0`,
 `Δ k ≥ 0` and the packing condition.
+
+*Needs:* Tau Ceti `TauCeti.labelEntropy_restrict_empty`, `TauCeti.labelEntropy_restrict_univ`,
+`TauCeti.labelEntropy_restrict_mono`, `TauCeti.labelEntropy_restrict_union_add_inter_le`,
+`TauCeti.MeasureTheory.measurableSet_preimage_restrict_singleton`.
 
 **Checks.**
 - The packing condition is needed: one fair bit and two copies of the set `{1}` with `β = (1, 1)`
   give `2 log 2` on the left and `log 2` on the right.
 - With the singletons and `β = 1` it reads `∑ i, (H(X) − H(X_(univ \ {i}))) ≤ H(X)`; for two
   equal fair bits the left side is `0`, for two independent fair bits both sides are `2 log 2`.
-
-*Needs:* EntropyAndSourceCoding §1.1 (`labelEntropy_subLabel_union_add_inter_le`); (E0) and (M)
-above.
 
 ### Examples
 
@@ -143,8 +146,8 @@ bound of the erasure entropy `∑ i, (H(X) − H(X_(univ \ {i})))` by `H(X)`.
 
 ### Dependencies
 
-EntropyAndSourceCoding §1.1 (`labelEntropy`, `subLabel`, copied; submodularity);
-ApproximationGuarantees §1.1 (`IsFractionalCover`, copied); Mathlib `Real.negMulLog`.
+§§1.1–1.2 use Tau Ceti's `TauCeti.labelEntropy` and the facts (E0), (U), (M), (S) about joint
+labels; §1.1 also uses Tau Ceti's `TauCeti.IsFractionalCover`.
 
 ## Layer 2: the weighted join bound
 
@@ -153,8 +156,8 @@ Throughout this layer `E` is finite, `F : E → Finset V`, every vertex lies in 
 
 ### 2.1 Friedgut's inequality
 
-`finsum_mem_naturalJoin_prod_rpow_le`: if `IsFractionalCover F x` and `w e s ≥ 0` for all `e`
-and all tuples `s` on `F e`, then
+`finsum_mem_naturalJoin_prod_rpow_le`: if `TauCeti.IsFractionalCover F x` and `w e s ≥ 0` for
+all `e` and all tuples `s` on `F e`, then
 
 `∑ᶠ t ∈ naturalJoin F R, ∏ e, w e ((F e).restrict t) ^ x e ≤ ∏ e, (∑ s ∈ R e, w e s) ^ x e`.
 
@@ -188,6 +191,11 @@ Route (proved here, adapting Ngo's proof to Mathlib's `0 ^ 0 = 1`).
    bounds the sum over `W` by the sum over `W \ {v}` for `u'`, the induction hypothesis bounds
    that by `∏ e, (∑ s', u' e s') ^ x e`, and `∑ s', u' e s' = ∑ s, u e s`.
 
+*Needs:* Tau Ceti `TauCeti.IsFractionalCover`; Mathlib `ENNReal.lintegral_prod_norm_pow_le`
+(Hölder's inequality for finitely many functions, applied to a counting measure on the finite
+set `D v` through `MeasureTheory.lintegral_fintype`), `ENNReal.add_rpow_le_rpow_add`,
+`ENNReal.rpow_mul`, `ENNReal.prod_rpow_of_nonneg`, `Finset.restrict`.
+
 **Checks.**
 - The covering hypothesis is needed: two vertices with `A a = Bool`, one edge `{1}`, the relation
   of both tuples on it and `x = 1`, `w = 1`: the join has `4` tuples, the right side is `2`.
@@ -198,14 +206,10 @@ Route (proved here, adapting Ngo's proof to Mathlib's `0 ^ 0 = 1`).
   relations `{0}`, `w = 1` on the first and `w = 0` on the second. Both sides equal `1`; with the
   convention `0 ^ 0 = 0` both would equal `0`.
 
-*Needs:* Mathlib `ENNReal.lintegral_prod_norm_pow_le` (Hölder's inequality for finitely many
-functions, applied to a counting measure on the finite set `D v` through
-`MeasureTheory.lintegral_fintype`), `ENNReal.add_rpow_le_rpow_add`, `ENNReal.rpow_mul`,
-`ENNReal.prod_rpow_of_nonneg`, `Finset.restrict`.
-
 ### 2.2 The bound of Atserias, Grohe and Marx
 
-`ncard_naturalJoin_le_prod_rpow`: if `IsFractionalCover F x`, then for all finite relations `R e`
+`ncard_naturalJoin_le_prod_rpow`: if `TauCeti.IsFractionalCover F x`, then for all finite
+relations `R e`
 
 `|naturalJoin F R| ≤ ∏ e, |R e| ^ x e`.
 
@@ -216,6 +220,8 @@ Route (proved here). Apply 2.1 with `w = 1`. Every factor `1 ^ x e` is `1`, so t
 the `finsum` of `1` over the join, which is its `Set.ncard` (Mathlib `finsum_one`, cast to `ℝ`),
 and `∑ s ∈ R e, 1 = |R e|`.
 
+*Needs:* §2.1; Mathlib `finsum_one`, `Real.one_rpow`.
+
 **Checks.**
 - If some `R e` is empty the join is empty; the right side is `0` when `x e > 0` and stays
   nonnegative when `x e = 0`, where `0 ^ 0 = 1`.
@@ -223,13 +229,11 @@ and `∑ s ∈ R e, 1 = |R e|`.
   `3` whose intersection has `2` elements: the join has `2` tuples and the right side is
   `√6 ≈ 2.449`.
 
-*Needs:* 2.1; Mathlib `finsum_one`, `Real.one_rpow`.
-
 ### 2.3 The fractional edge covers are the exponents of the join bound
 
 `forall_ncard_naturalJoin_le_iff_isFractionalCover`: if every domain `A a` has at least two
 elements (`Nontrivial`) and `x ≥ 0`, the inequality `|naturalJoin F R| ≤ ∏ e, |R e| ^ x e` holds
-for every family of relations exactly when `IsFractionalCover F x`.
+for every family of relations exactly when `TauCeti.IsFractionalCover F x`.
 
 (Ngo, Ré and Rudra, §3.1, state the bound (6) for every fractional edge cover; the converse is
 proved here.)
@@ -241,6 +245,8 @@ consist of the restrictions of `c` and `c'` to `F e`: `|R e| = 2` if `a ∈ F e`
 otherwise. Since every vertex lies in an edge, the join is `{c, c'}`, while the right side is
 `2 ^ σ < 2`.
 
+*Needs:* §2.2.
+
 **Checks.**
 - For the triangle with `x = (1/2, 1/2, 0)` the vertex shared by the first and third edges has
   weight `1/2`, and the construction gives a join of `2` tuples against `2^(1/2)`.
@@ -251,8 +257,6 @@ otherwise. Since every vertex lies in an edge, the join is `{c, c'}`, while the 
   one-element domain, every join has at most one tuple and the right side is `1`, but `x` is not
   a fractional cover.
 
-*Needs:* 2.2.
-
 ### Examples
 
 The bound with `x = 1/(n − 1)` on the `n` sets `univ \ {i}` (for `n ≥ 2`) is the discrete
@@ -262,8 +266,8 @@ For the clique on four vertices `x = 1/3` on the six pairs gives `|join| ≤ N ^
 
 ### Dependencies
 
-ApproximationGuarantees §1.1 (`IsFractionalCover`, copied); Mathlib Hölder inequalities; 2.2 and
-2.3 use 2.1.
+Tau Ceti `TauCeti.IsFractionalCover`; Mathlib Hölder inequalities; §2.2 uses §2.1 and §2.3 uses
+§2.2.
 
 ## Layer 3: tightness of the join bound
 
@@ -287,13 +291,13 @@ Then `|R e| = ∏ a ∈ F e, d a ≤ exp (∑ a ∈ F e, y a) ≤ N e`. Since ev
 the join is the set of tuples with `t a < d a` for every `a`, of size
 `∏ a, d a ≥ ∏ a, exp (y a) / 2 = 2^(−|V|) exp (∑ a, y a)`.
 
+*Needs:* Mathlib `Nat.lt_floor_add_one`, `Real.exp_sum`, `Fintype.card_piFinset`.
+
 **Checks.**
 - The hypothesis `y ≥ 0` is needed: on the path with edges `{1, 2}`, `{2, 3}`, `N = (1, 1)` and
   `y = (3, −3, 3)`, every relation has at most one tuple, so every join has at most one tuple,
   while `exp 3 > 8`.
 - The covering hypothesis is needed: a vertex in no edge makes the join infinite, of `ncard` `0`.
-
-*Needs:* Mathlib `Nat.lt_floor_add_one`, `Real.exp_sum`, `Fintype.card_piFinset`.
 
 ### 3.2 The worst-case join size
 
@@ -309,28 +313,30 @@ cover `x` such that
 (The bound is Atserias, Grohe and Marx's, with the linear program of Ngo, Ré and Rudra, §3.3, and
 of Koutris, Lecture 6, §6.3, whose dual gives the instance.)
 
-Route (proved here). Let `c e = log (N e) ≥ 0`. Apply `linearProgramming_duality`
-(ConvexAnalysisAndDuality §5.3) to the program in standard form with variables indexed by
-`E ⊕ V`: the matrix with rows indexed by `V` has entry `1` at `(a, e)` when `a ∈ F e`, entry `−1`
-at `(a, a)` on the slack columns and `0` elsewhere, the right side is `1`, and the cost is `c` on
-`E` and `0` on `V`. It is feasible (`1` on every edge, slack `deg a − 1 ≥ 0` at every vertex) and
-bounded below by `0`. It gives `x ≥ 0` and `y` with `∑ over e with a ∈ F e of x e ≥ 1` for every
-`a`, `y ≥ 0`, `∑ a ∈ F e, y a ≤ c e` for every `e`, and `∑ e, c e * x e = ∑ a, y a`. So `x` is a
-fractional cover. For a fractional cover `x'`,
-`∑ e, c e * x' e ≥ ∑ e, x' e * ∑ a ∈ F e, y a = ∑ a, y a * (∑ over e with a ∈ F e of x' e)`,
-which is at least `∑ a, y a = ∑ e, c e * x e`; exponentiating with `N e ^ x e = exp (c e * x e)`
-gives the first item. The second is 2.2 followed by `|R e| ^ x e ≤ N e ^ x e`. The
-third is 3.1 for `y`, since `exp (∑ a ∈ F e, y a) ≤ exp (c e) = N e` and
-`exp (∑ a, y a) = ∏ e, N e ^ x e`.
+Route (proved here). Let `c e = log (N e) ≥ 0`. Apply linear-programming duality
+(`Matrix.linearProgramming_duality`, in Tau Ceti) to the program in standard form with variables
+indexed by `E ⊕ V`: the matrix with rows indexed by `V` has entry `1` at `(a, e)` when
+`a ∈ F e`, entry `−1` at `(a, a)` on the slack columns and `0` elsewhere, the right side is `1`,
+and the cost is `c` on `E` and `0` on `V`. It is feasible (`1` on every edge, slack
+`deg a − 1 ≥ 0` at every vertex) and bounded below by `0`. It gives `x ≥ 0` and `y` with
+`∑ over e with a ∈ F e of x e ≥ 1` for every `a`, `y ≥ 0`, `∑ a ∈ F e, y a ≤ c e` for every `e`,
+and `∑ e, c e * x e = ∑ a, y a`. So `x` is a fractional cover. For a fractional cover `x'`,
+weak duality (`TauCeti.IsFractionalCover.sum_le_sum_mul`, with the prices `y ≥ 0` and the
+budgets `c`, on the union of the edges, which is all of `V`) gives
+`∑ a, y a ≤ ∑ e, c e * x' e`, so `∑ e, c e * x e ≤ ∑ e, c e * x' e`; exponentiating with
+`N e ^ x e = exp (c e * x e)` gives the first item. The second is 2.2 followed by
+`|R e| ^ x e ≤ N e ^ x e`. The third is 3.1 for `y`, since
+`exp (∑ a ∈ F e, y a) ≤ exp (c e) = N e` and `exp (∑ a, y a) = ∏ e, N e ^ x e`.
+
+*Needs:* §2.2, §3.1; Tau Ceti `Matrix.linearProgramming_duality`,
+`TauCeti.IsFractionalCover.sum_le_sum_mul`; Mathlib `Real.rpow_def_of_pos`, `Real.exp_sum`,
+`Real.rpow_le_rpow`.
 
 **Checks.**
 - Triangle with `N e = N ≥ 2`: the minimizing cover is `1/2` on every edge, the bound is
   `N^(3/2)`, and for `N = 4` the product of two-element domains has `8 = 4^(3/2)` tuples.
 - If `N e = 1` for every edge, every fractional cover minimizes, the bound is `1`, and the
   instance of 3.1 has a single tuple.
-
-*Needs:* 2.2, 3.1; ConvexAnalysisAndDuality §5.3 (`linearProgramming_duality`); Mathlib
-`Real.rpow_def_of_pos`, `Real.exp_sum`, `Real.rpow_le_rpow`.
 
 ### Examples
 
@@ -341,7 +347,8 @@ edges.
 
 ### Dependencies
 
-2.2; ConvexAnalysisAndDuality §5.3; ApproximationGuarantees §1.1 (`IsFractionalCover`, copied).
+§3.2 uses §§2.2 and 3.1; Tau Ceti `TauCeti.IsFractionalCover`, its weak duality and
+`Matrix.linearProgramming_duality`.
 
 ## Layer 4: join trees and consistency
 
@@ -377,16 +384,16 @@ their family is globally consistent on their union `U'`.
   on `U'`; `t'` agrees with `s` on `F ℓ ∩ U' ⊆ F p`, and `t'` together with `s` is the required
   tuple.
 
+*Needs:* Mathlib `SimpleGraph.IsTree`, `SimpleGraph.induce`, `SimpleGraph.Preconnected`,
+`SimpleGraph.IsTree.exists_vert_degree_one_of_nontrivial`,
+`SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`.
+
 **Checks.**
 - The join tree is needed: on the triangle `{A, B}`, `{B, C}`, `{A, C}` with binary domains, the
   relations "equal", "equal", "different" are pairwise consistent and have an empty join; the
   triangle has no join tree.
 - The covering hypothesis is needed: one edge `{1}` with the relation `{0}` and a second vertex
   with empty domain give an empty join.
-
-*Needs:* Mathlib `SimpleGraph.IsTree`, `SimpleGraph.induce`, `SimpleGraph.Preconnected`,
-`SimpleGraph.IsTree.exists_vert_degree_one_of_nontrivial`,
-`SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`.
 
 ### Examples
 
@@ -402,20 +409,25 @@ The definition of the join (2.1); Mathlib simple graphs and trees.
 
 This roadmap owns the eight theorems above and the definitions `naturalJoin` and `IsJoinTree`.
 
-Copied, with the owners' statements:
+Already in the library and used here:
 
-- `IsFractionalCover` from ApproximationGuarantees §1.1, which also states the harmonic bound
-  comparing greedy covers with fractional covers (§1.2); the weak duality used in 3.2 is a prose
-  remark there and is proved in the route of 3.2.
-- `labelEntropy` and `subLabel` from EntropyAndSourceCoding §1.1, whose submodularity inequality
-  is the only statement of that roadmap used here; its §1.2 states Shearer's lemma for integer
-  multiplicities in entropy and counting form. The entropy form is the case of 1.1 with every
+- Fractional covers, `TauCeti.IsFractionalCover` (the notion of ApproximationGuarantees §1.1),
+  and weak duality for them against nonnegative prices,
+  `TauCeti.IsFractionalCover.sum_le_sum_mul`, used in 3.2.
+- The entropy `TauCeti.labelEntropy` of joint labels, with its monotonicity and submodularity in
+  the set of labels (the content of EntropyAndSourceCoding §1.1), used in Layer 1. Shearer's
+  lemma for integer multiplicities (EntropyAndSourceCoding §1.2) is in the library in entropy
+  form, `TauCeti.mul_labelEntropy_le_sum_labelEntropy_restrict`, and in counting form,
+  `Finset.card_pow_le_prod_card_image_restrict`. The entropy form is the case of 1.1 with every
   weight `1/k`; the counting form follows from 2.2 with these weights applied to the restrictions
   of the set of tuples, whose join contains it.
-- EntropyCountingInGraphs, a sibling roadmap that copies the same two definitions, has the
-  bounds of Brégman, Kahn and Lovász, Galvin and Tetali and Kahn and Zhao; it states neither a
-  fractional Shearer inequality nor a join bound.
-- ConvexAnalysisAndDuality §5.3 states linear-programming duality, used in 3.2.
+- Linear-programming duality, `Matrix.linearProgramming_duality` (the statement of
+  ConvexAnalysisAndDuality §5.3), used in 3.2.
+
+Related roadmaps:
+
+- EntropyCountingInGraphs has the bounds of Brégman, Kahn and Lovász, Galvin and Tetali and Kahn
+  and Zhao; it states neither a fractional Shearer inequality nor a join bound.
 
 Not treated here: the converse of 4.1 and the other characterizations of
 acyclic hypergraphs (ear removal, semijoin reducers), the strong forms of Madiman and Tetali with
@@ -470,8 +482,6 @@ comparison.
 ### From Mathlib
 
 - `Finset.restrict (s : Finset ι) (f : (i : ι) → π i) : (i : s) → π i`.
-- `Real.negMulLog`, `Real.negMulLog_one : negMulLog 1 = 0`; `MeasureTheory.probReal_univ`:
-  `μ.real univ = 1` for a probability measure.
 - `finsum_one : ∑ᶠ i ∈ s, 1 = s.ncard` (in `ℕ`); `Real.one_rpow : 1 ^ x = 1`.
 - `ENNReal.lintegral_prod_norm_pow_le (s : Finset ι)`: for a.e.-measurable `f i` and `p i ≥ 0`
   with `∑ i ∈ s, p i = 1`, `∫⁻ a, ∏ i ∈ s, f i a ^ p i ∂μ ≤ ∏ i ∈ s, (∫⁻ a, f i a ∂μ) ^ p i`.
@@ -487,24 +497,32 @@ comparison.
   vertex of degree `1`; `SimpleGraph.Connected.induce_compl_singleton_of_degree_eq_one`: removing
   a vertex of degree `1` from a connected graph leaves it connected.
 
-### From TauCetiRoadmap.ApproximationGuarantees
+### From Tau Ceti
 
-- `IsFractionalCover [Fintype ι] [DecidableEq α] (S : ι → Finset α) (x : ι → ℝ) : Prop` (§1.1),
-  copied verbatim.
-
-### From TauCetiRoadmap.ConvexAnalysisAndDuality
-
-- `linearProgramming_duality (A : Matrix m n ℝ) (b : m → ℝ) (c : n → ℝ)` (§5.3), for finite
-  `m`, `n`: if `A x = b`, `x ≥ 0` is feasible and `c ⬝ᵥ x` is bounded below on it, there are a
-  primal solution `x` and a dual solution `y` with `Aᵀ y ≤ c` and `c ⬝ᵥ x = b ⬝ᵥ y`, optimal on
-  their feasible sets, and complementary slackness characterizes equal values.
-
-### From TauCetiRoadmap.EntropyAndSourceCoding
-
-- `labelEntropy` and `subLabel` (§1.1), copied verbatim.
-- `labelEntropy_subLabel_union_add_inter_le` (§1.1): for a probability measure and measurable
-  labels into finite types with measurable singletons, and finite sets `S`, `T` of indices,
-  `H(X_(S ∪ T)) + H(X_(S ∩ T)) ≤ H(X_S) + H(X_T)`.
+- `TauCeti.IsFractionalCover (S : ι → Finset α) (x : ι → ℝ) : Prop`, for `[Fintype ι]` and
+  `[DecidableEq α]` (`TauCeti/Combinatorics/SetFamily/FractionalCover.lean`): `x i ≥ 0` for every
+  `i`, and `1 ≤ ∑ i with e ∈ S i, x i` for every `e` in some `S j`.
+- `TauCeti.IsFractionalCover.sum_le_sum_mul` (same file): for a fractional cover `x`, prices
+  `y e ≥ 0` on the union of the sets and budgets with `∑ e ∈ S i, y e ≤ c i` for every `i`, the
+  total price over the union is at most `∑ i, c i * x i`.
+- `TauCeti.labelEntropy μ Y = ∑ a, negMulLog (μ.real (Y ⁻¹' {a}))` for a label into a finite
+  type (`TauCeti/InformationTheory/LabelEntropy.lean`).
+- In the same file, for a family `X` of labels into finite types and finite sets `S`, `T` of
+  indices: `TauCeti.labelEntropy_restrict_empty` (the joint label on `∅` has entropy `0` under a
+  probability or zero measure); `TauCeti.labelEntropy_restrict_univ` (on all of a finite index
+  type it has the entropy of the whole family); `TauCeti.labelEntropy_restrict_mono` (for a
+  finite measure and `S ⊆ T`, `H(X_S) ≤ H(X_T)` when the joint label on `T \ S` has measurable
+  fibres); `TauCeti.labelEntropy_restrict_union_add_inter_le` (for a finite measure,
+  `H(X_(S ∪ T)) + H(X_(S ∩ T)) ≤ H(X_S) + H(X_T)` when the joint labels on `S \ T` and `T \ S`
+  have measurable fibres).
+- `TauCeti.MeasureTheory.measurableSet_preimage_restrict_singleton`
+  (`TauCeti/MeasureTheory/MeasurableSpace/Restrict.lean`): the joint label on a finite set of
+  indices has measurable fibres when every `X i` does.
+- `Matrix.linearProgramming_duality (A : Matrix I J ℝ) (b : I → ℝ) (c : J → ℝ)`, for finite `I`,
+  `J` (`TauCeti/Geometry/Convex/LinearProgramming/Duality.lean`): if `A x = b`, `x ≥ 0` is
+  feasible and `c ⬝ᵥ x` is bounded below on it, there are a primal solution `x` and a dual
+  solution `y` with `Aᵀ y ≤ c` and `c ⬝ᵥ x = b ⬝ᵥ y`, optimal on their feasible sets, and
+  complementary slackness characterizes equal values.
 
 ## References
 
