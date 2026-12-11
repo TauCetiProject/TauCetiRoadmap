@@ -1039,6 +1039,60 @@ ModularData fields, and ConvergenceBridge.lean's `qEvalAt_translate` and
 `zhu_modularity_T_pow_analytic`. No common evaluator start is imposed on
 all modules, and no independent full modularity proof is claimed.
 
+5.1h Transport the complete analytic evaluator and formal-block equations on
+one fixed actual module at a time. Set α=h−c/24 and let S(v) be the canonical
+linear formal one-point trace. Supply its α+ℕ coefficient support and the
+all-insertion coefficient-norm bounds from 5.1f. With c_(v,n)=S(v)(α+n), prove
+that the complete HasSum evaluation is the same function as 5.1g's F(v,τ),
+and as the source qEvalAt/qEvalC under ℍ→ℂ. Use α for each module separately.
+The source anEval is a zero extension outside Im(z)>0; prove its equality
+on this open set and its local eventual equality before transporting any
+derivative. No equality or holomorphy across the real boundary is needed.
+
+For every positive half-plane cutoff δ and each v, bound the unprefactored
+terms by C(s·r)^n, where r=exp(−2πδ), 1<s and s·r<1. Retain the polynomial
+factors n^k in the summable derivative majorants. On a compact subset of ℍ,
+bound the entire exponential prefactor as well; a complex α gives no global
+horizontal-strip bound for that prefactor. Prove holomorphy and exact
+termwise differentiation of the same function. In particular, with
+(qDeriv S(v))(e)=e·S(v)(e), prove
+
+`dF(v,z)/dz=2πi·Eval_α(qDeriv S(v),z)`.
+
+The exponent α belongs in qDeriv; differentiating only Σ c_(v,n)q^n omits
+the prefactor contribution. A formal derivative identity or a totalized
+tsum alone is insufficient. For repeated derivatives retain the actual
+polynomial-in-(α+n) coefficient and a proved normal majorant.
+
+Transport the exact lower support and normally summable convolution maps:
+With E_f(z)=Σ_(j≥0)f(j)q(z)^j, prove
+Eval_α(qConv f (S(v)),z)=E_f(z)·Eval_α(S(v),z). At coefficient n use the
+finite sum over 0≤j≤n; terms below the supported progression vanish. Prove the
+all-index convolution equality and its absolute-summability hypotheses,
+including the exact Eisenstein normalization. Evaluation of finite sums and
+linear combinations uses their summability proofs. For mode-index finsums,
+prove an actual truncation cutoff first and reduce to the corresponding
+finite sum; do not commute an unsupported total finsum with evaluation.
+
+These maps must send the canonical formal vanishing, [−2] and ω/q-derivative
+equations to the analytic block equations for this very S and F. Construct
+the analytic block, its globally linear square-weight normal form and its
+comparison on homogeneous states. Match the (2πi) factors, G₂ anomaly and
+Serre-derivative weight. This supplies the analytic input consumed by 5.3a;
+S-slash stability, trace spanning and independence retain their separate
+proofs and hypotheses. It introduces no primary-state assumption and does
+not replace the general zero-weight or logarithmic/pseudo-trace branches.
+**Needs:** 5.1's actual formal trace relations, 5.1f's all-insertion norms,
+5.1g's exact exponent/evaluation and the existing analytic carrier; normal
+series differentiation, lower-support convolution and proved mode cutoffs.
+Source proof material: QEvalHolomorphic.lean's hasDerivAt_qEvalC,
+differentiableOn_qEvalC and qEvalC_coe; QEvalConv.lean's
+qConv_apply_of_support/qEvalC_qConv; AnalyticBlock.lean's
+anEval_eventuallyEq/anEval_deriv and isAnalyticBlock_of_isFormalBlock;
+RhoS.lean's traceBlock_coe and BlockSpanning.lean's traceFun. Carrier and
+normalization comparisons, full source closure and destination acceptance
+proofs remain explicit obligations.
+
 5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
 ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
 semisimplicity of A(V) required by Zhu's theorem. Choose the finite family
