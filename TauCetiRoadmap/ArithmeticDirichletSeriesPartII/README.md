@@ -745,7 +745,7 @@ which the smoothed form does not.
 *Proof sketch* (smoothed form).
 
 1. *Absolute convergence.* `TauCeti.exists_sum_Icc_le_mul_of_isBigO` turns the bound into
-   `∑_{1≤n≤N} ‖f n‖ ≤ C N` for every `N`; Abel's inequality `TauCeti.sum_range_mul_le_sum_range_mul`
+   `∑_{1≤n≤N} ‖f n‖ ≤ C N` for every `N`; Abel's inequality `TauCeti.sum_range_smul_le_sum_range_smul`
    against the antitone weight `n^(−σ)` gives `∑_{n≤N} ‖f n‖ n^(−σ) ≤ C ∑_{n≤N} n^(−σ)`, bounded
    for `σ > 1`.
 2. *Fourier weights.* For smooth compactly supported `φ`,
@@ -787,7 +787,7 @@ also summable on `Re s > 1` by comparison. The smoothed form then holds for `f` 
 `|∫₀^∞ (1_{(a,b]} − ψ_ε)| ≤ 2ε`, the limit superior of the distance to `A (b − a)` is at most
 `2ε (‖A‖ + ‖B‖)`; let `ε → 0`.
 
-*Needs:* Tau Ceti `TauCeti.exists_sum_Icc_le_mul_of_isBigO`, `TauCeti.sum_range_mul_le_sum_range_mul`,
+*Needs:* Tau Ceti `TauCeti.exists_sum_Icc_le_mul_of_isBigO`, `TauCeti.sum_range_smul_le_sum_range_smul`,
 `TauCeti.LSeries.tendsto_tsum_term_mul_fourier_atTop_of_contDiff`,
 `TauCeti.LSeries.LSeriesSummable_mul_comp_log_div`, `TauCeti.LSeries.norm_tsum_term_mul_comp_log_div_le`,
 `TauCeti.LSeries.isBigO_sum_Icc_norm_id_of_boundary`, `SchwartzMap.tendsto_smulLeftCLM_comp_inv_smul_atTop`,
@@ -1545,7 +1545,7 @@ supplier contracts*.
   summability on `σ > 1` and boundary data satisfy `∑_{1≤n≤t} ‖a n‖ = O(t)`).
 - `TauCeti.exists_sum_Icc_le_mul_of_isBigO` (`TauCeti/Analysis/Asymptotics/Sum/Window.lean`: an
   `O(x)` bound on the partial sums gives `∑_{1≤n≤N} f n ≤ C N` at every `N`),
-  `TauCeti.sum_range_mul_le_sum_range_mul` (`TauCeti/Algebra/Order/BigOperators/Sum/ByParts.lean`:
+  `TauCeti.sum_range_smul_le_sum_range_smul` (`TauCeti/Algebra/Order/BigOperators/Sum/ByParts.lean`:
   Abel's inequality against a nonnegative antitone weight) and
   `SchwartzMap.tendsto_smulLeftCLM_comp_inv_smul_atTop`
   (`TauCeti/Analysis/Distribution/SchwartzSpace/Cutoff.lean`: truncations `χ(·/R) f` of a Schwartz
