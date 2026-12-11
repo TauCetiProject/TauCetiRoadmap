@@ -228,6 +228,28 @@ vacuum-coefficient equivalence with actual all-mode Hom. Local log-degree
 bounds use finite generalized pieces, not a uniform exponent on the whole module.
 Ordinary intertwiners embed as log-degree-zero operators; prove this comparison.
 
+1.6a Compare the maintained full FHL `IntertwiningOperator` with the canonical
+ordinary intertwiner space under the actual field/module dictionary of
+0.2a and 1.2a. Preserve the coefficient convention
+`Y_n(a,b) z^(-n-1)` for every complex n, per-input/per-coset integer-translate
+truncation, the L(−1) derivative and the complete coefficient Jacobi identity.
+Prove finite support of the Jacobi sums before transporting their equality.
+For homogeneous inputs of weights α,β, identify the output weight
+α+β−n−1. A single exponent coset or a uniform real-part cutoff is not an
+extra defining axiom; derive any such restriction under its own hypotheses.
+
+Prove the comparison is linear and natural under all-mode maps in both
+input variables and the output. In the matched ordinary category, its
+formula is `Y_n(a,b) ↦ e_C(Y_n(e_A⁻¹a,e_B⁻¹b))` for actual module
+isomorphisms e_A,e_B,e_C. Identity and composition commute with this
+transport. Compare the vacuum-mode map `Y ↦ Y_(-1)(1,−)` with the
+canonical linear equivalence `I(V,A;B) ≃ Hom_V(A,B)`, whose inverse is
+postcomposition of the module field. Retain the integer-mode embedding
+and zero nonintegral modes of that field. A commutator-only operator record
+does not supply the full FHL comparison. Finrank becomes a numerical fusion
+multiplicity only after finite-dimensionality of the actual space is proved.
+This formal interface uses no tensor-product existence or analytic convergence.
+
 1.7 For z≠0 and a specified logarithm branch, construct weight completions,
 the algebraic-dual P(z) action on (A⊗ℂB)*, its compatibility condition and
 local grading restriction. Prove the full weak action on each compatible
@@ -639,6 +661,36 @@ universal property and its intertwiner comparison. Construct existence from
 the finite fusion spaces and split decomposition of 6.1 and Layer 4;
 Proposition 4.17 alone assumes existence and does not supply it.
 
+6.2a Transport the maintained ordinary fusion construction only after the
+actual ordinary-category and natural intertwiner comparisons of 1.2a and 1.6a.
+For fixed A,B, let R_i be a finite pairwise nonisomorphic family of simple
+ordinary modules, and prove finite-dimensionality of every `I(A,B;R_i)`.
+Choose finite bases b_(i,s). Construct the finite coordinate module
+`T = ⊕_(i,s) R_i` and all-state intertwiner with `(i,s)` coordinate
+`b_(i,s)_n(a,b)`. Identify the multiplicity factor intrinsically with
+`I(A,B;R_i)*`; basis independence follows from the universal property.
+
+To pass from the simple channels to every ordinary N, prove a finite split
+presentation by the R_i: actual all-mode maps inc_j,proj_j satisfy
+`Σ_j inc_j ∘ proj_j = id_N`. Repeated labels are allowed, and distinct
+simple modules with equal lowest weights remain separate. Schur and the
+chosen bases give channel uniqueness; the split identity gives existence
+and uniqueness for N. These are module decomposition inputs, not an
+assumed tensor-product field. Derive them and the finite bases from the
+Layer 4 hypotheses for the headline endpoint. The source `StronglyRational`
+predicate and any PBW-dependent finiteness corollary require separate
+qualification; naming them does not discharge those canonical inputs.
+
+For every target prove the natural linear equivalence
+`Hom_V(T,N) ≃ I(A,B;N)`, with map `f ↦ f∘Y` on every complex mode.
+Transport it through the matched categories to an actual canonical
+representing object, then prove the unique module isomorphism between any
+two such products carries all universal modes to each other. Input-map
+functoriality, identity/composition laws and independence of family/basis
+choices feed 6.3. For A=V, compare the product with the actual module-field
+vacuum universal object. Analytic associativity and monoidal coherence
+remain the later Layer 8–9 targets.
+
 6.3 Construct the tensor bifunctor, finite fusion decomposition and natural
 comparisons of representative/basis choices. Algebraic fusion existence does
 not assert analytic associativity.
@@ -978,6 +1030,18 @@ graded-dimension equality and the linear `SelfContragredient` predicate
 are weaker statements. Retain the quasi-primary hypothesis of the simple
 one-point sign identity and build the full finite opposite-state tower for
 arbitrary insertions. Generalized dual closure follows its own HLZ comparison.
+
+For 1.6a and 6.2a, read Intertwining/Huang/Intertwining.lean,
+FusionUnit.lean and FusionProductBasic, Semisimple, Universal,
+Decomposition, Finiteness, Main and Unique at the same maintained pin.
+`postcompose`, `existsUnique_factor`, `productOfFiniteTargets` and
+`productIso_intertwiner` concern the full FHL modes and actual module maps.
+`FiniteTargets` is the finite split identity for every ordinary target,
+not merely an enumerated simple family. `nonempty_product` additionally
+retains source strong rationality and finite irreducible classes; its
+PBW-relative sibling is a separate specialization. These source bodies
+provide comparison material, while their transitive finite-theory inputs
+and the canonical transport proofs still require verification.
 
 ## References
 
