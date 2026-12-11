@@ -238,8 +238,9 @@ its action, and the alternating/symmetric comparisons, not just the permutation.
 - Every full `5`-cycle belongs to the union, using its generated cyclic subgroup.
   The witness is transitive and has order `5`, distinct from `A₅` and `S₅`.
 
-*Needs:* finite permutation subgroups and `IsPretransitive`. It is used
-together with 0.2 in Layer 6.
+The union is used by Layer 6, together with 0.2.
+
+*Needs:* finite permutation subgroups and `IsPretransitive`.
 
 ### 0.4 Cycles above a cyclic quotient
 
@@ -1260,10 +1261,12 @@ irreducibility is not imposed on every sample, include its failure event.
 Separability follows from irreducibility over `ℚ`. This target supplies the deterministic inclusion, not the
 coefficient-law estimates or their conditioning behavior.
 
+The deterministic certificate does not need 6.1, which only a consumer's
+probability estimate uses, together with measurability of the consumer's
+coefficient events.
+
 *Needs:* 1.3, 0.1–0.3, the faithful root-action and irreducibility/orbit
-contracts, and full-cycle relabeling. The deterministic certificate does not
-need 6.1; using it for a probability estimate additionally needs 6.1 and
-measurability of the consumer's coefficient events.
+contracts, and full-cycle relabeling.
 
 ### Examples
 

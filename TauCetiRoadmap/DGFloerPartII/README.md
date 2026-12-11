@@ -125,7 +125,7 @@ item 8 identifies the two for the family of compact Hausdorff spaces of `CompHau
 on them the convenient category in which 1.1 and 1.2 form mapping spaces and suspensions. This
 section consumes that category and proves what 1.1 and 1.2 use beyond it.
 
-- **Consumed from AlgebraicTopology Stage 4 item 8.** Compact generation `k`, Mathlib's
+- **Consumed from AlgebraicTopology Stage 4 item 8 and §4.11.** Compact generation `k`, Mathlib's
   coreflection `GeneratedByTopCat.adj` for the family of `CompHaus.{u}` transported to a right
   adjoint of `CompactlyGenerated.compactlyGeneratedToTop`, sending `Y` to `kY`: its counit
   `kY → Y` is the identity on points and a homeomorphism exactly when `Y` is compactly generated,
@@ -139,7 +139,7 @@ section consumes that category and proves what 1.1 and 1.2 use beyond it.
   based homotopy classes, natural in both variables: based maps `ΣX → Y` correspond to based
   maps `X → ΩY`, the adjoint of `f` sending `x` to the loop `t ↦ f([x, t])`, so that the unit
   `X → ΩΣX` sends `x` to `t ↦ [x, t]`, and it induces a natural bijection
-  `[ΣX, Y]_* ≅ [X, ΩY]_*`. The comparisons of
+  `[ΣX, Y]_* ≅ [X, ΩY]_*`. From AlgebraicTopology §4.11, the comparisons of
   the raw compact based smash, of the raw compact reduced suspension and of the raw reduced
   suspension of a pointed Hausdorff CW complex, the quotients of AlgebraicTopology Stage 4.4,
   with their convenient counterparts.
@@ -193,8 +193,9 @@ section consumes that category and proves what 1.1 and 1.2 use beyond it.
 
 *Needs:* AlgebraicTopology Stage 4 item 8 (compact generation `k`, convenient products and
 mapping spaces, the currying bijection, the smash product, suspensions and based loops, the
-pointed exponential law and the suspension–loop adjunction); Mathlib `CompactlyGenerated`,
-`TopologicalSpace.compactlyGenerated`, `CompactlyGeneratedSpace`,
+pointed exponential law and the suspension–loop adjunction); AlgebraicTopology §4.11 (the
+comparisons of the raw quotients of Stage 4.4 with the convenient smash and suspension); Mathlib
+`CompactlyGenerated`, `TopologicalSpace.compactlyGenerated`, `CompactlyGeneratedSpace`,
 `Topology.ContinuousMapGeneratedBy.curryEquiv`, `Topology.ContinuousMapGeneratedBy.ev`,
 `ContinuousMap.compactOpen`, `ContinuousMap.curry`,
 `Topology.IsQuotientMap.continuous_lift_prod_left`, `CompactCoherentification` (the comparison
@@ -261,8 +262,8 @@ G2.10, Mathlib `ContinuousMap.compactOpen`.
 
 Consume AlgebraicTopology Stage 4.4's reduced-suspension sphere homeomorphism, with
 interval-last coordinate order and its reference generator, and its comparison of the raw
-compact reduced suspension with its `k`-ification, and Stage 4 item 8's comparison of that
-`k`-ified quotient with the convenient suspension of 1.0. On the based sphere `S^(n−1)` their
+compact reduced suspension with its `k`-ification, and AlgebraicTopology §4.11's comparison of
+that `k`-ified quotient with the convenient suspension of 1.0. On the based sphere `S^(n−1)` their
 composite is a based homeomorphism from `Sⁿ` to the convenient `ΣS^(n−1)` with the interval
 coordinate last; verify its reference-generator diagram, through which the third Check below
 fixes the generator `x`.
@@ -285,8 +286,8 @@ comparison, a homotopy equivalence of H-spaces, the same ring is that of the fix
 space `Ω^{[0,1]}Sⁿ`, which is the convenient `ΩSⁿ` by 1.0's comparison with the raw mapping
 spaces, and under which the restriction of `j` to `J₁W ≅ W` is the unit of the suspension–loop
 adjunction of AlgebraicTopology Stage 4 item 8 up to homotopy. 4.2 consumes this ring. *Needs:*
-AlgebraicTopology Stage 4.4 and Stage 4 item 8, GeneralAlgebraicKTheoryPartII §4.30b, DGFloer
-Layer 0 and Layer 2 item 1, 1.0, 1.1.
+AlgebraicTopology Stage 4.4, Stage 4 item 8 and §4.11, GeneralAlgebraicKTheoryPartII §4.30b,
+DGFloer Layer 0 and Layer 2 item 1, 1.0, 1.1.
 
 **Checks.**
 - `n = 2`: `H_k(ΩS²) = ℤ` for every `k ≥ 0`, and `x² ≠ 0` in `H₂(ΩS²)` although `|x| = 1`: the
@@ -507,8 +508,8 @@ item 2, TangentialBordism B5.1 and B5.5, GeometricTopology Layer 1.
 ### Dependencies
 
 DGFloer Layers 0–2; GeneralAlgebraicKTheoryPartII §4.30b; AlgebraicTopology Stage 2, Stage 4
-items 4 and 8, and Stage 6 with its item 5; GeneralizedCohomology G2.10, G4.0b and G5 item 2;
-TangentialBordism B5.1 and B5.5; ComplexKahlerGeometry K7.1–K7.2; LieGroups Layer 2;
+items 4 and 8 and §4.11, and Stage 6 with its item 5; GeneralizedCohomology G2.10, G4.0b and
+G5 item 2; TangentialBordism B5.1 and B5.5; ComplexKahlerGeometry K7.1–K7.2; LieGroups Layer 2;
 SmoothBundlesConnections B1.4, B6.2–B6.3; RiemannianGeometry R1; GeometricTopology Layer 1; Tau
 Ceti `Diffeomorph.cotangent` and `Diffeomorph.mpullback_cotangent_symplecticForm` (1.3); Mathlib
 `CompactlyGenerated`, `Topology.ContinuousMapGeneratedBy.curryEquiv`,
@@ -1509,7 +1510,7 @@ them by name and section (see the supplier contracts) and does not restate them.
 
 | Object | Owner | Relation to this roadmap |
 | --- | --- | --- |
-| Compact generation `k` as the coreflection onto `CompactlyGenerated`, with its limits and colimits; convenient products and mapping spaces with the currying bijection; the smash product, reduced suspension and based loops with the pointed exponential law and the suspension–loop adjunction; the comparisons of the compact smash, the compact reduced suspension and the suspension of a pointed Hausdorff CW complex with their convenient counterparts | AlgebraicTopology Stage 4 item 8 | consumed by 1.0–1.2 |
+| Compact generation `k` as the coreflection onto `CompactlyGenerated`, with its limits and colimits; convenient products and mapping spaces with the currying bijection; the smash product, reduced suspension and based loops with the pointed exponential law and the suspension–loop adjunction; the comparisons of the compact smash, the compact reduced suspension and the suspension of a pointed Hausdorff CW complex with their convenient counterparts | AlgebraicTopology Stage 4 item 8, and §4.11 for the comparisons | consumed by 1.0–1.2 |
 | Cubical chains, the weak-equivalence and Serre machinery, Serre classes, the Pontryagin–Thom collapse in a closed ambient manifold, the evaluation bundle of `Diff(M)` | DGFloer Layers 0–1 | consumed by every layer |
 | Moore paths and loops, the mapping spaces out of spheres, DG local systems, twisting cocycles, the Brown resolution | DGFloer Layers 2–4 | consumed by Layers 1, 2 and 4 |
 | DG Morse homology, its fibration theorem, classes living over the fundamental class, the free loop space through broken geodesics | DGFloer Layer 5 | consumed by Layers 2 and 4 |
@@ -1832,9 +1833,10 @@ comparison with the base roadmap's carrier.
   Hausdorff CW complex, with colimits computed in `TopCat` and limits `k` of the limits, the
   convenient products `k(X × Y)` and mapping spaces with the currying bijection, the smash
   product, the reduced suspension `ΣX = X ∧ S¹` with the interval coordinate last, based loops,
-  the pointed exponential law, the suspension–loop adjunction on based maps and on based
-  homotopy classes, and the comparisons of the compact smash, the compact reduced suspension and
-  the suspension of a pointed Hausdorff CW complex with their convenient counterparts (1.0–1.2);
+  the pointed exponential law and the suspension–loop adjunction on based maps and on based
+  homotopy classes (1.0–1.2); §4.11 the comparisons of the compact smash, the compact reduced
+  suspension and the suspension of a pointed Hausdorff CW complex with their convenient
+  counterparts (1.0–1.2);
   Stages 2 and 6 local coefficient systems,
   fundamental classes, the orientation local system and its transport (4.2–4.4); Stage 6 item 5
   the homological characterization `f_*[S] = deg(f)·[Q]` of the shared manifold degree for maps

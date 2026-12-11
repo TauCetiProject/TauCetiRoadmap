@@ -1387,7 +1387,7 @@ original p. 213). This last theorem alone does not give effective descent of arb
 `ToroidalCanonicalModel.unique` (two models with the given complex comparison and boundary
 identifications are uniquely isomorphic). *Needs:* 2.7, 2.8, 2.10; ShimuraVarieties §§8.1 and 8.8
 (canonical towers); ShimuraVarieties §4.12 (uniqueness of canonical models);
-SchemeAndStackFoundations §§1.1, 1.2 and 1.24 (descent);
+SchemeAndStackFoundations §§1.1, 1.2, 1.14a and 1.24 (descent);
 ComplexComparisonPartII C4.4.
 
 **Checks.**
@@ -2348,7 +2348,7 @@ connected-data, SV3 and type A/C hypotheses. The moduli compactification itself 
 (7-a). On principal Siegel data use ArakelovGeometryAndAbelianHeights §5.0a and identify this
 interface with its supplied specialization. *Needs:* ArakelovGeometryAndAbelianHeights §5.0a;
 0.10, 6.9, 7.2; PELModuli M2.8, M3.6, M4.3;
-SchemeAndStackFoundations §§1.2, 1.6, 1.20, 1.21 and 1.22 (descent of algebraic spaces, étale
+SchemeAndStackFoundations §§1.14a, 1.6, 1.20, 1.21 and 1.22 (descent of algebraic spaces, étale
 quotients, properties of stacks, quotient stacks, quasi-coherent modules on stacks).
 
 **Checks.**
@@ -4004,7 +4004,7 @@ locally, before normalization, it is the `p`-torsion-free quotient of `R⟨T⟩/
 contains the whole boundary. If two lifts differ by an element of `pR` and `ε < 1`, they define the same
 condition by the ultrametric inequality ([BHW], §5.2, pp. 1746–1748, and §2.1, pp. 1720–1721). Radii of
 canonical subgroups belong to the roadmaps that build on this one. *Needs:* 8.45, 8.46, 8.47;
-HilbertModularVarietiesAndShimuraCurves H2; AdicSpacesPartIII F0, §R2.10 (fractional-valuation-bound), §R2.10 (hasse-domain).
+HilbertModularVarietiesAndShimuraCurves H2; AdicSpacesPartIII F0, §R2.4 (fractional-valuation-bound), §R2.10 (hasse-domain).
 
 **Checks.**
 
@@ -4669,7 +4669,7 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   used directly in 0.8 and 0.21.
 - **SchemeAndStackFoundations.** §0.3 supplies general relative Proj; §0.6 supplies coherent Hartogs;
   §0.8 supplies étale coordinates; §0.17 supplies depth and Serre's conditions; §0.28 supplies
-  closed-subscheme ideal quotients; §0.29 supplies relative Frobenius. §§1.1–1.2 supply descent of
+  closed-subscheme ideal quotients; §0.29 supplies relative Frobenius. §§1.1–1.2 and 1.14a supply descent of
   quasi-coherent modules and algebraic spaces, §§1.3–1.9 algebraic spaces, étale presentations and étale-local properties,
   §§1.15–1.17 torsors, contracted products and quotients, and §§1.19–1.23 algebraic stacks,
   quotient stacks, coarse spaces and tameness. §§2.1–2.2 supply higher direct images, projection
@@ -4693,13 +4693,13 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   locally of finite type over a complete nonarchimedean field and its functoriality; §§R1.4 and
   R1.7 supply its morphism comparisons and the rigid–adic comparison.
 - **AdicSpacesPartIII.** §§F0.2–F0.5 supply formal schemes and completion on topologically locally
-  ringed spaces, with the comparison to SchemeAndStackFoundations' thickening systems. §F0.6
-  supplies cohomology-of-mittag-leffler-limit, formal-functions-affine (good filtrations and
+  ringed spaces. §F0.6 supplies the comparison to SchemeAndStackFoundations' thickening systems,
+  cohomology-of-mittag-leffler-limit, formal-functions-affine (good filtrations and
   Mittag-Leffler for cohomology of coherent thickenings), theorem-on-formal-functions (the
   adapter of SchemeAndStackFoundations §4.9), and formal-direct-image-comparison. §F0.7 supplies
   grothendieck-existence; §F0.8 completion on relative morphisms and grothendieck-algebraization.
-  §R2.8 supplies formal-completion-and-algebraic-comparison; §R2.10 fractional-valuation-bound
-  and hasse-domain; §R3.7 gaga-comparison-map and proper-gaga. Every use retains the noetherian,
+  §R2.8 supplies formal-completion-and-algebraic-comparison; §R2.4 fractional-valuation-bound
+  and §R2.10 hasse-domain; §R3.7 gaga-comparison-map and proper-gaga. Every use retains the noetherian,
   proper, coherent and complete-base hypotheses of its specified contract.
 - **AdelicAlgebraicGroups.** 3.2–3.4 (Siegel coordinates, reduction theory, adelic class sets) and
   3.6 (cusps).
