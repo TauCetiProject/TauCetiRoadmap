@@ -22,7 +22,7 @@ Layer 0 builds the alteration sites, the scheme h-topology and approximation, us
 
 ## Conventions
 
-Rings are commutative with identity. A local ring is nonzero, as in Mathlib's `IsLocalRing`. All scheme statements use the native `AlgebraicGeometry.Scheme`; no separatedness is imposed unless stated. Noetherianity is not replaced by finite Krull dimension. Quasi-excellence and excellence have the definitions of SchemeAndStackFoundations §0.21, where a quasi-excellent ring is a G-ring that is also J-2. For a noetherian local ring A, Tau Ceti's `TauCeti.Excellence.IsGRing` asks that A_p → Â_p be regular for every prime p; at the maximal ideal this is regularity of the completion map A → Â, and ILO I 5.3.1 passes that case to every prime (ILO14 line 667). ILO I 5.5.1(ii) shows that this condition is quasi-excellence of A: in the local case it implies the openness condition, which descends from the complete local ring along the regular completion map (ILO14 lines 722–734). The local statement of §5.7 uses only the regularity of A → Â; the native statement of §5.9 uses the identification, because its route passes to henselizations, quotients and normalizations of quasi-excellent rings. Coherent topoi and coherent morphisms have the finite-limit and quasi-compactness conventions of AdicEtaleGeometry §§A1.14–A1.15. Sites, diagrams and coefficient modules live in fixed universes; one enlarges the sheaf universe when forming a topos, rather than postulating a set of all schemes or topoi.
+Rings are commutative with identity. A local ring is nonzero, as in Mathlib's `IsLocalRing`. All scheme statements use the native `AlgebraicGeometry.Scheme`; no separatedness is imposed unless stated. Noetherianity is not replaced by finite Krull dimension. Quasi-excellence and excellence have the definitions of SchemeAndStackFoundations §0.21, where a quasi-excellent ring is a G-ring that is also J-2. For a noetherian local ring A, Tau Ceti's `TauCeti.Excellence.IsGRing` asks that A_p → Â_p be regular for every prime p; at the maximal ideal this is regularity of the completion map A → Â, and ILO I 5.3.1 passes that case to every prime (ILO14 line 667). ILO I 5.5.1(ii) shows that this condition is quasi-excellence of A: in the local case it implies the openness condition, which descends from the complete local ring along the regular completion map (ILO14 lines 722–734). The local statement of §5.7 uses only the regularity of A → Â; the native statement of §5.9 uses the identification, because its route passes to henselizations, quotients and normalizations of quasi-excellent rings. Coherent topoi and coherent morphisms have the finite-limit and quasi-compactness conventions of AdicEtaleGeometry §§A1.12, A1.15. Sites, diagrams and coefficient modules live in fixed universes; one enlarges the sheaf universe when forming a topos, rather than postulating a set of all schemes or topoi.
 
 For finite cohomology coefficients, n ≥ 1 is invertible on the base and Λ = ℤ/n; q in R^q is a nonnegative integer. Layer 6 uses n ≥ 2, as in ILO XVII, so that the coefficient ring is nonzero. The n = 1 cohomology and all its support groups are zero. Every ℓ-cohomological-dimension statement assumes ℓ prime and invertible on its base. Layer 3 treats torsion abelian coefficients only. Torsion groups in Layer 8 include characteristic-primary torsion. Algebraic tilting allows ℓ = p.
 
@@ -570,7 +570,7 @@ Its interface consists of the following facts.
 
 A proof route is as follows. Define the site and check the sheaf condition reduces to (a), (b) and bijectivity along (c) (ILO XI 1.1–1.2). Construct p_1, p_2, τ and the universal property: morphisms T → X ←×_S Y correspond to triples (a, b, t) with t : g b ⇒ f a (ILO XI 1.3–1.7). Points are triples (x, y, a specialization g(y) ⇝ f(x)); the scheme specialization comparison with ClassicalAdicEtaleCohomology §5.4 and the trait comparison with LefschetzPencilsAndVanishingCycles §§0.2–0.5 preserve that same arrow.
 
-*Needs:* LefschetzPencilsAndVanishingCycles §§0.2–0.5; EtaleCohomologyFoundations §§F.0–F.1, 0.7; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; AdicEtaleGeometry §§A1.14–A1.15; EnhancedDerivedSheaves §§0.1–0.4; ClassicalAdicEtaleCohomology §5.4 for the scheme specialization and comparison.
+*Needs:* LefschetzPencilsAndVanishingCycles §§0.2–0.5; EtaleCohomologyFoundations §§F.0–F.1, 0.7; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; AdicEtaleGeometry §§A1.12, A1.15; EnhancedDerivedSheaves §§0.1–0.4; ClassicalAdicEtaleCohomology §5.4 for the scheme specialization and comparison.
 
 **Checks.**
 
@@ -590,7 +590,7 @@ X, Y, S coherent topoi and f, g coherent morphisms .
 
 A proof route is as follows. T is coherent and p_1, p_2 are coherent (ILO XI Lemme 2.5). Check the isomorphism on points of X; at a point x the stalk of Rp_(1*)p_2^*F is the cohomology of the tube over x, computed as a filtered colimit over neighbourhoods, which matches the stalk of f^*Rg_*F (ILO XI 2.4, proof).
 
-*Needs:* §3.1; EtaleCohomologyFoundations §§F.0–F.1, 0.7; AdicEtaleGeometry §§A1.14–A1.15; EnhancedDerivedSheaves §§0.1–0.4.
+*Needs:* §3.1; EtaleCohomologyFoundations §§F.0–F.1, 0.7; AdicEtaleGeometry §§A1.12, A1.15; EnhancedDerivedSheaves §§0.1–0.4.
 
 **Checks.**
 
@@ -690,7 +690,7 @@ A strict trait contributes the three underlying point pairs (s,s), (η,η), (s,�
 
 ### Dependencies
 
-Layer 0; AdicEtaleGeometry §§A1.14–A1.15; ClassicalAdicEtaleCohomology §5.4 for the scheme-oriented product; EnhancedDerivedSheaves §§0.1–0.4, E2; EtaleCohomologyFoundations §§F.1, F.2.1; SchemeAndStackFoundations §§2.15–2.16; LefschetzPencilsAndVanishingCycles §§0.2–0.5 for the trait comparison.
+Layer 0; AdicEtaleGeometry §§A1.12, A1.15; ClassicalAdicEtaleCohomology §5.4 for the scheme-oriented product; EnhancedDerivedSheaves §§0.1–0.4, E2; EtaleCohomologyFoundations §§F.1, F.2.1; SchemeAndStackFoundations §§2.15–2.16; LefschetzPencilsAndVanishingCycles §§0.2–0.5 for the trait comparison.
 
 ## Layer 4: Gabber's finiteness theorem
 
@@ -1619,7 +1619,7 @@ Use §§PA.0.2–PA.0.8 for maximal dominance, alterations with degree controls,
 
 ### From TauCetiRoadmap.AdicEtaleGeometry
 
-Sections A1.14–A1.15 supply coherent-topos conventions, localizations and Deligne's enough-points theorem on small coherent sites in the enlarged sheaf universe. Layer 3 uses these for the pointwise proof of the tube comparison; this is a general coherent-topos input, independent of any analytic-space comparison.
+Sections A1.12 and A1.15 supply coherent-topos conventions, localizations and Deligne's enough-points theorem on small coherent sites in the enlarged sheaf universe. Layer 3 uses these for the pointwise proof of the tube comparison; this is a general coherent-topos input, independent of any analytic-space comparison.
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 

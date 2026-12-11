@@ -1310,7 +1310,7 @@ Global lifts retain each theorem’s rational splitting/convergence/cuspidality.
 
 ### 3.2 Co-tempered Arthur packets and local intertwining comparisons
 
-The weighted fundamental lemma, the weighted orbital distributions and their local and global stabilization are EndoscopicTransferAndUnitaryTraceComparison §§11.0a–11.0c; ordinary transfer is ET §§4.7, 4.10, 5.2 and 6.18 with AutomorphicSpectralTheory AS.6. This section owns the co-tempered packets and local intertwining relations of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, which those sections do not state.
+The weighted orbital distributions are EndoscopicTransferAndUnitaryTraceComparison §2.17; the weighted fundamental lemma and the local and global stabilization of the distributions are its §§11.0a–11.0c; ordinary transfer is ET §§4.7, 4.10, 5.2 and 6.18 with AutomorphicSpectralTheory AS.6. This section owns the co-tempered packets and local intertwining relations of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, which those sections do not state.
 
 AGIKMS1.10.5: quasi-split odd SO,Sp,even orthogonal (outer conventions retained),U over nonarchimedean char-zero F. Assume1.10.4: endoscopic identities/LIR for tempered G-parameters and all strictly smaller standard dimensions. Co-tempered `ψ` gives a multiplicity-free Arthur packets satisfying two character identities. For co-tempered Levi `ψ_M=ψ_t⊕`⋯`⊕ψ_1⊕ψ_0` with irreducible conjugate-self-dual GL summands,and each irreducible induced `π`,
 `⟨ũ,π̃_M⟩R_P(w_u,π̃_M,ψ_M)|_π=⟨s_u,π⟩_ψ id`.
@@ -1342,7 +1342,7 @@ LIR route: maximal parabolics,opposite signs,multiplicity-one non-tempered Jacqu
 
 ([AGIKMS], Thms. 1.8.1 p.27 and 1.9.1 p.28; Lemma 1.10.2, Hypothesis 1.10.4 and Thm. 1.10.5, pp.31–33; operator comparisons §§2–3, pp.33–78; sign Cor. 4.4.5, p.91, and Cor. 4.5.3, p.97; packet and LIR proofs §§5–7, pp.97–137; Appendix A.2/A.4, pp.139–145.)
 
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§11.0a–11.0c (weighted fundamental lemma and stabilization), §§11.0d and 11.0g (tempered packets and their intertwining relations) and §§4.7, 4.10, 5.2, 6.18; AutomorphicSpectralTheory AS.6; SR, normalized induction and Jacquet modules. The additional inner-form/archimedean comparisons needed by a particular classification must accompany that classification; this local theorem supplies neither by itself.
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison §2.17 (weighted orbital distributions), §§11.0a–11.0c (weighted fundamental lemma and stabilization), §§11.0d and 11.0g (tempered packets and their intertwining relations) and §§4.7, 4.10, 5.2, 6.18; AutomorphicSpectralTheory AS.6; SR, normalized induction and Jacquet modules. The additional inner-form/archimedean comparisons needed by a particular classification must accompany that classification; this local theorem supplies neither by itself.
 
 ### 3.3 Twisted square factors on the unitary boundary
 
@@ -2378,7 +2378,7 @@ Proof route: `SU₂` irreducibles are `Sym^m`, `m≥0`, and the Weyl measure is 
 
 ([Kedlaya], §§24.4–24.5, Conjecture 24.4 and Thms. 24.5–24.6, printed pp. 134–135.)
 
-*Needs:* [§2.18]; [§2.39]; [§4.14]; PAI §2.3, soluble descent; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AL.2; AL.3; RepresentationTheory.CompactGroups, Layers 5–6 and §§E.2–E.4 (`SU(2)` irreducibles and Weyl integration).
+*Needs:* [§2.18]; [§2.39]; [§4.14]; PAI §2.3, soluble descent; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AL.2; AL.3; RepresentationTheory.CompactGroups, Layers 5–6 and §§E.2–E.5 (`SU(2)` irreducibles, Weyl integration and the classification of the irreducibles).
 
 ### 4.38 The Ramanujan conjecture in parallel weight over imaginary CM fields (BCGNT Theorem A = Theorem 7.1.1)
 
@@ -2725,7 +2725,9 @@ For `ℓ∤|π₁(Ĝ)_tor|`, use the supplier's integral perfect-generation comp
 
 ([Fargues–Scholze], Thms. VIII.1.3 and VIII.5.1 with proofs, pp.278–281 and 293–315; Prop. VIII.2.1–Cor. VIII.2.3 pp.281–282, Defs. VIII.2.6/VIII.2.8 and Thms. VIII.2.7/VIII.2.9 pp.283–284, Prop. VIII.2.11 pp.284–285; §I.10 pp.37–38 for the conjectural support convention.)
 
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.6, **The parameter stack and geometric spectral action**, `parameterStack` and its torsor/perfect-generation comparisons; LanglandsParameterStacks §§1.5, 1.8–1.11 and 1.16–1.18, derived parameter stacks, cotangent complexes, singularities, the dual nullcone, nilpotent singular support and Hochschild operators, complete-intersection finite generation, the perfectness criterion and smooth descent; SR §§SR.6.1–SR.6.2, the common cocycle carrier; SchemeAndStackFoundations, quotient-stack charts; EnhancedDerivedSheaves E5, stable categories and Ind-completion; ReductiveGroupsPartII RG2.5, dual root data; ClassFieldTheory Layer 9, Weil groups. Own the comparisons between these supplied models and the quasicompact-support category specializations used in §5.9.
+*Needs:* AutomorphicGaloisRepresentationsPartII AG2.6, **The parameter stack and geometric spectral action**, `parameterStack` and its torsor/perfect-generation comparisons; LanglandsParameterStacks §§1.5, 1.8–1.11 and 1.16–1.18, derived parameter stacks, cotangent complexes, singularities, the dual nullcone, nilpotent singular support and Hochschild operators, complete-intersection finite generation, the perfectness criterion and smooth descent; SR §§SR.6.1–SR.6.2, the common cocycle carrier; SchemeAndStackFoundations, quotient-stack charts; EnhancedDerivedSheaves E5, stable categories and Ind-completion; ReductiveGroupsPartII RG2.5, dual root data; ClassFieldTheory Layer 9, Weil groups.
+
+Own the comparisons between these supplied models and the quasicompact-support category specializations used in §5.9.
 
 ### 5.9 The spectral action and canonical Whittaker adjunction
 
@@ -2981,7 +2983,7 @@ Use [SmoothRepresentationsOfLocalGroups with the ReductiveGroupsPartII conventio
 
 #### From EndoscopicTransferAndUnitaryTraceComparison, §§6.24, 6.26–6.27
 
-Cyclic prime-degree base change, its descent and its fibres are AutomorphicSpectralTheory §7.1 (on its §§7.0a–7.0c); import from §6.24 their compatibility with the local base-change maps at every place, and weak cyclic automorphic induction with its orbit criterion from §6.26. The [induction comparison](#automorphic-induction-and-its-cuspidality-criterion) specifies the additional all-place requirement. Labesse's unitary base change is consumed with its stated local conditions in the unitary-descent arguments.
+Cyclic prime-degree base change, its descent and its fibres are AutomorphicSpectralTheory §7.1 (on its §§7.0a–7.0c and 7.3); import from §6.24 their compatibility with the local base-change maps at every place, and weak cyclic automorphic induction with its orbit criterion from §6.26. The [induction comparison](#automorphic-induction-and-its-cuspidality-criterion) specifies the additional all-place requirement. Labesse's unitary base change is consumed with its stated local conditions in the unitary-descent arguments.
 
 #### From GL2AutomorphicRepresentationsAndTransfer, Layer R16.3
 
