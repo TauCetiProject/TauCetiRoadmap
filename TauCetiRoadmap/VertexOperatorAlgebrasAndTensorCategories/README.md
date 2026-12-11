@@ -300,6 +300,28 @@ does not supply the full FHL comparison. Finrank becomes a numerical fusion
 multiplicity only after finite-dimensionality of the actual space is proved.
 This formal interface uses no tensor-product existence or analytic convergence.
 
+1.6b Compare the maintained full logarithmic operators with the canonical
+space of 1.6 on matched generalized modules. For every complex mode n and
+natural log degree k preserve `Y_(n,k)(x,y) z^(-n-1)(log z)^k`, linearity,
+per-input/exponent finite log polynomials, integer-translate truncation
+uniform in k, the coupled derivative equation and complete Jacobi identity.
+Use actual maximal generalized L(0) eigenspaces in the graded comparison;
+an arbitrary chosen grading of a weak module does not supply that property.
+Prove finite-support transport and naturality under all-mode maps in both
+inputs and the output, including identity and composition.
+
+On inputs of generalized weights a,b, compare every coefficient in weight
+a+b−n−1. Transport the finite-weight nilpotent Jordan bounds giving a local
+log-degree cutoff for each input/output weight triple. Neither finite total
+module dimension nor a single global Jordan exponent is assumed here.
+Compare the ordinary log-zero inclusion and prove its image characterization
+under the matched ordinary hypotheses; log-zero injectivity alone is not
+an existence theorem for an arbitrary proposed zeroth-mode family.
+The conformal specialization derives the sl(2) brackets from full Jacobi;
+the general Möbius variant retains them as separate defining conditions.
+Source: HLZ II Definition3.10 and Remarks3.11–3.14, with trivial auxiliary
+grading here. General strong-grading compatibility remains part of 9.1.
+
 1.7 For z≠0 and a specified logarithm branch, construct weight completions,
 the algebraic-dual P(z) action on (A⊗ℂB)*, its compatibility condition and
 local grading restriction. Prove the full weak action on each compatible
@@ -307,6 +329,74 @@ graded submodule and its actual inclusion into the dual space. Prove
 reconstruction/evaluation correspondences with full logarithmic intertwiners
 for every target, before asserting finite dimension or a tensor universal
 object. The maximal finitely generated compatible object is constructed in 7.2.
+
+1.7a On the canonical generalized modules of 1.2–1.3, define the completion
+`M̄ = ∏_(c∈ℂ) M_[c]`, its homogeneous projections and its pairing with the
+restricted dual `M′ = ⊕_(c∈ℂ) M_[c]*`. Pairing is finite because the dual
+vector has finite weight support; the completion is not the module's direct
+sum. Construct the completion map induced by each actual all-mode module
+map and prove projection, pairing, identity and composition formulas.
+
+For a chosen ℓ with exp(ℓ)=z≠0, compare the actual maintained evaluation
+with the canonical completed map. On homogeneous x∈A_[a], y∈B_[b], its c
+component is exactly
+
+`exp(ℓ(c−a−b)) Σ_(k<K) ℓ^k Y_(a+b−c−1,k)(x,y)`.
+
+Prove existence and independence of the finite cutoff K from 1.6b's local
+Jordan bounds, then extend by finite input decomposition. At ℓ=0 this is
+the zeroth log coefficient at mode a+b−c−1. Prove evaluation injectivity,
+but also the full P(z) Jacobi and conformal bracket conditions before
+calling the completed bilinear map a P(z)-intertwining map.
+Compare actual L(0) exponentials, including nilpotent parts, on modules
+and completion. Prove the exact branch transport
+
+`I_(ℓ+s)(x,y) = exp(sL(0)) I_ℓ(exp(−sL(0))x, exp(−sL(0))y)`.
+
+For exp(s)=1 this compares branches at the same z; in general it changes
+the point to exp(ℓ+s). Prove naturality in both inputs and output on the
+completed carriers. This algebraic scaling identity does not establish
+path-homotopy parallel transport, convergence, associativity or coherence.
+
+1.7b Compare the actual P(1) algebraic-dual compatibility construction with
+1.7's canonical tensor dual, using its actual opposite-coordinate twist.
+Keep stability, lower truncation and full compatibility as distinct
+conditions. Transport its all-state field, vacuum and complete Jacobi to
+the genuine compatible weak module, and compare the actual inclusion.
+The maintained finite L(1) tower uses CFT nonnegative state weights; the
+general bounded-below integer-graded endpoint retains its independent
+opposite-coordinate truncation proof. A compatible weak module has not
+thereby acquired finite generalized pieces, local grading restriction or
+the maximal finitely generated property of 7.2.
+
+For a genuine compatible all-mode map `ψ : R → (A⊗ℂB)*`, compare the
+homogeneous paired zeroth modes F_n into the actual restricted dual R′.
+On the matched generalized modules, reconstruct every logarithmic mode
+by `Y_(n,k) = (k!)⁻¹ D_n^k(F_n)`, where
+
+`D_n(F)=L(0)F−F(L(0)·,·)−F(·,L(0)·)+(n+1)F`.
+
+Prove equality with the actual nilpotent defect on the specified weight
+blocks. Derive finite log degree and uniform-in-k truncation from the
+finite pieces and stated lower bounds; derive full Jacobi and the coupled
+base derivative `F_n(L(−1)x,y)=−n F_(n−1)(x,y)+D_(n−1)(F_(n−1))(x,y)`
+from compatibility. Compare the maintained `compatibleLogModes` and its
+full `IsLogIntertwining` theorem, not an assumed existence-of-lift record.
+Its source lower-bound proof uses a global real-part bound; extending it
+to the canonical per-coset category requires the corresponding proof.
+
+Prove the forward paired map from every actual logarithmic intertwiner
+has the complete compatibility and truncation conditions. Use the actual
+restricted-dual transpose and double-dual module isomorphism of 1.3a to
+identify the target, prove both evaluation/reconstruction inverse laws
+and their linearity and three-variable naturality. Then transport the
+full correspondence to every chosen branch ℓ and point z=exp(ℓ), proving
+the canonical P(z)-map conditions in both directions. Retain the complete
+HLZ III Definition4.2, equations(4.15)/(4.18), Proposition4.8 and Remark4.11
+with trivial auxiliary grading here. The correspondence precedes tensor
+existence; Proposition4.17 additionally requires an actual universal
+P(z)-tensor product. No injectivity, weak compatibility or finite list of
+source modules substitutes for that universal property or Layer7 closure.
 
 ## Layer 2: Zhu algebras
 
@@ -1083,6 +1173,19 @@ mathematical dependencies between layers or a third required library.
 | TensorCategories | 6–10: actual representing products, analytic transport, associativity and hexagons, then duality and ribbon structure |
 | Characters | 5 and 10: exact trace coefficients and q^(h−c/24), complete convergence, modular laws and categorical S/T comparisons |
 | Examples | 0.3 and the worked examples: specialize the canonical structures with each level, form and grading hypothesis; examples do not supply the generic construction |
+
+For 1.6b and 1.7a–b, the maintained TensorCategories/Modules sources are
+LogTensorIntertwining/Structure/Graded, LogTensorPzEvaluation/Reconstruction,
+LogTensorPzBaseModes/LogLift/CompatibleLift, Action/ForwardCompatible/DoubleDual,
+and PointEvaluation/PointTransport/PointScaling/PointPrecompose/PointPostcompose.
+They supply full logarithmic carriers, concrete compatible-map reconstruction
+and branch-dependent completed evaluation on their matched CFT/generalized
+modules. Their finite-weight and global lower-bound hypotheses remain explicit.
+The canonical two-sided correspondence, local grading and actual tensor
+universal property are separate targets. The primary correspondence is HLZ
+[II1012.4196v2](https://arxiv.org/abs/1012.4196v2), Definition3.10, and
+[III1012.4197v2](https://arxiv.org/abs/1012.4197v2), Definition4.2,
+equations(4.15)/(4.18), Proposition4.8 and Remark4.11.
 
 For Characters, a matched ordinary module with support in h+ℕ has coefficients
 `dim_ℂ N_(h+n)` and the exponential prefactor
