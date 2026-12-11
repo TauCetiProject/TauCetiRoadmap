@@ -1063,6 +1063,70 @@ transformation and trace-span conclusions.
 traces span an SL₂(ℤ)-stable space. The nonsemisimple conclusion uses the
 pseudo-trace space constructed in 5.4.
 
+5.3a Build the canonical-family analytic-modularity interface for the matched
+CFT-type specialization. Assume C₂-cofiniteness and semisimplicity of A(V).
+First construct Φ, the isomorphism classes of all irreducible ordinary
+V-modules, and prove finite-dimensionality of A(V) and finiteness of Φ.
+Use the intrinsic simplicity of each lowest-weight A(V)-module and the
+proved relative-PBW bottom recovery to obtain an injective class map into
+the finite simple-module classes of the Artinian Zhu algebra. This finiteness
+argument does not itself require Zhu semisimplicity. Do not assume Φ finite
+or replace abstract-simple coverage by an image-defined family.
+
+Choose canonical representatives M_i and prove each has its actual lowest
+conformal weight h_i. Prove this family covers every irreducible ordinary
+module and compare its class/weight maps with 3.3a and 4.1. The source
+C₂ ordinary realization uses genuine strict-decrease spanning; the non-strict
+ordered growth package of 5.1e does not supply it. Match the canonical
+relative-PBW bottom map and projection on the regular Zhu module with the
+source induction quotient, rather than carrying an unexplained projection.
+
+Construct the actual square-weight one-point traces F_i(v,τ), with their
+own α_i=h_i−c/24 and complete evaluations from 5.1f. Prove all-state trace
+independence by lowest-coefficient/bottom-module separation. The needed
+separation is for distinct modules of equal conformal weight; do not require
+injective T eigenvalues. Equal T eigenvalues, weights differing by integers,
+and linear relations among fixed-v characters remain allowed.
+
+Prove the globally linear square-weight slash preserves the actual analytic
+block conditions. Compare it with the pointwise weight-k slash on square-
+homogeneous v∈V_[k]; do not substitute a nonlinear weight-selection rule
+on arbitrary states. Use trace/block spanning and complete analytic equality
+to obtain the S law, then the representation law and full SL₂(ℤ) covariance.
+In the column-vector convention, construct ρ:SL₂(ℤ)→GL(ℂ^Φ) with
+
+`F_i(v,γτ)=(c_γτ+d_γ)^k Σ_j ρ(γ)_ij F_j(v,τ)`.
+
+Keep these same M_i, h_i and trace functions in the conclusion. State
+ρ(T)_ij=δ_ij exp(2πi(h_i−c/24)). The representation must act on the actual
+trace family, not an existentially unrelated family with the same cardinality.
+Prove the matrix-hom unit lift, basis and row/column comparisons; Miyamoto's
+§1 formula uses row vectors and the corresponding transposed matrix. The
+all-state block independence does not assert independence for every fixed v.
+
+**Needs:** 0.2a's CFT/conformal, field and module transport; 3.3a/4.1's
+intrinsic simple-bottom correspondence, strict spanning and actual finite
+family; finite-dimensional Artinian algebra and bottom recovery; 5.1f's
+all-insertion convergence and 5.1g's exact exponentwise T law; globally linear
+square-weight slash, analytic-block spanning and all-state trace independence.
+The source specialization does not replace 5.2–5.3's original nonnegative-
+graded/rationality branch or the higher/pseudo-trace branch 5.4–5.5. Prove the
+specific complete-reducibility-to-Zhu-semisimplicity comparison in 4.2b before
+using a rationality corollary; semisimplicity of A_0 is not asserted to prove
+all higher-Zhu semisimplicity or tensor rigidity.
+
+Source proof material: `VOA.zhuModularity_canonical_of_C2Cofinite_semisimple`
+in ZhuModularityCanonical.lean pins both the canonical family and its weights.
+McRaeO1FinitePhi.lean supplies finite Φ without a semisimple-Zhu premise;
+GNProp8Closure.lean supplies strict spanning and the explicit-projection
+pinned theorem; GNProp8PBW.lean supplies the regular-bottom projection via
+the relative-induction field of `VOA.pbw`. SqSlashBridge.lean supplies actual
+S-slash membership, not the whole trace-spanning proof by itself. The
+unpinned existential in ZhuModularityC2.lean is not a substitute for this
+conclusion. Primary context: Miyamoto, math/0209101v2, §1, pp. 1–2.
+These source proof terms and their full native closure have a separate gate
+from the canonical carrier/trace/representation transport.
+
 5.4 Build the nonsemisimple rational-weight supplier used in 5.5. For a
 one-point block, construct its lowest q/log coefficient as a symmetric linear
 functional on a sufficiently high finite-dimensional A_n(V), with the central
