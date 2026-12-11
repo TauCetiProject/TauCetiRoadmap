@@ -278,14 +278,61 @@ u∘1=(L(−1)+L(0))u. In the circle residue, the only surviving terms are
 u_(−2)1+wt(u)u_(−1)1. An exponent wt(u)−1 or denominator z in the
 circle product fails this check.
 
+2.1a Under the matched maintained CFT field/grading dictionary of 0.2a,
+compare its product with the canonical residue product on each homogeneous
+input and then by the actual internal decomposition. Prove the exact identity
+`(L(−1)u+L(0)u)*v = u∘v` for homogeneous u, with the circle denominator z².
+Use translation covariance and the binomial coefficient identity, retaining
+all finite-support terms. Prove both inclusions between the maintained
+derivative-product span and the canonical circle-product span; arbitrary
+inhomogeneous generators use finite linear decomposition. Only after this
+equality construct the quotient linear equivalence with projection formula
+`[u] ↦ [e(u)]`, natural under the matched VOA isomorphisms e.
+The source `k.toNat+1` cutoff is justified by nonnegative CFT weights.
+For the general integer-graded endpoint, retain 2.1's truncation-based negative
+weight residues and prove their own generator identity and span comparison;
+the CFT specialization does not discharge that extension.
+
 2.2 Prove the necessary O(V) relations, two-sided ideal laws, associativity,
 vacuum unit and central conformal class. Construct the actual ring/ℂ-algebra
 structures, not a record assuming ideal or associator laws.
+
+2.2a Upgrade the quotient comparison of 2.1a to an actual complex-algebra
+equivalence, commuting with the quotient map, product, vacuum unit, scalar
+map and conformal class. For the matched maintained CFT case, compare the
+actual `zhuRingData_holds` proof and `instRingA`/`instAlgebraA`, rather than
+only consuming a `ZhuRingData` record. Its right-ideal and associator cores
+use homogeneous nonnegative degrees; the reduction of negative source
+degrees uses positivity. Qualify their finite residue/commutator/iterate
+suppliers and compare every descended product on representatives.
+No source positivity assumption is added to the general 2.2 theorem, whose
+negative-weight ideal and associator arguments remain independent obligations.
+Neither induction, module classification nor a tensor product is required
+for this algebra comparison.
 
 2.3 Define Ω_n(M) by annihilation under homogeneous u_(m) whenever m≥wt(u)+n,
 n∈ℕ. Give Ω_0 the action o(u)=u_(wt(u)−1), prove A(V)-module laws, annihilation
 and morphism functoriality. Compare ordinary lowest eigenspaces and admissible
 level-zero spaces with their exact hypotheses, keeping zero spaces/modules.
+
+2.3a Compare the maintained ordinary bottom action with the canonical
+zero-mode action through 1.2a and 2.2a. Retain the exact source support
+condition: every nonzero weight space is at h+n for n∈ℕ. For a matched
+source module N and canonical module M, construct the actual linear
+equivalence `e_h : N_h ≃ M_h`. Prove `M_h ⊆ Ω_0(M)` by the all-mode
+weight-shift/lowering argument, and identify the action on that subspace:
+`e_h([u]·x) = [e_V(u)]·e_h(x)` with `o(u)=u_(wt(u)−1)`.
+Verify zero-mode preservation, annihilation of O(V), multiplicativity,
+vacuum identity and naturality under actual module maps. Compare the
+descended `actA`/`moduleMh` and their complex scalar tower after the
+quotient/algebra comparison. Preserve zero modules and zero bottom spaces.
+
+This is an action comparison on the specified bottom space. The source
+single h+ℕ support convention does not prove `Ω_0(M)=M_h`: additional
+primitive vectors or reducible summands may contribute at higher weights.
+Any equality, admissible level-zero comparison, general multi-coset action,
+or module reconstruction needs its stated additional theorem. The general
+Ω_0 action remains 2.3; higher Zhu levels remain 2.4 and lifting remains Layer 3.
 
 2.4 For the general integer-graded conformal VOAs of 0.1, construct DLM
 higher Zhu algebras A_n(V).
@@ -1042,6 +1089,17 @@ retains source strong rationality and finite irreducible classes; its
 PBW-relative sibling is a separate specialization. These source bodies
 provide comparison material, while their transitive finite-theory inputs
 and the canonical transport proofs still require verification.
+
+For 2.1a–2.3a, read Zhu/Modules/ZhuAlgebra.lean, ZhuModule.lean,
+ZhuRing.lean, ZhuRingResidue.lean, ZhuRightIdeal.lean,
+ZhuAssociator.lean and ZhuRingInstance.lean, together with
+Modules/Modules/ZeroModeMult.lean, at the same maintained pin.
+`zhuMul_L_base` supplies the homogeneous derivative/circle identity;
+`zhuRingData_holds` assembles actual ideal/associator proofs;
+`O_le_ker_rhoLW`, `rhoLW_zhuMul`, `actA` and `moduleMh` supply the
+specified bottom action. Their CFT positivity and h+ℕ conditions remain
+explicit. Selected source bodies and assembly were checked; the complete
+transitive native closure and canonical comparisons are still unverified.
 
 ## References
 
