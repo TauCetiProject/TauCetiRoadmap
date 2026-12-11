@@ -5240,7 +5240,7 @@ quaternion norms and compact abelian Fourier limits.
   `c_{M,ℂ}^*` meets `(a_M^G)_ℂ^*` only in `0`, so it embeds in the quotient, as a complement of the
   image of `a_{G,ℂ}^*`. A character with zero differential and trivial on `A_M(ℝ)^0` and `J` factors
   through the finite group `Z_M(F)\Z_M(𝔸)/(Z_M(F_∞)^0 J)` (*class-number-finite* for `Z_M`).
-  *Needs:* AA.1.2; AA.2.1; AA.3.1; AA.3.4; Mathlib `PontryaginDual`.
+  *Needs:* AA.1.2; AA.1.7; AA.2.1; AA.3.1; AA.3.4; Mathlib `PontryaginDual`.
   *Lean:* none; specified in the README only.
 
   **Checks.**
