@@ -1461,6 +1461,52 @@ theorem to the complex-weight C₂ category. Use genuine irreducible conformal
 weights, their integer-translated support and 5.4's arithmetic supplier;
 arbitrary roots of a finite-Zhu annihilating polynomial are not that theorem.
 
+5.5a Transport the actual real-weight and uniform-Jordan suppliers, retaining
+their separate proofs. For a grading-restricted generalized module M, use
+4.1's finite composition filtration and 4.2a's ordinary simple factors.
+Prove generalized-weight exactness identifies its support with a subset of
+the union of the factors' actual supports `h_i+ℕ`. Apply 5.4's arithmetic
+to these genuine h_i, so every occurring weight is rational and hence real.
+For a nonempty factor family obtain a global lower bound from `min_i h_i`;
+an empty filtration gives M=0. Arbitrary finite-Zhu polynomial roots do not
+replace the realized factors or prove this all-weight statement.
+
+For the same M and actual grading, compare canonical `L(0)−L(0)_s` with
+maintained `LogVModule.L0nil`. At 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1,
+`VOA.LogTensor.Contra.L0nil_isNilpotent_of_finGen` in LogTensorUniformNil
+already proves a single
+power vanishes on the whole module. Its proof takes finitely many generators,
+bounds their local nilpotence exponents by a maximum, and proves the kernel
+of that power is stable under every actual mode. Finite generation then
+makes this kernel the whole module. Consume this producer after the matched
+finite-generation comparison; it does not require C₂ or real weights.
+Prove the all-state finite exponential/log-degree transport with this same
+nilpotent operator and choose a positive exponent also for the zero module.
+
+`VOA.LogTensor.LogFin.finGen_of_isNoetherian` in LogTensorFinLength supplies
+finite generation over
+the actual mode algebra; finite length supplies Noetherianity.
+`logOfFiniteLength` uses C₂ to construct the generalized grading. Compare
+its underlying weak module and modes with the original M before applying
+the uniform-bound theorem; a newly constructed LogVModule with an unmatched
+weak action is not a supplier for M. Layer 4 must still prove the finite
+length of every canonical category object rather than add it as a premise.
+This source route is an existing algebraic producer, not a new assertion of
+independent native closure validation.
+
+The selected `AndersonMooreInput` in AndersonMoore.lean has Nat coefficients,
+nonzero leading coefficients, actual convergent HasSum expansions and
+ordinary S-closed functions; AndersonMooreMain supplies its theorem.
+Match its strongly rational/PBW branch on the actual ordinary family.
+It does not discharge Miyamoto Corollary 5.10's adapted ℂ[τ]-coefficient
+argument for the nonsemisimple branch. Preserve that obligation in 5.4.
+**Needs:** 1.2/1.3's all-mode and generalized-weight comparisons; 1.4's
+Jordan/exponential interfaces; 4.1/4.2a's actual category and simple factors;
+5.4's genuine arithmetic. **Feeds:** 7.3 and 8.2's real-weight/uniform-Jordan
+requirements (HLZ I's account of Assumption 7.11). The analytic and ambient
+hypotheses of HLZ VIII Theorem 12.15 remain 8.2/9.1 obligations. This neither
+assumes semisimplicity of M nor adds CFT type to the nonnegative C₂ endpoint.
+
 ## Layer 6: ordinary fusion products
 
 **Needs:** Ordinary actions/categories/duals from Layer 1, finite types and
