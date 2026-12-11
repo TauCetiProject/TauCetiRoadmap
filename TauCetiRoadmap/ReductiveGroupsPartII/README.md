@@ -31,10 +31,11 @@ restriction of affine schemes and groups along finite locally free maps, norm to
 torus. RG2.1 gives root data in a group, valuations, apartments, affine roots and the affine Weyl
 group, and the arithmetic invariants `π₁(G)`, z-extensions and the Kottwitz homomorphism. RG2.2
 gives the Bruhat–Tits building with its axioms, metric, fixed points, facets and fixers, unramified
-and tame descent, functoriality for finite extensions, central surjections, Levi inclusions and
-twisted Levi subgroups, the lattice-chain models and the tree of `SL_2`. RG2.3 gives smooth affine
+descent, functoriality for finite extensions, central surjections and Levi inclusions, the
+lattice-chain models and the tree of `SL_2`. RG2.3 gives smooth affine
 and reductive models, Néron models of tori, Bruhat–Tits and parahoric group schemes, hyperspecial
-vertices, Moy–Prasad filtrations, Lang's theorem and level subgroups. RG2.4 gives the Iwahori–Weyl
+vertices, Moy–Prasad filtrations, Lang's theorem and level subgroups, and in RG2.3.8 tame descent of
+buildings and twisted Levi subgroups. RG2.4 gives the Iwahori–Weyl
 group, the Iwahori–Bruhat, Cartan and Iwasawa decompositions, double cosets, indices, admissible
 sets and unimodularity. RG2.5 gives the dual based root datum, the Langlands dual group over `ℤ`,
 its Galois action, the L-group and its functoriality. Each *Needs:* line identifies mathematical
@@ -46,12 +47,11 @@ RG2.1.3 supplies its compatible valuation and RG2.1.4 its fixed apartment. In co
 RG2.1.3, build *unramified-descent-of-valuation* from the quasi-split datum before the
 general *valued-root-datum-existence* conclusion. RG2.2.3 supplies field fixed groups and
 building actions; build the unramified instances of RG2.3.1–RG2.3.3 and their fixed models
-before the model-based proof of tame building descent. The remaining RG2.3 constructions
-then consume tame descent. In RG2.3.7, *smooth-model-reduction* and
-*finite-level-jet-realizations* precede *positive-depth-intersection-presentation*;
-build the ordinary RG2.4 *iwahori-bruhat-decomposition* over `L` before that intersection
-target. For RG2.4's local adjoint-modulus theorem, build RG2.0
-*smooth-group-analytic-charts* in characteristic zero, and RG2.0
+before the model-based proof of tame building descent in RG2.3.8. RG2.2.4, RG2.3.5 and RG2.3.6
+then consume tame descent. RG2.3.7's *smooth-model-reduction* and
+*finite-level-jet-realizations* precede RG2.4.5's *positive-depth-intersection-presentation*,
+which also uses the ordinary RG2.4.2 *iwahori-bruhat-decomposition* over `L`. For RG2.4's
+local adjoint-modulus theorem, build RG2.0 *smooth-group-analytic-charts* in characteristic zero, and RG2.0
 *equal-characteristic-smooth-group-analytic-charts* in positive characteristic, before
 `LocalIntegration.modularCharacter_eq_adjointModulus`. The chart targets use local point
 topology, cotangent duality, the inverse function theorem and local additive Haar measures.
@@ -2361,21 +2361,6 @@ The same convention applies to their Néron-model, parahoric and Iwahori–Weyl 
 - `IsBoundedPoints.empty` — the empty set is bounded.
 - `IsBoundedPoints.units` — the units `O_L^×` form a bounded subset of `G_m(L)`.
 - `IsBoundedPoints.not_all` (non-example) — `G_m(L) = L^×` is not bounded.
-
-`torus_ker_connected` and `torus_ft_iff` are stated in layer RG2.3, after the Néron models:
-`ker κ_T` is the group of integral points of the connected Néron model `𝒯°`, and the integral
-points of the finite-type Néron model `𝒯` are `κ_T^{-1}((X_*(T)_I)_tors)` ([Haines–Rapoport],
-proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [Bruhat–Tits II],
-4.4.12, pp. 110–111; [Kisin–Zhou], §2.4.1, pp. 12–13, over `Ŏ`). *Needs:* RG2.3
-*neron-finite-type-and-connected-models*.
-
-**Checks.**
-
-- `KottwitzMap.connected_zero` — zero Kottwitz invariant means membership in the connected model.
-- `KottwitzMap.torsion_not_connected` — nonzero torsion belongs to the finite-type model but not
-  the connected model.
-- `KottwitzMap.torsionFree_models_agree` — the two integral-point subgroups agree for torsion-free
-  coinvariants.
 - `KottwitzMap.Examples.normOne_ramified` — if `L'/L` is separable quadratic and `a² = ϖ` for some
   `a ∈ L'` (so `char L ≠ 2` and `L'/L` is ramified), the norm-one torus has coinvariants `ℤ/2` and Kottwitz image of
   order two, in every residue characteristic; the component count is a conclusion. The nontrivial
@@ -2389,6 +2374,9 @@ proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [B
 - `KottwitzMap.Examples.normOne_minus_one_unit` (non-example for residue characteristic `2`) — if
   instead `a² = u` with `u ∈ O_L^×` and `a ∉ L`, which happens only in residue characteristic `2`
   (for instance `L = ℚ̆_2`, `a = i`), then `−1 = a/τ(a)` with `a` a unit, and `κ_T(−1) = 0`.
+
+The Néron-model description of `ker κ_T` and of the integral points of the finite-type model
+(`torus_ker_connected`, `torus_ft_iff`) is RG2.3.9.
 
 **The Kottwitz homomorphism.** (*kottwitz-homomorphism*) Keep `L` as above and let `G` be connected
 reductive over `L`. Kottwitz constructs a surjection `κ_G : G(L) → π₁(G)_I` ([Kottwitz 1997], 7.4,
@@ -2523,9 +2511,10 @@ intersections of apartments, the stabilizer of an apartment, retractions), equip
 its complete CAT(0) metric, proves the fixed-point theorem for bounded subgroups, defines facets,
 chambers, special points, pointwise fixers and stabilizers, relates the enlarged and the reduced
 building, and proves cocompactness of the action and independence of all choices. It then
-establishes how buildings behave under unramified and tame descent, finite extensions, Weil
-restriction, central surjections, products and Levi subgroups, twisted Levi subgroups, and toral
-embeddings into the building of `GL(V)`, the Kisin–Pappas minuscule embeddings included. It
+establishes how buildings behave under unramified descent, finite extensions, Weil
+restriction, central surjections, products and Levi subgroups, and toral
+embeddings into the building of `GL(V)`, the Kisin–Pappas minuscule embeddings included. Tame
+descent and twisted Levi subgroups, whose proofs use the unramified models of RG2.3, are RG2.3.8. It
 finishes with the concrete models: norms and periodic lattice chains for `GL(V)`, self-dual chains
 for `GSp(V)`, `GL_m` over a division algebra, the tree of `SL_2` with Ihara's amalgam, and the
 buildings of tori and of anisotropic groups.
@@ -2636,13 +2625,13 @@ bounded subgroup of `G(K)¹` is the stabilizer of a point (the converse fails: f
 stabilizer of an interior point of an edge is the Iwahori, which is not maximal); for `G` simply
 connected semisimple the maximal bounded subgroups are the maximal parahorics, the stabilizers of
 vertices, and their conjugacy classes correspond to the vertices of a closed chamber, since `G(K)`
-acts type-preservingly when `G` is simply connected. (4) Fixed points of a compact `H ⊂ G(E)`
-persist in `B(G,E')` for every finite `E'/E`, through the equivariant map of
-*building-field-extension-embedding*. The proposed Lean statement is
+acts type-preservingly when `G` is simply connected. Clause (4), the persistence of fixed points
+under finite extensions, is RG2.2.3 *fixed-points-under-field-extension*, stated after the
+extension embedding. The proposed Lean statement is
 *Building.exists_fixedPoint_of_bounded* (a subgroup
 of `G(K)` with a bounded orbit fixes a point of `B`) ([Bruhat–Tits I], 3.2.1–3.2.4 and Thm 3.3.1
 with Cors. 3.3.2–3.3.3, pp. 63–65; [Garrett], §§14.6–14.8, pp. 229–236). *Needs:*
-*building-metric*; *building-field-extension-embedding* for (4).
+*building-metric*.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -2784,10 +2773,10 @@ acts trivially on `B_red`). The identification `B_red(G,K) ≃ B(G^ad,K)` is
 closure of a chamber of `B_red` is a fundamental domain for `G(E)⁰ := ⟨parahorics⟩`. Hence `G(E)`
 has finitely many orbits of facets and finitely many conjugacy classes of parahorics, and it acts
 cocompactly on `B_red(G,E)`, and on `B(G,E)` as well because `θ(G(E))` is a lattice in `V¹`
-(`Building.exists_bounded_fundamentalDomain`: a bounded subset of `B(G,E)` meets every orbit). The
-same holds for a tame twisted Levi `G' ⊂ G` under `G'(E)` ([Bruhat–Tits I], Théorème 7.4.18 and
-Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36; [Fintzen], proof of Thm 6.1, after
-Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). *Needs:* *facets-and-special-points*;
+(`Building.exists_bounded_fundamentalDomain`: a bounded subset of `B(G,E)` meets every orbit)
+([Bruhat–Tits I], Théorème 7.4.18 and Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36;
+[Fintzen], proof of Thm 6.1, after Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). The same
+for a tame twisted Levi subgroup is RG2.3.8's. *Needs:* *facets-and-special-points*;
 *enlarged-and-reduced-building*; RG2.1 *affine-weyl-group*.
 *Lean:* none (README-only).
 
@@ -2823,7 +2812,7 @@ that with the valuation of each field normalized, as in this roadmap, it multipl
 `e(K'/K)` (for scalar products on `S ⊂ S'` that correspond); it is transitive in towers,
 equivariant for valued field isomorphisms (`Building.extensionEmbedding_natural`).
 The image lies in the Galois-fixed points by *building-extension-fixed-containment*;
-its equality with those points is *tame-descent-of-building*, and can fail for wild
+its equality with those points is RG2.3.8 *tame-descent-of-building*, and can fail for wild
 ramification ([Tits], 2.6.1, p. 47). For `K'/K`
 unramified, a point of `B(G,K)` that is special in `B(G,K')` is special in `B(G,K)`, and
 hyperspecial if `G` splits over `K'` ([Tits], 2.6.1, p. 47). For `G` split semisimple, `G^ad(K)`
@@ -2855,6 +2844,12 @@ root-group filtrations. Construction and transitivity do not use a fixed-point e
 - `Building.pointsExtension_apply` — the image of `g` takes the value `g(a) ∈ K ⊆ K'` on the element
   presenting `1 ⊗ a`.
 
+**Fixed points under finite extensions.** (*fixed-points-under-field-extension*) This is clause (4)
+of RG2.2.1 *bruhat-tits-fixed-point-theorem*, in its notation. (4) Fixed points of a compact
+`H ⊂ G(E)` persist in `B(G,E')` for every finite `E'/E`, through the equivariant map of
+*building-field-extension-embedding*. *Needs:* *building-field-extension-embedding*.
+*Lean:* none (README-only).
+
 **Unramified descent of the building.** (*unramified-descent-of-building*) Let `K` be henselian,
 discretely valued, with perfect residue field, `K^sh` its strict henselization and
 `Σ := Gal(K^sh/K)`. The `G(K)`-equivariant isometry `j : B(G,K) → B(G,K^sh)` has as image the
@@ -2882,14 +2877,14 @@ actions on reductive groups and buildings*, Invent. Math. 147 (2002), Thm. 2.1, 
 disconnected (inversion on `G_m` has fixed points `μ_2`), which is why the reductivity clause
 concerns the identity component only. If `k = K` is henselian and discretely valued, `Θ` acts on
 `B(H,K)` by transport of structure, by isometries for a `Θ`-invariant scalar product, compatibly
-with the action of `H(K)` ([Bruhat–Tits II], 4.2.12, p. 92; [Prasad], §2.4, p. 6). In Lean,
+with the action of `H(K)` ([Bruhat–Tits II], 4.2.12, p. 92; [Prasad], §2.4, p. 6). The model
+clause is *finite-group-fixed-points-model* of RG2.3.3. In Lean,
 `TameDescent.smooth_fixedPoints` (a surjective Hopf map `H → H'` onto a smooth `H'` whose `R`-points
 are the `Θ`-fixed points of `H(R)` for every `k`-algebra `R`; its signature also covers any
 smooth affine finite-type group over a commutative ring with `|Θ|` invertible) ([Edixhoven], Props. 3.1 and 3.4,
-pp. 293–294). *Needs (field clause):* ReductiveGroups layer 6;
-RG2.0a *tame-fixed-points-of-weil-restriction*. *Needs (building action):* *building*;
-*building-independence-of-choices*; a `Θ`-invariant scalar product. The model clause is
-*finite-group-fixed-points-model* of RG2.3.3.
+pp. 293–294). *Needs:* ReductiveGroups layer 6; RG2.0a *tame-fixed-points-of-weil-restriction*
+(these two for the field clause); *building*; *building-independence-of-choices*; a `Θ`-invariant
+scalar product (for the building action).
 *Lean:* `TameDescent.smooth_fixedPoints` (the smooth fixed-group assertion).
 
 **Checks.**
@@ -2906,10 +2901,9 @@ RG2.0a *tame-fixed-points-of-weil-restriction*. *Needs (building action):* *buil
 `G'` connected reductive over `K'` and `H := Res_{K'/K} G'`. There is an `H(K)`-equivariant
 bijection `B(H,K) ≅ B(G',K')`, unique up to translation by `V¹` (and unique on the reduced
 buildings), affine on apartments (the maximal split torus of `H` is the split part of `Res S'`),
-and isometric up to the ratio of normalized valuations. The stabilizer models correspond: the one
-for `H` over `O_K` is `Res_{O_{K'}/O_K}` of the one for `G'`, a consequence of the identification of
-fixers and of the characterization of `𝒢_Ω` by its strictly henselian points (RG2.3)
-([Kisin–Pappas–Zhou], §2.1.2, p. 11; [Bruhat–Tits II], 4.2.12 and 4.2.9, pp. 91–93). *Needs:*
+and isometric up to the ratio of normalized valuations ([Kisin–Pappas–Zhou], §2.1.2, p. 11;
+[Bruhat–Tits II], 4.2.12 and 4.2.9, pp. 91–93). The correspondence of the stabilizer models is
+RG2.3.8's. *Needs:*
 *building*; RG2.0a *weil-restriction-group-scheme*; *building-independence-of-choices*.
 *Lean:* none (README-only).
 
@@ -2918,51 +2912,14 @@ For a finite Galois valued extension, *TameDescent.extensionEmbedding_galois_fix
 asserts that every point in the image of `Building.extensionEmbedding` is fixed under
 `galoisBuilding`. This follows from the construction's functoriality for field
 isomorphisms; it needs no tameness. The unramified equality above uses unramified
-root-group descent; the tame equality below uses both this containment and unramified
+root-group descent; the tame equality of RG2.3.8 uses both this containment and unramified
  descent ([Tits], §2.6.1, p. 47; [Bruhat–Tits II], 5.1.41, pp. 161–162).
 *Needs:* *building-field-extension-embedding*; the transport action on buildings.
 *Lean:* none (README-only).
 
 **Checks.** `extensionEmbedding_fixed_containment` uses an arbitrary finite Galois
-extension, with no tameness hypothesis.
+extension, with no tameness hypothesis, and:
 
-**Tame descent of buildings.** (*tame-descent-of-building*) Let `K` be henselian for a nontrivial
-discrete valuation with perfect residue field of characteristic `p` (so that `G` is quasi-split
-over the maximal unramified extension, [Bruhat–Tits II], 5.1.1, pp. 145–146), `G` connected
-reductive over `K`, and `K̃/K` finite Galois with group `Γ` and ramification index `e` prime to `p`.
-Then `Γ` acts on `B(G,K̃)` by isometries, compatibly with its action on `G(K̃)` (whose fixed points are
-`G(K)`) and fixing the image of `B(G,K)`; the map `B(G,K) → B(G,K̃)` is injective with image
-`B(G,K̃)^Γ`, both sides being buildings with the metric scaled by `e` and valuations normalized.
-(The action is the one by transport of structure: the trivial action also fixes the image, and for
-it the statement is false.) For the inertia subgroup `I ⊂ Γ`,
-`B(G,K̃)^I = B(G,K̃^I)`. If `T` is a maximal `K`-torus split over `K̃`, the apartment `A(T,K̃)` meets
-`B(G,K)` (it is `Γ`-stable, so the finite group `Γ` fixes a point of it). If `G_{K̃} ≅ H_{K̃}` with `H`
-a pinned Chevalley group, then `G(K) = H(K̃)^Γ` for the twisted action `γ·h = c(γ)γ(h)`, `c` a
-cocycle with values in `H^ad(K̃) ⋊ Ξ` (`Ξ` the pinned automorphisms), and likewise
-`B(G,K) = B(H,K̃)^Γ`. The proposed Lean statement *TameDescent.building_eq_fixedPoints* is the main
-assertion over
-`K` as above (`ModelField`): for `K̃ = K'` with the valuation extending that of `K`, `e` defined by
-`ω_{K'}(u) = e·ω_K(u)` on `Kˣ` and `p ∤ e`, the range of `Building.extensionEmbedding` is the set
-of points fixed by the decomposition group (all of `Γ`, `K` being henselian), acting through
-*TameDescent.galoisBuilding* ([Prasad], §4.5, p. 27, over the maximal unramified extension of `K`,
-deduced there from Thm 3.17, p. 23, by Weil restriction, the statement over `K` following by
-unramified descent, [Bruhat–Tits II], 5.1.25, p. 155; [Tits], 2.6.1, p. 47, citing Rousseau;
-[Kisin–Pappas], §1.2.14, pp. 135–136 (arXiv v3 pp. 13–14); §1.2.22, p. 138 (arXiv v3 pp. 15–16);
-display (1.3.8), p. 142 (arXiv v3 p. 19); [Kisin–Pappas–Zhou], §2.1.2, display (2.1.3), p. 11).
-*Needs:* *building-field-extension-embedding*; *building-extension-fixed-containment*;
-*unramified-descent-of-building*; *finite-group-fixed-points-reductive*; *weil-restriction-building*; RG2.1 *steinberg-quasi-split*;
-LocalFieldsRamification layer 3; RG2.3.1–RG2.3.3's unramified instances of
-*smooth-affine-model*, *big-cell-criteria*, *neron-finite-type-and-connected-models*,
-*bruhat-tits-group-scheme* and *finite-group-fixed-points-model*. Construct these over the
-strict henselization using quasi-split root coordinates and unramified building descent;
-they do not use tame building descent. Apply the fixed-model construction there before
-proving the tame fixed-building equality and descending it to `K`.
-*Lean:* none (README-only).
-
-**Checks.**
-
-- *TameDescent.unramified_degree_p_is_tame* — an unramified extension has `e = 1` and satisfies
-  `p ∤ e` whatever its degree, even degree `p`: the tameness hypothesis is on `e`, not on `[K̃ : K]`.
 - *TameDescent.galoisPoints_one* — the identity of `K'` acts trivially on `G(K')`.
 - *TameDescent.galoisPoints_rational* — every `σ` fixes the image of `G(K)` in `G(K')`.
 - *TameDescent.galoisPoints_descent* — for `K'/K` finite Galois the points of `G(K')` fixed by all
@@ -3057,40 +3014,6 @@ image ([Bruhat–Tits II], 4.2.18, p. 96).
 - `Building.leviApartment_roots` — on the common apartment the root `M.roots a` of `G` restricts to
   the root `a` of `M`.
 
-**Twisted Levi subgroups and their buildings.** (*twisted-levi-subgroup*) A smooth closed subgroup
-`G' ⊂ G` is a twisted Levi if `G'_{K'}` is a Levi subgroup of `G_{K'}` for some finite `K'/K`
-([Fintzen], Def. 3.3, p. 9), and tame if `K'` can be chosen tamely ramified Galois (when the tori of
-`G` split over tamely ramified extensions, every twisted Levi subgroup is tame, [Fintzen], Rem. 3.9,
-p. 11); twisted Levis are connected reductive, torus centralizers being examples. For `K` local,
-`G'` tame, `K'/K` tame Galois and `G'_{K'}` a Levi, the
-Galois-equivariant Levi embeddings `B(G',K') → B(G,K')` descend to a toral `G'(K)`-equivariant
-injection `B(G',K) ↪ B(G,K)` with a well-defined image. In `TwistedLevi`, define `IsTwistedLevi` (a
-Hopf ideal whose base change to some finite `K'/K` is the centralizer ideal of a split subtorus of a
-maximal `K'`-split torus) and `IsTame` (the same with `K'/K` Galois and ramification index prime to
-the residue characteristic); prove `of_isLevi` (a Levi over `K` is a twisted Levi),
-`centralizer_torus` (the centralizer of a `K`-torus of a reductive group is a twisted Levi) and
-`baseChange` (twisted Levis are stable under finite base change) ([Fintzen], Def. 3.3, p. 9, for
-twisted Levi subgroups; [Fintzen], Rem. 3.9, p. 11, for the tame splitting field and the descent of
-the embedding). *Needs:* *building-products-and-levis*; *tame-descent-of-building*;
-ReductiveGroups layer 7.
-*Lean:* none (README-only).
-
-**Checks.**
-
-- `maximalTorus` — every maximal `K`-torus of a reductive `G` is a twisted Levi.
-- `whole_group` — `G` is a twisted Levi of itself.
-- `elliptic_not_levi` (non-example) — for `E'/E` finite separable quadratic,
-  `E'^× ⊂ GL_2(E)` is a twisted Levi but a Levi of no `E`-parabolic.
-- `tame_isTwistedLevi` — a tame twisted Levi subgroup is a twisted Levi subgroup.
-- `levi_isTame` — a `K`-Levi subgroup is tame (`K' = K`, `e = 1`).
-- `wild_not_tame` (non-example) — for residue characteristic `2` and `E'/E` ramified separable quadratic,
-  `E'^× ⊂ GL_2(E)` is a twisted Levi that is not tame: every extension splitting it contains `E'`,
-  so its ramification index is even.
-- `inseparable_not_twistedLevi` (non-example) — for `E = 𝔽₂((t))` and
-  `E' = E(√t)`, the multiplication representation still embeds `Res_{E'/E} G_m`
-  as a closed subgroup of `GL_2`. Over an algebraic closure its algebra is
-  `Ω[ε]/(ε²)`, whose units `a(1+bε)` form `G_m × G_a`. It is not reductive,
-  so cannot become a Levi subgroup.
 
 ### RG2.2.4 classical groups, the tree and examples
 
@@ -3247,7 +3170,7 @@ Galois action, and passing to inertia fixed points gives a `G(K^ur)`-equivariant
 ([Kisin–Pappas], §1.2.14, pp. 135–136; Prop. 1.2.21 and §§1.2.22–1.2.26, pp. 137–138;
 (1.3.11)–(1.3.12), p. 143). For `K = k((π))` the same map is obtained when `ρ` is given as a
 direct sum of restrictions of scalars of twisted Weyl modules with minuscule highest weight
-([Kisin–Pappas], §1.2.27, p. 139). *Needs:* *toral-embedding-into-gl-building*; *tame-descent-of-building*; RG2.1
+([Kisin–Pappas], §1.2.27, p. 139). *Needs:* *toral-embedding-into-gl-building*; RG2.3.8 *tame-descent-of-building*; RG2.1
 *minuscule-coweight*; *building-functoriality-central-extensions*.
 *Lean:* none (README-only).
 
@@ -3279,7 +3202,7 @@ The ungraded dual-stable chain admits a determining segment
 Retain the diagonal embedding into the symplectic sum indexed by
 `−(r−1)−a≤i≤r−1` and the integral rescaling of `⊕Λ^i`
 ([Kisin–Pappas], §1.1.11 and (1.1.12), pp. 130–131).
-*Needs:* *gl-building-lattice-chains*; *tame-descent-of-building*.
+*Needs:* *gl-building-lattice-chains*; RG2.3.8 *tame-descent-of-building*.
 
 In dimension two `SLTwo.symplecticNormEquiv` identifies this norm model with
 `Building (SLTwo.standardData p) (SLTwo.valuation p)` for `Sp₂ = SL₂`.
@@ -3425,24 +3348,23 @@ being the choice of scalar product), the vertex fixer `GL_2(O)` of `[O²]` in
 `GL_2(E)`, the element `(0 1; ϖ 0)` of `GL_2(E)` that stabilizes an edge chamber without fixing it
 and has orientation sign `−1` on it, the non-special midpoint of an edge, the central vector
 `θ(ϖ·1) = (−1,−1)` of `GL_2`, and the rank-zero and torus cases in which the reduced building is a
-point; RG2.2.3 checks that the tameness hypothesis concerns the ramification index, that the
-valuation of `K'` must extend that of `K`, that rational points are fixed by the Galois action on
-`G(K')`, and the twisted Levi subgroups of `GL_2`.
+point; RG2.2.3 checks that the valuation of `K'` must extend that of `K` and that rational points
+are fixed by the Galois action on `G(K')`. RG2.3.8 checks that the tameness hypothesis of tame
+descent concerns the ramification index, and the twisted Levi subgroups of `GL_2`.
 
 ### Dependencies
 
 RG2.1 (apartments, affine roots and filtrations, the valued root datum, the affine Weyl group, the
 torus valuation map, the Frobenius action and the nonsplit torus example) and RG2.0a for the Weil
-restrictions; the Reductive groups roadmap, layers 6 and 7; the Local fields and ramification
-roadmap, layer 3, for tame descent; Tau Ceti `AlgHom.mapDomain`, `AlgHom.mapValue` and
+restrictions; the Reductive groups roadmap, layers 6 and 7; Tau Ceti `AlgHom.mapDomain`, `AlgHom.mapValue` and
 `AlgHom.baseChangePointsMulEquiv` for the maps on points; and Mathlib `Submodule.IsFullLattice`,
 `SimpleGraph.IsTree`, `Monoid.PushoutI`, `ValuativeExtension` and
-`ValuationSubring.decompositionSubgroup`. The model comparisons in
-*weil-restriction-building* and the proof of *tame-descent-of-building* also use the
-unramified instances of RG2.3.1–RG2.3.3: *smooth-affine-model*, *big-cell-criteria*,
-*neron-finite-type-and-connected-models*, *bruhat-tits-group-scheme* and
-*finite-group-fixed-points-model*. The field and building-action clauses of
-*finite-group-fixed-points-reductive* precede its separate RG2.3 model clause.
+`ValuationSubring.decompositionSubgroup`. No section of this layer except RG2.2.4 uses Layer
+RG2.3. Tame descent of buildings, the buildings of twisted Levi subgroups and the comparison of
+stabilizer models under Weil restriction use the unramified instances of RG2.3.1–RG2.3.3 and are
+RG2.3.8; RG2.2.4's minuscule embeddings and self-dual chains consume RG2.3.8's tame descent. The
+field and building-action clauses of *finite-group-fixed-points-reductive* precede its separate
+RG2.3 model clause.
 
 ## Layer RG2.3: parahoric and congruence group schemes
 
@@ -3462,7 +3384,9 @@ parahorics, parahorics under central extensions, the integral models of stabiliz
 and Hodge-type groups (lattice chains, closed immersions of fixers, tame realization as fixed points
 of hyperspecial models), the Moy–Prasad filtrations with their Lie-algebra lattices, Lang's
 theorem (of which this layer is the single owner in Tau Ceti) with its fixed-coset form, the
-reduction of smooth models, and explicit level subgroups. A parahoric subgroup is always the group of integral
+reduction of smooth models, and explicit level subgroups. It closes with tame descent of buildings
+and twisted Levi subgroups, which use the unramified models of RG2.3.1–RG2.3.3, and with the
+Néron-model description of the Kottwitz kernel of a torus. A parahoric subgroup is always the group of integral
 points of the connected group scheme; the fixer and the stabilizer of a facet can be larger.
 
 In Lean the base is `O = 𝒪[K]` for a field `K` with a valuative relation. The definitions of smooth
@@ -3870,7 +3794,7 @@ nonempty bounded-set fixer is already in `G(K)^1`. Prove `GroupScheme.integralPo
 (see *extension-principle*); over a base that is not strictly henselian the `O`-points alone do not
 determine a smooth model, and `𝒢_Ω` is the étale descent of its base change to `O^sh`
 ([Bruhat–Tits II], 5.1.8, p. 148). *Needs:* *extension-principle*; *big-cell-criteria*;
-*neron-finite-type-and-connected-models*; RG2.2 *unramified-descent-of-building*; RG2.2
+*neron-finite-type-and-connected-models*; RG2.2.3 *unramified-descent-of-building*; RG2.2.2
 *stabilizers-and-fixers*; RG2.1 *affine-roots-and-filtrations*; RG2.1
 *valued-root-datum-existence*.
 *Lean:* none (README-only).
@@ -3913,7 +3837,7 @@ and `Ω` a nonempty bounded `Θ`-stable subset of an apartment. The action exten
 the fixed functor `(𝓗_Ω)^Θ` is a closed smooth `O`-subgroup scheme with generic fibre `H^Θ`
 ([Prasad], §2.5(i), pp. 6–7; [Edixhoven], Props. 3.1 and 3.4, pp. 293–295).
 *Needs:* *bruhat-tits-group-scheme*; *extension-principle*;
-RG2.2 *finite-group-fixed-points-reductive* (its field and building-action clauses);
+RG2.2.3 *finite-group-fixed-points-reductive* (its field and building-action clauses);
 RG2.0a *tame-fixed-points-of-weil-restriction*.
 *Lean:* none (README-only).
 
@@ -3989,8 +3913,8 @@ parahorics are compact open in `G(E)`), *iwahori_conj* (Iwahoris are `G(K)`-conj
 `parahoric_le_stabilizer` (`P°_x ≤ Fix(x) ≤ Stab(x)`) and `finite_conjClasses` (for `E` local
 there are finitely many conjugacy classes) ([Bruhat–Tits II], 5.2.6–5.2.8, pp. 164–165;
 [Haines–Rapoport], Def. 1 and Rem. 2, p. 1; [He 2021], §2.1, p. 4). *Needs:*
-*parahoric-group-scheme*; RG2.0 *integral-points-compact-open*; RG2.2
-*building-cocompact-action*; RG2.2 *facets-and-special-points*.
+*parahoric-group-scheme*; RG2.0 *integral-points-compact-open*; RG2.2.2
+*building-cocompact-action*; RG2.2.2 *facets-and-special-points*.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -4033,7 +3957,7 @@ apartment) and `parahoricSubgroup_eq_fixer_inf_kottwitz` (the statement over a n
 field `E`) ([Haines–Rapoport], Def. 1, Prop. 3 and its proof, Rem. 4, pp. 1–3; Rem. 9, p. 5;
 Rem. 11, p. 7; Lem. 17, p. 9; [Kisin–Pappas], §1.1.2, arXiv pp. 6–7; [Kisin–Pappas–Zhou], 2.1.1,
 arXiv pp. 10–11). *Needs:* *parahoric-group-scheme*; RG2.1 *kottwitz-homomorphism*;
-*neron-finite-type-and-connected-models*; RG2.1 *z-extension-existence*; RG2.2
+*neron-finite-type-and-connected-models*; RG2.1 *z-extension-existence*; RG2.2.2
 *enlarged-and-reduced-building*.
 *Lean:* none (README-only).
 
@@ -4049,7 +3973,7 @@ Lem. 2.2.4, arXiv pp. 13–15; [Kisin–Zhou], Lem. 4.2.4, arXiv pp. 34–35, fo
 4.6.32, p. 137, for (4)). In *BruhatTits.Parahoric*, prove `fixer_eq_parahoric_of_simplyConnected`
 (the fixer of a
 point of the apartment is its parahoric when `π₁(G)` is trivial). *Needs:*
-*parahoric-kottwitz-characterization*; RG2.1 *algebraic-fundamental-group*; RG2.2
+*parahoric-kottwitz-characterization*; RG2.1 *algebraic-fundamental-group*; RG2.2.2
 *stabilizers-and-fixers*.
 *Lean:* none (README-only).
 
@@ -4128,7 +4052,7 @@ of `σ`-stable facets of `B(G, Ĕ)` are the `σ`-fixed `Ĕ`-parahorics ([Bruhat�
 5.1.8–5.1.9 and 5.1.30–5.1.31, pp. 148, 157–158; 5.2.6–5.2.8, pp. 164–165; [He 2018], §4.3,
 p. 12; [van Hoften], §2.2.3, arXiv p. 14). This statement carries no Lean signature; its
 local-field consequence for parahoric subgroups is `Parahoric.parahoricSubgroup_eq_fixer_inf_kottwitz`.
-*Needs:* *parahoric-group-scheme*; RG2.2 *unramified-descent-of-building*; *extension-principle*.
+*Needs:* *parahoric-group-scheme*; RG2.2.3 *unramified-descent-of-building*; *extension-principle*.
 *Lean:* none (README-only).
 
 **Hyperspecial vertices.** (*hyperspecial-vertices*) For `x ∈ B(G, K)` the following are
@@ -4150,7 +4074,7 @@ Lem. 4.2, p. 7; [Kisin–Pappas–Zhou], proof of Prop. 2.2.2, arXiv p. 12, for 
 `parahoric_eq_of_isReductive` (if `𝒢_x` is reductive, `toParahoric` is an isomorphism) and
 *isHyperspecialSubgroup_iff* (the hyperspecial subgroups are the conjugates of the parahorics of
 points `x` with `𝒢°_x` reductive). *Needs:* *reductive-quotient-of-special-fibre*;
-*reductive-model*; *extension-principle*; RG2.2 *building-field-extension-embedding*; RG2.2
+*reductive-model*; *extension-principle*; RG2.2.3 *building-field-extension-embedding*; RG2.2.2
 *facets-and-special-points*.
 *Lean:* none (README-only).
 
@@ -4165,7 +4089,8 @@ point inside an alcove of `GL_2` is not (*SmoothModel.iwahori_not_reductive*), a
 `g ∈ G(ℚ_p)` lies in a compact open subgroup, then for a finite extension `F/ℚ_p` splitting `G` and a
 maximal torus containing the semisimple part `g_s`, `g` lies in the parahoric of a hyperspecial
 vertex of `B(G, F)` ([Kisin–Zhou], Lem. 6.2.1 and its proof, Rem. 6.2.2, arXiv p. 57). *Needs:*
-RG2.2 *bruhat-tits-fixed-point-theorem*; RG2.2 *building-field-extension-embedding*;
+RG2.2.1 *bruhat-tits-fixed-point-theorem*; RG2.2.3 *building-field-extension-embedding*;
+RG2.2.3 *fixed-points-under-field-extension*;
 *hyperspecial-vertices*; *neron-finite-type-and-connected-models*; ReductiveGroups layer 7.
 *Lean:* none (README-only).
 
@@ -4406,7 +4331,7 @@ immersion (tameness is not needed for this), and `𝒢 ↪ (R GL(Λ̃))^Γ ↪ G
 ([Kisin–Pappas–Zhou], §2.2.1, Prop. 2.2.2 and proof, arXiv v3 pp. 12–13; §2.3.2, Lem. 2.3.3, pp.
 14–15; §2.3.6, p. 15; Prop. 2.4.2 and Rem. 2.4.3, p. 16; §2.4.4 and (2.4.5), pp. 16–17; Lem. 6.1.2,
 p. 65). *Needs:* *hyperspecial-vertices*; *reductive-closed-immersion-criterion*; RG2.0a
-*tame-fixed-points-of-weil-restriction*; *lattice-chain-stabilizer-schemes*; RG2.2
+*tame-fixed-points-of-weil-restriction*; *lattice-chain-stabilizer-schemes*; RG2.3.8
 *tame-descent-of-building*; RG2.0a *integral-weil-restriction*.
 *Lean:* none (README-only).
 
@@ -4640,14 +4565,14 @@ The proposed Lean representatives `MoyPrasad.yuGroup` and `yuLieLattice` use the
 `G_{y,r_i} ∩ Gⁱ(K)` and the sum of `g_{y,r_i} ∩ Lie(Gⁱ)(K)`; the latter tangent space is exactly the
 counit derivations annihilating `I_i`. Constructing the compatible tame building maps and
 identifying these intersections with the intrinsic stage filtrations at positive depth is part of
-this target, using RG2.2 *twisted-levi-subgroup*. At depth zero, construct the product from the
+this target, using RG2.3.8 *twisted-levi-subgroup*. At depth zero, construct the product from the
 intrinsic stage parahorics: a twisted Levi's parahoric can be strictly smaller than its intersection
 with an ambient parahoric (the ramified norm-one torus gives an example). Thus the intersection
 formula represents the positive-depth target and the listed constant-depth degeneracies, not every
 nonnegative-depth sequence. `yuGroup_le`, `yuGroup_self` and `yuGroup_inf_twistedLevi` give the
 algebraic properties of that representative. `yuGroup_independent` is the algebraic comparison once
 the stage filtrations agree; the geometric independence theorem for the root-defined group is also a
-target here. *Needs:* RG2.2 *twisted-levi-subgroup*; *moy-prasad-filtration*;
+target here. *Needs:* RG2.3.8 *twisted-levi-subgroup*; *moy-prasad-filtration*;
 *moy-prasad-lie-lattices*; RG2.1.2 (relative root groups).
 *Lean:* none (README-only).
 
@@ -4845,7 +4770,7 @@ depth congruences. `mockExp_graded` gives the quotient homomorphism in `0 < r �
 factor interchange estimate modulo depth `2r`. The general character-basis/root-coordinate
 map, tame descent and its independence theorems are targets of this subsection. There is no
 claim of a map on the depth-zero lattice. *Needs:* *moy-prasad-lie-lattices*;
-*moy-prasad-filtration*; *moy-prasad-isomorphism*; RG2.2 *twisted-levi-subgroup*;
+*moy-prasad-filtration*; *moy-prasad-isomorphism*; RG2.3.8 *twisted-levi-subgroup*;
 ReductiveGroups layer 2 (tangent Lie algebra and adjoint action).
 *Lean:* none (README-only).
 
@@ -5001,7 +4926,7 @@ represented multiplication, inverse and identity maps. Prove
 The construction descends to `κ`; arithmetic Frobenius on `O_L` corresponds to
 the coordinatewise `q`-Frobenius on these geometric points. Smoothness and
 connectedness of the intersection groups are the separate deduction in
-*positive-depth-intersection-presentation*.
+RG2.4.5 *positive-depth-intersection-presentation*.
 *Needs:* RG2.0 *completed-maximal-unramified-extension*; RG2.0a
 *weil-restriction-representing-algebra*; *smooth-model-reduction*; Mathlib Witt vectors
 and inverse limits; ReductiveGroups layer 0.
@@ -5018,80 +4943,119 @@ and inverse limits; ReductiveGroups layer 0.
 - `jets_trivial_group` — the trivial group model has singleton jet groups at every
   level and a singleton inverse limit; each transition and Frobenius is the identity.
 
-**Connected finite-level presentation of an intersection.**
-(*positive-depth-intersection-presentation*) Fix a local field `E`, `L=Ĕ`, its actual
-arithmetic Frobenius `σ`, a `σ`-stable alcove `C`, `n≥1`, and `g∈G(E)`.
-The precise supplier for `J=Ĭ_n∩gĬ_ng⁻¹` consists of a directed inverse system
-`(J_i)` of smooth geometrically connected affine groups of finite type over `𝔽_q`,
-transition homomorphisms over `𝔽_q`, and a group isomorphism
-`J ≅ lim_i J_i(𝔽̄_q)` intertwining `σ` with coordinatewise `q`-power Frobenius.
-The point identification must be proved using the positive-depth root filtrations
-and completeness of `O_L`, including both injectivity and surjectivity; an abstract
-pro-`p` structure does not give this presentation. This is the exact hypothesis of
-the concrete lifting endpoint below and of the positive-level parts of
-*double-coset-cardinalities*, for every intersection used there. Construct its
-finite-level groups using *finite-level-jet-realizations* ([Zhu], §1.1.1, arXiv
-v3 p. 7, in mixed characteristic, and the explicit truncated coefficient equations
-in equal characteristic). Use the ordinary *iwahori-bruhat-decomposition* over `L`
-to write `g = h₁ẇh₂` with `h₁,h₂ ∈ Ĭ`. Normality of `Ĭ_n` in `Ĭ` identifies the
-intersection with the `h₁`-conjugate of `Ĭ_n ∩ ẇĬ_nẇ⁻¹`. For this latter group,
-use ordered positive-depth root-ray and torus coordinates, taking the stronger
-of the two thresholds on each factor and retaining separate rounded cutoffs for
-`a` and `2a`. Construct cofinal truncations compatible with multiplication and
-inverse, and prove smoothness and geometric connectedness. Transport the
-coordinate equations by conjugation, choose Frobenius-stable truncations and
-descend their group laws to `κ`; prove that the transition homomorphisms and
-point isomorphism intertwine arithmetic Frobenius with `q`-Frobenius. This
-descent and these intersection properties are deductions to be proved here.
-Zhu's general jet representability does not assert them, and
-[Haines–Rapoport], Remark 9, p. 5, treats parahoric intersections.
-*Needs:* *moy-prasad-filtration*; *positive-depth-filtration-basis*;
-*unramified-base-change-of-parahorics*; *smooth-model-reduction*;
-*finite-level-jet-realizations*; RG2.4 *iwahori-bruhat-decomposition*;
-RG2.3 *big-cell-criteria*.
+### RG2.3.8 tame descent of buildings and twisted Levi subgroups
+
+This section consumes the buildings of RG2.2.1–RG2.2.3 and the unramified instances of the models
+of RG2.3.1–RG2.3.3; RG2.2.4, RG2.3.5 and RG2.3.6 consume it.
+
+**Tame descent of buildings.** (*tame-descent-of-building*) Let `K` be henselian for a nontrivial
+discrete valuation with perfect residue field of characteristic `p` (so that `G` is quasi-split
+over the maximal unramified extension, [Bruhat–Tits II], 5.1.1, pp. 145–146), `G` connected
+reductive over `K`, and `K̃/K` finite Galois with group `Γ` and ramification index `e` prime to `p`.
+Then `Γ` acts on `B(G,K̃)` by isometries, compatibly with its action on `G(K̃)` (whose fixed points are
+`G(K)`) and fixing the image of `B(G,K)`; the map `B(G,K) → B(G,K̃)` is injective with image
+`B(G,K̃)^Γ`, both sides being buildings with the metric scaled by `e` and valuations normalized.
+(The action is the one by transport of structure: the trivial action also fixes the image, and for
+it the statement is false.) For the inertia subgroup `I ⊂ Γ`,
+`B(G,K̃)^I = B(G,K̃^I)`. If `T` is a maximal `K`-torus split over `K̃`, the apartment `A(T,K̃)` meets
+`B(G,K)` (it is `Γ`-stable, so the finite group `Γ` fixes a point of it). If `G_{K̃} ≅ H_{K̃}` with `H`
+a pinned Chevalley group, then `G(K) = H(K̃)^Γ` for the twisted action `γ·h = c(γ)γ(h)`, `c` a
+cocycle with values in `H^ad(K̃) ⋊ Ξ` (`Ξ` the pinned automorphisms), and likewise
+`B(G,K) = B(H,K̃)^Γ`. The proposed Lean statement *TameDescent.building_eq_fixedPoints* is the main
+assertion over
+`K` as above (`ModelField`): for `K̃ = K'` with the valuation extending that of `K`, `e` defined by
+`ω_{K'}(u) = e·ω_K(u)` on `Kˣ` and `p ∤ e`, the range of `Building.extensionEmbedding` is the set
+of points fixed by the decomposition group (all of `Γ`, `K` being henselian), acting through
+*TameDescent.galoisBuilding* ([Prasad], §4.5, p. 27, over the maximal unramified extension of `K`,
+deduced there from Thm 3.17, p. 23, by Weil restriction, the statement over `K` following by
+unramified descent, [Bruhat–Tits II], 5.1.25, p. 155; [Tits], 2.6.1, p. 47, citing Rousseau;
+[Kisin–Pappas], §1.2.14, pp. 135–136 (arXiv v3 pp. 13–14); §1.2.22, p. 138 (arXiv v3 pp. 15–16);
+display (1.3.8), p. 142 (arXiv v3 p. 19); [Kisin–Pappas–Zhou], §2.1.2, display (2.1.3), p. 11).
+*Needs:* RG2.2.3 *building-field-extension-embedding*; RG2.2.3 *building-extension-fixed-containment*;
+RG2.2.3 *unramified-descent-of-building*; RG2.2.3 *finite-group-fixed-points-reductive*; RG2.2.3
+*weil-restriction-building*; RG2.1 *steinberg-quasi-split*;
+LocalFieldsRamification layer 3; RG2.3.1–RG2.3.3's unramified instances of
+*smooth-affine-model*, *big-cell-criteria*, *neron-finite-type-and-connected-models*,
+*bruhat-tits-group-scheme* and *finite-group-fixed-points-model*. Construct these over the
+strict henselization using quasi-split root coordinates and unramified building descent;
+they do not use tame building descent. Apply the fixed-model construction there before
+proving the tame fixed-building equality and descending it to `K`.
 *Lean:* none (README-only).
 
 **Checks.**
 
-- `intersection_split_torus` — for `G_m`, `n ≥ 1` and every `g`, the intersection
-  is `1 + π^n O_L`. For `i > n`, its truncation has underlying scheme
-  `𝔸^{i−n}_κ`, with multiplication inherited from the truncated ring; truncation
-  and `q`-Frobenius give the required inverse system.
-- `intersection_GL2_shifted` — for `E = 𝔽_q((π))`, the `GL_2` alcove barycentre
-  `(0,−1/2)`, `n = 1` and `g = diag(π,1)`, elements of `J` have diagonal entries
-  in `1+πO_L` and both off-diagonal entries in `π²O_L`. Modulo `π³` and `π⁴` the
-  underlying schemes are respectively `𝔸^6_κ` and `𝔸^10_κ`, smooth and
-  geometrically connected, and truncation commutes with Frobenius.
-- `intersection_disconnected_boundary` (non-example) — the constant group `ℤ/2`
-  over `𝔽₂` has a pro-`2` geometric-point group but trivial Lang map. A pro-`p`
-  presentation alone cannot replace the geometric connectedness of the `J_i`.
+- *TameDescent.unramified_degree_p_is_tame* — an unramified extension has `e = 1` and satisfies
+  `p ∤ e` whatever its degree, even degree `p`: the tameness hypothesis is on `e`, not on `[K̃ : K]`.
 
-**Frobenius-fixed coset lifting at positive level.** (*frobenius-fixed-coset-lifting*)
-Under *positive-depth-intersection-presentation*, with `I_n=Ĭ_n^σ`, prove
-`I_n/(I_n∩gI_ng⁻¹) ≅ (Ĭ_n/(Ĭ_n∩gĬ_ng⁻¹))^σ`.
-First apply `Lang.lang_proAlgebraic_surjective` to the specified system and transport
-through its Frobenius-equivariant point isomorphism to obtain Lang surjectivity on `J`.
-Then apply *Lang.fixedCoset_lift*. The endpoint is conditional on that presentation;
-any use of this endpoint in positive-level counts retains the same hypothesis for
-`Ĭ_n∩gĬ_ng⁻¹` and for the intersections occurring in its reduced-word argument.
-No connectedness assertion for a positive-depth intersection is inferred from
-pro-`p` alone. [He 2018], Lemma 4.5 and proof, arXiv v3 p. 13 (published Lemma 15,
-pp. 16–17), gives the fixed-coset endpoint; the additional hypothesis here specifies
-the geometric input to its Lang step.
-*Needs:* *positive-depth-intersection-presentation*; *lang-for-pro-algebraic-groups*;
-*fixed-coset-lifting*; *parahoric-subgroup*.
+**Stabilizer models of Weil restrictions.** For `K'/K`, `G'` and `H := Res_{K'/K} G'` as in
+RG2.2.3 *weil-restriction-building*, the stabilizer models correspond: the one for `H` over `O_K` is
+`Res_{O_{K'}/O_K}` of the one for `G'`, a consequence of the identification of fixers and of the
+characterization of `𝒢_Ω` by its strictly henselian points ([Kisin–Pappas–Zhou], §2.1.2, p. 11;
+[Bruhat–Tits II], 4.2.12 and 4.2.9, pp. 91–93). *Needs:* RG2.2.3 *weil-restriction-building*;
+*bruhat-tits-group-scheme*; *extension-principle*; RG2.0a *integral-weil-restriction*.
+*Lean:* none (README-only).
+
+**Twisted Levi subgroups and their buildings.** (*twisted-levi-subgroup*) A smooth closed subgroup
+`G' ⊂ G` is a twisted Levi if `G'_{K'}` is a Levi subgroup of `G_{K'}` for some finite `K'/K`
+([Fintzen], Def. 3.3, p. 9), and tame if `K'` can be chosen tamely ramified Galois (when the tori of
+`G` split over tamely ramified extensions, every twisted Levi subgroup is tame, [Fintzen], Rem. 3.9,
+p. 11); twisted Levis are connected reductive, torus centralizers being examples. For `K` local,
+`G'` tame, `K'/K` tame Galois and `G'_{K'}` a Levi, the
+Galois-equivariant Levi embeddings `B(G',K') → B(G,K')` descend to a toral `G'(K)`-equivariant
+injection `B(G',K) ↪ B(G,K)` with a well-defined image. In `TwistedLevi`, define `IsTwistedLevi` (a
+Hopf ideal whose base change to some finite `K'/K` is the centralizer ideal of a split subtorus of a
+maximal `K'`-split torus) and `IsTame` (the same with `K'/K` Galois and ramification index prime to
+the residue characteristic); prove `of_isLevi` (a Levi over `K` is a twisted Levi),
+`centralizer_torus` (the centralizer of a `K`-torus of a reductive group is a twisted Levi) and
+`baseChange` (twisted Levis are stable under finite base change) ([Fintzen], Def. 3.3, p. 9, for
+twisted Levi subgroups; [Fintzen], Rem. 3.9, p. 11, for the tame splitting field and the descent of
+the embedding). *Needs:* RG2.2.3 *building-products-and-levis*; *tame-descent-of-building*;
+ReductiveGroups layer 7.
 *Lean:* none (README-only).
 
 **Checks.**
 
-- `positiveLevel_presentation_lifting` — transporting
-  `Lang.lang_proAlgebraic_surjective` through a Frobenius-equivariant group
-  isomorphism from `J` to the compatible tuples gives *Lang.fixedCoset_lift*.
-  Its Lean form retains the directed system, smoothness, geometric
-  connectedness, transition laws and equivariant isomorphism as hypotheses;
-  these are the presentation inputs inherited by the positive-level counts.
+- `maximalTorus` — every maximal `K`-torus of a reductive `G` is a twisted Levi.
+- `whole_group` — `G` is a twisted Levi of itself.
+- `elliptic_not_levi` (non-example) — for `E'/E` finite separable quadratic,
+  `E'^× ⊂ GL_2(E)` is a twisted Levi but a Levi of no `E`-parabolic.
+- `tame_isTwistedLevi` — a tame twisted Levi subgroup is a twisted Levi subgroup.
+- `levi_isTame` — a `K`-Levi subgroup is tame (`K' = K`, `e = 1`).
+- `wild_not_tame` (non-example) — for residue characteristic `2` and `E'/E` ramified separable quadratic,
+  `E'^× ⊂ GL_2(E)` is a twisted Levi that is not tame: every extension splitting it contains `E'`,
+  so its ramification index is even.
+- `inseparable_not_twistedLevi` (non-example) — for `E = 𝔽₂((t))` and
+  `E' = E(√t)`, the multiplication representation still embeds `Res_{E'/E} G_m`
+  as a closed subgroup of `GL_2`. Over an algebraic closure its algebra is
+  `Ω[ε]/(ε²)`, whose units `a(1+bε)` form `G_m × G_a`. It is not reductive,
+  so cannot become a Levi subgroup.
 
-### RG2.3.8 stable lattices for full fixers
+**Cocompact action for tame twisted Levi subgroups.** Let `E` be local. The statements of RG2.2.2
+*building-cocompact-action* hold for a tame twisted Levi `G' ⊂ G` under `G'(E)` ([Bruhat–Tits I],
+Théorème 7.4.18 and Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36; [Fintzen], proof of
+Thm 6.1, after Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). *Needs:* RG2.2.2
+*building-cocompact-action*; *twisted-levi-subgroup*.
+*Lean:* none (README-only).
+
+### RG2.3.9 Kottwitz kernels of tori and their Néron models
+
+For `L` and `T` as in RG2.1 *kottwitz-homomorphism-torus*, `torus_ker_connected` and `torus_ft_iff`
+describe the Kottwitz map of a torus through its Néron models: `ker κ_T` is the group of integral
+points of the connected Néron model `𝒯°`, and the integral points of the finite-type Néron model
+`𝒯` are `κ_T^{-1}((X_*(T)_I)_tors)` ([Haines–Rapoport],
+proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [Bruhat–Tits II],
+4.4.12, pp. 110–111; [Kisin–Zhou], §2.4.1, pp. 12–13, over `Ŏ`). *Needs:*
+*neron-finite-type-and-connected-models*; RG2.1 *kottwitz-homomorphism-torus*.
+
+**Checks.**
+
+- `KottwitzMap.connected_zero` — zero Kottwitz invariant means membership in the connected model.
+- `KottwitzMap.torsion_not_connected` — nonzero torsion belongs to the finite-type model but not
+  the connected model.
+- `KottwitzMap.torsionFree_models_agree` — the two integral-point subgroups agree for torsion-free
+  coinvariants.
+
+### RG2.3.10 stable lattices for full fixers
 
 **Stable lattices for full fixers.** (*fixer-stable-lattices*) Let `K` be a `ModelField` with
 valuation ring `O`, `G` a connected reductive `K`-group, `x` a point of its enlarged building
@@ -5217,9 +5181,8 @@ for the Néron models; the index and congruence computation for the norm-one tor
 
 ### Dependencies
 
-Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap; RG2.4
-*iwahori-bruhat-decomposition* over `L` for *positive-depth-intersection-presentation*;
-ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
+Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap (of RG2.2, RG2.3.1–RG2.3.3 and RG2.3.8 use
+RG2.2.1–RG2.2.3 only); ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
 LocalFieldsRamification layer 3; Mathlib `AlgebraicGeometry.Scheme`,
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `QuotientGroup.comapMk'OrderIso`,
 `Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsFullLattice`; Tau Ceti
@@ -5234,13 +5197,16 @@ With the parahoric subgroups of RG2.3 in hand, this layer defines the Iwahori–
 `W̃ = N(K)/Z(K)_0` with its exact sequences, its length function and its Bruhat order, and proves the
 Iwahori–Bruhat decomposition together with the affine Tits system of the subgroup generated by the
 parahorics (the abstract BN-pair theory is Tau Ceti's `TitsSystem`), the Kottwitz quotient
-`G(K) → Ω` and the surjectivity of the Kottwitz map on rational points, the parahoric double-coset
-formula, the multiplication and the cardinalities of Iwahori double cosets, and the finiteness of a
-compact double coset with its index formula (the Cartan double-coset set itself is infinite). It then
+`G(K) → Ω`, the parahoric double-coset formula, the multiplication and the cardinalities of Iwahori
+double cosets, and the finiteness of a compact double coset with its index formula (the Cartan
+double-coset set itself is infinite). It then
 treats dominant inertia-coinvariant cocharacters, the length formula for translations, the dominant
 normal form and the `μ`-admissible sets, the Cartan and Iwasawa decompositions at a special point
 in their exact generality, unimodularity, the parabolic modulus and the Iwasawa integration
-formula, the Iwahori factorization, and the comparison with an unramified group. The layer closes
+formula, the Iwahori factorization, and the comparison with an unramified group. RG2.4.5 then
+presents the positive-depth intersections by jet groups, lifts Frobenius-fixed cosets at positive
+level, and proves the surjectivity of the Kottwitz map on rational points and the positive-level
+double-coset counts. The layer closes
 with the examples (`GL_n`, rank one, nonsplit unitary groups) that show why the index formula of a
 split simply connected group cannot be used universally. The Hecke algebras, the Satake isomorphism
 and the smooth representations built on these decompositions belong to the representation-theoretic
@@ -5489,21 +5455,6 @@ p. 118, Lem. 1.3, (1.5) and (1.6), p. 119 (arXiv p. 2); [Haines–Rapoport], Lem
 - `kottwitzToLengthZero_sl2` — for the simply connected `SL_2`, `κ` is trivial.
 - `kottwitzToLengthZero_gl2_det` — for `GL_2`, `κ(g) = κ(g')` iff `|det g| = |det g'|`.
 
-**Surjectivity of the Kottwitz map on rational points.** (*kottwitz-rational-surjectivity*) First,
-`κ_G : G(E) → (π₁(G)_I)^σ` is surjective. Second, for `𝒢` a parahoric over `O_E` and
-`ρ : G_sc → G_der`, the subgroup `H = ρ(G_sc(E))𝒢(O_E)` is normal in `G(E)` and `κ_G` induces
-`G(E)/H ≅ (π₁(G)_I)^σ`, because `ker κ_G ∩ G(E) = H`. Third, for `G` reductive over `ℤ_p`, `T` the
-centralizer of a maximal split torus and `Γ = Gal(ℚ̄_p/ℚ_p)`, both `X_*(T)^Γ → π₁(G)^Γ` and
-`κ̃_G : G(ℚ_p) → π₁(G)^Γ` are surjective, and `G(ℚ_p)/(ρ(G_sc(ℚ_p))G(ℤ_p)) ≅ π₁(G)^Γ`. Fourth, if
-`κ̃_{G_ad}(g_ad)` lifts to `π₁(G)^Γ`, then `g_ad G_ad(ℤ_p)` lies in the image of `G(ℚ_p)/G(ℤ_p)`
-([van Hoften], Lem. 3.4.2, p. 40, and its proof, p. 41 (for `G` split over a tamely ramified
-extension; the general form of the second statement is derived here from [Richarz], Lem. 1.3, p. 119,
-and Rem. 1.5, p. 120 (arXiv pp. 2–3), with [Haines–Rapoport], Lem. 17, p. 9); [Kisin], Lem. (1.2.3)
-and Lem. (1.2.4), p. 13 of the linked preprint). *Needs:* *kottwitz-quotient*;
-*iwahori-weyl-exact-sequences*; RG2.3 *frobenius-fixed-coset-lifting*; RG2.1
-*kottwitz-homomorphism*.
-*Lean:* none (README-only).
-
 **Double cosets of parahoric subgroups.** (*parahoric-double-cosets*) Let `F, F' ⊂ C̄` be facets,
 `P = 𝒢°_F(O)` and `Q = 𝒢°_{F'}(O)` the corresponding parahorics containing `I`, and
 `W_F = (P ∩ N(K))/Z(K)_0`, `W_{F'}` the standard parabolic subgroups of `(W_a, S̃)` generated by the
@@ -5658,24 +5609,15 @@ root datum). *Needs:* RG2.3 *moy-prasad-filtration*; RG2.3 *parahoric-subgroup*;
 
 **Cardinalities of Iwahori double cosets.** (*double-coset-cardinalities*) Let `I` be the Iwahori of a
 `σ`-stable alcove, `Ĭ` and `Ĭ_n` the corresponding groups over `L`, `I_n` (`n ≥ 1`) its Moy–Prasad
-subgroups, and `ℓ̆` the length of `W̃_L` restricted to `W̃_E = (W̃_L)^σ`. First, `#(IẇI/I) = q^{ℓ̆(w)}`;
+subgroups, and `ℓ̆` the length of `W̃_L` restricted to `W̃_E = (W̃_L)^σ`. Then `#(IẇI/I) = q^{ℓ̆(w)}`;
 for `s ∈ S̃`, `ℓ(s) = 1` while `ĬṡĬ/Ĭ` is an affine space over `κ̄` of dimension `ℓ̆(s)`, and
 `ℓ̆(s) = 1` iff the `σ`-orbit of `s` in `S̃_L` is a singleton; `ℓ̆ = ℓ` when `G` is residually split, in
-particular when `G` is split. This ordinary Iwahori count does not assume
-*positive-depth-intersection-presentation*. Second, assume
-*positive-depth-intersection-presentation* for `Ĭ_n∩gĬ_ng⁻¹` and every intersection
-used in the reduced-word and fixed-coset argument. For `n ≥ 1` and `g ∈ IẇI`,
-`#(I_n g I_n/I_n) = q^{ℓ̆(w)}`, independently of `g`, under these hypotheses
-(via a reduced word in `W̃_L`, contraction, and the conditional Lang lifting endpoint).
-Third, under these presentation hypotheses for all the intersections used as `g`
-ranges through `IẇI`, `IẇI`
-has `q^{ℓ̆(w)}[I : I_n]` left `I_n`-cosets, hence is a disjoint union of `[I : I_n]` double cosets
-of `I_n` ([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of Thm 5.3, p. 16;
-[Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These are statements of
-this document. *Needs (ordinary Iwahori count):* *simple-cell-multiplication*;
-*length-and-bruhat-order*. *Needs (positive-level counts):* the ordinary count;
-RG2.3 *positive-depth-intersection-presentation* as an explicit hypothesis for the
-intersections used; RG2.3 *frobenius-fixed-coset-lifting*; *iwahori-factorization*.
+particular when `G` is split ([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of
+Thm 5.3, p. 16; [Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These
+are statements of this document. This ordinary Iwahori count does not assume
+*positive-depth-intersection-presentation*.
+The counts at positive level `n` are RG2.4.5's. *Needs:* *simple-cell-multiplication*;
+*length-and-bruhat-order*.
 *Lean:* none (README-only).
 
 **Finiteness of compact double cosets.** (*compact-double-coset-finiteness*) Let `G` be a
@@ -6298,7 +6240,7 @@ for `Q^∨(Σ)` inside the translation lattice; [Conrad RGS], Theorems 6.1.16(2)
 pp. 196–197, for the pinned group realizing the specified root datum). *Needs:*
 *dominant-coinvariant-cocharacters*; *iwahori-weyl-exact-sequences*; RG2.1
 *echelonnage-root-system*; *translation-length-formula*; *length-and-bruhat-order*;
-*admissible-set*; ReductiveGroups layer 7; ReductiveGroups §§9B and 9B.3 (the pinned Chevalley
+*admissible-set*; ReductiveGroups layer 7; ReductiveGroups §§9B, 9B.3 and 9B.9 (the pinned Chevalley
 construction and pinned diagram automorphisms); ReductiveGroups Layer 9D (forms of a split model,
 for the unramified descent).
 *Lean:* none (README-only).
@@ -6334,6 +6276,115 @@ factorization `I_C = (I_C ∩ 𝒰^-)(I_C ∩ 𝒯)(I_C ∩ 𝒰)` and the decom
 Théorème (7.3.4), p. 165 (the Bruhat decomposition)). *Needs:* *iwahori-factorization*; RG2.3
 *hyperspecial-vertices*; *parahoric-double-cosets*; RG2.3
 *pro-unipotent-radical-and-nested-facets*; RG2.0 *smooth-model-congruence-quotients*.
+*Lean:* none (README-only).
+
+### RG2.4.5 positive-level intersections, Frobenius-fixed lifting and rational surjectivity
+
+This section consumes the Iwahori–Weyl group and the decompositions of RG2.4.1–RG2.4.2, the Cartan
+decomposition of RG2.4.4, and the parahoric, Moy–Prasad and Lang results of RG2.3.
+
+**Connected finite-level presentation of an intersection.**
+(*positive-depth-intersection-presentation*) Fix a local field `E`, `L=Ĕ`, its actual
+arithmetic Frobenius `σ`, a `σ`-stable alcove `C`, `n≥1`, and `g∈G(E)`.
+The precise supplier for `J=Ĭ_n∩gĬ_ng⁻¹` consists of a directed inverse system
+`(J_i)` of smooth geometrically connected affine groups of finite type over `𝔽_q`,
+transition homomorphisms over `𝔽_q`, and a group isomorphism
+`J ≅ lim_i J_i(𝔽̄_q)` intertwining `σ` with coordinatewise `q`-power Frobenius.
+The point identification must be proved using the positive-depth root filtrations
+and completeness of `O_L`, including both injectivity and surjectivity; an abstract
+pro-`p` structure does not give this presentation. This is the exact hypothesis of
+the concrete lifting endpoint below and of the positive-level double-coset counts
+below, for every intersection used there. Construct its
+finite-level groups using *finite-level-jet-realizations* ([Zhu], §1.1.1, arXiv
+v3 p. 7, in mixed characteristic, and the explicit truncated coefficient equations
+in equal characteristic). Use the ordinary *iwahori-bruhat-decomposition* over `L`
+to write `g = h₁ẇh₂` with `h₁,h₂ ∈ Ĭ`. Normality of `Ĭ_n` in `Ĭ` identifies the
+intersection with the `h₁`-conjugate of `Ĭ_n ∩ ẇĬ_nẇ⁻¹`. For this latter group,
+use ordered positive-depth root-ray and torus coordinates, taking the stronger
+of the two thresholds on each factor and retaining separate rounded cutoffs for
+`a` and `2a`. Construct cofinal truncations compatible with multiplication and
+inverse, and prove smoothness and geometric connectedness. Transport the
+coordinate equations by conjugation, choose Frobenius-stable truncations and
+descend their group laws to `κ`; prove that the transition homomorphisms and
+point isomorphism intertwine arithmetic Frobenius with `q`-Frobenius. This
+descent and these intersection properties are deductions to be proved here.
+Zhu's general jet representability does not assert them, and
+[Haines–Rapoport], Remark 9, p. 5, treats parahoric intersections.
+*Needs:* RG2.3 *moy-prasad-filtration*; RG2.3 *positive-depth-filtration-basis*;
+RG2.3 *unramified-base-change-of-parahorics*; RG2.3 *smooth-model-reduction*;
+RG2.3 *finite-level-jet-realizations*; *iwahori-bruhat-decomposition*;
+RG2.3 *big-cell-criteria*.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `intersection_split_torus` — for `G_m`, `n ≥ 1` and every `g`, the intersection
+  is `1 + π^n O_L`. For `i > n`, its truncation has underlying scheme
+  `𝔸^{i−n}_κ`, with multiplication inherited from the truncated ring; truncation
+  and `q`-Frobenius give the required inverse system.
+- `intersection_GL2_shifted` — for `E = 𝔽_q((π))`, the `GL_2` alcove barycentre
+  `(0,−1/2)`, `n = 1` and `g = diag(π,1)`, elements of `J` have diagonal entries
+  in `1+πO_L` and both off-diagonal entries in `π²O_L`. Modulo `π³` and `π⁴` the
+  underlying schemes are respectively `𝔸^6_κ` and `𝔸^10_κ`, smooth and
+  geometrically connected, and truncation commutes with Frobenius.
+- `intersection_disconnected_boundary` (non-example) — the constant group `ℤ/2`
+  over `𝔽₂` has a pro-`2` geometric-point group but trivial Lang map. A pro-`p`
+  presentation alone cannot replace the geometric connectedness of the `J_i`.
+
+**Frobenius-fixed coset lifting at positive level.** (*frobenius-fixed-coset-lifting*)
+Under *positive-depth-intersection-presentation*, with `I_n=Ĭ_n^σ`, prove
+`I_n/(I_n∩gI_ng⁻¹) ≅ (Ĭ_n/(Ĭ_n∩gĬ_ng⁻¹))^σ`.
+First apply `Lang.lang_proAlgebraic_surjective` to the specified system and transport
+through its Frobenius-equivariant point isomorphism to obtain Lang surjectivity on `J`.
+Then apply *Lang.fixedCoset_lift*. The endpoint is conditional on that presentation;
+any use of this endpoint in positive-level counts retains the same hypothesis for
+`Ĭ_n∩gĬ_ng⁻¹` and for the intersections occurring in its reduced-word argument.
+No connectedness assertion for a positive-depth intersection is inferred from
+pro-`p` alone. [He 2018], Lemma 4.5 and proof, arXiv v3 p. 13 (published Lemma 15,
+pp. 16–17), gives the fixed-coset endpoint; the additional hypothesis here specifies
+the geometric input to its Lang step.
+*Needs:* *positive-depth-intersection-presentation*; RG2.3 *lang-for-pro-algebraic-groups*;
+RG2.3 *fixed-coset-lifting*; RG2.3 *parahoric-subgroup*.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `positiveLevel_presentation_lifting` — transporting
+  `Lang.lang_proAlgebraic_surjective` through a Frobenius-equivariant group
+  isomorphism from `J` to the compatible tuples gives *Lang.fixedCoset_lift*.
+  Its Lean form retains the directed system, smoothness, geometric
+  connectedness, transition laws and equivariant isomorphism as hypotheses;
+  these are the presentation inputs inherited by the positive-level counts.
+
+**Surjectivity of the Kottwitz map on rational points.** (*kottwitz-rational-surjectivity*) First,
+`κ_G : G(E) → (π₁(G)_I)^σ` is surjective. Second, for `𝒢` a parahoric over `O_E` and
+`ρ : G_sc → G_der`, the subgroup `H = ρ(G_sc(E))𝒢(O_E)` is normal in `G(E)` and `κ_G` induces
+`G(E)/H ≅ (π₁(G)_I)^σ`, because `ker κ_G ∩ G(E) = H`. Third, for `G` reductive over `ℤ_p`, `T` the
+centralizer of a maximal split torus and `Γ = Gal(ℚ̄_p/ℚ_p)`, both `X_*(T)^Γ → π₁(G)^Γ` and
+`κ̃_G : G(ℚ_p) → π₁(G)^Γ` are surjective, and `G(ℚ_p)/(ρ(G_sc(ℚ_p))G(ℤ_p)) ≅ π₁(G)^Γ`. Fourth, if
+`κ̃_{G_ad}(g_ad)` lifts to `π₁(G)^Γ`, then `g_ad G_ad(ℤ_p)` lies in the image of `G(ℚ_p)/G(ℤ_p)`
+([van Hoften], Lem. 3.4.2, p. 40, and its proof, p. 41 (for `G` split over a tamely ramified
+extension; the general form of the second statement is derived here from [Richarz], Lem. 1.3, p. 119,
+and Rem. 1.5, p. 120 (arXiv pp. 2–3), with [Haines–Rapoport], Lem. 17, p. 9); [Kisin], Lem. (1.2.3)
+and Lem. (1.2.4), p. 13 of the linked preprint). *Needs:* *kottwitz-quotient*;
+*iwahori-weyl-exact-sequences*; RG2.3.7 *lang-theorem*; RG2.3.7 *smooth-model-reduction*; RG2.3.3
+*parahoric-kottwitz-characterization*; RG2.4.4 *cartan-decomposition*; RG2.1
+*kottwitz-homomorphism*.
+*Lean:* none (README-only).
+
+**Positive-level double-coset counts.** In the notation of *double-coset-cardinalities*, assume
+*positive-depth-intersection-presentation* for `Ĭ_n∩gĬ_ng⁻¹` and every intersection
+used in the reduced-word and fixed-coset argument. For `n ≥ 1` and `g ∈ IẇI`,
+`#(I_n g I_n/I_n) = q^{ℓ̆(w)}`, independently of `g`, under these hypotheses
+(via a reduced word in `W̃_L`, contraction, and the conditional Lang lifting endpoint).
+Under these presentation hypotheses for all the intersections used as `g`
+ranges through `IẇI`, `IẇI`
+has `q^{ℓ̆(w)}[I : I_n]` left `I_n`-cosets, hence is a disjoint union of `[I : I_n]` double cosets
+of `I_n` ([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of Thm 5.3, p. 16;
+[Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These are statements of
+this document. *Needs:* the ordinary count of *double-coset-cardinalities*;
+*positive-depth-intersection-presentation* as an explicit hypothesis for the
+intersections used; *frobenius-fixed-coset-lifting*; *iwahori-factorization*.
 *Lean:* none (README-only).
 
 ### Examples
@@ -6418,8 +6469,9 @@ relative Coxeter length from the unramified weighted length. *Needs:*
 RG2.0 (the point topology, compact open integral points and congruence neighbourhood bases), RG2.1
 (the apartment, affine chamber structure, affine Weyl group, échelonnage system, Kottwitz
 homomorphism and fundamental group), RG2.2 (stabilizers and fixers in the building) and RG2.3
-(parahoric subgroups, Néron models, Moy–Prasad filtrations, hyperspecial vertices and
-Frobenius-fixed coset lifting). Outside this roadmap: ReductiveGroups layers 6–7, RootSystems layer 3,
+(parahoric subgroups, Néron models, Moy–Prasad filtrations, hyperspecial vertices, and, for RG2.4.5,
+Lang's theorem for pro-algebraic groups, fixed-coset lifting, the reduction of smooth models and the
+finite-level jet realizations). Outside this roadmap: ReductiveGroups layers 6–7, RootSystems layer 3,
 Tau Ceti's `TauCeti.TitsSystem`, `CoxeterSystem.BruhatLE` and
 `DoubleCoset.doubleCoset_eq_iUnion_leftCosets`, and Mathlib's `CoxeterSystem`,
 `DoubleCoset.Quotient`, `QuotientGroup.lift`, `SemidirectProduct`, Haar measures and
@@ -6920,7 +6972,7 @@ hyperspecial vertices and tame realizations of RG2.3, and the admissible sets of
 roadmaps on types for tame groups (Adler–Roche forms, tameness of tori), z-embeddings and central
 pushouts `G ×_Z T`, affine Grassmannians and local models cite RG2.2–RG2.5 for the building, the
 Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
-ShimuraVarietiesPartII §5.4 uses RG2.3.8 (*fixer-stable-lattices*) for a lattice to which a Hodge
+ShimuraVarietiesPartII §5.4 uses RG2.3.10 (*fixer-stable-lattices*) for a lattice to which a Hodge
 embedding over `ℚ_p` extends from the full fixer scheme of a very special point.
 
 ## Scope and ownership
@@ -6951,11 +7003,12 @@ The roadmap owns, layer by layer:
   (`GeometricRoots`, `LocalRootData`, `AbsoluteRootData`). The vanishing of `κ_G` on unipotent
   elements is not stated.
 - RG2.2: the Bruhat–Tits building, its axioms, metric, fixed points, facets and fixers, unramified
-  and tame descent, functoriality for finite extensions, central surjections, Levi inclusions and
-  twisted Levi subgroups, the lattice-chain models and the tree of `SL_2`. Uniqueness and Galois
+  descent, functoriality for finite extensions, central surjections and Levi inclusions, the
+  lattice-chain models and the tree of `SL_2`. Uniqueness and Galois
   equivariance of toral embeddings into the building of `GL_n` for non-split groups are not stated.
 - RG2.3: smooth affine and reductive models, Néron lft models of tori over discrete valuation rings, Bruhat–Tits and parahoric group
-  schemes, hyperspecial vertices, Moy–Prasad filtrations, Lang's theorem and level subgroups. RG2.3 is
+  schemes, hyperspecial vertices, Moy–Prasad filtrations, Lang's theorem, level subgroups, tame
+  descent of buildings and twisted Levi subgroups. RG2.3 is
   the single owner in Tau Ceti of Lang's theorem for connected smooth groups over finite fields, of
   the Moy–Prasad filtrations and of the parahoric group schemes; it does not own affine Grassmannians,
   local models or Schubert varieties. It also owns Lang's theorem for inverse limits of smooth
@@ -7187,7 +7240,7 @@ relative roots, root subgroups, coroots, centralizer, normalizer and absolute ro
 uses, without their structure theory; no parabolic is defined, and the dual group of RG2.5 is
 layer 9's Chevalley–Demazure construction applied to the flipped based root datum.
 ReductiveGroups §1.1 supplies the comodule/action dictionary over a commutative ring with flat
-coordinate Hopf algebra, which RG2.3.8 (*fixer-stable-lattices*) applies over `O` to turn an
+coordinate Hopf algebra, which RG2.3.10 (*fixer-stable-lattices*) applies over `O` to turn an
 `O(𝒢_x)`-subcomodule lattice `Λ` into a morphism `𝒢_x → GL(Λ)`.
 
 ### From TauCetiRoadmap.LocalFieldsRamification

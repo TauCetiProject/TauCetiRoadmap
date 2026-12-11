@@ -1695,7 +1695,7 @@ The isomorphism `O_T→(f_T)_*O_{X_T}` (universal functions) is required after e
 
 For the proof, fppf locally on `B` obtain sections by covering from `X` and use the rigidified Picard stack; then universal functions kills its rigidified automorphisms, so the stack is an algebraic space and agrees with the relative class sheaf by the prior splitting theorem; then descend algebraic-space representability and local finite presentation; use the diagonal description for quasi-separatedness.
 
-*Needs:* AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardSheaf`, AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardBaseChange`, AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit`, §C3.2d.1 `picard_stack_algebraic`, AlgebraicModuliForArithmeticGeometry §7.3 `rigidification_gm_torsor`, SchemeAndStackFoundations §1.2 `spaceFppfDescent`, SchemeAndStackFoundations §§1.3, 1.8 and 1.9 (algebraic spaces, local finite presentation, quasi-separatedness), SchemeAndStackFoundations §1.20 `setoid_criterion`.
+*Needs:* AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardSheaf`, AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardBaseChange`, AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit`, §C3.2d.1 `picard_stack_algebraic`, AlgebraicModuliForArithmeticGeometry §7.3 `rigidification_gm_torsor`, SchemeAndStackFoundations §1.14a `spaceFppfDescent`, SchemeAndStackFoundations §§1.3, 1.8 and 1.9 (algebraic spaces, local finite presentation, quasi-separatedness), SchemeAndStackFoundations §1.20 `setoid_criterion`.
 
 **Checks.**
 
@@ -2971,7 +2971,8 @@ complex coordinate opens, retaining plurisubharmonicity and their distributional
 (Demailly, I §2.A–B, pp. 13–16, I §2.D.3, p. 19, I (3.20), p. 25; III (1.1)–(1.14),
 pp. 129–133, (1.21)–(1.22), pp. 135–136; III (2.2)–(2.3) and proof, pp. 138–140).
 *Needs:* ComplexKahlerGeometry K5a's `BundleTest`, `BundleDistribution`, density bundle,
-real/complex and chart comparisons, restriction/gluing and distributional operator action;
+real/complex and chart comparisons and restriction/gluing, and K5a.DistributionalAction's
+distributional operator action;
 DifferentialGeometry Layers 0–2 and 5 (forms, orientation, partitions of unity,
 integration and Stokes); Mathlib `TestFunction`, `Distribution`, `Distribution.lineDerivCLM`,
 `Distribution.ofFun`, `Distribution.delta`, convolution and Radon measures.

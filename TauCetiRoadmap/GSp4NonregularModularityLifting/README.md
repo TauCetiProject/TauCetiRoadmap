@@ -352,7 +352,7 @@ Use the ordinary families with dense regular classical points and the fixed cent
 
 The statement is over Q̄p, so no integral descent is involved, also at p=2; the GSp₄-valued interpolation uses Lafforgue's GSp₄ pseudocharacters and their reconstruction over Q̄p.
 
-*Needs:* §2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; IntegralHeckeAndGaloisDeterminants §1.7 (the pseudocharacter-reconstruction contract).
+*Needs:* §2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5, AG2.6; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; IntegralHeckeAndGaloisDeterminants §1.7 (the pseudocharacter-reconstruction contract).
 
 ### 2.6 Pure general-type monodromy upgrade
 
@@ -1529,7 +1529,7 @@ What AutomorphicBundlesPartII must provide (the selected rank-inequality contrac
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
-AG2.P, “GSp₄ construction and normalization”; AG2.5; AG2.6, “GSp₄ crystalline Hodge comparison” and “Ordinary GSp₄ triangular shape”. Use the regular cuspidal spin realization, including the full multiplier, crystalline Frobenius polynomial at spherical p, and the ordered ordinary shape of CG20 Proposition 6.8; the crystalline comparison of AG2.6 is stated for good p-level and regular weight (a,b) with a≥b≥3. Use semisimplified ramified local comparison and the pure monodromy upgrade; retain every normalizing twist and classification premise. Family continuation of crystalline periods is not part of this contract; it is AutomorphicGaloisRepresentations §0.4.
+AG2.P; AG2.5; AG2.6, “GSp₄ construction and normalization”, “GSp₄ crystalline Hodge comparison” and “Ordinary GSp₄ triangular shape”. Use the regular cuspidal spin realization, including the full multiplier, crystalline Frobenius polynomial at spherical p, and the ordered ordinary shape of CG20 Proposition 6.8; the crystalline comparison of AG2.6 is stated for good p-level and regular weight (a,b) with a≥b≥3. Use semisimplified ramified local comparison and the pure monodromy upgrade; retain every normalizing twist and classification premise. Family continuation of crystalline periods is not part of this contract; it is AutomorphicGaloisRepresentations §0.4.
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentations
 

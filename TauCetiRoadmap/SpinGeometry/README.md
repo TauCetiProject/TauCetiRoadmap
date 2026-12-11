@@ -1929,7 +1929,8 @@ distributional elliptic regularity and compact-base estimates, and K5a's
 H¹(E)→L²(E) carriers to prove that the maximal domain
 `{u∈L² : Du∈L² distributionally}` is H¹. The graph estimate and smooth
 H¹-density show the minimal closure also has domain H¹. P1.0 supplies the
-bilinear density transpose and formal adjoint; K5a extends D to bundle
+bilinear density transpose and formal adjoint; K5a.DistributionalAction
+extends D to bundle
 distributions, and P4 identifies that action with the classical ΨDO action
 used by P6's parametrix. Use K5a's density pairing, conjugate-linear
 Riesz transport and formal-adjoint/L² comparison to identify it with the
@@ -1972,7 +1973,7 @@ G3.2; G3.3; SmoothBundlesConnections B5's `CovariantDerivative`; Mathlib
 `OrthonormalBasis`; DifferentialGeometry L5–L9's integration; the
 differential-operator, ΨDO-identification, Sobolev-mapping and
 elliptic-estimate contracts P1.0/P4–P6 whose owner the supplier section
-names; ComplexKahlerGeometry K5a; G2.1's Γ.
+names; ComplexKahlerGeometry K5a and K5a.DistributionalAction; G2.1's Γ.
 
 **Checks.**
 - Flat ℝ² with the trivial bundle ℂ², c(∂₁)=iZ, c(∂₂)=iY and the trivial
@@ -2713,8 +2714,8 @@ frame bundles, orientation covers and Thom and Euler classes.
   ABS calibration used by G6.0. These constructions precede their Spin consumers.
 - [PseudodifferentialOperators P1.0/P4–P6](../PseudodifferentialOperators/README.md)
   owns the differential-operator/formal-adjoint core, differential-operator/ΨDO
-  identification, Sobolev mapping and elliptic estimates; K5a extends the
-  fixed operators to bundle distributions.
+  identification, Sobolev mapping and elliptic estimates; K5a.DistributionalAction
+  extends the fixed operators to bundle distributions.
   The cited contracts are PseudodifferentialOperators P1.0 (differential-operator
   core), P4 (differential-operator/ΨDO identification), P5 (Sobolev mapping)
   and P6 (ellipticity and parametrices) of

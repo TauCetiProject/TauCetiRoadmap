@@ -389,10 +389,10 @@ of `ℤ[ω]` and `ℤ[i]` (exactly `π` in the cubic case, `−χ(−1) π` in t
 arithmetic 1.53 and 1.36), and the cube and the fourth power of those Gauss sums, `g(χ)³ = N P · π`
 and `g(χ)⁴ = N P · π²`, are `gaussSum_powerResidueSymbol_three_pow_three_eq` and
 `gaussSum_powerResidueSymbol_four_pow_four_eq` (1.19, 1.60 and 1.46); all are consumed in the
-worked examples and not reproved. *Needs:* 1.1,
+worked examples and not reproved; nothing from Layer 2 is needed. *Needs:* 1.1,
 Mathlib's `gaussSum_pow_eq_prod_jacobiSum` and Tau Ceti's `JacobiSum.Cubic`, `JacobiSum.Quartic`,
 `Cyclotomic.Three.JacobiSum`, `Cyclotomic.Three.CubicReciprocity`, `Cyclotomic.Four.JacobiSum` and
-`Cyclotomic.Four.GaussSum`; nothing from Layer 2 is needed.
+`Cyclotomic.Four.GaussSum`.
 
 ### Examples
 
