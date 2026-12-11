@@ -1706,7 +1706,7 @@ Global arithmetic applications use the finite residue groups, transfer normaliza
 
 P-adic regulator applications use completed K₃ of unramified local factors and the semilocal map λ_(F,p), with the p = 2,3 torsion retained; their regulator construction and analytic/de Rham comparison are outside this roadmap. PadicHodgeRegulators and AnabelianGeometryAndNonabelianChabauty use the ℓ-adic classes of §1.8 over fields and rings of S-integers in their inverse-limit form; §1.8 gives their compatibility with transfer only after multiplication by the weight or rationally. Hermitian applications may consume the early edge and local/finite-field comparisons. Profinite arithmetic applications may use the Tate-module comparison but must distinguish the integral completion kernel from the full divisible subgroup.
 
-SymplecticReidemeisterTorsionModSquares §8.2 uses §1.11 at ℓ = 2 over ℝ in weight two for the discrete group Sp₂ᵣ(ℝ) and its standard representation: the coefficient Bockstein of the component of c₂ on H₃(G;𝔽₂) is the component on H₂(G;𝔽₂) evaluated on homological Bocksteins.
+SymplecticReidemeisterTorsionModSquares §§8.1–8.2 use §1.11 at ℓ = 2 over ℝ in weight two for the discrete group Sp₂ᵣ(ℝ) and its standard representation: §8.1 takes from it the slant component of c₂ on H₂(G;𝔽₂), and §8.2 the identity that the coefficient Bockstein of the component of c₂ on H₃(G;𝔽₂) is the component on H₂(G;𝔽₂) evaluated on homological Bocksteins.
 
 MotivesAndAlgebraicCyclesPartII §7.6 uses §6.15 for extensions of algebraically closed fields, with coefficients invertible in the smaller field.
 
