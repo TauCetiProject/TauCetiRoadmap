@@ -2065,6 +2065,60 @@ braided tensor category. Preserve the complex-weight definition. A conditional
 assembly taking tensor existence or convergence as input does not discharge
 this endpoint. Compare CFT and general nonnegative constructions.
 
+9.3a Transport the existing logarithmic five-point joint sums to the
+same canonical completed coefficients used in 9.3. First restrict to the
+matched source VOA/CFT carrier identified in 0.2a, with C₂-cofiniteness,
+seven actual grading-restricted generalized modules, finite generation of
+each underlying weak module, three specified logarithmic intertwining
+operators, four homogeneous inputs with their actual complex weights,
+and a scalar linear test on the output. For fixed a,b,c∈ℂ and k,l,j∈ℕ,
+retain the actual modes (a+m,b−m+n,c−n), m,n∈ℕ. The maintained Product,
+Pair and Mid convergence suppliers already prove joint norm summability
+of C_mn·t^m·u^n and both iterated-sum orders for their respective actual
+coefficients. Product requires ‖t‖<1 and ‖u‖<1; Pair and Mid require
+‖t‖+‖t‖‖u‖<1 and ‖u‖<1. Do not replace the latter by the product polydisc.
+
+They also supply joint absolute convergence of the complete logarithmic
+polynomial Σ_(k,l,j) e₁^k e₂^l e₃^j C_mn(k,l,j). The sum is finite by
+common module-level log cutoffs from finite generation, uniform in m,n;
+it is not a log-free truncation or a collection of statewise bounds.
+Consume these producers and their full-log Fubini consequence rather
+than asking again for joint summability of the same fixed coefficient.
+
+Prove the transport identity to the canonical three-intertwiner scalar
+block on a specified noncollision chart: identify the actual operators,
+intermediate modules, input ordering, scalar test and all mode bases;
+write the physical coordinates giving t,u, the complex-power prefactors
+and compatible logarithms giving e₁,e₂,e₃. Prove that the complete
+canonical series has the same HasSum after these substitutions. If its
+indexing requires integer shifts, additional cosets or nonhomogeneous
+inputs, first prove the corresponding truncation-shift identity including
+finite correction terms, finite coset coverage and finite homogeneous
+reassembly. A single fixed a,b,c series does not cover all these pieces.
+Retain nonzero coordinate/power conditions in this transport even though
+the source power series permits t=0 or u=0.
+
+For Pair preserve its actual operator/input orientation; for Mid compare
+its literal flipLogModes input with the canonical skew/braiding map,
+including the prescribed path and phases. An input flip alone is not a
+braiding theorem. On overlaps prove that the transported bracketings
+continue the same analytic matrix coefficient. Then discharge the
+five-tree comparisons, naturality and pentagon for 9.3's actual tensor
+choices; separate convergence of three series does not prove equality,
+and the ordinary finite-presentation route of 9.2a does not discharge
+the generic logarithmic construction. For 9.3's general nonnegative VOA
+endpoint, separately prove the source-carrier weakening or construct the
+same suppliers on the canonical carrier; the selected source structure
+already includes CFT-type assumptions even without an extra hCFT argument.
+Closure, the real-weight bridge,
+global continuation and both hexagons remain the original independent
+obligations.
+**Needs:** 0.2a, 1.3a, 1.6a–1.7, 4.1, 5.5a, 7.2–7.3, 8.2b and 8.3a;
+canonical completed scalar evaluation and the existing joint/full-log
+suppliers qualified below. Source: HLZ VII Theorems 11.6/11.8 and
+HLZ VIII Assumption 12.2; the latter's triple-convergence input must be
+derived for the chosen category, not silently assumed in 9.3.
+
 ## Layer 10: Huang rigidity, ribbon and modularity
 
 **Needs:** The ordinary headline hypotheses, Layer 6 and the ordinary
@@ -2876,6 +2930,21 @@ compare the later GenusOneG1fSubstitution, GenusOneG1fSkew,
 GenusOneG1fSeparation, GenusOneG1eSharp, GenusOneG1dAssembly and
 TensorCategories/Huang/HuangRigidG1 producers: earlier residual input
 definitions do not describe the completion state of these later files.
+
+For 9.3a, read TensorCategories/Huang/LogAssocFivePointProductConvergence,
+LogAssocFivePointPairConvergence and LogAssocFivePointMidConvergence at
+72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1. Their summable_*_double,
+*_double_tsum_comm and summable_fullLog_*_double bodies supply the actual
+fixed-base joint norm estimates, double Fubini and uniform finite-log-box
+convergence under all seven finite-generation hypotheses and the source
+VOA/CFT carrier of 0.2a. Pair and Mid
+retain their stronger chart condition. The selected statements take an
+arbitrary output linear test and arbitrary logarithm parameters; compare
+them with the canonical restricted-dual tests and physical branches.
+They do not themselves identify all cosets or the five canonical analytic
+continuations. This roadmap owns those transports; no new VOA carrier
+or joint-growth proof is introduced. Exact selected bodies were read;
+transitive native qualification and canonical transports remain unverified.
 
 ## References
 
