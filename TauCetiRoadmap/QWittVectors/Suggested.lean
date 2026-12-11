@@ -7,8 +7,7 @@ The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti APIs.
 
 The headline results, in README order, are:
-* the big Witt ghost-image criterion (§1.2), stated below using its integral
-  coordinate polynomials;
+* the big Witt ghost-image criterion (§1.2);
 * big Witt construction (§1.3), the finite and inverse-limit big Witt power-series
   comparisons (§1.4a), étale Frobenius base change (§1.6), and finite-prime
   arithmetic fracture (§1.8);
@@ -30,11 +29,13 @@ The headline results, in README order, are:
   E∞ de Rham comparison (§§9.1, 9.5–9.7);
 * smooth integer torsion-freeness and degreewise completion (§§10.1–10.2).
 
-Apart from the two theorems stated below, these headlines are not statable at the
-pins. The big Witt results need its functorial ring carrier. In particular, the
-finite and inverse-limit power-series comparisons need the additive group of
-coordinate big Witt vectors on arbitrary truncation sets; the pinned p-typical
-Witt carriers do not provide it. The arithmetic results need the big Witt comonad
+The pinned Tau Ceti proves the ghost-image criterion (`TauCeti.BigWitt.ghost_image`),
+the big Witt construction (`TauCeti.BigWittVector`) and the finite power-series
+comparison for unital rings (`TauCeti.BigWitt.truncatedPowerSeriesEquiv`), so they are
+not restated here. The inverse-limit power-series comparison and étale Frobenius base
+change are README targets on that carrier and are not stated here. The other
+headlines, apart from the theorem stated below, are not statable at the pins. The
+arithmetic results need the big Witt comonad
 and its Λ-coalgebra carrier; the integral equivalence additionally needs the
 supplied special λ-ring carrier. The prismatic specialization and iteration need
 the bounded-prism, prismatic-cohomology and derived décalage carriers. Finite-prime
@@ -50,47 +51,9 @@ Frobenius; the induction and smooth comparison additionally need the differentia
 q-Witt algebra and enhanced E∞ algebra carriers. The PD-presentation comparison
 additionally needs the δ-presentation and PD de Rham algebra carriers. These constructions are README
 targets, with no substitute statements here.
-
-The two definitions below only make the ghost-image criterion statable. Ghost
-polynomials are evaluated on coordinate functions; only their restrictions to the
-positive indices of a truncation set enter the theorem.
 -/
 
 namespace TauCetiRoadmap.QWittVectors
-
-namespace BigWitt
-
-open scoped BigOperators
-
-/-! ## Layer 1: Big Witt rings and arithmetic fracture -/
-
-/-- A truncation set is a set of positive natural numbers closed under positive divisors.
-The empty truncation set is allowed (Hesselholt, §1). Its positive-divisor
-closure also makes S/n a truncation set for every positive n. -/
-structure TruncationSet where
-  carrier : Set ℕ
-  positive : ∀ n ∈ carrier, 0 < n
-  divisor_closed : ∀ {n d : ℕ}, n ∈ carrier → 0 < d → d ∣ n → d ∈ carrier
-
-/-- The integral big Witt ghost polynomial of positive index `n`, evaluated on coordinates.
-The defining divisor sum is used only at positive indices in the target theorems. -/
-def ghostPolynomial {R : Type*} [CommRing R] (n : ℕ) (x : ℕ → R) : R :=
-  ∑ d ∈ n.divisors, (d : R) * x d ^ (n / d)
-
-/-- The Dwork ghost-image criterion, with independently specified prime Frobenius lifts.
-The lifts need not commute (Hesselholt, Lemma 1.1). -/
-theorem ghost_image {R : Type*} [CommRing R] (S : TruncationSet)
-    (φ : ℕ → R →+* R)
-    (hφ : ∀ p, p.Prime → p ∈ S.carrier → ∀ a : R,
-      φ p a - a ^ p ∈ Ideal.span ({(p : R)} : Set R))
-    (b : ℕ → R) :
-    (∃ x : ℕ → R, ∀ n ∈ S.carrier, ghostPolynomial n x = b n) ↔
-      ∀ p, p.Prime → ∀ n ∈ S.carrier, p ∣ n →
-        b n - φ p (b (n / p)) ∈
-          Ideal.span ({(p : R) ^ padicValNat p n} : Set R) := by
-  sorry
-
-end BigWitt
 
 namespace QWitt
 
