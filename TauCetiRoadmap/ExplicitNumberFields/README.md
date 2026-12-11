@@ -481,7 +481,7 @@ finite groups gives the divisibility.
 `regulator_div_regulator_eq_two_pow_mul_indexRealUnits_inv`, `dedekindZeta_residue_def`,
 `classNumber`; AnalyticNumberTheoryPartI §2.7, §2.17a, §2.22; LFunctions Layer 5; ClassFieldTheory
 Layer 13 (`hilbertClassField`, `gal_hilbertClassField_equiv_classGroup`, conductor–discriminant);
-`gap:artin-norm-compatibility`; CyclotomicClassGroupsAndStickelberger §3.4 (the abelian
+ClassFieldTheory §11.2; CyclotomicClassGroupsAndStickelberger §3.4 (the abelian
 agreement).
 
 ### 0.4a The Euler product of an abelian field as continued functions
@@ -772,7 +772,7 @@ uniqueness of meromorphic continuation and `conreyGenerator`; LFunctions Layers 
 AnalyticNumberTheoryPartI §§0.34a, 1.6, 2.7, 2.15a, 2.17a, 2.22, 2.39b, 2.42; ClassFieldTheory
 Layer 13; CyclotomicClassGroupsAndStickelberger §3.4; ExplicitPrimeCounting §1.7;
 ExplicitZetaBounds §7.7 (a Check of 0.5); Completed/NumberFieldArithmetic §§4.2 and 6.4 (0.7);
-`gap:artin-norm-compatibility`.
+ClassFieldTheory §11.2.
 
 ## Layer 1: the size of `ζ_K` and the digamma remainders
 
@@ -3334,11 +3334,10 @@ Tau Ceti contract above) and Layer 13 (`hilbertClassField`,
 including the real ones, Kronecker–Weber, and the abelian conductor–discriminant formula
 `d_F = ∏_{χ ∈ X(F)} f_χ`).
 
-What ClassFieldTheory must provide (gap:artin-norm-compatibility): for an abelian extension `H/F`
-of number fields and a finite extension `K/F`, the Artin symbol for `HK/K` of a fractional ideal
-`𝔞` of `K` prime to the conductor restricts on `H` to the Artin symbol of `N_{K/F} 𝔞` for `H/F`
-(the ideal-theoretic norm functoriality of the global Artin map under a change of base field).
-Required location: Layer 11.
+§11.2: for an abelian extension `H/F` of number fields and a finite extension `K/F`, the Artin
+symbol for `HK/K` of a fractional ideal `𝔞` of `K` prime to the conductor restricts on `H` to the
+Artin symbol of `N_{K/F} 𝔞` for `H/F` (the ideal-theoretic norm functoriality of the global Artin
+map under a change of base field). Used in 0.4.
 
 ### From TauCetiRoadmap.ClassicalArithmeticCompletion
 

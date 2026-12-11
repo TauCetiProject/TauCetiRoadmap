@@ -147,7 +147,7 @@ Use ZerosOfLFunctions §§6.2–6.4 through §0.30. For `q,|t|≤T`, `log(q(|t|+
 - Trivial zeros (`Re ρ≤0`) satisfy the bound once `c≤log 2`, and Mathlib's totalized `riemannZeta 1=(γ−log(4π))/2≈−0.98` is not a zero, so the pole at 1 is not counted.
 - A zero on the critical line satisfies the bound once `c≤(log T)/2`; at `T=3` this asks `c≤0.549`, so the constant must be chosen below both thresholds.
 
-See [47][R47], §12 opening, p. 386; Bombieri §5 p.39; Iwaniec–Kowalski Theorem 5.26; [109], §1 and Theorem 1.
+See [47][R47], §12 opening, p. 386; Bombieri §6 p.39; Iwaniec–Kowalski Theorem 5.26; [109], §1 and Theorem 1.
 
 *Needs:* `DirichletCharacter.LFunction`; `DirichletCharacter.conductor`; §0.30; §0.34.
 
@@ -1164,6 +1164,24 @@ The hypothesis appears in the statement; dropping it leaves only the de la Vall�
 See [53][R53], §7.3, equation (7.3.1), p. 46; §10.3, equation (10.3.1), p. 61.
 
 *Needs:* §1.6; [ZerosOfLFunctions Truncated von Mangoldt formula][R18]; [ZerosOfLFunctions Riemann–von Mangoldt zero count][R17]; §1.4; `Chebyshev.psi`; `DirichletCharacter.sum_char_inv_mul_char_eq`.
+
+### 1.10 Linnik's theorem: the least prime in a reduced residue class
+
+There are absolute constants `C>0` and `L>0` such that for every integer `m≥2` and every integer `a` with `gcd(a,m)=1` there is a prime `p≡a mod m` with `p≤C m^L`. The constants depend on neither `a` nor `m`; their effectivity is not part of the statement. The signature is `linnik_least_prime`.
+
+Fix an integer `L>14`, put `x=m^L` and `T=m²`, and let `S` be the sum of `Λ(n)` over the integers `x/2<n≤x` with `n≡a mod m`. Orthogonality (`DirichletCharacter.sum_char_inv_mul_char_eq`) writes `S` as `φ(m)^(−1)Σ_χ χ̄(a)Σ_(x/2<n≤x)χ(n)Λ(n)` over the characters `χ` modulo `m`, which correspond one-to-one to the primitive characters of conductor dividing `m`; replacing `χ` by the primitive character inducing it changes its inner sum by at most `ω(m)log x`. The principal character contributes at least `(ψ(x)−ψ(x/2)−ω(m)log x)/φ(m)≥x/(3φ(m))` once `m` is large, by the prime number theorem. For a nonprincipal primitive character of conductor `q≤m`, §1.4 at the height `T` with the kernel bound of §1.4c bounds the inner sum by `2Σ_(|Im ρ|≤T)m_ρ x^(Re ρ)+C′(x log²(mx)/T+log²(mx))`; summed over the characters and divided by `φ(m)`, the second part is `o(x/φ(m))`. By §0.6 at the height `T`, which has `q≤m≤T`, every zero in that sum has `Re ρ≤1−c/(2 log m)`. The zeros with `Re ρ<1/2` number at most `C″(T+1)log²(m(T+2))` for each character by §1.4d, since `min(1,1/|ρ|)≥1/(T+1)` for them, and contribute `O(m²log²m·√x)` to `S`, which is `o(x/φ(m))` because `L>14`. For the others, §1.7 at `Q=m` and `ε=1` bounds the number of zeros with `Re ρ≥σ`, over all primitive characters of conductor at most `m`, by `C₁m^(14(1−σ))`, and partial summation in `σ` from `1/2` to `1−c/(2 log m)` gives `Σ x^(Re ρ−1)≤C₁m^(7−L/2)+C₁(L/(L−14))e^(−c(L−14)/2)`. Choose `L` with `C₁(L/(L−14))e^(−c(L−14)/2)≤1/24`. Then `S≥x/(6φ(m))` for every `m` beyond a threshold `m₀` depending on `L`, while the prime powers `p^j≤x` with `j≥2` contribute at most `2√x log²x<x/(6φ(m))` there; so some prime `p≡a mod m` lies in `(x/2,x]`, and `p≤m^L`. Each of the finitely many moduli `m<m₀` has a prime in every reduced class (`Nat.forall_exists_prime_gt_and_eq_mod`), and `C` is taken at least `1` and at least each of these least primes divided by the corresponding `m^L`.
+
+**Checks.**
+
+- Coprimality cannot be dropped: a prime `p≡a mod m` is divisible by `gcd(a,m)`, so for `gcd(a,m)>1` the class contains at most one prime, and the class of `0` modulo `4` contains none.
+- `L≥1` is forced: the least prime `≡−1 mod m` is at least `m−1`, so `C m^L≥m−1` for every `m≥2`.
+- §0.32 gives no polynomial bound: its range `m≤(log x)^B` yields a prime below `x` only for `x≥exp(m^(1/B))`.
+- The density bound must be log-free: a factor `(log QT)^A` in §1.7 would multiply the last term of the partial summation by `(3 log m)^A`, which no fixed `L` keeps below `1/24` for every `m`.
+- §0.34 enters through §0.6: without it the region would allow one real zero `β` of a real character with `1−β` much smaller than `1/log m`, whose term `(x^β−(x/2)^β)/β` nearly cancels the principal term for every fixed `L`; the classical route then needs the Deuring–Heilbronn repulsion.
+
+See [99][R99], §6, Théorème 13, p. 39, where the least such prime is at most `m^(C₀)` for every `m≥2`, with an effectively computable `C₀`.
+
+*Needs:* §0.6; §1.4; §1.4c; §1.4d; §1.7; `DirichletCharacter.primitiveCharacter`; `DirichletCharacter.sum_char_inv_mul_char_eq`; `Nat.forall_exists_prime_gt_and_eq_mod`; the qualitative prime asymptotics listed under Prerequisites and boundaries.
 
 ### Proof-route checks
 
@@ -3499,6 +3517,7 @@ The uniform exclusion of Landau–Siegel zeros (§0.34) and its effective coroll
 - QuadraticCharactersAndReduction: its §1.4 primitive discriminant of a real character at every level, through §0.34a (`quadratic_character_kronecker`).
 - SieveMethodsAndPrimePatterns: its small-conductor and Bombieri–Vinogradov estimates, through §§0.18 and 0.32.
 - The explicit prime-counting roadmaps, through Siegel–Walfisz (§0.32) and the real-character estimates (§§0.18, 0.31b), and AnalyticNumberTheoryPartII, through §2.31e, whose quadratic step uses the effective gap of §0.31b.
+- GaloisSectionsPadicPeriodMaps: the polynomial bound for the least prime in a reduced residue class, through Linnik's theorem (§1.10), whose zero-free input is §0.6.
 
 Weil's explicit formula for `ζ` with `C¹` tests (§1.8a) has this downstream consumer:
 

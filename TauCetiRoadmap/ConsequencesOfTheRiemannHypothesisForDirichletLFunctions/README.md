@@ -1406,7 +1406,7 @@ theorems: the verification heights, the regions and the absence of exceptional m
   the theorem in McCurley's shape holds for every `q > 10^b` without
   the hypothesis that `q` is not exceptional and without its region and the records with it, given
   the Dirichlet zero counts and *McCurleyTable*. The route of both shapes
-  (`gap:dirichlet-zero-count-error` for the counts) sums a zero count over all the characters
+  sums a zero count over all the characters
   modulo `q`, the principal one included, whose zeros in `0 < Re s < 1` are those of `ζ`: the
   Dirichlet zero counts, ExplicitZetaBounds §5.3 given *BennettMartinOBryantRechnitzerRecord* for
   the others and Rosser's zero count for it. GeneralizedRiemannHypothesisFromWindowBounds §5.1
@@ -1433,7 +1433,7 @@ theorems: the verification heights, the regions and the absence of exceptional m
   for `θ` and for `π` against
   `Li x/φ(q)`, each without `GRH*(q, 10⁸/q)`, *PlattRecord*, *PlattCentralRecord*, the regions for
   the high zeros with their records and the exceptional clause, and each given the Dirichlet zero
-  counts (`gap:dirichlet-zero-count-error` for the nonprincipal characters, Rosser's zero count for
+  counts (ExplicitZetaBounds §5.3 for the nonprincipal characters, Rosser's zero count for
   the principal one, of conductor `1`) and *BMORTables*.
 - §6.6. No modulus is exceptional in Kadiri's sense;
   the zero input *LiuWangFourZeros* holds. Kadiri's existence theorem for every `q ≥ 3`, given the
@@ -1499,8 +1499,8 @@ bound at the cyclotomic fields, for every `q ≥ 1` and every unit `m` modulo `q
 
 Route: §6.5's hypothesis, `χ.GeneralizedRiemannHypothesis` for every `χ : DirichletCharacter ℂ q`,
 is GeneralizedRiemannHypothesisFromWindowBounds §5.1. The route of the headline for `q > 20 000`
-sums a zero count over all the characters modulo `q` (the `gap:dirichlet-zero-count-error` of
-§6.5; for `3 < q ≤ 20 000` the headline is `LamzouriLiSoundararajanRange`). The principal
+sums a zero count over all the characters modulo `q` (§6.5 takes it from ExplicitZetaBounds §5.3;
+for `3 < q ≤ 20 000` the headline is `LamzouriLiSoundararajanRange`). The principal
 character modulo `q` occurs in each sum and has the zeros of `ζ` in `0 < Re s < 1`; its conductor
 is `1`, which ExplicitZetaBounds §5.3 excludes, so its term is bounded by Rosser's zero count, with
 `N(T) = 0` below `14` and Rosser's bound from `T = 2` (ExplicitZetaBounds §5.2), and the term of

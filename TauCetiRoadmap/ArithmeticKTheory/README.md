@@ -1106,17 +1106,18 @@ Corollary 2.3.2, Remark 2.3.3, Propositions 2.3.6–2.3.9 and Corollary
   quadratic residue-three extension by its quotient loses its kernel.
 
 *Needs:* HermitianKTheoryOfPoincareCategories §§4.4, 7.1–7.5 and 8.1–8.2,
+GeometryOfNumbersAndQuadraticArithmetic §6.9's localization for Dedekind rings,
 the strict-Lagrangian and integral localization–completion arguments just specified.
 The number-ring finite-generation consequence below also uses the number-ring
 signature contract and finite localized Picard group.
 
 For every number field F and finite S, use the number-ring signature contract
-of GeometryOfNumbersAndQuadraticArithmetic §6.11 to prove that
+of GeometryOfNumbersAndQuadraticArithmetic §6.12 to prove that
 W^s(O_(F,S)) is finitely generated: its kernel is finite and its image is a
 subgroup of ℤ^r₁, hence finitely generated. Its rank is r₁ by the supplied
 image-rank theorem. (Calmès et al., Corollary 2.3.16 and proof, pp. 47–48.)
 
-Use StableHomotopyKTheory Layer 7's connective homotopy-orbit contract to
+Use StableHomotopyKTheory §7.35's homotopy-orbit spectral sequence at G=C₂ to
 prove that, for a connective spectrum E with coherent C₂-action and every
 π_q E finitely generated, every π_n(E_hC₂) is finitely generated. In the
 supplied spectral sequence H_p(C₂;π_q E) ⇒ π_(p+q)(E_hC₂), the bar
@@ -1126,11 +1127,11 @@ total degree n≥0 to 0≤p≤n; the resulting finite filtration gives the claim
 while negative abutment groups vanish. Apply this to the coherent duality
 C₂-action on K(O). (Calmès et al., proof of Corollary 2.3.18, p. 48.)
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §6.11's
-number-ring-witt-signature contract, its §6.4.2 symmetric Witt carrier
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §6.12 (signatures on
+Witt groups of S-integers), its §6.4.2 symmetric Witt carrier
 `ExactW0` and §6.10a's integral signature normalization;
-StableHomotopyKTheory Layer 7's connective-c2-homotopy-orbit-spectral-sequence
-contract; the coherent action and orbit
+StableHomotopyKTheory §7.35's homotopy-orbit spectral sequence
+of a finite-group action; the coherent action and orbit
 carriers of GeometryOfNumbersAndQuadraticArithmetic §§6.1a/6.8a; §3.3's
 finite generation of K_n(O). These contracts are specified under Exact
 supplier contracts.
@@ -1213,7 +1214,7 @@ These cases test both the arithmetic and categorical finiteness inputs.
 
 ### Dependencies
 
-Layers 1–2; GeneralAlgebraicKTheory §§2.1–2.6, 4.8 and 4.14; StableHomotopyKTheory §§1.24–1.28, 3.36 and 7.1–7.28;
+Layers 1–2; GeneralAlgebraicKTheory §§2.1–2.6, 4.8 and 4.14; StableHomotopyKTheory §§1.24–1.28, 3.36, 7.1–7.28 and 7.35;
 the building, arithmetic finite CW model, Steinberg finiteness, invariant-form
 comparison and rank targets of §§3.2/3.4, using ArithmeticLocallySymmetricSpaces
 ALS.F.5, ALS.0.4–ALS.0.5, ALS.0.8, ALS.2.2–ALS.2.3, ALS.5a.1 and ALS.5b.1,
@@ -1223,7 +1224,9 @@ ReductiveGroupsPartII RG2.2.1–RG2.2.2 and RG2.2.4,
 AutomorphicLFunctionsAndLocalFactors AL.3.10.5 and AL.3.10.7, AlgebraicCurves
 Layers 0 and 12, JacobianChallenge
 Layer B and SchemeAndStackFoundations §3.3; finite-field K-theory; the arithmetic Witt and
-hermitian comparison/fibre-sequence contracts specified above. The hermitian
+hermitian comparison/fibre-sequence contracts specified above, from
+GeometryOfNumbersAndQuadraticArithmetic §§6.1a, 6.4.2, 6.8a, 6.9, 6.10a and 6.12
+and HermitianKTheoryOfPoincareCategories §§4.4, 7.1–7.5 and 8.1–8.2. The hermitian
 results require those exact supplier theorems, including the low classical
 degrees.
 
@@ -4628,9 +4631,10 @@ hermitian carriers, coherent duality action, GW–L fibre sequence and localizat
 HermitianKTheoryOfPoincareCategories supplies their comparison theorems.
 GeometryOfNumbersAndQuadraticArithmetic §6.10a supplies the integral ℤ L-groups; §3.5 owns the Dedekind
 Witt injection and symmetric/quadratic L-tables. The number-ring signature theorem
-belongs to GeometryOfNumbersAndQuadraticArithmetic §6.11 through the exact
-contract below; the connective homotopy-orbit spectral sequence for
-C₂-actions belongs to StableHomotopyKTheory Layer 7 through its exact contract.
+belongs to GeometryOfNumbersAndQuadraticArithmetic §6.12 through the exact
+contract below; the homotopy-orbit spectral sequence of a finite-group
+action, used here for connective spectra with C₂-action, belongs to
+StableHomotopyKTheory §7.35.
 Section 3.5 consumes both for arithmetic finite generation.
 CyclotomicClassGroupsAndStickelberger owns the cyclotomic class action,
 projectors, Kummer congruences, reflection, finite criterion and regular-prime
@@ -4825,16 +4829,15 @@ coefficient triangles, transition maps, Bocksteins, colimits and Milnor sequence
 §§7.21–7.28 supply filtered spectral sequences, their convergence and safe-modulus
 products. Section 2.1 applies these to the supplied localization triangle.
 
-What StableHomotopyKTheory must provide (gap:connective-c2-homotopy-orbit-spectral-sequence):
-for every connective spectrum E with a coherent C₂-action, the natural strongly
-convergent spectral sequence H_p(C₂;π_q E) ⇒ π_(p+q)(E_hC₂), with its skeletal
-filtration. Here p,q≥0 and the coefficients are the actual C₂-modules π_q E
-induced by the action. The required API consists of naturality in
-C₂-equivariant spectrum maps, the finite filtration in each total degree and
-the degree-zero coinvariant isomorphism π₀(E)_(C₂)→π₀(E_hC₂). Section 3.5
-consumes this contract and proves its arithmetic finite-generation
-consequences. (Calmès et al., proof of Corollary 2.3.18, p. 48; the
-skeletal filtration is a filtered spectrum in the sense of §§7.21–7.24.)
+Section 7.35 supplies, for a finite group G acting on a spectrum E in the
+sense of BordismFormalGroups F6.5, the natural strongly convergent spectral
+sequence H_p(G;π_q E) ⇒ π_(p+q)(E_hG) of the skeletal filtration of EG, with
+the actual G-modules π_q E as coefficients. For connective E with G=C₂ it
+gives p,q≥0, the finite filtration 0≤p≤n of each π_n(E_hC₂) and the
+coinvariant isomorphism π₀(E)_(C₂)→π₀(E_hC₂). Section 3.5 applies it to the
+C₂-spectra of GeometryOfNumbersAndQuadraticArithmetic §6.1a, whose homotopy
+orbits are F6.5's at G=C₂, and proves its arithmetic finite-generation
+consequences. (Calmès et al., proof of Corollary 2.3.18, p. 48.)
 
 ### From TauCetiRoadmap.GeneralAlgebraicKTheory
 
@@ -4973,14 +4976,13 @@ injection and L-tables on the supplier's Poincaré carriers.
 
 Section 6.4.2 supplies the metabolic-quotient symmetric Witt carrier
 `ExactW0`; §6.10a supplies its integral signature normalization.
-What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:number-ring-witt-signature):
-for every number field F and finite S of finite primes, the symmetric Witt
-real-signature map W^s(O_(F,S)) → ℤ^r₁ has finite kernel and image of rank r₁.
-This §6.11 contract uses the specified carrier and the map obtained by extension
-to F, then to each real embedding, followed by real signature. It is additive,
-kills metabolic forms, commutes with S-enlargement and field transport, and
-sends a positive real line to 1. Section 3.5 deduces finite generation from
-this contract. (Calmès et al., Corollary 2.3.16 and proof, pp. 47–48.)
+Section 6.12 supplies, for every number field F and finite S of finite primes,
+the symmetric Witt real-signature map W^s(O_(F,S)) → ℤ^r₁ with finite kernel
+and image of rank r₁. It uses the specified carrier and the map obtained by
+extension to F, then to each real embedding, followed by real signature. It is
+additive, kills metabolic forms, commutes with S-enlargement and field
+transport, and sends a positive real line to 1. Section 3.5 deduces finite
+generation from it. (Calmès et al., Corollary 2.3.16 and proof, pp. 47–48.)
 
 ### From TauCetiRoadmap.HermitianKTheoryOfPoincareCategories
 
