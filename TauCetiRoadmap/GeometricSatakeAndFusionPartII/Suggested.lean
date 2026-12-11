@@ -75,17 +75,18 @@ universe u
 
 namespace TauCetiRoadmap.GeometricSatakeAndFusionPartII
 
-/-- **Flatness of the standard `GL` lattice-chain incidence model** (§2.5). Let `O` be the ring of
-integers of a finite extension of `ℚ_p`, given as a complete discrete valuation ring of
-characteristic zero with finite residue field, and let `π` be a uniformizer. For a strictly
-increasing `a : Fin r → Fin h` with `r ≥ 1`, the standard periodic lattice chain
-`Λ_(a 0) ⊋ ⋯ ⊋ Λ_(a (r-1)) ⊋ π Λ_(a 0)` in `O^h` and a quotient rank `q ≤ h` (subspaces of rank
-`d = h - q`), the incidence scheme `TauCeti.AlgebraicGeometry.standardChainScheme O π q a` is flat
-over `O`. -/
+/-- **Flatness of the standard `GL` lattice-chain incidence model** (§2.5). Let `O` be a complete
+discrete valuation ring with perfect residue field, whatever the characteristics of `O` and of its
+residue field (the ring of integers of a finite extension of `ℚ_p` is the case of the roadmap's
+conventions), and let `π` be a uniformizer. For a strictly increasing `a : Fin r → Fin h` with
+`r ≥ 1`, the standard periodic lattice chain `Λ_(a 0) ⊋ ⋯ ⊋ Λ_(a (r-1)) ⊋ π Λ_(a 0)` in `O^h`
+and every quotient rank `q` (subspaces of rank `d = h - q` when `q ≤ h`; for `q > h` the scheme is
+empty), the incidence scheme `TauCeti.AlgebraicGeometry.standardChainScheme O π q a` is flat over
+`O` (Görtz, Theorem 4.5.3 and Corollary 4.5.4). -/
 theorem flat_standardChainScheme_hom {O : Type u} [CommRing O] [IsDomain O]
-    [IsDiscreteValuationRing O] [CharZero O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
-    [Finite (IsLocalRing.ResidueField O)] {π : O} (hπ : Irreducible π) {h r : ℕ} [NeZero r]
-    {q : ℕ} (hq : q ≤ h) {a : Fin r → Fin h} (ha : StrictMono a) :
+    [IsDiscreteValuationRing O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
+    [PerfectField (IsLocalRing.ResidueField O)] {π : O} (hπ : Irreducible π) {h r : ℕ} [NeZero r]
+    {q : ℕ} {a : Fin r → Fin h} (ha : StrictMono a) :
     AlgebraicGeometry.Flat (TauCeti.AlgebraicGeometry.standardChainScheme O π q a).hom := by
   sorry
 
