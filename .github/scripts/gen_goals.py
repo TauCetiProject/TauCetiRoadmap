@@ -753,8 +753,10 @@ MATERIAL_SCHEMA = "tauceti-section-material/v1"
 
 def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
     """The closure in which the item whose slug is `key` is named, and its unit: the stated graph, or for a
-    unit of an archived roadmap the closure of that roadmap. A key that names no item, or several, is a
-    `GoalError`."""
+    unit of an archived roadmap the closure of that roadmap, or else the closure of the one root that a
+    goal's `sections` would name it by (`Closure.section`), when that root's own slug is `key`: an item of
+    a numbered list or a bold label that no section cites is in neither of the first two, and a goal
+    that names it as a root publishes it. A key that names no item, or several, is a `GoalError`."""
     rid, _dot, rest = key.partition(".")
     rms = [rm for rm, i in tree.id_of.items() if i == rid]
     if len(rms) != 1 or not rest:
@@ -775,6 +777,16 @@ def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
         if key in by_slug:
             return graph, by_slug[key]
         seen.append(graph)
+    try:
+        rooted = Closure(tree, [(rm, [rest])])
+    except GoalError:
+        rooted = None
+    if rooted is not None:
+        # only the root itself, under its own slug: an alias names it by another key, and a layer that has
+        # sections stands for them
+        named = [u for u in rooted.root_units if rooted.slug[u] == key]
+        if named:
+            return rooted, named[0]
     alias = sorted({s for g in seen for u, s in g.slug.items()
                     if u.roadmap is rm and any(gu.make_slug(rid, "section", a) == key for a in g.aliases[u])})
     if alias:

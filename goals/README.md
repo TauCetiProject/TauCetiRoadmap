@@ -123,8 +123,9 @@ with `--at` those of the commit `REV`, so the commit it names holds the text it 
 edits are not read. `--worktree` reads the roadmaps of the working tree instead, as a preview, and
 writes nothing; the two options do not combine. A key that no roadmap or README defines, one that two items would
 carry, an alias rather than the item's own key, or the id of something that is not an item (a layer
-that has sections) exits 1 with one line on standard error. An item of an archived roadmap works. The
-object, schema `tauceti-section-material/v1`:
+that has sections) exits 1 with one line on standard error. An item of an archived roadmap works, and
+so does one that only a goal's `sections` can name, an item of a numbered list or a bold label that no
+section cites. The object, schema `tauceti-section-material/v1`:
 
 - `schema`, `key`; `section`, `{focus, id}` as a worker's target marker names it: the area heading
   of the item in a list (`Completed/NAME` for an archived roadmap) and the slug;

@@ -1667,6 +1667,51 @@ public theorem same (n : Nat) : n = n := rfl
         self.assertEqual((code, output), (1, "error: Fam.A1 is ambiguous: it names TauCetiRoadmap/Fam/README.md:3 and "
                                              "TauCetiRoadmap/Fam/README.md:5\n"))
 
+    def test_section_material_of_an_item_only_a_root_names(self) -> None:
+        # an item of a numbered list, or a bold label, that no section cites is an item only of a goal that
+        # names it as a root: its material is exported under the key the goal's list gives it, with the
+        # fingerprint of its row
+        alpha = "# Roadmap: alpha\n\n### 1.1 A list (C7)\n\n1. First statement.\n2. Second statement.\n\n" \
+                "*Needs:* none.\n\n### 1.2 Labels\n\n**A. The bound.** It holds.\n\n## Layer 2: later\n\n" \
+                "### 2.1 Last\n"
+        root = self.tree("material-root", {"Alpha": alpha}, goals={
+            "Numbered": goal(("Alpha", ["1.1.2"]), assignable=True), "Labelled": goal(("Alpha", ["A"]))})
+        tree = gg.GoalTree(root)
+        for stem, key, text, line in (("Numbered", "Alpha.1.1.2", "2. Second statement.\n\n*Needs:* none.", 6),
+                                      ("Labelled", "Alpha.A", "**A. The bound.** It holds.", 12)):
+            rows = self.items(self.generate(root, stem))
+            self.assertEqual(list(rows), [key])
+            graph, u = gg.find_item(tree, key)
+            data = gg.section_material(tree, graph, u, None)
+            self.assertEqual((data["key"], data["text"], data["line"], data["needs"]), (key, text, line, []))
+            self.assertEqual(data["fp_shown"], rows[key]["fp"])
+            self.assertEqual(fp_from_material(data), data["fp"])
+        # the stated graph names neither, and still names what it did
+        self.assertEqual(sorted(gg.stated_graph(tree).slug.values()), ["Alpha.1.1", "Alpha.1.2", "Alpha.2.1"])
+        self.assertEqual(gg.find_item(tree, "Alpha.1.1")[1].line, 3)
+        # an alias, and a layer that stands for its sections, stay no item's key
+        for key, message in (("Alpha.C7", "Alpha.C7 is not an item's key: it is an alias of Alpha.1.1"),
+                             ("Alpha.Layer2", "Alpha.Layer2: TauCetiRoadmap/Alpha/README.md:14 is not an item the "
+                                              "generator publishes"),
+                             ("Alpha.1.1.3", "Alpha.1.1.3: TauCetiRoadmap/Alpha/README.md defines no section or "
+                                             "layer '1.1.3'")):
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(tree, key)
+            self.assertEqual(str(cm.exception), message)
+        # the command, at a commit and in the working tree
+        row = self.items(self.generate(root, "Numbered"))["Alpha.1.1.2"]["fp"]
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        run = self.command(root)
+        for args in ((), ("--at", "HEAD"), ("--worktree",)):
+            code, output = run("--material", "Alpha.1.1.2", *args)
+            self.assertEqual(code, 0, output)
+            self.assertEqual(json.loads(output)["fp_shown"], row, args)
+        self.assertEqual(run("--material", "Alpha.C7"),
+                         (1, "error: Alpha.C7 is not an item's key: it is an alias of Alpha.1.1\n"))
+
     def test_section_material_of_this_repository(self) -> None:
         # every unit of every tenth roadmap of this checkout: the JSON alone gives the fingerprint
         tree = gg.GoalTree(gg.ROOT)
