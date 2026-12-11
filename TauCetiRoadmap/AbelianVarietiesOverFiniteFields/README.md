@@ -2014,7 +2014,7 @@ polynomial predicate for `q = p` and `q = p²` by polynomial identities, and the
 `q = p^r` on the traces that occur is 6.3 here (through Waterhouse's list, 4.6); that roadmap
 consumes neither.
 
-ComplexMultiplicationAndExplicitReciprocityPartII consumes 8.8 in its 12.1 and 12.4: the
+ComplexMultiplicationAndExplicitReciprocityPartII uses the formula of 8.8 in its 12.1 and 12.4: the
 discriminant of the centre of the endomorphism ring of a CM point, an order in a finite product
 of CM fields that need not be a product of orders, is `(index)² · ∏ |disc K_i|` in absolute value.
 
