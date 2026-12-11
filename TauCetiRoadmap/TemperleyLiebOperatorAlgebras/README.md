@@ -1558,12 +1558,11 @@ The roadmap leaves the following to named roadmaps:
   (Layer 7).
 - The analytic Temperley–Lieb theory over ℂ belongs to Subfactors Layer 3: the conjugate-linear
   adjoint on `TauCeti.TemperleyLieb ℂ δ n` for real `δ`, its uniqueness and its compatibility with
-  strand inclusions (3.1); the normal form, `f_k† = f_k` for real `δ`, the Hermitian form `H_n`,
-  the trace radical `R_n`,
-  Jones's positivity theorem `markovTrace_nonneg_iff`, the first-bad-level theorem
-  `markovTrace_nonneg_iff_lt_floor`, Cauchy–Schwarz and the pullback criterion (3.2); the positive
-  path models `π_n` on paths of the half-line and of `A_(m−1)`, the weighted trace on the path
-  model,
+  strand inclusions (3.1); the normal form, `f_k† = f_k` for real `δ`, the Hermitian form `H_n`
+  and the trace radical `R_n` (3.2); the positive path models `π_n` on paths of the half-line and
+  of `A_(m−1)`, the weighted trace on the path model, Jones's positivity theorem
+  `markovTrace_nonneg_iff`, the first-bad-level theorem `markovTrace_nonneg_iff_lt_floor`,
+  Cauchy–Schwarz and the pullback criterion,
   `ker π_n = R_n`, the structure theorem `Q_n ≅ ⊕_t M_(#paths(n,t))(ℂ)`, the injective strand maps,
   the trace-preserving expectations `E_n` with the Markov formula, the finite-dimensional
   faithful-trace C*-lemma, the C*-inductive limit `B_δ` with its faithful trace, and its GNS
@@ -1726,11 +1725,11 @@ projections are Tau Ceti's, listed above, and are not assumed of the roadmap):
   projections themselves, their uniqueness and `T_k(f_k) = [k+1]` are Tau Ceti's `jonesWenzl`,
   `existsUnique_jonesWenzl` and `markovTrace_jonesWenzl`); `T_n(x†) = conj T_n(x)`; `H_n`
   Hermitian and natural under inclusion with factor `δ`; `R_n = {x : ∀ y, T_n(xy) = 0}` a
-  `†`-stable two-sided ideal; `jonesLoopParameters`;
+  `†`-stable two-sided ideal.
+- 3.3: `jonesLoopParameters`;
   `markovTrace_nonneg_iff` (for `δ > 0`, `T_n(x† x) ≥ 0` for all `n`, `x` iff `δ` admissible);
   `markovTrace_nonneg_iff_lt_floor`; Cauchy–Schwarz and `{x : H_n(x,x) = 0} = R_n`; the pullback
-  criterion.
-- 3.3: for admissible `δ`, the path model `π_n` on `ℓ²` of the `n`-step paths from `0` on the
+  criterion; for admissible `δ`, the path model `π_n` on `ℓ²` of the `n`-step paths from `0` on the
   half-line (for `δ ≥ 2`) or on `A_(m−1)` (for `δ = 2cos(π/m)`), with `π_n(U_i)` mixing the two
   continuations of a path at a vertex `s` by the matrix `[s+1]⁻¹ v vᵀ`, `v = (√[s], √[s+2])`; the
   weighted trace `Σ_t [t+1] Tr(X_t)` on the path algebra (Subfactors writes it `τ_n`; composed with

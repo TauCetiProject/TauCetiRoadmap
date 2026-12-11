@@ -964,7 +964,7 @@ range restriction (lines 1324–1334).
 - The arXiv text tabulates `c₂` for `p₀ ∈ {10¹⁰, 10¹⁵, 10²⁰}`; the TME-EMT page prints a column
   `p₀ = 10⁷` with values `3.7451, …, 1.6260` (tmeemt-art15 lines 236–282) that matches neither
   heading nor values; at `r = 2`, `p₀ = 10²⁰` the page's `3.5341` is smaller than the arXiv
-  `3.5751`. The table stated here is the arXiv one.
+  `3.5751`. The table stated in §6.7 is the arXiv one.
 - Table 1 at `r = 2`, `p = 10⁷`: the bound is `2.7381 · p^{3/16}(log p)^{1/2}√N = 225.8√N`,
   below the trivial bound `N` exactly when `N > 5.1 · 10⁴`; this is the lower end
   `c₁(2)² p^{3/8} log p ≈ 5.1 · 10⁴` of the range (37) in which the induction works.
@@ -1550,8 +1550,8 @@ ExplicitPrimeCounting §0.1, restated with the same content). §§5.1, 5.5 and 5
 
 ### Dependencies
 
-§5.1's `selbergDiagonal` and `selbergWeightMass` are used by §§6.3 and 6.10; the statements also
-use Mathlib `DirichletCharacter.IsPrimitive`, `Nat.primeCounting` and `Nat.doubleFactorial`, and no
+§§6.3 and 6.10 use §5.1's `selbergDiagonal` and `selbergWeightMass`; the statements also use
+Mathlib `DirichletCharacter.IsPrimitive`, `Nat.primeCounting` and `Nat.doubleFactorial`, and no
 theorem of this roadmap. These propositions are used by §3.4 and §3.5 (6.1), §4.4 (6.5, 6.8, 6.9),
 §4.5 (6.6, 6.7), §5.1 (6.10), §5.4 (6.2, 6.3), §5.5 (6.10) and §5.6 (6.4, 6.9, 6.10).
 

@@ -331,7 +331,7 @@ constructs it and proves it unique). Then the signed closure forms `(-1)^n T_n(x
 and nonnegative for every `n` and every `x` exactly when `|δ| = -δ` lies in the Jones loop
 parameters `{2cos(π/m) : m ≥ 3} ∪ [2,∞)`. The sign isomorphism `TL_n(δ) ≅ TL_n(-δ)`,
 `e_i ↦ -e_i`, carries `T_n^δ` to `(-1)^n T_n^(-δ)`, and the theorem then reduces to Subfactors
-3.2's `markovTrace_nonneg_iff` at the parameter `-δ > 0`. The sign of the trace is Penneys,
+3.3's `markovTrace_nonneg_iff` at the parameter `-δ > 0`. The sign of the trace is Penneys,
 *Unitary Quantum Symmetries Lite*, Chapter 4, Facts 4.4.14 (TB6), printed p. 155. -/
 theorem markovTrace_neg_one_pow_nonneg_iff {δ : ℝ} (hδ : δ < 0) (q : ℂˣ)
     (hq : (δ : ℂ) = -((q : ℂ) + ((q⁻¹ : ℂˣ) : ℂ)))

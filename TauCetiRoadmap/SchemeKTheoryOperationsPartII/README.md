@@ -166,7 +166,7 @@ The API consists of these facts under the hypotheses above.
 
 *Proof route.* For an extension killed on its ends by 𝒥ᵃ and 𝒥ᵇ, the middle is killed by 𝒥ᵃ⁺ᵇ. Subobjects and quotients inherit annihilation. On Spf A apply the finite-module support criterion and the exact affine coherent equivalence. Ideals with the same radical contain powers of one another locally. If two factors are killed by Jᵃ and Kᵇ with a,b ≥ 1, their tensor and Tor are killed by (J+K)ᵃ⁺ᵇ⁻¹; the exponent is positive. Coherent pullback is right exact and the category of coherent modules is closed under images, so the inverse-image ideal is coherent; on affine formal spectra the supplied `FormalScheme.Spf.completedTilde.pullbackIso` and `FormalScheme.Spf.completedTilde.ideal_map` give the affine formula. Since `(𝒥𝒪_{X′})ⁿ = 𝒥ⁿ𝒪_{X′}`, a module killed by 𝒥ⁿ pulls back to one killed by the nth power of the inverse-image ideal. Right exactness of pullback applied to the surjection of `h^*g^*𝒥` onto `h^*(g^*𝒥·𝒪_{X′})` gives the composition law. The stalk of g^*F at x′ is `F_{g(x′)} ⊗ 𝒪_{X′,x′}`, which gives exactness for flat g.
 
-*Needs:* AdicSpacesPartIII §F0.6 (associated-formal-module: `FormalScheme.Spf.completedTilde.pullbackIso`, `FormalScheme.Spf.completedTilde.ideal_map`); AdicSpacesPartIII §F0.8 (coherent-formal-module-properties, including *cohPullback* and closure under images); AdicSpacesPartIII §F0.4; AdicSpacesPartIII §F0.6 (affine-coherent-equivalence); Mathlib `Module.support`; Mathlib `Submodule.annihilator`; Mathlib `Module.Flat`.
+*Needs:* AdicSpacesPartIII §F0.6 (associated-formal-module: `FormalScheme.Spf.completedTilde.pullbackIso`, `FormalScheme.Spf.completedTilde.ideal_map`); AdicSpacesPartIII §F0.8 (coherent-formal-module-properties, including *cohPullback* and closure under images); AdicSpacesPartIII §F0.6 (affine-coherent-equivalence); Mathlib `Module.support`; Mathlib `Submodule.annihilator`; Mathlib `Module.Flat`.
 
 **Checks.**
 
@@ -249,7 +249,7 @@ X noetherian, so a single power of 𝒥 kills each object of Coh_Y(X).
 
 *Proof route.* Filter each object by 𝒥ⁱF. The finite successive quotients are actual coherent modules on Y. Categorical dévissage makes closed pushforward an isomorphism; its inverse is the sum of their classes, independent of a chosen finite filtration by refinement. Applying this to V(𝒥) and V(𝒥ⁿ) identifies both with the same formally supported category. Underived restriction is not this inverse.
 
-*Needs:* §0.6; §1.1; GeneralAlgebraicKTheory §4.8; AdicSpacesPartIII §F0.4; SchemeKTheoryOperations §3.5.
+*Needs:* §0.6; §1.1; GeneralAlgebraicKTheory §4.8; AdicSpacesPartIII §F0.6; SchemeKTheoryOperations §3.5.
 
 **Checks.**
 
