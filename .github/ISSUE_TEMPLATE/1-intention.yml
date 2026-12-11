@@ -1052,6 +1052,7 @@ body:
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
         - UMDSpaces
+        - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
         - VStackSheavesAndLisseCategories
         - VStackSheavesAndLisseCategoriesPartII
