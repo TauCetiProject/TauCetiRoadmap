@@ -43,8 +43,7 @@ within that section — and a single labeled statement, cited as `§2.1.1` here 
   derived mapping space `RMap(X, Y)` is `Map(QX, RY)` for a cofibrant replacement `QX` and a fibrant
   replacement `RY`, an object of the homotopy category of simplicial sets. Simplicial sets carry the
   Kan–Quillen structure of Part KanQuillen, whose weak equivalences are Tau Ceti's
-  `SSet.IsWeakHomotopyEquivalence` (at Tau Ceti `main` after the pinned revision, see the supplier
-  contracts).
+  `SSet.IsWeakHomotopyEquivalence` (see the supplier contracts).
   Check: for `A` simplicial sets, `RMap(X, Y)` is the internal hom into a Kan replacement of `Y`.
 - **Local.** An object `Z` is *`T`-local* when `RMap(Y, Z) ⟶ RMap(X, Z)` is an isomorphism for every map
   `X ⟶ Y` of `T`; a map `f` is a *`T`-local equivalence* when `RMap(f, Z)` is an isomorphism for every
@@ -97,7 +96,7 @@ a fibrant object `Z` is `T`-local exactly when `Z ⟶ ∗` has the right lifting
 pushout-products of the maps of `T` with the boundary inclusions `∂Δ[n] ⊆ Δ[n]`. (HTT, proof of
 Prop. A.3.7.3, first step, for cofibrations between cofibrant objects.)
 
-*Needs:* §1.1.1; Part MonoidalModelCategories §3.1.1.
+*Needs:* §1.1.1; Part KanQuillen §2.3.2; Part MonoidalModelCategories §3.1.1.
 
 **1.1.4.** Prove: a simplicial adjunction `F ⊣ G` between simplicial model categories with left proper target
 is a Quillen adjunction exactly when `F` preserves cofibrations and `G` preserves fibrant objects. (HTT,
@@ -272,7 +271,7 @@ resolutions (§3.1.1), and a map of resolutions induces a natural transformation
 at cofibrant objects (Dugger, *Combinatorial model categories have presentations*, proof of
 Cor. 4.3(ii)).
 
-*Needs:* §3.1.1, §3.2.1; Part ReedyCategories §4.2.1 (i); Part ModelCategories §1.1.1.
+*Needs:* §3.1.1, §3.2.1; Part ReedyCategories §4.2.1 (i); Part ModelCategories §1.1.1, §3.2.6, §3.3.5.
 
 **Checks.**
 
@@ -308,17 +307,18 @@ situations:
 
 Then for `L ⊣ R` the Quillen adjunction of §3.2.2 the derived counit `L(Q(R X)) ⟶ X` is a weak equivalence
 for every fibrant `X`, with `Q` a cofibrant replacement in `U C`. (Dugger, *Combinatorial model categories
-have presentations*, Props 3.3, 4.7 and §5 for the simplicial case; §6.2, Lemmas 6.3, 6.4 for the general
-case.)
+have presentations*, Cor. 4.4 with Props 4.2, 4.6 for both cases; Props 3.3, 4.7 and §5 for the simplicial
+case; §6.2, Lemmas 6.3, 6.4 for the general case.)
 
-*Needs:* §3.1.1, §3.1.2, §3.2.2, §3.3.1; Part ModelCategories §4.1.2.
+*Needs:* §3.1.1, §3.1.2, §3.2.2, §3.3.1; Part ModelCategories §3.1.1, §3.1.4, §4.1.2, §6.2.2.
 
 **3.3.3.** Prove: in either situation of §3.3.2 there is a small set `T` of cofibrations between cofibrant
 objects of `U C` such that `L ⊣ R` is a Quillen equivalence between `T⁻¹(U C)` and `M`. Dugger's set of maps
 is replaced by such a set with the same local objects as in §1.1.1. (Dugger, *Combinatorial model
 categories have presentations*, Def. 3.1, Prop. 3.2, Thm 1.1.)
 
-*Needs:* §1.1.1, §2.1.1, §2.2.1, §3.2.1, §3.3.2; Part ModelCategories §2.2.1.
+*Needs:* §1.1.1, §2.1.1, §2.2.1, §3.2.1, §3.3.1, §3.3.2; Part ModelCategories §2.2.1, §4.1.2; Part
+AccessibleLimits §7.1.2.
 
 **3.3.4.** Prove: every combinatorial model category is Quillen equivalent to a left proper combinatorial
 simplicial model category; if it is itself simplicial the Quillen equivalence of §3.3.3 in the simplicial
@@ -335,14 +335,14 @@ presentations*, Cor. 1.2; the proof of HTT, Prop. A.3.7.6.)
   the identity.
 - In §3.1.1 the degree 0 part `Γ(c)(0)` is cofibrant and weakly equivalent to `γ(c)`, and the coface maps
   `Γ(c)(0) ⟶ Γ(c)(n)` are weak equivalences.
-- The last clause of §3.3.1 is about homotopy colimits, not colimits: for `M` the simplicial sets with an
+- The second clause of §3.3.1 is about homotopy colimits, not colimits: for `M` the simplicial sets with an
   action of `G = ℤ/2` and the projective structure, the cofibrant objects have free action, a filtered
   colimit of free `G`-sets is free, so the point with trivial action is not a filtered colimit of cofibrant
   objects.
 
 ### Dependencies
 
-Layers 1, 2; Parts ModelCategories, ReedyCategories, KanQuillen, MonoidalModelCategories,
+Layers 1, 2; Parts ModelCategories, AccessibleLimits, ReedyCategories, KanQuillen, MonoidalModelCategories,
 EnrichedHomotopyTheory; EnrichedCategories.
 
 ## Downstream consumers
@@ -378,7 +378,7 @@ simplicial; localization of enriched categories.
 
 ### From Tau Ceti
 
-At Tau Ceti `main` after the pinned revision `2fd255d`, under `TauCeti/AlgebraicTopology/SimplicialSet/`:
+At the pinned revision, under `TauCeti/AlgebraicTopology/SimplicialSet/`:
 
 - `WeakHomotopyEquivalence.lean`: `SSet.IsWeakHomotopyEquivalence` (Conventions), used through Part
   KanQuillen.
@@ -390,7 +390,8 @@ cocompletion).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part AccessibleLimits
 
-§6.2.1 (preimages of accessibly embedded subcategories).
+§6.2.1 (preimages of accessibly embedded subcategories), §7.1.2 (right adjoints between locally presentable
+categories are accessible).
 
 ### From TauCetiRoadmap.ModelCategoryTheory, Part WeakFactorizationSystems
 
@@ -436,5 +437,5 @@ objects).
   Prop. 3.4. Cited by locator. Locators refer to the arXiv version.
 - **Dugger II.** Daniel Dugger, *Combinatorial model categories have presentations*, Adv. Math. 164 (2001),
   177–201, [arXiv:math/0007068](https://arxiv.org/abs/math/0007068). Thm 1.1, Cor. 1.2, Prop. 2.3, Def. 3.1,
-  Props 3.2, 3.3, the proof of Cor. 4.3(ii), Prop. 4.7, §5, §6.2 with Lemmas 6.3, 6.4, Props 7.2, 7.3. Cited
-  by locator. Locators refer to the arXiv version.
+  Props 3.2, 3.3, 4.2, the proof of Cor. 4.3(ii), Cor. 4.4, Props 4.6, 4.7, §5, §6.2 with Lemmas 6.3, 6.4,
+  Props 7.2, 7.3. Cited by locator. Locators refer to the arXiv version.
