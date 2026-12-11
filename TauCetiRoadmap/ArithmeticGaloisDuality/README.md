@@ -1778,7 +1778,7 @@ nonarchimedean local field. The finite perfect pairing in (3) specializes the im
 `TauCeti.InternalHom G_v M (TauCeti.KummerCoeff F_v m)`, compare explicit cohomology with
 Mathlib's `continuousCohomology` through ProfiniteCohomology Layer 3, and prove that these
 comparisons carry the evaluation cup products to each other. Transport the target invariant
-through `TauCeti.ClassFieldTheory.muNRepH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`,
+through `TauCeti.galRepOfModuleH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`,
 followed by `a mod m ↦ a/m mod ℤ`. This identifies the supplied bijections with the displayed
 pairing. The unramified-annihilator comparison and the equal-characteristic Euler formula are
 arithmetic targets here.
@@ -1907,7 +1907,7 @@ The API:
   The integral semilocal coinduction comparison replaces
   `L_w^×` by `Ô_w^×`. Use ArithmeticGaloisRepresentations §2.1's action on finite places,
   its finite-level stabilizer comparison with NumberFieldArithmetic §5.6, and Tau Ceti's
-  `TauCeti.semilocalEquiv` and completion
+  `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv` and completion
   transport maps. Changing `w` to `σw` gives the conjugate stabilizer and the canonical
   conjugation isomorphism of coinduced modules; the comparison commutes with evaluation and
   satisfies the composition law for two changes of place.
@@ -1928,7 +1928,8 @@ exactness. A Dedekind domain with finitely many primes is a principal ideal doma
 Lemma 4.1, p. 49 (PDF p. 57).) *Needs:* *The Galois group `G_{K,S}` of the maximal extension
 unramified outside `S`*; GlobalNumberFields Layers 6 and 8; Mathlib `Set.integer`; Mathlib
 `Set.unit`; Mathlib `RestrictedProduct`; Mathlib `ClassGroup`; ArithmeticGaloisRepresentations
-§2.1 (the action on places and decomposition stabilizers); Tau Ceti `TauCeti.semilocalEquiv` and
+§2.1 (the action on places and decomposition stabilizers); Tau Ceti
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv` and
 `IsDedekindDomain.FiniteAdeleRing.integralUnits`; ProfiniteCohomology Layer 7 (coinduction and
 Shapiro); NumberFieldArithmetic §5.6 (finite-level place action and completion transport).
 The local coinduction description is the one used in Milne, Chapter I, proof of
@@ -2735,7 +2736,7 @@ Tau Ceti `TauCeti.InternalHom.evalPairing`; Tau Ceti `TauCeti.KummerCoeff`.
 **The defined local Tate pairing.** Let `K_v` be a nonarchimedean local field, `n ≥ 1`
 invertible in `K_v`, and `M` a finite smooth discrete module killed by `n`. Define
 the local invariant on Tau Ceti's explicit `H²(G_v, μ_n)` as
-`TauCeti.ClassFieldTheory.muNRepH2Equiv` followed by
+`TauCeti.galRepOfModuleH2Equiv` followed by
 `TauCeti.ClassFieldTheory.h2MuEquivZMod`. Define the local Tate pairing by applying this
 invariant to `TauCeti.ContCohomology.explicitDualityPairing11`, with the dual argument first:
 `H¹(G_v, Hom(M, μ_n)) × H¹(G_v, M) → ℤ/n`. Its two curried maps to the additive duals are
@@ -2766,7 +2767,7 @@ Chapter I, Theorem 2.1, Corollary 2.3 and Theorem 2.13; Rubin, Chapter I, Theore
 *Needs:* ClassFieldTheory Layers 5 and 10; ProfiniteCohomology Layers 3 and 8; Tau Ceti
 `TauCeti.ContCohomology.explicitDualityPairing11`,
 `TauCeti.ContCohomology.explicitDualityPairing11_mk`,
-`TauCeti.ClassFieldTheory.muNRepH2Equiv`, `TauCeti.ClassFieldTheory.h2MuEquivZMod` and
+`TauCeti.galRepOfModuleH2Equiv`, `TauCeti.ClassFieldTheory.h2MuEquivZMod` and
 `TauCeti.ClassFieldTheory.dualityMap1_kummerCoeff_bijective`.
 
 **Checks.**
@@ -7754,7 +7755,7 @@ as inputs; and Galois representations attached to automorphic forms.
   `G_K`-module killed by `n`, and `IsUnit (n : K)`, including equal characteristic. These use
   explicit low-degree cohomology. Section R02.3.2 transports their coefficient dual, cup products
   and invariant to the canonical cohomology and `ℚ/ℤ` pairing, using
-  `TauCeti.ClassFieldTheory.muNRepH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`.
+  `TauCeti.galRepOfModuleH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`.
 - `Rep.FiniteCyclicGroup.tateCohomologyIsoEven`, `tateCohomologyIsoOdd` and
   `TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite`: Tate cohomology of cyclic groups.
 - `TauCeti.traceBilinForm`, `TauCeti.traceBilinForm_nondegenerate`, `TauCeti.slIdeal`,
