@@ -956,6 +956,89 @@ separate adjoint and finite-bottom module results. Compare their exact
 hypotheses rather than transporting their names or file-level status labels.
 The source proofs and canonical transport have separate verification gates.
 
+5.1f Build a separate C₂ formal-block-system route for arbitrary-insertion
+coefficient growth, starting with the matched CFT-type source specialization.
+Let S be the actual linear formal one-point trace with shifted coefficient
+support α+ℕ. Prove its square-bracket vanishing, negative-mode relation and
+q-derivative identities using the canonical zero modes, finite weight-block
+traces and truncation. Retain the finite cutoffs in every mode sum. A linear
+map called a block or a total finite-sum operation does not supply these
+identities. Compare vacuum grading zero with the canonical VOA axioms.
+
+Over the ring of the exact Eisenstein coefficient series, construct the
+formal relation quotient and prove its C₂ finite generation. Push its finite
+generating family to the actual block-value span and prove q-derivative
+stability, including the product rule. Extend coefficients to power series
+whose coefficient norms are subexponential. Obtain a finite generating
+family y and a matrix A(q) over that ring, with `qD(y)=A(q)y`, and express
+every S(v) as a finite power-series combination of y. This is a generating
+family, not an asserted free basis. Prove each ring/series action and shifted
+coefficient comparison on the existing carriers.
+
+For coefficient sequences z_k(n) of y and a_kl(j) of A, prove the exact system
+
+`(α+n)z_k(n)=Σ_l Σ_(0≤j≤n)a_kl(j)z_l(n−j)`.
+
+Assume or supply the proved all-index subexponential norms of every a_kl.
+Set `Z_n=Σ_k‖z_k(n)‖`, `B_j=Σ_(k,l)‖a_kl(j)‖` and K=B_0. Derive
+
+`(‖α+n‖−K)Z_n ≤ Σ_(m<n)B_(n−m)Z_m`.
+
+Since ‖α+n‖−K tends to infinity, use a geometric majorant after an explicit
+finite cutoff to prove subexponential growth of every z_k. Retain all finite
+initial and resonant indices; no inversion of α+n−A(0) is assumed. Finite
+normally convergent convolutions and sums transfer the bound to every
+S(v)(α+n), giving complete analytic one-point evaluations and compact normal
+convergence as in 5.1e. Coefficient norms are used here; a bound for natural
+vacuum dimensions alone does not bound an arbitrary insertion.
+
+This route uses formal-block finite generation, not the finite bottom-family
+hypothesis of 5.1e's module-PBW route. It neither proves that module generation
+hypothesis nor converts arbitrary states by a square-bracket-primary
+unitriangular formula. The primary common-MLDE branch 5.1a and the general
+nonnegative/zero-weight spanning branch retain their own hypotheses.
+**Needs:** 0.2a's conformal/field comparison, 5.1's exact square-bracket trace
+relations, C₂ formal relation finite generation and Eisenstein-series
+coefficient growth; finite q-system majorants and normal convolutions.
+Source proof material: FormalBlockFinite.lean's `fg_blockSpan`,
+BlockSystem.lean's `exists_system_matrix`, SystemGrowth.lean's
+`subexponential_of_system`, and BlockGrowth.lean's `onePointSubexp_of_c2`.
+Their carrier, finite-sum and source-hypothesis comparisons are explicit
+transport obligations; source file-level status labels are not verification.
+
+5.1g Transport the translation law to complete actual functions with each
+module's own exponent. For a finite ordinary-module family M_i, fix
+α_i=h_i−c/24 and the proved support h_i+ℕ. Use 5.1e or 5.1f to define
+`F_i(v,τ)=exp(2πiα_iτ)Σ_(n≥0)c_(i,v,n)q(τ)^n` with its complete HasSum.
+For the vacuum use the actual natural dimension coefficients. At τ↦τ+1,
+q is unchanged and the prefactor gives
+
+`F_i(v,τ+1)=exp(2πiα_i)F_i(v,τ)`.
+
+Prove the integer-translation versions and finite-family diagonal T law.
+Different α_i remain separate throughout; repeated T eigenvalues and linear
+relations among the functions are allowed. Complex α_i do not imply unit-circle
+T eigenvalues. Any real/rational-exponent or finite-image conclusion needs
+its own theorem. A formal translation identity for a total tsum supplies
+an actual analytic transformation only after the complete convergence and
+trace comparison. For T the weight automorphy factor is 1; the general
+weight-k slash law remains separate.
+
+If a full representation is supplied with this diagonal T value, compare its
+actual group homomorphism and chosen basis with the VVMF carrier. A source
+homomorphism to square matrices has unit images because the domain is a
+group; supply the exact lift to GL and coefficient/basis transport. The source
+ModularData structure carries its S matrix and full representation; its T
+proof does not construct them or prove the actual S transformation. Full
+trace-span stability, independence and S covariance remain with 5.3, and
+are not inferred from S/T algebraic relations or the translation subgroup.
+**Needs:** 5.1e/5.1f's complete evaluations, exact exponent/support maps,
+complex exponential periodicity, finite sums and representation-unit
+transport. Source proof material: ZhuTheorem.lean's formal T results and
+ModularData fields, and ConvergenceBridge.lean's `qEvalAt_translate` and
+`zhu_modularity_T_pow_analytic`. No common evaluator start is imposed on
+all modules, and no independent full modularity proof is claimed.
+
 5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
 ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
 semisimplicity of A(V) required by Zhu's theorem. Choose the finite family
