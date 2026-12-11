@@ -346,8 +346,9 @@ For a prime `p` and coprime naturals `a > b > 0` with `¬ p ∣ a * b`, put
 except `(p, n) = (2, 2)` where `v₂(Φ_2(a,b)) = v₂(a + b)`; and `v_p(Φ_n(a,b)) = 0` otherwise. The
 route is §1.3 (`p ∣ Φ_n(a,b)` iff `n = d p^e` for some `e ≥ 0`) together with the formulas of
 §1.4 through the factorization `a^n − b^n = ∏_{d' ∣ n} Φ_{d'}(a,b)` (at `n = d`, every other
-factor `Φ_{d'}` with `d' ∣ d`, `d' < d` is prime to `p`, so `v_p(Φ_d(a,b)) = v_p(a^d − b^d)`). Prove the natural/integer
-comparisons these statements use (Conventions 2 and 5). These results are independent of Layer 2.
+factor `Φ_{d'}` with `d' ∣ d`, `d' < d` is prime to `p`, so `v_p(Φ_d(a,b)) = v_p(a^d − b^d)`).
+Prove the natural/integer comparisons these statements use (Conventions 2 and 5). These results
+are independent of Layer 2.
 *Needs:* §§0.2, 1.3, 1.4; Mathlib `padicValNat.mul`, `padicValNat.pow`, `Int.natAbs`,
 `padicValInt`.
 

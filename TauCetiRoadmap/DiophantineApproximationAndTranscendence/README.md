@@ -3046,7 +3046,7 @@ Realize its automorphism group as a finite-type reduced affine group using
 TauCeti.FiniteTypeCommHopfAlgCat, its identityComponent and componentGroupScheme
 from the connected-group and component-group modules. These provide the group
 carriers, identity-component inclusion and finite component quotient; the
-Picard–Vessiot realization and the restriction theorem below are owned here.
+Picard–Vessiot realization and the restriction theorem of §5.11 are owned here.
 Its differential automorphism group G is a linear algebraic group acting
 faithfully on the n-dimensional C-solution space. Prove the closed-subgroup/fixed-field
 correspondence, K^G=k, and K^(G⁰) equal to the relative algebraic closure of k

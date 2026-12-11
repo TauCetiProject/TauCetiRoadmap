@@ -652,7 +652,7 @@ Prove the consequences used later.
 - For δ just below `√2`, `k = 3`: `T_2(f_2) = δ² − 1 > 0`, while `T_3(f_3) = [4] = δ³ − 2δ < 0`.
 - At `δ = √2` (m = 4), `[4] = 0`, and the trace vanishes on `f_3` without becoming negative.
 
-*Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections and trace radical of 3.2; Tau Ceti
+*Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections, Hermitian form and trace radical of 3.2; Tau Ceti
 `lift`, `lift_e`, `hom_ext`; CStarAlgebras C5; VonNeumannAlgebras V4.Normality, V6; Mathlib
 `Real.arccos`.
 

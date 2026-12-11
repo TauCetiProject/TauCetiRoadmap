@@ -1676,7 +1676,7 @@ Its comparison API includes:
 - For two points, Th(ν) is Sᵏ∨Sᵏ; its augmentation folds the two summands and has signed count 2, so replacing the Thom space itself by Sᵏ loses a summand.
 
 *Needs:* Section 5.0, StringOrientation S2.2–S2.3; Section 4A smooth framing comparison;
-Section 4C's sphere-action J for the change-of-framing formula of 5.1.4; GeometricTopology
+Section 4C's sphere-action J for the change-of-framing formula; GeometricTopology
 Layer 1 normal tubes.
 The classical finite collapse and inverse are Milnor §7, Theorems A–C, pp.43–44;
 the stable coefficient theorem is the named StringOrientation contract.

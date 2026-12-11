@@ -2123,7 +2123,7 @@ For number fields E/F cyclic of prime degree ℓ, write `BC_{E/F}` for the n=2 s
 Compare the supplied local Langlands-quotient construction with R16.2's ordered GL₂ models. The supplied normalized character identities and spectral isolation give the local comparison at split places, where the operator is cyclic permutation of tensor factors; no extraordinary WD identification is used. For any isobaric GL₂ output obtained from the explicit R17.2 ledger with the same good-place powers, isobaric strong multiplicity one identifies it with this canonical BC output. R17.2/specialized-trace-comparison identifies the normalized trace interfaces, rather than deducing their equality from multiplicity one alone.
 
 The GL₂ adapter API consists of:
-- Local parameters: at split places the canonical output at w|v has the restricted normalized WD parameter in the weak phase. At every w|v, retaining N, this is the statement of R17.4.3.
+- Local parameters: at split places the canonical output at w|v has the restricted normalized WD parameter, retaining N, in the weak phase. At every w|v this is the statement of R17.4.3.
 - Coefficients: With the R16.4 rational/cohomological input and algebraic normalization, coefficient conjugation commutes with the canonical BC, by conjugating good-place Hecke data and applying isobaric strong multiplicity one.
 
 **Checks.**

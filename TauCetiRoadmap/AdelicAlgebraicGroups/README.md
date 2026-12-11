@@ -1073,8 +1073,7 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   - for `G = GL_n`, under the matrix comparison of AA.1.4, `ι_v` is Tau Ceti
     `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL`, the matrix with component `g` at `v`
     and `I_n` at every other finite place, and `p_v` is the map of entries along
-    `IsDedekindDomain.FiniteAdeleRing.proj`; for `n = 2` it is the map `ι_v` of
-    *local-congruence-levels*.
+    `IsDedekindDomain.FiniteAdeleRing.proj`.
 
   This is an owned deduction. Extensionality is injectivity of `𝔸_{F,f} → ∏_w F_w`, applied to
   each value `x(h)`; the identities and the homomorphism property follow by comparing components;
@@ -5677,7 +5676,8 @@ preceding layers; each item is a target with its own locator.
 - **Local factors of number-field congruence levels.** (*local-congruence-levels*)
   Let `F` be a number field, `N ≠ 0` an ideal of `𝒪_F`, and `v` an explicitly specified
   finite place. Extend matrices in `GL₂(F_v)` by the identity away from `v`, giving a
-  continuous homomorphism `ι_v : GL₂(F_v) → GL₂(𝔸_{F,f})`. Define the local level-zero,
+  continuous homomorphism `ι_v : GL₂(F_v) → GL₂(𝔸_{F,f})`; it is the inclusion `ι_v` at `v` of
+  §1.6 for `GL₂`. Define the local level-zero,
   level-one and principal levels as the subgroup comaps of §5.2's number-field levels
   along `ι_v`. Prove that they are compact open and have the entry descriptions
   `c ∈ N𝒪_v`, respectively `c ∈ N𝒪_v, d−1 ∈ N𝒪_v`, respectively every entry of `g − I₂`
@@ -5687,7 +5687,7 @@ preceding layers; each item is a target with its own locator.
   §5.2's completed-ideal comparison; no choice of a place above a rational prime occurs
   ([Milne], §4, p. 42, congruence subgroups; [Borel], §1.7, p. 8, product levels).
   The local comap and product formulas are this roadmap's.
-  *Needs:* §1.2; §5.2 *number-field-congruence-levels*; GlobalNumberFields, layer 4; Tau Ceti
+  *Needs:* §1.2; §1.6; §5.2 *number-field-congruence-levels*; GlobalNumberFields, layer 4; Tau Ceti
   `TauCeti.PointTopology.isOpenEmbedding_mapValue_integer`,
   `TauCeti.PointTopology.isCompact_range_mapValue_integer` (compact open integral points);
   Tau Ceti `TauCeti.HopfAlgebra.congruenceSubgroup` and

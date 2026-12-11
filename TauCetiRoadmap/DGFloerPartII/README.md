@@ -508,8 +508,8 @@ item 2, TangentialBordism B5.1 and B5.5, GeometricTopology Layer 1.
 ### Dependencies
 
 DGFloer Layers 0–2; GeneralAlgebraicKTheoryPartII §4.30b; AlgebraicTopology Stage 2, Stage 4
-items 4, 8 and 11, and Stage 6 with its item 5; GeneralizedCohomology G2.10, G4.0b and G5 item 2;
-TangentialBordism B5.1 and B5.5; ComplexKahlerGeometry K7.1–K7.2; LieGroups Layer 2;
+items 4 and 8 and §4.11, and Stage 6 with its item 5; GeneralizedCohomology G2.10, G4.0b and
+G5 item 2; TangentialBordism B5.1 and B5.5; ComplexKahlerGeometry K7.1–K7.2; LieGroups Layer 2;
 SmoothBundlesConnections B1.4, B6.2–B6.3; RiemannianGeometry R1; GeometricTopology Layer 1; Tau
 Ceti `Diffeomorph.cotangent` and `Diffeomorph.mpullback_cotangent_symplecticForm` (1.3); Mathlib
 `CompactlyGenerated`, `Topology.ContinuousMapGeneratedBy.curryEquiv`,

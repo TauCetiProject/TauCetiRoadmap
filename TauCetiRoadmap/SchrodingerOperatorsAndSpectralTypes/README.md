@@ -909,7 +909,8 @@ open-positivity instance; Mathlib `LinearPMap.IsFormalAdjoint.le_adjoint`,
 
 For `u ∈ L²(X)` let `Δu` be the distribution of ComplexKahlerGeometry K5a.DistributionalAction
 obtained by the transpose action of the scalar operator `Δ` on test densities,
-`⟨Δu, φ dvol_g⟩ = ∫ u·Δφ dvol_g`. Define the **maximal operator** `Δ_max` with domain `{u ∈ L²(X) : Δu ∈ L²(X)}` and action `u ↦ Δu` (bms02 line
+`⟨Δu, φ dvol_g⟩ = ∫ u·Δφ dvol_g`. Define the **maximal operator** `Δ_max` with domain
+`{u ∈ L²(X) : Δu ∈ L²(X)}` and action `u ↦ Δu` (bms02 line
 151–157, §2.1, p. 4). Prove:
 
 - `Δ₀† = Δ_max` (bms02 line 152–155, §2.1);

@@ -1997,7 +1997,7 @@ The base roadmap, abbreviated ALS. Its finite-level quotients, local systems, co
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-Sections 4.1–4.3 give cellular chain groups, cellular differentials and the cellular–singular comparison with local coefficients. Section 5.3 gives finite-cover transfer, with pushforward after transfer equal to the degree and, for an effective regular cover, transfer after pushforward equal to the deck-group sum, on absolute chains. Sections 6.1 and 6.4 give relative cochains by `Hom` and Poincaré–Lefschetz duality with local systems. The relative-cover and adjoint comparison required by the tower is F.3 above; it is applied to the Borel–Serre pairs of ALS §§ALS.2.1–ALS.2.4 and ALS.5a.1–ALS.5a.6.
+Sections 4.1–4.3 give cellular chain groups, cellular differentials and the cellular–singular comparison with local coefficients. Section 5.3 gives finite-cover transfer, with pushforward after transfer equal to the degree and, for an effective regular cover, transfer after pushforward equal to the deck-group sum, on absolute chains. Sections 6.1 and 6.4 give relative cochains by `Hom` and Poincaré–Lefschetz duality with local systems. The relative-cover and adjoint comparison required by the tower is F.3 above; it is applied to the Borel–Serre pairs of ALS §§ALS.2.1–ALS.2.4, ALS.2.11 and ALS.5a.1–ALS.5a.6.
 
 ### From TauCetiRoadmap.ProfiniteCohomology
 

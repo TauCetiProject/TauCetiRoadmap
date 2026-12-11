@@ -474,8 +474,9 @@ lattice `P` is simply connected); Tau Ceti `TauCeti.simplyConnectedSemisimpleCom
 
 ### Dependencies
 
-Layer 1 (§1.1, for `G_sc(t)`). LieHighestWeight §7.1 (Serre's theorem). ReductiveGroups §9B (the
-comparison of §2.9). Tau Ceti: the pinned Lie algebra and its Serre lift, the named Chevalley system
+Layer 1 (§1.1, for `G_sc(t)`). LieHighestWeight §7.1 (Serre's theorem). ReductiveGroups §9B and
+Layer 9D (the comparison of §2.9). Tau Ceti: the pinned Lie algebra and its Serre lift, the named
+Chevalley system
 and its Weyl symmetry, the Kostant form and weight bases, the generic Kostant root subgroups, torus,
 toral closure, its points and Frobenius, the weight torus of `GLₙ`, the Geck carrier, and the
 simply connected property. Mathlib: nilpotency of root vectors, `Matrix.GeneralLinearGroup`.
@@ -1409,6 +1410,8 @@ Paths are under `TauCeti/`. All the declarations below are at the pin.
   `τ² = Frob_p` and the pinning equations on the simple root subgroups. Consumed by §7.1.
 - Layer 9, the scheme-theoretic notion of a central isogeny and of an isogeny with infinitesimal
   kernel, cited in §6.3 and §7.1.
+- Layer 9D, the isogeny theorem: the form with character lattice `P` is simply connected. Consumed
+  by §2.9.
 
 ### From TauCetiRoadmap.LieHighestWeight
 

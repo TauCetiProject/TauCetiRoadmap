@@ -5577,9 +5577,10 @@ root datum). *Needs:* RG2.3 *moy-prasad-filtration*; RG2.3 *parahoric-subgroup*;
 subgroups, and `ℓ̆` the length of `W̃_L` restricted to `W̃_E = (W̃_L)^σ`. Then `#(IẇI/I) = q^{ℓ̆(w)}`;
 for `s ∈ S̃`, `ℓ(s) = 1` while `ĬṡĬ/Ĭ` is an affine space over `κ̄` of dimension `ℓ̆(s)`, and
 `ℓ̆(s) = 1` iff the `σ`-orbit of `s` in `S̃_L` is a singleton; `ℓ̆ = ℓ` when `G` is residually split, in
-particular when `G` is split ([He 2018], the proof of Thm 5.3, p. 16; [Richarz], Proposition 1.11,
-p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These are statements of this document. This
-ordinary Iwahori count does not assume *positive-depth-intersection-presentation*.
+particular when `G` is split ([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of
+Thm 5.3, p. 16; [Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These
+are statements of this document. This ordinary Iwahori count does not assume
+*positive-depth-intersection-presentation*.
 The counts at positive level `n` are RG2.4.5's. *Needs:* *simple-cell-multiplication*;
 *length-and-bruhat-order*.
 *Lean:* none (README-only).

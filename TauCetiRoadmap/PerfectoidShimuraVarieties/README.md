@@ -1288,7 +1288,7 @@ The contraction `𝔛(pⁿ)^{⋆−mod} → 𝔛(pⁿ)^{⋆−HT}` identifies or
 - At `g=2, p=2`, exterior powers of `4ω⊆ω^mod` give `16detω⊆detω^mod`; `n₀=5`, rather than the level predicted by the odd-prime formula.
 - On the ordinary locus the Hodge–Tate image already spans `ω`; the minor modification is the identity and the bound `4ω⊆ω` holds. At a toroidal cusp the estimate must survive the semi-abelian boundary extension before determinant descent.
 
-*Needs:* §1.28; §3.3; AdicSpacesPartIII §R2.5; HodgeTateAndCanonicalSubgroups §§0.5, 0.18, 5.5, 5.6; ShimuraCompactifications §§7.16–7.20.
+*Needs:* §1.28; §3.3; AdicSpacesPartIII §§R2.2, R2.5; HodgeTateAndCanonicalSubgroups §§0.5, 0.18, 5.5, 5.6; ShimuraCompactifications §§7.16–7.20.
 
 ### 3.10 The elliptic period map: quotient-line description, `π_HT^*𝒪(1) = ω` and the automorphy factor `cz + d`
 

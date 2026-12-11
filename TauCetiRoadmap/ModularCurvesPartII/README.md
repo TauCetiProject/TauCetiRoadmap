@@ -4863,7 +4863,7 @@ EtaleCohomologyFoundations §§F.1–F.4 supplies `VanishingCycles.finiteCoeffic
 
 ### Arithmetic cohomology and derived limits
 
-- ArithmeticLocallySymmetricSpaces §§ALS.F.3, ALS.1.1–ALS.1.8, ALS.2.1–ALS.2.4, ALS.3.5–ALS.3.9, ALS.4.1, ALS.5a.3–ALS.5a.5 and ALS.6.1–ALS.6.3 supply the Betti/support, Hecke, adjoint and finite-cover interfaces in the table above. Section 14.4a constructs the modular finite pair and uses the topological coefficient comparison with finite coefficients before passing to adic limits.
+- ArithmeticLocallySymmetricSpaces §§ALS.F.3, ALS.1.1–ALS.1.8, ALS.2.1–ALS.2.4, ALS.2.11, ALS.3.5–ALS.3.9, ALS.4.1, ALS.5a.3–ALS.5a.5 and ALS.6.1–ALS.6.3 supply the Betti/support, Hecke, adjoint and finite-cover interfaces in the table above. Section 14.4a constructs the modular finite pair and uses the topological coefficient comparison with finite coefficients before passing to adic limits.
 - DerivedModuleAlgebra §§1.T.1 and 1.1 supply module towers, the Milnor sequence, Mittag–Leffler vanishing and derived limits for §14.4a's finite cellular models and their coefficient transitions.
 
 ### Shared Hecke eigensystems
