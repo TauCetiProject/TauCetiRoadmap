@@ -573,7 +573,9 @@ The source locators for these statements are Weibel, K-book, Definition VI.5.1 (
 - Over a field (x, x) and (x, 1) are not admissible pairs; the second would require the symbol of a quotient with zero denominator.
 - Over ℤ the certificate with no pairs and k = 1 at −1 is valid for [−1]; FreeAbelianGroup.map along ℤ→ℚ sends its evaluation to [−1], for which no certificate over ℚ is valid, so map is not asserted for ℤ→ℚ.
 
-*Needs:* the free-symbol presentation of §3.3 and Mathlib finite supports. The quotient characterization and coefficient and CGZ transports are proved in §6.1.
+The quotient characterization and coefficient and CGZ transports are proved in §6.1.
+
+*Needs:* the free-symbol presentation of §3.3 and Mathlib finite supports.
 
 ### 3.4 The pre-Bloch presentation
 

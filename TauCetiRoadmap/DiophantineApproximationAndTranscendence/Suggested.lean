@@ -68,7 +68,7 @@ Headline theorems of the README that are not statable at the pins, and what each
 * the effectivity of the Layer 4 bounds (a computable constant) is not expressible in a `Prop`; the
   Layer 4 statements below give explicit bounds that carry it, except `tijdeman_catalan`, which
   states only that the bound exists;
-* the Picard–Vessiot and differential-Galois comparisons of README §5.4 need a Picard–Vessiot
+* the Picard–Vessiot and differential-Galois comparisons of README §§5.4 and 5.11 need a Picard–Vessiot
   extension and its differential Galois group, which neither library has;
 * the generated-subgroup and torus-separation statements of README §5.6 need algebraic subgroups
   of `Gₐⁿ × Gₘⁿ` with their character lattices, which neither library has;

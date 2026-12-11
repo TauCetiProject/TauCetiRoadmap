@@ -1259,7 +1259,7 @@ For the DVR of §5.2 at odd p, prove that the degree-one spanning family of §5.
 
 ### 5.19 Low-degree TR at every level
 
-Prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree. The argument of §5.10 for n ≤ 3 extends to all n once §5.14 has proved integral surjectivity of F independently from the Tate calculation (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §5.10, §5.14.
+Prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree. The argument of §5.10 for n ≤ 3 extends to all n once §5.14 has deduced integral surjectivity of F from the Tate calculation, independently of the all-level statements (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §5.10, §5.14.
 
 ### Examples
 

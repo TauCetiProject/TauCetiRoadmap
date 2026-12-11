@@ -2773,10 +2773,10 @@ acts trivially on `B_red`). The identification `B_red(G,K) ≃ B(G^ad,K)` is
 closure of a chamber of `B_red` is a fundamental domain for `G(E)⁰ := ⟨parahorics⟩`. Hence `G(E)`
 has finitely many orbits of facets and finitely many conjugacy classes of parahorics, and it acts
 cocompactly on `B_red(G,E)`, and on `B(G,E)` as well because `θ(G(E))` is a lattice in `V¹`
-(`Building.exists_bounded_fundamentalDomain`: a bounded subset of `B(G,E)` meets every orbit). The
-same holds for a tame twisted Levi `G' ⊂ G` under `G'(E)` ([Bruhat–Tits I], Théorème 7.4.18 and
-Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36; [Fintzen], proof of Thm 6.1, after
-Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). *Needs:* *facets-and-special-points*;
+(`Building.exists_bounded_fundamentalDomain`: a bounded subset of `B(G,E)` meets every orbit)
+([Bruhat–Tits I], Théorème 7.4.18 and Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36;
+[Fintzen], proof of Thm 6.1, after Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). The same
+for a tame twisted Levi subgroup is RG2.3.8's. *Needs:* *facets-and-special-points*;
 *enlarged-and-reduced-building*; RG2.1 *affine-weyl-group*.
 *Lean:* none (README-only).
 
@@ -5030,6 +5030,13 @@ ReductiveGroups layer 7.
   `Ω[ε]/(ε²)`, whose units `a(1+bε)` form `G_m × G_a`. It is not reductive,
   so cannot become a Levi subgroup.
 
+**Cocompact action for tame twisted Levi subgroups.** Let `E` be local. The statements of RG2.2.2
+*building-cocompact-action* hold for a tame twisted Levi `G' ⊂ G` under `G'(E)` ([Bruhat–Tits I],
+Théorème 7.4.18 and Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36; [Fintzen], proof of
+Thm 6.1, after Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). *Needs:* RG2.2.2
+*building-cocompact-action*; *twisted-levi-subgroup*.
+*Lean:* none (README-only).
+
 ### RG2.3.9 Kottwitz kernels of tori and their Néron models
 
 For `L` and `T` as in RG2.1 *kottwitz-homomorphism-torus*, `torus_ker_connected` and `torus_ft_iff`
@@ -6237,8 +6244,8 @@ Théorème (7.3.4), p. 165 (the Bruhat decomposition)). *Needs:* *iwahori-factor
 
 ### RG2.4.5 positive-level intersections, Frobenius-fixed lifting and rational surjectivity
 
-This section consumes the Iwahori–Weyl group and the decompositions of RG2.4.1–RG2.4.2 and the
-parahoric, Moy–Prasad and Lang results of RG2.3.
+This section consumes the Iwahori–Weyl group and the decompositions of RG2.4.1–RG2.4.2, the Cartan
+decomposition of RG2.4.4, and the parahoric, Moy–Prasad and Lang results of RG2.3.
 
 **Connected finite-level presentation of an intersection.**
 (*positive-depth-intersection-presentation*) Fix a local field `E`, `L=Ĕ`, its actual

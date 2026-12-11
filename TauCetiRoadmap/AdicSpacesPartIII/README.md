@@ -3090,8 +3090,8 @@ Suggested names: *FormalScheme.Hom.IsProper.coherent_higherDirectImage*,
 *FormalScheme.Hom.IsProper.higherDirectImage_mittagLeffler*,
 *FormalScheme.Hom.IsProper.finite_cohomology*.
 
-*Needs:* §F0.3 *ideal-of-definition*; §F0.4 *proper-formal-morphism*; §F0.6
-*coherent-formal-module*, *coherent-as-inverse-system*, *graded-cohomology-finiteness*,
+*Needs:* §F0.3 *ideal-of-definition*; §F0.4 *proper-formal-morphism*; §F0.5
+*coherent-formal-module*; §F0.6 *coherent-as-inverse-system*, *graded-cohomology-finiteness*,
 *cohomology-of-mittag-leffler-limit*, *formal-direct-image-comparison*; Mathlib
 `CategoryTheory.Sheaf.H`, `CategoryTheory.Functor.IsMittagLeffler`.
 
@@ -3145,8 +3145,8 @@ by (ii). (iv) Locally `X_𝒥` is `Spec(A/J)`, whose reduced closed subscheme is
 locally noetherian `X`, the largest ideal of definition `𝒯` has `𝒯(U) = √J` on affine `U`
 (*ideal-of-definition*).
 
-*Needs:* §F0.1 *completed-localization*; §F0.2 *formal-spectrum*, *spf-morphism-correspondence*;
-§F0.3 *ideal-of-definition*, *thickening-colimit-finite-ideal-type*, *formal-scheme-gluing*;
+*Needs:* §F0.1 *completed-localization*; §F0.2 *formal-spectrum*; §F0.3 *spf-morphism-correspondence*,
+*ideal-of-definition*, *thickening-colimit-finite-ideal-type*, *formal-scheme-gluing*;
 Tau Ceti `IsAdic.radical_eq`; Mathlib `AlgebraicGeometry.IsReduced`, `Ideal.radical`.
 
 **Checks.**
@@ -3832,8 +3832,8 @@ chart, `ϖ`-torsion-free because `X` is), `Spf A'_i` being the locus where `f_i`
 (b) `X'` is admissible and `𝒜O_{X'}` is invertible. (c) Universal property: every adic morphism `ψ: Z →
 X` of formal `O_K`-schemes (`Z` not necessarily admissible) with `𝒜O_Z` invertible factors uniquely
 through `φ`. Further: `φ` is an isomorphism over `X ∖ V(𝒜)`; formation commutes with flat base
-change and, in the admissible category, with arbitrary base change (strict transform); `φ` is proper
-and surjective on special fibres; blowing up `𝒜` and then `ℬO_{X'}` is blowing up `𝒜ℬ`; for `X`
+change and, in the admissible category, with arbitrary base change (strict transform); blowing up
+`𝒜` and then `ℬO_{X'}` is blowing up `𝒜ℬ`; for `X`
 quasi-compact and quasi-separated a composite of admissible blow-ups is an admissible blow-up (BL I §2, 2.5, which uses
 RG §5.1, Lem. 5.1.4 and EGA I_new 6.9.9), blow-ups of finitely many quasi-compact opens extend to `X` and are
 dominated by one admissible blow-up of `X` (BL I §2, 2.6, which uses EGA I_new 6.9.7), and any two
@@ -3865,8 +3865,7 @@ on `X' = X ×_T T'` (RG §5.1, Déf. 5.1.1(ii)); this torsion lies in the `ϖ`-p
 `admissibleBlowUp.lift_comp_π` (`π ∘ lift ψ = ψ`; the lift is unique),
 `admissibleBlowUp.isIso_of_disjoint` (`φ` is an isomorphism over `X ∖ V(𝒜)`),
 `admissibleBlowUp.baseChange` (for `Y → X` in the admissible category, the strict transform of `Y`
-is `Bl_{𝒜O_Y} Y` (BL I §2, Rem. 2.3)), `admissibleBlowUp.isProper_surjective_specialFibre` (`φ` is
-proper, and surjective on special fibres), `admissibleBlowUp.mul` (`Bl_{ℬO_{X'}}(Bl_𝒜 X) ≅ Bl_{𝒜ℬ} X` over `X`), `admissibleBlowUp.comp` (for `X` quasi-compact and quasi-separated, a composite of admissible blow-ups is
+is `Bl_{𝒜O_Y} Y` (BL I §2, Rem. 2.3)), `admissibleBlowUp.mul` (`Bl_{ℬO_{X'}}(Bl_𝒜 X) ≅ Bl_{𝒜ℬ} X` over `X`), `admissibleBlowUp.comp` (for `X` quasi-compact and quasi-separated, a composite of admissible blow-ups is
 an admissible blow-up), `admissibleBlowUp.extend` (for `X` quasi-compact and quasi-separated and admissible blow-ups of
 finitely many quasi-compact opens `U_i`, there is one admissible blow-up of `X` restricting to blow-ups dominating
 each), `admissibleBlowUp.dominate` (any two admissible blow-ups of `X` are dominated by the blow-up
@@ -3880,7 +3879,7 @@ admissible blow-ups `X' → X` with centre disjoint from `U` and `X'' → X'` wi
 the preimage of `U`, the composite is an admissible blow-up with centre disjoint from `U` (RG §5.1,
 Lem. 5.1.4, "`U`-admissible")) (BL I §2, p. 298, the definition of the admissible formal blow-up; BL
 I §2, Prop. 2.1(c), p. 299, the universal property; BL I §2, Lem. 2.2, p. 299, the chart
-description; BL I §2, Rem. 2.4(c), p. 301, properness and surjectivity on special fibres; Conrad-AWS
+description; Conrad-AWS
 §3.3, Ex. 3.3.11, p. 33, the chart construction by the `f_i`-torsion quotients and `ϖ`-adic
 completion; RG Première partie, §5.1, Déf. 5.1.1(ii), p. 35, the strict transform of a module; RG
 Première partie, §5.1, Lem. 5.1.4, p. 36, composition of `U`-admissible blow-ups; RG Première
@@ -3889,7 +3888,7 @@ partie, §5.3, Rem. 5.3.2, p. 38, strict transforms as quotients by sections van
 *saturated-submodule-finitely-generated*; *tfp-locality*; *colimit-of-thickenings*,
 *formal-scheme-gluing*, *morphisms-as-compatible-systems-finite-ideal-type* (layer F0);
 *submodule-blow-up* (AdicSpacesPartII §R0.2); Tau Ceti `affineBlowupι`, `iSup_opensRange_affineBlowupι`; Mathlib
-`reesAlgebra`, `AlgebraicGeometry.IsProper`.
+`reesAlgebra`.
 
 The carrier is `AdmissibleBlowup O ϖ s J`: the construction and projection
 called `admissibleBlowUp` and `admissibleBlowUp.π` above are its representing object
@@ -3917,12 +3916,6 @@ subspace of the given fibre product: its ideal is exactly the sections locally
 annihilated by powers of the centre. It also identifies this space, over `Y`, with
 `admissiblePullback`; when `f` is flat on stalks, the closed inclusion is an
 isomorphism onto the ordinary formal fibre product.
-`AdmissibleBlowup.isProper_surjective_specialFibre`
-states surjectivity on formal points and properness of every reduction for any
-compatible finite ideals of definition with source ideal equal to the extended target
-ideal. This expresses adic properness without a noetherian assumption; formal points
-and special-fibre points have the same underlying space ([FK] II, Prop. 1.1.4(1),
-p. 435, Prop. 1.1.8, p. 437, and Prop. 1.2.9, p. 442; BL I, Rem. 2.4(c), p. 301).
 
 `IdealSheafData.mul` is the sheaf ideal generated by products of local sections.
 `AdmissibleBlowup.mul` gives an isomorphism over `X` for the two successive centres
@@ -3988,12 +3981,6 @@ RG I, Rem. 5.3.2, p. 38).
 - *admissibleBlowUp_test_torsion_zeroIdeal* (negative control) — `A = O_K/(ϖ)` is nonzero
   and topologically finitely presented, but `ϖ = 0` in `A` and its topology is discrete.
   Thus its zero ideal is open. Admissibility is essential in the preceding check.
-- *admissibleBlowUp_test_torsion_notSurjective* (non-example) — for the non-admissible `X =
-  Spf(O_K⟨T⟩/(ϖT))`, completion of the scheme blow-up of `(ϖ)` gives `Spf O_K → X`.
-  This computation uses the scheme blow-up, outside the admissible-domain definition above (the
-  blow-up of a principal ideal is the quotient by its power torsion), not surjective on special
-  fibres (`A¹_k` receives only the origin): the surjectivity in `isProper_surjective_specialFibre`
-  uses that `X` is admissible, through *rig-point* lifting the closed points of `X_s`.
 - *admissibleBlowUp_test_nonOpenCentre* (non-example) — blowing up the non-open ideal `(S, T)` of
   `Spf O_K⟨S,T⟩` (the formal completion of the scheme blow-up of the origin) changes the generic
   fibre: it produces the blow-up of the origin in the closed bidisc, which is not isomorphic to the
@@ -4802,6 +4789,29 @@ its forward map extends ideals along localisation, and its inverse contracts ide
 ### R2.5 admissible blow-ups and Raynaud's theorem
 
 Admissible formal blow-ups and strict transforms are R2.2's *admissible-blow-up*.
+
+**Admissible blow-ups are proper and surjective on special fibres.**
+(*admissible-blow-up-special-fibre*) Let `X` be an admissible formal `O_K`-scheme, `𝒜` a coherent
+open ideal (`ϖ^N ∈ 𝒜`) and `φ: X' → X` its admissible blow-up (*admissible-blow-up*); `φ` is proper
+and surjective on special fibres. Prove `admissibleBlowUp.isProper_surjective_specialFibre` (`φ` is
+proper, and surjective on special fibres) (BL I §2, Rem. 2.4(c), p. 301, properness and surjectivity
+on special fibres). *Needs:* *admissible-blow-up*; *rig-point*; Mathlib `AlgebraicGeometry.IsProper`.
+
+`AdmissibleBlowup.isProper_surjective_specialFibre`
+states surjectivity on formal points and properness of every reduction for any
+compatible finite ideals of definition with source ideal equal to the extended target
+ideal. This expresses adic properness without a noetherian assumption; formal points
+and special-fibre points have the same underlying space ([FK] II, Prop. 1.1.4(1),
+p. 435, Prop. 1.1.8, p. 437, and Prop. 1.2.9, p. 442; BL I, Rem. 2.4(c), p. 301).
+
+**Checks.**
+
+- *admissibleBlowUp_test_torsion_notSurjective* (non-example) — for the non-admissible `X =
+  Spf(O_K⟨T⟩/(ϖT))`, completion of the scheme blow-up of `(ϖ)` gives `Spf O_K → X`.
+  This computation uses the scheme blow-up, outside the admissible-domain definition above (the
+  blow-up of a principal ideal is the quotient by its power torsion), not surjective on special
+  fibres (`A¹_k` receives only the origin): the surjectivity in `isProper_surjective_specialFibre`
+  uses that `X` is admissible, through *rig-point* lifting the closed points of `X_s`.
 
 **The generic fibre of an admissible blow-up is an isomorphism.**
 (*generic-fibre-inverts-admissible-blow-ups*) Let `X` be an admissible formal `O_K`-scheme, `𝒜` a
@@ -8203,8 +8213,8 @@ models, localized at admissible blow-ups. Suggested names:
 *FormalScheme.exists_reducedSpecialFibre_model*,
 *FormalScheme.reducedSpecialFibreRigFunctor_isEquivalence*.
 
-*Needs:* §R2.2 *admissible-formal-scheme*; §R2.3 *raynaud-generic-fibre*; §R2.5
-*admissible-blow-up*, *raynaud-theorem*; §R2.6 *formal-model-fibre-comparison*; AdicSpacesPartII
+*Needs:* §R2.2 *admissible-formal-scheme*, *admissible-blow-up*; §R2.3 *raynaud-generic-fibre*;
+§R2.5 *raynaud-theorem*; §R2.6 *formal-model-fibre-comparison*; AdicSpacesPartII
 §R1.1 *rigid-analytic-space*.
 
 **Checks.**

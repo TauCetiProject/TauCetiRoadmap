@@ -705,9 +705,9 @@ With `x = λ/16`, `W_j` is the full solution space near an ordinary point of a u
 
 If the weight-zero component has an integral x-expansion `f ∈ ℤ[[x]]`, then `L_j` has coefficients in `ℚ(x)`, f is a G-function, the companion system of `L_j` satisfies Galochkin's condition, `L_j` is regular singular with rational exponents at every point of `ℙ¹`, and so its local monodromies are quasi-unipotent; being also semisimple, they have finite order (CDT, proof of Theorem 7.3.3, pp.690–691).
 
-*Proof sketch.* For `σ ∈ Aut(ℂ/ℚ)`, applying σ to the coefficients of `L_j` gives a monic operator of the same order annihilating the rational series f; by minimality it is `L_j`, so the coefficients lie in `ℚ(x)`. The series f converges near `0` and has integer coefficients, so it is a G-function (DiophantineApproximationAndTranscendence §5.2), and so are its derivatives. By minimality `f, f′, …, f^(m−1)` are `ℚ̄(x)`-independent solutions of the companion system, which therefore satisfies Galochkin's condition (§5.3 there). The Bombieri–André and Katz theorems (DiophantineApproximationAndTranscendence §5.8) give regular singularities with rational exponents, hence quasi-unipotent local monodromy. Bombieri–André yields nilpotent p-curvature only for a set of primes of Dirichlet density one, which is the hypothesis under which Katz's theorem is used; nilpotence at all but finitely many primes is not claimed.
+*Proof sketch.* For `σ ∈ Aut(ℂ/ℚ)`, applying σ to the coefficients of `L_j` gives a monic operator of the same order annihilating the rational series f; by minimality it is `L_j`, so the coefficients lie in `ℚ(x)`. The series f converges near `0` and has integer coefficients, so it is a G-function (DiophantineApproximationAndTranscendence §5.2), and so are its derivatives. By minimality `f, f′, …, f^(m−1)` are `ℚ̄(x)`-independent solutions of the companion system, which therefore satisfies Galochkin's condition (§5.9 there). The Bombieri–André and Katz theorems (DiophantineApproximationAndTranscendence §5.8) give regular singularities with rational exponents, hence quasi-unipotent local monodromy. Bombieri–André yields nilpotent p-curvature only for a set of primes of Dirichlet density one, which is the hypothesis under which Katz's theorem is used; nilpotence at all but finitely many primes is not claimed.
 
-*Needs:* §§2.3, 7.8; DiophantineApproximationAndTranscendence §§5.2–5.3 and 5.8.
+*Needs:* §§2.3, 7.8; DiophantineApproximationAndTranscendence §§5.2–5.3, 5.8 and 5.9.
 
 ### 7.10 Weight normalization of a vector-valued component
 
@@ -774,7 +774,7 @@ Let h be a nonzero congruence form of weight `k ≥ 1` on `Γ′`, put `G = Γ�
 
 ### Dependencies
 
-Layers 1–3 and 6; DiophantineApproximationAndTranscendencePartII §§4.1, 4.2, 4.5; DiophantineApproximationAndTranscendence §§5.2–5.3 and 5.8; ConformalMappingPartII §§0.3, 0.5, 1.8, 5.8; QSeriesPartitionsAndMockModularForms §§8.1, 8.4a; ModularForms §0.2; UniversalCovers Stage 2; FuchsianOrbifolds Layers 2, 6; Mathlib `Module.End.IsSemisimple`, `ModularForm.discriminant` and `ModularForm.discriminant_ne_zero`; Tau Ceti `TauCeti.char_neg_one_of_modFormCharSpace_ne_bot` and `ModularForm.discriminant_slash`.
+Layers 1–3 and 6; DiophantineApproximationAndTranscendencePartII §§4.1, 4.2, 4.5; DiophantineApproximationAndTranscendence §§5.2–5.3, 5.8 and 5.9; ConformalMappingPartII §§0.3, 0.5, 1.8, 5.8; QSeriesPartitionsAndMockModularForms §§8.1, 8.4a; ModularForms §0.2; UniversalCovers Stage 2; FuchsianOrbifolds Layers 2, 6; Mathlib `Module.End.IsSemisimple`, `ModularForm.discriminant` and `ModularForm.discriminant_ne_zero`; Tau Ceti `TauCeti.char_neg_one_of_modFormCharSpace_ne_bot` and `ModularForm.discriminant_slash`.
 
 ## Layer 8: Quasimodular forms and arithmetic growth
 

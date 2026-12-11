@@ -1639,9 +1639,9 @@ in the moving fast complement define `f₁^mov` by its compressed leading equati
 `H^(j+2)` control of `σ`. Neither conclusion follows from Taylor expansion at fixed frequency.
 *Needs:* §7.21–§7.24; the principal family and nonlinear base estimate of §7.25.
 
-### 7.27 Leading zeros and the onto inverse
+### 7.27 The onto inverse
 
-On the covering by leading zeros of §7.43, use the independent all-frequency a priori estimate and
+After the leading equation and the covering of §7.43, use the independent all-frequency a priori estimate and
 the comparison of the limiting kernel and cokernel of `D₀` to prove that the stabilized normalized
 slow family is Fredholm of index zero and uniformly invertible on the selected complement; prove the
 principal and range homotopy and the finite exact-sequence index count, or the adjoint and range

@@ -1337,8 +1337,7 @@ support. Prove finite derivative order on each fixed compact support.
 *Needs:* DifferentialGeometry 0.3, 5.5's `RoughDensity` and 12.4; SmoothBundlesConnections
 B2.2–B2.4; Tau Ceti's pointwise Hodge star (`TauCeti.Analysis.InnerProductSpace.HodgeStar.Basic`)
 and Riemannian volume (`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume`); Mathlib's
-`TestFunction`, `Distribution` and `TemperedDistribution`. No differential-operator core is an
-input.
+`TestFunction`, `Distribution` and `TemperedDistribution`.
 
 ### 5.2 Distribution local structure (K5a.DistributionLocalStructure)
 

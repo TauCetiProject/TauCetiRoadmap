@@ -2337,7 +2337,7 @@ ShimuraCompactifications §§2.8, 3.1 supplies the minimal boundary map and gene
 
 ### From adic geometry
 
-AdicSpaces Layers 0–5 supplies spectra and gluing. AdicSpacesPartII §§R1.3–R1.4 supplies functorial analytification and compatibility with finite, étale and smooth maps. AdicSpacesPartIII §§R2.4–R2.5, R2.10 supplies specialization, generic fibres, admissible blow-ups, fractional Hasse domains and their transitions; §R3.8 supplies finite locally free analytic traces, transitivity, scalar base change and the finite étale trace pairing. These are morphism and sheaf contracts, beyond geometric points.
+AdicSpaces Layers 0–5 supplies spectra and gluing. AdicSpacesPartII §§R1.3–R1.4 supplies functorial analytification and compatibility with finite, étale and smooth maps. AdicSpacesPartIII §§R2.2, R2.4–R2.5, R2.10 supplies specialization, generic fibres, admissible blow-ups, fractional Hasse domains and their transitions; §R3.8 supplies finite locally free analytic traces, transitivity, scalar base change and the finite étale trace pairing. These are morphism and sheaf contracts, beyond geometric points.
 
 ### From DiamondsAndVStacks
 

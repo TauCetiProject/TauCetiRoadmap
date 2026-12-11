@@ -1190,7 +1190,7 @@ ReductiveGroups §9B.1 (Layer 4); the endomorphisms and their character maps on 
 exceptional isogenies on the adjoint form, and Lang's equation on the torus of `G_sc(t)` (Layer 5);
 Chevalley's comparison theorem on points over fields and its identification with the central
 isogenies of ReductiveGroups §9B.2 (Layer 6); the comparison of the special isogenies of
-ReductiveGroups §9B with the point maps of Layer 5 (Layer 7).
+ReductiveGroups §9B.9 with the point maps of Layer 5 (Layer 7).
 
 **Already in the Tau Ceti library, and consumed** (exact declarations under the supplier
 contracts):
@@ -1236,7 +1236,7 @@ contracts):
   admissible lattices of the highest-weight modules, are the generic producers whose explicit Geck,
   fundamental-module, lattice, root-index and torus calculations Layers 0 to 2 retain; §9B owns the
   Chevalley–Demazure construction, its base change, split reductivity and the specified root datum,
-  which §2.9 transports to the point interface here. §9B also owns the exceptional isogenies as
+  which §2.9 transports to the point interface here. §9B.9 also owns the exceptional isogenies as
   morphisms of group schemes (§7.1 compares with them), and §§9B.1–9B.3 and §9B.9's *Elementary generators
   and all ring points* state the general-datum forms of §§4.2–4.4 and of Layer 6, for every root datum,
   central tori and root-free data included, and with ring points; Layers 4 and 6 here prove the

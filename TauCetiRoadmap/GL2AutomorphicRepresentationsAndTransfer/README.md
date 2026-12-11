@@ -207,12 +207,12 @@ The lower-right quotient and integral-scalar decomposition are stated in R16.1.3
 
 For a number field F, identify the supplied reductive-group points GL₂(Fᵥ) with
 matrix units, taking GL₂(Oᵥ), O(2) and U(2) as the standard compact subgroups at finite,
-real and complex places. Under AdelicAlgebraicGroups AA.1's restricted-product
+real and complex places. Under AdelicAlgebraicGroups Layer 1's restricted-product
 identification, compare the following finite-level subgroup with its matrix description:
 for a finite set S of finite places, depths nᵥ≥0 and a choice of the supplied K₀ or K₁ at
 each v∈S, take that subgroup at v and GL₂(Oᵥ) outside S. It consists exactly of matrices whose components lie in GL₂(Oᵥ) at every finite place
 and satisfy the chosen local entry conditions at S. Its compactness
-and openness follow from the supplied local properties and AA.1.5. Compare extension by
+and openness follow from the supplied local properties and AdelicAlgebraicGroups §1.5. Compare extension by
 identity at a single place and inclusion under increasing depths with the corresponding
 restricted-product maps. The product with O(2) and U(2) at infinity is the full adelic
 compact subgroup for this level. Use the product-level interface of AdelicAlgebraicGroups §1.5
@@ -241,7 +241,7 @@ K₀(pⁿ)=K₁(pⁿ)·Z(O) with Z(O) the integral scalars, since g·diag(g₂�
 package); Mathlib `Matrix.GeneralLinearGroup`; AdelicAlgebraicGroups §§1.1–1.2, 1.5 and 5.5;
 ReductiveGroupsPartII RG2.0; AutomorphicSpectralTheory §§0.48–0.49; AutomorphicFormsOnReductiveGroups §0.5; AdelicAlgebraicGroups §5.2.
 
-*Source:* [jl70], §2 p. 12, compact-subgroup convention; AdelicAlgebraicGroups AA.1.5
+*Source:* [jl70], §2 p. 12, compact-subgroup convention; AdelicAlgebraicGroups §1.5
 for the restricted-product topology, specialized to these supplied local levels.
 
 ### R16.1.4 Rank-two Iwasawa and Cartan coordinates
@@ -1049,7 +1049,7 @@ value-one Casselman vectors in the finite ψ_f-Whittaker model of Π, supplied b
 AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5. For k≥2 write W_alg°
 for its determinant twist in the model of π_alg, also normalized to have value one.
 
-Use AdelicAlgebraicGroups AA.5.2's subgroup
+Use AdelicAlgebraicGroups §5.2's subgroup
 
 ```text
 K₁(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }
@@ -1152,7 +1152,7 @@ with Betti or de Rham lattices, or integral coefficient assertion, is made.
 
 *Needs:* R16.4.2–R16.4.3 and R16.4.5; R16.6.1–R16.6.2 and, for k=1, R16.6.6;
 AutomorphicLFunctionsAndLocalFactors AL.2.2.1–AL.2.2.5, AL.3.3.5 and AL.3.7.3 (=AL.R.5);
-AdelicAlgebraicGroups AA.1.5 and AA.5.2; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
+AdelicAlgebraicGroups §§5.2 and 5.5; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
 ModularForms §§8.0–8.2 and 10D; ArithmeticGaloisRepresentations §2.7.
 
 *Sources:* [rt11], §3.2.3, Lemma 3.11, printed p.16, for the supplied semilinear
@@ -1173,7 +1173,7 @@ For one embedding, (k,m)=(2,0) gives the trivial line and (3,1) gives the two-di
 R16.2–R16.5; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layers 3–4,
 §§8.0–8.2 and 10D; ModularCurves Convention 5, §§2.5, 5.1a and 6.2;
 AutomorphicLFunctionsAndLocalFactors AL.2.2, AL.3.3.5 and AL.3.7.3;
-AdelicAlgebraicGroups AA.1.5 and AA.5.2; AutomorphicSpectralTheory §§0.48–0.49;
+AdelicAlgebraicGroups §§5.2 and 5.5; AutomorphicSpectralTheory §§0.48–0.49;
 R16.4/cohomological-rationality; R16.1/finite-level-comparison;
 ArithmeticGaloisRepresentations Layer 2 and §2.7.
 
@@ -1344,7 +1344,7 @@ partner keeps a=3, Swan conductor 1 and N=0.
 
 Use the n=2 objects and matching relation of AutomorphicSpectralTheory §§7.0a–7.0b for a prime-degree cyclic local extension E/F of characteristic-zero nonarchimedean fields, or the split local algebra at a global place. Identify its upper-Borel induction, additive character `ψ_F∘Tr_{E/F}`, Whittaker functional and central quotient conventions with R16.2–R16.3 and R16.1/haar-quotient-comparison. The adapter identifies the quotient measures and normalized twisted characters, so matching in this roadmap means exactly that supplied relation, including vanishing on regular nonnorm classes. Central characters satisfy `ω_E=ω_F∘N_{E/F}`; tests have inverse central equivariance. At infinity use the supplied invariant character images with the R16.2 archimedean models.
 
-Discharge the finite-place tempered-support hypothesis of AutomorphicSpectralTheory §7.0b at rank two from R16.2's analytic classification: a tempered irreducible is a unitary principal series or a square-integrable unitary Steinberg twist or supercuspidal. Its inducing support is unique up to permutation, by the Jacquet-module calculation in the principal-series case and cuspidal support in the discrete cases. Compare the supplied quotient-normalized operator with the R16.2 models for determinant characters and Steinberg; on generic classes Whittaker uniqueness identifies the operators. Use individual Shintani identities only in the classes allowed by §7.0b, with both irreducibility hypotheses when using products.
+Discharge the finite-place tempered-support hypothesis of AutomorphicSpectralTheory §7.0b at rank two from R16.2's analytic classification: a tempered irreducible is a unitary principal series or a square-integrable unitary Steinberg twist or supercuspidal. Its inducing support is unique up to permutation, by the Jacquet-module calculation in the principal-series case and cuspidal support in the discrete cases. Compare the supplied quotient-normalized operator with the R16.2 models for determinant characters and Steinberg; on generic classes Whittaker uniqueness identifies the operators. Use individual Shintani identities only in the classes allowed by §7.0b, with AutomorphicSpectralTheory §7.3 for the unitary and residual classes, and with both irreducibility hypotheses when using products.
 
 The spherical adapter identifies the supplied Satake substitution with R17.4/unramified-base-change on conjugacy classes. For a completely split algebra it identifies product norm and convolution, with residue degree one at each place. Composite cyclic steps use the supplied tower operations.
 
@@ -1354,7 +1354,7 @@ The spherical adapter identifies the supplied Satake substitution with R17.4/unr
 - Multiplying a normalized generic σ-operator by a nontrivial ℓ-th root of unity changes its twisted trace and fails Whittaker normalization.
 - If η is the quadratic norm character and `ν=|·|_F`, the irreducible ν×η lifts to the quotient `|det|_E^(1/2)` of a reducible standard module; no individual Shintani identity is asserted for this pair.
 
-*Needs:* AutomorphicSpectralTheory §§7.0a–7.0b; R16.2/local-classification; R16.2/archimedean-classification; R16.3/principal-series-parameter; R16.3/tate-unitary-normalization; R16.1/haar-quotient-comparison; SmoothRepresentationsOfLocalGroups SR.2–SR.4.
+*Needs:* AutomorphicSpectralTheory §§7.0a–7.0b and 7.3; R16.2/local-classification; R16.2/archimedean-classification; R16.3/principal-series-parameter; R16.3/tate-unitary-normalization; R16.1/haar-quotient-comparison; SmoothRepresentationsOfLocalGroups SR.2–SR.4.
 
 *Source:* [ac89], Chapter 1 §3 Proposition 3.1 pp.20–22, §4 p.32 and §6 pp.55–62; [bh06], §17.4–§17.5 pp.117–119; AutomorphicSpectralTheory §7.0b, constituent-identity domain and its reducible-lift example.
 
@@ -2123,7 +2123,7 @@ For number fields E/F cyclic of prime degree ℓ, write `BC_{E/F}` for the n=2 s
 Compare the supplied local Langlands-quotient construction with R16.2's ordered GL₂ models. The supplied normalized character identities and spectral isolation give the local comparison at split places, where the operator is cyclic permutation of tensor factors; no extraordinary WD identification is used. For any isobaric GL₂ output obtained from the explicit R17.2 ledger with the same good-place powers, isobaric strong multiplicity one identifies it with this canonical BC output. R17.2/specialized-trace-comparison identifies the normalized trace interfaces, rather than deducing their equality from multiplicity one alone.
 
 The GL₂ adapter API consists of:
-- Local parameters: After R17.4/local-compatibility, the canonical output at w|v has the restricted normalized WD parameter, retaining N; its split-place identity is available in the weak phase.
+- Local parameters: at split places the canonical output at w|v has the restricted normalized WD parameter in the weak phase. At every w|v, retaining N, this is the statement of R17.4.3.
 - Coefficients: With the R16.4 rational/cohomological input and algebraic normalization, coefficient conjugation commutes with the canonical BC, by conjugating good-place Hecke data and applying isobaric strong multiplicity one.
 
 **Checks.**
@@ -2132,7 +2132,7 @@ The GL₂ adapter API consists of:
 - A quadratic `θ⊞θ^σ` output with `θ≠θ^σ` remains the same noncuspidal class through the normalization comparison and all-place upgrade.
 - The weak output and the normalization comparisons are available before the Artin construction, without R17.4/local-compatibility.
 
-*Needs:* AutomorphicSpectralTheory §§7.0a–7.0c and §7.1; R17.2/cyclic-local-matching; R17.2/specialized-trace-comparison; R17.4/unramified-base-change; R16.2; R16.4; AutomorphicLFunctionsAndLocalFactors AL.3.7.2. Only the all-place clause of its local-parameter statement uses R17.4/local-compatibility.
+*Needs:* AutomorphicSpectralTheory §§7.0a–7.0c and §7.1; R17.2/cyclic-local-matching; R17.2/specialized-trace-comparison; R17.4/unramified-base-change; R16.2; R16.4; AutomorphicLFunctionsAndLocalFactors AL.3.7.2.
 
 *Source:* [langlands80], §2 global properties (A),(B), p.14, §8 split places p.93, §11 Lemma 11.3 and Proposition 11.4 pp.140–145; [ac89], Chapter 3 Theorem 4.2 pp.202–203 and Theorem 5.1 pp.212–213.
 
@@ -3440,7 +3440,7 @@ ArithmeticGaloisRepresentations §2.7 supplies ψ with its local conductors.
 AL.3.7.3 (=AL.R.5) supplies the semilinear action and rational Whittaker model.
 AutomorphicLFunctionsAndLocalFactors AL.2.2.4–AL.2.2.5 supply the attained minimal line
 and value-one Casselman vector; AL.3.3.5 supplies its essential-vector restriction.
-AdelicAlgebraicGroups AA.1.5 and AA.5.2 identify the product of local last-row levels
+AdelicAlgebraicGroups §§5.2 and 5.5 identify the product of local last-row levels
 with the global subgroup. The Hecke-field/Whittaker/q-expansion comparison itself is
 R16.6.7's target here. No ShimuraVarieties comparison is imported for it.
 

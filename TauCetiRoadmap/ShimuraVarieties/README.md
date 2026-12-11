@@ -1421,8 +1421,8 @@ of torsion sections. Identify this rational Siegel moduli functor with the full 
 translations, its algebraization at neat level and its coarse finite quotients);
 AbelianSchemesAndArithmeticModuli Layers A0, A1, A2, A3, A4, A5 and A6 (abelian schemes, rigidity,
 duality and polarizations, isogenies and level structures, Tate realizations, complex uniformization and
-the Riemann bilinear relations, Hom and quasi-isogenies); SchemeAndStackFoundations §§1.17 and 1.23
-(quotients and representability, fine and coarse moduli spaces); ModularCurves §5.2 (full ordered bases
+the Riemann bilinear relations, Hom and quasi-isogenies); SchemeAndStackFoundations §§1.14a, 1.17 and 1.23
+(representability, quotients, fine and coarse moduli spaces); ModularCurves §5.2 (full ordered bases
 and fixed pairing); AdelicAlgebraicGroups §5.2 (`GL₂` over `ℚ` and principal levels); ModularCurvesPartII
 §§1.2–1.5 and 3.14 (elliptic uniformization, the analytic Weil pairing, open modular uniformization).
 

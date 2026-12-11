@@ -645,10 +645,11 @@ independence of the starting representative.
 #### 3A.4 Freudenthal comparison
 
 *Needs:* 3A.2–3; RiemannianGeometry R3.4's normalized sphere suspension and comparison
-range; AlgebraicTopology Stage 4 item 4's raw sphere suspension.
+range; AlgebraicTopology Stage 4 item 4's raw sphere suspension and Stage 4 item 11's
+ordinary-to-convenient comparisons.
 
 Transport RiemannianGeometry R3 item 4's normalized sphere suspension along the based
-ordinary-to-convenient comparisons of AlgebraicTopology Stage 4 item 8. Prove that the square with this roadmap's
+ordinary-to-convenient comparisons of AlgebraicTopology Stage 4 item 11. Prove that the square with this roadmap's
 suspension homomorphism commutes, retaining the interval-last orientation and degree +1.
 The normalized sphere range therefore applies to the same map
 `π_q(Sⁿ) → π_(q+1)(S^(n+1))` for `n ≥ 2`. It is an isomorphism for
@@ -1462,7 +1463,7 @@ construction on `∂(D^(i+1) × D^r)` in Hatcher, *Vector Bundles and K-Theory*,
 Prove compatibility with block inclusion on `SO`, suspension on sphere maps, basepoint change,
 and composition.  Pass to colimits to define stable `J_n : pi_n(SO) -> pi_n^S`.
 
-#### 4C.3 Change of framing
+#### 4C.3 Stable J and clutching
 
 *Needs:* 4C.2 and 4A.5.
 
@@ -1675,7 +1676,8 @@ Its comparison API includes:
 - For two points, Th(ν) is Sᵏ∨Sᵏ; its augmentation folds the two summands and has signed count 2, so replacing the Thom space itself by Sᵏ loses a summand.
 
 *Needs:* Section 5.0, StringOrientation S2.2–S2.3; Section 4A smooth framing comparison;
-Section 4C for the change-of-framing formula; GeometricTopology Layer 1 normal tubes.
+Section 4C's sphere-action J for the change-of-framing formula of 5.1.4; GeometricTopology
+Layer 1 normal tubes.
 The classical finite collapse and inverse are Milnor §7, Theorems A–C, pp.43–44;
 the stable coefficient theorem is the named StringOrientation contract.
 

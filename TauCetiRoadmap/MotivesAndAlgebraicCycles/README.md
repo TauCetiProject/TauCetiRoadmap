@@ -1519,11 +1519,11 @@ Under this premise prove boundedness and uniqueness relative to the realization,
 
 ### 7.6a Real equivariant cohomology, its duality and cycle operations
 
-This group constructs semialgebraic and equivariant cohomology over every real closed field, its duality and real-locus decomposition, Steenrod squares and the equivariant cycle and Borel–Haefliger classes. Sections 0.5a–0.6 use it for their real instances, and it precedes §§7.7–7.15.
+This group constructs semialgebraic and equivariant cohomology over every real closed field, its duality and real-locus decomposition, Steenrod squares and the equivariant cycle and Borel–Haefliger classes. Sections 0.5a–0.6 use it for their real instances, and it precedes §§7.7–7.15. Sections 7.6a and 7.6b are independent of Layers 0–6.
 
 For every real closed `R` and `C=R(i)`, construct the locally semialgebraic spaces `X(R)` and `X(C)` for separated finite-type `X/R`, using affine charts and gluing without a quasiprojectivity assumption. Construct their semialgebraic sheaf sites, integral cohomology, compact supports and locally constant coefficient systems. Define `G=Gal(C/R)`-equivariant sheaves and cohomology as derived invariant sections, including supports and the sign twists `ℤ(j)`. Give pullback, localization, coefficient sequences, products, extension along real closed field extensions and its invariance for these finite-type data. Over the actual real numbers construct comparison with singular and Borel equivariant cohomology. Construct restriction, norm, the real-complex exact sequences and Hochschild–Serre, with their products and boundary maps. This constructs the theory used by §§0.5a–0.6 and 7.7–7.15; polynomial quantifier elimination supplies only its semialgebraic input. (Benoist–Wittenberg I, §§1.1.1–1.1.3, pp.9–12, equations (1.1)–(1.9); its semialgebraic sources Delfs–Knebusch and Delfs, as cited there.)
 
-*Needs:* polynomial quantifier elimination for the semialgebraic input, and the supplied singular and Borel equivariant cohomology for the comparison over `ℝ`. It is independent of Layers 0–6.
+*Needs:* polynomial quantifier elimination for the semialgebraic input, and the supplied singular and Borel equivariant cohomology for the comparison over `ℝ`.
 
 **Checks.**
 
@@ -1534,7 +1534,7 @@ For every real closed `R` and `C=R(i)`, construct the locally semialgebraic spac
 
 **7.6b Duality, real-locus decomposition and cycle operations.** On the theory of §7.6a construct semialgebraic dualizing complexes, proper traces, Poincaré duality with the orientation local system, and equivariant purity for smooth pairs. Give products, projection and base-change formulas, compatible restriction/corestriction and real-locus localization. Prove the mod-two real-locus decomposition `H_G^m(X(R),𝔽₂)≃⊕_{p=0}^m H^p(X(R),𝔽₂)` and the integral sign-twisted decomposition with its coefficient-reduction map; do not infer integral product formulas from the mod-two formula. Construct Steenrod squares with naturality, Cartan and Thom identities, the equivariant integral algebraic cycle map and Borel–Haefliger classes. Prove their proper-pushforward, pullback, product and boundary compatibilities and the real-locus component equations of Benoist–Wittenberg I Theorem 1.18, including Theorem 1.21's proper-pushforward compatibility. Supply these operations with supports to §§0.5a–0.5b's duality/Gersten construction and coniveau restriction. (Benoist–Wittenberg I, §§1.1.4–1.6, pp.12–34, equations (1.16), (1.21), (1.26), (1.29)–(1.31), Definition 1.19 and Theorems 1.18, 1.21; semialgebraic duality: Delfs, *Homology of Locally Semialgebraic Spaces*, Chapter III §9, Theorem 9.3, as used there.)
 
-*Needs:* §7.6a; the Chow groups and Chern classes of SchemeAndStackFoundations §§5.1–5.8 for the equivariant cycle map. It is independent of Layers 0–6.
+*Needs:* §7.6a; the Chow groups and Chern classes of SchemeAndStackFoundations §§5.1–5.8 for the equivariant cycle map.
 
 **Checks.**
 

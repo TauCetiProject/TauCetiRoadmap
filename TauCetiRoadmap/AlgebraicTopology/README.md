@@ -1172,8 +1172,10 @@ Hatcher, Appendix, pp.523–524 and Theorem A.6, p.524.
 `CompactlyGenerated`, `CompactlyGenerated.compactlyGeneratedToTop`,
 `TopologicalSpace.compactlyGenerated`, compact-open topology, quotient topology,
 and native continuous maps and homotopies. CW comparison additionally uses Tau Ceti's
-`TauCeti.instDeltaGeneratedSpaceCWComplex`. No other item of this layer is an input;
-§§4.4, 4.5 and 4.11 consume it. No Hurewicz, EM model or stabilization is an input.
+`TauCeti.instDeltaGeneratedSpaceCWComplex`.
+
+No other item of this layer is an input to this section; §§4.4, 4.5 and 4.11 consume it. No
+Hurewicz, EM model or stabilization is an input.
 
 ### 4.9 Realization of a product of simplicial sets
 
@@ -1294,7 +1296,7 @@ The degree-m two-cell attachment has differential multiplication by m. At m=0 it
 
 ### Dependencies
 
-*Needs:* Layers 2–3; native CW cells, relative skeleta and homotopies; Layer 4.8 only for kified products and suspension, and §4.11 for their comparison with §4.4's raw quotients.
+*Needs:* Layers 2–3; native CW cells, relative skeleta and homotopies; Layer 4.8 only for kified products and suspension.
 ## Layer 5: bundles, covers, products, and finite-cover descent
 
 Fibrations in this layer are Tau Ceti's Serre fibrations,
