@@ -220,15 +220,32 @@ not automatically preserve the selected positive normalization.
 *Needs:* Layer2 or3, BraidedFusionAndModularData §§3.1–3.2;
 ModularRepresentationCertificates for exact lift/congruence interfaces.
 
-For a cyclotomic automorphism σ(s) = sᵃ, gcd(a,lL) = 1, compare the
-raw Weyl formulas with the category at the transported primitive phase.
-Prove the semilinear transport of the actual quantum-group specialization,
-trace and ribbon operators, and the induced simple-label action before
-using a signed-permutation description of normalized S. The positive
-real square root in the target need not equal σ(Δ). Fusion integers
-are compared through actual multiplicities, not through a rounded
-Verlinde sum. The generic signed-permutation arithmetic retains its
-existing modular-data owner; the root/phase realization is owned here.
+First construct a finite split K-linear ribbon model C_K for K = ℚ(s),
+with the same alcove simple labels and a specified ribbon equivalence
+C_K ⊗_K ℂ ≃ C at the chosen embedding. Own this model and comparison:
+use the supplied quantum integral/field specialization, prove absolute
+simplicity of the retained simples, split fusion decompositions over K,
+and finite Hom-space scalar extension. Prove the negligible trace ideal
+commutes with this scalar extension by the finite trace-pairing kernel
+comparison; do not infer it from the numerical matrix formulas alone.
+Identify the scalar-extended braiding, twist, traces and fusion channels
+with the actual supplied category. This construction consumes Layer1
+and the root specialization suppliers; it does not require the later
+integral matrix model or a characteristic-p category.
+
+For a cyclotomic automorphism σ(s) = sᵃ, gcd(a,lL) = 1, first transport
+this K-model along the specified field embedding, then compare its
+complex scalar extension with the category at the transported primitive
+phase. Prove the semilinear comparison of the actual quantum-group
+operators and induced simple-label action before using a signed-permutation
+description of normalized S. A cyclotomic automorphism is not a specified
+automorphism of all ℂ, nor by itself an equivalence of arbitrary ℂ-linear
+categories. The raw Weyl-matrix Galois identity follows separately by
+applying σ to its finite formula. The positive real square root in the
+target need not equal σ(Δ). Fusion integers are compared through actual
+multiplicities, not through a rounded Verlinde sum. The generic
+signed-permutation arithmetic retains its existing modular-data owner;
+the split K-model and root/phase realization are owned here.
 
 ### 4.2 Matrix integral models and exceptional primes
 
@@ -283,7 +300,9 @@ concrete transparent-centre and quotient calculations, and the A1
 finite formulas. External VOA constructions are not required.
 
 Merge order: quantum-root and generic spherical/modular suppliers;
-Layer1; Layer2 and §3.1; §3.2; §3.3; Layer4. Lift/congruence arithmetic
+Layer1; Layer2 and §3.1; §3.2; §3.3; Layer4. Within §4.1, the
+split K-model and scalar-extension comparison precede categorical Galois
+transport; §4.2 depends on the finite formulas, not conversely. Lift/congruence arithmetic
 consumes quantum modular data after nondegeneracy and does not feed
 back into its own modularity proof. All source hypotheses, phase
 choices, quotient exceptions and intermediate-lattice obligations
