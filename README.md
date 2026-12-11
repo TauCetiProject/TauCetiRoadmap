@@ -1325,6 +1325,17 @@ reviewers, can act on it without guessing.
   each one exports. Without the list they make no claim about what is exported. A module named here
   need not exist yet; the report says so until it does. An umbrella roadmap lists the facades of
   all its sub-roadmaps.
+- **Its id survives archival.** A roadmap's id is its directory's name unless its `metadata.toml`
+  sets another, and it does not change when the roadmap moves to `Completed/`. Ids are unique
+  across `TauCetiRoadmap/` and `Completed/`, so a roadmap that takes the directory name of an
+  archived one, or the archived one, sets an `id` of its own:
+
+  ```toml
+  topic = "math.NT"
+  id = "IntegralLatticesDiscriminantForms"
+  ```
+
+  The `build` check fails when two roadmaps share an id.
 
 ## How changes are made
 
