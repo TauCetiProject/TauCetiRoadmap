@@ -1502,6 +1502,65 @@ finite-index kernel/image and strict-width dictionaries, exact discriminant
 clearing and existing actual gauge coefficients. Existing general Sturm and
 scalar carriers are consumed rather than reconstructed.
 
+### 4.6a Finite-image weight-zero comparison from strict physical polar data
+
+Fix a finite-dimensional complex representation ρ with finite image, and
+weight-zero actual functions F,G in the same fixed translation basis and
+exponent/width convention. Work on the even effective carrier ρ(−I)=I, or
+supply the exact transport to it. Require holomorphy on ℍ, full-group
+covariance and actual meromorphy at the cusps. Suppose every negative
+physical-frequency coefficient of F and G agrees. This is the complete
+strict polar part, not the integer gauge-label band n≤0 of P_λ.
+
+Prove that F−G is a constant vector v in the invariant subspace V^ρ.
+Conversely each such invariant constant has empty strict physical polar
+part. Thus the kernel of this strict physical polar map, in this particular
+weight-zero finite-image branch, is exactly V^ρ. This is distinct from the
+inclusive chosen-gauge kernel in §§1.1, 2.1 and does not prove surjectivity.
+An independently fixed constant normalization or an injective evaluation on
+V^ρ then gives equality of the actual functions. Without it, all positive
+physical-frequency coefficients still agree, while the constant may differ.
+A nonzero-frequency coefficient of a constant is zero; prove this in the
+actual Laurent dictionary, without identifying physical zero with gauge
+label zero. Repeated T eigenvalues and invariant summands are retained.
+
+Use H=kerρ, finite index by the exact image/quotient equivalence of §4.6.
+Each coordinate of F−G is H-invariant. Supply the actual elliptic descent
+and cusp charts on the compactified connected finite-index quotient.
+Every cusp is γ∞ for a full-group γ; full covariance carries the pole-free
+behavior at infinity to that cusp by the fixed matrix ρ(γ). Complete
+convergent Laurent expansions and their extension criterion prove
+holomorphic extension there. Each descended coordinate is a holomorphic
+scalar function on a compact connected Riemann surface, hence constant by
+the maximum principle. Full covariance puts the resulting vector in V^ρ.
+This uses no congruence-kernel inference and no positive-weight Sturm key.
+The compactification, scalar descent, extension and maximum-principle
+adapters are required suppliers, not consequences of formal polar equality.
+If available geometric suppliers cover only a congruence subgroup, mark
+that restricted branch and retain the arbitrary finite-index obligation.
+
+For comparison with an independently constructed Rademacher combination R,
+first prove R is an actual holomorphic weight-zero modular function for the
+same ρ, meromorphic at the cusps and with the same strict physical polar
+data. Only then apply the comparison to identify every positive-frequency
+coefficient with that of F. Equality of the complete functions additionally
+requires the invariant constant comparison. A Rademacher automorphic
+integral with a nonzero shadow fails the modular-function hypothesis;
+existence of F alone does not prove the obstruction pairing or shadow
+vanishing. Whalen arXiv:1406.0571v2 Theorem 1's automorphic-integral
+construction is subject to this qualification. The dual obstruction and
+existence targets of Layers 1–3 remain independent, as do effective zeta
+constants, all-index arithmetic, enumeration and realization predicates.
+
+*Needs:* §§1.1, 4.6's exact finite-index kernel and actual coefficient/gauge
+transport; FuchsianOrbifolds' finite-index elliptic/cusp descent and
+compactified quotient contracts, the scalar compact connected maximum
+principle, and the complete actual Laurent pole-removal criterion. Existing
+geometric suppliers retain their constructions; this roadmap owns the
+same-function/strict-polar/invariant-constant comparison. No new native
+headline or proof owner is introduced, and native implementation remains
+unproved. General weight, nonfinite-image and complex-gauge targets remain.
+
 ## Dependency DAG and implementation files
 
 Proposed implementation namespace: `TauCeti.PrincipalPartsOfVectorValuedModularForms`.
