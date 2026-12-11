@@ -832,7 +832,8 @@ of this model with the split integral model after further coefficient enlargemen
 group conjugates hyperspecial points and the conjugator lifts to `Ĝ` after finite extension
 (BHKT, proof of Theorem 4.8(ii), p. 17, using Larsen 1995, Lemma 2.4).
 *Needs:* ReductiveGroupsPartII RG2.2 *bruhat-tits-fixed-point-theorem*, RG2.2.3
-*building-field-extension-embedding*, and RG2.3 hyperspecial models and stabilizers;
+*building-field-extension-embedding*, RG2.2.3 *fixed-points-under-field-extension*, and RG2.3
+hyperspecial models and stabilizers;
 ReductiveGroups central isogenies.
 
 **Checks.**

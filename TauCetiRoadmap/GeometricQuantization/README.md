@@ -433,18 +433,16 @@ and the period is zero. For a noncollapsed positive root curve C_α prove
 when λ exists. Establish the integral formula directly in the actual compact
 rank-one subgroup and transport its quotient sphere, tangent map and
 orientation; a root-system name or a dimension count is not that transport.
-Use §3.3's actual root-curve generators of H₂(K/H;ℤ) to characterize ordinary
-prequantizability by these coroot periods. Specified-K equivariance instead
-requires the character of H, or equivalently the appropriate full Y-lattice
-condition with the stabilizer-root vanishing. Central moment components do
-not change ω but do change this character condition. Twisting a
+Specified-K equivariance requires the character of H, or equivalently the
+appropriate full Y-lattice condition with the stabilizer-root vanishing.
+Central moment components do not change ω but do change this character
+condition. Twisting a
 linearization by a character η of K changes μ by ℏℓ_η in these conventions;
 keep the fixed-moment and variable-moment existence problems separate.
 
 - The invariant connection has the prescribed curvature and moment map, and evaluation
   of its fibre action recovers exactly the character used in its construction.
-- Coroot periods detect ordinary integrality; the full cocharacter lattice detects the
-  prescribed-group lift. A central moment shift changes only the latter test.
+- The full cocharacter lattice detects the prescribed-group lift.
 - The SU(2)/Circle orbit curve of a positive root is S9.7's root curve with period
   μ₀(α∨)/ℏ; a Levi root gives a constant curve and period zero.
 
@@ -467,8 +465,7 @@ keep the fixed-moment and variable-moment existence problems separate.
 *Needs:* §3.1; HamiltonianReduction R2; LieGroups Layer 6's maximal torus,
 compact real roots and rank-one representatives; ConvexityToric T1's
 period/weight dictionary and character/cocharacter pairing; SchubertGeometry
-S9.7's root-oriented curves; §3.3 only for the inference from all root periods
-to ordinary integrality.
+S9.7's root-oriented curves.
 
 ### 3.3 Integral root curves and the ordinary holomorphic Picard group
 
@@ -605,10 +602,23 @@ projectivization, not an asserted ℂP^(−1) line classification.
 - For U(3), O(1) has central phase exp(−2πi/3), while O(3) has phase 1.
   For a torus the ordinary lattice is 0 and every character is in the forgetful kernel.
 
-*Needs:* §§3.1–3.3; LieGroups Layer 6's compact root datum and rank-one
+*Needs:* §§3.1–3.3 and 3.5; LieGroups Layer 6's compact root datum and rank-one
 representatives and Layers 5–8's covering, maximal-torus and complexification
 contracts; ConvexityToric T1's restriction and quotient lattices;
 HamiltonianReduction R2's concrete SO(3), SU(2) and U(N) comparisons.
+
+### 3.5 Ordinary integrality from root periods
+
+For compact connected K and the coadjoint orbit K/H of §3.2, use §3.3's
+actual root-curve generators of H₂(K/H;ℤ) to characterize ordinary
+prequantizability by the coroot periods μ₀(ι(α∨))/ℏ of §3.2. A central
+moment shift changes the prescribed-group lift test of §3.2 but not this
+ordinary test.
+
+- Coroot periods detect ordinary integrality.
+
+*Needs:* §3.2's root-curve period formula; §3.3's root-curve generators of
+H₂(K/H;ℤ).
 
 ### Examples
 
@@ -1169,16 +1179,7 @@ ConvexityToric T4's raw Liouville measure; Vergne Theorem 3.2, p. 5 (v1).
 values and suppose its levels are locally free for T. For ξ∈U let
 `R_ξ=μ⁻¹(ξ)/T` be the reduced orbifold. If `λ/n=ξ`, restrict
 `L^n⊗ℂ_{−λ}` to the level and take its quotient as an orbifold line bundle
-`L_{n,λ,ξ}` on R_ξ. The regular reduction theorem must identify the actual
-weight multiplicity `m_n(λ)=dim Hom_T(ℂ_λ,H⁰(M,L^n))` with the orbifold
-Riemann–Roch number of `(R_ξ,L_{n,λ,ξ})` for the stated sufficiently large
-n and regularity hypotheses. Define `m_{n,B}(λ)` only as the Riemann–Roch
-contribution of a connected component B of the reduced orbifold; then
-`m_n(λ)=Σ_B m_{n,B}(λ)`. This is a reduction/index statement, not a splitting
-of the global section space over open subsets of `μ⁻¹(U)`.
-
-(Meinrenken, arXiv v2, Theorem 2.1, p. 5; the uniform joint-parameter
-conclusion of §6.9 is a deduction from the sector formula on pp. 6–7.)
+`L_{n,λ,ξ}` on R_ξ.
 
 Refine U by stabilizer type. On a component branch B let H_B be the generic
 finite stabilizer, let κ_B be its character on L's fibers, and put
@@ -1206,8 +1207,7 @@ branch and put `ρ_B=(2π)⁻ᵈ DH_B`.
   an empty level contributes zero sections and zero index.
 
 *Needs:* Layers 1–2; §§6.1–6.3; HamiltonianReduction R3;
-Orbifolds O4/O5 and ConvexityToric T4. The section/index equality is proved
-using §§6.6–6.8 before the estimates of §6.9.
+Orbifolds O4/O5 and ConvexityToric T4.
 
 ### 6.6 Global complexified action and shifted semistability
 
@@ -1568,7 +1568,7 @@ both smooth and finite-isotropy orbifold reductions.
   coefficient is q_Bρ_B=1, matching multiplicity 1, while odd weights have multiplicity 0.
   Here d−r=0, so the exact zero remainder also satisfies the O(n⁻¹) bound.
 
-*Needs:* §§6.5–6.8; ConvexityToric T4's chamber variation;
+*Needs:* §§6.5–6.8 and 6.12; ConvexityToric T4's chamber variation;
 Meinrenken, v2, equations (17)–(21), pp. 6–7. Joint uniformity is the deduction
 specified here, rather than an assertion that weak convergence implies a coefficient bound.
 
@@ -1698,6 +1698,22 @@ T4 density with exact scaling, congruences and normalization.
   for (0,1,−2) they have areas 1/3+1/6=1/2. Reflection to section weights preserves mass.
 
 *Needs:* §5.2; §§6.1/6.4/6.9; ComplexKahlerGeometry K7.2's polynomial dictionary.
+
+### 6.12 Component multiplicities and the regular reduction identity
+
+With R_ξ and `L_{n,λ,ξ}` as in §6.5, the regular reduction theorem must
+identify the actual weight multiplicity `m_n(λ)=dim Hom_T(ℂ_λ,H⁰(M,L^n))`
+with the orbifold Riemann–Roch number of `(R_ξ,L_{n,λ,ξ})` for the stated
+sufficiently large n and regularity hypotheses; the section/index equality
+is that of §6.8, proved there through §§6.6–6.7. Define `m_{n,B}(λ)` only as
+the Riemann–Roch contribution of a connected component B of the reduced
+orbifold; then `m_n(λ)=Σ_B m_{n,B}(λ)`. This is a reduction/index statement,
+not a splitting of the global section space over open subsets of `μ⁻¹(U)`.
+
+(Meinrenken, arXiv v2, Theorem 2.1, p. 5; the uniform joint-parameter
+conclusion of §6.9 is a deduction from the sector formula on pp. 6–7.)
+
+*Needs:* §§6.5–6.8; Meinrenken Theorem 2.1, p. 5 (v2).
 
 ### Examples
 
