@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Probability.Distributions.Categorical.Basic
+import TauCeti.Statistics.Minimax.Fano
 
 /-!
 # Refined minimax lower bounds: target signatures
@@ -13,9 +14,10 @@ A statistical model is a Markov kernel `P : Kernel Θ X`, an estimator is a Mark
 `κ : Kernel X Y`, a loss is any `ℓ : Θ → Y → ℝ≥0∞`, and the minimax risk is Mathlib's
 `minimaxRisk ℓ P`, the infimum over Markov kernels of the supremum over `Θ` of the lower integral
 of the loss. Total variation is Mathlib's `tvDist`, with values in `[0, 2]` for probability
-measures, so that the textbook distance is `tvDist / 2`. The uniform mixture, the mutual
-information of a uniform index and the chi-squared divergence are copied verbatim from
-MathematicalStatisticsNonparametric 2.4 and 1.2. Samples of size `n` are maps on `Fin n` under
+measures, so that the textbook distance is `tvDist / 2`. The uniform mixture and the mutual
+information of a uniform index are Tau Ceti's `TauCeti.uniformMixture` and
+`TauCeti.mutualInfoUniform`; the chi-squared divergence is copied verbatim from
+MathematicalStatisticsNonparametric 1.2. Samples of size `n` are maps on `Fin n` under
 `Measure.pi`; a model for samples is given as a kernel together with the hypothesis that its laws
 are the product laws.
 -/
@@ -33,29 +35,12 @@ section CopiedLayer1
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 
-/-- **1.3** Copied verbatim from MathematicalStatisticsNonparametric 1.2: the chi-squared
-divergence, `∞` without absolute continuity. -/
+/-- **1.3** Copied verbatim from MathematicalStatisticsNonparametric 1.2, to be replaced by that
+roadmap's declaration: the chi-squared divergence, `∞` without absolute continuity. -/
 def chiSqDiv (P Q : Measure X) : ℝ≥0∞ :=
   if P ≪ Q then (∫⁻ x, P.rnDeriv Q x ^ 2 ∂Q) - 1 else ∞
 
 end CopiedLayer1
-
-section CopiedLayer2
-
-variable {X Y : Type*} [MeasurableSpace X] [PseudoMetricSpace Y] [MeasurableSpace Y]
-  [BorelSpace Y]
-
-/-- **1.1** Copied verbatim from MathematicalStatisticsNonparametric 2.4: the uniform mixture of
-finitely many laws. -/
-def uniformMixture {M : ℕ} (P : Fin M → Measure X) : Measure X :=
-  (M : ℝ≥0∞)⁻¹ • ∑ j, P j
-
-/-- **1.2** Copied verbatim from MathematicalStatisticsNonparametric 2.4: the mutual information
-between a uniform index and the observation. -/
-def mutualInfoUniform {M : ℕ} (P : Fin M → Measure X) : ℝ≥0∞ :=
-  (M : ℝ≥0∞)⁻¹ * ∑ j, klDiv (P j) (uniformMixture P)
-
-end CopiedLayer2
 
 /-! ## Layer 1: lower bounds for general losses -/
 
@@ -71,8 +56,8 @@ theorem minimaxRisk_ge_of_mixtures (P : Kernel Θ X) [IsMarkovKernel P] (ℓ : �
     {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) (θ₀ : Fin a → Θ) (θ₁ : Fin b → Θ)
     (hℓ₀ : ∀ i, Measurable (ℓ (θ₀ i))) (hℓ₁ : ∀ j, Measurable (ℓ (θ₁ j))) {δ : ℝ}
     (hsep : ∀ i j y, ENNReal.ofReal (2 * δ) ≤ ℓ (θ₀ i) y + ℓ (θ₁ j) y) :
-    ENNReal.ofReal (δ * (1 - tvDist (uniformMixture fun i ↦ P (θ₀ i))
-        (uniformMixture fun j ↦ P (θ₁ j)) / 2)) ≤ minimaxRisk ℓ P := by
+    ENNReal.ofReal (δ * (1 - tvDist (TauCeti.uniformMixture fun i ↦ P (θ₀ i))
+        (TauCeti.uniformMixture fun j ↦ P (θ₁ j)) / 2)) ≤ minimaxRisk ℓ P := by
   sorry
 
 /-- **1.2** The distance-based Fano method. Each parameter `θ j` has a measurable success set
@@ -84,7 +69,7 @@ theorem minimaxRisk_ge_of_listFano (P : Kernel Θ X) [IsMarkovKernel P] (ℓ : �
     (hG : ∀ j, MeasurableSet (G j)) (hmult : ∀ y, (Finset.univ.filter fun j ↦ y ∈ G j).card ≤ N)
     {δ : ℝ} (hδ : 0 ≤ δ)
     (hℓ : ∀ j y, y ∉ G j → ENNReal.ofReal δ ≤ ℓ (θ j) y) :
-    ENNReal.ofReal (δ * (1 - ((mutualInfoUniform fun j ↦ P (θ j)).toReal + Real.log 2) /
+    ENNReal.ofReal (δ * (1 - ((TauCeti.mutualInfoUniform fun j ↦ P (θ j)).toReal + Real.log 2) /
         Real.log ((M : ℝ) / N))) ≤ minimaxRisk ℓ P := by
   sorry
 
@@ -133,7 +118,7 @@ theorem mutualInfoUniform_pi_le_of_klCovering (P : Kernel Θ X) [IsMarkovKernel 
     (Pn : Kernel Θ (Fin n → X)) (hPn : ∀ θ, Pn θ = Measure.pi fun _ ↦ P θ)
     {M K : ℕ} (θ : Fin M → Θ) (Q : Fin K → Measure X) [∀ k, IsProbabilityMeasure (Q k)] {ε : ℝ}
     (hcov : ∀ i, ∃ k, klDiv (P (θ i)) (Q k) ≤ ENNReal.ofReal (ε ^ 2)) :
-    mutualInfoUniform (fun i ↦ Pn (θ i)) ≤ ENNReal.ofReal (Real.log K + n * ε ^ 2) := by
+    TauCeti.mutualInfoUniform (fun i ↦ Pn (θ i)) ≤ ENNReal.ofReal (Real.log K + n * ε ^ 2) := by
   sorry
 
 end Layer2
