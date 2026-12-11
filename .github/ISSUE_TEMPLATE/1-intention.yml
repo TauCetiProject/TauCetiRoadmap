@@ -149,6 +149,7 @@ body:
         - CanonicalModelsAndGonality
         - CantorSetAndCompactMetricSpaces
         - CapacityAndFinePotentialTheory
+        - CartesianDoubleCategories
         - CategoricalOperatorAlgebras
         - CerfTheory
         - CertifiedFourierApproximation
@@ -206,6 +207,7 @@ body:
         - ComputationalNumberTheory
         - ConcreteFusionCategories
         - ConditioningAndPerturbation
+        - ConeComplexesAndSubdivisions
         - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
@@ -427,6 +429,7 @@ body:
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
         - GlauberDynamicsOfTheIsingModel
         - GlaubermanZStar
+        - GlimmEffros
         - GlobalFields
         - GlobalGaloisDeformations
         - GlobalGaloisDeformationsPartII
@@ -516,6 +519,7 @@ body:
         - IntegerPolyhedraAndTotalUnimodularity
         - IntegrableDispersiveEquations
         - IntegralClosureOfIdealsAndReductions
+        - IntegralClosureOfIdealsAndReductionsPartII
         - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
@@ -1051,6 +1055,7 @@ body:
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
+        - TypeTwoComputability
         - UMDSpaces
         - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
