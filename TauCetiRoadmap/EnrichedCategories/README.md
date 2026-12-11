@@ -130,7 +130,9 @@ standard.)
 functors (`IsEnrichedFullyFaithful`: `F.map X Y` is an isomorphism for all `X`, `Y`; Kelly, §1.2). Prove: the
 underlying functor of a `V`-fully faithful `V`-functor is fully faithful
 (`IsEnrichedFullyFaithful.full_and_faithful_forget`; Kelly, §1.3); a `V`-functor is a `V`-equivalence exactly
-when it is `V`-fully faithful and essentially surjective on underlying categories. (Kelly, §1.11.)
+when it is `V`-fully faithful and essentially surjective on underlying categories. (Kelly, §1.11, where the
+quasi-inverse is obtained from §2.2.1 for closed `V`; for `V` monoidal it is built directly, conjugating the
+inverse hom maps by chosen isomorphisms of underlying categories from each object to one in the image.)
 
 *Needs:* §1.1.1, §1.1.2.
 
@@ -421,9 +423,9 @@ proof of Prop. A.3.2.4; Muro, §5.)
 
 **Checks.**
 
-- For `V` sets these are the statements that the category of small categories is locally finitely
-  presentable and that adjoining a morphism to a category produces words alternating new and old
-  morphisms.
+- For `V` sets §7.2.2 gives that the category of small categories is locally presentable (it is in fact
+  locally finitely presentable, which the uncountable `κ` of the route does not reach), and §7.2.3 that
+  adjoining a morphism to a category produces words alternating new and old morphisms.
 - For `V` abelian groups, `K = 0`, `L = ℤ` and `C` the one-object category on a ring `R` with both objects
   of `[1]_K` sent to its object, the pushout of §7.2.3 is the free product `R ∗ ℤ[x]` of rings, whose
   elements are sums of words `r₀ x r₁ ⋯ x rₙ`, filtered by the number of letters `x`; for `R = ℤ[t]` it is
@@ -460,7 +462,9 @@ categories are Mathlib's `Linear R` categories, and `V`-functors are `R`-linear 
 definition Tau Ceti's `DGCategory R`. Prove: the `V`-category `[C, D]` is isomorphic to Tau Ceti's
 differential graded category on `DGFunctor R C D`, and §3.3.1 specializes to `TauCeti.dgYoneda`.
 
-*Needs:* §3.2.1, §3.3.1; Tau Ceti `DGCategory`.
+*Needs:* §3.2.1, §3.3.1; Tau Ceti `DGCategory`, the Koszul symmetry `koszulSymmetricCategory` and the
+adjunctions `tensorLeftInternalHomComplexAdjunction`, from which the closed structure on cochain complexes
+is assembled.
 
 **8.1.5.** Prove: pointed simplicial sets, with the action of simplicial sets by Tau Ceti's
 `TauCeti.PointedSSet.simplicialTensor` and its adjoints (`simplicialTensorHomEquiv`,
@@ -513,7 +517,11 @@ set-weighted colimits, and this roadmap the enriched ones. GeneralizedCohomology
 simplicial sets only, the local presentability of the category of simplicial categories by free
 composition on enriched graphs, and left properness of its model structure by the word filtration of
 pushouts of free cells; §7.2.2 and §7.2.3 prove the local presentability and the filtration for every `V`
-satisfying their hypotheses, and Part EnrichedHomotopyTheory uses them for its general base.
+satisfying their hypotheses, and Part EnrichedHomotopyTheory uses them for its general base. The enriched
+diagram foundations of GeneralizedCohomology §G2.11 plan, for a small simplicial category of indices, the
+simplicial functor category with its agreement with Mathlib's `enrichedHom` on ordinary indices, the
+enriched Yoneda embedding and the enriched Kan-extension adjunctions, which §3.2.1, §3.3.1 and §6.2.1 state
+for every `V`.
 
 ## Exact supplier contracts
 
@@ -550,6 +558,11 @@ satisfying their hypotheses, and Part EnrichedHomotopyTheory uses them for its g
 - `TauCeti/CategoryTheory/Enriched/TensorProduct.lean`: `TauCeti.tensorEnrichedCategory`.
 - `TauCeti/CategoryTheory/DG/`: `TauCeti.DGCategory`, `TauCeti.DGFunctor` with its `DGCategory` instance
   (`DG/Functor/Category.lean`), `TauCeti.dgYoneda`; used in Layer 8 only.
+- `TauCeti/Algebra/Homology/Monoidal/Braiding.lean`: `TauCeti.koszulSymmetricCategory`.
+  `TauCeti/Algebra/Homology/InternalHomComplex/Adjunction.lean`:
+  `TauCeti.tensorLeftInternalHomComplexAdjunction`. Neither library has a `MonoidalClosed` instance on
+  cochain complexes: §8.1.4 assembles it from these adjunctions and forms `[C, D]` with the Koszul symmetry.
+  Used in §8.1.4 only.
 - `TauCeti/AlgebraicTopology/SimplicialSet/Pointed/Tensor.lean`: `TauCeti.PointedSSet.simplicialTensor`,
   `simplicialCotensor`, `simplicialTensorHomEquiv`, `homSimplicialCotensorEquiv`.
   `TauCeti/AlgebraicTopology/Spectra/MappingSpace.lean`: `TauCeti.SymmetricSpectrum.levelSmash`,
