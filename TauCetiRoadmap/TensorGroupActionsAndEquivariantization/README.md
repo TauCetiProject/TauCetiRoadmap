@@ -371,6 +371,68 @@ available, not a prerequisite of the general HKL 3.2 extension theorem.
 | Extension modules/local modules | Identify the actual extension-module category with the category of local algebra modules through explicit inverse functors | Exact HKL 3.4 data and the handedness/locality conventions of 0.3; no unrestricted extension or arbitrary numerical-datum realization |
 | Equivariant transport | Transport the coherent finite-group algebra action, morphisms, induced module action and fixed-algebra comparison through those same equivalences | Action coherence of 0.1–0.2 and local-module compatibility of 0.4; an objectwise numerical match does not give equivariance |
 
+### Same-extension field, grading and fixed-algebra comparisons
+
+Refine the existing correspondence on the actual V-module A and its
+specified multiplication m:A⊠A→A and unit i:V→A. Under the exact HKL 3.2
+hypotheses above, construct the corresponding intertwiner Y_A and prove
+`m_z(u⊠_(P(z))v)=Y_A(u,z)v` in the completed evaluation, with
+`m_z=T_γ ≫ m` (first T_γ, then m).
+Specify γ from z to 1 and its logarithm branch; compare with the actual
+P(z) maps of the VOA supplier. Trivial twist yields integral weights, but
+does not replace truncation, finite graded pieces, analytic associativity
+or the all-mode field identity. HKL equations (3.13)–(3.17) use these
+actual intertwiner and analytic suppliers.
+
+Prove i preserves the vacuum and conformal vector, and that the inherited
+Virasoro action gives `c_A=c_V`. For an algebra morphism preserving m and i,
+prove the corresponding extension map intertwines Y_A on every state and
+mode; conversely an extension VOA map fixing V preserves m and i. Prove
+both inverse constructions on morphisms as well as objects. For local
+modules, compare the actual algebra action with the extension-module field
+in the same manner; the all-mode identity and locality are required inputs,
+not conclusions from a numerical object match. The extension/local-module
+correspondence remains owned here, with actual field and P(z) construction
+owned by the VOA supplier.
+
+When that same underlying A is supplied with a finite semisimple
+presentation `A≅⊕_i M_i^(m_i)`, construct its restriction to every actual
+weight α piece and prove `dim A_α=Σ_i m_i dim (M_i)_α`. Under the specified
+Schur/irredundancy hypotheses, identify m_i with dim Hom(M_i,A); compare
+dim Hom(A,M_i) by finite-semisimple Hom symmetry before using the opposite
+orientation in a source formula. Include zero pieces and repeated labels.
+This presentation is an additional input to the graded formula, not an
+extra hypothesis of the general HKL correspondence. With the same c/24
+shift, the formula gives the character sum only after the actual trace
+HasSum/convergence hypotheses are supplied. It concerns this constructed
+extension, not arbitrary proposed coefficient series.
+
+Transport a specified finite-group algebra action through those same
+inverse functors. Let Γ be its actual image in VOA automorphisms; do not
+assume the original action is faithful. Prove averaging over G equals
+averaging over Γ in characteristic zero, with the kernel multiplicity
+accounted for. If the averaging image is exactly i(V), identify the fixed
+VOA A^Γ with V as a conformal vertex subalgebra, including its actual
+inclusion and field maps, rather than only a vector-space isomorphism.
+
+The maintained HKLExtensionProperty additionally asks for Nice A, finite Γ,
+central-charge equality, fixed-VOA identification and an all-n graded
+multiplicity formula. Match each field separately on the same constructed
+extension and actual braided equivalence. HKL 3.2/3.4 and the regular
+algebra calculation do not automatically discharge this stronger record.
+Any preservation of StronglyRational, PseudoUnitary or other Nice fields
+needs its own exact hypotheses and source theorem; HKL 3.5 retains its
+stated additional assumptions. No orbifold-rationality or arbitrary-model
+realization theorem is inferred here.
+
+**Acceptance:** exact multiplication/intertwiner and module-field maps;
+two inverse functors on objects and morphisms; same-object all-weight
+decomposition; faithful-image and normalized-average comparisons; separate
+source qualification for any stronger extension predicate. Keep the
+generic tensor/equivariantization DAG of 0.1–0.4 unchanged. Sources: HKL
+3.2 proof, (3.13)–(3.17), Remark 3.3 and Theorems 3.4–3.5; the maintained
+TannakianInterface's stronger record is a comparison target, not its proof.
+
 **Regular algebra orientation.** For the existing finite-dimensional
 representation carrier Rep_ℂ(G), use the function algebra A=ℂ^G with
 pointwise multiplication and unit. Fix the structural left action
