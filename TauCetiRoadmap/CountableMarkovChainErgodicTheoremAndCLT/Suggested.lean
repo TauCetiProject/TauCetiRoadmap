@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Probability.Process.MarkovChain
+import TauCeti.Probability.MarkovChain.Recurrence
 
 /-!
 # The ergodic theorem and the central limit theorem for countable Markov chains: target signatures
@@ -7,14 +8,17 @@ import TauCeti.Probability.Process.MarkovChain
 This file is not the roadmap: the roadmap is `README.md`, which is definitive and carries every
 target, its route and its Checks. This file states the roadmap's headline theorems against the
 pinned Mathlib and Tau Ceti APIs, each with `sorry`, together with the few definitions they need:
-the first return time of a state (copied verbatim from MarkovChainsAndRenewal), the sums of an
-observable along a path up to the first entrance to a state and up to the first return to it, the
-first-entrance solution of the Poisson equation, and the regenerative variance. Every headline
-theorem of the README is statable at the pins and is stated here.
+the sums of an observable along a path up to the first entrance to a state and up to the first
+return to it, the first-entrance solution of the Poisson equation, and the regenerative variance.
+Every headline theorem of the README is statable at the pins and is stated here.
 
 The chain is a Markov kernel `κ` on a countable state space `S` with measurable singletons, its
-path law from an initial probability `ν` is Tau Ceti's `markovChainLaw ν κ` on `ℕ → S`, and
-irreducibility is Mathlib's `Kernel.IsIrreducible Measure.count κ`.
+path law from an initial probability `ν` is Tau Ceti's `markovChainLaw ν κ` on `ℕ → S`,
+irreducibility is Mathlib's `Kernel.IsIrreducible Measure.count κ`, and recurrence is Tau Ceti's
+`Kernel.IsRecurrent`, whose first return time `hittingAfter (fun n w => w n) {x} 1` is used here.
+On a finite state space Tau Ceti proves the strong law, the Poisson equation through the
+fundamental matrix and Gordin's central limit theorem; the statements here are for countable
+state spaces, with the variance defined by regeneration.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Finset TauCeti.Probability
@@ -24,27 +28,14 @@ noncomputable section
 
 namespace TauCetiRoadmap.CountableMarkovChainErgodicTheoremAndCLT
 
-section Copied
-
-variable {S : Type*} [MeasurableSpace S] [Countable S]
-  [MeasurableSingletonClass S] [Nonempty S]
-  (κ : Kernel S S) [IsMarkovKernel κ]
-
-/-- Conventions (copied verbatim from MarkovChainsAndRenewal, Layer 2 of its `Suggested.lean`).
-The first return time `T_x⁺ = inf {n ≥ 1 | X n = x}` of a path to `x`, as opposed to the
-entrance time at time zero; it is `⊤` when the path never returns. -/
-def firstReturn (x : S) : (ℕ → S) → WithTop ℕ :=
-  hittingAfter (fun n (w : ℕ → S) => w n) {x} 1
-
-end Copied
-
 variable {S : Type*} [MeasurableSpace S] [Countable S]
   [MeasurableSingletonClass S] [Nonempty S]
 
 /-- Conventions. The sum `∑_{k < T_x⁺} h (X k)` of an observable over the times before the first
-return to `x`; on the null set of paths that never return the empty sum `0` is taken. -/
+return `T_x⁺ = inf {n ≥ 1 | X n = x}` to `x`; on the null set of paths that never return the
+empty sum `0` is taken. -/
 def cycleSum (x : S) (h : S → ℝ) (w : ℕ → S) : ℝ :=
-  ∑ k ∈ range ((firstReturn x w).untopD 0), h (w k)
+  ∑ k ∈ range ((hittingAfter (fun n (w : ℕ → S) => w n) {x} 1 w).untopD 0), h (w k)
 
 /-- Conventions. The sum `∑_{k < H_x} h (X k)` of an observable over the times before the first
 entrance to `x`, the entrance time `H_x = inf {n ≥ 0 | X n = x}` counting time zero; it is `0` on
@@ -74,7 +65,7 @@ variable (κ : Kernel S S) [IsMarkovKernel κ]
 `g` with `∫ g ∂μ ≠ 0` and every initial probability `ν`, almost surely
 `(∑_{k<n} f (X k)) / (∑_{k<n} g (X k)) → (∫ f ∂μ) / (∫ g ∂μ)`. -/
 theorem ae_tendsto_sum_div_sum [Kernel.IsIrreducible Measure.count κ] (x : S)
-    (hx : ∀ᵐ w ∂(markovChainLaw (Measure.dirac x) κ), firstReturn x w ≠ ⊤)
+    (hx : κ.IsRecurrent x)
     (μ : Measure S) (hμ : κ.Invariant μ) {f g : S → ℝ} (hf : Integrable f μ)
     (hg : Integrable g μ) (hg0 : ∫ y, g y ∂μ ≠ 0) (ν : Measure S) [IsProbabilityMeasure ν] :
     ∀ᵐ w ∂(markovChainLaw ν κ),

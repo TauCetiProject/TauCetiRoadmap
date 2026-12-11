@@ -25,15 +25,15 @@ Headline theorems:
   `γ_0 + 2 Σ_{k≥1} γ_k` of the stationary autocovariances when `ĝ_x` is square integrable for `π`
   and that series converges.
 
-The roadmap builds on MarkovChainsAndRenewal, which supplies the occupation frequencies, Kac's
-formula `π{x} = 1/E_x T_x⁺` and the characterization of positive recurrence by invariant
-probabilities; on Tau Ceti's path law of a chain, its Markov and strong Markov
-properties and the independence of the excursions of a recurrent chain; and on Mathlib's strong
-law, central limit theorem, martingale convergence and mean ergodic theorem. On a finite state
-space an irreducible chain is positive recurrent and every function satisfies the moment
-hypothesis: the strong law and the central limit theorem then contain those of MarkovChainMixing
-and of MartingaleCentralLimitTheorem, and the regenerative variance is the asymptotic variance of
-MCMCAsymptoticVariance.
+The roadmap builds on Tau Ceti's theory of Markov chains: the path law of a chain, its Markov
+and strong Markov properties, recurrence and positive recurrence, the independence of the
+excursions of a recurrent chain, the cycle occupation measure with the uniqueness of invariant
+measures, and the occupation frequencies; and on Mathlib's strong law, central limit theorem,
+martingale convergence and mean ergodic theorem. On a finite state space an irreducible chain is
+positive recurrent and every function satisfies the moment hypothesis. There Tau Ceti proves the
+strong law, the Poisson equation through the fundamental matrix and the central limit theorem
+with the asymptotic variance defined through that matrix, which equals the regenerative variance;
+the theorems here extend these to countable state spaces.
 
 Layer 1 proves the ratio limit theorem and the strong law. Layer 2 solves the Poisson equation by
 first-entrance sums, proves that integrable harmonic functions are constant, and expresses the
@@ -45,14 +45,14 @@ the central limit theorem from every initial law and the autocovariance formula 
 - **State space and chain.** `S` is a countable nonempty type with a σ-algebra in which singletons
   are measurable (so every subset is measurable), `κ : Kernel S S` is a Markov kernel, and
   irreducibility is Mathlib's `Kernel.IsIrreducible Measure.count κ` (every state reaches every
-  state). These are the conventions of MarkovChainsAndRenewal.
+  state). These are the conventions of Tau Ceti's Markov chain files.
 - **Path laws.** `P_ν = markovChainLaw ν κ` is Tau Ceti's law of the chain on `ℕ → S` started from
   a probability `ν`, with coordinates `X_k(w) = w k`, and `P_y = P_{δ_y}`, with expectation `E_y`.
   `(P h)(y) = ∫ h ∂(κ y)`.
 - **Times.** `H_x = hittingAfter (fun n w => w n) {x} 0` is the first entrance time (it is `0` on
-  paths started at `x`) and `T_x⁺ = firstReturn x`, the first return time (copied verbatim from
-  MarkovChainsAndRenewal), with values in `WithTop ℕ`. The chain is recurrent at `x` when
-  `T_x⁺ < ∞` `P_x`-almost surely.
+  paths started at `x`) and `T_x⁺ = hittingAfter (fun n w => w n) {x} 1` is the first return
+  time, both with values in `WithTop ℕ`. The chain is recurrent at `x`
+  (`ProbabilityTheory.Kernel.IsRecurrent`) when `T_x⁺ < ∞` `P_x`-almost surely.
 - **Sums along the path.** `entranceSum x h w = Σ_{k < H_x(w)} h(w k)` and
   `cycleSum x h w = Σ_{k < T_x⁺(w)} h(w k)`, the empty sum being taken where the time is `⊤` (a
   null set in every use below).
@@ -85,24 +85,21 @@ invariant probability and `g = 1` the denominator is `n`, and the statement is t
 
 Route.
 
-- *The chain reaches `x` from everywhere.* For `y ≠ x`, a path of positive probability from `x` to
-  `y`, cut at its last visit to `x`, shows `P_x(H_y < T_x⁺) > 0`; the strong Markov property at
-  `H_y` gives `P_x(T_x⁺ = ∞) ≥ P_x(H_y < T_x⁺) · P_y(H_x = ∞)`, whose left side is `0`, so
-  `P_y(H_x < ∞) = 1` for every `y`, hence `P_ν(H_x < ∞) = 1`. By the strong Markov property at
-  `H_x`, the path after `H_x` has law `P_x`, and under `P_x` the chain visits `x` infinitely often
-  (Tau Ceti). So `N_n = #{k < n : X_k = x} → ∞` `P_ν`-almost surely.
-- *The cycle measure.* `λ_x{y} = E_x Σ_{k<T_x⁺} 1{X_k = y}` is invariant with `λ_x{x} = 1`
-  (Durrett, Theorem 5.5.7: the visits at times `1, …, T_x⁺` are those at times `0, …, T_x⁺ − 1`
-  shifted, since `X_{T_x⁺} = X_0 = x`), and `λ_x{y} < ∞`, since `λ_x{y} · P^m(y, {x}) ≤ λ_x{x}`
-  with `P^m(y, {x}) > 0`. Every invariant measure is `μ{x} · λ_x` (Durrett, Theorem 5.5.9): if
-  `μ{x} < ∞`, iterating `μ = μP` while splitting off the mass at `x` gives `μ ≥ μ{x} λ_x`, the
-  difference is invariant, finite (each `μ{y} P^m(y, {x}) ≤ μ{x}`) and zero at `x`, hence zero by
-  irreducibility. Here `0 < μ{x} < ∞`: if `μ{x} = ∞`, then `μ{y} ≥ μ{x} P^m(x, {y}) = ∞` for every
-  `y`, so the only `μ`-integrable function is `0`, against `∫ g dμ ≠ 0`; if `μ{x} = 0`, then every
-  `μ{y}` vanishes and `μ = 0`, against the same hypothesis.
-- *The cycle formula.* Summing over states (Tonelli), for `h ≥ 0`,
-  `E_x Σ_{k<T_x⁺} h(X_k) = Σ_y h(y) λ_x{y} = ∫ h dμ / μ{x}`, and the same holds for `μ`-integrable
-  real `h` by splitting `h = h⁺ − h⁻`.
+- *Visits.* From every initial law, almost surely every state is visited infinitely often (Tau
+  Ceti, for an irreducible chain with a recurrent state); in particular `H_x < ∞` and
+  `N_n = #{k < n : X_k = x} → ∞` `P_ν`-almost surely. By the strong Markov property at `H_x`, the
+  path after `H_x` has law `P_x`.
+- *The cycle measure.* Tau Ceti's cycle occupation measure `λ_x`,
+  `λ_x{y} = E_x Σ_{k<T_x⁺} 1{X_k = y}`, has `λ_x{x} = 1`, is invariant because `x` is recurrent,
+  and has `0 < λ_x{y} < ∞` for every `y`; and every invariant measure `μ` with `μ{x} < ∞` is
+  `μ{x} · λ_x` (Tau Ceti; Durrett, Theorems 5.5.7 and 5.5.9). Since `λ_x{y} > 0` is the expected
+  number of visits to `y` before `T_x⁺`, `P_x(H_y < T_x⁺) > 0` for every `y`. Here
+  `0 < μ{x} < ∞`: if `μ{x} = ∞`, then `μ{y} ≥ μ{x} P^m(x, {y}) = ∞` for every `y`, where
+  `P^m(x, {y}) > 0` by irreducibility, so the only `μ`-integrable function is `0`, against
+  `∫ g dμ ≠ 0`; if `μ{x} = 0`, then `μ = 0 · λ_x = 0`, against the same hypothesis.
+- *The cycle formula.* By Tau Ceti's integral formula for `λ_x`, for `h ≥ 0`,
+  `E_x Σ_{k<T_x⁺} h(X_k) = ∫ h dλ_x = ∫ h dμ / μ{x}`, and the same holds for `μ`-integrable real
+  `h` by splitting `h = h⁺ − h⁻`.
 - *Excursions.* Under `P_x` the excursions between successive visits to `x` are independent and
   identically distributed (Tau Ceti), so the excursion sums `F_j` of `h` and `G_j` of `|h|` are
   i.i.d. with `E F_0 = ∫ h dμ / μ{x}` and `E G_0 < ∞`. By the strong law,
@@ -114,9 +111,16 @@ Route.
   `∫ g dμ ≠ 0`, the denominators are nonzero for large `n`, and the ratio tends to
   `∫ f dμ / ∫ g dμ`.
 
-*Needs:* MarkovChainsAndRenewal `firstReturn`; Tau Ceti `markovChainLaw`,
+*Needs:* Tau Ceti `markovChainLaw`, `ProbabilityTheory.Kernel.IsRecurrent`,
 `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate_of_ae_ne_top`,
-`ProbabilityTheory.Kernel.ae_infinite_setOf_eq_markovChainLaw_dirac`,
+`ProbabilityTheory.Kernel.IsRecurrent.ae_forall_infinite_setOf_eq`,
+`ProbabilityTheory.Kernel.cycleOccupation`,
+`ProbabilityTheory.Kernel.cycleOccupation_singleton_self`,
+`ProbabilityTheory.Kernel.IsRecurrent.invariant_cycleOccupation`,
+`ProbabilityTheory.Kernel.IsRecurrent.cycleOccupation_singleton_pos_of_reaches`,
+`ProbabilityTheory.Kernel.IsRecurrent.cycleOccupation_singleton_lt_top_of_reaches`,
+`ProbabilityTheory.Kernel.Invariant.eq_smul_cycleOccupation`,
+`ProbabilityTheory.Kernel.lintegral_cycleOccupation`,
 `TauCeti.Probability.iIndepFun_excursionProcess`,
 `TauCeti.Probability.map_excursionProcess_eq_excursionLaw`,
 `ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches`; Mathlib
@@ -147,8 +151,8 @@ Prove `ae_tendsto_inv_mul_sum_lintegral`: let `κ` be irreducible with an invari
 the limit being `∞` when `∫ f dπ = ∞`. (Durrett, Exercise 5.6.5, for `π`-integrable `f`; the
 infinite case is proved here.)
 
-Route. By MarkovChainsAndRenewal 3.2 every state has finite mean return time, so the chain is
-recurrent at every state, and `π{y} = 1/E_y T_y⁺ > 0` by Kac's formula. For `M ∈ ℕ`, 1.1 with
+Route. Every state is positive recurrent, hence recurrent, and `π{y} > 0` for every `y` (Tau
+Ceti). For `M ∈ ℕ`, 1.1 with
 `μ = π`, `g = 1` and the bounded function `min(f, M)` gives
 `n⁻¹ Σ_{k<n} min(f, M)(X_k) → ∫ min(f, M) dπ`; on the intersection of these countably many events,
 `liminf n⁻¹ Σ_{k<n} f(X_k) ≥ ∫ min(f, M) dπ` for every `M`, which tends to `∫ f dπ` by monotone
@@ -156,8 +160,9 @@ convergence. This settles the case `∫ f dπ = ∞`. Otherwise `f` is finite at
 every state has positive mass, and 1.1 applied to the real function `f` gives the limit, carried to
 `ℝ≥0∞` by continuity of `ENNReal.ofReal`.
 
-*Needs:* 1.1; MarkovChainsAndRenewal 3.2 (`exists_invariant_probability_iff`,
-`invariant_mass_eq_inv_meanReturn`); Mathlib `MeasureTheory.lintegral_iSup`.
+*Needs:* 1.1; Tau Ceti `ProbabilityTheory.Kernel.Invariant.isPositiveRecurrent`,
+`ProbabilityTheory.Kernel.IsPositiveRecurrent.isRecurrent`,
+`ProbabilityTheory.Kernel.Invariant.apply_singleton_pos`; Mathlib `MeasureTheory.lintegral_iSup`.
 
 **Checks.**
 
@@ -178,8 +183,8 @@ counting measure.
 
 ### Dependencies
 
-Layer 1 uses Tau Ceti's path law, strong Markov property, visits and excursions, Mathlib's strong
-law and monotone convergence, and MarkovChainsAndRenewal 3.2.
+Layer 1 uses Tau Ceti's path law, strong Markov property, recurrence, visits, excursions, cycle
+occupation measure and positive recurrence, and Mathlib's strong law and monotone convergence.
 
 ## Layer 2: the Poisson equation and the regenerative variance
 
@@ -226,16 +231,20 @@ Prove `exists_eq_const_of_integral_eq`: a `π`-integrable `u : S → ℝ` with `
 every `y` is constant. In particular two `π`-integrable solutions of `g − P g = f̄` differ by a
 constant.
 
-Route. Every state has positive mass (Kac's formula, MarkovChainsAndRenewal 3.2), and invariance
+Route. Every state has positive mass (Tau Ceti), and invariance
 gives `π{y} κ(y, {z}) ≤ π{z}`, so `∫ |u| ∂(κ y) ≤ ∫ |u| dπ / π{y}`: the integrals in the
 hypothesis are genuine. Under `P_π` the law of `X_n` is `π`, so `M_n = u(X_n)` has
 `E|M_n| = ∫ |u| dπ`, and by the Markov property `E[M_{n+1} | X_0, …, X_n] = (P u)(X_n) = M_n`:
 `(M_n)` is a martingale bounded in `L¹` for the natural filtration, and converges almost surely
-(Mathlib). By the route of 1.1 the chain started from `π` visits every state infinitely often
-almost surely, so for any two states `y`, `z` the convergent sequence `M_n` takes the values
-`u(y)` and `u(z)` infinitely often, and `u(y) = u(z)`. (Proved here.)
+(Mathlib). Every state is recurrent (Tau Ceti, as in 1.2), so the chain started from `π` visits
+every state infinitely often almost surely (Tau Ceti, as in 1.1), and for any two states `y`,
+`z` the convergent sequence `M_n` takes the values `u(y)` and `u(z)` infinitely often, and
+`u(y) = u(z)`. (Proved here.)
 
-*Needs:* 1.1 (route); MarkovChainsAndRenewal 3.2; Tau Ceti
+*Needs:* Tau Ceti `ProbabilityTheory.Kernel.Invariant.apply_singleton_pos`,
+`ProbabilityTheory.Kernel.Invariant.isPositiveRecurrent`,
+`ProbabilityTheory.Kernel.IsPositiveRecurrent.isRecurrent`,
+`ProbabilityTheory.Kernel.IsRecurrent.ae_forall_infinite_setOf_eq`,
 `MeasureTheory.Measure.markovChainLaw_map_eval`,
 `MeasureTheory.Measure.condExp_shift_iterate_markovChainLaw`; Mathlib
 `MeasureTheory.Submartingale.ae_tendsto_limitProcess`, `MeasureTheory.Filtration.piLE`.
@@ -272,8 +281,9 @@ showing `E_x Σ_{k<T} |f̄ ĝ_x|(X_k) ≤ E_x W²`. The cycle formula of 1.1 tur
 **Checks.**
 
 - The two-state chain of 2.1: `σ²_a(f) = σ²_b(f) = 42/125`, and with `ĝ_a = (0, −6/5)`,
-  `2 ∫ f̄ ĝ_a dπ − ∫ f̄² dπ = 2 · (2/5) · (−3/5)(−6/5) − 6/25 = 42/125`. This is the value of
-  MCMCAsymptoticVariance 2.1 for this chain, computed there from the fundamental matrix.
+  `2 ∫ f̄ ĝ_a dπ − ∫ f̄² dπ = 2 · (2/5) · (−3/5)(−6/5) − 6/25 = 42/125`. This is also the
+  asymptotic variance of this chain defined through the fundamental matrix, since both equal
+  `Σ_y π{y} (g(y)² − (P g)(y)²)` for the Poisson solution `g = ĝ_a`.
 - The path `a – b – c` with `κ(a, b) = κ(c, b) = 1`, `κ(b, a) = κ(b, c) = 1/2`, of period `2`,
   `π = (1/4, 1/2, 1/4)` and `f` the indicator of `a`: `f̄ = (3/4, −1/4, −1/4)`; from `b` the
   excursions are `b a` and `b c`, each with probability `1/2`, with sums `−1/4 + 3/4 = 1/2` and
@@ -329,9 +339,9 @@ The two-state chain, with `ĝ` and `σ² = 42/125`; the success-run chain on `�
 
 ### Dependencies
 
-Layer 2 uses Layer 1 (its route: the cycle formula, reachability before the return),
-MarkovChainsAndRenewal 3.2, Tau Ceti's Markov and strong Markov properties, and Mathlib's
-martingale convergence theorem.
+Layer 2 uses Layer 1 (its route: the cycle formula, reachability before the return), Tau Ceti's
+Markov and strong Markov properties, positive recurrence and visits, and Mathlib's martingale
+convergence theorem.
 
 ## Layer 3: the central limit theorem
 
@@ -352,8 +362,8 @@ Route. Let `V_j` and `W_j` be the sums of `f̄` and of `|f̄|` over the excursio
 follow the first entrance `H_x`. By the strong Markov property at `H_x` (route of 1.1) and the
 independence of excursions, they are i.i.d. with the laws of `Σ_{k<T_x⁺} f̄(X_k)` and `W` under
 `P_x`, so `E V_0 = 0` (cycle formula), `E V_0² = σ²_x(f)/π{x}` and `E W_0² < ∞`. Let
-`N_n = #{k < n : X_k = x}`; `N_n/n → π{x}` almost surely by the occupation frequencies of
-MarkovChainsAndRenewal 2.4 and Kac's formula. Then
+`N_n = #{k < n : X_k = x}`; `N_n/n → π{x}` almost surely by Tau Ceti's occupation frequencies
+of an irreducible chain with an invariant probability. Then
 `S_n − n E_π f = A_n + Σ_{j < N_n − 1} V_j + R_n`, where `A_n`, the sum before `H_x`, is eventually
 constant, and `|R_n| ≤ max_{j<n} W_j`.
 
@@ -369,8 +379,8 @@ constant, and `|R_n| ≤ max_{j<n} W_j`.
 
 Slutsky's lemma (Mathlib) assembles the three. (Proved here.)
 
-*Needs:* 1.1 (route); MarkovChainsAndRenewal 2.4
-(`ae_tendsto_occupation_div`) and 3.2 (`invariant_mass_eq_inv_meanReturn`); Tau Ceti
+*Needs:* 1.1 (route); Tau Ceti
+`ProbabilityTheory.Kernel.Invariant.ae_tendsto_visitCount_div_markovChainLaw`,
 `TauCeti.Probability.iIndepFun_excursionProcess`,
 `TauCeti.Probability.map_excursionProcess_eq_excursionLaw`,
 `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate_of_ae_ne_top`;
@@ -438,8 +448,8 @@ closed form; the success-run chain on `ℕ`, with `σ² = p(1 − p)`.
 
 ### Dependencies
 
-Layer 3 uses Layers 1 and 2, MarkovChainsAndRenewal 2.4 and 3.2, Tau Ceti's strong Markov property
-and excursions, and Mathlib's central limit theorem, Slutsky lemma, maximal inequality and mean
+Layer 3 uses Layers 1 and 2, Tau Ceti's occupation frequencies, strong Markov property and
+excursions, and Mathlib's central limit theorem, Slutsky lemma, maximal inequality and mean
 ergodic theorem.
 
 ## Downstream consumers
@@ -455,27 +465,38 @@ Poisson equation, the constancy of integrable harmonic functions of a positive r
 regenerative variance with its Poisson form and its vanishing criterion, the central limit theorem
 from every initial law under the regenerative moment hypothesis, and the autocovariance formula.
 
-Owned elsewhere and cited:
+Already in the library and cited:
 
-- MarkovChainsAndRenewal owns the path-space Markov theory, recurrence and classification, the
-  occupation frequencies (2.4), the characterization of positive recurrence by invariant
-  probabilities and Kac's formula (3.2); its first return time is copied verbatim. Its cycle
-  occupation measure is described there for sets; the integral form used here is proved in the
-  route of 1.1.
-- MarkovChainMixing 6.3 states the strong law for finite irreducible chains, the case of 1.1 with
-  `g = 1` on a finite state space; MartingaleCentralLimitTheorem 4.1 states the central limit
-  theorem for finite irreducible chains with the variance written through a Poisson solution,
-  which on a finite state space is 3.1 together with the second form of 2.3: every hypothesis holds
-  there (`Σ_{k<T_x⁺} |f̄(X_k)| ≤ max |f̄| · T_x⁺`, and `T_x⁺` has a geometric tail), and any other
-  Poisson solution is `ĝ_x + c` by 2.2, which changes `E_π[g² − (P g)²]` by `2c E_π f̄ = 0`.
-- MCMCAsymptoticVariance owns, for finite irreducible chains, the fundamental matrix, the
-  asymptotic variance defined through it with its Poisson formula (2.1), the limit of
-  `Var(S_n)/n` (2.2), the autocovariance series for aperiodic chains (2.3), its vanishing criterion
-  (2.4) and the spectral and Peskun bounds. On a finite state space `σ²_x(f)` is its `σ²(f)` for
-  every `x`, since both equal `E_π[g² − (P g)²]` for the Poisson solution `g = ĝ_x` (2.1 and 2.3
-  here, its 2.1 there). Through this identification, on a finite state space 2.4 here gives its
-  2.4, and 3.2 here gives the value in its 2.3 whenever the series converges; the statements here
-  are those for countable state spaces, with the variance defined by regeneration.
+- Tau Ceti proves the path-space Markov theory, recurrence and positive recurrence, the cycle
+  occupation measure with its integral formula, the uniqueness up to scaling of the invariant
+  measures of an irreducible recurrent chain, the infinitely many visits of an
+  irreducible recurrent chain to every state and the occupation frequencies of an irreducible
+  chain with an invariant probability (`Probability/MarkovChain/Recurrence.lean`, `Invariant.lean`,
+  `Occupation/Ergodic.lean`). The routes of 1.1, 1.2, 2.2 and 3.1 cite these.
+- For finite irreducible chains Tau Ceti proves the strong law from every initial law
+  (`ProbabilityTheory.Kernel.Invariant.ae_tendsto_inv_smul_sum_range_markovChainLaw`), the case of
+  1.1 with `g = 1` on a finite state space; the Poisson equation, whose solutions are the image of
+  `f` under the fundamental matrix plus constants (`ProbabilityTheory.Kernel.poisson_iff`), and
+  the constancy of harmonic functions
+  (`ProbabilityTheory.Kernel.transitionMatrix_mulVec_eq_self_iff`), the counterparts of 2.1 and
+  2.2 on a finite state space; and Gordin's central limit theorem with the variance written
+  through a Poisson solution
+  (`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw_of_poisson`) or as the
+  asymptotic variance `ProbabilityTheory.Kernel.asymptoticVariance` defined through the
+  fundamental matrix (`ProbabilityTheory.Kernel.Invariant.tendstoInDistribution_markovChainLaw`).
+  On a finite state space 3.1 with the second form of 2.3 gives that theorem: every hypothesis
+  holds there (`Σ_{k<T_x⁺} |f̄(X_k)| ≤ max |f̄| · T_x⁺`, and `T_x⁺` has a geometric tail), and any
+  other Poisson solution is `ĝ_x + c` by 2.2, which changes `E_π[g² − (P g)²]` by
+  `2c E_π f̄ = 0`. By the second form of 2.3 and the Poisson formula for the asymptotic variance
+  (`ProbabilityTheory.Kernel.asymptoticVariance_eq_of_sub_transitionMatrix_mulVec_eq`, with the
+  solution `ĝ_x`), `σ²_x(f)` is that asymptotic variance for every `x`. The
+  statements here are those for countable state spaces, with the variance defined by regeneration.
+- MCMCAsymptoticVariance, whose asymptotic variance is defined by the same formula through the
+  fundamental matrix, states for finite irreducible chains the limit of `Var(S_n)/n` (2.2),
+  the autocovariance series for aperiodic chains (2.3), the vanishing criterion of the asymptotic
+  variance (2.4) and the spectral and Peskun bounds. Through the identification above, on a finite
+  state space 2.4 here gives its 2.4, and 3.2 here gives the value in its 2.3 whenever the series
+  converges.
 - Birkhoff's pointwise ergodic theorem for measure-preserving maps, on which ClassicalErgodicTheory
   builds, is not used: 1.1 is proved by regeneration, from every initial law.
 
@@ -483,51 +504,45 @@ Not treated: chains on uncountable state spaces (Harris chains, drift and minori
 the split chain), rates in the central limit theorem, the law of the iterated logarithm, the
 functional central limit theorem, large deviations, and estimators of `σ²`.
 
-**Related formal work.** The Lean repository `or4nge19/MCMC` of Matteo Cipollina, aimed at
-Mathlib, works on a general measurable state space with Mathlib's Ionescu-Tulcea measure. On its
-default branch, `ToMathlib/Probability/Kernel/Chain/LawOfLargeNumbers.lean` proves, for a Markov
-kernel with a geometric drift `∫ V dP(x) ≤ γ V(x) + K` and a minorization of a power on a sublevel
-set of `V`, the strong law from every initial law for `g² ≤ M(1 + V)`, the linear growth of the
-second moment of the centred sums, and the convergence of `n⁻¹ E (S_n − n E_π g)²` to the
-autocovariance series, with its absolute convergence and nonnegativity, and it proves that the
-covariance at lag `l` of the stationary chain is `∫ ḡ · Pˡ ḡ dπ`
-(`covariance_comp_chain_comp_of_invariant`), the identity with which the route of 3.2 starts; its
-notes record that the strong law for all of `L¹(π)`, the Poisson-equation form of the variance and
-the central limit theorem are not proved there. These are, under drift and minorization, the
-strong law of 1.1 and 1.2 for that class of functions and an asymptotic variance given by the
-series of 3.2; the hypotheses there and the countable regenerative hypotheses here are different,
-neither containing the other. The same repository proves Harris', Doeblin's and the mixing
-theorems behind these (`Harris.lean`, `Doeblin.lean`, `Mixing.lean`, `Contraction.lean`), the
-convergence of finite primitive chains with a Cesàro law of large numbers for expectations
-(`Finite/Convergence.lean`), and Metropolis–Hastings and Gibbs kernels and their reversibility.
-Its `Countable/` directory states, with `sorry`, Seneta's theory of countable stochastic matrices:
-transience by the return series, the solidarity of recurrence and of positive recurrence, the
-diagonal limit theorem for aperiodic recurrent matrices, the existence of a summable invariant
-measure exactly in the positive recurrent case
-(`exists_summable_invariantMeasure_iff_forall_positiveRecurrent`, the content of
-MarkovChainsAndRenewal 3.2), the invariance of subinvariant measures of a recurrent matrix
-(`subinvariant_measure_is_invariant_of_recurrent`, related to the uniqueness of invariant
-measures in the route of 1.1), `R`-recurrence, truncations, and the Riesz decomposition and Martin
-boundary of transient matrices; none of these is a limit theorem along the path. Its `birkhoff`
-branch proves Birkhoff's pointwise and `Lᵖ` ergodic theorems, also along the orbit of a random
-element with a stationary law (`ae_tendsto_birkhoffAverage_comp_integral`: for an ergodic shift
-the averages converge to the mean), which gives the strong law of 1.1 from `π` once the
-stationary chain is known to be ergodic, a fact not proved there; its `reversible-mh` branch
-proves, on general spaces, the reversibility of accept–reject and Metropolis–Hastings kernels
-(random-walk Metropolis, preconditioned Crank–Nicolson, the independent sampler with its
-convergence under Doeblin's condition), of Gibbs updates and of Gaussian autoregressive kernels.
-None of it treats countable chains by regeneration, the ratio limit theorem, the Poisson equation,
-harmonic functions of a recurrent chain or a central limit theorem. Tau Ceti after the pinned
-version proves, in `Probability/MarkovChain/Invariant.lean` and `Recurrence.lean`, the cycle
-occupation measure with the formula for the integral of a nonnegative function against it, the
-uniqueness up to scaling of the invariant measures of an irreducible recurrent chain, and that
-such a chain visits every state infinitely often from every initial law: these are the first three
-steps of the route of 1.1. The repository `cslib-community/cslib-frontier` treats finite chains as
-kernels into probability mass functions (stationarity, reversibility, hitting and return times by
-first-step equations, mixing times, spectral gaps), with no limit theorem along the path. The
-benchmark StochBench (arXiv:2609.09264) states, without proof, the strong law for finite
-irreducible chains (three variants, one of them from every initial law without aperiodicity).
-Nothing here is taken from these developments.
+**Related formal work.** The Lean repository `or4nge19/MCMC` of Matteo Cipollina, aimed at Mathlib,
+works on a general measurable state space with Mathlib's Ionescu-Tulcea measure. On its default
+branch, `ToMathlib/Probability/Kernel/Chain/LawOfLargeNumbers.lean` proves, for a Markov kernel with
+a geometric drift `∫ V dP(x) ≤ γ V(x) + K` and a minorization of a power on a sublevel set of `V`,
+the strong law from every initial law for `g² ≤ M(1 + V)`, the linear growth of the second moment of
+the centred sums, and the convergence of `n⁻¹ E (S_n − n E_π g)²` to the autocovariance series, with
+its absolute convergence and nonnegativity, and it proves that the covariance at lag `l` of the
+stationary chain is `∫ ḡ · Pˡ ḡ dπ` (`covariance_comp_chain_comp_of_invariant`), the identity with
+which the route of 3.2 starts; its notes record that the strong law for all of `L¹(π)`, the
+Poisson-equation form of the variance and the central limit theorem are not proved there. These are,
+under drift and minorization, the strong law of 1.1 and 1.2 for that class of functions and an
+asymptotic variance given by the series of 3.2; the hypotheses there and the countable regenerative
+hypotheses here are different, neither containing the other. The same repository proves Harris',
+Doeblin's and the mixing theorems behind these (`Harris.lean`, `Doeblin.lean`, `Mixing.lean`,
+`Contraction.lean`), the convergence of finite primitive chains with a Cesàro law of large numbers
+for expectations (`Finite/Convergence.lean`), and Metropolis–Hastings and Gibbs kernels and their
+reversibility. Its `Countable/` directory states, with `sorry`, Seneta's theory of countable
+stochastic matrices: transience by the return series, the solidarity of recurrence and of positive
+recurrence, the diagonal limit theorem for aperiodic recurrent matrices, the existence of a summable
+invariant measure exactly in the positive recurrent case
+(`exists_summable_invariantMeasure_iff_forall_positiveRecurrent`, whose form for invariant
+probabilities Tau Ceti proves for irreducible chains), the invariance of subinvariant measures of a
+recurrent matrix (`subinvariant_measure_is_invariant_of_recurrent`, related to the uniqueness of
+invariant measures in the route of 1.1), `R`-recurrence, truncations, and the Riesz decomposition
+and Martin boundary of transient matrices; none of these is a limit theorem along the path. Its
+`birkhoff` branch proves Birkhoff's pointwise and `Lᵖ` ergodic theorems, also along the orbit of a
+random element with a stationary law (`ae_tendsto_birkhoffAverage_comp_integral`: for an ergodic
+shift the averages converge to the mean), which gives the strong law of 1.1 from `π` once the
+stationary chain is known to be ergodic, a fact not proved there; its `reversible-mh` branch proves,
+on general spaces, the reversibility of accept–reject and Metropolis–Hastings kernels (random-walk
+Metropolis, preconditioned Crank–Nicolson, the independent sampler with its convergence under
+Doeblin's condition), of Gibbs updates and of Gaussian autoregressive kernels. None of it treats
+countable chains by regeneration, the ratio limit theorem, the Poisson equation, harmonic functions
+of a recurrent chain or a central limit theorem. The repository `cslib-community/cslib-frontier`
+treats finite chains as kernels into probability mass functions (stationarity, reversibility,
+hitting and return times by first-step equations, mixing times, spectral gaps), with no limit
+theorem along the path. The benchmark StochBench (arXiv:2609.09264) states, without proof, the
+strong law for finite irreducible chains (three variants, one of them from every initial law without
+aperiodicity). Nothing here is taken from these developments.
 
 ## Exact supplier contracts
 
@@ -571,10 +586,34 @@ Nothing here is taken from these developments.
   (`Probability/MarkovChain/MarkovProperty.lean`): the Markov property at time `n`, for a finite
   initial measure and an integrable function of the future path.
 - `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate_of_ae_ne_top`
-  (`Probability/MarkovChain/StrongMarkov.lean`): the strong Markov property at an almost surely
-  finite stopping time of the natural filtration.
-- `ProbabilityTheory.Kernel.ae_infinite_setOf_eq_markovChainLaw_dirac`
-  (`Probability/MarkovChain/Visits.lean`): almost sure return gives infinitely many visits.
+  (`Probability/MarkovChain/StrongMarkov/Basic.lean`): the strong Markov property at an almost
+  surely finite stopping time of the natural filtration.
+- `ProbabilityTheory.Kernel.IsRecurrent` (`Probability/MarkovChain/Recurrence.lean`): `x` is
+  recurrent when `P_x(T_x⁺ < ∞) = 1`.
+- `ProbabilityTheory.Kernel.IsRecurrent.ae_forall_infinite_setOf_eq` (same file): for an
+  irreducible chain with a recurrent state, from every initial measure, almost every path visits
+  every state infinitely often.
+- `ProbabilityTheory.Kernel.cycleOccupation` (`Probability/MarkovChain/Invariant.lean`): the
+  expected occupation measure `λ_x` of one return cycle from `x`;
+  `ProbabilityTheory.Kernel.cycleOccupation_singleton_self`: `λ_x{x} = 1`;
+  `ProbabilityTheory.Kernel.lintegral_cycleOccupation`: for measurable `h ≥ 0`,
+  `∫ h dλ_x = E_x Σ_{k<T_x⁺} h(X_k)`.
+- `ProbabilityTheory.Kernel.IsRecurrent.invariant_cycleOccupation`,
+  `ProbabilityTheory.Kernel.IsRecurrent.cycleOccupation_singleton_pos_of_reaches` and
+  `ProbabilityTheory.Kernel.IsRecurrent.cycleOccupation_singleton_lt_top_of_reaches` (same file):
+  for `x` recurrent, `λ_x` is invariant, `λ_x{y} > 0` when `x` reaches `y`, and `λ_x{y} < ∞` when
+  `y` reaches `x`.
+- `ProbabilityTheory.Kernel.Invariant.eq_smul_cycleOccupation` (same file): for an irreducible
+  chain, `x` recurrent and `μ` invariant with `μ{x} ≠ ∞`, `μ = μ{x} · λ_x`.
+- `ProbabilityTheory.Kernel.Invariant.isPositiveRecurrent` and
+  `ProbabilityTheory.Kernel.IsPositiveRecurrent.isRecurrent` (same file): an irreducible chain
+  with an invariant probability is positive recurrent at every state, hence recurrent.
+- `ProbabilityTheory.Kernel.Invariant.apply_singleton_pos` (`Probability/Kernel/Reachability.lean`):
+  an invariant probability of an irreducible kernel charges every state.
+- `ProbabilityTheory.Kernel.Invariant.ae_tendsto_visitCount_div_markovChainLaw`
+  (`Probability/MarkovChain/Occupation/Ergodic.lean`): for an irreducible chain with an invariant
+  probability `π`, from every initial measure, almost surely `#{k < n : X_k = y}/n → π{y}` for
+  every `y`.
 - `TauCeti.Probability.iIndepFun_excursionProcess` and
   `TauCeti.Probability.map_excursionProcess_eq_excursionLaw`
   (`Probability/Process/Excursion/MarkovChain.lean`): on a countable space with measurable
@@ -583,31 +622,14 @@ Nothing here is taken from these developments.
 - `ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches`
   (`Probability/Kernel/Reachability.lean`): irreducibility for counting measure as reachability.
 
-### From TauCetiRoadmap.MarkovChainsAndRenewal
-
-- `firstReturn` (Layer 2 of its `Suggested.lean`), copied verbatim.
-- 2.4 `ae_tendsto_occupation_div`: for every initial probability and state `y`, the fraction of
-  the times `1, …, n` spent at `y` tends almost surely to `(m_y)⁻¹` on `{H_y < ∞}`.
-- 3.2 `exists_invariant_probability_iff`: an irreducible chain has an invariant probability exactly
-  when every mean return time is finite; `invariant_mass_eq_inv_meanReturn`: then
-  `π{x} = (m_x)⁻¹`.
-
-### From TauCetiRoadmap.MCMCAsymptoticVariance
-
-- 2.1 `asymptoticVariance_eq_of_poisson`: for a finite irreducible chain and every solution `g` of
-  the Poisson equation, `σ²(f) = Σ_x π{x} (g(x)² − (P g)(x)²)`; used in the Checks of 2.3 and in
-  Scope.
-
 ## References
 
 - R. Durrett, *Probability: Theory and Examples*, 5th edition (Cambridge University Press, 2019;
-  author's version 5 of January 11, 2019, on his web page): Theorem 5.5.7 (p. 302, the cycle
-  measure is stationary), Theorem 5.5.9 (p. 304, uniqueness of the stationary measure of an
-  irreducible recurrent chain up to constant multiples), Theorem 5.5.11 (Kac's formula),
-  Theorem 5.6.1 (p. 310, occupation frequencies), Exercises 5.6.5 and 5.6.6 (p. 316, the strong
-  law and the central limit theorem for additive functionals by excursions), Exercise 5.6.7
-  (p. 317, ratio limits for occupation counts), Exercise 3.4.6 (the random index central limit
-  theorem).
+  author's version 5 of January 11, 2019, on his web page): Theorem 5.5.7 (p. 302, the cycle measure
+  is stationary), Theorem 5.5.9 (p. 304, uniqueness of the stationary measure of an irreducible
+  recurrent chain up to constant multiples), Exercises 5.6.5 and 5.6.6 (p. 316, the strong law and
+  the central limit theorem for additive functionals by excursions), Exercise 5.6.7 (p. 317, ratio
+  limits for occupation counts), Exercise 3.4.6 (the random index central limit theorem).
 - G. L. Jones, *On the Markov chain central limit theorem*, Probability Surveys 1 (2004), 299–320,
   arXiv:math/0409112: the general-state-space conditions (Theorem 1, Theorem 4), outside the scope
   here.
