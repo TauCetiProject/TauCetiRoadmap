@@ -321,7 +321,7 @@ hypotheses.
 `integral_prod_pow_dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`.
 
 Sources: Pemantle,
-§2.2, Lemma 2.5 and the paragraph after it (two colours); §4.2, "Dirichlet distributions", p. 29
+§2.2, Lemma 2.5 and the paragraph after it (two colours); §4.2, "Dirichlet distributions", p. 30
 (the multi-colour statement).
 
 **Checks.**
@@ -449,7 +449,7 @@ law of the limit.)
 `ae_extendWeights_dirichletMeasure`.
 
 Sources: Pemantle, §2.1, Theorem 2.1 (two colours) and §4.2,
-"Dirichlet distributions", p. 29 (statement of Blackwell and MacQueen's Theorem 1 for `d`
+"Dirichlet distributions", p. 30 (statement of Blackwell and MacQueen's Theorem 1 for `d`
 colours); Durrett, §4.3.2.
 
 **Checks.**
