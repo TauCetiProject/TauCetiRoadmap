@@ -1366,8 +1366,9 @@ AlgebraicTopology, Mathlib, Tau Ceti's abstract spectral theory (the Lax–Milgr
 variational eigenbasis theorems, von Neumann's self-adjointness criterion and the eigenbasis of a
 self-adjoint operator with compact resolvent, cited where they are applied below), and HopfRinow
 Layer 1's Levi-Civita connection through PseudodifferentialOperators P1.0. Its orientation line and
-density bundle precede PseudodifferentialOperators P1.0; its pointwise star is Tau Ceti's. Its distributional operator action and
-Laplace analysis then consume P1.0's operator and symbol core. It precedes the complex-manifold
+density bundle precede PseudodifferentialOperators P1.0; its pointwise star is Tau Ceti's. The
+distributional operator action on its carriers is 5.11's, and the Laplace analysis of 5.4 and 5.7
+consumes P1.0's operator and symbol core. It precedes the complex-manifold
 and holomorphic-bundle applications in K5b.
 
 Consume SmoothBundlesConnections B2's RCLike L² section construction. The
@@ -1451,9 +1452,7 @@ Consume Mathlib `TestFunction Ω F ⊤`, its LF topology and
 Build frame/chart/restriction/gluing comparisons with native real-test
 F-valued distributions. For 𝕜=ℂ, complex-linearly extend real tests; prove
 compatibility with `TemperedDistribution`'s complex-test convention.
-After PseudodifferentialOperators P1.0's differential-operator and density-transpose core, construct
-the action of differential operators on distributions by the
-bilinear transpose on E*⊗density tests. Prove compactly supported
+Prove compactly supported
 Euclidean distributions extend uniquely to tempered distributions after
 cutoff, with the explicit test-pairing and cutoff-independence on their
 support. Prove finite derivative order on each fixed compact support.
@@ -1461,8 +1460,7 @@ support. Prove finite derivative order on each fixed compact support.
 *Needs:* DifferentialGeometry 0.3, 5.5's `RoughDensity` and 12.4; SmoothBundlesConnections
 B2.2–B2.4; Tau Ceti's pointwise Hodge star (`TauCeti.Analysis.InnerProductSpace.HodgeStar.Basic`)
 and Riemannian volume (`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume`); Mathlib's
-`TestFunction`, `Distribution` and `TemperedDistribution`; PseudodifferentialOperators P1.0 for the
-operator action.
+`TestFunction`, `Distribution` and `TemperedDistribution`.
 
 ### 5.2 Distribution local structure (K5a.DistributionLocalStructure)
 
@@ -1788,7 +1786,8 @@ real de Rham instantiation on this shared API.
 *Needs:* 5.1–5.3; PDE §1.3 (A3); Mathlib's `BesselPotentialSpace`,
 `TemperedDistribution.MemSobolev`, `fourierMultiplierCLM` and
 `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`; PseudodifferentialOperators
-P1.0's operator and symbol core; SmoothBundlesConnections B2–B4.
+P1.0's operator and symbol core; 5.11's distributional action for agreement on distributions;
+SmoothBundlesConnections B2–B4.
 
 ### 5.5 Complex-coefficient integration and de Rham cohomology (K5a)
 
@@ -2013,7 +2012,7 @@ Own `*Δ_d=Δ_d*` on real forms of an oriented m-manifold, from the pinned sign 
 P1.1, RiemannianGeometry R7.4 and K5b consume this identity and that sign.
 
 *Needs:* PseudodifferentialOperators P1.0; HopfRinow Layer 1's Levi-Civita connection; 5.4's Sobolev
-scale; Tau Ceti's variational and compact-resolvent spectral theory
+scale; 5.11's distributional action; Tau Ceti's variational and compact-resolvent spectral theory
 (`TauCeti.Analysis.InnerProductSpace.Variational.Spectrum`, `LinearPMap.HasCompactResolvent`) and
 codifferential (`TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic`); DifferentialGeometry 8.5.
 
@@ -2111,7 +2110,7 @@ where appropriate. None of these finite-component estimates supplies a
 uniform rank, shift or analytic constant for an arbitrary noncompact base;
 K4 retains its unbounded-rank componentwise scope there.
 
-*Needs:* 5.1–5.7 on each component; 4.4's componentwise assembly for the holomorphic input.
+*Needs:* 5.1–5.7 and 5.11 on each component; 4.4's componentwise assembly for the holomorphic input.
 
 **Checks.**
 
@@ -2248,6 +2247,15 @@ bundle; DifferentialGeometry 5's `integralTopForm`.
 - Complex-linear versus conjugate-linear star: on ℂ, `*dz` is a multiple of `dz` (type
   `(n−q,n−p)=(1,0)`), while `barStar dz` is a multiple of `dz̄` (type `(n−p,n−q)=(0,1)`).
 
+### 5.11 Differential operators on bundle distributions (K5a.DistributionalAction)
+
+After PseudodifferentialOperators P1.0's differential-operator and density-transpose core, construct
+the action of differential operators on 5.1's distributions by the
+bilinear transpose on E*⊗density tests.
+
+*Needs:* 5.1's test and distribution carriers and density bundle; PseudodifferentialOperators
+P1.0's differential operators and bilinear density transpose.
+
 ### Examples
 
 The orientation and density lines of `ℝP²`; the delta and its derivatives on ℝ; the flat torus
@@ -2262,9 +2270,9 @@ pointwise star, abstract spectral theory and codifferential; HopfRinow Layer 1 t
 PseudodifferentialOperators P1.0. 5.1's orientation line and density bundle use
 DifferentialGeometry, SmoothBundlesConnections B2 and Tau Ceti's pointwise star independently of
 P1.0 and Layers 1–4, and P1.0 consumes that density bundle; 5.1's test and distribution carriers and
-5.3 use chart/frame analysis and SmoothBundlesConnections B3–B4, independently of P1.0; the operator
-action, 5.4 and 5.7 consume P1.0. 5.6 follows 5.5 and GlobalHolomorphicFunctions Layer 7.2. 5.8
-follows 5.1–5.7 and 4.4 and
+5.3 use chart/frame analysis and SmoothBundlesConnections B3–B4, independently of P1.0; 5.11's
+operator action on those carriers, 5.4 and 5.7 consume P1.0, and 5.4 and 5.7 consume 5.11. 5.6
+follows 5.5 and GlobalHolomorphicFunctions Layer 7.2. 5.8 follows 5.1–5.7, 5.11 and 4.4 and
 feeds 5.10. 5.9–5.10 use Layers 1, 2 and 4. PseudodifferentialOperators P1.1 and P2 onward consume
 this layer's analysis.
 

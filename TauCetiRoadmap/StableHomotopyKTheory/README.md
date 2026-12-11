@@ -2199,12 +2199,11 @@ Layers 1–4 and Mathlib’s model, monoidal, derived and triangulated APIs; the
 
 ### 6.1 The K-theory symmetric spectrum of a Waldhausen category
 
-Build the Waldhausen inputs locally before the spectrum assembly. A Waldhausen category has a zero object, subcategories of cofibrations and weak equivalences containing all isomorphisms, zero-to-object cofibrations, closure of cofibrations under pushout along arbitrary maps, and the weak-equivalence gluing axiom for pushout squares. Define exact functors preserving this data, the cofibration-sequence category, and SₙC as functors Ar[n]→C with zero diagonal and the specified cofibration/pushout quotient squares. Construct the Waldhausen structure on SₙC before iterating S: weak equivalences are objectwise, and A→B is a cofibration precisely when `B₀ᵢ ⊔_{A₀ᵢ} A₀ⱼ → B₀ⱼ` is a cofibration for every 0≤i≤j≤n. Prove pushout stability and gluing and that every face and degeneracy is exact, preserving the quotient squares. Then form the iterated multisimplicial construction. Define simplicial-set levels K(C)ₙ by diagonal nerves of wS⁽ⁿ⁾C, with realisation |wS⁽ⁿ⁾C| with Σₙ acting by permutation of directions, construct structure maps and prove iterated equivariance. This unreplaced spectrum has zeroth simplicial level nerve(wC). Section 6.2 constructs a levelwise Kan replacement and a connective Ω-model whose realised zero space is weakly equivalent to Ω|wS.C|.
+Build the Waldhausen inputs locally before the spectrum assembly. A Waldhausen category has a zero object, subcategories of cofibrations and weak equivalences containing all isomorphisms, zero-to-object cofibrations, closure of cofibrations under pushout along arbitrary maps, and the weak-equivalence gluing axiom for pushout squares. Define exact functors preserving this data, the cofibration-sequence category, and SₙC as functors Ar[n]→C with zero diagonal and the specified cofibration/pushout quotient squares. Construct the Waldhausen structure on SₙC before iterating S: weak equivalences are objectwise, and A→B is a cofibration precisely when `B₀ᵢ ⊔_{A₀ᵢ} A₀ⱼ → B₀ⱼ` is a cofibration for every 0≤i≤j≤n. Prove pushout stability and gluing and that every face and degeneracy is exact, preserving the quotient squares. Then form the iterated multisimplicial construction. Define simplicial-set levels K(C)ₙ by diagonal nerves of wS⁽ⁿ⁾C, with realisation |wS⁽ⁿ⁾C| with Σₙ acting by permutation of directions, construct structure maps and prove iterated equivariance. This unreplaced spectrum has zeroth simplicial level nerve(wC). Section 6.2 constructs a levelwise Kan replacement and a connective Ω-model whose realised zero space is weakly equivalent to Ω|wS.C|, and compares the levels with the iterated realisations.
 
 - The iterated-S symmetric spectrum, with pointed simplicial-set levels diag N(wS⁽ⁿ⁾C) realising to |wS⁽ⁿ⁾C|, using the full local Waldhausen axioms.
 - Exact functors give spectrum maps preserving identities/composition.
 - Level zero is nerve(wC).
-- Compare with Ω|wS•C|, |wS•C|, |wS•S•C|,… using the specified shift and replacement.
 
 Before assembly, define the Waldhausen group K₀(C) as the abelian group on object classes with [0]=0, [A]=[B] for every weak equivalence A→B, and [B]=[A]+[B/A] for every cofibration sequence. Define the induced map on K₀ for exact functors and the universal property of K₀ for additive invariants satisfying these relations. Prove the component/K₀ comparison, with the class of an object sent to its loop in |wS.C|, using the one- and two-simplex presentation. This is a local topological comparison; the split-projective specialisation consumes the existing split-K₀ supplier.
 
@@ -2228,7 +2227,7 @@ The weak-equivalence subcategory need not satisfy an extra extension axiom. **AP
 
 (S I, Example 3.50, pp. 55–57; W IV §8.3, the Waldhausen-structure paragraphs before Definition 8.3.1, pp. IV.67–68, and Infinite Loop Structure 8.5.5, p. IV.69; Waldhausen, §§1.1–1.3, pp. 318–330.)
 
-*Needs:* GeneralizedCohomology G2.2, §2.17, §2.18, M. Build the category, exact functors, S-diagrams and K₀ presentation first, then the iterated spectrum and its component presentation. Section 6.2 supplies the positive delooping and Kan-replacement comparisons.
+*Needs:* GeneralizedCohomology G2.2, §2.17, §2.18, M. Build the category, exact functors, S-diagrams and K₀ presentation first, then the iterated spectrum and its component presentation.
 
 ### 6.2 The iterated S.-construction is a connective Ω-spectrum
 
@@ -2236,6 +2235,7 @@ Prove Waldhausen additivity in its extension-category form. Let A and B be Waldh
 
 - The levelwise Kan replacement is a positive Ω-spectrum, with its positive deloopings compared through the replacement maps.
 - The unreplaced spectrum is semistable, by stabilisation of its realised positive-level homotopy groups.
+- Compare §6.1's spectrum with Ω|wS•C|, |wS•C|, |wS•S•C|,… using the specified shift and replacement.
 
 Apply the supplied stable Ω-replacement to obtain the connective Ω-model. Compare its positive levels with the levelwise fibrant K-theory spectrum of C and its realised zero space with Ω|wS•C|. The level-fibrant replacement map at zero is a weak equivalence from nerve(wC); the exact nerve description applies to the unreplaced spectrum.
 

@@ -260,9 +260,10 @@ construct only the remaining comparisons and API on that carrier.
 
 `TauCeti.permTensorAction ℂ n d : Representation ℂ (Equiv.Perm (Fin d)) (⨂[ℂ]^d V)`,
 permuting tensor factors, and its **commutation** with the `GLₙ`-action (they generate each other's
-commutants: Schur-Weyl duality, cited from [`../SchurWeyl`](../SchurWeyl/README.md)).
+commutants, by the native centralizer equalities; this is Schur-Weyl duality, treated in
+[`../SchurWeyl`](../SchurWeyl/README.md)).
 
-*Needs:* SchurWeyl Layer 8; native permutation action and commutation.
+*Needs:* native permutation action and commutation; for the commutants, the native centralizer equalities.
 
 ### 2.2 Young symmetrizers and the Schur functor
 
@@ -281,7 +282,7 @@ isomorphic to it, an explicit lemma. Use the native invariant-image and height-v
 (Schur-Weyl, cited), whence `V^{⊗d} ≅ ⊕_λ (Sᵘ V)^{⊕ f^λ}` as `GLₙ`-representations, with `f^λ` the number
 of standard Young tableaux (`../SchurWeyl`). This recovers Layer 1's `⊗2` case and is the structural heart.
 
-*Needs:* SchurWeyl Layer 8 double-centralizer theorem and its native Schur and Specht carriers.
+*Needs:* SchurWeyl §8.1's simultaneous decomposition; the native double-centralizer theorem and its native Schur and Specht carriers.
 
 ### Examples
 
@@ -297,8 +298,9 @@ gives zero when V=0.
 ### Dependencies
 
 The invariant image uses Layer 1 and SchurWeyl Layer 2's Young symmetrizer.
-The tensor-power decomposition uses SchurWeyl Layer 8's two action images and
-double-centralizer theorem. The Schur/highest-weight isomorphism is Layer 3.
+The tensor-power decomposition of §2.3 uses SchurWeyl §8.1's simultaneous decomposition,
+built on the two action images and the double-centralizer theorem; §2.1 uses only the native
+action, its commutation and the native centralizer equalities. The Schur/highest-weight isomorphism is Layer 3.
 
 ## Layer 3: maximal torus, weights, and the highest-weight classification
 
@@ -1736,9 +1738,9 @@ Layer 0 (the groups and the standard representation) is the foundation and comes
 polynomial distinction and complete reducibility are used everywhere. Layer 1 (tensor, symmetric, exterior
 powers and their characters) needs only Layer 0 and the Mathlib multilinear engine, and already delivers the
 `⊗2` acceptance check. Layer 2's Schur-functor image needs Layer 1 and the native Young-symmetrizer input
-from SchurWeyl Layer 2. SchurWeyl Layer 8 consumes that image for its duality
+from SchurWeyl Layer 2. SchurWeyl §8.1 consumes that image for its duality
 decomposition; this layer then consumes that decomposition for its GL-only
-corollary. The image and the classification of Layer 3 therefore have no duality
+corollary in §2.3. The image and the classification of Layer 3 therefore have no duality
 prerequisite.
 Layer 3 (torus, weights, classification) needs Layer 0, the native root and
 weight-lattice declarations and RootSystems §3.2, with the native Weyl
@@ -1905,7 +1907,12 @@ and rational Weyl representations; the row-superstandard Schur-functor image;
 finite Schur polynomials and Weyl dimensions; and Gelfand–Tsetlin patterns,
 the tableau equivalence and pattern-count dimension identity. The symmetric-group
 and double-centralizer suppliers are owned by SchurWeyl; the invariant Schur-functor
-image is owned here in Layer 2 and consumed by SchurWeyl Layer 8.
+image is owned here in Layer 2 and consumed by SchurWeyl Layer 8. §2.1 consumes directly the
+commutation `TauCeti.commute_permTensorAction_tensorPowerRep`
+(`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean`) and the centralizer equalities
+`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` and
+`TauCeti.centralizer_range_permTensorAction_eq_range_tensorPowerRep_asAlgebraHom`
+(`TauCeti/RepresentationTheory/Symmetric/TensorAction/GeneralLinear.lean`).
 
 Build the complete API and comparisons described in the layers on those same
 carriers: power functoriality and characters, highest-weight classification,
@@ -2009,9 +2016,9 @@ uniqueness, scalar degrees and the nonnegative-weight criterion over every field
 
 Use Layers 0–2 for Young diagrams/tableaux and Young symmetrizers, Layer 7 for
 finite Schur polynomials, the Frobenius characteristic and RSK, and
-Layer 8 for the two action images and double-centralizer theorem. The Schur
-image used in that theorem is the native Tau Ceti carrier, so neither
-construction requires a return dependency on the classification here. For
+§8.1's simultaneous decomposition for §2.3. The Schur
+image used in that decomposition is the native Tau Ceti carrier, so it
+requires no return dependency on the classification here. For
 horizontal strips use `TauCeti.hsymm_mul_diagramSchurPoly` directly
 (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Pieri.lean:231`).
 

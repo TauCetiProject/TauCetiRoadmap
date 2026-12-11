@@ -1959,7 +1959,7 @@ Use `ι_(X_H)ω=dH`, `g_t(v,w)=ω(v,J_t w)` for compatible `J_t`,
 `A_H(γ,D)=∫₀¹H_t(γ(t))dt+∫_Dω`, and
 `u_s+J_t(u_t−X_H)=0`. On smooth loops prove `dA_H(ξ)=∫ω(ξ,γ̇−X_H)` and the weak-L² identity `grad A_H=−J_t(γ̇−X_H)`: these are upward gradient cylinders. For any Hˢ realization, construct this differential expression with its derivative loss into H^(s−1); the differential expression has precisely this weak-metric and derivative-loss meaning. Both asymptotic limits are part of the carrier. The homological input is the positive end `x₊`, and the output is the negative end `x₋`. Write `μ(x,D)=−CZ_HF(x,D)` on the **same** symplectic path. Consequently a small positive plane rotation has μ=1, `μ(x,const)=ind_Morse(H,x)−n`, and a cap change `D′−D=A` gives `μ(x,D′)=μ(x,D)+2c₁(A)`. Prove this identity from the actual extending-frame clutching loop, whose winding in the old frame is `−c₁(A)`.
 
-On the actual aspherical overlap, where Γ=0, retain the path-level dictionary given by `v(s,t)=u(−s,−t)`, `H∨_t=−H_(−t)`, `J∨_t=J_(−t)` and reflected cap boundary parametrizations. The index identity is `CZ_HF(H∨,reflected cap)=−CZ_HF(H,cap)=μ_H`; the physical negative end of v is the positive-end input of u. These are the reflected equation, capped path and index identities. The chain-level comparison is a downstream submilestone of 7.C.4. After both complexes, counts, continuation maps and orientation lines exist, construct the quotient-then-negative-flow orientation reversal and the degree-dependent chain sign, if any, from the actual determinant and boundary exact sequences, then prove that the map intertwines reflected continuation. The standing comparison is on 𝓛₀X under asphericity alone. The resulting chain comparison is at H∨. The coefficient comparison is on Γ=0. μ remains a notation for the single supplied index. For the cylindrical linear model `D=∂s+B_s`, `B_s=J₀∂t+S_s`, apply F1.3 to `−B_s`: `ind D=SF(B)=−SF(−B)`. Check the scalar `B=tanh s` kernel `sech s`, cokernel 0, and index 1. Use the L² common-domain self-adjoint realization and the actual Lᵖ elliptic transport for `1<p<∞`; coefficient norm convergence, end invertibility and graph estimates are hypotheses of that application. The puncture formula in μ notation is `nχ(Σ)+2c₁^τ+Σ_positive μ−Σ_negative μ`. Use complex-oriented end reversal, stabilized matching exact sequences and determinant gluing; use the determinant exact sequences for kernels and cokernels. The constant-sphere adjoint comparison uses `deg K_(S²)=−2` and `c₁(TS²)=2` as different bundles.
+On the actual aspherical overlap, where Γ=0, retain the path-level dictionary given by `v(s,t)=u(−s,−t)`, `H∨_t=−H_(−t)`, `J∨_t=J_(−t)` and reflected cap boundary parametrizations. The index identity is `CZ_HF(H∨,reflected cap)=−CZ_HF(H,cap)=μ_H`; the physical negative end of v is the positive-end input of u. These are the reflected equation, capped path and index identities. The chain-level comparison is a downstream submilestone of 7.C.5b, after the 7.C.6 constructions. After both complexes, counts, continuation maps and orientation lines exist, construct the quotient-then-negative-flow orientation reversal and the degree-dependent chain sign, if any, from the actual determinant and boundary exact sequences, then prove that the map intertwines reflected continuation. The standing comparison is on 𝓛₀X under asphericity alone. The resulting chain comparison is at H∨. The coefficient comparison is on Γ=0. μ remains a notation for the single supplied index. For the cylindrical linear model `D=∂s+B_s`, `B_s=J₀∂t+S_s`, apply F1.3 to `−B_s`: `ind D=SF(B)=−SF(−B)`. Check the scalar `B=tanh s` kernel `sech s`, cokernel 0, and index 1. Use the L² common-domain self-adjoint realization and the actual Lᵖ elliptic transport for `1<p<∞`; coefficient norm convergence, end invertibility and graph estimates are hypotheses of that application. The puncture formula in μ notation is `nχ(Σ)+2c₁^τ+Σ_positive μ−Σ_negative μ`. Use complex-oriented end reversal, stabilized matching exact sequences and determinant gluing; use the determinant exact sequences for kernels and cokernels. The constant-sphere adjoint comparison uses `deg K_(S²)=−2` and `c₁(TS²)=2` as different bundles.
 
 **Checks.**
 - The reflected Hamiltonian on constant orbits: for an autonomous Morse `H` and a critical point
@@ -2111,9 +2111,9 @@ Prove the simultaneous Morse/Fredholm realization of this complete system, inclu
 
 ### 7.C.2b Raw individual continuation sections
 
-Construct fixed-end data `(H_(s,t),J_(s,t))` with compatible J, nondegenerate Floer ends and finite `∫sup_X|∂sH|`. Raw configuration/section bundles, vertical linearizations, Fredholm/evaluation maps and cap classes may retain those ends as unselected parameters. Their selected instantiation consumes the regular cylinder/end data and shared t-parametrized sphere-evaluation families constructed in 7.C.3. Fix those selected ends before selecting the individual continuation section. Vary H_s by genuine compactly supported smooth interior variations, together with J, preserving the selected tails.
+Construct fixed-end data `(H_(s,t),J_(s,t))` with compatible J, nondegenerate Floer ends and finite `∫sup_X|∂sH|`. Raw configuration/section bundles, vertical linearizations, Fredholm/evaluation maps and cap classes may retain those ends as unselected parameters. Vary H_s by genuine compactly supported smooth interior variations, together with J, preserving the fixed tails.
 
-*Needs:* 7.C.2; the selected ends of 7.C.3.
+*Needs:* 7.C.2.
 
 #### 7.C.2b(0) Raw cylinder homotopy and composition templates
 
@@ -2133,17 +2133,15 @@ The lists include all mixed parameter/domain/target derivatives, for both A and 
 
 For a countable dense local testing library e_ν set `w_ν=2^ν max(1,A₀(e_ν),…,A_ν(e_ν))`. Prove the ℓ¹(w_ν) series converges in C^∞_loc and in every controlled global seminorm, by applying the lower-semicontinuity bounds to its tails. Its closed-kernel quotient is a complete separable Banach space injected into smooth fields. Instantiate it first on the individual continuation cylinder with free compact interior δH_s and A directions. Using `J(A)=exp(A)J_base exp(−A)`, prove the finite-order chain-rule and Sobolev–Moser estimates for composition with every controlled configuration map, including evaluation, trace and parameter derivatives. These estimates establish the universal section and projection maps C^ℓ on each declared configuration window from the stated linear coefficient controls. The synthesis seminorms are the stated linear coefficient and linear operator controls. Require A to lie in the symplectic Lie algebra and satisfy AJ_base=−J_base A. Then exp(A) is symplectic and J(A)=exp(A)J_base exp(−A) is compatible; prove the compatible-J local chart and the uniform metric bounds on the specified small chart balls. Expanding the Hamiltonian curvature gives `sup_p∫_Σ sup_X|R_(K+δK)−R_K|≤C₁‖e‖+C₂‖e‖²`: the quadratic bracket is bounded by the global first-target-derivative supremum times its L¹ domain integral, and background brackets and d_ΣδK by the stated linear controls. This proves the global bound on tails and necks with the fixed metrics. The face-free construction uses only these coefficient/global norms.
 
-Build the individual continuation universal section and its simple-sphere/marked-incidence families at the actual attachment structures J_(s,t), together with their shared core and matching evaluations. On each fixed end J_(s,t)=J_t, use the previously selected t-parametrized sphere/evaluation families: attachments with equal t share that same J_t even if their s coordinates differ. Vary the continuation core only in its allowed interior directions and make its evaluations transverse to these fixed end families. In free regions apply the conditional grouped theorem below with its actual domain-localized variations. Sphere tuples allow repeated classes and have pairwise-distinct simple images in the reduced incidence problem. Prove the combined adjoint range, finite F0 budgets, matching transversality and simple-image reductions; constant core solutions are detected by δH_s, while spheres receive no δH_s variation. Select simultaneously on countable class/energy/index/attachment windows. The s-independent identity has its separate invertible stationary operator with identical nondegenerate ends. These selected individual constructions precede homotopy/composition faces and retain the end incidence data in all subsequent restrictions.
-
 For a domain-dependent Hamiltonian one-form `K=K_s ds+K_t dt`, define `X_K` componentwise with `ι_Xω=dH`. Set `{F,G}=ω(X_F,X_G)` and `R_K=∂sK_t−∂tK_s−{K_s,K_t}`. Derive `E_K=∫ω(u_s−X_(K_s),u_t−X_(K_t))=∫u*ω+∫∂ K(u)−∫R_K(u)dsdt` for `(du−X_K)^(0,1)=0`. With capped ends it gives the corresponding action/class identity; for K=H_sdt it is the displayed continuation formula. Prove uniform `∫sup_X|R_K|` bounds on each declared compact parameter window, including neck/stretching/cutoff ranges and the admissible perturbations, with actual end actions/periods and compact target giving the necessary energy cutoffs. Include domain-dependent K variations in this curvature budget.
 
 *Needs:* 7.C.2b; HeegaardFloer F0 (Sobolev budgets).
 
 #### 7.C.2b(ii) Raw PSS sections with common poles
 
-Use two fixed globally parametrized planes with Morse pole z=0 and Floer puncture at infinity. Fix their complex coordinates, tangent frames and cylindrical end coordinates once. In the positive-end chart write z=exp(2π(s+it)), and in the negative-end chart z=exp(−2π(s+it)); use the corresponding fixed inversion coordinates at infinity. On the positive plane take β₊H_tdt, zero near 0 and equal to H_tdt on its Floer end; use the corresponding negative-end cutoff on the negative plane. Prescribe K=0 and a common domain-independent compatible J_pole=J₀ on fixed discs at both poles, treating J₀ as unselected data at this raw stage. Pair compatible domain-dependent J outside these discs with genuine interior/core/neck Hamiltonian one-form variations δK, zero on the pole discs and fixed Floer tails. Each nonsphere plane of every matching configuration has its own nonempty free δK region. Construct the raw Banach fibre-product sections with the outgoing negative-gradient Morse ray to q on `[0,∞)` and incoming ray from p on `(−∞,0]`, capped ends and evaluation maps. For a single fixed basic datum, the pre-incidence Fredholm indices are n+μ(x̃₊) and n−μ(x̃₋), giving μ(x̃₊)−(ind q−n) and (ind p−n)−μ(x̃₋) after incidence, with all class and parameter corrections. The selected instantiation of these raw planes uses the earlier regular Floer ends and their full t-parametrized sphere-incidence/evaluation data from 7.C.3, together with the independently selected pole datum J₀. This selection occurs before regular plane data or inverse-family true faces are chosen.
+Use two fixed globally parametrized planes with Morse pole z=0 and Floer puncture at infinity. Fix their complex coordinates, tangent frames and cylindrical end coordinates once. In the positive-end chart write z=exp(2π(s+it)), and in the negative-end chart z=exp(−2π(s+it)); use the corresponding fixed inversion coordinates at infinity. On the positive plane take β₊H_tdt, zero near 0 and equal to H_tdt on its Floer end; use the corresponding negative-end cutoff on the negative plane. Prescribe K=0 and a common domain-independent compatible J_pole=J₀ on fixed discs at both poles, treating J₀ as unselected data at this raw stage. Pair compatible domain-dependent J outside these discs with genuine interior/core/neck Hamiltonian one-form variations δK, zero on the pole discs and fixed Floer tails. Each nonsphere plane of every matching configuration has its own nonempty free δK region. Construct the raw Banach fibre-product sections with the outgoing negative-gradient Morse ray to q on `[0,∞)` and incoming ray from p on `(−∞,0]`, capped ends and evaluation maps. For a single fixed basic datum, the pre-incidence Fredholm indices are n+μ(x̃₊) and n−μ(x̃₋), giving μ(x̃₊)−(ind q−n) and (ind p−n)−μ(x̃₋) after incidence, with all class and parameter corrections.
 
-*Needs:* 7.C.2b(i); 7.C.1a; the selected ends of 7.C.3.
+*Needs:* 7.C.2b(i); 7.C.1a.
 
 #### 7.C.2b(iii) Unselected comparison-domain templates
 
@@ -2175,9 +2173,9 @@ Choose one domain-independent compatible smooth J₀ for the simple-sphere finit
 
 *Needs:* 7.C.2b(v); HeegaardFloer F2.6d; 7.C.1a.
 
-#### 7.C.2b(vii) PSS face-free Banach carrier and basic selection
+#### 7.C.2b(vii) PSS face-free Banach carrier
 
-Instantiate the testing-series/closed-kernel synthesis separately on the raw planes, using the space of smooth Hamiltonian one-forms Ω¹(Σ;C^∞(X)) with the specified pole/end restrictions, compatible-J chart directions and the actual finite F0 budgets. Use each plane's independent free δK directions and compatible-J chart directions zero on the fixed pole discs and Floer tails. Use the plane metrics and end weights in every mixed coefficient supremum and weighted L^q norm specified above, for both A and δK, with the actual plane finite F0 section/evaluation/projection lists. Retain the global curvature controls and derive the plane allowance `sup_p∫_Σ sup_X|R_(K+δK)−R_K|≤C₁‖e‖+C₂‖e‖²`. This is an independent face-free plane instance. Prove local detection, lower semicontinuity, complete separable synthesis and the section/evaluation differentiability budgets in this named plane instance. With the independent J₀ strata and the earlier selected regular Floer ends/t-parametrized sphere-evaluation families fixed, prove universal plane evaluation submersivity using free interior δK, the adjoint matching equations and unique continuation; this includes constant planes where J variation vanishes. Select positive/negative plane data and their two pole/matching evaluations transverse to the fixed J₀ sphere/Morse strata. At fixed Floer-tail attachments use the selected J_t families, grouping all equal-t attachments even at different s values; use the free core directions to obtain the required transversality to those fixed families. At free nonpole attachments construct the actual grouped J_z sphere/evaluation problems with only their allowed variations. Prove the matching and collision laws with the prescribed pole/end restrictions. Thus plane selection, its node matching and its sphere-incidence outputs are actual theorems before inverse-family faces are formed.
+Instantiate the testing-series/closed-kernel synthesis separately on the raw planes, using the space of smooth Hamiltonian one-forms Ω¹(Σ;C^∞(X)) with the specified pole/end restrictions, compatible-J chart directions and the actual finite F0 budgets. Use each plane's independent free δK directions and compatible-J chart directions zero on the fixed pole discs and Floer tails. Use the plane metrics and end weights in every mixed coefficient supremum and weighted L^q norm specified above, for both A and δK, with the actual plane finite F0 section/evaluation/projection lists. Retain the global curvature controls and derive the plane allowance `sup_p∫_Σ sup_X|R_(K+δK)−R_K|≤C₁‖e‖+C₂‖e‖²`. This is an independent face-free plane instance. Prove local detection, lower semicontinuity, complete separable synthesis and the section/evaluation differentiability budgets in this named plane instance.
 
 *Needs:* 7.C.2b(i)–(vi).
 
@@ -2319,8 +2317,6 @@ In the positive-monotone branch, prove the stationary Chern-one attachment exclu
 
 In the c₁-zero branch the simple-sphere evaluation with its mark/time has codimension 4 in X×S¹, and an index-k nonstationary quotient with attachment has dimension k+1, giving k−3; the stationary incidence has dimension−3. Prove the joint transversality, simple-image/cover reductions and absence of these strata at k≤2.
 
-For individual continuation and relative parameter families construct their own simple-sphere and marked-incidence section problems frozen at the actual attachment structures J_(s,t) and J_(p,s,t). Include core, marked sphere and matching equations with shared variations, class tuples with repetition and pairwise-distinct simple-image chains, constant-core cases, simple-image/cover reductions and the actual total parameter dimensions. The selected individual continuation problem supplies its J_(s,t) output; relative families supply their J_(p,s,t) theorem through their own face-flat carrier and already-selected true-face incidence data. Joint selection and those face compatibility laws precede the corresponding branch exclusions and signed boundaries. PSS uses its already-constructed J₀ pole strata and actual frozen J_z problems. These are the distinct parameter/PSS incidence and exclusion constructions. On every fixed end/tail restriction the earlier selected J_t sphere/evaluation families supply regularity, with equal-t attachments grouped regardless of s. Only free core structures vary in these later problems. Actual relative selection uses this fixed end output and previously regular true-face incidence data before proving its branch exclusion.
-
 
 **Checks.**
 - Positive monotonicity: a nonconstant `J`-sphere has `ω(A) > 0`, hence `c₁(A) ≥ 1`, and
@@ -2373,7 +2369,7 @@ Prove emptiness using the shared-J incidence theorem, the full-tree class accoun
   contracting it leaves the transverse intersection `Wᵘ(p) ∩ Wˢ(p) = {p}` of dimensions `k` and
   `2n − k`, a single point.
 
-*Needs:* 7.C.2b(vi); 7.C.3; 7.C.1a; 7.C.2a.
+*Needs:* 7.C.2b(vi); 7.C.3; 7.C.8; 7.C.1a; 7.C.2a.
 
 ### 7.C.3b Floer inverse through one nodal correspondence
 
@@ -2397,7 +2393,7 @@ The true endpoint data and finite-energy gluing estimates are inputs to relative
   `t₊ ≡ t₋ (mod 1)` and `s₊ − s₋ = (log τ)/2π`, which tends to `−∞` as `τ → 0`: the nodal end is
   the infinite-neck limit, the positive boundary of the interval oriented by decreasing `τ`.
 
-*Needs:* 7.C.3a; 7.C.2a; 7.C.2; Piunikhin–Salamon–Schwarz §4.
+*Needs:* 7.C.3a; 7.C.8; 7.C.2a; 7.C.2; Piunikhin–Salamon–Schwarz §4.
 
 ### 7.C.3c Face-flat relative perturbations
 
@@ -2424,15 +2420,15 @@ Per branch, continuation/homotopy, PSS and inverse-endpoint geometric boundaries
   boundary the broken pairs of indices `(1, 1)`; the index-`0` stationary cylinders at the orbits
   are the trivial levels removed by their equivalence, not rigid counts.
 
-*Needs:* 7.C.3a–b; 7.C.2b; Salamon §3.3.
+*Needs:* 7.C.3a–b; 7.C.2b; 7.C.8; Salamon §3.3.
 
 ### 7.C.4 Coherent counts and continuation
 
 Work first over 𝔽₂, then use the shared cap/determinant/Morse orientation lines of 7.C.2a for integer counts and outward-first broken boundaries. Use its quotient-then-negative-flow ordering and explicit parameter/end-reversal laws; convert a translation-first auxiliary formula by the specified (−1)^(dim quotient) factor. Extend counts by actual scalar maps to each commutative ground ring R. Orientation generators give matrices and their changes give explicit diagonal sign maps.
 
-For each fixed generator pair and recapping class define the rigid index-one quotient count coefficient with the ordered orientation lines. First prove its geometric finite-below support in 7.C.6 and assemble the degree−1 matrix d over that branch’s ring. The signed index-two fixed-class boundary then gives d²=0, with sums interpreted through the proved support/convolution theorem. For previously selected individual continuation data retain the energy formula
+For each fixed generator pair and recapping class define the rigid index-one quotient count coefficient with the ordered orientation lines. For previously selected individual continuation data retain the energy formula
 `E=A_(H₊)(x̃₊)−A_(H₋)(x̃₋)−∫∂sH(s,t,u)`,
-count the compact rigid index-zero sections on their parametrized domain at each cap/class, prove their own support and assemble the degree-zero continuation matrix after the differential’s coefficient module exists. Constant data give the stationary identity through its actual inverse/orientation comparison. Homotopy/composition true-face selection uses those earlier geometric sections; its fixed-class boundary theorem and support construct the degree-one homotopy matrices. Only after all participating matrices exist prove chain-map, composition, independence and inverse equations in the branch ring. Derive actual Hofer cutoff shifts, cap equivariance and support bounds from the raw energy and count geometry; no completed identity is a support premise.
+and count the compact rigid index-zero sections on their parametrized domain at each cap/class. Constant data give the stationary identity through its actual inverse/orientation comparison. Homotopy/composition true-face selection uses those earlier geometric sections. Derive actual Hofer cutoff shifts, cap equivariance and support bounds from the raw energy and count geometry; no completed identity is a support premise.
 
 
 **Checks.**
@@ -2440,16 +2436,8 @@ count the compact rigid index-zero sections on their parametrized domain at each
   nondecreasing from `0` to `δ` and a critical point `x` of `H` with constant cap, `E = 0`,
   `A_{H₊}(x̃) − A_{H₋}(x̃) = δ` and `∫∫ ∂_s H = δ`, so the formula holds; the opposite sign of the
   last term would give `0 = 2δ`.
-- On `ℂP¹` with a `C²`-small Morse `H` with two critical points, constant caps give `μ = −1` and
-  `μ = 1`, and recapping by the line class adds `2c₁ = 4`, so every capped generator has odd
-  degree and `d`, of degree `−1`, vanishes: one copy of `R` in each degree `≡ ±1 (mod 4)`, the
-  cyclic formula of 7.C.
-- Constant continuation data count the stationary cylinders with sign `+1`, so the continuation
-  map is the identity. With sign `−1` it would be `−Id`, and composing the constant data with
-  itself would give `Id ≃ −Id`, that is, twice the identity nullhomotopic, false over `ℤ` for
-  nonzero homology.
 
-*Needs:* 7.C.2a; 7.C.3c; the support theorems of 7.C.6; Salamon §3.4.
+*Needs:* 7.C.2a; 7.C.3c; 7.C.8; Salamon §3.4.
 
 ### 7.C.5 Small autonomous trajectories and the later Morse specialization
 
@@ -2513,11 +2501,13 @@ In the nonzero positive-monotone Laurent lane, write HF_i^cyc for homology after
   torsion-free, hence flat over `ℤ`; over a general `R` the flatness of `Λ_R` over `R` is the
   base-change hypothesis named here, and it is not automatic.
 
-*Needs:* 7.C.3a–c; 7.C.4; 7.C.6; Layer 7 item 4 (the standing comparison on the overlap); Piunikhin–Salamon–Schwarz §4.
+*Needs:* 7.C.3a–c; 7.C.4; 7.C.6; 7.C.8; Layer 7 item 4 (the standing comparison on the overlap); Piunikhin–Salamon–Schwarz §4.
 
 ### 7.C.6 Geometric support, finite Laurent and completed matrices
 
 Apply MorseNovikov N1 with ν=−ω:Γ→ℝ only after the geometric support hypotheses are proved. For output recapping B the matched-cap energy is `E=A_H(x̃₊)−A_H(x̃₋)+ν(B)`; continuation, PSS, nodal and homotopy versions retain their actual global error bounds. At a fixed ν cutoff use their own energy-cutoff compactness and rigid-dimensional exclusion of nontrivial breaking/bubbling/parameter-boundary limits to prove finitely many rigid coefficients below that cutoff, including dense period image. These inputs are the geometric sections, fixed-class oriented boundaries where needed and cap/index data, not completed chain equations. First prove cylinder/individual-continuation/relative-cylinder support; separately prove PSS/nodal/both-inverse-homotopy support with their own endpoint/Morse/parameter data. Construct the actual finite-orbit modules, reference-cap coordinates and diagonal monomial changes. Build the differential and all participating maps/homotopies as supported matrices in their concrete ring, then read the finite geometric boundary identities as matrix equations using N1’s finite-below convolution. Aggregate support is an export of the independent concrete support results.
+
+For the counts of 7.C.4: first prove the geometric finite-below support of the rigid index-one quotient counts and assemble the degree−1 matrix d over that branch’s ring. The signed index-two fixed-class boundary then gives d²=0, with sums interpreted through the proved support/convolution theorem. For the individual continuation counts prove their own support and assemble the degree-zero continuation matrix after the differential’s coefficient module exists. The fixed-class boundary theorem of the homotopy/composition true faces and its support construct the degree-one homotopy matrices. Only after all participating matrices exist prove chain-map, composition, independence and inverse equations in the branch ring.
 
 
 **Checks.**
@@ -2531,6 +2521,14 @@ Apply MorseNovikov N1 with ν=−ω:Γ→ℝ only after the geometric support hy
 - Products need the support condition: `Σ_{m ≥ 0} t^{mA}` times `Σ_{m ≥ 0} t^{−mA}` would have
   coefficient `Σ_m 1` at `t⁰`, which is undefined, whereas for supported matrices every
   coefficient of a product is a finite sum.
+- On `ℂP¹` with a `C²`-small Morse `H` with two critical points, constant caps give `μ = −1` and
+  `μ = 1`, and recapping by the line class adds `2c₁ = 4`, so every capped generator has odd
+  degree and `d`, of degree `−1`, vanishes: one copy of `R` in each degree `≡ ±1 (mod 4)`, the
+  cyclic formula of 7.C.
+- Constant continuation data count the stationary cylinders with sign `+1`, so the continuation
+  map is the identity. With sign `−1` it would be `−Id`, and composing the constant data with
+  itself would give `Id ≃ −Id`, that is, twice the identity nullhomotopic, false over `ℤ` for
+  nonzero homology.
 
 *Needs:* MorseNovikov N1; 7.C.1(i); 7.C.3–7.C.4; Salamon §3.7; Hofer–Salamon §4.
 
@@ -2684,6 +2682,18 @@ Export the cap/seam/index dictionaries, rigid counts, specified continuation map
 
 *Needs:* 7.C.0–7.C.6h.
 
+### 7.C.8 Selected individual continuation sections and basic plane data
+
+The selected instantiation of the raw individual continuation sections of 7.C.2b consumes the regular cylinder/end data and shared t-parametrized sphere-evaluation families constructed in 7.C.3. Fix those selected ends before selecting the individual continuation section.
+
+Build the individual continuation universal section and its simple-sphere/marked-incidence families at the actual attachment structures J_(s,t), together with their shared core and matching evaluations. On each fixed end J_(s,t)=J_t, use the previously selected t-parametrized sphere/evaluation families: attachments with equal t share that same J_t even if their s coordinates differ. Vary the continuation core only in its allowed interior directions and make its evaluations transverse to these fixed end families. In free regions apply the conditional grouped theorem of 7.C.2b(iv) with its actual domain-localized variations. Sphere tuples allow repeated classes and have pairwise-distinct simple images in the reduced incidence problem. Prove the combined adjoint range, finite F0 budgets, matching transversality and simple-image reductions; constant core solutions are detected by δH_s, while spheres receive no δH_s variation. Select simultaneously on countable class/energy/index/attachment windows. The s-independent identity has its separate invertible stationary operator with identical nondegenerate ends. These selected individual constructions precede homotopy/composition faces and retain the end incidence data in all subsequent restrictions.
+
+The selected instantiation of the raw planes of 7.C.2b(ii) uses the earlier regular Floer ends and their full t-parametrized sphere-incidence/evaluation data from 7.C.3, together with the independently selected pole datum J₀ of 7.C.2b(vi). This selection occurs before regular plane data or inverse-family true faces are chosen. On the face-free plane instance of 7.C.2b(vii): With the independent J₀ strata and the earlier selected regular Floer ends/t-parametrized sphere-evaluation families fixed, prove universal plane evaluation submersivity using free interior δK, the adjoint matching equations and unique continuation; this includes constant planes where J variation vanishes. Select positive/negative plane data and their two pole/matching evaluations transverse to the fixed J₀ sphere/Morse strata. At fixed Floer-tail attachments use the selected J_t families, grouping all equal-t attachments even at different s values; use the free core directions to obtain the required transversality to those fixed families. At free nonpole attachments construct the actual grouped J_z sphere/evaluation problems with only their allowed variations. Prove the matching and collision laws with the prescribed pole/end restrictions. Thus plane selection, its node matching and its sphere-incidence outputs are actual theorems before inverse-family faces are formed.
+
+For individual continuation and relative parameter families construct their own simple-sphere and marked-incidence section problems frozen at the actual attachment structures J_(s,t) and J_(p,s,t). Include core, marked sphere and matching equations with shared variations, class tuples with repetition and pairwise-distinct simple-image chains, constant-core cases, simple-image/cover reductions and the actual total parameter dimensions. The selected individual continuation problem supplies its J_(s,t) output; relative families supply their J_(p,s,t) theorem through their own face-flat carrier and already-selected true-face incidence data. Joint selection and those face compatibility laws precede the corresponding branch exclusions and signed boundaries. PSS uses its already-constructed J₀ pole strata and actual frozen J_z problems. These are the distinct parameter/PSS incidence and exclusion constructions. On every fixed end/tail restriction the earlier selected J_t sphere/evaluation families supply regularity, with equal-t attachments grouped regardless of s. Only free core structures vary in these later problems. Actual relative selection uses this fixed end output and previously regular true-face incidence data before proving its branch exclusion.
+
+*Needs:* 7.C.2b; 7.C.3.
+
 ### 7.G Fixed-point Floer theory of a symplectomorphism on a closed spherically aspherical target
 
 This branch builds the Floer theory of an arbitrary symplectomorphism `ψ` of a closed connected `X` with `ω` and `c₁` zero on spherical classes; Layer 7.T consumes its seamed carrier and local analytic comparisons. It is the only Lagrangian construction of this roadmap (the graph and diagonal strip folding below); the general Lagrangian and polygon operations stay with FukayaTheory.
@@ -2706,10 +2716,10 @@ Construct J/K continuation with fixed nondegenerate ends, actual energy/support 
   completion is genuinely needed, while `Γ = 0` for the contractible sector of 7.C. A loop of
   constant sections `γ_s ≡ x_s` sweeps only the circle `s ↦ x_s` in `T²` and has `I_ω = 0`.
 
-*Needs:* Layer 6 item 1; Layer 7 items 1–2; 7.C.1–7.C.4 (cylinder analysis, continuation and
-support, instantiated with the seam); 7.C.2 (the linear seam application and the Hamiltonian
-untwisting); MorseNovikov N1; HeegaardFloer F1 (the relative index and determinant); Layer 2
-item 1; Lee I §3.1.
+*Needs:* Layer 6 item 1; Layer 7 items 1–2; 7.C.1–7.C.4 and 7.C.6 (cylinder analysis,
+continuation and support, instantiated with the seam); 7.C.2 (the linear seam application and
+the Hamiltonian untwisting); MorseNovikov N1; HeegaardFloer F1 (the relative index and
+determinant); Layer 2 item 1; Lee I §3.1.
 
 ### 7.T Floer–Novikov torsion and its periodic-flow correction
 

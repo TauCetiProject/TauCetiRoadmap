@@ -63,9 +63,9 @@ Mathlib and Tau Ceti, with the auxiliary definitions needed to state them. It is
 Each target's *Lean:* line identifies its statement or auxiliary definitions there; *Lean:* none
 means that the target is specified in this README. Checks are mathematical examples in prose.
 The RG2.0 analytic chart suppliers precede RG2.4 local integration,
-which is an input to AA.1.5 and AA.2.2. The AA layers are built in order, with the
-number-field level definitions of AA.5.2 accompanying AA.1.5's local factors; their
-quotient applications follow AA.4. AA.0 is the Borel
+which is an input to §1.5 and §2.2. The AA layers are built in order, with the
+number-field level definitions of §5.2 preceding §5.5's local factors; their
+quotient applications follow Layer 4. Layer 0 is the Borel
 structure of a restricted product, the convergent rescaling of the restricted Haar products of
 AnalyticNumberTheoryPartII §5.3f, and the Haar measures of the adeles and ideles; everything
 measure-theoretic later is an instance of it. AA.1 takes the adelic points of a Hopf algebra
@@ -85,9 +85,9 @@ AA.4 is approximation, neatness, level quotients, Hecke maps and the residual qu
 Ono's formula for tori, strong approximation for finite sets of places that need not contain
 the archimedean ones, and class-set integration on groups compact at infinity. AA.5 works the
 conventions out on `GL_1`, `GL_2` over `ℚ` and definite quaternion groups. In *Needs* clauses,
-`AA.k.n` is a subsection of this roadmap, a slug in italics such as
-*local-haar-character* is the target of that name, and roadmap layers are cited as in the supplier
-contracts.
+`AA.k.n` and a bare `§k.n` are subsections of this roadmap, a slug
+in italics such as *local-haar-character* is the target of that name, and roadmap layers are
+cited as in the supplier contracts.
 
 ## Conventions
 
@@ -739,8 +739,8 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   *Lean:* none; specified in the README only.
 - **Archimedean points are a Lie group with finitely many components.** Let `𝐇` be an affine
   algebraic group over `ℝ` with finitely generated Hopf algebra, and give `𝐇(ℝ)` the evaluation
-  topology of AA.1.1; for `G` over a number field `F` this covers `G(F_∞) = (Res_{F/ℚ} G)(ℝ)`
-  through AA.1.4. Prove that a closed embedding `𝐇 ↪ GL_N` over `ℝ` (one exists for every affine
+  topology of §1.1; §1.7 carries this to `G(F_∞)` for `G` over a number field `F`. Prove that a
+  closed embedding `𝐇 ↪ GL_N` over `ℝ` (one exists for every affine
   algebraic group of finite type, ReductiveGroups, layer 1) identifies `𝐇(ℝ)` with a closed
   subgroup of `GL_N(ℝ)`, the point topology being the subspace topology from the matrix
   entries and the inverse determinant (Tau Ceti
@@ -753,7 +753,7 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   component `𝐇(ℝ)⁰` is an open subgroup of finite index. The finiteness is Whitney's theorem on
   the components of a real algebraic set, applied to the image of `𝐇(ℝ)` under
   `g ↦ diag(g, det(g)⁻¹)`, a Zariski closed subgroup of `SL_{N+1}(ℝ)` ([Witte Morris], Theorem
-  A4.6, p. 435). *Needs:* AA.1.1; AA.1.4;
+  A4.6, p. 435). *Needs:* §1.1;
   ReductiveGroups, layer 1 (the embedding theorem); Tau Ceti
   `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`,
   `TauCeti.GeneralLinear.pointsContinuousMulEquiv`,
@@ -1039,34 +1039,6 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   AA.1.2; AA.1.5.
   *Lean:* none; specified in the README only.
 
-- **Local factors of number-field congruence levels.** (*local-congruence-levels*)
-  Let `F` be a number field, `N ≠ 0` an ideal of `𝒪_F`, and `v` an explicitly specified
-  finite place. Extend matrices in `GL₂(F_v)` by the identity away from `v`, giving a
-  continuous homomorphism `ι_v : GL₂(F_v) → GL₂(𝔸_{F,f})`. Define the local level-zero,
-  level-one and principal levels as the subgroup comaps of AA.5.2's number-field levels
-  along `ι_v`. Prove that they are compact open and have the entry descriptions
-  `c ∈ N𝒪_v`, respectively `c ∈ N𝒪_v, d−1 ∈ N𝒪_v`, respectively every entry of `g − I₂`
-  in `N𝒪_v`, in each case inside `GL₂(𝒪_v)`. Prove that the global level-one group is the product of
-  these local subgroups, with full `GL₂(𝒪_v)` at `v ∤ N`, and similarly for the other
-  two levels. This is an entrywise deduction from the restricted-product comparison and
-  AA.5.2's completed-ideal comparison; no choice of a place above a rational prime occurs
-  ([Milne], §4, p. 42, congruence subgroups; [Borel], §1.7, p. 8, product levels).
-  *Needs:* AA.1.2; AA.5.2 *number-field-congruence-levels*; GlobalNumberFields, layer 4; Tau Ceti
-  `TauCeti.PointTopology.isOpenEmbedding_mapValue_integer`,
-  `TauCeti.PointTopology.isCompact_range_mapValue_integer` (compact open integral points);
-  Tau Ceti `TauCeti.HopfAlgebra.congruenceSubgroup` and
-  `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff` (congruence kernels and their entrywise
-  form).
-  *Lean:* none; specified in the README only.
-
-  **Checks.**
-  - If `N = 𝒪_F`, all three local subgroups are `GL₂(𝒪_v)`.
-  - If `v ∤ N`, the local factor is full even when the level is proper elsewhere.
-  - If `N𝒪_v = ϖ_vⁿ𝒪_v` with `n > 0`, the upper unipotent with entry `1` belongs
-    to the level-one group but not the principal level; the lower unipotent with entry `1`
-    belongs to neither.
-  - Two distinct places above the same rational prime have independent local factors.
-
 ### 1.5a Lattice stabilizers
 
 In this subsection `F` is a number field, `G = Spec H` an affine algebraic group over `F` with `H`
@@ -1154,8 +1126,7 @@ every finite place, put `Stab_G(M) = {g ∈ G(𝔸_{F,f}) : ρ(g_v)M_v = M_v for
   - for `G = GL_n`, under the matrix comparison of AA.1.4, `ι_v` is Tau Ceti
     `IsDedekindDomain.FiniteAdeleRing.ofAdicCompletionGL`, the matrix with component `g` at `v`
     and `I_n` at every other finite place, and `p_v` is the map of entries along
-    `IsDedekindDomain.FiniteAdeleRing.proj`; for `n = 2` it is the map `ι_v` of
-    *local-congruence-levels*.
+    `IsDedekindDomain.FiniteAdeleRing.proj`.
 
   This is an owned deduction. Extensionality is injectivity of `𝔸_{F,f} → ∏_w F_w`, applied to
   each value `x(h)`; the identities and the homomorphism property follow by comparing components;
@@ -1327,6 +1298,16 @@ every finite place, put `Stab_G(M) = {g ∈ G(𝔸_{F,f}) : ρ(g_v)M_v = M_v for
   - With `p_v(U)` in place of `U_v` the coset map is not well defined: for the `G_m` level `U` of
     the Checks above, `−1 ∈ p_3(U)` while `ι_3(−1) U ≠ U`.
 
+### 1.7 Archimedean points over a number field
+
+- **Archimedean points of a group over a number field.** For an affine algebraic group `G` over
+  a number field `F` with finitely generated Hopf algebra, *Archimedean points are a Lie group
+  with finitely many components* (§1.2) covers `G(F_∞) = (Res_{F/ℚ} G)(ℝ)` ([Borel], §1.4, (2),
+  p. 8) through §1.4: applied to `Res_{F/ℚ} G`, its conclusions hold for `G(F_∞)`. *Needs:* §1.2
+  (*Archimedean points are a Lie group with finitely many components*); §1.4 (restriction of
+  scalars).
+  *Lean:* none; specified in the README only.
+
 ### Examples
 
 `G_a(𝔸_F)` is `𝔸_F` and `G_m(𝔸_F)` is the idele group, with their finite parts the restricted
@@ -1338,7 +1319,7 @@ over `ℚ` has closed image of infinite index that is not open. `Res_{ℚ(i)/ℚ
 ### Dependencies
 
 Layer AA.0; Tau Ceti's Hopf-algebra points, point topology, concrete-group comparisons, Weil
-restriction, adelic base change and congruence subgroups; ReductiveGroupsPartII, RG2.1 and RG2.4;
+restriction and adelic base change; ReductiveGroupsPartII, RG2.1 and RG2.4;
 GlobalNumberFields, layers 4, 5, 6 and 8; RepresentationTheory/LieGroups, layers 2 and 9;
 ReductiveGroups, layers 1 and 7; Mathlib's lattices in vector spaces (`Submodule.IsLattice`),
 for AA.1.5a. §1.6 also uses ReductiveGroupsPartII §RG2.3.1 for
@@ -3275,13 +3256,13 @@ in the standard integral level.
   that for compact open `U′ ≤ U`, `levelArithmetic x U′` has finite
   index in `levelArithmetic x U`;
   for all `x, x′` and compact open `U, U′` the groups `Γ_{x,U}`
-  and `Γ_{x′,U′}` are commensurable ([Milne], Lemma 5.13, p. 57). *Needs:* AA.1.3; AA.1.5; AA.1.2.
+  and `Γ_{x′,U′}` are commensurable ([Milne], Lemma 5.13, p. 57).
   These groups are arithmetic by the preceding compact-open comparison. Discreteness needs
   only compactness of `U`; the finite-index and
   commensurability applications here use compact open levels.
   KleinianGroups, Layer 3, `isDiscrete_bianchi`
   states the imaginary-quadratic Bianchi special case, reconciled with this theorem by the
-  integral-level and finite-centre adapter in **Downstream consumers**.
+  integral-level and finite-centre adapter in **Downstream consumers**. *Needs:* §1.3; §1.5; §1.2.
   *Lean:* `Reduction.levelArithmetic` (the subgroup used to define neat levels).
 
   **Checks.**
@@ -5744,14 +5725,13 @@ preceding layers; each item is a target with its own locator.
   `Ô_F → R` carrying `NÔ_F` into an ideal `J` carry these entry conditions to their
   counterparts modulo `J`; for `K(N)` this is
   `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapValue`. Prove compactness, openness, the
-  inclusions `K(N) ≤ K₁(N) ≤ K₀(N)`, the inclusion of each `M`-level in the
-  corresponding `N`-level whenever `M ⊆ N`,
-  and the local comap and product formulas of AA.1.5. For `K(N)`, openness in `GL₂(Ô_F)` is
+  inclusions `K(N) ≤ K₁(N) ≤ K₀(N)`, and the inclusion of each `M`-level in the
+  corresponding `N`-level whenever `M ⊆ N`. For `K(N)`, openness in `GL₂(Ô_F)` is
   `TauCeti.HopfAlgebra.isOpen_congruenceSubgroup`, `NÔ_F` being open in `Ô_F` for `N ≠ 0`
   (it is `∏_v N𝒪_v`, with `N𝒪_v = 𝒪_v` for the cofinitely many `v ∤ N`), and `K(M) ≤ K(N)` for
   `M ⊆ N` is
-  `TauCeti.HopfAlgebra.congruenceSubgroup_mono`; `K₀(N)`, `K₁(N)`, the completed-ideal comparison
-  and the local formulas are this roadmap's. No generator of `N` is chosen.
+  `TauCeti.HopfAlgebra.congruenceSubgroup_mono`; `K₀(N)`, `K₁(N)` and the completed-ideal
+  comparison are this roadmap's. No generator of `N` is chosen.
   These levels extend the congruence-subgroup convention of [Milne], §4, p. 42, and
   the product-level topology of [Borel], §1.7, p. 8.
   *Needs:* GlobalNumberFields, layer 4, finite adeles; Mathlib ideal factorization and
@@ -6043,7 +6023,7 @@ preceding layers; each item is a target with its own locator.
   lifts to one with entries in `𝒪_v` at `v | N` and equal to `I₂` at `v ∤ N`; its determinant is
   a unit at `v | N` because `N𝒪_v` lies in the maximal ideal.
 
-  *Needs:* §1.5; §5.2; Mathlib
+  *Needs:* §1.5; §5.2; §5.5; Mathlib
   `Ideal.quotientInfRingEquivPiQuotient`; Tau Ceti `TauCeti.GL2K0`, `TauCeti.GL2K1`,
   `IsDedekindDomain.FiniteAdeleRing.principalLevel`,
   `IsDedekindDomain.FiniteAdeleRing.level1`, `IsDedekindDomain.FiniteAdeleRing.level0`,
@@ -6096,7 +6076,7 @@ preceding layers; each item is a target with its own locator.
   `L = K₀(𝔮^t𝒪_𝔮)`, `t ≥ 1`.
   The adelic statements and the decomposition into left cosets are this target.
 
-  *Needs:* §§1.5–1.6; §5.2; Tau Ceti
+  *Needs:* §§1.5–1.6; §5.2; §5.5; Tau Ceti
   `TauCeti.diagGL_mul_map_mul_inv_mem_map_GL2K0_iff`,
   `TauCeti.diagGL_mul_map_mul_inv_mem_map_GL2K1_iff`, `TauCeti.GL2K0.index_maximalIdeal_pow`,
   `TauCeti.doubleCoset_diagGL_eq_iUnion_rightCoset_lowerTriRep_union_rightCoset`,
@@ -6265,6 +6245,38 @@ preceding layers; each item is a target with its own locator.
   - With `GL₂(ℚ)` in place of `GL₂(ℚ)^+`, the level `K(3)` would have the single class
     `(ℤ/3)^×/{±1}`, not the two classes of `(ℤ/3)^×`.
 
+### 5.5 Local factors of congruence levels
+
+- **Local factors of number-field congruence levels.** (*local-congruence-levels*)
+  Let `F` be a number field, `N ≠ 0` an ideal of `𝒪_F`, and `v` an explicitly specified
+  finite place. Extend matrices in `GL₂(F_v)` by the identity away from `v`, giving a
+  continuous homomorphism `ι_v : GL₂(F_v) → GL₂(𝔸_{F,f})`; it is the inclusion `ι_v` at `v` of
+  §1.6 for `GL₂`. Define the local level-zero,
+  level-one and principal levels as the subgroup comaps of §5.2's number-field levels
+  along `ι_v`. Prove that they are compact open and have the entry descriptions
+  `c ∈ N𝒪_v`, respectively `c ∈ N𝒪_v, d−1 ∈ N𝒪_v`, respectively every entry of `g − I₂`
+  in `N𝒪_v`, in each case inside `GL₂(𝒪_v)`. Prove that the global level-one group is the product of
+  these local subgroups, with full `GL₂(𝒪_v)` at `v ∤ N`, and similarly for the other
+  two levels. This is an entrywise deduction from the restricted-product comparison and
+  §5.2's completed-ideal comparison; no choice of a place above a rational prime occurs
+  ([Milne], §4, p. 42, congruence subgroups; [Borel], §1.7, p. 8, product levels).
+  The local comap and product formulas are this roadmap's.
+  *Needs:* §1.2; §1.6; §5.2 *number-field-congruence-levels*; GlobalNumberFields, layer 4; Tau Ceti
+  `TauCeti.PointTopology.isOpenEmbedding_mapValue_integer`,
+  `TauCeti.PointTopology.isCompact_range_mapValue_integer` (compact open integral points);
+  Tau Ceti `TauCeti.HopfAlgebra.congruenceSubgroup` and
+  `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff` (congruence kernels and their entrywise
+  form).
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - If `N = 𝒪_F`, all three local subgroups are `GL₂(𝒪_v)`.
+  - If `v ∤ N`, the local factor is full even when the level is proper elsewhere.
+  - If `N𝒪_v = ϖ_vⁿ𝒪_v` with `n > 0`, the upper unipotent with entry `1` belongs
+    to the level-one group but not the principal level; the lower unipotent with entry `1`
+    belongs to neither.
+  - Two distinct places above the same rational prime have independent local factors.
+
 ### Examples
 
 The layer is itself the worked-example layer: `F^×\𝔸_F^1` is compact while `F^×\𝔸_F^×` is not;
@@ -6278,12 +6290,13 @@ stabilizers at compact open levels are finite modulo their intersection with the
 ### Dependencies
 
 Layers AA.1–AA.4; Mathlib's idele class group, unit lattice, upper half-plane action, arithmetic
-subgroups, congruence subgroups and quaternion algebras; Tau Ceti's `G_m` and `SL_2` comparison
-lemmas; GlobalNumberFields, layers 4 and 6; AlgebraicTopology, stage 6; FuchsianOrbifolds,
-layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base change. §5.4 also uses
-GlobalNumberFields Layer 1; GlobalNumberFields Layer 2; GlobalNumberFields Layer 7;
-ReductiveGroups Layer 6; and Tau Ceti's adelic congruence levels, `GL₂` levels over a
-commutative ring, totally positive elements and ray class quotients.
+subgroups, congruence subgroups and quaternion algebras; Tau Ceti's congruence subgroups and its
+`G_m` and `SL_2` comparison lemmas; GlobalNumberFields, layers 4 and 6; AlgebraicTopology,
+stage 6; FuchsianOrbifolds, layers 0, 1, 4 and 5; Tau Ceti's quaternion norm form and its base
+change. §5.4 also uses GlobalNumberFields Layer 1; GlobalNumberFields Layer 2; GlobalNumberFields
+Layer 7; ReductiveGroups Layer 6; and Tau Ceti's adelic congruence levels, `GL₂` levels over a
+commutative ring, totally positive elements and ray class quotients. §5.5 uses the number-field
+congruence levels of §5.2.
 
 ## Downstream consumers
 
@@ -6302,12 +6315,12 @@ the neat levels of AA.4.3.
 
 | Consumer | Supplied target | Consumer bridge |
 |---|---|---|
-| AutomorphicLFunctionsAndLocalFactors, AL.2, *gl2-newvectors* | AA.0.1 *local-haar-character*; AA.1.5 *local-congruence-levels*; AA.5.2 *number-field-congruence-levels* | Its local newvector `K₀` and last-row `K₁` are compared with the single-place comaps; its representation theory uses the same Haar normalization. |
-| GL2AutomorphicRepresentationsAndTransfer, R16.1.3 | AA.0.4 *adelic-borel-structure*, *idele-haar-character*; AA.1.5 *local-congruence-levels* | Its local-to-adelic level comparison uses the product factors and native units topology. |
-| HilbertModularVarietiesAndShimuraCurves, R18.3 | AA.4.2 *quaternion-norm-one-strong-approximation*; AA.4.4 *s-arithmetic-double-cosets* | Quaternionic components use the specified split finite place and the actual away-level stabilizers. |
-| AutomorphicFormsOnReductiveGroups, §0.3 | AA.0.1 *linear-haar-change-of-variables*; AA.0.4 *adelic-borel-structure*, *idele-haar-character* and `μ_𝔸` | Integration uses the single product Borel structure and the normalized Haar measure; the additive rational fundamental domain has mass `\|d_F\|^{1/2}`. |
-| ClassicalArithmeticCompletion, §§7.26, 7.44 | AA.1.2 *restricted-product-comparison*; AA.3.4 the norm-one group `SL₁(D)` of a central division algebra; AA.4.2 the strong approximation predicate with `G(𝔸^S) = G(F)U` for every open `U`, strong approximation for semisimple groups (`Approximation.hasStrongApproximation_of_simplyConnected`) and its absolutely almost simple case *strong-approximation-sufficiency* | §7.26 constructs the norm-one groups `SL₁(C)` of the simple components itself, for every central simple `C`, as the kernel of the reduced norm, and identifies its `SL₁(D)` with AA.3.4's for a central division algebra `D`; §7.44 restates the predicate and the theorem for semisimple groups, citing AA.4.2 as their owner, and applies strong approximation to the norm-one groups `SL₁(C)` of the components satisfying Eichler's condition, with `S` the archimedean places. Its finite-image Artin functions (§7.30) are AnalyticNumberTheoryPartI §2.18a, which AA.2.4 consumes. |
-| KleinianGroups, Layer 3, `isDiscrete_bianchi` | AA.3.4 arithmetic discreteness for the integral `SL₂` level over an imaginary quadratic field | KleinianGroups identifies the integral level and the chosen complex embedding, then passes through the finite centre to its Bianchi subgroup of `PSL₂(ℂ)`. |
+| AutomorphicLFunctionsAndLocalFactors, AL.2, *gl2-newvectors* | §0.1 *local-haar-character*; §5.2 *number-field-congruence-levels*; §5.5 *local-congruence-levels* | Its local newvector `K₀` and last-row `K₁` are compared with the single-place comaps; its representation theory uses the same Haar normalization. |
+| GL2AutomorphicRepresentationsAndTransfer, R16.1.3 | §0.4 *adelic-borel-structure*, *idele-haar-character*; §5.5 *local-congruence-levels* | Its local-to-adelic level comparison uses the product factors and native units topology. |
+| HilbertModularVarietiesAndShimuraCurves, R18.3 | §4.2 *quaternion-norm-one-strong-approximation*; §4.4 *s-arithmetic-double-cosets* | Quaternionic components use the specified split finite place and the actual away-level stabilizers. |
+| AutomorphicFormsOnReductiveGroups, §0.3 | §0.1 *linear-haar-change-of-variables*; §0.4 *adelic-borel-structure*, *idele-haar-character* and `μ_𝔸` | Integration uses the single product Borel structure and the normalized Haar measure; the additive rational fundamental domain has mass `\|d_F\|^{1/2}`. |
+| ClassicalArithmeticCompletion, §§7.26, 7.44 | §1.2 *restricted-product-comparison*; §3.4 the norm-one group `SL₁(D)` of a central division algebra; §4.2 the strong approximation predicate with `G(𝔸^S) = G(F)U` for every open `U`, strong approximation for semisimple groups (`Approximation.hasStrongApproximation_of_simplyConnected`) and its absolutely almost simple case *strong-approximation-sufficiency* | §7.26 constructs the norm-one groups `SL₁(C)` of the simple components itself, for every central simple `C`, as the kernel of the reduced norm, and identifies its `SL₁(D)` with §3.4's for a central division algebra `D`; §7.44 restates the predicate and the theorem for semisimple groups, citing §4.2 as their owner, and applies strong approximation to the norm-one groups `SL₁(C)` of the components satisfying Eichler's condition, with `S` the archimedean places. Its finite-image Artin functions (§7.30) are AnalyticNumberTheoryPartI §2.18a, which §2.4 consumes. |
+| KleinianGroups, Layer 3, `isDiscrete_bianchi` | §3.4 arithmetic discreteness for the integral `SL₂` level over an imaginary quadratic field | KleinianGroups identifies the integral level and the chosen complex embedding, then passes through the finite centre to its Bianchi subgroup of `PSL₂(ℂ)`. |
 
 For this specialization take `x = 1` and the compact open level `∏_{v finite} SL₂(𝒪_v)`;
 identify its rational preimage with `SL₂(𝒪_F)`. KleinianGroups uses its explicit
@@ -6555,9 +6568,9 @@ point isomorphism `TauCeti.Algebra.WeilRestriction.pointsMulEquiv` and point hom
 `TauCeti.Algebra.WeilRestriction.homHomeomorph` with the adelic base change
 `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv` (AA.1.4); Tau Ceti's principal congruence
 subgroups `TauCeti.HopfAlgebra.congruenceSubgroup` with their membership, monotonicity, coefficient
-functoriality and openness (AA.1.5, AA.5.2); local unimodularity and the local Iwasawa factorization
-and integration formula of RG2.4.4 (AA.1.5, AA.3.1); the modulus character of a local parabolic,
-RG2.4 `LocalIntegration.modularCharacter_eq_adjointModulus` (AA.2.2); Mathlib's `QuotientGroup` instances and
+functoriality and openness (§5.2, §5.5); local unimodularity and the local Iwasawa factorization
+and integration formula of RG2.4.4 (§1.5, §3.1); the modulus character of a local parabolic,
+RG2.4 `LocalIntegration.modularCharacter_eq_adjointModulus` (§2.2); Mathlib's `QuotientGroup` instances and
 `inducedMeasure` for normal subgroups, and `QuotientGroup.integral_eq_integral_automorphize` for
 discrete ones (AA.2.2–AA.2.3); Tau Ceti `exists_isFundamentalDomain_of_properlyDiscontinuousSMul`
 (AA.2.3); Minkowski reduction for integral lattices, IntegralLattices 2F–2G (AA.3.2); the local
@@ -6597,7 +6610,7 @@ and `FiniteAdeleRing.denseRange_algebraMap` are the idele norm, the fundamental 
 | Concrete point homeomorphisms | `TauCeti.PointTopology.polynomialHomeomorph`; `TauCeti/Topology/Algebra/PointTopology/Basic.lean`. `TauCeti.MultiplicativeGroup.pointsContinuousMulEquiv`; `TauCeti/Algebra/AlgebraicGroup/MultiplicativeGroup/Topology.lean`. `TauCeti.GeneralLinear.pointsContinuousMulEquiv`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Topology.lean` | The topological identifications of `G_a(R)` with `R`, of `G_m(R)` with `Rˣ` and of `GL_n(R)` with `GL (Fin n) R`, each unit group carrying the topology induced by `g ↦ (g, g⁻¹)`, at `R = 𝔸_F` in AA.1.4; AA adds the diagonal and restricted-product clauses. |
 | Weil restriction | `TauCeti.Algebra.WeilRestriction`, `TauCeti.Algebra.WeilRestriction.homEquiv`; `TauCeti/RingTheory/WeilRestriction/Basic.lean`. `TauCeti.Algebra.WeilRestriction.instHopfAlgebra`, `TauCeti.Algebra.WeilRestriction.pointsMulEquiv`, `TauCeti.Algebra.WeilRestriction.pointsMulEquiv_naturality`, `TauCeti.Algebra.WeilRestriction.mapBialgHom`, `TauCeti.Algebra.WeilRestriction.pointsMulEquiv_mapDomain_mapBialgHom`; `TauCeti/Algebra/HopfAlgebra/WeilRestriction.lean`. `TauCeti.Algebra.WeilRestriction.compAlgEquiv`, `TauCeti.Algebra.WeilRestriction.homEquiv_compAlgEquiv`; `TauCeti/RingTheory/WeilRestriction/Composition.lean`. `TauCeti.Algebra.WeilRestriction.homHomeomorph`; `TauCeti/Topology/Algebra/PointTopology/WeilRestriction.lean` | `Res_{E/F}` of a finitely presented Hopf `E`-algebra along a finite projective `F → E`: the Hopf structure for which `(Res G)(T) ≃* G(E ⊗_F T)` is a group isomorphism natural in `T` and in `G`, the tower isomorphism `Res_{E/F} Res_{L/E} ≃ Res_{L/F}` fixed by its effect on points, and the point homeomorphism when `E ⊗_F T` carries its `T`-module topology. AA.1.4 adds the adelic comparison `exists_weilRestriction_adelicPointsEquiv`, its local factors and its integral clauses. |
 | Adelic base change | `TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`, `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv`, `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_tower`; `TauCeti/NumberTheory/NumberField/Global/Adeles/BaseChange.lean` | The `𝔸_F`-algebra isomorphism `𝔸_F ⊗_F E ≃ 𝔸_E`, a homeomorphism for the `𝔸_F`-module topology on the source, and its compatibility with towers: the coefficient half of AA.1.4. |
-| Congruence subgroups | `TauCeti.HopfAlgebra.congruenceSubgroup`, `TauCeti.HopfAlgebra.mem_congruenceSubgroup_iff`, `TauCeti.HopfAlgebra.congruenceSubgroup_mono`, `TauCeti.HopfAlgebra.congruenceSubgroup_top`, `TauCeti.HopfAlgebra.congruenceSubgroup_bot`, `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapValue`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Basic.lean`. `TauCeti.HopfAlgebra.isOpen_congruenceSubgroup`, `TauCeti.HopfAlgebra.hasBasis_nhds_one_congruenceSubgroup`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Topology.lean`. `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/CongruenceSubgroup.lean`. `IsDedekindDomain.FiniteAdeleRing.integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isOpen_integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isCompact_integralAdeles`; `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Basic.lean` | The kernel `G(R)_I` of reduction `G(R) → G(R/I)` for an ideal `I` of any commutative coefficient ring `R`: membership tested against the identity point, monotone in `I`, all of `G(R)` at `I = R` and trivial at `I = 0`, carried along coefficient maps sending `I` into `J`, open for an open level and finite-type `H`, and entrywise for `GL_n`. AA.5.2 takes `R = Ô_F` (the integral finite adeles) and `I = NÔ_F`; AA.1.5 and AA.5.2 add `K₀(N)`, `K₁(N)`, the completed-ideal comparison and the local product formulas. |
+| Congruence subgroups | `TauCeti.HopfAlgebra.congruenceSubgroup`, `TauCeti.HopfAlgebra.mem_congruenceSubgroup_iff`, `TauCeti.HopfAlgebra.congruenceSubgroup_mono`, `TauCeti.HopfAlgebra.congruenceSubgroup_top`, `TauCeti.HopfAlgebra.congruenceSubgroup_bot`, `TauCeti.HopfAlgebra.congruenceSubgroup_le_comap_mapValue`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Basic.lean`. `TauCeti.HopfAlgebra.isOpen_congruenceSubgroup`, `TauCeti.HopfAlgebra.hasBasis_nhds_one_congruenceSubgroup`; `TauCeti/Algebra/AlgebraicGroup/CongruenceSubgroup/Topology.lean`. `TauCeti.GeneralLinear.mem_congruenceSubgroup_iff`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/CongruenceSubgroup.lean`. `IsDedekindDomain.FiniteAdeleRing.integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isOpen_integralAdeles`, `IsDedekindDomain.FiniteAdeleRing.isCompact_integralAdeles`; `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Basic.lean` | The kernel `G(R)_I` of reduction `G(R) → G(R/I)` for an ideal `I` of any commutative coefficient ring `R`: membership tested against the identity point, monotone in `I`, all of `G(R)` at `I = R` and trivial at `I = 0`, carried along coefficient maps sending `I` into `J`, open for an open level and finite-type `H`, and entrywise for `GL_n`. §5.2 takes `R = Ô_F` (the integral finite adeles) and `I = NÔ_F` and adds `K₀(N)`, `K₁(N)` and the completed-ideal comparison; §5.5 adds the local product formulas. |
 | Matrix points | `TauCeti.GeneralLinear.pointsMulEquiv`, `BialgHom.mapDomain`; `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/FunctorOfPoints.lean`, `TauCeti/Algebra/AlgebraicGroup/Hopf/Map.lean` | The matrix points of a rational representation in AA.3.3 are their composition for a specified coordinate representation, not a separate point construction. |
 | Quaternion reduced norm | `QuaternionAlgebra.normForm`, `QuaternionAlgebra.normForm_apply`, `QuaternionAlgebra.normForm_mul`; `TauCeti/Algebra/Quaternion/NormForm.lean`. `QuaternionAlgebra.normForm_eq_of_algEquiv`; `TauCeti/Algebra/Quaternion/AlgEquiv.lean`. `TauCeti.QuaternionAlgebra.baseChange`; `TauCeti/Algebra/Quaternion/BaseChange.lean` | The norm-image theorems use this quadratic form directly. For a presentation `D ≃ ℍ[F,a,b]` and a commutative `F`-algebra `A`, the unit norm `Nrd_A : (D ⊗[F] A)^× → A^×` is `normForm` over `A` transported along `baseChange`; it is multiplicative by `normForm_mul` and independent of the presentation by `normForm_eq_of_algEquiv`, since `2` is invertible in `F`. AA.4.6 (*quaternion-norm-images*) owns its naturality in `A` and the determinant comparison under a splitting. |
 | Idele norm | `TauCeti.GlobalNumberFields.ideleNorm`, `TauCeti.GlobalNumberFields.continuous_ideleNorm`, `TauCeti.GlobalNumberFields.ideleNorm_unitEmbedding`; `TauCeti/NumberTheory/NumberField/Global/Ideles/Norm/Basic.lean` | `H_G` takes the real logarithm of this norm; multiplicativity and positivity come from the supplier's homomorphism into positive units. |

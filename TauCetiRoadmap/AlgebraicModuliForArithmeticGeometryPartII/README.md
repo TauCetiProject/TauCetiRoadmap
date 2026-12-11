@@ -420,7 +420,7 @@ For every proper k-scheme X, prove that the fppf sheafification of T ↦ Pic(X_T
 
 One proof route is as follows. Combine the supplied projective Picard functor with nilpotent dévissage and nonflat relative representability along a surjective proper projective cover, on the exact parent extension contract. Kleiman Corollary 4.18.3 supplies the theorem and Theorem 4.18.5 its relative-representability input. Intersections of components and nilpotent extensions retain gluing data, so independent representability of components does not suffice. Base change then follows from the sheaf universal property.
 
-*Needs:* JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a; SchemeAndStackFoundations §§4.9–4.12; SchemeAndStackFoundations §§1.1–1.11; ComplexComparisonPartII §§C3.2d.2–C3.2e.
+*Needs:* JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a; SchemeAndStackFoundations §§4.9–4.12; SchemeAndStackFoundations §§1.1–1.11 and 1.14a; ComplexComparisonPartII §§C3.2d.2–C3.2e.
 
 **Checks.**
 
@@ -794,7 +794,7 @@ Let Y be a Noetherian scheme, f : X → Y a proper morphism from an algebraic sp
 
 One proof route is as follows. Lift a sufficiently very ample power and its finite set of sections over a neighbourhood of the fibre, using coherent cohomology and base change. The induced map to projective space is finite after shrinking; its source is therefore a scheme and the power is relatively ample. Descend these open loci over an étale scheme cover of the target, using relative ampleness descent.
 
-*Needs:* StableReduction Layer 2; AlgebraicModuliForArithmeticGeometry Layer 3; SchemeAndStackFoundations §§1.1–1.11.
+*Needs:* StableReduction Layer 2; AlgebraicModuliForArithmeticGeometry Layer 3; SchemeAndStackFoundations §§1.1–1.11 and 1.14a.
 
 **Checks.**
 
@@ -1604,7 +1604,7 @@ Consume `TauCeti.biadditiveToIntBilinear`, `TauCeti.leftRadical`, `TauCeti.right
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-Consume §§0.9, 0.11 and 0.23 for finite-presentation limits, field descent and universal homeomorphisms; §§1.1–1.11 for fpqc descent and algebraic spaces; §§2.1–2.2 for site morphisms and Leray; §2.6 for coherent flat base change and for Serre vanishing (`ample_serre_vanishing`, §§1.6, 1.6a and 1.7a); §§2.10–2.11 for smooth-group étale/fppf comparison, Hilbert 90, Kummer and `finite_pushforward_exact` on **small étale sites for abelian sheaves**; §§2.15 and 2.22 for field and scheme Brauer comparisons. Exactness of arbitrary finite fppf pushforward is not an input. The Leray edge has source H²(k,h_*G_m) and target H²(X,G_m); for Spec ℂ → Spec ℝ both degree-two sides are zero, and for the identity of Spec ℝ both equal ℤ/2 with identity map.
+Consume §§0.9, 0.11 and 0.23 for finite-presentation limits, field descent and universal homeomorphisms; §§1.1–1.11 and 1.14a for fpqc descent and algebraic spaces; §§2.1–2.2 for site morphisms and Leray; §2.6 for coherent flat base change and for Serre vanishing (`ample_serre_vanishing`, §§1.6, 1.6a and 1.7a); §§2.10–2.11 for smooth-group étale/fppf comparison, Hilbert 90, Kummer and `finite_pushforward_exact` on **small étale sites for abelian sheaves**; §§2.15 and 2.22 for field and scheme Brauer comparisons. Exactness of arbitrary finite fppf pushforward is not an input. The Leray edge has source H²(k,h_*G_m) and target H²(X,G_m); for Spec ℂ → Spec ℝ both degree-two sides are zero, and for the identity of Spec ℝ both equal ℤ/2 with identity map.
 
 Consume §2.15 `etale_galois_comparison`, the equivalence between abelian sheaves on the small étale site of a field and discrete abelian groups with continuous absolute Galois action. Applied to the represented commutative étale group scheme in §2.6, it identifies the numerical local system with its geometric numerical lattice. The Galois group itself need not be abelian.
 

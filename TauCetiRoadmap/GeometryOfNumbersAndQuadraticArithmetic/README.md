@@ -407,7 +407,7 @@ This variant is over a number ring or its localisation, with archimedean data as
 2.4.2. Prove that for a nondyadic nonarchimedean local field and nondegenerate unimodular lattice of rank at least two, the proper stabilizer spinor norm image is R×K×².
 (Source: Schulze-Pillot2021v2, §9.2, Lemma 9.19, printed pp.126–127.)
 Tau Ceti's `TauCeti.QuadraticMap.map_spinorNorm_comap_integralOrthogonalSubgroup_eq_unitSquareClasses` is the case `K_v = ℚ_p`, `p` odd, for the lattice spanned by an orthogonal basis of unit norms of rank at least two; this target is the statement over any nondyadic local field and any unimodular lattice, whose image `R×K×²` is the group of unit square classes.
-*Needs:* 2.4 `ProperSpinorGenus.orbit`, QuadraticFormInvariants Layer 6.
+*Needs:* 2.4.5 `ProperSpinorGenus.orbit`, QuadraticFormInvariants Layer 6.
 
 2.4.3. Prove that local spinor norms of an adelic proper isometry assemble to an idele square class: almost all coordinates are units since its components stabilize unimodular local lattices.
 (Source: Schulze-Pillot2021v2, §9.2, Definition/Lemma 9.20, printed p.127.)
@@ -423,7 +423,7 @@ Use the actual local-field image of the spin covering; no blanket surjectivity o
 The basic theory includes use of global SO and the finite adelic spin image; Orbit relation is reflexive, symmetric and transitive; forgetting orientation and the spin-image restriction.
 (Source: Schulze-Pillot2021v2, §9.2, Definitions 9.9,9.13 and Remark 9.14, printed pp.124–126.)
 This variant takes the spin image at each finite place of a number field, rather than only over `ℚ`; no surjectivity of `Spin → SO` on local points is assumed.
-*Needs:* 2.4 `IntegralGenus.localIsometry`, RepresentationTheory/SpinRepresentations Layer 2, Tau Ceti `CliffordAlgebra.range_spinToSpecialOrthogonal_eq_ker_spinorNorm` and `OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal`, AdelicAlgebraicGroups AA.1.
+*Needs:* 2.4.1 `IntegralGenus.localIsometry`, RepresentationTheory/SpinRepresentations Layer 2, Tau Ceti `CliffordAlgebra.range_spinToSpecialOrthogonal_eq_ker_spinorNorm` and `OrthogonalCompactOpens.finiteAdelicSpinToSpecialOrthogonal`, AdelicAlgebraicGroups AA.1.
 **Checks.**
 
 - For q=xy, `τ_(1,1)τ_(1,2)=diag(2,1/2)` has spinor norm [2]; over Q₂ this is not in the spin image.
@@ -521,7 +521,7 @@ The basic theory includes the exact unary or dyadic binary valuation predicate; 
 
 2.6.2. Over a DVR R with fraction field K, let T be the integral polar pairing of q on a finite projective R-module M. If v∈M, T(v,v)≠0 and T(v,M)⊆T(v,v)R, prove `M=Rv⊕v^⊥` integrally and orthogonally. The projection onto Rv is x↦(T(v,x)/T(v,v))v, with the ratio taken in K and lying in R by the hypothesis.
 (Source: Voight2012v2, §3, proof of correctness of Algorithm 3.12, unary orthogonal-complement identity, printed p.13.)
-*Needs:* 2.6 `IsAtomicIntegralQuadraticForm`, integral polar pairings and finite-projective modules.
+*Needs:* 2.6.1 `IsAtomicIntegralQuadraticForm`, integral polar pairings and finite-projective modules.
 
 2.6.3. Over a DVR with valuation extended by v(0)=∞, let A,B,C∈R with B≠0 and v(A),v(C)>v(B). Prove that d=AC−B² is nonzero with v(d)=2v(B).
 (Source: Voight2012v2, §3, proof of correctness of Algorithm 3.12, determinant identity, printed p.13.)
@@ -537,7 +537,7 @@ The basic theory includes the exact unary or dyadic binary valuation predicate; 
 
 2.6.11. Prove `atomic_normal_form`: every integral quadratic form on a finite projective module over a DVR, of any characteristic, admits an integral basis giving an orthogonal sum of scaled atomic unary/binary blocks `π^{e₁}Q₁⊥…⊥π^{e_s}Q_s`, with ordered finite exponents `0≤e₁≤…≤e_s` and separate rank-one zero blocks, represented by the infinity-exponent convention. Uniqueness is not asserted. Prove existence by induction on rank using the integral orthogonal-complement identities. Finite projective modules over a DVR are free. If the polar pairing vanishes on the remaining summand, then `2q = 0` there: when `2 ≠ 0` in R this forces q=0, and when R has characteristic two q is additive with `q(rx)=r²q(x)`, so `q(Σ x_i e_i)=Σ q(e_i) x_i²` in every basis and each nonzero `q(e_i)` is a power of π times a unit, a scaled unary atomic block. At dyadic DVRs the binary blocks are retained.
 (Source: Voight2026, Proposition 9.8.4 and proof reference, printed pp.147–148.)
-*Needs:* 2.6 `IsAtomicIntegralQuadraticForm`, 2.6.2–2.6.4, finite-projective freeness over a DVR and induction on rank.
+*Needs:* 2.6.1 `IsAtomicIntegralQuadraticForm`, 2.6.2–2.6.4, finite-projective freeness over a DVR and induction on rank.
 **Checks.**
 
 - The binary hyperbolic dyadic block xy is atomic and has no integral orthogonal decomposition into unary forms.
@@ -653,11 +653,11 @@ The basic theory includes the actual O-stable R-lattice and quaternionic pairing
 
 2.8.2. Prove that for a quaternion order over the number ring, standard involution preserves the order.
 (Source: Emery–Kim 2022, §5.1, printed p.10.)
-*Needs:* 2.8 `QuaternionicIntegralHermitianLattice.ofOrderStableCarrier`.
+*Needs:* 2.8.1 `QuaternionicIntegralHermitianLattice.ofOrderStableCarrier`.
 
 2.8.3. Prove that for a right order module L, its dual of right-linear maps to the order becomes a right module by (f·a)(x)=star(a)f(x). The adjoint x↦h(x,−) is right-linear for this action.
 (Source: Emery–Kim 2022, §5.1, printed pp.10–11.)
-*Needs:* 2.8 `QuaternionicIntegralHermitianLattice.ofOrderStableCarrier`, 2.8.2.
+*Needs:* 2.8.1 `QuaternionicIntegralHermitianLattice.ofOrderStableCarrier`, 2.8.2.
 
 2.8.4. Prove that on a free right order module with diagonal hermitian coefficients central units `a_i`, the adjoint is an isomorphism, with inverse on dual basis `e_i*↦e_i a_i^−1`.
 (Source: Emery–Kim 2022, Lemma 5.1 and full proof, printed p.11.)
@@ -755,7 +755,7 @@ The proof: `[F₀^× : N(F^×)] = 2` by local reciprocity (ClassFieldTheory §6.
 
 2.9.5. Prove that for γ≠0 with involution(γ)=ηγ, scalar twisting induces an additive equivalence Wε(F/F0)→Wηε(F/F0), with inverse twist by `γ^−1`.
 (Source: Kurinczuk–Skodlerack–Stevens, §3.4, printed p.14.)
-*Needs:* 2.9 `signedHermitianTwist`, 2.9.4.
+*Needs:* 2.9.3 `signedHermitianTwist`, 2.9.4.
 
 Construct `signedHermitianTransfer` (2.9.6): for finite E/F with extending involutions and a nonzero involution-equivariant F-linear map λ:E→F, restriction of scalars with λ∘h gives a perfect ε-hermitian form. It sends a hyperbolic E-plane to [E:F] hyperbolic F-planes and induces a Witt homomorphism.
 The basic theory includes transfer of an actual sesquilinear field form using a nonzero equivariant functional; evaluation as λ(h(v,w)); a hyperbolic plane transfers to [E:F] hyperbolic planes; the induced additive map on the exact Witt quotients.
@@ -771,7 +771,7 @@ The basic theory includes transfer of an actual sesquilinear field form using a 
 
 2.9.7. Prove that for a self-dual extension E=F[β] with involution β↦−β, the image of the signed Witt transfer does not depend on the nonzero equivariant functional λ.
 (Source: Kurinczuk–Skodlerack–Stevens, Proposition 3.13(i) and proof, printed p.15.)
-*Needs:* 2.9 `signedHermitianTransfer`, 2.9.5.
+*Needs:* 2.9.6 `signedHermitianTransfer`, 2.9.5.
 
 2.9.8. Prove that for the self-dual extension, transfer sends the unique maximal anisotropic Witt class to the target maximal class.
 (Source: Kurinczuk–Skodlerack–Stevens, Proposition 3.13(ii) and printed proof, printed p.15; Skodlerack–Stevens, *Intertwining semisimple characters for p-adic classical groups*, Theorem 4.4, Proposition 4.6 and Lemma 4.7 with proofs, printed pp.13–14, supply the cited transfer argument.)
@@ -984,7 +984,7 @@ Construct `normalizedSiegelPolynomial` (3.2.4): for an integral nondegenerate un
 q≥2 and the extension is unramified quadratic. The interpolating polynomial and its integral coefficients require a proof, not a generic choice of a function through finitely many values.
 The basic theory includes the integral normalized density polynomial; evaluation at `(−q)^−k` to recover the specified density ratio; polynomial equals 1 for a self-dual lattice; integral hermitian isometries preserve the polynomial.
 (Source: Li–Zhang2019v3, §3.2, physical p.16.)
-*Needs:* 3.2 `choYamauchiWeight` (build 3.2.5 first), 2.7 integral overlattices and their finite dual quotient, `primitive_hermitian_smooth_count`, `hermitian_saturation_density_sum`, 3.1 `finite_hermitian_isometry_formula`. The primitive count factor is the self-dual denominator times `m_q(t(L′);(−q)^−k)`; the saturation factor is `((−q)^−k)^{2ℓ}`. Thus the finite sum proves interpolation and integral coefficients without using interpolation to define its summands. Hironaka's polynomial-existence theorem is not an additional unproved input to this route.
+*Needs:* 3.2.5 `choYamauchiWeight`, 2.7 integral overlattices and their finite dual quotient, `primitive_hermitian_smooth_count`, `hermitian_saturation_density_sum`, 3.1 `finite_hermitian_isometry_formula`. The primitive count factor is the self-dual denominator times `m_q(t(L′);(−q)^−k)`; the saturation factor is `((−q)^−k)^{2ℓ}`. Thus the finite sum proves interpolation and integral coefficients without using interpolation to define its summands. Hironaka's polynomial-existence theorem is not an additional unproved input to this route.
 **Checks.**
 
 - For a rank-one lattice with valuation a, `D_L(X)=Σ_{i=0}^a(−X)^i`.
@@ -1162,7 +1162,7 @@ This variant is over a number ring; its index comparison is a separate target.
 3.3.4. Let q be totally positive over a totally real number field, G=SO(q), and `K_f` the integral stabilizer of a fixed lattice in its finite adelic genus. For compatible product Haar measures with convergent product `vol(K_f)`, proper mass equals `vol(G(K)\G(A))/(vol(G(K∞))·vol(K_f))`. Every double-coset contribution is the reciprocal order of the proper integral stabilizer.
 Use proper SO classes and weights consistently. Local measures, archimedean measure and the convergent product are fixed before numerical evaluation. The numerator is not replaced by 2 until a separate Tamagawa-number theorem is supplied; low-rank tori have separate behavior.
 (Source: double-coset integration in Gan–Hanke–Yu §7, printed pp.118–119; Benoist physical pp.5–7 supplies the quotient/Haar convention.)
-*Needs:* 3.3 `genusMass`, AdelicAlgebraicGroups AA.2, AdelicAlgebraicGroups AA.3.
+*Needs:* 3.3.3 `genusMass`, AdelicAlgebraicGroups AA.2, AdelicAlgebraicGroups AA.3.
 **Checks.**
 
 - Rescaling one local Haar measure changes the numerator and local factor compatibly.
@@ -1823,6 +1823,7 @@ Use the same inner-product and intrinsic dimension on both sides. The sharp uppe
 Define `latticeGaussianSum` (4.4.4): for s>0 define `ρ_s(x)=exp(-π||x||²/s²)` and `ρ_s(L+u)=Σ_{x∈L}ρ_s(x+u)`, using the countable sum of real values. For s>0 it is a value of Tau Ceti's coset theta series `ZLattice.thetaCoset` (ThetaSeries 3B): prove `thetaCoset_eq_latticeGaussianSum`, `thetaCoset L u (i/s²) = ρ_s(L+u)`, since `exp(π i (i/s²)‖x+u‖²) = ρ_s(x+u)`; `latticeGaussianSum_translate` is then the descent `ZLattice.thetaCoset_eq_of_sub_mem` of `thetaCoset` to `u + L`.
 The basic theory includes the countable Gaussian sum on the lattice subtype; the sum in rank zero is 1; integral shifts preserve the sum; Simultaneous positive scaling of L,u,s preserves the sum.
 (Source: Regev2004, Lecture 11, p.2, the definition of `ρ_s` and equations (1)–(2).)
+*Needs:* Tau Ceti `ZLattice.thetaCoset` and `ZLattice.thetaCoset_eq_of_sub_mem`.
 **Checks.**
 
 - For rank zero the sum is 1.
@@ -1834,7 +1835,7 @@ The basic theory includes the countable Gaussian sum on the lattice subtype; the
 
 4.4.5. Prove that for a full discrete lattice and s>0, the Gaussian and every polynomial-weighted Gaussian are absolutely summable over lattice translates. This is Tau Ceti's `ZLattice.summable_poisson_left` (ThetaSeries 1E) for the Schwartz Gaussian `SchwartzMap.gaussian` at `b = π/s²` (ThetaSeries 1F) and its polynomial multiples.
 (Source: Regev2004, Lecture 11, p.2, equations (1)–(2), whose use of the Poisson summation formula needs this summability.)
-*Needs:* 4.4 `latticeGaussianSum`, Tau Ceti `ZLattice.summable_poisson_left` and `SchwartzMap.gaussian`.
+*Needs:* 4.4.4 `latticeGaussianSum`, Tau Ceti `ZLattice.summable_poisson_left` and `SchwartzMap.gaussian`.
 
 4.4.6. Prove `ρ_s(L+u)=covol(L)^(-1)s^n Σ_{y∈L*}ρ_(1/s)(y) exp(2πi<y,u>)`; in particular `ρ_s(L)=covol(L)^(-1)s^nρ_(1/s)(L*)`. This is Tau Ceti's lattice Poisson summation `SchwartzMap.tsum_eq_tsum_dual_fourier` (ThetaSeries 1A) for the Gaussian `ρ_s`, whose transform under `TauCeti.fourier_cexp_pi_mul_I_mul_norm_sq_mul` at `τ = i/s²` is `s^nρ_(1/s)`; Mathlib's Fourier convention puts the phase e(+⟨y,u⟩) on the dual side, and since the Gaussian is even `SchwartzMap.tsum_eq_tsum_dual_fourier_of_even` gives the same identity with the opposite phase.
 (Source: Regev2004, Lecture 11, p.2, equations (1)–(2).)
@@ -1938,7 +1939,7 @@ The basic theory includes positive radial scaling `p(tx)=t p(x)`, admissibility 
 Define `criticalDeterminant` (4.5.2): for a star body K in finite-dimensional Euclidean E (including rank zero), Δ(K) is the infimum of covolumes of admissible full discrete Z-lattices, equivalently those with `p_K(x)≥1` for all nonzero lattice vectors. For a body that is not of finite type the infimum is over the empty set and takes the junk value 0 (Mahler sets Δ(K)=∞). A critical lattice is an admissible full lattice attaining this infimum.
 The basic theory includes the infimum over admissible full lattices; Δ(K)≤covolume(L) for each admissible full L; body inclusion K⊂H implies Δ(K)≤Δ(H) when H is of finite type; `Δ(aK)=a^n Δ(K), a>0`, where aK has gauge p/a.
 (Source: Mahler 1946, §5, Definitions 5–6, printed p.157; §6, the definition of Δ(K) and Theorems 6–7, printed p.158.)
-*Needs:* 4.5 `StarBody`, `StarBody.admissible`.
+*Needs:* 4.5.1 `StarBody`, `StarBody.admissible`.
 **Checks.**
 
 - For p(x)=|x| on R, Δ=1 and Z is critical.
@@ -1947,15 +1948,15 @@ The basic theory includes the infimum over admissible full lattices; Δ(K)≤cov
 
 4.5.3. Prove that there is ρ>0 such that the Euclidean open ball B(0,ρ) lies in the strict gauge sublevel p<1.
 (Source: Mahler 1946, §6, proof of Theorem 6, printed p.158.)
-*Needs:* 4.5 `StarBody`.
+*Needs:* 4.5.1 `StarBody`.
 
 4.5.4. Prove that every bounded star body, in particular every star body with a definite gauge, is of finite type: scale an orthonormal Z-basis lattice past a bound for its unit sublevel.
 (Source: Mahler 1946, §5, Theorem 4, printed p.157.)
-*Needs:* 4.5 `StarBody`, `StarBody.IsFiniteType`.
+*Needs:* 4.5.1 `StarBody`, `StarBody.IsFiniteType`.
 
 4.5.5. Prove that in positive dimension, Δ(K)>0 for every star body of finite type: every admissible lattice has covolume at least the Minkowski threshold for an interior Euclidean ball.
 (Source: Mahler 1946, §6, Theorem 6, printed p.158.)
-*Needs:* 4.5 `criticalDeterminant`, 4.5.3, Mathlib `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` and its compact `le` form.
+*Needs:* 4.5.2 `criticalDeterminant`, 4.5.3, Mathlib `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` and its compact `le` form.
 
 4.5.6. Prove that for a star body of finite type there is a sequence of admissible lattices whose covolumes converge to Δ(K), bounded above by a fixed positive number and with every shortest nonzero vector at least ρ.
 (Source: Mahler 1946, §7, proof of Theorem 8, (7.1)–(7.3), printed p.159.)
@@ -1963,13 +1964,13 @@ The basic theory includes the infimum over admissible full lattices; Δ(K)≤cov
 
 4.5.7. Prove that if bases `b_m` converge to an independent basis b and their integer spans are K-admissible, then the integer span of b is admissible.
 (Source: Mahler 1946, §7, proof of Theorem 8, printed p.159; the argument uses only continuity of the gauge, so evenness is not needed.)
-*Needs:* 4.5 `StarBody`, `StarBody.admissible`.
+*Needs:* 4.5.1 `StarBody`, `StarBody.admissible`.
 
 4.5.8. `mahler_compactness` and `mahler_relativelyCompact_iff` are ProbabilisticAndMetricNumberTheory §4.9b `mahler_relativelyCompact_iff`, stated there for every n with the max-norm first minimum; since Euclidean and max-norm first minima differ by at most the factor √n, the criterion is the same for the Euclidean first minimum.
 
 4.5.9. Prove `critical_lattice_exists`: every star body of finite type in finite-dimensional Euclidean space, bounded or not, has a critical full lattice.
 (Source: Mahler 1946, §7, Theorem 8 and its complete proof, printed p.159.)
-*Needs:* 4.5.6, ProbabilisticAndMetricNumberTheory §4.9b `mahler_relativelyCompact_iff`, 4.5.7.
+*Needs:* 4.5.6, 4.5.7, ProbabilisticAndMetricNumberTheory §4.9b `mahler_relativelyCompact_iff`.
 **Checks.**
 
 - For the Euclidean unit disc in R², the hexagonal lattice of minimal distance 1 is critical, with Δ=√3/2.
@@ -2037,7 +2038,7 @@ Define `IsLLLReduced` (5.1.2): An LLL-reduced family at δ=3/4 is linearly indep
 The equality boundary is accepted. The empty family is reduced by vacuity; positive-rank approximation statements assume n≥1.
 The predicate supplies independence, the size inequalities `|μ_{ij}|≤1/2` for j<i, and the adjacent δ=3/4 Lovász inequality.
 (Source: Lenstra–Lenstra–Lovász 1982, §1, (1.4)–(1.5), physical pp.2–3.)
-*Needs:* 5.1 `lllCoefficient`.
+*Needs:* 5.1.1 `lllCoefficient`.
 **Checks.**
 
 - The standard orthonormal basis is reduced.
@@ -2047,7 +2048,7 @@ The predicate supplies independence, the size inequalities `|μ_{ij}|≤1/2` for
 5.1.3. Prove `lll_gramSchmidt_bound`: for an LLL-reduced family and j<i, `‖b*_j‖²≤2^{i−j}‖b*_i‖²`.
 Fin-index differences are ordinary nonnegative integer differences.
 (Source: Lenstra–Lenstra–Lovász 1982, Proof of Proposition 1.6, physical p.3.)
-*Needs:* 5.1 `IsLLLReduced`.
+*Needs:* 5.1.2 `IsLLLReduced`.
 **Checks.**
 
 - For orthonormal input the right-hand side is at least the left-hand side.
@@ -2057,7 +2058,7 @@ Fin-index differences are ordinary nonnegative integer differences.
 5.1.4. Prove `lll_short_vector_factor`: for n≥1 and an LLL-reduced basis b of a full real Euclidean Z-lattice L, every nonzero x∈L satisfies `‖b₀‖²≤2^{n−1}‖x‖²`. Equivalently b₀ is within factor `2^{(n−1)/2}` of the shortest nonzero vector.
 L-membership is in the exact integer span of b, not the real span. This is an approximation bound; it does not assert exact SVP or CVP.
 (Source: Lenstra–Lenstra–Lovász 1982, Proposition 1.11 and its proof, physical p.4.)
-*Needs:* 5.1 `IsLLLReduced`, 5.1.3.
+*Needs:* 5.1.2 `IsLLLReduced`, 5.1.3.
 **Checks.**
 
 - For n=1 the factor is 1 and the basis vector is shortest.
@@ -2125,12 +2126,12 @@ Use GeneralAlgebraicKTheory §§1.1–1.4 under the aliases `nerveRealization_ho
 
 6.1.7. **Shared ring K-theory models.** Construct `ringKTheoryModels` as the right-projective and common-spectrum adapter to GeneralAlgebraicKTheory §§3.1–3.5, 3.12, 10.10–10.11 and 12.10, for every associative unital ring R, including the zero ring. Apply its left-projective construction to `Rᵐᵒᵖ`, giving the native idempotent complete split exact category `P(R)` above. Transport its ordinary spectra through its §1.7 sequential comparison and §6.1a's `prespectrumToSharedSpectrum`. The supplied nonconnective model is `nonconnectiveKSpectrum (P(R))`; its connective cover is the iterated S-construction with `π_n = exactKGroup (P(R)) n`, n≥0. Compare §6.1.6's Γ-space completion of the isomorphism groupoid of `P(R)` with the supplied split-exact S-model, retaining the projective-class map, direct-sum coherences and the resulting spectrum equivalence.
 
-Transport the supplier's π₀ identification to Tau Ceti's categorical K₀ through its degree-zero comparison with `ExactK0` (GeneralAlgebraicKTheory §2.4) and the split/exact comparison. Compare π₁ with AlgebraicKTheory A2's matrix K₁, sending a projective automorphism u to u⊕id on a finite free complement, and π₂ with A5's stable Steinberg kernel through the supplier's plus/Q model. Retain the specified coefficient, stabilization and positive-size matrix Morita maps. Compare with left projectives over R by dualization and the supplied `K(C^op)≃K(C)`, carrying automorphisms by inverse transpose. These are natural convention comparisons with the supplied ordinary models.
+Transport the supplier's π₀ identification to Tau Ceti's categorical K₀ through its degree-zero comparison with `ExactK0` (GeneralAlgebraicKTheory §2.4) and the split/exact comparison. Compare π₁ with AlgebraicKTheory A2's matrix K₁, sending a projective automorphism u to u⊕id on a finite free complement, and π₂ with A5's stable Steinberg kernel through the supplier's plus/Q model. Retain the specified coefficient, stabilization and positive-size matrix Morita maps. Compare with left projectives over R by dualization and the supplied `K(C^op)≃K(C)`, carrying automorphisms by inverse transpose. These are natural convention comparisons with the supplied ordinary models. The supplied ordinary plus/Q comparison is an input to this adapter; downstream, §6.10's transport of the supplied plus factorization and H-space recognition, and its finite-field calculation, consume it.
 
 Use the supplied Bass model from this same connective spectrum K: `ΛK(R)` is the loop of the cofiber of `K(R[t]) ⨿_(K(R)) K(R[t⁻¹]) → K(R[t,t⁻¹])`. Transport its transition induced by [t], its iterated homotopy colimit and its Bass/Schlichting equivalence, with `∂[t]=[R]`. Prove that this transport preserves the polynomial inclusions, evaluation, Laurent unit, suspension maps and localization boundaries, as well as ring maps, stabilization and Morita. For a Milnor square with at least one surjective leg, identify the low-degree boundary with AlgebraicKTheory A6's `δ([u])=[M(u)]−[Dⁿ]`, where `M(u)={(a,b) | uπ₁(a)=π₂(b)}`. With the same ordered charts, the supplier's patch is defined by `π₁(a)=απ₂(b)`, so use `α=u⁻¹` and transport `δ([u])=∂([u⁻¹])=−∂([u])`. No general higher excision is inferred.
 
 (Source: Weibel, *The K-book*, Chapter IV, Theorem 7.1 and Corollary 7.2, pp.61–62, Definitions 10.1 and 10.4, Theorem 10.2 and Variant 10.4.1, pp.79–80; Chapter V, Theorems 8.2 and 8.4, pp.61–62; Schlichting, [*Negative K-theory of derived categories*](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/schlneg.pdf), §7.1 and §§11.7–11.13, pp.14 and 21–22; Weibel, Chapter III, §5, for the Steinberg/universal-central-extension comparison.)
-*Needs:* GeneralAlgebraicKTheory §§1.7, 3.1–3.5, 3.12, 8.4, 10.10–10.11 and 12.10; §§6.1.1–6.1.6 and 6.1a; AlgebraicKTheory A0–A2, A5's matrix/Steinberg constructions and A6; GrothendieckEulerForms Layers 1–2. The supplied ordinary plus/Q comparison is an input to this adapter; §6.10's transport of the supplied plus factorization and H-space recognition, and its finite-field calculation, consume it.
+*Needs:* GeneralAlgebraicKTheory §§1.7, 3.1–3.5, 3.12, 8.4, 10.10–10.11 and 12.10; §§6.1.1–6.1.6 and 6.1a; AlgebraicKTheory A0–A2, A5's matrix/Steinberg constructions and A6; GrothendieckEulerForms Layers 1–2.
 **Checks.**
 
 - For a field k the projective line represents 1 in π₀=ℤ, and multiplication by a∈k× maps to a in matrix K₁. The plus space alone is connected and loses the K₀ components.
@@ -2172,10 +2173,10 @@ For C with a bounded t-structure, construct `stableIndBoundedTStructure`: the ac
 - A constant sequence of noncontractible pointed spaces with identity maps is not automatically a spectrum: it lacks the required equivalences to the next loop space.
 - The sphere suspension prespectrum realizes the supplier's `sigmaInfinity S⁰`; its multiplication and unit agree in that common category. Equality of its stable homotopy groups alone would not specify either map.
 
-**C₂ actions, fixed points, orbits and Tate spectra.** Use `C2Spectrum` for the supplied category of coherent BC₂-diagrams, transported to the shared spectra by EnhancedDerivedSheaves’ `symmetricSpectra_equiv_spectra` and BordismFormalGroups F6.5’s projective/coherent action comparison. BC₂ is the nerve of the one-object group category; an involution on π₀ alone is insufficient. The names `spectrumHomotopyOrbits`, `spectrumHomotopyFixedPoints`, `spectrumNorm` and `spectrumTate` are the C₂ specializations of BordismFormalGroups F6.5’s finite-group colimit, limit, transfer/norm and norm cofiber. Retain the universal cocone and cone, the actual norm natural transformation, its cofiber triangle, restriction/induction and lax monoidal/module naturality under the comparison. The inherited API gives naturality, restriction of trivial actions, the norm fiber sequence and finite-sum compatibility. Prove here the orbit/fixed/Tate spectral-sequence comparisons with their convergence hypotheses for the K/GW and Eilenberg–MacLane consumers. For K-theory, contravariant perfect duality induces the action through the equivalence `K(C^op)≃K(C)`; the bidual coherence proves that this is an actual C₂ action. The algebraic input provides the period-two additive norm and difference maps and their zero-composite identities for the Tate complex. Supplied by ComplexTori Milestone 4 / **Torus-level affine algebra**, `cyclicNormHom`, `oneSubPow`, `Rep.FiniteCyclicGroup.normHomCompSub` and `Rep.FiniteCyclicGroup.subCompNormHom`.
+**C₂ actions, fixed points, orbits and Tate spectra.** Use `C2Spectrum` for the supplied category of coherent BC₂-diagrams, transported to the shared spectra by EnhancedDerivedSheaves’ `symmetricSpectra_equiv_spectra` and BordismFormalGroups F6.5’s projective/coherent action comparison. BC₂ is the nerve of the one-object group category; an involution on π₀ alone is insufficient. The names `spectrumHomotopyOrbits`, `spectrumHomotopyFixedPoints`, `spectrumNorm` and `spectrumTate` are the C₂ specializations of BordismFormalGroups F6.5’s finite-group colimit, limit, transfer/norm and norm cofiber. Retain the universal cocone and cone, the actual norm natural transformation, its cofiber triangle, restriction/induction and lax monoidal/module naturality under the comparison. The inherited API gives naturality, restriction of trivial actions, the norm fiber sequence and finite-sum compatibility. Prove here the orbit/fixed/Tate spectral-sequence comparisons with their convergence hypotheses for the K/GW and Eilenberg–MacLane consumers. The algebraic input provides the period-two additive norm and difference maps and their zero-composite identities for the Tate complex. Supplied by ComplexTori Milestone 4 / **Torus-level affine algebra**, `cyclicNormHom`, `oneSubPow`, `Rep.FiniteCyclicGroup.normHomCompSub` and `Rep.FiniteCyclicGroup.subCompNormHom`.
 For every additive commutative group A and σ with σ²=id, specialize the supplied period-two comparisons `cyclicNormHom σ 2 = id + σ` and `oneSubPow σ 1 = id − σ`, written `c2Norm` and `c2Difference` here. The supplied short complexes use σ−id; negation changes this to id−σ. Retain both zero-composite laws `(id−σ)∘(id+σ)=0` and `(id+σ)∘(id−σ)=0`, including when A has 2-torsion. Their alternating periodic complex computes the Tate groups of its Eilenberg–MacLane spectrum. This is also the calculation that fixes the sign convention used for skew duality.
 (Source: Calmès et al. I, §1.1, Lemmas 1.1.9–10, pp.12–13; II, §4.4 and Corollary 4.4.13, for the compatible norm comparison.)
-*Needs:* BordismFormalGroups F6.5, “Local group actions and completion comparisons” (generic coherent finite-group norm/Tate package before chromatic applications); EnhancedDerivedSheaves E5:presentability.2 / `spectra`, and E5:spectra-comparison / `symmetricSpectra_equiv_spectra`, `eilenbergMacLane`; §6.1a `prespectrumToSharedSpectrum`; ComplexTori Milestone 4 for the additive norm/difference maps; §6.1b for the K-theory duality action.
+*Needs:* BordismFormalGroups F6.5, “Local group actions and completion comparisons” (generic coherent finite-group norm/Tate package before chromatic applications); EnhancedDerivedSheaves E5:presentability.2 / `spectra`, and E5:spectra-comparison / `symmetricSpectra_equiv_spectra`, `eilenbergMacLane`; §6.1a `prespectrumToSharedSpectrum`; ComplexTori Milestone 4 for the additive norm/difference maps.
 **Checks.**
 
 - For trivial action on Z, norm is multiplication by two and difference is zero; HZ has Tate homotopy Z/2 in even degrees and zero in odd degrees.
@@ -2195,8 +2196,8 @@ For every additive commutative group A and σ with σ²=id, specialize the suppl
 
 ### 6.1b K-theory of stable and finite-length categories
 
-**Waldhausen infinity categories.** Define `WaldhausenInfinityCategory` on the quasicategory carrier of 6.1a, with a subcategory of ingressive arrows containing equivalences, a zero object, all arrows out of zero ingressive, and pushouts of ingressives existing and ingressive. Exact functors preserve these data. Define `infinityWaldhausenS` by diagrams on the arrow category of [n]: the diagonal objects are zero, horizontal arrows ingressive and each displayed quotient square a pushout. Its API is face/degeneracy functors, S₀=0, S₁=C, the outer-term/total-object additivity equivalence, and iterated S-delooping. Define `waldhausenInfinityKSpectrum` by the iterated realizations of the cores. On the nerve of an ordinary exact category this recovers 6.1.4; on a stable category every arrow is ingressive and its cofibers are the chosen quotients. Construct the canonical equivalence `K(C^op)≃K(C)` by reversing gap diagrams in the exact infinity-category structure. This is the coherent map used for the K-theory duality action. (Source: Barwick, *On exact ∞-categories and the Theorem of the Heart*, Recollection 1.2 and Definition 1.3, p.4; Definition 3.1, pp.6–7; Corollary 5.16.1, p.19. The S-construction and additivity extend the gap-diagram construction of 6.1.4 to homotopy pushouts.)
-*Needs:* BordismFormalGroups F6.5 (functor quasicategories, cores and homotopy pushouts); §6.1a `prespectrumToSharedSpectrum` into the supplier's `spectra`; §6.1.4 for the ordinary exact-category comparison.
+**Waldhausen infinity categories.** Define `WaldhausenInfinityCategory` on the quasicategory carrier of 6.1a, with a subcategory of ingressive arrows containing equivalences, a zero object, all arrows out of zero ingressive, and pushouts of ingressives existing and ingressive. Exact functors preserve these data. Define `infinityWaldhausenS` by diagrams on the arrow category of [n]: the diagonal objects are zero, horizontal arrows ingressive and each displayed quotient square a pushout. Its API is face/degeneracy functors, S₀=0, S₁=C, the outer-term/total-object additivity equivalence, and iterated S-delooping. Define `waldhausenInfinityKSpectrum` by the iterated realizations of the cores. On the nerve of an ordinary exact category this recovers 6.1.4; on a stable category every arrow is ingressive and its cofibers are the chosen quotients. Construct the canonical equivalence `K(C^op)≃K(C)` by reversing gap diagrams in the exact infinity-category structure. This is the coherent map used for the K-theory duality action: for K-theory, contravariant perfect duality induces a `C2Spectrum` action through this equivalence, and the bidual coherence proves that it is an actual C₂ action. (Source: Barwick, *On exact ∞-categories and the Theorem of the Heart*, Recollection 1.2 and Definition 1.3, p.4; Definition 3.1, pp.6–7; Corollary 5.16.1, p.19. The S-construction and additivity extend the gap-diagram construction of 6.1.4 to homotopy pushouts.)
+*Needs:* BordismFormalGroups F6.5 (functor quasicategories, cores and homotopy pushouts); §6.1a `prespectrumToSharedSpectrum` into the supplier's `spectra` and `C2Spectrum` for the duality action; §6.1.4 for the ordinary exact-category comparison.
 
 **Checks.**
 
@@ -2352,7 +2353,7 @@ The basic theory includes the two actual conflations, inclusion and quotient map
 
 6.3.3. Prove that the restricted pairing on L-perp factors uniquely through the admissible quotient in both variables to a map Q→DQ.
 (Source: Schlichting2010, Lemma 2.6 proof, printed p.111.)
-*Needs:* 6.3 `ExactIsotropicSubobject`, 6.2 `ExactCategoryDuality.ofExactFunctor`.
+*Needs:* 6.3.1 `ExactIsotropicSubobject`, 6.2 `ExactCategoryDuality.ofExactFunctor`.
 
 6.3.4. Prove that the descended quotient pairing satisfies the strong-duality symmetry equation.
 (Source: Schlichting2010, Lemma 2.6 proof, printed p.111.)
@@ -2370,7 +2371,7 @@ Construct `isotropicReduction` (6.3.7): for an admissible totally isotropic L⊂
 Both admissibility conditions are retained. The quotient is the exact-category quotient of the specified conflation.
 The basic theory includes the unique induced perfect symmetric quotient form; its pullback is the restricted pairing; an isometry carrying one admissible isotropic subobject to another induces an isometry of their perfect quotient forms.
 (Source: Schlichting2010, Lemma 2.6 and complete proof, printed pp.110–111.)
-*Needs:* 6.3 `ExactIsotropicSubobject`, 6.3.4, 6.3.5.
+*Needs:* 6.3.1 `ExactIsotropicSubobject`, 6.3.4, 6.3.5.
 **Checks.**
 
 - For L=0 the quotient is X and X⊥−X is metabolic.
@@ -2380,7 +2381,7 @@ The basic theory includes the unique induced perfect symmetric quotient form; it
 6.3.8. Prove that for the admissible isotropic subobject L and induced perfect quotient form of isotropic-reduction, X orthogonally summed with the negative quotient form is metabolic, with admissible Lagrangian L-perp mapped by inclusion and quotient.
 Both admissibility conditions are retained. The quotient is the exact-category quotient of the specified conflation.
 (Source: Schlichting2010, Lemma 2.6 and complete proof, printed pp.110–111.)
-*Needs:* 6.3 `isotropicReduction`, 6.3.6, 6.2 `negativeSpace`, 6.2 `orthogonalSum`.
+*Needs:* 6.3.7 `isotropicReduction`, 6.3.6, 6.2 `negativeSpace`, 6.2 `orthogonalSum`.
 **Checks.**
 
 - At L=0 the reduction is X and the comparison becomes X orthogonal-sum -X with its diagonal Lagrangian.
@@ -2476,11 +2477,11 @@ The basic theory includes storage of the actual bicartesian square and admissibl
 
 6.5.2. Prove that isomorphisms of middle objects respecting both legs give an equivalence relation on hermitian Q representatives.
 (Source: Schlichting2010, Definition 4.1, printed p.116.)
-*Needs:* 6.5 `HermitianQSpan`.
+*Needs:* 6.5.1 `HermitianQSpan`.
 
 6.5.3. Prove that pullback composition of admissible spans produces another admissible hermitian bicartesian span.
 (Source: Schlichting2010, Definition 4.1 and Remark 4.3, printed pp.116–117; source omitted routine diagram verification is made explicit.)
-*Needs:* 6.5 `HermitianQSpan`, 6.3 `isotropicReduction`.
+*Needs:* 6.5.1 `HermitianQSpan`, 6.3.7 `isotropicReduction`.
 
 6.5.4. Prove that isomorphic input spans have isomorphic pullback composites, respecting both outer legs.
 (Source: Schlichting2010, Definition 4.1, printed p.116; exact pullback comparison.)
@@ -2508,11 +2509,11 @@ The basic theory includes the category of hermitian Q-spans; a span with its act
 
 6.5.8. Prove that forgetting the pairings and bicartesian witness gives a functor Qh(E)→Q(E), preserving the chosen zero-object basepoint and representative composition.
 (Source: Schlichting2010, Definition 4.1 and Definition 4.4, printed pp.116–117.)
-*Needs:* 6.5 `HermitianQ`, 6.1 `quillenQ`.
+*Needs:* 6.5.7 `HermitianQ`, 6.1 `quillenQ`.
 
 6.5.9. Prove that for the hyperbolic category HE=E×E-op with exchange duality, Qh(HE) is equivalent to Q(E), and its GW fibre space is equivalent to K(E).
 (Source: Schlichting2010, §3.5, printed p.115, for the hyperbolic category; Remark 4.3, printed p.117, for `Qh(HE) ≃ Q(E)`; Proposition 4.7 and proof, printed p.118, for `GW(HE) ≃ K(E)`, where the forgetful map becomes the diagonal of `|QE|` and its homotopy fibre the loop space.)
-*Needs:* 6.5 `HermitianQ`, 6.5.8, 6.1 `exactKGroup`.
+*Needs:* 6.5.7 `HermitianQ`, 6.5.8, 6.1 `exactKGroup`.
 
 6.5.10. Construct the realization of the forgetful map: take Mathlib’s `CategoryTheory.nerve` of a small model of Qh(E), apply the supplied geometric realization functor and realize the forgetful natural transformation. The zero symmetric space gives the fibre base point.
 (Source: Schlichting2010, Definition 4.4, printed p.117; the realization comparison is 6.1.3.)
@@ -2537,7 +2538,7 @@ Define `higherGrothendieckWittGroup` (6.5.12): for i≥0, `GW_i(E)=π_i` of the 
 Use actual pointed homotopy groups and orthogonal sum.
 The basic theory includes pointed homotopy group of the Grothendieck–Witt fibre; nonsingular exact form functors induce group maps; π0 as a type is equivalent to path components of the fibre. Its canonical abelian H-space law and comparison with exact GW0 are the separate components theorem and group-completion interface of 6.1.6.
 (Source: Schlichting2010, printed pp.121–122, Proposition 4.11 and Definition 4.12.)
-*Needs:* Mathlib `HomotopyGroup`, `HomotopyGroup.pi0EquivZerothHomotopy`, 6.5 `grothendieckWittSpace`.
+*Needs:* Mathlib `HomotopyGroup`, `HomotopyGroup.pi0EquivZerothHomotopy`, 6.5.11 `grothendieckWittSpace`.
 **Checks.**
 
 - `GW_0` agrees with the exact presentation, including metabolic relations.
@@ -2546,12 +2547,12 @@ The basic theory includes pointed homotopy group of the Grothendieck–Witt fibr
 
 6.5.13. Prove that orthogonal sum of exact form functors induces the sum of their maps on the pointed GW H-space; a natural form isometry gives a homotopy.
 (Source: Schlichting2010, §4.2 and Corollary 9.6 proof, printed pp.118,161.)
-*Needs:* 6.5 `grothendieckWittSpace`, 6.2 `orthogonalSum`, 6.1 `groupCompletion`.
+*Needs:* 6.5.11 `grothendieckWittSpace`, 6.2 `orthogonalSum`, 6.1.6 `groupCompletion`.
 
 6.5.14. Prove that there is a natural additive isomorphism π₀GW(E)≅GW₀(E) with the previously defined metabolic presentation, compatible with forgetful and hyperbolic maps.
 Essentially small exact category with strong exact duality; no 1/2 assumption.
 (Source: Schlichting2010, Proposition 4.11 and full proof, printed pp.121–122.)
-*Needs:* 6.5 `grothendieckWittSpace`, 6.4 `ExactGW0`, 6.4 `ExactW0`, 6.1 `exactKGroup`, 6.8.3, 6.8.4.
+*Needs:* 6.5.11 `grothendieckWittSpace`, 6.4 `ExactGW0`, 6.4 `ExactW0`, 6.1 `exactKGroup`, 6.8.3, 6.8.4.
 **Checks.**
 
 - The comparison respects the hyperbolic image of an actual exact object.
@@ -2571,7 +2572,7 @@ Essentially small exact category with strong exact duality; no 1/2 assumption.
 
 6.6.2. Prove that the two comma-category inclusions in the proof of hermitian cofinality have contractible classifying spaces.
 (Source: Schlichting2010, Theorem 5.1 full proof, printed pp.126–127.)
-*Needs:* 6.6.1, 6.2 `hyperbolicSpace`, 6.2.8, 6.5 `HermitianQ`, 6.1 `quillenTheoremA`.
+*Needs:* 6.6.1, 6.2 `hyperbolicSpace`, 6.2.8, 6.5.7 `HermitianQ`, 6.1 `quillenTheoremA`.
 
 6.6.3. Prove that for a duality-preserving cofinal fully exact inclusion, |Qh A|→|Qh B|→|H(B,A)| is a homotopy fibration; H(B,A) is the comma category for the relative hyperbolic map K0(B,A)→GW0(B,A).
 (Source: Schlichting2010, Theorem 5.1, printed pp.126–127.)
@@ -2579,7 +2580,7 @@ Essentially small exact category with strong exact duality; no 1/2 assumption.
 
 6.6.4. Prove that a duality-preserving cofinal inclusion induces isomorphisms on `GW_i` for i≥1 and a monomorphism on GW0. Surjectivity on GW0 is not asserted.
 (Source: Schlichting2010, Corollary 5.2 and full proof, printed pp.127–128.)
-*Needs:* 6.6.3, 6.5 `grothendieckWittSpace`, 6.1 `exactKGroup`.
+*Needs:* 6.6.3, 6.5.11 `grothendieckWittSpace`, 6.1 `exactKGroup`.
 
 ### 6.6a S-filtering exact quotients
 
@@ -2640,12 +2641,12 @@ The full-subcategory object is an actual functor with the specified admissibilit
 
 6.7.2. Prove that the cone conditions are closed under pointwise conflations, giving the induced exact structure on C0(E,E).
 (Source: Schlichting2010, §9.1, printed p.155.)
-*Needs:* 6.7 `HermitianConeDiagram`.
+*Needs:* 6.7.1 `HermitianConeDiagram`.
 
 Construct `coneLowerShift` (6.7.3): The forward-row shift U[k] replaces `U_i` by `U_(i+k)` and leaves `U^i` unchanged; the backward-row shift `U^[k]` replaces `U^i` by `U^(i+k)` and leaves `U_i` unchanged. Their natural maps are U→U[k] and `U^[k]→U`. The shifts commute and preserve pointwise conflations.
 The basic theory includes the lower-row reindexing exact endofunctor; the upper-row reindexing exact endofunctor; the natural map from the identity to the lower shift; the natural map from the upper shift to the identity.
 (Source: Schlichting2010, §9.1, printed p.155.)
-*Needs:* 6.7 `HermitianConeDiagram`.
+*Needs:* 6.7.1 `HermitianConeDiagram`.
 **Checks.**
 
 - The zero shift is the identity.
@@ -2655,7 +2656,7 @@ The basic theory includes the lower-row reindexing exact endofunctor; the upper-
 
 6.7.4. Prove that dualizing a cone diagram exchanges its forward and backward rows and interchanges the lower and upper shifts, reversing the comparison maps.
 (Source: Schlichting2010, §9.1, printed p.155.)
-*Needs:* 6.7 `coneLowerShift`, 6.2 `ExactCategoryDuality.ofExactFunctor`.
+*Needs:* 6.7.3 `coneLowerShift`, 6.2 `ExactCategoryDuality.ofExactFunctor`.
 **Checks.**
 
 - The forward row of the dual diagram is the dual of the backward row, and the zero extension and the swindle commute with duality up to the canonical isomorphism.
@@ -2663,7 +2664,7 @@ The basic theory includes the lower-row reindexing exact endofunctor; the upper-
 Construct `ConeFraction` (6.7.5): The cone morphisms U→V are the filtered colimit of `Hom_C0(U^[i],V[j])`; representatives agree after sufficiently increasing both shift indices.
 The basic theory includes a shifted middle map and its two indices; increasing both shift indices by composing the canonical shift maps; equality of those specific advanced maps at a common larger shift; shifting the two representatives to compose; the new indices are their sums; the universal comparison to categorical localization.
 (Source: Schlichting2010, Definition 9.1, printed pp.155–156.)
-*Needs:* 6.7 `coneLowerShift`.
+*Needs:* 6.7.3 `coneLowerShift`.
 **Checks.**
 
 - Unshifted maps embed faithfully.
@@ -2673,7 +2674,7 @@ The basic theory includes a shifted middle map and its two indices; increasing b
 
 6.7.6. Prove that the representative g[j] composed with `f^[k]` defines associative, representative-independent composition with the shift comparisons as identities.
 (Source: Schlichting2010, Definition 9.1, printed pp.155–156.)
-*Needs:* 6.7 `ConeFraction`.
+*Needs:* 6.7.5 `ConeFraction`.
 
 6.7.7. Prove that a sequence in C(E,E) is a conflation exactly when it is isomorphic to a localized pointwise conflation; these sequences form an exact structure and duality descends.
 (Source: Schlichting2010, Lemma 9.2 and full proof, printed pp.156–158.)
@@ -2685,7 +2686,7 @@ The basic theory includes a shifted middle map and its two indices; increasing b
 
 6.7.9. Prove that for idempotent-complete E, its fully exact constant inclusion into C(E,E) satisfies all four s-filtering conditions.
 (Source: Schlichting2010, Lemma 9.3 full proof, printed pp.158–159.)
-*Needs:* 6.7.8, 6.7 `coneLowerShift`.
+*Needs:* 6.7.8, 6.7.3 `coneLowerShift`.
 
 6.7.10. Prove that for the fully exact inclusion A⊂U of the source, C(A,A)/A→C(U,A)/U is an exact duality-preserving equivalence.
 (Source: Schlichting2010, Lemma 9.4 and full proof, printed pp.159–160.)
@@ -2694,7 +2695,7 @@ The basic theory includes a shifted middle map and its two indices; increasing b
 Construct `coneZeroExtension` (6.7.11): The simultaneous backward shift [-1] inserts zero at index 0 in both rows and takes the old (i−1)-component at i≥1; it is exact and duality-preserving.
 The basic theory includes the diagram functor with the initial zero inserted; both components at zero are zero objects; both successor components recover the original components.
 (Source: Schlichting2010, Lemma 9.5 proof, printed p.160.)
-*Needs:* 6.7 `HermitianConeDiagram`.
+*Needs:* 6.7.1 `HermitianConeDiagram`.
 **Checks.**
 
 - The new zero-position component is zero.
@@ -2704,7 +2705,7 @@ The basic theory includes the diagram functor with the initial zero inserted; bo
 Construct `coneSwindle` (6.7.12): T is the pointwise sum of all nonnegative iterates of the zero-extension shift. At index i only the first i+1 terms contribute, so no countable coproduct hypothesis on E is introduced.
 The basic theory includes the locally finite diagonal sum exact endofunctor; the i-th component is the finite sum of shifted source components; the simultaneous dual shift makes T a form functor.
 (Source: Schlichting2010, Lemma 9.5 proof, printed pp.160–161.)
-*Needs:* 6.7 `coneZeroExtension`, 6.2 `orthogonalSum`.
+*Needs:* 6.7.11 `coneZeroExtension`, 6.2 `orthogonalSum`.
 **Checks.**
 
 - At index zero T has the original zero-index object.
@@ -2713,7 +2714,7 @@ The basic theory includes the locally finite diagonal sum exact endofunctor; the
 
 6.7.13. Prove T sends both shift comparison families to isomorphisms in C(E,E), hence descends as an exact form endofunctor.
 (Source: Schlichting2010, Lemma 9.5 proof, printed p.161.)
-*Needs:* 6.7 `coneSwindle`, 6.7.6.
+*Needs:* 6.7.12 `coneSwindle`, 6.7.6.
 
 6.7.14. Prove that on the localized cone, the exact form functors id orthogonal-sum T and T are naturally isometric.
 (Source: Schlichting2010, Lemma 9.5 proof, printed pp.160–161.)
@@ -2744,7 +2745,7 @@ Construct `hermitianSuspension` (6.7.17): for idempotent-complete exact E with s
 C(E,E) is the filtered diagram/cone category of §9, not a ring of dummy symbols. Do not replace a hermitian cone by the ordinary K-theory cone without a duality comparison.
 The basic theory includes the specified exact quotient with induced strong duality; compatible exact form functors induce suspension form functors; the quotient form functor from the cone intertwines the induced suspension duality with the cone duality.
 (Source: Schlichting2010, printed pp.159–162, Lemma 9.5, Corollary 9.6, Definition 9.10.)
-*Needs:* 6.7 `hermitianCone`, 6.6a `hermitianFilteringLocalization`, 6.7.9.
+*Needs:* 6.7.15 `hermitianCone`, 6.6a `hermitianFilteringLocalization`, 6.7.9.
 **Checks.**
 
 - The cone GW space is contractible by id⊥T≅T.
@@ -2754,7 +2755,7 @@ The basic theory includes the specified exact quotient with induced strong duali
 6.7.18. Prove that the idempotent-completion map Omega `GW(S_h E) ->` Omega `GW(completion(S_h E))` is an equivalence, by hermitian cofinality.
 No invertibility of two is imposed on this exact-category model.
 (Source: Schlichting2010, printed p.162, Theorem 9.11 and Remark 9.12.)
-*Needs:* 6.7 `hermitianSuspension`, 6.6.4.
+*Needs:* 6.7.17 `hermitianSuspension`, 6.6.4.
 **Checks.**
 
 - Before looping, cofinality (6.6.4) gives only injectivity `GW₀(S_h E) → GW₀(completion(S_h E))`; the loop functor removes this degree, since `π_i Ω GW = GW_(i+1)` for `i ≥ 0`.
@@ -2764,7 +2765,7 @@ No invertibility of two is imposed on this exact-category model.
 6.7.19. Prove that for idempotent-complete exact E with strong exact duality, GW(E) is equivalent to Omega `GW(S_h E)`.
 No invertibility of two is imposed on this exact-category model.
 (Source: Schlichting2010, printed p.162, Theorem 9.11 and Remark 9.12.)
-*Needs:* 6.7 `hermitianSuspension`, 6.6a `hermitianFilteringLocalization`, 6.7.16.
+*Needs:* 6.7.17 `hermitianSuspension`, 6.6a `hermitianFilteringLocalization`, 6.7.16.
 **Checks.**
 
 - Idempotent completion is explicitly retained before iteration.
@@ -2774,7 +2775,7 @@ Construct `nonconnectiveHermitianSpectrum` (6.7.20): Iterating idempotent-comple
 Keep hermitian structure maps and all idempotent completions. The sequence of `|Qʰ(˜S_hⁿ E)|` spaces alone is generally not an Ω-spectrum.
 The basic theory includes the completed hermitian-suspension Ω-spectrum; each adjacent structure map is a loop equivalence; the homotopy group in any integer degree is the corresponding nonconnective hermitian group, with the fixed suspension convention.
 (Source: Schlichting2010, printed p.162, Remark 9.12.)
-*Needs:* 6.7.19, 6.7.18, 6.5 `higherGrothendieckWittGroup`.
+*Needs:* 6.7.19, 6.7.18, 6.5.12 `higherGrothendieckWittGroup`.
 **Checks.**
 
 - For the zero exact category, all integer-degree nonconnective hermitian groups are zero.
@@ -2784,7 +2785,7 @@ The basic theory includes the completed hermitian-suspension Ω-spectrum; each a
 6.7.21. Prove that for the hyperbolic exact category HE with its exchange duality, the completed-suspension nonconnective hermitian spectrum is naturally equivalent to the nonconnective K-theory spectrum of 6.1.5 of E.
 Keep hermitian structure maps and all idempotent completions. The sequence of `|Qʰ(˜S_hⁿ E)|` spaces alone is generally not an Ω-spectrum.
 (Source: Schlichting2010, printed p.162, Remark 9.12.)
-*Needs:* 6.7 `nonconnectiveHermitianSpectrum`, 6.1 `nonconnectiveKSpectrum`.
+*Needs:* 6.7.20 `nonconnectiveHermitianSpectrum`, 6.1.5 `nonconnectiveKSpectrum`.
 **Checks.**
 
 - Positive degrees agree with Quillen K groups; degree zero uses the idempotent-completed derived-category convention of the imported spectrum.
@@ -2804,7 +2805,7 @@ The basic theory includes a symmetric space and two actual ExactLagrangian objec
 Construct `FormationGroup` (6.8.2): The formation group is the free abelian group on formation isometry classes, modulo orthogonal additivity, concatenation [L1,L2]+[L2,L3]=[L1,L3], and common admissible isotropic reduction.
 The basic theory includes the actual group quotient by the three relation families; the class of a formation; the three-Lagrangian concatenation relation; common admissible isotropic reduction leaves the class unchanged; a function on formation classes respecting all three relations induces a unique additive map.
 (Source: Schlichting2010, §4.3, printed pp.119–120.)
-*Needs:* Mathlib `FreeAbelianGroup`, 6.8 `Formation`, 6.2 `orthogonalSum`, 6.3 `isotropicReduction`.
+*Needs:* 6.8.1 `Formation`, 6.2 `orthogonalSum`, 6.3.7 `isotropicReduction`, Mathlib `FreeAbelianGroup`.
 **Checks.**
 
 - The class [L,L] is zero by concatenation.
@@ -2813,7 +2814,7 @@ The basic theory includes the actual group quotient by the three relation famili
 
 For finite-dimensional rational vector spaces with their usual linear duality and nondegenerate symmetric pairings, construct `rationalFormationParity : FormationGroup →+ ZMod 2`. On a formation (X,L₁,L₂) it is `δ(L₁,L₂)=(dim_Q L₁−dim_Q(L₁∩L₂))` mod 2. Prove isometry invariance, orthogonal additivity, the three-Lagrangian identity δ(L₁,L₂)+δ(L₂,L₃)=δ(L₁,L₃), and invariance under common isotropic reduction, so `FormationGroup.lift` gives the map. For concatenation, identify `(−1)^δ` with the determinant of an isometry carrying L₁ to L₂: a hyperbolic basis exchanges precisely dim L₁−dim(L₁∩L₂) coordinate pairs, and the stabilizer of a Lagrangian has determinant one. For reduction by U⊆L₁∩L₂, both dimensions in the difference decrease by dim U. Its API includes evaluation on generators and compatibility with sums, concatenation and reduction.
 (Source: Schlichting2010, §4.3, the three formation relations, printed pp.119–120; QuadraticFormInvariants Layer 1, hyperbolic decomposition, for the determinant argument.)
-*Needs:* 6.8 `FormationGroup.lift`, finite-dimensional rational linear duality, Mathlib submodule intersection and finrank, and QuadraticFormInvariants Layer 1.
+*Needs:* 6.8.2 `FormationGroup.lift`, finite-dimensional rational linear duality, Mathlib submodule intersection and finrank, and QuadraticFormInvariants Layer 1.
 **Checks.**
 
 - On H(Q), the two coordinate Lagrangians have intersection zero and parity 1; their formation class is nonzero.
@@ -2822,11 +2823,11 @@ For finite-dimensional rational vector spaces with their usual linear duality an
 
 6.8.3. Prove that sending (X,L1,L2) to the loop formed by the L1 path followed by the inverse L2 path identifies the formation group with π1|Qh E| at zero.
 (Source: Schlichting2010, Proposition 4.9 and full proof, printed pp.120–121; Lemma 4.15 full proof pp.123–124.)
-*Needs:* 6.8 `FormationGroup`, 6.5 `HermitianQ`, 6.1 `groupCompletion`.
+*Needs:* 6.8.2 `FormationGroup`, 6.5.7 `HermitianQ`, 6.1.6 `groupCompletion`.
 
 6.8.4. Prove that the homomorphism from formations to ExactK0 sending a formation to [L1]−[L2] has image equal to the kernel of the hyperbolic homomorphism.
 (Source: Schlichting2010, Lemma 4.10 and full proof, printed p.121.)
-*Needs:* Tau Ceti `TauCeti.ExactK0.of`, 6.8 `FormationGroup`, 6.4 `grothendieckWittHyperbolic`, 6.4.5.
+*Needs:* Tau Ceti `TauCeti.ExactK0.of`, 6.8.2 `FormationGroup`, 6.4 `grothendieckWittHyperbolic`, 6.4.5.
 
 **Wall quadratic forms.** Let R be a commutative ring and ε∈R with ε²=1, and put `Q_ε(R)=R/(1−ε)R`. Since (1+ε)(1−ε)=0, multiplication by 1+ε is a well-defined map from Q_ε(R) to R. Over ℤ, with ε=±1, Q₁(ℤ)=ℤ and Q₋₁(ℤ)=ℤ/2. For a finitely generated projective R-module M, define `WallQuadraticForm R ε M` as an R-bilinear pairing λ:M×M→R with λ(y,x)=ελ(x,y) whose adjoint M→Hom_R(M,R) is bijective, together with a quadratic refinement μ, a Mathlib `QuadraticMap` from M to Q_ε(R), whose polar `QuadraticMap.polar` sends (x,y) to the class of λ(x,y) and which satisfies λ(x,x)=(1+ε)μ(x). Pairing and refinement are functions on the whole module; no basis is stored. Over ℤ the diagonal condition follows from the others: for ε=1 the polar gives λ(x,x)=2μ(x), so these forms are exactly the even unimodular ones, and for ε=−1 the pairing is alternating because λ(x,x)=−λ(x,x), while μ is additional ℤ/2-valued data. If 2 is a unit and ε=1, μ(x)=λ(x,x)/2 is determined by λ. For ε=1 over ℤ compare the forms with Tau Ceti's `TauCeti.IntegralLattice` satisfying `TauCeti.IntegralLattice.IsUnimodular` and `TauCeti.IntegralLattice.IsEven`, through μ(x)=λ(x,x)/2 written out. The API consists of isometries (linear equivalences preserving λ and μ); orthogonal sum; the negative (M,−λ,−μ); the hyperbolic form `WallQuadraticForm.hyperbolic R ε F` on F⊕Hom_R(F,R) for a finitely generated projective F, with λ((x,f),(y,g))=f(y)+εg(x) and μ(x,f) the class of f(x); and Lagrangians, the direct summands L equal to their λ-orthogonal on which μ vanishes. Prove `WallQuadraticForm.isometry_hyperbolic_of_lagrangian`: a form with a Lagrangian L is isometric to the hyperbolic form on L by an isometry restricting to the identity of L. Take any complement of L, identify it with Hom_R(L,R) through λ, and correct it by a map into L chosen so that μ vanishes on the corrected complement; on a projective module μ is the diagonal of a bilinear form, which makes this correction possible. Define `wallFormGroup ε` for ε=±1 as the set of forms over ℤ on ℤⁿ, n∈ℕ, modulo stable isometry: M and M' are identified when M⊕H_ε(ℤᵃ) and M'⊕H_ε(ℤᵇ) are isometric for some a and b. Orthogonal sum makes it an abelian group whose zero is the class of the hyperbolic forms; M⊕(−M) has the diagonal as a Lagrangian, so the negative is the inverse. Every Lagrangian of a form on ℤⁿ is free, so a form has class zero exactly when some stabilization of it has a Lagrangian, and an additive function on isometry classes of forms that vanishes on hyperbolic forms factors uniquely through `wallFormGroup ε`.
 (Source: Ranicki, *Foundations of algebraic surgery*, arXiv:math/0111315v1, §2, printed pp.5–6: (−1)ⁱ-quadratic forms with their refinement μ, nonsingularity, Lagrangians, the criterion that a nonsingular form has a Lagrangian exactly when it is isomorphic to the hyperbolic form on it, and the even-dimensional L-group as stable isomorphism classes modulo hyperbolic forms, all on finitely generated free modules over a ring with involution. The proof sketched here applies unchanged to finitely generated projective modules.)

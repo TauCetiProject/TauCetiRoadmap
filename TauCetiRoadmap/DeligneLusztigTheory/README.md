@@ -70,7 +70,7 @@ type `w` (ReductiveGroups §7a.2), and `L_J` the standard rational Levi subgroup
 `*R_L^G` are the Harish-Chandra functors of ReductiveGroups Layer 7c with `Λ = ℂ`, independent of the parabolic subgroup by ReductiveGroups Layer 7e,
 and also denote the maps they induce on class functions (`R_L^G = Ind_{P^F}^{G^F} ∘ Inf_{L^F}^{P^F}`). Every `g ∈ G^F`
 is `g = su = us` with `s` semisimple and `u` unipotent in `G^F` (ReductiveGroups Layer 4's Jordan decomposition). For semisimple
-`s ∈ G^F`, `C°(s) = C_G(s)°` (ReductiveGroups §7.1) is a rational connected reductive subgroup: `F(C_G(s)°) = C_G(F(s))°`.
+`s ∈ G^F`, `C°(s) = C_G(s)°` (ReductiveGroups §7.5) is a rational connected reductive subgroup: `F(C_G(s)°) = C_G(F(s))°`.
 
 *Cohomology.* `ℓ ≠ p` is a prime and `H^i_c(X) = H^i_c(X, ℚ̄_ℓ)` is the compactly supported `ℓ`-adic cohomology of a
 quasi-projective `k`-scheme `X` (EtaleCohomologyFoundations §§F.2.5, F.3 and F.4.5). A group acting on `X` acts on
@@ -147,11 +147,11 @@ In particular, for regular semisimple `s` with `T′ = C°(s)`,
 *Route.* By the Jordan decomposition formula, `Lef((su, t), Y_U) = Lef((u, 1), Y_U^{(s,t)})`. A point `gU` is fixed by
 `(s, t)` exactly when `g⁻¹sg ∈ t⁻¹U`, so the fixed-point set is empty unless `t⁻¹` is conjugate to `s`, and it is a
 disjoint union, indexed by the `x ∈ G^F` with `x⁻¹sx = t⁻¹` taken modulo `C°(s)^F`, of translates of the
-Deligne–Lusztig varieties of `C°(s)` for the tori `xTx⁻¹` (which lie in `C°(s)`, ReductiveGroups §7.1 (b)); summing over `t` with the
+Deligne–Lusztig varieties of `C°(s)` for the tori `xTx⁻¹` (which lie in `C°(s)`, ReductiveGroups §7.5 (b)); summing over `t` with the
 weight `θ(t)⁻¹ = θ(x⁻¹sx)` gives the formula. For regular `s`, `C°(s) = T′` and `Q^{T′}_{T′}(1) = 1`.
 (Deligne–Lusztig 1976, Theorem 4.2†; Carter, Theorem 7.2.8†; Dudas–Michel 2015, Proposition 14.9 (i), p. 63;
 Digne–Michel 2020†.)
-*Needs:* §1.2; ReductiveGroups §7.1; EtaleDualityAndPerverseSheaves §7.6 (*lefschetzJordanFormula*; *lefschetzDevissage* (a), the value
+*Needs:* §1.2; ReductiveGroups §7.5; EtaleDualityAndPerverseSheaves §7.6 (*lefschetzJordanFormula*; *lefschetzDevissage* (a), the value
 on a finite scheme).
 
 ### 1.4 The inner product formula
@@ -249,7 +249,7 @@ and the rewriting of a Weyl average as a sum over all rational maximal tori give
 group `W^F`, and for the restriction to `U₀^F`; Solomon 1966 for `F` trivial on `W`; Deligne–Lusztig 1976, §7†;
 Dudas–Michel 2015, Lemma 15.2 and Corollary 15.3, pp. 67–68, and Proposition 15.10, p. 70, for a Frobenius
 endomorphism; Digne–Michel 2020†.)
-*Needs:* §§1.3–1.5; ReductiveGroups §§7a.1, 7a.2, 7.1, 7c.1; ReductiveGroups Layers 7b–7d; RepresentationTheory/InductionRestriction Layer 3 (the
+*Needs:* §§1.3–1.5; ReductiveGroups §§7a.1, 7a.2, 7.5, 7c.1; ReductiveGroups Layers 7b–7d; RepresentationTheory/InductionRestriction Layer 3 (the
 Mackey decomposition).
 
 ### 1.7 Degree, sign and irreducibility
@@ -263,7 +263,7 @@ reductive group and the induction hypothesis gives `Q^{C°(s)}_{xTx⁻¹}(1)`, w
 `|Z^F|·|G^F|_p·R_T^G(1)(1)`; §1.6 (c) then forces the value, and §1.2 removes `θ`. (b) Norm one (§1.4) and positive
 degree after the sign (a). (Deligne–Lusztig 1976, Theorem 7.1† and its corollaries; Carter, 7.5.1† and 7.5.2†;
 Dudas–Michel 2015, Proposition 15.6, p. 68, and Remark 15.7, p. 69, for a Frobenius endomorphism; Digne–Michel 2020†.)
-*Needs:* §§1.2–1.6; ReductiveGroups §§7a.2, 7.1.
+*Needs:* §§1.2–1.6; ReductiveGroups §§7a.2, 7.5.
 
 ### 1.8 Geometric conjugacy, Lusztig series and exhaustion
 
@@ -367,7 +367,7 @@ supporting `End(Γ_ψ)` (ReductiveGroups §7i.2), is the number of geometric con
 
 ### Dependencies
 
-ReductiveGroups Layers 4, 7, 7C, 7a–7e, 7h, 7i and 9E, with §§7.1, 7a.1–7a.3, 7c.1 and 7C.6; SchemeAndStackFoundations §§1.1 and 1.15;
+ReductiveGroups Layers 4, 7, 7C, 7a–7e, 7h, 7i and 9E, with §§7.5, 7a.1–7a.3, 7c.1 and 7C.6; SchemeAndStackFoundations §§1.1 and 1.15;
 EtaleCohomologyFoundations §§F.2.5, F.2.5a, F.2.7, F.3 and F.4.5; EtaleDualityAndPerverseSheaves §7.6 (Lefschetz
 numbers of finite-order automorphisms); Tau Ceti's class functions, character pairing and virtual characters (supplier
 contracts); RepresentationTheory/InductionRestriction Layers 2–3.
@@ -1134,7 +1134,7 @@ It does not own, and consumes by name:
 |---|---|
 | the Jordan decomposition of the elements of `G^F` | Layer 4 |
 | Borel subgroups, conjugacy of maximal tori, the Weyl group and the Bruhat decomposition | Layer 7 |
-| centralizers of semisimple elements | §7.1 |
+| centralizers of semisimple elements | §7.5 |
 | products of root subgroups and the cell coordinates; regular unipotent elements | Layer 7C (7C.6) |
 | `G^F` for the `q`-Frobenius and for `GL_n` with the standard Frobenius, Lang's theorem, rational Borel pairs and the rational Bruhat decomposition, rational maximal tori and the twisted classes of the Weyl group, the Lang map as a finite étale torsor | Layer 7a (§§7a.1–7a.3) |
 | rational parabolic and Levi subgroups | Layer 7b |

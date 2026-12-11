@@ -5055,7 +5055,7 @@ comparison at neat level. Section 3.4 uses these for
 borelInvariantFormComparison. Section 3.2 supplies a finite CW model by a Morse
 exhaustion of its interior, then identifies boundary homology, orientation
 twist and projective-lattice duality after passage to a torsion-free neat
-subgroup. ALS.2.4 requires boundary-compatible triangulability and is not an
+subgroup. ALS.2.11 requires boundary-compatible triangulability and is not an
 input to this finite-generation argument.
 
 ### From TauCetiRoadmap.MorseTheory

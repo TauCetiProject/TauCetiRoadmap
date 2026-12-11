@@ -615,14 +615,14 @@ with the constant `C + 1`, since `1/(40T) < log T/log log T` for `T ≥ 16`.
 *Needs:* GeneralizedRiemannHypothesisFromWindowBounds §5.2 (through 1.2); 1.2; ExplicitZetaBounds
 §2.9; WeilPositivityAndLiCriterion §1.1 (`zetaZeroMult`, for the form of the statement).
 
-### 1.4 Zero-free regions, zero densities and `1/ζ` near the line one (ExplicitZetaBounds §§7.2–7.6, 7.10, 8.1, 8.3–8.5)
+### 1.4 Zero-free regions, zero densities and `1/ζ` near the line one (ExplicitZetaBounds §§7.2–7.6, 7.10, 7.11, 8.1, 8.3–8.5)
 
 *Origin:* published: the explicit zero-free regions and zero-density bounds of Ford (2002), Kadiri
 (2002, 2005, 2013, 2018), McCurley (1984) and the others that ExplicitZetaBounds §§7.2–7.6, 8.1
 and 8.3–8.5 state, and the bounds for `1/ζ` near the line one of its §7.10, with its hypothesis
 supplied by the main theorems; the regions and densities are immediate from the main theorems. Two
 parts rest on preprints: the instance `R₀ = 4.896` of the classical region in (a) (Bellotti,
-Trudgian and Yang (2026), Theorem 1; ExplicitZetaBounds §7.3), and Lee and Leong's two bounds in (c)
+Trudgian and Yang (2026), Theorem 1; ExplicitZetaBounds §7.11), and Lee and Leong's two bounds in (c)
 (Lee and Leong (2022), Theorem 1.1 (6) and Lemma 4.3; ExplicitZetaBounds §7.10).
 
 - (a) With no hypothesis: Ford's regions of §7.2, that is the exact
@@ -630,7 +630,7 @@ Trudgian and Yang (2026), Theorem 1; ExplicitZetaBounds §7.3), and Lee and Leon
   the narrower region, for `t ≥ 1.88·10¹⁴` with `log 3` and
   for `|t| ≥ 3` with `log 0.618` and the classical form
   `σ ≥ 1 − 1/(8.464 log |t|)` for `|t| ≥ 3`; `riemannZeta_ne_zero_classical` (§7.3) and the
-  instances of the classical region stated in §7.3, each a case of the first statement of (d);
+  instances of the classical region stated in §§7.3 and 7.11, each a case of the first statement of (d);
   `riemannZeta_ne_zero_littlewood` (§7.4);
   `LFunction_zeroFree_mcCurley` and `LFunction_ne_zero_kadiri` (§7.5), and the regions stated there
   of Kadiri's thesis, of Thorner–Zaman's Theorem 2.6
@@ -673,7 +673,7 @@ Trudgian and Yang (2026), Theorem 1; ExplicitZetaBounds §7.3), and Lee and Leon
 Route: (a) every region named lies in `Re s > 1/2`: the least real part of its boundary is
 `1 − 1/(5.558691 log 2) ≈ 0.74` for `riemannZeta_ne_zero_classical`, `0.89246` for Ford's region at
 `|t| = 3` (his other forms have width `1 − σ` below `0.06`), above `0.98` for §7.4, above `0.96` for
-§7.6 and above `0.71` for the regions of §7.5, and the instances of §7.3 are stated at heights
+§7.6 and above `0.71` for the regions of §7.5, and the instances of §§7.3 and 7.11 are stated at heights
 where their boundaries lie right of `1/2`; so GeneralizedRiemannHypothesisFromWindowBounds §5.3 (and
 its §5.1 for every character modulo `q`, the principal ones through `ζ`, read through orders) leaves
 no zero there, and the clauses on an exceptional zero are vacuous. (b) every count is of zeros with
@@ -692,7 +692,7 @@ region of the first item meets the line `Re s = 1/2`, and the absence of a zero 
 GeneralizedRiemannHypothesisFromWindowBounds §5.3.
 
 *Needs:* GeneralizedRiemannHypothesisFromWindowBounds §§5.1, 5.3; 0.6; ExplicitZetaBounds §§7.2–7.6,
-7.3a, 7.10, 8.1, 8.3, 8.3a, 8.4, 8.5; ExplicitPrimeCounting §3.1(d) (its region hypothesis); Mathlib
+7.3a, 7.10, 7.11, 8.1, 8.3, 8.3a, 8.4, 8.5; ExplicitPrimeCounting §3.1(d) (its region hypothesis); Mathlib
 `riemannZeta_ne_zero_of_one_le_re`.
 
 **Checks.**
@@ -810,7 +810,7 @@ multiplicity `⌊log(n + 1)⌋` are zeros of `sinh(π(s − 1/2))`, which is why
 
 GeneralizedRiemannHypothesisFromWindowBounds §§5.1–5.3; 0.2, 0.3, 0.5, 0.6;
 RiemannHypothesisStatementsAndConsequences §§9.5, 9.7, 9.8; ExplicitZetaBounds §§0.4, 2.9, 7.2–7.6,
-7.3a, 7.9, 7.10, 8.1, 8.3, 8.3a, 8.4, 8.5; ExplicitPrimeCounting §§1.7, 3.1, 6.7;
+7.3a, 7.9, 7.10, 7.11, 8.1, 8.3, 8.3a, 8.4, 8.5; ExplicitPrimeCounting §§1.7, 3.1, 6.7;
 AnalyticNumberTheoryPartI §0.34; WeilPositivityAndLiCriterion; Mathlib's
 `riemannZeta_ne_zero_of_one_le_re`, Weierstrass approximation and Jensen's inequality.
 
@@ -2245,7 +2245,7 @@ is a conditional theorem with the hypotheses that the main theorems give removed
   `LFunction_zeroFree_mcCurley` of ExplicitZetaBounds §7.5 (1.4).
 - C. Bellotti, T. Trudgian and A. Yang, *Zero-free regions inspired by work of Heath-Brown* (2026),
   arXiv:2603.21490v1, preprint, Theorem 1: the classical region with `R₀ = 4.896` stated in
-  ExplicitZetaBounds §7.3 (1.4).
+  ExplicitZetaBounds §7.11 (1.4).
 - E. S. Lee and N. Leong, *New explicit bounds for Mertens function and the reciprocal of the
   Riemann zeta-function* (2022–2026), arXiv:2208.06141v5, preprint: Theorem 1.1 (6) and Lemma 4.3,
   bounds for `1/ζ` (1.4, through ExplicitZetaBounds §7.10); Theorem 2.2, the bound for the Mertens

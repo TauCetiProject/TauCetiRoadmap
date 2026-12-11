@@ -48,7 +48,7 @@ radical's defining ideal; Layer 7's conjugacy of maximal tori by rational points
 algebraically closed field, for every finite-type affine group, its Bruhat decomposition of a
 split reductive group over an arbitrary field in Tits-system form, and its Levi decomposition of a
 parabolic subgroup of a connected reductive group over an arbitrary field, in the same
-coinvariant form as Layer 6A's; §7.1's reductivity of the identity component of the
+coinvariant form as Layer 6A's; §7.5's reductivity of the identity component of the
 centralizer of a semisimple element of a connected reductive group over an algebraically closed
 field, and the connectedness of that centralizer when the derived group is simply connected, the
 centralizer being cut out by the functions vanishing at the points that commute with the element;
@@ -84,7 +84,7 @@ conjugacy of Borel subgroups, `TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_con
 Layer 9A's signed Lie algebra of an ADE lattice over `ℤ` with its Jacobi identity and Serre
 presentation, `Matrix.ShellLieAlgebra.lieRing` and `Matrix.ShellLieAlgebra.serreLift_surjective`,
 and the folded Serre frame of a diagram automorphism,
-`Matrix.ShellLieAlgebra.isSerreSystem_folded`; and Layer 9B's special isogenies of the short-root
+`Matrix.ShellLieAlgebra.isSerreSystem_folded`; and §9B.9's special isogenies of the short-root
 `G₂` and `F₄` carriers, `TauCeti.G2ShortRoot.PrimeField.specialIsogenyHom_comp_self` and
 `TauCeti.F4ShortRoot.PrimeField.specialIsogenyHom_comp_self`.
 
@@ -365,7 +365,7 @@ theorem exists_levi_complement_of_isParabolic {k : Type v} [Field k]
   sorry
 
 open TauCeti in
-/-- **Centralisers of semisimple elements are reductive** (7.1 (a)). Let `G` be a connected
+/-- **Centralisers of semisimple elements are reductive** (7.5 (a)). Let `G` be a connected
 reductive group over an algebraically closed field `k`, with coordinate Hopf algebra `H`, and let
 `s ∈ G(k)` be semisimple. Then the identity component `C_G(s)°` of the centraliser of `s` is a
 connected reductive group. Here `C_G(s)` is the closed subgroup of `G` cut out by the functions
@@ -380,7 +380,7 @@ theorem reductive_identityComponent_centralizer {k : Type u} [Field k] [IsAlgClo
   sorry
 
 open TauCeti in
-/-- **Steinberg's connectedness theorem** (7.1 (c)). Let `G` be a connected reductive group over
+/-- **Steinberg's connectedness theorem** (7.5 (c)). Let `G` be a connected reductive group over
 an algebraically closed field `k`, with coordinate Hopf algebra `H`, whose derived group is simply
 connected, and let `s ∈ G(k)` be semisimple. Then the centraliser `C_G(s)` is connected. Here the
 derived group is the scheme-theoretic derived subgroup, which is semisimple, and `C_G(s)` is the

@@ -1604,16 +1604,16 @@ compatibility with the primitive sources and the cards are stated here.
 *Needs:* 10.3 (`PrimitiveDirichletCharacter`); AnalyticNumberTheoryPartI §0.30 (the rational
 dictionary); LFunctions Layer 0 `EqOffZero`, `ofSeries`, with Tau Ceti
 `TauCeti.LFunctions.AnalyticLFunctionData.ofSeries_eq_normalized` and
-`TauCeti.LFunctions.ofSeries_riemannZetaData`; Layer 3
-`eventuallyEq_of_meromorphic_of_eqOn_halfPlane`; Layer 4 `dirichletData`, with Tau Ceti
+`TauCeti.LFunctions.ofSeries_riemannZetaData`; LFunctions Layer 3, with Tau Ceti
+`TauCeti.eventuallyEq_of_meromorphic_of_eqOn_halfPlane`; LFunctions Layer 4 `dirichletData`, with Tau Ceti
 `TauCeti.LFunctions.dirichletData_hasDirichletAgreement`,
 `TauCeti.LFunctions.dirichletData_hasMeromorphicContinuation`,
 `TauCeti.LFunctions.dirichletData_hasFunctionalEquation` and
-`TauCeti.LFunctions.dirichletData_modOne`; Layer 5
+`TauCeti.LFunctions.dirichletData_modOne`; LFunctions Layer 5
 `PrimitiveRayClassCharacter`,
 `PrimitiveRayClassCharacter.of`, `heckeLFunctionC`, `heckeData`, with Tau Ceti
 `TauCeti.LFunctions.PrimitiveRayClassCharacter.of_induced` (the primitive source does not depend
-on the presentation); Layer 8 (the comparison cards); GlobalNumberFields, in the namespace
+on the presentation); LFunctions Layer 8 (the comparison cards); GlobalNumberFields, in the namespace
 `TauCeti.GlobalNumberFields`:
 `ratModulus`, `ratFiniteModulus`, `ratDirichletEquiv`, `ratDirichletEquiv_absNorm`,
 `ratDirichletEquiv_induced`, `ratModulus_dvd_ratModulus_iff`,
