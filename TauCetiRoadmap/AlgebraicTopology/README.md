@@ -1596,11 +1596,11 @@ Use Tau Ceti's Serre-fibration predicate `TauCeti.TopCat.serreFibrations`, its
    base B, using Layers 1–4 and the actual filtration `E_p=p⁻¹(B^(p))`, with
    `E_(−1)` empty. Take its spectral sequence to be the native filtered-space spectral
    sequence `TauCeti.filteredSpaceSpectralSequence` of the family p↦p⁻¹(B^(p)), on the native
-   filtration `TauCeti.singularChainFiltration`, whose first page is, in §5.0's homological
+   filtration `TauCeti.chainFiltration` of singular chains, whose first page is, in §5.0's homological
    indexing, `E¹_(p,q)=H_(p+q)(E_p,E_(p−1);R)` (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIso`), whose first
    differential is the connecting map of the triple (`E_(p+1),E_p,E_(p−1)`)
    (`TauCeti.filteredSpaceSpectralSequence_first_page_d_eq`) and whose abutment is `H_*(E;R)`
-   (`TauCeti.filteredSpaceAbutmentIso`). The native strong convergence covers finite
+   (`TauCeti.chainFiltrationAbutmentIso`). The native strong convergence covers finite
    filtrations, that is finite-dimensional B; for arbitrary B prove that singular chains are
    exhausted by this filtration using compact simplex images and the cellular filtration
    comparison, and apply §5.0's degreewise convergence; identify
@@ -3619,8 +3619,11 @@ realization is a K(G,1) for every discrete group G, without assuming commutativi
    Layer 1, items 1.1 and 1.2, with target Bπ (aspherical by 8.8a), composed with 8.8a's
    identification π₁(Bπ)≃π, and prove that forgetting basepoints
    gives the conjugation-orbit description of `[X,Bπ]` (Hatcher, Proposition 1B.9, p.90);
-   Tau Ceti's `TauCeti.fundamentalGroupFunctor_map_bijective_cellularClassifyingSpace` is the
-   special case of maps out of its cellular model and is not the statement for every X.
+   Tau Ceti's `TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex` proves the pointed
+   bijection for every such X and every based target in X's universe whose homotopy groups
+   vanish from degree 2 on, and
+   `TauCeti.homotopicQuotientEquivMonoidHomConjQuotientOfCWComplex` its conjugation-orbit form
+   for a path-connected target.
    Treat disconnected X componentwise. Identify `H^n(Bπ;A)`, the cohomology of Bπ with §6.1's
    direct cochains in the local system of `A : Rep ℤ π` (the `LocalCoefficientSystem ℤ Bπ`
    induced by the covering Eπ→Bπ, on which π acts through the deck action), with Mathlib's
@@ -5647,10 +5650,11 @@ named in this section is cited as it is at those revisions.
   `TauCeti.IsAspherical.exists_homotopyEquiv`, realizing a prescribed isomorphism of fundamental
   groups up to basepoint change along a path (`Uniqueness`); `MonoidHom.classifyingSpaceMap` with
   its identity and composition laws (`Functoriality`), `TauCeti.classifyingSpaceHomotopyFunctor`
-  into the pointed homotopy category and
-  `TauCeti.fundamentalGroupFunctor_map_bijective_cellularClassifyingSpace`, pointed maps out of
-  the cellular model into a space with vanishing higher homotopy are classified by π₁
-  (`HomotopyFunctor`); `TauCeti.classifyingSpaceSingularCohomologyIsoGroupCohomology`, landing
+  into the pointed homotopy category (`HomotopyFunctor`) and
+  `TauCeti.fundamentalGroupFunctor_map_bijective_of_cwComplex`, pointed maps out of
+  a path-connected Hausdorff CW complex into a space of its universe with vanishing higher
+  homotopy are classified by π₁ (`MapsToAspherical`);
+  `TauCeti.classifyingSpaceSingularCohomologyIsoGroupCohomology`, landing
   in `groupCohomology (Rep.trivial k G M) n` for a k-module M (the trivial representation
   only), with its coefficient naturality and Bockstein compatibility (`Cohomology`),
   `TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology` (`Homology`),
@@ -5927,14 +5931,15 @@ named in this section is cited as it is at those revisions.
   theorem `CochainComplex.isIso_homologyMap_of_isIso_spectralSequence_page_of_exhaustive`
   for exhaustive filtrations (`Exhaustive.lean`), with naturality
   `CochainComplex.filtrationFunctorMap` (`Naturality.lean`). Its topological instance is the
-  filtered-space spectral sequence of singular chains, `TauCeti.singularChainFiltration` and
+  filtered-space spectral sequence of singular chains, `TauCeti.chainFiltration` and
   `TauCeti.filteredSpaceSpectralSequence` for an increasing family of subsets, with first
   page `TauCeti.filteredSpaceSpectralSequenceFirstPageXIso` the relative homology of
   consecutive stages, first differential
   `TauCeti.filteredSpaceSpectralSequence_first_page_d_eq` the triple connecting map, abutment
-  `TauCeti.filteredSpaceAbutmentIso` and strong convergence for finite filtrations
+  `TauCeti.chainFiltrationAbutmentIso` and strong convergence for finite filtrations
   `TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfFinite`
-  (`AlgebraicTopology/Singular/FilteredSpace.lean`). Consumed by §§5.0, 5.5 and 5.7.
+  (`AlgebraicTopology/Singular/FilteredSpace/`, `ChainFunctor.lean` and `Basic.lean`).
+  Consumed by §§5.0, 5.5 and 5.7.
 - Path fibrations in `Topology/Homotopy/MappingPath/`: `TauCeti.LiftingFunction`,
   `TauCeti.IsHurewiczFibration` with
   `TauCeti.isHurewiczFibration_iff_nonempty_liftingFunction`, the mapping-path fibre
