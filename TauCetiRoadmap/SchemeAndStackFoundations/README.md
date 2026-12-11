@@ -2643,8 +2643,8 @@ as an `R`-algebra. Its route: `ℤ` is excellent, hence a G-ring (`excellent_exa
 G-ring by *IsGRing.of_finiteType* (§0.21), and the two preceding statements apply to `R^h` and
 `I^h`. None of the three statements asks for a local ring or a maximal ideal.
 
-*Needs:* §0.12, §0.21; Tau Ceti `TauCeti.Henselization.algebra`, `TauCeti.Henselization.extended`,
-`TauCeti.Henselization.completionEquiv`, `TauCeti.Excellence.IsGRing`,
+*Needs:* §0.12, §0.13 (for the Checks), §0.21; Tau Ceti `TauCeti.Henselization.algebra`,
+`TauCeti.Henselization.extended`, `TauCeti.Henselization.completionEquiv`, `TauCeti.Excellence.IsGRing`,
 `TauCeti.Excellence.RegularAlgebraMap`; Mathlib `AdicCompletion`, `Algebra.FiniteType`.
 
 **Checks.**
@@ -4367,7 +4367,7 @@ a 1-morphism `Spec A → X` over `Spec A`. The pair is arbitrary: `A` need not b
 finitely generated. The functor need not be faithful (the `B𝔾_m` Check below). (BC22, Proposition
 2.1.4, pp.7–8). The statement rests on that source and is not derived here.
 
-*Needs:* §0.2a, §1.18, §1.19, §1.20; Mathlib `HenselianRing`.
+*Needs:* §0.2a, §0.14 (for the Checks), §1.18, §1.19, §1.20; Mathlib `HenselianRing`.
 
 **Checks.**
 - For `X = Spec B` with `B` a smooth `A`-algebra, whose diagonal is a closed immersion, the
@@ -4389,7 +4389,7 @@ write `H¹(A, G)` for §1.15's `torsorClasses` of its group space (*GroupSpace.o
 `H¹(A, G) → H¹(A/I, G)` for the map sending the class of a torsor to the class of its base change
 along `Spec(A/I) → S` (§1.15's *Torsor.baseChange*). Prove:
 
-- *Torsor.henselian_bijective*: if `G` is smooth and affine over `S`, the map
+- *Torsor.henselian_bijective*: if `G` is smooth and quasi-affine over `S`, the map
   `H¹(A, G) → H¹(A/I, G)` is bijective;
 - *Torsor.henselian_surjective*: if `G` is quasi-affine over `S` (§0.2a), the map
   `H¹(A, G) → H¹(A/I, G)` is surjective;
@@ -4398,11 +4398,11 @@ along `Spec(A/I) → S` (§1.15's *Torsor.baseChange*). Prove:
   restriction map `H²_fppf(S, h_G) → H²_fppf(Spec(A/I), h_G)` of §2.9a is injective.
 
 The pair is arbitrary: `A` need not be Noetherian nor `I` finitely generated. In degree one,
-bijectivity is asserted for smooth affine `G` only (the `μ_p` Check below). (BC22, Theorem 2.1.6,
+bijectivity is asserted for smooth `G` only (the `μ_p` Check below). (BC22, Theorem 2.1.6,
 pp.7–8). The statement rests on that source and is not derived here.
 
-*Needs:* §0.2a, §1.13, §1.15, §2.9a; Mathlib `HenselianRing`, `GrpObj`, `IsCommMonObj`, `Smooth`,
-`IsAffineHom`, `Flat`, `LocallyOfFinitePresentation`.
+*Needs:* §0.2a, §1.13, §1.15, §2.9a, §2.11 (for the Checks); Mathlib `HenselianRing`, `GrpObj`,
+`IsCommMonObj`, `Smooth`, `Flat`, `LocallyOfFinitePresentation`.
 
 **Checks.**
 - For `G = μ_p` over `(ℤ_p, pℤ_p)` with `p` odd, finite and flat over `ℤ_p`, hence quasi-affine,
@@ -4436,7 +4436,8 @@ flat surjective quasi-compact morphism) by §1.1a, and ModularCurves 0C (the aff
 finite locally free equivalence relation) by §1.9a.
 
 Layer 0's §0.2a is also used by §§1.31–1.32. Layer 2's §2.9a (fppf cohomology on the big fppf
-site) is used by §1.32 and depends on nothing in Layer 1.
+site) is used by §1.32 and depends on nothing in Layer 1. The Checks of §1.32 also use Layer 2's
+§2.11 (the Kummer sequence).
 
 ## Layer 2: sites and scheme cohomology
 
@@ -6512,7 +6513,7 @@ where `Ext¹` is Mathlib's `CategoryTheory.Abelian.Ext` in abelian sheaves on th
 second Check). (BG80, Proposition 2.2.1, pp.25–27; R70, Lemma 6.2.2, p.51). The
 statement rests on these sources and is not derived here.
 
-*Needs:* §2.9, §2.9a; Mathlib `GrpObj`, `IsCommMonObj`, `IsFinite`, `Flat`,
+*Needs:* §1.13, §2.9, §2.9a; Mathlib `GrpObj`, `IsCommMonObj`, `IsFinite`, `Flat`,
 `LocallyOfFinitePresentation`, `CategoryTheory.Abelian.Ext`, `ShortComplex.ShortExact`.
 
 **Checks.**
@@ -6538,6 +6539,8 @@ in §2.22) and §1.18 (stacks in groupoids). Mathlib and Tau Ceti as listed;
 StableReduction Layers 1–2; JacobianChallenge Layer C (proper coherence); ProfiniteCohomology Layers 9–10;
 AlgebraicVectorBundles L0B. Layer 1 also supplies §1.17 (the quotient of a projective scheme by a
 finite group, in §§2.23a–2.23b).
+
+Layer 1's §1.13 (group spaces) is also used by §2.25.
 
 ## Layer 3: curves, divisors and Picard objects
 
@@ -8815,7 +8818,8 @@ translation by `g_n`; a change of the trivializations changes `(g_n)_n` by an el
 of the displayed map. (Česnavičius–Scholze 2019, Lemma 5.6.4 and its proof, pp.72–73). Both
 statements rest on that source and are not derived here.
 
-*Needs:* §1.13, §1.15, §1.16, §2.3; Tau Ceti `CategoryTheory.Sheaf.NonabelianH1.mk_mul_mk`,
+*Needs:* §1.13, §1.15, §1.16, §2.3, §2.11 (for the Checks); Tau Ceti
+`CategoryTheory.Sheaf.NonabelianH1.mk_mul_mk`,
 `CategoryTheory.Sheaf.NonabelianH1.mulEquivSheafH`, `TauCeti.ModuleTower.limOne`; Mathlib
 `IsAdicComplete`, `GrpObj`, `IsCommMonObj`, `IsFinite`, `Flat`, `LocallyOfFinitePresentation`.
 
@@ -8843,8 +8847,8 @@ free, with `h_G` its abelian sheaf of points lifted to `AddCommGrpCat.{u+1}` by 
 injective. (BC22, Corollary 2.3.5(c), pp.30–31; Česnavičius–Scholze 2019, Corollary 5.6.13,
 p.77). The statement rests on these sources and is not derived here.
 
-*Needs:* §2.9a; Mathlib `HenselianRing`, `IsNoetherianRing`, `GrpObj`, `IsCommMonObj`, `IsFinite`,
-`Flat`, `LocallyOfFinitePresentation`.
+*Needs:* §1.13, §2.9a, §2.11 (for the Checks); Mathlib `HenselianRing`, `IsNoetherianRing`,
+`GrpObj`, `IsCommMonObj`, `IsFinite`, `Flat`, `LocallyOfFinitePresentation`.
 
 **Checks.**
 - For `I = 0` the hypothesis makes `R → R′` an isomorphism, and the map is bijective.
@@ -8868,8 +8872,8 @@ cohomology). Layer 3: §3.6 (Picard schemes of curves, for level structures). Ma
 as listed; StableReduction Layers 0–4, 9; JacobianChallenge Layers C, E.
 
 Layer 0's §0.14 (henselian pairs) is used by §4.23; Layer 1's §1.13, §1.15 and §1.16 (group
-spaces, torsors and their classes, contracted products) by §4.24; Layer 2's §2.9a (fppf
-cohomology) by §4.25.
+spaces, torsors and their classes, contracted products) by §4.24, and §1.13 by §4.25; Layer 2's
+§2.9a (fppf cohomology) by §4.25, and §2.11 (the Kummer sequence) by the Checks of §§4.24 and 4.25.
 
 ## Layer 5: intersection theory and Riemann–Roch
 
@@ -9822,10 +9826,11 @@ consume nothing from this roadmap.
 
 FlatCohomologyOfHenselianAndCompleteRings uses the G-rings of §0.31 in its §2.2; the henselian
 lifting of §1.31 and the henselian torsor and `H²` comparisons of §1.32 in its §§1.2 and 2.2;
-through the Bégueri resolution that its §§1.2 and 1.5 import, the fppf-local splitting of §2.25;
 the algebraization of henselian-invariant finitary functors of §4.23 in its §2.3; torsor
 effectivity over adically complete rings (§4.24) in its §1.3; and the punctured `H²` injectivity
-of §4.25 in its §2.6.
+of §4.25 in its §2.6. PrismaticCohomologyPartIII §6.36 uses the fppf-local splitting of §2.25 to
+show that the coboundary of the Bégueri resolution is fppf-locally surjective, and
+FlatCohomologyOfHenselianAndCompleteRings §§1.2 and 1.5 import that resolution.
 
 ## Scope and ownership
 
