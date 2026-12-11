@@ -1742,6 +1742,65 @@ with QSeriesPartitionsAndMockModularForms §§8.1/8.4a and ModularFormsPartII
 §7.3. These are comparisons to their qualified interfaces, not imports of
 another roadmap's acceptance file or claims that its targets are proved.
 
+
+5.3e Prove finite-coefficient equality for the same actual trace-vector functions
+transported in 5.3d. Fix one common stable carrier, integral weight k,
+representation ρ, basis and gauge for F and G; compare genuine analytic
+functions and their complete Laurent coefficients. Labels or keys taken
+in independently reduced value-span coordinates are not directly comparable.
+This is an equality consumer, not construction or completeness of trace data.
+
+Independently supply N≥1 with ρ trivial on Γ(N). The categorical branch of
+10.3c may provide this only after its projective-to-linear/scalar comparisons;
+finite image, finite T-order or rational weights alone do not. Restrict each
+component to the native scalar weight-k weak-form carrier on the same Γ(N).
+Supply a nonnegative integer pole bound p_c for F-G at every cusp in its
+actual strict-width coordinate q_(w_c). Choose m≥0 with m w_c≥p_c at every
+cusp and K=k+12m≥0. Using Δ's all-cusp order w_c and nonvanishing on the
+upper half-plane, identify H_j=Δ^m(F_j-G_j) as actual native holomorphic
+modular forms of weight K. An infinity-only bound or formal principal-part
+cutoff does not establish these all-cusp hypotheses.
+
+Set I=[SL₂(ℤ):Γ(N)], take the native strict width w∞=N, and put
+B=(K I).toNat/12. Prove equality when every coefficient of every H_j
+through degree B in q_(w∞) is zero. Consume
+ModularForm.sturm_bound_finiteIndex_SL2Z on that exact scalar carrier;
+its hypothesis is B<order of the q-expansion, obtained from the B+1
+vanishing coefficients. Divide by the nonzero Δ^m to recover the same
+actual F=G. The known period N alone does not identify a smaller strict
+width; use CongruenceSubgroup.strictWidthInfty_Gamma.
+
+Give the direct finite test on F-G by exact Laurent convolution:
+compare scalar coefficients for all integers
+`-m w∞ ≤ ℓ ≤ (B:ℤ)-(m:ℤ)w∞`.
+Pole clearing supplies zero coefficients below the lower endpoint, and
+Δ^m's leading order m w∞ makes these coefficients sufficient for H_j
+through B. Keep both endpoints in ℤ, even when the upper endpoint is
+negative. For original positive width w with w∞=t w, prove the actual
+monodromy identity M^t=1 and integer shift t r_j∈ℤ, then transport
+`ℓ=t(n+r_j)` and the supported congruence classes; fill the other positions
+with zeros. For the original module-label shifts α_j, the direct width-one formula
+ℓ=N(α_j+n), n≥0, requires the independently kernel-qualified ambient
+diagonal trace representation. If only a common value-subspace kernel is
+supplied, first transport to its actual T-eigenbasis and prove the coefficient
+maps; do not infer the ambient kernel. Derive real/integer exponent conditions
+from the exact chosen kernel identity, not a chosen rational replacement
+for complex α_j. Prove zero coefficients off the transported support.
+Basis changes, repeated eigenvalues and integer-separated lifts use
+5.3d's same-function coefficient maps.
+
+Acceptance requires the scalar weak-form comparison, all-cusp pole clearing,
+strict-width/Laurent conversion and finite test on the original complete
+traces. It gives no all-index integrality or positivity, prescribed-principal-
+part existence, new VOA realization, or identification of module classes
+from equal vacuum characters. The bounded unitary weight-zero uniqueness
+branch and general dictionary of 5.3d remain separate.
+**Needs:** 5.3d's actual holomorphy/covariance/growth/gauge maps;
+VectorValuedModularFunctions §§4.1–4.2's independently qualified native
+WeakForm/discriminant/Sturm/Laurent interfaces; exact subgroup/kernel,
+all-cusp pole and coefficient hypotheses. No reverse dependency from the
+general trace dictionary to categorical congruence is introduced.
+
 5.4 Build the nonsemisimple rational-weight supplier used in 5.5. For a
 one-point block, construct its lowest q/log coefficient as a symmetric linear
 functional on a sufficiently high finite-dimensional A_n(V), with the central
@@ -3036,7 +3095,7 @@ These generic theorems remain with their canonical categorical/arithmetic
 owners; this roadmap owns the actual VOA comparisons and consumers.
 5.3e's congruence-dependent finite-equality branch may use the resulting
 linear-kernel theorem after all its pole and coefficient hypotheses hold.
-It is not needed for 5.3e's earlier holomorphy/covariance/growth dictionary.
+It is not needed for 5.3d's earlier holomorphy/covariance/growth dictionary.
 
 Primary source: Dong–Lin–Ng, [*Congruence property in conformal field theory*](https://doi.org/10.2140/ant.2015.9.2121),
 Algebra & Number Theory 9 (2015), Theorems 3.9–3.10, p. 2142,
