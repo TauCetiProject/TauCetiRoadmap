@@ -101,7 +101,8 @@ Source: Kato 1999 §§3.1–3.2, 4.1–4.2 and 4.4.
 For the triple of §LER.2.1 take units `θ_{i,n} ∈ O(G)×` with
 `N_p θ_{i,n+1} = θ_{i,n}`. The ordered symbols
 `u_n = {θ_{1,n}(e_{1,n}), …, θ_{h,n}(e_{h,n})}` are norm compatible.
-For `m ≥ 1` and a basis `ω` of `coLie(G)`, prove
+For `m ≥ 1` and a basis `ω` of `coLie(G)`, compute the signed
+formula for `λ_m^s`. Theorem 4.3.1 prints
 
 ```text
 λ_m^s((u_n)_n)
@@ -129,9 +130,11 @@ and their proof in §§5.1–5.5.
   to its tensor power, leaving the result unchanged.
 - The relative-height-one Lubin–Tate specialization has positive
   sign and one logarithmic derivative for `r = 0`.
-- At `h = 2` and `r = 0` the sign in this normalization is negative.
-  A comparison with a differently normalized modular regulator
-  must transport the orientation before using the formula.
+**Sign in the sources.** At `h = 2` the sign printed in Theorem 4.3.1
+is negative, while Kato 2004, Proposition 10.12, prints a positive sign
+for the modular case. The formalization should compute the sign from
+the defining maps and compare the two conventions in the modular
+specialization of KatoEulerSystems §3a.1.
 
 ## Downstream consumers
 

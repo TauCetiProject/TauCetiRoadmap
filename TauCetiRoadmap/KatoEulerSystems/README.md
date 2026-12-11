@@ -1255,19 +1255,24 @@ Identify the local Chern moment with the ordered Kummer symbol, symmetric
 moment and determinant of the dual torsion frame in the local theorem.
 Compare the orientation in the determinant isomorphism of Kato 1999
 §4.2.6 with (10.9.3), and match the two symmetric moments using
-the Weil pairing and the cyclotomic twist. In particular the general theorem has the sign
-`(−1)^(h−1)`, and Proposition 10.12 has the positive formula below;
-prove the normalization comparison rather than dropping this sign.
+the Weil pairing and the cyclotomic twist.
+
+**Sign in the sources.** Kato 1999, Theorem 4.3.1, prints `(−1)^(h−1)`,
+which is `−1` here. Kato 2004, Proposition 10.12, prints the modular
+formula with a plus sign. Derive the sign for the maps of (10.9.1)–(10.9.3)
+from the formalized constructions, and record which printed formulas
+hold with their stated conventions.
 Write `u_n = {θ_{1,n}(e_{1,n}), θ_{2,n}(e_{2,n})}` for the ordered
 symbols of the norm-compatible units. For `m ≥ 1`, `1 ≤ j ≤ k−1`,
 and `D = d/ω` for the invariant differential in Proposition 10.12, prove
 that the local dual exponential applied to `Ch_m(k,k−1,j)((u_n)_n)` equals
 
 ```text
-p^(−km) / (k−2)! · (D^(k−j) log θ_{1,m})(e_{1,m}) · (D^j log θ_{2,m})(e_{2,m}).
+ε · p^(−km) / (k−2)! · (D^(k−j) log θ_{1,m})(e_{1,m}) · (D^j log θ_{2,m})(e_{2,m}).
 ```
 
-Here the first derivative of `log θ` means `dθ/(θω)`, so no choice of a logarithm
+Here `ε ∈ {1, −1}` is the sign to be computed from the comparison above,
+uniformly in the units. The first derivative of `log θ` means `dθ/(θω)`, so no choice of a logarithm
 is needed. Obtain the sequences used for the modular class by translating the
 smoothed theta units by the prime-to-`p` torsion sections of §10.13, and check
 their norms and evaluations against §0.0.
@@ -1279,7 +1284,7 @@ and §10.13, pp. 189–199; Kato 1999, Theorem 4.3.1.
 **Checks.**
 
 - In weight two the formula is the product of the two first logarithmic
-  derivatives times `p^(−2m)`.
+  derivatives times `ε · p^(−2m)`.
 - A constant unit in either slot has zero derivative and zero regulator image.
 
 ### 3a.2 Comparison of the local and modular dual exponentials
