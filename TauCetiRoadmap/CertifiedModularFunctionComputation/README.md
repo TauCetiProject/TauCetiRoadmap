@@ -1377,9 +1377,9 @@ The optional ordinary-module coefficient instance has the forward edge
 inputs, or the explicit dimension comparison and §4.2's independent all-index
 counting bound) → §4.2 radius majorants and same-object coefficient transport`.
 It is not an input to Layers 1–3 or a new module-theoretic growth theorem in
-this roadmap. The counting bound is owned here; the open VOA §5.1e adapter
-takes it as an independent arithmetic premise and does not consume this
-roadmap. No reverse edge to the VOA finite-generation theory or to finite
+this roadmap. The counting bound is owned here; a convergence adapter in
+VertexOperatorAlgebrasAndTensorCategories may take it as an independent
+arithmetic premise; it does not consume this roadmap. No reverse edge to the VOA finite-generation theory or to finite
 candidate enumeration is introduced.
 
 PrincipalPartsOfVectorValuedModularForms supplies existence or dimension lower bounds only under its independently established hypotheses. It is not a prerequisite for this injectivity theorem. FiniteLinearConstraintCertificates is a downstream consumer of proved outward coefficient constraints and an independently bounded domain; a collocation certificate alone does not establish boundedness of a relaxed polyhedron. Generic DFT, geometric estimates, matrix inversion, integer enumeration and modular-group representations retain their existing owners.
