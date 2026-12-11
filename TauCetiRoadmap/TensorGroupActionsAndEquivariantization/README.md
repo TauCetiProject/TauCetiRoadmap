@@ -307,10 +307,37 @@ Rep(G). Thus the grading is faithful iff this intersection is Vec;
 this criterion alone does not imply that D is nondegenerate without
 the neutral-component condition above. Supply the subgroup, inflation
 functor and both inclusion comparisons, retaining the marked embedding.
+
+Under the additional full-centre equality E=D′ for the marked
+Rep_k(G) embedding, with k algebraically closed of characteristic zero
+and G finite, prove that D_G is an ordinary nondegenerate braided fusion
+category. Section 2.1 supplies the actual regular algebra A=j(Fun(G,k))
+and right-A-module tensor product; the central case above supplies its
+ordinary braiding. The support/inflation identity gives
+D′∩E=E=Rep_k(G/H). Because this is the marked inflated subcategory of
+Rep_k(G), every G-representation is trivial on H; the faithful regular
+representation forces H={1}. Hence D_G equals its neutral component.
+Proposition 4.56(iii) gives (D_G)_e′ equivalent to Vec_k when D′⊆E,
+so the whole quotient has trivial transparent centre. One may also use
+4.56(i), since E central has E′=D, to identify the neutral component.
+Do not assume D already nondegenerate or impose dimension 1 on its
+transparent simples. A trivial support is not a faithful G-grading when
+G is nontrivial; the earlier faithful-grading criterion concerns D,
+not nondegeneracy of this ordinary quotient. Pivotal, ribbon and
+spherical descent retain their separate structural hypotheses.
+
+Include G={1}, D=Rep_k(S₃) and D=C₀⊠Rep_k(G) with C₀ nondegenerate.
+The Rep(S₃) case has a transparent simple of dimension 2 and quotient
+Vec_k. Retain the full-centre equality: for a proper central embedding
+Rep_k(G)⊂Rep_k(G×K), K nontrivial, the quotient is Rep_k(K), still
+degenerate despite trivial grading support. These are applications of
+the existing de-equivariantization, regular representation and Deligne
+product constructions, not new suppliers or recognition theorems.
 *Needs:* 2.1–2.2, 3.1 and centralizer/nondegeneracy results of
 BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
 characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
-[DGNO] Theorem 4.44 and Proposition 4.56(i)–(ii), (iv).
+[DGNO] Theorem 4.44 and Proposition 4.56(i)–(iv), whose proof identifies
+the neutral transparent centre with Vec exactly when D′⊆E.
 
 ## Layer 4: vertex operator algebra extensions and local modules
 
