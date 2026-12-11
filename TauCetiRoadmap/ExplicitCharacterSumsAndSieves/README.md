@@ -1795,7 +1795,7 @@ At the pinned commit `2fd255d997f47c0b5d834ee416c7015d55444ce5`:
   (`TauCeti/NumberTheory/DirichletCharacter/Even.lean`, line 77): at levels `1` and `2` every
   character is even, because `−1 = 1` there.
 - `DirichletCharacter.sum_range_eq_zero_of_ne_one`
-  (`TauCeti/NumberTheory/DirichletCharacter/Basic.lean`, line 167),
+  (`TauCeti/NumberTheory/DirichletCharacter/Basic.lean`),
   `DirichletCharacter.sum_range_eq_sum_range_mod` and `DirichletCharacter.norm_sum_Icc_le_level`
   (`TauCeti/NumberTheory/DirichletCharacter/PartialSum.lean`, lines 37 and 49): a
   nonprincipal character sums to zero over a full period, its initial sums depend on the endpoint

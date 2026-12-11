@@ -1028,8 +1028,9 @@ At Mathlib `1b1ccf4b`:
 At Tau Ceti `2fd255d`:
 
 - `TauCeti.exists_basis_weight_of_antitone` (LinearAlgebra/Basis/Filtration.lean).
-- `TauCeti.exists_basis_weight_lowerCentralSeries`, `TauCeti.lie_lowerCentralSeries_le`
-  (Algebra/Lie/LowerCentralSeries.lean); `TauCeti.LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt`
+- `TauCeti.lie_lowerCentralSeries_le` (Algebra/Lie/LowerCentralSeries.lean);
+  `TauCeti.exists_basis_weight_lowerCentralSeries`,
+  `TauCeti.LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt`
   (Algebra/Lie/Filtration/AdaptedBasis.lean).
 - `TauCeti.heisenberg`, `TauCeti.heisenbergX`, `TauCeti.heisenbergY`, `TauCeti.heisenbergZ`,
   `TauCeti.heisenbergBasis` (Algebra/Lie/Heisenberg.lean).

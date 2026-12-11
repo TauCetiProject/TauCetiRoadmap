@@ -453,7 +453,8 @@ For each `d`, Hahn–Banach extends `t • d ↦ t * dirDeriv f x d` to a linear
 by `dirDeriv f x`; it is continuous because `dirDeriv f x` is bounded on a ball, and it is a
 subgradient by `mem_subdifferential_iff_forall_le_dirDeriv`. For the relative interior,
 restrict to the affine span of the domain, where the point is interior, apply Tau Ceti's
-`nonempty_subdifferential_of_mem_interior`, and extend by zero on the orthogonal complement.
+`TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`, and extend by zero on the orthogonal
+complement.
 
 *Needs:* 3.1; Tau Ceti `TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior`; Mathlib
 `ConvexOn.locallyLipschitzOn_intrinsicInterior`.
