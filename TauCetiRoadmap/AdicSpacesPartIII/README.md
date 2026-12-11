@@ -8044,39 +8044,30 @@ Part II's *rigid-analytic-space* and *proper-separated-comparisons*).
   not quasi-compact, and neither is its base change along the étale covering
   `Sp k⟨t⟩ ⊔ Sp k⟨t⟩ → Sp k⟨t⟩`.
 
-### R2.12 Points and irreducible components of the generic fibre of a complete local ring
+### R2.12 Points of the generic fibre of an affine object of `FS_R`
 
-Let `k` be a complete discretely valued field with valuation
-ring `R`, uniformizer `ϖ` and residue field `κ`, and let `A` be a complete local noetherian
-`R`-algebra whose residue field is finite over `κ`, with its maximal-ideal-adic topology. Then
-`Spf A` lies in `FS_R`, and *berthelot-type-rig-functor-nonnoetherian-base* with `C = R` gives its
-generic fibre `(Spf A)^rig` and the canonical map `A[1/ϖ] → Γ((Spf A)^rig, 𝒪)`. (1) This map
-induces a bijection, functorial in `A`, between the maximal ideals `𝔪` of `A[1/ϖ]` and the points
-`x` of `(Spf A)^rig`, whose residue fields are finite over `k`, and a canonical local
-homomorphism `A[1/ϖ]_𝔪 → 𝒪_{(Spf A)^rig,x}`, compatible with that map, which induces an
-isomorphism of completions. (2) If `A` is nonzero and `R`-flat, the irreducible components of
-`(Spf A)^rig`, with their reduced structures, are the images under the normalization map of the
-generic fibres `(Spf Ã_i)^rig`, where `Spf Ã_i` runs over the connected components of the
-normalization `Spf Ã` of `Spf A`. Here `Ã` is the integral closure of `A_red` in its total ring of
-fractions, finite over `A` because complete local rings are excellent, and its connected
-components are the normalizations of the `A/𝔭` for the minimal primes `𝔭` of `A`, each a complete
-local normal domain. Part (1) is [deJ, 7.1.9] and part (2) is Conrad-IC, Theorem 2.3.1, for the
-object `Spf A` of `FS_R`; neither is derived here. *Needs:*
-*berthelot-type-rig-functor-nonnoetherian-base*; *locally-noetherian-formal-scheme* (layer F0);
-*formal-spectrum* (layer F0).
+Let `k` be a complete discretely valued field with valuation ring `R`, uniformizer `ϖ` and residue
+field `κ`, and let `A` be a noetherian adic `R`-algebra whose largest ideal of definition `I`
+contains `ϖ` (equivalently, `R → A` is continuous) and such that `A/I` is a finitely generated
+`κ`-algebra. Then `Spf A` is an affine object of `FS_R`, and
+*berthelot-type-rig-functor-nonnoetherian-base* with `C = R` gives its generic fibre `(Spf A)^rig`
+and the canonical map `A[1/ϖ] → Γ((Spf A)^rig, 𝒪)`. This map induces a bijection, functorial in
+`A`, between the maximal ideals `𝔪` of `A[1/ϖ]` and the points `x` of `(Spf A)^rig`, whose residue
+fields are finite over `k`, and a canonical local homomorphism `A[1/ϖ]_𝔪 → 𝒪_{(Spf A)^rig,x}`,
+compatible with that map, which induces an isomorphism of completions. This is [deJ, 7.1.9] for
+the object `Spf A` of `FS_R`; it is not derived here. *Needs:*
+*berthelot-type-rig-functor-nonnoetherian-base*; *locally-noetherian-formal-scheme*,
+*ideal-of-definition* and *formal-spectrum* (layer F0).
 
 **Checks.**
 
+- A complete local noetherian `R`-algebra `A` whose residue field is finite over `κ`, with its
+  maximal-ideal-adic topology, satisfies the hypotheses with `I = 𝔪_A`: `ϖ ∈ 𝔪_A` because `A/𝔪_A`
+  is a `κ`-algebra, and `A/𝔪_A` is finite over `κ`.
 - For `A = R[[x]]`, `(Spf A)^rig` is the open unit disc: `x − ϖ` generates a maximal ideal of
   `A[1/ϖ]`, the point `x = ϖ`, while `x − 1` is a unit of `A`, so no point has coordinate 1.
 - For `A = R[[x]]/(x²)`, `A[1/ϖ] = k[x]/(x²)` has one maximal ideal, and the completed local ring
-  at its point is `k[x]/(x²)`: part (1) keeps the nilpotent `x`.
-- For `A = R[[x,y]]/(xy)`, flat with minimal primes `(x)` and `(y)`, the normalization is
-  `R[[x]] × R[[y]]`, and the components of `(Spf A)^rig` are the open discs `y = 0` and `x = 0`,
-  which meet at the origin.
-- Flatness is needed in (2): for `A = R[[x]]/(ϖx)`, `A[1/ϖ] = k` and `(Spf A)^rig` is one point,
-  while the normalization `R × κ[[x]]` has two connected components, the second with empty generic
-  fibre.
+  at its point is `k[x]/(x²)`: the isomorphism of completions keeps the nilpotent `x`.
 
 ### Examples
 
@@ -11704,7 +11695,7 @@ formal spectrum and R2's specialization and pre-adic interface.
 The étale-cohomology, Shimura-variety, rigid-cohomology and `p`-adic Hodge theory roadmaps
 use the coherent and differential sheaves of R3 and the formal models, Hasse domains and
 residue discs of R2. CompletedCohomologyAndLocalGlobalCompatibilityPartII, §§5.2 and 6.1, uses R2.12
-for the points and components of the generic fibre of a framed deformation ring.
+for the points of the generic fibre of a framed deformation ring.
 
 ## Scope and ownership
 
