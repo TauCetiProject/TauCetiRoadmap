@@ -231,6 +231,35 @@ normalization and span statements; the Φ/t preservation and actual-model
 adapters remain targets. This does not replace subspace preservation,
 irreducibility or complete-family identification.
 
+For the unary λ≥2 route, define the actual old embedding by
+`Eδ_x=p^(−1/2)Σ_(a mod p)δ_(px+a p^(λ−1))` from level p^(λ−2).
+Prove representative independence, disjoint fibres, E†E=I and compatibility
+with negation and coordinate conjugation. The λ=2 old carrier is the trivial
+one-dimensional level1 plus space; its minus space is0, not a level-p model.
+Define the new sign carrier as `V_λ^ε∩(image E)^⊥`.
+
+Use NWW equation(3.1)'s actual source generator representatives, with
+`Γ_λ=Σ_(x mod p^λ)e(r x²/p^λ)` and s Fourier coefficient Γ_λ/p^λ.
+Exact finite-character orthogonality gives Γ_λ=pΓ_(λ−2), including Γ_0=1,
+and |Γ_λ|²=p^λ. Prove s_λ E=E s_(λ−2) and t_λ E=E t_(λ−2)
+for these representatives; source unitarity then preserves the actual new
+orthogonal carrier. Independently selected linear lifts still require their
+exact scalar/twist comparison. A T intertwiner alone is insufficient.
+
+For the displayed unary index sets in NWW §4.4, prove the full Gram matrix
+in this actual new carrier. The primitive f family has norm1; each interior
+h and displayed boundary h/√2 has norm²4. Construct the normalized family
+by retaining f and dividing every interior and boundary vector by2.
+Finite-character sums prove orthogonality, zero old-fibre averages and
+Φ/t compatibility. With N=p^λ and n=p^(λ−2), the counts are
+`(N−N/p)/2`, `(n−1)(p−1)/2` and `(p−1)/2`; their sum `(N−n)/2`
+is the dimension of each new sign carrier. Prove that the resulting
+orthonormal family is an actual basis; the interior is empty when n=1.
+This supplies a concrete basis construction target, while the selected-model
+identification, Satz4/Satz8 irreducibility/uniqueness and linear-lift
+comparison remain independent owned obligations. Native finite-coordinate
+and basis-transport proofs are still required.
+
 Ng–Wang–Wilson Theorem2.10 proves the stronger symmetrizability of every
 finite-dimensional congruence representation. That general result is source
 context, not the target proved by the restricted route here. Its proof uses
