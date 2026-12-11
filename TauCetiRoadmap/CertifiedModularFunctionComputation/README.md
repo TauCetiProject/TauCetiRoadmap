@@ -560,6 +560,58 @@ sequence is realizable. Native sum/gauge/cast compositions remain obligations;
 this is a specialization of existing uniqueness and finite-sum suppliers,
 not another infinite-product or general Taylor-specialization construction.
 
+#### Evaluation-start shifts and the required finite correction
+
+For a coefficient function χ:ℂ→ℂ and α∈ℂ, use the actual evaluation
+`E_α(τ)=exp(2πiατ) Σ_(n≥0)χ(α+n)q(τ)^n`, with q(τ)=exp(2πiτ).
+At each τ require the complete summability of the displayed sequence;
+for uniform coefficient comparisons retain §4.2's radius majorants.
+This is the `qEvalAt` convention in the maintained source after exact
+parameter and coefficient comparison. A total `tsum` definition is not
+a replacement for these hypotheses.
+
+For m∈ℕ define the finite correction
+`B_(α,m)(τ)=exp(2πiατ) Σ_(0≤n<m)χ(α+n)q(τ)^n`.
+Prove, as an identity of actual functions on the stated cusp domain,
+
+`E_α=B_(α,m)+E_(α+m)`.
+
+Indeed the complete sum splits at m, its tail is
+`q^m Σ_(n≥0)χ(α+m+n)q^n`, and
+`exp(2πi(α+m)τ)=exp(2πiατ)q^m`. Tail summability follows by
+finite removal and division by the nonzero q^m. This is exact infinite-tail
+reindexing, not an approximation or a new formal-series realization.
+Moving the evaluation start upwards therefore preserves E only if the
+removed coefficients vanish; on an open cusp domain, equality of the two
+E functions is equivalent to χ(α+n)=0 for every 0≤n<m, by finite polynomial
+uniqueness. No modularity of the finite correction is asserted.
+
+For a downward shift the corresponding identity is
+`E_(α−m)=B_(α−m,m)+E_α`.
+When only E_α was initially known summable, the new lower sequence is
+summable because it adds finitely many coefficients and shifts that tail;
+its absolute-radius majorants follow by the same finite-prefix argument
+for 0<r<R, with the degree-zero value treated separately. Exact vanishing
+of all newly added coefficients is sufficient, and necessary for equality
+on the open domain. Such vanishing must come from the original support
+condition, not from the value of a newly chosen exponent.
+
+For the control χ(0)=1 and χ(z)=0 for z≠0, E_0=1 while E_1=0;
+the missing constant is B_(0,1)=1. Moving down instead gives E_(−1)=1:
+its ordinary coefficient sequence is (0,1,0,…), so the q^(−1) prefactor
+cancels its degree-one term. This is an evaluation test, without asserting
+that E_1 or a finite correction has the original representation law.
+At m=0 the correction is empty and the identity is unchanged.
+
+*Needs:* §4.2's same-object and signed-cutoff conventions; native
+`HasSum.sum_range_add`, `summable_nat_add_iff` and
+`Summable.sum_add_tsum_nat_add` for complete finite-prefix splitting;
+integer complex-exponential periodicity and multiplication. Exact weight-piece
+and coefficient maps are provided by the canonical VOA supplier. Preserve
+all original principal coefficients and constant modes when applying this
+adapter; no principal-part reconstruction, pole bound or arbitrary candidate
+realization follows from changing the evaluation start.
+
 #### Actual ordinary-module graded-dimension specialization
 
 Fix a vertex operator algebra V of central charge c∈ℂ and an ordinary
@@ -1382,6 +1434,13 @@ shifted coefficient map; no substitute carrier is defined here.
   2.1 supply formats and directed roundings, not an automatically certified
   transcendental-function evaluator. The target here is their finite
   collocation-expression transport.
+
+- Exact finite-prefix/tail interfaces:
+  [Mathlib Topology/Algebra/InfiniteSum/NatInt.lean](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean):
+  `HasSum.sum_range_add`, `summable_nat_add_iff` and
+  `Summable.sum_add_tsum_nat_add` are the additive declarations generated
+  from the corresponding product statements. The actual complex summability
+  and nonzero exponential hypotheses remain in §4.2's evaluation-start adapter.
 
 - Native formal-series interfaces:
   `PowerSeries.isUnit_iff_constantCoeff`, `PowerSeries.coeff_invOfUnit` in
