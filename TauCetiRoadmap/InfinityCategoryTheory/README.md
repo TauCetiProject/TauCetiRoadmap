@@ -36,7 +36,9 @@ fiberwise equivalences and equivalences over a base; covariant transport, fibrat
 transport representation; fibrations over ordinary categories and the weighted nerve; marked simplicial sets and the
 cocartesian and cartesian model structures; exponentiability, base change and extension; discrete fibrations,
 parametrized transport, path fibrations and minimal fibrations. 3. [**Straightening**](Straightening/README.md)
-(Kerodon, §5.4–§5.6 except §5.6.7 and Ex. 5.6.1.9, §8.1.1, Prop. 8.1.2.1, parts of §8.6.7–§8.6.8; Cisinski–Nguyen):
+(Kerodon, §5.4–§5.6 except §5.6.7 and Ex. 5.6.1.9, parts of §2.3–§2.4 on Duskin nerves, strict bicategories and
+homotopy coherent nerves, Constr. 8.1.0.1, §8.1.1, Prop. 8.1.2.1, Cor. 8.1.2.3, parts of §8.6.7–§8.6.8;
+Cisinski–Nguyen):
 ∞-bicategories and homotopy coherent nerves of categories enriched in ∞-categories; the ∞-category `QC`; ∞-categories
 of elements, transport witnesses and the universality theorem classifying cocartesian fibrations, with its
 consequences; the universal cocartesian fibration of Cisinski and Nguyen, univalence and directed univalence; twisted
