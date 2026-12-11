@@ -10,8 +10,6 @@ need; every definition has a real body.
 
 The headline theorems are:
 
-* `charpoly_monodromy_eq`: the characteristic polynomial of the monodromy of a periodic orbit is
-  `X - 1` times that of the derivative of the Poincaré map on the tangent space of the section;
 * `isOrbitallyStable_iff_isStableFixedPointOn` and `isAsymptoticallyOrbitallyStable_iff`: a
   periodic orbit is (asymptotically) orbitally stable exactly when its point is an
   (asymptotically) stable fixed point of the Poincaré map on a transverse section;
@@ -28,9 +26,12 @@ boundaryless manifold, with maximal flow `TauCeti.flowOf` defined on `TauCeti.fl
 subset `U` of a finite-dimensional real normed space `E` is such a manifold, with the field
 `fieldOn U f`, whose integral curves are the solutions of `x′ = f(x)` in `U`
 (`isMIntegralCurveOn_fieldOn_iff`, `flowOf_fieldOn_eq_of_isIntegralCurveOn`). Hitting times of
-transverse sections are `TauCeti.flowHittingTime`.
+transverse sections are `TauCeti.flowHittingTime`, and the Poincaré map of the section
+`{z | S z = S p}` for the return near time `T` is Tau Ceti's `TauCeti.flowTransition v S T p`. Its
+derivative at `p` and the identity between its characteristic polynomial and that of the
+monodromy are in Tau Ceti (`TauCeti.returnDerivative`,
+`TauCeti.charpoly_mfderiv_flowOf_eq_X_sub_one_mul`) and are not restated here.
 -/
-
 noncomputable section
 
 open Set Filter Topology Polynomial Manifold TauCeti
@@ -71,7 +72,7 @@ theorem isAsymptoticallyStableFixedPointOn_of_roots {g : E → E} {p : E} (hgp :
 
 end AttractingFixedPoint
 
-/-! ## Layer 2: the Poincaré map and the monodromy -/
+/-! ## Layer 2: fields on open sets and the monodromy -/
 
 section OpenSets
 
@@ -126,51 +127,19 @@ theorem flowOf_fieldOn_eq_self_of_periodic (U : TopologicalSpace.Opens E) {f : E
 
 end OpenSets
 
-section PoincareMap
+section Monodromy
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
 /-- 2.2 The monodromy of the field `v` at `p` over time `T`: the derivative at `p` of the
-time-`T` map of the maximal flow, an endomorphism of the model space `E`. -/
+time-`T` map of the maximal flow, an endomorphism of the model space `E`. Tau Ceti's statements
+about return maps write this derivative inline. -/
 def monodromy (v : (x : M) → TangentSpace I x) (T : ℝ) (p : M) : E →L[ℝ] E :=
   mfderiv I I (flowOf v T) p
 
-/-- 2.2 The Poincaré map of the section `{z | S z = S p}` through `p`, for the return time near
-`T`: each `z` near `p` is carried by the flow for its hitting time of the level of `S` through
-`flowOf v T p`. -/
-def poincareMap (v : (x : M) → TangentSpace I x) (S : M → ℝ) (T : ℝ) (p : M) : M → M :=
-  fun z ↦ flowOf v (flowHittingTime v S T p z) z
-
-/-- 2.2 The derivative at `p` of the function `S`, a linear form on the model space `E`. -/
-def sectionForm (S : M → ℝ) (p : M) : E →L[ℝ] ℝ :=
-  mvfderiv I S p
-
-/-- 2.2 The derivative at `p` of the Poincaré map, an endomorphism of the model space `E`. -/
-def poincareDeriv (v : (x : M) → TangentSpace I x) (S : M → ℝ) (T : ℝ) (p : M) : E →L[ℝ] E :=
-  mfderiv I I (poincareMap v S T p) p
-
-/-- 2.3 The derivative `D` of the Poincaré map at a periodic point maps into the tangent space
-`ker ℓ` of the section, `ℓ` the derivative of `S`, kills the field, and the characteristic
-polynomial and determinant of the monodromy are `X - 1` times, respectively equal to, those of
-`D` on `ker ℓ`. -/
-theorem charpoly_monodromy_eq {v : (x : M) → TangentSpace I x}
-    (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {S : M → ℝ} {T : ℝ} {p : M}
-    (hT : (T, p) ∈ flowDomain v) (hper : flowOf v T p = p) (hS : ContMDiffAt I 𝓘(ℝ) 1 S p)
-    (hSv : mvfderiv I S p (v p) ≠ 0) :
-    (sectionForm (I := I) S p).comp (poincareDeriv v S T p) = 0 ∧
-      poincareDeriv v S T p (v p) = 0 ∧
-      ∃ h : ∀ w ∈ LinearMap.ker (sectionForm (I := I) S p : E →ₗ[ℝ] ℝ),
-          (poincareDeriv v S T p : E →ₗ[ℝ] E) w ∈
-            LinearMap.ker (sectionForm (I := I) S p : E →ₗ[ℝ] ℝ),
-        LinearMap.charpoly (monodromy v T p : E →ₗ[ℝ] E) =
-            (X - 1) * LinearMap.charpoly ((poincareDeriv v S T p : E →ₗ[ℝ] E).restrict h) ∧
-          LinearMap.det (monodromy v T p : E →ₗ[ℝ] E) =
-            LinearMap.det ((poincareDeriv v S T p : E →ₗ[ℝ] E).restrict h) := by
-  sorry
-
-end PoincareMap
+end Monodromy
 
 section Liouville
 
@@ -217,23 +186,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
 /-- 3.2 A periodic orbit is orbitally stable exactly when its point `p` is a stable fixed point
-of the Poincaré map on a transverse section through `p`. -/
+of the Poincaré map `flowTransition v S T p` on a transverse section through `p`. -/
 theorem isOrbitallyStable_iff_isStableFixedPointOn {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {S : M → ℝ} {T : ℝ} {p : M}
     (hT0 : 0 < T) (hT : (T, p) ∈ flowDomain v) (hper : flowOf v T p = p)
     (hS : ContMDiffAt I 𝓘(ℝ) 1 S p) (hSv : mvfderiv I S p (v p) ≠ 0) :
     IsOrbitallyStable v (range fun t ↦ flowOf v t p) ↔
-      IsStableFixedPointOn (poincareMap v S T p) {z | S z = S p} p := by
+      IsStableFixedPointOn (flowTransition v S T p) {z | S z = S p} p := by
   sorry
 
 /-- 3.3 A periodic orbit is asymptotically orbitally stable exactly when its point `p` is an
-asymptotically stable fixed point of the Poincaré map on a transverse section through `p`. -/
+asymptotically stable fixed point of the Poincaré map `flowTransition v S T p` on a transverse
+section through `p`. -/
 theorem isAsymptoticallyOrbitallyStable_iff {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {S : M → ℝ} {T : ℝ} {p : M}
     (hT0 : 0 < T) (hT : (T, p) ∈ flowDomain v) (hper : flowOf v T p = p)
     (hS : ContMDiffAt I 𝓘(ℝ) 1 S p) (hSv : mvfderiv I S p (v p) ≠ 0) :
     IsAsymptoticallyOrbitallyStable v (range fun t ↦ flowOf v t p) ↔
-      IsAsymptoticallyStableFixedPointOn (poincareMap v S T p) {z | S z = S p} p := by
+      IsAsymptoticallyStableFixedPointOn (flowTransition v S T p) {z | S z = S p} p := by
   sorry
 
 /-- 3.4 Andronov–Witt: if the monodromy of a periodic orbit through a point where the field does
