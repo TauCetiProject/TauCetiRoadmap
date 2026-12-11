@@ -1,8 +1,8 @@
 import Mathlib
-import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed
-import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
+import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
+import TauCeti.AlgebraicGeometry.K3Surface.Basic
 import TauCeti.AlgebraicGeometry.K3Surface.Symplectic
 import TauCeti.AlgebraicGeometry.LineBundle.Ample
 import TauCeti.AlgebraicGeometry.LineBundle.Basic
@@ -26,14 +26,15 @@ finiteness of the polarized automorphism group, the
 wild-prime bound, rank-22 Picard faithfulness, the universal bound on finite
 automorphism subgroups, Mukai's bound, tame M₂₃ containment and the vanishing of
 the higher cohomology of an ample line bundle.
-Invariance under field extension (§1.2) is proved at the pin for Tau Ceti's
-`IsK3`, whose fields are the five conditions of `IsK3` here, as
-`TauCeti.AlgebraicGeometry.isK3_fieldExtension_iff`, and is not restated.
+The K3 predicate and the sheaves of differential forms of §1.1 are Tau Ceti's
+`TauCeti.AlgebraicGeometry.IsK3` and `TauCeti.AlgebraicGeometry.differentialForms`,
+opened below, and invariance under field extension (§1.2) is proved at the pin
+as `TauCeti.AlgebraicGeometry.isK3_fieldExtension_iff`; none is restated here.
 This is the arbitrary-field and all-characteristic Part II of K3Surfaces.
 Its geometric algebraic specialization and complex/Betti inputs are consumed from
 K3Surfaces Conventions, K0, K0.A and K1–K2 through the adapter in README §1.3.
-The definitions specialize native exterior powers, cohomology, schemes and
-line-bundle classes; they do not supply any geometric theorem as data.
+The two definitions below specialize native homogeneous ideals and line-bundle
+classes; they do not supply any geometric theorem as data.
 
 The remaining headline theorems are not statable at the pins:
 * §1.6: the self-intersection H²=4 of the hyperplane class of a smooth quartic
@@ -97,28 +98,11 @@ NoncommutativeAndEquivariantIwasawa §0.1.
 namespace TauCetiRoadmap.K3SurfacesAndSymplecticBoundedness
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open TauCeti.AlgebraicGeometry (IsK3 differentialForms)
 
 universe u
 
 /-! ## Layer 1: Native surfaces and the K3 predicate -/
-
-/-- The sheaf of relative differential p-forms is the p-th exterior power of
-relative Kähler differentials for the specified structure morphism. -/
-noncomputable def differentialForms (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (p : ℕ) : X.Modules :=
-  letI : X.Over (Spec (.of k)) := ⟨f⟩
-  (SheafOfModules.exteriorPower X.sheaf p).obj (X.relativeDifferentials k)
-
-/-- A K3 surface over k is smooth of relative dimension two, proper and
-geometrically integral, with trivial canonical sheaf and H¹(O) = 0.
-Canonical triviality is existence of an isomorphism, with none chosen.
-Huybrechts, Chapter 1, Definition 1.1, p.7. -/
-def IsK3 (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop :=
-  SmoothOfRelativeDimension 2 f ∧ IsProper f ∧ GeometricallyIntegral f ∧
-    Nonempty (differentialForms k f 2 ≅ SheafOfModules.unit X.ringCatSheaf) ∧
-    Subsingleton (TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology
-      (SheafOfModules.unit X.ringCatSheaf) 1)
 
 /-- Every K3 surface over every field k is projective over k: X admits a closed
 immersion over k into the projective spectrum of the symmetric algebra of a
