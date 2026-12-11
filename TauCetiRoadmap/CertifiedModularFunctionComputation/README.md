@@ -1339,6 +1339,111 @@ quantitative deduction, not a theorem attributed to Gannon or an analytic
 infinite-product consequence of finite coefficient data. It adds no native
 headline or new coefficient carrier.
 
+
+#### Effective weight-zero Bessel and denominator-tail branch
+
+This is a sufficient quantitative branch of the same whole-tail target. Fix
+one actual component and its positive actual frequency `t=n−Δ>0`. A qualified
+exact coefficient-expansion supplier must prove, for this same function,
+
+```
+c(n)=2π ∑j p_j sqrt(u_j/t) ∑c≥1 K_j(c,n)/c · I₁(4π sqrt(t u_j)/c),
+```
+
+with a nonempty finite polar set, `u_j>0`. Supply uniform bounds
+`|K_j(c,n)|≤C_j c^(1−ε_j)` for every admitted n and `c≥2`, where
+`C_j≥0`, `ε_j>0`, and `|K_j(1,n)|≤D_j`, `D_j≥0`.
+These are independent hypotheses. Manschot–Moore, *A Modern Fareytail*,
+arXiv:0712.0573v2, Appendix (A.3)–(A.5), printed pp.41–42, uses this
+coefficient normalization and explicitly does not establish the required
+nontrivial-multiplier Kloosterman bound at weight zero. Neither a formal
+regularized series nor fixed-n convergence proves the displayed identity
+for the selected actual function. The dual cusp obstruction and invariant
+constant normalization remain separate inputs; this positive-frequency
+branch does not determine the coefficient at zero.
+
+For `x>0`, prove the correctly normalized Bessel integral and bounds
+
+```
+I₁(x)=(x/π) ∫₋₁¹ exp(xs) sqrt(1−s²) ds,
+0≤I₁(x)≤(x/2) exp(x),
+x≥1 → I₁(x)≥exp(x−1)/(2π sqrt(2x)).
+```
+
+The upper bound uses the semicircle integral `π/2`. For the lower bound,
+integrate only over `[1−1/x,1−1/(2x)]`: its length is `1/(2x)`,
+`sqrt(1−s²)≥1/sqrt(2x)` and `exp(xs)≥exp(x−1)`.
+The integral normalization follows by the uniformly convergent exponential
+series and the moments
+`∫₋₁¹ s^(2k) sqrt(1−s²) ds=π(2k)!/(2·4^k k!(k+1)!)`.
+The moment calculation and integral/sum interchange are proof obligations.
+
+For `x_j=4π sqrt(tu_j)`, the complete `c≥2` remainder is absolutely bounded by
+
+```
+∑c≥2 |K_j(c,n)|/c · I₁(x_j/c)
+ ≤ C_j x_j exp(x_j/2)/(2ε_j),
+```
+
+using `∑c≥2 c^(−1−ε_j)≤1/ε_j`. After multiplying by the original
+prefactor its contribution is at most
+`4π² |p_j| C_j u_j/ε_j · exp(2π sqrt(u_j) sqrt(t))`.
+Absolute convergence of this series does not independently identify it
+with the actual coefficient.
+
+Put `U=max_j u_j`. In each admitted index class, first prove that
+`H(n)=∑{j:u_j=U} p_j K_j(1,n)` is real and `H(n)≥h>0`.
+Require actual coefficient reality independently. The grouped real main
+`M(n)=2π H(n) sqrt(U/t) I₁(4π sqrt(tU))` then satisfies
+
+```
+M(n)≥A t^(−3/4) exp(a sqrt(t)),
+A=h U^(1/4)/(exp(1) sqrt(8π)),  a=4π sqrt(U),
+```
+
+for `t≥1/(16π²U)`. Every lower polar `c=1` contribution has norm at most
+`4π² |p_j| D_j u_j exp(4π sqrt(u_j) sqrt(t))`.
+Take b to be the maximum of `2π sqrt(U)` and all `4π sqrt(u_j)` with
+`u_j<U`; thus `b<a`, including when there are no lower polar terms. With
+
+```
+B=4π²(∑{j:u_j<U} |p_j|D_j u_j + ∑j |p_j|C_j u_j/ε_j),
+```
+
+the full remainder obeys `|c(n)−(M(n):ℂ)|≤B exp(b sqrt(t))`.
+This supplies the preceding separated-scale inputs with `p=−3/4,q=0`;
+it does not assume them as unexplained asymptotics.
+
+The same real-variable comparison proves domination for every shifted
+frequency `t≥T`, where, for `B>0`, `δ=a−b`, `L=max(log(B/A),0)`,
+
+```
+T=max(1,1/(16π²U),(3/δ)^4,(2(L+log(2))/δ)^2).
+```
+
+Hence every admitted integer `n≥max(0,ceil(Δ+T))` has
+`Re(c(n))≥M(n)/2>0`. Treat `B=0` without `log(0)`.
+For an entirely rational cutoff certificate, supply exact rational bounds
+`0<A₀≤A`, `B≤B₀`, `0<δ₀≤δ`, `0<U₀≤U`, `Δ≤Δ₀`.
+Set `L₀=max(B₀/A₀,1)` and
+`T₀=max(1,1/(144U₀),(3/δ₀)^4,(2(L₀+1)/δ₀)^2)`.
+Using `log(x)≤x−1`, `log(2)≤1` and `π≥3`, prove `T≤T₀` when `B>0`;
+`max(0,ceil(Δ₀+T₀))` is then an exact rationally computable natural cutoff.
+For `B=0` the same bound is sufficient without evaluating a logarithm.
+These rational inequalities require exact witnesses, not floating-point rounding.
+Keep the finite-prefix, support and zero-frequency identities, exact
+coverage of the index classes and cancelled-main exceptions from the
+general statement. A vanished grouped main still needs an exact zero
+or next-scale theorem. No all-index integrality conclusion follows.
+
+*Needs:* a qualified same-function expansion, uniform Kloosterman bounds,
+real grouped-main identities and positive lower bounds, actual coefficient
+reality, Bessel integral/moments, infinite-sum comparison, real powers and
+ceilings, and full index-class coverage. This quantitative deduction is
+owned here; it is not attributed as a general effective-tail theorem of
+Manschot–Moore. General multipliers and other growth scales retain their
+independent obligations. This adds no native headline or proof implementation.
+
 ### 4.8 Finite filters and coverage remain one-way
 
 If a genuine actual object has the all-degree predicates above, any tested
