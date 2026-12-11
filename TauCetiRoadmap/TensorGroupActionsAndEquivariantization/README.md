@@ -380,8 +380,11 @@ haploidity. The exact sum satisfies
 `(Σ_g L_g)f = (Σ_y f(y))·1`,
 
 so it factors through the unit. Over ℂ its normalization by |G| gives the
-projection onto constants. Transport the algebra, group action and these
-maps through the specified braided equivalence; if another left/right
+projection onto constants. For the general de-equivariantization setting,
+transport the algebra, group action and these maps through the marked
+central embedding Rep_ℂ(G)→Z(C) and its forgetful functor to C. A Tannakian
+equivalence is with the marked subcategory, not an assumption C≅Rep_ℂ(G).
+Retain the fully faithful underlying embedding of Layer2. If another left/right
 regular convention is used, prove the inversion/comparison first. This
 is the regular algebra used in the tensor constructions, not a proof of
 the VOA-extension correspondence or orbifold rationality.
