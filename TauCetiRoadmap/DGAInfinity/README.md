@@ -1536,15 +1536,17 @@ elements of degree one, `δ_{i−1,i} = a_i` and `δ_{0n} = 0`, whose curvature 
 `δ` is the matrix of their classes. Write `V(a)` for the set of values of the defining systems with
 adjacent blocks `a`; it is empty when there is none. This is the degree-one matric Massey product
 in the sign of the twisted objects of Convention 10; for the sign `dα = α²` apply the statements to
-`α = −δ`, which replaces `a` by `−a` and every value by its negative.
+`α = −δ`, which replaces `a` by `−a` and every value, taken as the class of the corner of
+`dα − α²`, by its negative.
 
 Prove that for all matrices `u_i` of size `p_{i−1} × p_i` with entries of degree zero,
 `V(a) = V(a + du)`, where `(a + du)_i = a_i + du_i`. Hence `V(a)` depends only on the classes of
 the entries of the `a_i`, and the union of the sets `V(a′)` over all choices of representatives
 `a′` of these classes is `V(a)`. The same holds for a DG category (§1.2): for finite families of
 objects `X_0, …, X_n` and blocks `δ_{ij}` of morphisms of degree one from the objects of `X_j` to
-those of `X_i`, composed in Keller's order (Convention 7), apply the algebra case to the unital DG
-algebra of matrices of morphisms between the objects of all the families.
+those of `X_i`, composed in Keller's order (Convention 7), run the route below in the unital DG
+algebra of matrices of morphisms between the objects of all the families, indexed by their
+disjoint union; it keeps each block `δ_{ij}` among the morphisms from `X_j` to `X_i`.
 
 Route: let `U` be the block matrix with the blocks `u_i` in the positions `(i − 1, i)` and zero
 elsewhere, and `G = 1 + U`, with `1` the identity matrix (for nonunital `A`, of the unitalization
