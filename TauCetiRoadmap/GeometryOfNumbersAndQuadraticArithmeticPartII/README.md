@@ -522,7 +522,7 @@ Apply the supplied quadratic-extension restriction/transfer sequence with a=−3
 - Transfer of the unit line ⟨1⟩ along λ has Gram matrix [[λ(1),λ(s)],[λ(s),λ(s²)]]=[[0,1],[1,0]], a hyperbolic plane with Witt class zero, as exactness at W(E) requires of a restricted class. The ordinary trace Tr(a+bs)=2a gives instead diag(2,−6), whose signed determinant 12 is the nonsquare class 3 in ℚ₂, so its transfer of ⟨1⟩ is nonzero.
 - Transfer of the line ⟨s⟩ along λ has Gram matrix [[λ(s),λ(s²)],[λ(s²),λ(s³)]]=diag(1,−3), the class ⟨1,−3⟩=2u+c of §4.1. Along −λ it is ⟨−1,3⟩=6u+c. The two differ by 4u≠0, so the sign of λ is visible in the cokernel identification, which transfer of the class t of §5.4 alone cannot detect.
 
-*Needs:* §§0.3, 4.1 and 5.1; native Witt base change and Scharlau transfer; QuadraticFormInvariants Layer 9 and gap:quadratic-extension-witt-exactness.
+*Needs:* §§0.3, 1.2, 4.1 and 5.1; native Witt base change and Scharlau transfer; QuadraticFormInvariants Layer 9.
 
 (Lam-2005, VII Theorem 3.5; cited by locator only, with the exact application specified in CDHHLMNNS-III-v4 lines 2175–2182.)
 
@@ -643,7 +643,7 @@ Consume §3.5's injectivity Wq(R)→Ws(R) for every Dedekind domain with char K�
 
 Consume Layers 4 and 6's field Witt tensor/base-change theory, square classes, local invariants and classification over every finite extension of ℚ₂. Consume Layer 9's Scharlau transfer and projection formula. For symmetric diagonal coefficients the comparison in Conventions is used, including (−1,−1)₂=−1. The special explicit ℚ₂ presentation above is not an additional field classification.
 
-What QuadraticFormInvariants must provide (gap:quadratic-extension-witt-exactness): for a field F with char F≠2 and a nonsquare a∈F×, restriction to E=F(√a), transfer for a nonzero F-linear functional s:E→F with s(1)=0, and multiplication by ⟨1,−a⟩ form an exact cyclic sequence, identifying the restriction kernel with that principal ideal and its cokernel with that element's annihilator.
+Consume Layer 9's exact sequence of a quadratic extension: for a field F with char F≠2 and a nonsquare a∈F×, restriction to E=F(√a), transfer for a nonzero F-linear functional s:E→F with s(1)=0, and multiplication by ⟨1,−a⟩ form an exact cyclic sequence, identifying the restriction kernel with that principal ideal and its cokernel with that element's annihilator.
 
 ### From TauCetiRoadmap.GlobalQuadraticForms
 
