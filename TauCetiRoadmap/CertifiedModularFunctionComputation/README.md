@@ -560,89 +560,69 @@ sequence is realizable. Native sum/gauge/cast compositions remain obligations;
 this is a specialization of existing uniqueness and finite-sum suppliers,
 not another infinite-product or general Taylor-specialization construction.
 
-#### Maintained actual graded-dimension specialization
+#### Actual ordinary-module graded-dimension specialization
 
-Use the maintained source [jcguu95/Lean_VOA](https://github.com/jcguu95/Lean_VOA/tree/30ad83c538dafc10a69484078b08a2b028d2d991/VOA/Maintained)
-at commit `30ad83c538dafc10a69484078b08a2b028d2d991` for the following
-actual-module instance of §4.2. This is a source-qualified supplier and
-adapter contract, not an independently compiled Tau Ceti implementation.
+Fix a vertex operator algebra V of central charge c∈ℂ and an ordinary
+V-module N, using VertexOperatorAlgebrasAndTensorCategories §1.1's internal
+L(0)-eigenspace decomposition and finite-dimensional weight pieces N_β.
+Fix α∈ℂ and define the natural numbers
 
-Fix an ordinary module N over W, a specified α∈ℂ, and
-`χ=gradedDim N`. Its definition gives, for every n∈ℕ,
+`a_n=dim_ℂ N_(α+n+c/24)`, for every n∈ℕ.
 
-`a_n=χ(α+n)=(finrank_ℂ N.weight(α+n+c_W/24):ℂ)`.
+Define C∈ℕ⟦X⟧ by these dimensions and cast it to ℤ⟦X⟧ or ℂ⟦X⟧
+coefficientwise. At α=h−c/24 these are dim N_(h+n). Identifying this one
+progression with the whole graded dimension requires the explicit support
+condition that every nonzero N_β has β∈h+ℕ. An arbitrary α or a module
+with other weight cosets gives only a progression, not the full character.
+The vacuum insertion has the dimension trace; an arbitrary inserted
+one-point trace need not have natural coefficients. The graded-trace
+construction and its c/24 normalization are owned by
+VertexOperatorAlgebrasAndTensorCategories §§5.1–5.2; its separate modularity
+hypotheses are not inferred from the growth assumption below.
 
-Define C∈ℕ⟦X⟧ by the displayed finite ranks and cast it to ℤ⟦X⟧ or ℂ⟦X⟧
-through the standard coefficient map. Ordinary weight spaces are finite
-dimensional; the witness is a natural dimension, with zeros allowed. At
-α=h_N−c_W/24 these are precisely the dimensions of N.weight(h_N+n).
-An arbitrary α samples only its own progression; identifying it with a
-complete module graded dimension requires the exact support condition on
-h_N+ℕ. Arbitrary inserted one-point traces do not have dimension coefficients;
-`onePoint_vacuum` is the separately proved identity for vacuum insertion.
+**Explicit growth hypothesis.** For every real R>1 there is a real C_R>0
+such that `a_n≤C_R R^n` for every n∈ℕ. This is a premise here, not a
+claim about all ordinary modules or a theorem deduced from C₂-cofiniteness.
+VertexOperatorAlgebrasAndTensorCategories §5.1 owns any proof providing
+this growth premise from its exact module-theoretic hypotheses.
 
-Assume `SubexponentialCoeffs N α`, and let
-`F_N(τ)=qEvalAt χ α τ`. The source definition is
-`F_N=exp(2πiτα) Σ_n a_n q(τ)^n`, with `q=exp(2πiτ)`.
-`qSummable_gradedDim` supplies complete summability at every τ∈ℍ.
-Use `Summable.hasSum`, the exact exponential definition, and cancellation
-of the nonzero exp(2πiτα) to obtain
+For q(τ)=exp(2πiτ) and τ∈ℍ define the actual function
 
-`HasSum (n↦a_n q(τ)^n) (exp(−2πiτα)F_N(τ))`.
+`F_N(τ)=exp(2πiατ) Σ_(n≥0) (a_n:ℂ) q(τ)^n`.
 
-For every real 0≤r<1, `summable_of_subexponential` gives
-`Σ_n |a_n|r^n<∞`. For a strip height H>0, this supplies all the
-radius majorants required by §4.2 for 0≤r<exp(−2πH). Exact natural/integer
-coefficient casts transfer this same HasSum and these majorants to C.
-The module q-parameter and the roadmap q-parameter are identified from
-their definitions; commuting τα and ατ uses multiplication in ℂ, not a
-branch choice for fractional powers.
+For each real 0<r<1 choose 1<R<1/r. The displayed growth premise bounds
+`a_n r^n≤C_R(Rr)^n`, so the exact geometric series proves summability.
+At r=0 only n=0 contributes. Thus `Σ_n a_n r^n<∞` for every 0≤r<1,
+and |q(τ)|<1 supplies a complete HasSum for the defining series at every
+τ∈ℍ. Cancellation of the nonzero exp(2πiατ) gives
 
-For another actual component F with this same α, lower cutoff and scalar
-normalization, require its complete HasSum with coefficients c_n, its
-radius majorants, and **F=F_N** on the nonempty cusp domain. The existing
-same-object bridge then gives `c_n=(coeff_n C:ℂ)` for every n, including
-zero. Finite sample equality, a matching prefix, an indicial root, or a
-numerically equal S/T matrix does not supply F=F_N. Conversely, if the
-complete coefficient identity and normal convergence are already proved,
-HasSum uniqueness gives the function identity. Fixed-gauge reindexing and
-negative principal labels are exactly those of §4.2 above. This route
-supplies all-degree natural coefficients only for the matched actual
-module function; it gives no realization of an arbitrary formal candidate.
+`HasSum (n↦(a_n:ℂ)q(τ)^n) (exp(−2πiατ)F_N(τ))`.
 
-**Growth suppliers and remaining adapter.**
-`BuhlSpanningC2.subexponentialCoeffs_adjoint_of_C2Cofinite` supplies the
-adjoint instance at α=−c_W/24 under C2Cofinite and nonzero vacuum. Its
-general-module theorem `subexponentialCoeffs_of_C2Cofinite` retains
-HasConformalWeight N h, a finite homogeneous family bot_j∈N.weight(h+wt_j),
-and LWGenerated by that family. For an irreducible ordinary module,
-`OrdVModule.exists_hasConformalWeight_of_irreducible` supplies h and
-`BuhlSpanningMain.exists_finite_lwGenerated_of_irreducibleLW` supplies a
-finite generating set under C2Cofinite after exact lowest-weight packaging.
-That set is not stated homogeneous. The required adapter decomposes its
-finitely many seeds into finitely many nonzero homogeneous components,
-uses HasConformalWeight to label them by h+ℕ, and transports LWGenerated
-through containment of the old seeds in their span. Pinned Mathlib
-`DirectSum.sum_support_decompose` supplies the finite sums; the maintained
-`LiFiltration.Gfil_prepend`, `Gfil_antitone` and `mem_Gfil_of_mem_B` supply
-the word-span transport without assuming LWGenerated for the new set.
-`act_mem_Gfil` must not be used circularly to establish that generation.
-This adapter and the native coefficient/gauge/HasSum assembly remain UNRUN.
-General modules retain the explicit growth or generation premises.
+For any strip height H>0 these radius sums give the majorants required
+by §4.2 for 0≤r<exp(−2πH). Exact natural/integer coefficient casts
+transfer both this HasSum and the majorants to C. No branch choice for
+fractional powers is used: the prefactor is the displayed complex exponential.
 
-*Source paths:* `VOA/Maintained/Characters/Modules/Character.lean`;
-`Characters/Modularity/{ConvergenceBridge,BuhlSpanningC2,LowestWeightExistence,LiFiltration}.lean`;
-`Foundations/Dependencies/Huang/BuhlSpanningMain.lean`, at the source pin above.
-*Needs:* §4.2's same-object bridge and its unproved integration target;
-the named actual-source inputs, exact support/cast/gauge transports, and
-Mathlib DirectSum decomposition at the specified dependency pin. No new
-VOA foundation, generic direct-sum theorem or analytic coefficient extractor
-is assigned here. External source admission/import compatibility requires
-its own receipt; this source survey does not make the maintained library
-Tau Ceti main. Incremental extraction retains Fedor K. Popov's Apache 2.0
-license and attribution. Representation membership and S automorphy,
-principal-part existence/kernel, effective pole bounds, enumeration and
-candidate realization remain independently qualified obligations.
+For another actual component F in the same α gauge, lower cutoff and
+normalization, require its complete HasSum with coefficients c_n, its radius
+majorants, and F=F_N on the nonempty cusp domain. Section4.2's same-object
+bridge then gives `c_n=(coeff_n C:ℂ)` for every n, including zero.
+Finite samples, a matching prefix, an indicial root or numerical S/T equality
+do not give F=F_N. Conversely, complete coefficient equality and the two
+HasSum identities give equality of the functions by uniqueness of sums.
+Fixed-gauge reindexing and negative principal labels are those of §4.2.
+This supplies all-degree naturality only for the matched actual module
+function, with its independently proved growth and support inputs; it
+neither realizes an arbitrary candidate nor proves its representation law.
+
+*Needs:* VertexOperatorAlgebrasAndTensorCategories §1.1 for ordinary-module
+weight spaces and §§5.1–5.2 for graded traces and normalization; the explicit
+all-n growth premise above; §4.2's same-object coefficient bridge, geometric
+summability, exact coefficient casts and fixed support/gauge transport.
+C₂ finite generation, homogeneous generating families and their growth
+consequences belong to that VOA roadmap's Layers4–5, not this consumer.
+Principal-part existence/kernel, effective pole bounds, enumeration and
+candidate realization retain their separate owners and hypotheses.
 
 ### 4.3 Positive Euler-product sufficient route
 
@@ -1260,6 +1240,13 @@ Independently admissible actual objects -> necessary finite filters -> existing
 no-loss candidate coverage. No edge goes from a finite survivor, guessed
 multiplicity, indicial root or formal coefficient sequence to actual existence.
 
+The ordinary-module instance in §4.2 uses the mathematical carriers of
+VertexOperatorAlgebrasAndTensorCategories §1.1 and its graded-trace
+normalization in §§5.1–5.2. Any sufficient C₂/generation theorem for the
+explicit growth premise remains owned by that roadmap's Layers4–5. The
+external maintained source is provenance only; it defines no additional
+carrier or supplier inside this consumer.
+
 The level-one scalar specializations of §4.6 are commentary on the existing
 scalar and ComputationalNumberTheory §§3.1, 3.3a lattice/pivot theorems, under
 independently supplied exact discriminant clearing, Laurent and gauge transport.
@@ -1295,6 +1282,12 @@ injectivity/enclosure conclusions of §§3.1–3.3, so there is no reverse proof
 
 The affine transport §3.5 uses the exact key/free embedding of VectorValuedModularFunctions §2.2, plus the original analytic and minor hypotheses. It supplies actual-object error inputs to FiniteLinearConstraintCertificates; it has no reverse dependency on a parameter box. Layer 4 consumes exact formal/analytic identities and all-index algebraic proofs, not finite candidate survival. Its scalar §4.6 commentary consumes ComputationalNumberTheory §§3.1, 3.3a → holomorphic integral lattice/pivot criterion → independently qualified discriminant and signed-gauge transport. There is no reverse dependency on FiniteLinearConstraintCertificates.
 
+The optional ordinary-module coefficient instance has the forward edge
+`VertexOperatorAlgebrasAndTensorCategories §1.1/§5.1 trace and explicit growth
+inputs → §4.2 same-object coefficient transport`. It is not an input to
+Layers1–3 or a new growth theorem in this roadmap. No reverse edge to the
+VOA finite-generation theory or to finite candidate enumeration is introduced.
+
 PrincipalPartsOfVectorValuedModularForms supplies existence or dimension lower bounds only under its independently established hypotheses. It is not a prerequisite for this injectivity theorem. FiniteLinearConstraintCertificates is a downstream consumer of proved outward coefficient constraints and an independently bounded domain; a collocation certificate alone does not establish boundedness of a relaxed polyhedron. Generic DFT, geometric estimates, matrix inversion, integer enumeration and modular-group representations retain their existing owners.
 
 Planned modules under `TauCeti/NumberTheory/ModularForms/CertifiedComputation/` are `AffineCoefficients.lean` for §3.5, depending on the existing norm/collocation/minor stages and exact key transport, and `CoefficientAdmissibility.lean` for Layer 4, depending on formal-series suppliers and exact analytic realization. Neither depends on finite candidate enumeration or survivor existence. These are proposed files, not existing native APIs.
@@ -1323,6 +1316,23 @@ shifted coefficient map; no substitute carrier is defined here.
 
 - D. Berghaus, H. Monien and D. Radchenko, *On the computation of modular forms on noncongruence subgroups*, [arXiv:2207.13365](https://arxiv.org/abs/2207.13365), §3.1: Hejhal’s method and its numerical formulation. Fourier collocation is the terminology defined here for the finite transformation-law equations. The paper explicitly warns that choosing truncation from asymptotic estimates at machine precision is non-rigorous; Remark 3.2 calls a second-height check heuristic. The uniform inequalities above are explicit proof targets derived from automorphy and Fourier extraction, not asserted as that paper's certified theorem. Its PSL₂ conventions do not replace the SL₂ representation assumed here.
 - T. Magnusson and M. Raum, *On the Computation of General Vector-valued Modular Forms*, [arXiv:2202.06676](https://arxiv.org/abs/2202.06676): a separate algebraic computation route for weight at least two and congruence-kernel representations. Those hypotheses and that algorithm do not supply this analytic collocation certificate or arbitrary finite-image membership.
+- Ordinary-module carriers and graded traces: VertexOperatorAlgebrasAndTensorCategories
+  [§1.1 and §§5.1–5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/ce5d0be84a73cad514909f84263e373d02dada3a/TauCetiRoadmap/VertexOperatorAlgebrasAndTensorCategories/README.md).
+  This is the specification and owner for §4.2's module/weight-space/trace
+  inputs; growth from C₂ or finite generation belongs to its Layers4–5.
+- Secondary proof provenance for that instance:
+  [jcguu95/Lean_VOA, maintained source](https://github.com/jcguu95/Lean_VOA/tree/30ad83c538dafc10a69484078b08a2b028d2d991/VOA/Maintained),
+  at commit30ad83c538dafc10a69484078b08a2b028d2d991.
+  Relevant files are Characters/Modules/Character.lean,
+  Characters/Modularity/ConvergenceBridge.lean, BuhlSpanningC2.lean,
+  LowestWeightExistence.lean and LiFiltration.lean, and
+  Foundations/Dependencies/Huang/BuhlSpanningMain.lean.
+  These files are proof material to adapt to the canonical destination
+  carriers, not a third pinned library or definitions for this roadmap.
+  File stems do not designate theorem namespaces. Source lowest-weight
+  packaging and generation predicates require explicit comparison with
+  ordinary-module irreducibility; no such comparison is assumed here.
+  Preserve Fedor K. Popov's authorship and Apache2.0 terms when adapting code.
 - Public textbooks and the named roadmap supplier contracts provide the complex analysis, Fourier identities and finite linear algebra consumed above.
 - Exact entry-enclosure suppliers: Mathlib
   [complex exponential](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Complex/Exponential.lean),
