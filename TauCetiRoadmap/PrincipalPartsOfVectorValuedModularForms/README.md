@@ -1035,6 +1035,71 @@ enumeration; integrality alone leaves infinitely many integer vectors.
 | Linear value relations | Retain any exact component relations or the actual stable value subspace; choose bases of W_N, K and R_N, not a presumed basis of component functions. | Parameter counts are dim W_N and dim K, not ambient rank. ModularCovariantDifferentialEquations §§2.2/3.1 use the effective value rank for each nonzero function; no full-span assumption is added. |
 | Reducible, direct-sum and tensor data | Retain every allowed reducible representation. A direct-sum identification must transport the exact value spaces, exponents, normalization and bounds; a tensor-product construction must retain the resulting weight, coefficient convolution and pole bounds. | Decomposition is not a new equivalence by default. A finite-list reduction through a decomposition requires both no-loss reconstruction and exact preservation of the independently specified allowed predicate. |
 
+### 4.2a Direct finite equality for the unit-circle bounded space
+
+Use exactly the actual full-group, integral-weight and complete-expansion
+hypotheses of §2.1d, with fixed diagonal translation phases r_j in [0,1),
+specified integer lifts g_j, and λ_j=r_j+g_j. Independently fix the component
+gauge pole bounds N_j≥0 of W_N in §4.1. Thus every member has actual
+coefficients a^λ_F,j(n)=0 for n<−N_j. Neither rank nor the translation
+phases alone provides these N_j. Retain the same explicitly sufficient
+physical-index cutoff L_S of §2.1d and define the finite complex-linear key
+
+```
+U_j=L_S−g_j−1,
+E_N(F)=(a^λ_F,j(n))_(j,−N_j≤n≤U_j),
+R_N^S=Σ_j max(0,L_S−g_j+N_j).
+```
+
+All interval endpoints are integers; an upper endpoint below −N_j gives
+an empty interval, not a coordinate at zero. Its number of coordinates is
+exactly max(0,U_j+N_j+1). The phase r_j is not rounded into that integer
+index. For two actual F,G∈W_N with the same representation, weight, gauge
+and pole bounds, equality of E_N kills every physical coefficient of F−G
+at integer index ℓ<L_S: n=ℓ−g_j is either below −N_j, where both actual
+coefficients vanish, or is in the compared interval. Section2.1d then gives
+F=G as functions on all of ℍ. Conversely equality of actual functions gives
+equality of their exact coefficients. The resulting targets are
+
+```
+E_N(F)=E_N(G) ↔ F=G,
+E_N injective,    dim_ℂ W_N≤R_N^S,    W_N≅range E_N.
+```
+
+Finite dimensionality follows from this injection into the finite coordinate
+space; it is not an assumed finite kernel or index theorem. A basis of the
+actual range and its unique actual preimages parameterizes W_N. The range
+may be proper, and this statement supplies no algorithm to compute its
+basis, no realization of arbitrary keys, no integral coordinate lattice,
+and no finite integer candidate catalogue. Uniform input-dependent pole
+bounds and all additional allowed predicates remain independent obligations.
+
+This branch needs no congruence subgroup, all-cusp scalar pole clearing,
+chosen bijective exponent, initial principal-part surjectivity, or free
+ℂ[J] basis. It preserves the separate general non-unit-circle and scalar
+Sturm branches. Equal finite fitted series without actual membership and
+the complete-expansion hypotheses cannot consume this theorem. Repeated
+translation eigenvalues, zero components and exact component relations are
+allowed in the retained basis; the coordinate count is an upper bound,
+not a claim of independent scalar components. Changing that basis still
+requires the exact gauge and bound transports of §4.2/§4.4.
+
+**Controls.** For trivial rank-one ρ, k=0, λ=0 and N=0, σ_k=1 and L_S=2;
+the key includes coefficient zero, so the scalar constant is detected.
+For the same representation and weight at λ=0, N=1,
+the negative-index coordinate distinguishes J from a constant. If every
+interval is empty, the cutoff proof forces W_N=0, rather than producing
+an untested equality rule. Replacing U_j by L_S−g_j omits no needed data
+but enlarges the key; replacing it by L_S−g_j−2 can lose the physical
+index L_S−1 and is not justified by the vanishing statement.
+
+*Needs:* §1.1 actual coefficient linearity, §4.1's fixed bounded space and
+§2.1d's proved direct vanishing statement, then finite-dimensional linear
+algebra. This is the displayed deduction from that cutoff, not a new theorem
+attributed to Gannon. The analytic cutoff and native adapters remain unproved;
+no new dependency edge to the downstream collocation/candidate checker is
+introduced. Proposed consumer: BoundedPrincipalParts.lean.
+
 ### 4.3 Providers, source qualification and dependency order
 
 | Provider | Direct owner / exact source | Qualification |
@@ -1042,6 +1107,7 @@ enumeration; integrality alone leaves infinitely many integer vectors.
 | Actual carrier, exact coefficient linearity and analytic separation | PrincipalPartsOfVectorValuedModularForms §1.1 / acceptance dictionary; VectorValuedModularFunctions §2.1 with QSeriesPartitionsAndMockModularForms §§8.1,8.4a | Actual-function and coefficient providers |
 | Finite kernel for arbitrary λ; some chosen bijective Λ | PrincipalPartsOfVectorValuedModularForms §2.1, Gannon Theorem 3.2(a),(b) | Gannon gives a sketch referring to an in-preparation source |
 | Specialized finite kernel | This roadmap §4.4 when Γ(n)⊆kerρ; §4.6 when a normal finite-index H≤kerρ is supplied | Existing native scalar Sturm key plus exact actual scalar/gauge/pole adapters; independent of the general index and chosen-bijectivity theorems |
+| Direct bounded-space finite equality | This roadmap §4.2a, consuming §2.1d's unit-circle T cutoff | Actual full-group expansion and fixed gauge pole bounds; independent of congruence, initial surjectivity and the index formula |
 | Q_N support adapter, bounded preimage/image/kernel sequence, actual lifts and parameter basis | This layer; native submodules/Finsupp/finite-dimensional linear algebra | Consumes finite kernel, not the explicit index formula or polynomial freeness |
 | Finite positive-coefficient augmentation | This layer; analytic separation plus finite-dimensional kernel duality; Gannon 3.5 proof's coefficient-pivot argument gives source context | No explicit cutoff or numeric rank supplied |
 | Actual chosen-bijective reconstruction | PrincipalPartsOfVectorValuedModularForms §§2.2–2.4, Gannon Theorem 3.3(a) and Proposition 3.1 | Normalized actual columns and the separate index/trace criterion retain their hypotheses |
@@ -1056,6 +1122,11 @@ an alternative after its own existence theorem, not a prerequisite of bounded
 finite-dimensionality. Scalar-Sturm and exact-ODE comparison remain separate
 qualified consumers. No finite-prefix, sample or integer-candidate result supplies
 an upstream actual membership or uniform-bound theorem.
+
+In the unit-circle T subcase, §2.1d plus fixed W_N pole bounds instead gives
+§4.2a's direct injection and bounded-space parameterization. That route does
+not pass through finite-kernel or chosen-bijectivity existence. Its analytic
+and exact coefficient inputs retain their own proof gates.
 
 *Source qualification:* Gannon2013 §3.2/Theorem 3.2(a),(b), equation (23), §3.3/Theorem 3.3(a), Definition 3.1, and Theorem 3.5's coefficient-pivot proof. The bounded preimage and augmentation implications above are conditional finite-dimensional linear algebra targets derived here; the finite kernel, actual coefficient dictionary and analytic separation remain independent obligations. No positive-tail or arithmetic classification theorem is attributed to those statements. Proposed implementation files are BoundedPrincipalParts.lean and AugmentedCoordinates.lean under the proposed principal-parts location; neither reimplements the actual carrier or general integer enumeration.
 
