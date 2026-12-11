@@ -92,8 +92,8 @@ The headline targets are:
 - Scaffolds are the categorical equivalences `holim→(F) → E` (Kerodon, Thm 5.3.5.7, tag 037Q; HTT,
   Prop. 3.2.2.10, p. 183; §4.3.9) and the classification of cocartesian fibrations over `N(C)` (Kerodon,
   Thm 5.3.5.6, tag 037P; §4.3.12).
-- The Quillen equivalences between diagrams of spaces and left fibrations over `N(C)` (HTT, Prop. 3.2.5.18,
-  p. 203; §4.3.15).
+- The Quillen equivalences between diagrams of spaces and left fibrations over `N(C)` (Heuts–Moerdijk, Thm C; HTT,
+  Prop. 3.2.5.18 (1), p. 203; §4.3.15).
 - Relative exponentials `Fun(C/B, D) → Fun(C/B, E)` are cartesian fibrations (Kerodon, Prop. 5.3.6.7, tag 0470;
   HTT, Cor. 3.2.2.12, p. 185; §6.1.5); the universal property of `C ×⃗_D D` (Kerodon, Thm 5.3.7.8, tag 037Z;
   §7.4.9); existence of minimal models (Kerodon, Prop. 5.3.8.11, tag 05PY; HTT, Prop. 2.3.3.8, p. 103; §7.5.6).
@@ -201,8 +201,8 @@ simplicial sets.
 **1.1.1.** Define `q`-cartesian and `q`-cocartesian edges (Kerodon, Def. 5.1.1.1, tag 01T5; HTT, Def. 2.4.1.1, p.
 115). Let `q : X ⟶ S` be a morphism of simplicial sets and `e : x ⟶ y` an edge of `X`. The edge `e` is
 `q`-cartesian when the restriction map `X_{/e} ⟶ X_{/y} ×_{S_{/q(y)}} S_{/q(e)}` is a trivial Kan fibration; it is
-`q`-cocartesian when the reversed edge of `Xᵒᵖ` is `qᵒᵖ`-cartesian, equivalently when `X_{e/} ⟶ X_{x/}
-×_{S_{q(x)/}} S_{q(e)/}` is a trivial Kan fibration. These are `SSet.Edge.IsCartesian e q` and
+`q`-cocartesian when the reversed edge of `Xᵒᵖ` is `qᵒᵖ`-cartesian, equivalently when
+`X_{e/} ⟶ X_{x/} ×_{S_{q(x)/}} S_{q(e)/}` is a trivial Kan fibration. These are `SSet.Edge.IsCartesian e q` and
 `SSet.Edge.IsCoCartesian e q`; HTT requires `q` to be an inner fibration, Kerodon and the library do not. API:
 - opposites: `e` is `q`-cartesian if and only if it is `qᵒᵖ`-cocartesian (Kerodon, Rem. 5.1.1.2, tag 01T6;
   `SSet.Edge.isCoCartesian_iff_isCartesian_opEquiv`), and the property depends only on the underlying 1-simplex
@@ -270,20 +270,20 @@ problem against the pullback of `q` along the given simplex `Δ[n] ⟶ S`.
 
 *Needs:* §1.1.1, §1.1.2.
 
-**1.1.5.** Prove that cartesian edges lift to coslices (Kerodon, Cor. 5.1.1.15, tag 01TG). Let `q : X ⟶ S` and `f :
-K ⟶ X` be morphisms of simplicial sets and `q′ : X_{f/} ⟶ S_{(q∘f)/}` the induced morphism. If `ē` is an edge of
+**1.1.5.** Prove that cartesian edges lift to coslices (Kerodon, Cor. 5.1.1.15, tag 01TG). Let `q : X ⟶ S` and
+`f : K ⟶ X` be morphisms of simplicial sets and `q′ : X_{f/} ⟶ S_{(q∘f)/}` the induced morphism. If `ē` is an edge of
 `X_{f/}` whose image `e` in `X` is `q`-cartesian, then `ē` is `q′`-cartesian. The route (Kerodon's): the map of
-§1.1.1 for `ē` and `q′` is the map induced on coslices under `K ⟶ X_{/e}` by the trivial Kan fibration `X_{/e} ⟶
-X_{/y} ×_{S_{/q(y)}} S_{/q(e)}`, and coslices of trivial Kan fibrations are trivial Kan fibrations (Part
+§1.1.1 for `ē` and `q′` is the map induced on coslices under `K ⟶ X_{/e}` by the trivial Kan fibration
+`X_{/e} ⟶ X_{/y} ×_{S_{/q(y)}} S_{/q(e)}`, and coslices of trivial Kan fibrations are trivial Kan fibrations (Part
 InfinityCategoryFoundations §5.6, tag 01NT).
 
 *Needs:* §1.1.1; Tau Ceti `SSet.coslice`; Part InfinityCategoryFoundations §5.6 (tag 01NT).
 
 **1.1.6.** Prove the relative lifting criterion (Kerodon, Cor. 5.1.1.16, tag 01TH; Rem. 5.1.1.17, tag 01TJ). Let `q
-: X ⟶ S` and `e : x ⟶ y` an edge of `X`. For a morphism `f : B ⟶ X` and a simplicial subset `A ⊆ B` put `Y =
-X_{f|A/} ×_{S_{(q∘f|A)/}} S_{(q∘f)/}`, so that the restriction `X_{f/} ⟶ X` factors as `θ : X_{f/} ⟶ Y` followed by
-`ρ : Y ⟶ X`. Then `e` is `q`-cartesian if and only if, for all such `f` and `A`, every lifting problem of `{1} ⟶
-X_{f/}` against an edge `e′ : Δ[1] ⟶ Y` with `ρ(e′) = e` along `θ` has a solution; and it suffices to test the
+: X ⟶ S` and `e : x ⟶ y` an edge of `X`. For a morphism `f : B ⟶ X` and a simplicial subset `A ⊆ B` put
+`Y = X_{f|A/} ×_{S_{(q∘f|A)/}} S_{(q∘f)/}`, so that the restriction `X_{f/} ⟶ X` factors as `θ : X_{f/} ⟶ Y` followed by
+`ρ : Y ⟶ X`. Then `e` is `q`-cartesian if and only if, for all such `f` and `A`, every lifting problem of
+`{1} ⟶ X_{f/}` against an edge `e′ : Δ[1] ⟶ Y` with `ρ(e′) = e` along `θ` has a solution; and it suffices to test the
 pairs `(B, A) = (Δ[n], ∂Δ[n])`, `n ≥ 0`. The route: by the adjunction between joins and slices, such a problem is a
 lifting problem of `A ⊆ B` against the map of §1.1.1, which is a trivial Kan fibration exactly when it lifts
 against all monomorphisms, equivalently against the boundary inclusions (`SSet.rlp_monomorphisms`).
@@ -314,8 +314,8 @@ square for every object `X` of `C`. Dually `g` is `q`-cocartesian if and only if
 with upper row `{g} ×_{Hom_C(Y, Z)} Hom_C(Y, Z, W) ⟶ Hom_C(Y, W)` is a homotopy pullback square. The route: the
 library theorem `SSet.Edge.isCartesian_iff_forall_isWeakHomotopyEquivalence_relativeComparison` states the
 criterion for the square of right-pinched spaces `{X} ×_C C_{/g} ⟶ {X} ×_C C_{/Z}` over the corresponding square
-for `D`, whose right vertical map is a Kan fibration; the maps `{X} ×_C C_{/g} ⟶ Hom_C(X, Y, Z) ×_{Hom_C(Y, Z)}
-{g}` of Kerodon's proof and the right-pinch inclusions `{X} ×_C C_{/Z} ⟶ Hom_C(X, Z)` are homotopy equivalences
+for `D`, whose right vertical map is a Kan fibration; the maps `{X} ×_C C_{/g} ⟶ Hom_C(X, Y, Z) ×_{Hom_C(Y, Z)} {g}`
+of Kerodon's proof and the right-pinch inclusions `{X} ×_C C_{/Z} ⟶ Hom_C(X, Z)` are homotopy equivalences
 (Part InfinityCategoryFoundations §10.4, tags 01L5, 01PL) and form a natural transformation of squares,
 so homotopy invariance of homotopy pullback squares (Part InfinityCategoryFoundations §2.1, tag 0111) transfers the
 criterion.
@@ -447,11 +447,11 @@ conclude with §1.2.4.
 : X ⟶ S` be an inner fibration, `y`, `z` vertices of `X` over `s`, `t`, and `ē : s ⟶ t` an edge of `S`. Write
 `Hom_X(y, z)_ē = Hom_X(y, z) ×_{Hom_S(s, t)} {ē}` for the relative morphism space (Part InfinityCategoryFoundations
 §10.1, tag 01P2; its right-pinched model is Tau Ceti's `SSet.rightMappingSpaceOver`). For a vertex `x` of `X_s`,
-restriction along `Λ[2, 1] ⊆ Δ[2]` is a trivial Kan fibration `θ : Hom_X(x, y, z) ×_{Hom_S(s, s, t)} {s₀ē} ⟶
-Hom_X(y, z)_ē × Hom_{X_s}(x, y)`, and composing a homotopy inverse of `θ` with the restriction to the long edge
+restriction along `Λ[2, 1] ⊆ Δ[2]` is a trivial Kan fibration `θ : Hom_X(x, y, z) ×_{Hom_S(s, s, t)} {s₀ē} ⟶ Hom_X(y, z)_ē × Hom_{X_s}(x, y)`,
+and composing a homotopy inverse of `θ` with the restriction to the long edge
 gives a morphism `∘ : Hom_X(y, z)_ē × Hom_{X_s}(x, y) ⟶ Hom_X(x, z)_ē` in the homotopy category of Kan complexes.
-For an edge `e : y ⟶ z` over `ē` its restriction to `{e} × Hom_{X_s}(x, y)` is the map `[e] ∘ − : Hom_{X_s}(x, y) ⟶
-Hom_X(x, z)_ē`, well defined up to homotopy. API: for `S = Δ[0]` this is the composition law of the ∞-category `X`
+For an edge `e : y ⟶ z` over `ē` its restriction to `{e} × Hom_{X_s}(x, y)` is the map `[e] ∘ − : Hom_{X_s}(x, y) ⟶ Hom_X(x, z)_ē`,
+well defined up to homotopy. API: for `S = Δ[0]` this is the composition law of the ∞-category `X`
 (Part InfinityCategoryFoundations §10.4, tag 01TP); the construction is compatible with base change along `S′ ⟶ S`;
 the dual law `Hom_{X_t}(z, w) × Hom_X(y, z)_ē ⟶ Hom_X(y, w)_ē`.
 
@@ -460,8 +460,8 @@ the dual law `Hom_{X_t}(z, w) × Hom_X(y, z)_ē ⟶ Hom_X(y, w)_ē`.
 
 **1.2.12.** Prove the morphism-space criterion for locally cartesian edges (Kerodon, Prop. 5.1.3.11, tag 01U8). Let
 `q : X ⟶ S` be an inner fibration and `e : y ⟶ z` an edge of `X` with image `ē : s ⟶ t`. Then `e` is locally
-`q`-cartesian if and only if, for every object `x` of the ∞-category `X_s`, the map `[e] ∘ − : Hom_{X_s}(x, y) ⟶
-Hom_X(x, z)_ē` of §1.2.11 is an isomorphism in the homotopy category of Kan complexes. The route: pull back along
+`q`-cartesian if and only if, for every object `x` of the ∞-category `X_s`, the map `[e] ∘ − : Hom_{X_s}(x, y) ⟶ Hom_X(x, z)_ē`
+of §1.2.11 is an isomorphism in the homotopy category of Kan complexes. The route: pull back along
 `ē` to reduce to `S = Δ[1]` and `ē` the nondegenerate edge, where locally cartesian means cartesian (§1.2.7) and
 the statement is §1.2.3 for `Q = [1]`.
 
@@ -598,8 +598,8 @@ isomorphism `g` of a fiber of `q ∘ p`; `g` is cartesian for the map of fibers 
 
 **1.3.12.** Prove stability under passage to full simplicial subsets (Kerodon, Prop. 5.1.4.17, tag 02R5). Let `q :
 X ⟶ S` be a cartesian fibration and `X′ ⊆ X` a full simplicial subset such that for every vertex `y` of `X′` and
-every edge `ē : s ⟶ q(y)` of `S` there is a `q`-cartesian edge `e : x ⟶ y` over `ē` with `x` in `X′`. Then `q′ =
-q|_{X′}` is a cartesian fibration, and an edge of `X′` is `q′`-cartesian if and only if it is `q`-cartesian. The
+every edge `ē : s ⟶ q(y)` of `S` there is a `q`-cartesian edge `e : x ⟶ y` over `ē` with `x` in `X′`. Then
+`q′ = q|_{X′}` is a cartesian fibration, and an edge of `X′` is `q′`-cartesian if and only if it is `q`-cartesian. The
 route: `X′ ⊆ X` is an inner fibration; `q`-cartesian edges of `X′` are `q′`-cartesian (§1.1.1), which gives the
 lifts; a `q′`-cartesian edge differs from such a lift by an isomorphism of a fiber of `q′` (§1.2.9), which is an
 isomorphism of the fiber of `q`, and §1.3.6, §1.3.7 conclude.
@@ -616,9 +616,9 @@ change of `q`; apply §1.3.9, §1.3.3 and §1.3.11.
 
 *Needs:* §1.3.3, §1.3.9, §1.3.11; Tau Ceti `SSet.slice`; Part InfinityCategoryFoundations §5.6 (tag 01BZ).
 
-**1.3.14.** Prove that cartesian edges lift to relative coslices (Kerodon, Lemma 5.1.4.19, tag 01UQ). Let `q : X ⟶
-S` be an inner fibration, `f : B ⟶ X` a morphism, `A ⊆ B` a simplicial subset and `q′ : X_{f/} ⟶ X_{f|A/}
-×_{S_{(q∘f|A)/}} S_{(q∘f)/}` the induced map. If `ē` is an edge of `X_{f/}` whose image in `X` is `q`-cartesian,
+**1.3.14.** Prove that cartesian edges lift to relative coslices (Kerodon, Lemma 5.1.4.19, tag 01UQ). Let
+`q : X ⟶ S` be an inner fibration, `f : B ⟶ X` a morphism, `A ⊆ B` a simplicial subset and
+`q′ : X_{f/} ⟶ X_{f|A/} ×_{S_{(q∘f|A)/}} S_{(q∘f)/}` the induced map. If `ē` is an edge of `X_{f/}` whose image in `X` is `q`-cartesian,
 then `ē` is `q′`-cartesian. The route: let `q″` be the projection of the target of `q′` to `S_{(q∘f)/}`, a base
 change of the inner fibration `X_{f|A/} ⟶ S_{(q∘f|A)/}` (Part InfinityCategoryFoundations §5.6, tag 01NS). By
 §1.1.5 the edge `ē` is `(q″ ∘ q′)`-cartesian and its image in `X_{f|A/}` is cartesian, so `q′(ē)` is `q″`-cartesian
@@ -629,8 +629,8 @@ by base change (§1.1.1), and §1.2.6 applies.
 **1.3.15.** Prove stability under coslices (Kerodon, Prop. 5.1.4.20, tag 01UR). Let `q : X ⟶ S` be a cartesian
 fibration and `f : K ⟶ X` a morphism of simplicial sets. Then `q′ : X_{f/} ⟶ S_{(q∘f)/}` is a cartesian fibration,
 and an edge of `X_{f/}` is `q′`-cartesian if and only if its image in `X` is `q`-cartesian. Dually for a
-cocartesian fibration and `X_{/f} ⟶ S_{/(q∘f)}`. The route (Kerodon's): factor `q′` as the left fibration `u :
-X_{f/} ⟶ X ×_S S_{(q∘f)/}` followed by a base change `v` of `q`. An edge with `q`-cartesian image is `u`-cartesian
+cocartesian fibration and `X_{/f} ⟶ S_{/(q∘f)}`. The route (Kerodon's): factor `q′` as the left fibration
+`u : X_{f/} ⟶ X ×_S S_{(q∘f)/}` followed by a base change `v` of `q`. An edge with `q`-cartesian image is `u`-cartesian
 (§1.3.14 with `A = ∅`) over a `v`-cartesian edge (§1.3.3), hence `q′`-cartesian (§1.1.1). A `v`-cartesian lift of
 an edge of `S_{(q∘f)/}` lifts along `u` with prescribed target by §1.1.6. A `q′`-cartesian edge differs from such a
 lift by an isomorphism of a fiber (§1.2.9); conclude with §1.3.6 and §1.3.7.
@@ -656,8 +656,8 @@ pullback of `U` to the edge, where both are cartesian), `v` lifts to an isomorph
 : X′ ⟶ X` be a morphism over `S` between cartesian fibrations `q′ : X′ ⟶ S` and `q : X ⟶ S` which carries
 `q′`-cartesian edges to `q`-cartesian edges, and let `f : K ⟶ X` be a morphism of simplicial sets. Then the induced
 map `X′ ×_X X_{f/} ⟶ S_{(q∘f)/}` is a cartesian fibration, and an edge of `X′ ×_X X_{f/}` is cartesian for it if
-and only if its image in `X′` is `q′`-cartesian. The route: apply §1.3.16 over the base `S_{(q∘f)/}` to `X′ ×_S
-S_{(q∘f)/} ⟶ X ×_S S_{(q∘f)/} ⟵ X_{f/}`; the two outer objects are cartesian fibrations over `S_{(q∘f)/}` with the
+and only if its image in `X′` is `q′`-cartesian. The route: apply §1.3.16 over the base `S_{(q∘f)/}` to
+`X′ ×_S S_{(q∘f)/} ⟶ X ×_S S_{(q∘f)/} ⟵ X_{f/}`; the two outer objects are cartesian fibrations over `S_{(q∘f)/}` with the
 stated cartesian edges by §1.3.3 and §1.3.15, and the right-hand map is a left fibration (Part
 InfinityCategoryFoundations §5.6, tag 01BZ), hence an isofibration of simplicial sets (Part
 InfinityCategoryFoundations §9.5.6; Cisinski, Cor. 5.3.3).
@@ -714,9 +714,9 @@ an outer horn whose final (initial) edge is the given cartesian (cocartesian) ed
 spanned by the `q`-cartesian edges, let `θ : Y → Fun(Δ[1], S) ×_{Fun({1}, S)} Fun({1}, X)` be the restriction map
 `e ↦ (q ∘ e, e(1))`, and let `Z` be the full simplicial subset of the target spanned by the vertices in the image
 of `θ`. Then `θ : Y → Z` is a trivial Kan fibration. Moreover `Z` is the whole fiber product if and only if `q` is
-a cartesian fibration, and in that case `θ` is a trivial Kan fibration onto `Fun(Δ[1], S) ×_{Fun({1}, S)} Fun({1},
-X)`. Dually, for the full simplicial subset `Y′` of `q`-cocartesian edges, the map `Y′ → Fun(Δ[1], S) ×_{Fun({0},
-S)} Fun({0}, X)` is a trivial Kan fibration onto the full simplicial subset spanned by its image, which is
+a cartesian fibration, and in that case `θ` is a trivial Kan fibration onto `Fun(Δ[1], S) ×_{Fun({1}, S)} Fun({1}, X)`.
+Dually, for the full simplicial subset `Y′` of `q`-cocartesian edges, the map `Y′ → Fun(Δ[1], S) ×_{Fun({0}, S)} Fun({0}, X)`
+is a trivial Kan fibration onto the full simplicial subset spanned by its image, which is
 everything if and only if `q` is a cocartesian fibration. The route: a lifting problem of `∂Δ[n] ⊆ Δ[n]` against
 `θ`, `n ≥ 1`, is a prism lifting problem as in §1.4.1(a) in which all edges `{i} × Δ[1]` go to `q`-cartesian edges;
 its solution lies in `Y` because `Y` is full; for `n = 0` surjectivity on vertices holds by the definition of `Z`.
@@ -842,9 +842,9 @@ tag 01V5; HTT, Lemma 2.4.2.7, p. 123). Let `q : C ⟶ D` be a locally cartesian 
 `g`, `h : X ⟶ Z`, the edge `f` is locally `q`-cartesian if and only if `h` is; (3) for every such 2-simplex, if `f`
 is locally `q`-cartesian then `h` is locally `q`-cartesian. The route: (1) ⇒ (2) is §1.2.8. For (3) ⇒ (1) reduce to
 `D = Δ[n]` by §1.1.4 (condition (3) passes to pullbacks by §1.2.7), so that `C` is an ∞-category over the poset
-`[n]`, and use §1.2.3: for an object `X` with `q(X) ≤ q(Y)` choose a locally `q`-cartesian `f : Y′ ⟶ Y` over `q(X)
-≤ q(Y)`; composition with `f` and with a composite `h` of `f` and `g` induce isomorphisms from `Hom_{C_{q(X)}}(X,
-Y′)` to `Hom_C(X, Y)` and to `Hom_C(X, Z)` in `hKan` (§1.2.12), so composition with `g` is an isomorphism by
+`[n]`, and use §1.2.3: for an object `X` with `q(X) ≤ q(Y)` choose a locally `q`-cartesian `f : Y′ ⟶ Y` over
+`q(X) ≤ q(Y)`; composition with `f` and with a composite `h` of `f` and `g` induce isomorphisms from `Hom_{C_{q(X)}}(X, Y′)`
+to `Hom_C(X, Y)` and to `Hom_C(X, Z)` in `hKan` (§1.2.12), so composition with `g` is an isomorphism by
 associativity of the composition law (Part InfinityCategoryFoundations §10.4, tag 01PT).
 
 *Needs:* §1.1.4, §1.2.3, §1.2.7, §1.2.8, §1.2.12, §2.1.1; Part InfinityCategoryFoundations §10.4 (tag 01PT).
@@ -982,8 +982,8 @@ with `Hom_{C_{q X}}(X, Y)` by §1.2.12, compatibly with `F`.
 **2.2.3.** Prove the fiberwise equivalence theorem (Kerodon, Thm 5.1.6.1, tag 023M). Consider a commutative square
 of ∞-categories with horizontal functors `F : C ⟶ C′`, `F̄ : D ⟶ D′` and vertical functors `U : C ⟶ D`, `U′ : C′ ⟶
 D′`, where `U` is a cartesian fibration, `U′` is an isofibration and `F̄` is an equivalence of ∞-categories. Then
-`F` is an equivalence of ∞-categories if and only if (1) for every object `D` of `D` the functor of fibers `F_D :
-C_D ⟶ C′_{F̄(D)}` is an equivalence of ∞-categories, and (2) `F` carries `U`-cartesian morphisms to `U′`-cartesian
+`F` is an equivalence of ∞-categories if and only if (1) for every object `D` of `D` the functor of fibers
+`F_D : C_D ⟶ C′_{F̄(D)}` is an equivalence of ∞-categories, and (2) `F` carries `U`-cartesian morphisms to `U′`-cartesian
 morphisms. If these conditions hold, `U′` is a cartesian fibration. Dually for cocartesian fibrations. The route
 (Kerodon's): if (1) and (2) hold, `F` is fully faithful by §2.2.2 and essentially surjective (Part
 InfinityCategoryFoundations §12.1, tag 01PE), hence an equivalence (Part InfinityCategoryFoundations §12.3, tag
@@ -1055,8 +1055,8 @@ structure induced on `Over E` by the Joyal model structure, whose fibrations are
 sets (Part InfinityCategoryFoundations §7.6.1, §7.6.3), and `J × C ⟶ C ⟶ E` is a cylinder object of `C`, with `J`
 the interval `SSet.coherentIso` (Part InfinityCategoryFoundations §7.4.1, §7.4.2); a weak
 equivalence between fibrant and cofibrant objects is a homotopy equivalence for this cylinder (Whitehead's theorem
-in a model category, Mathlib), so there are `G : D ⟶ C` over `E` and maps `J × C ⟶ C`, `J × D ⟶ D` over `E` from `G
-∘ F` to `id_C` and from `F ∘ G` to `id_D`; these are maps `J ⟶ Fun_{/E}(C, C)` and `J ⟶ Fun_{/E}(D, D)`, and every
+in a model category, Mathlib), so there are `G : D ⟶ C` over `E` and maps `J × C ⟶ C`, `J × D ⟶ D` over `E` from
+`G ∘ F` to `id_C` and from `F ∘ G` to `id_D`; these are maps `J ⟶ Fun_{/E}(C, C)` and `J ⟶ Fun_{/E}(D, D)`, and every
 edge of `J` is carried to an isomorphism. Assertion (2) fails for inner fibrations (Kerodon, Warning 5.1.7.6, tag
 0286; see Examples).
 
@@ -1102,11 +1102,11 @@ base is a homotopy equivalence if and only if it is one on all fibers (Part Infi
 *Needs:* §2.3.4; Part InfinityCategoryFoundations §1.2 (tag 00XC), §10.1 (tag 01P8), §12.3 (tag 01JX).
 
 **2.3.6.** Prove that the slice and coslice diagonals are equivalences of fibrations (Kerodon, Ex. 5.1.7.7, tag
-02LQ). Let `C` be an ∞-category and `F : K ⟶ C` a diagram. The slice diagonal `δ_{/F} : C_{/F} ⟶ C ×⃗_{Fun(K, C)}
-{F}` and the coslice diagonal `δ_{F/} : C_{F/} ⟶ {F} ×⃗_{Fun(K, C)} C` (Part InfinityCategoryFoundations §10.3, tag
+02LQ). Let `C` be an ∞-category and `F : K ⟶ C` a diagram. The slice diagonal `δ_{/F} : C_{/F} ⟶ C ×⃗_{Fun(K, C)} {F}`
+and the coslice diagonal `δ_{F/} : C_{F/} ⟶ {F} ×⃗_{Fun(K, C)} C` (Part InfinityCategoryFoundations §10.3, tag
 01KU) are equivalences of right, respectively left, fibrations over `C`. Consequently, for every morphism of
-simplicial sets `D ⟶ C` the induced maps `D ×_C C_{/F} ⟶ D ×⃗_{Fun(K, C)} {F}` and `D ×_C C_{F/} ⟶ {F} ×⃗_{Fun(K,
-C)} D` are equivalences of inner fibrations over `D` and categorical equivalences of simplicial sets. The route:
+simplicial sets `D ⟶ C` the induced maps `D ×_C C_{/F} ⟶ D ×⃗_{Fun(K, C)} {F}` and `D ×_C C_{F/} ⟶ {F} ×⃗_{Fun(K, C)} D`
+are equivalences of inner fibrations over `D` and categorical equivalences of simplicial sets. The route:
 the diagonals are equivalences of ∞-categories (tag 01KU) between right (left) fibrations over the ∞-category `C`,
 which are isofibrations (§1.3.5, §1.3.9); apply §2.3.2 (2), then §2.3.1 (base change) and §2.3.2 (1).
 
@@ -1389,8 +1389,8 @@ the witness is unique lifting of `E_C × {0} ⊆ E_C × Δ[1]`, which is a copro
 
 **3.1.12.** Prove that for a Kan fibration covariant and contravariant transport are mutually inverse (Kerodon, Prop.
 5.2.2.19, tag 01A1). Let `U : E → C` be a Kan fibration and `f : C → D` an edge of `C`. Then `U` is a cocartesian and
-a cartesian fibration with Kan complexes as fibers, and the classes `[f_!] ∈ Hom_{hKan}(E_C, E_D)` and `[f^*] ∈
-Hom_{hKan}(E_D, E_C)` are inverse isomorphisms of the homotopy category `hKan` of Kan complexes. The route: the
+a cartesian fibration with Kan complexes as fibers, and the classes `[f_!] ∈ Hom_{hKan}(E_C, E_D)` and
+`[f^*] ∈ Hom_{hKan}(E_D, E_C)` are inverse isomorphisms of the homotopy category `hKan` of Kan complexes. The route: the
 projection `π : Fun(E_C, E) ×_{Fun(E_C, C)} C → C` is a Kan fibration (Mathlib's `SSet.fibration_pullbackObjObjπ`;
 Kerodon, Cor. 3.1.3.2, tag 00TL). A witness for `f_!` and the composite of a witness for `f^*` with `f_! × id` are two
 edges of the total space over `f` with the same target; filling the horn `Λ[2, 2]` over the degenerate 2-simplex
@@ -1475,8 +1475,8 @@ the opposite isomorphism of joins of `TauCeti/AlgebraicTopology/SimplicialSet/Jo
 InfinityCategoryFoundations §5.5 (tags 016Y, 0234).
 
 **3.2.2.** Prove base change for relative joins (Kerodon, Remark 5.2.3.9, tag 024A). Let `C′ → E′ ← D′` and `C → E
-← D` be cospans and let `C′ → C`, `E′ → E`, `D′ → D` be maps for which both squares `C′ → E′` over `C → E` and `D′
-→ E′` over `D → E` are pullbacks. Then the square formed by `C′ ⋆_{E′} D′ → E′`, `C ⋆_E D → E` and the induced maps
+← D` be cospans and let `C′ → C`, `E′ → E`, `D′ → D` be maps for which both squares `C′ → E′` over `C → E` and
+`D′ → E′` over `D → E` are pullbacks. Then the square formed by `C′ ⋆_{E′} D′ → E′`, `C ⋆_E D → E` and the induced maps
 is a pullback. In particular, for a map `K → E`, the fiber product `K ×_E (C ⋆_E D)` is `(K ×_E C) ⋆_K (K ×_E D)`.
 The route: compare maps out of a test object using the universal property of §3.2.1.
 
@@ -1496,8 +1496,8 @@ preserve colimits.
 categories `F : C ⥤ E` and `G : D ⥤ E`, define the category `C ⋆_E D` with objects the disjoint union of the
 objects of `C` and `D` and with `Hom(X, Y)` equal to `Hom_C(X, Y)` for `X, Y` in `C`, to `Hom_D(X, Y)` for `X, Y`
 in `D`, to `Hom_E(F X, G Y)` for `X` in `C` and `Y` in `D`, and empty for `X` in `D` and `Y` in `C`, with
-composition induced by `C`, `D`, `E`, `F`, `G`. Then `nerve(C) ⋆_{nerve(E)} nerve(D)` is isomorphic to `nerve(C ⋆_E
-D)`, compatibly with the inclusions and the projections to `Δ[1]` and `nerve(E)`. The route: the universal property
+composition induced by `C`, `D`, `E`, `F`, `G`. Then `nerve(C) ⋆_{nerve(E)} nerve(D)` is isomorphic to `nerve(C ⋆_E D)`,
+compatibly with the inclusions and the projections to `Δ[1]` and `nerve(E)`. The route: the universal property
 of §3.2.1 evaluated on simplices, a functor `[n] ⥤ C ⋆_E D` being a cut of `[n]` together with compatible functors
 to `C`, `D` and `E`.
 
@@ -1506,10 +1506,10 @@ to `C`, `D` and `E`.
 **3.2.5.** Prove that relative joins of inner fibrations are inner fibrations (Kerodon, Lemma 5.2.3.13, tag 02RF,
 with Lemma 5.2.3.12, tag 024D). Let `U : C → C′`, `W : E → E′`, `V : D → D′` be inner fibrations forming a map of
 cospans from `C → E ← D` to `C′ → E′ ← D′`. Then the induced map `C ⋆_E D → C′ ⋆_{E′} D′` is an inner fibration.
-The route: the map factors as `C ⋆_E D → C ⋆_{E′} D → C′ ⋆_{E′} D′`; the first map is a pullback of `E × Δ[1] = E
-⋆_E E → E ⋆_{E′} E` and the second a pullback of `C ⋆ D → C′ ⋆ D′`, an inner fibration by Part
-InfinityCategoryFoundations §5.5 (tag 02QU). For the first, an inner horn in `E × Δ[1]` over a simplex of `E ⋆_{E′}
-E` with nonconstant projection to `Δ[1]` is filled by filling its `E`-component along `W` (tag 024D); with constant
+The route: the map factors as `C ⋆_E D → C ⋆_{E′} D → C′ ⋆_{E′} D′`; the first map is a pullback of
+`E × Δ[1] = E ⋆_E E → E ⋆_{E′} E` and the second a pullback of `C ⋆ D → C′ ⋆ D′`, an inner fibration by Part
+InfinityCategoryFoundations §5.5 (tag 02QU). For the first, an inner horn in `E × Δ[1]` over a simplex of `E ⋆_{E′} E`
+with nonconstant projection to `Δ[1]` is filled by filling its `E`-component along `W` (tag 024D); with constant
 projection the two sides agree.
 
 *Needs:* §3.2.1; Part InfinityCategoryFoundations §5.5 (tag 02QU).
@@ -1537,8 +1537,8 @@ InfinityCategoryFoundations §10.1 (tag 01J5), §10.4 (tag 01KX).
 : C → C′`, `V : D → D′` be maps of simplicial sets and `F : C → D`, `F′ : C′ → D′` maps with `V ∘ F = F′ ∘ U`, and
 let `W : C ⋆_D D → C′ ⋆_{D′} D′` be the induced map (relative joins along `F`, `id_D` and `F′`, `id_{D′}`). Let `e`
 be an edge of `C ⋆_D D` such that (1) if `e` lies in `C`, then `e` is `U`-cocartesian as an edge of `C`, and (2)
-the image of `e` under `ρ : C ⋆_D D → D` is `V`-cocartesian. Then `e` is `W`-cocartesian. The route: a horn `Λ[n,
-0] → C ⋆_D D` with initial edge `e` over a simplex of `C′ ⋆_{D′} D′` lying in `C′` is filled by (1); over a simplex
+the image of `e` under `ρ : C ⋆_D D → D` is `V`-cocartesian. Then `e` is `W`-cocartesian. The route: a horn
+`Λ[n, 0] → C ⋆_D D` with initial edge `e` over a simplex of `C′ ⋆_{D′} D′` lying in `C′` is filled by (1); over a simplex
 not in `C′` the lifting problem is equivalent, through `ρ` and the universal property, to one for `V` with initial
 edge `ρ(e)`, filled by (2).
 
@@ -1549,8 +1549,8 @@ edge `ρ(e)`, filled by (2).
 5.2.3.17, tag 02RH). In the situation of §3.2.8 assume that `U` and `V` are cocartesian fibrations and that `F`
 carries `U`-cocartesian edges to `V`-cocartesian edges. Then `W : C ⋆_D D → C′ ⋆_{D′} D′` is a cocartesian
 fibration, and an edge of `C ⋆_D D` is `W`-cocartesian if and only if it satisfies conditions (1) and (2) of
-§3.2.8. Dually, for cartesian fibrations `U : C → C′`, `V : D → D′` and `G : D → C`, `G′ : D′ → C′` with `U ∘ G =
-G′ ∘ V` and `G` preserving cartesian edges, `C ⋆_C D → C′ ⋆_{C′} D′` is a cartesian fibration with the dual
+§3.2.8. Dually, for cartesian fibrations `U : C → C′`, `V : D → D′` and `G : D → C`, `G′ : D′ → C′` with
+`U ∘ G = G′ ∘ V` and `G` preserving cartesian edges, `C ⋆_C D → C′ ⋆_{C′} D′` is a cartesian fibration with the dual
 description of cartesian edges. The route: `W` is an inner fibration by §3.2.5; edges satisfying (1) and (2) are
 cocartesian by §3.2.8, and lifts of this kind exist in each of the three cases (source and target in `C′`; source
 in `C′` and target in `D′`; both in `D′`) by the hypotheses on `U`, `V`, `F`; a `W`-cocartesian edge differs from
@@ -1582,15 +1582,15 @@ and use the opposite isomorphism of §3.2.1 and §3.1.8.
 
 **3.2.12.** Prove that the relative join is a model of the mapping cylinder (Kerodon, Prop. 5.2.4.5, tag 024R). Let `f
 : X → Y` be a map of simplicial sets. Then the square with vertices `X × {1}`, `Y`, `X × Δ[1]`, `X ⋆_Y Y`, whose lower
-map is `X × Δ[1] ≅ X ⋆_X X → X ⋆_Y Y`, is a categorical pushout square; equivalently the comparison map `λ_X : (X ×
-Δ[1]) ⊔_{X × {1}} Y → X ⋆_Y Y` is a categorical equivalence. For `Y = Δ[0]` this is the statement that the comparison
+map is `X × Δ[1] ≅ X ⋆_X X → X ⋆_Y Y`, is a categorical pushout square; equivalently the comparison map
+`λ_X : (X × Δ[1]) ⊔_{X × {1}} Y → X ⋆_Y Y` is a categorical equivalence. For `Y = Δ[0]` this is the statement that the comparison
 `X ⋄ Δ[0] → X ⋆ Δ[0]` from the blunt join is a categorical equivalence (Kerodon, Example 5.2.4.6, tag 024S; Part
 InfinityCategoryFoundations §10.2, tag 01HZ). The route is Kerodon's. By the fiberwise criterion for categorical
 equivalences (Part InfinityCategoryFoundations §13.3, tag 023D) and base change (§3.2.2), reduce to `Y = Δ[n]`. Both
 sides preserve filtered colimits and pushouts along monomorphisms in `X` (§3.2.3), and categorical equivalences are
 stable under filtered colimits (Part InfinityCategoryFoundations §13.3, tag 01HH) and homotopy invariant for pushouts
-along monomorphisms (Part InfinityCategoryFoundations §8.2, tags 01FB, 01FJ), so by induction on cells reduce to `f :
-Δ[m] → Δ[n]`. If `f(m) < n`, then `X ⋆_Y Y` is the right cone on `X ⋆_{Δ[n−1]} Δ[n−1]` and `λ_X` differs from the cone
+along monomorphisms (Part InfinityCategoryFoundations §8.2, tags 01FB, 01FJ), so by induction on cells reduce to
+`f : Δ[m] → Δ[n]`. If `f(m) < n`, then `X ⋆_Y Y` is the right cone on `X ⋆_{Δ[n−1]} Δ[n−1]` and `λ_X` differs from the cone
 of the corresponding map for `Δ[n−1]` by an inner anodyne map (Part InfinityCategoryFoundations §5.6, tag 0235, with
 Part InfinityCategoryFoundations §5.4, tag 0153), so induct on `n` using Part InfinityCategoryFoundations §10.2 (tag
 01HW). If `f(m) = n`, use the filtration of `Δ[m] × Δ[1]` by horns (Part InfinityCategoryFoundations §1.1, tag 00TH),
@@ -1611,12 +1611,16 @@ that `X × Δ[1] → X′ × Δ[1]` is a categorical equivalence.
 4.3.3.3, p. 286 is the last assertion). Let `U : M → Δ[1]` be a functor of ∞-categories with fibers `M₀`, `M₁`, and
 let `F : C → D`, `g : D → M₁` and `h : C × Δ[1] → M` be maps of simplicial sets such that `h` lies over the
 projection to `Δ[1]` and `h|_{C × {1}} = g ∘ F`. The square with vertices `C × {1}`, `D`, `C × Δ[1]`, `M` is a
-categorical pushout square if and only if: (1) `h|_{C × {0}} : C → M₀` is a categorical equivalence; (2) `g : D →
-M₁` is a categorical equivalence; (3) for every vertex `c` of `C` the edge `h|_{{c} × Δ[1]}` is `U`-cocartesian. If
+categorical pushout square if and only if: (1) `h|_{C × {0}} : C → M₀` is a categorical equivalence; (2) `g : D → M₁`
+is a categorical equivalence; (3) for every vertex `c` of `C` the edge `h|_{{c} × Δ[1]}` is `U`-cocartesian. If
 these conditions hold, then `U` is a cocartesian fibration. The dual statement, for squares with vertices `D ×
-{0}`, `C`, `D × Δ[1]`, `M` and cartesian edges, holds as well. The route: replacing `C`, `D` by ∞-categories along
-inner anodyne maps (obtained from the small object argument) and factoring `F` as a monomorphism followed by a
-trivial Kan fibration changes neither side of the equivalence (Part InfinityCategoryFoundations §8.2, tag 01FB).
+{0}`, `C`, `D × Δ[1]`, `M` and cartesian edges, holds as well. Since `C × {1} → C × Δ[1]` is a monomorphism, the
+square is a categorical pushout square if and only if the comparison map `(C × Δ[1]) ⊔_{C × {1}} D → M` is a
+categorical equivalence (Part InfinityCategoryFoundations §8.2, tag 01FF); the suggested Lean form
+`categoricalEquivalences_pushoutDesc_iff` states the theorem in that form. The route: replacing `C`, `D` by
+∞-categories along inner anodyne maps (obtained from the small object argument) and factoring `F` as a monomorphism
+followed by a trivial Kan fibration changes neither side of the equivalence (Part InfinityCategoryFoundations §8.2, tag
+01FB).
 Then `(C × Δ[1]) ⊔_{C × {1}} D → C ⋆_D D` is a monomorphism and a categorical equivalence (§3.2.12), so `h` and `g`
 extend to a functor `G : C ⋆_D D → M` over `Δ[1]` (Part InfinityCategoryFoundations §7.6, tag 01FS), and the
 square is a categorical pushout if and only if `G` is an equivalence of ∞-categories. Since `C ⋆_D D → Δ[1]` is a
@@ -1631,15 +1635,17 @@ that `U` is a cocartesian fibration.
 **3.2.15.** Prove that a cocartesian fibration over `Δ[1]` is the mapping cylinder of its transport functor
 (Kerodon, Cor. 5.2.4.2, tag 024P; Remark 5.2.4.3, tag 024Q; HTT, Prop. 5.2.1.3, p. 336, part (3)). Let `U : M →
 Δ[1]` be a cocartesian fibration of ∞-categories with fibers `C = M₀` and `D = M₁`, and let `h : C × Δ[1] → M`
-witness `F = h|_{C × {1}}` as given by covariant transport along the nondegenerate edge. Then the map `(C × Δ[1])
-⊔_{C × {1}} D → M` induced by `h` and the inclusion of `D` is a categorical equivalence. Together with §3.2.12 this
+witness `F = h|_{C × {1}}` as given by covariant transport along the nondegenerate edge. Then the map
+`(C × Δ[1]) ⊔_{C × {1}} D → M` induced by `h` and the inclusion of `D` is a categorical equivalence (suggested Lean form
+`categoricalEquivalences_pushoutDesc_coCartesianTransport`, with `h` the homotopy of an
+`SSet.CoCartesianTransport`). Together with §3.2.12 this
 gives a zigzag of categorical equivalences `C ⋆_D D ← (C × Δ[1]) ⊔_{C × {1}} D → M` over `Δ[1]` and under `C ⊔ D`;
 when `F` is a monomorphism the left map is a monomorphism and the zigzag is replaced by an equivalence of
 ∞-categories `C ⋆_D D → M` over `Δ[1]` restricting to the identity on `C` and `D`. Consequently two cocartesian
 fibrations of ∞-categories over `Δ[1]` with the same fibers and isomorphic transport functors are isomorphic in
-`hQCat` by an isomorphism compatible with the inclusions of the fibers. Dually, a cartesian fibration `U : M →
-Δ[1]` with contravariant transport functor `G : D → C` receives a categorical equivalence from `C ⊔_{D × {0}} (D ×
-Δ[1])`, which also maps to `C ⋆_C D` by a categorical equivalence. The route: §3.2.14 with `g = id`, and the
+`hQCat` by an isomorphism compatible with the inclusions of the fibers. Dually, a cartesian fibration `U : M → Δ[1]`
+with contravariant transport functor `G : D → C` receives a categorical equivalence from `C ⊔_{D × {0}} (D × Δ[1])`,
+which also maps to `C ⋆_C D` by a categorical equivalence. The route: §3.2.14 with `g = id`, and the
 characterization of categorical pushout squares with one leg a monomorphism (Part InfinityCategoryFoundations
 §8.2, tag 01FF); for `F` a monomorphism the functor from the relative join is the extension of Part
 InfinityCategoryFoundations §7.6 (tag 01FS) as in the route of §3.2.14; for the consequence, a functor isomorphic
@@ -1674,8 +1680,8 @@ the homotopy category of ∞-categories of Part InfinityCategoryFoundations §7.
 `hKan ⊆ hQCat` is the full subcategory on the Kan complexes.
 
 **3.3.1.** Prove transitivity of covariant transport (Kerodon, Prop. 5.2.5.1, tag 01VU; HTT, Prop. 5.2.1.5, p. 339,
-dual form). Let `U : E → C` be a cocartesian fibration and `σ` a 2-simplex of `C` with edges `f : C → D`, `g : D →
-E′` and `h : C → E′` (the faces opposite to the vertices 2, 0, 1). If `f_! : E_C → E_D` and `g_! : E_D → E_{E′}`
+dual form). Let `U : E → C` be a cocartesian fibration and `σ` a 2-simplex of `C` with edges `f : C → D`, `g : D → E′`
+and `h : C → E′` (the faces opposite to the vertices 2, 0, 1). If `f_! : E_C → E_D` and `g_! : E_D → E_{E′}`
 are given by covariant transport along `f` and `g`, then `g_! ∘ f_!` is given by covariant transport along `h`.
 Dually, for a cartesian fibration, `f^* ∘ g^*` is given by contravariant transport along `h`. The route: pull back
 along `σ` to reduce to `C = Δ[2]`, so that `E` is an ∞-category. A witness `u` for `f_!` is a morphism `ι_C → f_!`
@@ -1716,8 +1722,8 @@ InfinityCategoryFoundations §7.9).
 *Needs:* §3.3.2; Tau Ceti `SSet.Edge.isEquivalence_iff_isIso_homotopyCategoryHomMk`; Part InfinityCategoryFoundations
 §7.9 (tag 01DR).
 
-**3.3.4.** Prove base change for the homotopy transport representation (Kerodon, Remark 5.2.5.6, tag 0359). Let `U
-: E → C` be a cocartesian fibration, `g : C′ → C` a map and `U′ : E′ → C′` the pullback of `U`. Then `hTr_{E′/C′}`
+**3.3.4.** Prove base change for the homotopy transport representation (Kerodon, Remark 5.2.5.6, tag 0359). Let
+`U : E → C` be a cocartesian fibration, `g : C′ → C` a map and `U′ : E′ → C′` the pullback of `U`. Then `hTr_{E′/C′}`
 is naturally isomorphic to the composite of `hg : hC′ → hC` with `hTr_{E/C}`, the isomorphism being given on a
 vertex `C′` by the isomorphism of fibers `E′_{C′} ≅ E_{g(C′)}` (`SSet.fiber.isoOfIsPullback`). The route: witnesses
 pull back (§3.1.3, `SSet.CoCartesianTransport.baseChange`).
@@ -1858,13 +1864,13 @@ of cocartesian sections, defined for cocartesian fibrations. The general theory 
 `Fun^{CCart}_{/C}(E′, E)` of maps preserving cocartesian edges over an arbitrary simplicial set `C` is developed
 first, since the main result of the section (§4.1.11) is a special case of §4.1.8.
 
-**4.1.1.** Define the weak transport representation (Kerodon, Constr. 5.3.1.1, tag 035E). The assignment `C ↦
-C_{C/}`, `(f : C → D) ↦ (C_{D/} → C_{C/}, g ↦ g ∘ f)` is a functor `Cᵒᵖ ⥤ Cat` over `C` (Mathlib's
+**4.1.1.** Define the weak transport representation (Kerodon, Constr. 5.3.1.1, tag 035E). The assignment
+`C ↦ C_{C/}`, `(f : C → D) ↦ (C_{D/} → C_{C/}, g ↦ g ∘ f)` is a functor `Cᵒᵖ ⥤ Cat` over `C` (Mathlib's
 `CategoryTheory.Under.mapFunctor` with `Under.forget`). For a morphism of simplicial sets `U : E → N(C)`,
 `wTr_{E/C} : C ⥤ SSet` is `C ↦ Fun_{/N(C)}(N(C_{C/}), E)`, with `f : C → D` acting by precomposition with
 `N(C_{D/}) → N(C_{C/})`. API:
-- `E ↦ wTr_{E/C}` is a functor `SSet_{/N(C)} ⥤ Fun(C, SSet)` which preserves limits, and `wTr_{E^K ×_{N(C)^K} N(C)
-  / C} ≅ (wTr_{E/C})^K` for every simplicial set `K`;
+- `E ↦ wTr_{E/C}` is a functor `SSet_{/N(C)} ⥤ Fun(C, SSet)` which preserves limits, and
+  `wTr_{E^K ×_{N(C)^K} N(C) / C} ≅ (wTr_{E/C})^K` for every simplicial set `K`;
 - for a functor `T : C′ ⥤ C` and `E′ = N(C′) ×_{N(C)} E`, the functors `C′_{C′/} → C_{T(C′)/}` induce a natural
   transformation `wTr_{E/C} ∘ T → wTr_{E′/C′}`;
 - if `U` is an inner fibration, every `wTr_{E/C}(C)` is an ∞-category (Kerodon, Rem. 5.3.1.2, tag 035F);
@@ -1903,10 +1909,10 @@ of cartesian sections. API:
 *Needs:* §1.2.5, §1.2.9, §1.3.7, §1.3.9; Tau Ceti `SSet.coCartesianFunctors`,
 `SSet.coCartesianSections`, `SSet.ihomOver`; Part InfinityCategoryFoundations §5.2 (tag 01GS), §7.1 (tag 01EX).
 
-**4.1.3.** Prove the detection of isomorphisms (Kerodon, Rem. 5.3.1.16, tag 035R). Let `U : E → C` and `U′ : E′ →
-C` be cocartesian fibrations of ∞-categories and let `α : F → G` be a morphism of `Fun^{CCart}_{/C}(E′, E)`. The
-following are equivalent: `α` is an isomorphism in `Fun^{CCart}_{/C}(E′, E)`; in `Fun_{/C}(E′, E)`; in `Fun(E′,
-E)`; for every object `X` of `E′`, `α_X : F(X) → G(X)` is an isomorphism in the fiber of `E` over `U′(X)`; for
+**4.1.3.** Prove the detection of isomorphisms (Kerodon, Rem. 5.3.1.16, tag 035R). Let `U : E → C` and `U′ : E′ → C`
+be cocartesian fibrations of ∞-categories and let `α : F → G` be a morphism of `Fun^{CCart}_{/C}(E′, E)`. The
+following are equivalent: `α` is an isomorphism in `Fun^{CCart}_{/C}(E′, E)`; in `Fun_{/C}(E′, E)`; in `Fun(E′, E)`;
+for every object `X` of `E′`, `α_X : F(X) → G(X)` is an isomorphism in the fiber of `E` over `U′(X)`; for
 every object `X` of `E′`, `α_X` is an isomorphism in `E`. The route: fullness for the first equivalence, the
 pullback stability of isofibrations for the second and fourth, and the pointwise criterion for natural isomorphisms
 for the third.
@@ -1914,24 +1920,24 @@ for the third.
 *Needs:* §4.1.2; Part InfinityCategoryFoundations §7.2 (tags 01DK, 01H4).
 
 **4.1.4.** Construct the restriction maps and prove that they are isofibrations (Kerodon, Rem. 5.3.1.17, tag 02T4;
-Rem. 5.3.1.18, tag 02T5). Let `U : E → C` and `U′ : E′ → C` be cocartesian fibrations of simplicial sets, `T : C₀ →
-C` a morphism, `E₀ = C₀ ×_C E`, `E′₀ = C₀ ×_C E′`. Pullback along `T` is a morphism `T^* : Fun^{CCart}_{/C}(E′, E) →
-Fun^{CCart}_{/C₀}(E′₀, E₀)`, functorial in `T` and compatible with the composition of §4.1.2. If `T` is a
+Rem. 5.3.1.18, tag 02T5). Let `U : E → C` and `U′ : E′ → C` be cocartesian fibrations of simplicial sets, `T : C₀ → C`
+a morphism, `E₀ = C₀ ×_C E`, `E′₀ = C₀ ×_C E′`. Pullback along `T` is a morphism
+`T^* : Fun^{CCart}_{/C}(E′, E) → Fun^{CCart}_{/C₀}(E′₀, E₀)`, functorial in `T` and compatible with the composition of §4.1.2. If `T` is a
 monomorphism, `T^*` is an isofibration of ∞-categories. The route (Kerodon's, with §1.3.18 in place of Prop.
 4.5.6.14, tag 01G3, which needs `U` to be an isofibration of simplicial sets, §6.3.3): `T^*` is well defined because
-the cocartesian edges of `E′₀` and `E₀` are those with cocartesian image (§1.3.3); `Fun_{/C₀}(E′₀, E₀) ≅
-Fun_{/C}(E′₀, E)`, and `E′₀ → E′` is a monomorphism, being a pullback of `T`, so restriction `Fun_{/C}(E′, E) →
-Fun_{/C}(E′₀, E)` is an isofibration of ∞-categories (§1.3.18), and so is its pullback `P → Fun^{CCart}_{/C₀}(E′₀,
-E₀)`, with `P` the fiber product `Fun^{CCart}_{/C₀}(E′₀, E₀) ×_{Fun_{/C}(E′₀, E)} Fun_{/C}(E′, E)` (Part
+the cocartesian edges of `E′₀` and `E₀` are those with cocartesian image (§1.3.3); `Fun_{/C₀}(E′₀, E₀) ≅ Fun_{/C}(E′₀, E)`,
+and `E′₀ → E′` is a monomorphism, being a pullback of `T`, so restriction `Fun_{/C}(E′, E) → Fun_{/C}(E′₀, E)`
+is an isofibration of ∞-categories (§1.3.18), and so is its pullback `P → Fun^{CCart}_{/C₀}(E′₀, E₀)`,
+with `P` the fiber product `Fun^{CCart}_{/C₀}(E′₀, E₀) ×_{Fun_{/C}(E′₀, E)} Fun_{/C}(E′, E)` (Part
 InfinityCategoryFoundations §7.3, tags 01FW, 01G1); `Fun^{CCart}_{/C}(E′, E)` is a replete full subcategory of `P`
 (§4.1.2), whose inclusion is an isofibration (tag 01EX), and composites of isofibrations are isofibrations (tag
 01GW).
 
 *Needs:* §1.3.3, §1.3.18, §4.1.2; Part InfinityCategoryFoundations §7.1 (tags 01EX, 01GW), §7.3 (tags 01FW, 01G1).
 
-**4.1.5.** Prove the compatibility with cotensors (Kerodon, Rem. 5.3.1.19, tag 02T6). Let `U : E → C` and `U′ : E′
-→ C` be cocartesian fibrations of simplicial sets and `K` a simplicial set. Then the projection `C ×_{Fun(K,C)}
-Fun(K, E) → C` (pullback along the constant-diagram map `C → Fun(K, C)`) is a cocartesian fibration, and the
+**4.1.5.** Prove the compatibility with cotensors (Kerodon, Rem. 5.3.1.19, tag 02T6). Let `U : E → C` and `U′ : E′ → C`
+be cocartesian fibrations of simplicial sets and `K` a simplicial set. Then the projection `C ×_{Fun(K,C)} Fun(K, E) → C`
+(pullback along the constant-diagram map `C → Fun(K, C)`) is a cocartesian fibration, and the
 canonical isomorphism `Fun(K, Fun_{/C}(E′, E)) ≅ Fun_{/C}(E′, C ×_{Fun(K,C)} Fun(K, E))` restricts to an
 isomorphism `Fun(K, Fun^{CCart}_{/C}(E′, E)) ≅ Fun^{CCart}_{/C}(E′, C ×_{Fun(K,C)} Fun(K, E))`. The route: both
 assertions follow from the description of cocartesian edges of `Fun(K, E) → Fun(K, C)` as the pointwise cocartesian
@@ -1970,8 +1976,8 @@ fibrations) `Fun^{CCart}_{/C}(E′, E) ≅ Fun^{CCart}_{/E′}(E′, E′ ×_C E
 
 **4.1.9.** Prove that cocartesian sections over a left cone are determined by their value at the cone point
 (Kerodon, Cor. 5.3.1.23, tag 02TC). Let `C` be a simplicial set and `U : E → C^◁` a cocartesian fibration, where
-`C^◁ = Δ[0] ⋆ C` with cone point `0`. Then evaluation at `0` is a trivial Kan fibration `Fun^{CCart}_{/C^◁}(C^◁, E)
-→ {0} ×_{C^◁} E`. The route: §4.1.7 applied to the left anodyne inclusion `{0} ↪ C^◁`.
+`C^◁ = Δ[0] ⋆ C` with cone point `0`. Then evaluation at `0` is a trivial Kan fibration
+`Fun^{CCart}_{/C^◁}(C^◁, E) → {0} ×_{C^◁} E`. The route: §4.1.7 applied to the left anodyne inclusion `{0} ↪ C^◁`.
 
 *Needs:* §4.1.7; Part InfinityCategoryFoundations §5.6 (tag 02LJ).
 
@@ -1988,14 +1994,14 @@ transition maps of `wTr_{E/C}` preserve these subcategories, and `sTr_{E/C} : C 
   equivalence of ∞-categories;
 - for a functor `T : C′ ⥤ C` and `E′ = N(C′) ×_{N(C)} E`, the natural transformation of §4.1.1 restricts to
   `sTr_{E/C} ∘ T → sTr_{E′/C′}`;
-- for a cartesian fibration `U : E → N(C)`, the dual construction is the diagram `Cᵒᵖ ⥤ SSet`, `C ↦
-  Fun^{Cart}_{/N(C)}(N(C_{/C}), E) ≅ sTr_{Eᵒᵖ/Cᵒᵖ}(C)ᵒᵖ`.
+- for a cartesian fibration `U : E → N(C)`, the dual construction is the diagram `Cᵒᵖ ⥤ SSet`,
+  `C ↦ Fun^{Cart}_{/N(C)}(N(C_{/C}), E) ≅ sTr_{Eᵒᵖ/Cᵒᵖ}(C)ᵒᵖ`.
 
 *Needs:* §4.1.1, §4.1.2; Tau Ceti `CategoryTheory.nerve.opIso`.
 
 **4.1.11.** Prove that the strict transport representation computes the fibers (Kerodon, Prop. 5.3.1.7, tag 035L).
-Let `U : E → N(C)` be a cocartesian fibration. Then for every object `C`, the evaluation map `ev_C : sTr_{E/C}(C) →
-E_C` of §4.1.1 is a trivial Kan fibration. Consequently, for a functor `T : C′ ⥤ C` and `E′ = N(C′) ×_{N(C)} E`,
+Let `U : E → N(C)` be a cocartesian fibration. Then for every object `C`, the evaluation map `ev_C : sTr_{E/C}(C) → E_C`
+of §4.1.1 is a trivial Kan fibration. Consequently, for a functor `T : C′ ⥤ C` and `E′ = N(C′) ×_{N(C)} E`,
 the base change map `sTr_{E/C} ∘ T → sTr_{E′/C′}` of §4.1.10 is a levelwise equivalence of ∞-categories. The route:
 §4.1.8 for the left fibration `N(C_{C/}) → N(C)` and the initial object `id_C` of `N(C_{C/})`; the base change map
 commutes with the evaluation maps to `E_{T(C′)} = E′_{C′}`.
@@ -2005,8 +2011,8 @@ commutes with the evaluation maps to `E_{T(C′)} = E′_{C′}`.
 **4.1.12.** Prove that the strict transport representation refines the homotopy transport representation (Kerodon,
 Cor. 5.3.1.8, tag 035M). Let `U : E → N(C)` be a cocartesian fibration and `hTr_{E/N(C)} : C → hQCat` its homotopy
 transport representation. Then the maps `ev_C` form a natural isomorphism from the composite `C → QCat → hQCat` of
-`sTr_{E/C}` with the quotient functor to `hTr_{E/N(C)}`. The route: each `[ev_C]` is invertible by §4.1.11; for `f
-: C → D` and a section `s` of `ev_C`, the composite `ev_D ∘ sTr(f) ∘ s : E_C → E_D` is given by covariant transport
+`sTr_{E/C}` with the quotient functor to `hTr_{E/N(C)}`. The route: each `[ev_C]` is invertible by §4.1.11; for
+`f : C → D` and a section `s` of `ev_C`, the composite `ev_D ∘ sTr(f) ∘ s : E_C → E_D` is given by covariant transport
 along `f`, witnessed by restricting the map `N(C_{C/}) × E_C → E` adjoint to `s` along the edge `id_C → f` of
 `N(C_{C/})`.
 
@@ -2067,12 +2073,12 @@ over `C` is `t_C`; `θ` is an epimorphism; for a discrete category `θ` is an is
 
 **4.2.4.** Prove the pushout description of mapping simplices (Kerodon, Not. 5.3.2.11, tag 0365; Rem. 5.3.2.12, tag
 0252; Rem. 5.3.2.14, tag 0367). The mapping simplex of a diagram `X(0) → X(1) → ⋯ → X(n)`, viewed as `F : [n] ⥤
-SSet`, is `holim→(F)`; for an arbitrary `F : C ⥤ SSet` and a simplex `C₀ → ⋯ → C_n` of `N(C)`, the pullback `Δ[n]
-×_{N(C)} holim→(F)` is the mapping simplex of `F(C₀) → ⋯ → F(C_n)`. For `n ≥ 1` there is a pushout square with
+SSet`, is `holim→(F)`; for an arbitrary `F : C ⥤ SSet` and a simplex `C₀ → ⋯ → C_n` of `N(C)`, the pullback
+`Δ[n] ×_{N(C)} holim→(F)` is the mapping simplex of `F(C₀) → ⋯ → F(C_n)`. For `n ≥ 1` there is a pushout square with
 corners `N({1 < ⋯ < n}) × X(0)`, `holim→(X(1) → ⋯ → X(n))`, `Δ[n] × X(0)` and `holim→(X(0) → ⋯ → X(n))`, whose left
 vertical map is a monomorphism; iterating, the mapping simplex is the iterated pushout of the simplicial sets
-`Δ[n]_{≥ i} × X(i)` along `Δ[n]_{≥ i+1} × X(i)`. For `n = 1` the mapping cylinder of `f : X → Y` is `(Δ[1] × X)
-⨿_{{1} × X} Y`, the homotopy pushout of `X = X → Y` (Kerodon, Ex. 5.3.2.13, tag 0366; Part
+`Δ[n]_{≥ i} × X(i)` along `Δ[n]_{≥ i+1} × X(i)`. For `n = 1` the mapping cylinder of `f : X → Y` is
+`(Δ[1] × X) ⨿_{{1} × X} Y`, the homotopy pushout of `X = X → Y` (Kerodon, Ex. 5.3.2.13, tag 0366; Part
 InfinityCategoryFoundations §2.2, tag 032K). For a group `G` acting on `X`, viewed as a functor on the one-object
 groupoid, `holim→` is the homotopy quotient `X_{hG}` (Kerodon, Ex. 5.3.2.15, tag 0368). The route: §4.2.2 applied
 to the pushout square of diagrams `F₀′ → F₀`, `F′ → F` on `[n]`, with §4.2.1.
@@ -2098,14 +2104,14 @@ gluing property of categorical pushout squares along monomorphisms (Part Infinit
 *Needs:* §4.2.1, §4.2.4; Part InfinityCategoryFoundations §7.3 (tag 01EE), §8.2 (tag 0345), §13.3 (tag 023D).
 
 **4.2.7.** Construct the unit of the homotopy colimit and prove its universal property (Kerodon, Constr. 5.3.2.19,
-tag 036D; Prop. 5.3.2.20, tag 036E). For `F : C ⥤ SSet` and an object `C`, the map `f_C : N(C_{C/}) × F(C) →
-holim→(F)` sends `(σ̃, τ)` to `(σ, τ′)`, with `σ` the image of `σ̃` in `N(C)` and `τ′` the image of `τ` in
+tag 036D; Prop. 5.3.2.20, tag 036E). For `F : C ⥤ SSet` and an object `C`, the map `f_C : N(C_{C/}) × F(C) → holim→(F)`
+sends `(σ̃, τ)` to `(σ, τ′)`, with `σ` the image of `σ̃` in `N(C)` and `τ′` the image of `τ` in
 `F(σ(0))`; it corresponds to `u_{F,C} : F(C) → Fun_{/N(C)}(N(C_{C/}), holim→(F))`, and the maps `u_{F,C}` form a
-natural transformation `u_F : F → wTr_{holim→(F)/C}` (§4.1.1). For every simplicial set `E`, with `G(C) =
-Fun(N(C_{C/}), E)`, composition with `u_F` is an isomorphism of simplicial sets `Φ_F : Fun(holim→(F), E) →
-Hom_{Fun(C, SSet)}(F, G)_•` (§4.0.1). The route (Kerodon's): both sides carry colimits in `F` to limits (§4.2.2,
-§4.0.1), every diagram is a colimit of diagrams `h_C × Δ[m]`, and for these the claim is `holim→(h_C × K) ≅
-N(C_{C/}) × K` and the enriched Yoneda lemma.
+natural transformation `u_F : F → wTr_{holim→(F)/C}` (§4.1.1). For every simplicial set `E`, with
+`G(C) = Fun(N(C_{C/}), E)`, composition with `u_F` is an isomorphism of simplicial sets
+`Φ_F : Fun(holim→(F), E) → Hom_{Fun(C, SSet)}(F, G)_•` (§4.0.1). The route (Kerodon's): both sides carry colimits in `F` to limits (§4.2.2,
+§4.0.1), every diagram is a colimit of diagrams `h_C × Δ[m]`, and for these the claim is
+`holim→(h_C × K) ≅ N(C_{C/}) × K` and the enriched Yoneda lemma.
 
 *Needs:* §4.0.1, §4.1.1, §4.2.1, §4.2.2.
 
@@ -2127,8 +2133,8 @@ projective model structure on `Fun(C, SSet)` induced by the Kan–Quillen model 
 adjunction with the covariant model structure on `Over N(C)`. (b) For the projective model structure induced by the
 Joyal model structure, the adjunction (a) of §4.2.8 is a Quillen adjunction with the Joyal model structure, and (c)
 is a Quillen adjunction with the model structure induced on `Over N(C)` by the Joyal model structure. The route:
-the generating cofibrations and trivial cofibrations of a projective structure are the maps `h_C × (A → B)` with `A
-→ B` a generating cofibration or trivial cofibration; `holim→` carries them to `N(C_{C/}) × A → N(C_{C/}) × B`
+the generating cofibrations and trivial cofibrations of a projective structure are the maps `h_C × (A → B)` with
+`A → B` a generating cofibration or trivial cofibration; `holim→` carries them to `N(C_{C/}) × A → N(C_{C/}) × B`
 (§4.2.1), which is a monomorphism, and is anodyne (respectively a categorical equivalence) when `A → B` is. For the
 covariant structure, `{id_C} × K → N(C_{C/}) × K` is left anodyne because `id_C` is an initial object of `C_{C/}`
 (Part InfinityCategoryFoundations §11.3, tag 02J5; §5.4, tag 0153), and `{id_C} × A → {id_C} × B` is the image
@@ -2151,8 +2157,8 @@ model structure the analogous statement is false (see Examples); `holim→` is t
 *Needs:* §4.2.1, §4.2.3; ModelCategoryTheory, Part ModelCategories §3.1.1, Part KanQuillen §3.5.3.
 
 **4.2.11.** Define the weighted nerve (Kerodon, Def. 5.3.3.1, tag 025X; HTT, Def. 3.2.5.2, p. 195, where it is
-called the relative nerve). For `F : C ⥤ SSet`, an `n`-simplex of `N^F(C)` is a pair `(σ, τ)` with `σ = (C₀ → C₁ →
-⋯ → C_n)` an `n`-simplex of `N(C)` and `τ = (τ_j : Δ[j] → F(C_j))_{0 ≤ j ≤ n}` a family such that `τ_j` restricted
+called the relative nerve). For `F : C ⥤ SSet`, an `n`-simplex of `N^F(C)` is a pair `(σ, τ)` with `σ = (C₀ → C₁ → ⋯ → C_n)`
+an `n`-simplex of `N(C)` and `τ = (τ_j : Δ[j] → F(C_j))_{0 ≤ j ≤ n}` a family such that `τ_j` restricted
 to the initial face `Δ[j − 1] ⊆ Δ[j]` is the image of `τ_{j−1}` under `F(C_{j−1}) → F(C_j)`. For `α : [m] → [n]`,
 `α^*(σ, τ) = (σ ∘ α, τ′)` with `τ′_i` the composite of `α|_{[i]} : Δ[i] → Δ[α(i)]` with `τ_{α(i)}`. The projection
 `N^F(C) → N(C)` is `(σ, τ) ↦ σ`. API:
@@ -2182,8 +2188,8 @@ monomorphisms. The route: an `n`-simplex over `σ` is an element of a finite lim
 0264). Let `F̄ : C^▷ ⥤ SSet` be a diagram on the right cone of `C`, with restriction `F` to `C` and value `Y` at
 the cone point, so that there is a map `N^F(C) → Y`. Then `N^{F̄}(C^▷) ≅ N^F(C) ⋆_Y Y`, the relative join of
 §3.2.1. In particular for `f : X → Y`, viewed as a diagram on `[1]`, the weighted nerve is `X ⋆_Y Y`, and for every
-`F : C ⥤ SSet` and every morphism `f : C → D` of `C` the pullback of `N^F(C)` along the edge `f` is `F(C) ⋆_{F(D)}
-F(D)`. The route: compare simplices, using the description of simplices of a relative join (§3.2.1) and §4.2.11.
+`F : C ⥤ SSet` and every morphism `f : C → D` of `C` the pullback of `N^F(C)` along the edge `f` is `F(C) ⋆_{F(D)} F(D)`.
+The route: compare simplices, using the description of simplices of a relative join (§3.2.1) and §4.2.11.
 
 *Needs:* §3.2.1, §4.2.11; Mathlib `CategoryTheory.WithTerminal`.
 
@@ -2218,8 +2224,8 @@ Conversely a `U`-cocartesian edge differs from such a lift by an isomorphism of 
 **4.2.16.** Prove that the weighted nerve of a diagram of ∞-categories is a cocartesian fibration (Kerodon, Cor.
 5.3.3.16, tag 046Y; HTT, Prop. 3.2.5.21, p. 204). Let `F : C ⥤ SSet` be a diagram of ∞-categories. Then `U : N^F(C)
 → N(C)` is a cocartesian fibration, an edge `(f, e)` is `U`-cocartesian if and only if `e` is an isomorphism of
-`F(D)`, and `N^F(C)` is an ∞-category. Moreover, with `F^≃(C) = F(C)^≃`, the simplicial subset `N^{F^≃}(C) ⊆
-N^F(C)` consists of the simplices all of whose edges are `U`-cocartesian, so that `N^{F^≃}(C) → N(C)` is the
+`F(D)`, and `N^F(C)` is an ∞-category. Moreover, with `F^≃(C) = F(C)^≃`, the simplicial subset `N^{F^≃}(C) ⊆ N^F(C)`
+consists of the simplices all of whose edges are `U`-cocartesian, so that `N^{F^≃}(C) → N(C)` is the
 underlying left fibration of `U` (Kerodon, Ex. 5.3.3.21, tag 036Q; §1.3.10). Dually the cartesian form of §4.2.11 is
 a cartesian fibration. Moreover, if `α : F → G` is a natural transformation of diagrams of ∞-categories such that
 every `α_C` is an isofibration, then `N^F(C) → N^G(C)` is an isofibration of ∞-categories (HTT, Lemma 3.2.5.11 (3),
@@ -2258,16 +2264,16 @@ and §2.2.3 applied over each simplex gives that the maps of fibers `α_C` are e
 
 **4.2.19.** Prove that the weighted nerve realizes a strict diagram as a transport representation (Kerodon, Rem.
 5.3.3.22, tag 026C). Let `F : C ⥤ SSet` be a diagram of ∞-categories and `U : N^F(C) → N(C)` the cocartesian
-fibration of §4.2.16. Then the homotopy transport representation `hTr_{N^F(C)/N(C)} : C → hQCat` (§3.3.2, with `h
-N(C) ≅ C`) is canonically isomorphic to the composite of `F` with the quotient functor to `hQCat`: for every
+fibration of §4.2.16. Then the homotopy transport representation `hTr_{N^F(C)/N(C)} : C → hQCat` (§3.3.2, with
+`h N(C) ≅ C`) is canonically isomorphic to the composite of `F` with the quotient functor to `hQCat`: for every
 morphism `f : C → D`, the functor `F(f)` is given by covariant transport along `f`. The route: §4.2.13 and §3.2.10.
 
 *Needs:* §3.2.10, §3.3.2, §4.2.13, §4.2.16.
 
 **4.2.20.** Construct the left adjoint of the weighted nerve and prove its universal property (Kerodon, Not.
 5.3.3.23, tag 036R; Prop. 5.3.3.24, tag 036S; Cor. 5.3.3.25, tag 036T; Variant 5.3.3.26, tag 036U; HTT, Rem.
-3.2.5.5, p. 196). For `U : E → N(C)` let `G_E : C ⥤ SSet` be `C ↦ N(C_{/C}) ×_{N(C)} E`. The map `u_E : E →
-N^{G_E}(C)` over `N(C)` sends an `n`-simplex `σ` over `C₀ → ⋯ → C_n` to the pair `(U(σ), τ)` where `τ_m` is the
+3.2.5.5, p. 196). For `U : E → N(C)` let `G_E : C ⥤ SSet` be `C ↦ N(C_{/C}) ×_{N(C)} E`. The map `u_E : E → N^{G_E}(C)`
+over `N(C)` sends an `n`-simplex `σ` over `C₀ → ⋯ → C_n` to the pair `(U(σ), τ)` where `τ_m` is the
 `m`-simplex of `G_E(C_m)` formed by the simplex `C₀ → ⋯ → C_m = C_m` of `N(C_{/C_m})` and the initial face of `σ`.
 For every `F : C ⥤ SSet`, precomposition with `u_E` is a bijection `Hom(G_E, F) → Hom_{/N(C)}(E, N^F(C))`, and an
 isomorphism of simplicial sets `Hom_{Fun(C, SSet)}(G_E, F)_• → Fun_{/N(C)}(E, N^F(C))`. Hence `E ↦ G_E` is left
@@ -2304,8 +2310,8 @@ InfinityCategoryFoundations §7.3 (tag 01E8), §7.10 (tag 033Z).
 **4.3.2.** Construct the universal scaffold (Kerodon, Constr. 5.3.4.7, tag 026D; Prop. 5.3.4.8, tag 0370; Cor.
 5.3.4.9, tag 0371). Let `U : E → N(C)` be a cocartesian fibration. The map `λ_u : holim→(sTr_{E/C}) → E` sends an
 `n`-simplex `(σ, τ)`, with `σ = (C₀ → ⋯ → C_n)` and `τ : Δ[n] × N(C_{C₀/}) → E` an `n`-simplex of `sTr_{E/C}(C₀)`
-(§4.1.10), to the composite of `(id, σ̃) : Δ[n] → Δ[n] × N(C_{C₀/})` with `τ`, where `σ̃` is the simplex `id_{C₀} →
-(C₀ → C₁) → ⋯ → (C₀ → C_n)` of `N(C_{C₀/})`. Then `λ_u` is a scaffold; it is the map corresponding under §4.2.8 (b)
+(§4.1.10), to the composite of `(id, σ̃) : Δ[n] → Δ[n] × N(C_{C₀/})` with `τ`, where `σ̃` is the simplex
+`id_{C₀} → (C₀ → C₁) → ⋯ → (C₀ → C_n)` of `N(C_{C₀/})`. Then `λ_u` is a scaffold; it is the map corresponding under §4.2.8 (b)
 to the inclusion `sTr_{E/C} ⊆ wTr_{E/C}`. In particular every cocartesian fibration over `N(C)` admits a scaffold
 from a diagram of ∞-categories. The route: a horizontal edge is carried to the image of an edge of `N(C_{C/})`
 under a map preserving cocartesian edges; on fibers `λ_u` is evaluation at `id_C`, a trivial Kan fibration
@@ -2314,17 +2320,17 @@ under a map preserving cocartesian edges; on fibers `λ_u` is evaluation at `id_
 *Needs:* §4.1.10, §4.1.11, §4.2.8, §4.3.1.
 
 **4.3.3.** Prove the universality of the universal scaffold (Kerodon, Rem. 5.3.4.10, tag 0372). Let `U : E → N(C)`
-be a cocartesian fibration and `F : C ⥤ SSet` a diagram. Under the bijection of §4.2.8 (b) between morphisms `λ :
-holim→(F) → E` over `N(C)` and natural transformations `α : F → wTr_{E/C}`, the map `λ` satisfies condition (1) of
-§4.3.1 if and only if `α` factors through `sTr_{E/C}`, and then `λ` is a scaffold if and only if `α : F →
-sTr_{E/C}` is a levelwise categorical equivalence; the scaffold attached to `α` is `λ_u ∘ holim→(α)`. The route:
+be a cocartesian fibration and `F : C ⥤ SSet` a diagram. Under the bijection of §4.2.8 (b) between morphisms
+`λ : holim→(F) → E` over `N(C)` and natural transformations `α : F → wTr_{E/C}`, the map `λ` satisfies condition (1) of
+§4.3.1 if and only if `α` factors through `sTr_{E/C}`, and then `λ` is a scaffold if and only if `α : F → sTr_{E/C}`
+is a levelwise categorical equivalence; the scaffold attached to `α` is `λ_u ∘ holim→(α)`. The route:
 unwind §4.2.7; the fiber of `λ` over `C` is `α_C` followed by evaluation at `id_C`, which is a trivial Kan
 fibration (§4.1.11).
 
 *Needs:* §4.1.10, §4.1.11, §4.2.7, §4.2.8, §4.3.1, §4.3.2.
 
-**4.3.4.** Construct the taut scaffold (Kerodon, Constr. 5.3.4.11, tag 0373). For `F : C ⥤ SSet`, the map `λ_t :
-holim→(F) → N^F(C)` sends `(σ, τ)`, with `τ` an `n`-simplex of `F(C₀)`, to `(σ, (τ_i)_{0 ≤ i ≤ n})` where `τ_i` is
+**4.3.4.** Construct the taut scaffold (Kerodon, Constr. 5.3.4.11, tag 0373). For `F : C ⥤ SSet`, the map
+`λ_t : holim→(F) → N^F(C)` sends `(σ, τ)`, with `τ` an `n`-simplex of `F(C₀)`, to `(σ, (τ_i)_{0 ≤ i ≤ n})` where `τ_i` is
 the image in `F(C_i)` of the restriction of `τ` to the initial face `Δ[i] ⊆ Δ[n]`. API:
 - `λ_t` commutes with the projections to `N(C)` (Kerodon, Rem. 5.3.4.12, tag 0374) and is natural in `F`;
 - for `C = [0]` it is the identity of `F(0)` (Kerodon, Ex. 5.3.4.13, tag 0375); it is compatible with base change
@@ -2381,8 +2387,8 @@ direction (Kerodon, Warning 5.3.5.5, tag 037N; see Examples).
 → E` a morphism over `N(C)`. The following are equivalent: (1) `U` is a cocartesian fibration and `λ` is a
 scaffold; (2) `λ` is a categorical equivalence of simplicial sets. The route (Kerodon's): (1) ⇒ (2) is detected on
 simplices of `N(C)` (Part InfinityCategoryFoundations §13.3, tag 023D), which reduces to `C = [n]`; induct on `n`:
-with `S = N({1 < ⋯ < n})`, the pushout of §4.2.4 exhibits `holim→(F)` as obtained from `(Δ[1] × F(0)) ⨿_{{1} ×
-F(0)} holim→(F|_S)` by a pushout of `(Δ[1] ⨿_{{1}} S) × F(0) ⊆ Δ[n] × F(0)`, which is inner anodyne (Part
+with `S = N({1 < ⋯ < n})`, the pushout of §4.2.4 exhibits `holim→(F)` as obtained from
+`(Δ[1] × F(0)) ⨿_{{1} × F(0)} holim→(F|_S)` by a pushout of `(Δ[1] ⨿_{{1}} S) × F(0) ⊆ Δ[n] × F(0)`, which is inner anodyne (Part
 InfinityCategoryFoundations §5.6, tag 0235; §5.2, tag 00J8; Tau Ceti
 `SSet.join.leftAnodyneExtensions_map_id_stdSimplex_zero`, Kerodon tag 0196), and the restricted map is a
 categorical equivalence by §3.2.14 applied to the cocartesian fibration `E → Δ[n] → Δ[1]` and the inductive
@@ -2394,8 +2400,8 @@ holim→(F) → E′` (§4.3.5), extend it along `λ` to a functor `E → E′` 
 §8.2 (tag 033V), §7.10 (tag 033Z), §13.3 (tag 023D).
 
 **4.3.10.** Prove that the universal and the taut scaffolds are categorical equivalences (Kerodon, Cor. 5.3.5.8, tag
-037R; Cor. 5.3.5.9, tag 037S). (a) For a cocartesian fibration `U : E → N(C)` the universal scaffold `λ_u :
-holim→(sTr_{E/C}) → E` is a categorical equivalence. (b) For every diagram `F : C ⥤ SSet` of simplicial sets the
+037R; Cor. 5.3.5.9, tag 037S). (a) For a cocartesian fibration `U : E → N(C)` the universal scaffold
+`λ_u : holim→(sTr_{E/C}) → E` is a categorical equivalence. (b) For every diagram `F : C ⥤ SSet` of simplicial sets the
 map `λ_t : holim→(F) → N^F(C)` is a categorical equivalence. The route: (a) §4.3.9 and §4.3.2. (b) for a diagram of
 ∞-categories, §4.3.9 and §4.3.5; in general choose a levelwise inner anodyne `F → F′` to a diagram of ∞-categories
 and use naturality of `λ_t` with §4.2.6 and §4.2.18.
@@ -2418,8 +2424,8 @@ while §4.3.5 (c) gives `F₁ → sTr_{N^{F₁}(C)/C}`.
 tag 037P). The construction `F ↦ N^F(C)` induces a bijection from the set of levelwise equivalence classes of
 diagrams of ∞-categories `C ⥤ SSet.{u}` to the set of equivalence classes of cocartesian fibrations `E → N(C)` with
 `E` in `SSet.{u}`; the inverse sends the class of `U : E → N(C)` to the class of `sTr_{E/C}`. The route
-(Kerodon's): the map is well defined and injective by §4.3.11. For `U : E → N(C)` put `F = sTr_{E/C}`; the maps `λ_u
-: holim→(F) → E` and `λ_t : holim→(F) → N^F(C)` are categorical equivalences (§4.3.10); since `U` is an isofibration
+(Kerodon's): the map is well defined and injective by §4.3.11. For `U : E → N(C)` put `F = sTr_{E/C}`; the maps
+`λ_u : holim→(F) → E` and `λ_t : holim→(F) → N^F(C)` are categorical equivalences (§4.3.10); since `U` is an isofibration
 over `N(C)`, `λ_u` extends along `λ_t` up to isomorphism to a functor `N^F(C) → E` over `N(C)` (Part
 InfinityCategoryFoundations §8.2, tag 033V), which is a categorical equivalence between isofibrations over `N(C)`,
 hence an equivalence of inner fibrations (§2.3.2).
@@ -2436,18 +2442,20 @@ categorical equivalence (§4.3.10); apply Part InfinityCategoryFoundations §8.2
 
 *Needs:* §4.0.1, §4.1.1, §4.1.10, §4.2.8, §4.3.10; Part InfinityCategoryFoundations §8.2 (tag 033V).
 
-**4.3.14.** Prove the comparison for maps preserving cocartesian edges (Kerodon, Cor. 5.3.5.12, tag 037V). Let `U :
-E → N(C)` and `U′ : E′ → N(C)` be cocartesian fibrations. Then the tautological map `Fun^{CCart}_{/N(C)}(E, E′) →
-Hom(sTr_{E/C}, sTr_{E′/C})_•` is an equivalence of ∞-categories. The route: both sides are replete full
+**4.3.14.** Prove the comparison for maps preserving cocartesian edges (Kerodon, Cor. 5.3.5.12, tag 037V). Let
+`U : E → N(C)` and `U′ : E′ → N(C)` be cocartesian fibrations. Then the tautological map
+`Fun^{CCart}_{/N(C)}(E, E′) → Hom(sTr_{E/C}, sTr_{E′/C})_•` is an equivalence of ∞-categories. The route: both sides are replete full
 subcategories of the two sides of §4.3.13 which correspond to each other by §4.3.3 and §4.1.13; apply Part
 InfinityCategoryFoundations §8.2 (tag 01HJ).
 
 *Needs:* §4.1.2, §4.1.13, §4.3.3, §4.3.13; Part InfinityCategoryFoundations §7.1 (tag 01EX), §8.2 (tag 01HJ).
 
-**4.3.15.** Prove the Quillen equivalences between diagrams of spaces and left fibrations (Kerodon, Rem. 5.3.0.2, tag
-035C; HTT, Prop. 3.2.5.18, p. 203). Let `C` be a small category, `Fun(C, SSet)` with the projective model structure
-induced by the Kan–Quillen model structure, and `Over N(C)` with the covariant model structure. (a) The adjunction
-`holim→ ⊣ wTr` of §4.2.8 (c) is a Quillen equivalence. (b) The adjunction `(E ↦ G_E) ⊣ (F ↦ N^F(C))` of §4.2.20 is a
+**4.3.15.** Prove the Quillen equivalences between diagrams of spaces and left fibrations (Heuts–Moerdijk, Thm C, for
+(a); HTT, Prop. 3.2.5.18 (1), p. 203, for (b); Kerodon, Rem. 5.3.0.2, tag 035C, states the correspondence between left
+fibrations over `N(C)` and diagrams of Kan complexes without model structures). Let `C` be a small category,
+`Fun(C, SSet)` with the projective model structure induced by the Kan–Quillen model structure, and `Over N(C)` with
+the covariant model structure. (a) The adjunction `holim→ ⊣ wTr` of §4.2.8 (c) is a Quillen equivalence. (b) The
+adjunction `(E ↦ G_E) ⊣ (F ↦ N^F(C))` of §4.2.20 is a
 Quillen equivalence. The route: (a) the adjunction is Quillen by §4.2.9. For a left fibration `E → N(C)`, evaluation
 at `id_C` is a trivial Kan fibration `wTr_{E/C}(C) → E_C` (§4.1.11, where `sTr = wTr` for left fibrations), so `wTr`
 detects weak equivalences between fibrant objects by the fiberwise criterion for covariant equivalences (Part
@@ -2509,8 +2517,9 @@ anodyne maps, left and right fibrations, left and right anodyne maps and slices 
 isofibrations of ∞-categories, natural isomorphisms, categorical equivalences and isofibrations of simplicial sets
 (§7.1, §7.2, §7.3), the Joyal model structure (§7.6, §7.6.1), `hQCat` (§7.9), further properties of categorical
 equivalences (§7.10), categorical pullback and pushout squares and isofibrant diagrams (§8.2, §8.3), the covariant
-model structure, its comparison over `Δ[0]`, the fiberwise criterion, pushforward, the smoothness of right
-fibrations and the comparison with the sliced Joyal structure (§9.1.5, §9.1.7, §9.2.3, §9.4.1, §9.4.4, §9.6.1),
+model structure, its comparison over `Δ[0]`, the fiberwise criterion, pushforward, the stability of left anodyne
+maps under pullback along right fibrations and the comparison with the sliced Joyal structure (§9.1.5, §9.1.7,
+§9.2.3, §9.4.1, §9.4.4, §9.6.1),
 initial objects (§11.3), `(n, 1)`-categories and `n`-categorical fibrations (§13.1, §13.2) and the detection of
 categorical equivalences on simplices (§13.3).
 
@@ -2577,15 +2586,19 @@ generator; hence `sSet⁺` and its slices `sSet⁺/B⁺` satisfy Mathlib's `IsLo
 are the library's (`MarkedSSet.limitCone`, `MarkedSSet.colimitCocone`, `MarkedSSet.mem_marked_iff_of_isColimit`).
 The route: `sSet⁺` is equivalent to the full subcategory of presheaves on the category obtained from the simplex
 category by adjoining an object `[1]⁺` with maps `[1] → [1]⁺ → [0]` composing to the degeneracy, consisting of the
-presheaves `F` for which `F([1]⁺) → F([1])` is injective. The presheaf category is locally finitely presentable
-(ModelCategoryTheory, Part AccessibleLimits §7.1.4). The subcategory is reflective and closed under filtered
-colimits, so its inclusion is a fully faithful right adjoint which is `ℵ₀`-accessible, and Mathlib's
+presheaves `F` for which `F([1]⁺) → F([1])` is injective. The presheaf category is locally finitely presentable: it
+is locally presentable by ModelCategoryTheory, Part AccessibleLimits §7.1.4, and Mathlib's instances of
+`IsCardinalLocallyPresentable` for `Type` and for functor categories out of an essentially small category into a
+locally `κ`-presentable category with pullbacks give the rank `κ = ℵ₀`. The subcategory is reflective and closed
+under filtered colimits, so its inclusion is a fully faithful right adjoint which is `ℵ₀`-accessible, and Mathlib's
 `CategoryTheory.Adjunction.isCardinalLocallyPresentable` at `κ = ℵ₀` makes the subcategory locally finitely
 presentable. Slices of locally presentable categories are locally presentable.
 
 *Needs:* Tau Ceti `MarkedSSet.limitCone`, `MarkedSSet.colimitCocone`, `MarkedSSet.mem_marked_iff_of_isColimit`;
 Mathlib `IsLocallyPresentable`, `IsCardinalPresentable`, `CategoryTheory.Adjunction.isCardinalLocallyPresentable`,
-`CategoryTheory.Functor.IsCardinalAccessible`; ModelCategoryTheory, Part AccessibleLimits §7.1.4.
+`CategoryTheory.Functor.IsCardinalAccessible`, the `IsCardinalLocallyPresentable` instances of
+`Mathlib/CategoryTheory/Presentable/Type.lean` and `Mathlib/CategoryTheory/Presentable/Presheaf.lean`;
+ModelCategoryTheory, Part AccessibleLimits §7.1.4.
 
 **5.1.4.** Prove that `sSet⁺` is cartesian closed and locally cartesian closed, and define the relative marked
 mapping objects (HTT, §3.1.3, p. 154; Nguyen, 4.20). For every morphism `f : A⁺ → B⁺` the pullback functor `f^* :
@@ -2629,8 +2642,8 @@ set `MarkedSSet.ofEdges X E` with `E` the set of `p`-cocartesian edges (HTT, Def
 Nguyen, 4.24). The definition makes sense for every morphism and is used for inner fibrations; the suggested Lean
 form `naturalMarking` takes any morphism. The notation depends on `p`. The cartesian marking, with `E` the
 `p`-cartesian edges, is written `X^♮` in statements about cartesian fibrations and is exchanged with the cocartesian
-marking by `(−)ᵒᵖ`. API: `X^♮ → S^♯` is a morphism of `sSet⁺`; base change: for a cocartesian fibration `p` and `f :
-S' → S`, `(S' ×_S X)^♮ = S'^♯ ×_{S^♯} X^♮` (§1.3.3); for `S = Δ[0]` and `X` an ∞-category, the marked edges
+marking by `(−)ᵒᵖ`. API: `X^♮ → S^♯` is a morphism of `sSet⁺`; base change: for a cocartesian fibration `p` and
+`f : S' → S`, `(S' ×_S X)^♮ = S'^♯ ×_{S^♯} X^♮` (§1.3.3); for `S = Δ[0]` and `X` an ∞-category, the marked edges
 of `X^♮` are the isomorphisms (§1.1.3); for a left fibration `p`, `X^♮ = X^♯` (§1.3.9); for a
 morphism `F : X → Y` of cocartesian fibrations over `S`, `F` is a morphism `X^♮ → Y^♮` if and only if it carries
 cocartesian edges to cocartesian edges.
@@ -2716,8 +2729,8 @@ opposites (HTT, Def. 3.1.1.1, p. 147; Prop. 3.1.1.5, p. 148; Prop. 3.1.1.6, p. 1
 against `MarkedSSet.markedAnodyneGenerators` if and only if it satisfies the conditions of §5.2.5 for marked right
 fibrations; (b) hence `MarkedSSet.markedAnodyneExtensions` is the class of marked right anodyne extensions; (c) in
 left form, the marked left anodyne extensions are the saturation of (1) `(Λ[n, k])^♭ → (Δ[n])^♭`, `0 < k < n`; (2)
-`(Λ[n, 0], E ∩ Λ[n, 0]) → (Δ[n], E)`, `n > 0`, `E` the degenerate edges together with `Δ^{{0,1}}`; (3) `(Λ[2, 1])^♯
-∪ (Δ[2])^♭ → (Δ[2])^♯`; (4) `K^♭ → K^♯` for `K` a Kan complex (a set of representatives of countable ones
+`(Λ[n, 0], E ∩ Λ[n, 0]) → (Δ[n], E)`, `n > 0`, `E` the degenerate edges together with `Δ^{{0,1}}`; (3)
+`(Λ[2, 1])^♯ ∪ (Δ[2])^♭ → (Δ[2])^♯`; (4) `K^♭ → K^♯` for `K` a Kan complex (a set of representatives of countable ones
 suffices); (d) the maps (2) are cellular in the sense of §5.2.3: each is a retract of its own pushout-product with
 `{0}^♯ → (Δ[1])^♯` (HTT, proof of Prop. 3.1.1.5, with the retraction `r(m, i) = 0` if `(m, i) = (1, 0)` and `r(m,
 i) = m` otherwise). Moreover `(Λ[2, 0])^♯ ∪ (Δ[2])^♭ → (Δ[2])^♯` is marked left anodyne, and `A^♭ → B^♭` is marked
@@ -2812,8 +2825,8 @@ fibration `Z → S`, `Map^♯_S(Y, Z^♮) → Map^♯_S(X, Z^♮)` is a homotopy
 cocartesian fibration `Z → S`, `Map^♭_S(Y, Z^♮) → Map^♭_S(X, Z^♮)` is an equivalence of ∞-categories. The route:
 (2) ⇒ (1) by §5.4.1 (d). (1) ⇒ (2): for a simplicial set `K`, `K^♯ × −` preserves colimits (§5.1.4), cofibrations
 and marked left anodyne extensions (§5.2.4), hence is left Quillen (Part CylinderModelStructures §2.2.4) and
-preserves weak equivalences (Ken Brown, all objects being cofibrant), so `[K, Map^♯_S(Y, Z^♮)] → [K, Map^♯_S(X,
-Z^♮)]` is bijective for all `K`. (2) ⇔ (3): apply (2) to the cocartesian fibrations `Fun(K, Z) ×_{Fun(K, S)} S → S`
+preserves weak equivalences (Ken Brown, all objects being cofibrant), so `[K, Map^♯_S(Y, Z^♮)] → [K, Map^♯_S(X, Z^♮)]`
+is bijective for all `K`. (2) ⇔ (3): apply (2) to the cocartesian fibrations `Fun(K, Z) ×_{Fun(K, S)} S → S`
 (§1.4.4), whose marked mapping ∞-categories are `Fun(K, Map^♭_S(−, Z^♮))`, and use Part
 InfinityCategoryFoundations §7.9 (tag 032X): a functor `F` of ∞-categories is an equivalence if and only if `Fun(K,
 F)^≃` is a homotopy equivalence for every simplicial set `K`.
@@ -2920,8 +2933,8 @@ sliced Joyal structure and with the covariant structure over a base (§6.4). Not
 ### 6.1 Exponentiability and relative exponentials
 
 **6.1.1.** Prove the base change property of homotopy colimits (Kerodon, Lemma 5.3.6.3, tag 025A; Ex. 5.3.6.4, tag
-039E). Let `F : C ⥤ SSet` be a diagram and `f : A → B`, `g : B → N(C)` morphisms of simplicial sets, and `θ_f : A
-×_{N(C)} holim→(F) → B ×_{N(C)} holim→(F)` the induced map. If `f` is right anodyne then `θ_f` is right anodyne,
+039E). Let `F : C ⥤ SSet` be a diagram and `f : A → B`, `g : B → N(C)` morphisms of simplicial sets, and
+`θ_f : A ×_{N(C)} holim→(F) → B ×_{N(C)} holim→(F)` the induced map. If `f` is right anodyne then `θ_f` is right anodyne,
 and if `f` is inner anodyne then `θ_f` is inner anodyne. In particular, if `C` has a final object `C`, the
 inclusion of the fiber `F(C) ⊆ holim→(F)` is right anodyne. The route (Kerodon's): by saturation reduce to `f` a
 horn inclusion `Λ[n, i] ⊆ Δ[n]`, `0 < i ≤ n`, and `C = [n]`; by the iterated pushout of §4.2.4 the map `θ_f` is a
@@ -3000,8 +3013,8 @@ produce the witness, and §6.1.6 to see that its edges are cartesian.
 
 **6.1.8.** Prove the formula for the transport representation of a relative exponential (Kerodon, Cor. 5.3.6.11,
 tag 0474). Let `U : C → B` be a cocartesian fibration and `D` an ∞-category. The contravariant homotopy transport
-representation `(hB)ᵒᵖ → hQCat` of `Fun(C/B, D) → B` (§3.3.6) is the composite of the opposite of `hTr_{C/B} : hB →
-hQCat` with `Fun(−, D) : hQCatᵒᵖ → hQCat`. The route: §6.1.7.
+representation `(hB)ᵒᵖ → hQCat` of `Fun(C/B, D) → B` (§3.3.6) is the composite of the opposite of
+`hTr_{C/B} : hB → hQCat` with `Fun(−, D) : hQCatᵒᵖ → hQCat`. The route: §6.1.7.
 
 *Needs:* §3.3.2, §3.3.6, §6.1.6, §6.1.7.
 
@@ -3028,16 +3041,16 @@ change along `p` is a monomorphism, and apply ModelCategoryTheory, Part Cylinder
 *Needs:* §5.2.8, §5.1.4; ModelCategoryTheory, Part CylinderModelStructures §1.3.4, §3.2.2, §3.3.2.
 
 **6.2.3.** Prove that every cocartesian fibration of simplicial sets is proper and every cartesian fibration is
-smooth with respect to `(Δ[1], ∅)`: the pullback of a right anodyne map along a cocartesian fibration is right
-anodyne, and the pullback of a left anodyne map along a cartesian fibration is left anodyne (Nguyen, Cor. 4.46;
-HTT, Prop. 4.1.2.15, p. 234; Kerodon, Cor. 7.2.3.11, tag 02P7). The route: §6.2.2 for `K^♯ → L^♯` (§5.2.8 (c)) and
-`X^♮ → L^♯`, then §5.2.8 (b).
+smooth, in Nguyen's terminology (HTT calls the first property smooth): the pullback of a right anodyne map along a
+cocartesian fibration is right anodyne, and the pullback of a left anodyne map along a cartesian fibration is left
+anodyne (Nguyen, Cor. 4.46; HTT, Prop. 4.1.2.15, p. 234; Kerodon, Cor. 7.2.3.11, tag 02P7). The route: §6.2.2 for
+`K^♯ → L^♯` (§5.2.8 (c)) and `X^♮ → L^♯`, then §5.2.8 (b).
 
 *Needs:* §6.2.2, §5.2.8, §5.2.6.
 
 **6.2.4.** Prove that in a pullback square of marked simplicial sets with `q : Y⁺ → B⁺` a marked right fibration
-whose underlying map is a right fibration and `i : A⁺ → B⁺` marked left anodyne, the base change `A⁺ ×_{B⁺} Y⁺ →
-Y⁺` of `i` is marked left anodyne; dually with left and right exchanged (Nguyen C, Prop. 2.12). The route (Nguyen
+whose underlying map is a right fibration and `i : A⁺ → B⁺` marked left anodyne, the base change `A⁺ ×_{B⁺} Y⁺ → Y⁺`
+of `i` is marked left anodyne; dually with left and right exchanged (Nguyen C, Prop. 2.12). The route (Nguyen
 C): the class of `i` with this property for all such `q` is saturated, pullback along `q` preserving colimits
 (§5.1.4), so it suffices to treat the generators of §5.2.3. For (B1), (B2) it is §6.2.2. For (A2), `Y` is a Kan
 complex, `Y⁺ = Y^♯`, and the base change is a pushout of `Y^♭ → Y^♯` (§5.2.8 (a)). For (A1), `Y` is an ∞-category
@@ -3080,8 +3093,8 @@ equivalence of cocartesian model structures over `A^♯` and `B^♯`; (b) for ev
 map `(A ×_B Y)^♮ → Y^♮` is marked left anodyne. Dually for the cartesian model structures, cartesian fibrations and
 marked right anodyne maps (Nguyen C, Thm 3.2, Cor. 3.3). The route (Nguyen C). The functor `R i^*` is conservative:
 `i` is bijective on vertices and weak equivalences between fibrant objects are detected on fibers (§5.4.3). For the
-derived unit let `X → A` be a cocartesian fibration and `j : X^♮ → Y^♮` a marked left anodyne map over `i` with `Y
-→ B` a cocartesian fibration; it must be shown that `X_a → Y_{i(a)}` is an equivalence of ∞-categories for every
+derived unit let `X → A` be a cocartesian fibration and `j : X^♮ → Y^♮` a marked left anodyne map over `i` with
+`Y → B` a cocartesian fibration; it must be shown that `X_a → Y_{i(a)}` is an equivalence of ∞-categories for every
 vertex `a`. Factor `{i(a)} → B` as a right anodyne map `{i(a)} → E` followed by a right fibration `E → B`, and put
 `F = A ×_B E`. The map `{a} → F` is right anodyne: it is the derived unit, at the object `{a} → A`, of the Quillen
 equivalence `i_! ⊣ i^*` of contravariant model structures, and a monomorphism into a right fibration over `A` which
@@ -3148,12 +3161,24 @@ Lean forms are `exists_isPullback_coCartesianFibration_of_categoricalEquivalence
 read as `HasCardinalLT` on nondegenerate simplices (Part InfinityCategoryFoundations §14.1.1). The route
 (Cisinski–Nguyen): factor `X^♮ → L^♯` as a marked left anodyne map followed by a marked left fibration `Y′^♮ → L^♯`
 (small object argument); the unit `X^♮ → i^* Y′^♮` is a cocartesian equivalence between fibrant objects by §6.2.8;
-apply §6.2.6. For the smallness clause, when `L` is `κ`-small the small object argument can be run so that `q′` has
-`κ`-small pullbacks to simplices whenever `p` has (Cisinski–Nguyen, proof of Cor. 2.5); the hypothesis on `L` is
-removed by Cisinski–Nguyen, Rem. 3.6, which reduces the statement to lifting problems against trivial cofibrations
-between countable simplicial sets.
+apply §6.2.6. For the smallness clause, when `L` is `κ`-small the small object argument can be run so that `Y′ → L`
+has `κ`-small pullbacks to simplices whenever `p` has (Cisinski–Nguyen, proof of Cor. 2.5). For an arbitrary `L`,
+choose an inner anodyne map `L → L′` to an ∞-category. Then `K → L′` is a monomorphism and a categorical equivalence
+into an ∞-category, hence a categorical anodyne extension (Part InfinityCategoryFoundations §7.6.2), hence a retract,
+in the category of arrows, of a transfinite composite of pushouts of coproducts of the generators of Part
+InfinityCategoryFoundations §7.4.4 (Mathlib's `MorphismProperty.llp_rlp_of_hasSmallObjectArgument`). These generators
+are monomorphisms and categorical equivalences (Part InfinityCategoryFoundations §7.6.2) with countable, hence
+`κ`-small, targets. Cocartesian fibrations whose pullbacks to simplices are `κ`-small extend, keeping that property,
+along each map of this construction: along a coproduct `A → B` of generators summand by summand, by the case of a
+`κ`-small base; along its pushout `K₀ → K₀ ⊔_A B` by extending the restriction to `A` over `B` and gluing, where a
+levelwise check (the pushout is `K₀` together with the simplices of `B` outside `A`) shows that the glued map
+restricts to the two given ones, and §1.3.4 shows that it is a cocartesian fibration, every simplex of `K₀ ⊔_A B`
+factoring through `K₀` or through `B`; along a transfinite composite by taking the union, again with §1.3.4; and
+along a retract `K → L′` of `K₁ → L₁` by pulling `p` back along the retraction `K₁ → K`, extending over `L₁` and
+pulling the result back along `L′ → L₁`. Pulling the extension over `L′` back to `L` gives `q`.
 
-*Needs:* §5.3.2, §6.2.6, §6.2.8; Part InfinityCategoryFoundations §7.3 (tag 01E8), §14.1 (tag 03S2).
+*Needs:* §1.3.4, §5.3.2, §6.2.6, §6.2.8; Part InfinityCategoryFoundations §7.3 (tag 01E8), §7.4.4, §7.6.2, §14.1
+(tag 03S2); Mathlib `MorphismProperty.llp_rlp_of_hasSmallObjectArgument`.
 
 **6.3.2.** Prove that every cocartesian fibration is a pullback of a cocartesian fibration of ∞-categories
 (Kerodon, Cor. 5.6.7.3, tag 029F; Rem. 5.6.7.4, tag 02LR). Let `U₀ : E₀ → C₀` be a cocartesian fibration of
@@ -3283,8 +3308,10 @@ fibrations and equivalences over a base (§2.1, §2.3), transport, relative join
 (§3.1, §3.2, §3.3), the homotopy colimit and scaffolds (§4.2, §4.3) and the marked model structures (§5.1 to §5.5).
 From Part InfinityCategoryFoundations it uses inner anodyne maps (§5.2), left and right anodyne maps and the
 factorization into a right anodyne map and a right fibration (§5.4), natural isomorphisms (§7.2), categorical
-equivalences and isofibrations of simplicial sets (§7.3), the Joyal model structure, its left properness and the
-characterization of categorical equivalences (§7.6, §7.6.1, §7.6.5), function complexes (§7.7), categorical
+equivalences and isofibrations of simplicial sets (§7.3), the countable generators of the categorical anodyne
+extensions and their identification with the monic categorical equivalences into ∞-categories (§7.4.4, §7.6.2), the
+Joyal model structure, its left properness and the characterization of categorical equivalences (§7.6, §7.6.1,
+§7.6.5), function complexes (§7.7), categorical
 pullback squares, isofibrant diagrams and exponentiable morphisms (§8.2, §8.3), the contravariant and covariant
 model structures, their characterization of weak equivalences by mapping spaces and their invariance under
 categorical equivalence (§9.1.4, §9.1.5, §9.2.2, §9.5.4), initial objects (§11.3), the detection of categorical
@@ -3387,9 +3414,9 @@ covering map (Part InfinityCategoryFoundations §5.3, tag 022U); `V` is bijectiv
 (tags 022U, 022V, 022Z).
 
 **7.2.2.** Prove the classification of left covering maps (Kerodon, Cor. 5.2.7.3, tag 027W). Let `C` be a
-simplicial set and `LCov_C` the full subcategory of `Over C` (in `SSet.{u}`) on the left covering maps. Then `(U :
-E → C) ↦ hTr_{E/C}` is an equivalence of categories `LCov_C ≃ Fun(hC, Set)`, with quasi-inverse `F ↦ C
-×_{nerve(hC)} nerve(F.Elements)`. Dually, right covering maps over `C` are classified by `Fun((hC)ᵒᵖ, Set)`. The
+simplicial set and `LCov_C` the full subcategory of `Over C` (in `SSet.{u}`) on the left covering maps. Then
+`(U : E → C) ↦ hTr_{E/C}` is an equivalence of categories `LCov_C ≃ Fun(hC, Set)`, with quasi-inverse
+`F ↦ C ×_{nerve(hC)} nerve(F.Elements)`. Dually, right covering maps over `C` are classified by `Fun((hC)ᵒᵖ, Set)`. The
 route: §7.2.1 gives the isomorphism of one composite with the identity; the other composite is the identity up to
 natural isomorphism by §7.1.2 and base change (§3.3.5, §3.3.4).
 
@@ -3488,8 +3515,8 @@ parametrized covariant transport if and only if it is isomorphic to `F` as an ob
 
 **7.3.3.** Prove that parametrized transport is functorial in the fibration (Kerodon, Remark 5.2.8.5, tag 02RR).
 Let `G : E → E′` be a map over `Ḡ : C → C′` between cocartesian fibrations `U`, `U′` which carries `U`-cocartesian
-edges to `U′`-cocartesian edges, let `C`, `D` be vertices of `C` with images `C′`, `D′`, `φ : Hom_C(C, D) →
-Hom_{C′}(C′, D′)` the induced map, and `F`, `F′` maps given by parametrized covariant transport for `U`, `U′`. Then
+edges to `U′`-cocartesian edges, let `C`, `D` be vertices of `C` with images `C′`, `D′`, `φ : Hom_C(C, D) → Hom_{C′}(C′, D′)`
+the induced map, and `F`, `F′` maps given by parametrized covariant transport for `U`, `U′`. Then
 `G_D ∘ F` and `F′ ∘ (φ × G_C)` are isomorphic as objects of `Fun(Hom_C(C, D) × E_C, E′_{D′})`. The route: both are
 ends of `U′`-cocartesian lifts of the same homotopy with the same initial value; apply the uniqueness clause of
 §3.1.5.
@@ -3572,8 +3599,8 @@ enriched functors when the square is a pullback. The route: §7.3.3.
 
 **7.3.10.** Construct the enriched homotopy transport representation of a cartesian fibration (Kerodon, Variant
 5.2.8.12, tag 02GX). Let `U : E → C` be a cartesian fibration of ∞-categories. There is a unique `hKan`-enriched
-functor `hTr_{E/C} : (hC)ᵒᵖ → hQCat` with `hTr_{E/C}(C) = E_C` and whose map on morphism objects `Hom_C(C, D) →
-Fun(E_D, E_C)^≃` is given by parametrized contravariant transport (§7.3.4). Its underlying functor is that of
+functor `hTr_{E/C} : (hC)ᵒᵖ → hQCat` with `hTr_{E/C}(C) = E_C` and whose map on morphism objects
+`Hom_C(C, D) → Fun(E_D, E_C)^≃` is given by parametrized contravariant transport (§7.3.4). Its underlying functor is that of
 §3.3.6; it takes values in `hKan` when `U` is a right fibration; it corresponds to the enriched representation of
 `Uᵒᵖ` under `A ↦ Aᵒᵖ`. The route: §7.3.8 for `Uᵒᵖ`.
 
@@ -3589,8 +3616,8 @@ the right fibration `C ×⃗_C {D} → C`. The route: §7.3.5.
 
 ### 7.4 Oriented fiber products, path fibrations and cocartesian direct images
 
-For morphisms `F₀ : C₀ → C` and `F₁ : C₁ → C` the oriented fiber product `C₀ ×⃗_C C₁` is `C₀ ×_{Fun({0}, C)}
-Fun(Δ[1], C) ×_{Fun({1}, C)} C₁` (Part InfinityCategoryFoundations §10.3, tag 01KF).
+For morphisms `F₀ : C₀ → C` and `F₁ : C₁ → C` the oriented fiber product `C₀ ×⃗_C C₁` is
+`C₀ ×_{Fun({0}, C)} Fun(Δ[1], C) ×_{Fun({1}, C)} C₁` (Part InfinityCategoryFoundations §10.3, tag 01KF).
 
 **7.4.1.** Prove the criterion for cocartesian edges of arrow objects (Kerodon, Lemma 5.3.7.1, tag 0475). Let `U :
 C → D` be an inner fibration, `e` an edge of `Fun(Δ[1], C)` and `V : Fun(Δ[1], C) = C ×⃗_C C → C ×⃗_D C` the map
@@ -3627,8 +3654,8 @@ id`.
 *Needs:* §1.1.3, §7.4.2.
 
 **7.4.4.** Prove that restriction from a cone is a cocartesian fibration (Kerodon, Cor. 5.3.7.4, tag 06MA; Cor.
-5.3.7.5, tag 02VW). Let `U : E → C` be a cocartesian fibration of ∞-categories and `K` a simplicial set. Then `V :
-Fun(K^◁, E) → Fun(K, E) ×_{Fun(K, C)} Fun(K^◁, C)` is a cocartesian fibration, and a morphism of `Fun(K^◁, E)` is
+5.3.7.5, tag 02VW). Let `U : E → C` be a cocartesian fibration of ∞-categories and `K` a simplicial set. Then
+`V : Fun(K^◁, E) → Fun(K, E) ×_{Fun(K, C)} Fun(K^◁, C)` is a cocartesian fibration, and a morphism of `Fun(K^◁, E)` is
 `V`-cocartesian if and only if its value at the cone point is `U`-cocartesian. In particular for an ∞-category `C`,
 restriction `Fun(K^◁, C) → Fun(K, C)` is a cocartesian fibration whose cocartesian morphisms are those with
 invertible value at the cone point, and `Fun(K^▷, C) → Fun(K, C)` is a cartesian fibration whose cartesian
@@ -3643,8 +3670,8 @@ InfinityCategoryFoundations §7.2 (tag 01F1), §8.2 (tag 01HJ).
 **7.4.5.** Prove that covariant transport for the path fibration is composition (Kerodon, Prop. 5.3.7.7, tag 05PK).
 Let `C` be an ∞-category and `f : X → Y` a morphism. The square formed by the composition functor `C_{/X} → C_{/Y}`
 (Part InfinityCategoryFoundations §5.6, tag 04Q4), the slice diagonal equivalences `C_{/X} → C ×⃗_C {X}` and
-`C_{/Y} → C ×⃗_C {Y}` (Part InfinityCategoryFoundations §10.3, tag 02VT), and the covariant transport functor `f_!
-: C ×⃗_C {X} → C ×⃗_C {Y}` of the cocartesian fibration `ev₁ : Fun(Δ[1], C) → C` commutes up to isomorphism. The
+`C_{/Y} → C ×⃗_C {Y}` (Part InfinityCategoryFoundations §10.3, tag 02VT), and the covariant transport functor
+`f_! : C ×⃗_C {X} → C ×⃗_C {Y}` of the cocartesian fibration `ev₁ : Fun(Δ[1], C) → C` commutes up to isomorphism. The
 route (Kerodon's): both functors are obtained by inverting a trivial Kan fibration, `C_{/f} → C_{/X}` and its
 analogue for `Fun(Δ[1], C) ×⃗_{Fun(Δ[1], C)} {f}`, and the diagonal maps compare the two spans.
 
@@ -3652,19 +3679,19 @@ analogue for `Fun(Δ[1], C) ×⃗_{Fun(Δ[1], C)} {f}`, and the diagonal maps co
 InfinityCategoryFoundations §5.6 (tag 04Q4), §10.3 (tag 02VT).
 
 **7.4.6.** Define direct images and cocartesian direct images (Kerodon, Not. 5.3.7.9, tag 02UH; Rem. 5.3.7.10, tag
-02UJ). Let `U : D → C` and `V : E → D` be morphisms of simplicial sets. The direct image is `Res_{D/C}(E) = C
-×_{Fun(D/C, D)} Fun(D/C, E)`, the fiber product along the section of `Fun(D/C, D) → C` classifying `id_D`; its
+02UJ). Let `U : D → C` and `V : E → D` be morphisms of simplicial sets. The direct image is
+`Res_{D/C}(E) = C ×_{Fun(D/C, D)} Fun(D/C, E)`, the fiber product along the section of `Fun(D/C, D) → C` classifying `id_D`; its
 vertices are pairs `(C, F)` with `F : D_C → E_C` a section of `V_C`. API: for every `C′ → C` there is a natural
 isomorphism `Fun_{/C}(C′, Res_{D/C}(E)) ≅ Fun_{/D}(C′ ×_C D, E)`; the fiber over `C` is `Fun_{/D_C}(D_C, E_C)`. If
 `V` is a cocartesian fibration, `Res^{CCart}_{D/C}(E)` is the full simplicial subset spanned by the pairs `(C, F)`
-with `F` carrying every edge of `D_C` to a `V_C`-cocartesian edge; its fiber over `C` is `Fun^{CCart}_{/D_C}(D_C,
-E_C)` (§4.1.2).
+with `F` carrying every edge of `D_C` to a `V_C`-cocartesian edge; its fiber over `C` is
+`Fun^{CCart}_{/D_C}(D_C, E_C)` (§4.1.2).
 
 *Needs:* §4.1.2; Part InfinityCategoryFoundations §8.3 (tags 046N, 02TP).
 
 **7.4.7.** Prove that direct images are cocartesian fibrations (Kerodon, Prop. 5.3.7.11, tag 02UK). Let `V : E → D`
-be a cocartesian fibration and `U : D → C` a cartesian fibration of simplicial sets. Then: (1) `π : Res_{D/C}(E) →
-C` is a cocartesian fibration; (2) if `e : X → Y` is `π`-cocartesian and `X` lies in `Res^{CCart}_{D/C}(E)`, so
+be a cocartesian fibration and `U : D → C` a cartesian fibration of simplicial sets. Then: (1) `π : Res_{D/C}(E) → C`
+is a cocartesian fibration; (2) if `e : X → Y` is `π`-cocartesian and `X` lies in `Res^{CCart}_{D/C}(E)`, so
 does `Y`; (3) `π` restricts to a cocartesian fibration `Res^{CCart}_{D/C}(E) → C`; (4) an edge of
 `Res^{CCart}_{D/C}(E)` is cocartesian for the restriction if and only if it is `π`-cocartesian. The route
 (Kerodon's): (1) is the dual of §6.1.5 applied to `Fun(D/C, E) → Fun(D/C, D)` and base change; (2) from the
@@ -3943,11 +3970,20 @@ Boundaries with the other Parts of the family:
   `CategoryTheory.ULiftHom`, `CategoryTheory.ULiftHom.equiv`, `CategoryTheory.uliftFunctor`.
 - `HomotopicalAlgebra.ModelCategory` with its slice structure and Whitehead's theorem for fibrant and cofibrant
   objects; `HasSmallObjectArgument`, `MorphismProperty.llp`, `MorphismProperty.rlp`, `IsLocallyPresentable`,
-  `IsCardinalPresentable`.
+  `IsCardinalPresentable`; `MorphismProperty.llp_rlp_of_hasSmallObjectArgument`
+  (`Mathlib/CategoryTheory/SmallObject/Basic.lean`), used in §6.3.1. Check: for a set `I` with
+  `HasSmallObjectArgument`, `I.rlp.llp` is the class of retracts, in the category of arrows, of transfinite
+  composites of pushouts of coproducts of maps of `I`.
 - `CategoryTheory.Adjunction.isCardinalLocallyPresentable`, `CategoryTheory.Functor.IsCardinalAccessible`
   (`Mathlib/CategoryTheory/Presentable/Adjunction.lean`, `Basic.lean`), used in §5.1.3. Check: for an adjunction
   `F ⊣ G` with `G : D ⥤ C` fully faithful and `κ`-accessible, `κ` regular, `D` is locally `κ`-presentable when `C`
   is; for `κ = ℵ₀` (`Cardinal.fact_isRegular_aleph0`), `κ`-accessible means preserving filtered colimits.
+- The instances of `IsCardinalLocallyPresentable` for `Type u` and, for an essentially small category `C` and a
+  locally `κ`-presentable `A` with pullbacks, for `C ⥤ A` (`Mathlib/CategoryTheory/Presentable/Type.lean`,
+  `Presheaf.lean`), used at `κ = ℵ₀` in §5.1.3.
+- `CategoryTheory.Limits.pushout.desc` and the inclusions `SSet.ι₀`, `SSet.ι₁ : X ⟶ X ⊗ Δ[1]` at the vertices `0`
+  and `1` (`Mathlib/AlgebraicTopology/SimplicialSet/Monoidal.lean`), used for the comparison maps out of mapping
+  cylinders in §3.2.14 and §3.2.15.
 
 ### From Tau Ceti
 
@@ -4101,9 +4137,11 @@ label for statements without a Kerodon tag; each use in the text quotes the tags
   J-fibrations to an ∞-category are the isofibrations of ∞-categories (§7.5.1; Cisinski, Rem. 3.3.4, Prop. 3.3.5, Thm
   3.5.11); the Joyal model structure, whose cofibrations are the monomorphisms, weak equivalences the categorical
   equivalences and fibrations the isofibrations of simplicial sets, and which is left proper (§7.6.1, §7.6.3;
-  Cisinski, Thm 3.6.1); the characterization of the categorical equivalences as the smallest class with the
-  two-out-of-three property containing the inner anodyne maps and the trivial Kan fibrations (§7.6.5; Cisinski, Prop.
-  3.6.2); the pushout-product property, which makes the Joyal model structure cartesian (§7.7.2; Cisinski, Cor.
+  Cisinski, Thm 3.6.1); that categorical anodyne extensions are monomorphisms and categorical equivalences, and that a
+  monomorphism into an ∞-category is a categorical anodyne extension if and only if it is a categorical equivalence
+  (§7.6.2); the characterization of the categorical equivalences as the smallest class with the two-out-of-three
+  property containing the inner anodyne maps and the trivial Kan fibrations (§7.6.5; Cisinski, Prop. 3.6.2); the
+  pushout-product property, which makes the Joyal model structure cartesian (§7.7.2; Cisinski, Cor.
   3.6.4).
 - §7.3, §7.6, §7.7, §7.9, §7.10, by tag: equivalences, categorical equivalences and isofibrations of simplicial sets
   (§7.3, tags 01DY, 01E8, 01EE, 01FV, 01FW, 01G0, 01G1); the Joyal model structure, its left properness and the
@@ -4160,3 +4198,5 @@ label for statements without a Kerodon tag; each use in the text quotes the tags
   Thm 3.2, Cor. 3.3, Cor. 3.4, Thm 4.9.
 - **Cisinski–Nguyen.** Denis-Charles Cisinski and Hoang Kim Nguyen, *The universal coCartesian fibration*,
   arXiv:2210.08945. Used: §1 and §2 (Thm 1.11, Lemma 1.13, Thm 1.14, Lemma 2.3, Thm 2.4, Cor. 2.5, Prop. 2.7).
+- **Heuts–Moerdijk.** Gijs Heuts and Ieke Moerdijk, *Left fibrations and homotopy colimits*, arXiv:1308.0704,
+  version 5, whose numbering is used. Used: Thm C (§4.3.15 (a)).

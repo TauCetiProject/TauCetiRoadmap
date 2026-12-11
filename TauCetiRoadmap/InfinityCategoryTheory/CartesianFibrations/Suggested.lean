@@ -36,6 +36,10 @@ Stated here:
   comparison with categorical equivalences (§2.3.2), and the fiberwise criterion for equivalences (§2.3.10);
 * exponentiation (§1.4.4), with the description (2′) of the cocartesian edges, and existence and uniqueness of
   covariant transport (§3.1.6 (1), (2));
+* the classification of mapping cylinders over `Δ[1]` (§3.2.14), with its categorical pushout square read as the
+  comparison map from the pushout being a categorical equivalence, which is equivalent because one leg of the square
+  is a monomorphism (Kerodon, Prop. 4.5.5.11, tag 01FF), and the first statement of §3.2.15: a cocartesian
+  fibration over `Δ[1]` receives a categorical equivalence from the mapping cylinder of its transport functor;
 * the oriented fiber product `C ×⃗_D D` with its projection and diagonal, and its universal property (§7.4.9);
 * minimal inner fibrations (§7.5.1), with a copy of the prototype of minimal ∞-categories of Part
   InfinityCategoryFoundations (its README §8.1.1, §8.1.2), and the existence of minimal models (§7.5.6);
@@ -60,8 +64,8 @@ Not stated, for the reason given in each item:
 * the morphism-space criterion (§1.2.1) and everything involving homotopy pullback squares or the Kan
   complexes `Hom_C(X, Y, Z)`: these are targets of Part InfinityCategoryFoundations (its §2.1, §10.4), in
   neither library;
-* the classification of mapping cylinders (§3.2.14): it needs categorical pushout squares (Part
-  InfinityCategoryFoundations §8.2), in neither library;
+* the clauses of §3.2.15 that compare `M` with the relative join `C ⋆_D D`: the relative join (§3.2.1) is a
+  construction of this roadmap, in neither library;
 * the homotopy transport representation (§3.3.2, §7.3.8): §3.3.2 needs `hQCat` (Part
   InfinityCategoryFoundations §7.9); §7.3.8 also needs the `hKan`-enriched `hQCat` of §7.3.7, a construction of
   this roadmap; neither is in either library;
@@ -273,6 +277,43 @@ theorem exists_coCartesianTransport_functor_eq_iff {X S : SSet.{u}} (p : X ⟶ S
     (∃ T' : CoCartesianTransport p e, T'.functor = F') ↔
       ∃ α : Edge ((SSet.ihomObj₀Equiv _ _).symm T.functor) ((SSet.ihomObj₀Equiv _ _).symm F'),
         α.IsEquivalence := by
+  sorry
+
+/-- README §3.2.14: the classification of mapping cylinders over `Δ[1]` (Kerodon, Thm 5.2.4.1, tag 024N). Let
+`U : M ⟶ Δ[1]` be a functor of ∞-categories with fibers `M₀`, `M₁` over the vertices `0`, `1`, let `F : C ⟶ D` and
+`g : D ⟶ M₁`, and let `h : C × Δ[1] ⟶ M` lie over the projection to `Δ[1]` with `h|_{C × {1}} = g ∘ F`. Since
+`ι₁ : C ⟶ C × Δ[1]` is a monomorphism, the square of the README is a categorical pushout square exactly when the map
+`(C × Δ[1]) ⊔_{C × {1}} D ⟶ M` induced by `h` and `g` is a categorical equivalence (Kerodon, Prop. 4.5.5.11,
+tag 01FF). This holds if and only if `h|_{C × {0}} : C ⟶ M₀` and `g` are categorical equivalences and every edge
+`h|_{{c} × Δ[1]}` is `U`-cocartesian; and then `U` is a cocartesian fibration. -/
+theorem categoricalEquivalences_pushoutDesc_iff {M C D : SSet.{u}} [Quasicategory M] (U : M ⟶ Δ[1])
+    (F : C ⟶ D) (g : D ⟶ (fiber U ((stdSimplex.obj₀Equiv (n := 1)).symm 1) : SSet))
+    (h : C ⊗ Δ[1] ⟶ M) (hU : h ≫ U = CartesianMonoidalCategory.snd C Δ[1])
+    (w : ι₁ ≫ h = F ≫ g ≫ (fiber U ((stdSimplex.obj₀Equiv (n := 1)).symm 1)).ι) :
+    (categoricalEquivalences
+        (pushout.desc (f := ι₁) (g := F) h (g ≫ (fiber U ((stdSimplex.obj₀Equiv (n := 1)).symm 1)).ι) w) ↔
+      categoricalEquivalences (fiber.lift (ι₀ ≫ h) U ((stdSimplex.obj₀Equiv (n := 1)).symm 0)
+          (by rw [Category.assoc, hU, ι₀_snd])) ∧
+        categoricalEquivalences g ∧
+        ∀ c : C _⦋0⦌,
+          (Edge.mk' (yonedaEquiv (CartesianMonoidalCategory.lift (const c) (𝟙 Δ[1]) ≫ h))).IsCoCartesian U) ∧
+    (categoricalEquivalences
+        (pushout.desc (f := ι₁) (g := F) h (g ≫ (fiber U ((stdSimplex.obj₀Equiv (n := 1)).symm 1)).ι) w) →
+      CoCartesianFibration U) := by
+  sorry
+
+/-- README §3.2.15, first statement: a cocartesian fibration over `Δ[1]` is the mapping cylinder of its transport
+functor (Kerodon, Cor. 5.2.4.2, tag 024P). Let `U : M ⟶ Δ[1]` be a cocartesian fibration of ∞-categories with fibers
+`C = M₀` and `D = M₁`, and `T` a covariant transport along the edge `e` of `Δ[1]` from `0` to `1`, which is the
+nondegenerate edge, with functor `F = T.functor` and homotopy `h = T.homotopy`. Then the map
+`(C × Δ[1]) ⊔_{C × {1}} D ⟶ M` induced by `h` and the inclusion of `D` is a categorical equivalence. -/
+theorem categoricalEquivalences_pushoutDesc_coCartesianTransport {M : SSet.{u}} [Quasicategory M]
+    (U : M ⟶ Δ[1]) [CoCartesianFibration U]
+    {e : Edge ((stdSimplex.obj₀Equiv (n := 1)).symm 0) ((stdSimplex.obj₀Equiv (n := 1)).symm 1)}
+    (T : CoCartesianTransport U e) :
+    categoricalEquivalences
+      (pushout.desc (f := ι₁) (g := T.functor) T.homotopy
+        (fiber U ((stdSimplex.obj₀Equiv (n := 1)).symm 1)).ι T.ι₁_homotopy) := by
   sorry
 
 /-! ## Layer 5: Marked simplicial sets and the cocartesian and cartesian model structures -/
