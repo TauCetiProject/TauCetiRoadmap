@@ -1630,6 +1630,10 @@ growth lemma with its consequences for non-divergence operators.
   planar domain by Perron's method; it is `−2π G_Ω` in this roadmap's normalization (Conventions).
   **ConformalMappingPartII** owns Perron's method, the Dirichlet problem and the Green function on
   Riemann surfaces. Neither is consumed here.
+- **RieszPotentialTheory** (Landkof) owns, for the Riesz kernels `|x − y|^{α−n}`, `0 < α < n`,
+  `α ≠ 2`, energy, capacity, equilibrium measures and the Robin-case maximum principles. Its
+  Layers 1–3 also cover `α = 2`, where they restate in the bare normalization the Newtonian theory
+  owned here; it consumes §1.1, and compares §§3.1–3.3, 5.1 and 8.2 in Checks and remarks.
 - **Capacitability.** Tau Ceti has, from revision `f98bd9c3c20` on, Choquet capacities and the
   capacitability of analytic sets
   (`MeasureTheory/Constructions/Polish/Capacitability.lean`), which no roadmap owns; §3.3 consumes
