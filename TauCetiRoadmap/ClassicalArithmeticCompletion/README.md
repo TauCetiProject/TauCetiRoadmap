@@ -4463,6 +4463,85 @@ For the converse apply [Every eventually periodic sequence is automatic](#255-ev
 
 *Needs:* [Cobham’s theorem: independent automatic bases force periodicity](#280-cobhams-theorem-independent-automatic-bases-force-periodicity); [Every eventually periodic sequence is automatic](#255-every-eventually-periodic-sequence-is-automatic).
 
+### 2.82 Mean and variance of the descent number
+
+For n ≥ 1, `Σ_{q=0}^{n−1} q·A(n, q) = n!·(n − 1)/2`, and for n ≥ 2, `Σ_{q=0}^{n−1} (q − (n − 1)/2)²·A(n, q) = n!·(n + 1)/12`, both computed in ℚ. Equivalently, under the uniform probability on Equiv.Perm (Fin n), descentCount has mean (n − 1)/2 for n ≥ 1 and variance (n + 1)/12 for n ≥ 2. In second-moment form, `Σ_{q=0}^{n−1} q²·A(n, q) = n!·(3n² − 5n + 4)/12` for n ≥ 2.
+
+n ≥ 1 for the mean and n ≥ 2 for the variance and the second moment; the sums run over the whole row, since A(n, q) = 0 for q ≥ n ≥ 1 ([Eulerian numbers](#218-eulerian-numbers)).
+
+To prove this, the mean comes from [Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers) (a) and (b): pairing q with n − 1 − q gives `2·Σ_q q·A(n, q) = (n − 1)·Σ_q A(n, q) = (n − 1)·n!`.
+
+For the second moment, descentCount σ is the sum over 0 ≤ i ≤ n − 2 of the indicator of σ(i + 1) < σ(i), so `Σ_σ (descentCount σ)²` counts the triples (σ, i, j) with a descent of σ at i and at j. For i = j there are n!/2 such σ; for |i − j| = 1 the values at the three consecutive positions from min(i, j) must decrease, which leaves n!/6; for |i − j| ≥ 2 the relative orders on the disjoint position pairs {i, i + 1} and {j, j + 1} are independent and uniform, which leaves n!/4. There are n − 1 diagonal pairs, 2(n − 2) adjacent ordered pairs and (n − 2)(n − 3) others, so `Σ_σ (descentCount σ)² = n!·((n − 1)/2 + (n − 2)/3 + (n − 2)(n − 3)/4) = n!·(3n² − 5n + 4)/12`; subtracting `n!·((n − 1)/2)²` gives n!·(n + 1)/12.
+
+**Checks.**
+
+- n = 2, row (1, 1): `Σ q·A = 1 = 2!·1/2` and `Σ (q − 1/2)²·A = 1/2 = 2!·3/12`; the descent number is Bernoulli 1/2, of variance 1/4.
+- n = 3, row (1, 4, 1): `Σ q·A = 6 = 3!·2/2` and `Σ (q − 1)²·A = 2 = 3!·4/12`.
+- n = 4, row (1, 11, 11, 1): `Σ (q − 3/2)²·A = 10 = 4!·5/12` and `Σ q²·A = 64 = 4!·32/12`.
+- The ranges cannot be lowered: at n = 1 the row is (1) and the variance sum is 0, not 1!·2/12; at n = 0 the mean sum is 0, not 0!·(−1)/2.
+
+*Needs:* [Eulerian numbers](#218-eulerian-numbers); [Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers); Mathlib `Fintype.card_perm`.
+
+### 2.83 Log-concave sequences are closed under convolution and reflection
+
+Let a, b : ℤ → ℝ each satisfy: (i) `a_k ≥ 0` for every k; (ii) `a_k = 0` for all but finitely many k; (iii) the support has no internal zero, that is, `a_i ≠ 0` and `a_k ≠ 0` with i < j < k imply `a_j ≠ 0`; (iv) `a_k² ≥ a_{k−1}·a_{k+1}` for every k ∈ ℤ. Then the convolution `(a ∗ b)_k = Σ_{j ∈ ℤ} a_j·b_{k−j}` (a finite sum by (ii)) and the reflection `ǎ_k = a_{−k}` again satisfy (i)–(iv). If moreover a and b are nonzero, with supports {m, …, M} and {m′, …, M′}, then the support of a ∗ b is {m + m′, …, M + M′}.
+
+The zero sequence and sequences supported at one point are allowed; (iii) is a condition on the support only, and (iv) is required at every k ∈ ℤ, including the two ends of the support. The proof below is complete and elementary: it uses only inequalities between finite sums and products of real numbers.
+
+To prove this, the reflection: (i)–(iii) are invariant under k ↦ −k, and (iv) for ǎ at k is (iv) for a at −k.
+
+The convolution: (i), (ii) and the support statement are immediate, every term being nonnegative and, for m + m′ ≤ k ≤ M + M′, some j having m ≤ j ≤ M and m′ ≤ k − j ≤ M′; the support statement gives (iii). For (iv), a nonnegative sequence satisfies (iii) and (iv) exactly when `a_i·a_j ≥ a_{i−1}·a_{j+1}` for all i ≤ j (on the support the ratio `a_{k+1}/a_k` does not increase), that is, when every 2 × 2 minor of the array `(r, s) ↦ a_{r−s}` with increasing rows and increasing columns is nonnegative. The array of a ∗ b is the product of the arrays of a and b, a finite sum in each entry, so by the Cauchy–Binet expansion of its 2 × 2 minors these are nonnegative too; the minor on rows k, k + 1 and columns 0, 1 is `(a ∗ b)_k² − (a ∗ b)_{k−1}·(a ∗ b)_{k+1}`.
+
+**Checks.**
+
+- (1, 2, 1) ∗ (1, 1) = (1, 3, 3, 1), and 3² ≥ 1·3 at both inner places.
+- (iii) cannot be dropped: a = (1, 0, 0, 1) on {0, …, 3} satisfies (i), (ii) and (iv), but a ∗ (1, 1) = (1, 1, 0, 1, 1) has middle term 0 < 1·1.
+- (i) cannot be dropped: (1, −1, 1) satisfies (ii)–(iv), but (1, −1, 1) ∗ (1, 1) = (1, 0, 0, 1) has internal zeros.
+- Reflection fixes the symmetric sequence (1, 2, 1) on {−1, 0, 1} and sends (1, 1) on {0, 1} to (1, 1) on {−1, 0}.
+
+*Needs:* Mathlib `Finset.sum_comm`; Mathlib `Finset.sum_nonneg`.
+
+### 2.84 Support, real zeros and log-concavity of the rows of Eulerian numbers
+
+For n ∈ ℕ: (a) for n ≥ 1, A(n, q) > 0 exactly when q < n, and A(0, q) > 0 exactly when q = 0; (b) for n ≥ 1 the descent polynomial `G_n(x) = Σ_{q=0}^{n−1} A(n, q)·x^q ∈ ℝ[x]` is monic of degree n − 1 and splits over ℝ, with n − 1 distinct roots, all negative; (c) `A(n, q)² ≥ A(n, q − 1)·A(n, q + 1)` for every q ≥ 1.
+
+(c) has no hypothesis on n; by (a) its right side vanishes once q + 1 lies outside the support. The empty permutation gives A(0, 0) = 1, so the row n = 0 is supported on {0}. Stanley's Eulerian polynomial `A_n(x)` of [Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers) is x·G_n(x) for n ≥ 1.
+
+(Richard P. Stanley, [Enumerative Combinatorics, Volume 1, second edition](#richard-p-stanley--enumerative-combinatorics-volume-1-second-edition), Chapter 1, Exercises 1.49 and 1.50(a)–(b), p. 124, with the solutions of 1.49 and 1.50(b), p. 177.) The Eulerian polynomial has only real zeros, and a polynomial with nonnegative coefficients and only real zeros has log-concave coefficients by Newton's inequalities.
+
+To prove this, (a): the vanishing is in [Eulerian numbers](#218-eulerian-numbers); for q < n the permutation of Fin n with i ↦ q − i for i ≤ q and i ↦ i for i > q has its descents exactly at 0, …, q − 1, so A(n, q) ≥ 1.
+
+(b): G_n(0) = A(n, 0) = 1 and the leading coefficient is A(n, n − 1) = A(n, 0) = 1 ([Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers) (b), (e)). Coefficientwise, the recurrence (c) there reads `G_{n+1}(x) = (1 + n·x)·G_n(x) + x·(1 − x)·G_n′(x)`. Induct from G_2(x) = 1 + x: if G_n (n ≥ 2) has simple roots `r_1 < … < r_{n−1} < 0`, then `G_{n+1}(r_i) = r_i·(1 − r_i)·G_n′(r_i)` alternates in sign and is negative at `r_{n−1}`; with `G_{n+1}(0) = 1` and `G_{n+1}` monic of degree n, the intermediate value theorem gives a root in (−∞, r_1), in each `(r_i, r_{i+1})` and in `(r_{n−1}, 0)`, n roots in all.
+
+(c): for n ≤ 1 the row is 1 at q = 0 and 0 elsewhere. For n ≥ 2, (b) gives `G_n(x) = Π_{i=1}^{n−1} (x + ρ_i)` with ρ_i > 0, so the row, extended by zero to ℤ, is the convolution of the n − 1 sequences (ρ_i, 1) on {0, 1}, each of which satisfies (i)–(iv) of [Log-concave sequences are closed under convolution and reflection](#283-log-concave-sequences-are-closed-under-convolution-and-reflection); that result gives (iv) for the row.
+
+**Checks.**
+
+- Row 5 is 1, 26, 66, 26, 1: 26² = 676 ≥ 1·66 and 66² = 4356 ≥ 26·26.
+- G_3(x) = 1 + 4x + x² has the two distinct negative roots −2 ± √3.
+- At n = 0 the support is {0}, not the empty range q < 0, because A(0, 0) = 1.
+- At the right end, A(n, n − 1)² = 1 ≥ A(n, n − 2)·A(n, n) = 0, since A(n, n) = 0 for n ≥ 1.
+
+*Needs:* [Eulerian numbers](#218-eulerian-numbers); [Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers); [Log-concave sequences are closed under convolution and reflection](#283-log-concave-sequences-are-closed-under-convolution-and-reflection); Mathlib `Polynomial.Splits`.
+
+### 2.85 The central limit theorem for descents
+
+For n ≥ 1 let P_n be the uniform probability measure on Equiv.Perm (Fin n) and put `Z_n(σ) = (descentCount σ − (n − 1)/2)/√n ∈ ℝ`. Then, as n → ∞, Z_n converges in law under P_n to the centred normal law of variance 1/12, Mathlib's `gaussianReal 0 (1/12)` (Mathlib's `TendstoInDistribution` along `atTop`, the probability space varying with n). Equivalently, for every real x, `#{σ ∈ Equiv.Perm (Fin n) : descentCount σ ≤ (n − 1)/2 + x·√n}/n! → Φ(√12·x)`, where Φ is the standard normal distribution function.
+
+The normalisation is by √n, not by the standard deviation √((n + 1)/12) of [Mean and variance of the descent number](#282-mean-and-variance-of-the-descent-number); this is why the limit variance is 1/12 rather than 1. The proof below is complete: beyond this layer and Mathlib it uses only the Lindeberg–Feller theorem of MathematicalStatisticsAsymptotic §1.2.
+
+To prove this, for n ≥ 2 write the roots of G_n as −ρ_i with ρ_i > 0 ([Support, real zeros and log-concavity of the rows of Eulerian numbers](#284-support-real-zeros-and-log-concavity-of-the-rows-of-eulerian-numbers) (b)). Since G_n(1) = n! ([Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers) (a)), `G_n(x)/n! = Π_{i=1}^{n−1} (1 − p_i + p_i·x)` with p_i = 1/(1 + ρ_i) ∈ (0, 1). Comparing probability generating functions on {0, …, n − 1}, descentCount under P_n has the law of a sum of n − 1 independent Bernoulli variables `B_{n,i}` of parameters p_i, and by [Mean and variance of the descent number](#282-mean-and-variance-of-the-descent-number), Σ_i p_i = (n − 1)/2 and Σ_i p_i(1 − p_i) = (n + 1)/12.
+
+The summands `Y_{n,i} = (B_{n,i} − p_i)/√n` are independent, centred and bounded by 1/√n, and their variances sum to (n + 1)/(12n) → 1/12. Boundedness makes the Lindeberg sums vanish once n > 1/ε², so the Lindeberg–Feller theorem in dimension one gives `Σ_i Y_{n,i} → N(0, 1/12)` in law, and `Σ_i Y_{n,i}` has the law of Z_n. The distribution-function form follows because the limit law has a continuous distribution function.
+
+**Checks.**
+
+- n = 2: Z_2 = ±1/(2√2), each with probability 1/2; its variance is 1/8 = (n + 1)/(12n).
+- n = 3: G_3(x) = 1 + 4x + x² has roots −2 ± √3, so the parameters are 1/(3 ∓ √3), with sum 1 = (3 − 1)/2 and Σ p_i(1 − p_i) = 1/3 = 4/12.
+- Dividing by √((n + 1)/12) instead of √n gives the standard normal limit; the variance 1/12 belongs to the √n normalisation.
+
+*Needs:* [Mean and variance of the descent number](#282-mean-and-variance-of-the-descent-number); [Support, real zeros and log-concavity of the rows of Eulerian numbers](#284-support-real-zeros-and-log-concavity-of-the-rows-of-eulerian-numbers); [Basic identities of Eulerian numbers](#239-basic-identities-of-eulerian-numbers); MathematicalStatisticsAsymptotic §1.2; Mathlib `ProbabilityTheory.gaussianReal`; Mathlib `TendstoInDistribution`.
+
 ### Examples
 
 The Fibonacci rational series has denominator 1−X−X² and numerator X. Repeated characteristic roots require polynomial coefficients, as the sequence n for (X−1)² shows. Finite-characteristic tests keep Christol separate from characteristic-zero rationality. Every computed value and negative control attached to a result above is part of its required interface.
@@ -4472,6 +4551,7 @@ The Fibonacci rational series has denominator 1−X−X² and numerator X. Repea
 The declarations and supplier layers used by this layer are:
 
 - [TauCetiRoadmap.DiophantineApproximationAndTranscendence, §2.4 `closedFormRecurrence`](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md#24-finite-rank-multiplicative-groups-and-recurrences).
+- [TauCetiRoadmap.MathematicalStatisticsAsymptotic, §1.2 Lindeberg–Feller and the multivariate central limit theorem](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/MathematicalStatisticsAsymptotic/README.md#12-lindebergfeller-and-the-multivariate-central-limit-theorem).
 - Mathlib `AdjoinRoot.minpoly_root`.
 - Mathlib `AdjoinRoot.powerBasis'`.
 - Mathlib `Algebra.leftMulMatrix`.
@@ -4508,6 +4588,8 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `Finset.filter`.
 - Mathlib `Finset.prod`.
 - Mathlib `Finset.prod_filter_mul_prod_filter_not`.
+- Mathlib `Finset.sum_comm`.
+- Mathlib `Finset.sum_nonneg`.
 - Mathlib `Fintype.card_perm`.
 - Mathlib `Fintype.equivFin`.
 - Mathlib `Fintype.exists_ne_map_eq_of_card_lt`.
@@ -4554,6 +4636,7 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `Matrix.of`.
 - Mathlib `Matrix.toLin'`.
 - Mathlib `Matrix.transpose`.
+- Mathlib `MeasureTheory.TendstoInDistribution`.
 - Mathlib `Module.End.hasEigenvalue_iff_isRoot_charpoly`.
 - Mathlib `Multipliable.tendsto_atTop_one`.
 - Mathlib `Nat.IsStrongDvdSequence`.
@@ -4601,6 +4684,7 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `PadicInt.toZModPow`.
 - Mathlib `Polynomial.IsRoot`.
 - Mathlib `Polynomial.Monic`.
+- Mathlib `Polynomial.Splits`.
 - Mathlib `Polynomial.Splits.eq_prod_roots_of_monic`.
 - Mathlib `Polynomial.aeval`.
 - Mathlib `Polynomial.coeToPowerSeries.ringHom`.
@@ -4636,6 +4720,7 @@ The declarations and supplier layers used by this layer are:
 - Mathlib `PowerSeries.map`.
 - Mathlib `PowerSeries.mk`.
 - Mathlib `PowerSeries.sin`.
+- Mathlib `ProbabilityTheory.gaussianReal`.
 - Mathlib `Rat.den_div_eq_of_coprime`.
 - Mathlib `Rat.num_div_den`.
 - Mathlib `Rat.num_div_eq_of_coprime`.
@@ -16905,6 +16990,10 @@ Use `artinMap` with arithmetic Frobenius, the character conductor (Layer 7), and
 ### From TauCetiRoadmap.SchemeAndStackFoundations, §2.22
 
 Use `IsAzumaya.exists_etale_matrix_splitting`: a constant-rank Azumaya algebra of rank d², d>0, has a faithfully flat étale matrix splitting, including the finite-product adapter from a covering family. Section 7.10 descends the determinant and characteristic polynomial along this splitting.
+
+### From TauCetiRoadmap.MathematicalStatisticsAsymptotic, §1.2
+
+Use the multivariate Lindeberg–Feller theorem `TauCetiRoadmap.MathematicalStatisticsAsymptotic.tendstoInDistribution_sum_of_lindeberg`: for each n let `Y_(n,1), …, Y_(n,m_n)` be independent, measurable, centred, square-integrable random vectors in `EuclideanSpace ℝ (Fin k)` on a probability space `(Ω_n, μ_n)` that may vary with n; if the sum over i of their covariance matrices tends to a matrix S and Lindeberg's condition holds, their sum converges in law along `atTop` to the centred Gaussian law of covariance S. Section 2.85 uses it at k = 1, for the n − 1 rescaled centred Bernoulli summands of its proof, with S the 1 × 1 matrix (1/12), and reads the limit on ℝ through the single coordinate as `gaussianReal 0 (1/12)`.
 
 ### Layers 6–7 ownership index
 

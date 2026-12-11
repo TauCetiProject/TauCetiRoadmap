@@ -1173,6 +1173,37 @@ Prove the following laws.
   `F` differs from the filtered-colimit extension of its finite free values, whose derived functor
   is the identity.
 
+### 0.26 Homological edge morphisms and the five-term sequence
+
+Let `C_(p,q)` be a first-quadrant chain double complex in an abelian category, with the spectral
+sequence `E²_(p,q) = H_p(H_q(C)) ⇒ H_(p+q)(Tot C)` of the homological form of §S.1 and the
+filtration `F_p H_n` of `H_n = H_n(Tot C)` induced by `F_p Tot_n`, so that `F_(−1) H_n = 0`,
+`F_n H_n = H_n` and `E^∞_(p,q) ≅ F_p H_(p+q) / F_(p−1) H_(p+q)`. Prove:
+
+- **Edge morphisms.** For every `n ≥ 0` there are morphisms
+  `E²_(0,n) ↠ E^∞_(0,n) ≅ F_0 H_n ↪ H_n` and `H_n ↠ H_n / F_(n−1) H_n ≅ E^∞_(n,0) ↪ E²_(n,0)`,
+  both natural in `C`.
+- **Five-term sequence.** The sequence
+  `H₂(Tot C) → E²_(2,0) → E²_(0,1) → H₁(Tot C) → E²_(1,0) → 0`, whose middle map is
+  `d² : E²_(2,0) → E²_(0,1)` and whose other maps are the edge morphisms, is exact.
+
+Route: since `E^r_(p,q) = 0` for `p < 0` or `q < 0` and `d_r` has bidegree `(−r, r − 1)`, no `d_r`
+with `r ≥ 2` enters `E^r_(n,0)` or leaves `E^r_(0,n)`, so `E^∞_(n,0)` is a subobject of `E²_(n,0)`
+and `E^∞_(0,n)` a quotient of `E²_(0,n)`. Every `d_r` with `r ≥ 2` leaving `(1,0)`, and every one
+with `r ≥ 3` leaving `(2,0)`, lands in a negative column, and the only one entering `(0,1)` is
+`d²` from `(2,0)`; so `E^∞_(1,0) = E²_(1,0)`, `E^∞_(2,0) = ker d²` and `E^∞_(0,1) = coker d²`.
+Splicing these with `0 → F_0 H₁ → H₁ → H₁ / F_0 H₁ → 0` and `H₂ ↠ E^∞_(2,0)` gives the five-term
+sequence, as §S.1 does in cohomological indexing. Naturality follows from that of the spectral
+sequence and of the filtration (§S.1).
+*Needs:* §S.1 (The spectral sequence of a first-quadrant double complex).
+
+**Checks.**
+
+- On the homological four-generator double complex of §S.1's Checks, over a nonzero commutative
+  ring `R`, `E²` is `R` at `(2,0)` and `(0,1)` and zero elsewhere, and `H_*(Tot C) = 0`; the
+  sequence reads `0 → R → R → 0 → 0 → 0`, exact because its middle map `d²[a] = [−e]` is an
+  isomorphism. With the zero map in the middle it would fail to be exact at `E²_(2,0)`.
+
 ### Examples
 
 For a prime `p`, the free resolution `[ℤ →p ℤ]` gives `ℤ/p ⊗^L ℤ/p` with cohomology `ℤ/p` in
@@ -2746,6 +2777,8 @@ limits of §1.1 and, with AdicSpacesPartIV, the double-complex comparison of §S
 roadmap of RepresentationTheory uses the Matlis duality of §1.M.2. Sheaf enhancement,
 point-site identification and the affine/Spec comparison use the scope contracts above. Arithmetic
 cochains, determinants, crystalline sites and period rings use these general module constructions.
+CohomologyOfGroups uses the double-complex spectral sequence of §S.1 and the homological edge
+morphisms and five-term sequence of §0.26.
 
 ## Scope and ownership
 
