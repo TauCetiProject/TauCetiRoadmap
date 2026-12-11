@@ -582,6 +582,44 @@ cusp through the native cusp-form class (Diamond–Shurman §5.9).
 *Needs:* §0.1; native coefficient bounds, Mathlib L-series abscissa and Cauchy–Schwarz;
 the strict-period mean-square contract and dyadic summation.
 
+### 7.2 Conjugation and one removed Euler factor on the continued L-function
+
+Let f be a native newform of weight k≥1, level N and character χ, let f̄ be the conjugate
+newform `HeckeRing.GL2.Newform.conj f`, with coefficients conj(aₙ(f)) and character χ⁻¹, and
+let L(f,s) be `ModularForm.L` of the underlying cusp form, an entire function of s∈ℂ.
+
+- Conjugation: prove L(f̄,s)=conj(L(f,conj s)) for every s∈ℂ. In particular L(f̄,s) and
+  L(f,s) are complex conjugates for real s, at the central point s=k/2 among them, so they
+  vanish together there.
+- One removed Euler factor: for a prime p put P_p(f,X)=1−aₚ(f)X+χ(p)p^(k−1)X², which is
+  1−aₚ(f)X when p∣N (Diamond–Shurman §5.9). Prove that the removed-factor series
+  L^(p)(f,s)=Σ_(n≥1, p∤n) aₙ(f)n^(−s) converges absolutely for Re(s)>k/2+1, where it equals
+  both the Euler product over the primes ℓ≠p and P_p(f,p^(−s))L(f,s). Hence s↦P_p(f,p^(−s))L(f,s)
+  is its unique entire continuation, and L^(p)(f,s₀)≠0 implies L(f,s₀)≠0 at every s₀∈ℂ.
+
+Both statements hold for every newform, so they apply to f̄ and to the embedded newforms f^σ.
+For the proof, s↦conj(L(f,conj s)) is entire and agrees with the Dirichlet series of f̄ on
+Re(s)>k/2+1 by the conjugate coefficient identity, so the identity theorem on ℂ gives the
+first statement. For the second, split the absolutely convergent series by the power of p
+dividing n: multiplicativity of the coefficients and the prime recurrence, which at p∣N reads
+a(pʳ)=aₚʳ, give Σ_(r≥0)a(pʳ)Xʳ=P_p(f,X)⁻¹; uniqueness is again the identity theorem.
+
+**Checks.**
+- For Δ the coefficients are real, so the conjugate newform is Δ and L(Δ,s) is real for real s;
+  P_2(Δ,X)=1+24X+2048X².
+- At level 11 and weight two, a₁₁=1 and χ(11)=0, so P₁₁(f,X)=1−X and
+  L^(11)(f,1)=(10/11)L(f,1). The good-prime polynomial 1−X+11X² would give the factor
+  1−1/11+1/11=1 instead.
+- For the level-27 weight-two newform, 3² divides the level and the character is trivial, so
+  a₃=0, P₃(f,X)=1 and L^(3)=L.
+- Off the real axis the identity needs conj s: for a newform with a nonreal a₂, the 2^(−s)
+  terms of L(f̄,s) and conj(L(f,s)) are conj(a₂)2^(−s) and conj(a₂)2^(−conj s).
+
+*Needs:* Tau Ceti `HeckeRing.GL2.Newform.conj`, `HeckeRing.GL2.Newform.qExpansion_conj`,
+`HeckeRing.GL2.Newform.L_eulerProduct_tprod`, native newform coefficient multiplicativity, prime
+recurrence and coefficient bounds; Mathlib `ModularForm.L`, `CuspForm.differentiable_L`, absolute
+convergence of Dirichlet series and the identity theorem.
+
 ### Examples
 
 The pole of E₄ at 4 distinguishes sharp convergence from the entire cusp-form completion.
@@ -844,34 +882,34 @@ embedding into ℂ is not assumed to preserve a real angle.
 
 #### Real Fourier expansions and self-duality of modular forms
 
-For a holomorphic modular form $f$ of integral weight $k$ on a subgroup $\Gamma$ of $\mathrm{GL}_2(\mathbb R)$, put
-$f^\rho(z)=\overline{f(-\bar z)}$. Call $f$ fixed if $f^\rho=f$ as functions on the upper
+For a holomorphic modular form f of integral weight k on a subgroup Γ of GL₂(ℝ), put
+f^ρ(z)=conj(f(−z̄)). Call f fixed if f^ρ=f as functions on the upper
 half-plane. This comparison makes sense even when reflection changes the group. Prove that
 restriction to a subgroup preserves and reflects the condition, and that on normalized
 newforms it agrees with literal self-duality above. For a nonzero form of nebentypus
-$\chi$ on $\Gamma_1(N)$, fixedness forces $\chi=\chi^{-1}$.
+χ on Γ₁(N), fixedness forces χ=χ⁻¹.
 
-- **Fourier criterion.** For each positive strict period $h$ at infinity, prove that $f$ is
-  fixed exactly when every coefficient of its expansion in $q_h=\exp(2\pi i z/h)$ is real,
+- **Fourier criterion.** For each positive strict period h at infinity, prove that f is
+  fixed exactly when every coefficient of its expansion in qₕ=exp(2πiz/h) is real,
   including the constant term. Equivalently, the expansion comes from a real power series.
   Rankin (p. 257) calls the fixed forms at full level *real modular forms*. Booker uses
   *self-dual* for real-coefficient cusp forms in the new subspace (abstract and Theorem 1.1).
-- **Sturm criterion.** Suppose $J=\mathrm{diag}(-1,1)$ normalizes $\Gamma$, its strict
-  periods are discrete, and $d=[\mathrm{SL}_2(\mathbb Z):\mathrm{SL}_2(\mathbb Z)\cap\Gamma]$
+- **Sturm criterion.** Suppose J=diag(−1,1) normalizes Γ, its strict
+  periods are discrete, and d=[SL₂(ℤ):SL₂(ℤ)∩Γ]
   is finite. In the expansion at the strict width of infinity, prove that fixedness is
-  equivalent to reality of the coefficients with $0\le n\le\lfloor\max(0,kd)/12\rfloor$.
-  Apply the bound in `ModularForms/SturmBound.lean` to $f$ and $f^\rho$ at the same level.
-  At $\Gamma_1(N)$ use the period-one expansion (Sturm 1987 for the classical bound).
-- **Imaginary-axis criterion.** At every level, prove that $f$ is fixed exactly when
-  $f(iy)\in\mathbb R$ for every $y>0$. Indeed $f^\rho(iy)=\overline{f(iy)}$, and equality
+  equivalent to reality of the coefficients with 0≤n≤⌊max(0,kd)/12⌋.
+  Apply the bound in `ModularForms/SturmBound.lean` to f and f^ρ at the same level.
+  At Γ₁(N) use the period-one expansion (Sturm 1987 for the classical bound).
+- **Imaginary-axis criterion.** At every level, prove that f is fixed exactly when
+  f(iy)∈ℝ for every y>0. Indeed f^ρ(iy)=conj(f(iy)), and equality
   on the positive imaginary axis determines a holomorphic function on the upper half-plane
   by the [identity theorem](https://assets.press.princeton.edu/chapters/s02_7563.pdf#page=22)
   (Stein–Shakarchi, *Complex Analysis*, Ch. 2, Theorem 4.8).
 
-**Checks.** At full level the normalized Eisenstein series $E_k$ is fixed for every even
-$k\ge4$. The constant terms of $E_4$ and $iE_4$ are $1$ and $i$, respectively, so the
-weight-four Sturm test distinguishes them at $n=0$. In weight twelve $i\Delta$ has
-$a_0=0$ and $a_1=i$, so the upper endpoint $n=1$ is needed.
+**Checks.** At full level the normalized Eisenstein series Eₖ is fixed for every even
+k≥4. The constant terms of E₄ and iE₄ are 1 and i, respectively, so the
+weight-four Sturm test distinguishes them at n=0. In weight twelve iΔ has
+a₀=0 and a₁=i, so the upper endpoint n=1 is needed.
 
 ### 9.2 Character twists and inner twists
 
@@ -1348,6 +1386,41 @@ comparison, and the function-field equality are targets of this subsection, in t
 The finite frame and projection conventions are those of ModularCurves Convention 5;
 the analytic and Tate pairing values are proved here without ModularCurvesPartII.
 
+### 10E Vanishing of high twists of vector bundles on compact Riemann surfaces
+
+Let C be a compact Riemann surface, not necessarily connected, hence a finite disjoint union of
+connected compact Riemann surfaces C₁,…,C_r (r=0 allowed); let E be a holomorphic vector bundle
+of finite rank on C, the rank allowed to vary between components; and let D be an effective
+divisor on C of positive degree on every Cᵢ. Put E(nD)=E⊗𝒪(nD), with 𝒪(nD) the holomorphic line
+bundle of the divisor nD, built on each component as in §10B. Prove that there is n₀ such that
+H¹(C;E(nD))=0 for every n≥n₀. Here H¹ is the Dolbeault group H^(0,1)(C;E(nD)), identified with
+the first cohomology of the sheaf of holomorphic sections by the bundle-valued Dolbeault
+theorem; equivalently, for n≥n₀ every smooth E(nD)-valued (0,1)-form is ∂̄ of a smooth section of
+E(nD). For a line bundle L on a connected C of genus g, any n with deg L+n·deg D>2g−2 works, as
+§10B shows.
+
+In this roadmap's own proof, Serre duality for holomorphic vector bundles on a compact base, which
+allows varying rank and several components, identifies H¹(C;E(nD)) with the dual of
+`H⁰(C;E*⊗K_C(−nD))`. The latter is the subspace of the finite-dimensional `H⁰(C;E*⊗K_C)` of
+sections vanishing to order at least n·mult_P(D) at every point P of D. These subspaces decrease
+with n, and a section lying in all of them vanishes to infinite order at a point of D on each
+component, so it is zero by the identity theorem, since D meets every component. A decreasing
+chain of subspaces of a finite-dimensional space with zero intersection is eventually zero.
+
+**Checks.**
+- On ℙ¹ with D a point and E=𝒪(−3)⊕𝒪, E(nD)=𝒪(n−3)⊕𝒪(n), and H¹ vanishes exactly for n≥2;
+  at n=1, H¹(𝒪(−2)) is one-dimensional. The threshold is set by the most negative summand.
+- For C the disjoint union of two genus-one surfaces X₁,X₂ and D a point of X₁,
+  H¹(C;𝒪(nD)) contains H¹(X₂;𝒪), of dimension one, for every n: a nonzero divisor missing a
+  component does not suffice.
+- For D=0 on a connected surface of genus g≥1, H¹(C;𝒪) has dimension g for every n.
+- On the empty surface, or for the zero bundle, every group is zero and n₀=0 works.
+
+*Needs:* §10B; ComplexKahlerGeometry §§2.5, 4.1, 4.4 and 5.10 for holomorphic vector bundles
+(ComplexKahlerGeometry §4.1 takes their tensor products, duals and canonical bundle from
+ComplexManifolds Milestone 7), the bundle-valued Dolbeault theorem and Serre duality on a
+compact base; Mathlib identity theorem for holomorphic functions.
+
 ### Examples
 
 The five dimensions 1,2,0,2,2 at S₂(Γ₀(11)), S₂(Γ₀(23)), S₂(Γ₀(2)), M₂(Γ₀(11))
@@ -1441,8 +1514,7 @@ among them; it extends the congruence dimension theory to finite-index groups. T
 local comparison supplies the spherical Hecke algebra
 input for automorphic representations. ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8
 and 7.1 consume the lattice uniformisation, the homotheties, the differential dictionary, the
-moduli bijection for Γ₁(N), the complex Tate curve and the automorphy of ω of §10D, and
-EllipticPeriods §2.4 consumes its lattice–modular comparison g₂ = (4π⁴/3)E₄, g₃ = (8π⁶/27)E₆.
+moduli bijection for Γ₁(N), the complex Tate curve and the automorphy of ω of §10D.
 AlgebraicModularFormsAndSerreWeights consumes Layers 0, 2, 4, 5, 8 and 10, the rational
 coefficient theory and weight-one lattice of Layer 8 among them, and reaches §10D through
 ModularCurvesPartII §7.1 for its geometric forms. ModularCurves'
@@ -1454,6 +1526,7 @@ Dedekind-sum and Kronecker forms of the eta multiplier, the reciprocity law and 
 of eta quotients from §0.2, besides the rest of Layers 0–10.
 LeanBridge consumes finite-coefficient uniqueness and
 newform invariants for its explicit examples; its computations are not library targets here.
+CMRankZeroConverse takes §7.2 for central L-values, and QSeriesPartitionsAndMockModularForms §10E.
 
 ## Worked examples
 
@@ -1543,17 +1616,16 @@ level curves and this line bundle only, with no analytification functor and no c
 GAGA for arbitrary complex schemes. ModularCurves lists the uniformisation of its twisted
 curve among its external contracts and AlgebraicCurves leaves the compact-Riemann-surface
 comparison to a GAGA development; neither supplies the comparison used here.
-ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8 and 7.1 and EllipticPeriods §2.4 plan the
+ModularCurvesPartII §§1.1, 1.3, 1.4, 3.13–3.14, 4.8 and 7.1 plan the
 same objects under the same conventions (the Weierstrass curve with a₄ = −g₂/4 and
 a₆ = −g₃/4, the point marking 1/N and multiplicative marking α_z(ζ_N)=1/N,
 the full frame (z/N,1/N)ᵗ, the finite actions of ModularCurves Convention 5,
 the differential 2πi du = dt/t and the multiplier (cz+d)⁻¹). Its levelGamma1Mu
 is Y_μ(N), and levelGamma1 is point-marked Y₁(N), under the quotient dictionary
 of ModularCurvesPartII §§3.8–3.9, 3.14;
-ModularCurvesPartII consumes Layers 2–8 and 10A–10C of this roadmap and EllipticPeriods
-consumes ModularCurvesPartII, so both take the lattice uniformisation, the lattice–modular
-comparison, the moduli bijection, the complex Tate curve and the automorphy of ω from §10D,
-and nothing of either is cited here. Integral
+ModularCurvesPartII consumes Layers 2–8 and 10A–10C of this roadmap, so it takes the lattice
+uniformisation, the moduli bijection, the complex Tate curve and the automorphy of ω from §10D,
+and nothing of it is cited here. Integral
 geometric modular forms and characteristic-p operations belong to
 AlgebraicModularFormsAndSerreWeights Layers 1–3, which consume this rational theory.
 
@@ -1740,6 +1812,18 @@ Section 12C supplies the function-field/morphism anti-equivalence on regular
 projective curves. Section 10D uses its fully faithful functor to algebraize
 the elliptic-function-field embedding associated to a finite-index lattice
 inclusion, and then checks the origin and group law.
+
+### From TauCetiRoadmap.ComplexKahlerGeometry
+
+§10E applies four sections to a compact Riemann surface, a compact complex manifold of dimension
+one that need not be connected. Section 4.1 supplies, on the bundle operations and canonical
+bundle of ComplexManifolds Milestone 7 (§§7.2 and 7.5 there) that it consumes, holomorphic
+vector bundles of a fixed finite rank and their sheaves of holomorphic sections; Section 4.4
+assembles bundles whose rank varies between components, rank zero and the empty base included,
+and constructs ∂̄ on bundle-valued forms. Section 2.5 supplies
+the bundle-valued Dolbeault comparison `H^q(M;𝒪(Ω^p⊗E))≃H^(p,q)(M;E)`. Section 5.10 supplies,
+for these bundles on a compact base and with no connectedness hypothesis, finite-dimensional
+Dolbeault groups and Serre duality `H^q(M;E)*≃H^(n−q)(M;E*⊗K_M)`.
 
 ### From TauCetiRoadmap.FuchsianOrbifolds
 
