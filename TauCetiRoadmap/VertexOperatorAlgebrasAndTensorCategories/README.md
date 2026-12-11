@@ -1212,6 +1212,62 @@ argument. Non-strict ordered spanning is sufficient for this growth branch;
 it does not supply the strict mode bounds used for C_m-cofiniteness or higher
 Zhu finite-dimensionality in Layer 4.
 
+
+**Irreducible C₂-cofinite source refinement.** On the same-universe ordinary
+carrier M, fix `N:OrdVModule W M`, C₂-cofiniteness and `N.IsIrreducible`. Reuse
+the maintained `IrrModule` bundle and `IrrModule.toIrrLWModule`:
+the underlying carrier, ordinary structure and irreducibility witness are
+unchanged, with `toIrrLWModule_isMod` proved by rfl in the source. Use that
+bundle's own chosen lowest weight h, together with its matching `isLow` and
+nonzero realized-bottom witnesses, to obtain the same `HasConformalWeight`.
+If an already fixed realized lowest weight h₀ is used, prove h=h₀ from
+the two natural-shift support statements; do not assert equality of two
+independent choices. The grading, vacuum trace and α=h−c/24 remain on the
+same actual module, without a scalar or module-equivalence change.
+
+`VOA.Huang.BuhlSpanning.exists_finite_lwGenerated_of_irreducibleLW`
+(BuhlSpanningMain.lean:134) then supplies
+a finite seed set B with `LWGenerated` on that same carrier. This is an
+existing finite-absorption theorem; its existence construction is not owned
+again by this roadmap. B is not supplied as a homogeneous family, so the
+remaining canonical adapter must prove
+
+`B.Finite ∧ LWGenerated N.toWeakModule B ∧ HasConformalWeight N h
+ → ∃ finite homogeneous bot_j∈N.weight(h+β_j), β_j∈ℕ,
+      LWGenerated N.toWeakModule (range bot)`.
+
+Decompose each finite seed into its finitely many actual weight components
+using the internal direct sum. Omit zero components; their finite union
+B′ spans B, and `HasConformalWeight` gives a natural degree β_j for every
+nonzero component. Enumerate this family with a finite index, allowing
+duplicate values or use the finite image. Prove generation transport before
+applying the source finite-bottom growth theorem: `B⊆span B′` gives
+`B⊆Gfil B′ 0`; induct on each admissible negative-mode word using
+`Gfil_prepend` and `Gfil_antitone` to remain in `Gfil B′ 0`. The defining
+word span gives `Gfil B 0≤Gfil B′ 0`, hence `LWGenerated` transfers.
+Do not use a closure lemma whose premise already assumes `LWGenerated B′`.
+
+The resulting finite homogeneous family is the input of
+`VOA.subexponentialCoeffs_of_C2Cofinite` (BuhlSpanningC2.lean:108),
+with its exact conformal
+weight, degree, membership and generation hypotheses. The original positive
+generator/ordered-span comparisons and 4.1's actual mode transport remain
+required where used. This irreducible C₂ branch does not remove the explicit
+generation hypotheses for arbitrary ordinary modules, generalize the bundle
+to a different carrier universe, or establish arbitrary-insertion growth,
+S covariance or candidate realization. The adapter and full canonical native
+transport remain proof obligations.
+
+Source proof material at maintained Lean_VOA pin
+`72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1`: Rationality.lean's `IrrModule`;
+LowestWeightExistence.lean's `toIrrLWModule` and same-structure theorem;
+BuhlSpanningMain.lean's finite irreducible lowest-weight generation;
+LiFiltration.lean's `mem_Gfil_of_mem_B`, `Gfil_prepend` and `Gfil_antitone`;
+and the finite-bottom module theorem in BuhlSpanningC2.lean. Reuse the actual
+direct-sum decomposition suppliers when implementing the homogeneous adapter.
+Original Fedor K. Popov/Apache 2.0 attribution is retained. Source theorem
+bodies are proof provenance, not independent maintained-closure validation.
+
 **Needs:** 1.1–1.2's actual module, grading and finite weight-block comparisons;
 4.1's ordered-spanning construction with the stated positive-generator and
 finite-bottom hypotheses; the explicit all-index colored-count lemma;
