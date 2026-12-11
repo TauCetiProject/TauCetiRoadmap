@@ -1098,10 +1098,11 @@ arbitrary trivializing cover (`MayerVietoris/Basic.lean`,
 `MayerVietoris/DirectedUnion.lean`), pullback of Thom classes along fibrewise
 isomorphisms `TauCeti.IsThomClass.pullback`, the compact-base existence
 `TauCeti.VectorBundleOrientation.exists_isThomClass` for an oriented bundle
-with any commutative coefficient ring, and the compact-base mod2 existence
-`TauCeti.exists_isThomClass_of_compactSpace` without an orientation for a
-coefficient ring with a single unit (`Orientation/ThomClass.lean`,
-`MayerVietoris/Basic.lean`). Prove, over an arbitrary base and
+with any commutative coefficient ring, and the mod2 existence over an
+arbitrary base `TauCeti.exists_isThomClass_of_two_eq_zero` without an
+orientation for a commutative coefficient ring in which 2=0
+(`Orientation/ThomClass.lean`,
+`MayerVietoris/DirectedUnion.lean`). Prove, over an arbitrary base and
 with coefficients `Hom(C(−;R),M)` for R a projective K-module, that an
 orientation o of E and an orientation ω of the model fibre F determine, for
 every class g of `H^n(F,F∖0;R,M)`, exactly one class of `H^n(E,E∖0;R,M)`
@@ -1115,7 +1116,8 @@ oriented bundle has a Thom class with any commutative coefficient ring
 (`exists_isThomClass_of_orientation`), by the directed-union gluing of the
 local classes of the compact-base proof (Milnor–Stasheff Thm 10.4,
 existence and uniqueness); extend the mod2 existence to an arbitrary base
-the same way. Prove coefficient naturality and the Thom module
+the same way (realized by the pinned `TauCeti.exists_isThomClass_of_two_eq_zero`
+consumed above). Prove coefficient naturality and the Thom module
 isomorphism with any local coefficient system L, twisting by o(E).
 Construct the orientation-valued
 class before choosing a deck-equivariant representative: prove relative
@@ -1149,7 +1151,7 @@ deleted-total-space and Thom-space pairs with actual bundle maps.
   function of the orientation; on two components with opposite signs it
   is `(1,−1)`, which no constant class gives.
 - On the Möbius line bundle over the circle with coefficients `ℤ/2` the
-  pinned compact-base existence gives a Thom class without orientation;
+  pinned mod2 existence gives a Thom class without orientation;
   with `ℤ` the bundle is not orientable
   (`VectorBundleOrientation.nonempty_iff_not_connectedSpace`: the cover is
   connected), so no integral Thom class exists, which a definition
