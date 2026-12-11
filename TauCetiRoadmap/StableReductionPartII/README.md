@@ -6808,7 +6808,7 @@ An isotrivial family over a positive-dimensional X fails maximal variation; its 
 
 ([yuan-author-http](#references), §3.4, p. 56, proof of Hodge nefness and bigness. Uses compactified Torelli, Hodge pullback and generic finiteness. The smooth Torelli step is read as quasi-finiteness, not proper finiteness.; [milne](#references), Theorem 12.1, pp. 38–39. Strong Torelli implies finiteness of smooth geometric fibres; no properness theorem is supplied.)
 
-*Needs:* gap:numerical-nef-big-transfer, JacobianChallengePartII §§1.1–1.4, [maximal variation of a curve family](#61-maximal-variation-of-a-curve-family), [the sign ambiguity in geometric torelli fibres](#614-the-sign-ambiguity-in-geometric-torelli-fibres), [compactified torelli in every characteristic](#617-compactified-torelli-in-every-characteristic), [coarse spaces of pointed curve stacks](#41-coarse-spaces-of-pointed-curve-stacks).
+*Needs:* gap:numerical-nef-big-transfer, AbelianSchemesAndArithmeticModuliPartII §B4.1, JacobianChallengePartII §§1.1–1.4, [maximal variation of a curve family](#61-maximal-variation-of-a-curve-family), [the sign ambiguity in geometric torelli fibres](#614-the-sign-ambiguity-in-geometric-torelli-fibres), [compactified torelli in every characteristic](#617-compactified-torelli-in-every-characteristic), [coarse spaces of pointed curve stacks](#41-coarse-spaces-of-pointed-curve-stacks).
 
 ### 6.20 Nefness and bigness of the Hodge line under maximal variation
 
@@ -7380,7 +7380,7 @@ What AbelianSchemesAndArithmeticModuli must provide (gap:polarized-atlas-descent
 
 §B4.1 supplies, in characteristic zero over ℚ(ζ_ℓ), the fine scheme M_g[ℓ] of smooth genus-g curves with full symplectic level ℓ≥3, its universal curve, finite étale level changes and the quasi-finite Torelli map compatible with Jacobians and principal polarizations. The integral fine level scheme and Torelli map here extend these over ℤ[1/N,ζ_N] and restrict to that construction over ℚ(ζ_N).
 
-§B4.1 also supplies strong Torelli over an algebraically closed field, with no restriction on the characteristic: for smooth projective geometrically connected curves C,C′ of genus g≥2, pointed Abel embeddings j,j′ and an isomorphism β of their canonically principally polarized Jacobians, there are a curve isomorphism α, a sign ε∈{1,−1} and c∈Jac(C′) with j′∘α=εβ∘j+c. Used by §§6.6 and 6.14.
+§B4.1 also supplies strong Torelli over an algebraically closed field, with no restriction on the characteristic: for smooth projective geometrically connected curves C,C′ of genus g≥2, pointed Abel embeddings j,j′ and an isomorphism β of their canonically principally polarized Jacobians, there are a curve isomorphism α, a sign ε∈{1,−1} and c∈Jac(C′) with j′∘α=εβ∘j+c. Used by §§6.6, 6.14 and 6.19.
 
 ### From TauCetiRoadmap.K3SurfacesAndSymplecticBoundedness
 
