@@ -7836,6 +7836,130 @@ quasicompactness or quasiseparatedness hypothesis on the original maps.
 
 Lean: none; this subsection is specified in the README only (no Lean declaration).
 
+### R0.19.11 Monomorphisms of pro-groups
+
+**A monomorphism of pro-groups is a level map of injective homomorphisms.**
+(*pro-group-monomorphism-level-injective*) Use the Pro carrier of R0.19.9, which is Tau Ceti's
+`TauCeti.Pro` (the opposite of Mathlib's `Ind` of the opposite category), for `C = GrpCat.{u}`:
+pro-groups are presented by cofiltered diagrams `K ⥤ GrpCat.{u}` with `K` small in `u`, through
+`Pro.mk = Pro.lim.obj`. Prove that for every monomorphism `f : X ⟶ X′` of `Pro(GrpCat.{u})` there
+are a small cofiltered category `K`, diagrams `F′, G : K ⥤ GrpCat.{u}` and a natural
+transformation `ψ : F′ ⟶ G` every component `ψ_k : F′_k → G_k` of which is an injective group
+homomorphism, such that `f` is isomorphic, in the arrow category, to
+`Pro.lim.map ψ : Pro.mk F′ ⟶ Pro.mk G`. Moreover `K` may be taken to be `αᵒᵖ` for a nonempty
+directed partial order `α` in which every element has only finitely many elements below it.
+More precisely, prove that for every natural transformation `φ : F ⟶ G` of diagrams
+`K ⥤ GrpCat.{u}` over a small cofiltered `K` such that `Pro.lim.map φ` is a monomorphism, the
+corestriction `q : F ⟶ F′` of `φ` to the image subdiagram `F′_k = φ_k(F_k) ⊆ G_k` induces an
+isomorphism `Pro.lim.map q : Pro.mk F ⟶ Pro.mk F′`. Applied to the level representation
+`TauCeti.Pro.levelArrowIso` of a monomorphism into `Pro.mk Z`, whose target diagram is the
+restriction of `Z` along an initial functor, this presents the source by subgroups of stages of
+`Z`. Prove the same statements with `GrpCat.{u}` replaced by Mathlib's
+`CategoryTheory.ULiftHom.{w} GrpCat.{u}` for a universe `w`, whose pro-objects are presented by
+cofiltered diagrams of groups of universe `u` over categories small in `max u w`.
+Lean: README target; suggested name `Pro.exists_arrow_iso_lim_map_injective_of_mono`.
+
+*Proof sketch.* By Tau Ceti `TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map`, `f` is isomorphic
+as an arrow to `lim.map φ` for a natural transformation `φ : F ⟶ G` of diagrams over a small
+cofiltered `K`, so `lim.map φ` is a monomorphism. The kernels `N_k = ker φ_k` form a subdiagram
+`N ⊆ F`, by naturality of `φ`; let `ι : N ⟶ F` be the inclusion and `ε : N ⟶ F` the
+transformation with trivial components. Then `ι ≫ φ = ε ≫ φ`, so `lim.map ι = lim.map ε`.
+Composing with the stage projection `π F k` and applying the germ criterion
+`TauCeti.Pro.π_comp_const_map_eq_iff` gives, for every `k`, an arrow `a_k : k′ → k` of `K` with
+`F(a_k)(N_{k′}) = 1`. Let `F′ ⊆ G` be the image subdiagram, `F′_k = φ_k(F_k)`, with
+`q : F ⟶ F′` the corestriction of `φ` (surjective components) and `ψ : F′ ⟶ G` the inclusion
+(injective components), so `φ = q ≫ ψ`. As `F(a_k)` kills `ker q_{k′} = N_{k′}`, it factors as
+`F(a_k) = s_k ∘ q_{k′}` with `s_k : F′_{k′} → F_k`. The maps `π F′ k′ ≫ const(s_k)` form a cone
+over `F ⋙ const`: for `t : k₁ → k₂`, cofilteredness gives `e₁ : k₃ → k₁′` and `e₂ : k₃ → k₂′`
+with `t ∘ a_{k₁} ∘ e₁ = a_{k₂} ∘ e₂`; then `F(t) ∘ s_{k₁} ∘ F′(e₁)` and `s_{k₂} ∘ F′(e₂)` agree
+after composition with the surjection `q_{k₃}`, hence agree, and `TauCeti.Pro.π_naturality` gives
+the cone identity. Its lift `r : Pro.mk F′ ⟶ Pro.mk F` (`TauCeti.Pro.lift`) is inverse to
+`lim.map q`, as one checks stage by stage (`TauCeti.Pro.hom_ext`) from `s_k ∘ q_{k′} = F(a_k)` and
+`q_k ∘ s_k = F′(a_k)`, the latter because `q_{k′}` is surjective. Hence
+`lim.map φ = lim.map q ≫ lim.map ψ` is isomorphic as an arrow to `lim.map ψ`. For the last clause,
+restrict `F′`, `G` and `ψ` along an initial functor `αᵒᵖ ⥤ K` (Tau Ceti
+`TauCeti.IsCofiltered.exists_cofinite_directed`) and use `TauCeti.Pro.isIso_reindexNatTrans`;
+restriction keeps the components injective. From `φ` on, the argument uses only that `lim.map φ` is
+a monomorphism, which gives the statement for an arbitrary `φ`. It uses kernels, images and the
+factorization of a homomorphism through a surjection that kills its kernel;
+`ULiftHom.{w} GrpCat.{u}` has them through its equivalence with `GrpCat.{u}`
+(`CategoryTheory.ULiftHom.equiv`), and the Tau Ceti declarations hold for every category.
+
+*Needs:* R0.19.9; Tau Ceti `TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map`,
+`TauCeti.Pro.π_comp_const_map_eq_iff`, `TauCeti.Pro.π_naturality`, `TauCeti.Pro.lift`,
+`TauCeti.Pro.hom_ext`, `TauCeti.Pro.isIso_reindexNatTrans`,
+`TauCeti.IsCofiltered.exists_cofinite_directed`, `TauCeti.Pro.levelArrowIso`; Mathlib `GrpCat`,
+`MonoidHom.ker`, `MonoidHom.range`, `CategoryTheory.ULiftHom`, `CategoryTheory.ULiftHom.equiv`.
+
+**Checks.**
+
+- For a subgroup `H ≤ G` the constant pro-morphism `Pro.const.map (H ↪ G)` is a monomorphism, and
+  the one-object index with `ψ` the inclusion represents it.
+- A presentation of a monomorphism need not be injective at any stage: let `F : ℕᵒᵖ ⥤ GrpCat` be
+  the tower with `F_n = ℤ/2` and trivial transition maps, and `G` the tower of trivial groups. The
+  identity of `Pro.mk F` has the trivial germ at every stage, so `Pro.mk F` is the trivial
+  pro-group and `Pro.lim.map (F ⟶ G)` is an isomorphism, in particular a monomorphism, although no
+  `F_n → G_n` is injective; the image diagram `F′` of the proof is `G` itself.
+
+### R0.19.12 Pro-objects indexed in a larger universe
+
+**Enlarging the universe of the index categories.** (*pro-universe-enlargement*) Let `C : Type u₁`
+with `[Category.{v} C]`, for instance `SSet.{u} : Type (u + 1)`, for which `v = u`. For a universe
+`w` put `Pro_w(C) = Pro(ULiftHom.{w} C)`: the Pro carrier of R0.19.9 (Tau Ceti `TauCeti.Pro`)
+applied to Mathlib's `CategoryTheory.ULiftHom.{w} C`, which has the objects of `C` and the morphisms
+`ULift (a ⟶ b)` in `Type (max v w)`. Its objects are presented by small cofiltered diagrams
+`Y : I ⥤ ULiftHom.{w} C` with `I : Type (max v w)`, and for presented objects
+`Hom(Pro.mk Y, Pro.mk Z) ≅ lim_j colim_i Hom_C(Y_i, Z_j)` up to `ULift` (Tau Ceti
+`TauCeti.Pro.homEquiv`). For universes `w` and `w′` construct a functor
+`E : Pro_w(C) ⥤ Pro_{max w w′}(C)` and prove:
+
+(i) `E` is fully faithful;
+(ii) `E(Pro.const a) ≅ Pro.const a`, naturally in `a ∈ C`;
+(iii) for a small cofiltered `I : Type (max v w)` and `Y : I ⥤ ULiftHom.{w} C`,
+`E(Pro.mk Y) ≅ Pro.mk Y′`, naturally in `Y`, where
+`Y′ : AsSmall.{max v w w′} I ⥤ ULiftHom.{max w w′} C` is `Y` precomposed with Mathlib's equivalence
+`AsSmall I ≌ I` and composed with the identity-on-objects equivalence
+`ULiftHom.{w} C ≌ ULiftHom.{max w w′} C` (both are equivalent to `C` by
+`CategoryTheory.ULiftHom.equiv`).
+(iv) under the isomorphisms of (ii) and (iii), `E` carries the stage projection
+`Pro.π Y i : Pro.mk Y ⟶ Pro.const (Y_i)` to `Pro.π Y′ i′`, where `i′` is the object of
+`AsSmall I` over `i`.
+
+In particular `Pro_{u+1}(SSet.{u})` holds the pro-simplicial sets of universe `u` indexed by
+categories small in `u + 1`, and for every universe `w′` the functor `E` embeds it fully
+faithfully in `Pro_{max (u+1) w′}(SSet.{u})`. Lean: README target; suggested names
+`Pro.uliftIndex`, `Pro.uliftIndex.fullyFaithful`, `Pro.uliftIndexConstIso`, `Pro.uliftIndexMkIso`.
+
+*Construction.* For a category `D` with morphisms in `Type v_D`, `Pro(D) = (Ind Dᵒᵖ)ᵒᵖ`, and
+Mathlib's `Ind Dᵒᵖ` is equivalent to the full subcategory of ind-objects
+(`CategoryTheory.Limits.IsIndObject`) of the functors `(Dᵒᵖ)ᵒᵖ ⥤ Type v_D`
+(`CategoryTheory.Ind.equivalence`). For `D = ULiftHom.{w} C` and `D′ = ULiftHom.{max w w′} C`, let
+`Φ` send a functor `P : (Dᵒᵖ)ᵒᵖ ⥤ Type (max v w)` to the composite of the equivalence
+`(D′ᵒᵖ)ᵒᵖ ≌ (Dᵒᵖ)ᵒᵖ`, `P` and `uliftFunctor : Type (max v w) ⥤ Type (max v w w′)`.
+Precomposition with an equivalence and postcomposition with the fully faithful `uliftFunctor` are
+fully faithful, so `Φ` is. `Φ` sends the
+functor represented by `a` to a functor isomorphic to the one represented by `a`, the morphisms of
+`D′` being `ULift` of those of `C`, and it preserves colimits indexed by categories small in
+`max v w`, because `uliftFunctor` preserves all colimits (Mathlib
+`CategoryTheory/Limits/Preserves/Ulift.lean`). So a filtered colimit of representable functors
+indexed by `Iᵒᵖ` goes to one indexed by `(AsSmall I)ᵒᵖ` (Mathlib `AsSmall.equiv`), `Φ` maps
+ind-objects to ind-objects, and its restriction, transported along `Ind.equivalence` and passed to
+opposite categories, is `E`. Properties (i)–(iv) follow from the three properties of `Φ`; for (iv),
+`Φ` carries the colimit cocone of the presentation to that of `Y′`.
+
+*Needs:* R0.19.9; Tau Ceti `TauCeti.Pro`, `TauCeti.Pro.const`, `TauCeti.Pro.homEquiv`,
+`TauCeti.Pro.π`; Mathlib `CategoryTheory.ULiftHom`, `CategoryTheory.ULiftHom.equiv`,
+`CategoryTheory.AsSmall`, `CategoryTheory.Ind.equivalence`, `CategoryTheory.Limits.IsIndObject`,
+`CategoryTheory.uliftFunctor`.
+
+**Checks.**
+
+- Between the constant objects on the discrete simplicial sets with two and with three vertices,
+  the Hom set of `Pro_w(SSet.{u})` has nine elements, as does that of `Pro_{max w w′}(SSet.{u})`,
+  and `E` is a bijection between them: a comparison that collapsed Hom sets would fail (i).
+- For the one-object index category, `Pro.mk` of the constant diagram on `a` is `Pro.const a` in
+  both universes, and the isomorphisms of (ii) and (iii) agree on it.
+
 ### R0.20 tilde-limits of adic spaces
 
 ### R0.20.1 tilde-limits of adic spaces
@@ -7921,6 +8045,148 @@ of `TauCetiRoadmap.AdicSpacesPartII.AdicSpace.LocallyOfWeaklyFiniteType`.
 - A diagram of empty spaces has empty base change and the empty tilde-limit.
 - A proposed cone projection identifying distinct points cannot be a tilde-limit, even
   for a constant diagram; the homeomorphism requirement is independent of the density clause.
+
+### R0.21 integral stalks modulo a topologically nilpotent unit
+
+**The integral stalk modulo `ϖⁿ` is the completed residue ring modulo `ϖⁿ`.**
+(*integral-stalk-mod-pseudouniformizer*) Let `X` be a locally affinoid pre-adic space (Tau Ceti
+`TauCeti.PreAdicSpace.isLocallyAffinoid`; adic spaces and Wedhorn's pre-adic spaces are such), `x`
+a point of `X` and `ϖ ∈ O_X(U)` a section over an open neighbourhood `U` of `x` such that, for
+every open affinoid `V ⊆ U` identified with `Spa(A, A⁺)` for a complete Huber pair `(A, A⁺)`, so
+that `O_X(V) = A` (Tau Ceti `TauCeti.PreAdicSpace.isAffinoid`), the restriction of `ϖ` to `V` is a
+topologically nilpotent unit of `A`. Write `O⁺_{X,x} = colim_{W ∋ x} O⁺_X(W)` for the stalk of the
+presheaf of integral sections (Tau Ceti `TauCeti.PreAdicSpace.plusPresheaf`), a subring of
+`O_{X,x}`; `𝔪_x` for the maximal ideal of `O_{X,x}`, which is the support of the stalk valuation
+`v_x`; and, as in R0.11, `k(x) = O_{X,x}/𝔪_x`, `k(x)⁺ ⊆ k(x)` the valuation ring of `v_x` and
+`κ(x) = (k(x)^∧, k(x)⁺^∧)`, completed for the valuation topology of `v_x`. Prove:
+
+(i) `O⁺_{X,x} = {f ∈ O_{X,x} : v_x(f) ≤ 1}`; in particular `𝔪_x ⊆ O⁺_{X,x}`, and the residue map
+induces an isomorphism `O⁺_{X,x}/𝔪_x ≅ k(x)⁺`;
+(ii) `ϖ` is a unit of `O_{X,x}` and `𝔪_x ⊆ ϖⁿO⁺_{X,x}` for every `n ≥ 1`;
+(iii) the ideals `ϖⁿk(x)⁺`, `n ≥ 1`, form a fundamental system of neighbourhoods of `0` for the
+valuation topology of `k(x)`; hence `k(x)⁺^∧` is the `ϖ`-adic completion of `k(x)⁺` and
+`k(x)⁺/ϖⁿk(x)⁺ → k(x)⁺^∧/ϖⁿk(x)⁺^∧` is bijective for every `n ≥ 1`;
+(iv) for every `n ≥ 1` the composite `O⁺_{X,x} → k(x)⁺ → k(x)⁺^∧` induces ring isomorphisms
+`O⁺_{X,x}/ϖⁿO⁺_{X,x} ≅ k(x)⁺/ϖⁿk(x)⁺ ≅ k(x)⁺^∧/ϖⁿk(x)⁺^∧`;
+(v) (naturality) for a morphism `f : Y → X` of locally affinoid pre-adic spaces and `y ∈ Y` with
+`f(y) = x`, the pulled-back section `f^♯(ϖ)` satisfies the hypothesis at `y`, the stalk map
+`O_{X,x} → O_{Y,y}` carries `O⁺_{X,x}` into `O⁺_{Y,y}`, and the isomorphisms (iv) at `x` and at
+`y` commute with the map `O⁺_{X,x}/ϖⁿ → O⁺_{Y,y}/ϖⁿ` induced by the stalk map and the map
+`k(x)⁺^∧/ϖⁿ → k(y)⁺^∧/ϖⁿ` induced by the completed residue-field map.
+
+In particular, if `X` is a locally affinoid pre-adic space with a morphism to `Spa(ℚ_p, ℤ_p)`,
+then `ϖ = p` satisfies the hypothesis on all of `X`, and `O⁺_{X,x}/pⁿ ≅ k(x)⁺^∧/pⁿ` for every
+`x ∈ X` and every `n ≥ 1`, naturally in `X` over `Spa(ℚ_p, ℤ_p)`. Lean: README target;
+suggested names `PreAdicSpace.plusStalk`, `PreAdicSpace.plusStalk_eq`,
+`PreAdicSpace.plusStalkQuotientEquiv`.
+PerfectoidSpaces P4.5 (*stalk-of-plus-sheaf-modulo-pseudouniformizer*) is the case `n = 1` for
+perfectoid spaces.
+
+*Proof sketch.* (i) A germ in `O⁺_{X,x}` has `v_x ≤ 1` by the definition of integral sections
+(Tau Ceti `TauCeti.PreAdicSpace.mem_plusSubring_iff`). Conversely, let `v_x(f) ≤ 1`. Represent
+`f` by a section `s` over a rational subset `R ∋ x` of an affinoid neighbourhood `Spa(A, A⁺)`;
+`R`, with the restricted presheaf and its valuations, is `Spa(A_R, A_R⁺)` (AdicSpaces §§3.1, 3.3;
+Tau Ceti `TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`), and
+`R′ = {y ∈ R : v_y(s) ≤ 1}` is a rational subset of it containing `x` on which `s` is integral, so
+`f ∈ O⁺_{X,x}`; such `R` exist because the open affinoids form a basis of `X` (Tau Ceti
+`TauCeti.PreAdicSpace.isBasis_affinoidOpens`) and the rational subsets a basis of each of them.
+The germs with `v_x = 0` form `𝔪_x`; an element `a ∈ k(x)⁺` lifts to a germ `f` with
+`v_x(f) = v_x(a) ≤ 1`. (ii) `ϖ` is a unit of `A` for an open affinoid `V ∋ x` inside `U`, hence
+of `O_{X,x}`. For `g ∈ 𝔪_x` also `g/ϖⁿ ∈ 𝔪_x ⊆ O⁺_{X,x}`, so `g = ϖⁿ(g/ϖⁿ)`. (iii) `x` is a
+continuous valuation of `A` and `ϖ` is topologically nilpotent in `A`, so for every `γ` in the value
+group of `v_x` some `v_x(ϖ^m)` is `< γ`, while `v_x(ϖ) ≠ 0` as `ϖ` is a unit; and
+`{a ∈ k(x) : v_x(a) ≤ v_x(ϖ)ⁿ} = ϖⁿk(x)⁺`. The completion of `k(x)⁺` for the `ϖ`-adic topology
+is `lim_n k(x)⁺/ϖⁿ`, and the ideal `(ϖⁿ)` is finitely generated. (iv) By (i) and (ii) the map
+`O⁺_{X,x}/ϖⁿ → k(x)⁺/ϖⁿ` is surjective with kernel `(𝔪_x + ϖⁿO⁺_{X,x})/ϖⁿO⁺_{X,x} = 0`; then
+use (iii). (v) A morphism of pre-adic spaces is continuous on sections and compatible with the
+stalk valuations (AdicSpaces §3.4; Tau Ceti `TauCeti.PreAdicSpace.Hom.valuation_eq_comap`).
+For an open affinoid `V ∋ x` inside `U` and every open affinoid `V′ ⊆ f⁻¹(V)`, the map
+`A = O_X(V) → O_Y(V′)` is a continuous ring homomorphism, so the image of `ϖ` is a topologically
+nilpotent unit on `V′`: the hypothesis holds at `y` with the neighbourhood `f⁻¹(V)`. The stalk
+map carries integral germs to integral germs and `k(x)⁺` into `k(y)⁺`, continuously for the
+valuation topologies by (iii); all the maps of (iv) are induced by it.
+
+*Needs:* R0.11; AdicSpaces §§2.2, 3.1, 3.3, 3.4; Tau Ceti `TauCeti.PreAdicSpace.isLocallyAffinoid`,
+`TauCeti.PreAdicSpace.isAffinoid`, `TauCeti.PreAdicSpace.isBasis_affinoidOpens`,
+`TauCeti.PreAdicSpace.plusPresheaf`, `TauCeti.PreAdicSpace.mem_plusSubring_iff`,
+`TauCeti.PreAdicSpace.stalkValuation`, `TauCeti.PreAdicSpace.Hom.stalkMap`,
+`TauCeti.PreAdicSpace.Hom.residueFieldMap`, `TauCeti.PreAdicSpace.Hom.valuation_eq_comap`,
+`TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`.
+
+**Checks.**
+
+- For `X = Spa(ℚ_p, ℤ_p)` and its unique point, `O⁺_{X,x} = ℤ_p = k(x)⁺^∧` and the isomorphisms
+  of (iv) are the identity of `ℤ/pⁿ`.
+- For the Gauss point `x` of the closed unit disc `Spa(ℚ_p⟨T⟩, ℤ_p⟨T⟩)`, `k(x)⁺^∧` is the valuation
+  ring of the completion of `ℚ_p(T)` for the Gauss norm, whose value group is `|p|^ℤ`, so
+  `O⁺_{X,x}/p ≅ 𝔽_p(T)`. The germ `T⁻¹`, defined on the rational subset `{|T| ≥ 1}`, lies in
+  `O⁺_{X,x}`, and its class inverts the class of `T`.
+- The unit hypothesis cannot be dropped: on `X = Spa(ℤ_p, ℤ_p)` with `ϖ = p`, topologically
+  nilpotent but not a unit at the closed point `s`, the only open neighbourhood of `s` is `X`, so
+  `O_{X,s} = O⁺_{X,s} = ℤ_p` with `𝔪_s = (p)`, while `k(s)⁺^∧ = 𝔽_p`; then
+  `O⁺_{X,s}/p² = ℤ/p²` is not isomorphic to `k(s)⁺^∧/p² = 𝔽_p`, and (ii) fails.
+
+### R0.22 residue fields and valuation rings along finite morphisms
+
+**Completed residue fields along a finite morphism.** (*finite-morphism-completed-residue-fields*)
+Let `f : X → Y` be a finite morphism (*finite-morphism*, R0.13) of analytic adic spaces, for
+instance of adic spaces locally of finite type over `Spa(K, K°)`; there is no condition on the
+residue characteristic, and `K` need not be discretely valued. Let `x ∈ X`, `y = f(x)`, use the
+notation `k(·)`, `k(·)⁺` and `κ(·) = (k(·)^∧, k(·)⁺^∧)` of R0.11, and let
+`ι : k(y)^∧ → k(x)^∧` be the completion of the residue-field map of `f` at `x` (Tau Ceti
+`TauCeti.PreAdicSpace.Hom.residueFieldMap`). Prove:
+
+(i) `k(x)^∧` is a finite extension of `k(y)^∧` through `ι`;
+(ii) `ι⁻¹(k(x)⁺^∧) = k(y)⁺^∧`, so `k(x)⁺^∧` is a prolongation of the valuation ring `k(y)⁺^∧` to
+`k(x)^∧`;
+(iii) let `B` be the integral closure of `ι(k(y)⁺^∧)` in `k(x)^∧` and `𝔫 = B ∩ 𝔪`, where `𝔪` is
+the maximal ideal of `k(x)⁺^∧`. Then `𝔫` is a maximal ideal of `B` and `k(x)⁺^∧ = B_𝔫`. If
+`k(y)⁺^∧` has exactly one prolongation to `k(x)^∧`, equivalently `B` is local, then
+`k(x)⁺^∧ = B`; if `ι` is bijective, then `ι(k(y)⁺^∧) = k(x)⁺^∧`.
+
+Lean: README target; suggested names `AdicSpace.IsFinite.finite_residueFieldCompletion`,
+`AdicSpace.IsFinite.residuePlus_eq_localization`.
+
+*Proof sketch.* (i) `f` is quasi-compact (`IsFinite.quasiCompact`) and locally of finite type,
+its affinoid charts being finite morphisms of Huber pairs, which are of topologically finite type
+(*finite-huber-pair-hom*). So `f` is of weakly finite type and quasi-finite
+(`IsFinite.quasiFinite`), and (i) is condition (d) of *quasi-finite-fibre-criteria* (R0.14).
+(ii) The residue-field map carries `v_y` to `v_x`: `k(y)⁺` is the preimage of `k(x)⁺` (Tau Ceti
+`TauCeti.PreAdicSpace.Hom.valuationSubring_comap_residueFieldMap`). It is continuous for the
+valuation topologies, both being defined by the powers of a topologically nilpotent unit near `y`
+(R0.21 (iii)), and the valuations extend by continuity to the completions, whose valuation rings
+are `k(y)⁺^∧` and `k(x)⁺^∧`; the extended valuation of `x` restricts along `ι` to that of `y`.
+(iii) By (i) and (ii), Tau Ceti `ValuationSubring.extensionEquivMaximalSpectrum`, applied to the
+valuation ring `k(y)⁺^∧` and the finite extension `k(x)^∧`, identifies the prolongations of
+`k(y)⁺^∧` with the maximal ideals of `B`: a prolongation goes to its centre on `B`
+(`ValuationSubring.isCenteredAt_extensionEquivMaximalSpectrum`) and a maximal ideal to the
+localization of `B` at it (`ValuationSubring.coe_extensionEquivMaximalSpectrum_symm_apply`). The
+centre of the prolongation `k(x)⁺^∧` is `𝔫`, so `𝔫` is maximal and `k(x)⁺^∧ = B_𝔫`. If `B` is local,
+`B_𝔫 = B`. If `ι` is bijective, (ii) gives `ι(k(y)⁺^∧) = k(x)⁺^∧` directly.
+
+*Needs:* R0.11 *adic-valuation-rings-and-centres*; R0.13 *finite-huber-pair-hom*,
+*finite-morphism*; R0.14 *quasi-finite-morphism*, *quasi-finite-fibre-criteria*; R0.21;
+Tau Ceti `TauCeti.PreAdicSpace.Hom.residueFieldMap`,
+`TauCeti.PreAdicSpace.Hom.valuationSubring_comap_residueFieldMap`,
+`ValuationSubring.extensionEquivMaximalSpectrum`,
+`ValuationSubring.isCenteredAt_extensionEquivMaximalSpectrum`,
+`ValuationSubring.coe_extensionEquivMaximalSpectrum_symm_apply`.
+
+**Checks.**
+
+- For `f : Spa(ℚ_p⟨T⟩) → Spa(ℚ_p⟨S⟩)`, `S ↦ T²`, and any prime `p`, including `p = 2`: over
+  the classical point `S = p` lies one point `x`, with `k(x)^∧ = ℚ_p(√p)` of degree `2` and
+  `k(x)⁺^∧ = ℤ_p[√p]`, the integral closure of `ℤ_p`, which is local; over the classical point
+  `S = 1` lie the two points `T = 1` and `T = −1`, each with `ι` bijective.
+- Two prolongations: for `f : Spa(K⟨T⟩) → Spa(K⟨S⟩)`, `S ↦ T² − T`, let `y` be the rank-two
+  specialization of the Gauss point in the direction `S = 0` (as in the Gauss-point Check of
+  R0.11). Over `y` lie the two rank-two specializations `x₀`, `x₁` of the Gauss point in the
+  directions `T = 0` and `T = 1`. Both have `k(x_i)^∧ = L`, the completion of `K(T)` for the Gauss
+  norm, a quadratic extension of the completion `F = k(y)^∧` of `K(S)`, since the residue
+  extension `K̃(T)/K̃(S)` has degree `2`. The integral closure `B` of `k(y)⁺^∧` in `L` has two
+  maximal ideals, corresponding to the two places `T = 0` and `T = 1` of `K̃(T)` over the place
+  `S = 0` of `K̃(S)`, and `k(x₀)⁺^∧`, `k(x₁)⁺^∧` are the two localizations: a single point need
+  not determine `k(x)⁺^∧` as the whole integral closure.
 
 
 ### Examples
@@ -8100,6 +8366,10 @@ are downstream applications that establish the hypothesis for perfectoid and sou
 `TauCeti.isProConstructible_iff_isClosed`, `TauCeti.spectralSpace_of_isClopen_generateFrom`,
 `TauCeti.IsSpectralMap.continuous_constructibleTopology`, `LinearMap.isStrictMap_of_module_finite`,
 `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`.
+
+R0.19.11–R0.19.12 use Tau Ceti's `TauCeti.Pro` and Mathlib's `Ind`; R0.21 uses AdicSpaces §§2.2, 3.1
+and 3.3–3.4 and Tau Ceti's pre-adic spaces; R0.22 uses Tau Ceti's
+`ValuationSubring.extensionEquivMaximalSpectrum`.
 
 ## Layer R1: analytification and algebraic correspondences
 
@@ -10744,6 +11014,11 @@ over a field. [PerfectoidTowers P8.21](../PerfectoidTowers/README.md#p821-zarisk
 uses R1's analytification of closed immersions and their ideal sheaves to describe closed
 adic subspaces of analytified quasi-projective varieties and their perfectoid pullbacks.
 DiamondsAndVStacks uses the Tate-ring norm and affinoid algebras.
+
+DiamondsAndVStacksPartII D7.1 uses R0.22 (*finite-morphism-completed-residue-fields*) and D7.2
+uses R0.21 (*integral-stalk-mod-pseudouniformizer*). EtaleHomotopyTypes §1.2 uses R0.19.11
+(*pro-group-monomorphism-level-injective*), and its §§0.1, 3.0a, 3.1 and 6.2 use R0.19.12
+(*pro-universe-enlargement*).
 
 ## Scope and ownership
 

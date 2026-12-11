@@ -109,14 +109,14 @@ Theorems 5.19–5.20 and the proof of 5.19, pp.56–58.)
 
 *Needs:* PhiGammaModulesAndIwasawaCohomology §§1.1–1.2; LocalGaloisDeformationRings §0.4;
 PadicHodgeTheory §§3.3–3.5, 4.3 and 5.1;
-PadicPeriodRings §§4.1–4.3; ArithmeticGaloisRepresentations §§1.1–1.6 and 1.12;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; ArithmeticGaloisRepresentations §§1.1–1.6 and 1.12;
 NeronModelsAndSemistableAbelianVarieties §5.3.
 
 ### Finite-coefficient periods, descent and geometric comparison
 
 For a finite extension `K/ℚ_ℓ`, a finite coefficient field `E/ℚ_ℓ` and a continuous finite-dimensional
 `E`-representation `V` of `G_K`, use the actual invariant functors and dimension predicates of
-PadicPeriodRings §§4.2–4.3, carrying the commuting `E`-action.
+PadicPeriodRings §§6.1–6.3, 7.1–7.4, carrying the commuting `E`-action.
 The adapter `finiteCoefficientPeriodAPI` expresses PadicHodgeTheory §§3.3–3.5's exact,
 strict filtered tensor/dual comparisons on the labelled `K⊗E` factors in this roadmap's
 `HT(ε)=−1` convention: the label `h` counts `gr^h D_dR`, so it is the negative of the
@@ -169,7 +169,7 @@ Caraiani-p-published, comparison before Corollary 2.3, p.1609.)
 
 *Needs:* AG2.P: arithmetic p-adic monodromy;
 PadicHodgeTheory §§3.2–3.5 and 5.1; NeronModelsAndSemistableAbelianVarieties §5.3;
-PadicPeriodRings §§4.1–4.3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3;
 CrystallineCohomology CR.6; ArithmeticGaloisRepresentations §§1.1–1.6 and 2.4;
 EtaleCohomologyFoundations §§F.4.1–F.4.6; WeightsInEtaleCohomology §3.10 (*Saito-specific semistable-period identifications*), geometric semistable-period comparison.
 
@@ -722,13 +722,318 @@ Throughout this target, relevant regular algebraic CSD cuspidal `π` and normali
 
 (Sources: Liu, §3.1, Definition 3.1.1 and Lemma 3.1.2, pp. 138–139 (PDF pp. 32–33).)
 
+### Hecke eigensystems and Galois representations attached to them
+
+Let `F` be a number field, `n≥1`, `S` a finite set of finite places of `F` and `A` a commutative
+ring; write `q_v` also for `q_v·1_A`. A rank-`n` Hecke eigensystem of `F` away from `S` with values
+in `A` is a family `t=(t_{v,i})`, indexed by the finite places `v∉S` and `0≤i≤n`, with `t_{v,0}=1`
+and `t_{v,n}∈A^×`. The entry `t_{v,i}` is the value of the operator `T_{v,i}` of AG2.0's integral
+Frobenius polynomial: a ring homomorphism `θ:T^S→A` from a commutative ring `T^S` with elements
+`T_{v,i}` (`v∉S`, `0≤i≤n`), `T_{v,0}=1` and `T_{v,n}` invertible, such as a spherical Hecke algebra
+away from `S`, defines the eigensystem `t_{v,i}=θ(T_{v,i})`. The Hecke polynomial of `t` at `v` is
+the integral polynomial of IntegralHeckeAndGaloisDeterminants §3a.1 with `q=q_v`:
+
+`P_v(t;X) = Σ_{i=0}^n (−1)^i q_v^{i(i−1)/2} t_{v,i} X^{n−i} ∈ A[X]`.
+
+It is monic, of degree `n` when `A≠0`, with constant coefficient `(−1)^n q_v^{n(n−1)/2} t_{v,n}`.
+If `q_v∈A^×` for every `v∉S`, then `t↦(P_v(t;X))_{v∉S}` is a bijection onto the families of
+polynomials `X^n+b_1X^{n−1}+⋯+b_n` with `b_n∈A^×`, inverted by
+`t_{v,i}=(−1)^i q_v^{−i(i−1)/2}b_i`; over `A≠0` these are the monic degree-`n` polynomials with
+unit constant coefficient, and over `A=0` there is one of each. Without that hypothesis the
+polynomial can forget entries, so the eigensystem is the datum. In rank two put `a_v=t_{v,1}` and
+`d_v=q_v t_{v,2}`, so that `P_v(t;X)=X²−a_vX+d_v`; thus `d_v` is `q_v` times the value of the
+central operator `T_{v,2}=[K diag(ϖ_v,ϖ_v) K]`, `K=GL_2(O_{F_v})`.
+
+For a commutative topological ring `A` and a continuous homomorphism `ρ:G_F→GL_n(A)` (units
+topology, ArithmeticGaloisRepresentations §1.2), `ρ` is attached to `t` if at every finite `v∉S`
+it is unramified and `det(X−ρ(Frob_v^geom))=P_v(t;X)`. It is arithmetically attached to `t` if
+instead `det(X−ρ(Frob_v^ar))=P_v(t;X)`, where `Frob_v^ar=(Frob_v^geom)^{−1}`. Since `ρ` kills
+inertia at `v`, both polynomials are independent of the place of `F̄` above `v` and of the
+Frobenius lift. No condition is imposed at the places of `S`, and for a prime `ℓ` the set `S`
+need not contain the places above `ℓ`: over `ℚ_ℓ` the trivial character is attached to
+`t_{v,1}=1` with `S=∅`. For `n≥2` attachment forces `q_v∈A^×` at every `v∉S`, because the
+constant coefficient `(−1)^n q_v^{n(n−1)/2} t_{v,n}` equals `(−1)^n det ρ(Frob_v^geom)`; so for
+`n≥2` and `ℓ` not a unit in `A`, as over `ℤ_ℓ` or `𝔽_ℓ`, `S` contains the places above `ℓ`.
+
+Throughout this target, `Frob_v^geom` is the geometric Frobenius of the Conventions;
+ArithmeticGaloisRepresentations writes its Frobenius polynomials at `Frob_v^ar`. The eigensystem
+needs no topology on `A`. The dual is `ρ^∨(g)=ρ(g^{−1})^T`; twists, coefficient changes and
+restrictions are those of ArithmeticGaloisRepresentations §1.2. Every statement below is a
+definition or follows from the polynomial identities of IntegralHeckeAndGaloisDeterminants §3a.1,
+including its inversion of spherical double cosets, the unramifiedness and Frobenius-polynomial
+API of ArithmeticGaloisRepresentations §2.2, AG2.0's automorphic specialization of the integral
+polynomial and rationality of the good Hecke polynomials, AutomorphicFormsOnReductiveGroups
+§§5.8a–5.8b for the rank-two comparison, and two facts about the operators: `T_{v,n}` is the
+coset of the central element `ϖ_v`, so it acts on `π_v^{GL_n(O_{F_v})}` by `ω_{π_v}(ϖ_v)`, and an
+unramified `ψ_v∘det` is constant with value `ψ_v(ϖ_v)^i` on the double coset of `T_{v,i}`. The
+lemmas that name library declarations rest in addition on those declarations, described in the
+following paragraphs, and the uniqueness of `ρ` on density of Frobenius elements and
+Brauer–Nesbitt.
+
+The library has the polynomial and the Galois-side predicates. `t.heckePoly v` is
+`TauCeti.glnHeckePolynomial n q_v (t_{v,0},…,t_{v,n})`
+(`TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic`); its coefficient formula,
+monicity, degree and constant coefficient are `TauCeti.coeff_glnHeckePolynomial`,
+`TauCeti.monic_glnHeckePolynomial`, `TauCeti.natDegree_glnHeckePolynomial` and
+`TauCeti.coeff_zero_glnHeckePolynomial`, the rank-two form is `TauCeti.glnHeckePolynomial_two`,
+the polynomial formulas of `map`, `smul` and `dual` below follow from
+`TauCeti.map_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_pow_mul_comp` and
+`TauCeti.C_coeff_zero_mul_glnHeckePolynomial_rev_mul_comp`, and
+`TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq` gives the injectivity of
+`equivHeckePoly`. For the representation of `G_F` on `A^n` defined by `ρ`, a
+`TauCeti.ContinuousRep` (`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic`),
+unramifiedness at `v` and outside `S` are
+`TauCeti.ContinuousRep.IsUnramifiedAt` and `TauCeti.ContinuousRep.IsUnramifiedOutside`
+(`TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification`), preserved by duals,
+coefficient changes and tensor products (`TauCeti.ContinuousRep.IsUnramifiedOutside.dual`,
+`TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange`,
+`TauCeti.ContinuousRep.IsUnramifiedOutside.tprod`), and
+`TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq` is the independence of the Frobenius
+polynomial of the place above `v` and the lift. `IsAttachedTo.unique` is
+`TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`
+and `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq`
+(`TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition`) applied at the places outside
+`S` to the arithmetic Frobenius polynomials, which the geometric ones determine; these places
+have Dirichlet density one by `NumberField.Set.hasDirichletDensity_one_of_finite_compl`
+(`TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible`).
+
+Over a nontrivial `A`, `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots` (same module as
+`TauCeti.glnHeckePolynomial`) writes the polynomial of `c•t` as `Polynomial.scaleRoots` by `c_v`.
+For `M∈M_n(A)` and a polynomial `p` of degree at most `m`, `Matrix.charpoly_aeval_eq_resultant`
+(`TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant`) gives `det(X−p(M))=Res_Y(det(Y−M),X−p(Y))`,
+the resultant in `Y` with degree bounds `n` and `m`; `LinearMap.charpoly_aeval_eq_resultant` and
+`LinearMap.charpoly_aeval_eq_of_charpoly_eq` (`TauCeti.LinearAlgebra.Charpoly.Aeval.Resultant`)
+are its forms for endomorphisms of finite free modules, and `Polynomial.charpoly_companion`
+(`TauCeti.LinearAlgebra.Matrix.Charpoly.Companion`) gives a monic polynomial as the
+characteristic polynomial of its companion matrix.
+
+In `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly`,
+`TauCeti.ContinuousRep.charpoly_dual_apply` gives the characteristic polynomial of `g` on the
+contragredient as that of `g^{−1}`, `TauCeti.ContinuousRep.charpoly_apply_inv` that of `g^{−1}`
+as `(−1)^n det ρ(g^{−1})` times the reverse of that of `g`, and
+`TauCeti.ContinuousRep.charpoly_baseChange_apply` that on a base change as the image;
+`TauCeti.ContinuousRep.charpoly_twist_apply`
+(`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly.Twist`) scales the roots by the
+value of the twisting character, and `TauCeti.ContinuousRep.charpoly_semisimplification_apply`
+gives the semisimplification `TauCeti.ContinuousRep.semisimplification`
+(`TauCeti.RepresentationTheory.Continuous.Semisimplification`) the characteristic polynomials
+of `ρ`. `TauCeti.ContinuousRep.dualDualIso`
+(`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations`) is `ρ≅ρ^∨∨`, and
+`TauCeti.ContinuousRep.tprodOfCharacterIsoTwist` (same module) is `ρ⊗χ≅ρ.twist χ`;
+`TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff` and
+`TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le`, in the module of the unramifiedness
+predicates, carry unramifiedness outside `S` to isomorphic representations and to
+representations whose kernel contains that of `ρ`; `TauCeti.ContinuousRep.continuousDet`
+(`TauCeti.RepresentationTheory.Continuous.Determinant.Basic`) is the determinant character.
+`TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq` and
+`TauCeti.ContinuousRep.descendS`
+(`TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification.RestrictedRamification`) factor a
+representation on a Hausdorff module that is unramified outside `S` through `G_{F,S}`. For a
+finite extension `L/K` of nonarchimedean local fields of residue degree `f(L/K)`,
+`TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and
+`TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`
+(`TauCeti.NumberTheory.GaloisRepresentation.Unramified.Restriction`) restrict an unramified
+representation of `G_K` to an unramified representation of `G_L` whose geometric Frobenius
+polynomial is that of `ρ(Frob_K^geom)^{f(L/K)}`.
+
+The determinant law of `ρ` is `TauCeti.Determinant.algHomDet`
+(`TauCeti.RingTheory.PolynomialLaw.Determinant`) of the algebra map `A[G_F]→M_n(A)` extending
+`ρ`, with the characteristic polynomials of `ρ` (`TauCeti.Determinant.charpoly_algHomDet`) and
+the values `det ρ(x)` (`TauCeti.Determinant.algHomDet_apply`). For a determinant law whose
+characteristic polynomial at `r` is the Hecke polynomial with parameters `q` and `T_0,…,T_n`,
+`TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial`
+(`TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Determinant`) gives its value
+`q^{n(n−1)/2}T_n` at `r`, and
+`TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and
+`TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two` give its
+characteristic polynomial at `r^{−1}` for a unit `r` in ranks one and two. The library has
+no Hecke-eigensystem carrier and no attachment predicate; the targets are the carrier, its
+operations, the two attachment predicates and the lemmas below, and a lemma that names library
+declarations is their direct consequence, stated for eigensystems.
+
+The required API is:
+
+- `HeckeEigensystem F n S A`: the carrier above; `t.heckePoly v = P_v(t;X)`, defined through
+  `TauCeti.glnHeckePolynomial`, with the specializations to `t` of the library's coefficient,
+  monicity, degree (over a nontrivial `A`) and constant-coefficient lemmas named above.
+- `HeckeEigensystem.equivHeckePoly`: if `q_v∈A^×` for all `v∉S`, the bijection with families of
+  polynomials `X^n+b_1X^{n−1}+⋯+b_n` with `b_n∈A^×`; for `n=2`, with the families of
+  pairs `(a_v,d_v)` with `d_v∈A^×`.
+- `HeckeEigensystem.map`: `(t.map f)_{v,i}=f(t_{v,i})` for a ring homomorphism `f:A→A′`, with
+  `P_v(t.map f)=f(P_v(t))`, `t.map id=t` and `(t.map f).map g=t.map (g∘f)`.
+- `HeckeEigensystem.restrict`: for `S⊆S′`, the subfamily at the `v∉S′`, with the same
+  polynomials; it is transitive and commutes with `map`.
+- `HeckeEigensystem.smul`: `(c•t)_{v,i}=c_v^i t_{v,i}` for units `c=(c_v)_{v∉S}`; then
+  `P_v(c•t;X)=c_v^n P_v(t;c_v^{−1}X)`, whose roots are `c_v` times those of `P_v(t;X)`;
+  `1•t=t` and `c•(c′•t)=(cc′)•t`.
+- `HeckeEigensystem.normTwist`: for `s∈ℤ` and `q_v∈A^×` for all `v∉S`,
+  `t.normTwist s=(q_v^{−s})_v•t`, so `P_v(t.normTwist s;X)=q_v^{−sn}P_v(t;q_v^sX)`.
+- `HeckeEigensystem.dual`: `(t^∨)_{v,i}=t_{v,n−i}t_{v,n}^{−1}`, with `t^∨∨=t`. If `q_v∈A^×`, then
+  `P_v(t^∨;X)=q_v^{n(n−1)}P_v(t)^{rec}(q_v^{1−n}X)` with `P^{rec}(X)=X^nP(X^{−1})/P(0)`
+  (IntegralHeckeAndGaloisDeterminants §3a.1, inversion of spherical double cosets): its roots are
+  `q_v^{n−1}/β` for the roots `β` of `P_v(t;X)`.
+- `HeckeEigensystem.recip`: for `q_v∈A^×` for all `v∉S`, `t.recip=(t^∨).normTwist (n−1)`, so
+  `(t.recip)_{v,i}=q_v^{−i(n−1)}t_{v,n−i}t_{v,n}^{−1}`, `P_v(t.recip)=P_v(t)^{rec}` and
+  `t.recip.recip=t`. In rank one it is `t_{v,1}↦t_{v,1}^{−1}`; in rank two
+  `(a_v,d_v)↦(a_v/d_v,1/d_v)`.
+- `HeckeEigensystem.map_smul`, `map_normTwist`, `map_dual`, `map_recip`, `restrict_smul`,
+  `restrict_normTwist`, `restrict_dual`, `restrict_recip`: `(c•t).map f=(f(c_v))_v•(t.map f)`,
+  `(t.normTwist s).map f=(t.map f).normTwist s`, `(t^∨).map f=(t.map f)^∨` and
+  `t.recip.map f=(t.map f).recip`, the units hypotheses on the right holding because `f` maps
+  `q_v` to `q_v` and units to units; and the same four identities for `restrict h`, with `c`
+  restricted to the `v∉S′`.
+- `IsAttachedTo`, `IsArithAttachedTo`: attachment and arithmetic attachment as defined above.
+- `isAttachedTo_iff_dual_isArithAttachedTo`: `ρ.IsAttachedTo t ↔ ρ^∨.IsArithAttachedTo t`; it
+  rests on `TauCeti.ContinuousRep.charpoly_dual_apply`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.dual` and `TauCeti.ContinuousRep.dualDualIso`.
+- `isAttachedTo_iff_isArithAttachedTo_recip`: if `q_v∈A^×` for all `v∉S`, then
+  `ρ.IsAttachedTo t ↔ ρ.IsArithAttachedTo t.recip` (IntegralHeckeAndGaloisDeterminants §3a.1,
+  arithmetic and geometric Frobenius conversion). It rests on
+  `TauCeti.ContinuousRep.charpoly_apply_inv` and the polynomial formula of `recip`; in ranks one
+  and two its polynomial content is
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two` for the
+  determinant law of `ρ` at `r=Frob_v^geom` and at `r=Frob_v^ar`.
+- `IsAttachedTo.twist`: for a continuous character `ψ:G_F→A^×` unramified outside `S`,
+  `ρ.IsAttachedTo t → (ρ⊗ψ).IsAttachedTo ((ψ(Frob_v^geom))_v•t)`, resting on
+  `TauCeti.ContinuousRep.charpoly_twist_apply`, `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots`
+  and `TauCeti.ContinuousRep.IsUnramifiedOutside.tprod`, carried to the twist by
+  `TauCeti.ContinuousRep.tprodOfCharacterIsoTwist` and
+  `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`; arithmetic attachment twists
+  by `(ψ(Frob_v^ar))_v` instead. If `κ:G_F→A^×` is continuous, unramified outside `S` and
+  `κ(Frob_v^geom)=q_v^{−1}` for all `v∉S` (for `ℓ`-adic coefficients and `S` containing the
+  places above `ℓ`, `κ=ε_ℓ`), then `(ρ⊗κ^s).IsAttachedTo (t.normTwist s)`.
+- `IsAttachedTo.dual`: if `q_v∈A^×` for all `v∉S` (for `n≥2` attachment forces this),
+  `ρ.IsAttachedTo t → ρ^∨.IsAttachedTo t.recip`; and with `κ` as in `IsAttachedTo.twist`,
+  `(ρ^∨⊗κ^{1−n}).IsAttachedTo t^∨`.
+- `IsAttachedTo.map`: for a continuous ring homomorphism `f:A→A′`,
+  `ρ.IsAttachedTo t → (f∘ρ).IsAttachedTo (t.map f)`, resting on
+  `TauCeti.ContinuousRep.charpoly_baseChange_apply`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange` and `TauCeti.map_glnHeckePolynomial`;
+  the converse holds when `f` is injective.
+- `IsAttachedTo.restrict`, `IsAttachedTo.units_conj`: attachment to `t` gives attachment to
+  `t.restrict h`, and `gρg^{−1}` (`g∈GL_n(A)`) is attached to `t` if and only if `ρ` is
+  (Mathlib `Matrix.charpoly_units_conj`, and `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`
+  for the isomorphism given by `g`).
+- `IsAttachedTo.trace_det`: `tr ρ(Frob_v^geom)=t_{v,1}`, and `det ρ`
+  (`TauCeti.ContinuousRep.continuousDet`) is unramified outside `S`
+  with `det ρ(Frob_v^geom)=q_v^{n(n−1)/2}t_{v,n}`. The value is
+  `TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial` for the determinant law of `ρ`
+  at `Frob_v^geom`, read through `TauCeti.Determinant.charpoly_algHomDet` and
+  `TauCeti.Determinant.algHomDet_apply`, and unramifiedness follows from
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le`.
+- `IsAttachedTo.eigensystem_unique`: if `ρ` is attached to `t` and to `t′`, then `t=t′`, by
+  `TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq` and, for `n≥2`, `q_v∈A^×`.
+- `IsAttachedTo.semisimplification`: over a topological field, if `ρ` is attached to `t` then so
+  is `ρ^ss`, since the characteristic polynomials agree and subquotients of an unramified
+  representation are unramified (ArithmeticGaloisRepresentations §§1.7 and 2.2;
+  `TauCeti.ContinuousRep.charpoly_semisimplification_apply` and
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le`). The converse fails.
+- `IsAttachedTo.unique`: over a Hausdorff topological field `E` of any characteristic, continuous
+  `ρ,ρ′:G_F→GL_n(E)` attached to the same `t` have `ρ^ss≅ρ′^ss`, and `ρ≅ρ′` when both are
+  semisimple (ArithmeticGaloisRepresentations §§1.8, 5.1 and 5.3, applied to the places outside
+  `S`, a set of density one).
+- `IsAttachedTo.restrictField`: let `F′⊂F̄` be finite over `F`, `S′` the places of `F′` above `S`
+  and `f(w|v)` the residue degree of `w|v`. For `f≥1` and a polynomial `P` over `A` of degree at
+  most `n` let `P^{[f]}(X)=Res_Y(P(Y),X−Y^f)`, the resultant in `Y` with degree bounds `n` and `f`
+  (Mathlib `Polynomial.resultant`); it is `∏_j(X−β_j^f)` when `P=∏_j(X−β_j)`. Then
+  `det(X−M^f)=(det(X−M))^{[f]}` for every `M∈M_n(A)`: this is `Matrix.charpoly_aeval_eq_resultant`
+  for the polynomial `Y^f`. Taking for `M` a matrix with `det(X−M)=P`, such as the companion
+  matrix (`Polynomial.charpoly_companion`), shows that `P=X^n+b_1X^{n−1}+⋯+b_n` gives
+  `P^{[f]}=X^n+⋯+(−1)^{n(f+1)}b_n^f`. If `ρ` is attached to `t`, then `ρ|_{G_{F′}}` is unramified
+  at every finite `w∉S′` and `det(X−ρ(Frob_w^geom))=P_v(t;X)^{[f(w|v)]}`, because
+  `I_{F′_w}⊆I_{F_v}` and `Frob_w^geom≡(Frob_v^geom)^{f(w|v)}` modulo `I_{F_v}` for compatible
+  decomposition groups (ArithmeticGaloisRepresentations §2.2; on the local Galois groups these are
+  `TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and
+  `TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`).
+  If `q_v∈A^×` for all `v∉S`, `t.restrictField F′` is the eigensystem of `F′` away from `S′` with
+  these polynomials, and `ρ|_{G_{F′}}` is attached to it; where `f(w|v)=1`, in particular above a
+  place that splits completely in `F′`, `(t.restrictField F′)_{w,i}=t_{v,i}`.
+- `HeckeEigensystem.map_restrictField`, `HeckeEigensystem.restrictField_restrictField`: if
+  `q_v∈A^×` for all `v∉S`, then `(t.restrictField F′).map φ=(t.map φ).restrictField F′` for a ring
+  homomorphism `φ:A→A′`, and `(t.restrictField F′).restrictField F″=t.restrictField F″` for a
+  finite extension `F″⊂F̄` of `F′` (the `q_w=q_v^{f(w|v)}` are units). The first holds because
+  resultants commute with ring homomorphisms (Mathlib `Polynomial.resultant_map_map`); the second
+  because the places of `F″` above `S′` are those above `S`, `f(u|v)=f(u|w)f(w|v)` for places
+  `u|w|v`, and `(P^{[f]})^{[f′]}=det(X−M^{ff′})=P^{[ff′]}` for `M` with `det(X−M)=P`.
+- `isGaloisType_iff`: for a commutative ring `T`, a maximal ideal `m` with finite residue field
+  `k` (discrete topology) and `t` with values in `T`, `m` is of Galois type in the sense of
+  IntegralHeckeAndGaloisDeterminants §3b.1 for `G_{F,S}` (the Galois group of the maximal
+  extension of `F` in `F̄` unramified at the finite places outside `S`), the finite places `v∉S`,
+  geometric Frobenius elements and the polynomials `P_v(t.map (T→k);X)` if and only if some
+  continuous semisimple `ρ̄:G_F→GL_n(k)` is attached to `t.map (T→k)`. It rests on
+  `TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq` and
+  `TauCeti.ContinuousRep.descendS`. Write `t̄=t.map (T→k)` and, for a continuous character
+  `χ:G_{F,S}→k^×` (the character `θ` of IntegralHeckeAndGaloisDeterminants §3b.2),
+  `c=(χ(Frob_v^geom))_v`. The twist transport of §3b.2 by `χ` replaces `P_v(t̄;X)` by its
+  `Polynomial.scaleRoots` by `χ(Frob_v^geom)`, which is `P_v(c•t̄;X)`
+  (`TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots`); if every `q_v∈k^×`, its contragredient
+  transport by `χ` replaces `P_v(t̄;X)` by `P_v(c•t̄.recip;X)`, which is `P_v(t̄^∨;X)` when
+  `χ(Frob_v^geom)=q_v^{n−1}` for all `v∉S`, as for `χ=κ^{1−n}`. Through `isGaloisType_iff`
+  these are the residual forms of `IsAttachedTo.twist` and `IsAttachedTo.dual`, with the
+  semisimplicity that §3b.2 preserves.
+- `HeckeEigensystem.ofAutRep`: for an automorphic representation `π` of `GL_n(𝔸_F)` with `π_v`
+  unramified at every finite `v∉S`, the `ℂ`-valued eigensystem whose `t_{v,i}` is the eigenvalue
+  of `T_{v,i}` on `π_v^{GL_n(O_{F_v})}`. Then `P_v(ofAutRep π S;X)=P_v(π_v;X)` and
+  `t_{v,n}=ω_{π_v}(ϖ_v)` for the central character `ω_{π_v}`. For a Hecke character `ψ` unramified
+  outside `S`, `ofAutRep (π⊗ψ∘det) S=(ψ_v(ϖ_v))_v•ofAutRep π S`; moreover
+  `ofAutRep (π⊗‖det‖^s) S=(ofAutRep π S).normTwist s` and `ofAutRep π^∨ S=(ofAutRep π S)^∨`, the
+  latter by the contragredient roots `q_v^{n−1}/β_j` of AG2.0's integral Frobenius polynomial.
+  For `F` CM or totally real and `π` regular algebraic cuspidal, every `t_{v,i}` lies in `M_π`
+  (AG2.0's rationality of the good Hecke polynomials).
+- `isAttached_iff_isAttachedTo`: for `π` regular algebraic cuspidal, `ι:ℚ̄_ℓ≅ℂ` and a continuous
+  semisimple `r:G_F→GL_n(ℚ̄_ℓ)` unramified outside a finite set, `r.IsAttached ι π` holds if and
+  only if there is a finite `S` containing the places above `ℓ` and the finite places where `π_v`
+  is ramified with `r.IsAttachedTo ((ofAutRep π S).map ι^{−1})`. Under it AG2.0's
+  `IsAttached.unique`, `IsAttached.twist` and `IsAttached.dual` are `IsAttachedTo.unique`,
+  `IsAttachedTo.twist` and `IsAttachedTo.dual` with `κ=ε_ℓ`, using
+  `r_{ℓ,ι}(ψ)(Frob_v^geom)=ι^{−1}ψ_v(ϖ_v)` at the places `v∤ℓ` where `ψ` is unramified.
+- `HeckeEigensystem.toAnemicEigenSystem`: for `n=2`, the map `t↦θ_t` to the
+  `AnemicEigenSystem` of AutomorphicFormsOnReductiveGroups §5.8a (index type the finite places
+  of `F`, the same `S`, coefficient ring `ℤ` and `R=A`) with coordinates `t_v=t_{v,1}` and
+  `s_v=t_{v,2}`, so that `P_v(t;X)=X²−t_vX+q_vs_v`. It is injective with image the systems with
+  every `s_v∈A^×`, and it takes `t.map f` to `map f θ_t`, `t.restrict h` to the restriction of
+  `θ_t` and `c•t` to `twist c θ_t`. For continuous `ρ:G_F→GL_2(A)` unramified outside `S`, with
+  `q_v∈A^×` for all `v∉S`, `ρ.IsArithAttachedTo t` holds if and only if
+  `galoisAnemicEigenSystem ρ=θ_t` (§5.8b, whose coordinates are read at arithmetic Frobenius),
+  and so `ρ.IsAttachedTo t` if and only if `galoisAnemicEigenSystem ρ^∨=θ_t`.
+
+*Needs:* AG2.0: integral Frobenius polynomial; AG2.0: good-place attachment; AG2.0: algebraic Galois characters; AG2.0: Rationality of the good Hecke polynomials; IntegralHeckeAndGaloisDeterminants §3a.1; IntegralHeckeAndGaloisDeterminants §§3b.1–3b.2; ArithmeticGaloisRepresentations §§1.2, 1.7–1.8, 2.1–2.2, 5.1 and 5.3; AutomorphicFormsOnReductiveGroups §§5.8a–5.8b; Mathlib `Matrix.charpoly_map`; Mathlib `Matrix.charpoly_units_conj`; Mathlib `Polynomial.resultant` and `Polynomial.resultant_map_map`; Tau Ceti `TauCeti.glnHeckePolynomial`, `TauCeti.coeff_glnHeckePolynomial`, `TauCeti.monic_glnHeckePolynomial`, `TauCeti.natDegree_glnHeckePolynomial`, `TauCeti.coeff_zero_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_two`, `TauCeti.map_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_pow_mul_comp`, `TauCeti.C_coeff_zero_mul_glnHeckePolynomial_rev_mul_comp` and `TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq`; Tau Ceti `TauCeti.ContinuousRep`, `TauCeti.ContinuousRep.IsUnramifiedAt`, `TauCeti.ContinuousRep.IsUnramifiedOutside`, `TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`, `TauCeti.ContinuousRep.IsUnramifiedOutside.dual`, `TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange` and `TauCeti.ContinuousRep.IsUnramifiedOutside.tprod`; Tau Ceti `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`, `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq` and `NumberField.Set.hasDirichletDensity_one_of_finite_compl`; Tau Ceti `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots`, `Matrix.charpoly_aeval_eq_resultant`, `LinearMap.charpoly_aeval_eq_resultant`, `LinearMap.charpoly_aeval_eq_of_charpoly_eq` and `Polynomial.charpoly_companion`; Tau Ceti `TauCeti.ContinuousRep.charpoly_dual_apply`, `TauCeti.ContinuousRep.charpoly_apply_inv`, `TauCeti.ContinuousRep.charpoly_baseChange_apply`, `TauCeti.ContinuousRep.charpoly_twist_apply`, `TauCeti.ContinuousRep.semisimplification`, `TauCeti.ContinuousRep.charpoly_semisimplification_apply`, `TauCeti.ContinuousRep.dualDualIso`, `TauCeti.ContinuousRep.tprodOfCharacterIsoTwist`, `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`, `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le` and `TauCeti.ContinuousRep.continuousDet`; Tau Ceti `TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq`, `TauCeti.ContinuousRep.descendS`, `TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and `TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`; Tau Ceti `TauCeti.Determinant.algHomDet`, `TauCeti.Determinant.charpoly_algHomDet`, `TauCeti.Determinant.algHomDet_apply`, `TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial`, `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two`.
+
+**Checks.**
+
+- Rank one: for `A=ℚ̄_ℓ` and `S` the places above `ℓ`, `ε_ℓ` is attached to `t_{v,1}=q_v^{−1}`,
+  the `ι^{−1}`-image of `ofAutRep ‖·‖_F S`, and arithmetically attached to `t_{v,1}=q_v`.
+  Attachment through `Frob_v^ar` would pair `ε_ℓ` with `‖·‖_F^{−1}`, against
+  `r_{ℓ,ι}(‖·‖)=ε_ℓ` in AG2.0.
+- For `Δ` at `v=2` the good polynomial `X²+24X+2^{11}` of the Examples gives
+  `(a_2,d_2)=(−24,2^{11})` and `t_{2,2}=2^{10}`. Then `t.recip` has `(a_2,d_2)=(−24·2^{−11},2^{−11})`,
+  the geometric polynomial of `ρ_Δ` in the good-place attachment Checks, whereas `t^∨` has
+  `(a_2,d_2)=(−48·2^{−11},2^{−9})`: the twist `normTwist (n−1)` is part of the conversion.
+- Over `A=𝔽_p` with `n=2` and a place `v|p` outside `S`, `q_v=0`, so `P_v(t;X)=X²−t_{v,1}X` has
+  constant coefficient `0`: no `ρ` is attached, and eigensystems differing only in `t_{v,2}` have
+  the same polynomial.
+- For `(a_v,d_v)=(5,6)` and `c_v=5`, `c•t` has the polynomial `X²−25X+150=(X−10)(X−15)` of the
+  root-multiplier Check of IntegralHeckeAndGaloisDeterminants §3b.2; multiplying every `t_{v,i}`
+  by `c_v` would give `X²−25X+30`.
+- Uniqueness needs semisimplicity: for `F=ℚ`, `A=ℚ_ℓ` and `S={ℓ}`, the trivial representation and
+  `g↦[[1,log_ℓ ε_ℓ(g)],[0,1]]` are both attached to `(a_p,d_p)=(2,1)` and are not isomorphic.
+- For `n=2` and `f(w|v)=2`, `P^{[2]}=X²−(a_v²−2d_v)X+d_v²`, so
+  `(t.restrictField F′)_{w,1}=a_v²−2d_v` and `(t.restrictField F′)_{w,2}=d_v²q_v^{−2}`; squaring
+  each `t_{v,i}` gives the second entry but `a_v²` as the first. For `(a_v,d_v)=(2,1)` the
+  polynomial stays `(X−1)²`.
+- For `n=1` and an algebraic Hecke character `ψ` unramified outside `S`, with `S` containing the
+  places above `ℓ`, `ofAutRep ψ S` has `t_{v,1}=ψ_v(ϖ_v)`, and `isAttached_iff_isAttachedTo`
+  identifies attachment of `r_{ℓ,ι}(ψ)` to its `ι^{−1}`-image with AG2.0's Check
+  `r_{l,ι}(ψ).IsAttached ι ψ`.
+
 ### Examples
 
 For `Δ, a=(10,0)` has labels `{11,0}`; its good polynomial at 2 is `X²+24X+2¹¹`. The reciprocal polynomial distinguishes the geometric and arithmetic conventions. Its root-sum and root-product Check uses complex roots with sum `−24` and product `2¹¹`; no pair of rational roots has those values.
 
 ### Dependencies
 
-ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7; AutomorphicFormsOnReductiveGroups §5.7; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 11; IntegralHeckeAndGaloisDeterminants §3a.1; AG2.P.
+ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7; AutomorphicFormsOnReductiveGroups §5.7; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 11; IntegralHeckeAndGaloisDeterminants §3a.1; AG2.P. The Hecke-eigensystem section also uses IntegralHeckeAndGaloisDeterminants §§3b.1–3b.2, ArithmeticGaloisRepresentations §§1.2, 1.7–1.8, 2.1–2.2, 5.1 and 5.3 and AutomorphicFormsOnReductiveGroups §§5.8a–5.8b.
 ## Layer AG2.1a: Compact-unitary geometry and raw cohomology
 
 Construct the actual compact PEL tower and its Kuga–Sato powers with algebraic coefficients. First produce finite continuous geometric Galois actions and raw traces. Neither a virtual automorphic identity nor a later local correspondence can replace these geometric inputs.
@@ -3850,7 +4155,18 @@ compactification, Newton filtration, local–classical comparison and annihilato
 follow them. The particular families and
 compactifications belong to AG2.3–AG2.4. SmallRamificationAndAbelianVarietyBaseCases owns
 the arbitrary-rank raw carrier and operations; AG2.P owns the compatibility predicates
-and their preservation under those operations.
+and their preservation under those operations. AG2.0 owns rank-`n` Hecke eigensystems
+away from a finite set of places with values in a commutative ring, their coefficient changes,
+twists, duals and restrictions to finite extensions, the attachment of continuous
+representations to them in both Frobenius conventions and the eigensystems of automorphic
+representations; the polynomial identities, the residual Galois-type predicate and its
+transport under character twists and contragredients stay with
+IntegralHeckeAndGaloisDeterminants §§3a.1 and 3b.1–3b.2. In rank two these eigensystems are the
+anemic eigensystems of AutomorphicFormsOnReductiveGroups §5.8a with unit second coordinate;
+that section and §5.8b keep the two-coordinate carrier, its coefficient change, restriction and
+twist and the Galois eigensystem read at arithmetic Frobenius. In rank two AG2.0 owns the
+comparison with them and what they do not state: duals, reciprocals, geometric attachment,
+restriction to finite extensions and the eigensystems of automorphic representations.
 
 The following interfaces retain their supplier's definitions and complete API, including its
 Checks. They are used only after the hypotheses of the named specialization are discharged.
@@ -3871,6 +4187,77 @@ Checks. They are used only after the hypotheses of the named specialization are 
   matrix and representation algebra. `IntermediateField.finiteDimensional_adjoin` supplies
   finite algebraic enlargement by finitely many entries. These are algebraic statements and
   supply no period comparison or automorphic existence.
+- Tau Ceti `TauCeti.glnHeckePolynomial` with `TauCeti.coeff_glnHeckePolynomial`,
+  `TauCeti.monic_glnHeckePolynomial`, `TauCeti.natDegree_glnHeckePolynomial`,
+  `TauCeti.coeff_zero_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_two`,
+  `TauCeti.map_glnHeckePolynomial`, `TauCeti.glnHeckePolynomial_pow_mul_comp`,
+  `TauCeti.C_coeff_zero_mul_glnHeckePolynomial_rev_mul_comp` and
+  `TauCeti.pow_choose_two_mul_eq_of_glnHeckePolynomial_eq` in
+  `TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic` supply the integral `GL_n` Hecke
+  polynomial with its coefficients, monicity, degree, determinant coefficient, rank-two form,
+  coefficient change, twist and inversion formulas, and the recovery of each `q^{i(i−1)/2}T_i`
+  from the polynomial. Tau Ceti `TauCeti.ContinuousRep`
+  (`TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic`) is the continuous
+  representation carrier, and `TauCeti.ContinuousRep.IsUnramifiedAt`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside`,
+  `TauCeti.ContinuousRep.IsUnramifiedAt.charpoly_apply_eq`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.dual`,
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.baseChange` and
+  `TauCeti.ContinuousRep.IsUnramifiedOutside.tprod` in
+  `TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification` supply unramifiedness of a
+  representation of `G_F` at a finite place and outside a set of finite places, its
+  preservation under duals, coefficient changes and tensor products, and the independence of
+  the Frobenius polynomial of the place above `v` and the lift.
+  `TauCeti.ContinuousRep.nonempty_equiv_semisimplification_baseChange_of_frobenius_charpoly_eq`
+  and `TauCeti.ContinuousRep.nonempty_equiv_baseChange_of_frobenius_charpoly_eq` in
+  `TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition` supply recognition by
+  Frobenius polynomials on a set of places of Dirichlet density one, and
+  `NumberField.Set.hasDirichletDensity_one_of_finite_compl` in
+  `TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible` gives cofinite
+  sets of places density one. AG2.0's Hecke-eigensystem section uses these declarations.
+- Tau Ceti `Matrix.charpoly_aeval_eq_resultant` in
+  `TauCeti.LinearAlgebra.Matrix.Charpoly.Resultant`, `LinearMap.charpoly_aeval_eq_resultant` and
+  `LinearMap.charpoly_aeval_eq_of_charpoly_eq` in `TauCeti.LinearAlgebra.Charpoly.Aeval.Resultant`
+  and `Polynomial.charpoly_companion` in `TauCeti.LinearAlgebra.Matrix.Charpoly.Companion` supply
+  the characteristic polynomial of a polynomial in a matrix or endomorphism as a resultant
+  (Mathlib `Polynomial.resultant` and `Polynomial.resultant_map_map` in
+  `Mathlib.RingTheory.Polynomial.Resultant.Basic`) and that of a companion matrix;
+  `TauCeti.glnHeckePolynomial_pow_mul_eq_scaleRoots` in
+  `TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Basic` supplies the twisted Hecke
+  polynomial as a root scaling. `TauCeti.ContinuousRep.charpoly_dual_apply`,
+  `TauCeti.ContinuousRep.charpoly_apply_inv` and `TauCeti.ContinuousRep.charpoly_baseChange_apply`
+  in `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly`,
+  `TauCeti.ContinuousRep.charpoly_twist_apply` in
+  `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly.Twist`,
+  `TauCeti.ContinuousRep.semisimplification` and
+  `TauCeti.ContinuousRep.charpoly_semisimplification_apply` in
+  `TauCeti.RepresentationTheory.Continuous.Semisimplification`, `TauCeti.ContinuousRep.dualDualIso`
+  and `TauCeti.ContinuousRep.tprodOfCharacterIsoTwist` in
+  `TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations` and
+  `TauCeti.ContinuousRep.continuousDet` in
+  `TauCeti.RepresentationTheory.Continuous.Determinant.Basic` supply the characteristic
+  polynomials of contragredients, inverses, base changes, twists and semisimplifications, the
+  double dual, the twist as a tensor product with a character line and the determinant
+  character; `TauCeti.ContinuousRep.Iso.isUnramifiedOutside_iff`
+  and `TauCeti.ContinuousRep.IsUnramifiedOutside.of_ker_le` in
+  `TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification` transport unramifiedness.
+  `TauCeti.ContinuousRep.isUnramifiedOutside_iff_exists_res_eq` and
+  `TauCeti.ContinuousRep.descendS` in
+  `TauCeti.NumberTheory.GaloisRepresentation.GlobalRamification.RestrictedRamification` supply
+  the factorisation through `G_{F,S}`, and
+  `TauCeti.ContinuousRep.IsUnramified.res_continuousAbsoluteGaloisGroupExtend` and
+  `TauCeti.ContinuousRep.IsUnramified.frobCharpolyGeom_res_continuousAbsoluteGaloisGroupExtend`
+  in `TauCeti.NumberTheory.GaloisRepresentation.Unramified.Restriction` the restriction of an
+  unramified local representation to a finite extension. `TauCeti.Determinant.algHomDet`,
+  `TauCeti.Determinant.charpoly_algHomDet` and `TauCeti.Determinant.algHomDet_apply` in
+  `TauCeti.RingTheory.PolynomialLaw.Determinant` supply the determinant law of a matrix
+  representation with its characteristic polynomials and values, and
+  `TauCeti.Determinant.apply_eq_of_charpoly_eq_glnHeckePolynomial`,
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_one` and
+  `TauCeti.Determinant.charpoly_inv_eq_of_charpoly_eq_glnHeckePolynomial_two` in
+  `TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Determinant` its value, and its rank-one and
+  rank-two characteristic polynomials at the inverse, at a unit whose characteristic polynomial is
+  the Hecke polynomial. AG2.0's Hecke-eigensystem section uses these declarations.
 - GlobalNumberFields Layers 9–10 supply Hecke characters, infinity types and the cyclotomic
   dictionary; ClassFieldTheory Layers 7 and 11 supply local and global reciprocity. Use the
   inverse of their arithmetic Artin maps for geometric Frobenius. AG2.2's S-general extension
@@ -3931,6 +4318,12 @@ Checks. They are used only after the hypotheses of the named specialization are 
   algebraic cuspidal `GL_n` over any number field in cohomological normalization.
   AG2.0 specializes that field to CM and totally real fields and proves the good Hecke polynomial
   and attached Galois trace comparisons.
+- AutomorphicFormsOnReductiveGroups §5.8a supplies `AnemicHeckePresentation` and
+  `AnemicEigenSystem` with its coordinates `t_v` and `s_v`, coefficient transport `map`,
+  restriction on enlarging `S` and `twist`; §5.8b supplies `galoisAnemicEigenSystem` of a
+  rank-two representation, read at arithmetic Frobenius when every `q_v` is a unit, with its
+  characteristic-polynomial, coefficient-change and twist laws. AG2.0's Hecke-eigensystem
+  section compares its rank-two eigensystems with them.
 - EndoscopicTransferAndUnitaryTraceComparison §9.1 (Raw compact-unitary PEL cohomology)
   supplies, for its Harris–Taylor division-algebra datum, the seven operations of its raw
   interface: the raw PEL model at a neat level, the algebraic coefficient local system, the
@@ -3987,7 +4380,7 @@ Checks. They are used only after the hypotheses of the named specialization are 
   AG2.P identifies the compatible normalized systems used here with those supplied objects;
   AG2.1a verifies the compact PEL/Hecke specialization and corrected-projector compatibility.
   AG2.5 constructs the two-chart product comparison and filtration.
-- PadicPeriodRings §§4.1–4.3 supply `B_cris, B_st, B_dR` and their actual invariant functors
+- PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply `B_cris, B_st, B_dR` and their actual invariant functors
   and admissibility predicates. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0–R07.3.3
   supply finite-`K` filtered `(φ,N)`-modules, weak admissibility and the semistable realization
   interface. PhiGammaModulesAndIwasawaCohomology §§1.1–1.2 owns the common coefficient Robba
