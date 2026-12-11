@@ -1308,14 +1308,14 @@ theorem schatten_hilbert_cot {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hfi
     hilbertNorm (TauCeti.SchattenClass ℂ p H H) p.toReal ≤
       ENNReal.ofReal (Real.cot (Real.pi / (2 : ℝ)^(n+1))) := by sorry
 
-/-- Lipschitz functional calculus bounds the Schatten norm of a quasicommutator. -/
+/-- Quasicommutator estimate for bounded self-adjoint operators on two Hilbert spaces. -/
 theorem quasicommutator_lipschitz {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hfin : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ (H : Type*) (K : Type*)
       [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
       [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
       (L : ℝ≥0) (f : ℝ → ℝ) (_ : LipschitzWith L f)
       (A : H →L[ℂ] H) (B : K →L[ℂ] K) (V : K →L[ℂ] H),
-      IsSelfAdjoint A → IsCompactOperator A → IsSelfAdjoint B → IsCompactOperator B →
+      IsSelfAdjoint A → IsSelfAdjoint B →
       TauCeti.schattenGauge p (A.comp V - V.comp B) < ∞ →
       TauCeti.schattenGauge p ((cfc f A).comp V - V.comp (cfc f B)) ≤
         C * L * TauCeti.schattenGauge p (A.comp V - V.comp B) := by sorry
