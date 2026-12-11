@@ -32,14 +32,14 @@ primes and `p = 2`. Koecher's principle holds for g > 1 and a regular admissible
 algebra over a suitable ring inverting the discriminant and the norm of the level: sections of the
 weight-κ line on the open moduli space extend uniquely to the toroidal model.
 
-The arithmetic input to Koecher's principle is stated in `Suggested.lean`. Let g > 1 and let U have
+The arithmetic input to Koecher's principle is a theorem of Tau Ceti. Let g > 1 and let U have
 finite index in the units of the integers of F. For any commutative ring R, suppose a : F → R
 satisfies a(u²ξ) = c(u, ξ)·a(ξ) for u in U, with each c(u, ξ) a unit of R. Suppose also that a fixed
 positive combination of the real embeddings of ξ is bounded below where a(ξ) ≠ 0. Then every such ξ
 is 0 or totally positive. For F = ℚ(√5), the traces of the multiples u²ξ of a nonzero, not totally
 positive ξ are unbounded below.
 
-`Suggested.lean` also states the scheme theorem used for global functions on the boundary. For a
+`Suggested.lean` states the scheme theorem used for global functions on the boundary. For a
 proper flat morphism of finite presentation with geometrically reduced, geometrically connected
 fibres, after any base change, the functions on an open of the base are exactly those on its
 preimage.
@@ -70,7 +70,7 @@ Klingen correspondence, uses Layer 4). Layer 7 assembles Layers 0–6 into integ
 compactifications. Layer 8 uses Layers 0, 1, 4 and 6 and the generic results 7.32–7.33, but not the
 good-prime models of Layer 7: its Hilbert models at primes dividing the discriminant are built
 directly, by Layer 0 charts, Layer 6 families and the gluing theorem 8.57. The elementary arithmetic of 8.1–8.8 and 8.16–8.20 is independent of everything else.
-Its Koecher support theorem 8.5 is stated in `Suggested.lean`.
+Its Koecher support theorem 8.5 is a theorem of Tau Ceti.
 
 Numerical labels are reference labels. Build 0.21 before 0.8; 2.8 before 2.5 and 2.10 before
 2.9; 6.8 before 6.6; 7.32–7.33 before 7.13–7.16, and 7.31 before 7.20–7.22. In Layer 8,
@@ -297,7 +297,7 @@ the pulled-back torsor, coherently for identity and composition); `embedding_tor
 `embedding_changeTrivialization` (if `t_β = t_α g_{αβ}` then the weight-`m` coordinates satisfy
 `q_{β,m} = m(g_{αβ})⁻¹ q_{α,m}`, and these transitions preserve multiplication, boundary ideals and
 face maps); `embedding_homEquiv` (maps `Y → T(σ)` over `Z` correspond to `O_Z`-algebra maps
-`A_σ → f_*O_Y`). *Needs:* 0.21; AlgebraicVectorBundles L1A–L1B (relative spectrum); SchemeAndStackFoundations Layer 1 (fpqc
+`A_σ → f_*O_Y`). *Needs:* 0.21; AlgebraicVectorBundles L1A–L1B (relative spectrum); SchemeAndStackFoundations §1.1 (fpqc
 descent of quasi-coherent algebras); Tau Ceti `TauCeti.SplitTorus.groupScheme`; Mathlib
 `AddMonoidAlgebra.domCongr`; AnalyticToricGeometry Layer 0.
 
@@ -321,7 +321,9 @@ supporting-character face formula of AnalyticToricGeometry Layer 0); the open is
 monomial of weight `m` is invertible, which is well defined because a change of trivialization
 multiplies it by a unit. This is a statement about ordinary charts; it gives no map between
 completions along two different strata ([Lan], Lemma 6.1.2.4 and Theorem 6.1.2.8(2), pp. 443–445).
-*Needs:* 0.8; SchemeAndStackFoundations Layer 0, Layer 1; AnalyticToricGeometry Layer 0.
+*Needs:* 0.8; SchemeAndStackFoundations §§0.1 and 0.2 (quasi-coherent algebras and their relative
+spectra); SchemeAndStackFoundations §1.1 (descent along trivializations); AnalyticToricGeometry
+Layer 0.
 
 **Checks.**
 
@@ -342,7 +344,8 @@ the ray generators extend to an integral basis (simpliciality is weaker). The ba
 of this comparison, not part of the definition of `T(σ)`: a change of basis or of trivialization
 acts by the induced monomial map and character units. The algebra map is Mathlib's
 `AddMonoidAlgebra.domCongr` along the monoid equivalence ([Lan], 6.1.1.11 and Theorem 6.1.2.8(5),
-pp. 442–445). *Needs:* 0.8; Mathlib `AddMonoidAlgebra.domCongr`; SchemeAndStackFoundations Layer 0;
+pp. 442–445). *Needs:* 0.8; Mathlib `AddMonoidAlgebra.domCongr`;
+SchemeAndStackFoundations §§0.1 and 0.2 (quasi-coherent algebras and their relative spectra);
 AnalyticToricGeometry Layer 0.
 
 **Checks.**
@@ -363,7 +366,10 @@ submonoid (and a saturated subgroup); on a trivialization apply 0.1, 0.4, 0.5 an
 descend along the character-unit cocycle. This is the closed stratum as a scheme: the ideal is the
 off-face ideal, not its radical, and it agrees with the reduced closed orbit only under a separate
 reducedness hypothesis ([Lan], Lemma 6.1.2.6 and Definition 6.1.2.7, pp. 443–445). *Needs:* 0.4,
-0.5, 0.7, 0.8, 0.21; SchemeAndStackFoundations Layer 0, Layer 1; AnalyticToricGeometry Layer 0.
+0.5, 0.7, 0.8, 0.21; SchemeAndStackFoundations §§0.1, 0.2, 0.4 and 0.28 (quasi-coherent algebras,
+relative spectra, quotients and base change of ideal sheaves);
+SchemeAndStackFoundations §§1.1, 1.15 and 1.16 (descent, torsors and their pushout);
+AnalyticToricGeometry Layer 0.
 
 **Checks.**
 
@@ -385,7 +391,8 @@ the intersection is smooth over the local base because polynomial and Laurent al
 Smoothness over an arithmetic base also needs smoothness of the base, and the statement concerns
 the components of one chart: identifying global boundary branches requires the neat-level branch
 separation of 7.6–7.8 ([Lan], 6.1.2.6–6.1.2.8 and the charts of 6.3.2.5, pp. 443–445 and 503).
-*Needs:* 0.5, 0.7, 0.10; SchemeAndStackFoundations Layer 0, Layer 1.
+*Needs:* 0.5, 0.7, 0.10; SchemeAndStackFoundations §§0.1, 0.2 and 0.28 (relative spectra, base
+change of ideal sheaves); SchemeAndStackFoundations §1.1 (descent along the transition maps).
 
 **Checks.**
 
@@ -503,7 +510,7 @@ The API: `affineChart_baseChange`; `finiteFanScheme_baseChange` (coherent for id
 composition); `finiteFanScheme_complex` (agreement with AnalyticToricGeometry's realization over
 `ℂ`); `finiteFanScheme_torusAction`; `finiteFanScheme_glue_hom` (maps out of `X_{Σ,R}` correspond to
 compatible maps out of the charts). *Needs:* 0.6, 0.7; AnalyticToricGeometry Layer 0;
-SchemeAndStackFoundations Layer 0; Tau Ceti `TauCeti.SplitTorus.groupScheme`; Mathlib
+SchemeAndStackFoundations §0.28 (stratum ideals under coefficient change); Tau Ceti `TauCeti.SplitTorus.groupScheme`; Mathlib
 `AlgebraicGeometry.Spec`, `AlgebraicGeometry.Spec.map`.
 
 **Checks.**
@@ -527,8 +534,9 @@ argument on character monomials over arbitrary coefficients, and descends proper
 over `ℂ` it is AnalyticToricGeometry Layer 5, item 3. For arithmetic quotients one needs in addition
 the separated finite-type quotient models of Layers 2 and 7 and complete compatible systems: orbit
 finiteness does not make an unquotiented infinite toric scheme proper ([Pink], 6.25 and 6.27,
-pp. 112–115). *Needs:* 0.8, 0.16; AnalyticToricGeometry Layer 5; SchemeAndStackFoundations Layer 0,
-Layer 1.
+pp. 112–115). *Needs:* 0.8, 0.16; AnalyticToricGeometry Layer 5; SchemeAndStackFoundations §0.11
+(properness descends along field extensions, for the geometric-fibre test);
+SchemeAndStackFoundations §1.1 (fpqc descent).
 
 **Checks.**
 
@@ -560,7 +568,7 @@ p. 445). *Needs:* 0.10, 0.12; SchemeAndStackFoundations Layer 0.
 
 ### 0.19 Completed regular charts
 
-Prove `TauCeti.Toric.completedChart_coeff`: for `r > 0` the `t`-adic completion
+Prove that for `r > 0` the `t`-adic completion
 `lim_h A_R/(t^h)` is identified with families `c_{a,b}`, `(a, b) ∈ ℕ^r × ℤ^s`, such that for each
 `h > 0` only finitely many nonzero `c_{a,b}` have `a ∉ (h, …, h) + ℕ^r`, with multiplication the
 convolution, finite in each quotient. Sections with finite poles belong to the localization
@@ -572,6 +580,10 @@ morphism) under that layer's hypotheses. The condition is finiteness outside eve
 is not the full power-series ring, and arbitrary localizations or tensor products are not claimed to
 commute with completion. The quotient `A_R/(t^h)` has the monomial basis with some `a_i < h`
 ([Dimitrov], §2, pp. 529–530). *Needs:* 0.16, 0.18; AdicSpacesPartIII F0.
+
+*In Tau Ceti:* `TauCeti.Toric.completedChartCoeffEquiv`, `TauCeti.Toric.completedChartFamilies`,
+`TauCeti.Toric.completedChartCoeff_mul` (the coefficient families and their convolution product; the
+localization, the naturality in `R` and the comparison with AdicSpacesPartIII F0 are not part of them).
 
 **Checks.**
 
@@ -596,7 +608,8 @@ monoids gives finiteness. A further subdivision gives a proper map that need not
 up the origin of a regular two-dimensional cone has an exceptional curve). For arithmetic cusp
 systems the statement is used chartwise and descent through the quotient is checked separately
 ([Dimitrov], Remark 7.3, p. 543; [Lan17], Theorem 6.1(3)–(4), pp. 22–23, and Construction 4.5,
-p. 11). *Needs:* 0.9, 0.16; AnalyticToricGeometry Layer 5; SchemeAndStackFoundations Layer 0, Layer 1.
+p. 11). *Needs:* 0.9, 0.16; AnalyticToricGeometry Layer 5; SchemeAndStackFoundations §0.30 (normal
+schemes), SchemeAndStackFoundations Layer 1.
 
 **Checks.**
 
@@ -617,8 +630,9 @@ graded algebras. Pushout along the quotient torus with character lattice a satur
 fppf locally `T` is trivial and `π_*O_T = O_Z[M]`; quasi-coherent comodules over the Hopf algebra of
 `D(M)` are exactly `M`-graded modules; descend the grading and the multiplication (SGA 3, Exposé I,
 Proposition 4.7.3 and Corollary 4.7.3.1, re-edition pp. 30–31; [Lan], 6.1.2.1–6.1.2.2, pp. 443–444; [FKW], 3.2.1, p. 24). *Needs:* Tau Ceti
-`TauCeti.SplitTorus.groupScheme`; AlgebraicVectorBundles L1A–L1B (relative spectrum); SchemeAndStackFoundations Layer 1 (torsors,
-fpqc descent of quasi-coherent modules and affine morphisms).
+`TauCeti.SplitTorus.groupScheme`; AlgebraicVectorBundles L1A–L1B (relative spectrum);
+SchemeAndStackFoundations §§1.1, 1.15 and 1.16 (fpqc descent of quasi-coherent modules and affine
+morphisms; torsors and their pushout).
 
 **Checks.**
 
@@ -626,6 +640,266 @@ fpqc descent of quasi-coherent modules and affine morphisms).
 - For `M = 0`, `T = Z`.
 - The `G_m`-torsor with weight-one line `L` is `Spec ⊕_{n ∈ ℤ} L^{⊗n}`; it has a global nonvanishing
   weight-one function only when `L ≅ O_Z`.
+
+### 0.22 Formal series on a monoid with finite decompositions
+
+Define `TauCeti.AddMonoidPowerSeries R P` (suggested home
+`TauCeti/RingTheory/AddMonoidPowerSeries/Basic`), written `R[[P]]`. Here `R` is as in (0-a) and `P`
+is an additive commutative monoid in which every `p` has only finitely many decompositions
+`p = a + b` (Mathlib's `Finset.HasAntidiagonal P`). The carrier is the set of all functions
+`f : P → R`, `f(p)` being the coefficient of `e_p`; the sum is pointwise, the product is the
+convolution `(fg)(p) = ∑_{a+b=p} f(a)g(b)`, the unit is `e_0`, and `r ∈ R` is the constant `r e_0`.
+Associativity sums both sides over the finitely many triples with `a + b + c = p`. The ring depends
+on `R` and `P` alone. For an `R`-module `N`, `N[[P]]` is the `R[[P]]`-module of all functions
+`P → N` under the same convolution. The product is Mathlib's discrete convolution
+`DiscreteConvolution.addRingConvolution` (a `tsum`, for any topology on `R`), which
+`DiscreteConvolution.addRingConvolution_eq_sum_antidiagonal` writes as this finite sum; Mathlib
+proves no associativity for it and puts no ring structure on these functions. For `P = ι →₀ ℕ`
+the identity of coefficient functions is an `R`-algebra isomorphism with Mathlib's
+`MvPowerSeries ι R`, whose carrier is `(ι →₀ ℕ) → R` and whose product is the same antidiagonal sum
+(`MvPowerSeries.coeff_mul`). For `P = ℕ`, `mapDomain` (below) along the isomorphism
+`n ↦ single () n` identifies `R[[ℕ]]` with `PowerSeries R`, which is `MvPowerSeries Unit R`. The
+statements below name the hypotheses on `P` they use:
+
+- (S) `a + b = 0` only for `a = b = 0`; equivalently `{0}` is a face of `P` in the sense of (0-b).
+- (U) (S) holds, and `a + p = p` only for `a = 0`. A cancellative monoid with (S) satisfies (U).
+- (L) `P` is a submonoid of a `ℚ`-vector space, and some additive map `ℓ : P → ℝ` has
+  `{p ∈ P : ℓ(p) ≤ c}` finite for every real `c`. Then `ℓ(p) > 0` for `p ≠ 0` (otherwise the
+  distinct multiples of `p` lie below one bound), so `P` has finite decompositions and satisfies (U).
+  If `P` lies in an abelian group `G` and `ℓ` is the restriction of an additive map `G → ℤ`, these
+  data are Tau Ceti's `TauCeti.PositiveDegrees G` (`TauCeti/Algebra/PositiveDegrees/Basic`), and
+  `TauCeti.PositiveDegrees.hasAntidiagonal` is the `Finset.HasAntidiagonal` structure on `P`.
+
+The API:
+
+- `coeff p : R[[P]] →ₗ[R] R`, with `ext` (series with the same coefficients are equal), `coeff_mul`
+  (the antidiagonal sum), `coeff_one` and `coeff_C`.
+- `ofAddMonoidAlgebra : R[P] →ₐ[R] R[[P]]`, the inclusion of the finitely supported functions: an
+  injective `R`-algebra map with `e_p e_q = e_{p+q}`. For cancellative `P`,
+  `coeff (p + q) (e_p f) = coeff q f`, and `coeff r (e_p f) = 0` when `r ∉ p + P`.
+- `constantCoeff`: under (S), `f ↦ f(0)` is an `R`-algebra map `R[[P]] → R`, a left inverse of the
+  constants. On `R[P]` it is the quotient map by `J_{0}` followed by `R[P] ⧸ J_{0} ≅ R[{0}] = R`
+  (0.4, 0.5 for the face `{0}`).
+- `map ρ` for a ring map `ρ : R → R′`, `f ↦ ρ ∘ f`: a ring map commuting with `coeff`, the
+  constants, `ofAddMonoidAlgebra` and `constantCoeff`, with `map id = id` and
+  `map (ρ′ ∘ ρ) = map ρ′ ∘ map ρ`; it is injective or surjective when `ρ` is. The same holds for
+  `N[[P]]` and `R`-linear maps `N → N′`. For finitely presented `N` the map
+  `R[[P]] ⊗_R N → N[[P]]` is bijective: it is for `N = R^n`, and both sides are right exact in `N`
+  because a product of exact sequences is exact. With a period map as in `toNovikovSeries` below,
+  `map ρ` is Tau Ceti's `TauCeti.NovikovSeries.mapRingHom` along the identity of `P`, `N[[P]]` with
+  its action is `TauCeti.NovikovSeries.module`, and the map from the tensor product is
+  `TauCeti.NovikovSeries.ofTensorProduct`, bijective for finite free `N`
+  (`TauCeti.NovikovSeries.ofTensorProduct_bijective`) and surjective for finite `N`
+  (`TauCeti.NovikovSeries.ofTensorProduct_surjective`); the finitely presented case is not there.
+- `mapDomain π` for a homomorphism of additive monoids `π : P → Q` with finite fibres, `Q` also with
+  finite decompositions: `(π_*f)(q) = ∑_{π(p) = q} f(p)` is an `R`-algebra map, functorial in `π`,
+  surjective if `π` is, and injective if `π` is (extension by zero along a submonoid). If `Q` has a
+  period map `ℓ` as in `toNovikovSeries` below, then `ℓ ∘ π` is one for `P` (its levels are finite
+  unions of fibres), and `mapDomain π` is Tau Ceti's `TauCeti.NovikovSeries.mapAlgHom` along the
+  identity of `R` and along `π`, which takes the period map `ℓ ∘ π` to `ℓ` with factor `1`. Its
+  underlying map is `TauCeti.NovikovSeries.map`, with the fibre sum
+  `TauCeti.NovikovSeries.coeff_map`, the composition law `TauCeti.NovikovSeries.map_map`, and
+  `TauCeti.NovikovSeries.map_injective` and `TauCeti.NovikovSeries.map_surjective`. For
+  `TauCeti.PositiveDegrees` data, `TauCeti.PositiveDegrees.completionComponent_limQuotientsMap_eq_sum`
+  (`TauCeti/Algebra/PositiveDegrees/Completion`) is the same fibre sum for the `R`-linear map
+  induced on the limits of `limit` along `{ℓ ≤ k}`.
+- `twist σ α φ` for a ring automorphism `σ` of `R`, an additive automorphism `α` of `P` and a map
+  `φ : P → R^×` with `φ(0) = 1` and `φ(a + b) = φ(a)φ(b)`: defined by
+  `(twist σ α φ f)(α p) = φ(p) σ(f(p))`, so `r e_p ↦ φ(p) σ(r) e_{αp}`. It is a `σ`-semilinear ring
+  automorphism; for `σ = id`, written `twist α φ`, it is an `R`-algebra automorphism. The laws are
+  `twist σ α φ ∘ twist σ′ β ψ = twist (σ ∘ σ′) (α ∘ β) (p ↦ σ(ψ(p)) φ(β p))`,
+  `twist id id 1 = id`, and `map ρ ∘ twist σ α φ = twist σ′ α (ρ ∘ φ) ∘ map ρ` whenever
+  `ρ ∘ σ = σ′ ∘ ρ`. For `σ = id` the same formula acts on `N[[P]]`, with
+  `twist α φ (h f) = (twist α φ h)(twist α φ f)` for `h ∈ R[[P]]`. With a period map `ℓ` as in
+  `toNovikovSeries`, `twist id φ` is Tau Ceti's `TauCeti.NovikovSeries.twist` by `φ` as a character
+  with values in `R` (`TauCeti.NovikovSeries.coeff_twist`), `twist α 1` is
+  `TauCeti.NovikovSeries.domCongr` along `α` from the period map `ℓ ∘ α` to `ℓ`
+  (`TauCeti.NovikovSeries.coeff_domCongr`), `twist σ id 1` is `map σ`, and `twist σ α 1` is
+  `TauCeti.NovikovSeries.mapRingHom` along `σ` and `α`, from the period map `ℓ ∘ α` to `ℓ`. Of the
+  composition law only the case `φ = ψ = 1` is there: `TauCeti.NovikovSeries.mapRingHom_comp`, with
+  `TauCeti.NovikovSeries.domCongr_trans` for `σ = σ′ = id`.
+- `semiInvariants c`: for a family `(α_γ, φ_γ)_{γ ∈ Γ}` as in `twist` with `σ = id`, and a multiplier
+  `c : Γ → R^×`, the `f ∈ N[[P]]` with `f(α_γ p) = c_γ φ_γ(p) f(p)` for all `γ` and `p`,
+  equivalently `twist α_γ φ_γ f = c_γ⁻¹ f`. It is an `R`-submodule. `semiInvariants 1 ⊆ R[[P]]` is an
+  `R`-subalgebra (the `Γ`-invariant series when every `φ_γ = 1`), and a product of elements of
+  `semiInvariants c ⊆ R[[P]]` and `semiInvariants c′ ⊆ N[[P]]` lies in `semiInvariants (c c′)`;
+  so each `semiInvariants c` is a module over `semiInvariants 1`. A weight enters only through `c`;
+  the phases `φ_γ` belong to the action.
+- `isUnit_iff`: under (U), `f` is a unit if and only if `f(0)` is a unit of `R`. The relation
+  "`p = a + b` with `a ≠ 0`" from `b` to `p` is transitive by (S), irreflexive by (U), and gives each
+  `p` finitely many predecessors, so it is well founded; the inverse is built by recursion along it.
+  Under (L) this is Tau Ceti's `TauCeti.NovikovSeries.isUnit_residue_iff` read through
+  `toNovikovSeries`: `ℓ > 0` on `P ∖ {0}`, so every series lies in
+  `TauCeti.NovikovSeries.nonnegSubring` and its residue is its constant coefficient.
+- `isLocalRing`: under (U), if `R` is local with maximal ideal `m`, then `R[[P]]` is local with
+  maximal ideal `{f : f(0) ∈ m}` and residue field `R ⧸ m`.
+- `isDomain`: under (L), if `R` is a domain so is `R[[P]]`. Through `toNovikovSeries` this is Tau
+  Ceti's `TauCeti.NovikovSeries.instIsDomain`, whose hypothesis that `R[P]` has no zero divisors
+  holds because `P` inherits Mathlib's `UniqueSums` from the `ℚ`-vector space
+  (`UniqueSums.of_injective_addHom`) and Mathlib's `AddMonoidAlgebra` over a monoid with `UniqueSums`
+  and a coefficient ring without zero divisors has none.
+- `limit`: call a finite `S ⊆ P` closed if `p ∈ S` and `p = a + b` imply `a, b ∈ S`. Then
+  `I_S = span{e_p : p ∉ S}` is an ideal of `R[P]`, `R[P] ⧸ I_S` is free on `S`, every finite subset
+  lies in a closed one, and `R[[P]]` is the inverse limit of the `R[P] ⧸ I_S` as `R`-algebras, with
+  `R[P]` dense. Under (L) the sets `{ℓ ≤ k}` are closed and every finite closed set lies in one; for
+  `TauCeti.PositiveDegrees` data, `TauCeti.PositiveDegrees.completionEquivPi`
+  (`TauCeti/Algebra/PositiveDegrees/Completion`) is the `R`-linear part of this limit along them.
+  With a period map `ℓ` as in `toNovikovSeries`, `ℓ ≥ 0` (if `ℓ(p) < 0`, the multiples of `p` lie
+  in the finite level `{ℓ ≤ 0}`, so two coincide and `ℓ(p) = 0`); so the finite sets `{ℓ < C}` are
+  closed, every finite closed set lies in one, and the limit topology (each `R[P] ⧸ I_S` discrete)
+  is the period topology of `TauCeti.NovikovSeries`. Its completeness (Tau Ceti's `CompleteSpace`
+  instance on `TauCeti.NovikovSeries`, in `TauCeti/RingTheory/NovikovSeries/Topology`) and the
+  density `TauCeti.NovikovSeries.denseRange_ofAddMonoidAlgebra` (in `TopologicalRing`) are the
+  topological form of `limit`, and `TauCeti.NovikovSeries.completionPkg` (in `Topology`) presents
+  the Novikov series as the completion of the finitely supported functions for the induced uniform
+  structure; the inverse limit as `R`-algebras is not in Tau Ceti. ScatteringDiagrams §0.3 plans
+  it: under (L) the ideals `I_S` for `S = {ℓ < k}`, `k ∈ ℕ`, form an *AlgFiltration* of `R[P]`
+  (decreasing and multiplicative, with `I_∅ = R[P]`), and its completion as an `R`-algebra,
+  *AlgFiltration.completionSubalgebra*, is this limit. For a commutative `ℚ`-algebra `R` and
+  positive degree data `(P, δ)` on a lattice (ScatteringDiagrams §0.1), ScatteringDiagrams §4.1
+  calls this completion for `ℓ = δ` the degree completion `R[[P]]`.
+- `adicCompletion`: if `P` is finitely generated and satisfies (L), the powers `J_{0}^n` and the
+  ideals `I_S` define the same topology, so `R[[P]]` is `lim_n R[P] ⧸ J_{0}^n`, Mathlib's
+  `AdicCompletion J_{0} R[P]`, as `R[P]`-algebras. Indeed, for `n ≥ 1`, `J_{0}^n` is spanned by the
+  `e_p` with `p` a sum of `n` nonzero elements; the other `p` form a finite closed set (finite
+  generation), and a finite set avoids such sums for large `n`, since `ℓ` is bounded below on
+  `P ∖ {0}` by a positive constant. For `P = ι →₀ ℕ` with `ι` finite, `J_{0}` is
+  `MvPolynomial.idealOfVars ι R` and this is Mathlib's `MvPowerSeries.toAdicCompletionAlgEquiv`.
+- `isNoetherianRing`: if `P` is finitely generated and satisfies (L), and `R` is noetherian, then
+  `R[[P]]` is noetherian. Nonzero generators `g_1, …, g_k` give a surjection `ℕ^k → P` with finite
+  fibres, since `ℓ(∑ n_i g_i) ≥ (min_i ℓ(g_i)) ∑ n_i`; by `mapDomain` it gives a surjection from
+  `MvPowerSeries (Fin k) R`, which is noetherian.
+- `toNovikovSeries`: if `ℓ : P → ℝ` is additive and every `{p ∈ P : ℓ(p) ≤ c}` is finite (as in
+  (L)), every function `P → R` has finitely many nonzero coefficients below each bound, and `f ↦ f`
+  is an `R`-algebra isomorphism from `R[[P]]` onto Tau Ceti's `TauCeti.NovikovSeries R P ℓ`
+  (`TauCeti/RingTheory/NovikovSeries/Basic`, ring structure in `Multiplication`): its product is the
+  same convolution, and `TauCeti.NovikovSeries.ofAddMonoidAlgebra` is the inclusion of `R[P]`. For
+  `P = ℕ` and `ℓ(n) = n`, `TauCeti.NovikovSeries.toPowerSeries` then gives `PowerSeries R`. Not every
+  `P` has such an `ℓ`: for uncountable `I`, the uncountably many `e_i` in `I →₀ ℕ` cannot lie in the
+  countably many finite sets `{ℓ ≤ k}`, `k ∈ ℕ`.
+- `toHahnSeries`: if `P` is a submonoid of a partially ordered cancellative additive commutative
+  monoid `Δ` (the setting of Mathlib's `HahnSeries Δ R`) and is partially well ordered in `Δ`
+  (`Set.IsPWO`), extension by zero is an injective `R`-algebra map `R[[P]] → HahnSeries Δ R` onto
+  the series supported in `P`. Mathlib's `HahnSeries.toPowerSeries` and `HahnSeries.toMvPowerSeries`
+  are the cases `P = Δ = ℕ` and `P = Δ = ι →₀ ℕ` with `ι` finite.
+
+*Needs:* 0.4, 0.5; ScatteringDiagrams §0.3, with §§0.1 and 4.1 for the degree completion in
+`limit`; Tau Ceti `TauCeti.NovikovSeries` with `TauCeti.NovikovSeries.ofAddMonoidAlgebra`,
+`TauCeti.NovikovSeries.mapRingHom`, `TauCeti.NovikovSeries.mapRingHom_comp`,
+`TauCeti.NovikovSeries.map`, `TauCeti.NovikovSeries.coeff_map`, `TauCeti.NovikovSeries.map_map`,
+`TauCeti.NovikovSeries.map_injective`, `TauCeti.NovikovSeries.map_surjective`,
+`TauCeti.NovikovSeries.mapAlgHom`, `TauCeti.NovikovSeries.twist`,
+`TauCeti.NovikovSeries.coeff_twist`, `TauCeti.NovikovSeries.domCongr`,
+`TauCeti.NovikovSeries.coeff_domCongr`, `TauCeti.NovikovSeries.domCongr_trans`,
+`TauCeti.NovikovSeries.module`, `TauCeti.NovikovSeries.ofTensorProduct`,
+`TauCeti.NovikovSeries.ofTensorProduct_bijective`, `TauCeti.NovikovSeries.ofTensorProduct_surjective`,
+`TauCeti.NovikovSeries.nonnegSubring`, `TauCeti.NovikovSeries.isUnit_residue_iff`,
+`TauCeti.NovikovSeries.instIsDomain`, the `CompleteSpace` instance on `TauCeti.NovikovSeries`,
+`TauCeti.NovikovSeries.denseRange_ofAddMonoidAlgebra`, `TauCeti.NovikovSeries.completionPkg` and
+`TauCeti.NovikovSeries.toPowerSeries`, `TauCeti.PositiveDegrees` with
+`TauCeti.PositiveDegrees.hasAntidiagonal`, `TauCeti.PositiveDegrees.completionEquivPi` and
+`TauCeti.PositiveDegrees.completionComponent_limQuotientsMap_eq_sum`; Mathlib
+`Finset.HasAntidiagonal`, `AddMonoidAlgebra`, `DiscreteConvolution.addRingConvolution`,
+`DiscreteConvolution.addRingConvolution_eq_sum_antidiagonal`, `PowerSeries`, `MvPowerSeries`,
+`MvPowerSeries.coeff_mul`, `MvPowerSeries.isNoetherianRing`, `MvPowerSeries.toAdicCompletionAlgEquiv`,
+`MvPolynomial.idealOfVars`, `AdicCompletion`, `UniqueSums`, `UniqueSums.of_injective_addHom`,
+`HahnSeries`, `HahnSeries.toPowerSeries`, `HahnSeries.toMvPowerSeries`, `Set.IsPWO`.
+
+**Checks.**
+
+- `P = {0}` gives `R`, and `R = 0` gives the zero ring for every `P`.
+- `P = ℤ/2` has finite decompositions but fails (S): `e_1 e_1 = e_0`, so `f ↦ f(0)` is not
+  multiplicative, and for `R ≠ 0` the series `1 + e_1` has constant coefficient `1` although
+  `(1 + e_1)(1 − e_1) = 0`.
+- `P = {0, a}` with `a + a = a` satisfies (S) but not (U): for `R ≠ 0`, `(1 − e_a) e_a = 0` with
+  `e_a ≠ 0`, so `1 − e_a` is not a unit although its constant coefficient is `1`.
+- The submonoid of `ℤ × ℤ/2` generated by `x = (1,0)` and `y = (1,1)` satisfies (U) and has the
+  grading `ℓ(n, ε) = n` with finite levels, but lies in no `ℚ`-vector space; over `ℤ`,
+  `(e_x − e_y)(e_x + e_y) = e_{2x} − e_{2y} = 0` since `2x = 2y = (2,0)`.
+- Over `ℤ` with `P = ℕ`, `σ = id`, `α = id` and `φ(n) = (−1)^n`, `twist` is `f(x) ↦ f(−x)`;
+  `semiInvariants 1` is the even series and `semiInvariants (−1)` the odd ones. Over `ℤ/4` the odd
+  coefficients of an element of `semiInvariants 1` need only be killed by `2`, and over `𝔽_2` both
+  modules are the whole ring.
+- Over `ℤ[i]`, with `σ` complex conjugation, `twist σ id 1` conjugates every coefficient: it is a
+  ring automorphism and is not `ℤ[i]`-linear, since it sends `i e_0` to `−i e_0`.
+- For `P = {0}`, `Q = {0, a}` with `a + a = a` and `R ≠ 0`, the additive map `0 ↦ a` has finite
+  fibres but sends `1 = e_0` to `e_a ≠ 1`; `mapDomain` needs `π(0) = 0`.
+- `map` along `ℤ → ℚ` does not make `ℤ[[x]] ⊗ ℚ → ℚ[[x]]` bijective: `∑ x^n/n!` has no common
+  denominator.
+- For `P = Fin 2 →₀ ℕ` over `ℤ`, `1 − x_1 − x_2` is a unit and `2 + x_1` is not; with
+  `ℓ(a) = a_1 + a_2`, `adicCompletion` gives `ℤ[[x_1, x_2]]` as the `(x_1, x_2)`-adic completion of
+  `ℤ[x_1, x_2]`, which is `MvPowerSeries.toAdicCompletionAlgEquiv (Fin 2) ℤ`.
+
+### 0.23 Completed toric charts as series rings
+
+Prove `TauCeti.Toric.completion_closedStratum`: the completion of every affine toric chart along its
+closed stratum is a series ring of 0.22. Assume (0-a) and (0-c)–(0-f), let `σ` be a cone, and work
+over an affine open `Spec R ⊆ Z` on which the torsor has a section (0.8), so that `A_σ = R[P_σ]` and
+the ideal of the closed stratum of 0.11 is the off-face ideal `J_{F_σ}` of 0.4, `F_σ = M ∩ σ^⊥`. The
+completion is `lim_h R[P_σ] ⧸ J_{F_σ}^h`, Mathlib's `AdicCompletion J_{F_σ} R[P_σ]`.
+
+The subgroup `F_σ` is saturated (0.11), so `M = F_σ ⊕ M′` for a complement `M′`, chosen once. Put
+`P̄ = P_σ ∩ M′`. The `M′`-component of `m ∈ P_σ` pairs with `σ` as `m` does, so `P_σ = F_σ ⊕ P̄`.
+
+- `P̄` is the image of `P_σ` under the projection to `M′`, hence finitely generated (Gordan's lemma,
+  Tau Ceti `TauCeti.Toric.IsToricCone.fg_dualSemigroup`). Let `v` be a lattice point in the relative
+  interior of `σ`, such as the sum of its primitive ray generators, and `ℓ(m) = ⟨m, v⟩`. Then
+  `ℓ ≥ 0` on `P̄`, and `ℓ(m) = 0` makes `m` vanish on `σ`, so `m ∈ F_σ ∩ M′ = 0`. Hence `ℓ` is a
+  positive integer on every nonzero generator, only finitely many elements of `P̄` have `ℓ ≤ c`, and
+  `P̄ ⊆ M′ ⊗ ℚ` satisfies (L) of 0.22; Tau Ceti's `TauCeti.PositiveDegrees.ofFG` packages `(P̄, ℓ)`.
+- `e_{f+p} ↦ e_f e_p` identifies `R[P_σ]` with `R[F_σ][P̄]`, and `J_{F_σ}` with the ideal `J_{0}`
+  of `R[F_σ][P̄]`: `f + p ∉ F_σ` exactly when `p ≠ 0`, and every `e_f` is a unit. By
+  `adicCompletion` of 0.22 over the coefficient ring `R[F_σ]`, the completion is `R[F_σ][[P̄]]`, the
+  families `(c_p)_{p ∈ P̄}` of elements of `R[F_σ]`. Its constant coefficient
+  `R[F_σ][[P̄]] → R[F_σ]` is restriction to the closed stratum `Spec R[F_σ]` (0.5, 0.11).
+
+The identification depends on `M′`. Every other complement is `M″ = {m + θ(m) : m ∈ M′}` for an
+additive `θ : M′ → F_σ`, and then `P̄″ = P_σ ∩ M″ = {p + θ(p) : p ∈ P̄}`. Since
+`e_p = e_{−θ(p)} e_{p+θ(p)}`, the family `(c_p)` for `M′` is the family with entry `e_{−θ(p)} c_p`
+at `p + θ(p)` for `M″`: `twist id χ` of 0.22 with `χ(p) = e_{−θ(p)}`, a character of `P̄` with
+values in `R[F_σ]^×`, followed by `mapDomain` along the isomorphism `p ↦ p + θ(p)` from `P̄` onto
+`P̄″`. The constant coefficient does not change.
+
+Special cases:
+
+- If `σ` spans the cocharacter space, then `F_σ = 0`, `P̄ = P_σ`, the completion is `R[[P_σ]]`, and
+  the constant coefficient is restriction to `Spec R`. For regular `σ`, 0.10 identifies `P_σ` with
+  `Fin n →₀ ℕ` and the completion with `R[[x_1, …, x_n]]`, Mathlib's `MvPowerSeries (Fin n) R`.
+- If `σ` is regular of dimension `r ≥ 1` in rank `n`, and `s = n − r`, then in the coordinates of
+  0.10 the ideal of the closed stratum is `(x_1, …, x_r)` (0.12 with `J = {1, …, r}`),
+  `R[F_σ] = R[y^{±1}]` and `P̄ = Fin r →₀ ℕ`: the completion is `R[y^{±1}][[Fin r →₀ ℕ]]`, that is
+  `MvPowerSeries (Fin r) R[y^{±1}]` (*principalCompletionEquiv* of ScatteringDiagrams §0.3, for the
+  index set `Fin r` and the lattice `ℤ^s`), a family `c_{a,b}` corresponding to
+  `a ↦ ∑_b c_{a,b} y^b`. Tau
+  Ceti's `TauCeti.Toric.completedChartCoeffEquiv` identifies the `t`-adic completion of 0.19 with
+  the families `TauCeti.Toric.completedChartFamilies`, multiplied by convolution
+  (`TauCeti.Toric.completedChartCoeff_mul`). Since `t^h ∈ (x_1, …, x_r)^h`, the `t`-adic completion
+  maps to the completion along the closed stratum, keeping every coefficient `c_{a,b}`; so the map is
+  injective, with image the families allowed in 0.19 (for each `h`, finitely many nonzero `c_{a,b}`
+  with `a ∉ (h, …, h) + ℕ^r`). The two rings agree for `r = 1` and differ for `r ≥ 2` and `R ≠ 0`.
+
+All these identifications commute with every coefficient change `R → S` (`map` of 0.22 along
+`R[F_σ] → S[F_σ]`).
+
+*Needs:* 0.4, 0.5, 0.8, 0.10, 0.11, 0.12, 0.19, 0.22; AnalyticToricGeometry Layer 0;
+ScatteringDiagrams §0.3; Tau Ceti
+`TauCeti.Toric.IsToricCone.fg_dualSemigroup`, `TauCeti.PositiveDegrees.ofFG`,
+`TauCeti.Toric.completedChartCoeffEquiv`, `TauCeti.Toric.completedChartFamilies`,
+`TauCeti.Toric.completedChartCoeff_mul`; Mathlib `AdicCompletion`, `MvPowerSeries`.
+
+**Checks.**
+
+- For `n = r = 1` both completions are `R[[x]]`.
+- For the quadrant (`n = r = 2`) and `R ≠ 0`, `∑_k x_1^k` lies in `R[[x_1, x_2]]` but not in the
+  `t`-adic completion of 0.19.
+- The cone spanned by `(1,0)` and `(1,2)` spans `ℝ²` and is not regular. Its monoid
+  `P_σ = {(a, b) : a ≥ 0, a + 2b ≥ 0}` is generated by `(0,1)`, `(1,0)` and `(2,−1)`, with
+  `(1,0) + (1,0) = (0,1) + (2,−1)`; the interior point `v = (2,1)` gives them `ℓ`-values `1`, `2`
+  and `3`.
+- For a ray in rank two, `P_σ = ℕ × ℤ` has infinitely many decompositions of `0`, so `R[[P_σ]]` is
+  not defined; here `F_σ = 0 × ℤ`, `P̄ = ℕ × 0`, and the completion along the closed stratum is
+  `R[y^{±1}][[x]]`.
+- For `σ = 0`, `F_σ = M`, `P̄ = 0` and `J_{F_σ} = 0`: the completion is `R[M]` itself.
 
 ### Examples
 
@@ -641,7 +915,7 @@ Mathlib (`AddMonoidAlgebra`, `Finsupp.comapDomain`, ideal quotients, `AlgebraicG
 Tau Ceti (`TauCeti.SplitTorus.groupScheme`, `TauCeti.Toric.Fan`); AnalyticToricGeometry Layers 0
 and 5; SchemeAndStackFoundations Layer 0 and Layer 1; AdicSpacesPartIII F0; ShimuraVarieties 2.1;
 ReductiveGroups Layer 7. The finite-overlap hypothesis of 0.14–0.15 is proved for Shimura data in
-1.5.
+1.5. ScatteringDiagrams §§0.1, 0.3 and 4.1 are used in 0.22–0.23.
 
 ## Layer 1: rational boundary and mixed data
 
@@ -690,7 +964,8 @@ and `V_1 ≅ gr_{−1}`); `MixedBoundaryDatum.conjugation` (rational conjugation
 cover, parameter map and filtrations with the boundary label); `MixedBoundaryDatum.h_finiteFibers`
 (the fibres of the parameter map from `X_1` are finite);
 `MixedBoundaryDatum.ext` (with ambient datum and cover fixed, the subgroups and `h_1` determine the
-datum). *Needs:* ShimuraVarieties 2.1; ShimuraData Layers 3–4; ReductiveGroups Layer 7; Tau Ceti
+datum). *Needs:* ShimuraVarieties 2.1; ShimuraData §§3.1–3.9 (Hodge variations, compact duals and
+reflex-field flags); ShimuraData Layer 4; ReductiveGroups Layer 7; Tau Ceti
 `TauCeti.Hodge.MixedHodgeStructure`.
 
 **Checks.**
@@ -773,9 +1048,11 @@ using the Poincaré biextension and descent, and compare transition maps ([Pink]
 The API: `BoundaryTorsor.torusCharacters` (the character lattice is dual to the integral `U_1`
 lattice); `BoundaryTorsor.abelianQuotient` (the quotient by the torus is the abelian torsor over the
 pure base); `BoundaryTorsor.levelChange` (level changes induce the lattice and torsor maps,
-compatibly with conjugation). *Needs:* 1.1, 1.2; AbelianSchemesAndArithmeticModuli A2 (dual
-abelian scheme and Poincaré biextension); ShimuraVarieties §5.2;
-SchemeAndStackFoundations Layer 1 (torsors); ShimuraVarieties 0.5; Tau Ceti
+compatibly with conjugation). *Needs:* 1.1, 1.2;
+AbelianSchemesAndArithmeticModuli §§A2.2, A2.3 and A2.5 (dual abelian scheme, Poincaré biextension
+and polarizations); ShimuraVarieties §5.2;
+SchemeAndStackFoundations §§1.1, 1.15 and 1.16 (descent, torsors and contracted products);
+ShimuraVarieties 0.5; Tau Ceti
 `TauCeti.SplitTorus.groupScheme`.
 
 **Checks.**
@@ -953,7 +1230,7 @@ Pink's controlled neighbourhoods `V_1 ⊆ V_2 ⊆ V_3` in the rational Satake sp
 finite-overlap theorem 1.5 gives discontinuity on cone charts; on the controlled neighbourhoods the
 chart relation is the action of the cusp normalizer, whose graph is closed ([Pink], 6.20–6.24, pp.
 107–112). *Needs:* 1.5, 2.1; ShimuraVarieties §P.6, 2.2; ComplexComparisonPartII §C-1.1;
-AnalyticToricGeometry Layer 3; SchemeAndStackFoundations Layer 1 (finite group quotients).
+AnalyticToricGeometry Layer 3; SchemeAndStackFoundations §§1.17 and 1.23 (finite group quotients).
 
 **Checks.**
 
@@ -995,7 +1272,7 @@ Prove `ToroidalSpace.normal` and `ToroidalSpace.interior_dense`: the toroidal sp
 normality of saturated monoid algebras over the normal boundary base and from finite invariant
 quotients, not from the existence of a smooth refinement. The torus is schematically dense in each
 monoid chart, and the identification transports through the chart relation ([Pink], 6.6 and 6.24,
-pp. 98 and 112). *Needs:* 0.16, 2.2, 2.3; SchemeAndStackFoundations Layer 0;
+pp. 98 and 112). *Needs:* 0.16, 2.2, 2.3; SchemeAndStackFoundations §0.30 (normal schemes);
 ComplexComparisonPartII §C-1.1.
 
 **Checks.**
@@ -1057,7 +1334,9 @@ a projective algebraic variety in which `Sh_K(ℂ)` is Zariski open (Pink 9.24);
 and in general as an algebraic space (Pink 9.34–9.35) ([Pink], Chapters 8–9, pp. 131–169, especially
 9.21–9.24 and 9.28–9.35; [Pink], 12.4–12.5, pp. 197–198). *Needs:* 0.15, 1.5, 2.3, 2.4, 2.5;
 ComplexComparisonPartII C2, C3.3 (derived GAGA for proper algebraic spaces), C4.2, C4.4;
-SchemeAndStackFoundations Layer 1 (algebraic spaces), Layer 4 (formal completion and algebraization).
+SchemeAndStackFoundations §§1.4, 1.6, 1.8, 1.9, 1.17 and 1.23 (algebraic spaces, their étale-local
+properties and properness, finite quotients); SchemeAndStackFoundations §§4.8 and 4.10 (formal
+completion and algebraization).
 
 **Checks.**
 
@@ -1106,8 +1385,9 @@ original p. 213). This last theorem alone does not give effective descent of arb
 ([Pink], 12.1–12.8, pp. 196–200). The API: `ToroidalCanonicalModel.interior`;
 `ToroidalCanonicalModel.boundaryCompletion`; `ToroidalCanonicalModel.descent_cocycle`;
 `ToroidalCanonicalModel.unique` (two models with the given complex comparison and boundary
-identifications are uniquely isomorphic). *Needs:* 2.7, 2.8, 2.10; ShimuraVarieties Layer 8 (8.1
-canonical towers, uniqueness of canonical models); SchemeAndStackFoundations Layer 1 (descent);
+identifications are uniquely isomorphic). *Needs:* 2.7, 2.8, 2.10; ShimuraVarieties §§8.1 and 8.8
+(canonical towers); ShimuraVarieties §4.12 (uniqueness of canonical models);
+SchemeAndStackFoundations §§1.1, 1.2 and 1.24 (descent);
 ComplexComparisonPartII C4.4.
 
 **Checks.**
@@ -1134,9 +1414,12 @@ a pure datum and copies of Pink's datum `(P_0, h(X_0))`, each of which has a can
 (Pink 11.4, 11.15, and 11.17, which uses the canonical models of pure data), and apply 11.9; in
 general pass through the torsor construction of 2.26(b) and the Siegel-type universal families of
 11.16 ([Pink], 11.1–11.18, pp. 186–195; density of special points in 12.13–12.17). *Needs:* 1.1,
-1.3; ShimuraVarieties Layer 4 (reciprocity at special points), Layer 8 (canonical models,
-uniqueness, functoriality) and the general-data route of Layer 7 for the pure factor;
-AbelianSchemesAndArithmeticModuli A1–A2; PELModuli M2 (Siegel moduli with universal family).
+1.3; ShimuraVarieties §§4.1–4.5, 4.7, 4.9 and 4.12 (reciprocity at special points, torus
+canonical models, density of special points, uniqueness); ShimuraVarieties §§8.5 and 8.22
+(canonical models and their functoriality); ShimuraVarieties §7.14 (the general-data route for the
+pure factor); AbelianSchemesAndArithmeticModuli Layer A1; AbelianSchemesAndArithmeticModuli
+§§A2.2, A2.3 and A2.5 (dual abelian scheme, Poincaré biextension and polarizations); PELModuli
+§§M2.8 and M2.9 (Siegel moduli with universal family).
 
 **Checks.**
 
@@ -1308,8 +1591,8 @@ This is the weight argument of [LanHK], Lemma 7.5 and Proposition 7.8, pp. 18–
 finite subdivision; compare [Lan], Lemma 7.1.1.4 and its proof, pp. 532–533, and [Lan17],
 Proposition 7.5 and its proof, pp. 28–29. A cone relative to its entire boundary is not itself
 contractible; that pair is not the claimed graded complex. Normality of the source alone gives neither
-statement. *Needs:* 0.16, 0.17; SchemeAndStackFoundations Layer 2 (Čech cohomology of quasi-coherent
-sheaves); AnalyticToricGeometry Layer 5.
+statement. *Needs:* 0.16, 0.17; SchemeAndStackFoundations §§2.2 and 2.6 (Čech cohomology of
+quasi-coherent sheaves); AnalyticToricGeometry Layer 5.
 
 **Checks.**
 
@@ -1331,7 +1614,9 @@ under `H′/H`, as the level direction of his Proposition 7.3 requires.) On equa
 this is the degree-zero part of 4.5; descend through the torsor and quotient charts, using
 normality and Zariski's main theorem for normalized charts ([Lan17], Proposition 7.5, (7.6) and the
 proof (7.10)–(7.14), pp. 28–29, and Proposition 7.3, p. 27). *Needs:* 4.1, 4.5;
-SchemeAndStackFoundations Layer 0, Layer 1.
+SchemeAndStackFoundations §§0.1 and 0.30 (direct-image algebras, normal schemes);
+SchemeAndStackFoundations §§1.1, 1.10, 1.11 and 1.17 (descent, structure sheaves of algebraic
+spaces, finite quotients).
 
 **Checks.**
 
@@ -1354,8 +1639,9 @@ and formal-direct-image maps. For non-neat finite quotient-stack refinement maps
 pull back along a compatible neat cover of the target, apply the comparison to the proper
 base-changed algebraic-space morphism, and descend the equivariant sheaf comparison to the
 quotient stack.
-*Needs:* SchemeAndStackFoundations Layer 1 (algebraic spaces and descent), Layer 2 (coherent higher
-direct images); AdicSpacesPartIII §F0.6 (formal-functions-affine, theorem-on-formal-functions,
+*Needs:* SchemeAndStackFoundations §§1.1, 1.9, 1.10, 1.11, 1.21 and 1.22 (algebraic spaces, their
+properness, étale sites and quasi-coherent modules, quotient stacks and descent);
+SchemeAndStackFoundations §§2.1 and 2.6 (coherent higher direct images); AdicSpacesPartIII §F0.6 (formal-functions-affine, theorem-on-formal-functions,
 formal-direct-image-comparison).
 
 **Checks.**
@@ -1376,7 +1662,9 @@ image of an affine target chart apply the positive-degree part of 4.5 and descen
 and finite-quotient charts; formal completions are compared by the theorem on formal functions
 (4.7, including algebraic spaces), not by recognising completed coordinate rings ([Lan17], Proposition 7.5,
 (7.8) and its proof, pp. 28–29). *Needs:* 4.1, 4.5, 4.7;
-SchemeAndStackFoundations Layer 1, Layer 2.
+SchemeAndStackFoundations §§1.1, 1.10, 1.11 and 1.17 (descent, algebraic-space modules, finite
+quotients); SchemeAndStackFoundations §§2.1 and 2.6 (higher direct images, local on the target and
+under flat base change).
 
 **Checks.**
 
@@ -1398,7 +1686,9 @@ Cartier `D`, `f^*I_D` identifies with its image ideal. For a change of level as 
 degree-zero statement takes `H′/H`-invariants. Use the boundary-ideal part of 4.5 and descend as in
 4.8 ([Lan17], Proposition 7.5, (7.7) and (7.9), pp. 28–29; [Pilloni20], 5.3 and Theorem 6.1.5.1(2),
 pp. 24 and 29, where the comparison is used in this derived form rather than as an equality of
-pullbacks). *Needs:* 0.12, 4.1, 4.5; SchemeAndStackFoundations Layer 1, Layer 2.
+pullbacks). *Needs:* 0.12, 4.1, 4.5; SchemeAndStackFoundations §§1.1, 1.10, 1.11 and 1.17 (descent,
+algebraic-space modules, finite quotients); SchemeAndStackFoundations §§2.1 and 2.6 (higher direct
+images, local on the target and under flat base change).
 
 **Checks.**
 
@@ -1423,8 +1713,9 @@ for locally free sheaves; for arbitrary `M`, reduce by filtered colimits to fini
 modules, split them over the Dedekind base into torsion and projective parts, and use the universal
 form of 4.5 for the torsion quotients. Fan independence follows through common refinements (4.4)
 ([Lan], 7.1.1.4–7.1.1.5, pp. 532–533; [CG], 5.2, pp. 821–822, and A.3.2, pp. 886–888;
-[Pilloni20], 5.3, p. 24). *Needs:* 4.4, 4.6, 4.8, 4.9; SchemeAndStackFoundations Layer 2 (projection
-formula, cohomology and filtered colimits).
+[Pilloni20], 5.3, p. 24). *Needs:* 4.4, 4.6, 4.8, 4.9;
+SchemeAndStackFoundations §§2.2, 2.5, 2.6 and 2.18 (Leray spectral sequence, projection formula,
+cohomology and filtered colimits).
 
 **Checks.**
 
@@ -1554,7 +1845,8 @@ the Hodge bundle `E = e^*Ω¹_{G/S}`, locally free of rank the relative dimensio
 Layers 6–8, and AutomorphicBundles builds its coefficient bundles on it. *Needs:*
 ArakelovGeometryAndAbelianHeights §2.0;
 AbelianSchemesAndArithmeticModuli A0.1 (abelian schemes), A1.3 (invariant differentials);
-SchemeAndStackFoundations Layer 0, Layer 1; Tau Ceti `TauCeti.SplitTorus.groupScheme`.
+SchemeAndStackFoundations Layer 0; SchemeAndStackFoundations §§1.3 and 1.8 (étale atlases of
+algebraic-space bases, étale-local properties); Tau Ceti `TauCeti.SplitTorus.groupScheme`.
 
 **Checks.**
 
@@ -1576,7 +1868,7 @@ fibrewise Galois-invariant characters satisfying the specialization condition al
 valuation rings; reduce to a reduced finite-type base and argue by noetherian induction. A
 constructible sheaf with jumping rank is not replaced by a local system ([Lan], 3.3.1.8–3.3.1.10,
 pp. 192–193; [FC], Chapter I, Proposition 2.9, Theorem 2.10 and Corollary 2.11, pp. 11–13). *Needs:*
-6.1; SchemeAndStackFoundations Layer 1 (étale sheaves and descent).
+6.1; SchemeAndStackFoundations §§1.1 and 1.10 (étale sheaves and descent).
 
 **Checks.**
 
@@ -1596,7 +1888,8 @@ noetherian base and isotrivial character data of Lan 4.2.1; a split torus is not
 `⊕_χ L_χ` of 0.21 reconstructs `G`, with multiplication from the Poincaré biextension ([Lan],
 Proposition 3.1.5.1, p. 183, and 4.2.1.7, 4.2.1.13, pp. 210 and 213). *Needs:* 0.21, 6.1, 6.2;
 AbelianSchemesAndArithmeticModuli A2.2 (dual abelian scheme and Poincaré bundle), A2.3 (biextension
-identities); SchemeAndStackFoundations Layer 1.
+identities); SchemeAndStackFoundations §§1.1, 1.15 and 1.16 (descent along an étale trivialization,
+torsors, pushforward of torsors).
 
 **Checks.**
 
@@ -1658,7 +1951,8 @@ subdivisions give comparison maps agreeing on the generic fibre). On principal S
 ArakelovGeometryAndAbelianHeights §5.0a and identify this interface with its supplied
 specialization. *Needs:* ArakelovGeometryAndAbelianHeights §5.0a; 0.8, 0.15, 6.4;
 AdicSpacesPartIII §F0.7 (grothendieck-existence), §F0.8 (grothendieck-algebraization);
-SchemeAndStackFoundations Layer 1, Layer 4; NeronModelsAndSemistableAbelianVarieties 3.14.
+SchemeAndStackFoundations §§1.1, 1.17 and 4.8 (descent of the ample line, finite group quotients,
+formal completion); NeronModelsAndSemistableAbelianVarieties 3.14.
 
 **Checks.**
 
@@ -1678,7 +1972,8 @@ generic isomorphism and its inverse by 6.8, so composites are identities by uniq
 polarization, character, period and biextension data. Essential surjectivity: Mumford's construction
 6.5. Singular complete rings outside the normal-domain setting are not covered ([Lan], 4.4.1–4.4.16,
 pp. 250–255; [FC], Chapter III). *Needs:* 6.4, 6.5, 6.8; NeronModelsAndSemistableAbelianVarieties
-3.13; SchemeAndStackFoundations Layer 4.
+3.13; SchemeAndStackFoundations §§4.8 and 4.10 (formal completion, Grothendieck existence and
+algebraization).
 
 **Checks.**
 
@@ -1697,7 +1992,8 @@ and generic PEL structure, compatible with faces and with changes of cusp repres
 monomials; positivity holds because the cone is in the interior; faces and representatives are
 compared by full faithfulness ([Lan], 6.2.5.25–6.2.5.28 and 6.3.2.5, pp. 484–487 and 503). The API:
 `UniversalDegeneration.character`; `.genericPEL`; `.faceRestriction`. *Needs:* 0.8, 1.3, 6.6;
-PELModuli M1.2 (PEL-type abelian schemes), M1.7; SchemeAndStackFoundations Layer 1, Layer 4.
+PELModuli M1.2 (PEL-type abelian schemes), M1.7; SchemeAndStackFoundations §§1.1, 1.8, 1.11 and 4.8
+(descent, algebraic-space bases and their quasi-coherent modules, formal completion).
 
 **Checks.**
 
@@ -1715,8 +2011,8 @@ theorem of ArakelovGeometryAndAbelianHeights §2.0 on Noetherian normal affine o
 then supplies the algebraic-space statement. All families use 6.1's finite-presentation carrier
 ([FC], Chapter I, Proposition 2.7 and its proof, pp. 9–11; [Lan], 3.3.1.5, p. 192; [BP], Lemma
 4.2.2, p. 43). *Needs:* 6.1; ArakelovGeometryAndAbelianHeights §2.0;
-NeronModelsAndSemistableAbelianVarieties Layer 1, 3.10; SchemeAndStackFoundations Layer 1, Layer 4
-(Stein factorization).
+NeronModelsAndSemistableAbelianVarieties §§1.3, 1.5 and 3.10;
+SchemeAndStackFoundations §§1.1, 1.8 and 4.9 (étale descent over algebraic spaces, Stein factorization).
 
 **Checks.**
 
@@ -1774,7 +2070,7 @@ rank. Zero-dimensional fibres and flatness follow from the induced maps on toric
 and lattices, by fibrewise flatness over the normal base. For the Tate curve, the map `G_{q^p} → G_q`
 that is the identity on the multiplicative coordinate has generic kernel of order `p` and trivial
 special kernel ([BP], 4.1.1 and Lemma 4.2.2, pp. 41 and 43). *Needs:* 6.4, 6.8;
-SchemeAndStackFoundations Layer 0, Layer 1.
+SchemeAndStackFoundations Layer 0, §1.8 (flat and quasi-finite morphisms of algebraic spaces).
 
 **Checks.**
 
@@ -1857,7 +2153,8 @@ R07.2.21; this target is their extension to the boundary, used in Layer 8. The c
 Frobenius of the semi-abelian group, not a truncated Barsotti–Tate group of height `2g`, which does
 not exist at a toric boundary ([BHW], proof of Lemma 5.12, pp. 1747–1748, and §7.1, pp. 1759–1760,
 which use ordinarity of the boundary; the general determinant comparison is proved here). *Needs:*
-6.1, 6.18; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.21; SchemeAndStackFoundations Layer 0.
+6.1, 6.18; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.21; SchemeAndStackFoundations §0.29
+(scheme Frobenius).
 
 **Checks.**
 
@@ -1927,8 +2224,8 @@ the epimorphism `F`). On invariant differentials `F^* = 0` and
 (SGA 3, Exposé VII_A, §§4.1–4.3, especially 4.2.1, 4.3.1 and 4.3.2, re-edition pp. 464–472; for
 the smooth Frobenius, Stacks, Lemma 50.19.5, Tag 0FW2: étale locally its basis is the monomials with
 each exponent less than `p`.) *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.1;
-AbelianSchemesAndArithmeticModuli A1.3 (invariant differentials); SchemeAndStackFoundations Layer 0,
-Layer 1 (fppf descent).
+AbelianSchemesAndArithmeticModuli A1.3 (invariant differentials);
+SchemeAndStackFoundations §§0.29 and 1.1 (absolute and relative Frobenius, fppf descent).
 
 **Checks.**
 
@@ -1999,7 +2296,8 @@ universal formal family and its PEL structures by Artin approximation
 items 60–77). The API: `GoodCuspModel.formalComparison`; `.openPEL` (the dense open maps étale to the
 moduli space of PELModuli M2.8 with its universal family); `.embeddings` (the two maps and the
 conditions (3a)–(3c)). *Needs:* 6.7, 6.9, 6.10 (tame part); PELModuli M2.8, M2.9;
-AlgebraicModuliForArithmeticGeometry Layer 6; SchemeAndStackFoundations Layer 1, Layer 4.
+AlgebraicModuliForArithmeticGeometry Layer 6; SchemeAndStackFoundations §§0.12, 1.8 and 4.8 (strict
+local rings, étale morphisms to algebraic spaces, formal completion).
 
 **Checks.**
 
@@ -2020,7 +2318,8 @@ over `R_H[0]` extends to `R_H` (6.8 and uniqueness), both projections `R_H → U
 composition of an étale groupoid (Lan 6.3.3.14). Charts with unrelated embeddings of function fields
 are not identified pointwise ([Lan], (6.3.3.10), p. 512; normalization after Remark 6.3.3.12, p. 514;
 Proposition 6.3.3.13 and Corollary 6.3.3.14, pp. 514–517). *Needs:* 1.4, 6.8, 7.1;
-SchemeAndStackFoundations Layer 1 (étale groupoids and quotients), Layer 4.
+SchemeAndStackFoundations §§1.8, 1.14 and 4.8 (fibre products of algebraic spaces, étale groupoids,
+formal completion).
 
 **Checks.**
 
@@ -2048,7 +2347,9 @@ open-and-closed generic piece through its cusp charts; the full generic fibre is
 connected-data, SV3 and type A/C hypotheses. The moduli compactification itself has the scope of
 (7-a). On principal Siegel data use ArakelovGeometryAndAbelianHeights §5.0a and identify this
 interface with its supplied specialization. *Needs:* ArakelovGeometryAndAbelianHeights §5.0a;
-0.10, 6.9, 7.2; PELModuli M2.8, M3.6, M4.3; SchemeAndStackFoundations Layer 1.
+0.10, 6.9, 7.2; PELModuli M2.8, M3.6, M4.3;
+SchemeAndStackFoundations §§1.2, 1.6, 1.20, 1.21 and 1.22 (descent of algebraic spaces, étale
+quotients, properties of stacks, quotient stacks, quasi-coherent modules on stacks).
 
 **Checks.**
 
@@ -2069,7 +2370,8 @@ open neighbourhood obtained by removing all strata in its closure other than the
 universal formal chart of 6.7 modulo its stabilizer, compatibly with the family, Hodge bundles,
 `O`-action and level structures. Completions along different centres are not compared through
 unrelated chart inclusions. Assume (7-a) and the same `Σ` as 7.3 ([Lan], 6.4.1.1(5) and its proof,
-pp. 519–523). *Needs:* 6.7, 7.1, 7.3; SchemeAndStackFoundations Layer 1, Layer 4.
+pp. 519–523). *Needs:* 6.7, 7.1, 7.3; SchemeAndStackFoundations §§1.8, 1.11, 1.17, 1.21 and 4.8
+(algebraic spaces and their quasi-coherent modules, quotients by the stabilizer, formal completion).
 
 **Checks.**
 
@@ -2088,7 +2390,8 @@ algebraic charts extend the moduli point; descend along the finite extension usi
 the étale relation ([Lan], Proposition 6.3.3.17, p. 518, and the opening assertion of Theorem 6.4.1.1,
 p. 519). Lan's Theorem 6.4.1.1(6) is the finer criterion for extending families over normal bases.
 *Needs:* 0.13, 6.6, 7.3, 7.4; NeronModelsAndSemistableAbelianVarieties 3.10;
-SchemeAndStackFoundations Layer 1.
+SchemeAndStackFoundations §§1.9 and 1.20 (properness of algebraic spaces, the valuative criterion for
+stacks after extension).
 
 **Checks.**
 
@@ -2227,7 +2530,7 @@ boundary. A general PEL quotient is not replaced by `Sym² E`. On the interior t
 on each formal degeneration chart compute the derivative of the periods, with logarithmic
 differentials `dq_i/q_i`; glue by the PEL relations and étale descent, and check the rank-one case
 against 6.13 ([Lan], 6.4.1.1(4), pp. 519–520). *Needs:* 6.1, 6.13, 7.3, 7.4; PELModuli M2.10;
-SchemeAndStackFoundations Layer 0.
+SchemeAndStackFoundations §§1.1 and 1.11 (étale descent of quasi-coherent modules).
 
 **Checks.**
 
@@ -2246,7 +2549,7 @@ power through the finite quotient otherwise) ([FC], Chapter V, Proposition 2.1, 
 direct proof in V.3; [Lan], Propositions 7.2.1.1–7.2.1.2, pp. 540–541). On principal Siegel data use
 ArakelovGeometryAndAbelianHeights §5.0b and identify this interface with its supplied
 specialization. *Needs:* ArakelovGeometryAndAbelianHeights §5.0b; 6.1, 7.3, 7.5, 7.32;
-SchemeAndStackFoundations Layer 2.
+SchemeAndStackFoundations §2.6 (quasi-coherent direct images).
 
 **Checks.**
 
@@ -2267,7 +2570,8 @@ is torsion-free; after replacing `m` by a multiple, `ω^{⊗m}` is the pullback 
 finite module over it, by coherence of the direct image of `ω^{⊗r}` on `M`. Finite generation over the
 fraction field of `B` alone is not enough ([FC], Chapter V, proof of Theorem 2.3, pp. 151–152;
 [Lan], Corollary 7.2.2.6 and 7.2.3.1–7.2.3.3, pp. 544–546). *Needs:* 7.5, 7.13;
-SchemeAndStackFoundations §0.3, Layer 2, Layer 4.
+SchemeAndStackFoundations §§0.3, 2.6 and 4.9 (relative Proj, Serre vanishing and coherent direct
+images, Stein factorization).
 
 **Checks.**
 
@@ -2296,7 +2600,8 @@ AutomorphicBundles B5, which specializes to it ([Lan], Definition 7.1.1.1, Lemma
 
 The API: `HodgeLineFJ.coeff`; `.indep_cone`; `.indep_fan` (through 4.10); `.invariant`; `.map_module`
 (functorial in `M`); `.restrict_stratum`. *Needs:* 0.8, 0.11, 1.4, 1.6, 4.10, 6.1, 6.7, 7.3,
-7.4; SchemeAndStackFoundations Layer 1, Layer 2.
+7.4; SchemeAndStackFoundations §§1.11 and 2.6 (quasi-coherent modules and direct images on algebraic
+spaces, quasi-coherent cohomology).
 
 **Checks.**
 
@@ -2330,8 +2635,8 @@ proof, pp. 150–152; [Lan], 7.2.3 and 7.2.3.1–7.2.3.9, pp. 544–548). The AP
 On principal Siegel data use ArakelovGeometryAndAbelianHeights §5.0b and identify
 this interface with its supplied specialization. *Needs:* ArakelovGeometryAndAbelianHeights §5.0b;
 4.10, 7.3, 7.14, 7.15, 7.33; PELModuli M3.6, M4.3;
-ShimuraVarieties 2.5, 2.7; SchemeAndStackFoundations Layer 0, Layer 2,
-Layer 4.
+ShimuraVarieties 2.5, 2.7; SchemeAndStackFoundations §§0.3, 0.4, 0.30, 2.6 and 4.9 (relative Proj,
+direct images, normal schemes, coherent direct images, Stein factorization).
 
 **Checks.**
 
@@ -2355,7 +2660,8 @@ level and with the stabilizer conditions of the quotient. In the Siegel case thi
 finitely to projective space and `O(1)` pulls back to `ω^{⊗m}` ([Lan], 7.2.3, p. 544; [Yuan], §3.4,
 Theorem 3.8, pp. 54–56). On principal Siegel data use ArakelovGeometryAndAbelianHeights §5.0b and
 identify this interface with its supplied specialization. *Needs:* ArakelovGeometryAndAbelianHeights
-§5.0b; 6.1, 7.13, 7.16; SchemeAndStackFoundations Layer 1.
+§5.0b; 6.1, 7.13, 7.16; SchemeAndStackFoundations §§1.17 and 1.23 (finite group quotients, coarse
+moduli spaces).
 
 **Checks.**
 
@@ -2395,7 +2701,8 @@ moduli problem at parahoric level ([BPS], 5.1–5.2, pp. 1009–1010; compare [L
 pp. 22–24, and 7.20). The API: `NormalizedToroidalModel.finiteMap`; `.openNormalization`;
 `.chartIntegralClosure` (7.20); `.refinement`; `.desc` (normal flat spaces over the good-level model
 with a generic lift factor uniquely). *Needs:* 7.3, 7.4; PELModuli M4.5, M4.6;
-SchemeAndStackFoundations Layer 1, Layer 4.
+SchemeAndStackFoundations §§1.1, 1.8 and 4.11 (relative normalization of algebraic spaces by étale
+descent, modifications).
 
 **Checks.**
 
@@ -2433,8 +2740,9 @@ these can be nonfinite already on the interior. A subdivision also gives a gener
 proper map ([Lan17], Construction 4.5, p. 11, Theorem 6.1(3)–(4), pp. 22–23, Proposition 7.1,
 p. 27; [Lan16], Remark 13.10 and Example 13.12, pp. 63–65).
 *Needs:* 0.16, 0.20, 6.10 (tame/generic part), 7.19, 7.31;
-SchemeAndStackFoundations Layer 1, Layer 4; excellent-ring normalization and completion
-([Stacks], Tag 0C23 for normality of completed excellent local normal rings).
+SchemeAndStackFoundations §§0.3, 1.1, 1.8 and 4.8 (Rees algebras and Veronese subalgebras, gluing of
+chart isomorphisms, formal completion); SchemeAndStackFoundations §0.21 (excellent-ring normalization
+and completion; [Stacks], Tag 0C23 for normality of completed excellent local normal rings).
 
 **Checks.**
 
@@ -2497,7 +2805,7 @@ pieces of the filtration, extend formally, and glue over `U` ([Lan17], Theorem 8
 8.9–8.10, pp. 34–35, with the dimension-one exception of the errata, item (3); [BPS], Proposition
 5.2.1, p. 1010; [LanHK], Theorem 2.3, p. 3). Normal generic-fibre Hartogs does not give the
 statement for torsion coefficients. *Needs:* 7.16, 7.19, 7.21, 7.31; SchemeAndStackFoundations
-Layer 2.
+§2.6 (quasi-coherent cohomology).
 
 **Checks.**
 
@@ -2699,7 +3007,8 @@ canonically identified); `.refinement` (Theorem 6.1(2), keeping `J`); `.collecti
 (the projective map of Proposition 7.1 for compatible collections and fans, with identity, composition and pullback of
 each matching tautological family); `.valuativeExtension`
 (Theorem 6.1(6)). *Needs:* 0.15, 2.7, 2.8, 6.4, 7.16; PELModuli M4.5, M4.6;
-SchemeAndStackFoundations §0.3, Layer 2, Layer 4.
+SchemeAndStackFoundations §§0.3, 2.6, 4.8, 4.9 and 4.11 (relative Proj and blow-ups, coherent
+cohomology, formal completion, formal functions, modifications).
 
 **Checks.**
 
@@ -2761,7 +3070,8 @@ specialization. Apply the trick on the polarized abelian locus, with its étale-
 hypotheses; use 6.8 to extend the resulting homomorphisms and identities across the boundary.
 *Needs:* 6.8; PadicDifferentialEquationsAndRigidCohomology §RD.5.116;
 ArakelovGeometryAndAbelianHeights §5.0b; 6.2, 7.32; AbelianSchemesAndArithmeticModuli A2.5, A3.6;
-NeronModelsAndSemistableAbelianVarieties Layer 1.
+NeronModelsAndSemistableAbelianVarieties §§1.8 and 1.9 (good reduction, abelian-scheme models over
+Dedekind bases).
 
 **Checks.**
 
@@ -2866,6 +3176,8 @@ positive power lies in `U` (`Subgroup.exists_pow_mem_of_index_ne_zero`) ([Dimitr
 `NumberField.Units.sum_mult_mul_log`, `NumberField.Units.pos_at_place`,
 `NumberField.IsTotallyReal.mult_eq`, `Subgroup.exists_pow_mem_of_index_ne_zero`.
 
+*In Tau Ceti:* `NumberField.Units.exists_mem_one_lt_and_forall_ne_lt_one`.
+
 **Checks.**
 
 - Over `ℚ` every unit has absolute value `1`, so the hypothesis on the number of places is needed.
@@ -2878,6 +3190,8 @@ Prove that a nonzero element of `F` that is not totally positive has a negative 
 (`NumberField.isTotallyPositive_iff`) and use injectivity of `τ_w`. Dimitrov's argument needs `ξ ≠ 0`
 explicitly: the exponent `0` is not excluded in the printed contradiction ([Dimitrov], proof of
 Théorème 8.3, p. 547). *Needs:* Tau Ceti `NumberField.isTotallyPositive_iff`.
+
+*In Tau Ceti:* `NumberField.not_isTotallyPositive_iff_exists_lt_zero`.
 
 **Checks.**
 
@@ -2892,6 +3206,8 @@ not totally positive and `y_w > 0` for all `w`, then for every real `B` some `u 
 (8.1); for `u = v^n` the `w_0` term tends to `−∞` and the others to `0` ([Dimitrov], proof of
 Théorème 8.3, p. 547). The vector `y` lies in the open positive cone; it need not come from `F`.
 *Needs:* 8.1, 8.2; Mathlib `tendsto_pow_atTop_atTop_of_one_lt`, `tendsto_pow_atTop_nhds_zero_of_lt_one`.
+
+*In Tau Ceti:* `TauCeti.HilbertCusp.exists_mem_sum_lt_of_not_isTotallyPositive`.
 
 **Checks.**
 
@@ -2914,13 +3230,16 @@ definition of `R_C^{(κ)}(R)` after it, p. 546). *Needs:* Mathlib `Units.mul_rig
 
 ### 8.5 Koecher support for coefficient families
 
-Prove `HilbertCusp.bounded_cusp_support_is_positive`: with `[F : ℚ] > 1`, `U` of finite index, `a`
+Prove that with `[F : ℚ] > 1`, `U` of finite index, `a`
 unit-covariant as in 8.4, and `y` with all `y_w > 0` and `B` such that `B ≤ ∑_w τ_w(ξ) y_w` whenever
 `a(ξ) ≠ 0`, every `ξ` with `a(ξ) ≠ 0` is `0` or totally positive. A nonzero coefficient at a nonzero,
 not totally positive `ξ` would propagate along the unit orbit (8.4) to pairings below `B` (8.3)
 ([Dimitrov], proof of Théorème 8.3, p. 547). This is a statement about coefficient families; the
-geometric bound comes from 8.9. This arithmetic theorem is stated in `Suggested.lean`.
+geometric bound comes from 8.9.
 *Needs:* 8.3, 8.4.
+
+*In Tau Ceti:* `TauCeti.HilbertCusp.bounded_cusp_support_is_positive` (coefficients in any monoid with
+zero).
 
 **Checks.**
 
@@ -2950,6 +3269,8 @@ Prove the constant-coefficient identity: under the covariance of 8.4, `(c(u, 0) 
 for every `u`, since `u² · 0 = 0`. For Dimitrov's weight law the cyclotomic phase at `0` is `1`
 ([Dimitrov], Proposition 8.5(iii), p. 548). *Needs:* 8.4.
 
+*In Tau Ceti:* `TauCeti.HilbertCusp.sub_one_mul_apply_zero_eq_zero`.
+
 **Checks.**
 
 - This does not give `a(0) = 0` over a ring with zero divisors.
@@ -2960,6 +3281,8 @@ for every `u`, since `u² · 0 = 0`. For Dimitrov's weight law the cyclotomic ph
 Prove that the constant term vanishes: if for some `u` multiplication by `c(u, 0) − 1` on
 `R` is injective, then `a(0) = 0`. Injectivity cannot be replaced by `c(u, 0) ≠ 1` over a general ring
 ([Dimitrov], Proposition 8.5(iii), p. 548). *Needs:* 8.7.
+
+*In Tau Ceti:* `TauCeti.HilbertCusp.apply_zero_eq_zero_of_isLeftRegular`.
 
 **Checks.**
 
@@ -3068,7 +3391,7 @@ SchemeAndStackFoundations Layer 1 (finite quotients and descent).
 **Checks.**
 
 - For `n = No`, recover the supplied scalar `μ_N` functor, including its trace-dual convention;
-  for `F = ℚ` this is the multiplicative marking form of `Y_1(N)`.
+  for `F = ℚ` this is the multiplicative curve Y_μ(N) of ModularCurves §5.1a.
 - For `F = ℚ(√5)`, `n = (11)` and scalar `N = 11`, the ideal and scalar constructions agree;
   at the ramified prime `5` the open model is DP and no smoothness is inferred.
 - For the nonscalar prime ideal `n = ((11+5√5)/2 − 1)` of norm `11`, the marking has rank `11`,
@@ -3940,6 +4263,127 @@ completion); AlgebraicModuliForArithmeticGeometry Layer 6.
 - If `f°` is not permitted (it sends a boundary point into `Y°`), no compactification with the given
   completion exists.
 
+### 8.58 The totally positive cone of a lattice
+
+Construct `HilbertCusp.positiveCone` (suggested home `TauCeti/NumberTheory/Hilbert/PositiveCone`):
+for `F`, `o` and `τ_w` as in (8-a) and (8-b) (no level enters) and a finitely generated
+`ℤ`-submodule `Λ ⊆ F`, let `Λ_+` be its totally positive elements (Tau Ceti
+`NumberField.IsTotallyPositive`: `τ_w(ξ) > 0` for every `w`, by `NumberField.isTotallyPositive_iff`)
+and `P_Λ = Λ_+ ∪ {0}`. Prove:
+
+1. A totally positive element is nonzero, since `F` has a real place and `τ_w(0) = 0`;
+   `Λ_+ + Λ_+ ⊆ Λ_+`; `P_Λ` is a submonoid of `F`; and `Λ_+ ∩ (−Λ_+) = ∅`, so `P_Λ` has no nonzero
+   invertible element.
+2. `Tr_{F/ℚ} = ∑_w τ_w` is additive and positive on `Λ_+` (Tau Ceti
+   `NumberField.IsTotallyPositive.sum_mul_pos` with every weight `1`), and for every real `c` only
+   finitely many `ξ ∈ P_Λ` have `Tr(ξ) ≤ c`: for `N ≥ 1` with `NΛ ⊆ o`, each such `Nξ` is an algebraic
+   integer whose conjugates lie in `[0, Nc]` (every complex embedding of `F` is real), and there are
+   finitely many by Mathlib `NumberField.Embeddings.finite_of_norm_le`. So `P_Λ` satisfies (L) of 0.22
+   with `ℓ = Tr`: for every commutative ring `R`, `R[[P_Λ]]` is defined, its units are the series with
+   unit constant coefficient, and it is a domain, or local, when `R` is. By `toNovikovSeries` of 0.22,
+   extension by zero identifies `R[[P_Λ]]` with Tau Ceti's
+   `TauCeti.NovikovSeries.supportedSubalgebra` of the series supported in `P_Λ`, inside
+   `TauCeti.NovikovSeries R Λ Tr`.
+3. For `Λ ⊆ Λ′`, `P_Λ ⊆ P_Λ′`, and extension by zero (`mapDomain` of 0.22) is an injective
+   `R`-algebra map `R[[P_Λ]] → R[[P_Λ′]]` preserving coefficients.
+4. Let `Λ` be a nonzero fractional ideal. For `x ∈ F^×` with `xΛ = Λ`, multiplication by `x` maps
+   `P_Λ` onto itself if `x` is totally positive (`NumberField.IsTotallyPositive.mul`,
+   `NumberField.IsTotallyPositive.inv`), and otherwise not into itself: `Λ` contains a positive
+   integer `m`, totally positive by `NumberField.isTotallyPositive_intCast`, and `τ_w(x) < 0` for some
+   `w` (8.2, Tau Ceti `NumberField.not_isTotallyPositive_iff_exists_lt_zero`) gives `xm ∉ P_Λ`. Hence
+   the totally positive units of `o` (Tau Ceti `NumberField.totallyPositiveIntegerUnits`) act on
+   `P_Λ` by monoid automorphisms, and with any phases `φ_v : P_Λ → R^×` they give the twisted
+   automorphisms and semi-invariant modules of 0.22.
+5. For `g > 1` and a nonzero fractional ideal `Λ`, `P_Λ` is not finitely generated, so
+   `adicCompletion` and `isNoetherianRing` of 0.22 do not apply to it. An element `ξ_0 ∈ Λ_+` of
+   least trace (by 2) is not a sum of two elements of `Λ_+`, nor is `v^n ξ_0` for a totally positive
+   unit `v` (by 4). The totally positive units have finite index in `o^×` (Tau Ceti instance
+   `NumberField.finiteIndex_totallyPositiveIntegerUnits`), so 8.1 gives such a `v` with
+   `|τ_{w_0}(v)| > 1`; the `v^n ξ_0`, `n ≥ 0`, are then infinitely many distinct elements that every
+   generating set contains.
+6. For `F = ℚ` and `Λ = aℤ` with `a > 0`, `P_Λ = aℕ`; `mapDomain` of 0.22 along `n ↦ na` and the
+   identification of 0.22 for `ℕ` make `R[[P_Λ]]` isomorphic to Mathlib's `PowerSeries R`, with
+   `q = e_a` going to the variable. The inverse `PowerSeries R → R[[P_Λ]]` followed by the extension
+   by zero of 2 is Tau Ceti's `TauCeti.NovikovSeries.ofPowerSeries` at `a`, of period
+   `Tr(a) = a > 0`, injective by `TauCeti.NovikovSeries.ofPowerSeries_injective`. For `Λ = 0`, the
+   constants `R → R[[P_Λ]]` are an isomorphism.
+
+*Needs:* 0.22, 8.1, 8.2; Tau Ceti `NumberField.IsTotallyPositive`,
+`NumberField.isTotallyPositive_iff`, `NumberField.IsTotallyPositive.sum_mul_pos`,
+`NumberField.IsTotallyPositive.mul`, `NumberField.IsTotallyPositive.inv`,
+`NumberField.isTotallyPositive_intCast`, `NumberField.not_isTotallyPositive_iff_exists_lt_zero`,
+`NumberField.totallyPositiveIntegerUnits`, `NumberField.finiteIndex_totallyPositiveIntegerUnits`,
+`TauCeti.NovikovSeries.supportedSubalgebra`, `TauCeti.NovikovSeries.ofPowerSeries`,
+`TauCeti.NovikovSeries.ofPowerSeries_injective`; Mathlib `NumberField.Embeddings.finite_of_norm_le`.
+
+**Checks.**
+
+- For `F = ℚ(√5)` and `Λ = o`, the elements of `o_+` of trace at most `3` are `1`, `(3+√5)/2` and
+  `(3−√5)/2`.
+- In the same case `1` is not a sum of two elements of `o_+`: both conjugates of a summand would lie
+  in `(0, 1)`, so its norm would be a positive integer below `1`. The powers of `(3+√5)/2`, a totally
+  positive unit, are infinitely many such elements.
+- Multiplication by `−1`, or by `(1+√5)/2` (whose conjugate `(1−√5)/2` is negative), does not
+  preserve `o_+`.
+- For `Λ = ℤ√2 ⊆ ℚ(√2)`, `Λ_+ = ∅` and `P_Λ = {0}`: a lattice of lower rank can have no positive
+  element, which is why 4 and 5 assume a nonzero fractional ideal. For `Λ = 0`, also allowed as a
+  lattice, `x = −1` maps `P_Λ = {0}` into itself, and `P_Λ` is finitely generated.
+- For `F = ℚ` and `Λ = ½ℤ`, `R[[P_Λ]] ≅ R[[q]]` with `q = e_{1/2}` (item 6), and the only totally
+  positive unit is `1`.
+
+### 8.59 q-expansions as semi-invariant series
+
+Prove `HilbertModular.qExpansion_mem_semiInvariants`: assume (8-c), so `[F : ℚ] > 1`, except that
+`R` is any algebra over `o′[1/Δ, ζ_e]`, as in 8.11 and 8.42, not necessarily noetherian. Fix a
+uniformized cusp with character lattice `X = cbb′` (8.14), a nonzero fractional ideal, and its cone
+`P = X_+ ∪ {0}` (8.58), and let `L_R = a(κ) ⊗_{o′[1/Δ]} R` with `a(κ)` as in 8.40. For `g` in the
+cusp stabilizer of 8.56, with image `(u, ε) ∈ o_C^×`, let `α_g` be multiplication by `a_g = u²ε` on
+`P`, an automorphism by 8.58 (`a_g` is Tau Ceti's `TauCeti.HilbertCusp.unitMultiplier` of `(u, ε)`,
+totally positive by `TauCeti.HilbertCusp.unitMultiplier_mem_totallyPositiveIntegerUnits`); let
+`φ_g` be the restriction to `P` of its phase character `ξ ↦ ζ_e^{e·Tr(ξτ_g)}` (8.20, 8.56; Tau
+Ceti's `TauCeti.CyclotomicPhase.tracePhase` with values in `R^×`; additive in `ξ`, so a twisting map
+as in 0.22); and let `c_g = ε^{κ/2}u^κ` be the unit of the coefficient relation of 8.40, with the
+cyclotomic trivialization fixed as in 8.56. Then:
+
+1. The `q`-expansion of 8.40 of `s ∈ Γ(M_R, ω^κ)` is the family `(a_ξ(s))_ξ` of its coefficients.
+   For a map `R → R′` of such algebras, the expansion of the image of `s` is the coefficientwise
+   image of the expansion of `s` (`map` of 0.22), since the chart identification of 0.19 is natural
+   in the coefficients at each finite level. The expansion is supported in `P`: by 8.10 when `R` is
+   noetherian, and in general because `s` comes from a section over a finitely generated subalgebra
+   (SchemeAndStackFoundations §§2.5–2.6, as in 8.11). So it is an element of the series module
+   `L_R[[P]]` of 0.22.
+2. The coefficient relation `a_{u²εξ} = ε^{κ/2}u^κ φ_g(ξ) a_ξ` of 8.40 says exactly that the
+   expansion lies in `semiInvariants c` for the family `(α_g, φ_g)`; the weight enters only through
+   `c`. On monomials `twist α_g φ_g` is the pullback `g^*(q^ξ) = φ_g(ξ) q^{a_gξ}` of 8.56, and the
+   composition law of 0.22 is the cocycle law of 8.56 for `(gh)^* = h^* ∘ g^*` (for the phases, Tau
+   Ceti's `TauCeti.CyclotomicPhase.tracePhase_add_mul`). Over a coefficient ring on which the
+   cyclotomic automorphisms `σ_g` of 8.56 act, its general pullback `g^*(r q^ξ) = σ_g(r)φ_g(ξ)q^{a_gξ}`
+   is `twist σ_g α_g φ_g`, and the composition law of 0.22 gives
+   `h^* ∘ g^* = twist (σ_h ∘ σ_g) (α_h ∘ α_g) (ξ ↦ σ_h(φ_g(ξ)) φ_h(a_gξ))`, which is the twisted law
+   `σ_{gh} = σ_h ∘ σ_g`, `φ_{gh}(ξ) = σ_h(φ_g(ξ))φ_h(a_gξ)` of 8.56.
+3. The resulting map `Γ(M_R, ω^κ) → semiInvariants c ⊆ L_R[[P]]` is `R`-linear, and injective on
+   sections over the fixed component of (8-d) (8.42).
+4. For an inclusion `R ⊆ R′` the coefficientwise map `L_R[[P]] → L_{R′}[[P]]` is injective, as
+   `a(κ)` is flat (8.41), and 8.43 reads: a section over `R′` whose expansion lies in the image of
+   `L_R[[P]]` comes from a unique section over `R`.
+
+*Needs:* 0.19, 0.22, 8.10, 8.11, 8.14, 8.20, 8.40, 8.41, 8.42, 8.43, 8.56, 8.58;
+SchemeAndStackFoundations §§2.5–2.6; Tau Ceti `TauCeti.HilbertCusp.unitMultiplier`,
+`TauCeti.HilbertCusp.unitMultiplier_mem_totallyPositiveIntegerUnits`,
+`TauCeti.CyclotomicPhase.tracePhase`, `TauCeti.CyclotomicPhase.tracePhase_add_mul`.
+
+**Checks.**
+
+- Elements of the translation kernel `X^*` have `a_g = 1`, `c_g = 1` and trivial phase, and impose no
+  condition. Two lifts of one `(u, ε)` differ by `X^*`, have the same phase (8.56) and impose the
+  same condition.
+- At a cusp with `b′ = b`, `e = 1` and every `φ_g = 1` (8.21), so the condition is
+  `a_{u²εξ} = ε^{κ/2}u^κ a_ξ`.
+- At `ξ = 0` the condition is `a_0 = ε^{κ/2}u^κ a_0`, the identity of 8.7; it does not force
+  `a_0 = 0`.
+- For `F = ℚ`, outside (8-c), a section over the open part can have `q⁻¹` in its expansion (8.11),
+  which is no element of `L_R[[ℕ]]`.
+
 ### Examples
 
 - `F = ℚ(√5)`, level `n = 4`: the cusp units `o_{C,1}^×` have finite index in `o^× = ±ε^ℤ`, the cone at a
@@ -4040,7 +4484,11 @@ Hilbert fans, the formal gluing theorem of Rapoport and Dimitrov, integral toroi
 Hilbert compactifications with their semi-abelian family, Hodge line, cusps, boundary fibres,
 weights, `q`-expansions, coefficient descent and cusp ideals, the comparison with Deligne–Pappas
 models, the boundary Hasse ideal and ordinary neighbourhoods, finite-level maps, and the degree-one
-comparison with compactified modular curves.
+comparison with compactified modular curves. The ring of formal series of a commutative monoid in
+which each element has finitely many decompositions, with its semilinear twisted automorphisms,
+semi-invariant modules, comparisons with Novikov and Hahn series, and the completion of every affine
+toric chart along its closed stratum as such a ring; the series ring of the totally positive cone of
+a lattice in a totally real field, in which Hilbert `q`-expansions are semi-invariant elements.
 
 **Built in Tau Ceti and cited.**
 
@@ -4119,7 +4567,13 @@ parahoric level are not used and are not constructed here.
 number field with `NumberField.Units.dirichletUnitTheorem.exists_unit`, `NumberField.Units.sum_mult_mul_log`,
 `NumberField.Units.pos_at_place`, `NumberField.IsTotallyReal.mult_eq` and `Subgroup.exists_pow_mem_of_index_ne_zero`
 (8.1); `Submodule.traceDual` with `Submodule.mem_traceDual` (8.16–8.20); `Units.mul_right_eq_zero`
-(8.4); limits of powers (8.3); `localCohomology` (7.34).
+(8.4); limits of powers (8.3); `localCohomology` (7.34). `Finset.HasAntidiagonal`, `PowerSeries`,
+`MvPowerSeries` with `MvPowerSeries.coeff_mul`, `MvPowerSeries.isNoetherianRing` and
+`MvPowerSeries.toAdicCompletionAlgEquiv`, `MvPolynomial.idealOfVars`, `AdicCompletion`, `UniqueSums`
+with `UniqueSums.of_injective_addHom`, `DiscreteConvolution.addRingConvolution` with
+`DiscreteConvolution.addRingConvolution_eq_sum_antidiagonal`, and `HahnSeries` with
+`HahnSeries.toPowerSeries`, `HahnSeries.toMvPowerSeries` and `Set.IsPWO` (0.22–0.23);
+`NumberField.Embeddings.finite_of_norm_le` (8.58).
 
 ### From Tau Ceti
 
@@ -4145,11 +4599,53 @@ The library baseline is Mathlib `1b1ccf4` and Tau Ceti `2fd255d`.
   `TauCeti/Geometry/Hodge/Mixed/Basic` and `Strictness`. 1.1–1.2 retain the rational weight
   filtration and the induced quotient Hodge filtration.
 - `NumberField.IsTotallyPositive`, with `NumberField.isTotallyPositive_iff`:
-  `TauCeti/NumberTheory/NumberField/TotallyPositive`. 8.2, 8.5 and 8.6 use this predicate.
+  `TauCeti/NumberTheory/NumberField/TotallyPositive`. 8.2, 8.5 and 8.6 use this predicate. 8.58 uses
+  it for the positive cone of a lattice.
 - `TauCeti.AlgebraicGeometry.appTop_bijective_of_section`:
   `TauCeti/AlgebraicGeometry/RationalPoint/Basic`. Its integral, universally closed scheme over a
   field with a rational point is the field comparison; 8.55 adds relative boundary fibres and
   arbitrary base change without a section.
+- `TauCeti.NovikovSeries` and, in its namespace, `ofAddMonoidAlgebra`, `mapRingHom`,
+  `mapRingHom_comp`, `map`, `coeff_map`, `map_map`, `map_injective`, `map_surjective`, `mapAlgHom`,
+  `twist`, `coeff_twist`, `domCongr`, `coeff_domCongr`, `domCongr_trans`, `module`,
+  `ofTensorProduct`, `ofTensorProduct_bijective`, `ofTensorProduct_surjective`, `nonnegSubring`,
+  `isUnit_residue_iff`, `instIsDomain`, the `CompleteSpace` instance,
+  `denseRange_ofAddMonoidAlgebra`, `completionPkg`, `supportedSubalgebra`, `toPowerSeries`,
+  `ofPowerSeries` and `ofPowerSeries_injective`: `TauCeti/RingTheory/NovikovSeries/Basic`,
+  `Multiplication`, `Map`, `Functoriality`, `Equiv`, `BaseChange`, `Topology`, `TopologicalRing`,
+  `ResidueRing`, `LeadingTerm`, `Grading` and `PowerSeries`. For a period map with finite levels
+  the series ring of 0.22 is this Novikov ring, `map` is `mapDomain` into a monoid with such a
+  period map, `twist` and `domCongr` are the twists `twist id φ` and `twist α 1`, and the
+  `CompleteSpace` instance, `denseRange_ofAddMonoidAlgebra` and `completionPkg` are the
+  topological form of `limit`.
+  0.22 adds monoids with only finite decompositions, `mapDomain` into a monoid without such a
+  period map, the composite `twist σ α φ` with its laws and, for `σ = id`, its action on `N[[P]]`,
+  semi-invariants, finitely presented base change, local rings, the inverse limit of `limit` as
+  `R`-algebras, `adicCompletion` and noetherianity. 8.58 uses `supportedSubalgebra` and
+  `ofPowerSeries`.
+- `TauCeti.PositiveDegrees` with `TauCeti.PositiveDegrees.hasAntidiagonal`,
+  `TauCeti.PositiveDegrees.ofFG`, `TauCeti.PositiveDegrees.completionEquivPi` and
+  `TauCeti.PositiveDegrees.completionComponent_limQuotientsMap_eq_sum`:
+  `TauCeti/Algebra/PositiveDegrees/Basic`, `FinitelyGenerated` and `Completion`. They are the
+  integer-valued data of (L) in 0.22, with the `R`-linear part of its limit and of `mapDomain`;
+  0.23 uses `ofFG`.
+- `TauCeti.Toric.IsToricCone.fg_dualSemigroup`:
+  `TauCeti/Geometry/Toric/Algebraic/DualSemigroup/Finiteness`. Gordan's lemma, used in 0.23.
+- `TauCeti.Toric.completedChartCoeffEquiv` with `TauCeti.Toric.completedChartFamilies` and
+  `TauCeti.Toric.completedChartCoeff_mul`: `TauCeti/Geometry/Toric/Algebraic/CompletedChart`. The
+  `t`-adic completion of a regular chart by its coefficient families; 0.23 compares it with the
+  completion along the closed stratum.
+- `NumberField.IsTotallyPositive.sum_mul_pos`, `NumberField.IsTotallyPositive.mul`,
+  `NumberField.IsTotallyPositive.inv`, `NumberField.isTotallyPositive_intCast`,
+  `NumberField.not_isTotallyPositive_iff_exists_lt_zero` and `NumberField.totallyPositiveIntegerUnits`
+  with the instance `NumberField.finiteIndex_totallyPositiveIntegerUnits`:
+  `TauCeti/NumberTheory/NumberField/TotallyPositive`. 8.58 uses them for the trace, the unit action
+  and the contracting unit.
+- `TauCeti.HilbertCusp.unitMultiplier` with
+  `TauCeti.HilbertCusp.unitMultiplier_mem_totallyPositiveIntegerUnits`:
+  `TauCeti/NumberTheory/ModularForms/Hilbert/CuspUnits`; `TauCeti.CyclotomicPhase.tracePhase` with
+  `TauCeti.CyclotomicPhase.tracePhase_add_mul`: `TauCeti/NumberTheory/Hilbert/Phase`. 8.59 takes its
+  multipliers `u²ε`, its phases and their cocycle law from them.
 
 ### From TauCetiRoadmap roadmaps
 
@@ -4158,6 +4654,11 @@ AnalyticToricGeometry Layers 0, 2, 3, 4 and 5 as above: the supporting-character
 0.9–0.10, the analytic charts of Layer 2 in 2.1, the gluing of Layer 3 in 2.1–2.3, the boundary
 normal form of Layer 4 in 2.6, and the support criterion of Layer 5 in 0.17 and 4.1. ReductiveGroups
 Layer 7 supplies parabolics and unipotent radicals (Layer 1). ModularCurves Layer 10 is compared in 8.54.
+Gordan's lemma of AnalyticToricGeometry Layer 0 is used in 0.23.
+ScatteringDiagrams §0.3 (the completion of a filtered `R`-algebra,
+*AlgFiltration.completionSubalgebra*, and *principalCompletionEquiv*) is used in `limit` of 0.22 and
+in the regular case of 0.23, and its §4.1 (the degree completion of positive degree data as in its
+§0.1, over a commutative `ℚ`-algebra) in `limit` of 0.22.
 
 ### From other roadmaps
 

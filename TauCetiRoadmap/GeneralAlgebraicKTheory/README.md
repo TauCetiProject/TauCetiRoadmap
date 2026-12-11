@@ -2383,7 +2383,7 @@ Prove `X∈A` exactly when `[X]` belongs to `im(K₀A→K₀T)`. Conversely, for
 
 The named targets are `DenseClasses.membership_iff`, `DenseClasses.classification` and `DenseClasses.map_injective` with the hypotheses and conclusions above.
 
-Use the dense triangulated hypotheses of §11.3 and the Euler `K₀` presentation. Suggested.lean states all three targets using `TauCeti.TriangulatedK0`, its class map and functorial map from `TauCeti.CategoryTheory.GrothendieckGroup.Triangulated`; density is `A.retractClosure = ⊤` for Mathlib’s triangulated object property A. A non-dense triangulated subcategory need not be determined by its `K₀` image.
+Use the dense triangulated hypotheses of §11.3 and the Euler `K₀` presentation. Suggested.lean states all three targets using `TauCeti.TriangulatedK0`, its class map and functorial map from `TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic`; density is `A.retractClosure = ⊤` for Mathlib’s triangulated object property A. A non-dense triangulated subcategory need not be determined by its `K₀` image.
 
 (Thomason, T 2.1 and C 2.3, pp.5–6/PDF5–6.)
 
@@ -2791,7 +2791,7 @@ Prove the equivalence property of the Bass-to-Frobenius comparison: this actual 
 - For `R=k[ε]/ε²`, the class of `1+εt` in `NK₁(R)` is retained on both sides of the Laurent diagram. The equivalence supplies neither polynomial invariance nor vanishing of Nil terms.
 - At the first Λ stage the newly exposed degree minus one maps by the cone–Frobenius comparison, while the connective stage has zero negative homotopy; passage to the tower is essential.
 
-*Needs:* §12.9; §12.3; §12.4; §§10.10–10.11; §§11.14–11.16; §11.8; Layer 9's projective-line and Laurent diagrams; §7.4's exact tensor pairings; §1.7 and GeneralizedCohomology G2.6 for the supplied stable equivalence criterion and telescopes.
+*Needs:* §12.9; §12.3; §12.4; §§10.10–10.11; §§11.14–11.16; §11.8; §§9.7, 9.13 and 9.17, the projective-line and Laurent localization diagrams and the t-class section; §7.4's exact tensor pairings; §1.7 and GeneralizedCohomology G2.6 for the supplied stable equivalence criterion and telescopes.
 
 ### 12.10a The unbounded derived category of an exact category
 
@@ -3107,7 +3107,7 @@ From `TauCeti.CategoryTheory.GrothendieckGroup.Resolving` and `TauCeti.Algebra.C
 
 From `TauCeti.CategoryTheory.Exact.Frobenius` and `TauCeti.CategoryTheory.Exact.Stable.Triangulated`, use `ExactStructure.IsFrobenius` with enough projectives, enough injectives and equality of the projective and injective classes, and `ExactStructure.IsFrobenius.stableIsTriangulated`. `TauCeti.CategoryTheory.Exact.HomologicalComplex.Frobenius` supplies `ExactStructure.homologicalComplex_split_isFrobenius` on `ℤ`-indexed complexes and identifies contractibles as the projective-injectives. Restriction to bounded complexes and the homotopy-acyclic subpair are part of §11.1; admissible acyclicity and homotopy-acyclicity remain distinct. The new object of §11.1 is a pair of these structures and its derived quotient, not another Frobenius predicate.
 
-From `TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita`, use `CategoryTheory.Equivalence.finiteProjectiveModulesEquivalence` and `isConflationExact_finiteProjectiveModulesEquivalence_functor` for Morita restriction and its exactness; `finiteProjectiveModulesK0Equiv` supplies its degree-zero map. From `TauCeti.RingTheory.Morita.Corner`, `IsIdempotentElem.cornerEquivalence` supplies the module equivalence for a full idempotent, with fullness `TwoSidedIdeal.span {e}=⊤`. The new corner results compare higher and negative K-maps; the general nonunital functor also allows non-full h(1).
+From `TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita`, use `CategoryTheory.Equivalence.finiteProjectiveModulesEquivalence` and `isConflationExact_finiteProjectiveModulesEquivalence_functor` for Morita restriction and its exactness; `finiteProjectiveModulesK0Equiv` supplies its degree-zero map. From `TauCeti.RingTheory.Morita.Corner.Basic`, `IsIdempotentElem.cornerEquivalence` supplies the module equivalence for a full idempotent, with fullness `TwoSidedIdeal.span {e}=⊤`. The new corner results compare higher and negative K-maps; the general nonunital functor also allows non-full h(1).
 
 ### From TauCetiRoadmap
 

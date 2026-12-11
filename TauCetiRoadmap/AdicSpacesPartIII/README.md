@@ -1313,7 +1313,7 @@ with both projections to the original formal schemes (EGA I 10.7.4, pp. 193–19
 *colimit-of-thickenings*; *thickening-colimit-finite-ideal-type*;
 *morphisms-as-compatible-systems-finite-ideal-type*; *spf-morphism-correspondence*;
 *formal-fibre-product*; *formal-completion*; *coherent-as-inverse-system*;
-SchemeAndStackFoundations Layer 4 (§4.7, §4.8; `Formal.AdicThickeningSystem`,
+SchemeAndStackFoundations §§4.7 and 4.8 (`Formal.AdicThickeningSystem`,
 `Formal.Scheme.formalCompletion`, `Formal.Scheme.CoherentFormalModule`); Mathlib
 `AlgebraicGeometry.IsClosedImmersion`,
 `CategoryTheory.Limits.pullback`, `TrivSqZeroExt.fstHom`. The comparison needs
@@ -2158,8 +2158,8 @@ Lem. 30.2.4), compatibly with the transitions; so the cohomology towers built fr
 *grothendieck-existence* below are §4.9's `Scheme.Modules.Cohomology.formalFunctionsIso`
 (indices shifted by one) and §4.10's `Formal.grothendieck_existence` with its
 full-faithfulness clause for the completion along `IO_X`, whose support is the closed fibre. *Needs:* *formal-completion*;
-*coherent-as-inverse-system*; *formal-scheme-carrier-comparison*; SchemeAndStackFoundations Layer 4,
-§4.7–§4.10 (`Formal.Scheme.formalCompletion`, `Formal.Scheme.CoherentFormalModule`,
+*coherent-as-inverse-system*; *formal-scheme-carrier-comparison*;
+SchemeAndStackFoundations §§4.7–4.10 (`Formal.Scheme.formalCompletion`, `Formal.Scheme.CoherentFormalModule`,
 `Formal.Scheme.completionFunctor`, `Scheme.Modules.Cohomology.formalFunctionsIso`,
 `Formal.grothendieck_existence`); Tau Ceti `Scheme.Modules.globalSectionsSmul`,
 `Scheme.Modules.baseRingToGlobalSections`, `Scheme.Modules.cohomologyMapBaseLinear`. The
@@ -2224,7 +2224,7 @@ there is one `d₀ : ℕ` such that `H^j(X, F_k ⊗ L^{⊗d})` is zero for every
 the finiteness clause requires no ample sheaf.
 *Needs:*
 *projective-bundles-ample-serre*; StableReduction layer 2; JacobianChallenge layer C;
-SchemeAndStackFoundations Layer 2 (§2.6, `ample_serre_vanishing`); Tau Ceti
+SchemeAndStackFoundations §2.6 (`ample_serre_vanishing`); Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`,
 `AlgebraicGeometry.Scheme.Modules.cohomologyMapBaseLinear`; Mathlib
 `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.IsProper.isStableUnderBaseChange`,
@@ -2280,8 +2280,8 @@ sheaves, the instance in Tau Ceti `AlgebraicGeometry/Cohomology/Flasque.lean` th
 is Mathlib `CategoryTheory.Sheaf.H` of the Zariski site of `X`. For `X` a point, `H^i = 0` for
 `i > 0` and the statement reduces to `H^0(lim F_k) = lim H^0(F_k)`; on a noetherian formal scheme
 `𝔛` with ideal of definition `𝒥` and a coherent `F`, the system `F_k = F/𝒥^{k+1}F` on the affine
-formal basis satisfies (i)–(iii). *Needs:* DerivedModuleAlgebra §§1.T.1 and 1.1; SchemeAndStackFoundations
-Layer 2 (§2.5, `godementResolution`); Mathlib `CategoryTheory.Sheaf.H`, `TopCat.Presheaf.IsFlasque`,
+formal basis satisfies (i)–(iii). *Needs:* DerivedModuleAlgebra §§1.T.1 and 1.1; SchemeAndStackFoundations §2.5
+(`godementResolution`); Mathlib `CategoryTheory.Sheaf.H`, `TopCat.Presheaf.IsFlasque`,
 `CategoryTheory.Functor.IsMittagLeffler`; Tau Ceti `TauCeti.AlgebraicGeometry.Cohomology.Flasque`
 (the flasque-acyclicity instance).
 
@@ -2330,7 +2330,7 @@ of EGA III₁ 4.1.4.2, pp. 124–125.
 *Needs:*
 *cohomology-of-mittag-leffler-limit*; *formal-functions-affine*; *theorem-on-formal-functions*;
 *completion-of-morphism*; *completion-of-coherent-sheaf*; *coherent-as-inverse-system*;
-SchemeAndStackFoundations Layer 2 (§2.6, `qcoh_higherDirectImages`); StableReduction layer 2;
+SchemeAndStackFoundations §2.6 (`qcoh_higherDirectImages`); StableReduction layer 2;
 Mathlib `CategoryTheory.Sheaf.H`; Tau Ceti `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`,
 `AlgebraicGeometry.Scheme.Modules.cohomologyMapBaseLinear`.
 
@@ -2785,10 +2785,8 @@ is `AlgebraicGeometry.Scheme.Modules.instMonoidalClosed`, and the tensor product
 presented modules is finitely presented (`isFinitePresentation_tensorObj`); all of these are used,
 not restated. The content of this target is: (a) for every morphism of ringed spaces `f : Y → X`,
 `f^*(F ⊗ G) ≅ f^*F ⊗ f^*G` canonically (EGA I Ch. 0, 4.3.3.1, p. 41; `⊗` is Tau Ceti
-`SheafOfModules.tensorProduct`, `f^*` is Mathlib `SheafOfModules.pullback`); Tau Ceti has this
-only under a global presentation of one factor (`Presentation.pullbackTensorIso`), for an affine
-target (`isIso_pullback_δ_of_isQuasicoherent`) and as the bare comparison map `pullback_δ`, so the
-unconditional isomorphism is new. (b) If `F` is of finite presentation and `f` is flat, the
+`SheafOfModules.tensorProduct`, `f^*` is Mathlib `SheafOfModules.pullback`); Tau Ceti supplies the comparison `pullback_δ` and its invertibility for arbitrary module sheaves
+on schemes via `Scheme.Modules.isIso_pullback_δ`. (b) If `F` is of finite presentation and `f` is flat, the
 canonical map `f^*ℋom(F, G) → ℋom(f^*F, f^*G)` is an isomorphism (EGA I Ch. 0, 6.7.6, p. 60);
 this and the stalk formula `ℋom(F, G)_x ≅ Hom(F_x, G_x)` for finitely presented `F` are stated by
 AlgebraicVectorBundles layers L0A and L0B (with `ihomStalkEquiv` in Tau Ceti), and are cited
@@ -2817,7 +2815,7 @@ Tau Ceti `TauCeti.SheafOfModules.ringCatSheaf`, `TauCeti.SheafOfModules.tensorPr
 `SheafOfModules.monoidalClosed`, `SheafOfModules.ihom_obj`, `SheafOfModules.ihomObjEquiv`,
 `SheafOfModules.linearHomSectionsEquiv`, `TauCeti.AlgebraicGeometry.tildeMonoidal`,
 `AlgebraicGeometry.Scheme.Modules.instMonoidalClosed`, `isFinitePresentation_tensorObj`,
-`Presentation.pullbackTensorIso`, `isIso_pullback_δ_of_isQuasicoherent`, `pullback_δ`,
+`Presentation.pullbackTensorIso`, `isIso_pullback_δ`, `pullback_δ`,
 `ihomStalkEquiv`; AlgebraicVectorBundles layers L0A and L0B.
 
 **Checks.**
@@ -3038,6 +3036,113 @@ Layer 4 (§4.12, `chow_lemma`); Mathlib `AlgebraicGeometry.IsProper`, `Algebraic
 module is projective but its residue field is not. Merely requiring a nonzero generic
 stalk would therefore be insufficient: the positive-rank variant retains annihilation
 by the maximal ideal, as in [Stacks, Lemma 30.12.7, Tag 01YL](https://stacks.math.columbia.edu/tag/01YL).
+
+### F0.10 higher direct images under proper morphisms of formal schemes
+
+**Coherence of the higher direct images of a proper morphism of locally noetherian formal
+schemes, and their comparison with the reductions.** (*proper-formal-higher-direct-images*) Let
+`f : X → Y` be a proper morphism of locally noetherian formal schemes (*proper-formal-morphism*:
+of finite type, hence adic, with proper reduction), `𝒦` an ideal of definition of `Y`,
+`𝒥 = f^*(𝒦)O_X` and `F` a coherent `O_X`-module (*coherent-formal-module*). Put
+`F_k = F/𝒥^{k+1}F` for `k ≥ 0`, and let `R^q f_*(F)` be the sheaf on `Y` associated with
+`V ↦ H^q(f⁻¹(V), F)` (cohomology of the underlying sheaves of abelian groups), as in
+*formal-direct-image-comparison*. Prove:
+
+(i) `R^q f_*(F)` is a coherent `O_Y`-module for every `q ≥ 0` (EGA III₁ Ch. III, 3.4.2
+Théorème, p. 119);
+(ii) for every `q ≥ 0` the canonical map `R^q f_*(F) → lim_k R^q f_*(F_k)`, the limit of the maps
+induced by the projections `F → F_k`, is an isomorphism of `O_Y`-modules (EGA states it as an
+isomorphism of topological modules, bicontinuity being automatic for coherent modules); if `Y` is
+noetherian, the inverse system `(R^q f_*(F_k))_k` satisfies the Mittag-Leffler condition (for
+every `k` the images of the maps `R^q f_*(F_{k′}) → R^q f_*(F_k)`, `k′ ≥ k`, are the same for all
+large `k′`), and for arbitrary `Y` this holds over every noetherian open `V ⊆ Y`, for the
+restriction of `f` over `V` (EGA III₁ Ch. III, 3.4.3 Corollaire, p. 120);
+(iii) if `Y = Spf A` for an adic noetherian ring `A` with ideal of definition `𝔍`, and
+`F_k = F/𝔍^{k+1}F`, then for every `n ≥ 0`: `H^n(X, F)` is a finite `A`-module; the inverse system
+`(H^n(X, F_k))_k` satisfies the Mittag-Leffler condition; the kernels
+`N_k = ker(H^n(X, F) → H^n(X, F_k))` form a `𝔍`-good filtration (`𝔍N_k ⊆ N_{k+1}` for all `k`,
+with equality for all large `k`); the canonical map `H^n(X, F) → lim_k H^n(X, F_k)` is an
+isomorphism, and a homeomorphism for the `𝔍`-adic topology on the source and the discrete
+topologies on the `H^n(X, F_k)` (EGA III₁ Ch. III, 3.4.4 Corollaire, p. 120).
+
+The statement is EGA's and is not derived in this section. Unlike *formal-direct-image-comparison*,
+`f` need not be the completion of a morphism of schemes (EGA III₁ Ch. III, 5.4.3, recalled in
+*proper-formal-morphism*).
+Suggested names: *FormalScheme.Hom.IsProper.coherent_higherDirectImage*,
+*FormalScheme.Hom.IsProper.higherDirectImage_isoLimit*,
+*FormalScheme.Hom.IsProper.higherDirectImage_mittagLeffler*,
+*FormalScheme.Hom.IsProper.finite_cohomology*.
+
+*Needs:* §F0.3 *ideal-of-definition*; §F0.4 *proper-formal-morphism*; §F0.6
+*coherent-formal-module*, *coherent-as-inverse-system*, *graded-cohomology-finiteness*,
+*cohomology-of-mittag-leffler-limit*, *formal-direct-image-comparison*; Mathlib
+`CategoryTheory.Sheaf.H`, `CategoryTheory.Functor.IsMittagLeffler`.
+
+**Checks.**
+
+- For the identity of a locally noetherian formal scheme `X` with an ideal of definition `𝒥`,
+  `R^0 f_*(F) = F`, and the isomorphism of (ii) in degree `0` is `F ≅ lim_k F/𝒥^{k+1}F`
+  (*coherent-as-inverse-system*).
+- For the completion `f = ĝ` of a proper morphism `g` of locally noetherian schemes along a
+  closed `Y′ ⊆ Y` and `X′ = g⁻¹(Y′)`, and `F` the completion of a coherent module, (i) and (ii)
+  are the coherence of `R^n ĝ_*` and the isomorphism `ψ_n` of *formal-direct-image-comparison*.
+- Properness is needed: `Spf ℤ_p⟨T⟩ → Spf ℤ_p` is of finite type but not proper, and
+  `H^0(Spf ℤ_p⟨T⟩, O) = ℤ_p⟨T⟩` is not a finite `ℤ_p`-module.
+- For `X` the `p`-adic completion of `P¹_{ℤ_p}`, `Y = Spf ℤ_p` and `F = O(−2)`, (iii) gives
+  `H^1(X, F) = lim_k H^1(P¹_{ℤ/p^{k+1}}, O(−2)) = lim_k ℤ/p^{k+1} = ℤ_p`, a finite
+  `ℤ_p`-module, as in the Checks of *formal-direct-image-comparison*.
+
+### F0.11 the reduced scheme of a formal scheme of finite ideal type
+
+**The reduction of a formal scheme of finite ideal type.** (*reduction-finite-ideal-type*) Let
+`X` be a formal scheme of finite ideal type: locally `Spf A` for an adic ring `A` with a finitely
+generated ideal of definition, with no noetherian hypothesis (*thickening-colimit-finite-ideal-type*).
+For an affine formal open `U ≅ Spf A` and a finitely generated ideal of definition `J ⊆ A`, put
+`U_red = Spec((A/J)_red) = Spec(A/√J)`. Use the supplied input (i) and prove (ii)–(iv):
+
+(i) Tau Ceti supplies independence of the radical from the ideal of definition: `IsAdic.radical_eq`
+gives `√J = √J′` whenever `J` and `J′` define the topology of `A`. Thus `U_red` is independent of
+the chosen ideal of definition in this affine presentation.
+(ii) for `g ∈ A`, the open `D(g) ⊆ U` is `Spf A_{g}` (*completed-localization*) and
+`A_{g}/JA_{g} = (A/J)_g`, so `D(g)_red` is the open subscheme `D(ḡ)` of `U_red`; hence the
+schemes `U_red` glue to a reduced scheme `X_red` with underlying space `|X|`, together with a
+morphism of formal schemes `ι : X_red → X` that is a homeomorphism on underlying spaces and is
+`Spec(A/√J) → Spf A` over each `U`;
+(iii) for every reduced scheme `T`, viewed as a formal scheme, composition with `ι` is a bijection
+`Hom(T, X_red) → Hom(T, X)`; in particular every morphism `f : X → Y` of formal schemes of finite
+ideal type induces a unique `f_red : X_red → Y_red` with `ι_Y ∘ f_red = f ∘ ι_X`, and
+`f ↦ f_red` is a functor;
+(iv) if `𝒥` is an ideal of definition of finite type of `X`, then `X_red` is the reduced closed
+subscheme of the scheme `X_𝒥 = (X, O_X/𝒥)` (*ideal-of-definition*); if `X` is locally noetherian,
+`X_red` is the reduction `FormalScheme.reduction` of *ideal-of-definition*.
+
+Suggested names: *FormalScheme.reductionOfFiniteIdealType*,
+*FormalScheme.reductionOfFiniteIdealTypeι*, *FormalScheme.reductionOfFiniteIdealType.homEquiv*.
+
+*Proof sketch.* (ii) `A/J` is discrete, so the completion in `A_{g}` does not change
+`(A/J)_g`, and the nilradical commutes with localization. (iii) Locally, a morphism from an affine
+scheme `Spec B` to `Spf A` is a continuous homomorphism `A → B` with `B` discrete
+(*spf-morphism-correspondence*); its kernel is open, so contains some `J^n`, and when `B` is
+reduced the homomorphism factors uniquely through `(A/J^n)_red = A/√J`. These factorizations glue
+by (ii). (iv) Locally `X_𝒥` is `Spec(A/J)`, whose reduced closed subscheme is `Spec(A/√J)`; for
+locally noetherian `X`, the largest ideal of definition `𝒯` has `𝒯(U) = √J` on affine `U`
+(*ideal-of-definition*).
+
+*Needs:* §F0.1 *completed-localization*; §F0.2 *formal-spectrum*, *spf-morphism-correspondence*;
+§F0.3 *ideal-of-definition*, *thickening-colimit-finite-ideal-type*, *formal-scheme-gluing*;
+Tau Ceti `IsAdic.radical_eq`; Mathlib `AlgebraicGeometry.IsReduced`, `Ideal.radical`.
+
+**Checks.**
+
+- For `X = Spf O_C`, `C` complete algebraically closed with nondiscrete value group, `J = (ϖ)` gives
+  `X_red = Spec(O_C/𝔪_C)`, the spectrum of the residue field, although `X` has no largest ideal
+  of definition (*ideal-of-definition*); `Spec(O_C/ϖ)` and `Spec(O_C/ϖ²)` differ, so the radical
+  is what makes the construction independent of `J`.
+- For `X = Spf ℤ_p⟦T⟧` with the `(p, T)`-adic topology, `X_red = Spec 𝔽_p`, as in
+  *ideal-of-definition*; for `X = Spf O_C⟨T⟩`, `X_red = Spec(O_C/𝔪_C)[T]`.
+- For a reduced scheme `T` with the discrete topology, `T_red = T`; for `T = Spec 𝔽_p[ε]/(ε²)`,
+  `T_red = Spec 𝔽_p` and the morphism `T → T` that is the identity has no factorization through
+  `T_red`, so (iii) needs `T` reduced.
 
 ### Examples
 
@@ -3577,7 +3682,7 @@ non-complete `ℤ_(p)` with the `p`-adic topology is microbial but has no `Spf`)
 admits non-noetherian formal models over non-discrete valuation rings and whose text covers
 microbial valuation rings; Conrad-MR §3.1, Def. 3.1.1, p. 16: `FS_C` consists of locally noetherian
 formal schemes, hence of type (S)(a)). *Needs:* *admissible-formal-scheme*;
-*topologically-finitely-presented-algebra*; *locally-noetherian-formal-scheme*, Tau Ceti `TauCeti.IsAdicRing`; *adic-ring-homomorphism* (AdicSpacesPartII layer R0); Tau Ceti `TauCeti.Huber.IsStronglyNoetherian`,
+*topologically-finitely-presented-algebra*; *locally-noetherian-formal-scheme*, Tau Ceti `TauCeti.IsAdicRing`; *adic-ring-homomorphism* (AdicSpacesPartII §R0.1); Tau Ceti `TauCeti.Huber.IsStronglyNoetherian`,
 `TauCeti.Huber.IsTateRing`.
 
 **Checks.**
@@ -3663,7 +3768,8 @@ R0)) and `toAdicSpace_locallyOfFiniteType_iff` (`f` is locally of finite type (E
 of Prop. 4.1, point (1), p. 539, the centre map on points; Huber94 §4, Prop. 4.2(i), p. 540).
 *Needs:* *locally-noetherian-formal-scheme*, *formal-spectrum*, *adic-morphism-of-formal-schemes*,
 *formal-morphism-finite-type* (layer F0); *locally-noetherian-adic-space*, *adic-morphism*,
-*finite-type-morphism-classes*, *noetherian-type-stably-sheafy* (AdicSpacesPartII layer R0); Tau Ceti
+*finite-type-morphism-classes*, *noetherian-type-stably-sheafy*, *adic-valuation-rings-and-centres*
+(AdicSpacesPartII §§R0.2, R0.6 and R0.11); Tau Ceti
 `TauCeti.ValuationSpectrum.spa`.
 
 The representing pair is `FormalScheme.TData X`: its `space` is a
@@ -3805,7 +3911,7 @@ of 1.9.1, p. 97: the plus ring in case (b) is the integral closure of `A`, not `
 §8, after Def. 8.5, p. 38; Hübner §8, Ex. 8.7, p. 39, the fibre `{|p| ≠ 0}` of `t(Spf ℤ_p[[T]])`
 over `Spa(ℚ_p, ℤ_p)` is the non-quasi-compact open disc). *Needs:* *formal-schemes-of-type-S*;
 *noetherian-formal-scheme-as-adic-space*; *admissible-formal-scheme*; *adic-morphism*,
-*noetherian-type-stably-sheafy* (AdicSpacesPartII layer R0); AdicSpaces layer 4; Tau Ceti
+*noetherian-type-stably-sheafy* (AdicSpacesPartII §§R0.2 and R0.6); AdicSpaces layer 4; Tau Ceti
 `TauCeti.ValuationSpectrum.spa`, `TauCeti.ValuationSpectrum.spaAnalytic`,
 `TauCeti.ValuationSpectrum.spa_integralClosure`, `TauCeti.Huber.Pair`; Mathlib `integralClosure`.
 
@@ -3994,7 +4100,7 @@ Checks:
   the generic fibre of the completed extension with `d(Spf O')`.
 
 *Needs:* *generic-fibre-functor-d*; *raynaud-generic-fibre*; *admissible-formal-scheme*;
-*completed-tensor-product*, *affinoid-fibre-product*, *fibre-products-existence* (AdicSpacesPartII layer R0).
+*completed-tensor-product*, *affinoid-fibre-product*, *fibre-products-existence* (AdicSpacesPartII §§R0.3 and R0.7).
 
 ### R2.4 specialisation, tubes and rig-points
 
@@ -4152,8 +4258,8 @@ Ex. 3.3.13, p. 34, tubes as preimages under `sp` in rigid geometry; Conrad-MR Ap
 the proof of Lem. A.1.4, p. 38, the tubes of a closed point and of its open complement do not form
 an admissible covering). *Needs:* *specialisation-map*; *generic-fibre-functor-d*;
 *admissible-formal-scheme*; *fractional-valuation-bound*; *rigid-adic-comparison-functor*,
-*rigid-analytic-space* (AdicSpacesPartII layer R1); *affinoid-maximum-modulus* (AdicSpacesPartII layer R0); Tau Ceti
-`TauCeti.ValuationSpectrum.rationalSubset`.
+*rigid-analytic-space* (AdicSpacesPartII layer R1); *affinoid-maximum-modulus*, *adic-valuation-rings-and-centres*
+(AdicSpacesPartII §§R0.9 and R0.11); Tau Ceti `TauCeti.ValuationSpectrum.rationalSubset`.
 
 The open–closed presentation is independent of all choices:
 `tube_open_inter_closed X U Z hU hZ` identifies `tube X (U ∩ Z)` with
@@ -4265,7 +4371,7 @@ locally tfp formal schemes over non-discrete `R`). Rig-points of `Spf O_K⟨T⟩
 orbits of `c ∈ K̄` with `|c| ≤ 1`; for `c ∈ O_K`, `u` is `Spf O_K → Spf O_K⟨T⟩`, `T ↦ c`. *Needs:*
 *admissible-formal-scheme*; *topologically-finitely-presented-algebra*; *raynaud-generic-fibre*;
 *admissible-blow-up*; *rigid-adic-comparison-functor* (AdicSpacesPartII layer R1); *affinoid-residue-fields-finite*
-(AdicSpacesPartII layer R0); Mathlib `ValuationRing`, `integralClosure`.
+(AdicSpacesPartII §R0.9); Mathlib `ValuationRing`, `integralClosure`.
 
 The carrier `RigPoint O ϖ s` fixes the structural morphism `s : X → Spf O`.
 Its sheaf kernel represents the isomorphism class of the closed immersion; the
@@ -4423,7 +4529,7 @@ partie, §5.3, Rem. 5.3.2, p. 38, strict transforms as quotients by sections van
 *Needs:* *admissible-formal-scheme*; *tfp-algebra-coherent*; *flat-tft-is-tfp*;
 *saturated-submodule-finitely-generated*; *tfp-locality*; *colimit-of-thickenings*,
 *formal-scheme-gluing*, *morphisms-as-compatible-systems-finite-ideal-type* (layer F0);
-*submodule-blow-up* (AdicSpacesPartII layer R0); Tau Ceti `affineBlowupι`, `iSup_opensRange_affineBlowupι`; Mathlib
+*submodule-blow-up* (AdicSpacesPartII §R0.2); Tau Ceti `affineBlowupι`, `iSup_opensRange_affineBlowupι`; Mathlib
 `reesAlgebra`, `AlgebraicGeometry.IsProper`.
 
 The carrier is `AdmissibleBlowup O ϖ s J`: the construction and projection
@@ -4783,7 +4889,7 @@ separated in the sense of *separated-morphism* (AdicSpacesPartII layer R0). For 
 the formal open `Spf O_K⟨T, T⁻¹⟩`) is not separated, and its generic fibre (two closed discs glued
 along the annulus `{|T| = 1}`) is not separated either. *Needs:* *generic-fibre-fibre-products*;
 *rig-point*; *saturated-submodule-finitely-generated*; *raynaud-generic-fibre*; *separated-morphism*
-(AdicSpacesPartII layer R0); *proper-separated-comparisons*, *rigid-analytic-space* (AdicSpacesPartII layer R1).
+(AdicSpacesPartII §R0.10); *proper-separated-comparisons*, *rigid-analytic-space* (AdicSpacesPartII layer R1).
 
 **Separatedness, properness and partial properness of a formal model versus its generic fibre (Huber
 1996 Remark 1.3.18).** (*formal-rigid-properness-comparison*) Let `K` be complete of rank one,
@@ -4814,7 +4920,7 @@ generic fibre `G_m^{ad}`, as (iii) predicts. *Needs:* *formal-model-separatednes
 *raynaud-generic-fibre*; *specialisation-map*; *admissible-formal-scheme*;
 *proper-separated-comparisons*, *rigid-analytic-space* (AdicSpacesPartII layer R1);
 *universally-closed-and-proper-morphism*, *partially-proper-morphism*,
-*separated-proper-partially-proper* (AdicSpacesPartII layer R0); Mathlib `AlgebraicGeometry.IsProper`.
+*separated-proper-partially-proper* (AdicSpacesPartII §§R0.10 and R0.11); Mathlib `AlgebraicGeometry.IsProper`.
 
 **The fibres of a formal model bound the fibres of its generic fibre (Conrad-MR Theorem A.2.1).**
 (*formal-model-fibre-comparison*) Let `K` be complete of rank one, discreteness not assumed, and
@@ -5015,7 +5121,7 @@ locally constant fibre rank, and conversely under the stated hypotheses; over a 
 applies it to show that the multiplication maps defining canonical subgroups over the Hasse loci are
 finite (Conrad-MR, proof of Thm 4.1.3). *Needs:* *fibral-finiteness-scheme-lemma*;
 *formal-model-separatedness*; *quasi-finite-formal-model*; *flattening-by-blow-up*; *rig-point*;
-*raynaud-theorem*; *finite-morphism*, *separated-morphism* (AdicSpacesPartII layer R0);
+*raynaud-theorem*; *finite-morphism*, *separated-morphism* (AdicSpacesPartII §§R0.10 and R0.13);
 *rigid-adic-comparison-functor*, *rigid-analytic-space*, *rigid-adic-quasi-separated-equivalence*
 (AdicSpacesPartII layer R1).
 
@@ -5033,7 +5139,7 @@ imports [BGR 6.1.1/4, 7.3.5/3, 9.5.3/5], which are cited, not re-derived. For in
 recognised on reduced spaces, and Conrad uses this with Theorem A.1.2 in the canonical subgroup
 construction. *Needs:* *rigid-analytic-space*, *rigid-adic-comparison-functor*,
 *rigid-adic-quasi-separated-equivalence*, *gerritzen-grauert* (AdicSpacesPartII layer R1); *finite-morphism*,
-*closed-adic-subspaces-and-embeddings* (AdicSpacesPartII layer R0).
+*closed-adic-subspaces-and-embeddings* (AdicSpacesPartII §§R0.8 and R0.13).
 
 ### R2.7 the proof of flattening
 
@@ -5641,7 +5747,7 @@ be dropped: for `B = A⟨ζ⟩/(ζ² − a)` (finite flat over `A = O_K⟨a⟩`,
 not smooth along `a = 0` and with geometrically reducible fibres over `a ≠ 0` in `T_0`) and `p = (a
 − ϖ²)`, `B/pB = O_K⟨ζ⟩/((ζ − ϖ)(ζ + ϖ))` is not a domain. *Needs:*
 *rig-ideal-of-coefficients-existence*; *content-ideal-product*; *ideal-of-coefficients*;
-*affinoid-jacobson* (AdicSpacesPartII layer R0); *rig-point*; *flat-tft-is-tfp*; *smooth-formal-scheme*;
+*affinoid-jacobson* (AdicSpacesPartII §R0.9); *rig-point*; *flat-tft-is-tfp*; *smooth-formal-scheme*;
 *admissible-formal-scheme*; *raynaud-generic-fibre*.
 
 **Associated primes of B are generic points of fibres over the generic fibre.**
@@ -6083,7 +6189,7 @@ dimension at a point; BL II §4, after Thm 4.1, p. 419, rig-flatness in dimensio
 after Prop. 3.11, p. 417, Propositions 3.10–3.11 are not needed). *Needs:* *rig-point*;
 *raynaud-generic-fibre*; *admissible-formal-scheme*; *admissible-blow-up*;
 *generic-fibre-inverts-admissible-blow-ups*; *rigid-local-ring-completion* (RigidAnalyticGeometry Layers 3–4);
-*flat-morphism* (AdicSpacesPartII layer R0); Tau Ceti `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`; Mathlib
+*flat-morphism* (AdicSpacesPartII §R0.16); Tau Ceti `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`; Mathlib
 `Module.Flat`, `ringKrullDim`.
 
 The pointwise predicates use `FormalScheme.RigPoint`, including its defining ideal;
@@ -6368,7 +6474,7 @@ A`, and nothing is blown up. *Needs:* *smooth-geometrically-irreducible-generic-
 *rig-ideal-of-coefficients-existence*; *ideal-of-coefficients*; *content-ideal-smul*;
 *formal-fitting-ideal*; *fitting-ideal-invertible-locally-free*; *partition-by-admissible-blow-up*;
 *formal-flat-locus-open*; *flat-in-dimension*; *rig-flat-in-dimension*; *admissible-blow-up*;
-*saturated-submodule-finitely-generated*; *affinoid-jacobson* (AdicSpacesPartII layer R0); *smooth-formal-scheme*.
+*saturated-submodule-finitely-generated*; *affinoid-jacobson* (AdicSpacesPartII §R0.9); *smooth-formal-scheme*.
 
 **Torsion in extensions of a module of small support by a free module.** (*devissage-torsion-lemma*)
 Let `T = Spf A` be affine admissible and `h : Z = Spf B → T` affine, smooth and surjective with
@@ -6827,8 +6933,8 @@ class of formal schemes; proof of Thm 3.1.5, p. 17, `Spf(C[[q]])^rig` is the ope
 `k` is discretely valued and `C = R` the functor recovers de Jong's [deJ, 7.2.4, 7.2.6]. *Needs:*
 *locally-noetherian-formal-scheme* (layer F0); *formal-spectrum* (layer F0); *rigid-analytic-space*
 (AdicSpacesPartII layer R1); *rigid-adic-comparison-functor* (AdicSpacesPartII layer R1); *raynaud-generic-fibre*;
-*noetherian-formal-scheme-as-adic-space*; *raynaud-theorem*; *affinoid-power-bounded-iff-sup* (AdicSpacesPartII layer
-R0); *specialisation-map* (R2.4); *adic-valuation-rings-and-centres* (AdicSpacesPartII layer R0).
+*noetherian-formal-scheme-as-adic-space*; *raynaud-theorem*; *affinoid-power-bounded-iff-sup* (AdicSpacesPartII
+§R0.9); *specialisation-map* (R2.4); *adic-valuation-rings-and-centres* (AdicSpacesPartII §R0.11).
 
 For `rigOfFSC_powerSeries`, the topology on `C[[q]]` is explicitly `(I,q)`-adic,
 where `I` defines the topology on `C`. The continuous coefficient map has image in `R`;
@@ -6907,8 +7013,8 @@ formal schemes exist and are unique, by `Algebra.FormallyEtale.iff_comp_bijectiv
 (BL II §1, Def. 1.1, p. 404, smooth and étale formal morphisms; after Lem. 1.2, p. 404, elementary
 étale neighbourhoods; Conrad-MR §3.1, proof of Thm 3.1.6, p. 17, the local structure and the rank of
 `Ω¹`; TT §2.2, p. 12, smooth formal schemes over `W(κ)` and their adic generic fibres). *Needs:*
-*admissible-formal-scheme*; *tfp-locality*; *formal-etale-site-invariance*; *smooth-morphism* (AdicSpacesPartII layer
-R0); *locally-huber-standard* (AdicSpacesPartII layer R0); *differentials-unramified-smooth-etale* (AdicSpacesPartII layer R0); *continuous-differentials* (AdicSpacesPartII layer R0);
+*admissible-formal-scheme*; *tfp-locality*; *formal-etale-site-invariance*; *smooth-morphism* (AdicSpacesPartII
+§R0.16); *locally-huber-standard* (AdicSpacesPartII §R0.6); *differentials-unramified-smooth-etale* (AdicSpacesPartII §R0.16); *continuous-differentials* (AdicSpacesPartII §R0.15);
 Mathlib `AlgebraicGeometry.Smooth`, `Algebra.Smooth`, `KaehlerDifferential`, `Algebra.Etale`.
 
 **Checks.**
@@ -7026,7 +7132,7 @@ AdicEtaleGeometry A2.9a uses these facts to construct the continuous functor fro
   `Spec 𝔽_{p²} → Spec 𝔽_p`.
 
 *Needs:* *admissible-formal-scheme*; *generic-fibre-functor-d*;
-*generic-fibre-fibre-products*; *specialisation-map*; AdicSpacesPartII R0
+*generic-fibre-fibre-products*; *specialisation-map*; AdicSpacesPartII §§R0.16 and R0.17
 (*differentials-unramified-smooth-etale*, *etale-local-structure*);
 *colimit-of-thickenings*, *adic-systems-equivalence-finite-ideal-type* (layer F0);
 SchemeAndStackFoundations §§0.23–0.23a; Mathlib `AlgebraicGeometry.Etale`,
@@ -8045,6 +8151,122 @@ Part II's *rigid-analytic-space* and *proper-separated-comparisons*).
   not quasi-compact, and neither is its base change along the étale covering
   `Sp k⟨t⟩ ⊔ Sp k⟨t⟩ → Sp k⟨t⟩`.
 
+### R2.12 formal models with reduced special fibre over an algebraically closed field
+
+**Over an algebraically closed field, formal models with reduced special fibre are cofinal.**
+(*reduced-special-fibre-models*) Let `K` be complete for a nontrivial rank-one valuation and
+algebraically closed, with valuation ring `O_K`, maximal ideal `m_K` and residue field `k`. For an
+admissible formal `O_K`-scheme `X` (*admissible-formal-scheme*) write `X_k = X ×_{Spf O_K} Spec k`
+for its special fibre, locally `Spec(A/m_K A)`, a `k`-scheme locally of finite type. A
+rig-isomorphism is a morphism of admissible formal `O_K`-schemes whose generic fibre
+(*raynaud-generic-fibre*) is an isomorphism. Prove:
+
+(i) for every quasi-compact quasi-separated reduced rigid `K`-space `X_K` and every quasi-compact
+admissible formal model `X` of `X_K`, there are a quasi-compact admissible formal `O_K`-scheme `X′`
+with reduced special fibre and a rig-isomorphism `X′ → X`; so the models with reduced special
+fibre are cofinal among the quasi-compact admissible formal models of `X_K`;
+(ii) the generic-fibre functor from the full subcategory of quasi-compact admissible formal
+`O_K`-schemes with reduced special fibre, localized at the rig-isomorphisms, to the category of
+quasi-compact quasi-separated reduced rigid `K`-spaces is defined and is an equivalence of
+categories.
+
+(Zavyalov-PD, Theorem 2.7.1, pp. 25–26, for (ii); Theorem B.9, p. 90, for (i), on which the proof
+of Theorem 2.7.1 rests.) Clause (i) is the reduced fibre theorem over an algebraically closed
+field; both clauses are taken from that source and are not derived in this section. Raynaud's
+theorem (*raynaud-theorem*) is the corresponding equivalence for all quasi-compact admissible
+models, localized at admissible blow-ups. Suggested names:
+*FormalScheme.exists_reducedSpecialFibre_model*,
+*FormalScheme.reducedSpecialFibreRigFunctor_isEquivalence*.
+
+*Needs:* §R2.2 *admissible-formal-scheme*; §R2.3 *raynaud-generic-fibre*; §R2.5
+*admissible-blow-up*, *raynaud-theorem*; §R2.6 *formal-model-fibre-comparison*; AdicSpacesPartII
+§R1.1 *rigid-analytic-space*.
+
+**Checks.**
+
+- For the closed unit disc, `Spf O_K⟨T⟩` has special fibre `A¹_k`; its admissible blow-up in
+  `(T, ϖ)`, with charts `Spf O_K⟨T, U⟩/(TU − ϖ)` and `Spf O_K⟨V⟩` (`T = ϖV`), has special fibre
+  the union of an affine line and a projective line meeting in one point, also reduced. The
+  blow-up is a rig-isomorphism between two models with reduced special fibre that is not an
+  isomorphism, so the localization in (ii) is not trivial.
+- Algebraic closedness cannot be dropped: over `ℚ_p` the point `Sp ℚ_p(√p)` has no admissible
+  formal model with reduced special fibre. A nonempty affine open `Spf A` of a model has
+  `A[1/p] = ℚ_p(√p)` with `A` inside the power-bounded ring `ℤ_p[√p]`, so `A` is finite flat of rank
+  `2` over `ℤ_p`; if `A/pA` were reduced it would be a product of finite fields, `A` would be
+  finite étale over `ℤ_p`, and `ℚ_p(√p)` would be unramified over `ℚ_p`.
+- The empty space has the empty model, and `Sp K` has the model `Spf O_K`, with special fibre
+  `Spec k`.
+
+### R2.13 algebraization of affine formal models with smooth generic fibre
+
+**An admissible affine formal scheme with smooth generic fibre is the completion of a flat
+finitely presented algebra with smooth generic fibre.** (*smooth-generic-fibre-algebraization*)
+Let `K` be complete for a nontrivial rank-one valuation, `O_K` its valuation ring, not assumed
+noetherian, with pseudouniformizer `ϖ`; let `B` be an `O_K`-flat `O_K`-algebra topologically of
+finite presentation (*topologically-finitely-presented-algebra*), so that `Spf B` is an admissible
+affine formal `O_K`-scheme (*admissible-formal-scheme*), and `d ≥ 0` an integer such that the
+generic fibre `Sp(B[1/ϖ])` (*raynaud-generic-fibre*) is smooth of pure dimension `d` over `K`
+(AdicSpacesPartII §R0.16). Prove that there is an `O_K`-flat finitely presented `O_K`-algebra `A`
+with an isomorphism of `O_K`-algebras from its `ϖ`-adic completion onto `B`, such that `A[1/ϖ]` is
+smooth over `K` of pure relative dimension `d` (Zavyalov-PD, Lemma B.5, pp. 88–89).
+
+The statement is taken from that source and is not derived in this section. AdicSpacesPartIV F1.5
+(*elkik-lifting-algebraisation* (b)) states Elkik's algebraization for noetherian henselian pairs,
+among them complete discrete valuation rings; this section is the case of a complete rank-one
+valuation ring, noetherian or not, together with the smoothness and the dimension of the algebraic
+generic fibre. Suggested name: *FormalScheme.exists_finitePresentation_smooth_algebraization*.
+
+*Needs:* §R2.1 *topologically-finitely-presented-algebra*; §R2.2 *admissible-formal-scheme*; §R2.3
+*raynaud-generic-fibre*; AdicSpacesPartII §R0.16; Mathlib `Algebra.Smooth`,
+`Algebra.FinitePresentation`, `AdicCompletion`.
+
+**Checks.**
+
+- `B = O_K⟨T_1, …, T_d⟩`: `A = O_K[T_1, …, T_d]`, with `A[1/ϖ] = K[T_1, …, T_d]`.
+- `B = O_K⟨T, U⟩/(TU − ϖ)`, whose generic fibre is the annulus `{|ϖ| ≤ |T| ≤ 1}`, smooth of
+  dimension `1`: `A = O_K[T, U]/(TU − ϖ)`, which is `ϖ`-torsion free, with
+  `A[1/ϖ] = K[T, T⁻¹]`.
+
+### R2.14 rigid points of the generic fibre of an affine noetherian formal scheme with finite-type reduction
+
+**The rigid points of `(Spf A)^rig` are the maximal ideals of `A[1/π]`.**
+(*affine-berthelot-rig-points*) Let `R` be a complete discrete valuation ring with uniformizer `π`,
+fraction field `K` and residue field `κ`, and `A` a noetherian adic `R`-algebra whose structure map
+`R → A` is continuous (equivalently, `π` lies in the largest ideal of definition `I` of `A`) and
+such that `A/I` is a finitely generated `κ`-algebra. Then `Spf A` is an affine object of
+`FS_R`, and `(Spf A)^rig` is the rigid `K`-space of *berthelot-type-rig-functor-nonnoetherian-base*
+(`C = R`, `k = K`). Its universal property gives a homomorphism `A → O((Spf A)^rig)`, which extends
+to `A[1/π]` because `π` is invertible on a rigid `K`-space. Prove:
+
+(i) for every rigid point `x` of `(Spf A)^rig`, the kernel `𝔫_x` of the evaluation
+`A[1/π] → κ(x)` is a maximal ideal of `A[1/π]`, with `A[1/π]/𝔫_x ≅ κ(x)` a finite extension of `K`,
+and `x ↦ 𝔫_x` is a bijection from the rigid points of `(Spf A)^rig` onto the maximal ideals of
+`A[1/π]`;
+(ii) for every rigid point `x`, the canonical local homomorphism `A[1/π]_{𝔫_x} → O_{(Spf A)^rig, x}`
+induces an isomorphism of their completions.
+
+([deJ], Lemma 7.1.9, p. 78.) The statement is taken from that source and is not derived in this
+section. Suggested names: *FormalScheme.rigOfFSC.rigidPointsEquivMaximalSpectrum*,
+*FormalScheme.rigOfFSC.completion_localRing_iso*.
+
+*Needs:* §F0.2 *formal-spectrum*; §F0.3 *ideal-of-definition*; §R2.9
+*berthelot-type-rig-functor-nonnoetherian-base*; AdicSpacesPartII §R1.1 *rigid-analytic-space*;
+Mathlib `IsNoetherianRing`, `IsAdicComplete`, `MaximalSpectrum`.
+
+**Checks.**
+
+- Complete local `A`: a complete local noetherian `R`-algebra with its `𝔪_A`-adic topology whose
+  residue field is finite over `κ` satisfies the hypotheses with `I = 𝔪_A` (`π ∈ 𝔪_A`, since
+  `A/𝔪_A` is a `κ`-algebra), and for such `A` the condition that `A/I` be finitely generated over
+  `κ` is the finiteness of the residue field over `κ`, by Zariski's lemma.
+- `A = R`: `(Spf R)^rig = Sp K` has one rigid point, and `R[1/π] = K` has one maximal ideal.
+- `A = R[[q]]`: `(Spf A)^rig` is the open unit disc (*berthelot-type-rig-functor-nonnoetherian-base*).
+  By Weierstrass preparation the maximal ideals of `R[[q]][1/π]` are generated by the irreducible
+  distinguished polynomials, which correspond to the Galois orbits of the points `t` of the open
+  disc, `|t| < 1`; at `q = 0` both completions are `K[[q]]`. The maximal ideal `(π, q)` of `R[[q]]`
+  contains `π` and gives no point.
+- `A = R/(π)`: `A[1/π] = 0` has no maximal ideal, and `(Spf A)^rig` is empty.
+
 ### Examples
 
 The worked examples of this layer are the checks above and the instances recorded at the lemmas. On
@@ -8203,7 +8425,7 @@ p. 525 for the generality, the two noetherian types and finitely generated modul
 Def. 1.1, p. 259 for the rigid form, where a sheaf of modules is associated with the finite
 `A`-module `M` when on affinoid subdomains `Sp(B)` it is `B ↦ M ⊗_A B`). *Needs:*
 *locally-noetherian-adic-space*, *noetherian-rod-sheafy*, *noetherian-rod-module-complete* (all
-AdicSpacesPartII layer R0); Tau Ceti `ValuationSpectrum.spa`, `ValuationSpectrum.rationalSubset`,
+AdicSpacesPartII §§R0.2 and R0.6); Tau Ceti `ValuationSpectrum.spa`, `ValuationSpectrum.rationalSubset`,
 `Huber.PairOfDefinition.completionLocObj`, `Huber.IsStronglyNoetherian`,
 `Huber.PairOfDefinition.isStronglyNoetherian_completion`, `Huber.IsTateRing.isModuleTopology`,
 `TauCeti.Huber.isClosed_of_isNoetherian`, `ValuationSpectrum.spaLocalizationHomeomorph`,
@@ -8332,7 +8554,7 @@ has a closed non-analytic point and the theorem still applies (Huber94 §2, proo
 Case I, pp. 525–529, by Raynaud-type blow-up arguments; Huber94 §2, (1.5), p. 529, the existence
 of a refinement with exact strict Čech complex; Huber94 §2, Lem. 2.6, p. 531, the refinement lemma
 by standard rational coverings). *Needs:* *associated-module-sheaf*; *noetherian-rod-sheafy*,
-*noetherian-rod-module-complete* (AdicSpacesPartII layer R0); DerivedModuleAlgebra §S.1 `DoubleComplex.totalCohomology_of_exact_rows` and its transpose, applied to a sheaf resolution on the rational basis; Tau Ceti
+*noetherian-rod-module-complete* (AdicSpacesPartII §R0.2); DerivedModuleAlgebra §S.1 `DoubleComplex.totalCohomology_of_exact_rows` and its transpose, applied to a sheaf resolution on the rational basis; Tau Ceti
 `TauCeti.ValuationSpectrum.isSheaf_iff_isSheafFor_rationalCover`. Lean: the exactness of
 `0 → M → B₁ ⊗ M × B₂ ⊗ M → B₁₂ ⊗ M → 0` on a simple Laurent cover, `Huber.laurent_exact_of_finite`,
 whose hypothesis `TauCeti.Huber.IsNoetherianType` covers this case; the sheaf and
@@ -8812,7 +9034,7 @@ noetherian Tate affinoids, `IsCoherent F ↔ SheafOfModules.IsFinitePresentation
 associated with finite modules, the adic definition replacing admissible coverings by open
 coverings; Kiehl-AB §2, Def. 2.1.2, p. 270, Serre's definition of coherence, shown equivalent to
 local association in 2.1.3–2.1.4; Huber96 §1.3, Rem. 1.3.17, p. 59, coherent `𝒪_X`-modules on
-locally noetherian adic spaces). *Needs:* *locally-noetherian-adic-space* (AdicSpacesPartII layer R0);
+locally noetherian adic spaces). *Needs:* *locally-noetherian-adic-space* (AdicSpacesPartII §R0.6);
 *associated-module-sheaf*; *tate-acyclicity-finite-modules*;
 *noetherian-rod-acyclicity-finite-modules*; Mathlib `SheafOfModules`,
 `SheafOfModules.IsFinitePresentation`, `SheafOfModules.IsFiniteType`.
@@ -8966,7 +9188,7 @@ type and finite-type kernels, the definition under which kernels and cokernels s
 Kiehl-E §0, p. 197, base change of coherent sheaves along a field extension, an instance of
 pullback; Conrad-RA Ex. 2.2.11, p. 13, pullback along the flat analytification map preserves
 coherence in the rigid setting). *Needs:* *coherent-sheaf*; *tate-kiehl-affinoid*;
-*associated-module-sheaf*; *fibre-products-existence* (AdicSpacesPartII layer R0); *rigid-adic-comparison-functor*
+*associated-module-sheaf*; *locally-noetherian-adic-space*, *fibre-products-existence* (AdicSpacesPartII §§R0.6 and R0.7); *rigid-adic-comparison-functor*
 (AdicSpacesPartII layer R1); Mathlib `SheafOfModules.pullback`; Tau Ceti `Huber.PairOfDefinition.flat_toCompletionLoc`.
 
 Multiplication by a global function is `AdicSpace.unitMul`; `unitMul_app` fixes its value
@@ -9012,7 +9234,7 @@ gives `Spa(K[T]/(T²))`, both with support `{0}`, and the Zariski closure of the
 coherent ideals and carry the induced analytic structure, with the closed embedding attached to a
 coherent ideal; Huber96 §1.4, (1.4.1), p. 60, Huber's closed adic subspaces). *Needs:*
 *tate-kiehl-affinoid*; *coherent-sheaf*; *tate-acyclicity-finite-modules*;
-*closed-adic-subspaces-and-embeddings* (AdicSpacesPartII layer R0); Tau Ceti `TauCeti.Huber.isClosed_of_isNoetherian`,
+*closed-adic-subspaces-and-embeddings* (AdicSpacesPartII §R0.8); Tau Ceti `TauCeti.Huber.isClosed_of_isNoetherian`,
 `IsOpenQuotientMap.isStronglyNoetherian`, `Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom`,
 `Huber.Pair.Hom.range_spaComap_quotientHom`.
 
@@ -9035,7 +9257,7 @@ module) corresponds to `∅ → X`, and `𝒜 = 𝒪_X` to the identity (Conrad-
 rigid-analytic form; Conrad-RA
 proof of Thm 3.1.5, p. 21, where the equivalence is applied in the GAGA-for-finite-covers argument
 of *gaga-finite-covers*). *Needs:* *finite-morphism*, *finite-algebra-over-affinoid*,
-*completed-tensor-rational-localisation*, *finite-algebra-tensor-complete* (all AdicSpacesPartII layer R0);
+*completed-tensor-rational-localisation*, *finite-algebra-tensor-complete* (all AdicSpacesPartII §§R0.3 and R0.13);
 *tate-kiehl-affinoid*; *coherent-sheaf*.
 
 The coherent comparison uses the actual ring sheaf on each space. `AdicSpace.modulePushforward`
@@ -9396,7 +9618,7 @@ morphisms are included; global sections and `vectorBundleEquivalence` relate it 
 The quadratic calculation is `finiteProjective_descent_quadratic`; the
 Check *finiteProjective_descent_quadratic_two* asserts étaleness and rank two over `ℚ₂`. *Needs:*
 *sheafy-tate-acyclicity-and-kiehl-gluing*; *affinoid-fibre-product*,
-*finite-algebra-over-affinoid* (AdicSpacesPartII layer R0); Mathlib `Algebra.Etale`, `Module.Projective`,
+*finite-algebra-over-affinoid* (AdicSpacesPartII §§R0.7 and R0.13); Mathlib `Algebra.Etale`, `Module.Projective`,
 `Module.Finite.of_finite_tensorProduct_of_faithfullyFlat`,
 `CommRingCat.isLimitForkPushoutSelfOfFaithfullyFlat`.
 
@@ -9434,7 +9656,7 @@ weaker than the norm equivalence (b) in general, and by (iii) agrees with (a)–
 `α_d`). `K⟨T⟩` with the Gauss norm is uniform; `K[ε]/(ε²)` with any Banach norm is not, since
 every `aε` (`a ∈ K`) squares to `0`, so `A° ⊇ K·ε` is unbounded; for `K = ℚ_p` with `|·|'` as in
 (iv), `|p|'·|p⁻¹|' = 1 + log p > 1`, so (iii) does not apply. *Needs:* *tate-ring-norm* (PadicFunctionalAnalysis §0.4);
-*spectral-seminorm*, *spectral-topology* (AdicSpacesPartII layer R0); Tau Ceti `Huber.IsTateRing`,
+*spectral-seminorm*, *spectral-topology* (AdicSpacesPartII §R0.4); Tau Ceti `Huber.IsTateRing`,
 `Huber.IsUniform`, `TauCeti.Huber.isUniform_iff`, `Huber.IsUniform.of_normedDivisionRing`; Mathlib
 `smoothingSeminorm`, `isPowMul_smoothingFun`. Lean: (i) is `Huber.isUniform_tfae`, for a complete
 normed commutative ring (the norm is equivalent to a power-multiplicative seminorm; it is bounded by a
@@ -9473,7 +9695,7 @@ Its topological `A`-linear splitting is the specialization `R = K`, `Rt = L`,
 The sheafiness implication is owned by AdicSpaces layer 4.2; this layer owns the
 split descent criterion. *Needs:* *uniform-iff-power-bound*;
 *completed-tensor-product*, *completed-tensor-rational-localisation*,
-*completed-tensor-banach-module* (AdicSpacesPartII layer R0); *tate-ring-norm*
+*completed-tensor-banach-module* (AdicSpacesPartII §§R0.3 and R0.5); *tate-ring-norm*
 (PadicFunctionalAnalysis §0.4); Tau Ceti `Huber.IsStablyUniform`.
 
 Prove the behaviour of spectral norms of uniform rings under isometric maps
@@ -9503,7 +9725,7 @@ spectral seminorms and real suprema; it also includes the zero ring. The surject
 consequence follows from it. For rings carrying their spectral norm these are precisely the
 isometry assertions above.
 *Needs:* *gelfand-spectrum-banach-ring* (the Gel'fand spectrum and Berkovich's maximum formula);
-*uniform-iff-power-bound*; *spectral-seminorm* (AdicSpacesPartII layer R0).
+*uniform-iff-power-bound*; *spectral-seminorm* (AdicSpacesPartII §R0.4).
 
 ### R3.6 the sheaf of continuous differentials and Kiehl's proper mapping theorem
 
@@ -9685,7 +9907,7 @@ sheaf is coherent). *Needs:* *coherent-sheaf*; *associated-module-sheaf*;
 *smooth-local-structure*, *differential-criterion-morphism*, *smooth-morphism*,
 *differentials-unramified-smooth-etale*, *etale-local-open-finite-etale-factorisation*,
 *fibre-products-existence*, *fibre-product-along-finite-type*, *smooth-etale-base-change* (all
-AdicSpacesPartII layer R0); *analytic-kahler-differentials*, *analytification-of-modules* (AdicSpacesPartII layer R1);
+AdicSpacesPartII §§R0.6, R0.7, R0.15, R0.16 and R0.17); *analytic-kahler-differentials*, *analytification-of-modules* (AdicSpacesPartII layer R1);
 R3.1a `analytification.modules_chartSections` for the associated-sheaf comparison; Mathlib
 `SheafOfModules`, `SheafOfModules.pullback`, `Derivation`, `ExteriorAlgebra.exteriorPower`.
 
@@ -9806,7 +10028,7 @@ convergence is unchanged under equivalent norms. The scalar depends on the compa
 not on the approximant; the finite generating set may depend on the approximant. Thus the
 lattice condition is an equivalent characterization of this predicate. *Needs:*
 CompactOperators §0.1, finite-image approximation and the normalized scalar lattice comparison;
-PadicFunctionalAnalysis §0.4 (*tate-ring-norm*); Part II *completed-tensor-banach-module*; Tau Ceti `Huber.IsTateRing`;
+PadicFunctionalAnalysis §0.4 (*tate-ring-norm*); AdicSpacesPartII §R0.5 (*completed-tensor-banach-module*); Tau Ceti `Huber.IsTateRing`;
 Mathlib continuous linear maps and their operator norm.
 
 Prove `isStrictlyCompletelyContinuous_tsum` as an extension of that same predicate: over a
@@ -9887,7 +10109,7 @@ by its basis and supremum norm. Require the coefficient unit ball to equal the i
 the Gauss unit ball of the chosen presentation, and preserve this equality in the lattice
 comparison. *Needs:* *completely-continuous-map*; *almost-noetherian-integral-affinoid-modules*;
 PadicFunctionalAnalysis §§2.1–2.2, model-space quotients;
-Part II *completed-tensor-banach-module*, including `c₀(I,A)`.
+AdicSpacesPartII §R0.5 (*completed-tensor-banach-module*), including `c₀(I,A)`.
 
 **Checks.** For `N = G` the subtype is the identity; for `N = 0` the map and all approximants
 are zero; for `N = T·K⟨T⟩ ⊆ G = K⟨T⟩` the conclusion holds without choosing a complement.
@@ -9991,8 +10213,8 @@ proved for Kiehl-proper maps, hence the need for the comparison, and the compari
 than proves: for general `K`, Kiehl-properness is an explicit hypothesis). For `X = P^{1,an}_K` take
 `U_i = {|x_j| ≤ |ϖ|⁻¹|x_i|}` and `V_i = {|x_j| ≤ |x_i|}` (`i ≠ j ∈ {0, 1}`): both families cover
 `X` and `V_i ⋐_K U_i` (the unit disc inside the disc of radius `|ϖ|⁻¹` in the chart `x_j/x_i`).
-*Needs:* *universally-closed-and-proper-morphism*, *separated-proper-partially-proper* (AdicSpacesPartII layer
-R0); *proper-separated-comparisons* (AdicSpacesPartII layer R1); *relatively-compact-affinoid*.
+*Needs:* *universally-closed-and-proper-morphism*, *separated-proper-partially-proper*
+(AdicSpacesPartII §§R0.10 and R0.11); *proper-separated-comparisons* (AdicSpacesPartII layer R1); *relatively-compact-affinoid*.
 
 Prove strict complete continuity of relatively compact restriction
 (*restriction-strictly-completely-continuous*): let `V = Spa(B)` and `U = Spa(C)` be affinoid over
@@ -10130,7 +10352,7 @@ section and projection on pure tensors. It therefore transports the supplied con
 splitting and strict exactness to `K' ⊗̂_K (−)` on Part II's carrier
 (BGR §2.7, countable-type Banach spaces; KL15, Lemma 2.2.9, pp. 30–31).
 *Needs:* PadicFunctionalAnalysis §2.4, countable type and strict splitting; Tau Ceti `TauCeti.Huber.BanachModule.CompletedTensor`;
-Part II *completed-tensor-banach-module*, *banach-completed-tensor-field-exactness*.
+AdicSpacesPartII §§R0.5 and R0.18 (*completed-tensor-banach-module*, *banach-completed-tensor-field-exactness*).
 
 Checks: `F = 0` gives complement `E`; `F = E` gives the zero complement; in
 `c₀(ℕ,K)`, the subspace of sequences with first coordinate zero has complement `K e₀`
@@ -10165,7 +10387,7 @@ fields, that the natural map `A' ⊗_A Hⁱ(X, F) → Hⁱ(X', F')` is an isomor
 `X' = X ⊗̂_K K'`. Prove invertibility of this
 natural map using the strict finite Čech complex (Conrad-RA Appendix A.1, Theorem A.1.2,
 p. 39). *Needs:* *proper-affinoid-cohomology-finite*; *affinoid-completed-field-extension*;
-Part II *banach-completed-tensor-field-exactness*.
+AdicSpacesPartII §R0.18 (*banach-completed-tensor-field-exactness*).
 
 Checks: the identity extension gives the identity; zero coefficients give zero on both
 sides; `P¹_K` with `O(−2)` has `H¹ = K`, and the comparison carries its Čech generator
@@ -10176,7 +10398,7 @@ Proper coherent cohomology commutes with finite flat base change of affinoids
 `S = Spa(A, A°)`, coherent `F` on `X` and a finite flat `g : T = Spa(B, B°) → S`, that the map
 `B ⊗_A Hⁱ(X, F) → Hⁱ(X ×_S T, F_T)` induced by pullback is an isomorphism for every `i`. Prove this using the finite
 flat scalar extension of the affinoid Čech complex (Scholze13 §9, proof of Proposition 9.2,
-p. 54). *Needs:* *proper-affinoid-cohomology-finite*; Part II *finite-algebra-tensor-complete*;
+p. 54). *Needs:* *proper-affinoid-cohomology-finite*; AdicSpacesPartII §R0.13 (*finite-algebra-tensor-complete*);
 Mathlib flat tensor exactness.
 
 Checks: identity base change gives the identity; `B = A × A` gives the pair of pullback
@@ -10201,7 +10423,7 @@ the statement is Kiehl's Satz 3.5; for `T = S ⊔ S` it is `Hⁱ(X ⊔ X) = Hⁱ
 *kiehl-proper-mapping-theorem*, *proper-cohomology-affinoid-subdomain*,
 *proper-cohomology-finite-flat-base-change* (R3.6); *etale-flat-unramified*,
 *differentials-unramified-smooth-etale*, *base-change-stability*,
-*etale-affinoid-finite-etale-embedding* (AdicSpacesPartII layer R0).
+*etale-affinoid-finite-etale-embedding* (AdicSpacesPartII §§R0.7, R0.16 and R0.17).
 
 **Checks:** `proper_cohomology_baseChange_identity` computes `a ⊗ m ↦ a • m`
 for identity scalar extension using `TensorProduct.lid`;
@@ -10442,7 +10664,7 @@ and *projective-bundles-ample-serre* (layer F0); the analytic computation is new
 Tate affinoids it is applied only to the twists `𝒪(m)^an`, which are coherent as line bundles);
 *tate-acyclicity-finite-modules*;
 *analytic-projective-space-proper* (AdicSpacesPartII layer R1); *projective-bundles-ample-serre* (layer F0);
-SchemeAndStackFoundations Layer 2 (§2.6, `projectiveSpace_cohomology`); DerivedModuleAlgebra §S.1 `DoubleComplex.totalCohomology_of_exact_rows` and its transpose, applied to a sheaf resolution on the rational basis; Tau Ceti `AlgebraicGeometry.Scheme.Modules.Cohomology`.
+SchemeAndStackFoundations §2.6 (`projectiveSpace_cohomology`); DerivedModuleAlgebra §S.1 `DoubleComplex.totalCohomology_of_exact_rows` and its transpose, applied to a sheaf resolution on the rational basis; Tau Ceti `AlgebraicGeometry.Scheme.Modules.Cohomology`.
 
 **Checks for projective bundles and twists.** Each Check carries the indicated name.
 
@@ -10588,7 +10810,7 @@ characteristic, `P¹` over an algebraically closed field being simply connected)
 *Needs:* *finite-morphism-coherent-algebra-equivalence*; *proper-gaga-coherent-equivalence*
 (R3.7); *analytification-finite*,
 *analytification-reflects-finite-closed-immersion* (AdicSpacesPartII layer R1);
-*finite-morphism* (AdicSpacesPartII layer R0).
+*finite-morphism* (AdicSpacesPartII §R0.13).
 
 ### R3.7a analytic algebraisation and Hasse loci for generalised elliptic curves
 
@@ -11145,7 +11367,7 @@ isomorphism carries `g*Tr_π` to `Tr_{π'}`), `finiteTrace_comp` (`Tr_{π ∘ π
 locus being empty; by *etale-iff-trace-pairing-perfect*) (Stacks Tag 0BVH, §49.3, the
 scheme-theoretic trace of a finite locally free morphism and its local description). *Needs:*
 *finite-locally-free-algebra-trace*; *algebra-trace-base-change*; *algebra-trace-transitivity*;
-SchemeAndStackFoundations Layer 2 (§2.19, §2.21, `trace`); Mathlib `AlgebraicGeometry.IsFinite`,
+SchemeAndStackFoundations §§2.19 and 2.21 (`trace`); Mathlib `AlgebraicGeometry.IsFinite`,
 `AlgebraicGeometry.Flat`, `AlgebraicGeometry.LocallyOfFinitePresentation`,
 `AlgebraicGeometry.Scheme.Modules`, `Scheme.Hom.finrank`.
 
@@ -11220,7 +11442,7 @@ is analytic and has stably sheafy charts)
 and their traces; KL15 §2.4, Rem. 2.4.2, p. 38, finite étale algebras over affinoids as the main
 examples, finite projective by KL15 §1.2). *Needs:* *finite-morphism*,
 *differentials-unramified-smooth-etale*, *fibre-products-existence*,
-*finite-algebra-tensor-complete* (AdicSpacesPartII layer R0); *locally-free-sheaf*;
+*finite-algebra-tensor-complete* (AdicSpacesPartII §§R0.7, R0.13 and R0.16); *locally-free-sheaf*;
 *sheafy-tate-acyclicity-and-kiehl-gluing*; *analytification-finite* (AdicSpacesPartII layer R1).
 
 `AdicSpace.finiteDegree f hf y` is the rank of the stalk at `y` of `f_* O_X`.
@@ -11357,7 +11579,7 @@ Lem. 49.3.1, base change of the trace; Stacks Tag 02DV, Exercise 111.22.7, base 
 level of algebras, where Stacks sets up `B′ = B ⊗_A A′` for the norm, the trace being the same
 argument stated in 0BVH). For `z ↦ z² ↦ z⁴` on discs, `Tr(1) = 4 = Tr_h(Tr_f(1)) = Tr_h(2)`.
 *Needs:* *analytic-trace-finite-locally-free*; *algebra-trace-base-change*;
-*algebra-trace-transitivity*; *fibre-products-existence*, *affinoid-fibre-product* (AdicSpacesPartII layer R0).
+*algebra-trace-transitivity*; *fibre-products-existence*, *affinoid-fibre-product* (AdicSpacesPartII §R0.7).
 
 The analytic section formula is `AdicSpace.finiteTrace_baseChange`: for a cartesian
 square and opens `W ⊆ g⁻¹(U)`, it equates the trace of the restricted pullback of a section
@@ -11384,7 +11606,7 @@ number of geometric points in each fibre; over the full disc the discriminant `4
 `0`, the pairing is not perfect and `f` is not étale. *Needs:*
 *analytic-trace-finite-locally-free*; *etale-iff-trace-pairing-perfect*;
 *trace-geometric-point-formula*; *algebra-trace-base-change*; *finite-locally-free-morphism*;
-*differentials-unramified-smooth-etale*, *locally-huber-standard* (AdicSpacesPartII layer R0).
+*differentials-unramified-smooth-etale*, *locally-huber-standard* (AdicSpacesPartII §§R0.6 and R0.16).
 
 On a Tate affinoid, `AdicSpace.finiteTrace_perfect_iff_etale` expresses perfection
 without choosing a basis: every linear functional is uniquely `t ↦ Tr(b t)`.
@@ -11546,7 +11768,7 @@ spectral seminorm) (Berkovich
 Thm 1.2.1, the nonempty compact spectrum; Berkovich Thm 1.3.1, the spectral-seminorm formula;
 KL15 §2.3, Def. 2.3.2 and Thm 2.3.4, p. 34;
 Thm 2.3.10, p. 35; Rem. 2.3.11(b), p. 36). *Needs:* *tate-ring-norm* (PadicFunctionalAnalysis §0.4);
-*spectral-seminorm* (AdicSpacesPartII layer R0). Lean: `Huber.GelfandSpectrum` with its topology,
+*spectral-seminorm* (AdicSpacesPartII §R0.4). Lean: `Huber.GelfandSpectrum` with its topology,
 `GelfandSpectrum.compactSpace_nonempty` (compact, Hausdorff, and nonempty for `A ≠ 0`) and
 `GelfandSpectrum.smoothingFun_eq_sSup`; functoriality and the Checks are specified in this README
 only. DiamondsAndVStacks cites the Checks *GelfandSpectrum.test_padic* and
@@ -11671,6 +11893,13 @@ formal spectrum and R2's specialization and pre-adic interface.
 The étale-cohomology, Shimura-variety, rigid-cohomology and `p`-adic Hodge theory roadmaps
 use the coherent and differential sheaves of R3 and the formal models, Hasse domains and
 residue discs of R2.
+
+SchemeKTheoryOperationsPartII §4.7 uses F0.10 (*proper-formal-higher-direct-images*).
+DiamondsAndVStacksPartII D9.7 and D11.1 use F0.11 (*reduction-finite-ideal-type*).
+ClassicalAdicEtaleCohomologyPartII §§1.7 and 5.1 use R2.12 (*reduced-special-fibre-models*), and
+its §§1.4 and 1.6 use R2.13 (*smooth-generic-fibre-algebraization*).
+CompletedCohomologyAndLocalGlobalCompatibilityPartII §§5.2 and 6.1 use R2.14
+(*affine-berthelot-rig-points*).
 
 ## Scope and ownership
 
@@ -11799,7 +12028,7 @@ rigid-space bridge. These supplier contracts are cited by their roadmap and sect
 | `CategoryTheory.Functor.rightDerived`, `CategoryTheory.Functor.toRightDerivedZero`, `AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction`, `CategoryTheory.Limits.limit.lift`, `CategoryTheory.Limits.limit.π` | `Mathlib/CategoryTheory/Abelian/RightDerived.lean`, `Mathlib/AlgebraicGeometry/Modules/Sheaf.lean`, `Mathlib/CategoryTheory/Limits/HasLimits.lean` | Higher direct images, quotient projections as adjunction units, and inverse-limit components. F0 adds the canonical comparison for the completion square and its proper coherent isomorphism theorem. |
 | `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `Algebra.FormallyUnramified.ext_of_iInf` | `Mathlib/RingTheory/Smooth/AdicCompletion.lean`, `Mathlib/RingTheory/Unramified/Basic.lean` | Existence of an algebra lift into an adically complete ring, and uniqueness from agreement modulo an ideal with zero intersection of powers. Together these supply the affine formally étale lifting statement. The geometric targets here add formal schemes, pointed open neighbourhoods, compatibility with scheme quotients, and gluing. |
 | `GradedAlgebra`, `DirectSum.Decomposition`, `SetLike.GradedSMul`, `LocalizedModule`, `AlgebraicGeometry.Proj`, `AlgebraicGeometry.Proj.basicOpen` | `Mathlib/RingTheory/GradedAlgebra/Basic.lean`, `Mathlib/Algebra/DirectSum/Decomposition.lean`, `Mathlib/Algebra/GradedMulAction.lean`, `Mathlib/Algebra/Module/LocalizedModule/Basic.lean`, `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.lean`, `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean` | Supplied gradings, localized modules and projective scheme. `gradedTwistSections` adds locally homogeneous module fractions; `gradedTwist` equips them with the module sheaf structure and `gradedSections` supplies the canonical map whose eventual bijectivity is stated here. |
-| `TauCeti.SheafOfModules.IsInvertible`, `AlgebraicGeometry.Scheme.Modules.instMonoidalClosed` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/Invertible/Basic.lean`, `TauCeti/AlgebraicGeometry/Modules/TensorProduct.lean` | The rank-one predicate and monoidal scheme modules support StableReduction Layer 2's ordinary tensor-power, nonvanishing-open and ampleness interfaces. F0 uses compatibility abbreviations for those interfaces and owns their formal-thickening adapters. |
+| `TauCeti.SheafOfModules.IsInvertible`, `AlgebraicGeometry.Scheme.Modules.instMonoidalClosed` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/Invertible/Basic.lean`, `TauCeti/AlgebraicGeometry/Modules/Tensor/Product.lean` | The rank-one predicate and monoidal scheme modules support StableReduction Layer 2's ordinary tensor-power, nonvanishing-open and ampleness interfaces. F0 uses compatibility abbreviations for those interfaces and owns their formal-thickening adapters. |
 | `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology` | `TauCeti/AlgebraicGeometry/Cohomology/Basic.lean` | Supplied sheaf cohomology on schemes. `FormalScheme.formalSerreVanishing` applies it to the tensor product of the actual pullbacks of the coherent module and line bundle to each formal thickening. |
 | `TauCeti.fittingIdeal`, `TauCeti.fittingIdeal_monotone`, `TauCeti.fittingIdeal_quotient_zero`, `TauCeti.fittingIdeal_baseChange`; `AlgebraicGeometry.Scheme.Modules.fittingIdeal` | `TauCeti/RingTheory/FittingIdeal/Basic.lean`, `TauCeti/RingTheory/FittingIdeal/BaseChange.lean`; `TauCeti/AlgebraicGeometry/Modules/FittingIdeal/Basic.lean` | Ring minors and the ordinary scheme construction are supplied. `FormalScheme.fittingIdeal` uses the existing formal module and ideal-sheaf carriers and adds the formal-affine comparison. |
 | `TauCeti.Huber.ContinuousKaehlerDifferential`, `TauCeti.Huber.ContinuousKaehlerDifferential.D` (`TauCeti/RingTheory/Huber/Kaehler/Basic.lean`); `TauCetiRoadmap.AdicSpacesPartII.AdicSpace.Smooth`, `AdicSpace.Etale`, `AdicSpace.Smooth.relativeDimension` (all under `TauCetiRoadmap.AdicSpacesPartII`) | `TauCetiRoadmap/AdicSpacesPartII/Suggested.lean` (prototyped there: `AdicSpace.Smooth`, `AdicSpace.Etale`; `AdicSpace.Smooth.relativeDimension` is a planned supplier interface, specified by a Part II README target, not a declaration of that file) | Tau Ceti supplies the continuous differential module of the completed diagonal and its derivation; Part II's *continuous-differentials* makes the derivation universal. Planned supplier interface: analytic smoothness with its intrinsic relative dimension. `FormalScheme.kaehler` is the formal sheaf of completed differentials; `kaehler_eq_continuousDifferentials` identifies its affine sections with the imported module, preserving the derivative. |
@@ -12278,10 +12507,11 @@ identified with their adic forms through Part II R1's *rigid-adic-quasi-separate
 - [BGR] S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, Grundlehren der mathematischen Wissenschaften 261, Springer 1984.
 - [Mumford] D. Mumford, *Abelian Varieties*, Tata Institute / Oxford University Press 1970 (2nd ed. 1974).
 - [Hu4] Roland Huber, *Bewertungsspektrum und rigide Geometrie*, Regensburger Mathematische Schriften 23, 1993 (Huber96's reference [Hu4]; cited through Huber96; not available online).
-- [deJ] A. J. de Jong, *Crystalline Dieudonné module theory via formal and rigid geometry*, Publ. Math. IHÉS 82 (1995) 5–96 (cited through Conrad-MR as [deJ]).
+- [deJ] A. J. de Jong, *Crystalline Dieudonné module theory via formal and rigid geometry*, Publ. Math. IHÉS 82 (1995) 5–96 (cited through Conrad-MR as [deJ] at R2.9; Lemma 7.1.9, p. 78, is cited directly at R2.14).
 - [Te] Michael Temkin, *On local properties of non-Archimedean analytic spaces*, Math. Ann. 318 (2000) 585–607 (cited through Conrad-MR as [Te]).
 - [L1] Werner Lütkebohmert, *Formal-algebraic and rigid-analytic geometry*, Math. Ann. 286 (1990) 341–371 (cited through Conrad-MR and Huber96 as [L1]).
 - [Liu] Qing Liu, *Un contre-exemple au « critère cohomologique d'affinoïdicité »*, C. R. Acad. Sci. Paris Sér. I 307 (1988) 83–86 (cited through Conrad-MR as [Liu]).
 - [AM] Ahmed Abbes, Abdellah Mokrane, *Sous-groupes canoniques et cycles évanescents p-adiques pour les variétés abéliennes*, Publ. Math. IHÉS 99 (2004) 117–162 (cited through Conrad-MR).
 - [EGA IV] A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique IV*, Publ. Math. IHÉS 20, 24, 28, 32 (1964–1967) (cited through Conrad-MR and the Stacks Project).
 - [EGA I_new] A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I*, Grundlehren der mathematischen Wissenschaften 166, Springer 1971.
+- [Zavyalov-PD] Bogdan Zavyalov, *Mod-p Poincaré Duality in p-adic analytic geometry*, arXiv:2111.01830v3 (21 February 2024). https://arxiv.org/abs/2111.01830v3

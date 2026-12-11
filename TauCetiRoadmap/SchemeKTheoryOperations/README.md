@@ -896,11 +896,11 @@ For finitely many pairwise disjoint closed supports with quasi-compact complemen
 
 On `Spec R`, support in `V(s)` means the perfect complex becomes acyclic over `R[1/s]`. Compare its connective K with the ring supported model and its localization sequence. For finitely generated I, support in `V(I)` is equivalent to I-power-torsion cohomology. ([Weibel, Theorem V.2.6.3 (PDF p. 390)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf)).
 
-*Needs:* §§1.4 and 2.5, affine comparison; GeneralAlgebraicKTheory Layer 9, ring supports.
+*Needs:* §§1.4 and 2.5, affine comparison; GeneralAlgebraicKTheory §9.13, ring supports.
 
 For an effective Cartier divisor on a qcqs scheme with an ample family, let `H_Z` be the exact category of supported sheaves admitting vector-bundle resolutions of length at most one. Its K-spectrum is the connective cover of supported 𝕂. On `Spec R` with s a nonzerodivisor recover the ring `H_s` localization theorem. ([Weibel, Corollary V.7.6.1 (PDF p. 433)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Weibel, Exercise V.3.16 (PDF p. 407)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [TT90, Exercise 5.7 (p. 350)](https://gwern.net/doc/math/1990-thomason.pdf)).
 
-*Needs:* §1.6, strict resolutions; §3.3, localization; GeneralAlgebraicKTheory Layer 9, nonzerodivisor localization.
+*Needs:* §1.6, strict resolutions; §3.3, localization; GeneralAlgebraicKTheory §9.13, nonzerodivisor localization.
 
 ### 3.5 Coherent support and dévissage
 
@@ -932,7 +932,7 @@ Restriction induces `Coh(X)`/`Coh_Z(X)≃Coh(U)` for Noetherian X. Establish exa
 
 For any closed subscheme i:`Z→X` of a Noetherian scheme, dévissage identifies `G(Z)` with `K(Coh_{|Z|}(X))`. Filter coherent sheaves by powers of the defining ideal. Hence G is unchanged by nilpotent thickenings and depends only on the closed subset in this supported comparison. ([Weibel, Exercise V.4.3 (PDF p. 410)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Weibel, Application V.4.4 (PDF p. 409)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf)).
 
-*Needs:* the support category and ideal-power filtration above; GeneralAlgebraicKTheory Layer 4, dévissage.
+*Needs:* the support category and ideal-power filtration above; GeneralAlgebraicKTheory §4.8, dévissage.
 
 The coherent Serre quotient and dévissage give `G(Z)→G(X)→G(U)` as a fibre sequence. Negative G is zero, so the long exact sequence ends in `G₀(U)→0`. Tensor by perfect objects makes it a `K(X)`-module sequence with the right-linear boundary convention. ([Weibel, Example V.6.11 (PDF p. 423)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Weibel, Example V.6.11 (PDF p. 424)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Quillen, §7, 3.2 and Proposition 3.1 context (printed p. 120)](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf)).
 
@@ -952,7 +952,7 @@ For Noetherian R and α:`M→M` invertible after inverting s, `∂[α]=[coker α
 
 G commutes with inverse limits of Noetherian schemes along affine flat transitions when the limit is Noetherian. Apply this to neighborhoods of a point and to nonempty opens of an integral scheme. The resulting generic group is K of the function field; arbitrary nonflat G-pullback is not used. ([Quillen, §7, Proposition 2.2 (printed p. 117)](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf)).
 
-*Needs:* the coherent models above; GeneralAlgebraicKTheory Layer 4, filtered continuity.
+*Needs:* the coherent models above; GeneralAlgebraicKTheory §2.6, filtered continuity.
 
 ### 3.6 Unit loops, DVR boundaries and specialization
 
@@ -1249,7 +1249,7 @@ For Noetherian `X=U∪V` the same Mayer–Vietoris fibre sequence holds for G. I
 
 A presheaf of spectra has the Zariski Mayer–Vietoris property when its value on the empty set is zero and every union/intersection square is cartesian. On qcqs schemes use the basis of quasi-compact opens. Define the Nisnevich version using elementary distinguished squares, rather than merely open covers. ([Weibel, Definition V.10.1 (PDF p. 451)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Weibel, Definition V.10.9 (PDF p. 456)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf)).
 
-*Needs:* StableHomotopyKTheory Layer 5, fibres and homotopy pullbacks.
+*Needs:* StableHomotopyKTheory §§5.7–5.9, fibres and homotopy pullbacks.
 
 Expose the following interface:
 
@@ -1304,7 +1304,7 @@ Supported 𝕂 sends every qcqs elementary Nisnevich square to a homotopy pullba
 
 On a site with enough points define spectral hypercohomology as the totalization of the Godement cosimplicial fibrant replacement. Construct its augmentation, restriction and supported fibre `H_Y(X,F)=fib(H(X,F)→H(X∖Y,F))`. Specify homotopy limits rather than ordinary limits of spectra. ([Thomason.1985, Definition 1.33 (printed p. 452)](http://www.numdam.org/item/10.24033/asens.1495.pdf); [Thomason.1985, Lemma 1.35 (printed p. 452)](http://www.numdam.org/item/10.24033/asens.1495.pdf)).
 
-*Needs:* StableHomotopyKTheory Layer 5 and §§7.9–7.10, spectra and totalization; §4.2, points.
+*Needs:* StableHomotopyKTheory §§5.5, 5.7, 5.9, 5.15–5.16 and 7.9–7.10, spectra, Eilenberg–Mac Lane spectra and totalization; §4.2, points.
 
 Expose the following interface:
 
@@ -1727,7 +1727,7 @@ Layers 1–3; StableHomotopyKTheory Layers 5 and 7; GeneralAlgebraicKTheory §4.
 
 For a nonnegatively graded Noetherian S flat over `R=S₀` with R of finite flat dimension over S, extension from R gives `Gᵢ(R)⊗ℤ[σ,σ⁻¹]≃KᵢMgr(S)`, `σ(M)=M(−1)`. Resolve by modules Tor-independent of R to construct the inverse. The nonnegative grading version uses `ℤ[σ]`. ([Weibel, Example V.3.5.2 (PDF p. 396; book p. 388)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Weibel, Example V.3.5.2 (PDF p. 396)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Weibel, Exercise V.3.3 (PDF p. 404; author-copy book p. 396)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Quillen, §6, Lemma 1 and Theorem 6, published pp. 117–118 (PDF pp. 33–34)](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf)).
 
-*Needs:* §2.1, coherent models; GeneralAlgebraicKTheory Layer 4 and §6.9, resolution and complexes.
+*Needs:* §2.1, coherent models; GeneralAlgebraicKTheory §§4.3, 4.6 and 6.9, additivity, resolution and complexes.
 
 For `S=R[u,t]`, both variables of degree one, dehomogenization M↦M/`(t−1)` is exact and identifies the Serre quotient by t-power-torsion graded modules with finite `R[s]`-modules, u↦s. Dévissage identifies the kernel's K-theory with graded `R[u]`-modules. A t-torsion graded module can have infinitely many nonzero homogeneous components. ([Weibel, Theorem V.6.2, proof (PDF p. 415; book p. 407)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Weibel, Theorem V.6.2, proof (PDF p. 415)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf)).
 
@@ -1809,7 +1809,7 @@ Over a Noetherian base, coherent sheaves are eventually regular. Prove the three
 
 For regular F define `Z₋₁F=F`, `TₙF=π_*((Zₙ₋₁F)(n))`, and ZₙF as the evaluation kernel. Prove exactness of T₀,…,Tᵣ₋₁ and the finite resolution of F by `π*TᵢF⊗O(−i)`. On bounded regular coherent complexes Tᵢ preserves cones, acyclicity, quasi-isomorphisms and supports; on perfect complexes its values are perfect. Retain the companion exact sequences relating `T_k` to SymⁱE and `π_*F(k)`. ([TT90, Section 4.8 (p. 333; PDF p. 87)](https://gwern.net/doc/math/1990-thomason.pdf); [TT90, Lemma 4.8.4 `[4.8.3]` (p. 334; PDF p. 88)](https://gwern.net/doc/math/1990-thomason.pdf); [TT90, Section 4.8.5 (p. 334; PDF p. 88)](https://gwern.net/doc/math/1990-thomason.pdf); [Weibel, Theorem II.8.7.8 (PDF p. 159; book p. 151)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf)).
 
-*Needs:* the regularity and evaluation results above; §5.3, cohomological dimension; GeneralAlgebraicKTheory Layer 4, exact-category resolution.
+*Needs:* the regularity and evaluation results above; §5.3, cohomological dimension; GeneralAlgebraicKTheory §§4.1 and 4.6, exact-category 3×3 lemma and resolution.
 
 Expose the following interface:
 
@@ -1961,6 +1961,18 @@ Compare Schlichting IK of scheme perfect Frobenius pairs with the Bass spectrum 
 
 *Needs:* §2.1, Frobenius K; §3.3, localization; §5.6, compatible Bass contraction; GeneralAlgebraicKTheory §§12.10–12.11, ring comparison.
 
+### 5.17 Homotopy invariance over perfect 𝔽_p-algebras
+
+Let p be a prime, A a perfect 𝔽_p-algebra, a commutative 𝔽_p-algebra on which `a↦a^p` is bijective, and R a smooth A-algebra, for instance A itself. Then pullback along the projection `Spec(R[T])→Spec R` of §5.6 is an equivalence `𝕂(Spec R)→𝕂(Spec(R[T]))`; equivalently, by the splitting `K_n(X[T])≅K_n(X)⊕NK_n(X)` of §5.6, `NK_n(Spec R)=0` for every integer n. Through §2.5 this is the invariance of the nonconnective K-theory of the ring R under adjoining a polynomial variable. Such an R need be neither noetherian nor regular, so §5.2 does not apply to it. The theorem is taken from the source and is not derived here. (amm-perfectoid, Proposition 5.1, applied to R and to R[T], both smooth over A, with the homotopy invariance of KH: the proposition states that `K(R)→KH(R)` is an equivalence, KH being Weibel's homotopy K-theory; its proof, p. 13, shows the equivalence `K(R)→K(R[T])` directly.)
+
+*Needs:* §5.6, Nil terms and the polynomial splitting; §2.5, affine comparison.
+
+**Checks.**
+
+- A perfect field is regular noetherian, and §5.2 gives the same vanishing for it.
+- `A=𝔽_p[x^{1/p^∞}]`, the union of the rings `𝔽_p[x^{1/p^m}]`, is perfect but not noetherian: the ideal generated by all `x^{1/p^m}` is not finitely generated. The theorem covers it and §5.2 does not.
+- The dual numbers `𝔽_p[ε]/(ε²)` are not smooth over any perfect 𝔽_p-algebra, since a perfect ring is reduced and a smooth algebra over a reduced ring is reduced, while `ε²=0` and `ε≠0`; their `NK₁` is nonzero by the unit `1+εT` of §5.6, so the hypothesis cannot be dropped.
+
 ### Examples
 
 For graded `S=R[x]`, the class of `S(−n)` corresponds to `σⁿ[R]`. For `S=R`, the graded formula is the identity on `G(R)[σ,σ⁻¹]`. For `R[u,t]`, the Koszul resolution gives the required Tor-dimension two. The degree-zero reduction functor is not exact on all graded modules: `0→S(−1) —x→ S→k→0` over `k[x]` detects `Tor₁(k,k)`. In the dehomogenization quotient, `S(−n)` becomes `R[s]`, S/tS becomes zero, and S/uS becomes R. The killed module `R[u]=S`/tS has infinitely many nonzero graded components; bounded grading support is the wrong kernel.
@@ -2036,7 +2048,7 @@ Expose the following interface:
 
 For qcqs f:`X′→X` define `𝕂(f)=fib(f*:𝕂(X)→𝕂(X′))`. The comparison from the fibre of the connective map agrees on all groups in degrees n≥0. It is a `𝕂(X)`-module with its right-linear long exact sequence. For a quasi-compact open immersion it is supported K of the closed complement; for a closed immersion it is relative K of the ringed pair, a different construction from supported K. ([Weibel, Relative K-groups IV.1.11 (PDF p. 275)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [TT90, 3.15 (printed p. 319)](https://gwern.net/doc/math/1990-thomason.pdf)).
 
-*Needs:* §2.1, nonconnective K; §3.3, supported localization; StableHomotopyKTheory Layer 5, derived fibres; the module pairing above.
+*Needs:* §2.1, nonconnective K; §3.3, supported localization; StableHomotopyKTheory §§5.7–5.8 and 5.11, derived fibres and the smash pairing; the module pairing above.
 
 Expose the following interface:
 
@@ -2059,7 +2071,7 @@ Pullback preserves the supported tensor product and unit, commutes with enlargem
 
 The tensor pairings make `⊕_{n∈ℤ}Kₙ(X)` a unital graded-commutative ring, `xy=(−1)^{mn}yx`. Supported groups are possibly nonunital graded rings and `K_*(X)`-modules; G is a K-module over Noetherian X. These are the actual degree-adding tensor products. ([TT90, 3.15 (printed p. 319)](https://gwern.net/doc/math/1990-thomason.pdf); [Weibel, Theorem IV.1.10 (PDF p. 274)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf)).
 
-*Needs:* the coherent symmetric pairings above; StableHomotopyKTheory Layer 5, smash symmetry and suspension signs.
+*Needs:* the coherent symmetric pairings above; StableHomotopyKTheory §5.11, smash symmetry and suspension signs.
 
 Compare the π₀ tensor product with the finite-projective K₀ ring and the `K₀×K₁` product with `id_P⊗α`. On affine rings compare the `K₁×K₁` product with Loday's product in K₂, retaining the ordered unit notation. ([Weibel, Theorem IV.1.10 (PDF p. 274)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Riou, Remark 3.2.2 (p. 13)](https://arxiv.org/pdf/0907.2710)).
 
@@ -2197,11 +2209,13 @@ For a ψ-stable subgroup J with `J=J_a` and `J_{N+1}⊗ℚ=0` in its induced γ-
 
 Construct the finite algebraic representation rings and their integral character and specialness comparisons in §§6.3.1–6.3.3, then their inverse limit and the exact representation ring of an arbitrary abstract group. A representation on finite projectives is not required to be semisimple.
 
+*Needs:* §§6.3.1–6.3.4, the finite, stable and abstract-group representation rings.
+
 #### 6.3.1 Integral exact representation groups and characters
 
 Use ReductiveGroups Layers 0–1 and 4 for the affine group-scheme/comodule dictionary, tensor products and diagonalizable gradings, and Layer 9 for split integral group schemes. For a flat coalgebra C over a Dedekind domain A, define the underlying-projective subcategory by finite projectivity of the underlying A-module, and the underlying-finite subcategory by finite generation. Give these full comodule subcategories the underlying-module exact structures and form the projective representation Grothendieck group and the coherent representation Grothendieck group using the supplied exact Grothendieck group. Their API includes generators, exact additivity, inclusion, corestriction, restriction and generic scalar extension. When C is the coordinate Hopf algebra of a group scheme, tensor is biexact and ordinary duality is exact contravariantly on the underlying-projective subcategory. Finite-projective underlying modules are not projective objects of the comodule category. Over a PID they are finite free. (Serre.1968 §§1.2–1.5 and 2.1–2.3, pp.38–42.)
 
-*Needs:* ReductiveGroups Layers 0–1, 4 and 9, comodules and split integral groups; `TauCeti.ExactK0`.
+*Needs:* ReductiveGroups Layers 0–1 and 4, comodules and gradings; ReductiveGroups §9B, split integral groups; `TauCeti.ExactK0`.
 
 Prove the finite-subcomodule and finite-projective-cover theorems in this Dedekind-base scope: every finite underlying comodule has a resolution `0→P₁→P₀→E→0` with both Pᵢ finite projective over A. Its Euler class defines the representation Euler map, independent of the resolution and exact additive, inverse to inclusion on K₀ and G₀. The construction uses underlying flatness and torsion-freeness over A, not categorical projectivity or a split representation sequence. (Serre.1968 Propositions 2–4 and the corollary to Proposition 3, pp.40–42.)
 
@@ -2221,7 +2235,7 @@ For a split connected reductive group over a field, pass from ReductiveGroups §
 
 For split reductive groups over a PID A, prove the generic-fibre isomorphism and the residue decomposition isomorphism on Grothendieck groups. Construct residue reduction by the two-term Euler resolution, prove lattice independence, and prove the generic localization sequence with the direct sum of residue images. Compare generic and residue characters in the same integral `ℤ[X]^W`, and retain tensor and exterior compatibility. These are isomorphisms of representation Grothendieck rings, not equivalences of representation categories. (Serre.1968 Theorems 1–3, pp.43–45, and Theorem 5, p.51.)
 
-*Needs:* the field character isomorphism and Euler comparison above; ReductiveGroups Layer 9 and §10B, split integral groups and Weyl lattices.
+*Needs:* the field character isomorphism and Euler comparison above; ReductiveGroups §§9B and 10B, split integral groups and Weyl lattices.
 
 **Checks.**
 
@@ -2239,7 +2253,7 @@ For split reductive groups over a PID A, prove the generic-fibre isomorphism and
 
 For every finite tuple `(n₁,…,n_s)`, form the representation ring over ℤ of `Π_i` `GL_(n_i)` using §6.3.1 and identify it by formal character with `ℤ[x_(i,j)^±1]^Π_i` `S_(n_i)`. For one factor this is `ℤ[λ¹V,…,λⁿV,(λⁿV)⁻¹]`. Give the general linear representation ring and its product-group version the exterior pre-λ structure from §6.2.3's canonical exact-sequence filtration. Prove standard, exterior, determinant and dual character formulas, base-change compatibility, and restriction along `diag(g,1)`. The coefficient Hopf algebras, their finite products and scalar-extension comparisons use the supplied group schemes; the additional targets identify their generic entries and inverse determinants under torus restriction and commute those restrictions with base change. (Serre.1968 §§3.7–3.8, pp.51–52; Soulé §1.1, p.490.)
 
-*Needs:* §6.3.1, exact character comparisons; §6.2.3, exterior filtration; ReductiveGroups Layer 9, integral group schemes.
+*Needs:* §6.3.1, exact character comparisons; §6.2.3, exterior filtration; ReductiveGroups §9B, integral group schemes.
 
 **Checks.**
 
@@ -2319,7 +2333,7 @@ In characteristic p, `ψ^p` of the standard `GL_N` representation is its Frobeni
 
 A representation on projective P, after adding a complement, gives a pointed class BG→BGL(A)⁺ independent of the stabilization. Prove block-triangular additivity for exact sequences and naturality, giving q:`R_A(G)`→[BG,BGL(A)⁺]. A stable representation expression gives a compatible inverse-limit family of finite-rank classes; this is not yet a genuine self-map. ([Weibel, Proposition IV.5.3 (PDF p. 320)](https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf); [Kratzer, Théorème 3.1 (p. 237)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN358147735_0055/LOG_0018.pdf); [Soulé, §1.2 (p. 491)](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0008414X00008427)).
 
-*Needs:* the exact abstract representation group above; GeneralAlgebraicKTheory §3.12, plus/Q; StableHomotopyKTheory Layer 3, plus universality.
+*Needs:* the exact abstract representation group above; GeneralAlgebraicKTheory §3.12, plus/Q; StableHomotopyKTheory §§3.25 and 4.14, plus universality and the plus H-space.
 
 Expose the following interface:
 
@@ -2473,7 +2487,7 @@ For regular finite-dimensional Noetherian X with an ample family, construct the 
 
 Define integral homology localization on connected pointed simplicial sheaves by sheafifying the Bousfield–Kan integral completion, computed from the standard cosimplicial reduced free-abelian resolution and its homotopy totalization. Give its natural unit and homotopy functoriality; an integral homology equivalence induces a weak equivalence after completion. Set `K^N=ℤ×ℤ∞BGL_N` and `K=ℤ×ℤ∞BGL`, pointed at rank zero. The completed stable-GL/plus comparison identifies the latter with the functorial stable plus sheaf; its block-sum and tensor comparisons agree with the K-model above. This is completion of spaces, distinct from the prime-adic spectral completion. ([GS99, §3.1 and Lemma 18, pp.37–39](http://web.archive.org/web/20210416024831id_/https://faculty.math.illinois.edu/K-theory/0327/fff.pdf).)
 
-*Needs:* StableHomotopyKTheory Layer 3, plus universality; the pointed sheaf model above and its reduced free-abelian cosimplicial resolution.
+*Needs:* StableHomotopyKTheory §§3.25 and 4.14, plus universality and the plus H-space; the pointed sheaf model above and its reduced free-abelian cosimplicial resolution.
 
 Expose its localization unit, its functoriality, its invariance under integral homology equivalences, and the completed stable-GL/plus comparison. Its checks are: the point completes to the point; an integral-homology-acyclic connected space completes to a contractible space; the completed stable BGL retains `π₁=K₁` rather than becoming simply connected; and its ℤ factor retains locally constant rank on a disconnected scheme.
 
@@ -2650,7 +2664,7 @@ Define `P_m(n)=cofib(n:S^{m−1}→S^{m−1})` for `n≥2` and `m≥2`. For X in
 
 The left group law is induced by the infinite-loop addition of the target, including `m=2`. It does not require `P₂(n)` to be a suspension or a cogroup. Use the §6.7 comparison with derived supported sections, the suspension-spectrum/mapping-space adjunction and the duality of the finite Moore spectrum: `F(S/n,E)≃Σ⁻¹(E/n)`, while Σ∞`P_m(n)`≃`Σ^{m−1}S`/n. The resulting long exact sequence identifies its quotient and torsion maps with both Bockstein maps of the spectral coefficient model. This also fixes the shift in the comparison. ([Geisser, §1.1, p.3](https://www2.rikkyo.ac.jp/web/geisser/padicKtheory.pdf), for the Moore-space construction in the regular separated finite-type-over-a-field scope; the supported extension is the displayed adjunction using §6.7 and StableHomotopyKTheory §§7.1–7.4.)
 
-*Needs:* §6.7, derived supported sections; StableHomotopyKTheory Layer 5 and §§7.1–7.7, suspension-spectrum adjunction and Moore coefficients.
+*Needs:* §6.7, derived supported sections; GeneralizedCohomology G2.5, suspension-spectrum adjunction; StableHomotopyKTheory §§5.7–5.8, 5.18 and 7.1–7.7, cofibre sequences, connective deloopings and Moore coefficients.
 
 Prove finite-cell smash stability of K-coherence: smashing a finite-dimensional K-coherent pointed sheaf space with a finite pointed CW complex preserves both comparisons. For a finite cell attachment, use the mapping fibre sequences and the cohomology exact sequences for the homotopy sheaves; finite filtered-colimit exactness and the dimension bound close induction. At the degree-zero end use pointed-set fibres with their π₁ actions and stabilizers from §6.7, rather than an abelian five-lemma argument for `K^N`. Thus `P_m(n)∧C_Y` has a finite bound at most `D+m`, with D from §6.7. On its mapping classes construct coefficient Adams–Bockstein compatibility, for `n=ℓ^ν`, odd ℓ, `ν≥1`, `k≥1` and `m≥2`: postcompose by the pointed Adams map `ψ^k`, transport through the Moore coefficient comparison, and prove additivity, naturality, support enlargement, Adams composition and compatibility with both Bockstein maps. Additivity uses the universal identity `ψ^k(x+y)=ψ^k(x)+ψ^k(y)` in the special λ-algebra of mapping classes from §6.8, applied to `P_m(n)∧C_Y`. Establish this identity on finite-rank representation models before passing through the two K-coherence comparisons. The Bockstein maps are precomposition by the bottom-cell inclusion and top-cell collapse, so they commute with postcomposition by `ψ^k`. This constructs the required unstable coefficient operation without assuming an integral spectrum-level Adams map. ([GS99, Definition 1 and Proposition 5, pp.38–41; Theorem 3 and proof, pp.46–47](http://web.archive.org/web/20210416024831id_/https://faculty.math.illinois.edu/K-theory/0327/fff.pdf); [Geisser, §1.1, pp.3–4](https://www2.rikkyo.ac.jp/web/geisser/padicKtheory.pdf).)
 
@@ -2788,6 +2802,33 @@ For ordinary separated regular finite-dimensional Noetherian schemes the rationa
 
 *Needs:* the supported weight decomposition above; §6.1, products; the strict-operation multiplicativity above.
 
+### 6.14 Duality involutions and finite transfers
+
+Let R be a commutative ring, `P(R)` the split exact category of finitely generated projective R-modules of GeneralAlgebraicKTheory §3.2, and ω an invertible R-module, a finitely generated projective R-module of rank one at every prime. Use `TauCeti.FiniteProjectiveModules.dualFunctor` and `TauCeti.FiniteProjectiveModules.evalNatIso` for untwisted duality and its natural double-dual evaluation. Extend these to `D_ω=Hom_R(−,ω):P(R)^op→P(R)`: the natural identification `Hom_R(P,ω)≅Hom_R(P,R)⊗_Rω` shows that its values are finite projective, and additivity makes it exact for the split exact structures. Evaluation `P→D_ωD_ωP`, `p↦(φ↦φ(p))`, is a natural isomorphism, as follows locally by trivializing ω and applying the supplied double-dual evaluation.
+
+For a small exact category E construct the equivalence of K-theory spectra `ν_E:K(E^op)→K(E)` induced by the isomorphisms of categories `S_n(E^op)≅S_n(E)^op`, `A_{ij}↦A_{n−j,n−i}`, which reverse the simplicial order, and by the identification of the nerve of an opposite category with the reversed nerve, composed with −1 so that `ν_E[X]=[X]` in K₀. GeneralAlgebraicKTheory compares `E^op` with E through the Q-construction (its §§2.1 and 2.6), not on K-theory spectra, and `ν_E` is constructed here because `δ_ω` below must be a morphism of spectra, to be smashed with coefficient spectra in the transfer comparison. The spectrum construction uses the iterated S-models of GeneralAlgebraicKTheory §5.11. For `r≥1` let `h_r:|iS^r(E^op)|→|iS^rE|` be the homeomorphism of the r-fold iterated S-models that reverses all r filtration directions and the nerve direction, and `σ_r:|iS^rE|∧S¹→|iS^{r+1}E|` the structure map. The suspension coordinate of `σ_r` is the simplex coordinate of the new S-direction, and the reversal reflects it: `h_{r+1}∘σ_r=σ_r∘(h_r∧ρ)`, with ρ the reflection of `S¹`, of degree −1. The maps `h_r` are therefore not the levels of a map of spectra. Over two levels `h_{r+2}∘σ_{r+1}∘(σ_r∧S¹)=σ_{r+1}∘(σ_r∧S¹)∘(h_r∧ρ∧ρ)`, and `ρ∧ρ` is the half-turn of the 2-sphere `S¹∧S¹` about the axis through the base point and the centre of the square, joined to the identity by the rotations `R_θ` about that axis, `0≤θ≤π`. Present the spectrum, in the sequential representation of GeneralAlgebraicKTheory §1.7, as the telescope of the desuspended suspension spectra of its even levels, and define `ν_E`, a map in the stable homotopy category, as the map of telescopes induced by the maps `h_{2k}`, `k≥1`, and the homotopies `σ_{2k+1}∘(σ_{2k}∧S¹)∘(h_{2k}∧R_θ)`, which run from `σ_{2k+1}∘(σ_{2k}∧S¹)∘(h_{2k}∧S²)` to `h_{2k+2}∘σ_{2k+1}∘(σ_{2k}∧S¹)`. Under the structure isomorphisms `h_r` induces `(−1)^r·π_nν_E` on `π_{n+r}` of level r; the normalization above is the case `r=1`: on the K-theory space `Ω|iS_•E|` the map `ν_E` is homotopic to `Ω(h_1)` followed by loop inversion. The composite `ν_{E^op}∘ν_E` has identities on the even levels and the full turns `R_θ`, `0≤θ≤2π`, as homotopies. The class of a full turn is `c·ι_k`, with c one element of `π₁` of the sphere spectrum and `ι_k` the map of the k-th term into the telescope, and `(c·ι_k)_k` is the image of `(−k·c·ι_k)_k` under `(a_k)_k↦(a_k−a_{k+1}∘Σi_k)_k`, with `i_k` the bonding maps; it therefore vanishes in the `lim¹` term of the Milnor sequence of the telescope, and the composite is the identity. By the same argument the two directions of rotation give the same `ν_E`. Prove that `ν_E` is natural in exact functors, that `ν_{E^op}∘ν_E≃id`, and that on K₁ it sends the class of an automorphism `g^op` of X in `E^op` to the class of `g⁻¹`. Define the duality involution `δ_ω=K(D_ω)∘ν_{P(R)^op}:K(R)→K(R)` as a morphism in the stable homotopy category, and write `δ_R` for `ω=R`. Prove `δ_ω∘δ_ω=id` from the evaluation isomorphism, and that an isomorphism `ω≅ω′` gives the equality `δ_ω=δ_{ω′}` in that category. Here and below, comparisons of these spectral morphisms are equalities in the stable homotopy category. On K₀, `δ_ω[P]=[Hom_R(P,ω)]`; for `ω=R` this is, under the comparison of the S-construction with the Q-construction of GeneralAlgebraicKTheory §5.9, the degree-zero duality of its §3.2. On K₁, `δ_R` sends the class of an automorphism g of P to the class of the automorphism `Hom_R(g⁻¹,R)` of `Hom_R(P,R)`, so `δ_R[u]=[u⁻¹]=−[u]` for a unit u. Through §2.5 these maps act on `K(Spec R)`.
+
+*Needs:* GeneralAlgebraicKTheory §§1.7, 3.2, 5.3, 5.9 and 5.11, sequential representatives, ring K-theory, exact natural isomorphisms, the comparison `|iS_•A|≃BQA` of the S-construction with the Q-construction and K-theory spectra; GeneralizedCohomology G3.2, G3.4 and G3.6, presentation by telescopes of desuspended suspension spectra of levels and the spectral Milnor exact sequence; §2.5, affine comparison; Tau Ceti `TauCeti.ExactStructure.op`, the opposite exact structure, `TauCeti.FiniteProjectiveModules.dualFunctor`, `TauCeti.FiniteProjectiveModules.evalNatIso`.
+
+Prove that under the comparison `BGL(R)⁺≃K(R)₀` of GeneralAlgebraicKTheory §3.14, carried to the S-construction by its §5.9, `δ_R` restricts to the map induced by the automorphism `g↦(gᵗ)⁻¹` of `GL(R)`. The comparison is built from the symmetric monoidal groupoid of finitely generated projective R-modules; there `D_R`, composed with inversion of isomorphisms, is `P↦Hom_R(P,R)`, `g↦Hom_R(g⁻¹,R)`, which on `Rⁿ` with the dual basis is `g↦(gᵗ)⁻¹`. This map sends `q_T(ρ)` to `q_T(ρ^∨)` for every connected pointed CW complex T and representation ρ of `π₁T`, so by the uniqueness up to weak homotopy in the universal lifting property of §6.4 it induces on every `K_m(R)`, `m≥1`, the operation that §6.4 attaches to the duality `ρ↦ρ^∨` of §6.3.4. Hence, for R regular noetherian of finite Krull dimension, `π_mδ_R` is the operation `ψ^{−1}` of §6.8 on `K_m(Spec R)` for every `m≥0`.
+
+*Needs:* the duality involution above; GeneralAlgebraicKTheory §§3.12–3.14, plus/Q, and §5.9, the comparison of the S-construction with the Q-construction; §§6.3.4 and 6.4, the duality of representations and the universal lifting property; §6.8, scheme operations; §2.5, affine comparison.
+
+Let `A→B` be a homomorphism of commutative rings making B a finitely generated projective A-module, and let `ω_{B/A}=Hom_A(B,A)`, a B-module through `(bφ)(y)=φ(by)`, be an invertible B-module. For P in `P(B)` the map `Hom_B(P,ω_{B/A})→Hom_A(P,A)`, `φ↦(p↦φ(p)(1))`, is an isomorphism natural in P, with inverse `α↦(p↦(y↦α(yp)))`. Hence restriction of scalars `res:P(B)→P(A)` satisfies `res∘D_{ω_{B/A}}≅D_A∘res^op` as exact functors `P(B)^op→P(A)`. Write `f_*=K(res):K(B)→K(A)`, the transfer of §2.3 for `f:Spec B→Spec A`. The naturality of ν and GeneralAlgebraicKTheory §5.3 give the equality `f_*∘δ_{ω_{B/A}}=δ_A∘f_*` in the stable homotopy category. Applying the derived smash product with any spectrum M gives `(f_*∧M)∘(δ_{ω_{B/A}}∧M)=(δ_A∧M)∘(f_*∧M)` in that category.
+
+*Needs:* the duality involutions above; §2.3, finite transfers; GeneralAlgebraicKTheory §5.3, exact natural isomorphisms; StableHomotopyKTheory §5.10, derived smash product.
+
+Let `A⊂B` be Dedekind domains, B finitely generated as an A-module, with fraction fields `F⊂E` and `E/F` separable. Then B is a finitely generated projective A-module: it is torsion-free, hence free over the localization of A at each maximal ideal, a principal ideal domain, and so projective. The inverse different `𝔡_(B/A)⁻¹={x∈E : Tr_(E/F)(xB)⊂A}` is mapped isomorphically onto `ω_{B/A}` by `x↦(y↦Tr_(E/F)(xy))`. Injectivity is the nondegeneracy of the trace form of a separable extension. For surjectivity, an A-linear map `B→A` extends to an F-linear map `E=B⊗_AF→F`, which is `Tr_(E/F)(x·−)` for a unique x∈E, and x lies in `𝔡_(B/A)⁻¹` because the map sends B into A. As a nonzero finitely generated B-submodule of E, `𝔡_(B/A)⁻¹` is free of rank one over the localization of B at each maximal ideal, a principal ideal domain, so it is invertible, and the transfer comparison above applies. Through this isomorphism the map `Hom_B(P,𝔡_(B/A)⁻¹)→Hom_A(P,A)` is composition with `Tr_(E/F)`, and `f_*∘δ_{𝔡_(B/A)⁻¹}≃δ_A∘f_*`. If `𝔡_(B/A)⁻¹` is principal, equivalently the different `𝔡_(B/A)` is, then `𝔡_(B/A)⁻¹=cB` for some `c∈E^×`, multiplication by c is an isomorphism `B≅𝔡_(B/A)⁻¹`, and so `δ_B≃δ_{𝔡_(B/A)⁻¹}` and `f_*∘δ_B≃δ_A∘f_*`, also after smashing with every spectrum M.
+
+*Needs:* the transfer comparison above; Mathlib `Submodule.traceDual`, `FractionalIdeal.dual`, `differentIdeal`, `traceForm_nondegenerate`, `LinearMap.BilinForm.dualSubmoduleToDual_injective`, `Module.free_of_finite_type_torsion_free'` and `Module.projective_of_localization_maximal`.
+
+**Checks.**
+
+- For `ℤ⊂ℤ[i]`, `Tr(a+bi)=2a` and `Tr((a+bi)i)=−2b`, so `𝔡_(ℤ[i]/ℤ)⁻¹=½ℤ[i]` and the different `(2)` is principal; transfer commutes with the duality involutions.
+- In `K₁(ℚ)=ℚ^×`, `δ_ℚ[2]=[1/2]`, which differs from `[2]`. Without the sign in `ν_E`, `δ_ℚ[ℚ]` would be `−1` in `K₀(ℚ)=ℤ`, which is not the class of a vector space.
+- For `A=𝔽_p[t]⊂B=𝔽_p[t^{1/p}]` the extension of fraction fields is purely inseparable of degree p and `Tr_(E/F)=0`, so `{x∈E : Tr_(E/F)(xB)⊂A}` is all of E and composition with the trace is zero: the trace description needs separability. The transfer comparison still applies, since B is free over A on `1,s,…,s^{p−1}`, `s=t^{1/p}`, and `ω_{B/A}` is free over B on the functional reading the coefficient of `s^{p−1}`.
+- If the class of `𝔡_(B/A)` in the class group of B is nontrivial, `δ_{𝔡_(B/A)⁻¹}[B]=[𝔡_(B/A)⁻¹]` and `δ_B[B]=[B]` differ in `K₀(B)`; the principal hypothesis is what replaces `δ_{𝔡_(B/A)⁻¹}` by `δ_B`.
+
 ### Examples
 
 The support of a tensor product is the intersection of the supports; O gives the module unit. For the identity morphism the relative spectrum is zero. For the generic-point map of a DVR its relative spectrum is the residue-field spectrum with its `𝕂(O)`-module structure. For a closed immersion i, `i_*(i*y)=[O_Y]y`. On a field the K₀ action is multiplication by its rank, while two degree-one factors anticommute. The sheaf and matrix product comparisons must preserve these actual maps and their homotopies.
@@ -2810,7 +2851,7 @@ On the coniveau page of a regular curve, Adams acts as ψᵏ on the generic grou
 
 ### Dependencies
 
-Layers 1–5, including §3.6’s determinant and unit comparison; GeneralAlgebraicKTheory Layers 3, 5–7 and §8.13; StableHomotopyKTheory Layers 5 and 7; EnhancedDerivedSheaves E5:cotangent-export for coherent derived polynomial operations; AlgebraicKTheory §1.2 and §§4.1–4.2, Mathlib group homology, Tau Ceti's bicomplex spectral sequences and Tau Ceti's directed-union group homology for §6.7's group hyperhomology, frame acyclicity, directed-union identification and van der Kallen stability; AlgebraicVectorBundles and the projective/flag geometry of AlgebraicModuliForArithmeticGeometry §§1.1–1.3. The unstable A¹ category, K-representability and the supported strict-to-perfect comparison are explicit targets here. The latter uses §1.6 to deduce the resolution property. The finite-coefficient construction in §6.9 uses the pointed-sheaf model and finite-cell K-coherence before applying CRT.
+Layers 1–5, including §3.6’s determinant and unit comparison; GeneralAlgebraicKTheory Layers 3, 5–7 and §8.13; StableHomotopyKTheory Layers 5 and 7; EnhancedDerivedSheaves E5:cotangent-export for coherent derived polynomial operations; AlgebraicKTheory §1.2 and §§4.1–4.2, Mathlib group homology, Tau Ceti's bicomplex spectral sequences and Tau Ceti's directed-union group homology for §6.7's group hyperhomology, frame acyclicity, directed-union identification and van der Kallen stability; AlgebraicVectorBundles and the projective/flag geometry of AlgebraicModuliForArithmeticGeometry §§1.1–1.3. The unstable A¹ category, K-representability and the supported strict-to-perfect comparison are explicit targets here. The latter uses §1.6 to deduce the resolution property. The finite-coefficient construction in §6.9 uses the pointed-sheaf model and finite-cell K-coherence before applying CRT. Section 6.14 uses GeneralAlgebraicKTheory §1.7 for sequential representatives, and GeneralizedCohomology G3.2, G3.4 and G3.6 for telescopes of sequential spectra and the Milnor exact sequence.
 
 ## Layer 7: Chern characters and Riemann–Roch
 
@@ -3132,6 +3173,8 @@ Construct natural pointed-space realizations of the rational cube operations, co
 
 The Witt-vector affine Grassmannian and mixed-characteristic geometric Satake directions use supported Witt perfect categories, their hyperdescent, quasi-isogeny K₀ classes and the degree map. Arithmetic intersection and automorphic cycle consumers use the ordinary-scheme supported Chow comparison, with their own formal-scheme extension and proper-cycle quotient where required.
 
+ArithmeticKTheoryPartII uses the duality involutions and the inverse-different transfer comparison of §6.14 in its §0.4, for cyclotomic transfer descent. RefinedTraceMethodsPartII uses §5.17 in its §§4.3 and 6.2, to identify relative with birelative K-theory of cusps over perfect 𝔽_p-algebras that are not regular noetherian.
+
 ## Scope and ownership
 
 This roadmap owns the passage from categorical K-theory to schemes: strict and complicial models of the supplied perfect derived category, supported and relative scheme K-theory, spectrum transfers, localisation, spectral descent and coniveau, projective bundle and blowup decompositions, and higher scheme operations. It also owns the comparisons between supported K-theory, coherent G-theory and cycle groups. Every construction includes the homotopies required to apply K-theory; an equivalence of triangulated homotopy categories alone is insufficient.
@@ -3159,14 +3202,17 @@ The library pins are Mathlib 1b1ccf4 and Tau Ceti 2fd255d. The concrete module c
 | Module | Declarations and contract |
 | --- | --- |
 | `Mathlib.AlgebraicGeometry.Modules.Sheaf`, `Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree` | `AlgebraicGeometry.Scheme.Modules` and `SheafOfModules.IsLocallyFree`; finite type and finite presentation use `SheafOfModules.IsFiniteType` and `SheafOfModules.IsFinitePresentation` from `Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators` and `.Quasicoherent`, respectively. |
-| `TauCeti.CategoryTheory.GrothendieckGroup.Exact`, `TauCeti.CategoryTheory.GrothendieckGroup.Triangulated` | `TauCeti.ExactK0`, `TauCeti.TriangulatedK0` and its triangle and shift relations cited above. |
+| `TauCeti.CategoryTheory.GrothendieckGroup.Exact`, `TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic` | `TauCeti.ExactK0`, `TauCeti.TriangulatedK0` and its triangle and shift relations cited above. |
 | `TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic` | `TauCeti.finiteProjectiveModules`, `TauCeti.finiteProjectiveModulesExactStructure`, `TauCeti.finiteModulesExactStructure`, `TauCeti.cartanMap`, `TauCeti.moduleResolutionEquiv`, `TauCeti.moduleEulerClassOf`, `TauCeti.cartanInverse` and `TauCeti.cartanEquiv`; the last two require the finite-resolution hypothesis of that module. |
-| `TauCeti.AlgebraicGeometry.Modules.TensorProduct` | AlgebraicGeometry.Scheme.Modules.instMonoidalCategory, .instSymmetricCategory and .instMonoidalClosed, with the structure sheaf as tensor unit. |
+| `TauCeti.AlgebraicGeometry.Modules.Tensor.Product` | AlgebraicGeometry.Scheme.Modules.instMonoidalCategory, .instSymmetricCategory and .instMonoidalClosed, with the structure sheaf as tensor unit. |
 | `TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Closed` | SheafOfModules.dual and `TauCeti.SheafOfModules.monoidalClosed`, supplying the underived tensor–Hom interface. |
 | `TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Affine` | `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.affineEquiv`, `.affineEquiv_functor` and `.affineEquiv_inverse`, for affine X; Layer 1 compares their chain-model realizations. |
 | `Mathlib.RepresentationTheory.Homological.GroupHomology.Basic`, `.Functoriality`, `.Shapiro`; `Mathlib.RepresentationTheory.Coinvariants`; `Mathlib.Algebra.Homology.Bifunctor`, `.TotalComplexSymmetry` | `groupHomology`, `groupHomologyIso` (group homology computed from any projective resolution of the trivial representation), `groupHomology.map`, Shapiro's lemma `groupHomology.indIso`, the coinvariant tensor bifunctor `Rep.coinvariantsTensor`, the bicomplex `CategoryTheory.Functor.mapBifunctorHomologicalComplex` of a bifunctor applied to two complexes, and `HomologicalComplex₂.totalFlipIso`; §6.7 builds group hyperhomology from them. |
-| `TauCeti.Algebra.Homology.SpectralSequence.Bicomplex` | `HomologicalComplex₂.rowFiltrationSpectralSequence` and `HomologicalComplex₂.columnFiltrationSpectralSequence` of a first-quadrant bicomplex in an abelian category, with first pages the homology of the rows and of the columns (`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso`) and abutments the homology of the total complex (`HomologicalComplex₂.rowFiltrationAbutmentIso`, `HomologicalComplex₂.columnFiltrationAbutmentIso`); these give the two hyperhomology spectral sequences of §6.7. |
+| `TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Basic` | `HomologicalComplex₂.rowFiltrationSpectralSequence` and `HomologicalComplex₂.columnFiltrationSpectralSequence` of a first-quadrant bicomplex in an abelian category, with first pages the homology of the rows and of the columns (`HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso`) and abutments the homology of the total complex (`HomologicalComplex₂.rowFiltrationAbutmentIso`, `HomologicalComplex₂.columnFiltrationAbutmentIso`); these give the two hyperhomology spectral sequences of §6.7. |
 | `TauCeti.RepresentationTheory.Homological.GroupHomology.DirectedUnion` | `groupHomology.exists_map_subtype_eq`, declared in the root namespace `groupHomology`: for a directed family of subgroups whose supremum is G, every class of `H_n(G,A)` is the image of a class of some member under `groupHomology.map`; and `TauCeti.groupHomology.exists_chainsMap_subtype_f_eq_of_directed`, every inhomogeneous chain of G comes from one member. The module proves only this surjective half; §6.7 proves the injective half for the `GL(R)` comparison. |
+| `TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Monoidal`, at the repository's pin `f98bd9c` | For a commutative ring R, `TauCeti.FiniteProjectiveModules.dualFunctor`, linear dualization `Hom_R(−,R)` as a functor from the opposite of the full subcategory of finite projective R-modules to that subcategory, and `TauCeti.FiniteProjectiveModules.evalNatIso`, double-dual evaluation as a natural isomorphism from the identity functor to the double dual; §6.14 extends them to `D_ω`. |
+| `TauCeti.CategoryTheory.Exact.Opposite`, at the repository's pin `f98bd9c` | `TauCeti.ExactStructure.op`, the opposite exact structure on a category with a zero object and binary biproducts, whose conflations are the short complexes whose un-opposites are conflations of the original structure; §6.14 gives `E^op` this exact structure. |
+| `Mathlib.RingTheory.DedekindDomain.Different`, `Mathlib.RingTheory.Trace.Basic`, `Mathlib.LinearAlgebra.BilinearForm.DualLattice`, `Mathlib.LinearAlgebra.FreeModule.PID`, `Mathlib.RingTheory.LocalProperties.Projective`, at the repository's Mathlib pin `9a422c5` | `Submodule.traceDual` and `FractionalIdeal.dual`, the elements x of the fraction field with `Tr(xy)∈A` for every y of the submodule or fractional ideal; `differentIdeal`, the inverse of the trace dual of B as an ideal of B; `traceForm_nondegenerate`, nondegeneracy of the trace form of a finite separable field extension; `LinearMap.BilinForm.dualSubmoduleToDual_injective`, injectivity, for a nondegenerate form, of the map from the dual submodule of a spanning submodule to its linear dual; `Module.free_of_finite_type_torsion_free'`, freeness of finitely generated torsion-free modules over a principal ideal domain; and `Module.projective_of_localization_maximal`, projectivity of a finitely presented module that is projective at every maximal ideal; §6.14 identifies the inverse different with `ω_{B/A}` through them. |
 
 ### From AlgebraicVectorBundles and DGAInfinity
 
@@ -3174,7 +3220,7 @@ Import AlgebraicVectorBundles L0B–L0C’s finite locally free category, scalar
 
 ### From GeneralAlgebraicKTheory
 
- Sections 3.12 and 3.14 supply plus/Q and the absolute K₀/K₁ comparisons; §§4.14 and 8.11 supply Serre localisation and the coker-minus-ker automorphism boundary. Layers 5–6 supply the S-construction, Gillet–Waldhausen, approximation and cofinality. §§7.2–7.7 supply stabilized biexact pairings, their natural homotopies and projection formulas; §8.13 supplies the right-linear Serre-localisation boundary pairing. Layers 9–10 supply ring localisation, Nil terms and the all-integer ring Bass theorem, independently of the scheme theorem here. §§11.7–11.16 supply Frobenius localisation, additivity, filtered continuity and derived invariance; §§12.10–12.11 compare with Bass and §13.6 states the enhanced derived-invariance restriction. Scheme complicial models must additionally verify the corrected approximation criterion of Thomason's 1993 §4, pp.213–215: in each category a retract, up to weak equivalence, of an acyclic object is acyclic. Layer 1 verifies it for the perfect and bounded-coherent models. Completion of stable GL, finite-rank stabilization and representation-operation homotopies belong to §§6.3–6.8 here, rather than to these categorical K-theorems. The coefficient Adams/Bockstein construction in §6.9 uses the pointed-sheaf Adams maps and Moore-space comparison constructed here; it is not an additional categorical pairing theorem.
+ Sections 3.12 and 3.14 supply plus/Q and the absolute K₀/K₁ comparisons; §§4.14 and 8.11 supply Serre localisation and the coker-minus-ker automorphism boundary. Layers 5–6 supply the S-construction, Gillet–Waldhausen, approximation and cofinality. §§7.2–7.7 supply stabilized biexact pairings, their natural homotopies and projection formulas; §8.13 supplies the right-linear Serre-localisation boundary pairing. Layers 9–10 supply ring localisation, Nil terms and the all-integer ring Bass theorem, independently of the scheme theorem here. §§11.7–11.16 supply Frobenius localisation, additivity, filtered continuity and derived invariance; §§12.10–12.11 compare with Bass and §13.6 states the enhanced derived-invariance restriction. Scheme complicial models must additionally verify the corrected approximation criterion of Thomason's 1993 §4, pp.213–215: in each category a retract, up to weak equivalence, of an acyclic object is acyclic. Layer 1 verifies it for the perfect and bounded-coherent models. Completion of stable GL, finite-rank stabilization and representation-operation homotopies belong to §§6.3–6.8 here, rather than to these categorical K-theorems. The coefficient Adams/Bockstein construction in §6.9 uses the pointed-sheaf Adams maps and Moore-space comparison constructed here; it is not an additional categorical pairing theorem. Section 1.7 supplies sequential representatives, §5.11 the iterated S-models of K-theory spectra, §5.9 the comparison `|iS_•A|≃BQA` of the S-construction with the Q-construction, through which §6.14 compares its duality involutions with the degree-zero duality of §3.2 and with the plus comparison of §3.14, and §5.3 the homotopy induced by an exact natural isomorphism; §6.14 builds the duality involutions from them.
 
 ### Low-degree supplier comparisons
 
@@ -3195,6 +3241,10 @@ Import AlgebraicVectorBundles L0B–L0C’s finite locally free category, scalar
 - For E=Hℤ, π₁E=π₂E=π₃E=0, so the Browder hypotheses give the commutative product on Hℤ/2=H𝔽₂.
 - At odd p, n=1 and q=2 satisfy q≥n+1; q=1 does not. Thus the E₁ theorem applies to S/p² and makes no exponent-one assertion.
 - At p=2, n=1 requires q≥3, giving S/8; q=1 fails. The sphere itself has π₂S=ℤ/2, so the Browder variant does not supply a product on S/2.
+
+### From GeneralizedCohomology
+
+G3.2 supplies the presentation of a sequential spectrum E as the homotopy colimit of the desuspended suspension spectra `Σ^(−n)Σ^∞E_n` of its levels, G3.4 the mapping telescope of a sequence, for spectra the cofibre of `1−shift` on the wedge, and G3.6 the Milnor sequence `0→lim¹[ΣP_i,E]→[hocolim P_i,E]→lim[P_i,E]→0` for a countable filtration `P_i→P_(i+1)` of CW spectra. With them §6.14 defines `ν_E` on the telescope of the even levels and proves `ν_{E^op}∘ν_E=id` by the vanishing of a `lim¹` class.
 
 ### From EnhancedDerivedSheaves
 
@@ -3257,3 +3307,4 @@ All statements above are mathematical targets. The locators refer to the followi
 - **WeibelChern.** Charles Weibel, [Étale Chern classes at the prime 2](https://sites.math.rutgers.edu/~weibel/archive/papers-dir/chernclass.pdf). Author-hosted preprint, PDF page = printed page; published in the proceedings of the 1991 Lake Louise conference on algebraic K-theory and algebraic topology, NATO ASI Series C 407 `(1993)`. Its `c_{ik}` has cohomological degree `k=2i−j`.
 - **HuberWildeshaus.** Annette Huber and Jörg Wildeshaus, [Classical motivic polylogarithm according to Beilinson and Deligne](https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-03/03.pdf). Documenta Mathematica 3 `(1998)`, 27–133, EMIS copy; printed page = PDF page + 26. Appendix B begins on p.94.
 - **Jannsen.1988.** Uwe Jannsen, [Continuous étale cohomology](https://epub.uni-regensburg.de/26684/1/jannsen12.pdf). Mathematische Annalen 280 `(1988)`, 207–245, Regensburg repository scan; locators use the printed pages, §6 beginning on p.235.
+- **amm-perfectoid.** Benjamin Antieau, Akhil Mathew, Matthew Morrow, *The K-theory of perfectoid rings*, arXiv:2203.06472 (2022).

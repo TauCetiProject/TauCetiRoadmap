@@ -519,14 +519,14 @@ On the standard module `Fin n → A`, transport the matrix homomorphism through
 `Matrix.GeneralLinearGroup.toLin` and the inclusion of linear automorphisms into endomorphisms.
 The representation associated to `twist n μ ρ` equals `Representation.charTwist μ` of the
 representation associated to `ρ` (Tau Ceti `Representation.charTwist_apply`,
-`TauCeti.RepresentationTheory.CharacterTwist`). Generic module
+`TauCeti.RepresentationTheory.Character.Twist`). Generic module
 twisting uses that library API; continuous twists use ArithmeticGaloisRepresentations §1.2.
 The matrix comparison, deformation compatibility, determinant changes and induced maps of
 deformation rings belong here.
 
 *Needs:* LocalGaloisDeformationRings §F.2.9; LocalGaloisDeformationRings §F.1.7;
 LocalGaloisDeformationRings §F.3.1; ArithmeticGaloisDuality R02.6;
-Tau Ceti `TauCeti.RepresentationTheory.CharacterTwist`; ArithmeticGaloisRepresentations §1.2.
+Tau Ceti `TauCeti.RepresentationTheory.Character.Twist`; ArithmeticGaloisRepresentations §1.2.
 
 **Checks.**
 
@@ -1138,6 +1138,152 @@ group zero this is `|T| − 1 − [F : ℚ] + r`.
   Its dual condition changes from unramified to zero. Over `𝔽₂₅` the contribution is still one
   in `k`-dimension, although it has dimension two over `𝔽₅`.
 
+### 5.13 Taylor–Wiles sets over `ℚ` and imaginary quadratic fields
+
+**Theorem.** Let `p` be odd and let `F` be `ℚ` or an imaginary quadratic field in which `p` is
+unramified. Let `𝒮` be fixed-determinant global data of 3.3 in rank two, with `S` a finite set of
+finite places containing those above `p` and the residual ramification, local problems `D_v` for
+`v ∈ S` with tangent spaces `L_v = L_v^χ ⊆ H¹(G_v, ad⁰ρ̄)` (LocalGaloisDeformationRings §F.3.2), and
+`ρ̄` satisfying (1) of 5.2: `ρ̄|G_{F(ζ_p)}` is absolutely irreducible. Since `p` is odd, the trace
+pairing identifies `(ad⁰ρ̄)ˇ(1)` with `ad⁰ρ̄(1)`. Put
+
+```text
+H¹_{L^⊥}(G_{F,S}, ad⁰ρ̄(1)) = ker( H¹(G_{F,S}, ad⁰ρ̄(1)) → ⊕_{v∈S} H¹(G_v, ad⁰ρ̄(1))/L_v^⊥ ),
+q = dim_k H¹_{L^⊥}(G_{F,S}, ad⁰ρ̄(1)).
+```
+
+No further condition is placed on the local problems. After the residue extension at the head of
+this layer, for every `N ≥ 1` and every finite set `B` of places there is a `TaylorWilesDatum`
+`(Q_N, (α_v)_{v∈Q_N})` of level `N` (5.1) with `|Q_N| = q`, `Q_N` disjoint from `S ∪ B` and every
+`v ∈ Q_N` of residue degree one over `ℚ`, such that the dual Selmer group of `𝒮_{Q_N}`, whose dual
+condition at the places of `Q_N` is zero, vanishes:
+
+```text
+H¹_{L_{Q_N}^⊥}(G_{F,S∪Q_N}, ad⁰ρ̄(1)) = 0.
+```
+
+The prime `p = 3` is included, and `q` does not depend on `N`. For the minimal problems of
+Calegari–Geraghty over `ℚ` unramified at `p` and over imaginary quadratic fields these are their
+auxiliary sets (Calegari–Geraghty, Propositions 3.2–3.3, pp. 311–312; Propositions 5.1–5.2,
+pp. 370–371).
+
+**Detection over `F`.** For every `N ≥ 1` and every cocycle `ψ` representing a nonzero class of
+`H¹(G_{F,S}, ad⁰ρ̄(1))` there is `σ ∈ G_{F(ζ_{pᴺ})}` such that `ρ̄(σ)` has distinct eigenvalues and
+`ψ(σ) ∉ (σ − 1)·ad⁰ρ̄(1)`. For `F = ℚ` this is ArithmeticGaloisDuality R02.6.1, *The group-theoretic
+input to Taylor–Wiles primes*, whose hypothesis (absolute irreducibility on the quadratic subfield
+of `ℚ(ζ_p)`) follows from (1) of 5.2; there `ad⁰ρ̄(σ)` has an eigenvalue other than `1` exactly when
+`ρ̄(σ)` has distinct eigenvalues. For imaginary quadratic `F`, run that argument over `F`, as
+ArithmeticGaloisDuality R02.6.2, *Odd-prime Taylor–Wiles auxiliary sets*, does over totally real
+fields unramified above `p`. It uses inflation–restriction and restriction–corestriction
+(ArithmeticGaloisDuality R02.2), Dickson's classification (ArithmeticGaloisRepresentations Layer 4)
+and, for `p = 3`, the vanishing of `H¹(SL₂(𝔽_{3ʳ}), ad⁰)` (ArithmeticGaloisRepresentations §7.7). Of
+the base field the argument uses only `Gal(F(ζ_{pᵐ})/F) ≅ (ℤ/pᵐ)ˣ` for every `m`, which holds
+because every subfield of `ℚ(ζ_{pᵐ})` other than `ℚ` is ramified at `p`.
+
+The API:
+
+- `TaylorWilesDatum.exists_detecting`: the detection statement above.
+- `TaylorWilesDatum.exists_dualSelmer_killing`: for every `N ≥ 1` and finite `B`, a datum of level `N`
+  with `|Q_N| = q`, avoiding `S ∪ B`, whose augmented dual Selmer group vanishes.
+
+*Proof sketch.* Apply 5.6 to `H = H¹_{L^⊥}(G_{F,S}, ad⁰ρ̄(1))`. The admissible places are the places
+`v ∉ S` with `Nv ≡ 1 (mod pᴺ)` at which `ρ̄(Frob_v)` has distinct eigenvalues, and `loc_v` is
+restriction to the unramified classes. Evaluation at `Frob_v` identifies those with
+`ad⁰ρ̄(1)/(Frob_v − 1)` (as in ArithmeticGaloisDuality R02.6.1, *Local cohomology at a Taylor–Wiles
+prime*), so `loc_v ψ ≠ 0` exactly when `ψ(Frob_v) ∉ (Frob_v − 1)·ad⁰ρ̄(1)`. This condition is unchanged
+by coboundaries and by conjugating `Frob_v`, since `ψ(τστ⁻¹)` lies in `τψ(σ) + τ(σ − 1)·ad⁰ρ̄(1)`. Let
+`K` be the field cut out by `ad⁰ρ̄(1)` and `ζ_{pᴺ}`; on `G_K` the cocycle `ψ` is a homomorphism, whose
+kernel cuts out a finite Galois extension `M_ψ/F` through which `ψ` factors. The conjugacy class in
+`Gal(M_ψ/F)` of the element `σ` of the detection statement detects the class of `ψ`: all but finitely
+many places with Frobenius in it are admissible and localize `ψ` nontrivially. If `q = 0` take
+`Q_N = ∅`; otherwise a detecting class is admissible and serves as the padding class of 5.6. The
+joint localization at the `q` chosen places is injective, and its kernel is the dual Selmer group of
+`𝒮_{Q_N}`, because relaxing the condition at `v` makes the dual condition zero (ArithmeticGaloisDuality
+R02.5, *Changing one local condition*; for `F = ℚ`, R02.6.2, *The conditional dual-Selmer killing
+calculation*). Each chosen `v` splits completely in `F(ζ_{pᴺ})` (5.1, **twDatum_split_iff**), and after
+the residue extension both eigenvalues of `ρ̄(Frob_v)` lie in `k`; choose one as `α_v`.
+
+*Needs:* §5.1; §5.2; §5.6; ArithmeticGaloisDuality R02.2, R02.5 and R02.6;
+ArithmeticGaloisRepresentations Layer 4; ArithmeticGaloisRepresentations §7.7; `Chebotarev` Layer 10
+and 11.3(2).
+
+**Checks.**
+
+- **twSets_q_zero.** if `q = 0` the datum is `Q_N = ∅`, with `Δ_∅ = 1` (5.1, **twDatum_empty**); no
+  place is chosen.
+- **twSets_detect_F5.** over `𝔽₅`, let `σ` fix `ζ₅` with `ρ̄(σ) = diag(2, 3)`. Then `σ` acts on
+  `ad⁰ρ̄(1)` with eigenvalues `2·3⁻¹ = 4`, `1` and `3·2⁻¹ = 4`, so `(σ − 1)·ad⁰ρ̄(1)` is the span of
+  the two off-diagonal matrices and detection asks for a nonzero diagonal component of `ψ(σ)`. A
+  scalar `ρ̄(σ)` gives `(σ − 1)·ad⁰ρ̄(1) = 0`, so the second condition alone would accept it
+  whenever `ψ(σ) ≠ 0`; the distinct-eigenvalue condition excludes it (5.1,
+  **twDatum_scalar_excluded**).
+- **twSets_coboundary.** replacing `ψ` by `ψ + dm` changes `ψ(σ)` by `(σ − 1)m`, so detection depends
+  only on the class.
+- **twSets_ramified_three.** for `F = ℚ(√−3)` and `p = 3`, `ζ₃ ∈ F`, so `Gal(F(ζ₃)/F)` is trivial rather
+  than `(ℤ/3)ˣ`; `3` ramifies in this field, which the hypothesis excludes.
+
+### 5.14 Generator counts over `ℚ` and imaginary quadratic fields
+
+**Theorem.** Keep the data of 5.13, with `ρ̄` odd when `F = ℚ` (complex conjugation has eigenvalues
+`1` and `−1`), and use the unframed rings (`T = ∅`). For `v ∈ S` put
+`δ_v = dim_k L_v − h⁰(G_v, ad⁰ρ̄)`, and put `a_F = Σ_{v|∞} h⁰(G_v, ad⁰ρ̄)`; by ArithmeticGaloisDuality
+R02.6.1, *Archimedean adjoint dimensions*, `a_ℚ = 1`, and `a_F = 3` for imaginary quadratic `F`. For
+every `TaylorWilesDatum` `Q` (5.1), in `ℤ`,
+
+```text
+h¹_{L_Q}(G_{F,S∪Q}, ad⁰ρ̄) = h¹_{L_Q^⊥}(G_{F,S∪Q}, ad⁰ρ̄(1)) + |Q| − a_F + Σ_{v∈S} δ_v.
+```
+
+Consequently:
+
+1. if `Σ_{v∈S} δ_v ≤ a_F − 1`, that is `≤ 0` for `F = ℚ` and `≤ 2 = [F : ℚ]` for imaginary quadratic
+   `F`, then `h¹_{L_Q}(G_{F,S∪Q}, ad⁰ρ̄) ≤ h¹_{L_Q^⊥}(G_{F,S∪Q}, ad⁰ρ̄(1)) + |Q| − 1`, with equality when
+   `Σ_{v∈S} δ_v = a_F − 1` (for `F = ℚ`, for instance when every `δ_v` is zero);
+2. if moreover `H¹_{L_Q^⊥}(G_{F,S∪Q}, ad⁰ρ̄(1)) = 0` and `|Q| = q`, then `q ≥ 1` and there is a surjection
+   of local `𝒪`-algebras `𝒪⟦x₁, …, x_{q−1}⟧ ↠ R^univ_{𝒮_Q}`. By 5.5, `R^univ_{𝒮_Q}` is an
+   `𝒪[Δ_Q]`-algebra whose quotient by the augmentation ideal is `R^univ_𝒮`. By 5.13 such a `Q` exists
+   at every level `N`, with `q` the dual Selmer dimension of `𝒮`.
+
+For the minimal problems of Calegari–Geraghty, once their local problems are shown to satisfy
+`Σ_{v∈S} δ_v = 0` over `ℚ` and `Σ_{v∈S} δ_v ≤ 2` over imaginary quadratic fields, (1) gives the
+tangent equality over `ℚ` and the tangent inequality over imaginary quadratic fields, and (2) the
+presentations in `q − 1` variables (Calegari–Geraghty, Propositions 3.2–3.3, pp. 311–312;
+Propositions 5.1–5.2, pp. 370–371). These values of `Σ_{v∈S} δ_v` are properties of the chosen local
+problems and are not proved here.
+
+- `TaylorWilesDatum.unframedGeneratorCount`: under the hypotheses of (2), the surjection
+  `𝒪⟦x₁, …, x_{q−1}⟧ ↠ R^univ_{𝒮_Q}` together with the `𝒪[Δ_Q]`-algebra structure and its augmentation
+  quotient.
+
+*Proof sketch.* For `T = ∅`, `p` odd and `ρ̄` Schur, 3.6 identifies the relative tangent space of
+`R^univ_{𝒮_Q}` with `H¹_{L_Q}(G_{F,S∪Q}, ad⁰ρ̄)`, and 3.7 gives a surjection from `𝒪⟦x₁, …, x_g⟧`,
+`g = h¹_{L_Q}(G_{F,S∪Q}, ad⁰ρ̄)`, since `R^loc_{𝒮,∅} = 𝒪` (3.5, **rloc_empty**). Apply the
+Greenberg–Wiles equality of 5.8 to `M = ad⁰ρ̄`, `M* = ad⁰ρ̄(1)` and the exact annihilators.
+`h⁰(G_F, ad⁰ρ̄) = 0`, because a scalar `c·1` has trace `2c` and `ρ̄` is Schur;
+`h⁰(G_F, ad⁰ρ̄(1)) = 0`, because these invariants lie in `H⁰(G_{F(ζ_p)}, ad⁰ρ̄) = 0` by (1) of 5.2. The
+unramified conditions at finite places outside `S ∪ Q` contribute zero; each `v ∈ Q` contributes
+`h¹(G_v, ad⁰ρ̄) − h⁰(G_v, ad⁰ρ̄) = 1`, as in the proof of 5.8; each `v ∈ S` contributes `δ_v`; each
+archimedean `v` contributes `−h⁰(G_v, ad⁰ρ̄)`, since `H¹(G_v, ad⁰ρ̄) = 0` for odd `p`. In (2) the
+displayed formula gives `0 ≤ g ≤ q − 1`; send the remaining variables to `0`.
+
+*Needs:* §3.5; §3.6; §3.7; §5.1; §5.5; §5.8; §5.13; ArithmeticGaloisDuality R02.5 and R02.6.
+
+**Checks.**
+
+- **unframed_count_rational.** for `F = ℚ`, every `δ_v = 0` and `Q = ∅`, the formula reads
+  `h¹_L(ad⁰ρ̄) = h¹_{L^⊥}(ad⁰ρ̄(1)) − 1`, so the dual Selmer group of `𝒮` has dimension at least one;
+  `q = 0` would give tangent dimension `−1`.
+- **unframed_count_complex_place.** for imaginary quadratic `F` with `Σ_{v|p} δ_v = 2` and `δ_v = 0`
+  at the other places of `S`, the count is `h¹_{L_Q^⊥}(ad⁰ρ̄(1)) + |Q| − 1`, as over `ℚ`; using the
+  real-place value `1` in place of the complex-place value `3` would give `+ |Q| + 1`.
+- **unframed_count_Q_term.** at `v ∈ Q` with `Nv ≡ 1 (mod p)` and eigenvalues `α ≠ β`, `Frob_v` acts on
+  `ad⁰ρ̄(1)` with eigenvalues `α/β`, `1`, `β/α`, so `h⁰(G_v, ad⁰ρ̄(1)) = 1`, which is the contribution
+  `h¹(G_v, ad⁰ρ̄) − h⁰(G_v, ad⁰ρ̄)` by the local Euler characteristic and local duality.
+- **unframed_count_vs_gee.** for `F = ℚ` and `S = T = {p}`, Gee's framed count of 5.8 is
+  `|Q_N| − 1` for the sets of size `r` of 5.7, and `r ≥ q`, because `H¹_{L^⊥}(G_{ℚ,{p}}, ad⁰ρ̄(1))`
+  lies in `H¹(G_{ℚ,{p}}, ad⁰ρ̄(1))`; that count is over the local framed ring at `p`, the count here
+  is over `𝒪`, and the two presentations are not identified.
+
 ### Examples
 
 - For `F = ℚ`, `p ≥ 5`, `T = {p}` and surjective `ρ̄ : G_ℚ → GL₂(𝔽_p)` unramified outside `p`, Gee's
@@ -1150,6 +1296,7 @@ group zero this is `|T| − 1 − [F : ℚ] + r`.
 Layers R04.3–R04.4; ArithmeticGaloisDuality R02.2, R02.5, R02.6; ArithmeticGaloisRepresentations
 Layer 4; `Chebotarev` Layer 10 and 11.3(2); LocalGaloisDeformationRings 1.1 and 1.10;
 Layer R04.5, rank-two local diagonalization.
+Target 5.13 also uses ArithmeticGaloisRepresentations §7.7.
 
 ## Layer R04.6: Finite-level deformation data for patching
 
@@ -1757,7 +1904,7 @@ reduced generic fibre have their own roles in component arguments and are not su
 representing ring here (CHT, Corollaries 2.2.12, 2.2.13 and 2.3.5, pp. 25 and 32).
 
 *Needs:* §8.3; §8.2;
-LocalGaloisDeformationRings §F.0.2; SchemeAndStackFoundations §§4.3–4.4; LocalGaloisDeformationRings Layers 1, 2, 3 and 6.
+LocalGaloisDeformationRings §F.0.2; SchemeAndStackFoundations §§4.3–4.4; LocalGaloisDeformationRings §§1.1 and 1.4.
 
 **Checks.**
 
@@ -1878,6 +2025,89 @@ and its proof, printed p. 1047, PDF p. 151, with the diamond and augmentation da
 - **acc_split_F0.** a prime ramified in `F₀` would not split, so the avoidance set contains the primes
   ramified in `F₀`.
 
+### 8.8 Rank-one polarized rings are finite over the inertia algebra
+
+**Theorem.** Take the data of 8.1 with `n = 1`: `p` odd, `S` containing the set `S_p` of places above
+`p`, every place of `S` split in `F`, the chosen places `ṽ`, a polarized `r̄ : Γ → 𝒢₁(k)` with multiplier
+lift `µ : Γ → 𝒪ˣ` (the character written `χ` in 8.1), and `θ̄ = r̄|_Δ : Δ → kˣ`. For a fixed `γ₀ ∈ Γ ∖ Δ`
+write `θ^c(δ) = θ(γ₀δγ₀⁻¹)`; then `θ̄·θ̄^c = µ̄|_Δ`. Let `R` be the representing ring of 8.2 with `T = ∅`
+and every local problem unrestricted, and `θ^univ : Δ → Rˣ` its universal character. For `v ∈ S_p` let
+`I_ṽ` be the maximal pro-`p` quotient of the image of the inertia subgroup of `G_{F_ṽ}` in
+`G_{F_ṽ}^{ab}` (the group `I^{ab}_{F_ṽ}(p)`), put `Y = ∏_{v∈S_p} I_ṽ` and `Λ₁ = 𝒪⟦Y⟧`, and make `R` a
+`Λ₁`-algebra as follows, with `θ^univ` and `θ̄` restricted along `ι_ṽ` and `[ ]` the Teichmüller lift:
+for `σ` in the inertia subgroup of `G_{F_ṽ}`, `θ^univ(σ)·[θ̄(σ)]⁻¹` lies in `1 + 𝔪_R` and depends only on
+the image of `σ` in `I_ṽ`, and the structure map `Λ₁ → R` sends that image, a group element of `Y`,
+to it. This is the normalization of the inertia characters of
+LocalGaloisDeformationRings §1.3: the Teichmüller lift of the residual character times a pro-`p`
+factor. Then:
+
+1. `R ≅ 𝒪⟦X⟧` for `X = Δ^{ab}(p)/(1 + c)Δ^{ab}(p)`, where `Δ^{ab}(p)` is the maximal abelian pro-`p`
+   quotient of `Δ` and `c` the involution induced by conjugation by `γ₀`; `X` is a finitely generated
+   `ℤ_p`-module on which `c` acts by `−1`;
+2. `R` is a finite `Λ₁`-algebra, and hence so is every quotient of `R`, such as the rings cut out by
+   local conditions at the places of `S`. For a finite set `Σ` of places of `F⁺` split in `F` and
+   disjoint from `S`, the ring for `S ∪ Σ` with the unramified condition at `Σ` is `R`;
+3. `dim R/λR ≤ dim Λ₁/λΛ₁ ≤ [F⁺ : ℚ]`, where `λ = ϖ𝒪`.
+
+*Proof sketch.* (1) Since `p` is odd, the character `µ·[µ̄]⁻¹ : Γ → 1 + λ` has a unique square root
+`ν : Γ → 1 + λ`, and `θ₀ = [θ̄]·ν|_Δ` satisfies `θ₀θ₀^c = µ|_Δ`, because `ν(γ₀δγ₀⁻¹) = ν(δ)`. By the
+triple correspondence of 8.1 (Check **polarized_rank_one**), a polarized lift of `r̄` over `A` is a
+character `θ` of `Δ` lifting `θ̄` with `θθ^c = µ|_Δ`, together with the `GL₁`-entry of `r(γ₀)`, a lift
+of that of `r̄(γ₀)`; strict conjugation by `b ∈ 1 + 𝔪_A` multiplies that entry by `b²`, and for odd
+`p` every element of `1 + 𝔪_A` is a square, so the deformations are the characters `θ`. Writing
+`θ = θ₀φ`, these are the continuous homomorphisms `φ : X → 1 + 𝔪_A`. `X` is finitely generated by
+`Φ_p(Δ)` (LocalGaloisDeformationRings §F.2.2, as in 8.2).
+
+(2) Under (1) the structure map is `[σ] ↦ ν(σ)·[σ̄]`, with `σ̄` the image of `σ` in `X`: the composite of
+the automorphism `[σ] ↦ ν(σ)[σ]` of `Λ₁` and the map induced by `Y → X`. As `𝒪⟦X⟧` is generated over the
+image of `𝒪⟦Y⟧` by representatives of `X/im(Y)`, it suffices that `X/im(Y)` is finite. In `X`, `c` acts by
+`−1`, and conjugation by `γ₀` carries an inertia group at `ṽ` to one at `ṽ^c`, so `im(Y)` contains the
+images of the inertia groups at every place of `F` above `S_p`. Hence `X/im(Y)` is a quotient of
+`Gal(M/F)`, where `M` is the maximal abelian pro-`p` extension of `F` unramified outside the places
+above `S ∖ S_p`. These places do not divide `p`, so wild inertia there has trivial image in a pro-`p`
+group: every finite subextension of `M` has conductor exponent at most `1` at them and `0` at every
+other finite place (ClassFieldTheory Layer 7), and `F` has no real place. By the local–global
+compatibility of the global Artin map (ClassFieldTheory Layers 11–12), the degree of such a
+subextension is at most the order of the ray class group of `F` modulo the product of those places,
+which is finite (GlobalNumberFields Layers 2 and 7); so `M/F` is finite. A lift unramified at the
+places above `Σ` factors through `Γ`, which gives the last assertion.
+
+(3) `R/λR` is finite over `k⟦Y⟧`, whose dimension is the `ℤ_p`-rank of `Y`. The local Artin map
+carries `𝒪_{F_ṽ}ˣ` onto the image of inertia in `G_{F_ṽ}^{ab}` (ClassFieldTheory Layer 7), so `I_ṽ`
+is a quotient of `1 + 𝔪_{F_ṽ}`, the maximal pro-`p` quotient of `𝒪_{F_ṽ}ˣ`. The `ℤ_p`-rank of
+`1 + 𝔪_{F_ṽ}` is `[F_ṽ : ℚ_p]`: for an integer `i > e_ṽ/(p − 1)`, `e_ṽ` the absolute ramification
+index, Tau Ceti's `TauCeti.deepUnitExpLogEquiv` and `TauCeti.deepUnitEquivPiPadicInt` (the `p`-adic
+logarithm and exponential on deep units) give `1 + 𝔪_{F_ṽ}^i ≅ 𝔪_{F_ṽ}^i ≅ ℤ_p^{[F_ṽ:ℚ_p]}`, and
+`1 + 𝔪_{F_ṽ}^i` is open, hence of finite index, in the compact group `1 + 𝔪_{F_ṽ}`. Each
+`v ∈ S_p` splits in `F`, so `F_ṽ = F⁺_v`, and `Σ_{v∈S_p} [F⁺_v : ℚ_p] = [F⁺ : ℚ]`.
+
+The API:
+
+- `PolarizedDeformationProblem.rankOne_finite_inertiaAlgebra`: for `n = 1` and unrestricted local
+  problems, `R` is a finite `Λ₁`-algebra and `dim R/λR ≤ [F⁺ : ℚ]`.
+
+*Needs:* §8.1; §8.2; LocalGaloisDeformationRings §F.2.2; LocalGaloisDeformationRings §1.3;
+ClassFieldTheory Layers 7, 11 and 12; GlobalNumberFields Layers 2 and 7; Tau Ceti
+`TauCeti.deepUnitExpLogEquiv` and `TauCeti.deepUnitEquivPiPadicInt`.
+
+**Checks.**
+
+- **rankOne_odd.** for `n = 1` and `γ₀ = c_v` a complex conjugation, the first identity of the triple
+  correspondence of 8.1 reads `θ(c_v²) = −µ(c_v)`, so `µ(c_v) = −1`: the multiplier of a rank-one
+  polarized datum is odd.
+- **rankOne_dimension.** for `F⁺ = ℚ`, `p` split in the imaginary quadratic field `F` and `S = S_p`,
+  `F_ṽ = ℚ_p` and `I_ṽ` is a quotient of `1 + pℤ_p ≅ ℤ_p` (LocalGaloisDeformationRings §1.3, Check for
+  `F_v = ℚ_p`) on which the cyclotomic character is `u ↦ u⁻¹` (ClassFieldTheory Layer 7), hence
+  injective; so `I_ṽ ≅ ℤ_p` and `dim Λ₁/λΛ₁ = 1 = [F⁺ : ℚ]`.
+- **rankOne_needs_polarization.** for `F = ℚ(i)`, `p = 5` and `S = {5}`, class field theory gives
+  `Δ^{ab}(5) ≅ (1 + 5ℤ₅)²`, one factor for each prime above `5` (class number one, units `μ₄`), with `c`
+  swapping the factors. Then `X ≅ ℤ₅`, `Y → X` is onto and `R ≅ Λ₁`. The ring `𝒪⟦Δ^{ab}(5)⟧` of all
+  characters lifting `θ̄` has special fibre of dimension `2`, so it is not finite over `Λ₁`, whose
+  special fibre has dimension `1`.
+- **rankOne_teichmuller.** if `θ̄` restricted to the inertia subgroup of `G_{F_ṽ}` is nontrivial,
+  `σ ↦ θ^univ(σ)` does not take values in `1 + 𝔪_R` on inertia and does not factor through `I_ṽ`;
+  dividing by `[θ̄(σ)]` makes it do so.
+
 ### Examples
 
 - For `n = 1` the polarized lifts are conjugate-self-dual characters and the variable-determinant ACC
@@ -1887,6 +2117,7 @@ and its proof, printed p. 1047, PDF p. 151, with the diamond and augmentation da
 
 Layers R04.3–R04.5 and G8; LocalGaloisDeformationRings §§F.1.1–F.1.10, F.2.1–F.2.11, F.3.1–F.3.2; ArithmeticGaloisRepresentations §7.4 and §7.10; ArithmeticGaloisDuality
 R02.4, D7 and D8.1; SelmerIwasawaCohomology §2A.3; LocalGaloisDeformationRings Layers 1, 2, 3 and 6; LocalGaloisDeformationRings §F.0.2; SchemeAndStackFoundations §§4.3–4.4.
+Target 8.8 also uses ClassFieldTheory Layers 7, 11 and 12 and GlobalNumberFields Layers 2 and 7.
 
 ## Downstream consumers
 
@@ -1914,6 +2145,13 @@ R02.4, D7 and D8.1; SelmerIwasawaCohomology §2A.3; LocalGaloisDeformationRings 
   **GL2ModularityLifting** receive `HeckeGaloisDatum`, its classifying surjection and uniqueness
   from 6.7, and its point construction and local-condition detection from 6.8. Each consumer
   supplies its arithmetic Hecke realization and the point representations.
+- **GL2ModularityLiftingPartII** uses 5.13 for the Taylor–Wiles sets of its rational weight-one and
+  imaginary-quadratic problems (its §§6.1 and 6.5); 5.14 states the tangent formula and the
+  presentations in `q − 1` variables that those sections need, in terms of the local defects
+  `δ_v = dim_k L_v − h⁰(G_v, ad⁰ρ̄)`. The values of `Σ_{v∈S} δ_v` for its local problems are not
+  stated in this roadmap (5.14).
+- **PotentialAutomorphyInfrastructurePartII** uses 8.8 for the rank-one blocks of its bound on the
+  reducible locus (its §8.12).
 
 ## Scope and ownership
 
@@ -1928,10 +2166,17 @@ presentations.
 
 It does not own, and cites instead:
 
-- **Continuous cohomology** (Tau Ceti library at the pins): continuous cocycles, coboundaries and
-  first cohomology `TauCeti.ContCohomology.Z1`, `B1`, `H1` in
-  `TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`. `B1` is the algebraic range
-  of the differential; its inclusion in continuous cocycles uses continuity of the action.
+- **Continuous cohomology** (Mathlib and the Tau Ceti library at the pins): for a discrete
+  `k`-module `M` with a continuous `k`-linear action of `G`, `Hⁱ(G, M)` is Mathlib's
+  `continuousCohomology i (TauCeti.ofDiscreteModule k G M)`, an object of `TopModuleCat k`. Selmer
+  groups and local conditions are `k`-subspaces of it, and every dimension `hⁱ` is
+  `Module.finrank k` of it. Continuous cocycles and coboundaries `TauCeti.ContCohomology.Z1`, `B1`
+  and their quotient `H1`, in `TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`,
+  are its explicit presentation in degree one, compared with it by
+  `TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete`. They are used where a cocycle is the
+  content of a statement: first-order lifts and the framed tangent subspaces `L¹_v ⊆ Z¹`. `B1` is
+  the algebraic range of the differential; its inclusion in continuous cocycles uses continuity of
+  the action.
 - **Profinite generation** (Tau Ceti library). At the pins: `TauCeti.IsTopologicallyFinitelyGenerated`,
   `TauCeti.IsTopologicallyFinitelyGenerated.finite_monoidHom_isOpen_ker` (finitely many
   homomorphisms with open kernel to a fixed finite group) and `TauCeti.maximalProPQuotient`; also
@@ -2013,7 +2258,10 @@ the anchor by which other roadmaps cite it.
 
 - **Tangent spaces of the lifting and deformation functors.** For
   `k[ε] = k[X]/(X²)`, `f ↦ (1 + εf)ρ̄` identifies `Z¹(G, ad ρ̄)` with `Lift_ρ̄(k[ε])`, strict
-  equivalence changes cocycles by coboundaries so that `Def_ρ̄(k[ε]) ≅ H¹(G, ad ρ̄)`, the stabiliser of
+  equivalence changes cocycles by coboundaries so that `Def_ρ̄(k[ε]) ≅ H¹(G, ad ρ̄)` (here `Z¹` is
+  the explicit `TauCeti.ContCohomology.Z1`, and the class of a cocycle in
+  `continuousCohomology 1` is its image under `TauCeti.ContCohomology.H1pi` followed by
+  `TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete`), the stabiliser of
   a framed lift is `1 + ε H⁰(G, ad ρ̄)`, and fixed determinant corresponds to trace-zero cocycles
   modulo the boundary of the trace sequence: ArithmeticGaloisDuality §D8.1, *First-order Galois cocycle
   comparison* and *Trace-zero adjoint duality without division by n*, and
@@ -2074,8 +2322,8 @@ continuity of matrix multiplication and of entrywise maps (`Continuous.matrix_mu
 `Continuous.matrix_map`); `MulAction.orbitRel` and its quotient; `IsLocalRing`,
 `IsLocalRing.maximalIdeal` and `IsLocalRing.ResidueField`; `IsArtinianRing`, `IsNoetherianRing`;
 `IsAdicComplete`; `MvPowerSeries` and `PowerSeries`; `Algebra.FormallySmooth`; `DualNumber`;
-`OpenSubgroup`, `ProfiniteGrp`, `ContinuousMonoidHom`; module bases, quotients and finite-rank
-formulas. A Mathlib carrier is only a carrier: none of the deformation theorems follows from a
+`OpenSubgroup`, `ProfiniteGrp`, `ContinuousMonoidHom`; `TopRep`, `TopModuleCat` and
+`continuousCohomology`; module bases, quotients and finite-rank formulas. A Mathlib carrier is only a carrier: none of the deformation theorems follows from a
 carrier's name.
 
 ### From Tau Ceti
@@ -2084,20 +2332,38 @@ The library pin is `a91d3aafa8cd3e6bc33dfde0d7677ed0f1625039`. These are library
 contracts; the subsequent roadmap contracts specify the mathematical interfaces consumed from their
 named sections.
 
-- `TauCeti.RepresentationTheory.CharacterTwist` supplies `Representation.charTwist` for a monoid
+- `TauCeti.RepresentationTheory.Character.Twist` supplies `Representation.charTwist` for a monoid
   acting on a module over a commutative semiring: `g` acts by `χ(g) • ρ(g)`. Its API includes
   `Representation.charTwist_one`, `Representation.charTwist_charTwist`,
   `Representation.tprodEquivCharTwist` and, over a field,
   `Representation.isIrreducible_charTwist_iff`. ArithmeticGaloisRepresentations §1.2 supplies
   the continuous-representation packaging. Target 4.4 supplies the comparison with the matrix
   adapter and its compatibility with deformation problems, determinants and representing rings.
+- `TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic` supplies
+  `TauCeti.ofDiscreteModule`, and Mathlib's `continuousCohomology` applied to
+  `TauCeti.ofDiscreteModule k G M` is the cohomology of this roadmap. It is an object of
+  `TopModuleCat k`, and its `k`-module structure is the one in which local conditions and Selmer
+  groups are subspaces and dimensions are `Module.finrank k`. In
+  `TauCeti.RepresentationTheory.Homological.ContCohomology.RestrictScalars`,
+  `TauCeti.ContCohomology.restrictScalarsIntIso` identifies its underlying additive group with the
+  continuous cohomology of the underlying `ℤ`-representation, so finiteness and cardinality do not
+  depend on the coefficient ring.
 - `TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree` supplies
-  `TauCeti.ContCohomology.Z1`, `B1` and `H1`. For a topological monoid acting continuously on a
-  topological additive group, `Z1` consists of continuous cocycles, `B1` is the range of the degree-zero
-  differential, and `B1_le_Z1` supplies the inclusion required for `H1 = Z1/B1`. Use the quotient
-  as an additive group; its pointwise quotient topology is not the intended topology of continuous
-  cohomology.
-- `TauCeti.Topology.Algebra.Group.Generation` supplies
+  `TauCeti.ContCohomology.Z1`, `B1` and `H1`, the explicit presentation in degree one. For a
+  topological monoid acting continuously on a topological additive group, `Z1` consists of
+  continuous cocycles, `B1` is the range of the degree-zero differential, and `B1_le_Z1` supplies
+  the inclusion required for `H1 = Z1/B1`. In
+  `TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison`,
+  `TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete` is an additive equivalence from `H1` to
+  `continuousCohomology 1` of a discrete object with continuous action, natural in compatible
+  pairs (`TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete_map`); applied to the equivariant
+  endomorphism `r • ·`, the naturality, with the `k`-linearity of the functor
+  (`TauCeti.ContinuousCohomology.continuousCohomologyFunctor_linear`, in
+  `TauCeti/RepresentationTheory/Homological/ContCohomology/Additive.lean`), makes the class map
+  `Z1 → continuousCohomology 1` `k`-linear for the pointwise action on cocycles. `H1` itself is used as an additive group only:
+  dimensions are never read from it, and its pointwise quotient topology is not the intended
+  topology of continuous cohomology.
+- `TauCeti.Topology.Algebra.Group.Generation.Basic` supplies
   `TauCeti.IsTopologicallyFinitelyGenerated`,
   `TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup` and
   `TauCeti.IsTopologicallyFinitelyGenerated.finite_monoidHom_isOpen_ker`. The open-subgroup statement
@@ -2129,6 +2395,14 @@ named sections.
   `of`. For profinite `Γ` and compact adic `𝒪`, use its inverse-limit topology. This is the carrier
   denoted `𝒪⟦Γ⟧`; the universal character property is the deformation-theoretic target of
   LocalGaloisDeformationRings §F.2.4.
+- `TauCeti.NumberTheory.LocalField.DeepUnits.Basic` supplies `TauCeti.deepUnitExpLogEquiv`: for a
+  finite extension `K` of `ℚ_p` with absolute ramification index `e` and a depth `i` with
+  `(p − 1)i > e`, the `p`-adic logarithm is an isomorphism of topological groups from
+  `1 + 𝔪_K^i` onto the additive group `𝔪_K^i`, with inverse the exponential.
+  `TauCeti.NumberTheory.LocalField.DeepUnits.Coordinates` supplies
+  `TauCeti.deepUnitEquivPiPadicInt`, its composite with the coordinates of a `ℤ_p`-basis of
+  `𝔪_K^i`, an isomorphism of topological `ℤ_p`-modules onto `ℤ_p^ι`. Target 8.8 uses them for the
+  `ℤ_p`-rank of the local units.
 
 ### From TauCetiRoadmap.IntegralHeckeAndGaloisDeterminants
 
@@ -2150,6 +2424,16 @@ every finite extension of the local field. The selection theorem 5.7 uses Chebot
 and its discard of primes of higher residue degree; it does not develop a second density theory.
 Target 4.6 completes the affine quotients of `ModularCurves` 0C at the given local points; the
 quotient construction itself is not rebuilt.
+
+Target 8.8 uses ClassFieldTheory Layer 7 (the local Artin map on units and inertia, and conductor
+exponents through the upper ramification filtration) and Layers 11–12 (the global Artin map and its
+local factors), with the ray class groups of GlobalNumberFields (below), to bound abelian pro-`p`
+extensions with tame ramification at finitely many places.
+
+### From TauCetiRoadmap.GlobalNumberFields
+
+Target 8.8 uses the ray class group of a modulus and its finiteness (GlobalNumberFields Layer 2) and
+the surjection of Layer 7 from the idele class group onto it, whose kernel is the ray subgroup.
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations, ArithmeticGaloisDuality and SelmerIwasawaCohomology
 

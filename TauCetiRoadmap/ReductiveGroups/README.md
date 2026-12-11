@@ -119,10 +119,16 @@ extension. Layer 9D owns the relative forms of these results over an arbitrary a
 `S = Spec R`, groups of multiplicative type there included. Cartier duality of finite locally
 free commutative group schemes belongs to ModularCurves §0B and is distinct from the character
 duality of diagonalizable groups. The generic isometry subgroup is
-`TauCeti.BilinForm.isometryGroup`;
+`LinearMap.isometryGroup`;
 Layer 9A specializes it to the ADE lattice and constructs the new lift action.
 The generic finite-index induction dimension formula is `TauCeti.finrank_indFDRep`;
 Layer 7c uses its complex specialization.
+§10A.2 owns the integration equivalence for split connected reductive groups over a field: rational
+`G`-modules are locally finite `Dist(G)`-`T`-modules, monoidally and symmetrically, and, for `G`
+semisimple simply connected, locally finite `Dist(G)`-modules. Quantum groups, including the
+specialization of Lusztig's `U_A` at `v = 1` and its type-1 modules, are not targets here:
+QuantumGroupsAtRootsOfUnity Layer 1 owns the identification of type-1 modules at `q = 1` with
+rational `G`-modules, for every root datum, from §10A.2 and QuantumEnvelopingAlgebras 3.3.
 
 The embedding theorem and the matrix-coefficient criterion for faithfulness of a
 finite-dimensional comodule, the fppf homogeneous quotient sheaf of an affine group by a
@@ -274,6 +280,12 @@ prove them equivalent** rather than committing.
   finite subcomodule whose coefficients generate a finite-type algebra-coalgebra over a
   field. The remaining Layer 1 targets are the rational-representation/comodule dictionary
   and the Tannakian transport.
+- `TauCeti.FGComoduleCat` (`TauCeti/Algebra/Coalgebra/Comodule/Finite/Basic.lean`), the category
+  of finitely generated comodules, with `TauCeti.FGComoduleCat.instMonoidalCategory`
+  (`Monoidal.lean`), over a commutative bialgebra `TauCeti.FGComoduleCat.instSymmetricCategory`
+  (`Symmetric.lean`) and, over a field and a commutative Hopf algebra,
+  `TauCeti.FGComoduleCat.instRigidCategory` (`Rigid.lean`). §10A.2
+  consumes these as the target of the integration equivalence.
 - **Embedding theorem and faithfulness.**
   `TauCeti/Algebra/AlgebraicGroup/Representation/Embedding.lean` proves
   `TauCeti.Comodule.exists_coordinateBialgHom_surjective`: for a field `k` and a commutative
@@ -604,7 +616,7 @@ prove them equivalent** rather than committing.
   over a finite separable extension. They also do not package the character functor as one
   equivalence over every field. These are Layer 4's targets.
 
-- **Cofree comodules.** `TauCeti/Algebra/Coalgebra/Comodule/Cofree.lean` supplies
+- **Cofree comodules.** `TauCeti/Algebra/Coalgebra/Comodule/Cofree/Basic.lean` supplies
   `TauCeti.Comodule.cofree`, `TauCeti.Comodule.Hom.cofreeUnit`,
   `TauCeti.Comodule.Hom.cofreeEquiv` and `TauCeti.ComoduleCat.cofree` over a
   commutative ring. `Comodule/Abelian.lean` supplies the abelian category and exact
@@ -618,7 +630,7 @@ prove them equivalent** rather than committing.
   `TauCeti.Comodule.pointsRepresentation` of the convolution monoid of points over a
   bialgebra; `TauCeti/Algebra/AlgebraicGroup/Representation/PointsAction/Basic.lean` supplies
   `TauCeti.Comodule.pointsAction`, the action by automorphisms over a Hopf algebra.
-  `TauCeti/Algebra/Coalgebra/Comodule/Induced.lean` supplies, for a coalgebra map
+  `TauCeti/Algebra/Coalgebra/Comodule/Induced/Basic.lean` supplies, for a coalgebra map
   `f : C →ₗc[R] D` over a commutative ring with `C` flat, the induced comodule
   `TauCeti.Comodule.induced`, Frobenius reciprocity `TauCeti.Comodule.inducedEquiv`, natural
   in both variables (`TauCeti.Comodule.inducedEquiv_comp`,
@@ -1264,7 +1276,7 @@ closed immersion of a reductive group, and
 invariants, and `TauCeti.HopfIdeal.fppfHomogeneousQuotientBaseChangeIso`
 (`Homogeneous/BaseChange.lean`) identifies the quotient after any field extension `K/k` with
 `Spec (K ⊗[k] O(G)^N)`. Use
-`TauCeti.BilinForm.isometryGroup` and `TauCeti.BilinForm.mem_isometryGroup_iff`
+`LinearMap.isometryGroup` and `LinearMap.mem_isometryGroup_iff`
 from `TauCeti/LinearAlgebra/BilinearForm/Isometry.lean` for the subgroup of linear
 automorphisms preserving a bilinear form. No definiteness or ADE hypothesis is
 needed to construct that subgroup.
@@ -1701,6 +1713,27 @@ and tangent dimensions, not for constructing the tangent Lie algebra.
   and the pinned geometrically reduced case; Layer 1's faithful representations (the quotient
   is constructed inside a representation); SchemeAndStackFoundations §§1.13–1.15 for torsors;
   ModularCurves §0E's affine faithfully flat descent for the base-change statement.
+- **Takeuchi correspondence:** for a commutative Hopf algebra `A = O(G)` of finite type over a
+  field, `B ↦ A·B⁺` (with `B⁺ = B ∩ ker ε`; the pinned
+  `TauCeti.CommHopfAlgCat.kernelHopfIdeal (hopfSubalgebraι hB)`, normal by
+  `isNormal_kernelHopfIdeal`) and `I ↦ A^{co A/I}` (`TauCeti.HopfIdeal.coinvariants`, a Hopf
+  subalgebra by `IsNormal.isHopfSubalgebra_coinvariants`) form a Galois connection between Hopf
+  subalgebras and normal Hopf ideals, both ordered by inclusion: `A·B⁺ ≤ I ↔ B ≤ A^{co A/I}` is
+  the pinned `TauCeti.HopfIdeal.forall_hom_mem_coinvariants_iff` for the inclusion of `B`. Package
+  it, and prove it is an order isomorphism (Takeuchi 1972, Theorem 4.3, p. 261):
+  `kernelHopfIdeal_coinvariantsι` and `coinvariants_kernelHopfIdeal_hopfSubalgebraι`.
+  Geometrically it is the order-reversing bijection between normal closed subgroups and quotients
+  of `G`. *Route:* the first identity is the scheme kernel of `q` in the quotient item above; for
+  geometrically reduced `A` it is the pinned
+  `TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq`. The second is faithfully flat
+  descent along `B → A`, the pinned `TauCeti.CommHopfAlgCat.coinvariants_kernelHopfIdeal_eq_range`
+  for the inclusion of `B`, whose range is `B`. It uses that `A` is faithfully flat over every
+  Hopf subalgebra (Takeuchi 1972, Theorem 3.1, p. 253); for a finitely generated one this is
+  Milne, Theorem 3.31, p. 73, which the monomorphism item above also needs. *Needs:* this
+  section's quotient and monomorphism items. *Checks:* `I = 0 ↔ B = k`; `I = A⁺ ↔ B = A`;
+  for `μ_p ⊂ μ_{p²}`, `I = (t^p − 1) ↔ B = k[t^p]`. Normality is needed: for the constant group
+  `S₃` and the non-normal `⟨(12)⟩`, the coinvariants are the 3-dimensional algebra of functions on
+  `S₃/⟨(12)⟩`, which is not a Hopf subalgebra, since `S₃` has no normal subgroup of order 2.
 - **Identity component `G°` and component group `π₀(G)`:** `G°` is the connected
   component of the identity; it is an open and closed normal subgroup scheme with the
   inherited scheme structure, its formation commutes
@@ -2520,7 +2553,7 @@ of `GLₙ(ℂ)`, so that the two analytic maps are inverse; contractibility and 
 connectedness of `U⁺(ℂ)` are the pinned theorem above applied to the realization. This uses no
 Bruhat, Iwasawa or highest-weight classification theorem. Do not use this characteristic-zero
 argument for arbitrary unipotent groups in characteristic `p`.
-*Needs:* Layers 2–5; `TauCeti.smoothCommHopfAlgProperty_of_charZero`; Mathlib `IsNilpotent.exp`
+*Needs:* Layers 0, 2, 3, 4 and 5; §§3A.5c and 3A.5e (complex points and the complex Lie group `G(ℂ)`); `TauCeti.smoothCommHopfAlgProperty_of_charZero`; Mathlib `IsNilpotent.exp`
 and `IsNilpotent.exp_add_of_commute`; Tau Ceti's `IsNilpotent.log`,
 `TauCeti.UpperUnitriangular.expCoordinateEquiv` and the unipotent
 matrix-group theorems of the supplier contracts.
@@ -2541,7 +2574,7 @@ matrix-group theorems of the supplier contracts.
 
 ### Dependencies
 
-Layers 2–5; the supplied characteristic-zero smoothness theorem; Mathlib's finite
+Layers 0, 2, 3, 4 and 5; §§3A.5c and 3A.5e for the complex points; the supplied characteristic-zero smoothness theorem; Mathlib's finite
 exponential of a nilpotent element; Tau Ceti's finite logarithm, exponential coordinates on
 `Uₙ` and the unipotent matrix-group theorems (supplier contracts).
 
@@ -3126,7 +3159,7 @@ the supplier contracts.
 
 ### Dependencies
 
-Layers 2–5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Layer 7C for the
+Layers 2, 3, 4 and 5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Layer 7C for the
 ordered coordinates of the cells; Tau Ceti's Tits systems, normalizer points and finite root-system API and Weyl Coxeter presentation (supplier contracts); Tau Ceti's Lie–Kolchin theorem and its Borel, reductive and dynamic interfaces; Mathlib's root pairings
 and Coxeter groups.
 
@@ -3330,7 +3363,7 @@ point map with this construction.
 
 ### Dependencies
 
-Layers 0 and 3 for the point comparison and subgroup hypotheses; the pinned closed orbits of Layer 3A and SchemeAndStackFoundations §0.7 for
+Layers 0 and 3 for the point comparison and subgroup hypotheses; the pinned closed orbits of §3A.4 and SchemeAndStackFoundations §0.7 for
 the proof of Lang's theorem; Layer 7 for the reductive examples.
 
 ## Layer 7b: algebraic parabolics and Levi intersections
@@ -4017,7 +4050,7 @@ algebra by its Killing-semisimple part.
      algebra of 9A.1.
 
    **9A.1a-L. The group of all kernel-fixing ADE cover lifts.**
-   On the ordered cover of 9A.1a, let A be `TauCeti.BilinForm.isometryGroup` of the integral
+   On the ordered cover of 9A.1a, let A be `LinearMap.isometryGroup` of the integral
    lattice form. Pinned and consumed (supplier contracts): the faithful permutation action of the
    isometries on the norm-two shell (`Matrix.normTwoShellPermHom_injective`) and finiteness of the
    isometry group for positive definite B with diagonal 2
@@ -5414,7 +5447,7 @@ precede §9B, §§9B.5–9B.8 follow §§9B.1–9B.4 in order, and §9B precedes
   are distinguished by their full lattices. *Needs:*
   Layer 7's root data; §§8.1–8.2's split data and pinnings; for the central kernels `D_S(M)`, the
   pinned `TauCeti.DiagonalizableGroup.groupScheme` and this layer's multiplicative-type theory
-  over `S` (below); Layer 9's split models; Tau Ceti's `TauCeti.existsUnique_dynkinType`,
+  over `S` (below); §§9B, 9B.0, 9B.2 and 9B.3 for the split models over `ℤ`, their central quotients and pinned comparison; Tau Ceti's `TauCeti.existsUnique_dynkinType`,
   `TauCeti.HasCartanType.of_base` and `TauCeti.nonempty_equiv_of_hasCartanType` for the
   Dynkin classification.
 - **Relative reductive groups over an arbitrary affine base.** For `S=Spec R`, `R`
@@ -5528,9 +5561,9 @@ precede §9B, §§9B.5–9B.8 follow §§9B.1–9B.4 in order, and §9B precedes
   Theorem 5.3.1, pp. 160–161, for the derived group; Theorems 3.2.6 and 5.2.11, pp. 94–95 and
   157–158, for the schemes of maximal tori and of Borels;
   Theorems 6.1.16–6.1.17, pp. 196–197, for the relative isogeny and isomorphism theorems.)
-  *Needs:* Layer 0's dictionaries and base change; Layers 3–4 for the field-level
+  *Needs:* Layer 0's dictionaries and base change; Layers 3 and 4 for the field-level
   comparisons; Layers 5–7 for the geometric radicals, the reductivity predicate over fields and
-  root-datum extraction on the fibres; Layer 9's split integral models;
+  root-datum extraction on the fibres; §§9B and 9B.0–9B.4 for the split integral models;
   SchemeAndStackFoundations §0.9 for the finite-presentation comparison, §1.1 for descent and
   gluing along open covers, §§1.13–1.16 and ModularCurves §0E. For the multiplicative-type
   theory over `S`: the pinned
@@ -5659,7 +5692,7 @@ precede §9B, §§9B.5–9B.8 follow §§9B.1–9B.4 in order, and §9B precedes
 
 ### Dependencies
 
-Layers 0, 3, 4, 5, 6, 7, 8.1–8.2 and 9; Tau Ceti's Cartan–Killing classification and numbered root data (supplier contracts); SchemeAndStackFoundations §§0.9, 1.1 and
+Layers 0, 3, 4, 5, 6, 7 and 8.1–8.2; §§9B and 9B.0–9B.4; Tau Ceti's Cartan–Killing classification and numbered root data (supplier contracts); SchemeAndStackFoundations §§0.9, 1.1 and
 1.13–1.16; ModularCurves §0E; EtaleCohomologyFoundations F.0.1–F.0.2; Tau Ceti's diagonalizable
 group schemes and multiplicative-type theory, pseudo-reductive theory and Weil restriction of
 `𝔾_m` (supplier contracts).
@@ -5794,6 +5827,83 @@ are applications in SchubertGeometry, not premises of distributions or integrati
   weights 1, 2 and 3 by binom(0,2)=0, binom(1,2)=0 and binom(2,2)=1.
 - The zero module contracts to zero; Frobenius pullback of the weight −1 line
   has weight −p and contracts back to weight −1, including its torus action.
+
+##### 10A.2 The integration equivalence: rational modules as `Dist(G)`-`T`-modules
+
+Let `G` be a split connected reductive group over a field `k`, built in §9B from its root datum
+`(X, Y)`, with split maximal torus `T` and `Dist(G) = k ⊗_ℤ U_ℤ` (§9C). A **`Dist(G)`-`T`-module**
+is a `Dist(G)`-module `M` with a rational `T`-module structure, that is an `X`-grading
+`M = ⊕_(λ∈X) M_λ` (§10A), such that (i) the two `Dist(T)`-actions agree: `binom(H_y, n)` acts on
+`M_λ` by `binom(⟨λ, y⟩, n)`; and (ii) `E_α^(n) M_λ ⊆ M_(λ+nα)` for every root `α` and `n ∈ ℕ`
+(the infinitesimal form of `t(μ m) = (Ad(t)μ)(t m)`). It is locally finite if every element lies
+in a finite-dimensional `Dist(G)`-`T`-submodule. Prove the following, stated as equivalences of
+categories with explicit functors and natural isomorphisms.
+
+1. **Integration.** Differentiation (§10A: `E_α^(n)` is the coefficient of `tⁿ` in the action
+   of `x_α(t)`, `binom(H_y, n)` acts on `M_λ` by `binom(⟨λ, y⟩, n)`, the grading is the `T`-weight
+   decomposition) is an isomorphism of categories from rational `G`-modules (Layer 1's
+   `O(G)`-comodules) to locally finite `Dist(G)`-`T`-modules, commuting with the forgetful functors
+   to `k`-vector spaces; it restricts to an equivalence of finite-dimensional comodules
+   `TauCeti.FGComoduleCat k O(G)` with finite-dimensional `Dist(G)`-`T`-modules. Faithfulness
+   and fullness: a linear map between `G`-modules commuting with `Dist(G)` and `T` commutes with
+   the coactions of `T` and of every `U_α`, because `Dist(G)`-`T`-submodules are `T`-submodules and
+   `U_α`-submodules; hence it commutes with the coaction restricted to the big cell
+   `Ω = U⁻TU⁺` of §9B.1, and `O(G) → O(Ω)` is injective (`G` is integral and `Ω` is a nonempty
+   open), so it is a comodule map. Essential surjectivity: by local finiteness reduce to a
+   finite-dimensional `Dist(G)`-`T`-module `M`. Only finitely many `E_α^(n)` act nontrivially on
+   `M`, so the `U_α`-coactions `m ↦ Σ_n E_α^(n) m ⊗ sⁿ` (`s` the coordinate of `x_α`) and the
+   `T`-coaction are defined; their ordered products along §9B.1's chart `U⁻ × T × U⁺ ≅ Ω` give a
+   map `ρ_Ω : M → M ⊗ O(Ω)`. On the open `V ⊆ Ω × Ω` of pairs whose product lies in `Ω`, where
+   §9B.1 gives the group law in chart coordinates, the two sides of the comodule identity are
+   regular functions on an integral scheme containing `(1, 1)` with the same pairing against
+   `Dist(G × G) = Dist(G) ⊗ Dist(G)` (the given action is an action, condition (ii) holds, and
+   §9C's pairing of `Dist(G)` with `O(G)` is a Hopf pairing), so they agree: a function on an
+   integral noetherian scheme killed by all distributions at a point lies in `⋂ mⁿ = 0`. The
+   multiplication `Ω × Ω → G` is smooth and surjective (`gΩ⁻¹ ∩ Ω` is a nonempty open of every
+   geometric fibre), and `ρ_Ω(a)ρ_Ω(b)` depends only on `ab` (an identity of regular functions on
+   an integral scheme that holds on a nonempty open, by the identity on `V`), so `ρ_Ω` descends
+   to a `G`-coaction whose differential is the given action. This is §10A's integration
+   interface made into an equivalence (Jantzen 2003, Part II, 1.20; 1.19 for the toral action).
+2. **Monoidal, rigid and symmetric.** The evaluation pairing `Dist(G) ⊗ O(G) → k` (distributions
+   are functionals on `O(G)` supported at the identity, §9C) is a Hopf pairing: the product of
+   `Dist(G)` is dual to the coproduct of `O(G)`, the coproduct of `Dist(G)` dual to the product,
+   and the antipodes and counits correspond. Hence the differentiated action on `M ⊗ N` is the
+   action through `Δ` of `Dist(G)` with the tensor grading, on `M*` it is through the antipode
+   with the negated grading, and on `k` through the counit with weight `0`. So the equivalence of
+   item 1 is strong monoidal with identity structure maps over the forgetful functors, preserves
+   duals, and is symmetric: `Dist(G)` is cocommutative, the symmetric structure on
+   `Dist(G)`-`T`-modules is the flip, and it matches `TauCeti.FGComoduleCat.instSymmetricCategory`.
+3. **Semisimple simply connected groups.** If `G` is semisimple and simply connected (`X` is the
+   weight lattice, `Y = Q^∨`), every locally finite `Dist(G)`-module carries a unique compatible
+   `X`-grading, so rational `G`-modules are equivalent, monoidally and symmetrically, to locally
+   finite `Dist(G)`-modules (Jantzen 2003, Part II, 1.20). Route: on a finite-dimensional
+   `Dist(G)`-module each `Dist(SL₂)` attached to a simple root (§9B) acts locally finitely, and its
+   `binom(H_i, n)` act semisimply with integral eigenvalue sequences (rank one, from the
+   `E^(n)`/`F^(n)` relations of 9A); as the `H_i` are a basis of `Y`, the joint eigenspaces give the
+   grading by `X = Hom(Y, ℤ)`. For `G` not simply connected the grading is extra data (Checks).
+
+The equivalences hold over every field and in every characteristic; in characteristic `0`,
+`Dist(G) = U(Lie G)` and item 3 is the classical integration of finite-dimensional modules of a
+semisimple Lie algebra.
+
+*Needs:* Layer 1's comodules; §9A's Kostant form and basis; §9B's root subgroups and §9B.1's big
+cell with the group law in chart coordinates; §9C's distributions and the
+identification `k ⊗ U_ℤ ≅ Dist(G)`; §10A's weight decomposition, differentiation and integration
+interface; Tau Ceti `TauCeti.FGComoduleCat` with its monoidal, rigid and symmetric structure.
+
+**Checks.**
+- The `T`-structure is needed for `G = 𝔾_m`: §10A's Check gives a one-dimensional locally finite
+  `Dist(𝔾_m)`-module over a field of characteristic `2` that is the differential of no rational
+  character.
+- It is needed for semisimple groups that are not simply connected: in characteristic `0`,
+  `Dist(SL₂) → Dist(PGL₂)` is an isomorphism (§9C: the kernel `μ₂` has invertible order), so the
+  standard module of `SL₂` is a locally finite `Dist(PGL₂)`-module; its `H`-eigenvalues are the
+  weights `±α/2 ∉ X(PGL₂) = ℤα`, so it admits no compatible `X`-grading and is not a
+  `PGL₂`-module.
+- `SL₂`, standard module `k²` in every characteristic: `E = E^(1)` acts by `E₁₂`, `E^(n)` by `0`
+  for `n ≥ 2`, `binom(H, n)` by `binom(±1, n)` on the weight vectors `e₀`, `e₁`; on `k² ⊗ k²` the
+  action of `E^(2)` through the coproduct is `E ⊗ E`, which sends `e₁ ⊗ e₁` to `e₀ ⊗ e₀`, matching
+  the coefficient of `t²` in `x_α(t)^(⊗2)`.
 
 #### 10B. Induction, Weyl modules and simple heads
 
@@ -6663,6 +6773,12 @@ identification.
 The rational-cohomology and cotensor-induction interfaces of Layer 1.1 are outputs
 for IntegralHeckeAndGaloisDeterminants §0.7.
 
+The integration equivalence of §10A.2 (items 1 and 2) is consumed by QuantumGroupsAtRootsOfUnity
+Layer 1, which combines it with QuantumEnvelopingAlgebras 3.3 and 4.2 to identify, for every root
+datum, the finite-dimensional type-1 modules at `q = 1` (and, by the sign comparison of
+QuantumEnvelopingAlgebras 5.3, at `q = −1`) with rational modules of the split reductive group of
+the same root datum, and the specialized Weyl lattices with the Weyl modules of §10B.
+
 The classical group schemes of §§9B.5–9B.8 are consumed by the automorphic roadmaps that need
 split `Sp`, `SO` and `GSpin` with explicit tori, Borels and root data:
 AutomorphicLFunctionsAndLocalFactorsPartII §0.0 (`GSpin_c` with its central cocharacter `ε₀∨`,
@@ -6724,6 +6840,9 @@ sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be 
   arXiv math/0409205v2, §§1.1–1.2, pp. 4–5, and p. 69.
 - R. H. Fox and L. Neuwirth, *The braid groups*, Math. Scand. 10 (1962), 119–126; E. Fadell
   and L. Neuwirth, *Configuration spaces*, Math. Scand. 10 (1962), 111–118, §II.
+- M. Takeuchi, *A correspondence between Hopf ideals and sub-Hopf algebras*, Manuscripta Math.
+  **7** (1972), 251–270: Theorem 3.1, p. 253, for faithful flatness over every Hopf subalgebra;
+  Corollary 3.10, p. 259, and Lemma 4.4 and Theorem 4.3, p. 261, for the correspondence.
 - W. C. Waterhouse, *Introduction to Affine Group Schemes*, Graduate Texts in Mathematics,
   Springer (1979): Hopf algebras, comodules, closed subgroups, the unipotent radical; Chapters
   1–3, pp. 3–27, for affine group schemes as representable functors and Hopf algebras and for
@@ -6744,7 +6863,10 @@ sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be 
 - S. Riche, [*Lectures on modular representation theory of reductive algebraic groups*](https://riche.perso.math.cnrs.fr/curso-riche-total.pdf),
   Chapter 1, §2.9.1, p. 50, and Remark 1.23, p. 27.
 - J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed. (2003),
-  Part II, §§3.18–3.19, for the algebraic Steinberg module.
+  Part II, §§3.18–3.19, for the algebraic Steinberg module; Part II, 1.12 (`Dist(G)` and its
+  triangular basis), 1.19 (the action of `Dist(T)` on weight spaces) and 1.20 (`G`-modules as
+  locally finite `Dist(G)`-`T`-modules, and as locally finite `Dist(G)`-modules for `G`
+  semisimple simply connected), for §10A.2.
   For Layer 1.1, *Representations of Algebraic Groups I*, SFB/MPI 85-9 (1985),
   §§3.3–3.9 and 4.2–4.16, pp. 52–60 and 69–79a,
   [institutional preprint](https://archive.mpim-bonn.mpg.de/id/eprint/607/1/preprint_1985_9.pdf);

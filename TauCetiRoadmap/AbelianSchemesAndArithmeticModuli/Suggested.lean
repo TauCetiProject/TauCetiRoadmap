@@ -1,7 +1,8 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Basic
+import TauCeti.AlgebraicGeometry.AbelianScheme.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
-import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny
+import TauCeti.AlgebraicGeometry.AbelianVariety.Isogeny.Basic
 import TauCeti.AlgebraicGeometry.AbelianVariety.Product
 import TauCeti.Algebra.Module.Torsion.TateModule
 
@@ -20,10 +21,18 @@ of the geometric Tate module (A4), and Poincaré complete reducibility, finite-r
 their Tate-module comparison, internal positive square roots and the real positive-involution
 normal form for algebras with a positive trace, and normal-base extension of Hom (A6).
 
-The relative carrier is a proper smooth group object in Mathlib's `Over S` with geometrically
-connected fibres. Field statements use Tau Ceti's `AbelianVariety`, its additive endomorphism ring
-and its Tate module of the actual geometric point group. Degrees are finite-flat ranks, including
-inseparable degree.
+The relative carrier is Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianScheme`, a proper smooth
+group object in Mathlib's `Over S` with geometrically connected fibres. Field statements use Tau
+Ceti's `AbelianVariety`, its additive endomorphism ring and its Tate module of the actual geometric
+point group. Degrees are finite-flat ranks, including inseparable degree.
+
+The Tau Ceti results on that carrier which README A1.2 and A1.9 use belong to Tau Ceti's namespace
+and are not declared here: the base change of a homomorphism is its pullback
+(`toOverHom_baseChangeFunctor_map`), base change preserves
+commutativity and acts on endomorphisms by pullback (`isCommMonObj_baseChange`,
+`endBaseChange_apply_asHom_hom_hom_hom`), and the residue-fibre and injectivity criteria for base
+change of A1.9(3) (`eq_of_baseChange_eq_on_connectedComponents`,
+`injective_baseChange_map_of_field`, `baseChangeFunctor_map_injective_of_isIso_app`).
 
 The seesaw and cube statements use Tau Ceti's line-bundle classes; the cube hypothesis retains
 an actual zero rigidification. The quotient statement uses a finite locally free group scheme
@@ -57,6 +66,7 @@ open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory AlgebraicG
   Polynomial
 open scoped CategoryTheory.MonObj TensorProduct Quaternion
   TauCeti.AlgebraicGeometry.AbelianVariety.Hom
+open TauCeti.AlgebraicGeometry (AbelianScheme)
 
 namespace TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
@@ -64,25 +74,7 @@ universe u
 
 /-! ## Layer A0: the carrier -/
 
-/-- An **abelian scheme** over a scheme `S`: a group object in `Over S` whose structure morphism
-is proper and smooth with geometrically connected fibres. No commutativity, dimension or ample line
-bundle is part of the data (README A0.1). -/
-structure AbelianScheme (S : Scheme.{u}) where
-  /-- The underlying group scheme over `S`. -/
-  toOver : Over S
-  /-- The group law. -/
-  grpObj : GrpObj toOver
-  /-- The structure morphism is proper. -/
-  isProper : IsProper toOver.hom
-  /-- The structure morphism is smooth. -/
-  smooth : Smooth toOver.hom
-  /-- The structure morphism has geometrically connected fibres. -/
-  geometricallyConnected : GeometricallyConnected toOver.hom
-
 namespace AbelianScheme
-
-attribute [instance] AbelianScheme.grpObj AbelianScheme.isProper AbelianScheme.smooth
-  AbelianScheme.geometricallyConnected
 
 variable {S : Scheme.{u}}
 
@@ -148,9 +140,9 @@ theorem relativeCube (A : AbelianScheme S)
     let z : X ⟶ A.toOver := snd _ _
     let pb := fun f : X ⟶ A.toOver => TauCeti.AlgebraicGeometry.LineBundleClass.pullback f.left c
     pb (x * y * z) * pb x * pb y * pb z = pb (x * y) * pb (x * z) * pb (y * z) ∧
-      ∀ n : ℤ, TauCeti.AlgebraicGeometry.LineBundleClass.pullback (A.mulBy n).left c =
+      ∀ n : ℤ, TauCeti.AlgebraicGeometry.LineBundleClass.pullback (mulBy A n).left c =
         c ^ (n * (n + 1) / 2) *
-          (TauCeti.AlgebraicGeometry.LineBundleClass.pullback (A.mulBy (-1)).left c) ^
+          (TauCeti.AlgebraicGeometry.LineBundleClass.pullback (mulBy A (-1)).left c) ^
             (n * (n - 1) / 2) := by
   sorry
 
@@ -161,9 +153,9 @@ when `L` is antisymmetric. -/
 theorem torsionRestriction (A : AbelianScheme S)
     (L : TauCeti.AlgebraicGeometry.RigidifiedLineBundle η[A.toOver].left) (n : ℤ) :
     let c := TauCeti.AlgebraicGeometry.LineBundleClass.mk L.lineBundle
-    let c' := TauCeti.AlgebraicGeometry.LineBundleClass.pullback (A.mulBy (-1)).left c
+    let c' := TauCeti.AlgebraicGeometry.LineBundleClass.pullback (mulBy A (-1)).left c
     let m := TauCeti.AlgebraicGeometry.LineBundleClass.pullback
-      (pullback.fst (A.mulBy n).left η[A.toOver].left) c
+      (pullback.fst (mulBy A n).left η[A.toOver].left) c
     m ^ (2 * n ^ 2) = 1 ∧ (c' = c → m ^ (n ^ 2) = 1) ∧ (c' = c⁻¹ → m ^ n = 1) := by
   sorry
 
@@ -196,8 +188,8 @@ def IsAbelianIsogeny {A B : AbelianScheme S} (f : A.toOver ⟶ B.toOver) : Prop 
 dimension `g`, `[n]` is an isogeny of constant rank `|n|^(2g)` (README A3.2). -/
 theorem mulBy_isAbelianIsogeny (A : AbelianScheme S) (g : ℕ)
     [SmoothOfRelativeDimension g A.toOver.hom] (n : ℤ) (hn : n ≠ 0) :
-    IsAbelianIsogeny (A.mulBy n) ∧
-      ∀ x : A.toOver.left, (A.mulBy n).left.finrank x = n.natAbs ^ (2 * g) := by
+    IsAbelianIsogeny (mulBy A n) ∧
+      ∀ x : A.toOver.left, (mulBy A n).left.finrank x = n.natAbs ^ (2 * g) := by
   sorry
 
 end AbelianScheme
@@ -240,7 +232,7 @@ a unique homomorphism `h` (README A3.4). -/
 theorem torsionDivisibility {A B : AbelianScheme S} (n : ℤ) (hn : n ≠ 0)
     (f : A.toOver ⟶ B.toOver) [IsMonHom f] :
     (∀ (T : Over S) (x : T ⟶ A.toOver), x ^ n = 1 → x ≫ f = 1) ↔
-      ∃! h : A.toOver ⟶ B.toOver, IsMonHom h ∧ h ≫ B.mulBy n = f := by
+      ∃! h : A.toOver ⟶ B.toOver, IsMonHom h ∧ h ≫ mulBy B n = f := by
   sorry
 
 end AbelianScheme
