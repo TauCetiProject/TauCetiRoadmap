@@ -4887,6 +4887,11 @@ versions. The G2.1, G2.2, G2.10 and G4.0 carriers below are Tau Ceti's.
   `Quaternion`, `CStarModule`, `WithCStarModule`, `LinearPMap` and the continuous functional
   calculus classes; `EMetricSpace.ofRiemannianMetric` (`Geometry/Manifold/Riemannian/Basic.lean`),
   the extended distance of a Riemannian metric on a T3 manifold, inducing its topology.
+- `SSet.anodyneExtensions_eq_retracts_transfiniteCompositions`
+  (`AlgebraicTopology/SimplicialSet/AnodyneExtensions/Basic.lean`): the anodyne extensions, the
+  maps with the left lifting property against every Kan fibration, are the retracts of
+  transfinite compositions of pushouts of coproducts of horn inclusions, for G2.12's right
+  properness.
 
 ### From Tau Ceti
 
@@ -5027,6 +5032,16 @@ versions. The G2.1, G2.2, G2.10 and G4.0 carriers below are Tau Ceti's.
   (`Geometry/Manifold/VectorBundle/Riemannian/Existence.lean`): a smooth real vector bundle with
   finite-dimensional fibres over a Hausdorff σ-compact manifold with finite-dimensional model has a
   smooth Riemannian metric.
+- Properness for G2.12: Whitehead's theorem
+  `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`
+  (`AlgebraicTopology/Homotopy/Whitehead.lean`), a weak homotopy equivalence between spaces of CW
+  type (`TauCeti.CWType`) is a homotopy equivalence; the covering homotopy extension along a
+  monomorphism A → B, `SSet.exists_lift_cylinder_ι₀_of_mono` for a left fibration and
+  `SSet.exists_lift_cylinder_ι₁_of_mono` for a right fibration
+  (`AlgebraicTopology/SimplicialSet/AnodyneExtensions/Cylinder.lean`): a homotopy B×Δ[1] → Y lifts,
+  extending given compatible lifts on B×{0} (respectively B×{1}) and on A×Δ[1]; and the realization
+  of a simplicial homotopy as a homotopy of realizations, `SSet.Homotopy.toTop`
+  (`AlgebraicTopology/SimplicialSet/PrismRealization.lean`).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
