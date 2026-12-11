@@ -156,7 +156,13 @@ dualized by §5.1.1): a functor `U : E ⥤ C` is a fibered category if and only 
 that is with `G ⋙ U` the forgetful functor of `∫ᶜ F`. The fibers of `U` are small for this choice of universes,
 which is the smallness hypothesis of §5.5.7. Mathlib's `Functor.IsFibered` asks for cartesian lifts in Mathlib's
 sense, closed under composition, which is the existence of strongly cartesian lifts, that is Kerodon's cartesian
-fibrations of categories. -/
+fibrations of categories. Most of this is in Tau Ceti: for a cleavage `L` of a fibered `U`,
+`Functor.Cleavage.fromCoGrothendieck L : ∫ᶜ L.pseudofunctor ⥤ E` is an equivalence of categories whose composite
+with `U` is the forgetful functor (`Functor.Cleavage.fromCoGrothendieck_comp_eq_forget`), and Mathlib's instance
+`IsFibered (Pseudofunctor.CoGrothendieck.forget F)` is the converse for `∫ᶜ F` itself. What this statement adds is
+the isomorphism in place of the equivalence (`fromCoGrothendieck L` is bijective on objects, since an object of
+`∫ᶜ L.pseudofunctor` is a pair `(S, X)` with `U.obj X = S`) and the invariance of `IsFibered` under an isomorphism
+over `C`. -/
 theorem isFibered_iff_exists_coGrothendieck {C : Type u} [Category.{v} C] {E : Type u'} [Category.{v'} E]
     (U : E ⥤ C) :
     U.IsFibered ↔ ∃ (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})

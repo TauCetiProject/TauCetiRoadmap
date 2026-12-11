@@ -1980,11 +1980,12 @@ Vᵒᵖ)` and `∫^C F`. API: compatibility with composition of base changes and
 **5.1.8.** Prove (Kerodon, Prop. 5.6.1.16, tag 025S): for a pseudofunctor `F : LocallyDiscrete C ⥤ᵖ Cat` with
 forgetful functor `U : ∫_C F → C`, a morphism `(f, u) : (C, X) → (D, Y)` of `∫_C F` is `U`-cocartesian (Kerodon,
 Def. 5.0.0.1, tag 01RF; Mathlib's `Functor.IsStronglyCocartesian U f (f, u)`) if and only if `u : F(f)(X) → Y` is
-an isomorphism of `F(D)`. Dually a morphism `(f, u)` of `∫^C F` is cartesian for `∫^C F → C`
-(`Functor.IsStronglyCartesian`) if and only if `u : X → F(f)(Y)` is an isomorphism. The route: if `u` is
-invertible, a morphism `(g ∘ f, w)` factors uniquely through `(f, u)` because `μ_{g,f}(X)⁻¹` and `F(g)(u)` are
-invertible; conversely factor `(f, u)` as `(f, id)` followed by `ι_D(u)` and use that `(f, id)` is cocartesian, so
-`ι_D(u)` is an isomorphism of the fiber and §5.1.6 applies.
+an isomorphism of `F(D)`. The dual statement is Tau Ceti's
+`CategoryTheory.Pseudofunctor.CoGrothendieck.isStronglyCartesian_iff_isIso_fiber`: a morphism `(f, u)` of `∫^C F`
+is strongly cartesian over `f` for `∫^C F → C` (`Functor.IsStronglyCartesian`) if and only if `u : X → F(f)(Y)`
+is an isomorphism. The route: if `u` is invertible, a morphism `(g ∘ f, w)` factors uniquely through `(f, u)`
+because `μ_{g,f}(X)⁻¹` and `F(g)(u)` are invertible; conversely factor `(f, u)` as `(f, id)` followed by `ι_D(u)`
+and use that `(f, id)` is cocartesian, so `ι_D(u)` is an isomorphism of the fiber and §5.1.6 applies.
 
 *Needs:* §5.1.6; Mathlib `CategoryTheory.Functor.IsStronglyCocartesian`, `CategoryTheory.Functor.IsStronglyCartesian`.
 
@@ -2395,6 +2396,19 @@ fibration and an inner covering map, so §5.5.6 gives `F' : N(C) → N^D(Pith(Ca
 `F' = N^D(F)` for a unique strictly unitary pseudofunctor `F` (§1.0.2, §1.0.3; tags 00AU, 00AX), and
 `∫_{N(C)} N^D(F) ≅ N(∫_C F)` by §5.5.4; the nerve is fully faithful.
 
+Most of the cartesian form is in the libraries. For `U` fibered with a cleavage `L` (Tau Ceti
+`CategoryTheory.Functor.IsPreFibered.cleavage`), Tau Ceti's `CategoryTheory.Functor.Cleavage.pseudofunctor` sends `S`
+to the fiber of `U` over `S`, and `CategoryTheory.Functor.Cleavage.fromCoGrothendieck` is a functor from `∫^C` of
+that pseudofunctor to `E` which is an equivalence of categories (its `IsEquivalence` instance) and whose composite
+with `U` is the forgetful functor (`CategoryTheory.Functor.Cleavage.fromCoGrothendieck_comp_eq_forget`); conversely
+`∫^C F → C` is fibered by Mathlib's instance `IsFibered (CoGrothendieck.forget F)`. The cartesian form of this target
+adds two things: the isomorphism in place of the equivalence, which holds because an object of `∫^C` of the
+pseudofunctor of `L` is a pair `(S, X)` with `U(X) = S`, so that `fromCoGrothendieck` is bijective on objects as well
+as fully faithful; and the invariance of `IsFibered` under an isomorphism over `C`. The cocartesian form stated above
+follows from the cartesian one through §5.1.1 and Tau Ceti's opposite duality
+`CategoryTheory.Functor.IsFibered.op_iff_exists_isStronglyCocartesian`: `U.op` is fibered if and only if every
+morphism `U(X) → D` of `C` has a strongly cocartesian lift with source `X`.
+
 In `Suggested.lean`: the cartesian form, with Mathlib's `Functor.IsFibered` and `Pseudofunctor.CoGrothendieck`, as
 `isFibered_iff_exists_coGrothendieck`; the isomorphism over `C` is a pair of mutually inverse functors `G`, `H`
 with `G ⋙ U = Pseudofunctor.CoGrothendieck.forget F`, and the smallness of the fibers is built into the universes.
@@ -2402,14 +2416,23 @@ The cartesian form is the one prototyped because Mathlib has a class for it, `Fu
 form is stated, as in §5.1.9, by the existence of strongly cocartesian lifts (`Functor.IsStronglyCocartesian`).
 
 *Needs:* §1.0.2, §1.0.3, §5.1.1, §5.1.9, §5.5.4, §5.5.6; Part CartesianFibrations §1.3 (tag 01UB); Part
-InfinityCategoryFoundations §5.3 (tag 022G).
+InfinityCategoryFoundations §5.3 (tag 022G); Tau Ceti `CategoryTheory.Functor.IsPreFibered.cleavage`,
+`CategoryTheory.Functor.Cleavage.pseudofunctor`, `CategoryTheory.Functor.Cleavage.fromCoGrothendieck`,
+`CategoryTheory.Functor.Cleavage.fromCoGrothendieck_comp_eq_forget`,
+`CategoryTheory.Functor.IsFibered.op_iff_exists_isStronglyCocartesian`.
 
 **5.5.8.** Prove (Kerodon, Cor. 5.6.5.22, tag 01SZ; HTT, Example 2.1.1.2, p. 56): for a functor `U : E ⥤ C`
 between categories the following are equivalent: (1) `U` is an opfibration in groupoids (tag 015A) and every fiber
 of `U` is a small groupoid; (2) there are a pseudofunctor `F : LocallyDiscrete C ⥤ᵖ Cat` with values in groupoids
 and an isomorphism of categories `∫_C F ≅ E` over `C`. The route: §5.5.7 and the fact that a functor is an
 opfibration in groupoids if and only if it is a cocartesian fibration whose fibers are groupoids (Kerodon, Exercise
-5.0.0.6, tag 023F), which follows from §5.1.8.
+5.0.0.6, tag 023F), which follows from §5.1.8. For the dual statement, about fibrations in groupoids and `∫^C F`,
+Tau Ceti has the two facts it needs beyond §5.5.7: a fibered `U` with a cleavage `L` is fibered in groupoids
+(Tau Ceti's `CategoryTheory.Functor.IsFiberedInGroupoids`) if and only if the pseudofunctor of `L` takes groupoid
+values (`CategoryTheory.Functor.Cleavage.isFiberedInGroupoids_iff_isGroupoid_pseudofunctor_obj`), and `∫^C F → C`
+is fibered in groupoids when every `F(S)` is a groupoid
+(`CategoryTheory.Pseudofunctor.CoGrothendieck.isFiberedInGroupoids_forget`). This target adds the cocartesian form
+and, as §5.5.7 does, the isomorphism in place of the equivalence.
 
 *Needs:* §5.5.7, §5.1.8; Part InfinityCategoryFoundations §4.1 (tag 015A).
 
@@ -2995,9 +3018,12 @@ it exists because `{0} × W₀♮ → (Δ[1])♯ × W₀♮` is marked left anod
 morphism of cocartesian fibrations over `A`. Prove (Cisinski–Nguyen, Prop. 5.6; Cisinski, Prop. 5.3.15): any two
 transports are homotopic relative to `{0} × W₀` over `Δ[1] × A`, so the class of `φ₁` in `π₀ Map♯_A(W₀, W₁)`
 depends only on `W`; `φ₁` is an equivalence of cocartesian fibrations if and only if the classifying map
-`Δ[1] → Fun(A, 𝒬)` of `W` is an isomorphism (Cisinski, Prop. 5.3.16), by §6.2.6 applied to `W_{Δ[1]×{a}}`.
+`Δ[1] → Fun(A, 𝒬)` of `W` is an isomorphism (Cisinski, Prop. 5.3.16), by the pointwise criterion for isomorphisms
+of `Fun(A, 𝒬)`, §6.2.6 applied to `W_{Δ[1]×{a}}`, and the fiberwise criterion for equivalences of cocartesian
+fibrations.
 
-*Needs:* §6.2.6, §6.5.1; Part CartesianFibrations §5.2.
+*Needs:* §6.2.3, §6.2.6, §6.5.1; Part CartesianFibrations §2.3 (tag 028B), §5.2; Part InfinityCategoryFoundations
+§7.2 (tag 01DK).
 
 **6.5.3.** Construct the comparison map (Cisinski–Nguyen, (5.2), 5.7; Cisinski, 5.3.17). Applying §6.5.2 to the
 cocartesian fibration over `Δ[1] × Fun(Δ[1], 𝒬)` classified by evaluation gives a map
@@ -3881,7 +3907,9 @@ Supplied by the libraries and cited, not specified again: bicategories, lax func
 functors and pseudofunctors, `Bicategory.Pith` and the Grothendieck constructions of pseudofunctors (Mathlib);
 slices, coslices and joins of simplicial sets, cores, pinched morphism spaces, cocartesian and cartesian
 fibrations, the simplicial categories `SSet.SpacesΔ` and `SSet.CatInftyΔ`, marked simplicial sets and their
-mapping spaces, pointed simplicial sets (Tau Ceti).
+mapping spaces, pointed simplicial sets, cleavages of fibered categories with their pseudofunctors and the
+equivalence of a fibered category with `∫^C` of that pseudofunctor, the strongly cartesian morphisms of `∫^C F`,
+and categories fibered in groupoids (Tau Ceti).
 
 Boundaries with other Parts:
 
@@ -3918,6 +3946,15 @@ in the base at the level of `hKan`-enriched homotopy categories (Layer 6). The t
 small quasicategories with their core functor spaces, which is the `Cat∞` of GeneralizedCohomology §2.11, by an
 isomorphism acting by `C ↦ Cᵒᵖ` on vertices. Where an equivalence of ∞-categories of fibrations natural in the base
 is meant, the reference is GeneralizedCohomology §2.11.
+
+Boundary with EnhancedDerivedSheaves §E0.5. That section plans, for a locally `u`-small quasicategory `C` (Tau Ceti's
+`SSet.IsLocallySmall`) and an object `x`, the coherent representable `Map_C(x, −)` as a functor into its `Spaces_u`,
+with value at `y` equivalent to `Map_C(x, y)` naturally in `y`, built from the space-valued straightening and Yoneda
+theorem of GeneralizedCohomology §2.11; this roadmap does not restate that target for `Spaces_u`. §5.7.9 is the
+corresponding statement for Kerodon's `𝒮`, which §3.0.1 relates to Tau Ceti's `SSet.spaces`, with corepresentability
+in the sense of §5.7.1. Beyond existence it states the uniqueness of `h^X` up to isomorphism in `Fun(C, 𝒮)` and the
+characterization of corepresentable functors by `C_{X/}` and initial objects (§5.7.6, §5.7.8), and it is proved from
+the classification of left fibrations (§4.3.12) without marked straightening.
 
 Statements outside this roadmap. The equivalences of ∞-categories `Fun(A, QC) ≃ coCart(A)` and
 `Fun(Cᵒᵖ, QC) ≃ Cart(C)` natural in the base, their forms for left and right fibrations, and the existence of small
@@ -4033,6 +4070,18 @@ Paths are relative to `TauCeti/` in the Tau Ceti repository.
   has `n`-simplices the marked maps `Δ[n]^♯ ⊗ X ⟶ Y`.
 - `TauCeti.PointedSSet`, `TauCeti.PointedSSet.enrichedCategory` (`AlgebraicTopology/SimplicialSet/Pointed/`);
   `CategoryTheory.Core.nerveIso` (`AlgebraicTopology/Quasicategory/Core.lean`).
+- `CategoryTheory.Functor.Cleavage`, `CategoryTheory.Functor.IsPreFibered.cleavage`
+  (`CategoryTheory/FiberedCategory/Cleavage.lean`); `CategoryTheory.Functor.Cleavage.pseudofunctor`,
+  `CategoryTheory.Functor.Cleavage.isFiberedInGroupoids_iff_isGroupoid_pseudofunctor_obj`
+  (`…/FiberedCategory/Pseudofunctor.lean`); `CategoryTheory.Functor.Cleavage.fromCoGrothendieck` with its
+  `IsEquivalence` instance, `CategoryTheory.Functor.Cleavage.fromCoGrothendieck_comp_eq_forget`
+  (`…/FiberedCategory/CoGrothendieck/Basic.lean`);
+  `CategoryTheory.Pseudofunctor.CoGrothendieck.isStronglyCartesian_iff_isIso_fiber`
+  (`…/FiberedCategory/CoGrothendieck/Map.lean`); `CategoryTheory.Functor.IsFiberedInGroupoids`
+  (`…/FiberedCategory/Fibered/InGroupoids.lean`),
+  `CategoryTheory.Pseudofunctor.CoGrothendieck.isFiberedInGroupoids_forget` (`…/FiberedCategory/Grothendieck.lean`);
+  `CategoryTheory.Functor.IsFibered.op_iff_exists_isStronglyCocartesian` (`…/FiberedCategory/Opposite.lean`). Used in
+  §5.1.8, §5.5.7 and §5.5.8.
 - Not in either library: the Duskin nerve, ∞-bicategories, the conjugate of a simplicial category, slice and
   coslice simplicial categories, the weighted nerve, twisted arrows.
 - Further declarations used in *Needs:* lines: `CategoryTheory.nerve.cosliceIso`
