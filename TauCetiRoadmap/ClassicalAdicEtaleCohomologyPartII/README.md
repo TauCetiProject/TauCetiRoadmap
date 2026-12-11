@@ -215,7 +215,7 @@ Compatible pairs, rather than arbitrary pairs, are the sections.
 
 Suppose 𝔛 is separated admissible, has smooth pure-d generic fibre and geometrically reduced residue special fibre 𝔛̄=𝔛⊗k. Then ω_𝔛 is reflexive. For every dense formal open 𝔘, ω_𝔛→Glue_𝔘(ω_𝔛) is an isomorphism. More generally, on an admissible formal model with reduced residue special fibre, every coherent reflexive F satisfies F≅Glue_𝔘(F) for every dense formal open 𝔘; this last assertion needs neither smooth generic fibre nor smoothness of 𝔘. (Z Lemmas 2.5.3–2.5.4 and Theorem 2.5.5, pp. 22–24; Z line 987.)
 
-One proof route is as follows. Reduce on formal affines to an algebraic model using refined algebraization (the refined-formal-algebraization contract). Use reflexivity of the scheme canonical sheaf over a valuation ring with geometrically reduced special fibre; its extension beyond Noetherian bases is the valuation-canonical-reflexivity contract. Recover sections from the generic and dense smooth open using the reflexive extension criterion, then complete and glue.
+One proof route is as follows. Reduce on formal affines to an algebraic model using refined algebraization (AdicSpacesPartIII §R2.13). Use reflexivity of the scheme canonical sheaf over a valuation ring with geometrically reduced special fibre; its extension beyond Noetherian bases is the valuation-canonical-reflexivity contract. Recover sections from the generic and dense smooth open using the reflexive extension criterion, then complete and glue.
 
 Reduced residue special fibre is an explicit hypothesis; smooth generic fibre alone does not establish this statement.
 
@@ -225,7 +225,7 @@ Reduced residue special fibre is an explicit hypothesis; smooth generic fibre al
 - On Spf O_C the empty open gives the generic module C, so density cannot be omitted from recovery of O_C.
 - For uv=ϖ the residue fibre has two branches; a dense formal open meets both, excluding an open meeting just one branch.
 
-*Needs:* §1.3; §1.1; §1.2; SchemeAndStackFoundations §0.6 with the valuation-canonical-reflexivity contract; AdicSpacesPartIII §F0.8 and R2.8 with the refined-formal-algebraization contract.
+*Needs:* §1.3; §1.1; §1.2; SchemeAndStackFoundations §0.6 with the valuation-canonical-reflexivity contract; AdicSpacesPartIII §§F0.8, R2.8 and R2.13.
 
 ### 1.5 Traces between formal canonical sheaves
 
@@ -253,7 +253,7 @@ A rig-isomorphism need not induce an isomorphism on the full underived direct im
 
 Let K be algebraically closed, in either characteristic. For a separated qcqs admissible O_K-model 𝔛 with smooth pure-d generic fibre X and geometrically reduced residue special fibre, there is a canonical `s_𝔛:Ωᵈ_{X/K}≅(ω_𝔛)_K` and an identification Ωᵈ_X[d]≅(ω•_𝔛)_K. The bottom identification is independent of algebraization and compatible with proper rig-isomorphisms between models with these hypotheses. The complex comparison is not asserted to be canonical. (Z Theorem 2.7.1, Lemmas 2.7.3, 2.7.5 and Remark 2.7.4, pp. 25–27; Z line 1142.)
 
-One proof route is as follows. Use refined local algebraization (the refined-formal-algebraization contract) for models with geometrically reduced residue special fibre. Apply smooth algebraic duality after inverting ϖ and compare completions. Check independence using algebraization comparisons and the bottom trace for proper rig-isomorphisms.
+One proof route is as follows. Use refined local algebraization (AdicSpacesPartIII §R2.13) for models with geometrically reduced residue special fibre. Apply smooth algebraic duality after inverting ϖ and compare completions. Check independence using algebraization comparisons and the bottom trace for proper rig-isomorphisms.
 
 On the formal torus, s sends the wedge of dlog coordinates to the generic canonical generator.
 
@@ -263,7 +263,7 @@ On the formal torus, s sends the wedge of dlog coordinates to the generic canoni
 - On a smooth one-torus it sends dlog T to the generic canonical generator.
 - For the coordinate change U=T⁻¹, dlog U=−dlog T on both sides.
 
-*Needs:* §1.2; §1.5; AdicSpacesPartIII §F0.8 and R2.8 with the refined-formal-algebraization contract.
+*Needs:* §1.2; §1.5; AdicSpacesPartIII §§F0.8, R2.8 and R2.13.
 
 ### 1.7 Coherent traces on smooth rigid spaces
 
@@ -285,9 +285,9 @@ For a finite étale map of degree r, Tr_f(f^*α)=rα, including r divisible by t
 - For r disjoint copies of X the trace is summation. The pair (1,0) maps to 1.
 - For r≥1 nonzero in K, on the finite étale map T↦Tʳ, Tr(dlog T)=dlog S and Tr(f^*dlog S)=r dlog S, since dlog S=r dlog T. In mixed characteristic at r=p these values are 1 and p, respectively; in characteristic p the map T↦Tᵖ is inseparable and is outside this finite étale Check.
 
-- The reduced-model-cofinality contract requires algebraically closed fraction field. Over K=ℚ_p the ramified point L=K(π), π²=p, has power-bounded ring O_L with residue special fibre 𝔽_p[t]/(t²). By Z Lemma B.7, p.90, Z line 4253, a reduced-special-fibre model would equal O_L, which still has this nonreduced fibre. This point has no reduced-special-fibre model over O_K; after extension to C it splits into two points with reduced model Spf(O_C×O_C).
+- The reduced-model cofinality of AdicSpacesPartIII §R2.12 requires algebraically closed fraction field. Over K=ℚ_p the ramified point L=K(π), π²=p, has power-bounded ring O_L with residue special fibre 𝔽_p[t]/(t²). By Z Lemma B.7, p.90, Z line 4253, a reduced-special-fibre model would equal O_L, which still has this nonreduced fibre. This point has no reduced-special-fibre model over O_K; after extension to C it splits into two points with reduced model Spf(O_C×O_C).
 
-*Needs:* §1.6; §1.5; AdicSpacesPartIII §§R2.2–R2.8 with the reduced-model-cofinality contract; AdicSpacesPartIII §§R3.1–R3.8 (coherent sheaves, GAGA, differentials and finite traces).
+*Needs:* §1.6; §1.5; AdicSpacesPartIII §§R2.2–R2.8 and R2.12; AdicSpacesPartIII §§R3.1–R3.8 (coherent sheaves, GAGA, differentials and finite traces).
 
 ### Examples
 
@@ -857,7 +857,7 @@ The API includes the following facts.
 - For finitely many disjoint proper pure-d components, Tr_X is the sum of the component traces.
 - Cup followed by Tr_X gives a derived O_Cᵃ/p pairing of `RΓ(X,O_X^{+a}/p)` with itself into O_Cᵃ/p(−d)[−2d].
 
-One proof route is as follows. Use the reduced-model-cofinality contract and properness comparison to choose a proper nice model. Compose the two counits with the cohomological degree shift. Compare any two choices on a common dominating nice model; use the rig-isomorphism trace square and transitivity of coherent proper traces.
+One proof route is as follows. Use the reduced-model cofinality of AdicSpacesPartIII §R2.12 and properness comparison to choose a proper nice model. Compose the two counits with the cohomological degree shift. Compare any two choices on a common dominating nice model; use the rig-isomorphism trace square and transitivity of coherent proper traces.
 
 The target is shifted by −2d; Z Definition 5.2.1 has the opposite sign in one displayed target.
 
@@ -867,7 +867,7 @@ The target is shifted by −2d; Z Definition 5.2.1 has the opposite sign in one 
 - For two points it is (a,b)↦a+b, not the average. At p=2 the trace of (1,1) is 0.
 - For a proper smooth curve it induces `H²(X,O_X^{+a}/p)→O_Cᵃ/p(−1)`; a target shift +2 cannot induce this map. A shift +2 instead places the coefficient in degree −2.
 
-*Needs:* §4.7; §0.3; §2.9; AdicSpacesPartIII §§R2.2–R2.8 with the reduced-model-cofinality contract.
+*Needs:* §4.7; §0.3; §2.9; AdicSpacesPartIII §§R2.2–R2.8 and R2.12.
 
 ### 5.2 Global almost Poincaré duality
 
@@ -1225,15 +1225,15 @@ What AdicSpacesPartIII must provide (gap:valuation-formal-proper-mapping): For a
 
 This contract is the coherent formal proper-mapping input of AC Theorem 5.1.5, pp.116–117, AC line 4990; AC Theorem 5.1.6 uses it in the almost-coherent approximation argument (AC line 5058).
 
-What AdicSpacesPartIII must provide (gap:reduced-model-cofinality): For a complete rank-one valuation ring O_K with algebraically closed fraction field K, the generic-fibre functor from qcqs admissible formal O_K-schemes with reduced residue special fibre, localized at rig-isomorphisms, is an equivalence with qcqs reduced rigid K-spaces, so these models are cofinal among admissible models of each qcqs reduced rigid K-space.
+Section R2.12 supplies reduced-model cofinality: for a complete rank-one valuation ring O_K with algebraically closed fraction field K, the generic-fibre functor from qcqs admissible formal O_K-schemes with reduced residue special fibre, localized at rig-isomorphisms, is an equivalence with qcqs reduced rigid K-spaces, so these models are cofinal among admissible models of each qcqs reduced rigid K-space (Z Theorem 2.7.1, pp.25–26, Z line 1125, for the equivalence; Z Theorem B.9, p. 90, for cofinality).
 
-What AdicSpacesPartIII must provide (gap:refined-formal-algebraization): For a complete rank-one valuation ring O_K and an admissible affine formal scheme Spf B with smooth pure-d generic fibre, there is a flat finitely presented O_K-algebra A with completion B, smooth generic fibre and pure relative dimension d.
+Section R2.13 supplies refined algebraization: for a complete rank-one valuation ring O_K and an admissible affine formal scheme Spf B with smooth pure-d generic fibre, there is a flat finitely presented O_K-algebra A with completion B, smooth generic fibre of pure dimension d, its special fibre being that of Spf B (Z Lemma B.5, pp.88–89, Z line 4217).
 
 What AdicSpacesPartIII must provide (gap:finite-formal-quotients): For a qcqs admissible formal O_K-scheme with quasiprojective residue special fibre over a complete rank-one valuation ring and an action of a finite group G, the geometric formal quotient exists, is admissible, and its quotient map is finite, with generic fibre the geometric G-quotient.
 
 What AdicSpacesPartIII must provide (gap:polystable-uniformization-zigzag): For a qcqs admissible formal O_C-scheme with smooth generic fibre over complete algebraically closed C, a finite zigzag of Zariski covers and rig-isomorphisms yields finite formal quotients whose generic maps are G-torsors and whose sources admit polystable rig-isomorphisms. The auxiliary models in this presentation, including the quotient, covering and polystable models, can all be chosen with reduced quasiprojective residue special fibre; this condition is not imposed on the original model.
 
-These four contracts use Z Theorem 2.7.1, pp.25–26, Z line 1125; Z Lemma B.5, pp.88–89, Z line 4217; FQ Remark 3.3.3 and Theorems 3.3.4, 4.4.1, pp.17–18,29–30, FQ line 756 and FQ line 1349; and Z Theorem 4.4.1, pp.66–67, Z line 3188, refining U Theorem 1.4, pp.4–5, U line 169, respectively. All five AdicSpacesPartIII contracts extend its §§R2.2–R2.8; gap:refined-formal-algebraization also extends its §F0.8.
+These two contracts use FQ Remark 3.3.3 and Theorems 3.3.4, 4.4.1, pp.17–18,29–30, FQ line 756 and FQ line 1349; and Z Theorem 4.4.1, pp.66–67, Z line 3188, refining U Theorem 1.4, pp.4–5, U line 169, respectively. All three AdicSpacesPartIII contracts extend its §§R2.2–R2.8.
 
 ### From TauCetiRoadmap.AdicSpacesPartV
 

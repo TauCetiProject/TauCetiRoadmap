@@ -164,7 +164,7 @@ theorem holomorphicPoincare {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ 
       η.IsOfType (ofComplexManifold E U) k 0 ∧
       (ofComplexManifold E U).delBar η = 0 ∧
       mextDerivₗ 𝓘(ℝ, E) k η =
-        SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtype_val α := by
+        SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtypeVal α := by
   sorry
 
 end HolomorphicPoincare
