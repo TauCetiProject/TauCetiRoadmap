@@ -37,6 +37,16 @@ in its own supplier contracts.
 5. [**CylinderModelStructures**](CylinderModelStructures/README.md): exact cylinders and classes of left and
    right anodyne extensions on a locally presentable category with a cofibrantly generated weak factorization
    system; the model structure they determine; its slices; final and initial maps; proper and smooth maps.
+6. [**KanQuillen**](KanQuillen/README.md): the Kan–Quillen model structure on simplicial sets as an instance
+   of Part CylinderModelStructures; Kan's `Ex^∞`, right properness and the identification of the fibrations
+   with the Kan fibrations; homotopy groups, the long exact sequence and Whitehead's theorem; connectivity,
+   diagonals of bisimplicial sets and hypercovers; Postnikov towers and Eilenberg–MacLane complexes; the
+   comparison of its weak equivalences with the realization weak equivalences (Layer 6).
+7. [**MonoidalModelCategories**](MonoidalModelCategories/README.md): Quillen bifunctors; monoidal model
+   categories with the unit axiom and their homotopy categories; model categories enriched over a monoidal
+   model category; the monoid axiom and model structures on monoids, modules and commutative monoids;
+   simplicial model categories, the realization of simplicial objects and homotopy colimits by Reedy
+   cofibrant weights.
 
 ## Scope and boundaries
 
@@ -44,3 +54,13 @@ in its own supplier contracts.
   localizations in Mathlib's sense, derived functors are Mathlib's, and a model structure is a hypothesis
   that supplies a derivability structure. Part ModelCategories Layer 1 sets this up and every later Part
   follows it.
+- **Topological realization only in a final comparison.** Part KanQuillen builds the Kan–Quillen model
+  structure for `SSet.IsWeakHomotopyEquivalence` without geometric realization; its standalone last layer
+  (Part KanQuillen §6.1.1) proves that these are exactly the maps whose geometric realization is a weak
+  homotopy equivalence, so that its model structure is GeneralizedCohomology §G2.1's
+  `kanQuillen_modelCategory`. No other target of the family uses that comparison. All other comparisons
+  with topological spaces belong to GeneralizedCohomology and AlgebraicTopology.
+- **No model structures on chain complexes.** Model structures on chain complexes, differential graded
+  modules and differential graded algebras are outside this family; neither DerivedModuleAlgebra nor
+  DGAInfinity constructs them. A roadmap constructing them applies the existence theorems of Parts
+  ModelCategories and MonoidalModelCategories.
