@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.NumberField.AdeleRing
+import Mathlib.NumberTheory.NumberField.CMField
 import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 
 /-!

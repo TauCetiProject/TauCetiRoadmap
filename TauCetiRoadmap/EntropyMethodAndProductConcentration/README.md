@@ -1001,10 +1001,10 @@ Owned here:
 ### From Tau Ceti
 
 - `iIndepFun.mgf_sum_le_exp_of_ae_le`, `iIndepFun.measureReal_sum_ge_le_of_ae_le`
-  (`TauCeti/Probability/Moments/Bernstein.lean`): Bernstein's inequality for summands bounded
+  (`TauCeti/Probability/Moments/Bernstein/Basic.lean`): Bernstein's inequality for summands bounded
   above, the bounded case of 1.3.
 - `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences`
-  (`TauCeti/Probability/McDiarmid.lean`): McDiarmid's inequality on a product of identical laws.
+  (`TauCeti/Probability/McDiarmid/Basic.lean`): McDiarmid's inequality on a product of identical laws.
 - `TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`,
   `TauCeti.klDiv_eq_iSup_integral_sub_log_integral_exp`
   (`TauCeti/InformationTheory/KullbackLeibler/Variational.lean`): Donsker–Varadhan.
