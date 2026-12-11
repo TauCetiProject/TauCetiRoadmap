@@ -4296,10 +4296,10 @@ decomposition, the generic q-Frobenius character formula, the normalized Ocneanu
 character weights and weighted-Jimbo comparison); H2 constructs the trace, braid invariant and
 both stabilization normalizations algebraically, independently of P. This roadmap owns the
 geometric closure, descent and comparison with P, with exact writhe and strand factors and the
-coefficient maps of 4.6, H2's sign conventions and the Conway/native-Jones dictionary of 4.6.6
-and 4.5; units and root extensions are explicit, and singular specializations use an
-algebraically proved regular expression agreeing with T, never an evaluation sending a Laurent
-unit to 0. Mutation, two-tangle composition and their examples belong to 4.10 and 6.3.
+coefficient maps of 4.6 and H2's sign conventions; units and root extensions are explicit, and
+singular specializations use an algebraically proved regular expression agreeing with T, never an
+evaluation sending a Laurent unit to 0. Mutation, two-tangle composition and their examples belong
+to 4.10 and 6.3.
 
 **Checks.**
 
@@ -4462,6 +4462,14 @@ compare it with the branch change s↦−s by 4.5's parity theorem.
 parity theorem; 4.6/4.6.3's diagram-skein construction and coefficient ring, not its quantum-group
 trace comparison; Mathlib Polynomial, LaurentPolynomial and RatFunc; [Lickorish–Millett,
 §§0–2](https://web.math.ucsb.edu/~millett/Papers/1987Millett9LickorishTopology.pdf).
+
+### 4.6.7 Ocneanu's route and the Conway/native-Jones dictionary
+
+Carry 4.6.3's comparison of Ocneanu's algebraic route with P, with H2's sign conventions, through
+the Conway/native-Jones dictionary of 4.6.6 and 4.5.
+
+*Needs:* 4.6.3's Ocneanu route and its comparison with P; 4.6.6's coefficient maps between ρ and
+the native invariants; 4.5's Jones polynomial; TypeAHeckeAlgebras H2.
 
 ### 4.7 Colourings, the determinant and the Arf invariant
 
@@ -5400,8 +5408,8 @@ Ports are ordered NW, NE, SE, SW; 0 has horizontal strands, ∞ vertical ones, a
 NE–SW. A + B joins A.NE to B.NW and A.SE to B.SW; I(A) is the reflection `(x,y,z)↦(−y,−x,z)` (z the
 crossing height), fixing NW and SE, exchanging NE and SW and preserving over/under; negative
 integers are crossing-height mirrors; the Conway product is `A·B=I(A)+B`. Prove I² = id, I(0) = ∞,
-I(∞) = 0, naturality under reindexing, substitution, mirror and gluing, the associativity and unit
-isotopies of the sum.
+I(∞) = 0, naturality under reindexing, substitution, mirror and gluing, and the associativity and
+unit isotopies of the sum.
 
 **Positive syntax and the boundary invariant.** Positive expressions are generated from 1 by sum and
 I, with crossing count 1 at the primitive, additive under sum and invariant under I, and every port
@@ -5635,9 +5643,9 @@ classification and mirror statements use this section.
 
 ### 4.10.6 Rational tangles in the algebraic syntax
 
-On 4.10's rational tangles the reciprocal I of 4.10.1 sends the fraction x to 1/x (0 and ∞
-included); fraction equality is used only on that subclass. 4.10.1's positive expressions contain
-every positive rational word and every algebraic expression in such leaves.
+Prove that on 4.10's rational tangles the reciprocal I of 4.10.1 sends the fraction x to 1/x
+(0 and ∞ included); fraction equality is used only on that subclass. 4.10.1's positive expressions
+contain every positive rational word and every algebraic expression in such leaves.
 
 **Checks.**
 - *The product is neither commutative nor associative.* `1·2` has fraction 3 and `2·1` has 3/2;

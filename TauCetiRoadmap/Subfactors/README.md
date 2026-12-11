@@ -560,8 +560,7 @@ that give sufficiency.
   unless `δ² = 1`.
 
 *Needs:* 3.1; Tau Ceti `markovTrace`, `markovTrace_one`,
-`markovTrace_mul_comm`, `markovTrace_strandIncl`, `markovTrace_strandIncl_mul_e_last`; Mathlib
-`Real.arccos`.
+`markovTrace_mul_comm`, `markovTrace_strandIncl`, `markovTrace_strandIncl_mul_e_last`.
 
 ### 3.3 Positive path models, Jones's positivity theorem, Jones quotients and their C*-tower
 
@@ -626,7 +625,7 @@ The proof route has three parts.
 
 Prove the consequences used later.
 
-- Cauchy–Schwarz holds for `H_n`, and `{x : H_n(x,x) = 0} = R_n`.
+- Cauchy–Schwarz holds for the Hermitian form `H_n` of 3.2, and `{x : H_n(x,x) = 0} = R_n`.
 - **Pullback criterion.** Let `ρ_n` be compatible *-homomorphisms from `TL_n(ℂ,δ)` into
   *-algebras `B_n` carrying positive tracial functionals `σ_n` with `σ_n ∘ ρ_n = δ⁻ⁿ T_n`. Then δ
   is admissible. Injectivity of `ρ_n` is not needed.
@@ -653,8 +652,9 @@ Prove the consequences used later.
 - For δ just below `√2`, `k = 3`: `T_2(f_2) = δ² − 1 > 0`, while `T_3(f_3) = [4] = δ³ − 2δ < 0`.
 - At `δ = √2` (m = 4), `[4] = 0`, and the trace vanishes on `f_3` without becoming negative.
 
-*Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections and trace radical of 3.2; Tau Ceti
-`lift`, `lift_e`, `hom_ext`; CStarAlgebras C5; VonNeumannAlgebras V4.Normality, Layer 6.
+*Needs:* 3.1 and the normal form, Markov uniqueness, quantum integers, Jones–Wenzl projections, Hermitian form and trace radical of 3.2; Tau Ceti
+`lift`, `lift_e`, `hom_ext`; CStarAlgebras C5; VonNeumannAlgebras V4.Normality, Layer 6; Mathlib
+`Real.arccos`.
 
 ### 3.4 The Temperley–Lieb action in the Jones tower
 

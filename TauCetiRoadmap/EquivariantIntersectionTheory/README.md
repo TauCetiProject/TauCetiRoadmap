@@ -367,7 +367,7 @@ homotopy invariance for equivariant vector bundles and for equivariant affine bu
 equivariant torsors `E → X` under an equivariant vector bundle `V` (Edidin–Graham 1998, §§2.3–2.6:
 Proposition 1 for proper pushforward and flat and lci pullback, Definition-Proposition 2 and the
 remark after it for Chern classes and the product on smooth `X`, Proposition 3 for the localisation
-sequence), all deduced from SchemeAndStackFoundations §§5.2–5.6 applied to the mixed spaces of 2.1,
+sequence), all deduced from SchemeAndStackFoundations §§5.2–5.6 and 5.13 applied to the mixed spaces of 2.1,
 which inherit Convention 5 (invariant closed and open subschemes, and equivariant vector bundles,
 of a quasi-projective `X` with a linearised ample sheaf are again of that kind). Homotopy
 invariance for vector bundles is `chow_affine_bundle` of SchemeAndStackFoundations §5.13, which

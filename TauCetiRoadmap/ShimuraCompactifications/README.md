@@ -4693,8 +4693,8 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   locally of finite type over a complete nonarchimedean field and its functoriality; §§R1.4 and
   R1.7 supply its morphism comparisons and the rigid–adic comparison.
 - **AdicSpacesPartIII.** §§F0.2–F0.5 supply formal schemes and completion on topologically locally
-  ringed spaces, with the comparison to SchemeAndStackFoundations' thickening systems. §F0.6
-  supplies cohomology-of-mittag-leffler-limit, formal-functions-affine (good filtrations and
+  ringed spaces. §F0.6 supplies the comparison to SchemeAndStackFoundations' thickening systems,
+  cohomology-of-mittag-leffler-limit, formal-functions-affine (good filtrations and
   Mittag-Leffler for cohomology of coherent thickenings), theorem-on-formal-functions (the
   adapter of SchemeAndStackFoundations §4.9), and formal-direct-image-comparison. §F0.7 supplies
   grothendieck-existence; §F0.8 completion on relative morphisms and grothendieck-algebraization.

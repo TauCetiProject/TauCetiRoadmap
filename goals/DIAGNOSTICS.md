@@ -9,14 +9,13 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
-- `BordismFormalGroups.1.5` (TauCetiRoadmap/BordismFormalGroups/README.md:374): route choice BordismFormalGroups §F2 or BordismFormalGroups §F3. Goals: GRH.
 - `FiniteFlatGroupsAndIntegralPadicHodgeTheory.R07.4.3` (TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md:5232): unresolved reference LocalFieldsRamification Layer 3. Goals: GRH.
 - `GeometryOfNumbersAndQuadraticArithmetic.3.3` (TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md:865): unresolved reference GeometryOfNumbersAndQuadraticArithmetic §3.3.7. Goals: GRH.
 - `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:164): Dependencies line 186 names sections of the layer in more than one place. Goals: GRH.
 - `QuadraticFormInvariants.7B` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1834): unresolved reference QuadraticFormInvariants §2.8. Goals: GRH.
-- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3941): Dependencies line 5441 names sections of the layer in more than one place. Goals: GRH.
-- `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4410): Dependencies line 5441 names sections of the layer in more than one place. Goals: GRH.
-- `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4505): Dependencies line 5441 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:3946): Dependencies line 5448 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:4415): Dependencies line 5448 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:4510): Dependencies line 5448 names sections of the layer in more than one place. Goals: GRH.
 - `QuiverRepresentations.3.1` (TauCetiRoadmap/RepresentationTheory/QuiverRepresentations/README.md:200): unresolved reference SemisimpleAlgebras Layer 1.5. Goals: GRH.
 - `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2706): unresolved reference ModularCurves §0E. Goals: GRH.
 - `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3121): unresolved reference ModularCurves §0C. Goals: GRH.

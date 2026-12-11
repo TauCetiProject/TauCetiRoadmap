@@ -641,7 +641,7 @@ See [54][R54], Appendix B.1, order definition and (B.3), pp.902–903.
 
 *Needs:* [ZerosOfLFunctions 0.1–0.2][R11].
 
-**§0.29a Pairing imaginary zeros.** `pairedHadamard_factorization`: under the hypotheses of §0.29 without nonpolynomiality, there are `m≥0`, `c>0` and a finite or countable multiset of positive reals `λ_j`, one for each positive-imaginary zero occurrence and with `Σ_jλ_j⁻²<∞`, such that `f(z)=c z^m∏_j(1+z²/λ_j²)` locally uniformly on `ℂ` and `δ=(−1)^m`. Finite and empty families are included.
+**§0.29a Pairing imaginary zeros.** `pairedHadamard_factorization`: let `f` satisfy `IsCenteredOrderOne f`, `f(−z)=δf(z)` with `δ∈{1,−1}`, have every zero on the imaginary axis, and be positive real at all sufficiently large positive real `x`. Then there are `m≥0`, `c>0` and a finite or countable multiset of positive reals `λ_j`, one for each positive-imaginary zero occurrence and with `Σ_jλ_j⁻²<∞`, such that `f(z)=c z^m∏_j(1+z²/λ_j²)` locally uniformly on `ℂ` and `δ=(−1)^m`. Finite and empty families are included.
 
 Eventual positivity excludes `f≡0`, so `m` is finite; let `g` be the entire extension of `f(z)/z^m`, with `g(0)=f^(m)(0)/m!≠0` and `OrderLE g 1` by the growth equivalence of §0.29. Apply §0.22 and [ZerosOfLFunctions 5.4–5.6][R15] to `g`: its zero divisor, genus-one product and affine exponential `exp(a+bz)`. Parity of `f` makes the zeros of `g` symmetric under `z↦−z` with equal multiplicities; pair `±iλ_j`, and `E₁(z/(iλ))E₁(z/(−iλ))=1+z²/λ²` cancels the exponentials of each pair. Then `g` even forces `b=0`, `δ=(−1)^m`, and positivity at large real `x` fixes `c=e^a>0`.
 

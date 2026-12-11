@@ -907,9 +907,10 @@ open-positivity instance; Mathlib `LinearPMap.IsFormalAdjoint.le_adjoint`,
 
 ### 3.3 The maximal operator
 
-For `u ∈ L²(X)` let `Δu` be the distribution of ComplexKahlerGeometry K5a obtained by the transpose
-action of the scalar operator `Δ` on test densities, `⟨Δu, φ dvol_g⟩ = ∫ u·Δφ dvol_g`. Define the
-**maximal operator** `Δ_max` with domain `{u ∈ L²(X) : Δu ∈ L²(X)}` and action `u ↦ Δu` (bms02 line
+For `u ∈ L²(X)` let `Δu` be the distribution of ComplexKahlerGeometry K5a.DistributionalAction
+obtained by the transpose action of the scalar operator `Δ` on test densities,
+`⟨Δu, φ dvol_g⟩ = ∫ u·Δφ dvol_g`. Define the **maximal operator** `Δ_max` with domain
+`{u ∈ L²(X) : Δu ∈ L²(X)}` and action `u ↦ Δu` (bms02 line
 151–157, §2.1, p. 4). Prove:
 
 - `Δ₀† = Δ_max` (bms02 line 152–155, §2.1);
@@ -931,10 +932,10 @@ K5a.DistributionalAction (distributional action); PseudodifferentialOperators P1
 
 ### 3.4 Sobolev spaces, the energy form and the Friedrichs Laplacian
 
-Define `H¹(X) := {u ∈ L²(X) : du ∈ L²(T*X ⊗ ℂ)}`, with `du` the distributional differential (K5a)
-and `L²(T*X ⊗ ℂ)` the space of SmoothBundlesConnections B2.2 for the metric dual to `g`, normed by
-`‖u‖²_{H¹} = ‖u‖² + ‖du‖²`; let `H¹₀(X)` be the closure of `C_c^∞(X; ℂ)` in `H¹(X)`, and
-`𝔞(u, v) := ⟪du, dv⟫` (grigoryan09 Ch. 4). Prove:
+Define `H¹(X) := {u ∈ L²(X) : du ∈ L²(T*X ⊗ ℂ)}`, with `du` the distributional differential
+(K5a.DistributionalAction) and `L²(T*X ⊗ ℂ)` the space of SmoothBundlesConnections B2.2 for the
+metric dual to `g`, normed by `‖u‖²_{H¹} = ‖u‖² + ‖du‖²`; let `H¹₀(X)` be the closure of
+`C_c^∞(X; ℂ)` in `H¹(X)`, and `𝔞(u, v) := ⟪du, dv⟫` (grigoryan09 Ch. 4). Prove:
 
 - `H¹(X)` is a Hilbert space and `H¹₀(X)` a closed subspace; both embed injectively and densely in
   `L²(X)`;
@@ -962,12 +963,12 @@ charts (each piece is in `H¹` by the Leibniz rule `d(ρv) = ρ dv + v dρ`), ca
 `W^{1,2}` by the chart comparison, mollify it there at small radius (PDE §1.2: the mollifications of
 a compactly supported `W^{1,2}` function converge to it in `W^{1,2}`), and carry the smooth
 approximants back. For Green's formula, both sides equal `∫ conj(Δv)·u dvol_g` when
-`v ∈ C_c^∞(X; ℂ)`, by the transpose definitions of `Δu` and `du` (K5a) and 3.1's Green formula
-for test functions; both sides are continuous in `v` for `H¹` convergence with supports in a fixed
-compact set, and compact support supplies such approximants. *Needs:* 3.1, 3.2, 3.3;
-SmoothBundlesConnections B2.2; ComplexKahlerGeometry K5a; HilbertModules H6; UnboundedOperators
-UO-D06; PDE §1.2 (mollification of compactly supported `W^{1,2}` functions), §1.3
-(`W^{1,2}(ℝⁿ) = H^{1,2}(ℝⁿ)`); Tau Ceti `TauCeti.Wkp`.
+`v ∈ C_c^∞(X; ℂ)`, by the transpose definitions of `Δu` and `du` (K5a.DistributionalAction) and
+3.1's Green formula for test functions; both sides are continuous in `v` for `H¹` convergence with
+supports in a fixed compact set, and compact support supplies such approximants. *Needs:* 3.1, 3.2,
+3.3; SmoothBundlesConnections B2.2; ComplexKahlerGeometry K5a and K5a.DistributionalAction;
+HilbertModules H6; UnboundedOperators UO-D06; PDE §1.2 (mollification of compactly supported
+`W^{1,2}` functions), §1.3 (`W^{1,2}(ℝⁿ) = H^{1,2}(ℝⁿ)`); Tau Ceti `TauCeti.Wkp`.
 
 **Checks.**
 

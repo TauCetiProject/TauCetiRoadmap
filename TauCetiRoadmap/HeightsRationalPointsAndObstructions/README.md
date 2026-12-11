@@ -785,7 +785,7 @@ Own `Variety.integralCurve_through_finite`: finitely many closed points of posit
 
 ### 1.10 Lang–Néron
 
-`fg_points_mod_trace`: A(K)/τTr(A)(k) is finitely generated for regular finitely generated K/k. Reduce by §1.9c to K=k(C), k algebraically closed; spread to 𝒜/U. Kummer and §1.9a give finite A(K)/m, m≥2 invertible. Trace points are divisible and have bounded height, hence canonical height zero; positivity kills cross terms. Section 1.9b gives finite quotient-height sublevels and native descent applies. Source: Conrad Theorem 7.1/Lemmas 7.3–5 pp.23–27. *Needs:* §§0.18–0.21, 1.9–c; precedes the kernel theorem.
+`fg_points_mod_trace`: A(K)/τTr(A)(k) is finitely generated for regular finitely generated K/k. Reduce by §1.9c to K=k(C), k algebraically closed; spread to 𝒜/U. Kummer and §1.9a give finite A(K)/m, m≥2 invertible. Trace points are divisible and have bounded height, hence canonical height zero; positivity kills cross terms. Section 1.9b gives finite quotient-height sublevels and native descent applies. Source: Conrad Theorem 7.1/Lemmas 7.3–5 pp.23–27. *Needs:* §§0.18–0.21, 1.9–1.9c; precedes the kernel theorem.
 
 **Checks.**
 
@@ -804,7 +804,7 @@ Own `Variety.integralCurve_through_finite`: finitely many closed points of posit
 
 ### 1.11 The function-field height kernel
 
-`neronTateHeight_eq_zero_iff_trace`: over polarized regular finitely generated K/k, trdeg≥1, symmetric ample height on A(K̄) has kernel geometric trace **constant points** plus torsion. On A(K), it is positive definite on the real vector space of the trace quotient. Sections 1.10–a and §1.8's cylinder argument prove this; pass to finite extensions for geometric points. Source: Conrad Lemmas 9.13, 9.16/Theorem 9.15/Corollary 9.17/§10 pp.35–41; Xie–Yuan Lemma 5.3/§5.3 pp.24, 26. *Needs:* §§0.19, 1.9–1.10a.
+`neronTateHeight_eq_zero_iff_trace`: over polarized regular finitely generated K/k, trdeg≥1, symmetric ample height on A(K̄) has kernel geometric trace **constant points** plus torsion. On A(K), it is positive definite on the real vector space of the trace quotient. Sections 1.10–1.10a and §1.8's cylinder argument prove this; pass to finite extensions for geometric points. Source: Conrad Lemmas 9.13, 9.16/Theorem 9.15/Corollary 9.17/§10 pp.35–41; Xie–Yuan Lemma 5.3/§5.3 pp.24, 26. *Needs:* §§0.19, 1.9–1.10a.
 
 **Checks.**
 
@@ -976,7 +976,7 @@ For finite-type K-algebra A, K a number field, define `AdelicPoints K A`=A→ₐ
 
 For global function field K with exact finite constants k and smooth projective curve C, nonempty finite S gives affine U=C∖S and Dedekind O_(K,S)=Γ(U,O) with finite residues, by Riemann–Roch. `GlobalFunctionFieldIntegralModel` repeats §2.2 over this ring: `ofGenerators/genericFibre/localize/eventually_model_eq`. AGD R02.3.2 supplies places; native completion/residue equivalences and compact-open integers supply local fields.
 
-`globalFieldModel_productLocalPoints`: separated finite-type 𝒳-points over (∏_T K_v)×∏_(v∉T)O_v equal the product of local/integral points. For local R_i partition indices according to a finite affine cover containing each closed-point image; the partition idempotents assemble affine maps. For injectivity use the quasi-compact diagonal: a quasi-compact locally closed subscheme of Spec∏R_i containing every factor scheme-theoretically is the whole scheme. Reduce its open to a finitely generated unit ideal, then its closed ideal to zero. Factor spectra are not an open cover. Source: Conrad *Adelic topology* Theorem 3.4 pp.5–6. *Needs:* §§2.2–2.3; spreading; AlgebraicCurves 3, 5.
+`globalFieldModel_productLocalPoints`: separated finite-type 𝒳-points over (∏_T K_v)×∏_(v∉T)O_v equal the product of local/integral points. For local R_i partition indices according to a finite affine cover containing each closed-point image; the partition idempotents assemble affine maps. For injectivity use the quasi-compact diagonal: a quasi-compact locally closed subscheme of Spec∏R_i containing every factor scheme-theoretically is the whole scheme. Reduce its open to a finitely generated unit ideal, then its closed ideal to zero. Factor spectra are not an open cover. Source: Conrad *Adelic topology* Theorems 3.4, 3.6 pp.5–8. *Needs:* §§2.2–2.3; spreading; AlgebraicCurves 3, 5.
 
 **Checks.**
 
@@ -1427,7 +1427,7 @@ For cyclic L/K, degree r≥1, χ of exact order r, define `cyclicAlgebraClass χ
 
 ### 2.29 Adelic points over global function fields
 
-`globalFieldModel_adelicHomeomorph`: finite presentation commutes with the filtered union of these coefficient rings. Compact-open integral charts give open stage embeddings, model independence, local compactness/Hausdorffness; properness gives the full compact local product. API: `map/id/comp/proj/proper_homeomorph_pi`. Source: Conrad *Adelic topology* Theorems 3.4, 3.6/Remark 3.5/Corollary 3.7/Proposition 4.4 pp.5–11.. *Needs:* §§2.3a, 2.4, 2.11; spreading; ReductiveGroupsPartII §§RG2.0.1–RG2.0.3.
+`globalFieldModel_adelicHomeomorph`: finite presentation commutes with the filtered union of the coefficient rings `(∏_T K_v)×∏_(v∉T)O_v` of §2.3a. Compact-open integral charts give open stage embeddings, model independence, local compactness/Hausdorffness; properness gives the full compact local product. API: `map/id/comp/proj/proper_homeomorph_pi`. Source: Conrad *Adelic topology* Theorems 3.4, 3.6/Remark 3.5/Corollary 3.7/Proposition 4.4 pp.5–11. *Needs:* §§2.3a, 2.4, 2.11; spreading; ReductiveGroupsPartII §§RG2.0.1–RG2.0.3.
 
 **Checks.**
 
@@ -1580,7 +1580,7 @@ For smooth quasi-projective geometrically integral X/number field, define `etale
 - the identity point defines evaluation over k without choosing a geometric splitting.
 - A nonaffine G exceeds the supplier.
 
-### 3.8b Integral lifts and compact finite-cover descent
+### 3.8b Integral lifts
 
 `torsor_adelicLift_of_localLifts`: smooth affine torsors/number field lift an adele iff locally everywhere. Spread with smooth connected identity and finite étale component quotient outside S. Its generic section extends integrally by properness; Lang–Hensel splits the remaining connected torsor. Thus almost all lifts are integral even for nonproper X. Twisting a fibre and smooth local lifting show evaluation locally constant; lifting images are closed, and this integral lemma identifies the adelic image. API: integral lifts. Source: Skorobogatov Lemma 2.2 pp.503–507. *Needs:* §2.11a; RG2 §RG2.3.7 Lang/smooth torsors; components/Hensel.
 
@@ -2059,7 +2059,7 @@ Over number fields, for a smooth complete intersection X⊂P^N with dimX≥3 as 
 
 For proper X, §3.3b gives finitely many viable closed twist images. Own `proper_finiteCover_descent_iteration`: for finite étale f:Y→X,
 `X(𝔸)^descent=⋃_τ f^τ(Y^τ(𝔸)^descent).`
-Select among the finitely many twists one surviving every surjective domination; otherwise multiply one failing domination per twist. Above fixed x the finite local fibres have compact product. If no lift survives, a finite subcover by complements of closed descent images gives finitely many Y-torsors; their product and §3.8a contradict selection. Pullback gives the converse. API: closed/proper descent images, compatible twist, iteration. The integral lemma of §3.8b does not use §3.3b. Source: Skorobogatov Proposition 2.4/Corollaries 2.5–2.7/Theorem 1.1 proof pp.503–507. *Needs:* §§3.3b, 3.8a, 3.8b.
+Select among the finitely many twists one surviving every surjective domination; otherwise multiply one failing domination per twist. Above fixed x the finite local fibres have compact product. If no lift survives, a finite subcover by complements of closed descent images gives finitely many Y-torsors; their product and §3.8a contradict selection. Pullback gives the converse. API: closed/proper descent images, compatible twist, iteration. The integral lemma of §3.8b does not use §3.3b. Source: Skorobogatov Proposition 2.4/Corollaries 2.5–7/Theorem 1.1 proof pp.503–507. *Needs:* §§3.3b, 3.5, 3.8a, 3.8b.
 
 **Checks.**
 
