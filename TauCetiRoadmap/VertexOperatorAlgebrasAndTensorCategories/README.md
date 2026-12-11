@@ -878,6 +878,21 @@ comparisons, 4.1's category/weight suppliers and canonical finite-dimensional
 algebra/linear-map structures; no Layer 7 object.
 Source: Huang, 0712.4109v1, Theorems 3.22–3.23 and Proposition 4.1.
 
+4.3c Establish the actual finite abelian category and its finite algebra comparison.
+
+For the category C of grading-restricted generalized modules with actual all-mode morphisms, prove essential smallness, ℂ-linearity and the abelian axioms using actual kernels, cokernels, finite biproducts and image/coimage comparisons of1.1–1.2. Every such construction must remain in C with maximal generalized weights and the stated support/lower bounds. An additive carrier or a collection of finite-length modules alone is not an abelian-category instance.
+
+Under Huang0712.4109v1 Theorem3.24's hypotheses — state C₁-cofiniteness, a positive integerN bounding the absolute differences of real lowest weights of irreducibles, and finite-dimensional A_N(V) — derive finite length, finitely many simple isomorphism classes, finite-dimensional actual Hom spaces and enough projectives. Do not import Section4's additional R-grading/module C₁ condition into3.24. For the positive-energy C₂ specialization derive the required hypotheses by Proposition4.1. Preserve4.1's independent general nonnegative endpoint and its category comparison.
+
+For Hom finiteness, decompose a finite generating family into finitely many actual homogeneous components, using invariance of the mode-generated submodule under L(0) and polynomial generalized-weight projection. Evaluation on those chosen generators embeds Hom_C(M,N) linearly into the finite product of N_[α] at the generator weights. Prove injectivity using all-mode preservation and generation, and finite-dimensionality using the actual target weight pieces. The alternative primary proof uses quasi-finite-dimensional restrictions below a real boundR; retain that hypothesis when using that proof. Do not assume every Hom is finite merely because each weight piece is finite.
+
+Use4.3b's simple projective covers and finite-length induction to construct an epimorphism from a finite direct sum of these covers to every object. For an extension0→K→M→L→0 with L simple, lift the coverP_L→L through M→L, combine it with a previously constructed projective epimorphism onto K, and prove the combined map surjects ontoM. Then P=⊕_i P_i is a projective generator; prove epimorphisms from finite direct sums of P and faithfulness of Hom(P,-), not just nonvanishing on simple objects. The source family is finite and chosen up to actual module isomorphism; no single-copy epimorphism P→M is asserted for everyM.
+
+Consume the generic finite-algebra comparison of FiniteTensorAndExactModuleCategories0.1, already on roadmap main, without redefining its progenerator equivalence. This target owns its actual VOA specialization, ℂ-linearity, finite-dimensional algebra E=End_C(P), and the comparison of finite-length objects, all-mode morphisms, projectives and essential epimorphisms. Hom(P,M) is a right E-module by precomposition, f·a=f∘a; identify multiplication/composition conventions and the opposite algebra before using a left-module implementation. The finite algebra model is a consequence of the finite abelian structure, not a prerequisite used to circularly prove the VOA projective covers.
+
+Needs:1.1–1.2's actual abelian/weight closure,4.1's length/types,4.3b's covers, finite biproducts/linear Hom; FiniteTensorAndExactModuleCategories0.1 only for the final generic finite-algebra equivalence. No tensor object, semisimplicity, simple vacuum, rigidity or analytic convergence is used. Acceptance: actual category instances, finite generator-evaluation injection, finite-sum projective epimorphisms, finite algebra and natural equivalence on the same module/morphism carriers. Source:Huang0712.4109v1 Theorem3.24; finite algebra supplier EGNO§1.8/DSPS Proposition1.4 as qualified by its canonical owner.
+
+
 ## Layer 5: genus-one Zhu theory
 
 **Needs:** Conformal/ordinary modules and Zhu theory, the used growth and
@@ -1772,6 +1787,19 @@ Corollary 4.6; retain 4.1/0.2a's independent nonnegative weakening.
 module C₁/C₂-cofiniteness, finite cosets and uniform Jordan bounds. Prove
 contragredient/image/finite-sum closure; these are producers, not assumed fields
 in a tensor record.
+
+7.3a Prove right exactness of the actual representing P(z)-tensor bifunctor.
+
+Fix z≠0 and the same branch and universal maps of1.7/7.2. For a morphism f:A→B in the selected abelian category, let q:B→C be its actual cokernel. Prove
+A⊠_z X→B⊠_z X→C⊠_z X→0
+is right exact, and prove the corresponding sequence withX in the first variable. Construct the tensor maps by the same universal intertwining operators and prove identity/composition, ℂ-linearity and naturality in the fixed input and target. Derive finite biproduct preservation from the same full-operator decomposition.
+
+For every targetN, prove that precomposition withq identifies LogIntertwining_V(C,X;N) with the kernel of precomposition withf on LogIntertwining_V(B,X;N). An operator vanishing on f(A) factors uniquely through the actual quotient C=B/im(f). Descend every coefficient, every log power, all-state Jacobi, derivative, truncation and maximal generalized-weight conditions; check independence of quotient representatives. Transfer the exact sequence of operator spaces through1.7's full branch-matched P(z) correspondence and7.2's all-target representing bijection. Yoneda/cokernel uniqueness then identifies C⊠_z X with the actual cokernel of f⊠_z id_X, including the comparison of quotient projections. Repeat in the other input; do not use braiding to replace that proof before coherence exists.
+
+Keep the selected category's subquotient closure and7.2's actual representability as prerequisites. No numerical fusion formula, finite-dimensional log-zero restriction, analytic continuation, rigidity or flatness supplies this descent. The target proves right exactness only; preservation of kernels, tensoring projectives and rigid exactness require their separate later hypotheses/proofs. Theorem3.24 establishes finite abelian structure and does not assert this tensor theorem. This is an owned formal quotient/universal-property deduction from1.1–1.2,1.6–1.7 and7.2, not an additional source theorem attributed to Huang.
+
+Acceptance: two actual cokernel-preservation comparisons, all-mode/log quotient descent, naturality and finite biproducts on canonical carriers. No assertion of full exactness or finite tensor category in the rigid sense is made beforeLayer10.
+
 
 ## Layer 8: analytic suppliers and transport
 
