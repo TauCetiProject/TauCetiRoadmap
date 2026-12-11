@@ -1403,7 +1403,7 @@ The API proves the following facts.
 - `X_k` is projective over `ℤ`, hence so is every closed subscheme of `X_k`, such as the closure `K̄`
   of Layer 7: the characters `χ^u`, `u ∈ P_k ∩ ℤ^k`, are sections of the line bundle `O(D_{P_k})` and
   define a closed immersion `X_k → ℙ^{N_k}_ℤ`, `N_k = |P_k ∩ ℤ^k| − 1`, compatible with base change
-  (supplier contract gap:toric-polytope-projective-embedding, with AnalyticToricGeometryPartII
+  (AnalyticToricGeometryPartII §0.11, with AnalyticToricGeometryPartII
   §§0.3 and 0.5).
 - The signed permutation group `{±1}^k ⋊ S_k` acts on `Σ_k` and on `X_k`, transitively on maximal
   cones, extending the action on `𝔾_m^k`.
@@ -1424,8 +1424,8 @@ The API proves the following facts.
   not adapted: its support function `|x| + |y|` is linear on each whole quadrant, not only on the
   chambers of `Σ₂`, so it gives a divisor on `X₂` that is not ample.
 
-*Needs:* §4.2; ShimuraCompactifications §§0.16–0.18; AnalyticToricGeometryPartII §§0.3, 0.5 and
-gap:toric-polytope-projective-embedding; Tau Ceti toric fans and cones as consumed by those
+*Needs:* §4.2; ShimuraCompactifications §§0.16–0.18; AnalyticToricGeometryPartII §§0.3, 0.5, 0.8
+and 0.11; Tau Ceti toric fans and cones as consumed by those
 sections.
 
 ### 6.2 A nondegenerate compactification of the moment potential
@@ -2327,7 +2327,7 @@ is ModularityAndLanglandsExtensions §2.43, identifies each `WD(r_{π_i,2}|G_{F�
 `rec(π_{i,v}|det|^{(1−n_i)/2})`, and its Layer AG2.5 does the same at `ℓ ≠ 2`. By §8.3, `V_{k,ℓ}` is
 unramified at `2` with Frobenius polynomial `M_k(2; T)`. `D_pst` is exact on potentially semistable
 representations (PadicHodgeTheory §5.3), and `V_{k,2}` is de Rham at `2` (§9.1), hence potentially
-semistable (NoncommutativeAndEquivariantIwasawa §F.6, `deRham_iff_potentiallySemistable`); so
+semistable (NoncommutativeAndEquivariantIwasawa §F.6.3, `deRham_iff_potentiallySemistable`); so
 `V_{k,2}` and `r_{k,2}^{ss}` have the same Frobenius slopes. These
 slopes are read off on the finite-index subgroup `W_{F′_v}`: a slope is `v₂(β)/f_v` for an eigenvalue
 `β` of the Frobenius of `F′_v`, `f_v` its residue degree. No isomorphism of Weil–Deligne
@@ -2378,7 +2378,7 @@ factor `1 − T` of §8.2 adds the slope `0`, and the polygon with slopes `0, 2,
 
 *Needs:* §§6.6, 8.2–8.4, 9.1, 10.3, 11.1; ArithmeticGaloisRepresentations §§2.5–2.7, 3.3, 5.3;
 ModularityAndLanglandsExtensions §§2.42–2.43, 2.49; AutomorphicGaloisRepresentationsPartII Layers
-AG2.5–AG2.6; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6;
+AG2.5–AG2.6; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3.
 
 ### 11.3 The odd root number
@@ -2653,7 +2653,7 @@ What is stated elsewhere is consumed by section:
   §§0.16–0.18 (toric schemes of finite fans over every commutative ring, properness by the support
   criterion and the integral toric boundary) supply the scheme geometry of the integral models;
   AnalyticToricGeometryPartII §§0.3 and 0.5 (character sections and toric line bundles over every
-  commutative ring) and its projective-embedding contract below supply their projectivity.
+  commutative ring) and §0.11 (the lattice-point projective embedding) supply their projectivity.
 - LefschetzPencilsAndVanishingCycles §§2.4–2.8 (ordinary quadratic points, their vanishing cycles and
   the Picard–Lefschetz formula), the Fresán–Sabbah–Yu discriminant computation in the Examples of
   Layer LPV.2, and §6.6 (vanishing cycles of an isolated singularity of a regular total space,
@@ -2676,7 +2676,7 @@ What is stated elsewhere is consumed by section:
 - CohomologyComparisons §2.13 (the filtered de Rham comparison), §§3.4–3.5 (the crystalline
   comparison over a discretely valued base) and §§4.3–4.4 (the semistable comparison), and
   PadicHodgeTheory §3.2 (filtered spaces and the Hodge–Tate sign dictionary) supply the period
-  comparisons fed into §RD.7.21. NoncommutativeAndEquivariantIwasawa §F.6 (potential semistability
+  comparisons fed into §RD.7.21. NoncommutativeAndEquivariantIwasawa §F.6.3 (potential semistability
   of de Rham representations), FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3 (weak
   admissibility of `D_st` of a semistable representation and its Newton–Hodge polygon form) and
   PadicHodgeTheory §5.3 (`D_pst` and its Weil–Deligne representation) supply the coefficient-prime
@@ -2935,12 +2935,14 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 - §0.3 (the character module `S_A(D) = ⊕_{u ∈ W_Σ(D)} Aχ^u` of an invariant divisor over every
   commutative ring `A`, identified with global sections) and §0.5 (the line bundle `O(D)` on `X_{Σ,A}`
   of an integral invariant divisor on a regular fan, for every commutative ring `A`).
-- What AnalyticToricGeometryPartII must provide (gap:toric-polytope-projective-embedding): for a
-  full-dimensional lattice polytope `P ⊂ M_ℝ` whose normal fan `Σ_P` is regular, the invariant divisor
-  `D_P = Σ_ρ −min_{u ∈ P}⟨u, v_ρ⟩·D_ρ` and every commutative ring `A`, the sections `χ^u`,
-  `u ∈ P ∩ M`, of `O(D_P)` on `X_{Σ_P,A}` generate it and define a closed immersion
+- §0.8 (normal fans of lattice polytopes: for a full-dimensional lattice polytope `P ⊂ M_ℝ`, the
+  normal fan `Σ_P`, defined through `h_P(v) = min_{u ∈ P}⟨u, v⟩`, is a complete fan whose maximal
+  cones are the cones `σ_w` of the vertices `w` of `P`); §6.1 above identifies `Σ_{P_k}` with `Σ_k`.
+- §0.11 (for a full-dimensional lattice polytope `P ⊂ M_ℝ` whose normal fan `Σ_P` is regular, the
+  invariant divisor `D_P = Σ_ρ −min_{u ∈ P}⟨u, v_ρ⟩·D_ρ` and every commutative ring `A`, the sections
+  `χ^u`, `u ∈ P ∩ M`, of `O(D_P)` on `X_{Σ_P,A}` generate it and define a closed immersion
   `X_{Σ_P,A} → ℙ^{|P ∩ M| − 1}_A`, compatible with base change in `A`; in particular `X_{Σ_P,A}` is
-  projective over `A`.
+  projective over `A`).
 
 ### From TauCetiRoadmap.LefschetzPencilsAndVanishingCycles
 
@@ -2994,7 +2996,7 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 
 ### From TauCetiRoadmap.NoncommutativeAndEquivariantIwasawa and FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
-- NoncommutativeAndEquivariantIwasawa §F.6, stage 3: `deRham_iff_potentiallySemistable`, for every
+- NoncommutativeAndEquivariantIwasawa §F.6.3: `deRham_iff_potentiallySemistable`, for every
   finite-dimensional continuous representation of `G_K`, `K/ℚ_p` finite, every prime `p` including
   `p = 2` and arbitrary Hodge–Tate weights. PadicHodgeTheory §5.3 consumes the same theorem.
 - FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.3.3: `dSt_isWeaklyAdmissible`, for `K/ℚ_p` finite
