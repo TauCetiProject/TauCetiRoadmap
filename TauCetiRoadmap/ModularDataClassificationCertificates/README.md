@@ -600,8 +600,8 @@ necessary finite Z_i or unrestricted numerical completeness.
 The dependencies are full numerical contracts → explicit finite order sets;
 complete selected model hypotheses → compatible-basis branch coverage;
 spectral reconstruction plus explicit order bounds → finite raw fibres;
-the H-hypothesis count of §3.3.3 plus the §3.3.5 bound → unconditional
-total finiteness;
+the total count of §3.3.3 under its hypothesis H, plus the §3.3.5 bound
+→ unconditional total finiteness;
 exact branch reduction and member identification → specified finite Z_i;
 full member soundness plus raw invariance → the finite-list iff.
 An infinite parameter space alone is no obstruction, because different
@@ -609,8 +609,8 @@ parameters can have the same raw image. For a fixed fusion key, §3.3.3 bounds t
 uniform fusion bound, that argument does not bound all keys simultaneously.
 
 *Needs:* §§1.1–1.2 raw relabeling/invariance; §3.3.1's finite order sets,
-§3.3.2's exact branch-coverage hypotheses and §3.3.3's H-hypothesis
-key count when used; §3.3.5 supplies H for the unconditional corollary. All raw-fiber reduction and membership assumptions must be
+§3.3.2's exact branch-coverage hypotheses and the total count of §3.3.3
+under its hypothesis H when used; §3.3.5 supplies H for the unconditional corollary. All raw-fiber reduction and membership assumptions must be
 proved for the specified branches. Sources: II.1, II.4, Definition II.5/(41)
 and §III for the numerical contracts/reconstruction, §3.1 for the fixed
 small-rank lists, and §3.2 for the qualified Appendix G classification.
@@ -645,8 +645,8 @@ of the norm of an arbitrary fractional element cannot replace that hypothesis.
 For a literal NRW Cauchy norm clause, the separate adapter must first prove
 integrality and identify its norm with the field norm up to the positive power
 [K:ℚ(δ)]. The fixed K and P must cover every allowed input, not one candidate.
-For FullAdmissible data with 1≤r≤12, write C_ord for §3.3.1's uniform
-order constant C, distinct from charge conjugation C above. Take K=ℚ(ζ_C_ord)
+For FullAdmissible data with 1≤r≤12, use C_ord, the order constant of
+§3.3.1, as in §3.3.3. Take K=ℚ(ζ_C_ord)
 and P the finite set of its prime ideals lying
 above the rational primes 2,3,5,7,11,13,17,19,23. The exact raw order N
 divides C_ord, so ℚ(ζ_N) embeds into K and the literal §1.2 entry-integrality
