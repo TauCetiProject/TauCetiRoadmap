@@ -1281,6 +1281,64 @@ and implication require kernel-checkable proofs. No all-n or whole-tail conclusi
 from accepting a finite collection of sampled coefficient tests.
 
 
+#### Explicit separated-scale whole-tail domination
+
+The following sufficient branch supplies a concrete cutoff once an exact
+coefficient-expansion provider has established the indicated bounds. It does
+not replace the preceding general theorem or supply the main-term/error formula.
+Let `A>0`, `B≥0`, `p,q,a,b∈ℝ`, `δ=a−b>0` and `N₀∈ℕ`. For every
+`n≥N₀`, `n≥1`, require real `M(n)`, nonnegative `E(n)` and the actual inequalities
+
+```
+|c(n)−(M(n):ℂ)|≤E(n),
+M(n)≥A n^p exp(a sqrt(n)),
+E(n)≤B n^q exp(b sqrt(n)).
+```
+
+Real powers use the positive real base n. If `B>0`, put
+`r=max(q−p,0)` and `L=max(log(B/A),0)`, and take the natural ceiling
+
+```
+N=ceil(max(N₀,1,(4r/δ)^4,(2(L+log(2))/δ)^2)).
+```
+
+Prove for **every** `n≥N` that `E(n)≤M(n)/2`, hence
+`Re(c(n))≥M(n)/2>0`. No positivity assumptions on a, b, p or q are needed.
+For `B=0`, the supplied nonnegative error is zero, so positivity holds for
+all `n≥max(N₀,1)` without a logarithm of zero. The coefficient at n=0 is
+an independent prefix check.
+
+Here is the elementary effective comparison. For `t>0`, set `x=t^(1/4)`.
+Then `log(t)=4log(x)≤4(x−1)≤x²=sqrt(t)`, using
+`log(x)≤x−1` and `(x−2)²≥0`. For `t=sqrt(n)≥1`, the first cutoff gives
+`(q−p)log(n)≤r log(n)≤2r sqrt(t)≤δt/2`. The second gives
+`δt/2≥L+log(2)≥log(B/A)+log(2)`. Therefore
+
+```
+E(n)/M(n) ≤ (B/A) n^(q−p) exp(−δt)
+           ≤ (B/A) exp(−δt/2) ≤ 1/2.
+```
+
+The lower bound on M makes it strictly positive before division. Real-part
+contraction yields the claimed lower bound on the actual coefficient.
+The real-to-natural ceiling and all-positive-base power comparisons are
+proof obligations, rather than sampled checks at N or larger indices.
+
+For finitely many residue classes, first group all equal-growth contributions
+exactly, prove these bounds with `A>0` and `δ>0` in each nonexceptional class,
+and take the finite maximum of their cutoffs. Exceptional classes still need
+the preceding exact zero or alternative lower-bound theorem. A cancelled main
+term, `A=0`, or `δ=0` cannot use this separated-scale branch. Other growth scales
+remain covered by the general whole-tail statement. Reality and integrality
+remain separate requirements; this argument provides no integer witness.
+
+*Needs:* the independently proved actual expansion, real grouped main term,
+uniform constants and error bounds; real log/exp/power inequalities, natural
+ceilings and finite residue-class case splits. This is the roadmap's own
+quantitative deduction, not a theorem attributed to Gannon or an analytic
+infinite-product consequence of finite coefficient data. It adds no native
+headline or new coefficient carrier.
+
 ### 4.8 Finite filters and coverage remain one-way
 
 If a genuine actual object has the all-degree predicates above, any tested
