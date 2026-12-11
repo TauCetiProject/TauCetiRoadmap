@@ -2153,6 +2153,78 @@ description.
 10.2a full canonical twist/pivotal comparison; 10.3a same-label diagrams;
 finite linear algebra, rigid adjunction and trace APIs.
 
+10.3c Compare the actual Zhu representation with a strong spherical fusion
+and modular realization. Use the same complete simple labels, vacuum,
+ordinary-module braided monoidal equivalence and twist of 10.3a–10.3b,
+with 10.2b's strong pivotal structure. Construct the finite semisimple
+presentation, Hom finiteness and the linear isomorphism
+`unitScalar:ℂ≃End(1)` with `unitScalar(z)=z id_1`; prove its inverse agrees
+with the scalar used in 10.3b's trace. Identify the strong right trace with
+the earlier same-pairing trace, not an unrelated pivotal dimension.
+The source ZhuRepModel supplies modelSphericalFusion and both scalar/trace
+comparisons in its stated Nice/actual-module-data branch.
+
+Fix the actual contragredient involution σ. From the fusion eigenvectors,
+S symmetry, S²=C_σ, the modular group relation and conjugated balancing,
+prove `S_(σ(a),b)=conj(S_ab)` without assuming S unitarity as an extra
+premise. Keep the common nonzero character factor T_0 in the group
+relation; with t_a=exp(2πih_a), its scalar is T_0^(-3).
+Prove the dual-simple isomorphism `X_a*≅X_(σ(a))` using the rigid Hom
+adjunction and finite semisimple multiplicities. Define the categorical
+matrix in the Ng–Schauenburg convention by the right trace of double
+braiding of X_a* with X_b. Transport this diagram through that isomorphism
+and prove `H^NS_ab=S̃_(σ(a),b)`, hence
+`S_ab=S_00 H^NS_ab` from 10.3b's common conjugate orientation.
+No reversal of the actual braiding or entrywise choice of orientation is
+needed in this comparison. Prove categorical determinant nonvanishing
+using S²=C_σ, C_σ²=I and S_00≠0. Construct the modular structure with
+10.2b's same twist/pivotal compatibility and these exact diagrams.
+
+For any Zhu datum on those same actual modules and conformal weights,
+prove its all-insertion trace identity and pin its representation as in
+5.3a. After one explicit label equivalence obtain
+`ρ(S)_ab=S_00 H^NS_ab`,
+`ρ(T)_aa=T_0 θ_a`, and `ρ(T)_ab=0` for a≠b,
+where T_0=exp(−2πic/24) and θ_a=exp(2πih_a).
+Keep S_00 and T_0 as nonzero scalars; θ and the character T remain distinct.
+ZhuRepSConj and ZhuRepModel have actual proof bodies for the charge-star,
+dual-label and full categorical comparison; ZhuRepInput's zhu_rep_model
+and zhuModularRepresentationInput_holds supply the representation witness.
+Compare their canonical small model and every all-insertion premise; the
+source assumes actual exhaustive module data, not arbitrary numerical
+modular data. It does not construct a VOA from proposed matrices.
+
+Only then consume independently proved categorical projective congruence,
+linear lifting and Galois-twist theorems on exactly this modular structure.
+Projective congruence alone gives scalar action, not a trivial linear
+kernel. Compare the lifting's actual linear representation, level and
+central scalar before claiming a congruence kernel or finite image.
+For a finite T level and an invertible residue, retain the signed-permutation
+row/column laws and the scaled square-Galois twist law, including its scalar
+β, until the independent congruence/scalar-elimination argument proves the
+stronger Galois word. ZhuRepGalois proves this conditional VOA transport;
+its NSGaloisTwistAll is a named unproved categorical contract. Do not infer
+it, projective congruence or lifting from the proved VOA model alone.
+These generic theorems remain with their canonical categorical/arithmetic
+owners; this roadmap owns the actual VOA comparisons and consumers.
+5.3e's congruence-dependent finite-equality branch may use the resulting
+linear-kernel theorem after all its pole and coefficient hypotheses hold.
+It is not needed for 5.3e's earlier holomorphy/covariance/growth dictionary.
+
+Primary source: Dong–Lin–Ng, [*Congruence property in conformal field theory*](https://doi.org/10.2140/ant.2015.9.2121),
+Algebra & Number Theory 9 (2015), Theorems 3.9–3.10, p. 2142,
+under their stated (V1) simple self-dual CFT type and (V2) rational/C₂-cofinite
+hypotheses. The journal's normalized-S comparison retains a ± sign and its
+central-charge comparison is modulo 4; the early arXiv text's stronger
+wording and different numbering do not upgrade these conclusions.
+Preserve 10.0–10.3's original Huang scope and qualify the source Nice
+specialization separately. Full source closure and canonical proof
+transport remain unverified.
+**Needs:** 5.3a/5.3d's actual trace pinning; 10.1a; 10.2b; 10.3a/10.3b;
+canonical finite semisimple/strong ribbon APIs; independent categorical
+projective congruence, exact linear lifting and Galois-twist suppliers only
+for the indicated downstream branches.
+
 ## Worked examples and downstream consumers
 
 - Adjoint/zero module morphisms, quotients and restricted duals; zero Zhu-module
