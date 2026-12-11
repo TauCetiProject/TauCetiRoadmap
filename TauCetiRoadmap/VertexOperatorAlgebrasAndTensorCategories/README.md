@@ -1448,6 +1448,56 @@ remain the later Layer 8–9 targets.
 comparisons of representative/basis choices. Algebraic fusion existence does
 not assert analytic associativity.
 
+6.3a Transport the actual fusion bifunctor through the matched ordinary-module
+comparison. First fix a representing product P_(A,B) for every pair, as in
+6.2–6.2a. Define f⊠g as the unique factor of Y_(A′,B′) precomposed by the
+actual all-mode maps f:A→A′ and g:B→B′. Prove, for every complex mode n,
+
+`(f⊠g)(Y^(A,B)_n(a,b)) = Y^(A′,B′)_n(f(a),g(b))`.
+
+Use universal-mode extensionality to prove identity and simultaneous
+composition, and construct the functor C×C→C. Prove additivity and complex
+linearity in each input separately; scaling both maps by c gives c² times
+the tensor map, so the functor is not declared jointly linear on the product
+category. Prove tensoring a pair of module isomorphisms gives an isomorphism.
+These algebraic constructions consume the chosen actual products; their
+functor laws do not add a strong-rationality assumption. The existence
+supplier for all products retains its own Layer 4 premises.
+
+Make the module comparison of 1.2a into an actual complex-linear equivalence
+E:C_source→C_matched, with quasi-inverse Q and unit/counit preserving the
+underlying all-state module maps. Define the transported product at A,B by
+E(P_(Q(A),Q(B))); transport its universal intertwiner using the inverse
+counit maps on A,B and 1.6a's natural all-mode intertwiner comparison.
+Prove its universal property for every target in C_matched. Then construct
+natural product isomorphisms
+`E(P_(X,Y)) ≅ P_canonical(E(X),E(Y))`
+and prove their squares commute with E(f⊠g) and the canonical tensor maps.
+This equivalence initially concerns exactly the matched ordinary category.
+Full coverage of the canonical ordinary category requires 1.2a's separate
+object/grading/support realization theorem; a global-bound source carrier
+is not silently equated with every per-coset-truncated module.
+
+For two choices P and P′, use the unique isomorphism carrying every
+universal mode to obtain a natural isomorphism of bifunctors, with
+`η_(A′,B′) ∘ (f⊠_P g) = (f⊠_P′ g) ∘ η_(A,B)`.
+Prove identity and composition of these choice comparisons by the same
+mode extensionality, including zero products and repeated simple labels.
+For the vacuum, compare E(V_source) with V_canonical and transport the
+natural left unitor furnished by the actual module field. Preserve the
+right-unit/skew comparison in the later analytic branch. Changing a basis,
+representative family or quasi-inverse must preserve these universal maps.
+
+Source: maintained TensorCatOrdinary, TensorCatBifunctor and TensorCatUnit,
+using FusionProductUnique's lift, hom_ext and productIso_intertwiner.
+The source tensorHom_intertwiner, tensorHom_id/comp, separate add/smul,
+tensorChoiceNatIso and leftUnitorNatIso provide their actual proof material.
+The source fusionChoice uses StronglyRational plus finite Φ; its PBW
+specialization is a separately qualified existence route. Canonical transport
+is an additional proof, and associativity/coherence remain Layers 8–9.
+**Needs:** 1.2a's matched categories and underlying maps, 1.6a's natural
+intertwiner comparison, and 6.2–6.2a's all-target representability.
+
 ## Layer 7: logarithmic P(z)-tensor products
 
 **Needs:** Formal operators use conformal data and weak actions from Layers
@@ -1505,6 +1555,60 @@ For the ordinary specialization, Huang, math/0206206v3, Theorems
 1.4/1.6, 2.3/2.5 and 3.5/3.7/3.9 supply the coefficient ODE and
 convergence route; math/0303049v4, Theorem 7.2 supplies the headline
 hypothesis bridge, including real weights.
+
+8.2a Transport the maintained ordinary four-point representability bridge
+using 6.3a's same products and maps. For X,Y,Z,T in the matched category,
+let I=I(P_(X,Y),Z;T) and J=I(X,P_(Y,Z);T). Define their complete scalar
+evaluations on homogeneous x,y,z and a functional supported on the actual
+T-weight δ, at z₂=1, z₁=1+u, 0<u<1. Use one intermediate-weight index w:
+
+`ev_iter(I)=Σ_w ℓ(I_(w+γ−δ−1)(Y^(X,Y)_(α+β−w−1)(x,y),z)) u^(w−α−β)`,
+`ev_prod(J)=Σ_w ℓ(J_(α+w−δ−1)(x,Y^(Y,Z)_(β+γ−w−1)(y,z))) (1+u)^(δ−α−w)`.
+
+Identify supported functionals with the matched restricted-dual weight
+pieces. Prove the precise branch/positive-real power convention, weight
+shifts and actual HasSum; coincident simple-channel weights are combined
+at the same w. Three separate theorems are required for every ordinary
+external quadruple: summability for all I,J and tests; injectivity of each
+complete evaluation map; and equality of the two ranges in the same space
+of scalar functions on all tests. Equal dimensions, finite samples or
+separation of lowest weights do not supply these assertions.
+
+For the finite-split route, use actual inc/proj maps in all four external
+variables to construct components and prove finite reassembly on every
+mode. Extend convergence and range equality from simple channels by finite
+sums. Prove faithfulness by coefficient uniqueness on the complete analytic
+functions, finite intermediate-channel decomposition and universal-mode
+spanning; then reassemble to every reducible external module. Retain each
+input to the coefficient uniqueness and finite-presentation arguments.
+The maintained TensorCatReducible and TensorCatFaithful provide
+ordinary_fourPoint_convergence_range_pbw and ordinaryFourPointInput_pbw,
+with genuine proof bodies for this PBW-relative StronglyRational branch.
+Compare their exact strong-rational, finite-Φ, PBW and all-weight support
+suppliers to Layer 4 and this section's analytic inputs. The earlier
+channelwise TensorCatTransport result alone is not that full comparison.
+
+Under these proved inputs, form the linear comparison `R_T=ev_prod⁻¹ ev_iter`
+on their common range. Prove output naturality by pulling back supported
+functionals, and all three input naturality laws by pushing forward the
+homogeneous vectors and using f⊠g. Via the two actual universal properties
+obtain `Hom((X⊠Y)⊠Z,T) ≃ Hom(X⊠(Y⊠Z),T)`, natural in T. Apply the
+explicit Yoneda construction to obtain the associator, and prove its
+input naturality and its exact evaluation comparison before transporting it
+to the canonical module category. Reassembly and every naturality law must
+use the same analytic evaluation and the same choice of products.
+
+Source: TensorCatEvaluation's FourPointTest and evaluation maps;
+TensorCatNatural's ordinaryFourPointCompare_spec/output/inputs and
+NaturalReassociation.associator_naturality; TensorCatReassociation's
+homEquiv and actual associator construction. Those assembly theorems are
+conditional on the three analytic inputs; the later PBW-relative providers
+above discharge their source branch, not the canonical comparison by naming.
+Five-point branch compatibility, pentagon, triangle and hexagons retain
+Layer 9's separate statements and analytic suppliers.
+**Needs:** 1.3a's matched duals, 6.2–6.3a's products/maps, Layer 4's actual
+finite split presentations, and 8.1–8.2's coefficient/convergence/uniqueness
+inputs. The general logarithmic endpoint of Layers 7–9 is unchanged.
 
 8.3 Construct products for every z≠0, parallel transport, homotopy
 invariance and natural associativity/swap isomorphisms.
@@ -1844,6 +1948,18 @@ providers for 1.3b. Source CFT/global-bound conditions and canonical
 ordinary/generalized distinctions remain explicit. Exact source bodies
 and finite-support assembly provide comparison material; native transport
 and analytic trace proofs remain unfinished.
+
+For 6.3a and 8.2a, the maintained TensorCatOrdinary/Bifunctor/Unit provide
+actual ordinary categorical maps, separately linear tensor maps, choice
+naturality and the vacuum left unit. TensorCatEvaluation/Natural/Reassociation
+provide complete scalar-test comparison and Yoneda transport with explicit
+analytic inputs. TensorCatReducible/Faithful additionally prove the
+PBW-relative all-ordinary convergence/range/faithfulness branch; qualify the
+actual finite external presentations and coefficient-uniqueness suppliers.
+TensorCatCoherence's mode-spanning reductions consume a specified associator
+and its five-point coefficient identities; they are separate from obtaining
+an individual reassociation. This is proof material for the original
+ordinary/logarithmic categorical targets, not a new owner or library.
 
 ## References
 
