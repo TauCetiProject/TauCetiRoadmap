@@ -291,7 +291,7 @@ are `TauCeti.ReducedTensorWords.IsGradedCoderivation`; the extension of a Taylor
 `Tᶜ(M) → M` to a coderivation is `TauCeti.ReducedTensorWords.gradedCoderiv`, and the equivalence
 between coderivations and Taylor maps is `TauCeti.ReducedTensorWords.gradedCoderivEquivTaylor`
 (coaugmented version `TauCeti.TensorWords.gradedCoderivEquivTaylor`). Coalgebra maps
-correspond to their Taylor components by `TauCeti.ReducedTensorWords.coalgHomEquivTaylor`. The
+correspond to their Taylor components by `LinearMap.IsConilpotent.coalgHomEquiv`. The
 completed tensor coalgebras, products over the tensor length, are
 `TauCeti.CompletedTensorWords` and `TauCeti.CompletedReducedTensorWords`.
 
@@ -928,7 +928,7 @@ one, zero on the empty word), the coaugmentation `TauCeti.TensorWords.coaugmenta
 filtration `TauCeti.ReducedTensorWords.filtration`, the completed bar differential in bounded
 arity `TauCeti.AInfinityAlgebra.completedBarDifferential`, and the correspondence between
 coalgebra maps into the reduced tensor coalgebra and their Taylor maps
-`TauCeti.ReducedTensorWords.coalgHomEquivTaylor`.
+`LinearMap.IsConilpotent.coalgHomEquiv`.
 
 Define coaugmented conilpotent DG coalgebras, and package the bar construction of an augmented
 `A∞` algebra `A` as one: `B∞A = Tᶜ(sĀ)` on the augmentation ideal `Ā`, with its coaugmentation,
@@ -2024,7 +2024,7 @@ Paths are under `TauCeti/`. Every declaration below is proved in Tau Ceti.
   `TauCeti.ReducedTensorWords.deconcatenation`, `TauCeti.ReducedTensorWords.filtration`,
   `TauCeti.ReducedTensorWords.IsGradedCoderivation`, `TauCeti.ReducedTensorWords.gradedCoderiv`,
   `TauCeti.ReducedTensorWords.gradedCoderivEquivTaylor`,
-  `TauCeti.ReducedTensorWords.coalgHomEquivTaylor`, `TauCeti.ReducedTensorWords.brace`,
+  `LinearMap.IsConilpotent.coalgHomEquiv`, `TauCeti.ReducedTensorWords.brace`,
   `TauCeti.ReducedTensorWords.gerstenhaberBracket`,
   `TauCeti.ReducedTensorWords.gradedCoderiv_comp_self_eq_zero_iff` (for odd degree, square zero
   is the brace equation); `TauCeti.TensorWords` (a Mathlib `Coalgebra`) with
