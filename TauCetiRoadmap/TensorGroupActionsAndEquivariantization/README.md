@@ -21,7 +21,8 @@ and inverts de-equivariantization; Layer 3 gives the braided G-crossed
 comparison and its centralizer consequences. Sections 0.3–0.4 add local
 modules and their equivariant compatibility; Layer 4 compares vertex operator
 algebra extensions with local modules, conditional on the vertex-tensor
-suppliers of VertexOperatorAlgebrasAndTensorCategories.
+suppliers. VOA work uses the maintained Lean_VOA source described in Layer 4;
+the generic tensor constructions keep their existing supplier ownership.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -324,7 +325,8 @@ constructions, conditional on these vertex-tensor suppliers.
 The pure tensor constructions of 0.3–0.4 are owned here. Formal fields,
 intertwining operators, analytic convergence, parallel transport and the
 construction of the vertex tensor category belong to
-VertexOperatorAlgebrasAndTensorCategories §§8–10; they are additional
+the maintained VOA source below, with VertexOperatorAlgebrasAndTensorCategories
+§§8–10 retaining the upstream mathematical ownership. They are additional
 inputs to the conditional HKL comparison, not dependencies of the general
 equivariantization theorem. For the stronger complete-reducibility and
 finite-simple endpoint of [HKL] Theorem 3.5 also require A simple as a
@@ -332,6 +334,46 @@ C-algebra, finitely many irreducible V-modules and rigidity of C. Do not
 remove those hypotheses or claim an orbifold rationality theorem from
 this comparison. *Needs:* 0.3–0.4 for the tensor endpoint; the named
 VOA suppliers only for the conditional application.
+
+### Maintained VOA suppliers and exact remaining correspondence
+
+Use [Lean_VOA](https://github.com/jcguu95/Lean_VOA) at
+`30ad83c538dafc10a69484078b08a2b028d2d991`, through the nine-area
+`VOA.Maintained` entry and its selected imports. An external maintained
+theorem is a potential supplier, not automatically a Tau Ceti-main theorem.
+Incremental reuse must retain the exact carrier, hypotheses, import closure,
+source version and Apache 2.0 attribution to Fedor K. Popov. The source
+readback below does not independently compile the whole maintained library.
+
+| Maintained source | Interface to reuse | Qualification retained |
+| --- | --- | --- |
+| `TensorCategories/Huang/RepPackagingAssembly.lean` and `HuangRigidAssembly.lean` | Actual small structural model, twist, evaluation coherence of the pivotal structure, and chosen-dual comparisons | Keep the numerical and rigidity inputs of the exact assembly; the weak `PivotalStructure` alone omits monoidality |
+| `TensorCategories/Huang/ZhuRepModel.lean` | `modelSphericalFusion`, `modelModular`, `categoricalS_model_eq` and `twistScalar_model` | Actual VOA, `Nice`, actual `D.IsModularData`, and right duals on the canonical model; exact label/unit and S-orientation transport |
+| `Characters/Huang/TannakianRepG.lean` | `Fun(G)` commutative algebra, `homRightFDRepEquiv`, regular multiplicities and haploidity | Finite G over ℂ; transport the actual algebra and maps through the specified braided equivalence |
+| `Characters/Huang/TannakianInterface.lean` | `sum_leftTranslHom`, algebra-automorphism action, and the precise `HKLExtensionProperty` / `HuangHKLInterface` contract | The averaging sum factors through the unit; the extension property is a supplied predicate, not proved by the regular-algebra calculation |
+
+All listed paths lie under `VOA/Maintained/`. The matrix dictionary is
+`S_cat=(D.S00)^(-1)·D.S` and categorical twist `exp(2πi D.h_i)`;
+`D.S00` is positive/nonzero. It must be transported with the actual simple
+labels and dual/charge-conjugation convention. Numerical equality alone
+does not identify a category with the actual module category of a VOA.
+
+The remaining VOA comparison must identify that actual vertex tensor category,
+convert its multiplication/intertwining-operator data to the extension VOA
+and back, and prove functoriality on algebra maps and VOA extension maps.
+Then identify extension modules with local algebra modules and transport the
+coherent G-action and fixed-algebra comparison through those same functors.
+Retain the exact [HKL] hypotheses above; a stronger `Nice` extension endpoint
+requires its own simplicity, separability and niceness suppliers. The maintained
+`HuangHKLInterface` bundles some actual ribbon realization with the extension
+property. It remains an input in its selected assembly: the existence of the
+numerical model or the regular algebra does not discharge the bundle.
+
+The pure local-module and equivariantization targets of §§0.3–0.4 remain here.
+This supplier alignment replaces duplicate VOA foundation work with the exact
+correspondence and transport obligations. Independent native qualification of
+these adapters is unrun; no full HKL theorem, orbifold rationality or arbitrary
+numerical-datum realization is asserted by this source alignment.
 
 ## Worked examples
 
