@@ -589,7 +589,7 @@ Let `f : (A, I) → (B, J)` and `g : (B, J) → (C, K)` be maps of bounded prism
 
 `(A, I)`, `(B, J)` and `(C, K)` are bounded prisms; completed tensor products are derived `(p, I)`-, `(p, J)`- or `(p, K)`-completed as in the Conventions. The filtered maps in (a) and (b) are those induced by the functoriality of §3.14; no choice enters.
 
-*Needs:* §3.13, §3.14, §3.15, §3.16, PrismaticCohomology §1.10, PrismaticCohomology §1.21, PrismaticCohomology §2.1, DerivedModuleAlgebra §§1.1–1.9.
+*Needs:* §3.13, §3.14, §3.15, §3.16, PrismaticCohomology §2.7, PrismaticCohomology §1.21, PrismaticCohomology §2.1, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.14 and 1.17.
 
 - `Prismatic.Nygaard.relFilBaseChange_filtered`: `β_f` as an equivalence of filtered objects, compatible with `relGr`, products and the filtered Frobenius.
 - `Prismatic.Nygaard.relFilBaseChange_id`: `β_id = id`.
