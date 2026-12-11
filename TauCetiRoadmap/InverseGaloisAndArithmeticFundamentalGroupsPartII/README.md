@@ -1797,6 +1797,15 @@ IG.5 are for one `n` at a time.
   link is a combinatorial `(n − |σ|)`-sphere);
   `PreAbstractSimplicialComplex.stellarSubdivision_join_inr` (`Subdivision/Stellar/Join.lean`:
   starring a nonempty face of the second factor of a join gives the join with the starred factor);
+  `PreAbstractSimplicialComplex.IsCombinatorialBall.isCombinatorialManifold`
+  (`CombinatorialManifold/Link.lean`: a combinatorial `n`-ball is a combinatorial `n`-manifold);
+  `PreAbstractSimplicialComplex.IsCombinatorialBall.nonempty_homeomorph_closedBall`
+  (`CombinatorialManifold/Realization.lean`: the realization of a combinatorial `n`-ball is
+  homeomorphic to the closed unit `n`-ball);
+  `PreAbstractSimplicialComplex.exists_homeomorph_stellarSubdivision`
+  (`Subdivision/Stellar/Homeomorph.lean`: the realization of a starring is homeomorphic to that of
+  the complex before it, by the linear map that sends the new vertex to the barycentre of the
+  starred face and fixes the old vertices);
   and `PreAbstractSimplicialComplex.IsCombinatorialSphere.nonempty_homeomorph_sphere`
   (`CombinatorialManifold/Realization.lean`: the realization of a combinatorial `n`-sphere is
   homeomorphic to the unit `n`-sphere). That an arbitrary subdivision of a combinatorial ball is one
@@ -1931,12 +1940,16 @@ realization of a semisimplicial `Γ`-set.
 
 What GeometricTopology must provide (gap:geomtop-arc-isotopy-extension): in §3.3, for a compact
 surface `F` with boundary, a finite set `Λ` of interior points and a finite system of smooth arcs
-from points of `∂F` to points of `Λ`, with interiors in `int F ∖ Λ` and disjoint except at common
-endpoints: isotopy extension for such systems relative to `∂F ∪ Λ` (§3.3 states it for compact
-sources in boundaryless targets), and the cut surface along such a system as a compact surface, to
-which a diffeomorphism fixing `∂F` and the arcs pointwise restricts, with two arcs disjoint from
-the system isotopic in the cut surface when they are isotopic in `F` relative to `∂F ∪ Λ` (the
-cutting of §1.7.2 is along one proper arc).
+from points of `∂F` to points of `Λ`, with interiors in `int F ∖ Λ`, initial vectors not tangent
+to `∂F`, and disjoint except at common endpoints, where their tangent directions are distinct:
+isotopy extension relative to `∂F ∪ Λ` for isotopies of such systems that are constant near the
+endpoints (§3.3 states it for compact sources in boundaryless targets; at a point of `∂F` a
+diffeomorphism fixing `∂F` pointwise changes the cotangents of the angles of the arcs with `∂F`
+by one affine map, so the directions of three arcs there cannot be moved independently), and the
+cut surface along such a system as a compact surface, to which a diffeomorphism fixing `∂F` and
+the arcs pointwise restricts, with two arcs that each form such a system with it and share no
+point of `Λ` with it isotopic in the cut surface when they are isotopic in `F` relative to `∂F ∪ Λ`
+(the cutting of §1.7.2 is along one proper arc).
 
 ### From TauCetiRoadmap.DGAInfinity
 
