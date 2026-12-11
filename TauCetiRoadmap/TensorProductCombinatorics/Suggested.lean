@@ -37,8 +37,9 @@ the Grassmannian cup-product theorem (Layers 5–6: no puzzle carrier and no int
 Schubert cohomology of the finite Grassmannian); the Fourier boundary-value,
 wall-crossing and Todd reconstruction theorems (1.6: the tempered lattice sum
 `Σ_b c(b) δ_b` is a construction target, not a declaration); the diagonal overgroup
-restriction comparison (2.7: the overgroup carriers are a declared ClassicalGroups
-gap); the excavation associator and the hive commutor as bijections and their cactus
+restriction comparison (2.7: the overgroup carriers and the external representation are
+ClassicalGroups Layer 6A's, declared only in that roadmap's file, which this file cannot
+import); the excavation associator and the hive commutor as bijections and their cactus
 coherence (Layers 3 and 9: only their count consequences are stated); the Kempf–Ness
 bridge (7.3: no projective flag orbits with moment maps); the Horn recursion (7.5:
 the Horn triples are a recursive construction target); and every type-A path and

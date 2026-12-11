@@ -1932,10 +1932,13 @@ provides (SchurWeyl §7.1) with signature operators. Own coplacticity (slides co
 operators), the semistandard Schützenberger involution ξ_λ : B_λ → B_λ with
 weight **reversal** w₀wt, e_i ↔ f_(n−i) in one-indexed notation, and
 involutivity. Pin the Bender–Knuth composition `s₁(s₂s₁)⋯(s_(n−1)⋯s₁)` and
-prove its equality with evacuation/rectification. This is distinct from the
+prove its equality with the semistandard evacuation of SchurWeyl §7.2 on
+entries below n (rotation by 180°, complement i ↦ n−1−i, rectification).
+This is distinct from the
 dual representation weight −w₀wt; signed determinant shifts add the same
 constant on both sides. Build its straight/skew comparisons; SchurWeyl's
-standard-tableau evacuation (SchurWeyl §§7.2, 7.11) is a comparison, not the
+standard-tableau evacuation (SchurWeyl §7.2), which is the semistandard one
+on content (1ⁿ) (SchurWeyl §7.11), is a comparison, not the
 definition of the semistandard operation. Prove preservation, string-length formulas, endpoint
 content/weight identities, highest tableau, connectivity and that raising
 terminates. Consume native `SemistandardYoungTableau.benderKnuth`,
@@ -2574,7 +2577,11 @@ shape κ/μ and content ν, so `c^κ_(μ,ν) = 0`, unless |κ| = |μ|+|ν| is Ta
 evacuation on standard tableaux of a straight shape (remove the entry 0,
 rectify, record the vacated cell with the largest remaining label), an
 involution preserving shape (§7.2), corresponding under RSK to reversing and
-complementing the word (§7.11).
+complementing the word (§7.11); and, for tableaux with entries below d, the
+semistandard evacuation (rotation by 180° inside the bounding rectangle,
+complement i ↦ d−1−i, rectification), a shape-preserving involution reversing
+the content (§7.2), which on standard tableaux with n cells, read with entries
+below n, is the standard evacuation (§7.11).
 
 §§7.5, 7.10: for a commutative
 ring R, the graded ring Λ_R whose degree-n part is the R-module of compatible
