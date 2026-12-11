@@ -383,31 +383,12 @@ For n = 2, …, 5 the complete linear system `|n·O|` on a Weierstrass curve giv
 
 Prove the equivariance with Fisher's explicit `γ_n`, and that in characteristic not 2 or 3 every
 model Φ over `K̄` defining a smooth curve of genus one is properly equivalent to
-`π_n(0, 0, 0, A, B)` for unique A, B. Prove the degree-changing comparisons: for a ternary cubic
-with a rational point at `(0 : 1 : 0)` its projection quartic (ArithmeticStatisticsPartII §1.7)
-defines the same curve, with `c₄`, `c₆` multiplied by `2⁴`, `2⁶` (that is, `(I, J) = (c₄, 2c₆)`);
-for a binary quartic h, the double-cover pair `Q^h = (x₁x₃ − x₂², x₄² − h(x₁, x₂, x₃))` with
-`h(x₁, x₂, x₃) = ax₁² + bx₁x₂ + cx₂² + dx₂x₃ + ex₃²` defines the image of `C_h` under
-`(x : y : z) ↦ (x² : xy : y² : z)`, with `c₄(Q^h) = I(F_{Q^h}) = 16I(h)`; and adding or removing a
-K-rational point moves between degrees n and n ± 1 for n = 2, …, 5 (unprojection and projection),
-preserving the discriminant.
+`π_n(0, 0, 0, A, B)` for unique A, B.
 
-*Needs:* §§1.1–1.3; ArithmeticStatisticsPartII, projection of a plane cubic from a rational point
-(§1.7); Mathlib `WeierstrassCurve.VariableChange`.
+*Needs:* §§1.1–1.2; Mathlib `WeierstrassCurve.VariableChange`.
 
 ([Fi], Proposition 4.7, p. 10, Proposition 4.13, p. 12, §6, pp. 25–26; [CFS], Lemmas 3.11–3.12,
 pp. 13–14, Lemmas 3.14–3.15, pp. 15–16; [Fi5m], Lemma 2.3, p. 4.)
-
-**Checks.**
-
-- `π_4` of `y² = x³ + Ax + B` is `(x₁x₄ − x₂², x₃² − x₂x₄ − Ax₁x₂ − Bx₁²)`, and
-  `c₄ = −48A`, `c₆ = −864B`.
-- The binary quartic `π_2` of `y² = x³ + Ax + B` is `x³z + Axz³ + Bz⁴`, with `(I, J) = (−3A, −27B)`,
-  `c₄ = 2⁴I = −48A`; the projection quartic of the Weierstrass cubic is `4(x³z + Axz³ + Bz⁴)`, with
-  `(I, J) = (2⁴(−3A), 2⁶(−27B))`.
-- For `h = (a, b, c, d, e)`, `F_{Q^h}(λ, μ) = 4λ³μ + 4cλ²μ² + (4bd − 16ae)λμ³ + (4ad² + 4b²e − 16ace)μ⁴`,
-  with `I(F_{Q^h}) = 16I(h)`; it has the linear factor μ because the pencil contains the rank-three
-  quadric `x₁x₃ − x₂²`.
 
 ### 1.5 The invariant differential
 
@@ -416,14 +397,11 @@ nowhere-vanishing regular differential on `C_Φ` defined over K, spanning `H⁰(
 
 - Transformation law: if `Φ' = gΦ` then `γ_g^*ω_Φ = (det g)ω_{Φ'}`.
 - On Weierstrass models, `C_φ ≅ C_{π_n(φ)}` carries `ω_{π_n(φ)}` to `ω_φ`.
-- The geometric invariants (§0.2) of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`.
 - Base change.
 
 For the proof, the transformation law is multiplicative in g, so it suffices to check generators:
 upper triangular substitutions, the scalars μ (n = 2, 3) and the first factor (n = 4, 5), the
-latter by an isomorphism of minimal free resolutions whose top map is `det A`. The geometric
-invariants agree on Weierstrass models, and every non-singular model is properly equivalent to one
-over `K̄` (§1.4), where both sides transform with weights 4 and 6.
+latter by an isomorphism of minimal free resolutions whose top map is `det A`.
 
 *Needs:* §§0.2, 1.2, 1.4; Mathlib `KaehlerDifferential`; AlgebraicCurves §§9.1–9.3 (differentials
 of a function field and their divisors); JacobianChallenge Layer B (genus as `h⁰(Ω¹)`).
@@ -436,6 +414,39 @@ of a function field and their divisors); JacobianChallenge Layer B (genus as `h�
 - n = 3, `M = λ·1`: `U∘M = λ³U` and `γ^*ω_U = λ³ω_{U∘M}`; the factor is `det M`, not 1.
 - n = 2: on `C_g`, `ω_{(0,g)} = (y dx − x dy)/(2z)`, which on `y = 1` is `dX/(2z)`, regular at the
   zeros of z because `2z dz = g'(X, 1)dX`.
+
+### 1.6 Comparisons of model invariants
+
+Prove the degree-changing comparisons: for a ternary cubic
+with a rational point at `(0 : 1 : 0)` its projection quartic (ArithmeticStatisticsPartII §1.7)
+defines the same curve, with `c₄`, `c₆` multiplied by `2⁴`, `2⁶` (that is, `(I, J) = (c₄, 2c₆)`);
+for a binary quartic h, the double-cover pair `Q^h = (x₁x₃ − x₂², x₄² − h(x₁, x₂, x₃))` with
+`h(x₁, x₂, x₃) = ax₁² + bx₁x₂ + cx₂² + dx₂x₃ + ex₃²` defines the image of `C_h` under
+`(x : y : z) ↦ (x² : xy : y² : z)`, with `c₄(Q^h) = I(F_{Q^h}) = 16I(h)`; and adding or removing a
+K-rational point moves between degrees n and n ± 1 for n = 2, …, 5 (unprojection and projection),
+preserving the discriminant.
+
+For a non-singular model Φ over a field K (`(2 : K) ≠ 0` when n = 5):
+
+- The geometric invariants (§0.2) of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`.
+
+The geometric
+invariants agree on Weierstrass models, and every non-singular model is properly equivalent to one
+over `K̄` (§1.4), where both sides transform with weights 4 and 6.
+
+*Needs:* §§0.2, 1.1–1.5; ArithmeticStatisticsPartII, projection of a plane cubic from a rational point
+(§1.7); Mathlib `WeierstrassCurve.VariableChange`.
+
+**Checks.**
+
+- `π_4` of `y² = x³ + Ax + B` is `(x₁x₄ − x₂², x₃² − x₂x₄ − Ax₁x₂ − Bx₁²)`, and
+  `c₄ = −48A`, `c₆ = −864B`.
+- The binary quartic `π_2` of `y² = x³ + Ax + B` is `x³z + Axz³ + Bz⁴`, with `(I, J) = (−3A, −27B)`,
+  `c₄ = 2⁴I = −48A`; the projection quartic of the Weierstrass cubic is `4(x³z + Axz³ + Bz⁴)`, with
+  `(I, J) = (2⁴(−3A), 2⁶(−27B))`.
+- For `h = (a, b, c, d, e)`, `F_{Q^h}(λ, μ) = 4λ³μ + 4cλ²μ² + (4bd − 16ae)λμ³ + (4ad² + 4b²e − 16ace)μ⁴`,
+  with `I(F_{Q^h}) = 16I(h)`; it has the linear factor μ because the pencil contains the rank-three
+  quadric `x₁x₃ − x₂²`.
 
 ## Layer 2: the Jacobian theorem
 
@@ -533,10 +544,10 @@ If `Φ' = gΦ`, then `E_{Φ'} = E⟨(det g)⁴c₄, (det g)⁶c₆⟩` and `γ_g
 `C_{Φ'}` to that of `C_Φ` through `β_{det g}`; in particular `[C_Φ]` depends only on the
 proper-equivalence class of Φ.
 
-For the proof, combine §1.5 (the geometric invariants of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`) with
+For the proof, combine §1.6 (the geometric invariants of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`) with
 §2.3, and use the transformation law of §1.5 with §0.3 for the change of model.
 
-*Needs:* §§1.3, 1.5, 2.3.
+*Needs:* §§1.3, 1.5–1.6, 2.3.
 
 ([Fi], Theorem 4.4(iii), p. 9; [CFS], Theorem 2.8(iii), p. 6; [Fi5m], Theorem 1.1(iii), p. 2.)
 
@@ -601,13 +612,13 @@ The following are the specializations of §§2.4–2.5 used elsewhere; each is a
   (ArithmeticStatisticsPartII `BinaryQuartic.IsSoluble`); and for `λ ∈ K^×`, `C_{λ²g}` is a torsor
   under `E_{λ⁴I,λ⁶J} ≅ E_{I,J}` with the class transported by `β_λ`.
 - **Plane cubics.** `jacobian C_U ≅ E⟨c₄(U), c₆(U)⟩ = E_{c₄(U),2c₆(U)}`; when U has a rational
-  point at `(0 : 1 : 0)` the projection of §1.4 induces `jacobian C_U ≅ jacobian C_{F_U}`, compatible
+  point at `(0 : 1 : 0)` the projection of §1.6 induces `jacobian C_U ≅ jacobian C_{F_U}`, compatible
   with `β_2`.
 - **Quadric intersections.** `jacobian C_Q ≅ E⟨I(F_Q), J(F_Q)/2⟩ = E_{I(F_Q),J(F_Q)}`; for a binary
-  quartic h the embedding `C_h → C_{Q^h}` of §1.4 induces `jacobian C_h ≅ jacobian C_{Q^h}`,
+  quartic h the embedding `C_h → C_{Q^h}` of §1.6 induces `jacobian C_h ≅ jacobian C_{Q^h}`,
   compatible with `β_2`.
 
-*Needs:* §§1.4, 2.4; ArithmeticStatisticsPartII, soluble binary quartic forms (§1.5).
+*Needs:* §§1.6, 2.4; ArithmeticStatisticsPartII, soluble binary quartic forms (§1.5).
 
 ([We]; [Fi], Proposition 2.3, p. 4; [CFS], Theorem 2.8(iii), p. 6.)
 
@@ -1251,11 +1262,11 @@ For `n ∈ {2, …, 5}` and non-singular `Φ ∈ X_n(K)`:
 
 For the proof of minimisation, a K-point makes `(C_Φ, H)` the pair `(E, [D])` for a K-rational divisor
 D on the minimal model of E; an integral model of level 0 is built for `D = n·O` and `D = (n−1)O + P`
-by the explicit models of §1.4, and the unprojection and projection lemmas move between degrees
+by the explicit models of §1.4, and the unprojection and projection lemmas of §1.6 move between degrees
 while keeping the discriminant. The algorithmic proofs reduce the level by explicit substitutions
 determined by the singular locus of the reduction.
 
-*Needs:* §§1.4, 7.1; RelativeJacobiansAndIntegralCurveModels Layers 0 and 3 (integral models and
+*Needs:* §§1.4, 1.6, 7.1; RelativeJacobiansAndIntegralCurveModels Layers 0 and 3 (integral models and
 Néron comparison, for the strict henselization); EllipticCurves Layer 4.
 
 ([CFS], Theorems 3.4 and 3.5, p. 10, Theorem 3.6, p. 11, Theorem 3.8, p. 12, Theorems 4.2, p. 18,

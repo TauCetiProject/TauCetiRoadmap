@@ -318,7 +318,9 @@ hypotheses.
 `ext_of_generate_finite`; Tau Ceti `measurable_infinitePi_const`, `pathLaw`, `categoricalMeasure`,
 `measurable_categoricalMeasure`, `categoricalMeasure_singleton`,
 `StdSimplex.measurable_extendWeights`, `ae_extendWeights_dirichletMeasure`,
-`integral_prod_pow_dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`. Sources: Pemantle,
+`integral_prod_pow_dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`.
+
+Sources: Pemantle,
 §2.2, Lemma 2.5 and the paragraph after it (two colours); §4.2, "Dirichlet distributions", p. 29
 (the multi-colour statement).
 
@@ -444,7 +446,9 @@ law of the limit.)
 *Needs:* 2.3; Mathlib `Measurable.limsup`, `measurableSet_exists_tendsto`, `iIndepFun_infinitePi`,
 `strong_law_ae`, `Measure.bind_apply`, `Measure.bind_congr_right`, `Measure.bind_dirac`; Tau Ceti
 `StdSimplex.measurable_extendWeights`, `StdSimplex.extendWeights_weights`,
-`ae_extendWeights_dirichletMeasure`. Sources: Pemantle, §2.1, Theorem 2.1 (two colours) and §4.2,
+`ae_extendWeights_dirichletMeasure`.
+
+Sources: Pemantle, §2.1, Theorem 2.1 (two colours) and §4.2,
 "Dirichlet distributions", p. 29 (statement of Blackwell and MacQueen's Theorem 1 for `d`
 colours); Durrett, §4.3.2.
 

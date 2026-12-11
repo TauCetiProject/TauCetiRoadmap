@@ -1251,8 +1251,8 @@ imposes `H¹(𝒪_Y) = 0` directly.
   and not normal crossings: outside the definition.
 
 *Needs:* §2.1, §3.4; SchemeAndStackFoundations §2.20, §5.10 (adjunction);
-NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use §§4.0 and 6.4 of the
-same roadmap (common resolution and ruledness), SchemeAndStackFoundations §§2.2,
+NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use NeronModelsAndSemistableAbelianVarietiesPartII §§4.0 and 6.4
+(common resolution and ruledness), SchemeAndStackFoundations §§2.2,
 2.5–2.6 and 3.2 (Leray, vanishing, coherent projective-space cohomology and genus-zero curves),
 JacobianChallenge §C.2 (cohomology and base change), AlgebraicCurves §3.5 and §12E
 (the genus of a curve with rational function field), and Mathlib

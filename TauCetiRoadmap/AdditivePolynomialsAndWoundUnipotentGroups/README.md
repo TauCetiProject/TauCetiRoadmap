@@ -759,11 +759,8 @@ Prove the following.
   through its filtration by root heights (Mil15, 15.59).
 - Every nontrivial unipotent `k`-group has a nonzero homomorphism to `𝔾_a`. This is the first term
   of its central series with quotients in `𝔾_a` (Mil15, Prop. 15.24; ReductiveGroups Layer 5).
-- A smooth connected subgroup of a group with (S) need not have (S): Rosenlicht's group (5.1)
-  lies in `𝔾_a²`.
 
-*Needs:* 3.4; ReductiveGroups Layers 3 and 5; Tau Ceti `TauCeti.UpperUnitriangular.groupScheme`;
-for the example of the last bullet only, 5.1.
+*Needs:* 3.4; ReductiveGroups Layers 3 and 5; Tau Ceti `TauCeti.UpperUnitriangular.groupScheme`.
 
 **Checks.**
 - `𝔾_m` has no composition series with quotients `𝔾_a`: it is not unipotent.
@@ -883,6 +880,8 @@ Prove the following.
   not have (W) (Con15, Remark 2.3; AnabelianGeometryAndNonabelianChabauty, Layer 2, 'Unipotent
   groups and their homogeneous quotients in characteristic zero', (a)).
 - A group with (S) and (W) is trivial.
+- A smooth connected subgroup of a group with (S) need not have (S): Rosenlicht's group (5.1)
+  lies in `𝔾_a²`.
 
 *Needs:* 4.1, 4.3; ReductiveGroups Layer 3; AnabelianGeometryAndNonabelianChabauty, Layer 2,
 'Unipotent groups and their homogeneous quotients in characteristic zero', (a); for the Checks

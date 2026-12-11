@@ -230,8 +230,10 @@ statements of [EGNO] §7.9. Compare the algebra-module instance with the
 existing equalizer-based internal Hom rather than rebuilding it.
 *Needs:* 0.3 and the finite linear action interfaces of Layer 1 for
 representability, evaluation and composition. Only the additional
-exact-module internal-Hom conclusions use Layer 2; the core
-representability used in 3.2 does not. The rigid action adjunctions used
+exact-module internal-Hom conclusions use Layer 2.
+
+The core
+representability used in 3.2 does not use Layer 2. The rigid action adjunctions used
 here must also be stated for the weaker right-exact-in-`C` action data,
 without using 3.3. [EGNO] opening of §7.9, Definition 7.9.2
 and Lemma 7.9.4 through Proposition 7.9.7. Remark 7.9.1 concerns the ind-object extension; it is

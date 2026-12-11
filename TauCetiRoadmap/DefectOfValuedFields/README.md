@@ -511,7 +511,7 @@ Prove:
   Theorem 2.22). Route: §1.3, and LocalFieldsRamificationPartII §3.5 (`Kᵃ = Kᵗ·P` for a maximal
   purely wild `P`).
 
-*Needs:* §§0.2–0.3, 1.1–1.5, 2.1–2.2; AxKochenErshov Conventions (finitely ramified fields) and
+*Needs:* §§0.2–0.3, 1.1–1.5, 2.1; AxKochenErshov Conventions (finitely ramified fields) and
 §2.3; LocalFieldsRamificationPartII §§3.5, 5.1; PadicallyClosedFields §0.3 (comparison only); Mathlib
 `IsIntegralClosure.finite`, `IsIntegralClosure.isDedekindDomain`,
 `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, `Ideal.sum_ramification_inertia_eq_finrank`.
@@ -677,8 +677,7 @@ Prove:
   with Lemma 2.23, which is K11b Theorem 1.2 of §3.5).
 
 *Needs:* §§0.3, 1.1–1.4, 2.4, 3.2, 3.5 (for the last bullet); AxKochenErshov §§2.1–2.3
-(pseudo-Cauchy sequences, Kaplansky's theorems, algebraically maximal fields); §5.6 and
-AxKochenErshov §3.5 (used by the Checks only).
+(pseudo-Cauchy sequences, Kaplansky's theorems, algebraically maximal fields).
 
 **Checks.**
 - `ℚ` with the `7`-adic valuation and `z` a `7`-adic square root of `2` in `ℚʰ`: `ℚʰ/ℚ` is immediate
@@ -686,15 +685,6 @@ AxKochenErshov §3.5 (used by the Checks only).
   bullet does not apply and `ℚ(√2)/ℚ` is not a defect extension.
 - The converse of the first bullet fails without unibranchedness and prime degree: `v(z − K)`
   without maximum does not make `K(z)/K` immediate in general (K10a, after Corollary 2.20).
-- The hypothesis on `K(z)/K` is needed in the second assertion of the second bullet as well. Let
-  `K` be the perfect hull of `k(t)` (`k` algebraically closed of characteristic `p`, `t`-adic), so
-  `Γ_K = ℤ[1/p]`, let `y = ϑ` with `ϑᵖ − ϑ = 1/t` (`K(y)/K` is immediate by AxKochenErshov §3.5,
-  Checks, and `dist(y, K) = 0⁻` is computed in §5.6, Checks), and for a prime `ℓ ≠ p` let
-  `z = ϑ + t^{1/ℓ}`. Then `v(y − z) = 1/ℓ > 0⁻`, so `y ∼_K z`; but the `pℓ` conjugates
-  `ϑ + i + ζʲt^{1/ℓ}` (`ζ` a primitive `ℓ`-th root of unity) are distinct, so `K(z) = K(ϑ, t^{1/ℓ})`
-  has degree `pℓ` and contains an element of value `1/ℓ ∉ Γ_K`: `K(z)/K` is not immediate. With
-  `z = ϑ + c` for `c ∈ V` instead, again `y ∼_K z`, and the hypothesis holds: `K(z) = K(ϑ)` is
-  unibranched of degree `p` and immediate.
 
 ### 3.4 Algebraic maximality by extremal polynomials
 
@@ -766,8 +756,7 @@ over `ℚ` at `7`: a polynomial without extremal value (§3.4).
 ### Dependencies
 
 Layers 0–2; AxKochenErshov Layer 1 and §§2.1–2.3; LocalFieldsRamificationPartII §§1.3, 2.5, 4.1,
-5.1, 5.3; Mathlib `LowerSet`; Tau Ceti `TauCeti.ConvexSubgroup`. A Check of §3.3 uses §5.6 and
-AxKochenErshov §3.5.
+5.1, 5.3; Mathlib `LowerSet`; Tau Ceti `TauCeti.ConvexSubgroup`.
 
 ## Layer 4: completions of valued fields of arbitrary height
 
@@ -921,7 +910,7 @@ element there is `α ∈ Γ_K` below `H` with `nα > nx` (halving in `Γ_K/H`, a
 `ηᵖ = a + c`, `v(ϑᵖ − ηᵖ) = v(ϑ − (ηᵖ − a)) ∈ Λ(ϑ, K)`, which compares `pv(ϑ − η)` with `δ`; then §3.1
 in `Γ̃_K`.
 
-*Needs:* §§3.1–3.3, 5.1; §5.6 (used by the Checks only).
+*Needs:* §§3.1–3.3, 5.1.
 
 **Checks.**
 - If `K` has no proper immediate purely inseparable extension, every Artin–Schreier defect
@@ -929,10 +918,6 @@ in `Γ̃_K`.
   nontrivially valued, imperfect `K`, which has no Artin–Schreier extension at all while
   `Kᵃ/K` is immediate and purely inseparable (K10a after Corollary 4.3).
 - K10a Examples 4.17–4.20 exhibit both types, including distances `H⁻` with `H ≠ 0`.
-- The orientation of the convex-subgroup form: for the perfect hull of `k(t)` and
-  `ϑᵖ − ϑ = 1/t` (§5.6, Checks), `v(ϑ − K)` is the set of negative elements of `ℤ[1/p]`, the
-  elements below `H = 0`; the set of elements above `H`, the positive ones, contains no value
-  `v(ϑ − c)`, since `v(ϑ − c) < 0` for every `c ∈ K` (§5.1).
 - The clause on `Γ_K/H` cannot be dropped from the set form. Let `k = 𝔽_p(t, sᵖ)` with the
   `t`-adic valuation `v̄` (Conventions), `K = k((π))` with the composite `v` of the `π`-adic
   valuation `w` and `v̄`, so `Γ_K = ℤ ×ₗ ℤ`, and `ϑᵖ − ϑ = sᵖ/πᵖ`. Then `ϑ′ = πϑ` is a root of
@@ -961,12 +946,10 @@ KR23 Proposition 1.14(2)); for the converse, an `η ∈ K̂ ∖ K` has `dist(η,
 defect extension and `ζ ∈ L ∖ K`, then no purely inseparable `η` satisfies `ζ ∼_K η`, and
 `dist(ζ, K) = dist(ζ, K^{1/p^∞})` (K10a Proposition 4.5).
 
-*Needs:* §§3.2–3.3, 4.1, 5.1–5.2; §5.4 (used by the Checks only).
+*Needs:* §§3.2–3.3, 4.1, 5.1–5.2.
 
 **Checks.**
 - For `η ∈ K̂ ∖ K` no `b` works: `pε` lies above `Γ̃_K`.
-- For a nontrivially valued `K` without Artin–Schreier extensions, `K` is dense in its perfect hull
-  and `K̂` is perfect (K10a Theorem 1.11, from this section and §5.4).
 
 ### 5.4 Persistence and Kuhlmann's characterization of henselian defectless fields
 
@@ -1015,6 +998,8 @@ extensions); LocalFieldsRamificationPartII §5.1; §§3.5, 8.2 and LocalFieldsRa
   (which it uses for Lemma 4.15), and §3.5 carries it to the henselization, which is the perfect hull
   of `k(t)ʰ` (LocalFieldsRamificationPartII §2.8). K10a Example 4.20 gives an infinite algebraic
   extension of `k(t)` that is not inseparably defectless.
+- For a nontrivially valued `K` without Artin–Schreier extensions, `K` is dense in its perfect hull
+  and `K̂` is perfect (K10a Theorem 1.11, from §5.3 and §5.4).
 
 ### 5.5 Completions and the completion defect
 
@@ -1054,7 +1039,7 @@ extensions this is §5.2 (KR23 Proposition 3.9); and for every subextension `N` 
 (KR23 Proposition 3.8, whose proof uses only that `a` is a generator, so that `ζ_p ∈ K` is not needed:
 §3.5 gives `dist(a, N) = dist(a, K)` and `Σ` is computed from any generator).
 
-*Needs:* §§3.1–3.3, 3.5, 5.1–5.2; Mathlib Kummer theory.
+*Needs:* §§3.1–3.3, 3.5, 5.1–5.2; AxKochenErshov §3.5 (for the Checks); Mathlib Kummer theory.
 
 **Checks.**
 - `Σ_σ` without `σg ≠ g` contains `∞` (take `g ∈ Kˣ`), so it is not a subset of `Γ_K`.
@@ -1063,6 +1048,23 @@ extensions this is §5.2 (KR23 Proposition 3.9); and for every subextension `N` 
   §3.5, Checks). With `cₙ = Σ_{i=1}^{n} t^{−1/pⁱ}`, `(ϑ − cₙ)ᵖ − (ϑ − cₙ) = t^{−1/pⁿ}`, so
   `v(ϑ − cₙ) = −1/p^{n+1}` and `dist(ϑ, K) = 0⁻ = {0}⁻`: the defect is independent, as it must be
   for the perfect `K`, which has no purely inseparable extension.
+
+**Checks for §3.3.**
+- The hypothesis on `K(z)/K` is needed in the second assertion of the second bullet as well. Let
+  `K` be the perfect hull of `k(t)` (`k` algebraically closed of characteristic `p`, `t`-adic), so
+  `Γ_K = ℤ[1/p]`, let `y = ϑ` with `ϑᵖ − ϑ = 1/t` (`K(y)/K` is immediate by AxKochenErshov §3.5,
+  Checks, and `dist(y, K) = 0⁻` is computed in §5.6, Checks), and for a prime `ℓ ≠ p` let
+  `z = ϑ + t^{1/ℓ}`. Then `v(y − z) = 1/ℓ > 0⁻`, so `y ∼_K z`; but the `pℓ` conjugates
+  `ϑ + i + ζʲt^{1/ℓ}` (`ζ` a primitive `ℓ`-th root of unity) are distinct, so `K(z) = K(ϑ, t^{1/ℓ})`
+  has degree `pℓ` and contains an element of value `1/ℓ ∉ Γ_K`: `K(z)/K` is not immediate. With
+  `z = ϑ + c` for `c ∈ V` instead, again `y ∼_K z`, and the hypothesis holds: `K(z) = K(ϑ)` is
+  unibranched of degree `p` and immediate.
+
+**Checks for §5.2.**
+- The orientation of the convex-subgroup form: for the perfect hull of `k(t)` and
+  `ϑᵖ − ϑ = 1/t` (§5.6, Checks), `v(ϑ − K)` is the set of negative elements of `ℤ[1/p]`, the
+  elements below `H = 0`; the set of elements above `H`, the positive ones, contains no value
+  `v(ϑ − c)`, since `v(ϑ − c) < 0` for every `c ∈ K` (§5.1).
 
 ### 5.7 The differential criterion
 

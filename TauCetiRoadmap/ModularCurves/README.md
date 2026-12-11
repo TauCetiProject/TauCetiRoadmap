@@ -2040,7 +2040,9 @@ needed only where the two sides must be identified.
 `gammaNaiveAction`, `gammaNaiveToGammaOneNaive`, `gammaNaiveRelRepData`, `gammaOneNaiveRelRepData`
 with their `hasProperty_etale_…`, `hasProperty_isFinite_…` and `hasProperty_surjective_…`,
 `eq_one_of_gammaNaiveAction_hom_app_eq_self`, `EllipticCurveGeom.IsFiberwiseInjective` and
-`isFiberwiseInjective_iff_range_eq_ker`. There is no dependency on §0.8 or Layer 4.
+`isFiberwiseInjective_iff_range_eq_ker`.
+
+There is no dependency on §0.8 or Layer 4.
 
 ### 3.3 Rigidity of naive level structures
 
