@@ -2024,7 +2024,7 @@ Outside this roadmap: the computation of local terms of Satake sheaves on affine
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
-- §E1.4: derived tensor product and internal Hom; §E2.6: enhanced hypercover descent; §E3.2: the adjoint functor theorem and localisations; §E3.4: coherent ringed diagrams and coherent mates with their pasting law; §E3.5: partial right and left adjoints in selected simplicial directions under edge adjointability and mixed-square Beck–Chevalley hypotheses (Liu–Zheng, *Enhanced six operations*, arXiv v4, Proposition 2.2.4, pp. 79–80); §E5:abstract.1: symmetric monoidal ∞-categories.
+- §E1.4: derived tensor product and internal Hom; §E2.6: enhanced hypercover descent; §E3.2: the adjoint functor theorem and localisations; §E3.4: coherent ringed diagrams and coherent mates with their pasting law; §E3.5: partial right and left adjoints in selected simplicial directions under edge adjointability and mixed-square Beck–Chevalley hypotheses (Liu–Zheng, *Enhanced six operations*, arXiv v4, Proposition 2.2.4, p. 79, and its dual, Remark 2.2.5(1), p. 81); §E5:abstract.1: symmetric monoidal ∞-categories.
 
 What EnhancedDerivedSheaves must provide (gap:vs-pii-enhanced-operation-map): in §E3.4, an enhanced operation map on restricted multisimplicial nerves encoding tensor products, pullbacks and exceptional pushforwards with their coherent exchange transformations (Liu–Zheng, *Enhanced six operations*, §§2.3 and 3.4).
 
@@ -2034,7 +2034,7 @@ These two are extensions of §E3.4 beyond ringed diagrams; VS7.4 and VS7.5 depen
 
 ### From TauCetiRoadmap.AnalyticStacks
 
-- §0.3 (2): the comparison of restricted multisimplicial nerves as a categorical equivalence under the admissibility, factorisation and truncation hypotheses of Liu–Zheng, *Gluing restricted nerves*, arXiv v4, Theorem 5.4; a Check there verifies these hypotheses for proper maps and open immersions of qcqs schemes. Used by VS7.4 and VS7.5.
+- §0.3 (2): the comparison of restricted multisimplicial nerves as a categorical equivalence under the admissibility, factorisation and truncation hypotheses of Liu–Zheng, *Gluing restricted nerves*, arXiv v4, Theorem 5.4; a Check there verifies these hypotheses for proper maps and open immersions of qcqs schemes. Used by VS7.4, which applies it three times, as in the proof of Corollary 0.4 of *Gluing restricted nerves*, pp. 3–4, and by VS7.5.
 
 ### From TauCetiRoadmap.EtaleDualityAndPerverseSheaves
 
