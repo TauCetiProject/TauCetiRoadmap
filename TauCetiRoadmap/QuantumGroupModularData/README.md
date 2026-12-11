@@ -206,6 +206,18 @@ modular case via the generic global-dimension positivity theorem,
 and set sMat = S/Δ. The normalized entries lie in ℚ(s,Δ);
 claiming they already lie in ℚ(s) requires an additional proof.
 
+This Weyl-field calculation applies to the original quantum category and
+its X-labelled full subcategories. For an ordinary modularization D,
+construct a finite extension K_D/K defining the regular algebra, its
+multiplication and the resolved simple-module idempotents. Prove split
+quotient and ribbon descent over K_D and its scalar-extension comparison
+with the actual ℂ category D. Construct this field from the finite
+algebra/module and stabilizer-cocycle data of §3.3; existence and the
+chosen splitting field are owned targets, not inferred from orbit sums.
+The quotient S and twist lie in this proved K_D; normalized quotient S
+may additionally require its own dimension square root. They are not
+asserted to lie in K merely because the pre-quotient Weyl matrix does.
+
 With τ± = Σλ θλ^±1 dλ², prove the specialized identities
 τ+τ− = Δ² and (S T)³ = τ− S². If κ³ = τ+/Δ,
 then tMat = κT satisfies (sMat tMat)³ = sMat² and sMat⁴ = I.
@@ -247,6 +259,12 @@ multiplicities, not through a rounded Verlinde sum. The generic
 signed-permutation arithmetic retains its existing modular-data owner;
 the split K-model and root/phase realization are owned here.
 
+For D use the proved K_D-model and a specified field embedding
+K_D → ℂ extending the cyclotomic embedding. The extension need not
+preserve K_D as a subfield of ℂ. Prove transport of the regular algebra,
+local modules and resolved simple labels before comparing the quotient
+matrices; fixed-point resolution remains part of the comparison.
+
 ### 4.2 Matrix integral models and exceptional primes
 
 Construct the raw S, dimension and twist matrices over
@@ -263,6 +281,13 @@ These are integral models of the finite matrix data. A characteristic-p
 modular-category construction or an integral ribbon-category model
 requires separate categorical base-change and semisimplicity theorems;
 the matrix specialization is not their substitute.
+
+For D, construct a localization of the integer ring of the proved K_D
+that contains the regular-algebra structure constants, resolved
+idempotents and quotient matrix entries. Clear their finitely many
+algebraic denominators and state the excluded primes explicitly.
+Prove specialization of these finite data agrees with §3.3. A ring
+model for the original Weyl matrix is not already a ring model for D.
 *Needs:* §1.2, §4.1, cyclotomic integers and localization APIs;
 QuantumEnvelopingAlgebras integral specialization for the semilinear
 operator comparison, with its exact base-change hypotheses.
@@ -296,8 +321,9 @@ negligible quotient, alcove simples and fusion rules retain their
 existing owners. Generic tensor-group actions, fusion centralizers,
 modular identities and lift/congruence theorems retain theirs. This
 roadmap owns quantum trace/formula transport, root/lattice modularity,
-concrete transparent-centre and quotient calculations, and the A1
-finite formulas. External VOA constructions are not required.
+concrete transparent-centre and quotient calculations, split field
+models and their quantum/quotient scalar-extension comparisons, and
+the A1 finite formulas. External VOA constructions are not required.
 
 Merge order: quantum-root and generic spherical/modular suppliers;
 Layer1; Layer2 and §3.1; §3.2; §3.3; Layer4. Within §4.1, the
