@@ -1,15 +1,17 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.ModelCategoryTheory.KanQuillen.Suggested
-public import TauCetiRoadmap.ModelCategoryTheory.MonoidalModelCategories.Suggested
+public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
 
 /-!
 # Left Bousfield localization and presentations: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib,
-Part KanQuillen's `Suggested.lean` (weak homotopy equivalences) and Part MonoidalModelCategories'
-`Suggested.lean` (`IsModelCategoryOver`, `IsCombinatorialModel`). A simplicial model category is
+The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib
+and Tau Ceti's weak homotopy equivalences, and restates in the same form three classes of the other
+Parts, so that it imports no roadmap's module: left Quillen bifunctors `IsLeftQuillenBifunctor`
+(Part ModelCategories §2.4.1), `V`-model categories `IsModelCategoryOver` (Part
+MonoidalModelCategories §3.1.1) and combinatorial model categories `IsCombinatorialModel` (Part
+ModelCategories §4.1.1). A simplicial model category is
 a model category `A` with a left action of simplicial sets (`MonoidalLeftAction SSet A`) satisfying
 `IsModelCategoryOver`, tensored and cotensored: each `− ⊙ X` and each `K ⊙ −` is a left adjoint.
 The simplicial sets carry a model structure given as a term, pinned to the Kan–Quillen structure by
@@ -43,8 +45,7 @@ It states, each admitted with `sorry`:
   it simplicial (EnrichedCategories §4.2.2).
 
 Weak homotopy equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence` (file
-`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`), imported through Part
-KanQuillen's `Suggested.lean`.
+`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`).
 
 Every headline theorem of the README is stated.
 -/
@@ -108,6 +109,43 @@ def IsLeftProperModel {B : Type*} [Category B] (N : ModelCategory B) : Prop :=
       (@weakEquivalences B _ N.categoryWithWeakEquivalences) f →
         (@weakEquivalences B _ N.categoryWithWeakEquivalences) g
 
+/-- A bifunctor between model categories is a left Quillen bifunctor when it preserves initial
+objects in each variable and the pushout-product of two cofibrations is a cofibration, and a weak
+equivalence as soon as one of the two is. (Part ModelCategories §2.4.1, in the form of Part
+MonoidalModelCategories; Hovey, Def. 4.2.1.) -/
+structure IsLeftQuillenBifunctor {C₁ : Type*} [Category C₁] [ModelCategory C₁] {C₂ : Type*}
+    [Category C₂] [ModelCategory C₂] {C₃ : Type*} [Category C₃] [ModelCategory C₃]
+    (F : C₁ ⥤ C₂ ⥤ C₃) : Prop where
+  isInitial_left ⦃A : C₁⦄ (hA : IsInitial A) (Y : C₂) : Nonempty (IsInitial ((F.obj A).obj Y))
+  isInitial_right (X : C₁) ⦃B : C₂⦄ (hB : IsInitial B) : Nonempty (IsInitial ((F.obj X).obj B))
+  cofibration ⦃A B : C₁⦄ ⦃X Y : C₂⦄ (i : A ⟶ B) (j : X ⟶ Y) (sq : F.PushoutObjObj i j)
+    [Cofibration i] [Cofibration j] : Cofibration sq.ι
+  weakEquivalence_left ⦃A B : C₁⦄ ⦃X Y : C₂⦄ (i : A ⟶ B) (j : X ⟶ Y)
+    (sq : F.PushoutObjObj i j) [Cofibration i] [Cofibration j] [WeakEquivalence i] :
+    WeakEquivalence sq.ι
+  weakEquivalence_right ⦃A B : C₁⦄ ⦃X Y : C₂⦄ (i : A ⟶ B) (j : X ⟶ Y)
+    (sq : F.PushoutObjObj i j) [Cofibration i] [Cofibration j] [WeakEquivalence j] :
+    WeakEquivalence sq.ι
+
+/-- Hovey's `V`-model category, for a left action of `V` on `M`: the action is a left Quillen
+bifunctor and `Q ⊙ X ⟶ 𝟙_ V ⊙ X` is a weak equivalence for every weak equivalence `Q ⟶ 𝟙_ V` out of
+a cofibrant object and every cofibrant `X`; closedness is carried separately. (Part
+MonoidalModelCategories §3.1.1; Hovey, Def. 4.2.18.) -/
+class IsModelCategoryOver (V : Type*) [Category V] [ModelCategory V] [MonoidalCategory V]
+    (M : Type*) [Category M] [ModelCategory M] [MonoidalLeftAction V M] : Prop where
+  isLeftQuillenBifunctor : IsLeftQuillenBifunctor (MonoidalLeftAction.curriedAction V M)
+  weakEquivalence_actionHomLeft ⦃Q : V⦄ (q : Q ⟶ 𝟙_ V) [IsCofibrant Q] [WeakEquivalence q] (X : M)
+    [IsCofibrant X] : WeakEquivalence (((MonoidalLeftAction.curriedAction V M).map q).app X)
+
+/-- A model category is combinatorial when it is locally presentable and its cofibrations and
+trivial cofibrations are `I.rlp.llp` and `J.rlp.llp` for small sets of maps `I`, `J`. (Part
+ModelCategories §4.1.1, in the form of Part MonoidalModelCategories; HTT, Def. A.2.6.1.) -/
+class IsCombinatorialModel.{w, v₀, u₀} (C : Type u₀) [Category.{v₀} C] [ModelCategory C] :
+    Prop where
+  isLocallyPresentable : IsLocallyPresentable.{w} C
+  exists_generators : ∃ I J : MorphismProperty C, I.IsSmall.{w} ∧ J.IsSmall.{w} ∧
+    cofibrations C = I.rlp.llp ∧ trivialCofibrations C = J.rlp.llp
+
 section General
 
 variable {A : Type u'} [Category.{u} A] [MonoidalLeftAction SSet.{u} A]
@@ -144,9 +182,9 @@ theorem exists_leftBousfieldLocalization (MS : ModelCategory SSet.{u})
     (hcof : @cofibrations _ _ MS.categoryWithCofibrations = MorphismProperty.monomorphisms SSet.{u})
     (hfib : @fibrations _ _ MS.categoryWithFibrations = SSet.modelCategoryQuillen.J.rlp)
     [MA : ModelCategory A]
-    (hsimp : @MonoidalModelCategories.IsModelCategoryOver SSet.{u} _ MS _ A _ MA _)
+    (hsimp : @IsModelCategoryOver SSet.{u} _ MS _ A _ MA _)
     (hcot : ∀ K : SSet.{u}, (MonoidalLeftAction.actionLeft A K).IsLeftAdjoint)
-    (hcomb : @MonoidalModelCategories.IsCombinatorialModel.{u} A _ MA)
+    (hcomb : @IsCombinatorialModel.{u} A _ MA)
     (hlp : IsLeftProperModel MA)
     (T : MorphismProperty A) [T.IsSmall.{u}]
     (hT : ∀ ⦃X Y : A⦄ (t : X ⟶ Y), T t →
@@ -160,8 +198,8 @@ theorem exists_leftBousfieldLocalization (MS : ModelCategory SSet.{u})
             ((@weakEquivalences A _ N.categoryWithWeakEquivalences) f ↔
               ∀ Z : A, IsFibrantLocal MA T Z →
                 SSet.IsWeakHomotopyEquivalence ((mapSpaceMap f).app Z))) ∧
-        @MonoidalModelCategories.IsCombinatorialModel.{u} A _ N ∧
-        @MonoidalModelCategories.IsModelCategoryOver SSet.{u} _ MS _ A _ N _ ∧
+        @IsCombinatorialModel.{u} A _ N ∧
+        @IsModelCategoryOver SSet.{u} _ MS _ A _ N _ ∧
         IsLeftProperModel N := by
   sorry
 
@@ -195,7 +233,7 @@ def projectiveCofibrations (C : Type u) [SmallCategory C] : MorphismProperty (C�
 /-- The levelwise weak homotopy equivalences of simplicial presheaves on `C`, the weak equivalences
 of the projective model structure. (README §3.2.1.) -/
 def levelwiseWeakEquivalences (C : Type u) [SmallCategory C] : MorphismProperty (Cᵒᵖ ⥤ SSet.{u}) :=
-  MorphismProperty.functorCategory KanQuillen.weakHomotopyEquivalences.{u} Cᵒᵖ
+  MorphismProperty.functorCategory (fun _ _ f ↦ SSet.IsWeakHomotopyEquivalence f) Cᵒᵖ
 
 /-- Dugger's theorem: every combinatorial model category `M` is Quillen equivalent to a
 combinatorial localization of the projective model structure on simplicial presheaves on a small
@@ -203,10 +241,10 @@ category `C`, that is, a combinatorial model structure with the projective cofib
 equivalences contain the levelwise weak homotopy equivalences. (README §3.3.3; Dugger,
 *Combinatorial model categories have presentations*, Thm 1.1.) -/
 theorem exists_isQuillenEquivalence_localization (M : Type u') [Category.{u} M] [ModelCategory M]
-    [MonoidalModelCategories.IsCombinatorialModel.{u} M] :
+    [IsCombinatorialModel.{u} M] :
     ∃ (C : Type u) (_ : SmallCategory C) (N : ModelCategory (Cᵒᵖ ⥤ SSet.{u}))
       (L : (Cᵒᵖ ⥤ SSet.{u}) ⥤ M) (R : M ⥤ (Cᵒᵖ ⥤ SSet.{u})) (adj : L ⊣ R),
-      @MonoidalModelCategories.IsCombinatorialModel.{u} _ _ N ∧
+      @IsCombinatorialModel.{u} _ _ N ∧
         @cofibrations _ _ N.categoryWithCofibrations = projectiveCofibrations C ∧
         levelwiseWeakEquivalences C ≤ @weakEquivalences _ _ N.categoryWithWeakEquivalences ∧
         IsQuillenEquivalence N adj := by
@@ -219,13 +257,13 @@ theorem exists_isQuillenEquivalence_simplicial (MS : ModelCategory SSet.{u})
     (hcof : @cofibrations _ _ MS.categoryWithCofibrations = MorphismProperty.monomorphisms SSet.{u})
     (hfib : @fibrations _ _ MS.categoryWithFibrations = SSet.modelCategoryQuillen.J.rlp)
     (M : Type u') [Category.{u} M] [ModelCategory M]
-    [MonoidalModelCategories.IsCombinatorialModel.{u} M] :
+    [IsCombinatorialModel.{u} M] :
     ∃ (B : Type (u + 1)) (_ : Category.{u} B) (_ : MonoidalLeftAction SSet.{u} B)
       (N : ModelCategory B) (L : B ⥤ M) (R : M ⥤ B) (adj : L ⊣ R),
-      @MonoidalModelCategories.IsModelCategoryOver SSet.{u} _ MS _ B _ N _ ∧
+      @IsModelCategoryOver SSet.{u} _ MS _ B _ N _ ∧
         (∀ X : B, (MonoidalLeftAction.actionRight SSet.{u} X).IsLeftAdjoint) ∧
         (∀ K : SSet.{u}, (MonoidalLeftAction.actionLeft B K).IsLeftAdjoint) ∧
-        @MonoidalModelCategories.IsCombinatorialModel.{u} B _ N ∧ IsLeftProperModel N ∧
+        @IsCombinatorialModel.{u} B _ N ∧ IsLeftProperModel N ∧
         IsQuillenEquivalence N adj := by
   sorry
 
@@ -237,16 +275,16 @@ theorem exists_isQuillenEquivalence_leftLinear (MS : ModelCategory SSet.{u})
     (hcof : @cofibrations _ _ MS.categoryWithCofibrations = MorphismProperty.monomorphisms SSet.{u})
     (hfib : @fibrations _ _ MS.categoryWithFibrations = SSet.modelCategoryQuillen.J.rlp)
     (M : Type u') [Category.{u} M] [MM : ModelCategory M]
-    [MonoidalModelCategories.IsCombinatorialModel.{u} M] [MonoidalLeftAction SSet.{u} M]
-    (hM : @MonoidalModelCategories.IsModelCategoryOver SSet.{u} _ MS _ M _ MM _)
+    [IsCombinatorialModel.{u} M] [MonoidalLeftAction SSet.{u} M]
+    (hM : @IsModelCategoryOver SSet.{u} _ MS _ M _ MM _)
     (htens : ∀ X : M, (MonoidalLeftAction.actionRight SSet.{u} X).IsLeftAdjoint)
     (hcot : ∀ K : SSet.{u}, (MonoidalLeftAction.actionLeft M K).IsLeftAdjoint) :
     ∃ (B : Type (u + 1)) (_ : Category.{u} B) (_ : MonoidalLeftAction SSet.{u} B)
       (N : ModelCategory B) (L : B ⥤ M) (R : M ⥤ B) (adj : L ⊣ R) (_ : L.LeftLinear SSet.{u}),
-      @MonoidalModelCategories.IsModelCategoryOver SSet.{u} _ MS _ B _ N _ ∧
+      @IsModelCategoryOver SSet.{u} _ MS _ B _ N _ ∧
         (∀ X : B, (MonoidalLeftAction.actionRight SSet.{u} X).IsLeftAdjoint) ∧
         (∀ K : SSet.{u}, (MonoidalLeftAction.actionLeft B K).IsLeftAdjoint) ∧
-        @MonoidalModelCategories.IsCombinatorialModel.{u} B _ N ∧ IsLeftProperModel N ∧
+        @IsCombinatorialModel.{u} B _ N ∧ IsLeftProperModel N ∧
         IsQuillenEquivalence N adj := by
   sorry
 

@@ -57,8 +57,9 @@ within that section — and a single labeled statement, cited as `§2.1.1` here 
   §2.1.2 with `IsFibrantLocalObject` (the fibrant `T`-local simplicial sets, that is, the `T`-local Kan
   complexes) and `localEquivalences`; §2.1.1 with `mapSpace`, `mapSpaceMap` (the mapping spaces, right
   adjoint to the action), `IsFibrantLocal` and `IsLeftProperModel`, for a simplicial model category in the
-  form of Part MonoidalModelCategories' `IsModelCategoryOver`; and §3.3.3 and the first clause of §3.3.4
-  with Part MonoidalModelCategories' `IsCombinatorialModel` (Part ModelCategories §4.1.1),
+  form `IsModelCategoryOver` of Part MonoidalModelCategories §3.1.1, with `IsLeftQuillenBifunctor` (Part
+  ModelCategories §2.4.1); and §3.3.3 and the first clause of §3.3.4 with `IsCombinatorialModel` (Part
+  ModelCategories §4.1.1; the three classes are restated in the form of Part MonoidalModelCategories),
   `IsQuillenEquivalence` (Part ModelCategories §2.2.1), `projectiveCofibrations` and
   `levelwiseWeakEquivalences` (§3.2.1); the second clause of §3.3.4 asks the left adjoint to be
   Mathlib's `Functor.LeftLinear` for the actions of simplicial sets.
