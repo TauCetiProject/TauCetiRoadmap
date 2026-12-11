@@ -1485,7 +1485,8 @@ Prove identity and composition of these choice comparisons by the same
 mode extensionality, including zero products and repeated simple labels.
 For the vacuum, compare E(V_source) with V_canonical and transport the
 natural left unitor furnished by the actual module field. Preserve the
-right-unit/skew comparison in the later analytic branch. Changing a basis,
+right-unit/skew comparison with its actual phase as in 9.2a; the right
+unitor itself is algebraic, before the triangle and analytic coherence. Changing a basis,
 representative family or quasi-inverse must preserve these universal maps.
 
 Source: maintained TensorCatOrdinary, TensorCatBifunctor and TensorCatUnit,
@@ -1631,6 +1632,93 @@ Source: HLZ VI Assumption 10.1 and HLZ VIII Assumptions 12.1–12.2.
 naturality, pentagon, triangle and both hexagons, giving an additive braided
 monoidal category; when C is also abelian, give its braided tensor category.
 Source: HLZ VIII Theorem 12.15.
+
+9.2a Transport the ordinary associator and unitors through the actual
+categorical comparisons of 6.3a and 8.2a, with explicit coherence suppliers.
+Fix the same representing products and the associator obtained from the
+complete four-point range comparison. Use the source's upper-half-plane
+skew phase `c_n=exp(−πi(n+1))` and its inverse phase. In modes the skew is
+`c_n Σ_(j≥0) ((−1)^j/j!) L(−1)^j Y_(n+j)` with the input vectors exchanged;
+truncation makes this sum finite. Prove all-state naturality and preservation
+of the full universal property, then identify the right unitor with the
+skew module-field representing product. This step needs chosen products
+and full skew identities, not an analytic associativity or rationality input.
+The skew equivalence alone does not prove either hexagon.
+
+For four homogeneous inputs of weights α,β,γ,δ, pair with an output
+functional supported on weight ε. Use one common chart with positions
+`1+s+r, 1+s, 1, 0`, where `0<r<s` and `s+r<1`, and principal positive-real
+powers. Construct the actual three-intertwiner expansion at each of the
+five bracketings. At every internal node use mode
+`weight_left+weight_right−weight_output−1`; the two intermediate weights
+are w₁,w₂, with ε at the root. The factors are:
+
+| Bracketing | Internal weights | Scalar coordinate factor |
+| --- | --- | --- |
+| L=(((XY)Z)T) | w₁ on XY, w₂ on (XY)Z | r^(w₁−α−β) s^(w₂−w₁−γ) |
+| I=((X(YZ))T) | w₁ on YZ, w₂ on X(YZ) | s^(w₁−β−γ) (s+r)^(w₂−α−w₁) |
+| M=X((YZ)T) | w₁ on YZ, w₂ on (YZ)T | s^(w₁−β−γ) (1+s+r)^(ε−α−w₂) |
+| R=X(Y(ZT)) | w₁ on ZT, w₂ on Y(ZT) | (1+s)^(w₂−β−w₁) (1+s+r)^(ε−α−w₂) |
+| P=(XY)(ZT) | w₁ on XY, w₂ on ZT | r^(w₁−α−β) (1+s)^(ε−w₁−w₂) |
+
+For a module map k from a bracketed object to the output module, write
+A_b(k,d,w₁,w₂) for its paired nested coefficient times this factor. Identify
+it with the canonical completed evaluation on the matched modules; a total
+tsum definition alone is not that analytic identification. For every b,k,d
+prove both norm-fiber bounds
+`∀w₁, Summable (w₂↦‖A_b(k,d,w₁,w₂)‖)` and
+`Summable (w₁↦Σ_w₂ ‖A_b(k,d,w₁,w₂)‖)`.
+Use these bounds to prove joint summability on ℂ×ℂ and both Fubini orders.
+Slice convergence alone does not bound the outer sum of norms. If the
+headline's triple-convergence supplier is used instead, prove its exact
+coordinate, support and absolute-sum transport to these coefficients.
+
+Prove each four-point edge inside that same five-point function, using
+8.2a's same normalized associator with the unaffected internal weight fixed.
+The edges are L→I→M→R and L→P→R. In the last edge P→R the fixed ZT weight
+moves from the second index to the first; prove the `(w₁,w₂)↦(w₂,w₁)`
+exchange with the corresponding factor and the justified swapped Fubini order.
+Prove injectivity of the complete L evaluation on all module maps k, using
+coefficient uniqueness and nested universal-mode spanning. The two pentagon
+paths then have equal evaluations by chaining the five edge identities;
+faithfulness yields equality of the actual module maps, and the fourfold-mode
+spanning theorem gives the full pentagon. The edge suppliers do not assume
+the desired equality of paths.
+
+For the triangle, prove both inverse unitors are the universal coefficient
+at the vacuum vector and inner mode −1. The right-vacuum coefficient is
+surjective because it is the inverse right unitor. Thus linear maps out of
+`(X⊠V)⊠Y` are determined by the creation slice
+`Y^((X,V),Y)_q(Y^(X,V)_(-1)(x,1),y)`.
+For the same analytic associator a, prove on this slice that
+`(id_X⊠l_Y) a_(X,V,Y)` gives `Y^(X,Y)_q(x,y)`. This reduced vacuum
+creation compatibility is equivalent to the full triangle; a separately
+chosen vacuum associator satisfying the triangle must first be proved equal
+to the global analytic associator. No arbitrary vacuum-module vector or
+independent inner mode is required by this reduced test.
+
+Compare the source triple/fourfold mode-spanning maps, five-point evaluations,
+unitors and the actual associator with the canonical ones using 6.3a's
+all-mode natural product comparisons. Transport naturality, pentagon and
+triangle as equalities of these same module maps; then instantiate the
+canonical monoidal structure. The source monoidalCategoryOfModes consumes
+those equalities, and monoidalCategoryOfStronglyRationalSewing still consumes
+FivePointSewingInput and VacuumCreationCompatibility even though its
+four-point PBW-relative input is supplied. Qualify any later producer of
+those remaining inputs before using it; no source-wide absence is inferred
+from these assembly files. The braiding, both hexagons and logarithmic HLZ
+construction retain 9.2–9.3's full independent targets and suppliers.
+
+Sources: maintained TensorCatSkewUnit/BraidingSkewJacobi for full skew and
+right-unit naturality; TensorCatVacuum for creation and triangle reduction;
+TensorCatFivePoint/Sewing for the common chart, five edges, norm-fiber/Fubini
+criterion and conditional sewing assembly; TensorCatCoherence for nested
+mode spanning and monoidal packaging. These source-to-canonical interfaces
+refine the ordinary specialization of HLZ VIII §12, not its general
+logarithmic hypotheses or an arbitrary associator family.
+**Needs:** 1.3a's matched supported duals; 1.6a's full skew comparison;
+6.3a's actual bifunctor/category equivalence; 8.2a's normalized associator;
+8.2/9.1's exact triple analytic suppliers and coefficient uniqueness.
 
 9.3 For the C₂ category in Layer 7, prove every closure and analytic supplier
 and the exact bridge to HLZ's real-weight category, then construct its actual
@@ -1960,6 +2048,15 @@ TensorCatCoherence's mode-spanning reductions consume a specified associator
 and its five-point coefficient identities; they are separate from obtaining
 an individual reassociation. This is proof material for the original
 ordinary/logarithmic categorical targets, not a new owner or library.
+
+For 9.2a, TensorCatSkewUnit and TensorCatVacuum supply the actual right unit,
+its inverse vacuum coefficient, creation-slice spanning and the reduced
+triangle equivalence. TensorCatFivePoint and TensorCatSewing provide the
+five bracketings, both Fubini orders and the edge-to-pentagon calculation;
+norm-fiber bounds, faithfulness and normalized fiber edges are their
+explicit additional inputs. Canonical comparisons and the same associator
+must be retained throughout. Monoidal packaging is downstream of those
+identities, while both hexagons remain the independent braided target.
 
 ## References
 
