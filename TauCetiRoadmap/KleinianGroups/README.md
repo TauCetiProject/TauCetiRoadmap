@@ -526,11 +526,11 @@ covolume (bianchi F ι) = |d_F|^(3/2) · ζ_F(2) / (4π²).
 The route is the Tamagawa number of `SL₂`:
 
 1. *Local volumes.* For the standard model of `SL₂` over `𝒪_F` and its standard gauge form,
-   `|ω|_v(SL₂(𝒪_v)) = 1 − q_v⁻²` at every finite `v` (AdelicAlgebraicGroups §2.4, corrected volumes), so by
-   `TauCeti.dedekindZeta_eulerProduct_hasProd` at `s = 2`, with the finite places indexed by
-   `HeightOneSpectrum (𝓞 F)`, the product over finite `v` is `ζ_F(2)⁻¹`.
-2. *Strong approximation.* `SL₂` is simply connected and `SL₂(ℂ)` is noncompact, so by AdelicAlgebraicGroups §4.2
-   `SL₂(𝔸_F) = SL₂(F) · (SL₂(ℂ) × ∏_v SL₂(𝒪_v))`, and
+   `|ω|_v(SL₂(𝒪_v)) = 1 − q_v⁻²` at every finite `v` (AdelicAlgebraicGroups §2.4, corrected
+   volumes), so by `TauCeti.dedekindZeta_eulerProduct_hasProd` at `s = 2`, with the finite places
+   indexed by `HeightOneSpectrum (𝓞 F)`, the product over finite `v` is `ζ_F(2)⁻¹`.
+2. *Strong approximation.* `SL₂` is simply connected and `SL₂(ℂ)` is noncompact, so by
+   AdelicAlgebraicGroups §4.2 `SL₂(𝔸_F) = SL₂(F) · (SL₂(ℂ) × ∏_v SL₂(𝒪_v))`, and
    `SL₂(F)\SL₂(𝔸_F)` is `SL₂(𝒪_F)\SL₂(ℂ) × ∏_v SL₂(𝒪_v)` as a measure space.
 3. *Tamagawa number one.* `τ(SL₂) = 1` (EndoscopicTransferAndUnitaryTraceComparison §6.2) with
    `τ = |d_F|^(−3/2) ∏_v |ω|_v` (AdelicAlgebraicGroups §2.4, `λ_v = ρ = 1`) gives
@@ -561,7 +561,7 @@ The route is the Tamagawa number of `SL₂`:
 ### Dependencies
 
 Layers 1 and 3. PolylogarithmFunctions §§1.5 and 1.7 and Mathlib's log-sine integrals for
-§4.2. AdelicAlgebraicGroups §2.4, §4.2 and EndoscopicTransferAndUnitaryTraceComparison §6.2
+§4.2. AdelicAlgebraicGroups §§2.4 and 4.2 and EndoscopicTransferAndUnitaryTraceComparison §6.2
 for §4.6. The index law of §4.4 uses the countability and fundamental-domain hypotheses of §1.3,
 not `isDiscrete_bianchi`.
 
@@ -771,7 +771,7 @@ The Riemannian volume of `TauCeti.UpperHalfSpace (EuclideanSpace ℝ (Fin (n −
 complete hyperbolic quotient; the volume of the quotient is the volume of a fundamental domain;
 and `Isom(ℍ³) ≅ PSL₂(ℂ) ⋊ ℤ/2`.
 
-### From AdelicAlgebraicGroups AA.2.4, AA.3.4, AA.4.2
+### From AdelicAlgebraicGroups §§2.4, 3.4 and 4.2
 
 AdelicAlgebraicGroups §2.4: the Tamagawa measure `τ_G = |d_F|^(−d/2) ρ_G⁻¹ ∏_v λ_v |ω|_v` with the local
 normalizations `dx`, `2 dx dy` and `vol(𝒪_v) = 1`; for `SL₂`, whose character lattice is zero,

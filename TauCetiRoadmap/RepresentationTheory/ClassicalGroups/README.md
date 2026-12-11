@@ -260,7 +260,8 @@ construct only the remaining comparisons and API on that carrier.
 
 `TauCeti.permTensorAction ℂ n d : Representation ℂ (Equiv.Perm (Fin d)) (⨂[ℂ]^d V)`,
 permuting tensor factors, and its **commutation** with the `GLₙ`-action (they generate each other's
-commutants: Schur-Weyl duality, cited from [`../SchurWeyl`](../SchurWeyl/README.md)).
+commutants, by the native centralizer equalities; this is Schur-Weyl duality, treated in
+[`../SchurWeyl`](../SchurWeyl/README.md)).
 
 *Needs:* native permutation action and commutation; for the commutants, the native centralizer equalities.
 

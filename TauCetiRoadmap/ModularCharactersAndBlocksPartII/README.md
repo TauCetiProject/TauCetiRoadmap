@@ -1150,8 +1150,9 @@ the blocks of `N_G(D)`; ModularCharactersAndBlocks §§4.3, 6.2, 7.1.
 
 ### Dependencies
 
-Base Conventions and §§1.1, 1.3, 2.1–2.4, 3.1, 4.1–4.3, 6.1–6.2, 7.1, 8.2 (§7.1 for the changes of
-system and of level and for the Brauer correspondent of §6.4, §8.2 for the changes only);
+Base Conventions and ModularCharactersAndBlocks §§1.1, 1.3, 2.1–2.4, 3.1, 4.1–4.3, 6.1–6.2, 7.1, 8.2
+(ModularCharactersAndBlocks §7.1 for the changes of system and of level and for the Brauer
+correspondent of §6.4, ModularCharactersAndBlocks §8.2 for the changes only);
 CharacterTheory §§4.3, 4.4, 4.5 (§4.5 for the change of system); Tau Ceti central characters and
 degrees; Mathlib `padicValNat`; Mathlib `Ideal.exists_smul_eq_of_isGaloisGroup` for the change of
 place, and `IsDedekindDomain.HeightOneSpectrum.adicCompletion` with
@@ -1390,8 +1391,8 @@ correspondence is the identity on `B₀`.
 
 ### Dependencies
 
-Layer 6; base §§0.2, 1.2, 1.3, 2.1, 2.4, 3.1, 4.1, 4.2, 6.1–6.2, 7.1, 8.2; InductionRestriction
-Layers 2 and 5; Tau Ceti Clifford theory and induced class functions; Mathlib
+Layer 6; ModularCharactersAndBlocks §§0.2, 1.2, 1.3, 2.1, 2.4, 3.1, 4.1, 4.2, 6.1–6.2, 7.1, 8.2;
+InductionRestriction Layers 2 and 5; Tau Ceti Clifford theory and induced class functions; Mathlib
 `Rep.indResAdjunction`.
 
 ## Layer 8: blocks with a normal defect group
@@ -1501,8 +1502,8 @@ degrees is `|D|`).
 
 ### Dependencies
 
-Layers 6–7; §2.5; base §§3.1, 4.2, 5.1, 6.2–6.3, 7.2, 8.1; Tau Ceti Clifford theory, character
-counts and degrees; CharacterTheory §2.1.
+Layers 6–7; §2.5; ModularCharactersAndBlocks §§3.1, 4.2, 5.1, 6.2–6.3, 7.2, 8.1; Tau Ceti Clifford
+theory, character counts and degrees; CharacterTheory §2.1.
 
 ## Layer 9: the height zero and Alperin–McKay conjectures
 
@@ -1563,7 +1564,7 @@ the height zero property.
 
 ### Dependencies
 
-Layers 6 and 8; base §§6.2, 7.1.
+Layers 6 and 8; ModularCharactersAndBlocks §§6.2, 7.1.
 
 ## Downstream consumers
 
@@ -1662,7 +1663,7 @@ Already in the libraries, and consumed rather than rebuilt:
 
 Planned by other roadmaps, and imported by name and section:
 
-- ModularCharactersAndBlocks, its Conventions and §§0.2, 1.1–1.3, 2.1–2.4, 3.1, 4.1–4.3, 5.1,
+- ModularCharactersAndBlocks, its Conventions and §§0.2, 1.1–1.3, 2.1–2.5, 3.1, 4.1–4.3, 5.1,
   6.1–6.3, 7.1–7.2, 8.1–8.2: `p`-modular and splitting `p`-modular systems, the splitting
   `p`-modular system at a place over `p`, the lifting of block idempotents, Brauer characters,
   decomposition numbers, projective characters, the ordinary and modular block partitions,

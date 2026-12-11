@@ -420,7 +420,7 @@ The quotient and scheme-structure APIs retain the following laws under the respe
 
 ### 1.9 Normalized intersection matrices and the geometric component lattice
 
-Let `X/R` be regular, proper and flat with geometrically irreducible generic curve. Pass to a strict henselization `R^sh`; denote the reduced special components by `C_i`, `i ∈ I`, and keep `d_i`, `e_i` and `δ_i = d_i e_i` from §1.1. Every vertical Weil divisor is Cartier. Set
+Let `X/R` be regular, proper and flat with geometrically irreducible generic curve, and assume `k` perfect or that `X` has an étale quasi-section, meaning a section after an étale surjective base change around the closed point. Pass to a strict henselization `R^sh`; denote the reduced special components by `C_i`, `i ∈ I`, and keep `d_i`, `e_i` and `δ_i = d_i e_i` from §1.1. Every vertical Weil divisor is Cartier. Set
 
 `α : Z^I → Z^I`, `α_{ij} = deg_{C_i}(O_X(C_j)|_{C_i})/e_i`,
 
@@ -447,7 +447,7 @@ A double line tests weighted total degree. A blown-up rational fibre tests the d
 
 ### Dependencies
 
-The layer uses JacobianChallenge, Layers A–C; Tau Ceti rigidified bundles; AlgebraicModuliForArithmeticGeometry §§2.1, 7.1, 7.3, 7.6.1–7.6.1a and 7.9; ComplexComparisonPartII §§C3.2d.2–C3.2d.4 and C3.2f.1–C3.2f.2; SchemeAndStackFoundations, Layers 1–4; and the group-scheme quotient contract. §1.9 uses the supplied surface intersection theory. Its general group-space bridges precede the separated Picard quotient, so representability there has no circular Néron-model prerequisite.
+The layer uses JacobianChallenge, Layers A–C; Tau Ceti rigidified bundles; AlgebraicModuliForArithmeticGeometry §§2.1, 7.1, 7.3, 7.6.1–7.6.1a and 7.9; ComplexComparisonPartII §§C3.2d.2–C3.2d.4 and C3.2f.1–C3.2f.2; SchemeAndStackFoundations, Layers 1–4; and the group-scheme quotient contract. Its general group-space bridges precede the separated Picard quotient, so representability there has no circular Néron-model prerequisite. §1.9 uses the supplied surface intersection theory.
 
 ## Layer 2: Pointed smooth families and good reduction
 
@@ -895,7 +895,7 @@ Let `S` be an excellent Dedekind scheme, `C/K` smooth proper geometrically conne
 1. The section `e` lies in the smooth locus at every height-one point; it gives the étale quasi-section and `δ = 1` required in Layer 3. Thus `Pic⁰_{X/S} ≅ N⁰` globally. No perfection assumption on the residue fields is necessary in this pointed regular case.
 2. Over the dense smooth open `U` of `X/S`, `N|_U` is the established relative Jacobian of `(X_U,e)`, representing degree-zero bundles rigidified along `e`. Its normalized universal family is the restriction specified in §2.2.
 3. There are the natural actual-class identifications `J(K) ≅ Cl⁰(C)` and `J(K^s) ≅ Cl⁰(C_{K^s})`, with the latter `G_K-equivariant`. These compose the comparison in §2.3 with `SchemeWeilDivisor.map_picZero`.
-4. At each height-one `s`, define `red_s` : `Cl⁰(C) → N_s(κ(s))` through `N(S)`. For a divisor supported on rational points, its component after strict henselization is `[ρ(O_X(D̄))]` in the lattice of §4.4. When that component is zero, a vertical correction with `αc = ρ` gives the identity-fibre class `O_X(D̄−Σc_i C_i)|_{X_s}`, interpreted after the specified descent comparison. For an arbitrary degree-zero actual divisor, extend its line bundle and use the same normalized-degree formula; closure multiplicities must be retained. At `s ∈ U` this is precisely the good-reduction class of §2.4.
+4. At each height-one `s`, define `red_s` : `Cl⁰(C) → N_s(κ(s))` through `N(S)`. For a divisor supported on rational points, its component after strict henselization is `[ρ(O_X(D̄))]` in the lattice `Λ_X` of §1.9, under the component isomorphism of §4.4. When that component is zero, a vertical correction with `αc = ρ` gives the identity-fibre class `O_X(D̄−Σc_i C_i)|_{X_s}`, interpreted after the specified descent comparison. For an arbitrary degree-zero actual divisor, extend its line bundle and use the same normalized-degree formula; closure multiplicities must be retained. At `s ∈ U` this is precisely the good-reduction class of §2.4.
 5. The reduction map is injective on `prime-to-p_s` torsion, and on all torsion when the local ring has mixed characteristic `(0,p_s)` with `e_s < p_s − 1`. At a finite residue field it gives the full component-aware order bound of §4.3.
 6. All constructions commute with localization and étale base change, including the component permutation action. For a henselian place, make this equivariance on the maximal unramified tower with its residue/decomposition action. More generally specify an extension of the chosen valuation and the resulting residue-field maps. An arbitrary `K^s-point` may require a ramified extension before being integral; this statement does not define its reduction using one fixed unramified model. On the good-reduction open the abelian scheme itself allows the stronger arbitrary DVR-extension comparison of §2.4.
 

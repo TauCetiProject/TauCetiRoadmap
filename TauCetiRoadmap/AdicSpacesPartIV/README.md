@@ -2821,8 +2821,7 @@ supremum seminorm `|a|_sup = max_{m ∈ Sp(A)} |a mod m|`, and the integral subr
 `τ : A → Â` (`Â` a `K`-affinoid algebra, `TauCeti.Huber.IsStrictlyTopologicallyFiniteType`,
 independent of the presentation up to unique isomorphism under `A`), and `intSubring` as
 `A^int := τ⁻¹(TauCeti.Huber.powerBoundedSubring Â)`; prove `IsDaggerAlgebra.washnitzerAlgebra`
-(`W_n`), `IsDaggerAlgebra.quotient` (`A ⧸ J`), `IsDaggerAlgebra.of_finite` (finite `A`-algebras, see
-*dagger-finite-extension*), `IsDaggerAlgebra.isNoetherianRing` (noetherian and Jacobson, with
+(`W_n`), `IsDaggerAlgebra.quotient` (`A ⧸ J`), `IsDaggerAlgebra.isNoetherianRing` (noetherian and Jacobson, with
 residue fields finite over `K`: the quotient case of *overconvergent-tate-algebra-properties*),
 that `A^int` is the set of power-bounded elements and equals `{|a|_sup ≤ 1}`,
 that `A` is a Tate ring and
@@ -2941,7 +2940,7 @@ Lean: `Dagger.completion_isAffinoid` (`Â` is affinoid and `τ` is faithfully fl
 `Dagger.completion_existsUnique_isMaximal_comap` (the maximal-ideal bijection),
 `Dagger.completion_isRegular_iff` (regularity in every characteristic).
 
-Weak completeness, finite extensions, the comparison of morphisms with their completions,
+Weak completeness, finite extensions (`IsDaggerAlgebra.of_finite`), the comparison of morphisms with their completions,
 approximation and integral closure in the completion stand on fringe presentations and are F1.3's
 *dagger-weak-completeness*, *dagger-finite-extension*, *dagger-finite-morphism-comparison*,
 *dagger-approximation* and *dagger-domain-and-integral-closure*.
@@ -4772,7 +4771,7 @@ Chart-local branch removal and the descent of the boundary stratum resolution ar
 *chart-local-branch-removal* and *dagger-branch-descent*.
 
 **Resolution of a closed subspace of a smooth affinoid dagger space to a normal crossings divisor.**
-(*dagger-resolution-lemma*) Assume (RES). Prove that for `K` of characteristic 0 (complete, nonarchimedean) and
+(*dagger-resolution-lemma*) Assume (RES) of F1.11. Prove that for `K` of characteristic 0 (complete, nonarchimedean) and
 `Z → X` a nowhere dense closed immersion into a smooth affinoid `K`-dagger space, there is a proper surjective
 morphism `g : X̃ → X` of dagger spaces with `X̃` smooth, `g^{-1}(Z)` a divisor with normal crossings
 on `X̃` after taking its reduced support, and `g^{-1}(X − Z) → X − Z` an isomorphism (GK02 §0, Lem. 0.1, p. 4, with the rigid

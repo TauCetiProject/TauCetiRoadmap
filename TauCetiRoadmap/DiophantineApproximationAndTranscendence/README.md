@@ -782,7 +782,7 @@ Layer 0 heights, Northcott and Siegel; Mathlib Hasse derivatives, coefficient op
 
 ## Layer 2: subspace theorems and multiplicative groups
 
-### 2.1 Linear forms and exceptional subspaces
+### 2.1 Linear forms, general position and absolute values
 
 General position `InGeneralPosition` is Tau Ceti's `TauCeti.InGeneralPosition` (`TauCeti/LinearAlgebra/LinearIndependent/GeneralPosition.lean`): for coefficient vectors Lᵢ in n variables over a field, `InGeneralPosition L` asserts linear independence of every subfamily of n distinct members. This permits r<n, although the product theorems require r≥n. (E19, ch. 7, §7.1, Thm. 7.4, p. 140; E19, ch. 7, §7.1, p. 137.)
 
@@ -1347,7 +1347,9 @@ obtain D_A=Δ_L Q^(−Σc_iv) and the next theorem, with no discriminant factor.
 
 Prove absoluteMinkowskiSecondTheorem: for n≥2, independent local forms with finitely many values and finite weight support, let α=Σv,i cᵢv and Δ_L=∏v|det(L₁v,…,Lₙv)|v. For Q≥1, the absolute successive minima satisfy n^(−n/2)Δ_L Q^(−α)≤∏λᵢ≤2^(n(n−1)/2)Δ_L Q^(−α). This theorem concerns ℚ̄-minima; it is not the discriminant-free statement for K-rational minima. (EF13, §9, Prop. 9.2, p. 36.)
 
-*Needs:* absoluteAdelicMinima and absoluteMinimaRealScales above. The absolute Davenport basis, gap spaces, filtration asymptotics and §2.8 compound construction consume this bound.
+The absolute Davenport basis, gap spaces, filtration asymptotics and §2.8 compound construction consume this bound.
+
+*Needs:* absoluteAdelicMinima and absoluteMinimaRealScales above.
 
 Prove absoluteGapPrinciple: assume n≥2, local independence, ≤R distinct forms with R≥n, finite weights, Σᵢcᵢv=0 and Σv maxᵢcᵢv≤1. For 0<δ≤1 and A≥n^(1/δ), a single proper K-defined subspace contains all x with twisted height ≤Δ_L^(1/n)Q⁻δ throughout A≤Q<A^(1+δ/2). (EF13, §4, Prop. 4.2, p. 16; EF13, §4, Prop. 4.2, p. 18.)
 
@@ -3032,10 +3034,6 @@ Let n≥1 and functionally independent f∈ℂ[[z]]ⁿ solve f′=Af over ℂ(z)
 
 *Needs:* §5.1.
 
-At every z₀≠0, the minimal equation of an E-function has a full holomorphic solution basis. Its singularities away from 0 are therefore apparent. (B06, Thm. 2.1, p. 3.)
-
-*Needs:* §5.1.
-
 **Picard–Vessiot fields and analytic solutions.** This roadmap owns the
 interfaces picardVessiotAnalyticComparison and picardVessiotFixedField used
 in this subsection. For k=C(z), with C algebraically closed of characteristic
@@ -3048,7 +3046,7 @@ Realize its automorphism group as a finite-type reduced affine group using
 TauCeti.FiniteTypeCommHopfAlgCat, its identityComponent and componentGroupScheme
 from the connected-group and component-group modules. These provide the group
 carriers, identity-component inclusion and finite component quotient; the
-Picard–Vessiot realization and the restriction theorem below are owned here.
+Picard–Vessiot realization and the restriction theorem of §5.11 are owned here.
 Its differential automorphism group G is a linear algebraic group acting
 faithfully on the n-dimensional C-solution space. Prove the closed-subgroup/fixed-field
 correspondence, K^G=k, and K^(G⁰) equal to the relative algebraic closure of k
@@ -3094,112 +3092,6 @@ Wronskians and §5.2 entireness; no division at a general algebraic zero.
 - For exp z the nonzero G_m-orbit spans the one-dimensional solution space.
 - For (z−1)e^z the orbit spans the scalar solution space, and every orbit element vanishes at 1.
 - For the multivalued solution 1+√z, its minimal order is two, but the trivial identity component has a one-dimensional orbit span; entireness cannot be omitted from this descent argument.
-
-**Conjugate composita and vanishing transfer.** Prove
-picardVessiotConjugateCompositum: embed the Picard–Vessiot fields of the
-finitely many coefficient-conjugate equations L^σ into a common meromorphic-germ
-field at an ordinary point. Their differential compositum is the Picard–Vessiot
-field of the direct-sum system, with constants ℂ. Restriction embeds its
-algebraic group H into ∏G_σ and is surjective onto each G_σ. Prove
-identityComponent_projection_surjective: a surjective morphism of linear
-algebraic groups over an algebraically closed characteristic-zero field maps
-H⁰ onto G_σ⁰. Prove closedness of the algebraic group image using
-constructibility and translations; the finite component quotient makes the
-image of H⁰ a finite-index closed subgroup of G_σ⁰, hence the whole connected
-group. For these reduced groups in characteristic zero, smoothness and
-translation of irreducible components make H⁰ irreducible. Thus a finite
-cover by Zariski-closed subsets contains a subset equal to H⁰.
-
-For f(1)=0, form the nonzero rational-coefficient E-function
-F=∏_σ f^σ using a finite Galois coefficient field and §5.2 Hurwitz products.
-Every H-image of F solves its minimal equation. If all these images vanish
-at 1, define V_σ as the holomorphic local solution space and W_σ as its
-evaluation kernel. The closed sets
-{h∈H⁰ : π_σ(h)f^σ∈W_σ} cover H⁰, so one is all of H⁰.
-Surjectivity and eFunction_identityOrbit_span give W_σ=V_σ for one σ;
-the algebraic-coefficient local-space comparison then transports this equality
-to the original equation. This is eFunction_conjugate_zero_transfer.
-(B06, Lemma 2.4 and proof of Theorem 2.5, pp.5–6; Singer, §1.3,
-Theorem 1.3.9, pp.13–14.) *Needs:* the preceding Picard–Vessiot,
-analytic path-transport and orbit targets; §5.2 conjugation and Hurwitz multiplication;
-the rational zero theorem below supplies the vanishing of H·F.
-
-**Checks.**
-
-- Two copies of y′=y have diagonal compositum group G_m, not G_m×G_m; both restriction projections are nevertheless surjective.
-- For F=(z−1)e^z and its rational coefficient field there is one factor; the closed evaluation kernel contains its entire orbit.
-- The disconnected group μ₂ is the union of two proper closed points; the finite-cover argument uses the irreducible identity component, not the whole group.
-
-Prove eFunction_rational_minimal_equation_zero: for a nonzero E-function
-with rational Taylor coefficients and f(1)=0, every holomorphic local solution
-of its minimal equation vanishes at 1, an apparent singularity. Use the
-rational-coefficient isEFunction_div_one_sub of §5.2 and André's holomorphic
-basis theorem above; this rational division proof bounds tails and denominators
-directly. (B06, Corollary 2.2, pp.3–4.)
-
-*Needs:* §5.2 rational division; André's holomorphic basis theorem above.
-
-Prove eFunction_minimal_equation_zero: for a nonzero E-function with
-f(ξ)=0, ξ∈ℚ̄×, every holomorphic local solution of its minimal equation
-vanishes at ξ, an apparent singularity. Scale z by ξ, apply the rational
-zero theorem to the conjugate product, and use eFunction_conjugate_zero_transfer.
-(B06, Lemma 2.3, Lemma 2.4, Theorem 2.5, pp.4–6.)
-
-**Checks.**
-
-- For (z−1)e^z, the minimal equation is (z−1)y′−zy=0 and all holomorphic local solutions vanish at 1.
-- The entire function sin(z−1) solves y″+y=0 and vanishes at 1, while cos(z−1) solves the same equation and equals 1 there. Its minimal order over ℂ(z) is two since cot(z−1) has infinitely many poles and cannot be rational; this ordinary analytic example is excluded by the E-function hypotheses.
-- The point ξ=0 is excluded: sin z is an E-function vanishing there but cos z is a solution of its minimal equation with value 1.
-
-*Needs:* the rational zero theorem, the three differential-Galois targets above,
-§5.2 algebraic scaling and conjugation, and André's holomorphic local bases.
-
-For algebraically closed K⊂ℂ and series of K(z)-span dimension m, their polynomial-relation module has a K[z]-basis C₁,…,C_(n−m) whose specializations are linearly independent at every ξ∈K. The typed case K=ℂ and the general relationBasisSpecialisation are separate signatures. (B06, Lem. 3.1, p. 6.)
-
-For E-functions solving T f′=M f over ℚ̄[z] and ξ∈ℚ̄ with ξT(ξ)≠0, every ℚ̄-linear relation among fᵢ(ξ) lifts to a polynomial relation Σcᵢ(z)fᵢ(z)=0 with cᵢ(ξ)=λᵢ. Functional independence therefore gives independence of values. (B06, Thm. 3.2, p. 6, and Corollary 1.4, p. 3.)
-
-*Needs:* eFunction_minimal_equation_zero, relationBasisSpecialisation,
-§5.1 ordinary-point initial data and polynomial jet interpolation; §5.2.
-
-Prove `beukers_refined_siegel_shidlovskii`, Beukers' refinement: under those hypotheses, every homogeneous P∈ℚ̄[X] vanishing at f(ξ) lifts to Q∈ℚ̄[z][X] of the same X-degree, with Q(z,f(z))=0 and Q(ξ,X)=P. Adding f₀=1 gives the nonhomogeneous version. (B06, Thm. 1.2, Thm. 1.3, p. 2.)
-
-*Needs:* beukers_linear_relation and isEFunction_monomials_solveSystem of §5.2.
-
-Prove `siegel_shidlovskii`, the Siegel–Shidlovskii theorem; its transcendence degree over ℂ(z) is that of the subfield of ℂ⸨z⸩ generated over ℂ(z), with the algebra structure named `instAlgebraRatFuncAdjoin`. Under those hypotheses, trdeg_ℚ̄ ℚ̄(f(ξ))=trdeg_ℚ̄(z) ℚ̄(z)(f(z)), equivalently the functional transcendence degree over ℂ(z). (B06, Thm. 1.1, p. 2; André, §1.7, Corollary 1.7.1, pp. 6–7.)
-
-*Needs:* §5.1; §5.2.
-
-For an E-function and ξ∈ℚ̄× with f(ξ)=0, the entire quotient f(z)/(z−ξ) is E. (B06, Prop. 4.1, p. 8.)
-
-*Needs:* eFunction_minimal_equation_zero, coefficient conjugation and
-§5.3 rational tail estimates; §5.2. Vanishing for every conjugate at the
-scaled point supplies uniform conjugate bounds for the quotient coefficients.
-
-A functionally independent E-function system over ℚ̄(z) has f=B e, with E-functions e, polynomial B over ℚ̄, det B≠0, and a system for e over ℚ̄[z,1/z]. (B06, Thm. 1.5, p. 3, §4, pp. 8-9.)
-
-*Needs:* eFunction_identityOrbit_span, André's holomorphic bases,
-eFunction_minimal_equation_zero, isEFunction_div_linear, and the
-following gauge adapter. The determinant vanishing order drops at each
-linear-factor division, so the removal terminates.
-
-**Gauge transformation.** Prove solvesSystem_gauge_transform: if F=B E,
-F′=A F and B is invertible over ℂ(z), then
-E′=(B⁻¹AB−B⁻¹B′)E. The analytic signature carries differentiability and
-invertibility at its evaluation point. In beukers_removal_of_singularities,
-use B over ℚ̄[z] with det B≠0; the transformed matrix has entries in
-ℚ̄[z,1/z]. Its coefficient-field conclusion accompanies the E-function
-and polynomial-factor conclusions. (B06, proof of Theorem 1.5, pp.8–9;
-Mathlib derivative product rule and matrix inverse identities.)
-
-**Checks.**
-
-- For B=z−1 and A=1+1/(z−1), the transformed scalar coefficient is 1 away from 1; it extends to 1 there.
-- For constant B the B′ term is zero and the transformation is conjugation by B.
-- For B=1 both the system and coefficient matrix are unchanged; at det B=0 the pointwise inverse formula is not asserted.
-
-Apply the E-function theorem to distinct algebraic exponents βᵢ: exp βᵢ are ℚ̄-linearly independent. (B08, §3.3, Thm. 3.3.2, p. 13.)
-
-*Needs:* §3.2; §3.4.
 
 Use `KaehlerDifferential`, `exists_isTranscendenceBasis`, `ringKrullDim`, `exists_integral_inj_algHom_of_fg`; `KaehlerDifferential`: `mvPolynomialBasis`, `isLocalizedModule`, `tensorKaehlerEquivOfFormallyEtale`; `Algebra.FormallyEtale.of_isSeparable`; `Algebra.IsAlgebraic.isSeparable_of_perfectField`; `Algebra.trdeg`; `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`; `MvPolynomial`: `ringKrullDim_of_isNoetherianRing`; `Submodule.span`; `Polynomial.coeToPowerSeries.ringHom`; `NumberField.house.exists_ne_zero_int_vec_house_le`.
 
@@ -3865,6 +3757,119 @@ Prove `andre_eFunction_equation`, André's theorem: every E-function satisfies a
 Prove `galochkin_chudnovsky`, the Galochkin–Chudnovsky theorem: for rational G-functions functionally independent over ℚ̄(z) and solving a rational differential system, some C>0 makes their values at a/b ℚ-independent whenever integers a≠0,b>0 satisfy b>C|a|^(n+1). (B08, Thm. 4.4.2, p. 20.)
 
 *Needs:* §5.3; §5.9.
+
+### 5.11 Holomorphic bases, Beukers' refinement and the Siegel–Shidlovskii theorem
+
+At every z₀≠0, the minimal equation of an E-function has a full holomorphic solution basis. Its singularities away from 0 are therefore apparent. (B06, Thm. 2.1, p. 3.)
+
+*Needs:* §5.1; §5.10.
+
+**Conjugate composita and vanishing transfer.** Prove
+picardVessiotConjugateCompositum: embed the Picard–Vessiot fields of the
+finitely many coefficient-conjugate equations L^σ into a common meromorphic-germ
+field at an ordinary point. Their differential compositum is the Picard–Vessiot
+field of the direct-sum system, with constants ℂ. Restriction embeds its
+algebraic group H into ∏G_σ and is surjective onto each G_σ. Prove
+identityComponent_projection_surjective: a surjective morphism of linear
+algebraic groups over an algebraically closed characteristic-zero field maps
+H⁰ onto G_σ⁰. Prove closedness of the algebraic group image using
+constructibility and translations; the finite component quotient makes the
+image of H⁰ a finite-index closed subgroup of G_σ⁰, hence the whole connected
+group. For these reduced groups in characteristic zero, smoothness and
+translation of irreducible components make H⁰ irreducible. Thus a finite
+cover by Zariski-closed subsets contains a subset equal to H⁰.
+
+For f(1)=0, form the nonzero rational-coefficient E-function
+F=∏_σ f^σ using a finite Galois coefficient field and §5.2 Hurwitz products.
+Every H-image of F solves its minimal equation. If all these images vanish
+at 1, define V_σ as the holomorphic local solution space and W_σ as its
+evaluation kernel. The closed sets
+{h∈H⁰ : π_σ(h)f^σ∈W_σ} cover H⁰, so one is all of H⁰.
+Surjectivity and eFunction_identityOrbit_span give W_σ=V_σ for one σ;
+the algebraic-coefficient local-space comparison then transports this equality
+to the original equation. This is eFunction_conjugate_zero_transfer.
+(B06, Lemma 2.4 and proof of Theorem 2.5, pp.5–6; Singer, §1.3,
+Theorem 1.3.9, pp.13–14.) *Needs:* §5.4's Picard–Vessiot,
+analytic path-transport and orbit targets; §5.2 conjugation and Hurwitz multiplication;
+the rational zero theorem below supplies the vanishing of H·F.
+
+**Checks.**
+
+- Two copies of y′=y have diagonal compositum group G_m, not G_m×G_m; both restriction projections are nevertheless surjective.
+- For F=(z−1)e^z and its rational coefficient field there is one factor; the closed evaluation kernel contains its entire orbit.
+- The disconnected group μ₂ is the union of two proper closed points; the finite-cover argument uses the irreducible identity component, not the whole group.
+
+Prove eFunction_rational_minimal_equation_zero: for a nonzero E-function
+with rational Taylor coefficients and f(1)=0, every holomorphic local solution
+of its minimal equation vanishes at 1, an apparent singularity. Use the
+rational-coefficient isEFunction_div_one_sub of §5.2 and André's holomorphic
+basis theorem above; this rational division proof bounds tails and denominators
+directly. (B06, Corollary 2.2, pp.3–4.)
+
+*Needs:* §5.2 rational division; André's holomorphic basis theorem above.
+
+Prove eFunction_minimal_equation_zero: for a nonzero E-function with
+f(ξ)=0, ξ∈ℚ̄×, every holomorphic local solution of its minimal equation
+vanishes at ξ, an apparent singularity. Scale z by ξ, apply the rational
+zero theorem to the conjugate product, and use eFunction_conjugate_zero_transfer.
+(B06, Lemma 2.3, Lemma 2.4, Theorem 2.5, pp.4–6.)
+
+**Checks.**
+
+- For (z−1)e^z, the minimal equation is (z−1)y′−zy=0 and all holomorphic local solutions vanish at 1.
+- The entire function sin(z−1) solves y″+y=0 and vanishes at 1, while cos(z−1) solves the same equation and equals 1 there. Its minimal order over ℂ(z) is two since cot(z−1) has infinitely many poles and cannot be rational; this ordinary analytic example is excluded by the E-function hypotheses.
+- The point ξ=0 is excluded: sin z is an E-function vanishing there but cos z is a solution of its minimal equation with value 1.
+
+*Needs:* the rational zero theorem, the differential-Galois targets of §5.4 and
+the vanishing transfer above, §5.2 algebraic scaling and conjugation, and
+André's holomorphic local bases.
+
+For algebraically closed K⊂ℂ and series of K(z)-span dimension m, their polynomial-relation module has a K[z]-basis C₁,…,C_(n−m) whose specializations are linearly independent at every ξ∈K. The typed case K=ℂ and the general relationBasisSpecialisation are separate signatures. (B06, Lem. 3.1, p. 6.)
+
+For E-functions solving T f′=M f over ℚ̄[z] and ξ∈ℚ̄ with ξT(ξ)≠0, every ℚ̄-linear relation among fᵢ(ξ) lifts to a polynomial relation Σcᵢ(z)fᵢ(z)=0 with cᵢ(ξ)=λᵢ. Functional independence therefore gives independence of values. (B06, Thm. 3.2, p. 6, and Corollary 1.4, p. 3.)
+
+*Needs:* eFunction_minimal_equation_zero, relationBasisSpecialisation,
+§5.1 ordinary-point initial data and polynomial jet interpolation; §5.2.
+
+Prove `beukers_refined_siegel_shidlovskii`, Beukers' refinement: under those hypotheses, every homogeneous P∈ℚ̄[X] vanishing at f(ξ) lifts to Q∈ℚ̄[z][X] of the same X-degree, with Q(z,f(z))=0 and Q(ξ,X)=P. Adding f₀=1 gives the nonhomogeneous version. (B06, Thm. 1.2, Thm. 1.3, p. 2.)
+
+*Needs:* beukers_linear_relation and isEFunction_monomials_solveSystem of §5.2.
+
+Prove `siegel_shidlovskii`, the Siegel–Shidlovskii theorem; its transcendence degree over ℂ(z) is that of the subfield of ℂ⸨z⸩ generated over ℂ(z), with the algebra structure named `instAlgebraRatFuncAdjoin`. Under those hypotheses, trdeg_ℚ̄ ℚ̄(f(ξ))=trdeg_ℚ̄(z) ℚ̄(z)(f(z)), equivalently the functional transcendence degree over ℂ(z). (B06, Thm. 1.1, p. 2; André, §1.7, Corollary 1.7.1, pp. 6–7.)
+
+*Needs:* §5.1; §5.2.
+
+For an E-function and ξ∈ℚ̄× with f(ξ)=0, the entire quotient f(z)/(z−ξ) is E. (B06, Prop. 4.1, p. 8.)
+
+*Needs:* eFunction_minimal_equation_zero, coefficient conjugation and
+§5.3 rational tail estimates; §5.2. Vanishing for every conjugate at the
+scaled point supplies uniform conjugate bounds for the quotient coefficients.
+
+A functionally independent E-function system over ℚ̄(z) has f=B e, with E-functions e, polynomial B over ℚ̄, det B≠0, and a system for e over ℚ̄[z,1/z]. (B06, Thm. 1.5, p. 3, §4, pp. 8-9.)
+
+*Needs:* eFunction_identityOrbit_span, André's holomorphic bases,
+eFunction_minimal_equation_zero, isEFunction_div_linear, and the
+following gauge adapter. The determinant vanishing order drops at each
+linear-factor division, so the removal terminates.
+
+**Gauge transformation.** Prove solvesSystem_gauge_transform: if F=B E,
+F′=A F and B is invertible over ℂ(z), then
+E′=(B⁻¹AB−B⁻¹B′)E. The analytic signature carries differentiability and
+invertibility at its evaluation point. In beukers_removal_of_singularities,
+use B over ℚ̄[z] with det B≠0; the transformed matrix has entries in
+ℚ̄[z,1/z]. Its coefficient-field conclusion accompanies the E-function
+and polynomial-factor conclusions. (B06, proof of Theorem 1.5, pp.8–9;
+Mathlib derivative product rule and matrix inverse identities.)
+
+**Checks.**
+
+- For B=z−1 and A=1+1/(z−1), the transformed scalar coefficient is 1 away from 1; it extends to 1 there.
+- For constant B the B′ term is zero and the transformation is conjugation by B.
+- For B=1 both the system and coefficient matrix are unchanged; at det B=0 the pointwise inverse formula is not asserted.
+
+Apply the E-function theorem to distinct algebraic exponents βᵢ: exp βᵢ are ℚ̄-linearly independent. (B08, §3.3, Thm. 3.3.2, p. 13.)
+
+*Needs:* §3.2; §3.4.
 
 ### Examples
 
