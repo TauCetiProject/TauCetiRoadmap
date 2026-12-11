@@ -21,8 +21,9 @@ and inverts de-equivariantization; Layer 3 gives the braided G-crossed
 comparison and its centralizer consequences. Sections 0.3–0.4 add local
 modules and their equivariant compatibility; Layer 4 compares vertex operator
 algebra extensions with local modules, conditional on the vertex-tensor
-suppliers. VOA work uses the maintained Lean_VOA source described in Layer 4;
-the generic tensor constructions keep their existing supplier ownership.
+suppliers. The canonical VOA/module specification is
+VertexOperatorAlgebrasAndTensorCategories; maintained Lean_VOA is secondary
+proof provenance. The generic tensor constructions keep their existing ownership.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -332,55 +333,68 @@ constructions, conditional on these vertex-tensor suppliers.
 The pure tensor constructions of 0.3–0.4 are owned here. Formal fields,
 intertwining operators, analytic convergence, parallel transport and the
 construction of the vertex tensor category belong to
-the maintained VOA source below, with VertexOperatorAlgebrasAndTensorCategories
-§§8–10 retaining the upstream mathematical ownership. They are additional
+VertexOperatorAlgebrasAndTensorCategories §§1.1/1.6, 5.1–5.3 and Layers8–10.
+They are additional
 inputs to the conditional HKL comparison, not dependencies of the general
 equivariantization theorem. For the stronger complete-reducibility and
 finite-simple endpoint of [HKL] Theorem 3.5 also require A simple as a
 C-algebra, finitely many irreducible V-modules and rigidity of C. Do not
 remove those hypotheses or claim an orbifold rationality theorem from
-this comparison. *Needs:* 0.3–0.4 for the tensor endpoint; the named
-VOA suppliers only for the conditional application.
+this comparison. *Needs:* 0.3–0.4 for the tensor endpoint;
+VertexOperatorAlgebrasAndTensorCategories §§1.1/1.6 and Layers5/8–10 only
+for the conditional application.
 
-### Maintained VOA suppliers and exact remaining correspondence
+### Canonical VOA correspondence and exact transport targets
 
-Use [Lean_VOA](https://github.com/jcguu95/Lean_VOA) at
-`30ad83c538dafc10a69484078b08a2b028d2d991`, through the nine-area
-`VOA.Maintained` entry and its selected imports. An external maintained
-theorem is a potential supplier, not automatically a Tau Ceti-main theorem.
-Incremental reuse must retain the exact carrier, hypotheses, import closure,
-source version and Apache 2.0 attribution to Fedor K. Popov. The source
-readback below does not independently compile the whole maintained library.
+Use VertexOperatorAlgebrasAndTensorCategories §1.1's ordinary V-module
+category, §1.6's actual intertwining operators, Layers8–9's vertex tensor
+structure and Layer10's duality/ribbon data, with their exact hypotheses.
+A separately constructed structural or numerical model is not the actual
+module category until an exact tensor equivalence and its dual/twist
+comparisons are proved. These are mathematical targets on canonical
+carriers; external source type names do not define another carrier here.
 
-| Maintained source | Interface to reuse | Qualification retained |
+If the required vertex tensor structure is already supplied, HKL3.2 uses
+its own stated hypotheses above; it does not additionally require the
+stronger hypotheses of a particular Layer10 construction. The finite-family
+S/T comparison below is optional when that family and ribbon data are
+available, not a prerequisite of the general HKL3.2 extension theorem.
+
+| Comparison | Exact target | Hypotheses and boundary |
 | --- | --- | --- |
-| `TensorCategories/Huang/RepPackagingAssembly.lean` and `HuangRigidAssembly.lean` | Actual small structural model, twist, evaluation coherence of the pivotal structure, and chosen-dual comparisons | Keep the numerical and rigidity inputs of the exact assembly; the weak `PivotalStructure` alone omits monoidality |
-| `TensorCategories/Huang/ZhuRepModel.lean` | `modelSphericalFusion`, `modelModular`, `categoricalS_model_eq` and `twistScalar_model` | Actual VOA, `Nice`, actual `D.IsModularData`, and right duals on the canonical model; exact label/unit and S-orientation transport |
-| `Characters/Huang/TannakianRepG.lean` | `Fun(G)` commutative algebra, `homRightFDRepEquiv`, regular multiplicities and haploidity | Finite G over ℂ; transport the actual algebra and maps through the specified braided equivalence |
-| `Characters/Huang/TannakianInterface.lean` | `sum_leftTranslHom`, algebra-automorphism action, and the precise `HKLExtensionProperty` / `HuangHKLInterface` contract | The averaging sum factors through the unit; the extension property is a supplied predicate, not proved by the regular-algebra calculation |
+| Structural/ribbon model | A specified tensor equivalence to the actual ordinary-module category, preserving the chosen braiding, dualities, evaluation/coevaluation and coherent pivotal structure | Use the canonical vertex tensor suppliers and the exact model hypotheses; a double-dual natural isomorphism alone is not a monoidal pivotal structure |
+| Analytic/categorical matrices | For the same finite irreducible family and vacuum label0, prove S=S_00 H for the actual categorical Hopf-link matrix H, and identify the twist of type i with exp(2πi h_i) | VertexOperatorAlgebrasAndTensorCategories §§5.2–5.3/10.0b/10.2–10.3; S_00≠0, actual contragredient labels and orientation are retained. Character T includes exp(2πi(h_i−c/24)), so its central-charge scalar is a separate transport |
+| Algebra/intertwining/extension | Identify algebra multiplication with the actual intertwining operator, recover the extension vertex operator and unit, and prove both inverse constructions and functoriality | Exact HKL3.2 assumptions above and actual analytic convergence/vertex tensor inputs; regular functions or numerical S/T equality do not construct an extension |
+| Extension modules/local modules | Identify the actual extension-module category with the category of local algebra modules through explicit inverse functors | Exact HKL3.4 data and the handedness/locality conventions of0.3; no unrestricted extension or arbitrary numerical-datum realization |
+| Equivariant transport | Transport the coherent finite-group algebra action, morphisms, induced module action and fixed-algebra comparison through those same equivalences | Action coherence of0.1–0.2 and local-module compatibility of0.4; an objectwise numerical match does not give equivariance |
 
-All listed paths lie under `VOA/Maintained/`. The matrix dictionary is
-`S_cat=(D.S00)^(-1)·D.S` and categorical twist `exp(2πi D.h_i)`;
-`D.S00` is positive/nonzero. It must be transported with the actual simple
-labels and dual/charge-conjugation convention. Numerical equality alone
-does not identify a category with the actual module category of a VOA.
+**Regular algebra orientation.** For the existing finite-dimensional
+representation carrier Rep_ℂ(G), use the function algebra A=ℂ^G with
+pointwise multiplication and unit. Fix the structural action
+`(R_h f)(x)=f(xh)` and the commuting algebra action
+`(L_g f)(x)=f(g⁻¹x)`. Prove R_g R_h=R_(gh), L_g L_h=L_(gh) and
+R_h L_g=L_g R_h; hence L_g is an algebra automorphism in this actual
+representation category. Constants identify Hom(1,A) with ℂ, giving
+haploidity. The exact sum satisfies
 
-The remaining VOA comparison must identify that actual vertex tensor category,
-convert its multiplication/intertwining-operator data to the extension VOA
-and back, and prove functoriality on algebra maps and VOA extension maps.
-Then identify extension modules with local algebra modules and transport the
-coherent G-action and fixed-algebra comparison through those same functors.
-Retain the exact [HKL] hypotheses above; a stronger `Nice` extension endpoint
-requires its own simplicity, separability and niceness suppliers. The maintained
-`HuangHKLInterface` bundles some actual ribbon realization with the extension
-property. It remains an input in its selected assembly: the existence of the
-numerical model or the regular algebra does not discharge the bundle.
+`(Σ_g L_g)f = (Σ_y f(y))·1`,
 
-The pure local-module and equivariantization targets of §§0.3–0.4 remain here.
-This supplier alignment replaces duplicate VOA foundation work with the exact
-correspondence and transport obligations. Independent native qualification of
-these adapters is unrun; no full HKL theorem, orbifold rationality or arbitrary
-numerical-datum realization is asserted by this source alignment.
+so it factors through the unit. Over ℂ its normalization by |G| gives the
+projection onto constants. Transport the algebra, group action and these
+maps through the specified braided equivalence; if another left/right
+regular convention is used, prove the inversion/comparison first. This
+is the regular algebra used in the tensor constructions, not a proof of
+the VOA-extension correspondence or orbifold rationality.
+
+The pure local-module and equivariantization targets of §§0.3–0.4 remain
+owned here. The VOA comparison retains all the exact HKL hypotheses above;
+stronger simplicity/finite-type/rigidity conclusions retain the additional
+HKL3.5 inputs. An external assembly which assumes existence of an actual
+ribbon realization with the extension property is only conditional evidence:
+neither existence of a numerical model nor the regular-algebra calculation
+discharges that premise. Exact actual category, algebra, module and action
+transports are the remaining obligations. They use the existing canonical
+VOA specification; secondary proof provenance is listed in References.
 
 ## Worked examples
 
@@ -472,10 +486,10 @@ no categorical global dimension is substituted for FP dimension.
 
 ### From VertexOperatorAlgebrasAndTensorCategories (conditional)
 
-Its VOA/module definitions and Layers 8–10 supply formal fields,
-intertwining operators, convergence, parallel transport and the natural
-vertex tensor structure and twist for Layer 4. This open roadmap is a
-conditional application supplier; the tensor constructions in §§0.1–3.2
+Its §1.1/§1.6 VOA/module and intertwining specifications, §§5.1–5.3
+graded traces and Layers8–10 analytic/vertex tensor/ribbon targets are the
+canonical inputs for Layer4. The roadmap on main is a conditional application
+supplier, not evidence that every target is already proved. The tensor constructions in §§0.1–3.2
 and 0.3–0.4 are independent of it.
 
 ### From ConcreteFusionCategories
@@ -505,6 +519,22 @@ Use existing Representation and group algebra APIs for Rep_k(G).
   correspondence and the ADE classification of sl2 conformal field theories*,
   Adv. Math. 171 (2002), 183–227, arXiv:math/0101219v3:
   Definitions 1.8/1.11, Theorems 1.5/1.10/1.15/1.17/3.3.
+- Canonical VOA specification:
+  [VertexOperatorAlgebrasAndTensorCategories](https://github.com/TauCetiProject/TauCetiRoadmap/blob/ce5d0be84a73cad514909f84263e373d02dada3a/TauCetiRoadmap/VertexOperatorAlgebrasAndTensorCategories/README.md),
+  §1.1/§1.6, §§5.1–5.3 and Layers8–10. The application consumes its exact
+  mathematical hypotheses, not a foreign library's type aliases.
+- Secondary proof provenance:
+  [jcguu95/Lean_VOA maintained source](https://github.com/jcguu95/Lean_VOA/tree/30ad83c538dafc10a69484078b08a2b028d2d991/VOA/Maintained),
+  commit30ad83c538dafc10a69484078b08a2b028d2d991.
+  Selected files are TensorCategories/Huang/RepPackagingAssembly.lean,
+  HuangRigidAssembly.lean, ZhuRepModel.lean, and
+  Characters/Huang/TannakianRepG.lean and TannakianInterface.lean.
+  They provide proof material for structural/ribbon comparisons, matrix
+  normalization, regular functions and the unit-factorization calculation.
+  Their niceness/numerical-model/right-dual assumptions need exact comparison
+  with the canonical carriers. The source HKL extension property is still
+  an input to its assembly, not a completed correspondence theorem.
+  Preserve Fedor K. Popov's authorship and Apache2.0 terms when adapting code.
 - [HKL] Y.-Z. Huang, A. Kirillov Jr. and J. Lepowsky, *Braided tensor
   categories and extensions of vertex operator algebras*, arXiv:1406.3420v1:
   Definition 3.1, Theorems 3.2/3.4/3.5.
