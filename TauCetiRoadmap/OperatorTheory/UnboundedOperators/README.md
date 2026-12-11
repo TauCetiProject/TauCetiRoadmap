@@ -419,7 +419,7 @@ Let A be self-adjoint on a complex Hilbert space H and `λ∈ℂ`. Prove that `�
 
 A route: for nonreal λ both sides fail, since `essentialSpectrum A⊆σ(A)⊆ℝ` (SA-D18) and `‖λx−Ax‖²=(Im λ)²‖x‖²+‖(Re λ)x−Ax‖²` (Tau Ceti `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq`) gives `‖λu−Au‖≥|Im λ|` for unit vectors u. Let λ be real and `W_ε=(λ−ε,λ+ε)`. For `x∈dom A`, `‖λx−Ax‖²=∫(λ−s)² dμˣ(s)` with `μˣ=P_A.diag x` (§1.1–§1.3, with `A=id[P_A]` of §1.2), and the diagonal measure of `P_A(B)x` is the restriction of `μˣ` to B; so the range of `P_A(W_ε)` lies in `dom A` with `‖λx−Ax‖≤ε‖x‖` there, and `‖λx−Ax‖≥ε‖x‖` for every x in `dom A` and in the range of `P_A(ℝ∖W_ε)`. If `λ∈essentialSpectrum A`, every `P_A(W_(1/n))` has infinite rank by §3.2's spectral-projection characterization, and unit vectors `u_n` in its range, each orthogonal to `u_1,…,u_(n−1)`, form an orthonormal sequence in `dom A` with `‖λu_n−Au_n‖≤1/n`. If `λ∉essentialSpectrum A`, §3.2 gives `ε>0` with `Q=P_A(W_ε)` of finite rank. For a sequence as in the statement, `Qu_n→0` in norm, since Q is a finite sum of maps `x↦⟨e_k,x⟩e_k`; and `I−Q=P_A(ℝ∖W_ε)` maps `dom A` into itself and commutes with A there (SA-E07), so `ε‖(I−Q)u_n‖≤‖(I−Q)(λu_n−Au_n)‖≤‖λu_n−Au_n‖→0`. Then `1=‖u_n‖≤‖Qu_n‖+‖(I−Q)u_n‖→0`, a contradiction.
 
-*Needs:* §1.1–§1.3 and §3.2; SelfAdjointSpectralTheory SA-D18 and SA-E07; Tau Ceti `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq`; Mathlib `Orthonormal.inner_products_summable`.
+*Needs:* §1.1–§1.3 and §3.2 (the definition and the spectral-projection characterization); SelfAdjointSpectralTheory SA-D18 and SA-E07; Tau Ceti `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq`; Mathlib `Orthonormal.inner_products_summable`.
 
 **Checks.**
 
@@ -1015,8 +1015,9 @@ consumers add no hypotheses to the generic targets here.
 CongruenceSpectralGap 0.4 applies §4.10 to the closed quotient energy and its mean-zero
 subspace: the operator domain is a form core, and the operator-domain, form-domain and spectral
 infima agree on that reducing subspace. SchrodingerOperatorsAndSpectralTypes 1.1 uses §1.9 to
-apply its statements about `P_A` to a bare normalized projection-valued measure on `ℝ`, and its
-3.10 uses the direction of §3.6 from an orthonormal sequence to the essential spectrum.
+apply its statements about `P_A` to a bare normalized projection-valued measure on `ℝ`, its 2.1
+uses §4.10 for the infimum over the form domain, and its 3.10 uses the direction of §3.6 from an
+orthonormal sequence to the essential spectrum.
 
 ## Worked examples
 
