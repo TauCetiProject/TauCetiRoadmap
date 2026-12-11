@@ -670,7 +670,7 @@ The API consists of the following maps and identities.
 - In the circle tower `H̃₀=O`, `H̃₁=0`: pushforward in `H₁` multiplies by p.
 - A cusp relative class is retained by BM.
 
-*Needs:* §0.2, §3.1; ALS §§ALS.2.1–ALS.2.3, and §ALS.1.6 with the finite triangulation of §ALS.2.4 for the finite cellular model; Mathlib `TopModuleCat.isLimit`.
+*Needs:* §0.2, §3.1; ALS §§ALS.2.1–ALS.2.3, and §ALS.1.6 with the finite triangulation of §ALS.2.11 for the finite cellular model; Mathlib `TopModuleCat.isLimit`.
 
 ### 3.4 Completed group-algebra action
 
@@ -950,7 +950,7 @@ To prove this, identify finite level functions with `H⁰` of the actual finite 
 
 ### Dependencies
 
-F.1–F.3; §§0.2, 1.1, 1.3, 1.4, 1.5, 2.1, 2.4, 2.7 and 2.8. ALS §§ALS.1.6, ALS.2.1–ALS.2.4 and ALS.3.6; DeformationAndDerivedPatchingAlgebra §§7.3 and 7.5–7.7; PadicLocalLanglandsForGL2Qp §§0.1 and 0.3; PadicMeasuresIwasawaAlgebras Layers 0–1 and §5.2; NoncommutativeAndEquivariantIwasawa §0.4; SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4 and SR.1.1; AlgebraicTopology §5.3; Mathlib `ContinuousLinearMap`, `PontryaginDual`, `Representation.dual` and `TopModuleCat.isLimit`; Tau Ceti `TauCeti.completedGroupAlgebra`, `TauCeti.IsCompactModule.completedGroupAlgebraModule`, `Representation.averageMap_eq_invOf_card_smul_norm`, `TauCeti.ModuleTower.isMittagLeffler_of_isArtinian`, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler` and `TauCeti.exists_forall_map_succ_eq_and_forall_eq_of_forall_mem_range`.
+F.1–F.3; §§0.2, 1.1, 1.3, 1.4, 1.5, 2.1, 2.4, 2.7 and 2.8. ALS §§ALS.1.6, ALS.2.1–ALS.2.4, ALS.2.11 and ALS.3.6; DeformationAndDerivedPatchingAlgebra §§7.3 and 7.5–7.7; PadicLocalLanglandsForGL2Qp §§0.1 and 0.3; PadicMeasuresIwasawaAlgebras Layers 0–1 and §5.2; NoncommutativeAndEquivariantIwasawa §0.4; SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4 and SR.1.1; AlgebraicTopology §5.3; Mathlib `ContinuousLinearMap`, `PontryaginDual`, `Representation.dual` and `TopModuleCat.isLimit`; Tau Ceti `TauCeti.completedGroupAlgebra`, `TauCeti.IsCompactModule.completedGroupAlgebraModule`, `Representation.averageMap_eq_invOf_card_smul_norm`, `TauCeti.ModuleTower.isMittagLeffler_of_isArtinian`, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler` and `TauCeti.exists_forall_map_succ_eq_and_forall_eq_of_forall_mem_range`.
 
 The strict continuous integral duality is F.1, the noncommutative completed-tensor action is verified in §3.12, the complete-flat coefficient models are DeformationAndDerivedPatchingAlgebra §7.5, and the coefficient-module and mixed-tensor dualities are §§3.13–3.16.
 
@@ -982,7 +982,7 @@ The API consists of the following maps and identities.
 - **Relative pair**: The boundary cell subcomplex produces relative chains; discarding boundary changes the interval example.
 - A base cell has one deck torsor of lifts, not one fixed lift at every quotient without compatibility.
 
-*Needs:* §0.2, §3.3, ALS §ALS.1.6, ALS §ALS.2.4, AlgebraicTopology §§4.1–4.3 for cellular chains and the cellular comparison, AlgebraicTopology §5.3 for finite-cover transfer (with F.3 for relative chains and adjoints).
+*Needs:* §0.2, §3.3, ALS §ALS.1.6, ALS §ALS.2.4, ALS §ALS.2.11, AlgebraicTopology §§4.1–4.3 for cellular chains and the cellular comparison, AlgebraicTopology §5.3 for finite-cover transfer (with F.3 for relative chains and adjoints).
 
 ### 4.2 Completed equivariant chain complex
 
@@ -1095,7 +1095,7 @@ The procyclic circle model is `Λ → Λ`, multiplication by `γ − 1`. It is p
 
 ### Dependencies
 
-ALS §ALS.1.6, ALS §ALS.2.4, ALS §ALS.5a.6, ALS §§ALS.6.1–ALS.6.3, §0.4, §0.2, §1.1, §2.5, §2.4, §3.11, §3.3, §3.1, §3.4, DeformationAndDerivedPatchingAlgebra §§7.3 and 7.5–7.7 (with F.2–F.3 for group rings), DeformationAndDerivedPatchingAlgebra Layer 8, F.1–F.3 and PadicMeasuresIwasawaAlgebras Layers 0–1 and §5.2, AlgebraicTopology §§4.1–4.3 for cellular chains and the cellular comparison, AlgebraicTopology §5.3 for finite-cover transfer (with F.3 for relative chains and adjoints), Tau Ceti `TauCeti.completedGroupAlgebra` and `TauCeti.IsCompactModule.completedGroupAlgebraModule`.
+ALS §ALS.1.6, ALS §ALS.2.4, ALS §ALS.2.11, ALS §ALS.5a.6, ALS §§ALS.6.1–ALS.6.3, §0.4, §0.2, §1.1, §2.5, §2.4, §3.11, §3.3, §3.1, §3.4, DeformationAndDerivedPatchingAlgebra §§7.3 and 7.5–7.7 (with F.2–F.3 for group rings), DeformationAndDerivedPatchingAlgebra Layer 8, F.1–F.3 and PadicMeasuresIwasawaAlgebras Layers 0–1 and §5.2, AlgebraicTopology §§4.1–4.3 for cellular chains and the cellular comparison, AlgebraicTopology §5.3 for finite-cover transfer (with F.3 for relative chains and adjoints), Tau Ceti `TauCeti.completedGroupAlgebra` and `TauCeti.IsCompactModule.completedGroupAlgebraModule`.
 
 The chain–cochain comparison uses the strict control and duality of F.1 and §2.4; the compact group-ring minimal models are F.3 and the patched extension is §4.7. The layer assumes a faithful regular tower; when the deck action of a Shimura tower is ineffective, §8.1 verifies the effective tower to which the models are applied.
 
@@ -1993,11 +1993,11 @@ Each declaration is used at the pin with the hypotheses it carries there.
 
 ### From TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
 
-The base roadmap, abbreviated ALS. Its finite-level quotients, local systems, cochain models, Borel–Serre pairs, correspondences, traces and finite-level duality are taken from Layers ALS.0–ALS.6: the symmetric space with the split-centre correction, the quotients `X_K`, proper discontinuity and neat levels (§§ALS.0.1–ALS.0.9); arithmetic local systems, Betti complexes, refinement independence, the sheaf/singular comparison, Betti cohomology as group cohomology at every level, bounded finite projective models from a finite free cell structure, coefficient change and pullback and translation (§§ALS.1.1–ALS.1.8); the Borel–Serre pair, finite triangulations (§ALS.2.4, which instantiates the cell structure of §ALS.1.6) and the boundary stratification (§§ALS.2.1–ALS.2.10); the Hecke action, double-coset correspondences, unnormalized trace and composition of correspondences (§§ALS.3.3–ALS.3.9); the boundary triangle for finite projective coefficients (§ALS.4.1); finite-level oriented duality (§§ALS.5a.1–ALS.5a.6); finite-level descent (§§ALS.6.1–ALS.6.3); opposite-ring duals and noncommutative scalar change in the order `B⊗ᴸ_A−` (§ALS.F.2); and algebraic weights (§ALS.F.7).
+The base roadmap, abbreviated ALS. Its finite-level quotients, local systems, cochain models, Borel–Serre pairs, correspondences, traces and finite-level duality are taken from Layers ALS.0–ALS.6: the symmetric space with the split-centre correction, the quotients `X_K`, proper discontinuity and neat levels (§§ALS.0.1–ALS.0.9); arithmetic local systems, Betti complexes, refinement independence, the sheaf/singular comparison, Betti cohomology as group cohomology at every level, bounded finite projective models from a finite free cell structure, coefficient change and pullback and translation (§§ALS.1.1–ALS.1.8); the Borel–Serre pair, finite triangulations (§ALS.2.11, which instantiates the cell structure of §ALS.1.6) and the boundary stratification (§§ALS.2.1–ALS.2.11); the Hecke action, double-coset correspondences, unnormalized trace and composition of correspondences (§§ALS.3.3–ALS.3.9); the boundary triangle for finite projective coefficients (§ALS.4.1); finite-level oriented duality (§§ALS.5a.1–ALS.5a.6); finite-level descent (§§ALS.6.1–ALS.6.3); opposite-ring duals and noncommutative scalar change in the order `B⊗ᴸ_A−` (§ALS.F.2); and algebraic weights (§ALS.F.7).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-Sections 4.1–4.3 give cellular chain groups, cellular differentials and the cellular–singular comparison with local coefficients. Section 5.3 gives finite-cover transfer, with pushforward after transfer equal to the degree and, for an effective regular cover, transfer after pushforward equal to the deck-group sum, on absolute chains. Sections 6.1 and 6.4 give relative cochains by `Hom` and Poincaré–Lefschetz duality with local systems. The relative-cover and adjoint comparison required by the tower is F.3 above; it is applied to the Borel–Serre pairs of ALS §§ALS.2.1–ALS.2.4 and ALS.5a.1–ALS.5a.6.
+Sections 4.1–4.3 give cellular chain groups, cellular differentials and the cellular–singular comparison with local coefficients. Section 5.3 gives finite-cover transfer, with pushforward after transfer equal to the degree and, for an effective regular cover, transfer after pushforward equal to the deck-group sum, on absolute chains. Sections 6.1 and 6.4 give relative cochains by `Hom` and Poincaré–Lefschetz duality with local systems. The relative-cover and adjoint comparison required by the tower is F.3 above; it is applied to the Borel–Serre pairs of ALS §§ALS.2.1–ALS.2.4, ALS.2.11 and ALS.5a.1–ALS.5a.6.
 
 ### From TauCetiRoadmap.ProfiniteCohomology
 

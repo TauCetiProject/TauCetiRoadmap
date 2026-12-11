@@ -708,8 +708,11 @@ applies Theorem 6.16 in the same way).
   `exp (i b t - c |t|^α (1 + i β sgn t ω(t, α)))` with `c ≥ 0`, `β ∈ [-1, 1]`,
   `ω(t, α) = tan (π α / 2)` for `α ≠ 1` and `ω(t, 1) = (2/π) log |t|` (Petrov, Theorem IV.12,
   p. 90, whose sign convention for `β` this is; Klenke, Remark 16.23, p. 383, in terms of `c₊` and
-  `c₋`); these are the laws of [StandardDistributions](../StandardDistributions/README.md),
-  Layer 15, after the change of location between its parametrisation and this one.
+  `c₋`); these are the laws `stableMeasure α β₁₅ s m` of
+  [StandardDistributions](../StandardDistributions/README.md), Layer 15, after the change of
+  parameters: `s = c^{1/α}`; `β₁₅ = -β` for `0 < α < 2`, `α ≠ 1`, and `β₁₅ = β` at `α = 1`;
+  and `b` is the `S₁` location, `b = stableS1Location α β₁₅ s m` in Tau Ceti's
+  `Stable/Exponent.lean`. At `α = 2`, or when `c = 0`, the law does not depend on `β`.
 
 *Proof route.* Infinite divisibility from the definition: if `X₁ + … + Xₙ` has the law of
 `a X + b`, then `n` independent copies of `(X - b/n) / a` sum to a variable with the law of `X`.
@@ -769,6 +772,13 @@ independent copies of `S_n`, so the limit `ν` satisfies `ν^{∗k} = affineMap 
 
 - The Cauchy law: `φ(t)ⁿ = e^{-n|t|} = φ(n t)`, so it is stable with index `1`; the Gaussian:
   `e^{-n t²/2} = φ(√n t)`, index `2`.
+- The sign of `β`, at `α = 1/2` with positive scale: a stable law whose Lévy measure lives on
+  `(0, ∞)` has `β = -1` in the form of §7.2 and `β₁₅ = 1` in Layer 15, where Tau Ceti's
+  `stableMeasure_one_half_one` (`Stable/Levy.lean`) identifies `stableMeasure (1/2) 1 s m` with the
+  Lévy law `levyMeasure (m - s) s`, carried by `(m - s, ∞)` (`ae_lt_levyMeasure`,
+  `Levy/Basic.lean`). Negative control: `stableMeasure (1/2) (-1) s m` is the reflection of a
+  Lévy law (`stableMeasure_one_half_neg_one`), carried by a left half-line, so a reversed sign in
+  the conversion of §7.2 sends a right-supported law to a left-supported one.
 - Negative control for `IsStableLaw` against infinite divisibility: the Poisson law is infinitely
   divisible but not stable, since `a X + b` with `a ≠ 1` changes the lattice and `a = 1` gives
   variance `λ ≠ n λ`.

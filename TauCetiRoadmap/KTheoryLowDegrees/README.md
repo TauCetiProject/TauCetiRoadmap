@@ -157,10 +157,6 @@ Use SchemeAndStackFoundations §5.7's geometric rank through the affine comparis
 
 *Needs:* SchemeAndStackFoundations §5.7, rank; SchemeKTheoryOperations §6.2.4, rank section; Mathlib stalk rank and clopen–idempotent correspondence; §1.2, projective classes.
 
-Prove the localization-kernel characterization: a class lies in the supplied rank kernel exactly when its image in `K₀(R_p)` vanishes for every prime `p`. Use the local calculation of §2.2; the intersection of these kernels may be nonzero (Weibel II.2, Definition 2.3, p. 71).
-
-*Needs:* §2.2, the local K₀ calculation; SchemeAndStackFoundations §5.7, affine rank and localization.
-
 At object level define `P_U=Re_U`, `P(f)` for locally constant natural-valued `f` by clopen gluing, and `ranks P` as the finite set of values of the existing stalk rank. Their APIs give restriction, zero/constant values, base change, the orthogonal fibre idempotents and the direct-sum decomposition of `P` into its rank pieces. Rank fibres are not connected components. Connectedness of `Spec(R)`, for nonzero `R`, is equivalent to every finite projective having constant rank (Weibel II.2, pp. 71–72).
 
 *Needs:* SchemeAndStackFoundations §5.7, rank; SchemeKTheoryOperations §6.2.4, rank section; Mathlib stalk rank and clopen–idempotent correspondence; §1.2, projective classes.
@@ -222,6 +218,12 @@ Prove that the displayed fractions lie in `A` for `a∈I`, that both maps are A-
 - At a=2, ι(a)=(−1+s,−1−s) and πι(a)=2; reversing the sign of the second coordinate would give −6+4s.
 - At a=1+s, ι(a)=(−3,2−s) and πι(a)=1+s, so both ideal generators have integral images despite the denominators.
 - At a=0, both maps give zero. In contrast a=1 is not in I and (−1+s)/2 is not in A, so this formula does not define a map A→A².
+
+### 2.4 The rank kernel by localization
+
+Prove the localization-kernel characterization: a class lies in the supplied rank kernel of §2.1 exactly when its image in `K₀(R_p)` vanishes for every prime `p`. Use the local calculation of §2.2; the intersection of these kernels may be nonzero (Weibel II.2, Definition 2.3, p. 71).
+
+*Needs:* §2.1, rank section; §2.2, the local K₀ calculation; SchemeAndStackFoundations §5.7, affine rank and localization.
 
 ### Examples
 
