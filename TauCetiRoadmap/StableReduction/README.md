@@ -1335,14 +1335,21 @@ and self-nodes are allowed. Let `ω = ω_{C/k}`, the dualizing sheaf of §2.3, i
 curves are Gorenstein. Then:
 
 - `H¹(C, ω^{⊗n}) = 0` for every `n ≥ 2`;
-- `ω^{⊗3}` is very ample: the evaluation `H⁰(C, ω^{⊗3}) ⊗_k 𝒪_C → ω^{⊗3}` is surjective, and the
-  morphism it defines from `C` to the projective space of one-dimensional quotients of
-  `H⁰(C, ω^{⊗3})` is a closed immersion.
+- `ω^{⊗n}` is very ample for every `n ≥ 3`: the evaluation `H⁰(C, ω^{⊗n}) ⊗_k 𝒪_C → ω^{⊗n}` is
+  surjective, and the morphism it defines from `C` to the projective space of one-dimensional
+  quotients of `H⁰(C, ω^{⊗n})` is a closed immersion.
 
-This is Deligne–Mumford, Theorem 1.2, p. 77; it is not derived in this section. It strengthens the
-global generation of `ω^{⊗3}` on tail-free curves in §8.1 to an embedding for stable curves.
+This is Deligne–Mumford, Theorem 1.2, p. 77. Prove it as they do (pp. 77–78): by §2.4 and the
+stability of §3.2, `ω` has positive degree on every component, so by the duality of §2.3
+`H¹(C, ω^{⊗n})` is dual to `H⁰(C, ω^{⊗(1−n)}) = 0`, and very ampleness reduces to
+`H¹(C, 𝔪_x 𝔪_y ω^{⊗n}) = 0` for all closed points `x`, `y`, checked dually on the blowup of `C` at
+those of `x`, `y` that are nodes. Over an arbitrary field `k`, the case `n = 3` of both clauses
+holds for a stable curve over `k` (again the fibre over `Spec k` of a stable family), which is at
+worst nodal with `H⁰(C, 𝒪_C) = k` and `ω` ample by §§3.1–3.2
+([Stacks Lemma 53.25.3](https://stacks.math.columbia.edu/tag/0E8X)). It strengthens the global
+generation of `ω^{⊗3}` on tail-free curves in §8.1 to an embedding for stable curves.
 
-*Needs:* §2.3, §3.2.
+*Needs:* §§2.3–2.4, §§3.1–3.2.
 
 **Checks.**
 - On a smooth curve of genus two, `deg ω^{⊗3} = 6` and `h⁰(ω^{⊗3}) = 6 + 1 − 2 = 5`, so `C` embeds
