@@ -147,6 +147,79 @@ AffineGeneral LieData, Currents, Grading, Assembly, SugawaraEnergy and
 Virasoro at the recorded source pin provide proof provenance for these
 comparisons, not a second supplier or completed native transport.
 
+0.3b Compare the canonical uncharged Fock carrier of A7.1 with the concrete
+polynomial oscillator model. For finite-dimensional complex H, a chosen
+basis b and any symmetric B, identify Sym(⊕_(n>0) H t^(−n)) with the polynomial
+ring on variables X(i,a), i≥0, deg X(i,a)=i+1, preserving the vacuum and each
+graded piece. Transport creation and contraction through the actual Gram
+matrix of B. The maintained HeisenbergN family has B=kδ, not an arbitrary
+partially degenerate form; identify its oscillators only under the explicit
+basis/form equality B(x,y)=kΣ_a b(x)_a b(y)_a. Prove all-mode and all-state
+field comparison, and compare canonical translation with the polynomial
+derivation T(X(i,a))=(i+1)X(i+1,a), using current covariance and reconstruction
+uniqueness. This carrier/grading/translation comparison does not divide by k
+and includes k=0 and rank zero. General characteristic-zero and arbitrary
+symmetric-form constructions, including degenerate forms, remain A7.1's.
+
+For B=kδ and k≠0, identify the same conformal vector
+ω=(1/(2k))Σ_a h_a(−1)^2 1, central charge dim H, every Virasoro mode, L(0)
+and L(−1)=T. Over ℂ prove existence of a form-orthonormal basis for every
+nondegenerate B to reach the k=1 model, and prove compatibility with form
+isometries. The one-dimensional source requires an explicit
+ℕ×Fin 1≃ℕ reindexing. For H=0 the Fock space is ℂ with vacuum 1, not the
+zero vertex algebra; its conformal comparison is separate. For dim H>0,
+k=0 the divided candidate is zero and fails L(0) on a nonzero degree-one
+state. Retain the nonzero-k argument of the full maintained VOA constructor;
+current-only translation or all-level grading cannot replace it.
+
+*Needs:* 0.2a–0.3; AffineLieAlgebras A6.1 and A7.1; canonical symmetric
+algebras, polynomial algebras, derivations, finite-dimensional form theory
+and graded linear comparisons. Maintained HeisenbergNFock, HeisenbergNVertex,
+HeisenbergNCentral, HeisenbergNVOA and the rank-one files at the recorded pin
+are proof provenance; their source-to-canonical comparisons remain targets.
+
+0.3c Give the even positive-definite lattice example on the canonical
+IntegralLattices carrier. Use that roadmap's 0A–0B and 1A rationalization /
+restriction isometries to compare the source abstract finite free ℤ-module
+with its full embedded rational lattice. Preserve the integral bilinear form,
+evenness, positive definiteness and rank; the conformal charge shift is the
+half-norm B(α,α)/2, not the full norm. Build the same state carrier
+Fock(H)⊗ℂ ℂ_ε[L], H=L⊗ℂ, as a linear space with the actual cocycle-twisted
+charge operators; identify it with the source FockN(rank L)⊗ℂ(L→₀ℂ).
+The untwisted group-algebra ring instance is not its twisted multiplication.
+Use a real Gram frame C with CᵀC=G, then complexification, to identify charge
+oscillators and their full commutator
+[α(m),β(n)]=m B(α,β) δ_(m+n,0) id. Preserve the normalized cocycle and prove
+its commutator sign from evenness. For lattice isometries or basis changes
+construct the charge cochain t with
+ε_old(α,β)t(α+β)=t(α)t(β)ε_new(φα,φβ), t(0)=1,
+and the corresponding oscillator/charge-state map; equality of the two
+chosen cocycles is not assumed.
+
+Transport charge-field locality, all-state reconstruction, translation,
+ω, every Virasoro mode and central charge rank L to the same canonical
+carrier. For degree n prove the actual direct-sum decomposition over charges
+α with B(α,α)/2≤n, whose α-summand is the oscillator piece of degree
+n−B(α,α)/2. Use IntegralLattices' 2A bounded-norm finiteness, after its exact
+rationalization comparison, for finite pieces and the vacuum line; the
+source LatticeFinite route is proof provenance, not a new lattice-finiteness
+owner or an additional finiteness assumption. Include rank zero, the empty
+Gram frame and the trivial vacuum algebra. Use the closed A₁ constructor
+only as a specialization: its locality gate is discharged, while the general
+source constructor requires evenness and positive definiteness. No rationality,
+module classification or genus-one modularity follows from this carrier
+comparison alone.
+
+*Needs:* 0.2a–0.3b; IntegralLattices 0A–0B, 1A and 2A; AffineLieAlgebras
+A6.1 and A7.1; Mathlib tensor/group algebras, bilinear-form base change and
+real Gram frames. The lattice-specific state-field and conformal comparisons
+are owned here. Maintained Lattices, LatticeCocycle, LatticeOrthoFrame,
+LatticeGenModule, LatticeGenWordFields, LatticeGenGrading and LatticeGenInstance
+at the recorded pin are proof provenance, not a second canonical lattice
+carrier. Generic lattice classification and packing theory remain with their
+existing owners; canonical transport and transitive native qualification
+are still required.
+
 ## Layer 1: modules, categories and contragredients
 
 **Needs:** Native weak actions/morphisms/restrictions/quotients use the formal VA
