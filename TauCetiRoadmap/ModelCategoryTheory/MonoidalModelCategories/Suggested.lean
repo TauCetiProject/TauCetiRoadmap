@@ -1,12 +1,13 @@
 module
 
 public import Mathlib
+public import TauCeti.CategoryTheory.Monoidal.Mod.Tensor
 
 /-!
 # Monoidal and enriched model categories: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib
-only.
+and Tau Ceti's balanced tensor product of modules over a commutative monoid.
 
 It suggests forms for the central definitions: left Quillen bifunctors (README Conventions and
 §1.1.1, the notion of Part ModelCategories §2.4.1, whose `Suggested.lean` has no form for it),
@@ -22,21 +23,23 @@ It states, each admitted with `sorry`:
   product has a left derived bifunctor, and the homotopy category carries a closed monoidal
   structure whose tensor product is a given left derived bifunctor and whose unit is the image of
   the unit;
-* for §3.2.1: the action of a `V`-model category has a left derived bifunctor;
+* for §3.2.1: the action of a `V`-model category has a left derived bifunctor, and the homotopy
+  category of the `V`-model category is a closed module over that of `V`, with action a given left
+  derived bifunctor of the action;
 * for §4.2.1 and §4.3.1: the right-induced model structures on left modules over a monoid and on
-  monoids, combinatorial, in each of the cases of the README;
+  monoids, combinatorial, in each of the cases of the README; and, for a commutative monoid that is
+  cofibrant or under the monoid axiom with a cofibrant unit, that modules form a monoidal model
+  category for the balanced tensor product of Tau Ceti's `Mod.monoidalCategory`;
 * for §5.1.1: a model structure on simplicial sets with the monomorphisms as cofibrations and the
   Kan fibrations as fibrations makes simplicial sets a monoidal model category for the product, in
   which every object is cofibrant, the weak equivalences are stable under filtered colimits and the
   monoid axiom holds.
 
 Headline statements not stated here, with what is missing at the pins:
-* the coherence of the monoidal structure of §2.3.1 with the constraints of `V`, its symmetry, and
-  the enrichment of §3.2.1: they need the derived natural transformations of composites of derived
-  bifunctors, which Mathlib does not have;
-* the monoidal model structure of `⊗_A` on modules over a commutative monoid (§4.2.1, second
-  part): Mathlib has the relative tensor product of bimodules (`Bimod.tensorBimod`) but no monoidal
-  structure on `Mod V A` for a commutative monoid `A`;
+* the coherence of the monoidal structure of §2.3.1 and of the module structure of §3.2.1 with the
+  constraints of `V` and of the action, the symmetry of §2.3.1, and the enrichment of §3.2.1: they
+  need the derived natural transformations of composites of derived bifunctors, which neither
+  Mathlib nor Tau Ceti has;
 * commutative monoids (§4.5.3): being freely powered refers to the projective model structure on
   objects with an action of a symmetric group (Part ModelCategories §6.1.2), not at the pins;
 * the realization of simplicial objects (§5.2.2): the Reedy model structure on simplicial objects
@@ -53,7 +56,7 @@ namespace TauCetiRoadmap.ModelCategoryTheory.MonoidalModelCategories
 
 open CategoryTheory Limits HomotopicalAlgebra MonoidalCategory
 
-universe w v v₁ v₂ v₃ v' u u₁ u₂ u₃ u'
+universe w v v₁ v₂ v₃ v' v'' u u₁ u₂ u₃ u' u''
 
 /-! ## Layer 1: left Quillen bifunctors -/
 
@@ -167,6 +170,32 @@ theorem hasLeftDerivedFunctor₂_action [IsModelCategoryOver V M] {D : Type u'} 
         (weakEquivalences V) (weakEquivalences M) := by
   sorry
 
+/-- The homotopy category of a `V`-model category with a closed action is a closed module over the
+homotopy category of a closed monoidal model category `V`: for left derived bifunctors `T` of the
+tensor product and `A` of the action, the localization of `V` has a monoidal structure with tensor
+product `T`, and the localization of `M` a left action of it with action bifunctor `A` whose partial
+functors are left adjoints. (README §3.2.1; Hovey, Thm 4.3.4 (1).) -/
+theorem exists_monoidalLeftAction_localization [IsMonoidalModelCategory V]
+    [IsModelCategoryOver V M] [∀ X : V, (tensorLeft X).IsLeftAdjoint]
+    [∀ X : V, (tensorRight X).IsLeftAdjoint]
+    [∀ K : V, (MonoidalLeftAction.actionLeft M K).IsLeftAdjoint]
+    [∀ X : M, (MonoidalLeftAction.actionRight V X).IsLeftAdjoint]
+    {DV : Type u'} [Category.{v'} DV] (LV : V ⥤ DV) [LV.IsLocalization (weakEquivalences V)]
+    {DM : Type u''} [Category.{v''} DM] (LM : M ⥤ DM) [LM.IsLocalization (weakEquivalences M)]
+    (T : DV ⥤ DV ⥤ DV)
+    (β : (((Functor.whiskeringLeft₂ DV).obj LV).obj LV).obj T ⟶
+      curriedTensor V ⋙ (Functor.whiskeringRight V V DV).obj LV)
+    (hT : T.IsLeftDerivedFunctor₂ β (weakEquivalences V) (weakEquivalences V))
+    (A : DV ⥤ DM ⥤ DM)
+    (α : (((Functor.whiskeringLeft₂ DM).obj LV).obj LM).obj A ⟶
+      MonoidalLeftAction.curriedAction V M ⋙ (Functor.whiskeringRight M M DM).obj LM)
+    (hA : A.IsLeftDerivedFunctor₂ α (weakEquivalences V) (weakEquivalences M)) :
+    ∃ (_ : MonoidalCategory DV) (_ : MonoidalLeftAction DV DM),
+      Nonempty (curriedTensor DV ≅ T) ∧ Nonempty (MonoidalLeftAction.curriedAction DV DM ≅ A) ∧
+        (∀ K : DV, (MonoidalLeftAction.actionLeft DM K).IsLeftAdjoint) ∧
+        ∀ X : DM, (MonoidalLeftAction.actionRight DV X).IsLeftAdjoint := by
+  sorry
+
 end ModelCategoryOver
 
 /-! ## Layer 4: the monoid axiom, monoids and modules -/
@@ -211,6 +240,22 @@ theorem exists_modelCategory_mod [IsCombinatorialModel.{w} V] [IsMonoidalModelCa
         (weakEquivalences V).inverseImage (Mod.forget (D := V) A) ∧
       @fibrations _ _ MA.categoryWithFibrations =
         (fibrations V).inverseImage (Mod.forget (D := V) A) := by
+  sorry
+
+/-- For a commutative monoid `A` that is cofibrant, or under the monoid axiom with a cofibrant unit,
+the right-induced model structure on `A`-modules makes them a monoidal model category for the
+balanced tensor product `⊗_A` (Tau Ceti's `Mod.monoidalCategory`, symmetric by
+`Mod.symmetricCategory`). (README §4.2.1; Hovey 1998, Prop. 2.8.) -/
+theorem exists_isMonoidalModelCategory_mod [IsCombinatorialModel.{w} V]
+    [IsMonoidalModelCategory V] [SymmetricCategory V] [∀ X : V, (tensorLeft X).IsLeftAdjoint]
+    [∀ X : V, (tensorRight X).IsLeftAdjoint] (A : V) [MonObj A] [IsCommMonObj A]
+    (hA : IsCofibrant A ∨ (IsCofibrant (𝟙_ V) ∧ MonoidAxiom.{w} V)) :
+    ∃ MA : ModelCategory (Mod V A), @IsCombinatorialModel.{w} (Mod V A) _ MA ∧
+      @weakEquivalences _ _ MA.categoryWithWeakEquivalences =
+        (weakEquivalences V).inverseImage (Mod.forget (D := V) A) ∧
+      @fibrations _ _ MA.categoryWithFibrations =
+        (fibrations V).inverseImage (Mod.forget (D := V) A) ∧
+      @IsMonoidalModelCategory (Mod V A) _ MA _ := by
   sorry
 
 /-- When every object is cofibrant, monoids carry the combinatorial model structure right-induced

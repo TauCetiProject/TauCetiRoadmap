@@ -25,10 +25,10 @@ and §3.3.2 for its own Kan–Quillen structure; "Scope and ownership" says how 
 - For a freely powered combinatorial symmetric monoidal model category with cofibrant unit, commutative
   monoids carry such a model structure (§4.5).
 - The Kan–Quillen model structure is a symmetric monoidal model category, and the realization of a
-  simplicial object of a simplicial model category computes its homotopy colimit on Reedy cofibrant
-  objects; more generally, for a dualizable Reedy category and an accessible `V`-model category over an
-  accessible `V` with cofibrant unit, the functor tensor product with an injective Reedy cofibrant weight
-  levelwise weakly equivalent to the unit computes homotopy colimits of projective Reedy cofibrant
+  simplicial object of an accessible simplicial model category computes its homotopy colimit on Reedy
+  cofibrant objects; more generally, for a dualizable Reedy category and an accessible `V`-model category
+  over an accessible `V` with cofibrant unit, the functor tensor product with an injective Reedy cofibrant
+  weight levelwise weakly equivalent to the unit computes homotopy colimits of projective Reedy cofibrant
   diagrams (§5.1, §5.2).
 
 ## How to read the build
@@ -246,8 +246,9 @@ category of `V`, by the left derived bifunctor of `⊙` and the right derived fu
 for `V` symmetric it is thereby tensored, cotensored and enriched over the homotopy category of `V`. For
 cofibrant `X` and fibrant `Y` the hom object `M(X, Y)` represents the derived hom, and maps from the unit to
 it in the homotopy category of `V` are the maps from `X` to `Y` in the homotopy category of `M`. (Hovey,
-Thm 4.3.4 (1); HTT, Rem. A.3.1.8 for simplicial sets.) In `Suggested.lean`, the derived bifunctor of `⊙`
-is `hasLeftDerivedFunctor₂_action`.
+Thm 4.3.4 (1); HTT, Rem. A.3.1.8 for simplicial sets.) In `Suggested.lean`, `hasLeftDerivedFunctor₂_action`
+(the derived bifunctor of `⊙`) and `exists_monoidalLeftAction_localization` (the closed module structure,
+its tensor product and its action).
 
 *Needs:* §1.1.3, §2.3.1, §3.1.1; EnrichedCategories §4.2.1.
 
@@ -346,27 +347,32 @@ satisfies the pushout-product axiom and the monoid axiom (Schwede–Shipley, Thm
 in `V`, or `V` satisfies the monoid axiom and has a cofibrant unit, `A`-modules form a symmetric monoidal
 model category under `⊗_A`. (Hovey 1998, Prop. 2.8.) In `Suggested.lean`, the first assertion is
 `exists_modelCategory_mod`, with combinatorial model categories (Part ModelCategories §4.1.1) as
-`IsCombinatorialModel`.
+`IsCombinatorialModel`, and the last is `exists_isMonoidalModelCategory_mod`, for the balanced tensor
+product of Tau Ceti's `Mod.monoidalCategory`.
 
 *Proof route.* Right induction along the forgetful functor, whose left adjoint is `A ⊗ −`; acyclicity is the
 monoid axiom, or the pushout-product axiom when `A` is cofibrant. The pushout-product axiom for `⊗_A` is
 checked on the generators `A ⊗ i` by §1.1.2. For the unit axiom: if the unit of `V` is cofibrant, `A = A ⊗ 𝟙`
 is a cofibrant module; if `A` is cofibrant, `A ⊗ Q𝟙 ⟶ A` is a cofibrant replacement of the unit `A` and
-`(A ⊗ Q𝟙) ⊗_A M ≅ Q𝟙 ⊗ M`.
+`(A ⊗ Q𝟙) ⊗_A M ≅ Q𝟙 ⊗ M`. Each category of algebras of this layer is locally presentable: it is the
+category of algebras for an accessible monad on a locally presentable category, so it is accessible, and
+complete because its forgetful functor creates limits, hence cocomplete. The monads `A ⊗ −`, `− ⊗ A` and
+`A ⊗ − ⊗ B` of modules and bimodules, and the monad of §4.2.3, are left adjoints.
 
-*Needs:* §4.1.1, §1.1.2; Part ModelCategories §5.1.3; Part AccessibleLimits §5.2.2.
+*Needs:* §4.1.1, §1.1.2; Part ModelCategories §5.1.3; Part AccessibleLimits §5.1.3, §6.1.1, §7.1.1,
+§7.1.3; Tau Ceti `Mod.monoidalCategory`, `Mod.symmetricCategory`.
 
 **4.2.2.** Prove: for monoids `A`, `B` that are cofibrant as objects of a combinatorial monoidal model
 category, the category of `A`–`B`-bimodules has the right-induced model structure and its forgetful functor
 is both left and right Quillen. (Higher Algebra, Prop. 4.3.3.15.)
 
-*Needs:* Part ModelCategories §5.1.3; Part AccessibleLimits §5.2.2.
+*Needs:* Part ModelCategories §5.1.3; Part AccessibleLimits §5.1.3, §6.1.1, §7.1.1, §7.1.3.
 
 **4.2.3.** Prove: for a combinatorial model category `M` and a monad on `M` whose underlying functor is a
 left adjoint and left Quillen, the category of algebras has the right-induced model structure, and its
 forgetful functor preserves colimits. (Higher Algebra, Rem. 4.3.3.16.)
 
-*Needs:* Part ModelCategories §5.1.3; Part AccessibleLimits §5.2.2.
+*Needs:* Part ModelCategories §5.1.3; Part AccessibleLimits §5.1.3, §6.1.1, §7.1.1, §7.1.3.
 
 **4.2.4.** Prove: let `V` be a monoidal model category with cofibrant unit and `M` an accessible `V`-model
 category that is closed monoidal, with natural isomorphisms `K ⊙ (X ⊗ Y) ≅ (K ⊙ X) ⊗ Y` compatible with the
@@ -386,7 +392,8 @@ equivalence by K. Brown's lemma. The replacements `ε_N` and their lifts `Qf` ar
 the cylinder criterion of Part ModelCategories §5.2.1, these cylinders of the `QN` the third; conclude by that
 criterion.
 
-*Needs:* §3.1.1; Part ModelCategories §1.1.1, §5.2.1; Part AccessibleLimits §5.2.2.
+*Needs:* §3.1.1; Part ModelCategories §1.1.1, §5.2.1; Part AccessibleLimits §5.1.3, §6.1.1, §7.1.1,
+§7.1.3.
 
 **Checks.**
 
@@ -407,11 +414,15 @@ sequential composite whose `n`-th step is a pushout of a map obtained from the `
 `i` by tensoring with copies of `X`; apply §4.1.2 or the pushout-product axiom. When `X` is cofibrant and
 `i` a cofibration, each step is a cofibration of `V` by the pushout-product axiom, which gives the last
 assertion for the cell complexes of the free maps on generating cofibrations, and for their retracts.
+`Mon V` is locally presentable as in §4.2.1: the free monoid monad `X ↦ ∐ₙ X^{⊗n}` preserves filtered
+colimits, because `⊗` preserves colimits in each variable and the diagonal of a filtered category is
+final; so does the free commutative monoid monad `X ↦ ∐ₙ Symⁿ(X)` of §4.5.3.
 
 In `Suggested.lean`, `exists_modelCategory_mon_of_isCofibrant` and `exists_modelCategory_mon_of_monoidAxiom`
 state the model structure in the two cases.
 
-*Needs:* §4.1.1, §4.1.2, §2.2.1; Part ModelCategories §4.1.1, §5.1.3; Part AccessibleLimits §5.2.2.
+*Needs:* §4.1.1, §4.1.2, §2.2.1; Part ModelCategories §4.1.1, §5.1.3; Part AccessibleLimits §5.1.3,
+§6.1.1, §7.1.1, §7.1.3.
 
 **4.3.2.** Prove: if every object of `V` is cofibrant and weak equivalences of `V` are stable under filtered
 colimits, the model category of monoids is left proper. (Higher Algebra, Prop. 4.1.8.3 (4).)
@@ -468,7 +479,8 @@ Lemmas 4.5.4.10, 4.5.4.11.)
 the category of commutative monoids has a combinatorial model structure right-induced from `V`. (Higher
 Algebra, Prop. 4.5.4.6.)
 
-*Needs:* §4.5.2, §4.1.1; Part ModelCategories §5.1.3; Part AccessibleLimits §5.2.2.
+*Needs:* §4.5.2, §4.1.1; Part ModelCategories §5.1.3; Part AccessibleLimits §5.1.3, §6.1.1, §7.1.1,
+§7.1.3.
 
 **Checks.**
 
@@ -609,7 +621,8 @@ Part EnrichedHomotopyTheory uses §2.1.1, §2.1.3, §2.3.1, §2.3.2, §3.1.1, §
 Already in the library, cited and not planned: Mathlib's pushout-product and pullback-hom constructions
 with their lifting adjunction, adjunctions of two variables, `MonoidalClosed`, monoidal actions and
 linear functors, monoid, module and commutative monoid objects, left derived bifunctors, localized
-monoidal categories; Mathlib's pushout-product theorem for anodyne extensions.
+monoidal categories; Mathlib's pushout-product theorem for anodyne extensions; Tau Ceti's balanced tensor
+product of modules over a commutative monoid.
 
 GeneralizedCohomology §G2.11 plans, for the Kan–Quillen structure `kanQuillen_modelCategory` of its §G2.1 and
 by proofs specific to that base, the properties of an excellent model category: combinatoriality,
@@ -669,6 +682,11 @@ commutative differential graded algebras once it shows that chain complexes are 
 ### From Tau Ceti
 
 - `TauCeti/AlgebraicTopology/SimplicialObject/Bisimplicial.lean`: `CategoryTheory.SimplicialObject.diag`.
+- `TauCeti/CategoryTheory/Monoidal/Mod/Tensor.lean`, `Symmetric.lean`:
+  `CategoryTheory.Mod.monoidalCategory`, `CategoryTheory.Mod.symmetricCategory`: the balanced tensor
+  product `⊗_A` of modules over a commutative monoid, for a braided (for the second, symmetric) monoidal
+  category with coequalizers in which `X ⊗ −` and `− ⊗ X` preserve colimits indexed by categories in
+  `Type`.
 
 ### From TauCetiRoadmap.EnrichedCategories
 
@@ -678,7 +696,10 @@ cotensored `V`-categories as closed actions), §4.2.2 (comparison maps of `V`-fu
 ### From TauCetiRoadmap.ModelCategoryTheory
 
 - Part WeakFactorizationSystems §1.2.1 (two-variable calculus).
-- Part AccessibleLimits §5.2.2 (local presentability of categories of algebras).
+- Part AccessibleLimits §5.1.3, §6.1.1, §7.1.1, §7.1.3 (the forgetful functor of a category of algebras
+  creates limits; algebras for an accessible monad form an accessible category; a locally presentable
+  category is complete; a complete accessible category is cocomplete): together, the categories of
+  algebras of Layer 4 are locally presentable.
 - Part ModelCategories §1.1.1, §1.1.4 (K. Brown's lemma, saturation), §1.3.1 (derived bifunctors),
   §2.1.1–§2.1.3, §2.2.1 (Quillen adjunctions and equivalences, `Under` categories), §2.4.1 (left Quillen
   bifunctors), §3.1.4, §3.2.5 (homotopy colimits, gluing lemma for cofibrant spans), §3.3.1, §3.3.5
