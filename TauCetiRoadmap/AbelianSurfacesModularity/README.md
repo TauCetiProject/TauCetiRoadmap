@@ -205,6 +205,21 @@ Use the reduction of the two conjugate complex four-dimensional representations 
 
 *Needs:* ArithmeticGaloisRepresentations §7.9; Mathlib `groupCohomology.H1`; Mathlib `Matrix.symplecticGroup`.
 
+### 1.6 Mod-3 images containing Sp₄(𝔽₃) force End(A_K̄) = ℤ
+
+Let K be a field of characteristic 0 and A/K an abelian surface with a polarization of degree prime to 3, so that ρ̄_(A,3) takes values in GSp₄(𝔽₃) for a symplectic basis of the Weil pairing. If ρ̄_(A,3)(G_K) contains Sp₄(𝔽₃), in particular if ρ̄_(A,3) is surjective, then End(A_K̄) = ℤ. (BCGP25 §9.5, opening paragraph, p. 206; ZARHIN00 §3 and Lemma 3.1, pp. 3–4.)
+
+The ring O = End(A_K̄) is free of finite rank, and O/3O acts faithfully on A[3] because the action of O ⊗ ℤ₃ on T₃A has torsion-free cokernel. Its image R is a subalgebra of End(A[3]) containing 1 and stable under conjugation by the image of G_K, which acts on O by u ↦ σuσ⁻¹; that image, the contragredient of ρ̄_(A,3), also contains Sp₄(𝔽₃). Let φ ↦ φ* be the adjoint involution of the Weil pairing. Under conjugation by Sp₄(𝔽₃), End(A[3]) is the direct sum of 𝔽₃·1, the five-dimensional space of *-fixed elements of trace zero and the ten-dimensional space 𝔰𝔭₄ of *-negated elements: the identity has trace 4 ≠ 0 in 𝔽₃, and the last two are the irreducible modules ∧²₀ and Sym² of the standard module, of 3-restricted highest weights and of different dimensions. So R is 𝔽₃·1 plus a sum of some of the other two summands. Neither the *-fixed elements nor 𝔽₃·1 ⊕ 𝔰𝔭₄ are closed under multiplication, so R = 𝔽₃ or R = End(A[3]). In the second case End⁰(A_K̄) has dimension 16 = (2·2)², which ZARHIN00 Lemma 3.1 excludes in characteristic 0. Hence O has rank one and O = ℤ.
+
+**Checks.**
+
+- With J as in the Conventions, φ* = J⁻¹φᵀJ. The elements x = E₁₂ + E₃₄ and y = E₂₁ + E₄₃ are *-fixed, but xy = E₁₁ + E₃₃ has (xy)* = yx = E₂₂ + E₄₄, so the *-fixed elements are not a subalgebra.
+- h = diag(1, 0, 0, −1) satisfies h* = −h, while h² = diag(1, 0, 0, 1) is *-fixed and not scalar, so 𝔽₃·1 ⊕ 𝔰𝔭₄ is not a subalgebra.
+- The summands have dimensions 1, 5 and 10, refining the splitting 10 + 6 of §1.5. In characteristic 2 the identity has trace 4 = 0 and lies among the *-fixed elements of trace zero, so the splitting fails and §2.7 argues with the five-point module instead.
+- For A = E × E, the action of G_K on A[3] = E[3] ⊕ E[3] commutes with M₂(𝔽₃), so its image cannot contain Sp₄(𝔽₃), whose commutant is 𝔽₃; this agrees with End(A_K̄) ⊇ M₂(ℤ).
+
+*Needs:* §1.4; AbelianSchemesAndArithmeticModuli A3.7–A3.8 and A6.7; Mathlib `Matrix.symplecticGroup`.
+
 ### Examples
 
 The three good dyadic seeds C₁,C₂,C₃ have classes 10A,6I,6H. The two repeated quadratics excluded by §6.3 have opposite odd coefficients after expansion, and a single quartic cannot distinguish 2C from 6G or 6H.
@@ -328,6 +343,19 @@ Section 3.2 uses them as the residual hypotheses of its dyadic lifting step. (BC
 
 *Needs:* §2.4; §2.5; §2.3.
 
+### 2.7 Mod-2 images containing A₅(b) force End(A_K̄) = ℤ
+
+Let K be a field of characteristic 0 and A/K an abelian surface with an 𝔽₂-linear isomorphism of H¹(A_K̄, 𝔽₂) with W (§2.1) under which ρ̄_(A,2)(G_K) contains ι(A₅(b)). Then End(A_K̄) = ℤ. This covers the surfaces of §3.2, whose mod-2 image contains A₅(b) and lies in S₅(b). (BCGP25 proof of Theorem 8.3.2, p. 186, and proof of Lemma 9.4.2, p. 205; ZARHIN00 Theorem 4.1, p. 5; ZARHIN00 §3 and Lemma 3.1, pp. 3–4.)
+
+As in §1.6, O = End(A_K̄) is free of finite rank and O/2O acts faithfully on A[2], and its image is a subalgebra containing 1 that is stable under conjugation by the image of G_K. Transposing through A[2] = H¹(A_K̄, 𝔽₂)^∨ gives a subalgebra R of End(W) containing 1 and stable under conjugation by ι(A₅(b)). The stabilizer of the fixed letter acts on W = U⁰/L as on the even subsets of the five other letters, which map isomorphically onto W because the all-ones vector has six entries. So ι(A₅(b)) acts on W as A₅ acts on the module Q_B of ZARHIN00 with #B = 5, and ZARHIN00 Theorem 4.1 gives R = 𝔽₂ or R = End(W). The second would give End⁰(A_K̄) of dimension 16, which ZARHIN00 Lemma 3.1 excludes in characteristic 0. Hence O = ℤ. ZARHIN00 Theorem 2.1 is stated for hyperelliptic Jacobians only and is not used.
+
+**Checks.**
+
+- For the transitive embedding A₅(a), W ⊗ 𝔽₄ ≅ U ⊕ U^σ (§2.4), so A₅(a) commutes with a copy of 𝔽₄ in End(W), a conjugation-stable subalgebra of dimension 2; the dichotomy fails for A₅(a). Correspondingly, if A has real multiplication by ℤ[(1+√5)/2] defined over K, in which 2 is inert, the image of G_K commutes with 𝔽₄ and cannot contain ι(A₅(b)), whose module is absolutely irreducible (§2.4).
+- End⁰ of dimension 16 occurs for E × E with E supersingular over 𝔽̄_p, where End(E × E) = M₂(End E) has rank 4 · 4; in characteristic 0 the largest case, E × E with E having complex multiplication, has rank 4 · 2 = 8.
+
+*Needs:* §2.1; §2.4; AbelianSchemesAndArithmeticModuli A6.7.
+
 ### Examples
 
 The transposition, double-transposition and triple-transposition matrices have ranks 1,2,2 after subtracting I. Their diagonal tests are nonzero, nonzero and zero. The order-three spectrum on the four-dimensional A₅(b) module is 1,1,ω,ω⁻¹ and has lifted trace 1.
@@ -359,7 +387,7 @@ Let A/ℚ be an abelian surface with semistable reduction at 2 such that A_(ℚ�
 
 The residual image hypothesis includes a symplectic framing of H¹ modulo 2; an arbitrary even-degree polarization does not supply it. All classification premises and the hypotheses of GSp4NonregularModularityLifting Layer 11 remain hypotheses.
 
-Apply the residual-image endomorphism adapter and SatoTateGroups §§9.1–9.4 and 9.10 for Sp₄ Zariski containment. A finite-extension principal quotient transports the Zariski identity component if needed. The order-five element and Sp₄ Zariski containment give integral enormousness, and the real sign-kernel field ensures that ℚ(i) does not cut down the residual image. Use the full dyadic seed alternative of GSp4NonregularModularityLifting §§11.2–11.6. At every ordinary attaching prime compare by its §2.5 and compatible-system uniqueness; the all-prime system assertion does not posit an undefined nonordinary attachment.
+Apply §2.7 and SatoTateGroups §§9.1–9.4 and 9.10 for Sp₄ Zariski containment. A finite-extension principal quotient transports the Zariski identity component if needed. The order-five element and Sp₄ Zariski containment give integral enormousness, and the real sign-kernel field ensures that ℚ(i) does not cut down the residual image. Use the full dyadic seed alternative of GSp4NonregularModularityLifting §§11.2–11.6. At every ordinary attaching prime compare by its §2.5 and compatible-system uniqueness; the all-prime system assertion does not posit an undefined nonordinary attachment.
 
 **Checks.**
 
@@ -367,7 +395,7 @@ Apply the residual-image endomorphism adapter and SatoTateGroups §§9.1–9.4 a
 - The residual order-five element is regular, while the identity is not; Sp₄ Zariski containment remains an independent characteristic-zero input.
 - A polarization of type (1,2) has degree 4 and does not give a perfect pairing on A[2]; an explicit symplectic residual realization is required.
 
-*Needs:* §3.1; §2.6; §2.1; §0.2; §0.3; GSp4NonregularModularityLifting §§11.2–11.6; ArithmeticGaloisRepresentations §7.13, criteria (a) and (c) (integral enormousness); FaltingsFinitenessAndIsogenyTheorems R28.4; SatoTateGroups §§9.1–9.4 and 9.10; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; ModularityAndLanglandsExtensions §3.26; AbelianSchemesAndArithmeticModuli A3.11 and A6.34; GSp4NonregularModularityLifting §§2.5–2.6; GL2ModularityLifting §1.7, Soluble extensions with prescribed completions; PotentialAutomorphyInfrastructurePartII PL.0, Soluble base change and descent of automorphy.
+*Needs:* §3.1; §2.6; §2.7; §2.1; §0.2; §0.3; GSp4NonregularModularityLifting §§11.2–11.6; ArithmeticGaloisRepresentations §7.13, criteria (a) and (c) (integral enormousness); FaltingsFinitenessAndIsogenyTheorems R28.4; SatoTateGroups §§9.1–9.4 and 9.10; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; ModularityAndLanglandsExtensions §3.26; AbelianSchemesAndArithmeticModuli A3.11 and A6.34; GSp4NonregularModularityLifting §§2.5–2.6; GL2ModularityLifting §1.7, Soluble extensions with prescribed completions; PotentialAutomorphyInfrastructurePartII PL.0, Soluble base change and descent of automorphy.
 
 ### Examples
 
@@ -375,7 +403,7 @@ A residual S₅(b) image with double-transposition complex conjugation becomes A
 
 ### Dependencies
 
-The statement carriers and proof inputs are the section-specific Needs lists above. Use Layers 0–2, the residual endomorphism contract, SatoTateGroups §§9.1–9.4 and 9.10, Artin and Hida inputs, and GSp4NonregularModularityLifting §§11.2–11.6.
+The statement carriers and proof inputs are the section-specific Needs lists above. Use Layers 0–2, with §2.7 for End(A_ℚ̄) = ℤ, SatoTateGroups §§9.1–9.4 and 9.10, Artin and Hida inputs, and GSp4NonregularModularityLifting §§11.2–11.6.
 
 ## Layer 4: Ordinary local points at 2 and 3 in the marked genus-two moduli
 
@@ -764,7 +792,7 @@ Let A/ℚ be an abelian surface carrying a polarization whose degree is prime to
 
 Retain the classification and lifting premises of the exact supplier contracts in this automorphic conclusion.
 
-Surjectivity is the full-group case of §1.4 and gives geometric End=ℤ through the residual-image endomorphism contract, so apply §6.2 and then §0.3. By §§0.2 and 1.2 the other two hypotheses say that the Weil polynomial of A at 3 has no repeated root and that the characteristic polynomial of ρ̄_(A,3)(Frob₂) is neither (X²+X+2)² nor (X²−X+2)².
+Surjectivity is the full-group case of §1.4 and gives geometric End=ℤ by §1.6, so apply §6.2 and then §0.3. By §§0.2 and 1.2 the other two hypotheses say that the Weil polynomial of A at 3 has no repeated root and that the characteristic polynomial of ρ̄_(A,3)(Frob₂) is neither (X²+X+2)² nor (X²−X+2)².
 
 **Checks.**
 
@@ -772,7 +800,7 @@ Surjectivity is the full-group case of §1.4 and gives geometric End=ℤ through
 - For E×E at 3, Q=Q_E² has repeated roots, so the distinguishedness hypothesis fails and no cuspidal conclusion is forced.
 - The full residual image has order 103680 and index 1; its symplectic kernel has index 2, not 1.
 
-*Needs:* §6.2; §0.3; §1.4; §1.2; §0.2; FaltingsFinitenessAndIsogenyTheorems R28.4; ModularityAndLanglandsExtensions §3.26.
+*Needs:* §6.2; §0.3; §1.4; §1.2; §0.2; §1.6; ModularityAndLanglandsExtensions §3.26.
 
 ### 6.4 Modularity of genus-two curves with good ordinary reduction at 2 and 3
 
@@ -1054,7 +1082,7 @@ This roadmap owns the mod-3 and mod-2 image conditions, the ordinary local reali
 
 The even-subset realization of Jacobian 2-torsion, its Weil pairing and S₆ ≅ Sp₄(𝔽₂) are stated by AbelianSchemesAndArithmeticModuli A3.12. Section 2.1 here fixes an explicit basis and compares matrices and the two S₅ embeddings; it does not reconstruct that realization. Semistable ordinary reduction, the isotropic filtration and the rational 2-torsion consequence belong to NeronModelsAndSemistableAbelianVarieties §§6.11–6.13, including the Siegel-parabolic intersection comparison in §6.13. General moduli of polarized abelian schemes, torsion pairings, principal quotients, Serre–Tate deformation and finite-level lifting belong to AbelianSchemesAndArithmeticModuli A2–A4 and A6.32–A6.34. Honda–Tate belongs to AbelianSchemesAndArithmeticModuliPartII F3.2 and finite-field isogeny comparison to EndoscopicTransferAndUnitaryTraceComparison §8.3. CurvesOverFiniteFields §§1.1, 1.6 and 1.11 own the Weil-polynomial predicate, polynomial ordinarity and polynomial point counts; AbelianVarietiesOverFiniteFields §§1.2, 6.1–6.3 and 10.3 own their geometric comparisons and the polarized surface trichotomy. The ordinary Weil-quartic predicate here specializes those notions in dimension two for the explicit local classification. S₅(b) uses Mathlib’s stabilizer subgroup and A₅(b) its intersection with the native alternating group. The finite 2-group fixed-vector theorem is supplied by Tau Ceti and consumed through NeronModelsAndSemistableAbelianVarieties §6.13.
 
-General similitude groups, adequacy, Zariski images, projective lifting, potentially abelian decomposition and tidy/vast image conditions belong to ArithmeticGaloisRepresentations §§5.12, 6.3 and 7.3–7.11. PotentialAutomorphyInfrastructurePartII PL.4, Adequacy relaxed to the vanishing of H¹(H, ad), supplies relaxed adequacy and the adequate implication; OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 identifies it with BCGP25 near adequacy over a finite field containing the eigenvalues. OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 supplies GSp₄-reasonableness and its adequacy comparison; ArithmeticGaloisRepresentations §7.13 supplies integral enormousness and its Sp₄ Zariski-closure criterion. SatoTateGroups §§9.1–9.4 and 9.10 supply Sp₄ Zariski containment for surfaces with scalar geometric endomorphisms, including finite-base-change and isogeny invariance. FaltingsFinitenessAndIsogenyTheorems R28.4 owns semisimplicity and the isogeny criterion, including the requested residual-image endomorphism adapters. General thin sets, Hilbert irreducibility, their integral counts and Hilbert points with simultaneous local conditions belong to InverseGaloisAndArithmeticFundamentalGroups IG.2.4–IG.2.7. This roadmap applies IG.2.7 to smooth rational genus-two parameter spaces. Hyperelliptic monodromy belongs to ArithmeticStatisticsPartVIII; §§8.1 and 9.1 derive from it the level-three monodromy of their genus-two families.
+General similitude groups, adequacy, Zariski images, projective lifting, potentially abelian decomposition and tidy/vast image conditions belong to ArithmeticGaloisRepresentations §§5.12, 6.3 and 7.3–7.11. PotentialAutomorphyInfrastructurePartII PL.4, Adequacy relaxed to the vanishing of H¹(H, ad), supplies relaxed adequacy and the adequate implication; OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 identifies it with BCGP25 near adequacy over a finite field containing the eigenvalues. OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 supplies GSp₄-reasonableness and its adequacy comparison; ArithmeticGaloisRepresentations §7.13 supplies integral enormousness and its Sp₄ Zariski-closure criterion. SatoTateGroups §§9.1–9.4 and 9.10 supply Sp₄ Zariski containment for surfaces with scalar geometric endomorphisms, including finite-base-change and isogeny invariance. FaltingsFinitenessAndIsogenyTheorems R28.4 owns semisimplicity and the isogeny criterion; the residual-image criteria for End(A_K̄) = ℤ are §§1.6 and 2.7 here. General thin sets, Hilbert irreducibility, their integral counts and Hilbert points with simultaneous local conditions belong to InverseGaloisAndArithmeticFundamentalGroups IG.2.4–IG.2.7. This roadmap applies IG.2.7 to smooth rational genus-two parameter spaces. Hyperelliptic monodromy belongs to ArithmeticStatisticsPartVIII; §§8.1 and 9.1 derive from it the level-three monodromy of their genus-two families.
 
 GSp4NonregularModularityLifting §§2.5–2.6 and 11.2–11.6 supply weight-two attachment, pure monodromy comparison and nonregular lifting. This roadmap does not plan higher Coleman theory, regular ordinary R=T or patching. EndoscopicTransferAndUnitaryTraceComparison §11.1 and ModularityAndLanglandsExtensions §§3.9, 3.26 and 3.28 own the classification, packets and spin transfer; AutomorphicLFunctionsAndLocalFactors AL.2–AL.4 owns the analytic continuation, isobaric uniqueness and exterior transfers. The finite-image Artin and functoriality inputs retain ModularityAndLanglandsExtensions §§1.9, 1.11, 1.13 and GL2AutomorphicRepresentationsAndTransfer R17.5 as owners; finite-image projective lifting to GL₂(ℂ) is R17.5.4. Modularity of odd irreducible regular rank-two compatible systems over ℚ is SerreModularityByCompatibleSystems `S7/regular-compatible-systems`. Cuspidal quadratic induction of an algebraic Hecke character is EndoscopicTransferAndUnitaryTraceComparison §13.3, with its all-place comparison in ModularityAndLanglandsExtensions, Automorphic induction and its cuspidality criterion. Rank-one de Rham algebraicity is AutomorphicGaloisRepresentations §3.13, and the constraint on infinity types is AutomorphicGaloisRepresentationsPartII AG2.0. Section 7.1 combines these rank-one and induction inputs; in rank four the rank-two dichotomy of BCGP25 Lemma 10.2.4 occurs only in its finite-up-to-twist branch, which ArithmeticGaloisRepresentations §§5.12 and 7.6 supply.
 
@@ -1078,7 +1106,7 @@ Use `Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one` in `TauCe
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
-Consume A3.7–A3.8 for perfect alternating Weil pairings and level structures, A3.11 for principal quotients after finite extension, A3.12 for the even-subset realization, A4.8 for effectivity of polarized formal lifts, A4.9–A4.14 for polarized Serre–Tate and finite-level lifting, A5.7 for realization conventions, and A6.32–A6.34 for Weil restriction and quadratic twists. The odd-prime lifting input is height four, order p⁴, with a compatible polarized level-one truncated Barsotti–Tate structure in the sense of A4.5a. The dyadic theorem A4.13 takes, over the integers O of a finite extension of ℚ₂ and for a principally polarized ordinary abelian surface A₀ over the residue field, a finite flat group scheme over O of order 16 killed by 2 with a Cartier self-duality λ satisfying λ^∨=−λ and an identification of its special fibre with A₀[2]; it owns the comparison of such ordinary extensions with the symmetric formal-torus quotient, its Frobenius descent and the successive polarized lifting, and identifies underlying torsion without asserting that every chosen self-duality is a polarization. On a group killed by 2 the sign is immaterial, so λ^∨=−λ means λ^∨=λ. The product principal polarization has a reducible theta divisor.
+Consume A3.7–A3.8 for perfect alternating Weil pairings and level structures, A3.11 for principal quotients after finite extension, A3.12 for the even-subset realization, A4.8 for effectivity of polarized formal lifts, A4.9–A4.14 for polarized Serre–Tate and finite-level lifting, A5.7 for realization conventions, A6.7 for the injection of End(A) ⊗ ℤ_ℓ into End(T_ℓA) with torsion-free cokernel, and A6.32–A6.34 for Weil restriction and quadratic twists. The odd-prime lifting input is height four, order p⁴, with a compatible polarized level-one truncated Barsotti–Tate structure in the sense of A4.5a. The dyadic theorem A4.13 takes, over the integers O of a finite extension of ℚ₂ and for a principally polarized ordinary abelian surface A₀ over the residue field, a finite flat group scheme over O of order 16 killed by 2 with a Cartier self-duality λ satisfying λ^∨=−λ and an identification of its special fibre with A₀[2]; it owns the comparison of such ordinary extensions with the symmetric formal-torus quotient, its Frobenius descent and the successive polarized lifting, and identifies underlying torsion without asserting that every chosen self-duality is a polarization. On a group killed by 2 the sign is immaterial, so λ^∨=−λ means λ^∨=λ. The product principal polarization has a reducible theta divisor.
 
 
 What AbelianSchemesAndArithmeticModuli must provide (gap:dyadic-selfdual-polarized-lift): For the ordinary finite flat group scheme W/ℤ₂ of order 16 killed by 2 in §9.3, prove that existence of a Cartier self-duality implies existence of a skew self-duality to which A4.13 applies, retaining the specified underlying W and distinguishing this from lifting an arbitrarily prescribed self-duality or asserting strong alternation.
@@ -1112,9 +1140,7 @@ Consume §7.13 for integral enormousness of a subgroup of GSp₄(O) (BCGP25 Defi
 
 ### From TauCetiRoadmap.FaltingsFinitenessAndIsogenyTheorems
 
-Consume R28.4.4–R28.4.7 for semisimplicity, endomorphism centralizers and the isogeny criterion. For arbitrary surfaces in the residual A₅ argument use ZARHIN00 Theorem 4.1 on the five-point module (p.5, line 186) together with the endomorphism-subalgebra argument and Lemma 3.1 (pp.3–4, line 113); its Jacobian-only Theorem 2.1 is insufficient.
-
-What FaltingsFinitenessAndIsogenyTheorems must provide (gap:surface-residual-endomorphisms): Prove that geometric End is ℤ for a characteristic-zero abelian surface with symplectically identified mod-2 image containing A₅(b), by the five-point very-simple module and the Galois-stable endomorphism algebra, and for prime-to-3-polarized surfaces with surjective mod-3 image.
+Consume R28.4.4–R28.4.7 for semisimplicity, endomorphism centralizers and the isogeny criterion. The residual-image criteria for End(A_K̄) = ℤ, §§1.6 and 2.7, use none of these sections.
 
 ### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarieties
 
@@ -1244,7 +1270,7 @@ All source statements are paraphrased. Line locators use the numbered legal extr
 
 - **BCGP25.** G. Boxer, F. Calegari, T. Gee, V. Pilloni, [Modularity theorems for abelian surfaces](https://arxiv.org/abs/2502.20645v1), arXiv v1 (2025). Definitions 1.8.10, 1.8.25; §6.4; §§8–10, pp.149–151, 179–222. The endpoint locators and formulas are attached to their statements above.
 - **BCGP21.** The same authors, [Abelian surfaces over totally real fields are potentially modular](https://arxiv.org/abs/1812.09269v3), arXiv v3 (2021). Remark 9.1.7 and Definition 9.1.8, p.251, lines 12056–12072; §9.2, pp.253–254; Definition 10.2.2, Proposition 10.2.3 and Lemma 10.2.4, pp.269–271, lines 12966, 12991 and 13038. These locators use the preprint: rationality of the twist is Lemma 10.2.4, rather than an assertion named Theorem 10.2.3.
-- **ZARHIN00.** Y. G. Zarhin, [Hyperelliptic jacobians without complex multiplication](https://arxiv.org/abs/math/9909052v2), arXiv v2 (1999), published 2000. §3 and Lemma 3.1, pp.3–4, line 113; Theorem 4.1, p.5, line 186. The general-surface application is the separate endomorphism adapter.
+- **ZARHIN00.** Y. G. Zarhin, [Hyperelliptic jacobians without complex multiplication](https://arxiv.org/abs/math/9909052v2), arXiv v2 (1999), published 2000. §3 and Lemma 3.1, pp.3–4, line 113; Theorem 4.1, p.5, line 186. The general-surface application is §2.7.
 - **FKRS12.** F. Fité, K. S. Kedlaya, V. Rotger, A. V. Sutherland, [Sato-Tate distributions and Galois endomorphism modules in genus 2](https://arxiv.org/abs/1110.6638v2), arXiv v2 (2012). Definition 1.3, Theorems 1.4–1.5, pp.4–5, lines 167–194; Theorem 4.3 and Tables 8,11.
 - **KIS99.** M. Kisin, [Local constancy in p-adic families of Galois representations](https://doi.org/10.1007/PL00004706), Math. Z. 230 (1999), 569–593, Theorem 5.1. Uncertified: cited by its locator alone. The exact local-neighbourhood contract, including integral W-openness, is a supplier requirement rather than an attributed consequence beyond that locator.
 
