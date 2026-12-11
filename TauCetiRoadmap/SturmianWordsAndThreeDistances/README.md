@@ -27,10 +27,11 @@ The headline theorems are these.
   numbers of letters `1` differing by at most one) and not eventually periodic if and only if it is
   the lower or the upper mechanical word of some irrational slope `0 < α < 1` and some intercept.
 
-The roadmap is a bridge between two roadmaps. Equidistribution supplies the points `{kα}`, the
-multiset of the arcs they cut on the circle, and the three-distance theorem for these arcs; the
-frequency theorem here is stated with exactly those objects, so that the three-distance theorem
-becomes a statement about factor frequencies. SubspaceTheorem supplies the complexity function of
+The roadmap is a bridge between the three-distance theorem and the combinatorics of words. Tau
+Ceti's development of the rotations of the circle supplies the points `{kα}`, the multiset of the
+arcs they cut on the circle, and the three-distance theorem for these arcs; the frequency theorem
+here is stated with exactly those objects, so that the three-distance theorem becomes a statement
+about factor frequencies. SubspaceTheorem supplies the complexity function of
 an infinite word, which it uses for the digits of algebraic numbers; here it is computed for
 mechanical words. ProbabilisticAndMetricNumberTheory supplies uniform distribution modulo one in
 the form of interval frequencies, which turns arc lengths into frequencies for irrational slopes.
@@ -45,7 +46,7 @@ Layer 4 defines balanced words and proves that the balanced binary words that ar
 periodic are exactly the mechanical words of irrational slope in `(0, 1)`; it uses Layer 1 only.
 Layers 2 and 3 use uniform distribution modulo one from ProbabilisticAndMetricNumberTheory for
 irrational slopes, and Layer 3 treats rational slopes by periodicity; Layer 3 states its result
-with Equidistribution's point set and gaps.
+with Tau Ceti's point set and gaps.
 
 ## Conventions
 
@@ -60,10 +61,12 @@ with Equidistribution's point set and gaps.
   `(List.range n).map fun k => u (i + k)` as in the body of `complexity`; the factor of length `0`
   is the empty list. A word `w` occurs at `i` when the factor of length `|w|` at `i` is `w`.
 - **Points of the circle.** Points of the circle are fractional parts in `[0, 1)`, `Int.fract`, and
-  `{x}` denotes `Int.fract x`. The `n + 1` points `{−kα}`, `0 ≤ k ≤ n`, are Equidistribution's
-  `orbitFract (-α) (n + 1)`; for irrational `α` they are distinct. Since `k(1 − α) − (−kα) = k` is
-  an integer, `{−kα} = {k(1 − α)}` for every real `α`: they are the points `{k(1 − α)}` of
-  Alessandri–Berthé §2.1. If `kα` is not an integer, `{−kα} = 1 − {kα}` (`Int.fract_neg`); if it
+  `{x}` denotes `Int.fract x`. The `n + 1` points `{−kα}`, `0 ≤ k ≤ n`, form the finite set
+  `TauCeti.Rotation.orbitFract (-α) (n + 1)`, written `orbitFract (-α) (n + 1)` below, and
+  `gaps` stands for `TauCeti.Rotation.gaps`; for irrational `α` the points are distinct
+  (`TauCeti.Rotation.card_orbitFract_of_irrational`). Since `k(1 − α) − (−kα) = k` is an integer,
+  `{−kα} = {k(1 − α)}` for every real `α`: they are the points `{k(1 − α)}` of Alessandri–Berthé
+  §2.1. If `kα` is not an integer, `{−kα} = 1 − {kα}` (`Int.fract_neg`); if it
   is, `{−kα} = 0` (`Int.fract_neg_eq_zero`).
 - **Frequencies.** The frequency of `w` in `u` is the limit of the number of occurrences at the
   positions `0, …, N` divided by `N + 1`, the normalisation of ProbabilisticAndMetricNumberTheory
@@ -194,13 +197,14 @@ Layer 1; ProbabilisticAndMetricNumberTheory §2.5.
 
 ### 3.1 Points, gaps and frequencies
 
-`orbitFract α N` is the finite set of the points `{kα}`, `k < N`, and `gaps α N` the multiset of
-the lengths of the arcs between consecutive points, the last one reaching `1`; both are copied
-verbatim from Equidistribution 4.1. The gaps are positive and sum to `1` for `N ≥ 1`
-(Equidistribution 4.1). Define `occurrenceCount u w N`, the number of positions `i ≤ N` at which
-`w` occurs in `u`, and `frequency u w`, the limit of `occurrenceCount u w N / (N + 1)` as `N → ∞`
-(Mathlib's `limUnder`, so the junk value of `limUnder` when there is no limit; 3.2 proves that
-the limit exists for the words it names).
+Tau Ceti's `orbitFract α N` is the finite set of the points `{kα}`, `k < N`, and its `gaps α N`
+the multiset of the lengths of the arcs between consecutive points, the last one reaching `1`.
+The gaps are positive (`TauCeti.Rotation.pos_of_mem_gaps`), there are as many as points
+(`TauCeti.Rotation.card_gaps`), and they sum to `1` for `N ≥ 1` (`TauCeti.Rotation.sum_gaps`).
+Define `occurrenceCount u w N`, the number of positions `i ≤ N` at which `w` occurs in `u`, and
+`frequency u w`, the limit of `occurrenceCount u w N / (N + 1)` as `N → ∞` (Mathlib's
+`Filter.limUnder`, so its junk value when there is no limit; 3.2 proves that the limit exists for
+the words it names).
 
 **Checks.**
 
@@ -230,7 +234,7 @@ the nonempty sets `I(w)` of starting points, which are the `n + 1` arcs cut by
 `0, {1 − α}, …, {n(1 − α)}`, and the frequency of a factor is the length of its arc by uniform
 distribution (§2.1, pp. 6–8, Lemma 1 and the paragraphs before and after it; §2.3, p. 11). The
 statement here allows every real slope, with the complete route below, and is made with
-Equidistribution's objects.
+Tau Ceti's objects.
 
 Route. *Step lemma for every slope.* For `t ∈ [0, 1)` and `1 ≤ k ≤ n` put
 `Hₖ(t) = ⌊kα + t⌋ − ⌊kα⌋`; the sum of the first `k` letters of `wₜ` is `⌊kα⌋ + Hₖ(t)`, so `wₜ`
@@ -271,15 +275,17 @@ of `ℤ/qℤ`, as `i` runs over `q` consecutive integers `xᵢ` runs exactly onc
 `i ≤ N` differs from `(N + 1)(tⱼ₊₁ − tⱼ)` by less than `q`, and the quotient tends to
 `tⱼ₊₁ − tⱼ`.
 
-*Consequence.* Equidistribution 4.2, `Rotation.card_toFinset_gaps_le_three` and
-`Rotation.gaps_toFinset_subset`, applied to `-α` and `N = n + 1`, then says that the frequencies of
-the factors of length `n` take at most three values, and that, when there are at least two points
-(for instance for irrational `α` and `n ≥ 1`), each is `η⁺`, `η⁻` or
-`η⁺ + η⁻`, where `η⁺` is the least positive point `{−kα}` and `η⁻` is one minus the largest.
-Alessandri–Berthé §2.3, Theorem 8 (p. 11), states only the first part, that the frequencies of the
-factors of given length of a Sturmian sequence take at most three values; the second part comes
-here from Equidistribution 4.2 (in the source, the sum relation is in the statement of the three
-distance theorem, §3, p. 11).
+*Consequence.* The three-distance theorem of Tau Ceti,
+`TauCeti.Rotation.card_toFinset_gaps_le_three` and `TauCeti.Rotation.gaps_toFinset_subset`,
+applied to `-α` and `N = n + 1`, then says that the frequencies of the factors of length `n` take
+at most three values, each `η⁺`, `η⁻` or `η⁺ + η⁻`, where `η⁻` is one minus the largest point
+`{−kα}` and, when there are at least two points (for instance for irrational `α` and `n ≥ 1`),
+`η⁺` is the least positive point; with a single point the only frequency is `1 = η⁻`. By
+`TauCeti.Rotation.toFinset_gaps_eq_of_card_eq_three`, when three values occur they are exactly
+these three, so one is the sum of the other two. Alessandri–Berthé §2.3, Theorem 8 (p. 11),
+states only the first part, that the frequencies of the factors of given length of a Sturmian
+sequence take at most three values; the second part comes here from the library theorem (in the
+source, the sum relation is in the statement of the three distance theorem, §3, p. 11).
 
 **Checks.**
 
@@ -298,23 +304,23 @@ distance theorem, §3, p. 11).
   position, and both have exactly the factors `w₀ = 01` and `w_(1/2) = 10`, each of frequency
   `1/2`, the two gaps of the points `0`, `1/2`.
 
-*Needs:* 1.1, the uniform-distribution step of 2.1; Equidistribution 4.1 `orbitFract`, `gaps`;
-ProbabilisticAndMetricNumberTheory §2.5 `linear_equidistribution_tfae`, `weyl_criterion`,
-`uniformDistribution_mod_one_tfae`; Mathlib `limUnder`,
-`Finset.sort`, `Int.ceil_add_intCast`, `Int.fract_neg`. The consequence uses Equidistribution 4.2.
+*Needs:* 1.1, the uniform-distribution step of 2.1; ProbabilisticAndMetricNumberTheory §2.5
+`linear_equidistribution_tfae`, `weyl_criterion`, `uniformDistribution_mod_one_tfae`; Tau Ceti
+`TauCeti.Rotation.orbitFract`, `TauCeti.Rotation.gaps`, `TauCeti.Rotation.sort_orbitFract`;
+Mathlib `Filter.limUnder`, `Finset.sort`, `Int.ceil_add_intCast`, `Int.fract_neg`.
 
 ### Examples
 
 - The golden rotation. `{−k(2 − φ)} = {kφ}`, so for the Fibonacci word `orbitFract (-α) (n + 1)` is
   `orbitFract φ (n + 1)` and the frequencies are the gaps of the golden rotation. By
-  Equidistribution 4.5, `Rotation.gaps_goldenRatio_le_sq_mul`, any two factors of the same length
+  `TauCeti.Rotation.gaps_goldenRatio_le_sq_mul`, any two factors of the same length
   have frequencies within the factor `φ²`; at `n = 3` the ratio of the frequencies of `010` and
   `101` is `(3 − √5)/(7 − 3√5) = (3 + √5)/2 = φ²` exactly.
 
 ### Dependencies
 
-Layer 1 and the uniform-distribution step of 2.1; Equidistribution 4.1 and, for the consequence
-and the example, 4.2 and 4.5; ProbabilisticAndMetricNumberTheory §2.5.
+Layer 1 and the uniform-distribution step of 2.1; ProbabilisticAndMetricNumberTheory §2.5; Tau
+Ceti's three-gap development for the point set, the gaps, the consequence and the example.
 
 ## Layer 4: balanced words
 
@@ -408,13 +414,13 @@ gaps of these points; the notions of occurrence count, frequency and balance for
 over `ℤ`; and the characterisation of the balanced binary words that are not eventually periodic
 as the mechanical words of irrational slope in `(0, 1)`.
 
-Stated by other roadmaps and used here, not restated:
+Stated elsewhere and used here, not restated:
 
-- Equidistribution owns the point set `orbitFract` and the multiset `gaps` (its 4.1; the
-  definitions are copied verbatim into `Suggested.lean`), the three-distance theorem in the forms
-  `Rotation.card_toFinset_gaps_le_three` and `Rotation.gaps_toFinset_subset` (its 4.2), the gap
-  lengths through convergent denominators (its 4.4) and the golden rotation (its 4.5). The
-  three-distance theorem is applied above, never restated.
+- Tau Ceti has the point set `TauCeti.Rotation.orbitFract`, the multiset `TauCeti.Rotation.gaps`,
+  the three-distance theorem with the multiplicities of the gaps, the gap lengths through
+  convergent denominators and the golden rotation (`TauCeti/Dynamics/Rotation/ThreeGap/`), the
+  development that Equidistribution Layer 4 specifies. `Suggested.lean` states 3.2 on these
+  objects, and the three-distance theorem is applied above, never restated.
 - SubspaceTheorem owns the complexity function `complexity` (its 7.3, copied verbatim) and the
   Morse–Hedlund theorem relating bounded complexity to eventual periodicity, which its 7.3 lists.
   The roadmap does not use that theorem: Sturmian words are defined here as mechanical words, and
@@ -453,21 +459,27 @@ Arnoux–Rauzy words; and Sturmian subshifts as dynamical systems.
   `Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean`: `Fintype.prod_unique`
   (`∏ x, f x = f default` over a type with one element).
 - `Mathlib/Data/Set/Card.lean`: `Set.ncard` (`0` on infinite sets). `Mathlib/Data/Finset/Sort.lean`:
-  `Finset.sort`. `Mathlib/Topology/Defs/Filter.lean`: `limUnder`. Core: `List.range`, `List.map`.
+  `Finset.sort`. `Mathlib/Topology/Defs/Filter.lean`: `Filter.limUnder`. Core: `List.range`,
+  `List.map`.
 - Related, not consumed: `Mathlib/Data/List/PeriodicityLemma.lean` `List.HasPeriod.gcd`;
   `Mathlib/NumberTheory/Rayleigh.lean` `beattySeq`, `compl_beattySeq`.
 
-### From TauCetiRoadmap.Equidistribution
+### From Tau Ceti
 
-- 4.1: the definitions `Rotation.orbitFract α N` (the image of `range N` under
-  `n ↦ Int.fract (n * α)`) and `Rotation.gaps α N` (the successive differences of the sorted
-  points, the last to `1`), copied verbatim into `Suggested.lean`; the facts that the gaps are
-  positive and sum to `1` for `N ≥ 1`, and that the card is `N` for irrational `α`.
-- 4.2: `Rotation.card_toFinset_gaps_le_three` (for every real `α` and `N`, at most three distinct
-  gaps) and `Rotation.gaps_toFinset_subset` (for `2 ≤ card`, every gap is `η⁺`, `η⁻` or their sum),
-  for the consequence in 3.2.
-- 4.5: `Rotation.gaps_goldenRatio_le_sq_mul` (for `α = φ` and `N ≥ 1`, any two gaps within the
-  factor `φ²`), for the example of Layer 3.
+- `TauCeti/Dynamics/Rotation/ThreeGap/Basic.lean`: the definitions `TauCeti.Rotation.orbitFract α N`
+  (the image of `range N` under `n ↦ Int.fract (n * α)`) and `TauCeti.Rotation.gaps α N` (the
+  successive differences of the sorted points, the last to `1`), on which 3.2 is stated;
+  `TauCeti.Rotation.sort_orbitFract` (for `0 < N` the sorted points begin with `0`),
+  `TauCeti.Rotation.card_orbitFract_of_irrational` (for irrational `α` there are `N` points),
+  `TauCeti.Rotation.pos_of_mem_gaps` (every gap is positive), `TauCeti.Rotation.card_gaps` (as many
+  gaps as points), `TauCeti.Rotation.sum_gaps` (for `0 < N` the gaps sum to `1`).
+- Same file, for the consequence in 3.2: `TauCeti.Rotation.card_toFinset_gaps_le_three` (for every
+  real `α` and every `N`, at most three distinct gaps), `TauCeti.Rotation.gaps_toFinset_subset`
+  (every gap is `TauCeti.Rotation.etaPos α N`, `TauCeti.Rotation.etaNeg α N` or their sum) and
+  `TauCeti.Rotation.toFinset_gaps_eq_of_card_eq_three` (when three gaps occur, they are these
+  three).
+- `TauCeti/Dynamics/Rotation/ThreeGap/Golden.lean`: `TauCeti.Rotation.gaps_goldenRatio_le_sq_mul`
+  (for `α = φ` and every `N`, any two gaps within the factor `φ²`), for the example of Layer 3.
 
 ### From TauCetiRoadmap.SubspaceTheorem
 

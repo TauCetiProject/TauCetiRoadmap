@@ -1,17 +1,19 @@
 import Mathlib
+import TauCeti.Dynamics.Rotation.ThreeGap.Basic
 
 /-!
 # Sturmian words and three distances: target signatures
 
 The roadmap is `README.md` in this folder; this file is not the roadmap. It states the roadmap's
-headline theorems against the pinned Mathlib, each with `sorry`, together with the few definitions
-they need, each with a real body. Every headline theorem of the README is statable at the pins and
-is stated here.
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need, each with a real body. Every headline theorem of the README is statable at
+the pins and is stated here.
 
 An infinite word is a function `ℕ → ℤ`; its factor of length `n` at position `i` is the list
 `[u i, …, u (i + n - 1)]`, written `(List.range n).map fun k => u (i + k)` as in the body of
-`complexity`. The definition `complexity` is copied verbatim from SubspaceTheorem 7.3, and
-`orbitFract` and `gaps` are copied verbatim from Equidistribution 4.1.
+`complexity`. The definition `complexity` is copied verbatim from SubspaceTheorem 7.3. The points
+`{kα}`, `k < N`, and the gaps between them are Tau Ceti's `TauCeti.Rotation.orbitFract` and
+`TauCeti.Rotation.gaps`.
 -/
 
 noncomputable section
@@ -48,23 +50,6 @@ theorem complexity_eq_add_one {α ρ : ℝ} (hα : Irrational α) {u : ℕ → �
 
 /-! ## Layer 3: factors, frequencies and the three distances -/
 
-section Copied
-
-open Finset
-
-/-- 3.1 The first `N` points of the rotation by `α`, as fractional parts in `[0, 1)` (copied
-verbatim from Equidistribution 4.1). -/
-noncomputable def orbitFract (α : ℝ) (N : ℕ) : Finset ℝ :=
-  (range N).image fun n : ℕ => Int.fract (n * α)
-
-/-- 3.1 The multiset of gaps between consecutive points of `orbitFract α N`, including the
-wrap-around gap from the largest point to `1` (copied verbatim from Equidistribution 4.1). -/
-noncomputable def gaps (α : ℝ) (N : ℕ) : Multiset ℝ :=
-  let s := (orbitFract α N).sort (· ≤ ·)
-  ((List.zipWith (· - ·) (s.tail ++ [1]) s : List ℝ) : Multiset ℝ)
-
-end Copied
-
 /-- 3.1 The number of positions `i ≤ N` at which the word `w` occurs in `u`. -/
 def occurrenceCount {β : Type*} [DecidableEq β] (u : ℕ → β) (w : List β) (N : ℕ) : ℕ :=
   ((Finset.range (N + 1)).filter fun i => (List.range w.length).map (fun k => u (i + k)) = w).card
@@ -83,14 +68,15 @@ the gaps between the consecutive points `{−k α}`, `0 ≤ k ≤ n`, on the cir
 theorem factors_and_frequencies {α ρ : ℝ} {u : ℕ → ℤ}
     (hu : u = lowerMechanical α ρ ∨ u = upperMechanical α ρ) (n : ℕ) :
     (Set.range fun i : ℕ => (List.range n).map fun k => u (i + k)) =
-        (fun t => (List.range n).map (lowerMechanical α t)) '' ↑(orbitFract (-α) (n + 1)) ∧
-      (∀ t ∈ orbitFract (-α) (n + 1),
+        (fun t => (List.range n).map (lowerMechanical α t)) ''
+          ↑(TauCeti.Rotation.orbitFract (-α) (n + 1)) ∧
+      (∀ t ∈ TauCeti.Rotation.orbitFract (-α) (n + 1),
         Tendsto (fun N : ℕ =>
             (occurrenceCount u ((List.range n).map (lowerMechanical α t)) N : ℝ) / (N + 1))
           atTop (𝓝 (frequency u ((List.range n).map (lowerMechanical α t))))) ∧
-      (orbitFract (-α) (n + 1)).val.map
+      (TauCeti.Rotation.orbitFract (-α) (n + 1)).val.map
           (fun t => frequency u ((List.range n).map (lowerMechanical α t))) =
-        gaps (-α) (n + 1) := by
+        TauCeti.Rotation.gaps (-α) (n + 1) := by
   sorry
 
 /-! ## Layer 4: balanced words -/
