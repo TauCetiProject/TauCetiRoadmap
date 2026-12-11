@@ -59,6 +59,7 @@ body:
         - AnalyticStacks
         - AnalyticToricGeometryPartII
         - AnticyclotomicLocalUnits
+        - ApproximateNashEquilibria
         - ApproximationGuarantees
         - ApproximationSpaces
         - ArakelovGeometryAndAbelianHeights
@@ -205,6 +206,7 @@ body:
         - ConformalMappingPartII
         - CongruenceSpectralGap
         - ConjugatePriorsAndPosteriorUpdates
+        - ConnectedLayerFamilies
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
@@ -336,6 +338,7 @@ body:
         - ExponentialIntegrators
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
+        - FairDivision
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
         - FarguesFontaineDiamonds
@@ -418,6 +421,7 @@ body:
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
+        - GlauberDynamicsOfTheIsingModel
         - GlaubermanZStar
         - GlobalFields
         - GlobalGaloisDeformations
@@ -537,6 +541,7 @@ body:
         - KalmanFiltering
         - KatoEulerSystems
         - KazhdanLusztigCombinatorics
+        - KernelSupportVectorMachines
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
@@ -1001,6 +1006,7 @@ body:
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
+        - SupportVectorMachines
         - SurfaceGroupCharacterVarieties
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
