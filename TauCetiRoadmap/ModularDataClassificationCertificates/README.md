@@ -617,6 +617,74 @@ not a congruence hypothesis; projective data still needs its exact linear
 lift. This source route neither proves the raw finite-list classification
 nor replaces §3.3.5's fusion bound and effective-enumeration obligations.
 
+For the binary factors, construct the source quadratic-module dictionary
+of PartI Sätze3–4 (printed474–475), independently of representation
+classification. Its inputs are a finite A_λ=ℤ/p^λ module, Q:M→ℚ/ℤ
+with Q(−x)=Q(x), nondegenerate bilinear polarization, exact denominator
+p^λ, and dim_(𝔽_p)(M/pM)=2. Binary means two minimal generators;
+it does not require M=A_λ². After dividing by p^λ, the source forms are:
+
+|Prime|Carrier|Q polynomial and parameters|
+|---|---|---|
+|odd p|A_λ²|xy, or x²−u y², with u a nonsquare unit, λ≥1|
+|odd p|A_λ⊕A_(λ−σ)|r(x²+p^σ t y²), λ≥2, 1≤σ≤λ−1; r,t unit square-class representatives|
+|p=2|A_λ²|xy, or x²+xy+y², λ≥1|
+|p=2|A_(λ−1)⊕A_(λ−σ−1)|r(x²+2^σ t y²), λ≥2, 0≤σ≤λ−2; r,t odd|
+
+At fixed p=2, λ and σ, the exact parameter quotient requires
+`t₂≡t₁ mod min(8,2^(λ−σ))` and the following r condition:
+for σ=0, r₂≡r₁ or r₁t₁ mod4; for σ=1, r₂≡r₁ or
+r₁+2r₁t₁ mod8; for σ=2, r₂≡r₁ mod4; for σ≥3, r₂≡r₁ mod8.
+Prove normal-form existence and this quadratic-isometry iff with actual
+mixed-carrier maps. Equations(15)–(18), printed477–478, use
+β∈2^σ A_(λ−1), γ∈A_(λ−σ−1) and the source determinant-unit
+conditions, rather than unrestricted free-module GL₂. The Q denominator
+exponent and the exact level of a selected representation are separate.
+
+Preserve the actual Weil generator constants of PartI Satz2
+(printed467–468). Put `S_Q(a)=|M|^(−1/2)Σ_x e(−aQ(x))` and
+`Λ_Q(a)=S_Q(a)/S_Q(1)` for units a. On actual finite complex L²
+functions, the upper-unipotent action is e(bQ(x))f(x), the diagonal-unit
+action is Λ_Q(a)f(ax), and source s₀ acts by
+`S_Q(−1)|M|^(−1/2)Σ_y e(B(x,y))f(y)`.
+Prove the phase/nonzero identities and Λ_Q multiplicativity giving the
+linear representation; the source binary normal forms satisfy condition(5),
+while the cyclic p=2 case of Lemma2 (printed473) does not.
+For an actual Q-preserving isomorphism φ, construct the unitary map
+δ_x↦δ_(φx) and prove all source-generator intertwinings, including
+Gauss constants. Transport full Aut(M,Q) by conjugation, but separately
+prove that the designated norm-one/commuting subgroup is carried to the
+chosen target subgroup and that characters match. Full Aut transport alone
+is insufficient. The primitive-character representation converse of PartII
+Hauptsatz1/Satz6 retains its own exceptional-parameter hypotheses; it does
+not identify every nonprimitive, involutive or starred model.
+
+PartI §3/Lemma3 (printed480–481) supplies a second selected-space
+construction. For an isotropic A_λ-submodule H, prove
+`M₁=H^⊥/H`, Q₁([x])=Q(x), nondegeneracy and
+`|M|=|H|²|M₁|`. Equation(20) gives S_Q(a)=S_Q₁(a) for every unit a,
+using exact coset character cancellation; hence the Λ constants match.
+Construct `E_Hδ_[x]=|H|^(−1/2)Σ_h δ_(x+h)`, x∈H^⊥,
+and prove representative independence, isometry and all source-generator
+intertwining. Its image is the functions supported on H^⊥ and constant
+on H cosets. The source unnormalized pullback is an algebraic isomorphism;
+the normalized E_H is the unitary embedding. An arbitrary H does not give
+a λ−2 old model or a specified irreducible orthogonal complement.
+
+The other §3 construction uses an actual finite abelian Q-preserving U
+and all complex characters: `V_χ={f:f(ux)=χ(u)f(x)}`.
+Prove each invariant character space and the complete direct sum, allowing
+zero or reducible summands. The exact projector
+`P_χf(x)=|U|⁻¹Σ_u χ(u)⁻¹f(ux)` requires complete character
+parameterization and orthogonality, not just a tested list. Quadratic
+orthogonal direct sums give tensor products of Weil representations
+(printed479–480), a different construction from this invariant direct sum.
+Actual norm-one groups, quotient/cardinality maps, specific H and selected
+spaces, linear-lift conventions, irreducibility and complete-family
+identifications remain native targets. These interfaces support §2.1's
+selected models where applicable and the separate complete-family premise;
+they do not replace the raw numerical classification obligations.
+
 An independent count-to-coverage target makes the complete-family premise
 explicit. For a finite group G, let (V_i) indexed by finite I be actual
 irreducible finite-dimensional complex representations, pairwise
