@@ -586,6 +586,32 @@ claim about all ordinary modules or a theorem deduced from C₂-cofiniteness.
 VertexOperatorAlgebrasAndTensorCategories §5.1 owns any proof providing
 this growth premise from its exact module-theoretic hypotheses.
 
+**Quantitative sufficient growth input.** The canonical VOA supplier may instead
+provide fixed g,b∈ℕ and, for every n, the dimension bound
+`a_n≤b p_g(n)`, where p_g(n) counts g-colored multiplicity functions at
+positive weights 1,…,n with total weight at most n. This is a cumulative
+count, not the coefficient of exact weight n. Consume its all-n estimate
+
+`p_g(n)t^n≤exp(g t/(1−t)^2)`, for every 0<t<1.
+
+Taking t=1/R gives the explicit positive growth constant
+`C_R=max(1,b exp(g R/(R−1)^2))` for every R>1. For 0<r<1 and
+1<R<1/r, geometric summation consequently supplies
+`Σ_n a_n r^n≤C_R/(1−Rr)`; at r=0 the sum is a_0≤b.
+These bounds apply to the same actual weight spaces and all n, supplying
+the radius majorants consumed below. They impose no effective bound on
+central charge or pole order and prove no transformation law.
+
+The count and its dimension comparison are VOA-supplier results, not new
+C₂ or spanning-set constructions in this consumer. Transporting the
+maintained source requires a linear equivalence of each actual weight piece,
+preserving its index and finite dimension. In that source the module
+C₂-to-growth result additionally requires a conformal weight and a finite
+homogeneous lowest-weight generating bottom family. The adjoint result has
+its own nonzero-vacuum hypothesis. These premises cannot be dropped by
+calling the module ordinary or irreducible. For g=0 the cumulative count
+is 1 at every n; for b=0 the stipulated dimension bound forces every a_n=0.
+
 For q(τ)=exp(2πiτ) and τ∈ℍ define the actual function
 
 `F_N(τ)=exp(2πiατ) Σ_(n≥0) (a_n:ℂ) q(τ)^n`.
@@ -1321,12 +1347,22 @@ shifted coefficient map; no substitute carrier is defined here.
   This is the specification and owner for §4.2's module/weight-space/trace
   inputs; growth from C₂ or finite generation belongs to its Layers4–5.
 - Secondary proof provenance for that instance:
-  [jcguu95/Lean_VOA, maintained source](https://github.com/jcguu95/Lean_VOA/tree/30ad83c538dafc10a69484078b08a2b028d2d991/VOA/Maintained),
-  at commit30ad83c538dafc10a69484078b08a2b028d2d991.
+  [jcguu95/Lean_VOA, maintained source](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained),
+  at commit72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
   Relevant files are Characters/Modules/Character.lean,
   Characters/Modularity/ConvergenceBridge.lean, BuhlSpanningC2.lean,
   LowestWeightExistence.lean and LiFiltration.lean, and
   Foundations/Dependencies/Huang/BuhlSpanningMain.lean.
+  The quantitative growth route above uses GrowthBound.lean's
+  `VOA.pcountLe_mul_pow_le`, `VOA.finrank_weight_le_of_pbw` and
+  `VOA.subexponentialCoeffs_of_pbw`, followed by ConvergenceBridge.lean's
+  `VOA.qSummable_gradedDim`. BuhlSpanningC2.lean's
+  `VOA.subexponentialCoeffs_of_C2Cofinite` retains its conformal-weight,
+  finite homogeneous bottom-family and `LWGenerated` premises;
+  `VOA.subexponentialCoeffs_adjoint_of_C2Cofinite` retains the nonzero vacuum.
+  `qEvalAt` is defined using a total `tsum`; its definition alone is not a
+  convergence proof. Use the summability theorem to obtain the complete
+  HasSum and then the exact exponent/weight-piece comparison of §4.2.
   These files are proof material to adapt to the canonical destination
   carriers, not a third pinned library or definitions for this roadmap.
   File stems do not designate theorem namespaces. Source lowest-weight
