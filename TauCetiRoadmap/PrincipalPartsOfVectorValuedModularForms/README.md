@@ -279,10 +279,10 @@ promised by the initial existence theorem.
 In the subcase where the diagonal T eigenvalues have absolute value one,
 consume ModularCovariantDifferentialEquations §3.6's compatible-weight weak
 frame G. Its columns are actual elements of M!_k(ρ) and det G is not
-identically zero. That construction is an open supplier from the original
-MLDE roadmap, not an already proved Tau Ceti theorem. It requires no
-irreducibility, finite image or congruence kernel. Its high-weight existence
-input is Knopp–Mason2009 Theorem3.11; the free-module theorem3.13 is not used.
+identically zero. Retain ρ(-I)=(-1)^k I and semisimple unit-circle T
+for this compatible-weight frame. No irreducibility, finite image or
+congruence kernel is required. Its high-weight existence
+input is Knopp–Mason2009 Theorem 3.11; the free-module Theorem 3.13 is not used.
 
 This weaker frame suffices for the initial surjectivity step of §1.2d.
 Choose real diagonal r with exp(2πi r)=T in the retained translation basis.
@@ -307,12 +307,12 @@ q^(-η)F = C a(J) = p − C(h−a(J)) = p+O(q)
 ```
 
 proves P_ηF=p. Taking the constant coordinate vectors p=e_j yields actual
-columns Φ with q^(-η)Φ=I+O(q). All gauge, Laurent-inverse, multiplication
-and scalar-polynomial matching adapters remain proof targets here.
+columns Φ with q^(-η)Φ=I+O(q). Prove these gauge, Laurent-inverse,
+multiplication and scalar-polynomial matching identities on the actual carriers.
 
 *Needs:* §§1.1,1.2d's scalar-J matching and actual gauge adapters;
-ModularCovariantDifferentialEquations §3.6 (open compatible-weight frame
-supplier, consuming its own derivative/Wronskian targets and the 2009
+ModularCovariantDifferentialEquations §3.6 (compatible-weight frame
+supplier, consuming its derivative/Wronskian targets and the 2009
 high-weight construction). The dependence on §1.2d is only its scalar
 matching argument and gauge identities, not its RH-supplied Θ. This branch
 does not depend on §§1.2a–1.2c, IndexBasic, vector C[J]-freeness or a fitted
@@ -492,10 +492,9 @@ reason for preservation of surjectivity, not merely the integer gauge shift.
 
 *Needs:* §1.1's exact actual coefficient linearity/reindexing; PP's
 degree-zero-inclusive polynomial coordinates; submodules, quotient linear
-maps and finite-dimensional exact-sequence algebra. The principal carrier
-and coefficient linearity are supplied by the existing native carrier
-workstream; these sequence and quotient adapters are additional unproved
-targets of IndexBasic. No analytic existence, index formula or vector
+maps and finite-dimensional exact-sequence algebra. Prove the IndexBasic
+sequence and quotient adapters on §1.1's principal carrier with its exact
+coefficient linearity. No analytic existence, index formula or vector
 polynomial basis is a prerequisite of this algebraic step.
 
 **Checks.** For the trivial scalar representation at weight zero, P_0 is
@@ -515,7 +514,7 @@ Re(λ_j+b_j)≥B for every j, where B is the sufficient high-decay bound of
 F ↦ (a^λ_F,j(n) : 1≤n≤b_j, 0≤j<d).
 ```
 
-Its kernel is ker P_(λ+b), by exact gauge reindexing. Section2.1a makes
+Its kernel is ker P_(λ+b), by exact gauge reindexing. Section 2.1a makes
 that kernel zero, so the map is injective and
 `dim ker P_λ≤Σ_j b_j`. Entries with b_j=0 contribute no coordinates.
 This is a conditional finite-kernel proof using actual coefficients and
@@ -546,7 +545,8 @@ this from equality of their complex exponentials, rather than presuming
 individual exponents real. A finite chain of the forward/backward sequences
 of §2.1b therefore proves finite cokernel and the relative index formula
 for every specified exponent. It does not compute c(ρ,k); its independent
-elliptic/local calculation still follows the original IndexFormula DAG.
+elliptic/local calculation is the IndexFormula target, using independent
+cusp and elliptic local index data.
 
 *Needs:* §§1.1,2.1a–2.1b; the chosen initial-surjectivity provider;
 actual scalar-J closure, exact Laurent leading terms and analytic coefficient
@@ -587,7 +587,11 @@ coefficient a_j(ℓ)=0 for ℓ<L_S, so
 There is no prior bound on F's horocycle supremum. Define
 `M=max_(|x|≤1/2)|F(x+i/2)|∞`, finite by compactness and continuity.
 Periodic-gauge coefficient extraction gives
-`|a_j(ℓ)|≤M exp(π(ℓ+r_j))`. At every height h≥1 the complete series
+`|a_j(ℓ)|≤M exp(π(ℓ+r_j))`. Prove this section's period-origin adapter
+by translating the periodic integrand from [−1/2,1/2] to [0,1]; the real
+gauge exp(−2πi r_j x) has modulus one. Retain the origin phase
+exp(−πiℓ), also of modulus one, in the coefficient identification. Apply
+CertifiedFourierApproximation §1.1 to that actual periodic function. At every height h≥1 the complete series
 therefore has norm at most
 `M exp(−πL_S)/(1−exp(−π))`, by exact geometric summation;
 L_S≥0 and r_j≥0 give monotonicity in h and the uniform component bound.
@@ -629,13 +633,13 @@ algorithm for constructing exact actual kernel vectors. They bound shifts
 from this supplied surjective η, not arbitrary logarithm choices or the
 pole orders of all weak forms. General non-unit-circle T remains covered
 by §§1.2a–1.2d and 2.1a–2.1c; its scope is not replaced by this subcase.
-Native gauge/series/norm/identity-theorem assembly remains unproved.
 
 *Needs:* §1.1 actual Laurent/gauge linearity, §§2.1b–2.1c and an initial
 surjectivity provider only for the chosen-exponent conclusion;
 VectorValuedModularFunctions §§1.1,2.1 and QSeries §§8.1,8.4a;
-CertifiedFourierApproximation §1.1's pointwise coefficient bound and exact
-period-origin/real-shift adapter, complete-series geometric summation,
+CertifiedFourierApproximation §1.1's pointwise bound for an unshifted
+[0,1] period, this section's centered-period and real-gauge adapter,
+complete-series geometric summation,
 complex exponential modulus, induced matrix norm and holomorphic identity
 theorem. This is the elementary deduction displayed here, not an additional
 theorem attributed to Gannon. It has no dependence on
@@ -643,7 +647,7 @@ CertifiedModularFunctionComputation and introduces no reverse DAG edge.
 
 **Controls.** The scalar constant 1 at weight zero fails the low-coefficient
 vanishing premise. A strict contraction, rather than equality at one, is
-necessary. Δ at weight12 is detected in the finite key when η=0; it is
+necessary. Δ at weight 12 is detected in the finite key when η=0; it is
 not removed merely because its constant coefficient vanishes. Empty keys
 force zero kernels only after the exact cutoff inequality and gauge zeros
 have been proved. Negative k uses max(2^k,(sqrt(2))^k), not 2^k alone.
@@ -688,7 +692,7 @@ the complex vector-space basis. Different Λ can give different Ξ and χ.
 ### 2.2a Fixed-exponent graded source and localization alternative
 
 Candelori–Franc, *Vector valued modular forms and the modular orbifold of
-elliptic curves*, arXiv:1506.09192v2, Theorem5.5(i) and Remark5.6, pp.14–15,
+elliptic curves*, arXiv:1506.09192v2, Theorem 5.5(i) and Remark 5.6, pp.14–15,
 provides a separate published graded free-module route. Fix one actual
 representation and one exponent λ for all integral weights; let
 `H_λ=⊕_(w∈ℤ) M^λ_w(ρ)` use the holomorphic gauge space of §1.1.
@@ -696,10 +700,20 @@ Its graded scalar ring is `C[E4,E6]`. The source gives a homogeneous free
 basis F_i, i∈Fin d, of weights k_i, for this actual graded module.
 The exponent is fixed, not chosen anew by weight or by each form.
 
+This application goes beyond Definition 3.8's single-interval normalization
+of L. Use Proposition 3.2's actual central-adapted extension V_(0,L)(ρ),
+Proposition 3.3's fixed-L weight tensoring, and the general vector-bundle
+splitting of Theorem 4.7 via GAGA on P(4,6). Remark 5.6 explicitly extends
+the free-module argument to every such constructed bundle. Thus different
+integer lifts between coordinates are allowed; an arbitrary matrix logarithm
+without compatible central gluing is not presumed to define that bundle.
+Theorem 3.4's arbitrary integer t supplies the one-dimensional check of this
+reading; it is not substituted for the general splitting theorem.
+
 The source's geometric argument uses exponent-dependent compactified bundles,
 the actual section dictionary, GAGA for proper algebraic stacks, and splitting
-of vector bundles on P(4,6). These are additional proof suppliers; they are
-not assumed to be present in TauCeti or discharged by a theorem name. The
+of vector bundles on P(4,6). These are the geometric proof inputs of this
+branch, with the actual section and weight-tensoring dictionaries. The
 paper uses integral weights and does not impose diagonalizable or finite-order
 T. This subsection's native consumer retains the current diagonal actual
 gauge carrier; applying the broader matrix-log/Jordan statement requires the
@@ -712,7 +726,7 @@ in the fixed-weight branch below.
 principal part is killed by multiplying by sufficiently large Δ^m. The actual
 function Δ^m F has weight k+12m and is holomorphic in the same λ gauge.
 Conversely division of a holomorphic form by Δ^m gives a weak actual form,
-since Δ is nonzero on ℍ, modular of weight12 and has a simple cusp zero.
+since Δ is nonzero on ℍ, modular of weight 12 and has a simple cusp zero.
 Prove the exact graded localization identity
 `⊕_w M!_w(ρ)=H_λ[Δ⁻¹]`, including its evaluation, weight and gauge maps.
 Clearing is existential per form here; this does not supply a uniform pole
@@ -753,22 +767,25 @@ keys or arithmetic candidates.
 
 **Source boundaries and controls.** The selected source statement is the graded
 freeness theorem and its fixed-exponent remark. Do not use the v2 printed
-Jordan-logarithm table in Theorem3.7: the nilpotent logarithm's m-th term needs
+Jordan-logarithm table in Theorem 3.7: the nilpotent logarithm's m-th term needs
 the factor 1/m; an exact exponent is supplied independently here. No dimension
 formula or weak-duality dimension equality is substituted for the actual
-principal-obstruction pairing. For trivial ρ, k=0, λ=0, the graded basis1
-gives the weak generator1 and C[J]. The scalar v=2 generator is
+principal-obstruction pairing. For trivial ρ, k=0, λ=0, the graded basis {1}
+gives the weak generator 1 and C[J]. The scalar v=2 generator is
 E4²E6/Δ, illustrating a negative Δ exponent without division by E4 or E6.
 For nonzero λ the basis need not be the normalized principal-part preimage.
+For trivial rank two and λ=(1,−1), the holomorphic-gauge graded module is
+Δ·C[E4,E6]⊕Δ⁻¹·C[E4,E6], with generators Δe₁ and Δ⁻¹e₂ of weights
+12 and −12. Fixed weight-zero weak extraction gives e₁,e₂ over C[J];
+this does not assert that P_λ is bijective.
 
 *Needs:* actual §1.1 carrier/central/gauge dictionary; a proved fixed-exponent
 graded basis with the source's geometric suppliers or another qualified proof;
 actual Δ multiplication, nonvanishing and Laurent pole clearing; scalar graded
 ring identification and finite polynomial normal-form algebra. Neither the
 general chosen-bijectivity theorem nor downstream finite candidate verification
-is a dependency of this branch. All native localization and geometric adapters
-remain unproved; no competing stack-foundations implementation is introduced
-by this source alternative.
+is a dependency of this branch. Prove the localization and geometric
+adapters with the stated canonical section and scalar-ring dictionaries.
 
 ### 2.3 Normalized actual columns plus trace: sufficient data
 
@@ -1142,7 +1159,7 @@ exactly max(0,U_j+N_j+1). The phase r_j is not rounded into that integer
 index. For two actual F,G∈W_N with the same representation, weight, gauge
 and pole bounds, equality of E_N kills every physical coefficient of F−G
 at integer index ℓ<L_S: n=ℓ−g_j is either below −N_j, where both actual
-coefficients vanish, or is in the compared interval. Section2.1d then gives
+coefficients vanish, or is in the compared interval. Section 2.1d then gives
 F=G as functions on all of ℍ. Conversely equality of actual functions gives
 equality of their exact coefficients. The resulting targets are
 
@@ -1181,9 +1198,8 @@ index L_S−1 and is not justified by the vanishing statement.
 *Needs:* §1.1 actual coefficient linearity, §4.1's fixed bounded space and
 §2.1d's proved direct vanishing statement, then finite-dimensional linear
 algebra. This is the displayed deduction from that cutoff, not a new theorem
-attributed to Gannon. The analytic cutoff and native adapters remain unproved;
-no new dependency edge to the downstream collocation/candidate checker is
-introduced. Proposed consumer: BoundedPrincipalParts.lean.
+attributed to Gannon. BoundedPrincipalParts.lean consumes the cutoff/key
+theorem; the downstream collocation/candidate checker is not its supplier.
 
 ### 4.3 Providers, source qualification and dependency order
 
@@ -1589,6 +1605,17 @@ the regular-ODE comparison route with exact common coefficients and complete
 initial jets. Singular points and missing initial data require separate
 adapters; a fitted recurrence is not an actual-solution provider.
 
+**Period coefficient bound.** CertifiedFourierApproximation §1.1 supplies
+the Fourier coefficient bound from a pointwise bound on an unshifted period.
+Section 2.1d here proves its centered-period [−1/2,1/2] and real-gauge
+exp(−2πi r_j x) transport; that adapter is not attributed to §1.1.
+
+**Compatible-weight weak frame.** ModularCovariantDifferentialEquations
+§3.6 supplies actual weakly holomorphic weight-k columns with determinant
+not identically zero, under semisimple unit-circle ρ(T) and
+ρ(-I)=(-1)^k I. Section 1.2e consumes this frame for local Laurent inversion
+and scalar-J matching.
+
 **Scalar full-group invariant.** `TauCeti.ModularForm.j` and its invariance, holomorphy and Laurent-expansion declarations in `TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean` supply the scalar J used here. In the width-one coordinate it has order −1, leading coefficient 1 and constant coefficient 744 (`meromorphicOrderAt_cuspFunction_j`, `laurentQExpansion_j_coeff_neg_one`, `laurentQExpansion_j_coeff_zero`), with a convergent expansion (`hasSum_j_sub_inv_qParam`). Set `J=j`; the `J−984` in §2.5 uses precisely this normalization.
 
 **Scalar derivative.** `Derivative.normalizedDerivOfComplex` and `Derivative.serreDerivative` in `Mathlib/NumberTheory/ModularForms/Derivative.lean` supply `D=(2πi)⁻¹d/dτ` and `∂_k=D−(k/12)E₂`. `Derivative.serreDerivative_slash_equivariant` supplies integral-weight covariance for holomorphic scalar functions. Applying it entrywise and preserving weakly holomorphic cusp growth are adapters in §2.5; the bounded `serreDerivativeMF` is not a replacement for them.
@@ -1632,6 +1659,18 @@ this integral-weight implementation scope; the metaplectic carrier alone
 does not prove those wider principal-part results.
 
 ## References and source qualification
+
+- Knopp–Mason, *Logarithmic vector-valued modular forms*,
+  [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §3.4,
+  Theorems 3.11 and 3.13. The high-weight existence theorem assumes
+  ρ(S²)=±I and unit-modulus eigenvalues of ρ(T); §1.2e consumes it in
+  its semisimple, compatible-weight subcase. Theorem 3.13 is the separate
+  free-module result and is not the frame input.
+- Candelori–Franc, *Vector valued modular forms and the modular orbifold of
+  elliptic curves*, [arXiv:1506.09192v2](https://arxiv.org/abs/1506.09192v2),
+  Propositions 3.2–3.3, Theorem 3.4, Definition 3.8, Theorem 4.7,
+  Theorem 5.5(i) and Remark 5.6. Section 2.2a retains valid central-adapted
+  fixed-L bundle gluing and proves the localization/weight-extraction adapters.
 
 - Terry Gannon, *The theory of vector-valued modular forms for the modular
   group*, [arXiv:1310.4458](https://arxiv.org/abs/1310.4458), Definition 2.1
