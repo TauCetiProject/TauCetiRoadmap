@@ -26,16 +26,22 @@ to the two-dimensional theorem.
 
 Stated here: `k`-sets and their relabelling, joint exchangeability, the subset noise, symmetric
 codings and the coding array; the explicit arity-three coding; the representation theorem in
-general arity and for arity three; graded arrays, Austin's enrichment and local views; his relative
-independence (Proposition 3.12) and rank reduction (Proposition 3.13), in general and in arity
-three.
+general arity and for arity three; graded and layered arrays, Austin's enrichment (extended to
+record every grade through the reservoir) and local views; invariance under restriction to the
+even vertices; exchangeability of the enrichment; relative independence (Proposition 3.12);
+locality of the conditional laws; and rank reduction (Proposition 3.13) as a joint law of the
+enrichment and the top colours, in a sampled form, and in arity three.
 
 Proved here: codings by symmetric functions are jointly exchangeable; the explicit arity-three
-coding is the general coding at `k = 3`, through the measurable equivalence `tripleViewEquiv`,
-which matches the two symmetry conditions; the arity-three representation, from the general one;
-measurability of the enrichment; and pointwise symmetry of a symmetric kernel sampled by Tau Ceti's
-`unitIntervalCoding`. Admitted: the representation theorem in general arity, exchangeability of
-the enrichment, relative independence, and rank reduction in general and in arity three.
+coding is the general coding at `k = 3`, through `tripleViewEquiv`; the arity-three
+representation from the general one; measurability of the enrichment; pointwise symmetry of a
+symmetric kernel sampled by Tau Ceti's `unitIntervalCoding`; the sampled form of rank reduction
+from the joint-law form and invariance under restriction; the measurable equivalence
+`localViewThreeEquiv`, which commutes with the local views (`localToThree_view`); that two triples
+through a pair read the same pair entry (`viewThree_pair_eq`); and rank reduction in arity three
+from the general theorem. Admitted: the representation theorem in general arity, invariance under
+restriction, exchangeability of the enrichment, relative independence, locality, and rank
+reduction in general.
 -/
 
 @[expose] public section
@@ -300,19 +306,44 @@ theorem exists_tripleArray {α : Type*} [MeasurableSpace α] [StandardBorelSpace
 
 /-! ## Graded arrays and rank reduction (Austin, §3.3) -/
 
+/-- Two applications of a function on a subtype agree when the underlying points agree. -/
+theorem apply_subtype_mk {γ Z : Type*} {p : γ → Prop} (f : Subtype p → Z) {a b : γ} (ha : p a)
+    (hb : p b) (h : a = b) : f ⟨a, ha⟩ = f ⟨b, hb⟩ := by
+  subst h; rfl
+
 /-- A graded array of rank `n`: for each level `i ≤ n`, an array of arity `i` with values in
 `α i`. Level `0` is a single global value. -/
 abbrev GradedArray (n : ℕ) (α : Fin (n + 1) → Type*) := (i : Fin (n + 1)) → KSet i → α i
 
-/-- Joint exchangeability of a graded law: relabelling the vertices at every level at once does
-not change the law. -/
+/-- Relabelling the vertices of a graded array, at every level at once. -/
+def GradedArray.relabel {n : ℕ} {α : Fin (n + 1) → Type*} (τ : Equiv.Perm ℕ)
+    (x : GradedArray n α) : GradedArray n α :=
+  fun i e => x i (e.relabel τ)
+
+/-- Joint exchangeability of a graded law. -/
 def GradedExchangeable {n : ℕ} {α : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (α i)]
     (ρ : Measure (GradedArray n α)) : Prop :=
-  ∀ τ : Equiv.Perm ℕ, ρ.map (fun x i e => x i (e.relabel τ)) = ρ
+  ∀ τ : Equiv.Perm ℕ, ρ.map (GradedArray.relabel τ) = ρ
 
-/-- The even and the odd vertices. Austin's `S₁` and `S₂`. -/
+/-- A layered array of rank `n + 1`: a graded array of rank `n` below a top level of arity
+`n + 1` with values in `β`. Splitting off the top level keeps its value space literally `β`, so
+that the top colours can be sampled by `unitIntervalCoding β`. -/
+abbrev Layered (n : ℕ) (α : Fin (n + 1) → Type*) (β : Type*) :=
+  GradedArray n α × (KSet (n + 1) → β)
+
+/-- Relabelling the vertices of a layered array. -/
+def Layered.relabel {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} (τ : Equiv.Perm ℕ)
+    (x : Layered n α β) : Layered n α β :=
+  (x.1.relabel τ, fun e => x.2 (e.relabel τ))
+
+/-- Joint exchangeability of a layered law. -/
+def LayeredExchangeable {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*}
+    [∀ i, MeasurableSpace (α i)] [MeasurableSpace β] (ρ : Measure (Layered n α β)) : Prop :=
+  ∀ τ : Equiv.Perm ℕ, ρ.map (Layered.relabel τ) = ρ
+
+/-- The even vertices, Austin's `S₁`. -/
 def evenEmb : ℕ ↪ ℕ := ⟨fun m => 2 * m, fun a b h => by simpa using h⟩
-/-- The odd vertices. -/
+/-- The odd vertices, Austin's reservoir `S₂`. -/
 def oddEmb : ℕ ↪ ℕ := ⟨fun m => 2 * m + 1, fun a b h => by simpa using h⟩
 
 theorem disjoint_even_odd (a b : Finset ℕ) : Disjoint (a.map evenEmb) (b.map oddEmb) := by
@@ -326,29 +357,41 @@ theorem disjoint_even_odd (a b : Finset ℕ) : Disjoint (a.map evenEmb) (b.map o
 /-- The `i`-set on the even vertices with the given labels. -/
 def KSet.even {i : ℕ} (a : KSet i) : KSet i := ⟨a.1.map evenEmb, by rw [Finset.card_map, a.2]⟩
 
-/-- The union of an `i`-set on the even vertices and a `j`-set on the odd vertices. -/
-def KSet.evenOdd {i j : ℕ} (a : KSet i) (c : KSet j) : KSet (i + j) :=
+/-- The union of an `i`-set on the even vertices and an `m`-set in the odd reservoir. -/
+def KSet.join {i m j : ℕ} (a : KSet i) (c : KSet m) (h : i + m = j) : KSet j :=
   ⟨a.1.map evenEmb ∪ c.1.map oddEmb, by
     rw [Finset.card_union_of_disjoint (disjoint_even_odd _ _), Finset.card_map, Finset.card_map,
-      a.2, c.2]⟩
+      a.2, c.2, h]⟩
 
-/-- Austin's enriched palette (p. 106): at a level `i` below the top, the original colour together
-with the colours of all top-level sets that meet the even vertices in a given `i`-set and the odd
-vertices in an `(n + 1 - i)`-set. -/
-abbrev Enriched {n : ℕ} (α : Fin (n + 2) → Type*) (i : Fin (n + 1)) : Type _ :=
-  α i.castSucc × (KSet (n + 1 - i) → α (Fin.last (n + 1)))
+/-- The enriched palette at level `i` (Austin, p. 106, extended to every grade). For an even
+`i`-set `a` it records the colour of every `a ∪ c` with `c` in the odd reservoir: at each lower
+grade `j ≥ i`, through the `(j - i)`-sets `c`, and at the top grade, through the `(n + 1 - i)`-sets
+`c`. The case `c = ∅` is the original colour of `a`. -/
+abbrev Enriched {n : ℕ} (α : Fin (n + 1) → Type*) (β : Type*) (i : Fin (n + 1)) : Type _ :=
+  ((j : {j : Fin (n + 1) // i ≤ j}) → KSet (j.1 - i) → α j.1) × (KSet (n + 1 - i) → β)
 
-/-- The enrichment of a graded array: its levels below the top, read on the even vertices, each
-enriched by the top-level colours through the odd vertices. -/
-def enrich {n : ℕ} {α : Fin (n + 2) → Type*} (x : GradedArray (n + 1) α) :
-    GradedArray n (Enriched α) :=
-  fun i a => (x i.castSucc a.even, fun c => x (Fin.last (n + 1))
-    ⟨(a.evenOdd c).1, by rw [(a.evenOdd c).2]; simp only [Fin.val_last]; omega⟩)
+/-- The original colour inside an enriched one: Austin's `κᵢ`. -/
+def Enriched.orig {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} {i : Fin (n + 1)}
+    (y : Enriched α β i) : α i :=
+  y.1 ⟨i, le_rfl⟩ ⟨∅, by simp⟩
 
-/-- The top-level colours of a graded array on the even vertices. -/
-def topEven {n : ℕ} {α : Fin (n + 2) → Type*} (x : GradedArray (n + 1) α) (e : KSet (n + 1)) :
-    α (Fin.last (n + 1)) :=
-  x (Fin.last (n + 1)) e.even
+/-- The enrichment of a layered array: a graded array on the even vertices in which each set
+carries the colours of all its unions with reservoir sets, at every grade up to the top. -/
+def enrich {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} (x : Layered n α β) :
+    GradedArray n (Enriched α β) :=
+  fun i a =>
+    (fun j c => x.1 j.1 (a.join c (by have := Fin.le_iff_val_le_val.1 j.2; omega)),
+      fun c => x.2 (a.join c (by have := i.2; omega)))
+
+/-- The top-level colours of a layered array on the even vertices. -/
+def topEven {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} (x : Layered n α β)
+    (e : KSet (n + 1)) : β :=
+  x.2 e.even
+
+/-- A layered array read on the even vertices. -/
+def evenRestrict {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} (x : Layered n α β) :
+    Layered n α β :=
+  (fun i a => x.1 i a.even, fun e => x.2 e.even)
 
 /-- The lower-level data of an `(n + 1)`-set, read through its increasing enumeration: at each
 level `i ≤ n`, the value at the image of each `i`-subset of the positions. -/
@@ -380,92 +423,373 @@ theorem unitIntervalCoding_perm {n : ℕ} {Z : Fin (n + 1) → Type*} {β : Type
       TauCeti.Probability.unitIntervalCoding β (P v) t := by
   rw [hP]
 
-/-- Assemble a graded array of rank `n + 1` from the lower levels of an enriched array and a
-top level. -/
-def assemble {n : ℕ} {α : Fin (n + 2) → Type*} (x : GradedArray n (Enriched α))
-    (top : KSet (n + 1) → α (Fin.last (n + 1))) : GradedArray (n + 1) α :=
-  fun i => Fin.lastCases (motive := fun i => KSet i → α i) top (fun j a => (x j a).1) i
+/-- The top level sampled from a kernel on local views, one uniform variable per top-level
+set. -/
+def sampleTop {n : ℕ} {Z : Fin (n + 1) → Type*} {β : Type*} [MeasurableSpace β]
+    [StandardBorelSpace β] [Nonempty β] (P : LocalView n Z → ProbabilityMeasure β)
+    (y : GradedArray n Z) (t : KSet (n + 1) → I) : KSet (n + 1) → β :=
+  fun e => TauCeti.Probability.unitIntervalCoding β (P (view e y)) (t e)
+
+/-- Assemble a layered array from an enriched graded array, keeping only the original colours,
+and a top level. -/
+def assemble {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} (y : GradedArray n (Enriched α β))
+    (top : KSet (n + 1) → β) : Layered n α β :=
+  (fun i a => (y i a).orig, top)
+
+/-- The original colours of the enrichment, with the top colours on the even vertices, are the
+array read on the even vertices. -/
+theorem assemble_enrich {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} (x : Layered n α β) :
+    assemble (enrich x) (topEven x) = evenRestrict x := by
+  refine Prod.ext (funext fun i => funext fun a => ?_) rfl
+  exact apply_subtype_mk (x.1 i) _ _ (by simp)
+
+section Measurability
+
+variable {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} [∀ i, MeasurableSpace (α i)]
+  [MeasurableSpace β]
+
+theorem measurable_enrich : Measurable (enrich (α := α) (β := β)) := by
+  refine Measurable.of_eval fun i => Measurable.of_eval fun a => ?_
+  refine (Measurable.of_eval fun j => Measurable.of_eval fun c => ?_).prodMk
+    (Measurable.of_eval fun c => ?_)
+  · exact (measurable_pi_apply _).comp ((measurable_pi_apply _).comp measurable_fst)
+  · exact (measurable_pi_apply _).comp measurable_snd
+
+theorem measurable_topEven : Measurable (topEven (α := α) (β := β)) :=
+  Measurable.of_eval fun _ => (measurable_pi_apply _).comp measurable_snd
+
+theorem measurable_layered_relabel (τ : Equiv.Perm ℕ) :
+    Measurable (Layered.relabel (α := α) (β := β) τ) :=
+  (Measurable.of_eval fun i => Measurable.of_eval fun _ =>
+    (measurable_pi_apply _).comp ((measurable_pi_apply i).comp measurable_fst)).prodMk
+    (Measurable.of_eval fun _ => (measurable_pi_apply _).comp measurable_snd)
+
+theorem measurable_assemble :
+    Measurable fun q : GradedArray n (Enriched α β) × (KSet (n + 1) → β) => assemble q.1 q.2 :=
+  (Measurable.of_eval fun i => Measurable.of_eval fun a =>
+    (measurable_pi_apply _).comp ((measurable_pi_apply _).comp (measurable_fst.comp
+      ((measurable_pi_apply a).comp ((measurable_pi_apply i).comp measurable_fst))))).prodMk
+    measurable_snd
+
+theorem measurable_view {Z : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (Z i)]
+    (e : KSet (n + 1)) : Measurable (view (Z := Z) e) :=
+  Measurable.of_eval fun i => Measurable.of_eval fun _ =>
+    (measurable_pi_apply _).comp (measurable_pi_apply i)
+
+theorem measurable_sampleTop {Z : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (Z i)]
+    [StandardBorelSpace β] [Nonempty β] {P : LocalView n Z → ProbabilityMeasure β}
+    (hP : Measurable P) :
+    Measurable fun p : GradedArray n Z × (KSet (n + 1) → I) => sampleTop P p.1 p.2 :=
+  Measurable.of_eval fun e =>
+    (TauCeti.Probability.measurable_uncurry_unitIntervalCoding β).comp
+      ((hP.comp ((measurable_view e).comp measurable_fst)).prodMk
+        ((measurable_pi_apply e).comp measurable_snd))
+
+end Measurability
 
 section RankReduction
 
-variable {n : ℕ} {α : Fin (n + 2) → Type*} [∀ i, MeasurableSpace (α i)]
-  [∀ i, StandardBorelSpace (α i)] [∀ i, Nonempty (α i)]
+variable {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} [∀ i, MeasurableSpace (α i)]
+  [MeasurableSpace β] {ρ : Measure (Layered n α β)}
 
-omit [∀ i, StandardBorelSpace (α i)] [∀ i, Nonempty (α i)] in
-theorem measurable_enrich : Measurable (enrich (α := α)) := by
-  refine Measurable.of_eval fun i => Measurable.of_eval fun a => ?_
-  refine ((measurable_pi_apply _).comp (measurable_pi_apply _)).prodMk ?_
-  exact Measurable.of_eval fun c => (measurable_pi_apply _).comp (measurable_pi_apply _)
-
-/-- The enrichment of an exchangeable graded law is exchangeable: a relabelling of the even
-vertices is a relabelling of `ℕ` fixing the odd vertices. -/
-theorem GradedExchangeable.map_enrich {ρ : Measure (GradedArray (n + 1) α)}
-    (hρ : GradedExchangeable ρ) : GradedExchangeable (ρ.map enrich) := by
+/-- An exchangeable layered law is unchanged by reading the array on the even vertices: its
+finite-dimensional marginals are permutation invariant. -/
+theorem LayeredExchangeable.map_evenRestrict [IsProbabilityMeasure ρ]
+    (hρ : LayeredExchangeable ρ) : ρ.map evenRestrict = ρ := by
   sorry
 
-/-- **Relative independence** (Austin, Proposition 3.12, p. 107): under an exchangeable graded
-law, the top-level colours on the even vertices are conditionally independent given the
-enrichment. -/
-theorem GradedExchangeable.iCondIndepFun_topEven {ρ : Measure (GradedArray (n + 1) α)}
-    [IsProbabilityMeasure ρ] (hρ : GradedExchangeable ρ) :
+/-- The enrichment of an exchangeable layered law is exchangeable: a relabelling of the even
+vertices is a relabelling of `ℕ` fixing the reservoir. -/
+theorem LayeredExchangeable.map_enrich (hρ : LayeredExchangeable ρ) :
+    GradedExchangeable (ρ.map enrich) := by
+  sorry
+
+/-- **Relative independence** (Austin, Proposition 3.12, p. 107): under an exchangeable layered
+law, the top-level colours on the even vertices are mutually conditionally independent given the
+whole enrichment. The mutual form is needed: pairwise conditional independence does not suffice
+(Austin's random complete bipartite graph, §3.6). -/
+theorem LayeredExchangeable.iCondIndepFun_topEven [∀ i, StandardBorelSpace (α i)]
+    [StandardBorelSpace β] [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
     ProbabilityTheory.iCondIndepFun (MeasurableSpace.comap enrich inferInstance)
       measurable_enrich.comap_le (fun e x => topEven x e) ρ := by
   sorry
 
-/-- **Rank reduction** (Austin, Proposition 3.13, p. 108), in sampled form. An exchangeable
-graded law of rank `n + 1` is recovered from its enrichment, an exchangeable graded law of rank
-`n`, by sampling each top-level colour independently from a symmetric kernel applied to the
-local view of the enrichment, using one uniform variable per top-level set. The original lower
-colours are the first coordinates of the enriched ones. -/
-theorem GradedExchangeable.exists_rankReduction {ρ : Measure (GradedArray (n + 1) α)}
-    [IsProbabilityMeasure ρ] (hρ : GradedExchangeable ρ) :
-    ∃ P : LocalView n (Enriched α) → ProbabilityMeasure (α (Fin.last (n + 1))),
+/-- **Locality** (Austin, Lemma 3.11 in the proof of Proposition 3.13): one symmetric kernel on
+local views gives, for every top-level set on the even vertices, the joint law of the enrichment
+and that set's colour. So each conditional law depends only on the set's local view. -/
+theorem LayeredExchangeable.exists_localKernel [StandardBorelSpace β] [Nonempty β]
+    [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
+    ∃ P : LocalView n (Enriched α β) → ProbabilityMeasure β,
+      Measurable P ∧ IsSymmetricKernel P ∧
+      ∀ e : KSet (n + 1), ((ρ.map enrich).prod (volume : Measure I)).map
+        (fun p => (p.1, TauCeti.Probability.unitIntervalCoding β (P (view e p.1)) p.2)) =
+        ρ.map fun x => (enrich x, topEven x e) := by
+  sorry
+
+/-- **Rank reduction** (Austin, Proposition 3.13, p. 108), as a joint law. Sampling the top
+colours independently from a symmetric kernel on local views of the enrichment gives the joint
+law of the enrichment and the true top colours on the even vertices. It combines relative
+independence with locality. Keeping the enrichment in the conclusion rules out kernels that
+reproduce the law of the array but predict wrongly from the reservoir. -/
+theorem LayeredExchangeable.exists_rankReduction [StandardBorelSpace β] [Nonempty β]
+    [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
+    ∃ P : LocalView n (Enriched α β) → ProbabilityMeasure β,
       Measurable P ∧ IsSymmetricKernel P ∧
       ((ρ.map enrich).prod (Measure.infinitePi fun _ : KSet (n + 1) => (volume : Measure I))).map
-        (fun p => assemble p.1 fun e =>
-          TauCeti.Probability.unitIntervalCoding _ (P (view e p.1)) (p.2 e)) = ρ := by
+        (fun p => (p.1, sampleTop P p.1 p.2)) = ρ.map fun x => (enrich x, topEven x) := by
   sorry
+
+/-- **Rank reduction, sampled form**: the law is recovered by sampling the top level and keeping
+the original lower colours. This is the form the iteration uses. -/
+theorem LayeredExchangeable.exists_rankReduction_assemble [StandardBorelSpace β] [Nonempty β]
+    [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
+    ∃ P : LocalView n (Enriched α β) → ProbabilityMeasure β,
+      Measurable P ∧ IsSymmetricKernel P ∧
+      ((ρ.map enrich).prod (Measure.infinitePi fun _ : KSet (n + 1) => (volume : Measure I))).map
+        (fun p => assemble p.1 (sampleTop P p.1 p.2)) = ρ := by
+  obtain ⟨P, hPm, hPs, h⟩ := hρ.exists_rankReduction
+  refine ⟨P, hPm, hPs, ?_⟩
+  have h' := congrArg (Measure.map fun q => assemble q.1 q.2) h
+  rw [Measure.map_map measurable_assemble (measurable_fst.prodMk (measurable_sampleTop hPm)),
+    Measure.map_map measurable_assemble (measurable_enrich.prodMk measurable_topEven)] at h'
+  have hcomp : ((fun q : GradedArray n (Enriched α β) × (KSet (n + 1) → β) => assemble q.1 q.2) ∘
+      fun x => (enrich x, topEven x)) = evenRestrict := funext assemble_enrich
+  rw [hcomp, hρ.map_evenRestrict] at h'
+  exact h'
 
 end RankReduction
 
 /-! ## Rank reduction in arity three -/
 
-/-- The enrichment of a uniform array of arity three (Austin's `Y₀`, `Y₁`, `Y₂`): the triples on
-the odd vertices; for an even vertex `a`, the triples through `a` and an odd pair; for an even
-pair, the triples through it and an odd vertex. -/
-def enrichThree {α : Type*} (x : KSet 3 → α) :
-    (KSet 3 → α) × (KSet 1 → KSet 2 → α) × (KSet 2 → KSet 1 → α) :=
-  (fun c => x ⟨(KSet.evenOdd (⟨∅, rfl⟩ : KSet 0) c).1, (KSet.evenOdd (⟨∅, rfl⟩ : KSet 0) c).2⟩,
-    fun a c => x ⟨(a.evenOdd c).1, (a.evenOdd c).2⟩,
-    fun a c => x ⟨(a.evenOdd c).1, (a.evenOdd c).2⟩)
+variable {β : Type*}
 
-/-- The arity-three local view of a triple `e = {a < b < c}` of even vertices: the global
-enrichment, the three vertex enrichments, and the three pair enrichments, each pair filed under
-the position it omits. -/
-def viewThree {α : Type*} (y : (KSet 3 → α) × (KSet 1 → KSet 2 → α) × (KSet 2 → KSet 1 → α))
-    (e : KSet 3) : (KSet 3 → α) × (Fin 3 → KSet 2 → α) × (Fin 3 → KSet 1 → α) :=
+/-- The enrichment of an array of arity three: the triples in the reservoir; for an even vertex,
+the triples through it and a reservoir pair; for an even pair, the triples through it and a
+reservoir vertex. -/
+abbrev TripleEnrichment (β : Type*) := (KSet 3 → β) × (KSet 1 → KSet 2 → β) × (KSet 2 → KSet 1 → β)
+
+/-- What the kernel sees for one triple: the reservoir triples, the three vertex entries, and the
+three pair entries, each pair filed under the position it omits. -/
+abbrev TripleView (β : Type*) := (KSet 3 → β) × (Fin 3 → KSet 2 → β) × (Fin 3 → KSet 1 → β)
+
+/-- The enrichment of an array of arity three (Austin's `Y₀`, `Y₁`, `Y₂`). -/
+def enrichThree (x : KSet 3 → β) : TripleEnrichment β :=
+  (fun c => x (KSet.join (⟨∅, rfl⟩ : KSet 0) c rfl), fun a c => x (a.join c rfl),
+    fun a c => x (a.join c rfl))
+
+/-- The arity-three local view of a triple `e = {a < b < c}` of even vertices. -/
+def viewThree (y : TripleEnrichment β) (e : KSet 3) : TripleView β :=
   (y.1, fun m => y.2.1 ⟨{e.enum m}, by simp⟩,
     fun m => y.2.2 ⟨e.1.erase (e.enum m), by
-      rw [Finset.card_erase_of_mem (by simp [KSet.enum]),
-        e.2]⟩)
+      rw [Finset.card_erase_of_mem (by simp [KSet.enum]), e.2]⟩)
 
-/-- **Rank reduction in arity three.** For an exchangeable array of arity three, the triples on
-the even vertices are sampled independently from a kernel that sees, for `e = {a < b < c}`, the
-triples on the odd vertices, the triples through each of `a`, `b`, `c` and an odd pair, and the
-triples through each of the pairs `bc`, `ac`, `ab` and an odd vertex; the kernel is symmetric under
-one permutation of the vertex slots and the pair slots. The pair slots carry the shared pair
-information. -/
-theorem exists_rankReduction_three {α : Type*} [MeasurableSpace α] [StandardBorelSpace α]
-    [Nonempty α] {ρ : Measure (KSet 3 → α)} [IsProbabilityMeasure ρ]
+/-- **The pair entry is shared.** Two triples through the same pair read literally the same
+entry of the enrichment at that pair. -/
+theorem viewThree_pair_eq (y : TripleEnrichment β) {e e' : KSet 3} {m m' : Fin 3}
+    (h : e.1.erase (e.enum m) = e'.1.erase (e'.enum m')) :
+    (viewThree y e).2.2 m = (viewThree y e').2.2 m' :=
+  apply_subtype_mk y.2.2 _ _ h
+
+/-- An array of arity three as a layered array with trivial lower levels. -/
+def embedThree (x : KSet 3 → β) : Layered 2 (fun _ => Unit) β := (fun _ _ => (), x)
+
+/-- The general enrichment, with trivial lower colours, read as the arity-three one. -/
+def toThree (y : GradedArray 2 (Enriched (fun _ : Fin 3 => Unit) β)) : TripleEnrichment β :=
+  ((y 0 ⟨∅, rfl⟩).2, fun a => (y 1 a).2, fun a => (y 2 a).2)
+
+theorem toThree_enrich_embedThree (x : KSet 3 → β) :
+    toThree (enrich (embedThree x)) = enrichThree x :=
+  rfl
+
+/-- A general local view, with trivial lower colours, read as an arity-three one. -/
+def localToThree (w : LocalView 2 (Enriched (fun _ : Fin 3 => Unit) β)) : TripleView β :=
+  ((w 0 ⟨∅, rfl⟩).2, fun m => (w 1 ⟨{m}, rfl⟩).2,
+    fun m => (w 2 ⟨Finset.univ.erase m, by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ m), Finset.card_univ, Fintype.card_fin]
+      rfl⟩).2)
+
+/-- The top part of the inverse of `localToThree`. -/
+def localTop (v : TripleView β) :
+    (i : Fin 3) → {b : Finset (Fin 3) // b.card = i} → KSet (2 + 1 - i) → β
+  | ⟨0, _⟩, _ => v.1
+  | ⟨1, _⟩, b => v.2.1 (b.1.min' (Finset.card_pos.1 (by simp [b.2])))
+  | ⟨2, _⟩, b => v.2.2 (b.1ᶜ.min' (Finset.card_pos.1 (by simp [Finset.card_compl, b.2])))
+  | ⟨k + 3, h⟩, _ => absurd h (by omega)
+
+/-- The inverse of `localToThree`. -/
+def localFromThree (v : TripleView β) : LocalView 2 (Enriched (fun _ : Fin 3 => Unit) β) :=
+  fun i b => (fun _ _ => (), localTop v i b)
+
+/-- **Acceptance check.** The arity-three view of the arity-three enrichment is the general view
+of the general enrichment. -/
+theorem localToThree_view (e : KSet 3) (y : GradedArray 2 (Enriched (fun _ : Fin 3 => Unit) β)) :
+    localToThree (view e y) = viewThree (toThree y) e := by
+  refine Prod.ext ?_ (Prod.ext (funext fun m => ?_) (funext fun m => ?_))
+  · exact apply_subtype_mk (fun b => (y 0 b).2) _ _ (Finset.map_empty _)
+  · exact apply_subtype_mk (fun b => (y 1 b).2) _ _ (Finset.map_singleton _ _)
+  · refine apply_subtype_mk (fun b => (y 2 b).2) _ _ ?_
+    rw [Finset.map_erase]
+    congr 1
+    apply Finset.coe_injective
+    simp [KSet.enum]
+
+theorem localToThree_perm (π : Equiv.Perm (Fin 3))
+    (w : LocalView 2 (Enriched (fun _ : Fin 3 => Unit) β)) :
+    localToThree (w.perm π) =
+      ((localToThree w).1, (localToThree w).2.1 ∘ π, (localToThree w).2.2 ∘ π) := by
+  refine Prod.ext ?_ (Prod.ext (funext fun m => ?_) (funext fun m => ?_))
+  · exact apply_subtype_mk (fun b => (w 0 b).2) _ _ (Finset.map_empty _)
+  · exact apply_subtype_mk (fun b => (w 1 b).2) _ _ (Finset.map_singleton _ _)
+  · exact apply_subtype_mk (fun b => (w 2 b).2) _ _
+      (by rw [Finset.map_erase, Finset.map_univ_equiv]; rfl)
+
+theorem localFromThree_localToThree (w : LocalView 2 (Enriched (fun _ : Fin 3 => Unit) β)) :
+    localFromThree (localToThree w) = w := by
+  funext i b
+  refine Prod.ext (funext fun _ => funext fun _ => rfl) ?_
+  obtain ⟨b, hb⟩ := b
+  match i, b, hb with
+  | ⟨0, _⟩, b, hb => exact apply_subtype_mk (fun b => (w 0 b).2) _ _ (Finset.card_eq_zero.1 hb).symm
+  | ⟨1, _⟩, b, hb =>
+    obtain ⟨a, rfl⟩ := Finset.card_eq_one.1 hb
+    exact apply_subtype_mk (fun b => (w 1 b).2) _ _ (by simp)
+  | ⟨2, _⟩, b, hb =>
+    have hc : bᶜ.card = 1 := by rw [Finset.card_compl, hb]; rfl
+    obtain ⟨a, ha⟩ := Finset.card_eq_one.1 hc
+    have hb' : b = Finset.univ.erase a := by rw [← Finset.compl_singleton, ← ha, compl_compl]
+    exact apply_subtype_mk (fun b => (w 2 b).2) _ _
+      (by simp only [hb', ← Finset.compl_singleton, compl_compl, Finset.min'_singleton])
+  | ⟨k + 3, h⟩, _, _ => exact absurd h (by omega)
+
+theorem localToThree_localFromThree (v : TripleView β) : localToThree (localFromThree v) = v := by
+  obtain ⟨g, x, y⟩ := v
+  refine Prod.ext rfl (Prod.ext (funext fun m => ?_) (funext fun m => ?_))
+  · show x (({m} : Finset (Fin 3)).min' _) = x m
+    simp
+  · show y ((Finset.univ.erase m)ᶜ.min' _) = y m
+    simp [← Finset.compl_singleton]
+
+variable [MeasurableSpace β]
+
+theorem measurable_localToThree :
+    Measurable (localToThree (β := β)) :=
+  (measurable_snd.comp ((measurable_pi_apply _).comp (measurable_pi_apply 0))).prodMk
+    ((Measurable.of_eval fun _ =>
+        measurable_snd.comp ((measurable_pi_apply _).comp (measurable_pi_apply 1))).prodMk
+      (Measurable.of_eval fun _ =>
+        measurable_snd.comp ((measurable_pi_apply _).comp (measurable_pi_apply 2))))
+
+theorem measurable_localFromThree :
+    Measurable (localFromThree (β := β)) := by
+  refine Measurable.of_eval fun i => Measurable.of_eval fun b => measurable_const.prodMk ?_
+  match i, b with
+  | ⟨0, _⟩, _ => exact measurable_fst
+  | ⟨1, _⟩, _ => exact (measurable_pi_apply _).comp (measurable_fst.comp measurable_snd)
+  | ⟨2, _⟩, _ => exact (measurable_pi_apply _).comp (measurable_snd.comp measurable_snd)
+  | ⟨k + 3, h⟩, _ => exact absurd h (by omega)
+
+/-- Local views with trivial lower colours are measurably the explicit arity-three views. -/
+def localViewThreeEquiv :
+    LocalView 2 (Enriched (fun _ : Fin 3 => Unit) β) ≃ᵐ TripleView β where
+  toFun := localToThree
+  invFun := localFromThree
+  left_inv := localFromThree_localToThree
+  right_inv := localToThree_localFromThree
+  measurable_toFun := measurable_localToThree
+  measurable_invFun := measurable_localFromThree
+
+theorem measurable_toThree : Measurable (toThree (β := β)) :=
+  (measurable_snd.comp ((measurable_pi_apply _).comp (measurable_pi_apply 0))).prodMk
+    ((Measurable.of_eval fun a =>
+        measurable_snd.comp ((measurable_pi_apply a).comp (measurable_pi_apply 1))).prodMk
+      (Measurable.of_eval fun a =>
+        measurable_snd.comp ((measurable_pi_apply a).comp (measurable_pi_apply 2))))
+
+theorem measurable_embedThree : Measurable (embedThree (β := β)) :=
+  measurable_const.prodMk measurable_id
+
+theorem measurable_viewThree (e : KSet 3) :
+    Measurable fun y : TripleEnrichment β => viewThree y e :=
+  measurable_fst.prodMk ((Measurable.of_eval fun _ =>
+      (measurable_pi_apply _).comp (measurable_fst.comp measurable_snd)).prodMk
+    (Measurable.of_eval fun _ => (measurable_pi_apply _).comp (measurable_snd.comp measurable_snd)))
+
+theorem layeredExchangeable_embedThree {ρ : Measure (KSet 3 → β)}
+    (hρ : JointlyExchangeable ρ fun e x => x e) : LayeredExchangeable (ρ.map embedThree) := by
+  intro τ
+  have hrel : Measurable fun (x : KSet 3 → β) (e : KSet 3) => x (e.relabel τ) :=
+    Measurable.of_eval fun _ => measurable_pi_apply _
+  rw [Measure.map_map (measurable_layered_relabel τ) measurable_embedThree]
+  have hcomm : Layered.relabel τ ∘ embedThree (β := β) =
+      embedThree ∘ fun x e => x (e.relabel τ) := rfl
+  rw [hcomm, ← Measure.map_map measurable_embedThree hrel, (hρ τ).trans Measure.map_id']
+
+/-- **Rank reduction in arity three**, derived from the general theorem. For an exchangeable
+array of arity three, a kernel symmetric under one permutation of the vertex and pair slots gives
+the joint law of the enrichment and the triples on the even vertices. The pair slot of a triple
+is the entry of the enrichment at that pair, shared by every triple through it
+(`viewThree_pair_eq`). -/
+theorem exists_rankReduction_three [StandardBorelSpace β] [Nonempty β]
+    {ρ : Measure (KSet 3 → β)} [IsProbabilityMeasure ρ]
     (hρ : JointlyExchangeable ρ fun e x => x e) :
-    ∃ P : (KSet 3 → α) × (Fin 3 → KSet 2 → α) × (Fin 3 → KSet 1 → α) → ProbabilityMeasure α,
+    ∃ P : TripleView β → ProbabilityMeasure β,
       Measurable P ∧
       (∀ (π : Equiv.Perm (Fin 3)) g x y, P (g, x ∘ π, y ∘ π) = P (g, x, y)) ∧
       ((ρ.map enrichThree).prod (Measure.infinitePi fun _ : KSet 3 => (volume : Measure I))).map
-        (fun p e => TauCeti.Probability.unitIntervalCoding _ (P (viewThree p.1 e)) (p.2 e)) =
-        ρ := by
-  sorry
+        (fun p => (p.1, fun e =>
+          TauCeti.Probability.unitIntervalCoding β (P (viewThree p.1 e)) (p.2 e))) =
+        ρ.map fun x => (enrichThree x, fun e => x e.even) := by
+  have hG := layeredExchangeable_embedThree hρ
+  obtain ⟨P, hPm, hPs, h⟩ := hG.exists_rankReduction
+  refine ⟨P ∘ localFromThree, hPm.comp measurable_localFromThree, fun π g x y => ?_, ?_⟩
+  · have hw : localFromThree (g, x ∘ π, y ∘ π) = (localFromThree (g, x, y)).perm π := by
+      have := localToThree_perm π (localFromThree (g, x, y))
+      rw [localToThree_localFromThree] at this
+      rw [← this, localFromThree_localToThree]
+    simp only [Function.comp_apply, hw]
+    exact hPs _ _
+  · set ν := Measure.infinitePi fun _ : KSet 3 => (volume : Measure I)
+    have hEm := measurable_enrich (α := fun _ : Fin 3 => Unit) (β := β)
+    have hT := measurable_toThree (β := β)
+    have h3 : ρ.map enrichThree = ((ρ.map embedThree).map enrich).map toThree := by
+      rw [Measure.map_map hEm measurable_embedThree,
+        Measure.map_map hT (hEm.comp measurable_embedThree)]
+      rfl
+    have hprod : (ρ.map enrichThree).prod ν =
+        (((ρ.map embedThree).map enrich).prod ν).map (Prod.map toThree id) := by
+      rw [h3, ← Measure.map_prod_map _ _ hT measurable_id, Measure.map_id]
+    have hF3 : Measurable fun p : TripleEnrichment β × (KSet 3 → I) => (p.1, fun e =>
+        TauCeti.Probability.unitIntervalCoding β ((P ∘ localFromThree) (viewThree p.1 e))
+          (p.2 e)) :=
+      measurable_fst.prodMk (Measurable.of_eval fun e =>
+        (TauCeti.Probability.measurable_uncurry_unitIntervalCoding β).comp
+          (((hPm.comp measurable_localFromThree).comp
+            ((measurable_viewThree e).comp measurable_fst)).prodMk
+            ((measurable_pi_apply e).comp measurable_snd)))
+    have hF : (fun p : TripleEnrichment β × (KSet 3 → I) => (p.1, fun e =>
+        TauCeti.Probability.unitIntervalCoding β ((P ∘ localFromThree) (viewThree p.1 e))
+          (p.2 e))) ∘ Prod.map toThree id =
+        Prod.map toThree id ∘ fun p => (p.1, sampleTop P p.1 p.2) := by
+      funext p
+      refine Prod.ext rfl (funext fun e => ?_)
+      show TauCeti.Probability.unitIntervalCoding β (P (localFromThree (viewThree (toThree p.1) e)))
+        (p.2 e) = TauCeti.Probability.unitIntervalCoding β (P (view e p.1)) (p.2 e)
+      rw [← localToThree_view, localFromThree_localToThree]
+    calc _ = ((((ρ.map embedThree).map enrich).prod ν).map (Prod.map toThree id)).map _ := by
+          rw [hprod]
+      _ = (((ρ.map embedThree).map enrich).prod ν).map (Prod.map toThree id ∘
+            fun p => (p.1, sampleTop P p.1 p.2)) := by
+          rw [Measure.map_map hF3 (hT.prodMap measurable_id), hF]
+      _ = ((((ρ.map embedThree).map enrich).prod ν).map
+            fun p => (p.1, sampleTop P p.1 p.2)).map (Prod.map toThree id) :=
+          (Measure.map_map (hT.prodMap measurable_id)
+            (measurable_fst.prodMk (measurable_sampleTop hPm))).symm
+      _ = ((ρ.map embedThree).map fun x => (enrich x, topEven x)).map (Prod.map toThree id) :=
+          congrArg (Measure.map (Prod.map toThree id)) h
+      _ = _ := by
+          rw [Measure.map_map (hT.prodMap measurable_id) (hEm.prodMk measurable_topEven),
+            Measure.map_map ((hT.prodMap measurable_id).comp (hEm.prodMk measurable_topEven))
+              measurable_embedThree]
+          rfl
 
 end TauCetiRoadmap.ExchangeableHypergraphs
-
-end
