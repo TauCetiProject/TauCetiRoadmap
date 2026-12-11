@@ -35,7 +35,7 @@ Layers 1–2 build coefficient domains and the complete normalized series calcul
 
 ### 1.2 integer-indexed q-Pochhammer products
 
-Define integer-indexed q-Pochhammer products as follows. For a commutative ring K with a specified unit q, extend P to integer indices by P₋ₙ(a;q)=(∏_(j=1)^n(1−a q^(−j)))⁻¹ in Kˣ, coerced to K, whenever every displayed factor is a unit. Positive indices use Pₙ and need no unit hypotheses on their factors. The negative-index domain is explicit. (Gasper1995, (2.1.3), p. 8, line 437; Gasper1995 line 437.)
+Define integer-indexed q-Pochhammer products as follows. For a commutative ring K with a specified unit q, extend P to integer indices by P₋ₙ(a;q)=(∏_(j=1)^n(1−a q^(−j)))⁻¹ in Kˣ, coerced to K, whenever every displayed factor is a unit. Positive indices use Pₙ and need no unit hypotheses on their factors. The negative-index domain is explicit. (Gasper1995, (2.1.3), p. 8.)
 
 The public laws are:
 
@@ -56,7 +56,7 @@ For the proof, invert finite products of supplied units; reduce mixed-sign conca
 
 ### 1.3 regular quotient coefficients
 
-Define regular quotient coefficients as follows. For finite lists A,B and a unit q in a commutative ring, define the rational coefficient Qⱼ(A;B;q). For j≥0 it is Pⱼ(A;q)/Pⱼ(B;q); for j=−n<0 it is ∏_(i=1)^n∏_(b∈B)(1−bq^(−i))/∏_(a∈A)(1−aq^(−i)). Only the denominator in the appropriate expression must be a unit. This is the regular continuation of a quotient, even where an individual negative-index P for B has a pole. (Gasper1995, (2.1.8), p. 9, line 478; (3.1.13), p. 15, line 830; Gasper1995 line 478.)
+Define regular quotient coefficients as follows. For finite lists A,B and a unit q in a commutative ring, define the rational coefficient Qⱼ(A;B;q). For j≥0 it is Pⱼ(A;q)/Pⱼ(B;q); for j=−n<0 it is ∏_(i=1)^n∏_(b∈B)(1−bq^(−i))/∏_(a∈A)(1−aq^(−i)). Only the denominator in the appropriate expression must be a unit. This is the regular continuation of a quotient, even where an individual negative-index P for B has a pole. (Gasper1995, (2.1.8), p. 9; (3.1.13), p. 15.)
 
 The public laws are:
 
@@ -77,7 +77,7 @@ For the proof, clear the specified unit denominators and use finite concatenatio
 
 ### 1.4 formal q-Pochhammer products
 
-Construct the full formal product by specialization of the supplied integral infinite product as follows. For any commutative ring K and a∈K, define P̂(a;X)∈K⟦X⟧ by the coefficientwise limit ∏_(j≥0)(1−aXʲ). The factor at j=0 is retained. Define its positive tail P̂₊(a;X)=∏_(j≥1)(1−aXʲ), a unit with constant coefficient 1. Parameter families live in native polynomial or Laurent-polynomial coefficient rings; completion is in X only. (Gasper1995, (1.2.7), p. 3, line 127; formal interpretation via Pak2002 §2.2.1, line 442; Gasper1995 line 127.)
+Construct the full formal product by specialization of the supplied integral infinite product as follows. For any commutative ring K and a∈K, define P̂(a;X)∈K⟦X⟧ by the coefficientwise limit ∏_(j≥0)(1−aXʲ). The factor at j=0 is retained. Define its positive tail P̂₊(a;X)=∏_(j≥1)(1−aXʲ), a unit with constant coefficient 1. Parameter families live in native polynomial or Laurent-polynomial coefficient rings; completion is in X only. (Gasper1995, (1.2.7), p. 3; formal interpretation via Pak2002 §2.2.1.)
 
 Construct coefficient d of the positive formal tail from the first d+1 positive factors, and prove agreement with every prefix of length N≥d. The full formal product is its product with the constant series 1−a. Both constructions use an arbitrary commutative ring.
 
@@ -101,7 +101,7 @@ For the proof, specialize §1.1’s integral infinite Pochhammer product in ℤ�
 
 ### 1.5 inversion for two unit parameters
 
-Prove the finite inverse-base identity. For every commutative ring K, units a,q∈Kˣ and n≥0, Pₙ(a;q)=(−a)ⁿq^(n(n−1)/2)Pₙ(a⁻¹;q⁻¹). Prove the integer-index inverse-base identity with the same two units and every j∈ℤ: Pⱼ(a;q)=(−a)ʲq^(j(j−1)/2)Pⱼ(a⁻¹;q⁻¹) on the common reciprocal-factor domain. All integer powers are powers of the specified units. The identity for parameter lists retains multiplicities and commutes with scalar change. This is the two-independent-unit extension of the supplied diagonal inverse-parameter formula. (Gasper1995, (1.3.10), p. 6, Gasper1995 line 313.)
+Prove the finite inverse-base identity. For every commutative ring K, units a,q∈Kˣ and n≥0, Pₙ(a;q)=(−a)ⁿq^(n(n−1)/2)Pₙ(a⁻¹;q⁻¹). Prove the integer-index inverse-base identity with the same two units and every j∈ℤ: Pⱼ(a;q)=(−a)ʲq^(j(j−1)/2)Pⱼ(a⁻¹;q⁻¹) on the common reciprocal-factor domain. All integer powers are powers of the specified units. The identity for parameter lists retains multiplicities and commutes with scalar change. This is the two-independent-unit extension of the supplied diagonal inverse-parameter formula. (Gasper1995, (1.3.10), p. 6.)
 
 For the proof, factor 1−aqʲ as −aqʲ(1−a⁻¹q^(−j)) and sum j, using the supplied finite product and concatenation laws.
 
@@ -115,7 +115,7 @@ For the proof, factor 1−aqʲ as −aqʲ(1−a⁻¹q^(−j)) and sum j, using t
 
 ### 1.6 finite-prefix limits
 
-Prove finite-prefix limits with the following hypotheses. For complex a and |q|<1, the finite products Pₙ(a;q) tend to the supplier product P(a;q), locally uniformly in (a,q) on ℂ×{|q|<1}. The finite/infinite relation is P(a;q)=Pₙ(a;q)P(aqⁿ;q); division by the tail is stated only if that tail is nonzero. (Gasper1995, (1.2.7) and Exercise 1.1(i), pp. 3, 7, lines 127 and 328; Gasper1995 line 127.)
+Prove finite-prefix limits with the following hypotheses. For complex a and |q|<1, the finite products Pₙ(a;q) tend to the supplier product P(a;q), locally uniformly in (a,q) on ℂ×{|q|<1}. The finite/infinite relation is P(a;q)=Pₙ(a;q)P(aqⁿ;q); division by the tail is stated only if that tail is nonzero. (Gasper1995, (1.2.7) and Exercise 1.1(i), pp. 3, 7.)
 
 The public laws are:
 
@@ -143,7 +143,7 @@ HabiroCyclotomicCompletions §1.1; Mathlib `Finset.prod`; Mathlib `PowerSeries.i
 
 ### 2.1 unilateral basic hypergeometric series
 
-Define unilateral basic hypergeometric series as follows. For finite complex lists A,B of lengths r,s, define the unilateral coefficient cₙ=Pₙ(A;q)/Pₙ(q,B;q)·[(-1)^n q^(n(n−1)/2)]^(1+s−r) and Φ(A;B;q,z)=Σₙ≥0 cₙzⁿ whenever this is summable. Negative powers use nonzero q. A terminating numerator q^(−N) means the finite sum 0≤n≤N with denominators checked only on that range; no subsequent 0/0 is evaluated. The formal version is the coefficient sequence over the localization generated by its actual denominator factors. (Gasper1995, (3.1.6), p. 13, line 717; domain paragraph p. 14, line 761; Gasper1995 line 717.)
+Define unilateral basic hypergeometric series as follows. For finite complex lists A,B of lengths r,s, define the unilateral coefficient cₙ=Pₙ(A;q)/Pₙ(q,B;q)·[(-1)^n q^(n(n−1)/2)]^(1+s−r) and Φ(A;B;q,z)=Σₙ≥0 cₙzⁿ whenever this is summable. Negative powers use nonzero q. A terminating numerator q^(−N) means the finite sum 0≤n≤N with denominators checked only on that range; no subsequent 0/0 is evaluated. The formal version is the coefficient sequence over the localization generated by its actual denominator factors. (Gasper1995, (3.1.6), p. 13; domain paragraph p. 14.)
 
 The public laws are:
 
@@ -165,7 +165,7 @@ For the proof, construct coefficients first; use the finite product API for adja
 
 ### 2.2 bilateral basic hypergeometric series
 
-Define bilateral basic hypergeometric series as follows. For complex lists A,B with lengths r,s, q≠0 and z≠0, define Ψ by summing over j∈ℤ the terms Qⱼ(A;B;q)(−1)^((s−r)j)q^((s−r)j(j−1)/2)zʲ. The admissibility of Q is checked separately on each half-line. If a numerator parameter q^(−N) stops the positive tail, or a denominator parameter q^M with M≥1 stops the negative tail, use the resulting finite range with coefficients zero beyond its endpoint; denominator factors are checked only before stopping and no later 0/0 is evaluated. This quotient-based definition includes a vanishing negative tail when a denominator parameter equals a positive power of q. (Gasper1995, (3.1.11)–(3.1.13), pp. 14–15, lines 805–854; Gasper1995 line 805.)
+Define bilateral basic hypergeometric series as follows. For complex lists A,B with lengths r,s, q≠0 and z≠0, define Ψ by summing over j∈ℤ the terms Qⱼ(A;B;q)(−1)^((s−r)j)q^((s−r)j(j−1)/2)zʲ. The admissibility of Q is checked separately on each half-line. If a numerator parameter q^(−N) stops the positive tail, or a denominator parameter q^M with M≥1 stops the negative tail, use the resulting finite range with coefficients zero beyond its endpoint; denominator factors are checked only before stopping and no later 0/0 is evaluated. This quotient-based definition includes a vanishing negative tail when a denominator parameter equals a positive power of q. (Gasper1995, (3.1.11)–(3.1.13), pp. 14–15.)
 
 The public laws are:
 
@@ -186,7 +186,7 @@ For the proof, sum the explicitly normalized terms on ℤ and use the decomposit
 
 ### 2.3 convergence and base inversion
 
-Prove convergence and base inversion with the following hypotheses. For 0<|q|<1, a nonterminating Φ converges absolutely for all z if r≤s, for |z|<1 if r=s+1, and only at z=0 if r>s+1. For |q|>1 put r₀=#nonzero A, s₀=#nonzero B and d=s−r+r₀−s₀. The positive Φ tail has asymptotic ratio magnitude |z|·|∏A≠0/ (q∏B≠0)|·|q|^(dn): d<0 gives every z, d=0 gives |z|<|q∏B≠0/∏A≠0|, and d>0 gives only zero. For Ψ, its positive tail at |q|<1 has ratio |z|·|q|^((s−r)n), while its negative tail has asymptotic ratio magnitude |∏B≠0/(z∏A≠0)|·|q|^(d(n+1)); at |q|>1 its positive tail has the latter degree d with reciprocal prefactor |z∏A≠0/∏B≠0| and its negative tail has asymptotic ratio magnitude |z|⁻¹|q|^((s−r)(n+1)). Intersect the two strict ratio domains. Every eventually zero tail is finite and overrides its nonterminating classification; on a finite nonzero-radius boundary the nonterminating terms do not tend to zero. For q=0 and e=1+s−r≥0, put C=∏(1−a)/∏(1−b): Φ=1+Cz/(1−z) if e=0 and |z|<1, and Φ=1+(−1)^e Cz if e>0. (Gasper1995, pp. 14–15, lines 761–854; corrected |q|>1 radius by (1.3.10)–(1.3.11), lines 313–323; Gasper1995 line 761.)
+Prove convergence and base inversion with the following hypotheses. For 0<|q|<1, a nonterminating Φ converges absolutely for all z if r≤s, for |z|<1 if r=s+1, and only at z=0 if r>s+1. For |q|>1 put r₀=#nonzero A, s₀=#nonzero B and d=s−r+r₀−s₀. The positive Φ tail has asymptotic ratio magnitude |z|·|∏A≠0/ (q∏B≠0)|·|q|^(dn): d<0 gives every z, d=0 gives |z|<|q∏B≠0/∏A≠0|, and d>0 gives only zero. For Ψ, its positive tail at |q|<1 has ratio |z|·|q|^((s−r)n), while its negative tail has asymptotic ratio magnitude |∏B≠0/(z∏A≠0)|·|q|^(d(n+1)); at |q|>1 its positive tail has the latter degree d with reciprocal prefactor |z∏A≠0/∏B≠0| and its negative tail has asymptotic ratio magnitude |z|⁻¹|q|^((s−r)(n+1)). Intersect the two strict ratio domains. Every eventually zero tail is finite and overrides its nonterminating classification; on a finite nonzero-radius boundary the nonterminating terms do not tend to zero. For q=0 and e=1+s−r≥0, put C=∏(1−a)/∏(1−b): Φ=1+Cz/(1−z) if e=0 and |z|<1, and Φ=1+(−1)^e Cz if e>0. (Gasper1995, pp. 14–15; corrected |q|>1 radius by (1.3.10)–(1.3.11).)
 
 The public laws are:
 
@@ -209,7 +209,7 @@ For the proof, use the exact adjacent-term ratios, taking degrees after deleting
 
 ### 2.4 the q-binomial and Euler identities
 
-Prove the q-binomial and Euler identities. For complex a, |q|<1 and |z|<1, Σₙ Pₙ(a;q)zⁿ/Pₙ(q;q)=P(az;q)/P(z;q). Consequently Σ zⁿ/Pₙ(q;q)=P(z;q)⁻¹ on |z|<1, and Σ q^(n(n−1)/2)zⁿ/Pₙ(q;q)=P(−z;q) for every complex z. For |q|>1 the binomial sum is P(z/q;q⁻¹)/P(az/q;q⁻¹) on |az/q|<1. (Gasper1995, (1.2.8), line 135; (1.3.6), (1.3.8), (1.3.11), lines 294, 301, 317; Gasper1995 line 135.)
+Prove the q-binomial and Euler identities. For complex a, |q|<1 and |z|<1, Σₙ Pₙ(a;q)zⁿ/Pₙ(q;q)=P(az;q)/P(z;q). Consequently Σ zⁿ/Pₙ(q;q)=P(z;q)⁻¹ on |z|<1, and Σ q^(n(n−1)/2)zⁿ/Pₙ(q;q)=P(−z;q) for every complex z. For |q|>1 the binomial sum is P(z/q;q⁻¹)/P(az/q;q⁻¹) on |az/q|<1. (Gasper1995, (1.2.8); (1.3.6), (1.3.8), (1.3.11).)
 
 The public laws are:
 
@@ -229,14 +229,14 @@ For the proof, compare constant terms and the recurrence (1−z)f(z)=(1−az)f(q
 
 ### 2.5 Ramanujan’s bilateral summation
 
-Prove Ramanujan’s bilateral summation with the following hypotheses. If 0<|q|<1, a≠0, |b/a|<|z|<1 and every displayed denominator factor is nonzero, then Ψ([a];[b];q,z)=P(q,b/a,az,q/(az);q)/P(b,q/a,z,b/(az);q), with absolute convergence. The quotient-coefficient formulation includes b=q^N, N≥1, by its vanishing negative tail and analytic continuation. (Gasper1995, (2.1.8)–(2.1.9), p. 9, lines 478–508; Gasper1995 line 478.)
+Prove Ramanujan’s bilateral summation with the following hypotheses. If 0<|q|<1, a≠0, |b/a|<|z|<1 and every displayed denominator factor is nonzero, then Ψ([a];[b];q,z)=P(q,b/a,az,q/(az);q)/P(b,q/a,z,b/(az);q), with absolute convergence. The quotient-coefficient formulation includes b=q^N, N≥1, by its vanishing negative tail and analytic continuation. (Gasper1995, (2.1.8)–(2.1.9), p. 9.)
 
 The public laws are:
 
 - `ramanujanOnePsiOne_hasSum`: The displayed absolutely convergent equality.
 - The b=q^N specialization is the shifted binomial theorem.
 
-The bilateral coefficient `ramanujanOnePsiOneTerm` at (a,b,q,z,j) is Pⱼ(a;q)zʲ/Pⱼ(b;q) for j≥0 and, for j=−m<0, is `prod_(0<=r<m)((b-q^(r+1))/(a-q^(r+1)))*z^(-m)`. Its domain requires `1-b*q^r != 0` and `a-q^(r+1) != 0` for every r≥0. This polynomial-ratio negative tail allows b=0 and b=q^N without dividing by b. Its API is agreement with the finite quotient for j≥0; the displayed reciprocal-factor expression; `(1-b*q^j)*t_(j+1)=(1-a*q^j)*z*t_j` for every integer j on this domain. The annulus implies z≠0 and |b/(az)|<1; the factor exclusions make P(b;q) and P(q/a;q) nonzero, so every infinite denominator in the headline is nonzero. The coefficient formula is (Gasper1995, (2.1.8), pp. 8–9, lines 478–496; Gasper1995 line 478).
+The bilateral coefficient `ramanujanOnePsiOneTerm` at (a,b,q,z,j) is Pⱼ(a;q)zʲ/Pⱼ(b;q) for j≥0 and, for j=−m<0, is `prod_(0<=r<m)((b-q^(r+1))/(a-q^(r+1)))*z^(-m)`. Its domain requires `1-b*q^r != 0` and `a-q^(r+1) != 0` for every r≥0. This polynomial-ratio negative tail allows b=0 and b=q^N without dividing by b. Its API is agreement with the finite quotient for j≥0; the displayed reciprocal-factor expression; `(1-b*q^j)*t_(j+1)=(1-a*q^j)*z*t_j` for every integer j on this domain. The annulus implies z≠0 and |b/(az)|<1; the factor exclusions make P(b;q) and P(q/a;q) nonzero, so every infinite denominator in the headline is nonzero. The coefficient formula is (Gasper1995, (2.1.8), pp. 8–9).
 
 For the proof, prove the q^N specializations by shifting the binomial theorem. Both sides are holomorphic in b on pole-free subdomains; use the accumulating sequence q^N and continue in the annulus. This is analytic continuation, not formal Laurent substitution.
 
@@ -252,7 +252,7 @@ For the proof, prove the q^N specializations by shifting the binomial theorem. B
 
 ### 2.6 Bailey pairs
 
-Define `baileyPair` as follows. For a commutative ring K with all Pₙ(q;q) and Pₙ(aq;q) specified units, a Bailey pair relative to (a,q) is a pair of sequences α,β:ℕ→K satisfying βₙ=Σ_(r=0)^n αᵣ/(Pₙ₋ᵣ(q;q)Pₙ₊ᵣ(aq;q)). This is a linear relation, so normalization α₀=β₀=1 is a separate condition, not a requirement on every pair. (Andrews1986, Bailey’s Lemma (2.3), p. 114, lines 85–108; Andrews1986 line 85.)
+Define `baileyPair` as follows. For a commutative ring K with all Pₙ(q;q) and Pₙ(aq;q) specified units, a Bailey pair relative to (a,q) is a pair of sequences α,β:ℕ→K satisfying βₙ=Σ_(r=0)^n αᵣ/(Pₙ₋ᵣ(q;q)Pₙ₊ᵣ(aq;q)). This is a linear relation, so normalization α₀=β₀=1 is a separate condition, not a requirement on every pair. (Andrews1986, Bailey’s Lemma (2.3), p. 114.)
 
 The public laws are:
 
@@ -274,7 +274,7 @@ For the proof, define the finite linear transform directly and use extensionalit
 
 ### 2.7 the Bailey transformation and its limits
 
-Prove the Bailey transformation and its limits with the following hypotheses. For a Bailey pair (α,β), units ρ₁,ρ₂ and t=aq/(ρ₁ρ₂), define α′ₙ=Pₙ(ρ₁,ρ₂;q)tⁿαₙ/Pₙ(aq/ρ₁,aq/ρ₂;q) and β′ₙ=Σ_(j=0)^n Pⱼ(ρ₁,ρ₂;q)Pₙ₋ⱼ(t;q)tʲβⱼ/(Pₙ₋ⱼ(q;q)Pₙ(aq/ρ₁,aq/ρ₂;q)). For the finite transformation over a commutative ring, every factor in Pₙ(aq/ρ₁;q) and Pₙ(aq/ρ₂;q), for every n≥0, is a specified unit; the original Bailey unit domain is also retained. Then (α′,β′) is a Bailey pair. Over ℂ, for |q|<1, |t|<1, all stated denominator products nonzero, and Σ|αₙtⁿ|<∞, the identity Σ Pₙ(ρ₁,ρ₂;q)tⁿβₙ=P(aq/ρ₁,aq/ρ₂;q)/P(aq,t;q)·Σ Pₙ(ρ₁,ρ₂;q)tⁿαₙ/Pₙ(aq/ρ₁,aq/ρ₂;q) holds absolutely. For the same complex Bailey pair, assume |q|<1 and P(aq;q)≠0. The two-parameter limit is Σ aⁿq^(n²)βₙ=P(aq;q)⁻¹Σ aⁿq^(n²)αₙ under Σ|aⁿq^(n²)αₙ|<∞. For fixed ρ≠0 with P(aq/ρ;q)≠0, the one-parameter limit is Σ Pₙ(ρ;q)(−aq/ρ)ⁿq^(n(n−1)/2)βₙ=P(aq/ρ;q)/P(aq;q)·Σ Pₙ(ρ;q)(−aq/ρ)ⁿq^(n(n−1)/2)αₙ/Pₙ(aq/ρ;q), under Σ|(−aq/ρ)ⁿq^(n(n−1)/2)αₙ|<∞. Both equalities assert absolute convergence. They are the termwise ρ₁,ρ₂→∞ and ρ₁→∞ specializations, proved directly from the finite Bailey relation with these bounds. (Andrews1986, Bailey’s Lemma (2.3)–(2.6), pp. 114–115, lines 93–110; limiting identity (3.1), p. 116; Andrews1986 line 93.)
+Prove the Bailey transformation and its limits with the following hypotheses. For a Bailey pair (α,β), units ρ₁,ρ₂ and t=aq/(ρ₁ρ₂), define α′ₙ=Pₙ(ρ₁,ρ₂;q)tⁿαₙ/Pₙ(aq/ρ₁,aq/ρ₂;q) and β′ₙ=Σ_(j=0)^n Pⱼ(ρ₁,ρ₂;q)Pₙ₋ⱼ(t;q)tʲβⱼ/(Pₙ₋ⱼ(q;q)Pₙ(aq/ρ₁,aq/ρ₂;q)). For the finite transformation over a commutative ring, every factor in Pₙ(aq/ρ₁;q) and Pₙ(aq/ρ₂;q), for every n≥0, is a specified unit; the original Bailey unit domain is also retained. Then (α′,β′) is a Bailey pair. Over ℂ, for |q|<1, |t|<1, all stated denominator products nonzero, and Σ|αₙtⁿ|<∞, the identity Σ Pₙ(ρ₁,ρ₂;q)tⁿβₙ=P(aq/ρ₁,aq/ρ₂;q)/P(aq,t;q)·Σ Pₙ(ρ₁,ρ₂;q)tⁿαₙ/Pₙ(aq/ρ₁,aq/ρ₂;q) holds absolutely. For the same complex Bailey pair, assume |q|<1 and P(aq;q)≠0. The two-parameter limit is Σ aⁿq^(n²)βₙ=P(aq;q)⁻¹Σ aⁿq^(n²)αₙ under Σ|aⁿq^(n²)αₙ|<∞. For fixed ρ≠0 with P(aq/ρ;q)≠0, the one-parameter limit is Σ Pₙ(ρ;q)(−aq/ρ)ⁿq^(n(n−1)/2)βₙ=P(aq/ρ;q)/P(aq;q)·Σ Pₙ(ρ;q)(−aq/ρ)ⁿq^(n(n−1)/2)αₙ/Pₙ(aq/ρ;q), under Σ|(−aq/ρ)ⁿq^(n(n−1)/2)αₙ|<∞. Both equalities assert absolute convergence. They are the termwise ρ₁,ρ₂→∞ and ρ₁→∞ specializations, proved directly from the finite Bailey relation with these bounds. (Andrews1986, Bailey’s Lemma (2.3)–(2.6), pp. 114–115; limiting identity (3.1), p. 116.)
 
 The public laws are:
 
@@ -306,7 +306,7 @@ HabiroCyclotomicCompletions §1.1; §1.3; §1.5; §1.6; §1.4; TauCetiRoadmap.Cl
 
 ### 3.1 rectangle partitions and signed Gaussian indices
 
-Define the rectangle polynomial for n and k in ℕ[Q] for 0≤k≤n by summing Q to the size of each native partition whose diagram fits inside a k by (n−k) rectangle. The finite carrier is the union of the corresponding restricted native partition types in sizes at most k(n−k). Define the signed-index Gaussian polynomial for n and k, for k∈ℤ, as the supplied Gaussian polynomial at (n, k.toNat) when k≥0 and zero otherwise. Write G(n,k) for its coefficient map to ℤ[Q], then evaluate in every commutative ring. These are combinatorial and index adapters to the supplied Gaussian polynomial. (Gasper1995, (1.3.3)–(1.3.4), pp. 5–6, Gasper1995 line 267; the rectangle interpretation is the finite-subset derivation.)
+Define the rectangle polynomial for n and k in ℕ[Q] for 0≤k≤n by summing Q to the size of each native partition whose diagram fits inside a k by (n−k) rectangle. The finite carrier is the union of the corresponding restricted native partition types in sizes at most k(n−k). Define the signed-index Gaussian polynomial for n and k, for k∈ℤ, as the supplied Gaussian polynomial at (n, k.toNat) when k≥0 and zero otherwise. Write G(n,k) for its coefficient map to ℤ[Q], then evaluate in every commutative ring. These are combinatorial and index adapters to the supplied Gaussian polynomial. (Gasper1995, (1.3.3)–(1.3.4), pp. 5–6; the rectangle interpretation is the finite-subset derivation.)
 
 Prove that for 0≤k≤n, the rectangle sum equals the supplied polynomial. Its API identifies a rectangle partition, after adding the staircase, with a k-element subset of {0,…,n−1}, with exponent equal to its sum minus k(k−1)/2. Coefficient d counts exactly the size-d rectangle partitions. The signed-index polynomial agrees with the supplied Gaussian polynomial for k≥0 and is zero for k<0. These laws retain the integer lower index needed by Schur’s floor expressions. Prove that for every commutative ring K and 0≤k≤n, the coefficient image G(n,k) satisfies G(n,k)Pₖ(Q;Q)Pₙ₋ₖ(Q;Q)=Pₙ(Q;Q), with no unit hypothesis. Derive this integral polynomial identity from the supplied field quotient formula in ℚ(Q), then transport it along every coefficient map; quotient notation is used only when its factors are units.
 
@@ -323,13 +323,13 @@ For the proof, the staircase bijection gives the subset generating polynomial. S
 
 ### 3.2 finite Schur identities
 
-Prove finite Schur identities with the following hypotheses. For every n≥0 the following integral polynomial identities hold: Σ_(j≥0)Q^(j²)G(n−j,j)=Σ_(h∈ℤ)(−1)^h Q^(h(5h+1)/2)G(n,⌊(n−5h)/2⌋), and Σ_(j≥0)Q^(j²+j)G(n−j,j)=Σ_(h∈ℤ)(−1)^h Q^(h(5h+3)/2)G(n+1,⌊(n−5h)/2⌋). Terms with j>n or invalid lower Gaussian index are zero; thus both displayed sums are finite. These are e_(n+1) and d_(n+2) in Warnaar’s convention. (Warnaar2001, (1.4a)–(1.4b), p. 1, lines 49–65, and (1.6), p. 2, lines 92–108; Warnaar2001 line 49.)
+Prove finite Schur identities with the following hypotheses. For every n≥0 the following integral polynomial identities hold: Σ_(j≥0)Q^(j²)G(n−j,j)=Σ_(h∈ℤ)(−1)^h Q^(h(5h+1)/2)G(n,⌊(n−5h)/2⌋), and Σ_(j≥0)Q^(j²+j)G(n−j,j)=Σ_(h∈ℤ)(−1)^h Q^(h(5h+3)/2)G(n+1,⌊(n−5h)/2⌋). Terms with j>n or invalid lower Gaussian index are zero; thus both displayed sums are finite. These are e_(n+1) and d_(n+2) in Warnaar’s convention. (Warnaar2001, (1.4a)–(1.4b), p. 1, and (1.6), p. 2.)
 
 The public laws are:
 
 - The first displayed polynomial identity.
 - The second displayed polynomial identity.
-- Write D_n and E_n for the two left sums. For n≥2, D_n=D_(n−1)+Q^(n−1)D_(n−2) and E_n=E_(n−1)+Q^n E_(n−2), with D₀=D₁=E₀=E₁=1. Each corresponding right sum satisfies the same recurrence and initial data (Warnaar2001, (1.3), p. 1, lines 45–48, with the same index shifts).
+- Write D_n and E_n for the two left sums. For n≥2, D_n=D_(n−1)+Q^(n−1)D_(n−2) and E_n=E_(n−1)+Q^n E_(n−2), with D₀=D₁=E₀=E₁=1. Each corresponding right sum satisfies the same recurrence and initial data (Warnaar2001, (1.3), p. 1, with the same index shifts).
 
 For the proof, D_n counts gap-at-least-two partitions with largest part at most n−1; E_n counts such partitions with smallest part at least 2 and largest part at most n. Splitting on the largest allowed part gives exactly the displayed recurrences. Substitute the two q-Pascal expansions on the signed right sums, split n−5h by parity, and pair adjacent h terms to obtain these same recurrences with D₀=D₁=E₀=E₁=1. Induction proves both polynomial identities without a Watson transformation or denominator cancellation.
 
@@ -342,9 +342,9 @@ For the proof, D_n counts gap-at-least-two partitions with largest part at most 
 
 ### 3.3 Rogers–Ramanujan identities
 
-Prove Rogers–Ramanujan identities with the following hypotheses. For complex |q|<1, Σ q^(n²)/Pₙ(q;q)=1/P(q,q⁴;q⁵) and Σ q^(n²+n)/Pₙ(q;q)=1/P(q²,q³;q⁵), absolutely and locally uniformly. For every commutative ring K the corresponding identities hold in K⟦X⟧ with inverses of constant-one products, and their coefficients count, respectively, partitions with successive gaps≥2 and partitions with successive gaps≥2 and all parts≥2, versus parts in residues ±1 and ±2 modulo 5, for every size including zero. (Gasper1995, (4.2.11)–(4.2.12), p. 29, line 1672; Pak2002 §§7.1.1–7.1.3, lines 3703–3755; Gasper1995 line 1672.)
+Prove Rogers–Ramanujan identities with the following hypotheses. For complex |q|<1, Σ q^(n²)/Pₙ(q;q)=1/P(q,q⁴;q⁵) and Σ q^(n²+n)/Pₙ(q;q)=1/P(q²,q³;q⁵), absolutely and locally uniformly. For every commutative ring K the corresponding identities hold in K⟦X⟧ with inverses of constant-one products, and their coefficients count, respectively, partitions with successive gaps≥2 and partitions with successive gaps≥2 and all parts≥2, versus parts in residues ±1 and ±2 modulo 5, for every size including zero. (Gasper1995, (4.2.11)–(4.2.12), p. 29; Pak2002 §§7.1.1–7.1.3.)
 
-Define `IsGapTwo` on p:Nat.Partition n by pairwise `a+2<=b` on its increasingly sorted list of parts; this retains multiplicities and is equivalent to successive gaps at least two. Define `IsPlusMinusOneMod5` by requiring each part to have remainder 1 or 4 modulo 5. Their API is equivalence with the successive-gap condition; the parts are distinct; agreement with the native restricted partition predicate for residues 1 and 4 (Pak2002 §7.1.1–7.1.3, pp. 38–39, lines 3703–3755; Pak2002 line 3745).
+Define `IsGapTwo` on p:Nat.Partition n by pairwise `a+2<=b` on its increasingly sorted list of parts; this retains multiplicities and is equivalent to successive gaps at least two. Define `IsPlusMinusOneMod5` by requiring each part to have remainder 1 or 4 modulo 5. Their API is equivalence with the successive-gap condition; the parts are distinct; agreement with the native restricted partition predicate for residues 1 and 4 (Pak2002 §7.1.1–7.1.3, pp. 38–39).
 
 The public laws are:
 
@@ -370,7 +370,7 @@ For the proof, take coefficientwise limits in 3.2: each Gaussian with both recta
 
 ### 3.4 the quintuple product
 
-Prove the quintuple product with the following hypotheses. For 0<|q|<1 and z≠0, Σ_(n∈ℤ)(−1)^n q^(n(3n−1)/2)z^(3n)(1+zqⁿ)=P(q,−z,−q/z;q)P(qz²,q/z²;q²), absolutely and locally uniformly on the stated domain. (Gasper1995, (2.2.10), p. 11, line 605; Gasper1995 line 605.)
+Prove the quintuple product with the following hypotheses. For 0<|q|<1 and z≠0, Σ_(n∈ℤ)(−1)^n q^(n(3n−1)/2)z^(3n)(1+zqⁿ)=P(q,−z,−q/z;q)P(qz²,q/z²;q²), absolutely and locally uniformly on the stated domain. (Gasper1995, (2.2.10), p. 11.)
 
 The public laws are:
 
@@ -388,7 +388,7 @@ For the proof, use the imported triple-product series in the theta-addition iden
 
 ### 3.5 ordinary partition-series adapters
 
-Define ordinary partition-series adapters as follows. For every commutative semiring K define Π_K=Nat.Partition.genFun (fun _ _ => 1), with coefficient p(n)=card(Nat.Partition n) cast to K. Over commutative rings identify Π_K with the inverse of P̂₊(1;X). Its complex analytic realization is Σ p(n)qⁿ=1/P(q;q) for |q|<1. (Pak2002, §2.2.1, p. 10, lines 442–455; Pak2002 line 442.)
+Define ordinary partition-series adapters as follows. For every commutative semiring K define Π_K=Nat.Partition.genFun (fun _ _ => 1), with coefficient p(n)=card(Nat.Partition n) cast to K. Over commutative rings identify Π_K with the inverse of P̂₊(1;X). Its complex analytic realization is Σ p(n)qⁿ=1/P(q;q) for |q|<1. (Pak2002, §2.2.1, p. 10.)
 
 The public laws are:
 
@@ -410,19 +410,61 @@ Prior work, not a supplier: the LeanPool file [PentagonalNumberTheorem/Partition
 - partition pentagonal: Multiplication by the native pentagonalSeries has coefficients 1,0,0,0,0 through degree 4.
 - partition glaisher: The odd/distinct specializations agree with the imported odd/distinct partition theorem; they are applications of the adapter.
 
+### 3.6 Gaussian coefficients at roots of unity
+
+Prove the q-Lucas evaluation with the following hypotheses. Extend G to integer upper index: for n,k∈ℤ let G(n,k)∈ℤ[Q,Q⁻¹] be 0 for k<0, the polynomial of 3.1 for n≥0, and (−1)^k Q^(−(ak+k(k−1)/2))G(a+k−1,k) for n=−a<0 and k≥0. For every k≥0 it is the unique Laurent polynomial with G(n,k)Pₖ(Q;Q)=∏_(i=0)^(k−1)(1−Q^(n−i)). For m≥1 write n=mn₁+n₀ and k=mk₁+k₀ with 0≤n₀,k₀<m and n₁,k₁∈ℤ. Then G(n,k)≡C(n₁,k₁)G(n₀,k₀) modulo the cyclotomic polynomial Φ_m(Q) in ℤ[Q,Q⁻¹], where C(n₁,k₁) is Mathlib’s integer-valued `Ring.choose n₁ k₁` for k₁≥0 and 0 for k₁<0. Consequently, for every commutative ring K and every ζ∈K with Φ_m(ζ)=0 (so ζ^m=1 and ζ is a unit), G(n,k)(ζ)=C(n₁,k₁)G(n₀,k₀)(ζ). This holds at roots of unity of every order m, in the standard parameter Q, with no sign or power correction. (FormichellaStraub2018, Theorem 1.7, p. 4, for m≥2; the case m=1 is the value at Q=1; for k≥0 their q-binomial coefficient is G(n,k), the reflection formula being their Lemma 1.3(c), p. 3, while for k<0 their convention is not the zero one used here.)
+
+The public laws are:
+
+- G(n,k) agrees with 3.1 for n≥0, satisfies the displayed product identity for every n∈ℤ, and has value `Ring.choose n k` at Q=1.
+- The displayed congruence modulo Φ_m(Q) for all n,k∈ℤ and m≥1.
+- The evaluation at every root of Φ_m in every commutative ring.
+
+For the proof, transfer QuantumEnvelopingAlgebras §0.3’s quantum Lucas theorem to the standard parameter. For k≥0, G(n,k)(v²)=v^(k(n−k))·`signedGaussian n k` in ℤ[v,v⁻¹]. For n≥0, put Q=v² in the product identity of 3.1, write 1−v^(2j)=−v^j(v−v⁻¹)[j]_v, compare with that section’s product law for `gaussian n k` and cancel in the domain ℤ[v,v⁻¹]. For n=−a<0 the two reflection formulas agree, since −2ak−k(k−1)+k(a−1)=k(n−k). Apply `quantumLucas` over ℂ at v=e(1/(2m)), whose square e(1/m) is a primitive m-th root of unity. Its factor v^(m(k₁n₀−n₁k₀)+(n₁+1)k₁m²) times v^(k(n−k)−k₀(n₀−k₀)) is v^(m²k₁(2n₁+1−k₁)+2mk₁(n₀−k₀)), which is 1 because k₁(1−k₁) is even. So G(n,k)(e(1/m))=C(n₁,k₁)G(n₀,k₀)(e(1/m)); for k<0 both sides are 0, since k₁<0. Since Φ_m is the minimal polynomial of e(1/m) over ℤ, a Laurent polynomial in ℤ[Q,Q⁻¹] vanishing at e(1/m) is divisible by Φ_m(Q), which gives the congruence. Evaluation at a root of Φ_m in K factors through ℤ[Q,Q⁻¹]/Φ_m(Q). The value at Q=1 for n<0 follows from the reflection formula and Mathlib `Ring.choose_neg`.
+
+*Needs:* §3.1; TauCetiRoadmap.ArithmeticStatisticsPartIV §3.2; TauCetiRoadmap.QuantumEnvelopingAlgebras §0.3; Mathlib `Polynomial.cyclotomic`, `Polynomial.cyclotomic_eq_minpoly`, `LaurentPolynomial`, `Ring.choose`, `Ring.choose_neg`.
+
+**Checks.**
+
+- lucas order two: G(4,2)(−1)=2=C(2,1)G(0,0), the value in the root-of-unity Check of 3.1.
+- lucas order three: at a primitive cube root, G(4,2)=1+ζ+2ζ²+ζ³+ζ⁴=2+2ζ+2ζ²=0, matching C(1,0)G(1,2)=0.
+- lucas standard parameter: G(3,1)(−1)=1=C(1,0)G(1,1), whereas the symmetric coefficient v⁻²+1+v² is −1 at v=i; the parameters differ by the factor v^(k(n−k))=i²=−1.
+- lucas negative index: G(−1,1)=−Q⁻¹ has value 1 at Q=−1, and with n=2·(−1)+1 the Lucas side is C(−1,0)G(1,1)=1.
+- lucas order one: Φ₁=Q−1 and the statement is G(n,k)(1)=C(n,k).
+
+### 3.7 Andrews–Gordon identities in Nahm normalization
+
+Prove the Andrews–Gordon identities with the following hypotheses. For r≥0 let A be the r×r matrix A_jl=2min(j,l), and for 1≤i≤r+1 let `B^(i)∈ℤ^r` have `B^(i)_j=max(0,j−i+1)`, so that `B^(r+1)=0`. Then Σ_(n∈ℕ^r) q^(½nᵀAn+B^(i)·n)/∏_(j=1)^r P_(n_j)(q;q)=∏_(k≥1, k≢0,±i mod 2r+3)(1−q^k)⁻¹ for complex |q|<1, absolutely and locally uniformly, and for every commutative ring K the corresponding identity holds in K⟦X⟧ with the inverse of the constant-one product. (Andrews1976, Theorem 7.8; CGZ2017, §7.2, (45), p. 37, for i=r+1 in this normalization.) With N_j=n_j+⋯+n_r the exponent is N₁²+⋯+N_r²+N_i+⋯+N_r. At r=1 these are the two identities of 3.3: i=2 gives the first and i=1 the second. At r=0 the index set is one point and no k≥1 remains in the product, so both sides are 1.
+
+The public laws are:
+
+- The exponent identity ½nᵀAn+B^(i)·n=Σ_j N_j²+Σ_(j≥i)N_j, an integer.
+- The formal identities over every commutative ring.
+- The absolutely convergent complex identities.
+
+For the proof, r=0 is the identity 1=1. For r≥1 take i=r+1 first: starting from the Bailey pair relative to a=1 with βₙ=1/Pₙ(q;q), α₀=1 and αₙ=(−1)ⁿq^(n(3n−1)/2)(1+qⁿ) for n≥1, apply r−1 steps of the Bailey chain (the transformation of 2.7 with ρ₁,ρ₂→∞) and then the two-parameter limit of 2.7, and evaluate the resulting bilateral sum by the imported triple product. For general i work in ℤ⟦q⟧⟦x⟧ and put, for 1≤i≤r+1, R_i(x)=Σ_(n∈ℕ^r)x^(N₁+⋯+N_r)q^(N₁²+⋯+N_r²+N_i+⋯+N_r)/∏_(j=1)^r P_(n_j)(q;q) and Q_i(x)=Σ_(m≥0)(−1)^m x^((r+1)m)q^((2r+3)m(m+1)/2−im)(1−x^i q^((2m+1)i))/(P_m(q;q)P(xq^(m+1);q)). Both families f=R and f=Q satisfy f_i(0)=1, f₁(x)=f_(r+1)(xq) and f_i(x)−f_(i−1)(x)=(xq)^(i−1)f_(r+2−i)(xq) for 2≤i≤r+1. Comparing coefficients of xⁿ, these equations determine (1−qⁿ)[xⁿ]f₁, and then every [xⁿ]f_i, from coefficients of lower x-degree, so the system has exactly one solution and R_i=Q_i. At x=1, R_i(1) is the sum of the statement and Q_i(1)=P(q;q)⁻¹Σ_(m∈ℤ)(−1)^m q^((2r+3)m(m+1)/2−im), which the triple product evaluates as the stated product. Prove the formal identities over ℤ⟦X⟧ and transport them along coefficient maps; the analytic identities follow by the bounds used in 3.3.
+
+*Needs:* §2.7; §3.3; §1.4; §1.6; TauCetiRoadmap.ClassicalArithmeticCompletion §§4.20, 4.40; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3.
+
+**Checks.**
+
+- andrews gordon matrix: r=2 gives A=((2,2),(2,4)), and ½nᵀAn=n₁²+2n₁n₂+2n₂²=N₁²+N₂²; the diagonal matrix diag(2,4) would omit the cross term.
+- andrews gordon coefficients: at r=2, i=3 both sides begin 1+q+2q²+2q³+3q⁴+4q⁵+6q⁶; at r=2, i=1 both begin 1+q²+q³+2q⁴+2q⁵+3q⁶.
+- andrews gordon excluded classes: for r=2 the product with i=3 omits exactly the k≡0,±3 mod 7, the classes 2k≡0,±1 of HabiroNahmSeries §2.7.
+
 ### Examples
 
 The Rogers–Ramanujan series begin 1+X+X²+X³+2X⁴ and 1+X²+X³+X⁴. The ordinary partition series begins 1+X+2X²+3X³+5X⁴. All three have constant coefficient 1, also after reduction modulo 2.
 
 ### Dependencies
 
-HabiroCyclotomicCompletions §1.1; TauCetiRoadmap.ArithmeticStatisticsPartIV §3.2; Mathlib `Nat.Partition.genFun`; §1.4; §1.6; TauCetiRoadmap.ClassicalArithmeticCompletion §§4.20, 4.40; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3; Mathlib `Nat.Partition.hasProd_genFun`; TauCetiRoadmap.ClassicalArithmeticCompletion §2.31.
+HabiroCyclotomicCompletions §1.1; TauCetiRoadmap.ArithmeticStatisticsPartIV §3.2; Mathlib `Nat.Partition.genFun`; §1.4; §1.6; TauCetiRoadmap.ClassicalArithmeticCompletion §§4.20, 4.40; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3; Mathlib `Nat.Partition.hasProd_genFun`; TauCetiRoadmap.ClassicalArithmeticCompletion §2.31; §2.7; TauCetiRoadmap.QuantumEnvelopingAlgebras §0.3; Mathlib `Polynomial.cyclotomic`, `Polynomial.cyclotomic_eq_minpoly`, `LaurentPolynomial`, `Ring.choose`, `Ring.choose_neg`.
 
 ## Layer 4: rank, crank and arithmetic progressions
 
 ### 4.1 native partition rank and crank
 
-Define `partitionRank` and `partitionCrank` as follows. For λ:Nat.Partition n define rank(λ)=max(parts,default 0)−card(parts) in ℤ. Put o=count(1,parts) and g=card(filter (o<·) parts); define crank(λ)=max(parts,default 0) if o=0, and g−o otherwise. The empty statistics are zero. Define their Laurent-polynomial coefficient series by summing z^statistic over all λ at each n. (AndrewsGarvan1988, rank line 10; crank definition lines 80–88; Zagier2009 lines 898–922; AndrewsGarvan1988 line 10.)
+Define `partitionRank` and `partitionCrank` as follows. For λ:Nat.Partition n define rank(λ)=max(parts,default 0)−card(parts) in ℤ. Put o=count(1,parts) and g=card(filter (o<·) parts); define crank(λ)=max(parts,default 0) if o=0, and g−o otherwise. The empty statistics are zero. Define their Laurent-polynomial coefficient series by summing z^statistic over all λ at each n. (AndrewsGarvan1988, §1, rank p. 167, crank definition p. 168; Zagier2009 §7, pp. 986–16–17.)
 
 The public laws are:
 
@@ -445,7 +487,7 @@ For the proof, use the existing partition and conjugation carrier. Compare first
 
 ### 4.2 weighted vector partitions
 
-Define weighted vector partitions as follows. A vector partition of n is a triple (λ,μ,ν) with λ distinct and total size n. Its weight is (−1)^card λ and its statistic is card μ−card ν. Let V_n(z) be the finite weighted Laurent sum, and V(z;X)=Σ V_n(z)Xⁿ. (AndrewsGarvan1988, (1.4)–(1.11), pp. 167–168, lines 24–64; AndrewsGarvan1988 line 24.)
+Define weighted vector partitions as follows. A vector partition of n is a triple (λ,μ,ν) with λ distinct and total size n. Its weight is (−1)^card λ and its statistic is card μ−card ν. Let V_n(z) be the finite weighted Laurent sum, and V(z;X)=Σ V_n(z)Xⁿ. (AndrewsGarvan1988, (1.4)–(1.11), pp. 167–168.)
 
 The public laws are:
 
@@ -466,7 +508,7 @@ For the proof, use the weighted generating-function theorem independently for th
 
 ### 4.3 rank and crank generating functions
 
-Prove rank and crank generating functions with the following hypotheses. In ℤ[z,z⁻¹]⟦X⟧, the rank series R(z;X)=Σ_(n≥0)X^(n²)/(Pₙ(zX;X)Pₙ(z⁻¹X;X)). The ordinary crank series is C(z;X)=V(z;X)+(1−z)X. Thus rank counts are symmetric for every n, vector crank counts for every n, and ordinary crank counts for n≠1. Complex evaluations agree with these formulas wherever the displayed series converge absolutely and their denominator factors are nonzero; in particular this includes |q|<1 and |z|=1. (AndrewsGarvan1988, Theorem 1, line 87 and proof lines 97–125; Zagier2009 rank series lines 912–922; AndrewsGarvan1988 line 87.)
+Prove rank and crank generating functions with the following hypotheses. In ℤ[z,z⁻¹]⟦X⟧, the rank series R(z;X)=Σ_(n≥0)X^(n²)/(Pₙ(zX;X)Pₙ(z⁻¹X;X)). The ordinary crank series is C(z;X)=V(z;X)+(1−z)X. Thus rank counts are symmetric for every n, vector crank counts for every n, and ordinary crank counts for n≠1. Complex evaluations agree with these formulas wherever the displayed series converge absolutely and their denominator factors are nonzero; in particular this includes |q|<1 and |z|=1. (AndrewsGarvan1988, Theorem 1, p. 169, and its proof, §2; Zagier2009 rank series, §7, p. 986–17.)
 
 The public laws are:
 
@@ -485,7 +527,7 @@ For the proof, split a Young diagram at its Durfee square to obtain two partitio
 
 ### 4.4 residue counts and character filters
 
-Define `partitionResidueCount`, the finite-fiber adapter underlying the rank and crank residue counts, as follows. For every t>0 and r∈ZMod t, let N(r,t,n) and M(r,t,n) count native partitions of n whose integer rank or crank maps to r. The adapter `partitionResidueCount` counts fibers of any integer-valued statistic on native partitions, for every natural modulus t. At t=0 its target is ZMod 0=ℤ, so it counts an exact integer value; the residue-sum and character-filter laws below require t>0. Their generating series are defined coefficientwise over ℤ, with scalar change. The finite character filter is t·Σ_n N(r,t,n)qⁿ=Σ_(j=0)^(t−1)ζ_t^(−rj)R(ζ_t^j;q), and likewise for C, on |q|<1; in characteristic-free form the identity lives over ℤ[ζ_t] without division by t. (Zagier2009, §7, lines 898–925; character filtering is the finite geometric-sum derivation; Zagier2009 line 898.)
+Define `partitionResidueCount`, the finite-fiber adapter underlying the rank and crank residue counts, as follows. For every t>0 and r∈ZMod t, let N(r,t,n) and M(r,t,n) count native partitions of n whose integer rank or crank maps to r. The adapter `partitionResidueCount` counts fibers of any integer-valued statistic on native partitions, for every natural modulus t. At t=0 its target is ZMod 0=ℤ, so it counts an exact integer value; the residue-sum and character-filter laws below require t>0. Their generating series are defined coefficientwise over ℤ, with scalar change. The finite character filter is t·Σ_n N(r,t,n)qⁿ=Σ_(j=0)^(t−1)ζ_t^(−rj)R(ζ_t^j;q), and likewise for C, on |q|<1; in characteristic-free form the identity lives over ℤ[ζ_t] without division by t. (Zagier2009, §7; character filtering is the finite geometric-sum derivation.)
 
 The public laws are:
 
@@ -510,13 +552,11 @@ For the proof, partition the finite native type by the residue map. Use the fini
 
 ### 4.4a complete rank and vector-crank dissections
 
-Prove complete rank and vector-crank dissections with the following hypotheses. For a primitive ℓth root ζ and |q|<1, construct the complete identities R(ζ;q)=Σ_(r=0)^(ℓ−1)qʳD^R_(ℓ,r)(q^ℓ) for ℓ=5,7 and V(ζ;q)=Σ_(r=0)^(ℓ−1)qʳD^V_(ℓ,r)(q^ℓ) for ℓ=5,7,11. The coefficient of Xⁿ in D^R is Σ_a ζ^a N(a,ℓ,ℓn+r), and the analogous signed vector count gives D^V. Identify every D with its theta-product and, for rank, Lambert-series expression, not only its zero classes. The rank expressions are the complete rank-difference identities of AtkinSwinnertonDyer1954 pp. 84–106, with the empty partition convention of §4.3; the crank expressions are Garvan1988 (3.1), (5.2), (6.8) and their product definitions (3.4)–(3.7), (5.3), (6.1)–(6.14). In particular put J_(a,m)(X)=P(X^a,X^(m−a),X^m;X^m), E(X)=P(X;X), A=J_(2,5)/P(X,X^4;X^5)², B=E(X^5)/P(X,X^4;X^5), C=E(X^5)/P(X²,X³;X^5), D=J_(1,5)/P(X²,X³;X^5)². Then V(ζ₅;q)=A(q⁵)−(ζ₅+ζ₅⁻¹)²qB(q⁵)+(ζ₅²+ζ₅⁻²)q²C(q⁵)−(ζ₅+ζ₅⁻¹)q³D(q⁵). The D-functions are analytic on the disc and all sums used to obtain them are absolutely summable there. Prove D^R_(5,4)=D^R_(7,5)=D^V_(5,4)=D^V_(7,5)=D^V_(11,6)=0. (Garvan1988, §§2–6, (3.1), (3.4)–(3.7), Theorems (5.1), (6.7), lines 419–443, 609–627, 687–708; rank: AtkinSwinnertonDyer1954 pp. 84–106; rank-five comparison Garvan1988 §8.)
+Prove complete rank and vector-crank dissections with the following hypotheses. For a primitive ℓth root ζ and |q|<1, construct the complete identities R(ζ;q)=Σ_(r=0)^(ℓ−1)qʳD^R_(ℓ,r)(q^ℓ) for ℓ=5,7 and V(ζ;q)=Σ_(r=0)^(ℓ−1)qʳD^V_(ℓ,r)(q^ℓ) for ℓ=5,7,11. The coefficient of Xⁿ in D^R is Σ_a ζ^a N(a,ℓ,ℓn+r), and the analogous signed vector count gives D^V. Identify every D with its theta-product and, for rank, Lambert-series expression, not only its zero classes. The rank expressions are the complete rank-difference identities of AtkinSwinnertonDyer1954 pp. 84–106, with the empty partition convention of §4.3; the crank expressions are Garvan1988 (3.1), (5.2), (6.8) and their product definitions (3.4)–(3.7), (5.3), (6.1)–(6.14). In particular put J_(a,m)(X)=P(X^a,X^(m−a),X^m;X^m), E(X)=P(X;X), A=J_(2,5)/P(X,X^4;X^5)², B=E(X^5)/P(X,X^4;X^5), C=E(X^5)/P(X²,X³;X^5), D=J_(1,5)/P(X²,X³;X^5)². Then V(ζ₅;q)=A(q⁵)−(ζ₅+ζ₅⁻¹)²qB(q⁵)+(ζ₅²+ζ₅⁻²)q²C(q⁵)−(ζ₅+ζ₅⁻¹)q³D(q⁵). The D-functions are analytic on the disc and all sums used to obtain them are absolutely summable there. Prove D^R_(5,4)=D^R_(7,5)=D^V_(5,4)=D^V_(7,5)=D^V_(11,6)=0. (Garvan1988, §§2–6, (3.1), (3.4)–(3.7), Theorems (5.1), (6.7); rank: AtkinSwinnertonDyer1954 pp. 84–106; rank-five comparison Garvan1988 §8.)
 
-For the complete seven-dissection, put c_j=ζ₇ʲ+ζ₇^(−j), U(X)=P(X,X²,X⁵,X⁶;X⁷)⁻¹, V₇(X)=P(X,X³,X⁴,X⁶;X⁷)⁻¹ and W(X)=P(X²,X³,X⁴,X⁵;X⁷)⁻¹. The ordered tuple (D^V_(7,r))_(r=0,…,6) is E(X)·(U²,(c₁−1)UV₇,c₂V₇²,(c₃+1)UW,−c₁V₇W,0,−(c₂+1)W²), all functions evaluated at X. For eleven put c_j=ζ₁₁ʲ+ζ₁₁^(−j), Q_b=J_(b,33)(X), (A₀,A₃,A₇,A₈,A₉)=(Q₁₅,Q₁₂,Q₆,Q₃,Q₉), and (B₀,B₁,B₂,B₄,B₇)=(Q₁₆−X²Q₅,Q₁₄−XQ₈,Q₁₃−X³Q₂,Q₇+XQ₄,Q₁₀+X³Q₁). Then E(X)·(D^V_(11,r))_(r=0,…,10) equals (A₀B₀−X³A₇B₄, (c₁−1)(A₀B₁−X⁴A₈B₄), c₂(A₀B₂−X²A₉B₄), (c₃+1)(A₃B₀−X²A₇B₇), (c₂+c₄+1)(A₃B₁−X³A₈B₇), −(c₂+c₄)(A₃B₂−XA₉B₇), 0, (c₁+c₄)(A₀B₇−XA₃B₄), −(c₂+c₅+1)X(A₇B₁−XA₈B₀), −(c₄+1)(A₉B₀−XA₇B₂), −c₃(A₉B₁−X²A₈B₂)). Cyclotomic Galois transport gives these identities for every primitive root, not just exp(2πi/ℓ). (Garvan1988 Theorems (5.1), (6.7), lines 609–627, 687–708.) The residue-five term corrects A₈ in the printed (6.8) to A₉: the product derivation below and (6.24) give A₉ (Garvan1988 line 695, p. 64; lines 719–729 and 747–749, p. 65).
+For the complete seven-dissection, put c_j=ζ₇ʲ+ζ₇^(−j), U(X)=P(X,X²,X⁵,X⁶;X⁷)⁻¹, V₇(X)=P(X,X³,X⁴,X⁶;X⁷)⁻¹ and W(X)=P(X²,X³,X⁴,X⁵;X⁷)⁻¹. The ordered tuple (D^V_(7,r))_(r=0,…,6) is E(X)·(U²,(c₁−1)UV₇,c₂V₇²,(c₃+1)UW,−c₁V₇W,0,−(c₂+1)W²), all functions evaluated at X. For eleven put c_j=ζ₁₁ʲ+ζ₁₁^(−j), Q_b=J_(b,33)(X), (A₀,A₃,A₇,A₈,A₉)=(Q₁₅,Q₁₂,Q₆,Q₃,Q₉), and (B₀,B₁,B₂,B₄,B₇)=(Q₁₆−X²Q₅,Q₁₄−XQ₈,Q₁₃−X³Q₂,Q₇+XQ₄,Q₁₀+X³Q₁). Then E(X)·(D^V_(11,r))_(r=0,…,10) equals (A₀B₀−X³A₇B₄, (c₁−1)(A₀B₁−X⁴A₈B₄), c₂(A₀B₂−X²A₉B₄), (c₃+1)(A₃B₀−X²A₇B₇), (c₂+c₄+1)(A₃B₁−X³A₈B₇), −(c₂+c₄)(A₃B₂−XA₉B₇), 0, (c₁+c₄)(A₀B₇−XA₃B₄), −(c₂+c₅+1)X(A₇B₁−XA₈B₀), −(c₄+1)(A₉B₀−XA₇B₂), −c₃(A₉B₁−X²A₈B₂)). Cyclotomic Galois transport gives these identities for every primitive root, not just exp(2πi/ℓ). (Garvan1988 Theorems (5.1), (6.7).) The residue-five term corrects A₈ in the printed (6.8) to A₉: the product derivation below and (6.24) give A₉ (Garvan1988 (6.8), p. 64; proof of Theorem (6.7), pp. 64–65, and (6.24), p. 65).
 
 For rank, put Δ_(a,r)(X)=Σ_(n≥0)(N(a,ℓ,ℓn+r)−N(0,ℓ,ℓn+r))Xⁿ. The complete rank target is D^R_(ℓ,r)=Σ_(a=1)^(ℓ−1)ζ^aΔ_(a,r) for every 0≤r<ℓ, together with the product/Lambert evaluations of every Δ in AtkinSwinnertonDyer1954 pp. 84–106. This identity fixes the interface without adding the ordinary partition term, since Σ_(a=0)^(ℓ−1)ζ^a=0. The Lambert terms in the nonzero rank residues remain part of the target.
-
-A source locator is Garvan1988 line 419.
 
 The public laws are:
 
@@ -524,11 +564,11 @@ The public laws are:
 - The complete product/Lambert expressions with their actual pole and convergence domains.
 - The five displayed zero components.
 - For a,b∈ℂ with ab≠0 and 0<|q|<1, put J(z;Q)=P(z,Q/z,Q;Q). Prove P(a,q/a,b,q/b,ab,q/(ab),a/b,bq/a,q,q;q)=J(a³;q³)(J(b³q;q³)−bJ(b³q²;q³))−(a/b)J(b³;q³)(J(a³q;q³)−aJ(a³q²;q³)).
-- extend to q=0 using the limits of the displayed P factors. This is the theta addition input of the eleven-dissection (Garvan1988 (6.15), lines 709–716).
+- extend to q=0 using the limits of the displayed P factors. This is the theta addition input of the eleven-dissection (Garvan1988 (6.15)).
 
 For the proof, prove the displayed theta addition identity from the absolutely convergent triple-product double sums by residue-class regrouping, then specialize it for the eleven-dissection. Use Euler and Jacobi products for five and seven, retaining every residue component. For rank, use the full rank-difference identities, including their Lambert terms, and translate the source’s empty-partition convention. Product nonvanishing and geometric majorants justify coefficient extraction.
 
-For 0<|q|<1, derive the residue-five correction by setting ζ=ζ₁₁, K=(1−ζ⁹)(1−ζ⁵)(1−ζ³)(1−ζ⁴) and N(q)=J(ζ⁵;q³)(J(ζ⁴q;q³)−ζ⁵J(ζ⁴q²;q³))−ζ⁴J(ζ⁴;q³)(J(ζ⁵q;q³)−ζ⁹J(ζ⁵q²;q³)). Substituting a=ζ⁹,b=ζ⁵ in the theta addition law gives N(q)=K E(q¹¹)V(ζ;q); K≠0 since ζ is primitive. Split each triple-product sum into its eleven index classes, equivalently using (6.4) and (6.6). The part of N with exponents congruent to 5 modulo 11 is −K(c₂+c₄)(q⁵Q₁₂Q₁₃−q³⁸Q₁₂Q₂−q¹⁶Q₉Q₁₀−q⁴⁹Q₉Q₁), where every Q is evaluated at q¹¹; the Q₁₅Q₁₁ term cancels. Factoring and dividing by the nonzero K E(q¹¹) yields −q⁵(c₂+c₄)(A₃B₂−q¹¹A₉B₇)/E(q¹¹). Thus the correction follows for every coefficient, independently of a finite coefficient comparison; q=0 follows by the disc limit (Garvan1988 (6.4), (6.6), (6.15)–(6.16), lines 668–684 and 709–729).
+For 0<|q|<1, derive the residue-five correction by setting ζ=ζ₁₁, K=(1−ζ⁹)(1−ζ⁵)(1−ζ³)(1−ζ⁴) and N(q)=J(ζ⁵;q³)(J(ζ⁴q;q³)−ζ⁵J(ζ⁴q²;q³))−ζ⁴J(ζ⁴;q³)(J(ζ⁵q;q³)−ζ⁹J(ζ⁵q²;q³)). Substituting a=ζ⁹,b=ζ⁵ in the theta addition law gives N(q)=K E(q¹¹)V(ζ;q); K≠0 since ζ is primitive. Split each triple-product sum into its eleven index classes, equivalently using (6.4) and (6.6). The part of N with exponents congruent to 5 modulo 11 is −K(c₂+c₄)(q⁵Q₁₂Q₁₃−q³⁸Q₁₂Q₂−q¹⁶Q₉Q₁₀−q⁴⁹Q₉Q₁), where every Q is evaluated at q¹¹; the Q₁₅Q₁₁ term cancels. Factoring and dividing by the nonzero K E(q¹¹) yields −q⁵(c₂+c₄)(A₃B₂−q¹¹A₉B₇)/E(q¹¹). Thus the correction follows for every coefficient, independently of a finite coefficient comparison; q=0 follows by the disc limit (Garvan1988 (6.4), (6.6), (6.15)–(6.16)).
 
 *Needs:* §4.3; §4.4; §2.4; ClassicalArithmeticCompletion §§4.40, 4.61.
 
@@ -542,7 +582,7 @@ For 0<|q|<1, derive the residue-five correction by setting ζ=ζ₁₁, K=(1−�
 
 ### 4.5 equidistribution and the first congruences
 
-Prove equidistribution and the first congruences with the following hypotheses. For every n≥0, N(r,5,5n+4) is independent of r, and N(r,7,7n+5) is independent of r. M(r,ℓ,ℓn+dℓ) is independent of r for (ℓ,dℓ)=(5,4),(7,5),(11,6). Consequently ℓ divides p(ℓn+dℓ) in these three cases. (AndrewsGarvan1988, (1.1)–(1.3), lines 10–23; Vector-Crank Theorem (1.13)–(1.15), lines 69–88; AndrewsGarvan1988 line 10.)
+Prove equidistribution and the first congruences with the following hypotheses. For every n≥0, N(r,5,5n+4) is independent of r, and N(r,7,7n+5) is independent of r. M(r,ℓ,ℓn+dℓ) is independent of r for (ℓ,dℓ)=(5,4),(7,5),(11,6). Consequently ℓ divides p(ℓn+dℓ) in these three cases. (AndrewsGarvan1988, (1.1)–(1.3); Vector-Crank Theorem (1.13)–(1.15).)
 
 The public laws are:
 
@@ -561,7 +601,7 @@ For the proof, apply §4.4a’s complete root-of-unity dissections to R and V an
 
 ### 4.6 partition congruence offsets
 
-Define the bounded inverse adapter δ for every positive integer M with gcd(24,M)=1: δ(M) is the unique natural number below M with 24δ(M)≡1 modulo M. Prove existence and uniqueness of this bounded inverse under the two modulus hypotheses. Specialize δ(ℓ,r)=δ(ℓʳ) for every natural ℓ coprime to 24 and every r≥0, without requiring primality. Define the progression series by F_M=Σ_(n≥0)p(Mn+δ(M))Xⁿ on the same positive coprime-modulus domain, with Fℓ,r=F_(ℓʳ). (BevilacquaChandranChoi2019, Introduction, p. 1, lines 39–44, for the prime-power notation; extension to positive coprime moduli by the residue-ring inverse and its unique bounded representative; BevilacquaChandranChoi2019 line 39.)
+Define the bounded inverse adapter δ for every positive integer M with gcd(24,M)=1: δ(M) is the unique natural number below M with 24δ(M)≡1 modulo M. Prove existence and uniqueness of this bounded inverse under the two modulus hypotheses. Specialize δ(ℓ,r)=δ(ℓʳ) for every natural ℓ coprime to 24 and every r≥0, without requiring primality. Define the progression series by F_M=Σ_(n≥0)p(Mn+δ(M))Xⁿ on the same positive coprime-modulus domain, with Fℓ,r=F_(ℓʳ). (BevilacquaChandranChoi2019, Introduction, p. 1, for the prime-power notation; extension to positive coprime moduli by the residue-ring inverse and its unique bounded representative.)
 
 The public laws are:
 
@@ -587,7 +627,7 @@ For the proof, use the supplied coprime residue-ring inverse and choose its uniq
 
 ### 4.7 coefficient decimation
 
-Define coefficient decimation as follows. For every commutative semiring K and integer t>0 define U_t:K⟦X⟧→ₗ[K]K⟦X⟧ by (U_t f)_n=f_(tn), interpreted as a K-linear map when K is a ring or semiring module. Define shifted extraction E_(t,a) f by coefficient f_(tn+a) for a≥0. These are linear coefficient operators, not ring homomorphisms. (Atkin1967, §2.1, p. 15, lines 57–64; §4.1, p. 23, lines 375–410; Atkin1967 line 57.)
+Define coefficient decimation as follows. For every commutative semiring K and integer t>0 define U_t:K⟦X⟧→ₗ[K]K⟦X⟧ by (U_t f)_n=f_(tn), interpreted as a K-linear map when K is a ring or semiring module. Define shifted extraction E_(t,a) f by coefficient f_(tn+a) for a≥0. These are linear coefficient operators, not ring homomorphisms. (Atkin1967, §2.1, p. 15; §4.1, p. 23.)
 
 The public laws are:
 
@@ -617,7 +657,7 @@ For the proof, compare native power-series coefficients with the supplied ring C
 
 ### 4.8 alternating eta decimation
 
-Prove alternating eta decimation with the following hypotheses. For ℓ∈{5,7,11} put m=(ℓ²−1)/24, φℓ=X^m P̂₊(1;X^(ℓ²))/P̂₊(1;X), L₀=1, L_(2a+1)=U_ℓ(φℓ L_(2a)), and L_(2a+2)=U_ℓ L_(2a+1). For every r≥1, L_r=X·P̂₊(1;X^ℓ)·Fℓ,r for odd r, and L_r=X·P̂₊(1;X)·Fℓ,r for even r. The analytic φℓ equals η(ℓ²τ)/η(τ). All Euler-tail products in these quotients have constant coefficient 1 and are units; φℓ has leading term X^m. The identities hold over ℤ and after scalar change. (Atkin1967, §4.1, equations (29)–(33) and Lemma 10, p. 23, lines 375–410; Watson1938 §§1–4; Atkin1967 line 375.)
+Prove alternating eta decimation with the following hypotheses. For ℓ∈{5,7,11} put m=(ℓ²−1)/24, φℓ=X^m P̂₊(1;X^(ℓ²))/P̂₊(1;X), L₀=1, L_(2a+1)=U_ℓ(φℓ L_(2a)), and L_(2a+2)=U_ℓ L_(2a+1). For every r≥1, L_r=X·P̂₊(1;X^ℓ)·Fℓ,r for odd r, and L_r=X·P̂₊(1;X)·Fℓ,r for even r. The analytic φℓ equals η(ℓ²τ)/η(τ). All Euler-tail products in these quotients have constant coefficient 1 and are units; φℓ has leading term X^m. The identities hold over ℤ and after scalar change. (Atkin1967, §4.1, equations (29)–(33) and Lemma 10, p. 23; Watson1938 §§1–4.)
 
 The public laws are:
 
@@ -635,17 +675,15 @@ For the proof, apply the pullout identity from 4.7 and ΠP=1, alternating the tw
 
 ### 4.8a integral eta-decimation modules
 
-Prove the degree-five eta equation and the degree-seven eta equation. For τ∈ℍ and ℓ=5 or 7 set X=η(τ)/η(τ/ℓ) and Y=η(ℓτ)/η(τ). Every denominator is nonzero by `ModularForm.eta_ne_zero`. For ℓ=5 prove X⁵−25Y⁵X⁴−25Y⁴X³−15Y³X²−5Y²X−Y=0. For ℓ=7 prove X⁷−(343Y⁷+49Y³)X⁶−(343Y⁶+35Y²)X⁵−(147Y⁵+7Y)X⁴−49Y⁴X³−21Y³X²−7Y²X−Y=0. Prove the identities from the theta-product identities and finite product calculus before taking their Newton sums (Watson1938 §2, pp. 102–103, and (3.2), p. 105, Watson1938 line 417; §4, pp. 111–117, and (5.2), p. 118, Watson1938 line 1127).
+Prove the degree-five eta equation and the degree-seven eta equation. For τ∈ℍ and ℓ=5 or 7 set X=η(τ)/η(τ/ℓ) and Y=η(ℓτ)/η(τ). Every denominator is nonzero by `ModularForm.eta_ne_zero`. For ℓ=5 prove X⁵−25Y⁵X⁴−25Y⁴X³−15Y³X²−5Y²X−Y=0. For ℓ=7 prove X⁷−(343Y⁷+49Y³)X⁶−(343Y⁶+35Y²)X⁵−(147Y⁵+7Y)X⁴−49Y⁴X³−21Y³X²−7Y²X−Y=0. Prove the identities from the theta-product identities and finite product calculus before taking their Newton sums (Watson1938 §2, pp. 102–103, and (3.2), p. 105; §4, pp. 111–117, and (5.2), p. 118).
 
-Prove integral eta-decimation modules with the following hypotheses. Construct the following integral modules with finite supports, independently of partition divisibility. For ℓ=5,7 use x=e(τ), B=xP(x²⁴;x²⁴)=η(24τ), C=x^ℓP(x^(24ℓ);x^(24ℓ))=η(24ℓτ), b_j=Cʲ/B^(j+1), and Ω_ℓ(Σ a_nxⁿ)=Σ a_(ℓn)xⁿ on Laurent series bounded below. Put O₅=span_ℤ{5^(5n)b_(12n+5),5^(5n+2)b_(12n+11)} and E₅=span_ℤ{5^(5n)b_(12n+6),5^(5n+3)b_(12n+12)} for n≥0. Prove Ω₅O₅⊆5E₅, Ω₅E₅⊆5O₅ and Ω₅(B⁻¹)=5b₅. Put E₇=span_ℤ{7^(7n)b_(16n+4),7^(7n+2)b_(16n+8),7^(7n+3)b_(16n+12),7^(7n+5)b_(16n+16)} and O₇=span_ℤ{7^(7n)b_(16n+3),7^(7n+2)b_(16n+7),7^(7n+4)b_(16n+11),7^(7n+6)b_(16n+15)}. Prove Ω₇E₇⊆O₇, Ω₇O₇⊆7E₇, Ω₇(B⁻¹)=7b₃+49b₇ and Ω₇²(B⁻¹)∈49E₇. The first seven-step is separate: Ω₇(B⁻¹)/7 need not lie in O₇. Transport these estimates to §4.8 by L_r(x²⁴)=CΩ_ℓʳ(B⁻¹) for odd r and BΩ_ℓʳ(B⁻¹) for even r. All b_j used have integral Laurent expansions since the Euler tails are units; their eta weights and multipliers are retained. For ℓ=11 use the modular-function basis below, rather than an eta-power basis on the genus-one curve. (Watson1938, §3 (3.2), (3.21)–(3.23), (3.41)–(3.44), pp. 105–110, lines 409–698; §5 (5.2), (5.21)–(5.23), (5.41)–(5.42), pp. 118–122, lines 1081–1390; Atkin1967 Lemmas 3–8, 11–14 and Appendix A, lines 95–121, 232–247, 414–484, 514–565.)
+Prove integral eta-decimation modules with the following hypotheses. Construct the following integral modules with finite supports, independently of partition divisibility. For ℓ=5,7 use x=e(τ), B=xP(x²⁴;x²⁴)=η(24τ), C=x^ℓP(x^(24ℓ);x^(24ℓ))=η(24ℓτ), b_j=Cʲ/B^(j+1), and Ω_ℓ(Σ a_nxⁿ)=Σ a_(ℓn)xⁿ on Laurent series bounded below. Put O₅=span_ℤ{5^(5n)b_(12n+5),5^(5n+2)b_(12n+11)} and E₅=span_ℤ{5^(5n)b_(12n+6),5^(5n+3)b_(12n+12)} for n≥0. Prove Ω₅O₅⊆5E₅, Ω₅E₅⊆5O₅ and Ω₅(B⁻¹)=5b₅. Put E₇=span_ℤ{7^(7n)b_(16n+4),7^(7n+2)b_(16n+8),7^(7n+3)b_(16n+12),7^(7n+5)b_(16n+16)} and O₇=span_ℤ{7^(7n)b_(16n+3),7^(7n+2)b_(16n+7),7^(7n+4)b_(16n+11),7^(7n+6)b_(16n+15)}. Prove Ω₇E₇⊆O₇, Ω₇O₇⊆7E₇, Ω₇(B⁻¹)=7b₃+49b₇ and Ω₇²(B⁻¹)∈49E₇. The first seven-step is separate: Ω₇(B⁻¹)/7 need not lie in O₇. Transport these estimates to §4.8 by L_r(x²⁴)=CΩ_ℓʳ(B⁻¹) for odd r and BΩ_ℓʳ(B⁻¹) for even r. All b_j used have integral Laurent expansions since the Euler tails are units; their eta weights and multipliers are retained. For ℓ=11 use the modular-function basis below, rather than an eta-power basis on the genus-one curve. (Watson1938, §3 (3.2), (3.21)–(3.23), (3.41)–(3.44), pp. 105–110; §5 (5.2), (5.21)–(5.23), (5.41)–(5.42), pp. 118–122; Atkin1967 Lemmas 3–8, 11–14 and Appendix A.)
 
 Prove after coefficient embedding ℤ⸨x⸩→ℚ⸨x⸩, Ω_ℓ agrees with `LaurentSeries.cartier ℓ 0` for every ℓ>0. Integrality is a property of the displayed eta modules and their coefficient embeddings; the rational Cartier comparison transports the field extraction laws (ClassicalArithmeticCompletion §2.10, `coeff_cartier`).
 
-For the level-11 module, let G₂,G₃ be functions on Γ₀(11), holomorphic on ℍ, with only a pole at infinity, vanishing at cusp 0, and principal parts q⁻²+2q⁻¹ and q⁻³−3q⁻²−5q⁻¹ respectively. Existence and uniqueness are part of the integral basis theorem. Set G₄=G₂²−11G₃, G₅=(η(τ)/η(11τ))¹², G₆=G₂G₄, and G_(n+5)=G_nG₅ for n≥2. For n=5a+r, r=2,3,4,5,6, put θ(n)=6a+(2,3,4,6,6)_r and g_n=11^(−θ(n))G_n(−1/(11τ)). Set ξ(2)=0, ξ(3)=1 and ξ(5a+r)=5a+(1,3,3,4,5)_r for r=4,5,6,7,8; set ε(2)=0, ε(3)=1 and ε(n)=ξ(n)+1 for n≥4. Define X₁₁=span_ℤ{11^ξ(n)g_n:n≥2}, Y₁₁=span_ℤ{11^ε(n)g_n:n≥2}. Prove integral Fourier embeddings, U₁₁X₁₁⊆11Y₁₁, U₁₁(φ₁₁Y₁₁)⊆11X₁₁ and U₁₁φ₁₁∈11X₁₁. These are Atkin1967 Lemmas 3, 7, 13 and the base step at lines 481–484; Lemmas 8, 14 retain the unit leading-coordinate refinement. The basis has distinct orders at infinity 5a+(1,2,3,5,4)_r for r=2,3,4,5,6, so its finite expansions are unique.
+For the level-11 module, let G₂,G₃ be functions on Γ₀(11), holomorphic on ℍ, with only a pole at infinity, vanishing at cusp 0, and principal parts q⁻²+2q⁻¹ and q⁻³−3q⁻²−5q⁻¹ respectively. Existence and uniqueness are part of the integral basis theorem. Set G₄=G₂²−11G₃, G₅=(η(τ)/η(11τ))¹², G₆=G₂G₄, and G_(n+5)=G_nG₅ for n≥2. For n=5a+r, r=2,3,4,5,6, put θ(n)=6a+(2,3,4,6,6)_r and g_n=11^(−θ(n))G_n(−1/(11τ)). Set ξ(2)=0, ξ(3)=1 and ξ(5a+r)=5a+(1,3,3,4,5)_r for r=4,5,6,7,8; set ε(2)=0, ε(3)=1 and ε(n)=ξ(n)+1 for n≥4. Define X₁₁=span_ℤ{11^ξ(n)g_n:n≥2}, Y₁₁=span_ℤ{11^ε(n)g_n:n≥2}. Prove integral Fourier embeddings, U₁₁X₁₁⊆11Y₁₁, U₁₁(φ₁₁Y₁₁)⊆11X₁₁ and U₁₁φ₁₁∈11X₁₁. These are Atkin1967 Lemmas 3, 7, 13 and the base step in §5, p. 26; Lemmas 8, 14 retain the unit leading-coordinate refinement. The basis has distinct orders at infinity 5a+(1,2,3,5,4)_r for r=2,3,4,5,6, so its finite expansions are unique.
 
-The level-11 modular-function inputs are proved here before the coefficient bounds. Let S be the space of Γ₀(11)-invariant functions holomorphic on ℍ and meromorphic at both cusps, and U₁₁F(τ)=(1/11)Σ_(0≤j<11)F((τ+j)/11). At weight zero this U₁₁ and the substitution F↦F(−1/(11τ)) are the arithmetic Uₚ and the normalized Fricke operator of ModularForms Conventions, applied here to functions with poles at the cusps. Prove meromorphic U₁₁-stability: U₁₁ maps S to S and preserves vanishing at infinity. Prove the Fricke principal-part identity 11(U₁₁F)(−1/(11τ))−11(U₁₁F)(11τ)=F(−1/(121τ))−F(τ) for F∈S, equivalently that F(−1/(11τ))+11U₁₁F is SL₂(ℤ)-invariant; for F vanishing at infinity it fixes the principal part of U₁₁F at the cusp 0. For F∈S vanishing at infinity, and for F=1, prove that U₁₁(φ₁₁F) lies in S and vanishes at infinity, and that its principal part at the cusp 0 in the local variable e(−1/(11τ)) has the coefficients of the principal part of 11⁻²φ₁₁(τ)F(−1/(121τ)) in e(τ). Let S^∞⊂S and S⁰⊂S be the subspaces of functions vanishing at infinity and at the cusp 0 respectively; G_n∈S⁰ with leading term q⁻ⁿ, and g_n∈S^∞ with a pole of order n at the cusp 0 only. Genus one of X₀(11) (index 12, two cusps, no elliptic points) and Riemann–Roch give existence and uniqueness of G₂ and G₃, and existence of a Fricke-invariant B₁₁∈S, B₁₁(−1/(11τ))=B₁₁(τ), with simple poles at both cusps and integral Fourier coefficients beginning q⁻¹; B₁₁ is unique up to an additive constant, normalized here by constant Fourier coefficient 0. Prove the full expansion: every F∈S with pole orders at most N at infinity and at most M at the cusp 0 is uniquely Σ_(2≤r≤N)A_(−r)G_r+A_(−1)B₁₁+A₀+Σ_(2≤r≤M)A_r g_r with constant coefficients. Prove the S^∞ expansion: every F∈S^∞ with pole order at most M at the cusp 0 is uniquely Σ_(2≤r≤M)A_r g_r; the gₙ alone span S^∞ and not S, and only this S^∞ theorem is applied to X₁₁ and Y₁₁. (Atkin1967, §2.1, definitions of S, S^∞, S⁰ at lines 45–50, Lemmas 1–5 at lines 54–120, Lemma 9, Lemma 11 and Appendix A; the U-identities are Lehner’s, as quoted there.)
-
-A source locator is Watson1938 line 409.
+The level-11 modular-function inputs are proved here before the coefficient bounds. Let S be the space of Γ₀(11)-invariant functions holomorphic on ℍ and meromorphic at both cusps, and U₁₁F(τ)=(1/11)Σ_(0≤j<11)F((τ+j)/11). At weight zero this U₁₁ and the substitution F↦F(−1/(11τ)) are the arithmetic Uₚ and the normalized Fricke operator of ModularForms Conventions, applied here to functions with poles at the cusps. Prove meromorphic U₁₁-stability: U₁₁ maps S to S and preserves vanishing at infinity. Prove the Fricke principal-part identity 11(U₁₁F)(−1/(11τ))−11(U₁₁F)(11τ)=F(−1/(121τ))−F(τ) for F∈S, equivalently that F(−1/(11τ))+11U₁₁F is SL₂(ℤ)-invariant; for F vanishing at infinity it fixes the principal part of U₁₁F at the cusp 0. For F∈S vanishing at infinity, and for F=1, prove that U₁₁(φ₁₁F) lies in S and vanishes at infinity, and that its principal part at the cusp 0 in the local variable e(−1/(11τ)) has the coefficients of the principal part of 11⁻²φ₁₁(τ)F(−1/(121τ)) in e(τ). Let S^∞⊂S and S⁰⊂S be the subspaces of functions vanishing at infinity and at the cusp 0 respectively; G_n∈S⁰ with leading term q⁻ⁿ, and g_n∈S^∞ with a pole of order n at the cusp 0 only. Genus one of X₀(11) (index 12, two cusps, no elliptic points) and Riemann–Roch give existence and uniqueness of G₂ and G₃, and existence of a Fricke-invariant B₁₁∈S, B₁₁(−1/(11τ))=B₁₁(τ), with simple poles at both cusps and integral Fourier coefficients beginning q⁻¹; B₁₁ is unique up to an additive constant, normalized here by constant Fourier coefficient 0. Prove the full expansion: every F∈S with pole orders at most N at infinity and at most M at the cusp 0 is uniquely Σ_(2≤r≤N)A_(−r)G_r+A_(−1)B₁₁+A₀+Σ_(2≤r≤M)A_r g_r with constant coefficients. Prove the S^∞ expansion: every F∈S^∞ with pole order at most M at the cusp 0 is uniquely Σ_(2≤r≤M)A_r g_r; the gₙ alone span S^∞ and not S, and only this S^∞ theorem is applied to X₁₁ and Y₁₁. (Atkin1967, §2.1, definitions of S, S^∞, S⁰, Lemmas 1–5, Lemma 9, Lemma 11 and Appendix A; the U-identities are Lehner’s, as quoted there.)
 
 The public laws are:
 
@@ -675,7 +713,7 @@ For the proof, use the degree-five eta equation and the degree-seven eta equatio
 
 ### 4.9 prime-power congruences
 
-Prove `partition_primePowerCongruences` as follows. For all r≥1 and n≥0, 5ʳ∣p(5ʳn+δ(5,r)), 11ʳ∣p(11ʳn+δ(11,r)), and 7^(⌊r/2⌋+1)∣p(7ʳn+δ(7,r)). Equivalently Fℓ,r has every coefficient divisible by the displayed power. (BevilacquaChandranChoi2019, Introduction, p. 1, lines 39–44; Atkin1967 Theorem 2, p. 14, line 28; BevilacquaChandranChoi2019 line 39.)
+Prove `partition_primePowerCongruences` as follows. For all r≥1 and n≥0, 5ʳ∣p(5ʳn+δ(5,r)), 11ʳ∣p(11ʳn+δ(11,r)), and 7^(⌊r/2⌋+1)∣p(7ʳn+δ(7,r)). Equivalently Fℓ,r has every coefficient divisible by the displayed power. (BevilacquaChandranChoi2019, Introduction, p. 1; Atkin1967 Theorem 2, p. 14.)
 
 The public laws are:
 
@@ -703,7 +741,7 @@ Mathlib `Nat.Partition.genFun`; Mathlib `Nat.Partition.conjugate_conjugate`; §3
 
 ### 5.1 the odd theta normalization
 
-Define the odd theta normalization (`zwegersOddTheta`) as follows. For τ∈ℍ and z∈ℂ set ϑ(z;τ)=Σ_(ν∈1/2+ℤ)exp(πiν²τ+2πiν(z+1/2)). Use the identity ϑ=i·exp(πiτ/4+πiz)·jacobiTheta₂(z+(τ+1)/2,τ). Its series and all needed derivatives converge locally uniformly; it is entire in z, has simple zeros exactly at Λτ=ℤτ+ℤ, and obeys ϑ(z+1)=−ϑ(z), ϑ(z+τ)=−exp(−πiτ−2πiz)ϑ(z), ϑ(−z)=−ϑ(z). (Zwegers2002, Proposition 1.3, p. 8, lines 336–360; Zwegers2002 line 336.)
+Define the odd theta normalization (`zwegersOddTheta`) as follows. For τ∈ℍ and z∈ℂ set ϑ(z;τ)=Σ_(ν∈1/2+ℤ)exp(πiν²τ+2πiν(z+1/2)). Use the identity ϑ=i·exp(πiτ/4+πiz)·jacobiTheta₂(z+(τ+1)/2,τ). Its series and all needed derivatives converge locally uniformly; it is entire in z, has simple zeros exactly at Λτ=ℤτ+ℤ, and obeys ϑ(z+1)=−ϑ(z), ϑ(z+τ)=−exp(−πiτ−2πiz)ϑ(z), ϑ(−z)=−ϑ(z). (Zwegers2002, Proposition 1.3, p. 8.)
 
 The public laws are:
 
@@ -724,7 +762,7 @@ For the proof, reindex the native theta and differentiate its locally uniform se
 
 ### 5.2 the eta multiplier
 
-Define the eta multiplier as follows. For γ=[[a,b],[c,d]]∈SL₂(ℤ) let ν_eta(γ) be the constant ε(γ) of ModularForms §0.2, so that η(γτ)=ν_eta(γ)√(cτ+d)η(τ) on ℍ with the principal root; since cτ+d≠0 on ℍ and η≠0 there by `ModularForm.eta_ne_zero`, it equals η(γτ)/(√(cτ+d)η(τ)) at every τ∈ℍ. Its existence, its independence of τ, the triviality of its 24th power, the translation law η(τ+1)=exp(πi/12)η(τ), the inversion law η(−1/τ)=√(−iτ)η(τ), and the Dedekind-sum and Kronecker-symbol closed forms of ν_eta(γ) for c>0 are that section’s and are not reproved or restated here. The inversion law is Mathlib’s `ModularForm.eta_comp_eq_csqrt_I_inv`, η(−1/τ)=(√i)⁻¹√τ·η(τ), rewritten: (√i)⁻¹=exp(−πi/4), and arg τ∈(0,π) gives √(−iτ)=exp(−πi/4)√τ. Evaluating the supplied law at the generators gives ν_eta(T)=exp(πi/12), ν_eta(S)=exp(−πi/4) and ν_eta(−I)=−i. This section adds the metaplectic cocycle: ν_eta is a multiplier system, not an ordinary character of SL₂(ℤ), and its lift is a character on the square-root cover. (Zwegers2002, Theorem 1.11(2), pp. 15–17, lines 734–805; Zwegers2002 line 734.)
+Define the eta multiplier as follows. For γ=[[a,b],[c,d]]∈SL₂(ℤ) let ν_eta(γ) be the constant ε(γ) of ModularForms §0.2, so that η(γτ)=ν_eta(γ)√(cτ+d)η(τ) on ℍ with the principal root; since cτ+d≠0 on ℍ and η≠0 there by `ModularForm.eta_ne_zero`, it equals η(γτ)/(√(cτ+d)η(τ)) at every τ∈ℍ. Its existence, its independence of τ, the triviality of its 24th power, the translation law η(τ+1)=exp(πi/12)η(τ), the inversion law η(−1/τ)=√(−iτ)η(τ), and the Dedekind-sum and Kronecker-symbol closed forms of ν_eta(γ) for c>0 are that section’s and are not reproved or restated here. The inversion law is Mathlib’s `ModularForm.eta_comp_eq_csqrt_I_inv`, η(−1/τ)=(√i)⁻¹√τ·η(τ), rewritten: (√i)⁻¹=exp(−πi/4), and arg τ∈(0,π) gives √(−iτ)=exp(−πi/4)√τ. Evaluating the supplied law at the generators gives ν_eta(T)=exp(πi/12), ν_eta(S)=exp(−πi/4) and ν_eta(−I)=−i. This section adds the metaplectic cocycle: ν_eta is a multiplier system, not an ordinary character of SL₂(ℤ), and its lift is a character on the square-root cover. (Zwegers2002, Theorem 1.11(2), pp. 15–17.)
 
 The public laws are:
 
@@ -748,7 +786,7 @@ For the proof, apply the supplied transformation law to γ₁ at γ₂τ, to γ�
 
 ### 5.3 the error-function smoothing kernel
 
-Define the complex error-function smoothing kernel as follows. Define E(w)=2∫₀ʷexp(−πt²)dt by its entire primitive. For real t≥0 define β(t)=∫_t^∞u^(−1/2)exp(−πu)du. Prove that for real x, E(x)=`TauCeti.Real.erf`(√π·x), and β(t)=`TauCeti.Real.erfc`(√(πt)), including t=0. Transport the real zero, oddness, derivative and range laws through these adapters. Prove the complex extension is odd, E′(w)=2exp(−πw²), and E(x)=sgn(x)(1−β(x²)) for real x, with sgn(0)=0. Supply the additional Gaussian upper bounds for β and every derivative used in the completion series. (Zwegers2002, Definition 1.6 and Lemma 1.7, p. 11, lines 485–505; Lemma 1.8 proof, lines 532–567; Zwegers2002 line 485.)
+Define the complex error-function smoothing kernel as follows. Define E(w)=2∫₀ʷexp(−πt²)dt by its entire primitive. For real t≥0 define β(t)=∫_t^∞u^(−1/2)exp(−πu)du. Prove that for real x, E(x)=`TauCeti.Real.erf`(√π·x), and β(t)=`TauCeti.Real.erfc`(√(πt)), including t=0. Transport the real zero, oddness, derivative and range laws through these adapters. Prove the complex extension is odd, E′(w)=2exp(−πw²), and E(x)=sgn(x)(1−β(x²)) for real x, with sgn(0)=0. Supply the additional Gaussian upper bounds for β and every derivative used in the completion series. (Zwegers2002, Definition 1.6 and Lemma 1.7, p. 11; Lemma 1.8 proof.)
 
 The public laws are:
 
@@ -759,7 +797,7 @@ The public laws are:
 
 For the proof, take the entire primitive of a Gaussian and compare its real restriction by the substitution u=√π·x. Use the pinned erf derivative and value at zero for uniqueness on ℝ; its oddness, positivity and strict upper bound transport directly. Substituting u=v² in the tail integral identifies β with erfc, with the Gaussian half-integral handling t=0. For t>0 bound u^(−1/2) by t^(−1/2); differentiating the Gaussian gives polynomial factors with Gaussian decay.
 
-The holomorphic-weight differential expressions are also defined here, before their use in completion formulas: the antiholomorphic Wirtinger derivative is ∂barτF=(∂xF+i∂yF)/2 and the xi operator is ξ_kF=2iy^k conj(∂barτF), for real k and differentiable complex functions on ℍ. Use real Fréchet derivatives in directions 1 and i to define these expressions on ℂ; identities needing y>0 retain that hypothesis. The modular covariance, Laplacian and harmonic-space results are in §8.2 (BruinierFunke2003, (3.1), (3.3), Proposition 3.2, BruinierFunke2003 line 375).
+The holomorphic-weight differential expressions are also defined here, before their use in completion formulas: the antiholomorphic Wirtinger derivative is ∂barτF=(∂xF+i∂yF)/2 and the xi operator is ξ_kF=2iy^k conj(∂barτF), for real k and differentiable complex functions on ℍ. Use real Fréchet derivatives in directions 1 and i to define these expressions on ℂ; identities needing y>0 retain that hypothesis. The modular covariance, Laplacian and harmonic-space results are in §8.2 (BruinierFunke2003, (3.1), (3.3), Proposition 3.2).
 
 *Needs:* Tau Ceti `TauCeti.Real.erf`, `TauCeti.Real.erfc`, `TauCeti.Real.erf_zero`, `TauCeti.Real.erfc_zero`, `TauCeti.Real.erf_neg`, `TauCeti.Real.hasDerivAt_erf`, `TauCeti.Real.erf_pos`, `TauCeti.Real.erf_lt_one`; TauCetiRoadmap.ThetaSeries Layer 1; TauCetiRoadmap.ContourIntegration Layer 3.
 
@@ -776,7 +814,7 @@ The holomorphic-weight differential expressions are also defined here, before th
 
 ### 5.4 the Mordell integral
 
-Define the Mordell integral as follows. For τ∈ℍ and z∈ℂ define h(z;τ)=∫_ℝ exp(πiτx²−2πzx)/cosh(πx) dx. It is absolutely integrable, entire in z, even, and the unique entire solution of h(z)+h(z+1)=2exp(πi(z+1/2)²/τ)/√(−iτ) and h(z)+exp(−2πiz−πiτ)h(z+τ)=2exp(−πiz−πiτ/4). Also h(z/τ;−1/τ)=√(−iτ)exp(−πiz²/τ)h(z;τ). (Zwegers2002, Definition 1.1 and Proposition 1.2, pp. 6–7, lines 217–320; Zwegers2002 line 217.)
+Define the Mordell integral as follows. For τ∈ℍ and z∈ℂ define h(z;τ)=∫_ℝ exp(πiτx²−2πzx)/cosh(πx) dx. It is absolutely integrable, entire in z, even, and the unique entire solution of h(z)+h(z+1)=2exp(πi(z+1/2)²/τ)/√(−iτ) and h(z)+exp(−2πiz−πiτ)h(z+τ)=2exp(−πiz−πiτ/4). Also h(z/τ;−1/τ)=√(−iτ)exp(−πiz²/τ)h(z;τ). (Zwegers2002, Definition 1.1 and Proposition 1.2, pp. 6–7.)
 
 The public laws are:
 
@@ -797,7 +835,7 @@ For the proof, gaussian bounds on compact parameter sets justify integrability a
 
 ### 5.5 Zwegers’ nonholomorphic correction
 
-Define Zwegers’ nonholomorphic correction (`zwegersR`) as follows. For τ=x+iy∈ℍ, u∈ℂ and a=Im(u)/y, define R(u;τ)=Σ_(ν∈1/2+ℤ)[sgn(ν)−E((ν+a)√(2y))](−1)^(ν−1/2)exp(−πiν²τ−2πiνu). The series and its differentiated series converge locally uniformly; R is real analytic. Prove R(u+1)=−R(u), R(−u)=R(u), and R(u)+exp(−2πiu−πiτ)R(u+τ)=2exp(−πiu−πiτ/4). Its T-factor is exp(−πi/4), and R(u;τ)+exp(πiu²/τ)R(u/τ;−1/τ)/√(−iτ)=h(u;τ). (Zwegers2002, Lemma 1.8 and Propositions 1.9–1.10, pp. 12–15, lines 506–730; Zwegers2002 line 506.)
+Define Zwegers’ nonholomorphic correction (`zwegersR`) as follows. For τ=x+iy∈ℍ, u∈ℂ and a=Im(u)/y, define R(u;τ)=Σ_(ν∈1/2+ℤ)[sgn(ν)−E((ν+a)√(2y))](−1)^(ν−1/2)exp(−πiν²τ−2πiνu). The series and its differentiated series converge locally uniformly; R is real analytic. Prove R(u+1)=−R(u), R(−u)=R(u), and R(u)+exp(−2πiu−πiτ)R(u+τ)=2exp(−πiu−πiτ/4). Its T-factor is exp(−πi/4), and R(u;τ)+exp(πiu²/τ)R(u/τ;−1/τ)/√(−iτ)=h(u;τ). (Zwegers2002, Lemma 1.8 and Propositions 1.9–1.10, pp. 12–15.)
 
 The public laws are:
 
@@ -818,7 +856,7 @@ For the proof, split the coefficient into a finite sign difference and the β-ta
 
 ### 5.6 the meromorphic Lerch function
 
-Define the meromorphic Lerch function (`zwegersMu`) as follows. For τ∈ℍ and u,v∉Λτ define μ(u,v;τ)=exp(πiu)/ϑ(v;τ)·Σ_(n∈ℤ)(−1)^n exp(πi(n²+n)τ+2πinv)/(1−exp(2πi(nτ+u))). The series converges normally off the polar divisors and is meromorphic in (u,v). In u it has simple poles at Λτ, with residue −1/(2πiϑ(v;τ)) at zero. It is symmetric in u,v, is invariant under (u,v)↦(−u,−v), negates under either unit shift, and satisfies μ(u,v)+exp(−2πi(u−v)−πiτ)μ(u+τ,v)=−i exp(−πi(u−v)−πiτ/4). (Zwegers2002, Propositions 1.4–1.5, pp. 8–11, lines 362–483; Zwegers2002 line 362.)
+Define the meromorphic Lerch function (`zwegersMu`) as follows. For τ∈ℍ and u,v∉Λτ define μ(u,v;τ)=exp(πiu)/ϑ(v;τ)·Σ_(n∈ℤ)(−1)^n exp(πi(n²+n)τ+2πinv)/(1−exp(2πi(nτ+u))). The series converges normally off the polar divisors and is meromorphic in (u,v). In u it has simple poles at Λτ, with residue −1/(2πiϑ(v;τ)) at zero. It is symmetric in u,v, is invariant under (u,v)↦(−u,−v), negates under either unit shift, and satisfies μ(u,v)+exp(−2πi(u−v)−πiτ)μ(u+τ,v)=−i exp(−πi(u−v)−πiτ/4). (Zwegers2002, Propositions 1.4–1.5, pp. 8–11.)
 
 The public laws are:
 
@@ -840,9 +878,9 @@ For the proof, use the imported m function through the displayed normalization c
 
 ### 5.7 the completed Lerch function
 
-Define the completed Lerch function (`zwegersMuHat`) as follows. On the same pole-free domain set μHat(u,v;τ)=μ(u,v;τ)+(i/2)R(u−v;τ). It is real analytic off its singular divisors, symmetric, and invariant under simultaneous negation. For integers k,l,m,n, μHat(u+kτ+l,v+mτ+n)=(−1)^(k+l+m+n)exp(πi(k−m)²τ+2πi(k−m)(u−v))μHat(u,v). For every determinant-one integral γ, μHat(u/(cτ+d),v/(cτ+d);γτ)=ν_eta(γ)^(−3)√(cτ+d)exp(−πic(u−v)²/(cτ+d))μHat(u,v;τ). (Zwegers2002, Theorem 1.11, pp. 15–17, lines 734–812; Zagier2009 Theorem 2.1, lines 327–339; Zwegers2002 line 734.)
+Define the completed Lerch function (`zwegersMuHat`) as follows. On the same pole-free domain set μHat(u,v;τ)=μ(u,v;τ)+(i/2)R(u−v;τ). It is real analytic off its singular divisors, symmetric, and invariant under simultaneous negation. For integers k,l,m,n, μHat(u+kτ+l,v+mτ+n)=(−1)^(k+l+m+n)exp(πi(k−m)²τ+2πi(k−m)(u−v))μHat(u,v). For every determinant-one integral γ, μHat(u/(cτ+d),v/(cτ+d);γτ)=ν_eta(γ)^(−3)√(cτ+d)exp(−πic(u−v)²/(cτ+d))μHat(u,v;τ). (Zwegers2002, Theorem 1.11, pp. 15–17; Zagier2009 Theorem 2.1.)
 
-The acceptance test defines `zwegersOddTheta` by the shifted native theta, `zwegersR` by its integer-indexed half-integer series with E(x)=erf(√π·x), `zwegersMu` by its bilateral series, and `zwegersMuHat` by the displayed sum. Both headline laws require Im(τ)>0 and u,v outside Λτ. In `zwegersMuHat_modular`, set w=cτ+d and τ′=(aτ+b)/w; the multiplier is written equivalently as w²(η(τ)/η(τ′))³. Indeed η(τ′)/η(τ)=ν_eta(γ)√w, so w²/(ν_eta(γ)√w)³=ν_eta(γ)⁻³√w. The determinant-one condition and Im(τ)>0 give w≠0 and Im(τ′)>0; eta nonvanishing therefore justifies every quotient. No choice of a square root is needed in this equivalent statement (Zwegers2002, Theorem 1.11(2), Zwegers2002 line 741).
+The acceptance test defines `zwegersOddTheta` by the shifted native theta, `zwegersR` by its integer-indexed half-integer series with E(x)=erf(√π·x), `zwegersMu` by its bilateral series, and `zwegersMuHat` by the displayed sum. Both headline laws require Im(τ)>0 and u,v outside Λτ. In `zwegersMuHat_modular`, set w=cτ+d and τ′=(aτ+b)/w; the multiplier is written equivalently as w²(η(τ)/η(τ′))³. Indeed η(τ′)/η(τ)=ν_eta(γ)√w, so w²/(ν_eta(γ)√w)³=ν_eta(γ)⁻³√w. The determinant-one condition and Im(τ)>0 give w≠0 and Im(τ′)>0; eta nonvanishing therefore justifies every quotient. No choice of a square root is needed in this equivalent statement (Zwegers2002, Theorem 1.11(2)).
 
 The public laws are:
 
@@ -868,19 +906,39 @@ For the proof, add the proven μ and R identities. Their defects cancel with the
 - modular inversion: At γ=S and τ=i, w=i and η(−1/i)=η(i), so the eta-quotient multiplier is −1, agreeing with ν_eta(S)⁻³√i=−1. In general w²/√(−iτ)³=−√(−iτ).
 - completion sign witness: For τ=i, u=1/3 and v=1/4, μHat is approximately −0.732588891i, and shifting u by 1 gives +0.732588891i. The S-law gives +0.716779363i on both sides; the opposite correction sign gives +0.371192104i and +1.033001448i, which disagree.
 
+### 5.8 the Rogers–Ramanujan functions as theta quotients
+
+Define the normalized Rogers–Ramanujan functions on ℍ by G(τ)=e(−τ/60)Σ_(n≥0)q^(n²)/Pₙ(q;q) and H(τ)=e(11τ/60)Σ_(n≥0)q^(n²+n)/Pₙ(q;q), with fractional powers as in the conventions. Prove: (i) η(τ)G(τ)=Σ_(n∈ℤ)(−1)ⁿe(5τ(n+1/10)²/2) and η(τ)H(τ)=Σ_(n∈ℤ)(−1)ⁿe(5τ(n+3/10)²/2), so G and H are quotients of theta series with characteristic by ModularForm.eta, holomorphic and nonvanishing on ℍ; (ii) G(τ+1)=e(−1/60)G(τ), H(τ+1)=e(11/60)H(τ), G(−1/τ)=(2/√5)(sin(2π/5)G(τ)+sin(π/5)H(τ)) and H(−1/τ)=(2/√5)(sin(π/5)G(τ)−sin(2π/5)H(τ)); (iii) put ρ(T)=diag(e(−1/60),e(11/60)) and ρ(S)=(2/√5)((sin(2π/5),sin(π/5)),(sin(π/5),−sin(2π/5))). There is a unique homomorphism ρ:SL₂(ℤ)→GL₂(ℂ) with these values at T and S, it is unitary with ρ(−I)=I, and (G,H)ᵀ(γτ)=ρ(γ)(G,H)ᵀ(τ) for every γ∈SL₂(ℤ) and τ∈ℍ. (Zagier2007, Chapter II, §3A: (23), p. 41, for (i), and (24), p. 42, for (ii) and the existence of ρ.) Thus the expansion of G and H at every cusp γ(∞) is the explicit combination ρ(γ) of their expansions at ∞.
+
+The public laws are:
+
+- The two theta-quotient identities, with nonvanishing on ℍ.
+- The T- and S-laws.
+- The homomorphism ρ, its values at T, S and −I, and the transformation law for every γ∈SL₂(ℤ).
+
+For the proof, apply the triple product to the products of 3.3: 1/P(q,q⁴;q⁵)=P(q²,q³,q⁵;q⁵)/P(q;q), and similarly for H, and complete the square, −1/60+1/24=(5/2)(1/10)² and 11/60+1/24=(5/2)(3/10)². The T-laws are read off the q-expansions. For S, apply Poisson summation to the two theta series with characteristic and the eta inversion law of 5.2, and evaluate the resulting finite exponential sums, which reduce to sin(π/5) and sin(2π/5). For (iii), G and H are linearly independent, their exponents −1/60 and 11/60 being distinct modulo 1, so for each γ the matrix ρ(γ) is unique; it exists by induction on a word in S and T, and uniqueness gives the homomorphism law.
+
+*Needs:* §3.3; §5.2; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3; TauCetiRoadmap.ThetaSeries Layer 1; Mathlib `jacobiTheta₂`; Mathlib `jacobiTheta₂_functional_equation`; Mathlib `ModularForm.eta_ne_zero`.
+
+**Checks.**
+
+- rogers ramanujan at i: τ=i is fixed by S, so (G(i),H(i)) is an eigenvector of ρ(S) for the eigenvalue 1, which gives H(i)/G(i)=√((5+√5)/2)−(1+√5)/2≈0.2840790. Reversing the signs of the off-diagonal entries of ρ(S) would make this ratio negative, although G(i) and H(i) are positive.
+- rogers ramanujan relations: ρ(S)²=I and (ρ(S)ρ(T))³=I, as S²=(ST)³=−I and ρ(−I)=I require; the first uses sin²(π/5)+sin²(2π/5)=5/4.
+- rogers ramanujan exponents: G=q^(−1/60)(1+q+q²+q³+2q⁴+⋯) and H=q^(11/60)(1+q²+q³+q⁴+⋯), so G(τ+1)/G(τ)=e(−1/60), not e(1/60).
+
 ### Examples
 
 The two half-integer terms of ϑ are i·exp(πiτ/4)(exp(πiz)−exp(−πiz)). Thus ϑ′(0)=−2πη³. A unit u-shift negates μ and μHat, while shifting u by τ multiplies μHat by −exp(πiτ+2πi(u−v)).
 
 ### Dependencies
 
-Mathlib `jacobiTheta₂`; Mathlib `hasSum_jacobiTheta₂_term`; Mathlib `jacobiTheta₂_functional_equation`; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3; Mathlib `ModularForm.eta_ne_zero`; `gap:classical-metaplectic-model`; TauCetiRoadmap.ThetaSeries Layer 1; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.ContourIntegration Layers 2–3; Tau Ceti `TauCeti.Real.erf`, `TauCeti.Real.erfc`; TauCetiRoadmap.ModularForms §0.2; Mathlib `ModularForm.eta_comp_eq_csqrt_I_inv`, `ModularForm.discriminant_T_invariant`.
+Mathlib `jacobiTheta₂`; Mathlib `hasSum_jacobiTheta₂_term`; Mathlib `jacobiTheta₂_functional_equation`; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3; Mathlib `ModularForm.eta_ne_zero`; `gap:classical-metaplectic-model`; TauCetiRoadmap.ThetaSeries Layer 1; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.ContourIntegration Layers 2–3; Tau Ceti `TauCeti.Real.erf`, `TauCeti.Real.erfc`; TauCetiRoadmap.ModularForms §0.2; Mathlib `ModularForm.eta_comp_eq_csqrt_I_inv`, `ModularForm.discriminant_T_invariant`; §3.3.
 
 ## Layer 6: unary theta periods and torsion specialization
 
 ### 6.1 unary theta characteristics and corrections
 
-Define unary theta characteristics and corrections as follows. For a,b∈ℝ and τ∈ℍ define g(a,b;τ)=Σ_(ν∈a+ℤ)ν exp(πiν²τ+2πiνb). Define C(a,b;τ)=Σ_(ν∈a+ℤ)sgn(ν)β(2ν²y)exp(−πiν²τ−2πiνb), assigning the ν=0 term zero. Both series and their needed derivatives converge locally uniformly. For rational a,b, g is a cusp form of weight 3/2 on the finite-index stabilizer of its characteristics, with multiplier determined by its full shift, S and T laws. (Zwegers2002, Definition 1.14, Proposition 1.15, lines 818–834; Definition 4.1 and Proposition 4.2, lines 3531–3602; Zwegers2002 line 818.)
+Define unary theta characteristics and corrections as follows. For a,b∈ℝ and τ∈ℍ define g(a,b;τ)=Σ_(ν∈a+ℤ)ν exp(πiν²τ+2πiνb). Define C(a,b;τ)=Σ_(ν∈a+ℤ)sgn(ν)β(2ν²y)exp(−πiν²τ−2πiνb), assigning the ν=0 term zero. Both series and their needed derivatives converge locally uniformly. For rational a,b, g is a cusp form of weight 3/2 on the finite-index stabilizer of its characteristics, with multiplier determined by its full shift, S and T laws. (Zwegers2002, Definition 1.14, Proposition 1.15; Definition 4.1 and Proposition 4.2.)
 
 The public laws are:
 
@@ -903,7 +961,7 @@ For the proof, reindex and use the Gaussian Poisson transform for S. Polynomial 
 
 ### 6.2 period integrals and characteristic crossings
 
-Prove period integrals and characteristic crossings with the following hypotheses. For τ∈ℍ, −1/2<a<1/2 and b∈ℝ, ∫_(−conj τ)^(i∞)g(a+1/2,b+1/2;z)/√(−i(z+τ))dz=−exp(−πia²τ+2πia(b+1/2))R(aτ−b;τ). If also −1/2<b<1/2, the same integral from 0 to i∞ equals −exp(−πia²τ+2πia(b+1/2))h(aτ−b;τ). Extend to other a,b using the proved inhomogeneous shifts, keeping every crossing term. (Zwegers2002, Theorem 1.16 and Lemmas 1.18–1.19, pp. 18–21, lines 835–1027; Zwegers2002 line 835.)
+Prove period integrals and characteristic crossings with the following hypotheses. For τ∈ℍ, −1/2<a<1/2 and b∈ℝ, ∫_(−conj τ)^(i∞)g(a+1/2,b+1/2;z)/√(−i(z+τ))dz=−exp(−πia²τ+2πia(b+1/2))R(aτ−b;τ). If also −1/2<b<1/2, the same integral from 0 to i∞ equals −exp(−πia²τ+2πia(b+1/2))h(aτ−b;τ). Extend to other a,b using the proved inhomogeneous shifts, keeping every crossing term. (Zwegers2002, Theorem 1.16 and Lemmas 1.18–1.19, pp. 18–21.)
 
 The public laws are:
 
@@ -923,7 +981,7 @@ For the proof, expand the absolutely convergent unary series along the vertical 
 
 ### 6.3 torsion Lerch completions
 
-Construct torsion Lerch completions as follows. For rational α,β,γ,δ with (α,β) and (γ,δ) nonzero modulo ℤ², put u=ατ+β, v=γτ+δ and d=α−γ, e₀=β−δ. Set H=exp(−πid²τ)μHat(u,v;τ). Its finite characteristic orbit gives scalar multiplier laws on the stabilizer and a finite-dimensional vector law on the whole metaplectic group, all cusps included. Write the matrix as g=[[a,b],[c,dγ]] to distinguish its entry dγ from the characteristic difference d. On the stabilizer write (α,β)g=(α+k,β+l), (γ,δ)g=(γ+m,δ+n). The exact scalar factor is ν_eta(g)⁻³√(cτ+dγ)(−1)^(k+l+m+n) exp(πiC_g), where C_g=−d²(gτ−τ)−c((d+k−m)τ+e₀+l−n)²/(cτ+dγ)+(k−m)²τ+2(k−m)(dτ+e₀), proved independent of τ. For a matrix entry from a characteristic tuple A to its reduced image B, define integers k,l,m,n by (α_A,β_A)g=(α_B+k,β_B+l) and (γ_A,δ_A)g=(γ_B+m,δ_B+n). Write the unreduced transformed differences as d′τ+e′, the B-differences as d_Bτ+e_B, K=d′−d_B and L=e′−e_B. The entry is ν_eta(g)⁻³(−1)^(k+l+m+n)exp(πi[−d_A²(gτ)−c(d′τ+e′)²/(cτ+dγ)+K²τ+2K(d_Bτ+e_B)+d_B²τ]); it is zero off the characteristic permutation. The exponential is independent of τ, and the common factor √(cτ+dγ) is outside the matrix. Its nonholomorphic part and xi-image are finite unary-theta combinations from 6.1–6.2. (Zwegers2002, Theorem 1.11, lines 734–805; Theorem 1.16, lines 835–849; Zagier2009 lines 340–347; Zwegers2002 line 734.)
+Construct torsion Lerch completions as follows. For rational α,β,γ,δ with (α,β) and (γ,δ) nonzero modulo ℤ², put u=ατ+β, v=γτ+δ and d=α−γ, e₀=β−δ. Set H=exp(−πid²τ)μHat(u,v;τ). Its finite characteristic orbit gives scalar multiplier laws on the stabilizer and a finite-dimensional vector law on the whole metaplectic group, all cusps included. Write the matrix as g=[[a,b],[c,dγ]] to distinguish its entry dγ from the characteristic difference d. On the stabilizer write (α,β)g=(α+k,β+l), (γ,δ)g=(γ+m,δ+n). The exact scalar factor is ν_eta(g)⁻³√(cτ+dγ)(−1)^(k+l+m+n) exp(πiC_g), where C_g=−d²(gτ−τ)−c((d+k−m)τ+e₀+l−n)²/(cτ+dγ)+(k−m)²τ+2(k−m)(dτ+e₀), proved independent of τ. For a matrix entry from a characteristic tuple A to its reduced image B, define integers k,l,m,n by (α_A,β_A)g=(α_B+k,β_B+l) and (γ_A,δ_A)g=(γ_B+m,δ_B+n). Write the unreduced transformed differences as d′τ+e′, the B-differences as d_Bτ+e_B, K=d′−d_B and L=e′−e_B. The entry is ν_eta(g)⁻³(−1)^(k+l+m+n)exp(πi[−d_A²(gτ)−c(d′τ+e′)²/(cτ+dγ)+K²τ+2K(d_Bτ+e_B)+d_B²τ]); it is zero off the characteristic permutation. The exponential is independent of τ, and the common factor √(cτ+dγ) is outside the matrix. Its nonholomorphic part and xi-image are finite unary-theta combinations from 6.1–6.2. (Zwegers2002, Theorem 1.11; Theorem 1.16; Zagier2009 §2, p. 986–07.)
 
 The public laws are:
 
@@ -954,7 +1012,7 @@ g₀,₀=0 by ν↦−ν, whereas g₁/₆,₀ begins (1/6)exp(πiτ/36). The op
 
 ### 7.1 negative-cone and isotropic-boundary data
 
-Define negative-cone and isotropic-boundary data as follows. Let r≥1 and let A be an integral symmetric nonsingular r×r matrix with exactly one negative eigenvalue. Put Q(x)=xᵀAx/2 and B(x,y)=xᵀAy, and fix c₀ with Q(c₀)<0. A cone datum is either a real c with Q(c)<0 and B(c,c₀)<0, or a primitive integral c with Q(c)=0 and B(c,c₀)<0. Set R(c)=ℝʳ in the first case, and R(c)={a:B(c,a)∉ℤ} in the second. Positive rescaling of negative data and simultaneous integral isometry transport preserve admissibility; primitive boundary representatives are transported as integral vectors. (Zwegers2002, Definition 2.1 and preceding domains, pp. 25–27, lines 1275–1347; Zwegers2002 line 1275.)
+Define negative-cone and isotropic-boundary data as follows. Let r≥1 and let A be an integral symmetric nonsingular r×r matrix with exactly one negative eigenvalue. Put Q(x)=xᵀAx/2 and B(x,y)=xᵀAy, and fix c₀ with Q(c₀)<0. A cone datum is either a real c with Q(c)<0 and B(c,c₀)<0, or a primitive integral c with Q(c)=0 and B(c,c₀)<0. Set R(c)=ℝʳ in the first case, and R(c)={a:B(c,a)∉ℤ} in the second. Positive rescaling of negative data and simultaneous integral isometry transport preserve admissibility; primitive boundary representatives are transported as integral vectors. (Zwegers2002, Definition 2.1 and preceding domains, pp. 25–27.)
 
 The public laws are:
 
@@ -976,7 +1034,7 @@ For the proof, use the signature to identify the two negative components through
 
 ### 7.2 the ordered indefinite theta kernel
 
-Define the ordered indefinite theta kernel as follows. For ordered cone data c₁,c₂, τ∈ℍ, a∈R(c₁)∩R(c₂), b∈ℝʳ, define ρ_c(ν;τ)=E(B(c,ν)√y/√(−Q(c))) for negative c and sgn(B(c,ν)) for boundary c. Put Θ^(c₁,c₂)_(a,b)=Σ_(ν∈a+ℤʳ)(ρ_c₁−ρ_c₂)(ν;τ)e(Q(ν)τ+B(ν,b)). Also define Θ_A(z;τ)=exp(−2πiQ(a)τ−2πiB(a,b))Θ_(a,b) for z=aτ+b, a,b real. These are analytic sums on the stated domain, not uncompleted divergent lattice series. (Zwegers2002, Definition 2.1, pp. 26–27, lines 1311–1347; Zwegers2002 line 1311.)
+Define the ordered indefinite theta kernel as follows. For ordered cone data c₁,c₂, τ∈ℍ, a∈R(c₁)∩R(c₂), b∈ℝʳ, define ρ_c(ν;τ)=E(B(c,ν)√y/√(−Q(c))) for negative c and sgn(B(c,ν)) for boundary c. Put Θ^(c₁,c₂)_(a,b)=Σ_(ν∈a+ℤʳ)(ρ_c₁−ρ_c₂)(ν;τ)e(Q(ν)τ+B(ν,b)). Also define Θ_A(z;τ)=exp(−2πiQ(a)τ−2πiB(a,b))Θ_(a,b) for z=aτ+b, a,b real. These are analytic sums on the stated domain, not uncompleted divergent lattice series. (Zwegers2002, Definition 2.1, pp. 26–27.)
 
 The public laws are:
 
@@ -997,7 +1055,7 @@ For the proof, define the native sum of the displayed kernel. Reindexing and poi
 
 ### 7.3 convergence through the isotropic boundary
 
-Prove convergence through the isotropic boundary with the following hypotheses. The series in 7.2 is absolutely convergent on its full domain, including either or both primitive isotropic boundary data. On compact subsets staying inside that domain it has a summable majorant for the derivatives needed in τ and negative cone variables. For Q(c)<0 the form Q_c(ν)=Q(ν)−B(c,ν)²/(2Q(c)) is positive definite. For independent c₁,c₂ with Q(c₁)<0 and Q(c₂)<0 in the chosen component, Q⁺=Q+B(c₁,c₂)B(c₁,·)B(c₂,·)/(4Q(c₁)Q(c₂)−B(c₁,c₂)²) is positive definite. Boundary limits from negative vectors hold locally on the admissible characteristic domain. (Zwegers2002, Proposition 2.4, Lemmas 2.5–2.6, pp. 27–32, lines 1351–1632; Proposition 2.7(5), boundary limits; Zwegers2002 line 1351.)
+Prove convergence through the isotropic boundary with the following hypotheses. The series in 7.2 is absolutely convergent on its full domain, including either or both primitive isotropic boundary data. On compact subsets staying inside that domain it has a summable majorant for the derivatives needed in τ and negative cone variables. For Q(c)<0 the form Q_c(ν)=Q(ν)−B(c,ν)²/(2Q(c)) is positive definite. For independent c₁,c₂ with Q(c₁)<0 and Q(c₂)<0 in the chosen component, Q⁺=Q+B(c₁,c₂)B(c₁,·)B(c₂,·)/(4Q(c₁)Q(c₂)−B(c₁,c₂)²) is positive definite. Boundary limits from negative vectors hold locally on the admissible characteristic domain. (Zwegers2002, Proposition 2.4, Lemmas 2.5–2.6, pp. 27–32; Proposition 2.7(5), boundary limits.)
 
 The public laws are:
 
@@ -1018,7 +1076,7 @@ For the proof, split E into its sign term minus its β-tail. Positive definitene
 
 ### 7.4 characteristic transformation laws
 
-Prove characteristic transformation laws with the following hypotheses. For λ∈ℤʳ and μ∈A⁻¹ℤʳ, Θ_(a+λ,b)=Θ_(a,b), Θ_(a,b+μ)=e(B(a,μ))Θ_(a,b), and Θ_(−a,−b)=−Θ_(a,b). Write v=A⁻¹diag(A). Then Θ_(a,b)(τ+1)=exp(−2πiQ(a)−πiB(v,a))Θ_(a,a+b+v/2)(τ). If both a and b belong to R(c₁)∩R(c₂), Θ_(a,b)(−1/τ)=i(−iτ)^(r/2)e(B(a,b))/√(−det A)·Σ_(p∈A⁻¹ℤʳ/ℤʳ)Θ_(b+p,−a)(τ). These laws retain the diagonal correction for odd A. (Zwegers2002, Proposition 2.7 and Corollary 2.9, pp. 32–42, especially lines 2308–2317; Zwegers2002 line 2308.)
+Prove characteristic transformation laws with the following hypotheses. For λ∈ℤʳ and μ∈A⁻¹ℤʳ, Θ_(a+λ,b)=Θ_(a,b), Θ_(a,b+μ)=e(B(a,μ))Θ_(a,b), and Θ_(−a,−b)=−Θ_(a,b). Write v=A⁻¹diag(A). Then Θ_(a,b)(τ+1)=exp(−2πiQ(a)−πiB(v,a))Θ_(a,a+b+v/2)(τ). If both a and b belong to R(c₁)∩R(c₂), Θ_(a,b)(−1/τ)=i(−iτ)^(r/2)e(B(a,b))/√(−det A)·Σ_(p∈A⁻¹ℤʳ/ℤʳ)Θ_(b+p,−a)(τ). These laws retain the diagonal correction for odd A. (Zwegers2002, Proposition 2.7 and Corollary 2.9, pp. 32–42.)
 
 The public laws are:
 
@@ -1039,7 +1097,7 @@ For the proof, reindex for shifts and use nᵀAn≡diag(A)·n modulo 2 for T. Fo
 
 ### 7.5 finite orthogonal factorization of corrections
 
-Prove finite orthogonal factorization of corrections with the following hypotheses. For any integral c with Q(c)<0, split a+ℤʳ into cosets μ₀+ξ+nc, where ξ∈c⊥∩ℤʳ and 0≤B(c,μ₀)/(2Q(c))<1. There are finitely many representatives μ₀ modulo ℤc+(c⊥∩ℤʳ). The signed β-correction Σ_(ν∈a+ℤʳ)sgn(B(c,ν))β(B(c,ν)²y/(−Q(c)))e(Q(ν)τ+B(ν,b)) equals −Σ_(μ₀)C(B(c,μ₀)/(2Q(c)),−B(c,b);−2Q(c)τ)·Σ_(ξ∈μ₀⊥+(c⊥∩ℤʳ))e(Q(ξ)τ+B(ξ,b⊥)), where w⊥=w−B(c,w)c/(2Q(c)). The result is independent of the chosen representatives. Zwegers states the proposition for primitive c; the finite-index decomposition and orthogonal regrouping below need only Q(c)≠0, and correction nonprimitive witnesses the nonprimitive case. (Zwegers2002, Proposition 4.3, pp. 66–67, lines 3603–3693; Zwegers2002 line 3603.)
+Prove finite orthogonal factorization of corrections with the following hypotheses. For any integral c with Q(c)<0, split a+ℤʳ into cosets μ₀+ξ+nc, where ξ∈c⊥∩ℤʳ and 0≤B(c,μ₀)/(2Q(c))<1. There are finitely many representatives μ₀ modulo ℤc+(c⊥∩ℤʳ). The signed β-correction Σ_(ν∈a+ℤʳ)sgn(B(c,ν))β(B(c,ν)²y/(−Q(c)))e(Q(ν)τ+B(ν,b)) equals −Σ_(μ₀)C(B(c,μ₀)/(2Q(c)),−B(c,b);−2Q(c)τ)·Σ_(ξ∈μ₀⊥+(c⊥∩ℤʳ))e(Q(ξ)τ+B(ξ,b⊥)), where w⊥=w−B(c,w)c/(2Q(c)). The result is independent of the chosen representatives. Zwegers states the proposition for primitive c; the finite-index decomposition and orthogonal regrouping below need only Q(c)≠0, and correction nonprimitive witnesses the nonprimitive case. (Zwegers2002, Proposition 4.3, pp. 66–67.)
 
 The public laws are:
 
@@ -1069,7 +1127,7 @@ For A=[[0,1],[1,0]], choose the cone containing (1,−1). Boundary vectors (1,0)
 
 ### 8.1 real-analytic modular spaces
 
-Define real-analytic modular spaces as follows. For a finite-index subgroup Γ of Mp₂(ℤ), a finite-dimensional complex representation ρ and k∈(1/2)ℤ, define the space A_k(Γ,ρ) of real-analytic functions F:ℍ→V with F(γτ)=φγ(τ)^(2k)ρ(γ)F(τ). Define exponential cusp growth by requiring each normalized slash F|_k δ to be O(exp(Cy)), uniformly over a cusp period, for every rational cusp δ∞. For arbitrary ρ the cusp slash is φδ(τ)^(−2k)F(δτ), with the representation transported to δ⁻¹Γδ; it does not evaluate ρ on δ outside its domain. When ρ extends to Mp₂(ℤ), applying the additional constant factor ρ(δ)⁻¹ gives an equivalent growth condition. Define weakly holomorphic, holomorphic and cusp subspaces by holomorphy on ℍ and finite principal parts, nonnegative exponents and vanishing constant terms in the corresponding cusp expansions. Scalar multiplier spaces are the one-dimensional instances; conjugate representations are always allowed and duals are identified only with an invariant Hermitian form. (BruinierFunke2003, §3, pp. 8–10, lines 366–374 and 461–470; Zagier2009 §5, lines 640–677; BruinierFunke2003 line 366.)
+Define real-analytic modular spaces as follows. For a finite-index subgroup Γ of Mp₂(ℤ), a finite-dimensional complex representation ρ and k∈(1/2)ℤ, define the space A_k(Γ,ρ) of real-analytic functions F:ℍ→V with F(γτ)=φγ(τ)^(2k)ρ(γ)F(τ). Define exponential cusp growth by requiring each normalized slash F|_k δ to be O(exp(Cy)), uniformly over a cusp period, for every rational cusp δ∞. For arbitrary ρ the cusp slash is φδ(τ)^(−2k)F(δτ), with the representation transported to δ⁻¹Γδ; it does not evaluate ρ on δ outside its domain. When ρ extends to Mp₂(ℤ), applying the additional constant factor ρ(δ)⁻¹ gives an equivalent growth condition. Define weakly holomorphic, holomorphic and cusp subspaces by holomorphy on ℍ and finite principal parts, nonnegative exponents and vanishing constant terms in the corresponding cusp expansions. Scalar multiplier spaces are the one-dimensional instances; conjugate representations are always allowed and duals are identified only with an invariant Hermitian form. (BruinierFunke2003, §3, pp. 8–10; Zagier2009 §5.)
 
 The public laws are:
 
@@ -1093,7 +1151,7 @@ For the proof, use the imported cover and native representations; define subspac
 
 ### 8.2 holomorphic-weight differential operators
 
-Define holomorphic-weight differential operators as follows. For C² functions on ℍ put ∂τ=(∂x−i∂y)/2, R_k=2i∂τ+k/y and L_k=−2iy²∂barτ, using ∂barτ and ξ_k from §5.3 and the weight-k Laplacian Δ_k of AutomorphicSpectralTheory §1.16. Prove covariance R:A_k→A_(k+2), L:A_k→A_(k−2), ξ:A_k(ρ)→A_(2−k)(barρ), and Δ_k=−R_(k−2)L_k=−L_(k+2)R_k−k=−ξ_(2−k)ξ_k. In the unitary normalization Δ_unit,k=y^(k/2)Δ_k y^(−k/2)+(k/2)(1−k/2). (BruinierFunke2003, (3.1), (3.3), Proposition 3.2, lines 375–480; MetaplecticAutomorphicForms §7.49 supplies the weight-1/2 normalization comparison; BruinierFunke2003 line 375.)
+Define holomorphic-weight differential operators as follows. For C² functions on ℍ put ∂τ=(∂x−i∂y)/2, R_k=2i∂τ+k/y and L_k=−2iy²∂barτ, using ∂barτ and ξ_k from §5.3 and the weight-k Laplacian Δ_k of AutomorphicSpectralTheory §1.16. Prove covariance R:A_k→A_(k+2), L:A_k→A_(k−2), ξ:A_k(ρ)→A_(2−k)(barρ), and Δ_k=−R_(k−2)L_k=−L_(k+2)R_k−k=−ξ_(2−k)ξ_k. In the unitary normalization Δ_unit,k=y^(k/2)Δ_k y^(−k/2)+(k/2)(1−k/2). (BruinierFunke2003, (3.1), (3.3), Proposition 3.2; MetaplecticAutomorphicForms §7.49 supplies the weight-1/2 normalization comparison.)
 
 The public laws are:
 
@@ -1116,7 +1174,7 @@ For the proof, expand the real partial derivatives and use the chain rule for M�
 
 ### 8.3 harmonic weak Maass spaces
 
-Define harmonic weak Maass spaces as follows. Define H_k(Γ,ρ) as the C² functions obeying 8.1’s modular equation and at most exponential growth at every cusp, killed by 8.2’s Δ_k. Define H_k⁺ as the inverse image of cusp forms under ξ_k. Use C² as the construction predicate; prove real analyticity from analytic elliptic regularity. Weakly holomorphic forms embed in H_k, and H_k⁺ is specified by its actual shadow, not by a cusp bound at infinity alone. (BruinierFunke2003, §3 definition and regularity observation, lines 366–383; H⁺ definition lines 487–501; BruinierFunke2003 line 366.)
+Define harmonic weak Maass spaces as follows. Define H_k(Γ,ρ) as the C² functions obeying 8.1’s modular equation and at most exponential growth at every cusp, killed by 8.2’s Δ_k. Define H_k⁺ as the inverse image of cusp forms under ξ_k. Use C² as the construction predicate; prove real analyticity from analytic elliptic regularity. Weakly holomorphic forms embed in H_k, and H_k⁺ is specified by its actual shadow, not by a cusp bound at infinity alone. (BruinierFunke2003, §3 definition and regularity observation, pp. 8–9; H⁺ definition, p. 11.)
 
 The public laws are:
 
@@ -1137,9 +1195,9 @@ For the proof, use the native C² calculus and the imported transformation equat
 
 ### 8.4 the branch-fixed scalar Fourier kernel
 
-Construct the branch-fixed scalar Fourier kernel as follows. For real k and real w≠0 define H_k(w)=exp(−w)Γ(1−k,−2w), using the upper-bank branch of the incomplete gamma integral. For w<0 this is the real integral from −2w to ∞. For w>0, integrate exp(−t)t^(−k) from −2w along the upper side of the negative axis, around an upper semicircle avoiding zero, and then along the positive axis to ∞; homotopy makes the value independent of the semicircle radius. Prove H solves b″−b+(k/w)(b′+b)=0 and is independent of exp(−w). At k≠1 the zero modes are 1,y^(1−k); at k=1 they are 1,log y. (BruinierFunke2003, §3, pp. 9–10, lines 395–423; BruinierFunke2003 line 395.)
+Construct the branch-fixed scalar Fourier kernel as follows. For real k and real w≠0 define H_k(w)=exp(−w)Γ(1−k,−2w), using the upper-bank branch of the incomplete gamma integral. For w<0 this is the real integral from −2w to ∞. For w>0, integrate exp(−t)t^(−k) from −2w along the upper side of the negative axis, around an upper semicircle avoiding zero, and then along the positive axis to ∞; homotopy makes the value independent of the semicircle radius. Prove H solves b″−b+(k/w)(b′+b)=0 and is independent of exp(−w). At k≠1 the zero modes are 1,y^(1−k); at k=1 they are 1,log y. (BruinierFunke2003, §3, pp. 9–10.)
 
-Prove that for real k<1 and w<0, H_k(w)=exp(−w)·(Real.Gamma(1−k)−`TauCeti.lowerIncompleteGamma`(1−k)(−2w)), coerced to ℂ. Splitting the complete Euler integral at −2w identifies this range with the supplied real incomplete-gamma API; the contour construction retains every real weight and both half-lines (BruinierFunke2003, §3, p. 9, BruinierFunke2003 line 404; pinned `lowerIncompleteGamma_eq_integral` and `Real.Gamma_eq_integral`).
+Prove that for real k<1 and w<0, H_k(w)=exp(−w)·(Real.Gamma(1−k)−`TauCeti.lowerIncompleteGamma`(1−k)(−2w)), coerced to ℂ. Splitting the complete Euler integral at −2w identifies this range with the supplied real incomplete-gamma API; the contour construction retains every real weight and both half-lines (BruinierFunke2003, §3, p. 9; pinned `lowerIncompleteGamma_eq_integral` and `Real.Gamma_eq_integral`).
 
 The public laws are:
 
@@ -1160,9 +1218,7 @@ For the proof, obtain the k<1, w<0 range from the supplied real incomplete-gamma
 
 ### 8.4a Fourier expansion with general parabolic monodromy
 
-Prove Fourier expansion with general parabolic monodromy with the following hypotheses. Let V be finite dimensional over ℂ, Γ≤Mp₂(ℤ) finite index, ρ:Γ→GL(V), and k∈(1/2)ℤ. At a cusp choose a positive width w with the lift (T^w,1) in the transported subgroup, and let M be its action. Choose the matrix logarithm A with exp(2πiA)=M, scalar eigenvalues λ satisfying 0≤Re(λ)<1 and the nilpotent logarithm on each generalized eigenspace. For a real-analytic harmonic cusp slash f with f(τ+w)=Mf(τ) and uniform exponential growth, write f(x+iy)=Σ_n exp(2πiB_n x)v_n(y), B_n=(nI+A)/w. Prove locally uniform convergence with derivatives through order two and the matrix ODE v_n″+(k/y)v_n′+((2πk/y)B_n−4π²B_n²)v_n=0. On each generalized eigenspace of B_n with eigenvalue β, every mode is uniquely exp(−2πB_n y)a_n+K_(k,B_n)(y)b_n, where K_(k,B)(y)=exp(−2πBy)J_(k,B)(y), J_(k,B)(y)=−∫_y^∞t^(−k)exp(4πBt)dt if Re(β)<0 and J_(k,B)(y)=∫_1^y t^(−k)exp(4πBt)dt if Re(β)≥0. The negative-frequency integral converges because its exponential decay dominates all Jordan polynomials. The two resulting Fourier parts converge on every compact subset of ℍ; growth makes all sufficiently positive-frequency b_n and sufficiently negative-frequency a_n vanish. This gives normalized parts, using decay at infinity on negative frequencies and base height 1 on the remaining modes; for real β≠0, H_k(2πβy)=−(−4πβ)^(1−k)K_(k,β)(y)+δ_(β>0)H_k(2πβ)exp(−2πβ(y−1)), using §8.4’s branch. At β=0 and k≠1, y^(1−k)=(1−k)K_(k,0)(y)+1. For holomorphic slashes b_n=0 and exp(2πiB_nτ) has polynomial τ-factors on Jordan blocks. Finite principal parts, holomorphy and vanishing at a cusp mean respectively finitely many exponents with negative real part, none with negative real part, and convergence to zero; polynomial factors on the Re(exponent)=0 boundary must satisfy the stated boundedness or vanishing condition. No unitary or semisimplicity hypothesis is imposed. At k=1 the integral at B_n=0 is log y; no k=1 surjectivity is asserted. (KnoppMason2009, arXiv v1 §2.2, Lemma 2.1, Theorem 2.2 and Lemma 2.3, pp. 4–6, lines 188–241, for holomorphic logarithmic expansions; harmonic extension by the displayed ODE from §8.2 and reduction of order as in BruinierFunke2003 lines 395–423.)
-
-A source locator is KnoppMason2009 line 188.
+Prove Fourier expansion with general parabolic monodromy with the following hypotheses. Let V be finite dimensional over ℂ, Γ≤Mp₂(ℤ) finite index, ρ:Γ→GL(V), and k∈(1/2)ℤ. At a cusp choose a positive width w with the lift (T^w,1) in the transported subgroup, and let M be its action. Choose the matrix logarithm A with exp(2πiA)=M, scalar eigenvalues λ satisfying 0≤Re(λ)<1 and the nilpotent logarithm on each generalized eigenspace. For a real-analytic harmonic cusp slash f with f(τ+w)=Mf(τ) and uniform exponential growth, write f(x+iy)=Σ_n exp(2πiB_n x)v_n(y), B_n=(nI+A)/w. Prove locally uniform convergence with derivatives through order two and the matrix ODE v_n″+(k/y)v_n′+((2πk/y)B_n−4π²B_n²)v_n=0. On each generalized eigenspace of B_n with eigenvalue β, every mode is uniquely exp(−2πB_n y)a_n+K_(k,B_n)(y)b_n, where K_(k,B)(y)=exp(−2πBy)J_(k,B)(y), J_(k,B)(y)=−∫_y^∞t^(−k)exp(4πBt)dt if Re(β)<0 and J_(k,B)(y)=∫_1^y t^(−k)exp(4πBt)dt if Re(β)≥0. The negative-frequency integral converges because its exponential decay dominates all Jordan polynomials. The two resulting Fourier parts converge on every compact subset of ℍ; growth makes all sufficiently positive-frequency b_n and sufficiently negative-frequency a_n vanish. This gives normalized parts, using decay at infinity on negative frequencies and base height 1 on the remaining modes; for real β≠0, H_k(2πβy)=−(−4πβ)^(1−k)K_(k,β)(y)+δ_(β>0)H_k(2πβ)exp(−2πβ(y−1)), using §8.4’s branch. At β=0 and k≠1, y^(1−k)=(1−k)K_(k,0)(y)+1. For holomorphic slashes b_n=0 and exp(2πiB_nτ) has polynomial τ-factors on Jordan blocks. Finite principal parts, holomorphy and vanishing at a cusp mean respectively finitely many exponents with negative real part, none with negative real part, and convergence to zero; polynomial factors on the Re(exponent)=0 boundary must satisfy the stated boundedness or vanishing condition. No unitary or semisimplicity hypothesis is imposed. At k=1 the integral at B_n=0 is log y; no k=1 surjectivity is asserted. (KnoppMason2009, arXiv v1 §2.2, Lemma 2.1, Theorem 2.2 and Lemma 2.3, pp. 4–6, for holomorphic logarithmic expansions; harmonic extension by the displayed ODE from §8.2 and reduction of order as in BruinierFunke2003 §3, p. 9.)
 
 The public laws are:
 
@@ -1186,9 +1242,9 @@ For the proof, use the Jordan logarithm to make the x-dependence periodic. Fouri
 
 ### 8.5 Weil Fourier parts and the xi kernel
 
-Prove Weil Fourier parts and the xi kernel with the following hypotheses. For every nondegenerate even integral lattice L, every k∈(1/2)ℤ with k≠1, every finite-index Γ≤Mp₂(ℤ), and F∈H_k(Γ,ρ_L), each cusp expansion decomposes uniquely into F⁺+F⁻ using exp(−w), H_k(w), and the constant pair 1,y^(1−k). At infinity for the full group, n∈ℤ+Q(h), h∈L∨/L, F⁺=Σ a⁺(h,n)e(nτ)e_h and F⁻=Σ_h[a⁻(h,0)y^(1−k)+Σ_(n≠0)a⁻(h,n)H_k(2πny)e(nx)]e_h. Only finitely many negative a⁺ and positive a⁻ occur. ξ_k maps H onto a subspace of M!_(2−k)(Γ,ρ_(L−)); its kernel is exactly M!_k. On H⁺ the n≥0 nonholomorphic coefficients vanish at each cusp, and ξ is cuspidal. (BruinierFunke2003, (3.2), Lemmas 3.1, 3.3–3.4, Proposition 3.2, H⁺ definition, pp. 9–11, lines 384–515; ambient dimension assumption §2 line 190; BruinierFunke2003 line 384.)
+Prove Weil Fourier parts and the xi kernel with the following hypotheses. For every nondegenerate even integral lattice L, every k∈(1/2)ℤ with k≠1, every finite-index Γ≤Mp₂(ℤ), and F∈H_k(Γ,ρ_L), each cusp expansion decomposes uniquely into F⁺+F⁻ using exp(−w), H_k(w), and the constant pair 1,y^(1−k). At infinity for the full group, n∈ℤ+Q(h), h∈L∨/L, F⁺=Σ a⁺(h,n)e(nτ)e_h and F⁻=Σ_h[a⁻(h,0)y^(1−k)+Σ_(n≠0)a⁻(h,n)H_k(2πny)e(nx)]e_h. Only finitely many negative a⁺ and positive a⁻ occur. ξ_k maps H onto a subspace of M!_(2−k)(Γ,ρ_(L−)); its kernel is exactly M!_k. On H⁺ the n≥0 nonholomorphic coefficients vanish at each cusp, and ξ is cuspidal. (BruinierFunke2003, (3.2), Lemmas 3.1, 3.3–3.4, Proposition 3.2, H⁺ definition, pp. 9–11; ambient dimension assumption §2, p. 5.)
 
-For the full group the Fourier and kernel assertions are BruinierFunke2003 (3.2) and Proposition 3.2; the finite-index assertions are proved here by the cusp-width and finite-order translation argument of §8.4a. The source fixes full-group notation at BruinierFunke2003 line 383.
+For the full group the Fourier and kernel assertions are BruinierFunke2003 (3.2) and Proposition 3.2; the finite-index assertions are proved here by the cusp-width and finite-order translation argument of §8.4a. The source fixes full-group notation in BruinierFunke2003 §3, p. 9.
 
 The public laws are:
 
@@ -1203,7 +1259,7 @@ The public laws are:
 - For n≠0 its coefficient at e(−nτ)e_h is −conj(a⁻(h,n))conj((−4πn)^(1−k)), with the upper-bank branch of 8.4. Reindex h in the conjugate Weil module.
 - Let σ=signature(L). If Z=(−I,i)∈Γ, then F_h=exp(πi(k−σ/2))F_(−h). If (I,−1)∈Γ and 2k is not congruent to σ modulo 2, H_k is zero. No central-parity restriction is imposed when the corresponding central element is absent from Γ.
 
-For the proof, diagonalize the finite-order cusp translation supplied by the Weil representation and recover coefficients by period integration. The harmonic equation gives 8.4’s scalar ODE. Growth and the two asymptotics cut off the forbidden tails. Apply L and conjugate to compute ξ; the constant and nonzero modes prove kernel equality and the cusp-shadow characterization. Transport every step to each cusp. The coefficient bounds follow from the modular small-y bound and circle integration, as in Lemmas 3.3–3.4, lines 503–515. Bruinier–Funke §2 line 190 assumes ambient dimension at least 3; first add two even unimodular hyperbolic planes and transport the unchanged discriminant representation to justify all smaller ranks, including rank zero.
+For the proof, diagonalize the finite-order cusp translation supplied by the Weil representation and recover coefficients by period integration. The harmonic equation gives 8.4’s scalar ODE. Growth and the two asymptotics cut off the forbidden tails. Apply L and conjugate to compute ξ; the constant and nonzero modes prove kernel equality and the cusp-shadow characterization. Transport every step to each cusp. The coefficient bounds follow from the modular small-y bound and circle integration, as in Lemmas 3.3–3.4. Bruinier–Funke §2 assumes ambient dimension at least 3; first add two even unimodular hyperbolic planes and transport the unchanged discriminant representation to justify all smaller ranks, including rank zero.
 
 *Needs:* §8.3; §8.4; §8.4a; TauCetiRoadmap.MetaplecticAutomorphicForms §4.7; TauCetiRoadmap.IntegralLattices §§0G, 1G–1H.
 
@@ -1217,18 +1273,18 @@ For the proof, diagonalize the finite-order cusp translation supplied by the Wei
 
 ### 8.6 surjectivity and exact sequences
 
-Prove surjectivity and exact sequences with the following hypotheses. In the full Weil-representation setting of 8.5, ξ_k is surjective onto M!_(2−k)(Γ,ρ_(L−)). The sequences 0→M!_k→H_k→M!_(2−k)→0 and 0→M!_k→H_k⁺→S_(2−k)→0 are exact as real vector spaces, or as complex spaces after conjugating the last term. This holds for every finite-index Γ and k≠1; it is not a surjectivity assertion for an arbitrary representation. (BruinierFunke2003, Theorem 3.7 and Corollary 3.8, pp. 13–15, lines 626–699; BruinierFunke2003 line 626.)
+Prove surjectivity and exact sequences with the following hypotheses. In the full Weil-representation setting of 8.5, ξ_k is surjective onto M!_(2−k)(Γ,ρ_(L−)). The sequences 0→M!_k→H_k→M!_(2−k)→0 and 0→M!_k→H_k⁺→S_(2−k)→0 are exact as real vector spaces, or as complex spaces after conjugating the last term. This holds for every finite-index Γ and k≠1; it is not a surjectivity assertion for an arbitrary representation. (BruinierFunke2003, Theorem 3.7 and Corollary 3.8, pp. 13–15.)
 
-For the full group these are BruinierFunke2003 Theorem 3.7 and Corollary 3.8. The arbitrary finite-index case is proved here by descent from a normal torsion-free subgroup of finite index and averaging over the finite quotient, following the source’s subgroup construction and full-group descent (BruinierFunke2003 lines 663–696).
+For the full group these are BruinierFunke2003 Theorem 3.7 and Corollary 3.8. The arbitrary finite-index case is proved here by descent from a normal torsion-free subgroup of finite index and averaging over the finite quotient, following the source’s subgroup construction and full-group descent (BruinierFunke2003, proof of Theorem 3.7, pp. 14–15).
 
 The public laws are:
 
 - Every stated weakly holomorphic Weil form has a harmonic preimage.
 - The two displayed exact sequences with the actual inclusion and ξ maps.
 
-For the proof, pass to a normal torsion-free finite-index subgroup. To solve ∂bar F=(i/2)y^(−k)conj(g)dbarτ with pole bounds, construct local primitives of y^(−k)conj(g) at each cusp from 8.4’s Fourier kernels, multiply them by cutoffs and subtract; the remaining forcing is compactly supported. The vector-bundle vanishing contract gives H¹(E(nD))=0 for a large multiple nD of the cusp divisor, and ComplexKahlerGeometry K2’s Dolbeault comparison turns this into a smooth global solution of ∂̄ for that forcing; verify here that the sum keeps the original cusp growth. The factor i/2 is fixed by 8.2’s xi normalization. Holomorphy of g implies ΔF=0. Average over the finite quotient to descend; restrict to inverse images of cusp forms for the second sequence. ModularForms 10B supplies the line-bundle foundation, ComplexKahlerGeometry K2 and K5b.1 the vector-bundle Dolbeault comparison and Serre duality, and the recorded Part II contract the vanishing of high twists.
+For the proof, pass to a normal torsion-free finite-index subgroup. To solve ∂bar F=(i/2)y^(−k)conj(g)dbarτ with pole bounds, construct local primitives of y^(−k)conj(g) at each cusp from 8.4’s Fourier kernels, multiply them by cutoffs and subtract; the remaining forcing is compactly supported. ModularForms §10E gives H¹(E(nD))=0 for a large multiple nD of the cusp divisor, and ComplexKahlerGeometry K2’s Dolbeault comparison turns this into a smooth global solution of ∂̄ for that forcing; verify here that the sum keeps the original cusp growth. The factor i/2 is fixed by 8.2’s xi normalization. Holomorphy of g implies ΔF=0. Average over the finite quotient to descend; restrict to inverse images of cusp forms for the second sequence. ModularForms 10B supplies the line-bundle foundation, ComplexKahlerGeometry K2 and K5b.1 the vector-bundle Dolbeault comparison and Serre duality, and ModularForms §10E the vanishing of high twists.
 
-*Needs:* §8.5; §8.4; TauCetiRoadmap.ModularForms Layer 10B; TauCetiRoadmap.ComplexKahlerGeometry K2, K5b.1; `gap:vector-bundle-dolbeault`.
+*Needs:* §8.5; §8.4; TauCetiRoadmap.ModularForms Layer 10B; TauCetiRoadmap.ComplexKahlerGeometry K2, K5b.1; TauCetiRoadmap.ModularForms §10E.
 
 **Checks.**
 
@@ -1237,7 +1293,7 @@ For the proof, pass to a normal torsion-free finite-index subgroup. To solve ∂
 
 ### 8.7 mock forms with specified completions
 
-Define mock forms with specified completions as follows. A mock modular form is a holomorphic part h with a specified normalized nonholomorphic Fourier correction F⁻ such that F=h+F⁻ belongs to H_k(Γ,ρ); its shadow is ξ_k F, required to be holomorphic at every cusp in the standard mock space. The full space H_k, with weakly holomorphic shadows that may have cusp poles, remains a separate harmonic Maass space. Include the completion and its cusp-coordinate normalization in the object, rather than asserting a choice-free shadow for an arbitrary holomorphic function. For general ρ use the conjugate representation; with an invariant Hermitian structure identify it with the dual. Supply the scalar and vector, subgroup restriction, direct sum and intertwining-map APIs. On finite Weil modules at k≠1 use §8.5’s gamma and power normalization; at k=1 and on general cusp monodromy use §8.4a’s decaying-negative-frequency and height-one normalization. (Zagier2009, §5, pp. 986–12–14, lines 640–735; BruinierFunke2003 (3.2), lines 423–438; Zagier2009 line 640.)
+Define mock forms with specified completions as follows. A mock modular form is a holomorphic part h with a specified normalized nonholomorphic Fourier correction F⁻ such that F=h+F⁻ belongs to H_k(Γ,ρ); its shadow is ξ_k F, required to be holomorphic at every cusp in the standard mock space. The full space H_k, with weakly holomorphic shadows that may have cusp poles, remains a separate harmonic Maass space. Include the completion and its cusp-coordinate normalization in the object, rather than asserting a choice-free shadow for an arbitrary holomorphic function. For general ρ use the conjugate representation; with an invariant Hermitian structure identify it with the dual. Supply the scalar and vector, subgroup restriction, direct sum and intertwining-map APIs. On finite Weil modules at k≠1 use §8.5’s gamma and power normalization; at k=1 and on general cusp monodromy use §8.4a’s decaying-negative-frequency and height-one normalization. (Zagier2009, §5, pp. 986–12–14; BruinierFunke2003 (3.2).)
 
 The public laws are:
 
@@ -1248,7 +1304,7 @@ The public laws are:
 - Intertwining maps transport h, completion and the corresponding conjugate shadow.
 - For cusp shadow g, F⁻(τ)=−(2i)⁻¹∫_(−conj τ)^(i∞)conj(g(−conj z))((z+τ)/(2i))^(−k)dz, with branches fixed by the vertical ray.
 
-For the zero-frequency shadow g₀ in a translation-fixed cusp component, prove at k≠1 the Weil correction is conj(g₀)y^(1−k)/(1−k), whereas the height-one correction is conj(g₀)(y^(1−k)−1)/(1−k); at k=1 the height-one correction is conj(g₀)log y. Each has ξ-image g₀. The Weil correction minus the height-one correction is the holomorphic constant conj(g₀)/(1−k), so changing to height-one normalization adds that constant to h and leaves h+F⁻ unchanged. This concerns the actual zero eigenspace; nontrivial Jordan blocks use the matrix primitive of §8.4a. The law follows by differentiating these zero modes with §8.2’s ξ normalization (BruinierFunke2003 lines 396–438 for k≠1; the k=1 case is the direct logarithmic derivative).
+For the zero-frequency shadow g₀ in a translation-fixed cusp component, prove at k≠1 the Weil correction is conj(g₀)y^(1−k)/(1−k), whereas the height-one correction is conj(g₀)(y^(1−k)−1)/(1−k); at k=1 the height-one correction is conj(g₀)log y. Each has ξ-image g₀. The Weil correction minus the height-one correction is the holomorphic constant conj(g₀)/(1−k), so changing to height-one normalization adds that constant to h and leaves h+F⁻ unchanged. This concerns the actual zero eigenspace; nontrivial Jordan blocks use the matrix primitive of §8.4a. The law follows by differentiating these zero modes with §8.2’s ξ normalization (BruinierFunke2003 §3, p. 9, for k≠1; the k=1 case is the direct logarithmic derivative).
 
 For the proof, use §8.5 or §8.4a with the fixed logarithm, negative-frequency decay and remaining base height to normalize the correction. The injectivity of ∂bar on the normalized nonholomorphic modes proves shadow=0 iff F⁻=0; xi-kernel equality then gives weak holomorphy of F=h. The example F=conj(j−744) at weight 0 shows why polar shadows are excluded from that assertion. For a cusp shadow, differentiate the convergent Eichler integral at its moving lower endpoint: ∂bar F⁻=(i/2)y^(−k)conj(g), hence ξF⁻=g. Match its Fourier coefficients termwise; nonzero constant shadow uses the zero-frequency correction formula instead of this cusp integral, including its logarithmic k=1 case. The integral formula’s constant and orientation are verified by this derivative calculation.
 
@@ -1267,13 +1323,13 @@ For the explicit differential expression, ξ_k(y^(1−k))=1−k and Δ_k(y^(1−
 
 ### Dependencies
 
-`gap:classical-metaplectic-model`; Mathlib `ModularForm`, `CuspForm`, `ModularForm.slash_apply`; Tau Ceti `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 7.1, 7.49; §8.4a; TauCetiRoadmap.MetaplecticAutomorphicForms §7.49; `gap:analytic-elliptic-regularity`; TauCetiRoadmap.AutomorphicSpectralTheory §1.16; §5.3; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.MetaplecticAutomorphicForms §4.7; TauCetiRoadmap.IntegralLattices §§0G, 1G–1H; TauCetiRoadmap.ModularForms Layer 10B; TauCetiRoadmap.ComplexKahlerGeometry K2, K5b.1; `gap:vector-bundle-dolbeault`; §8.2; §8.3; §8.4; Tau Ceti `TauCeti.lowerIncompleteGamma`, `TauCeti.lowerIncompleteGamma_eq_integral`, `TauCeti.hasDerivAt_lowerIncompleteGamma`, `TauCeti.tendsto_lowerIncompleteGamma_atTop`; Mathlib `Real.Gamma_eq_integral`, `Real.GammaIntegral_convergent`.
+`gap:classical-metaplectic-model`; Mathlib `ModularForm`, `CuspForm`, `ModularForm.slash_apply`; Tau Ceti `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 7.1, 7.49; §8.4a; TauCetiRoadmap.MetaplecticAutomorphicForms §7.49; `gap:analytic-elliptic-regularity`; TauCetiRoadmap.AutomorphicSpectralTheory §1.16; §5.3; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.MetaplecticAutomorphicForms §4.7; TauCetiRoadmap.IntegralLattices §§0G, 1G–1H; TauCetiRoadmap.ModularForms Layer 10B; TauCetiRoadmap.ComplexKahlerGeometry K2, K5b.1; TauCetiRoadmap.ModularForms §10E; §8.2; §8.3; §8.4; Tau Ceti `TauCeti.lowerIncompleteGamma`, `TauCeti.lowerIncompleteGamma_eq_integral`, `TauCeti.hasDerivAt_lowerIncompleteGamma`, `TauCeti.tendsto_lowerIncompleteGamma_atTop`; Mathlib `Real.Gamma_eq_integral`, `Real.GammaIntegral_convergent`.
 
 ## Layer 9: completed kernels and meromorphic Jacobi coefficients
 
 ### 9.1 classical theta-component coordinates
 
-Construct classical theta-component coordinates as follows. For m≥1 and l∈ℤ/(2m), identify θ_m,l(z;τ)=Σ_(n≡l (mod 2m))exp(πin²τ/(2m)+2πinz) with exp(πil²τ/(2m)+2πilz)jacobiTheta₂(2mz+lτ,2mτ). Transport the positive-index theta decomposition of MetaplecticAutomorphicForms §6.20 through its classical-coordinate specialization: fix integral weight k, positive index m, trivial finite multiplier, the rank-one elliptic lattice and normal Fourier convergence, and impose holomorphy and cusp growth when comparing the holomorphic subspaces. Include the finite Weil convention. (Zwegers2002, (3.1)–(3.4), pp. 49–50, lines 2673–2696; Zwegers2002 line 2673.)
+Construct classical theta-component coordinates as follows. For m≥1 and l∈ℤ/(2m), identify θ_m,l(z;τ)=Σ_(n≡l (mod 2m))exp(πin²τ/(2m)+2πinz) with exp(πil²τ/(2m)+2πilz)jacobiTheta₂(2mz+lτ,2mτ). Transport the positive-index theta decomposition of MetaplecticAutomorphicForms §6.20 through its classical-coordinate specialization: fix integral weight k, positive index m, trivial finite multiplier, the rank-one elliptic lattice and normal Fourier convergence, and impose holomorphy and cusp growth when comparing the holomorphic subspaces. Include the finite Weil convention. (Zwegers2002, (3.1)–(3.4), pp. 49–50.)
 
 The public laws are:
 
@@ -1293,7 +1349,7 @@ For the proof, write n=l+2mj and complete its exponent to the native jacobiTheta
 
 ### 9.2 meromorphic Jacobi data
 
-Define meromorphic Jacobi data as follows. For positive integral m and integral k, a meromorphic elliptic datum is a function φ(z;τ) meromorphic in z for each τ∈ℍ, with φ(z+λτ+μ;τ)=exp(−2πim(λ²τ+2λz))φ(z;τ) for every pair of integers λ,μ off its poles. Define its modular subspace by φ(z/(cτ+d);γτ)=(cτ+d)^k exp(2πimcz²/(cτ+d))φ(z;τ). Pole sets, Laurent orders and principal parts use the native meromorphic germ carrier. Poles modulo Λτ form a finite set; no regularity in τ beyond what an individual analytic corollary needs is hidden in this pointwise decomposition datum. (Zwegers2002, §3.1 conditions (E),(M), p. 49, lines 2660–2668; Theorem 3.9, line 3101; Zwegers2002 line 2660.)
+Define meromorphic Jacobi data as follows. For positive integral m and integral k, a meromorphic elliptic datum is a function φ(z;τ) meromorphic in z for each τ∈ℍ, with φ(z+λτ+μ;τ)=exp(−2πim(λ²τ+2λz))φ(z;τ) for every pair of integers λ,μ off its poles. Define its modular subspace by φ(z/(cτ+d);γτ)=(cτ+d)^k exp(2πimcz²/(cτ+d))φ(z;τ). Pole sets, Laurent orders and principal parts use the native meromorphic germ carrier. Poles modulo Λτ form a finite set; no regularity in τ beyond what an individual analytic corollary needs is hidden in this pointwise decomposition datum. (Zwegers2002, §3.1 conditions (E),(M), p. 49; Theorem 3.9, p. 57.)
 
 The public laws are:
 
@@ -1315,7 +1371,7 @@ For the proof, the elliptic multiplier is entire and never zero, so translates h
 
 ### 9.3 mixed real-analytic residues
 
-Define mixed real-analytic residues as follows. For a meromorphic germ g at u with pole order at most s≥1, and a real-analytic germ f, define Res^RA_u(fg)=(1/(s−1)!)∂_v^(s−1)[f(v)(v−u)^s g(v)] at u. Equivalently this is the coefficient of (v−u)^(−1)conj(v−u)^0 in the mixed Laurent–Taylor expansion. Prove independence of s and affine coordinate covariance of the 1-form f(v)g(v)dv, including its Jacobian factor, for the coordinate changes used by Jacobi transformations. For holomorphic f it equals the ordinary residue. (Zwegers2002, Definition 3.8, pp. 56–57, lines 3082–3099; Zwegers2002 line 3082.)
+Define mixed real-analytic residues as follows. For a meromorphic germ g at u with pole order at most s≥1, and a real-analytic germ f, define Res^RA_u(fg)=(1/(s−1)!)∂_v^(s−1)[f(v)(v−u)^s g(v)] at u. Equivalently this is the coefficient of (v−u)^(−1)conj(v−u)^0 in the mixed Laurent–Taylor expansion. Prove independence of s and affine coordinate covariance of the 1-form f(v)g(v)dv, including its Jacobian factor, for the coordinate changes used by Jacobi transformations. For holomorphic f it equals the ordinary residue. (Zwegers2002, Definition 3.8, pp. 56–57.)
 
 The public laws are:
 
@@ -1336,7 +1392,7 @@ For the proof, expand the analytic regularization and real-analytic f in mixed T
 
 ### 9.4 the completed Jacobi polar kernel
 
-Define the completed Jacobi polar kernel as follows. For m≥1, τ∈ℍ and z−u∉Λτ define f_m,u(z;τ)=Σ_(λ∈ℤ)exp(2πimλ²τ+4πimλz)/(1−e(λτ+z−u)). Define R_m,l(u;τ)=Σ_(λ≡l (mod 2m))[sgn(λ+1/2)−E((λ+2m Im(u)/y)√(y/m))]exp(−πiλ²τ/(2m)−2πiλu), and fHat=f−(1/2)Σ_l R_m,l(u)θ_m,l(z). Prove normal convergence and smoothness off the poles. As a function of z, fHat is meromorphic with residue −1/(2πi) at z=u and satisfies the index-m elliptic law. Its u-shift is fHat_(u+λτ+μ)=exp(2πim(λ²τ+2λu))fHat_u. Under γ, fHat_(u/(cτ+d))(z/(cτ+d);γτ)=(cτ+d)exp(2πimc(z²−u²)/(cτ+d))fHat_u(z;τ). (Zwegers2002, Definition 3.2, Proposition 3.3, Definition 3.4 and Proposition 3.5, pp. 51–55, lines 2745–3018; Zwegers2002 line 2745.)
+Define the completed Jacobi polar kernel as follows. For m≥1, τ∈ℍ and z−u∉Λτ define f_m,u(z;τ)=Σ_(λ∈ℤ)exp(2πimλ²τ+4πimλz)/(1−e(λτ+z−u)). Define R_m,l(u;τ)=Σ_(λ≡l (mod 2m))[sgn(λ+1/2)−E((λ+2m Im(u)/y)√(y/m))]exp(−πiλ²τ/(2m)−2πiλu), and fHat=f−(1/2)Σ_l R_m,l(u)θ_m,l(z). Prove normal convergence and smoothness off the poles. As a function of z, fHat is meromorphic with residue −1/(2πi) at z=u and satisfies the index-m elliptic law. Its u-shift is fHat_(u+λτ+μ)=exp(2πim(λ²τ+2λu))fHat_u. Under γ, fHat_(u/(cτ+d))(z/(cτ+d);γτ)=(cτ+d)exp(2πimc(z²−u²)/(cτ+d))fHat_u(z;τ). (Zwegers2002, Definition 3.2, Proposition 3.3, Definition 3.4 and Proposition 3.5, pp. 51–55.)
 
 The public laws are:
 
@@ -1357,7 +1413,7 @@ For the proof, gaussian bounds prove the f and R series convergence. Expand the 
 
 ### 9.5 meromorphic Jacobi decomposition
 
-Prove meromorphic Jacobi decomposition with the following hypotheses. For every datum φ of 9.2 and every τ∈ℍ, choose p whose parallelogram P_p=p+(0,1)τ+(0,1) has no boundary poles. Put h_l(τ)=exp(−πil²τ/(2m))∫_p^(p+1)φ(v;τ)exp(−2πilv)dv−πiΣ_(u∈P_p∩poles)Res^RA_(v=u)[R_m,l(v;τ)φ(v;τ)]. These h_l are independent of p. For z outside the poles, φ(z;τ)=Σ_(l mod 2m)h_l(τ)θ_m,l(z;τ)−2πiΣ_(u mod Λτ)Res^RA_(v=u)[fHat_m,v(z;τ)φ(v;τ)]. If φ obeys the modular law of weight k, then h_l(τ+1)=exp(−πil²/(2m))h_l(τ) and h_l(−1/τ)=τ^k/(√(−iτ)√(2m))Σ_(ν mod 2m)exp(πilν/m)h_ν(τ). (Zwegers2002, Theorem 3.9, pp. 57–59, lines 3101–3238; (3.3)–(3.4), lines 2691–2696; Zwegers2002 line 3101.)
+Prove meromorphic Jacobi decomposition with the following hypotheses. For every datum φ of 9.2 and every τ∈ℍ, choose p whose parallelogram P_p=p+(0,1)τ+(0,1) has no boundary poles. Put h_l(τ)=exp(−πil²τ/(2m))∫_p^(p+1)φ(v;τ)exp(−2πilv)dv−πiΣ_(u∈P_p∩poles)Res^RA_(v=u)[R_m,l(v;τ)φ(v;τ)]. These h_l are independent of p. For z outside the poles, φ(z;τ)=Σ_(l mod 2m)h_l(τ)θ_m,l(z;τ)−2πiΣ_(u mod Λτ)Res^RA_(v=u)[fHat_m,v(z;τ)φ(v;τ)]. If φ obeys the modular law of weight k, then h_l(τ+1)=exp(−πil²/(2m))h_l(τ) and h_l(−1/τ)=τ^k/(√(−iτ)√(2m))Σ_(ν mod 2m)exp(πilν/m)h_ν(τ). (Zwegers2002, Theorem 3.9, pp. 57–59; (3.3)–(3.4), p. 50.)
 
 The public laws are:
 
@@ -1388,7 +1444,7 @@ Mathlib `jacobiTheta₂`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 6.
 
 ### 10.1 third-order unilateral functions
 
-Define the third-order mock theta functions as follows. For |q|<1 define f(q)=Σ_(n≥0)q^(n²)/Pₙ(−q;q)², ω(q)=Σ_(n≥0)q^(2n²+2n)/Pₙ₊₁(q;q²)², φ(q)=Σ_(n≥0)(−q)^(n²)/Pₙ(−q²;q²), and ψ(q)=Σ_(n≥1)(−q)^(n²)/Pₙ(−q;q²). Each has an absolutely convergent analytic and coefficientwise integral formal version. For τ∈ℍ put F₃=(q^(−1/24)f(q),2q^(1/3)ω(q^(1/2)),2q^(1/3)ω(−q^(1/2))), where fractional q-powers mean exp(2πirτ). (BringmannOno2006, (2.1)–(2.2), pp. 5–6, lines 270–278; Zagier2009 §1, pp. 986–03–04, third-order definitions; BringmannOno2006 line 270.)
+Define the third-order mock theta functions as follows. For |q|<1 define f(q)=Σ_(n≥0)q^(n²)/Pₙ(−q;q)², ω(q)=Σ_(n≥0)q^(2n²+2n)/Pₙ₊₁(q;q²)², φ(q)=Σ_(n≥0)(−q)^(n²)/Pₙ(−q²;q²), and ψ(q)=Σ_(n≥1)(−q)^(n²)/Pₙ(−q;q²). Each has an absolutely convergent analytic and coefficientwise integral formal version. For τ∈ℍ put F₃=(q^(−1/24)f(q),2q^(1/3)ω(q^(1/2)),2q^(1/3)ω(−q^(1/2))), where fractional q-powers mean exp(2πirτ). (BringmannOno2006, (2.1)–(2.2), pp. 5–6; Zagier2009 §1, pp. 986–03–04, third-order definitions.)
 
 The public laws are:
 
@@ -1411,7 +1467,7 @@ For the proof, apply product bounds and the quadratic exponent for convergence. 
 
 ### 10.1a bilateral bridges for rank, f and omega
 
-Prove the bilateral rank identity with the following hypotheses. For 0<|q|<1 and z≠0 with 1−zqⁿ≠0 for every n∈ℤ, R_rank(z;q)=(1−z)/P(q;q)·Σ_(n∈ℤ)(−1)^n q^(n(3n+1)/2)/(1−zqⁿ). At z=1 the right side has a removable singularity and equals Π(q). Here R_rank is the meromorphic Durfee-square expression of §4.3; equality with the series of rank counts is used in its absolute-convergence annulus, including |z|=1. The bilateral sum is absolutely convergent. The equality holds formally coefficientwise in the domains where each geometric expansion is locally finite, rather than as an unrestricted formal Laurent series in q. (Zagier2009, Proof of Theorem 7.1, p. 986–17, lines 937–945; Zagier2009 line 937.)
+Prove the bilateral rank identity with the following hypotheses. For 0<|q|<1 and z≠0 with 1−zqⁿ≠0 for every n∈ℤ, R_rank(z;q)=(1−z)/P(q;q)·Σ_(n∈ℤ)(−1)^n q^(n(3n+1)/2)/(1−zqⁿ). At z=1 the right side has a removable singularity and equals Π(q). Here R_rank is the meromorphic Durfee-square expression of §4.3; equality with the series of rank counts is used in its absolute-convergence annulus, including |z|=1. The bilateral sum is absolutely convergent. The equality holds formally coefficientwise in the domains where each geometric expansion is locally finite, rather than as an unrestricted formal Laurent series in q. (Zagier2009, Proof of Theorem 7.1, p. 986–17.)
 
 The public laws are:
 
@@ -1421,7 +1477,7 @@ The public laws are:
 For the proof, apply the binomial theorem to the Durfee-square formula and regroup using the imported single-denominator Appell–Lerch identity; absolute summability justifies the bilateral expression. Isolate n=0 to prove the removable value at z=1.
 
 Prove that for 0<|q|<1,
-P(q²;q²)ω(q)=Σ_(n∈ℤ)(−1)^n q^(3n(n+1))/(1−q^(2n+1)), absolutely. This bridge is the author’s q-binomial derivation from the unilateral definition (BringmannOno2006, (2.1), p. 5, BringmannOno2006 line 270; q-binomial input Gasper1995, (1.2.8), Gasper1995 line 135). The source locator specifies ω’s definition, not a bilateral theorem. Expand the reciprocal odd products by §2.4, telescope the finite q-Pascal kernels of §2.7, and then pass to the limit using the quadratic majorants. Pair n with −n−1 to obtain the nonnegative sum Σ_(n≥0)(−1)^n q^(3n(n+1))(1+q^(2n+1))/(1−q^(2n+1)). The displayed paired form extends to q=0 with value 1. No odd exponent 2n+1 is zero, and |q|<1 excludes every denominator zero on the punctured disc.
+P(q²;q²)ω(q)=Σ_(n∈ℤ)(−1)^n q^(3n(n+1))/(1−q^(2n+1)), absolutely. This bridge is the author’s q-binomial derivation from the unilateral definition (BringmannOno2006, (2.1), p. 5; q-binomial input Gasper1995, (1.2.8), p. 3). The source locator specifies ω’s definition, not a bilateral theorem. Expand the reciprocal odd products by §2.4, telescope the finite q-Pascal kernels of §2.7, and then pass to the limit using the quadratic majorants. Pair n with −n−1 to obtain the nonnegative sum Σ_(n≥0)(−1)^n q^(3n(n+1))(1+q^(2n+1))/(1−q^(2n+1)). The displayed paired form extends to q=0 with value 1. No odd exponent 2n+1 is zero, and |q|<1 excludes every denominator zero on the punctured disc.
 
 The bilateral rank identity has sum P(q;q)R_rank(z;q)/(1−z), and the bilateral omega identity uses the actual unilateral definition of ω. Neither bilateral series is evaluated termwise at q=0.
 
@@ -1435,7 +1491,7 @@ The bilateral rank identity has sum P(q;q)R_rank(z;q)/(1−z), and the bilateral
 
 ### 10.2 the third-order completed vector
 
-Prove the third-order completed vector with the following hypotheses. Put g₀(τ)=Σ_(n∈ℤ)(−1)^n(n+1/3)exp(3πi(n+1/3)²τ), g₁(τ)=−Σ_(n∈ℤ)(n+1/6)exp(3πi(n+1/6)²τ), g₂(τ)=Σ_(n∈ℤ)(n+1/3)exp(3πi(n+1/3)²τ) (`thirdOrderG0`, `thirdOrderG1`, `thirdOrderG2`). Define G₃=2i√3∫_(−conj τ)^(i∞)(g₁,g₀,−g₂)(z)/√(−i(z+τ))dz and H₃=F₃−G₃, where F₃ is the vector of §10.1 (`thirdOrderVector`). The integral is taken along the vertical ray z=−conj τ+it, t>0, on which −i(z+τ)=2 Im τ+t is a positive real and the root is the real one; `rayPeriod` is this ray integral of a given function, `thirdOrderCorrection` is G₃ and `thirdOrderCompletion` is H₃. Then H₃(τ+1)=T₃H₃(τ), H₃(−1/τ)=√(−iτ)S₃H₃(τ), with T₃=[[ζ₂₄⁻¹,0,0],[0,0,ζ₃],[0,ζ₃,0]] and S₃=[[0,1,0],[1,0,0],[0,0,−1]] and the principal root of the Conventions. It is harmonic of weight 1/2, has all-cusp exponential growth, and ξH₃=−2√6·conj((g₁,g₀,−g₂)(−conj τ)). G₃ is bounded on vertical approach to every rational cusp. (BringmannOno2006, (2.3)–(2.5), Theorem 2.1, pp. 5–6, lines 279–337; Zwegers2002 §4.5 lines 5104–5121; BringmannOno2006 line 279.)
+Prove the third-order completed vector with the following hypotheses. Put g₀(τ)=Σ_(n∈ℤ)(−1)^n(n+1/3)exp(3πi(n+1/3)²τ), g₁(τ)=−Σ_(n∈ℤ)(n+1/6)exp(3πi(n+1/6)²τ), g₂(τ)=Σ_(n∈ℤ)(n+1/3)exp(3πi(n+1/3)²τ) (`thirdOrderG0`, `thirdOrderG1`, `thirdOrderG2`). Define G₃=2i√3∫_(−conj τ)^(i∞)(g₁,g₀,−g₂)(z)/√(−i(z+τ))dz and H₃=F₃−G₃, where F₃ is the vector of §10.1 (`thirdOrderVector`). The integral is taken along the vertical ray z=−conj τ+it, t>0, on which −i(z+τ)=2 Im τ+t is a positive real and the root is the real one; `rayPeriod` is this ray integral of a given function, `thirdOrderCorrection` is G₃ and `thirdOrderCompletion` is H₃. Then H₃(τ+1)=T₃H₃(τ), H₃(−1/τ)=√(−iτ)S₃H₃(τ), with T₃=[[ζ₂₄⁻¹,0,0],[0,0,ζ₃],[0,ζ₃,0]] and S₃=[[0,1,0],[1,0,0],[0,0,−1]] and the principal root of the Conventions. It is harmonic of weight 1/2, has all-cusp exponential growth, and ξH₃=−2√6·conj((g₁,g₀,−g₂)(−conj τ)). G₃ is bounded on vertical approach to every rational cusp. (BringmannOno2006, (2.3)–(2.5), Theorem 2.1, pp. 5–6; Zwegers2002 §4.5, p. 84.)
 
 The public laws are:
 
@@ -1461,7 +1517,7 @@ For the proof, use the bilateral rank identity at z=−1 and the bilateral omega
 
 ### 10.3 fifth- and seventh-order unilateral functions
 
-Define fifth- and seventh-order unilateral functions as follows. For |q|<1 and s=0,1 define f_s=Σ q^(n²+sn)/Pₙ(−q;q), F_s=Σ q^(2n²+2sn)/Pₙ₊ₛ(q;q²), φ_s=Σ q^((n+s)²)Pₙ(−q;q²), ψ₀=Σ q^((n+1)(n+2)/2)Pₙ(−q;q), ψ₁=Σ q^(n(n+1)/2)Pₙ(−q;q), χ_s=Σ qⁿ/Pₙ₊ₛ(q^(n+1);q). The ψ₁ sum starts n=0; the other displayed sums start n=0. Define the seventh-order series A₀=Σ_(n≥0)q^(n²)/Pₙ(q^(n+1);q), A₁=Σ_(n≥1)q^(n²)/Pₙ(qⁿ;q), A₂=Σ_(n≥1)q^(n(n−1))/Pₙ(qⁿ;q). All have integral formal expansions and absolutely convergent analytic realizations. (Zagier2009, §1, pp. 986–04–05, lines 163–243; Zwegers2002 §4.4 lines 4081–4124; ψ₁ indexing uses the thesis convention; Zagier2009 line 163.)
+Define fifth- and seventh-order unilateral functions as follows. For |q|<1 and s=0,1 define f_s=Σ q^(n²+sn)/Pₙ(−q;q), F_s=Σ q^(2n²+2sn)/Pₙ₊ₛ(q;q²), φ_s=Σ q^((n+s)²)Pₙ(−q;q²), ψ₀=Σ q^((n+1)(n+2)/2)Pₙ(−q;q), ψ₁=Σ q^(n(n+1)/2)Pₙ(−q;q), χ_s=Σ qⁿ/Pₙ₊ₛ(q^(n+1);q). The ψ₁ sum starts n=0; the other displayed sums start n=0. Define the seventh-order series A₀=Σ_(n≥0)q^(n²)/Pₙ(q^(n+1);q), A₁=Σ_(n≥1)q^(n²)/Pₙ(qⁿ;q), A₂=Σ_(n≥1)q^(n(n−1))/Pₙ(qⁿ;q). All have integral formal expansions and absolutely convergent analytic realizations. (Zagier2009, §1, pp. 986–04–05; Zwegers2002 §4.4, pp. 72–73; ψ₁ indexing uses the thesis convention.)
 
 The public laws are:
 
@@ -1482,9 +1538,7 @@ For the proof, use finite product factors and quadratic exponent bounds. The two
 
 ### 10.3a unilateral-to-Hecke identities
 
-Prove unilateral-to-Hecke identities with the following hypotheses. For |q|<1, prove the eight fifth-order and three seventh-order identities for the actual unilateral functions of §10.3. Precisely for s=0,1: P(q;q)f_s=Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+(2s+1)n)/2−j²)(1−q^((4−2s)n+2−s)); P(q²;q²)F_s=Σ_(n≥0,0≤j≤2n)(−1)^n q^(5n²+(2s+2)n−j(j+1)/2)(1+q^((6−4s)n+3−2s)); φ_s=q^s P(−q;q²)/P(q²;q²)·Σ_(n≥0,|j|≤n)(−1)^j q^(5n²+(2s+2)n−3j²−j)(1−q^((6−4s)n+3−2s)); ψ₁=P(−q;q)/P(q;q)·Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+3n−3j²−j)/2)(1−q^(2n+1)); and 1+2ψ₀=P(−q;q)/P(q;q)·[1+2Σ_(n≥1)(−1)^n q^(n²+n)−2Σ_(n≥1,|j|<n)(−1)^j q^((5n²−n−3j²−j)/2)(1−qⁿ)]. For A_s, put L_s=1,5,3 and e_s=0,1,0 respectively; then P(q;q)A_s=(Σ_(r,t≥0)−Σ_(r,t<0))(−1)^(r+t)q^((3r²+8rt+3t²+L_s(r+t))/2+e_s). The ψ₁ convention includes n=0 and constant 1; the seventh-order dictionary is F₀,F₁,F₂=A₀,A₁,A₂. The two χ series are then covered by §10.3’s explicit linear identities. All double sums converge absolutely. The third and eighth fifth-order formulas use the corrected expressions recorded by Zwegers, including 1+2ψ₀ and the factor q in φ₁. (Andrews1986, Theorems 3–4, 9, 13, pp. 118–119, 125, 132–133, lines 241, 266, 450, 698; Hickerson1988 pp. 665–666; corrected identities Zwegers2002 lines 3697–3720, 4085–4124.)
-
-A source locator is Andrews1986 line 241.
+Prove unilateral-to-Hecke identities with the following hypotheses. For |q|<1, prove the eight fifth-order and three seventh-order identities for the actual unilateral functions of §10.3. Precisely for s=0,1: P(q;q)f_s=Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+(2s+1)n)/2−j²)(1−q^((4−2s)n+2−s)); P(q²;q²)F_s=Σ_(n≥0,0≤j≤2n)(−1)^n q^(5n²+(2s+2)n−j(j+1)/2)(1+q^((6−4s)n+3−2s)); φ_s=q^s P(−q;q²)/P(q²;q²)·Σ_(n≥0,|j|≤n)(−1)^j q^(5n²+(2s+2)n−3j²−j)(1−q^((6−4s)n+3−2s)); ψ₁=P(−q;q)/P(q;q)·Σ_(n≥0,|j|≤n)(−1)^j q^((5n²+3n−3j²−j)/2)(1−q^(2n+1)); and 1+2ψ₀=P(−q;q)/P(q;q)·[1+2Σ_(n≥1)(−1)^n q^(n²+n)−2Σ_(n≥1,|j|<n)(−1)^j q^((5n²−n−3j²−j)/2)(1−qⁿ)]. For A_s, put L_s=1,5,3 and e_s=0,1,0 respectively; then P(q;q)A_s=(Σ_(r,t≥0)−Σ_(r,t<0))(−1)^(r+t)q^((3r²+8rt+3t²+L_s(r+t))/2+e_s). The ψ₁ convention includes n=0 and constant 1; the seventh-order dictionary is F₀,F₁,F₂=A₀,A₁,A₂. The two χ series are then covered by §10.3’s explicit linear identities. All double sums converge absolutely. The third and eighth fifth-order formulas use the corrected expressions recorded by Zwegers, including 1+2ψ₀ and the factor q in φ₁. (Andrews1986, Theorems 3–4, 9, 13, pp. 118–119, 125, 132–133; Hickerson1988 pp. 665–666; corrected identities Zwegers2002 §4.3, p. 67, and §4.4, pp. 72–73.)
 
 The public laws are:
 
@@ -1505,7 +1559,7 @@ For the proof, prove the explicit finite Bailey-pair inputs and apply the limits
 
 ### 10.4 cone-theta identifications
 
-Prove cone-theta identifications with the following hypotheses. For the actual series in §10.3 with the Hecke identities of §10.3a, prove the cone-theta identifications in Zwegers Lemmas 4.8 and 4.11.  (Zwegers2002, §4.3 lines 3694–3744; §4.4 lines 4081–4124; Lemmas 4.8 and 4.11, lines 4126–4248 and 4550–4685; Zwegers2002 line 3694.)
+Prove cone-theta identifications with the following hypotheses. For the actual series in §10.3 with the Hecke identities of §10.3a, prove the cone-theta identifications in Zwegers Lemmas 4.8 and 4.11.  (Zwegers2002, §4.3, p. 67; §4.4, pp. 72–73; Lemma 4.8, p. 73, and Lemma 4.11, pp. 77–78.)
 
 The public laws are:
 
@@ -1523,7 +1577,7 @@ For the proof, apply §10.3a’s equalities to the unilateral series, then split
 
 ### 10.5 the fifth-order correction vectors
 
-Construct the fifth-order correction vectors as follows. Set F₅,₁=(q^(−1/60)f₀,q^(11/60)f₁,q^(−1/240)(F₀(q^(1/2))−1),q^(71/240)F₁(q^(1/2)),q^(−1/240)(F₀(−q^(1/2))−1),q^(71/240)F₁(−q^(1/2))). Set F₅,₂=(2q^(−1/60)ψ₀,2q^(11/60)ψ₁,q^(−1/240)φ₀(−q^(1/2)),−q^(−49/240)φ₁(−q^(1/2)),q^(−1/240)φ₀(q^(1/2)),q^(−49/240)φ₁(q^(1/2))). Let C_ab mean 6.1’s C(a,b;30τ). Define G₅,₁ as half the vector (2ζ₁₂C_(1/30,5/2)+2ζ₁₂⁻¹C_(11/30,5/2), 2ζ₁₂C_(13/30,5/2)+2ζ₁₂⁻¹C_(23/30,5/2), −C_(19/60,0)−C_(29/60,0)+C_(49/60,0)+C_(59/60,0), −C_(13/60,0)−C_(23/60,0)+C_(43/60,0)+C_(53/60,0), ζ₂₄⁻⁵C_(19/60,5/2)+ζ₂₄⁵C_(29/60,5/2)+ζ₂₄C_(49/60,5/2)+ζ₂₄⁻¹C_(59/60,5/2), ζ₂₄C_(13/60,5/2)+ζ₂₄⁻¹C_(23/60,5/2)+ζ₂₄⁻⁵C_(43/60,5/2)+ζ₂₄⁵C_(53/60,5/2)). Put G₅,₂=−G₅,₁ and H₅,j=F₅,j−G₅,j. (Zwegers2002, F₅,₁ lines 4329–4414; F₅,₂ lines 4770–4856, pp. 74–80; Zwegers2002 line 4329.)
+Construct the fifth-order correction vectors as follows. Set F₅,₁=(q^(−1/60)f₀,q^(11/60)f₁,q^(−1/240)(F₀(q^(1/2))−1),q^(71/240)F₁(q^(1/2)),q^(−1/240)(F₀(−q^(1/2))−1),q^(71/240)F₁(−q^(1/2))). Set F₅,₂=(2q^(−1/60)ψ₀,2q^(11/60)ψ₁,q^(−1/240)φ₀(−q^(1/2)),−q^(−49/240)φ₁(−q^(1/2)),q^(−1/240)φ₀(q^(1/2)),q^(−49/240)φ₁(q^(1/2))). Let C_ab mean 6.1’s C(a,b;30τ). Define G₅,₁ as half the vector (2ζ₁₂C_(1/30,5/2)+2ζ₁₂⁻¹C_(11/30,5/2), 2ζ₁₂C_(13/30,5/2)+2ζ₁₂⁻¹C_(23/30,5/2), −C_(19/60,0)−C_(29/60,0)+C_(49/60,0)+C_(59/60,0), −C_(13/60,0)−C_(23/60,0)+C_(43/60,0)+C_(53/60,0), ζ₂₄⁻⁵C_(19/60,5/2)+ζ₂₄⁵C_(29/60,5/2)+ζ₂₄C_(49/60,5/2)+ζ₂₄⁻¹C_(59/60,5/2), ζ₂₄C_(13/60,5/2)+ζ₂₄⁻¹C_(23/60,5/2)+ζ₂₄⁻⁵C_(43/60,5/2)+ζ₂₄⁵C_(53/60,5/2)). Put G₅,₂=−G₅,₁ and H₅,j=F₅,j−G₅,j. (Zwegers2002, §4.4, F₅,₁ on pp. 74–75 and F₅,₂ on pp. 79–80.)
 
 The public laws are:
 
@@ -1543,7 +1597,7 @@ For the proof, apply the finite orthogonal-direction factorization 7.5 to each c
 
 ### 10.6 fifth-order transformation laws
 
-Prove fifth-order transformation laws with the following hypotheses. For j=1,2, H₅,j(τ+1)=T₅H₅,j(τ), where T₅ has nonzero entries (1,1)=ζ₆₀⁻¹,(2,2)=ζ₆₀¹¹,(3,5)=(5,3)=ζ₂₄₀⁻¹,(4,6)=(6,4)=ζ₂₄₀⁷¹. Put a=sin(π/5), b=sin(2π/5); M₅ has rows (0,0,√2a,√2b,0,0), (0,0,√2b,−√2a,0,0), (a/√2,b/√2,0,0,0,0), (b/√2,−a/√2,0,0,0,0), (0,0,0,0,b,a), (0,0,0,0,a,−b). Then H₅,j(−1/τ)=√(−iτ)(2/√5)M₅H₅,j(τ). The vectors are harmonic with shadows specified in 10.5 and corrections bounded at every vertical rational cusp. Their sum F₅,₁+F₅,₂ has zero correction and is weakly holomorphic with the same matrices. Write F₅,j,i, G₅,j,i and H₅,j,i for the i-th components. By 10.3’s two linear relations, q^(−1/120)(χ₀(q)−2)=2F₅,₁,₃(2τ)−F₅,₂,₃(2τ) and q^(71/120)χ₁(q)=2F₅,₁,₄(2τ)−F₅,₂,₄(2τ); their completions are 2H₅,₁,₃(2τ)−H₅,₂,₃(2τ) and 2H₅,₁,₄(2τ)−H₅,₂,₄(2τ), that is, the holomorphic parts minus 3G₅,₁,₃(2τ) and 3G₅,₁,₄(2τ) respectively, since G₅,₂=−G₅,₁. (Zwegers2002, Propositions 4.10, 4.13–4.14, pp. 75–83, lines 4415–4456, 4857–4883, 5029–5052; Zwegers2002 line 4415.)
+Prove fifth-order transformation laws with the following hypotheses. For j=1,2, H₅,j(τ+1)=T₅H₅,j(τ), where T₅ has nonzero entries (1,1)=ζ₆₀⁻¹,(2,2)=ζ₆₀¹¹,(3,5)=(5,3)=ζ₂₄₀⁻¹,(4,6)=(6,4)=ζ₂₄₀⁷¹. Put a=sin(π/5), b=sin(2π/5); M₅ has rows (0,0,√2a,√2b,0,0), (0,0,√2b,−√2a,0,0), (a/√2,b/√2,0,0,0,0), (b/√2,−a/√2,0,0,0,0), (0,0,0,0,b,a), (0,0,0,0,a,−b). Then H₅,j(−1/τ)=√(−iτ)(2/√5)M₅H₅,j(τ). The vectors are harmonic with shadows specified in 10.5 and corrections bounded at every vertical rational cusp. Their sum F₅,₁+F₅,₂ has zero correction and is weakly holomorphic with the same matrices. Write F₅,j,i, G₅,j,i and H₅,j,i for the i-th components. By 10.3’s two linear relations, q^(−1/120)(χ₀(q)−2)=2F₅,₁,₃(2τ)−F₅,₂,₃(2τ) and q^(71/120)χ₁(q)=2F₅,₁,₄(2τ)−F₅,₂,₄(2τ); their completions are 2H₅,₁,₃(2τ)−H₅,₂,₃(2τ) and 2H₅,₁,₄(2τ)−H₅,₂,₄(2τ), that is, the holomorphic parts minus 3G₅,₁,₃(2τ) and 3G₅,₁,₄(2τ) respectively, since G₅,₂=−G₅,₁. (Zwegers2002, Propositions 4.10, 4.13–4.14, pp. 75–83.)
 
 The public laws are:
 
@@ -1565,7 +1619,7 @@ For the proof, use 7.4’s full characteristic transforms on the cone models and
 
 ### 10.7 the seventh-order correction vector
 
-Construct the seventh-order correction vector as follows. Put F₇=(q^(−1/168)A₀,q^(47/168)A₂,q^(−25/168)A₁). Define G₇ as the negative of (ζ₈₄⁻¹³C(13/42,−1/2)+ζ₈₄C(41/42,−1/2), ζ₈₄²⁹C(11/42,−5/2)+ζ₈₄⁻⁴¹C(25/42,−5/2), ζ₂₈⁵C(23/42,−3/2)+ζ₂₈⁻⁹C(37/42,−3/2)), all C evaluated at 21τ. Put H₇=F₇−G₇. Identify it with ζ₁₄⁻¹/(2η(τ)) times the cone-theta vector with characteristics (a,b)=((1,1)/14,(1,1)/14), (3(1,1)/14,5(1,1)/14), (5(1,1)/14,3(1,1)/14), on A=[[3,4],[4,3]], c₁=(−3,4),c₂=(−4,3). (Zwegers2002, §4.3 and Proposition 4.5, pp. 67–68, lines 3694–3783; Zwegers2002 line 3694.)
+Construct the seventh-order correction vector as follows. Put F₇=(q^(−1/168)A₀,q^(47/168)A₂,q^(−25/168)A₁). Define G₇ as the negative of (ζ₈₄⁻¹³C(13/42,−1/2)+ζ₈₄C(41/42,−1/2), ζ₈₄²⁹C(11/42,−5/2)+ζ₈₄⁻⁴¹C(25/42,−5/2), ζ₂₈⁵C(23/42,−3/2)+ζ₂₈⁻⁹C(37/42,−3/2)), all C evaluated at 21τ. Put H₇=F₇−G₇. Identify it with ζ₁₄⁻¹/(2η(τ)) times the cone-theta vector with characteristics (a,b)=((1,1)/14,(1,1)/14), (3(1,1)/14,5(1,1)/14), (5(1,1)/14,3(1,1)/14), on A=[[3,4],[4,3]], c₁=(−3,4),c₂=(−4,3). (Zwegers2002, §4.3 and Proposition 4.5, pp. 67–68.)
 
 The public laws are:
 
@@ -1585,7 +1639,7 @@ For the proof, rewrite the three Hecke identities in 10.4 in their stated charac
 
 ### 10.8 seventh-order transformation laws
 
-Prove seventh-order transformation laws with the following hypotheses. H₇(τ+1)=diag(ζ₁₆₈⁻¹,ζ₁₆₈⁴⁷,ζ₁₆₈⁻²⁵)H₇(τ), and H₇(−1/τ)=√(−iτ)M₇H₇(τ), where M₇=(2/√7)[[sin(π/7),sin(3π/7),sin(2π/7)],[sin(3π/7),−sin(2π/7),sin(π/7)],[sin(2π/7),sin(π/7),−sin(3π/7)]]. The vector is harmonic of weight 1/2 with the exact nonzero unary shadow of 10.7 and all-cusp exponential growth. G₇ is bounded on vertical approach to every rational cusp. The holomorphic S-defect is the corresponding unary period integral. (Zwegers2002, Proposition 4.5 and Corollary 4.6, pp. 68–72, lines 3781–3808 and 4018–4077; Zwegers2002 line 3781.)
+Prove seventh-order transformation laws with the following hypotheses. H₇(τ+1)=diag(ζ₁₆₈⁻¹,ζ₁₆₈⁴⁷,ζ₁₆₈⁻²⁵)H₇(τ), and H₇(−1/τ)=√(−iτ)M₇H₇(τ), where M₇=(2/√7)[[sin(π/7),sin(3π/7),sin(2π/7)],[sin(3π/7),−sin(2π/7),sin(π/7)],[sin(2π/7),sin(π/7),−sin(3π/7)]]. The vector is harmonic of weight 1/2 with the exact nonzero unary shadow of 10.7 and all-cusp exponential growth. G₇ is bounded on vertical approach to every rational cusp. The holomorphic S-defect is the corresponding unary period integral. (Zwegers2002, Proposition 4.5 and Corollary 4.6, pp. 68–72.)
 
 The public laws are:
 
@@ -1615,7 +1669,7 @@ The third-order T-matrix exchanges its last two entries with factor ζ₃, rathe
 
 ### 11.2 completion at nontrivial roots of unity
 
-Construct completion at nontrivial roots of unity as follows. For rational α∉ℤ, let ξ=e(α), D=exp(−πiα)−exp(πiα), q=e(τ), and hα=q^(−1/24)R_rank(ξ;q). Define Fα=hα−(D/2)q^(−1/6)[ξ⁻¹R(τ+3α;3τ)−ξR(−τ+3α;3τ)]. Equivalently, off the separate polar terms, Fα/D=−η(3τ)³/(η(τ)ϑ_Z(3α;3τ))+q^(−1/6)[ξ⁻¹μHat_Z(3α,−τ;3τ)−ξμHat_Z(3α,τ;3τ)], using the normalization comparison in 5.7. When 3α∈ℤ, prove cancellation of the principal parts in this combined expression before specialization; the defining correction expression itself remains regular. Here R_rank(w;q) is the complex evaluation of §4.3’s Durfee-square series, `rankGenFun`, and `rankCompletion` is α↦Fα, built with the correction R of §5.5. (Zagier2009, Theorem 7.1 and proof, lines 929–951; formula derived from line 937 with the 5.7 normalization; BringmannOno2006 Theorem 2.1 fixes the ξ=−1 witness; Zagier2009 line 929.)
+Construct completion at nontrivial roots of unity as follows. For rational α∉ℤ, let ξ=e(α), D=exp(−πiα)−exp(πiα), q=e(τ), and hα=q^(−1/24)R_rank(ξ;q). Define Fα=hα−(D/2)q^(−1/6)[ξ⁻¹R(τ+3α;3τ)−ξR(−τ+3α;3τ)]. Equivalently, off the separate polar terms, Fα/D=−η(3τ)³/(η(τ)ϑ_Z(3α;3τ))+q^(−1/6)[ξ⁻¹μHat_Z(3α,−τ;3τ)−ξμHat_Z(3α,τ;3τ)], using the normalization comparison in 5.7. When 3α∈ℤ, prove cancellation of the principal parts in this combined expression before specialization; the defining correction expression itself remains regular. Here R_rank(w;q) is the complex evaluation of §4.3’s Durfee-square series, `rankGenFun`, and `rankCompletion` is α↦Fα, built with the correction R of §5.5. (Zagier2009, Theorem 7.1 and proof, p. 986–17; formula derived from the identity that opens the proof, with the 5.7 normalization; BringmannOno2006 Theorem 2.1 fixes the ξ=−1 witness.)
 
 The public laws are:
 
@@ -1640,7 +1694,7 @@ For the proof, split the denominator in §10.1a by 1/(1−x)=(1+x+x²)/(1−x³)
 
 ### 11.3 mock modularity of rank-residue deviations
 
-Prove mock modularity of rank-residue deviations with the following hypotheses. For every t>0 and r∈ZMod t, the series Σ_(n≥0)(N(r,t,n)−p(n)/t)q^(n−1/24) is the holomorphic part of (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)F_(j/t). Its shadow is exactly the corresponding antilinear finite combination of 11.2’s shadows. It has weight 1/2 on the congruence subgroup Γ_t with the common scalar multiplier χ_t supplied by §11.2; induction also gives the full finite characteristic representation; all rational cusps are included. At t=1 take Γ₁=Mp₂(ℤ) and χ₁=ν_eta; the object and its shadow are zero. `rankResidueDeviation_mock` states, for t>0, the identification of the deviation series with (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)q^(−1/24)R_rank(ζ_t^j;q), with N(r,t,n) counted on native partitions by rank residue, and the weight-1/2 law of the filtered completion with a scalar multiplier on some Γ(N). (Zagier2009, Corollary following Theorem 7.1, pp. 986–17–18, lines 952–965; Zagier2009 line 952.)
+Prove mock modularity of rank-residue deviations with the following hypotheses. For every t>0 and r∈ZMod t, the series Σ_(n≥0)(N(r,t,n)−p(n)/t)q^(n−1/24) is the holomorphic part of (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)F_(j/t). Its shadow is exactly the corresponding antilinear finite combination of 11.2’s shadows. It has weight 1/2 on the congruence subgroup Γ_t with the common scalar multiplier χ_t supplied by §11.2; induction also gives the full finite characteristic representation; all rational cusps are included. At t=1 take Γ₁=Mp₂(ℤ) and χ₁=ν_eta; the object and its shadow are zero. `rankResidueDeviation_mock` states, for t>0, the identification of the deviation series with (1/t)Σ_(j=1)^(t−1)ζ_t^(−rj)q^(−1/24)R_rank(ζ_t^j;q), with N(r,t,n) counted on native partitions by rank residue, and the weight-1/2 law of the filtered completion with a scalar multiplier on some Γ(N). (Zagier2009, Corollary following Theorem 7.1, pp. 986–17–18.)
 
 The public laws are:
 
@@ -1670,9 +1724,11 @@ At ξ=−1 the rank completion is the first component of H₃, including its fac
 
 HabiroNahmSeries consumes the integer-indexed and formal-specialization APIs and the actual completion, cusp transformation and shadow objects. The consumer supplies its own Nahm data and admissibility conditions; this roadmap supplies no blanket modularity assertion for a Nahm sum and no evaluation on the unit circle from a disc identity. HabiroRings and HabiroCohomologyFoundations receive the finite/formal adapters; their completion and gluing theories remain with those consumers. CountingBundlesAndHallAlgebrasOfCurves target CB.1/nilpotent-matrix-count requests the q-binomial/Heine identity; §2.4 supplies its Euler/binomial input at the reciprocal finite-field cardinality. Its Jordan-centralizer mass reduction remains with that consumer. QWittVectors remains an independent algebraic producer. HalfIntegralWeightModularForms §3.3 consumes §5.2’s eta multiplier in this notation, with the transformation law, independence of τ and S and T values that §5.2 takes from ModularForms §0.2, and its cocycle; the Dedekind-sum and Kronecker-symbol closed forms of ν_eta(γ) for c>0 are ModularForms §0.2’s and are not restated here. ModularForms, ThetaSeries, ClassicalArithmeticCompletion and the other suppliers retain their supply direction.
 
+HabiroNahmSeries also consumes the root-of-unity evaluation of Gaussian coefficients in §3.6, the Andrews–Gordon identities in §3.7 and the transformation law of the Rogers–Ramanujan functions in §5.8.
+
 ## Scope and ownership
 
-This roadmap owns integer-indexed q-products, regular quotient coefficients, coefficientwise formal adapters, normalized basic hypergeometric calculus, partition rank/crank theory, the complex Zwegers smoothing kernel and its additional tail estimates, meromorphic Jacobi coefficient corrections, and harmonic/mock completion interfaces specified above. It is not a Part II of ModularForms or ThetaSeries: the former’s integral-weight arithmetic and the latter’s positive-definite lattice modularity retain their owners. HabiroCyclotomicCompletions §1.1 owns finite multiplicative Pochhammer products, their empty, shift, concatenation and scalar-change laws, and the universal integral infinite product with its formal binomial and Euler identities. ArithmeticStatisticsPartIV §3.2 owns the Gaussian polynomial, its semiring evaluation, their Pascal, symmetry, specialization and finite q-binomial laws, and its §3.9 owns the real Euler q-binomial sum. The native ring-valued formal adapter in §1.4 specializes the universal product along its completed base; §1.5 inverts two independent unit parameters rather than only the diagonal factorial parameter. Section 3.1 adds the rectangle-partition interpretation, a signed lower-index adapter and a denominator-cleared product over arbitrary commutative rings to the supplied Gaussian polynomial; the latter differs from the supplier’s field quotient formula. The complex analytic binomial and Euler identities in §2.4 add absolute convergence and specialization on their actual complex domains; its integral formal specialization transports the supplied field coefficient identity to every commutative coefficient ring. These extensions use the supplied objects, with no second elementary q-calculus or Gaussian-polynomial library. The analytic product, its zero divisor, and its analytic shift law are imported from GeometryOfNumbersAndQuadraticArithmetic §4.3. Section 1.6 adds only convergence of the native finite-prefix adapter and the finite-prefix/tail comparison.
+This roadmap owns integer-indexed q-products, regular quotient coefficients, coefficientwise formal adapters, normalized basic hypergeometric calculus, partition rank/crank theory, the complex Zwegers smoothing kernel and its additional tail estimates, meromorphic Jacobi coefficient corrections, and harmonic/mock completion interfaces specified above. It is not a Part II of ModularForms or ThetaSeries: the former’s integral-weight arithmetic and the latter’s positive-definite lattice modularity retain their owners. HabiroCyclotomicCompletions §1.1 owns finite multiplicative Pochhammer products, their empty, shift, concatenation and scalar-change laws, and the universal integral infinite product with its formal binomial and Euler identities. ArithmeticStatisticsPartIV §3.2 owns the Gaussian polynomial, its semiring evaluation, their Pascal, symmetry, specialization and finite q-binomial laws, and its §3.9 owns the real Euler q-binomial sum. QuantumEnvelopingAlgebras §0.3 owns the symmetric Laurent Gaussian binomial with signed upper argument and the quantum Lucas theorem at every root of unity; §3.6 is that theorem in the standard parameter, through G(n,k)(v²)=v^(k(n−k))[n choose k]_v, and adds the congruence modulo Φ_m(Q) in ℤ[Q,Q⁻¹] and the evaluation at every root of Φ_m in every commutative ring. The native ring-valued formal adapter in §1.4 specializes the universal product along its completed base; §1.5 inverts two independent unit parameters rather than only the diagonal factorial parameter. Section 3.1 adds the rectangle-partition interpretation, a signed lower-index adapter and a denominator-cleared product over arbitrary commutative rings to the supplied Gaussian polynomial; the latter differs from the supplier’s field quotient formula. The complex analytic binomial and Euler identities in §2.4 add absolute convergence and specialization on their actual complex domains; its integral formal specialization transports the supplied field coefficient identity to every commutative coefficient ring. These extensions use the supplied objects, with no second elementary q-calculus or Gaussian-polynomial library. The analytic product, its zero divisor, and its analytic shift law are imported from GeometryOfNumbersAndQuadraticArithmetic §4.3. Section 1.6 adds only convergence of the native finite-prefix adapter and the finite-prefix/tail comparison.
 
 Mathlib already supplies `Nat.Partition`, its Young-diagram conjugation, its weighted `genFun` and `hasProd_genFun`, Glaisher and odd/distinct partition theorems, native pentagonal identities, `jacobiTheta₂`, and `ModularForm.eta`. Tau Ceti already supplies the integral-weight holomorphic Eichler integral; this roadmap’s nonholomorphic shadow primitive has different weight, conjugation and cusp growth. These objects are imported, without second carriers or duplicate targets. ClassicalArithmeticCompletion §§2.31, 4.20, 4.40, 4.60–4.61 retain formal specialization, the formal triple product, the cubic Euler product and its theta specializations. GeometryOfNumbersAndQuadraticArithmetic §4.3 retains the analytic q-product, triple product and Appell–Lerch difference identity. MetaplecticAutomorphicForms §§2.4b–2.6, 4.7, 6.18–6.20 and 7.1/7.49 retain the generic cover, finite Weil representation, holomorphic Jacobi decomposition, multiplier and unitary comparison. The new Maass spaces allow every half-integral weight and exponential cusp growth, distinct from its weight-1/2 square-integrable spectral space in §7.2.
 
@@ -1680,13 +1736,13 @@ IntegralLattices Layer 1G–1H retains finite quadratic modules and Gauss invari
 
 PadicMeasuresIwasawaAlgebras §2.9 owns power-series Cartier extraction over commutative rings, including integral coefficients and its residue-range pullout law. ClassicalArithmeticCompletion §2.10 owns the separate field-valued Laurent-series comparison; §4.7 adds the semiring extension and comparison adapters, and §4.8a the integral eta-module estimates. Mathlib supplies η, its nonvanishing, the principal-root inversion law η(−1/τ)=(√i)⁻¹√τ·η(τ) and Δ=η²⁴ as the weight-12 level-one cusp form. ModularForms §0.2 owns eta’s SL₂(ℤ) transformation: the translation and principal-root inversion laws and, at every γ∈SL₂(ℤ), the constant ε(γ), independent of τ, with ε(γ)²⁴=1 and η(γτ)=ε(γ)√(cτ+d)η(τ), its T, S and −I values, and its Dedekind-sum and Kronecker-symbol closed forms for c>0. Section 5.2 adds only the eta multiplier ν_eta=ε in this notation, the multiplier-system cocycle with its root ratio and the lifted character on the square-root cover; it states neither closed form of ν_eta. Tau Ceti’s `modFormCharSpace` supplies the integral-weight character spaces that §8.1 compares with its scalar-multiplier spaces. Tau Ceti’s real `erf` and `erfc` API supplies the real kernel laws through the normalization in §5.3; the complex entire extension and sharper Gaussian-tail bounds are the kept variant. AutomorphicSpectralTheory §1.16 owns the weight-k Laplacian Δ_k, its integral-weight slash covariance `weight_laplacian_slash` and its Powers law for every complex exponent, including the constant and quadratic zero-mode tests. Section 8.2 adds the raising/lowering and xi factorizations and their half-integral-weight covariance, using that operator rather than a second Laplacian development. StandardDistributions Layer 2 owns the real incomplete-gamma theory supplied by Tau Ceti; §8.4 adds its Fourier-kernel comparison, contour extension and ODE basis.
 
-The three general upstream extensions are contracts for Part II of their respective owners: the classical pair model for the metaplectic cover; analytic elliptic regularity; and vector-bundle Serre vanishing on compact Riemann surfaces. Their exact extension contracts appear below. ComplexKahlerGeometry K2 and K5b.1 supply the vector-bundle Dolbeault comparison and Serre duality that the last contract builds on. AutomorphicFormsOnReductiveGroups §4.5 retains square-integrable weight-zero Maass cusp eigenforms and their Bessel/Hecke theory; the exponential-growth harmonic spaces here have different growth and shadow conditions. The dissection, eta-module, general parabolic Fourier and unilateral-to-Hecke theorems are targets of this roadmap. The ten fifth-order functions, the three seventh-order functions, and the third-order functions treated by the references are included; no universal completion criterion for arbitrary q-hypergeometric series is asserted.
+The two general upstream extensions are contracts for Part II of their respective owners: the classical pair model for the metaplectic cover; and analytic elliptic regularity. Their exact extension contracts appear below. ModularForms §10E supplies vector-bundle Serre vanishing on compact Riemann surfaces; ComplexKahlerGeometry K2 and K5b.1 supply the vector-bundle Dolbeault comparison and Serre duality that it builds on. AutomorphicFormsOnReductiveGroups §4.5 retains square-integrable weight-zero Maass cusp eigenforms and their Bessel/Hecke theory; the exponential-growth harmonic spaces here have different growth and shadow conditions. The dissection, eta-module, general parabolic Fourier and unilateral-to-Hecke theorems are targets of this roadmap. The ten fifth-order functions, the three seventh-order functions, and the third-order functions treated by the references are included; no universal completion criterion for arbitrary q-hypergeometric series is asserted.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-Mathlib pin: `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`.
+Mathlib pin: `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
 
 | Declarations | File and exact use |
 | --- | --- |
@@ -1711,7 +1767,7 @@ Mathlib pin: `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`.
 
 ### From Tau Ceti
 
-Tau Ceti pin: `2fd255d997f47c0b5d834ee416c7015d55444ce5`. `TauCeti.CuspFormClass.eichlerIntegral_slash_apply` in `TauCeti/NumberTheory/ModularForms/EichlerIntegral/Transformation.lean` requires integral weight k=n+2, arithmetic level and positive strict periods; it fixes the boundary with the holomorphic integral-weight theory and is not a shadow-completion theorem.
+Tau Ceti pin: `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. `TauCeti.CuspFormClass.eichlerIntegral_slash_apply` in `TauCeti/NumberTheory/ModularForms/EichlerIntegral/Transformation.lean` requires integral weight k=n+2, arithmetic level and positive strict periods; it fixes the boundary with the holomorphic integral-weight theory and is not a shadow-completion theorem.
 
 The module `TauCeti.Analysis.SpecialFunctions.Erf.Basic` in `TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean` supplies `TauCeti.Real.erf`, `erfc`, `erf_zero`, `erfc_zero`, `erf_neg`, `hasDerivAt_erf`, `erf_pos`, `erf_lt_one` and `abs_erf_lt_one`. Its convention is erf(x)=(2/√π)∫₀ˣexp(−u²)du and erfc=1−erf. Section 5.3 uses the real adapters E(x)=erf(√π·x) and β(t)=erfc(√(πt)) for t≥0, including t=0.
 
@@ -1726,6 +1782,10 @@ HabiroCyclotomicCompletions §1.1 states these objects without Lean names; they 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartIV
 
 §3.2, target Gaussian binomial coefficient: the Gaussian polynomial in ℕ[Q] defined by the successor recursion and its evaluation over every commutative semiring, with the zero column, diagonal value, successor recursion, vanishing for k>n, symmetry for k≤n, value Nat.choose n k at 1, and the field product formula when no Qⁱ with 1≤i≤n equals 1. §3.2, target Cauchy q binomial theorem: the finite polynomial binomial identity over every commutative ring. Section 3.1 uses these polynomials for the rectangle-partition comparison and extends only the lower index to signed integers by zero. §3.9, target Euler q-binomial sum: for real 0<q<1, Σ_(n≥0)q^(n(n+1)/2)/Pₙ(q;q)=P(−q;q) with both sides convergent; it is the compatible real instance z=q of §2.4’s complex analytic identity.
+
+### From TauCetiRoadmap.QuantumEnvelopingAlgebras
+
+§0.3: the symmetric Gaussian binomial `gaussian n r` in ℤ[v,v⁻¹], its product law `gaussian n r·∏_(j≤r)[j]_v·∏_(j≤n−r)[j]_v=∏_(j≤n)[j]_v` with `[j]_v=(v^j−v^(−j))/(v−v⁻¹)`, and its extension `signedGaussian m r` to m∈ℤ, equal to (−1)^r·`gaussian (a+r-1) r` at m=−a<0. `quantumLucas`: for a field K and a unit ζ∈K with ζ² a primitive l-th root of unity, l≥1, m∈ℤ and r≥0 written as m=m₁l+m₀ and r=r₁l+r₀ with 0≤m₀,r₀<l, the value of `signedGaussian m r` at ζ is ζ^(l(r₁m₀−m₁r₀)+(m₁+1)r₁l²) times the value of `gaussian` at (m₀,r₀) and ζ, times `Ring.choose` at (m₁,r₁). Section 3.6 uses it at K=ℂ and ζ=e(1/(2m)).
 
 ### From TauCetiRoadmap.PadicMeasuresIwasawaAlgebras
 
@@ -1753,15 +1813,11 @@ Compare the imported real rank-one cover with pairs (g,φ), where g∈SL₂(ℝ)
 
 ### From TauCetiRoadmap.ModularForms
 
-Conventions: the arithmetic normalization of Uₚ, under which aₙ(UₚF)=a_(pn)(F), and the normalized Fricke operator, (√N)^(2−k) times the native weight-k slash by (0,−1;N,0); at weight zero these are F↦(1/p)Σ_(0≤j<p)F((τ+j)/p) and F↦F(−1/(Nτ)). §0.2: eta’s SL₂(ℤ) transformation, namely η(τ+1)=exp(πi/12)η(τ), η(−1/τ)=√(−iτ)η(τ) with the principal root, and for every γ=[[a,b],[c,d]]∈SL₂(ℤ) a constant ε(γ), independent of τ, with ε(γ)²⁴=1 and η(γτ)=ε(γ)√(cτ+d)η(τ) on ℍ, given for c>0 by exp(πi((a+d)/(12c)−s(d,c)−1/4)) with the Dedekind sum s(d,c); thus ε(T)=exp(πi/12), ε(S)=exp(−πi/4) and ε(−I)=−i. Layer 10A: the compactified curve X(Γ) of a congruence subgroup, its cusp and elliptic counts and the genus formula. Layer 10B: line-bundle cohomology, Riemann–Roch and Serre duality on connected compact Riemann surfaces. The vector-bundle vanishing of high twists is a Part II extension contract; the Dolbeault comparison and Serre duality it builds on are ComplexKahlerGeometry K2 and K5b.1.
-
-What ModularForms must provide (gap:vector-bundle-dolbeault): For a finite-rank holomorphic vector bundle E on a compact Riemann surface C and an effective divisor D of positive degree on every connected component, prove H¹(C;E(nD))=0 for all sufficiently large n.
-
-Extend ModularForms 10B’s line bundles O_D to the twists E(nD)=E⊗O(nD) of every finite-rank holomorphic vector bundle E on a compact Riemann surface C, and prove H¹(C;E(nD))=0 for n≫0 when the effective cusp divisor D has positive degree on every connected component. On a connected compact curve this is exactly D≠0. A nonzero divisor supported on only one of two elliptic components does not kill H¹(O) on the other component, so total nonzeroness alone does not suffice on a disconnected curve. ComplexKahlerGeometry K2 identifies H¹(C;E(nD)) with the Dolbeault group H^(0,1)(C;E(nD)), so once H¹(E(nD))=0 every smooth (0,1)-form with values in E(nD) is ∂̄-exact. A route: K5b.1’s Serre duality identifies H¹(C;E(nD)) with the dual of H⁰(C;E*⊗K_C(−nD)), a decreasing chain of subspaces of the finite-dimensional H⁰(C;E*⊗K_C) whose intersection is zero by the identity theorem on each component met by D. The contract is generic: it contains no Fourier, cusp-growth or automorphic input; the cusp primitives, cutoffs, growth control and descent of §8.6 stay in this roadmap. This is a vector-bundle extension in the base roadmap’s direction. This is the Part II extension at Layer 10B, vector-bundle extension. The base theory stops at the interface described above.
+Conventions: the arithmetic normalization of Uₚ, under which aₙ(UₚF)=a_(pn)(F), and the normalized Fricke operator, (√N)^(2−k) times the native weight-k slash by (0,−1;N,0); at weight zero these are F↦(1/p)Σ_(0≤j<p)F((τ+j)/p) and F↦F(−1/(Nτ)). §0.2: eta’s SL₂(ℤ) transformation, namely η(τ+1)=exp(πi/12)η(τ), η(−1/τ)=√(−iτ)η(τ) with the principal root, and for every γ=[[a,b],[c,d]]∈SL₂(ℤ) a constant ε(γ), independent of τ, with ε(γ)²⁴=1 and η(γτ)=ε(γ)√(cτ+d)η(τ) on ℍ, given for c>0 by exp(πi((a+d)/(12c)−s(d,c)−1/4)) with the Dedekind sum s(d,c); thus ε(T)=exp(πi/12), ε(S)=exp(−πi/4) and ε(−I)=−i. Layer 10A: the compactified curve X(Γ) of a congruence subgroup, its cusp and elliptic counts and the genus formula. Layer 10B: line-bundle cohomology, Riemann–Roch and Serre duality on connected compact Riemann surfaces. §10E: for a finite-rank holomorphic vector bundle E on a compact Riemann surface C and an effective divisor D of positive degree on every connected component, H¹(C;E(nD))=0 for all sufficiently large n, where E(nD)=E⊗O(nD) extends 10B’s line bundles O_D. On a connected compact curve the condition on D is exactly D≠0; a nonzero divisor supported on only one of two elliptic components does not kill H¹(O) on the other component. H¹ is the Dolbeault group H^(0,1)(C;E(nD)), so for such n every smooth (0,1)-form with values in E(nD) is ∂̄-exact, the form §8.6 uses. The statement is generic: it contains no Fourier, cusp-growth or automorphic input, and the cusp primitives, cutoffs, growth control and descent of §8.6 stay in this roadmap. The Dolbeault comparison and Serre duality it builds on are ComplexKahlerGeometry K2 and K5b.1.
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
-K2: the Dolbeault complex of a finite-rank holomorphic vector bundle E on a complex manifold M, with the sheaf 𝒪(E) of K4, and the bundle-valued Dolbeault comparison H^q(M;𝒪(Ω^p⊗E))≃H^(p,q)(M;E), natural in E, together with Ω^(n,q)(E*)≃Ω^(0,q)(E*⊗K_M). K5b.1: for finite-rank holomorphic vector bundles on a compact complex manifold, with no connectedness hypothesis and including rank zero and empty M, finite-dimensional Dolbeault cohomology and Serre duality H^q(M;E)*≃H^(n−q)(M;E*⊗K_M). On a compact Riemann surface C this reads H¹(C;E)*≃H⁰(C;E*⊗K_C). Section 8.6 applies both to the twists E(nD) of the ModularForms contract above; neither gives the vanishing of H¹(C;E(nD)) for large n, which that contract supplies.
+K2: the Dolbeault complex of a finite-rank holomorphic vector bundle E on a complex manifold M, with the sheaf 𝒪(E) of K4, and the bundle-valued Dolbeault comparison H^q(M;𝒪(Ω^p⊗E))≃H^(p,q)(M;E), natural in E, together with Ω^(n,q)(E*)≃Ω^(0,q)(E*⊗K_M). K5b.1: for finite-rank holomorphic vector bundles on a compact complex manifold, with no connectedness hypothesis and including rank zero and empty M, finite-dimensional Dolbeault cohomology and Serre duality H^q(M;E)*≃H^(n−q)(M;E*⊗K_M). On a compact Riemann surface C this reads H¹(C;E)*≃H⁰(C;E*⊗K_C). Section 8.6 applies both to the twists E(nD) of ModularForms §10E above; neither gives the vanishing of H¹(C;E(nD)) for large n, which ModularForms §10E supplies.
 
 ### From TauCetiRoadmap.ContourIntegration
 
@@ -1795,16 +1851,22 @@ Locators use the source identifiers and editions below. Zwegers2002 uses the the
 - **Pak2002**: Igor Pak. *Partition bijections, a survey* (2002). Sections 2.2, 6 and 7. [author-page](https://www.math.ucla.edu/~pak/papers/psurvey.pdf).
 - **BruinierFunke2003**: Jan Hendrik Bruinier, Jens Funke. *On Two Geometric Theta Lifts* (2002). Section 3, Proposition 3.2, Theorem 3.7 and Corollary 3.8. [open-repository](https://arxiv.org/abs/math/0212286v4).
 - **AndrewsGarvan1988**: George E. Andrews and Frank G. Garvan. *Dyson’s crank of a partition* (1988). Section 1, equations (1.1)–(1.15), crank definition, Theorem 1 and Section 2; pp. 167–170. [publisher-open](https://www.ams.org/journals/bull/1988-18-02/S0273-0979-1988-15637-6/S0273-0979-1988-15637-6.pdf).
-- **BevilacquaChandranChoi2019**: Erin Bevilacqua, Kapil Chandran, Yunseo Choi. *Ramanujan Congruences for Fractional Partition Functions* (2019). Introduction, p. 1, unnumbered prime-power congruences; lines 36–44. [open-repository](https://arxiv.org/abs/1907.06716v1).
+- **BevilacquaChandranChoi2019**: Erin Bevilacqua, Kapil Chandran, Yunseo Choi. *Ramanujan Congruences for Fractional Partition Functions* (2019). Introduction, p. 1, unnumbered prime-power congruences. [open-repository](https://arxiv.org/abs/1907.06716v1).
 - **Andrews1976**: George E. Andrews. *The Theory of Partitions* (1976). Chapters 1, 7 and 10. [DOI](https://doi.org/10.1017/CBO9780511608650).
-- **Watson1938**: G. N. Watson. *Ramanujans Vermutung über Zerfällungsanzahlen* (1938). Hauptsätze 1, 3–4, pp. 98–99, lines 76 and 123–126; §§2–5 for proof filtrations; p. 98, line 108 for p(243) modulo 343. [open-repository](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0179/LOG_0012.pdf).
-- **Atkin1967**: A. O. L. Atkin. *Proof of a conjecture of Ramanujan* (1967). Theorem 2, p. 14, line 28; Lemma 10 and (29)–(33), p. 23, lines 375–410; Lemmas 8 and 14 for integral filtrations. [publisher-open](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/71DCFFC35C9742F396BD35FDC848BDE5/S0017089500000045a.pdf/proof_of_a_conjecture_of_ramanujan.pdf).
-- **BringmannOno2006**: Kathrin Bringmann and Ken Ono. *The f(q) mock theta function conjecture and partition ranks* (2006). Author version §2, (2.1)–(2.5) and Theorem 2.1, pp. 5–6, lines 270–337. [author-page](https://www.mi.uni-koeln.de/Bringmann/mock2-1.pdf).
-- **Garvan1988**: Frank G. Garvan. *New combinatorial interpretations of Ramanujan’s partition congruences mod 5, 7 and 11* (1988). (1.27)–(1.29), pp. 50–51, lines 154–163; §§2–6 for vector-crank dissections; §8 for the rank-five comparison. [publisher-open](https://www.ams.org/journals/tran/1988-305-01/S0002-9947-1988-0920146-8/S0002-9947-1988-0920146-8.pdf).
+- **Watson1938**: G. N. Watson. *Ramanujans Vermutung über Zerfällungsanzahlen* (1938). Hauptsätze 1, 3–4, pp. 98–99; §§2–5 for proof filtrations; p. 98 for p(243) modulo 343. [open-repository](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0179/LOG_0012.pdf).
+- **Atkin1967**: A. O. L. Atkin. *Proof of a conjecture of Ramanujan* (1967). Theorem 2, p. 14; Lemma 10 and (29)–(33), p. 23; Lemmas 8 and 14 for integral filtrations. [publisher-open](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/71DCFFC35C9742F396BD35FDC848BDE5/S0017089500000045a.pdf/proof_of_a_conjecture_of_ramanujan.pdf).
+- **BringmannOno2006**: Kathrin Bringmann and Ken Ono. *The f(q) mock theta function conjecture and partition ranks* (2006). Author version §2, (2.1)–(2.5) and Theorem 2.1, pp. 5–6. [author-page](https://www.mi.uni-koeln.de/Bringmann/mock2-1.pdf).
+- **Garvan1988**: Frank G. Garvan. *New combinatorial interpretations of Ramanujan’s partition congruences mod 5, 7 and 11* (1988). (1.27)–(1.29), pp. 50–51; §§2–6 for vector-crank dissections; §8 for the rank-five comparison. [publisher-open](https://www.ams.org/journals/tran/1988-305-01/S0002-9947-1988-0920146-8/S0002-9947-1988-0920146-8.pdf).
 - **Hickerson1988**: D. R. Hickerson. *On the seventh order mock theta functions* (1988). pp. 665–666, seventh-order Hecke identities. [DOI](https://doi.org/10.1007/bf01394280).
-- **Andrews1986**: George E. Andrews. *The fifth and seventh order mock theta functions* (1986). Bailey’s Lemma (2.3)–(2.6), pp. 114–115, lines 93–110; Theorems 3–4, 9 and 13, pp. 118–119, 125 and 132–133, lines 241, 266, 450, 698; corrections specified by Zwegers2002 lines 4123–4124. [publisher-open](https://www.ams.org/journals/tran/1986-293-01/S0002-9947-1986-0814916-2/S0002-9947-1986-0814916-2.pdf).
+- **Andrews1986**: George E. Andrews. *The fifth and seventh order mock theta functions* (1986). Bailey’s Lemma (2.3)–(2.6), pp. 114–115; Theorems 3–4, 9 and 13, pp. 118–119, 125 and 132–133; corrections specified by Zwegers2002 §4.4, p. 73. [publisher-open](https://www.ams.org/journals/tran/1986-293-01/S0002-9947-1986-0814916-2/S0002-9947-1986-0814916-2.pdf).
 - **AtkinSwinnertonDyer1954**: A. O. L. Atkin and P. Swinnerton-Dyer. *Some Properties of Partitions* (1954). pp. 84–106, complete rank dissections modulo 5 and 7. [DOI](https://doi.org/10.1112/plms/s3-4.1.84).
 
-- **KnoppMason2009**: Marvin Knopp and Geoffrey Mason. *Logarithmic vector-valued modular forms* (2009), arXiv v1 §2.2, Lemma 2.1, Theorem 2.2 and Lemma 2.3, pp. 4–6, KnoppMason2009 line 220 (and lines 188–241). [arXiv](https://arxiv.org/abs/0910.3976v1).
+- **KnoppMason2009**: Marvin Knopp and Geoffrey Mason. *Logarithmic vector-valued modular forms* (2009), arXiv v1 §2.2, Lemma 2.1, Theorem 2.2 and Lemma 2.3, pp. 4–6. [arXiv](https://arxiv.org/abs/0910.3976v1).
 
-- **Warnaar2001**: S. Ole Warnaar. *Partial-sum analogues of the Rogers–Ramanujan identities* (2001), arXiv v1, (1.3)–(1.4), pp. 1–2, and (1.6), p. 2; Warnaar2001 line 45 and Warnaar2001 line 92. [open-repository](https://arxiv.org/abs/math/0108193v1).
+- **Warnaar2001**: S. Ole Warnaar. *Partial-sum analogues of the Rogers–Ramanujan identities* (2001), arXiv v1, (1.3)–(1.4), pp. 1–2, and (1.6), p. 2. [open-repository](https://arxiv.org/abs/math/0108193v1).
+
+- **FormichellaStraub2018**: Sam Formichella and Armin Straub. *Gaussian binomial coefficients with negative arguments* (2018), arXiv v1, Lemma 1.3(c), p. 3, and Theorem 1.7, p. 4. [open-repository](https://arxiv.org/abs/1802.02684v1).
+
+- **CGZ2017**: Frank Calegari, Stavros Garoufalidis and Don Zagier. *Bloch groups, algebraic K-theory, units, and Nahm’s Conjecture* (2017), arXiv v3, §7.2, (45), p. 37. [open-repository](https://arxiv.org/abs/1712.04887v3).
+
+- **Zagier2007**: Don Zagier. *The dilogarithm function* (2007), in *Frontiers in Number Theory, Physics, and Geometry II*, Chapter II, §3A, (23)–(24), pp. 41–42. [author-page](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-30308-4_1/fulltext.pdf).
