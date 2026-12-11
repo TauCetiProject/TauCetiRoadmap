@@ -248,27 +248,27 @@ Let f:C→S be a proper flat finitely presented family of geometrically connecte
 
 No Noetherian hypothesis on S. Projective bundles use invertible quotients; g is constant on S.
 
-One proof uses the following inputs and comparisons. Use gap:stable-tricanonical-embedding for very ampleness of ω³ and H¹(ω³)=0 on every geometric stable fibre; StableReduction Layer 8 proves only global generation of ω³ and the vanishing, which do not give an embedding. Use the arbitrary-base Gorenstein dualizing comparison of gap:cm-duality-arbitrary-base, the proper perfect pushforward of EnhancedDerivedSheaves §E1.9 and the single-degree free-locus criterion of AlgebraicModuliForArithmeticGeometry §7.2. Fibre vanishing makes the degree-zero locus all of S. Apply the relative very-ampleness criterion to evaluation. On affine qcqs bases, descend the finitely presented family, nodality, stability and the polarization to a Noetherian model; glue the base-change-compatible comparison. Use Layer 0 finite-stage, cohomology and log-dualizing comparisons, EnhancedDerivedSheaves §E1.9 `perfect_proper_pushforward`, AlgebraicModuliForArithmeticGeometry §7.2 `single_degree_free_locus` and gap:cm-duality-arbitrary-base for the arbitrary-base extension.
+One proof uses the following inputs and comparisons. Use StableReduction §8.8 for very ampleness of ω³ and H¹(ω³)=0 on every geometric stable fibre. Use the arbitrary-base Gorenstein dualizing comparison of gap:cm-duality-arbitrary-base, the proper perfect pushforward of EnhancedDerivedSheaves §E1.9 and the single-degree free-locus criterion of AlgebraicModuliForArithmeticGeometry §7.2. Fibre vanishing makes the degree-zero locus all of S. Apply the relative very-ampleness criterion to evaluation. On affine qcqs bases, descend the finitely presented family, nodality, stability and the polarization to a Noetherian model; glue the base-change-compatible comparison. Use Layer 0 finite-stage, cohomology and log-dualizing comparisons, EnhancedDerivedSheaves §E1.9 `perfect_proper_pushforward`, AlgebraicModuliForArithmeticGeometry §7.2 `single_degree_free_locus` and gap:cm-duality-arbitrary-base for the arbitrary-base extension.
 
 For g=2, E has rank 5 and evaluation embeds in P⁴ with degree 6. The result applies to nonreduced and non-Noetherian bases, without silently restricting the moduli functor.
 
 ([dm](#references), §1, pp. 76–78, duality and tricanonical embedding; Theorem 1.2, p. 77 (dm line 105), very ampleness of ω³ and vanishing of H¹(ω^n) for n≥2 on a stable curve. Provides the stable-fibre calculation, with relative conclusions whose arbitrary-base extension is made explicit here.; [mc0-stacks-moduli](#references), Lemmas 109.19.1 and 109.19.3 (0E6R), pp. 19–21. Gorenstein curve families have an invertible relative dualizing sheaf compatible with unrestricted base change.; [mc1-perf](#references), Lemma 75.25.4(1) (0CTM), pp. 61–62; Lemma 75.26.4, pp. 64–65. The flat proper finitely presented special case gives perfect pushforward and arbitrary derived base change; the single-degree free locus then gives the required bundle universally.)
 
-*Needs:* gap:stable-tricanonical-embedding, gap:cm-duality-arbitrary-base, EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`), StableReduction Layer 2, StableReduction Layer 3, AlgebraicModuliForArithmeticGeometry §§7.2–7.3, 7.6, SchemeAndStackFoundations §0.9, SchemeAndStackFoundations §5.4, AlgebraicModuliForArithmeticGeometry §§1.1–1.7, [the tricanonical hilbert polynomial](#11-the-tricanonical-hilbert-polynomial), [genus and cohomology over arbitrary bases](#02-genus-and-cohomology-over-arbitrary-bases), [log dualizing sheaves over arbitrary bases](#03-log-dualizing-sheaves-over-arbitrary-bases).
+*Needs:* StableReduction §8.8, gap:cm-duality-arbitrary-base, EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`), StableReduction Layer 2, StableReduction Layer 3, AlgebraicModuliForArithmeticGeometry §§7.2–7.3, 7.6, SchemeAndStackFoundations §0.9, SchemeAndStackFoundations §5.4, AlgebraicModuliForArithmeticGeometry §§1.1–1.7, [the tricanonical hilbert polynomial](#11-the-tricanonical-hilbert-polynomial), [genus and cohomology over arbitrary bases](#02-genus-and-cohomology-over-arbitrary-bases), [log dualizing sheaves over arbitrary bases](#03-log-dualizing-sheaves-over-arbitrary-bases).
 
 ### 1.3 Tricanonical Hilbert polynomial and frame rank
 
-Apply the pluricanonical vanishing and cohomology and base change of StableReduction Layers 2 and 8, with very ampleness of ω³ from gap:stable-tricanonical-embedding, to a stable genus-g curve, g≥2. Its tricanonical direct image has rank 5g−5, the canonical embedding is into P_S(f_*ω³), of relative projective dimension 5g−6, becoming an embedding into `P^{5g−6}_S` after a local projective frame, its degree is 6g−6 and its Hilbert polynomial is (6t−1)(g−1). These are the numerical inputs to the Hilbert moduli construction, not a second development of the curve cohomology of StableReduction Layer 2.
+Apply the pluricanonical vanishing and cohomology and base change of StableReduction Layers 2 and 8, with very ampleness of ω³ from StableReduction §8.8, to a stable genus-g curve, g≥2. Its tricanonical direct image has rank 5g−5, the canonical embedding is into P_S(f_*ω³), of relative projective dimension 5g−6, becoming an embedding into `P^{5g−6}_S` after a local projective frame, its degree is 6g−6 and its Hilbert polynomial is (6t−1)(g−1). These are the numerical inputs to the Hilbert moduli construction, not a second development of the curve cohomology of StableReduction Layer 2.
 
 Here g≥2; every curve family is stable, unpointed, proper, flat and finitely presented with geometrically connected nodal genus-g fibres. The base-general conclusion requires the stated foundational and arbitrary-base approximation inputs; the cohomology and duality results of StableReduction Layer 2 have locally Noetherian base scope.
 
-One proof uses the following inputs and comparisons. Use the m≥2 vanishing of StableReduction Layer 8, very ampleness of ω³ from gap:stable-tricanonical-embedding, and the arbitrary-base extension gap:cm-duality-arbitrary-base, to obtain locally free direct images and their compatible evaluation embedding. Compute the degree of ω³ from deg ω=2g−2 and its Hilbert polynomial and rank by Riemann–Roch on the curve (StableReduction Layer 2).
+One proof uses the following inputs and comparisons. Use the m≥2 vanishing of StableReduction Layer 8, very ampleness of ω³ from StableReduction §8.8, and the arbitrary-base extension gap:cm-duality-arbitrary-base, to obtain locally free direct images and their compatible evaluation embedding. Compute the degree of ω³ from deg ω=2g−2 and its Hilbert polynomial and rank by Riemann–Roch on the curve (StableReduction Layer 2).
 
 For m=3 the rank is 5g−5 and the projective dimension is 5g−6.
 
 ([dm](#references), Theorem 1.2 and its corollary, printed pp. 77–78 (PDF pp. 4–5).)
 
-*Needs:* gap:stable-tricanonical-embedding, gap:cm-duality-arbitrary-base, AlgebraicModuliForArithmeticGeometry §§1.1–1.7, StableReduction Layer 2, StableReduction Layer 3, StableReduction Layer 8, [arbitrary-base tricanonical comparison](#12-arbitrary-base-tricanonical-comparison).
+*Needs:* StableReduction §8.8, gap:cm-duality-arbitrary-base, AlgebraicModuliForArithmeticGeometry §§1.1–1.7, StableReduction Layer 2, StableReduction Layer 3, StableReduction Layer 8, [arbitrary-base tricanonical comparison](#12-arbitrary-base-tricanonical-comparison).
 
 ### 1.4 The universal relative polarization locus
 
@@ -4959,11 +4959,11 @@ Use the actual ideal subtype, native R-duals and R-module tensor action. No priv
 
 ### 2.225 Stably reflexive module
 
-For a commutative ring R and an R-module M, stable reflexivity means that the native evaluation M→M** is bijective and Ext_R^i(M,R)=Ext_R^i(M*,R)=0 for every i>0, where M*=Hom_R(M,R). The predicate itself imposes no finiteness; it is `IsStablyReflexive`, with Ext the native `Ext R (ModuleCat R)` in positive degrees. The finite Noetherian theory below adds those hypotheses explicitly. On finite modules over a Noetherian R this agrees with the existing finitely generated Gorenstein-projective predicate; no second complete-resolution or Gorenstein-projective object is defined here.
+For a commutative ring R and an R-module M, stable reflexivity means that the native evaluation M→M** is bijective and Ext_R^i(M,R)=Ext_R^i(M*,R)=0 for every i>0, where M*=Hom_R(M,R). The predicate itself imposes no finiteness; it is `IsStablyReflexive`, with Ext the localization-defined `CategoryTheory.Abelian.Ext` in positive degrees. The finite Noetherian theory below adds those hypotheses explicitly. On finite modules over a Noetherian R this agrees with the existing finitely generated Gorenstein-projective predicate; no second complete-resolution or Gorenstein-projective object is defined here.
 
 Here R is commutative; M is an R-module.
 
-One proof uses the following inputs and comparisons. Conjoin the existing reflexivity predicate with categorical vanishing of the two actual positive Ext families. Use native ModuleCat Ext objects; identify their zero objects with vanishing of the underlying module. In the finite Noetherian case, splice the two finite free resolutions to compare with the imported Gorenstein-projective predicate; in the other direction its totally acyclic complex gives the two Ext vanishings and canonical biduality. This is a compatibility theorem, not a new complete-resolution infrastructure.
+One proof uses the following inputs and comparisons. Conjoin the existing reflexivity predicate with categorical vanishing of the two actual positive Ext families. Use the native `CategoryTheory.Abelian.Ext` groups of `ModuleCat R`; vanishing means that each group is trivial. In the finite Noetherian case, splice the two finite free resolutions to compare with the imported Gorenstein-projective predicate; in the other direction its totally acyclic complex gives the two Ext vanishings and canonical biduality. This is a compatibility theorem, not a new complete-resolution infrastructure.
 
 The bidual map must be canonical evaluation. Both positive Ext families, at every degree, are required.
 
@@ -4986,7 +4986,7 @@ The construction has the following API.
 
 ([ile](#references), Definition 3.1 and Remark 3.2, §3, p. 6. Defines absolute stable reflexivity; for finite modules over Noetherian rings it agrees with Gorenstein dimension zero.; [ile](#references), Remark 3.2, p. 6; Proposition 4.3, pp. 9–10. The finite Noetherian absolute theory has Gorenstein dimension zero and a complete projective hull; this identifies it with the imported cycle description.)
 
-*Needs:* `Module.IsReflexive`, `Ext`, StablePeriodicCurved Layer 2.
+*Needs:* `Module.IsReflexive`, `CategoryTheory.Abelian.Ext`, StablePeriodicCurved Layer 2.
 
 ### 2.226 Relative stable reflexivity
 
@@ -5050,7 +5050,7 @@ The construction has the following API.
 
 ([ile](#references), Definition 4.1, Proposition 4.3 and Remark 4.4, §4, pp. 9–10. Splicing the module and dual resolutions gives a complete hull; its tensor and shifted-dual tensor complexes are exact.; [knudsen2](#references), Appendix, Theorem 2(2), pp. 192–194, knudsen2 line 977. Uses a doubly infinite finite locally free complex and its dual with universal coefficient acyclicity.)
 
-*Needs:* `CategoryTheory.ProjectiveResolution.isoExt`, DeformationAndDerivedPatchingAlgebra §3.3, StablePeriodicCurved Layer 2, [relative stable reflexivity](#2226-relative-stable-reflexivity).
+*Needs:* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj`, DeformationAndDerivedPatchingAlgebra §3.3, StablePeriodicCurved Layer 2, [relative stable reflexivity](#2226-relative-stable-reflexivity).
 
 ### 2.228 Universal coefficient criterion
 
@@ -5078,7 +5078,7 @@ A flat map alone gives no reflection; include R→0 as a failure test. The all-N
 
 ([knudsen2](#references), Appendix, Proposition 5 and Proposition 6, pp. 194–195. Localizes the relative condition and compares it with completion.; [ile](#references), Remark 3.6, pp. 7–8, and Proposition 4.3, pp. 9–10. Universal-coefficient and complete-resolution criteria yield the displayed ambient flat change and reflection.; [stacks-completion](#references), Algebra Lemma 10.97.3, tag 00MC. Provides the faithful flatness needed when the ambient extension is maximal-ideal completion.)
 
-*Needs:* `CategoryTheory.ProjectiveResolution.isoExt`, DeformationAndDerivedPatchingAlgebra §3.3, [universal coefficient criterion](#2228-universal-coefficient-criterion).
+*Needs:* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj`, DeformationAndDerivedPatchingAlgebra §3.3, [universal coefficient criterion](#2228-universal-coefficient-criterion).
 
 ### 2.230 Knudsen completion theorem
 
@@ -5154,7 +5154,7 @@ The source module is T⊗_R L, not L endowed with an invented completed action. 
 
 ([ile](#references), Example 2.6 and Corollary 2.7, §2, pp. 4–5; Remark 3.6, pp. 7–8. Uses projective resolutions to compare fibre/change-of-rings Ext; the displayed flat adjunction is the degreewise specialization.; [knudsen2](#references), Appendix, Theorem 2 and Proposition 6, pp. 192–195. The completed criterion concerns actual duals and Ext over the completed chart ring.)
 
-*Needs:* `CategoryTheory.ProjectiveResolution.isoExt`, DeformationAndDerivedPatchingAlgebra §3.3, [faithfully flat reflection of stable reflexivity](#2229-faithfully-flat-reflection-of-stable-reflexivity), [actual relative hom and compatible quotient homs](#2222-actual-relative-hom-and-compatible-quotient-homs).
+*Needs:* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj`, DeformationAndDerivedPatchingAlgebra §3.3, [faithfully flat reflection of stable reflexivity](#2229-faithfully-flat-reflection-of-stable-reflexivity), [actual relative hom and compatible quotient homs](#2222-actual-relative-hom-and-compatible-quotient-homs).
 
 ### 2.235 Arbitrary completed-coefficient exchange
 
@@ -5923,7 +5923,7 @@ N=2 fails because of hyperelliptic[−1].
 
 ([dm](#references), §5.14, p. 108.)
 
-*Needs:* AbelianSchemesAndArithmeticModuli §A6.18 `polarizedAutomorphisms`, gap:strong-torelli-faithfulness, [full symplectic level on smooth curves](#42-full-symplectic-level-on-smooth-curves), PELModuli §§M6.9–M6.10, StableReduction Layer 3, JacobianChallenge Layer D.
+*Needs:* AbelianSchemesAndArithmeticModuli §A6.18 `polarizedAutomorphisms`, FaltingsFinitenessAndIsogenyTheorems §R28.5.14, [full symplectic level on smooth curves](#42-full-symplectic-level-on-smooth-curves), PELModuli §§M6.9–M6.10, StableReduction Layer 3, JacobianChallenge Layer D.
 
 ### 4.5 Nonnegative dualizing degree along a section
 
@@ -6110,7 +6110,7 @@ For a constant genus-two family E₃ has rank five and degree zero; its determin
 
 ### Dependencies
 
-Layers 0–3; StableReduction Layers 1–5 and 8; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 1.18–1.23, 3.3–3.7, 4.15, 5.1–5.10; AlgebraicModuliForArithmeticGeometry §§1.1–1.7, 2.1–2.2, 5.1–5.4, 7.3, 8.1–8.3; JacobianChallenge Layer D; JacobianChallengePartII §§1.1–1.4; AbelianSchemesAndArithmeticModuli §§A3.1–A3.8, A6.18; AbelianSchemesAndArithmeticModuliPartII §B4.1; PELModuli §§M6.9–M6.10; K3SurfacesAndSymplecticBoundedness §6.0b; ComplexComparisonPartII §§C3.2d.1–C3.2d.4. The single ample determinant on the integral level cover is SchemeAndStackFoundations §4.15 `level_structure_cover_ample`.
+Layers 0–3; StableReduction Layers 1–5 and 8; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 1.18–1.23, 3.3–3.7, 4.15, 5.1–5.10; AlgebraicModuliForArithmeticGeometry §§1.1–1.7, 2.1–2.2, 5.1–5.4, 7.3, 8.1–8.3; JacobianChallenge Layer D; JacobianChallengePartII §§1.1–1.4; AbelianSchemesAndArithmeticModuli §§A3.1–A3.8, A6.18; AbelianSchemesAndArithmeticModuliPartII §B4.1; FaltingsFinitenessAndIsogenyTheorems §R28.5.14; PELModuli §§M6.9–M6.10; K3SurfacesAndSymplecticBoundedness §6.0b; ComplexComparisonPartII §§C3.2d.1–C3.2d.4. The single ample determinant on the integral level cover is SchemeAndStackFoundations §4.15 `level_structure_cover_ample`.
 
 ## Layer 5: Hodge determinant and integral Noether comparison
 
@@ -6596,13 +6596,13 @@ The construction has the following API.
 
 On geometric points the smooth full-level Torelli morphism has fibres of size at most2. On nonhyperelliptic curves the two objects (C,α) and (C,−α) are distinct for N≥3; for hyperelliptic curves they are isomorphic. Since every smooth genus-two curve is hyperelliptic, the genus-two map is injective on geometric points. Finite fibres do not imply the smooth Torelli map is a finite morphism.
 
-One proof uses the following inputs and comparisons. Import strong classical Torelli: a ppav isomorphism of Jacobians equals ± the Jacobian of a curve isomorphism, with the hyperelliptic qualification. Apply the pairing-level compatibility; on a nonhyperelliptic curve there is no curve automorphism inducing −1. For genus 2 use the hyperelliptic double cover. Strong Torelli with its sign and hyperelliptic distinction is gap:strong-torelli-faithfulness.
+One proof uses the following inputs and comparisons. Import strong classical Torelli: a ppav isomorphism of Jacobians equals ± the Jacobian of a curve isomorphism, with the hyperelliptic qualification. Apply the pairing-level compatibility; on a nonhyperelliptic curve there is no curve automorphism inducing −1. For genus 2 use the hyperelliptic double cover. Strong Torelli is AbelianSchemesAndArithmeticModuliPartII §B4.1; its sign uniqueness, the hyperelliptic distinction and the absence of an automorphism inducing −1 on a nonhyperelliptic curve are FaltingsFinitenessAndIsogenyTheorems §R28.5.14. That the hyperelliptic involution ι of a hyperelliptic curve induces −1 on its Jacobian is proved here from the double cover C→ℙ¹: the divisors Q+ι(Q) are its fibres, hence linearly equivalent.
 
 The blanket claim of noninjectivity for every g≥2 is excluded.
 
 ([milne](#references), Theorem 12.1(a)–(b), printed/PDF p. 38; uniqueness/sign proof pp. 38–39; proof of (a) §13, pp. 40–45; [dgh](#references), §6.1, printed/PDF p. 24, paragraph following diagram (6.1).)
 
-*Needs:* gap:strong-torelli-faithfulness, [the smooth full-level torelli morphism](#63-the-smooth-full-level-torelli-morphism), [rigidity of full curve level](#44-rigidity-of-full-curve-level), JacobianChallenge Layer D.
+*Needs:* AbelianSchemesAndArithmeticModuliPartII §B4.1, FaltingsFinitenessAndIsogenyTheorems §R28.5.14, [the smooth full-level torelli morphism](#63-the-smooth-full-level-torelli-morphism), [rigidity of full curve level](#44-rigidity-of-full-curve-level), JacobianChallenge Layer D.
 
 ### 6.7 Hodge pullback along smooth full-level Torelli
 
@@ -6716,13 +6716,13 @@ Over an algebraically closed field k of arbitrary characteristic with N invertib
 
 Here g≥2, N≥3, p∤N, and the fixed symplectic pairing convention of τ_N. Use strong Torelli including its ± uniqueness statement, not merely injectivity of the curve-isomorphism-class map.
 
-One proof uses the following inputs and comparisons. Use strong Torelli in every characteristic, gap:strong-torelli-faithfulness. Compare two polarized Jacobian isomorphisms using the induced curve isomorphism up to sign. Transport full level across that curve isomorphism. The only remaining possibilities are α and −α. For N≥3 these levels differ as torsion trivializations, including in characteristic 2. Strong Torelli says −1 is induced by a curve automorphism exactly in the hyperelliptic case. The resulting point count and finite-type morphism give quasi-finiteness; no infinitesimal-fibre conclusion follows.
+One proof uses the following inputs and comparisons. Use strong Torelli in every characteristic: AbelianSchemesAndArithmeticModuliPartII §B4.1 over an algebraically closed field, with the ± uniqueness and the hyperelliptic distinction of FaltingsFinitenessAndIsogenyTheorems §R28.5.14. Compare two polarized Jacobian isomorphisms using the induced curve isomorphism up to sign. Transport full level across that curve isomorphism. The only remaining possibilities are α and −α. For N≥3 these levels differ as torsion trivializations, including in characteristic 2. By the uniqueness of FaltingsFinitenessAndIsogenyTheorems §R28.5.14, −1 is induced by a curve automorphism only in the hyperelliptic case, and there the hyperelliptic involution induces it ([finite torelli fibres and the sign ambiguity](#66-finite-torelli-fibres-and-the-sign-ambiguity)). The resulting point count and finite-type morphism give quasi-finiteness; no infinitesimal-fibre conclusion follows.
 
 For a nonhyperelliptic genus 3 curve and N=3 there are two different curve-level points with the same ppav-level image. For a genus 2 curve and any allowed N there is one point in a nonempty fibre. Characteristic2 with odd N is allowed: multiplication by −1 on étale N-torsion is not multiplication by 1. A compact-type degeneration of a smooth genus 2 curve to two elliptic components has decomposable Jacobian in A₂ but no smooth preimage there; smooth Torelli is not proper.
 
 ([milne](#references), Theorem 12.1(a,b), pp. 38–39; existence proof begins §13, pp. 40–41. A polarized Jacobian isomorphism is induced by a curve isomorphism up to sign; sign uniqueness depends on hyperellipticity.; [dgh](#references), §6.1, pp. 23–25, diagram(6.1). The smooth fine-level Jacobian and its Cartesian universal family over a characteristic-zero component. The integral construction here is supplied by JacobianChallengePartII §§1.1–1.4 and PELModuli, not inferred from this complex-geometric passage.)
 
-*Needs:* gap:strong-torelli-faithfulness, JacobianChallengePartII §§1.1–1.4, [full-level torelli by the relative jacobian](#612-full-level-torelli-by-the-relative-jacobian), [finite torelli fibres and the sign ambiguity](#66-finite-torelli-fibres-and-the-sign-ambiguity), [rigidity of full curve level](#44-rigidity-of-full-curve-level).
+*Needs:* AbelianSchemesAndArithmeticModuliPartII §B4.1, FaltingsFinitenessAndIsogenyTheorems §R28.5.14, JacobianChallengePartII §§1.1–1.4, [full-level torelli by the relative jacobian](#612-full-level-torelli-by-the-relative-jacobian), [finite torelli fibres and the sign ambiguity](#66-finite-torelli-fibres-and-the-sign-ambiguity), [rigidity of full curve level](#44-rigidity-of-full-curve-level).
 
 ### 6.15 Stable Picard and Hodge comparison along a moduli atlas
 
@@ -6802,13 +6802,13 @@ Let k be algebraically closed, X normal integral projective over k, and C→X a 
 
 The classifying map is to coarse curve moduli; adding a level is not part of maximal variation. X is integral and U is dense and nonempty; a dimension-zero X is permitted.
 
-One proof uses the following inputs and comparisons. Unlevelled strong Torelli gives finite geometric fibres on the smooth locus; this follows from the same JacobianChallengePartII §§1.1–1.4 supplier used in [the sign ambiguity in geometric torelli fibres](#614-the-sign-ambiguity-in-geometric-torelli-fibres) after forgetting level. Compose the generically quasi-finite U classifying map with this quasi-finite smooth Torelli map. The image of U is dense in h(X), so the resulting dominant map to Z has finite generic residue-field extension. Retain the full inseparable degree. Positive-dimensional boundary fibres of t̄ do not change the generic calculation.
+One proof uses the following inputs and comparisons. Unlevelled strong Torelli gives finite geometric fibres on the smooth locus; this follows from the strong Torelli of AbelianSchemesAndArithmeticModuliPartII §B4.1, used in [the sign ambiguity in geometric torelli fibres](#614-the-sign-ambiguity-in-geometric-torelli-fibres), after forgetting level. Compose the generically quasi-finite U classifying map with this quasi-finite smooth Torelli map. The image of U is dense in h(X), so the resulting dominant map to Z has finite generic residue-field extension. Retain the full inseparable degree. Positive-dimensional boundary fibres of t̄ do not change the generic calculation.
 
 An isotrivial family over a positive-dimensional X fails maximal variation; its constant h is not generically finite. A generically finite purely inseparable base change of a maximal-variation family stays in range; no generic étaleness test is imposed. For X a point the image dimension is 0 and the finite field extension condition holds.
 
 ([yuan-author-http](#references), §3.4, p. 56, proof of Hodge nefness and bigness. Uses compactified Torelli, Hodge pullback and generic finiteness. The smooth Torelli step is read as quasi-finiteness, not proper finiteness.; [milne](#references), Theorem 12.1, pp. 38–39. Strong Torelli implies finiteness of smooth geometric fibres; no properness theorem is supplied.)
 
-*Needs:* gap:numerical-nef-big-transfer, JacobianChallengePartII §§1.1–1.4, [maximal variation of a curve family](#61-maximal-variation-of-a-curve-family), [the sign ambiguity in geometric torelli fibres](#614-the-sign-ambiguity-in-geometric-torelli-fibres), [compactified torelli in every characteristic](#617-compactified-torelli-in-every-characteristic), [coarse spaces of pointed curve stacks](#41-coarse-spaces-of-pointed-curve-stacks).
+*Needs:* gap:numerical-nef-big-transfer, AbelianSchemesAndArithmeticModuliPartII §B4.1, JacobianChallengePartII §§1.1–1.4, [maximal variation of a curve family](#61-maximal-variation-of-a-curve-family), [the sign ambiguity in geometric torelli fibres](#614-the-sign-ambiguity-in-geometric-torelli-fibres), [compactified torelli in every characteristic](#617-compactified-torelli-in-every-characteristic), [coarse spaces of pointed curve stacks](#41-coarse-spaces-of-pointed-curve-stacks).
 
 ### 6.20 Nefness and bigness of the Hodge line under maximal variation
 
@@ -6858,7 +6858,7 @@ The constant family C₀×𝔸¹ must compactify a one-dimensional base even tho
 
 ### Dependencies
 
-Layers 1 and 4–5; StableReduction Layer 3; AlgebraicVectorBundles L0C; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 0.30, 1.1–1.2, 1.14a, 1.23, 3.3, 4.15, 5.1–5.10; AlgebraicModuliForArithmeticGeometry §§5.1–5.4; JacobianChallenge Layer D; JacobianChallengePartII §§1.1–1.4, 6.1–6.3 and 7.1; NeronModelsAndSemistableAbelianVarieties §§4.1 and 4.13; PELModuli §§M5.1–M5.3, M6.9–M6.10; ShimuraCompactifications §§2.8, 6.1–6.7, 6.10 and 7.13–7.17; AbelianSchemesAndArithmeticModuliPartII §B4.1. The all-characteristic principal Siegel supplier contract is needed for compactified Torelli and its positivity application.
+Layers 1 and 4–5; StableReduction Layer 3; AlgebraicVectorBundles L0C; SchemeAndStackFoundations §§0.3, 0.8–0.9, 0.11, 0.17–0.21, 0.30, 1.1–1.2, 1.14a, 1.23, 3.3, 4.15, 5.1–5.10; AlgebraicModuliForArithmeticGeometry §§5.1–5.4; JacobianChallenge Layer D; JacobianChallengePartII §§1.1–1.4, 6.1–6.3 and 7.1; NeronModelsAndSemistableAbelianVarieties §§4.1 and 4.13; PELModuli §§M5.1–M5.3, M6.9–M6.10; ShimuraCompactifications §§2.8, 6.1–6.7, 6.10 and 7.13–7.17; AbelianSchemesAndArithmeticModuliPartII §B4.1; FaltingsFinitenessAndIsogenyTheorems §R28.5.14. The all-characteristic principal Siegel supplier contract is needed for compactified Torelli and its positivity application.
 
 ## Layer 7: level Picard parameters and consumer interfaces
 
@@ -7177,6 +7177,7 @@ The following objects are in the library or stated by the named roadmap and are 
 - AlgebraicVectorBundles L0A–L0C supplies sheaf tensor, dual, finite local freeness, symmetric/exterior powers and ordinary determinants with pullback. PadicMeasuresIwasawaAlgebras §5.1 supplies the ring-level parity-graded determinant; the integer-grade refinement and geometric descent are the distinct contracts below. JacobianChallengePartII §1.3a supplies determinant of cohomology for its smooth Noetherian curve families. Their arbitrary-base nodal and stack descent extensions are supplier contracts below.
 - JacobianChallenge Layers A–F and JacobianChallengePartII §§0.1–0.4, 1.1–1.4, 4.4 and 6.1–6.3 supply degree-Picard components, relative Jacobians, principal polarization, the Picard obstruction and stable Hodge comparisons. The applications here classify the universal curve family and its lifts. They do not reconstruct the relative Jacobian.
 - AbelianSchemesAndArithmeticModuliPartII §B4.1 owns the characteristic-zero fine symplectic curve-level scheme M_g[ℓ] over ℚ(ζ_ℓ), its universal curve, finite étale level changes and quasi-finite Torelli map. The targets here extend these over Z[1/N,ζ_N], including every residue characteristic prime to N, and identify their restriction to ℚ(ζ_N) with that construction.
+- FaltingsFinitenessAndIsogenyTheorems §R28.5.14 supplies, over an algebraically closed field, the sign uniqueness and hyperelliptic distinction of strong Torelli and the faithfulness of curve automorphisms on the principally polarized Jacobian.
 - SchemeAndStackFoundations §4.15 `level_structure_cover_ample` owns the uniform tricanonical equations on the integral normalized level cover and its single ample determinant line; the coarse projectivity here transports that line.
 - VirtualFundamentalClass §§2.1–2.3 supplies Vistoli's rational Chow groups of separated Deligne–Mumford stacks with proper pushforward, flat pullback, the projection formula and Chern classes. EquivariantIntersectionTheory §§1.4, 2.1, 2.2 and 2.4 supplies the Edidin–Graham equivariant Chow groups of a quotient stack [X/G] and, for X smooth, the isomorphism c₁:Pic[X/G]→A¹_G(X). Layer 5 here proves the rational comparison of the two Chow theories on Deligne–Mumford quotient stacks and, on M̄_g/C, the Chern class of the Deligne pairing and Grothendieck–Riemann–Roch for the universal curve; it introduces no second stack Chow or Picard carrier.
 - K3SurfacesAndSymplecticBoundedness §6.0b owns the genus-one canonical formula and Hodge-line degree used by the weighted positivity argument.
@@ -7204,7 +7205,7 @@ Use `TauCeti.AlgebraicGeometry.FamilyOfCurves` in `TauCeti/AlgebraicGeometry/Cur
 
 What StableReduction must provide (gap:relative-node-branch-data): For a proper flat finitely presented nodal family, provide its finite unramified relative singular scheme, its étale-local node and branch labels, and, over a persistent chosen node, the simultaneous partial normalization with two smooth sections and locally constant arithmetic genera on the open-and-closed separating and nonseparating type loci, coherently under base change. (Layer 1.)
 
-What StableReduction must provide (gap:stable-tricanonical-embedding): For every geometrically connected projective nodal stable curve C of arithmetic genus g≥2 over an algebraically closed field of any characteristic, including reducible curves and curves with self-nodes, prove that ω_C³ is very ample and H¹(C,ω_C³)=0. (Layer 8.)
+§8.8 supplies, for every geometrically connected projective nodal stable curve C of arithmetic genus g≥2 over an algebraically closed field of any characteristic, including reducible curves and curves with self-nodes, very ampleness of ω_C³ and H¹(C,ω_C^n)=0 for every n≥2; it is used here with n=3 in §§1.2–1.3.
 
 Layers 1–3 and 8–9 supply the exact family, nodality, normalization, duality, log-stability, one-mark contraction and stable-reduction contracts described under Scope and ownership, including the universal global-functions comparison under every base change. Locally Noetherian coherent results are extended only through Layer 0 finite-diagram approximation and the explicit duality contracts.
 
@@ -7343,7 +7344,9 @@ What AlgebraicModuliForArithmeticGeometry must provide (gap:proper-flat-picard-q
 
 Use §§0.1–0.4 for degree components, relative Picard representability and degree torsors on Noetherian smooth curve families; §§1.1–1.4 for the relative Jacobian, base change, curve determinant and canonical principal polarization; §4.4 for actual-to-relative Picard obstruction; §§6.1–6.3 for stable Picard Lie/cohomology and Hodge comparison over integral Noetherian bases. §7.1 supplies the levelled polarized Jacobian (J(C/M),λ_C,α) of a smooth projective curve family with full symplectic level ℓ≥3 over a Noetherian ℤ[1/ℓ,ζ_ℓ]-scheme, with its pairing condition and base-change comparison; it is stated for any such family and is consumed by the Torelli constructions of Layer 6.
 
-What JacobianChallengePartII must provide (gap:strong-torelli-faithfulness): Provide strong Torelli and faithfulness of curve automorphisms on the principally polarized Jacobian in every characteristic, with the two signs and the hyperelliptic distinction retained. (§1.4.)
+### From TauCetiRoadmap.FaltingsFinitenessAndIsogenyTheorems
+
+§R28.5.14 supplies, as the *Uniqueness* step of its proof route, for smooth projective geometrically connected curves of genus g≥2 over an algebraically closed field of any characteristic, the uniqueness of the strong Torelli data (α,ε,c) of AbelianSchemesAndArithmeticModuliPartII §B4.1 with the two signs and the hyperelliptic distinction: two triples with the same sign are equal, and two triples with opposite signs exist only on a hyperelliptic curve, where they differ by the hyperelliptic involution; so on a nonhyperelliptic curve the triple is determined by the polarized isomorphism and the base points. Two consequences are stated there: a nonhyperelliptic curve has no automorphism inducing −1 on its Jacobian, and curve automorphisms act faithfully on the principally polarized Jacobian, an automorphism acting trivially on it being the identity. That the hyperelliptic involution induces −1 on the Jacobian of a hyperelliptic curve is the step of §6.6 here. Used by §§4.4, 6.6 and 6.14.
 
 ### From TauCetiRoadmap.JacobianChallenge
 
@@ -7376,6 +7379,8 @@ What AbelianSchemesAndArithmeticModuli must provide (gap:polarized-atlas-descent
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuliPartII
 
 §B4.1 supplies, in characteristic zero over ℚ(ζ_ℓ), the fine scheme M_g[ℓ] of smooth genus-g curves with full symplectic level ℓ≥3, its universal curve, finite étale level changes and the quasi-finite Torelli map compatible with Jacobians and principal polarizations. The integral fine level scheme and Torelli map here extend these over ℤ[1/N,ζ_N] and restrict to that construction over ℚ(ζ_N).
+
+§B4.1 also supplies strong Torelli over an algebraically closed field, with no restriction on the characteristic: for smooth projective geometrically connected curves C,C′ of genus g≥2, pointed Abel embeddings j,j′ and an isomorphism β of their canonically principally polarized Jacobians, there are a curve isomorphism α, a sign ε∈{1,−1} and c∈Jac(C′) with j′∘α=εβ∘j+c. Used by §§6.6, 6.14 and 6.19.
 
 ### From TauCetiRoadmap.K3SurfacesAndSymplecticBoundedness
 

@@ -1440,13 +1440,13 @@ A proof can proceed as follows.
 1. `β|_{T_V}` and b both lift p*α in the topological Brauer sequence on T_V, so they differ by 2γ₀ + cl(φ₀).
 2. p_*β induces p_*p*α = 2α = 0, so p_*β = 2δ + cl(θ₁).
 3. Push the first identity forward: p_*b = 2η since Tr∘ψ = 0; thus 2(δ|_V − η − p_*γ₀) = cl(p_*φ₀ − θ₁|_V).
-4. The cokernel of cl : Pic(V) → H²_G(V(ℂ), ℤ(1)) is torsion-free (gap:picard-cokernel-torsion-free; BW20, Proposition 2.9), and Pic(S) → Pic(V) is onto (§1.9, from SchemeAndStackFoundations §3.4), which produces μ.
+4. The cokernel of cl : Pic(V) → H²_G(V(ℂ), ℤ(1)) is torsion-free (MotivesAndAlgebraicCycles §7.20; BW20, Proposition 2.9), and Pic(S) → Pic(V) is onto (§1.9, from SchemeAndStackFoundations §3.4), which produces μ.
 
 **Checks.**
 
 - If α̃ = 0 (in particular α = 0 with its zero lift) one may take η, ζ, β zero and μ = 0; a nonzero lift α̃ = κ(N′) = cl(N′) mod 2 of α = 0, for a line bundle N′ on V, needs η = cl(N′) instead.
 
-*Needs:* §5.5; AlgebraicTopologyPartII §15.3; AlgebraicTopologyPartII §15.4; AlgebraicTopologyPartII §15.2; §3.4; §1.2; §1.9; MotivesAndAlgebraicCycles §7.8 (gap:picard-cokernel-torsion-free); SchemeAndStackFoundations §3.4.
+*Needs:* §5.5; AlgebraicTopologyPartII §15.3; AlgebraicTopologyPartII §15.4; AlgebraicTopologyPartII §15.2; §3.4; §1.2; §1.9; MotivesAndAlgebraicCycles §7.20; SchemeAndStackFoundations §3.4.
 
 ### 5.7 Curve adjustment before the pushforward criterion
 
@@ -1477,7 +1477,7 @@ A proof can proceed as follows.
 1. §5.6 gives δ|_V = η + p_*γ₀ + cl(μ|_V) with p_*β = 2δ + cl(θ₁).
 2. Real components on Ψ ∩ V(ℝ): [p_*γ₀]₁ = p_*[γ₀]₁ vanishes on Ψ because Ψ has no real preimage (Assumption 4.1 (i)); only this restriction to Ψ is claimed, not vanishing on V(ℝ) (source correction E21); the component computation of §5.4 applied to α̃ = η mod 2 − φ(ζ) gives [η]₁ = [α̃]₁ + [α̃]₀ ∪ [e]₁ = [α̃]₀ ∪ cl_R(M) on Ψ ∩ V(ℝ); so [δ − cl(μ)]₁ = c_Ψ on Ψ ∩ V(ℝ), hence on Ψ by §1.9.
 3. (c) ⇒ (a): δ′ = δ − cl(μ) − cl(φ_Ψ) has [δ′]₁ = 0 on Ψ; §5.7 gives ν and γ with δ′ − cl(ν) = p_*γ, and p_*(β − 2γ) = 2δ + cl(θ₁) − 2(δ − cl(μ) − cl(φ_Ψ) − cl(ν)) = cl(θ) with θ = θ₁ + 2μ + 2φ_Ψ + 2ν.
-4. (a) ⇒ (b) because β exists; (b) ⇒ (c): from p_*(β − 2γ) = cl(θ) and p_*β = 2δ + cl(θ₁), 2(δ − p_*γ) = cl(θ − θ₁); the cokernel of cl : Pic(S) → H²_G(S(ℂ), ℤ(1)) being torsion-free (gap:picard-cokernel-torsion-free), δ − p_*γ = cl(θ₂) with θ₂ ∈ Pic(S). Restricting first components to Ψ, [p_*γ]₁|_Ψ = 0 by Assumption 4.1 (i), so c_Ψ = [δ − cl(μ)]₁|_Ψ = cl_R(θ₂ − μ)|_Ψ.
+4. (a) ⇒ (b) because β exists; (b) ⇒ (c): from p_*(β − 2γ) = cl(θ) and p_*β = 2δ + cl(θ₁), 2(δ − p_*γ) = cl(θ − θ₁); the cokernel of cl : Pic(S) → H²_G(S(ℂ), ℤ(1)) being torsion-free (MotivesAndAlgebraicCycles §7.20), δ − p_*γ = cl(θ₂) with θ₂ ∈ Pic(S). Restricting first components to Ψ, [p_*γ]₁|_Ψ = 0 by Assumption 4.1 (i), so c_Ψ = [δ − cl(μ)]₁|_Ψ = cl_R(θ₂ − μ)|_Ψ.
 
 **Checks.**
 
@@ -1485,7 +1485,7 @@ A proof can proceed as follows.
 - For constant evaluation t = 1 and φ_Ψ = M, θ = θ₁ + 2μ + 2M + 2ν, the source's correction.
 - Criterion (c) asks for an algebraic class, whereas τ = 0 (§5.5) only asks for c_Ψ ∈ J|_Ψ; when H²(S, O_S) = 0 the real Lefschetz (1,1) theorem (MotivesAndAlgebraicCycles §7.8) gives J = cl_R(Pic(S)) and the two agree. On the real Enriques surface of the §5.5 Checks with Θ = N₁ ⊔ N₂ and cl_R(L) = h₁ + h₂, (c) holds with φ_Ψ = L although the evaluation is not constant on Ψ.
 
-*Needs:* §5.6; §5.4; §5.7; §1.9; §5.5; MotivesAndAlgebraicCycles §7.8 (gap:picard-cokernel-torsion-free).
+*Needs:* §5.6; §5.4; §5.7; §1.9; §5.5; MotivesAndAlgebraicCycles §7.8; MotivesAndAlgebraicCycles §7.20.
 
 ### Examples
 
@@ -1493,7 +1493,7 @@ If S(ℝ) = ∅ then Ψ = ∅, every cover satisfies the hypotheses of §5.1, an
 
 ### Dependencies
 
-Layer 0; Layer 1; Layer 3; AlgebraicTopologyPartII Layer 6 (free descent, from MotivesAndAlgebraicCycles §7.6a); AlgebraicTopologyPartII §14.2; AlgebraicTopologyPartII §15.2; AlgebraicTopologyPartII §15.3; AlgebraicTopologyPartII §15.4; AlgebraicTopologyPartII §16.4; AlgebraicTopologyPartII §7.4; HeightsRationalPointsAndObstructions §2.16b (`pullbackMultiplicity`); HeightsRationalPointsAndObstructions §2.16b (`smoothBrauer_residueExact`); MotivesAndAlgebraicCycles §0.5b; MotivesAndAlgebraicCycles §7.6a; MotivesAndAlgebraicCycles §7.6b; MotivesAndAlgebraicCycles §7.8 (gap:picard-cokernel-torsion-free); SchemeAndStackFoundations §2.11; SchemeAndStackFoundations §3.4.
+Layer 0; Layer 1; Layer 3; AlgebraicTopologyPartII Layer 6 (free descent, from MotivesAndAlgebraicCycles §7.6a); AlgebraicTopologyPartII §14.2; AlgebraicTopologyPartII §15.2; AlgebraicTopologyPartII §15.3; AlgebraicTopologyPartII §15.4; AlgebraicTopologyPartII §16.4; AlgebraicTopologyPartII §7.4; HeightsRationalPointsAndObstructions §2.16b (`pullbackMultiplicity`); HeightsRationalPointsAndObstructions §2.16b (`smoothBrauer_residueExact`); MotivesAndAlgebraicCycles §0.5b; MotivesAndAlgebraicCycles §7.6a; MotivesAndAlgebraicCycles §7.6b; MotivesAndAlgebraicCycles §7.8; MotivesAndAlgebraicCycles §7.20; SchemeAndStackFoundations §2.11; SchemeAndStackFoundations §3.4.
 
 ## Layer 6: real-locus control and the degree-two splitting
 
@@ -2276,7 +2276,7 @@ Let p : T → S be a generically finite morphism of even degree n between connec
 A proof can proceed as follows.
 
 1. §8.4: `p*α̃|_{U₀}` = (p*η − ψ(ζ)) mod n; `p*α|_{U₀}` = 0 gives p*η − ψ(ζ) = nγ + cl(ϕ) on `T_{U₀}` (real topological Brauer sequence, §1.2).
-2. Push forward: p_*ψ(ζ) = 0, so n(η − p_*γ) = cl(p_*ϕ); torsion-freeness of the cokernel of cl on Pic(U₀) (gap:picard-cokernel-torsion-free) and extension to S give μ with η − p_*γ = cl(`μ|_{U₀}`), hence [η]₁ − p_*[γ]₁ = cl_R(μ) on U₀(ℝ).
+2. Push forward: p_*ψ(ζ) = 0, so n(η − p_*γ) = cl(p_*ϕ); torsion-freeness of the cokernel of cl on Pic(U₀) (MotivesAndAlgebraicCycles §7.20) and extension to S give μ with η − p_*γ = cl(`μ|_{U₀}`), hence [η]₁ − p_*[γ]₁ = cl_R(μ) on U₀(ℝ).
 3. p_*[γ]₁ vanishes on Θ₀ (no real preimages); with §8.8, [ξ]₁ = [η]₁ + [φ(ζ)]₁ = cl_R(μ + θ) on Θ₀.
 4. H¹(Θ) → H¹(Θ₀) is injective (§1.9), so the identity holds on Θ.
 
@@ -2284,7 +2284,7 @@ A proof can proceed as follows.
 
 - If T(ℝ) = ∅ and Θ = S(ℝ), the conclusion says [ξ]₁ is algebraic on all of S(ℝ).
 
-*Needs:* §8.4; §8.8; §8.1; §1.9; §1.2; MotivesAndAlgebraicCycles §7.8 (gap:picard-cokernel-torsion-free); MotivesAndAlgebraicCycles §7.6b.
+*Needs:* §8.4; §8.8; §8.1; §1.9; §1.2; MotivesAndAlgebraicCycles §7.20; MotivesAndAlgebraicCycles §7.6b.
 
 ### 8.10 Unramified classes: the obstruction half of Theorem 0.5
 
@@ -2310,7 +2310,7 @@ For n = 2 the alternating double cover is p itself and V = S ∖ Δ. At n = 4 th
 
 ### Dependencies
 
-Layer 0; Layer 1; Layer 2; AlgebraicTopology Stage 6; AlgebraicTopologyPartII §12.2; AlgebraicTopologyPartII §15.1; AlgebraicTopologyPartII §15.2; AlgebraicTopologyPartII §15.3; AlgebraicTopologyPartII §15.4; AlgebraicTopologyPartII §15.5; AlgebraicTopologyPartII §15.6; ComplexComparisonPartII §C6.2 (`riemannExistence`); ComplexComparisonPartII §C6.3 (gap:real-artin-comparison); Mathlib `Equiv.Perm.sign`; ModularCurves §0.9; MotivesAndAlgebraicCycles §7.6b; MotivesAndAlgebraicCycles §7.8 (gap:picard-cokernel-torsion-free); PurityOfBranchLocus §2.3; ResolutionOfSingularitiesCharacteristicZero §7.8 (field resolution); SchemeAndStackFoundations §3.4.
+Layer 0; Layer 1; Layer 2; AlgebraicTopology Stage 6; AlgebraicTopologyPartII §12.2; AlgebraicTopologyPartII §15.1; AlgebraicTopologyPartII §15.2; AlgebraicTopologyPartII §15.3; AlgebraicTopologyPartII §15.4; AlgebraicTopologyPartII §15.5; AlgebraicTopologyPartII §15.6; ComplexComparisonPartII §C6.2 (`riemannExistence`); ComplexComparisonPartII §C6.3 (gap:real-artin-comparison); Mathlib `Equiv.Perm.sign`; ModularCurves §0.9; MotivesAndAlgebraicCycles §7.6b; MotivesAndAlgebraicCycles §7.20; PurityOfBranchLocus §2.3; ResolutionOfSingularitiesCharacteristicZero §7.8 (field resolution); SchemeAndStackFoundations §3.4.
 
 ## Layer 9: real Enriques surfaces and the Puiseux counterexample
 
@@ -2679,7 +2679,7 @@ This roadmap owns everything specific to Benoist's argument: the ramified double
 
 The following material has other owners and is consumed through their interfaces.
 
-- **Equivariant and real-locus cohomology.** Borel equivariant Betti and semialgebraic cohomology of real varieties, the real–complex exact sequences, the canonical real-locus decompositions, Krasnov's equivariant cycle class cl and the Borel–Haefliger class cl_R, equivariant purity and pushforward are MotivesAndAlgebraicCycles §§7.6a–7.6b; the complex and real Lefschetz (1,1) theorems are §7.8; the real Picard image and cl_R(K) = w₁ on real Enriques surfaces are §7.10; Gersten complexes and residues are §0.5b.
+- **Equivariant and real-locus cohomology.** Borel equivariant Betti and semialgebraic cohomology of real varieties, the real–complex exact sequences, the canonical real-locus decompositions, Krasnov's equivariant cycle class cl and the Borel–Haefliger class cl_R, equivariant purity and pushforward are MotivesAndAlgebraicCycles §§7.6a–7.6b; the complex and real Lefschetz (1,1) theorems are §7.8; the real Picard image and cl_R(K) = w₁ on real Enriques surfaces are §7.10; Gersten complexes and residues are §0.5b; the torsion-freeness of the cokernel of cl : Pic(X) → H²_G(X(ℂ), ℤ(1)) for X smooth over ℝ is §7.20.
 - **Double-cover topology.** Free descent above twice the dimension is AlgebraicTopologyPartII Layer 6 (consumed there from MotivesAndAlgebraicCycles §7.6a); the Bockstein in canonical coordinates is §7.4, and its sign-twisted form β + e ∪ (·), with e = ω for the real–complex covering, is §14.2; the self-intersection class γ and the canonical splitting are §§9.2–9.3; the corrected localisation sequence and its self-duality are §§10.3 and 10.5; γ = w and the surface identities for w₁ are §12.1; embedded loop representatives are §12.2; sign local systems, the double-cover extension and the ramified trace triangle are §§14.1–14.3; permutation quotients, the trace-zero operator, trace-quotient lifts, the corrected integral lift, cyclic reduction and the circle extension are §§15.1–15.6, the circle extension obtaining the vanishing of the positive equivariant Ext stalks of a free permutation stalk on a fixed circle, its truncation input, from MotivesAndAlgebraicCycles §7.6a; equivariant Ehresmann transport, stratified pair transport, the finite-index equivariant lattice and the double-cover chase are §§16.1–16.4.
 - **Brauer groups of schemes and fields.** Brauer groups of schemes with `brauer_field`, the Kummer sequence, Hilbert 90 and Tsen's theorem for one-variable function fields are SchemeAndStackFoundations §§2.11, 2.16 and 2.22; Brauer residues, purity and residues of pullbacks are HeightsRationalPointsAndObstructions §2.16b; the corestriction of Brauer classes along a finite locally free morphism, with cor ∘ res equal to multiplication by the degree, is HeightsRationalPointsAndObstructions §2.19a (`finiteFlatBrauerCorestriction`), applied here to Spec L → Spec K for finite field extensions L/K. The index of a central simple algebra and a splitting field of that degree are Tau Ceti's `TauCeti.Algebra.index` and `TauCeti.Algebra.exists_isSplittingField_finrank_eq_index`; the index through maximal subfields is SemisimpleAlgebras Layer 6. The coniveau spectral sequence of étale cohomology with supports is PurityForFlatCohomology §8.4 and Gabber's absolute purity is LefschetzPencilsAndVanishingCycles §0.10; together they give the residue complex and purity of a two-dimensional excellent regular local ring used in §1.7. Reflexive hulls are SchemeAndStackFoundations §0.6, and freeness of reflexive modules over regular local rings of dimension at most two is Tau Ceti's `TauCeti.IsRegularLocalRing.free_of_isReflexive`.
 - **General geometry.** Principalization, SNC compactification and resolution are ResolutionOfSingularitiesCharacteristicZero §§5.1, 6.2 and 7.8; projective bundles and ample powers are AlgebraicModuliForArithmeticGeometry §§1.1 and 1.4; the remaining scheme theory (relative Spec, depth, Noetherian approximation, Leray, quasi-coherent and Serre duality, Picard groups, formal functions, blow-ups, Bertini, SNC divisors, projective bundles, intersection numbers on surfaces) is SchemeAndStackFoundations by section; blow-ups of surfaces are StableReduction Layer 4; miracle flatness is ModularCurves §0.9; purity of the branch locus is PurityOfBranchLocus §2.3.
@@ -2752,9 +2752,7 @@ PurityForFlatCohomology §8.4 (for a Noetherian scheme X of finite dimension, a 
 
 ### From TauCetiRoadmap.MotivesAndAlgebraicCycles
 
-§0.5b (Gersten complexes of étale cohomology with residues; the differential squares to zero), §7.6a (Borel equivariant Betti cohomology of real varieties, semialgebraic over real closed fields, restriction to the real locus, norm, the real–complex exact sequences, Hochschild–Serre), §7.6b (equivariant purity and proper pushforward, the canonical mod-two and sign-twisted integral decompositions of the cohomology of the real locus with their coefficient reductions, including [ξ]_i = [ξ ∪ ω]_i; Krasnov's equivariant cycle class cl, the Borel–Haefliger class cl_R and the real-locus component equations, in particular cl_R(M) = [cl(M)]₁ for line bundles and compatibility of cl with Kummer boundaries), §7.8 (the complex and real Lefschetz (1,1) theorems), §7.10 (for a real Enriques surface, the image of cl_R : Pic → H¹(X(ℝ), 𝔽₂) is w₁(X(ℝ))^⊥, and cl_R(K_X) = w₁(X(ℝ))).
-
-What MotivesAndAlgebraicCycles must provide (gap:picard-cokernel-torsion-free): for X smooth over ℝ, the cokernel of cl : Pic(X) → H²_G(X(ℂ), ℤ(1)) is torsion-free (BW20, Proposition 2.9), stated as a named result in §7.8, which already uses it inside its divisor theorem.
+§0.5b (Gersten complexes of étale cohomology with residues; the differential squares to zero), §7.6a (Borel equivariant Betti cohomology of real varieties, semialgebraic over real closed fields, restriction to the real locus, norm, the real–complex exact sequences, Hochschild–Serre), §7.6b (equivariant purity and proper pushforward, the canonical mod-two and sign-twisted integral decompositions of the cohomology of the real locus with their coefficient reductions, including [ξ]_i = [ξ ∪ ω]_i; Krasnov's equivariant cycle class cl, the Borel–Haefliger class cl_R and the real-locus component equations, in particular cl_R(M) = [cl(M)]₁ for line bundles and compatibility of cl with Kummer boundaries), §7.8 (the complex and real Lefschetz (1,1) theorems), §7.10 (for a real Enriques surface, the image of cl_R : Pic → H¹(X(ℝ), 𝔽₂) is w₁(X(ℝ))^⊥, and cl_R(K_X) = w₁(X(ℝ))), §7.20 (for X smooth over ℝ, the cokernel of cl : Pic(X) → H²_G(X(ℂ), ℤ(1)) is torsion-free; BW20, Proposition 2.9).
 
 ### From TauCetiRoadmap.AlgebraicTopologyPartII
 
