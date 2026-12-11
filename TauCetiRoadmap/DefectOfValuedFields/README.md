@@ -958,7 +958,15 @@ Let `char K = p`. Prove:
 - If `K` has no Artin–Schreier extension, or no dependent, or no independent Artin–Schreier defect
   extension, the same holds for `K̂` (K10a Lemma 4.8); a nontrivially valued `K` without
   Artin–Schreier extensions is dense in its perfect hull and `K̂` is perfect, and a nontrivially
-  valued separably closed field is dense in its algebraic closure (K10a Theorem 1.11).
+  valued separably closed field is dense in its algebraic closure (K10a Theorem 1.11). Route for
+  the last two assertions (K10a, proof of Theorem 1.11): a nontrivially valued `K` without
+  Artin–Schreier extensions has `p`-divisible value group and perfect residue field (else
+  `Xᵖ − X − a` has no root in `K` for an `a` of value `γ < 0` with `γ ∉ pΓ_K`, or for `a = c/tᵖ` with
+  `v(t) > 0` and `c` a unit whose residue is not a `p`-th power), so every purely inseparable
+  extension of `K`, and of `K̂`, is immediate; §5.3 puts those of `K` inside `K̂`, and, as `K̂` has no
+  Artin–Schreier extension by the first assertion, those of `K̂` inside `K̂`, which is therefore
+  perfect. A separably closed field has no Artin–Schreier extension, and its perfect hull is its
+  algebraic closure.
 - If `K(ϑ)/K` is an independent Artin–Schreier defect extension of distance `0⁻`, every
   algebraically maximal immediate extension of `K` contains an Artin–Schreier generator `ϑ′` of an
   independent defect extension of distance `0⁻` with `ϑ′ ∼_K ϑ` (K10a Lemma 4.10).
@@ -998,8 +1006,6 @@ extensions); LocalFieldsRamificationPartII §5.1; §§3.5, 8.2 and LocalFieldsRa
   (which it uses for Lemma 4.15), and §3.5 carries it to the henselization, which is the perfect hull
   of `k(t)ʰ` (LocalFieldsRamificationPartII §2.8). K10a Example 4.20 gives an infinite algebraic
   extension of `k(t)` that is not inseparably defectless.
-- For a nontrivially valued `K` without Artin–Schreier extensions, `K` is dense in its perfect hull
-  and `K̂` is perfect (K10a Theorem 1.11, from §5.3 and §5.4).
 
 ### 5.5 Completions and the completion defect
 
