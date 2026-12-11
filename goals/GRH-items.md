@@ -34,10 +34,10 @@ GaloisRepresentationsOfUnitaryEigenforms Layer 10; HolomorphicDiscreteSeriesOfUn
 IdelicReciprocityCountsAndCyclotomicClassGroups Layer 11;
 IntegralRepresentationsOfGeneralLinearGroups Layer 7; NormsOfThetaLiftsAndExchangeIdentities Layer
 8; OneSidedPrimeSumBoundsAndAdmissibleData Layer 7; PadicComparisonForFunctorCohomology Layer 8;
-SecondMomentsOfPoincareSeries Layer 6; SelmerBoundsForAnticyclotomicTwists Layer 6;
-SiegelWeilAndRallisFormulasOnUnitaryGroups Layer 7; ThetaFunctionsAndUnitsOfCMLattices Layer 6;
-ThetaLiftChainsAndTheSeesawIdentity Layer 4; WeilRepresentationsOnBanachSpacesOfData Layer 10;
-ZeroFreeRegionsAndPrimesInShortWindows Layer 4.
+RemainingAndMainTermsOfSecondMoments Layer 9; SecondMomentsOfPoincareSeries Layer 6;
+SelmerBoundsForAnticyclotomicTwists Layer 6; SiegelWeilAndRallisFormulasOnUnitaryGroups Layer 7;
+ThetaFunctionsAndUnitsOfCMLattices Layer 6; ThetaLiftChainsAndTheSeesawIdentity Layer 4;
+WeilRepresentationsOnBanachSpacesOfData Layer 10; ZeroFreeRegionsAndPrimesInShortWindows Layer 4.
 
 This list is a work list: `tauceti work --goal GRH` takes its open items whose needs are done. An
 item of a roadmap under Completed/ is listed under its own heading, which a worker skips.
@@ -2761,7 +2761,6 @@ the reader could not settle.
 - [ ] `HermitianFormsAndLattices.4.7` — §4.7 Relative position of unimodular lattices and global hyperbolic splittings (fp: d070b8c633d8; needs: HermitianFormsAndLattices.0.1, HermitianFormsAndLattices.2.3, HermitianFormsAndLattices.4.0, HermitianFormsAndLattices.4.2)
 - [ ] `HermitianFormsAndLattices.4.8` — §4.8 Discriminant forms (fp: f68dbe5c4bb8; needs: GeometryOfNumbersAndQuadraticArithmetic.2.5.3, GeometryOfNumbersAndQuadraticArithmetic.2.5.4, GeometryOfNumbersAndQuadraticArithmetic.2.7.3, HermitianFormsAndLattices.2.3, HermitianFormsAndLattices.4.0, HermitianFormsAndLattices.4.0a, HermitianFormsAndLattices.4.1, HermitianFormsAndLattices.4.2, HermitianFormsAndLattices.4.3)
 - [ ] `HermitianFormsAndLattices.4.9` — §4.9 Gluing along discriminant forms (serves: ThetaLiftChainsAndTheSeesawIdentity; fp: 03bc395ec843; needs: HermitianFormsAndLattices.2.1, HermitianFormsAndLattices.2.3, HermitianFormsAndLattices.2.5, HermitianFormsAndLattices.4.0, HermitianFormsAndLattices.4.0a, HermitianFormsAndLattices.4.2, HermitianFormsAndLattices.4.8)
-- [ ] `HermitianFormsAndLattices.4.10` — §4.10 Sublattices of given index (serves: RemainingAndMainTermsOfSecondMoments; fp: a1bb8aa25961; needs: HermitianFormsAndLattices.4.0)
 - [ ] `HermitianFormsAndLattices.4.12` — §4.12 Short vectors of the dual of a lattice over a CM field (serves: CompositeThetaLiftsAndShortForms; fp: ade91652dc4f; needs: GeometryOfNumbersAndQuadraticArithmetic.4.4.13, HermitianFormsAndLattices.4.0)
 - [ ] `HermitianFormsAndLattices.5.1` — §5.1 Genus and class set (serves: CompositeThetaLiftsAndShortForms, AdelicUnitaryGroupsAndAlgebraicModularForms, SiegelWeilAndRallisFormulasOnUnitaryGroups; fp: 186ac631ceb8; needs: HermitianFormsAndLattices.4.0, HermitianFormsAndLattices.4.5)
 - [ ] `HermitianFormsAndLattices.5.2` — §5.2 Finiteness, stabilizers, Minkowski's bound and small levels (serves: ThetaLiftChainsAndTheSeesawIdentity; fp: 10440b65a286; needs: AdelicAlgebraicGroups.3.4, AdelicAlgebraicGroups.4.4, AutomorphicFormsOnReductiveGroups.7.5, FiniteGroupInvariants.10.2, HermitianFormsAndLattices.0.1, HermitianFormsAndLattices.2.5, HermitianFormsAndLattices.4.5, HermitianFormsAndLattices.5.1)
@@ -4024,7 +4023,6 @@ the reader could not settle.
 - [ ] `RemainingAndMainTermsOfSecondMoments.7.6` — §7.6 The sieve system at the finite places (fp: 9a974f1e5c5f; needs: DivisibilityOfThetaDerivatives.1.4, PairsOfFramesAtOnePlace.3.2, PairsOfFramesAtOnePlace.5.2, PairsOfFramesAtOnePlace.5.4, PairsOfFramesAtOnePlace.6.3, PairsOfFramesAtOnePlace.7.2, RemainingAndMainTermsOfSecondMoments.6.1, RemainingAndMainTermsOfSecondMoments.7.2)
 - [ ] `RemainingAndMainTermsOfSecondMoments.8.1` — §8.1 The main-term bound (serves: SecondMomentsOfPoincareSeries; fp: c616dcb633d3; needs: DivisibilityOfThetaDerivatives.1.4, RemainingAndMainTermsOfSecondMoments.2.1, RemainingAndMainTermsOfSecondMoments.6.4, RemainingAndMainTermsOfSecondMoments.7.2, RemainingAndMainTermsOfSecondMoments.7.3, RemainingAndMainTermsOfSecondMoments.7.5, RemainingAndMainTermsOfSecondMoments.7.6, SecondMomentsOfPoincareSeries.4.1, SecondMomentsOfPoincareSeries.4.10)
 - [ ] `RemainingAndMainTermsOfSecondMoments.8.2` — §8.2 The share of non-allowed polynomials and the bad share (serves: SecondMomentsOfPoincareSeries; fp: d35be7dac0ce; needs: ArithmeticStatisticsPartI.0.9, FiniteReductiveGroups.5.7)
-- [ ] `RemainingAndMainTermsOfSecondMoments.9.1` — §9.1 Sums over sublattices and the count of sublattices (fp: 5b571e27e8bc; needs: HermitianFormsAndLattices.4.10, RemainingAndMainTermsOfSecondMoments.1.1)
 - [ ] `SecondMomentsOfPoincareSeries.1.1` — §1.1 Near isometries and spreading families (fp: 0e2e4fc93a8b; needs: none)
 - [ ] `SecondMomentsOfPoincareSeries.1.2` — §1.2 One translate from a second moment (fp: b62f9dc71ad1; needs: SecondMomentsOfPoincareSeries.1.1)
 - [ ] `SecondMomentsOfPoincareSeries.1.3` — §1.3 Few translates span almost all (serves: OneSidedPrimeSumBoundsAndAdmissibleData; fp: e90e144a5216; needs: SecondMomentsOfPoincareSeries.1.1)
