@@ -1206,22 +1206,25 @@ Let `(Y, D)` be a log Calabi–Yau pair of dimension two over an algebraically c
    curves.
 4. If `D` has a node, then `H¹(Y, 𝒪_Y) = 0`; hence `Y` is rational and `D` is a single cycle
    (Gross–Hacking–Keel, Mirror symmetry I, Definition 1.1, where rationality is a hypothesis).
-   Route: `Y` is birational to `C × ℙ¹` with `g(C) = h¹(𝒪_Y)`
+   Route: `Y` is birational to `C × ℙ¹` by Enriques' ruledness theorem
    (NeronModelsAndSemistableAbelianVarietiesPartII §6.4; Liedtke, Theorem 4.4). Suppose
-   `g(C) ≥ 1`. On a common resolution of `Y ⇢ C × ℙ¹`, the projection to `C` is constant on the connected fibres
-   over `Y`: their exceptional components are rational, and Lüroth's theorem excludes a
-   nonconstant map from a rational curve to `C`. The reduced image of the resolution in
+   `g(C) ≥ 1`. Take a common resolution with projections `a : W → Y` and
+   `b : W → C × ℙ¹`, and write `p : C × ℙ¹ → C`. The composite `p ∘ b`
+   is constant on the connected fibres of `a`: their exceptional components are rational,
+   and Lüroth's theorem excludes a nonconstant map from a rational curve to `C`.
+   The reduced image of the resolution in
    `Y × C` therefore projects properly and quasi-finitely to `Y`. The projection is finite
-   and birational, so it is an isomorphism by normality. This gives a morphism `f : Y → C`.
-   It is flat since `Y` is integral and `C` is a nonsingular curve. Its generic fibre is
-   a regular proper curve birational to `ℙ¹_{k(C)}`, hence isomorphic to it. Stein
-   factorisation and normality of `C` give `f_*𝒪_Y = 𝒪_C`.
+   and birational, so it is an isomorphism by normality. This gives a morphism
+   `f : Y → C` satisfying `f ∘ a = p ∘ b`. It is flat since it is dominant,
+   `Y` is integral and `C` is a nonsingular curve. The closed fibres are effective
+   Cartier divisors.
 
-   The Leray sequence gives `h⁰(C, R¹f_*𝒪_Y) = h¹(Y, 𝒪_Y) − g(C) = 0`, using
-   `H²(C, 𝒪_C) = 0`. The coherent sheaf `R¹f_*𝒪_Y` has zero generic stalk
-   by flat base change and the genus of the generic fibre, so it is a torsion sheaf
-   on `C`. A coherent sheaf on a curve supported at finitely many closed points
-   is zero if its global sections vanish. Thus `R¹f_*𝒪_Y = 0`. For each fibre
+   Both `a` and `b` are composites of point blowups. Their structure-sheaf
+   pushforwards are the respective structure sheaves and their higher direct images
+   vanish by the point-blowup comparison of NeronModelsAndSemistableAbelianVarietiesPartII
+   §4.0. Leray for the two composites over `C` therefore gives
+   `R¹f_*𝒪_Y ≅ R¹p_*𝒪_{C × ℙ¹} = 0`, using the projective-line cohomology on affine
+   opens of `C` for the last equality. For each fibre
    `F`, coherent cohomology commutes with base change in degree one, the top
    degree of the fibres, by the finite projective complex of JacobianChallenge
    §C.2 and vanishing above degree one on the fibres. Hence `H¹(F, 𝒪_F) = 0`.
@@ -1231,7 +1234,9 @@ Let `(Y, D)` be a log Calabi–Yau pair of dimension two over an algebraically c
    connected, it is a closed subscheme of a single fibre `F`. The restriction
    `H¹(F, 𝒪_F) → H¹(Z, 𝒪_Z)` is surjective by vanishing of the second cohomology
    of the ideal of `Z` in the one-dimensional scheme `F`. This contradiction
-   forces `g(C) = 0`.
+   forces `g(C) = 0`. Over the algebraically closed field, `C ≅ ℙ¹` by the
+   genus-zero curve criterion. Thus `Y` is rational and has `H¹(Y, 𝒪_Y) = 0` by §4.0 of
+   NeronModelsAndSemistableAbelianVarietiesPartII.
 
 Only item 4 uses Enriques' ruledness theorem. The definition of cycle pairs in §6.1
 imposes `H¹(𝒪_Y) = 0` directly.
@@ -1248,7 +1253,7 @@ imposes `H¹(𝒪_Y) = 0` directly.
 *Needs:* §2.1, §3.4; SchemeAndStackFoundations §2.20, §5.10 (adjunction);
 NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use §§4.0 and 6.4 of the
 same roadmap (common resolution and ruledness), SchemeAndStackFoundations §§2.2,
-2.5–2.6 and 4.9 (Leray, vanishing, coherent cohomology and Stein factorisation),
+2.5–2.6 and 3.2 (Leray, vanishing, coherent projective-space cohomology and genus-zero curves),
 JacobianChallenge §C.2 (cohomology and base change), AlgebraicCurves §3.5 and §12E
 (the genus of a curve with rational function field), and Mathlib
 `RatFunc.Luroth.eq_adjoin_generator` and `RatFunc.Luroth.transcendental_generator`.
@@ -1261,7 +1266,7 @@ The contraction of the line through two blown-up points; the list of §6.3 as an
 ### Dependencies
 
 Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §§2.2, 2.5–2.6, 2.20,
-4.9, 4.11 and 5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1 and 6.4;
+3.2, 4.9, 4.11 and 5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1 and 6.4;
 GroebnerGeometry §6.2; JacobianChallenge §C.2; AlgebraicCurves §3.5 and §12E;
 `RatFunc.Luroth.eq_adjoin_generator` and `RatFunc.Luroth.transcendental_generator`.
 

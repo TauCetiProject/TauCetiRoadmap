@@ -9774,14 +9774,13 @@ point s=0. Use the locally minimal equations and the resolved-fibre comparison o
 
 *Needs:* §6.1; §2.3; EllipticCurves Layer 4.
 
-### 6.4 Enriques' ruledness theorem and degree-one cohomology
+### 6.4 Enriques' ruledness theorem and the first étale Betti number
 
 Let `S` be a smooth projective integral surface over an algebraically closed field `k` of
 any characteristic. Prove that if `H⁰(S, ω_S^{⊗m}) = 0` for every `m > 0`, then `S` is
 birational over `k` to `C × ℙ¹` for a smooth projective connected curve `C/k`
-(Liedtke, Theorem 4.4). For such a ruling, obtain `h¹(S, 𝒪_S) = g(C)` by the coherent
-point-blowup comparison of §4.0, and prove `dim_{ℚ_ℓ} H¹_et(S, ℚ_ℓ) = 2g(C)` for every
-prime `ℓ ≠ char(k)`.
+(Liedtke, Theorem 4.4). For such a ruling, prove `dim_{ℚ_ℓ} H¹_et(S, ℚ_ℓ) = 2g(C)`
+for every prime `ℓ ≠ char(k)`.
 
 Contract exceptional curves of the first kind by EllipticKTheory §6.5. The Picard number
 decreases at each contraction. The canonical divisor and pushforward formulas of §4.0
@@ -9797,28 +9796,53 @@ by normality. On the resulting minimal model, use the following cases.
   §4.1 and the plurigenus calculation in Bombieri–Mumford, Part II, Theorem 1 and
   §2 to get a nonzero plurigenus, including for wild fibres. These steps form the
   nef nonvanishing part of the proof.
-- For non-nef `K`, follow the adjunction argument of Mumford, Part I, §1.
-  Adjunction and minimality give an ample `H` with `K · H < 0`.
-  For `K² > 0`, Noether's formula and the Betti number calculation of Step II
-  give irregularity zero, and §6.1 applies. In that calculation use the Kummer
-  sequence to compute the first Betti number from the Picard scheme, whose
-  identity component is smooth since `H²(𝒪_S) = 0`. For `K² ≤ 0`, take the last
-  nonempty systems `|nH + mK|` for fixed large `n`. The intersection and
+- For non-nef `K`, follow Mumford, Part I, §1, Steps I–VII. Adjunction and
+  minimality give an ample `H` with `K · H < 0`. For `K² > 0`, Noether's
+  formula and the Betti number calculation of Step II give irregularity zero,
+  and §6.1 applies. Use the Kummer sequence to compute the first Betti number
+  from the connected Picard variety described below. For `K² ≤ 0`, take the
+  last nonempty systems `|nH + mK|` for fixed large `n`. The intersection and
   Riemann–Roch estimates in Step III give complete systems of arbitrarily
-  large dimension with empty adjoint system. Use Serre duality on their
-  divisors to obtain surjectivity on the identity components of the Picard
-  schemes as in Step IV. The smoothness of the surface Picard scheme here
-  comes from `H²(𝒪_S) = 0`. Use the component constraints and the double-point
-  count of Steps V–VI to obtain the moving smooth rational curves. Step VII
-  gives a genus-zero fibration, using a pencil in irregularity zero and the
-  Stein factorisation of the Albanese map in positive irregularity. Construct
-  the latter map by restricting the universal rigidified line bundle to
-  points of the surface, using the dual of the connected Picard variety.
-  Tsen's
-  theorem splits its smooth genus-zero generic fibre. For the use of very
-  general points in Step VI, work over an uncountable algebraically closed
-  extension, then spread out the smooth projective base curve and both inverse
-  birational maps and specialise over the original algebraically closed field.
+  large dimension with empty adjoint system. Apply the Picard restriction and
+  component arguments below for Steps IV–V. Step VI uses the double-point
+  count and the dimension bound from the Jacobians of the normalised
+  components to obtain moving smooth rational curves. Step VII gives a
+  genus-zero fibration, using a pencil in irregularity zero and the Stein
+  factorisation of the Albanese map in positive irregularity. Tsen's theorem
+  splits the smooth genus-zero generic fibre. For the use of very general
+  points in Step VI, work over an uncountable algebraically closed extension,
+  then spread out the smooth projective base curve and both inverse birational
+  maps and specialise over the original algebraically closed field.
+
+For the Picard arguments, use the Picard scheme of any proper scheme over a field
+(AlgebraicModuliForArithmeticGeometryPartII §2.1). Its tangent space at the identity
+is `H¹(𝒪)`, with restriction on tangent spaces induced by restriction of
+structure sheaves (Kleiman, Theorem 5.11). Line-bundle deformations are unobstructed
+when `H²(𝒪) = 0`. This holds for the surface by the vanishing of the first
+plurigenus and Serre duality, and for effective divisors by their dimension.
+The smooth surface has projective `Pic⁰` by Kleiman, Theorem 5.4, so this group
+is an abelian variety. Its dual is the Albanese target. Choose a base point on
+the surface to rigidify the universal line bundle and restrict that bundle to
+points of the surface to obtain the Albanese morphism.
+
+For an effective divisor `D` with `|K + D| = ∅`, the adjoint system of each
+effective subdivisor `B ≤ D` is also empty. Serre duality gives
+`H²(𝒪_S(−B)) = 0`, so `H¹(𝒪_S) → H¹(𝒪_B)` is surjective. Thus the
+restriction homomorphism on the smooth identity components is smooth at the
+identity, with open image, and is surjective by connectedness. Its proper
+source makes `Pic⁰_B` an abelian variety, even when `B` is reducible or
+nonreduced. For `B = D_red`, apply the normalisation sequence for units via
+the conductor and §1.8: residue units on branches, modulo the units at their
+image points and component rescalings, give the torus of cycles in the
+incidence graph. The kernel of restriction to the normalisation is affine,
+with the remaining local factors unipotent. Hence properness forces smooth
+components and a forest of incidences (Bosch–Lütkebohmert–Raynaud §9.2,
+Propositions 9–10 and Corollaries 11–12). Surjectivity onto the Jacobians of
+the normalised components bounds their total genus by `h¹(𝒪_S)`. If
+`2E ≤ D` for a component `E`, the square-zero units sequence for
+`E ⊂ 2E` identifies the kernel of `Pic⁰_{2E} → Pic⁰_E` with the vector group
+on `H¹(E, 𝒪_E(−E))`. It must vanish by properness, giving the repeated-component
+constraint of Step V by curve Riemann–Roch.
 
 Compute the first étale Betti number on `C × ℙ¹` by Künneth. Duality gives one-dimensional
 `H⁰_et(C)` and `H²_et(C)`, and the Euler characteristic is `2 − 2g(C)` by the tangent
@@ -9827,15 +9851,16 @@ cohomology on the two smooth projective surfaces.
 
 **Checks.**
 
-- For an elliptic curve `E`, the ruled surface `E × ℙ¹` has `h¹(𝒪) = 1` and `b₁ = 2`,
-  including in characteristic two.
+- For an elliptic curve `E`, the ruled surface `E × ℙ¹` has `b₁ = 2` for every
+  prime `ℓ` invertible in `k`, including in characteristic two.
 
-*Needs:* §§4.0, 4.1, 4.16 and 6.1 (point blowups, canonical bundle formula, quasi-elliptic
+*Needs:* §§1.8, 4.0, 4.1, 4.16 and 6.1 (conductor patching, point blowups, canonical bundle formula, quasi-elliptic
 fibres and Castelnuovo–Zariski); EllipticKTheory §6.5 (contraction); SchemeAndStackFoundations
-§§0.6, 0.9, 2.11, 2.16, 2.20, 4.3–4.6, 4.9, 5.9–5.10 (extension, spreading out, Kummer,
-Tsen, duality, deformation of line bundles, Stein factorisation and surface intersection
-theory); JacobianChallenge §§D.4 and E.3–E.4 (projective Picard schemes and abelian
-duality); EtaleCohomologyFoundations
+§§0.6, 0.9, 2.11, 2.16, 2.20, 3.2, 4.3–4.6, 4.9, 5.9–5.10 (extension, spreading out, Kummer,
+Tsen, duality, curve Riemann–Roch, deformation of line bundles, Stein factorisation and surface intersection
+theory); AlgebraicModuliForArithmeticGeometryPartII §2.1 (proper-scheme Picard
+representability); JacobianChallenge §§D.1, D.4, E.3–E.4 (rigidified Picard functor,
+universal line bundle and abelian duality); EtaleCohomologyFoundations
 §§F.4.5, F.5–F.7 (Künneth, duality, Euler characteristics and blowup cohomology).
 
 ### Examples
@@ -9849,9 +9874,10 @@ The factor t²+t+1 in models 2 and 14 gives two conjugate geometric I₁ fibres.
 Layers 2–5 for global equations, resolved fibres and Picard constancy; the Hodge-degree-one rationality
 argument of §6.1; EllipticCurves Layer 4 and the geometric-resolution comparison of §2.3;
 StableReduction Layers 2, 4 and 5; AlgebraicModuliForArithmeticGeometry Layer 7 §7.3 cohomological flatness.
-For §6.4 the dependencies are §§4.0–4.1 and 4.16, EllipticKTheory §6.5,
-SchemeAndStackFoundations, JacobianChallenge §§D.4 and E.3–E.4 and
-EtaleCohomologyFoundations §§F.4.5, F.5–F.7 as specified there.
+For §6.4 use §§1.8, 4.0–4.1 and 4.16, EllipticKTheory §6.5,
+SchemeAndStackFoundations, AlgebraicModuliForArithmeticGeometryPartII §2.1,
+JacobianChallenge §§D.1, D.4, E.3–E.4 and EtaleCohomologyFoundations §§F.4.5, F.5–F.7
+as specified there.
 
 ## Layer 7: admissible equivalence and classification
 
@@ -10349,8 +10375,10 @@ its Lang surjectivity statement has the affine carrier `FiniteTypeCommHopfAlgCat
 The Jacobian application of §2.15 and the PGL₂ application of §2.16 consume the prose target.
 
 EllipticKTheory §6.5 supplies the contraction of exceptional curves of the first kind
-for §6.4. JacobianChallenge §§D.4 and E.3–E.4 supply projective Picard representability
-and abelian duality for the Picard and Albanese arguments there.
+for §6.4. AlgebraicModuliForArithmeticGeometryPartII §2.1 supplies Picard schemes
+for proper schemes over a field, including the reducible and nonreduced divisors.
+JacobianChallenge §§D.1, D.4, E.3–E.4 supply the universal rigidified line bundle for
+the surface and abelian duality for its Albanese.
 
 EtaleCohomologyFoundations §§F.0.3, F.2.1–F.2.7, F.3–F.7 and F.10.1–F.10.5 (including F.10.2b)
 supplies finite-coefficient cohomology, adic realization, finiteness, duality, purity/Gysin and cycle
@@ -10405,6 +10433,12 @@ and the twisted semistable completion are mathematical targets and refinements o
   [JSTOR](https://www.jstor.org/stable/2372673).
 - Christian Liedtke, *Algebraic Surfaces in Positive Characteristic*, arXiv:0912.4291v4, §4.5, Theorems 4.4 and 4.6,
   printed p. 21. [Versioned author survey](https://arxiv.org/pdf/0912.4291v4).
+- Steven L. Kleiman, *The Picard scheme*, in Fundamental Algebraic Geometry, Math. Surveys Monogr. 123
+  (2005). Theorems 5.4 and 5.11, pp. 37–38 and 42 in the
+  [versioned preprint](https://arxiv.org/pdf/math/0504020v1).
+- Siegfried Bosch, Werner Lütkebohmert and Michel Raynaud, *Néron Models*, Ergebnisse der Mathematik
+  21 (1990). §9.2, Propositions 9–10 and Corollaries 11–12, pp. 248–250.
+  [Book](https://doi.org/10.1007/978-3-642-51438-8).
 - François Cossec, Igor Dolgachev and Christian Liedtke, *Enriques Surfaces I*, author manuscript dated 19
   April 2024, Theorem 4.1.3 and the following genus-one specialization, pp. 361–362; Proposition 4.3.1 and
   Theorem 4.3.3, pp. 381–383; Corollary 4.3.22, p. 393; Lemma 4.4.1 and proof, pp. 394–396. These locators are
