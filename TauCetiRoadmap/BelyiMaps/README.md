@@ -80,10 +80,10 @@ missing.
 What remains is:
 
 - in Layers 0–7: Layer 1.6's label semantics in degrees `6` to `11` and the `6T6` group
-  certificate of 14.6, both resting on PolynomialGaloisGroupsPartIII Layer 1.3 (Tau Ceti
+  certificate of 14.6, both resting on PolynomialGaloisGroupsPartIII Layers 1.3 and 1.4 (Tau Ceti
   revision `f98bd9c3c208` has the sixteen degree-`6` rows, `TauCeti.numTransitiveGroups_six`,
   with `6T6` the row `TauCeti.referenceSubgroup 6 5`, so that against it only degrees `7` to
-  `11` and the classification up to conjugacy by the degree-`6` rows rest on that layer); the
+  `11` and the classification up to conjugacy by the degree-`6` rows rest on those layers); the
   equivalence of categories of ribbon graphs
   with finite `FreeGroup (Fin 2)`-sets in 2.4; Layer 3.5's comparison of the
   degree-at-most-four table with the database records; in Layer 5, the edge cases and the chart
@@ -587,7 +587,7 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | 9.1, 9.5 | `AlgebraicCurves` Layer 12 | the regular projective model and the anti-equivalence | prose milestones of that roadmap; **this roadmap never analytifies a scheme** — Layer 9.6 works with places, so only the place set and its `(e,f)` data are consumed, never a scheme-theoretic fiber |
 | 12.7, 13.1 | Tau Ceti | free profinite and free pro-`p` groups, the maximal pro-`p` quotient, and the maximal pro-`ℓ` quotient of `ẑ`, as `ProfiniteProPGroups` Layers 3 and 4 specify them | exact declarations: `TauCeti.freeProfiniteGroup`, `TauCeti.freeProfiniteGroup.of`, `TauCeti.freeProP`, `TauCeti.freeProP.of`, `TauCeti.freeProP.lift`, `TauCeti.proPKernel`, `TauCeti.map_proPKernel_eq`, `TauCeti.maximalProPQuotient`, `TauCeti.zHat.maximalProPQuotientEquivPadicInt`; this roadmap exports no aliases or copies. |
 | 12.1–12.3 | `ProfiniteArithmetic`, the generic successor of `ProfiniteProPGroups` | the ring structure on Tau Ceti's `TauCeti.zHat`, the `ẑ`-power `x ^ᶻ a = TauCeti.zHat.lift x a` with its `ℤ_ℓ` comparison, and the continuous outer-automorphism carrier | implemented in Tau Ceti: the projections `TauCeti.zHat.toZMod` at positive moduli `n : ℕ+`, their compatibility `TauCeti.zHat.castHom_comp_toZMod`, the assembly `TauCeti.zHat.ringLift`, and the powers `TauCeti.zHat.lift`; these are generic group theory, not Belyi mathematics, and no alias or copy is exported here. |
-| 1.6, 14.1, 14.3, 14.5, 14.6 | `PolynomialGaloisGroupsPartIII` Layer 1.3 | the same reference family and label predicate extended through degree `11`, with one proved generator row per conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to `11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5` unchanged | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`, extended in place; degrees `6` to `11` are a prose milestone of that roadmap, of which Tau Ceti revision `f98bd9c3c208` has the sixteen degree-`6` rows (`numTransitiveGroups 6 = 16`) but not the classification up to conjugacy by them |
+| 1.6, 14.1, 14.3, 14.5, 14.6 | `PolynomialGaloisGroupsPartIII` Layers 1.3 and 1.4 | the same reference family and label predicate extended through degree `11`, with one proved generator row per conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to `11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5` unchanged | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`, extended in place; degrees `6` to `11` are a prose milestone of that roadmap, of which Tau Ceti revision `f98bd9c3c208` has the sixteen degree-`6` rows (`numTransitiveGroups 6 = 16`) but not the classification up to conjugacy by them |
 
 Every row naming a Tau Ceti declaration, and every *Tau Ceti:* line of a milestone, names
 declarations that exist at Tau Ceti revision `2fd255d997f4`, with Mathlib revision
@@ -1010,7 +1010,7 @@ of the label fields read from any connected triple in the passport. A final orbi
 is an external enumeration inside that passport, not a mathematical invariant (14.5).
 
 The degree `6` to `11` representatives, their completeness and their label order belong to
-PolynomialGaloisGroupsPartIII Layer 1.3 (§What Tau Ceti supplies); this roadmap adds no second
+PolynomialGaloisGroupsPartIII Layers 1.3 and 1.4 (§What Tau Ceti supplies); this roadmap adds no second
 `nTj` predicate or subgroup table. The extension has counts `16, 7, 50, 34, 45, 8` in degrees
 `6` to `11` and keeps the fourteen reference groups of degrees `1` to `5` unchanged. The
 `6T6` record of 14.6 is identified with the subgroup generated, in zero-based cycles, by
@@ -1026,14 +1026,14 @@ not merely of the same order or abstract type.
   would be a false use of `Fin 0`.
 
 *Prerequisites:* Layer 1.1; PolynomialGaloisGroups Layer 6, and PolynomialGaloisGroupsPartIII
-Layer 1.3 for degrees `6` to `11`.
+Layers 1.3 and 1.4 for degrees `6` to `11`.
 
 *Tau Ceti:* `TauCeti.PassportLabel`, `TauCeti.PassportSpec.HasLabel` and
 `hasLabel_conjugate_iff` implement these semantics in degrees `1` to `5`. The degrees `6` to
-`11` remain; they rest on PolynomialGaloisGroupsPartIII Layer 1.3. At Tau Ceti revision
+`11` remain; they rest on PolynomialGaloisGroupsPartIII Layers 1.3 and 1.4. At Tau Ceti revision
 `f98bd9c3c208` the same declarations apply in degree `6`, where `numTransitiveGroups 6 = 16`,
 and only the classification up to conjugacy by those sixteen rows and the degrees `7` to `11`
-rest on that layer.
+rest on those layers.
 
 ### Layer 2: dessins as finite bipartite ribbon graphs
 
@@ -3526,14 +3526,14 @@ application, the resulting inverse-on-Hom proof, and its Belyi ramification cons
 AlgebraicCurves' Layer 8 package for **algebraic** constant extensions is consumed only at that
 scope; it is not substituted for transcendental constant extension. No full faithfulness of
 all curve morphisms, or of constant extension from an arbitrary number field, is claimed. No
-new generic carrier is defined here.
+new generic carrier is defined here. The supplier items listed below have no premise in Layers
+9.2–14 of this roadmap.
 
 *Prerequisites:* AlgebraicCurves Layers 0 and 6 (finite separable function fields and
 normalized places), its Layer 8 item 2 and its Layer 12 items 12B.0a, 12B.0b and 12B.0d;
 Mathlib tensor products, fraction fields, algebraic extensions and flat base change. For the
 local formulas the residue extensions are separable (here the closed-point residues are the
-algebraically closed characteristic-zero constant field). These supplier items have no premise
-in Layers 9.2–14 of this roadmap.
+algebraically closed characteristic-zero constant field).
 
 #### 9.2 The meromorphic function field
 
@@ -4196,8 +4196,8 @@ subgroups and its inequality clause carries hypotheses. Statement 3 is the whole
 **The moduli field of a pair.** For an algebraic Belyi pair `(F, ℂ(t) ↪ F)` over `ℂ`, and
 `σ ∈ Aut(ℂ)`, let `(F, ℂ(t) ↪ F)^σ` be the conjugate pair — the same abstract field with
 its `ℂ`-algebra structure precomposed by `σ⁻¹` and the same distinguished `t`. That
-construction is **defined here**, for the abstract group `Aut(ℂ)`; Layer 11 restricts it to
-`Gal(ℚ̄/ℚ)` and adds nothing to it. Set
+construction is **defined here**, for the abstract group `Aut(ℂ)`; 11.1 takes the same
+construction at the constant field `ℚ̄`, for `σ ∈ Gal(ℚ̄/ℚ)`. Set
 
 ```text
 U(F, t) := {σ ∈ Aut(ℂ) | (F, t)^σ ≅ (F, t) as pairs} ,
@@ -4214,8 +4214,7 @@ three group-theoretic statements, and **(2.1) Definition** for `M(X, t)`, there 
 the commuting square `t ∘ f_σ = Proj(σ) ∘ t^σ`.
 
 *Prerequisites:* Layer 9.1; Mathlib field automorphisms, `IntermediateField`, infinite
-Galois theory. The conjugation of pairs is defined here for the abstract group `Aut(ℂ)`;
-Layer 11 restricts it to `Gal(ℚ̄/ℚ)` and consumes it there.
+Galois theory.
 
 *Tau Ceti:* statement 1 as `TauCeti.IsAlgClosed.fixedField_top_eq_bot`, statement 2 as
 `IntermediateField.fixingSubgroup_fixedField_of_fixingSubgroup_le`, statement 3 as
@@ -4390,7 +4389,7 @@ with composition of the underlying maps.
 fix the attached triple. That it moves them is the entire subject: Layer 13.5 proves the
 action is faithful.
 
-*Prerequisites:* Layers 9.1, 9.8; Mathlib `Field.absoluteGaloisGroup`.
+*Prerequisites:* Layers 9.1, 9.8, 10.5; Mathlib `Field.absoluteGaloisGroup`.
 
 *Tau Ceti:* `TauCeti.AlgebraicBelyiPair.conj` with `conjAlgEquiv`, `conjRefl`, `conjTrans` and
 `finrank_conj`, and on classes `TauCeti.AlgebraicBelyiPair.IsoClass.conj` with its `MulAction`

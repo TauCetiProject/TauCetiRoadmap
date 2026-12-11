@@ -621,37 +621,18 @@ Here d_v is the lower-right entry of u and is a unit at each place in the
 product; |π_v|_v=(N𝔭_v)⁻¹ and the infinite norm is ∏_w |x_w|.
 These two laws agree on scalar finite units. The infinity condition makes the
 central law agree with the arithmetic slash on real scalars, including negative
-ones, and η is trivial on diagonal F^×. Transport both laws to tuples through
-§6.1–§6.2, writing M_k(𝔫,η;R) and S_k(𝔫,η;R) for the resulting spaces.
-The component law is `f_𝔟∣γ=(∏_{v|cond(η)_finite} η_v(d)) f_𝔟` for
-γ∈Γ₀(𝔫)_𝔟; it is imposed together with the transported global central law.
-Equivalently these are the η eigenspaces for the full norm-normalized inverse
-scalar (ray-class diamond) action on Γ₁ tuples, including the action between
-components. This action is constructed by the scalar lattice correspondences
-of §5.2 with the Γ₁ level data, and compared to adelic translation in §6.3.
+ones, and η is trivial on diagonal F^×. The component law is
+`f_𝔟∣γ=(∏_{v|cond(η)_finite} η_v(d)) f_𝔟` for γ∈Γ₀(𝔫)_𝔟. The classical tuple
+spaces with these laws are constructed in §6.2a.
 
-Prove the unramified specialization to §5.2: if η is unramified at finite
-places and ψ([𝔪])=η(𝔪), the local law is trivial, while inverse scalar translation
-by a finite idele of ideal 𝔪 acts by η(𝔪) N𝔪^(k₀−2). Multiplication by
-N𝔪^(−(k₀−2)) therefore gives precisely the ψ eigenspace of §5.2.
 Parallel k≥2 uses the supplied character space; the extension here permits
-nonparallel k and compares the two on their common domain, preserving constants
-and normalized ideal coefficients (R16.1.6 for the fixed-central-character
+nonparallel k (R16.1.6 for the fixed-central-character
 carrier; Dembélé–Voight, arXiv:1010.5727v2, §7, (7.10)–(7.14), pp. 37–39,
 for the slash and inverse finite action).
 
 The character-space API is:
 
 - Addition and scalar multiplication preserve the character law; its cusp forms are a submodule.
-- Restriction to higher levels divisible by the character conductor and representative
-  transport preserve the law.
-- The classical–adelic comparison preserves this precise character action. Extend
-  the Hecke and newform dictionary to these spaces, using η(𝔭) at good primes for the
-  inverse coset of §6.3, whose eigenvalues are the data of π_f, and the full local
-  parameter at bad primes; on the Whittaker coefficients of Layer 6 the operator with
-  the formulas of §5.4 is N𝔭^(k₀−2)[K₁(𝔫)diag(ϖ,1)K₁(𝔫)], with η(𝔭)⁻¹ in place of
-  ψ([𝔭]). The unramified-central-character conclusions of §§7.6–7.7 keep that explicit
-  hypothesis.
 - In degree one (F=ℚ, 𝔫=(N), the setting of the Modular Forms roadmap) the component
   law is the classical lower-right law `f∣γ=χ_η(d)f` on Γ₀(N), with the Dirichlet
   character `χ_η(d):=∏_{v|N}η_v(d)`, the χ of GL2AutomorphicRepresentationsAndTransfer
@@ -664,16 +645,6 @@ The character-space API is:
 
 **Checks.**
 
-- For η=1 the local multiplier is 1, and the global law selects the trivial
-  central eigenspace of §5.2, rather than the sum over all central characters.
-- Over ℚ(√10), let 𝔭=(2,√10) and choose an ordinary class character η with
-  η([𝔭])=−1. The ideal has 𝔭²=(2), and is nonprincipal since x²−10y²=±2 is
-  impossible modulo 5. At level 1 and weight 0 both η and the trivial character
-  have local multiplier 1. For the constant tuple, the matrix (2,√10;√10,6)
-  has determinant 2 and carries 𝒪_F² onto 𝔭𝒪_F²; both lattices have index 4.
-  The normalized central value at the principal component is 4·(1/4)=1,
-  whereas η requires −1. The constant tuple lies in the trivial central space
-  and is rejected by η.
 - If χ has order three and ζ=χ(u) is primitive, twisting a trivial-character form
   gives multiplier χ(u)²=ζ²≠1 for the inverse scalar action of the unit u, that is
   χ(u)⁻²=ζ for right translation by u in the central law above, and lands in the χ²
@@ -682,10 +653,7 @@ The character-space API is:
 - For quadratic χ, χ(u)²=1 and the twisted central character is unchanged.
 
 *Needs:* the parallel-weight supplier in Scope and ownership; §§1.2, 2.3–2.6; GL2AutomorphicRepresentationsAndTransfer R16.1,
-finite-level comparison, R16.4.4 and R16.6.7; §§5.2, 6.1–6.2.
-
-The Γ₁ scalar correspondence construction uses §5.2; the adelic identification
-is proved in Layer 6. Neither the untwisted spaces nor §5.2 use this comparison.
+finite-level comparison, R16.4.4 and R16.6.7.
 
 ### 2.8 Ring-valued ray class characters
 
@@ -1764,6 +1732,19 @@ R16.1, finite-level comparison, for the adelic carrier).
 *Needs:* §§0.3, 2.3, 2.5, 3.3, 6.1; GL2AutomorphicRepresentationsAndTransfer R16.1.6
 and its finite-level comparison. R16.6.1 supplies the ℚ specialization only.
 
+### 6.2a Transport of the nebentypus laws to tuples
+
+For a finite-order Hecke character η and its character space as in §2.7, transport both laws to
+tuples through §6.1–§6.2, writing M_k(𝔫,η;R) and S_k(𝔫,η;R) for the resulting spaces.
+The component law of §2.7 is imposed together with the transported global central law.
+On the common domain of parallel k≥2, compare these spaces with the supplied character space,
+preserving constants and normalized ideal coefficients (R16.1.6 for the fixed-central-character
+carrier; Dembélé–Voight, arXiv:1010.5727v2, §7, (7.10)–(7.14), pp. 37–39,
+for the slash and inverse finite action).
+
+*Needs:* the parallel-weight supplier in Scope and ownership; §§1.2, 2.3–2.4, 2.7, 6.1–6.2;
+GL2AutomorphicRepresentationsAndTransfer R16.1, finite-level comparison.
+
 ### 6.3 Hecke compatibility
 
 Give K₀(𝔫) volume one and use right translation R(h)Ψ(g)=Ψ(gh).
@@ -2443,6 +2424,49 @@ Tau Ceti `TauCeti.GL2Borel`, `TauCeti.GL2Borel.stabilizer_infty`,
   `2^{nk}`, with product `1`, as the normalised constant of
   OrdinaryAutomorphicFormsAndModularityLifting §2.13 does not change under this scaling.
 
+### 6.8 Finite nebentypus on classical tuples
+
+For a finite-order Hecke character η, the spaces M_k(𝔫,η;R) and S_k(𝔫,η;R) of §6.2a
+are equivalently the η eigenspaces for the full norm-normalized inverse
+scalar (ray-class diamond) action on Γ₁ tuples, including the action between
+components. This action is constructed by the scalar lattice correspondences
+of §5.2 with the Γ₁ level data, and compared to adelic translation in §6.3.
+
+Prove the unramified specialization to §5.2: if η is unramified at finite
+places and ψ([𝔪])=η(𝔪), the local law is trivial, while inverse scalar translation
+by a finite idele of ideal 𝔪 acts by η(𝔪) N𝔪^(k₀−2). Multiplication by
+N𝔪^(−(k₀−2)) therefore gives precisely the ψ eigenspace of §5.2.
+
+The classical character-space API is:
+
+- Restriction to higher levels divisible by the character conductor and representative
+  transport preserve the law.
+- The classical–adelic comparison preserves this precise character action. Extend
+  the Hecke and newform dictionary to these spaces, using η(𝔭) at good primes for the
+  inverse coset of §6.3, whose eigenvalues are the data of π_f, and the full local
+  parameter at bad primes; on the Whittaker coefficients of Layer 6 the operator with
+  the formulas of §5.4 is N𝔭^(k₀−2)[K₁(𝔫)diag(ϖ,1)K₁(𝔫)], with η(𝔭)⁻¹ in place of
+  ψ([𝔭]). The unramified-central-character conclusions of §§7.6–7.7 keep that explicit
+  hypothesis.
+
+**Checks.**
+
+- For η=1 the local multiplier is 1, and the global law selects the trivial
+  central eigenspace of §5.2, rather than the sum over all central characters.
+- Over ℚ(√10), let 𝔭=(2,√10) and choose an ordinary class character η with
+  η([𝔭])=−1. The ideal has 𝔭²=(2), and is nonprincipal since x²−10y²=±2 is
+  impossible modulo 5. At level 1 and weight 0 both η and the trivial character
+  have local multiplier 1. For the constant tuple, the matrix (2,√10;√10,6)
+  has determinant 2 and carries 𝒪_F² onto 𝔭𝒪_F²; both lattices have index 4.
+  The normalized central value at the principal component is 4·(1/4)=1,
+  whereas η requires −1. The constant tuple lies in the trivial central space
+  and is rejected by η.
+
+Neither the untwisted spaces nor §5.2 use this comparison.
+
+*Needs:* §§2.7, 5.2, 5.4, 6.1–6.6; GL2AutomorphicRepresentationsAndTransfer R16.1,
+finite-level comparison and R16.4.4.
+
 ### Examples
 
 The discriminating examples are the Checks in §6.4: the zero cusp space and conductor quotient.
@@ -3052,9 +3076,9 @@ Layers 3–7; ArithmeticDirichletSeries Layers 0–5 and LFunctions Layer 0.
 ### 9.1 Twists by finite-order Hecke characters
 
 For any finite-order Hecke character χ of F with finite conductor 𝔣₀, and a newform f
-of level 𝔫 and character η in §2.7, construct the coefficient twist with
+of level 𝔫 and character η in §6.8, construct the coefficient twist with
 c(𝔪,f⊗χ)=χ(𝔪)c(𝔪,f) for ideals prime to 𝔣₀ and zero otherwise.
-On a ramified space of §2.7 these are the coefficients of §6.3's π_f, at good primes
+On a ramified space of §6.2a these are the coefficients of §6.3's π_f, at good primes
 the eigenvalues of the inverse cosets on a normalized newform, equal to
 η(𝔪)a_W(𝔪,H_f)/a_W(𝒪_F,H_f) at 𝔪 prime to the conductor of η (§6.6); the Whittaker
 coefficients of the twist are proportional to χ(𝔪)⁻¹a_W(𝔪,H_f), and in degree one the
@@ -3145,7 +3169,7 @@ ideal-character exponents have sum k₀−1. Define the coefficients
 coefficients of a newform `θ_ξ` of weight `k`, level `𝔡_{K/F} N_{K/F}(𝔣_ξ)`, and central
 character η determined on good primes by
 `η(𝔭) N𝔭^(k₀-1) = χ_{K/F}(𝔭) ξ(𝔭𝒪_K)`, equivalently the finite-order
-part of the idelic character `ξ|_F · χ_{K/F}` after removing its norm factor, in the space of §2.7,
+part of the idelic character `ξ|_F · χ_{K/F}` after removing its norm factor, in the space of §6.2a,
 the c(𝔪) being the coefficients of π_f when η is ramified; the Whittaker coefficients of §6.6 are
 then η(𝔪)⁻¹c(𝔪) at 𝔪 prime to the level, those of the conjugate form, and that HasCM θ_ξ with inner
 twist `χ_{K/F}`. Existence is
