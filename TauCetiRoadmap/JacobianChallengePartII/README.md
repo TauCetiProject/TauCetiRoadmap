@@ -1178,6 +1178,7 @@ All declarations below are at Tau Ceti `2fd255d`; the namespace prefix is `TauCe
 | AbelianSchemesAndArithmeticModuli A2 | Raynaud's representability (abelian algebraic spaces are schemes); the dual `A^∨` with its doubly rigidified Poincaré bundle and `normalizedPoincare`; the Mumford map and its biextension identities; `Polarization` with `principal_iff` and `baseChange`; the graph bundle `M = (id, λ)^*U` with `graphBundle_spec`: `M` symmetric, rigidified along zero, relatively ample, `φ_M = 2λ` and `M ≅ [2]^*L ⊗ L⁻²` when `λ = φ_L`. |
 | AbelianSchemesAndArithmeticModuli A3 | For `n ≠ 0`, `[n]` finite locally free of rank `abs(n)^{2g}`, étale where n is invertible, with the converse on positive-dimensional components; on a zero-dimensional component multiplication is identity. The torsion kernel has the same finite locally free rank and commutes with arbitrary base change; polarized Weil pairings; `FullLevel` with `FullLevel.weilPairing`. |
 | NeronModelsAndSemistableAbelianVarieties §4.13 | `StableFamilyPicard`: for a stable curve of genus `g > 1` over an integral noetherian base, `Pic⁰_{X/S}` is a smooth separated semi-abelian group scheme. |
+| AbelianSchemesAndArithmeticModuli §A2.2 (for §2.8) | `AbelianScheme.dualMap`: a homomorphism `f : A → B` induces `f^∨ : B^∨ → A^∨` by pullback of rigidified line bundles, contravariantly; `AbelianScheme.bidual`: the evaluation isomorphism `κ_A : A ≅ A^∨∨`, natural in `A` (`f^∨∨ ∘ κ_A = κ_B ∘ f`); the dual and evaluation biduality are compatible with arbitrary base change. |
 
 ## References
 
