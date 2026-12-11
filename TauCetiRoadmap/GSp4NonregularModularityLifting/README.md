@@ -412,9 +412,9 @@ The conclusion includes W≠0, not only a multiple-of-four dimension assertion. 
 
 ### 2.9 Ordinary local–global compatibility at p
 
-In §2.5, let v|p and let χv be an ordinary p-stabilization of πv, a character of its Jacquet module. The diagonal characters α,β of ρπ|G_(F⁺_v) are those that χv determines through the dual torus and local class field theory. If ρπ|G_(F⁺_v) is de Rham, then WD(ρπ|G_(F⁺_v))ss ≅ recGT(πv|ν|^(−3/2))ss. If moreover π is of general type and ρπ is pure, then WD(ρπ|G_(F⁺_v))^(F−ss) ≅ recGT(πv|ν|^(−3/2)), monodromy included. Neither statement assumes πv spherical; de Rhamness at v is a hypothesis, which §2.4 supplies only at spherical level with four distinct inverse Hecke roots.
+In §2.5, let v|p and let χv be an ordinary p-stabilization of πv, a character of its Jacquet module. The diagonal of ρπ|G_(F⁺_v), with α,β its first two characters, is not χv itself but its twist χ̃v=χv·λv·ρ_Gν^(−3/2)·|ρ_Gν^(−3/2)|, where λv=(1,1;2), ρ_G=(−1,−2;0) is the half-sum of the positive roots, ν the similitude and |p|=p⁻¹: χ̃v is Z̄p×-valued, and through the dual torus of BCGP25 §1.8.8 and local class field theory it is the character G_(F⁺_v)→T(Z̄p) on the diagonal. BCGP25 Remark 1.8.15 prints the inverse absolute value, with which the twist is not unit-valued. If ρπ|G_(F⁺_v) is de Rham, then WD(ρπ|G_(F⁺_v))ss ≅ recGT(πv|ν|^(−3/2))ss. If moreover π is of general type and ρπ is pure, then WD(ρπ|G_(F⁺_v))^(F−ss) ≅ recGT(πv|ν|^(−3/2)), monodromy included. Neither statement assumes πv spherical; de Rhamness at v is a hypothesis, which §2.4 supplies only at spherical level with four distinct inverse Hecke roots.
 
-(BCGP25, Theorem 1.8.17, p.14, whose diagonal is read from the ordinary p-stabilization; Remark 1.8.20 and its argument, p.14.)
+(BCGP25, Theorem 1.8.17, p.14, whose diagonal is read from the ordinary p-stabilization by Remark 1.8.15, p.13; Remark 1.8.20 and its argument, p.14.)
 
 Carry the stabilization along the ordinary family of §2.5: at its regular classical points the ordinary diagonal is read from the stabilization, and the identity of characters specializes. By Frobenius reciprocity πv is a constituent of the principal series induced from χv, whose constituents have the semisimplified parameter of ModularityAndLanglandsExtensions §3.5. The Weil–Deligne functor of PadicHodgeTheory §5.3 is exact on de Rham representations, so WD(ρπ|G_(F⁺_v))ss is the sum of the parameters of the four diagonal characters. The monodromy upgrade is the argument of §2.6 at v: the generic packet has holomorphic local adjoint factor at s=1 (ModularityAndLanglandsExtensions §3.5(vii)), and the pure-monodromy uniqueness of SmoothRepresentationsOfLocalGroups SR.4.5 fixes N.
 
@@ -422,8 +422,9 @@ Carry the stabilization along the ordinary family of §2.5: at its regular class
 
 - On a geometric Frobenius, unramified α,β with values a,b give Weil–Deligne Frobenius values a, b, q_v/b, q_v/a; the paired products are q_v, the value of the multiplier ε⁻¹. Reading them on an arithmetic Frobenius inverts all four values and gives paired products q_v⁻¹.
 - For a semistable ordinary abelian surface of toric rank one at v, N has rank one; the parameter with the same Frobenius and N=0 has the same semisimplification, so only the general-type and purity upgrade recovers the rank.
+- Through the dual torus, ordinarity v(χv)=−λv gives the four entries at p valuations 0,−1,−1,−2, and λv gives 0,1,1,2; ρ_Gν^(−3/2)=(−1,−2;−3) gives 0,−1,−2,−3, which the factor |ρ_Gν^(−3/2)| cancels. So χ̃v takes unit values, as a continuous character of G_(F⁺_v) must, while χv untwisted does not, and neither does the twist with |ρ_Gν^(−3/2)|⁻¹, whose entries have valuations 0,−2,−4,−6.
 
-*Needs:* §§2.5–2.6; PadicHodgeTheory §5.3; ModularityAndLanglandsExtensions §3.5; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract).
+*Needs:* §§2.5–2.6; PadicHodgeTheory §5.3; ModularityAndLanglandsExtensions §3.5; SmoothRepresentationsOfLocalGroups SR.2.2 (first adjointness); SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract).
 
 ### Examples
 
@@ -1476,7 +1477,7 @@ ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; EndoscopicTransferAnd
 
 ## Downstream consumers
 
-AbelianSurfacesModularity consumes the ordinary weight-two Galois representation and its pure monodromy upgrade (§§2.5–2.6) and the seeds, support, four-chamber rank one and classical weight-two lifting of §§11.2–11.6, with all of their integral-enormousness, seed and patching hypotheses. The odd-p CG theorem and the all-p characteristic-zero theorem have distinct conclusions and premises. AbelianSurfacesModularity also uses the comparison at the attaching prime of §2.9.
+AbelianSurfacesModularity consumes the ordinary weight-two Galois representation and its pure monodromy upgrade (§§2.5–2.6) and the seeds, support, four-chamber rank one and classical weight-two lifting of §§11.2–11.6, with all of their integral-enormousness, seed and patching hypotheses. The odd-p CG theorem and the all-p characteristic-zero theorem have distinct conclusions and premises. AbelianSurfacesModularity also uses the ordinary local–global compatibility at p of §2.9.
 
 ## Scope and ownership
 
