@@ -8,7 +8,7 @@ public import TauCeti.Probability.Distributions.MarchenkoPastur.Basic
 public import TauCeti.InformationTheory.KullbackLeibler.Pinsker
 public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import TauCeti.Analysis.Matrix.EntrywiseOpNorm
-public import TauCeti.Analysis.InnerProductSpace.CourantFischer
+public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.KyFan
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.SinTheta.Basic

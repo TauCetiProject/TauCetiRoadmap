@@ -458,7 +458,7 @@ Over `K`, for an `ℕ`-filtration with `F₁ = L` and degree at most `s`:
 - there is a basis adapted to `F` (`IsAdapted`), indexed by `Fin (dim L)` with monotone weights in
   `[1, s]` (from 1.4 or `TauCeti.exists_basis_weight_of_antitone`);
 - for an adapted basis, `e.repr ⁅e i, e j⁆ l = 0` unless `ω l ≥ ω i + ω j` (compare
-  `Module.Basis.repr_lie_eq_zero_of_weight_lt` in Tau Ceti for the lower central series);
+  `TauCeti.LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt` in Tau Ceti for `TauCeti.LieFiltration`);
 - a basis adapted with monotone weights has the nesting property (`IsNesting`), and a basis with
   the nesting property makes every `span {e l | l ≥ j}` an ideal and `L` nilpotent of class at
   most `dim L`;
@@ -475,7 +475,8 @@ Over `K`, for an `ℕ`-filtration with `F₁ = L` and degree at most `s`:
   span of the basis vectors after `Y`.
 
 *Needs:* 3.1, 1.4, 2.2; Tau Ceti `TauCeti.exists_basis_weight_of_antitone`,
-`TauCeti.exists_basis_weight_lowerCentralSeries`, `Module.Basis.repr_lie_eq_zero_of_weight_lt`.
+`TauCeti.exists_basis_weight_lowerCentralSeries`,
+`TauCeti.LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt`.
 
 ### 3.3 The associated graded Lie algebra
 
@@ -1027,8 +1028,9 @@ At Mathlib `1b1ccf4b`:
 At Tau Ceti `2fd255d`:
 
 - `TauCeti.exists_basis_weight_of_antitone` (LinearAlgebra/Basis/Filtration.lean).
-- `TauCeti.exists_basis_weight_lowerCentralSeries`, `TauCeti.lie_lowerCentralSeries_le`,
-  `Module.Basis.repr_lie_eq_zero_of_weight_lt` (Algebra/Lie/LowerCentralSeries.lean).
+- `TauCeti.exists_basis_weight_lowerCentralSeries`, `TauCeti.lie_lowerCentralSeries_le`
+  (Algebra/Lie/LowerCentralSeries.lean); `TauCeti.LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt`
+  (Algebra/Lie/Filtration/AdaptedBasis.lean).
 - `TauCeti.heisenberg`, `TauCeti.heisenbergX`, `TauCeti.heisenbergY`, `TauCeti.heisenbergZ`,
   `TauCeti.heisenbergBasis` (Algebra/Lie/Heisenberg.lean).
 - `TauCeti.expAd` (Algebra/Lie/InnerAutomorphism.lean).
