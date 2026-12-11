@@ -5861,10 +5861,13 @@ injective with cokernel supported at `s` (BMS, Proposition 4.3, proof). Functori
 on all terms. `M_tor` is killed by a power of `p`: for a nonzero Fitting ideal `I`, base change of
 Fitting ideals along `φ_M` gives `(𝔖/I)[1/E] = (𝔖/φ*I)[1/E]`. By the Iwasawa classification,
 `A = (𝔖/I)[1/p]` is a finite product of `K₀[u]/(f_i^{n_i})` with `f_i` distinguished, so its set `Z`
-of `C`-points is a finite subset of the open unit disc. The displayed equality says that `Z` and
-`Z′ = {x : x^p ∈ Z}` agree off the roots of `E`. If `x ∈ Z` has maximal absolute value and
-`|x| ≥ |π|`, a `p`-th root `y` of `x` lies in `Z′` off the roots of `E`, hence in `Z`, with `|y| > |x|`;
-so every point of `Z` has `|x| < |π|`, and then `x^{p^m} ∈ Z` for all `m`, forcing `x = 0`. Hence
+of `C`-points is a finite subset of the open unit disc. Since `φ(f)(u) = f^σ(u^p)`, with `σ` acting on
+the coefficients, the displayed equality says that `Z` and `Z′ = {x : x^p ∈ Z^σ}` agree off the roots
+of `E`, where `Z^σ`, the zero set of `I^σ = {f^σ : f ∈ I}`, is the image of `Z` under an automorphism
+of `C` extending `σ`, which preserves absolute values. If `x ∈ Z` has maximal absolute value and
+`|x| ≥ |π|`, a `p`-th root `y` of a point of `Z^σ` of absolute value `|x|` lies in `Z′` off the roots
+of `E`, hence in `Z`, with `|y| > |x|`; so every point of `Z` has `|x| < |π|`, and then `Z` contains a
+point of absolute value `|x|^{p^m}` for every `m`, forcing `x = 0`. Hence
 `Z ⊆ {0}` and `A ≅ K₀[u]/(u^d)`. The case `Z = {0}` is excluded by length: the displayed equality
 gives `K₀[u]/(u^d) ≅ K₀[u]/(u^{pd})`, so `d = pd` and `d = 0`. Thus `A = 0` and a power of `p` lies in
 `I`. For the twist: the divided transitions and the rank-one limit are BMS Example 4.2; the
