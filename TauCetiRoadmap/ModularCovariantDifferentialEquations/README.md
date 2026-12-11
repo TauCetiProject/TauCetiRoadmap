@@ -417,8 +417,8 @@ component-independence proof; native scalar `E₄`, `E₆`
 (Mathlib/NumberTheory/ModularForms/EisensteinSeries/Basic.lean) and
 `discriminant_ne_zero` (Mathlib/NumberTheory/ModularForms/Discriminant.lean),
 finite weight arithmetic, holomorphic identity and exact cusp transport.
-The high-weight construction and frame assembly are implementation targets,
-with proofs still omitted. Source: Knopp–Mason,
+The high-weight construction and frame assembly are implementation targets
+of this roadmap. Source: Knopp–Mason,
 Logarithmic vector-valued modular forms, arXiv:0910.3976v1, §§3.1–3.4,
 Theorems 3.3, 3.10–3.11, especially pp. 15–17. The 2009 paper
 is used here; its free-module Theorem 3.13 is not used.
@@ -475,7 +475,7 @@ Then `2.1+2.2+1.2+1.3 → 3.1 → 3.2 → 3.3 → 3.4`.
 Layer 4 consumes `2.1+3.3` and the existing ordinary ODE supplier. Holomorphic
 refinement is not needed for regular-point uniqueness. No reverse edge uses
 sample fitting or solution existence to prove coefficient holomorphy.
-§3.6 consumes sections1.3,2.1 and3.1 plus its owned high-weight
+§3.6 consumes §§1.3, 2.1 and 3.1 plus its owned high-weight
 existence construction. It does not feed a proof of that construction, the
 general principal-part index theorem, or PrincipalPartsOfVectorValuedModularForms §1.2a's pointwise-invertible
 Riemann–Hilbert target.
