@@ -64,7 +64,7 @@ the roadmaps §Boundaries names, and nothing of theirs is planned again here.
 
 Tau Ceti implements a large part of it. Each milestone that Tau Ceti implements, in whole or in
 part, carries a *Tau Ceti:* line naming the declarations that realize it, at the Tau Ceti
-revision §Exact supplier contracts names, and saying which of its items remain. The headline theorems Tau Ceti proves are: the Frobenius product-one formula
+revision §What Tau Ceti supplies names, and saying which of its items remain. The headline theorems Tau Ceti proves are: the Frobenius product-one formula
 (3.2), the passport-size formula (3.4),
 the triangle-group trichotomy (4.4, 4.5), the fundamental group of the thrice-punctured sphere
 (5.6), the classification of its finite covers (6.3), the classification of topological
@@ -227,8 +227,8 @@ label predicate `TransitiveGroupLabel` belong to the
 [PolynomialGaloisGroups](../../Completed/PolynomialGaloisGroups/README.md) roadmap (its Layers 0
 and 6), and are Tau Ceti's `Equiv.Perm.fullCycleType`, `TauCeti.TransitiveGroupIndex`,
 `TauCeti.referenceSubgroup`, `TauCeti.numTransitiveGroups` and `TauCeti.TransitiveGroupLabel`.
-Its Layer 6 supplies the reference family in degrees `1` to `5`, and at the Tau Ceti pin
-`numTransitiveGroups n = 0` above degree five. The same family in degrees `6` to `11`, which
+Its Layer 6 supplies the reference family in degrees `1` to `5`, and at Tau Ceti revision
+`2fd255d997f4`, `numTransitiveGroups n = 0` above degree five. The same family in degrees `6` to `11`, which
 Layer 1.6 and the `6T6` record of Layer 14.6 need, is stated by
 [PolynomialGaloisGroupsPartIII](../PolynomialGaloisGroupsPartIII/README.md) Layer 1.3, which
 extends it in place (§What Tau Ceti supplies); this roadmap adds no
@@ -565,7 +565,7 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | Consumer | Supplier | Object | Exact name, or local interface signature |
 | --- | --- | --- | --- |
 | 0.5, 1.1 | `PolynomialGaloisGroups` Layer 0 | cycle type with fixed points | `Equiv.Perm.fullCycleType`, computed by `Equiv.Perm.computedCycleType` (`Equiv.Perm.computedCycleType_eq_fullCycleType`) |
-| 1.6, 14.1, 14.5 | `PolynomialGaloisGroups` Layer 6 | the transitive reference family and label predicate in degrees `1` to `5` | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`; `numTransitiveGroups n = 0` for `n > 5` at the pin, and degrees `6` to `11` are the `PolynomialGaloisGroupsPartIII` row below |
+| 1.6, 14.1, 14.5 | `PolynomialGaloisGroups` Layer 6 | the transitive reference family and label predicate in degrees `1` to `5` | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`; `numTransitiveGroups n = 0` for `n > 5` at Tau Ceti revision `2fd255d997f4`, and degrees `6` to `11` are the `PolynomialGaloisGroupsPartIII` row below |
 | 3.2 | CharacterTheory Layer 1 | class sums and structure constants | `TauCeti.classSum`, `TauCeti.structureConstant`, `TauCeti.classSum_mul` |
 | 3.2 | CharacterTheory Layer 3 | the character table and column orthogonality | `TauCeti.characterTable`, `TauCeti.card_conjClass_mul_sum_characterTable_mul_characterTable_inv` |
 | 3.2 | CharacterTheory Layer 4 | central characters, and the conversion to class sizes | `TauCeti.Representation.centralCharacter`; the character formula for structure constants that the conversion feeds is proved directly as `TauCeti.structureConstant_eq_sum_characterTable` |
@@ -591,7 +591,7 @@ prose in their roadmap, and no supplier's object has a local copy here.
 
 Every row naming a Tau Ceti declaration, and every *Tau Ceti:* line of a milestone, names
 declarations that exist at Tau Ceti revision `2fd255d997f4`, with Mathlib revision
-`1b1ccf4b088b`: the revisions pinned by `lake-manifest.json` on this repository's main branch. A
+`1b1ccf4b088b`. A
 consumer fails on a spelling or carrier change rather than selecting a local replacement. The rows whose
 right-hand column is a prose milestone of a named roadmap (analytic cohomology in ModularForms
 §10B, Riemann–Hurwitz in FuchsianOrbifolds Layer 5, the regular model in AlgebraicCurves Layer
@@ -1021,8 +1021,9 @@ not merely of the same order or abstract type.
 - In degree `3` the label `3T2` denotes `S₃` and `3T1` denotes `A₃`; a triple with monodromy
   `S₃` has label `3T2` and not `3T1`, and swapping the two reference indices would give the
   wrong label on `s3Triple`.
-- At degree `6`, where `numTransitiveGroups 6 = 0` at the pin, the index type is empty: no label
-  is asserted, and a construction producing an element of it would be a false use of `Fin 0`.
+- At degree `6`, where `numTransitiveGroups 6 = 0` at Tau Ceti revision `2fd255d997f4`, the
+  index type is empty: no label is asserted, and a construction producing an element of it
+  would be a false use of `Fin 0`.
 
 *Prerequisites:* Layer 1.1; PolynomialGaloisGroups Layer 6, and PolynomialGaloisGroupsPartIII
 Layer 1.3 for degrees `6` to `11`.
