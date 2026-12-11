@@ -3220,7 +3220,7 @@ base `C′` at `Φ′` whose relative torus embeddings carry the degeneration of
 normalizations of `Ξ′` and `C′`, base-changed to `O_{E,v}`, in the canonical models over `E` of the
 boundary torsor of `(G,X)` at `Φ` and of its base (1.3 and 2.10). Prove that `Ξ→C` is a torsor under the
 split torus `E_Φ` of 1.3 for `(G,X)` at `Φ`, extending the generic one; that for each cone `σ` of `Σ` at
-`Φ` and each cone `σ′` of `Σ′` whose intersection with the cone space of `Φ` is `σ`, the normalization
+`Φ` and each cone `σ′` of `Σ′` whose intersection with the space `U_1(ℝ)(−1)` of `Φ` (1.1 and 1.6) is `σ`, the normalization
 of the twisted torus embedding `Ξ′(σ′)` in that of the generic torsor is the twisted torus embedding
 `Ξ(σ)`, whose closed stratum is identified with the stratum of `N^Σ` labelled by `(Φ,σ)`; and that the
 formal completions of `Ξ(σ)` and of `N^Σ` along that stratum are isomorphic, by an isomorphism extending
@@ -3294,7 +3294,7 @@ for (d); Corollary 3.3.9, pp. 56–57, 3.4.1 and Theorem 3.4.3, pp. 57–58, §�
 for (e).)
 *Needs:* 0.8, 1.3, 1.4, 2.1–2.3, 2.10, 3.1, 5.1, 6.6, 6.7, 7.3, 7.4, 7.5 and 7.10; PELModuli M2.8;
 ShimuraVarieties §P.1, §7.0i and 8.1; NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3;
-PadicHodgeTheory §§0.5 and 8.4; CrystallineCohomology §CR.5.3; AbelianSchemesAndArithmeticModuli
+PadicHodgeTheory §§0.5 and 8.5; CrystallineCohomology §CR.5.3; AbelianSchemesAndArithmeticModuli
 §A4.CR.7.2; AdicSpacesPartIII §R2.9; ReductiveGroupsPartII §RG2.1.1; AlgebraicModuliForArithmeticGeometry
 Layer 6 (Artin approximation); SchemeAndStackFoundations §§1.1 and 1.8 and Layer 4 (relative
 normalization of algebraic spaces by étale descent, Stein factorization).
@@ -3326,7 +3326,7 @@ normalization of algebraic spaces by étale descent, Stein factorization).
 Layers 0–6; PELModuli M2.8–M2.10 and M4.5–M4.6; AlgebraicModuliForArithmeticGeometry Layer 6;
 NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A2.5,
 A2.8, A3.6; ShimuraVarieties 2.1, 2.5, 2.7; AdicSpacesPartIII F0 and R2; SchemeAndStackFoundations Layer 0,
-Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1, §7.0i and 8.1, NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3, PadicHodgeTheory §§0.5 and 8.4, CrystallineCohomology §CR.5.3, AbelianSchemesAndArithmeticModuli §A4.CR.7.2, AdicSpacesPartIII §R2.9 and ReductiveGroupsPartII §RG2.1.1.
+Layer 1, Layer 2 and Layer 4. 7.35 also uses PELModuli M2.2–M2.3 and M6.1–M6.4, ShimuraVarieties §P.1, 5.0, 5.13 and 8.1–8.2, PadicDifferentialEquationsAndRigidCohomology §RD.5.116, NeronModelsAndSemistableAbelianVarieties §§5.1–5.2 and AbelianSchemesAndArithmeticModuli §A1.2; 7.36 uses ShimuraVarieties §P.1, §7.0i and 8.1, NeronModelsAndSemistableAbelianVarieties 3.13–3.14 and §5.3, PadicHodgeTheory §§0.5 and 8.5, CrystallineCohomology §CR.5.3, AbelianSchemesAndArithmeticModuli §A4.CR.7.2, AdicSpacesPartIII §R2.9 and ReductiveGroupsPartII §RG2.1.1.
 
 ## Layer 8: Hilbert and modular specializations
 
@@ -4968,7 +4968,7 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   (Tate and analytic cusp parameters), 5.2 (integral coarse modular curves), 5.13 (the fixed-pairing
   compactified curve), 9.1 (compactified Hecke degeneracy maps), and its import of ModularCurves
   Layer 10.
-- **PadicHodgeTheory.** §0.5 (semistable periods `B_st`) and §8.4 (absolute Hodge tensors under the de
+- **PadicHodgeTheory.** §0.5 (semistable periods `B_st`) and §8.5 (absolute Hodge tensors under the de
   Rham comparison, over complete discretely valued fields of characteristic zero with perfect residue
   field) are used in 7.36.
 - **CrystallineCohomology.** §CR.5.3 (the log crystalline site and its crystals) is used in 7.36 for the
