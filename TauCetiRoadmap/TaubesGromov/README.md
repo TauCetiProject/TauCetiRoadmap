@@ -1118,11 +1118,11 @@ algebra and pseudoholomorphic maps. Mathlib: Hausdorff measure and Vitali coveri
 
 This layer constructs Seiberg–Witten solutions near an admissible configuration and proves that
 every large-`r` constrained solution near it is one of them (Taubes, *Gr ⇒ SW* and *GR = SW*).
-Its sections are in build order, with two exceptions. The local stabilization of §7.6 comes after
-the ladder and rates of §7.26 and the leading equation and covering by leading zeros with which
-§7.27 opens; the transport of the rates into its chart, at the end of §7.26, and the rest of §7.27
-come after it. The exact-graph estimates that close §7.25 come after the rates of §7.26, and their
-fixed-`W` expression after §7.6. §7.1–§7.6 set up the norms, the graft and the normal model;
+Its sections are in build order, with these exceptions. The local stabilization of §7.6 comes after
+the ladder and rates of §7.26 and the leading equation and covering by leading zeros of §7.43; the
+transport of the rates into its chart (§7.44) comes after §7.6. The exact-graph estimates of §7.45
+come after the rates of §7.26 and the fixed-`W` chart of §7.6, and the onto inverse of §7.27 and
+the ledger of §7.28 after §§7.43–7.45. §7.1–§7.6 set up the norms, the graft and the normal model;
 §7.7–§7.19 extract, from any sequence of solutions, the normal cycle and confine it at the vortex
 scale; §7.20–§7.28 prove the uniform finite regularity ladder and the onto inverse; §7.29–§7.35
 build the profiles of finite order and the contraction; §7.36–§7.42 prove recovery, persistence and
@@ -1233,7 +1233,7 @@ the physical `S₁` in collision coordinates. The direct sum over powers of the 
 only to the flat complex-linear model; an antilinear change of ordered roots is not presumed smooth
 in the symmetric coefficients.
 *Needs:* §7.5; the ladder and rates of §7.26; the normalized leading equation and covering by
-leading zeros with which §7.27 opens.
+leading zeros of §7.43.
 
 ### 7.7 Physical input and quantifiers
 
@@ -1615,14 +1615,8 @@ the horizontal and gauge terms and every derivative of `Π` and of the target co
 the cancellations and tame remainders from that equation and the principal family. Differentiating
 the exact graph too early produces `Π(DL_F)f/h`, and a bound depending on `‖f‖/h` is not the uniform
 base estimate that proves it. Keep the complete physical section and the `(DT)S` terms, also at
-nonzero retained obstruction; `h∇_C` is of order one on the low domain. After the uniform nonlinear
-ladder and the rates `f = O(h)`, `f − hf₁ = O(h²)` (§7.26), differentiate the moving-bundle fast
-graph, keeping every projection derivative and the terms `Π(DL_F)f/h`, and prove the exact-graph
-normalized linear and adjoint a priori estimates with bounded coefficients and lower norms. The
-exact-graph family is thus an output of the rates. Its local fixed-`W` expression is
-`T_h = h⁻¹(D_h − C_FS,h A_h⁻¹ B_h)`, with all range-coordinate derivatives.
-*Needs:* §7.5, §7.24; for the closing exact-graph estimates, the rates of §7.26 and the fixed-`W`
-chart of §7.6.
+nonzero retained obstruction; `h∇_C` is of order one on the low domain.
+*Needs:* §7.5, §7.24.
 
 ### 7.26 The uniform finite regularity ladder and the rates
 
@@ -1642,27 +1636,23 @@ bootstrap constant growing in `h` may destroy a rate. Induct through the finite 
 the templates of §7.21. Then prove the higher unscaled restrictions of the fast inverse and graph:
 in the moving fast complement define `f₁^mov` by its compressed leading equation and prove
 `f = O(h)` and `f − h f₁^mov(σ) = O(h²)` at working level `j`, keeping `h∇f₁^mov` and the required
-`H^(j+2)` control of `σ`. After the local fixed-`W` coordinates of §7.6 are chosen, prove the transport
-of bundle and field coordinates to their `f₁`, including the induced shift of the slow coordinate
-and all parameter and target residual derivatives, and only then use the rates in that chart.
-Neither conclusion follows from Taylor expansion at fixed frequency.
-*Needs:* §7.21–§7.24; the principal family and nonlinear base estimate of §7.25; §7.6 for the
-closing transport to the fixed-`W` chart.
+`H^(j+2)` control of `σ`. Neither conclusion follows from Taylor expansion at fixed frequency.
+*Needs:* §7.21–§7.24; the principal family and nonlinear base estimate of §7.25.
 
-### 7.27 Leading zeros and the onto inverse
+### 7.27 The onto inverse
 
-Only after the rates, prove the normalized leading equation and the compact covering of leading
-zeros. Use the independent all-frequency a priori estimate and the comparison of the limiting
-kernel and cokernel of `D₀` to prove that the stabilized normalized slow family is Fredholm of
-index zero and uniformly invertible on the selected complement; prove the principal and range
-homotopy and the finite exact-sequence index count, or the adjoint and range surjectivity argument,
-since a stability inequality alone is insufficient. Obtain both inverse identities and the parameter
-implicit function theorem over open ambient neighbourhoods of the retained `p`, keeping `κ₀`. Jet
-derivatives in the parameters belong to this smooth coarse extension, not to an arbitrary
-parametrization of its possibly singular finite-obstruction zeros. Recover `σ₁`, `f₂` and all
-required remainders after the finite ladder and the extension, separately from the formal profile
-construction; no fine Newton uniqueness, selected `N_prof`, tolerance or regular count is an input.
-*Needs:* §7.6, §7.25–§7.26; Mathlib `ContinuousLinearMap.IsFredholm`.
+After the leading equation and the covering of §7.43, use the independent all-frequency a priori estimate and
+the comparison of the limiting kernel and cokernel of `D₀` to prove that the stabilized normalized
+slow family is Fredholm of index zero and uniformly invertible on the selected complement; prove the
+principal and range homotopy and the finite exact-sequence index count, or the adjoint and range
+surjectivity argument, since a stability inequality alone is insufficient. Obtain both inverse
+identities and the parameter implicit function theorem over open ambient neighbourhoods of the
+retained `p`, keeping `κ₀`. Jet derivatives in the parameters belong to this smooth coarse
+extension, not to an arbitrary parametrization of its possibly singular finite-obstruction zeros.
+Recover `σ₁`, `f₂` and all required remainders after the finite ladder and the extension, separately
+from the formal profile construction; no fine Newton uniqueness, selected `N_prof`, tolerance or
+regular count is an input.
+*Needs:* §7.6, §7.25–§7.26, §7.43–§7.45; Mathlib `ContinuousLinearMap.IsFredholm`.
 
 ### 7.28 The verified ledger at the selected orders
 
@@ -1674,7 +1664,7 @@ commutator costs. Only this verified ledger gives the uniform exponents `q`, `p_
 `b`, independent of the profile order `N_prof`; finite-`N` coefficients affect constants and
 thresholds, not these fixed losses. The template inequalities are algebraic consequences of their
 inputs; each analytic estimate is proved at its named step.
-*Needs:* §7.21, §7.24–§7.27.
+*Needs:* §7.21, §7.24–§7.27, §7.44–§7.45.
 
 ### 7.29 The fine normalized structured class
 
@@ -1943,6 +1933,30 @@ the finite cutoffs on covers, area and multiplicity and the compact model parame
 confined covered and coincident models at fixed `J` and the separately constructed enlarged wall
 models in path applications.
 *Needs:* §7.36–§7.41.
+
+### 7.43 The normalized leading equation and the covering by leading zeros
+
+Only after the rates, prove the normalized leading equation and the compact covering of leading
+zeros.
+*Needs:* the nonlinear normalized equation of §7.25; the ladder and rates of §7.26.
+
+### 7.44 Transport of the rates to the fixed-range chart
+
+After the local fixed-`W` coordinates of §7.6 are chosen, prove the transport of bundle and field
+coordinates to their `f₁`, including the induced shift of the slow coordinate and all parameter and
+target residual derivatives, and only then use the rates in that chart.
+*Needs:* §7.6; the rates of §7.26.
+
+### 7.45 The exact-graph estimates
+
+After the uniform nonlinear ladder and the rates `f = O(h)`, `f − hf₁ = O(h²)` (§7.26),
+differentiate the moving-bundle fast graph, keeping every projection derivative and the terms
+`Π(DL_F)f/h`, and prove the exact-graph normalized linear and adjoint a priori estimates with
+bounded coefficients and lower norms. The exact-graph family is thus an output of the rates. Its
+local fixed-`W` expression is `T_h = h⁻¹(D_h − C_FS,h A_h⁻¹ B_h)`, with all range-coordinate
+derivatives.
+*Needs:* the principal family and nonlinear normalized equation of §7.25; the rates of §7.26; the
+fixed-`W` chart of §7.6.
 
 ### Examples
 
