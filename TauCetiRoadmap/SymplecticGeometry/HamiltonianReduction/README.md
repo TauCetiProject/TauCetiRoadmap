@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap builds the geometry of Lie group symmetries of symplectic manifolds and of
 their quotients. Its objects are smooth actions of finite-dimensional Lie groups `G` on symplectic
-manifolds `(M, ω)` by symplectomorphisms; their moment maps `μ : M → 𝔤*`, with `d⟨μ, ξ⟩ = ι_(ξ_M) ω` and
+manifolds `(M, ω)` by symplectomorphisms; their momentum maps `μ : M → 𝔤*`, with `d⟨μ, ξ⟩ = ι_(ξ_M) ω` and
 `μ(g x) = Ad*_g μ(x)`; the groups of symplectic and of Hamiltonian diffeomorphisms and the flux
 homomorphism between them; the coadjoint orbits of `G` with their Kirillov–Kostant–Souriau forms; and
 the reduced spaces `μ⁻¹(c) / G_c`. Manifolds and Lie groups are finite-dimensional, Hausdorff, second
@@ -11,7 +11,7 @@ of connections over a surface in the last layer.
 
 The headline theorems are these.
 
-- *Regular reduction* (Marsden–Weinstein–Meyer). If `μ` is an equivariant moment map, `c` a regular
+- *Regular reduction* (Marsden–Weinstein–Meyer). If `μ` is an equivariant momentum map, `c` a regular
   value, and the stabilizer `G_c` of `c` acts freely and properly on `Z = μ⁻¹(c)`, then `Z / G_c` is a
   manifold of dimension `dim M − dim G − dim G_c` with a unique symplectic form whose pullback to `Z` is
   the restriction of `ω`. Reduction at `c` is reduction at zero of `M × O_c⁻`, the product with the
@@ -24,7 +24,7 @@ The headline theorems are these.
   flux group of loops. For `(ℝ/ℤ)²` with `ω = A dx ∧ dy`, `Γ_ω = A · H¹(T²; ℤ)`. A compactly supported
   form holds on noncompact manifolds.
 - *Coadjoint orbits.* Every coadjoint orbit `G / G_ν` is a symplectic manifold with
-  `ω_ν(ξ_O, η_O) = ν([ξ, η])`, and its orbit map into `𝔤*` is an equivariant moment map. If `K` is compact
+  `ω_ν(ξ_O, η_O) = ν([ξ, η])`, and its orbit map into `𝔤*` is an equivariant momentum map. If `K` is compact
   and connected, every coadjoint orbit meets a closed Weyl chamber `𝔷* × 𝔱*_(ss,+)` in exactly one point,
   every coadjoint stabilizer `K_ν` is connected, and for a regular element `X` of a maximal torus the
   height function `p ↦ ⟨p, X⟩` on the orbit `O_μ` (through an invariant inner product) is a Morse
@@ -32,9 +32,9 @@ The headline theorems are these.
   `W_μ` of `μ`.
 - *The local normal form.* For a proper Hamiltonian action of any Lie
   group, a neighbourhood of an orbit `G p` is equivariantly symplectomorphic to a neighbourhood of the
-  zero orbit in `G ×_(G_p) (𝔪* × V)`, with moment map `Ad*_g(ν + η + μ_V(v))`. Here `ν = μ(p)`, `𝔪` is an
+  zero orbit in `G ×_(G_p) (𝔪* × V)`, with momentum map `Ad*_g(ν + η + μ_V(v))`. Here `ν = μ(p)`, `𝔪` is an
   invariant complement of the Lie algebra of `G_p` in that of `G_ν`, `V` is the symplectic normal space
-  of the orbit, and `μ_V` is the quadratic moment map of `G_p` on `V`.
+  of the orbit, and `μ_V` is the quadratic momentum map of `G_p` on `V`.
 
 The roadmap starts from Tau Ceti's smooth differential forms, Hamiltonian vector fields, Poisson
 brackets and de Rham cohomology. SmoothBundlesConnections supplies homogeneous spaces, free proper quotients, slices and connections;
@@ -45,8 +45,8 @@ orbifold reduced spaces.
 
 ## How to read the build
 
-R1 builds the moment-map theory of a smooth action: fundamental vector fields, stabilizers and orbit
-maps, infinitesimal and group-level moment maps with their operations and uniqueness, the equivariance
+R1 builds the momentum map theory of a smooth action: fundamental vector fields, stabilizers and orbit
+maps, infinitesimal and group-level momentum maps with their operations and uniqueness, the equivariance
 defect, restriction to subgroups and disconnected groups, the model actions, and the exact sequence of
 symplectic vector fields. R1a integrates that infinitesimal flux sequence along paths of
 symplectomorphisms and proves the flux theorems, compact and compactly supported; of the other layers
@@ -56,7 +56,7 @@ groups. R2a does the Morse theory of height functions on compact coadjoint orbit
 regular reduction, the shifting construction and reduction in stages (§§R3.0–R3.0c), quotients by
 discrete groups (§R3.0d), the orbifold presentation of locally free levels (§R3.0e), the local normal
 form (§R3.1) and singular reduction (§R3.2). R4 treats cotangent reduction and compares groupoid
-reduction with R3. R5 builds the gauge-theoretic moment map on the space of connections over
+reduction with R3. R5 builds the gauge-theoretic momentum map on the space of connections over
 a closed surface and the local structure of the moduli of flat connections. Each *Needs:* line lists
 the inputs of its statement and route, so that a target proved another way is not blocked behind an
 unrelated section. Every result cited from another roadmap or from the library is used with its own
@@ -72,19 +72,19 @@ realises ends with a line *In Tau Ceti:* naming the declarations that realise it
    satisfies `ι_(X_f) ω = df` (Tau Ceti's `SmoothTwoForm.IsHamiltonianVectorField`), the Poisson bracket is
    `{f, g} = df(X_g)` (`SmoothTwoForm.poissonBracket`), and `X_({f,g}) = −[X_f, X_g]`. The fundamental
    vector field of a left action is `ξ_M(x) = d_1(g ↦ g · x)(ξ)` (`TauCeti.fundamentalVectorField`), and
-   `[ξ, η]_M = −[ξ_M, η_M]`. A moment map satisfies `d⟨μ, ξ⟩ = ι_(ξ_M) ω`; the coadjoint action is
+   `[ξ, η]_M = −[ξ_M, η_M]`. A momentum map satisfies `d⟨μ, ξ⟩ = ι_(ξ_M) ω`; the coadjoint action is
    `Ad*_g ν = ν ∘ Ad_(g⁻¹)` (`Lie.coadjointRepresentation`). Cannas da Silva and Bates–Lerman use
-   these conventions; Meinrenken writes the generating vector field as `−ξ_M`, so his moment-map
+   these conventions; Meinrenken writes the generating vector field as `−ξ_M`, so his momentum map
    equation `d⟨Φ, ξ⟩ = −ι(ξ_M) ω` is the same condition. The default circle period is `2π`; §R1a.3
    uses period-1 coordinates and converts.
 2. **Manifolds, groups and actions.** Manifolds and Lie groups are real, smooth, finite-dimensional,
    Hausdorff, second countable and without boundary, except for the space of connections of R5 and
    the orbifold presentations of §R3.0e. Connectedness and compactness are assumed only where stated. A
    *smooth symplectic action* is a `MulAction G M` with `ContMDiffSMul` such that every `g` satisfies
-   `g* ω = ω` (`SmoothForm.mpullback (g • ·) ω = ω`), the hypotheses of Tau Ceti's equivariant moment map
-   theorems. An infinitesimal moment map (`SmoothTwoForm.IsMomentMap`) carries no equivariance; a
-   group-level moment map (`SmoothTwoForm.IsEquivariantMomentMap`) adds coadjoint equivariance as a
-   separate condition. Moment maps take values in the algebraic dual `Module.Dual ℝ 𝔤`, which is the
+   `g* ω = ω` (`SmoothForm.mpullback (g • ·) ω = ω`), the hypotheses of Tau Ceti's equivariant momentum map
+   theorems. An infinitesimal momentum map (`SmoothTwoForm.IsMomentMap`) carries no equivariance; a
+   group-level momentum map (`SmoothTwoForm.IsEquivariantMomentMap`) adds coadjoint equivariance as a
+   separate condition. Momentum maps take values in the algebraic dual `Module.Dual ℝ 𝔤`, which is the
    continuous dual `StrongDual ℝ 𝔤` in finite dimension (`LinearMap.toContinuousLinearMap`); a result
    that needs a normed target, such as the regular level of §R3.0a, reads `μ` there.
 3. **Forms.** A two-form is Tau Ceti's `SmoothTwoForm I M`, which is by definition the generic smooth
@@ -103,11 +103,13 @@ realises ends with a line *In Tau Ceti:* naming the declarations that realise it
    declaration of Tau Ceti, of Mathlib or of `Suggested.lean`, except a carrier attributed in the same
    sentence to the roadmap that proposes it, such as ComplexKahlerGeometry's `BundleSobolev E s`.
 
-## R1: smooth actions, moment maps and equivariance
+<a id="r1-smooth-actions-moment-maps-and-equivariance"></a>
 
-This layer builds the moment-map theory of a smooth action of a Lie group on a symplectic manifold:
+## R1: smooth actions, momentum maps and equivariance
+
+This layer builds the momentum map theory of a smooth action of a Lie group on a symplectic manifold:
 the fundamental vector fields (§R1.1) and the stabilizers and orbit maps they determine (§R1.2),
-infinitesimal and group-level moment maps with their operations and uniqueness (§R1.3), the
+infinitesimal and group-level momentum maps with their operations and uniqueness (§R1.3), the
 equivariance defect and its integration over connected groups (§R1.4), restriction to Lie subgroups,
 transport and the component condition for disconnected groups (§R1.5), the model actions (§R1.6),
 and the exact sequence of symplectic vector fields (§R1.7).
@@ -169,34 +171,36 @@ statement of Tau Ceti's `finrank_orbitTangent_add_finrank_isotropy` read at the 
 - For `SO(3)` acting on `S²` every orbit map has rank 2, while for `SO(3)` acting on `ℝ³` the orbit map
   of the origin has rank 0: the rank is constant along each orbit, not on `M`.
 
-### R1.3 Moment maps and their operations
+<a id="r13-moment-maps-and-their-operations"></a>
 
-Let `ω` be a two-form on `M`. An infinitesimal moment map of an infinitesimal action `ξ ↦ ξ_M` of a
+### R1.3 Momentum maps and their operations
+
+Let `ω` be a two-form on `M`. An infinitesimal momentum map of an infinitesimal action `ξ ↦ ξ_M` of a
 Lie algebra `𝔤` on `M` is a map `μ : M → 𝔤*` whose components `μ_ξ = ⟨μ, ξ⟩` are smooth and satisfy
 `ι_(ξ_M) ω = dμ_ξ` (Tau Ceti's `SmoothTwoForm.IsMomentMap`); it carries no equivariance. For a smooth
-action of `G`, a group-level moment map is an infinitesimal moment map of the fundamental action of
+action of `G`, a group-level momentum map is an infinitesimal momentum map of the fundamental action of
 §R1.1 that is coadjoint-equivariant, `μ(g · x) = Ad*_g μ(x)` for every `g ∈ G` and `x ∈ M` (Cannas da
 Silva, Definition 22.1, pp. 133–134); equivariance is a condition separate from the infinitesimal
 one. Prove:
 
-- *Shifts.* For every constant `ν ∈ 𝔤*`, `μ + ν` is an infinitesimal moment map of the same action.
-- *The opposite form.* If `μ` is an infinitesimal or a group-level moment map for `ω`, then `−μ` is
+- *Shifts.* For every constant `ν ∈ 𝔤*`, `μ + ν` is an infinitesimal momentum map of the same action.
+- *The opposite form.* If `μ` is an infinitesimal or a group-level momentum map for `ω`, then `−μ` is
   one of the same kind, for the same action, for `−ω`.
 - *Restriction along Lie algebra homomorphisms.* For a Lie algebra homomorphism `f : 𝔥 → 𝔤`, such as
-  the inclusion of a Lie subalgebra, `x ↦ μ(x) ∘ f` is an infinitesimal moment map of the restricted
+  the inclusion of a Lie subalgebra, `x ↦ μ(x) ∘ f` is an infinitesimal momentum map of the restricted
   action `ζ ↦ f(ζ)_M`.
-- *Products.* If `μ` and `ν` are infinitesimal moment maps of actions of the same Lie algebra on
-  `(M, ω)` and on `(N, τ)`, then `(x, y) ↦ μ(x) + ν(y)` is an infinitesimal moment map of the diagonal
-  action on `M × N` for `pr₁* ω + pr₂* τ`; if `μ` and `ν` are group-level moment maps of actions of the
+- *Products.* If `μ` and `ν` are infinitesimal momentum maps of actions of the same Lie algebra on
+  `(M, ω)` and on `(N, τ)`, then `(x, y) ↦ μ(x) + ν(y)` is an infinitesimal momentum map of the diagonal
+  action on `M × N` for `pr₁* ω + pr₂* τ`; if `μ` and `ν` are group-level momentum maps of actions of the
   same group, so is their sum, for the diagonal action.
 - *Transport.* If a smooth map `φ : M' → M` relates infinitesimal actions of `𝔤`,
-  `dφ(ξ_(M')(x)) = ξ_M(φ(x))`, then `μ ∘ φ` is an infinitesimal moment map of the action on `M'` for
-  `φ* ω`; in particular an equivariant symplectomorphism carries moment maps to moment maps.
-- *Uniqueness.* If `M` is connected, the infinitesimal moment maps of an action are exactly the shifts
+  `dφ(ξ_(M')(x)) = ξ_M(φ(x))`, then `μ ∘ φ` is an infinitesimal momentum map of the action on `M'` for
+  `φ* ω`; in particular an equivariant symplectomorphism carries momentum maps to momentum maps.
+- *Uniqueness.* If `M` is connected, the infinitesimal momentum maps of an action are exactly the shifts
   `μ + ν`, `ν ∈ 𝔤*`, of any one of them `μ`.
-- *Equivariant shifts.* If `M` is nonempty and `μ` is a group-level moment map, then `μ + ν` is a
-  group-level moment map exactly when `ν` is coadjoint-invariant; if `M` is connected, the group-level
-  moment maps of the action are exactly these shifts of `μ`.
+- *Equivariant shifts.* If `M` is nonempty and `μ` is a group-level momentum map, then `μ + ν` is a
+  group-level momentum map exactly when `ν` is coadjoint-invariant; if `M` is connected, the group-level
+  momentum maps of the action are exactly these shifts of `μ`.
 
 *In Tau Ceti:* `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`, `TauCeti.SmoothTwoForm.IsMomentMap.add_const`, `TauCeti.SmoothTwoForm.IsMomentMap.neg`, `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.neg`, `TauCeti.SmoothTwoForm.IsMomentMap.comp`, `TauCeti.SmoothTwoForm.IsMomentMap.prod`, `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.prod`, `TauCeti.SmoothTwoForm.IsMomentMap.mpullback`, `TauCeti.SmoothTwoForm.IsMomentMap.isMomentMap_iff_exists_eq_add`, `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.add_const_iff`, `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isEquivariantMomentMap_iff_exists_eq_add`.
 
@@ -206,7 +210,7 @@ one. Prove:
 **Checks.**
 - The circle acting on two disjoint copies of `ℂ` by `e^(it) · z` on each, with `ω = dx ∧ dy` and
   `μ = −½|z|²` on each copy (this layer's Example): the map equal to `μ` on the first copy and to
-  `μ + 1` on the second is a moment map but not a shift `μ + ν` by one constant, so connectedness
+  `μ + 1` on the second is a momentum map but not a shift `μ + ν` by one constant, so connectedness
   cannot be dropped from the uniqueness statement.
 
 ### R1.4 The equivariance defect
@@ -215,7 +219,7 @@ Let `G` act on `M` and let `μ : M → 𝔤*` be any map. Its equivariance defec
 `θ(g, x) = μ(g · x) − Ad*_g μ(x)`. It vanishes identically exactly when `μ` is coadjoint-equivariant;
 it satisfies `θ(g h, x) = θ(g, h · x) + Ad*_g θ(h, x)`; and shifting `μ` by a constant `ν ∈ 𝔤*` adds the
 coboundary `ν − Ad*_g ν`, `θ_(μ+ν)(g, x) = θ_μ(g, x) + (ν − Ad*_g ν)`. Now let the action be smooth, `M`
-connected, `ω` a two-form with `g* ω = ω` for every `g ∈ G`, and `μ` an infinitesimal moment map of the
+connected, `ω` a two-form with `g* ω = ω` for every `g ∈ G`, and `μ` an infinitesimal momentum map of the
 fundamental action, with no equivariance assumed. Prove:
 
 - *Independence of the point.* `θ(g, x)` does not depend on `x`; write `θ(g)`.
@@ -225,7 +229,7 @@ fundamental action, with no equivariance assumed. Prove:
 - *One point suffices.* `μ` is coadjoint-equivariant as soon as `μ(g · x₀) = Ad*_g μ(x₀)` for every `g`
   at a single point `x₀`.
 - *The derivative is the cocycle.* For every `x`, `d_1(g ↦ θ(g, x)(ξ))(η) = c_μ(ξ, η)`, where
-  `c_μ(ξ, η) = ω(ξ_M(x), η_M(x)) − μ(x)([ξ, η])` is the moment cocycle (Tau Ceti's
+  `c_μ(ξ, η) = ω(ξ_M(x), η_M(x)) − μ(x)([ξ, η])` is the momentum cocycle (Tau Ceti's
   `SmoothTwoForm.momentCocycle`).
 - *Integration over connected groups.* If `G` is connected and `c_μ` vanishes at one point, then `μ`
   is coadjoint-equivariant (Meinrenken, Remark 7.13 (d), p. 84).
@@ -239,7 +243,7 @@ the components of a disconnected group (§R1.5), and no theorem integrating the 
 *Needs:* §R1.1, §R1.3; Tau Ceti `SmoothTwoForm.momentCocycle`, `Lie.coadjointRepresentation`.
 
 **Checks.**
-- `SO(3)` acting on `T*ℝ³` by the cotangent lift, with the moment map `μ(q, p) = q × p + ν` for a
+- `SO(3)` acting on `T*ℝ³` by the cotangent lift, with the momentum map `μ(q, p) = q × p + ν` for a
   constant `ν ≠ 0`, and `𝔰𝔬(3)* ≅ ℝ³` through the dot product, so that `Ad*_g` is the rotation `g`:
   `θ(g) = ν − g ν`. For the rotation `g` by `π` about an axis orthogonal to `ν`, `g ν = −ν` and `g² = 1`;
   the cocycle law gives `θ(g²) = θ(g) + g θ(g) = 2ν − 2ν = 0 = θ(1)`, while the additive variant
@@ -248,23 +252,23 @@ the components of a disconnected group (§R1.5), and no theorem integrating the 
 ### R1.5 Restriction to subgroups, transport and disconnected groups
 
 Throughout, `ω` is symplectic, the action is a smooth symplectic action (Conventions 2) and
-`μ : M → 𝔤*` is a group-level moment map (§R1.3). Restriction along a Lie group homomorphism and the
+`μ : M → 𝔤*` is a group-level momentum map (§R1.3). Restriction along a Lie group homomorphism and the
 equivalence of group and infinitesimal equivariance for connected `G` are Meinrenken, Remarks 7.13 (c)
 and (d), p. 84.
 
 - *Restriction.* For a Lie subgroup `ι : H → G`, an injective immersive homomorphism of Lie groups,
   embedded or not, with Lie algebra inclusion `dι : 𝔥 → 𝔤`,
-  prove that `(dι)* ∘ μ` is a group-level moment map of the restricted action. The infinitesimal part
+  prove that `(dι)* ∘ μ` is a group-level momentum map of the restricted action. The infinitesimal part
   is the restriction along Lie algebra homomorphisms of §R1.3; the target is the comparison of the
   fundamental fields of `H` with those of `G` along `dι` and the equivariance under `H`.
 - *Transport.* For a `G`-equivariant symplectomorphism `φ : (M', ω') → (M, ω)`, prove that `μ ∘ φ` is a
-  group-level moment map for `ω'`, from the transport of §R1.3 and the equivariance of `φ`.
+  group-level momentum map for `ω'`, from the transport of §R1.3 and the equivariance of `φ`.
 - *Connected groups on any manifold.* §R1.4 integrates infinitesimal equivariance
   for a connected group acting on a connected manifold. Prove it for a connected `G` and an arbitrary
-  `M`: a moment map whose cocycle vanishes at every point is coadjoint-equivariant, because a connected
+  `M`: a momentum map whose cocycle vanishes at every point is coadjoint-equivariant, because a connected
   group maps each connected component of `M` to itself, so the theorem applies component by component.
 - *Disconnected groups.* For a group with several components
-  prove the component criterion: if `M` is connected, `μ` is a moment map whose cocycle vanishes, and
+  prove the component criterion: if `M` is connected, `μ` is a momentum map whose cocycle vanishes, and
   `μ(g_i · x₀) = Ad*_(g_i) μ(x₀)` at one point `x₀` for one element `g_i` of each connected component of
   `G`, then `μ` is coadjoint-equivariant. The route: the defect `θ` of §R1.4 is independent of `x`,
   satisfies `θ(gk) = θ(g) + Ad*_g θ(k)` and has derivative the cocycle at the identity, so it is locally
@@ -295,7 +299,7 @@ infinitesimal statement comes first and the group-level statement follows.
 
 - *Translations.* Let `(V, ω)` be a finite-dimensional symplectic vector space. An abelian Lie algebra
   `𝔤` acting on `V` by the constant vector fields `x ↦ τ(Z)` of a linear map `τ : 𝔤 → V` has the
-  moment map `μ(x)(Z) = ω(τ Z, x)`, and the cocycle of every map `V → 𝔤*` for this action is the
+  momentum map `μ(x)(Z) = ω(τ Z, x)`, and the cocycle of every map `V → 𝔤*` for this action is the
   Heisenberg cocycle `c(Z, Z') = ω(τ Z, τ Z')`.
 
   *In Tau Ceti:* `TauCeti.SymplecticForm.translationMomentMap`, `TauCeti.SymplecticForm.isMomentMap_translationMomentMap`, `TauCeti.SymplecticForm.momentCocycle_translation`.
@@ -305,7 +309,7 @@ infinitesimal statement comes first and the group-level statement follows.
   the Heisenberg cocycle `c(ξ, η) = ω(ξ, η)`, and that `μ + ν` is equivariant for no constant `ν` unless
   `ω = 0`.
 - *The linear symplectic group.* The Lie algebra `𝔰𝔭(V, ω)` of `ω`-skew endomorphisms, acting linearly
-  on `V`, has the moment map `μ_A(v) = ½ ω(A v, v)`, and it is infinitesimally equivariant:
+  on `V`, has the momentum map `μ_A(v) = ½ ω(A v, v)`, and it is infinitesimally equivariant:
   `{μ_A, μ_B} = μ_[A, B]`.
 
   *In Tau Ceti:* `TauCeti.SymplecticForm.linearMomentMap`, `TauCeti.SymplecticForm.isMomentMap_linearMomentMap`, `TauCeti.SymplecticForm.poissonBracket_linearMomentMap`.
@@ -313,12 +317,12 @@ infinitesimal statement comes first and the group-level statement follows.
   For `Sp(V, ω)` acting linearly, prove that `μ` is coadjoint-equivariant at group level:
   `μ(g v)(A) = μ(v)(g⁻¹ A g)` because `g` preserves `ω`.
 - *Lifted rotations.* For `SO(n)` acting on `ℝⁿ` and its cotangent lift to `T*ℝⁿ = ℝⁿ × (ℝⁿ)*`, the
-  moment map is `⟨μ(q, p), ξ⟩ = p(ξ q)`; prove that it is the restriction of Tau Ceti's
-  `TauCeti.cotangentMomentMap` along `𝔰𝔬(n) → 𝔤𝔩(n)` and agrees with the cotangent-lift moment map
+  momentum map is `⟨μ(q, p), ξ⟩ = p(ξ q)`; prove that it is the restriction of Tau Ceti's
+  `TauCeti.cotangentMomentMap` along `𝔰𝔬(n) → 𝔤𝔩(n)` and agrees with the cotangent-lift momentum map
   below for the manifold `ℝⁿ`. For `n = 3`, under `ξ ↦ (v ↦ ξ × v)` it is the angular momentum `q × p`.
 - *The general cotangent lift.* For a smooth action of a Lie group `G` on a manifold `Q`, the
   cotangent-lifted action of `G` on `T*Q` preserves the Liouville form `λ`, and
-  `μ(q, p)(ξ) = p(ξ_Q(q))` is a group-level moment map of the cotangent-lifted action for the
+  `μ(q, p)(ξ) = p(ξ_Q(q))` is a group-level momentum map of the cotangent-lifted action for the
   canonical form `ω = −dλ`.
 
   *In Tau Ceti:* `TauCeti.CotangentBundle.mpullback_smul_liouvilleForm`, `TauCeti.CotangentBundle.momentMap`, `TauCeti.CotangentBundle.isEquivariantMomentMap_momentMap`.
@@ -329,9 +333,9 @@ infinitesimal statement comes first and the group-level statement follows.
 
 **Checks.**
 - For `V = ℝ²` with `ω = dx ∧ dy` and `Z = ∂_x`, `Z' = ∂_y`: `c(∂_x, ∂_y) = ω(∂_x, ∂_y) = 1 ≠ 0`, so the
-  translation action has no equivariant moment map, while its restriction to the line `ℝ ∂_x` has one,
+  translation action has no equivariant momentum map, while its restriction to the line `ℝ ∂_x` has one,
   `c` vanishing on a line.
-- For `n = 3`, `p(ξ × q) = ξ · (q × p)` by the scalar triple product, so the lifted rotation moment map
+- For `n = 3`, `p(ξ × q) = ξ · (q × p)` by the scalar triple product, so the lifted rotation momentum map
   is `q × p`; the opposite pairing `q(ξ p)` would give `p × q`, the negative, which fails
   `d⟨μ, ξ⟩ = ι_(ξ_M) ω` with `ω = Σ dqᵢ ∧ dpᵢ`.
 
@@ -372,7 +376,7 @@ integrates this sequence along paths of symplectomorphisms.
 
 ### Examples
 
-- The circle acting on `ℂ` by `e^(it) · z`, with `ω = (i/2) dz ∧ dz̄ = dx ∧ dy`: the moment map is
+- The circle acting on `ℂ` by `e^(it) · z`, with `ω = (i/2) dz ∧ dz̄ = dx ∧ dy`: the momentum map is
   `μ(z) = −½ |z|²` up to an invariant constant, the stabilizer of `0` is the circle and every other
   stabilizer is trivial (§R1.2).
 - `O(2)` on `T*S¹` (§R1.5's Check) is the smallest example where the component criterion is needed.
@@ -380,7 +384,7 @@ integrates this sequence along paths of symplectomorphisms.
 ### Dependencies
 
 Tau Ceti: smooth two-forms, Hamiltonian vector fields and Poisson brackets, infinitesimal actions with
-isotropy and orbit tangent spaces, the moment cocycle, the closed-subgroup theorem and Lie algebras of
+isotropy and orbit tangent spaces, the momentum cocycle, the closed-subgroup theorem and Lie algebras of
 subgroups, the exponential map, Cartan's formula, de Rham cohomology, cotangent bundles with their
 Liouville and canonical forms. Mathlib: `MulAction.stabilizer`, `GroupLieAlgebra`,
 `VectorField.mlieBracket`.
@@ -864,7 +868,9 @@ not be an embedding and its image need not be closed; nothing below assumes eith
   closure contains `0`, so the image of `ι_ν` is not closed in `𝔤*`, and closedness cannot be part of
   the construction.
 
-### R2.2 The Kirillov–Kostant–Souriau form and the orbit moment map
+<a id="r22-the-kirillovkostantsouriau-form-and-the-orbit-moment-map"></a>
+
+### R2.2 The Kirillov–Kostant–Souriau form and the orbit momentum map
 
 Write `ξ_O` for the fundamental vector field of `ξ ∈ 𝔤` on `O_ν` for the coadjoint action
 `ν ↦ ν ∘ Ad_(g⁻¹)`, so that `ξ_O(ν)(η) = −ν([ξ, η])`. Define the Kirillov–Kostant–Souriau form on
@@ -877,7 +883,7 @@ the representatives `ξ, η` (the pointwise form is Tau Ceti's `Module.Dual.kksF
 it is nondegenerate (Tau Ceti's `Module.Dual.kksForm_nondegenerate`), `G`-invariant and smooth, and that
 it is closed, by the invariant formula for `d` on fundamental fields and the Jacobi identity (whose
 algebraic part is Tau Ceti's `Module.Dual.kksForm_jacobi`). Prove that the orbit map
-`ι_ν : O_ν → 𝔤*` is a coadjoint-equivariant moment map for `ω_ν`: `d⟨ι_ν, ξ⟩ = ι_(ξ_O) ω_ν`, whose
+`ι_ν : O_ν → 𝔤*` is a coadjoint-equivariant momentum map for `ω_ν`: `d⟨ι_ν, ξ⟩ = ι_(ξ_O) ω_ν`, whose
 pointwise form is Tau Ceti's `Module.Dual.kksForm_mk_left`. Prove the derivative formula
 `dι_ν([ξ]) = ξ_O(ν)`. This is the Kirillov–Kostant–Souriau theorem for an arbitrary Lie group
 (Meinrenken, Theorem 7.25, p. 92; Cannas da Silva, Homework 17, p. 139, with the formulas above).
@@ -1012,7 +1018,7 @@ definitions.
 ### R2.6 Model orbits
 
 - *`U(n)`.* Fix `⟨H, X⟩ = −i tr(HX)` for Hermitian `H` and skew-Hermitian `X`, so that the diagonal
-  projection is the moment map of the maximal torus in the real coordinates `θ`. Compute the orbit
+  projection is the momentum map of the maximal torus in the real coordinates `θ`. Compute the orbit
   orientation induced by `ω_ν` instead of assuming the standard complex orientation of the flag
   manifold.
 - *`SO(3)`.* Use `ξ ↦ (v ↦ ξ × v)`, `[ξ, η] = ξ × η`, and identify `ν` with its dot-product vector; the
@@ -1073,7 +1079,7 @@ For `X ∈ 𝔱` put `f_X(p) = B(p, X)` on `O_μ`. Prove that `f_X` is smooth an
 left fundamental fields and R2's coadjoint action `ν ↦ ν ∘ Ad_(g⁻¹)`. The convention
 `⟨ξ · ν, η⟩ = ⟨ν, [ξ, η]⟩` found in the literature uses the opposite infinitesimal vector: construct the
 identity-on-the-orbit comparison `ξ_source = −ξ_O`, which preserves `ω` and changes the contraction
-equation to `ι_(ξ_source) ω = −d f_ξ`; do not negate the form or the moment component to identify the
+equation to `ι_(ξ_source) ω = −d f_ξ`; do not negate the form or the momentum component to identify the
 two equations. Fix the quotient derivative `q_p : A ↦ [A, p]` before computing second derivatives.
 
 *Needs:* §R2.2, §R2.3; R1 (fundamental fields); Tau Ceti `fundamentalVectorField`.
@@ -1246,7 +1252,7 @@ Tau Ceti `Lie.IsMaximalTorus.lieSubalgebraOfSubgroup_centralizer`, `Lie.IsTorus.
 - *`SU(2)`.* Use the brackets of `−iσ_a / 2`, normalize that basis to be `B`-orthonormal, and keep the
   period `4π` rather than `SO(3)`'s period `2π`. Compare the orientation of `ℂP¹` with the KKS orientation
   and the two critical indices.
-- *`U(n)`.* Keep the moment pairing `−i tr(HX)` and the partial-flag examples on the walls.
+- *`U(n)`.* Keep the momentum pairing `−i tr(HX)` and the partial-flag examples on the walls.
 - *Maximal abelian subgroups.* Distinguish maximal abelian subgroups from maximal connected abelian
   subgroups: the latter are the maximal tori, while simply connected compact groups can have nontoral
   finite abelian subgroups. As an explicit test in `Spin(7)`, take the negative orthonormal Clifford
@@ -1297,12 +1303,12 @@ The layer has three branches sharing the level data of §R3.0: the free regular 
 (§R3.0e); and the singular branch, built on the local normal form of §R3.1 (§R3.2). A singular level is
 not assumed regular or free anywhere. The sections preceding §R3.1 are §R3.0 and §R3.0a–§R3.0e.
 Throughout, `(M, ω)` is symplectic, `G` acts by a smooth
-symplectic action (Conventions 2) and `μ : M → 𝔤*` is a group-level moment map,
+symplectic action (Conventions 2) and `μ : M → 𝔤*` is a group-level momentum map,
 `SmoothTwoForm.IsEquivariantMomentMap` (Cannas da Silva, Definition 22.1, pp. 133–134).
 
 ### R3.0 Shared level data
 
-*The moment-map differential identity.* For an infinitesimal moment map `μ` of a two-form `ω`, prove
+*The momentum map differential identity.* For an infinitesimal momentum map `μ` of a two-form `ω`, prove
 `⟨dμ_x(v), ξ⟩ = ω(ξ_M(x), v)` for every tangent vector `v` at `x`, so that `ker dμ_x = (𝔤 · x)^ω`; and, on
 a finite-dimensional manifold at a point where `ω` is nondegenerate, prove that the image of `dμ_x` is
 the annihilator `𝔤_x⁰` of the isotropy algebra, so that `dμ_x` is onto exactly when `𝔤_x = 0`.
@@ -1399,7 +1405,7 @@ then transport it across `Φ` to `W_O`. Give the quotient diffeomorphism the for
 `e([m, [g]]) = [g⁻¹ · m]`, prove that it is well defined and smooth with smooth inverse, and that
 `e ∘ π_W ∘ Φ = q_Y`.
 
-The shifting moment map on `M × O⁻`, where `O⁻` carries `−ω_KKS`, is `Ψ(x, o) = μ(x) − ι_O(o)`. When `O` is
+The shifting momentum map on `M × O⁻`, where `O⁻` carries `−ω_KKS`, is `Ψ(x, o) = μ(x) − ι_O(o)`. When `O` is
 embedded and `μ` is transverse to it, identify the orbit-level manifold with the embedded `μ⁻¹(O)` and
 prove that it is coisotropic. Prove that `0` is a regular value of `Ψ`: on its zero set `dμ` is onto by
 the regular-value and equivariance hypotheses, hence so is `(v, w) ↦ dμ(v) − dι_O(w)`. Prove that the
@@ -1419,7 +1425,7 @@ Tau Ceti `SmoothTwoForm.IsEquivariantMomentMap.neg`, `SmoothTwoForm.IsEquivarian
   dimension 8, `Ψ⁻¹(0)` dimension 5 and its quotient by the free `SO(3)`-action dimension 2, equal to
   `dim Z / G_c`.
 - For an abelian group the orbit `O = {c}` is a point and `Ψ = μ − c`. For the circle on `ℂⁿ` with
-  `μ = −½|z|²` and `c = −½`, `Ψ⁻¹(0)` is the unit sphere. The other sign, `M × O` with `μ + ι_O` (a moment
+  `μ = −½|z|²` and `c = −½`, `Ψ⁻¹(0)` is the unit sphere. The other sign, `M × O` with `μ + ι_O` (a momentum
   map for `ω + ω_KKS`), has zero level `μ⁻¹(−c) = μ⁻¹(½) = ∅`: it reduces at the orbit of `−c`, not of `c`.
 
 ### R3.0c Reduced functions, symmetries and reduction in stages
@@ -1436,14 +1442,14 @@ is a Lie group whose multiplication and inversion descend by §B1.1, with Lie
 algebra `𝔤 / 𝔫` and the projection a Lie group homomorphism and submersion; `N` acts trivially on
 `𝔤 / 𝔫`, since `t ↦ n exp(tξ) n⁻¹ exp(−tξ)` lies in `N`.
 
-*Reduction in stages at zero.* Reduce by `N` first: `μ_N = μ|_𝔫` is a group-level moment map for `N`
-(§R1.5). On `μ_N⁻¹(0)` the moment map `μ` takes values in `𝔫⁰ ≅ (𝔤/𝔫)*` (Mathlib's
-`Submodule.dualQuotEquivDualAnnihilator`), and it induces the moment map of the residual `G/N`-action on
+*Reduction in stages at zero.* Reduce by `N` first: `μ_N = μ|_𝔫` is a group-level momentum map for `N`
+(§R1.5). On `μ_N⁻¹(0)` the momentum map `μ` takes values in `𝔫⁰ ≅ (𝔤/𝔫)*` (Mathlib's
+`Submodule.dualQuotEquivDualAnnihilator`), and it induces the momentum map of the residual `G/N`-action on
 `μ_N⁻¹(0) / N`. Assuming that the `N`-stage and the residual stage are regular, free and proper, prove
 that the reduction in two stages is symplectomorphic to the direct reduction at zero. For a product
 `G = G₁ × G₂` this is Meinrenken, Proposition 8.13, p. 105, and Cannas da Silva, §24.3, p. 149, for
 compact connected factors at zero. For a closed normal subgroup, which Cannas da Silva names there as an
-extension without proof, the residual level is `μ̄⁻¹(0) = μ⁻¹(0) / N` for the induced moment map `μ̄`, and
+extension without proof, the residual level is `μ̄⁻¹(0) = μ⁻¹(0) / N` for the induced momentum map `μ̄`, and
 the bijection `(μ⁻¹(0) / N) / (G/N) → μ⁻¹(0) / G` carries one reduced form to the other, both pulling
 back to the restriction of `ω` to `μ⁻¹(0)`. For a
 coadjoint-invariant nonzero `c`, apply this to `μ − c`, with first-stage value `c|_𝔫` and residual value
@@ -1492,7 +1498,7 @@ the general quotient APIs to the action and the form.
 ### R3.0e Locally free levels: the orbifold presentation
 
 Let `G` be compact, `c ∈ 𝔤*`, and suppose `G_c` acts locally freely on `Z = μ⁻¹(c)`. First prove the
-smooth level structure: `𝔤_x ⊆ 𝔤_c` by equivariance, local freeness gives `𝔤_x = 0`, and the moment-map
+smooth level structure: `𝔤_x ⊆ 𝔤_c` by equivariance, local freeness gives `𝔤_x = 0`, and the momentum map
 differential identity (`IsMomentMap.differential_surjective_iff`) makes `dμ_x` onto; Tau Ceti's regular
 level then gives `Z` (Meinrenken, Theorem 8.2, p. 100: `c` is a regular value exactly when every
 stabilizer `G_x`, `x ∈ μ⁻¹(c)`, is discrete). No freeness of the finite stabilizers is imposed.
@@ -1543,10 +1549,10 @@ integration lemma is independent of the finite averaging of Orbifolds O2.4. It i
 compact stabilizer `H`; for compact `G` it also gives the averaging over compact orbits.
 
 *The model.* Let an arbitrary finite-dimensional Lie group `G`, not necessarily connected, act
-smoothly, properly and Hamiltonianly on `M` with group-level moment map `μ`, and fix `p ∈ M`. Put
+smoothly, properly and Hamiltonianly on `M` with group-level momentum map `μ`, and fix `p ∈ M`. Put
 `ν = μ(p)`, `H = G_p` and `K = G_ν`. Properness makes `H` compact and the orbit `G p ≅ G/H` embedded;
 equivariance gives `H ⊆ K`. With `W = T_p(G p)`, identify `W ≅ 𝔤/𝔥` and `W ∩ W^ω ≅ 𝔨/𝔥` through the
-moment-map differential and equivariance. Form the symplectic `H`-representation
+momentum map differential and equivariance. Form the symplectic `H`-representation
 `V = W^ω / (W ∩ W^ω)`. Average an inner product over `H` and choose `H`-invariant complements
 `𝔤 = 𝔥 ⊕ 𝔪 ⊕ 𝔮`, with `𝔪` complementary to `𝔥` in `𝔨` and `𝔮` complementary to `𝔨` in `𝔤`; use these
 splittings to include `𝔥*` and `𝔪*` in `𝔤*`. Define `μ_V(v)(ξ) = ½ ω_V(ξ v, v)` for `ξ ∈ 𝔥` and prove
@@ -1566,9 +1572,9 @@ The first summand pairs `𝔪` with `𝔪*`, the `𝔮`-summand is the nondegene
 and the last is `ω_V`. The coadjoint orbit `G/K` carries its homogeneous structure (§R2.1) and may have
 only an immersed image in `𝔤*`. Prove nondegeneracy on a `G`-invariant neighbourhood of the zero orbit by
 choosing an `H`-invariant fibre neighbourhood at `[1, 0, 0]` and saturating it. Prove that the left
-`G`-action has the moment map `μ_Y([g, η, v]) = Ad*_g(ν + η + μ_V(v))`, with `d μ_Y^ξ = ι_(ξ_Y) Ω` and value
+`G`-action has the momentum map `μ_Y([g, η, v]) = Ad*_g(ν + η + μ_V(v))`, with `d μ_Y^ξ = ι_(ξ_Y) Ω` and value
 `ν` at `[1, 0, 0]`. Closedness, basic descent and nondegeneracy are parts of the model theorem. The
-same model and moment map, for a proper action of an arbitrary Lie group, are Bates–Lerman, §2,
+same model and momentum map, for a proper action of an arbitrary Lie group, are Bates–Lerman, §2,
 pp. 11–13, where `𝔪*` appears as `(𝔤_ν / 𝔥)*`.
 
 *The tubular comparison.* Construct a `G`-equivariant tubular comparison with `M` that matches the full
@@ -1630,7 +1636,7 @@ Tau Ceti `TauCeti.haarProb`, `TauCeti.haarAverage`, `SymplecticForm.exists_isSym
 
 ### R3.2 Singular and locally free applications
 
-Instantiate the local form of §R3.1 at torus orbits, at fixed points and at central and zero moment
+Instantiate the local form of §R3.1 at torus orbits, at fixed points and at central and zero momentum
 values, with their actual `H`, `K` and `V`. The fixed-point case gives the quadratic weight model of a
 torus; general orbits keep the `𝔪*` and coadjoint directions. For a proper action of a Lie group `G`
 and a coadjoint orbit `O` that is locally closed in `𝔤*`, construct the orbit-type pieces of `μ⁻¹(O)`
@@ -1673,7 +1679,7 @@ extension. Mathlib: `Submodule.dualQuotEquivDualAnnihilator`, proper actions of 
 ### R4.1 Cotangent reduction
 
 Let a Lie group `G` act freely and properly on `Q`, with the cotangent-lifted action on `T*Q`, its
-canonical form `ω_can = −dλ` and the moment map `μ(q, p)(ξ) = p(ξ_Q(q))` (Tau Ceti's
+canonical form `ω_can = −dλ` and the momentum map `μ(q, p)(ξ) = p(ξ_Q(q))` (Tau Ceti's
 `CotangentBundle.symplecticForm` and `CotangentBundle.isEquivariantMomentMap_momentMap`). The three
 statements below are Ortega–Ratiu, *Cotangent bundle reduction*, pp. 1–3: reduction at zero, the
 embedding version with its magnetic term, which is onto exactly when `𝔤_c = 𝔤`, and the fibration
@@ -1746,7 +1752,7 @@ the generic descent of forms along submersions is §R3.0's and is not repeated.
 
 R3 (§R3.0a, §R3.0b). SmoothBundlesConnections §§B1.4, B2.1, B2.5, B3.1, B4.1. LieGroupoidsPoisson
 §§G4.6A, G6.3, G7.2–G7.4. Tau Ceti: cotangent bundles, Liouville and canonical forms, cotangent lifts and
-their moment maps, fibrewise translations, form descent along submersions.
+their momentum maps, fibrewise translations, form descent along submersions.
 
 ## R5: gauge actions over a surface
 
@@ -1754,11 +1760,13 @@ Throughout, `Σ` is a closed connected oriented smooth surface of genus `g`, `K`
 a fixed positive-definite `Ad`-invariant inner product `B` on `𝔨`, and `P → Σ` a smooth principal
 `K`-bundle. The finite-dimensional reduction theorems of R3 are not applied unchanged to the
 infinite-dimensional space of connections; every statement here carries its own Fréchet or Sobolev
-hypotheses. The symplectic form and the curvature moment map of §R5.1 are Atiyah and Bott's
+hypotheses. The symplectic form and the curvature momentum map of §R5.1 are Atiyah and Bott's
 (Meinrenken, Theorem 7.46, p. 98, for the trivial bundle, with the gauge action of §R5.1; Cannas da
 Silva, §§25.3–25.4, pp. 158–159, for a principal bundle).
 
-### R5.1 The affine space of connections and its moment map
+<a id="r51-the-affine-space-of-connections-and-its-moment-map"></a>
+
+### R5.1 The affine space of connections and its momentum map
 
 Consume SmoothBundlesConnections §B2.5's adjoint bundle `ad P` and invariant pairings, §B3.1's affine
 space of principal connections, §B4.1's curvature identities and §B4.2's gauge group. Let `𝒜(P)` be
@@ -1779,7 +1787,7 @@ compatible Sobolev model and its smoothness are established (§R5.2).
 - For `g_t = exp(tξ)`, `d/dt|₀ (g_t A g_t⁻¹ − (dg_t) g_t⁻¹) = [ξ, A] − dξ = −d_A ξ`.
 - `dμ_ξ(a) = ∫ B(d_A a, ξ) = ∫ B(a ∧ d_A ξ)` by `d B(a, ξ) = B(d_A a, ξ) − B(a ∧ d_A ξ)` and Stokes, and
   `Ω(ξ_A, a) = ∫ B(−d_A ξ ∧ a) = ∫ B(a ∧ d_A ξ)`: the two sides agree. With the right convention
-  `g · A = g⁻¹ A g + g⁻¹ dg` the generator is `+d_A ξ` and the moment map changes sign.
+  `g · A = g⁻¹ A g + g⁻¹ dg` the generator is `+d_A ξ` and the momentum map changes sign.
 
 ### R5.2 Sobolev completions and the Coulomb slice
 
@@ -1941,7 +1949,7 @@ At a flat `A`, and at the specified fixed central-curvature level (§R5.6), cons
 finite-dimensional, `Stab(A)`-invariant symplectic thickening inside the Coulomb slice. Identify its
 restricted form with the cup-product and integration pairing of the surface under the Kuranishi
 coordinates. Prove that the harmonic part of the residual curvature, shifted by the fixed central level
-and paired with `H⁰_A` through surface duality, is its equivariant moment map. Compare its zero-level
+and paired with `H⁰_A` through surface duality, is its equivariant momentum map. Compare its zero-level
 stabilizer quotient with the local gauge quotient, preserving stabilizer types and the descended forms
 on every orbit-type stratum, and keep the full stabilizer and its ineffective kernel. This gives the
 finite-dimensional Hamiltonian presentation to which §R3.2 applies, with §R3.1 supplying its quadratic
@@ -1952,7 +1960,7 @@ comparisons, including their transport from Sobolev to smooth connections.
 
 **Checks.**
 - For `K = U(1)` and any flat `A`: `H⁰_A = ℝ`, `H¹_A = H¹(Σ; ℝ)` of dimension `2g` with the cup-product
-  form, the moment map takes values in `(H⁰_A)* ≅ ℝ` and is the central curvature, constant at the fixed
+  form, the momentum map takes values in `(H⁰_A)* ≅ ℝ` and is the central curvature, constant at the fixed
   level, and the stabilizer `U(1)` is the ineffective kernel and acts trivially. The thickening is a
   `2g`-dimensional symplectic chart of the moduli torus of §R5.10; a model dropping the `H⁰` terms would
   predict dimension `2g − 2`, the value of `(2g − 2) dim 𝔨` alone.
@@ -2040,23 +2048,23 @@ AlgebraicTopology §§6.1, 6.4. GeometricTopology §1.5. LieGroups Layer 5A.
 - Orbifolds O7 compares the forms and classes of §R3.0e with its other Hamiltonian carriers.
 - InstantonFloerTheory, YangMillsConnectionsAndCaloricGauge and GaugeQuiltFieldTheory use R5's
   surface quotient, holonomy and Sobolev conventions.
-- GeometricQuantization uses R1–R3 (group-level moment maps, coadjoint orbits, reduction) and the
+- GeometricQuantization uses R1–R3 (group-level momentum maps, coadjoint orbits, reduction) and the
   even-cell model of R2a.
-- TensorProductCombinatorics uses R1–R2 (moment maps, the KKS normalization and the compact
+- TensorProductCombinatorics uses R1–R2 (momentum maps, the KKS normalization and the compact
   chamber).
-- IntegrableSystems uses the moment maps of R1 and the regular quotients of R3.
+- IntegrableSystems uses the momentum maps of R1 and the regular quotients of R3.
 
 ## Scope and ownership
 
 **This roadmap owns** the fundamental vector fields of a smooth action and its infinitesimal action,
-stabilizers and orbit maps, infinitesimal and group-level moment maps with their operations and
+stabilizers and orbit maps, infinitesimal and group-level momentum maps with their operations and
 uniqueness, the equivariance defect and its integration over connected groups, the restriction,
 transport and component statements, the model actions and the exact sequence of symplectic vector
 fields (R1); the flux homomorphism, the Hamiltonian kernel and the endpoint quotient, compact and
 compactly supported, with the torus flux group (R1a); coadjoint stabilizers, coadjoint orbits as
 symplectic manifolds, the comparison of the KKS form with the linear Poisson structure, the coadjoint
 chamber classification and the connected centralizers of compact groups, and the model orbits (R2);
-the Morse theory of height functions on compact coadjoint orbits (R2a); the moment-map differential
+the Morse theory of height functions on compact coadjoint orbits (R2a); the momentum map differential
 identity, the generic descent of forms along surjective submersions, regular, orbit, staged,
 discrete, locally free and singular reduction, the gluing of symplectic forms on the orbifold charts of
 locally free levels, and the local normal form (R3); cotangent reduction and its comparison with
@@ -2107,7 +2115,7 @@ theorems for Weyl groups (`TauCeti.existsUnique_mem_orbit_inter_dominantChamber`
   are this roadmap's.
 
 **Not claimed.** The flux sequence is finite-dimensional; nothing is asserted for Banach manifolds, where
-`ω♭` need not be onto the dual. No theorem integrating the Lie algebra cocycle of a moment map to a central extension of the
+`ω♭` need not be onto the dual. No theorem integrating the Lie algebra cocycle of a momentum map to a central extension of the
 group is asserted without separate global data. No discreteness of `Γ_ω` or `Γ_(ω,c)`, Hausdorffness of
 the flux quotients or Lie structure on them is asserted.
 
@@ -2136,11 +2144,11 @@ items are named in those items above; the list below is what the roadmap consume
   `SmoothTwoForm.IsSymplectic`, `SmoothTwoForm.IsNondegenerate`, `SmoothTwoForm.IsHamiltonianVectorField`
   (`ι_X σ = df`), `SmoothTwoForm.hamiltonianVectorField`, `SmoothTwoForm.poissonBracket` (`df(X_g)`),
   `TauCeti.mlieDerivForm_eq_interior_mextDeriv_add` (Cartan's formula).
-- *Actions and moment maps* (`Geometry/Lie/FundamentalVectorField.lean`,
+- *Actions and momentum maps* (`Geometry/Lie/FundamentalVectorField.lean`,
   `Geometry/Manifold/VectorField/InfinitesimalAction.lean`, `Geometry/Symplectic/Hamiltonian/MomentMap.lean`,
   `…/EquivariantMomentMap/Basic.lean`, `…/EquivariantMomentMap/Prod.lean`): the carriers
   `TauCeti.InfinitesimalAction` and `TauCeti.SmoothTwoForm.IsMomentMap` (`ι_(ξ_M) σ = dμ_ξ`, smooth
-  components), the moment cocycle `TauCeti.SmoothTwoForm.momentCocycle`,
+  components), the momentum cocycle `TauCeti.SmoothTwoForm.momentCocycle`,
   `TauCeti.InfinitesimalAction.isotropy`, `TauCeti.InfinitesimalAction.orbitTangent`,
   `TauCeti.InfinitesimalAction.finrank_orbitTangent_add_finrank_isotropy`,
   `TauCeti.mfderiv_smul_fundamentalVectorField`. The group-level statements assume a smooth action of a smooth Lie group on a

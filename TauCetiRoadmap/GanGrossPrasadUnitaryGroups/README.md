@@ -1396,7 +1396,7 @@ this roadmap §4.1; this roadmap §6.1; this roadmap §6.2; this roadmap §6.4; 
 
 - **PeriodsAndSpecialValues** consumes `GanGrossPrasadUnitaryGroups:GGP.8`, §7.4, with the complete measures, local convergence, spherical normalization and variable component-group constant. Its consumer section is not assigned by this roadmap.
 - **TwistedAutomorphicDescents** consumes the unitary Bessel subgroup, multiplicity and Langlands correspondence interfaces in §§1.2, 2.6, 3.7 and 3.9, and the period identity in §7.4. Its orthogonal and Fourier–Jacobi requirements belong to the named Part II and retain their other owners.
-- **QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups**, G8, consumes the unitary multiplicity theorem §2.6, adjacent Ξ estimate §2.7, relative form §3.3 and factorization §§4.2, 7.4. This does not supply its mixed orthogonal requirements, moment-map geometry, upper-semicontinuity or full induced-component positivity.
+- **QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups**, G8, consumes the unitary multiplicity theorem §2.6, adjacent Ξ estimate §2.7, relative form §3.3 and factorization §§4.2, 7.4. This does not supply its mixed orthogonal requirements, momentum map geometry, upper-semicontinuity or full induced-component positivity.
 
 The period-witness premise in SelmerIwasawaCohomologyPartII §8.1 has an arithmetic owner. Applying §7.1 to fill that premise requires a continuation after this roadmap, together with an independent argument selecting its required definite form and integral test vector. The existential inner-form theorem alone does not supply those extra requirements, and the arithmetic roadmap supplies no premise to `GGP.8`.
 

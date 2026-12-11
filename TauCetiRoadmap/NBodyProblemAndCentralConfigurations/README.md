@@ -761,7 +761,7 @@ problem with the spectrum of their linearisations and the instability statements
   same masses at the same points), and studies only the equilibria and their linearisations,
   which that roadmap does not treat; this roadmap does not depend on that one.
   Hill regions, which follow from the Jacobi integral, are not treated here.
-- **Hamiltonian systems.** HamiltonianSystems develops Noether's theorem and moment maps
+- **Hamiltonian systems.** HamiltonianSystems develops Noether's theorem and momentum maps
   abstractly; the first integrals of Layer 1 are proved directly on the equations of motion, and
   this roadmap does not depend on that one.
 

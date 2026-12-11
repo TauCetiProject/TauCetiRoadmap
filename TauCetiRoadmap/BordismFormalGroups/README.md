@@ -135,9 +135,9 @@ Tate lane consumes G2.11's generic enhancement and has no F6.6 or
 geometric input.
 F6.7 consumes F6.6 plus G5.7's extension classification.
 The separate stable-stratum/diagonal construction in
-SymplecticGeometry/ConvexityToric T2, **Morse–Bott and moment-map topology**,
+SymplecticGeometry/ConvexityToric T2, **Morse–Bott and momentum map topology**,
 instantiates F6.7 on its own geometric cofiber/diagonal data for the
-full integral MU-module finite moment filtration. The Euler proof uses the
+full integral MU-module finite momentum filtration. The Euler proof uses the
 generic coefficient constructions and the stated module-family/duality inputs.
 
 ## Conventions
@@ -3659,7 +3659,7 @@ A→B→Q→δΣA, a specified finite sum A≃⊕_DΣ^(b_D)P_D, a finite family 
 fixed components C and nonzero-weight complex bundles ν_C of ranks r_C,
 and specified data
 Q≃⊕_CΣ^(2r_C)P_C, j:⊕_C P_C→B, qj~⊕_C eν_C.
-The ranks may vary. Construct the moment-stratum extension nullhomotopy: compose
+The ranks may vary. Construct the momentum-stratum extension nullhomotopy: compose
 the given diagonal homotopy with the actual cofiber nullhomotopy δq~0,
 apply F6.6 to each finite mapping entry to prove [δ]=0 in the global
 π₀ Map_BT(Q,ΣA), and construct a choice of path δ→0. Apply G5.7's
@@ -3677,11 +3677,11 @@ form. The finite Borel restriction diagram is obtained from the one global
 path and its functorial restriction maps.
 
 Construct the geometric instantiation in SymplecticGeometry/ConvexityToric
-T2, **Morse–Bott and moment-map topology**, as a separate stable-stratum/
+T2, **Morse–Bott and momentum map topology**, as a separate stable-stratum/
 open-filtration and diagonal Thom/Euler construction. Supply its actual
 stable-stratum/support cofiber, j, diagonal Thom/Euler homotopy and prior
 finite-piece decomposition of A to instantiate the abstract lemma. Retain
-the full integral MU-module moment-filtration application, including torsion
+the full integral MU-module momentum-filtration application, including torsion
 in fixed-component homology. T2's ordinary rational perfection and its
 even/torsion-qualified integral cases precede this separate construction.
 Send the resulting chosen path through G5.5's fixed MU→HZ scalar extension.
@@ -3730,7 +3730,7 @@ GeneralizedCohomology G2.11 by the list under Scope and ownership.
 ModularCurves consumes F1's height classification. EllipticCurves
 instantiates the pinned logarithm and exponential on elliptic formal
 groups. SymplecticGeometry/ConvexityToric T2 instantiates F6.7's
-module-extension nullhomotopy on its moment-map stratification.
+module-extension nullhomotopy on its momentum map stratification.
 
 ## Scope and ownership
 
