@@ -57,9 +57,9 @@ Contents, by layer of the README:
 - Layer 6: small-simplices excision (§6.3.6) and excision in pushout form (§6.3.7), stated against Tau
   Ceti's `TopCat.smallSingularSubcomplex` and Mathlib's `TopCat.toSSet`, and Milnor's theorem for Kerodon's
   weak homotopy equivalences (§6.2.3), stated against Mathlib's `sSetTopAdj`.
-- Layer 7: Joyal's characterization of Kan complexes (§7.1.8, clauses (b) ⇔ (e) and (b) ⇔ (c));
-  exponentiation for isofibrations (§7.2.19), in the form of `Functor.PullbackObjObj` as Mathlib's
-  `SSet.innerFibration_pullbackObjObjπ`, and its consequence for cores (§7.2.20); the definitions of
+- Layer 7: Joyal's characterization of Kan complexes (§7.1.8, clauses (b) ⇔ (e)); exponentiation for
+  isofibrations (§7.2.19), in the form of `Functor.PullbackObjObj` as Mathlib's
+  `SSet.innerFibration_pullbackObjObjπ`; the definitions of
   categorical equivalences (§7.3.3) and isofibrations (§7.3.5) and the comparison §7.3.4; the generating set
   `categoricalAnodyneGenerators` of §7.4.4, against which Joyal's theorem (§7.5.1) is stated, its right
   lifting class being that of its saturation; the Joyal model structure (§7.6.1, §7.6.3 (a)), its fibrations
@@ -93,7 +93,13 @@ and the `hKan`-enriched homotopy category (Layer 10), truncated objects and morp
 (Layer 13), the classes of contravariant equivalences and of final maps (Layer 9, whose definitions go
 through the cylinder calculus of ModelCategoryTheory), and with them the weak equivalences and left
 properness of the covariant and contravariant structures (§9.1.4, §9.1.5). README §1.3.15 is not stated:
-its implication (3) ⇒ (1) is ModelCategoryTheory, Part KanQuillen §2.3.2.
+its implication (3) ⇒ (1) is ModelCategoryTheory, Part KanQuillen §2.3.2. Nor are two statements that follow
+in a few lines from the libraries: clause (b) ⇔ (c) of README §7.1.8 is Tau Ceti's
+`SSet.kanComplex_iff_quasicategory_and_forall_isEquivalence` read through
+`SSet.Edge.isEquivalence_iff_isIso_homotopyCategoryHomMk`, and README §7.2.20 follows from
+`categoricalFibration_pullbackObjObjπ` (§7.2.19) by Tau Ceti's instance
+`SSet.CategoricalFibration.fibration_core_map` (the fiber product is an ∞-category) and the identification
+of cores of README §7.2.9.
 -/
 
 @[expose] public section
@@ -174,26 +180,11 @@ theorem kanComplex_iff_leftFibration (X : SSet.{u}) (p : X ⟶ Δ[0]) :
     SSet.KanComplex X ↔ SSet.LeftFibration p := by
   sorry
 
-/-- README §7.1.8, (b) ⇔ (c): a simplicial set is a Kan complex if and only if it is a quasicategory whose
-homotopy category is a groupoid. -/
-theorem kanComplex_iff_isGroupoid (X : SSet.{u}) :
-    SSet.KanComplex X ↔ SSet.Quasicategory X ∧ IsGroupoid X.HomotopyCategory := by
-  sorry
-
 /-- README §7.2.19 (Kerodon, Prop. 4.4.5.1, tag 01F1): for an isofibration `p` of ∞-categories and a
 monomorphism `i : A ⟶ B`, the map `Fun(B, C) ⟶ Fun(A, C) ×_{Fun(A, D)} Fun(B, D)` is an isofibration. -/
 theorem categoricalFibration_pullbackObjObjπ {A B C D : SSet.{u}} {i : A ⟶ B} {p : C ⟶ D} [Mono i]
     [SSet.Quasicategory D] [SSet.CategoricalFibration p]
     (sq : MonoidalClosed.internalHom.PullbackObjObj i p) : SSet.CategoricalFibration sq.π := by
-  sorry
-
-/-- README §7.2.20 (Kerodon, Cor. 4.4.5.4, tag 01F4): in the situation of README §7.2.19 the map of cores
-induced by `Fun(B, C) ⟶ Fun(A, C) ×_{Fun(A, D)} Fun(B, D)` is a Kan fibration. By README §7.2.9 (2) the
-core of this fiber product is the fiber product of the cores, which is the form of the README. -/
-theorem rlp_core_map_pullbackObjObjπ {A B C D : SSet.{u}} {i : A ⟶ B} {p : C ⟶ D} [Mono i]
-    [SSet.Quasicategory D] [SSet.CategoricalFibration p]
-    (sq : MonoidalClosed.internalHom.PullbackObjObj i p) :
-    SSet.modelCategoryQuillen.J.rlp (SSet.core.map sq.π) := by
   sorry
 
 /-- README §7.3.3 (Kerodon, Def. 4.5.4.1, tag 01E8): categorical equivalences of simplicial sets. -/

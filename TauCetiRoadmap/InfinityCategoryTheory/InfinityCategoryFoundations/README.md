@@ -7517,10 +7517,10 @@ P₁`. All objects are fibrant in the Joyal model structure and `P₁ ⟶ C` is 
 of `C₀ ⟶ C ⟵ P₁` is homotopy cartesian: factor `C₀ ⟶ C` as a weak equivalence followed by a fibration; the
 pullback of `P₁ ⟶ C` along the fibration is a square of fibrations between fibrant objects, homotopy cartesian
 by ModelCategoryTheory, Part ModelCategories §3.2.7, and the base change of the weak equivalence along a fibration
-is a weak equivalence with a homotopy cartesian square (Part ModelCategories §3.3.4); paste by §3.1.17. By the
-invariance of §3.1.17 under the levelwise weak equivalence `C₁ ⟶ P₁`, the square is then homotopy cartesian if and
-only if `C₀₁ ⟶ C₀ ×_C P₁` is a weak equivalence of the Joyal model structure, which between ∞-categories means an
-equivalence of ∞-categories (§7.9.11).
+is a weak equivalence with a homotopy cartesian square (Part ModelCategories §3.3.4); paste by Part
+ModelCategories §3.2.7. By the invariance of Part ModelCategories §3.2.7 under the levelwise weak equivalence
+`C₁ ⟶ P₁`, the square is then homotopy cartesian if and only if `C₀₁ ⟶ C₀ ×_C P₁` is a weak equivalence of the
+Joyal model structure, which between ∞-categories means an equivalence of ∞-categories (§7.9.11).
 
 *Needs:* §8.2.2; §8.2.3; §7.9.11; §7.6; ModelCategoryTheory, Part ModelCategories §3.2.2, §3.2.7, §3.3.4.
 
@@ -7804,7 +7804,7 @@ equivalences preserves isofibrant diagrams.
 *Needs:* §7.3 (tag 01E8); Mathlib `MorphismProperty.functorCategory`.
 
 **8.3.2.** Prove that the isofibrant diagrams are the fibrant objects of the injective model structure
-(HTT, Def. A.3.3.1, p. 867, for the Joyal model structure). The injective model structure on `𝒞 ⥤ SSet` induced
+(HTT, Def. A.3.3.1, p. 870, for the Joyal model structure). The injective model structure on `𝒞 ⥤ SSet` induced
 by `SSet.joyalModelCategory` (ModelCategoryTheory, Part ModelCategories §6.1.2) has the levelwise monomorphisms
 as cofibrations and the levelwise categorical equivalences as weak equivalences; a diagram is isofibrant if and
 only if it is fibrant for it. The route: the definition is the right lifting property of `ℱ ⟶ Δ[0]` against
@@ -9346,7 +9346,7 @@ for a simplicial set `D` with vertices `X`, `Y`, maps `K ⟶ Hom^L_D(X, Y)` corr
 `Σ(K) ⟶ D` sending `x`, `y` to `X`, `Y` (Kerodon, Rem. 4.6.7.12, tag 01LL); `Path[Σ(K)] ≅ E[Φ(K)]`, and the
 `m`-simplices of `Φ(K)` are the pairs `(σ, I)` of §1.0.6 for `S = Σ(K)` (Kerodon, Rem. 4.6.7.13, tag 01LM);
 `Φ` preserves monomorphisms (Kerodon, Rem. 4.6.7.14, tag 01LN); the `m`-simplices of `Φ(Δ[n])` are the chains
-`S₀ ⊇ ⋯ ⊇ S_m` of nonempty subsets of `[n]` with `S_m` a singleton `{s}` and `s = min S_i` for all `i` (Kerodon,
+`S₀ ⊇ ⋯ ⊇ S_m` of nonempty subsets of `[n]` with `S_m` a singleton `{s}` and `s = max S_i` for all `i` (Kerodon,
 Ex. 4.6.7.27, tag 01M0).
 
 *Needs:* §1.0.5, §1.0.6; §10.5.1; Tau Ceti `SSet.join`.
@@ -10933,12 +10933,16 @@ the unique factorization of each bead as a degeneracy followed by a nondegenerat
 **12.4.5.** Prove that for a necklace `T` the simplicial set `Hom_{Path[T]}(α, ω)` is the nerve of the poset of
 subsets of the vertex set of `T` containing `J_T`, ordered by reverse inclusion, a cube, hence weakly
 contractible (Dugger–Spivak R, Prop. 3.7, Cor. 3.8); and that `T → Δ[T]` is inner anodyne (Dugger–Spivak M,
-Lemma 9.2). The route: `Path` preserves the pushouts defining `T`, and `Path[Δ[n]] = Path[[n]]` (§1.0, tags
-00KN, 00L6); the second statement by induction on the number of beads, the inclusion `Δ[m] ∨ Δ[n] ⊆ Δ[m + n]`
-being inner anodyne (it contains the spine; §5.0, tag 00JA, and the right cancellation property of inner
-anodyne maps among monomorphisms containing the spine).
+Lemma 9.2, proves that it is a categorical equivalence). The route: `Path` preserves the pushouts defining `T`, and
+`Path[Δ[n]] = Path[[n]]` (§1.0, tags 00KN, 00L6); the second statement by induction on the number of beads. For
+`m, n ≥ 1`, `SSet.join.stdSimplexIso (m − 1) n` identifies `Δ[m − 1] ⋆ Δ[n]` with `Δ[m + n]`, and under it the
+inclusion `Δ[m] ∨ Δ[n] ⊆ Δ[m + n]` is the pushout-join of `∅ ⊆ Δ[m − 1]` with the inclusion of the vertex `0`
+into `Δ[n]`, since `(Δ[m − 1] ⋆ {0}) ∪ (∅ ⋆ Δ[n]) = Δ[m] ∨ Δ[n]`; that vertex inclusion is left anodyne
+(§5.4.5), so the inclusion is inner anodyne by §5.6.2. For `T = T′ ∨ Δ[n]` with `T′` a necklace with at least
+one bead and `Δ[T′] = Δ[m]`, the map `T → Δ[T′] ∨ Δ[n]` is a pushout of `T′ → Δ[T′]`, and `Δ[T′] ∨ Δ[n]` is
+`Δ[m] ∨ Δ[n] ⊆ Δ[m + n] = Δ[T]`.
 
-*Needs:* §12.4.3; §1.0 (tags 00KN, 00L2, 00L6), §5.0 (tag 00JA).
+*Needs:* §12.4.3; §1.0 (tags 00KN, 00L2, 00L6), §5.4.5, §5.6.2; Tau Ceti `SSet.join.stdSimplexIso`.
 
 **12.4.6.** Prove the necklace formula (Dugger–Spivak R, Prop. 4.3, Cor. 4.4). For every simplicial set `S` and
 vertices `x, y`, the canonical map `colim_{(T → S) ∈ (Nec ↓ S)_{x,y}} Hom_{Path[T]}(α, ω) → Hom_{Path[S]}(x, y)`
@@ -12023,7 +12027,7 @@ the proof of `hasCardinalLT_sigma`. For (b) take a cofinal subset of `λ.ord.ToT
 For an infinite cardinal `λ : Cardinal.{u}`, `ecf(λ)` is the least cardinal κ for which there are a type
 `ι : Type u` of cardinality κ and a family `α : ι → Type u` with `#(α i) < λ` for all `i` and
 `λ ≤ #(Π i, α i)`. The set of such κ is nonempty, since λ copies of a two-element set have product of
-cardinality `2 ^ λ > λ` (`Cardinal.cantor`). HTT writes κ ≪ λ, and in its appendix κ ◁ λ, for
+cardinality `2 ^ λ > λ` (`Cardinal.cantor`). HTT writes κ ≪ λ for
 "`κ ≤ ecf(λ)`" between regular cardinals; Kerodon's own relation ◁ of §9.1.7 is a different one. API:
 `ℵ₀ ≤ ecf(λ) ≤ λ.ord.cof ≤ λ` (Kerodon, Rem. 4.9.3.17, tag 03RU), the first inequality from
 `hasCardinalLT_prod` and the second by embedding a coproduct `Σ i, α i` into the product of the types
@@ -12487,13 +12491,15 @@ locally λ-small ∞-category and `K` a κ-small simplicial set (or essentially 
 `Fun(K, C)` is locally λ-small. The route: for functors `F, G : K → C`, replace `C` by the full subcategory `C₀`
 on the images of the vertices of `K`, which has fewer than κ objects. Since `κ ≤ ecf(λ) ≤ λ.ord.cof`, the
 essentially λ-small morphism spaces of `C₀` are all essentially `λ'`-small for one uncountable regular
-`λ' ≤ λ` with `κ ≤ ecf(λ')` or `λ' = λ` (each morphism space has a least cardinal of essential smallness, a
-successor, §14.2.5, and fewer than `cf(λ)` such cardinals have supremum below λ); by §14.3.2 at `λ'` the
-∞-category `C₀` is essentially `λ'`-small, so `Fun(K, C₀)` is essentially λ-small by §14.2.8, hence locally
-λ-small, and `Fun(K, C₀) ⊆ Fun(K, C)` is a full subcategory containing `F` and `G`. Kerodon applies
-Prop. 4.9.7.7 at λ, which need not be regular; the passage to `λ'` supplies the missing step.
+`λ' ≤ λ` with `κ ≤ λ'`: for regular λ take `λ' = λ`; for singular λ each morphism space has a least cardinal
+of essential smallness, a successor and so below the limit cardinal λ (§14.2.5), fewer than `cf(λ)` of them
+have a supremum `μ < λ`, and `λ'` is the successor of the larger of μ and κ. By §14.3.2 at `λ'` the
+∞-category `C₀`, with fewer than `κ ≤ λ'` objects, is essentially `λ'`-small, hence essentially λ-small, so
+`Fun(K, C₀)` is essentially λ-small by §14.2.8, hence locally λ-small, and `Fun(K, C₀) ⊆ Fun(K, C)` is a full
+subcategory containing `F` and `G`. Kerodon applies Prop. 4.9.7.7 at λ, which need not be regular; the passage
+to `λ'` supplies the missing step.
 
-*Needs:* §14.2.5, §14.2.8, §14.3.1, §14.3.2; §14.0.4.
+*Needs:* §14.2.1, §14.2.5, §14.2.8, §14.3.1, §14.3.2; §14.0.4.
 
 **14.3.5.** Prove that slices of locally λ-small ∞-categories over small diagrams are locally λ-small
 (Kerodon, Variant 4.9.7.10, tag 04JA; Ex. 4.9.7.11, tag 04JB). Let λ be uncountable, `C` a locally λ-small
