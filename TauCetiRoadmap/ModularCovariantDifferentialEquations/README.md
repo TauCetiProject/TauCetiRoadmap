@@ -353,6 +353,65 @@ with a cusp pole cannot use this holomorphic-coefficient polynomial. A
 resonant equation with nonzero R_n rejects that formal extension; zero R_n
 does not establish global uniqueness or exclude logarithmic solutions.
 
+### 3.6 Weakly holomorphic frames at every compatible weight
+
+This existence branch is for the full modular group and d>0. Assume rho(T)
+is semisimple with all eigenvalues of modulus one, and fix an integer w
+with rho(-I)=(-1)^w I on the entire d-dimensional carrier. These are
+independent representation hypotheses. A compatibility condition only on
+one form's smaller value span does not supply a full d-column frame.
+
+Knopp–Mason Theorem3.11 supplies a holomorphic vector-valued form F of
+some sufficiently large compatible weight k whose d component functions
+are linearly independent. Its proof may increase weight by a Delta power;
+retain the resulting k rather than asserting existence at a prescribed
+small weight. The source's global unit-circle hypothesis is retained, and
+semisimplicity here removes its logarithmic Jordan terms.
+
+Use sections2.1 and3.1 to form the nonzero modular Wronskian W_F of
+F, ∂_k F, ..., ∂_k^[d-1] F. Choose m>=0 so K=w+12m satisfies
+K-(k+2j)>=4 for every 0<=j<d. Each difference is an even integer at least
+four, so choose a_j,b_j>=0 with K-(k+2j)=4a_j+6b_j. Prove this elementary
+weight-semigroup assertion and form
+
+G_j = E4^(a_j) E6^(b_j) Delta^(-m) ∂_k^[j] F.
+
+Every column is an actual weakly holomorphic vector-valued form of the
+same weight w and representation rho. Delta is nowhere zero on H, so
+there are no introduced interior poles. Section1.3 preserves finite cusp
+principal parts before the finite Delta shift. All exponents and function
+identities use the same actual F, rather than formal coefficient fitting.
+
+Prove the determinant identity
+
+det(G_0,...,G_(d-1)) = Delta^(-md) product_j(E4^(a_j)E6^(b_j)) W_F.
+
+The right side is not identically zero, since each scalar factor and W_F
+is not identically zero. This supplies a generically invertible actual
+frame at weight w, including w=0 when rho(-I)=I. Its determinant has
+weight dw and multiplier det rho. No irreducibility or finite-image
+assumption is needed. Repeated T eigenvalues remain allowed.
+
+This frame may have determinant zeros, including zeros of the chosen E4
+and E6 factors. It is not a nowhere-singular holomorphic trivialization,
+a prescribed Levelt frame, or a free basis over C[J]. It does not supply
+principal-part surjectivity, a chosen bijective exponent, or an effective
+rank-only bound on k, m or pole orders. The general realization/index
+and obstruction targets of PrincipalPartsOfVectorValuedModularForms
+remain separate and unchanged. Nonunit-circle or nonsemisimple translation
+requires its own realization/expansion branch; it is not inferred here.
+
+*Needs:* sections1.1–1.3,2.1 and3.1; the owned Knopp–Mason high-weight
+Poincare construction with its representation-growth, convergence and
+component-independence proof; native scalar E4, E6 and nonvanishing Delta,
+finite weight arithmetic, holomorphic identity and exact cusp transport.
+The high-weight construction and frame assembly are implementation targets,
+not native proofs supplied by this source reading. Source: Knopp–Mason,
+Logarithmic vector-valued modular forms, arXiv:0910.3976v1, sections3.1–3.4,
+Theorems3.3,3.10–3.11, especially PDF pages15–17. This is the 2009 paper,
+not the unread 2004 Poincare-series paper. The 2009 free-module
+theorem3.13 is not used.
+
 ## Layer 4: regular-domain solution comparison
 
 Choose a point τ₀ in Ω and a disk B about it with closure contained in Ω.
@@ -400,6 +459,9 @@ Then `2.1+2.2+1.2+1.3 → 3.1 → 3.2 → 3.3 → 3.4`.
 Layer 4 consumes `2.1+3.3` and the existing ordinary ODE supplier. Holomorphic
 refinement is not needed for regular-point uniqueness. No reverse edge uses
 sample fitting or solution existence to prove coefficient holomorphy.
+Section3.6 consumes sections1.3,2.1 and3.1 plus its owned high-weight
+existence construction. It does not feed a proof of that construction, the
+general principal-part index theorem, or the pointwise-invertible RH target.
 The cusp branch §3.5 consumes `1.3+2.1` and separately supplied scalar
 coefficient holomorphy, which §3.4 may provide. It is not used to prove §3.4,
 principal-part existence or the specified global transformation laws.
@@ -415,6 +477,7 @@ principal-part existence or the specified global transformation laws.
 | `cofactorOperator_component`, `cofactorCoeff_last` | Last-row convention → exact analytic annihilation and leading coefficient W |
 | monic coefficients meromorphic | W not identically zero → meromorphic b_l of scalar weight 2(s-l) |
 | monic coefficients holomorphic | Local divisibility at all W zeros and boundedness at all cusps → native scalar modular forms |
+| compatible-weight weak frame | Full-group central parity, semisimple unit-circle T and high-weight component-independent existence → actual weight-w weakly holomorphic columns with determinant not identically zero; no nowhere-singular frame or prescribed exponent |
 | regular jet solution compare | Exact equation and regular-point jets → local unique comparison through the ordinary supplier |
 | mlde cusp indicial leading | Full-group exact monic operator with cusp-holomorphic coefficients and a nonzero leading shifted mode → I_L of its actual exponent is zero |
 | mlde secondOrder frobenius transport | Exact q-coordinate conversion and the native scalar series/radius/recursion hypotheses → native slit-disc solution conclusions; no prescribed global representation law |
@@ -429,6 +492,13 @@ proposed mathematical interfaces. `Suggested.lean` fixes the native Wronskian an
   pp.5–6; §2.4 equation (15), Lemma 2.2(a)–(b), pp.7–8 and equation (16);
   the separately described cyclic class on p.21. Full-group primary statements
   and direct subgroup adapters are distinguished above.
+- Marvin Knopp and Geoffrey Mason, *Logarithmic vector-valued modular forms*,
+  [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), sections3.1–3.4,
+  Theorems3.3,3.10–3.11 (PDF pages10–17): fixed-representation growth and
+  high-weight existence with independent component functions. Section3.6
+  gives its own derivative/weight-adjustment frame assembly, with the source's
+  unit-circle and central-parity conditions retained. No use of the separately
+  stated free-module theorem3.13 or an unread 2004 theorem is made here.
 - Geoffrey Mason, *Vector-valued modular forms and linear differential
   operators*, International Journal of Number Theory 3 (2007), 377–390,
   cited by Gannon as reference [24], is bibliographic background. This roadmap's
