@@ -63,6 +63,7 @@ body:
         - AnalyticStacks
         - AnalyticToricGeometryPartII
         - AnticyclotomicLocalUnits
+        - ApproximateNashEquilibria
         - ApproximationGuarantees
         - ApproximationSpaces
         - ArakelovGeometryAndAbelianHeights
@@ -118,10 +119,12 @@ body:
         - BeilinsonFlach
         - BelyiMaps
         - BernoulliPercolation
+        - BernsteinKushnirenkoRootCounts
         - BestArmIdentification
         - BianchiModularForms
         - BienaymeGaltonWatsonTrees
         - BilinearComplexityAndBorderRank
+        - BinomialToBlackScholes
         - BochnerSpaces
         - BooleanFunctionAnalysis
         - BordismFormalGroups
@@ -148,6 +151,7 @@ body:
         - CapacityAndFinePotentialTheory
         - CategoricalOperatorAlgebras
         - CerfTheory
+        - CertifiedFourierApproximation
         - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
@@ -206,6 +210,7 @@ body:
         - ConformalMappingPartII
         - CongruenceSpectralGap
         - ConjugatePriorsAndPosteriorUpdates
+        - ConnectedLayerFamilies
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
@@ -326,6 +331,7 @@ body:
         - ExpanderCodes
         - ExpanderConstructions
         - ExpanderGraphs
+        - ExpanderGraphsPartII
         - ExplicitCharacterSumsAndSieves
         - ExplicitMultiplicativeFunctions
         - ExplicitNumberFields
@@ -336,6 +342,7 @@ body:
         - ExponentialIntegrators
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
+        - FairDivision
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
         - FarguesFontaineDiamonds
@@ -351,6 +358,7 @@ body:
         - FiniteGibbsPointProcesses
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
+        - FiniteLinearConstraintCertificates
         - FiniteSamplingDiscrepancy
         - FiniteTensorAndExactModuleCategories
         - FiniteTwoTransitiveGroups
@@ -358,6 +366,7 @@ body:
         - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
         - FlagVarieties
+        - FlatCohomologyOfHenselianAndCompleteRings
         - FloatingPointArithmetic
         - FlowMatching
         - Foams
@@ -416,6 +425,7 @@ body:
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
+        - GlauberDynamicsOfTheIsingModel
         - GlaubermanZStar
         - GlobalFields
         - GlobalGaloisDeformations
@@ -505,6 +515,7 @@ body:
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
         - IntegrableDispersiveEquations
+        - IntegralClosureOfIdealsAndReductions
         - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
@@ -535,6 +546,7 @@ body:
         - KalmanFiltering
         - KatoEulerSystems
         - KazhdanLusztigCombinatorics
+        - KernelSupportVectorMachines
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
@@ -582,6 +594,7 @@ body:
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
         - LocallyConvexDuality
+        - LogCalabiYauPairs
         - LogConcaveFunctionalInequalities
         - LogPluricanonicalForms
         - LogSobolevForMarkovChains
@@ -641,6 +654,7 @@ body:
         - ModularCovariantDifferentialEquations
         - ModularCurves
         - ModularCurvesPartII
+        - ModularDataClassificationCertificates
         - ModularForms
         - ModularFormsPartII
         - ModularIwasawaMainConjectures
@@ -766,6 +780,7 @@ body:
         - PolynomialRemainderSequencesAndResultants
         - PolynomialsOverFiniteFields
         - PopulationDynamics
+        - PortfolioTheory
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
         - PositiveScalarCurvature
@@ -975,6 +990,7 @@ body:
         - StableReduction
         - StableReductionPartII
         - StableRegularity
+        - StableSupremumLadder
         - StackPointsAndResidualGerbes
         - StandardDistributions
         - StatisticalLearningTheory
@@ -995,6 +1011,7 @@ body:
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
+        - SupportVectorMachines
         - SurfaceGroupCharacterVarieties
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
@@ -1034,6 +1051,8 @@ body:
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
+        - UMDSpaces
+        - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
         - VStackSheavesAndLisseCategories
         - VStackSheavesAndLisseCategoriesPartII

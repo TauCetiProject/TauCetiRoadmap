@@ -209,7 +209,7 @@ The topological input starts with FourManifolds F2's normalized finite-wedge dec
 - wedgeTwoSpheres_pi3: for an arbitrary set I and its CW wedge W=∨ᵢS², prove π₂(W)=⊕ᵢℤ and extend F2's decomposition to identify π₃(W) with the free abelian group on ιᵢη and [ιᵢ,ιⱼ], with one generator for each unordered distinct pair and exactly F2's normalizations. Sphere maps and homotopies have compact image in a finite subwedge, so the preceding compatibility identifies both π₃(W) and its generator group with their filtered colimits over finite subsets of I. Prove that this identification agrees with F2 for finite I and is natural for injections of index sets. H₃(W)=0 follows from its cellular chains (Hatcher, Examples 4.51–4.52, pp.380–381).
 - hopfComposition_add: for any based H-space, [a,b]=0 for a,b∈π₂, because its multiplication extends the wedge map to S²×S² and thus kills the attaching map of the 4-cell. For the pinch S²→S²∨S², the preceding basis calculation gives Hopf components η,η; the mixed cup product in its mapping cone gives Whitehead coefficient +1 with the chosen attaching orientation. Thus (a+b)η=aη+bη+[a,b], proving additivity, including negatives; postcomposition proves naturality. This uses the based units, not strict associativity or commutativity. Hatcher §4.2, Exercise 37, p.392, gives the Whitehead vanishing route.
 - hopfHurewicz_exact: choose W→X onto π₂(X), replace it by its mapping-cylinder inclusion and apply relative Hurewicz to this 2-connected pair. In the relative homotopy/homology diagram π₃(X,W)→H₃(X,W) and π₂(W)→H₂(W) are isomorphisms, and H₃(W)=0. A diagram chase gives surjectivity of π₃(X)→H₃(X) with kernel im π₃(W). The preceding wedge calculation and Whitehead vanishing identify that image with im η_X. This proves exactness for all the stated simply connected CW-type H-spaces without assuming π₂(X) free.
-- sphereUnit_eta_minusOne: the finite-set symmetric monoidal unit gives the sphere-to-K(ℤ) map through Barratt–Priddy; the self-braiding of two singleton summands represents η. Its free-module image is the transposition matrix, whose determinant is −1, hence its K₁(ℤ) class is [−1]. Use StableHomotopyKTheory §§5.19 and 6.3 for these comparisons, then GeneralAlgebraicKTheory §7.4, with §1.8, for the external pairing and the unit square K(A)∧𝕊→K(A)∧K(ℤ)→K(A⊗ℤ). The square identifies composition by stable η on π₂K(A) with right multiplication by [−1]. Stabilization of the based Hopf generator agrees with this action. This is hopf_eq_minusOneProduct, for every associative unital A, including the zero ring. Weibel IV.1 Exercises 1.11–1.12(a),(e), pp.14–15, supply the low-degree application.
+- sphereUnit_eta_minusOne: the finite-set symmetric monoidal unit gives the sphere-to-K(ℤ) map through Barratt–Priddy; the self-braiding of two singleton summands represents η. Its free-module image is the transposition matrix, whose determinant is −1, hence its K₁(ℤ) class is [−1]. Use StableHomotopyKTheory §§5.19 and 6.3 for these comparisons, then GeneralAlgebraicKTheory §7.4, with §7.9, for the external pairing and the unit square K(A)∧𝕊→K(A)∧K(ℤ)→K(A⊗ℤ). The square identifies composition by stable η on π₂K(A) with right multiplication by [−1]. Stabilization of the based Hopf generator agrees with this action. This is hopf_eq_minusOneProduct, for every associative unital A, including the zero ring. Weibel IV.1 Exercises 1.11–1.12(a),(e), pp.14–15, supply the low-degree application.
 
 **Checks.**
 
@@ -229,7 +229,7 @@ In the unnormalised bar complex, d₄[1|1|1|1]=[1|1|1]. This nonzero cycle has z
 
 ### Dependencies
 
-Use GeneralAlgebraicKTheory §§3.2–3.4, 3.12, 3.14 and 7.4 (with §1.8), AlgebraicKTheory A5 with K2SymbolsBrauer Layers 2 and 4, StableHomotopyKTheory Layers 1–3 and §§4.14, 5.19, 6.3 and 7.1, FourManifolds F2, AlgebraicTopology Stage 8 with the Hopf targets of §1.5, and UniversalCovers Stages 2–3. The bar chains, cycles and maps are Mathlib’s. No field stability theorem enters this layer.
+Use GeneralAlgebraicKTheory §§3.2–3.4, 3.12, 3.14 and 7.4 (with §7.9), AlgebraicKTheory A5 with K2SymbolsBrauer Layers 2 and 4, StableHomotopyKTheory Layers 1–3 and §§4.14, 5.19, 6.3 and 7.1, FourManifolds F2, AlgebraicTopology Stage 8 with the Hopf targets of §1.5, and UniversalCovers Stages 2–3. The bar chains, cycles and maps are Mathlib’s. No field stability theorem enters this layer.
 
 
 ## Layer 2: Decomposable and indecomposable K₃
@@ -573,7 +573,9 @@ The source locators for these statements are Weibel, K-book, Definition VI.5.1 (
 - Over a field (x, x) and (x, 1) are not admissible pairs; the second would require the symbol of a quotient with zero denominator.
 - Over ℤ the certificate with no pairs and k = 1 at −1 is valid for [−1]; FreeAbelianGroup.map along ℤ→ℚ sends its evaluation to [−1], for which no certificate over ℚ is valid, so map is not asserted for ℤ→ℚ.
 
-*Needs:* the free-symbol presentation of §3.3 and Mathlib finite supports. The quotient characterization and coefficient and CGZ transports are proved in §6.1.
+The quotient characterization and coefficient and CGZ transports are proved in §6.1.
+
+*Needs:* the free-symbol presentation of §3.3 and Mathlib finite supports.
 
 ### 3.4 The pre-Bloch presentation
 
@@ -1962,6 +1964,25 @@ The source locators for these statements are Suslin 1991, §1 Lemma 1.6 and proo
 
 *Needs:* §3.3, §3.4, §3.5, §3.6, §4.19, §4.20, §5.7; `TauCeti.RealClosure.exists_realClosure`; `RingPreordering.exists_linearOrder`; Mathlib first-order semantics; Layers 1–4; the finite-field, arithmetic and interval Rogers contracts.
 
+### 5.9 The r-period as the least periodic degree
+
+Let G be a finite group and r a prime dividing |G| whose Sylow r-subgroup P is cyclic or, for r=2, cyclic or generalised quaternion Q₍₂ˢ₎ with s≥3. The r-period of G is the least integer d≥2 such that H_(d−1)(G,ℤ₍ᵣ₎) is cyclic of order |G|ᵣ. Put dᵣ=2·|N_G(P)/C_G(P)| when P is cyclic, and d₂=4 when P is generalised quaternion. Prove finiteGroup_period_least: for every integer d≥2, H_(d−1)(G,ℤ₍ᵣ₎) is cyclic of order |G|ᵣ exactly when dᵣ divides d. Hence the r-period exists and equals dᵣ, the period of finiteGroup_period_fromSylow in §5.2, and the degrees d≥2 with this property are the positive multiples of dᵣ.
+
+Here G is a finite group, r is a prime dividing |G|, and P is a Sylow r-subgroup of G, cyclic, or generalised quaternion when r=2.
+
+The proof works in cohomology. For d≥2 the groups H_(d−1)(G,ℤ) and H^d(G,ℤ) are finite and dual to each other by finiteGroup_homologyDuality of §5.2; since ℤ₍ᵣ₎ is flat over ℤ, their r-primary parts are H_(d−1)(G,ℤ₍ᵣ₎) and H^d(G,ℤ₍ᵣ₎), which are therefore dual, and a finite abelian group is cyclic of a given order exactly when its dual is. By finiteGroup_stableElements of §5.2, restriction identifies H^d(G,ℤ₍ᵣ₎) with the stable elements of H^d(P,ℤ₍ᵣ₎)=H^d(P,ℤ); in particular it has at most |H^d(P,ℤ)| elements.
+
+- Cyclic P, of order r^m. By duality from cyclicHomology_maps of §4.15, H^d(P,ℤ) is ℤ/r^m for even d≥2 and zero for odd d≥3, and the automorphism x↦x^a of P acts on H^(2j)(P,ℤ) by a^j. The stable elements are the N_G(P)-invariant classes. Indeed, for g∈G the subgroups I=P∩gPg⁻¹ and g⁻¹Ig of the cyclic group P have the same order, so they are equal; by Burnside's fusion theorem for the abelian Sylow subgroup P, conjugation by g agrees on a generator of I, hence on I, with conjugation by some n∈N_G(P), so the stability condition for g is the restriction to I of the condition for n. The normalizer acts through E=N_G(P)/C_G(P)⊆Aut(P)≅(ℤ/r^m)ˣ, whose order e divides [N_G(P):P] and is therefore prime to r. For odd r the group (ℤ/r^m)ˣ is cyclic and E is generated by the class of some a of order e; for r=2 it is a 2-group and e=1. If e divides j, a^j acts trivially on H^(2j)(P,ℤ). If not, a^j≢1 modulo r, because the kernel of (ℤ/r^m)ˣ→(ℤ/r)ˣ is an r-group and a^j has order prime to r; then a^j−1 is a unit and the invariants vanish. So H^d(G,ℤ₍ᵣ₎) is ℤ/r^m when 2e divides d and zero otherwise, and dᵣ=2e.
+- Generalised quaternion P=Q₍₂ˢ₎, r=2. By duality from quaternionPeriodicHomology of §5.2, H^d(P,ℤ) is ℤ/2ˢ for 4|d, (ℤ/2)² for d≡2 mod 4 and zero for odd d≥3, so H^d(G,ℤ₍₂₎) has fewer than 2ˢ=|G|₂ elements unless 4|d. For 4|d, cup product with the (d/4)-th power of the degree-four period class of finiteGroup_period_fromSylow is a bijection from Ĥ⁰(G,ℤ)₍₂₎=ℤ/|G|₂ onto Ĥ^d(G,ℤ)₍₂₎=H^d(G,ℤ₍₂₎).
+
+*Needs:* §5.2 (finiteGroup_stableElements, finiteGroup_homologyDuality, quaternionPeriodicHomology, finiteGroup_period_fromSylow); §4.15 (cyclicHomology_maps); Mathlib `Sylow.conj_eq_normalizer_conj_of_mem`.
+
+**Checks.**
+
+- For S₃ and r=3, P=A₃ and N_G(P)/C_G(P)=S₃/A₃ has order two, so d₃=4: H₁(S₃,ℤ₍₃₎)=0, as the abelianization is ℤ/2, H₃(S₃,ℤ₍₃₎)=ℤ/3, H₅(S₃,ℤ₍₃₎)=0 and H₇(S₃,ℤ₍₃₎)=ℤ/3. Both d=4 and d=8 have the property; the period is the least, 4. For r=2, P=C₂ and d₂=2, with H₁(S₃,ℤ₍₂₎)=ℤ/2.
+- For the group C₇⋊C₃ of order 21, in which C₃ acts on C₇ by x↦x², and r=7: E has order three and d₇=6. As 2 and 4 are not 1 modulo 7 while 2³≡1, the groups H₁ and H₃ have zero 7-primary part and H₅(G,ℤ₍₇₎)=ℤ/7. The period is neither 2 nor 4.
+- For SL₂(𝔽₃), of order 24: at r=2, P=Q₈ and d₂=4, matching H₃(SL₂(𝔽₃),ℤ)=ℤ/24 of §5.2, with 2-primary part ℤ/8, while H₁(SL₂(𝔽₃),ℤ₍₂₎)=0; at r=3, N_G(P)=P×{±1} is abelian, so d₃=2, and indeed H₁(SL₂(𝔽₃),ℤ₍₃₎)=ℤ/3. The period depends on the prime.
+
 ### Examples
 
 At q=5, integral H₃(SL₂) has order 120, its characteristic-localized part has order 24, B has order 3, and the two Bloch-map kernels have orders 40 and 8. At q=4 the corresponding orders are 30,15,5 and kernels 6,3. At q=7,n=3, K₃/n has order three while B/n=0, showing why the root coprimality condition matters. For ℚ, the Rogers values π²/12 and −π²/4 on [2] and [−1] sum to −π²/6, proving exact order six for c.
@@ -2242,6 +2263,8 @@ The supply direction for this interface is K3BlochGroups Layer 3 → ColemanInte
 
 Polylogarithms Layer 2 consumes the normalized K₃-to-Bloch map of Layer 4 for its descended real regulator and its Borel normalization, and its Layer 4 consumes the rational-curve presentation of §4.21 and the specialization lemma of §3.12. PadicHodgeRegulators consumes the Layer 3 carriers (§§3.1, 3.3–3.6); the configuration map, the natural Suslin sequence and its rational isomorphism (§§4.12–4.14, 4.20, 6.6) for its evaluation of the complex regulator on Bloch classes; and the root classes and finite quotients (§§6.3–6.6) for its local K₃ calculation. The weight-two regulator comparisons and their analytic scalars belong to these two consumers; this roadmap supplies them only the algebraic maps that those comparisons evaluate. HabiroNumberFields is an anticipated consumer of the integral maps, finite-field conventions and finite-coefficient comparison; no section-specific contract is asserted for it. EllipticKTheory is an anticipated consumer of the indecomposable quotient (§2.1), the two-torsion kernel bound (§2.2), the rational rank (§2.5) and the Suslin sequence (§4.20). The all-curve Goncharov kernel does not disappear through one of these consumer comparisons.
 
+CohomologyOfGroups §8.4 consumes §5.9: the r-period, the least d≥2 with H_(d−1)(G,ℤ₍ᵣ₎) cyclic of order |G|ᵣ, is the period computed by finiteGroup_period_fromSylow in §5.2.
+
 ## Scope and ownership
 
 This roadmap owns the degree-three comparisons, the Bloch presentations and their exact convention maps, the frame and projective-configuration calculations needed for the Suslin map, and the finite-witness interfaces built on them. It does not construct general algebraic K-theory or the analytic dilogarithm. Every occurrence of K₃ refers to Quillen K-theory supplied below, and every abstract isomorphism with a cyclic group is distinguished from a natural comparison map.
@@ -2284,6 +2307,8 @@ Use `IsCoveringMap.existsUnique_continuousMap_lifts`, `IsCoveringMap.liftHomotop
 
 For §3.12 use `AlgebraicGeometry.Scheme.functionField` and its `IsFractionRing (X.presheaf.stalk x) X.functionField` instance in `Mathlib/AlgebraicGeometry/FunctionField.lean`, under `IsIntegral X`. Use `AlgebraicGeometry.Scheme.residueField`, `Scheme.residue` and `Scheme.descResidueField` in `Mathlib/AlgebraicGeometry/ResidueField.lean` for the stalk residue field, its quotient map and the residue-field map induced by a rational point. The function-field instance needs integrality; the residue-field definition alone does not identify the residue field with the base field.
 
+For §5.9 use `Sylow.conj_eq_normalizer_conj_of_mem` in `Mathlib/GroupTheory/Sylow.lean` at the repository's pin `9a422c5`, Burnside's fusion theorem for a commutative Sylow p-subgroup P: if x and g⁻¹xg both lie in P, then g⁻¹xg=n⁻¹xn for some n in the normalizer of P.
+
 ### From Tau Ceti
 
 `TauCeti.crossRatio_comp_eq_of_sub_eq_div` in `TauCeti/Algebra/Field/LinearFractional.lean` is the affine cross-ratio comparison used through PolylogarithmFunctions §5.8. `TauCeti.antisymmetricTensors` in `TauCeti/LinearAlgebra/TensorProduct/Symmetric.lean` is the negative eigenspace of the tensor flip; its comparison with the cokernel here requires two invertible. `TauCeti.stabilizeGL` in `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Stable.lean` is the stabilization g↦diag(g,1) from GLₘ(A) to GLₙ(A), m≤n, over a ring A; §4.22 uses its induced homology maps.
@@ -2298,7 +2323,7 @@ For §3.12 use `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth` in
 
 ### From TauCetiRoadmap.GeneralAlgebraicKTheory
 
-Sections 3.3–3.4 expose AlgebraicKTheory A1's stable GL(A)⊃E(A), entrywise ring maps and finite-stage colimits through their finite-stage identity aliases, and transport A1's Whitehead theorem to them, for associative unital A. Sections 3.2, 3.12 and 3.14 identify πₙ(BGL(A)⁺) with Kₙ(A) for n≥1. Sections 7.4 and 1.8 supply the external product K₂(A)×K₁(ℤ)→K₃(A⊗ℤ) and its right-unit comparison; commutativity of A is unnecessary. Sections 13.8a–c supply Brauer lifting, the Adams fixed-fibre model and Quillen's finite-field computation, including K₂(𝔽q)=0 and |K₃(𝔽q)|=q²−1, with continuity to algebraic closures of finite fields. Sections 7.4–7.6 supply the internal product of a commutative ring A and the class [u]∈K₁(A) of a unit u, from which §2.1 forms the triple unit products [a]·[b]·[c]∈K₃(A).
+Sections 3.3–3.4 expose AlgebraicKTheory A1's stable GL(A)⊃E(A), entrywise ring maps and finite-stage colimits through their finite-stage identity aliases, and transport A1's Whitehead theorem to them, for associative unital A. Sections 3.2, 3.12 and 3.14 identify πₙ(BGL(A)⁺) with Kₙ(A) for n≥1. Sections 7.4 and 7.9 supply the external product K₂(A)×K₁(ℤ)→K₃(A⊗ℤ) and its right-unit comparison; commutativity of A is unnecessary. Sections 13.8a–c supply Brauer lifting, the Adams fixed-fibre model and Quillen's finite-field computation, including K₂(𝔽q)=0 and |K₃(𝔽q)|=q²−1, with continuity to algebraic closures of finite fields. Sections 7.4–7.6 supply the internal product of a commutative ring A and the class [u]∈K₁(A) of a unit u, from which §2.1 forms the triple unit products [a]·[b]·[c]∈K₃(A).
 
 ### From TauCetiRoadmap.AlgebraicKTheory
 
