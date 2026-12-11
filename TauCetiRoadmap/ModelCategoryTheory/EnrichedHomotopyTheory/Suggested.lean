@@ -8,11 +8,10 @@ public import TauCetiRoadmap.ModelCategoryTheory.KanQuillen.Suggested
 # Homotopy theory of enriched categories and enriched diagrams: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib,
-the `Suggested.lean` of the roadmap EnrichedCategories, for its instance
-`TauCetiRoadmap.EnrichedCategories.enrichedCatCategory`, the category `Cat(V)` of the Conventions on
-Mathlib's `EnrichedCat V` (Tau Ceti's `CategoryTheory.EnrichedCat.category`, at Tau Ceti `main`, not
-yet at the pinned revision), and Part KanQuillen's `Suggested.lean`, for its class
-`KanQuillen.IsWeakHomotopyEquivalence` of weak homotopy equivalences of simplicial sets.
+the `Suggested.lean` of the roadmap EnrichedCategories, which brings Tau Ceti's instance
+`CategoryTheory.EnrichedCat.category`, the category `Cat(V)` of the Conventions on Mathlib's
+`EnrichedCat V`, and Part KanQuillen's `Suggested.lean`, which brings Tau Ceti's class
+`SSet.IsWeakHomotopyEquivalence` of weak homotopy equivalences of simplicial sets.
 
 The file contains:
 * for simplicial categories: `IsInverseInHomotopyCategory` and `IsoInHomotopyCategory`, describing
@@ -78,7 +77,7 @@ homotopy equivalence of Part KanQuillen and every object of the target is isomor
 category to an object in the image. (README, Conventions, §2.2.2; Muro, §1.) -/
 class IsDwyerKanEquivalence (F : EnrichedFunctor SSet.{u} C D) : Prop where
   /-- Every map of mapping spaces is a weak homotopy equivalence. -/
-  isWeakHomotopyEquivalence_map (X Y : C) : KanQuillen.IsWeakHomotopyEquivalence (F.map X Y)
+  isWeakHomotopyEquivalence_map (X Y : C) : SSet.IsWeakHomotopyEquivalence (F.map X Y)
   /-- Every object of the target is isomorphic in the homotopy category to an object in the image. -/
   essSurj (Y : D) : ∃ X : C, IsoInHomotopyCategory (F.obj X) Y
 

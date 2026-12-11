@@ -42,11 +42,9 @@ It states, each admitted with `sorry`:
   `Functor.LeftLinear`), which for an adjunction between tensored and cotensored categories makes
   it simplicial (EnrichedCategories §4.2.2).
 
-Weak homotopy equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence`, which is in Tau Ceti
-`main` after the pinned revision `2fd255d` (file
-`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`) and not at the pin; they are
-used here through Part KanQuillen's restatement `KanQuillen.IsWeakHomotopyEquivalence`, with the
-same body.
+Weak homotopy equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence` (file
+`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`), imported through Part
+KanQuillen's `Suggested.lean`.
 
 Every headline theorem of the README is stated.
 -/
@@ -67,14 +65,14 @@ the fibrant objects among the S-local objects of README §1.1.1. (README §1.1.1
 the definitions before Lemma A.3.7.1, for simplicial sets.) -/
 def IsFibrantLocalObject (S : MorphismProperty SSet.{u}) (Z : SSet.{u}) : Prop :=
   SSet.KanComplex Z ∧ ∀ ⦃A B : SSet.{u}⦄ (i : A ⟶ B), S i →
-    KanQuillen.IsWeakHomotopyEquivalence ((MonoidalClosed.pre i).app Z)
+    SSet.IsWeakHomotopyEquivalence ((MonoidalClosed.pre i).app Z)
 
 /-- The S-equivalences: maps `f` such that `Map(f, Z)` is a weak homotopy equivalence for every
 fibrant S-local Z. Testing against fibrant local objects suffices, local objects being closed under
 weak equivalence. (README §1.1.1, §2.1.2; HTT, §A.3.7, for simplicial sets.) -/
 def localEquivalences (S : MorphismProperty SSet.{u}) : MorphismProperty SSet.{u} :=
   fun _ _ f ↦ ∀ Z, IsFibrantLocalObject S Z →
-    KanQuillen.IsWeakHomotopyEquivalence ((MonoidalClosed.pre f).app Z)
+    SSet.IsWeakHomotopyEquivalence ((MonoidalClosed.pre f).app Z)
 
 /-- Left Bousfield localization of simplicial sets at a small set S of monomorphisms: there is a
 model structure whose cofibrations are the monomorphisms, whose weak equivalences are the
@@ -93,7 +91,7 @@ theorem exists_localizedModelCategory (S : MorphismProperty SSet.{u}) [S.IsSmall
         (∀ ⦃A B X P : SSet.{u}⦄ (f : A ⟶ X) (i : A ⟶ B) (j : X ⟶ P) (g : B ⟶ P),
           IsPushout f i j g → Mono i → localEquivalences S f → localEquivalences S g) ∧
         (∀ ⦃K L X Y : SSet.{u}⦄ (i : K ⟶ L) (j : X ⟶ Y), Mono i → Mono j →
-          (KanQuillen.IsWeakHomotopyEquivalence i ∨ localEquivalences S j) →
+          (SSet.IsWeakHomotopyEquivalence i ∨ localEquivalences S j) →
             localEquivalences S
               ((MonoidalCategory.Arrow.pushoutProduct.obj (Arrow.mk i)).obj (Arrow.mk j)).hom) ∧
         ∃ J : MorphismProperty SSet.{u}, J.IsSmall.{u} ∧
@@ -135,7 +133,7 @@ Lemma A.3.7.1.) -/
 def IsFibrantLocal (MA : ModelCategory A) (T : MorphismProperty A) (Z : A) : Prop :=
   @IsFibrant A _ MA.categoryWithFibrations _ Z ∧
     ∀ ⦃X Y : A⦄ (t : X ⟶ Y), T t →
-      KanQuillen.IsWeakHomotopyEquivalence ((mapSpaceMap t).app Z)
+      SSet.IsWeakHomotopyEquivalence ((mapSpaceMap t).app Z)
 
 /-- Left Bousfield localization of a left proper combinatorial simplicial model category `A` at a
 small set `T` of cofibrations between cofibrant objects: there is a model structure on `A` with the
@@ -161,7 +159,7 @@ theorem exists_leftBousfieldLocalization (MS : ModelCategory SSet.{u})
           @IsCofibrant A _ MA.categoryWithCofibrations _ Y →
             ((@weakEquivalences A _ N.categoryWithWeakEquivalences) f ↔
               ∀ Z : A, IsFibrantLocal MA T Z →
-                KanQuillen.IsWeakHomotopyEquivalence ((mapSpaceMap f).app Z))) ∧
+                SSet.IsWeakHomotopyEquivalence ((mapSpaceMap f).app Z))) ∧
         @MonoidalModelCategories.IsCombinatorialModel.{u} A _ N ∧
         @MonoidalModelCategories.IsModelCategoryOver SSet.{u} _ MS _ A _ N _ ∧
         IsLeftProperModel N := by
