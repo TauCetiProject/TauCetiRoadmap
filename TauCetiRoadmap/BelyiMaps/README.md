@@ -80,8 +80,11 @@ missing.
 What remains is:
 
 - in Layers 0–7: Layer 1.6's label semantics in degrees `6` to `11` and the `6T6` group
-  certificate of 14.6, both resting on PolynomialGaloisGroupsPartIII Layer 1.3; the equivalence
-  of categories of ribbon graphs
+  certificate of 14.6, both resting on PolynomialGaloisGroupsPartIII Layer 1.3 (Tau Ceti
+  revision `f98bd9c3c208` has the sixteen degree-`6` rows, `TauCeti.numTransitiveGroups_six`,
+  with `6T6` the row `TauCeti.referenceSubgroup 6 5`, so that against it only degrees `7` to
+  `11` and the classification up to conjugacy by the degree-`6` rows rest on that layer); the
+  equivalence of categories of ribbon graphs
   with finite `FreeGroup (Fin 2)`-sets in 2.4; Layer 3.5's comparison of the
   degree-at-most-four table with the database records; in Layer 5, the edge cases and the chart
   description of `D∞*` in 5.1, and the examples, edge cases and general pullback of
@@ -584,7 +587,7 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | 9.1, 9.5 | `AlgebraicCurves` Layer 12 | the regular projective model and the anti-equivalence | prose milestones of that roadmap; **this roadmap never analytifies a scheme** — Layer 9.6 works with places, so only the place set and its `(e,f)` data are consumed, never a scheme-theoretic fiber |
 | 12.7, 13.1 | Tau Ceti | free profinite and free pro-`p` groups, the maximal pro-`p` quotient, and the maximal pro-`ℓ` quotient of `ẑ`, as `ProfiniteProPGroups` Layers 3 and 4 specify them | exact declarations: `TauCeti.freeProfiniteGroup`, `TauCeti.freeProfiniteGroup.of`, `TauCeti.freeProP`, `TauCeti.freeProP.of`, `TauCeti.freeProP.lift`, `TauCeti.proPKernel`, `TauCeti.map_proPKernel_eq`, `TauCeti.maximalProPQuotient`, `TauCeti.zHat.maximalProPQuotientEquivPadicInt`; this roadmap exports no aliases or copies. |
 | 12.1–12.3 | `ProfiniteArithmetic`, the generic successor of `ProfiniteProPGroups` | the ring structure on Tau Ceti's `TauCeti.zHat`, the `ẑ`-power `x ^ᶻ a = TauCeti.zHat.lift x a` with its `ℤ_ℓ` comparison, and the continuous outer-automorphism carrier | implemented in Tau Ceti: the projections `TauCeti.zHat.toZMod` at positive moduli `n : ℕ+`, their compatibility `TauCeti.zHat.castHom_comp_toZMod`, the assembly `TauCeti.zHat.ringLift`, and the powers `TauCeti.zHat.lift`; these are generic group theory, not Belyi mathematics, and no alias or copy is exported here. |
-| 1.6, 14.1, 14.3, 14.5, 14.6 | `PolynomialGaloisGroupsPartIII` Layer 1.3 | the same reference family and label predicate extended through degree `11`, with one proved generator row per conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to `11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5` unchanged | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`, extended in place; degrees `6` to `11` are a prose milestone of that roadmap |
+| 1.6, 14.1, 14.3, 14.5, 14.6 | `PolynomialGaloisGroupsPartIII` Layer 1.3 | the same reference family and label predicate extended through degree `11`, with one proved generator row per conjugacy class of transitive subgroups (the counts are `16, 7, 50, 34, 45, 8` in degrees `6` to `11`), completeness of the list up to conjugacy in `S_n`, and the values in degrees `1` to `5` unchanged | `TauCeti.numTransitiveGroups`, `TauCeti.TransitiveGroupIndex`, `TauCeti.referenceSubgroup`, `TauCeti.TransitiveGroupLabel`, extended in place; degrees `6` to `11` are a prose milestone of that roadmap, of which Tau Ceti revision `f98bd9c3c208` has the sixteen degree-`6` rows (`numTransitiveGroups 6 = 16`) but not the classification up to conjugacy by them |
 
 Every row naming a Tau Ceti declaration, and every *Tau Ceti:* line of a milestone, names
 declarations that exist at Tau Ceti revision `2fd255d997f4`, with Mathlib revision
@@ -1026,7 +1029,10 @@ Layer 1.3 for degrees `6` to `11`.
 
 *Tau Ceti:* `TauCeti.PassportLabel`, `TauCeti.PassportSpec.HasLabel` and
 `hasLabel_conjugate_iff` implement these semantics in degrees `1` to `5`. The degrees `6` to
-`11` remain; they rest on PolynomialGaloisGroupsPartIII Layer 1.3.
+`11` remain; they rest on PolynomialGaloisGroupsPartIII Layer 1.3. At Tau Ceti revision
+`f98bd9c3c208` the same declarations apply in degree `6`, where `numTransitiveGroups 6 = 16`,
+and only the classification up to conjugacy by those sixteen rows and the degrees `7` to `11`
+rest on that layer.
 
 ### Layer 2: dessins as finite bipartite ribbon graphs
 
@@ -5678,7 +5684,7 @@ to a prerequisite line that contradicts this section makes the section wrong.
 - **Track A (finite mathematics):** a chain, `Layer 0 → Layer 1 → Layer 2 → Layer 3 →
   Layer 4`. ⚠ Layers 2, 3 and 4 are **not** mutually independent: 3.1 needs 1.1, 1.2 and
   1.4, and 3.5 needs 2.6's branch-point action to state the one-representative-per-orbit
-  comparison with the database; 4.3 needs 3.1 for the finite decision procedure it reuses. Startable immediately; everything elaborates against the pin plus the two
+  comparison with the database; 4.3 needs 3.1 for the finite decision procedure it reuses. Startable immediately; everything elaborates against the pin plus the three
   finite-supplier roadmaps.
 - **Track B (geometry):** Layer 5 → Layer 6 → Layer 7 → Layer 8 → Layer 9 → Layer 10 →
   Layer 11. It imports from Track A at exactly five places:
