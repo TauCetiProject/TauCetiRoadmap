@@ -560,6 +560,94 @@ expansion of that sketch. They do not turn the cited in-preparation complete
 proof into an independently verified source. Both initial-existence branches
 retain their exact hypotheses and open suppliers.
 
+### 2.1d Direct S-law cutoff in the unit-circle translation subcase
+
+Retain the general nonunitary Wronskian/Sturm route of §2.1a. This alternate
+route assumes semisimple T with unit-circle eigenvalues in the specified
+basis, but neither a unitary S nor an invariant Hermitian form. Take
+`T=diag(exp(2πi r_j))`, with real `0≤r_j<1`, and integral weight k.
+Require the actual complete Laurent expansions and coefficient extraction
+on every positive-height line in this periodic gauge. These are the
+QSeries/VectorValuedModularFunctions expansion inputs, not finite fitted
+series. Set the induced matrix infinity norm and positive constants
+
+```
+A_k=max(2^k,(sqrt(2))^k),    σ_k=A_k |ρ(S)⁻¹|∞,
+L_S=max(0,1+ceil(log(σ_k/(1−exp(−π)))/π)).
+```
+
+The powers are integer powers of positive real numbers, including k<0;
+L_S is a nonnegative integer. Since d>0 and ρ(S) is invertible, σ_k>0.
+The ceiling implies the strict inequality
+`σ_k exp(−πL_S)/(1−exp(−π))<1`. This cutoff is sufficient, not minimal.
+
+**Direct vanishing statement.** If an actual F has every physical integer
+coefficient a_j(ℓ)=0 for ℓ<L_S, so
+`F_j(τ)=Σ_(ℓ≥L_S) a_j(ℓ)exp(2πi(ℓ+r_j)τ)`, then F=0.
+There is no prior bound on F's horocycle supremum. Define
+`M=max_(|x|≤1/2)|F(x+i/2)|∞`, finite by compactness and continuity.
+Periodic-gauge coefficient extraction gives
+`|a_j(ℓ)|≤M exp(π(ℓ+r_j))`. At every height h≥1 the complete series
+therefore has norm at most
+`M exp(−πL_S)/(1−exp(−π))`, by exact geometric summation;
+L_S≥0 and r_j≥0 give monotonicity in h and the uniform component bound.
+
+For τ=x+i/2, |x|≤1/2, one has Im(−1/τ)≥1 and
+`1/2≤|τ|≤1/sqrt(2)`. Hence `|τ^(−k)|≤A_k` for every integer k,
+including negative k. The exact S law is
+`F(τ)=τ^(−k)ρ(S)⁻¹F(−1/τ)`. Taking the supremum gives
+`M≤σ_k exp(−πL_S)/(1−exp(−π)) M`, so M=0.
+The holomorphic identity theorem on connected ℍ gives F=0. The proof uses
+only exact automorphy, complete series and induced row-sum norms; it uses
+no finite collocation minor, scalar determinant, Sturm theorem or index formula.
+
+**Kernel and chosen-exponent bounds.** Write the specified η=r+g,
+with g∈ℤ^d, and define natural numbers
+`b_j^S=max(0,L_S−g_j−1)`, `D_S=Σ_j b_j^S`.
+On ker P_η the same actual finite map of §2.1c,
+`F↦(a^η_F,j(n):1≤n≤b_j^S)`, is injective: vanishing of that key,
+together with the kernel's zero coefficients at n≤0, kills all physical
+indices ℓ<L_S in every row. Thus `dim ker P_η≤D_S` without finite
+dimensionality of the ambient weak-form space. The minus one is required
+by the inclusive principal-part convention. If b_j^S=0, that row already
+vanishes at every physical index below L_S without a selected coordinate.
+
+Given the independently supplied surjectivity of P_η, §§2.1b–2.1c then
+produce a bijective exponent Λ=η+u with u∈ℕ^d and
+`Σ_j u_j=dim ker P_η≤D_S`; in particular 0≤u_j≤D_S.
+At every intermediate η+u, the new b_j^S values are no larger than the
+initial ones. A nonzero old-kernel vector is detected in this finite block,
+so its first positive degree across all components is at most max_j b_j^S.
+This bounds the degree used to expose a nonzero degree-one coefficient
+by J multiplication. Every shift still requires the actual nonzero
+coefficient condition of §2.1b; merely searching the integer box does not
+prove any of its points bijective.
+
+These are explicit conditional cutoff, kernel-dimension and shift-box
+targets. They do not furnish an effective initial frame or a numerical
+algorithm for constructing exact actual kernel vectors. They bound shifts
+from this supplied surjective η, not arbitrary logarithm choices or the
+pole orders of all weak forms. General non-unit-circle T remains covered
+by §§1.2a–1.2d and 2.1a–2.1c; its scope is not replaced by this subcase.
+Native gauge/series/norm/identity-theorem assembly remains unproved.
+
+*Needs:* §1.1 actual Laurent/gauge linearity, §§2.1b–2.1c and an initial
+surjectivity provider only for the chosen-exponent conclusion;
+VectorValuedModularFunctions §§1.1,2.1 and QSeries §§8.1,8.4a;
+CertifiedFourierApproximation §1.1's pointwise coefficient bound and exact
+period-origin/real-shift adapter, complete-series geometric summation,
+complex exponential modulus, induced matrix norm and holomorphic identity
+theorem. This is the elementary deduction displayed here, not an additional
+theorem attributed to Gannon. It has no dependence on
+CertifiedModularFunctionComputation and introduces no reverse DAG edge.
+
+**Controls.** The scalar constant 1 at weight zero fails the low-coefficient
+vanishing premise. A strict contraction, rather than equality at one, is
+necessary. Δ at weight12 is detected in the finite key when η=0; it is
+not removed merely because its constant coefficient vanishes. Empty keys
+force zero kernels only after the exact cutoff inequality and gauge zeros
+have been proved. Negative k uses max(2^k,(sqrt(2))^k), not 2^k alone.
+
 ### 2.2 Basis and free C[J]-module from chosen bijectivity
 
 The corresponding native headline is `polynomial_fundamental_basis`.
