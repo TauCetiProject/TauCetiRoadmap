@@ -553,12 +553,12 @@ actual scalar-J closure, exact Laurent leading terms and analytic coefficient
 separation; finite-dimensional induction and integer-gauge transport.
 These are additional proof targets, not completed native theorems.
 
-*Source qualification:* Gannon2013 Theorem3.2 and the p.12 sketch motivate
+*Source qualification:* Gannon2013 Theorem 3.2 and the p.12 sketch motivate
 this construction. The displayed six-term sequence, global first-positive
 degree and explicit finite-kernel coefficient map are the roadmap's own
 expansion of that sketch. They do not turn the cited in-preparation complete
 proof into an independently verified source. Both initial-existence branches
-retain their exact hypotheses and open suppliers.
+retain their exact hypotheses and separately specified supplier contracts.
 
 ### 2.1d Direct S-law cutoff in the unit-circle translation subcase
 
@@ -701,7 +701,9 @@ basis F_i, i∈Fin d, of weights k_i, for this actual graded module.
 The exponent is fixed, not chosen anew by weight or by each form.
 
 This application goes beyond Definition 3.8's single-interval normalization
-of L. Use Proposition 3.2's actual central-adapted extension V_(0,L)(ρ),
+of L. Use Proposition 3.2's extension V_(0,L)(ρ), with L commuting
+with ρ(−I). This is a condition added here: the proposition's statement
+does not impose it, but its central gluing compatibility uses it. Then use
 Proposition 3.3's fixed-L weight tensoring, and the general vector-bundle
 splitting of Theorem 4.7 via GAGA on P(4,6). Remark 5.6 explicitly extends
 the free-module argument to every such constructed bundle. Thus different
