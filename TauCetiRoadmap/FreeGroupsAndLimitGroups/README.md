@@ -237,11 +237,11 @@ The public interface should expose the following results:
 - The rose with one petal (one vertex, edges `e` and `rev e`, a loop) is connected but not a tree: the path `[e]` is a reduced closed path. A definition of graphs that drops loops (for instance through Mathlib's `SimpleGraph`) would call it a tree.
 - The segment (vertices 0, 1; edges `e: 0→1` and `rev e`) is a tree and the unique reduced path from 0 to 1 is `[e]`.
 - One vertex and no edges is connected and a tree, in both representations.
-- With `V = E = Empty`, preconnectivity holds vacuously, but connectedness and the tree predicate are false; the underlying Graph is also not connected and has no components.
+- With `V = E = Empty`, preconnectivity holds vacuously, but connectedness and the tree predicate are false; the underlying Graph is also not connected and has no components, checked in §2.1a.
 - Two vertices joined by two edge pairs `e`, `f` is not a tree (`[e, rev f]` is a reduced closed path): multiple edges are allowed and detected.
 - Under the quiver of §2.1, Mathlib's `Quiver.reverse` of the arrow `e` is `rev e`.
 - A one-loop rose has one underlying loop and two Serre darts; the paths `[e]` and `[rev e]` have the same forgotten walk but represent opposite generators in §2.2.
-- The graph of two isolated vertices is neither preconnected nor connected, and has two components in both representations; a connectedness hypothesis cannot be inferred from the presence of a basepoint.
+- The graph of two isolated vertices is neither preconnected nor connected, and has two components in both representations, checked in §2.1a; a connectedness hypothesis cannot be inferred from the presence of a basepoint.
 
 The one-vertex graph with one pair of loop edges `{e, ē}` (the rose with one petal) is connected and not a tree. The segment with two vertices and one edge pair is a tree.
 

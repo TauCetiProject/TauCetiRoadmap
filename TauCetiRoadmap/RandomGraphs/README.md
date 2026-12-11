@@ -530,8 +530,8 @@ Give explicit finite graph embeddings, including complete, empty, path and cycle
 ### Dependencies
 
 Layers 0–3; Tau Ceti's `SimpleGraph.HasExtensionProperty`, `TauCeti.radoGraph` and their API from
-the InfinitaryLogic random-graph worked example. Layers 5–10 use the extension predicates, the
-extension sentences and the Rado graph.
+the InfinitaryLogic random-graph worked example. The extension predicates, the extension
+sentences and the Rado graph are used by Layers 5–10.
 
 ## Layer 5 — Finite rank, Rado theory and elimination
 
@@ -1008,7 +1008,7 @@ independence, and the rank agreement of 5.1.
 ### Dependencies
 
 Layers 5–6; Mathlib's `measure_limsup_atTop_eq_zero`; Tau Ceti's `SimpleGraph.restrictFin`.
-Layers 8–9 use the finite laws and the joint statements.
+The finite laws and the joint statements are used by Layers 8–9.
 
 ## Layer 8 — Rooted laws and asymptotic graph examples
 
@@ -1285,7 +1285,7 @@ space) and the target Hausdorff, since the marginals determine the law.
 
 Layers 0 and 4–7; DenseGraphLimits for the samplers, their consistency, sampling convergence and
 mixtures, including `mixtureExchangeableLawEquiv`; Exchangeability for the ergodic array theory and
-the de Finetti correspondence `deFinettiEquiv`. Layers 10–11 use the infinite laws.
+the de Finetti correspondence `deFinettiEquiv`. The infinite laws are used by Layers 10–11.
 
 ## Layer 10 — Infinitary distinctions with actual sentences
 

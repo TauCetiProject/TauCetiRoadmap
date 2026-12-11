@@ -2952,106 +2952,9 @@ Layers 0, 6; the native homogeneous quotient sheaf, coinvariants and pinned Mats
 the supplier contracts.
 
 ## Layer 7: structure theory
-§7.1 (Borel subgroups and maximal tori) and §7.2 (the root datum and Weyl group) are first in
-the build order, although they are printed after the items that use them: Layer 7C's unipotent
-factors are built on them. The parabolic and Bruhat items below use them, and
+Layer 7C's unipotent factors are built on §7.1 (Borel subgroups and maximal tori) and §7.2 (the
+root datum and Weyl group). The parabolic and Bruhat items, §§7.3–7.4, use them, and
 the Bruhat item also uses Layer 7C's cell coordinates.
-- **Parabolic subgroup schemes and Levi decompositions.** For a connected smooth
-  affine reductive group of finite type over a field `k`, its parabolic `k`-subgroups `P` are
-  the pinned `TauCeti.HopfIdeal.IsParabolic` (`Parabolic/Basic.lean`): the smooth closed
-  subgroups whose base change to `k̄` contains a Borel subgroup, with
-  `TauCeti.HopfIdeal.IsParabolicOverAlgClosed` the geometric form; the library supplies that
-  Borel subgroups are parabolic, that a smooth closed subgroup containing a parabolic is
-  parabolic, invariance under conjugation by rational points, and over `k̄` that every
-  parabolic has a conjugate containing a prescribed Borel
-  (`TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_exists_conjugate_le`). Prove the
-  completeness characterization: a smooth closed subgroup `P` is parabolic exactly when `G/P`
-  is complete (Milne, Definition 17.15 and Theorem 17.16, p. 356), with `G/P` the quotient
-  sheaf of Layer 3, represented by a separated scheme for every closed subgroup of the smooth
-  affine `G` (Milne, Theorem 7.18, p. 143), as for `G/B` in §7.1; define the Levi complements of
-  `P` (Conrad–Feng, Definition H.1.1, p. 238). Prove that the geometric unipotent
-  radical of `P` descends to a smooth connected `k`-split normal subgroup `U`, the
-  `k`-unipotent radical cut out by the pinned
-  `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal` of `O(P)`,
-  and that a reductive `k`-subgroup `L` exists with `P=L⋉U` (Conrad–Feng, §H.1, p. 238). In
-  the form of Layer 6A's complement, this headline,
-  `StructureAcceptance.exists_levi_complement_of_isParabolic`, reads: `U` is the `k`-unipotent
-  radical of `P`, and there is a Hopf ideal `J` of `O(P)` such that the composite
-  `O(P)^U → O(P) → O(P)/J = O(L)` of the inclusion of the right coinvariants of its defining
-  ideal with the quotient map is bijective, that is, `L = V(J)` maps isomorphically onto
-  `P/U`; for `P = G` the radical is trivial and `J = 0`, and for the Borel `B = T ⋉ U` of
-  `GL₂` over any field `O(B)^U = k[a^{±1}, d^{±1}]` and `J` cuts out `T`. Prove that conjugation
-  by `U(k)` acts simply transitively on the Levi `k`-subgroups of this fixed `P`, and that
-  every maximal `k`-torus of `P` lies in exactly one of them (Conrad–Feng,
-  Proposition 12.3.1, p. 127). For the dynamic Levi subgroups of a fixed cocharacter, freeness of
-  the conjugation action of the rational points of `U_G(λ)` is the pinned
-  `BialgHom.injOn_conjugate_leviDefiningHopfIdeal`, and the identification of the fppf quotient
-  `P_G(λ)/U_G(λ)` with `Z_G(λ)` is the pinned `BialgHom.parabolicLeviFppfQuotientIso` (supplier
-  contracts); the target is transitivity on all Levi `k`-subgroups and the comparison of the
-  dynamic subgroups with `TauCeti.HopfIdeal.IsParabolic` below.
-  These targets hold over every field; they include the algebraically closed case. Prove that
-  the quotient projection `P → P/U`, the splitting `P/U ≅ L` and the multiplication
-  isomorphism `U ⋊ L → P` with its inverse are compatible with field extension and with
-  conjugation by rational points. The characteristic-zero Levi theorem of Layer 6A is not used
-  for these arbitrary-field statements.
-  Representability, smoothness and the multiplication isomorphism `U_G(λ) × Z_G(λ) → P_G(λ)` of
-  the dynamic subgroups of a cocharacter `λ` (Conrad, Reductive Group Schemes, Theorem 4.1.7,
-  p. 112) are pinned and consumed: `TauCeti.Cocharacter.parabolicDefiningHopfIdeal`,
-  `BialgHom.unipotentDefiningHopfIdeal`, `TauCeti.Cocharacter.leviDefiningHopfIdeal`, the three
-  `BialgHom.smoothCommHopfAlgProperty_quotient_*DefiningHopfIdeal` theorems and
-  `BialgHom.parabolicCoordinateAlgEquiv` (supplier contracts). Prove the cocharacter description:
-  for connected reductive `G` and a cocharacter `λ`, the Hopf ideal of `P_G(λ)` satisfies
-  `TauCeti.HopfIdeal.IsParabolic`, that of `U_G(λ)` cuts out its `k`-unipotent radical and that of
-  `Z_G(λ)` a Levi complement, and every parabolic `k`-subgroup is `P_G(λ)` for some `λ` over `k`
-  (Conrad–Feng,
-  [*Reductive Groups over Fields*](https://math.stanford.edu/~conrad/249BW16Page/handouts/AMSalggroups2.pdf),
-  Example H.1.2, p. 238, which recalls from the end of §6.3 that every parabolic `k`-subgroup is
-  some `P_G(λ)`; Proposition 12.3.1, p. 127).
-  Layer 7b owns the additional finite-field intersection, transporter, and rational-point
-  comparisons; its common-Levi statements take the specified `F`-stable complement as input.
-  *Needs:* §7.1's Borel theory; the pinned parabolic predicate; Layer 5's unipotent
-  radicals; Layer 4's cocharacters and tori; Tau Ceti's dynamic point subgroups.
-- **Bruhat decomposition.** Let `G` be a connected reductive group over a field `k`, `T` a split
-  maximal torus and `B ⊇ T` a Borel subgroup, with `N = N_G(T)` the scheme normalizer and
-  `S` the reflections in the simple roots of the base determined by `B`. Prove that
-  `(G(k), B(k), N(k), S)` is a Tits system (Milne, Example 21.47, p. 439, and
-  Proposition 21.75, p. 448), in the native `TauCeti.TitsSystem`. The headline
-  `StructureAcceptance.exists_titsSystem_of_isBorel` states this with `T` presented by a
-  surjective bialgebra map `π : O(G) → k[X]` whose kernel is a maximal torus, `B` given by
-  `TauCeti.HopfIdeal.IsBorel` with `I ≤ ker π`, `subgroupB` the rational points of `B`
-  (`TauCeti.CommHopfAlgCat.quotientPointsSubgroup`) and `subgroupN` the rational points of the
-  scheme normalizer (`BialgHom.normalizerPoints`). The Bruhat decomposition
-  `G(k) = ⨆_{w∈W} B(k) w B(k)` and the double-coset identification `B(k)\G(k)/B(k) ≃ W` follow
-  from the pinned `TauCeti.TitsSystem.existsUnique_mem_bruhatCell` (Milne, Theorem 21.45, p. 438)
-  and are not restated; prove that the Weyl quotient `N(k)/T(k)` is the Weyl group of the root
-  datum of `(G, T)`, and that over an algebraically closed field `N(k)` is the normalizer of
-  `T(k)` in `G(k)`, since `T(k)` is dense in `T`. The pinned `TauCeti.glTitsSystem`, with `N` the
-  normalizer of the rational diagonal torus, and `TauCeti.slTitsSystem`, with `N` the
-  determinant-one monomial matrices, are its `GLₙ₊₁` and `SLₙ₊₁` cases over a field with
-  nontrivial unit group; in both `N` is the group of rational points of the scheme normalizer.
-  The scheme-theoretic cells `B w B` and the cellular decomposition of `G/B` are Layer 7C's
-  (Milne, §21.h, p. 446, and Theorem 21.73, p. 447). Keep the **dynamic** approach to parabolics/Levi/unipotent radical as a
-  route that avoids full root data, useful for consumers that require only a BN-pair.
-  *Needs:* §§7.1–7.2's Borel and root-datum targets; Layer 7C's ordered root coordinates for the
-  cells; the pinned Tits systems, normalizer points and Borel predicate (supplier contracts).
-
-  **Checks.**
-  - Over `𝔽₂`, the diagonal torus `T` of `GL₂` has `T(𝔽₂) = 1`, so the normalizer of `T(𝔽₂)` in
-    `GL₂(𝔽₂) ≅ S₃` is the whole group and `B(𝔽₂) = {[[1,b],[0,1]]}`, of order two, is not normal
-    in it: the abstract normalizer fails axiom (T1). The scheme normalizer has `N(𝔽₂)` the two
-    monomial matrices, `B(𝔽₂) ∩ N(𝔽₂) = 1`, `W` of order two, and `6 = |B| + |BsB| = 2 + 4`.
-  - For `G = T = B = 𝔾_m`, `N = G`, the Weyl quotient is trivial and `S` is empty: the Tits system
-    has one cell.
-  - Over `𝔽₃` the rational diagonal torus of `SL₂` is the centre `{±1}`, whose normalizer is all of
-    `SL₂(𝔽₃)`, of order 24, while `N(𝔽₃)` is the four determinant-one monomial matrices
-    `diag(a, a⁻¹)` and `[[0, b], [−b⁻¹, 0]]`; with `B(𝔽₃)` of order 6, `B ∩ N = T(𝔽₃)` of order 2
-    and `24 = |B| + |BsB| = 6 + 18`.
-  - Over an algebraically closed field, with `B` upper triangular in `GL₂` and `T` the
-    conjugate of the diagonal torus by `g = [[1,0],[1,1]]`, so `T ⊄ B`, the intersection
-    `B(k) ∩ N_G(T)(k)` is the scalars times `⟨[[−1,1],[0,1]]⟩`, which conjugation by
-    `g·diag(a,d)·g⁻¹` with `a ≠ ±d` does not preserve: containment `T ⊆ B` is needed.
-  - For the constant group `ℤ/3`, which is not connected, `B = T = 1` and the Weyl quotient
-    `ℤ/3` is not generated by involutions: connectedness, part of reductivity, is needed.
 
 ### 7.1 Borel subgroups and maximal tori
 
@@ -3117,6 +3020,108 @@ one (Conrad–Feng, §§12.1–12.3).
 *Needs:* §7.1's Borel subgroups and maximal tori; Layer 2's adjoint representation and Layer 4's torus weights;
 Tau Ceti's finite root-system API and Weyl Coxeter presentation (supplier contracts); Mathlib's `RootPairing`.
 
+### 7.3 Parabolic subgroup schemes and Levi decompositions
+
+- **Parabolic subgroup schemes and Levi decompositions.** For a connected smooth
+  affine reductive group of finite type over a field `k`, its parabolic `k`-subgroups `P` are
+  the pinned `TauCeti.HopfIdeal.IsParabolic` (`Parabolic/Basic.lean`): the smooth closed
+  subgroups whose base change to `k̄` contains a Borel subgroup, with
+  `TauCeti.HopfIdeal.IsParabolicOverAlgClosed` the geometric form; the library supplies that
+  Borel subgroups are parabolic, that a smooth closed subgroup containing a parabolic is
+  parabolic, invariance under conjugation by rational points, and over `k̄` that every
+  parabolic has a conjugate containing a prescribed Borel
+  (`TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_exists_conjugate_le`). Prove the
+  completeness characterization: a smooth closed subgroup `P` is parabolic exactly when `G/P`
+  is complete (Milne, Definition 17.15 and Theorem 17.16, p. 356), with `G/P` the quotient
+  sheaf of Layer 3, represented by a separated scheme for every closed subgroup of the smooth
+  affine `G` (Milne, Theorem 7.18, p. 143), as for `G/B` in §7.1; define the Levi complements of
+  `P` (Conrad–Feng, Definition H.1.1, p. 238). Prove that the geometric unipotent
+  radical of `P` descends to a smooth connected `k`-split normal subgroup `U`, the
+  `k`-unipotent radical cut out by the pinned
+  `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal` of `O(P)`,
+  and that a reductive `k`-subgroup `L` exists with `P=L⋉U` (Conrad–Feng, §H.1, p. 238). In
+  the form of Layer 6A's complement, this headline,
+  `StructureAcceptance.exists_levi_complement_of_isParabolic`, reads: `U` is the `k`-unipotent
+  radical of `P`, and there is a Hopf ideal `J` of `O(P)` such that the composite
+  `O(P)^U → O(P) → O(P)/J = O(L)` of the inclusion of the right coinvariants of its defining
+  ideal with the quotient map is bijective, that is, `L = V(J)` maps isomorphically onto
+  `P/U`; for `P = G` the radical is trivial and `J = 0`, and for the Borel `B = T ⋉ U` of
+  `GL₂` over any field `O(B)^U = k[a^{±1}, d^{±1}]` and `J` cuts out `T`. Prove that conjugation
+  by `U(k)` acts simply transitively on the Levi `k`-subgroups of this fixed `P`, and that
+  every maximal `k`-torus of `P` lies in exactly one of them (Conrad–Feng,
+  Proposition 12.3.1, p. 127). For the dynamic Levi subgroups of a fixed cocharacter, freeness of
+  the conjugation action of the rational points of `U_G(λ)` is the pinned
+  `BialgHom.injOn_conjugate_leviDefiningHopfIdeal`, and the identification of the fppf quotient
+  `P_G(λ)/U_G(λ)` with `Z_G(λ)` is the pinned `BialgHom.parabolicLeviFppfQuotientIso` (supplier
+  contracts); the target is transitivity on all Levi `k`-subgroups and the comparison of the
+  dynamic subgroups with `TauCeti.HopfIdeal.IsParabolic` below.
+  These targets hold over every field; they include the algebraically closed case. Prove that
+  the quotient projection `P → P/U`, the splitting `P/U ≅ L` and the multiplication
+  isomorphism `U ⋊ L → P` with its inverse are compatible with field extension and with
+  conjugation by rational points. The characteristic-zero Levi theorem of Layer 6A is not used
+  for these arbitrary-field statements.
+  Representability, smoothness and the multiplication isomorphism `U_G(λ) × Z_G(λ) → P_G(λ)` of
+  the dynamic subgroups of a cocharacter `λ` (Conrad, Reductive Group Schemes, Theorem 4.1.7,
+  p. 112) are pinned and consumed: `TauCeti.Cocharacter.parabolicDefiningHopfIdeal`,
+  `BialgHom.unipotentDefiningHopfIdeal`, `TauCeti.Cocharacter.leviDefiningHopfIdeal`, the three
+  `BialgHom.smoothCommHopfAlgProperty_quotient_*DefiningHopfIdeal` theorems and
+  `BialgHom.parabolicCoordinateAlgEquiv` (supplier contracts). Prove the cocharacter description:
+  for connected reductive `G` and a cocharacter `λ`, the Hopf ideal of `P_G(λ)` satisfies
+  `TauCeti.HopfIdeal.IsParabolic`, that of `U_G(λ)` cuts out its `k`-unipotent radical and that of
+  `Z_G(λ)` a Levi complement, and every parabolic `k`-subgroup is `P_G(λ)` for some `λ` over `k`
+  (Conrad–Feng,
+  [*Reductive Groups over Fields*](https://math.stanford.edu/~conrad/249BW16Page/handouts/AMSalggroups2.pdf),
+  Example H.1.2, p. 238, which recalls from the end of §6.3 that every parabolic `k`-subgroup is
+  some `P_G(λ)`; Proposition 12.3.1, p. 127).
+  Layer 7b owns the additional finite-field intersection, transporter, and rational-point
+  comparisons; its common-Levi statements take the specified `F`-stable complement as input.
+  *Needs:* §7.1's Borel theory; the pinned parabolic predicate; Layer 5's unipotent
+  radicals; Layer 4's cocharacters and tori; Tau Ceti's dynamic point subgroups.
+
+### 7.4 Bruhat decomposition
+
+- **Bruhat decomposition.** Let `G` be a connected reductive group over a field `k`, `T` a split
+  maximal torus and `B ⊇ T` a Borel subgroup, with `N = N_G(T)` the scheme normalizer and
+  `S` the reflections in the simple roots of the base determined by `B`. Prove that
+  `(G(k), B(k), N(k), S)` is a Tits system (Milne, Example 21.47, p. 439, and
+  Proposition 21.75, p. 448), in the native `TauCeti.TitsSystem`. The headline
+  `StructureAcceptance.exists_titsSystem_of_isBorel` states this with `T` presented by a
+  surjective bialgebra map `π : O(G) → k[X]` whose kernel is a maximal torus, `B` given by
+  `TauCeti.HopfIdeal.IsBorel` with `I ≤ ker π`, `subgroupB` the rational points of `B`
+  (`TauCeti.CommHopfAlgCat.quotientPointsSubgroup`) and `subgroupN` the rational points of the
+  scheme normalizer (`BialgHom.normalizerPoints`). The Bruhat decomposition
+  `G(k) = ⨆_{w∈W} B(k) w B(k)` and the double-coset identification `B(k)\G(k)/B(k) ≃ W` follow
+  from the pinned `TauCeti.TitsSystem.existsUnique_mem_bruhatCell` (Milne, Theorem 21.45, p. 438)
+  and are not restated; prove that the Weyl quotient `N(k)/T(k)` is the Weyl group of the root
+  datum of `(G, T)`, and that over an algebraically closed field `N(k)` is the normalizer of
+  `T(k)` in `G(k)`, since `T(k)` is dense in `T`. The pinned `TauCeti.glTitsSystem`, with `N` the
+  normalizer of the rational diagonal torus, and `TauCeti.slTitsSystem`, with `N` the
+  determinant-one monomial matrices, are its `GLₙ₊₁` and `SLₙ₊₁` cases over a field with
+  nontrivial unit group; in both `N` is the group of rational points of the scheme normalizer.
+  The scheme-theoretic cells `B w B` and the cellular decomposition of `G/B` are Layer 7C's
+  (Milne, §21.h, p. 446, and Theorem 21.73, p. 447). Keep the **dynamic** approach to parabolics/Levi/unipotent radical as a
+  route that avoids full root data, useful for consumers that require only a BN-pair.
+  *Needs:* §§7.1–7.2's Borel and root-datum targets; Layer 7C's ordered root coordinates for the
+  cells; the pinned Tits systems, normalizer points and Borel predicate (supplier contracts).
+
+  **Checks.**
+  - Over `𝔽₂`, the diagonal torus `T` of `GL₂` has `T(𝔽₂) = 1`, so the normalizer of `T(𝔽₂)` in
+    `GL₂(𝔽₂) ≅ S₃` is the whole group and `B(𝔽₂) = {[[1,b],[0,1]]}`, of order two, is not normal
+    in it: the abstract normalizer fails axiom (T1). The scheme normalizer has `N(𝔽₂)` the two
+    monomial matrices, `B(𝔽₂) ∩ N(𝔽₂) = 1`, `W` of order two, and `6 = |B| + |BsB| = 2 + 4`.
+  - For `G = T = B = 𝔾_m`, `N = G`, the Weyl quotient is trivial and `S` is empty: the Tits system
+    has one cell.
+  - Over `𝔽₃` the rational diagonal torus of `SL₂` is the centre `{±1}`, whose normalizer is all of
+    `SL₂(𝔽₃)`, of order 24, while `N(𝔽₃)` is the four determinant-one monomial matrices
+    `diag(a, a⁻¹)` and `[[0, b], [−b⁻¹, 0]]`; with `B(𝔽₃)` of order 6, `B ∩ N = T(𝔽₃)` of order 2
+    and `24 = |B| + |BsB| = 6 + 18`.
+  - Over an algebraically closed field, with `B` upper triangular in `GL₂` and `T` the
+    conjugate of the diagonal torus by `g = [[1,0],[1,1]]`, so `T ⊄ B`, the intersection
+    `B(k) ∩ N_G(T)(k)` is the scalars times `⟨[[−1,1],[0,1]]⟩`, which conjugation by
+    `g·diag(a,d)·g⁻¹` with `a ≠ ±d` does not preserve: containment `T ⊆ B` is needed.
+  - For the constant group `ℤ/3`, which is not connected, `B = T = 1` and the Weyl quotient
+    `ℤ/3` is not generated by involutions: connectedness, part of reductivity, is needed.
+
 ### Examples
 
 **Checks.**
@@ -3171,8 +3176,8 @@ Tau Ceti's finite root-system API and Weyl Coxeter presentation (supplier contra
 ### Dependencies
 
 Layers 2, 3, 4 and 5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Tau Ceti's Tits systems, normalizer points and finite root-system API and Weyl Coxeter presentation (supplier contracts); Tau Ceti's Lie–Kolchin theorem and its Borel, reductive and dynamic interfaces; Mathlib's root pairings
-and Coxeter groups. §§7.1–7.2 need no other item of this layer; the parabolic and Bruhat items
-use them, and the Bruhat item uses Layer 7C for the ordered coordinates of the cells.
+and Coxeter groups. §§7.1–7.2 need no other item of this layer; the parabolic and Bruhat items,
+§§7.3–7.4, use them, and the Bruhat item uses Layer 7C for the ordered coordinates of the cells.
 
 ## Layer 7C: ordered unipotent factors and the contraction proof of Bruhat coordinates
 
@@ -4563,11 +4568,11 @@ Use the split data and pinnings of §§8.1–8.2 as the output specification.
   weight torus is the pinned `TauCeti.UniversalEnvelopingAlgebra.kostantToralGroupScheme`
   (supplier contracts). That, for a Chevalley system and a full admissible lattice whose weights
   generate `X`, it is a split reductive group scheme with root datum `Ψ` is the target of §9B.1.
-- **Base change** along `ℤ → k` for any commutative ring `k`, and, once §9B.1's charts have
-  extracted the pinning, the compatibility of the pinning with it.
-- **Root subgroup maps.** `x_α : 𝔾_a → G` for each root `α`, the Chevalley commutator
-  relations they satisfy, and, once §9B.1 has extracted the pinning, the equations pinning them
-  against it. Downstream
+- **Base change** along `ℤ → k` for any commutative ring `k`. The compatibility of the pinning
+  with it is a target of §9B.1, whose charts extract the pinning.
+- **Root subgroup maps.** `x_α : 𝔾_a → G` for each root `α` and the Chevalley commutator
+  relations they satisfy. The equations pinning them against the pinning are a target of §9B.1,
+  whose charts extract the pinning. Downstream
   work states its conventions against these, so they are part of the interface, not an
   implementation detail.
 
@@ -4694,7 +4699,9 @@ Over every field the points are generated by the root maps and the whole torus H
 simply connected semisimple points by the root maps alone, by the rank-one coroot formulas. No
 generation statement over every commutative ring, and no surjectivity of a central isogeny on
 the points over every field, follows; the adjoint A₁ test over ℚ with its nonsquare
-determinant class remains.
+determinant class remains. With the pinning extracted by the charts, prove the compatibility of
+the pinning with base change along `ℤ → k` for any commutative ring `k`, and the equations
+pinning the root subgroup maps `x_α` of §9B against the pinning.
 *Needs:* §9A's root strings and integral form; §9B.0's carrier and the pinned torsion-freeness;
 Layer 7's structure theory only after the charts.
 
@@ -5463,7 +5470,7 @@ uses §9B.9, and §9B precedes the distributions of §9C.
   are distinguished by their full lattices. *Needs:*
   Layer 7's root data; §§8.1–8.2's split data and pinnings; for the central kernels `D_S(M)`, the
   pinned `TauCeti.DiagonalizableGroup.groupScheme` and this layer's multiplicative-type theory
-  over `S` (below); §§9B, 9B.0, 9B.2 and 9B.3 for the split models over `ℤ`, their central quotients and pinned comparison; Tau Ceti's `TauCeti.existsUnique_dynkinType`,
+  over `S` (below); §§9B and 9B.0–9B.3 for the split models over `ℤ`, their central quotients and pinned comparison; Tau Ceti's `TauCeti.existsUnique_dynkinType`,
   `TauCeti.HasCartanType.of_base` and `TauCeti.nonempty_equiv_of_hasCartanType` for the
   Dynkin classification.
 - **Relative reductive groups over an arbitrary affine base.** For `S=Spec R`, `R`
