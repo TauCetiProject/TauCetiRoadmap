@@ -326,8 +326,7 @@ stalks of tensor products, and the oplax monoidal pullback with its laws.
 
 Prove that for a flat morphism of ringed spaces `(f, φ) : X → Y` the functor
 `SheafOfModules.pullback φ` is exact on all `𝒪_Y`-modules, not only between quasi-coherent sheaves
-(Stacks Project, Tag 02N4); for schemes this extends Tau Ceti's
-`Scheme.Hom.exact_map_pullback_of_flat`. Route: exactness of a sequence of module sheaves is
+(Stacks Project, Tag 02N4). Route: exactness of a sequence of module sheaves is
 checked on the underlying sheaves of abelian groups, since `SheafOfModules.toSheaf` is faithful and
 preserves finite limits and finite colimits (`CategoryTheory.ShortComplex.exact_map_iff_of_faithful`,
 `TauCeti.SheafOfModules.preservesFiniteColimits_toSheaf`), and there on stalks (Stacks Project,
@@ -337,6 +336,11 @@ at `f(x)`, which is exact. *Needs:* §1.1; Mathlib `SheafOfModules.pullback`,
 `SheafOfModules.toSheaf`, `CategoryTheory.ShortComplex.exact_map_iff_of_faithful`,
 `TopCat.Sheaf.exact_iff_stalkFunctor_map_exact`, `AlgebraicGeometry.Flat` for schemes; Tau Ceti
 `TauCeti.SheafOfModules.preservesFiniteColimits_toSheaf`.
+
+*In Tau Ceti:* `TauCeti.SheafOfModules.preservesHomology_pullback_of_flat`,
+`TauCeti.SheafOfModules.preservesFiniteLimits_pullback_of_flat`; for schemes
+`Scheme.Modules.preservesHomology_pullback_of_flat`,
+`Scheme.Modules.preservesFiniteLimits_pullback_of_flat`.
 
 **Checks.**
 - `f : Spec k[t]_(t) → 𝔸¹_k` the flat localization at the origin and `j_! 𝒪_U ↪ 𝒪` for
@@ -937,9 +941,10 @@ At Tau Ceti `2fd255d9`, besides the declarations listed under Scope and ownershi
   symmetry law `Scheme.Modules.pullback_map_braiding_hom_comp_δ`, the composition law
   `Scheme.Modules.pullback_comp_δ` and `Scheme.Modules.pullbackObjUnitIso_comp`, and locality of
   invertibility `Scheme.Modules.isIso_iff_of_isOpenCover`
-  (TauCeti/AlgebraicGeometry/Modules/Pullback/Basic.lean); exactness of flat pullback between
-  quasi-coherent sheaves `Scheme.Hom.exact_map_pullback_of_flat` and
-  `Scheme.Hom.preservesKernel_pullback_of_flat` (TauCeti/AlgebraicGeometry/Modules/Pullback/Flat.lean);
+  (TauCeti/AlgebraicGeometry/Modules/Pullback/Basic.lean); exactness of flat pullback on all
+  module sheaves `Scheme.Modules.preservesHomology_pullback_of_flat` and
+  `Scheme.Modules.preservesFiniteLimits_pullback_of_flat` (TauCeti/AlgebraicGeometry/Modules/Pullback/Flat.lean,
+  at Tau Ceti `f98bd9c3`);
 - module sheaves on a space: `TauCeti.SheafOfModules.ringCatSheaf`; the unit, tensor, symmetry and
   composition laws of the oplax monoidal pullback, `SheafOfModules.pullback_η`,
   `SheafOfModules.pullback_δ`, `SheafOfModules.pullback_map_braiding_hom_comp_δ`,
