@@ -2678,7 +2678,7 @@ Frobenius classes at closed points.
 - **[Spe]** S. Sperber, *Congruence properties of the hyper-Kloosterman sum*, Compositio Math. 40 (1980), 3–33.
 - **[AS]** A. Adolphson, S. Sperber, *Exponential sums and Newton polyhedra: cohomology and estimates*, Ann. of
   Math. 130 (1989), 367–406.
-- **[Wan93]** D. Wan, *Newton polygons of zeta functions and L functions*, Ann. of Math. 137 (1993), 247–293.
+- **[Wan93]** D. Wan, *Newton polygons of zeta functions and L functions*, Ann. of Math. 137 (1993), 249–293.
 - **[Wan04]** D. Wan, *Variation of p-adic Newton polygons for L-functions of exponential sums*, Asian J. Math. 8
   (2004).
 - **[VL]** V. Lafforgue, *Estimées pour les valuations p-adiques des valeurs propres des opérateurs de Hecke*,
