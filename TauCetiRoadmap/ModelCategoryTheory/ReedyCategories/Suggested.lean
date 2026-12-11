@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.ModelCategoryTheory.ModelCategories.Suggested
 
 /-!
 # Reedy categories and Reedy model structures: target signatures
@@ -13,17 +12,20 @@ strict case, for the two halves of dualizability, for the latching and matching 
 an object, written as a colimit and a limit over the non-invertible degree-increasing maps into,
 respectively the non-invertible degree-decreasing maps out of, that object (README §3.1.3, §3.2.1),
 and for the classes of maps whose relative latching maps are cofibrations, respectively whose
-relative matching maps are fibrations. Accessible model categories are `IsAccessibleModel` of Part
-ModelCategories (its §4.1.1).
+relative matching maps are fibrations. The hypothesis that a model category is accessible (Part
+ModelCategories §4.1.1) is written out: the category is locally presentable, and each of its two
+weak factorization systems has a functorial factorization whose middle-object functor is accessible.
 
 It states two of the roadmap's four headline theorems, each admitted with `sorry`: the Reedy model
 structure for a strict Reedy category (README §4.1.3) and the projective and injective Reedy model
 structures (README §6.1.3). Two are not stated. The cell presentation of a map of diagrams (README
-§3.3.1) needs weighted colimits by set-valued weights and their Leibniz tensors over the groupoids
-`G(n)` (README §2.1.1, §2.3.1), which neither Mathlib nor Tau Ceti has. The Reedy Quillen bifunctor
-theorem (README §6.2.2) needs the functor tensor product of a bifunctor as a bifunctor on diagram
-categories (README §2.1.1) and left Quillen bifunctors (Part ModelCategories §2.4.1), which neither
-library has.
+§3.3.1) needs the weighted colimit by set-valued weights as a bifunctor of weight and diagram, with
+its Leibniz tensors over the groupoids `G(n)` (README §2.1.1, §2.3.1), which neither Mathlib nor Tau
+Ceti has: Tau Ceti's `CategoryTheory.Functor.Elements.colimitWithWeight` is a functor of the weight
+alone, and its `mapWeightedColimit` supplies the maps along a map of weights and a map of diagrams
+from which README §2.1.1 assembles the bifunctor. The Reedy Quillen bifunctor theorem (README
+§6.2.2) needs the functor tensor product of a bifunctor as a bifunctor on diagram categories (README
+§2.1.1) and left Quillen bifunctors (Part ModelCategories §2.4.1), which neither library has.
 -/
 
 public section
@@ -156,8 +158,11 @@ theorem exists_reedy_modelCategory [ModelCategory A] {W₁ W₂ : MorphismProper
 which automorphisms act freely on degree-decreasing maps, the maps whose relative matching maps are
 fibrations and the levelwise weak equivalences are the fibrations and weak equivalences of a model
 structure. (README §6.1.3; Riehl, Cor. 8.6; Berger–Moerdijk, Thm 1.6.) -/
-theorem exists_projectiveReedy_modelCategory [ModelCategory A]
-    [ModelCategories.IsAccessibleModel.{w} A]
+theorem exists_projectiveReedy_modelCategory [ModelCategory A] [IsLocallyPresentable.{w} A]
+    (hcof : ∃ fd : (cofibrations A).FunctorialFactorizationData (trivialFibrations A),
+      fd.Z.IsAccessible.{w})
+    (htcof : ∃ fd : (trivialCofibrations A).FunctorialFactorizationData (fibrations A),
+      fd.Z.IsAccessible.{w})
     {W₁ W₂ : MorphismProperty J} [W₁.IsMultiplicative] [W₂.IsMultiplicative]
     {α : Type*} [LinearOrder α] [OrderBot α] [SuccOrder α] [WellFoundedLT α]
     (R : ReedyData W₁ W₂ α) (hD : ActsFreelyOnDecreasing W₁) :
@@ -171,8 +176,11 @@ theorem exists_projectiveReedy_modelCategory [ModelCategory A]
 which automorphisms act freely on degree-increasing maps, the maps whose relative latching maps are
 cofibrations and the levelwise weak equivalences are the cofibrations and weak equivalences of a
 model structure. (README §6.1.3; Riehl, Cor. 8.6.) -/
-theorem exists_injectiveReedy_modelCategory [ModelCategory A]
-    [ModelCategories.IsAccessibleModel.{w} A]
+theorem exists_injectiveReedy_modelCategory [ModelCategory A] [IsLocallyPresentable.{w} A]
+    (hcof : ∃ fd : (cofibrations A).FunctorialFactorizationData (trivialFibrations A),
+      fd.Z.IsAccessible.{w})
+    (htcof : ∃ fd : (trivialCofibrations A).FunctorialFactorizationData (fibrations A),
+      fd.Z.IsAccessible.{w})
     {W₁ W₂ : MorphismProperty J} [W₁.IsMultiplicative] [W₂.IsMultiplicative]
     {α : Type*} [LinearOrder α] [OrderBot α] [SuccOrder α] [WellFoundedLT α]
     (R : ReedyData W₁ W₂ α) (hD : ActsFreelyOnIncreasing W₂) :
