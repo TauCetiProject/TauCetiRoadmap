@@ -85,7 +85,7 @@ from that polynomial presentation. Extend each map degreewise to the
 completion only where the required coefficient is a finite sum. The
 coefficient inversion q↦q⁻¹,t↦t⁻¹ is a separate semilinear operation;
 the t-only inversion in J_μ[⋯;q,t⁻¹] fixes q and is distinct from it.
-It does not change the rule that a bracket fixes the outer F coefficients.
+Neither changes the rule that a bracket fixes the outer F coefficients.
 Exp[zX]=Σ_m z^m h_m[X] and Exp[−zX]=Σ_m(−z)^m e_m[X].
 These complete/elementary identities use SymmetricFunctions, with the
 explicit generator maps above. GHT Introduction (I.1), printed pp. 1–2,
