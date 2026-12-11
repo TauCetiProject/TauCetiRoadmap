@@ -491,7 +491,7 @@ for `j ≤ m`, then `q(t) = f(t) + o(t^{−m} e^{ct})`.
 
 Layers 1 and 3; Mathlib `Complex.Gamma`, the identity theorem, the Riemann–Lebesgue lemma
 `tendsto_integral_exp_inner_smul_cocompact`, and the unbounded-rectangle Cauchy theorems; Tau
-Ceti's `TauCeti/Analysis/Complex/LaplaceTransform.lean` (for 4.4).
+Ceti's `TauCeti/Analysis/LaplaceTransform/Truncated.lean` (for 4.4).
 
 ## Layer 5: Laplace's method and saddle points
 
@@ -1507,7 +1507,8 @@ consume them (see [Downstream consumers](#downstream-consumers)).
   phenomenon, hyperasymptotics and numerical acceleration.
 - Laplace integrals that converge only conditionally. DLMF assumes for 2.3.8 only that the
   integral converges for large `x`; here the Laplace integrals of Layers 3–5 are Lebesgue
-  integrals, as in Mathlib's `laplace` and `LaplaceConvergent`, so Watson's lemma (3.3, 4.2) and
+  integrals, as in the `laplace` and `LaplaceConvergent` of Mathlib pull request
+  [#40582](https://github.com/leanprover-community/mathlib4/pull/40582), so Watson's lemma (3.3, 4.2) and
   Laplace's method (5.2, 5.4) assume absolute convergence. The oscillatory integrals of 3.2 and
   Layer 6 are improper integrals under DLMF's own hypotheses.
 
@@ -1547,12 +1548,12 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   (`TauCeti.circleLaurentCoeff_eq_of_differentiable_on_annulus_off_countable`), the monomial
   value (`TauCeti.circleLaurentCoeff_sub_zpow_smul`), additivity (`TauCeti.circleLaurentCoeff_add`)
   and the Cauchy estimate (`TauCeti.norm_circleLaurentCoeff_le`). 13.6 uses it for `f_n`.
-- `TauCeti/Analysis/SpecialFunctions/Beta.lean` has Euler's second Beta integral
+- `TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean` has Euler's second Beta integral
   `TauCeti.integral_rpow_mul_one_add_rpow`:
   `∫₀^∞ t^{a−1}(1 + t)^{−(a+b)} dt = B(a, b)` for real `a, b > 0`. 9.1 extends it.
 - `TauCeti/Analysis/Asymptotics/` has general `IsBigO` and summation lemmas in the namespace
   `Asymptotics`; this roadmap adds to that namespace.
-- `TauCeti/Analysis/Complex/LaplaceTransform.lean` has, for `f : ℝ → ℂ` and the integrand
+- `TauCeti/Analysis/LaplaceTransform/Truncated.lean` has, for `f : ℝ → ℂ` and the integrand
   `f t * cexp (-z * t)`: `TauCeti.differentiable_intervalIntegral_mul_cexp_neg_mul` (each
   truncated transform `z ↦ ∫ t in a..b, f t * cexp (-z * t)` is entire for interval-integrable
   `f`), `TauCeti.integrableOn_mul_cexp_neg_mul` (integrability on `[0, ∞)` for bounded measurable
@@ -1589,9 +1590,9 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
 - **Mathlib pull request [#40582](https://github.com/leanprover-community/mathlib4/pull/40582)
   (Laplace transform)** defines
   `laplace f s = ∫ t, Complex.exp ((−s) * t) • f t ∂(volume.restrict (Ioi 0))` with
-  `LaplaceConvergent` and `HasLaplace`. The layers write Laplace integrals out in exactly this
-  shape, `∫ t in Ioi 0, cexp (−(z * t)) • q t`, so that adopting that API when it lands is a
-  rewrite by definition.
+  `LaplaceConvergent` and `HasLaplace`. The layers write Laplace integrals out as
+  `∫ t in Ioi 0, cexp (−(z * t)) • q t`, or with `*` for `•`, which is this shape up to `neg_mul`
+  and `smul_eq_mul`, so that adopting that API when it lands is a rewrite by those two lemmas.
 - Mathlib's `Mathlib/Tactic/ComputeAsymptotics/Multiseries/` (with pull request
   [#28291](https://github.com/leanprover-community/mathlib4/pull/28291)) implements real
   multiseries at `+∞` for the `compute_asymptotics` tactic. It is a decision procedure for

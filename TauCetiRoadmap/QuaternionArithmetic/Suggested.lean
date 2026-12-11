@@ -162,7 +162,7 @@ structure QuatOrder where
   /-- The order as an `R`-subalgebra of the quaternion algebra. -/
   toSubalgebra : Subalgebra R ℍ[F,(a : F),(b : F)]
   /-- The subalgebra is a full `R`-lattice, in Mathlib's sense. -/
-  isLattice : Submodule.IsLattice F (Subalgebra.toSubmodule toSubalgebra)
+  isLattice : Submodule.IsFullLattice F (Subalgebra.toSubmodule toSubalgebra)
 
 variable {a b R}
 
@@ -268,7 +268,7 @@ def IsEichler (O : QuatOrder a b R) : Prop :=
 `I'I = O_R(I)` (`README.md`, Layer 1, 1.12; `[V, 16.5.1]`). Products are Mathlib's
 `Submodule.mul`. -/
 def IsInvertible (I : Submodule R ℍ[F,(a : F),(b : F)]) : Prop :=
-  Submodule.IsLattice F I ∧ ∃ I' : Submodule R ℍ[F,(a : F),(b : F)], Submodule.IsLattice F I' ∧
+  Submodule.IsFullLattice F I ∧ ∃ I' : Submodule R ℍ[F,(a : F),(b : F)], Submodule.IsFullLattice F I' ∧
     I * I' = Subalgebra.toSubmodule (leftOrderSubalgebra I) ∧
     I' * I = Subalgebra.toSubmodule (rightOrderSubalgebra I)
 

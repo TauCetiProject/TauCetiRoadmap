@@ -1,7 +1,7 @@
 module
 
 import Mathlib
-import TauCeti.RingTheory.LocalRing.RamificationGroup
+import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FiniteComponent
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Shift
@@ -24,8 +24,9 @@ Hadamard factorization, Siegel–Walfisz, Chebyshev's factorial identity and fac
 Mertens's von Mangoldt sum with its constant `γ`, and the local expansion of `ζ′/ζ` with its
 half-plane bounds. Layer 1 states Davenport cancellation, the half-interval explicit formula,
 Dirichlet-polynomial means, Selberg density, Mestre's general Weil formula, the `C¹` explicit
-formula for `ζ` with Gauss's digamma integral and its critical-line archimedean form, and the
-conditional RH/GRH prime estimates. Layer 2
+formula for `ζ` with Gauss's digamma integral and its critical-line archimedean form, the
+conditional RH/GRH prime estimates and Linnik's polynomial bound for the least prime in a reduced
+residue class (§1.10). Layer 2
 states Zaman's effective lower bound for Chebotarev primes on Tau Ceti's `frobeniusPrimeCount`
 (§2.9), Louboutin's residue bound, the effective real quadratic bound for `h R` (§2.13) and
 bounded-degree Brauer–Siegel. Layer 3 states the
@@ -612,6 +613,17 @@ theorem zeta_explicit_formula_laplace (φ : ℝ → ℂ)
     Summable (fun n => ‖P n‖) ∧ Summable (fun n => ‖Q n‖) ∧
       ∃ z a : ℂ, Tendsto Z atTop (𝓝 z) ∧ Tendsto A atTop (𝓝 a) ∧
         ∑' n, P n = Φ (-1) + Φ 0 - z - φ 0 * (Real.log Real.pi : ℂ) - ∑' n, Q n + a := by
+  sorry
+
+/-! ### Linnik's theorem (§1.10) -/
+
+/-- Linnik's theorem: there are absolute constants `C > 0` and `L > 0` such that for every modulus
+`m ≥ 2` and every integer `a` coprime to `m` some prime `p ≡ a (mod m)` satisfies `p ≤ C m^L`.
+Effectivity of the constants is not part of the statement (Bombieri, *Le grand crible*, §6,
+Théorème 13). -/
+theorem linnik_least_prime :
+    ∃ C > (0 : ℝ), ∃ L > (0 : ℝ), ∀ m : ℕ, 2 ≤ m → ∀ a : ℤ, IsCoprime a (m : ℤ) →
+      ∃ p : ℕ, p.Prime ∧ (p : ℤ) ≡ a [ZMOD m] ∧ (p : ℝ) ≤ C * (m : ℝ) ^ L := by
   sorry
 
 /-! ## Layer 2: Number-field estimates -/

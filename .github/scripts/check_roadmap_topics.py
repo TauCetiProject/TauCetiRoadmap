@@ -13,6 +13,10 @@ results. The progress reports say, from those modules' import headers, which res
 
     facades = ["TauCeti.NumberTheory.Chebotarev"]
 
+and its id, which `roadmap_ids.py` checks and resolves:
+
+    id = "IntegralLatticesDiscriminantForms"
+
 The topic has a file of its own rather than a line in the README because the progress tooling
 identifies the specification a coverage assessment was made against by a hash of the README
 (`readme_sha`). Filing a roadmap under a topic, or moving it to another, must not make its
@@ -39,7 +43,7 @@ except ModuleNotFoundError:  # Python < 3.11
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_PARENTS = [ROOT / "TauCetiRoadmap", ROOT / "Completed"]
 METADATA = "metadata.toml"
-KEYS = {"topic", "facades"}
+KEYS = {"topic", "facades", "id"}
 # A TauCeti module name: dot-separated components after the library root, guillemets allowed.
 FACADE = re.compile(r"\ATauCeti(?:\.(?:«[^»]+»|[^\s.«»/]+))+\Z")
 TAXONOMY = "https://arxiv.org/category_taxonomy"
@@ -113,7 +117,7 @@ def problem(roadmap: pathlib.Path) -> str | None:
         return f"{rel}: not valid TOML ({e})"
     extra = sorted(set(data) - KEYS)
     if extra:
-        return f"{rel}: unknown key {', '.join(extra)}; the keys are `topic` and `facades`"
+        return f"{rel}: unknown key {', '.join(extra)}; the keys are `topic`, `facades` and `id`"
     facades = data.get("facades", [])
     if not isinstance(facades, list):
         return f"{rel}: `facades` must be a list of module names such as [\"TauCeti.NumberTheory.Foo\"]"

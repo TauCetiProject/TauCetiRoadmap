@@ -231,17 +231,18 @@ descriptions ([C19] §§2, 5, 6 and Appendix A).
   `p`-primary part when the residue field is perfect of characteristic `p`, with the sign of
   Convention 8.
 
-**Owned here and to be imported by later roadmaps.** SchemeAndStackFoundationsPartII, later in the
+**Owned here and to be imported by later roadmaps.** FlatCohomologyOfHenselianAndCompleteRings, later in the
 merge order, takes statements of this roadmap; each is owned here, and that roadmap is to import it
 from the section named instead of planning it.
 
 - Supports for the flat cohomology of animated rings, its Postnikov, étale and nilpotent
   consequences, excision along finitely generated ideals, the comparison of a Noetherian local ring
   with its completion, and fpqc hyperdescent with descent modulo `p` (Layer 3): to be imported by
-  SchemeAndStackFoundationsPartII (its animated point and support interfaces, finite-ideal excision
+  FlatCohomologyOfHenselianAndCompleteRings (its animated point and support interfaces, finite-ideal excision
   and fpqc hyperdescent).
 - The Brauer comparison of Gabber and de Jong for schemes with an ample line bundle (§7.10): to be
-  imported by SchemeAndStackFoundationsPartII (its Layer 1 Brauer comparison).
+  imported by FlatCohomologyOfHenselianAndCompleteRings (the comparison its Conventions use for
+  schemes with an ample invertible sheaf).
 
 ## Conventions
 
@@ -444,7 +445,7 @@ Pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`.
   (`TauCeti/RingTheory/GradedAlgebra/HomogeneousLocalization/Dehomogenization.lean`) puts the class of
   each coordinate `Xⱼ` in degree one.
 - `HomogeneousIdeal.iSup_basicOpen_eq_top`
-  (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/PolynomialQuotient.lean`): the standard charts `D₊(Xⱼ)`
+  (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Quotient.lean`): the standard charts `D₊(Xⱼ)`
   cover `Proj (R[X₀, …, Xₙ] ⧸ I)`. `AlgebraicGeometry.Proj.twistingSheaf`
   (`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Basic.lean`): the twisting sheaves
   `𝒪(n)`, `n ∈ ℤ`, on `Proj A` of a graded ring `A`;
@@ -525,7 +526,7 @@ Pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`.
   (`TauCeti/RingTheory/AdicCompletion/LocalRing.lean`, Stacks 07NV, 07NY): for a Noetherian local ring
   `R`, the completion along the maximal ideal has the same Krull dimension as `R`, and it is a regular
   local ring iff `R` is (§1.1).
-- `CategoryTheory.Sheaf.Torsor` (`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor.lean`): torsors
+- `CategoryTheory.Sheaf.Torsor` (`TauCeti/CategoryTheory/Sites/NonabelianCohomology/Torsor/Basic.lean`): torsors
   under a sheaf of groups on a site, with their category and `CategoryTheory.Sheaf.NonabelianH1`; the file
   has no functoriality along morphisms of sites, which §7.3 takes from SchemeAndStackFoundations §1.15.
 - `TauCeti.IsRegularLocalRing.isDomain` (`TauCeti/RingTheory/RegularLocalRing/Basic.lean`): the instance
@@ -1490,8 +1491,8 @@ Corollary 5.2.9, p. 57); and for an ideal `I ⊂ R` whose elements are nilpotent
 `H^i(R, G) → H^i(R/I, G)` is surjective for `i ≥ 0` (resp. `i ≥ 1`) and bijective for `i ≥ 1` (resp.
 `i ≥ 2`) ([CS24] Corollary 5.2.10, p. 57). Route: `e^*L_{G/R}` is perfect of Tor-amplitude `[−1, 0]`,
 and a finite projective module in degree `0` for smooth `G` ([CS24] §5.1.11, p. 52), so
-`RHom_R(e^*L_{G/R}, M[1])` lives in degrees `≤ 1`, resp. `≤ 0`, for connective `M`; the Postnikov
-tower `τ_{≤n}A → τ_{≤n−1}A` consists of square-zero extensions, and Postnikov convergence (§3.2) gives
+`RHom_R(e^*L_{G/R}, M[1])` lives in degrees `≤ −n`, resp. `≤ −n − 1` for smooth `G`, for `n`-connective `M`; the Postnikov
+tower `τ_{≤n}A → τ_{≤n−1}A` consists of square-zero extensions with ideal `π_n(A)[n]`, and Postnikov convergence (§3.2) gives
 the first statement; for the second, `R/I` is the filtered colimit of `R/I′` over finitely generated
 `I′ ⊂ I`, each nilpotent, and a nilpotent ideal is reached by finitely many square-zero steps
 `R/I′^{k+1} → R/I′^k`, the Bégueri resolution reducing finite locally free `G` to smooth `G`; the
@@ -3309,7 +3310,7 @@ Mathlib `AlgebraicGeometry.QuasiCompact`, `Algebra.IsSeparable`.
 The roadmap below is to import the sections named from here, which own them, instead of planning
 them (see Scope and ownership).
 
-- SchemeAndStackFoundationsPartII is to import étale excision, the comparison with étale supports
+- FlatCohomologyOfHenselianAndCompleteRings is to import étale excision, the comparison with étale supports
   and continuity for fppf cohomology with supports (§§0.2–0.3), the vanishing in degrees `≥ 2` of
   flat cohomology of a perfect `𝔽_p`-algebra with coefficients of `p`-power order (§2.1), the
   supports, nilpotent invariance, consequences of `p`-adic continuity, excision along finitely
