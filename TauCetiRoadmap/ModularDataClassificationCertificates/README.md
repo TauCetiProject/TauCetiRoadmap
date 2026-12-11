@@ -760,6 +760,64 @@ exact unit coordinate and raw normalization. A theorem identifying complete
 models for every n∈K_ord is a separate premise, not supplied by the restricted
 Weil construction or by conductor finiteness.
 
+
+**Finite SL₂ generation, reduction and actual linear Weil construction.**
+Nobs, Part I, pp.466–470, Sätze1–2, supplies the finite-ring
+presentation and the operator criterion for G_λ=SL₂(ℤ/p^λℤ), λ≥1.
+Use actual matrices u(b)=[[1,b],[0,1]], h(a)=diag(a,a⁻¹) for a unit,
+and w=[[0,1],[-1,0]]=S⁻¹. The six relations are u-additivity,
+h-multiplicativity, h(a)u(b)=u(a²b)h(a), h(a)w=wh(a⁻¹),
+w²=h(−1), and w u(a) w=u(−a⁻¹)w u(−a)h(−a) for a unit.
+Their presentation universal property remains a native target; checking
+matrix relations or only the integer S/T relations does not establish it.
+
+A direct generation target uses the local-ring fact that a or c is a unit
+for g=[[a,b],[c,d]] with ad−bc=1. If c is a unit, then
+ g=u(ac⁻¹)h(−c⁻¹)w u(dc⁻¹);
+if a is a unit, then g=l(ca⁻¹)h(a)u(ba⁻¹), where
+l(t)=w u(−t)w⁻¹. The identity
+u(a)l(−a⁻¹)u(a)=h(a)w reduces these words to u(b) and w.
+Prove the local-unit lemma and these actual matrix identities before using
+generation. For μ≤λ with μ≥1, the ring reduction ℤ/p^λℤ→ℤ/p^μℤ
+induces an actual group homomorphism. Lift each target u(b) by a residue
+representative and lift w by its constant entries; generation then gives
+group-map surjectivity. This argument does not assume that every
+surjective ring homomorphism induces a surjective SL₂ map, and avoids
+assuming that an arbitrary lift of a target unit is a source unit.
+Likewise, integer representatives lift u(b) by T^k and w by S⁻¹, proving
+SL₂(ℤ)→G_λ surjective. Mathlib's ZMod.castHom, castHom_surjective,
+castHom_comp and SpecialLinearGroup.map/map_comp_map provide the ring
+and group maps; the field-only SL2.transvection_induction is not a
+prime-power local-ring generation supplier.
+
+For the actual finite quadratic module, require the bounded target
+Q(M)⊆p^(−λ)ℤ/ℤ. It makes phases independent of integer lifts of ring
+residues, including after isotropic quotient. With the existing source
+constants G_Q(a)=Σ_x e(−aQ(x)), S_Q(a)=G_Q(a)/√|M|,
+finite-character cancellation gives |G_Q(a)|²=|M| for every unit a:
+expand with x=y+z and cancel the nontrivial characters
+ y↦e(−aB(y,z)) for z≠0. Thus S_Q(1)≠0 and |Λ_Q(a)|=1.
+The actual Fourier matrix F_B(x,y)=e(B(x,y))/√|M| satisfies
+F_B†F_B=I by the same cancellation. These identities prove unitarity
+of the source u/h/w operators on the finite ℓ² carrier. They do not
+replace Λ_Q(a₁a₂)=Λ_Q(a₁)Λ_Q(a₂): Satz2 requires that condition
+and all six operator relations to obtain an actual linear G_λ
+representation. An arbitrary finite A_λ-module alone does not bound Q;
+for example Q(1)=1/4 on ℤ/2ℤ does not define a lift-independent
+unit-residue Gauss phase at λ=1.
+
+Construct ρ_λ on the actual finite group before pulling it back along
+r_λ:SL₂(ℤ)→G_λ. The principal kernel Γ(p^λ)=ker(r_λ) then lies
+in ker(ρ_λ∘r_λ) by composition. The same argument applies to an
+actual invariant selected carrier. Descent to G_μ needs the surjective
+reduction and containment of its kernel in ker(ρ_λ); the selected
+minimal exact level is a further theorem, not the ambient Q denominator.
+Keep the λ=1/trivial-exponent endpoint separate from Part I's λ>1
+adjacent-kernel statement. Native presentation, local-ring generation,
+finite sums, all operator relations, selected invariance and exact-level
+comparisons remain explicit obligations. None assumes model completeness
+or the final numerical classification.
+
 #### 3.3.3 Finite raw fibres of bounded fusion keys
 
 Fix rank 1≤r≤12 and an integer H≥0. For this counting statement assume
