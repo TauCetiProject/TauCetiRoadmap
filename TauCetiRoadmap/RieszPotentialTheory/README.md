@@ -1,17 +1,17 @@
 # Roadmap: potential theory of M. Riesz kernels
 
 **Summary.** Build the potential theory of the M. Riesz kernels `|x − y|^{α−n}` on `ℝⁿ`,
-`0 < α < n`, following Landkof's *Foundations of Modern Potential Theory*: the results that
-CoulombAndRieszGases consumes for its Riesz and Coulomb equilibrium problems, and the theory their
-proofs rest on. The Newtonian kernel is the case `α = 2`; the other orders are non-local, and for
-`α < 2` the role of the Laplacian is played by the fractional Laplacian `(−Δ)^{α/2}`. The headline
-theorems are: the Fourier transform of the kernel and the composition formula `k_α ∗ k_β = k_{α+β}`;
-the **energy principle** (the energy of a nonzero signed measure is positive) and **Cartan's
-theorem** that positive measures of finite energy form a complete metric cone; existence and
-uniqueness of **equilibrium measures**, the Frostman properties, the capacity of balls for `α < 2`,
-and **capacitability** of Borel sets for the Riesz capacity of every order; in the **Robin case**
-`α < 2`, the first and second **maximum principles**, the principle of domination and
-**α-superharmonic functions**; and the **Kelvin transform** of measures.
+`0 < α < n`, with Landkof's *Foundations of Modern Potential Theory* as its main source: the
+results that CoulombAndRieszGases consumes for its Riesz and Coulomb equilibrium problems, and the
+theory their proofs rest on. The Newtonian kernel is the case `α = 2`; the other orders are
+non-local, and for `α < 2` the role of the Laplacian is played by the fractional Laplacian
+`(−Δ)^{α/2}`. The headline theorems are: the Fourier transform of the kernel and the composition
+formula `k_α ∗ k_β = k_{α+β}`; the **energy principle** (the energy of a nonzero signed measure is
+positive) and **Cartan's theorem** that positive measures of finite energy form a complete metric
+cone; existence and uniqueness of **equilibrium measures**, the Frostman properties, the capacity
+of balls for `α < 2`, and **capacitability** of Borel sets for the Riesz capacity of every order; in
+the **Robin case** `α < 2`, the first and second **maximum principles**, the principle of
+domination and **α-superharmonic functions**; and the **Kelvin transform** of measures.
 
 The roadmap is the general-order companion of CapacityAndFinePotentialTheory, which owns the
 classical theory (`α = 2`) and supplies its results whenever Landkof reduces to them, and it is the
@@ -30,7 +30,7 @@ arbitrary sets, proves capacitability and computes the capacity of balls. Layer 
 
 - **Space and orders.** `E = EuclideanSpace ℝ (Fin n)` with Lebesgue measure, `n ≥ 1`, and
   `0 < α < n`; Landkof's `p` is `n`. Each section states its range: Layers 1–3 hold for all `n ≥ 1`
-  and `0 < α < n`, although Landkof assumes `p ≥ 2` (no proof below uses it); Layer 4 assumes
+  and `0 < α < n`, although Landkof assumes `p ≥ 2` (no proof route below uses it); Layer 4 assumes
   `n ≥ 2`. `B(x, r)`, `B̄(x, r)` and `S(x, r)` are the open ball, closed ball and sphere;
   `σ_{n−1} = 2π^{n/2}/Γ(n/2)` is the area of the unit sphere.
 - **Kernel.** The roadmap uses the **bare kernel** `|x − y|^{α−n}`, with no constant, as Tau Ceti
@@ -49,8 +49,8 @@ arbitrary sets, proves capacitability and computes the capacity of balls. Layer 
   every continuous compactly supported `f`: convergence in Tau Ceti's type
   `TauCeti.LocallyFiniteMeasure E` with its vague topology
   (`TauCeti/MeasureTheory/Measure/LocallyFiniteMeasure/{Basic,Topology}.lean`,
-  `TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto`), whose lower bounds on compact
-  sets are in `TauCeti/MeasureTheory/Measure/Vague.lean`.
+  `TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto`), with bounds for the masses of
+  compact sets in `TauCeti/MeasureTheory/Measure/Vague.lean`.
 - **Potential.** `U^μ_α(x) = ∫ |x − y|^{α−n} dμ(y) ∈ [0, ∞]` is Tau Ceti's
   `TauCeti.rieszPotential μ α 1 x` (with the constant function `1`); for signed measures
   `U^ν = U^{ν⁺} − U^{ν⁻}` where both are finite.
@@ -64,7 +64,8 @@ arbitrary sets, proves capacitability and computes the capacity of balls. Layer 
 - **Capacity.** For any `A ⊆ E`, `C_α(A)` is Tau Ceti's `TauCeti.capacity (n − α) A`, the supremum
   of `I_α(μ)⁻¹` over probability measures `μ` with `μ Aᶜ = 0`. For compact `K` it is `W_α(K)⁻¹` with
   `W_α(K) = inf I_α(μ)` over probability measures on `K`, and by Tau Ceti's
-  `capacity_eq_iSup_isCompact` it is Landkof's **inner capacity** of `A` (bare normalization). The
+  `TauCeti.capacity_eq_iSup_isCompact` it is Landkof's **inner capacity** of `A` (bare
+  normalization); these declarations are newer than the Tau Ceti pin (Exact supplier contracts). The
   **outer capacity** is `C*_α(A) = inf{C_α(U) : U ⊇ A open}` (`rieszOuterCapacity α A`). A property
   holds **quasi-everywhere** (q.e.) on `A` when it fails on a set of outer capacity zero, and
   **approximately everywhere** when it fails on a set of (inner) capacity zero ([L], pp. 135, 144);
@@ -265,7 +266,7 @@ for locally finite measures: the composition formula of §1.2 with `α/2 + α/2 
 of `I_α(μ₁, μ₂)`, and subtracting gives the square form. Hence `I_α(ν) ≥ 0`; if `I_α(ν) = 0` then
 `U^{μ₁}_{α/2} = U^{μ₂}_{α/2}` Lebesgue-a.e., and the uniqueness theorem of §1.3 with `α/2` gives
 `μ₁ = μ₂` ([L], pp. 79–80). The vanishing-potential item follows: `I_α(ν) = ∫ U^ν_α dν = 0`. Serfaty
-proves the same positivity by Gaussian mollification ([S, Lemma 2.1]).
+proves the same positivity for `α ≤ 2` by Gaussian mollification ([S, Lemma 2.1]).
 
 *Needs:* §§1.2, 1.3; Mathlib `fourier_gaussian_innerProductSpace`, `MeasureTheory.lintegral_prod`.
 
@@ -310,9 +311,9 @@ proves the same positivity by Gaussian mollification ([S, Lemma 2.1]).
 bounded: for the uniform probability measure `ν` on a ball containing `K`, `U^ν_α ≥ c > 0` on `K`,
 so `μ(K) ≤ c⁻¹⟨μ, ν⟩ ≤ c⁻¹‖μ‖_α‖ν‖_α`. A subsequence converges vaguely to a locally finite measure
 (Tau Ceti's vague compactness `TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`), and
-Lemma 1.5 identifies the strong limit. Lemmas 1.3 and 1.17 use the potentials of smooth functions of
-§1.2 ([L, Lemma 1.1]). Theorem 1.19: Cartan's spherical shells `ν_k` of alternating sign have
-`‖ν_k − ν_l‖_α → 0` but no limit measure.
+Lemma 1.5 identifies the strong limit. Lemma 1.3 and Theorem 1.17 use the potentials of smooth
+functions of §1.2 ([L, Lemma 1.1]). Theorem 1.19: Cartan's spherical shells `ν_k` of alternating
+sign have `‖ν_k − ν_l‖_α → 0` but no limit measure.
 
 *Needs:* §§1.1, 1.2, 2.1; Tau Ceti `TauCeti.LocallyFiniteMeasure` and its vague topology,
 `TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`.
@@ -345,9 +346,9 @@ Prove, for `n ≥ 1`, `0 < α < n` and compact `K`:
   bound `≤ 1` everywhere is §4.1, for `α < 2`.)
 - **Variational characterizations** (`capacity_eq_iSup_mass`): `C_α(K)` is the supremum of `μ(K)`
   over positive `μ` on `K` with `U^μ_α ≤ 1` on `supp μ`, `γ_K` being the unique extremal measure
-  ([L, Theorem 2.3], p. 138, which also characterizes `γ_K` by minimizing `sup_{supp μ} U^μ_α` and
-  `‖μ‖² − 2μ(E)`); and the infimum of `I_α(μ)` over positive `μ` with `U^μ_α ≥ 1` approximately
-  everywhere on `K` ([L, Lemma 2.2 and Corollary], p. 146).
+  ([L, Theorem 2.3 and Remark], pp. 138–139, which also characterizes `γ_K` by minimizing
+  `sup_{supp μ} U^μ_α` and `‖μ‖² − 2μ(E)`); and the infimum of `I_α(μ)` over positive `μ` with
+  `U^μ_α ≥ 1` approximately everywhere on `K` ([L, Lemma 2.2 and Corollary], p. 146).
 - **Frostman's theorem on concentrated measures** (`exists_rieszPotential_eq_top`): a nonzero
   positive measure concentrated on a set of inner capacity zero has a potential equal to `∞`
   somewhere on that set ([L, Theorem 2.4], p. 140); a measure with bounded potential charges no set
@@ -373,8 +374,9 @@ constant `W` on `K` is `λ_K`: for `ν` on `K` of finite energy,
 `I_α(ν) = I_α(ν − λ) + 2I_α(ν, λ) − I_α(λ) ≥ 2W − W` (§2.1).
 
 *Needs:* §§1.1, 2.1–2.2; Tau Ceti `TauCeti.capacity`, `TauCeti.energy` and their API
-(`capacity_ne_zero_iff`, `capacity_eq_zero_iff`, `capacity_mono`, `energy_cond_le`,
-`capacity_eq_iSup_isCompact`); Mathlib `EuclideanGeometry.inversion`,
+(`TauCeti.capacity_ne_zero_iff`, `TauCeti.capacity_eq_zero_iff`, `TauCeti.capacity_mono`,
+`TauCeti.energy_cond_le`, `TauCeti.capacity_eq_iSup_isCompact`; newer than the pin, Exact supplier
+contracts); Mathlib `EuclideanGeometry.inversion`,
 `MeasureTheory.integral_fun_norm_addHaar`, `Real.Gamma_mul_Gamma_one_sub` (balls).
 
 **Checks.**
@@ -398,7 +400,7 @@ Prove, for `n ≥ 1` and `0 < α < n`:
   `K ⊆ A`) iff `μ_*(A) = 0` for every `μ ∈ ℰ⁺_α`, where `μ_*` is the inner measure; for Borel `A`
   this reads `C_α(A) = 0` iff `μ(A) = 0` for every `μ ∈ ℰ⁺_α`, and a countable union of Borel sets
   of capacity zero has capacity zero ([L, Theorem 2.2 and Corollary], pp. 135–136). Sets of inner
-  capacity zero are Lebesgue-null.
+  capacity zero have inner Lebesgue measure zero; Lebesgue-measurable ones are null.
 - **Compact and open sets** (`rieszOuterCapacity_eq_capacity`): compact sets and open sets are
   capacitable, `C*_α = C_α` on them; `C*_α` is countably subadditive on arbitrary sets and `C_α` on
   Borel sets ([L, Theorem 2.5 and (2.2.3)], pp. 144–145).
@@ -412,8 +414,8 @@ Prove, for `n ≥ 1` and `0 < α < n`:
   149); `A` is capacitable iff `γ_A = γ*_A`.
 - **Capacitary inequalities** (`rieszOuterCapacity_setOf_le`): for `ν ∈ ℰ_α` and `m > 0`,
   `C*_α({U^ν ≥ m}) ≤ ‖ν‖²_α/m²`; strong convergence `νᵢ → ν` implies `liminf U^{νᵢ} ≤ U^ν` q.e.;
-  `U^ν` is finite q.e. for `ν ∈ ℰ_α` (`rieszPotential_lt_top_rieszQE`) ([L, Lemmas 2.7–2.8], pp.
-  151–153).
+  `U^ν` is finite q.e. for `ν ∈ ℰ_α` (`rieszPotential_lt_top_rieszQE`) ([L, Lemmas 2.7–2.8 and
+  Corollary to Lemma 2.5], pp. 150–152).
 - **Increasing sequences** (`rieszOuterCapacity_iUnion_of_monotone`): `C*_α(⋃ Aᵢ) = sup C*_α(Aᵢ)`
   for increasing sequences of arbitrary sets ([L, Lemma 2.10], p. 154).
 - **Capacitability** (Choquet; `rieszOuterCapacity_eq_capacity_of_measurableSet`): every analytic
@@ -422,18 +424,19 @@ Prove, for `n ≥ 1` and `0 < α < n`:
 
 *Proof route.* Theorem 2.2 is §3.1's capacity-zero item on each compact `K ⊆ A`, with the inner
 regularity of locally finite measures on `E` (Mathlib `MeasurableSet.measure_eq_iSup_isCompact`) and
-Tau Ceti's `capacity_eq_iSup_isCompact`; its Corollary is `μ(⋃ Aᵢ) ≤ ∑ μ(Aᵢ) = 0`. Theorem 2.6 is
-Mathlib's projection onto the closed convex set of `ℰ⁺_α` of measures with `U^μ ≥ 1` approximately
-everywhere on `A` — closed because `ℰ⁺_α` is complete (§2.2), so
+Tau Ceti's `TauCeti.capacity_eq_iSup_isCompact`; its Corollary is `μ(⋃ Aᵢ) ≤ ∑ μ(Aᵢ) = 0`.
+Theorem 2.6 is Mathlib's projection onto the closed convex set of `ℰ⁺_α` of measures with
+`U^μ ≥ 1` approximately everywhere on `A` — closed because `ℰ⁺_α` is complete (§2.2), so
 `exists_norm_eq_iInf_of_complete_convex` applies inside the incomplete `ℰ_α`. Capacitability: `C*_α`
 restricted to the compact space `K₀ = B̄(0, R)` is a Choquet capacity (monotone, continuous along
 increasing sequences by Lemma 2.10, continuous along decreasing sequences of compact sets by §3.1's
 right continuity), so Tau Ceti's `IsChoquetCapacity.analyticSet_eq_biSup_isCompact` applies; exhaust
-`E` by balls and use countable subadditivity. This is the route of CapacityAndFinePotentialTheory
-§3.3 for `α = 2`.
+`E` by the balls `B̄(0, R)` and use the increasing-sequences item ([L, Lemma 2.10]):
+`C*_α(A) = sup_R C*_α(A ∩ B̄(0, R)) = sup_R C_α(A ∩ B̄(0, R)) ≤ C_α(A)`. This is the route of
+CapacityAndFinePotentialTheory §3.3 for `α = 2`.
 
 *Needs:* §§1.1, 2.2, 3.1; Tau Ceti `TauCeti.IsChoquetCapacity`, `IsChoquetCapacity.of_compactSpace`,
-`IsChoquetCapacity.analyticSet_eq_biSup_isCompact`, `capacity_eq_iSup_isCompact`; Mathlib
+`IsChoquetCapacity.analyticSet_eq_biSup_isCompact`, `TauCeti.capacity_eq_iSup_isCompact`; Mathlib
 `exists_norm_eq_iInf_of_complete_convex`, `MeasureTheory.AnalyticSet`,
 `MeasurableSet.measure_eq_iSup_isCompact`.
 
@@ -520,7 +523,8 @@ probability measure
 - **Closure properties** (`IsAlphaSuperharmonic.add`, `.add_const`, `.const_mul`, `.iSup_monotone`,
   `.integral`, `.min`): sums, addition of a constant `c ≥ 0` and multiplication by `c ≥ 0`
   (immediate from the definition, `ε^{(r)}_α` being a probability measure), increasing limits and
-  `f ∗ μ` ([L, properties (iii)–(iv)], p. 114), and the minimum of two ([L, No. 25], p. 129);
+  `f ∗ μ` for positive `μ`, provided the limit (respectively `f ∗ μ`) is not `≡ ∞` ([L,
+  properties (iii)–(iv)], p. 114), and the minimum of two ([L, No. 25], p. 129);
   `r ↦ ε^{(r)}_α ∗ f` is nonincreasing ([L, Corollary to Lemma 1.14], p. 126). In particular
   `U^ν_α + c` is α-superharmonic for α-tempered `ν` and `c ≥ 0`, so the domination principle below
   applies to it.
@@ -649,16 +653,18 @@ functions and the explicit Riesz integrals of the ball.
   (`TauCeti/MeasureTheory/Measure/Prokhorov.lean`).
 - `TauCeti.LocallyFiniteMeasure`, its vague topology and
   `TauCeti.LocallyFiniteMeasure.tendsto_iff_forall_integral_tendsto`
-  (`TauCeti/MeasureTheory/Measure/LocallyFiniteMeasure/{Basic,Topology}.lean`); lower bounds of
-  vague limits on compact sets (`TauCeti/MeasureTheory/Measure/Vague.lean`); Lusin's theorem
-  `Measurable.exists_isClosed_measure_sdiff_lt_continuousOn`.
+  (`TauCeti/MeasureTheory/Measure/LocallyFiniteMeasure/{Basic,Topology}.lean`); bounds for the
+  masses of compact sets under vague convergence (`TauCeti/MeasureTheory/Measure/Vague.lean`);
+  Lusin's theorem `Measurable.exists_isClosed_measure_sdiff_lt_continuousOn`.
 - `TauCeti.IsChoquetCapacity`, `IsChoquetCapacity.of_compactSpace`,
   `IsChoquetCapacity.analyticSet_eq_biSup_isCompact`
   (`TauCeti/MeasureTheory/Constructions/Polish/Capacitability.lean`).
-- `TauCeti.energy`, `TauCeti.capacity` and their API `capacity_ne_zero_iff`, `capacity_eq_zero_iff`,
-  `capacity_mono`, `energy_cond_le`, `capacity_eq_iSup_isCompact`
-  (`TauCeti/MeasureTheory/Measure/RieszCapacity.lean`); `Suggested.lean` restates the definitions
-  `energy` and `capacity`.
+- `TauCeti.energy`, `TauCeti.capacity` and their API `TauCeti.capacity_ne_zero_iff`,
+  `TauCeti.capacity_eq_zero_iff`, `TauCeti.capacity_mono`, `TauCeti.energy_cond_le`,
+  `TauCeti.capacity_eq_iSup_isCompact` (`TauCeti/MeasureTheory/Measure/RieszCapacity.lean`). This
+  file is on Tau Ceti's main branch and newer than this repository's Tau Ceti pin, so
+  `Suggested.lean` copies the definitions `energy` and `capacity` verbatim; the facts are those that
+  ProjectionsSlicesAndKakeya §1.1 states.
 - `kelvinTransform` (`TauCeti/Analysis/InnerProductSpace/Harmonic/Kelvin.lean`), for Checks.
 
 ### From TauCetiRoadmap.CapacityAndFinePotentialTheory

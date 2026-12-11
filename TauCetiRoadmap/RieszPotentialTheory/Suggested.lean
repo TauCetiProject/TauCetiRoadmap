@@ -9,19 +9,22 @@ public import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, some of the
 headlines of the README that carry a Lean name, together with the definitions their statements need.
-The README's other targets are given there in prose with their locators or proof routes and are not
-stated here: Vasilesco's continuity principle, the tail condition (`rieszPotential_ne_top_ae_iff`),
-approximation from below, spatial means and monotone limits (§1.1); potentials of smooth functions
-(§1.2); the energy and continuity of the Kelvin transform (§1.4); the Fourier and square forms of
-the energy and `eq_of_rieszPotential_eq_on_support` (§2.1); Cartan's lemmas and incompleteness for
-`α > 1` (§2.2); `capacity_eq_iSup_mass`, Frostman's theorem on concentrated measures, Riesz's ball
-integral (A.1) and the properties of capacity on compact sets (§3.1);
-`rieszOuterCapacity_eq_capacity`, inner and outer equilibrium measures, the capacitary inequalities
-other than finiteness q.e., and `rieszOuterCapacity_iUnion_of_monotone` (§3.2);
-`rieszPotential_isSubharmonicOn_compl_support` and
-`IsRieszEquilibrium.rieszPotential_le_one_of_le_two` (§4.1); the Riesz integrals of the ball,
-`isAlphaSuperharmonic_rieszPotential`, the closure properties, and the minorant and domination
-principles (§4.2).
+The README's other targets are given there in prose with their locators or proof routes; their
+proposed names are not declared here: `rieszPotential_ne_top_ae_iff`,
+`continuousAt_rieszPotential_of_restrict`, `exists_monotone_tendsto_rieszPotential`,
+`tendsto_rieszPotential_ballAverage`, `rieszPotential_iSup` (§1.1); `exists_rieszPotential_eq`
+(§1.2); `rieszEnergy_rieszKelvin`, `tendsto_rieszKelvin` (§1.4);
+`rieszEnergyDiff_eq_integral_fourier`, `rieszEnergyDiff_eq_integral_sq`,
+`eq_of_rieszPotential_eq_on_support` (§2.1); `tendsto_rieszEnergy_mollify`,
+`dense_rieszPotential_compactSupport`, `tendsto_vague_of_tendsto_rieszEnergy`,
+`tendsto_weak_of_vague_of_bounded`, `tendsto_rieszEnergy_of_vague_of_cauchy`,
+`not_complete_rieszEnergy` (§2.2); `capacity_eq_iSup_mass`, `exists_rieszPotential_eq_top`,
+`capacity_iUnion_le`, `capacity_continuousWithinAt` (§3.1); `rieszOuterCapacity_eq_capacity`,
+`exists_innerEquilibrium`, `exists_outerEquilibrium`, `rieszOuterCapacity_setOf_le`,
+`rieszOuterCapacity_iUnion_of_monotone` (§3.2); `rieszPotential_isSubharmonicOn_compl_support`,
+`IsRieszEquilibrium.rieszPotential_le_one_of_le_two` (§4.1); `integral_ball_riesz`, the closure
+properties `IsAlphaSuperharmonic.add`, `.add_const`, `.const_mul`, `.iSup_monotone`, `.integral`,
+`.min`, and the minorant principle `IsAlphaSuperharmonic.le_of_le_on` (§4.2).
 
 The conventions of the README are used throughout, with the bare kernel `|x − y|^{α−n}` on
 `EuclideanSpace ℝ (Fin n)`. Potentials are Tau Ceti's `rieszPotential` with the constant function
@@ -160,10 +163,11 @@ noncomputable def rieszEnergyDiff (α : ℝ) (μ₁ μ₂ : Measure 𝔼) : ℝ 
   (rieszMutualEnergy α μ₁ μ₁).toReal - 2 * (rieszMutualEnergy α μ₁ μ₂).toReal +
     (rieszMutualEnergy α μ₂ μ₂).toReal
 
-/-- The energy of `μ` is Tau Ceti's `energy (n − α) μ` (README, Conventions). -/
+/-- Sanity check of the two definitions, not a target: the energy of `μ` is Tau Ceti's
+`energy (n − α) μ` (README, Conventions). -/
 theorem rieszMutualEnergy_self (α : ℝ) (μ : Measure 𝔼) :
     rieszMutualEnergy α μ μ = energy ((n : ℝ) - α) μ := by
-  sorry
+  simp [rieszMutualEnergy, energy, eDist_eq_eNorm_sub]
 
 /-- Mutual energies of measures of finite energy are finite (§2.1). -/
 theorem rieszMutualEnergy_ne_top {α : ℝ} (hα : 0 < α) (hαn : α < n) {μ₁ μ₂ : Measure 𝔼}
@@ -264,7 +268,7 @@ theorem capacity_iUnion_eq_zero {α : ℝ} (hα : 0 < α) (hαn : α < n) {A : �
   sorry
 
 /-- The potential of a measure of finite energy is finite quasi-everywhere
-([L, Lemma 2.8], p. 153). -/
+([L, Corollary to Lemma 2.5], p. 150). -/
 theorem rieszPotential_lt_top_rieszQE {α : ℝ} (hα : 0 < α) (hαn : α < n) {μ : Measure 𝔼}
     [IsLocallyFiniteMeasure μ] (hμ : energy ((n : ℝ) - α) μ ≠ ∞) :
     ∀ᶠ x in rieszQE α, rieszPot α μ x < ∞ := by
@@ -306,6 +310,21 @@ structure IsAlphaSuperharmonic (α : ℝ) (f : 𝔼 → ℝ≥0∞) : Prop where
   exists_ne_top : ∃ x, f x ≠ ⊤
   lintegral_lt_top : ∫⁻ x in {x : 𝔼 | 1 < ‖x‖}, f x * ‖x‖ₑ ^ (-(n : ℝ) - α) < ∞
   lintegral_rieszSweep_le : ∀ x : 𝔼, ∀ r > 0, ∫⁻ y, f (x + y) ∂(rieszSweep n α r) ≤ f x
+
+/-- The potential of an α-tempered measure `μ ≠ 0` is **α-superharmonic** ([L, (1.6.5)], p. 113). -/
+theorem isAlphaSuperharmonic_rieszPotential {α : ℝ} (hn : 2 ≤ n) (hα : 0 < α) (hα2 : α < 2)
+    {μ : Measure 𝔼} [IsLocallyFiniteMeasure μ] (hμt : IsTempered α μ) (hμ : μ ≠ 0) :
+    IsAlphaSuperharmonic α (rieszPot α μ) := by
+  sorry
+
+/-- **Domination principle** for `0 < α < 2`: if `U^μ_α` is finite `μ`-a.e. and dominated
+`μ`-a.e. by an α-superharmonic `f`, then it is dominated everywhere ([L, Theorem 1.29],
+pp. 115–116). -/
+theorem IsAlphaSuperharmonic.rieszPotential_le {α : ℝ} (hn : 2 ≤ n) (hα : 0 < α) (hα2 : α < 2)
+    {μ : Measure 𝔼} [IsLocallyFiniteMeasure μ] {f : 𝔼 → ℝ≥0∞} (hf : IsAlphaSuperharmonic α f)
+    (hfin : ∀ᵐ y ∂μ, rieszPot α μ y < ∞) (h : ∀ᵐ y ∂μ, rieszPot α μ y ≤ f y) (x : 𝔼) :
+    rieszPot α μ x ≤ f x := by
+  sorry
 
 /-- **Second maximum principle** for `0 < α < 2`: the domination principle ([L, Theorem 1.29],
 pp. 115–116) with `f = U^ν_α` ([L], p. 129). -/
