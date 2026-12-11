@@ -2296,15 +2296,15 @@ isotopic as braids: the isotopy, extended to fix the whole cylinder boundary, in
 isomorphism (`FundamentalGroup.homeomorphMulEquivOfEq`, with its opposite-group comparison)
 respecting the b and t markings, so the pullback monodromies agree and Artin.F applies. The
 blackboard framing (along the first disc coordinate) is compatible with braid isotopy, stacking and
-juxtaposition, so the same holds for framed and for unoriented relative tangles.
+juxtaposition, so the same holds for framed and for unoriented relative tangles. The based
+markings are consumed by 4.12.1's Brunnian/deletion construction.
 
-*Needs:* Layers 1.5, 3.3 and 11.2's relative isotopy extension and smoothing; Tau Ceti's
-fundamental group and van Kampen theorem; Mathlib `FreeGroup`; 4.2.4's generic projections and
-polygonal perturbation; ReductiveGroups §11A's identification, half-twist convention and
-plane/disc homeomorphism; no mapping-class theorem for punctured surfaces. 4.12.1's
-Brunnian/deletion construction consumes the based markings. Reference: Artin, [*Theory of
-braids*](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf), Ann. of Math. 48
-(1947), 101–126, Theorems 8–16, transported to the pullback convention above.
+*Needs:* Layers 1.5, 3.3 and 11.2's relative isotopy extension and smoothing; Tau Ceti's fundamental
+group and van Kampen theorem; Mathlib `FreeGroup`; 4.2.4's generic projections and polygonal
+perturbation; ReductiveGroups §11A's identification, half-twist convention and plane/disc
+homeomorphism; no mapping-class theorem for punctured surfaces. Reference: Artin, [*Theory of
+braids*](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf), Ann. of Math. 48 (1947),
+101–126, Theorems 8–16, transported to the pullback convention above.
 
 **Checks.**
 
@@ -2677,17 +2677,15 @@ surfaces such as `S¹×[0,∞)` are outside this theorem; closed surfaces use La
 one-disc normal form needs connectedness: two disjoint discs are not isotopic to a connected
 one-disc band surface.
 
-**Raw Seifert surfaces and genus minima.** For a nonempty oriented link diagram with n
+**Raw Seifert surfaces.** For a nonempty oriented link diagram with n
 crossings, s Seifert circles and μ components, the raw canonical surface has s discs and n
 bands; with c components, each with boundary, of total genus G, prove `2G+s+μ=n+2c` and
 `χ_raw=s−n`. Join the components by c−1 disjoint oriented interior tubes preserving the
 boundary link, giving a connected surface of genus G with `χ_connected=s−n−2(c−1)`; route each
 tube arc from a transverse polygonal path by sliding its intersections along surface arcs to
 free boundary intervals and detouring around their collars, with prescribed endpoint normal
-sides and general position against earlier arcs. For a knot `2g(S_D)+s=n+1`. Define the
-canonical genus `g_can(K)`, the least genus of a Seifert-algorithm surface of a diagram of K,
-and prove attainment, isotopy invariance and `g(K)≤g_can(K)` for 4.3's ordinary genus; one
-canonical surface need not realize either minimum.
+sides and general position against earlier arcs. For a knot `2g(S_D)+s=n+1`. The canonical
+genus and its comparison with ordinary genus are 4.3.6's.
 
 **Checks.**
 
@@ -2701,8 +2699,7 @@ canonical surface need not realize either minimum.
 
 *Needs:* Layer 1.5 (collars and tubes), Layers 1.7 and 11.2.1 (classification and smooth/PL
 comparison), Layer 3.3 (supported isotopy extension), Layer 4.2 (realized diagrams and local
-Reidemeister moves), Layer 4.3's Seifert and linking carriers; 4.3.4's ordinary genus only
-for `g(K)≤g_can(K)`, the realization and routing prefix preceding 4.3.4; native `Graph`,
+Reidemeister moves), Layer 4.3's Seifert and linking carriers; native `Graph`,
 `Equiv.Perm`, finite matching/orbit quotients and `ZMod 2` linear maps. The
 finite-presentation, embedded-spine and relative straightening comparisons are built here.
 
@@ -2742,11 +2739,11 @@ ambient isotopic relative to the boundary.
 ### 4.3.4 Surface compression and ordinary genus additivity
 
 Ordinary genus is the attained minimum over all connected compact oriented embedded spanning
-surfaces, distinct from 4.3.2's canonical genus; nothing here assumes surfaces canonical or
+surfaces, distinct from 4.3.6's canonical genus; nothing here assumes surfaces canonical or
 canonical genus additive. The route is Lickorish, Theorem 2.4 and its proof (innermost-circle
 surgery), with compression from Lickorish, Chapter 2, and Hatcher, *Notes on Basic 3-Manifold
 Topology*, §1.1. Surfaces exist by 4.3.2's disc-band, raw-surface and routing prefix, which
-needs no minimum genus; 4.3.2's genus-minimum comparisons consume this section.
+needs no minimum genus; 4.3.6's genus-minimum comparison consumes this section.
 
 1. **Actual compression.** For F a compact connected orientable surface embedded in `S³` (or
    a marked ball in `ℝ³`) and D an embedded disc with `∂D⊂int F`, `int D∩F=∅` and relative
@@ -2859,6 +2856,15 @@ Alexander formula applies; signature comparisons are 6.2's.
 band surfaces, spines, Euler identities and integral homology; native BraidWord, Matrix,
 IntegralSquareMatrix, Fin and finite graph/tree APIs. The consecutive-band basis and every
 Collins entry formula are owned here.
+
+### 4.3.6 Canonical genus
+
+**Canonical genus.** Define the canonical genus `g_can(K)`, the least genus of a Seifert-algorithm
+surface of a diagram of K, and prove attainment, isotopy invariance and `g(K)≤g_can(K)` for 4.3's
+ordinary genus; one canonical surface need not realize either minimum.
+
+*Needs:* 4.3.2 (raw Seifert surfaces of diagrams); 4.3.4 (ordinary genus, attained); Layer 4.2 (realized
+diagrams and local Reidemeister moves).
 
 ### 4.4 The Alexander module and the Alexander polynomial
 
@@ -3200,48 +3206,24 @@ identity is `det(tV₊−V₊ᵀ)−det(tV₋−V₋ᵀ)=(1−t)det(tV₀−V₀
 behind the usual “up to units” normalization; compare the resulting order with 4.4's
 Fox/cover and Burau gcds, keeping zero orders and full link Fitting ideals.
 
-**HOMFLY in the variables (l, m) and native Jones.** For 4.6's HOMFLY invariant P in the
-degree-zero part of ℤ[x±,y±,w±] with xP₊+yP₋+wP₀=0 (w, to keep z for Conway), set
-`ρ_L(l,m)=P_L(l,l⁻¹,m)` and prove that every nonzero l^r m^s coefficient of ρ_L has r and s
-congruent to μ−1 mod 2. Define the substitutions as coefficient homomorphisms into rational
-function fields (RatFunc ℂ, fixed i²=−1), prove integrality and nonnegative Conway degree by
-the skein construction, descend them to the integer polynomial or half-Laurent subrings
-(the images of z or m need not be units there, so evaluations at z=0 or s=±1 use the
-descended invariant), and prove by skein uniqueness on all nonempty links, using total
-degree 0 of P:
-
-```text
-∇_L(z) = P_L(1,−1,−z) = ρ_L(i,−iz),
-∇⁻_L(z):=∇_L(−z) = P_L(1,−1,z) = ρ_L(i,iz),
-Δ_L(s²) = P_L(1,−1,s⁻¹−s),
-H_L(s):=V_L(s²) = P_L(s⁻²,−s²,s⁻¹−s) = ρ_L(is⁻²,−i(s−s⁻¹)),
-ρ_L(is⁻²,i(s−s⁻¹))=(−1)^(μ−1)H_L(s).
-```
-
-So ∇⁻ satisfies ∇⁻₊−∇⁻₋=−z∇⁻₀ and `∇⁻_L=(−1)^(μ−1)∇_L`, and the positive-argument Jones
-substitution carries the component phase `(−1)^(μ−1)` at the fixed square-root branch;
-compare it with the branch change s↦−s by 4.5's parity theorem.
-
 **Checks.**
 
 - *Hopf signs.* The positive Hopf link has ∇=z and Seifert matrix `[−1]`, giving D_V=s−s⁻¹;
   the negative Hopf link has ∇=−z and matrix `[1]` (by evaluation).
-- *Unlink phase.* For the two-component unlink ∇=0, while `ρ_L(is⁻², i(s − s⁻¹))` is
-  `s + s⁻¹` and the native Jones value is `−s − s⁻¹` (by evaluation).
 - *Small Conway polynomials.* `∇_U = 1`, `∇` of the positive Hopf link `z`, of the negative one
   `−z`, of the right-handed trefoil `1 + z²` and of the figure-eight `1 − z²` (by evaluation).
 
+The map j and the matrix normalization are built here; the Conway coefficient API is consumed in
+4.5.3, 4.6.6 and 4.8.3.
+
 *Needs:* 4.2's realized oriented diagrams and descending moves; 4.3's connected link surfaces,
 linking and geometric S-equivalence; 4.3.4's selected-component sums; 4.4's Alexander-module
-comparisons; 4.6's diagram-skein construction and coefficient ring, not its quantum-group
-trace comparison; Mathlib Polynomial, LaurentPolynomial, RatFunc, integer matrices and finite
-graph/tree sums; [Lickorish–Millett,
+comparisons; Mathlib Polynomial, LaurentPolynomial, integer matrices and finite graph/tree sums;
+[Lickorish–Millett,
 §§0–2](https://web.math.ucsb.edu/~millett/Papers/1987Millett9LickorishTopology.pdf). For
 Lickorish's Chapter 8 Seifert/Conway proof, convert his Figure 3.2 crossings and
 negative-push-first form to the native crossings and positive-push-second form, keeping his
 half-variable s⁻¹−s distinct from s−s⁻¹ and exporting the induced inversion/component phase.
-The map j and the matrix normalization are built
-here; 4.5.3 and 4.8.3 consume the Conway coefficient API.
 ### 4.4.6 All fourteen small-prime Seifert surfaces
 
 **Models and their complete input comparison.** The *standard models* are one fixed
@@ -3886,7 +3868,7 @@ not exclude R_(−2).
 
 **The evaluation and alternating annotations.** For every tame knot K prove `V_K(−1)=Δ_K(−1)`,
 hence `|V_K(−1)|=det K`, natural and compatible with mirror, reversal and connected sum. At s=i
-in the native half-variable (not s=−1; both roots agree by even support), 4.4.5's Jones
+in the native half-variable (not s=−1; both roots agree by even support), 4.6.6's Jones
 specialization has HOMFLY parameters a=−1 and z=2i; 4.6's knot parity identifies H(−1,2i) with
 H(1,2i), which the Conway/Seifert comparison makes Δ(−1), through complex coefficient maps and
 their integral descent.
@@ -3909,9 +3891,9 @@ the span of G.
 
 *Needs:* 4.2/4.2.5's native realized word/PD/DT/Gauss and finite move comparisons; 4.4.2's
 figure-eight and 4.5's trefoil models; 4.5.3's integral knot-variable extraction; 4.5's state
-sum, mirror and support APIs; 4.6.2's diagram of 9₄₂; for the signed evaluation, 4.4.5 and 4.6's
-polynomial/parity comparison; for the alternating and minimality conclusions, 4.8, 4.8.2 and
-4.10–4.11.
+sum, mirror and support APIs; 4.6.2's diagram of 9₄₂; for the signed evaluation, 4.4.5, 4.6 and
+4.6.6's polynomial/parity comparison; for the alternating and minimality conclusions, 4.8, 4.8.2
+and 4.10–4.11.
 
 ### 4.5.6 Positive Jones traces, kernels and braid-index criteria
 
@@ -3936,7 +3918,7 @@ algebra.
 **Positive analytic comparison.** For real t>0 take u=√t>0, so δ=u+u⁻¹≥2; for k≥3 take
 u=exp(πi/k), t=exp(2πi/k), δ=2cos(π/k), the other roots transported by the sign isomorphism
 `u ↦ −u`. At these δ, with the native trace at q=−u and Subfactors §3.1's adjoint fixing every
-E_i, consume Jones's positivity theorem `markovTrace_nonneg_iff` (Subfactors §3.2): the form
+E_i, consume Jones's positivity theorem `markovTrace_nonneg_iff` (Subfactors §3.3): the form
 (x,y)↦tr_n(xy*) on TL_n(ℂ,δ) is positive semidefinite; its radical R_n is the trace radical, a
 two-sided ideal (§3.2); the quotient Q_n=TL_n/R_n is a finite direct sum of matrix algebras on
 which tr_n descends to a faithful normalized positive trace, and R_n=0 for δ≥2, so for real t>0
@@ -4224,14 +4206,14 @@ even as an unoriented knot.
   `σ(V + Vᵀ) = −2` whatever the signs of the off-diagonal entries; with the opposite
   Hopf-annulus sign `[+1]` of 4.3's push-off Check every self-pairing changes sign and the
   signature would be +2 (by evaluation).
-- *HOMFLY polynomial of K.* 4.6's skein procedure on the realized knot K gives, in 4.4.5's ρ
+- *HOMFLY polynomial of K.* 4.6's skein procedure on the realized knot K gives, in 4.6.6's ρ
   convention, `ρ_K(l,m)=(−2l⁻²−3−2l²)+(l⁻²+4+l²)m²−m⁴`, invariant under `l ↦ l⁻¹`, so
   `ρ_K = ρ_(mirror K)` although σ(K) ≠ 0 (by evaluation).
-- *Specializations of ρ_K.* 4.4.5's maps send ρ_K to ∇_K=1−2z²−z⁴ and V_K=G of 4.5.5, the native
+- *Specializations of ρ_K.* 4.6.6's maps send ρ_K to ∇_K=1−2z²−z⁴ and V_K=G of 4.5.5, the native
   state sum of b's closure, with `V(−1) = −7 = Δ(−1)` (by evaluation).
 
 *Needs:* 4.2's realized words/PD/DT and local moves; 4.3.2 and 4.3.5's marked surfaces and
-integral cycle matrices; 4.4–4.4.5, 4.5 and 4.6's polynomial constructions and coefficient
+integral cycle matrices; 4.4–4.4.5, 4.5, 4.6 and 4.6.6's polynomial constructions and coefficient
 comparisons; 6.2's signature invariance and crossing bound; 4.8.3 for the Gordian-family bound.
 
 ### 4.6.3 Four constructions of the common HOMFLY invariant
@@ -4314,10 +4296,10 @@ decomposition, the generic q-Frobenius character formula, the normalized Ocneanu
 character weights and weighted-Jimbo comparison); H2 constructs the trace, braid invariant and
 both stabilization normalizations algebraically, independently of P. This roadmap owns the
 geometric closure, descent and comparison with P, with exact writhe and strand factors and the
-coefficient maps of 4.6, H2's sign conventions and the Conway/native-Jones dictionary of 4.4.5
-and 4.5; units and root extensions are explicit, and singular specializations use an
-algebraically proved regular expression agreeing with T, never an evaluation sending a Laurent
-unit to 0. Mutation, two-tangle composition and their examples belong to 4.10 and 6.3.
+coefficient maps of 4.6 and H2's sign conventions; units and root extensions are explicit, and
+singular specializations use an algebraically proved regular expression agreeing with T, never an
+evaluation sending a Laurent unit to 0. Mutation, two-tangle composition and their examples belong
+to 4.10 and 6.3.
 
 **Checks.**
 
@@ -4338,7 +4320,7 @@ algebraic trace comparison.
 
 On the nonempty tame oriented links in oriented `S³` of 4.2, up to orientation-preserving ambient
 isotopy, with `U` the one-component oriented unknot, state, without asserting them, the propositions
-below and their contrapositive forms with `L≇U`. Here `ρ_L(l,m)=P_L(l,l⁻¹,m)` is 4.4.5's
+below and their contrapositive forms with `L≇U`. Here `ρ_L(l,m)=P_L(l,l⁻¹,m)` is 4.6.6's
 two-variable HOMFLY convention, with `lρ₊+l⁻¹ρ₋+mρ₀=0`, and equality to 1 is equality of formal
 polynomials. J is the Jones unknot-detection question (Manolescu's survey, SIAM Review (2025), DOI
 10.1137/25M1806703, §2), D its diagonal HOMFLY analogue, H the full-polynomial comparison. The empty
@@ -4357,7 +4339,7 @@ built with `LaurentPolynomial.eval₂`, sending l and m to the unit s, so `l^a m
 coefficient changes, surjective (right inverse `f↦C(f)`) and not injective.
 
 - J and H are equivalent to their knot-only versions, by 4.5's `V_L(1)=(−2)^(μ−1)` and 4.6's
-  component detection. J ⇒ H: reduce to one component and apply 4.4.5's Jones coefficient map, whose
+  component detection. J ⇒ H: reduce to one component and apply 4.6.6's Jones coefficient map, whose
   phase `(−1)^(μ−1)` is then 1. D ⇒ H: apply the diagonal map. D keeps its multi-component branch,
   since component detection does not give d_L≠1 for μ≥2.
 - The native form of J (for every `OrientedPDCode n` with `D.toPDCode.IsPlanar` and
@@ -4371,7 +4353,7 @@ coefficient changes, surjective (right inverse `f↦C(f)`) and not injective.
 nugatory removal; `span V = c` forces crossing number 0) and for every torus knot (4.11's closed
 formula, with its unknot and mirror branches).
 
-*Needs:* 4.2's realized oriented links and geometric Reidemeister theorem; 4.4.5's coefficient maps
+*Needs:* 4.2's realized oriented links and geometric Reidemeister theorem; 4.6.6's coefficient maps
 between ρ and the native invariants; 4.5's Jones invariant, component evaluation and parity;
 4.6/4.6.3's HOMFLY invariant; 4.8.1's alternating reduction and span theorem; 4.11's torus model and
 closed Jones formula.
@@ -4430,10 +4412,10 @@ marking ε to ε or −ε; for −ε reverse all tangle components, closed ones 
 the collars. The restore sign is a character, so the half-turns act linearly on the oriented skein
 module fixing both basis classes (possibly reversing composition order). Gluing to the unchanged
 exterior gives HOMFLY mutation invariance for this simultaneous reversal (not independent component
-reversals), consumed by 6.3, with the Alexander and Jones comparisons through 4.4.5.
+reversals), consumed by 6.3, with the Alexander and Jones comparisons through 4.6.6.
 
 *Needs:* 4.2's relative code, collar, local-move and realization comparisons; 4.10.1's port/gluing
-prefix; 4.6/4.6.3's ambient HOMFLY skein construction; 4.4.5's coefficient maps; Mathlib free
+prefix; 4.6/4.6.3's ambient HOMFLY skein construction; 4.6.6's coefficient maps; Mathlib free
 modules, submodule quotients, `AdjoinRoot`, localizations; native `TemperleyLieb`.
 
 **Checks.**
@@ -4445,6 +4427,49 @@ modules, submodule quotients, `AdjoinRoot`, localizations; native `TemperleyLieb
 - *Klein four rotations.* `h_x h_y = h_z`, and their port permutations `(03)(12)`, `(01)(23)`,
   `(02)(13)` compose in the same way, each fixing every unoriented pairing of the four ports (by
   evaluation).
+
+### 4.6.6 HOMFLY in the variables (l, m) and the Conway and Jones coefficient maps
+
+With 4.4.5's integral Conway polynomial ∇_L, its half-Laurent ring Λ_s and the map j, and 4.5's
+Jones polynomial V_L, compare 4.6's HOMFLY invariant with both.
+
+For 4.6's HOMFLY invariant P in the degree-zero part of ℤ[x±,y±,w±] with xP₊+yP₋+wP₀=0 (w, to keep z
+for Conway), set `ρ_L(l,m)=P_L(l,l⁻¹,m)` and prove that every nonzero l^r m^s coefficient of ρ_L has
+r and s congruent to μ−1 mod 2. Define the substitutions as coefficient homomorphisms into rational
+function fields (RatFunc ℂ, fixed i²=−1), prove integrality and nonnegative Conway degree by the
+skein construction, descend them to the integer polynomial or half-Laurent subrings (the images of z
+or m need not be units there, so evaluations at z=0 or s=±1 use the descended invariant), and prove
+by skein uniqueness on all nonempty links, using total degree 0 of P:
+
+```text
+∇_L(z) = P_L(1,−1,−z) = ρ_L(i,−iz),
+∇⁻_L(z):=∇_L(−z) = P_L(1,−1,z) = ρ_L(i,iz),
+Δ_L(s²) = P_L(1,−1,s⁻¹−s),
+H_L(s):=V_L(s²) = P_L(s⁻²,−s²,s⁻¹−s) = ρ_L(is⁻²,−i(s−s⁻¹)),
+ρ_L(is⁻²,i(s−s⁻¹))=(−1)^(μ−1)H_L(s).
+```
+
+So ∇⁻ satisfies ∇⁻₊−∇⁻₋=−z∇⁻₀ and `∇⁻_L=(−1)^(μ−1)∇_L`, and the positive-argument Jones
+substitution carries the component phase `(−1)^(μ−1)` at the fixed square-root branch;
+compare it with the branch change s↦−s by 4.5's parity theorem.
+
+**Checks.**
+
+- *Unlink phase.* For the two-component unlink ∇=0, while `ρ_L(is⁻², i(s − s⁻¹))` is
+  `s + s⁻¹` and the native Jones value is `−s − s⁻¹` (by evaluation).
+
+*Needs:* 4.4.5's Conway polynomial, half-Laurent ring Λ_s and map j; 4.5's Jones polynomial and its
+parity theorem; 4.6/4.6.3's diagram-skein construction and coefficient ring, not its quantum-group
+trace comparison; Mathlib Polynomial, LaurentPolynomial and RatFunc; [Lickorish–Millett,
+§§0–2](https://web.math.ucsb.edu/~millett/Papers/1987Millett9LickorishTopology.pdf).
+
+### 4.6.7 Ocneanu's route and the Conway/native-Jones dictionary
+
+Carry 4.6.3's comparison of Ocneanu's algebraic route with P, with H2's sign conventions, through
+the Conway/native-Jones dictionary of 4.6.6 and 4.5.
+
+*Needs:* 4.6.3's Ocneanu route and its comparison with P; 4.6.6's coefficient maps between ρ and
+the native invariants; 4.5's Jones polynomial; TypeAHeckeAlgebras H2.
 
 ### 4.7 Colourings, the determinant and the Arf invariant
 
@@ -5383,35 +5408,30 @@ Ports are ordered NW, NE, SE, SW; 0 has horizontal strands, ∞ vertical ones, a
 NE–SW. A + B joins A.NE to B.NW and A.SE to B.SW; I(A) is the reflection `(x,y,z)↦(−y,−x,z)` (z the
 crossing height), fixing NW and SE, exchanging NE and SW and preserving over/under; negative
 integers are crossing-height mirrors; the Conway product is `A·B=I(A)+B`. Prove I² = id, I(0) = ∞,
-I(∞) = 0, naturality under reindexing, substitution, mirror and gluing, the associativity and unit
-isotopies of the sum, and that on 4.10's rational tangles I sends the fraction x to 1/x (0 and ∞
-included); fraction equality is used only on that subclass.
+I(∞) = 0, naturality under reindexing, substitution, mirror and gluing, and the associativity and
+unit isotopies of the sum.
 
 **Positive syntax and the boundary invariant.** Positive expressions are generated from 1 by sum and
-I; they contain every positive rational word and every algebraic expression in such leaves, with
-crossing count 1 at the primitive, additive under sum and invariant under I, and every port reaches
-a crossing. Prove by syntax induction that the encounter words read with native `PDCode.isOver`
-along the actual traversal alternate (`List.IsChain (· ≠ ·)` on open strands, cyclically on closed
-components, empty on crossing-free circles) and that the ports' first-encounter statuses are
-`(over,under,over,under)`: sum seams pair opposite statuses and I preserves the tuple. The numerator
-closure (NW–NE, SW–SE) and denominator closure (NW–SW, NE–SE) pair opposite statuses, so both
-closures of a positive expression are alternating links, every component kept, and mirroring gives
-the negative case. This is an alternating representative only: reducedness, minimality and primeness
-are separate.
+I, with crossing count 1 at the primitive, additive under sum and invariant under I, and every port
+reaches a crossing. Prove by syntax induction that the encounter words read with native
+`PDCode.isOver` along the actual traversal alternate (`List.IsChain (· ≠ ·)` on open strands,
+cyclically on closed components, empty on crossing-free circles) and that the ports' first-encounter
+statuses are `(over,under,over,under)`: sum seams pair opposite statuses and I preserves the tuple.
+The numerator closure (NW–NE, SW–SE) and denominator closure (NW–SW, NE–SE) pair opposite statuses,
+so both closures of a positive expression are alternating links, every component kept, and mirroring
+gives the negative case. This is an alternating representative only: reducedness, minimality and
+primeness are separate.
 
 **Checks.**
 - *Closed components are retained.* ∞ + ∞ has vertical open strands and one crossing-free circle;
   N(0) is the two-component unlink and D(0) the unknot (by evaluation).
-- *The product is neither commutative nor associative.* `1·2` has fraction 3 and `2·1` has 3/2;
-  `(1·2)·3` has 10/3 and `1·(2·3)` has 9/2 (by evaluation).
 - *A pretzel closure.* N(I(3)+I(3)+I(2)) is 4.7.3's marked pretzel diagram P(3,3,2), reduced and
   adequate, so of crossing number 8 by Layer 4.8.1 (by evaluation).
 
-*Needs:* Layer 4.2 (relative codes, traversal, gluing, Reidemeister moves), Layer 4.10 (rational
-constructors and their relative classification), native finite permutations and encounter words;
-Layers 4.7.3 and 4.8.1 for the pretzel comparison. Conventions follow [Conway,
-§1](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/conway.pdf) and [Kauffman–Lambropoulou,
-§2](https://homepages.math.uic.edu/~kauffman/rattl.pdf).
+*Needs:* Layer 4.2 (relative codes, traversal, gluing, Reidemeister moves), native finite
+permutations and encounter words; Layers 4.7.3 and 4.8.1 for the pretzel comparison. Conventions
+follow [Conway, §1](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/conway.pdf) and
+[Kauffman–Lambropoulou, §2](https://homepages.math.uic.edu/~kauffman/rattl.pdf).
 
 ### 4.10.2 Equal Alexander polynomials and different transposition images
 
@@ -5620,6 +5640,19 @@ marked tangle operations; 4.10's projective normalization; Layers 1.1, 1.7.2, 3.
 Ceti's Jordan curve and Schoenflies theorems; 4.2.8's geometric braid comparison, through
 ReductiveGroups §11A. 4.4.8's group calculations, 4.8's bridge minima and 4.10's Schubert
 classification and mirror statements use this section.
+
+### 4.10.6 Rational tangles in the algebraic syntax
+
+Prove that on 4.10's rational tangles the reciprocal I of 4.10.1 sends the fraction x to 1/x
+(0 and ∞ included); fraction equality is used only on that subclass. 4.10.1's positive expressions
+contain every positive rational word and every algebraic expression in such leaves.
+
+**Checks.**
+- *The product is neither commutative nor associative.* `1·2` has fraction 3 and `2·1` has 3/2;
+  `(1·2)·3` has 10/3 and `1·(2·3)` has 9/2 (by evaluation).
+
+*Needs:* Layer 4.10 (rational constructors, fractions and their relative classification); 4.10.1's
+algebraic tangle syntax, reciprocal and positive expressions.
 
 ### 4.11 Torus knots, satellites and Whitehead doubles
 
@@ -8571,8 +8604,10 @@ interiors and prove their equivalence with boundary parallelism in the compact c
   pinned `TauCeti.JSJTheorem` is a special case; the solid torus `S¹ × D²` lies outside the
   hypotheses, its boundary torus compressing.
 
+The statement is consumed by 8.5.2.
+
 *Needs:* Layers 1–5, 8.1–8.5, 11.2; Layer 1.7.2's mapping classes of the boundary tori and their
-isotopy classification. 8.5.2 consumes the statement.
+isotopy classification.
 
 ### 8.5.2 Prime-knot groups and exterior rigidity
 
@@ -8896,12 +8931,12 @@ character, and so is non-orientable).
   curve, a genus-one splitting.
 - *The native splittings.* `S³` has the genus-zero splitting into two closed hemispheres
   (`TauCeti.hemisphereHeegaardSplitting`) and the genus-one splitting into the solid tori
-  `‖z‖ ≤ ‖w‖` and `‖w‖ ≤ ‖z‖` of `S³ ⊆ ℂ²` (`TauCeti.cliffordHeegaardSplitting`); `S¹ × S²` has
-  the genus-one splitting into the solid tori over the two closed hemispheres of `S²`
-  (`DehnFilling.heegaardSplitting` of the `0`-surgery on the unknot, Layer 5.2); the lens space
-  `L(p; ℓ₀, ℓ₁)` has the genus-one splitting into the images of the two Clifford solid tori
-  (`LensSpace.heegaardSplitting`), whose gluing sends the meridian of one solid torus to the
-  `(p, q)` curve of the other.
+  `‖z‖ ≤ ‖w‖` and `‖w‖ ≤ ‖z‖` of `S³ ⊆ ℂ²` (`TauCeti.cliffordHeegaardSplitting`); `S¹ × S²` has the
+  genus-one splitting into the solid tori over the two closed hemispheres of `S²`
+  (`DehnFilling.heegaardSplitting` of the `0`-surgery on the unknot,
+  `TauCeti.unknotZeroDehnFilling`); the lens space `L(p; ℓ₀, ℓ₁)` has the genus-one splitting into
+  the images of the two Clifford solid tori (`LensSpace.heegaardSplitting`), whose gluing sends the
+  meridian of one solid torus to the `(p, q)` curve of the other.
 - *A non-orientable manifold.* `ℝP² × S¹` is closed and non-orientable;
   `HeegaardSplitting (ℝP² × S¹)` is empty, since the union of two orientable handlebodies along a
   connected surface is orientable, so every splitting of it is a non-orientable one. Its
@@ -8923,9 +8958,9 @@ character, and so is non-orientable).
 `LensSpace.heegaardSplitting`, `DehnFilling.heegaardSplitting`,
 `TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`,
 `TauCeti.fundamentalGroup_map_frontier_handlebody_surjective`; Layer 1.1 (corners and the
-boundary manifold), Layer 2.1 (bicollars), Layer 5.2 (the `0`-surgery on the unknot); Mathlib
-`Homeomorph`, `FundamentalGroup`; Tau Ceti's van Kampen theorem `TauCeti.isPushout_fundamentalGroup`
-(for `π₁(H_g^−)`).
+boundary manifold), Layer 2.1 (bicollars), `TauCeti.unknotZeroDehnFilling` (the `0`-surgery on the
+unknot); Mathlib `Homeomorph`, `FundamentalGroup`; Tau Ceti's van Kampen theorem
+`TauCeti.isPushout_fundamentalGroup` (for `π₁(H_g^−)`).
 
 ### 9.1.1 Compression bodies and Heegaard splittings of manifolds with boundary
 
@@ -9471,10 +9506,10 @@ Tau Ceti's handlebodies, Heegaard splittings, Heegaard genus, rank bound and Li'
 Layer 1.3 (gluing), Layer 1.7 (surfaces), Layer 11.2 (triangulations), Layer 8.2 (prime
 decomposition), Layer 7.3 (hyperbolic manifolds for Li's examples); Layer 1.7.2 (mapping classes);
 Mathlib's group rank.
-Also Layer 1.1 (corners), Layer 2.1 (bicollars), Layer 5.2 (the `0`-surgery on the unknot behind
-the native splitting of `S¹ × S²`), Layer 7.2 (hyperbolic manifolds for Li's theorem) and
-Tau Ceti's van Kampen theorem; the native handlebodies, splittings, genus, rank inequality
-and rank-versus-genus declarations of the supplier contracts.
+Also Layer 1.1 (corners), Layer 2.1 (bicollars), Tau Ceti's `TauCeti.unknotZeroDehnFilling` (the
+`0`-surgery on the unknot behind the native splitting of `S¹ × S²`), Layer 7.2 (hyperbolic
+manifolds for Li's theorem) and Tau Ceti's van Kampen theorem; the native handlebodies, splittings,
+genus, rank inequality and rank-versus-genus declarations of the supplier contracts.
 Layers 9.1.1–9.1.3 and 9.4 also need Layer 3.3 (isotopy extension and the disc theorem), Layer 8.1
 (Dehn's lemma and Alexander's theorem), Layer 11.2.1, FreeGroupsAndLimitGroups §4.7 and Tau
 Ceti's two-set van Kampen theorems and graphs of groups; Layer 9.3 needs only Layers 1.7, 1.7.2,
