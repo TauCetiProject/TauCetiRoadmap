@@ -150,7 +150,7 @@ A proof route uses rational Poitou–Tate twice. First apply it to W′: the Tat
 
 **Checks.** The dual calculation gives h⁰=0,h²=0, hence −h¹=−1 and h¹=1; its kernel has dimension 1−(2−1)=0. If the first quotient had dimension zero, this computation would give kernel dimension one and would not prove dual Selmer vanishing. The rationalization of a real correction ℤ/2 at p=2 is zero, whereas its integral group has two elements.
 
-*Needs:* statement: §0.3, the central local-dimension contract of KatoEulerSystems. Route: §1.1; ArithmeticGaloisDuality D7.6–D7.7 and gap:kato-rational-duality; SelmerIwasawaCohomology §§2.19–2.20, §3.15, “Stalks of j_* and R^q j_*, and the degree-one Leray sequence”, and §§2.15, 4.9 for the finite conditions away from p.
+*Needs:* statement: §0.3, the central local-dimension contract of KatoEulerSystems. Route: §1.1; ArithmeticGaloisDuality D7.6–D7.7, §D7.8 for the G_(ℚ,S) Euler characteristic, and gap:kato-rational-duality; SelmerIwasawaCohomology §§2.19–2.20, §3.15, “Stalks of j_* and R^q j_*, and the degree-one Leray sequence”, and §§2.15, 4.9 for the finite conditions away from p.
 
 ### 1.3 The global central line
 
@@ -158,7 +158,7 @@ Under H_f¹(ℚ,W)=0, prove dim_E H¹_global(W)=1, for every p including two. Th
 
 **Checks.** A rank-two involution diag(1,−1) has negative dimension one, giving h¹=1. The zero representation instead has negative dimension zero and Euler value zero. Substituting +1 for the Euler sign would force h¹=−1, contradicting nonnegativity.
 
-*Needs:* statement: §0.3 and global cohomology. Route: §§1.1–1.2; AutomorphicGaloisRepresentations §1.5; gap:kato-rational-duality.
+*Needs:* statement: §0.3 and global cohomology. Route: §§1.1–1.2; AutomorphicGaloisRepresentations §1.5; ArithmeticGaloisDuality §D7.8 for the G_(ℚ,S) Euler characteristic and amplitude; gap:kato-rational-duality.
 
 ### 1.4 The central geometric condition is finite
 
@@ -247,7 +247,7 @@ By §1.4 its dual exponential is nonzero. Choose an F-basis γ₁,γ₂ before c
 
 **Checks.** At k=2 the exponent is zero, the sign is +1 and 1≤h=1≤k−1. At k=4 the exponent is one and the sign is −1; at k=6 the exponent is two and the sign is +1. If the Euler polynomial evaluates to zero, the product is zero for every finite full L-value, so it cannot satisfy the nonzero-product hypothesis; no inverse of zero occurs.
 
-*Needs:* statement: §§0.3, 2.2; Mathlib `ModularForm.L`; KatoEulerSystems §5.3 in its stated range and gap:all-coefficient-places-zeta for the full range. Route: §1.4; the F-rational structure in AutomorphicGaloisRepresentations §1.5; gap:newform-central-analytic-interface and the native newform Euler factors.
+*Needs:* statement: §§0.3, 2.2; Mathlib `ModularForm.L`; KatoEulerSystems §5.3 in its stated range and gap:all-coefficient-places-zeta for the full range. Route: §1.4; the F-rational structure in AutomorphicGaloisRepresentations §1.5; ModularForms §7.2 and the native newform Euler factors.
 
 ### 3.2 The converse under rational Kato equality
 
@@ -297,7 +297,7 @@ For any imaginary quadratic K, elliptic A/K with End_K(A) an order in K and any 
 
 **Checks.** The implication allows p=2 when K=ℚ(i), p=3 ramified in ℚ(ζ₃), and p dividing the conductor of the CM order. For two nonzero central factors a,b the central product ab is nonzero. The conclusion alone says nothing about finiteness of the whole Tate–Shafarevich group or its BSD valuation.
 
-*Needs:* statement: the actual CM action, classical p∞ Selmer group and full analytic L-function in §4.1. Route: §§3.3, 4.1; ComplexMultiplicationAndExplicitReciprocity §4.2, “Full elliptic CM L-factorization, including bad primes”; GL2AutomorphicRepresentationsAndTransfer §R17.4.16 quadraticInduction; gap:theta-induction-arbitrary-cm-curve and gap:newform-central-analytic-interface.
+*Needs:* statement: the actual CM action, classical p∞ Selmer group and full analytic L-function in §4.1. Route: §§3.3, 4.1; ComplexMultiplicationAndExplicitReciprocity §4.2, “Full elliptic CM L-factorization, including bad primes”; GL2AutomorphicRepresentationsAndTransfer §R17.4.16 quadraticInduction; gap:theta-induction-arbitrary-cm-curve and ModularForms §7.2.
 
 ### 4.3 Rational Selmer corank doubles
 
@@ -315,7 +315,7 @@ The headline `cm_analyticOrder_baseChange` states this on native curves. Its hyp
 
 **Checks.** A local analytic factor `(s-1)^r u(s)` with u(1)≠0 squares to order 2r: r=0,1,2 give 0,2,4. The units u(1),u(1)² are nonzero, so the finite-order convention is applicable. Omitting a conductor factor would not establish equality of the full functions.
 
-*Needs:* statement: the unique arithmetic continuations and finite order of §0.1; the native endomorphism ring. Route: ComplexMultiplicationAndExplicitReciprocity §1.1 for the rational self-twist isogeny; gap:elliptic-quadratic-analytic-identities; EllipticCurveModularity R29.3 attachment and R29.4 IsNewformOf.coeff_eq for equal L-series of ℚ-isogenous curves; Mathlib `analyticOrderAt_mul` and `analyticOrderNatAt_mul` with analytic-at-one and finite-order hypotheses.
+*Needs:* statement: the unique arithmetic continuations and finite order of §0.1; the native endomorphism ring. Route: ComplexMultiplicationAndExplicitReciprocity §1.1 for the rational self-twist isogeny; EllipticCurveModularity §R29.6 quadratic base change factorization; EllipticCurveModularity R29.3 attachment and R29.4 IsNewformOf.coeff_eq for equal L-series of ℚ-isogenous curves; Mathlib `analyticOrderAt_mul` and `analyticOrderNatAt_mul` with analytic-at-one and finite-order hypotheses.
 
 ### 4.5 The elliptic converse over ℚ
 
@@ -331,7 +331,7 @@ The Gaussian congruent-number curve supplies the dyadic case of §4.5; the Eisen
 
 ### Dependencies
 
-Layer 3 is the modular input. ComplexMultiplicationAndExplicitReciprocity supplies actual theta induction, CM characters and the rational self-twist. SelmerIwasawaCohomology and ArithmeticGaloisDuality supply the typed finite-condition comparison, with finite-condition Shapiro under gap:finite-condition-shapiro; isogeny invariance of rational corank at every prime follows from SelmerIwasawaCohomology §4.26 and the isomorphism of rational Tate modules induced by an isogeny of EllipticCurves Layers 1–2. EllipticCurveModularity supplies equal L-series of ℚ-isogenous curves through R29.3–R29.4 and the quadratic factorization under gap:elliptic-quadratic-analytic-identities; the central newform analytic contract supplies the newform identities. The two doubling identities are applications here, with no forward BSD theorem used as a converse input.
+Layer 3 is the modular input. ComplexMultiplicationAndExplicitReciprocity supplies actual theta induction, CM characters and the rational self-twist. SelmerIwasawaCohomology and ArithmeticGaloisDuality supply the typed finite-condition comparison, with finite-condition Shapiro under gap:finite-condition-shapiro; isogeny invariance of rational corank at every prime follows from SelmerIwasawaCohomology §4.26 and the isomorphism of rational Tate modules induced by an isogeny of EllipticCurves Layers 1–2. EllipticCurveModularity supplies equal L-series of ℚ-isogenous curves through R29.3–R29.4 and the quadratic factorization through R29.6, “Quadratic base change factorization”; ModularForms §7.2 supplies the newform conjugation and removed-factor identities. The two doubling identities are applications here, with no forward BSD theorem used as a converse input.
 
 ## Layer 5: Congruent-number twists and even Goldfeld
 
@@ -571,13 +571,13 @@ Use `TauCeti.SquareClassGroup` and `TauCeti.squareClass_toMul_out` in `TauCeti/F
 
 ### From TauCetiRoadmap.ModularForms
 
-What ModularForms must provide (gap:newform-central-analytic-interface): for every normalized cuspidal newform of weight k≥2 and every coefficient embedding, export L(f*,h)=conjugate L(f,h) for the coefficient-conjugate cusp form, and L⁽ᵖ⁾(f*,s)=P_p(f*,p⁻ˢ)L(f*,s) on all of ℂ, with the actual bad-prime factor when p divides the level.
+Section 7.2, “Conjugation and one removed Euler factor on the continued L-function”, supplies, for every normalized cuspidal newform of weight k≥2 and every coefficient embedding, L(f*,h)=conjugate L(f,h) for the coefficient-conjugate cusp form, and L⁽ᵖ⁾(f*,s)=P_p(f*,p⁻ˢ)L(f*,s) on all of ℂ, with the actual bad-prime factor when p divides the level.
 
 ### From TauCetiRoadmap.EllipticCurveModularity
 
 Section R29.6, “Continuation and the functional equation”, supplies the entire elliptic continuation agreeing with its actual Euler product and the modular L-function, together with the sign of its functional equation; its “Elliptic coefficient summability” gives absolute convergence of the elliptic Dirichlet series on Re(s)>3/2. The order at 1 of this function is the analytic rank used here. The first coefficient of `WeierstrassCurve.LFunction` is one, because every local polynomial has constant term one (EllipticCurveModularity, “Coefficient and local-reduction notation”, records this normalization); so by Mathlib's `LSeries.tendsto_atTop` the continuation tends to one along the positive real axis; it is not identically zero, and its analytic order is finite at every point. Section R29.3, “Attachment and uniqueness across levels”, makes attachment of a newform depend only on the ℚ-isogeny class, and R29.4's IsNewformOf.coeff_eq identifies every Dirichlet coefficient of an attached newform with that of the curve. Applied to the attached form newformOf E, these give equal Dirichlet coefficients, hence equal L-series and continuations, for ℚ-isogenous curves at every prime, including the bad ones.
 
-What EllipticCurveModularity must provide (gap:elliptic-quadratic-analytic-identities): for every elliptic A/ℚ and every quadratic field K, export the identity L(A_K,s)=L(A,s)L(Aᶜʰⁱ_K,s) of entire continuations, including the local factors at primes dividing the conductor and at primes ramified in K.
+Section R29.6, “Quadratic base change factorization”, supplies, for every elliptic A/ℚ and every quadratic field K, the identity L(A_K,s)=L(A,s)L(Aᶜʰⁱ_K,s) of entire continuations, including the local factors at primes dividing the conductor and at primes ramified in K.
 
 What EllipticCurveModularity must provide (gap:congruent-number-root-numbers): for every positive squarefree n, export the sign of the functional equation of y²=x³−n²x, namely +1 for n≡1,2,3 modulo eight and −1 for n≡5,6,7, including the local contributions at two and at the primes dividing n.
 
@@ -603,7 +603,7 @@ Sections 1.5 and 4.8 give the rank-two cohomological realization, conjugate-dual
 
 Use §§R02.4.3–R02.4.4 for finite-coefficient Poitou–Tate and real-place corrections, D7.3 for compact Shapiro and projection, and D7.5–D7.7 for lattice/rational duality and dual local conditions. A finite-module Euler characteristic alone is not the rational Euler identity needed here.
 
-What ArithmeticGaloisDuality must provide (gap:kato-rational-duality): in the precise j_* lattice convention export the rational form of Kato (14.9.3) and (14.9.5), rational amplitude at most two and h⁰−h¹+h²=−dim Wᶜ⁼⁻¹, retaining the integral real-place terms and errors killed by two before rationalization.
+What ArithmeticGaloisDuality must provide (gap:kato-rational-duality): in the precise j_* lattice convention export the rational form of Kato (14.9.3) and (14.9.5), rational amplitude at most two and h⁰−h¹+h²=−dim Wᶜ⁼⁻¹, retaining the integral real-place terms and errors killed by two before rationalization. Section D7.8 states, for G_(ℚ,S) with S containing p, ∞ and the bad primes, at every p: rational vanishing in degrees at least three, the rational Euler characteristic, and the integral real-place factor; this contract is for the rest: the same in the j_* lattice convention over Spec ℤ[1/p], its comparison with G_(ℚ,S) cohomology at bad primes, the identification with Kato's (14.9.3) and (14.9.5), and the duality sequence.
 
 ### From TauCetiRoadmap.SelmerIwasawaCohomology
 

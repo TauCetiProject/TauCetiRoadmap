@@ -40,6 +40,7 @@ does not write are kept by slug when the file is regenerated, as for an umbrella
                                                    # items file is stale
     python3 .github/scripts/gen_goals.py --fix     # write the items files
     python3 .github/scripts/gen_goals.py --stats   # counts and problems; writes nothing
+    python3 .github/scripts/gen_goals.py --graph FILE   # the stated graph of every roadmap, as JSON
     python3 .github/scripts/gen_goals.py --items FILE   # the items file of the goal file FILE, which
                                                         # may be anywhere, on standard output
 
@@ -53,6 +54,7 @@ It reads only this checkout and needs Python 3.11 or later, for `tomllib`.
 from __future__ import annotations
 
 import collections
+import json
 import pathlib
 import sys
 import textwrap
@@ -69,7 +71,10 @@ ITEMS_SUFFIX = "-items.md"
 GOAL_KEYS = {"description", "exclude", "root"}
 ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
-OWN_CLAUSES = ("archived",)        # written by this generator besides `serves` and `needs`
+OWN_CLAUSES = ("archived",)        # written by this generator besides `serves`, `held` and `needs`
+EXCEPTIONS = "cycle-exceptions.toml"
+DIAGNOSTICS = "DIAGNOSTICS.md"
+EXCEPTION_KEYS = {"unit", "needs"}
 
 
 class GoalError(Exception):
@@ -80,8 +85,8 @@ class GoalTree(Tree):
     """The roadmaps of a checkout with their ids. The units of an archived roadmap need nothing:
     it is done by declaration, so nothing its README cites is followed."""
 
-    def __init__(self, root: pathlib.Path):
-        super().__init__(root)
+    def __init__(self, root: pathlib.Path, gone=()):
+        super().__init__(root, gone)
         self.ids = Ids(root)
         if self.ids.problems:
             raise GoalError("roadmap ids are not usable (roadmap_ids.py): " + "; ".join(self.ids.problems))
@@ -142,15 +147,25 @@ def lettered_layer(rm: Roadmap, line: int) -> Unit | None:
 class Closure(gu.Goal):
     """The units that a list of roots needs, read as `gen_umbrella.Goal` reads an umbrella's root
     family: `roots` is a list of (roadmap, ids or None for the whole roadmap), `exclude` a list of
-    (roadmap, layer id). After construction `root_units` are the units the roots stand for, `units`
-    the members, `stated_edges` what each states it needs, `edges` the needs once cycles are broken,
-    less those on a unit of an archived roadmap, which are satisfied, and `dropped` the edges set
-    aside. A citation of an archived roadmap is followed to the unit it names (`archived_target`)."""
+    (roadmap, layer id), `exceptions` the (slug, slug) edges set aside to order the work
+    (`load_exceptions`). After construction `root_units` are the units the roots stand for, `units`
+    the members, `stated_edges` what each states it needs, `edges` the stated needs less those set
+    aside and those on a unit of an archived roadmap, which are satisfied, `dropped` the edges set
+    aside, `uncovered` a cycle of `edges` in each strongly connected component that remains, and
+    `holds` why an item waits (`gen_umbrella.Goal.build`). A citation of an archived roadmap is
+    followed to the unit it names (`archived_target`). A layer with sections that states needs in its
+    own text is an item for that text beside its sections, and a list joined by `or` on a *Needs:*
+    line is a choice of route, which holds the unit and creates no need; a reference read as a need
+    that resolves to nothing holds the unit; umbrellas read none of these so."""
+
+    own_text = True
+    route_choice = True
+    hold_unresolved = True
 
     def __init__(self, tree: GoalTree, roots: list[tuple[Roadmap, list[str] | None]],
                  exclude: list[tuple[Roadmap, str]] = (), path: pathlib.Path | None = None,
-                 state: dict | None = None):
-        self.tree, self.config = tree, {}
+                 state: dict | None = None, exceptions: frozenset = frozenset()):
+        self.tree, self.config, self.exceptions = tree, {}, exceptions
         self.path = path or tree.root / GOAL_DIR / "graph.toml"
         self.stem = self.path.stem
         self.roots = roots
@@ -172,6 +187,17 @@ class Closure(gu.Goal):
         live = set(self.slug.values())
         self.vanished = [(slug, mark, kept) for slug, (mark, kept) in self.state.items()
                          if slug not in live and (mark != " " or kept)]
+
+    def build(self) -> None:
+        super().build()
+        aside = set(self.exceptions)
+        self.dropped = [(u, v) for u in self.units for v in self.stated_edges[u]
+                        if (self.slug[u], self.slug[v]) in aside]
+        gone = set(self.dropped)
+        self.edges = {u: [v for v in self.stated_edges[u] if (u, v) not in gone and not v.roadmap.completed]
+                      for u in self.units}
+        self.comps = [c for c in gu.strongly_connected(self.units, self.edges) if len(c) > 1]
+        self.uncovered = [cycle_in(min(c, key=self.order), set(c), self.edges) for c in self.comps]
 
     def _located(self, problem: str) -> str:
         return problem.replace(f"{gu.UMBRELLA_DIR}/{self.path.name}", f"{GOAL_DIR}/{self.path.name}", 1) \
@@ -200,10 +226,6 @@ class Closure(gu.Goal):
         rm, kind, ident, bare = r.archived
         found = self.tree.resolve(rm, kind, ident, bare=bare)
         return (None, None) if found is None else (found[0], (found[1], ident))
-
-    def build(self) -> None:
-        super().build()
-        self.edges = {u: [v for v in e if not v.roadmap.completed] for u, e in self.edges.items()}
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
         """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
@@ -266,11 +288,68 @@ class Closure(gu.Goal):
         return f"- [x] `{self.slug[u]}` — {desc} ({'; '.join(clauses)})"
 
 
-def stated_graph(tree: GoalTree, exclude: list[tuple[Roadmap, str]] = ()) -> Closure:
+def cycle_in(start: Unit, comp: set, edges: dict) -> list[Unit]:
+    """A shortest cycle through `start` along `edges` inside `comp`, `start` at both ends."""
+    back, frontier = {start: None}, [start]
+    while frontier:
+        nxt = []
+        for u in frontier:
+            for v in edges[u]:
+                if v is start:
+                    path = [u]
+                    while back[path[-1]] is not None:
+                        path.append(back[path[-1]])
+                    return path[::-1] + [start]
+                if v in comp and v not in back:
+                    back[v] = u
+                    nxt.append(v)
+        frontier = nxt
+    return []
+
+
+def stated_graph(tree: GoalTree, exclude: list[tuple[Roadmap, str]] = (),
+                 exceptions: frozenset = frozenset()) -> Closure:
     """The closure of every active roadmap of the checkout: its `stated_edges` are what each unit states
     it needs, under the given exclusions."""
     active = [(rm, None) for rm in sorted(tree.roadmaps.values(), key=lambda r: r.rel) if not rm.completed]
-    return Closure(tree, active, exclude)
+    return Closure(tree, active, exclude, exceptions=exceptions)
+
+
+def load_exceptions(root: pathlib.Path) -> frozenset:
+    """The edges `goals/cycle-exceptions.toml` sets aside, as (slug, slug): each `[[edge]]` names a `unit`
+    and a unit it `needs`, by item slug. A missing file sets nothing aside."""
+    path = root / GOAL_DIR / EXCEPTIONS
+    where = f"{GOAL_DIR}/{EXCEPTIONS}"
+    if not path.is_file():
+        return frozenset()
+    try:
+        config = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as e:
+        raise GoalError(f"{where} does not parse: {e}")
+    edges = config.get("edge", [])
+    if set(config) - {"edge"} or not isinstance(edges, list) or not all(
+            isinstance(e, dict) and set(e) == EXCEPTION_KEYS and all(isinstance(v, str) and v for v in e.values())
+            for e in edges):
+        raise GoalError(f"{where}: only `[[edge]]` tables, each with a `unit` and the unit it `needs`, by slug")
+    out = [(e["unit"], e["needs"]) for e in edges]
+    twice = sorted({e for e in out if out.count(e) > 1})
+    if twice:
+        raise GoalError(f"{where}: listed twice: " + ", ".join(f"{a} needs {b}" for a, b in twice))
+    return frozenset(out)
+
+
+def exceptions_text(edges) -> str:
+    """`goals/cycle-exceptions.toml` listing `edges`, (slug, slug), sorted."""
+    out = [
+        "# The dependencies set aside when the work of a goal is ordered: the stated graph less these edges",
+        "# must have no cycle among the items of any goal, and the same edge is set aside in every goal that",
+        "# contains it. An edge set aside stays a stated dependency: it never removes a section from a goal.",
+        "# Reviewed by hand; `gen_goals.py` fails on a cycle these do not break and on an edge a goal does not",
+        "# state.",
+    ]
+    for a, b in sorted(edges):
+        out += ["", "[[edge]]", f"unit = {gu.toml_string(a)}", f"needs = {gu.toml_string(b)}"]
+    return "\n".join(out) + "\n"
 
 
 def members(graph: Closure, roots: list[Unit]) -> set[Unit]:
@@ -323,7 +402,7 @@ def load_goal(path: pathlib.Path) -> dict:
 class GoalFile:
     """A goal file, its closure and the items file generated from it."""
 
-    def __init__(self, tree: GoalTree, path: pathlib.Path):
+    def __init__(self, tree: GoalTree, path: pathlib.Path, exceptions: frozenset = frozenset()):
         self.tree, self.path, self.stem = tree, path, path.stem
         self.config = load_goal(path)
         where = f"{GOAL_DIR}/{path.name}"
@@ -338,7 +417,7 @@ class GoalFile:
                     raise GoalError(f"exclude: {rm.rel} is archived; its units are done and nothing is excluded")
                 exclude.append((rm, e["layer"]))
             self.items_path = path.with_name(self.stem + ITEMS_SUFFIX)
-            self.closure = Closure(tree, roots, exclude, path, read_state(self.items_path))
+            self.closure = Closure(tree, roots, exclude, path, read_state(self.items_path), exceptions)
         except GoalError as e:
             raise GoalError(f"{where}: {e}") from None
 
@@ -364,16 +443,23 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
         "publishes what the goal contains and in what order its items depend on each other.",
         "Each item is a section of a roadmap that the roots need, directly or through other items, or a layer "
         "that has no sections; a need of a layer that has sections is a need of each of its sections. "
+        "A layer that states needs in its own text, outside its sections, is also an item, for that text. "
         "`needs:` names what its *Needs:* or *Prerequisites:* lines name or, for a section that has none, what "
-        "the Dependencies subsection of its layer cites; for a layer, also what its own Dependencies "
-        "subsection names. `serves:` names the root roadmaps whose units need the item directly. Its slug is "
+        "the sentences about it in the Dependencies subsection of its layer name (a sentence that names none "
+        "of the layer's sections is about every one); for a layer without sections, also what its own "
+        "Dependencies subsection names. `serves:` names the root roadmaps whose units need the item directly. Its slug is "
         "the roadmap's id and the id its heading starts with. An item of a roadmap under Completed/ is done "
         "by archival and needs nothing; an item that cites it is in the goal with it, and its `needs:` leaves "
         "it out, since it is satisfied. Items are grouped by area, the areas of the roots last.",
+        "An item marked `[~]` with a `held:` clause waits until its README says what it needs: its *Needs:* "
+        "line offers a choice of route (`A or B`, none of which is a need until the README chooses), a "
+        "sentence of its layer's Dependencies subsection names the layer's sections in more than one place, or "
+        "a reference read as one of its needs resolves to nothing. A recorded `[x]` outranks a hold.",
         f"This file is generated by `{SCRIPT}` from `{GOAL_DIR}/{name}.toml` and the roadmaps' READMEs. "
         "Everything is regenerated except an item's mark and the clauses the generator does not write, which "
-        "are kept by slug. A line starting with `>` records a dependency set aside to order the work; the "
-        "item it names stays in the goal.",
+        f"are kept by slug. A line starting with `>` records a dependency that `{GOAL_DIR}/{EXCEPTIONS}` sets "
+        f"aside to order the work; the item it names stays in the goal. `{GOAL_DIR}/{DIAGNOSTICS}` lists "
+        "what the reader could not settle.",
     ]
     out = [f"# {name}: items"]
     for p in paragraphs:
@@ -392,16 +478,106 @@ def items_text(closure: Closure, name: str, config: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def located(tree: GoalTree, where: str) -> str:
+    """`Name:line` of a reference as the README's path and line."""
+    name, line = where.rsplit(":", 1)
+    return f"{tree.roadmaps[name].rel}/README.md:{line}"
+
+
+def diagnostics_text(tree: GoalTree, goals: list[GoalFile]) -> str:
+    """`goals/DIAGNOSTICS.md`: for the items of the goals, what the reader held, what does not resolve,
+    the dependencies set aside and the cycles nothing sets aside, each with the goals it concerns."""
+    held, unresolved, aside, cycles = {}, {}, {}, []
+    for g in goals:
+        c = g.closure
+        for u in c.units:
+            if c.holds.get(u):
+                held.setdefault((c.file_order(u), c.slug[u]), (u, ", ".join(c.holds[u]), []))[2].append(g.stem)
+        for r in c.unresolved:
+            key = (r.where.rsplit(":", 1)[0], int(r.where.rsplit(":", 1)[1]), r.what)
+            unresolved.setdefault(key, (r, []))[1].append(g.stem)
+        for u, v in c.dropped:
+            aside.setdefault((c.slug[u], c.slug[v]), (c.edge_where[(u, v)], []))[1].append(g.stem)
+        cycles += [(g.stem, " -> ".join(c.slug[u] for u in cyc)) for cyc in c.uncovered]
+    out = ["# Goals: dependency diagnostics", ""]
+    out += textwrap.wrap(
+        f"Generated by `{SCRIPT}` for the items of the goals in this directory: what the reader of the "
+        "roadmaps' READMEs could not settle, so that a README can be made to say it. The stated graph of every "
+        f"roadmap, with the place of each dependency, is `{SCRIPT} --graph FILE`.", gu.WRAP,
+        break_long_words=False, break_on_hyphens=False)
+
+    def section(title, intro, lines):
+        nonlocal out
+        out += ["", f"## {title}", ""] + textwrap.wrap(intro, gu.WRAP, break_long_words=False,
+                                                       break_on_hyphens=False) + [""]
+        out += lines or ["None."]
+
+    section("Held items", "Marked `[~]` with a `held:` clause in the items files until the README says what "
+            "the item needs.",
+            [f"- `{slug}` ({u.roadmap.rel}/README.md:{u.line}): {reason}. Goals: {', '.join(gs)}."
+             for (_o, slug), (u, reason, gs) in sorted(held.items())])
+    section("References that do not resolve", "On a *Needs:* or *Prerequisites:* line or in a Dependencies "
+            "subsection read for an item: the id names no unit of that roadmap, so the item is held until the "
+            "README is corrected.",
+            [f"- {located(tree, r.where)}: {r.what.replace(' (*Needs:*)', '').replace(' (Dependencies)', '')}: "
+             f"{tree.why(r)}. Goals: {', '.join(gs)}."
+             for _k, (r, gs) in sorted(unresolved.items())])
+    section("Dependencies set aside", f"Listed in `{GOAL_DIR}/{EXCEPTIONS}`: stated, and set aside only to "
+            "order the work.",
+            [f"- `{a}` needs `{b}` ({', '.join(located(tree, w) for w in where)}). Goals: {', '.join(gs)}."
+             for (a, b), (where, gs) in sorted(aside.items())])
+    section("Cycles nothing sets aside", f"Each fails the check until `{GOAL_DIR}/{EXCEPTIONS}` sets one of "
+            "its edges aside or a README changes.",
+            [f"- {stem}: {cyc}" for stem, cyc in sorted(cycles)])
+    return "\n".join(out) + "\n"
+
+
+def graph_json(tree: GoalTree, graph: Closure) -> dict:
+    """The stated graph of the checkout as JSON: units, stated edges with their places, holds, the edges set
+    aside and a cycle through each strongly connected component that remains."""
+    slug = graph.slug
+    return {
+        "units": [{"slug": slug[u], "roadmap": tree.id_of[u.roadmap], "file": f"{u.roadmap.rel}/README.md",
+                   "line": u.line, "kind": u.kind, "title": graph.title(u)}
+                  for u in sorted(graph.units, key=graph.file_order)],
+        "edges": [{"unit": slug[u], "needs": slug[v], "rank": graph.edge_rank[(u, v)],
+                   "at": [located(tree, w) for w in graph.edge_where[(u, v)]]}
+                  for u in sorted(graph.units, key=graph.file_order)
+                  for v in sorted(graph.stated_edges[u], key=graph.file_order)],
+        "holds": [{"slug": slug[u], "reasons": graph.holds[u]}
+                  for u in sorted(graph.units, key=graph.file_order) if graph.holds.get(u)],
+        "set_aside": [{"unit": slug[u], "needs": slug[v]} for u, v in graph.dropped],
+        "cycles": [[slug[u] for u in cyc] for cyc in graph.uncovered],
+        "unresolved": [{"at": located(tree, r.where), "ref": r.what, "why": tree.why(r)} for r in graph.unresolved],
+    }
+
+
 def goal_paths(root: pathlib.Path) -> list[pathlib.Path]:
-    return sorted((root / GOAL_DIR).glob("*.toml"))
+    return sorted(p for p in (root / GOAL_DIR).glob("*.toml") if p.name != EXCEPTIONS)
+
+
+def exception_problems(goals: list[GoalFile], exceptions: frozenset) -> list[str]:
+    """Each exception whose unit is an item of a goal that does not state the dependency."""
+    out = []
+    for a, b in sorted(exceptions):
+        for g in goals:
+            c = g.closure
+            by_slug = {s: u for u, s in c.slug.items()}
+            if a in by_slug and (b not in by_slug or by_slug[b] not in c.stated_edges[by_slug[a]]):
+                out.append(f"{GOAL_DIR}/{EXCEPTIONS}: `{a}` needs `{b}` is not a stated dependency of the goal "
+                           f"{g.stem}; remove the edge")
+                break
+    return out
 
 
 def main(argv: list[str]) -> int:
-    extra = None
-    if argv[:1] == ["--items"] and len(argv) == 2:
+    graph_file = extra = None
+    if argv[:1] == ["--graph"] and len(argv) == 2:
+        mode, graph_file = "--graph", pathlib.Path(argv[1])
+    elif argv[:1] == ["--items"] and len(argv) == 2:
         mode, extra = argv[0], pathlib.Path(argv[1]).resolve()
     elif len(argv) > 1 or (argv and argv[0] not in ("--fix", "--stats")):
-        print(f"usage: python3 {SCRIPT} [--fix | --stats | --items FILE]", file=sys.stderr)
+        print(f"usage: python3 {SCRIPT} [--fix | --stats | --graph FILE | --items FILE]", file=sys.stderr)
         return 2
     else:
         mode = argv[0] if argv else "check"
@@ -409,16 +585,32 @@ def main(argv: list[str]) -> int:
     goals: list[GoalFile] = []
     try:
         tree = GoalTree(ROOT)
+        exceptions = load_exceptions(ROOT)
     except GoalError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
+    if mode == "--graph":
+        graph = stated_graph(tree, exceptions=exceptions)
+        data = graph_json(tree, graph)
+        graph_file.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        held = collections.Counter(r.split(" ", 2)[0] + (" choice" if r.startswith("route") else "")
+                                   for h in data["holds"] for r in h["reasons"])
+        print(f"wrote {graph_file}: {len(data['units'])} units, {len(data['edges'])} stated edges, "
+              f"{len(data['holds'])} held ({', '.join(f'{n} {k}' for k, n in sorted(held.items()))}), "
+              f"{len(data['set_aside'])} set aside, {len(data['cycles'])} cycles not set aside, "
+              f"{len(data['unresolved'])} references that do not resolve")
+        return 0
     paths = goal_paths(ROOT)
     for path in paths + ([extra] if extra and extra not in paths else []):
         try:
-            goals.append(GoalFile(tree, path))
+            goals.append(GoalFile(tree, path, exceptions))
         except GoalError as e:
             problems.append(str(e))
     problems += [p for g in goals for p in g.closure.unread]
+    problems += [f"{GOAL_DIR}/{g.path.name}: a cycle among its items that {GOAL_DIR}/{EXCEPTIONS} does not "
+                 f"break: {' -> '.join(g.closure.slug[u] for u in cyc)}; set one of its edges aside there"
+                 for g in goals for cyc in g.closure.uncovered]
+    problems += exception_problems(goals, exceptions)
     if mode == "--items":
         for p in problems:
             print(f"error: {p}", file=sys.stderr)
@@ -427,6 +619,8 @@ def main(argv: list[str]) -> int:
     gone = [f"{GOAL_DIR}/{g.items_path.name}: {slug} [{mark}]" + (f" ({'; '.join(kept)})" if kept else "")
             + " is no longer an item; what the file recorded for it is dropped"
             for g in goals for slug, mark, kept in g.closure.vanished]
+    outputs = [(g.items_path, g.text()) for g in goals]
+    outputs.append((ROOT / GOAL_DIR / DIAGNOSTICS, diagnostics_text(tree, goals)))
     if mode == "--stats":
         for g in goals:
             c = g.closure
@@ -434,30 +628,29 @@ def main(argv: list[str]) -> int:
             print(f"goal {g.stem}: {len(c.units)} items in {len(areas)} areas, "
                   f"{sum(1 for u in c.units if u.roadmap.completed)} archived; "
                   f"{sum(len(v) for v in c.stated_edges.values())} stated dependencies, "
-                  f"{len(c.dropped)} set aside for cycles; {len(c.unresolved)} ids not resolved")
+                  f"{len(c.dropped)} set aside for cycles, {len(c.uncovered)} cycles not set aside; "
+                  f"{sum(1 for u in c.units if c.holds.get(u))} held; {len(c.unresolved)} ids not resolved")
             for p in c.unread_inside:
                 print(f"  warning: {p}")
         for p in problems + gone:
             print(f"  problem: {p}")
         return 0
     if mode == "--fix":
-        for g in goals:
-            text = g.text()
-            if not g.items_path.exists() or g.items_path.read_text(encoding="utf-8") != text:
-                g.items_path.write_text(text, encoding="utf-8")
-                print(f"wrote {g.items_path.relative_to(ROOT).as_posix()}")
+        for path, text in outputs:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                path.write_text(text, encoding="utf-8")
+                print(f"wrote {path.relative_to(ROOT).as_posix()}")
         for line in gone:
             print(line, file=sys.stderr)
         for p in problems:
             print(f"error: {p}", file=sys.stderr)
         return 1 if problems else 0
     drift = []
-    for g in goals:
-        rel = g.items_path.relative_to(ROOT).as_posix()
-        text = g.text()
-        if not g.items_path.exists():
+    for path, text in outputs:
+        rel = path.relative_to(ROOT).as_posix()
+        if not path.exists():
             drift.append(f"{rel}: missing")
-        elif (old := g.items_path.read_text(encoding="utf-8")) != text:
+        elif (old := path.read_text(encoding="utf-8")) != text:
             drift.append(f"{rel}: differs from the generated file, first at line {gu.first_difference(old, text)}")
     known = {g.items_path for g in goals} | {p.with_name(p.stem + ITEMS_SUFFIX) for p in goal_paths(ROOT)}
     drift += [f"{p.relative_to(ROOT).as_posix()}: no goal file generates it"
@@ -468,7 +661,7 @@ def main(argv: list[str]) -> int:
         for p in problems:
             print(f"  - {p}")
     if drift:
-        print(("\n" if problems else "") + "The goals' items files are out of sync with the roadmaps' READMEs:\n")
+        print(("\n" if problems else "") + "The goals' generated files are out of sync with the roadmaps' READMEs:\n")
         for d in drift:
             print(f"  - {d}")
         print(f"\nThey are generated, not edited by hand. Run\n  python3 {SCRIPT} --fix\nto regenerate them.")

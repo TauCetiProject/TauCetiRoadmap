@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import shutil
@@ -250,21 +251,246 @@ class GenGoalsTest(unittest.TestCase):
         self.assertEqual(plain, chain)
         comparing = {s: i["needs"] for s, i in self.items(self.generate(root, "Comparing")).items()}
         self.assertEqual(comparing, {**chain, "FamRoute.2.1": ["Zeta.1.1"], "Zeta.1.1": []})
+        # with the child in the goal the layer is still the item of its own text, beside the child's section
+        (root / "goals" / "Whole.toml").write_text(goal(("FamClient", None)), encoding="utf-8")
+        whole = {s: i["needs"] for s, i in self.items(self.generate(root, "Whole")).items()}
+        self.assertEqual(whole, {**chain, "FamClient.1.1": ["FamRoute.Layer1", "FamRoute.2.1"],
+                                 "FamRoute.2.1": ["Zeta.1.1"], "Zeta.1.1": []})
 
     def test_membership_before_cycles(self) -> None:
-        # Alpha2.1.1 needs Beta2.1.1 and Beta2.1.1 needs Alpha2.1.1; the cycle is broken by setting aside the
-        # need of the earlier unit, Alpha2's, on Beta2's. Beta2's section, and Gamma's, which only it needs, are
-        # reached only through that need, and stay in the goal.
+        # Alpha2.1.1 needs Beta2.1.1 and Beta2.1.1 needs Alpha2.1.1. Without an exception the cycle is reported,
+        # with its edges; `goals/cycle-exceptions.toml` sets Alpha2's need of Beta2 aside. Beta2's section, and
+        # Gamma's, which only it needs, are reached only through that need, and stay in the goal.
         root = self.tree("cycle", {
             "Client": "# Roadmap: c\n\n### 1.1 C\n\n*Needs:* Alpha2 §1.1.\n",
             "Alpha2": "# Roadmap: a\n\n### 1.1 A\n\n*Needs:* Beta2 §1.1.\n",
             "Beta2": "# Roadmap: b\n\n### 1.1 B\n\n*Needs:* Alpha2 §1.1; Gamma §2.1.\n",
             **SUPPLIERS}, goals={"Cycle": goal(("Client", ["1.1"]))})
-        text = self.generate(root, "Cycle")
+        tree = gg.GoalTree(root)
+        bare = gg.GoalFile(tree, root / "goals" / "Cycle.toml").closure
+        self.assertEqual([[bare.slug[u] for u in c] for c in bare.uncovered], [["Alpha2.1.1", "Beta2.1.1", "Alpha2.1.1"]])
+        (root / "goals" / gg.EXCEPTIONS).write_text(gg.exceptions_text([("Alpha2.1.1", "Beta2.1.1")]), encoding="utf-8")
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "Cycle.toml", gg.load_exceptions(root))
+        text = g.text()
+        self.assertEqual(g.closure.uncovered, [])
         self.assertEqual({s: i["needs"] for s, i in self.items(text).items()},
                          {"Alpha2.1.1": [], "Beta2.1.1": ["Alpha2.1.1", "Gamma.2.1"], "Gamma.2.1": [],
                           "Client.1.1": ["Alpha2.1.1"]})
         self.assertIn("> Set aside to order the work: `Alpha2.1.1` needs `Beta2.1.1`.", text)
+        self.assertNotIn(gg.EXCEPTIONS, [p.name for p in gg.goal_paths(root)])
+
+    def test_scoped_dependencies(self) -> None:
+        # Layer 2 of a roadmap shaped as RestrictedPowerSeries: a sentence about §§2.1–2.3, one about §2.4 (whose
+        # second clause, naming no section, is about §2.4 too) and one about every section. §2.2 needs Layers 0–1
+        # and Alpha §1.2, never §3.2 or §3.3; §2.4 needs §3.2, §3.3 and Alpha §1.2. A clause naming the layer's
+        # sections in two lists holds them, and its other references stay needs.
+        series = """# Roadmap: series
+
+## Layer 0: coefficients
+
+### 0.1 Coefficients
+
+## Layer 1: norms
+
+### 1.1 Norms
+
+## Layer 2: evaluation
+
+### 2.1 Evaluation
+
+### 2.2 Substitution
+
+### 2.3 Derivatives
+
+### 2.4 Principles
+
+### Dependencies
+
+§§2.1–2.3 use Layers 0–1. The bound in §2.4 uses §3.2; the maximum principle uses §3.3. Mathlib
+substitution; Alpha §1.2 for the topology.
+
+## Layer 3: units
+
+### 3.2 Units
+
+### 3.3 Integral structure
+
+## Layer 4: ordered
+
+### 4.1 First
+
+### 4.2 Second
+
+### Dependencies
+
+§4.2 uses §4.1 and Alpha §1.1.
+"""
+        root = self.tree("scoped", {**SUPPLIERS, "Series": series}, goals={
+            "Scoped": goal(("Series", ["2.2", "2.4", "4.1", "4.2"]))})
+        items = self.items(self.generate(root, "Scoped"))
+        self.assertEqual(items["Series.2.2"]["needs"], ["Alpha.1.2", "Series.0.1", "Series.1.1"])
+        self.assertEqual(items["Series.2.4"]["needs"], ["Alpha.1.2", "Series.3.2", "Series.3.3"])
+        self.assertEqual((items["Series.2.2"]["mark"], items["Series.2.4"]["mark"]), (" ", " "))
+        held = "Dependencies line 39 names sections of the layer in more than one place"
+        for slug in ("Series.4.1", "Series.4.2"):
+            self.assertEqual((items[slug]["mark"], items[slug]["clauses"].get("held"), items[slug]["needs"]),
+                             ("~", held, ["Alpha.1.1"]), slug)
+
+    def test_scoped_dependencies_with_colon_ids(self) -> None:
+        # a clause names its sections by their whole ids, colon suffix and all: each takes only its own supplier
+        work = "# Roadmap: work\n\n## Layer 2: work\n\n### 2.1:alpha First\n\n### 2.2:beta Second\n\n" \
+               "### Dependencies\n\n§2.1:alpha uses Alpha §1.1. §2.2:beta uses Zeta §1.1.\n"
+        root = self.tree("colon", {**SUPPLIERS, "Work": work}, goals={"Colon": goal(("Work", None))})
+        items = self.items(self.generate(root, "Colon"))
+        self.assertEqual({s: (i["mark"], i["needs"]) for s, i in items.items() if s.startswith("Work.")},
+                         {"Work.2.1-alpha": (" ", ["Alpha.1.1"]), "Work.2.2-beta": (" ", ["Zeta.1.1"])})
+
+    def test_a_cited_section_id_is_no_local_scope(self) -> None:
+        # the ids of a citation, resolved or not, never say which sections of the layer a clause is about
+        work = "# Roadmap: work\n\n## Layer 1: work\n\n### 1.1 First\n\n### 1.2 Second\n\n### Dependencies\n\n{}\n"
+        missing = "unresolved reference Missing §1.1"
+        for n, (text, first, second) in enumerate((
+                ("TauCetiRoadmap.Missing §1.1.", (missing, []), (missing, [])),
+                ("MissingRoadmap §1.1.", ("unresolved reference MissingRoadmap §1.1", []),
+                 ("unresolved reference MissingRoadmap §1.1", [])),
+                ("TauCetiRoadmap.Missing §§1.1, 1.2.", (missing + ", unresolved reference Missing §1.2", []),
+                 (missing + ", unresolved reference Missing §1.2", [])),
+                ("TauCetiRoadmap.Missing §1.1; Alpha §1.2.", (missing, ["Alpha.1.2"]), (missing, ["Alpha.1.2"])),
+                ("Alpha §1.1.", (None, ["Alpha.1.1"]), (None, ["Alpha.1.1"])),
+                ("§1.1 uses TauCetiRoadmap.Missing §1.2.", ("unresolved reference Missing §1.2", []), (None, [])))):
+            with self.subTest(text=text):
+                root = self.tree(f"cited{n}", {**SUPPLIERS, "Work": work.format(text)},
+                                 goals={"Cited": goal(("Work", None))})
+                items = self.items(self.generate(root, "Cited"))
+                self.assertEqual([(items[s]["clauses"].get("held"), items[s]["needs"]) for s in ("Work.1.1", "Work.1.2")],
+                                 [first, second])
+
+    def test_route_choice(self) -> None:
+        # A needs B or C, B needs A, C is done: A is held for the choice, which creates no need, so no cycle is
+        # reported; B needs A. A recorded `[x]` outranks the hold; once the README chooses, the hold goes.
+        route = "# Roadmap: route\n\n### 1.1 A\n\n*Needs:* 1.2 or 1.3; Alpha §1.1.\n\n### 1.2 B\n\n" \
+                "*Needs:* 1.1.\n\n### 1.3 C\n"
+        root = self.tree("route", {**SUPPLIERS, "Route": route}, goals={"Choice": goal(("Route", ["1.1", "1.2"]))})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "Choice.toml")
+        self.assertEqual(g.closure.uncovered, [])
+        text = g.text()
+        items = self.items(text)
+        self.assertEqual((items["Route.1.1"]["mark"], items["Route.1.1"]["clauses"].get("held"),
+                          items["Route.1.1"]["needs"]), ("~", "route choice Route §1.2 or Route §1.3", ["Alpha.1.1"]))
+        self.assertEqual(items["Route.1.2"]["needs"], ["Route.1.1"])
+        self.assertNotIn("Route.1.3", items)
+        items_path = root / "goals" / "Choice-items.md"
+        items_path.write_text(text, encoding="utf-8")
+        self.assertEqual(self.items(self.generate(root, "Choice"))["Route.1.1"]["mark"], "~")
+        items_path.write_text(text.replace("- [~] `Route.1.1`", "- [x] `Route.1.1`"), encoding="utf-8")
+        done = self.items(self.generate(root, "Choice"))["Route.1.1"]
+        self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
+        items_path.write_text(text, encoding="utf-8")
+        (root / "TauCetiRoadmap" / "Route" / "README.md").write_text(route.replace("1.2 or 1.3", "1.3"),
+                                                                     encoding="utf-8")
+        chosen = self.items(self.generate(root, "Choice"))["Route.1.1"]
+        self.assertEqual((chosen["mark"], "held" in chosen["clauses"], chosen["needs"]),
+                         (" ", False, ["Alpha.1.1", "Route.1.3"]))
+
+    def test_unresolved_reference_holds(self) -> None:
+        # Alpha's §1.1 needs Beta §9.9, which Beta does not define: the item is held, with the reference and
+        # where it is written; a citation of an archived roadmap and library material are no such reference,
+        # and a recorded `[x]` outranks the hold
+        alpha = ("# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n"
+                 "*Needs:* Mathlib `Finset.sum_comm`; Old §1.1.\n\n## Layer 2: more\n\n### 2.1 Third\n\n"
+                 "### Dependencies\n\n§2.1 uses Beta §7.7.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        old = "# Roadmap: old\n\n### 1.1 Done\n"
+        root = self.tree("unresolved", {"Alpha": alpha, "Beta": beta}, {"Old": old},
+                         goals={"G": goal(("Alpha", None))})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        text = g.text()
+        items = self.items(text)
+        self.assertEqual({s: (i["mark"], i["clauses"].get("held"), i["needs"]) for s, i in items.items()}, {
+            "Old.1.1": ("x", None, []),
+            "Alpha.1.1": ("~", "unresolved reference Beta §9.9", []),
+            "Alpha.1.2": (" ", None, []),
+            "Alpha.2.1": ("~", "unresolved reference Beta §7.7", [])})
+        diagnostics = gg.diagnostics_text(g.tree, [g])
+        self.assertIn("- `Alpha.1.1` (TauCetiRoadmap/Alpha/README.md:3): unresolved reference Beta §9.9. Goals: G.",
+                      diagnostics)
+        self.assertIn("- TauCetiRoadmap/Alpha/README.md:5: Beta §9.9: ", diagnostics)
+        items_path = root / "goals" / "G-items.md"
+        items_path.write_text(text.replace("- [~] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
+        done = self.items(self.generate(root, "G"))["Alpha.1.1"]
+        self.assertEqual((done["mark"], "held" in done["clauses"]), ("x", False))
+
+    def test_recorded_hold_outlives_a_generated_one(self) -> None:
+        # Alpha §1.1 is recorded `[~]`, §1.2 is not: a reference that resolves to nothing holds both, and once
+        # it is corrected §1.1 is still `[~]` with what was recorded for it, while §1.2's hold clears
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("recorded", {"Alpha": alpha, "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items_path, readme = root / "goals" / "G-items.md", root / "TauCetiRoadmap" / "Alpha" / "README.md"
+        items_path.write_text(self.generate(root, "G").replace("- [ ] `Alpha.1.1` — §1.1 First (",
+                                                               "- [~] `Alpha.1.1` — §1.1 First (partial: #17; "),
+                              encoding="utf-8")
+        for text, held in ((alpha.replace("Beta §1.1", "Beta §9.9"), "unresolved reference Beta §9.9"), (alpha, None)):
+            readme.write_text(text, encoding="utf-8")
+            items_path.write_text(self.generate(root, "G"), encoding="utf-8")
+            items = self.items(items_path.read_text(encoding="utf-8"))
+            self.assertEqual((items["Alpha.1.1"]["mark"], items["Alpha.1.1"]["clauses"].get("partial"),
+                              items["Alpha.1.1"]["clauses"].get("held")), ("~", "#17", None), held)
+            self.assertEqual((items["Alpha.1.2"]["mark"], items["Alpha.1.2"]["clauses"].get("held")),
+                             ("~" if held else " ", held))
+
+    def test_missing_roadmap_holds(self) -> None:
+        # a CamelCase name cited as a roadmap's, with a sign and an id, that no roadmap has holds the item;
+        # a source (an author, a bibliography key, a name before a locator), library material and a Lean
+        # name in code font are not read as roadmaps
+        alpha = ("# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* MissingRoadmap §1.1.\n\n### 1.2 Second\n\n"
+                 "*Needs:* Kato §12.10; Mathlib `Finset.sum_comm`; Tau Ceti `Foo.bar`; BrionFlags §1.3; "
+                 "KnutsonBottSamelson §4, p. 4.\n\n"
+                 "### 2.1 Third\n\n*Needs:* Beta §1.1.\n\n## References\n\n- **[BrionFlags]** M. Brion, Flag varieties.\n")
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        root = self.tree("missing", {"Alpha": alpha, "Beta": beta}, goals={"G": goal(("Alpha", None))})
+        held = {s: (i["mark"], i["clauses"].get("held"), i["needs"]) for s, i in self.items(self.generate(root, "G")).items()}
+        self.assertEqual(held, {"Beta.1.1": (" ", None, []),
+                                "Alpha.1.1": ("~", "unresolved reference MissingRoadmap §1.1", []),
+                                "Alpha.1.2": (" ", None, []), "Alpha.2.1": (" ", None, ["Beta.1.1"])})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        self.assertIn("MissingRoadmap §1.1: no roadmap has that name", gg.diagnostics_text(g.tree, [g]))
+        text = "*Needs:* `ToroidalSpace` §2.1; McGerty2006 §2; TauCetiRoadmap.OtherMissing Layer 3."
+        self.assertEqual(gg.gu.unknown_names(text, [(0, len(text))], set()), {"OtherMissing"})
+        # a supplier deleted: a name another commit had (`gone`) is read as a roadmap's and holds its citer
+        shutil.rmtree(root / "TauCetiRoadmap" / "Beta")
+        (root / "goals" / "G-items.md").unlink(missing_ok=True)
+        g = gg.GoalFile(gg.GoalTree(root, gone={"Beta", "Alpha"}), root / "goals" / "G.toml")
+        self.assertEqual(self.items(g.text())["Alpha.2.1"]["clauses"].get("held"), "unresolved reference Beta §1.1")
+
+    def test_missing_qualified_roadmap_holds(self) -> None:
+        # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
+        for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),
+                           ("`TauCetiRoadmap.PDE` §1.1", "PDE §1.1"), ("TauCetiRoadmap.PDE Layer 2", "PDE Layer 2"),
+                           ("TauCetiRoadmap.Missing2006 §1.1", "Missing2006 §1.1"),
+                           ("TauCetiRoadmap.Missing §P1.18", "Missing §P1.18"),
+                           ("TauCetiRoadmap.Missing Layer A", "Missing Layer A")):
+            with self.subTest(line=line):
+                alpha = f"# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* {line}.\n"
+                root = self.tree("qualified", {"Alpha": alpha}, goals={"G": goal(("Alpha", None))})
+                g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+                self.assertEqual(self.items(g.text())["Alpha.1.1"]["clauses"].get("held"), f"unresolved reference {what}")
+                self.assertIn(f"{what}: no roadmap has that name", gg.diagnostics_text(g.tree, [g]))
+                shutil.rmtree(root)
+        # outside a statement of dependency, or a Lean name under the prefix, it is no citation
+        text = "*Needs:* `TauCetiRoadmap.Foo.bar` §1; TauCetiRoadmap.Foo.Suggested §2; Mathlib.PDE §3."
+        self.assertEqual(gg.gu.unknown_names(text, [(0, len(text))], set()), set())
+        self.assertEqual(gg.gu.unknown_names("TauCetiRoadmap.PDE §1.1", [], set()), set())
+
+    def test_archived_section_that_does_not_exist(self) -> None:
+        # Completed/Beta defines §1.1 only: a citation of its §9.9 is unresolved and holds, its §1.1 is done
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §9.9.\n\n### 1.2 Second\n\n*Needs:* Beta §1.1.\n"
+        root = self.tree("archived9", {"Alpha": alpha}, {"Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        self.assertEqual({s: (i["mark"], i["clauses"].get("held"), i["needs"])
+                          for s, i in self.items(self.generate(root, "G")).items()},
+                         {"Beta.1.1": ("x", None, []), "Alpha.1.1": ("~", "unresolved reference Beta §9.9", []),
+                          "Alpha.1.2": (" ", None, [])})
 
     def test_members_cut_from_the_stated_graph(self) -> None:
         client = "# Roadmap: client\n\n### 1.1 Needs the route\n\n*Needs:* FamRoute Layer 1.\n"
@@ -316,11 +542,41 @@ class GenGoalsTest(unittest.TestCase):
         code, output = run()
         self.assertEqual(code, 1, output)
         self.assertIn("goals/Small-items.md: missing", output)
+        self.assertIn("goals/DIAGNOSTICS.md: missing", output)
         code, output = run("--fix")
         self.assertEqual(code, 0, output)
         code, output = run()
         self.assertEqual(code, 0, output)
         self.assertIn("Goals in sync: Small (2 items).", output)
+        # the stated graph of every roadmap, each edge with its place
+        code, output = run("--graph", str(root / "graph.json"))
+        self.assertEqual(code, 0, output)
+        graph = json.loads((root / "graph.json").read_text(encoding="utf-8"))
+        self.assertIn({"unit": "Alpha.1.2", "needs": "Alpha.1.1", "rank": 1,
+                       "at": ["TauCetiRoadmap/Alpha/README.md:9"]}, graph["edges"])
+        self.assertEqual(set(graph), {"units", "edges", "holds", "set_aside", "cycles", "unresolved"})
+        # a cycle among a goal's items that nothing sets aside fails, naming its edges; an exception that is
+        # not a stated dependency fails; with the edge set aside the check passes and the diagnostics list it
+        alpha = root / "TauCetiRoadmap" / "Alpha" / "README.md"
+        alpha.write_text(alpha.read_text(encoding="utf-8").replace("### 1.1 First\n", "### 1.1 First\n\n*Needs:* 1.2.\n"),
+                         encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/Small.toml: a cycle among its items that goals/cycle-exceptions.toml does not break: "
+                      "Alpha.1.1 -> Alpha.1.2 -> Alpha.1.1", output)
+        exceptions = root / "goals" / gg.EXCEPTIONS
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2"), ("Alpha.1.1", "Gamma.2.1")]),
+                              encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn("`Alpha.1.1` needs `Gamma.2.1` is not a stated dependency of the goal Small", output)
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        code, output = run()
+        self.assertEqual(code, 0, output)
+        self.assertIn("- `Alpha.1.1` needs `Alpha.1.2` (TauCetiRoadmap/Alpha/README.md:7). Goals: Small.",
+                      (root / "goals" / gg.DIAGNOSTICS).read_text(encoding="utf-8"))
         (root / "goals" / "Gone-items.md").write_text("# stale\n", encoding="utf-8")
         (root / "goals" / "Broken.toml").write_text(goal(("Omega", None)), encoding="utf-8")
         code, output = run()

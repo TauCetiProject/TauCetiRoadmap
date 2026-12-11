@@ -99,14 +99,15 @@ jobs:
           git add umbrellas
           git diff --cached --quiet -- umbrellas || echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      # The goals' items files land with the umbrellas, on the same schedule.
+      # The goals' items files land with the umbrellas, on the same schedule. A problem the check reports
+      # (a cycle nothing sets aside, a root a README no longer defines) is a warning here: the files are
+      # written all the same, and goals.yml fails the next pull request that touches the goals.
       - name: Regenerate the goals
         id: goals
         if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
-          python3 .github/scripts/gen_goals.py --fix
-          python3 .github/scripts/gen_goals.py
+          python3 .github/scripts/gen_goals.py --fix || echo "::warning::gen_goals.py reports a problem; see its output"
           git add goals
           git diff --cached --quiet -- goals || echo "changed=true" >> "$GITHUB_OUTPUT"
 
@@ -282,12 +283,12 @@ jobs:
       contents: read
       pull-requests: write
     # Pinned to a full TauCetiProgress SHA, and `progress_ref` must be the SAME SHA.
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@21674b78fff75fe4f9cf14d219ccf4b74fc6028c
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/merge.yml@f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
     with:
       runs_on: '"ubuntu-latest"'
       prs: ${{ needs.prepare.outputs.prs || '[]' }}
       onto: ${{ needs.prepare.outputs.onto }}
-      progress_ref: 21674b78fff75fe4f9cf14d219ccf4b74fc6028c
+      progress_ref: f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
       # `tau-ceti-roadmap-sync`; see progress-merge.yml for why it must be this App.
       app_id: ${{ vars.SYNC_BOT_APP_ID }}
       hold_while_queue_busy: ${{ needs.prepare.outputs.hold == 'true' }}

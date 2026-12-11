@@ -16,7 +16,7 @@ Bloch–Kato condition `H¹_f` (SelmerIwasawaCohomology, PadicHodgeRegulators), 
 Kummer frames `W(k)⟦u⟧ → A_inf` and Breuil–Kisin modules (FiniteFlatGroupsAndIntegralPadicHodgeTheory), and
 Breuil–Kisin–Fargues modules (AInfCohomology). The layers state this theory
 in the forms in which the route proves and uses it. All their statements are over `ℂ_p` and concern groups `Γ` mapping
-to `G_p = Gal(ℚ̄_p/ℚ_p)` with open image. Crystalline representations use the predicate of PadicPeriodRings §4.3,
+to `G_p = Gal(ℚ̄_p/ℚ_p)` with open image. Crystalline representations use the predicate of PadicPeriodRings §7.3,
 defined with `B_cris`; potentially crystalline means crystalline after a finite extension. The route's spanning
 conditions over Colmez's `B_max` are auxiliary admissibility predicates, not alternative definitions of these
 standard notions: Layer 3 proves their equivalence with the crystalline predicate, on continuous Galois
@@ -127,9 +127,9 @@ for a lattice in a continuous representation of `G_K` they are the same group (4
 | `ι_a, 𝒦_a` | `r ↦ φ^{−a}(r)` from `A_inf` to `B_dR`; the value field of a Kummer chart | 5.1 |
 | `𝒪_ℰ, 𝒪̂_{ℰ^ur}, Γ'_∞` | the coefficient rings of the frame of a chart; the elements of `Γ'` fixing `z` | 5.6 |
 | `(O, ζ), L, M(L), N(L), a(L)` | coefficients, a jump lattice, its `A_inf`-module and Breuil–Kisin module, its jump bound | 5.6 |
-| `A_cris, B_cris⁺, B_cris, D_cris(V)` | Fontaine's crystalline periods and invariants (PadicPeriodRings §§4.1, 4.2) | 1.3, 3.5 |
+| `A_cris, B_cris⁺, B_cris, D_cris(V)` | Fontaine's crystalline periods and invariants (PadicPeriodRings §§4.3, 5.1, 6.1) | 1.3, 3.5 |
 | `ι, D_max(V)` | the inclusion of `B_cris` in `B_max`; `(B_max ⊗ V)^{G_K}` | 1.3, 3.5 |
-| `D_dR(V)` | `(B_dR ⊗_{ℚ_p} V)^{G_K}`, a filtered `K`-space (PadicPeriodRings §4.2) | 3.4 |
+| `D_dR(V)` | `(B_dR ⊗_{ℚ_p} V)^{G_K}`, a filtered `K`-space (PadicPeriodRings §6.1) | 3.4 |
 | `W_γ, W{q}` | `ℂ_p ⊗_{E,γ} V`; `W(q)^{G_L}` | 3.4 |
 | `D_pst(V), r_D(w), α(w)` | potentially semistable periods, Fontaine's operator `w̄∘φ^{−α(w)}`, the exponent of arithmetic Frobenius (NoncommutativeAndEquivariantIwasawa §F.6) | 3.5, 3.7 |
 | `H¹_f(Γ, T)` | the finite part of `H¹(Γ, T)`, `T` flat over `ℤ_p` | 3.1 |
@@ -245,29 +245,33 @@ pinned here, has the kernel of `θ` for the integers of a complete algebraically
 *Origin:* this roadmap's own formulation: the canonical carriers of Mathlib, PadicPeriodRings and PadicHodgeTheory,
 with the presentation used by [ShortProof] expressed as theorems on those carriers.
 
-- Use `A_max`, `B_max⁺ = A_max[1/p]` and `B_max = B_max⁺[1/log[ε]]` supplied by PadicPeriodRings §4.1 for
-  `C = ℂ_p`; `B⁺` is notation for this `B_max⁺`. Their Frobenius, Galois actions and maps are the supplied ones.
+- Use the generator-independent `A_max`, `B_max⁺ = A_max[1/p]` and `B_max` supplied by
+  PadicPeriodRings §5.2 for `C = ℂ_p`; `B⁺` is notation for this `B_max⁺`. PadicPeriodRings §5.2 requires the public carriers
+  `TauCeti.Perfectoid.AMax`, `BMaxPlus` and `BMax` to be defined from `ker θ` and the full cyclotomic period line,
+  choosing neither a generator of `ker θ` nor a Tate basis. The chosen `ξ` and `ε` of 1.1–1.2
+  give presentations, including `B_max ≃ B_max⁺[1/log[ε]]`, compatible with the supplied Frobenius, Galois actions
+  and maps.
   Prove the presentation of this same `A_max` as the `p`-adic completion of `A_inf[X]/(pX − ξ)` by sending
   `X` to `ξ/p`. Use the regularity of `ξ` modulo `p` from 1.2 to identify the quotient with
   `A_inf[ξ/p] ⊆ A_inf[1/p]`. This presentation is a theorem, not the definition of a second carrier. Its
   rationalization is `B⁺ = B_max⁺`, and the maps from `A_inf`, the Frobenius, the Galois action and `θ` that the
-  presentation carries are the supplied structures of PadicPeriodRings §4.1: they agree on the dense subalgebra
+  presentation carries are the supplied structures of PadicPeriodRings §5.2: they agree on the dense subalgebra
   `A_inf[ξ/p]`.
 - Use Mathlib's `BDeRhamPlus O_C p` and `BDeRham O_C p` for `B_dR⁺` and `B_dR`, respectively, with the
-  canonical maps, topology, filtration and Galois action developed by PadicPeriodRings §§1.5, 4.1. Do not define
+  canonical maps, topology, filtration and Galois action developed by PadicPeriodRings §§3.1–3.3. Do not define
   a replacement `B_dR⁺` by completing `B⁺`, or a replacement `B_dR` as its fraction field. Section 1.4(d)
   proves the `B⁺`-completion presentation on Mathlib's carrier; 1.5(b) proves its fraction-field description.
 - The monoid `ℕ × G_p` acts on the supplied `A_max`, `B⁺` and `B_max` by the supplied commuting Frobenius
   and Galois actions, with `(n,g)` acting as `φ^n∘g`. Their restrictions to `A_inf` agree with 1.1.
   Use the supplied `G_p`-action on Mathlib's de Rham rings; no Frobenius endomorphism of `B_dR⁺` is asserted.
   The Frobenius maps on the presentations of `B⁺` and of `B_max = B⁺[1/μ]` (below) agree with the supplied
-  Frobenius, which is injective on `B_max` (PadicPeriodRings §4.1).
+  Frobenius, which is injective on `B_max` (PadicPeriodRings §5.3).
 - Use the supplied maps `θ : A_max → O_C`, `θ : B⁺ → ℂ_p` and `θ : B_dR⁺ → ℂ_p`, with `ξ/p ↦ 0`.
   Prove that the maps out of the quotient and completion presentation agree with these maps.
-- Use Fontaine's `A_cris`, `B_cris⁺ = A_cris[1/p]` and `B_cris` supplied by PadicPeriodRings §§3, 4.1, with their
+- Use Fontaine's `A_cris`, `B_cris⁺ = A_cris[1/p]` and `B_cris` supplied by PadicPeriodRings §§4.3, 5.1, with their
   Frobenius and Galois action, and `log[ε] ∈ A_cris`, Fontaine's period for the `ε` of 1.1. For `K` as in the
   Conventions, `K_0` lies in `B_cris⁺` through `W(k) ⊆ A_inf`. Write `ι` for the map `A_cris → A_max` of
-  PadicPeriodRings §4.1, which sends `γ_n(ξ)` to `(p^n/n!)(ξ/p)^n`, and for the maps it induces after inverting `p`
+  PadicPeriodRings §5.2, which sends `γ_n(ξ)` to `(p^n/n!)(ξ/p)^n`, and for the maps it induces after inverting `p`
   and `log[ε]`.
 
 The integral statements of Layers 2, 5 and 6 are made in `B⁺` and `A_max`, not in Fontaine's `B_cris⁺` and `A_cris`:
@@ -293,8 +297,8 @@ The inclusions and `B_cris` comparisons of 1.4 (f), (g) and 1.5 (e) are theorems
 The original source names below identify the proof being ported, not an instruction to retain its separate ring
 definitions.
 
-*Needs:* 1.1, 1.2; PadicPeriodRings §§1.5, 3, 4.1 (Mathlib's de Rham carriers, the logarithmic period,
-the maximal period rings and their canonical maps, topology, filtration and action).
+*Needs:* 1.1, 1.2; PadicPeriodRings §§3.1–3.3, 4.3, 5.1–5.3 (de Rham carriers, the logarithmic period,
+crystalline and maximal period rings, comparison maps and injective Frobenius).
 
 [ShortProof], `Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (`New.Period.Amax`, `New.Period.Amax.xiDivP`,
 `New.Period.BPlus`, `New.Period.Bmax`, `New.Period.BdRPlus`, `New.Period.actAmax`, `New.Period.actBPlus`,
@@ -318,9 +322,9 @@ each application of Frobenius gain one power of `p` in the approximation of `p^{
 error in `τ^{n+1}p^k A_max`, and the approximations converge for the `(p, ξ)`-adic topology of 1.2 (d).
 
 *Proof route:* (f) The presentation formulas `ξ^n/n! = (p^n/n!)(ξ/p)^n` and `φ(ξ) ∈ (p, ξ^p)` identify the maps of the
-statement with the supplied ones of PadicPeriodRings §4.1; their injectivity and the inclusions of the Frobenius images
-are results of that supplier. (g) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)` (PadicPeriodRings §4.1).
-The ring `B_max^{G_K}` contains `ι(B_cris^{G_K}) = K_0` (PadicPeriodRings §4.3), and `φ` maps it injectively and
+statement with the supplied ones of PadicPeriodRings §5.2; their injectivity and the inclusions of the Frobenius images
+are results of that supplier. (g) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)` (PadicPeriodRings §5.2).
+The ring `B_max^{G_K}` contains `ι(B_cris^{G_K}) = K_0` (PadicPeriodRings §§7.1–7.2), and `φ` maps it injectively and
 `σ`-semilinearly into `ι(B_cris^{G_K}) = K_0`, so it is `K_0`.
 
 (a) `p` is a non-zero-divisor on `A_max`, which is `p`-adically complete; the maps `A_max → B⁺ → B_max` and
@@ -337,7 +341,7 @@ an element dividing every `a ∈ A_inf` with `θ(φ^{s_j} a) = 0` for all `j`; t
 by every power of `ξ − pa` (`a ∈ A_inf`) is `0`.
 
 (d) On Mathlib's `B_dR⁺`, reuse the discrete valuation ring structure, the surjectivity of `θ`, its kernel
-`ξB_dR⁺` and the unit criterion `θ(x) ≠ 0` supplied by PadicPeriodRings §§1.5, 4.1. Prove that for every `n ≥ 1`
+`ξB_dR⁺` and the unit criterion `θ(x) ≠ 0` supplied by PadicPeriodRings §3.1. Prove that for every `n ≥ 1`
 the natural map `A_inf[1/p]/ξ^n → B⁺/ξ^nB⁺` is bijective, and deduce the canonical identification of the
 `ξ`-adic completion of `B⁺` with this existing `B_dR⁺`, compatibly with `θ` and the Galois action. Use this
 presentation to port completion arguments, rather than retaining a second de Rham ring.
@@ -347,14 +351,14 @@ satisfies `ξ^n v = u·φ(w)` for some `w ∈ V`. Then `p^{n+1} v` lies in the i
 divides `μ` and `e^n y` lies in the image of `A_max` (`y ∈ B⁺`), then so does `p^{2n} y`.
 
 (f) (*`A_cris` in `A_max`*) Use the injective maps `ι : A_cris → A_max`, `ι : B_cris⁺ → B⁺` and their
-Frobenius, Galois, `θ` and de Rham compatibilities from PadicPeriodRings §4.1. Verify that their formulas on
+Frobenius, Galois, `θ` and de Rham compatibilities from PadicPeriodRings §5.2. Verify that their formulas on
 the quotient and completion presentations of 1.3 and (d) agree with the supplied maps. In particular retain the
 supplied inclusions `φ(A_max) ⊆ ι(A_cris)` and `φ(B⁺) ⊆ ι(B_cris⁺)`.
 
 (g) (*invariants*) For every `K` as in the Conventions, `B_max^{φ=1} = ι(B_cris^{φ=1})` and
 `B_max^{G_K} = ι(B_cris^{G_K}) = K_0`.
 
-*Needs:* 1.2, 1.3; PadicPeriodRings §3, §4.1, §4.3
+*Needs:* 1.2, 1.3; PadicPeriodRings §§3.1–3.2, 4.3, 5.1–5.3, 7.1–7.2
 
 [ShortProof], `Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (`New.Period.Amax.p_mem_nonZeroDivisors`,
 `New.Period.Amax.exists_lift`, `New.Period.Amax.p_pow_dvd_of_mem_pow`, `New.Period.injective_Amax_BPlus`,
@@ -371,9 +375,9 @@ supplied inclusions `φ(A_max) ⊆ ι(A_cris)` and `φ(B⁺) ⊆ ι(B_cris⁺)`.
 d'Iwasawa des représentations de de Rham d'un corps local* (1998), and Caruso, *An introduction to p-adic period
 rings* (2019), on the period `t` and the field `B_dR`: here over `ℂ_p`, with `t` obtained by solving a Frobenius
 equation rather than as a logarithm, and with a bound for the power of `μ` that clears the poles of an element whose
-Frobenius translates have bounded poles. (c): a consequence of the fundamental exact sequence of PadicPeriodRings §4.3
+Frobenius translates have bounded poles. (c): a consequence of the fundamental exact sequence of PadicPeriodRings §7.4
 and of the companion sequence of NoncommutativeAndEquivariantIwasawa §F.6, both for `B_cris`, carried to `B_max` by the
-inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` of PadicPeriodRings §4.1; in this form `y ↦ (φ(y) − y, y mod B_dR⁺)` maps all
+inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` of PadicPeriodRings §5.2; in this form `y ↦ (φ(y) − y, y mod B_dR⁺)` maps all
 of `B_max` onto `B_max × B_dR/B_dR⁺`. (e): this roadmap's own formulation: the period `t` against Fontaine's
 `log[ε]`, and `B_max` against `B_cris`.
 
@@ -388,12 +392,12 @@ of the solution, powers of `p` and `τ`, are units of `B_dR⁺`. For the second 
 `B_max ∩ B_dR⁺` lies in `B⁺`, and a multiple of it in the image of `A_max`; contraction (1.4 (e)) then moves a `p`-power
 multiple of it into `A_inf`, where `φ` fixes only `ℤ_p`.
 
-*Proof route:* (c) Inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max` (PadicPeriodRings §4.1). Given `a ∈ B_max` and `β ∈ B_dR`,
+*Proof route:* (c) Inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max` (PadicPeriodRings §5.2). Given `a ∈ B_max` and `β ∈ B_dR`,
 the companion sequence `0 → ℚ_p → B_cris ⊕ B_dR⁺ → B_cris ⊕ B_dR → 0` of NoncommutativeAndEquivariantIwasawa §F.6, with
 last map `(x, z) ↦ ((1 − φ)x, x − z)`, gives `y' ∈ B_cris` with `φ(y') − y' = φ(a)` and `y' − β − a ∈ B_dR⁺`; then
 `y = y' − a` has `φ(y) − y = a` and `y − β ∈ B_dR⁺`. If `y ∈ B_max ∩ B_dR⁺` and `φ(y) = y`, then `y = φ(y)` lies in
 `B_cris^{φ=1}` and maps to `0` in `B_dR/B_dR⁺`, so `y ∈ ℚ_p` by the exactness of
-`0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` (PadicPeriodRings §4.3). (e) The element `log[ε]` is a unit multiple of
+`0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` (PadicPeriodRings §7.4). (e) The element `log[ε]` is a unit multiple of
 `μ` (1.3), so the localization presentation and the invertibility used in 1.4 and 1.5 do not depend on (e). Both
 `log[ε]` and `t` are units of the supplied `B_max` and uniformisers of Mathlib's `B_dR⁺`, killed by `θ` and multiplied
 by `p` under `φ`. Their ratio lies in `B_max ∩ B_dR⁺`, is fixed by `φ`, and (c) identifies it as a nonzero element of
@@ -421,19 +425,19 @@ Frobenius, embedding in Mathlib's `B_dR` and Galois action. The map from `B_cris
 `ι : B_cris → B_max`; retain `φ(B_max) ⊆ ι(B_cris)`, or inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max`.
 
 The surjectivity of `φ − 1` contained in (c) is not part of the sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/Fil⁰ → 0` of
-PadicPeriodRings §4.3; it is the surjectivity of the last map of the companion sequence of
+PadicPeriodRings §7.4; it is the surjectivity of the last map of the companion sequence of
 NoncommutativeAndEquivariantIwasawa §F.6.
 
 **In standard terms.** The completion identification of 1.4 (d) respects the canonical topology and the filtration of
 Mathlib's `BDeRhamPlus O_C p` and is compatible with the maps from `A_max`, its extension after localization lands in
 Mathlib's `BDeRham O_C p` compatibly with the fraction-field property of (b), and the embedding of `ℚ̄_p` of (b) is the
-lift of `ℚ̄_p` that PadicHodgeTheory §0.3 supplies, by its uniqueness. Through (e) and 1.4 (g), which give
+lift of `ℚ̄_p` that PadicPeriodRings §3.1 supplies, by its uniqueness. Through (e) and 1.4 (g), which give
 `B_max^{φ=1} = ι(B_cris^{φ=1})`, the second statement of (c) together with its first statement for `a = 0` is equivalent
 to the exactness of the `G_p`-equivariant sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0` of PadicPeriodRings
-§4.3; the first statement of (c) for `a ≠ 0` is not part of that sequence.
+§7.4; the first statement of (c) for `a ≠ 0` is not part of that sequence.
 
-*Needs:* 1.2, 1.3, 1.4; PadicPeriodRings §4.1, §4.3;
-NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne realization)
+*Needs:* 1.2, 1.3, 1.4; PadicPeriodRings §§3.1–3.3, 5.1–5.3, 7.4;
+NoncommutativeAndEquivariantIwasawa §F.6 (crystalline companion period sequence)
 
 [ShortProof], `Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean` (`New.Period.exists_tPeriod`, `New.Period.tPeriod`,
 `New.Period.BdRPlus.associated_xi_tPeriod`, `New.Period.BdR`, `New.Period.thetaBdR_algebraMap_padicAlgCl`,
@@ -448,7 +452,7 @@ NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Wei
 *Origin:* adapted from Tate, *p-divisible groups* (1967), §3, `H⁰(K, ℂ_p(j)) = 0` for `j ≠ 0`: here for every open
 subgroup of `G_p`, with an elimination lemma for subspaces of `ℂ_p^ι` stable under a twisted action, and the invariants
 of `B_dR` modulo a `B_dR⁺`-submodule. (a) is a consequence of Tate's bounded normalised traces and his computation of
-`H⁰(G_K, ℂ_p(i))` (PadicPeriodRings §§1.3, 1.4), and (c) follows from (a) and Ax–Sen–Tate (PadicPeriodRings §1.2).
+`H⁰(G_K, ℂ_p(i))` (PadicPeriodRings §§1.6, 1.9), and (c) follows from (a) and Ax–Sen–Tate (PadicPeriodRings §1.2).
 Statement (b) is, in coordinates, the Hodge–Tate property of sub-objects of a Hodge–Tate semilinear representation
 (PadicHodgeTheory §3.3); it is proved here from (a) and Ax–Sen–Tate.
 
@@ -462,9 +466,9 @@ the weights differ. (c) argues by contradiction: if no `x − a` with `a ∈ K_�
 `x − a` in powers of `t` would be invariant, hence in `K_Γ`, and a second choice of `a` that cancels it gives the
 contradiction.
 
-*Proof route:* (a) The trace bound is the uniform bound for Tate's normalised traces `R_n` of PadicPeriodRings §1.3,
+*Proof route:* (a) The trace bound is the uniform bound for Tate's normalised traces `R_n` of PadicPeriodRings §1.6,
 for `K = ℚ_p`, composed with the normalised trace of the finite extension `ℚ_p(μ_{p^n})`. An open subgroup of `G_p`
-contains some `G_L`, `L/ℚ_p` finite, and an `x` as in (a) lies in `H⁰(G_L, ℂ_p(u − v)) = 0` (PadicPeriodRings §1.4).
+contains some `G_L`, `L/ℚ_p` finite, and an `x` as in (a) lies in `H⁰(G_L, ℂ_p(u − v)) = 0` (PadicPeriodRings §1.9).
 Statement (c) is the leading-coefficient argument of the method, `j(Γ)` being `G_{K_Γ}`: with `gr^m B_dR = ℂ_p(m)`
 (1.5 (a), (b)), an invariant leading coefficient is `0` in degree `m ≠ 0` by (a) and lies in `K_Γ` in degree `0` by
 Ax–Sen–Tate (PadicPeriodRings §1.2); for `S = 0` the orders of the `x − a`, `a ∈ K_Γ`, are bounded unless `x ∈ K_Γ`,
@@ -482,11 +486,11 @@ that for every `a ∈ W` the vector `(χ(g)^{u_i}·g(a_i))_i` lies in `W` for `F
 (c) Let `(Γ, j)` be a group over `G_p`, `S ⊆ B_dR` a `B_dR⁺`-submodule and `x ∈ B_dR` with `j(g)(x) − x ∈ S` for every
 `g ∈ Γ`. Then `x − a ∈ S` for some `a ∈ K_Γ`. In particular the elements of `B_dR` fixed by `j(Γ)` are those of `K_Γ`.
 
-In (a) the route uses, of Tate's computation of PadicPeriodRings §1.4 (`tateSen_H0`, `tateSen_H1`), only the vanishing
-of `H⁰` for `i ≠ 0`, and of §1.3 only the bound for the normalised traces (`tate_normalizedTrace`).
+In (a) the route uses, of Tate's computation of PadicPeriodRings §1.9 (`tateSen_H0`, `tateSen_H1`), only the vanishing
+of `H⁰` for `i ≠ 0`, and of §1.6 only the bound for the normalised traces (`tate_normalizedTrace`).
 
-*Needs:* 1.5; PadicPeriodRings §1.2 (Ax–Sen–Tate fixed points), §1.3 (Normalized cyclotomic traces and almost trace
-surjectivity), §1.4 (Tate cohomology and the cyclotomic Banach calculation)
+*Needs:* 1.5; PadicPeriodRings §1.2 (Ax–Sen–Tate fixed points), §1.6 (Normalized cyclotomic traces and almost trace
+surjectivity), §1.9 (Tate cohomology and the cyclotomic Banach calculation)
 
 [ShortProof], `Lib/PadicHodge/TateSen.lean` (`New.Period.exists_norm_normalizedTrace_le`,
 `New.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul`, `New.Period.tate_eq_zero_of_cyclotomicGp_twist`,
@@ -695,8 +699,8 @@ compatible systems of `p`-power roots of `π` transitively, every `X^{p^n} − �
 
 *Origin:* (a) and the first statement of (b): a consequence of the identity `Frac(B_cris)^{G_L} = L_0` of Fontaine,
 *Représentations p-adiques semi-stables* (1994), and Brinon–Conrad, *CMI Summer School notes on p-adic Hodge theory*
-(2009), which PadicPeriodRings §4.3 states for every `L` (`Frac(B_cris)^{G_L} = B_cris^{G_L} = L_0`), carried to
-`B_max` by the injective Frobenius of `B_max` and `φ(B_max) ⊆ B_cris` (PadicPeriodRings §4.1): here without forming
+(2009), which PadicPeriodRings §§7.1–7.2 states for every `L` (`Frac(B_cris)^{G_L} = B_cris^{G_L} = L_0`), carried to
+`B_max` by the injective Frobenius of `B_max` and `φ(B_max) ⊆ B_cris` (PadicPeriodRings §§5.2–5.3): here without forming
 fractions: a ratio `a/b` invariant near `1` becomes, after multiplication by a power of `p`, a Witt vector over a
 finite field whose size is not controlled. The second statement of (b): particular to this proof.
 
@@ -707,7 +711,7 @@ Part (a) is (b) for an open subgroup on which the invariance holds, with the Kum
 
 *Proof route:* (a) `B_max` is a domain (1.4 (a)), and `a/b` is fixed by some `G_L`, `L/ℚ_p` finite, inside the
 neighbourhood of `1` of the hypothesis. So `φ(a)/φ(b)`, with `φ(b) ≠ 0` by injectivity, lies in
-`Frac(B_cris)^{G_L} = L_0` (PadicPeriodRings §4.3). As `φ` is injective on `B_max` and `σ`-semilinear, and `σ` is
+`Frac(B_cris)^{G_L} = L_0` (PadicPeriodRings §§7.1–7.2). As `φ` is injective on `B_max` and `σ`-semilinear, and `σ` is
 bijective on `L_0`, `a = c·b` with `c ∈ L_0 = W(k_L)[1/p]`, `k_L` the residue field of `L`; this is (a). (b), first
 statement: the same argument for `j(Γ) = G_{K_Γ}` gives `b = c·b'` with `c ∈ W(k_Γ)[1/p]`, `k_Γ` the residue field of
 `K_Γ`; as the chart belongs to `j`, `G_{K'} ⊆ G_{K_Γ}` for its field `K'` (2.1), so `K_Γ ⊆ K'` and `c ∈ Λ[1/p]`.
@@ -720,8 +724,8 @@ statement: the same argument for `j(Γ) = G_{K_Γ}` gives `b = c·b'` with `c �
 `F` is the extension (2.3 (a)) of an `S`-linear endomorphism of `A_inf`, then `Σ_l a_l y_l` divides `Σ_l a_l F(y_l)` in
 `B_dR⁺`.
 
-*Needs:* 1.4, 1.6, 2.1, 2.3, 2.4; PadicPeriodRings §4.1 (Period carriers and their structure maps), §4.3 (Fixed
-fields, regularity and the fundamental period identity)
+*Needs:* 1.4, 1.6, 2.1, 2.3, 2.4; PadicPeriodRings §§5.2–5.3 (maximal periods, comparison maps and injective Frobenius),
+§§7.1–7.2 (fixed fields and regularity)
 
 [ShortProof], `Lib/PadicHodge/Crystalline/FixedRatios.lean` (`New.Lift.Chart.IsChartOf.dvd_extendToBPlus`,
 `New.Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf`, `New.Period.Bmax.exists_witt_ratio`)
@@ -737,9 +741,9 @@ Let `(Γ, j)` be a group over `G_p` and `ρ` an `R`-linear representation of `Γ
 For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` acts on `B ⊗ T` by `g ↦ j(g) ⊗ ρ(g)`.
 
 - **Canonical crystalline predicates.** For `K/ℚ_p` finite and any `ℚ_p`-vector space `V` with a linear action
-  of `G_K`, import PadicPeriodRings §4.3's predicate: the canonical map
+  of `G_K`, import PadicPeriodRings §7.3's predicate: the canonical map
   `B_cris⊗_{K_0}(B_cris⊗_{ℚ_p}V)^{G_K} → B_cris⊗_{ℚ_p}V` is an isomorphism. This is also defined for
-  `(Γ,j)` using `Γ`-invariants and `K_Γ`, with the pulled-back action on `B_cris` (§4.2 there).
+  `(Γ,j)` using `Γ`-invariants and `K_Γ`, with the pulled-back action on `B_cris` (§6.1 there).
   It requires neither finite dimension over `ℚ_p` nor an additional coefficient field as a parameter.
   In particular `ℚ̄_p`-representations use this predicate directly, without choosing or descending to a finite
   coefficient field. Potential crystallinity means the comparison is an isomorphism on the inverse image of
@@ -777,7 +781,7 @@ For a `ℤ_p`-algebra `B` with an action of `G_p` (or of `ℕ × G_p`), `Γ` act
   `1 ⊗ c(g) = (j(g) ⊗ ρ(g))(y) − y` for every `g ∈ Γ`. It is an `R`-submodule. For `Γ = G_K` and `T` a lattice in a
   continuous representation `V`, the Bloch–Kato condition `H¹_f(K, V)` is the kernel of
   `H¹(K, V) → H¹(K, B_cris ⊗_{ℚ_p} V)` in continuous cohomology, `B_cris ⊗_{ℚ_p} V` carrying the period topology of
-  PadicPeriodRings §§4.1, 4.2, `H¹_f(K, T)` its inverse image in `H¹(K, T)` and `H¹_f(K, V/T)` its image in
+  PadicPeriodRings §§3.1–3.3, 5.1–5.3, 6.1–6.3, `H¹_f(K, T)` its inverse image in `H¹(K, T)` and `H¹_f(K, V/T)` its image in
   `H¹(K, V/T)`, and `H¹_f(G_K, T) = H¹_f(K, T)`: every class of `H¹_f(G_K, T)` is the class of a continuous
   cocycle (4.1 (e)), and 4.1 (e) gives the same condition with `B_max` in place of `B_cris`. On a module that is not
   flat over `ℤ_p` this kernel puts no condition on the classes that come from the torsion submodule (if a power of
@@ -804,7 +808,7 @@ Admissibility for `B_max` plays the part of Fontaine's admissibility for `B_cris
 Weil–Deligne representation of `D_pst`, in the form `s ↦ s̄∘φ^m`, and "`P` kills `(s, m)`" that of the vanishing of
 `P` at the Weil–Deligne operator of `s`. The route proves its intermediate results using the auxiliary
 `B_max`-admissibility predicates, then (a) and 3.5 (c)–(g) transport them to the crystalline predicate of
-PadicPeriodRings §4.3. `D_pcris(T)` here is a set of periods, while in the literature `D_pcris` is a module over
+PadicPeriodRings §7.3. `D_pcris(T)` here is a set of periods, while in the literature `D_pcris` is a module over
 `K_0^nr` with Frobenius and Galois action. The intermediate proofs use the auxiliary definitions above.
 
 *Proof route:* (b) `B_max ⊗ W = (B_max ⊗_{ℚ_p} V) ⊗_E E′`, with `G_K` acting on the first factor; expanding an
@@ -816,12 +820,12 @@ flatness gives the predicate equivalence. Applying it after each finite extensio
 equivalence. The optional finite coefficient-field model is ArithmeticGaloisRepresentations §1.5.
 
 (a) (*the comparison criterion without a coefficient-field choice*) For any rational representation of `(Γ,j)`,
-prove that the crystalline comparison map of PadicPeriodRings §4.3 is an isomorphism if and only if
+prove that the crystalline comparison map of PadicPeriodRings §7.3 is an isomorphism if and only if
 `MaxAdmissible` holds. No finite `ℚ_p`-dimension, continuity or finite coefficient-field model is assumed.
 For the forward implication, extend the supplied crystalline comparison along `B_cris→B_max`.
 For the converse, write each `1⊗v` as a finite `B_max`-linear combination of invariant periods and apply `φ⊗1`.
 Since `φ(B_max)⊆B_cris`, the transformed coefficients and invariant periods lie in `B_cris⊗V`, proving
-surjectivity of the crystalline comparison map; injectivity is the general algebraic result of PadicPeriodRings §4.3.
+surjectivity of the crystalline comparison map; injectivity is the general algebraic result of PadicPeriodRings §7.2.
 The transformation fixes `1⊗v`, so no surjectivity of `φ` on `B_max` is needed.
 For potential crystallinity, prove equivalence with `PotentiallyMaxAdmissible` when `V` is finite-dimensional
 over any `ℚ_p`-extension `E` acting through commuting scalars. Fixed periods are `E`-stable; finitely many
@@ -833,7 +837,7 @@ an available proof tool for finite-dimensional invariants and Weil–Deligne com
 (b) (*extension of coefficients, including `ℚ̄_p`*) Let `ℚ_p⊆E⊆E′` be fields, `V` an `E`-linear action of
 `G_K` and `W=V⊗_E E′`. Neither field extension is required to be finite. For every filter `F` on `G_K`,
 `Fix_F(B_max⊗W)=Fix_F(B_max⊗V)⊗_E E′`, and `W` is admissible along `F` exactly when `V` is.
-Prove the analogous identity for `B_cris`-invariants and comparison maps, as in PadicPeriodRings §4.3;
+Prove the analogous identity for `B_cris`-invariants and comparison maps, as in PadicPeriodRings §7.3;
 faithful flatness identifies their crystalline predicates. Potential crystallinity, defined using one finite
 extension of `K`, is likewise preserved and reflected, applying the crystalline identity over each such extension.
 Also `D_pcris(W)=D_pcris(V)⊗_E E′`. These are scalar-extension theorems about the coefficient-independent
@@ -861,7 +865,7 @@ PadicHodgeRegulators §1.1. The same holds for a group over `G_p` acting through
 being compared by inflation along `j`; and the statements on admissibility, periods, jumps and the linear Frobenius
 hold for coefficients in `ℚ̄_p` ((b), 3.4 (i), 3.7).
 
-*Needs:* 1.3, 1.5; PadicPeriodRings §4.1, §4.2, §4.3; ArithmeticGaloisRepresentations §1.5; Mathlib
+*Needs:* 1.3, 1.5; PadicPeriodRings §§5.1–5.2, 6.1, 7.2–7.3; ArithmeticGaloisRepresentations §1.5; Mathlib
 `groupCohomology.H1`, `groupCohomology.map`, `continuousCohomology`
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.tensorAction`, `New.Period.fixedPeriods`,
@@ -882,7 +886,7 @@ compare the filters involved for the auxiliary conditions. For the statements ab
 use the one finite extension in the hypothesis (or `K` itself for a crystalline representation); restriction
 uses its compositum with the base field for `Γ′`. The pulled-back `B_cris`-invariant periods give
 surjectivity of the comparison map over that common extension; its injectivity is supplied by
-PadicPeriodRings §4.3. This argument does not require the near-`1` condition to imply a common extension.
+PadicPeriodRings §7.3. This argument does not require the near-`1` condition to imply a common extension.
 
 (a) For every `c ∈ ℤ` there is a unit `t_c` of `B_max` such that, for `σ(g) = χ(j(g))^c ρ(g)`, every `n ≥ 0`, `g ∈ Γ` and
 `y ∈ B_max ⊗ T`: `(φ^n j(g) ⊗ σ(g))(t_c y) = p^{−nc}·t_c·(φ^n j(g) ⊗ ρ(g))(y)`. Hence admissibility along any filter passes
@@ -903,7 +907,7 @@ a finite extension; (b) says that a crystalline representation stays crystalline
 for `ψ` the inclusion of `G_L` with `L/K` finite, says that restriction to `G_L` preserves crystalline and potentially
 crystalline representations (PadicHodgeTheory §3.5).
 
-*Needs:* 1.5, 3.1; PadicPeriodRings §4.3 (the crystalline comparison map and its injectivity)
+*Needs:* 1.5, 3.1; PadicPeriodRings §§7.2–7.3 (the crystalline comparison map and its injectivity)
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.exists_tate_twist_unit`,
 `New.Period.IsAdmissible.tate_twist`, `New.Period.isAdmissible_of_cyclotomicGp_zpow`, `New.Period.IsAdmissible.mono`,
@@ -1056,15 +1060,15 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1; ArithmeticGaloisRepresen
 
 ### 3.5 Regularity of `B_max`, bases of fixed periods and Fontaine's crystalline representations
 
-*Origin:* (a): a consequence of 2.5 (a), that is, of the identity `Frac(B_cris)^{G_L} = L_0` of PadicPeriodRings §4.3
-carried to `B_max` (PadicPeriodRings §4.1), for invariants along a filter. (b): adapted from Fontaine, *Représentations
+*Origin:* (a): a consequence of 2.5 (a), that is, of the identity `Frac(B_cris)^{G_L} = L_0` of PadicPeriodRings §§7.1–7.2
+carried to `B_max` (PadicPeriodRings §§5.2–5.3), for invariants along a filter. (b): adapted from Fontaine, *Représentations
 p-adiques semi-stables* (1994), and Brinon–Conrad (2009), on regular period rings: here for `B_max`, along a filter and
 for arbitrary modules, deduced from (a). (c)–(g): adapted from Caruso, *An introduction to p-adic period rings* (2019;
 arXiv:1908.08424v1), Theorem 4.3.6 for `μ = 1`, where `B_1 = B_max`, and the paragraph following it, which give (d) and
 the bijection of (c) for crystalline `V`: here admissibility for `B_max` in the sense of 3.1 compared with Fontaine's
-crystalline representations, defined with `B_cris` (PadicPeriodRings §4.3), with the invariants compared for every
+crystalline representations, defined with `B_cris` (PadicPeriodRings §7.3), with the invariants compared for every
 `V`, groups over `G_p` and automatic continuity. (h): this roadmap's own formulation: `D_pcris(T)` compared with
-`D_pst(V)` (NoncommutativeAndEquivariantIwasawa §F.6).
+`D_pst(V)` (NoncommutativeAndEquivariantIwasawa §F.6.4).
 
 *Method of the formal proof:* for (a), 2.5 (a) applied to each coordinate of `w` against `b` shows that `b` divides it,
 `p` being a unit of `B_max`; the quotient is then fixed. For (b), a family of fixed elements that is maximal among the
@@ -1079,12 +1083,12 @@ For (c)–(g): since `B_max` is a `ℚ_p`-algebra, `B_max ⊗ T = B_max ⊗_{ℚ
 `φ ⊗ 1` are injective (1.3, 1.5 (e)), and both commute with `G_K`; so `ι ⊗ 1` embeds `D_cris(V)` in `D_max(V)`, and
 `φ ⊗ 1` maps `D_max(V)` into `(ι ⊗ 1)(D_cris(V))` (1.5 (e)), `σ`-semilinearly over `K_0`. As `σ` is bijective, `φ ⊗ 1`
 carries `K_0`-independent families to `K_0`-independent families, so
-`dim_{K_0} D_max(V) ≤ dim_{K_0} D_cris(V) ≤ dim V` (PadicPeriodRings §4.3), and the embedding is onto. For the
+`dim_{K_0} D_max(V) ≤ dim_{K_0} D_cris(V) ≤ dim V` (PadicPeriodRings §7.2), and the embedding is onto. For the
 injectivity in (c), take a shortest `B_max`-linear relation `Σ_i b_i d_i = 0` among `K_0`-independent
 `d_i ∈ D_max(V)`: subtracting `g(b_1)` times it from `b_1` times its transform by `g ∈ G_K` gives a shorter relation,
 so `b_1·g(b_i) = g(b_1)·b_i` for all `i` and `g`; (a) with `F = {Γ}` gives `b_i = b_1a_i` with
 `a_i ∈ B_max^{G_K} = K_0` (1.4 (g)), and `Σ_i a_i d_i = 0` with `a_1 = 1` is impossible. In (d), the comparison
-isomorphism for `B_cris` of PadicPeriodRings §4.3, base-changed along `ι`, shows that `D_max(V)` spans when `V` is
+isomorphism for `B_cris` of PadicPeriodRings §7.3, base-changed along `ι`, shows that `D_max(V)` spans when `V` is
 crystalline; conversely, if `D_max(V)` spans the free `B_max`-module `B_max ⊗_{ℚ_p} V` of rank `dim V`, a `K_0`-basis
 of `D_max(V) = D_cris(V)` has at least `dim V` elements. In (e), an element fixed by `g` for `g` near `1` is fixed by
 an open subgroup of `G_K`, which contains some `G_L`; and when fixed elements span, finitely many of them do, all
@@ -1105,9 +1109,9 @@ tends to `1`, `g(P)` tends to `P` (PadicPeriodRings §1.1) and `χ(g)` to `1`, s
 homomorphism `ρ'` is continuous.
 
 For (h): choose a finite Galois `L/K` with `V` crystalline over `G_L`. Then `D_st,L(V) = D_cris,L(V)`, the second
-being the kernel of `N` on the first and of the same dimension (PadicPeriodRings §4.2, §4.3), and
-`D_pst(V) = K_0^nr ⊗_{L_0} D_st,L(V)` (NoncommutativeAndEquivariantIwasawa §F.6); so `N = 0` on `D_pst(V)`, which
-lies in `B_cris ⊗_{ℚ_p} V`, the kernel of `N` on `B_st` being `B_cris` (PadicPeriodRings §4.1), and is the union of
+being the kernel of `N` on the first and of the same dimension (PadicPeriodRings §§6.2, 7.3), and
+`D_pst(V) = K_0^nr ⊗_{L_0} D_st,L(V)` (NoncommutativeAndEquivariantIwasawa §F.6.4); so `N = 0` on `D_pst(V)`, which
+lies in `B_cris ⊗_{ℚ_p} V`, the kernel of `N` on `B_st` being `B_cris` (PadicPeriodRings §5.5), and is the union of
 the `D_cris,L'(V)`; (e) gives the first part of (h), and (c), (d) for `G_L` give the isomorphism.
 
 Let `F` be a filter on `Γ` each of whose members contains every `g` near `1` (for instance `{Γ}`, or "near `1`").
@@ -1118,12 +1122,12 @@ Let `F` be a filter on `Γ` each of whose members contains every `g` near `1` (f
 (b) If `ρ` is admissible along `F`, then `B_max ⊗ T` has a `B_max`-basis consisting of elements of `Fix_F(B_max ⊗ T)`.
 
 For finite-dimensional representations and `B_cris` in place of `B_max`, (b) is part of Fontaine's formalism for a
-regular period ring (PadicHodgeTheory §3.1) with the regularity of `B_cris` (PadicPeriodRings §4.3). Statement (b)
+regular period ring (PadicHodgeTheory §3.1) with the regularity of `B_cris` (PadicPeriodRings §7.2). Statement (b)
 holds for arbitrary modules and filters, as 3.6 and 3.7 need (3.7 for 4.4 (c)), and is deduced from (a) as in the
 method.
 
 In (c)–(h), `V` is a continuous representation of `G_K`, with a commuting action of `R`, and `T` either `V` or a
-lattice in `V` (Conventions); `D_cris(V) = (B_cris ⊗_{ℚ_p} V)^{G_K}` is Fontaine's functor (PadicPeriodRings §4.2)
+lattice in `V` (Conventions); `D_cris(V) = (B_cris ⊗_{ℚ_p} V)^{G_K}` is Fontaine's functor (PadicPeriodRings §6.1)
 and `D_max(V) = (B_max ⊗_{ℚ_p} V)^{G_K}`.
 
 (c) (*the invariants*) `Fix_{{Γ}}(B_max ⊗ T) = D_max(V)`, and `ι ⊗ 1` maps `D_cris(V)` bijectively onto `D_max(V)`,
@@ -1131,7 +1135,7 @@ compatibly with `φ ⊗ 1`, with the structures of `K_0`-vector space and of `R`
 `B_cris ⊗_{ℚ_p} V` and `B_max ⊗_{ℚ_p} V`. The comparison map `B_max ⊗_{K_0} D_max(V) → B_max ⊗_{ℚ_p} V` is injective.
 
 (d) (*the `B_max` criterion for crystallinity*) Prove a theorem, rather than a definitional identification:
-`V` satisfies the imported crystalline predicate of PadicPeriodRings §4.3 if and only if `MaxAdmissible` holds for
+`V` satisfies the imported crystalline predicate of PadicPeriodRings §7.3 if and only if `MaxAdmissible` holds for
 the action on `T`, that is, if and only if `(B_max ⊗ T)^{G_K}` spans `B_max ⊗ T` over `B_max`. On the
 finite-dimensional `ℚ_p` domain, equivalently, `dim_{K_0} D_cris(V) = dim_{ℚ_p} V` if and only if this spanning
 condition holds. Use this equivalence to restate the route's `B_max`-admissibility results on the canonical
@@ -1157,10 +1161,10 @@ of `G_{K_Γ}` on `T` that is continuous for the `p`-adic topology of `T`; so `ρ
 `G_{K_Γ}` on `V = T ⊗ ℚ_p`, `T` is `V` or a lattice in it, and (c)–(f) apply. Hence, on such modules, the actions
 satisfying `PotentiallyMaxAdmissible` are exactly the `ρ'∘j` with `ρ'` continuous and `V` crystalline over some
 finite extension of `K_Γ`, and those satisfying `MaxAdmissible` are the ones with `V` crystalline, in the sense of
-PadicPeriodRings §4.3.
+PadicPeriodRings §7.3.
 
 In (h), `V` is moreover potentially crystalline (3.1, (e)), `D_pst(V)` is the union of the `D_st,L(V)` over the finite
-extensions `L` of `K` in `ℚ̄_p`, Fontaine's potentially semistable periods (NoncommutativeAndEquivariantIwasawa §F.6),
+extensions `L` of `K` in `ℚ̄_p`, Fontaine's potentially semistable periods (NoncommutativeAndEquivariantIwasawa §F.6.4),
 and `K_0^nr ⊆ B_cris⁺` is the union of the fields `W(𝔽_{p^f})[1/p]` of 2.1.
 
 (h) `D_pst(V)` lies in `B_cris ⊗_{ℚ_p} V`, and `ι ⊗ 1` maps it onto `D_pcris(T)`, compatibly with `φ ⊗ 1` and with the
@@ -1168,13 +1172,13 @@ actions of `G_K` and of `R`. The map `B_max ⊗_{K_0^nr} D_pst(V) → B_max ⊗_
 
 **In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, and `F = {Γ}`: the elements of `B_max` fixed by `G_K` are those
 of `K_0` (1.4 (g)), so (a) says that a fraction of elements of `B_max` fixed by `G_K` lies in `K_0`, which is the
-identity `Frac(B_cris)^{G_K} = K_0` of PadicPeriodRings §4.3 carried to `B_max` by the injective Frobenius of 1.3 and
+identity `Frac(B_cris)^{G_K} = K_0` of PadicPeriodRings §§7.1–7.2 carried to `B_max` by the injective Frobenius of 1.3 and
 1.5 (e); and (b), for a lattice in a continuous crystalline representation `V`, says that a `K_0`-basis of
-`D_cris(V)` is a `B_max`-basis of `B_max ⊗ V` ((c), (d)): the comparison isomorphism of PadicPeriodRings §4.3 after
+`D_cris(V)` is a `B_max`-basis of `B_max ⊗ V` ((c), (d)): the comparison isomorphism of PadicPeriodRings §7.3 after
 extension of scalars to `B_max`.
 
-*Needs:* 1.3, 1.4, 1.5, 2.1, 2.5, 3.1, 3.2, 3.3; NoncommutativeAndEquivariantIwasawa §F.6;
-PadicPeriodRings §1.1, §4.1, §4.2, §4.3; Mathlib `groupCohomology.H1InfRes_exact`
+*Needs:* 1.3, 1.4, 1.5, 2.1, 2.5, 3.1, 3.2, 3.3; NoncommutativeAndEquivariantIwasawa §F.6.4;
+PadicPeriodRings §§1.1, 5.1–5.3, 5.5, 6.1–6.2, 7.1–7.3; Mathlib `groupCohomology.H1InfRes_exact`
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.fontaine_regularity`,
 `New.Period.le_of_fixed_mem_of_saturated`, `New.Period.IsAdmissible.exists_basis`)
@@ -1205,7 +1209,7 @@ With `B_cris` in place of `B_max`, PadicHodgeTheory §3.1 implies (a)–(c).
 **In standard terms.** For `Γ = G_K`, `K/ℚ_p` finite, `F = {Γ}` and lattices in continuous representations, 3.5 (d)
 turns (a)–(c) into the closure of Fontaine's crystalline representations under subrepresentations of finite sums,
 quotients of tensor products and twisted duals, which PadicHodgeTheory §3.1 states for the regular ring `B_cris` of
-PadicPeriodRings §4.3; for `F` = "near `1`" it gives the same for potentially crystalline representations, over a
+PadicPeriodRings §7.3; for `F` = "near `1`" it gives the same for potentially crystalline representations, over a
 common finite extension (3.5 (e)).
 
 *Needs:* 3.2, 3.5
@@ -1219,7 +1223,7 @@ common finite extension (3.5 (e)).
 (2009), on the Weil–Deligne representation of a potentially semistable representation (Fontaine's recipe): here as
 `B_max`-linear operators `β_{s,m}`, with polynomials killing them in place of the representation, and crystalline descent
 from inertia. (g) and (h): this roadmap's own formulation: the operators `β_{s,m}` compared with the Weil–Deligne
-representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6).
+representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6.4).
 
 *Method of the formal proof:* in a basis of fixed elements (3.5 (b)) the coordinates of an element of `D_pcris(T)` are
 fixed near `1`, so by 2.5 (a) they are Witt vectors over a finite field up to a power of `p`, and `φ^m j(s)` fixes them
@@ -1259,14 +1263,14 @@ equivariant for `g` near `1` and for `g = s`. If `ψ(Q)` kills `(s, m)` on every
 is crystalline.
 
 PadicHodgeTheory §5.3 treats the corresponding objects for `B_cris`: it takes `D_pst` and its Weil–Deligne realization
-from NoncommutativeAndEquivariantIwasawa §F.6, writes the operators as `s̄∘φ^m` by Fontaine's recipe, and states that a
+from NoncommutativeAndEquivariantIwasawa §F.6.4, writes the operators as `s̄∘φ^m` by Fontaine's recipe, and states that a
 potentially semistable representation is semistable over `K` exactly when inertia acts trivially on `D_pst`, and
 crystalline when moreover `N = 0`. With `B_cris` in place of `B_max` these give (a)–(f) for the operators `s̄∘φ^m`;
 the route proves (a)–(f) directly and uses nothing more.
 
 In (g) and (h), `V` is a potentially crystalline continuous representation of `G_K` (3.1, 3.5 (e)), with a commuting
 action of `R`, and `T`, `D_pst(V)` and `K_0^nr` are as in 3.5 (h). Let `D_pst(V)` carry Fontaine's operators
-`r_D(w) = w̄∘φ^{−α(w)}` for `w` in the Weil group `W_K`, as in NoncommutativeAndEquivariantIwasawa §F.6, where
+`r_D(w) = w̄∘φ^{−α(w)}` for `w` in the Weil group `W_K`, as in NoncommutativeAndEquivariantIwasawa §F.6.4, where
 `α(w) = f_K·deg_K(w)` is the exponent of absolute arithmetic Frobenius and `w̄` and `φ` are the restrictions of
 `w ⊗ ρ(w)` and `φ ⊗ 1`. Here `r_D(w)` is taken on all of `D_pst(V)`, while that section, and PadicHodgeTheory §5.3
 after it, take the coefficients of `V` in a field `E'` large enough for `L_0` to embed in it, `L` being a finite Galois
@@ -1301,7 +1305,7 @@ determines neither the conjugacy class of `r_D(s)` nor `r_D`. For `V` linear ove
 `B_max`-linear extension of `r_D(s) ⊗ 1`, and `P ∈ ℚ̄_p[X]` kills `(s, m)` on `W` exactly when `P(r_D(s) ⊗ 1) = 0`.
 
 *Needs:* 1.2, 2.5, 3.1, 3.2, 3.5, 3.6;
-NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne realization)
+NoncommutativeAndEquivariantIwasawa §F.6.4 (potentially semistable periods and Weil realization)
 
 [ShortProof], `Lib/PadicHodge/Crystalline/Basic.lean` (`New.Period.linearFrob_eq_tensorAction_of_exists`,
 `New.Period.IsPotentiallyCrystalline.linearFrob_eq`); `Lib/PadicHodge/Crystalline/Regularity.lean`
@@ -1322,7 +1326,7 @@ condition: here for a group over `G_p` and a module without topology, with the c
 in continuous representations, (a), (d) and (f) are consequences of SelmerIwasawaCohomology §§2.5, 2.6, 4.9,
 PadicHodgeRegulators §1.1 and ArithmeticGaloisDuality §§R02.1.2, R02.1.3. (e): this roadmap's own formulation: the
 criterion over `B_max`, and the finite part of the cohomology of the group `G_K` compared with the Bloch–Kato group
-`H¹_f(K, T)` through the topology of `B_dR` of PadicPeriodRings §§1.5, 4.1, 4.2.
+`H¹_f(K, T)` through the topology of `B_dR` of PadicPeriodRings §§3.2, 6.3.
 
 *Method of the formal proof:* [ShortProof] works with the module `Z_f(T)` of the maps `c : Γ → T` such that `1 ⊗ c` is
 the coboundary of an element of `B_max ⊗ T`. For `T` flat over `ℤ_p` such a map is a cocycle, `T → B_max ⊗ T` being
@@ -1348,7 +1352,7 @@ the *Proof route* of (e) proves continuity for every lattice in a continuous rep
 *Proof route:* for `T` a lattice in a continuous representation `V` of `G_K`, a continuous cocycle `c` with values in
 `T` has its class in `H¹_f(K, T)` exactly when `1 ⊗ c` is the coboundary of an element of
 `B_cris ⊗ T = B_cris ⊗_{ℚ_p} V`, the action of `G_K` on `B_cris ⊗_{ℚ_p} V` being jointly continuous
-(PadicPeriodRings §4.2), so that its continuous `0`-cochains are its elements and its continuous `1`-coboundaries the
+(PadicPeriodRings §6.3), so that its continuous `0`-cochains are its elements and its continuous `1`-coboundaries the
 maps `g ↦ gy − y` (ArithmeticGaloisDuality §R02.1.2); the same holds over every finite extension of `K`.
 
 (a) `H¹(Γ, B_cris ⊗ T)` is a `ℚ_p`-vector space, so the kernel of a map into it contains the torsion, and the quotient
@@ -1402,9 +1406,9 @@ of `Γ` and fixes `1 ⊗ T`, gives the same identity with `(φ ⊗ 1)(y)`, which
 a lattice in a continuous representation `V` of `G_K` and `c : G_K → T` a map with `1 ⊗ c(g) = g(y) − y` for every
 `g`, `y ∈ B_max ⊗ T = B_max ⊗_{ℚ_p} V`. The supplied map `B_max → B_dR` is equivariant (1.5 (b)), so the same identity
 holds in `W = B_dR ⊗_{ℚ_p} V` for the image `y'` of `y`. `B_dR` is a Hausdorff topological additive `ℚ_p`-module on
-which `G_K` acts jointly continuously (PadicPeriodRings §1.5, §4.1), and `W`, with the finite-product topology of a
+which `G_K` acts jointly continuously (PadicPeriodRings §3.2), and `W`, with the finite-product topology of a
 basis of `V`, is Hausdorff, a finite product of copies of `B_dR`, with jointly continuous action of `G_K`
-(PadicPeriodRings §4.2); so `g ↦ g(y') − y'` is a continuous map `G_K → W`. The map `e : V → W`, `x ↦ 1 ⊗ x`, is
+(PadicPeriodRings §§6.1, 6.3); so `g ↦ g(y') − y'` is a continuous map `G_K → W`. The map `e : V → W`, `x ↦ 1 ⊗ x`, is
 injective, and continuous, being `(x_i) ↦ (x_i·1)` in a basis of `V`; as `T` is compact and `W` Hausdorff, `e`
 restricts to a homeomorphism from `T` onto `e(T)`. So `c`, with `e∘c` continuous and valued in `e(T)`, is continuous.
 By the criterion at the start of this route, `H¹_f(K, T)` consists of the classes of `H¹_f(G_K, T)` that are classes
@@ -1500,7 +1504,7 @@ lattice with trivial action by `T` whose connecting homomorphism takes its value
 condition on `T/p^mT` and its stability under restriction and corestriction (SelmerIwasawaCohomology §2.5;
 PadicHodgeRegulators §1.1).
 
-*Needs:* 1.3, 1.5, 1.6, 3.1, 3.2, 3.3, 3.4, 3.5; PadicPeriodRings §1.5, §4.1, §4.2; ProfiniteCohomology §2.1, §6.2,
+*Needs:* 1.3, 1.5, 1.6, 3.1, 3.2, 3.3, 3.4, 3.5; PadicPeriodRings §§3.2, 5.1–5.3, 6.1, 6.3; ProfiniteCohomology §2.1, §6.2,
 §6.3; ArithmeticGaloisDuality §R02.1.2, §R02.1.3, §R02.2.3; SelmerIwasawaCohomology §2.5, §2.6, §4.9;
 PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g); ClassFieldTheory §5.1; Mathlib
 `groupCohomology.δ`
@@ -2349,28 +2353,28 @@ representations and lattices are as in the Conventions; `A_cris`, `B_cris⁺`, `
 ### 7.1 The period rings
 
 *Origin:* this roadmap's own formulation: compatibility of the presentations in 1.3–1.5 on the supplied rings of
-PadicPeriodRings §§1.5, 4.1, the inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` inside `B_dR`, the injectivity of `φ` on
+PadicPeriodRings §§3.1–3.3, 5.1–5.3, the inclusions `φ(B_max) ⊆ B_cris ⊆ B_max` inside `B_dR`, the injectivity of `φ` on
 `B_max`, and their consequences for invariants and for the fundamental exact sequence.
 
 *Proof route:* (a) and (e) are proved in 1.3, (c) is 1.4 (f), (d) is 1.5 (e) and (f) is 1.4 (g). (b) Use the
 completion identification of 1.4 (d): Mathlib's de Rham carriers, with their action, topology and filtration, are the
 rings in use from 1.3 on, not objects to be identified with newly defined rings, and their localization is the
 fraction field of 1.5 (b). The embedding of `ℚ̄_p` of 1.5 (b) is a `G_p`-equivariant `ℚ_p`-algebra section of `θ`, so
-it is the lift of PadicHodgeTheory §0.3, by the uniqueness of that lift. (g) By (d) and (f),
+it is the lift of PadicPeriodRings §3.1, by the uniqueness of that lift. (g) By (d) and (f),
 `B_max^{φ=1} = ι(B_cris^{φ=1})` inside `B_dR`. The second statement of 1.5 (c) says that
 `B_max^{φ=1} ∩ B_dR⁺ = ℚ_p`, which is the exactness of the sequence at `B_cris^{φ=1}`, and its first statement for
 `a = 0` says that `B_max^{φ=1} → B_dR/B_dR⁺` is onto, which is the exactness at `B_dR/B_dR⁺`.
 
 (a) (*the maximal-period presentation*) The quotient presentation of 1.3 identifies the `p`-adic completion of
 `A_inf[X]/(pX − ξ)` with the supplied `A_max`, and its rationalization with `B⁺ = B_max⁺`. The resulting maps from
-`A_inf`, Frobenius, Galois action and `θ` are the supplied structures of PadicPeriodRings §4.1.
+`A_inf`, Frobenius, Galois action and `θ` are the supplied structures of PadicPeriodRings §5.2.
 
 (b) (*the de Rham presentation*) The completion identification of 1.4 (d) respects the supplied `θ`, action of `G_p`,
 canonical topology and filtration of Mathlib's `BDeRhamPlus O_C p`, and is compatible with the maps from `A_max`. Its
 extension after localization lands in Mathlib's `BDeRham O_C p` and agrees with the fraction-field property of
-1.5 (b), and the embedding of `ℚ̄_p` of 1.5 (b) is the lift of `ℚ̄_p` of PadicHodgeTheory §0.3.
+1.5 (b), and the embedding of `ℚ̄_p` of 1.5 (b) is the lift of `ℚ̄_p` of PadicPeriodRings §3.1.
 
-(c) (*`A_cris` in `A_max`*) The maps `ι : A_cris → A_max` and `ι : B_cris⁺ → B⁺` of PadicPeriodRings §4.1 are
+(c) (*`A_cris` in `A_max`*) The maps `ι : A_cris → A_max` and `ι : B_cris⁺ → B⁺` of PadicPeriodRings §5.2 are
 injective and compatible with Frobenius, the Galois action, `θ` and the maps to `B_dR`; their formulas on the quotient
 and completion presentations of 1.3 and 1.4 (d) agree with the supplied maps; and `φ(A_max) ⊆ ι(A_cris)`,
 `φ(B⁺) ⊆ ι(B_cris⁺)`.
@@ -2381,25 +2385,25 @@ embedding in Mathlib's `B_dR` and Galois action. The map from `B_cris` is the su
 `ι : B_cris → B_max`, and `φ(B_max) ⊆ ι(B_cris)`, or inside `B_dR`, `φ(B_max) ⊆ B_cris ⊆ B_max`.
 
 (e) (*Frobenius*) The Frobenius maps on the presentations of `B⁺` and of `B_max = B⁺[1/μ]` agree with the supplied
-Frobenius, which is injective on `B_max` (PadicPeriodRings §4.1).
+Frobenius, which is injective on `B_max` (PadicPeriodRings §5.3).
 
 (f) (*invariants*) For every `K`, `B_max^{φ=1} = ι(B_cris^{φ=1})` and `B_max^{G_K} = ι(B_cris^{G_K}) = K_0`.
 
 (g) (*the fundamental exact sequence*) Through (d) and (f), the second statement of 1.5 (c), together with its first
 statement for `a = 0`, is the exactness of the `G_p`-equivariant sequence `0 → ℚ_p → B_cris^{φ=1} → B_dR/B_dR⁺ → 0`
-of PadicPeriodRings §4.3; each implies the other. The first statement of 1.5 (c) for `a ≠ 0`, the surjectivity of
+of PadicPeriodRings §7.4; each implies the other. The first statement of 1.5 (c) for `a ≠ 0`, the surjectivity of
 `φ − 1` on `B_max` with a prescribed class modulo `B_dR⁺`, is not part of that sequence.
 
-*Needs:* 1.3, 1.4, 1.5; PadicHodgeTheory §0.3 (Natural topologies and Fontaine's t); PadicPeriodRings §1.5 (The
-topological de Rham period rings), §3 (The principal Fontaine divided-power envelope), §4.1 (Period carriers and their
-structure maps), §4.3 (Fixed fields, regularity and the fundamental period identity)
+*Needs:* 1.3, 1.4, 1.5; PadicPeriodRings §§3.1–3.3 (the topological de Rham period rings and the algebraic-closure embedding),
+4.1–4.3 (the principal Fontaine divided-power envelope), 5.1–5.3 (crystalline and maximal period rings, comparison maps and injective Frobenius),
+7.1–7.2, 7.4 (fixed fields, regularity and the fundamental exact sequence)
 
 ### 7.2 Crystalline representations
 
 *Origin:* adapted from Caruso, *An introduction to p-adic period rings* (2019; arXiv:1908.08424v1), Theorem 4.3.6 for
 `μ = 1`, where `B_1 = B_max`, and the paragraph following it, which give (b) and the bijection of (a) for crystalline
 `V`: here admissibility for `B_max` in the sense of 3.1 compared with Fontaine's crystalline representations, defined
-with `B_cris` (PadicPeriodRings §4.3), with the invariants compared for every `V`, filters, groups over `G_p`,
+with `B_cris` (PadicPeriodRings §7.3), with the invariants compared for every `V`, filters, groups over `G_p`,
 automatic continuity and coefficients in `ℚ̄_p`.
 
 *Proof route:* (a)–(e) are 3.5 (c)–(g), (f) is 3.1 (b) and (g) is 3.1 (a).
@@ -2411,7 +2415,7 @@ lattice in `V`.
 compatibly with `φ ⊗ 1`, with the structures of `K_0`-vector space and of `R`-module, and with the comparison maps to
 `B_cris ⊗_{ℚ_p} V` and `B_max ⊗_{ℚ_p} V`. The comparison map `B_max ⊗_{K_0} D_max(V) → B_max ⊗_{ℚ_p} V` is injective.
 
-(b) (*the `B_max` criterion for crystallinity*) `V` satisfies the crystalline predicate of PadicPeriodRings §4.3 if
+(b) (*the `B_max` criterion for crystallinity*) `V` satisfies the crystalline predicate of PadicPeriodRings §7.3 if
 and only if `MaxAdmissible` holds for the action on `T`, that is, if and only if `(B_max ⊗ T)^{G_K}` spans
 `B_max ⊗ T` over `B_max`; equivalently, `dim_{K_0} D_cris(V) = dim_{ℚ_p} V` if and only if this spanning condition
 holds.
@@ -2435,7 +2439,7 @@ on `T` that is continuous for the `p`-adic topology of `T`; so `ρ'` is a contin
 `V = T ⊗ ℚ_p`, `T` is `V` or a lattice in it, and (a)–(d) apply. Hence, on such modules, the actions satisfying
 `PotentiallyMaxAdmissible` are exactly the `ρ'∘j` with `ρ'` continuous and `V` crystalline over some finite extension
 of `K_Γ`, and those satisfying `MaxAdmissible` are the ones with `V` crystalline, in the sense of PadicPeriodRings
-§4.3.
+§7.3.
 
 (f) (*extension of coefficients, including `ℚ̄_p`*) Let `ℚ_p ⊆ E ⊆ E′` be fields, neither extension required to be
 finite, `V` an `E`-linear action of `G_K` and `W = V ⊗_E E′`. For every filter `F` on `G_K`,
@@ -2446,11 +2450,11 @@ this holds for `E′ = ℚ̄_p`, with no finiteness hypothesis on `E/ℚ_p`.
 
 (g) (*the comparison criterion without a coefficient-field choice*) For every rational representation of `(Γ, j)`,
 with no finite `ℚ_p`-dimension, continuity or finite coefficient field assumed, the crystalline comparison map of
-PadicPeriodRings §4.3 is an isomorphism if and only if `MaxAdmissible` holds. If `V` is finite-dimensional over a
+PadicPeriodRings §7.3 is an isomorphism if and only if `MaxAdmissible` holds. If `V` is finite-dimensional over a
 field `E ⊇ ℚ_p` acting through commuting scalars, `E/ℚ_p` not necessarily finite, then `V` is potentially
 crystalline if and only if `PotentiallyMaxAdmissible` holds.
 
-*Needs:* 3.1, 3.5; PadicPeriodRings §4.3 (Fixed fields, regularity and the fundamental period identity)
+*Needs:* 3.1, 3.5; PadicPeriodRings §§7.2–7.3 (injectivity and the crystalline comparison-isomorphism predicate)
 
 ### 7.3 Hodge–Tate jumps
 
@@ -2489,7 +2493,7 @@ Sen operators); ArithmeticGaloisRepresentations §1.5 (Descent from `ℚ̄_ℓ`)
 ### 7.4 The linear Frobenius and the Weil–Deligne representation
 
 *Origin:* this roadmap's own formulation: the operators `β_{s,m}` of 3.1 and 3.7 compared with the Weil–Deligne
-representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6).
+representation of `D_pst` given by Fontaine's recipe (NoncommutativeAndEquivariantIwasawa §F.6.4).
 
 *Proof route:* (a) is 3.5 (h), and (b) and (c) are 3.7 (g) and (h). (d) If `w ∈ W_K` has `α(w) ≤ 0`, then
 `(w, −α(w))` is a Weil pair, and otherwise `(w^{−1}, α(w))` is, with `r_D(w) = r_D(w^{−1})^{−1}`; by (b), and as
@@ -2527,8 +2531,7 @@ class of `r_D(s)` nor the representation `r_D`.
 `r_D(s) ⊗ 1`, and a polynomial `P ∈ ℚ̄_p[X]` kills `(s, m)` on `W` exactly when `P(r_D(s) ⊗ 1) = 0` on
 `D_pst(V) ⊗_E ℚ̄_p`.
 
-*Needs:* 3.1, 3.5, 3.7, 7.2; NoncommutativeAndEquivariantIwasawa §F.6 (De Rham cohomology comparison and Weil–Deligne
-realization)
+*Needs:* 3.1, 3.5, 3.7, 7.2; NoncommutativeAndEquivariantIwasawa §F.6.4 (potentially semistable periods and Weil realization)
 
 ### 7.5 The finite condition and the Bloch–Kato condition
 
@@ -2597,7 +2600,7 @@ prime to `p`, and the chart of 2.4 (b) need not be this one.
 - Fontaine's map `θ : W(R♭) → R` and its surjectivity: Mathlib `WittVector.fontaineTheta`, `surjective_fontaineTheta`.
 - The de Rham carriers used throughout: Mathlib `BDeRhamPlus` and `BDeRham`, the completion of
   `W(O♭)[1/p]` along the kernel of `θ` and its localization. Their canonical structures are developed by
-  PadicPeriodRings §§1.5, 4.1; the presentations and additional results of 1.4–1.5 are theorems on these carriers.
+  PadicPeriodRings §§3.1–3.3; the presentations and additional results of 1.4–1.5 are theorems on these carriers.
 - The different and its exponent (5.1 (a)): Mathlib `differentIdeal` and `conductor_mul_differentIdeal`; Tau Ceti's
   `TauCeti.differentExponent` and `TauCeti.differentExponent_le_ramificationIndex_sub_one_add_natCastValuation`.
 - Cohomology of a group in low degree (3.1, 3.5 (f), 4.1): Mathlib `groupCohomology`, `groupCohomology.H1`,
@@ -2607,6 +2610,11 @@ prime to `p`, and the chart of 2.4 (b) need not be this one.
   `TauCeti.ContCohomology.explicitCor1_explicitMap1_id`.
 
 On Tau Ceti's main branch, later than the revision pinned here:
+
+- At [revision `f98bd9c`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RingTheory/Perfectoid/AMax.lean),
+  `TauCeti.Perfectoid.AMaxPre`, `AMax`, `BMaxPlus` and `AMaxPre.adjoinRootEquiv` take `ε` and give the presentations
+  at `ξ = xi p ε` used in 1.3. The generator-independent public carriers under these names are the targets of
+  PadicPeriodRings §5.2, not declarations asserted to exist at the pin.
 
 - The kernel of `θ` is generated by `ξ`, for the integers of a complete algebraically closed nonarchimedean field and a
   choice of `ε`: `PreTilt.ker_fontaineTheta_eq_span_xi`, with `TauCeti.Perfectoid.mu`, `TauCeti.Perfectoid.xi` and
@@ -2625,7 +2633,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Ax–Sen–Tate: the elements of `ℂ_p` fixed by a closed subgroup `H ⊆ G_p` form the closure of the fixed field of `H` in `ℚ̄_p`, and those
   fixed by `G_K`, `K/ℚ_p` finite, are the elements of `K`; hence an element fixed by an open subgroup, or by `j(Γ)` for a group over `G_p`,
   is algebraic, and lies in `K_Γ` in the second case: PadicPeriodRings §1.2 (used in 1.6, 2.2 (f), 3.4, 5.7).
-- Tate's bounded normalised traces and his computation of `H⁰(G_K, ℂ_p(i))`: PadicPeriodRings §§1.3, 1.4 (used in
+- Tate's bounded normalised traces and his computation of `H⁰(G_K, ℂ_p(i))`: PadicPeriodRings §§1.6, 1.9 (used in
   1.6).
 - The continuous action of `G_p` on `ℂ_p` by isometric automorphisms: PadicPeriodRings §1.1 (used in 1.1, 3.5).
 - Coboundaries, the transfer formula for corestriction and its naturality in the coefficients, for continuous
@@ -2634,21 +2642,22 @@ On Tau Ceti's main branch, later than the revision pinned here:
   rational cochains: ArithmeticGaloisDuality §§R02.1.2, R02.1.3, R02.2.3 (used in 4.1, 4.2).
 - The topology of `B_dR` as a Hausdorff topological additive `ℚ_p`-module with jointly continuous Galois action, and
   the finite-product topology and jointly continuous action on `B_dR ⊗_{ℚ_p} V` for a finite-dimensional continuous
-  `V`: PadicPeriodRings §§1.5, 4.1, 4.2 (used in 4.1 (e)).
+  `V`: PadicPeriodRings §§3.2, 6.3 (used in 4.1 (e)).
 - Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C` as the `ker θ`-adic completion of `A_inf[1/p]` and its localisation,
-  with `θ`, the Galois action and the canonical topology: PadicPeriodRings §§1.5, 4.1 (used from 1.3 onward).
+  with `θ`, the Galois action and the canonical topology: PadicPeriodRings §§3.1–3.3 (used from 1.3 onward).
 - Fontaine's divided-power envelope and the rings `A_cris`, `B_cris⁺`, `B_cris` with `φ`, the estimate
   `φ(ξ) ∈ (p, ξ^p)`, the period `log[ε]` and the injective map to `B_dR`; the functor `D_cris`; the fixed fields
   `B_cris^{G_K} = K_0` and `Frac(B_cris)^{G_K} = K_0`, regularity, the crystalline predicate and the fundamental exact
-  sequence: PadicPeriodRings §§3, 4.1–4.3 (used in 1.3–1.5, 2.5, 3.1, 3.2, 3.5); the companion sequence
+  sequence: PadicPeriodRings §§4.1–4.3, 5.1, 6.1, 7.1–7.4 (used in 1.3–1.5, 2.5, 3.1, 3.2, 3.5); the companion sequence
   `0 → ℚ_p → B_cris ⊕ B_dR⁺ → B_cris ⊕ B_dR → 0`: NoncommutativeAndEquivariantIwasawa §F.6 (used in 1.5).
 - Colmez's rings `A_max`, `B_max⁺`, `B_max`, with their actions, Frobenius and the maps from `A_cris` and into
   Mathlib's de Rham rings, `φ(B_max) ⊆ B_cris ⊆ B_max` and the injectivity of Frobenius on `B_max`: PadicPeriodRings
-  §4.1 (used from 1.3 onward).
+  §§5.2–5.3 (used from 1.3 onward).
 - Semilinear descent, Hodge–Tate representations and their fixed spaces, and the de Rham comparison
-  `gr D_dR ≅ D_HT`: PadicHodgeTheory §§0.1, 3.3 (used in 3.4, 5.7); the lift of `ℚ̄_p` to `B_dR⁺`: PadicHodgeTheory
-  §0.3 (used in 7.1); `D_pst` and Fontaine's recipe for the
-  Weil–Deligne representation: NoncommutativeAndEquivariantIwasawa §F.6 (used in 3.5, 3.7).
+  `gr D_dR ≅ D_HT`: PadicHodgeTheory §§0.1, 3.3 (used in 3.4, 5.7); the lift of `ℚ̄_p` to `B_dR⁺`:
+  PadicPeriodRings §3.1 (used in 7.1). PadicHodgeTheory §0.3 supplies the full logarithm; `D_pst` and
+  Fontaine's recipe for the Weil–Deligne representation come from NoncommutativeAndEquivariantIwasawa §F.6.4
+  (used in 3.5, 3.7).
 - Labelled Hodge–Tate weights: FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 (used in 3.4), and the label of
   an embedding: §R07.P7.2 (used in 7.3); descent of
   `ℚ̄_p`-representations to a finite coefficient field: ArithmeticGaloisRepresentations §1.5 (used in 3.1, 3.4).
@@ -2700,7 +2709,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   sequence for `B_max` and Tate's vanishing of `H⁰(U, ℂ_p(i))` in the forms used here (both derived from the general
   roadmaps), Hodge–Tate elimination and the invariants of `B_dR` (Layer 1). These rings are not constructed here:
   they are the Witt vectors `W(O♭)` of Mathlib's `PreTilt` (1.1), Mathlib's `BDeRhamPlus` and `BDeRham` of `O_C`,
-  and the rings `A_max`, `B_max⁺`, `B_max` of PadicPeriodRings §4.1 (1.3); their relation to Fontaine's `A_cris`
+  and the rings `A_max`, `B_max⁺`, `B_max` of PadicPeriodRings §5.2 (1.3); their relation to Fontaine's `A_cris`
   and `B_cris` (1.4, 1.5);
 - the presentation of Kummer frames as charts in `A_inf`, the Breuil–Kisin embedding of a uniformiser as a chart,
   Kummer charts of a group over `G_p`, the ring `S_B`, and ratios of periods (Layer 2);
@@ -2731,7 +2740,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   §§5.5, 7.6;
 - Ax–Sen–Tate (PadicPeriodRings §1.2);
 - Colmez's rings `A_max`, `B_max⁺` and `B_max`, with their Frobenius, Galois action, `θ`, topology and the maps from
-  `A_cris` and into `B_dR` (PadicPeriodRings §4.1), which 1.3 uses from Layer 1 on and 1.4, 1.5 compare with
+  `A_cris` and into `B_dR` (PadicPeriodRings §5.2), which 1.3 uses from Layer 1 on and 1.4, 1.5 compare with
   Fontaine's rings;
 - Fontaine's rings and functors, `D_pst` and its Weil–Deligne representation, the Bloch–Kato conditions and their
   dimension formula, Tate's theorem, labelled Hodge–Tate weights and the Breuil–Kisin embedding, which this roadmap
