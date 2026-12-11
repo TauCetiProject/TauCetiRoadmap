@@ -104,12 +104,18 @@ Simplicial sets are Mathlib's `SSet.{u}` with `Δ[n]`, `∂Δ[n]`, `Λ[n, i]`; `
 - **Lean names.** `SSet.modelCategoryKanQuillen`, `SSet.exInfty`, `SSet.toExInfty`, `SSet.IsConnective`,
   `SSet.IsTruncated`, `SSet.postnikovSection` and `SSet.eilenbergMacLane` are the names proposed for targets of
   this roadmap; they are declared by no library. `Suggested.lean`, in the namespace
-  `TauCetiRoadmap.ModelCategoryTheory.KanQuillen`, gives suggested forms of §1.2.1 and §2.3.2
+  `TauCetiRoadmap.ModelCategoryTheory.KanQuillen`, defines the class `weakHomotopyEquivalences` of the
+  weak homotopy equivalences, the comparison `toEx` of §2.1.3, the functor `exInfty` of §2.2.1 with the
+  iterates `exIter` of `ex`, and the `n`-connective simplicial sets `IsConnective` and maps
+  `IsConnectiveMap` of §4.1.1 and §4.1.2. It gives suggested forms of §1.2.1 and §2.3.2
   (`exists_modelCategoryKanQuillen`, `rlp_monomorphisms_eq`, `anodyneExtensions_eq`), of the left properness
   of §1.2.2 (`isWeakHomotopyEquivalence_of_isPushout`), of §2.3.1 (`isWeakHomotopyEquivalence_of_isPullback`),
-  of §3.2.3 (`isWeakHomotopyEquivalence_iff_bijective_mapπ`), of §3.3.2
+  of the two clauses of §3.2.3 (`isWeakHomotopyEquivalence_iff_bijective_mapπ`,
+  `isWeakHomotopyEquivalence_iff_bijective_mapπ_exInfty`), of §3.3.2
   (`isStableUnderFilteredColimits_weakHomotopyEquivalences`), of §3.4.1
-  (`isWeakHomotopyEquivalence_of_isWeaklyContractible_pullback`) and of §6.1.1
+  (`isWeakHomotopyEquivalence_of_isWeaklyContractible_pullback`), of §4.4.3 (`isConnectiveMap_diag`), of
+  §4.4.4 (`isWeakHomotopyEquivalence_diag_of_matchingMap`, with the augmented simplicial object written as a
+  simplicial object of the over category of `X`) and of §6.1.1
   (`isWeakHomotopyEquivalence_iff_weakEquivalence`). Every other declaration name in code font
   is Mathlib's or Tau Ceti's, as listed in the supplier contracts, except `kanQuillen_modelCategory`, which is
   GeneralizedCohomology's.
@@ -466,10 +472,10 @@ under finite products, and for a Kan complex agrees with the condition on its ow
 
 *Needs:* §2.2.2, §3.2.3.
 
-**4.1.2.** Define: a map `f : X ⟶ Y` is `n`-connective when, for a factorization of `exInfty.map f` as an
-anodyne extension followed by a Kan fibration, the fibers of the fibration over all vertices are
-`n`-connective. Prove: this does not depend on the factorization; it is invariant under weak homotopy
-equivalence of maps; for composable `f`, `g`: if both are `n`-connective so is `f ≫ g`; if `f ≫ g` is
+**4.1.2.** Define: a map `f : X ⟶ Y` is `n`-connective when, for every factorization of `exInfty.map f` as
+an anodyne extension followed by a Kan fibration, the fibers of the fibration over all vertices are
+`n`-connective. Prove: it suffices that this holds for one such factorization; it is invariant under weak
+homotopy equivalence of maps; for composable `f`, `g`: if both are `n`-connective so is `f ≫ g`; if `f ≫ g` is
 `n`-connective and `f` is `(n − 1)`-connective then `g` is `n`-connective; if `f ≫ g` is `n`-connective and
 `g` is `(n + 1)`-connective then `f` is `n`-connective; and a map is a weak homotopy equivalence exactly
 when it is `n`-connective for all `n`. (Kerodon, Def. 3.5.1.13,
@@ -522,7 +528,7 @@ its *Needs:*.)
 *Proof route.* Every bisimplicial set is Reedy cofibrant for the Kan–Quillen structure, and the left
 adjoint of restriction to degrees at most `n` is left Quillen for the Reedy structures.
 
-*Needs:* §1.2.1; Part ReedyCategories §4.1.3, §4.1.5, §4.2.3.
+*Needs:* §1.2.1, §1.2.2; Part ModelCategories §4.1.1; Part ReedyCategories §4.1.3, §4.1.5, §4.2.3.
 
 **4.4.3.** Prove: a map `f` of bisimplicial sets whose components `f_k` are weak homotopy equivalences for
 `k ≤ n` has an `n`-connective diagonal. (HTT, Lemma 6.5.3.10, in the case of spaces to which its proof
@@ -786,8 +792,8 @@ Under `TauCeti/AlgebraicTopology/`, at the pinned revision:
 - `SimplicialSet/KanComplex/HomotopyGroup.lean`: `SSet.KanComplex.π`, `SSet.KanComplex.π.map`,
   `SSet.KanComplex.π.mapHom`, `SSet.KanComplex.π.mul_mk_eq_iff`, the group structure
   `SSet.KanComplex.π.group`.
-- `SimplicialSet/KanComplex/SimplicialGroup.lean`: `SSet.kanComplex_of_group`. `DoldKan/HomotopyGroups.lean`:
-  `ChainComplex.doldKanPiAddEquivHomology`.
+- `SimplicialSet/KanComplex/SimplicialGroup/Basic.lean`: `SSet.kanComplex_of_group`.
+  `DoldKan/HomotopyGroups.lean`: `ChainComplex.doldKanPiAddEquivHomology`.
 - `SimplicialObject/Bisimplicial.lean`: `CategoryTheory.SimplicialObject.diag`.
   `SimplicialObject/Matching.lean`: `CategoryTheory.SimplicialObject.matchingMap`.
   `SimplicialObject/Hypercover.lean`: `CategoryTheory.SimplicialObject.IsHypercover`.
@@ -844,14 +850,18 @@ fibrations the Kan fibrations and weak equivalences the realization weak equival
   Props 3.1.18, 3.1.19, Lemma 3.1.20, Prop. 3.1.21, 3.1.22, Prop. 3.1.23, Lemmas 3.1.24–3.1.26, Thm 3.1.27,
   Cor. 3.1.28, Thm 3.1.29, Prop. 3.1.31; Prop. 2.4.26; Cor. 3.8.14.
 - **Kerodon.** Jacob Lurie, *Kerodon*, an online resource for homotopy-coherent mathematics,
-  [kerodon.net](https://kerodon.net). Constr. 2.5.6.9; Rem. 3.1.1.8, Ex. 3.1.5.7, Prop. 3.1.7.9,
-  Def. 3.1.7.12; §3.2 (Warning 3.2.2.14, Rems 3.2.2.16, 3.2.2.17, Ex. 3.2.2.18, Warning 3.2.2.19,
-  Exercise 3.2.2.22, Lemmas 3.2.3.8, 3.2.3.9, Variant 3.2.5.5, Thm 3.2.6.1, Thm 3.2.7.1, Prop. 3.2.7.2,
-  Prop. 3.2.8.3); §3.3 (Props 3.3.6.7, 3.3.6.9, 3.3.7.6, Cor. 3.3.7.7); §3.4 (Prop. 3.4.2.16,
-  Cor. 3.4.2.17); §3.5 (Def. 3.5.1.1, Rem. 3.5.1.2, Variant 3.5.1.6, Def. 3.5.1.13, Variant 3.5.1.15,
-  Rem. 3.5.1.19, Prop. 3.5.1.22, Cor. 3.5.1.28, Prop. 3.5.2.1, Cors 3.5.2.2, 3.5.2.7, Prop. 3.5.2.9,
-  Rem. 3.5.2.10, Def. 3.5.7.1, Exs 3.5.7.3, 3.5.7.4, Prop. 3.5.7.9, Cor. 3.5.7.19, Prop. 3.5.7.30);
-  §3.6 (Cor. 3.6.4.3).
+  [kerodon.net](https://kerodon.net). Kerodon renumbers its statements as it grows; each locator is followed
+  by its permanent tag, which `https://kerodon.net/tag/<tag>` resolves. Constr. 2.5.6.9 (00QX);
+  Rem. 3.1.1.8 (00X6), Ex. 3.1.5.7 (00ZX), Prop. 3.1.7.9 (00U8), Def. 3.1.7.12 (00UA); §3.2 (Warning 3.2.2.14
+  (00VX), Rems 3.2.2.16 (00VZ), 3.2.2.17 (04GE), Ex. 3.2.2.18 (04GF), Warning 3.2.2.19 (04GG),
+  Exercise 3.2.2.22 (00W2), Lemmas 3.2.3.8 (00WB), 3.2.3.9 (00WC), Variant 3.2.5.5 (00WJ), Thm 3.2.6.1
+  (00WM), Thm 3.2.7.1 (00WV), Prop. 3.2.7.2 (00X1), Prop. 3.2.8.3 (00XE)); §3.3 (Props 3.3.6.7 (00ZH),
+  3.3.6.9 (00ZK), 3.3.7.6 (00ZP), Cor. 3.3.7.7 (00ZQ)); §3.4 (Prop. 3.4.2.16 (032T), Cor. 3.4.2.17 (032U));
+  §3.5 (Def. 3.5.1.1 (04GL), Rem. 3.5.1.2 (0518), Variant 3.5.1.6 (04GQ), Def. 3.5.1.13 (04GZ),
+  Variant 3.5.1.15 (04H1), Rem. 3.5.1.19 (04HJ), Prop. 3.5.1.22 (04H7), Cor. 3.5.1.28 (04H9),
+  Prop. 3.5.2.1 (04HC), Cors 3.5.2.2 (051L), 3.5.2.7 (051S), Prop. 3.5.2.9 (051V), Rem. 3.5.2.10 (051X),
+  §3.5.7 (054N), Def. 3.5.7.1 (054P), Exs 3.5.7.3 (054R), 3.5.7.4 (054S), Prop. 3.5.7.9 (054V),
+  Cor. 3.5.7.19 (0556), Prop. 3.5.7.30 (055H)); §3.6 (Cor. 3.6.4.3 (03X7)).
 - **Quillen.** Daniel Quillen, *Higher algebraic K-theory I*, Lecture Notes in Math. 341, Springer, 1973.
   Theorem A; cited by locator only.
 - **Bousfield–Kan.** A. K. Bousfield and D. M. Kan, *Homotopy Limits, Completions and Localizations*,

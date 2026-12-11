@@ -1,7 +1,11 @@
 module
 
 public import Mathlib
+public import TauCeti.AlgebraicTopology.SimplicialObject.Bisimplicial
+public import TauCeti.AlgebraicTopology.SimplicialObject.Matching
+public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
+public import TauCeti.AlgebraicTopology.SimplicialSet.Subdivision
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakEquivalence
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
@@ -10,39 +14,34 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 # The Kan–Quillen model structure: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib
-and, from the pinned Tau Ceti, the homotopy groups `SSet.KanComplex.π` of Kan complexes, the
-weakly contractible simplicial sets `SSet.IsWeaklyContractible`, the weak homotopy equivalences
-`SSet.IsWeakHomotopyEquivalence`, and the realization weak equivalences, the scoped instance
-`SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`, which is active here since
-`SSet.modelCategoryQuillen` is open.
+and, from the pinned Tau Ceti, the homotopy groups `SSet.KanComplex.π`, the weakly contractible
+simplicial sets `SSet.IsWeaklyContractible`, the weak homotopy equivalences
+`SSet.IsWeakHomotopyEquivalence`, the realization weak equivalences (the scoped instance
+`SSet.modelCategoryQuillen.instCategoryWithWeakEquivalences`, active here since
+`SSet.modelCategoryQuillen` is open), the fibers `SSet.fiber`, the last-vertex map
+`TauCeti.SSet.lastVertex`, the diagonal `CategoryTheory.SimplicialObject.diag` and the matching
+maps `CategoryTheory.SimplicialObject.matchingMap`.
 
 Cofibrations are the monomorphisms and fibrations the Kan fibrations, Mathlib's scoped classes in
 `SSet.modelCategoryQuillen`. Weak equivalences are Tau Ceti's `SSet.IsWeakHomotopyEquivalence`.
 
-The file defines the class of morphisms `weakHomotopyEquivalences` and states, each admitted with
-`sorry`: the existence of the model structure (README §1.2.1, §2.3.2), the
-characterizations of trivial fibrations and of anodyne extensions (§2.3.2), left properness
-(§1.2.2), right properness (§2.3.1), Whitehead's theorem for Kan complexes (§3.2.3), stability
-under filtered colimits (§3.3.2), the simplexwise criterion (§3.4.1) and the comparison with the
-realization weak equivalences (§6.1.1). The fibrant objects of
-the model structure are the Kan complexes by Mathlib's definition of `SSet.KanComplex`, once its
-fibrations are Mathlib's.
+The file defines the class of morphisms `weakHomotopyEquivalences`, the comparison `toEx` of
+README §2.1.3, Kan's `exInfty` of §2.2.1 (with the iterates `exIter` of `SSet.ex`), and the
+`n`-connective simplicial sets `IsConnective` and maps `IsConnectiveMap` of §4.1.1 and §4.1.2. It
+states, each admitted with `sorry`: the existence of the model structure (README §1.2.1, §2.3.2),
+the characterizations of trivial fibrations and of anodyne extensions (§2.3.2), left properness
+(§1.2.2), right properness (§2.3.1), stability under filtered colimits (§3.3.2), Whitehead's
+theorem for Kan complexes and through `exInfty` (§3.2.3), the simplexwise criterion (§3.4.1), the
+connectivity of diagonals (§4.4.3), the hypercover statement (§4.4.4) and the comparison with the
+realization weak equivalences (§6.1.1). The fibrant objects of the model structure are the Kan
+complexes by Mathlib's definition of `SSet.KanComplex`, once its fibrations are Mathlib's.
 
-Headline statements not stated here, with what is missing at the pins:
-* combinatoriality (§1.2.2): no class of combinatorial model categories exists at the pins (Part
-  ModelCategories §4.1.1 defines one); for this structure its content is that the cofibrations
-  are `modelCategoryQuillen.I.rlp.llp`, Tau Ceti's `SSet.modelCategoryQuillen.llp_rlp_I`, and the
-  trivial cofibrations `modelCategoryQuillen.J.rlp.llp`, Mathlib's
-  `SSet.anodyneExtensions_eq_llp_rlp` with `anodyneExtensions_eq` below;
-* the second clause of §3.2.3, through `Ex^∞`: `SSet.exInfty` (§2.2.1) is the sequential colimit
-  of the iterates of Mathlib's `SSet.ex` along the comparison `X ⟶ Ex X` adjoint to Tau Ceti's
-  last-vertex map `TauCeti.SSet.lastVertex` (§2.1.3); neither the comparison nor the colimit is in
-  either library;
-* the connectivity of diagonals (§4.4.3): it needs the `n`-connective maps of §4.1.2, defined
-  through `SSet.exInfty`;
-* the hypercover statement (§4.4.4): it needs the matching objects of an augmented simplicial
-  object, whose matching object in degree 1 is a fiber product over the augmentation; the pinned
-  `CategoryTheory.SimplicialObject.matchingMap` is for simplicial objects without augmentation.
+Headline statement not stated here, with what is missing at the pins: combinatoriality (§1.2.2).
+No class of combinatorial model categories exists at the pins (Part ModelCategories §4.1.1 defines
+one); for this structure its content is that the cofibrations are `modelCategoryQuillen.I.rlp.llp`,
+Tau Ceti's `SSet.modelCategoryQuillen.llp_rlp_I`, and the trivial cofibrations
+`modelCategoryQuillen.J.rlp.llp`, Mathlib's `SSet.anodyneExtensions_eq_llp_rlp` with
+`anodyneExtensions_eq` below.
 -/
 
 public section
@@ -95,6 +94,21 @@ theorem isWeakHomotopyEquivalence_of_isPullback {P T X S : SSet.{u}} {fst : P �
     [IsWeakHomotopyEquivalence v] : IsWeakHomotopyEquivalence snd := by
   sorry
 
+/-- The comparison `ρ : 𝟭 ⟶ ex` of README §2.1.3: at `X` it is the map `X ⟶ Ex X` adjoint to the
+last-vertex map `sd X ⟶ X`, Tau Ceti's `TauCeti.SSet.lastVertex`. (Cisinski, Prop. 3.1.21.) -/
+noncomputable def toEx : 𝟭 SSet.{u} ⟶ ex :=
+  sdExAdjunction.unit ≫ Functor.whiskerRight TauCeti.SSet.lastVertex ex
+
+/-- The `k`-th iterate `Ex^k` of Mathlib's `SSet.ex`, the newest `ex` applied last. -/
+noncomputable def exIter (k : ℕ) : SSet.{u} ⥤ SSet.{u} :=
+  Nat.rec (𝟭 SSet.{u}) (fun _ F ↦ F ⋙ ex) k
+
+/-- Kan's `Ex^∞` of README §2.2.1: the colimit of `X ⟶ Ex X ⟶ Ex² X ⟶ ⋯`, whose map
+`Ex^k X ⟶ Ex^(k+1) X` is `toEx` at `Ex^k X`. (Cisinski, 3.1.22.) -/
+noncomputable def exInfty : SSet.{u} ⥤ SSet.{u} :=
+  colimit (Functor.ofSequence fun k ↦
+    (Functor.whiskerLeft (exIter k) toEx : exIter.{u} k ⟶ exIter (k + 1)))
+
 /-- Weak homotopy equivalences are stable under filtered colimits. (README §3.3.2; Kerodon,
 Prop. 3.2.8.3.) -/
 theorem isStableUnderFilteredColimits_weakHomotopyEquivalences :
@@ -111,12 +125,63 @@ theorem isWeakHomotopyEquivalence_iff_bijective_mapπ {X Y : SSet.{u}} [KanCompl
         Function.Bijective (KanComplex.π.map (n := n + 1) f (rfl : f.app _ x = _)) := by
   sorry
 
+/-- Whitehead's theorem through `Ex^∞`: a map `f` of simplicial sets is a weak homotopy equivalence
+exactly when `exInfty.map f` induces a bijection on `π₀` and a bijection on `π (n + 1)` at every
+vertex. (README §3.2.3; Cisinski, Cor. 3.8.14.) -/
+theorem isWeakHomotopyEquivalence_iff_bijective_mapπ_exInfty {X Y : SSet.{u}} (f : X ⟶ Y) :
+    IsWeakHomotopyEquivalence f ↔ Function.Bijective (mapπ₀ (exInfty.map f)) ∧
+      ∀ (n : ℕ) (x : (exInfty.obj X) _⦋0⦌),
+        Function.Bijective
+          (KanComplex.π.map (n := n + 1) (exInfty.map f) (rfl : (exInfty.map f).app _ x = _)) := by
+  sorry
+
 /-- The simplexwise criterion: a map whose pullback along every simplex of its target is weakly
 contractible is a weak homotopy equivalence. (README §3.4.1; Kerodon, Cor. 3.4.2.17.) -/
 theorem isWeakHomotopyEquivalence_of_isWeaklyContractible_pullback {X S : SSet.{u}} (p : X ⟶ S)
     (h : ∀ (k : ℕ) (σ : Δ[k] ⟶ S) (P : SSet.{u}) (fst : P ⟶ Δ[k]) (snd : P ⟶ X),
       IsPullback fst snd σ p → IsWeaklyContractible P) :
     IsWeakHomotopyEquivalence p := by
+  sorry
+
+/-- The `n`-connective simplicial sets of README §4.1.1, `n : ℤ`: for `n ≥ 0`, `exInfty.obj X` is
+non-empty and its homotopy groups `π m` vanish at every vertex for `m < n` (for `m = 0`, it is
+connected); every simplicial set is `n`-connective for `n < 0`. (Kerodon, Def. 3.5.1.1,
+Rem. 3.5.1.2, Variant 3.5.1.6.) -/
+def IsConnective (n : ℤ) (X : SSet.{u}) : Prop :=
+  0 ≤ n → Nonempty ((exInfty.obj X) _⦋0⦌) ∧
+    ∀ (m : ℕ) (x : (exInfty.obj X) _⦋0⦌), (m : ℤ) < n →
+      Subsingleton (KanComplex.π m (exInfty.obj X) x)
+
+/-- The `n`-connective maps of README §4.1.2: for every factorization of `exInfty.map f` as an
+anodyne extension followed by a Kan fibration, the fibers of the fibration over all vertices are
+`n`-connective. (Kerodon, Def. 3.5.1.13, Variant 3.5.1.15; Prop. 3.5.1.22 for the fibers.) -/
+def IsConnectiveMap (n : ℤ) {X Y : SSet.{u}} (f : X ⟶ Y) : Prop :=
+  ∀ ⦃Z : SSet.{u}⦄ (i : exInfty.obj X ⟶ Z) (p : Z ⟶ exInfty.obj Y) [Fibration p],
+    anodyneExtensions i → i ≫ p = exInfty.map f →
+      ∀ y : (exInfty.obj Y) _⦋0⦌, IsConnective n (fiber p y : SSet.{u})
+
+/-- Connectivity of diagonals: a map `f` of bisimplicial sets whose components `f_k` in outer
+degree `k` are weak homotopy equivalences for `k ≤ n` has an `n`-connective diagonal. (README
+§4.4.3; HTT, Lemma 6.5.3.10, in the case of spaces.) -/
+theorem isConnectiveMap_diag {X Y : SimplicialObject SSet.{u}} (f : X ⟶ Y) (n : ℕ)
+    (hf : ∀ k ≤ n, IsWeakHomotopyEquivalence (f.app (op ⦋k⦌))) :
+    IsConnectiveMap n ((SimplicialObject.diag (Type u)).map f) := by
+  sorry
+
+/-- Hypercovers: let `U` be an augmented simplicial object in simplicial sets over `X`, that is, a
+simplicial object of `Over X`. If the augmentation `U₀ ⟶ X` and the matching maps
+`U_(n+1) ⟶ M_(n+1)(U)`, computed in `Over X`, are Kan fibrations surjective on `π₀`, then the map
+from the diagonal of `U` to `X` is a weak homotopy equivalence. In `Over X` the matching object
+in degree `1` is `U₀ ×_X U₀`. (README §4.4.4; HTT, Lemma 6.5.3.11 with Rem. 6.5.4.7, in the case
+of spaces.) -/
+theorem isWeakHomotopyEquivalence_diag_of_matchingMap {X : SSet.{u}}
+    (U : SimplicialObject (Over X))
+    (h₀ : Fibration (U _⦋0⦌).hom ∧ Function.Surjective (mapπ₀ (U _⦋0⦌).hom))
+    (h : ∀ n : ℕ, Fibration (U.matchingMap n).left ∧
+      Function.Surjective (mapπ₀ (U.matchingMap n).left)) :
+    IsWeakHomotopyEquivalence ((SimplicialObject.diag (Type u)).map
+      (Functor.whiskerLeft U (Over.forgetCocone X).ι) :
+        (SimplicialObject.diag (Type u)).obj (U ⋙ Over.forget X) ⟶ X) := by
   sorry
 
 /-- A map of simplicial sets is a weak homotopy equivalence exactly when its geometric
