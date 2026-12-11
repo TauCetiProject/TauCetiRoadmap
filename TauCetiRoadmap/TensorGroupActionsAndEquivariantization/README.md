@@ -308,8 +308,8 @@ this criterion alone does not imply that D is nondegenerate without
 the neutral-component condition above. Supply the subgroup, inflation
 functor and both inclusion comparisons, retaining the marked embedding.
 
-Under the additional full-centre equality E=D′ for the marked
-Rep_k(G) embedding, with k algebraically closed of characteristic zero
+Let E be the image of the marked Rep_k(G) embedding. Under the
+additional full-centre equality E=D′, with k algebraically closed of characteristic zero
 and G finite, prove that D_G is an ordinary nondegenerate braided fusion
 category. Section 2.1 supplies the actual regular algebra A=j(Fun(G,k))
 and right-A-module tensor product; the central case above supplies its
@@ -325,18 +325,25 @@ transparent simples. A trivial support is not a faithful G-grading when
 G is nontrivial; the earlier faithful-grading criterion concerns D,
 not nondegeneracy of this ordinary quotient. Pivotal, ribbon and
 spherical descent retain their separate structural hypotheses.
+Retain E⊆D′ and the field/group hypotheses, without assuming E=D′.
+Prove conversely that nondegeneracy of D_G implies D′=E, as in
+[DGNO] Corollary 4.31(i).
+This is the ordinary braided quotient; it does not omit the central
+embedding or replace the earlier crossed-grading criterion for D.
 
 Include G={1}, D=Rep_k(S₃) and D=C₀⊠Rep_k(G) with C₀ nondegenerate.
 The Rep(S₃) case has a transparent simple of dimension 2 and quotient
 Vec_k. Retain the full-centre equality: for a proper central embedding
 Rep_k(G)⊂Rep_k(G×K), K nontrivial, the quotient is Rep_k(K), still
 degenerate despite trivial grading support. These are applications of
-the existing de-equivariantization, regular representation and Deligne
-product constructions, not new suppliers or recognition theorems.
+the de-equivariantization and regular-algebra constructions of 2.1–2.2,
+together with the regular representation and Deligne product. They do not
+require new suppliers or recognition theorems.
 *Needs:* 2.1–2.2, 3.1 and centralizer/nondegeneracy results of
 BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
 characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
-[DGNO] Theorem 4.44 and Proposition 4.56(i)–(iv), whose proof identifies
+[DGNO] Corollary 4.31(i), Theorem 4.44 and Proposition 4.56(i)–(iv),
+whose proof identifies
 the neutral transparent centre with Vec exactly when D′⊆E.
 
 ## Layer 4: vertex operator algebra extensions and local modules
@@ -466,7 +473,7 @@ The generic tensor/equivariantization constructions of 0.1–0.4 precede these
 conditional VOA applications. Sources: HKL 3.2 proof, (3.13)–(3.17),
 Remark 3.3 and Theorems 3.4–3.5.
 
-**Regular algebra orientation.** For the existing finite-dimensional
+**Regular algebra orientation.** For the finite-dimensional
 representation carrier Rep_k(G), use the function algebra A=k^G over a field k with
 pointwise multiplication and unit. Fix the structural left action
 `(L_g f)(x)=f(g⁻¹x)` and the commuting algebra action
@@ -627,8 +634,8 @@ Use existing Representation and group algebra APIs for Rep_k(G).
   [VertexOperatorAlgebrasAndTensorCategories](../VertexOperatorAlgebrasAndTensorCategories/README.md),
   §1.1/§1.6, §§5.1–5.3 and Layers 8–10. The application consumes its exact
   mathematical hypotheses, not a foreign library's type aliases.
-- Secondary proof provenance:
-  [jcguu95/Lean_VOA maintained source](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained),
+- Additional proof source:
+  [jcguu95/Lean_VOA at commit 72b113f](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained),
   commit 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
   Selected files are TensorCategories/Huang/RepPackagingAssembly.lean,
   HuangRigidAssembly.lean, ZhuRepModel.lean, and
@@ -648,11 +655,11 @@ Use existing Representation and group algebra APIs for Rep_k(G).
   hHK input. The HKLExtensionProperty record additionally assumes the
   source's strong rationality and positivity predicate, finite Γ,
   central-charge equality, fixed-VOA identification and an all-n graded
-  multiplicity formula. These read declarations do not prove that stronger
+  multiplicity formula. These declarations at the cited commit do not prove that stronger
   record or the same-extension construction; this is not a source-wide
-  absence claim. No external code is adapted in this roadmap amendment.
-  If code is later adapted, retain its file-header attribution to Fedor K.
-  Popov and the applicable Apache 2.0 terms.
+  absence claim. No external code is adapted in this roadmap.
+  Adapted code must retain its file-header attribution to Fedor K. Popov
+  and the applicable Apache 2.0 terms.
 - [HKL] Y.-Z. Huang, A. Kirillov Jr. and J. Lepowsky, *Braided tensor
   categories and extensions of vertex operator algebras*, arXiv:1406.3420v1:
   Definition 3.1, Theorems 3.2/3.4/3.5.
