@@ -1720,6 +1720,92 @@ logarithmic hypotheses or an arbitrary associator family.
 6.3a's actual bifunctor/category equivalence; 8.2a's normalized associator;
 8.2/9.1's exact triple analytic suppliers and coefficient uniqueness.
 
+9.2b Construct and compare the actual ordinary braiding, both hexagons and
+their analytic suppliers, using the same products and normalized associator
+as 6.3a, 8.2a and 9.2a. For an admissible phase p, require
+`p(n+1)=−p(n)` and `p(n)≠0`. The universal property gives
+`c^p_(X,Y):X⊠Y≅Y⊠X`, characterized at every complex mode by
+`c^p_(X,Y) Y^(X,Y)_n(x,y) = Ω_p(Y^(Y,X))_n(x,y)`.
+Prove naturality in both inputs and the inverse formula
+`(c^p_(X,Y))⁻¹=c^(p⁻¹)_(Y,X)`. Double braiding acts on the same universal
+coefficient by `p(n)^2`; for the upper phase this is `exp(−2πi(n+1))`.
+Compare the actual vacuum unitors and prove `c_(X,V) ≫ l_X = r_X`.
+These algebraic comparisons use the chosen full representing products;
+they do not require an analytic hexagon hypothesis.
+
+For the braided endpoint use precisely the two phases
+`p_+(n)=exp(−πi(n+1))` and `p_−(n)=exp(πi(n+1))`.
+An arbitrary admissible phase is not an allowed hexagon supplier: multiplying
+p_+ by a constant changes the two sides by different powers of that constant.
+For all ordinary X,Y,Z,T, take K of type `((Y⊠Z),X;T)`, M of type
+`((Y⊠X),Z;T)` and G of type `(Y,(Z⊠X);T)`. If on all complete real
+four-point tests `It(K)=Pr(G)` and
+`It(M)=Pr(G∘(id_Y×c^p_(X,Z)))`, prove the exact identity
+`Pr(Ω_p K)=It(M∘(c^p_(X,Y)×id_Z))`.
+With the same evaluation associator and iterate faithfulness, prove that
+this identity is equivalent to the forward hexagon as an equality of
+module maps. Prove the reverse hexagon by inverting the forward hexagon
+for the inverse phase, with the required argument permutation. Thus the
+two phase identities provide both canonical hexagons; the equivalence is
+an interface theorem, not itself a producer of either analytic identity.
+
+Supply the following concrete half-plane theorem for every product J and
+supported homogeneous four-point test d. Set
+`P_J,d(ζ)=Σ_w c_w exp((δ−α−w) Log ζ)` on `|ζ|>1`.
+For each sign s∈{−1,1}, construct one function Φ analytic on the whole open
+half plane `s Im ζ>0`, agreeing with this exact absolutely convergent product
+there when `|ζ|>1`. Retain the principal-log branch, the same supported
+functional and all external weights. Reduce an arbitrary ordinary product
+by finite simple presentations of all four external modules. For each
+component prove the intermediate-weight support has finitely many disjoint
+classes `r+ℕ`, no nonzero piece below r, and unique `(r,n)` coordinates.
+Reindex the justified weight sum to the finite sum
+`Σ_r exp((δ−α−r) Log ζ) G_r(1/ζ)`, where
+`G_r(x)=Σ_(n≥0)c_(r+n)x^n` is the same product-coefficient series.
+Produce its rational Fuchsian equation from the actual Huang product ODE,
+with coefficients satisfying `(1−x)^b a_i(x)=p_i(x)` and p_i polynomial.
+Continue each G_r to the appropriate half plane using Möbius charts and
+the Frobenius fundamental system. Prove chart agreement on nonempty open
+overlaps and hence one analytic function, then restore the finite external
+sum and the exact original product on the common domain. A separately
+chosen solution with the same differential equation is insufficient.
+
+In the hexagon coordinate r with positions `1+r,1,0`, set κ=sπi,
+`ℓ_K=κ−Log(1+r)` and `ℓ_M=Log r−Log(1+r)−κ`.
+Compare the K-iterate, G-product, inner-braided product and M-iterate
+expansions on their actual overlaps. Prove the inner-braiding translation
+formula with its `Σ_j(−1)^j/j!` terms and the common weight factor;
+supported-dual lower truncation makes the relevant translation sums finite.
+The circle `|1+r|=1` and line `Re r=−1/2` meet at equilateral points where
+none of these expansions converges. Use the proved half-plane continuation
+of the same product to glue across this gap, preserving the phases and
+coordinate factors. Derive both continued-iterate identities, then the
+analytic identities and both hexagons. Local overlap equalities alone do
+not close this cycle.
+
+The maintained BraidRibbonBraiding supplies the actual algebraic maps,
+naturality, inverse, monodromy and unit comparison. BraidRibbonHexagon
+supplies analytic/forward equivalence and reverse-from-inverse; its earlier
+conditional assembly is superseded in the PBW-relative ordinary branch by
+HexagonCloseResidual's productHalfPlaneContinuation_pbw, hexagonInput_pbw
+and braidedCategory_stronglyRational_pbw. Their proof bodies use finite
+external/weight-class reassembly, the Huang ODE and the chart continuation,
+followed by HexagonCloseTranslate/Glue/Final. Compare these suppliers and
+all their source hypotheses to the canonical objects before importing the
+result. PentagonCloseMain likewise assembles named later five-point
+summability, faithfulness, edge and vacuum suppliers for the same source
+associator; 9.2a's conditional records are not a source-wide missingness claim.
+Preserve the source PBW theorem as a separately qualified canonical supplier;
+no transitive native certification or canonical proof is asserted here.
+Transport the same monoidal structure, braiding and hexagon equalities
+through the actual equivalence and all-mode product comparisons. This yields
+the ordinary braided structure; rigidity, pivotal monoidality, ribbon,
+nondegeneracy and the full logarithmic construction remain 9.3–10's targets.
+**Needs:** 1.3a, 1.6a, 6.2a, 6.3a, 8.2a, 9.2a; full Huang product-ODE and
+Frobenius suppliers in 8.2/9.1; source PBW comparison; canonical monoidal
+and braided APIs. Sources: FHL skew symmetry; Huang convergence/extension;
+HLZ VIII §12; the pinned maintained files named above.
+
 9.3 For the C₂ category in Layer 7, prove every closure and analytic supplier
 and the exact bridge to HLZ's real-weight category, then construct its actual
 braided tensor category. Preserve the complex-weight definition. A conditional
