@@ -4468,32 +4468,6 @@ with residue field k. The rank-one normalized fibre gives the trivial complex li
 case; its other Checks are the two-duals and centre-coordinate Checks above.
 A = W(k) satisfies the ring hypotheses; nonzero ℓ-torsion is excluded.
 
-**Inertial types and their K-types** (*inertial-k-types*). Let F be a finite extension of ℚ_p,
-n ≥ 1, G = GL_n(F) and K = GL_n(O_F), and let rec be the classical correspondence of
-*classical-llc-normalization*, normalized by arithmetic reciprocity. An inertial type is a
-representation τ : I_F → GL_n(ℂ) with open kernel that extends to the Weil group W_F. For every
-inertial type τ there is a finite-dimensional smooth irreducible complex representation σ(τ) of K
-such that, for every irreducible smooth complex representation π of G, the restriction of π to K
-contains σ(τ) if and only if rec(π)|_{I_F} ≅ τ and the monodromy operator N of rec(π) is zero; in
-that case π|_K contains σ(τ) with multiplicity one. The Hecke algebra End_G(c-Ind_K^G σ(τ)) of
-*compact-induction* is commutative. As σ(τ) factors through a finite quotient of K, it is defined
-over a number field: for every field C of characteristic zero with an isomorphism ι of an
-algebraic closure of C onto ℂ, after a finite extension of C there is a representation σ(τ)_C of K
-on a C-vector space with σ(τ)_C ⊗_{C,ι} ℂ ≅ σ(τ). The statement is [CEGGPS] Theorem 3.7, the
-inertial local Langlands correspondence in the potentially crystalline case, with the model of
-[CEGGPS] §3.13; it is not derived in this section. [CEGGPS] normalize rec by geometric
-reciprocity, which under the transport by inversion of *classical-llc-normalization* replaces
-rec(π)|_{I_F} by its dual, so the K-type they attach to τ satisfies the condition above for τ∨.
-*Needs:* *classical-llc-normalization*, *bernstein-components*, *bernstein-decomposition*,
-*compact-induction*, *distinguished-cuspidal-types*.
-
-**Checks.** For n = 1, σ(τ) is the character u ↦ τ(Art_F(u)) of O_F^× with the arithmetic Art_F;
-a source normalized by geometric reciprocity attaches to τ the inverse character, which is the one
-attached here to τ^{−1}. For n = 2 and trivial τ, σ(τ) is the trivial representation of K: the
-trivial representation of G, whose parameter is unramified with N = 0, contains it once, while the
-Steinberg representation, whose parameter is unramified with N ≠ 0, has no K-fixed vector, so the
-condition N = 0 cannot be dropped.
-
 ### SR.5.3 Coefficient change, Ext and local blocks
 
 **Endomorphisms after arbitrary coefficient tensoring** (*tensor-endomorphisms*). For a
@@ -4566,6 +4540,34 @@ Checks: exponent zero gives the trivial twist; real exponents add under twisting
 The Langlands representations L(Δ) and L(m) are the quotient-convention representations of *segment-representations*. The Zelevinsky involution sends Z(m) to L(m), and the classification pins this on all irreducibles. The shortening formula is also given after converting a Langlands label to the Z convention.
 
 Checks: the Langlands segment representation agrees with Z on cuspidal singletons, gives the generic derivative line, and separates longer segments from Z. Three tests fix the empty, single, and unordered conventions for Langlands multisegments. Three tests of the involution check fixed cuspidals, the square of the involution, and a changed longer segment.
+
+### SR.5.4 Inertial types and their K-types
+
+**Inertial types and their K-types** (*inertial-k-types*). Let F be a finite extension of ℚ_p,
+n ≥ 1, G = GL_n(F) and K = GL_n(O_F), and let rec be the classical correspondence of
+*classical-llc-normalization*, normalized by arithmetic reciprocity. An inertial type is a
+representation τ : I_F → GL_n(ℂ) with open kernel that extends to the Weil group W_F. For every
+inertial type τ there is a finite-dimensional smooth irreducible complex representation σ(τ) of K
+such that, for every irreducible smooth complex representation π of G, the restriction of π to K
+contains σ(τ) if and only if rec(π)|_{I_F} ≅ τ and the monodromy operator N of rec(π) is zero; in
+that case π|_K contains σ(τ) with multiplicity one. The Hecke algebra End_G(c-Ind_K^G σ(τ)) of
+*compact-induction* is commutative. As σ(τ) factors through a finite quotient of K, it is defined
+over a number field: for every field C of characteristic zero with an isomorphism ι of an
+algebraic closure of C onto ℂ, after a finite extension of C there is a representation σ(τ)_C of K
+on a C-vector space with σ(τ)_C ⊗_{C,ι} ℂ ≅ σ(τ). The statement is [CEGGPS] Theorem 3.7, the
+inertial local Langlands correspondence in the potentially crystalline case, with the model of
+[CEGGPS] §3.13; it is not derived in this section. [CEGGPS] normalize rec by geometric
+reciprocity, which under the transport by inversion of *classical-llc-normalization* replaces
+rec(π)|_{I_F} by its dual, so the K-type they attach to τ satisfies the condition above for τ∨.
+*Needs:* *classical-llc-normalization*, *bernstein-components*, *bernstein-decomposition*,
+*compact-induction*, *distinguished-cuspidal-types*.
+
+**Checks.** For n = 1, σ(τ) is the character u ↦ τ(Art_F(u)) of O_F^× with the arithmetic Art_F;
+a source normalized by geometric reciprocity attaches to τ the inverse character, which is the one
+attached here to τ^{−1}. For n = 2 and trivial τ, σ(τ) is the trivial representation of K: the
+trivial representation of G, whose parameter is unramified with N = 0, contains it once, while the
+Steinberg representation, whose parameter is unramified with N ≠ 0, has no K-fixed vector, so the
+condition N = 0 cannot be dropped.
 
 ### Examples
 
@@ -4944,7 +4946,7 @@ integral local families of SR.5.
 |---|---|---|
 | SR.4.3 / *gln-generators* | IntegralHeckeAndGaloisDeterminants IHG.3a.1 / Integral GLn Hecke polynomial | Characteristic-double-coset T_i and the `q^{i(i−1)/2}` factors; determinant characteristic polynomials and traces are supplied by IHG.0 / Characteristic polynomial and trace of a determinant. |
 | SR.4.5 / *gsp4-spin-polynomial*, *gsp4-galois-comparison* | IntegralHeckeAndGaloisDeterminants IHG.3a.2 / GSp4 dual-spin Hecke polynomial | The reciprocal-polynomial identity uses `Polynomial.reflect 4`; this roadmap's (T₀,T₂,T₁) are the consumer's (T₀,T₁,T₂). IHG.0 owns characteristic polynomials, traces and reciprocal determinant identities. |
-| SR.5.2 / *inertial-k-types* | CompletedCohomologyAndLocalGlobalCompatibilityPartII §§6.2–6.3 / prescribed inertial type tests | Arithmetic reciprocity here; the consumer's geometric normalization r_p uses the K-type attached here to τ∨. |
+| SR.5.4 / *inertial-k-types* | CompletedCohomologyAndLocalGlobalCompatibilityPartII §§6.2–6.3 / prescribed inertial type tests | Arithmetic reciprocity here; the consumer's geometric normalization r_p uses the K-type attached here to τ∨. |
 
 ## Scope and ownership
 
