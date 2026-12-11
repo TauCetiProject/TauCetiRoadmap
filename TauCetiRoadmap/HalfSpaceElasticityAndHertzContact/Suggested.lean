@@ -12,7 +12,8 @@ real body.
 Points are in `EuclideanSpace ℝ (Fin n)`; the elastic body is the open half-space where the last
 coordinate is positive (`x 2 > 0` in `ℝ³`, `x 1 > 0` in `ℝ²`), so that coordinate is the depth.
 Displacements are maps `EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)`; partial derivatives
-are values of `fderiv` on the coordinate vectors. The Lamé constants are `lam` and `μ`.
+are values of `fderiv` on the coordinate vectors. The Lamé constants are `lam` and `μ`. The Lamé
+(Navier) operator `lameOperator` is EllipticSystemsAndElasticity's (§4.4), copied verbatim.
 
 The headlines are Kelvin's point-force solution (`kelvin_solution`), the point loads of
 Boussinesq, Cerruti and Flamant on the half-space (`boussinesq_solution`, `cerruti_solution`,
@@ -22,7 +23,7 @@ law (`hertz_contact_iff`), the rigid flat punch (`flatPunch_surfacePotential`) a
 law (`hertz_impact`).
 -/
 
-open MeasureTheory Set Real Filter Topology Laplacian
+open MeasureTheory Set Real Filter Topology
 open scoped ContDiff RealInnerProductSpace
 
 noncomputable section
@@ -42,12 +43,21 @@ def divergence {n : ℕ} (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ 
     (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   ∑ i, partialDeriv (fun y ↦ u y i) i x
 
-/-- 1.1 The `i`-th component of the Navier operator `μ Δu + (λ + μ) ∇(div u)` of isotropic
-linear elasticity with Lamé constants `lam` and `μ`; `Δ` is Mathlib's Laplacian. -/
-def navierComponent {n : ℕ} (lam μ : ℝ)
-    (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) (i : Fin n)
-    (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
-  μ * Δ (fun y ↦ u y i) x + (lam + μ) * partialDeriv (divergence u) i x
+section LameOperator
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- 1.1 The isotropic Lamé operator `Lφ = μΔφ + (λ + μ)∇ div φ` on a `C²` field, componentwise.
+This is `TauCetiRoadmap.EllipticSystemsAndElasticity.lameOperator` (EllipticSystemsAndElasticity
+§4.4), copied verbatim; the copy is to be replaced by that declaration. Where the field is `C²`
+near `x` it is `μ Δuᵢ(x) + (λ + μ) ∂ᵢ(div u)(x)`, with Mathlib's Laplacian. -/
+def lameOperator (lam mu : ℝ) (φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
+    (x : EuclideanSpace ℝ ι) (i : ι) : ℝ :=
+  mu * ∑ α, iteratedFDeriv ℝ 2 φ x ![EuclideanSpace.single α 1, EuclideanSpace.single α 1] i +
+    (lam + mu) *
+      ∑ β, iteratedFDeriv ℝ 2 φ x ![EuclideanSpace.single i 1, EuclideanSpace.single β 1] β
+
+end LameOperator
 
 /-- 1.1 The stress `σᵢⱼ = λ (div u) δᵢⱼ + μ (∂ⱼuᵢ + ∂ᵢuⱼ)` of the displacement `u` (Hooke's law
 for an isotropic material). -/
@@ -70,11 +80,11 @@ theorem kelvin_solution {lam μ : ℝ} (hμ : μ ≠ 0) (hlμ : lam + 2 * μ ≠
     (F : EuclideanSpace ℝ (Fin 3)) :
     ContDiffOn ℝ ∞ (kelvin lam μ F) {0}ᶜ ∧
       (∀ x : EuclideanSpace ℝ (Fin 3), x ≠ 0 → ∀ i,
-        navierComponent lam μ (kelvin lam μ F) i x = 0) ∧
+        lameOperator lam μ (kelvin lam μ F) x i = 0) ∧
       (∃ C : ℝ, ∀ x : EuclideanSpace ℝ (Fin 3), ‖x‖ * ‖kelvin lam μ F x‖ ≤ C) ∧
       ∀ φ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3), ContDiff ℝ ∞ φ →
         HasCompactSupport φ →
-          ∫ x, ∑ i, kelvin lam μ F x i * navierComponent lam μ φ i x = -⟪F, φ 0⟫ := sorry
+          ∫ x, ∑ i, kelvin lam μ F x i * lameOperator lam μ φ x i = -⟪F, φ 0⟫ := sorry
 
 /-! ## Layer 2: point loads on the half-space -/
 
@@ -98,7 +108,7 @@ is `O(1/‖x‖)` on the closed half-space. -/
 theorem boussinesq_solution {lam μ : ℝ} (hμ : μ ≠ 0) (hlμ : lam + μ ≠ 0) (P : ℝ) :
     ContDiffOn ℝ ∞ (boussinesq lam μ P) {x | 0 < ‖x‖ + x 2} ∧
       (∀ x : EuclideanSpace ℝ (Fin 3), 0 < x 2 → ∀ i,
-        navierComponent lam μ (boussinesq lam μ P) i x = 0) ∧
+        lameOperator lam μ (boussinesq lam μ P) x i = 0) ∧
       (∀ x : EuclideanSpace ℝ (Fin 3), x ≠ 0 → 0 ≤ x 2 → ∀ i,
         stress lam μ (boussinesq lam μ P) x i 2 = -(3 * P / (2 * π)) * x 2 ^ 2 * x i / ‖x‖ ^ 5) ∧
       (∀ c : ℝ, 0 < c → ∀ i,
@@ -122,7 +132,7 @@ def cerruti (lam μ Q : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace �
 theorem cerruti_solution {lam μ : ℝ} (hμ : μ ≠ 0) (hlμ : lam + μ ≠ 0) (Q : ℝ) :
     ContDiffOn ℝ ∞ (cerruti lam μ Q) {x | 0 < ‖x‖ + x 2} ∧
       (∀ x : EuclideanSpace ℝ (Fin 3), 0 < x 2 → ∀ i,
-        navierComponent lam μ (cerruti lam μ Q) i x = 0) ∧
+        lameOperator lam μ (cerruti lam μ Q) x i = 0) ∧
       (∀ x : EuclideanSpace ℝ (Fin 3), x ≠ 0 → 0 ≤ x 2 → ∀ i,
         stress lam μ (cerruti lam μ Q) x i 2 = -(3 * Q / (2 * π)) * x 0 * x 2 * x i / ‖x‖ ^ 5) ∧
       (∀ c : ℝ, 0 < c → ∀ i,
@@ -152,7 +162,7 @@ line is traction-free off the origin), and every line `x₁ = c > 0` transmits t
 theorem flamant_solution {lam μ : ℝ} (hμ : μ ≠ 0) (hlμ : lam + μ ≠ 0) (P : ℝ) :
     ContDiffOn ℝ ∞ (flamant lam μ P) {x | 0 < ‖x‖ + x 1} ∧
       (∀ x : EuclideanSpace ℝ (Fin 2), 0 < x 1 → ∀ i,
-        navierComponent lam μ (flamant lam μ P) i x = 0) ∧
+        lameOperator lam μ (flamant lam μ P) x i = 0) ∧
       (∀ x : EuclideanSpace ℝ (Fin 2), x ≠ 0 → 0 ≤ x 1 → ∀ i j,
         stress lam μ (flamant lam μ P) x i j = -(2 * P / π) * x 1 * x i * x j / ‖x‖ ^ 4) ∧
       ∀ c : ℝ, 0 < c → ∀ i,
@@ -187,7 +197,7 @@ theorem pressureDisplacement_solution {lam μ : ℝ} (hμ : μ ≠ 0) (hlμ : la
     (hpc : HasCompactSupport p) :
     ContDiffOn ℝ ∞ (pressureDisplacement lam μ p) {x | 0 < x 2} ∧
       (∀ x : EuclideanSpace ℝ (Fin 3), 0 < x 2 → ∀ i,
-        navierComponent lam μ (pressureDisplacement lam μ p) i x = 0) ∧
+        lameOperator lam μ (pressureDisplacement lam μ p) x i = 0) ∧
       (∀ x' : EuclideanSpace ℝ (Fin 2), ContinuousAt p x' → ∀ i,
         Tendsto (fun x ↦ stress lam μ (pressureDisplacement lam μ p) x i 2)
           (𝓝[{x | 0 < x 2}] liftPoint x' 0) (𝓝 (if i = 2 then -p x' else 0))) ∧
