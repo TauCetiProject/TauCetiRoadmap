@@ -87,7 +87,9 @@ theorem strictMonoOn_bivariateNormalCdf_and_endpoints (h k : ℝ) :
   sorry
 
 /-- 2.4. Sheppard's quadrant formula: for `|ρ| ≤ 1`,
-`P(X > 0, Y > 0) = 1/4 + arcsin(ρ)/(2π)`. -/
+`P(X > 0, Y > 0) = 1/4 + arcsin(ρ)/(2π)`. This is the quadrant form, for
+`multivariateGaussian 0 (corrMatrix2 ρ)`, of Tau Ceti's hyperplane formula
+`TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg`. -/
 theorem measureReal_quadrant_multivariateGaussian {ρ : ℝ} (hρ : |ρ| ≤ 1) :
     (multivariateGaussian 0 (corrMatrix2 ρ)).real {x | 0 < x 0 ∧ 0 < x 1} =
       1 / 4 + Real.arcsin ρ / (2 * π) := by

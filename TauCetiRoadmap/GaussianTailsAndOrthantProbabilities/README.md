@@ -21,14 +21,17 @@ density. The Mills ratio is `R = (1 − Φ)/φ` and the hazard rate is its recip
   For `n` coordinates with all correlations `1/2`, it is `1/(n + 1)`.
 
 Along the line `k = 0`, the bivariate distribution function is a value of Owen's `T` function,
-`Φ₂(h, 0; ρ) = Φ(h)/2 − T(h, −ρ/√(1 − ρ²))`. That is the route to Sheppard's formula.
+`Φ₂(h, 0; ρ) = Φ(h)/2 − T(h, −ρ/√(1 − ρ²))`. Sheppard's formula is the quadrant form of
+Tau Ceti's theorem that a random hyperplane through the origin separates two unit vectors at
+angle `θ` with probability `θ/π`.
 
 The roadmap builds on Mathlib's multivariate Gaussian measures and on Tau Ceti's Gaussian
 library: affine images of Gaussian vectors, continuity of the Gaussian law in its covariance,
-symmetry under negation, the normal distribution function, and Owen's `T` function with its
-skew-normal integral. The classical bounds for the Mills ratio on `[0, ∞)` belong to
-SpecialFunctionsEiLiErfIncompleteGamma and GaussianIsoperimetryAndClusters. The routes here prove
-the three comparisons they need, on the whole line, by one comparison argument.
+symmetry under negation, the normal distribution function, Owen's `T` function with its
+skew-normal integral, and Sheppard's hyperplane formula. The classical bounds for the Mills ratio
+on `[0, ∞)` are in Tau Ceti's library, among them `R(x) < 1/x` for `x > 0`. The routes here take
+that bound from the library and prove the two other comparisons they need, strictly and on the
+whole line, by one comparison argument.
 
 Layer 1 treats the one-dimensional tail, and Layer 2 the bivariate and trivariate
 probabilities. The two layers are independent.
@@ -78,12 +81,16 @@ because the terms in `R` cancel by `R′ = xR − 1`. Moreover `g(x) → 0` as `
 - if `x u − 1 − u′ < 0` on `(a, ∞)`, then `g > 0` and `R > u` there. Indeed `g(x) > g(y)` for
   every `y > x`, so `g(x) > g(x + 1) ≥ lim g = 0`.
 
-The lemma is applied three times:
+Three comparisons are used:
 
-- (a) `u = 1/x` on `(0, ∞)`: `x u − 1 − u′ = 1/x² > 0`, so `R(x) < 1/x` for `x > 0`. This is
-  the first bound of GaussianIsoperimetryAndClusters §1.2, which may be cited instead.
+- (a) `R(x) < 1/x` for `x > 0`. This is Tau Ceti's
+  `TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`, `1 − Φ(x) < φ(x)/x`,
+  divided by `φ(x) > 0`. The lemma with `u = 1/x` on `(0, ∞)`, where `x u − 1 − u′ = 1/x² > 0`,
+  gives it as well.
 - (b) `u = x/(1 + x²)` on `ℝ`: `x u − 1 − u′ = −2/(1 + x²)² < 0`, so `R(x) > x/(1 + x²)` for
-  every real `x`.
+  every real `x`. Tau Ceti's
+  `TauCeti.Probability.mul_gaussianPDFReal_le_one_add_sq_mul_one_sub_cdf` is the non-strict
+  form; the route of 1.1 needs the strict one.
 - (c) `u = (√(x² + 4) − x)/2 = 2/(x + √(x² + 4))` on `ℝ`, bounded on `[0, ∞)`. Put
   `h = 1/u = (√(x² + 4) + x)/2` and `t = x/√(x² + 4) ∈ (−1, 1)`. Then `h² − x h = 1`, so
   `x u − 1 = (x − h)/h = −1/h²`; and `h′ = (1 + t)/2 < 1`, so `u′ = −h′/h²`. Hence
@@ -95,6 +102,10 @@ The lemma is applied three times:
 `millsRatio_strictAnti_and_strictConvexOn`: `R` is strictly decreasing on `ℝ` and strictly
 convex on `ℝ`.
 
+*Needs:* 1.0 (comparison lemma, (a), (b)); Tau Ceti `hasDerivAt_cdf_gaussianReal`,
+`TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`; Mathlib
+`gaussianPDFReal_pos`, `strictAnti_of_deriv_neg`, `strictConvexOn_of_deriv2_pos`.
+
 Route. `R′(x) = xR(x) − 1`. This is `−1 < 0` at `x = 0`, it is negative for `x < 0` because
 `R > 0`, and it is negative for `x > 0` by (a). Mathlib's `strictAnti_of_deriv_neg` applies.
 `R″(x) = (1 + x²)R(x) − x` is positive for `x ≤ 0` because `R > 0`, and for `x > 0` by (b).
@@ -102,14 +113,16 @@ Route. `R′(x) = xR(x) − 1`. This is `−1 < 0` at `x = 0`, it is negative fo
 Gasull and Utzet, Corollary 2(i), state complete monotonicity of `R` on `(0, ∞)`, which gives
 decrease and convexity there.)
 
-*Needs:* 1.0 (comparison lemma, (a), (b)); Tau Ceti `hasDerivAt_cdf_gaussianReal`; Mathlib
-`gaussianPDFReal_pos`, `strictAnti_of_deriv_neg`, `strictConvexOn_of_deriv2_pos`.
-
 ### 1.2 The hazard rate and log-concavity
 
 `gaussianHazard_hasDerivAt_mem_Ioo_and_logConcave`: for every real `x`, `λ = gaussianHazard`
 has derivative `λ(x)(λ(x) − x)` at `x`, and `0 < λ(x)(λ(x) − x) < 1`. Moreover
 `x ↦ log(1 − Φ(x))` and `x ↦ log Φ(x)` are strictly concave on `ℝ`.
+
+*Needs:* 1.0 ((a), (c)); 1.1 is not used; Tau Ceti `hasDerivAt_cdf_gaussianReal`,
+`TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`,
+`cdf_gaussianReal_zero_one_neg`, `cdf_gaussianReal_pos`, `cdf_gaussianReal_lt_one`; Mathlib
+`StrictAntiOn.strictConcaveOn_of_deriv`.
 
 Route. `λ = φ/Q` and the quotient rule give `λ′ = (−xφQ + φ²)/Q² = λ(λ − x)`. Set `r = R(x)`,
 so `λ(x) = 1/r` with `r > 0`.
@@ -129,19 +142,15 @@ which he attributes to Birnbaum and Komatu. Dümbgen's derivative identity (9), 
 same computation on `(0, ∞)`. Bound (c) holds on the whole line by the same
 computation.)
 
-*Needs:* 1.0 ((a), (c)); 1.1 is not used; Tau Ceti `hasDerivAt_cdf_gaussianReal`,
-`cdf_gaussianReal_zero_one_neg`, `cdf_gaussianReal_pos`, `cdf_gaussianReal_lt_one`; Mathlib
-`StrictAntiOn.strictConcaveOn_of_deriv`.
-
 ### Examples
 
 - `R(0) = (1/2)·√(2π) = √(π/2)`, `λ(0) = √(2/π)`, and `λ′(0) = λ(0)² = 2/π`, which lies in
   `(0, 1)`. `R″(0) = R(0) > 0`.
 - *Chernoff-type bound.* By 1.1, `R(x) < R(0)` for `x > 0`, so
   `1 − Φ(x) = R(x) φ(x) < √(π/2) e^(−x²/2)/√(2π) = e^(−x²/2)/2`. Equality holds at `x = 0`.
-  The bound is the second statement of GaussianIsoperimetryAndClusters §1.2; 1.1 gives it at
-  once. Gasull and Utzet, Section 5, derive it in the same way and note that it is the optimal
-  bound of the form `a e^(−b x²)`.
+  Tau Ceti has the bound as `TauCeti.Probability.one_sub_cdf_gaussianReal_lt_exp_div_two`; 1.1
+  gives it at once. Gasull and Utzet, Section 5, derive it in the same way and note that it is
+  the optimal bound of the form `a e^(−b x²)`.
 - *Swapping `Φ` and `1 − Φ` reverses 1.1.* `Φ(x)/φ(x) = R(−x)` is strictly increasing, with
   limit `0` at `−∞` (it is below `1/|x|` for `x < 0` by (a)) and limit `∞` at `∞`.
 - *Large `x`.* (a) and (b) give `x/(1 + x²) < R(x) < 1/x`. With 1.2, `0 < λ(x) − x < 1/λ(x)`,
@@ -150,7 +159,7 @@ computation.)
 ### Dependencies
 
 Mathlib's Gaussian density and distribution function, and Tau Ceti's derivative and reflection
-of `Φ`. No other layer.
+of `Φ` and its tail bound `1 − Φ(x) < φ(x)/x`. No other layer.
 
 ## Layer 2: bivariate and trivariate normal probabilities
 
@@ -172,12 +181,9 @@ standard Gaussian of `ℝ²` under `(x, z) ↦ (x, ρx + s z)`. By
 `bivariateNormalCdf_zero_right_eq_owensT`: for `|ρ| < 1` and real `h`,
 `Φ₂(h, 0; ρ) = Φ(h)/2 − T(h, −ρ/√(1 − ρ²))`.
 
-Route. By the representation with `k = 0`, `Φ₂(h, 0; ρ) = ∫_(−∞)^h φ(x) Φ(αx) dx` with
-`α = −ρ/s`. Tau Ceti's skew-normal identity
-`∫_(−∞)^h 2φ(t)Φ(αt) dt = Φ(h) − 2T(h, α)`
-(`integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal`) gives the result after
-halving. (Meyer, (3.14), p. 6, in copula form
-`C(u, 1/2; ρ) = u/2 − T(Φ⁻¹(u), −ρ/√(1 − ρ²))`, from Owen's formula (3.11).)
+*Needs:* 2.0 (representation); Tau Ceti `map_affine_multivariateGaussian`,
+`multivariateGaussian_one_eq_map_pi`,
+`integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal`, `Real.owensT`.
 
 **Checks.**
 
@@ -187,14 +193,29 @@ halving. (Meyer, (3.14), p. 6, in copula form
 - `|ρ| < 1` is needed. At `ρ = 1`, `√0 = 0` and `−1/0 = 0` make the right side `Φ(h)/2`. The
   left side is `Φ(min(h, 0))` (2.3), which is `1/2` at `h = 0`, not `1/4`.
 
-*Needs:* 2.0 (representation); Tau Ceti `map_affine_multivariateGaussian`,
-`multivariateGaussian_one_eq_map_pi`,
-`integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal`, `Real.owensT`.
+Route. By the representation with `k = 0`, `Φ₂(h, 0; ρ) = ∫_(−∞)^h φ(x) Φ(αx) dx` with
+`α = −ρ/s`. Tau Ceti's skew-normal identity
+`∫_(−∞)^h 2φ(t)Φ(αt) dt = Φ(h) − 2T(h, α)`
+(`integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal`) gives the result after
+halving. (Meyer, (3.14), p. 6, in copula form
+`C(u, 1/2; ρ) = u/2 − T(Φ⁻¹(u), −ρ/√(1 − ρ²))`, from Owen's formula (3.11).)
 
 ### 2.2 Plackett's identity
 
 `hasDerivAt_bivariateNormalCdf`: for `|ρ| < 1` and real `h`, `k`, the function
 `r ↦ Φ₂(h, k; r)` has derivative `φ₂(h, k; ρ)` at `ρ`, where `φ₂ = bivariateNormalPDF`.
+
+*Needs:* 2.0 (representation); Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
+`gaussianPDFReal`; Tau Ceti `hasDerivAt_cdf_gaussianReal` and the suppliers of 2.1's
+representation.
+
+**Checks.**
+
+- `h = k = 0`: by negation invariance `Φ₂(0, 0; r)` is the quadrant probability of 2.4, and the
+  derivative of `1/4 + arcsin(r)/(2π)` is `1/(2π√(1 − ρ²)) = φ₂(0, 0; ρ)`.
+- `|ρ| < 1` is needed. For `r > 1`, `corrMatrix2 r` is not positive semidefinite, the law is
+  the point mass at `0`, and `Φ₂(0, 0; r) = 1`. Since `Φ₂(0, 0; 1) = 1/2`, the function jumps at
+  `1` and has no derivative there.
 
 Route. Use the representation for `r` near `ρ`, and write `a(r, x) = (k − r x)/s(r)` with
 `s(r) = √(1 − r²)`. Then `∂a/∂r = (r k − x)/s(r)³`, using `s′ = −r/s`. Choose `δ > 0` with
@@ -208,23 +229,22 @@ Completing the square gives `φ(x) φ(a(ρ, x)) = s φ₂(x, k; ρ)`, because
 `φ₂(x, k; ρ) → 0` as `x → −∞`, so the integral is `φ₂(h, k; ρ)`. (Proved here. Meyer, (2.5),
 p. 3, attributes the identity to Plackett.)
 
-**Checks.**
-
-- `h = k = 0`: the derivative of `1/4 + arcsin(r)/(2π)` (2.4; its route identifies
-  `Φ₂(0, 0; r)` with the quadrant probability) is `1/(2π√(1 − ρ²)) = φ₂(0, 0; ρ)`.
-- `|ρ| < 1` is needed. For `r > 1`, `corrMatrix2 r` is not positive semidefinite, the law is
-  the point mass at `0`, and `Φ₂(0, 0; r) = 1`. Since `Φ₂(0, 0; 1) = 1/2`, the function jumps at
-  `1` and has no derivative there.
-
-*Needs:* 2.0 (representation); Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
-`gaussianPDFReal`; Tau Ceti `hasDerivAt_cdf_gaussianReal` and the suppliers of 2.1's
-representation.
-
 ### 2.3 Concordance ordering and the Fréchet endpoints
 
 `strictMonoOn_bivariateNormalCdf_and_endpoints`: for real `h`, `k`, `ρ ↦ Φ₂(h, k; ρ)` is
 strictly increasing on `[−1, 1]`. Its endpoint values are `Φ₂(h, k; 1) = Φ(min(h, k))` and
 `Φ₂(h, k; −1) = max(Φ(h) + Φ(k) − 1, 0)`.
+
+*Needs:* 2.2; Tau Ceti `continuous_multivariateGaussian`, `map_affine_multivariateGaussian`,
+`multivariateGaussian_one_eq_map_pi`, `cdf_gaussianReal_zero_one_neg`; Mathlib
+`ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto`, `strictMonoOn_of_deriv_pos`.
+
+**Checks.**
+
+- `h = k = 0`: the endpoint values are `0` and `1/2`. At `ρ = 0`, 2.1 gives
+  `Φ₂(h, 0; 0) = Φ(h)/2 = Φ(h)Φ(0)`.
+- At `ρ = −1` with `h = −1`, `k = 0`: `Φ(−1) + Φ(0) − 1 < 0`, so the maximum is `0`, and indeed
+  `P(0 ≤ X ≤ −1) = 0`.
 
 Route.
 
@@ -246,31 +266,17 @@ Route.
 (Proved here. Meyer, (2.2)–(2.3), p. 2, gives the endpoint values as limits, and states the
 ordering on p. 3.)
 
-**Checks.**
-
-- `h = k = 0`: the endpoint values are `0` and `1/2`. At `ρ = 0`, 2.1 gives
-  `Φ₂(h, 0; 0) = Φ(h)/2 = Φ(h)Φ(0)`.
-- At `ρ = −1` with `h = −1`, `k = 0`: `Φ(−1) + Φ(0) − 1 < 0`, so the maximum is `0`, and indeed
-  `P(0 ≤ X ≤ −1) = 0`.
-
-*Needs:* 2.2; Tau Ceti `continuous_multivariateGaussian`, `map_affine_multivariateGaussian`,
-`multivariateGaussian_one_eq_map_pi`, `cdf_gaussianReal_zero_one_neg`; Mathlib
-`ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto`, `strictMonoOn_of_deriv_pos`.
-
 ### 2.4 Sheppard's quadrant formula
 
 `measureReal_quadrant_multivariateGaussian`: for `|ρ| ≤ 1`, the law
 `multivariateGaussian 0 (corrMatrix2 ρ)` gives `{x₀ > 0, x₁ > 0}` the probability
 `1/4 + arcsin(ρ)/(2π)`.
 
-Route. The law has mean `0` (`integral_id_multivariateGaussian`), so it is invariant under
-`x ↦ −x` (Tau Ceti `IsGaussian.map_neg_eq_self`). The quadrant therefore has the probability of
-`{x₀ < 0, x₁ < 0}`, which equals `Φ₂(0, 0; ρ)` because the axes are null. For `|ρ| < 1`, 2.1
-at `h = 0` gives `1/4 − T(0, −ρ/s) = 1/4 + arctan(ρ/s)/(2π)` (Tau Ceti `owensT_neg_right`,
-`owensT_zero_left`), and `arctan(ρ/√(1 − ρ²)) = arcsin ρ` (`Real.arcsin_eq_arctan`). For
-`ρ = 1`, 2.3 gives `Φ(0) = 1/2 = 1/4 + (π/2)/(2π)`. For `ρ = −1`, it gives `0 = 1/4 − 1/4`.
-(Koch and Lapidoth, Proposition 2, eq. (11) at `A = 0`, p. 4, for `|ρ| < 1`, citing Sheppard
-1900. Meyer, (2.10), p. 3, attributes it to Stieltjes 1889.)
+*Needs:* 2.0 (definitions); Tau Ceti
+`TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg`,
+`map_affine_multivariateGaussian`, `TauCeti.Probability.gaussianReal_zero_Ioi_zero`; Mathlib
+`multivariateGaussian_zero_one`, `measurePreserving_eval_multivariateGaussian`,
+`Real.arccos_eq_pi_div_two_sub_arcsin`.
 
 **Checks.**
 
@@ -278,14 +284,42 @@ at `h = 0` gives `1/4 − T(0, −ρ/s) = 1/4 + arctan(ρ/s)/(2π)` (Tau Ceti `o
 - `|ρ| ≤ 1` is needed. At `ρ = 2`, the law is the point mass at `0` and the quadrant has
   probability `0`, while Mathlib's `arcsin 2 = π/2` makes the right side `1/2`.
 
-*Needs:* 2.1, 2.3; Mathlib `integral_id_multivariateGaussian`, `Real.arcsin_eq_arctan`; Tau
-Ceti `IsGaussian.map_neg_eq_self`, `owensT_zero_left`, `owensT_neg_right`.
+Route. Let `s = √(1 − ρ²)`, so that `ρ² + s² = 1` because `|ρ| ≤ 1`. In
+`EuclideanSpace ℝ (Fin 2)` take the unit vectors `u = e₀` and `v = ρ e₀ + s e₁`, with
+`⟨u, v⟩ = ρ`. The map `g ↦ (⟨g, u⟩, ⟨g, v⟩)` is `g ↦ L g` for `L = !![1, 0; ρ, s]`, and
+`L Lᵀ = corrMatrix2 ρ`. The standard Gaussian is `multivariateGaussian 0 1`
+(`multivariateGaussian_zero_one`), so by Tau Ceti `map_affine_multivariateGaussian` its image
+under `L` is `multivariateGaussian 0 (corrMatrix2 ρ)`. Tau Ceti's one-sided Sheppard formula
+`TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg` then gives
+`P(x₀ < 0 ≤ x₁) = arccos(ρ)/(2π)` under that law. The axes are null and `x₁` has law `N(0, 1)`
+(Conventions), so `P(x₁ > 0) = 1/2` (Tau Ceti `TauCeti.Probability.gaussianReal_zero_Ioi_zero`),
+and
+
+    P(x₀ > 0, x₁ > 0) = P(x₁ > 0) − P(x₀ < 0 ≤ x₁) = 1/2 − arccos(ρ)/(2π),
+
+which is `1/4 + arcsin(ρ)/(2π)` because `arccos ρ = π/2 − arcsin ρ`
+(`Real.arccos_eq_pi_div_two_sub_arcsin`). At `ρ = 1` the two vectors coincide, at `ρ = −1` they
+are opposite, and the library formula covers both cases.
+(Koch and Lapidoth, Proposition 2, eq. (11) at `A = 0`, p. 4, for `|ρ| < 1`, citing Sheppard
+1900. Meyer, (2.10), p. 3, attributes it to Stieltjes 1889.)
 
 ### 2.5 The trivariate orthant formula
 
 `measureReal_orthant_multivariateGaussian_fin_three`: for a positive semidefinite
 `C : Matrix (Fin 3) (Fin 3) ℝ` with unit diagonal, the orthant `{x₀ > 0, x₁ > 0, x₂ > 0}` has
 probability `1/8 + (arcsin C₀₁ + arcsin C₀₂ + arcsin C₁₂)/(4π)`.
+
+*Needs:* 2.4; Tau Ceti `map_affine_multivariateGaussian`, `IsGaussian.map_neg_eq_self`;
+Mathlib `integral_id_multivariateGaussian`.
+
+**Checks.**
+
+- `C = I` gives `1/8`. The all-ones matrix gives `1/8 + 3/8 = 1/2`, the law of `(X, X, X)`.
+- `C₀₁ = C₀₂ = 1/2`, `C₁₂ = −1/2` is singular, the law of `(X₀, X₁, X₀ − X₁)`. The formula gives
+  `1/8 + 1/24 = 1/6`. Directly, this is `P(X₀ > X₁ > 0)`, half of the Sheppard value `1/3`.
+- The unit diagonal is needed. `C = !![4, 1, 0; 1, 1, 0; 0, 0, 1]` is positive definite, and the
+  pair `(x₀, x₁)` has correlation `1/2`, so the orthant has probability `(1/3)(1/2) = 1/6`. The
+  formula, with `arcsin 1 = π/2`, gives `1/4`.
 
 Route.
 
@@ -306,23 +340,20 @@ Route.
 (Koch and Lapidoth, Proposition 3, eq. (12) at `A = 0`, p. 5, for `|Cᵢⱼ| < 1` and
 `det C > 0`, citing David 1953. Here `C` may be singular.)
 
-**Checks.**
-
-- `C = I` gives `1/8`. The all-ones matrix gives `1/8 + 3/8 = 1/2`, the law of `(X, X, X)`.
-- `C₀₁ = C₀₂ = 1/2`, `C₁₂ = −1/2` is singular, the law of `(X₀, X₁, X₀ − X₁)`. The formula gives
-  `1/8 + 1/24 = 1/6`. Directly, this is `P(X₀ > X₁ > 0)`, half of the Sheppard value `1/3`.
-- The unit diagonal is needed. `C = !![4, 1, 0; 1, 1, 0; 0, 0, 1]` is positive definite, and the
-  pair `(x₀, x₁)` has correlation `1/2`, so the orthant has probability `(1/3)(1/2) = 1/6`. The
-  formula, with `arcsin 1 = π/2`, gives `1/4`.
-
-*Needs:* 2.4; Tau Ceti `map_affine_multivariateGaussian`, `IsGaussian.map_neg_eq_self`;
-Mathlib `integral_id_multivariateGaussian`.
-
 ### 2.6 The equicorrelated orthant with correlation one half
 
 `measureReal_orthant_multivariateGaussian_equicorr_half`: for every `n : ℕ`, the law
 `multivariateGaussian 0 E`, with `E i i = 1` and `E i j = 1/2` for `i ≠ j`, gives the open
 positive orthant of `ℝⁿ` the probability `1/(n + 1)`.
+
+*Needs:* Tau Ceti `map_affine_multivariateGaussian`; Mathlib `multivariateGaussian_zero_one`,
+`measurePreserving_eval_multivariateGaussian` (each coordinate of `Z_a − Z_b`, an affine image,
+is a real Gaussian).
+
+**Checks.**
+
+- `n = 1, 2, 3` give `1/2, 1/3, 1/4`. They agree with Sheppard at `ρ = 1/2`
+  (`1/4 + 1/12`), and with 2.5 at all correlations `1/2` (`1/8 + 3(π/6)/(4π) = 1/4`).
 
 Route. Let `Z` be standard Gaussian on `ℝⁿ⁺¹`, with coordinates `Z₀, …, Zₙ`. Let `L` be the
 `n × (n + 1)` matrix with `L i 0 = 1/√2`, `L i (i + 1) = −1/√2` and zeros elsewhere. Then
@@ -331,19 +362,10 @@ Route. Let `Z` be standard Gaussian on `ℝⁿ⁺¹`, with coordinates `Z₀, �
 `multivariateGaussian 0 E` (`map_affine_multivariateGaussian`). The orthant event is
 `{Z₀ > Zᵢ for all i ≥ 1}`, that `Z₀` is the strict maximum. For a permutation matrix `P`,
 `P · 1 · Pᵀ = 1`, so `map_affine_multivariateGaussian` shows that the law of `Z` is invariant
-under permuting coordinates. Hence each `Z_j` is the strict maximum with the same probability. These `n + 1`
-events are disjoint. Their union is the complement of the ties `{Z_a = Z_b}`, each null because
-`Z_a − Z_b ~ N(0, 2)`. So each event has probability `1/(n + 1)`. For `n = 0`, the event is the
-whole space and the value is `1`. (Proved here.)
-
-**Checks.**
-
-- `n = 1, 2, 3` give `1/2, 1/3, 1/4`. They agree with Sheppard at `ρ = 1/2`
-  (`1/4 + 1/12`), and with 2.5 at all correlations `1/2` (`1/8 + 3(π/6)/(4π) = 1/4`).
-
-*Needs:* Tau Ceti `map_affine_multivariateGaussian`; Mathlib `multivariateGaussian_zero_one`,
-`measurePreserving_eval_multivariateGaussian` (each coordinate of `Z_a − Z_b`, an affine image,
-is a real Gaussian).
+under permuting coordinates. Hence each `Z_j` is the strict maximum with the same probability.
+These `n + 1` events are disjoint. Their union is the complement of the ties `{Z_a = Z_b}`,
+each null because `Z_a − Z_b ~ N(0, 2)`. So each event has probability `1/(n + 1)`. For
+`n = 0`, the event is the whole space and the value is `1`. (Proved here.)
 
 ### Examples
 
@@ -356,8 +378,8 @@ is a real Gaussian).
 ### Dependencies
 
 Mathlib's multivariate Gaussian measures, portmanteau theorem and differentiation under the
-integral sign. Tau Ceti's affine images, continuity and negation symmetry of Gaussian laws, and
-Owen's `T` function. No other layer.
+integral sign. Tau Ceti's affine images, continuity and negation symmetry of Gaussian laws,
+Owen's `T` function and Sheppard's hyperplane formula. No other layer.
 
 ## Scope and ownership
 
@@ -366,15 +388,32 @@ This roadmap owns the five definitions of 1.0 and 2.0 and the eight theorems 1.1
 
 Stated elsewhere and not restated:
 
-- The inequalities DLMF 7.8.2–7.8.5 for the Mills ratio of `erfc` on `x ≥ 0` are
-  SpecialFunctionsEiLiErfIncompleteGamma §12.2 (inequalities for the error functions). In
-  normal-law form, they imply Gordon's bounds `x/(1 + x²) < R(x) < 1/x` for `x > 0` and the
-  Birnbaum–Komatu bound `R(x) > 2/(x + √(x² + 4))` for `x ≥ 0`.
-  SteinsMethodForNormalApproximation §2.1 consumes them. GaussianIsoperimetryAndClusters §1.2
-  owns `R(x) < 1/x` for `x > 0` and `1 − Φ(x) ≤ e^(−x²/2)/2` for `x ≥ 0`, which the
-  Chernoff-type Example of Layer 1 rederives from 1.1. Layer 1 proves the three comparisons
-  (a)–(c) of 1.0 inline, on the whole line, as steps of its routes; they are not targets here.
-- Gaussian integration by parts (Stein's identity) is MathematicalStatisticsFoundations §4.4.
+- The inequalities DLMF 7.8.2–7.8.5 for the Mills ratio of `erfc` on `x ≥ 0` are in Tau Ceti
+  (`TauCeti.Real.millsRatio_bounds` and its neighbours in
+  `TauCeti/Analysis/SpecialFunctions/Erf/Inequalities.lean`). In normal-law form, they imply
+  Gordon's bounds `x/(1 + x²) < R(x) < 1/x` for `x > 0` and the Birnbaum–Komatu bound
+  `R(x) > 2/(x + √(x² + 4))` for `x ≥ 0`. SteinsMethodForNormalApproximation §2.1 consumes them.
+- Tau Ceti also has normal-law tail bounds in
+  `TauCeti/Probability/Distributions/Gaussian/Cdf.lean`: `R(x) < 1/x` for `x > 0`
+  (`TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`, comparison (a) of
+  1.0); `R(x) ≥ x/(1 + x²)` for every real `x`
+  (`TauCeti.Probability.mul_gaussianPDFReal_le_one_add_sq_mul_one_sub_cdf`, the non-strict form
+  of (b)); `1 − Φ(x) < e^(−x²/2)/2` for `x > 0`
+  (`TauCeti.Probability.one_sub_cdf_gaussianReal_lt_exp_div_two`, which the Chernoff-type
+  Example of Layer 1 rederives from 1.1); and monotonicity of `Φ/φ`
+  (`TauCeti.Probability.monotone_cdf_div_gaussianPDFReal`), which by `R(x) = Φ(−x)/φ(−x)` is the
+  non-strict form of the decrease in 1.1. Layer 1 proves the strict comparisons (b) and (c) of
+  1.0 inline, on the whole line, as steps of its routes; they are not targets here.
+- Sheppard's formula for a random hyperplane, for unit vectors of a finite-dimensional real
+  inner product space, is in Tau Ceti
+  (`TauCeti.Probability.measureReal_stdGaussian_sign_inner_ne` and its one-sided form
+  `TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg`). 2.4 is its quadrant
+  form for the law `multivariateGaussian 0 (corrMatrix2 ρ)`, the form that 2.5 uses.
+- Gaussian integration by parts (Stein's identity) is in Tau Ceti
+  (`TauCeti.Probability.integral_mul_eq_integral_deriv_gaussianReal` and its multivariate
+  forms), and so is the Gaussian interpolation formula between two covariance matrices
+  (`TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`), of which
+  Price's theorem is the bivariate case.
 - MathematicalStatisticsNonparametric §4.2 uses the value `τ = (2/π) arcsin ρ` of Kendall's
   `τ` in a Check, which the sign-correlation example above derives.
 - Owen's `T` function, its derivatives and special values, and the skew-normal integral of 2.1
@@ -384,12 +423,11 @@ Stated elsewhere and not restated:
 
 Not treated here: Slepian's inequality for Gaussian vectors in general dimension (in dimension
 two with equal thresholds it gives the non-strict monotonicity in `ρ`; 2.3 is the strict
-statement with two thresholds on the closed interval, proved from 2.2); the Gaussian
-interpolation formula for smooth test functions, of which Price's theorem is the bivariate
-case; strict convexity of the hazard rate (Gasull and Utzet, Theorem 9, for `x ≥ 0`, with
-attributions to Sampford and Shenton); Owen's general formula for `Φ₂(h, k; ρ)`; the
-tetrachoric series; orthant probabilities in dimension four and higher with general
-correlations; multivariate Mills ratios.
+statement with two thresholds on the closed interval, proved from 2.2); strict convexity of
+the hazard rate (Gasull and Utzet, Theorem 9, for `x ≥ 0`, with attributions to Sampford and
+Shenton); Owen's general formula for `Φ₂(h, k; ρ)`; the tetrachoric series; orthant
+probabilities in dimension four and higher with general correlations; multivariate Mills
+ratios.
 
 Layer 1 is for statements about normal tails that need monotonicity or log-concavity on the
 whole line, such as truncated normal moments. Layer 2 supplies exact orthant values for
@@ -407,8 +445,8 @@ Gaussian sign statistics and normal-copula computations.
 - `ProbabilityTheory.gaussianReal`, `ProbabilityTheory.gaussianPDFReal` and `gaussianPDFReal_pos`
   (for `v ≠ 0`), in `Mathlib/Probability/Distributions/Gaussian/Real.lean`;
   `ProbabilityTheory.cdf` (`Mathlib/Probability/CDF.lean`).
-- `Real.arcsin_eq_arctan`: `arcsin x = arctan (x/√(1 − x²))` for `x ∈ (−1, 1)`
-  (`Mathlib/Analysis/SpecialFunctions/Trigonometric/Arctan.lean`).
+- `Real.arccos_eq_pi_div_two_sub_arcsin`: `arccos x = π/2 − arcsin x` for every real `x`
+  (`Mathlib/Analysis/SpecialFunctions/Trigonometric/Inverse.lean`).
 - `strictAnti_of_deriv_neg` and `strictMonoOn_of_deriv_pos` (convex `D`, continuity on `D`,
   positive derivative on `interior D`), in `Mathlib/Analysis/Calculus/Deriv/MeanValue.lean`.
 - `strictConvexOn_of_deriv2_pos` and `StrictAntiOn.strictConcaveOn_of_deriv` (convex `D`,
@@ -423,14 +461,15 @@ Gaussian sign statistics and normal-copula computations.
 
 ### From Tau Ceti
 
-- `Real.owensT`, `Real.owensT_zero_left` (`T(0, a) = arctan a/(2π)`) and
-  `Real.owensT_neg_right`, in `TauCeti/Analysis/SpecialFunctions/OwensT.lean`.
+- `Real.owensT`, in `TauCeti/Analysis/SpecialFunctions/OwensT.lean`.
 - `TauCeti.Probability.integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal`: for all real
   `α`, `x`, `∫_(Iic x) 2φ(t)Φ(αt) dt = Φ(x) − 2T(x, α)`, in
   `TauCeti/Probability/Distributions/Gaussian/OwensT.lean`.
 - `TauCeti.Probability.hasDerivAt_cdf_gaussianReal` (for `v ≠ 0`),
   `cdf_gaussianReal_zero_one_neg` (`Φ(−x) = 1 − Φ(x)`), `cdf_gaussianReal_pos` and
-  `cdf_gaussianReal_lt_one` (for `v ≠ 0`), in `TauCeti/Probability/Distributions/Gaussian/Cdf.lean`.
+  `cdf_gaussianReal_lt_one` (for `v ≠ 0`), and
+  `TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div` (`1 − Φ(r) < φ(r)/r` for
+  `r > 0`), in `TauCeti/Probability/Distributions/Gaussian/Cdf.lean`.
 - `TauCeti.Probability.map_affine_multivariateGaussian`: for positive semidefinite `S` and a
   rectangular `L`, the image under `x ↦ L x + c` is `multivariateGaussian (L m + c) (L S Lᵀ)`; and
   `multivariateGaussian_one_eq_map_pi` (identity covariance as a product of `N(mᵢ, 1)`), in
@@ -439,7 +478,13 @@ Gaussian sign statistics and normal-copula computations.
   the positive semidefinite covariance, as a probability measure, in
   `TauCeti/Probability/Distributions/Gaussian/Continuity.lean`.
 - `ProbabilityTheory.IsGaussian.map_neg_eq_self`: a Gaussian measure with mean zero is invariant
-  under negation, in `TauCeti/Probability/Distributions/Gaussian/Symmetry.lean`.
+  under negation, and `TauCeti.Probability.gaussianReal_zero_Ioi_zero` (a centred real Gaussian
+  law with `v ≠ 0` gives `(0, ∞)` the mass `1/2`), in
+  `TauCeti/Probability/Distributions/Gaussian/Symmetry.lean`.
+- `TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg`: for unit vectors `u`,
+  `v` of a finite-dimensional real inner product space, the standard Gaussian gives
+  `{g | ⟨g, u⟩ < 0 ≤ ⟨g, v⟩}` the probability `arccos⟨u, v⟩/(2π)`, in
+  `TauCeti/Probability/Distributions/Gaussian/Sheppard.lean`.
 
 ## References
 
