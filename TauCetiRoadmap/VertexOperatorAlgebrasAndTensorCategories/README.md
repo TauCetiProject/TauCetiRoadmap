@@ -482,9 +482,13 @@ For homogeneous u, define u∘_n v as the residue of
 O_n is spanned by the circle products and (L(−1)+L(0))u. Prove the full
 product/circle relations, unit, associativity, central conformal class,
 maps A_n→A_(n−1) for n≥1, and
-actions on Ω_n/Ω_(n−1), with Ω_(−1)=0 for the n=0 action. Prove the stated level-n correspondence; A_0 alone
+the actual zero-mode A_n(V) action on Ω_n(W), its stable Ω_(n−1)(W)
+subspace and the induced action on Ω_n/Ω_(n−1), with Ω_(−1)=0 at n=0.
+The full Ω_n action is needed for higher universal induction; a quotient
+action alone is not that supplier. Prove the stated level-n correspondence; A_0 alone
 does not replace the higher-level conditions.
-Source: Dong–Li–Mason, equations (2.1)–(2.2) and Theorem 2.3.
+Source: Dong–Li–Mason, equations (2.1)–(2.2) and Theorem 2.3;
+Huang, 0712.4109v1, Theorem3.3 for the full Ω_n action.
 
 ## Layer 3: mode Lie algebra, induction and correspondence
 
@@ -616,6 +620,25 @@ Treat zero objects explicitly;
 do not claim an unrestricted equivalence for all indecomposable modules.
 Source: Dong–Li–Mason, Theorem 4.9, with the corrected restrictions in
 Barron–Vander Werf–Yang, Theorems 3.1/3.7/3.11 and Corollary 3.13.
+
+3.4a Separately construct the higher universal induced module M_n(E)
+for an A_n(V)-module E, with its actual map E→Ω_n(M_n(E)) and
+natural extension of A_n-maps E→Ω_n(W) to all-mode maps M_n(E)→W.
+Compare the level-n parabolic/enveloping and VOA Jacobi-defect quotients
+with the full Ω_n action of 2.4. Treat E=0 directly. This universal
+induction is distinct from the restricted irreducible/indecomposable
+L_n correspondence of 3.4; do not silently impose or discard its
+nonfactoring, level and every-summand conditions.
+
+For the selected finite-dimensional homogeneous projective input used
+in 4.3b, prove the precise unit/bottom embedding, generalized grading,
+finite-length and weight comparisons before invoking projectivity.
+Do not assert nonzero bottom or a level-isomorphism for every abstract
+input without the matching hypotheses. Source: Huang, 0712.4109v1,
+Theorem3.5/Remark3.6, Propositions3.7/3.17/3.21 and Theorem3.22;
+M_n there denotes the VOA quotient called barred M_n in DLM.
+**Needs:** 2.4's actual Ω_n action and 3.0's higher parabolic/PBW
+induction; finite-length specialization additionally uses 4.1.
 
 ## Layer 4: C₂ and finite representation theory
 
@@ -786,6 +809,74 @@ categorical Hom finiteness from the vacuum-intertwiner equivalence and
 compatible-Hom bounds from the actual compatible inclusion of 1.7. Supply dual
 finite generation/enough-injectives when required; do not assume finiteness
 of the future tensor object.
+
+4.3a Transport the actual logarithmic fusion-finiteness theorem to the
+canonical space of 1.6b. On a matched source CFT-type C₂-cofinite VOA,
+for each of three grading-restricted generalized modules require finite
+generation of its actual underlying weak action and conclude
+`FiniteDimensional ℂ LogIntertwining_V(A,B;C)` for the full operator
+space, with every complex mode and log degree. Compare the source
+`logFusionFiniteFact_of_c2Cofinite` and its finite-length weak-module
+corollary in LogTensorFinLength through the all-mode/log natural linear
+equivalence. An old named-target comment is not the status of the later
+producer. Prove the exact agreement of the graded structures attached to
+finite-length weak modules with their canonical maximal generalized
+weights. The finiteness theorem does not replace the graded-structure
+or finite-generation theorem.
+
+Also compare the independent finite-data statement: outside finite input
+weight sets F₁,F₂ the actual input pieces lie in their C₂ parts; for some
+C∈ℝ every stable output submodule with all projections below C zero is
+zero; a finite F₃ contains all nonzero output weights with real part below
+C. The source evalMap restricts a full operator to weight triples and
+log degrees, at mode α₁+α₂−α₃−1. Transport its injective map into the
+finite product of bilinear weight-piece maps, retaining the proved
+log-degree cutoffs. Its eq_zero_of_base derives all-mode vanishing from
+these actual finite restrictions and the stable-image argument; finite
+restrictions alone are not injective without those suppliers.
+
+Use 4.1 to derive those finite-generation/length premises for the chosen
+canonical category; retain its independent general nonnegative proof,
+since the source VOA/CFT and global real-part-bound restrictions are
+stronger. For a finitely generated contragredient target, compare the
+actual restricted dual before applying the same theorem. Feed the
+P(z)-map finiteness through 1.7's full reconstruction equivalence, not
+through mere injectivity of the log-zero part. No tensor object, analytic
+convergence or semisimplicity is a premise of this finite-space theorem.
+**Needs:** 0.2a, 1.2a–1.3a, 1.6b–1.7, 4.1 and 4.3's finite evaluation
+suppliers. Source: Huang, 0712.4109v1, Proposition 4.4, with its category
+hypotheses derived from Proposition 4.1 and retained explicitly.
+
+4.3b Construct actual projective covers for the simple modules needed in
+7.2's logarithmic category. For each simple L, construct an object P_L
+of the same finite-length category and an essential surjection p_L:P_L→L.
+Prove its lifting property against every epimorphism in that category;
+an abstract finite-type count or enough injectives is not this supplier.
+For the Huang route, retain C₁-cofiniteness and an integer N>0 bounding
+differences of real lowest weights, together with finite-dimensional
+A_N(V). Select the finite-dimensional homogeneous projective A_N(V)-module
+E whose weight is the lowest weight of the specified irreducible L.
+Construct E by decomposing the finite-dimensional regular A_N-module
+into indecomposable projective summands and comparing the generalized
+eigenspaces of its central conformal class. Select a summand with nonzero
+map to L's lowest-weight piece and prove that map is surjective. These
+finite-algebra construction and weight comparisons belong to this target;
+an unnamed projective-cover theorem is not supplied as an extra premise.
+Construct its actual higher universal induction M_N(E) from 3.4a,
+then prove finite length and the
+full-category lifting and cover properties. Consume 3.3's actual induction
+only for its level-zero specialization; the cover construction uses
+2.4's higher algebra/Ω_N action, 3.4a's M_N(E) and 4.1's
+spectral/finite-length suppliers. Theorem3.22's projectivity applies to
+that selected E, not every projective A_N-module. Do not identify M_N(E)
+with the restricted L_N(E) of 3.4 without its separate comparisons.
+On the positive-energy C₂
+specialization derive these assumptions, rather than add them silently
+to the general nonnegative endpoint. Covers here precede tensor existence.
+**Needs:** 2.4, 3.4–3.4a's exact higher universal induction and domain
+comparisons, 4.1's category/weight suppliers and canonical finite-dimensional
+algebra/linear-map structures; no Layer 7 object.
+Source: Huang, 0712.4109v1, Theorems 3.22–3.23 and Proposition 4.1.
 
 ## Layer 5: genus-one Zhu theory
 
@@ -1632,8 +1723,50 @@ generalized target N, with uniqueness for all modes/log powers. Target finite
 generation is a conclusion of the category theorem, not a new hypothesis.
 Prove the CFT specialization and its comparison with the general construction;
 connect global-bound and per-coset module conventions by Layers 1 and 4.
-Source: Huang, 0712.4109, Definition 2.5 and Corollary 3.9, with its
-grading/finite-generation conventions compared explicitly.
+Source: Huang, 0712.4109v1, Theorem 4.5 and Corollary 4.6 for compatible
+object and tensor closure, Proposition 4.1 for the positive-energy C₂
+specialization, and Corollary 3.9 only for quasi-finite dimensionality.
+Retain the independent general nonnegative comparison and the selected
+version's grading/finite-generation conventions.
+
+7.2a Make the finite compatible-object argument of 7.2 explicit, using
+4.3a's fusion finiteness and 4.3b's actual projective covers. For fixed
+A,B and z≠0, let S_z be the sum inside the actual P(z)-algebraic tensor
+dual of all compatible submodules belonging to the chosen finite-length
+category. Transport each actual inclusion and pairing through 1.7;
+finite sums remain compatible and in that category by independent closure.
+Prove S_z itself has finite length and the required grading/bounds.
+
+If it did not, construct a strict increasing chain of finite-length
+submodules F₀<F₁<⋯ in S_z. Choose a simple quotient L of each
+F_i/F_(i−1). Finitely many simple types give infinitely many indices
+with the same L. For that subsequence take maps q_i:F_i→L killing
+F_(i−1), and lift the fixed cover p:P_L→L to maps u_i:P_L→F_i.
+Then u_i(P_L) is not contained in F_(i−1). After the actual inclusion
+in the tensor dual and restricted-dual transposition, obtain genuine
+P(z)-intertwining maps A⊗B→completion(P_L′). Prove independence of
+these maps: in a finite relation use its largest nonzero chain index,
+so earlier images lie in F_(i−1) and cannot cancel u_i modulo that
+submodule. Apply 4.3a and 1.7 to the same P_L′ to contradict finite
+dimension. Every quotient is a larger submodule modulo a smaller one;
+fix this chain orientation throughout the argument.
+
+Once S_z has finite length, prove its actual restricted dual T_z is
+in the category, compare its canonical completed universal map, and
+prove the all-target bijection
+`Hom_V(T_z,N) ≃ P(z)Intertwining_V(A,B;N)`.
+For each N use the compatible image of the actual transpose N′→S_z,
+then restricted-dual biduality; prove naturality and uniqueness for
+all modes/log degrees through 1.7's reconstruction. Derive finite
+generation and the tensor-object closure of 7.3. A finite-dimensional
+fusion space alone is not tensor existence, nor is the sum S_z already
+an object without the finite-length/graded proof. This algebraic route
+precedes the analytic and braided-category targets of Layers 8–9.
+**Needs:** 1.3a/1.7's actual dual/action/compatibility comparisons,
+4.1's finite types and submodule/finite-sum category closure, 4.3a–4.3b;
+this is an internal refinement of 7.2, not a reverse dependency on 7.3.
+Source: Huang, 0712.4109v1, Proposition 4.4, Theorem 4.5 and
+Corollary 4.6; retain 4.1/0.2a's independent nonnegative weakening.
 
 7.3 Prove actual tensor objects have finite generation/length, the used
 module C₁/C₂-cofiniteness, finite cosets and uniform Jordan bounds. Prove
@@ -2946,7 +3079,34 @@ continuations. This roadmap owns those transports; no new VOA carrier
 or joint-growth proof is introduced. Exact selected bodies were read;
 transitive native qualification and canonical transports remain unverified.
 
+For 4.3a, read TensorCategories/Modules/LogTensorFinMain and
+LogTensorFinLength at72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1. The
+later logFusionFiniteFact_of_c2Cofinite is a theorem body, although
+LogTensorTargets still labels its named proposition open. The proof
+consumes finite input C₂-exception sets, the actual output no-high-stable-
+submodule bound and finite low output weights. finiteDimensional_of_data
+uses evalMap at α₁+α₂−α₃−1 and finite weight/log products; eq_zero_of_base
+proves its all-mode uniqueness. These are actual full-operator finiteness
+suppliers, not merely formal series or selected log-zero coefficients.
+FiniteLength supplies a corollary for finite-length weak actions through
+its constructed maximal-generalized grading and finite generation.
+The source CFT carrier and global real-part lower bounds remain explicit;
+canonical equivalences and source transitive native qualification are
+unfinished. Neither selected finiteness theorem constructs the maximal
+compatible object or projective covers of 7.2a.
+
 ## References
+
+- Huang, *Cofiniteness conditions, projective covers and the logarithmic
+  tensor product theory*, [0712.4109v1](https://arxiv.org/abs/0712.4109v1),
+  Proposition3.8/Corollary3.9 (quasi-finite dimensionality), Theorem3.23
+  (projective covers), Proposition4.1 (positive-energy C₂ specialization),
+  Proposition4.4 (fusion finiteness), Theorem4.5/Corollary4.6
+  (compatible-object/tensor closure), and Propositions4.7–4.9/
+  Theorems4.10–4.11 (remaining logarithmic category suppliers).
+  The selected version's positive energy includes V₀=ℂ1; the roadmap's
+  general nonnegative endpoint retains its independent source comparison.
+
 
 - Li, *Abelianizing vertex algebras*,
   [math/0409140v1](https://arxiv.org/abs/math/0409140v1), Definition2.7,
