@@ -7,9 +7,9 @@ import Mathlib
 `README.md`. This file states the roadmap’s headline theorems against the pinned APIs;
 none of them is statable at the pins, so it declares nothing.
 
-The spectrum-level headline results are not statable because Mathlib `6b7abb3`
-and Tau Ceti `a91d3aa` do not supply the stable perfect-derived enhancement,
-invertible coefficients with involution, Poincaré categories, or GW and L spectra.
+The spectrum-level headline results are not statable because Mathlib `9a422c5`
+and Tau Ceti `f98bd9c` do not supply the stable perfect-derived enhancement,
+Poincaré categories, or GW and L spectra.
 These missing carriers prevent statements of the Tate-collapse and shifted
 classical comparisons (Layer 0), Bott–Genauer and Karoubi periodicity (Layer 1),
 relative Lagrangian surgery (Layer 3), quadratic surgery and Ranicki's short-complex
