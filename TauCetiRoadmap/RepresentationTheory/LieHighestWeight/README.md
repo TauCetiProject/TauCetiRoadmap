@@ -2201,10 +2201,12 @@ states the center equivalence with its inclusion square.
 
 ### 9.4 Reductive central characters and the ordinary orbit theorem
 
-Let `K` be algebraically closed of characteristic zero and `L` finite-dimensional with
-`HasCentralRadical K L`; keep §9.2's Cartan subalgebra `H_s` of `[L,L]` with its base and
-`H = z(L) × H_s`, so that `H* = z(L)* × H_s*`. The Weyl group `W` of `([L,L], H_s)` acts on `H*`
-fixing the first coordinate, and `ρ` is extended by zero on `z(L)`. For `ζ ∈ z(L)*` and
+Let `K` be a field of characteristic zero and `L` finite-dimensional with
+`HasCentralRadical K L`; keep §9.2's Cartan subalgebra `H_s` of `[L,L]` with its base, assumed
+only to be splitting (`[L,L]` is triangularizable over `H_s`, which is automatic for `K`
+algebraically closed), and `H = z(L) × H_s`, so that `H* = z(L)* × H_s*`. The Weyl group `W`
+of `([L,L], H_s)` acts on `H*` fixing the first coordinate, and `ρ` is extended by zero on
+`z(L)`. For `ζ ∈ z(L)*` and
 `η ∈ H_s*` let `χ_(ζ,η)` be `TauCeti.reductiveCentralCharacter base ζ η`: under the centre
 equivalence `Z(U(L)) ≃ Sym(z(L)) ⊗ Z(U([L,L]))` of §9.2 it is `ev_ζ` on the first factor times
 the central character `χ′_η` of `[L,L]` (§7.1) on the second.
@@ -2229,8 +2231,11 @@ the central character `χ′_η` of `[L,L]` (§7.1) on the second.
   therefore acts on `v` by `ev_ζ(a) χ′_η(c)`, the value of `χ_(ζ,η)` there (Tau Ceti
   `TauCeti.reductiveCentralCharacter_reductiveCenterEquiv_symm_tmul`); these elements span the
   centre. The vectors on which a central `u` acts by a given scalar form an `L`-submodule.
-- **The ordinary orbit theorem.** For `λ = (λ_z, λ_s) ∈ H*` put `χ_λ = χ_(λ_z, λ_s − ρ)`, the
-  character by which `Z(U(L))` acts on the Verma module of `L` of highest weight `λ − ρ`. Then
+- **The ordinary orbit theorem.** Let `K` be algebraically closed. For `λ = (λ_z, λ_s) ∈ H*` put
+  `χ_λ = χ_(λ_z, λ_s − ρ)`, the character by which `Z(U(L))` acts on the Verma module of `L` of
+  highest weight `λ − ρ`. In this section `χ_λ` thus carries the `ρ`-translated label: for
+  semisimple `L` it is the character that §7.1 writes `χ_(λ−ρ)`, whereas §7.1's `χ_λ`, like the
+  pair-indexed `χ_(λ_z, λ_s)` above, is labelled by the highest weight itself. Then
   `χ_λ(u) = ev_λ(HC_lin(u))` for the reductive translated Harish-Chandra isomorphism
   `HC_lin : Z(U(L)) ≃ Sym(z(L)) ⊗ S(H_s)^W` of §9.2 (Tau Ceti
   `TauCeti.reductiveCentralCharacter_sub_eq_lift_reductiveHarishChandraLinearIso`). Prove that
