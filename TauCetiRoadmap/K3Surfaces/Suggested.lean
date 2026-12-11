@@ -73,7 +73,8 @@ theorem unirational_of_nontrivial_vectorField
     (k : Type u) [Field k] [IsAlgClosed k] (p : ℕ) (hp : p.Prime) [CharP k p]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] (hX : IsAlgebraicK3 k X)
     (hD : Nontrivial (X.relativeDifferentials k ⟶ SheafOfModules.unit X.ringCatSheaf)) :
-    ∃ f : 𝔸(ULift.{u} (Fin 2); Spec (.of k)) ⤏ X, f.IsOver (Spec (.of k)) ∧ f.IsDominant := by
+    ∃ f : 𝔸(ULift.{u} (Fin 2); Spec (.of k)) ⤏ X,
+      f.IsOver (𝔸(ULift.{u} (Fin 2); Spec (.of k)) ↘ Spec (.of k)) (X ↘ Spec (.of k)) ∧ f.IsDominant := by
   sorry
 
 /-- A unirational K3 surface over an algebraically closed field of any characteristic has
@@ -83,7 +84,7 @@ theorem finrank_lineBundleClass_eq_twentyTwo_of_unirational
     (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (Spec (.of k))] (hX : IsAlgebraicK3 k X)
     (hU : ∃ f : 𝔸(ULift.{u} (Fin 2); Spec (.of k)) ⤏ X,
-      f.IsOver (Spec (.of k)) ∧ f.IsDominant) :
+      f.IsOver (𝔸(ULift.{u} (Fin 2); Spec (.of k)) ↘ Spec (.of k)) (X ↘ Spec (.of k)) ∧ f.IsDominant) :
     Module.finrank ℤ (Additive (TauCeti.AlgebraicGeometry.LineBundleClass X)) = 22 := by
   sorry
 

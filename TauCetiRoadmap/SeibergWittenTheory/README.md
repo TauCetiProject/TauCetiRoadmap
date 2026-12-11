@@ -261,13 +261,13 @@ action of compact Spin and its differential, the Fock comparison and the SU(2) l
 The Hodge star of middle-degree forms on an oriented Riemannian four-manifold, the smooth self-dual
 and anti-self-dual forms, the projections `(1 ± ⋆)/2` and the rank three of the fibres are Tau Ceti's
 (`TauCeti.RoughForm.hodgeStar`, `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.antiSelfDualForms`,
-`TauCeti.SmoothForm.selfDualPart`, `TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`), and
+`TauCeti.SmoothForm.selfDualPart`, `TauCeti.two_mul_finrank_selfDualSubspace`), and
 ComplexKahlerGeometry §5.1 uses the same star. The pointwise star alone does not give the bundles:
 construct from these forms the smooth rank-three eigenbundles
 `Λ± ⊂ Λ²T*X` as smooth vector subbundles whose smooth sections are these forms, with the orthogonal
 bundle projections `(1 ± ⋆)/2`. *Needs:* ComplexKahlerGeometry §5.1; Tau Ceti
 `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.selfDualPart`,
-`TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`; Mathlib `ContMDiffVectorBundle`.
+`TauCeti.two_mul_finrank_selfDualSubspace`; Mathlib `ContMDiffVectorBundle`.
 
 Pointwise, on a Hermitian Clifford module over V with positive half W⁺ of complex dimension two, the
 Clifford map `C(iα) = i c₂(α)|W⁺` is Tau Ceti's `TauCeti.SeibergWitten.cliffordRestriction`, a real
@@ -1586,7 +1586,7 @@ Other roadmaps cite sections of this roadmap by the labels of its former numberi
 
 All the declarations below are proved at the pin.
 
-- *Spinᶜ(4) and its half-spin representations* (`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinC.lean`,
+- *Spinᶜ(4) and its half-spin representations* (`TauCeti/LinearAlgebra/CliffordAlgebra/Spin/SpinC/Basic.lean`,
   `…/Spin/HalfSpin.lean`, `TauCeti/Topology/Algebra/CliffordAlgebra/Spin/HalfSpin.lean`):
   `CliffordAlgebra.spinCGroup` (the quotient of Spin × U(1) by {1, (−1, −1)}, for any nonzero real
   quadratic form), `CliffordAlgebra.spinCGroup.det` with `CliffordAlgebra.spinCGroup.det_mk`
@@ -1648,12 +1648,12 @@ All the declarations below are proved at the pin.
   boundaryless Hausdorff manifold); `TauCeti.SeibergWitten.deformationSymbol`,
   `TauCeti.SeibergWitten.deformationSymbol_injective`. Ellipticity of T as an operator, its Fredholm
   realizations and its index are not assumed from the library.
-- *Self-dual forms* (`TauCeti/Geometry/Manifold/Riemannian/SelfDual.lean`,
-  `TauCeti/Geometry/Manifold/Riemannian/HodgeStar.lean`): `TauCeti.RoughForm.hodgeStar`,
+- *Self-dual forms* (`TauCeti/Geometry/Manifold/Riemannian/SelfDual/Basic.lean`,
+  `TauCeti/Geometry/Manifold/Riemannian/HodgeStar/Basic.lean`): `TauCeti.RoughForm.hodgeStar`,
   `TauCeti.SmoothForm.selfDualForms`, `TauCeti.SmoothForm.antiSelfDualForms`, `TauCeti.SmoothForm.selfDualPart`,
-  `TauCeti.RoughForm.two_mul_finrank_map_proj_selfDualForms`.
+  `TauCeti.two_mul_finrank_selfDualSubspace`.
 - *The Fock module of an orthogonal complex structure* (`TauCeti/RepresentationTheory/Spin/Polarization/`,
-  `TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler.lean`): `TauCeti.AlmostComplexStructure.realFockAction`,
+  `TauCeti/Analysis/InnerProductSpace/HodgeStar/Kahler/Basic.lean`): `TauCeti.AlmostComplexStructure.realFockAction`,
   `TauCeti.AlmostComplexStructure.positiveHalfSpinors_realFockAction`,
   `TauCeti.AlmostComplexStructure.kahlerForm`, `TauCeti.AlmostComplexStructure.kahlerForm_eq_ιMulti_add_ιMulti`,
   `TauCeti.AlmostComplexStructure.norm_kahlerForm_sq`,
