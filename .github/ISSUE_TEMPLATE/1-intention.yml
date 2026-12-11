@@ -515,6 +515,7 @@ body:
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
         - IntegrableDispersiveEquations
+        - IntegralClosureOfIdealsAndReductions
         - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
@@ -1051,6 +1052,7 @@ body:
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
         - UMDSpaces
+        - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
         - VStackSheavesAndLisseCategories
         - VStackSheavesAndLisseCategoriesPartII
