@@ -400,7 +400,10 @@ presentation `A≅⊕_i M_i^(m_i)`, construct its restriction to every actual
 weight α piece and prove `dim A_α=Σ_i m_i dim (M_i)_α`. Under the specified
 Schur/irredundancy hypotheses, identify m_i with dim Hom(M_i,A); compare
 dim Hom(A,M_i) by finite-semisimple Hom symmetry before using the opposite
-orientation in a source formula. Include zero pieces and repeated labels.
+orientation in a source formula. If a presentation repeats isomorphic simple
+labels, first aggregate their multiplicities by isomorphism class; each
+individual repeated summand is not separately identified with dim Hom(M_i,A).
+Include zero pieces.
 This presentation is an additional input to the graded formula, not an
 extra hypothesis of the general HKL correspondence. With the same c/24
 shift, the formula gives the character sum only after the actual trace
@@ -409,9 +412,10 @@ extension, not arbitrary proposed coefficient series.
 
 Transport a specified finite-group algebra action through those same
 inverse functors. Let Γ be its actual image in VOA automorphisms; do not
-assume the original action is faithful. Prove averaging over G equals
-averaging over Γ in characteristic zero, with the kernel multiplicity
-accounted for. If the averaging image is exactly i(V), identify the fixed
+assume the original action is faithful. Prove normalized averaging over G
+equals normalized averaging over Γ in characteristic zero, using the exact
+unnormalized identity `Σ_g ρ(g)=|ker ρ| Σ_(γ∈Γ) γ`. If the averaging image
+is exactly i(V), identify the fixed
 VOA A^Γ with V as a conformal vertex subalgebra, including its actual
 inclusion and field maps, rather than only a vector-space isomorphism.
 
@@ -420,6 +424,16 @@ central-charge equality, fixed-VOA identification and an all-n graded
 multiplicity formula. Match each field separately on the same constructed
 extension and actual braided equivalence. HKL 3.2/3.4 and the regular
 algebra calculation do not automatically discharge this stronger record.
+At the maintained pin, TannakianRepG's homRightFDRepEquiv and
+finrank_hom_rightFDRep supply actual regular-representation Hom comparisons;
+TannakianAlgebra's regularAlgebra_of_factorized transports the commutative
+haploid algebra under its Deligne/pseudo-unitary/factorization hypotheses.
+TannakianInterface's sum_leftTranslHom supplies the unnormalized sum's
+factorization through the unit, not a normalized idempotence proof.
+Its iTannakian_of_inputs and the selected MainTannakian consumers still
+obtain the extension from an hHK input. These selected source bodies do
+not discharge the same-extension construction or stronger record; this
+qualification is not a source-wide absence claim.
 Any preservation of StronglyRational, PseudoUnitary or other Nice fields
 needs its own exact hypotheses and source theorem; HKL 3.5 retains its
 stated additional assumptions. No orbifold-rationality or arbitrary-model
