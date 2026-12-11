@@ -1,8 +1,8 @@
 # Roadmap: Coulomb and Riesz gases
 
-**Summary.** Build the statistical mechanics of Coulomb and Riesz gases in `ℝ^d` at leading order,
-following Serfaty's *Lectures on Coulomb and Riesz gases*. `N` points `x₁, …, x_N` in `ℝ^d` interact
-through the kernel `g(x) = |x|^{−s}/s` (`g(x) = −log|x|` when `s = 0`), with `−1 ≤ s < d` for the
+**Summary.** Build the statistical mechanics of Coulomb and Riesz gases in `ℝ^d` at leading order.
+`N` points `x₁, …, x_N` in `ℝ^d` interact through the kernel `g(x) = |x|^{−s}/s`
+(`g(x) = −log|x|` when `s = 0`), with `−1 ≤ s < d` for the
 gas, and are confined by an external potential `V`: the energy is
 `H_N(X_N) = ½∑_{i≠j} g(x_i − x_j) + N∑_i V(x_i)`, and the Gibbs measure at inverse temperature `β`
 is `dP_{N,β} = Z_{N,β}⁻¹ exp(−βN^{−s/d}H_N(X_N)) dX_N`. The Coulomb case is `s = d − 2`; the
@@ -54,18 +54,18 @@ special linear statistics, and the functional inequalities of the one-dimensiona
   integrable and conditionally strictly positive definite ([BHS, Theorems 4.4.5 and 4.4.8], pp. 154
   and 158); the thermal problem (§1.3) and the leading order of the gas (Layer 2) work in
   `−1 ≤ s < d` (`IsLeadingExponent`), where `κ_s = 1`, wider than Serfaty's range `d − 2 ≤ s < d`
-  ([S, (1.1.3)], p. 5): the routes of §1.3 and Layer 2 use only §§1.1–1.3 and never `s ≥ d − 2`. The
+  ([S, (1.1.3)], p. 7): the routes of §1.3 and Layer 2 use only §§1.1–1.3 and never `s ≥ d − 2`. The
   hypersingular case `s ≥ d` and the case `s ≤ −2` are excluded. The **Coulomb case** is
   `s = d − 2`, `d ≥ 1` (`IsCoulombExponent`): `g(x) = |x|^{2−d}/(d − 2)` for `d ≥ 3`, `−log|x|` for
   `d = 2` and `−|x|` for `d = 1`.
-- **Kernel.** `g(x) = |x|^{−s}/s` for `s ≠ 0` and `g(x) = −log|x|` for `s = 0` ([S, (1.1.2)], p. 5),
+- **Kernel.** `g(x) = |x|^{−s}/s` for `s ≠ 0` and `g(x) = −log|x|` for `s = 0` ([S, (1.1.2)], p. 7),
   with `g(0) = +∞` when `s ≥ 0` and `g(0) = 0` when `s < 0` (`gasKernel s`). [BHS] uses instead
   `K_s = sign(s)|x|^{−s} = |s|g` for `s ≠ 0` (and `−log|x|` for `s = 0`). For `s > 0`,
   `g = s⁻¹|x|^{α−d}` with `α = d − s`: RieszPotentialTheory's bare kernel of order `α`, so that
   `h^μ = g ∗ μ = s⁻¹U^μ_α`. In the Coulomb case `−Δg = |S^{d−1}|δ₀` for every `d ≥ 1` (`|S⁰| = 2`,
   `|S¹| = 2π`), the constant `c_d` of [S, (1.1.10)–(1.1.11)].
 - **Extension and fractional Laplacian.** For `d − 2 < s < d` set `k = 1` and `γ = s + 1 − d`, so
-  that `−1 < γ < 1`; in the Coulomb case set `k = 0` and `γ = 0` ([S, (2.2.3)–(2.2.4)], p. 35). The
+  that `−1 < γ < 1`; in the Coulomb case set `k = 0` and `γ = 0` ([S, (2.2.3)–(2.2.4)], p. 39). The
   extension constant is `c_{d,s} = 2π^{d/2}Γ((s + 2 − d)/2)/Γ(s/2 + 1)`, the flux of `|y|^γ∇g`
   through the unit sphere of `ℝ^{d+1}` (`c_{1,0} = 2π`, `c_{2,1} = 4π`), and
   `c_{d,d−2} = |S^{d−1}|`. The Fourier transform is Mathlib's, `𝓕f(ξ) = ∫ e^{−2πi⟨x,ξ⟩} f(x) dx`;
@@ -86,7 +86,7 @@ special linear statistics, and the functional inequalities of the one-dimensiona
   2.3]). The energy of [BHS] is `∬ (K_s(x − y) + V′(x) + V′(y)) dμ dμ`; for `s ≠ 0` it equals
   `2|s|E_V(μ)` with `V = V′/|s|`, so their field `V′` is `|s|V`, their equilibrium measure is `μ_V`
   and their Frostman constant is `|s|c`; for `s = 0` it is `2E_V` with `V = V′`.
-- **Hypotheses on `V`** ([S], pp. 27, 29, 45, 47). In §§1.1–1.2 and 1.4–1.5 the field is
+- **Hypotheses on `V`** ([S], pp. 31, 33, 49, 51). In §§1.1–1.2 and 1.4–1.5 the field is
   `V : ℝ^d → (−∞, +∞]` (for instance `0` on a closed ball and `+∞` outside); in §1.3, §§1.6–1.7 and
   Layer 2 it is real-valued. (A1) `V` is lower semicontinuous and bounded below; (A2)
   `κ_s g(x) + V(x) → +∞` as `|x| → ∞`, where `κ_s = 1` for `s ≥ −1` and `κ_s = 2^{−s−1}` for
@@ -104,7 +104,7 @@ special linear statistics, and the functional inequalities of the one-dimensiona
   subsets has finite interaction `∬ g dν dν`; "quasi-everywhere" (q.e.) means outside a polar set.
   For `s < 0` only the empty set is polar. For `s > 0` polar sets are the sets of inner capacity
   zero of RieszPotentialTheory.
-- **Temperature.** `θ = βN^{1−s/d}` ([S, (3.2.4)], p. 60). The thermal energy is
+- **Temperature.** `θ = βN^{1−s/d}` ([S, (3.2.4)], p. 64). The thermal energy is
   `E_θ(μ) = E(μ) + θ⁻¹∫ μ log μ` for `μ` with a density, `+∞` otherwise; `μ_θ` is its minimizer.
 - **Gibbs measure.** `P_{N,β}` on `(ℝ^d)^N` with density `Z_{N,β}⁻¹ exp(−βN^{−s/d}H_N)` with respect
   to Lebesgue measure ([S, (1.1.5)–(1.1.6)]) (`gasMeasure`). The **empirical measure** is
@@ -123,13 +123,18 @@ special linear statistics, and the functional inequalities of the one-dimensiona
   `Fin n → ℝ`, whose norm is the sup norm, Tau Ceti's `PoincareInequality`, `LogSobolevInequality`
   and `LipschitzWith` would read the dual `ℓ¹` norm of the gradient and `ℓ^∞` Lipschitz constants,
   which is a different statement.
-- **Locators.** `[S]` is Serfaty's lecture notes, arXiv:2407.21194 (2024), with its theorem numbers
-  and printed pages; `[SZ]` is Serfaty's Zurich lectures (2015); `[BHS]` is Borodachov, Hardin and
+- **Locators.** `[S]` is Serfaty's lecture notes, arXiv:2407.21194v1 (2024), with its theorem
+  numbers and the printed pages of that arXiv version, the main source of §§1.2–1.4, 1.6–1.7 and
+  2.1–2.2; `[SZ]` is Serfaty's Zurich lectures (2015); `[BHS]` is Borodachov, Hardin and
   Saff, *Discrete energy on rectifiable sets* (2019); the other keys are those of the References,
   with the numbering of their arXiv versions; `[L]` is Landkof's *Foundations of Modern Potential
   Theory*, as in RieszPotentialTheory.
 - **Namespace.** Implementations live in the `TauCeti` namespace; `Suggested.lean` states the
   prototypes in `TauCetiRoadmap.CoulombAndRieszGases`.
+- **Names.** A name in code font in parentheses after a target is its proposed Lean name. Only the
+  names stated in `Suggested.lean` are declared there; every other one, such as
+  `gasEnergy_convexCombination`, is a proposal for a target given in prose only, and the module
+  docstring of `Suggested.lean` lists these targets and why they are not stated.
 
 ## Layer 1: the macroscopic problems
 
@@ -141,7 +146,7 @@ Let `−2 < s < d`. For finite measures `μ, ν`, the mutual interaction is `∬
 
 - **Lower bounds** (`kappa_mul_gasKernel_add_le_gasKernel_sub`, `min_gasKernel_sub_log_two_le`):
   `g(x − y) ≥ κ_s(g(x) + g(y))` for `s < 0`, and `g(x − y) ≥ min(g(x), g(y)) − log 2` for `s = 0`
-  ([S, Remark 2.3, (2.1.1)], p. 27).
+  ([S, Remark 2.3, (2.1.1)], p. 31).
 - **Local integrability and regularity** (`locallyIntegrable_gasKernel`,
   `continuous_gasPotential_of_memLp`): `g ∈ L¹_loc(ℝ^d)`; for a compactly supported probability
   measure `μ`, `h^μ ∈ L¹_loc`; if moreover `μ` has a density in `L^p`, `p > d/(d − s)`, then `h^μ`
@@ -150,9 +155,9 @@ Let `−2 < s < d`. For finite measures `μ, ν`, the mutual interaction is `∬
   `integral_gasKernel_sub_nonneg`, `integral_gasKernel_sub_eq_zero_iff` for `s < 0`, with moments of
   order `−s`): for probability measures `μ₊, μ₋ ∈ P_s(ℝ^d)` with `∬|g| dμ± dμ± < ∞`,
   `∬ g d(μ₊ − μ₋)^{⊗2} ≥ 0`, with equality only if `μ₊ = μ₋` ([BHS, Theorems 4.4.5 and 4.4.8], pp.
-  154 and 158; [S, Lemma 2.1], p. 26); hence `E` is strictly convex on measures of finite energy.
-  Owned here for `−2 < s ≤ 0` in every dimension, on the whole class `P_s` (unbounded supports
-  included); the case `s > 0` is RieszPotentialTheory §2.1 rescaled by `s⁻¹`.
+  154 and 158, on compact sets; [S, Lemma 2.1], p. 30); hence `E` is strictly convex on measures
+  of finite energy. Owned here for `−2 < s ≤ 0` in every dimension, on the whole class `P_s`
+  (unbounded supports included); the case `s > 0` is RieszPotentialTheory §2.1 rescaled by `s⁻¹`.
 - **Annulus means at infinity** (`tendsto_integral_annulus_gasPotential`): for `0 < s < d`, a finite
   measure `μ` and `ν_R` the normalized Lebesgue measure of the annulus `{R < |x| < 2R}`,
   `∫ h^μ dν_R / ∫ g dν_R → μ(ℝ^d)` as `R → ∞` (the averaged form of the decay `h^μ ~ μ(ℝ^d)g` at
@@ -225,10 +230,10 @@ balls), while `∫ g dν_R ≍ R^{−s}`; dominated convergence concludes.
 Let `−2 < s < d`. Prove, under (A1)–(A3):
 
 - **Coercivity** (`isCompact_sublevel_gasEnergy`): `E` is lower semicontinuous for weak convergence,
-  bounded below, with compact sublevel sets ([S, Lemma 2.4], p. 27); `inf E < ∞` ([S, Lemma 2.6]).
+  bounded below, with compact sublevel sets ([S, Lemma 2.4], p. 31); `inf E < ∞` ([S, Lemma 2.6]).
 - **Existence and uniqueness** (`existsUnique_isGasEquilibrium`,
   `IsGasEquilibrium.isCompact_support`): `E` has a unique minimizer `μ_V` over `P_s(ℝ^d)`, of
-  compact support and finite energy ([S, Theorem 2.1], p. 29; [BHS, Theorem 4.4.14], p. 161).
+  compact support and finite energy ([S, Theorem 2.1], p. 33; [BHS, Theorem 4.4.14], p. 161).
 - **Minimality over all probability measures** (`IsGasEquilibrium.le_of_isProbabilityMeasure`): `E`
   is defined on all of `P(ℝ^d)` (its symmetrized kernel is bounded below), and `μ_V` is its unique
   minimizer there ([BHS, Theorem 4.2.19 (i), (iii)], p. 143). A measure of finite energy need not
@@ -239,7 +244,7 @@ Let `−2 < s < d`. Prove, under (A1)–(A3):
   `½∬ g d(ν − μ_V)^{⊗2} ≤ E(ν) − E(μ_V)`, with equality if and only if `∫ζ dν = 0`, in particular
   when `ν(Σ) = 1`.
 - **Effective potential** (`IsGasEquilibrium.gasEffectivePotential_nonneg`): `ζ ≥ 0` q.e., `ζ = 0`
-  q.e. on `Σ`, and `ζ ≥ κ_s g + V − C` for `|x| ≥ 1` ([S, (2.1.13)–(2.1.14)], p. 30, for `s ≥ −1`,
+  q.e. on `Σ`, and `ζ ≥ κ_s g + V − C` for `|x| ≥ 1` ([S, (2.1.13)–(2.1.14)], p. 34, for `s ≥ −1`,
   where `κ_s = 1`; for `−2 < s < −1` from §1.1's lower bound). The bound cannot hold everywhere when
   `s ≥ 0`: `g(0) = +∞` while `ζ(0)` is finite for the circle law.
 - **Support bound** (`IsGasEquilibrium.support_subset`): `m = min_Σ h^{μ_V}` is finite and
@@ -265,9 +270,9 @@ Prove, with `V` only lower semicontinuous and bounded below (no confinement):
 
 - **Frostman conditions** (`IsGasEquilibrium.frostman`): every minimizer `μ` of `E` over `P_s(ℝ^d)`
   of finite energy satisfies `h^μ + V ≥ c` q.e. on `ℝ^d` and `h^μ + V ≤ c` on `supp μ`, with
-  `c = 2E(μ) − ∫V dμ` finite ([S, (2.1.9), (2.1.11)], p. 29; [BHS, Theorems 4.2.14–4.2.15], pp.
-  140–141). For `s < 0` the lower inequality holds everywhere and equality holds on `supp μ`
-  (`IsGasEquilibrium.frostman_of_neg`).
+  `c = 2E(μ) − ∫V dμ` finite ([S, (2.1.9), (2.1.11)], p. 33; [BHS, Theorems 4.2.14–4.2.15], pp.
+  140–141, on compact sets). For `s < 0` the lower inequality holds everywhere and equality holds
+  on `supp μ` (`IsGasEquilibrium.frostman_of_neg`).
 - **Characterization** (`isGasEquilibrium_of_frostman`): if `μ ∈ P_s(ℝ^d)` has finite energy, and a
   real constant `C` satisfies `h^μ + V ≥ C` q.e. on `ℝ^d` and `h^μ + V ≤ C` `μ`-almost everywhere,
   then `μ` is the unique minimizer of `E` over `P_s(ℝ^d)` and `C = 2E(μ) − ∫V dμ` ([BHS, Theorem
@@ -285,8 +290,7 @@ Prove, with `V` only lower semicontinuous and bounded below (no confinement):
   everywhere when `V` is continuous.
 - **Arcsine law** (`isGasEquilibrium_arcsine`): for `s = 0`, `d = 1` and `V = 0` on `[a, b]`, `+∞`
   elsewhere, `μ_V` is the arcsine law of `[a, b]` (Tau Ceti's `arcsineMeasure` on `[0, 1]`, mapped
-  by `t ↦ a + (b − a)t`) with `c = log(4/(b − a))`; for `d = 2` and the segment `[a, b] × {0}` the
-  equilibrium measure is its image under `x ↦ (x, 0)`.
+  by `t ↦ a + (b − a)t`) with `c = log(4/(b − a))`. The planar segment is a Check below.
 - **Symmetries** (`gasEnergy_map_isometry`, `gasEnergy_map_smul`, `gasEnergy_zero_map_smul`,
   `IsGasEquilibrium.map_linearIsometryEquiv`): for an isometry `T` of `ℝ^d`, `h^{T#μ}(Tx) = h^μ(x)`
   and `E_{V∘T⁻¹}(T#μ) = E_V(μ)`; for `λ > 0` and `D_λx = λx`, `E_{V_λ}(D_λ#μ) = λ^{−s}E_V(μ)` with
@@ -306,7 +310,7 @@ or `|y|` does, by §1.1's lower bounds and (A2): the principle of descent and ex
 sets ([BHS, Theorem 4.1.2 and Lemma 4.1.3], pp. 130–131), localization to a compact set ([BHS,
 Theorem 4.2.19], p. 143), which also shows that every minimizer over `P(ℝ^d)` is carried by that
 compact set, hence lies in `P_s` and is `μ_V`; uniqueness from conditional strict positive
-definiteness ([BHS, Theorem 4.2.7], p. 136; §1.1); this is also Serfaty's route ([S], pp. 31–34).
+definiteness ([BHS, Theorem 4.2.7], p. 136; §1.1); this is also Serfaty's route ([S], pp. 35–38).
 Frostman conditions, without confinement: for `ν` of finite energy, `E((1 − t)μ + tν) ≥ E(μ)` gives
 `∫(h^μ + V) dν ≥ c`; if `{h^μ + V < c − ε}` were not polar it would contain a compact set carrying
 such a `ν` (on which `V` is bounded, since `h^μ` is bounded below on compact sets), a contradiction;
@@ -354,7 +358,9 @@ the annulus means of §1.1. Symmetries: change of variables, and uniqueness.
 `TauCeti.Probability.arcsineMeasure`.
 
 **Checks** (with the present normalization; the examples printed in [S, Example 2.12] are those of
-[SZ, Example 2.16], which has no factor `½` in `E`, and their potentials must be halved).
+[SZ, Example 2.16], which has no factor `½` in `E`: the circle law needs `|x|²/2` for the printed
+`|x|²`, and the semicircle on `[−2, 2]` needs `x²/4` for the printed `x²`, halving giving instead
+the semicircle on `[−√2, √2]`).
 
 - **Circle law.** `d = 2`, `s = 0`, `V = |x|²/2`: `μ_V = π⁻¹1_{B(0,1)}`; with `V = |x|²` the law is
   `(2/π)1_{B(0, 1/√2)}`, its image under `D_{1/√2}` (Symmetries, `s = 0`).
@@ -393,6 +399,12 @@ the annulus means of §1.1. Symmetries: change of variables, and uniqueness.
   segment; at `x = 0` the potential is `∫_{−1}^1 −log|y| dy/(π√(1 − y²)) = log 2`.
 - Support bound for the circle law: `h^{μ_V} = ½(1 − |x|²)` on the disc, `m = 0`, `c = ½`, and
   `{V ≤ ½}` is the disc.
+- Agreement in the plane with AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials §§1.2–1.4: for
+  `d = 2`, `s = 0`, `V = 0` on a compact `K` of positive transfinite diameter `τ(K)` and `+∞` off
+  `K`, `E = ½I` on measures carried by `K`, with `I` that roadmap's energy, so `μ_V` is its
+  equilibrium measure `ω_K` and `c = I(ω_K) = −log τ(K)`. For `K = [a, b] × {0}`,
+  `τ(K) = (b − a)/4`, and `μ_V` is the image of the arcsine law of `[a, b]` under `x ↦ (x, 0)`,
+  with the constant `log(4/(b − a))` of the item.
 
 ### 1.3 The thermal equilibrium measure
 
@@ -403,12 +415,12 @@ Proposition 2.16, Lemma 2.18 and Proposition 2.19] use only (2.1.1), §1.1 and t
 
 - **Existence and uniqueness** (`existsUnique_isThermalEquilibrium`): under (A4), `E_θ` is lower
   semicontinuous, has compact sublevel sets and a unique minimizer `μ_θ` ([S, Proposition 2.16], p.
-  45).
+  49).
 - **Integrability** (`IsThermalEquilibrium.integrable`): under (A5), `∬|g(x − y)| dμ_θ dμ_θ < ∞` and
-  `∫|g₋| dμ_θ < ∞` ([S, Lemma 2.18], p. 47).
+  `∫|g₋| dμ_θ < ∞` ([S, Lemma 2.18], p. 51).
 - **Euler–Lagrange equation** (`IsThermalEquilibrium.euler_lagrange`): if `V` is locally bounded and
   (A5) holds, `μ_θ` has a density, positive a.e., bounded above and locally bounded below, with
-  `h^{μ_θ} ∈ L¹_loc` and `h^{μ_θ} + V + θ⁻¹ log μ_θ = c_θ` a.e. ([S, Proposition 2.19], p. 48).
+  `h^{μ_θ} ∈ L¹_loc` and `h^{μ_θ} + V + θ⁻¹ log μ_θ = c_θ` a.e. ([S, Proposition 2.19], p. 52).
 
 *Proof route.* Serfaty's: rewrite `E_θ` as (2.5.3), a kernel bounded below plus `θ⁻¹` times the
 relative entropy of `μ` with respect to the probability density `ρ ∝ exp(−θ(V + g₋))`, which is
@@ -429,7 +441,7 @@ and the Donsker–Varadhan inequality `TauCeti.ofReal_integral_sub_log_integral_
 
 View `ℝ^d` as `ℝ^d × {0} ⊂ ℝ^{d+k}`, with `k`, `γ`, `c_{d,s}`, `C_{d,s}` and `κ_{d,s}` as in the
 Conventions, and write `h^μ(x, y) = ∫ g((x, y) − (x′, 0)) dμ(x′)` for the extension of the potential
-to `ℝ^{d+k}` ([S, §2.2], pp. 35–38). Prove:
+to `ℝ^{d+k}` ([S, §2.2], pp. 39–42). Prove:
 
 - **Caffarelli–Silvestre extension** (`div_weight_grad_gasKernel`): for `d − 2 < s < d`, the
   extension `G(x, y) = |(x, y)|^{−s}/s` (`−log|(x, y)|` for `s = 0`) to `ℝ^{d+1}` satisfies
@@ -440,15 +452,18 @@ to `ℝ^{d+k}` ([S, §2.2], pp. 35–38). Prove:
   `d − 2 < s < d` and every Schwartz function `φ`, `∫ g(x)(−Δ)^{(d−s)/2}φ(x) dx = κ_{d,s}φ(0)`;
   hence `(−Δ)^{(d−s)/2}h^μ = κ_{d,s}μ` in the sense of distributions for a finite measure `μ` of
   compact support ([S, (1.1.12)], with the constant of the Conventions).
-- **Fourier form** (`gasInteraction_eq_integral_fourier`): with `μ̂(ξ) = ∫ e^{−2πi⟨x,ξ⟩} dμ(x)`,
-  `∬ g dμ dμ = C_{d,s}∫ |μ̂(ξ)|²|ξ|^{s−d} dξ` for `0 < s < d` and every probability measure `μ` of
-  finite energy, and for `−2 < s ≤ 0` for `μ = μ₊ − μ₋` with `μ±` probability measures of the class
-  `P_s(ℝ^d)` with `∬|g| dμ± dμ± < ∞` ([S, (2.2.7)–(2.2.8)]).
+- **Fourier form** (`gasInteractionDiff_eq_integral_fourier`): with
+  `μ̂(ξ) = ∫ e^{−2πi⟨x,ξ⟩} dμ(x)`, `∬ g dμ dμ = C_{d,s}∫ |μ̂(ξ)|²|ξ|^{s−d} dξ` for `−2 < s ≤ 0` and
+  `μ = μ₊ − μ₋` with `μ±` probability measures of the class `P_s(ℝ^d)` with `∬|g| dμ± dμ± < ∞`
+  ([S, (2.2.7)–(2.2.8)]). For `0 < s < d` and every probability measure `μ` of finite energy the
+  same formula is RieszPotentialTheory §2.1's `rieszEnergyDiff_eq_integral_fourier` with
+  `μ₂ = 0`, rescaled by `s⁻¹` (`A(d, d − s)⁻¹ = sC_{d,s}`), as for positive definiteness in §1.1;
+  `gasInteraction_eq_integral_fourier` states it as the comparison with the supplier.
 - **Electric energy** (`gasInteractionDiff_eq_integral_grad_sq`,
   `gasInteraction_eq_integral_weight_grad_sq`): for `d − 2 ≤ s < d`, `s > 0` and a finite measure
   `μ` of finite energy, `h^μ ∈ L¹_loc(ℝ^{d+k})` and `∬ g dμ dμ = c_{d,s}⁻¹∫_{ℝ^{d+k}} |y|^γ|∇h^μ|²`;
   for `d − 2 ≤ s ≤ 0` the same holds for `μ = μ₊ − μ₋` with `μ±` probability measures with
-  `∬|g| dμ± dμ± < ∞` ([S, Proposition 2.14], p. 36). In the Coulomb case (`k = 0`) this reads
+  `∬|g| dμ± dμ± < ∞` ([S, Proposition 2.14], p. 40). In the Coulomb case (`k = 0`) this reads
   `∬ g d(μ − ν)^{⊗2} = |S^{d−1}|⁻¹∫ |∇h^{μ−ν}|²`.
 
 *Proof route.* The extension identity: `G` is smooth off `0` and `div(|y|^γ∇G) = 0` there (a direct
@@ -460,12 +475,12 @@ RieszPotentialTheory §1.2's Fourier transform of the kernel rescaled by `s⁻¹
 `s ≤ 0` integrate the Gaussian subordination
 `|x|^{−s} = Γ(s/2)⁻¹π^{s/2}∫₀^∞ t^{s/2−1} (e^{−πt|x|²} − 1) dt`, valid for `−2 < s < 0`, against
 neutral measures, and pass to `s → 0`; then Plancherel after Gaussian mollification, as in [S], pp.
-37–38, with RieszPotentialTheory §2.1 for `s > 0`. The electric energy is Green's formula on large
+41–42, with RieszPotentialTheory §2.1 for `s > 0`. The electric energy is Green's formula on large
 balls of `ℝ^{d+k}` with the weight `|y|^γ`: for neutral measures of bounded compactly supported
 density `h^μ = O(|x|^{−s−1})` and `∇h^μ = O(|x|^{−s−2})`, and the boundary term is `O(R^{−s−2})`
 (`s ≥ −1`); for `s > 0` and bounded compactly supported densities the decay is `O(|x|^{−s})` and the
 boundary term `O(R^{−s})`; the general case by mollification and truncation, the energies being
-Cauchy in `Ḣ^{(s−d)/2}` ([S], pp. 36–38).
+Cauchy in `Ḣ^{(s−d)/2}` ([S], pp. 40–42).
 
 *Needs:* §1.1; RieszPotentialTheory §§1.2, 2.1; Mathlib divergence theorem on boxes
 (`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`), polar coordinates
@@ -513,7 +528,9 @@ monotone convergence, which covers `g` and its truncations. Prove:
   for `−2 < s < d − 1`, `σ_R` is the equilibrium measure of the field `V = 0` on `S_R`, `+∞`
   elsewhere ([BHS, Proposition 4.6.4], p. 180); for `−2 < s ≤ d − 2` it is also the equilibrium
   measure of `V = 0` on the closed ball `B_R`, `+∞` elsewhere ([BHS, Theorem 4.6.7], p. 183, after
-  M. Riesz). For `d − 2 < s < d` the equilibrium measure of the ball has density
+  M. Riesz); for `d = 2`, `s = 0` these are the circle and the disc of
+  AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials §1.4 (Check). For `d − 2 < s < d` the
+  equilibrium measure of the ball has density
   `Γ(1 + s/2)R^{−s}π^{−d/2}Γ(1 + (s − d)/2)⁻¹(R² − |x|²)^{(s−d)/2}`, which is RieszPotentialTheory
   §3.1's ball item.
 - **Polyharmonic case `s = d − 2n`** (`eq_laplacian_pow_of_isGasEquilibrium`): if `s = d − 2n` with
@@ -541,7 +558,7 @@ monotone convergence, which covers `g` and its truncations. Prove:
 - **Bounded density, Coulomb case** (`IsGasEquilibrium.density_le_laplacian`): for `s = d − 2`, `V`
   of class `C^{1,1}_loc` (§1.6; `ΔV` is then defined almost everywhere) with (A1)–(A3), `μ_V` is
   absolutely continuous with density at most `|S^{d−1}|⁻¹(ΔV)₊`, and equal to `|S^{d−1}|⁻¹ΔV` on the
-  interior of `Σ` ([S, Proposition 2.15 and (2.1.16)], p. 42).
+  interior of `Σ` ([S, Proposition 2.15 and (2.1.16)], p. 46).
 
 *Proof route.* Radial measures: disintegrate `μ` along `|·|` and average over the orthogonal group,
 whose Haar probability maps to `σ_1` (SpecialFunctionsHigherSpheres §1.2); the potential formula is
@@ -610,6 +627,10 @@ SpecialFunctionsHypergeometric §§1.1, 4.2, 6.1, 7.1; Mathlib `ordinaryHypergeo
 - Newton's theorem with `d = 3`: `|x|⁻¹ ∗ σ_η = min(|x|⁻¹, η⁻¹)`.
 - Uniform disc and circles, `d = 2`: `∬ g dλ_R dλ_R = −log R + ¼`, so `E(λ_R) = ⅛ − ½ log R` with
   `V = 0`, and `E(σ_r) = −½ log r` (`b_2 = 0`).
+- Circle and disc, `d = 2`, `s = 0`: `h^{σ_R}(x) = −log max(|x|, R)` (Newton's theorem) and
+  `c = −log R`, which is AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials §1.4's
+  `isEquilibriumMeasure_circleMeasure` for the circle and the closed disc of centre `0` and radius
+  `R`, with `E = ½I`.
 - Coulomb, `d = 3`, `V = |x|²`: `μ_V = |S²|⁻¹ΔV = 6/(4π)` on the ball of radius `(1/2)^{1/3}`, with
   Frostman constant `c = h^{μ_V}(0) = 3 · 2^{−2/3}`.
 - Bounded density with `V = |x|²/2`: `ΔV = d`, `|S^{d−1}|⁻¹d = |B(0, 1)|⁻¹`, the uniform ball, so
@@ -619,23 +640,23 @@ SpecialFunctionsHypergeometric §§1.1, 4.2, 6.1, 7.1; Mathlib `ordinaryHypergeo
 
 Let `V` be real-valued and continuous with (A1)–(A3), `μ_V` its equilibrium measure, `c` its
 Frostman constant, `ψ = c − V` the **obstacle** and `ω = {ζ = 0} = {h^{μ_V} = ψ}` the coincidence
-set ([S, §§2.3–2.4], pp. 38–45). A function `h ∈ H¹_loc(ℝ^d)` **solves the whole-space obstacle
+set ([S, §§2.3–2.4], pp. 42–49). A function `h ∈ H¹_loc(ℝ^d)` **solves the whole-space obstacle
 problem** with obstacle `ψ` (`IsWholeSpaceObstacleSolution`) if `h ≥ ψ` q.e. and
 `∫⟨∇h, ∇(v − h)⟩ ≥ 0` for every `v ∈ H¹_loc(ℝ^d)` with `v − h` of bounded support and `v ≥ ψ` q.e.
-([S, (2.3.4)], p. 41); equivalently, for every `R > 0`, `h` minimizes `∫_{B_R}|∇v|²` among `v ≥ ψ`
+([S, (2.3.4)], p. 45); equivalently, for every `R > 0`, `h` minimizes `∫_{B_R}|∇v|²` among `v ≥ ψ`
 with `v − h ∈ H¹₀(B_R)`. `V` is `C^{1,1}_loc` if it is `C¹` with locally Lipschitz gradient. Prove:
 
 - **Coincidence set** (`IsGasEquilibrium.isCompact_coincidenceSet`): for `−2 < s < d`,
-  `h^{μ_V} + V ≥ c` everywhere, `ω` is compact and `Σ ⊆ ω` ([S], pp. 42–43; the inclusion can be
+  `h^{μ_V} + V ≥ c` everywhere, `ω` is compact and `Σ ⊆ ω` ([S], pp. 46–47; the inclusion can be
   strict, at "shallow points").
 - **The obstacle problem** (`IsGasEquilibrium.isWholeSpaceObstacleSolution`; for `V` of class
   `C^{1,1}_loc`, `IsGasEquilibrium.integral_inner_gradient_nonneg`): in the Coulomb case,
   `∇h^{μ_V} ∈ L²_loc` and `h^{μ_V}` solves the whole-space obstacle problem with obstacle `ψ` ([S,
-  Proposition 2.15], p. 42, and p. 41). Solutions are not unique in this class (a constant
+  Proposition 2.15], p. 46, and p. 45). Solutions are not unique in this class (a constant
   `M ≥ sup ψ` is one); on each ball `B_R`, `h^{μ_V}` is the unique minimizer of the localized
   problem with its own boundary values, by strict convexity.
 - **Optimal regularity** (`IsGasEquilibrium.isC11Loc_gasPotential`): in the Coulomb case, if `V` is
-  `C^{1,1}_loc`, then `h^{μ_V}` is `C^{1,1}_loc`, and `h^{μ_V} + V = c` on `ω` ([S], p. 43, after
+  `C^{1,1}_loc`, then `h^{μ_V}` is `C^{1,1}_loc`, and `h^{μ_V} + V = c` on `ω` ([S], p. 47, after
   Frehse [Fre72]).
 - **Identification** (`IsGasEquilibrium.eq_withDensity_laplacian`): in the Coulomb case, if `V` is
   `C^{1,1}_loc`, then `ΔV ≥ 0` almost everywhere on `ω` and `μ_V = |S^{d−1}|⁻¹ΔV1_ω`, so that
@@ -648,12 +669,12 @@ with `v − h ∈ H¹₀(B_R)`. `V` is `C^{1,1}_loc` if it is `C¹` with locally
 - **The fractional obstacle problem** (`IsGasEquilibrium.fracObstacle`): for `d − 2 < s < d`,
   `h^{μ_V}` solves `min((−Δ)^{(d−s)/2}h, h − ψ) = 0` on `ℝ^d` in the following sense: `h^{μ_V} ≥ ψ`
   everywhere, `(−Δ)^{(d−s)/2}h^{μ_V} = κ_{d,s}μ_V ≥ 0` in the sense of distributions, `μ_V` is
-  carried by `ω`, and `h^{μ_V}/g → 1` at infinity when `s > 0` ([S, (2.4.1)–(2.4.2)], p. 44).
+  carried by `ω`, and `h^{μ_V}/g → 1` at infinity when `s > 0` ([S, (2.4.1)–(2.4.2)], p. 48).
   Equivalently (**thin obstacle problem**), the extension `H = h^{μ_V}` to `ℝ^{d+1}` satisfies
   `div(|y|^γ∇H) = 0` off `ω × {0}`, `H(·, 0) ≥ ψ`, and `−div(|y|^γ∇H) = c_{d,s}μ_V ⊗ δ₀ ≥ 0` is
-  carried by `ω × {0}` ([S, §2.4.2], p. 44).
+  carried by `ω × {0}` ([S, §2.4.2], p. 48).
 
-*Proof route.* Serfaty's ([S], pp. 42–43). Coincidence set: since `V` is continuous, §1.2's passage
+*Proof route.* Serfaty's ([S], pp. 46–47). Coincidence set: since `V` is continuous, §1.2's passage
 from quasi-everywhere to everywhere gives `ζ ≥ 0` everywhere, so `ω = {ζ ≤ 0}` is closed by lower
 semicontinuity of `h^{μ_V}`; the upper Frostman inequality and lower semicontinuity give `Σ ⊆ ω`;
 §1.1's lower bounds on `g(x − y)` give `h^{μ_V} ≥ κ_s g − C` (`μ_V` has compact support), so (A2)
@@ -663,11 +684,13 @@ ball if `s ≤ 0` (`∇h^λ` is explicit and locally bounded); for `v − h^{μ_
 support, `∫⟨∇h^{μ_V}, ∇φ⟩ = |S^{d−1}|∫φ dμ_V ≥ 0`, since `h^{μ_V} = ψ` on `Σ` and `v ≥ ψ` q.e., and
 `μ_V` charges no polar set (§1.2); the general `v` by density, with
 `v_{ε,δ} = h + (v − h) ∗ η_ε + δχ_R`, which lies above `ψ` for `ε` small relative to `δ` ([S], p.
-43). Optimal regularity, after [Fre72] and [PSU, Chapter 2]: `|S^{d−1}|μ_V ≤ (ΔV)₊` (§1.5's bounded
+47). Optimal regularity, after [Fre72] and [PSU, Chapter 2]: `|S^{d−1}|μ_V ≤ (ΔV)₊` (§1.5's bounded
 density, whose route applies to `V ∈ C^{1,1}_loc` with `ΔV` defined almost everywhere), so
 `Δh^{μ_V} ∈ L^∞_loc` and `h^{μ_V} ∈ W^{2,p}_loc` for every `p < ∞` (PDE §5.7), hence `C^{1,α}_loc`;
-then `u = h^{μ_V} − ψ ≥ 0` has `|Δu| ≤ M` near `ω` and `u = |∇u| = 0` on `ω`, so Harnack's
-inequality for `u + M|x − x₀|²/(2d)` gives `sup_{B(x₀, r)} u ≤ Cr²` at `x₀ ∈ ω` (PDE §3.3), and
+then `u = h^{μ_V} − ψ ≥ 0` has `|Δu| ≤ M` near `ω` and `u = |∇u| = 0` on `ω`; at `x₀ ∈ ω` split
+`u = u₁ + u₂` on `B(x₀, 2r)` with `u₁` harmonic, `u₁ = u` on the boundary, and `|u₂| ≤ CMr²`
+(comparison with `M(4r² − |x − x₀|²)/(2d)`), so Harnack's inequality for the nonnegative harmonic
+function `u₁ + CMr²` (PDE §3.3), with `u₁(x₀) ≤ CMr²`, gives `sup_{B(x₀, r)} u ≤ Cr²`, and
 interior estimates for the harmonic function `h^{μ_V}` on `B(x, dist(x, ω))` bound `D²h^{μ_V}`
 there. Identification: on `ω`, `h^{μ_V} = c − V` with both sides `C^{1,1}`, so `Δh^{μ_V} = −ΔV`
 almost everywhere on `ω` (second derivatives of `W^{2,p}` functions agree almost everywhere on the
@@ -703,13 +726,13 @@ the kernel; the thin form is §1.4's extension identity.
 
 Let `d ≥ 2`, `s = d − 2`, and `V` real-valued with (A1)–(A3), (A4) for every `θ > 2`, `V ∈ C²` ([S,
 (2.5.18)]), the tail integrability of [S, (2.5.19)] at `θ = 2` (`∫_{|x|≥1} e^{−V} < ∞` for `d ≥ 3`;
-`∫_{|x|≥1} (e^{−(V − log|x|)} + e^{−2(V − log|x|)}|x|²log²|x|) < ∞` for `d = 2`), which gives it for
+`∫_{|x|≥1} (e^{−(V − log|x|)} + e^{−2(V − log|x|)}|x|log²|x|) < ∞` for `d = 2`), which gives it for
 every `θ ≥ 2` since `V`, respectively `V − log|x|` near infinity, is bounded below, `ΔV ≥ α > 0` on
 a neighbourhood of `Σ` ([S, (2.5.20)]), `∂Σ ∈ C^{1,1}`, in the form of the uniform interior and
 exterior ball condition (there is `r > 0` such that every `x ∈ ∂Σ` lies on the boundary of a ball of
 radius `r` contained in `Σ` and of one contained in the closure of `Σᶜ`), and
 `ζ(x) ≥ α min(dist(x, Σ)², 1)` ([S, (2.5.22)]). Let `μ_θ` be the thermal equilibrium measure (§1.3),
-identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p. 51; [AS22, Theorem
+identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p. 55; [AS22, Theorem
 1 and Remark 1.1]): there is `C` depending only on `V` and `d` such that for every `θ > 2` and
 `x ∈ ℝ^d`:
 
@@ -724,7 +747,7 @@ identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p
   `|h^{μ_θ} − c_θ − h^{μ_V} + c| ≤ C/θ` on `ℝ^d`, hence `|c − c_θ| ≤ C/θ`, and
   `|∇h^{μ_V} − ∇h^{μ_θ}| ≤ C/√θ` ([S, (2.5.26)–(2.5.27)]; [AS22, Remark 1.1]).
 - **Mass and entropy outside the droplet** (`IsThermalEquilibrium.measure_compl_support_le`):
-  `μ_θ(Σᶜ) ≤ C/√θ` and `∫_{Σᶜ} μ_θ log μ_θ ≤ C/√θ` ([S, (2.5.28)–(2.5.29)]).
+  `μ_θ(Σᶜ) ≤ C/√θ` and `|∫_{Σᶜ} μ_θ log μ_θ| ≤ C/√θ` ([S, (2.5.28)–(2.5.29)]).
 - **Expansion inside the droplet** (`IsThermalEquilibrium.abs_density_sub_le`): if moreover
   `V ∈ C^{2m,γ}` with `m ≥ 2`, `0 < γ ≤ 1`, let `f₀ = |S^{d−1}|⁻¹ΔV` and
   `f_{k+1} = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log f_k`; then `f_k ∈ C^{2(m−k−1),γ}(Σ)`, and for every
@@ -762,7 +785,7 @@ Proposition 5.1]). The expansion: `u = μ_θ/f_k − 1` solves the divergence-fo
   the ball condition for `r = 1`.
 - Scaling of the boundary layer: with `θ = βN^{2/d}` (`s = d − 2`) the layer
   `θ^{−1/2} = β^{−1/2}N^{−1/d}` is the interparticle distance, the macroscopic rigidity scale of
-  [S], p. 51.
+  [S], p. 55.
 
 ### Dependencies
 
@@ -781,16 +804,16 @@ uses §§1.3, 1.6 and PDE §§3.2, 5.3, 5.4.
 
 Let `−1 ≤ s < d` (`IsLeadingExponent`; the routes below use only §§1.1–1.3, never `s ≥ d − 2`) and
 `V` real-valued. Extend `N⁻²H_N` to `P(ℝ^d)` by `F_N(μ) = N⁻²H_N(X_N)` if `μ = i_N(X_N)` (the value
-does not depend on the ordering) and `+∞` otherwise ([S, (3.1.2)], p. 55). Prove, under (A1)–(A2):
+does not depend on the ordering) and `+∞` otherwise ([S, (3.1.2)], p. 59). Prove, under (A1)–(A2):
 
 - **Γ-convergence** (`tendstoGamma_gasHamiltonian`): `F_N` Γ-converges to `E` on `P(ℝ^d)` with the
-  weak topology, in the sense of Tau Ceti's `TendstoGamma` ([S, Proposition 3.5], p. 55; [SZ,
+  weak topology, in the sense of Tau Ceti's `TendstoGamma` ([S, Proposition 3.5], p. 59; [SZ,
   Proposition 2.8]).
 - **Equicoercivity** (`equicoercive_gasHamiltonian`): `N⁻²H_N(X_N) ≤ C` implies tightness of the
-  empirical measures ([S, Lemma 3.7], p. 57).
+  empirical measures ([S, Lemma 3.7], p. 61).
 - **Minimizers** (`tendsto_empiricalMeasure_of_isMinOn`): under (A1)–(A3), empirical measures of
   minimizers of `H_N` converge weakly to `μ_V`, and `N⁻² min H_N → E(μ_V)` ([S, Theorem 3.1], p.
-  58), by Tau Ceti's `TendstoGamma.tendsto_iInf` and uniqueness of `μ_V`.
+  62), by Tau Ceti's `TendstoGamma.tendsto_iInf` and uniqueness of `μ_V`.
 
 *Proof route.* Write `H_N(X_N) = ∑_{i≠j}k(x_i, x_j) + ∑_i V(x_i)` with the symmetrized kernel
 `k(x, y) = ½(g(x − y) + V(x) + V(y))`, bounded below by `−C` (§1.1's lower bounds for `s ≤ 0`, with
@@ -808,7 +831,7 @@ with `μ̂_N ∈ B(μ, ε)` has `N⁻²H_N ≤ (E[N⁻²H_N] + C)/P(μ̂_N ∈ B
 `E(μ_R) = μ(B(0, R))^{−2}∬_{B(0,R)²} k dμ dμ → E(μ)` by monotone convergence applied to `k + C ≥ 0`.
 (iii) A diagonal choice of `R → ∞` and `ε → 0` gives the recovery sequence. This needs neither the
 continuity of `V` (which [SZ, Proposition 2.8, Step 2] uses) nor the large deviation lower bound
-(from which [S], p. 55, extracts it), and step (ii) is needed because `∫V dμ` may be infinite when
+(from which [S], p. 59, extracts it), and step (ii) is needed because `∫V dμ` may be infinite when
 `E(μ)` is finite (§1.2's minimality item).
 
 *Needs:* §§1.1–1.2; Tau Ceti `TauCeti.TendstoGamma`, `TendstoGamma.tendsto_iInf`,
@@ -833,7 +856,7 @@ Assume `V` real-valued with (A1), (A2) and (A5) for `N` large. Prove:
 - **Low temperature** (`hasLDP_gasMeasure_of_tendsto_top`): if moreover `V` is continuous and
   `θ = βN^{1−s/d} → ∞`, the laws `i_N # P_{N,β}` on `P(ℝ^d)` satisfy a large deviation principle at
   speed `Nθ` with good rate `E − min E`, and `(Nθ)⁻¹ log Z_{N,β} → −min E` ([S, Theorem 3.3,
-  (3.2.5)], p. 61; [SZ, Theorem 2.3]).
+  (3.2.5)], p. 65; [SZ, Theorem 2.3]).
 - **Fixed temperature** (`hasLDP_gasMeasure_of_fixed`): if `θ` is fixed, the same holds with good
   rate `E_θ − min E_θ`, and `(Nθ)⁻¹ log Z_{N,β} → −min E_θ` ([S, (3.2.6)]), without continuity.
 - **Exchangeability** (`gasMeasure_map_perm`): `P_{N,β}` is invariant under every permutation of the
@@ -856,8 +879,8 @@ Assume `V` real-valued with (A1), (A2) and (A5) for `N` large. Prove:
   of large numbers and the circle law of §1.2 this gives the almost sure convergence of the scaled
   spectral measure to `π⁻¹1_{B(0,1)}` along any coupling.
 - **Partition function** (`gasPartitionFunction_lt_top`, `log_gasPartitionFunction_ge`): under (A4)
-  with `θ`, `Z_{N,β} < ∞` once `βN^{−s/d} ≥ θ/(N − 1)`, and for every probability density `ρ` with
-  `E(ρ) < ∞` and finite differential entropy `S(ρ) = −∫ρ log ρ`,
+  with `θ`, `Z_{N,β} < ∞` once `βN^{1−s/d} ≥ θ` (so in both regimes), and for every probability
+  density `ρ` with `E(ρ) < ∞` and finite differential entropy `S(ρ) = −∫ρ log ρ`,
   `log Z_{N,β} ≥ −NθE(ρ) + (θ/2)∬ g ρ ρ + NS(ρ)` ([S, (3.2.9)–(3.2.10)], the Jensen step of the
   lower bound).
 - **Agreement with the β-ensembles** (`gasMeasure_eq_betaGasMeasure`): for `d = 1`, `s = 0`, the
@@ -872,7 +895,7 @@ Lebesgue-almost everywhere, while `E` sees it on singular measures. For `d = 2`,
 arcsine law). Serfaty's proof uses `E_θ(μ_V) = E(μ_V) + O(θ⁻¹)` ([S, (3.2.14)]), which needs `μ_V`
 of finite entropy.
 
-*Proof route.* Serfaty's, after García-Zelada and Dupuis ([S], pp. 62–67): the lower bound by
+*Proof route.* Serfaty's, after García-Zelada and Dupuis ([S], pp. 66–71): the lower bound by
 Jensen's inequality against `μ^{⊗N}` for `μ` with a regular density, then, at low temperature,
 approximation of any `μ` of finite energy by such densities with convergence of `E`, which uses the
 continuity of `V` for `∫V dμ_k → ∫V dμ` (as in [SZ, Proposition 2.8, Step 2]); the upper bound from
@@ -893,8 +916,9 @@ the `k`-point marginal and `E[μ̂_N^{⊗k}]` is at most `2·C(k, 2)/N = k(k −
 identification of densities, `exp(−2H_N) = ∏_{i<j}|x_i − x_j|² exp(−N∑|x_i|²)`, after the scaling
 `z = N^{1/2}x` of RandomMatrices §5.4's density `∏_{i<j}|z_i − z_j|² exp(−∑|z_i|²)`. The partition
 function: by (2.1.1) with `κ_s = 1`, `g(x − y) ≥ g₋(x) + g₋(y) − log 2`, so
-`H_N ≥ (N − 1)∑_i(V + g₋)(x_i) + ∑_i V(x_i) − N² log 2`, and `Z < ∞` follows from (A4) since
-`V + g₋` and `V` are bounded below (a product of one-variable integrals); the lower bound is
+`H_N ≥ N∑_i(V + g₋)(x_i) − ∑_i g₋(x_i) − N² log 2 ≥ N∑_i(V + g₋)(x_i) − N² log 2`, and `Z < ∞`
+follows from (A4) at every `βN^{1−s/d} ≥ θ` since `V + g₋` is bounded below (a product of
+one-variable integrals); the lower bound is
 Jensen's inequality for `log ∫ e^{−F}ρ^{⊗N}` with `F = βN^{−s/d}H_N + ∑ log ρ(x_i)`, since
 `E_{ρ^{⊗N}}[H_N] = N²E(ρ) − (N/2)∬ g ρ ρ`. Sanov's theorem is not used. The agreement is the
 identification of the densities, `exp(−βH_N) = ∏_{i<j}|x_i − x_j|^β exp(−βN∑V(x_i))`.
@@ -1083,8 +1107,16 @@ gases with their Poincaré and logarithmic Sobolev inequalities.
 
 - **RieszPotentialTheory** owns the Riesz kernels with `s > 0` without external field: the energy
   principle, capacity, equilibrium measures and quasi-everywhere statements. The planar logarithmic
-  theory of Saff and Totik (logarithmic capacity of general sets, Fekete points, weighted
-  polynomials, problems on closed subsets of `ℂ` other than those of §1.2) is outside this roadmap.
+  theory of Saff and Totik (logarithmic capacity of general sets, weighted polynomials, problems on
+  closed subsets of `ℂ` with fields other than those of §1.2) is outside this roadmap.
+- **AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials** owns, in its §§1.2–1.4, the logarithmic
+  equilibrium measures of compact subsets of the plane without external field (existence, minimal
+  energy, uniqueness, Fekete points, Frostman's theorem and the characterization) and those of the
+  segment, the circle and the disc. The case `d = 2`, `s = 0`, `V = 0` on `K` and `+∞` off `K` of
+  §1.2 is the same problem, with `E = ½I`; the planar segment of §1.2 and the circle and disc of
+  §1.5 are stated here only as Checks agreeing with its §1.4. A consumer of the planar problem
+  without field cites that roadmap; one with a field, in another dimension or for `s ≠ 0` cites
+  this one. Neither roadmap supplies the other.
 - **RandomMatrices** owns the β-ensembles in the matrix normalization (§§9.2–9.4), the Gaussian
   ensembles through their matrix models, the Ginibre eigenvalue density (§5.4) and the circular law,
   and the one-dimensional β-ensemble large deviation principle (§9.3); this roadmap proves the
@@ -1103,7 +1135,7 @@ gases with their Poincaré and logarithmic Sobolev inequalities.
   Schauder theory used in §§1.6–1.7; **NewtonianPotentialAndKelvinTransform** owns Newton's shell
   theorem.
 - Outside this roadmap: the regularity of the free boundary `∂ω` (Caffarelli's `C^{1,α}` regularity
-  near regular points, the structure of singular points and their genericity, which [S], pp. 39–40,
+  near regular points, the structure of singular points and their genericity, which [S], pp. 43–44,
   cites from [Caf98] and Figalli, Ros-Oton and Serra), the growth rates at regular points of the
   fractional obstacle problem ([S, (2.4.3)], cited from [CSS08] and Ros-Oton), and Sakai's planar
   regularity theory; general interactions `W`; the case `θ → 0`; the modulated energy, its electric

@@ -14,22 +14,27 @@ This file is not the roadmap: the roadmap is `README.md`, and this file is not a
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, some of the
 headlines of the README that carry a Lean name, together with the definitions their statements need.
 The README's other targets are given there in prose with their locators or proof routes and are not
-stated here: local integrability and regularity of potentials, the Coulomb kernel and the Laplacian
-identities, spatial means, superharmonicity and the maximum principle off the support (§1.1);
-coercivity, the effective potential, the support bound, the convexity identity, the general form of
-the passage from quasi-everywhere to everywhere (at points of upper semicontinuity), the isometry
-invariance of energies and the explicit equilibria other than the Checks stated here (§1.2);
-integrability of the thermal equilibrium measure (§1.3); the fractional Laplacian of the kernel, the
-Fourier form for `s ≤ 0` and the electric energy (§1.4); radial measures, the potentials, energies
-and equilibria of spheres, the potentials of uniform balls and their energies for `d ≤ 2`, Newton's
-theorem, the polyharmonic case `s = d − 2n`, and radial Coulomb equilibria with a field that is
-infinite beyond a radius (§1.5); the whole-space obstacle problem in `H¹_loc`, quadratic growth and
-the fractional obstacle problem (§1.6); the tails, boundary layer, gradient and entropy bounds, the
-case `d = 2` and the expansion of the thermal approximation (§1.7); equicoercivity (§2.1); the law
-of large numbers, propagation of chaos, the bridge to the Ginibre ensemble (§2.2); the exact laws
+stated here. Most are left out by choice, being statable with the definitions of this file and the
+pinned libraries: local integrability and regularity of potentials, the Coulomb kernel and the
+Laplacian identities (against test functions), spatial means (§1.1); coercivity, the effective
+potential, the support bound, the convexity identity, the general form of the passage from
+quasi-everywhere to everywhere (at points of upper semicontinuity), the isometry invariance of
+energies and the explicit equilibria other than the Checks stated here (§1.2); integrability of the
+thermal equilibrium measure (§1.3); the electric energy (§1.4); radial measures, the potentials,
+energies and equilibria of spheres, the potentials of uniform balls and their energies for `d ≤ 2`,
+Newton's theorem, the polyharmonic case `s = d − 2n`, and radial Coulomb equilibria with a field
+that is infinite beyond a radius (§1.5); quadratic growth (§1.6); the tails, boundary layer,
+gradient and entropy bounds, the case `d = 2` and the expansion of the thermal approximation (§1.7);
+equicoercivity (§2.1); the law of large numbers and the propagation of chaos (§2.2); the exact laws
 for general homogeneous `V` and `W` and the Gaussian factorization of the centre of mass, stated
 here for the gas and through the Gaussian factor (§2.3); and the density of the ordered gas, the
-optimality for quadratic confinement and the concentration inequalities (§2.4).
+optimality for quadratic confinement and the concentration inequalities (§2.4). The others lack a
+carrier at the pinned revisions: superharmonicity and the maximum principle off the support (§1.1)
+need CapacityAndFinePotentialTheory's `IsSuperharmonicOn`; the fractional Laplacian of the kernel
+(§1.4) and the fractional obstacle problem (§1.6) need a fractional Laplacian `(−Δ)^σ` acting on
+Schwartz functions, which Mathlib's `fourierMultiplierCLM` does not give since `|2πξ|^{2σ}` is not
+smooth at `0`; the whole-space obstacle problem (§1.6) needs the local Sobolev space `H¹_loc`; and
+the bridge to the Ginibre ensemble (§2.2) needs RandomMatrices §5.4's eigenvalue density.
 
 The conventions of the README are used throughout, on a finite-dimensional real inner product space
 `E` of dimension `d = finrank ℝ E` with an additive Haar measure `volume` (Lebesgue measure up to a
@@ -52,7 +57,7 @@ namespace.
 noncomputable section
 
 open MeasureTheory Filter Set Topology Module
-open scoped ENNReal NNReal
+open scoped ENNReal NNReal ContDiff
 
 namespace TauCetiRoadmap.CoulombAndRieszGases
 
@@ -529,9 +534,10 @@ def extendedKernel {d : ℕ} (s : ℝ) (p : EuclideanSpace ℝ (Fin d) × ℝ) :
   if s = 0 then -Real.log (‖p.1‖ ^ 2 + p.2 ^ 2) / 2 else (‖p.1‖ ^ 2 + p.2 ^ 2) ^ (-s / 2) / s
 
 /-- **Caffarelli–Silvestre extension** ([S, (2.2.5)]; [CS07]): for `d − 2 < s < d` and
-`γ = s + 1 − d`, `−div(|y|^γ∇G) = c_{d,s}δ₀` in the sense of distributions on `ℝ^{d+1}`. -/
+`γ = s + 1 − d`, `−div(|y|^γ∇G) = c_{d,s}δ₀` in the sense of distributions on `ℝ^{d+1}`, tested
+against smooth (`C^∞`, not analytic) functions of compact support. -/
 theorem div_weight_grad_gasKernel {d : ℕ} {s : ℝ} (hs : (d : ℝ) - 2 < s) (hsd : s < d)
-    {φ : EuclideanSpace ℝ (Fin d) × ℝ → ℝ} (hφ : ContDiff ℝ ⊤ φ) (hφc : HasCompactSupport φ) :
+    {φ : EuclideanSpace ℝ (Fin d) × ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) :
     ∫ p : EuclideanSpace ℝ (Fin d) × ℝ, |p.2| ^ (s + 1 - d) *
         (inner ℝ (gradient (fun x => extendedKernel s (x, p.2)) p.1)
             (gradient (fun x => φ (x, p.2)) p.1) +
@@ -539,14 +545,27 @@ theorem div_weight_grad_gasKernel {d : ℕ} {s : ℝ} (hs : (d : ℝ) - 2 < s) (
       extensionConstant d s * φ 0 := by
   sorry
 
-/-- **Fourier form of the energy** ([S, (2.2.7)]): for `0 < s < d` and a probability measure of
-finite energy, `∬ g dμ dμ = C_{d,s}∫|μ̂(ξ)|²|ξ|^{s−d} dξ`, with `μ̂(ξ) = ∫ e^{−2πi⟨x,ξ⟩} dμ`. -/
+/-- **Fourier form of the energy, comparison with the supplier** ([S, (2.2.7)]): for `0 < s < d`
+and a probability measure of finite energy, `∬ g dμ dμ = C_{d,s}∫|μ̂(ξ)|²|ξ|^{s−d} dξ`, with
+`μ̂(ξ) = ∫ e^{−2πi⟨x,ξ⟩} dμ`. This is RieszPotentialTheory §2.1's
+`rieszEnergyDiff_eq_integral_fourier` with `μ₂ = 0`, rescaled by `s⁻¹`. -/
 theorem gasInteraction_eq_integral_fourier {d : ℕ} {s : ℝ} (hs : 0 < s) (hsd : s < d)
     (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ]
     (hμ : gasInteraction s μ < ⊤) :
     gasInteraction s μ =
       ((fourierConstant d s *
           ∫ ξ, ‖charFun μ ((2 * Real.pi) • ξ)‖ ^ 2 * ‖ξ‖ ^ (s - d) : ℝ) : EReal) := by
+  sorry
+
+/-- **Fourier form for `−2 < s ≤ 0`** ([S, (2.2.8)]), owned here: for probability measures
+`μ, ν` of the class `P_s` with finite interactions,
+`∬ g d(μ − ν)^{⊗2} = C_{d,s}∫|μ̂(ξ) − ν̂(ξ)|²|ξ|^{s−d} dξ`. -/
+theorem gasInteractionDiff_eq_integral_fourier {d : ℕ} {s : ℝ} (hs : -2 < s) (hs0 : s ≤ 0)
+    {μ ν : Measure (EuclideanSpace ℝ (Fin d))} (hμ : HasGasMoment s μ) (hν : HasGasMoment s ν)
+    (hμf : gasInteraction s μ < ⊤) (hνf : gasInteraction s ν < ⊤) :
+    gasInteractionDiff s μ ν =
+      ((fourierConstant d s * ∫ ξ, ‖charFun μ ((2 * Real.pi) • ξ) -
+          charFun ν ((2 * Real.pi) • ξ)‖ ^ 2 * ‖ξ‖ ^ (s - d) : ℝ) : EReal) := by
   sorry
 
 end Extension
@@ -561,7 +580,7 @@ def coincidenceSet (s : ℝ) (V : E → EReal) (μ : Measure E) : Set E :=
 def IsC11Loc (f : E → ℝ) : Prop :=
   ContDiff ℝ 1 f ∧ ∀ K : Set E, IsCompact K → ∃ L : ℝ≥0, LipschitzOnWith L (fderiv ℝ f) K
 
-/-- **Coincidence set** ([S], pp. 42–43): for continuous `V`, `h^{μ_V} + V ≥ c` everywhere, the
+/-- **Coincidence set** ([S], pp. 46–47): for continuous `V`, `h^{μ_V} + V ≥ c` everywhere, the
 coincidence set is compact and contains the support of `μ_V`. -/
 theorem IsGasEquilibrium.isCompact_coincidenceSet {s : ℝ} (hs : IsRieszExponent (finrank ℝ E) s)
     {V : E → ℝ} (hVc : Continuous V) (hV : IsGasAdmissible s (field V)) {μ : Measure E}
@@ -570,7 +589,7 @@ theorem IsGasEquilibrium.isCompact_coincidenceSet {s : ℝ} (hs : IsRieszExponen
       IsCompact (coincidenceSet s (field V) μ) ∧ μ.support ⊆ coincidenceSet s (field V) μ := by
   sorry
 
-/-- **Optimal regularity** ([S], p. 43, after Frehse): in the Coulomb case, if `V` is
+/-- **Optimal regularity** ([S], p. 47, after Frehse): in the Coulomb case, if `V` is
 `C^{1,1}_loc` then the potential `h^{μ_V}` is finite and `C^{1,1}_loc`. -/
 theorem IsGasEquilibrium.isC11Loc_gasPotential {s : ℝ} (hs : IsCoulombExponent (finrank ℝ E) s)
     {V : E → ℝ} (hV11 : IsC11Loc V) (hV : IsGasAdmissible s (field V)) {μ : Measure E}
@@ -708,10 +727,10 @@ def gasInverseSpeed (s : ℝ) (β : ℝ) (N : ℕ) : ℝ≥0 :=
   (Real.toNNReal ((N + 1 : ℝ) * gasTheta (E := E) s β N))⁻¹
 
 /-- **Finiteness of the partition function**: under (A4) with `θ`, `Z_{N,β} < ∞` once
-`βN^{−s/d}(N − 1) ≥ θ` (here with `N + 1` points). -/
+`βN^{1−s/d} ≥ θ` (here with `N + 1` points), which covers fixed temperature. -/
 theorem gasPartitionFunction_lt_top {s : ℝ} (hs : IsLeadingExponent (finrank ℝ E) s) {V : E → ℝ}
     (hV : IsGasConfining s (field V)) {θ : ℝ} (hθ : 0 < θ) (hA4 : ThermalIntegrable s V θ)
-    {β : ℝ} {N : ℕ} (hβ : θ ≤ β * (N + 1 : ℝ) ^ (-s / finrank ℝ E) * N) :
+    {β : ℝ} {N : ℕ} (hβ : θ ≤ β * (N + 1 : ℝ) ^ (-s / finrank ℝ E) * (N + 1)) :
     gasPartitionFunction s V β N < ⊤ := by
   sorry
 
@@ -809,9 +828,10 @@ theorem gaussianFactor_of_invariant {F : Type*} [NormedAddCommGroup F] [InnerPro
 
 open ProbabilityTheory in
 /-- **Gamma law**: for `s = 0` and `V ≥ 0` homogeneous of degree `a > 0`, with
-`n = N + 1` points, `βn∑V(x_i)` has law `Gamma((nd + βn(n − 1)/2)/a, 1)`. -/
-theorem gasMeasure_map_sum_eq_gammaMeasure {V : E → ℝ} (hVm : Measurable V) (hV0 : ∀ x, 0 ≤ V x)
-    {a : ℝ} (ha : 0 < a) (hhom : ∀ (t : ℝ) (x : E), 0 < t → V (t • x) = t ^ a * V x)
+`n = N + 1` points and `d ≥ 1`, `βn∑V(x_i)` has law `Gamma((nd + βn(n − 1)/2)/a, 1)`. -/
+theorem gasMeasure_map_sum_eq_gammaMeasure (hE : 0 < finrank ℝ E) {V : E → ℝ} (hVm : Measurable V)
+    (hV0 : ∀ x, 0 ≤ V x) {a : ℝ} (ha : 0 < a)
+    (hhom : ∀ (t : ℝ) (x : E), 0 < t → V (t • x) = t ^ a * V x)
     {β : ℝ} (hβ : 0 < β) (N : ℕ) (hZ0 : gasPartitionFunction 0 V β N ≠ 0)
     (hZ : gasPartitionFunction 0 V β N ≠ ⊤) :
     (gasMeasure 0 V β N).map (fun x => β * (N + 1 : ℝ) * ∑ i, V (x i)) =

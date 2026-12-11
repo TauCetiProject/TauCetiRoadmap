@@ -682,7 +682,8 @@ with its triangular-coordinate Jacobian, in exchangeable form
 (`ginibreComplex_eigenvalue_density`): for `M` of law `ginibreComplex n n` (entries of
 `E|Mᵢⱼ|² = 1`), the eigenvalues numbered by an independent uniform permutation have density
 `ϕ_n(z) = (π^n ∏_{k=1}^n k!)⁻¹ e^{-∑|zᵢ|²} ∏_{i<j}|zᵢ-zⱼ|²` on `ℂⁿ`, that is
-`E F(λ₁, …, λ_n) = ∫ F ϕ_n` for every symmetric bounded measurable `F`.
+`E F(λ₁, …, λ_n) = ∫ F ϕ_n` for every symmetric bounded measurable `F`
+(Khoruzhenko–Sommers, (18.2.3), after Ginibre).
 Prove the HCIZ integral for Hermitian `A, B` and real `t`,
 with continuous extensions at repeated eigenvalues and `t = 0`:
 `∫ exp(t tr(AUBU*)) dU = c_n t^(-n(n-1)/2) det[exp(t aᵢ bⱼ)] / (Δ(a)Δ(b))`, `c_n = 1!·2!⋯(n-1)!`,
@@ -1451,7 +1452,9 @@ Owned elsewhere and consumed here:
 
 ### From Tau Ceti
 
-- Ginibre: `ginibreComplex` (for §5.4's exchangeable eigenvalue density).
+- Ginibre: `TauCeti.Probability.ginibreComplex`
+  (`TauCeti/Probability/RandomMatrices/Ginibre/Basic.lean`), for §5.4's exchangeable eigenvalue
+  density.
 - `TauCeti.Probability.empiricalMeasureOfFintype` and `empiricalMeasureOfFintype_toMeasure`
   (`TauCeti/Probability/Process/EmpiricalMeasure.lean`): the empirical probability measure of a
   nonempty finite family, with evaluation, integration, pushforward and measurability API.
@@ -1609,3 +1612,6 @@ Owned elsewhere and consumed here:
   [arXiv:math/0002099](https://arxiv.org/abs/math/0002099).
 - K. Johansson, *On fluctuations of eigenvalues of random Hermitian matrices*, Duke Math. J. 91
   (1998).
+- B. A. Khoruzhenko, H.-J. Sommers, *Non-Hermitian ensembles*, Chapter 18 of *The Oxford Handbook
+  of Random Matrix Theory*, Oxford University Press, 2011,
+  [arXiv:0911.5645](https://arxiv.org/abs/0911.5645).

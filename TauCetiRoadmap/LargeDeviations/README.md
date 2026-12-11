@@ -143,7 +143,7 @@ minimizer there, which minimizes on `F`.
   (`LargeDeviationPrinciple.exists_pos_eventually_log_le`): for a good rate and a closed set `F`
   without zeros of `I` there is `c > 0` with `(a n)⁻¹ log μₙ(F) ≤ -c` eventually (Ellis,
   Theorem II.3.3, p. 37).
-- **Scaling and normalization of finite families** (`LargeDeviationPrinciple.smul`,
+- **Scaling, total mass and normalization** (`LargeDeviationPrinciple.smul`,
   `LargeDeviationPrinciple.tendsto_log_measure_univ`, `LargeDeviationPrinciple.normalize`). If
   `μ` satisfies the principle with rate `I`, `cₙ : ℝ≥0∞` with `0 < cₙ < ⊤` eventually,
   `(a n)⁻¹ log cₙ → κ` with `κ : ℝ`, and `J : X → ℝ≥0∞` satisfies `(J x : EReal) = I x - κ` for
@@ -162,8 +162,9 @@ attains `0` on the compact set `{I ≤ 1}` by 1.1. Continuity sets: monotonicity
 measure between interior and closure and the two bounds; the infimum over `s` lies between the
 two equal infima. Decay: by 1.1 the infimum `m` of `I` on a nonempty `F` is attained, hence
 positive; any `c < m` works, and `c = 1` when `F` is empty or `m = ⊤`. Scaling: both bounds
-shift by `κ`. Mass and renormalization: the upper bound at `F = univ` and the lower bound at
-`U = univ` give the limit of `(a n)⁻¹ log μₙ(univ)`, which is finite when `m < ⊤`, so
+shift by `κ`. Mass and renormalization: the continuity-set limit at `s = univ`, whose interior
+and closure are `univ`; there the upper bound at `F = univ` and the lower bound at `U = univ`
+give it directly, so `a → ∞` is not needed. The limit is finite when `m < ⊤`, so
 `μₙ(univ)` is eventually positive; then scaling with `cₙ = μₙ(univ)⁻¹`. Almost-sure
 convergence: decay applied to the complement of the open `ε`-neighbourhood of `{I = 0}`, then
 Mathlib's Borel–Cantelli lemma `measure_limsup_atTop_eq_zero`.
@@ -857,7 +858,7 @@ The roadmap is complete when Tau Ceti proves all of the following.
 1. **Rate functions and the principle.** Attainment of infima of good rate functions on closed
    sets; the vanishing infimum of the rate of a principle for probability measures and the
    existence of a zero of a good rate; the limit on `I`-continuity sets; exponential decay of
-   closed sets without zeros of a good rate; scaling and normalization of finite families and
+   closed sets without zeros of a good rate; scaling, total mass and normalization, and
    almost-sure convergence to the zeros of a good rate; the principle of the largest term;
    uniqueness of the rate function on regular spaces; the weak principle from ball asymptotics on
    pseudometric spaces; the upper bound on closed sets from the upper bound on compact sets and
