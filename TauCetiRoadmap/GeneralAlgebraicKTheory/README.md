@@ -157,7 +157,7 @@ Use:
 
 ### 1.7 Sequential K-theory diagrams in the supplied stable category
 
-Use GeneralizedCohomology G2.3–G2.7 and G3 for spectra and all derived stable operations. The diagrams `E_r` with `ΣE_r→E_{r+1}` in this roadmap are sequential representatives in that supplied category. Construct the sequential K-theory comparison, transporting the iterated-S, Bass and Frobenius diagrams through the supplied sequential/symmetric equivalence. Identify their true integer `π_j` with `colim_r π_{j+r}E_r` on the cofinal tail `j+r≥2`, using G2.6's sequential computation. Transport the K-theory localization nullhomotopies to the supplied fibre/cofibre triangles and the Bass transitions to the supplied telescopes. Prove naturality in these diagrams and compatibility with their structure maps. No separate spectrum carrier or generic spectrification is constructed here.
+Use GeneralizedCohomology G2.3–G2.7 and G3 for spectra and all derived stable operations. The diagrams `E_r` with `ΣE_r→E_{r+1}` in this roadmap are sequential representatives in that supplied category. Construct the sequential K-theory comparison, transporting the iterated-S, Bass and Frobenius diagrams through the supplied sequential/symmetric equivalence. Identify their true integer `π_j` with `colim_r π_{j+r}E_r` on the cofinal tail `j+r≥2`, using G2.6's sequential computation. Transport the K-theory localization nullhomotopies to the supplied fibre/cofibre triangles and the Bass transitions to the supplied telescopes. Prove naturality in these diagrams and compatibility with their structure maps. No separate spectrum carrier or generic spectrification is constructed here. The adapter applies to the K-theory structure maps constructed in Layers 5 and 10–11.
 
 (May, Chapter 22 §§1–2, pp.176–178;Chapter 25 §§1,6–7, pp.220,230–233;Weibel IV, §10.1–10.2, pp.IV.79–80.)
 
@@ -175,7 +175,7 @@ Use:
 - For a map `E→0` the fibre is E and the cofibre is `ΣE`, fixing the shift direction.
 - The telescope of `Hℤ --2→ Hℤ --2→` … has `π₀=ℤ[1/2]`; its ordinary set-theoretic union is not a model unless embeddings have actually been chosen.
 
-*Needs:* §1.1–1.2; GeneralizedCohomology G2.3–G2.7, G3.4 and G3.7 for the stable category, sequential/symmetric comparison, true integer homotopy, derived fibres/cofibres and telescopes. The adapter applies to the K-theory structure maps constructed in Layers 5 and 10–11.
+*Needs:* §1.1–1.2; GeneralizedCohomology G2.3–G2.7, G3.4 and G3.7 for the stable category, sequential/symmetric comparison, true integer homotopy, derived fibres/cofibres and telescopes.
 
 ### 1.8 Stable pairings and the sphere sign
 

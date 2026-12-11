@@ -474,8 +474,9 @@ lattice `P` is simply connected); Tau Ceti `TauCeti.simplyConnectedSemisimpleCom
 
 ### Dependencies
 
-Layer 1 (§1.1, for `G_sc(t)`). LieHighestWeight §7.1 (Serre's theorem). ReductiveGroups §9B (the
-comparison of §2.9). Tau Ceti: the pinned Lie algebra and its Serre lift, the named Chevalley system
+Layer 1 (§1.1, for `G_sc(t)`). LieHighestWeight §7.1 (Serre's theorem). ReductiveGroups §9B and
+Layer 9D (the comparison of §2.9). Tau Ceti: the pinned Lie algebra and its Serre lift, the named
+Chevalley system
 and its Weyl symmetry, the Kostant form and weight bases, the generic Kostant root subgroups, torus,
 toral closure, its points and Frobenius, the weight torus of `GLₙ`, the Geck carrier, and the
 simply connected property. Mathlib: nilpotency of root vectors, `Matrix.GeneralLinearGroup`.
@@ -1190,7 +1191,7 @@ ReductiveGroups §9B.1 (Layer 4); the endomorphisms and their character maps on 
 exceptional isogenies on the adjoint form, and Lang's equation on the torus of `G_sc(t)` (Layer 5);
 Chevalley's comparison theorem on points over fields and its identification with the central
 isogenies of ReductiveGroups §9B.2 (Layer 6); the comparison of the special isogenies of
-ReductiveGroups §9B with the point maps of Layer 5 (Layer 7).
+ReductiveGroups §9B.9 with the point maps of Layer 5 (Layer 7).
 
 **Already in the Tau Ceti library, and consumed** (exact declarations under the supplier
 contracts):
@@ -1236,7 +1237,7 @@ contracts):
   admissible lattices of the highest-weight modules, are the generic producers whose explicit Geck,
   fundamental-module, lattice, root-index and torus calculations Layers 0 to 2 retain; §9B owns the
   Chevalley–Demazure construction, its base change, split reductivity and the specified root datum,
-  which §2.9 transports to the point interface here. §9B also owns the exceptional isogenies as
+  which §2.9 transports to the point interface here. §9B.9 also owns the exceptional isogenies as
   morphisms of group schemes (§7.1 compares with them), and §§9B.1–9B.3 and §9B.9's *Elementary generators
   and all ring points* state the general-datum forms of §§4.2–4.4 and of Layer 6, for every root datum,
   central tori and root-free data included, and with ring points; Layers 4 and 6 here prove the
@@ -1409,6 +1410,8 @@ Paths are under `TauCeti/`. All the declarations below are at the pin.
   `τ² = Frob_p` and the pinning equations on the simple root subgroups. Consumed by §7.1.
 - Layer 9, the scheme-theoretic notion of a central isogeny and of an isogeny with infinitesimal
   kernel, cited in §6.3 and §7.1.
+- Layer 9D, the isogeny theorem: the form with character lattice `P` is simply connected. Consumed
+  by §2.9.
 
 ### From TauCetiRoadmap.LieHighestWeight
 

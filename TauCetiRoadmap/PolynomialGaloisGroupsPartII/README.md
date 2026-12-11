@@ -1261,10 +1261,12 @@ irreducibility is not imposed on every sample, include its failure event.
 Separability follows from irreducibility over `ℚ`. This target supplies the deterministic inclusion, not the
 coefficient-law estimates or their conditioning behavior.
 
+The deterministic certificate does not need 6.1, which only a consumer's
+probability estimate uses, together with measurability of the consumer's
+coefficient events.
+
 *Needs:* 1.3, 0.1–0.3, the faithful root-action and irreducibility/orbit
-contracts, and full-cycle relabeling. The deterministic certificate does not
-need 6.1, which only a consumer's probability estimate uses, together with
-measurability of the consumer's coefficient events.
+contracts, and full-cycle relabeling.
 
 ### Examples
 
