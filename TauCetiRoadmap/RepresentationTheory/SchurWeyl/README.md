@@ -844,14 +844,20 @@ parameter and not a generator (Macdonald I.2, (2.12)). *Needs:* §7.5; Tau Ceti
 For every commutative ring `R`, every `μ ⊢ n` and every `ν ⊢ m`, prove `stableLittlewoodRichardson`:
 in the ring `Λ_R` of §7.5, `s_μ s_ν = ∑_(κ ⊢ n+m) c^κ_(μ,ν) s_κ`, where `s_λ` is the stable Schur
 function of §7.5 (the Schur basis vector of the degree-`|λ|` part) and
-`c^κ_(μ,ν) = lrCoefficient μ ν κ` of §7.2 acts by `ℕ`-scalar multiplication; equivalently, the
+`c^κ_(μ,ν) = Nat.card (TauCeti.LRTableau μ κ ν)` on the diagrams of `μ`, `κ`, `ν`, the number of
+Tau Ceti's Littlewood–Richardson tableaux of shape `κ/μ` and content `ν` (rows read from the top,
+each from right to left, with the ballot condition, as in §7.2), acts by `ℕ`-scalar multiplication;
+equivalently, the
 degree-`(n+m)` multiplication map of §7.5 sends `(s_μ, s_ν)` to this sum. Both sides lie in degree
 `n + m`. The specialisation to `d = n + m` variables is an `R`-algebra map sending each stable `s_λ` to
-`TauCeti.schurPoly (Fin d) R λ`, so it sends the two sides to the two sides of `littlewoodRichardson`
-(§7.2, read over `R` as a commutative semiring), which agree; projection in degree `n + m` to
-`d ≥ n + m` variables is injective (§7.5), so the two sides are equal. *Needs:* §7.2, §7.5; Tau Ceti
+`TauCeti.schurPoly (Fin d) R λ`, which is `TauCeti.diagramSchurPoly d R` of the diagram of `λ` by
+`TauCeti.schurPoly_eq_rename` and `TauCeti.rename_diagramSchurPoly`; so it sends the two sides to the
+two sides of `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`, which agree;
+projection in degree `n + m` to `d ≥ n + m` variables is injective (§7.5), so the two sides are
+equal. *Needs:* §7.5; Tau Ceti
 `TauCeti.SymmetricFunction`, `TauCeti.SymmetricFunction.specialization`, `TauCeti.stableSchur`,
-`TauCeti.stableSymmetricProj_injective`,
+`TauCeti.stableSymmetricProj_injective`, `TauCeti.schurPoly_eq_rename`,
+`TauCeti.rename_diagramSchurPoly`, `TauCeti.LRTableau`,
 `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`.
 
 - `stableLittlewoodRichardson`: `s_μ s_ν = ∑_(κ ⊢ n+m) c^κ_(μ,ν) s_κ` in `Λ_R`.
@@ -866,8 +872,9 @@ degree-`(n+m)` multiplication map of §7.5 sends `(s_μ, s_ν)` to this sum. Bot
   injectivity used needs `d ≥ n + m = 2`.
 - `μ = ∅`: `s_∅ = 1` and `c^κ_(∅,ν)` is `1` for `κ = ν` and `0` otherwise (the only ballot filling
   of a straight shape puts `k` in row `k`), so the rule reads `s_ν = s_ν`.
-- `c^((3,2,1))_((2,1),(2,1)) = 2` (§7.2): the coefficient of `s_((3,2,1))` in `s_((2,1))²` is `2` in
-  `Λ_ℤ` and `0` in `Λ_(𝔽₂)`, while in two variables `s_((3,2,1))` specialises to `0`.
+- `c^((3,2,1))_((2,1),(2,1)) = 2` (the fillings `0 0 1` and `0 1 0` of §7.2): the coefficient of
+  `s_((3,2,1))` in `s_((2,1))²` is `2` in `Λ_ℤ` and `0` in `Λ_(𝔽₂)`, while in two variables
+  `s_((3,2,1))` specialises to `0`.
 
 ### 7.11 Evacuation and the reverse complement of a permutation
 
@@ -877,18 +884,18 @@ as one-line word that of `σ` read backwards with each letter `j` replaced by `n
 `RSK(σ) = (P(σ), Q(σ))`, `evac` for the evacuation of §7.2 on standard tableaux of straight shape
 and `Tᵗ` for the transpose of §7.1. Prove the following.
 
-1. `evac_transpose`: `evac(Tᵗ) = evac(T)ᵗ` for every standard tableau `T` of straight shape. The
+1. Transposition: `evac(Tᵗ) = evac(T)ᵗ` for every standard tableau `T` of straight shape. The
    entries of a standard tableau are distinct, so in each step of an inward slide the neighbour that
    moves is the strictly smaller one, or the only one; transposition exchanges the right and lower
    neighbours and keeps their entries, so every slide of `Tᵗ` is the transpose of the corresponding
    slide of `T`, the vacated cells are transposed, and induction on the number of entries gives the
    claim.
-2. `rsk_reverseComplement`: `RSK(σ^♯) = (evac P(σ), evac Q(σ))`. Since
+2. Reverse complement: `RSK(σ^♯) = (evac P(σ), evac Q(σ))`. Since
    `(w₀ σ)⁻¹ = σ⁻¹ w₀ = reverse(σ⁻¹)`, the two permutation identities of §7.2 give
    `RSK(reverse(σ⁻¹)) = (Q(σ)ᵗ, evac(P(σ))ᵗ)`, hence `RSK(w₀ σ) = (evac(P(σ))ᵗ, Q(σ)ᵗ)`; as
    `σ^♯ = reverse(w₀ σ)`, the reversal identity of §7.2 gives
    `RSK(σ^♯) = (evac(P(σ))ᵗᵗ, evac(Q(σ)ᵗ)ᵗ)`, which is `(evac P(σ), evac Q(σ))` by item 1.
-3. `evac_eq_semistandardEvac`: for every standard tableau `T` with `n` cells, read as a semistandard
+3. Semistandard evacuation: for every standard tableau `T` with `n` cells, read as a semistandard
    tableau on `Fin n` with content `(1ⁿ)`, the semistandard evacuation `evac_n` of §7.2 is `evac T`.
    Choose `σ` with `P(σ) = T`, by the permutation bijection of §7.2. The insertion tableau of `σ` is
    that of its one-line word, a word on `Fin n` with distinct letters, both being built by

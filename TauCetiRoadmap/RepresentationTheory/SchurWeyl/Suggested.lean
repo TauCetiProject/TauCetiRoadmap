@@ -14,6 +14,8 @@ import TauCeti.RepresentationTheory.Symmetric.Symmetrizer
 import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Algebra
+import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic
 
 /-!
 # Representations of the symmetric group, Specht modules, and Schur–Weyl duality: target signatures
@@ -24,7 +26,7 @@ definitions those statements need.
 
 Stated here: the Specht sign-transpose isomorphism `S^λ ⊗ sgn ≅ S^{λᵗ}` with its character form and
 the Specht self-duality and the induced and Kronecker transpose comparisons (Layer 4); the Littlewood–Richardson rule with the coefficient defined by
-ballot tableaux, the finite Frobenius power-sum/Schur formulas in both directions and the cycle-type formula,
+ballot tableaux and its form in the stable ring `Λ_R` (§7.10), the finite Frobenius power-sum/Schur formulas in both directions and the cycle-type formula,
 the character-side Murnaghan–Nakayama rule, the Hall form on the finite-variable
 symmetric polynomials with its power-sum normalisation and the isometry property of the native
 Frobenius characteristic, the integral matrix Newton recurrence and the finite power-sum basis
@@ -47,11 +49,19 @@ action on `𝔰𝔩_n`, the invariants of quiver representations by traces (Le B
 characteristic coefficients (Donkin) of oriented cycles, the matrix semi-invariants as
 determinants, and the matrix invariants of the orthogonal and symplectic groups (Layer 10).
 
-Not statable at the pins, and therefore not stated: the stable ring `Λ_R` with its Hall form,
-`ω`, the free elementary generators and the stable Frobenius characteristic (no inverse-limit
-carrier of symmetric functions exists at the pins); the stable induction compatibility
-`ch(Ind(f ⊠ g)) = ch(f) ch(g)` (its target is that same missing stable ring); the RSK bijection as an equivalence and its compatibility with evacuation (no carrier
-links `TauCeti.rowInsert` on row lists to `TauCeti.StandardYoungTableau`); the Brauer algebra
+The stable ring `Λ_R` of §7.5 with its Hall form, `ω` and free elementary generators, the stable
+Frobenius characteristic of §7.6 and the RSK equivalence for permutations of §7.2 are not
+restated: the pinned Tau Ceti defines them (`TauCeti.SymmetricFunction`, with `hallInner`, `omega`
+and `esymmAlgEquiv` in its namespace, `TauCeti.stableFrobeniusCharacteristic` and `TauCeti.rsk`)
+and proves `ω(e_r) = h_r`, `ω(s_λ) = s_(λᵗ)`, the orthonormality of the Schur functions and
+`ch(χ^λ) = s_λ`. The stable induction compatibility `ch(Ind(f ⊠ g)) = ch(f) ch(g)` of §7.6 is not
+stated separately: it follows at once from the pinned finite form
+`TauCeti.frobeniusCharacteristic_inductionProduct` in `d ≥ n + m` variables, where projection in
+degree `n + m` is injective.
+
+Not statable at the pins, and therefore not stated: the compatibility of RSK with evacuation of
+§§7.2 and 7.11 (the pins have the transpose `TauCeti.StandardYoungTableau.transpose` but no
+evacuation of tableaux); the Brauer algebra
 `B_k(δ)`, its loop rule, its semisimplicity for `|δ| ≥ 2k − 2`, the nonsemisimplicity of `B₃(−2)`,
 its cell modules and the trace filtration (no Brauer-algebra carrier exists; only the diagram
 combinatorics and the orthogonal and symplectic generator actions do); the symplectic first
@@ -275,6 +285,21 @@ theorem finitePowerSumBasis (d r : ℕ) (h : r ≤ d) :
     LinearIndependent ℚ (fun mu : r.Partition => MvPolynomial.psumPart (Fin d) ℚ mu) ∧
       Submodule.span ℚ (Set.range fun mu : r.Partition => MvPolynomial.psumPart (Fin d) ℚ mu) =
         TauCeti.symmetricHomogeneousSubmodule (Fin d) ℚ r := sorry
+
+/-- **The Littlewood–Richardson rule in the stable ring** `Λ_R = TauCeti.SymmetricFunction R`:
+`s_μ s_ν = ∑_{κ ⊢ n+m} c^κ_{μ,ν} s_κ`, where `s_λ` is the stable Schur function and `c^κ_{μ,ν}` is
+the number of Tau Ceti's Littlewood–Richardson tableaux of shape `κ / μ` and content `ν`. -/
+theorem stableLittlewoodRichardson (R : Type*) [CommRing R] {n m : ℕ}
+    (μ : n.Partition) (ν : m.Partition) :
+    (DirectSum.of (fun k => TauCeti.stableSymmetricSubmodule R k) n (TauCeti.stableSchur R μ) *
+        DirectSum.of (fun k => TauCeti.stableSymmetricSubmodule R k) m (TauCeti.stableSchur R ν) :
+        TauCeti.SymmetricFunction R) =
+      ∑ κ : (n + m).Partition,
+        Nat.card (TauCeti.LRTableau (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition κ)
+            (YoungDiagram.ofPartition ν)) •
+          DirectSum.of (fun k => TauCeti.stableSymmetricSubmodule R k) (n + m)
+            (TauCeti.stableSchur R κ) := by
+  sorry
 
 /-! ## Layer 8: Schur–Weyl duality -/
 
