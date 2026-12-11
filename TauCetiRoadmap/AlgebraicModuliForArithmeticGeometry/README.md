@@ -9836,13 +9836,30 @@ For the proof, pull each general comparison through the supplied equivalence of 
 
 *Needs:* `completedAtlasPresentation_equivalence`, `algebraicStackRestriction_equivalence`, `effectiveVersal_algebraization`, `ParameterFormalExports`, Layer 5, SchemeAndStackFoundations §4.10, `artin_stack_criterion`, `artin_space_criterion`, ModularCurves §7B, ModularCurves §7D.
 
+### 8.4 Hilbert spaces of proper subschemes and their tangent spaces
+
+Let f : X → B be a separated morphism of finite presentation of algebraic spaces; for schemes, `Hilb_{X/B}` is the functor of §2.1, and for spaces it has the same definition. Prove that `Hilb_{X/B}`, whose points over a B-scheme T are the closed subspaces Z ⊂ X_T that are flat, proper and of finite presentation over T, is an algebraic space locally of finite presentation over B. Let K be a field, Spec K → B a morphism and [C] a point of `Hilb_{X/B}` over it, with C ⊂ X_K of ideal sheaf I_C. Prove that the points of `Hilb_{X/B}` over Spec K[ε]/(ε²), mapped to B through Spec K, that restrict to [C] form a K-vector space isomorphic to `Hom_{O_{X_K}}(I_C, O_C)`, with the constant deformation as zero; it is finite-dimensional because C is proper over K.
+
+Here f is separated and of finite presentation; neither projectivity, nor flatness of f, nor a Noetherian hypothesis on B is assumed, and the tangent space is relative to B.
+
+([Stacks](https://stacks.math.columbia.edu/download/quot.pdf), Proposition 99.9.4, tag 0D01; Remark 99.7.10, tag 0CZV).
+
+For the proof, identify `Hilb_{X/B}` with the Quot functor of O_X (§2.1, `hilbertFunctorAsQuot`), reduce étale-locally on B and by Noetherian approximation to B of finite type over ℤ, and verify the hypotheses of `artin_space_criterion` (§7.1). Limit preservation comes from finite presentation; the deformation conditions, tangent spaces and obstructions come from flat quotients, whose unobstructed lifts over a square-zero extension with ideal J form a torsor under `Hom(N, Q ⊗ J)` for a quotient O_X → Q with kernel N; formal objects are effective by formal existence for coherent sheaves with proper support (§7.8, `properSpaceCompletionEquivalence`); versality is open. At [C] the base change X_K is flat over K, J = εK, and the constant deformation is a lift, so the torsor is the vector space `Hom_{O_{X_K}}(I_C, O_C)`.
+
+*Needs:* §2.1 (`hilbertFunctorAsQuot`), §7.1 (`artin_space_criterion`), §7.8 (`properSpaceCompletionEquivalence`), §8.1 (tangent spaces of deformation groupoids), SchemeAndStackFoundations §0.9 (limits and Noetherian approximation), SchemeAndStackFoundations §§1.9–1.11 (separated spaces, small étale sites, coherent modules on spaces).
+
+**Checks.**
+
+- For X = P¹_k over B = Spec k and a k-rational point C, `Hom(I_C, O_C) = Hom(O(−1), k(C))` is one-dimensional, the tangent line of `Hilb¹ = P¹` (§2.1) at C.
+- For a line C ⊂ P²_k, `Hom(I_C, O_C) = H⁰(C, O_C(1))` has dimension 2, the tangent space of the plane of lines; for an integral curve C with C² < 0 on a smooth proper surface it is `H⁰(C, O_C(C)) = 0`, since O_C(C) has negative degree.
+
 ### Examples
 
 At the origin of the fixed node `xy=0`, a point has completed local ring `k[[x,y]]/(xy)` and tangent dimension two. Deforming the nodal curve is a different functor, with smoothing parameter t in `xy=t`. The framed automorphism group at BG is `ker(G(A)→G(k))`; at `A=k` this kernel is trivial. A padded chart `A¹`→point is versal and has a one-dimensional tangent kernel, so it is not a hull. For `[A¹/C₂]`, the coarse dual-number point `t=ε` has no square-root stack lift when 2 is invertible.
 
 ### Dependencies
 
-Layers 6 and 7; SchemeAndStackFoundations §§4.2–4.4 (Artinian coefficient category, deformation functors, Schlessinger's theorem), §4.7 (formal schemes), §1.19 (representable diagonals) and §1.18 (2-fibre products).
+Layers 6 and 7; SchemeAndStackFoundations §§4.2–4.4 (Artinian coefficient category, deformation functors, Schlessinger's theorem), §4.7 (formal schemes), §1.19 (representable diagonals) and §1.18 (2-fibre products). §8.4 also uses §2.1, SchemeAndStackFoundations §0.9 and §§1.9–1.11.
 
 ## Layer 9: resolution and SNC compactification
 
@@ -10251,6 +10268,8 @@ constructed here using SchemeAndStackFoundations §§2.19–2.21 (duality) and L
 theory). §9.12 uses §9.10, §9.4 and Tau Ceti's Koszul complexes.
 
 ## Downstream consumers
+
+AlgebraicModuliForArithmeticGeometryPartII uses §8.4 for the descent of curves of negative self-intersection (its §4.7).
 
 ModularCurvesPartII uses rigidification (§5.1), finite correspondence descent (§5.3), closures
 and normalization (§5.4), `picard_infinitesimal_lifting` (§7.3),
