@@ -955,12 +955,16 @@ Let C be a symmetric monoidal ∞-category, a coCartesian fibration `C^⊗ → N
 (EnhancedDerivedSheaves §E5:abstract.1; Tau Ceti `SSet.SymmetricMonoidal`) whose fibre over `⟨1⟩` is C. Prove that
 the homotopy category hC (Mathlib `SSet.hoFunctor`) is a symmetric monoidal category (Mathlib
 `CategoryTheory.MonoidalCategory` and `CategoryTheory.SymmetricCategory`): its tensor product is induced by the
-coCartesian transport `C × C → C` along the active map `⟨2⟩ → ⟨1⟩` (Tau Ceti `SSet.CoCartesianTransport`), through
-`h(C × C) ≃ hC × hC`; its unit is the transport along `⟨0⟩ → ⟨1⟩` of an object of the fibre over `⟨0⟩`, which is
-contractible; its associator and unitors are the classes of the comparison equivalences between composites of
-transports along two factorizations of one map of `Fin_*`, and its symmetry is the class of the comparison between
-the transport along `⟨2⟩ → ⟨1⟩` and its composite with the transport along the swap of `⟨2⟩`, which lies over the
-same map (HA Remark 2.1.2.20, p. 183; Remark 4.1.1.12, p. 457). Prove that another choice of transports gives an
+coCartesian transport `C_⟨2⟩ → C` from the fibre over `⟨2⟩` along the active map `⟨2⟩ → ⟨1⟩` (Tau Ceti
+`SSet.CoCartesianTransport`), composed in the homotopy category with an inverse of the Segal equivalence
+`C_⟨2⟩ → C × C` (Tau Ceti `SSet.CoCartesianTransport.piFunctor`, a categorical equivalence by
+`SSet.IsSegal.isCategoricalEquivalence_piFunctor`) and with `h(C × C) ≃ hC × hC`; its unit is the transport along
+`⟨0⟩ → ⟨1⟩` of an object of the fibre over `⟨0⟩`, which is contractible; its associator and unitors are the classes
+of the comparison equivalences between composites of transports along two factorizations of one map of `Fin_*`, and
+its symmetry is the class of the comparison between the transport along `⟨2⟩ → ⟨1⟩` and its composite with the
+transport along the swap of `⟨2⟩`, which lies over the same map; like the tensor product, these comparisons are read
+on powers of C through the Segal equivalence `C_⟨n⟩ → Cⁿ` of their source fibre (HA Remark 2.1.2.20, p. 183; Remark
+4.1.1.12, p. 457). Prove that another choice of transports gives an
 isomorphic structure, through a symmetric
 monoidal structure on the identity functor of hC, and that a symmetric monoidal functor (Tau Ceti
 `SSet.SymmetricMonoidalFunctor`) induces on homotopy categories a braided monoidal functor (Mathlib
@@ -970,7 +974,9 @@ monoidal structure on the identity functor of hC, and that a symmetric monoidal 
 edges that is unique up to homotopy, and a composite of transports is a transport along the composite edge; so the
 comparison isomorphisms in hC between composites of transports along one map of `Fin_*` are unique, and the
 pentagon, triangle and hexagon identities and the symmetry identity are equalities between such comparisons.
-The equivalence `h(C × C) ≃ hC × hC` holds because `SSet.hoFunctor` is monoidal for the cartesian products.
+The equivalence `h(C × C) ≃ hC × hC` holds because `SSet.hoFunctor` is monoidal for the cartesian products, and
+the Segal equivalences are invertible in the homotopy category because a categorical equivalence induces an
+equivalence of homotopy categories (`SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`).
 
 Call an object X of C dualizable if there are an object `X^∨` and a map `e : X^∨ ⊗ X → 1` that extend to a duality
 datum in hC: a map `c : 1 → X ⊗ X^∨` for which both triangle composites are homotopic to identities, that is, an
@@ -987,7 +993,9 @@ ownership).
   `Map(X, −) ≃ Map(1, X^∨ ⊗ −)`.
 
 *Needs:* EnhancedDerivedSheaves §E5:abstract.1; Tau Ceti `SSet.SymmetricMonoidal`, `SSet.CoCartesianTransport`,
-`SSet.SymmetricMonoidalFunctor`; Mathlib `SSet.hoFunctor` with its monoidal structure for cartesian products,
+`SSet.CoCartesianTransport.piFunctor`, `SSet.IsSegal.isCategoricalEquivalence_piFunctor`,
+`SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`, `SSet.SymmetricMonoidalFunctor`; Mathlib
+`SSet.hoFunctor` with its monoidal structure for cartesian products,
 `CategoryTheory.MonoidalCategory`, `CategoryTheory.SymmetricCategory`, `CategoryTheory.Functor.Braided`,
 `CategoryTheory.ExactPairing`.
 
@@ -1577,6 +1585,9 @@ Coincidences and deferrals:
   and colimits, as used by EnhancedDerivedSheaves §E0.8.
 - `SSet.SymmetricMonoidal`, `SSet.CoCartesianTransport`, `SSet.SymmetricMonoidalFunctor` and `SSet.InfinityOperad`:
   symmetric monoidal ∞-categories, coCartesian transports, symmetric monoidal functors and ∞-operads (§6.1).
+- `SSet.CoCartesianTransport.piFunctor`, `SSet.IsSegal.isCategoricalEquivalence_piFunctor` and
+  `SSet.QCat.IsCategoricalEquivalence.isEquivalence_mapHomotopyCategory`: the Segal map of a choice of transports, a
+  categorical equivalence under the Segal condition, and the equivalence of homotopy categories it induces (§6.1).
 - `TauCeti.Biequivalence`: biequivalences of bicategories (§7.1).
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
