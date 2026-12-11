@@ -1,4 +1,4 @@
-import TauCetiRoadmap.SatisfiabilityComplexity.Suggested
+import Mathlib
 
 /-!
 # NEXP is not contained in P/poly: target signatures
@@ -9,7 +9,23 @@ state the main separation target. The final theorem is open.
 
 namespace TauCetiRoadmap.NEXPNotSubsetPPoly
 
-open TauCetiRoadmap.SatisfiabilityComplexity
+/-! These interfaces follow `SatisfiabilityComplexity` 4.1–4.3. Roadmap modules cannot be
+imported; the corresponding declarations are copied verbatim so these target signatures elaborate.
+-/
+
+/-- Polynomial-time computability on Boolean strings. -/
+def IsPolyTime (f : List Bool → List Bool) : Prop :=
+  Nonempty (Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) id f)
+
+/-- A self-delimiting encoding of a Boolean string. -/
+def delim (s : List Bool) : List Bool := s.flatMap (fun b ↦ [true, b]) ++ [false]
+
+/-- Pair two Boolean strings. -/
+def pair (x w : List Bool) : List Bool := delim x ++ w
+
+/-- A language is in P when some polynomial-time function decides it. -/
+def InP (L : Language Bool) : Prop :=
+  ∃ f, IsPolyTime f ∧ ∀ x, x ∈ L ↔ f x = [true]
 
 /-- A circuit wire is an input, an earlier gate output, or a Boolean constant. -/
 inductive Wire (n : ℕ) where
@@ -45,7 +61,7 @@ def Gate.availableBefore {n : ℕ} (g : Gate n) (i : ℕ) : Prop :=
 
 /-- A circuit is well-formed if its gates refer only backward and its output exists. -/
 def Circuit.WellFormed {n : ℕ} (c : Circuit n) : Prop :=
-  (∀ i g, c.gates[i]? = some g → g.availableBefore i) ∧
+  (∀ i g, c.gates[i]? = some g → Gate.availableBefore g i) ∧
     (match c.output with | .gate i => i < c.gates.length | .input _ | .const _ => True)
 
 /-- Evaluate all gates in order. -/

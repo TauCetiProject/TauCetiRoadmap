@@ -71,7 +71,7 @@ No declaration stating the separation is to be treated as proved until its proof
 
 ## Scope and dependencies
 
-Use the language, polynomial-time, pairing, and reduction interfaces specified by `SatisfiabilityComplexity` §§4.1–4.3 rather than introducing duplicates. Use Mathlib's finite Boolean types, lists, polynomial evaluation, and Turing-machine interfaces where applicable.
+Use the language, polynomial-time, and pairing conventions specified by `SatisfiabilityComplexity` §§4.1–4.3. Since roadmap modules cannot be imported, copy any needed declarations verbatim into this roadmap's `Suggested.lean`. Use Mathlib's finite Boolean types, lists, polynomial evaluation, and Turing-machine interfaces where applicable.
 
 ## References
 
