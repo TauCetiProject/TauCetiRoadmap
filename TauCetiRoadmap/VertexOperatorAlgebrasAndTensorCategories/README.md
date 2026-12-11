@@ -1236,6 +1236,67 @@ SqSlashBridge.lean's sqRestrict_sqBlockSlash_eq_blockSlash and
 sqRestrict_blockSlash_mem_analyticBlocks. Full carrier comparisons and source
 native closure remain separate proof gates.
 
+5.3c Transport the repeated-eigenvalue trace-spanning and representation
+assembly on the actual complete family fixed in 5.3a. A family-size equality
+alone does not establish coverage; retain its class bijection and actual h_i.
+Within each common T-eigenvalue fibre prove h_j−h_i∈ℤ. Rebase a nonzero finite
+trace combination to the least integer offset, with proved lower-support
+vanishing, complete summability and shift identities. Extract its leading
+coefficient from the same analytic functions. Do not identify this rebase
+with a common evaluator chosen for every module outside that fibre.
+
+Identify the leading coefficients with the actual bottom A(V)-module traces.
+At the minimal offset the conformal weights are equal. Use finite-dimensional
+simple bottoms and non-isomorphy at equal h to construct a separating vector
+of V, with one nonzero bottom trace and all other bottom traces zero. Extend
+vanishing on natural square-homogeneous inputs to all states using 5.3b's
+finite decomposition. This proves fibre independence without injective
+T eigenvalues; then prove all-state trace independence by the finite
+T-eigenvalue separation argument. Integer-separated weights and dependent
+fixed-v characters remain allowed. Bottom simplicity and finite dimensionality
+are supplied theorems on these actual bottoms, not arbitrary carried data.
+
+Independently prove the finite analytic-block rank bound ≤|Φ|. At the cusp,
+compare the canonical block-relation quotient with A(V)/[A(V),A(V)] and
+symmetric functionals. Use Zhu semisimplicity and the complete abstract-simple
+realization/bottom correspondence for the actual |Φ| bound. Construct the
+finite relation module over ℂ[E₄,E₆] and transport a cusp-spanning family to
+an interior point via the proved specialization/Nakayama map. Prove that
+interior data determine the same analytic blocks using the actual differential
+relations and analytic uniqueness; evaluation at a point by itself is not
+injective. Preserve all quotient, coefficient-ring and normalization maps.
+
+Pass the bound through upper-half-plane and square-homogeneous restriction.
+Take the ambient space to be the image of the actual analytic-block space;
+do not enlarge it by arbitrary S-slashes and reuse the original rank bound.
+The independent trace blocks lie in this ambient, and 5.3b proves their
+S-slashes lie there. Rank ≤|Φ| now gives exact spanning coefficients for
+every S-slash, so the same trace family satisfies an actual analytic S law.
+This step uses complete function equality, not a numerical finite sample.
+
+Combine that S law with 5.1g's exact T law and the automorphy cocycle to prove
+existence of transformation matrices for every SL₂(ℤ) element. Use S,T monoid
+generation or prove the needed inverse law; do not assume matrix invertibility
+before independence. All-state independence gives uniqueness, hence
+ρ(1)=I and ρ(γδ)=ρ(γ)ρ(δ). Prove inverse matrices and the GL lift, with the
+same pinned M_i, h_i and F_i throughout. State the full covariance and exact
+T diagonal. This analytic representation alone does not supply finite image,
+unitarity, categorical fusion/Verlinde data or every axiomatic modular-data
+condition; each further comparison keeps its own explicit hypotheses.
+**Needs:** 3.3a/4.1's full family and bottom correspondence; 5.1h's complete
+analytic trace and shifts; 5.3b's internal decomposition and slash membership;
+simple-module trace separation, symmetric-quotient dimension, relation-module
+finite generation and interior analytic uniqueness.
+Source proof material: FibreIndependence.lean's
+fibreIndependent_of_bottomSeparation, CharIndependenceAMod.lean's
+exists_vector_trace_separating, ZhuBlockCount.lean's
+finiteDimensional_and_finrank_analyticBlocks_le_card_Φ, SqAmbientRank.lean's
+rank_map_sqRestrict_analyticBlocks_le, SlashAmbientObstruction.lean's
+slashSpannedAtS_of_sqRank_le, TraceSpanningS.lean's traceSpanning_of_S and
+BlockSpanning.lean's rho_unique/rhoOf_mul/modularRepOf. ZhuModularityFibre
+and the canonical pinned leaf compose these interfaces; their source native
+closure and canonical comparison proofs remain separate gates.
+
 5.4 Build the nonsemisimple rational-weight supplier used in 5.5. For a
 one-point block, construct its lowest q/log coefficient as a symmetric linear
 functional on a sufficiently high finite-dimensional A_n(V), with the central
