@@ -20,7 +20,7 @@ Layers 1 to 4 treat the definition, cohomology and Picard lattice. Layers 5 and 
 
 ## How to read the build
 
-[Suggested.lean](Suggested.lean) is the acceptance test for the headline theorems against the pinned APIs. It states field-extension invariance, projectivity over the ground field, the K3 property and Hilbert polynomial of a smooth quartic, the vanishing and Hodge theorems, Picard finite freeness, rank bounds, bounded rank descent, polarized automorphism finiteness, the universal finite-subgroup bound, the wild-prime bound, rank-22 Picard faithfulness and the vanishing of the higher cohomology of an ample line bundle, on native schemes, Proj of a graded quotient, line-bundle classes, invertible sheaves and automorphism groups. Its module docstring identifies the missing carriers for the remaining geometric headlines. The README specifies every target, interface law and Check on the full K3, cohomology and moduli objects.
+[Suggested.lean](Suggested.lean) is the acceptance test for the headline theorems against the pinned APIs. It states projectivity over the ground field, the K3 property and Hilbert polynomial of a smooth quartic, the vanishing and Hodge theorems, Picard finite freeness, rank bounds, bounded rank descent, polarized automorphism finiteness, the universal finite-subgroup bound, the wild-prime bound, rank-22 Picard faithfulness, Mukai's bound, tame M₂₃ containment and the vanishing of the higher cohomology of an ample line bundle, on native schemes, Proj of a graded quotient, line-bundle classes, invertible sheaves, automorphism groups, symplectic subgroups and the M₂₄ permutation model. Its module docstring identifies the missing carriers for the remaining geometric headlines. The README specifies every target, interface law and Check on the full K3, cohomology and moduli objects.
 
 Layer 1 fixes the native surface predicate and integer RR conventions. Layer 2 constructs its Picard-space instance and proves the positive-characteristic vanishing and lifting floor. Layer 3 transports the supplied complex cup lattice to integral geometric étale cohomology. Layer 4 builds the geometric lattice instance and proves rank/descent bounds using the supplied general odd-prime congruence theorem. Layer 5 defines actual symplectic and polarized stabilizers and tests full-group infinitude. Layer 6 starts with discriminants, height and genus-one rank comparisons, then supplies quotient, faithfulness and finite-subgroup bounds; the involution pencil follows the fixed-point table. Layers 7–8 construct the all-prime Hilbert atlas and separated polarized stacks, then prove smoothness on its stated open base and finite-field finiteness. Each layer uses its predecessors and the exact supplier contracts. A gap specifies a mathematical theorem supplied by its named owner; it adds no hypothesis to a K3 surface.
 
@@ -57,6 +57,8 @@ Here H¹ is native module-sheaf cohomology. Prove the following interface laws f
 
 *Needs:* Mathlib `AlgebraicGeometry.SmoothOfRelativeDimension`; Mathlib `AlgebraicGeometry.IsProper`; Mathlib `AlgebraicGeometry.GeometricallyIntegral`; Tau Ceti `AlgebraicGeometry.Scheme.relativeDifferentials`; AlgebraicVectorBundles L0C; SchemeAndStackFoundations §2.20.
 
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.IsK3`, `TauCeti.AlgebraicGeometry.isK3_iff`, `TauCeti.AlgebraicGeometry.not_isK3_of_isEmpty`, `TauCeti.AlgebraicGeometry.differentialForms`, `TauCeti.AlgebraicGeometry.differentialFormsZeroIso`, `TauCeti.AlgebraicGeometry.differentialFormsOneIso`, `TauCeti.AlgebraicGeometry.differentialFormsIsoDet`, `TauCeti.AlgebraicGeometry.isZero_differentialForms`, `TauCeti.AlgebraicGeometry.differentialFormsBaseChangeIso`.
+
 **Checks.**
 
 - For a rank-two cotangent frame e₁,e₂, exterior degrees zero and one have ranks 1 and 2; using global sections before taking the sheaf exterior power need not have these local ranks.
@@ -69,11 +71,13 @@ Here H¹ is native module-sheaf cohomology. Prove the following interface laws f
 
 ### 1.2 Isomorphisms and arbitrary field extension
 
-For every isomorphism over k the K3 predicate is invariant; for every extension K/k, IsK3(X_K/K) ↔ IsK3(X/k). These equivalences respect identity extensions and towers. The field-extension equivalence is `isK3_fieldExtension_iff`. (huybrechts, Chapter 17 §2.1, p.365; huybrechts lines 13964–13970).
+For every isomorphism over k the K3 predicate is invariant; for every extension K/k, IsK3(X_K/K) ↔ IsK3(X/k). These equivalences respect identity extensions and towers. (huybrechts, Chapter 17 §2.1, p.365; huybrechts lines 13964–13970).
 
 Descent and base change handle relative smoothness, properness, dimension and geometric integrality. Flat coherent base change handles H¹ and differentials. For a line bundle on a proper geometrically integral scheme, triviality is equivalent to nonzero global sections of it and its inverse; their nonzero product is a constant, so they trivialize it. Faithfulness detects the two nonzero spaces over k.
 
 *Needs:* §1.1; SchemeAndStackFoundations §0.11; SchemeAndStackFoundations §1.1; JacobianChallenge Layer C; AlgebraicVectorBundles L0C.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.isK3_fieldExtension_iff`, `TauCeti.AlgebraicGeometry.isK3_iff_of_isPullback`, `TauCeti.AlgebraicGeometry.IsK3.pullback_snd`, `TauCeti.AlgebraicGeometry.isK3_comp_iff`.
 
 **Checks.**
 
@@ -452,6 +456,8 @@ Prove the following interface laws:
 - Inverse pullback is multiplicative with the native automorphism composition.
 
 *Needs:* §1.2; §1.4; JacobianChallenge Layer C; AlgebraicVectorBundles L0C.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.symplecticAut`, `TauCeti.AlgebraicGeometry.differentialFormsRepresentation`, `TauCeti.AlgebraicGeometry.mem_symplecticAut_iff`, `TauCeti.AlgebraicGeometry.mem_symplecticAut_iff_inv`, `TauCeti.AlgebraicGeometry.IsK3.finrank_globalSections_differentialForms_two`, `TauCeti.AlgebraicGeometry.IsK3.mem_symplecticAut_iff_of_ne_zero`, `TauCeti.AlgebraicGeometry.IsK3.mapAut_pullback_mem_symplecticAut_iff`.
 
 **Checks.**
 
@@ -910,7 +916,7 @@ The tame trace formula and 6.2 give the character values. The trivial representa
 
 ### 6.10 The characteristic-zero sharp bound
 
-For K3 X over a characteristic-zero field and finite symplectic G≤Aut_k(X), G embeds in M₂₃ with at least 5 orbits on its induced 24-point action and in one of Mukai’s eleven maximal groups. In particular |G|≤960. (mukai, Theorems (0.3), (0.6), Example (0.4), pp.184–185; mukai lines 70, 76, 102; huybrechts lines 12268–12283).
+For K3 X over a characteristic-zero field and finite symplectic G≤Aut_k(X), G embeds in M₂₃ with at least 5 orbits on its induced 24-point action and in one of Mukai’s eleven maximal groups. In particular |G|≤960. (mukai, Theorems (0.3), (0.6), Example (0.4), pp.184–185; mukai lines 70, 76, 102; huybrechts lines 12268–12283). `IsK3.mukaiMathieuBound` states the containment with at least five orbits and |G|≤960 for a finite subgroup of Tau Ceti's `TauCeti.AlgebraicGeometry.symplecticAut`, with M₂₃ the stabilizer of the letter 0 in `TauCeti.Sporadic.M24`; membership in one of the eleven groups is not in the Lean statement.
 
 Spread the finite action and surface to a finitely generated characteristic-zero field and embed into C. Use the fixed-point and quotient-root configurations of §6.1–§6.2 to prove the Sylow 2-subgroup embedding: Mukai §6 first excludes the forbidden abelian and central-product configurations, then treats the order-128 central-involution action on its eight fixed points. This geometric deduction remains here; apply the finite-group (W)→(E) recognition contract only after establishing that embedding and the Mathieu representation with five invariants. The eleven groups have maximal order 960. Only containment and the bound are endpoints here, not the converse realization of every group.
 
@@ -924,7 +930,7 @@ Spread the finite action and surface to a finitely generated characteristic-zero
 
 ### 6.11 Tame groups and the exceptional branch
 
-For geometric K3 X/k in characteristic p>0 and finite tame symplectic G, there is an embedding G→M₂₃ and hence |G|≤10200960. If either X or the minimal resolution of X/G is not of Artin invariant 1, G lies in Mukai’s list and |G|≤960. In the exceptional branch retain M₂₃ containment; the exceptional candidate list is a necessary classification, with no assertion all candidates occur. The embeddings and bounds for k-subgroups over nonclosed fields follow after base change. (dolgachev-keum, Theorem 4.7, Theorem 5.2, Proposition 5.14, pp.19–22, 37; dolgachev-keum lines 785, 862, 1566).
+For geometric K3 X/k in characteristic p>0 and finite tame symplectic G, there is an embedding G→M₂₃ and hence |G|≤10200960. If either X or the minimal resolution of X/G is not of Artin invariant 1, G lies in Mukai’s list and |G|≤960. In the exceptional branch retain M₂₃ containment; the exceptional candidate list is a necessary classification, with no assertion all candidates occur. The embeddings and bounds for k-subgroups over nonclosed fields follow after base change. (dolgachev-keum, Theorem 4.7, Theorem 5.2, Proposition 5.14, pp.19–22, 37; dolgachev-keum lines 785, 862, 1566). `IsK3.tameMathieuEmbedding` states the embedding of the first sentence, with tame meaning that p does not divide |G|, on the same M₂₃ and symplectic subgroup.
 
 Outside the exceptional invariant-dimension 4 branch establish the Sylow 2-subgroup embedding by the tame local-stabilizer and fixed-point argument, then apply finite-group recognition with at least 5 invariants; the rational quaternion obstruction is replaced by the ℚ₂ obstruction when 2∣|G|. In the remaining branch the K3 calculations give the hypotheses EG1–EG4: Mathieu character over every ℚ_ℓ, invariant dimension 4, exceptional-root rank 20 and prime-to-p nonsquare determinant (dolgachev-keum lines 833–840). Prove the necessary group-list reduction of Theorem 5.2 using those data and the local stabilizers here, then consume only the abstract embeddings of Proposition 5.14. The 24-letter action, including the stabilized letter, is the action in the orbit statements.
 
@@ -1232,6 +1238,7 @@ The baseline is `2fd255d997f47c0b5d834ee416c7015d55444ce5`. Read declarations at
 - `TauCeti.AlgebraicGeometry.InvertibleSheaf`, in `TauCeti/AlgebraicGeometry/LineBundle/Basic.lean` (line 119), is the full subcategory of invertible module sheaves on X, and `TauCeti.AlgebraicGeometry.LineBundleClass.mk`, in `LineBundle/Class.lean` (line 58), sends an invertible sheaf to its class. The ample vanishing headline of §7.4 is stated on an invertible sheaf whose class is ample.
 - `HomogeneousIdeal.quotientGrading`, in `TauCeti/RingTheory/GradedAlgebra/Homogeneous/Quotient.lean`, grades the quotient of a graded ring by a homogeneous ideal; `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Quotient.lean` makes `Proj I.quotientGrading`, for a homogeneous ideal I of `R[X₀,…,Xₙ]`, a scheme over Spec R through `AlgebraicGeometry.Proj.toSpecCoeff` (the `Over` instance at line 47) and proves it proper (line 57). `AlgebraicGeometry.Proj.twistingSheaf`, in `TauCeti/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Basic.lean` (line 254), is O(n) for n∈ℤ, whose sections are local fractions r/s with deg r = deg s + n, so O(1) is the hyperplane class and not its inverse. The quartic headline of §1.6 is stated on these carriers.
 - `TauCeti.IntegralLattice`, `IntegralLattice.ofSubmodule` and `integralForm_cast`, in `TauCeti/LinearAlgebra/IntegralLattice/Basic.lean`, use a full finite ℤ-submodule of a rational vector space and an integral symmetric rational form. Nondegeneracy is a separate mixin. §4.2 supplies precisely the geometric instance.
+- `TauCeti.AlgebraicGeometry.symplecticAut`, in `TauCeti/AlgebraicGeometry/K3Surface/Symplectic.lean` at Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, is the subgroup of automorphisms of X over Spec k whose pullback fixes every global two-form, the kernel of the inverse-pullback representation on them. The headlines of §§6.10–6.11 are stated on it and on `TauCeti.Sporadic.M24` (From TauCetiRoadmap.SporadicOrders below).
 - `TauCeti.Model` and `TauCeti.Model.IsProper`, in `TauCeti/AlgebraicGeometry/Curves/StableReduction/Model/Basic.lean`, give a flat finitely presented DVR model with a specified generic-fibre isomorphism, and its separate properness predicate. Neither regularity, relative minimality nor smoothness of the generic fibre is a field of this carrier. The companion `TauCeti/AlgebraicGeometry/Curves/StableReduction/Model/BaseChange.lean` supplies `TauCeti.Model.baseChange` and `TauCeti.Model.baseChangeGenericFiberIso` for a `TauCeti.FiniteDVRExtension`; this is a finite DVR-extension API. NeronModelsAndSemistableAbelianVarietiesPartII §2.1 constructs the global-to-local adapter from a genus-one fibration to this carrier and compares it with this existing API; §6.0b consumes that adapter and does not construct it again.
 
 - `TauCeti.subsingleton_brauerGroup_of_finite`, in `TauCeti/Algebra/BrauerGroup/Trivial.lean`, proves `Subsingleton (BrauerGroup k)` for any finite field k, in the full Brauer carrier universes. Together with the following comparisons it gives H²_fppf(Spec k,G_m)=0 for finite k.
