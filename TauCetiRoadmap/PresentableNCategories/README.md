@@ -951,22 +951,45 @@ Layers 0–4.
 
 ### 6.1 Dualizable objects of a symmetric monoidal ∞-category
 
-In a symmetric monoidal ∞-category C (EnhancedDerivedSheaves §E5:abstract.1; Tau Ceti
-`SSet.SymmetricMonoidal`), call an object X dualizable if there are an object `X^∨` and a map
-`e : X^∨ ⊗ X → 1` that extend to a duality datum in the homotopy category: a map `c : 1 → X ⊗ X^∨` for which
-both triangle composites are homotopic to identities, that is, an exact pairing of X and `X^∨` in the symmetric
-monoidal homotopy category in the sense of Mathlib's `CategoryTheory.ExactPairing`, with coevaluation c and
-evaluation e (HA Definition 4.6.1.7, Lemma 4.6.1.6 and Remark 4.6.1.12, pp. 617–620). Prove that this holds if and
-only if, for every object A, `A ⊗ X^∨` with `id ⊗ e` is an exponential of A by X,
-`Map(D, A ⊗ X^∨) ≃ Map(D ⊗ X, A)` (HA Lemma 4.6.1.6); that the anima of duality data maps by a trivial fibration
-onto the core of the dualizable objects, so a dual is unique up to contractible choice (HA Lemma 4.6.1.10); that
-symmetric monoidal functors preserve dualizable objects and duals; and that the unit is dualizable and dualizable
-objects are closed under ⊗. This is the definition and its basic API only (Scope and ownership).
+Let C be a symmetric monoidal ∞-category, a coCartesian fibration `C^⊗ → N(Fin_*)` with the Segal condition
+(EnhancedDerivedSheaves §E5:abstract.1; Tau Ceti `SSet.SymmetricMonoidal`) whose fibre over `⟨1⟩` is C. Prove that
+the homotopy category hC (Mathlib `SSet.hoFunctor`) is a symmetric monoidal category (Mathlib
+`CategoryTheory.MonoidalCategory` and `CategoryTheory.SymmetricCategory`): its tensor product is induced by the
+coCartesian transport `C × C → C` along the active map `⟨2⟩ → ⟨1⟩` (Tau Ceti `SSet.CoCartesianTransport`), through
+`h(C × C) ≃ hC × hC`; its unit is the transport along `⟨0⟩ → ⟨1⟩` of an object of the fibre over `⟨0⟩`, which is
+contractible; its associator and unitors are the classes of the comparison equivalences between composites of
+transports along two factorizations of one map of `Fin_*`, and its symmetry is the class of the comparison between
+the transport along `⟨2⟩ → ⟨1⟩` and its composite with the transport along the swap of `⟨2⟩`, which lies over the
+same map (HA Remark 2.1.2.20, p. 183; Remark 4.1.1.12, p. 457). Prove that another choice of transports gives an
+isomorphic structure, through a symmetric
+monoidal structure on the identity functor of hC, and that a symmetric monoidal functor (Tau Ceti
+`SSet.SymmetricMonoidalFunctor`) induces on homotopy categories a braided monoidal functor (Mathlib
+`CategoryTheory.Functor.Braided`), compatibly with identities and composites.
+
+*Proof route.* Two transports along one edge of `N(Fin_*)` are related by an equivalence under the coCartesian
+edges that is unique up to homotopy, and a composite of transports is a transport along the composite edge; so the
+comparison isomorphisms in hC between composites of transports along one map of `Fin_*` are unique, and the
+pentagon, triangle and hexagon identities and the symmetry identity are equalities between such comparisons.
+The equivalence `h(C × C) ≃ hC × hC` holds because `SSet.hoFunctor` is monoidal for the cartesian products.
+
+Call an object X of C dualizable if there are an object `X^∨` and a map `e : X^∨ ⊗ X → 1` that extend to a duality
+datum in hC: a map `c : 1 → X ⊗ X^∨` for which both triangle composites are homotopic to identities, that is, an
+exact pairing of X and `X^∨` in the symmetric monoidal category hC in the sense of Mathlib's
+`CategoryTheory.ExactPairing`, with coevaluation c and evaluation e (HA Definition 4.6.1.7, Lemma 4.6.1.6 and
+Remark 4.6.1.12, pp. 617–620). Prove that this holds if and only if, for every object A, `A ⊗ X^∨` with `id ⊗ e`
+is an exponential of A by X, `Map(D, A ⊗ X^∨) ≃ Map(D ⊗ X, A)` (HA Lemma 4.6.1.6); that the anima of duality data
+maps by a trivial fibration onto the core of the dualizable objects, so a dual is unique up to contractible choice
+(HA Lemma 4.6.1.10); that symmetric monoidal functors preserve dualizable objects and duals; and that the unit is
+dualizable and dualizable objects are closed under ⊗. This is the definition and its basic API only (Scope and
+ownership).
 
 - If C is presentably symmetric monoidal with κ-compact unit, every dualizable object is κ-compact:
   `Map(X, −) ≃ Map(1, X^∨ ⊗ −)`.
 
-*Needs:* EnhancedDerivedSheaves §E5:abstract.1; Tau Ceti `SSet.SymmetricMonoidal`; Mathlib `CategoryTheory.ExactPairing`.
+*Needs:* EnhancedDerivedSheaves §E5:abstract.1; Tau Ceti `SSet.SymmetricMonoidal`, `SSet.CoCartesianTransport`,
+`SSet.SymmetricMonoidalFunctor`; Mathlib `SSet.hoFunctor` with its monoidal structure for cartesian products,
+`CategoryTheory.MonoidalCategory`, `CategoryTheory.SymmetricCategory`, `CategoryTheory.Functor.Braided`,
+`CategoryTheory.ExactPairing`.
 
 **Checks.**
 
@@ -1068,7 +1091,10 @@ commutative algebra of *PrL*).
 
 ### Dependencies
 
-Layers 0–5; EnhancedDerivedSheaves §§E5:abstract.1, E5:presentability.2, E5:presentability.4, E5:presentability.8; Mathlib `CategoryTheory.ExactPairing`.
+Layers 0–5; EnhancedDerivedSheaves §§E5:abstract.1, E5:presentability.2, E5:presentability.4, E5:presentability.8; Tau Ceti
+`SSet.SymmetricMonoidal`, `SSet.CoCartesianTransport`, `SSet.SymmetricMonoidalFunctor`; Mathlib `SSet.hoFunctor`,
+`CategoryTheory.MonoidalCategory`, `CategoryTheory.SymmetricCategory`, `CategoryTheory.Functor.Braided`,
+`CategoryTheory.ExactPairing`.
 
 ## Layer 7: Homotopy bicategories and adjoint 1-morphisms
 
@@ -1446,7 +1472,8 @@ This roadmap owns, for a fixed regular cardinal κ: κ-compactly generated ∞-c
 change of cardinal (Layer 0); Gabriel–Ulmer duality and limits and colimits in `Pr^L_κ` (Layer 1); the tensor
 product, internal Hom and self-membership of `Pr^L_κ` (Layer 2); algebras, modules and enrichment over a
 commutative algebra of `Pr^L_κ` (Layer 3); the module-category embedding (Layer 4); the tower `nPr` (Layer 5);
-dualizable objects of a symmetric monoidal ∞-category and the results of Layer 6; the homotopy bicategories of
+the symmetric monoidal homotopy category and the dualizable objects of a symmetric monoidal ∞-category, and the
+results of Layer 6; the homotopy bicategories of
 objects of `nPr` and the ambidexterity criterion (Layers 7–8); and the comparisons of Layer 9.
 
 Coincidences and deferrals:
@@ -1465,7 +1492,14 @@ Coincidences and deferrals:
   presentable stable ∞-categories and strongly continuous functors, and the equivalence of κ-compactness there with
   dualizability in `Pr^L_{κ,st}` (Gest Theorem 4.19 (i), due to Efimov and Ramzi), are not part of this roadmap;
   RefinedTraceMethods §4.1 develops dualizable presentable stable ∞-categories in the relative setting.
-- RationalAnalyticPrismatization §§0.1–0.4 restate results that the layers above prove in greater generality:
+  EnhancedDerivedSheaves §E5:abstract.4 (*stableMonoidal_homotopyCategory*) makes the homotopy category of a stable
+  ∞-category with a tensor product exact in each variable symmetric monoidal and compatible with the triangulation;
+  §6.1 above states the symmetric monoidal homotopy category of every symmetric monoidal ∞-category, without a
+  triangulation, and does not use the stable case.
+- RationalAnalyticPrismatization, in its Conventions and Layer 0, states or uses, for the uncountable cardinal κ that
+  roadmap fixes, results that the layers above prove for every regular κ, or for every uncountable κ where a section
+  says so; its §0.4 states for an arbitrary (∞, 3)-category the ambidexterity criterion that §8.2 proves for
+  objects of `nPr`, n ≥ 3:
 
 | RationalAnalyticPrismatization | Gest | Here | Relation |
 | --- | --- | --- | --- |
@@ -1474,7 +1508,7 @@ Coincidences and deferrals:
 | §0.1, `Pr^L_κ` κ-presentable and symmetric monoidal | Theorem 2.9, p. 19; Definition/Proposition 3.6, p. 25 | §§2.1–2.2 | the symmetric monoidal structure is Definition/Proposition 3.6 |
 | §0.1, `A ↦ Mod_A(C)`, right adjoint `End(1)` | Theorem 3.11, p. 27 | §4.1 | with "a morphism of `Pr^L_κ`" made precise |
 | §0.1, the tower and its embeddings | paragraph after Example 3.12, p. 27 | §§5.1–5.3 | with colimit preservation |
-| §0.1, law citing Example 3.12 | Example 3.12, p. 27 | §4.2 | the same statement |
+| §0.1, law citing Example 3.12 | Example 3.12, p. 27 | §4.2 | every regular κ |
 | §0.1, Checks | Remark 2.8, p. 18 | Checks of §§0.2, 4.1, 4.2 | the same checks |
 | §0.2, proof route through Lemma 6.3 | Lemma 6.3, p. 49 | §§6.2–6.3 | Lemma 6.3 is full faithfulness on dualizable objects; dualizability of module categories is §6.3 |
 | §0.4, ambidexterity criterion | Proposition 4.4, p. 31 | §8.2 | for objects of `nPr`, n ≥ 3 |
@@ -1505,11 +1539,14 @@ Coincidences and deferrals:
 **Roadmaps that state cases of these results.** Neither consumes this roadmap.
 
 - **RationalAnalyticPrismatization**, Layer 0, states for its uncountable κ the results it uses, and the sections
-  above prove them for every regular κ: its §0.1 (the ∞-category `Pr^L_κ`, Gabriel–Ulmer duality, the symmetric
+  above prove them for every regular κ, or for every uncountable κ where a section says so: its §0.1 (the
+  ∞-category `Pr^L_κ`, Gabriel–Ulmer duality, the symmetric
   monoidal structure, `A ↦ Mod_A(C)`, the tower and the ∞-category `StRing`) is Layers 0–5, `StRing` being the
   colimit of §5.3, whose name and further theory are that roadmap's; the proof route of its §0.2 uses the full
   faithfulness of Gest Lemma 6.3 and the dualizability of module categories, which are §§6.2 and 6.3; the adjoints of
-  its §0.3 are those of §7.4; the ambidexterity criterion of its §0.4 is §8.2. Its Stefanich rings, Gestalten and
+  its §0.3 are those of §7.4; its §0.4 states the ambidexterity criterion for an arbitrary (∞, 3)-category, and
+  §8.2 proves it for objects of `nPr`, n ≥ 3, the case to which its proof route applies it. Its Stefanich rings,
+  Gestalten and
   their n-affine, n-prim and n-proper maps rest on the colimit of §5.3, on §§6.2–6.3 for the full faithfulness of
   `CAlg(A_n) → CAlg(A_{n+1})`, and on Layers 7–8 for adjoints and ambidexterity.
 - **AnalyticStacks**, §§7.2–7.3, states for its fixed κ the cases it uses, and the sections above prove them:
@@ -1525,6 +1562,9 @@ Coincidences and deferrals:
   `CategoryTheory.Bicategory.Adjunction.comp`) and `CategoryTheory.Pseudofunctor.mapAdjunction`: the carriers of
   Layers 7–8, in Mathlib's diagrammatic composition order (Conventions).
 - `SSet.QCat.bicategory`: the homotopy bicategory of quasicategories, compared with `h₂^κ(1Pr)` in §7.4.
+- `SSet.hoFunctor`, monoidal for the cartesian products, so that `h(C × C) ≃ hC × hC`, and
+  `CategoryTheory.MonoidalCategory`, `CategoryTheory.SymmetricCategory` and `CategoryTheory.Functor.Braided`: the
+  symmetric monoidal homotopy category of §6.1 and the functors induced on it.
 - `CategoryTheory.ExactPairing`: exact pairings in a monoidal category, the duality data of §6.1 read in the
   homotopy category.
 - `Cardinal.IsRegular` and `Cardinal.univ`: regular cardinals and the cardinal of a universe (§9.2).
@@ -1535,7 +1575,8 @@ Coincidences and deferrals:
 - `SSet.IsLocallySmall`, `SSet.IsCardinalFiltered`, `SSet.HasCardinalFilteredColimits`,
   `SSet.PreservesCardinalFilteredColimits`, `SSet.HasColimitsOfSize`: local smallness, κ-filtered simplicial sets
   and colimits, as used by EnhancedDerivedSheaves §E0.8.
-- `SSet.SymmetricMonoidal` and `SSet.InfinityOperad`: symmetric monoidal ∞-categories and ∞-operads (§6.1).
+- `SSet.SymmetricMonoidal`, `SSet.CoCartesianTransport`, `SSet.SymmetricMonoidalFunctor` and `SSet.InfinityOperad`:
+  symmetric monoidal ∞-categories, coCartesian transports, symmetric monoidal functors and ∞-operads (§6.1).
 - `TauCeti.Biequivalence`: biequivalences of bicategories (§7.1).
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
