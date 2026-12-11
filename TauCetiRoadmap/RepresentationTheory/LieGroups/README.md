@@ -491,7 +491,7 @@ finite-dimensional real Lie groups is smooth, so "Lie group homomorphism" may be
 
 Construct the smooth identification of `SU(2) = Matrix.specialUnitaryGroup (Fin 2) ℂ` with the unit
 sphere `S³ ⊂ ℂ²` given by the first column `(a, b)`, with inverse `(a, b) ↦ [[a, −b̄], [b, ā]]`,
-together with the determinant, unitarity and inverse laws, and prove `simplyConnectedSpace_SU2`:
+together with the determinant, unitarity and inverse laws, and prove that
 `SU(2)`, with its subspace topology from the matrices, is simply connected. Simple connectedness of
 `S³` is Tau Ceti's `TauCeti.simplyConnectedSpace_sphere` (spheres in a real normed space of rank
 greater than two); the unit quaternions give a second route
@@ -502,6 +502,8 @@ torus or Weyl structure.
 (Hall, Chs. 2–5, where `SU(2)` and `SO(3)` are the running example.)
 *Needs:* §§2.2–2.3 for the smooth structure; Mathlib `Matrix.specialUnitaryGroup`, `Metric.sphere`,
 `SimplyConnectedSpace`; Tau Ceti `TauCeti.simplyConnectedSpace_sphere`.
+
+*In Tau Ceti:* `Matrix.instSimplyConnectedSpaceSpecialUnitaryGroupFinTwoComplex`.
 
 **Checks.**
 - `[[a, −b̄], [b, ā]]` has determinant `|a|² + |b|²` and is unitary exactly when `|a|² + |b|² = 1`;
