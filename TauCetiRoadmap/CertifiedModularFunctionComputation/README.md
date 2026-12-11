@@ -1373,10 +1373,14 @@ injectivity/enclosure conclusions of §§3.1–3.3, so there is no reverse proof
 The affine transport §3.5 uses the exact key/free embedding of VectorValuedModularFunctions §2.2, plus the original analytic and minor hypotheses. It supplies actual-object error inputs to FiniteLinearConstraintCertificates; it has no reverse dependency on a parameter box. Layer 4 consumes exact formal/analytic identities and all-index algebraic proofs, not finite candidate survival. Its scalar §4.6 commentary consumes ComputationalNumberTheory §§3.1, 3.3a → holomorphic integral lattice/pivot criterion → independently qualified discriminant and signed-gauge transport. There is no reverse dependency on FiniteLinearConstraintCertificates.
 
 The optional ordinary-module coefficient instance has the forward edge
-`VertexOperatorAlgebrasAndTensorCategories §1.1/§5.1 trace and explicit growth
-inputs → §4.2 same-object coefficient transport`. It is not an input to
-Layers1–3 or a new growth theorem in this roadmap. No reverse edge to the
-VOA finite-generation theory or to finite candidate enumeration is introduced.
+`VertexOperatorAlgebrasAndTensorCategories §1.1/§5.1 trace + (explicit growth
+inputs, or the explicit dimension comparison and §4.2's independent all-index
+counting bound) → §4.2 radius majorants and same-object coefficient transport`.
+It is not an input to Layers 1–3 or a new module-theoretic growth theorem in
+this roadmap. The counting bound is owned here; the open VOA §5.1e adapter
+takes it as an independent arithmetic premise and does not consume this
+roadmap. No reverse edge to the VOA finite-generation theory or to finite
+candidate enumeration is introduced.
 
 PrincipalPartsOfVectorValuedModularForms supplies existence or dimension lower bounds only under its independently established hypotheses. It is not a prerequisite for this injectivity theorem. FiniteLinearConstraintCertificates is a downstream consumer of proved outward coefficient constraints and an independently bounded domain; a collocation certificate alone does not establish boundedness of a relaxed polyhedron. Generic DFT, geometric estimates, matrix inversion, integer enumeration and modular-group representations retain their existing owners.
 
