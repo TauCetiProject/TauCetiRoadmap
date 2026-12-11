@@ -1614,6 +1614,91 @@ inputs. The general logarithmic endpoint of Layers 7–9 is unchanged.
 8.3 Construct products for every z≠0, parallel transport, homotopy
 invariance and natural associativity/swap isomorphisms.
 
+8.3a Construct and compare the actual P(z)-parallel-transport functors,
+using 7.1b's full logarithmic correspondence and actual representing
+products, not just a point-evaluation identity. Fix the stated full module
+subcategory and products U_z=X⊠_(P(z))Y for every z≠0, with their universal
+maps i_z:X⊗Y→completion(U_z). Retain the matching generalized-weight,
+truncation and grading hypotheses. For γ:z₁→z₂ in ℂ× choose the target
+branch ell₂ with exp(ell₂)=z₂, and lift γ backwards from ell₂ to determine
+ell_γ at z₁. This endpoint-anchored convention fixes the transport direction.
+Let Y₂ be the full logarithmic intertwiner corresponding to i_(z₂).
+Construct I_γ(u⊗v)=Y₂(u,exp(ell_γ))v by the finite generalized-weight
+point evaluation, and prove it is a P(z₁)-intertwining map in the specified
+subcategory. Obtain the unique actual all-mode map
+
+`T_γ:U_(z₁)→U_(z₂)`, with `completion(T_γ)∘i_(z₁)=I_γ`,
+
+from the P(z₁) universal property. Prove the componentwise extension of
+T_γ to completions and the displayed equality; a linear map on the full
+completion alone is not the required module morphism. Universal factors
+must be in the actual target category and preserve its auxiliary grading.
+
+Prove identity, reversed-path inverse, and concatenation with their branch
+conventions: if γ₁:z₁→z₂ and γ₂:z₂→z₃, then
+T_(γ₁ followed by γ₂)=T_(γ₂)∘T_(γ₁). Prove fixed-endpoint homotopic paths
+give equal maps by their equal lifted endpoint values and universal-map
+extensionality. Do not identify arbitrary paths with the same endpoints.
+For all-mode maps f:X→X′ and g:Y→Y′ prove
+
+`(f⊠_(P(z₂))g)∘T_γ = T′_γ∘(f⊠_(P(z₁))g)`.
+
+Establish the actual P(z)-bifunctor maps and their completion formulas
+first. After matching the source/canonical categories, construct the
+comparison isomorphisms E(U_z)≅E(X)⊠_(P(z))E(Y) from the same universal
+intertwiners and prove they commute with T_γ for every path. Equality of
+point-evaluation coefficients is not this natural category comparison.
+
+Use the source-qualified branch shift on each actual generalized block:
+with E_N(s)=exp(sL(0)),
+
+`I_(ell+s)(u,v)=completion(E_(U_z)(s)) I_ell(E_X(−s)u,E_Y(−s)v)`.
+
+For a vector of generalized weight α with (L(0)−α)^m x=0, construct
+E_N(s)x=exp(sα)Σ_(j<m) s^j(L(0)−α)^j x/j! and compare the finite-support
+assembly with the canonical completed evaluation. No diagonalizability,
+uniform nilpotence bound on the whole module, or C₂ premise is added to
+this block calculation. The source's finite weight pieces and global
+lower bound remain explicit in its matched subcategory; the canonical
+per-coset category retains its separate closure/correspondence suppliers.
+For a loop of counterclockwise winding n, this endpoint-anchored lift has
+ell_γ−ell₂=−2πin. Retain that sign and all nilpotent terms in the induced
+monodromy. A loop need not act trivially, even when its endpoints coincide.
+
+Use these same actual transport maps, tensor maps and normalized analytic
+associators to compare the fixed-z monoidal structure with the vertex
+P(z) structure. For braiding at z=1, keep HLZ's commutativity map from
+X⊠_(P(1))Y to Y⊠_(P(−1))X and its subsequent transport along the specified
+upper-half-plane path −1→1. For associativity, move the parameters into
+|ζ₁|>|ζ₂|>|ζ₁−ζ₂|>0, apply 8.2's same geometric associator, and transport
+back with the specified cut-plane branch choices; for the fixed-z endpoint
+use the positive-real paths of HLZ §12.2. Prove independence of
+admissible auxiliary points/paths through analytic continuation and the
+already specified uniqueness, not by arbitrary equality of endpoint maps.
+The nested tensor element at z₁=z₂=1 need not exist in the completion;
+prove object-map comparisons on valid evaluation regions and separating
+functionals instead. Keep both associator directions explicit.
+
+For completed product/iterate scaling, cancel the intermediate conformal
+exponentials componentwise before scalar summation. Prove the required
+absolute convergence/HasSum separately before interpreting that identity
+as equality of analytic blocks. A pointwise equality of total tsums does
+not establish this convergence or the associator. Pentagon, triangle and
+both hexagons retain Layer 9's full analytic hypotheses and proof targets.
+
+Source: HLZ VIII 1110.1931v1 §12.2, pp. 13–16, Remark 12.11 and the
+path-composition/homotopy argument in Theorem 12.15's proof; keep
+Assumptions 10.1/12.1/12.2 as specified in 8.2 and 9.1 for the coherence
+endpoint. Maintained LogTensorPzPointTransport and PointScaling supply
+the actual finite-block L(0) identities; LogAssocCompletedScaling supplies
+componentwise intermediate cancellation, not a path-indexed tensor map.
+**Needs:** 1.2–1.4's exact generalized categories/closures and restricted
+pairings; 1.7/7.1b's full P(z) correspondence; 7.2–7.3's actual product
+existence for the stated specialization; 8.1–8.2's analytic/uniqueness
+suppliers for associator compatibility; canonical paths, logarithm lifts
+and natural module maps. This is the transport interface of 8.3, not a
+new general tensor-category or covering-space owner.
+
 ## Layer 9: HLZ braided coherence
 
 **Needs:** Actual products, module categories and Layer 8 analytic suppliers;
@@ -2506,6 +2591,14 @@ norm-fiber bounds, faithfulness and normalized fiber edges are their
 explicit additional inputs. Canonical comparisons and the same associator
 must be retained throughout. Monoidal packaging is downstream of those
 identities, while both hexagons remain the independent braided target.
+
+For 8.3a, read TensorCategories/Modules/LogTensorPzPointTransport and
+LogTensorPzPointScaling, and TensorCategories/Huang/LogAssocCompletedScaling
+at the maintained pin. Their completionL0exp, evaluatePoint_shift_transport
+and completed product/iterate scaling identities retain every finite Jordan
+contribution. They do not construct path-indexed P(z)-tensor morphisms or
+prove summability of the scalar tsums. The canonical universal-property,
+path-lift and analytic comparisons remain separate obligations.
 
 ## References
 
