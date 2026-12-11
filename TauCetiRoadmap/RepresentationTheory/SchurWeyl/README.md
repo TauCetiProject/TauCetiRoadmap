@@ -444,14 +444,14 @@ normalisation use them.
 
 ### 7.1 Skew tableaux, jeu de taquin and Knuth equivalence
 
-For diagrams `inner ≤ outer` define `skewCells inner outer = outer.cells \ inner.cells` and the
-carrier `SkewSemistandardYoungTableau inner outer` (entries vanish outside the skew cells, weakly
-increase along rows, strictly increase down columns), with content `skewContent` counting entries
-exactly as `SemistandardYoungTableau.content` does. Build bounded skew tableaux with entries below
+For diagrams `inner ≤ outer` define the skew cells `outer.cells \ inner.cells` and the semistandard
+skew tableaux of shape `outer/inner` (entries vanish outside the skew cells, weakly increase along
+rows, strictly increase down columns), with a content counting entries exactly as
+`SemistandardYoungTableau.content` does. Build bounded skew tableaux with entries below
 `d`, their `Finite` instances, entry extensionality, restriction and weight API, and the skew Schur
 polynomial as the tableau sum over any commutative semiring; prove it equals
 `TauCeti.diagramSchurPoly` on straight shapes and its stability under setting the last variable to
-zero. Build standard skew tableaux (entries bijective onto `Fin (#skewCells)`), transposes, and the
+zero. Build standard skew tableaux (entries bijective onto `Fin k` for `k` skew cells), transposes, and the
 inverse conversions between straight skew tableaux and `TauCeti.BoundedSSYT`, between standard
 straight skew tableaux and `TauCeti.StandardYoungTableau`, and between straight bounded tableaux
 and row lists with `List.IsTableauRows`, preserving shape, entries, content and insertion. Define
@@ -467,7 +467,9 @@ Tableaux*, §§1.1–1.2, 2.1, 3.1–3.2, Appendix A.1; Haiman's Math 249 notes,
 *Needs:* Tau Ceti `TauCeti.BoundedSSYT`, `TauCeti.StandardYoungTableau`, `TauCeti.rowInsert`,
 `TauCeti.rowInsertEquiv`, `List.IsTableauRows`; Mathlib `SemistandardYoungTableau`, `YoungDiagram`.
 
-- `skewContent` of a straight tableau agrees with the native content under the conversion.
+*In Tau Ceti:* `TauCeti.SkewSemistandardYoungTableau`, `TauCeti.SkewSemistandardYoungTableau.content`, `TauCeti.SkewSemistandardYoungTableau.content_botEquiv`.
+
+- The content of a straight skew tableau agrees with the native content under the conversion.
 - Rectification of a skew tableau is independent of the order of inward slides, and two skew
   tableaux are Knuth equivalent iff their rectifications agree.
 
@@ -484,10 +486,11 @@ Tableaux*, §§1.1–1.2, 2.1, 3.1–3.2, Appendix A.1; Haiman's Math 249 notes,
 
 ### 7.2 Littlewood–Richardson, evacuation and RSK
 
-Define `skewReadingCells` (rows top to bottom, each right to left), `IsBallotWord` (every prefix
-has at least as many `k` as `k+1`, zero-indexed) and `LRTableau inner outer content`, the skew
-semistandard tableaux with `content.rowLen k` letters `k` and ballot reading word; set
-`lrCoefficient μ ν κ = Nat.card (LRTableau μ κ ν)` and give the `Finite` instance. Prove the
+Define the reading word of a skew tableau (rows top to bottom, each right to left), the ballot
+condition on words (every prefix has at least as many `k` as `k+1`, zero-indexed) and the
+Littlewood–Richardson tableaux of shape `outer/inner` and content `content`, the skew semistandard
+tableaux with `content.rowLen k` letters `k` and ballot reading word; let `c^κ_(μ,ν)` be the number
+of those of shape `κ/μ` and content `ν`, and give the `Finite` instance. Prove the
 Fin-alphabet comparison `TauCeti.schurPoly (Fin d) R μ = TauCeti.diagramSchurPoly d R (YoungDiagram.ofPartition μ)`
 from `TauCeti.schurPoly_eq_rename` and symmetry, which carries each statement between the two
 indexings. Prove the tableau-product bijection: pairs of straight bounded tableaux of shapes `μ` and `ν` correspond to
@@ -495,8 +498,8 @@ pairs (straight bounded tableau of shape `κ`, Littlewood–Richardson tableau o
 content `ν`) summed over `κ` of size `|μ| + |ν|`, with weights adding, using insertion,
 rectification and dual equivalence. Summing weights gives `littlewoodRichardson`:
 `s_μ s_ν = ∑_κ c^κ_(μ,ν) s_κ` in every finite alphabet over every commutative semiring, with the
-shapes of more than `d` rows contributing zero, and its diagram-indexed form
-`diagramLittlewoodRichardson`; prove `c^κ_(μ,ν) = 0` unless `μ ≤ κ`, the symmetry
+shapes of more than `d` rows contributing zero, and its form on the diagram-indexed Schur
+polynomials; prove `c^κ_(μ,ν) = 0` unless `μ ≤ κ`, the symmetry
 `c^κ_(μ,ν) = c^κ_(ν,μ)`, compatibility with setting the last variable to zero, and the strip
 specialisations: `ν = (r)` is the native horizontal Pieri `TauCeti.hsymm_mul_schurPoly`, and
 `ν = (1^r)` is vertical Pieri, because `r` distinct letters with a ballot word force the reading
@@ -520,8 +523,10 @@ onto pairs of standard tableaux of a common shape, whose cardinality identity is
 §A1.2). *Needs:* §7.1; Tau Ceti `TauCeti.schurPoly`, `TauCeti.diagramSchurPoly`,
 `TauCeti.hsymm_mul_schurPoly`, `TauCeti.rowInsert`, `TauCeti.rowInsertEquiv`, `TauCeti.sum_sq_standardCount`.
 
+*In Tau Ceti:* `TauCeti.SkewSemistandardYoungTableau.readingWord`, `List.IsLatticeWord`, `TauCeti.LRTableau`, `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`.
+
 - `littlewoodRichardson`: `s_μ s_ν = ∑_(κ ⊢ n+m) c^κ_(μ,ν) s_κ` in `MvPolynomial σ R`.
-- `diagramLittlewoodRichardson`: the same on diagram-indexed Schur polynomials in `d` variables.
+- The same on diagram-indexed Schur polynomials in `d` variables.
 - The vertical Pieri rule `s_μ e_r = ∑ s_κ` over `κ/μ` a vertical strip of size `r`, `r = 0`
   included.
 

@@ -25,8 +25,8 @@ theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together wi
 definitions those statements need.
 
 Stated here: the Specht sign-transpose isomorphism `S^λ ⊗ sgn ≅ S^{λᵗ}` with its character form and
-the Specht self-duality and the induced and Kronecker transpose comparisons (Layer 4); the Littlewood–Richardson rule with the coefficient defined by
-ballot tableaux and its form in the stable ring `Λ_R` (§7.10), the finite Frobenius power-sum/Schur formulas in both directions and the cycle-type formula,
+the Specht self-duality and the induced and Kronecker transpose comparisons (Layer 4); the Littlewood–Richardson rule in every finite alphabet with the
+coefficient counted by Tau Ceti's Littlewood–Richardson tableaux and its form in the stable ring `Λ_R` (§7.10), the finite Frobenius power-sum/Schur formulas in both directions and the cycle-type formula,
 the character-side Murnaghan–Nakayama rule, the Hall form on the finite-variable
 symmetric polynomials with its power-sum normalisation and the isometry property of the native
 Frobenius characteristic, the integral matrix Newton recurrence and the finite power-sum basis
@@ -48,6 +48,12 @@ matrices, the centralizer of a matrix with invertible discriminant and the trace
 action on `𝔰𝔩_n`, the invariants of quiver representations by traces (Le Bruyn–Procesi) and by
 characteristic coefficients (Donkin) of oriented cycles, the matrix semi-invariants as
 determinants, and the matrix invariants of the orthogonal and symplectic groups (Layer 10).
+
+The skew tableaux, their reading word, the ballot condition and the Littlewood–Richardson tableaux
+of §§7.1–7.2, and the rule on the diagram-indexed Schur polynomials in `d` variables, are not
+restated: the pinned Tau Ceti defines them (`TauCeti.SkewSemistandardYoungTableau`,
+`TauCeti.SkewSemistandardYoungTableau.readingWord`, `List.IsLatticeWord`, `TauCeti.LRTableau`) and
+proves the rule (`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`).
 
 The stable ring `Λ_R` of §7.5 with its Hall form, `ω` and free elementary generators, the stable
 Frobenius characteristic of §7.6 and the RSK equivalence for permutations of §7.2 are not
@@ -145,67 +151,17 @@ theorem nonempty_kronecker_single_transpose_iso {n : ℕ} (lam mu : n.Partition)
 
 /-! ## Layer 7: Littlewood–Richardson, Murnaghan–Nakayama and the Hall form -/
 
-/-- The cells of the skew shape `outer / inner`. -/
-def skewCells (inner outer : YoungDiagram) : Finset (ℕ × ℕ) := outer.cells \ inner.cells
-
-/-- The Littlewood–Richardson reading order of the skew cells: rows from the top down, each row from
-right to left. -/
-noncomputable def skewReadingCells (inner outer : YoungDiagram) : List (ℕ × ℕ) :=
-  (skewCells inner outer).toList.mergeSort fun p q =>
-    decide (p.1 < q.1 ∨ (p.1 = q.1 ∧ q.2 ≤ p.2))
-
-/-- **The ballot (lattice-word) condition** on a word in the letters `0, 1, 2, …`: every prefix
-contains at least as many letters `k` as letters `k + 1`. -/
-def IsBallotWord (w : List ℕ) : Prop :=
-  ∀ t k : ℕ, ((w.take t).count (k + 1)) ≤ ((w.take t).count k)
-
-/-- **A semistandard skew tableau** of shape `outer / inner`: an entry function on the cells of the
-plane that vanishes outside the skew cells, weakly increases along rows and strictly increases down
-columns of the skew shape. -/
-structure SkewSemistandardYoungTableau (inner outer : YoungDiagram) where
-  inner_le_outer : inner ≤ outer
-  entry : ℕ × ℕ → ℕ
-  zero_outside : ∀ p, p ∉ skewCells inner outer → entry p = 0
-  row_weak : ∀ p ∈ skewCells inner outer, ∀ q ∈ skewCells inner outer,
-    p.1 = q.1 → p.2 < q.2 → entry p ≤ entry q
-  col_strict : ∀ p ∈ skewCells inner outer, ∀ q ∈ skewCells inner outer,
-    p.2 = q.2 → p.1 < q.1 → entry p < entry q
-
-/-- The content of a skew tableau: the number of skew cells carrying each letter. -/
-noncomputable def skewContent {inner outer : YoungDiagram}
-    (T : SkewSemistandardYoungTableau inner outer) : ℕ →₀ ℕ :=
-  ((skewCells inner outer).val.map T.entry).toFinsupp
-
-/-- **Littlewood–Richardson tableaux** of shape `outer / inner` and content `content`: the skew
-semistandard tableaux whose letter `k` occurs `content.rowLen k` times and whose reading word is a
-ballot word. -/
-abbrev LRTableau (inner outer content : YoungDiagram) :=
-  {T : SkewSemistandardYoungTableau inner outer //
-    (∀ k, skewContent T k = content.rowLen k) ∧
-      IsBallotWord ((skewReadingCells inner outer).map T.entry)}
-
-/-- **The Littlewood–Richardson coefficient** `c^κ_{μ,ν}`, the number of Littlewood–Richardson
-tableaux of shape `κ / μ` and content `ν`. -/
-noncomputable def lrCoefficient (μ ν κ : YoungDiagram) : ℕ :=
-  Nat.card (LRTableau μ κ ν)
-
 /-- **The Littlewood–Richardson rule** `s_μ · s_ν = ∑_κ c^κ_{μ,ν} s_κ`, in every finite alphabet and
-over every commutative semiring (Macdonald I.9, (9.2); Fulton, *Young Tableaux*, §5.1,
+over every commutative semiring, where `c^κ_{μ,ν}` is the number of Tau Ceti's Littlewood–Richardson
+tableaux of shape `κ / μ` and content `ν` (Macdonald I.9, (9.2); Fulton, *Young Tableaux*, §5.1,
 Corollary 2). -/
 theorem littlewoodRichardson (σ R : Type*) [Fintype σ] [CommSemiring R]
     {n m : ℕ} (μ : n.Partition) (ν : m.Partition) :
     TauCeti.schurPoly σ R μ * TauCeti.schurPoly σ R ν =
       ∑ κ : (n + m).Partition,
-        (lrCoefficient (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (YoungDiagram.ofPartition κ) : R) •
+        Nat.card (TauCeti.LRTableau (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition κ)
+            (YoungDiagram.ofPartition ν)) •
           TauCeti.schurPoly σ R κ := by sorry
-
-/-- The Littlewood–Richardson rule on the diagram-indexed Schur polynomials. -/
-theorem diagramLittlewoodRichardson (d : ℕ) (R : Type*) [CommSemiring R]
-    (μ ν : YoungDiagram) :
-    TauCeti.diagramSchurPoly d R μ * TauCeti.diagramSchurPoly d R ν =
-      ∑ κ : (μ.card + ν.card).Partition,
-        (lrCoefficient μ ν (YoungDiagram.ofPartition κ) : R) •
-          TauCeti.diagramSchurPoly d R (YoungDiagram.ofPartition κ) := by sorry
 
 /-- The integral finite Frobenius formula: a power-sum product expands in Schur polynomials
 with the integer Specht character values as coefficients, over every commutative ring and
