@@ -1481,8 +1481,8 @@ The layer is about elliptic curves and says so in its hypotheses.
 #### Dependencies
 
 Layer 4's local minimality and `localMinimalDiscriminant`; Mathlib's
-`IsDedekindDomain.HeightOneSpectrum` and `ClassGroup`. Layers 1–3 are not inputs, and the converse
-construction of a global equation is a later application in §Layer 4.5b.
+`IsDedekindDomain.HeightOneSpectrum` and `ClassGroup`. Layers 1–3 are not inputs, and this layer is
+used by §Layer 4.5b for the converse construction of a global equation.
 
 ### Layer 4.5b: global equation construction over a number field
 

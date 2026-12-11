@@ -491,12 +491,9 @@ reach: 1.1, the isometry of the unitary extension, OperatorTheory/UnboundedOpera
 the boundary conditions of its §4.5) and Layer 1, §1.7; Tau Ceti
 `MeasureTheory.Measure.ext_of_resolventTransform`.
 
-### 1.3 Discrete terms, the Abel transform and the Paley–Wiener theorem
+### 1.3 The Abel transform and the Paley–Wiener theorem
 
-Sources: Klimyk–Vilenkin (EMS 59) Part II, Ch. 5, §2.4, p. 233 (the poles of `c(−λ)⁻¹` and the
-added summands, without their coefficients); Heckman–Schlichtkrull Part II, Lecture 8,
-Example 8.3 (8.23)–(8.24), pp. 181–182 (the residue terms for the hyperboloids `X_{p,q}`);
-Heckman–Schlichtkrull Part I §5.4, Theorem 5.4.2 and Proposition 5.4.3, pp. 83–84 (the spherical
+Sources: Heckman–Schlichtkrull Part I §5.4, Theorem 5.4.2 and Proposition 5.4.3, pp. 83–84 (the spherical
 transform through the Abel transform), and §5.5, Theorem 5.5.4, p. 86, and Corollary 5.5.6,
 p. 88 (the Euclidean Paley–Wiener theorem, and the Paley–Wiener theorem for the spherical
 transforms of type `χ_l` on Hermitian symmetric spaces, whose radial parts are Jacobi
@@ -508,12 +505,6 @@ Klimyk–Vilenkin, p. 234, without theorem numbers. The statement is carried by 
 below.
 
 Prove:
-- **Discrete terms** (`jacobiTransform_inversion_discrete`): for real `α > −1` and
-  `|β| > α + 1`, with `λ_j = i(|β| − α − 1 − 2j)` for the `j ∈ ℕ` with `|β| − α − 1 − 2j > 0` and
-  `d(λ_j) = (∫₀^∞ φ_{λ_j}² Δ dt)⁻¹`, every smooth even compactly supported `f` satisfies
-  `f(t) = (2π)⁻¹ ∫₀^∞ f̃(λ) φ_λ(t) |c(λ)|⁻² dλ + Σ_j d(λ_j) f̃(λ_j) φ_{λ_j}(t)` for real `t`;
-- the `λ_j` are the poles of `c(−λ)⁻¹` in `Im λ > 0`, they are simple, `φ_{λ_j} ∈ L²(Δ dt)`,
-  `d(λ_j) = −i Res_{μ=λ_j} (c(μ) c(−μ))⁻¹ > 0`, and the matching Plancherel formula holds;
 - **The Abel transform of the Jacobi analysis**: for real `α ≥ β ≥ −1/2` there is a linear map
   `𝒜_{α,β}` with `f̃(λ) = ∫_ℝ (𝒜_{α,β} f)(s) e^{iλs} ds`, which maps the smooth even functions
   supported in `[−R, R]` bijectively onto themselves. For `α > β > −1/2` the Laplace
@@ -528,10 +519,6 @@ Prove:
 - **The Paley–Wiener theorem** (`jacobiTransform_paley_wiener`): for real `α ≥ β ≥ −1/2` and
   real `R`, the Jacobi transform maps the smooth even functions supported in `[−R, R]` onto the
   even entire functions `g` with `(1 + |λ|)^N |g(λ)| ≤ C_N e^{R |Im λ|}` for every `N`.
-
-Proof route: in the contour shift of 1.2 the poles `λ_j` are crossed and contribute their residues
-`d(λ_j) = −i Res (c(μ) c(−μ))⁻¹`; the identification of `d(λ_j)` with the reciprocal norm follows
-from the projection onto the eigenfunction `φ_{λ_j}`.
 
 The Abel transform at `β = −1/2` is the limit `β → −1/2` of the Laplace representation of 0.4:
 `Γ(β + 1/2)⁻¹ sin^{2β} ψ dψ` on `[0, π]` tends to half the sum of the point masses at `ψ = 0` and
@@ -559,24 +546,45 @@ applies to `𝒜_{α,β} f`, and `𝒜_{α,β}` is a bijection of the smooth eve
 is 4.2, with `𝒜 = ω_{n−1} 2^{1−n} 𝒜_{n/2−1,−1/2}`; neither of 1.3 and 4.2 uses the other.
 
 **Checks.**
+- At `β = −1/2`, `α = 1.3`, `λ = 0.7 − 0.4i`, `t = 0.9` the kernel form and the definition of
+  `φ_λ^{(α,−1/2)}(t)` are both `0.73532 20887 + 0.03706 47013 i`; for `f(t) = e^{−t²}` and
+  `λ = 0.6 + 0.2i`, `f̃(λ)` and `∫_ℝ 𝒜_{1.3,−1/2} f(s) e^{iλs} ds` are both
+  `11.41478 4349 − 0.91439 99970 i`.
+- Negative control: `e^{−t²}` does not have compact support, and its transform
+  `(√π/2) e^{−λ²/4}` in the Fourier case grows like `e^{(Im λ)²/4}` on the imaginary axis, faster
+  than every `e^{R |Im λ|}`.
+
+*Needs:* the Abel transform and the Paley–Wiener theorem: 0.2, 0.4, 1.1; Mathlib Fourier
+transform; AutomorphicSpectralTheory §1.6 (the Euclidean Paley–Wiener theorem).
+
+### 1.4 Discrete terms
+
+Sources: Klimyk–Vilenkin (EMS 59) Part II, Ch. 5, §2.4, p. 233 (the poles of `c(−λ)⁻¹` and the
+added summands, without their coefficients); Heckman–Schlichtkrull Part II, Lecture 8,
+Example 8.3 (8.23)–(8.24), pp. 181–182 (the residue terms for the hyperboloids `X_{p,q}`).
+
+Prove:
+- **Discrete terms** (`jacobiTransform_inversion_discrete`): for real `α > −1` and
+  `|β| > α + 1`, with `λ_j = i(|β| − α − 1 − 2j)` for the `j ∈ ℕ` with `|β| − α − 1 − 2j > 0` and
+  `d(λ_j) = (∫₀^∞ φ_{λ_j}² Δ dt)⁻¹`, every smooth even compactly supported `f` satisfies
+  `f(t) = (2π)⁻¹ ∫₀^∞ f̃(λ) φ_λ(t) |c(λ)|⁻² dλ + Σ_j d(λ_j) f̃(λ_j) φ_{λ_j}(t)` for real `t`;
+- the `λ_j` are the poles of `c(−λ)⁻¹` in `Im λ > 0`, they are simple, `φ_{λ_j} ∈ L²(Δ dt)`,
+  `d(λ_j) = −i Res_{μ=λ_j} (c(μ) c(−μ))⁻¹ > 0`, and the matching Plancherel formula holds.
+
+Proof route: in the contour shift of 1.2 the poles `λ_j` are crossed and contribute their residues
+`d(λ_j) = −i Res (c(μ) c(−μ))⁻¹`; the identification of `d(λ_j)` with the reciprocal norm follows
+from the projection onto the eigenfunction `φ_{λ_j}`.
+
+**Checks.**
 - At `(α, β) = (0, 3/2)` there is one discrete term, at `λ₀ = i/2`, with
   `d(λ₀) = −i Res (c(μ) c(−μ))⁻¹ = 1/32 = (∫₀^∞ φ_{i/2}² Δ dt)⁻¹`.
 - At `(α, β) = (0, 3/2)`, `f(t) = e^{−t²}` and `t = 0.5`, the continuous part of the inversion is
   `0.07087 51680` and the discrete term `0.70792 56150`; their sum is `e^{−1/4} = 0.77880 07831`
   (negative control: the continuous part alone misses `f(t)`).
 - At `(α, β) = (0, 7/2)` there are two, at `5i/2` and `i/2`.
-- At `β = −1/2`, `α = 1.3`, `λ = 0.7 − 0.4i`, `t = 0.9` the kernel form and the definition of
-  `φ_λ^{(α,−1/2)}(t)` are both `0.73532 20887 + 0.03706 47013 i`; for `f(t) = e^{−t²}` and
-  `λ = 0.6 + 0.2i`, `f̃(λ)` and `∫_ℝ 𝒜_{1.3,−1/2} f(s) e^{iλs} ds` are both
-  `11.41478 4349 − 0.91439 99970 i`.
 - For `α ≥ β ≥ −1/2` there are no discrete terms, since then `|β| ≤ α + 1`.
-- Negative control: `e^{−t²}` does not have compact support, and its transform
-  `(√π/2) e^{−λ²/4}` in the Fourier case grows like `e^{(Im λ)²/4}` on the imaginary axis, faster
-  than every `e^{R |Im λ|}`.
 
-*Needs:* the Abel transform and the Paley–Wiener theorem: 0.2, 0.4, 1.1; Mathlib Fourier
-transform; AutomorphicSpectralTheory §1.6 (the Euclidean Paley–Wiener theorem); not 1.2. The
-discrete terms: 0.3 and the contour shift of 1.2.
+*Needs:* 0.3 and the contour shift of 1.2.
 
 ### Examples
 
@@ -1053,8 +1061,9 @@ the ball `d(o, x) ≤ R` onto the functions `ψ(λ, b)`, smooth in `b` and entir
 Proof route: the theorem reduces to 1.3 and 4.2 through the equivariance of 4.3 (Wawrzyńczyk's
 proof).
 
-*Needs:* 1.3, 4.2, 4.3. The order is 0.4 → 1.1 → 1.3 (Abel transform, Paley–Wiener) → 1.2 → 1.3
-(discrete terms), and 2.2, 3.1, 4.1 → 4.3 → 4.2 → 4.5, with no cycle.
+The order is 0.4 → 1.1 → 1.3 → 1.2 → 1.4, and 2.2, 3.1, 4.1 → 4.3 → 4.2 → 4.5, with no cycle.
+
+*Needs:* 1.3, 4.2, 4.3.
 
 ### Examples
 
@@ -1086,10 +1095,10 @@ Layers 1–3; Mathlib Fourier transform.
 The roadmap is complete when Tau Ceti proves all of the following.
 
 0. **Jacobi functions** (0.1–0.5).
-1. **The Jacobi transform** (1.1–1.3).
+1. **The Jacobi transform** (1.1–1.4).
 2. **Real hyperbolic space** (2.1–2.5).
 3. **Spherical functions on `ℍⁿ`** (3.1–3.4).
-4. **Harmonic analysis on `ℍⁿ`** (4.1–4.4).
+4. **Harmonic analysis on `ℍⁿ`** (4.1–4.5).
 
 The numbers are those of the layers, and `k.n` names subsection `n` of Layer `k`. `Suggested.lean`
 states the headlines that carry a Lean name, each with every conclusion the README attaches to it;

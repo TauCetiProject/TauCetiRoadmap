@@ -1788,7 +1788,7 @@ Its API:
 
 (Source: [CDN20](#references) §1.2, pp.12–13; [BC91](#references) Part I §3, pp.53–55.)
 
-*Needs:* [R18.5.2 Affinoid exhaustion and tree reduction](#r1852-affinoid-exhaustion-and-tree-reduction); [AdicSpacesPartIII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdicSpacesPartIII/README.md) `R2.5`; Tau Ceti roadmap [StableReduction, layer 1 nodes normalization and dual graphs](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StableReduction/README.md#layer-1-nodes-normalization-and-dual-graphs).
+*Needs:* [R18.5.2 Affinoid exhaustion and tree reduction](#r1852-affinoid-exhaustion-and-tree-reduction); [AdicSpacesPartIII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdicSpacesPartIII/README.md) `R2.2`, `R2.5`; Tau Ceti roadmap [StableReduction, layer 1 nodes normalization and dual graphs](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StableReduction/README.md#layer-1-nodes-normalization-and-dual-graphs).
 
 ### R18.5.4 Special formal quaternionic moduli
 

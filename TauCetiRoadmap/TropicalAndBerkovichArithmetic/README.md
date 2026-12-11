@@ -512,7 +512,9 @@ For the construction, on polynomial presentations cover by increasing bounded-ra
 
 Prove the *proper coherent GAGA comparison*: for a proper finite-type K-scheme over any complete nonarchimedean K, analytification induces an equivalence between algebraic and analytic coherent sheaves, and the canonical maps Hⁱ(X,𝓕)→Hⁱ(Xᵃⁿ,𝓕ᵃⁿ) are isomorphisms for every i≥0. Transport AdicSpacesPartIII §R3.7 in the strict nontrivially valued range through ClassicalAdicEtaleCohomology §3.1’s equivalence, identified with the §0.21 carrier in §0.30; prove the general valued-field extension by the affine analytic comparison and proper descent (Temkin Facts 5.1.2.1–5.1.2.2, p. 34).
 
-*Needs:* §0.22 affine charts and properness; §0.20 coherent Čech comparison; AdicSpacesPartIII §R3.7, ClassicalAdicEtaleCohomology §3.1 and §0.30 only for the strict comparison route. The general-valued proof uses neither that strict equivalence nor §1.4.
+The general-valued proof uses neither that strict equivalence nor §1.4.
+
+*Needs:* §0.22 affine charts and properness; §0.20 coherent Čech comparison; AdicSpacesPartIII §R3.7, ClassicalAdicEtaleCohomology §3.1 and §0.30 only for the strict comparison route.
 
 **Checks.**
 
@@ -611,7 +613,9 @@ Complete multiplicative absolute value, normalized at one; archimedean condition
 
 For the proof, |2|>1 forces characteristic zero, since an absolute value is trivial on a finite prime field. Restrict to ℚ and use Mathlib `Rat.AbsoluteValue.equiv_real_of_unbounded`: the value at 2 excludes a bound by 1 on the naturals. Identify the completed prime subfield with the corresponding power of the real absolute value. Apply the complex spectral/nonemptiness argument after complex scalar extension to force algebraic degree at most two; retain the real alternative and the norm exponent.
 
-*Needs:* §0.13; Mathlib `Rat.AbsoluteValue.equiv_real_of_unbounded`; the complex projective-tensor construction of §0.12, without using §0.16’s colimit theorem.
+The proof uses the complex projective-tensor construction of §0.12 without using §0.16’s colimit theorem.
+
+*Needs:* §0.13; Mathlib `Rat.AbsoluteValue.equiv_real_of_unbounded`; the complex projective-tensor construction of §0.12.
 
 [Peter Scholze, Berkovich Motives](https://people.mpim-bonn.mpg.de/scholze/BerkovichMotives.pdf), Theorem 2.12, p. 10. Gelfand–Mazur in the norm-sensitive category, including real fields and exponents.
 
@@ -1955,7 +1959,9 @@ For the proof, construct the geometric atomic measure using §6.1a's common redu
 - In that example v(K×)=ℤ[1/2], and the coefficient ideals of θ and θ² in L° have infima −1/3 and −2/3, neither attained. For instance −1/4>−1/3 can be improved to −5/16>−1/3. No finite generating set reaches the infimum; L° is not an admissible finite-presentation normalization of the finite-free model defined by T³−5.
 - For a purely inseparable extension of degree p in characteristic p, geometric base change has one point of length p. The descended mass is p, including p=2 and p=3; discarding nilpotents would give the wrong mass 1.
 
-*Needs:* §6.1 model metrics; §6.1a geometric intersection specialization, projection and cycle lengths; §0.15a isometric amalgamation; §0.18 scalar projection; §0.22 proper analytification; SchemeAndStackFoundations §§5.2–5.3 cycle intersections and proper pushforward. Limits enter only in §6.4 after §6.3 defines the metric classes.
+Limits enter only in §6.4 after §6.3 defines the metric classes.
+
+*Needs:* §6.1 model metrics; §6.1a geometric intersection specialization, projection and cycle lengths; §0.15a isometric amalgamation; §0.18 scalar projection; §0.22 proper analytification; SchemeAndStackFoundations §§5.2–5.3 cycle intersections and proper pushforward.
 
 ### 6.3 Semipositive and integrable metrics
 
@@ -2104,7 +2110,9 @@ To prove integrability, put ν=−ΔF, write its Jordan decomposition ν=ν⁺�
 
 For a uniformly variation-bounded family F_n, choose this same H with d larger than all positive Jordan masses. On any subnet where the two padded positive measures converge weakly, the jointly continuous voltage kernel on compact Γ×Γ makes their normalized Poisson potentials converge separately uniformly. Apply §6.4 to the two semipositive metrics on the fixed H and subtract. Every resulting subnet limit is −i_*ΔF, proving signed continuity. This argument requires neither convergence of the Jordan parts along the original net nor semipositivity of the trivial-line metrics themselves.
 
-*Needs:* §3.3 weak Laplacian and variation; §2.13 subdivision and valued extension; §§6.1–6.2 model metrics, geometric intersections and rank-one descent; §6.3 metric classes; §6.4 semipositive limits and decomposition independence; §6.6 Radon Poisson theorem and continuous voltage kernel. Within this section, prove model curvature, then positive graph-curvature approximation, then BV integrability and signed continuity. None uses §6.8.
+Within this section, prove model curvature, then positive graph-curvature approximation, then BV integrability and signed continuity. None uses §6.8.
+
+*Needs:* §3.3 weak Laplacian and variation; §2.13 subdivision and valued extension; §§6.1–6.2 model metrics, geometric intersections and rank-one descent; §6.3 metric classes; §6.4 semipositive limits and decomposition independence; §6.6 Radon Poisson theorem and continuous voltage kernel.
 
 **Checks.**
 

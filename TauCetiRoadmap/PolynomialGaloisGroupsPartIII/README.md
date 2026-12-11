@@ -143,7 +143,7 @@ order, the same parity (containment in `alternatingGroup α`), the same primitiv
 number of elements of each full cycle type.
 
 *Needs:* Mathlib `Finite.to_isCoatomic`, `Subgroup.closure`, `alternatingGroup`,
-`MulAction.IsPreprimitive`, `Equiv.Perm.cycleType`.
+`MulAction.IsPreprimitive`, `Equiv.Perm.cycleType`; 1.3 for the rows.
 
 **Checks.**
 

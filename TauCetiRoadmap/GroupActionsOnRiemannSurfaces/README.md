@@ -1082,7 +1082,7 @@ the topological action class (Ries §3; Bujalance–Cirre–Conder §1).
 Derive the explicit classification consequence of §5.2's criterion: apply the
 equal-dimension Fuchsian-inclusion classification of §5.3 and the kernel-extension
 conditions of §5.4 to the proper generic extensions of §5.2 (Bujalance–Cirre–Conder §1,
-pp.1537–1538). *Needs:* §§5.2–5.4.
+pp.1537–1538; Ries §3). *Needs:* §§5.2–5.4.
 
 ### Examples
 
