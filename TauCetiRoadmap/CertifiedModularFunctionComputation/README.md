@@ -1444,6 +1444,90 @@ owned here; it is not attributed as a general effective-tail theorem of
 Manschot–Moore. General multipliers and other growth scales retain their
 independent obligations. This adds no native headline or proof implementation.
 
+
+#### Weight-zero zeta split with a linear denominator bound
+
+An alternative sufficient branch avoids requiring a pointwise sublinear
+Kloosterman bound at every denominator. Keep the same actual positive
+frequency `t=n−Δ`, finite polar data and exact coefficient identity from the
+preceding branch, interpreted as an increasing-denominator limit. Supply
+the actual convergent limits
+
+```
+Z_j(n)=limL→∞ ∑1≤c≤L K_j(c,n)/c²,
+|Z_j(n)|≤Z₀,j(1+t)  for every admitted t≥1,
+|K_j(c,n)|≤C_j c  (c≥2),  |K_j(1,n)|≤D_j,
+```
+
+with nonnegative uniform constants. Meromorphic continuation named `Z_j`
+is insufficient without its equality to this particular ordinary limit.
+For the full modular group and a unitary multiplier, the linear bound has
+the elementary counting input: at most `φ(c)≤c` double-coset terms, with
+each matrix-entry norm at most one. Other groups require their own exact
+count and constants.
+
+Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
+arXiv:1406.0571v2, Definition 1 and Appendix A Corollary 2, states
+weight-zero convergence and `Kl(1)=O(n)` for fixed polar frequency under
+normal finite-image unitary multipliers with diagonal translations.
+That source statement supplies no explicit certified `Z₀,j` here.
+Appendix B's local-uniform construction is not a proof that an arbitrary
+selected function equals the resulting automorphic integral: shadow,
+strict physical polar data, other cusps and invariant constants must be
+matched through the independently owned actual-function interfaces.
+The normal-multiplier hypotheses and exact width/frequency conventions
+are retained; this is not a general complex-T or nonunitary producer.
+
+Set `R₁(x)=I₁(x)−x/2`. Prove
+`0≤R₁(x)≤x³ exp(x)/16` for `x>0`. In the Bessel integral, the constant
+term gives `x/2` and the linear term integrates to zero. The remainder
+inequality `|exp(xs)−1−xs|≤x²s² exp(x)/2` on `−1≤s≤1`, together with
+the moment `∫₋₁¹ s² sqrt(1−s²) ds=π/8`, gives the displayed bound.
+
+Split each **finite** denominator sum into the linear term and R₁ before
+passing to its limit. The entire `c≥2` contribution is then
+
+```
+4π² p_j u_j (Z_j(n)−K_j(1,n))
+ + 2π p_j sqrt(u_j/t) ∑c≥2 K_j(c,n)/c · R₁(4π sqrt(tu_j)/c).
+```
+
+Subtracting `K_j(1,n)` is necessary because the full c=1 Bessel term is
+retained separately in the main/lower-polar expression. The higher-degree
+series is absolutely convergent. Using `∑c≥2 c^(−3)≤1/2`, its norm is at
+most `4π⁴ |p_j| C_j t u_j² exp(2π sqrt(u_j) sqrt(t))`.
+For `t≥1` the linear zeta term has norm at most
+`4π² |p_j|u_j(2Z₀,j+D_j)t`. No rearrangement of the full conditionally
+convergent denominator sum is used.
+
+Retain the same positive grouped main, actual coefficient reality,
+`U,A,a,b` and main-validity condition from the preceding Bessel branch.
+The full remainder now satisfies `|c(n)−(M(n):ℂ)|≤B t exp(b sqrt(t))`, with
+
+```
+B=4π² ∑j |p_j|u_j(2Z₀,j+D_j)
+ +4π⁴ ∑j |p_j|C_j u_j²
+ +4π² ∑{j:u_j<U} |p_j|D_j u_j.
+```
+
+Thus the separated-scale comparison applies with `p=−3/4,q=1`, giving
+`r=7/4`. Replace `(3/δ)^4` by `(7/δ)^4` in T, and `(3/δ₀)^4` by
+`(7/δ₀)^4` in its rational certificate T₀; all other threshold entries
+are unchanged. The resulting exact ceiling controls **every** admitted
+integer `n≥max(0,ceil(Δ+T))`. Handle `B=0` without `log(0)`.
+
+If the zeta bound is stated in the integer label n instead, transport it
+using `1+n≤(2+|Δ|)t` for `n≥0,t≥1`, and replace `2Z₀,j` by
+`(2+|Δ|)Z₀,j`. Do not silently identify n with its actual frequency.
+Keep exact class coverage, finite-prefix/support/zero-frequency identities,
+cancelled-main zero or next-scale providers and independent integrality.
+
+*Needs:* the same actual coefficient identity and convergent zeta limits;
+effective all-index Z₀ bounds, exact linear-count constants and phases;
+Bessel remainder/moments, finite-sum splitting and limit transport;
+the preceding main-term, real-power/ceiling and rational-witness suppliers.
+This quantitative deduction is owned here. It adds no native headline,
+no implicit-constant-to-certificate inference and no new coefficient carrier.
 ### 4.8 Finite filters and coverage remain one-way
 
 If a genuine actual object has the all-degree predicates above, any tested
