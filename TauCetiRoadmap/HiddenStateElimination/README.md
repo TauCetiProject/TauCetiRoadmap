@@ -30,7 +30,7 @@ blocks. In particular, Qρ is a difference of operators. P is algebraically idem
 
 ### 1.1 Unroll the hidden recurrence
 
-From xₙ₊₁ = axₙ + byₙ and yₙ₊₁ = cxₙ + dyₙ, prove
+Work with modules X (visible) and Y (hidden) over a semiring. From xₙ₊₁ = axₙ + byₙ and yₙ₊₁ = cxₙ + dyₙ, prove
 
 ```text
 yₙ = dⁿ y₀ + ∑_{0 ≤ j < n} d^(n−1−j) c xⱼ
@@ -39,26 +39,41 @@ xₙ₊₁ = axₙ + b dⁿ y₀ + ∑_{0 ≤ j < n} b d^(n−1−j) c xⱼ.
 
 The first formula follows by induction and the second by substitution. Use the empty sum
 at n = 0. Define Kₖ = bdᵏc and the separate source Iₙ = bdⁿy₀. A vanishing initial
-hidden state makes I vanish independently of K.
+hidden state makes I vanish independently of K. Lean: `hidden_variation_of_constants` and
+`visible_memory_equation`, with `hiddenHistory`, `memoryKernel` and `initialSource`.
+
+The kernel Kₖ = bdᵏc is the sequence of Markov parameters (the impulse response) of the
+triple (d, c, b); its realization theory for matrices over a field is the subject of the
+proposed roadmap MinimalRealizationsOfLinearSystems. The basis-free statement here is proved
+without the matrix one; for matrices, Tau Ceti has `Matrix.discreteState_eq` and
+`Matrix.discreteState_eq_pow_mulVec_add` (`TauCeti/LinearAlgebra/Matrix/Control/DiscreteTime.lean`),
+and the formula is the route of
+[LinearSystemsAndControl §1.3](../LinearSystemsAndControl/README.md#13-the-discrete-time-system).
+(Proved here.)
 
 *Needs:* Mathlib linear endomorphism powers, `LinearMap.comp`, and `Finset.sum_range_succ`.
-The basis-free recurrence and visible elimination specialize to the matrix setting of
-[LinearSystemsAndControl §1.3](../LinearSystemsAndControl/README.md#13-the-discrete-time-system),
-which supplies `Matrix.discreteState_eq` and `Matrix.discreteState_eq_pow_mulVec_add`.
 
 ### 1.2 Which initial differences return
 
-For two solutions with the same visible initial state, prove that all visible states agree
-if and only if the two sequences of initial sources agree. Use additive cancellation for the
-forward direction. In the reverse direction induct on time, using agreement of the histories
-in the convolution. For finite-dimensional hidden spaces over a field, give the dimension
-cutoff for equality of initial sources using Cayley–Hamilton on d.
+Assume X is additively cancellative. For two solutions with the same visible initial state,
+prove that all visible states agree if and only if the two sequences of initial sources agree
+(`visible_history_eq_iff_source_eq`). Use additive cancellation for the forward direction. In
+the reverse direction induct on time, using agreement of the histories in the convolution.
+The cancellation hypothesis is needed: over the Boolean semiring with X = Y = {0, 1},
+a = b = d = id and c = 0, the hidden states y₀ = 0 and y₀′ = 1 give the same visible sequence
+1, 1, 1, … from x₀ = 1 but different sources.
+
+For a finite-dimensional hidden space Y over a field, prove the cutoff: bdᵏy = 0 for every k
+if and only if bdᵏy = 0 for every k < dim Y (`source_eq_zero_iff_lt_finrank`), using
+Cayley–Hamilton on d. Applied to y₀ − y₀′ over a field this decides equality of the initial
+sources from the first dim Y of them. (Proved here.)
+
+The cutoff specializes the unobservable-subspace result of
+[LinearSystemsAndControl §§2.1–2.2](../LinearSystemsAndControl/README.md#21-the-unobservable-subspace)
+to the initial-source sequence; for matrices Tau Ceti has
+`Matrix.unobservableSubspace_eq_iInf_fin_card`. The proof here does not use it.
 
 *Needs:* §1.1; Mathlib additive cancellation and `LinearMap.aeval_self_charpoly`.
-The finite cutoff here specializes the unobservable-subspace result in
-[LinearSystemsAndControl §§2.1–2.2](../LinearSystemsAndControl/README.md#21-the-unobservable-subspace)
-to the initial-source sequence. The matrix cutoff is supplied by
-`Matrix.unobservableSubspace_eq_iInf_fin_card`.
 
 **Check.** Take a = 0, c(x) = x e₁, d e₁ = e₂, d e₂ = 0, and b reading e₂.
 The instantaneous K₀ vanishes while K₁ = 1 on the scalar visible space. From x₀ = 1 and y₀ = 0,
@@ -76,60 +91,111 @@ y(t) = exp(td)y(0) + ∫₀ᵗ exp((t−s)d)c x(s) ds
 x′(t) = ax(t) + b exp(td)y(0) + ∫₀ᵗ b exp((t−s)d)c x(s) ds.
 ```
 
-Use the bounded inhomogeneous ODE theorem with forcing c x(t), then pass the bounded
-map b through the interval integral. The memory kernel is u ↦ b exp(ud)c. In the
-Schrödinger direct-sum specialization with ℏ = 1 the hidden propagator is exp(−iuD).
-The matrix B exp(−iuD)B† occurs with a minus sign in the equation for x′, and the
-initial-hidden-state term is −iB exp(−itD)y(0).
+Continuity of x follows from its differentiability and is not assumed. Lean:
+`hidden_continuous_elimination` and `visible_continuous_memory_equation`. Use the bounded
+inhomogeneous ODE theorem with forcing c x(t), then pass the bounded map b through the
+interval integral. The memory kernel is u ↦ b exp(ud)c. (Proved here; this is the standard
+variation-of-constants formula for a bounded generator.)
+
+For the Schrödinger direct-sum specialization take ℏ = 1, i(x, y)′ = H(x, y) with
+H = [[A, B], [B†, D]]. Then a = −iA, b = −iB, c = −iB†, d = −iD, the hidden propagator is
+exp(−iuD), the kernel is −B exp(−iuD)B†, and the initial-hidden-state term is −iB exp(−itD)y(0).
+
+**Check.** On scalars, a = 0, b = 1, c = −1, d = 0, x(0) = 1, y(0) = 0 give x = cos,
+y = −sin, kernel −1 and source 0, and indeed x′(t) = −sin t = ∫₀ᵗ (−1)·cos s ds. A second
+line with d = −1 and the same b, c detects a kernel with the wrong orientation exp((s−t)d).
 
 *Needs:* Mathlib `hasDerivAt_exp_smul_const'` and `ContinuousLinearMap.intervalIntegral_comp_comm`;
 Tau Ceti `ContinuousLinearMap.existsUnique_hasDerivAt_add` and `ContinuousLinearMap.exp_add_smul_apply`.
 
 ### 2.2 Resolve the hidden block
 
-Over ℂ, start from the algebraic block equations
-`(zI − a)x̂ − bŷ = x₀` and `(zI − d)ŷ − cx̂ = y₀`. If zI − d is invertible, the
-resulting operator on the visible component is zI − a − b(zI − d)⁻¹c, and the
-hidden contribution to the right-hand side is b(zI − d)⁻¹y₀. Distinguish the Schur complement, the
-whole displayed operator, from the memory transform b(zI − d)⁻¹c. State separately the
-invertibility assumption for using the inverse of the visible operator.
+Start from the algebraic block equations `(zI − a)x̂ − bŷ = x₀` and `(zI − d)ŷ − cx̂ = y₀`.
+over any ring. If zI − d has a left inverse k, the resulting operator on the visible
+component is zI − a − bkc, and the hidden contribution to the right-hand side is bky₀
+(`transformed_visible_equation`, whose letters a and d stand for the shifted blocks
+zI − a and zI − d). Distinguish the Schur complement, the whole displayed operator, from the
+memory transform b(zI − d)⁻¹c. State separately the invertibility assumption for using the
+inverse of the visible operator. (Proved here.)
 
 For bounded d on a complex Banach hidden space and bounded input and readout maps c and b,
 `LaplaceBridge.hasLaplace_bounded_exp_comp` proves operator-valued Bochner integrability
 and the equality ℒ[b exp(td)c](z) = b(zI − d)⁻¹c for ‖d‖ < Re z. The visible output space
-is complete. This identifies the transform of the kernel itself. The full transformed
-trajectory equation also needs the hypotheses for transforming the trajectories and
-their derivative and convolution. The scalar control d = 1, z = 1/2 has an existing
-resolvent and Re z > 0 but a divergent Laplace integral.
+is complete. This identifies the transform of the kernel itself. (Proved here from Tau Ceti's
+bounded-generator resolvent API.)
 
-*Needs:* §2.1; Mathlib matrix sums of blocks, matrix Schur complements and resolvents;
+Then prove the transformed trajectory equation (`transformed_trajectory_equation`). Over ℂ,
+let U and V be complex Banach spaces, a, b, c, d bounded, and x, y differentiable solutions
+of the system of §2.1. Let G be the block operator on U × V with the sup norm. No further
+hypothesis is needed: the solution is exp(tG)(x₀, y₀), so ‖x(t)‖ and ‖y(t)‖ are at most
+exp(t‖G‖)·‖(x₀, y₀)‖ and both Laplace transforms x̂, ŷ exist for Re z > ‖G‖; there
+‖d‖ ≤ ‖G‖ < Re z, so zI − d is invertible; the transform of x′ is z·x̂(z) − x₀; and bounded
+maps pass through the Bochner integral. Hence, for Re z > ‖G‖,
+
+```text
+(zI − a − b(zI − d)⁻¹c) x̂(z) = x₀ + b(zI − d)⁻¹ y₀.
+```
+
+The half-plane cannot be replaced by Re z > 0 or by existence of the resolvent: the scalar
+control d = 1, z = 1/2 has an existing resolvent and Re z > 0 but a divergent Laplace
+integral, by Tau Ceti's scalar exponential nonconvergence test. (Proved here.)
+
+*Needs:* §2.1; [ArithmeticDirichletSeriesPartII §0.1a](../ArithmeticDirichletSeriesPartII/README.md)
+for the transform of a derivative; Mathlib block operators, Bochner integrals and resolvents;
 Tau Ceti's Laplace and bounded-generator resolvent APIs.
 
 ## Layer 3: Finite density matrices and readout
 
 ### 3.1 Density projection, kernel, and source
 
-Prove RJ = I from the finite matrix partial trace of a tensor product and Tr τ = 1.
-This gives P² = P. Apply §2.1 to the visible and hidden ranges of the Liouville
-generator Lρ = −i[H,ρ] and transport the visible variable through R. For a finite
-cycle channel apply §1.1 using its four blocks. If ρ_W and ρ_E are the actual initial
-marginals, prove the decomposition
+**Check.** RJ = I follows by `simp` from `Matrix.partialTraceRight_kronecker` and Tr τ = 1.
+This gives P² = P.
+
+Let H be any complex matrix on the product index set (Hermiticity is not used) and let ρ
+solve ρ′ = Lρ with Lρ = −i[H, ρ]. Give the matrices any norm (Lean uses the entrywise sup
+norm; all norms on a finite-dimensional space are equivalent, so nothing depends on the
+choice) and view the complex-linear maps as real-linear for the time derivative. Identify
+the range of P with the visible matrices through J and R, and name the four blocks of L:
+a = RLJ, b = RLQ restricted to the range of Q, c = QLJ and d = QLQ. Apply §2.1 to them.
+With ρ_W(t) = Rρ(t), prove the density-matrix memory equation (`density_memory_equation`):
+
+```text
+ρ_W′(t) = RLJ ρ_W(t) + RLQ exp(t QLQ) Qρ₀ + ∫₀ᵗ RLQ exp((t−s) QLQ) QLJ ρ_W(s) ds.
+```
+
+Here QLQ maps the range of Q into itself, so the Lean statement may use it on the whole
+matrix space. For H = g Z⊗Z and τ = I/2 this gives RLJ = 0 and the kernel −g²[Z,[Z,σ]] of §3.2.
+
+For a discrete-time update ρₖ₊₁ = Φρₖ by a fixed linear map Φ of the joint matrices, apply
+§1.1 with the blocks RΦJ, RΦQ, QΦJ and QΦQ (`density_discrete_memory_equation`):
+
+```text
+ρ_W(k+1) = RΦJ ρ_W(k) + RΦQ (QΦQ)ᵏ Qρ₀ + ∑_{0 ≤ j < k} RΦQ (QΦQ)^(k−1−j) QΦJ ρ_W(j).
+```
+
+This is the projection-operator (Nakajima–Zwanzig) equation in finite dimensions: Nakajima
+(1958); Zwanzig (1960); Breuer and Petruccione, §9.1.1, eqs. (9.4)–(9.9), for the projection
+P = tr_E(·) ⊗ τ and its properties, and §9.1.2 for the equation. The finite, exact form with
+an explicit initial source is proved here.
+
+If ρ_W and ρ_E are the actual initial marginals, prove the decomposition
+(`irrelevant_part_decomposition`)
 
 ```text
 Qρ₀ = (ρ₀ − ρ_W ⊗ ρ_E) + ρ_W ⊗ (ρ_E − τ).
 ```
 
 It isolates the initial correlation from the difference between the actual and reference
-environment states. Both can enter the source.
+environment states. Both can enter the source. (Proved here.)
 
 *Needs:* §§1.1, 2.1; Tau Ceti `Matrix.partialTraceRight` and
-`Matrix.partialTraceRight_kronecker`; Mathlib matrix multiplication and commutators.
+`Matrix.partialTraceRight_kronecker`; Mathlib matrix norms, multiplication and commutators.
 
 ### 3.2 Positive and negative return controls
 
-In the two-qubit exchange example, the span of ∣01⟩ and ∣10⟩ is invariant. On that
-ordered basis the Hamiltonian is g times Pauli X plus a real scalar times the identity,
-where g is real and nonzero. The visible Pauli Z acts there as diag(1, −1). Use the
+In the two-qubit exchange example take H = (g/2)(X⊗X + Y⊗Y) plus any real multiple of the
+identity, with g real and nonzero. The span of ∣01⟩ and ∣10⟩ is invariant, and on that
+ordered basis H is g times Pauli X plus a real scalar times the identity. The visible Pauli Z acts there as diag(1, −1). Use the
 initial states (∣01⟩ ± i∣10⟩)/√2. Compute their identical local marginals and their later
 visible Pauli-Z readings ±sin(2gt), in the same order. The first positive time at
 which the Pauli-Z measurement perfectly distinguishes them is π/(4|g|).
@@ -141,7 +207,8 @@ nonzero on off-diagonal visible operators while these two preparations remain
 indistinguishable. With reference τ = ∣0⟩⟨0∣ the visible-to-hidden generator block
 vanishes. Pair the same visible state σ, with [Z,σ] ≠ 0, with each of the two
 environment Z eigenstates. The initial visible derivatives are nonzero and opposite.
-This checks initial-source visibility with a zero kernel.
+This checks initial-source visibility with a zero kernel. (Both models are computed here;
+they are Checks, not Lean targets.)
 
 *Needs:* §3.1; Mathlib complex scalars, finite matrix operations and trigonometric identities.
 
@@ -150,7 +217,7 @@ This checks initial-source visibility with a zero kernel.
 This roadmap owns exact elimination in a fixed split and its finite model comparisons.
 The unobservable subspace and stacked observability rank are supplied by
 [LinearSystemsAndControl](../LinearSystemsAndControl/README.md#21-the-unobservable-subspace).
-A claim of kernel decay, a Markov approximation, a price for postselection, and any physical
+A claim of kernel decay, a Markov approximation, and any physical
 clock or thermodynamic interpretation require separate hypotheses and are outside this roadmap.
 
 ## Exact supplier contracts
@@ -179,18 +246,13 @@ clock or thermodynamic interpretation require separate hypotheses and are outsid
 
 ## References
 
-- Open Math Team B, lane B4, `LaplaceBridge.lean` and `Counterexamples.lean`.
-- [Mathlib PR #40582](https://github.com/leanprover-community/mathlib4/pull/40582)
-  proposes a one-sided Laplace API. The prototype uses Tau Ceti's pinned Laplace
-  and semigroup APIs, including the transform introduced in
-  [Tau Ceti PR #42499](https://github.com/TauCetiProject/TauCeti/pull/42499).
-- [CSLib Frontier PR #8829](https://github.com/cslib-community/cslib-frontier/pull/8829)
-  formalizes related Laplace-resolvent and finite-matrix transfer-function identities.
-  The bounded-operator proof here uses Tau Ceti's complex semigroup resolvent and
-  carries operator-norm convergence through the hidden-state kernel readout.
-- Jeromie Beasley, *The Dirac Time of the Gigantefermion*, §10, §11.4 and Appendix C,
-  [Zenodo manuscript v3.0.1](https://doi.org/10.5281/zenodo.22979186).
-- S. Nakajima, *On Quantum Theory of Transport Phenomena*, Prog. Theor. Phys. 20
-  (1958), [DOI](https://doi.org/10.1143/PTP.20.948).
-- R. Zwanzig, *Ensemble Method in the Theory of Irreversibility*, J. Chem. Phys. 33
-  (1960), [DOI](https://doi.org/10.1063/1.1731409).
+- S. Nakajima, *On Quantum Theory of Transport Phenomena: Steady Diffusion*, Prog. Theor.
+  Phys. 20 (1958), 948–959, [DOI](https://doi.org/10.1143/PTP.20.948). Cited at paper level.
+- R. Zwanzig, *Ensemble Method in the Theory of Irreversibility*, J. Chem. Phys. 33 (1960),
+  1338–1341, [DOI](https://doi.org/10.1063/1.1731409). Cited at paper level.
+- H.-P. Breuer and F. Petruccione, *The Theory of Open Quantum Systems*, Oxford University
+  Press (2002), Chapter 9, §9.1: §9.1.1 (p. 442), eqs. (9.4)–(9.9), the projection
+  P = tr_E(·) ⊗ τ; §9.1.2 (p. 443), the Nakajima–Zwanzig equation.
+- Supplementary: Jeromie Beasley, *The Dirac Time of the Gigantefermion*, §10, §11.4 and
+  Appendix C, [Zenodo manuscript v3.0.1](https://doi.org/10.5281/zenodo.22979186)
+  (unrefereed), for the physical motivation of Layer 3.
