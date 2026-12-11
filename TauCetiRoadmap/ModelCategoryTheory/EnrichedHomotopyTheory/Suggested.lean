@@ -1,24 +1,24 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.EnrichedCategories.Suggested
-public import TauCetiRoadmap.ModelCategoryTheory.KanQuillen.Suggested
+public import TauCeti.AlgebraicTopology.SimplicialCategory.HomotopyCategory
+public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
+public import TauCeti.CategoryTheory.Enriched.EnrichedCat
 
 /-!
 # Homotopy theory of enriched categories and enriched diagrams: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib,
-the `Suggested.lean` of the roadmap EnrichedCategories, which brings Tau Ceti's instance
-`CategoryTheory.EnrichedCat.category`, the category `Cat(V)` of the Conventions on Mathlib's
-`EnrichedCat V`, and Part KanQuillen's `Suggested.lean`, which brings Tau Ceti's class
-`SSet.IsWeakHomotopyEquivalence` of weak homotopy equivalences of simplicial sets.
+The roadmap is `README.md`; this file is not the roadmap and is not exhaustive. It imports Mathlib
+and, from the pinned Tau Ceti, the instance `CategoryTheory.EnrichedCat.category`, the category
+`Cat(V)` of the Conventions on Mathlib's `EnrichedCat V`; the homotopy category
+`TauCeti.SimplicialHomotopyCategory` of a simplicial category, which is `π₀ C` for simplicial sets
+(§2.2.2), with the functor `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`; and the class
+`SSet.IsWeakHomotopyEquivalence` of weak homotopy equivalences of simplicial sets, those of Part
+KanQuillen.
 
 The file contains:
-* for simplicial categories: `IsInverseInHomotopyCategory` and `IsoInHomotopyCategory`, describing
-  isomorphisms of `π₀ C` through vertices of mapping spaces (Conventions; Tau Ceti's
-  `TauCeti.SimplicialHomotopyCategory`, at Tau Ceti `main`, not yet at the pinned revision);
-  `IsDwyerKanEquivalence` (Conventions, §2.2.2), with the class of morphisms
-  `dwyerKanEquivalences`; `IsLocalTrivialFibrationSurjective` with
+* for simplicial categories: `IsDwyerKanEquivalence` (Conventions, §2.2.2), with the class of
+  morphisms `dwyerKanEquivalences`; `IsLocalTrivialFibrationSurjective` with
   `localTrivialFibrationsSurjective`, `IsLocalKanFibration`, `IsLocallyKan` and `HasIsoLifting`
   (§4.1.1);
 * the headline §4.4.3, admitted with `sorry`: `exists_modelCategory_simplicialCategories`, the model
@@ -57,29 +57,14 @@ section Simplicial
 
 variable {C : Type u₁} {D : Type u₂} [EnrichedCategory SSet.{u} C] [EnrichedCategory SSet.{u} D]
 
-/-- Vertices `f : X ⟶ Y` and `g : Y ⟶ X` of the mapping spaces of a simplicial category are inverse in
-its homotopy category `π₀ C`: both composites lie in the components of the identities. (README,
-Conventions.) -/
-def IsInverseInHomotopyCategory {X Y : C} (f : (X ⟶[SSet.{u}] Y) _⦋0⦌)
-    (g : (Y ⟶[SSet.{u}] X) _⦋0⦌) : Prop :=
-  SSet.π₀.mk ((eComp SSet.{u} X Y X).app (op ⦋0⦌) (f, g)) =
-      SSet.π₀.mk ((eId SSet.{u} X).app (op ⦋0⦌) PUnit.unit) ∧
-    SSet.π₀.mk ((eComp SSet.{u} Y X Y).app (op ⦋0⦌) (g, f)) =
-      SSet.π₀.mk ((eId SSet.{u} Y).app (op ⦋0⦌) PUnit.unit)
-
-/-- Two objects of a simplicial category are isomorphic in its homotopy category `π₀ C`. (README,
-Conventions.) -/
-def IsoInHomotopyCategory (X Y : C) : Prop :=
-  ∃ (f : (X ⟶[SSet.{u}] Y) _⦋0⦌) (g : (Y ⟶[SSet.{u}] X) _⦋0⦌), IsInverseInHomotopyCategory f g
-
 /-- A simplicial functor is a *Dwyer–Kan equivalence* when every map of mapping spaces is a weak
 homotopy equivalence of Part KanQuillen and every object of the target is isomorphic in the homotopy
 category to an object in the image. (README, Conventions, §2.2.2; Muro, §1.) -/
 class IsDwyerKanEquivalence (F : EnrichedFunctor SSet.{u} C D) : Prop where
   /-- Every map of mapping spaces is a weak homotopy equivalence. -/
   isWeakHomotopyEquivalence_map (X Y : C) : SSet.IsWeakHomotopyEquivalence (F.map X Y)
-  /-- Every object of the target is isomorphic in the homotopy category to an object in the image. -/
-  essSurj (Y : D) : ∃ X : C, IsoInHomotopyCategory (F.obj X) Y
+  /-- The induced functor of homotopy categories is essentially surjective. -/
+  essSurj : F.mapHomotopyCategory.EssSurj
 
 /-- A simplicial functor is surjective on objects and a trivial fibration on every mapping space.
 (README §3.2.2.) -/
@@ -94,17 +79,15 @@ def IsLocalKanFibration (F : EnrichedFunctor SSet.{u} C D) : Prop :=
 def IsLocallyKan (E : Type u₂) [EnrichedCategory SSet.{u} E] : Prop :=
   ∀ X Y : E, SSet.KanComplex (X ⟶[SSet.{u}] Y)
 
-/-- The isomorphism lifting property (README §4.1.1): every isomorphism of the homotopy category of the
-target out of `F.obj X`, given by inverse vertices `f`, `g`, lifts to an isomorphism out of `X` whose
-image has the component of `f`. -/
+/-- The isomorphism lifting property (README §4.1.1): the functor `F.mapHomotopyCategory` of homotopy
+categories is an isofibration, that is, every isomorphism of the homotopy category of the target out of
+the image of an object `X` is the image of an isomorphism out of `X`. -/
 def HasIsoLifting (F : EnrichedFunctor SSet.{u} C D) : Prop :=
-  ∀ (X : C) (Y : D) (f : (F.obj X ⟶[SSet.{u}] Y) _⦋0⦌) (g : (Y ⟶[SSet.{u}] F.obj X) _⦋0⦌),
-    IsInverseInHomotopyCategory f g →
-      ∃ (X' : C) (f' : (X ⟶[SSet.{u}] X') _⦋0⦌) (g' : (X' ⟶[SSet.{u}] X) _⦋0⦌)
-        (h : F.obj X' = Y),
-        IsInverseInHomotopyCategory f' g' ∧
-          SSet.π₀.mk (cast (congrArg (fun Z ↦ (F.obj X ⟶[SSet.{u}] Z) _⦋0⦌) h)
-            ((F.map X X').app (op ⦋0⦌) f')) = SSet.π₀.mk f
+  ∀ (X : TauCeti.SimplicialHomotopyCategory C) (Y : TauCeti.SimplicialHomotopyCategory D)
+    (e : F.mapHomotopyCategory.obj X ≅ Y),
+    ∃ (X' : TauCeti.SimplicialHomotopyCategory C) (e' : X ≅ X')
+      (h : F.mapHomotopyCategory.obj X' = Y),
+      F.mapHomotopyCategory.map e'.hom ≫ eqToHom h = e.hom
 
 end Simplicial
 

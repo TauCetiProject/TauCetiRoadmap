@@ -469,12 +469,12 @@ Part BousfieldLocalization uses §5.1.1.
 
 - **Already in the library, cited and not planned.** Mathlib's `EnrichedCat V` of small `V`-categories;
   Tau Ceti's differential graded categories with their homotopy categories `TauCeti.DGHomotopyCategory` and
-  quasi-equivalences `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`. At Tau Ceti `main`, not yet at
-  the pinned revision: the category structure `CategoryTheory.EnrichedCat.category`, the homotopy
+  quasi-equivalences `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`; the category structure
+  `CategoryTheory.EnrichedCat.category`; the homotopy
   category `TauCeti.SimplicialHomotopyCategory` of a simplicial category with
   `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`. The supplier contracts list the declarations.
   Tau Ceti's `CategoryTheory.EnrichedFunctor.IsDwyerKanEquivalence`
-  (`TauCeti/AlgebraicTopology/SimplicialCategory/DwyerKan.lean`, at Tau Ceti `main`) asks for realization
+  (`TauCeti/AlgebraicTopology/SimplicialCategory/DwyerKan.lean`) asks for realization
   weak equivalences on mapping spaces; this roadmap does not use it, and its Dwyer–Kan equivalences of
   simplicial categories are those of §2.2.2, with the weak homotopy equivalences of Part KanQuillen.
 - **GeneralizedCohomology §G2.11.** GeneralizedCohomology §G2.11 plans, for the Kan–Quillen base of its
@@ -514,13 +514,12 @@ At the pinned revision:
 
 - `TauCeti/CategoryTheory/DG/HomotopyCategory.lean`: `TauCeti.DGHomotopyCategory`.
   `DG/QuasiEquivalence.lean`: `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`.
-
-At Tau Ceti `main`, not yet at the pinned revision:
-
 - `TauCeti/CategoryTheory/Enriched/EnrichedCat.lean`: `CategoryTheory.EnrichedCat.category`, from
   `CategoryTheory.EnrichedCat.bicategory.strict`.
 - `TauCeti/AlgebraicTopology/SimplicialCategory/HomotopyCategory.lean`: `TauCeti.SimplicialHomotopyCategory`,
   `CategoryTheory.EnrichedFunctor.mapHomotopyCategory`.
+- `TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`:
+  `SSet.IsWeakHomotopyEquivalence`, the weak homotopy equivalences of Part KanQuillen.
 
 ### From TauCetiRoadmap.EnrichedCategories
 
