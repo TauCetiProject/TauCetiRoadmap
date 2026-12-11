@@ -136,9 +136,9 @@ product.
 
 ### 0.0 Geometric classes, moments and norm relations
 
-Use the open modular curves and weight local systems of `ModularCurvesPartII`, §§3.1–3.5, 5.17 and 14.1–14.4a. Construct the normalized theta unit with smoothing parameter c on an elliptic curve with `c` invertible and prime to 6: its divisor is `c²[0] − [c]⁎[0]`, its norm under multiplication by an integer prime to `c` has the prescribed distribution identity, and its leading Tate coefficient has Kato's normalization. Torsion evaluation gives the smoothed Siegel units. The API includes divisor, base change, isogeny norm and Tate `q`-expansion; fixing only the divisor does not fix the scalar. For `M,N ≥ 1`, `M + N ≥ 5`, integers `c,d > 1` with `gcd(c,6pM) = gcd(d,6pN) = 1`, construct the ordered Beilinson symbol from the two units on the two-index level curve. Develop the products and finite-étale transfers of these particular symbols, together with their étale Chern maps: the Chern image is the cup product of the two Kummer classes. Require base change, antisymmetry, the Steinberg relation, projection formula and transfer transitivity. These are local construction targets over the supplied open curves, not assumed symbol data.
+Use the open modular curves and weight local systems of `ModularCurvesPartII`, §§3.1–3.5, 5.17 and 14.1–14.4a. Construct the normalized theta unit with smoothing parameter c on an elliptic curve with `c` invertible and prime to 6: its divisor is `c²[0] − [c]⁎[0]`, its norm under multiplication by an integer prime to `c` has the prescribed distribution identity, and its leading Tate coefficient has Kato's normalization. The divisor and invariance under every multiplication norm prime to `c` uniquely determine the unit (Kato Proposition 1.3(1)). Torsion evaluation gives the smoothed Siegel units. The API includes divisor, base change, isogeny norm and Tate `q`-expansion; fixing only the divisor does not fix the scalar. For `M,N ≥ 2`, `M + N ≥ 5`, integers `c,d > 1` with `gcd(c,6pM) = gcd(d,6pN) = 1`, construct the ordered Beilinson symbol from the two units on the two-index level curve. Develop the products and finite-étale transfers of these particular symbols, together with their étale Chern maps: the Chern image is the cup product of the two Kummer classes. Require base change, antisymmetry, the Steinberg relation, projection formula and transfer transitivity. These are local construction targets over the supplied open curves, not assumed symbol data.
 
-For weight `k ≥ 2`, `1 ≤ r′ ≤ k − 1` and integral twist `r`, define the modular zeta class with parameters c, d, M, N, k, r and r′ by the Chern moment map applied to the `p`-power level tower of those symbols. Specify the integral divided-power lattice before the rational symmetric-power comparison. The image lies in the degree-one arithmetic cohomology of the geometric weight-`k−2` local system with twist `k−r`. Construct the Hochschild–Serre edge comparison with the finite-ramification Galois model of `SelmerIwasawaCohomology`, §3.15. For a new prime `ℓ ∤ Mpcd`, write `A_ℓ = T′(ℓ)⟨1/ℓ,1⟩⁎` and `B_ℓ = ⟨1/ℓ,1/ℓ⟩⁎`. The conductor norm factor is `1 − ℓ^(−r)A_ℓ + ℓ^(k−1−2r)B_ℓ` if `ℓ ∤ N`, and `1 − ℓ^(−r)A_ℓ` if `ℓ | N`; the repeated `p`-level factor is the identity. Prove the `p`-level trace relation, moment compatibility, coefficient change, Hecke/diamond equivariance and descent from smoothed classes after retaining their explicit auxiliary factors.  Projection to a classical eigenform uses `AlgebraicModularFormsAndSerreWeights`, §6.2; transport its arithmetic Frobenius to the geometric cohomological convention of the Conventions before writing the class norm factor as `det(1 − Frob_ℓ X)`. Sources: Kato, §§1–2, pp. 121–133; §§8.1–8.9, pp. 180–185.
+For `M,N ≥ 1` with `M + N ≥ 5`, weight `k ≥ 2`, `1 ≤ r′ ≤ k − 1` and integral twist `r`, define the modular zeta class with parameters c, d, M, N, k, r and r′ by the Chern moment map applied to the symbols on `Y(Mp^n,Np^n)` for `n ≥ 1`. Specify the integral divided-power lattice before the rational symmetric-power comparison. The image lies in the degree-one arithmetic cohomology of the geometric weight-`k−2` local system with twist `k−r`. Construct the Hochschild–Serre edge comparison with the finite-ramification Galois model of `SelmerIwasawaCohomology`, §3.15. For a new prime `ℓ ∤ Mpcd`, write `A_ℓ = T′(ℓ)⟨1/ℓ,1⟩⁎` and `B_ℓ = ⟨1/ℓ,1/ℓ⟩⁎`. The conductor norm factor is `1 − ℓ^(−r)A_ℓ + ℓ^(k−1−2r)B_ℓ` if `ℓ ∤ N`, and `1 − ℓ^(−r)A_ℓ` if `ℓ | N`; the repeated `p`-level factor is the identity. Prove the `p`-level trace relation, moment compatibility, coefficient change, Hecke/diamond equivariance and descent from smoothed classes after retaining their explicit auxiliary factors.  Projection to a classical eigenform uses `AlgebraicModularFormsAndSerreWeights`, §6.2; transport its arithmetic Frobenius to the geometric cohomological convention of the Conventions before writing the class norm factor as `det(1 − Frob_ℓ X)`. Sources: Kato, §§1–2, pp. 121–133; §§8.1–8.9, pp. 180–185.
 
 *Needs:* ModularCurvesPartII §§3.1–3.5, 5.17, 14.1–14.4a; AlgebraicModularFormsAndSerreWeights
 §6.2; SelmerIwasawaCohomology §3.15; SchemeKTheoryOperations §§2.2–2.4, 3.6;
@@ -616,7 +616,7 @@ convention as below; for `p ∤ m` with `prime(m) ∩ Σ = ∅`, `c̃_m` is the 
 and Example 13.3, pp. 224–225).
 Define katoEulerAdapter as the member of the module of Euler systems of
 `EulerSystemsAndKolyvaginSystems` §2.2 for 𝒦 that corresponds to `(c̃_m)` under the
-conductor presentation of §2.4(a) there: its class at a finite subextension F is the
+conductor presentation of `EulerSystemsAndKolyvaginSystems` §2.4(a): its class at a finite subextension F is the
 corestriction of `c̃_m` from `ℚ(ζ_m)` with m the conductor of F, and conversely `c̃_m` is the
 class at `ℚ(ζ_m)` multiplied by the Euler factors at the primes `ℓ ∉ Σ` dividing m and
 unramified in `ℚ(ζ_m)`. The raw modular class is the conductor component `c̃_m`, not in
@@ -651,12 +651,12 @@ as this evaluated polynomial in a variable X standing for `σ_ℓ^(−1)`. The A
   the prime sets (1.1; Kato 8.7(1)) and, for `ℓ = p`, on the p-level trace relation of
   §0.0.
   It is the relation of the conductor presentation
-  of §2.4(a) there, which also holds when `ℚ(ζ_(mℓ)) = ℚ(ζ_m)`. The conversion to the
-  supplier's convention `det(1 − N(q)^(−1)Fr_q x | T)` of §2.1 there is by its explicit
-  variable transport; equality of dimensions of representations is insufficient.
+  of `EulerSystemsAndKolyvaginSystems` §2.4(a), which also holds when `ℚ(ζ_(mℓ)) = ℚ(ζ_m)`. The conversion to the
+  supplier's convention `det(1 − N(q)^(−1)Fr_q x | T)` of
+  `EulerSystemsAndKolyvaginSystems` §2.1 uses the explicit variable transport; equality of dimensions of representations is insufficient.
 - Extensionality: two members of the module of Euler systems for 𝒦 with equal conductor
   components at every m of the conductor domain are equal: the components at the other m
-  are corestrictions of these, and §2.4(a) there is an isomorphism of modules.
+  are corestrictions of these, and `EulerSystemsAndKolyvaginSystems` §2.4(a) is an isomorphism of modules.
 - Euler polynomial: katoEulerPolynomial has constant term one, linear coefficient
   `−conj(a_ℓ)ℓ^(−r)` and quadratic coefficient `conj(ε(ℓ))ℓ^(k−1−2r)`, for every ℓ ∉ Σ and
   every coefficient specialization.
@@ -777,7 +777,8 @@ endomorphisms `T′`, `S′`, σ and an integer ℓ, as `1 − T′σ + ℓ S′
   the value at nℓ to the value at n when `ℓ | n`, and to fullLevelEulerOperator with
   `T′ = T′_ℓ`, `S′ = S′_ℓ`, `σ = σ_ℓ^(−1)` applied to the value at n when `ℓ ∤ n`. Its proof
   uses the Chern-image relations of 1.1–1.2, the Chern and transfer compatibilities of
-  §0.0 and the compatibility of the moment map with traces in §2.6 there.
+  §0.0 and the compatibility of the moment map with traces in
+  `CompletedCohomologyAndLocalGlobalCompatibility` §2.6.
 - Extensionality: two maps from the literal dual agreeing on every input are equal.
 - Euler operator: fullLevelEulerOperator is R-linear, equals `1 − T′σ` when `S′ = 0`, and
   is the identity when `σ = 0`.
@@ -1262,13 +1263,13 @@ which is `−1` here. Kato 2004, Proposition 10.12, prints the modular
 formula with a plus sign. Derive the sign for the maps of (10.9.1)–(10.9.3)
 from the formalized constructions, and record which printed formulas
 hold with their stated conventions.
-Write `u_n = {θ_{1,n}(e_{1,n}), θ_{2,n}(e_{2,n})}` for the ordered
+Write `u_n = {θ_(1,n)(e_(1,n)), θ_(2,n)(e_(2,n))}` for the ordered
 symbols of the norm-compatible units. For `m ≥ 1`, `1 ≤ j ≤ k−1`,
 and `D = d/ω` for the invariant differential in Proposition 10.12, prove
 that the local dual exponential applied to `Ch_m(k,k−1,j)((u_n)_n)` equals
 
 ```text
-ε · p^(−km) / (k−2)! · (D^(k−j) log θ_{1,m})(e_{1,m}) · (D^j log θ_{2,m})(e_{2,m}).
+ε · p^(−km) / (k−2)! · (D^(k−j) log θ_(1,m))(e_(1,m)) · (D^j log θ_(2,m))(e_(2,m)).
 ```
 
 Here `ε ∈ {1, −1}` is the sign to be computed from the comparison above,
@@ -1341,14 +1342,14 @@ and §§10.11–10.17, pp. 188 and 197–202.
 
 For the parameters and labelled classes of §2.0 in the critical range
 `1 ≤ r,r′ ≤ k−1` with `r = k−1` or `r′ = k−1`, prove that the semilocal
-dual exponential sends `{}_{c,d}z^{(p)}_{1,N,m}(k,r,r′,ξ,S)` to the
+dual exponential sends `c,d-z^(p)_(1,N,m)(k,r,r′,ξ,S)` to the
 labelled smoothed Eisenstein zeta form of §3.3 over `ℚ(ζ_m)`, included
 in its scalar extension to `ℚ(ζ_m) ⊗ ℚ_p`. Prove the compatibility of the
 labelled pushforward with the modular dual exponential, by restriction,
 trace and the level operations of §2.0. Apply §3a.3 at the auxiliary
 two-index level and Proposition 4.4 to the target form. The conditions of
 §3a.3 are verified at that auxiliary level. On the newform quotient the
-formula gives `{}_{c,d}z_m(f,r,r′,ξ,S)` in `S(f) ⊗ ℚ(ζ_m)`, embedded
+formula gives `c,d-z_m(f,r,r′,ξ,S)` in `S(f) ⊗ ℚ(ζ_m)`, embedded
 in the semilocal coefficient extension. Track the smoothing and imprimitive
 Euler factors on the actual source and target before applying the Betti
 period map. Section 5.3 passes from these formulas to the canonical zeta
@@ -1373,6 +1374,10 @@ in Kato §17. Keep the integral and rational bounds separate.
 *Needs:* §§0.0, 2.1, 3a.4; EulerSystemsAndKolyvaginSystems §§2.5, 8.2, 8.6–8.7;
 SelmerIwasawaCohomology §§2.8, 3.0–3.2; ModularSymbolsPadicLFunctions §1.1.
 Sources: Kato Theorems 12.4–12.5, §§15.12–15.17 and §§17.1–17.5.
+
+**Checks.**
+
+- Localizing away from `p` removes `p`-power auxiliary denominators, but proves no assertion at the height-one prime `(p)`.
 
 ### 4.1 Admissible coefficient places and the CM boundary
 
@@ -2113,7 +2118,7 @@ splitting asserted.
   claimed there, so neither is uniqueness; the split class has the stated property regardless.
 
 *Needs:* 2.3, 5.5, 3.4 (operatorZetaCoefficient and the smoothed path classes
-pathClassCoefficient); §3a.4;
+pathClassCoefficient); §3a.3;
 `ModularSymbolsPadicLFunctions` §0.8; `SelmerIwasawaCohomology` §3.7.
 
 ### Examples
@@ -3024,6 +3029,8 @@ when `L(E,1) ≠ 0` from 7.9.
 
 `PadicFamilies` §§4.0 and 4.5–4.8 uses the finite-level geometric classes,
 reciprocity law and cyclotomic bounds of §§0.0, 3a.3–3a.4 and 4.0.
+`EllipticCurveModularityPartII` §6.0e uses the weight-two labelled classes
+of §2.0 and their reciprocity law of §3a.4.
 `EulerSystemsAndKolyvaginSystems` supplies the general Euler-system bounds;
 §§2.1 and 4.3 supply the classes and verify the hypotheses in Kato's setting.
 
@@ -3403,9 +3410,6 @@ generated (§1.7).
 
 ## References
 
-- Kazuya Kato, *Generalized explicit reciprocity laws*, Adv. Stud. Contemp.
-  Math. (Pusan) 1 (1999), 57–126, Theorem 4.3.1.
-
 All statements here are paraphrases. Page numbers refer to the stated edition.
 
 - Kazuya Kato, *p-adic Hodge theory and values of zeta functions of modular forms*,
@@ -3425,6 +3429,9 @@ All statements here are paraphrases. Page numbers refer to the stated edition.
   auxiliary d for the labels `a(A)`, required by (8.1.2) through the level `L` of 8.9 and
   not written in 12.6(1) and 13.3 (2.0, 2.1, 5.2), and the replacement in 2.11 of the
   transfer of a unit class by the class of its norm, which needs `SK₁ = 0` (1.1).
+- Kazuya Kato, *Generalized explicit reciprocity laws*, Adv. Stud. Contemp.
+  Math. (Pusan) 1 (1999), 57–126. Locators follow the paginated manuscript
+  of the article, §4.2.6 and Theorem 4.3.1.
 - Kentaro Nakamura, *Zeta morphisms for rank two universal deformations*, Invent. Math. **234**
   (2023), 171–290, DOI 10.1007/s00222-023-01203-7.
   [arXiv:2006.13647 v2](https://arxiv.org/abs/2006.13647v2).

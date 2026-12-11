@@ -53,7 +53,7 @@ Construct the comparisons (2.2.6), (2.3.3) and (2.3.4) of Kato 1999
 on the finite filtration quotients used in the regulator. Use the
 cyclotomic logarithm for the degree-one cohomology comparison.
 Use the degree-one Hodge filtration of the de Rham Tate module of a
-`p)-divisible group, with connection and cup products, as in §2.4.
+`p`-divisible group, with connection and cup products, as in §2.4.
 Retain the finite-level and rationalized inverse systems when
 passing between the horizontal and absolute periods. In the perfect
 case compare the degree-one normalization with PadicHodgeRegulators
@@ -67,7 +67,7 @@ Source: Kato 1999 §§2.2–2.4.
 
 ### LER.2.1 The regulator on the torsion-frame tower
 
-Let `G/O_K` be a one-dimensional `p)-divisible group, with an injected
+Let `G/O_K` be a one-dimensional `p`-divisible group, with an injected
 endomorphism order `Λ` finite free over `ℤ_p`, a domain, and
 `T = T_pG` free of rank `h` over `Λ`. Let `F = Λ[1/p]`, acting on
 `Lie(G)` via its tangent embedding in `K`. Put
@@ -111,17 +111,37 @@ formula for `λ_m^s`. Theorem 4.3.1 prints
 ```
 
 Here `D_ω f = df/ω` and the first logarithmic derivative is
-`dθ/(θω)`. Follow Kato 1999 §5.1 to construct the maps from closed
-differential forms to filtered period cohomology. Prove their
-wedge/cup comparison and their signed compatibility with the
-Galois symbol (§§5.1.11–5.1.13). Use trace on differentials to reduce
-to the invariant differential on the torsion tower (§§5.2–5.3).
-Use the filtered comparison, frame equivariance and its
-one-dimensional uniqueness calculation (§5.4) and determine the
-normalizing constant using §5.5. Track the factorial and the
-ordered determinant throughout the comparison.
+`dθ/(θω)`. For the proof, use Epp's theorem to pass to a finite
+extension with a complete subfield `P` of perfect residue field and
+a common uniformizer, as in Kato 1999 §5.2.1. Check compatibility
+with the finite base change so the resulting identity descends.
 
-*Needs:* §LER.2.1. Source: Kato 1999 Theorems 4.3.1 and 4.3.4,
+1. For a flat intermediate algebra `A → O_K` with a relative p-basis
+   modulo `p` as in §5.1.1, construct the map from closed degree-`q`
+   relative forms on `A` modulo `p^n` to `H^q(K,J_n^[q])` by the PD
+   resolution of `J_n^[q]` (§§5.1.6–5.1.9). After passage to the
+   associated graded, show that the ordered Kummer symbol of units
+   equals the image of their wedge of logarithmic derivatives times
+   `(−1)^q`. Prove wedge/cup compatibility and the version with a
+   final nonunit in §§5.1.11–5.1.13.
+2. On `G^h` over `O_P`, take traces on degree-`h` forms and prove
+   that restriction to relative top forms over `O_K` identifies
+   the trace limits (§5.2.6). Apply the period comparison on the
+   torsion-frame schemes to extend the regulator from closed forms
+   to the trace limit of all degree-`h` forms (§5.3). Use the ordered
+   exterior product of the pullbacks of `ω` to define the
+   differential evaluation of §4.3.2.
+3. Compare the two maps on the order-`r` conormal graded quotient
+   along the torsion in `G^h` with the symmetric and determinant
+   dual factors. Prove that the space of frame-equivariant maps
+   that induce an `O(Y_m)`-linear map to
+   `O(Y_m) ⊗_O_K coLie(G)^(⊗(h+r))` is one-dimensional (§5.4.2).
+   Evaluate on the period and torsion differential classes of
+   §5.5 to fix the scalar, including the trace power of `p`,
+   the factorial, and the sign of the ordered determinant.
+
+*Needs:* §LER.2.1; EtaleDualityAndPerverseSheavesPartII §1.3.
+Source: Kato 1999 Theorems 4.3.1 and 4.3.4,
 and their proof in §§5.1–5.5.
 
 **Checks.**
@@ -130,6 +150,7 @@ and their proof in §§5.1–5.5.
   to its tensor power, leaving the result unchanged.
 - The relative-height-one Lubin–Tate specialization has positive
   sign and one logarithmic derivative for `r = 0`.
+
 **Sign in the sources.** At `h = 2` the sign printed in Theorem 4.3.1
 is negative, while Kato 2004, Proposition 10.12, prints a positive sign
 for the modular case. The formalization should compute the sign from
@@ -137,6 +158,12 @@ the defining maps and compare the two conventions in the modular
 specialization of KatoEulerSystems §3a.1.
 
 ## Downstream consumers
+
+The headline equality in §LER.2.2 needs filtered period rings with
+connection for imperfect residue fields and the regulator on
+norm-compatible Milnor symbols. These carriers are construction
+targets here and are unavailable at the pinned library revisions.
+
 
 KatoEulerSystems §3a.1 verifies the hypotheses for its modular
 completion and compares §LER.2.2 to the normalization of Kato 2004
@@ -154,9 +181,8 @@ roadmaps.
 
 ## References
 
-- Kazuya Kato, [*Generalized explicit reciprocity laws* (author manuscript)](https://web.archive.org/web/20220531053712/http://www.math.columbia.edu/~phlee/F16-Kato/GER.pdf),
-  Adv. Stud. Contemp. Math. (Pusan) 1 (1999), 57–126.
+- Kazuya Kato, *Generalized explicit reciprocity laws*, Adv. Stud. Contemp.
+  Math. (Pusan) 1 (1999), 57–126. Section and equation numbers follow the
+  paginated manuscript of the article (Theorem 4.3.1 on manuscript p. 23).
 - Kazuya Kato, [*p-adic Hodge theory and values of zeta functions of modular forms*](https://www.numdam.org/item/AST_2004__295__117_0/),
   Astérisque 295 (2004), 117–290.
-- Olivier Brinon, [*Représentations cristallines dans le cas d’un corps résiduel imparfait*](https://numdam.org/item/AIF_2006__56_4_919_0/),
-  Ann. Inst. Fourier 56 (2006), 919–999.
