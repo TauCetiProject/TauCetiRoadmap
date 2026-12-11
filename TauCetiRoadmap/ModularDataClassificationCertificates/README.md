@@ -544,6 +544,59 @@ by the source to establish completeness. A checked set of models alone does
 not prove that every constituent is captured. This is a separate construction
 obligation, not a new input silently added to the restricted §2.1 target.
 
+The starred models also require the following explicit source dictionary;
+counts alone do not specify actual representation objects. Use the source
+` s₀=((0,1),(-1,0)) ` and ` t=((1,1),(0,1)) `, with one-dimensional
+characters C₂(s₀)=C₂(t)=−1 and C₃(s₀)=i, C₃(t)=−i
+(printed521–522). C₃(s₀⁻¹)=−i, so retain the inverse-generator adapter
+when comparing to the canonical s. The twists are actual tensor factors,
+not replacements of the quadratic parameter r.
+
+| Exact level | Source starred model | Parameter restrictions | Degree / count |
+|---|---|---|---|
+|4|C₂⊗R₂⁰(1,3)₁|fixed r=1,t=3; indicated selected constituent|3 /1|
+|8|C₃⊗R₃⁰(1,3,χ₁)₁|χ₁=1; fixed r=1,t=3|6 /1|
+|16|C₂⊗R₄²(r,3,χ)|r∈{1,3}, χ≠1; no constituent subscript on this factor|6 /2|
+|16|N₃(χ)₊⊗R₄⁰(1,7,ψ)₊|χ primitive, χ²=1; ψ(α)=−1, ψ(−1)=1|12 /2|
+|32|C₃⊗R₅²(r,1,χ)₁|r∈{1,3}; χ=χ₁ or χ_α, with χ_α(α)=1 and χ_α(−1)=−1|12 /4|
+|64|C₂⊗R₆⁴(r,t,χ₁)₁|r∈{1,3,5,7}, t∈{1,3}, χ₁=1|12 /8|
+
+These are the literal starred rows of printed522–525. At level64 the
+printed shared count16 combines eight starred and eight neighboring
+nonstarred models; it is not sixteen exceptions. The level8 t=3/t=7
+selected factors are source-equivalent and must not be counted twice.
+The superscript on R, exact level exponent, character and selected-constituent
+subscript are different parameters. Prove the actual norm-one group and
+source element α, the constrained χ/ψ enumeration, the indicated plus or
+selected subspaces, and the one-dimensional tensor twists on those same
+carriers. In particular, the level16 degree12 count2 does not prove uniqueness
+of ψ or enumerate the primitive involutive χ by itself.
+
+For the constrained characters, use the source norm-one groups of
+§2 (printed494–496). The N₃ group is C₆×C₂: choose ζ of order6 and
+α_N of order2. Primitive involutive χ has χ(α_N)=−1 and χ(ζ)=±1,
+so there are two character choices. For R₄⁰(1,7), the group is
+⟨−1⟩×⟨α_R⟩ with both generators of order2; the displayed ψ values
+therefore determine one character. For R₄²(r,3), the group is ⟨−1⟩
+of order2, so χ≠1 is unique. For R₅²(r,1), the group is
+⟨−1⟩×⟨α₅⟩ with both generators of order2, and nonprimitive means
+χ(α₅)=1; the two choices χ(−1)=±1 yield χ₁ and χ_α.
+With the displayed r choices these yield the level16 counts2 and2 and
+level32 count4 without inferring character existence from the table count.
+Prove the actual norm-one group decompositions and primitive-character
+criterion before transporting these character counts to representation
+models. The α symbols belong to their respective groups and must not be
+identified across factors or with alternate character names without a map.
+
+The native dictionary must prove canonical representative coverage and
+inequivalence, retaining the nonprimitive-character changes and exponent
+restrictions in source equations(13)–(15), printed513. Generator-spectrum
+comparisons in §7 (printed514–515) and the table count comparison have
+separate hypotheses; a primitive-character irreducibility theorem does not
+by itself certify the nonprimitive selected factors or starred tensor
+products. These remain construction targets supporting the complete-family
+premise above, not a claim of completed modular-data enumeration.
+
 For an actual irreducible complex representation of exact local level p^λ
 and degree≤12, the §9 degree tables give the following necessary level set:
 `{2,4,8,16,32,64,3,9,27,5,25,7,11,13,17,19,23}`, with the trivial level1
