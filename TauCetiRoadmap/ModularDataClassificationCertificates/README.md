@@ -617,6 +617,65 @@ not a congruence hypothesis; projective data still needs its exact linear
 lift. This source route neither proves the raw finite-list classification
 nor replaces §3.3.5's fusion bound and effective-enumeration obligations.
 
+An independent count-to-coverage target makes the complete-family premise
+explicit. For a finite group G, let (V_i) indexed by finite I be actual
+irreducible finite-dimensional complex representations, pairwise
+inequivalent. If |I| equals the number of conjugacy classes of G, prove
+that every actual irreducible representation of G is equivalent to some
+V_i. Descend characters to ConjClasses G; their bilinear pairing
+`B(f,h)=|G|⁻¹ Σ_g f([g])h([g⁻¹])` is the identity matrix by character
+orthogonality, so they are independent. The count equality makes them a
+basis of the finite quotient-function space. A missing irreducible W
+would be orthogonal to every basis member; expanding its character would
+give B(χ_W,χ_W)=0, contradicting irreducible self-orthogonality1.
+This proof does not assume a preexisting classification of all irreducibles.
+Own the quotient descent, function-space dimension/basis and pairing
+adapters. Mathlib Representation.char_conj/char_orthonormal and the FDRep
+versions supply the actual character identities under their finite-group,
+algebraically closed field and invertible-cardinality hypotheses.
+
+The independent count source is A. Nobs, *Die irreduziblen Darstellungen
+der Gruppen SL₂(ℤₚ), insbesondere SL₂(ℤ₂). I*, Comment. Math. Helv.51
+(1976),465–489, §4/Satz5 (printed488). For SL₂(ℤ/p^λ), its cumulative
+conjugacy-class count is `p^λ+4(p^λ−1)/(p−1)` for odd p and λ≥1;
+for p=2 it is3 at λ=1,10 at λ=2, and `23·2^(λ−2)−16` at λ≥3.
+The source proves this from Lemmas6/9: determinant-one conjugacy normal
+forms, the norm-form equivalence criterion and norm-image coset counts
+in Tables1–3. Prove these finite-ring enumeration and count adapters;
+the displayed source formulas alone are not Lean suppliers.
+
+For G_λ, count the entire family of exact-level models at exponents
+μ≤λ inflated along actual surjective reduction maps, including the
+trivial exponent0 model. Prove preservation of irreducibility and
+equivalence under inflation, and that different exact levels cannot be
+equivalent. Then compare the cumulative distinct family count with
+Satz5. To interpret class-count differences as numbers of all irreducibles,
+also supply the independent finite-group theorem equating irreducible
+isomorphism-class and conjugacy-class counts. Prove that generic supplier
+without the model classification under construction; alternatively use
+the differences only as numerical consistency checks for an independently
+counted model family. Under these group/representation adapters, consecutive differences
+give exact-level counts p+3 at exponent1 and `p^λ+3p^(λ−1)` at λ≥2
+for odd p; for p=2 they give2,7,20 at exponents1,2,3 and
+`23·2^(λ−3)` at λ≥4. In particular3/10 are cumulative small-level
+counts; 46/92/184 at exponents4/5/6 count all exact-level irreducibles,
+not just the starred exceptions. Maschke's actual invariant-complement
+and semisimple-representation interfaces then support decomposition of
+a considered finite-dimensional lift, retaining the nonzero
+cardinality-cast hypothesis.
+
+Keep this dependency graph acyclic. PartII printed515 derives some
+identities(12),(13),(16), and the small-level(13)–(15), after a
+completeness argument. Do not use those coverage-dependent derivations
+to obtain the canonical parameter count required for the same coverage
+proof. Supply independent explicit intertwiners before that count, or
+use a family/count construction independent of the identities and derive
+them after coverage. The source quadratic-module classification,
+primitive/nonprimitive conditions, small-level tensor exceptions and
+actual symmetric-basis transport remain separate obligations. Character
+coverage does not imply full numerical modular-data admissibility or
+the specified raw-list equivalence of §3.3.4.
+
 Compatible intertwiners retain all repeated t-eigenspace rotations and every
 possible unit-coordinate choice. A branch parameter space may be continuous.
 For fixed model matrices s,t and a compatible basis U, set s′=UsU† and
