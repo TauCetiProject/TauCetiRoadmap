@@ -11,7 +11,8 @@ them is statable at the pins, so the file states nothing; each headline theorem 
 
 * README §1.2, *semistable lattices have finite `E`-height in every weight, with exact zero and
   pole orders*: lacks semistable representations of `G_K` (the period ring `B_st` with its Galois
-  action, `D_st` and the semistability predicate, owned by PadicPeriodRings §4), Hodge–Tate weights,
+  action, `D_st` and the semistability predicate, owned by PadicPeriodRings §§5.5, 6.1–6.2, 7.3),
+  Hodge–Tate weights,
   and the étale realisation of Breuil–Kisin modules, which needs the action of `G_{K_∞}` on
   `W(C♭)`.
 * README §2.1, *recognition of the Breuil–Kisin module inside `W(C♭) ⊗ T`*: lacks the continuous

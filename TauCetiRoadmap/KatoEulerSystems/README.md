@@ -2979,7 +2979,7 @@ forms, which rests on it, is not claimed.
 
 For the elliptic character part of §7.9, use Tau Ceti
 `WeierstrassCurve.pointGaloisAction` in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois.lean`, which acts by applying
+`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois/Basic.lean`, which acts by applying
 field automorphisms to coordinates, and Mathlib `IsCyclotomicExtension.autEquivPow`
 in `Mathlib/NumberTheory/Cyclotomic/Gal.lean`, with
 `Polynomial.cyclotomic.irreducible_rat` over ℚ. The character evaluation is
