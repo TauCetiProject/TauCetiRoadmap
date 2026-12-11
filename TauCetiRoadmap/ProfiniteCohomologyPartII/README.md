@@ -273,8 +273,9 @@ degree-zero gauge `G = 1 + U` with `U_{i,i+1} = u_i`, whose inverse is a finite 
 `A′ = G⁻¹AG + G⁻¹dG` has adjacent entries `a′_{i,i+1}` and curvature `G⁻¹(dA + A²)G`, which has the
 same corner because `G⁻¹E₀ₙG = E₀ₙ`; clearing the corner of `A′` changes the value by a coboundary;
 the inverse gauge gives the reverse inclusion. Only finite sums and products occur, so the argument
-works over `𝔽_p` and `ℤ/8` and preserves continuity. This is the specialization to `C•_cts(Γ, R)` of
-DGAInfinity §8.5. For trivial
+works over `𝔽_p` and `ℤ/8` and preserves continuity. For `n ≥ 2` this is DGAInfinity §8.5 for
+`1 × 1` blocks in `C•_cts(Γ, R)`, which has the same defining systems and gives each the negative of
+its value in 0.3; for `n = 1` every value is the empty sum `0`. For trivial
 coefficients the statement is empty, every class having one representative. (HW, §7, p. 26, which
 records that changing the cocycles conjugates the adjacent character.)
 *Needs:* 0.3; DGAInfinity §8.5; ProfiniteCohomology
@@ -2073,7 +2074,7 @@ roadmap supplies its finite-group and local inputs (see Downstream consumers).
   defining systems make them defined, with their indeterminacy recorded. Layer 0 uses them with all
   degrees one and Kraines' sign.
 - §8.5: for a unital DG algebra or DG category over any commutative ring, the set of values of a
-  degree-one matric Massey product depends only on the cohomology classes of its adjacent inputs,
+  degree-one matric Massey product of `n ≥ 2` adjacent inputs depends only on their cohomology classes,
   proved by the finite unipotent gauge transformation `A ↦ G⁻¹AG + G⁻¹dG` with `G = 1 + U` and no
   rational coefficients.
 
