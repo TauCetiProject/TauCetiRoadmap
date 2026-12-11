@@ -167,13 +167,16 @@ do not replace the general lattice and sign proofs.
 ### 2.3 Semisimple products
 
 Compare the category and trace data for orthogonal products of root
-systems with the supplied braided Deligne product. Prove product
+systems with the supplied braided Deligne product. Construct the product
+pivotal structure here and prove multiplicativity of pivotal traces,
+including d_(X⊠Y)=d_X d_Y. Prove product
 formulas for simples, d, θ, S and transparent centre, and deduce
 modularity exactly from that of each factor. Transport compatible
 primitive phases factorwise. Full-P simple-factor Table 1 alone does
 not settle a non-product intermediate lattice.
 *Needs:* §§1.2, 2.2; BraidedFusionAndModularData §0.2's braided
-Deligne product and PivotalSpherical §6.4's inherited trace contracts. The
+Deligne product and PivotalSpherical §6.4's Deligne product of fusion
+categories and its simple classes. The
 unbraided finite Deligne product is supplied by FiniteTensorAndExactModuleCategories.
 
 ## Layer 3: intermediate lattices and ordinary modularization
@@ -236,8 +239,7 @@ its braided descent and spherical structure with the supplied
 de-equivariantization. The general full-centre de-equivariantization
 statement belongs with TensorGroupActionsAndEquivariantization Layer 3;
 it is recorded here only for this quantum specialization, not claimed
-as a new generic quantum theorem. Its current §3.2 states the adjacent
-faithful-grading criterion, not this full-centre corollary.
+as a new generic quantum theorem.
 Bruguières' paper is the original modularization reference.
 
 Identify quotient simples through the actual module/stabilizer
@@ -256,6 +258,7 @@ fixed-point calculations are owned here.
 
 ### 4.1 Cyclotomic trace field and scalar normalization
 
+Set K=ℚ(s) for the fixed primitive phase s.
 Prove raw S, d and θ lie in ℚ(s) through the integer-exponent formulas
 and nonzero B₀₀. No integrality of a ratio follows from this field
 inclusion alone. Put Δ² = Σλ dλ², choose the positive real Δ in the
@@ -265,13 +268,13 @@ claiming they already lie in ℚ(s) requires an additional proof.
 
 This Weyl-field calculation applies to the original quantum category and
 its X-labelled full subcategories. For an ordinary modularization C_quot,
-construct a finite extension K_D/K defining the regular algebra, its
+construct a finite extension K_quot/K defining the regular algebra, its
 multiplication and the resolved simple-module idempotents. Prove split
-quotient and ribbon descent over K_D and its scalar-extension comparison
+quotient and ribbon descent over K_quot and its scalar-extension comparison
 with the actual ℂ category C_quot. Construct this field from the finite
 algebra/module and stabilizer-cocycle data of §3.3; existence and the
 chosen splitting field are owned targets, not inferred from orbit sums.
-The quotient S and twist lie in this proved K_D; normalized quotient S
+The quotient S and twist lie in this proved K_quot; normalized quotient S
 may additionally require its own dimension square root. They are not
 asserted to lie in K merely because the pre-quotient Weyl matrix does.
 
@@ -288,18 +291,25 @@ signed-permutation Galois laws as hypotheses. Neither supplier proves
 these hypotheses for the actual quantum data. Prove here that the
 chosen phase τ+/Δ and κ have finite order, and establish the actual
 lift's congruence-kernel containment with a proved level and its
-finite-quotient representation. State and discharge the complete
-hypotheses of any generic modular-category arithmetic theorem used;
-when they have not been proved, the corresponding arithmetic conclusion
-remains conditional. These quantum-specialization targets are not
+finite-quotient representation, using Dong–Lin–Ng Theorem II(i), printed
+p.2124. Discharge that the actual nondegenerate quantum category is a
+modular category over ℂ and that (sMat,κT), with the matched source
+generator and normalization conventions, is its modular representation.
+The theorem then gives n=ord(κT), N∣n∣12N with N=ord(T); its part(ii)
+gives the cyclotomic field. Finite order of κ and τ+/Δ follows by comparing
+κT with T. Finite level and cyclotomic rationality are conclusions of
+this theorem, not additional hypotheses. These quantum-specialization targets are not
 consequences of the two-generator relations alone. Compare Galois transport with the primitive-root
 and matrix-basis conventions; ordinary entrywise conjugation does
 not automatically preserve the selected positive normalization.
 Take C_K to be QuantumGroupsAtRootsOfUnity §§9.2–9.4's category
-C(G,q,s) at k=K=ℚ(s), under the same characteristic-zero and Sawin
-bound hypotheses. Its alcove labels, split simple endomorphisms,
-braiding, twist and fusion decompositions are supplied there; §9.1's
-residue-field hypothesis gives splitness. Do not construct a second
+C(G,q,s) at k=K, under the same characteristic-zero and Sawin
+bound hypotheses. Its alcove labels and split simple endomorphisms are supplied there;
+braiding and twist come from §§2.2–2.3 and descend through §9.1. Apply
+§9.5 over ℂ to C_orig, with its algebraically closed characteristic-zero
+and Sawin-bound hypotheses. Transport fusion multiplicities to C_K only
+through the ribbon scalar-extension equivalence and split-simple Hom
+comparison proved below. The residue-field hypothesis of §9.1 gives splitness. Do not construct a second
 K-linear ribbon category. Own here the specified ribbon equivalence
 C_K ⊗_K ℂ ≃ C_orig at the chosen embedding: compare the actual
 specialized tilting modules and finite Hom spaces under scalar extension. Prove the negligible trace ideal
@@ -334,16 +344,18 @@ owner; ModularDataClassificationCertificates §2.1 consumes these laws
 as hypotheses. The quantum root/phase realization and scalar-extension
 comparison are owned here, while C_K retains its quantum-root owner. Source for
 the modular-representation Galois laws: Dong–Lin–Ng, Theorem II(ii)–(iv);
-its cyclotomic field, finite-level and representation-normalization
-hypotheses are independently supplied, not consequences of a Weyl sum.
+its actual modular-category and modular-representation hypotheses are
+discharged here. Finite level and cyclotomic rationality are conclusions
+of parts(i)–(ii); source normalization and the chosen matrix realization
+still require comparison and do not follow from a Weyl sum.
 
-For C_quot use the proved K_D-model and a specified field embedding
-K_D → ℂ extending the cyclotomic embedding. The extension need not
-preserve K_D as a subfield of ℂ. Prove transport of the regular algebra,
+For C_quot use the proved K_quot-model and a specified field embedding
+K_quot → ℂ extending the cyclotomic embedding. The extension need not
+preserve K_quot as a subfield of ℂ. Prove transport of the regular algebra,
 local modules and resolved simple labels before comparing the quotient
 matrices; fixed-point resolution remains part of the comparison.
 
-*Needs:* §§1.2, 2.2 and 3.3; QuantumGroupsAtRootsOfUnity §§9.1–9.4;
+*Needs:* §§1.2, 2.2 and 3.3; QuantumGroupsAtRootsOfUnity §§2.2–2.3 and 9.1–9.5;
 BraidedFusionAndModularData §§3.1–3.2; ModularRepresentationCertificates
 §§1.3 and 4.2; ModularDataClassificationCertificates §2.1. These last
 two suppliers consume the arithmetic witnesses proved or explicitly
@@ -366,7 +378,7 @@ modular-category construction or an integral ribbon-category model
 requires separate categorical base-change and semisimplicity theorems;
 the matrix specialization is not their substitute.
 
-For C_quot, construct a localization of the integer ring of the proved K_D
+For C_quot, construct a localization of the integer ring of the proved K_quot
 that contains the regular-algebra structure constants, resolved
 idempotents and quotient matrix entries. Clear their finitely many
 algebraic denominators and state the excluded primes explicitly.
