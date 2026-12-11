@@ -965,6 +965,34 @@ For finite `M` and an integral point `x:A→O'`, define its **torsion-free speci
 
 Source: Khare–Wintenberger II, Corollary 2.3, pp. 9–10; Iyengar–Khare–Manning, §2.1, p. 13; Le–Le Hung–Levin–Morra, before (5.9), p. 126. Needs: §§4.2–4.4, native torsion submodule and finite-module structure over a DVR.
 
+### 4.8 Reduced completed tensor products of flat coefficient rings
+
+Let `O` be the ring of integers of a finite extension `E/ℚ_p`, with residue field `k`, and let `A,B` be complete Noetherian local `O`-algebras with residue field `k`, flat over `O`, with completed tensor product `A⊗̂_O B` of §1.12. Then `A⊗̂_O B` is again complete Noetherian local, `O`-flat, with residue field `k`. For `x∈A`, `y∈B` and each property P among reduced, normal, Cohen–Macaulay and regular: if `A[1/(px)]` and `B[1/(py)]` have P, then `(A⊗̂_O B)[1/(pxy)]` has P. In particular, if `A` and `B` are reduced then `A⊗̂_O B` is reduced, since it is `O`-flat with reduced generic fibre. No geometric hypothesis on the factors enters: their generic fibres are algebras over a field of characteristic zero, where reduced and geometrically reduced agree. The completed tensor product does not commute with inverting `p`, and `A[1/p]` is not local, so the generic fibres are compared through Serre's conditions `(R_i)` and `(S_i)`; the statement is Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, Proposition A.1 for these conditions and Corollary A.2, and it is not derived in this section.
+
+**Checks.**
+
+- `O[[X]]⊗̂_O O[[Y]]=O[[X,Y]]`, a regular domain.
+- For every `p`, `A=B=O[[x]]/(x²−p)` with `p` not a square in `E` gives `A⊗̂_O B=O[[x,y]]/(x²−p,y²−p)`. Its generic fibre `E(√p)⊗_E E(√p)≅E(√p)×E(√p)` is reduced, so the ring is reduced; it is not a domain, since `(x−y)(x+y)=0` with both factors nonzero. Reducedness is preserved, integrality is not (§4.9).
+- Flatness cannot be dropped: `A=k[[x]]` is reduced but killed by `π`, `B=O[[y]]/(y²−π)` is a domain, and `A⊗̂_O B=k[[x,y]]/(y²)` contains the nonzero nilpotent `y`.
+
+Source: Caraiani–Emerton–Gee–Geraghty–Paškūnas–Shin, Appendix A, Proposition A.1 and Corollary A.2, pp. 82–84.
+
+*Needs:* §1.12; `SchemeAndStackFoundations` §0.17 (Serre conditions and Cohen–Macaulay rings); native localization.
+
+### 4.9 Geometrically integral components after a finite coefficient extension
+
+Let `O` be the ring of integers of a finite extension `E/ℚ_p`, with residue field `k`, and `A` a complete Noetherian local `O`-flat algebra with residue field `k`. For a finite extension `E′/E` with integers `O′`, the algebra `A′=A⊗_O O′` is finite and flat over `A`, complete Noetherian local and `O′`-flat, with the residue field of `O′`. Such an `A` is geometrically integral when `A⊗_O O′` is a domain for every finite `E′/E`. Then: (1) the minimal primes of `A′` are exactly the primes lying over minimal primes of `A`, and `A` is equidimensional exactly when `A′` is; (2) if `A` is a domain, the number of minimal primes of `A⊗_O O′` is bounded independently of `E′`, and `A⊗_O O′` is a domain as soon as it has a single minimal prime; (3) there is a finite extension `E′/E` such that `A′/𝔓` is geometrically integral over `O′` for every minimal prime `𝔓` of `A′`; every `E′` maximizing the number of minimal primes of `A′` has this property, and so does every finite extension of such an `E′`. The statement is Hu–Paškūnas, Lemmas A.2–A.5; it is not derived in this section. In (1), going down for the flat extension `A→A′` and lying over for the finite one give the minimal primes and their dimensions; the bound in (2) is the generic degree of `A` over a power series subring `O[[x_1,…,x_d]]` over which it is finite; and (3) follows from (1) and (2), since a further extension that split some `A′/𝔓` would increase the number of minimal primes.
+
+**Checks.**
+
+- `A=O[[x]]/(x²−π)` is a domain. Over `E′=E(a)` with `a²=π`, `A′=O′[[x]]/((x−a)(x+a))` has the two minimal primes `(x−a)` and `(x+a)`, distinct since `2a≠0`, with quotients `O′`, which are geometrically integral.
+- `A=O[[u,v]]/(uv)` already has the geometrically integral minimal-prime quotients `O[[u]]` and `O[[v]]`; no extension is needed, and both have dimension 2.
+- Flatness cannot be dropped: for `A=k[[x]]`, killed by `π`, the minimal-prime quotient of `A⊗_O O′` is `k′[[x]]`, and `k′[[x]]⊗_{O′}O″=(O″/π′O″)[[x]]` has nonzero nilpotents for every ramified `E″/E′`, so no finite extension makes it geometrically integral.
+
+Source: Hu–Paškūnas, Appendix A, Lemmas A.2–A.5, pp. 49–50; Böckle–Iyengar–Paškūnas, proof of Lemma 6.3, applies (3) to the auxiliary factors of a patched ring.
+
+*Needs:* §§1.12, 1.14, 4.6; native going down for flat extensions, lying over for integral extensions and minimal primes.
+
 ### Examples
 
 A finite ring with nonnilpotent uniformizer has an integral characteristic-zero point; the same ring with a framing variable remains pointed but ceases to be finite. The extra diagonal variable at a characteristic-`p` local-field point is essential in dimension counts. Paired geometric components, rather than arbitrary pairs of domains, control completed tensor components.
@@ -1870,7 +1898,7 @@ The arithmetic interface for `LocalGaloisDeformationRings` §F.0.1 specializes �
 
 The common interface for `PadicFamilies` §0a.0 uses §7.3's `IsMinimal` on native complexes and its chosen finite-free retracts; §7.5's `CompleteFlatComplex`, completed direct sum, the completed residue-basis comparison, the matrix comparison for complete flat modules and minimal retracts; and §7.8's completion comparison for finite derived Hom preserving identity and composition. Application names for these predicates and comparisons are aliases or specializations of this package. A decreasing open-ideal tower cofinal with maximal-ideal powers uses the supplied cofinal-limit comparison to transport §7.8's equivalence, retaining the coefficient projections. Compatible perfect-system effectivity and based models use `DerivedModuleAlgebra` §§1.E.0–1.E.1; applying §7.3 to choose minimal representatives and retaining their given reduction identifications is the extra minimal-model comparison. Ordinary projectors, operator-equivariant comparisons and their coherent coefficient-tower diagrams are application targets.
 
-Arithmetic patching applications supply the complexes, dimension bounds, component calculations, residual comparisons and characteristic-zero seed. Freeness and support results here apply with those data; they do not assert an automorphy lifting theorem by themselves.
+Arithmetic patching applications supply the complexes, dimension bounds, component calculations, residual comparisons and characteristic-zero seed. Freeness and support results here apply with those data; they do not assert an automorphy lifting theorem by themselves. CompletedCohomologyAndLocalGlobalCompatibilityPartII §2.1 uses §4.8 for the reducedness of a completed tensor product of reduced flat factors and §4.9 for the coefficient extension that makes their components geometrically integral.
 
 ## Existing formalizations
 
@@ -1992,3 +2020,5 @@ Page numbers below refer to the versions specified here. Stacks tags are the sta
 - B. Bhatt, L. Ma, Z. Patakfalvi, K. Schwede, K. Tucker, J. Waldron and J. Witaszek, [*Globally +-regular varieties and the minimal model program for threefolds in mixed characteristic*](https://arxiv.org/pdf/2012.15801v3), arXiv:2012.15801v3, §2.1, pp. 10–11.
 - D. Clausen, A. Mathew and M. Morrow, [*K-theory and topological cyclic homology of henselian pairs*](https://arxiv.org/pdf/1803.10897v2), arXiv:1803.10897v2, Definition 5.1 and Example 6.7, pp. 38, 53; B. Bhatt and A. Mathew, [*Syntomic complexes and p-adic étale Tate twists*](https://arxiv.org/pdf/2202.04818v2), arXiv:2202.04818v2, §4.4, pp. 20–21.
 - L. W. Christensen and S. B. Iyengar, [*Dimension of finite free complexes over commutative Noetherian rings*](https://www.math.ttu.edu/~lchriste/download/codim.pdf), author copy dated 9 September 2020, published Contemp. Math. 773 (2021), 11–17; citations use author pp. 2–5.
+- A. Caraiani, M. Emerton, T. Gee, D. Geraghty, V. Paškūnas and S. W. Shin, [*Patching and the p-adic local Langlands correspondence*](https://arxiv.org/pdf/1310.0831v5), arXiv:1310.0831v5 (2016), published Camb. J. Math. 4 (2016); Appendix A, Proposition A.1 and Corollary A.2, pp. 82–84.
+- Y. Hu and V. Paškūnas, [*On crystabelline deformation rings of Gal(Q̄_p/ℚ_p)*](https://arxiv.org/pdf/1702.06019v2), arXiv:1702.06019v2 (2018); Appendix A, Lemmas A.2–A.5, pp. 49–50.

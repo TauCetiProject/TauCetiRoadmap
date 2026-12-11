@@ -1687,6 +1687,22 @@ The proof is the computation `((S,m)j)²=(mSS^{−T},m²)` and `ν((S,m)j)=−m`
 
 *Needs:* `ArithmeticGaloisRepresentations`, §7.4 (`CHTGroup`, its multiplier and the computation for `Γ=ℤ/2`); [1.17](#117-g-valued-framed-deformation-rings); [F.1.1](#f11-the-lifting-functor); `MvPowerSeries` (Mathlib).
 
+### 1.26 Components of the framed ring at `p`
+
+Let `K/ℚ_p` be finite, `μ=μ_{p∞}(K)`, `d≥1` and `ρ̄:G_K→GL_d(k)` continuous, every `p` allowed, and let `R□` be the framed ring of 1.1. Assume that `E` contains the values of every character `χ:μ→𝒪^×`, which a finite extension of `E` achieves. The determinant of the universal lift, composed with `Art_K` on `μ`, makes `R□` an `𝒪[μ]`-algebra; put `R^{□,χ}=R□⊗_{𝒪[μ],χ}𝒪`, the quotient fixing `det` on `μ` of 1.24. Then: (1) `R□` is a local complete intersection, flat over `𝒪` of relative dimension `d²+d²[K:ℚ_p]`, hence equidimensional; (2) every `R^{□,χ}` is a nonzero `𝒪`-flat normal domain, and it is geometrically integral: `R^{□,χ}⊗_𝒪𝒪′` is a domain for every finite extension `E′/E` with integers `𝒪′`; (3) `R□[1/p]≅∏_χR^{□,χ}[1/p]`, and the minimal primes of `R□` are exactly the kernels of the maps `R□→R^{□,χ}`, one for each χ, pairwise distinct; (4) `R□` is reduced and `R□[1/p]` is normal.
+
+The statement is Böckle–Iyengar–Paškūnas's Corollaries 3.38, 4.19, 4.21 and 4.22; it is not derived in this section. Corollary 3.38 applies to `R□` itself, and a complete intersection is Cohen–Macaulay, hence equidimensional. Corollary 4.19 gives normal domains, and the proof of Corollary 4.21 gives `𝒪`-flatness and nonvanishing of the special fibres. Geometric integrality holds because `R^{□,χ}⊗_𝒪𝒪′` is the ring `R^{□,χ}` of `ρ̄⊗_k k′` over `𝒪′` (1.12), to which Corollary 4.19 applies again, as in the proof of their Lemma 6.3. Since `𝒪[μ][1/p]` is a product of copies of `E` indexed by the χ, (3) follows from (1) and (2), and (4) from (3).
+
+**Checks.**
+
+- For `d=1`, `R□≅𝒪[μ][[X₁,…,X_{[K:ℚ_p]+1}]]` (1.19), so `R^{□,χ}≅𝒪[[X₁,…,X_{[K:ℚ_p]+1}]]` for each χ, there are `|μ|` minimal primes, and the relative dimension is `1+[K:ℚ_p]=d²+d²[K:ℚ_p]`.
+- The hypothesis on `E` is needed. For `p` odd, `K=ℚ_p(ζ_p)`, `d=1`, trivial `ρ̄` and `E=ℚ_p`, `μ=μ_p` and `𝒪[μ][1/p]≅ℚ_p×ℚ_p(ζ_p)`, so `R□` has two minimal primes, not `p`; the quotient for the nontrivial characters is `ℤ_p[ζ_p][[X₁,…,X_p]]`, a domain that is not geometrically integral, since after extending scalars to `ℤ_p[ζ_p]` it has `p−1` minimal primes.
+- For `p=2`, `K=ℚ_2`, `d=1` and trivial `ρ̄`, `R□≅ℤ_2[T]/(T²−1)[[X,Y]]` has the minimal primes `(T−1)` and `(T+1)` and is reduced, but it is not their product: modulo 2, `T²−1=(T+1)²`, so the two components meet in the special fibre. Statement (3) decomposes `R□[1/p]`, not `R□`.
+
+*Needs:* [1.1](#11-the-local-framed-deformation-ring); [1.12](#112-local-deformation-rings-under-change-of-coefficients); [1.19](#119-the-universal-deformation-ring-of-a-character); [1.24](#124-fixed-determinant-rings-by-twisting-the-functor-𝒳-and-the-power-map-φ_d).
+
+(Sources: [BIP23], Corollaries 3.38, 4.19, 4.21 and 4.22 with their proofs, and the proof of Lemma 6.3.)
+
 ### Examples
 
 For `p` odd and `K=ℚ_p`, the rank-one trivial residual character has `R□=𝒪[[X,Y]]`, the two parameters being pro-`p` units and Frobenius. There is no framing variable in rank one. If the determinant is fixed, a rank-one lift is that determinant character itself and its ring is `𝒪`; scalar twisting identifies the unfixed ring with the character ring. For Schur rank-two residual data, forgetting the basis instead has three formal variables: `R□≅R[[X₁,X₂,X₃]]`, with the forgetful structural map retained.
@@ -4040,7 +4056,7 @@ extensionality, inclusion maps and surjectivity, and the trace-surjectivity crit
 maps. Its local-condition comparisons use F.3.1's jointly injective and truncation
 detection theorems. The fixed-determinant interfaces are those of F.2.9 and F.3.2.
 
-`AbelianSurfacesModularity`, §§4.5 and 6.6, uses §2.31 for the absence of ramified lifts of an unramified residual representation without Frobenius eigenvalue ratio `q`. `AutomorphyLiftingBeyondTaylorWiles`, §§1.4, 1.6 and 2.2, uses §2.33 for its two-scalar Taylor–Wiles local problems when residual Frobenius is not semisimple. §2.34 states part of the minimal conditions at ramified primes that `GL2ModularityLiftingPartII` needs in its conventions and §§3.5, 3.6 and 7.1. `PotentialAutomorphyInfrastructurePartII` uses §4.16 in §1.4 and §1.25 in §§4.4 and 5.3; §F.0.3 states the general lemma behind the component statement it needs in §§4.6 and 7.18.
+`AbelianSurfacesModularity`, §§4.5 and 6.6, uses §2.31 for the absence of ramified lifts of an unramified residual representation without Frobenius eigenvalue ratio `q`. `AutomorphyLiftingBeyondTaylorWiles`, §§1.4, 1.6 and 2.2, uses §2.33 for its two-scalar Taylor–Wiles local problems when residual Frobenius is not semisimple. §2.34 states part of the minimal conditions at ramified primes that `GL2ModularityLiftingPartII` needs in its conventions and §§3.5, 3.6 and 7.1. `PotentialAutomorphyInfrastructurePartII` uses §4.16 in §1.4 and §1.25 in §§4.4 and 5.3; §F.0.3 states the general lemma behind the component statement it needs in §§4.6 and 7.18. `CompletedCohomologyAndLocalGlobalCompatibilityPartII`, §§2.1, 4.1–4.2 and 5.2, uses §1.26 for the components of the unrestricted framed ring at `p`.
 
 ## References and numbering
 
