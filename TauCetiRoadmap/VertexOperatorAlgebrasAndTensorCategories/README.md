@@ -1968,6 +1968,41 @@ roadmap owns the comparison; it consumes the actual analytic suppliers of
   the zigzag scalar times the actual fusion matrix; they allow that scalar
   to vanish before the independent genus-one argument is supplied.
 
+Compare the later actual producers before treating these source inputs as
+unproved. GenusOneG1fSubstitution's `sandwich` proves
+`C_N(Y_n(w,x))=bracketModes_n(C_P(w),C_Q(x))` for every insertion among
+lowest-weight modules. Its `normalizedIntertwinerSubstitution_holds` equates
+the independently constructed complex-power bracket modes with the
+transported modes. The formal coefficient sums have finite support by
+truncation; the proof uses square-energy grading and the strict lower-level
+filtration, including modes whose output weight is outside the level coset.
+Transport these equalities and the normalized variable back to the canonical
+all-state intertwiner. This formal producer does not alone identify the
+evaluated genus-one analytic blocks.
+
+For the source Nice branch, track the following actual producer chain:
+
+| Genus-one input | Maintained producer to compare |
+| --- | --- |
+| Vacuum S covariance | GenusOneG1eSharp/GenusOneG1eVacuum: sharp bracket expansion from substitution and the convergent Laurent expansion |
+| Reversed-pair conjugation | GenusOneG1fSkew: nonzero vacuum-pairing proportionality, exact skew phase and vanishing traces of L[-1] images |
+| Non-vacuum channel S stability | GenusOneG1eStability: the same sharp bracket input |
+| Channel independence | GenusOneG1fSeparation: universal coefficient spanning, square-weight extraction, skew/braiding comparison and Zhu all-insertion trace independence |
+
+GenusOneG1dAssembly combines these inputs by continuation across a period
+cell, with the same transfer choices and nonzero normalization. The later
+HuangRigidG1 supplies all four input proofs, actual
+`vacuumChannelTransportInput_holds` and `zigzagNonzeroInput_holds`.
+Its source result is not merely the earlier conditional headline. Preserve
+Nice=StronglyRational∧PseudoUnitary, the actual exhaustive Zhu family,
+specified vacuum, PBW and analytic supplier premises in this comparison.
+In particular the skew producer uses a contragredient-vacuum isomorphism;
+do not omit that premise when transporting its one-dimensional pairing
+argument. Prove the original Huang route under 10.0a/10.0b's hypotheses
+separately, and retain its full multi-intertwiner analytic endpoint. Selected
+source producer bodies do not certify their complete native closure or the
+canonical transported proofs.
+
 The maintained conditional implication from vacuum-channel transport to
 fusion eigenvalues, and its equivalence with fusion eigenvalues plus
 nonzero zigzag, are comparison tools. They are not an independent producer
@@ -2668,7 +2703,11 @@ the second explicitly assumes the common Euler system, summability,
 weighted-sup and associativity inputs. The latter files supply actual
 genus-zero comparison material and conditional genus-one implications.
 Their source statements do not discharge the canonical analytic producer
-or the transitive native qualification required by this roadmap.
+or the transitive native qualification required by this roadmap. Also
+compare the later GenusOneG1fSubstitution, GenusOneG1fSkew,
+GenusOneG1fSeparation, GenusOneG1eSharp, GenusOneG1dAssembly and
+TensorCategories/Huang/HuangRigidG1 producers: earlier residual input
+definitions do not describe the completion state of these later files.
 
 ## References
 
