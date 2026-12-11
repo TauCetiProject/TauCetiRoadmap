@@ -377,7 +377,8 @@ Use VertexOperatorAlgebrasAndTensorCategories §1.1's ordinary V-module
 category, §1.6's actual intertwining operators, Layers 8–9's vertex tensor
 structure and Layer 10's duality/ribbon data, with their exact hypotheses.
 For model transport, take as data a small braided tensor category B and a
-specified braided tensor equivalence E:B≃Ord(V), with its actual tensor/unit
+specified braided tensor equivalence E:B≃Ord(V), where Ord(V) denotes that
+ordinary V-module category, with its actual tensor/unit
 maps and chosen dual, twist and pivotal comparisons. The target here is
 transport of the algebra/local-module/action constructions along E, not
 existence of an unspecified model. Construction of the actual ordinary
@@ -400,7 +401,7 @@ available, not a prerequisite of the general HKL 3.2 extension theorem.
 
 ### Same-extension field, grading and fixed-algebra comparisons
 
-Refine the existing correspondence on the actual V-module A and its
+Apply the HKL correspondence to the actual V-module A and its
 specified multiplication m:A⊠A→A and unit i:V→A. Under the exact HKL 3.2
 hypotheses above, construct the corresponding intertwiner Y_A and prove
 `m_z(u⊠_(P(z))v)=Y_A(u,z)v` in the completed evaluation, with
@@ -425,7 +426,8 @@ owned by the VOA supplier.
 When that same underlying A is supplied with a finite semisimple
 presentation `A≅⊕_i M_i^(m_i)`, construct its restriction to every actual
 weight α piece and prove `dim A_α=Σ_i m_i dim (M_i)_α`. Under the specified
-Schur/irredundancy hypotheses, identify m_i with dim Hom(M_i,A); compare
+Schur hypotheses End(M_i)=ℂ and pairwise non-isomorphism of the simple
+M_i, identify m_i with dim Hom(M_i,A); compare
 dim Hom(A,M_i) by finite-semisimple Hom symmetry before using the opposite
 orientation in a source formula. If a presentation repeats isomorphic simple
 labels, first aggregate their multiplicities by isomorphism class; each
@@ -446,51 +448,41 @@ is exactly i(V), identify the fixed
 VOA A^Γ with V as a conformal vertex subalgebra, including its actual
 inclusion and field maps, rather than only a vector-space isomorphism.
 
-The maintained HKLExtensionProperty additionally asks for Nice A, finite Γ,
-central-charge equality, fixed-VOA identification and an all-n graded
-multiplicity formula. Match each field separately on the same constructed
-extension and actual braided equivalence. HKL 3.2/3.4 and the regular
-algebra calculation do not automatically discharge this stronger record.
-At the maintained pin, TannakianRepG's homRightFDRepEquiv and
-finrank_hom_rightFDRep supply actual regular-representation Hom comparisons;
-TannakianAlgebra's regularAlgebra_of_factorized transports the commutative
-haploid algebra under its Deligne/pseudo-unitary/factorization hypotheses.
-TannakianInterface's sum_leftTranslHom supplies the unnormalized sum's
-factorization through the unit, not a normalized idempotence proof.
-Its iTannakian_of_inputs and the selected MainTannakian consumers still
-obtain the extension from an hHK input. These selected source bodies do
-not discharge the same-extension construction or stronger record; this
-qualification is not a source-wide absence claim.
-Any preservation of StronglyRational, PseudoUnitary or other Nice fields
-needs its own exact hypotheses and source theorem; HKL 3.5 retains its
-stated additional assumptions. No orbifold-rationality or arbitrary-model
+For a stronger extension predicate which also requires specified strong
+rationality and positivity conditions on A, compare those conditions only
+under their separately supplied definitions, hypotheses and preservation
+theorems. This roadmap neither states nor derives those extra predicates.
+The finite-group, central-charge, fixed-VOA and all-n multiplicity fields
+are compared on the same constructed extension and actual braided
+equivalence as above. HKL 3.2/3.4 and the regular-algebra calculation do not
+automatically discharge the stronger predicate; HKL 3.5 retains its stated
+additional assumptions. No orbifold-rationality or arbitrary-model
 realization theorem is inferred here.
 
-**Acceptance:** exact multiplication/intertwiner and module-field maps;
-two inverse functors on objects and morphisms; same-object all-weight
-decomposition; faithful-image and normalized-average comparisons; separate
-source qualification for any stronger extension predicate. Keep the
-generic tensor/equivariantization DAG of 0.1–0.4 unchanged. Sources: HKL
-3.2 proof, (3.13)–(3.17), Remark 3.3 and Theorems 3.4–3.5; the maintained
-TannakianInterface's stronger record is a comparison target, not its proof.
+Prove the exact multiplication/intertwiner and module-field maps, the two
+inverse functors on objects and morphisms, the same-object all-weight
+decomposition, and the faithful-image and normalized-average comparisons.
+The generic tensor/equivariantization constructions of 0.1–0.4 precede these
+conditional VOA applications. Sources: HKL 3.2 proof, (3.13)–(3.17),
+Remark 3.3 and Theorems 3.4–3.5.
 
 **Regular algebra orientation.** For the existing finite-dimensional
-representation carrier Rep_ℂ(G), use the function algebra A=ℂ^G with
+representation carrier Rep_k(G), use the function algebra A=k^G over a field k with
 pointwise multiplication and unit. Fix the structural left action
 `(L_g f)(x)=f(g⁻¹x)` and the commuting algebra action
 `(R_h f)(x)=f(xh)`. Prove L_g L_h=L_(gh), R_g R_h=R_(gh) and
 L_g R_h=R_h L_g; hence R_h is an algebra automorphism in this actual
-representation category. Constants identify Hom(1,A) with ℂ, giving
+representation category. Constants identify Hom(1,A) with k, giving
 haploidity. The exact sum satisfies
 
 `(Σ_h R_h)f = (Σ_y f(y))·1`,
 
-so it factors through the unit. Over ℂ its normalization by |G| gives the
+so it factors through the unit. When |G| is invertible in k, its normalization gives the
 projection onto constants. For the general de-equivariantization setting,
 transport the algebra, group action and these maps through the marked
-central embedding Rep_ℂ(G)→Z(D) and its forgetful functor to D, using
+central embedding Rep_k(G)→Z(D) and its forgetful functor to D, using
 2.1's ambient category D. A Tannakian equivalence is with the marked
-subcategory, not an assumption D≅Rep_ℂ(G).
+subcategory, not an assumption D≅Rep_k(G).
 Retain the fully faithful underlying embedding of Layer 2. The inversion
 algebra isomorphism I*f=f∘inv satisfies I* L_g=R_g I* and I* R_g=L_g I*;
 it explicitly compares the opposite regular convention. The structural L
@@ -506,7 +498,7 @@ ribbon realization with the extension property is only conditional evidence:
 neither existence of a numerical model nor the regular-algebra calculation
 discharges that premise. Exact actual category, algebra, module and action
 transports are mathematical targets on the canonical VOA specification;
-secondary proof provenance is listed in References.
+source comparisons are listed in References.
 
 ## Worked examples
 
@@ -640,13 +632,27 @@ Use existing Representation and group algebra APIs for Rep_k(G).
   commit 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
   Selected files are TensorCategories/Huang/RepPackagingAssembly.lean,
   HuangRigidAssembly.lean, ZhuRepModel.lean, and
-  Characters/Huang/TannakianRepG.lean and TannakianInterface.lean.
+  Characters/Huang/TannakianRepG.lean, TannakianAlgebra.lean and
+  TannakianInterface.lean.
   They provide proof material for structural/ribbon comparisons, matrix
   normalization, regular functions and the unit-factorization calculation.
   Their supplied actual module-family, rigidity and dual-pairing hypotheses
-  must be compared with the canonical carriers. The source HKL extension property is
-  an input to its assembly, not a completed correspondence theorem.
-  Preserve Fedor K. Popov's authorship and Apache 2.0 terms when adapting code.
+  must be compared with the canonical carriers. At this commit,
+  TannakianRepG's homRightFDRepEquiv and finrank_hom_rightFDRep prove
+  regular-representation Hom comparisons; TannakianAlgebra's
+  regularAlgebra_of_factorized transports the commutative haploid algebra
+  under its Deligne, pseudo-unitary and factorization hypotheses;
+  TannakianInterface's sum_leftTranslHom proves the unnormalized sum's
+  unit factorization, not normalized idempotence. Its iTannakian_of_inputs
+  and the selected MainTannakian consumers take the extension through an
+  hHK input. The HKLExtensionProperty record additionally assumes the
+  source's strong rationality and positivity predicate, finite Γ,
+  central-charge equality, fixed-VOA identification and an all-n graded
+  multiplicity formula. These read declarations do not prove that stronger
+  record or the same-extension construction; this is not a source-wide
+  absence claim. No external code is adapted in this roadmap amendment.
+  If code is later adapted, retain its file-header attribution to Fedor K.
+  Popov and the applicable Apache 2.0 terms.
 - [HKL] Y.-Z. Huang, A. Kirillov Jr. and J. Lepowsky, *Braided tensor
   categories and extensions of vertex operator algebras*, arXiv:1406.3420v1:
   Definition 3.1, Theorems 3.2/3.4/3.5.
