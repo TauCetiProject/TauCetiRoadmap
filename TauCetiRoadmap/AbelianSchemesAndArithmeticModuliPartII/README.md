@@ -1101,7 +1101,13 @@ o-minimal expansion of the real field. Let π₁,π₂ be the projections of eac
 definable γ:[0,1]→Z_t whose π₁ projection is semialgebraic and real analytic on (0,1),
 whose π₂ projection is nonconstant, with π₂(γ(0))∈π₂(Σ). Also construct the parameter-uniform
 block decomposition that yields this corollary, with the rational-coordinate height bound
-only in ℝᵃ; no rationality or height restriction is put on ℝᵇ. Use the maximum multiplicative
+only in ℝᵃ; no rationality or height restriction is put on ℝᵇ. Derive it from B2.25: by uniform
+finiteness, definable choice and cell decomposition, the points of Z whose ℝᵇ-coordinate is
+isolated in its fibre over ℝʳ×ℝᵃ lie on the graphs of finitely many continuous definable maps
+f_i:E_i→ℝᵇ with E_i⊆ℝʳ×ℝᵃ definable; B2.25, applied to each E_i as a family over ℝʳ, covers
+the rational points of height at most T of (E_i)_t by at most c·T^ε basic blocks, and the
+graphs of f_i(t,·) over these blocks form the decomposition. A point of Σ whose ℝᵇ-coordinate
+is not isolated gives γ inside its fibre, with constant π₁ projection. Use the maximum multiplicative
 height of the rational coordinates, with height at least one. In B2’s affine incidence relation
 y=γx−a, the unrestricted y is then also semialgebraic and becomes real analytic after
 restriction to an interval; no analytic second projection is required for an arbitrary
@@ -1116,7 +1122,7 @@ pp.19–20, GH line 931 and GH line 953; Gao–Ax, Theorem 5.2 proof, PDF pp.17�
 - For Z={0}×[0,1], the first projection of the resulting arc is constant and semialgebraic,
   while the second must be nonconstant; demanding variation in the rational coordinates is wrong.
 
-*Needs:* ShimuraVarieties §3.5a, o-minimal definable sets, dimension and cell decomposition.
+*Needs:* ShimuraVarieties §§3.4b–3.4e, o-minimal definable sets, uniform finiteness and cell decomposition, dimension, definable choice and curve selection; B2.25, block covering of rational points in definable families.
 
 ### B2.7 Free matrix word growth at bounded height
 
@@ -1467,6 +1473,40 @@ domain in equal real dimension (used in [GH][GH], Theorem 5.1 proof, PDF p.29) a
 constant-rank theorem are prerequisites of the dimension argument, with constant
 maximal rank chosen on a neighbourhood before computing a fibre dimension.
 
+### B2.25 Block covering of rational points in definable families
+
+Fix an o-minimal expansion of the real field (ShimuraVarieties §3.4b); definable means
+definable in it, and dimension is that of ShimuraVarieties §3.4d. For Z⊆ℝⁿ×ℝᵐ and t∈ℝᵐ write
+Z_t={x∈ℝⁿ : (x,t)∈Z}. A rational number a/b in lowest terms with b>0 has height max(|a|,b),
+a point of ℚⁿ has the maximum height of its coordinates, and Z_t(ℚ,T) is the set of points of
+Z_t∩ℚⁿ of height at most T. A point x of A⊆ℝⁿ is regular of dimension κ in A when A is a C¹
+submanifold of ℝⁿ of dimension κ near x. A basic block of dimension κ in ℝⁿ is a connected
+definable set B of dimension κ, regular of dimension κ at each of its points, contained in a
+semialgebraic set A⊆ℝⁿ of dimension κ that is regular of dimension κ at each of its points; a
+basic block of dimension 0 is a point (Pila09, Definition 3.2, p.5, author copy).
+
+For every definable Z⊆ℝⁿ×ℝᵐ and every ε>0 there are finitely many definable
+W_j⊆ℝⁿ×(ℝᵐ×ℝ^(μ_j)) and a constant c=c(Z,ε)>0 such that every nonempty fibre W_(j,(t,η)) is a
+basic block contained in Z_t, and for every t∈ℝᵐ and every T≥1 the set Z_t(ℚ,T) is contained
+in the union of at most c·T^ε of the fibres W_(j,(t,η)) (Pila09, Theorem 3.5, p.6, author copy).
+It is stated as a target resting on Pila09 and is not derived in this unit; B2.6 derives its
+semirational block decomposition from it.
+
+**Checks.**
+
+- For n=1 and Z=(0,1)×ℝᵐ, one family with every fibre (0,1), a basic block of dimension one
+  with A=(0,1), covers every Z_t(ℚ,T) by a single fibre.
+- For Z_t=(0,1), Z_t(ℚ,T) contains the ⌊T⌋−1 points 1/b with 2≤b≤T; for ε<1 their number
+  exceeds c·T^ε once T is large, so the covering cannot consist of blocks of dimension zero,
+  which are single points.
+- In R_exp the graph of exp on (0,1) is connected, definable, of dimension one and regular at
+  each point, but it is not a basic block of dimension one: a one-dimensional semialgebraic set
+  containing it lies in the zero set of a nonzero polynomial P(x,y), and P(x,eˣ)=0 on (0,1)
+  would make exp algebraic over ℝ(x). Every basic block contained in this graph is therefore a
+  point.
+
+*Needs:* ShimuraVarieties §§3.4b–3.4d (o-minimal structures, cell decomposition and definable dimension).
+
 ### Examples
 
 A constant genus-two curve inside its constant Jacobian is GH generically special but is not a torsion coset. The order-two circle subgroup has annihilator 2ℤ, which is not saturated (GH Definition 1.2 and §5).
@@ -1476,7 +1516,7 @@ A constant genus-two curve inside its constant Jacobian is GH generically specia
 The prerequisite interfaces for each target are the *Needs* clauses above. External inputs include AbelianSchemesAndArithmeticModuli, ShimuraVarieties §5.2,
 HeightsRationalPointsAndObstructions §§1.9–1.10,5.8, InverseGaloisAndArithmeticFundamentalGroups IG.3,
 LieGroupoidsPoisson G0.1 and
-SmoothBundlesConnections B6.0, with the exact contracts above. The order is the trace and uniform-family inputs, bounded-degree torsion and fixed parts, character separation and block counting, then the monodromy and specialness arguments. The abelian Ax target uses only the definition of Ax-type, and precedes its algebraic-subvariety application.
+SmoothBundlesConnections B6.0, with the exact contracts above. The order is the trace and uniform-family inputs, bounded-degree torsion and fixed parts, character separation and block counting, then the monodromy and specialness arguments. The abelian Ax target uses only the definition of Ax-type, and precedes its algebraic-subvariety application. B2.25 uses ShimuraVarieties §§3.4b–3.4d.
 
 ## Layer B3: Degeneracy loci and quotient criteria
 
@@ -1691,13 +1731,106 @@ under Aut(ℂ/ℚbar) and effective descent of the resulting closed subset separ
 abelian-subscheme/monodromy-submodule and quotient-modular-map dictionary is supplied by the
 polarized fixed-part contract B2’s polarized fixed-part theorem and the Kuga interface, with finite covers explicit.
 
+### B3.11 Ax–Schanuel for pure polarized integral variations in the monodromy-orbit form
+
+Let X be a smooth irreducible complex algebraic variety and V a pure polarized integral variation
+of Hodge structure on X^an, with reference point x₀, universal cover X̃ and lifted period map φ̃.
+Let G_mon be the identity component of the Zariski closure of the monodromy group in GL(V_(ℚ,x₀)),
+and D_mon the orbit of G_mon(ℂ) through the Hodge filtration of V_(x₀) in the flag variety of
+V_(ℂ,x₀). It contains the values of φ̃ and is the quotient of G_mon(ℂ) by a parabolic subgroup, hence
+projective. Indeed, with M the generic Mumford–Tate group transported to x₀, G_mon is semisimple and
+normal in M^der (MappingClassGroupsAndCanonicalRepresentations §5.12), so M is the almost direct
+product of its central torus, G_mon and the product H′ of the other simple factors of M^der. The
+Hodge cocharacters along X̃, transported to x₀, factor through M and are M(ℂ)-conjugate, conjugacy
+classes of cocharacters being discrete. They induce one Hodge structure on Lie H′ ⊂ End(V_(ℚ,x₀)): on
+a finite étale cover the monodromy lies in G_mon and acts trivially on Lie H′, so this polarized
+subvariation is constant by the theorem of the fixed part
+(MappingClassGroupsAndCanonicalRepresentations §5.4, over a dense affine open subset of the cover).
+Hence they are G_mon(ℂ)-conjugate. A power of the Hodge cocharacter of x₀ acts on G_mon as
+conjugation by a cocharacter of G_mon, and the parabolic subgroup that this cocharacter defines is
+the stabilizer of the Hodge filtration in G_mon (LS, Lemmas 6.1–6.2, pp. 63–64). Let
+Δ ⊂ X × D_mon be the image of x̃ ↦ (x, φ̃(x̃)). A weakly special subvariety of X is an irreducible
+closed Y ⊂ X maximal among the irreducible closed subvarieties of X containing Y
+whose restricted variation has the same connected monodromy group as Y. Prove: for every algebraic
+subvariety W ⊂ X × D_mon and every irreducible analytic component U of W ∩ Δ,
+`codim U ≥ codim W + codim Δ`, all codimensions taken in X × D_mon (so codim Δ = dim D_mon), unless
+the projection of U to X lies in a proper weakly special subvariety of X. The ambient is the
+monodromy orbit, not the product with a larger compact dual: Bakker–Tsimerman take the compact dual
+of the weak Mumford–Tate domain of G_mon, which is D_mon (BT, §1.2, pp. 1–2, and Theorem 1.1, p. 2).
+Their conclusion, that the projection of U lies in a proper weak Mumford–Tate subvariety, implies
+this one. Such a subvariety comes from a weak Mumford–Tate subdomain of dimension less than
+dim D_mon, since a subdomain of full dimension is open and the algebraic preimage of its image then
+contains an open subset of X. The periods over the Zariski closure Y₀ of the projection of U lie in
+a translate of the compact dual of that subdomain, so the connected monodromy group of Y₀ is not
+G_mon, whose orbit through any period is D_mon; and Y₀ lies in a maximal irreducible closed
+subvariety of X with the same connected monodromy group, which is weakly special and proper.
+
+Prove first three estimates on the period domain D, the G_mon(ℝ)-orbit of the Hodge structure of
+V_(x₀), which is open in D_mon and contains the values of φ̃ (BT, §1.2, p. 1), for a left-invariant
+Riemannian metric on D with balls B_y(R). Let F be the disjoint union, over finitely many polydisc
+charts `𝔻^k × (𝔻*)^l` of a log-smooth compactification of X, of the sets `𝔻^k × Σ^l` with Σ a bounded
+vertical strip in the upper half-plane, each with a lift of the period map, and Φ ⊂ D the image of F
+under these lifts (BT, §3, pp. 7–8). Let G_mon(ℤ) be the subgroup of G_mon(ℚ) preserving V_(ℤ,x₀),
+and H(γ) the largest absolute value of a matrix entry of γ in a basis of V_(ℤ,x₀).
+
+- Volume growth: there are β, ρ, c > 0 depending only on D such that every positive-dimensional
+  Griffiths transverse closed analytic subvariety Z of a ball B_y(R) with R > ρ has
+  `vol(Z) ≥ c·e^(βR)·mult_y(Z)` (BT, Theorem 1.2, p. 2, proved in §2). Transversality is needed: D
+  can contain compact positive-dimensional subvarieties (BT, footnote 1, p. 2).
+- Bounded volume on translates: for every algebraic Z ⊂ D_mon the volumes of the sets Z ∩ γΦ,
+  γ ∈ G_mon(ℤ), are bounded independently of γ (BT, Proposition 3.2, p. 8).
+- Heights: for p₀ ∈ Φ there is C > 0 such that, for every R > 0, every γ ∈ G_mon(ℤ) for which γ⁻¹Φ
+  meets B_(p₀)(R) has `H(γ) ≤ C·e^(CR)` (BT, Theorem 4.2, p. 8).
+
+Route: transpose the o-minimal argument of B3.3–B3.5 from Kuga data to period domains, with these
+estimates in place of those of B3.2. The lifted period map on F is `R_an,exp`-definable
+(ShimuraVarieties §§3.5b.1 and 3.5c). Take a counterexample with dim D_mon minimal, then dim X
+minimal, then the defect `codim W + codim Δ − codim U` maximal, then dim U maximal. Definable Chow
+(ShimuraVarieties §3.5d) makes algebraic the projection to X of the family of deformations of W in
+its Hilbert scheme that meet Δ in dimension at least dim U, so by minimality that projection is X,
+and W may be taken to be a very general member of the family. The g ∈ G_mon(ℝ) for which gW meets
+Δ ∩ (X × Φ) in dimension dim U form a definable set. With p₀ the period of a point of U in X × Φ,
+volume growth for U in B_(p₀)(R) and bounded volume on translates put at least e^(c′R) monodromy
+elements in it, of height at most C·e^(CR) by the height estimate, and the block covering of B2.25
+puts two of them in one basic block of positive dimension. Moving W along that block lowers dim W at the same U, or raises dim U at the same defect,
+against the choice, unless W is stable under an infinite subgroup of the monodromy (BT, Lemma 5.3,
+pp. 11–12). So the identity component Θ of the Zariski closure of the stabilizer of W in the
+monodromy is nontrivial, and it is normal in G_mon, because a subgroup of finite index of the
+monodromy, Zariski dense in G_mon, permutes the very general members of the family (BT, Lemma 5.1,
+p. 10). Then G_mon is the almost direct product of Θ and the product Θ′ of its other simple factors,
+both normal in M by MappingClassGroupsAndCanonicalRepresentations §5.12. D_mon is the product of a
+Θ′-orbit D₁, identified with the monodromy orbit of the polarized integral subvariation
+Lie Θ′ ⊂ End(V), and a Θ-orbit D₂ of positive dimension: a Θ with a point orbit would have compact
+real points, in which the image of the monodromy, discrete and Zariski dense, would be finite. The
+lifted period map splits accordingly, and W = W₁ × D₂ with W₁ ⊂ X × D₁. The component of W₁ ∩ Δ₁
+through the image of U, with Δ₁ the graph of the first factor, satisfies the inequality by minimality
+of dim D_mon, and that gives the inequality for U (BT, Proposition 5.2, p. 11, where it is this
+minimality that lets the induction apply, as dim X and the defect do not change).
+
+**Checks.**
+
+- For X a curve carrying the H¹ of a nonisotrivial family of elliptic curves, D_mon ≅ ℙ¹, and for
+  W = X × D_mon the component U = Δ gives `1 ≥ 0 + 1` in X × D_mon.
+- The ambient matters. On a curve X carrying a varying elliptic H¹ plus a constant elliptic H¹,
+  D_mon ≅ ℙ¹ has dimension 1 inside the three-dimensional Lagrangian Grassmannian of the rank-four
+  fibre. For W = X × D_mon and U = Δ the inequality in X × D_mon is `1 ≥ 0 + 1`, while in the product
+  with the Lagrangian Grassmannian it would read `3 ≥ 2 + 3`, which is false although the projection
+  of U is all of X.
+- For X a curve with nonconstant period map and W = X × {F} with F a point of D_mon,
+  codim W = dim D_mon and a point U has codimension 1 + dim D_mon; when dim D_mon ≥ 2 the inequality
+  fails, and indeed the projection of U is a point, a proper weakly special subvariety, since
+  dim D_mon ≥ 2 forces G_mon ≠ 1 on X while a point has trivial monodromy.
+
+*Needs:* B2.25, Block covering of rational points in definable families; ShimuraVarieties §§3.5a,
+3.5b.1, 3.5c–3.5d; MappingClassGroupsAndCanonicalRepresentations §§5.4, 5.12.
+
 ### Examples
 
 The graph of a branched C→E has empty zero-degeneracy locus although its Betti differential vanishes at branch points. For the graph of Bl_0(B)→B in B×Bl_0(B), the exceptional ℙ¹ belongs to the zero-degeneracy locus (Gao–Betti Definitions 1.5–1.6 and Lemma 9.1).
 
 ### Dependencies
 
-The prerequisite interfaces for each target are the *Needs* clauses above. Mixed Kuga inputs precede pure height and volume bounds, then growth, stabilizer, quotient induction, finite data and general-family degeneracy.
+The prerequisite interfaces for each target are the *Needs* clauses above. Mixed Kuga inputs precede pure height and volume bounds, then growth, stabilizer, quotient induction, finite data and general-family degeneracy. B3.11 uses B2.25, ShimuraVarieties §§3.5a, 3.5b.1 and 3.5c–3.5d and MappingClassGroupsAndCanonicalRepresentations §§5.4 and 5.12.
 
 ## Layer B4: Fibre powers and differences
 
@@ -3051,7 +3184,7 @@ The completed coefficient sheaves, moments and ordinary CM translations supply
 Eisenstein–Kronecker constructions. Intrinsic Betti ranks, degeneracy loci and curve-difference
 non-degeneracy supply height and Mordell–Lang applications. Finite-field realization and lattice
 classification supply polarized moduli, arithmetic point counting and integral isogeny arguments.
-All consumers use the complete maps and all-prime realization interfaces stated above.
+All consumers use the complete maps and all-prime realization interfaces stated above. LogicAndDefinabilityInNumberTheory §§6.14–6.16 use the block covering B2.25. MordellLawrenceVenkateshPartII §3.3 uses B3.11.
 
 ## Scope and ownership
 
@@ -3155,10 +3288,12 @@ The prerequisite extensions have the following ownership boundaries.
 - B2.4 owns polarized fixed parts, rational monodromy semisimplicity and the
   abelian constant-part comparison. ShimuraVarieties §3.5b.1 supplies the
   variation carrier and §5.2 the algebraic Hodge–Hom correspondence.
-- B2.6 owns parameter-uniform semirational block counting; B3.1 owns connected
+- B2.25 owns the rational block covering of definable families, with the Pila–Wilkie
+  parametrization and determinant arguments of its proof; B2.6 owns parameter-uniform
+  semirational block counting, derived from B2.25; B3.1 owns connected
   Kuga data, their definable uniformization and normal-quotient dictionary.
   These extend the pure data and definable foundations of ShimuraVarieties
-  P.1 and §§3.5a–3.5d.
+  P.1, §§3.4b–3.4e and §§3.5a–3.5d.
 - B4.1 owns fine full-level curve moduli, its universal curve and quasi-finite
   Torelli map. PELModuli M6 supplies abelian level and coarse-moduli interfaces;
   JacobianChallengePartII §7.2 supplies differences for a given curve family.
@@ -3433,7 +3568,7 @@ Consume §§5.5–5.8 `TauCeti.Shimura.cm_number_field_model`,
 number-field definition and a Galois field containing all CM conjugates when
 using the last two; at a good prime of residue cardinality q₀ they give arithmetic
 q₀-Frobenius π₀ and ord_w(π₀)/ord_w(q₀)=#(Φ∩H_w)/#H_w, also at ramified primes.
-B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension.
+B2 constructs fixed parts and their trace adapter, and B3 the mixed Kuga extension. B2.25 consumes ShimuraVarieties §§3.4b–3.4d for o-minimal structures, cell decomposition and definable dimension. B2.6 consumes §§3.4b–3.4e for the same together with uniform finiteness, definable choice and curve selection.
 
 ### From TauCetiRoadmap.LieGroupoidsPoisson and SmoothBundlesConnections
 
@@ -3509,6 +3644,13 @@ Consume DeligneWeightsAndPurity DWP.0 targets 0.1–0.3 and DWP.1 targets
 1.4–1.5 for purity, root bounds and `#A(𝔽_(q^r))=det(1−π^r)` for every r≥1.
 F0 keeps only its isogeny and product corollaries.
 
+### From TauCetiRoadmap.MappingClassGroupsAndCanonicalRepresentations
+
+Consume §5.4, the theorem of the fixed part for admissible graded-polarizable real variations on
+a smooth quasi-projective variety, and §5.12, the normality of the identity component of the
+Zariski closure of the monodromy group of a polarized integral variation in the derived generic
+Mumford–Tate group. B3.11 uses them for the monodromy orbit and its induction.
+
 ## References
 
 Page numbers above refer to the linked version. Printed journal pages are identified
@@ -3540,6 +3682,10 @@ misprint; F5 derives 1/2 from (39) rather than using the printed 1.
 
 - **Gao–Ax**: Ziyang Gao, *Ax–Schanuel for the universal abelian variety*. arXiv:1806.01408v2. [Gao–Ax][Gao–Ax].
 
+- **BT**: Benjamin Bakker and Jacob Tsimerman, *The Ax–Schanuel conjecture for variations of Hodge structures*. arXiv:1712.05088v1, §1.2, Theorems 1.1–1.2 and footnote 1, pp. 1–2; §3, Proposition 3.2 and Theorem 4.2, pp. 7–8; Lemma 5.1, Proposition 5.2 and Lemma 5.3, pp. 10–12. [arXiv:1712.05088v1](https://arxiv.org/abs/1712.05088v1).
+
+- **LS**: Brian Lawrence and Will Sawin, *The Shafarevich conjecture for hypersurfaces in abelian varieties*. arXiv:2004.09046v5, Lemmas 6.1–6.2, pp. 63–64. [arXiv:2004.09046v5](https://arxiv.org/abs/2004.09046v5).
+
 - **Lee**: Jungin Lee, *On the lower bound of the number of abelian varieties over F_p*. arXiv:2002.04420v3. [Lee][Lee].
 
 - **DPH**: Stephen A. DiPippo and Everett W. Howe, *Real polynomials with all roots on the unit circle and abelian varieties over finite fields*. arXiv:math/9803097v3. [DPH][DPH].
@@ -3561,6 +3707,8 @@ misprint; F5 derives 1/2 from (39) rather than using the printed 1.
 - **Milne**: James S. Milne, *Extensions of abelian varieties defined over a finite field*. Inventiones Mathematicae 5(1968), 63–84; author-hosted published scan. [Milne][Milne].
 
 - **Gao–Survey**: Ziyang Gao, *Recent developments of the Uniform Mordell–Lang Conjecture*. arXiv:2104.03431v5. [Gao–Survey][Gao–Survey].
+
+- **Pila09**: Jonathan Pila, [*On the algebraic points of a definable set*](https://people.maths.ox.ac.uk/pila/Algebraic.pdf). Author copy dated 20080627; Selecta Mathematica 15 (2009), 151–170; author and journal pagination distinguished.
 [ConradTrace]: https://math.stanford.edu/~conrad/papers/Kktrace.pdf
 [Tits]: https://doi.org/10.1016/0021-8693(72)90058-0
 [Roby]: https://www.numdam.org/item/10.24033/asens.1124.pdf

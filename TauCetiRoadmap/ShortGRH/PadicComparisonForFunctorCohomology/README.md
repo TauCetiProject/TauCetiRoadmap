@@ -5,17 +5,32 @@ free of zeros of Dirichlet L-functions, and the one-sided bound comes from compa
 the covolume of a lattice of theta lifts (OneSidedPrimeSumBoundsAndAdmissibleData). The lower bound needs congruences
 between twisted theta lifts and Galois representations attached to eigenforms on definite unitary groups
 (CongruencesOfTwistedThetaLifts, GaloisRepresentationsOfUnitaryEigenforms). The route cuts these Galois
-representations out of the `p`-adic cohomology of integral models of Kuga–Sato type that it builds itself
-(AbelianSchemesWithThetaStructuresAndTheirCohomology), and this cohomology is not étale cohomology: it is the
-cohomology of functors on test rings of CohomologyOfFunctorsOnTestRings, `Vⁿ(Y) = ℚ_p ⊗ Hⁿ(Y_Ω, ℤ_p)`, computed as
-`Ext` groups of functors. What the construction needs about `Vⁿ(Y)` at a prime `p` is what the primitive, crystalline
-and Hodge–Tate comparison theorems give for étale cohomology: that it is finite-dimensional with a continuous Galois
-action, that it is crystalline at a `p`-adic place where `Y` is smooth, with relations between Frobenius twists of
-maps on the special fibre carried to relations between the linear Frobenius operators, and that the values of the
-Hodge–Tate map on Hodge cohomology are images of vectors of Hodge–Tate weight `h`. This roadmap proves these
-statements for the cohomology of functors directly. Nothing here identifies that cohomology with étale, pro-étale, v-
-or crystalline cohomology; the period map has no integral (`A_inf`) version, and the Hodge–Tate statement is limited
-to the weights of the values of `λ_h`.
+representations out of the `p`-adic cohomology on test rings of the Kuga–Sato models that it builds itself
+(AbelianSchemesWithThetaStructuresAndTheirCohomology). The reference for that cohomology is `p`-adic étale cohomology
+`Hⁿ_ét(Y_Ω, ℚ_p)` with its Galois action, and what the construction needs about it at a prime `p` is what the
+primitive, crystalline and Hodge–Tate comparison theorems of `p`-adic Hodge theory give: that it is finite-dimensional
+with a continuous Galois action, that it is crystalline at a `p`-adic place where `Y` is smooth, with relations
+between Frobenius twists of maps on the special fibre carried to relations between the linear Frobenius operators, and
+that the values of the Hodge–Tate maps on Hodge cohomology are images of vectors of Hodge–Tate weight `h`.
+
+The route proves these statements for a cohomology that its proofs can handle: the cohomology of functors on test
+rings of CohomologyOfFunctorsOnTestRings, `Vⁿ(Y) = ℚ_p ⊗ Hⁿ(Y_Ω, ℤ_p)`, computed as `Ext` groups of functors, which
+the comparison layer of that roadmap identifies with `p`-adic étale cohomology for proper `Y`. This roadmap proves
+them for `Vⁿ(Y)` directly, with the objects of Layers 1–7, which are one way to prove them and are the objects that
+the route's proofs use; Layer 8 states the results on the standard objects. Through the comparison of `Vⁿ(Y)` with
+`Hⁿ_ét(Y_Ω, ℚ_p)`, finiteness, continuity, the source of the period map, the Hodge–Tate weights and crystallinity
+become statements on étale cohomology (8.1); the vectors of the Hodge–Tate statement lie in the summand of index `h`
+of the Hodge–Tate decomposition (8.2); the auxiliary `B_max` condition
+`MaxAdmissible` is equivalent to crystallinity, and the Frobenius relation is a relation for the crystalline
+Frobenius on `D_cris` (8.3); and, for `p`-complete torsion-free rings, the ideal `𝔡` of 7.3 is the largest divided power ideal, while the envelope of 7.3 is
+the `p`-adic completion of the quotient of the divided power envelope by its `p`-power torsion (8.4). Conversely, the
+finiteness theorem and the continuity of the Galois action in étale cohomology give 5.2 (b) and 5.3 for every proper
+`Y`, charted or not (8.1 (e)), and for `Y` smooth over the base the crystalline comparison theorem gives the
+`B_max` condition of 7.6 (a) (8.3 (d)). Three objects of the route have no stated standard counterpart: the
+cohomology of functors on `p`-adic tests, which stands in for pro-étale or v-cohomology of the generic fibre; the
+cohomology of points modulo divided powers of 7.4, which stands in for crystalline cohomology; and the Hodge–Tate map
+`λ_h`, which is built as the Hodge–Tate map of the literature is, from lifts along a square-zero thickening. The period
+map has no integral (`A_inf`) version, and the Hodge–Tate statement is limited to the weights of the values of `λ_h`.
 
 The headline theorems are these.
 
@@ -43,21 +58,36 @@ valuation ring of a `p`-adic place, charted over `R` and over `Ω` (for instance
 points of the special fibre of `W`, gives `Σ m_i u_i^* ∘ β_i = 0` for the linear Frobenius operators `β_i` on
 `B_max ⊗ Vⁿ(Y)`.
 
-There are seven layers. Layer 1 sets up `p`-adic tests (products of `p`-complete absolutely integrally closed
-valuation rings over `O_C`) and tilting for them. Layer 2 is almost descent for perfect algebras over `O♭`. Layer 3
-is derived completeness and the passage from bijectivity modulo `p` to bijectivity. Layer 4 shows that two `ℓ`-torsion
+**In standard terms.** In (1), `Hⁿ(Y_Ω, 𝔽_p)` is the étale cohomology `Hⁿ_ét(Y_Ω, 𝔽_p)` by
+CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory), so its finiteness is a case of the
+finiteness theorem for étale cohomology (5.2); the comparison with tilted coefficients plays the part of the primitive
+comparison theorem of the literature (PadicHodgeTheory §2.7), but its two sides are cohomologies of functors, and no
+section identifies them with the two sides of that theorem. In (2), for proper `Y` the source of the period map is
+`K ⊗ Hⁿ_ét(Y_Ω, ℚ_p)`, where `Hⁿ_ét(Y_Ω, ℚ_p)` is finite-dimensional with a continuous Galois action, and its
+target is cohomology on `p`-adic tests (8.1). In (3), `v` is a vector of
+`ℂ_p ⊗ H^{q+h}_ét(Y_Ω, ℚ_p)` of Hodge–Tate weight `h`, and so lies in the summand of index `h` of the Hodge–Tate
+decomposition (8.1, 8.2). In (4), `Hⁿ_ét(Y_Ω, ℚ_p)` is crystalline in Fontaine's sense for the decomposition group,
+and the relation reads `Σ m_i (φ^{a_i} ⊗ u_i^*) = 0` on `D_cris`, `φ` the Frobenius of `B_cris` (8.1, 8.3); for `Y`
+smooth over `R`, this crystallinity is that of PadicHodgeTheory §8.1.
+
+There are eight layers. Layer 1 sets up `p`-adic tests (products of `p`-complete absolutely integrally closed
+valuation rings over `O_C`) and tilting for them. Layer 2 is almost descent for perfect algebras over `O♭`. Layer 3 is
+derived completeness and the passage from bijectivity modulo `p` to bijectivity. Layer 4 shows that two `ℓ`-torsion
 theories with the projective line formula that agree at the point agree on standard étale charts and on charted
-functors, by excision and duality on products of `ℙ¹`. Layer 5 proves the primitive comparison, finiteness
-and continuity, and the period map. Layer 6 builds the Hodge–Tate map and proves the weight statement. Layer 7 proves crystallinity, through
-Wang sequences for root systems of units, divided power envelopes and a comparison on charts, and the Frobenius
-congruence relation.
+functors, by excision and duality on products of `ℙ¹`. Layer 5 proves the primitive comparison, finiteness and
+continuity, and the period map. Layer 6 builds the Hodge–Tate map and proves the weight statement. Layer 7 proves
+crystallinity, through Wang sequences for root systems of units, divided power envelopes and a comparison on charts,
+and the Frobenius congruence relation. Layer 8 compares the objects of the route with the standard ones and states the
+results of Layers 5–7 on étale cohomology, the Hodge–Tate decomposition, `D_cris` and divided power envelopes.
 
 ## Conventions and notation
 
-- *Labels.* Under each section heading, `*Origin:*` says where its statement comes from and `*Method of the formal
-  proof:*` how [ShortProof] proves it. [ShortProof] is the shorter formal proof of the family `ShortGRH`; the line
-  "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`) and the declarations
-  where it proves the statement. The names of [ShortProof] occur only on that line.
+- *Labels.* Under each section heading of Layers 1–7, `*Origin:*` says where its statement comes from and
+  `*Method of the formal proof:*` how [ShortProof] proves it. [ShortProof] is the shorter formal proof of the family
+  `ShortGRH`; the line "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`)
+  and the declarations where it proves the statement. The names of [ShortProof] occur only on that line. The sections
+  of Layer 8 are not proved in [ShortProof]: they have `*Origin:*` and a `*Proof route:*` that says how to prove them
+  from the sections they name, and no [ShortProof] line.
 - *The prime and the period rings.* The prime `p`, `ℂ_p`, `ℚ̄_p`, `O_C`, `G_p`, the cyclotomic character `χ`, the tilt
   `O♭` of `O_C`, `A_inf = W(O♭)`, Fontaine's map `θ`, `ε`, the Teichmüller lift `[·]`, `μ = [ε] − 1`, `τ`, `ξ` (with
   `ξτ = μ` and `ker θ = ξA_inf`), `A_max`, `B_max` and their Frobenius `φ` and action of `G_p` are as in the
@@ -89,6 +119,25 @@ congruence relation.
   an `R`-algebra `k` are as in CohomologyOfFunctorsOnTestRings §1.4 (c), (d), and a proper `R`-scheme whose base change
   to a Noetherian `R`-algebra `k` is smooth of relative dimension `d` has an atlas of dimension `d` on `k`-algebras and
   is charted over `k` (CohomologyOfFunctorsOnTestRings §1.5 (c), (d)). Charted schemes stand in for smooth ones.
+- *Standard objects.* For a scheme `Y` over a ring `R` with a map `R → Ω`, `Hⁿ_ét(Y_Ω, Λ)` is the étale cohomology of
+  `Y_Ω = Y ×_R Ω` with constant coefficients `Λ` (EtaleCohomologyFoundations), and
+  `Hⁿ_ét(Y_Ω, ℚ_p) = ℚ_p ⊗ lim_k Hⁿ_ét(Y_Ω, ℤ/p^k)` is its `p`-adic étale cohomology, which for `Y_Ω` separated of
+  finite type over `Ω` is the cohomology of the rational realization of EtaleCohomologyFoundations §§F.4.2, F.4.5
+  (CohomologyOfFunctorsOnTestRings §8.3 (b)), the limit being finitely generated over `ℤ_p` by §F.4.4; a group acting
+  on `Ω` by `R`-algebra automorphisms acts on them through the maps `Y_Ω → Y_Ω` it induces, as on `Vⁿ(Y)`
+  (CohomologyOfFunctorsOnTestRings §3.4). `A_cris`, `B_cris⁺ = A_cris[1/p]` and `B_cris = B_cris⁺[1/t]`, for
+  Fontaine's period `t`, with their Frobenius `φ`, are those of PadicPeriodRings §5.1. For a group `Γ` over `G_p` with
+  field `K_Γ` (CrystallineRepresentationsAndKisinModules, Conventions) and a representation `ρ` of `Γ` on a
+  `ℚ_p`-vector space `T`, `D_cris(T) = (B_cris ⊗ T)^Γ`, `Γ` acting by `g ↦ j(g) ⊗ ρ(g)`; it is a vector space over the
+  maximal unramified subfield `K_0` of `K_Γ`, with the semilinear Frobenius `φ ⊗ 1`. Crystalline means that the canonical
+  map `B_cris⊗_{K_0}D_cris(T)→B_cris⊗_{ℚ_p}T` is an isomorphism, as in PadicPeriodRings §7.3 with the pulled-back
+  period action. No finite `ℚ_p`-dimension, continuity or chosen coefficient field is needed to define it;
+  in particular it applies directly to `ℚ̄_p`-representations. On finite-dimensional continuous `ℚ_p`-representations
+  it is equivalent to the usual dimension criterion. The route's auxiliary condition through `B_max` is
+  `MaxAdmissible` of CrystallineRepresentationsAndKisinModules §3.1, equivalent to this predicate by §3.1 (a) there.
+  Conditions along general filters use `MaxAdmissibleAlong`; the near-`1` specialization is
+  `PotentiallyMaxAdmissible` (CrystallineRepresentationsAndKisinModules §3.1). Section 8.3 adds the standard
+  geometric comparison; it does not supply a second definition of crystallinity.
 
 ### Table of symbols
 
@@ -98,19 +147,24 @@ congruence relation.
 | `A_max, B_max, φ` | the period rings of crystalline representations, and Frobenius | CrystallineRepresentationsAndKisinModules §1.3 |
 | `S♭, x^♯, θ_S, X^` | tilt, untilt, Fontaine's map of `S`, `p`-adic completion | Conventions |
 | `Hⁿ(N, F), H*(N, F), ℤ[Y]` | `Ext` of functors, total `Ext`, free abelian functor | Conventions; CohomologyOfFunctorsOnTestRings §§1.1, 2.2 |
-| `Hⁿ(Y_Ω, Λ), Vⁿ(Y)` | cohomology of a scheme on test rings, `p`-adic cohomology | CohomologyOfFunctorsOnTestRings §§1.3, 3.4 |
+| `Hⁿ(Y_Ω, Λ), Vⁿ(Y)` | cohomology of a scheme on test rings, `p`-adic cohomology on test rings (for proper `Y`, identified with `Hⁿ_ét(Y_Ω, ℚ_p)` in 8.1) | CohomologyOfFunctorsOnTestRings §§1.3, 3.4 |
 | `H^q_Hodge(N)` | Hodge cohomology of a functor on `k`-algebras | CohomologyOfFunctorsOnTestRings §6.1 |
 | cell, `p`-adic test, `S`, `S♭`, `T = S[1/p]` | the test category of this roadmap | 1.1 |
 | `h_b^♭` | `S ↦ Hom_{O♭}(b, S♭)` on `p`-adic tests | 1.1 |
 | `P_Λ(b)` | `(Λ ⊗_{A_inf} W(b))^` | Conventions |
-| `LC(A)` | locally constant `𝔽_p`-valued functions on `Spec A`, for a test ring `A` | 5.1 |
+| `LC(A)` | locally constant `𝔽_p`-valued functions on `Spec A`, for a test ring `A` | 5.1; CohomologyOfFunctorsOnTestRings §1.3 |
 | `(Λ, K)` | period ring pair | 5.1 |
 | `D_A, j` | decomposition group of a `p`-adic place `A` of `Ω`, its open embedding into `G_p` | 6.5 |
 | `D, LH_D` | compared theory, its Leray–Hirsch map | 4.1 |
-| `B_S, ι_S` | `W(S♭)[1/p]/(ker θ)²`, the map `T → B_S` given by `μ` | 6.1 |
+| `B_S, ι_S` | `W(S♭)[1/p]/(ker θ_T)²`, identified with Mathlib's `BDeRhamPlus S p` modulo the square of `ker θ_T`; the map `T → B_S` given by `μ` | 6.1 |
 | `(S, M), B_{S,M}, κ_h, λ_h` | Hodge–Tate pairs, `B_S ×_T (T ⊕ M)`, the contraction class, the Hodge–Tate map | 6.2, 6.3 |
 | `𝔡(D)` | `{x : n! ∣ xⁿ for all n}` | 7.3 |
 | `D_S` | `(A_max ⊗_{A_inf} W(S♭))^` | 7.4 |
+| `Hⁿ_ét(Y_Ω, Λ), Hⁿ_ét(Y_Ω, ℚ_p)` | étale and `p`-adic étale cohomology of `Y_Ω` | Conventions |
+| `B_cris, D_cris` | the crystalline period ring of Fontaine and its invariants | Conventions; PadicPeriodRings §§5.1, 6.1 |
+| `ι_Y` | the comparison `Vⁿ(Y) ≅ Hⁿ_ét(Y_Ω, ℚ_p)` | 8.1 |
+| `F, F_0, f` | the field fixed by `j(D_A)`, its maximal unramified subfield, its residue degree | 8.2, 8.3 |
+| `D_J` | the divided power envelope of `JT` relative to `(S, pS)` | 8.4 |
 
 ## Layer 1: `p`-adic tests and tilting
 
@@ -285,6 +339,12 @@ algebras over such a ring (`TauCeti.isZero_Tor_succ_of_perfectRing`), which the 
 no v-descent statement. The almost vanishing of higher v-cohomology of DiamondsAndVStacks §D2.8 is about sheaf
 cohomology on the v-site and gives this statement only through an identification that no roadmap states.
 
+The name *v-descent* in (b) records the part the statement plays in the route. In the literature, v-descent and the
+vanishing, exact or almost, of higher v-cohomology are statements about sheaves for the v-topology on perfectoid
+spaces (DiamondsAndVStacks §§D2.7, D2.8) and on perfect schemes (Bhatt and Scholze (2017), Theorem 4.1); (b) and (c)
+are statements about `Ext` groups of functors on perfect `O♭`-algebras and on `p`-adic tests, with the maximal ideal
+`𝔪` in the coefficients where the published statement for `O⁺` is an almost vanishing.
+
 *Needs:* 1.1, 1.2, 1.3 (b); CohomologyOfFunctorsOnTestRings §§1.1, 2.3 (covers, Čech descent, relative functors);
 Tau Ceti `Algebra.TensorProduct.perfectRing` (tensor products of perfect algebras perfect).
 
@@ -370,6 +430,13 @@ functor from `𝒞` to `W`-algebras and `X` a functor to `S`-algebras, with `W`,
 `p`-complete torsion-free, and let `N` have flat base change. Let `j : S ⊗_W Θ → X` be bijective modulo `p` at every
 object, and let `Hⁿ(N, Θ)` have finite rank over `W` whenever the kernel of `Hⁿ(j)` is `p`-divisible. Then
 `Hⁿ(N, S ⊗_W Θ) → Hⁿ(N, X)` is bijective for every `n`.
+
+**In standard terms.** Statements (c) and (d) are forms, for `Ext` groups of functors and degree by degree, of derived
+Nakayama (DerivedModuleAlgebra §1.3: for a finitely generated ideal `I` of `A`, a derived `I`-complete object `M` of
+`D(A)` with `M ⊗^L_A A/I = 0` is zero) and of completed base change. Unlike derived Nakayama for complexes computing
+these groups, (c) lets the derived completeness of `Hⁿ(N, Φ)` be proved under the assumption that the kernel of the
+degree-`n` comparison map is `a`-divisible, which the proof of (c) establishes in every degree before completeness is
+used; through (d), 7.5 (b) uses this, deriving the finite rank of `Hⁿ(N, Θ)` from the divisibility of that kernel.
 
 *Needs:* 3.1; 1.3 (flat base change); CohomologyOfFunctorsOnTestRings §1.1 (comparison maps);
 Mathlib `CategoryTheory.Abelian.Ext.covariant_sequence_exact₁'`,
@@ -472,14 +539,15 @@ sets of affine space, for a compared theory, and the passage from standard étal
 makes its cokernel, and the second its kernel, vanish Zariski-locally.
 (b) writes `(Y, V)` as a retract of its product with `(ℙ¹, 𝔸¹)` by means of `η` and applies 4.1 (c). (c) is 4.2 for
 the multihomogeneous ideal that cuts the complement of `Spec T[1/a]` out of `(ℙ¹)^d`, the classes `θ_j` coming from
-detection at points (CohomologyOfFunctorsOnTestRings §4.4) on the proper functor `(ℙ¹)^d`. (d) introduces the functor
-of pairs `(y, x)`, `y` a root of `f` and `x` a point of `Spec R[X][1/g]` with `f(x)` a unit multiple of `x − y`; by
-excision (a) it may replace both `Spec R[X][1/g]`, which (c) treats, and `Y × ℙ¹`, into which it maps by
-`(y, x) ↦ (y, (x − y : 1))`, and (b) returns from `Y × ℙ¹` to `Y`. (e) uses (a) to pass to the charting subfunctor and
-its definition to pass to charts étale over a torus; over `A` such a chart is a finite union of principal opens that
-are standard étale over polynomial rings over `A` (Mathlib `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`),
-each treated by (d), and Mayer–Vietoris for closed classes (CohomologyOfFunctorsOnTestRings §2.4 (c)) handles the
-union.
+the Leray–Hirsch bases of CohomologyOfFunctorsOnTestRings §5.2 (c) for the locally constant functions on the zero
+locus, a coefficient detected at points (CohomologyOfFunctorsOnTestRings §4.4) on the proper functor `(ℙ¹)^d`.
+For (d), the proof introduces the functor of pairs `(y, x)`, `y` a root of `f` and `x` a point of `Spec R[X][1/g]`
+with `f(x)` a unit multiple of `x − y`; by excision (a) it may replace both `Spec R[X][1/g]`, which (c) treats, and
+`Y × ℙ¹`, into which it maps by `(y, x) ↦ (y, (x − y : 1))`, and (b) returns from `Y × ℙ¹` to `Y`. (e) uses (a) to
+pass to the charting subfunctor and its definition to pass to charts étale over a torus; over `A` such a chart is a
+finite union of principal opens that are standard étale over polynomial rings over `A` (Mathlib
+`Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial`), each treated by (d), and Mayer–Vietoris for closed classes
+(CohomologyOfFunctorsOnTestRings §2.4 (c)) handles the union.
 
 Let `D` be a compared theory over `A` and suppose the pair (point, point off the closed fibre) is good.
 (a) (Excision.) Let `u : E → Y` be a map of set-valued functors on tests over `A` and `U ⊆ Y` a subfunctor. Suppose that
@@ -498,11 +566,17 @@ over `A` to `Ab` such that, for every set-valued functor `X` on tests over `A`, 
 functor on `k`-algebras with a charting subfunctor (Conventions). Then `P` contains the functor `C ↦ ℤ[X(C)]` on
 tests `C` over `A`, each read as a `k`-algebra through `k → A`.
 
+The clause names *excision*, *Thom retraction* and *Alexander duality* are those of the theorems of étale cohomology
+whose part these clauses play in the route; each clause here is a statement about good pairs for a compared theory,
+not one of those theorems.
+
 *Needs:* 4.1, 4.2; CohomologyOfFunctorsOnTestRings §1.1 (Zariski-local subfunctors, relative functors);
-CohomologyOfFunctorsOnTestRings §5.1 (the class `η`); CohomologyOfFunctorsOnTestRings §4.4 (detection of classes at
-points); CohomologyOfFunctorsOnTestRings §2.4 (Mayer–Vietoris for closed classes); CohomologyOfFunctorsOnTestRings §1.4
-(proper functors, charts and atlases); Mathlib `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial` (smooth is
-locally standard étale).
+CohomologyOfFunctorsOnTestRings §5.1 (the class `η`);
+CohomologyOfFunctorsOnTestRings §4.4 (detection of classes at points);
+CohomologyOfFunctorsOnTestRings §5.2 (c) (Leray–Hirsch bases on the closed fibre);
+CohomologyOfFunctorsOnTestRings §2.4 (Mayer–Vietoris for closed classes);
+CohomologyOfFunctorsOnTestRings §1.4 (proper functors, charts and atlases);
+Mathlib `Algebra.IsSmoothAt.exists_isStandardEtale_mvPolynomial` (smooth is locally standard étale).
 
 [ShortProof], `Lib/PadicComparison/Duality/GoodPairs` (`New.Variety.ComparedTheory.isFiniteLerayHirsch_iff_of_locally_bijective`,
 `New.Variety.ComparedTheory.isFiniteLerayHirsch_of_prod_projLine`,
@@ -527,9 +601,10 @@ hypothesis to that quotient; Zariski descent comes from (a) (CohomologyOfFunctor
 (i) A *period ring pair* `(Λ, K)` is an `A_inf`-algebra `Λ` that is `p`-complete torsion-free, with `p` dividing the
 image of `ξ`, and a `Λ`-algebra `K` in which the image of `τ` is a unit. `(O_C, ℂ_p)`, with `A_inf → O_C` given by `θ`,
 is one.
-(ii) For a test ring `A` let `LC(A)` be the ring of locally constant `𝔽_p`-valued functions on `Spec A`. For a
-`p`-adic test `S` there is a natural map of `𝔽_p`-algebras `LC(T) → S♭` sending a function to the constant sequence of
-the element of `S/p` that it defines, and its `O♭`-linear extension, the *primitive map* `O♭ ⊗_{𝔽_p} LC(T) → S♭`.
+(ii) For a test ring `A` let `LC(A)` be the coefficient `LC_{𝔽_p}(A)` of CohomologyOfFunctorsOnTestRings §1.3, the
+locally constant `𝔽_p`-valued functions on `Spec A`, with its pointwise ring structure. For a `p`-adic test `S` there
+is a natural map of `𝔽_p`-algebras `LC(T) → S♭` sending a function to the constant sequence of the element of `S/p`
+that it defines, and its `O♭`-linear extension, the *primitive map* `O♭ ⊗_{𝔽_p} LC(T) → S♭`.
 
 (a) If maps of tests `f : S → S₁`, `f' : S → S₂` exhibit `S` as a product (`x ↦ (f x, f' x)` bijective), then the
 tilts exhibit `S♭` as the product of `S₁♭` and `S₂♭`; functors isomorphic to `S ↦ K ⊗_Λ P_Λ(S♭)` are additive along
@@ -540,9 +615,10 @@ such decompositions.
 `S ↦ S♭ ⊗_{O♭} M`, along the functor `S ↦ T` from `p`-adic tests to tests over `Ω`, is a theory in the sense of
 CohomologyOfFunctorsOnTestRings §2.7 for `ℓ = p`.
 
-*Needs:* 1.1, 1.2, 2.1; CohomologyOfFunctorsOnTestRings §2.7 (theories along a functor to tests);
-CohomologyOfFunctorsOnTestRings §2.4 (Zariski descent from partitions); CrystallineRepresentationsAndKisinModules §1.1
-(`τ`, `ξ`).
+*Needs:* 1.1, 1.2, 2.1; CohomologyOfFunctorsOnTestRings §1.3 (the coefficient `LC_Λ`);
+CohomologyOfFunctorsOnTestRings §2.7 (theories along a functor to tests);
+CohomologyOfFunctorsOnTestRings §2.4 (Zariski descent from partitions);
+CrystallineRepresentationsAndKisinModules §1.1 (`τ`, `ξ`).
 
 [ShortProof], `Lib/PadicComparison/Primitive/PeriodCoefficients` (`New.Variety.bijective_prod_tilt`,
 `New.Variety.IsPeriodRingPair`, `New.Variety.isPeriodRingPair_OC`, `New.Variety.hasPartitions_periodAlg`,
@@ -580,6 +656,14 @@ that of the points of `Y` on `p`-adic tests, is bijective. It is induced by `S �
 By 2.1 (c) the hypothesis on `M` holds for `M = N ⊗_{O♭} 𝔪` with `p♭N = 0`, and (a), (b) do not depend on `M`. For
 étale cohomology of proper smooth rigid spaces the published comparison is PadicHodgeTheory §2.7; it is not used.
 
+**In standard terms.** Through CohomologyOfFunctorsOnTestRings §8.2 (a), (c), which holds for every `R`-algebra `Ω`
+and every torsion group of coefficients, `Hⁿ(Y_Ω, 𝔽_p)` is the étale cohomology `Hⁿ_ét(Y_Ω, 𝔽_p)`, and (b) is a case
+of the finiteness of EtaleCohomologyFoundations §F.3 (Finiteness, Artin vanishing and generic acyclicity). Here *the
+primitive comparison theorem* names (d), a bijection between cohomologies of functors with the maximal ideal of `O♭`
+in the coefficients; in the literature it is the almost isomorphism `Hⁱ_ét(X, 𝔽_p) ⊗ O_C/p → Hⁱ(X_proét, O⁺/p)` of
+PadicHodgeTheory §2.7 (Primitive comparison and integral finiteness) for a proper smooth rigid space `X` over `ℂ_p`,
+and no section identifies the two sides of (d) with those of that theorem.
+
 *Needs:* 1.3 (c), (d), 2.1, 4.1, 4.3, 5.1; CohomologyOfFunctorsOnTestRings §§5.4, 5.5 (projective line formula,
 tilted and `ℤ/ℓ`); CohomologyOfFunctorsOnTestRings §5.6 (cohomology on tests over `Ω`).
 
@@ -588,7 +672,7 @@ tilted and `ℤ/ℓ`); CohomologyOfFunctorsOnTestRings §5.6 (cohomology on test
 `New.Variety.hasFlatBaseChange_algPointsOf`, `New.Variety.hasFlatBaseChange_geomPoints`,
 `New.Variety.tiltReprIsoGenericRepr`, `New.Variety.finite_and_primitive_comparison`)
 
-### 5.3 Finiteness and continuity of `p`-adic cohomology
+### 5.3 Finiteness and continuity of `p`-adic cohomology on test rings
 
 *Origin:* adapted from the published theory of the finiteness of the `p`-adic étale cohomology of proper varieties
 and of the continuity of the Galois action on it (SGA 4, Exposé XIV (Artin), finiteness for proper morphisms;
@@ -606,8 +690,14 @@ Let `R` be a ring with a map to `Ω` and `Y` a proper `R`-scheme charted over `�
 (b) Let `K` be a field with `R → K → Ω` and `Ω/K` Galois. For every `x ∈ Vⁿ(Y)`, every `N` and every `ℚ_p`-linear
 `l : Vⁿ(Y) → ℚ̄_p^N`, the map `Gal(Ω/K) → ℚ̄_p^N`, `g ↦ l(g x)`, is continuous for the Krull topology on `Gal(Ω/K)`.
 
-For étale cohomology the corresponding statements are EtaleCohomologyFoundations §F.4.4 and §F.4.6; they are not
-used.
+**In standard terms.** Here the *`p`-adic cohomology on test rings* is `Vⁿ(Y)`; its standard counterpart is `p`-adic
+étale cohomology `Hⁿ_ét(Y_Ω, ℚ_p)`, with which CohomologyOfFunctorsOnTestRings §8.3 identifies `Vⁿ(Y)`, compatibly
+with the Galois action. Through it, (a) says that `Hⁿ_ét(Y_Ω, ℚ_p)` is
+finite-dimensional and (b) that `Gal(Ω/K)` acts on it continuously (8.1 (a)).
+
+For étale cohomology the corresponding statements are EtaleCohomologyFoundations §F.4.4 and §F.4.6; the proofs of (a)
+and (b) do not use them, and 8.1 (e) derives (a) and (b) from the finiteness theorem of §F.3 and from §F.4.6 for every
+proper `Y`, charted over `Ω` or not.
 
 *Needs:* 5.2, 2.1; CohomologyOfFunctorsOnTestRings §3.4 (finiteness over `ℤ_ℓ`, reduction modulo `ℓ^k`);
 CohomologyOfFunctorsOnTestRings §§1.5, 3.2, 3.3 (continuity along finitely generated subalgebras).
@@ -650,8 +740,9 @@ element `τ`, which lies in it).
 ### 5.5 The period map
 
 *Origin:* adapted from the published primitive comparison theorem and period isomorphism (Scholze (2013),
-Theorems 1.3 and 5.1): here, for the cohomology of functors, with the period coefficients of any period ring pair, as
-natural and Galois-equivariant maps that are bijective for proper charted schemes.
+Theorems 1.3 and 5.1 for the primitive comparison, Theorem 8.4 for the period isomorphism): here, for the cohomology
+of functors, with the period coefficients of any period ring pair, as natural and Galois-equivariant maps that are
+bijective for proper charted schemes.
 
 *Method of the formal proof:* `J_Y` extends scalars from `ℤ_p` to `K`, applies the map of the conventions
 (*Flat base change*) from `K ⊗_{ℤ_p} Hⁿ(Y_Ω, ℤ_p)` to the cohomology of `Y_Ω` with coefficients `K ⊗_{ℤ_p} W(LC)`,
@@ -673,6 +764,11 @@ with `β(ϑ(a ⊗ 1 ⊗ w)) = ϑ(σ(a) ⊗ 1 ⊗ w)` for all `a ∈ K` and all W
 it along `β`, and pulls it back along the identification of the points of `Y` in `S` with those in `j(g)S`;
 (c) (bijectivity) `J_Y` is bijective when `Y` is proper and charted over `Ω`.
 
+**In standard terms.** Through 8.1 (b), for proper `Y` the source of `J_Y` is `K ⊗_{ℚ_p} Hⁿ_ét(Y_Ω, ℚ_p)` with its
+Galois action. Its target, the cohomology of the points of `Y` on `p`-adic tests with period coefficients, is not
+identified by any section with a pro-étale or v-cohomology group of the generic fibre, so (c) is not stated as a
+period isomorphism of the literature.
+
 *Needs:* 5.2, 5.3, 5.4, 1.3, 2.1; CohomologyOfFunctorsOnTestRings §3.4 (`Vⁿ(Y)` and its Galois action);
 CohomologyOfFunctorsOnTestRings §5.6 (cohomology on tests over a ring).
 
@@ -687,14 +783,24 @@ In this layer `k` is a field of characteristic zero with a map `k → ℚ̄_p`; 
 ### 6.1 The generic ring of a test and its square-zero thickening
 
 *Origin:* adapted from the published theory of Fontaine's ring `B_dR⁺` modulo the square of `ker θ` and of the
-extension of `ℂ_p` by `ℂ_p(1)` it carries: here, for the rings of `p`-adic tests.
+extension of `ℂ_p` by `ℂ_p(1)` it carries: here, for the rings of `p`-adic tests, identified with Mathlib's
+`BDeRhamPlus` modulo the square of `ker θ`.
 
 *Method of the formal proof:* (a) rests on 1.2 (a) and on CohomologyOfFunctorsOnTestRings §§1.2, 2.4; (b) on 1.2 (c)
 together with the fact that `ξ` remains a non-zero-divisor once `p` is inverted; (c) on the formal étaleness of `ℚ̄_p`
 over `ℤ_p`; and (d) is 1.2 (c) with `p` inverted.
 
 Let `S` be a `p`-adic test, `T = S[1/p]` and `B_S = W(S♭)[1/p]/(ker θ_T)²`, where `θ_T : W(S♭)[1/p] → T` is `θ_S` with
-`p` inverted.
+`p` inverted. A map of tests `S → S′` acts on `B_S` through `W(S♭)[1/p] → W(S′♭)[1/p]`, which carries `ker θ_T` into
+`ker θ_{T′}`, and `B_S → T` is the map induced by `θ_T`. Prove the identification of `B_S` with Mathlib's
+`BDeRhamPlus S p`, the completion of `W(S♭)[1/p]` along `ker θ_T`, modulo the square of the ideal generated by
+`ker θ_T`. At the pinned revision that declaration asks that `S` be `p`-adically complete and separated and that `p`
+not be a unit of `S`, which holds for every `p`-adic test. The map `W(S♭)[1/p] → BDeRhamPlus S p` induces the
+identification: `ker θ_T` is generated by the image of `ξ` (1.2 (c), with `p` inverted), and the completion along a
+finitely generated ideal has the same quotients by the powers of that ideal (Mathlib
+`AdicCompletion.pow_smul_top_eq_ker_eval`, `AdicCompletion.surjective_evalₐ`). The identification is compatible with
+the maps of tests, which act on the completions through `W(S♭)[1/p] → W(S′♭)[1/p]`; it is a theorem about `B_S`, not
+a second definition.
 (a) `S → T` is injective, `T` is a test ring, and, for any functor `Θ` from a category `𝒞` to `p`-adic tests,
 coefficients on `𝒞` that are additive along partitions of the rings of the tests `Θ(c)` by idempotents have Zariski
 descent for the rings `T` of the `Θ(c)`.
@@ -705,8 +811,10 @@ descent for the rings `T` of the `Θ(c)`.
 `a·θ_S(w)`.
 
 *Needs:* 1.1, 1.2, 3.1; CrystallineRepresentationsAndKisinModules §1.1 (`μ`, `ξ`, `θ`);
-CohomologyOfFunctorsOnTestRings §1.2 (test rings are stable under localisation); CohomologyOfFunctorsOnTestRings §2.4
-(Zariski descent from partitions).
+CohomologyOfFunctorsOnTestRings §1.2 (test rings are stable under localisation);
+CohomologyOfFunctorsOnTestRings §2.4 (Zariski descent from partitions); Mathlib `BDeRhamPlus` (the de Rham period ring);
+Mathlib `AdicCompletion.pow_smul_top_eq_ker_eval`, Mathlib `AdicCompletion.surjective_evalₐ` (quotients of a
+completion).
 
 [ShortProof], `Lib/PadicComparison/HodgeTate/GenericFibre` (`New.Variety.PadicTest.eq_zero_of_algebraMap_genericRing`,
 `New.Variety.PadicTest.ker_thickeningProj_sq`, `New.Variety.PadicTest.existsUnique_lift_thickening`,
@@ -793,6 +901,12 @@ coordinates. Then restriction to pairs is bijective in every degree for `N = ℤ
 (d) For such `X` and every Hodge class `x` of degree `q`, `λ_h(x)` is the restriction to pairs of a class of degree
 `q + h` in `H^{q+h}(S ↦ ℤ[X(T)], T)`, and restriction to pairs is injective in each degree.
 
+Here *the Hodge–Tate map* is `λ_h`, with values in `PairH(N)`, a cohomology of functors on Hodge–Tate pairs. In the
+literature the Hodge–Tate map of a proper smooth variety `X` over a finite extension `F` of `ℚ_p` is the inclusion of
+the summand `ℂ_p(−h) ⊗_F H^q(X, Ω^h_X)` into `ℂ_p ⊗ H^{q+h}_ét(X_{ℂ_p}, ℚ_p)` given by the Hodge–Tate decomposition
+(PadicHodgeTheory §8.1). No section identifies `λ_h` with it; 8.2 places in that summand the vectors through which 6.5
+describes the values of `λ_h`.
+
 *Needs:* 6.1, 6.2; CohomologyOfFunctorsOnTestRings §6.1 (Hodge cohomology and its operations);
 CohomologyOfFunctorsOnTestRings §1.4 (étale charts); Mathlib `Algebra.FormallyEtale.comp_bijective` (unique lifts along
 square-zero extensions).
@@ -860,8 +974,17 @@ inverse of `k ≅ ℚ̄_p`, such that
 `(j(g) ⊗ g)v = χ(j(g))^{−h} v` for all `g ∈ D_A`;
 (b) `λ_h(u^* x) = Θ(u^* v)` for every map `u : W → Y` of `R`-schemes.
 
-The decomposition `ℂ_p ⊗ Vⁱ = ⊕_a ℂ_p(−a) ⊗ H^{i−a}(Ω^a)` of PadicHodgeTheory §8.1 is about étale cohomology of rigid
-spaces and is not used.
+**In standard terms.** Through 8.1 (c), `v` is a vector of `ℂ_p ⊗ H^{q+h}_ét(Y_Ω, ℚ_p)` of Hodge–Tate weight `h` for
+`D_A`, and (b) holds with `Θ` composed with the comparison of `ℂ_p ⊗ V^{q+h}(W)` with `ℂ_p ⊗ H^{q+h}_ét(W_Ω, ℚ_p)`. By
+8.2 such a vector lies in the part `F(−h) ⊗_F H^q(Y_F, Ω^h_{Y_F})` of the summand of index `h` of the Hodge–Tate
+decomposition of PadicHodgeTheory §8.1, `F` the field fixed by `j(D_A)` and `Y_F = Y ×_R F`; so the values
+`λ_h(u^* x)` vanish when `H^q(Y_F, Ω^h_{Y_F}) = 0`. No section identifies `λ_h` with the Hodge–Tate map of the
+literature, so 6.5 is not stated as a consequence of the Hodge–Tate decomposition.
+
+The Hodge–Tate decomposition of PadicHodgeTheory §8.1 is
+`ℂ_p ⊗_{ℚ_p} H^i_ét(Y_Ω, ℚ_p) ≅ ⊕_a ℂ_p(−a) ⊗_F H^{i−a}(Y_F, Ω^a_{Y_F/F})`,
+with `F` and `Y_F` as above. Its left side is étale cohomology, identified with `ℂ_p ⊗ Vⁱ(Y)` only through 8.1.
+The proofs of Layers 1–7 do not use this decomposition, and 8.2 uses it to place `v`.
 
 *Needs:* 5.2, 5.5, 6.1, 6.3, 6.4; CohomologyOfFunctorsOnTestRings §6.1 (Hodge cohomology, base change to `k`);
 CrystallineRepresentationsAndKisinModules §3.1 (Hodge–Tate weight of a vector);
@@ -900,6 +1023,10 @@ with `ℕ` acting trivially, and of `ℕ`, on which `ℕ` acts by translation. T
 (b) (A criterion.) Let `ψ : 𝒞 → 𝒞'`, `A ∈ 𝒞`, `E ∈ 𝒞'`, `F'` on `𝒞'`, and `Y` on `𝒞 × Bℕ` whose restriction to `𝒞` is
 `Hom(E, ψ(−))`, with `γ` given by precomposition with `g : E → E` and with the map `q : Y → Hom(A, −)` induced by
 `i : ψA → E`. If `F'` is acyclic at `E` along `ψ` and `F'(i)`, `F'(g)` are Koszul-exact, then `q` is a line for `F'∘ψ`.
+
+When `g` fixes the image of `i`, `i` and `g` are Koszul-exact exactly when `0 → X₁ → X₂ → X₂ → 0`, with maps `i` and
+`z ↦ g(z) − z`, is exact: this is the Koszul complex of the single operator `g − 1`, augmented by `i`. The Koszul
+complexes of the Origin line, for toric towers, are those of `d` commuting operators.
 
 *Needs:* CohomologyOfFunctorsOnTestRings §2.2 (long exact sequences of `Ext`). Acyclicity at an object along a
 functor is defined in the conventions.
@@ -979,7 +1106,10 @@ Koszul-exact.
 The divided power envelope `D_(B,γ)(J)` of an ideal relative to a divided power ring, universal for divided power
 morphisms, is DerivedDeRhamCohomology §PD.6. The envelope `Env(T, J)` of (d) is another object: it is `p`-adically
 complete, carries no chosen divided power structure, and is universal only for maps to `p`-complete torsion-free
-algebras that send `J` into `𝔡`. No comparison of the two is stated or used.
+algebras that send `J` into `𝔡`. 8.4 relates the two: when `p` is a non-zero-divisor of `D` and the integers prime to
+`p` are units of `D`, in particular for `D` `p`-complete torsion-free, `𝔡(D)` is the largest divided power ideal of
+`D`; and `Env(T, J)` is the `p`-adic completion of the quotient, by its `p`-power torsion, of the divided power
+envelope of `JT` relative to `(S, pS)`. The route does not use this comparison.
 
 *Needs:* 3.1, 7.1; Mathlib `WittVector`, Mathlib `PerfectRing`.
 
@@ -1030,6 +1160,12 @@ crystalline comparison holds for `Hom_{O_C}(B, −)`.
 `R[X_1, …, X_d] → B`, `X_i ↦ t_i`, étale, the crystalline comparison holds for `Hom_R(B, −)`.
 (e) For `a ∈ ℚ_{≥0}` whose denominator is greater than `1`, `p·([ε^a] − 1)` divides the image of `μ` in `A_max`
 (`ε^a` as in CrystallineRepresentationsAndKisinModules §1.1).
+
+Here *the crystalline comparison holds for `P`* names the bijectivity defined above, between two cohomologies of
+functors. In the literature the crystalline comparison theorem identifies `D_cris` of the `p`-adic étale cohomology of
+a proper smooth scheme over the integers of a `p`-adic field with the crystalline cohomology of its special fibre, `p`
+inverted (PadicHodgeTheory §8.1). The first group of the definition is the cohomology of points over `D/𝔡(D)`, the
+quotient of `D` by its largest divided power ideal (8.4 (a)); no section identifies it with crystalline cohomology.
 
 *Needs:* 1.2, 1.3, 2.1, 3.1, 5.1, 5.4, 7.1, 7.2, 7.3; CrystallineRepresentationsAndKisinModules §§1.1, 1.3 (`A_max`,
 `B_max`, Frobenius, `G_p`, `ε^a`).
@@ -1101,7 +1237,7 @@ is an open embedding onto the subgroup of `G_p` fixing `e(K)` pointwise (such a 
 field: IdelicReciprocityCountsAndCyclotomicClassGroups §1.3 (b)). Let `𝔭 = {r ∈ R : |e(r)| < 1}`. Let `Y` be a proper
 `R`-scheme charted over `R` and over `Ω`, `W` a proper `R`-scheme charted over `Ω`, and `ρ` the representation of `D_A`
 on `Vⁿ(Y)`.
-(a) `ρ` is crystalline (as in CrystallineRepresentationsAndKisinModules §3.1): the elements of `B_max ⊗_{ℤ_p} Vⁿ(Y)`
+(a) `MaxAdmissible ρ` holds (CrystallineRepresentationsAndKisinModules §3.1): the elements of `B_max ⊗_{ℤ_p} Vⁿ(Y)`
 fixed by `j(g) ⊗ ρ(g)` for all `g ∈ D_A` span it over `B_max`.
 (b) Let `u_i : W → Y` (`i ∈ I`, finite) be maps of `R`-schemes, `m_i ∈ ℤ`, `a_i ≥ 0` and `γ_i ∈ D_A` such that `j(γ_i)`
 acts on the residue field of `ℚ̄_p` as `x ↦ x^{p^{−a_i}}` (so that `(j(γ_i), a_i)` is a Weil pair, as in
@@ -1111,9 +1247,25 @@ CrystallineRepresentationsAndKisinModules §3.1). Suppose that for every field `
 at `(γ_i, a_i)` (CrystallineRepresentationsAndKisinModules §§3.1, 3.7): the `B_max`-linear endomorphism of
 `B_max ⊗ Vⁿ(Y)` that agrees with `φ^{a_i} j(γ_i) ⊗ ρ(γ_i)` on the elements fixed by an open subgroup.
 
+The hypothesis of (b) is a relation at every point of the fibre of `W` over `R/𝔭`; one identity of push-forward cycles
+`Σ_i m_i (c, u_i ∘ Frob^{a_i})_*[W_𝔭] = 0`, for a single map `c` out of the fibre `W_𝔭` of `W` over the residue field
+of `𝔭`, does not suffice for the conclusion of (b). For `W = Y = Spec R ⊔ Spec R`, `u_1` the identity, `u_2` the
+exchange of the two copies, `m = (1, −1)`, `a = (0, 0)` and `γ_1 = γ_2 = 1`, the two push-forwards along `(c, u_1)`
+and `(c, u_2)`, `c` the structure map of `W_𝔭`, coincide, while `u_1^* − u_2^*` is not zero on `V⁰(Y) = ℚ_p²`.
+
+**In standard terms.** Part (a) states the auxiliary `MaxAdmissible` condition of
+CrystallineRepresentationsAndKisinModules §3.1. For continuous representations of the Galois group of a finite
+extension of `ℚ_p`, hence of `D_A` through `j`, its §3.5 (d), (f) identifies this condition with the crystalline
+predicate imported from PadicPeriodRings §7.3. Through 8.1 (d) and 8.3, (a) says that `Hⁿ_ét(Y_Ω, ℚ_p)`,
+on which `D_A` acts through `j` as `G_F` (`F` the field fixed by `j(D_A)`), is crystalline in Fontaine's sense, and
+(b) that `Σ_i m_i (φ^{a_i} ⊗ u_i^*) = 0` on `D_cris(Hⁿ_ét(Y_Ω, ℚ_p))`, `φ` the Frobenius of `B_cris`. When `Y` is
+smooth over `R`, (a) is the crystallinity, in PadicHodgeTheory §8.1, of the étale cohomology of the proper smooth
+model `Y ×_R O_F` (8.3 (c)), and 8.3 (d) derives (a) from that theorem; the route proves (a) for charted `Y` without
+it.
+
 For étale cohomology of proper smooth models, crystallinity with the identification of `D_cris` with crystalline
-cohomology is PadicHodgeTheory §8.1; it is not used, and PadicHodgeTheory states no form of the congruence relation
-(b).
+cohomology is PadicHodgeTheory §8.1; the proofs of Layers 1–7 do not use it (8.3 (c) states how (a) relates to it),
+and PadicHodgeTheory states no form of the congruence relation (b).
 
 *Needs:* 5.5, 7.4, 7.5, 1.2; CrystallineRepresentationsAndKisinModules §§3.1, 3.7 (crystalline, Weil pairs, linear
 Frobenius); CrystallineRepresentationsAndKisinModules §2.4 (a Frobenius in the decomposition group);
@@ -1126,6 +1278,231 @@ decomposition groups, `e` with `j`).
 `New.Variety.exists_cancels_frobPow_locally`, `New.Variety.exists_period_twist`,
 `New.Variety.ellAdicCohom.isCrystalline_and_linearFrob_rel`)
 
+## Layer 8: Comparison with the standard theory
+
+This layer relates the objects of Layers 1–7 to the standard objects for which they stand in, and states the results
+of Layers 5–7 on the standard objects: `p`-adic étale cohomology with its Galois action, the Hodge–Tate decomposition,
+crystalline representations in Fontaine's sense with `D_cris` and its Frobenius, and divided power ideals and
+envelopes. It rests on CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory), which identifies
+the cohomology on test rings of a quasi-compact quasi-separated scheme with its étale cohomology for torsion
+coefficients, and `Vⁿ` of a proper scheme with its `p`-adic étale cohomology, on
+CrystallineRepresentationsAndKisinModules §§3.1, 3.5, which identify the auxiliary condition `MaxAdmissible` with
+crystallinity, and on the general roadmaps named in each section. Layers 1–7
+do not use it. In the other direction, 8.1 (e) derives 5.2 (b) and 5.3 for every proper scheme from the finiteness
+theorem and the continuity of the Galois action in étale cohomology, and 8.3 (d) derives 7.6 (a) for smooth `Y` from
+the crystalline comparison theorem. As in the Conventions, `Ω` is the fixed algebraic closure of `ℚ`.
+
+### 8.1 `p`-adic cohomology on test rings as `p`-adic étale cohomology
+
+*Origin:* comparison with the standard theory: the statements of 5.3, 5.5, 6.5 and 7.6, read in `p`-adic étale
+cohomology through the comparison of CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory);
+in (e), 5.2 (b) and 5.3 for every proper scheme, as consequences of the finiteness theorem and of the continuity of
+the Galois action in étale cohomology.
+
+*Proof route:* each of (a)–(d) is the statement it names, carried along `ι_Y`. The maps `ι_Y` are `ℚ_p`-linear
+isomorphisms that commute with pull-back along maps of proper `R`-schemes and with the action of the automorphisms of
+`Ω` over `R`. So `ι_Y` carries finite dimension and the continuity of 5.3 (b) to `Hⁿ_ét(Y_Ω, ℚ_p)` in (a); in (b) it
+is composed with `J_Y`, and 5.5 (b) passes through it by equivariance; in (c), `1 ⊗ ι_Y` carries vectors of weight
+`h` to vectors of weight `h`, and naturality for `u : W → Y` gives `Θ(u^* v) = Θ_ét(u^* v_ét)`. In (d),
+`1 ⊗ ι_Y : B_max ⊗ Vⁿ(Y) → B_max ⊗ Hⁿ_ét(Y_Ω, ℚ_p)` is a `B_max`-linear isomorphism, equivariant for `D_A`, so it maps
+the fixed elements of the source onto those of the target, which gives `MaxAdmissible`, hence crystallinity
+by CrystallineRepresentationsAndKisinModules §3.1 (a); it intertwines the linear
+Frobenius operators (CrystallineRepresentationsAndKisinModules §3.7 (c)), and with naturality for the `u_i` it carries
+the relation of 7.6 (b). For (e), a proper `R`-scheme is quasi-compact and separated, so CohomologyOfFunctorsOnTestRings
+§8.2 (a), (c), for the torsion group `𝔽_p` and the `R`-algebra `Ω′`, identifies `Hⁿ(Y_{Ω′}, 𝔽_p)` with
+`Hⁿ((Y ×_R Ω′)_ét, 𝔽_p)`; the scheme `Y ×_R Ω′` is of finite type over the separably closed field `Ω′`, in which `p`
+is invertible, so this group is finite by EtaleCohomologyFoundations §F.3. For `Ω′ = Ω`, CohomologyOfFunctorsOnTestRings
+§3.4 (c), applied with `ℓ = p` to `N = ℤ[Y_Ω|_Test]`, makes `Hⁿ(Y_Ω, ℤ_p)` finitely generated, so `Vⁿ(Y)` is
+finite-dimensional. The group `Gal(Ω/L)` acts on `Hⁿ_ét(Y_Ω, ℚ_p)` as the absolute Galois group of `L` on the
+geometric cohomology of `Y ×_R L`, `Ω` being an algebraic closure of `L`, for the constant system `(ℤ/p^k)_k` with its
+canonical descent datum, the action of EtaleCohomologyFoundations §F.4.6 being pull-back along `1 × Spec g`; this
+action is continuous by §F.4.6, and as `ι_Y` is equivariant, `g ↦ g x` is continuous for `x ∈ Vⁿ(Y)`, and a
+`ℚ_p`-linear map from the finite-dimensional `Vⁿ(Y)` to `ℚ̄_p^N` is continuous.
+
+Let `R` be a ring with a map `R → Ω`. For a proper `R`-scheme `Y`, `ι_Y : Vⁿ(Y) → Hⁿ_ét(Y_Ω, ℚ_p)` is the isomorphism
+of CohomologyOfFunctorsOnTestRings §8.3 (a), (b) for `ℓ = p` and `Ω′ = Ω`, whose hypothesis holds because `p` is
+invertible in `Ω` and `Y_Ω` is proper over `Ω`; it is natural for maps of proper `R`-schemes and equivariant for the
+automorphisms of `Ω` over `R`, which act on both sides as in the Conventions.
+
+(a) (Finiteness and continuity.) If `Y` is proper and charted over `Ω`, then `Hⁿ_ét(Y_Ω, ℚ_p)` is finite-dimensional
+over `ℚ_p`, and for every field `L` with `R → L → Ω` the action of `Gal(Ω/L)` on it is continuous in the sense of 5.3
+(b). For étale cohomology both hold for every proper `Y`, charted or not (CohomologyOfFunctorsOnTestRings §8.3 (b);
+EtaleCohomologyFoundations §§F.4.4, F.4.6); (a) records what 5.3 gives through `ι_Y`.
+
+(b) (Period map.) In the situation of 5.5, for proper `Y` the maps
+`J_Y ∘ (1 ⊗ ι_Y)^{−1} : K ⊗_{ℚ_p} Hⁿ_ét(Y_Ω, ℚ_p) → Hⁿ(S ↦ Y(S), Ψ)` are natural for maps of proper `R`-schemes,
+satisfy the equivariance of 5.5 (b) with `g ∈ Γ` acting on `Hⁿ_ét(Y_Ω, ℚ_p)`, and are bijective when `Y` is charted
+over `Ω`.
+
+(c) (Hodge–Tate weights.) In the situation of 6.5, put `v_ét = (1 ⊗ ι_Y)(v) ∈ ℂ_p ⊗ H^{q+h}_ét(Y_Ω, ℚ_p)` and
+`Θ_ét = Θ ∘ (1 ⊗ ι_W)^{−1}`. Then `(j(g) ⊗ g)v_ét = χ(j(g))^{−h} v_ét` for every `g ∈ D_A`, and
+`λ_h(u^* x) = Θ_ét(u^* v_ét)` for every map `u : W → Y` of `R`-schemes.
+
+(d) (Crystallinity and Frobenius.) In the situation of 7.6, the representation `ρ_ét` of `D_A` on `Hⁿ_ét(Y_Ω, ℚ_p)` is
+crystalline (CrystallineRepresentationsAndKisinModules §3.1), and under the hypothesis of 7.6 (b),
+`Σ_i m_i (1 ⊗ u_i^*) ∘ β_i^ét = 0` on `B_max ⊗ Hⁿ_ét(Y_Ω, ℚ_p)`, where `β_i^ét` is the linear Frobenius of `ρ_ét` at
+`(γ_i, a_i)` and `u_i^* : Hⁿ_ét(Y_Ω, ℚ_p) → Hⁿ_ét(W_Ω, ℚ_p)`.
+
+(e) (Finiteness and continuity for every proper `Y`.) Let `Y` be a proper `R`-scheme, charted over `Ω` or not. For
+every separably closed field `Ω′` with a map `R → Ω′` in which `p` is invertible, `Hⁿ(Y_{Ω′}, 𝔽_p)` is finite for
+every `n`; `Hⁿ(Y_Ω, ℤ_p)` is a finitely generated `ℤ_p`-module and `Vⁿ(Y)` is finite-dimensional over `ℚ_p`; and for
+every field `L` with `R → L → Ω`, every `x ∈ Vⁿ(Y)`, every `N` and every `ℚ_p`-linear `l : Vⁿ(Y) → ℚ̄_p^N`, the map
+`Gal(Ω/L) → ℚ̄_p^N`, `g ↦ l(g x)`, is continuous for the Krull topology. So 5.2 (b) and 5.3 hold without the
+hypothesis that `Y` is charted over `Ω`.
+
+*Needs:* 5.3, 5.5, 6.5, 7.6; CohomologyOfFunctorsOnTestRings §8.3 (`Vⁿ` as `ℓ`-adic étale cohomology, naturally and
+equivariantly); CrystallineRepresentationsAndKisinModules §§3.1, 3.7 (crystalline and its auxiliary `B_max`
+criterion, weight of a vector, linear Frobenius); CohomologyOfFunctorsOnTestRings §3.4 (finite generation over `ℤ_ℓ`);
+CohomologyOfFunctorsOnTestRings §8.2 (torsion cohomology on test rings as étale cohomology);
+EtaleCohomologyFoundations §F.3 (Finiteness, Artin vanishing and generic acyclicity);
+EtaleCohomologyFoundations §F.4.6 (Continuous actions and finite-level operation comparison).
+
+### 8.2 Vectors of weight `h` in the Hodge–Tate decomposition
+
+*Origin:* comparison with the standard theory: the Hodge–Tate decomposition of the `p`-adic étale cohomology of a
+proper smooth variety over a finite extension of `ℚ_p` (PadicHodgeTheory §8.1) and the Galois invariants of `ℂ_p(r)`
+(PadicPeriodRings §§1.2, 1.9), applied to the vectors of 6.5.
+
+*Proof route:* `F` is finite over `ℚ_p` because `j(D_A)` is open, and `Y_F` is proper and smooth over `F` because `Y`
+is proper and smooth over `R`. EtaleCohomologyFoundations §F.2.2 (invariance under extension of separably closed
+fields), applied with coefficients `ℤ/p^m` along `e : Ω → ℚ̄_p` and `ℚ̄_p ⊂ ℂ_p` and passed to the limit over `m`,
+identifies `H^i_ét(Y_Ω, ℚ_p)` with `H^i_ét(Y_{ℂ_p}, ℚ_p)`; since `j(g)∘e = e∘g`, the action of `g ∈ D_A` becomes that
+of `j(g)`. PadicHodgeTheory §8.1 gives the decomposition for `Y_F`, equivariantly for `G_F` (for schemes through the
+algebraic and analytic comparisons stated there). For (a), write `w = Σ_a Σ_s c_{a,s} ⊗ b_{a,s}`, with `(b_{a,s})_s`
+an `F`-basis of `H^{q+h−a}(Y_F, Ω^a_{Y_F})` and `c_{a,s} ∈ ℂ_p(−a)`. Then `w` has weight `h` exactly when
+`g(c_{a,s}) = χ(g)^{−h} c_{a,s}` for all `g ∈ G_F`, for the action of `G_F` on `ℂ_p(−a)`, that is, when `c_{a,s} ⊗ ζ`
+lies in `ℂ_p(h − a)^{G_F}` for a basis `ζ` of `ℚ_p(h)`. As `ℂ_p^{G_F} = F` and `ℂ_p(r)^{G_F} = 0` for `r ≠ 0`
+(PadicPeriodRings §§1.2, 1.9), this says that `c_{a,s} = 0` for `a ≠ h` and `c_{h,s} ∈ F(−h)`. (b) is (a) for the vector
+`v_ét` of 8.1 (c), with `Θ_ét(0) = 0`.
+
+Let `R, E, A, e, j, k, Y, W, x, q, h` be as in 6.5, `F = K_{D_A}` the field fixed by `j(D_A)`
+(CrystallineRepresentationsAndKisinModules, Conventions), which is `ℚ_p(e(E))`, and `Y_F = Y ×_R F`, along `R → E`
+followed by `e`. Through `e`, `ℂ_p ⊗ H^i_ét(Y_Ω, ℚ_p)` is `ℂ_p ⊗ H^i_ét(Y_{ℂ_p}, ℚ_p)`, with `g ∈ D_A` acting as
+`j(g)`, and the Hodge–Tate decomposition reads `ℂ_p ⊗ H^i_ét(Y_Ω, ℚ_p) = ⊕_a ℂ_p(−a) ⊗_F H^{i−a}(Y_F, Ω^a_{Y_F})`,
+with `D_A` acting on `ℂ_p(−a)` through `j` and trivially on the Hodge cohomology `H^{i−a}(Y_F, Ω^a_{Y_F})` of the
+sheaves of differential forms. The weight of a vector is that of CrystallineRepresentationsAndKisinModules §3.1: a
+vector on which `g` acts by `χ(j(g))^{−h}` has weight `h`. In the convention of PadicHodgeTheory (Conventions), where
+weight `r` counts `ℂ_p(r)`, the summand of index `a` is the part of weight `−a`, with filtration jump `a`; so the
+vectors of weight `h` here lie in the part of weight `−h` there.
+
+(a) A vector `w ∈ ℂ_p ⊗ H^{q+h}_ét(Y_Ω, ℚ_p)` has Hodge–Tate weight `h` for `D_A`
+(CrystallineRepresentationsAndKisinModules §3.1) exactly when it lies in `F(−h) ⊗_F H^q(Y_F, Ω^h_{Y_F})`, where
+`F(−h) = F ⊗_{ℚ_p} ℚ_p(−h) ⊂ ℂ_p(−h)`; these vectors span the summand of index `h` over `ℂ_p`.
+
+(b) The vector `v_ét` of 8.1 (c) lies in `F(−h) ⊗_F H^q(Y_F, Ω^h_{Y_F})`. In particular, if `H^q(Y_F, Ω^h_{Y_F}) = 0`,
+then `λ_h(u^* x) = 0` for every map `u : W → Y` of `R`-schemes.
+
+6.5 does not say which vector of `F(−h) ⊗_F H^q(Y_F, Ω^h_{Y_F})` the vector `v_ét` is: no section identifies `λ_h`
+with the Hodge–Tate map of the literature.
+
+*Needs:* 6.5, 8.1; CrystallineRepresentationsAndKisinModules §3.1 (Hodge–Tate weight of a vector); PadicHodgeTheory
+§8.1 (Proper smooth, crystalline and semistable realizations); PadicPeriodRings §§1.2, 1.9 (Ax–Sen–Tate and
+the Tate–Sen invariants); EtaleCohomologyFoundations §F.2.2 (Smooth base change in the rotated square).
+
+### 8.3 Crystallinity in Fontaine's sense and the crystalline Frobenius
+
+*Origin:* comparison with the standard theory: crystalline representations in Fontaine's sense, defined with `B_cris`,
+and the Frobenius of `D_cris`, compared with 7.6 through CrystallineRepresentationsAndKisinModules
+§§1.4, 1.5, 3.1, 3.5; for smooth models, the crystalline comparison of PadicHodgeTheory §8.1, from which (d) derives
+7.6 (a).
+
+*Proof route:* (a) `j` is an open embedding with image `G_F` and `D_A` is closed in `Gal(Ω/K)`, so 5.3 (b) makes `ρ`
+continuous; 7.6 (a) gives the auxiliary `MaxAdmissible` condition, which CrystallineRepresentationsAndKisinModules
+§3.1 (a), applied to `ρ∘j^{−1}` on `G_F` with `T = Vⁿ(Y)`, finite-dimensional by 5.3 (a), gives the crystalline
+comparison-map predicate. PadicPeriodRings §7.3 identifies this with the dimension equality in (a). (b) The map `ι_max : B_cris → B_max` induced by `A_cris → A_max` supplied by PadicPeriodRings §5.2
+is injective and compatible with `φ` and `G_p`, `B_max` being that of CrystallineRepresentationsAndKisinModules §1.3
+(CrystallineRepresentationsAndKisinModules §1.4 (f), §1.5 (e)). As `Vⁿ(Y)` and `Vⁿ(W)` are free over `ℚ_p`,
+`ι_max ⊗ 1` is injective on `B_cris ⊗ Vⁿ(Y)` and on `B_cris ⊗ Vⁿ(W)`, and it maps `D_cris(Vⁿ(Y))` onto the elements of
+`B_max ⊗ Vⁿ(Y)` fixed by `D_A` (CrystallineRepresentationsAndKisinModules §3.5 (c), (f)). On these elements `β_i`,
+which agrees there with `φ^{a_i} j(γ_i) ⊗ ρ(γ_i)` (CrystallineRepresentationsAndKisinModules §3.7 (a)), acts as
+`φ^{a_i} ⊗ 1`; so, `1 ⊗ u_i^*` commuting with `φ^{a_i} ⊗ 1`, the operator `Σ_i m_i (1 ⊗ u_i^*) ∘ β_i` of 7.6 (b),
+composed with `ι_max ⊗ 1` on `D_cris(Vⁿ(Y))`, is `ι_max ⊗ 1` composed with `Σ_i m_i (φ^{a_i} ⊗ u_i^*)`. If the operator of 7.6
+(b) is zero, the injectivity of `ι_max ⊗ 1` on `B_cris ⊗ Vⁿ(W)` makes `Σ_i m_i (φ^{a_i} ⊗ u_i^*)` zero on `D_cris(Vⁿ(Y))`;
+conversely, the elements fixed by `D_A` span `B_max ⊗ Vⁿ(Y)` over `B_max` by 7.6 (a), and the operator of 7.6 (b) is
+`B_max`-linear. `j(γ_i)` fixes `F`, so it acts trivially on the residue field `𝔽_{p^f}` of `F` and as
+`x ↦ x^{p^{−a_i}}` on that of `ℚ̄_p`; hence `f` divides `a_i`, and `φ^{a_i}` is linear over `F_0 = W(𝔽_{p^f})[1/p]`.
+Through 8.1 (d) the same holds for `Hⁿ_ét(Y_Ω, ℚ_p)`. (c) `R` maps into `A`, and `e` maps `A` into the integers of
+`ℚ̄_p` and `K` into `F`, so `e` maps `R` into `O_F`; `𝔛` is proper and smooth because `Y` is.
+EtaleCohomologyFoundations §F.2.2, as in 8.2, identifies `Hⁿ_ét(Y_Ω, ℚ_p)` with the étale cohomology of
+`𝔛 ×_{O_F} ℂ_p`, `g ∈ D_A` acting as `j(g)`, and PadicHodgeTheory §8.1 applies to `𝔛`. For (d), by PadicHodgeTheory
+§8.1 and the identification of (c), `Hⁿ_ét(Y_Ω, ℚ_p)` with `D_A` acting through `j` is crystalline in Fontaine's sense;
+it is finite-dimensional with a continuous action, as in 8.1 (e), so its crystalline comparison map of
+PadicPeriodRings §7.3 is an isomorphism. The isomorphism `ι_Y` of 8.1 is `ℚ_p`-linear and equivariant for `D_A`, so
+the comparison map of `ρ` on `Vⁿ(Y)` is an isomorphism too, and CrystallineRepresentationsAndKisinModules §3.1 (a),
+for the group `D_A` over `G_p` through `j`, gives `MaxAdmissible ρ`. This derivation uses neither that `Y` is charted
+nor that `R` is Noetherian.
+
+Let `R, K, A, e, j, Y, W, ρ` be as in 7.6, `F = K_{D_A}` the field fixed by `j(D_A)`, `f` its residue degree and `F_0`
+its maximal unramified subfield. Through `j`, which identifies `D_A` with `G_F`, a representation of `D_A` is a
+representation of `G_F`; `D_cris` is as in the Conventions.
+
+(a) `ρ` is continuous and crystalline in Fontaine's sense: `D_cris(Vⁿ(Y))` has dimension `dim_{ℚ_p} Vⁿ(Y)` over `F_0`.
+Through 8.1 the same holds for `Hⁿ_ét(Y_Ω, ℚ_p)`.
+
+(b) Let `u_i`, `m_i`, `a_i` and `γ_i` be as in 7.6 (b), without its hypothesis on points. Then `f` divides every
+`a_i`, so that `φ^{a_i}` is `F_0`-linear, and the conclusion of 7.6 (b) holds exactly when
+`Σ_i m_i (φ^{a_i} ⊗ u_i^*) : D_cris(Vⁿ(Y)) → D_cris(Vⁿ(W))` is zero. So under the hypothesis of 7.6 (b),
+`Σ_i m_i (φ^{a_i} ⊗ u_i^*) = 0` on `D_cris(Vⁿ(Y))`, and, through 8.1, on `D_cris(Hⁿ_ét(Y_Ω, ℚ_p))`.
+
+(c) Suppose that `Y` is smooth over `R`. Then `e` maps `R` into the integers `O_F` of `F`, `𝔛 = Y ×_R O_F` is proper
+and smooth over `O_F`, and (a) for `Hⁿ_ét(Y_Ω, ℚ_p)` is the crystallinity, in PadicHodgeTheory §8.1, of the étale
+cohomology of `𝔛 ×_{O_F} ℂ_p`, transported along `e`; that section moreover identifies `D_cris` with
+`Hⁿ_cris(𝔛_κ/W(κ))[1/p]`, `κ` the residue field of `F`, with its Frobenius.
+
+(d) Suppose that `Y` is smooth over `R`. Then PadicHodgeTheory §8.1, applied to the model `𝔛` of (c), gives the
+conclusion of 7.6 (a): `MaxAdmissible ρ` holds.
+
+*Needs:* 5.3, 7.6, 8.1; CrystallineRepresentationsAndKisinModules §§1.3, 1.4, 1.5, 3.1, 3.5, 3.7 (`B_max` and `B_cris`
+inside it; crystalline, its comparison criterion and its invariants; linear Frobenius); PadicPeriodRings §§5.1–5.2, 6.1 (the crystalline and maximal carriers, their comparison maps and `D_cris`),
+§§7.1–7.3 (fixed fields, regularity and the crystalline comparison-isomorphism predicate);
+PadicHodgeTheory §8.1 (Proper smooth, crystalline and semistable realizations); EtaleCohomologyFoundations
+§F.2.2 (Smooth base change in the rotated square).
+
+### 8.4 The ideal `𝔡` and the envelope `Env` through divided powers
+
+*Origin:* comparison with the standard theory of divided powers (Mathlib `DividedPowers`; DerivedDeRhamCohomology
+§§PD.5, PD.6): the ideal `𝔡(D)` and the envelope `Env(T, J)` of 7.3 described through divided power structures and
+divided power envelopes.
+
+*Proof route:* (a) Write `n! = p^v·c` with `c` prime to `p`; `c` is a unit and `p` a non-zero-divisor, so `γ_n(x)` is
+well defined, and `D` embeds into `D ⊗ ℚ`, where `γ_n(x) = xⁿ/n!`. The identities required of a divided power
+structure (Mathlib `DividedPowers`, with `γ_n` extended by zero outside `𝔡(D)`) hold in `D ⊗ ℚ`, hence in `D`; `𝔡(D)`
+is an ideal (7.3), and `γ_n(x) ∈ 𝔡(D)` for `n ≥ 1` because `γ_n(x)^m = ((nm)!/(n!)^m)·γ_{nm}(x)` and
+`(nm)!/((n!)^m·m!)` is an integer. A divided power structure `δ` satisfies `n!·δ_n(x) = xⁿ`, which gives `I ⊆ 𝔡(D)`
+and `δ_n = γ_n`. As `pⁿ/n! ∈ ℤ_(p)`, `γ_n(pa) = (pⁿ/n!)·aⁿ`, the canonical structure of DerivedDeRhamCohomology §PD.5.
+A ring map `g` has `n!·g(γ_n(x)) = g(x)ⁿ`, so `g(γ_n(x)) = γ_n(g(x))`. (b) By (a), `S → Env(T, J)` is a divided power
+morphism from `(S, pS)` to `(Env(T, J), 𝔡(Env(T, J)))`, and `T → Env(T, J)` sends `J` into `𝔡` (7.3 (d)), so the
+universal property of DerivedDeRhamCohomology §PD.6 gives the morphism. The `ℚ`-algebra `T ⊗ ℚ`, with the divided
+powers `xⁿ/n!` on the whole ring, receives `T` in the same way, which gives `D_J → T ⊗ ℚ`; as `D_J` is generated over
+`T` by the `γ_n(x)`, `x ∈ JT + pT` (DerivedDeRhamCohomology §PD.6), the induced `D_J ⊗ ℚ → T ⊗ ℚ` is inverse to the
+map from `T ⊗ ℚ`. So the image of `D_J` in `D_J ⊗ ℚ = T ⊗ ℚ`, which is `D_J/D_J[p^∞]` (`D_J` being a `ℤ_(p)`-algebra),
+is the `T`-subalgebra generated by the `xⁿ/n!` with `x ∈ JT + pT`; by the binomial formula and `pⁿ/n! ∈ ℤ_(p)` it is
+generated by the `xⁿ/n!` with `x ∈ J`, and its `p`-adic completion is `Env(T, J)` by 7.3 (d). `p`-adic completion
+preserves the surjection `D_J → D_J/D_J[p^∞]`, since the kernels of its reductions modulo the powers of `p` form a
+system with surjective transition maps; so `D_J^` maps onto `Env(T, J)`. In the example, `pT = 0`, so `T` with the
+zero ideal has the universal property of `D_J`, and the image of the `p`-torsion ring `T` in `T ⊗ ℚ` is `0`.
+
+(a) Let `D` be a ring in which `p` is a non-zero-divisor and every integer prime to `p` is a unit, for instance a
+`p`-complete torsion-free ring. For `x ∈ 𝔡(D)` and `n ≥ 0` let `γ_n(x)` be the unique `y ∈ D` with `n!·y = xⁿ`. Then
+`γ` is a divided power structure on `𝔡(D)`, and every divided power structure `δ` on an ideal `I` of `D` has
+`I ⊆ 𝔡(D)` and `δ_n = γ_n` on `I`: `(𝔡(D), γ)` is the largest divided power ideal of `D`, and `γ` is the only divided
+power structure on it. It contains `pD`, on which `γ` is the canonical divided power structure of
+DerivedDeRhamCohomology §PD.5, and every ring map between two such rings is a divided power morphism for `γ`. So
+`D/𝔡(D)`, over which 7.4 and 7.5 take points, is the quotient of `D` by its largest divided power ideal.
+
+(b) Let `S` be a `p`-complete torsion-free ring, `T` an `S`-algebra, `J ⊆ T` a subset, and `D_J` the divided power
+envelope of the ideal `JT` of `T` relative to `(S, pS)` with its canonical divided powers (DerivedDeRhamCohomology
+§PD.6), with `p`-adic completion `D_J^`. The map `T → Env(T, J)` of 7.3 (d) extends to exactly one divided power
+morphism `D_J → (Env(T, J), 𝔡(Env(T, J)))` over `S`, and this morphism identifies `Env(T, J)` with the `p`-adic
+completion of `D_J/D_J[p^∞]`, the quotient of `D_J` by its `p`-power torsion. Hence `D_J^` maps onto `Env(T, J)`,
+isomorphically when `D_J` has no `p`-torsion. The map need not be injective: for `S ≠ 0`, `T = S/pS` and `J` empty,
+`D_J = S/pS ≠ 0` and `Env(T, J) = 0`.
+
+What `Env(T, J)` does not record is the `p`-power torsion of the divided power envelope.
+
+*Needs:* 7.3; DerivedDeRhamCohomology §PD.5 (Compatibility with a base, canonical divided powers and square-zero
+thickenings); DerivedDeRhamCohomology §PD.6 (Divided power envelopes); Mathlib `DividedPowers`.
+
 ## What the library already provides
 
 - The tilt and Fontaine's map of a `p`-adically complete ring, with its surjectivity when Frobenius is onto modulo `p`:
@@ -1137,6 +1514,8 @@ decomposition groups, `e` with `j`).
   perfect algebras over such a ring vanishes, and the almost set-up of a valuation domain with non-finitely generated
   maximal ideal: `Algebra.TensorProduct.perfectRing`, `TauCeti.isZero_Tor_succ_of_perfectRing`,
   `TauCeti.Almost.BasicSetup.ofValuationRing` (ingredients of 2.1).
+- The de Rham period ring of a `p`-adically complete ring `R` in which `p` is not a unit, the completion of
+  `W(R♭)[1/p]` along the kernel of `θ` with `p` inverted: Mathlib `BDeRhamPlus` (for 6.1).
 
 On Tau Ceti's main branch, later than the revision pinned here:
 
@@ -1165,11 +1544,30 @@ On Tau Ceti's main branch, later than the revision pinned here:
 - Étale charts, atlases, charting subfunctors and charted schemes, separated functors, and the atlas of a proper
   scheme that is smooth after base change: CohomologyOfFunctorsOnTestRings §§1.4, 1.5 (proper functors, charts and
   atlases).
-- Detection of classes at points, used for the duality on `(ℙ¹)^d` in 4.3: CohomologyOfFunctorsOnTestRings §4.4.
+- Detection of classes at points and Leray–Hirsch bases on the closed fibre, used for the duality on `(ℙ¹)^d` in 4.3:
+  CohomologyOfFunctorsOnTestRings §§4.4, 5.2.
 - Absolutely integrally closed rings: ArcTopologyAndDescent §0.1.
-- `A_inf`, `A_max`, `B_max`, crystalline representations through `B_max`, Weil pairs, the linear Frobenius and
+- `A_inf`, `A_max`, `B_max`, the auxiliary `MaxAdmissible` condition, Weil pairs, the linear Frobenius and
   Hodge–Tate weights of vectors: CrystallineRepresentationsAndKisinModules §§1.1, 1.3, 3.1, 3.7 (period rings,
   crystalline representations).
+- The identification of the cohomology on test rings, and of `Vⁿ(Y)`, with étale cohomology:
+  CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard theory) (Layer 8 and the paragraphs *In
+  standard terms*).
+- The equivalence of `MaxAdmissible` with the crystalline comparison-map predicate:
+  CrystallineRepresentationsAndKisinModules §§3.1, 3.5 (8.3).
+- Étale cohomology, its finiteness, `p`-adic étale cohomology as a limit, the continuity of the Galois action and its
+  invariance under extension of separably closed fields: EtaleCohomologyFoundations §§F.2.2, F.3, F.4.2, F.4.4, F.4.5,
+  F.4.6 (Smooth base change in the rotated square; Finiteness, Artin vanishing and generic acyclicity; Classical
+  realization and finite-level cohomology limits; Integral finiteness, perfectness and derived reduction; Rational
+  realization and finite-dimensional cohomology; Continuous actions and finite-level operation comparison)
+  (Conventions; the paragraphs *In standard terms* of 5.2 and 5.3; 8.1 (a), (e), 8.2, 8.3).
+- The Galois invariants of `ℂ_p(r)`: PadicPeriodRings §§1.2, 1.9 (8.2). The crystalline and maximal period
+  carriers and `A_cris→A_max`: PadicPeriodRings §§5.1–5.2; the invariant functor and crystalline comparison-map
+  predicate, with its finite-dimensional characterization: PadicPeriodRings §§6.1, 7.2–7.3 (Conventions, 8.1, 8.3).
+- The Hodge–Tate decomposition and crystalline comparison for proper smooth varieties: PadicHodgeTheory §8.1
+  (Proper smooth, crystalline and semistable realizations) (8.2, 8.3).
+- Canonical divided powers on `(p)` and divided power envelopes: DerivedDeRhamCohomology §§PD.5, PD.6 (Compatibility
+  with a base, canonical divided powers and square-zero thickenings; Divided power envelopes) (8.4).
 
 ## References
 
