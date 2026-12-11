@@ -746,19 +746,27 @@ determinant `−4b³`; it is never perfect over `ℤ₂`.
 
 ### 2.3 Full-level zeta classes
 
-Use Nakamura’s source-normalized completed Borel–Moore homology and
-coefficient lattice W=(Sym^(k−2)ℤ_p²)^∨ from
-CompletedCohomologyAndLocalGlobalCompatibility §2.6. Its canonical version
-is obtained by κ-pullback of both the tower and W; the source zeta morphism
-and the formulas here retain the source action and adjoint Hecke operators. The full source homology factorization is the export
-(1_Em)–(2_Em) of CompletedCohomologyAndLocalGlobalCompatibility §4.7.
+Use the source-normalized full-level tower and the literal coefficient
+lattice `W = (Sym^(k−2) ℤ_p²)^∨`. At each exponent `s`, choose a
+deep enough principal level to trivialize `W/p^s`. Pull the target
+coefficient system to that level, multiply the reduced Chern class
+by the section given by `v mod p^s` in the tautological frame, and
+take étale trace with coefficients to `Y(N)`. The projection formula
+and the trace relation show independence of the choice of sufficiently
+deep level and compatibility with reduction in `s`. Pass to compatible
+adic cohomology using the integral finite-level comparison. Equivalently,
+apply the degree-one edge map from completed Borel–Moore homology with
+the diagonal coefficient action, followed by finite-level duality.
+Compare the two descriptions at every exponent using the same
+pushforwards and twists. Use the source action and adjoint Hecke operators in the formulas
+below. The canonical version pulls back both the tower and `W` by
+`κ(g) = (g⁻¹)ᵗ`, with source tame level `κ(K^p)`.
 
 Put `Σ = prime(Np)`, let `n ≥ 1` be prime to Np and c ≥ 2 prime to 6Nnp. Define
 fullLevelZeta as the `ℤ_p`-linear map from `Sym^(k−2)(ℤ_p²)^*` to the Iwasawa
 cohomology over `ℤ[1/Σn, ζ_n]` with coefficients `H¹(Y(N), V^*_(k/ℤ_p))(2)`, whose
 value at v is the moment of the Chern images of the `c,c` K₂ classes at all
-p-levels, transported by the integral map of
-`CompletedCohomologyAndLocalGlobalCompatibility` §2.6 (Nakamura §§3.1.3–3.1.4,
+p-levels, paired and traced by the integral moment map just defined (Nakamura §§3.1.3–3.1.4,
 arXiv v2, pp. 35–40; Lemma 2.10, pp. 29–31). It is `ℤ_p`-linear in the literal-dual input,
 which carries no Hecke action; the Hecke operators act on the target, and the
 corestriction relation below is an identity in the full cohomology before any projection
@@ -768,8 +776,7 @@ Define fullLevelEulerOperator, for a commutative ring R, an R-module M with comm
 endomorphisms `T′`, `S′`, σ and an integer ℓ, as `1 − T′σ + ℓ S′σ²` on M. The API:
 
 - Moment: the value of fullLevelZeta at v is the image under the integral moment map of
-  `CompletedCohomologyAndLocalGlobalCompatibility` §2.6 of the compatible family of Chern
-  images of the `c,c` K₂ classes, paired with v; fullLevelZeta is `ℤ_p`-linear in v.
+  the compatible family of Chern images of the `c,c` K₂ classes, paired with v; fullLevelZeta is `ℤ_p`-linear in v.
 - Hecke compatibility: in the corestriction relation below, `T′_ℓ` and `S′_ℓ` are the dual
   Hecke operators acting through the coefficients `H¹(Y(N), V^*_(k/ℤ_p))(2)`, and the
   relation holds before any projection to an eigenform quotient.
@@ -777,8 +784,7 @@ endomorphisms `T′`, `S′`, σ and an integer ℓ, as `1 − T′σ + ℓ S′
   the value at nℓ to the value at n when `ℓ | n`, and to fullLevelEulerOperator with
   `T′ = T′_ℓ`, `S′ = S′_ℓ`, `σ = σ_ℓ^(−1)` applied to the value at n when `ℓ ∤ n`. Its proof
   uses the Chern-image relations of 1.1–1.2, the Chern and transfer compatibilities of
-  §0.0 and the compatibility of the moment map with traces in
-  `CompletedCohomologyAndLocalGlobalCompatibility` §2.6.
+  §0.0 and the compatibility of the integral moment map with traces.
 - Extensionality: two maps from the literal dual agreeing on every input are equal.
 - Euler operator: fullLevelEulerOperator is R-linear, equals `1 − T′σ` when `S′ = 0`, and
   is the identity when `σ = 0`.
@@ -813,8 +819,8 @@ endomorphisms `T′`, `S′`, σ and an integer ℓ, as `1 − T′σ + ℓ S′
   `1 − 2 + 0 = −1`; with a plus sign on the `T′` term it would send 1 to 3.
 
 *Needs:* 1.1–1.2, 2.2; §0.0;
-`CompletedCohomologyAndLocalGlobalCompatibility` §2.6;
-`ModularCurvesPartII` §§9.1–9.2, 14.1; `SelmerIwasawaCohomology` §§3.1, 3.5.
+`CompletedCohomologyPartII` §§3.3, 6.3;
+`ModularCurvesPartII` §§9.1–9.2, 14.1, 14.4–14.4a, 14.11; `SelmerIwasawaCohomology` §§3.1, 3.5.
 
 ### Examples
 
@@ -827,7 +833,7 @@ dictionary, not interchangeable polynomials.
 
 Layer 1; §0.0; `EulerSystemsAndKolyvaginSystems` §§2.1–2.2,
 2.4; `AutomorphicGaloisRepresentations` §§1.2, 1.5–1.6;
-`CompletedCohomologyAndLocalGlobalCompatibility` §2.6; `ModularCurvesPartII`
+`CompletedCohomologyPartII` §§3.3, 6.3; `ModularCurvesPartII`
 §§3.15, 5.12, 5.15–5.16, 8.1–8.5, 9.1–9.2, 9.12, 14.1, 14.8; `EtaleCohomologyFoundations`
 §0.8; `ArithmeticGaloisDuality` §D7.3; `SelmerIwasawaCohomology` §§3.1, 3.5, 3.15.
 
@@ -1360,25 +1366,6 @@ morphism by auxiliary cancellation.
 
 ## Layer 4: image, nonvanishing and Iwasawa inputs before the canonical map
 
-### 4.0 Cyclotomic bounds for the geometric zeta submodule
-
-For a classical cuspidal eigenform `f` of weight `k ≥ 2`, coefficient field `E`, stable lattice `L` and cyclotomic Iwasawa algebra `Λ_cyc`, prove the rational cyclotomic cohomological Euler-system bound for admissible pairs using the projected classes of §0.0 and their reciprocity of §3a.4: degree-one Iwasawa cohomology has generic rank one, degree two is torsion, the geometric zeta submodule is non-torsion, and at each height-one prime of `Λ_cyc[1/p]`, the length of degree-two cohomology is at most that of degree one modulo the zeta submodule plus the length of local degree-two cohomology at p. The latter can be nonzero at a weight-two potentially multiplicative exceptional character and is retained there. Include the CM case through its induced-character decomposition and the corresponding elliptic-unit argument, rather than assuming a non-CM unipotent image. If `p` is odd and, in some integral basis of `L`, the image of `G_(ℚ(μ_(p∞)))` contains `SL₂(ℤ_p)`, prove integrality of the zeta submodule and the integral height-one inequality. Retain the local degree-two term at the exceptional primes; away from them it is zero. A choice of smoothed generator additionally retains its auxiliary factors. This is a theorem about the actual geometric classes, with Kolyvagin derivative relations and local singular/unramified comparison as proof targets here.
-
-When `p ∤ N` and `a_p(f)` is a unit, use the saturated ordinary lattice filtration and the exact Greenberg local condition of `SelmerIwasawaCohomology`, §2.8. Prove torsion of the classical ordinary Selmer dual, and the rational height-one bound of its compact dual by the ordinary `p`-adic L-function with the fixed good periods. For the all-prime integral bound impose `p` odd, the cyclotomic integral `SL₂(ℤ_p)` image condition just stated and good integral period bases: in the dual lattice `U ⊂ V(f*) ≃ L*(1−k)`, the de Rham vector generates `H⁰(ℚ_p, ℤ̂_p^ur ⊗ U″(k−1))` and the two Betti vectors generate `U⁺` and `U⁻`; retain the literal dual when factorials are nonunits.
-
-Use the Euler-system descent of Kato §§13 and 15, with the general derivative and
-singular–unramified comparison supplied by EulerSystemsAndKolyvaginSystems. For the ordinary
-bound, compare the ordinary quotient of the local class with the good-period normalization
-in Kato §17. Keep the integral and rational bounds separate.
-
-*Needs:* §§0.0, 2.1, 3a.4; EulerSystemsAndKolyvaginSystems §§2.5, 8.2, 8.6–8.7;
-SelmerIwasawaCohomology §§2.8, 3.0–3.2; ModularSymbolsPadicLFunctions §1.1.
-Sources: Kato Theorems 12.4–12.5, §§15.12–15.17 and §§17.1–17.5.
-
-**Checks.**
-
-- Localizing away from `p` removes `p`-power auxiliary denominators, but proves no assertion at the height-one prime `(p)`.
-
 ### 4.1 Admissible coefficient places and the CM boundary
 
 Let f be a non-CM newform of weight `k ≥ 2`. Let Γ be its group of inner twists
@@ -1454,8 +1441,8 @@ Openness alone may give only parameters x divisible by p, which do not give inte
 freeness; the integral hypotheses keep their own Galois group of irreducibility and their
 τ-quotient (4.3). For CM forms the image is the normalizer of a torus and contains no such
 unipotent (Rubin's Remark III.5.10, p. 50 of the draft; Kato after Theorem 13.4, p. 226);
-their rational inputs are the elliptic-unit clauses of §4.0, which follow
-Kato §§15.12–15.17, pp. 263–265, including the contained-cyclotomic case of 15.14, p. 264.
+in this case the structural and bound hypotheses in §§4.4–4.4a
+are those furnished by the elliptic-unit argument of Kato §§15.12–15.17.
 
 **Checks.**
 
@@ -1501,7 +1488,7 @@ nonvanishing gamma factors and root numbers, and `k − 1 ≥ (k+1)/2`. When `p 
 associate of `f* ⊗ χ` may carry an Euler factor at p that vanishes at `s = 1`, and no claim is
 made. This is the analytic
 half of Kato's Proposition 13.7; the conclusion that the geometric zeta submodule is non-torsion
-is §4.0, and its canonical form is 7.1. The trivial twist at weight two is not
+is §4.2b, and its canonical form is 7.1. The trivial twist at weight two is not
 asserted to be nonzero, and the total `LSeries` outside its half-plane of convergence does not
 give these values.
 
@@ -1527,7 +1514,7 @@ give these values.
 
 ### 4.2a The strict `H²` kernel
 
-For a stable lattice T as in 4.3 and a finite set Σ of places containing p, ∞ and the
+For a stable lattice T of the modular Galois representation (or its twist) and a finite set Σ of places containing p, ∞ and the
 ramified primes, prove
 strictKernel_eq_dualSelmer: `ker(H²_Iw(ℤ[1/Σ], T) → ⊕_(v∈Σ) H²_Iw(ℚ_v, T))` is the
 Pontryagin dual of the strict Selmer group of `T^∨(1)` over `ℚ(ζ_(p^∞))` (classes in
@@ -1561,11 +1548,25 @@ Iwasawa Poitou–Tate sequence of `EulerSystemsAndKolyvaginSystems` §8.16.
 *Needs:* `ArithmeticGaloisDuality` §§R02.1.2, R02.4.2–R02.4.3;
 `EulerSystemsAndKolyvaginSystems` §§8.3, 8.16; `SelmerIwasawaCohomology` §§3.1, 3.5, 3.15.
 
+### 4.2b Non-torsion of the geometric zeta submodule
+
+For the geometric classes of §§0.0 and 2.1, prove that the resulting
+cyclotomic submodule has nonzero localization at the generic point of
+every rational character component. In each component use the infinitely
+many nonzero specializations of §4.2 and the reciprocity formula of
+§3a.4, allowing the moment and smoothing choices of §2.1. A nonzero
+annihilator in a component can vanish at only finitely many finite-order
+characters there. This argument precedes the cohomological descent and
+the computation of the rank of degree-one Iwasawa cohomology.
+
+*Needs:* §§0.0, 2.0–2.1, 3.3, 3a.4, 4.2.
+Source: Kato 2004 Proposition 13.7.
+
 ### 4.3 Kato's hypotheses imply Rubin's, and the modular bound
 
 Let `(f,λ)` be admissible with f non-CM, T a stable lattice of `V = V_λ(f)(k−r)`, and
 `c` the Euler system of 2.1. Kato's Theorem 13.4 has five hypotheses: (i) the geometric
-classes are nonzero at every height-zero prime (4.2 with §4.0); (ii)
+classes are nonzero at every height-zero prime (§4.2b); (ii)
 `rank T⁺ = rank T⁻ = 1` (oddness, `AutomorphicGaloisRepresentations` §1.5); (iii) purity of
 Frobenius eigenvalues (§7.2 there; purity does not imply oddness); (iv) irreducibility of V over
 `G_ℚ` (§4.8 there); (v) the element σ of 4.1. Prove katoHypotheses_to_rubin: for every character η
@@ -1593,7 +1594,7 @@ by the characters η of Δ (§2.5 there), with Shapiro's lemma of `SelmerIwasawa
 primes not containing p, where `|Δ| = 2` is invertible);
 §§8.38 and 8.37 give `char(X_∞) | p^t ind_Λ(c)` and `char(X_∞) | ind_Λ(c)`, `ind_Λ(c)`
 is J by definition (§8.7), and 4.2a identifies `X_∞` with `H²(T)₀` up to finite modules. The integral
-hypothesis here is weaker than the `SL₂(ℤ_p)` image used in §4.0:
+hypothesis here is weaker than the `SL₂(ℤ_p)` image used in §4.4a:
 a free rank-one `τ`-quotient and residual irreducibility over `G_ℚ`.
 
 **Checks.**
@@ -1604,11 +1605,10 @@ a free rank-one `τ`-quotient and residual irreducibility over `G_ℚ`.
 - For `p = 3`, a `G_(ℚ_∞)`-stable pair of lines permuted by a pro-3 group has each line
   fixed; for `p = 2` the swap of two lines is possible, which is why the integral
   statement needs p odd.
-- The zero class gives `J = 0` and an empty bound; non-torsion of Z (4.2 with
-  §4.0) is needed for content.
+- The zero class gives `J = 0` and an empty bound; non-torsion of Z (§4.2b) is needed for content.
 
 *Needs:* 2.1, 4.1, 4.2a; `EulerSystemsAndKolyvaginSystems` §§2.5, 8.2, 8.6, 8.7,
-8.37–8.38; `SelmerIwasawaCohomology` §3.2; §4.0.
+8.37–8.38; `SelmerIwasawaCohomology` §3.2; §4.2b.
 
 ### 4.4 All-prime rational and lattice module structure
 
@@ -1616,12 +1616,16 @@ Prove rationalIwasawaStructure for admissible `(f,λ)`, any p and any stable
 lattice T of `V_λ(f)`: `H²(T)` is Λ-torsion and `H¹(T)` is Λ-torsion-free; after
 inverting p, `H²(V)` is `Λ_ℚ`-torsion and `H¹(V)` is `Λ_ℚ`-free of rank one; if
 `p ≠ 2` and `T/λT` is irreducible, `H¹(T)` is Λ-free of rank one (Kato Theorem 12.4,
-p. 221; Burungale–Tian arXiv v2 Theorem 2.3, p. 4). The rational clauses are those
-of §4.0 for admissible pairs, including CM forms (Kato §15.15, p. 265,
-with the case 15.14, p. 264, of a CM field `K ⊂ ℚ(ζ_(p^∞))`: `K = ℚ(i)` or `ℚ(√−2)` at
-`p = 2`, and `K = ℚ(√−p)` for `p ≡ 3 mod 4`). Kato states the
-theorem for every λ; at an inadmissible λ its proof rests on 12.8.2 (see 4.1), and the
-statement there is not claimed. Torsion-freeness
+p. 221; Burungale–Tian arXiv v2 Theorem 2.3, p. 4). For non-CM forms, the strict-kernel bound of §4.3 and the generic
+vanishing of the local degree-two term give torsion of `H²(T)`.
+For this local vanishing use the duality of §4.2a: the local
+Iwasawa `H²` is finitely generated over the coefficient ring, so
+it is torsion over the cyclotomic algebra.
+For the CM branch, assume generic vanishing of `H²(T)[1/p]` on
+every cyclotomic character component. This is the degree-two input
+to the rank calculation and allows the same structural conclusions
+once it is given. For non-CM forms the statement is limited to
+admissible λ for the reason in §4.1. Torsion-freeness
 of `H¹(T)` follows because its Λ-torsion submodule is the module of invariants of T
 under `G_(ℚ(ζ_(p^∞)))` (Kato 13.8, p. 227, citing Perrin-Riou; `SelmerIwasawaCohomology`
 §3.1), which is zero: by irreducible_cyclotomic for non-CM forms, and for CM forms
@@ -1650,8 +1654,39 @@ torsion-freeness and rational rank one only.
   odd p the only quadratic subfield of `ℚ(ζ_(p^∞))` is `ℚ(√p*)` with
   `p* = (−1)^((p−1)/2) p`, imaginary exactly when `p ≡ 3 mod 4`.
 
-*Needs:* 4.1, 4.3; §4.0; `SelmerIwasawaCohomology` §§3.0–3.1,
+*Needs:* §§4.1, 4.2a, 4.3; `SelmerIwasawaCohomology` §§3.0–3.1,
 3.13; `ArithmeticGaloisDuality` §§R02.4.3–R02.4.4; `PadicMeasuresIwasawaAlgebras` §§4.2–4.3.
+
+### 4.4a Cyclotomic cohomological bound for the geometric zeta submodule
+
+For an admissible pair with stable lattice `T`, write `Z_geom` for the
+geometric zeta submodule of §4.2b. At each height-one prime of the rational
+cyclotomic Iwasawa algebra prove
+`length H² ≤ length(H¹/Z_geom) + length H²_loc`. For non-CM forms use
+§4.3 and the localization sequence of §4.2a. Over the height-one DVR,
+the rank-one structure of §4.4 identifies the valuation of the index ideal
+of §4.3 with the length of the quotient by `Z_geom`. For a CM
+form, assume the rational degree-two vanishing of §4.4 and the
+cyclotomic elliptic-unit bound on the induced character representation.
+To transfer the bound assume the comparison of the elliptic-unit span
+with the zeta span at the prime in question. For a smoothed geometric
+class, compare its span with the canonical span using its actual
+auxiliary factors and include the resulting index in the bound.
+
+If `p` is odd and the image of the cyclotomic-kernel Galois group contains
+`SL₂(ℤ_p)` in an integral basis of `T`, prove integrality of `Z_geom` and
+the integral inequality at every height-one prime. Use the integral
+descent of §4.3 and freeness of §4.4. Keep the local degree-two term where
+it survives, including potentially multiplicative exceptional characters
+in weight two. Keep the auxiliary factors of a smoothed generator.
+
+*Needs:* §§2.1, 4.1, 4.2a–4.4.
+Sources: Kato 2004 Theorem 12.5 and §§13.4, 13.14, 15.12–15.17.
+
+**Checks.**
+
+- Localizing away from `p` removes `p`-power auxiliary denominators and
+  leaves the integral assertion at primes over `p` to be proved separately.
 
 ### 4.5 Finite support over the full cyclotomic algebra
 
@@ -1785,7 +1820,7 @@ two. Over `ℚ_3(ζ_3)` the Tate twist has a cup-product generator in `μ_3` but
 
 ### Dependencies
 
-Layer 2; §4.0; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
+Layer 2; §4.2b; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
 7.2, 7.5; `EllipticCurveModularity` R29.4–R29.6; `ModularForms` Layers 7 and 9;
 `AutomorphicLFunctionsAndLocalFactors` §AL.3.6.3, “Rankin–Selberg nonvanishing on the boundary”;
 `GL2AutomorphicRepresentationsAndTransfer` §R16.5.3; `EulerSystemsAndKolyvaginSystems` §§2.5, 8.2–8.3,
@@ -1798,6 +1833,10 @@ Layer 2; §4.0; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
 
 Throughout 5.1–5.4 `(f,λ)` is admissible. Targets 5.5 and 5.6 concern all newforms of level
 dividing a full level N at once, and state their admissibility proviso themselves.
+For each CM component in this layer, take the rational module structure
+from §4.4 with its degree-two hypothesis. The construction and
+interpolation of the zeta morphism use this structure independently
+of any identification of the morphism with elliptic units.
 
 ### 5.1 The rational Kato zeta morphism
 
@@ -1915,7 +1954,7 @@ compared with `H¹(T)` in 7.2; integral membership is not part of its definition
   (7.1), it is a proper Λ-submodule of `Z(f)`. The integral comparison of 7.2 uses lattice
   inputs.
 
-*Needs:* 2.0–2.1, 3.3, 4.4; §§0.0, 3a.4, 4.0; `ModularSymbolsPadicLFunctions`
+*Needs:* 2.0–2.1, 3.3, 4.4; §§0.0, 3a.4, 4.2b; `ModularSymbolsPadicLFunctions`
 §§0.2, 0.7; `SelmerIwasawaCohomology` §3.1; `PadicMeasuresIwasawaAlgebras` §4.6.
 
 ### 5.2 The smoothed integral span has finite index
@@ -2462,7 +2501,7 @@ Layers 2 and 5; `PadicHodgeRegulators` §§1.4, 1.11, 8.8, 8.13–8.16, 8.22, 9.
 The canonical classes meet the Euler-system bounds. The height-one cohomological
 inequality for the canonical module and the elliptic inequalities are kept distinct:
 their hypotheses and local terms differ. The ordinary Selmer bound for modular forms
-by the ordinary p-adic L-function with good periods is §4.0.
+by the ordinary p-adic L-function with good periods is §7.3a.
 
 ### 7.1 The canonical zeta module is non-torsion
 
@@ -2473,7 +2512,7 @@ Remark 2.5, p. 5). Detect a nonzero value with 5.3, a sign, and a finite-order t
 nonzero critical value from 4.2; choose smoothing parameters nonzero at that twist and use
 the spanning of 5.1. The statement concerns the canonical module, not every γ: the zero
 vector has zero image. A map into a rank-one free module can be zero, so 4.4 alone does
-not give 7.1. The geometric statement is §4.0; this one concerns the
+not give 7.1. The geometric statement is §4.2b; this one concerns the
 module of 5.1, with auxiliary factors removed.
 
 **Checks.**
@@ -2515,8 +2554,9 @@ at every height-one prime of Λ, including primes over p, except at the exceptio
 above (Kato Theorem 12.5(4), p. 222; proof 13.14, p. 234). The printed 12.5(4) displays
 the rational modules; the integral modules are the ones meant, since the rational ones
 lose the p-primary information. The integral proof uses the integral freeness of 4.4, not
-torsion-freeness. For CM forms the rational bound is §4.0 with the
-elliptic-unit comparison of Kato 15.13–15.17, pp. 264–265. The direction is an upper
+torsion-freeness. For CM forms, transfer the rational elliptic-unit
+bound under the hypotheses of §4.4a, using the comparison with the
+canonical zeta span `Z(f)` (Kato §§15.13–15.17). The direction is an upper
 bound; Kato's Conjecture 12.10 is not asserted.
 
 As a compatible twist-one specialization, Nakamura, arXiv v2, Theorem 5.2, pp. 75–76, assumes p odd,
@@ -2531,7 +2571,7 @@ cites Kato's "Theorem 12.4(4)", which is 12.5(4), and his arXiv v2 Conjecture 5.
   chosen after the fact.
 - Lengths `(0, 0, 0)` satisfy it; this case does not prove non-torsion of `Z(f)`.
 
-*Needs:* 4.1, 4.3–4.4, 4.2a, 5.1–5.4, 7.1; §4.0;
+*Needs:* 4.1, 4.3–4.4, 4.2a, 5.1–5.4, 7.1; §4.4a;
 `EulerSystemsAndKolyvaginSystems` §§8.37–8.38; `PadicMeasuresIwasawaAlgebras` §4.6.
 
 ### 7.3 Elliptic points in the cyclotomic tower
@@ -2569,6 +2609,21 @@ global finiteness of Ш also uses 7.8.
 `EulerSystemsAndKolyvaginSystems` §§2.5, 4.17;
 `SelmerIwasawaCohomology` §2.12; `EllipticCurves` Layer 6.
 
+### 7.3a Ordinary Selmer bound for a newform
+
+Let `f` be a newform of weight `k ≥ 2` of level `N`, with stable lattice `T` as in §4.4 and with the rational cohomological bound of §7.2 in the CM case. When `p ∤ N` and `a_p(f)` is a unit, use the saturated ordinary lattice filtration and the exact Greenberg local condition of `SelmerIwasawaCohomology`, §2.8. Prove that the compact dual of the classical ordinary Selmer group is torsion and that, after inverting `p`, its length at each height-one prime is bounded by the valuation of the ordinary `p`-adic L-function with the fixed good periods. For the all-prime integral bound impose `p` odd, the cyclotomic integral `SL₂(ℤ_p)` image condition of §4.4a and good integral period bases: in the dual lattice `U ⊂ V(f*) ≃ T*(1−k)[1/p]`, the de Rham vector generates `H⁰(ℚ_p, ℤ̂_p^ur ⊗ U″(k−1))` and the two Betti vectors generate `U⁺` and `U⁻`; retain the literal dual when factorials are nonunits.
+
+Use the ordinary quotient of the localized zeta class, the local
+regulator, and the canonical cohomological bound of §7.2. The
+good-period comparison identifies the image with the ordinary
+`p`-adic L-function and retains the local correction terms through the
+Greenberg localization sequence. Prove the rational and integral
+inequalities separately.
+
+*Needs:* §§4.4, 5.1–5.3, 6.2–6.4, 7.1–7.2;
+`SelmerIwasawaCohomology` §2.8; `ModularSymbolsPadicLFunctions` §§1.1, 2.5.
+Sources: Kato 2004 Theorem 17.4 and §§17.5–17.13.
+
 ### 7.4 Elliptic ordinary and multiplicative divisibility
 
 Let E/ℚ be an elliptic curve without complex multiplication, of conductor N, and p an odd
@@ -2590,7 +2645,7 @@ and under `ρ_(E,p)` surjective and `p ∤ r_E ∏_(q|N, q≠p) ℓ_q(q^(−1))`
 that of the Coleman map of `PadicHodgeRegulators` §§8.22 and 9.36, which is constructed for odd
 p, and a dyadic Coleman map is not supplied. At `p = 2` with good ordinary reduction, the
 torsion of `Z_∞` and `char(Z_∞) | 2^t L_E Λ` for some integer t still hold: they are the
-weight-two case of §4.0, which follows Kato Theorem 17.4(1)–(2), p. 273, and
+weight-two case of §7.3a, which follows Kato Theorem 17.4(1)–(2), p. 273, and
 has no parity condition. Kato's lattice is `T_2E(−1)`; restriction identifies `Sel(E/ℚ_∞)` with
 the Δ-invariants of his Selmer group over `ℚ(μ_(2^∞))` (17.2–17.3, pp. 272–273, at `r = 1`, with
 `SelmerIwasawaCohomology` §4.26 for the local conditions) up to kernels and cokernels killed by
@@ -2615,7 +2670,7 @@ case `1 − α^(−1) = 2`, a unit for odd p.
 - The open image at p (`NoncommutativeAndEquivariantIwasawa` §4.0, through 4.7) gives the
   first divisibility only; the exact one needs surjectivity.
 
-*Needs:* 2.1, 4.6–4.7, 5.3, 6.3, 6.6; `EllipticCurveModularity` R29.6; §4.0;
+*Needs:* 2.1, 4.6–4.7, 5.3, 6.3, 6.6; `EllipticCurveModularity` R29.6; §7.3a;
 `PadicHodgeRegulators` §§8.22, 9.36; `EllipticCurves` Layers 4.5b and 7;
 `ModularSymbolsPadicLFunctions` §2.5; `EulerSystemsAndKolyvaginSystems` §§8.16,
 8.39; `SelmerIwasawaCohomology` §4.26; `PadicMeasuresIwasawaAlgebras` §4.6.
@@ -2847,8 +2902,7 @@ finitely generated (`HeightsRationalPointsAndObstructions` §1.7). The χ-part a
 an elliptic curve E over ℚ with `L(E,1) ≠ 0` this gives finite `Sel_(p^∞)(E/ℚ)` for every p,
 including CM curves and `p = 2`, and zero for all but finitely many p when E has no CM. The
 Mordell–Weil conclusion alone, `A(ℚ)` finite at `K = ℚ`, `χ = 1` for constituents with trivial
-character, is the theorem of `EllipticCurveModularityPartII` §6.0e; the statement here adds
-the Selmer groups, the abelian fields K, the χ-parts and the arbitrary nebentypus.
+character, is the weight-two specialization used by `EllipticCurveModularityPartII` §6.0e.
 
 For the elliptic specializations below, `Suggested.lean` uses a Weierstrass curve
 W over ℚ with `W.IsElliptic`. No modularity hypothesis is made: `EllipticCurveModularity`
@@ -2856,10 +2910,8 @@ R29.6 supplies the attached newform. A continued L-value enters as a hypothesis 
 function. In the case `K = ℚ, χ = 1` Corollary 14.3 says that for an entire `F : ℂ → ℂ`
 agreeing with `W.LSeries` when `Re(s) > 3/2`, `F(1) ≠ 0` implies that the group of rational
 points is finite. That statement, for every weight-two newform with trivial character and its
-`A_f(ℚ)`, is owned by `EllipticCurveModularityPartII` §6.0e; here it is the case `m = 1` of
-the character-part signature below, which keeps the general theorem (every cyclotomic K and
-every χ, with the Selmer groups at every admissible p in the prose statement) and is not
-stated separately. Entire means `Differentiable ℂ F`; the total L-series at 1 is not the
+`A_f(ℚ)`, is the case `m = 1` of the character-part signature below. The
+standalone modular rank-zero application is in `EllipticCurveModularityPartII` §6.0e. Entire means `Differentiable ℂ F`; the total L-series at 1 is not the
 continued value.
 
 For an elliptic W, define `ellipticCharacterPart` on a field K over ℚ with decidable
@@ -2991,7 +3043,7 @@ conjugate of `L(f,s)` at real s.
 - For `m = 1` the union of the m-power cyclotomic layers is `A(ℚ)`, and the statement is
   Mordell–Weil.
 
-*Needs:* 4.1–4.2, 5.1, 5.3, 7.2–7.3; §4.0; `SelmerIwasawaCohomology` §§2.12a,
+*Needs:* 4.1–4.2, 5.1, 5.3, 7.2–7.3; `SelmerIwasawaCohomology` §§2.12a,
 2.19–2.20, 4.9, 4.26; `AutomorphicGaloisRepresentations` §6.1;
 `ModularCurvesPartII` §16.2; `EllipticCurveModularity` R29.4–R29.6 for the elliptic
 specializations; `HeightsRationalPointsAndObstructions` §1.7; `ModularForms` Layers 7 and 9.
@@ -3009,7 +3061,7 @@ part is zero.
 
 ### Dependencies
 
-Layers 2–6; §4.0; `EulerSystemsAndKolyvaginSystems` §§2.5, 4.17, 8.16,
+Layers 2–6; §§4.2b, 4.4a; `EulerSystemsAndKolyvaginSystems` §§2.5, 4.17, 8.16,
 8.37–8.39; `SelmerIwasawaCohomology` §§2.12, 2.12a, 2.15, 2.19–2.20, 3.9–3.11, 3.18–3.20, 4.9,
 4.26; `AutomorphicGaloisRepresentations` §6.1;
 `ModularCurvesPartII` §16.2; `EllipticCurveModularity` R29.4–R29.6;
@@ -3028,9 +3080,14 @@ surjectivity. `RankZeroOneBSDPartII` can use the reciprocity and interpolation s
 when `L(E,1) ≠ 0` from 7.9.
 
 `PadicFamilies` §§4.0 and 4.5–4.8 uses the finite-level geometric classes,
-reciprocity law and cyclotomic bounds of §§0.0, 3a.3–3a.4 and 4.0.
+reciprocity law and cyclotomic bounds of §§0.0, 3a.3–3a.4, 4.2b, 4.4–4.4a and 7.3a.
 `EllipticCurveModularityPartII` §6.0e uses the weight-two labelled classes
-of §2.0 and their reciprocity law of §3a.4.
+of §2.0 and their reciprocity law of §3a.4 for its rank-zero application.
+`CompletedCohomologyAndLocalGlobalCompatibility` §2.6 compares its source
+coefficient descent with the integral moment of §2.3.
+`ModularIwasawaMainConjecturesPartII` §§7.8–7.9 and 8.4–8.6
+supplies the CM instances of the structural and bound hypotheses used
+in §§4.4, 4.4a and 7.2.
 `EulerSystemsAndKolyvaginSystems` supplies the general Euler-system bounds;
 §§2.1 and 4.3 supply the classes and verify the hypotheses in Kato's setting.
 
@@ -3080,7 +3137,7 @@ This roadmap owns:
 The two-index classes of §0.0 live on `Y(M,N)`. The labelled pushforward
 of §2.0 gives the classes of conductor `m` over `ℤ[ζ_m,1/p]`; §3a.4
 computes their dual exponential before and after newform projection.
-Section 4.0 bounds the geometric zeta submodule. Sections 5.1 and 7.2
+Section 4.2b proves non-torsion of the geometric zeta submodule, and §4.4a bounds its index. Sections 5.1 and 7.2
 treat the canonical zeta morphism and its cohomological bound.
 
 Openness of the p-adic image of a non-CM elliptic curve over a number field at every p,
@@ -3088,7 +3145,7 @@ including `p = 2, 3`, is `NoncommutativeAndEquivariantIwasawa` §4.0, and the su
 that image for all but finitely many p is `AdelicImagesAndModularCurves` §4.3; 4.7 imports
 both over ℚ and proves only their cyclotomic consequences. The
 finiteness of `A_f(ℚ)` for a weight-two newform f with trivial character and `L(f,1) ≠ 0`,
-in particular of `E(ℚ)` when `L(E,1) ≠ 0`, is `EllipticCurveModularityPartII` §6.0e; 7.9
+in particular of `E(ℚ)` when `L(E,1) ≠ 0`, is a downstream application in `EllipticCurveModularityPartII` §6.0e. Section 7.9
 keeps Kato's general theorem, over every finite abelian K, for the χ-parts of Selmer and
 Mordell–Weil groups at every admissible p, for arbitrary nebentypus and every critical
 twist, of which §6.0e is the case `K = ℚ`, `χ = 1` of the Mordell–Weil conclusion.
@@ -3111,8 +3168,8 @@ pseudo-null modules and characteristic ideals from
 Rham regulators and the elliptic Coleman map from `PadicHodgeRegulators`;
 modular-symbol periods, the Drinfeld–Manin splitting, admissible distributions
 and the family comparison principle from `ModularSymbolsPadicLFunctions`; the
-completed Borel–Moore moment map from
-`CompletedCohomologyAndLocalGlobalCompatibility`; and elliptic curves over local
+completed Borel–Moore homology and descent from
+`CompletedCohomologyPartII`; and elliptic curves over local
 and global fields from `EllipticCurves`. Boundary nonvanishing is supplied by
 `AutomorphicLFunctionsAndLocalFactors` Layer AL.3, “Rankin–Selberg nonvanishing on
 the boundary”, through the classical-to-unitary dictionary of
@@ -3125,9 +3182,10 @@ Not in this roadmap: a generic Euler-system or Kolyvagin-system machine, generic
 regulators, the construction of the analytic p-adic L-function, reverse
 divisibility or any main-conjecture equality, the BSD p-part equality, the Tamagawa
 number conjecture itself, two-variable and family classes (owned by `PadicFamilies`),
-and the CM main conjecture beyond the elliptic-unit input that §4.0
-uses; in particular the vanishing for almost all λ of the Selmer groups of 7.9 for CM
-forms, which rests on it, is not claimed.
+and the CM main conjecture. The comparison with the elliptic-unit Euler system
+and the unconditional CM cyclotomic bound are in
+`ModularIwasawaMainConjecturesPartII`. The vanishing for almost all λ of
+the Selmer groups of §7.9 for CM forms is outside the scope of §7.9.
 
 ## Exact supplier contracts
 
@@ -3330,15 +3388,12 @@ admissible distributions, the analytic p-adic L-function and its uniqueness
 for slope `h < k − 1` in Kato's weight (§2.5), decency (§3.0) and the family
 comparison principle at a decent critical point (§§3.2–3.3).
 
-### From CompletedCohomologyAndLocalGlobalCompatibility
+### From CompletedCohomologyPartII
 
-§2.6: completed Borel–Moore homology with coefficients recovers classical
-cohomology. With `W = Sym^(k−2)(ℤ_p²)^*` it gives the integral map
-`Sym^(k−2)(ℤ_p²)^* ⊗_(ℤ_p[[K_m]]) H̃^BM_1(K^p(N₀))(1) → H¹(Y(N), V^*_k)(2)`,
-compatible with Hecke operators, change of `K_p`, coefficient change and traces,
-and an isomorphism after inverting p (Nakamura, arXiv v2, Lemma 2.10, pp. 29–31). Its statement (b)
-has twist `(1)` with coefficients `𝒱_W`; the extra Tate twist above is that of
-the literal dual.
+Sections 3.3 and 6.3 supply completed Borel–Moore homology and the
+homological descent map with the diagonal coefficient action. Section 2.3
+uses them and the integral modular-curve comparison to identify its
+finite-level trace construction with the degree-one edge map.
 
 ### From EllipticCurveModularity
 
@@ -3374,13 +3429,6 @@ the inertia images at ℓ, the finiteness of the isogeny class and Hermite's fin
 it at `K = ℚ`, with the non-CM hypothesis read as: every endomorphism of E over `ℚ̄` is
 multiplication by an integer. It is cited by section: its `Suggested.lean` declares no name for
 this theorem.
-
-### From EllipticCurveModularityPartII
-
-§6.0e, “Unconditional rank zero for modular abelian factors”: for a weight-two newform f with
-trivial character and `L(f,1) ≠ 0`, the group `A_f(ℚ)` is finite, in every coefficient degree
-and including CM forms. It is the owner of that statement; 7.9 cites it and keeps the general
-theorem of which it is the case `K = ℚ`, `χ = 1`.
 
 ### From EllipticCurves
 
