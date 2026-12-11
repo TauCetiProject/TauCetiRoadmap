@@ -2777,7 +2777,10 @@ the constructions here or an additional generic characteristic-class owner.
 
 ### 5a.8 Indecomposables of connected graded algebras (C5a.8)
 
-Let k be a field and A a connected ℕ-graded associative unital k-algebra.
+Unlike the rest of C5a, this section is graded algebra over an arbitrary
+field k, characteristic two included; a compact group enters it only
+through the invariant-polynomial algebra of §5a.2, where k is ℚ or ℝ.
+Let A be a connected ℕ-graded associative unital k-algebra.
 Extend its grading to ℤ by zero in negative degrees and use Tau Ceti's
 `positivePart` and `Indecomposables` for A₊ and Q(A)=A₊/(A₊·A₊). Consume
 its homogeneous quotient, two-sided-ideal and functoriality results. For
