@@ -166,7 +166,7 @@ to `p` is invertible modulo `p`. The one-variable statement over power series is
   `0 < i < n`. The greatest common divisor of these integers is `ℓ` when `n = ℓᵉ`, and `1`
   otherwise (Tau Ceti `TauCeti.lazardGcd` with its two computations). Since `R ≠ 0` it is not `1`.
 
-*Needs:* Mathlib `MvPolynomial`, `MvPolynomial.bind₁`, `MvPolynomial.rename`, `Nat.choose`; Tau Ceti `PowerSeries.subst_X_add_X_eq_add_iff`,
+*Needs:* Mathlib `MvPolynomial`, `MvPolynomial.aeval`, `MvPolynomial.rename`, `Nat.choose`; Tau Ceti `PowerSeries.subst_X_add_X_eq_add_iff`,
 `PowerSeries.subst_X_add_X_eq_add_iff_of_natCast_eq_zero`, `TauCeti.lazardGcd`.
 
 **Checks.**
@@ -1629,7 +1629,7 @@ Prop. 5.10, Cor. 5.12–5.13, Prop. 5.14).
 - `SymmetricAlgebra`, `SymmetricAlgebra.ι`, `SymmetricAlgebra.lift`, and
   `SymmetricAlgebra.instBialgebra` (`Mathlib/RingTheory/Bialgebra/SymmetricAlgebra.lean`): the
   bialgebra structure in which every generator is primitive.
-- `MvPolynomial.bind₁`, `MvPolynomial.rename`, `Pi.basisFun`, `Module.Basis.constr`, `Matrix`,
+- `MvPolynomial.aeval`, `MvPolynomial.rename`, `Pi.basisFun`, `Module.Basis.constr`, `Matrix`,
   `BialgHom`, `Localization.Away`, `Polynomial.Separable`.
 - `FormalGroup.𝔾ₐ` (`Mathlib/RingTheory/FormalGroup/Basic.lean`).
 - `LaurentPolynomial.instHopfAlgebra` (`Mathlib/RingTheory/HopfAlgebra/MonoidAlgebra.lean`): the
