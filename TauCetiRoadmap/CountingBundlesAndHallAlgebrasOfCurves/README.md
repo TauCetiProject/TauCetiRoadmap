@@ -266,7 +266,7 @@ Prove the following statement. If M is an indecomposable vector bundle of rank r
 
 One route is as follows. A larger slope gap kills the relevant Ext¹ by Serre duality and forces a direct-sum decomposition. Bound the spread of at most r positive-rank HN factors and compare the mean degree to the minimum. Use genus-zero splitting for the exceptional negative value of 2g−2.
 
-*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; §1.2.
+*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; §1.2.
 
 **Checks.**
 
@@ -278,7 +278,7 @@ Prove the following statement. For r>0 the count is finite, A_X(r,d+r)=A_X(r,d),
 
 One route is as follows. Tensor with O(D_1) for a degree-one integer divisor, preserving all decompositions after base change. Dualization reverses degree and preserves absolute indecomposability. Use the Picard torsor and finite-field descent for rank one; use the genus-zero splitting theorem for higher ranks. Finiteness follows from §1.9 and HN boundedness.
 
-*Needs:* §0.2; FunctionFieldArithmetic §0.2; FunctionFieldArithmetic §§5.1–5.4; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; §1.9.
+*Needs:* §0.2; FunctionFieldArithmetic §0.2; FunctionFieldArithmetic §§5.1–5.4; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; §1.9.
 
 **Checks.**
 
@@ -291,7 +291,7 @@ Over 𝔽₂ the four nilpotent 2×2 matrices are the zero matrix and the three 
 ### Dependencies
 
 - GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - RepresentationTheory/ArtinAlgebras §§0.1, 0.3–0.4 and 0.6.
 - SchemeAndStackFoundations §2.6.
 - `Finite.isDomain_to_isField`.
@@ -426,7 +426,7 @@ Prove the following statement. Write E(α,β)=(1−g)rr′+rd′−r′d and S(�
 
 One route is as follows. Build the nilpotent diagram from its last nonzero step by extension torsors. At each stage the automorphisms and possible lifts contribute q^(dim Ext¹−dim Hom). Apply Euler–Riemann–Roch and telescope to the displayed exponents; apply Fubini to the cutoff square.
 
-*Needs:* §2.6; §2.1; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §2.6; §2.1; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -446,7 +446,7 @@ For a single absolute line species over 𝔽₂, multiplicity two contributes 2/
 - §1.7.
 - HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - `YoungDiagram`.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 ## Layer 3: the curve Hall algebra and flag masses
 
@@ -463,7 +463,7 @@ The interface has the following properties.
 
 One route is as follows. Push and pull along the groupoid of short exact sequences, using homotopy-fibre mass. Identify the product with actual subobjects and the coproduct with extension classes divided by Hom. Adjoin the numerical group algebra and prove the stated commutation relations.
 
-*Needs:* §2.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §2.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -477,7 +477,7 @@ Prove the following statement. The extended curve Hall algebra with the specifie
 
 One route is as follows. Compare two-step exact-sequence diagrams and their homotopy fibres; hereditary Coh(X) eliminates Ext². Prove Green’s coefficient identity with the numerical Euler twist. Verify pairing adjunction on delta functions and extend to the stated support domains.
 
-*Needs:* §3.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §3.1; GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -523,7 +523,7 @@ On P¹/𝔽₂, the sheaf O² has three O-subobjects with quotient O and six aut
 
 - §2.1.
 - GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - §2.5.
 
 ## Layer 4: Eisenstein series and universal Hall forms
@@ -984,7 +984,7 @@ The interface has the following properties.
 
 One route is as follows. Use the supplied coherent Higgs carrier and identify its locally free locus with the bundle carrier. The invariant torsion subsheaf supplies the first ordinary HN factor; apply the supplied bundle HN theorem to its quotient. For the coherent deformation comparison, totalize the two columns of derived Hom, obtaining the long exact sequence of MS14 Theorem 2.1. Restrict to the HN-nonnegative exact category and establish its relative HN induction using positive quotients and bounded slopes. For a semistable Higgs bundle of rank s, consecutive underlying HN slopes differ by at most 2g−2. The binomial degree bound forces positivity; applying the same bound to a semistable destabilizer proves the converse comparison of the two stability conditions (MS14 Corollary 3.3).
 
-*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; SchemeAndStackFoundations §§1.18–1.21; EndoscopicTransferAndUnitaryTraceComparison §3.6; EndoscopicTransferAndUnitaryTraceComparison §3.7; EndoscopicTransferAndUnitaryTraceComparison §3.20. AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §2.18.
+*Needs:* GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; SchemeAndStackFoundations §§1.18–1.21; EndoscopicTransferAndUnitaryTraceComparison §3.6; EndoscopicTransferAndUnitaryTraceComparison §3.7; EndoscopicTransferAndUnitaryTraceComparison §3.20. AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §2.18.
 
 **Checks.**
 
@@ -998,11 +998,11 @@ One route is as follows. Use the supplied coherent Higgs carrier and identify it
 
 ### 7.2 Serre-dual Higgs criterion
 
-Use the natural coherent isomorphism Ext¹(V,W)*≃Hom(W,V⊗Ω_X) from the coherent Ext–Serre duality contract. Prove its Higgs-invariance application: for a subsheaf W⊂V, write a:Ext¹(V,V)*→Ext¹(V,W)* and b:Ext¹(W,W)*→Ext¹(V,W)* for the dual restriction and pushout maps. A functional ν corresponds to a Higgs field preserving W iff a(ν)∈im b. (S16, §6.2, equation (6.1), p.337; S16 line 2408).
+Use the natural coherent isomorphism Ext¹(V,W)*≃Hom(W,V⊗Ω_X) that SchemeAndStackFoundations §§2.19 and 2.21 give (see the supplier contracts below). Prove its Higgs-invariance application: for a subsheaf W⊂V, write a:Ext¹(V,V)*→Ext¹(V,W)* and b:Ext¹(W,W)*→Ext¹(V,W)* for the dual restriction and pushout maps. A functional ν corresponds to a Higgs field preserving W iff a(ν)∈im b. (S16, §6.2, equation (6.1), p.337; S16 line 2408).
 
 One route is as follows. Import Serre duality in its natural coherent form, not an isomorphism chosen separately for each pair. Identify the two maps with restriction and the inclusion of W⊗Ω in V⊗Ω. Read preservation as factorization.
 
-*Needs:* §7.1; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+*Needs:* §7.1; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 
 **Checks.**
 
@@ -1041,7 +1041,7 @@ For rank one, H=Pic^d×A^g and Λ=Pic^d; its scalar stack has one fewer dimensio
 - AutomorphicSpectralTheory §§6.22c, 6.24.
 - SchemeAndStackFoundations §2.18.
 - GlobalShtukasAndFunctionFieldLanglands §§0.1, 0.5–0.6, 0.13.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - SchemeAndStackFoundations §§1.18–1.21.
 - EndoscopicTransferAndUnitaryTraceComparison §3.6.
 - EndoscopicTransferAndUnitaryTraceComparison §3.7.
@@ -1080,7 +1080,7 @@ Prove the following statement. For g≥1 use A_K^+ and its relative semistabilit
 
 One route is as follows. Use AutomorphicSpectralTheory §§6.22c and 6.24 for the bundle deformation complex, Serre duality and Ext² vanishing for usual semistable factors in the displayed slope order. Apply MS14 Theorem 1.2 and §3.1 to the positive-category HN factorization, with relative semistable factors and the normalization `q^{(1−g)r²}`; keep this separate from any claim that relative semistability is usual semistability. For slope zero use the z⁰ extraction just stated; then take the coefficientwise plethystic logarithm and its slope factors to define Ω_K^+. Define Ω_K by the independent usual-semistable same-slope formula; compare them only in the eventual degree range.
 
-*Needs:* §7.1; §3.1; §4.5; AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
+*Needs:* §7.1; §3.1; §4.5; AutomorphicSpectralTheory §§6.22c, 6.24; SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7; HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 
 **Checks.**
 
@@ -1116,7 +1116,7 @@ For rank one, the scaling action on H_(1,d)=Pic^d×A^g has the single fixed comp
 - §3.1.
 - §4.5.
 - AutomorphicSpectralTheory §§6.22c, 6.24.
-- SchemeAndStackFoundations §§2.20, 3.3, 3.6–3.7 and its coherent-duality contract.
+- SchemeAndStackFoundations §§2.19–2.21, 3.3, 3.6–3.7.
 - HabiroNahmSeries §§5.1, 5.8; QSeriesPartitionsAndMockModularForms §§2.4, 3.5.
 - §2.3.
 - §1.7.
@@ -1133,7 +1133,7 @@ Prove the following statement. For g≥1,r>0,gcd(r,d)=1 and ℓ≠p, the geometr
 
 One route is as follows. The proper weighted Hitchin map gives limits and projective smooth fixed components. Use the symplectic form of scaling weight one to pair tangent weights a and 1−a and obtain the dimension identities. Apply the BB filtrations and the compact cohomology of affine bundles. Purity of the projective bases forces the spectral sequences to degenerate by weights; use the opposite action on the reduced core Λ. The comparisons with Λ_sch use reduction invariance, not affine strata on the thickening.
 
-*Needs:* §7.3; §8.1; DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 1.7; EtaleDualityAndPerverseSheaves §§0.4, 0.6–0.7; EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3, F.4.5–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4; DeligneWeightsAndPurity §§7.15, 8.8–8.11; EtaleDualityAndPerverseSheaves, affine-bundle contract.
+*Needs:* §7.3; §8.1; DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 1.7; EtaleDualityAndPerverseSheaves §§0.4, 0.6–0.7; EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3, F.4.5–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4; DeligneWeightsAndPurity §§7.15, 8.8–8.11; EtaleCohomologyFoundations §§G.2, 0.11, F.2.7 (the affine-bundle comparison, with EtaleDualityAndPerverseSheaves §0.4).
 
 **Checks.**
 
@@ -1192,7 +1192,7 @@ In rank one and genus two, the signed compact polynomial is t⁴(1−t)⁴ and t
 - EtaleDualityAndPerverseSheaves §§0.4, 0.6–0.7.
 - EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3, F.4.5–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4.
 - DeligneWeightsAndPurity §§7.15, 8.8–8.11.
-- EtaleDualityAndPerverseSheaves, affine-bundle contract.
+- EtaleCohomologyFoundations §§G.2, 0.11, F.2.7 (affine-bundle comparison).
 - §8.3.
 - §4.9.
 - §0.1.
@@ -1446,13 +1446,13 @@ This roadmap owns coherent nilpotent pairs and their Jordan correspondences, the
 The following constructions belong to the named suppliers and have no second construction here. The fixed-rank degree in §0.2 is only the native specialization needed to state the absolute-count headline; its rank-one case is Tau Ceti's `InvertibleSheaf.eulerDegree`, and the general degree and Riemann–Roch API belongs to SchemeAndStackFoundations §3.3.
 
 - AlgebraicVectorBundles Layers L0A–L2B owns finite locally free sheaves, ranks, tensor and dual, pullback and geometric total spaces. RepresentationTheory/ArtinAlgebras Layer 0 owns Krull–Schmidt categories: local endomorphism rings of indecomposables (§0.1), uniqueness of decompositions (§0.3), recognition (§0.4) and the radical as a morphism ideal with its matrix description (§0.6). RepresentationTheory/QuiverRepresentations Layer 2 owns the module-level Krull–Schmidt theorem that Layer 0 generalizes. Sections 1.2–1.3 consume the categorical results; their targets concern the finite residue fields and nilpotence in coherent endomorphism algebras.
-- SchemeAndStackFoundations §§1.18–1.21, 2.20, 3.3, 3.6–3.7 and 4.14 owns stacks and descent, duality, degree and Riemann–Roch, Picard torsors and Quot. GlobalShtukasAndFunctionFieldLanglands §§0.5–0.6 and 0.13 owns coherent HN theory, boundedness and the bundle/torsion mass formulas. Those masses are consumed in Hall pairings; their construction is not a target here.
+- SchemeAndStackFoundations §§1.18–1.21, 2.19–2.21, 3.3, 3.6–3.7 and 4.14 owns stacks and descent, duality, degree and Riemann–Roch, Picard torsors and Quot. GlobalShtukasAndFunctionFieldLanglands §§0.5–0.6 and 0.13 owns coherent HN theory, boundedness and the bundle/torsion mass formulas. Those masses are consumed in Hall pairings; their construction is not a target here.
 - WeilConjectures WC.1, “Finite groupoid mass”, owns rational finite groupoid mass, equivalence invariance, products, unions and action-groupoid cardinality. Section 2.1 adds homotopy-fibre Fubini for the Jordan correspondences, using that mass.
 - EndoscopicTransferAndUnitaryTraceComparison §3.6 owns the reductive bundle Higgs stack in characteristic prime to the Weyl order; §3.7 owns the all-field coherent canonical Higgs carrier with ordinary slope stability, existential good lines and the bounded Quot presentations of Higgs sheaves; §3.20 owns the stack of coherent canonical Higgs sheaves with its good-line charts, its locally free open substack, and the identification of that open with the GL_r Hitchin stack of §3.6 over finite fields whose characteristic does not divide r!. AutomorphicSpectralTheory §6.22c owns ordinary bundle Higgs HN theory and coprime stability; §6.24 owns the canonical bundle Higgs deformation complex and strict-slope extension formula. Section 7.1 here adds the positive exact category and the coherent derived comparison. ReductiveGroupsPartII §RG2.3.7 owns Lang's theorem; the descent-gerbe neutrality statement of §1.6 is a separate theorem.
 - ClassicalGroupsPartII §§CG.0.4–CG.0.5 and CG.2.4–CG.2.6 owns the reciprocal torus, Weyl action and full character ring. Section 0.1 specializes them to counting coefficients. FunctionFieldArithmetic §§0.2–0.3 and 5.1–5.4 owns the degree-one divisor, Picard comparison and zeta formulas.
 - SchemeKTheoryOperations §§6.2.1–6.2.2 owns special λ-rings and Adams operations. HabiroNahmSeries §5.1 owns the augmentation-complete ordinary multivariate logarithm and exponential over a ℚ-algebra and the plethystic coefficient family over ℚ(q), including uniqueness and admissibility. HabiroCyclotomicCompletions §1.1 owns elementary simultaneous q-and-series Adams substitution and its plethystic exponential on tℚ((q))[[t]]. HabiroNahmSeries §5.8 extends the supplied plethystic calculus to complete Adams-filtered algebras and their coefficient parameters.
 - QSeriesPartitionsAndMockModularForms §§2.4 and 3.5 owns q-binomial and ordinary partition-series interfaces. Its Macdonald admissibility contract below asks that one roadmap for both generic modified Macdonald admissibility and Mellit's regular-sequence deformation theorem. RepresentationTheory/SchurWeyl Layer 7 supplies finite-variable Schur polynomials and the Frobenius characteristic, and its §§7.5–7.6 supply the stable ring Λ_R with its Hall pairing, finite-alphabet specializations and stable Frobenius characteristic. The Macdonald contract is stated on that ring, with no second symmetric-function carrier. The generic theorem is an input to Layer 10, whose own deformation is the curve partition identity.
-- DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 7.15 and 10.5 owns Frobenius linear algebra, projective purity and equidistribution. EtaleDualityAndPerverseSheaves §§0.4 and 0.6–0.7 owns duality and trace comparisons. EtaleCohomologyFoundations §§0.7–0.8, F.2.4–F.2.5, F.3 and F.4.5–F.4.6 owns compact cohomology, its base change and its rational realization; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4 owns the trace formula; ComplexComparisonPartII §C6.6 owns comparison. Section 9.3 compares the compact cohomology of a fixed complex Higgs space with a finite-field fibre of its spread-out.
+- DeligneWeightsAndPurity §§0.10, 0.12, 0.16–0.18, 7.15 and 10.5 owns Frobenius linear algebra, projective purity and equidistribution. EtaleDualityAndPerverseSheaves §§0.4 and 0.6–0.7 owns duality and trace comparisons. EtaleCohomologyFoundations §§G.2, 0.7–0.8, 0.11, F.2.4–F.2.5, F.2.7, F.3 and F.4.5–F.4.6 owns compactification, compact cohomology, its base change, the smooth trace, compact Künneth and its rational realization; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T3–IG.0.T4 owns the trace formula; ComplexComparisonPartII §C6.6 owns comparison. Section 9.3 compares the compact cohomology of a fixed complex Higgs space with a finite-field fibre of its spread-out.
 - Mathlib already has Young diagrams, transpose, Jacobson-radical structure and the general-linear-group cardinality; Tau Ceti already has arm and leg lengths; these are used with their pinned hypotheses. No second partition carrier or general-linear-group counting theorem is planned.
 
 Mellit's parabolic theorem is outside this roadmap. It states that every marked count of §11.1, with flags padded by zero jumps to a common length, is the corresponding coefficient of the plethystic logarithm H^HLV of the genus-g Hausel–Letellier–Rodriguez-Villegas kernel with one puncture per marked point, taken at t=1. That coefficient lies in ℚ[q,σ_1^(±1),…,σ_g^(±1)], where σ_i is one Frobenius coordinate from each reciprocal pair; its average over the reciprocal Weyl group is an element of R_g with the same curve specializations, and the coefficient does not depend on the degree (M20P, arXiv v1, Theorem 7.1 and Corollary 7.4, pp.54–55; M20P line 2433 and M20P line 2503). Its route goes through parabolic sheaves with nilpotent endomorphisms and the affine Springer fibre interpretation of modified Macdonald polynomials; §11.2 proves the K_g statement by the parabolic Hall route.
@@ -1505,7 +1505,7 @@ WC.1, “Finite groupoid mass”, supplies the mass of an essentially finite gro
 
 Sections 1.18–1.21 give effective coherent and flag descent, quotient stacks, stabilizers, gerbes and atlas independence. Sections 2.6, 2.18, 2.20 and 3.3 give finite-dimensional proper coherent cohomology, derived Hom and direct image, natural duality, degree and Riemann–Roch. Sections 3.6–3.7 give Picard torsors and stacks, and §4.14 gives projective Quot with a fixed source. Sections 4.1 and 4.5 supply natural infinitesimal deformation maps and their tangent-obstruction sequences.
 
-What SchemeAndStackFoundations must provide (gap:coherent-ext-serre-duality): For every smooth projective geometrically connected curve and coherent U,V, provide a natural isomorphism Ext¹(U,V)* ≃ Hom(V,U⊗Ω), compatible with restriction, pushout and field extension, without requiring U locally free.
+Sections 2.19 and 2.21 give the coherent Ext–Serre duality. Let f : X → Spec k be a smooth projective geometrically connected curve and U, V coherent sheaves on X, U not necessarily locally free. Global duality for the proper f (§2.19), with f^!k ≅ Ω[1] because f is smooth of relative dimension one (§2.19), gives `RHom_X(RHom(U,V), Ω[1]) ≅ RHom_k(RΓ(X, RHom(U,V)), k)`; in degree −1 this is `Hom(RHom(U,V), Ω) ≅ Ext¹(U,V)*`, the Hom taken in the derived category of X. The local rings of X are fields or discrete valuation rings, over which every finitely generated module has a free resolution of length at most one, so U is perfect, `RHom(RHom(U,V), Ω) ≅ RHom(V, U⊗Ω)` and that Hom is Hom(V, U⊗Ω). The resulting isomorphism `Ext¹(U,V)* ≃ Hom(V, U⊗Ω)` is natural in U and V, hence compatible with restriction and pushout; the flat base change of f^! (§2.19) and of the trace (§2.21) make it compatible with field extension.
 
 The general coherent Ext–Hom contract is restricted here to smooth curves: on a nodal cubic the node skyscraper has Ext¹ dimension 2 but self-Hom dimension 1. On a smooth local curve k[t], Ext¹(k,k) and Hom(k,k) both have dimension 1. Strong generation means both Ext¹(L,F)=0 and surjectivity of Hom(L,F)⊗L→F; on P¹ the line O(−1) has Ext¹(O,O(−1))=0 but zero evaluation.
 
@@ -1573,13 +1573,13 @@ Section 5.17, “Mod l hyperelliptic monodromy is symplectic”, “Integral lif
 
 Sections 0.4 and 0.6–0.7 supply Frobenius-equivariant duality and integration. For smooth projective Z of dimension m, H^(2m−j)(Z)*(−m)≃H^j(Z), with geometric Frobenius.
 
-What EtaleDualityAndPerverseSheaves must provide (gap:affine-bundle-compact-shift): Export the Frobenius-equivariant compact-cohomology comparison for every Zariski locally trivial rank-a affine bundle, with degree shift 2a, twist −a and compatibility with base change and the localization filtration.
+Section 0.4, with EtaleCohomologyFoundations §§G.2, 0.11, F.2.4 and F.2.7, gives the compact cohomology of affine bundles. Let π : E → Y be a Zariski locally trivial bundle with fibre 𝔸^a over a quasi-compact quasi-separated scheme Y on which n is invertible, and Λ = ℤ/n. Then π is affine, flat and of finite presentation with all fibres of dimension a, hence compactifiable (EtaleCohomologyFoundations §G.2) and of type `(∗)_a`, and §0.4 gives the derived trace `Tr_π : Rπ_!Λ(a)[2a] → Λ`, compatible with base change by (Var 2). It is an isomorphism: by the base change of compact direct images (EtaleCohomologyFoundations §F.2.4) this is checked on the geometric fibres, each 𝔸^a over an algebraically closed field, where the compact Künneth formula (EtaleCohomologyFoundations §F.2.7), `RΓ_c(𝔸¹, Λ) = Λ(−1)[−2]` (EtaleCohomologyFoundations §0.11) and the Künneth compatibility `Tr_(f×g) = Tr_f ⊗ Tr_g` of §0.4 reduce it to the trace of the affine line, the isomorphism of (Var 4)(II). Hence `Rπ_!Λ ≅ Λ(−a)[−2a]`. For Y separated of finite type over 𝔽_q this gives `H^i_c(E_k̄, Λ) ≅ H^(i−2a)_c(Y_k̄, Λ)(−a)`, compatible with geometric Frobenius; by (Var 2) it commutes with base change, in particular with restriction to an open subscheme of Y and to its closed complement, hence with the localization sequences of EtaleCohomologyFoundations §0.7. Passing to n = ℓ^m and to the rational realization of EtaleCohomologyFoundations §F.4.5 gives the same comparison with ℚ_ℓ coefficients.
 
 Section 0.4 supplies top cohomology on the geometric components, including Frobenius descent; §0.6 supplies rational realization. Its dimension counts geometric components even if Frobenius permutes them; its trace counts the fixed components. For two exchanged components the top representation has dimension 2 and trace 0 at the first Frobenius power, so dimension is not inferred from that trace alone.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
-Sections 0.7–0.8 and F.2.4–F.2.5 supply compactly supported cohomology of separated finite-type schemes, with localization triangles, Mayer–Vietoris, proper comparison and arbitrary base change of the compact direct image. Section F.3 supplies bounded constructibility of the compact direct image and finite, bounded, perfect geometric compact cohomology. Sections F.4.5–F.4.6 supply the rational realization, finite-dimensional H_c^i with continuous Galois action, and the finite-field Frobenius actions on it. Sections F.10.1–F.10.2b supply rational points as Frobenius fixed points and the scheme-Frobenius/geometric-Galois convention bridge. Use the constructible compact direct-image complexes of §§F.3 and F.4.5 and the coefficient comparisons below in finite-type spread-outs.
+Sections 0.7–0.8 and F.2.4–F.2.5 supply compactly supported cohomology of separated finite-type schemes, with localization triangles, Mayer–Vietoris, proper comparison and arbitrary base change of the compact direct image. Section F.3 supplies bounded constructibility of the compact direct image and finite, bounded, perfect geometric compact cohomology. Sections F.4.5–F.4.6 supply the rational realization, finite-dimensional H_c^i with continuous Galois action, and the finite-field Frobenius actions on it. Sections F.10.1–F.10.2b supply rational points as Frobenius fixed points and the scheme-Frobenius/geometric-Galois convention bridge. Use the constructible compact direct-image complexes of §§F.3 and F.4.5 and the coefficient comparisons below in finite-type spread-outs. Sections G.2, 0.11 and F.2.7 supply Nagata compactification, `RΓ_c(𝔸¹, Λ) = Λ(−1)[−2]` over an algebraically closed field and the compact Künneth formula used in the affine-bundle comparison above.
 
 ### From TauCetiRoadmap.InverseGaloisAndArithmeticFundamentalGroups
 
