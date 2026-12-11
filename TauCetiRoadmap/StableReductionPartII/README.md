@@ -4959,11 +4959,11 @@ Use the actual ideal subtype, native R-duals and R-module tensor action. No priv
 
 ### 2.225 Stably reflexive module
 
-For a commutative ring R and an R-module M, stable reflexivity means that the native evaluation M→M** is bijective and Ext_R^i(M,R)=Ext_R^i(M*,R)=0 for every i>0, where M*=Hom_R(M,R). The predicate itself imposes no finiteness; it is `IsStablyReflexive`, with Ext the native `Ext R (ModuleCat R)` in positive degrees. The finite Noetherian theory below adds those hypotheses explicitly. On finite modules over a Noetherian R this agrees with the existing finitely generated Gorenstein-projective predicate; no second complete-resolution or Gorenstein-projective object is defined here.
+For a commutative ring R and an R-module M, stable reflexivity means that the native evaluation M→M** is bijective and Ext_R^i(M,R)=Ext_R^i(M*,R)=0 for every i>0, where M*=Hom_R(M,R). The predicate itself imposes no finiteness; it is `IsStablyReflexive`, with Ext the localization-defined `CategoryTheory.Abelian.Ext` in positive degrees. The finite Noetherian theory below adds those hypotheses explicitly. On finite modules over a Noetherian R this agrees with the existing finitely generated Gorenstein-projective predicate; no second complete-resolution or Gorenstein-projective object is defined here.
 
 Here R is commutative; M is an R-module.
 
-One proof uses the following inputs and comparisons. Conjoin the existing reflexivity predicate with categorical vanishing of the two actual positive Ext families. Use native ModuleCat Ext objects; identify their zero objects with vanishing of the underlying module. In the finite Noetherian case, splice the two finite free resolutions to compare with the imported Gorenstein-projective predicate; in the other direction its totally acyclic complex gives the two Ext vanishings and canonical biduality. This is a compatibility theorem, not a new complete-resolution infrastructure.
+One proof uses the following inputs and comparisons. Conjoin the existing reflexivity predicate with categorical vanishing of the two actual positive Ext families. Use the native `CategoryTheory.Abelian.Ext` groups of `ModuleCat R`; vanishing means that each group is trivial. In the finite Noetherian case, splice the two finite free resolutions to compare with the imported Gorenstein-projective predicate; in the other direction its totally acyclic complex gives the two Ext vanishings and canonical biduality. This is a compatibility theorem, not a new complete-resolution infrastructure.
 
 The bidual map must be canonical evaluation. Both positive Ext families, at every degree, are required.
 
@@ -4986,7 +4986,7 @@ The construction has the following API.
 
 ([ile](#references), Definition 3.1 and Remark 3.2, §3, p. 6. Defines absolute stable reflexivity; for finite modules over Noetherian rings it agrees with Gorenstein dimension zero.; [ile](#references), Remark 3.2, p. 6; Proposition 4.3, pp. 9–10. The finite Noetherian absolute theory has Gorenstein dimension zero and a complete projective hull; this identifies it with the imported cycle description.)
 
-*Needs:* `Module.IsReflexive`, `Ext`, StablePeriodicCurved Layer 2.
+*Needs:* `Module.IsReflexive`, `CategoryTheory.Abelian.Ext`, StablePeriodicCurved Layer 2.
 
 ### 2.226 Relative stable reflexivity
 
@@ -5050,7 +5050,7 @@ The construction has the following API.
 
 ([ile](#references), Definition 4.1, Proposition 4.3 and Remark 4.4, §4, pp. 9–10. Splicing the module and dual resolutions gives a complete hull; its tensor and shifted-dual tensor complexes are exact.; [knudsen2](#references), Appendix, Theorem 2(2), pp. 192–194, knudsen2 line 977. Uses a doubly infinite finite locally free complex and its dual with universal coefficient acyclicity.)
 
-*Needs:* `CategoryTheory.ProjectiveResolution.isoExt`, DeformationAndDerivedPatchingAlgebra §3.3, StablePeriodicCurved Layer 2, [relative stable reflexivity](#2226-relative-stable-reflexivity).
+*Needs:* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj`, DeformationAndDerivedPatchingAlgebra §3.3, StablePeriodicCurved Layer 2, [relative stable reflexivity](#2226-relative-stable-reflexivity).
 
 ### 2.228 Universal coefficient criterion
 
@@ -5078,7 +5078,7 @@ A flat map alone gives no reflection; include R→0 as a failure test. The all-N
 
 ([knudsen2](#references), Appendix, Proposition 5 and Proposition 6, pp. 194–195. Localizes the relative condition and compares it with completion.; [ile](#references), Remark 3.6, pp. 7–8, and Proposition 4.3, pp. 9–10. Universal-coefficient and complete-resolution criteria yield the displayed ambient flat change and reflection.; [stacks-completion](#references), Algebra Lemma 10.97.3, tag 00MC. Provides the faithful flatness needed when the ambient extension is maximal-ideal completion.)
 
-*Needs:* `CategoryTheory.ProjectiveResolution.isoExt`, DeformationAndDerivedPatchingAlgebra §3.3, [universal coefficient criterion](#2228-universal-coefficient-criterion).
+*Needs:* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj`, DeformationAndDerivedPatchingAlgebra §3.3, [universal coefficient criterion](#2228-universal-coefficient-criterion).
 
 ### 2.230 Knudsen completion theorem
 
@@ -5154,7 +5154,7 @@ The source module is T⊗_R L, not L endowed with an invented completed action. 
 
 ([ile](#references), Example 2.6 and Corollary 2.7, §2, pp. 4–5; Remark 3.6, pp. 7–8. Uses projective resolutions to compare fibre/change-of-rings Ext; the displayed flat adjunction is the degreewise specialization.; [knudsen2](#references), Appendix, Theorem 2 and Proposition 6, pp. 192–195. The completed criterion concerns actual duals and Ext over the completed chart ring.)
 
-*Needs:* `CategoryTheory.ProjectiveResolution.isoExt`, DeformationAndDerivedPatchingAlgebra §3.3, [faithfully flat reflection of stable reflexivity](#2229-faithfully-flat-reflection-of-stable-reflexivity), [actual relative hom and compatible quotient homs](#2222-actual-relative-hom-and-compatible-quotient-homs).
+*Needs:* `CategoryTheory.ProjectiveResolution.extIsoHomologyLinearYonedaObj`, DeformationAndDerivedPatchingAlgebra §3.3, [faithfully flat reflection of stable reflexivity](#2229-faithfully-flat-reflection-of-stable-reflexivity), [actual relative hom and compatible quotient homs](#2222-actual-relative-hom-and-compatible-quotient-homs).
 
 ### 2.235 Arbitrary completed-coefficient exchange
 
