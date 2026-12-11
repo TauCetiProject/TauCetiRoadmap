@@ -147,7 +147,7 @@ Use ZerosOfLFunctions §§6.2–6.4 through §0.30. For `q,|t|≤T`, `log(q(|t|+
 - Trivial zeros (`Re ρ≤0`) satisfy the bound once `c≤log 2`, and Mathlib's totalized `riemannZeta 1=(γ−log(4π))/2≈−0.98` is not a zero, so the pole at 1 is not counted.
 - A zero on the critical line satisfies the bound once `c≤(log T)/2`; at `T=3` this asks `c≤0.549`, so the constant must be chosen below both thresholds.
 
-See [47][R47], §12 opening, p. 386; Bombieri §6 p.39; Iwaniec–Kowalski Theorem 5.26; [109], §1 and Theorem 1.
+See [47][R47], §12 opening, p. 386; [99][R99], §6, p. 39; [117], Theorem 5.26; [109], §1 and Theorem 1.
 
 *Needs:* `DirichletCharacter.LFunction`; `DirichletCharacter.conductor`; §0.30; §0.34.
 
@@ -478,7 +478,7 @@ Use the character explicit formula. The conductor-uniform region of ZerosOfLFunc
 - For `N>X` the bound is trivial: the error is at least `C X e^(−c)(log 3)^4`, while `|Σ_{m≤X}χ(m)Λ(m)|≤ψ(X)`, which is `O(X)` by Chebyshev.
 - The principal character is excluded: `Σ_{m≤X}Λ(m)=ψ(X)∼X`, while at `N=1` the stated error vanishes identically because `log 1=0`.
 
-See [47][R47], Theorem 5, (26), p. 374; Iwaniec–Kowalski Theorem 5.27; both carry the exceptional term that §0.34 removes.
+See [47][R47], Theorem 5, (26), p. 374; [117], Theorem 5.27; both carry the exceptional term that §0.34 removes.
 
 *Needs:* §0.1; §0.30; §0.34.
 
@@ -1072,7 +1072,7 @@ See [118], II, §3, the second basic theorem, p. 348 (at heights `|t|≤log³q`,
 
 ### 1.7b Linnik's theorem on the least prime in an arithmetic progression
 
-The signature is `exists_prime_modEq_le`. There is an absolute `A>0` such that, for every `q≥3` and every `a` coprime to `q`, the least prime `p≡a (mod q)` is at most `q^A`.
+There is an absolute `A>0` such that, for every `q≥3` and every `a` coprime to `q`, the least prime `p≡a (mod q)` is at most `q^A`. This is the theorem of §1.10 in an equivalent form: its constants, with `C≥1`, give `A=L+log C/log 3`, since `C q^L≤q^(L+log C/log 3)` for `q≥3`; conversely `L=A` and `C=max(1,3·2^(−A))` give §1.10, the prime 3 serving the modulus 2. This section is the second route to it, Linnik's, which keeps a possible exceptional zero and uses the repulsion of §1.7a, where §1.10 takes the exception-free region of §0.6.
 
 The published proofs give an effective `A` ([99][R99], Théorème 13, p. 39). Effectivity is not part of this statement, because the route takes its zero-free region from [ZerosOfLFunctions 6.3–6.4][R16], whose constant is existential. The route does not use §0.34: it keeps a possible exceptional zero, and §0.17 enters only through its inequality, which holds for every smaller positive constant, so that the bound `c_star≤c_LS` fixed in §0.1 is a normalisation and not an input.
 
@@ -1177,7 +1177,7 @@ Fix an integer `L>14`, put `x=m^L` and `T=m²`, and let `S` be the sum of `Λ(n)
 - `L≥1` is forced: the least prime `≡−1 mod m` is at least `m−1`, so `C m^L≥m−1` for every `m≥2`.
 - §0.32 gives no polynomial bound: its range `m≤(log x)^B` yields a prime below `x` only for `x≥exp(m^(1/B))`.
 - The density bound must be log-free: a factor `(log QT)^A` in §1.7 would multiply the last term of the partial summation by `(3 log m)^A`, which no fixed `L` keeps below `1/24` for every `m`.
-- §0.34 enters through §0.6: without it the region would allow one real zero `β` of a real character with `1−β` much smaller than `1/log m`, whose term `(x^β−(x/2)^β)/β` nearly cancels the principal term for every fixed `L`; the classical route then needs the Deuring–Heilbronn repulsion.
+- §0.34 enters through §0.6: without it the region would allow one real zero `β` of a real character with `1−β` much smaller than `1/log m`, whose term `(x^β−(x/2)^β)/β` nearly cancels the principal term for every fixed `L`; the classical route then needs the Deuring–Heilbronn repulsion, as in §§1.7a–1.7b.
 
 See [99][R99], §6, Théorème 13, p. 39, where the least such prime is at most `m^(C₀)` for every `m≥2`, with an effectively computable `C₀`.
 
@@ -2114,11 +2114,11 @@ The hypotheses of §2.42 extend to every presentation of a ray-class character, 
 - Inverse. GRH(`χ⁻¹`) holds if and only if GRH(`χ`) holds, because `L_𝔪(s̄,χ⁻¹)` is the complex conjugate of `L_𝔪(s,χ)`.
 - Half-plane form. GRH(`χ`) holds if and only if `L_𝔪(s,χ)≠0` for every `s` with `Re s>1/2`, the pole at `s=1` excepted when `χ₀` is trivial.
 - The rationals. Let `χ` be a Dirichlet character modulo `q≥1`, and `χ_ℚ` the character of the ray class group of `ℚ` of modulus `(q)` and the real place that §0.30 attaches to it. Then GRH(`χ_ℚ`) holds if and only if DirichletGRH `χ` holds.
-- Algebraic Hecke characters. Let `χ` be an algebraic Hecke character of type `A₀` of `K` (LFunctions Layer 6), with unitary part `χ_u` and ideal-side shift `σ` as in §2.3a. GRH(`χ`) is GRH(`χ_u`): every zero `s` of the continued `L(s,χ_u)=∏_vL_v(s,χ_(u,v))` of §2.3a with `0<Re s<1` has `Re s=1/2`. The completion of `χ` at `s` is `Λ_H(χ_u,s−σ)` (§2.3a), so GRH(`χ`) says that every zero of the continued `L(s,χ)` with `σ<Re s<σ+1` has `Re s=σ+1/2`. An imprimitive presentation adds Euler factors that vanish only on `Re s=σ`. For `χ` of finite order, GRH(`χ`) is GRH of the ray-class character it presents.
+- Algebraic Hecke characters. Let `χ` be an algebraic Hecke character of type `A₀` of `K` (LFunctions §6.1), with unitary part `χ_u` and ideal-side shift `σ` as in §2.3a. GRH(`χ`) is GRH(`χ_u`): every zero `s` of the continued `L(s,χ_u)=∏_vL_v(s,χ_(u,v))` of §2.3a with `0<Re s<1` has `Re s=1/2`. The completion of `χ` at `s` is `Λ_H(χ_u,s−σ)` (§2.3a), so GRH(`χ`) says that every zero of the continued `L(s,χ)` with `σ<Re s<σ+1` has `Re s=σ+1/2`. An imprimitive presentation adds Euler factors that vanish only on `Re s=σ`. For `χ` of finite order, GRH(`χ`) is GRH of the ray-class character it presents.
 
 Every modulus: §2.29 writes `L_𝔪(s,χ)` as `L(s,χ₀)` times `∏(1−χ₀(𝔭)N𝔭^(−s))` over the primes dividing `𝔪_fin` and not `𝔣₀`, and these factors vanish only on `Re s=0`. For trivial `χ₀`, `L(s,χ₀)` is the Dedekind continuation of §2.5. Inverse: the ideal coefficients of `χ⁻¹` are the conjugates of those of `χ`, so the identity holds on `Re s>1` and continues by uniqueness.
 
-Half-plane form: for primitive `χ`, the functional equation of §2.11 relates `χ` and `χ̄=χ⁻¹`. The gamma factors of §2.3a are regular and nonzero on `Re s>0`, so with the inverse clause the zeros of `L(·,χ)` in the open strip, with their orders, are invariant under `ρ↦1−ρ̄`. There is no zero on `Re s≥1`, by the Euler product on `Re s>1` and the boundary nonvanishing of [LFunctions Layer 7][R9].
+Half-plane form: for primitive `χ`, the functional equation of §2.11 relates `χ` and `χ̄=χ⁻¹`. The gamma factors of §2.3a are regular and nonzero on `Re s>0`, so with the inverse clause the zeros of `L(·,χ)` in the open strip, with their orders, are invariant under `ρ↦1−ρ̄`. There is no zero on `Re s≥1`, by the Euler product on `Re s>1` and the boundary nonvanishing of [LFunctions §§7.1 and 7.3][R9].
 
 The rationals: the ideal series of `χ_ℚ` and the Dirichlet series of `χ` agree term by term on `Re s>1`, since the ideals and the integers not prime to `q` contribute 0 to both. So the continued functions agree (§0.30), and §1.6 applies. Algebraic characters: this is §2.3a's comparison of LFunctions' balanced completion of `χ` with `Λ_H(χ_u,·)`, translated by `σ`.
 
@@ -2130,7 +2130,7 @@ The rationals: the ideal series of `χ_ℚ` and the Dirichlet series of `χ` agr
 
 See [121], §3, p. 360, and [122], §2, pp. 1187–1188, for the hypotheses for Dedekind zeta functions and for characters of the class group, and for their reading as the absence of zeros right of `1/2`; [117], Chapter 5, for `L`-functions of any degree, Grössencharacters included; [53][R53], §10.3, Remark 10.5, p. 61.
 
-*Needs:* §0.30; §1.6; §2.3a; §2.5; §2.11; §2.29; §2.42; [LFunctions Layers 5, 6 and 7][R9]; [GlobalNumberFields 9][R19].
+*Needs:* §0.30; §1.6; §2.3a; §2.5; §2.11; §2.29; §2.42; [LFunctions §§5.1, 6.1, 6.2, 6.5, 6.6, 6.12, 7.1 and 7.3][R9]; [GlobalNumberFields Layer 9][R19].
 
 ### 2.43 Explicit exceptional-zero region for an abelian character product
 
@@ -3539,7 +3539,7 @@ This roadmap belongs to the analytic-number-theory cluster (with AnalyticNumberT
 
 This part owns the uniform exclusion of Landau–Siegel zeros (§0.34): an effective absolute `c_LS>0` with `(1−β)log q≥c_LS` for every real zero `β∈(0,1)` of every primitive nonprincipal real Dirichlet `L`-function of conductor `q≥3`. It also owns the effective consequences drawn here: the lower bound `L(1,χ)≥c/log q` and Siegel's bound `L(1,χ)≥c_ε q^(−ε)` with effective constants (§0.9), the emptiness of the exceptional-zero predicate at width `c_LS` (§0.1), the exception-free bounded-height Landau–Page theorem (§0.6), the character prime-number estimate without an exceptional term (§§0.18, 0.28), the effective zero gap (§0.31b) and effective Siegel–Walfisz (§0.32). ImaginaryQuadraticClassNumber H2.3–H2.4 keeps its own ineffective two-character proof of Siegel's theorem and of `h(D)≥c_ε|D|^(1/2−ε)`; this part plans no step of that proof and takes nothing from H2.3–H2.4. The real quadratic bound `h⁺(D)log ε_D≥c_ε D^(1/2−ε)` of §2.13, effective here, is kept in this part because H2.4 states only the imaginary case. This part also owns the classification of primitive nonprincipal real Dirichlet characters as the Kronecker characters of fundamental discriminants (§0.34a); QuadraticCharactersAndReduction §1.4 consumes it. ZerosOfLFunctions and ImaginaryQuadraticClassNumber stand before this part and keep their statements: the exception-free forms over `ℚ` of ZerosOfLFunctions 6.3–6.4 and 8.6–8.8 and the effective forms of ImaginaryQuadraticClassNumber H2.3–H2.4 are stated in this part (§§0.1, 0.6, 0.9, 0.18, 0.32), where later roadmaps consume them.
 
-This part also owns the classical forms that keep a possible exceptional zero and whose routes do not use §0.34: the character prime-number estimate with the exceptional term (§1.4e), the Deuring–Heilbronn repulsion for the characters of one modulus (§1.7a) and Linnik's theorem (§1.7b); and the forms of the generalized Riemann hypothesis for one Dirichlet character (§1.6a) and for ray-class characters of every modulus and algebraic Hecke characters (§2.42a).
+This part also owns the classical forms that keep a possible exceptional zero and whose routes do not use §0.34: the character prime-number estimate with the exceptional term (§1.4e), the Deuring–Heilbronn repulsion for the characters of one modulus (§1.7a) and the route through it to Linnik's theorem (§1.7b), whose statement is that of §1.10; and the forms of the generalized Riemann hypothesis for one Dirichlet character (§1.6a) and for ray-class characters of every modulus and algebraic Hecke characters (§2.42a).
 
 Downstream consumers of §0.34 and its corollaries include SieveMethodsAndPrimePatterns, QuadraticCharactersAndReduction and the explicit prime-counting roadmaps; the section Downstream consumers lists the statements concerned.
 
@@ -3713,7 +3713,7 @@ Completed ContourIntegration Layer 4 and `TauCeti.Contour.Cycle.classicalResidue
 - [114] Walter Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill, 1987; Chapter 15 (infinite products and Weierstrass factorization).
 - [115] Jean-Pierre Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979; Chapter VI (Artin and Swan representations, conductors) and Chapter XV §2 (upper numbering and local reciprocity).
 - [116][R116] Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More* (PrimeNumberTheoremAnd), Lean formalization, GitHub repository, 2024–2026, commit `127b50e` of 20 October 2026, which the link names. Paths are from the repository root; its folder `PrimeNumberTheoremAnd/Mathlib/` holds the project's own files, not Mathlib's; names in parentheses are blueprint labels or declarations of the file named. Cited for §§0.8, 0.11, 0.11a, 0.11d, 0.14, 0.15, 0.21, 0.23, 0.26, 0.26a, 0.30a, 0.33, 0.33a, 1.8a, 2.1b and 3.4.
-- [117] H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53, 2004; Theorem 5.27, Chapter 5 and Chapter 18.
+- [117] H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53, 2004; Theorems 5.26 and 5.27, Chapter 5 and Chapter 18.
 - [118] U. V. Linnik, *On the least prime in an arithmetic progression. I. The basic theorem*, Rec. Math. (Mat. Sbornik) N.S. 15(57) (1944), 139–178; *II. The Deuring–Heilbronn phenomenon*, the same volume, 347–368.
 - [119] S. Knapowski, *On Linnik's theorem concerning exceptional L-zeros*, Publ. Math. Debrecen 9 (1962), 168–178; Theorem II, pp. 168–169.
 - [120] P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339; (26)–(27), p. 336.

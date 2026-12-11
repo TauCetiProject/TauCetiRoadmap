@@ -24,10 +24,9 @@ Hadamard factorization, Siegel–Walfisz, Chebyshev's factorial identity and fac
 Mertens's von Mangoldt sum with its constant `γ`, and the local expansion of `ζ′/ζ` with its
 half-plane bounds. Layer 1 states Davenport cancellation, the half-interval explicit formula,
 Dirichlet-polynomial means, Selberg density, the Deuring–Heilbronn repulsion for one modulus,
-Linnik's theorem on the least prime in a progression, Mestre's general Weil formula, the `C¹`
-explicit formula for `ζ` with Gauss's digamma integral and its critical-line archimedean form, the
-conditional RH/GRH prime estimates and Linnik's polynomial bound for the least prime in a reduced
-residue class (§1.10). Layer 2
+Mestre's general Weil formula, the `C¹` explicit formula for `ζ` with Gauss's digamma integral and
+its critical-line archimedean form, the conditional RH/GRH prime estimates and Linnik's polynomial
+bound for the least prime in a reduced residue class (§1.10). Layer 2
 states Zaman's effective lower bound for Chebotarev primes on Tau Ceti's `frobeniusPrimeCount`
 (§2.9), Louboutin's residue bound, the effective real quadratic bound for `h R` (§2.13) and
 bounded-degree Brauer–Siegel. Layer 3 states the
@@ -494,15 +493,6 @@ theorem deuring_heilbronn_repulsion :
           2 ≤ analyticOrderAt (DirichletCharacter.LFunction χ₁) (β₁ : ℂ)) →
         ∀ ℒ : ℝ, Real.log (q * (|ρ.im| + 2)) ≤ ℒ →
           c * Real.log (c / ((1 - β₁) * ℒ)) / ℒ ≤ 1 - ρ.re := by
-  sorry
-
-/-- Linnik's theorem on the least prime in an arithmetic progression (§1.7b): there is an
-absolute `A > 0` such that for every `q ≥ 3` and every `a` coprime to `q` some prime
-`p ≡ a (mod q)` satisfies `p ≤ q ^ A`. The published proofs give an effective `A`; effectivity is
-not part of this statement. -/
-theorem exists_prime_modEq_le :
-    ∃ A : ℝ, 0 < A ∧ ∀ q a : ℕ, 3 ≤ q → a.Coprime q →
-      ∃ p : ℕ, p.Prime ∧ p ≡ a [MOD q] ∧ (p : ℝ) ≤ (q : ℝ) ^ A := by
   sorry
 
 /-- The Riemann hypothesis for one Dirichlet `L`-function.
