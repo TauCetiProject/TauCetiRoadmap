@@ -1391,6 +1391,71 @@ Preserve nonnegative grading and C₂ without adding CFT or semisimplicity.
 This branch uses its actual higher-Zhu and generalized-grading prerequisites,
 not ordinary finite Zhu alone.
 
+5.4a Match the higher-Zhu coefficient, symmetric-corner construction and
+actual pseudo-trace of the same block. For one Frobenius exponent sector fix
+its branch and write, for every insertion v,
+`S(v,τ) = q^r Σ_(j=0)^N (2πiτ)^j Σ_(m≥0) C_(j,m)(v) q^m`.
+The C_(j,m) are globally linear in v. Prove a finite N uniform in v and in
+the block family being reconstructed; nilpotence separately on each weight
+space does not supply this bound. Normalize colliding exponent sectors
+modulo integers before comparing their coefficients.
+
+Apply Proposition 4.4 to the separately extracted log coefficients to
+construct symmetric functionals on the actual A_m(V); Proposition 4.5 gives
+`C_(j,m)((ω − (r+c/24+m))^(N−j+1) *_m v) = 0`.
+Prove the O_m quotient factorization and the *_m symmetry with this same
+index m. Lemma 5.7's O_(m+1) vanishing alone is not that quotient proof.
+The central eigenvalue is `r+c/24+m`, not the q exponent `r+m`; the
+nilpotent order depends on j. At the sufficiently high level used in 5.4,
+identify which coefficient is being realized and prove its integer lift
+and level/weight transport. A lowest coefficient and a high-level
+coefficient cannot be interchanged without this comparison.
+
+Apply Theorem 3.10 to the finite-dimensional coefficient algebra and its
+symmetric functional. Construct its finite decomposition into pseudo-traces
+on basic symmetric corners of factor rings, retaining the central
+annihilator and handling zero functionals. This theorem does not assume
+A_m(V) is symmetric or identify every functional with a single corner.
+Construct the corresponding interlocked generalized-Verma modules with
+the same functional, actual modes and grading. Prove the left/right module
+convention comparison and identify the maintained Hattori–Stallings
+pseudo-trace with Miyamoto's interlocked trace; regular-module realization
+of a symmetric functional alone is insufficient. Compare their formal q/log
+coefficients on every insertion and every index with evaluated convergent
+pseudo-traces, using the same branch and c/24 normalization. A formal sum
+or a new function with matching finitely many coefficients is insufficient.
+
+For spanning, subtract the actual realized block, prove the leading
+exponent strictly increases, and prove termination using the finite allowed
+leading exponents and uniform log-degree bound in Theorem 5.5's argument.
+Finitely many irreducible lowest weights alone do not bound all their
+integer translates. Obtain the SL₂ action on the actual generalized-character
+span as in Theorem 5.8; do not assume all named pseudo-traces are independent
+or that ordinary characters alone are stable in the nonsemisimple case.
+For Proposition 5.9 compare the finite ℂ[τ]-combination with ordinary
+characters, including the `(2πiτ)^j/j!` factors, on all coefficients of the
+same modules. Generalized-character coefficients need not be nonnegative.
+Corollary 5.10's rationality requires its adapted arithmetic argument;
+finite-dimensional Zhu algebras or a finite differential equation alone do
+not prove rational roots.
+
+Maintained-source comparison: at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1,
+LogarithmicPseudoTraceRealization constructs each exponent's polynomial
+from a finite auxiliary algebra, projective weight spaces, a symmetric
+functional and actual commuting modes. Its cutoff is supplied separately
+for each weight. LogarithmicPseudoTraceRecursion derives formal block
+identities from its recursion data, including an input a[-1] identity.
+Transport these algebraic producers through the coefficient/corner and
+same-module comparisons above; the inspected files do not discharge the
+uniform block bound, actual analytic spanning or rationality. This is a
+qualification of these selected entries, not a repository-wide absence claim.
+**Needs:** 2.4's higher-Zhu quotients; 3.4's actual higher induction; 4.1's
+C₂ finite family; 5.1's formal Ward identities and analytic block evaluation;
+finite projective/symmetric-functional and nilpotent pseudo-trace interfaces.
+Preserve 5.4's nonnegative grading and C₂ assumptions; no semisimple or CFT
+hypothesis is added. The analytic spanning, arithmetic and 5.5 real-weight
+comparisons remain separate proof obligations.
+
 5.5 Prove the real/rational-weight bridge used to apply HLZ's real-weight
 theorem to the complex-weight C₂ category. Use genuine irreducible conformal
 weights, their integer-translated support and 5.4's arithmetic supplier;
