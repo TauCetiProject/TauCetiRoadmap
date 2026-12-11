@@ -452,6 +452,114 @@ bound cannot prove vanishing. The +1 from the inclusive principal part gives
 the needed strict margin. The determinant-character argument is for the full
 group, and is not extended without hypotheses to arbitrary subgroups.
 
+### 2.1b Exact one-entry gauge sequence
+
+For a fixed coordinate j set λ'=λ+e_j. Let C_j:PP→PP multiply row j
+by q⁻¹ and leave all other rows unchanged. Let R_j:PP→PP multiply row j
+by q and discard its positive-degree term, leaving the other rows unchanged.
+These maps satisfy R_j C_j=id, R_j e_j=0 and
+`p=C_j R_j p+ε_j(p)e_j`, where ε_j is the constant coefficient of row j.
+Here e_j on PP denotes the constant coordinate vector; neither map changes
+the actual function. The exact coefficient reindexing is
+
+```
+P_(λ+e_j) F = C_j(P_λ F) + a^λ_F,j(1) e_j,
+R_j(P_(λ+e_j) F) = P_λ F.
+```
+
+Prove the following complex-linear exact sequence, with the coefficient map
+restricted to the actual old kernel:
+
+```
+0 → ker P_(λ+e_j) → ker P_λ → ℂ
+  → PP/range P_(λ+e_j) → PP/range P_λ → 0.
+```
+
+The kernel map is `F↦a^λ_F,j(1)`, the next map sends t to the class of
+t e_j, and the final map is induced by R_j. Exactness at each quotient
+uses the two reindexing identities above. In particular,
+`ker P_(λ+e_j)=ker P_λ ∩ ker(a^λ_j(1))` as subspaces of actual functions.
+The map R_j induces a surjection between the cokernels. This sequence is
+valid before either kernel or cokernel is known finite dimensional.
+
+If both old spaces are finite dimensional, the new spaces are finite
+dimensional and the index decreases by exactly one. Conversely finiteness
+of the new pair implies finiteness of the old pair. If P_λ is surjective
+and some H∈ker P_λ has a^λ_H,j(1)≠0, then P_(λ+e_j) is surjective and
+its kernel dimension is exactly dim ker P_λ−1. The nonzero coefficient
+makes the map from the old kernel onto ℂ surjective; it is the necessary
+reason for preservation of surjectivity, not merely the integer gauge shift.
+
+*Needs:* §1.1's exact actual coefficient linearity/reindexing; PP's
+degree-zero-inclusive polynomial coordinates; submodules, quotient linear
+maps and finite-dimensional exact-sequence algebra. The principal carrier
+and coefficient linearity are supplied by the existing native carrier
+workstream; these sequence and quotient adapters are additional unproved
+targets of IndexBasic. No analytic existence, index formula or vector
+polynomial basis is a prerequisite of this algebraic step.
+
+**Checks.** For the trivial scalar representation at weight zero, P_0 is
+bijective but P_1 misses the constant polynomial. Its old kernel is zero,
+so the nonzero coefficient hypothesis fails. Thus increasing an arbitrary
+entry need not preserve surjectivity. R_j drops precisely the old row-j
+constant term after multiplication by q; treating it as invertible on PP
+would erase the one-dimensional correction.
+
+### 2.1c Finite kernels and terminating chosen-exponent construction
+
+For any λ, choose a nonnegative integer vector b with
+Re(λ_j+b_j)≥B for every j, where B is the sufficient high-decay bound of
+§2.1a. On ker P_λ take the finite coefficient map
+
+```
+F ↦ (a^λ_F,j(n) : 1≤n≤b_j, 0≤j<d).
+```
+
+Its kernel is ker P_(λ+b), by exact gauge reindexing. Section2.1a makes
+that kernel zero, so the map is injective and
+`dim ker P_λ≤Σ_j b_j`. Entries with b_j=0 contribute no coordinates.
+This is a conditional finite-kernel proof using actual coefficients and
+independent high-decay injectivity; it does not assume finite dimensionality
+of the ambient weak-form space or the explicit index formula.
+
+Start next from the surjective initial exponent η supplied by §1.2d,
+or §1.2e in its unit-circle subcase. Its kernel is finite by the preceding
+argument. If it is nonzero, choose an actual H≠0 in it. Exact Laurent
+expansion and analytic separation give a least positive integer m at which
+some component coefficient is nonzero. This is the least degree across
+all components, not just one selected row. Every component vanishes below
+m. Since J=q⁻¹+744+… has leading coefficient one, the actual weak form
+J^(m−1)H remains in ker P_η and has a nonzero degree-one coefficient
+in some row j. Scalar J closure and finite-cusp Laurent multiplication
+must be proved on the same carrier; vector C[J]-freeness is not used.
+
+Apply §2.1b to this row: η becomes η+e_j, surjectivity is preserved, and
+the kernel dimension decreases by one. Induction on that finite dimension
+terminates at a bijective exponent Λ. The number of one-entry shifts is
+the initial kernel dimension, and Λ−η is a nonnegative integer vector.
+This is existence with a stated choice procedure, not an effective numerical
+algorithm, a prescribed Λ or a uniform bound over all representations.
+
+The initial pair has finite kernel and zero cokernel. All compatible
+diagonal exponents in the retained basis differ by integer vectors: prove
+this from equality of their complex exponentials, rather than presuming
+individual exponents real. A finite chain of the forward/backward sequences
+of §2.1b therefore proves finite cokernel and the relative index formula
+for every specified exponent. It does not compute c(ρ,k); its independent
+elliptic/local calculation still follows the original IndexFormula DAG.
+
+*Needs:* §§1.1,2.1a–2.1b; the chosen initial-surjectivity provider;
+actual scalar-J closure, exact Laurent leading terms and analytic coefficient
+separation; finite-dimensional induction and integer-gauge transport.
+These are additional proof targets, not completed native theorems.
+
+*Source qualification:* Gannon2013 Theorem3.2 and the p.12 sketch motivate
+this construction. The displayed six-term sequence, global first-positive
+degree and explicit finite-kernel coefficient map are the roadmap's own
+expansion of that sketch. They do not turn the cited in-preparation complete
+proof into an independently verified source. Both initial-existence branches
+retain their exact hypotheses and open suppliers.
+
 ### 2.2 Basis and free C[J]-module from chosen bijectivity
 
 The corresponding native headline is `polynomial_fundamental_basis`.
@@ -1143,7 +1251,7 @@ planned files, not existing modules:
 | --- | --- | --- |
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
 | `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization; §1.2e's alternative initial surjectivity for unit-circle T | `Basic`, specialized analytic existence/elliptic pole clearing; the alternative uses ModularCovariantDifferentialEquations §3.6 and scalar-J/gauge adapters instead of the special RH frame |
-| `IndexBasic.lean` | finite kernel/cokernel, gauge index change, chosen bijectivity | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian) |
+| `IndexBasic.lean` | finite kernel/cokernel, §2.1b's exact one-entry gauge sequence and §2.1c's terminating chosen-exponent construction | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian); actual scalar-J closure and Laurent coefficient separation |
 | `BoundedFiniteIndex.lean` | §4.6 internal normal finite-index kernel, fixed-m actual Sturm key and scalar realization | `Basic`, exact kernel/index/strict-width and actual gauge/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
 | `BoundedCongruence.lean` | §§4.4–4.5 fixed-m Sturm/gauge keys, exact basis/cutoff transport, finite scalar covariance and actual realization, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm/normality and full SL₂ generation suppliers; no `IndexBasic` |
 | `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel or the `BoundedCongruence`/`BoundedFiniteIndex` specialized kernel, `Basic`, finite-dimensional submodule algebra |
