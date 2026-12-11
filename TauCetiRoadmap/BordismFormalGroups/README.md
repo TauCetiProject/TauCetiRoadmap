@@ -459,8 +459,9 @@ Its API:
 `TauCeti.LazardRing` with
 `TauCeti.LazardRing.lift` and `TauCeti.LazardRing.mvPolynomialEquiv`,
 `FormalGroup.log` over L⊗ℚ (F1.3), the pinned n-series (F1.1) and F1.2's
-coordinate changes and Hopf algebroid (L,L[b₁,b₂,…]). F3.1 identifies
-(V,VT) with (BP_*,BP_*BP); nothing here uses F2 or F3.
+coordinate changes and Hopf algebroid (L,L[b₁,b₂,…]).
+
+Nothing here uses F2 or F3. F3.1 identifies (V,VT) with (BP_*,BP_*BP).
 
 **Checks.**
 - The multiplicative law X+Y+XY over ℤ_(p) is not p-typical: its
@@ -549,6 +550,7 @@ Ravenel's route also the p-typical paragraph above (Cartier's theorem, V
 with Araki's generators, the p-series formula, and the isomorphism bullet
 and its identity, both for a unit t₀), which are route inputs, not
 inputs of the statement.
+
 This supplies ModularCurves' height-classification application.
 EllipticCurves Layer 1 owns the elliptic logarithm/exponential instances;
 it consumes the pinned generic API.

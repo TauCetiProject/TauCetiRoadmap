@@ -32,7 +32,10 @@ Néron model is an extension of an abelian variety by a torus. For every discret
 valuation ring of the integral closure of `R` in `K'` lying over `R`. Grothendieck's monodromy
 criterion says that over a henselian discrete valuation ring, with `ℓ ≠ char k`, `A` is semistable
 exactly when inertia acts unipotently on `T_ℓ(A)`; each inertia element `σ` then satisfies
-`(σ − 1)² = 0`.
+`(σ − 1)² = 0`. For a smooth projective geometrically connected curve over `K`, nodal
+reduction of the curve makes its Jacobian semistable; when the genus is at least two and the
+residue field is perfect the converse holds, so the curve has a stable model exactly when its
+Jacobian is semistable (the Deligne–Mumford criterion).
 
 The special fibre is usually disconnected. Its connected components over a separable closure of
 the residue field `k`, with their Galois action, form a finite étale group `Φ_A` over `k`, the
@@ -65,8 +68,8 @@ proves uniqueness, extension and the group law, constructs models locally and gl
 extracts the differential lattice. Layer 2 builds the identity component, the component group,
 the Chevalley decomposition and the toric character lattice, and compares the elliptic
 equation-level objects with the model. Layer 3 defines semistability, proves the Tate-module
-filtration, the Picard–Néron identity comparison, semistable reduction after a finite
-extension and then Grothendieck's criterion, and
+filtration, the Picard–Néron identity comparison, the curve–Jacobian criterion, semistable
+reduction after a finite extension and then Grothendieck's criterion, and
 compares the formal identity model with the Raynaud extension and the rigid uniformisation.
 Layer 4 builds the graph and monodromy theory of a regular semistable curve, the integral pairing of
 any semistable abelian variety, the component group as its cokernel, Grothendieck's pairing, the
@@ -945,8 +948,8 @@ modifications; Tau Ceti's character lattices, `kerReduction` and
 
 Semistability is a property of the identity component of the special fibre: it is semi-abelian.
 This layer defines the predicate, proves what survives isogeny and base change, builds the
-toric–finite filtration of the Tate module, establishes the Picard identity comparison and
-semistable reduction after a finite extension, and then proves Grothendieck's monodromy criterion, and compares the formal completion of the
+toric–finite filtration of the Tate module, establishes the Picard identity comparison, the
+curve–Jacobian criterion and semistable reduction after a finite extension, and then proves Grothendieck's monodromy criterion, and compares the formal completion of the
 semistable identity model with the Raynaud extension and the rigid uniformisation. Throughout,
 `R` is a discrete valuation ring with fraction field `K` and residue field `k`, `A` an abelian
 variety over `K` with Néron model `M` (Layer 1), identity model `M⁰` and component group `Φ_A`
@@ -1308,6 +1311,92 @@ of this target. *Needs:* 1.4, 3.3, 3.8.
   integer degree components even for a smooth curve and cannot be the Néron model of its
   Jacobian. For `n > 1`, the split `Iₙ` case also refutes the full mapping property for `Pic⁰`.
 
+### 3.9a The curve–Jacobian criterion
+
+Let `R` be a discrete valuation ring with fraction field `K` and residue field `k`, `C` a smooth
+projective geometrically connected curve of genus `g` over `K`, `J = Jac(C)` (JacobianChallenge
+Layers D–E) and `N` the Néron model of `J` over `R`. Prove `CurveJacobianCriterion`:
+
+- `forward`: if `C` has nodal reduction over `R` (StableReduction Layer 7's `HasNodalReduction`,
+  a proper at-worst-nodal model), then `J` is semistable over `R` (3.1), for every `R` and in
+  every genus;
+- `converse`: if `g ≥ 2`, `k` is perfect and `J` is semistable over `R`, then `C` has a stable
+  model over `R`, a proper model that is a `StableFamily` of StableReduction Layer 3, unique up to
+  unique isomorphism by StableReduction Layer 8.
+
+So for `g ≥ 2` and perfect `k`, a stable model, nodal reduction and semistability of `J` are
+equivalent (Deligne–Mumford, Proposition 2.3, pp. 88–89, and Theorem 2.4 with its proof,
+pp. 89–92). The converse carries the residue-field hypothesis under which the sources state it:
+Deligne–Mumford assume `k` algebraically closed throughout their §2 (p. 87), and
+[Stacks, Remark 55.18.2, tag 0CEK](https://stacks.math.columbia.edu/tag/0CEK) records the
+equivalence for perfect `k`. No step of the route below uses that `k` is perfect; the hypothesis
+is kept only because the sources state the converse under it.
+
+For the forward direction, the singular points of the total space of a nodal model lie at nodes
+of the special fibre, where it is étale-locally `uv = πⁿ` (StableReduction Layer 1), and
+StableReduction Layer 4's blowups resolve them. The result is a regular proper model whose
+special fibre is geometrically reduced with at worst ordinary double points, so 3.8 makes its
+`Pic⁰` semi-abelian, 3.9 identifies that with `N⁰`, and `SemistableReduction.iff_identity` gives
+semistability of `J`. No residue-field or genus hypothesis enters.
+
+For the converse, follow the descent in the proof of Deligne–Mumford (pp. 91–92), with
+StableReduction supplying the stable model after a finite extension that they obtain from the
+case of a rational point. StableReduction Layers 7–8 give a finite separable `K'/K` and stable
+models of `C_{K'}` over the localisations of the integral closure `R̃` of `R` in `K'` at all its
+maximal ideals; glued along `C_{K'}` they form a stable curve `C̃` over `Spec R̃`, and `R̃` is
+finite and flat over `R` (Mathlib `IsIntegralClosure.finite`). The fibrewise identity component
+`Pic⁰_{C̃/R̃}` of its relative Picard space (the suppliers of 3.8) is identified by pullback with
+that of the regular resolution of `C̃` (StableReduction Layer 4), whose exceptional curves form
+chains of rational curves. Over each localisation of `R̃`, 3.9 identifies the latter with the
+Néron identity model of `J_{K'}`, which by 3.3, as `J` is semistable, is the base change of `N⁰`;
+so `Pic⁰_{C̃/R̃} ≅ N⁰ ×_R R̃`. Over `S'' = Spec(R̃ ⊗_R R̃)`, the isomorphisms between the two
+pullbacks of `C̃` that act as the identity on their `Pic⁰`, both identified with `N⁰ ×_R S''`,
+form a closed subscheme `T` of the Isom scheme, which is finite and unramified over `S''`
+(SchemeAndStackFoundations §4.15, `isom_stable_curves`). By `StablePicardFaithful` below, `T` is
+radicial over `S''`, so `T → S''` is a closed immersion
+([Stacks, Lemma 41.7.2, tag 04XV](https://stacks.math.columbia.edu/tag/04XV)). It contains the
+generic fibre `Spec(K' ⊗_K K')`, over which the canonical identification of the two pullbacks of
+`C_{K'}` acts trivially on `J`, and that fibre is schematically dense because `S''` is flat over
+`R`. Hence `T = S''`: the canonical descent datum extends over `S''`, satisfies the cocycle
+condition because it does on the schematically dense generic fibre of the triple product, and is
+effective by fppf descent of stable curves (SchemeAndStackFoundations §4.15, `Mbar.isStack`).
+The descended curve is a stable model of `C` over `R`.
+
+Part of this target is `StablePicardFaithful`: an automorphism of a stable curve over an
+algebraically closed field that acts trivially on its `Pic⁰`, the line bundles of degree zero on
+every component (3.8's `multidegree`), is the identity (Deligne–Mumford, Theorem 1.13 and
+Lemmas 1.14–1.17, pp. 85–87). Their proof treats a smooth curve, an irreducible curve and an
+automorphism fixing every component and node, and reduces to the last case by a fixed-point
+count on the dual graph. For the smooth case of genus at least two, in place of their
+Lefschetz–Weil count: if an automorphism `τ ≠ 1` acts trivially on the Jacobian and `τP ≠ P`,
+then for every point `Q ≠ P` the divisors `Q + τP` and `τQ + P` are distinct and linearly
+equivalent, so each `Q + τP` lies in a `g¹_2`; a curve of genus at least two has at most one
+`g¹_2`, and only one of its divisors contains `τP`.
+*Needs:* 3.1, 3.3, 3.8, 3.9; StableReduction Layers 1 and 4 (the normal form of nodes and their
+resolution), Layer 3 (stable curves), Layer 7 (`HasNodalReduction` and nodal reduction after a
+finite separable extension at every place) and Layer 8 (stabilization and uniqueness of stable
+models); SchemeAndStackFoundations §4.15 (`isom_stable_curves`, `Mbar.isStack`);
+AlgebraicModuliForArithmeticGeometry §7.6.1 and ComplexComparisonPartII §C3.2d.2 and
+§§C3.2f.1–C3.2f.2 (the Picard space of `C̃`); JacobianChallenge Layers D–E; Mathlib
+`IsIntegralClosure.finite`.
+
+**Checks.**
+
+- Over `ℤ_p` with `p ≥ 5`, the genus-two curve `y² = (x² − p)(x − 1)(x − 2)(x − 3)` has the
+  model given by this equation and the usual chart at infinity. It is regular and stable: its
+  special fibre is irreducible with one node, at the origin, where the model is étale-locally
+  `uv = p`, and its normalisation is the elliptic curve `y² = (x − 1)(x − 2)(x − 3)`. The forward
+  direction and 3.8 give `J` semistable with toric rank `1` and abelian rank `1`, so
+  `g = t + a = 2`.
+- (non-example, genus one) Over `ℚ_p`, let `C` be a torsor without rational point under an
+  elliptic curve `E` with good reduction; one exists because Tate local duality makes
+  `H¹(ℚ_p, E)` dual to the nonzero group `E(ℚ_p)`. Then `Jac(C) = E` is semistable, but `C` has
+  no nodal model: by the forward argument its resolved special fibre would have as `Pic⁰` the
+  reduction of `E`, hence be a tree of smooth curves with one component of genus one, and
+  contracting the rational components would give a smooth model. Its special fibre has an
+  `𝔽_p`-point by Lang's theorem, which Hensel's lemma lifts to a point of `C(ℚ_p)`. So the
+  converse needs `g ≥ 2`.
+
 ### 3.10 Semistable reduction after a finite separable extension
 
 Let `R` be a discrete valuation ring. Prove `FiniteSeparableSemistableExtension`: there
@@ -1329,9 +1418,10 @@ StableReduction Layer 7's curve-reduction existence theorem and Layer 4's resolu
 a regular semistable model; a section is obtained by a further finite separable extension when
 needed. The semi-abelian Picard identity fibre of 3.8 and its Néron comparison 3.9 make the
 Jacobian semistable. Products and isogeny invariance (3.1–3.2) then give the assertion for `A`.
-Only the curve-reduction existence theorem is consumed here; the later curve–Jacobian criterion,
-which consumes this roadmap, is not an input. The integral closure of `R` in `K'` is a finite
-`R`-module because `K'/K` is finite separable and `R` is a Noetherian integrally closed domain
+Only the curve-reduction existence theorem is consumed here; the passage from it to a semistable
+Jacobian is the argument of the forward direction of the curve–Jacobian criterion 3.9a, and the
+converse of 3.9a is not an input. The integral closure of `R` in `K'` is a finite `R`-module
+because `K'/K` is finite separable and `R` is a Noetherian integrally closed domain
 (the trace-form lattice argument, Mathlib `IsIntegralClosure.finite`), and it is a semilocal
 Dedekind domain (Mathlib `IsIntegralClosure.isDedekindDomain`); check each maximal ideal. No
 excellence of `R` enters, in agreement with Conrad, §4, p. 8, where the whole section is stated
@@ -1339,7 +1429,7 @@ for an arbitrary discrete valuation ring. At each such localisation `R'`, 3.8 an
 the regular semistable model over `R'` itself, whatever its residue field, so no strict
 henselisation and no enlargement of the residue field is needed. *Needs:* 3.1, 3.2, 3.8, 3.9;
 StableReduction Layers 4 and 7 (curve existence); JacobianChallenge Layers D–F (Jacobians);
-AbelianSchemesAndArithmeticModuli A3 (isogenies) and A6.5 (`poincareReducibility`);
+AbelianSchemesAndArithmeticModuli §A3.1 (isogenies) and A6.5 (`poincareReducibility`);
 Mathlib `IsIntegralClosure.finite` and `IsIntegralClosure.isDedekindDomain` in
 `Mathlib/RingTheory/DedekindDomain/IntegralClosure.lean` (the integral closure of a Noetherian
 integrally closed domain in a finite separable extension of its fraction field is finite over it
@@ -1481,9 +1571,9 @@ retaining the residue Galois action. The comparison concerns the identity model:
 not `A`, and this target does not identify completions of the full Néron model.
 *Needs:* 2.4, 3.1; AdicSpacesPartIII F0 (formal schemes and completion); SchemeAndStackFoundations
 §§4.8–4.10 (coherent formal existence and algebraisation of compatible morphisms)
-and Layer 1 (étale descent); `SemiabelianExtensionClassification`;
-AbelianSchemesAndArithmeticModuli A2 (duality and the Poincaré bundle),
-and A4.8 (polarised effectivity).
+and SchemeAndStackFoundations §1.1 (étale descent); `SemiabelianExtensionClassification`;
+AbelianSchemesAndArithmeticModuli §§A2.2, A2.3 and A2.5 (duality, the Poincaré bundle and
+polarisations), and AbelianSchemesAndArithmeticModuli A4.8 (polarised effectivity).
 
 **Checks.**
 
@@ -1531,7 +1621,8 @@ and quotient; constant split lattices are auxiliary choices. *Needs:* 2.4, 3.13;
 RigidAnalyticGeometry §§6.1–6.2 (rigid spaces), §8.1 (rigid analytification),
 §§8.2–8.3 (classical points and rigid–adic comparison); AdicSpacesPartIII
 F0 and R2.3 (formal schemes, completion and generic fibres);
-AbelianSchemesAndArithmeticModuli A2–A3 (Poincaré duality and finite flat torsion).
+AbelianSchemesAndArithmeticModuli §§A2.2, A2.5, A3.2 and A3.5 (Poincaré duality, polarisations,
+finite flat torsion and Weil pairings).
 
 **Checks.**
 
@@ -1565,12 +1656,15 @@ A4.1 for the Tate-module carrier, A4.8 for polarised formal effectivity and A6.5
 reducibility;
 EtaleCohomologyFoundations §F.3a for arbitrary henselian-trait inertia, the residue
 Galois action and tame characters;
-SchemeAndStackFoundations §§0.12–0.14 and §§4.7–4.13 for henselisation and formal geometry;
+SchemeAndStackFoundations §§0.12–0.14 and §§4.7–4.13 for henselisation and formal geometry, and
+§4.15 for Isom schemes and descent of stable curves;
 Mathlib's Zariski main theorem and `IsIntegralClosure.finite` (finite integral closure in a
 finite separable extension);
 RigidAnalyticGeometry §§6.1–6.2 and §§8.1–8.3
 and AdicSpacesPartIII F0 and R2.3 for analytic and formal carriers; EllipticCurves Layer 4 for the Tate curve; StableReduction Layers
-4 and 7 for curve existence and regular resolution; JacobianChallenge Layers D–F for Jacobians;
+1, 3–5, 7 and 8 for nodes and their resolution, stable curves, regular models, nodal reduction
+after a finite separable extension, and stabilization with uniqueness of stable models;
+JacobianChallenge Layers D–F for Jacobians;
 AlgebraicModuliForArithmeticGeometry §§7.6.1 and 7.9 for the Picard sheaf and group-space components;
 ComplexComparisonPartII §C3.2d.2 and §§C3.2f.1–C3.2f.2 for Picard representability and identity components.
 
@@ -2058,21 +2152,21 @@ changes the rational value by an integer), `zero_left`, `zero_right`, `functoria
 (`⟨f_* a, b⟩_B = ⟨a, (f^∨)_* b⟩_A`) and `good` (good reduction has the zero pairing on zero
 groups). Perfectness beyond the semistable case is not asserted. At the lattice level construct `LatticePairing.discriminantPairing` for finite free
 `ℤ`-modules `X,Y`, an integral pairing `u : Y →ₗ[ℤ] X →ₗ[ℤ] ℤ`, an injective adjoint
-`u♯` and finite cokernel. Its intended signature is
+`u♯` and finite cokernel. Its signature is
 `componentGroup u →+ (componentGroup u.flip →+ AddCircle (1 : ℚ))`, where the second
-cokernel uses the transpose and no symmetry of `u` is assumed. This construction and
-its comparison are README targets. Its defining evaluation theorem is
+cokernel uses the transpose and no symmetry of `u` is assumed. Its comparison is a
+README target. Its defining evaluation theorem is
 `discriminantPairing_mk`: if `u♯ y = m a` with `m ≠ 0`, the value on the specified functional
 classes `[a], [b]` is `b(y)/m` modulo `ℤ`. The rank-one classes `rankOneClass n r` and
 `rankOneDualClass n s` are the classes of the functionals `x ↦ r x` and `y ↦ s y`; their API gives zero
 at representative zero, equality after adding `n`, and nonvanishing of the class of
 `1` for `n > 1`, using Mathlib's quotient operations. In particular,
-`discriminantPairing_rankOne` gives `rs/n` for `n > 0`;
-`discriminantPairing_zero_left` and `zero_right` state vanishing on either zero class.
-`LatticePairing.exists_discriminantPairing` states existence of the biadditive pairing with
-this evaluation formula and bijective adjoint maps in both directions.
-`LatticePairing.discriminantPairing_perfect` states perfectness of the chosen pairing.
+`discriminantPairing_rankOne` gives `rs/n` for `n > 0`. The pairing vanishes on either
+zero class, both of its adjoints being additive. The biadditive pairing with this evaluation
+formula exists, and its adjoint maps in both directions are bijective: the pairing is perfect.
 These statements use the same injectivity and finite-cokernel hypotheses. *Needs:* 4.3, 4.5.
+
+*In Tau Ceti:* `TauCeti.LatticePairing.discriminantPairing`, `TauCeti.LatticePairing.discriminantPairing_mk`, `TauCeti.LatticePairing.bijective_discriminantPairing`, `TauCeti.LatticePairing.bijective_discriminantPairing_flip` (perfectness, for reflexive `X` and `Y`, which finite free modules are), `TauCeti.LatticePairing.discriminantPairing_rankOne`, `TauCeti.LatticePairing.rankOneClass`, `TauCeti.LatticePairing.rankOneDualClass`, `TauCeti.LatticePairing.rankOneClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneClass_eq_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_iff`.
 
 The sign is fixed by Werner’s comparison, not by Theorem 11.5 alone. In Werner’s
 notation, the positive valuation form gives a Yoneda class map `σ`, and the connecting
@@ -2413,6 +2507,33 @@ these general targets. SerreWeightAndLevelOptimisation §§2.6–2.10 consumes t
 and two-place interfaces (4.14 and 6.0a). These are downstream realizations and applications; this
 roadmap takes none of them as a prerequisite.
 
+### 4.15 Perfectness of Grothendieck's pairing over a finite residue field
+
+Let `R` be a complete discrete valuation ring with fraction field `K` and finite residue field
+`k`, `A` an abelian variety over `K` with dual abelian variety `A^∨`, and `Φ_A`, `Φ_{A^∨}` the
+component groups of their Néron models (2.2). Prove that Grothendieck's pairing of 4.6 on the
+geometric component groups, `Φ_A(k̄) × Φ_{A^∨}(k̄) → ℚ/ℤ`, is perfect, with no semistability
+hypothesis: its adjoint maps `Φ_A(k̄) → Hom(Φ_{A^∨}(k̄), ℚ/ℤ)` and
+`Φ_{A^∨}(k̄) → Hom(Φ_A(k̄), ℚ/ℤ)` are isomorphisms. By the Galois equivariance of 4.6 the first
+is then an isomorphism of `Gal(k̄/k)`-modules, `σ` acting on a homomorphism `f` by
+`(σf)(x) = f(σ⁻¹x)`, and `#Φ_A(k̄) = #Φ_{A^∨}(k̄)`. For semistable `A` this is the perfectness
+proved in 4.6; for general `A` the statement is taken from the literature and is not derived in
+this section (Lorenzini, *Torsion and Tamagawa numbers*, the paragraph before Proposition 4.3,
+p. 2032, where it is credited to McCallum). For complete `R` with finite residue field this
+section thus drops the semistability hypothesis that the introduction to this layer places on
+its pairing statements and 4.6 on perfectness. *Needs:* 2.2, 4.6.
+
+**Checks.**
+
+- For `p ≥ 5` the curve `y² = x³ + p²` over `ℚ_p` has additive reduction of Kodaira type IV
+  (`v_p(Δ) = 4`), so `Φ_E(k̄) = ℤ/3`. With `E = E^∨` through the principal polarisation, the
+  statement says that the pairing is `(a, b) ↦ ±ab/3`; the zero pairing, which nothing in 4.6
+  rules out for this curve, fails it.
+- Perfectness concerns the geometric groups only. For non-split multiplicative reduction of type
+  `I₄`, Frobenius acts on `Φ_E(k̄) = ℤ/4` by `a ↦ −a`, so `Φ_E(k) = {0, 2}`, and the pairing
+  `(a, b) ↦ ab/4` takes the value `4/4 ≡ 0` at `(2, 2)`: its restriction to `Φ_E(k) × Φ_E(k)`
+  is zero. A variant asking for perfectness on rational component groups is false here.
+
 ### Examples
 
 - For a regular model with special fibre two rational curves meeting in two points: toric rank
@@ -2588,7 +2709,7 @@ criteria (Serre–Tate 1968, §1, Thm 1; §2, Thm 2 and corollaries). *Needs:* 1
 ### 5.2 Good reduction is isogeny invariant
 
 Let `R` be a discrete valuation ring. Prove `GoodIsogeny`: isogenous abelian
-varieties over `K` have good reduction over `R` simultaneously (Conrad, Proposition 4.1, pp. 8–9, and pp. 9–10, stated for an arbitrary discrete valuation ring). An isogeny induces an
+varieties over `K` have good reduction over `R` simultaneously (Conrad, Proposition 4.1(1), pp. 8–9, stated for an arbitrary discrete valuation ring, with 3.2 and `good` and `toric_zero` of 3.1). An isogeny induces an
 isomorphism of the rational Tate modules `V_ℓ(A) ≅ V_ℓ(B)` even when `ℓ` divides its degree,
 inertia acts trivially on the torsion-free lattice `T_ℓ(A)` if and only if it does on `V_ℓ(A)`,
 and 5.1 applies; for a non-henselian `R` the abelian-scheme model descends from the henselisation
@@ -2615,11 +2736,11 @@ both sides.
 
 ### 5.3 Period rings and the `p`-adic comparison at the residue prime
 
-Let `K` be a finite extension of `ℚ_p`, and `K₀` its maximal unramified subfield.
-Use PadicPeriodRings §§4.1–4.3's topological period carriers, invariant functors,
+Let `K` be a p-adic field in the sense of PadicPeriodRings and `K₀=W(k)[1/p]`, with `k` its perfect residue field.
+Use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's topological period carriers, invariant functors,
 crystalline/semistable/de Rham predicates and canonical comparison maps.
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0's
-`finiteKPeriodComparison` identifies the finite-`K` crystalline/de Rham structures with
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 and R07.3.0’s
+`periodComparison` identifies the crystalline/de Rham structures with
 these same carriers, maps and predicates. Choose the logarithm branch in the shared
 `B_st → B_dR`; normalize monodromy by `ord_K(π) = 1`, so `N_K = e_K N_p` for
 `e_K = ord_K(p)` (Fontaine, Exposé III, §5.2.1, p. 158). Write `N = N_K` over `K`.
@@ -2628,7 +2749,7 @@ The filtration-index convention is `ℚ_p(1)` of weight `−1` and filtration ju
 R07.P7.1–R07.P7.5's labelled Sen weights use the opposite numeric sign, giving `+1` on
 `ℚ_p(1)`. Dualising negates either label.
 
-Import NoncommutativeAndEquivariantIwasawa §F.6's generic period-realization prefix
+Import NoncommutativeAndEquivariantIwasawa §F.6.4's generic period-realization prefix
 for finite-dimensional continuous `E`-representations `V` of `G_K`, finite `E/ℚ_p`,
 every prime `p`, and a finite Galois semistabilizing extension `F/K`. It supplies the
 actual invariant modules `D_st^F(V)`, their algebraic-unramified direct limit `D_pst(V)`,
@@ -2637,18 +2758,17 @@ nilpotent `N_p`, the admissible tensor/dual isomorphisms and filtered de Rham de
 extension and effective descent retain the coefficient action, scalar components,
 Frobenius, filtration and logarithm branch, and compose in towers.
 
-**Period-to-Weil–Deligne adapter.** Define `PadicWeilDeligneRealization` on this full
-domain as §F.6's realization followed by the transport `(r,N_p) ↦ (r,e_K N_p)`.
+**Period-to-Weil–Deligne adapter.** For finite residue field define `PadicWeilDeligneRealization` as §F.6.4’s realization followed by the transport `(r,N_p) ↦ (r,e_K N_p)`.
 The underlying Weil action and maps are those of the supplied functor; the output
 operator is `N_K = e_K N_p`. The additional comparisons are as follows.
 
 - Identify the supplied admissible invariant modules with the corresponding
   `FilteredPhiNModuleDD` objects, preserving `φ`, `N_p`, filtration, coefficient and
   semilinear descent actions. The tensor ordering agrees through tensor symmetry and
-  `finiteKPeriodComparison`; that comparison also identifies the crystalline/de Rham
+  `periodComparison`; that comparison also identifies the crystalline/de Rham
   predicates and canonical maps used by `RaynaudPeriodComparison` and `PadicComparison`.
-  Use PadicPeriodRings §4.3's semistable predicate. Prove that this identification
-  respects §F.6's supplied tensor, dual, twist and filtered descent maps.
+  Use PadicPeriodRings §7.3's semistable predicate. Prove that this identification
+  respects §F.6.4’s supplied tensor, dual, twist and filtered descent maps.
 - Identify the output with `FilteredPhiNModuleDD.weilDeligne` on those period modules,
   followed by the same transport of `N_p` to `N_K`. R07.4.27 states its interface for
   odd `p`; establish this identification on admissible period modules also at `p = 2`,
@@ -2657,12 +2777,12 @@ operator is `N_K = e_K N_p`. The additional comparisons are as follows.
   both recipes have `r(g) = g_D ∘ φ^{−a_K(g)}`, where
   `a_K(g) = [k_K:𝔽_p] α_K(g)` and `α_K(Φ_K) = 1` for arithmetic Frobenius.
   The comparison is the identity on the actual period-module component and uses
-  §F.6's coefficient extension and descent maps. Compare the resulting `(V,r,N_K)`
+  §F.6.4’s coefficient extension and descent maps. Compare the resulting `(V,r,N_K)`
   fields with ArithmeticGaloisRepresentations §2.4 and
   SmoothRepresentationsOfLocalGroups SR.5.2 before and after Frobenius semisimplification.
   The transported relation is `r(g) N_K r(g)⁻¹ = p^{a_K(g)} N_K`, giving the factor
   `q_K⁻¹` at geometric Frobenius.
-- Derive `restrict` from §F.6's restriction comparison and the normalization transport:
+- Derive `restrict` from §F.6.4’s restriction comparison and the normalization transport:
   for finite `L/K` it identifies the output for `V|G_L` with
   `(r|W_L, e(L/K) N_K)` on the common parameter field, since
   `e_L = e(L/K)e_K` and the supplied `N_p` is unchanged. Naturality, tensor/dual
@@ -2677,8 +2797,8 @@ pp. 167–170; Exposé VIII, §§1.3.5–1.3.7, pp. 329–330, §§2.3.2–2.3.7
 The semilinear cancellation formula is the one in
 FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4.27 (Savitt 2005, §2.2, Definition 2.7,
 p. 6); its use on actual period modules here covers finite `K/ℚ_p` and all primes.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 (generic period-realization prefix);
-PadicPeriodRings §§4.1–4.3;
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.4 (generic period-realization prefix);
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27;
 ArithmeticGaloisRepresentations §§2.4–2.5 (arithmetic adapters and local factors);
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`,
@@ -2705,7 +2825,7 @@ SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`,
   `φ⁻²` fails scalar linearity on `K₀`. The parameter still has rank `dim_E V`
   after selecting a scalar factor, rather than multiplying its rank by `[K₀:ℚ_p]`.
 
-**Full filtered Raynaud realization.** For semistable `A/K`, construct
+**Full filtered Raynaud realization.** For finite `K/ℚ_p` and semistable `A/K`, construct
 `RaynaudFilteredRealization` of the full `1`-motive `[Y → G]` from 3.14, independently of
 the tensor-invariant period functors. Start with split torus and lattice, then descend through
 a finite unramified splitting extension. Its cohomological carrier `H_Ray` is a `K₀`-vector
@@ -2791,7 +2911,7 @@ degree-one abelian/Raynaud targets here.
 - For dimension zero every term and map is zero; for a nonsplit torus the unramified
   descent retains its character action and the resulting Frobenius eigenvalues.
 
-**Geometric period comparison.** Construct `RaynaudPeriodComparison`: the geometric
+**Geometric period comparison.** For finite `K/ℚ_p` construct `RaynaudPeriodComparison`: the geometric
 period-integration pairing
 `T_p(A) × H¹_dR(A/K) → B_dR^+` induces a natural `G_K`-equivariant isomorphism
 `B_dR ⊗_K H¹_dR(A/K) ≅ B_dR ⊗_{ℚ_p} H¹_ét(A_K̄,ℚ_p)` and restricts to
@@ -2813,9 +2933,9 @@ rather than dimension equalities. Prove naturality under finite extensions with
 `N = e N_p` and the corresponding logarithm branch, and descend the split comparison
 and admissibility through a finite unramified splitting extension as in Fontaine Exposé
 III §1.8.6, p. 135. *Needs:* `RaynaudFilteredRealization`; the shared period core and
-PadicPeriodRings §§4.1–4.3's `B_st`, `D_st`, predicates and canonical comparison maps;
-FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0's `finiteKPeriodComparison`;
-NoncommutativeAndEquivariantIwasawa §F.6's admissible tensor/dual and filtered descent
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's `B_st`, `D_st`, predicates and canonical comparison maps;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0's `periodComparison`;
+NoncommutativeAndEquivariantIwasawa §F.6.4's admissible tensor/dual and filtered descent
 comparisons, transported through `PadicWeilDeligneRealization`;
 3.14's torsion and duality.
 
@@ -2834,9 +2954,10 @@ comparisons, transported through `PadicWeilDeligneRealization`;
 
 Construct `RaynaudFilteredRealization` and `RaynaudPeriodComparison` before
 `PadicComparison`; 6.10's trace and compatible-system exports and
-SelmerIwasawaCohomology §4.26 then consume that comparison. Potential semistability from
-3.10, the comparison over a semistable extension and §F.6's supplied de Rham descent give
-`AbelianVariety.deRham` for every `A`. Prove `PadicComparison`: if `A` has good reduction then `V_p(A)` is crystalline, and if `A` has
+SelmerIwasawaCohomology §4.26 then consume that comparison. For finite `K/ℚ_p`, potential semistability from
+3.10, the comparison over a semistable extension and §F.6.4’s supplied de Rham descent give
+`AbelianVariety.deRham` for every `A/K` on this domain. Prove `PadicComparison`: over a general p-adic
+field, good reduction implies that `V_p(A)` is crystalline. For finite `K/ℚ_p`, if `A` has
 semistable reduction then `V_p(A)` is semistable, with
 `D_st(V_p(A)) ≅ RaynaudFilteredRealization(A)^*` as filtered `(φ,N)` modules.
 This is the homological dual of the full cohomological realization of `[Y → G]` in
@@ -2865,9 +2986,9 @@ For the good abelian quotient `B`, retain the crystalline/de Rham bridge constru
 `RaynaudPeriodComparison`, including for ramified `K` and `p = 2`.
 *Needs:* 1.8, 1.10, 3.1, 3.10, 3.13, 3.14;
 `RaynaudFilteredRealization`, `RaynaudPeriodComparison`;
-PadicPeriodRings §§4.1–4.3 (period carriers, invariant functors and predicates);
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period carriers, invariant functors and predicates);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0;
-NoncommutativeAndEquivariantIwasawa §F.6 (admissible period-module comparisons and descent);
+NoncommutativeAndEquivariantIwasawa §F.6.4 (admissible period-module comparisons and descent);
 `PadicWeilDeligneRealization` (normalization and filtered-module identification);
 AbelianSchemesAndArithmeticModuli A4.2–A4.3;
 CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
@@ -3042,8 +3163,7 @@ conductor–discriminant theorem.
 
 ### 5.3e Ogg's formula and the conductor–discriminant theorem
 
-**Ogg's formula.** Prove that for `p ≥ 5`, `v(Δ_min) = f(E) + m − 1` (Darmon–Diamond–Taylor 2007,
-§2.2, Rem. 2.14, p. 58). Prove Saito's conductor–discriminant formula: for `R` a complete discrete
+**Ogg's formula.** Prove Saito's conductor–discriminant formula: for `R` a complete discrete
 valuation ring with perfect residue field of characteristic `p`, `C/K` smooth projective geometrically
 connected of genus `≥ 1` with minimal regular model `X/R`,
 `Art(X/R) := χ(X_K̄) − χ(X_k̄) − Sw(H¹_ét(C_K̄, ℚ_ℓ))` (`ℓ ≠ p`) and Deligne's discriminant `Δ_{X/R}`,
@@ -3229,7 +3349,7 @@ under the hypothesis; by the perfect pairing of 4.6 one may use `#Φ_A(k̄)` in 
 Layers 1, 3 and 4; ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
 §6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**;
 `AbelianSchemesAndArithmeticModuli:A3`, `A4.3`; EllipticCurves Layer 4;
-PadicPeriodRings §§4.1–4.3 (period rings, functors and predicates),
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period rings, functors and predicates),
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27,
 CrystallineCohomology CR.2.1, CR.2.3, CR.3.4 and
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`, for 5.3.
@@ -3388,7 +3508,7 @@ cotangent spaces multiplication by the nonzero integer `deg f` is invertible in 
 zero, and the lattices are torsion-free by 1.11. This is a formal consequence of those targets,
 not the general statement of Yuan–Zhang's specialised CM erratum (introduction, p. 1,
 Theorems 1–2, p. 2); that erratum supplies the warning against exactness of Néron models.
-*Needs:* 1.5, 1.11, 5.2; AbelianSchemesAndArithmeticModuli A3 (the isogeny identity).
+*Needs:* 1.5, 1.11, 5.2; AbelianSchemesAndArithmeticModuli §§A3.1 and A3.3 (the isogeny identity).
 
 **Checks.**
 
@@ -3731,7 +3851,8 @@ description at places of bad reduction through the strict `1`-motive, 5.3 at pla
 and the `ℓ`-independence of 5.6; the coefficient-prime trace comparison and
 Saito's base-change argument are built below. *Needs:* 3.10, 3.14, 5.3, 5.6;
 `AbelianSchemesAndArithmeticModuli:A4.4` (`exteriorCohomology`);
-ArithmeticGaloisRepresentations Layer 1 (character comparison) and Layer 2 (§2.4).
+ArithmeticGaloisRepresentations §§1.2, 1.7 and 1.8 (coefficient extension, semisimplification
+and the Brauer–Nesbitt character comparison) and ArithmeticGaloisRepresentations Layer 2 (§2.4).
 
 Prove `good_abelian_frobenius_polynomial` here for the
 good abelian quotient over the valuation ring of finite `K/ℚ_p`: consume its supplied
@@ -3937,14 +4058,14 @@ Let `K` be a function field of one variable over a perfect field `k`, `C` a smoo
 geometrically integral curve of genus `g > 1` over `K`, `J = Jac(C)`, `N ≥ 3` prime to `char K`
 (`N = 3` if `char K ≠ 3`, else `N = 4`), and `K' = K(J[N])`. Prove `YuanFullLevelExtension`:
 `J ×_K K'` is semistable at every valuation of `K'` trivial on `k` (3.12 at the valuations prime
-to `N`); `C ×_K K'` is semistable at those valuations by the curve–Jacobian criterion of
-StableReduction Layer 7. Here the residue fields at these places are finite over
-the perfect constant field. Deligne–Mumford, §2, Theorem 2.4, pp. 87–90, states the
-criterion with algebraically closed residue field; passage to a strict henselisation and
-descent of the stable model give this perfect-residue-field form; and `[K' : K] < N^{4g²}` because `Gal(K'/K)` injects into `GSp_{2g}(ℤ/N)`,
-whose order is less than `N^{4g²}` (Yuan, Lemma 4.9 and the full-level paragraph, p. 75,
-where `J` is the Jacobian of `C`). No height lower bound is asserted. *Needs:* 3.12;
-StableReduction Layer 7; `ArithmeticGaloisRepresentations:§§6.1–6.2`,
+to `N`); at those valuations `C ×_K K'` has nodal reduction (StableReduction Layer 7's
+`HasNodalReduction`), indeed a stable model, by the converse of the curve–Jacobian criterion
+3.9a, whose perfect-residue-field hypothesis holds because the residue fields at these places
+are finite over the perfect constant field `k`; and `[K' : K] < N^{4g²}` because `Gal(K'/K)`
+injects into `GSp_{2g}(ℤ/N)`, whose order is less than `N^{4g²}` (Yuan, Lemma 4.9 and the
+full-level paragraph, p. 75, where `J` is the Jacobian of `C`). No height lower bound is
+asserted. *Needs:* 3.9a, 3.12; StableReduction Layer 7 (`HasNodalReduction`);
+`ArithmeticGaloisRepresentations:§§6.1–6.2`,
 `AbelianSchemesAndArithmeticModuli:A3` (the Galois action on `J[N]` preserves the Weil pairing).
 
 **Checks.**
@@ -4013,8 +4134,6 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
 - **SelmerIwasawaCohomology** §4.26: `AbelianVariety.deRham`, `PadicComparison` and
   finite-extension descent from 5.3, and the Raynaud uniformisation of 3.13–3.14,
   for its elliptic tangent, exponential and Kummer comparison on the shared `D_dR`.
-- **StableReduction** Layer 7 (the curve–Jacobian criterion): local existence 1.7, the
-  semistable predicate 3.1 and the Picard–Néron comparison 3.9.
 - **NeronModelsAndSemistableAbelianVarieties Part II** and **JacobianChallenge Part II**: the
   component groups and configurations of Layer 2, the Picard theory of Layer 4 and the stable
   Picard scheme 4.13.
@@ -4026,6 +4145,9 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
   connected Néron torsors and localization (6.4b), isogenies and component defects (6.4c) and
   exact cotangents of semistable quotients (6.4d). Its Eisenstein-specific kernels, component maps,
   integral modular differential comparison and formal-immersion theorem remain with the consumer.
+- **LogicAndDefinabilityInNumberTheory** (Néron point counts of dual abelian varieties, its
+  §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
+  residue field 4.15.
 
 ## Provenance
 
@@ -4137,9 +4259,10 @@ The roadmap owns:
   Kodaira fibre configurations and geometric component groups by type;
 - the semistable reduction predicate and its invariance under isogeny and identity-model base
   change; the toric–finite filtration of the Tate module, Weil orthogonality, unipotence of
-  inertia, Grothendieck's monodromy criterion, semistable reduction after a finite separable
-  extension, and the full-level criterion; the Raynaud extension and the polarised rigid
-  uniformisation with its lattice and valuation pairing;
+  inertia, the curve–Jacobian criterion of Deligne–Mumford with the faithful action of
+  automorphisms of a stable curve on its `Pic⁰`, Grothendieck's monodromy criterion, semistable
+  reduction after a finite separable extension, and the full-level criterion; the Raynaud
+  extension and the polarised rigid uniformisation with its lattice and valuation pairing;
 - the degree-zero Picard scheme of a regular semistable curve over a discrete valuation ring,
   the normalisation sequence, the dual-multigraph adapters for the supplied integral cycle
   lattice and its identification with the toric characters, the Picard–Néron identity comparison,
@@ -4175,15 +4298,16 @@ It leaves to other roadmaps, and consumes from them:
   discriminant, the Tate module of an elliptic curve with its Galois action and Weil pairing,
   the three equation-level Néron–Ogg–Shafarevich statements, and the point count over finite
   fields. That roadmap excludes Néron models by design; this roadmap owns the comparisons.
-- **StableReduction** (Tau Ceti), Layers 0–7: models over a discrete valuation ring with
+- **StableReduction** (Tau Ceti), Layers 0–8: models over a discrete valuation ring with
   their generic-fibre markings (`TauCeti.Model`), nodes, normalisation and the dual graph with
   its Betti number, stable curves, blow-ups and intersection theory on arithmetic surfaces,
   regular and minimal models with their components and multiplicities, numerical types and the
-  numerical Picard group `TauCeti.NumericalType.Pic` with its degree map and torsion, semistable
-  reduction of curves and the curve–Jacobian criterion. Layer 5 supplies the minimal regular
-  model; `KodairaConfiguration` in 2.8 here identifies its fibre with the configuration
-  attached to EllipticCurves' `ReductionSymbol`. This roadmap also owns the smooth-locus
-  and component-group comparisons.
+  numerical Picard group `TauCeti.NumericalType.Pic` with its degree map and torsion, the
+  predicate `HasNodalReduction` with nodal reduction of curves after a finite separable
+  extension, and stabilization with the uniqueness of stable models. Layer 5 supplies the
+  minimal regular model; `KodairaConfiguration` in 2.8 here identifies its fibre with the
+  configuration attached to EllipticCurves' `ReductionSymbol`. This roadmap also owns the
+  smooth-locus and component-group comparisons.
 - **FreeGroupsAndLimitGroups**, §2.2a
   ([finite cycle spaces and independent cycles](../FreeGroupsAndLimitGroups/README.md#22a-finite-cycle-spaces-and-independent-cycles)):
   signed integral incidence and its kernel, binary cycles, spanning forests and their count,
@@ -4261,10 +4385,10 @@ It leaves to other roadmaps, and consumes from them:
   comparison to global decomposition groups. Sections G.1–G.3 supply scheme compactifications,
   Nagata existence and common refinements (`Compactification`, `nagataCompactification`,
   `compactificationCommonRefinement`) for separated finite-type morphisms over qcqs bases.
-- **PadicPeriodRings**, §§1–2 and 4.1–4.3: completed algebraic closure with Galois action,
+- **PadicPeriodRings**, §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: completed algebraic closure with Galois action,
   Tate fixed points/twists, topological `B_cris`, `B_dR`, `B_st`, their invariant functors,
   canonical comparison maps, regularity and crystalline/semistable/de Rham predicates.
-- **NoncommutativeAndEquivariantIwasawa**, §F.6, generic period-realization prefix:
+- **NoncommutativeAndEquivariantIwasawa**, §F.6.4, generic period-realization prefix:
   the potentially semistable period functor and Weil–Deligne realization on actual
   `B_st` invariants, for all finite `K/ℚ_p`, finite coefficient fields and every prime.
   It supplies nilpotent `N_p`, admissible tensor/dual comparisons, filtered de Rham
@@ -4272,7 +4396,7 @@ It leaves to other roadmaps, and consumes from them:
   Section 5.3 here transports its output by `N_K = e_K N_p` and compares it with the
   filtered-module realization and the geometric Raynaud and abelian realizations.
 - **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, §§R07.P2–R07.P5a and R07.3.0:
-  finite-`K` crystalline/de Rham structures and `finiteKPeriodComparison` with those
+  crystalline/de Rham structures and `periodComparison` with those
   foundational carriers, maps and predicates; §R07.4.27:
   `FilteredPhiNModuleDD` and `FilteredPhiNModuleDD.weilDeligne`, the arithmetic-normalized
   filtered-module construction with semilinear descent. Sections R07.P7.1–R07.P7.5 supply
@@ -4280,7 +4404,7 @@ It leaves to other roadmaps, and consumes from them:
   (`schematicClosure_flat`) is the flat schematic closure of a generic subgroup over a Dedekind
   base, whose argument 1.9a reuses for closed subschemes of an abelian scheme.
   Section 5.3 here owns `PadicWeilDeligneRealization`, the normalization transport of
-  NoncommutativeAndEquivariantIwasawa §F.6's generic realization and its identification
+  NoncommutativeAndEquivariantIwasawa §F.6.4's generic realization and its identification
   with this filtered-module construction, including at `p = 2`, and the geometric
   Raynaud realization and abelian-variety period comparison.
 - **InverseGaloisAndArithmeticFundamentalGroups**, §§IG.2.4, IG.2.6, IG.2.8: Hilbertian fields,
@@ -4434,7 +4558,7 @@ The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
 `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
-`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny.lean`, is the predicate that the underlying
+`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
 and 5.2 states `GoodIsogeny` for it.
 The model uniqueness and flat generic-fibre extensionality suppliers are in
@@ -4494,15 +4618,17 @@ nodes and branches, the dual graph with loops, valence and `b₁`. Layer 3: stab
 blow-ups, strict transforms, intersection multiplicities and the resolution of `xy = π^n`.
 Layer 5: regular and minimal proper models of a positive-genus curve, their uniqueness,
 components, multiplicities, `div(π) = Σ m_i C_i`, adjunction and the genus formula. Layer 6: `NumericalType`,
-its Picard group, degree map and torsion. Layer 7: semistable reduction of curves after a finite
-separable extension and the curve–Jacobian criterion with its residue-field hypotheses. All over
-an arbitrary discrete valuation ring unless stated.
+its Picard group, degree map and torsion. Layer 7: the predicate `HasNodalReduction` (a proper
+at-worst-nodal model) and nodal reduction of curves after a finite separable extension,
+simultaneously at every place of the integral closure. Layer 8: stabilization of nodal models of
+genus at least two, and existence and uniqueness up to unique isomorphism of the stable model over
+a discrete valuation ring. All over an arbitrary discrete valuation ring unless stated.
 
 ### From `TauCetiRoadmap.ProfiniteCohomology`
 
 Layer 8's low-degree cup uses
 `TauCeti.ContCohomology.explicitCup11 : H1 G M →+ H1 G N →+ H2 G P` in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product.lean`.
+`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product/Basic.lean`.
 The input is a `G`-equivariant biadditive coefficient pairing `M →+ N →+ P`, with
 discrete coefficients in the Galois application. Section 4.12 uses it with the
 Weil pairing on `J[2]` and the class of `W[2]`; the target is the comparison with
@@ -4644,18 +4770,18 @@ These are mathematical dependency targets. Only the declarations in the Mathlib 
 Tau Ceti contracts above are asserted to exist at the pins; a carrier required from
 another roadmap is specified in this README and is not a Lean import or declaration.
 
-PadicPeriodRings §§1–2 and 4.1–4.3 supplies the completed algebraic closure, continuous
+PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supplies the completed algebraic closure, continuous
 Galois action, topological period carriers, invariant functors, canonical comparison maps,
 fixed fields, regularity and admissibility predicates. Here `B_cris`, `B_dR`, `B_st`,
 `D_cris`, `D_dR` and `D_st` denote those carriers and functors. Consume
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0's
-`finiteKPeriodComparison` to identify the finite-`K` crystalline/de Rham carriers, maps
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 and R07.3.0’s
+`periodComparison` to identify the crystalline/de Rham carriers, maps
 and predicates with these foundational ones, preserving topology, Frobenius, filtration,
 variance and logarithmic embedding. Its §§R07.P7.1–R07.P7.5 supplies the finite-coefficient
 period and Sen interfaces. Its §R07.4.27 supplies `FilteredPhiNModuleDD.weilDeligne`, and
 its §R07.1.20 `schematicClosure_flat` the flatness of the schematic closure of a generic
 subgroup over a Dedekind base, the argument 1.9a restates for closed subschemes.
-NoncommutativeAndEquivariantIwasawa §F.6's generic period-realization prefix supplies
+NoncommutativeAndEquivariantIwasawa §F.6.4's generic period-realization prefix supplies
 `D_pst` and the all-prime potentially semistable Weil–Deligne functor with `N_p`,
 admissible tensor/dual isomorphisms, filtered de Rham Galois descent, nilpotence,
 extension comparisons and coefficient descent. Section 5.3's `PadicWeilDeligneRealization`
@@ -4778,6 +4904,9 @@ formulas are consumed from FreeGroupsAndLimitGroups §2.2a.
 - A. Werner, *On Grothendieck’s pairing of component groups in the semistable reduction case*,
   J. reine angew. Math. 486 (1997), 205–215: §§3–5, pp. 209–214, Proposition 5.1,
   pp. 213–214; [public scan](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0486/LOG_0012.pdf).
+- D. Lorenzini, *Torsion and Tamagawa numbers*, Annales de l'Institut Fourier 61 (2011),
+  1995–2037; [public text](https://aif.centre-mersenne.org/item/10.5802/aif.2664.pdf): the
+  paragraph before Proposition 4.3, p. 2032, for 4.15.
 - X. Yuan and S.-W. Zhang, *On the averaged Colmez conjecture*, Annals of Mathematics 187
   (2018), 533–638: §1.1 (p. 534), §2.3 (pp. 549–550); and their Erratum, Annals of Mathematics
   198 (2023), 867–878 (author version of 18 December 2022, pp. 1–2).
@@ -4805,7 +4934,10 @@ formulas are consumed from FreeGroupsAndLimitGroups §2.2a.
 - L. Illusie, *Grothendieck and vanishing cycles*, Annales de la Faculté des Sciences de
   Toulouse 30 (2021): Theorem 4.1 and footnote 12, p. 95; §4.3, pp. 97–98.
 - P. Deligne and D. Mumford, *The irreducibility of the space of curves of given genus*,
-  Publ. Math. IHÉS 36 (1969): §2, Theorem 2.4, pp. 87–90.
+  Publ. Math. IHÉS 36 (1969), 75–109;
+  [public text](https://www.numdam.org/item/PMIHES_1969__36__75_0.pdf): §1, Theorem 1.13 and
+  Lemmas 1.14–1.17, pp. 85–87; §2, standing hypotheses, p. 87, Proposition 2.3, pp. 88–89, and
+  Theorem 2.4 with its proof, pp. 89–92, for 3.9a.
 - J.-M. Fontaine, *Sur certains types de représentations p-adiques du groupe de Galois d'un corps
   local; construction d'un anneau de Barsotti–Tate*, Annals of Mathematics 115 (1982), 529–577;
   and *Le corps des périodes p-adiques*, Astérisque 223 (1994), 59–111;

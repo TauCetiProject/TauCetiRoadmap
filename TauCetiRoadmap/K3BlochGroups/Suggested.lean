@@ -63,17 +63,17 @@ theorem antisymSquare_diagonal_exact (A : Type*) [AddCommGroup A] :
 /-- The unreduced free symbol on a commutative ring: the basis vector of the unit when `x` is a
 unit, and zero otherwise. Over a field it is zero exactly at zero, and the raw symbol of one is
 still a free generator. -/
-noncomputable def preBlochRawSymbol {A : Type*} [CommRing A] (x : A) : FreeAbelianGroup Aˣ := by
+noncomputable def preBlochRawSymbol {A : Type*} [CommRing A] (x : A) : FreeAddCommGroup Aˣ := by
   classical
-  exact if h : IsUnit x then FreeAbelianGroup.of h.unit else 0
+  exact if h : IsUnit x then FreeAddCommGroup.of h.unit else 0
 
 /-- The pre-Bloch presentation of a commutative ring: kill the symbols of the units `u` with
 `1 - u` not a unit, and the five-term expressions at the admissible pairs, the pairs `x, y` with
 `x, 1 - x, y, 1 - y, x - y` units. Over a field the first family is the symbol of one and the
 second is Suslin's relation at `x ≠ y` in `F ∖ {0, 1}`. -/
 abbrev preBloch (A : Type*) [CommRing A] :=
-  (FreeAbelianGroup Aˣ) ⧸ AddSubgroup.closure
-    {r : FreeAbelianGroup Aˣ |
+  (FreeAddCommGroup Aˣ) ⧸ AddSubgroup.closure
+    {r : FreeAddCommGroup Aˣ |
       (∃ u : A, IsUnit u ∧ ¬ IsUnit (1 - u) ∧ r = preBlochRawSymbol u) ∨
       ∃ x y : A, IsUnit x ∧ IsUnit (1 - x) ∧ IsUnit y ∧ IsUnit (1 - y) ∧ IsUnit (x - y) ∧
         r = preBlochRawSymbol x - preBlochRawSymbol y +

@@ -100,11 +100,13 @@ targets of FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.23.
   base. On an elliptic curve with `L = O(0)` this sends `a` to `O([−a] − [0])`; under the
   identification of the dual by `a ↦ O([−a] − [0])` (positive self-duality) `φ_{O(d·0)} = [d]`.
   The graph bundle `(id, λ)^*P` has Mumford map `2λ`, not `λ`.
-  ModularCurves 2D instead uses `λ_E(a) = O([a] − [0])`. Our identification is
-  `ι_E = λ_E ∘ [−1]`. Thus the Poincaré bundle on `E × E` pulled back through `ι_E`
-  is the pullback through `λ_E` followed by `id × [−1]`. For a fixed intrinsic torsion
-  pairing, inversion in its dual argument inverts its value; A3.5–A3.7 retain this sign
-  when comparing with ModularCurves 2E's equation-normalized Weil pairing.
+  Write `λ_E^can = φ_{O(0)}` for this positive principal polarization. ModularCurves §2.4's
+  Picard identification `j_E(a)=O([a]−[0])` is its negative: `λ_E^can=j_E∘[−1]`.
+  This identity fixes the Picard maps. Normalize the single intrinsic duality pairing of A3.5
+  so that `e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)` exactly, where `e_n^E` is ModularCurves §2.5's
+  scheme pairing, compared with the existing `TauCeti.Isogeny.weilPairing` over separably closed fields with n invertible.
+  This is the standing normalization for all dimensions, Tate realizations and PEL levels;
+  the elliptic specialization uses the same arguments and positive polarization.
 - **Degrees and torsion.** The degree of an isogeny is the rank of the finite locally free
   morphism (Mathlib `Scheme.Hom.finrank`), which counts inseparable degree; a non-isogeny between
   varieties of equal dimension has degree `0`. `A[n]` is the scheme-theoretic kernel of `[n]`; a
@@ -170,6 +172,26 @@ Ceti abelian varieties with their homomorphisms, compatible with extension of fi
 abelian schemes are morphisms of `Over S` satisfying `IsMonHom`; by A1.2 a zero-preserving morphism
 is automatically one. *Needs:* Mathlib `GrpObj`, `IsProper`, `Smooth`, `GeometricallyConnected`,
 `GeometricallyIntegral`, `Over.pullback`, `Functor.grpObjObj`; Tau Ceti `AbelianVariety`.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.AbelianScheme`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toScheme`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.zeroSection`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.zeroSection_comp_toOver_hom`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.baseChange_toOver`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety_ofAbelianVariety`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety_toAbelianVariety`,
+`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.identity`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.isLocallyConstant_relativeDimension`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.relativeDimension_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.fieldEquivalence`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety_baseChange`,
+`TauCeti.AlgebraicGeometry.AbelianScheme.homEquivIsMonHom`.
 
 Use the following points API for every `G : Over S` with `GrpObj G`, over an arbitrary scheme
 `S`. Its `T`-points are exactly `T ⟶ G` in `Over S`, with Mathlib's `Hom.group`: the unit is
@@ -327,7 +349,14 @@ the content here is the arbitrary base. Translation by a nonzero section is not 
 on `S = Spec K[ε]` an infinitesimal translation of `E_S` is a morphism different from the zero map.
 `Suggested.lean` states (1) for zero-preserving maps to any separated group scheme as
 `AbelianScheme.isMonHom_of_zero_preserving`, (2) as
-`AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`. *Needs:* A0.1, A0.3; SchemeAndStackFoundations Layer 4 §4.1 (formal smoothness).
+`AbelianScheme.isCommMonObj` and (4) as `AbelianScheme.eq_of_restrict_nilpotent`.
+(2) is registered as the canonical commutativity instance for abelian schemes: statements about an abelian scheme `A`, including
+base change of `A` and of its endomorphism ring, take commutativity as the instance argument
+`[IsCommMonObj A.toOver]`, which this instance discharges, rather than as an explicit hypothesis. Examples are
+the base-change instance that makes `A_T` commutative when `A` is, `commGrpMk_baseChange_toOver`, `endBaseChange` and
+`endBaseChange_apply_asHom_hom_hom_hom`, all in the namespace `TauCeti.AlgebraicGeometry.AbelianScheme`, in
+[`TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean` at Tau Ceti commit 0c703d5](https://github.com/TauCetiProject/TauCeti/blob/0c703d54281890e99b303ac2f25914c965a19b0a/TauCeti/AlgebraicGeometry/AbelianScheme/BaseChange.lean).
+*Needs:* A0.1, A0.3; SchemeAndStackFoundations §4.1 (formal smoothness).
 
 ### A1.3 Invariant differentials
 
@@ -364,7 +393,8 @@ connected fibres. On points it is a direct summand of the fppf sheaf `Aⁿ`, pro
 assertion without changing its values by sheafification. (Conrad, *Gross–Zagier revisited*, §7,
 Theorem 7.2 and its proof, pp. 101–102, and Theorem 7.5, p. 103; Chai–Conrad–Oort, §1.7.4.)
 *Needs:* A0.1, A1.1–A1.2; finite projective modules and their splittings; Tau Ceti
-`GroupScheme/Kernel`; Mathlib's subcanonical fppf topology.
+`GroupScheme/Kernel`; Mathlib's subcanonical fppf topology; A1.9(1) and (4) for the ring
+`End_S(A)` and its action on points.
 
 **Checks.**
 
@@ -483,7 +513,7 @@ torsion included. The proof restricts `[n]^*L` (A1.5) to the kernel, where it is
 retained rigidification; the general bound avoids dividing by two in `Pic` (Xie–Yuan, Lemma 4.1(2)
 and its proof, p. 20). No reduced-points argument is used on `μ_p` or `α_p`. Here `A[n]` is the
 scheme-theoretic kernel of `[n]`, the fibre product of `[n]` with the zero section, which
-`TauCeti.GroupScheme.isPullback_kernel_scheme` identifies with Tau Ceti's kernel of a group-scheme
+`TauCeti.GroupScheme.isPullback_kernel_left` identifies with Tau Ceti's kernel of a group-scheme
 homomorphism; the statement does not need its finite flatness, which is A3.2, and it holds for
 every integer `n` (`A[0] = A` with exponent `0`, and `A[−n] = A[n]`). *Needs:* A1.5; Tau Ceti
 `GroupScheme/Kernel`.
@@ -581,6 +611,146 @@ valuative criterion and subcanonicity of the fpqc topology; Tau Ceti
   `[1 : 0 : −1]`. Its domain is dense in `X` but misses the fibre over `v`, so it is not `S`-rational
   and (1) does not apply.
 
+### A1.9 Additive Hom groups, endomorphism rings and ring actions
+
+Define AbelianScheme.homGroup. For abelian schemes `A, B` over any `S`, `Hom_S(A, B)` is the set
+of homomorphisms `A → B`, the morphisms of `Over S` satisfying `IsMonHom`. Tau Ceti makes the
+homomorphisms between commutative group objects an additive group:
+`CategoryTheory.CommGrp.instPreadditive` (in `TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp`)
+makes `CommGrp (Over S)` preadditive. The sum of `f` and `g` is their pointwise product
+`lift f g ≫ μ[B]` in the point group `A.toOver ⟶ B.toOver` of A0.1
+(`CategoryTheory.CommGrp.add_hom_hom_hom`), the zero is `toUnit A ≫ η[B]` and the negative is
+`f ≫ ι[B]`, so that `f + g` sends a `T`-point `x` to `f(x) + g(x)`; the endomorphisms form the
+ring `End` of a preadditive category, in which the integer `n` is multiplication by `n`
+(`CategoryTheory.CommGrp.intCast_hom_hom_hom`). These statements take commutativity as an
+`IsCommMonObj` instance, and Tau Ceti's category `AbelianScheme S` (namespace
+`TauCeti.AlgebraicGeometry.AbelianScheme`) carries no additive structure. The target is the
+transfer: with the commutativity instance of A1.2(2), `A ↦ CommGrp.mk A.toOver` identifies
+`Hom_S(A, B)` with the Hom group of `CommGrp (Over S)`, which makes `AbelianScheme S` preadditive
+for all abelian schemes, with no commutativity hypothesis. Prove:
+
+1. *Composition.* `(f + f′) ∘ h = f ∘ h + f′ ∘ h` for every `S`-morphism `h`, and
+   `u ∘ (f + f′) = u ∘ f + u ∘ f′` for every homomorphism `u`. Hence AbelianScheme.endRing:
+   `End_S(A)` is a ring with product `αβ = α ∘ β` and unit `id_A`, and abelian schemes over `S`
+   with their homomorphisms form an additive category, with zero object the identity scheme `S`
+   and biproduct `A ×_S B` (A1.1). Tau Ceti's `AbelianScheme.identityIsTerminal` and
+   `AbelianScheme.prod` give the terminal object and the binary products; that they are a zero
+   object and biproducts is part of this target.
+2. *Integers.* `[n]` is the image of `n` under the unique ring map `ℤ → End_S(A)`. It sends a
+   `T`-point `x` to `n x`; `[0] = 0`, `[1] = id_A`, `[−1]` is the inversion of `A`,
+   `[m + n] = [m] + [n]`, `[mn] = [m] ∘ [n]`, and `f ∘ [n]_A = [n]_B ∘ f` for every homomorphism
+   `f`. Over `Spec K` the field adapters of A0.1–A0.2 (Tau Ceti's
+   `AbelianScheme.fieldEquivalence`) identify `Hom_S(A, B)` with Tau Ceti's Hom group made
+   additive and `End_S(A)` with the ring `End A`, sending `[n]` to `mulBy A n`.
+   Torsion-freeness of `Hom_S(A, B)` is A3.4.
+3. *Base change.* For `b : T → S`, Tau Ceti's base-change functor
+   `AbelianScheme.baseChangeFunctor b : AbelianScheme S ⥤ AbelianScheme T` (in
+   `TauCeti.AlgebraicGeometry.AbelianScheme.Basic`) sends a homomorphism `f` to its pullback
+   `f_T` (`AbelianScheme.toOverHom_baseChangeFunctor_map`) and, being a functor, preserves
+   identities and composition. The target is that `f ↦ f_T` is a group homomorphism
+   `Hom_S(A, B) → Hom_T(A_T, B_T)`, so that `End_S(A) → End_T(A_T)` is a unital ring map sending
+   `[n]` to `[n]`. On endomorphisms this ring map is Tau Ceti's `AbelianScheme.endBaseChange`
+   (with `AbelianScheme.endBaseChange_apply_asHom_hom_hom_hom`), stated there under an
+   `IsCommMonObj` hypothesis that A1.2(2) discharges; additivity on Hom groups and `[n] ↦ [n]` are
+   `CategoryTheory.Functor.additive_mapCommGrp` and `CategoryTheory.Functor.mapCommGrp_map_intCast`
+   for the pullback functor on commutative group objects, and the target carries them through the
+   identification above to the maps of `baseChangeFunctor b`. Through the canonical isomorphisms
+   `A_S ≅ A` and `(A_T)_{T′} ≅ A_{T′}` of abelian schemes, which are part of this target,
+   `f ↦ f_T` is the identity for `b = id_S` and compatible with iterated base change. It is
+   injective whenever the image of `T → S` meets every connected component of `S`, in particular
+   when `T → S` is surjective (for instance faithfully flat) and when `S` is connected and `T` is
+   nonempty: if `f_T = 0`, then `f` vanishes on the geometric fibre of `A` at every geometric
+   point of `S` that factors through `T`, and A1.2(3) gives `f = 0`. Over a reduced base Tau Ceti
+   has the residue-fibre criterion `AbelianScheme.eq_of_baseChange_eq_on_connectedComponents`: two
+   homomorphisms are equal if their base changes to `Spec κ(t)` agree for one point `t` in each
+   connected component of `S`; and `AbelianScheme.injective_baseChange_map_of_field` makes base
+   change to a field-valued point of a preconnected reduced base injective. Applied to one point
+   of `T` over each connected component, the two give, with the comparison for iterated base
+   change, the injectivity over a reduced base. Along
+   a surjective `T → S` Tau Ceti proves it when the regular functions of `A` over the affine opens
+   of `S` come from `S` (`AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`, whose
+   hypothesis A0.3(1) supplies); the case of a nonsurjective `T → S` over a nonreduced base is the
+   content here. It need not be surjective.
+4. *Ring actions.* For an associative ring `O` with identity, an `O`-action on `A` is a unital
+   ring map `ι : O → End_S(A)`. It is the same datum as a left `O`-module structure on the
+   additive group `A(T)` for every `S`-scheme `T`, such that every restriction map is `O`-linear:
+   `ι` gives `a · x = ι(a) ∘ x`; conversely the natural additive endomorphism `x ↦ a · x` of the
+   point groups is a unique homomorphism `ι(a)` by `yonedaGrpFullyFaithful` (A0.1), and the module
+   axioms make `ι` a unital ring map; the two constructions are mutually inverse. An `O`-linear
+   homomorphism `u : (A, ι_A) → (B, ι_B)` satisfies `u ∘ ι_A(a) = ι_B(a) ∘ u` for every `a ∈ O`,
+   equivalently every `u(T)` is `O`-linear. These form a subgroup `Hom_O(A, B)` closed under
+   composition, `End_O(A)` is the commutant of `ι(O)` in `End_S(A)`, and for commutative `O`,
+   `Hom_O(A, B)` is an `O`-module by `a · u = ι_B(a) ∘ u = u ∘ ι_A(a)`. The product `A ×_S B`
+   carries the diagonal action. Base change gives the action `ι_T` on `A_T`, the composite of `ι`
+   with the ring map of (3); the comparison groupPointsBaseChange of A0.1 is `O`-linear, and
+   `O`-linear homomorphisms base change to `O`-linear homomorphisms. This is the ring and the
+   module structure on points that A1.3a uses.
+5. *Kernels of ideals.* For a left ideal `𝔞 ⊆ O`, `A[𝔞]` is the subfunctor
+   `T ↦ {x ∈ A(T) : a · x = 0 for all a ∈ 𝔞}`. It is represented by the closed subgroup scheme
+   `⋂_{a ∈ 𝔞} ker ι(a)`, cut out by the sum of the ideal sheaves of the scheme-theoretic kernels
+   (Tau Ceti `GroupScheme/Kernel`); if `a₁, …, a_r` generate `𝔞` as a left ideal, it is
+   `ker ι(a₁) ∩ ⋯ ∩ ker ι(a_r)`. Its formation commutes with base change, `𝔞 ⊆ 𝔟` gives
+   `A[𝔟] ⊆ A[𝔞]`, and `A[𝔞 + 𝔟] = A[𝔞] ∩ A[𝔟]`. If `𝔞` is two-sided, `A[𝔞]` is stable under
+   `ι(O)` and its point groups are `O/𝔞`-modules. For `n ∈ ℤ`, `A[nO] = A[n]`, the kernel of `[n]`
+   of A1.7, because `nO = On` and `ι(n) = [n]`; thus `A[0] = A`, and `A[O]` is the zero section.
+   If `𝔞` contains a nonzero integer `n`, then `A[𝔞] ⊆ A[n]`. Tau Ceti has the integer case:
+   `TauCeti.GroupScheme.torsion` (in `TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic`),
+   applied to `CommGrp.mk A.toOver`, is `A[n]`, the kernel of the integer `n` of the endomorphism
+   ring, and `TauCeti.GroupScheme.torsionBaseChangeIso` is its base change. The target is `A[𝔞]`
+   for every left ideal, with its comparison with `TauCeti.GroupScheme.torsion` for `𝔞 = nO`.
+6. *Differentials and Lie algebra.* A homomorphism `f : A → B` induces the `O_S`-linear map
+   `f^* : ω_B → ω_A` on the invariant differentials of A1.3 (pull back `Ω¹_{B/S}` along `f` and
+   restrict along `e_A`, using `f ∘ e_A = e_B`), and dually `Lie(f) : Lie(A/S) → Lie(B/S)`. Then
+   `id^* = id`, `(g ∘ f)^* = f^* ∘ g^*` and `(f + f′)^* = f^* + f′^*`: `Ω¹` of a fibre product is
+   the sum of the two pulled-back `Ω¹`, so `ω_{B ×_S B} = ω_B ⊕ ω_B`, and
+   `μ ∘ (id, 0) = μ ∘ (0, id) = id` forces `μ^*η = (η, η)`. These maps commute with the base-change
+   identifications of A1.3. Hence `Lie(A/S)` is a left and `ω_A` a right `End_S(A)`-module,
+   `O_S`-linearly, the duality `ω_A = Lie(A/S)^∨` satisfies `⟨f^*η, v⟩ = ⟨η, Lie(f)v⟩`, and `[n]`
+   acts on both by `n`. An `O`-action makes `Lie(A/S)` a left `O ⊗_ℤ O_S`-module and `ω_A` a right
+   `O`-module by `η · a = ι(a)^*η`, the convention of A4.7a; for commutative `O`, `ω_A` is an
+   `O ⊗_ℤ O_S`-module. Over `Spec K`, `Lie(f)` corresponds through the field adapters to Tau
+   Ceti's `AbelianVariety.tangentSpaceMap` on the Zariski tangent space at zero, which has the
+   identity and composition laws `AbelianVariety.tangentSpaceMap_id` and
+   `AbelianVariety.tangentSpaceMap_comp`; that comparison, additivity with the isomorphism
+   `Ω¹_{X ×_S Y/S} ≅ pr₁^*Ω¹_{X/S} ⊕ pr₂^*Ω¹_{Y/S}` for `S`-schemes `X, Y` on which its route above
+   rests, and the statements over a general base are part of this target.
+
+All of this follows from the definitions with A0.1–A0.3, A1.1–A1.3 and A1.7; no source is
+needed. The API is AbelianScheme.homGroup, AbelianScheme.endRing, AbelianScheme.mulBy_eq_intCast,
+AbelianScheme.homBaseChange (the maps of `AbelianScheme.baseChangeFunctor` as group
+homomorphisms; on endomorphisms Tau Ceti's `AbelianScheme.endBaseChange`) with
+homBaseChange_injective, AbelianScheme.RingAction with RingAction.equivPointModules and
+RingAction.baseChange, AbelianScheme.idealKernel with idealKernel_baseChange and
+idealKernel_intCast, and AbelianScheme.invariantDifferentialAction.
+
+*Needs:* A0.1, A0.2, A0.3, A1.1, A1.2, A1.3, A1.7; Mathlib `yonedaGrpFullyFaithful`; Tau Ceti
+`GroupScheme/Kernel`, `CategoryTheory.CommGrp.instPreadditive`, `AbelianScheme.baseChangeFunctor`,
+`AbelianScheme.endBaseChange`, `AbelianScheme.eq_of_baseChange_eq_on_connectedComponents`,
+`AbelianScheme.injective_baseChange_map_of_field`,
+`AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`, `AbelianScheme.identityIsTerminal`,
+`AbelianScheme.prod`, `AbelianScheme.fieldEquivalence`, `AbelianVariety.tangentSpaceMap`,
+`TauCeti.GroupScheme.torsion`, `TauCeti.GroupScheme.torsionBaseChangeIso`.
+
+**Checks.**
+
+- For the dimension-zero abelian scheme `S`, `End_S(S)` is the zero ring, every ring acts, and
+  `A[𝔞] = S` for every `𝔞`.
+- In this additive notation the Check of A3.2 reads `[m + n] = [m] + [n]`; the multiplicative Hom
+  group writes the same identity as a product.
+- For `S = Spec k ⊔ Spec k` and `A = E ⊔ E`, the endomorphism that is `0` on the first copy and
+  the identity on the second vanishes after base change to the first copy `T`, which misses a
+  component: the hypothesis of (3) cannot be dropped.
+- For `E : y² = x³ − x` over `ℚ`, `End_ℚ(E) = ℤ`, while over `ℚ(i)` the automorphism
+  `(x, y) ↦ (−x, iy)` appears: base change to a connected base is injective but not surjective.
+- For `E = ℂ/ℤ[i]` with `ℤ[i]` acting by multiplication, `E[(1 + i)](ℂ) = {0, (1 + i)/2}` has
+  order `2` and lies in `E[(2)](ℂ) = E[2](ℂ)` of order `4`; `i` acts on `Lie(E) = ℂ` by `i` and
+  pulls `dz` back to `i dz`.
+- For `O = M₂(ℤ)` acting on `E²` by matrices and the left ideal `𝔞 = O e₁₁`, `A[𝔞] = 0 × E`,
+  which `e₁₂ + e₂₁` moves to `E × 0`: a left ideal gives a subgroup scheme that need not be
+  `O`-stable.
+- Over a base of characteristic `p` with `g > 0`, `[p]^* = p = 0` on `ω_A` although `[p] ≠ 0`, so
+  the action on `ω_A` does not determine an endomorphism.
+
 ### Examples
 
 For `E/K` and `L = O(0)`: `[2]^*L ≅ L⁴` because `O(0)` is symmetric, while for the antisymmetric
@@ -620,8 +790,9 @@ base and give the reduction; checking the identity-component hypotheses of
 ComplexComparisonPartII C3.2f.2 `picardZeroCriterion`
 over a non-Noetherian base through noetherian approximation is part of this target. A nonreduced
 affine base and a disconnected base are both covered; nothing here says that an abelian scheme over
-an arbitrary base is projective. *Needs:* A0.3, A1.1; SchemeAndStackFoundations Layer 1
-§1.17 (`artinBootstrap`), §1.8 (`isAlgebraicSpace_pullback`); AlgebraicModuli §7.6.1 (`relativePicardSheaf`);
+an arbitrary base is projective. *Needs:* A0.3, A1.1; SchemeAndStackFoundations
+§1.14a (`artinBootstrap`), SchemeAndStackFoundations §1.8 (`isAlgebraicSpace_pullback`), SchemeAndStackFoundations
+§§1.9 and 1.13 (proper and group algebraic spaces); AlgebraicModuliForArithmeticGeometry §7.6.1 (`relativePicardSheaf`);
 ComplexComparisonPartII C3.2f.2 (`picardZeroCriterion`).
 
 **Checks.**
@@ -648,7 +819,7 @@ bundle gives a group isomorphism `κ_A : A ≅ A^∨∨`, natural in `A`, with `
 duality of products (`(A ×_S B)^∨ ≅ A^∨ ×_S B^∨`, with Poincaré bundle the tensor product of the
 two pullbacks); the field comparison (over `Spec K` this is the dual abelian variety of
 JacobianChallenge Layer E, with its Poincaré bundle rigidified along both zero sections); the elliptic comparison (for an elliptic curve it
-is ModularCurves 2D's Picard dual, with self-duality compared by `ι_E = λ_E ∘ [−1]`
+is ModularCurves §2.4's Picard dual, with self-duality compared by `λ_E^can = j_E ∘ [−1]`
 and Poincaré pullback transported by `id × [−1]`).
 
 Prove the comparison normalizedPoincare: two pairs `(B, Q)` of an abelian scheme and a doubly
@@ -659,7 +830,7 @@ the two factors the intrinsic Weil pairings of A3.5 are inverse to each other, n
 uses the twofold rigidified universal property, fibrewise biduality from Layer E extended by A1.2,
 and records the evaluation/Cartier sign for A3 (Faltings–Chai I.1, pp. 3–5; Conrad, *Polarizations*,
 §1, pp. 1–5, and §3, p. 8). A line bundle pulled back from the base is excluded by the two
-rigidifications. *Needs:* A0.2, A0.3, A1.2, A2.1; JacobianChallenge Layer E; ModularCurves 2D.
+rigidifications. *Needs:* A0.2, A0.3, A1.2, A2.1; JacobianChallenge Layer E; ModularCurves §2.4.
 
 **Checks.**
 
@@ -731,8 +902,8 @@ The family statements use coherent base change and the projection formula
 `χ = d` and `deg φ = d²`; for `d > 0`, it has `h⁰ = d`.
 On `E²` with the product of degrees `1` and `2`, `h⁰ = 2`, the top self-intersection is `4`, and
 `deg φ_L = 4`: `φ_L` is a polarization of degree `d = 2` in the sense of A2.5. *Needs:* A1.3, A1.5,
-A2.3; JacobianChallenge Layer E; SchemeAndStackFoundations Layer 5 §5.8 (`grothendieck_riemann_roch`),
-§5.2 (proper Chow pushforward and projection formula), §5.3 (`Chow.c1`);
+A2.3; JacobianChallenge Layer E; SchemeAndStackFoundations §5.8 (`grothendieck_riemann_roch`),
+SchemeAndStackFoundations §5.2 (proper Chow pushforward and projection formula), SchemeAndStackFoundations §5.3 (`Chow.c1`);
 AlgebraicModuli Layer 1; EnhancedDerivedSheaves E1.9 (`perfect_proper_pushforward`).
 
 **Checks.**
@@ -847,7 +1018,7 @@ dimension `d`, and ample line bundles `L₁, …, L_d` on `X`, the intersection 
 every curve is the limit of positive degrees of ample `ℚ`-classes is nef. The proof is by induction on
 `d`, cutting by an effective divisor of a power of `L_d` (Stacks, Lemma 33.45.9, tag 0BEV). This is
 the positivity input for A2.9 and for Rosati positivity in A6. *Needs:* SchemeAndStackFoundations
-Layer 5 §5.3 (`Chow.c1`), §5.6 (intersection products), §5.2 (proper pushforward).
+§5.3 (`Chow.c1`), SchemeAndStackFoundations §5.6 (intersection products), SchemeAndStackFoundations §5.2 (proper pushforward).
 
 ### A2.8 Projective presentations over normal bases
 
@@ -928,7 +1099,7 @@ principal. For a type-`(1, 2)` polarization of an abelian surface, `deg λ = 4` 
 
 ### Dependencies
 
-A0, A1; JacobianChallenge Layer E; ModularCurves 2D; AlgebraicModuli Layers 1 and 7;
+A0, A1; JacobianChallenge Layer E; ModularCurves §2.4; AlgebraicModuli Layers 1 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; ComplexComparisonPartII C3.2f.2.
 
 
@@ -958,7 +1129,7 @@ the field comparison (over `Spec K` it is equivalent to Tau Ceti's `IsIsogeny`, 
 surjective: surjectiveHom_flat below supplies flatness). The
 proof uses that a finite locally free surjection is an fppf cover; translation identifies
 `A ×_B A` with `A × ker f`. *Needs:* A0.1, A1.2; Tau Ceti `IsIsogeny`, `GroupScheme.IsIsogeny`, `GroupScheme/Kernel`
-; SchemeAndStackFoundations Layer 1.
+; SchemeAndStackFoundations §1.15 (torsors).
 
 **Checks.**
 
@@ -1036,7 +1207,8 @@ of the sheaf coequalizer (Faltings–Chai I.1.7–1.9, pp. 4–7). The API is Ab
 AbelianQuotient.kernel_rank (`ker q = H` and `rk q = rk H`). `Suggested.lean` states existence,
 the scheme-theoretic kernel, the rank and the universal property as
 `AbelianScheme.exists_abelianQuotient`. *Needs:* A2.1, A3.1;
-ModularCurves 0E; SchemeAndStackFoundations Layer 1 §§1.5–1.6 (quotient sheaves), §1.17 (`artinBootstrap`); AlgebraicModuli Layer 3
+ModularCurves 0E; SchemeAndStackFoundations §§1.5–1.6 (quotient sheaves), SchemeAndStackFoundations §§1.13 and 1.15
+(the induced group law and the `H`-torsor `q`), SchemeAndStackFoundations §1.14a (`artinBootstrap`); AlgebraicModuliForArithmeticGeometry §3.5
 (`ModuliDescent.finiteQuotientComparison`).
 
 **Checks.**
@@ -1078,13 +1250,36 @@ pairings of finite étale group schemes with target `μ_n`; for `n = p` in chara
 finite-flat pairing is kept although geometric points do not detect it. *Needs:* A2.2, A3.3;
 ModularCurves 0B; Tau Ceti `cartierDualBaseChangeIso` over affine bases.
 
-For elliptic curves compare the Cartier–Nishi construction and its evaluation convention with
-ModularCurves 2D–2E through dual_elliptic. For the same intrinsic pairing `e_n`, the two
-self-duality pullbacks satisfy `e_n(x, ι_E y) = e_n(x, λ_E y)^{-1}`. Carry this identity through
-the theta commutator comparison in A3.6 and the polarized pairing in A3.7, and through
-ModularCurves 2E's weilPairing_eq_equationLevel over fields with `n` invertible. The comparison
-retains the order of the Poincaré trivializations as well as the inversion of the dual argument.
-*Needs:* ModularCurves 2D–2E in addition to the inputs above.
+**Evaluation convention and elliptic compatibility.** In dualIsogenyCartierKernel,
+use the fibre-coordinate Cartier-dual isomorphism β:ker(f^∨)≅H^D: a descended
+rigidified bundle has functions F(v+x)=β([M])(x)F(v). Define the intrinsic
+Poincaré pairing by inverse evaluation, e_n^A(x,[M])=β([M])(x)⁻¹. Equivalently,
+for [M]=[O(D)] and a trivializing rational function g with div(g)=[n]^*D,
+
+```text
+e_n^A(x,[O(D)]) = g / τ_x^*g,
+F(v+x) = e_n^A(x,[M])⁻¹ F(v).
+```
+
+Prove independence of the trivialization, descent and compatibility with the
+biextension construction above. This fixes the order of the two trivializations
+before proving compatibility. For an elliptic scheme, ModularCurves §2.4's
+j_E(Q)=O([Q]−[0]) and λ_E^can=φ_(O(0))=j_E∘[−1] then give
+
+```text
+e_n^A(P,λ_E^can(Q)) = e_n^E(P,Q),
+e_n^A(P,j_E(Q)) = e_n^E(P,Q)⁻¹.
+```
+
+Prove these as group-scheme pairing identities, with arbitrary base change.
+On E[n]×Pic⁰(E)[n], e_n^A is the inverse of ModularCurves §2.5's
+Cartier–Nishi pairing, which uses τ_P^*g/g and the Picard identification j_E.
+Thus the two Picard maps j_E and λ_E^can and both evaluation formulas are specified.
+Compare with TauCeti.Isogeny.weilPairing over separably closed fields with n
+invertible. Keep usual evaluation biduality and verify inverse-under-factor-exchange
+for this defined pairing. The exchange law is Conrad, Polarizations §3, p.8;
+Remark 2.4 and Example 2.5, p.7, distinguish j_E from the positive polarization.
+*Needs:* A2.5 and ModularCurves §§2.4–2.5 in addition to the inputs above.
 
 ### A3.6 Theta groups and polarized descent
 
@@ -1099,7 +1294,7 @@ For a commutative group object `G` over `S` and a bimultiplicative morphism
   exactness, so lifts of sections of `G` exist locally on each test scheme.
 
 These predicates use the shared `Grp (Over S)` and sheaf carriers; for finite locally free
-groups they apply to ModularCurves 2E's `GroupSchemePairing`, without another finite-flat-group
+groups they apply to ModularCurves §2.5's `GroupSchemePairing`, without another finite-flat-group
 carrier. Prove stronglyAlternatingPairing_diagonal and diagonallyAlternatingPairing_skew:
 strong alternation implies diagonal alternation, which implies skew symmetry by expanding
 `e(x + y, x + y)`. Neither converse holds in general. Prove
@@ -1128,7 +1323,9 @@ bimultiplicative morphism of `S`-group functors. The extension `G(L)` itself wit
 that `e_L` is strongly alternating; its diagonal identity follows because a lift commutes with
 itself, over every test scheme, nonreduced characteristic-two bases included.
 For `n ≥ 1`, `A[n] ⊆ K(L^n)` and the commutator of `G(L^n)`
-restricted to `A[n]` is `(x, y) ↦ e_n(x, φ_L(y))` with `e_n` of A3.5. (3) If `L` is relatively
+restricted to `A[n]` is `(x,y)↦e_n^A(x,φ_L(y))⁻¹` with A3.5's elliptically normalized
+pairing. With the stated theta-group multiplication, scalar inclusion and commutator
+order, compute this inverse from the two trivializations. (3) If `L` is relatively
 ample, `K(L)` is finite locally free of rank `χ(L_s)²` over `s ∈ S` and `e_L` identifies `K(L)` with
 its Cartier dual. (4) The formation of `G(L)`, of `e_L` and of the descent in
 (5) commutes with arbitrary base change `T → S`. (5) For a finite locally free subgroup `H ⊆ K(L)`,
@@ -1142,7 +1339,7 @@ p. 25, for the relative theta group, its commutator and nondegeneracy, and I.1.6
 relatively ample `L`; Milne 2022,
 Theorem 13.3(a), p. 25, for the order `χ(L)²` of `K(L)`). The construction composes translated
 isomorphisms, identifies the scalar kernel through A0.3(1), identifies the commutator with the
-biextension of A2.3 restricted to `K(L) × K(L)` and, on `A[n]`, with the Poincaré pairing of A3.5
+biextension of A2.3 restricted to `K(L) × K(L)` and, on `A[n]`, with the inverse of the Poincaré pairing of A3.5
 through `φ_{L^n} = φ_L ∘ [n]`, reads perfection off the Cartier-dual kernel of the isogeny `φ_L`
 (A2.5, A3.5), and descends invertible sheaves along the `H`-torsor by EquivariantIntersectionTheory
 §1.4. The API is ThetaGroup.mk,
@@ -1153,8 +1350,8 @@ commutator),
 ThetaGroup.descend (a splitting over a finite locally free `H` gives the descended rigidified line
 bundle on `A/H` with its pullback identification) and ThetaGroup.baseChange (an isomorphism of
 central extensions preserving the scalar inclusion, commutator and witness). *Needs:* A0.3, A2.3,
-A2.4, A2.5, A3.3, A3.5; ModularCurves 2E (the shared finite-flat pairing carrier);
-SchemeAndStackFoundations Layer 1 (sheaves and torsors); EquivariantIntersectionTheory §§1.1,
+A2.4, A2.5, A3.3, A3.5; ModularCurves §2.5 (the shared finite-flat pairing carrier);
+SchemeAndStackFoundations §§1.1 and 1.15 (sheaves and torsors); EquivariantIntersectionTheory §§1.1,
 1.4 (linearized invertible sheaves and their descent).
 
 **Checks.**
@@ -1174,8 +1371,9 @@ SchemeAndStackFoundations Layer 1 (sheaves and torsors); EquivariantIntersection
   calculation after any fpqc base extension rules out a witness for the nontrivial `1 + xy`.
 - For `E` over an algebraically closed field of characteristic
   prime to `3`, let `L = O(0)`, `λ = φ_L`, and choose `P, Q ∈ E[3]` with
-  `e_3(P, λQ) = ζ₃` a primitive cube root. With the stated multiplication and scalar inclusion,
-  the commutator of lifts in `G(L³)` is `ζ₃`, whereas reversing the commutator gives `ζ₃^{-1} ≠ ζ₃`.
+  `e_3^E(P,Q)=e_3^A(P,λQ)=ζ₃` a primitive cube root. With the stated multiplication and scalar inclusion,
+  the commutator of lifts in `G(L³)` is `ζ₃⁻¹`; the reversed commutator is `ζ₃`.
+  This tests the theta convention independently of the canonical-polarization comparison.
   Evaluation at zero gives inverse frames, with scalar action `c`, compatibly with base change.
 - Over `S = Spec k[ε]/(ε²)` with `k` of characteristic `2`, the
   constant elliptic scheme `E_S` and `L = O(2·0)` rigidified along zero have `K(L) = E_S[2]`, finite
@@ -1191,17 +1389,20 @@ Prove polarizedWeilPairing. For a polarization `λ` and `n ≥ 1` put `e_{λ,n}(
 it is perfect iff `λ` restricts to an isomorphism on
 `A[n]`, equivalently iff `ker λ` has no `n`-primary part on any fibre, in particular when
 `gcd(n, deg λ) = 1`. For an isogeny `f`, `e_{f^∨μf, n}(x, y) = e_{μ,n}(fx, fy)`. The proof works fppf
-locally on `S` with a representative `L` of `λ` (A2.6), for which the extension `G(L^n)` restricted
-to `A[n]` has commutator `e_{λ,n}`. This local extension is retained as the fpqc-local witness
-of strong alternation; its diagonal identity and the pairing descend to `S`, without requiring a
+locally on `S` with a representative `L` of `λ` (A2.6). By A3.6 the restriction
+of `G(L^n)` to `A[n]` has commutator `e_{λ,n}⁻¹`. Push out its central `𝔾_m`
+along `z↦z⁻¹`; the resulting central extension has commutator `e_{λ,n}` and is
+the fpqc-local witness of strong alternation. Prove that inversion pushout inverts
+commutators and commutes with restriction and base change. This is a construction
+on central extensions, not a second Weil-pairing definition; its diagonal identity and the pairing descend to `S`, without requiring a
 global representative or a global extension. Export polarizedWeilPairing.stronglyAlternating
 with restriction and arbitrary-base-change compatibility. The proof reads perfection off
 Cartier duality composed with `λ[n]` prime by prime; pullback is naturality
 of the Poincaré bundle (Faltings–Chai I.1.6–1.8, pp. 4–5; Boxer–Calegari–Gee–Pilloni,
 Remark 10.3.2, p. 215). *Needs:* A2.5, A2.6, A3.5, A3.6.
-For elliptic curves the comparison with ModularCurves' equation-normalized pairing uses
-A3.5's inversion adapter, including its evaluation convention; the two self-duality
-pullbacks of a fixed intrinsic pairing are inverses.
+For elliptic curves require `e_{λ_E^can,n}=e_n^E` exactly, as group-scheme pairings,
+using A3.5's normalization. The API `polarizedWeilPairing` is the general pairing
+attached to λ; its elliptic specialization is e_n^E(P,Q), with the same arguments.
 
 **Checks.**
 
@@ -1211,8 +1412,6 @@ pullbacks of a fixed intrinsic pairing are inverses.
 - For a principal polarization of a supersingular elliptic curve in characteristic `2`,
   `E[2]` is connected of rank `4`; a local representative supplies the central extension witness,
   and a check on geometric points alone cannot supply it.
-- On `E/ℂ`, choose `x,y ∈ E[3]` with `e_3(x, λ_E y) = ζ₃`. Then
-  `e_3(x, ι_E y) = ζ₃^{-1} ≠ ζ₃`, detecting omission of the inversion adapter.
 
 ### A3.8 Full level structures
 
@@ -1226,8 +1425,8 @@ FullLevel.changeBasis (precomposition makes the étale sheaf of full level struc
 to `N`, the matrix of `e_{λ,N}` in the basis, a function to `μ_N`-valued alternating matrices) and
 FullLevel.levelFunctor (the torsor is a level functor in the sense of AlgebraicModuli
 `rigidLevelStructure`; its rigidity for `N ≥ 3` on polarized abelian schemes is the polarized
-automorphism theorem of A6). *Needs:* A3.2, A3.7; SchemeAndStackFoundations Layer 1 (torsors);
-AlgebraicModuli Layer 5 §5.2.
+automorphism theorem of A6). *Needs:* A3.2, A3.7; SchemeAndStackFoundations §1.15 (torsors);
+AlgebraicModuliForArithmeticGeometry §5.2.
 
 **Checks.**
 
@@ -1392,11 +1591,14 @@ varieties*, §1.2, pp. 3–4, for the complex case). The API is AbelianTate.mk; 
 AbelianTate.modPow (`T_ℓ A / ℓ^r ≅ A[ℓ^r]`, compatibly with transitions); AbelianTate.map
 (homomorphisms induce continuous `ℤ_ℓ`-linear maps, additively and compatibly with composition);
 AbelianTate.baseChange; AbelianTate.dualPairing (`T_ℓ(A^∨) ≅ Hom_{ℤ_ℓ}(T_ℓ A, ℤ_ℓ(1))` through the
-pairings `e_{ℓ^r}` of A3.5, with `ℤ_ℓ(1) = lim μ_{ℓ^r}`); AbelianTate.divisible_iff (a homomorphism
+pairings `e_{ℓ^r}^A` of A3.5, with `ℤ_ℓ(1) = lim μ_{ℓ^r}`);
+AbelianTate.polarizedPairing (compose with `T_ℓ λ`), with finite-level reductions
+exactly A3.7 and, for `λ_E^can`, exactly WeierstrassCurve.tateModuleWeilPairing and its reduction theorem proj_tateModuleWeilPairing,
+including its argument order and transition maps; AbelianTate.divisible_iff (a homomorphism
 `f` is divisible by `ℓ^r` in `Hom(A, B)` iff `T_ℓ f` is divisible by `ℓ^r`, the realization form of A3.4).
 `Suggested.lean` states the field-level rank theorem as `OverField.tateModule_rank`, on
 `OverField.tateModule` of the geometric point group `OverField.geometricPoints`.
-*Needs:* A3.2, A3.4, A3.5; Tau Ceti `TateModule`; SchemeAndStackFoundations Layer 1.
+*Needs:* A2.5 and A3.7; A3.2, A3.4, A3.5; Tau Ceti `TateModule`; SchemeAndStackFoundations Layer 1.
 
 **Checks.**
 
@@ -1438,7 +1640,7 @@ AbelianVectorExtension.baseChange, AbelianVectorExtension.invariantForms
 (`ω_{E(A)} ≅ H¹_dR(A/S)` with the Hodge sequence) and AbelianVectorExtension.ext (maps of extensions
 are determined by their maps on vector kernels and on `A`). *Needs:* A1.3, A2.2;
 AlgebraicVectorBundles L0B, L2B; EnhancedDerivedSheaves E1.9 (`perfect_proper_pushforward`);
-SchemeAndStackFoundations Layer 1, Layer 2 §2.6 (`qcoh_higherDirectImages`).
+SchemeAndStackFoundations §§1.1 and 1.15 (descent, vector torsors), SchemeAndStackFoundations §2.6 (`qcoh_higherDirectImages`).
 
 **Checks.**
 
@@ -1618,7 +1820,7 @@ level-one group; its construction uses A4.CR.7.2's deformation theory.
 - `(ℤ/p ⊕ ℤ/p²)_S` over a field is killed by `p²` but fails the level-two flatness condition:
   `ker[p]` has order `p²` and `im[p]` has order `p`.
 - For an elliptic curve `E/S`, `E[p^n]` has height two and rank `p^{2n}` and is the truncation
-  of A4.5's tower, with the Cartier duality of ModularCurves 2E.
+  of A4.5's tower, with the Cartier duality of ModularCurves §2.5.
 
 ### A4.6 The degree-one divided-power realization
 
@@ -1862,6 +2064,7 @@ Apply each additive realization to the split projector defining `B`. Covariant r
 give its tensor summand; contravariant ones give the Hom summand. This deduces the comparisons
 from Conrad, §7, the splitting proof of Theorem 7.2, pp. 101–102, and the realization theories of
 A1.3, A4.1–A4.3 and A4.CR.7.2 with their source locators. *Needs:* A1.3, A1.3a;
+A1.9(6) for the action on `Lie(A/S)`;
 A4.1–A4.3 for the Tate and de Rham comparisons; A4.5–A4.6 and A4.CR.7.2 for the crystalline
 comparison, with CrystallineCohomology CR.1 and CR.7.1 supplying its site and coefficient calculus.
 
@@ -1897,8 +2100,8 @@ algebraizes morphisms by formal full faithfulness, descends along the faithfully
 finite kernels as finite modules; the polarization is checked on the special fibre (Faltings–Chai I.3,
 pp. 14–15; Boxer–Calegari–Gee–Pilloni, proof of Lemma 9.3.4, p. 202, where effectivity is a separate
 step after Serre–Tate). Formal lifts of the Barsotti–Tate group alone do not give an abelian scheme
-without this step. *Needs:* A2.1, A2.6; SchemeAndStackFoundations Layer 4 §4.10 (`grothendieck_existence`, `algebraize_hom`);
-AlgebraicModuli Layer 7 (`properSpaceCompletionEquivalence`).
+without this step. *Needs:* A2.1, A2.6; SchemeAndStackFoundations §4.10 (`grothendieck_existence`, `algebraize_hom`);
+AlgebraicModuliForArithmeticGeometry §7.8 (`properSpaceCompletionEquivalence`).
 
 ### A4.9 The Serre–Tate equivalence with structures
 
@@ -2268,6 +2471,8 @@ ComplexComparisonPartII C−1.1–C−1.3, C1.9 (`properSchemeGagaPushforward`),
 C3.3, C5.1 (`properDeRhamBetti`), C5.2 (`relativeBettiLocalSystem`, `GaussManin`,
 `relativeDeRhamBetti`).
 
+
+
 **Checks.**
 
 - `E × (ℤ/2)` over a point is proper and smooth, and admits an ample pullback line bundle,
@@ -2275,6 +2480,32 @@ C3.3, C5.1 (`properDeRhamBetti`), C5.2 (`relativeBettiLocalSystem`, `GaussManin`
 - Constant periods on a manifold give the product family `T × (V/Λ)` with its zero section.
 - Integral changes of lattice basis give the same quotient family and satisfy the gluing cocycle;
   a period matrix with deficient real rank gives no compact fibre.
+
+### A5.6a Torsion-pairing comparison
+
+For the polarization λ represented by the Riemann
+form E of A5.2 on `V/Λ`, prove, for `x,y∈Λ` and `n≥1`,
+
+```text
+e_{λ,n}(x/n,y/n) = exp(2πi E(x,y)/n).
+```
+
+This compares A3.5–A3.7’s pairing with A5.3’s Appell–Humbert factors
+on A5.1’s lattice torsion.
+On `ℤ+τℤ`, E has `E(τ,1)=1`, so the standard frame `(τ/n,1/n)` has value ζ_n.
+In PEL notation `φ=2πi ψ` and `E=−ψ`, the formula is `exp(−φ(x,y)/n)`.
+The integral and rational Tate-module versions of this identity have the
+same sign, by passage to the compatible torsion limits of A4.1.
+
+**Check.** On E_τ=ℂ/(ℤ+τℤ), Im τ>0,
+e_(λ_E^can,3)(τ/3,1/3)=e_3^E(τ/3,1/3)=exp(2πi/3).
+
+*Needs:* A5.1 (AbelianLattice.tate), A5.2–A5.3, A3.5–A3.7 and A4.1.
+*Source:* The Poincaré divisor evaluation of A3.5, applied to the
+Appell–Humbert factors of automorphy in A5.3, gives the displayed exponential;
+Conrad, Polarizations §3, p.8, distinguishes evaluation orders. In genus one
+this agrees with ModularForms §10D's direct theta-product calculation.
+
 
 ### A5.7 Degree-one realization conventions
 
@@ -2386,7 +2617,7 @@ abelian variety has degree one. Define End.degRat, the extension to `End⁰(A)` 
 with `nq ∈ End A`, independent of `n` because `End A` is torsion-free (A3.4), and nonzero exactly on
 units of `End⁰(A)`. An endomorphism with finite kernel has a quasi-inverse through the quotient
 property (A3.3, A3.4). *Needs:* A3.1–A3.5; Mathlib `Scheme.Hom.finrank`; Tau Ceti `IsIsogeny`, `End`,
-`mulBy`; SchemeAndStackFoundations Layer 5 §5.2 (proper pushforward).
+`mulBy`; SchemeAndStackFoundations §5.2 (proper pushforward).
 
 **Checks.**
 
@@ -2491,7 +2722,7 @@ scaling all variables by an integer gives homogeneity; in dimension zero the fun
 `1` (Milne 2008, Proposition 10.13 and Lemma 10.12, p. 47). Integrality of coefficients is not inferred
 from integer values. For `End E = ℤ[i]`, `deg(a + bi) = a² + b²`; on `E × E`, `deg diag(a, b) = a²b²`.
 *Needs:* A1.5, A2.4, A6.1;
-SchemeAndStackFoundations Layer 5 §5.3 (`Chow.c1`), §5.6 (intersection products), §5.2 (proper pushforward).
+SchemeAndStackFoundations §5.3 (`Chow.c1`), SchemeAndStackFoundations §5.6 (intersection products), SchemeAndStackFoundations §5.2 (proper pushforward).
 
 ### A6.7 Hom is free of finite rank
 
@@ -3429,6 +3660,124 @@ L0C.
 - `λ_H` is not a chosen theta line bundle on `A` and descends without a theta
   characteristic.
 
+### A6.39 Powers of the Hodge line and their sections
+
+Define AbelianHodgeLine.pow A k for an abelian scheme `π : A → S` of relative dimension `g` and
+`k ∈ ℤ`, with `ω_A` and `λ_H = det ω_A` as in A1.3 and A6.38, as Tau Ceti's integer tensor power
+`InvertibleSheaf.tensorZPow` of `λ_H` (in `TauCeti.AlgebraicGeometry.LineBundle.Power`): for
+`k ≥ 0` the `k`-th tensor power, with `λ_H^{⊗0} = O_S`, and for `k < 0` the power
+`(λ_H^∨)^{⊗(−k)}` of the dual `InvertibleSheaf.dual`, `λ_H^∨ = Hom(λ_H, O_S)`. The dual is
+identified with `det Lie(A/S)` by the perfect pairing
+`(η₁ ∧ ⋯ ∧ η_g) ⊗ (v₁ ∧ ⋯ ∧ v_g) ↦ det(η_i(v_j))`. Its sections form the `H⁰(S, O_S)`-module
+`H⁰(S, λ_H^{⊗k})`, an invertible module when `S` is affine. For every line bundle `L` Tau Ceti
+also supplies the comparisons `InvertibleSheaf.tensorZPowAddIso`, `L^{⊗k} ⊗ L^{⊗l} ≅ L^{⊗(k+l)}`,
+and `InvertibleSheaf.pullbackTensorZPowIso`, `f^*(L^{⊗k}) ≅ (f^*L)^{⊗k}`, the latter with identity
+and composition laws for `k ≥ 0` only; the laws below that it does not state are targets. Prove:
+
+1. *Products.* The isomorphisms `InvertibleSheaf.tensorZPowAddIso`,
+   `λ_H^{⊗k} ⊗ λ_H^{⊗l} → λ_H^{⊗(k+l)}` for all `k, l ∈ ℤ`, which use the evaluation
+   `λ_H ⊗ λ_H^∨ → O_S` when the signs of `k` and `l` differ, are associative, commutative and
+   unital with unit `O_S`, for every line bundle in place of `λ_H`. The left unit law, that for
+   `k = 0` the isomorphism is the left unitor `O_S ⊗ λ_H^{⊗l} ≅ λ_H^{⊗l}`, is Tau Ceti's
+   `InvertibleSheaf.tensorZPowAddIso_zero_left`; the targets are the right unit law, associativity
+   and commutativity. Commutativity needs no sign, because the symmetry of `N ⊗ N` is the
+   identity for an invertible sheaf `N`. On sections they make `⊕_{k ∈ ℤ} H⁰(S, λ_H^{⊗k})` a
+   commutative `ℤ`-graded `H⁰(S, O_S)`-algebra. The product
+   isomorphism `λ_{A×B} ≅ λ_A ⊗ λ_B` of A6.38 gives `λ_{A×B}^{⊗k} ≅ λ_A^{⊗k} ⊗ λ_B^{⊗k}`,
+   compatibly with these products.
+2. *Base change of sections.* For `b : T → S`, `InvertibleSheaf.pullbackTensorZPowIso` followed
+   by the power (`InvertibleSheaf.tensorZPowMapIso`) of the comparison `b^*λ_{H,A} ≅ λ_{H,A_T}` of
+   A6.38 gives `b^*(λ_{H,A}^{⊗k}) ≅ λ_{H,A_T}^{⊗k}` and the map
+   `b^♯ : H⁰(S, λ_{H,A}^{⊗k}) → H⁰(T, λ_{H,A_T}^{⊗k})`, `s ↦ b^*s`. It is linear over
+   `H⁰(S, O_S) → H⁰(T, O_T)`, multiplicative and unital for the products of (1), the identity for
+   `b = id_S`, and `(b ∘ c)^♯ = c^♯ ∘ b^♯` for `c : T′ → T`, through the base-change cocycle of
+   A6.38 and, for `k < 0`, the identity and composition laws of
+   `InvertibleSheaf.pullbackTensorZPowIso`, which are part of this target.
+3. *Pullback along homomorphisms.* For a homomorphism `f : A → B` of abelian schemes of the same
+   relative dimension, `det(f^*) : λ_{H,B} → λ_{H,A}`, with `f^*` of A1.9(6) (Tau Ceti's determinant
+   functor `FiniteLocallyFreeSheaf.determinant` in rank `g` applied to `f^*`), and its tensor
+   powers give `f^* : λ_{H,B}^{⊗k} → λ_{H,A}^{⊗k}` for `k ≥ 0`, contravariantly functorial,
+   multiplicative and compatible with (2). For `k < 0` the map is defined, as the inverse
+   transpose, when `f^* : ω_B → ω_A` is an isomorphism, and the maps are then isomorphisms for
+   every `k`. This holds for isomorphisms, so `Aut_S(A)` acts on every `H⁰(S, λ_H^{⊗k})`, and for
+   isogenies whose degree is invertible on `S`. For the latter, work where the degree is a
+   constant `N`: the kernel of `f` is finite locally free of rank `N` (A3.1) inside the
+   commutative `A` (A1.2), so it is killed by `N` (Deligne's theorem, Tau Ceti's
+   `TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`); hence `[N]_A = h ∘ f` for a
+   homomorphism `h : B → A` (A3.1, A3.3), and `f^* ∘ h^* = [N]_A^* = N` on `ω_A` (A1.9) makes
+   `f^*` a surjection between locally free sheaves of the same rank, hence an isomorphism. The
+   multiplication `[n]` acts on `λ_H^{⊗k}` by `n^{gk}`, for `k < 0` when `n` is invertible on `S`.
+4. *Coefficients.* For an action of a commutative ring `O` (A1.9), `ω_A` is an
+   `O ⊗_ℤ O_S`-module. For orthogonal idempotents `e₁, …, e_m` with sum one in
+   `H⁰(S, O ⊗_ℤ O_S)`, `ω_A = e₁ω_A ⊕ ⋯ ⊕ e_mω_A` with finite locally free summands, whose ranks
+   `r_i = rk(e_iω_A)` are locally constant functions on `S`, and in this order
+   `λ_H ≅ det(e₁ω_A) ⊗ ⋯ ⊗ det(e_mω_A)` by the direct-sum compatibility of the determinant
+   (AlgebraicVectorBundles §3.2); exchanging the adjacent summands `e_iω_A` and `e_jω_A`
+   multiplies the comparison by the locally constant sign `(−1)^{r_i r_j}`. The ranks of the
+   summands depend on the action, not only on `O`.
+5. *Siegel factor.* For the Siegel family (A5.8) the transition factor of `λ_H^{⊗k}` in the frame
+   of A6.38 is `det(CΩ + D)^k`, for every `k ∈ ℤ`.
+
+These are elementary consequences of A1.3, A1.9 and A6.38 with the linear algebra of invertible
+sheaves; the isogeny case uses in addition A1.2, A3.1, A3.3 and Deligne's theorem. The API is
+AbelianHodgeLine.pow, AbelianHodgeLine.mul, AbelianHodgeLine.sectionBaseChange,
+AbelianHodgeLine.pullback, AbelianHodgeLine.pullback_isIso_of_degree_invertible and
+AbelianHodgeLine.coefficientSplitting.
+
+*Needs:* A1.2, A1.3, A1.9, A3.1, A3.3, A5.8, A6.38; AlgebraicVectorBundles §3.2; Tau Ceti
+`InvertibleSheaf.tensorZPow`, `InvertibleSheaf.dual`, `InvertibleSheaf.tensorZPowAddIso`,
+`InvertibleSheaf.tensorZPowAddIso_zero_left`, `InvertibleSheaf.tensorZPowMapIso`,
+`InvertibleSheaf.pullbackTensorZPowIso`, `FiniteLocallyFreeSheaf.determinant`,
+`TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`.
+
+**Checks.**
+
+- For `g = 0`, `λ_H = O_S`, every power is `O_S`, and the graded algebra of (1) is
+  `H⁰(S, O_S)[t, t^{-1}]` with `t = 1` in degree one.
+- `[−1]` acts on `λ_H^{⊗k}` by `(−1)^{gk}`: on an elliptic curve every section `s` of odd weight
+  `k` satisfies `[−1]^*s = −s`.
+- The automorphism of `E × E` exchanging the factors acts on `ω_{E×E} = ω_E ⊕ ω_E` by the swap,
+  of determinant `−1`, hence on `λ_H^{⊗k}` by `(−1)^k`; under `λ_{E×E} ≅ ω_E ⊗ ω_E` it is minus
+  the exchange of tensor factors.
+- For `E = ℂ/ℤ[i]` and `ℤ[i] ⊗ ℂ ≅ ℂ × ℂ`, the action by multiplication puts `ω_E` in the summand
+  where `i` acts by `i`, the conjugate action `a ↦ [ā]` in the other summand.
+- In characteristic `p` with `g > 0`, `[p]^*` is zero on `λ_H^{⊗k}` for `k > 0` and undefined for
+  `k < 0`, although `[p]` is an isogeny: the invertibility of the degree cannot be dropped.
+- For `n` invertible on `S`, `[n]^*` is multiplication by the unit `n^{gk}` on every
+  `H⁰(S, λ_H^{⊗k})`, `k ∈ ℤ`.
+
+### A6.40 Saturation of Hom under specialization
+
+Prove homSpecializationSaturation. Let `S` be a connected locally Noetherian scheme, `A, B` abelian
+schemes over `S`, `s̄` a geometric point of `S` and `n ≥ 1` an integer invertible on `S`. The injective
+restriction `Hom_S(A, B) → Hom(A_s̄, B_s̄)` of A6.25(1) has cokernel without `n`-torsion: if
+`φ : A_s̄ → B_s̄` is a homomorphism and `nφ` is the restriction of some `ψ ∈ Hom_S(A, B)`, then `ψ = nχ`
+for a unique `χ ∈ Hom_S(A, B)`, and `φ` is the restriction of `χ`. Restriction commutes with passage to
+`n`-torsion: the fibre of `ψ|_{A[n]}` at `s̄` is `ψ_s̄|_{A_s̄[n]}`, since the formation of `A[n]` commutes
+with base change (A3.2). Over a base of characteristic zero every `n` is invertible, so the cokernel is
+torsion-free; if `S` is moreover normal, it is integral, and A6.25(2) identifies `Hom_S(A, B)` with the
+Hom of the generic fibres, after spreading a homomorphism of generic fibres over a dense open by finite
+presentation, as in A1.8. The proof: `ψ_s̄ = nφ` kills `A_s̄[n]`. The group schemes `A[n]` and `B[n]` are finite étale over
+`S` (A3.2(1)), and the locus of `A[n]` on which `ψ|_{A[n]}` and `0` agree is open and closed, because
+their target `B[n]` is unramified and separated over `S`. Each connected component of `A[n]` is finite
+étale over the connected `S`, hence maps onto `S` and meets the fibre over `s̄`, where the two maps
+agree; so `ψ` kills `A[n]`, and `ψ = nχ` by A3.4. Then `n(φ − χ_s̄) = 0`, and `φ = χ_s̄` because
+`Hom(A_s̄, B_s̄)` is torsion-free (A3.4). *Needs:* A3.2, A3.4, A6.25.
+
+**Checks.**
+
+- For the Legendre family `y² = x(x − 1)(x − λ)` over `S = Spec ℚ[λ, 1/(λ(λ − 1))]` and `s̄` over
+  `λ = −1`, where the fibre `y² = x³ − x` has `End = ℤ[i]`: `End_S(E) = ℤ` because `j` is not
+  constant, and the cokernel `ℤ[i]/ℤ` is torsion-free though nonzero, so saturation does not assert
+  surjectivity.
+- The hypothesis that `n` is invertible cannot be dropped. Over a complete discrete valuation ring `R`
+  of characteristic zero with residue characteristic `p`, let `E` have supersingular reduction, let `C`
+  be a cyclic subgroup of order `p²` of the generic fibre (after a finite extension of `R`) and `E″` the
+  quotient of `E` by its closure (A3.3). The special fibre of that closure is a finite subgroup scheme
+  of order `p²` of the supersingular `E_s̄`, hence equals `E_s̄[p]`, so the special fibre of `ψ : E → E″`
+  is `p` times an isomorphism, while `ψ`, whose generic kernel `C` does not contain the generic `E[p]`,
+  is not divisible by `p`: the cokernel has `p`-torsion.
+
 ### Examples
 
 For an elliptic curve `E/𝔽_q` with `#E(𝔽_q) = q + 1 − a`: `deg π = q`, `deg(1 − π) = #E(𝔽_q)`, `P_π = X² − aX + q`,
@@ -3445,6 +3794,7 @@ A0–A5; Tau Ceti `AbelianVariety`, `End`, `IsIsogeny`, `prod`, `ClosedSubgroupS
 `leftComp`, `rightComp`; JacobianChallenge Layers D, E and F; AlgebraicModuli Layers 1–3, 5 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; StableReduction Layer 2; AlgebraicVectorBundles L0C; Mathlib polynomial, matrix,
 semisimplicity and `p`-adic libraries.
+A6.39 uses AlgebraicVectorBundles §3.2.
 
 
 ## Worked examples
@@ -3513,6 +3863,8 @@ semisimplicity and `p`-adic libraries.
   decomposition (A6.37); **NeronModelsAndSemistableAbelianVarieties** §1.8 uses the relative Weil
   extension theorem (A1.8), over a connected Dedekind base, to identify an abelian scheme with its
   marked Néron model. Its further relative Hom applications use A6.25.
+- **FaltingsFinitenessAndIsogenyTheoremsPartII** uses the saturation of Hom under specialization
+  (A6.40), with A6.25, for its endomorphism-preserving specialization over finitely generated fields.
 
 ## Scope and ownership
 
@@ -3553,6 +3905,9 @@ semisimplicity, coefficient Hom spaces and isogeny torsors, real isometries, loc
 categories, weak polarizations, torsor twists and their realizations, Weil restriction of abelian
 schemes and its Tate module, quadratic twists, curve-generated subvarieties, the
 Matsusaka–Morikawa endomorphism, the CM isotypic decomposition and the Hodge line bundle.
+Over a base: additive Hom groups, endomorphism rings and ring actions, with the kernels of ideals
+and the induced actions on invariant differentials and Lie algebras (A1.9); integral powers of the
+Hodge line with their section maps (A6.39).
 
 The abelian-specific prime-to-characteristic torsion (A3.2), integral Tate module (A4.1),
 algebraic characteristic polynomial and trace, and their Tate-module and finite-level comparisons
@@ -3640,7 +3995,7 @@ algebra. These targets use no cohomological trace formula. The abelian cohomolog
   (§7.8, `properSpaceCompletionEquivalence`).
 - *SchemeAndStackFoundations.* Layer 1: descent of modules (§1.1), algebraic spaces
   (§§1.3–1.4), quotient sheaves (§§1.5–1.6), fibre products (§1.8,
-  `isAlgebraicSpace_pullback`), torsors (§1.15) and Artin's bootstrap (§1.17,
+  `isAlgebraicSpace_pullback`), torsors (§1.15) and Artin's bootstrap (§1.14a,
   `artinBootstrap`). Layer 2: higher direct images on sites (§2.1) and quasi-coherent
   cohomology (§2.6, `qcoh_higherDirectImages`). Layer 3, §3.8: invariant differentials
   (`invariant_differentials`). Layer 4: thickenings and formal smoothness (§4.1), formal
@@ -3777,12 +4132,17 @@ its additional carriers are used in the README statements.
 
 ### From Tau Ceti (pinned)
 
+The relative carrier `TauCeti.AlgebraicGeometry.AbelianScheme` is in
+`TauCeti.AlgebraicGeometry.AbelianScheme.Basic`: a group object of `Over S` whose structure
+morphism is proper and smooth with geometrically connected fibres, with no commutativity in its
+data. The headlines of `Suggested.lean` about abelian schemes over a base are stated on it.
+
 The field carrier, additive endomorphism ring, multiplication and products are in
 `TauCeti.AlgebraicGeometry.AbelianVariety.Basic`, `.End.Basic`, `.Isogeny`,
 `.MorphismGroup` and `.Product`; the pointed-morphism comparison is in `.Hom.Rigidity`
 and the tangent-dimension comparison in `.TangentSpace`. Relative kernels use
 `TauCeti.GroupScheme.kernelBaseChangeSchemeIso` and
-`TauCeti.GroupScheme.isPullback_kernel_scheme` from
+`TauCeti.GroupScheme.isPullback_kernel_left` from
 `TauCeti.AlgebraicGeometry.GroupScheme.Kernel`, on `Grp (Over S)` over any scheme `S`. The affine-base
 isogeny predicate is in `TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic`.
 Rigidified line bundles and their classes are in
@@ -3798,10 +4158,10 @@ dualization and base change for a finite locally free commutative affine group s
 along any homomorphism of commutative rings. Cartier duality over an arbitrary scheme
 and its gluing are consumed from ModularCurves 0B.
 
-`TauCeti.Geometry.Hodge.WeightOne.RiemannForm` supplies `IsRiemannForm` and its
+`TauCeti.Geometry.Hodge.WeightOne.RiemannForm.Basic` supplies `IsRiemannForm` and its
 polarization comparison with a flat integral module, an actual complexification map
 `ιℂ : Λ →ₗ[ℤ] Vℂ`, and `IsBaseChange ℂ ιℂ`; freeness of the lattice ensures flatness.
-`TauCeti.Geometry.Hodge.WeightOne.Lattice` supplies `latticeHodgeStructure` and
+`TauCeti.Geometry.Hodge.WeightOne.Lattice.Basic` supplies `latticeHodgeStructure` and
 `latticeHodgeStructureEquiv`. The comparison fixes weight one and Weil operator `J`;
 A5.2 adds the geometric homological convention of weight `−1`. The field symplectic
 basis theorem is in `TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis` and assumes
@@ -3825,6 +4185,51 @@ commutes with base change. The Hodge library is consumed as stated: weight `n`
 Hodge structures on a lattice with complexification, their duals, and polarizations as integral
 forms satisfying the Hodge–Riemann relations.
 
+`CategoryTheory.CommGrp.instPreadditive` in `TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp`
+makes the commutative group objects of a braided cartesian monoidal category, such as `Over S`,
+a preadditive category, with the pointwise sum `CategoryTheory.CommGrp.add_hom_hom_hom`, integers
+acting as multiplication maps (`CategoryTheory.CommGrp.intCast_hom_hom_hom`), and additive induced
+functors (`CategoryTheory.Functor.additive_mapCommGrp`,
+`CategoryTheory.Functor.mapCommGrp_map_intCast`); commutativity is an `IsCommMonObj` instance. In
+the namespace `TauCeti.AlgebraicGeometry.AbelianScheme`, the base-change functor
+`AbelianScheme.baseChangeFunctor`, whose map on a homomorphism is its pullback
+(`AbelianScheme.toOverHom_baseChangeFunctor_map`), is in
+`TauCeti.AlgebraicGeometry.AbelianScheme.Basic`, the products and terminal object
+`AbelianScheme.prod` and `AbelianScheme.identityIsTerminal` in `.Product`, the field equivalence
+`AbelianScheme.fieldEquivalence` in `.AbelianVariety`, the ring map
+`AbelianScheme.endBaseChange` (for `A` with an `IsCommMonObj A.toOver` instance) in
+`.BaseChange`, the residue-fibre criterion over a reduced base
+(`AbelianScheme.eq_of_baseChange_eq_on_connectedComponents`: homomorphisms whose base changes to
+the residue field of one point in each connected component agree are equal) and injectivity of
+base change to a field-valued point of a preconnected reduced base
+(`AbelianScheme.injective_baseChange_map_of_field`) in `.Rigidity`, and injectivity of base
+change along a surjection when the regular functions of `A` come from the base
+(`AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`) in `.InfinitesimalRigidity`. The
+`n`-torsion `TauCeti.GroupScheme.torsion` of a commutative group object of `Over S`, the kernel
+of the integer `n` of its endomorphism ring, and its base-change isomorphism
+`TauCeti.GroupScheme.torsionBaseChangeIso` are in
+`TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic`. Over a field,
+`AbelianVariety.tangentSpaceMap` with `AbelianVariety.tangentSpaceMap_id` and
+`AbelianVariety.tangentSpaceMap_comp` is in
+`TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace`. A1.9 consumes these.
+
+For a line bundle `L` on a scheme, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow` is the
+integer tensor power, with negative powers taken of the internal-Hom dual `InvertibleSheaf.dual`
+(in `TauCeti.AlgebraicGeometry.LineBundle.Dual`), and `InvertibleSheaf.tensorZPowMapIso`,
+`InvertibleSheaf.tensorZPowAddIso` and `InvertibleSheaf.pullbackTensorZPowIso` are its transport
+along isomorphisms, the comparison `L^{⊗k} ⊗ L^{⊗l} ≅ L^{⊗(k+l)}` and the pullback comparison,
+all in `TauCeti.AlgebraicGeometry.LineBundle.Power`; of the unit, associativity and
+commutativity laws of the comparison only the left unit law
+`InvertibleSheaf.tensorZPowAddIso_zero_left` is stated there, and identity and composition
+laws of the pullback comparison are stated there for natural exponents only. The determinant
+functor `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinant`, in
+`TauCeti.AlgebraicGeometry.VectorBundle.Determinant.Basic`, takes a finite locally free sheaf of
+constant rank `r` to its `r`-th exterior power and a morphism of such sheaves to its `r`-th
+exterior power. Deligne's theorem `TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`, in
+`TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank`, says that a finite locally free subgroup
+scheme of constant rank `n` of a commutative group scheme over any base is killed by `n`. A6.39
+consumes these.
+
 ### From TauCetiRoadmap roadmaps
 
 Here `AlgebraicModuli` abbreviates the roadmap AlgebraicModuliForArithmeticGeometry.
@@ -3839,7 +4244,8 @@ Here `AlgebraicModuli` abbreviates the roadmap AlgebraicModuliForArithmeticGeome
   property (Layer F). For a singular curve one first normalizes
   and chooses a point of the normalization.
 - *ModularCurves 0B, 0E, 1C, 1D, 2A–2F, 7E, 7F*: as listed above; the elliptic Picard dual is compared
-  through the inversion adapter `ι_E = λ_E ∘ [−1]` of the Conventions.
+  through the Picard-map identity `λ_E^can=j_E∘[−1]` of the Conventions,
+  while the Weil-pairing comparison through `λ_E^can` is literal equality.
 - *AlgebraicVectorBundles L0B, L0C, L2A, L2B*: finite locally free sheaves with their operations and
   the vector group `V(F)`.
 - *StableReduction, Layer 2*: relative Gorenstein-curve duality supplies the relatively ample
@@ -3930,7 +4336,7 @@ itself a target here.
 SchemeAndStackFoundations §1.5 supplies the fppf quotient sheaf of any pre-relation
 and its universal property. Its §1.6 algebraic-space quotient theorem requires an
 étale equivalence relation. For non-étale finite flat kernels, A3.3 instead uses
-§1.17 `artinBootstrap`: an fppf sheaf with a cover by an algebraic space is algebraic
+§1.14a `artinBootstrap`: an fppf sheaf with a cover by an algebraic space is algebraic
 when that cover is representable by algebraic spaces, flat, locally of finite
 presentation and fppf locally surjective. The kernel pair `A ×_S H` proves these
 cover properties for `A → A/H`, using ModularCurves 0E's effective descent of finite

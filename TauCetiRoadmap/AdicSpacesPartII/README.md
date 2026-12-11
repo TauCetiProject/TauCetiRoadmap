@@ -3336,7 +3336,7 @@ adic spaces: for every adic space `X` and morphisms `a : X → Spa B`, `b : X �
 Huber94 §2, Prop. 2.1(i), p. 522, morphisms between affinoid adic spaces are continuous ring
 homomorphisms; Huber96 §1.2, Prop. 1.2.2 and proof part 1), p. 47, the adic case on affinoids).
 Sheafiness of `D` is an explicit hypothesis. R0 establishes it in the noetherian case
-using *completed-tensor-noetherian-stability*. PerfectoidSpaces P2 and P3.17a.3
+using *completed-tensor-noetherian-stability*. PerfectoidSpaces P2.15 and P3.17a.4
 apply this conditional fibre-product theorem after establishing sheafiness for their
 perfectoid and sousperfectoid inputs. Huber needs no sheafiness hypothesis
 only because of his standing convention (Huber96 §1.1, (1.1.1), p. 37): every f-adic ring is assumed
@@ -3569,6 +3569,35 @@ and smooth morphisms are stated with those notions (*proper-base-change*,
 `Algebra.FinitePresentation.quotient`, `Algebra.FinitePresentation.ker_fG_of_surjective`.
 Lean: `IsAdic.baseChange` (v, under the hypotheses of *fibre-products-existence*),
 `LocallyOfWeaklyFiniteType.baseChange` (ii); the identity base-change Check is an `example`.
+
+**The fibre of a morphism over a point (Huber (1.2.4)).** (*fibre-over-point*) Let `f : X → Y` be a
+morphism of adic spaces locally of weakly finite type and `y ∈ Y` arbitrary (analytic or not), with
+`κ(y) = (k(y)^∧, k(y)⁺^∧)` the completed residue affinoid field and `ι_y : Spa κ(y) → Y` the canonical
+morphism (Huber (1.1.8)). Prove that `ι_y` is adic, `Spa κ(y)` is covered by a stably sheafy affinoid
+(AdicSpaces layers 0.5 and 4.1: complete rank-one fields are strongly noetherian and stably sheafy;
+`k(y)` is discrete if `y` is not analytic), so the fibre
+`X_y := X ×_Y Spa κ(y)` exists (*fibre-products-existence* (b)); if `X = Spa(B, B⁺)`, `Y = Spa(A, A⁺)`
+with `(A, A⁺) → (B, B⁺)` topologically of finite type, `X_y = Spa(B ⊗̂_A κ(y))`
+(*affinoid-fibre-product*, *completed-tensor-noetherian-stability*). Let `G ⊆ Y` be the set of
+secondary generalizations of `y` (all generalizations of `y` when `y` is analytic). Then the
+projection `p : X_y → X` induces a homeomorphism from `|X_y|` onto the subspace `f⁻¹(G)` of `|X|`, and
+for every `z ∈ X_y` the image of `k(p(z))` is dense in `k(z)` (Huber96 §1.2, (1.2.4), pp. 49–50,
+Huber gives no proof in the book). For `f = id_Y`, `X_y = Spa κ(y)` maps homeomorphically
+onto `G`, the secondary generalizations of `y`; for the closed unit disc `D → Spa(K, K°)` and `y`
+the unique point, `X_y = D` and `G = {y}`. *Needs:* *fibre-products-existence*;
+*affinoid-fibre-product*; *completed-tensor-noetherian-stability*; *fibre-product-points*;
+*adic-morphism*; *finite-type-morphism-classes*; AdicSpaces layers 0.5 and 4.1.
+Lean: README target.
+
+`Affinoid.completedResidue` completes the residue field for the valuation uniformity at
+an analytic point and the discrete uniformity otherwise; its plus ring is the closure
+of the residue valuation ring. Its ring of definition is this same closure. Before completion,
+the ideal is generated in the residue valuation ring by the image of `A.basis.idealOfDefinition`;
+`PairOfDefinition.completion` extends it to the closure. This is zero at nonanalytic points
+and nonzero and proper at analytic points. A maximal ideal cannot serve uniformly here:
+for a nondiscrete rank-one valuation it need not be finitely generated.
+`Affinoid.toCompletedResidue` is the coefficient map followed by completion
+(Huber96, (1.1.8), (1.2.4); Wedhorn, Remark 6.8).
 
 ### R0.8 closed subspaces and the diagonal
 
@@ -5769,6 +5798,24 @@ Lean: `AdicSpace.Flat`; the identity, open-embedding, origin and squaring Checks
   B.4.6); this matches Mathlib's `AlgebraicGeometry.Flat`, which is also stalkwise flatness for
   schemes.
 
+**Flat locally quasi-finite morphisms stay flat after base change (Huber 1.6.4(ii)).**
+(*flat-quasi-finite-base-change*) Let `f : X → Y` be a locally quasi-finite morphism between
+analytic adic spaces which is flat (*flat-morphism*: every stalk map `O_{Y,f(x)} → O_{X,x}` is flat),
+with `Y` locally noetherian. Let `g : Y' → Y` be a morphism with `Y'` analytic and locally
+noetherian. These noetherian hypotheses use *locally-noetherian-adic-space*, matching Huber96's
+standing convention (1.1.1), p. 37. In particular, `Y'` has complete stably sheafy affinoid charts
+by `IsLocallyNoetherian.isStablySheafy`, so that `X' = X ×_Y Y'` exists
+(*fibre-products-existence* (b)); `g` is adic since `Y` is analytic.
+Prove `AdicSpace.Flat.baseChange`: the projection `f' : X' → Y'` is flat (Huber96 §1.6,
+Lemma 1.6.4(ii) and proof, p. 78). Étale morphisms of analytic adic spaces with locally
+noetherian target (flat and locally quasi-finite by *etale-flat-unramified* and
+*unramified-locally-quasi-finite*) stay flat after base change to an analytic locally
+noetherian space; this is
+the input of the (b) ⇒ (a) step of *etale-flat-unramified*. *Needs:* *flat-morphism*;
+*quasi-finite-morphism*; *quasi-finite-stalk-criterion*; *fibre-products-existence*;
+*affinoid-fibre-product*; *locally-noetherian-adic-space*; Mathlib `Module.Flat`.
+Lean: README target.
+
 **Unramified morphism of adic spaces.** (*unramified-morphism*) A morphism `f : X → Y` of adic
 spaces is *unramified* if it is locally of finite type (*finite-type-morphism-classes*) and for every
 complete Huber pair `A`, every closed ideal `I ⊆ A` with `I² = 0` and every morphism `Spa A → Y`, the
@@ -6098,32 +6145,7 @@ smooth over `Spa(K, K°)`, and so is `D`. *Needs:* *unramified-morphism*; *smoot
 *locally-finite-presentation*.
 Lean: README target.
 
-**Unramified morphisms are locally quasi-finite (Huber 1.7.4).**
-(*unramified-locally-quasi-finite*) Prove that every unramified morphism `f : X → Y` of locally
-Huber-standard adic spaces (*locally-huber-standard*) is locally quasi-finite
-(*quasi-finite-morphism*); in particular étale morphisms are locally quasi-finite
-(Huber96 §1.7, Cor. 1.7.4, p. 86, with Huber's proof — 1.6.8 plus the algebraic model 1.7.3(iii),
-the standard étale presentation of Huber96 §1.7, Prop. 1.7.1, p. 80, producing the algebraic model
-through 1.7.2–1.7.3). Assuming `2 ∈ K^×`, the squaring map restricted to `{|T| = 1}` is finite
-étale with fibres of cardinality at most `2`, the `n = 2` case of the annulus Check of
-*differentials-unramified-smooth-etale*. *Needs:* *infinitesimal-criteria*; *etale-local-structure*; *quasi-finite-morphism*;
-*unramified-morphism*; *closed-adic-subspaces-and-embeddings*; *fibre-products-existence*;
-*etale-algebraic-model*; *etale-presentation-perturbation*.
-
-**Checks.**
-
-- *Computation.* If `2 ∈ K^×`, put `A = K⟨S,S⁻¹⟩`, `B = K⟨T,T⁻¹⟩` and `S ↦ T²`, with
-  their usual integral plus rings. The basis `1,T` makes `B` finite free of rank two over `A`,
-  and the Jacobian `2T` is a unit, so the annulus map is finite étale and locally quasi-finite.
-- *Boundary.* The same map over `ℚ₂` is finite étale: invertibility of `2` in the field is
-  sufficient even though its residue characteristic is two.
-- *Non-example.* Over `K = 𝔽₂((u))`, the same annulus map has
-  `Ωᶜ_{B/A} = B·dT ≠ 0`, so it is neither unramified nor étale. In the complete square-zero
-  extension `B[ε]/(ε²)` the continuous pair maps `T ↦ T` and `T ↦ T + ε` agree over `A`
-  and modulo `ε` but are distinct; both coordinates remain invertible. This is the annulus
-  specialization of the characteristic-`p` Frobenius Check of *differentials-unramified-smooth-etale*.
-
-Lean: README target.
+That unramified morphisms are locally quasi-finite is R0.17's *unramified-locally-quasi-finite*.
 
 **Characterisations of unramified morphisms (Huber 1.6.8).** (*infinitesimal-criteria*) Let
 `f : X → Y` be a morphism of locally Huber-standard adic spaces (continuous differentials and closedness
@@ -6250,62 +6272,7 @@ existence of a `C`-linear left inverse after shrinking around `x`.
 
 Lean: README target.
 
-**Base change of unramified, smooth and étale morphisms.** (*smooth-etale-base-change*) Let
-`f : X → S` and `g : Y → S` be morphisms of adic spaces, `g` not necessarily adic, with `X`, `S`,
-`Y` and `X ×_S Y` locally Huber-standard. The fibre product exists by
-*fibre-products-existence*, case (a) (`f` is locally of finite type, and `Y`, being locally
-noetherian, is covered by open affinoids `Spa(B, B⁺)` with `B` complete and stably sheafy), and the
-class on `S` gives the finite-relation condition of clause (iv) of *base-change-stability*, so local
-finite presentation passes to the projection. Let `Z = X ×_S Y` with projections
-`p : Z → X` and `q : Z → Y`. Prove that if `f` is unramified (*unramified-morphism*), resp. smooth
-(*smooth-morphism*), resp. étale (*differentials-unramified-smooth-etale*), then `q` is unramified,
-resp. smooth, resp. étale, of the same relative dimension. The unramified assertion needs neither
-the standing class nor analyticity. A pullback square alone does not suffice: over a base of
-noetherian type outside the class even an adic base change of an étale map can fail to be étale
-(*etale-standing-class-control*). For `X`, `Y` and `S` locally Huber-standard, finite generation of chart kernels gives the
-alternative of clause (iv) that needs no analyticity; the relative-dimension statement asserts that if `f` is smooth of
-relative dimension `n` at `p(z)`, then `q` is smooth of relative dimension `n` at `z`, with
-affinoid-locally `Ωᶜ_{Z/Y} ≅ O_Z ⊗ Ωᶜ_{X/S}`
-(*continuous-differentials*) (Huber96 §1.6, Def. 1.6.5, p. 78, the lifting conditions whose
-stability under base change is asserted; Huber96 §1.6, Prop. 1.6.7(iv), p. 79, the statement, for
-base change along an arbitrary morphism with the fibre product existing by his Prop. 1.2.2(a),
-which Huber proves only by "can be proved similarly as for schemes"; KL15 §8.2, Def. 8.2.16 and
-Lem. 8.2.17(c), p. 162, stability of Kedlaya–Liu's étale morphisms — locally an open immersion
-followed by a finite étale morphism followed by an open immersion — under fibre products, which for
-locally Huber-standard analytic adic spaces are Huber's étale morphisms by AdicEtaleGeometry layer A1
-(*etale-morphisms-local-description-and-comparison*, from Huber's Lemma 2.2.8,
-*etale-local-open-finite-etale-factorisation*); DLLZ-A §3.3, Rem. 3.3.12(1), p. 37, the
-infinitesimal lifting conditions for trivial log structures are stable under base change whenever
-the fibre product is defined; Huber94 §2, Prop. 2.1(i), p. 522, morphisms from `Spa` of a complete
-pair into an affinoid are continuous ring homomorphisms; Wedhorn §8.1, Prop. 8.19, p. 79, the same
-bijection in the category of pre-adic spaces, where `Spa B` need not be sheafy, which covers
-Huber's test objects; Stacks Tag 02GO (Lem. 29.37.4), Tag 01VB (Lem. 29.35.5) and Tag 02GA
-(Lem. 29.36.5), the scheme models of the étale, smooth and unramified cases). Every unramified,
-smooth or étale morphism is locally of finite type, so the fibre product exists for every such
-`g`. The lifting conditions are Huber's (Def. 1.6.5) with the test objects of this layer: `Spa T`
-for complete Huber pairs `(T, T⁺)`, not necessarily sheafy, and closed ideals `I ⊆ T` with
-`I² = 0`. Flatness is not part of this lemma: base change of flat morphisms is stated only for
-locally quasi-finite ones (*flat-morphism*; Huber96 §1.6, 1.6.4(ii)), and étale morphisms of
-analytic adic spaces are flat by *etale-flat-unramified*. For a complete extension `L/K` of
-nonarchimedean fields, the base change of the étale Kummer map on the unit annulus
-`Spa(K⟨T^{±1}⟩) → Spa(K⟨S^{±1}⟩)`, `S ↦ Tⁿ` (`n ∈ K^×`), along `Spa(L, L°) → Spa(K, K°)` is the
-Kummer map on the unit annulus over `L`, again étale; the relative polydisc
-`Spa A⟨X₁,…,Xₙ⟩ → Spa A` pulled back along an adic `Spa B → Spa A` is `Spa B⟨X₁,…,Xₙ⟩ → Spa B`,
-smooth, of relative dimension `n` when `B` is in Huber's standing class (*restricted-power-series-smooth*);
-and for non-adic `g`, the open embedding `Spa(ℚ_p, ℤ_p) → Spa(ℤ_p, ℤ_p)`, which is étale, pulled
-back along `Spa(ℤ_p⟦T⟧, ℤ_p⟦T⟧) → Spa(ℤ_p, ℤ_p)` is the open embedding of the open unit disc over
-`ℚ_p` (the locus `{|p| ≠ 0}` of `Spa ℤ_p⟦T⟧`, a proper open subset of its analytic locus, which
-also contains the points with `|p| = 0 ≠ |T|`), étale and not quasi-compact
-(*base-change-stability*), all four spaces being locally Huber-standard. *Needs:*
-*unramified-morphism*; *smooth-morphism*; *differentials-unramified-smooth-etale*;
-*base-change-stability*; *fibre-products-existence*; *affinoid-fibre-product*;
-*fibre-product-along-finite-type*; *completed-tensor-product-universal-property*;
-*continuous-differentials*; *smooth-differentials-locally-free*; *restricted-power-series-smooth*;
-*etale-local-open-finite-etale-factorisation*; *flat-morphism*; *etale-flat-unramified*;
-*locally-huber-standard*; Tau Ceti
-`Huber.Pair.quotient`, `Huber.restrictedMvPowerSeriesCompletion`, `Huber.weightedRestrictedSubring`.
-Lean: étale case `Etale.baseChange`, with all four spaces locally Huber-standard; the existence of
-the square under these hypotheses is an `example` derived from `hasPullback_of_finiteType`.
+The base change of unramified, smooth and étale morphisms is R0.17's *smooth-etale-base-change*.
 
 *Checks for the three affinoid infinitesimal lifting predicates:*
 - *Degenerate.* The identity pair map satisfies
@@ -6662,6 +6629,33 @@ with `R⁺` its `p`-adic completion. *Needs:* *etale-local-structure*;
 `Algebra.Etale` (with its standard smooth characterisation), `Algebra.SubmersivePresentation`.
 Lean: README target.
 
+**Unramified morphisms are locally quasi-finite (Huber 1.7.4).**
+(*unramified-locally-quasi-finite*) Prove that every unramified morphism `f : X → Y` of locally
+Huber-standard adic spaces (*locally-huber-standard*) is locally quasi-finite
+(*quasi-finite-morphism*); in particular étale morphisms are locally quasi-finite
+(Huber96 §1.7, Cor. 1.7.4, p. 86, with Huber's proof — 1.6.8 plus the algebraic model 1.7.3(iii),
+the standard étale presentation of Huber96 §1.7, Prop. 1.7.1, p. 80, producing the algebraic model
+through 1.7.2–1.7.3). Assuming `2 ∈ K^×`, the squaring map restricted to `{|T| = 1}` is finite
+étale with fibres of cardinality at most `2`, the `n = 2` case of the annulus Check of
+*differentials-unramified-smooth-etale*. *Needs:* *infinitesimal-criteria*; *etale-local-structure*; *quasi-finite-morphism*;
+*unramified-morphism*; *closed-adic-subspaces-and-embeddings*; *fibre-products-existence*;
+*etale-algebraic-model*; *etale-presentation-perturbation*.
+
+**Checks.**
+
+- *Computation.* If `2 ∈ K^×`, put `A = K⟨S,S⁻¹⟩`, `B = K⟨T,T⁻¹⟩` and `S ↦ T²`, with
+  their usual integral plus rings. The basis `1,T` makes `B` finite free of rank two over `A`,
+  and the Jacobian `2T` is a unit, so the annulus map is finite étale and locally quasi-finite.
+- *Boundary.* The same map over `ℚ₂` is finite étale: invertibility of `2` in the field is
+  sufficient even though its residue characteristic is two.
+- *Non-example.* Over `K = 𝔽₂((u))`, the same annulus map has
+  `Ωᶜ_{B/A} = B·dT ≠ 0`, so it is neither unramified nor étale. In the complete square-zero
+  extension `B[ε]/(ε²)` the continuous pair maps `T ↦ T` and `T ↦ T + ε` agree over `A`
+  and modulo `ε` but are distinct; both coordinates remain invertible. This is the annulus
+  specialization of the characteristic-`p` Frobenius Check of *differentials-unramified-smooth-etale*.
+
+Lean: README target.
+
 **Smooth morphisms are locally étale over relative polydiscs (Huber 1.6.10).**
 (*smooth-local-structure*) Let `(A, A⁺)` be a Huber pair whose completion is in Huber's standing
 class, discrete rings included (continuous differentials, *smooth-differentials-locally-free*), and
@@ -6805,6 +6799,63 @@ the ring analogue its criterion that a flat formally unramified algebra of finit
 *flat-quasi-finite-base-change*; *locally-huber-standard*; Mathlib `AlgebraicGeometry.Etale`,
 `Algebra.Etale`.
 Lean: `Etale.iff_flat_and_unramified` ((a) ⇔ (b); `X`, `Y` analytic and locally Huber-standard).
+
+**Base change of unramified, smooth and étale morphisms.** (*smooth-etale-base-change*) Let
+`f : X → S` and `g : Y → S` be morphisms of adic spaces, `g` not necessarily adic, with `X`, `S`,
+`Y` and `X ×_S Y` locally Huber-standard. The fibre product exists by
+*fibre-products-existence*, case (a) (`f` is locally of finite type, and `Y`, being locally
+noetherian, is covered by open affinoids `Spa(B, B⁺)` with `B` complete and stably sheafy), and the
+class on `S` gives the finite-relation condition of clause (iv) of *base-change-stability*, so local
+finite presentation passes to the projection. Let `Z = X ×_S Y` with projections
+`p : Z → X` and `q : Z → Y`. Prove that if `f` is unramified (*unramified-morphism*), resp. smooth
+(*smooth-morphism*), resp. étale (*differentials-unramified-smooth-etale*), then `q` is unramified,
+resp. smooth, resp. étale, of the same relative dimension. The unramified assertion needs neither
+the standing class nor analyticity. A pullback square alone does not suffice: over a base of
+noetherian type outside the class even an adic base change of an étale map can fail to be étale
+(*etale-standing-class-control*). For `X`, `Y` and `S` locally Huber-standard, finite generation of chart kernels gives the
+alternative of clause (iv) that needs no analyticity; the relative-dimension statement asserts that if `f` is smooth of
+relative dimension `n` at `p(z)`, then `q` is smooth of relative dimension `n` at `z`, with
+affinoid-locally `Ωᶜ_{Z/Y} ≅ O_Z ⊗ Ωᶜ_{X/S}`
+(*continuous-differentials*) (Huber96 §1.6, Def. 1.6.5, p. 78, the lifting conditions whose
+stability under base change is asserted; Huber96 §1.6, Prop. 1.6.7(iv), p. 79, the statement, for
+base change along an arbitrary morphism with the fibre product existing by his Prop. 1.2.2(a),
+which Huber proves only by "can be proved similarly as for schemes"; KL15 §8.2, Def. 8.2.16 and
+Lem. 8.2.17(c), p. 162, stability of Kedlaya–Liu's étale morphisms — locally an open immersion
+followed by a finite étale morphism followed by an open immersion — under fibre products, which for
+locally Huber-standard analytic adic spaces are Huber's étale morphisms by AdicEtaleGeometry layer A1
+(*etale-morphisms-local-description-and-comparison*, from Huber's Lemma 2.2.8,
+*etale-local-open-finite-etale-factorisation*); DLLZ-A §3.3, Rem. 3.3.12(1), p. 37, the
+infinitesimal lifting conditions for trivial log structures are stable under base change whenever
+the fibre product is defined; Huber94 §2, Prop. 2.1(i), p. 522, morphisms from `Spa` of a complete
+pair into an affinoid are continuous ring homomorphisms; Wedhorn §8.1, Prop. 8.19, p. 79, the same
+bijection in the category of pre-adic spaces, where `Spa B` need not be sheafy, which covers
+Huber's test objects; Stacks Tag 02GO (Lem. 29.37.4), Tag 01VB (Lem. 29.35.5) and Tag 02GA
+(Lem. 29.36.5), the scheme models of the étale, smooth and unramified cases). Every unramified,
+smooth or étale morphism is locally of finite type, so the fibre product exists for every such
+`g`. The lifting conditions are Huber's (Def. 1.6.5) with the test objects of this layer: `Spa T`
+for complete Huber pairs `(T, T⁺)`, not necessarily sheafy, and closed ideals `I ⊆ T` with
+`I² = 0`. Flatness is not part of this lemma: base change of flat morphisms is stated only for
+locally quasi-finite ones (*flat-morphism*; Huber96 §1.6, 1.6.4(ii)), and étale morphisms of
+analytic adic spaces are flat by *etale-flat-unramified*. For a complete extension `L/K` of
+nonarchimedean fields, the base change of the étale Kummer map on the unit annulus
+`Spa(K⟨T^{±1}⟩) → Spa(K⟨S^{±1}⟩)`, `S ↦ Tⁿ` (`n ∈ K^×`), along `Spa(L, L°) → Spa(K, K°)` is the
+Kummer map on the unit annulus over `L`, again étale; the relative polydisc
+`Spa A⟨X₁,…,Xₙ⟩ → Spa A` pulled back along an adic `Spa B → Spa A` is `Spa B⟨X₁,…,Xₙ⟩ → Spa B`,
+smooth, of relative dimension `n` when `B` is in Huber's standing class (*restricted-power-series-smooth*);
+and for non-adic `g`, the open embedding `Spa(ℚ_p, ℤ_p) → Spa(ℤ_p, ℤ_p)`, which is étale, pulled
+back along `Spa(ℤ_p⟦T⟧, ℤ_p⟦T⟧) → Spa(ℤ_p, ℤ_p)` is the open embedding of the open unit disc over
+`ℚ_p` (the locus `{|p| ≠ 0}` of `Spa ℤ_p⟦T⟧`, a proper open subset of its analytic locus, which
+also contains the points with `|p| = 0 ≠ |T|`), étale and not quasi-compact
+(*base-change-stability*), all four spaces being locally Huber-standard. *Needs:*
+*unramified-morphism*; *smooth-morphism*; *differentials-unramified-smooth-etale*;
+*base-change-stability*; *fibre-products-existence*; *affinoid-fibre-product*;
+*fibre-product-along-finite-type*; *completed-tensor-product-universal-property*;
+*continuous-differentials*; *smooth-differentials-locally-free*; *restricted-power-series-smooth*;
+*etale-local-open-finite-etale-factorisation*; *flat-morphism*; *etale-flat-unramified*;
+*locally-huber-standard*; Tau Ceti
+`Huber.Pair.quotient`, `Huber.restrictedMvPowerSeriesCompletion`, `Huber.weightedRestrictedSubring`.
+Lean: étale case `Etale.baseChange`, with all four spaces locally Huber-standard; the existence of
+the square under these hypotheses is an `example` derived from `hasPullback_of_finiteType`.
 
 **Flatness of the ring map of an étale affinoid morphism (Huber 1.7.6).** (*etale-ring-flatness*)
 Let `s : X → Y` be an étale morphism between affinoid adic spaces, `Y = Spa(A, A⁺)` with `A`
@@ -7026,52 +7077,10 @@ projective seminorm in Mathlib's `PiTensorProduct`.
   `|1 ⊗ c + d ⊗ 1| = |c+d|`; for `d = −c` the value is zero even when the displayed
   two-term presentation has positive maximum.
 
-**The fibre of a morphism over a point (Huber (1.2.4)).** (*fibre-over-point*) Let `f : X → Y` be a
-morphism of adic spaces locally of weakly finite type and `y ∈ Y` arbitrary (analytic or not), with
-`κ(y) = (k(y)^∧, k(y)⁺^∧)` the completed residue affinoid field and `ι_y : Spa κ(y) → Y` the canonical
-morphism (Huber (1.1.8)). Prove that `ι_y` is adic, `Spa κ(y)` is covered by a stably sheafy affinoid
-(AdicSpaces layers 0.5 and 4.1: complete rank-one fields are strongly noetherian and stably sheafy;
-`k(y)` is discrete if `y` is not analytic), so the fibre
-`X_y := X ×_Y Spa κ(y)` exists (*fibre-products-existence* (b)); if `X = Spa(B, B⁺)`, `Y = Spa(A, A⁺)`
-with `(A, A⁺) → (B, B⁺)` topologically of finite type, `X_y = Spa(B ⊗̂_A κ(y))`
-(*affinoid-fibre-product*, *completed-tensor-noetherian-stability*). Let `G ⊆ Y` be the set of
-secondary generalizations of `y` (all generalizations of `y` when `y` is analytic). Then the
-projection `p : X_y → X` induces a homeomorphism from `|X_y|` onto the subspace `f⁻¹(G)` of `|X|`, and
-for every `z ∈ X_y` the image of `k(p(z))` is dense in `k(z)` (Huber96 §1.2, (1.2.4), pp. 49–50,
-Huber gives no proof in the book). For `f = id_Y`, `X_y = Spa κ(y)` maps homeomorphically
-onto `G`, the secondary generalizations of `y`; for the closed unit disc `D → Spa(K, K°)` and `y`
-the unique point, `X_y = D` and `G = {y}`. *Needs:* *fibre-products-existence*;
-*affinoid-fibre-product*; *completed-tensor-noetherian-stability*; *fibre-product-points*;
-*adic-morphism*; *finite-type-morphism-classes*; AdicSpaces layers 0.5 and 4.1.
-Lean: README target.
+The fibre of a morphism over a point and the completed residue field `Affinoid.completedResidue`
+are R0.7's *fibre-over-point*.
 
-`Affinoid.completedResidue` completes the residue field for the valuation uniformity at
-an analytic point and the discrete uniformity otherwise; its plus ring is the closure
-of the residue valuation ring. Its ring of definition is this same closure. Before completion,
-the ideal is generated in the residue valuation ring by the image of `A.basis.idealOfDefinition`;
-`PairOfDefinition.completion` extends it to the closure. This is zero at nonanalytic points
-and nonzero and proper at analytic points. A maximal ideal cannot serve uniformly here:
-for a nondiscrete rank-one valuation it need not be finitely generated.
-`Affinoid.toCompletedResidue` is the coefficient map followed by completion
-(Huber96, (1.1.8), (1.2.4); Wedhorn, Remark 6.8).
-
-**Flat locally quasi-finite morphisms stay flat after base change (Huber 1.6.4(ii)).**
-(*flat-quasi-finite-base-change*) Let `f : X → Y` be a locally quasi-finite morphism between
-analytic adic spaces which is flat (*flat-morphism*: every stalk map `O_{Y,f(x)} → O_{X,x}` is flat),
-with `Y` locally noetherian. Let `g : Y' → Y` be a morphism with `Y'` analytic and locally
-noetherian. These noetherian hypotheses use *locally-noetherian-adic-space*, matching Huber96's
-standing convention (1.1.1), p. 37. In particular, `Y'` has complete stably sheafy affinoid charts
-by `IsLocallyNoetherian.isStablySheafy`, so that `X' = X ×_Y Y'` exists
-(*fibre-products-existence* (b)); `g` is adic since `Y` is analytic.
-Prove `AdicSpace.Flat.baseChange`: the projection `f' : X' → Y'` is flat (Huber96 §1.6,
-Lemma 1.6.4(ii) and proof, p. 78). Étale morphisms of analytic adic spaces with locally
-noetherian target (flat and locally quasi-finite by *etale-flat-unramified* and
-*unramified-locally-quasi-finite*) stay flat after base change to an analytic locally
-noetherian space; this is
-the input of the (b) ⇒ (a) step of *etale-flat-unramified*. *Needs:* *flat-morphism*;
-*quasi-finite-morphism*; *quasi-finite-stalk-criterion*; *fibre-products-existence*;
-*affinoid-fibre-product*; *locally-noetherian-adic-space*; Mathlib `Module.Flat`.
-Lean: README target.
+Flat base change along locally quasi-finite morphisms is R0.16's *flat-quasi-finite-base-change*.
 
 **The closure of a maximal point is the intersection of the rational subsets containing it (Huber
 1.5.10).** (*maximal-point-closure-rational*) Let `(A, A⁺)` be a Huber pair with `A` a Tate ring,
@@ -7836,6 +7845,130 @@ quasicompactness or quasiseparatedness hypothesis on the original maps.
 
 Lean: none; this subsection is specified in the README only (no Lean declaration).
 
+### R0.19.11 Monomorphisms of pro-groups
+
+**A monomorphism of pro-groups is a level map of injective homomorphisms.**
+(*pro-group-monomorphism-level-injective*) Use the Pro carrier of R0.19.9, which is Tau Ceti's
+`TauCeti.Pro` (the opposite of Mathlib's `Ind` of the opposite category), for `C = GrpCat.{u}`:
+pro-groups are presented by cofiltered diagrams `K ⥤ GrpCat.{u}` with `K` small in `u`, through
+`Pro.mk = Pro.lim.obj`. Prove that for every monomorphism `f : X ⟶ X′` of `Pro(GrpCat.{u})` there
+are a small cofiltered category `K`, diagrams `F′, G : K ⥤ GrpCat.{u}` and a natural
+transformation `ψ : F′ ⟶ G` every component `ψ_k : F′_k → G_k` of which is an injective group
+homomorphism, such that `f` is isomorphic, in the arrow category, to
+`Pro.lim.map ψ : Pro.mk F′ ⟶ Pro.mk G`. Moreover `K` may be taken to be `αᵒᵖ` for a nonempty
+directed partial order `α` in which every element has only finitely many elements below it.
+More precisely, prove that for every natural transformation `φ : F ⟶ G` of diagrams
+`K ⥤ GrpCat.{u}` over a small cofiltered `K` such that `Pro.lim.map φ` is a monomorphism, the
+corestriction `q : F ⟶ F′` of `φ` to the image subdiagram `F′_k = φ_k(F_k) ⊆ G_k` induces an
+isomorphism `Pro.lim.map q : Pro.mk F ⟶ Pro.mk F′`. Applied to the level representation
+`TauCeti.Pro.levelArrowIso` of a monomorphism into `Pro.mk Z`, whose target diagram is the
+restriction of `Z` along an initial functor, this presents the source by subgroups of stages of
+`Z`. Prove the same statements with `GrpCat.{u}` replaced by Mathlib's
+`CategoryTheory.ULiftHom.{w} GrpCat.{u}` for a universe `w`, whose pro-objects are presented by
+cofiltered diagrams of groups of universe `u` over categories small in `max u w`.
+Lean: README target; suggested name `Pro.exists_arrow_iso_lim_map_injective_of_mono`.
+
+*Proof sketch.* By Tau Ceti `TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map`, `f` is isomorphic
+as an arrow to `lim.map φ` for a natural transformation `φ : F ⟶ G` of diagrams over a small
+cofiltered `K`, so `lim.map φ` is a monomorphism. The kernels `N_k = ker φ_k` form a subdiagram
+`N ⊆ F`, by naturality of `φ`; let `ι : N ⟶ F` be the inclusion and `ε : N ⟶ F` the
+transformation with trivial components. Then `ι ≫ φ = ε ≫ φ`, so `lim.map ι = lim.map ε`.
+Composing with the stage projection `π F k` and applying the germ criterion
+`TauCeti.Pro.π_comp_const_map_eq_iff` gives, for every `k`, an arrow `a_k : k′ → k` of `K` with
+`F(a_k)(N_{k′}) = 1`. Let `F′ ⊆ G` be the image subdiagram, `F′_k = φ_k(F_k)`, with
+`q : F ⟶ F′` the corestriction of `φ` (surjective components) and `ψ : F′ ⟶ G` the inclusion
+(injective components), so `φ = q ≫ ψ`. As `F(a_k)` kills `ker q_{k′} = N_{k′}`, it factors as
+`F(a_k) = s_k ∘ q_{k′}` with `s_k : F′_{k′} → F_k`. The maps `π F′ k′ ≫ const(s_k)` form a cone
+over `F ⋙ const`: for `t : k₁ → k₂`, cofilteredness gives `e₁ : k₃ → k₁′` and `e₂ : k₃ → k₂′`
+with `t ∘ a_{k₁} ∘ e₁ = a_{k₂} ∘ e₂`; then `F(t) ∘ s_{k₁} ∘ F′(e₁)` and `s_{k₂} ∘ F′(e₂)` agree
+after composition with the surjection `q_{k₃}`, hence agree, and `TauCeti.Pro.π_naturality` gives
+the cone identity. Its lift `r : Pro.mk F′ ⟶ Pro.mk F` (`TauCeti.Pro.lift`) is inverse to
+`lim.map q`, as one checks stage by stage (`TauCeti.Pro.hom_ext`) from `s_k ∘ q_{k′} = F(a_k)` and
+`q_k ∘ s_k = F′(a_k)`, the latter because `q_{k′}` is surjective. Hence
+`lim.map φ = lim.map q ≫ lim.map ψ` is isomorphic as an arrow to `lim.map ψ`. For the last clause,
+restrict `F′`, `G` and `ψ` along an initial functor `αᵒᵖ ⥤ K` (Tau Ceti
+`TauCeti.IsCofiltered.exists_cofinite_directed`) and use `TauCeti.Pro.isIso_reindexNatTrans`;
+restriction keeps the components injective. From `φ` on, the argument uses only that `lim.map φ` is
+a monomorphism, which gives the statement for an arbitrary `φ`. It uses kernels, images and the
+factorization of a homomorphism through a surjection that kills its kernel;
+`ULiftHom.{w} GrpCat.{u}` has them through its equivalence with `GrpCat.{u}`
+(`CategoryTheory.ULiftHom.equiv`), and the Tau Ceti declarations hold for every category.
+
+*Needs:* R0.19.9; Tau Ceti `TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map`,
+`TauCeti.Pro.π_comp_const_map_eq_iff`, `TauCeti.Pro.π_naturality`, `TauCeti.Pro.lift`,
+`TauCeti.Pro.hom_ext`, `TauCeti.Pro.isIso_reindexNatTrans`,
+`TauCeti.IsCofiltered.exists_cofinite_directed`, `TauCeti.Pro.levelArrowIso`; Mathlib `GrpCat`,
+`MonoidHom.ker`, `MonoidHom.range`, `CategoryTheory.ULiftHom`, `CategoryTheory.ULiftHom.equiv`.
+
+**Checks.**
+
+- For a subgroup `H ≤ G` the constant pro-morphism `Pro.const.map (H ↪ G)` is a monomorphism, and
+  the one-object index with `ψ` the inclusion represents it.
+- A presentation of a monomorphism need not be injective at any stage: let `F : ℕᵒᵖ ⥤ GrpCat` be
+  the tower with `F_n = ℤ/2` and trivial transition maps, and `G` the tower of trivial groups. The
+  identity of `Pro.mk F` has the trivial germ at every stage, so `Pro.mk F` is the trivial
+  pro-group and `Pro.lim.map (F ⟶ G)` is an isomorphism, in particular a monomorphism, although no
+  `F_n → G_n` is injective; the image diagram `F′` of the proof is `G` itself.
+
+### R0.19.12 Pro-objects indexed in a larger universe
+
+**Enlarging the universe of the index categories.** (*pro-universe-enlargement*) Let `C : Type u₁`
+with `[Category.{v} C]`, for instance `SSet.{u} : Type (u + 1)`, for which `v = u`. For a universe
+`w` put `Pro_w(C) = Pro(ULiftHom.{w} C)`: the Pro carrier of R0.19.9 (Tau Ceti `TauCeti.Pro`)
+applied to Mathlib's `CategoryTheory.ULiftHom.{w} C`, which has the objects of `C` and the morphisms
+`ULift (a ⟶ b)` in `Type (max v w)`. Its objects are presented by small cofiltered diagrams
+`Y : I ⥤ ULiftHom.{w} C` with `I : Type (max v w)`, and for presented objects
+`Hom(Pro.mk Y, Pro.mk Z) ≅ lim_j colim_i Hom_C(Y_i, Z_j)` up to `ULift` (Tau Ceti
+`TauCeti.Pro.homEquiv`). For universes `w` and `w′` construct a functor
+`E : Pro_w(C) ⥤ Pro_{max w w′}(C)` and prove:
+
+(i) `E` is fully faithful;
+(ii) `E(Pro.const a) ≅ Pro.const a`, naturally in `a ∈ C`;
+(iii) for a small cofiltered `I : Type (max v w)` and `Y : I ⥤ ULiftHom.{w} C`,
+`E(Pro.mk Y) ≅ Pro.mk Y′`, naturally in `Y`, where
+`Y′ : AsSmall.{max v w w′} I ⥤ ULiftHom.{max w w′} C` is `Y` precomposed with Mathlib's equivalence
+`AsSmall I ≌ I` and composed with the identity-on-objects equivalence
+`ULiftHom.{w} C ≌ ULiftHom.{max w w′} C` (both are equivalent to `C` by
+`CategoryTheory.ULiftHom.equiv`).
+(iv) under the isomorphisms of (ii) and (iii), `E` carries the stage projection
+`Pro.π Y i : Pro.mk Y ⟶ Pro.const (Y_i)` to `Pro.π Y′ i′`, where `i′` is the object of
+`AsSmall I` over `i`.
+
+In particular `Pro_{u+1}(SSet.{u})` holds the pro-simplicial sets of universe `u` indexed by
+categories small in `u + 1`, and for every universe `w′` the functor `E` embeds it fully
+faithfully in `Pro_{max (u+1) w′}(SSet.{u})`. Lean: README target; suggested names
+`Pro.uliftIndex`, `Pro.uliftIndex.fullyFaithful`, `Pro.uliftIndexConstIso`, `Pro.uliftIndexMkIso`.
+
+*Construction.* For a category `D` with morphisms in `Type v_D`, `Pro(D) = (Ind Dᵒᵖ)ᵒᵖ`, and
+Mathlib's `Ind Dᵒᵖ` is equivalent to the full subcategory of ind-objects
+(`CategoryTheory.Limits.IsIndObject`) of the functors `(Dᵒᵖ)ᵒᵖ ⥤ Type v_D`
+(`CategoryTheory.Ind.equivalence`). For `D = ULiftHom.{w} C` and `D′ = ULiftHom.{max w w′} C`, let
+`Φ` send a functor `P : (Dᵒᵖ)ᵒᵖ ⥤ Type (max v w)` to the composite of the equivalence
+`(D′ᵒᵖ)ᵒᵖ ≌ (Dᵒᵖ)ᵒᵖ`, `P` and `uliftFunctor : Type (max v w) ⥤ Type (max v w w′)`.
+Precomposition with an equivalence and postcomposition with the fully faithful `uliftFunctor` are
+fully faithful, so `Φ` is. `Φ` sends the
+functor represented by `a` to a functor isomorphic to the one represented by `a`, the morphisms of
+`D′` being `ULift` of those of `C`, and it preserves colimits indexed by categories small in
+`max v w`, because `uliftFunctor` preserves all colimits (Mathlib
+`CategoryTheory/Limits/Preserves/Ulift.lean`). So a filtered colimit of representable functors
+indexed by `Iᵒᵖ` goes to one indexed by `(AsSmall I)ᵒᵖ` (Mathlib `AsSmall.equiv`), `Φ` maps
+ind-objects to ind-objects, and its restriction, transported along `Ind.equivalence` and passed to
+opposite categories, is `E`. Properties (i)–(iv) follow from the three properties of `Φ`; for (iv),
+`Φ` carries the colimit cocone of the presentation to that of `Y′`.
+
+*Needs:* R0.19.9; Tau Ceti `TauCeti.Pro`, `TauCeti.Pro.const`, `TauCeti.Pro.homEquiv`,
+`TauCeti.Pro.π`; Mathlib `CategoryTheory.ULiftHom`, `CategoryTheory.ULiftHom.equiv`,
+`CategoryTheory.AsSmall`, `CategoryTheory.Ind.equivalence`, `CategoryTheory.Limits.IsIndObject`,
+`CategoryTheory.uliftFunctor`.
+
+**Checks.**
+
+- Between the constant objects on the discrete simplicial sets with two and with three vertices,
+  the Hom set of `Pro_w(SSet.{u})` has nine elements, as does that of `Pro_{max w w′}(SSet.{u})`,
+  and `E` is a bijection between them: a comparison that collapsed Hom sets would fail (i).
+- For the one-object index category, `Pro.mk` of the constant diagram on `a` is `Pro.const a` in
+  both universes, and the isomorphisms of (ii) and (iii) agree on it.
+
 ### R0.20 tilde-limits of adic spaces
 
 ### R0.20.1 tilde-limits of adic spaces
@@ -7921,6 +8054,148 @@ of `TauCetiRoadmap.AdicSpacesPartII.AdicSpace.LocallyOfWeaklyFiniteType`.
 - A diagram of empty spaces has empty base change and the empty tilde-limit.
 - A proposed cone projection identifying distinct points cannot be a tilde-limit, even
   for a constant diagram; the homeomorphism requirement is independent of the density clause.
+
+### R0.21 integral stalks modulo a topologically nilpotent unit
+
+**The integral stalk modulo `ϖⁿ` is the completed residue ring modulo `ϖⁿ`.**
+(*integral-stalk-mod-pseudouniformizer*) Let `X` be a locally affinoid pre-adic space (Tau Ceti
+`TauCeti.PreAdicSpace.isLocallyAffinoid`; adic spaces and Wedhorn's pre-adic spaces are such), `x`
+a point of `X` and `ϖ ∈ O_X(U)` a section over an open neighbourhood `U` of `x` such that, for
+every open affinoid `V ⊆ U` identified with `Spa(A, A⁺)` for a complete Huber pair `(A, A⁺)`, so
+that `O_X(V) = A` (Tau Ceti `TauCeti.PreAdicSpace.isAffinoid`), the restriction of `ϖ` to `V` is a
+topologically nilpotent unit of `A`. Write `O⁺_{X,x} = colim_{W ∋ x} O⁺_X(W)` for the stalk of the
+presheaf of integral sections (Tau Ceti `TauCeti.PreAdicSpace.plusPresheaf`), a subring of
+`O_{X,x}`; `𝔪_x` for the maximal ideal of `O_{X,x}`, which is the support of the stalk valuation
+`v_x`; and, as in R0.11, `k(x) = O_{X,x}/𝔪_x`, `k(x)⁺ ⊆ k(x)` the valuation ring of `v_x` and
+`κ(x) = (k(x)^∧, k(x)⁺^∧)`, completed for the valuation topology of `v_x`. Prove:
+
+(i) `O⁺_{X,x} = {f ∈ O_{X,x} : v_x(f) ≤ 1}`; in particular `𝔪_x ⊆ O⁺_{X,x}`, and the residue map
+induces an isomorphism `O⁺_{X,x}/𝔪_x ≅ k(x)⁺`;
+(ii) `ϖ` is a unit of `O_{X,x}` and `𝔪_x ⊆ ϖⁿO⁺_{X,x}` for every `n ≥ 1`;
+(iii) the ideals `ϖⁿk(x)⁺`, `n ≥ 1`, form a fundamental system of neighbourhoods of `0` for the
+valuation topology of `k(x)`; hence `k(x)⁺^∧` is the `ϖ`-adic completion of `k(x)⁺` and
+`k(x)⁺/ϖⁿk(x)⁺ → k(x)⁺^∧/ϖⁿk(x)⁺^∧` is bijective for every `n ≥ 1`;
+(iv) for every `n ≥ 1` the composite `O⁺_{X,x} → k(x)⁺ → k(x)⁺^∧` induces ring isomorphisms
+`O⁺_{X,x}/ϖⁿO⁺_{X,x} ≅ k(x)⁺/ϖⁿk(x)⁺ ≅ k(x)⁺^∧/ϖⁿk(x)⁺^∧`;
+(v) (naturality) for a morphism `f : Y → X` of locally affinoid pre-adic spaces and `y ∈ Y` with
+`f(y) = x`, the pulled-back section `f^♯(ϖ)` satisfies the hypothesis at `y`, the stalk map
+`O_{X,x} → O_{Y,y}` carries `O⁺_{X,x}` into `O⁺_{Y,y}`, and the isomorphisms (iv) at `x` and at
+`y` commute with the map `O⁺_{X,x}/ϖⁿ → O⁺_{Y,y}/ϖⁿ` induced by the stalk map and the map
+`k(x)⁺^∧/ϖⁿ → k(y)⁺^∧/ϖⁿ` induced by the completed residue-field map.
+
+In particular, if `X` is a locally affinoid pre-adic space with a morphism to `Spa(ℚ_p, ℤ_p)`,
+then `ϖ = p` satisfies the hypothesis on all of `X`, and `O⁺_{X,x}/pⁿ ≅ k(x)⁺^∧/pⁿ` for every
+`x ∈ X` and every `n ≥ 1`, naturally in `X` over `Spa(ℚ_p, ℤ_p)`. Lean: README target;
+suggested names `PreAdicSpace.plusStalk`, `PreAdicSpace.plusStalk_eq`,
+`PreAdicSpace.plusStalkQuotientEquiv`.
+PerfectoidSpaces P4.5 (*stalk-of-plus-sheaf-modulo-pseudouniformizer*) is the case `n = 1` for
+perfectoid spaces.
+
+*Proof sketch.* (i) A germ in `O⁺_{X,x}` has `v_x ≤ 1` by the definition of integral sections
+(Tau Ceti `TauCeti.PreAdicSpace.mem_plusSubring_iff`). Conversely, let `v_x(f) ≤ 1`. Represent
+`f` by a section `s` over a rational subset `R ∋ x` of an affinoid neighbourhood `Spa(A, A⁺)`;
+`R`, with the restricted presheaf and its valuations, is `Spa(A_R, A_R⁺)` (AdicSpaces §§3.1, 3.3;
+Tau Ceti `TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`), and
+`R′ = {y ∈ R : v_y(s) ≤ 1}` is a rational subset of it containing `x` on which `s` is integral, so
+`f ∈ O⁺_{X,x}`; such `R` exist because the open affinoids form a basis of `X` (Tau Ceti
+`TauCeti.PreAdicSpace.isBasis_affinoidOpens`) and the rational subsets a basis of each of them.
+The germs with `v_x = 0` form `𝔪_x`; an element `a ∈ k(x)⁺` lifts to a germ `f` with
+`v_x(f) = v_x(a) ≤ 1`. (ii) `ϖ` is a unit of `A` for an open affinoid `V ∋ x` inside `U`, hence
+of `O_{X,x}`. For `g ∈ 𝔪_x` also `g/ϖⁿ ∈ 𝔪_x ⊆ O⁺_{X,x}`, so `g = ϖⁿ(g/ϖⁿ)`. (iii) `x` is a
+continuous valuation of `A` and `ϖ` is topologically nilpotent in `A`, so for every `γ` in the value
+group of `v_x` some `v_x(ϖ^m)` is `< γ`, while `v_x(ϖ) ≠ 0` as `ϖ` is a unit; and
+`{a ∈ k(x) : v_x(a) ≤ v_x(ϖ)ⁿ} = ϖⁿk(x)⁺`. The completion of `k(x)⁺` for the `ϖ`-adic topology
+is `lim_n k(x)⁺/ϖⁿ`, and the ideal `(ϖⁿ)` is finitely generated. (iv) By (i) and (ii) the map
+`O⁺_{X,x}/ϖⁿ → k(x)⁺/ϖⁿ` is surjective with kernel `(𝔪_x + ϖⁿO⁺_{X,x})/ϖⁿO⁺_{X,x} = 0`; then
+use (iii). (v) A morphism of pre-adic spaces is continuous on sections and compatible with the
+stalk valuations (AdicSpaces §3.4; Tau Ceti `TauCeti.PreAdicSpace.Hom.valuation_eq_comap`).
+For an open affinoid `V ∋ x` inside `U` and every open affinoid `V′ ⊆ f⁻¹(V)`, the map
+`A = O_X(V) → O_Y(V′)` is a continuous ring homomorphism, so the image of `ϖ` is a topologically
+nilpotent unit on `V′`: the hypothesis holds at `y` with the neighbourhood `f⁻¹(V)`. The stalk
+map carries integral germs to integral germs and `k(x)⁺` into `k(y)⁺`, continuously for the
+valuation topologies by (iii); all the maps of (iv) are induced by it.
+
+*Needs:* R0.11; AdicSpaces §§2.2, 3.1, 3.3, 3.4; Tau Ceti `TauCeti.PreAdicSpace.isLocallyAffinoid`,
+`TauCeti.PreAdicSpace.isAffinoid`, `TauCeti.PreAdicSpace.isBasis_affinoidOpens`,
+`TauCeti.PreAdicSpace.plusPresheaf`, `TauCeti.PreAdicSpace.mem_plusSubring_iff`,
+`TauCeti.PreAdicSpace.stalkValuation`, `TauCeti.PreAdicSpace.Hom.stalkMap`,
+`TauCeti.PreAdicSpace.Hom.residueFieldMap`, `TauCeti.PreAdicSpace.Hom.valuation_eq_comap`,
+`TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`.
+
+**Checks.**
+
+- For `X = Spa(ℚ_p, ℤ_p)` and its unique point, `O⁺_{X,x} = ℤ_p = k(x)⁺^∧` and the isomorphisms
+  of (iv) are the identity of `ℤ/pⁿ`.
+- For the Gauss point `x` of the closed unit disc `Spa(ℚ_p⟨T⟩, ℤ_p⟨T⟩)`, `k(x)⁺^∧` is the valuation
+  ring of the completion of `ℚ_p(T)` for the Gauss norm, whose value group is `|p|^ℤ`, so
+  `O⁺_{X,x}/p ≅ 𝔽_p(T)`. The germ `T⁻¹`, defined on the rational subset `{|T| ≥ 1}`, lies in
+  `O⁺_{X,x}`, and its class inverts the class of `T`.
+- The unit hypothesis cannot be dropped: on `X = Spa(ℤ_p, ℤ_p)` with `ϖ = p`, topologically
+  nilpotent but not a unit at the closed point `s`, the only open neighbourhood of `s` is `X`, so
+  `O_{X,s} = O⁺_{X,s} = ℤ_p` with `𝔪_s = (p)`, while `k(s)⁺^∧ = 𝔽_p`; then
+  `O⁺_{X,s}/p² = ℤ/p²` is not isomorphic to `k(s)⁺^∧/p² = 𝔽_p`, and (ii) fails.
+
+### R0.22 residue fields and valuation rings along finite morphisms
+
+**Completed residue fields along a finite morphism.** (*finite-morphism-completed-residue-fields*)
+Let `f : X → Y` be a finite morphism (*finite-morphism*, R0.13) of analytic adic spaces, for
+instance of adic spaces locally of finite type over `Spa(K, K°)`; there is no condition on the
+residue characteristic, and `K` need not be discretely valued. Let `x ∈ X`, `y = f(x)`, use the
+notation `k(·)`, `k(·)⁺` and `κ(·) = (k(·)^∧, k(·)⁺^∧)` of R0.11, and let
+`ι : k(y)^∧ → k(x)^∧` be the completion of the residue-field map of `f` at `x` (Tau Ceti
+`TauCeti.PreAdicSpace.Hom.residueFieldMap`). Prove:
+
+(i) `k(x)^∧` is a finite extension of `k(y)^∧` through `ι`;
+(ii) `ι⁻¹(k(x)⁺^∧) = k(y)⁺^∧`, so `k(x)⁺^∧` is a prolongation of the valuation ring `k(y)⁺^∧` to
+`k(x)^∧`;
+(iii) let `B` be the integral closure of `ι(k(y)⁺^∧)` in `k(x)^∧` and `𝔫 = B ∩ 𝔪`, where `𝔪` is
+the maximal ideal of `k(x)⁺^∧`. Then `𝔫` is a maximal ideal of `B` and `k(x)⁺^∧ = B_𝔫`. If
+`k(y)⁺^∧` has exactly one prolongation to `k(x)^∧`, equivalently `B` is local, then
+`k(x)⁺^∧ = B`; if `ι` is bijective, then `ι(k(y)⁺^∧) = k(x)⁺^∧`.
+
+Lean: README target; suggested names `AdicSpace.IsFinite.finite_residueFieldCompletion`,
+`AdicSpace.IsFinite.residuePlus_eq_localization`.
+
+*Proof sketch.* (i) `f` is quasi-compact (`IsFinite.quasiCompact`) and locally of finite type,
+its affinoid charts being finite morphisms of Huber pairs, which are of topologically finite type
+(*finite-huber-pair-hom*). So `f` is of weakly finite type and quasi-finite
+(`IsFinite.quasiFinite`), and (i) is condition (d) of *quasi-finite-fibre-criteria* (R0.14).
+(ii) The residue-field map carries `v_y` to `v_x`: `k(y)⁺` is the preimage of `k(x)⁺` (Tau Ceti
+`TauCeti.PreAdicSpace.Hom.valuationSubring_comap_residueFieldMap`). It is continuous for the
+valuation topologies, both being defined by the powers of a topologically nilpotent unit near `y`
+(R0.21 (iii)), and the valuations extend by continuity to the completions, whose valuation rings
+are `k(y)⁺^∧` and `k(x)⁺^∧`; the extended valuation of `x` restricts along `ι` to that of `y`.
+(iii) By (i) and (ii), Tau Ceti `ValuationSubring.extensionEquivMaximalSpectrum`, applied to the
+valuation ring `k(y)⁺^∧` and the finite extension `k(x)^∧`, identifies the prolongations of
+`k(y)⁺^∧` with the maximal ideals of `B`: a prolongation goes to its centre on `B`
+(`ValuationSubring.isCenteredAt_extensionEquivMaximalSpectrum`) and a maximal ideal to the
+localization of `B` at it (`ValuationSubring.coe_extensionEquivMaximalSpectrum_symm_apply`). The
+centre of the prolongation `k(x)⁺^∧` is `𝔫`, so `𝔫` is maximal and `k(x)⁺^∧ = B_𝔫`. If `B` is local,
+`B_𝔫 = B`. If `ι` is bijective, (ii) gives `ι(k(y)⁺^∧) = k(x)⁺^∧` directly.
+
+*Needs:* R0.11 *adic-valuation-rings-and-centres*; R0.13 *finite-huber-pair-hom*,
+*finite-morphism*; R0.14 *quasi-finite-morphism*, *quasi-finite-fibre-criteria*; R0.21;
+Tau Ceti `TauCeti.PreAdicSpace.Hom.residueFieldMap`,
+`TauCeti.PreAdicSpace.Hom.valuationSubring_comap_residueFieldMap`,
+`ValuationSubring.extensionEquivMaximalSpectrum`,
+`ValuationSubring.isCenteredAt_extensionEquivMaximalSpectrum`,
+`ValuationSubring.coe_extensionEquivMaximalSpectrum_symm_apply`.
+
+**Checks.**
+
+- For `f : Spa(ℚ_p⟨T⟩) → Spa(ℚ_p⟨S⟩)`, `S ↦ T²`, and any prime `p`, including `p = 2`: over
+  the classical point `S = p` lies one point `x`, with `k(x)^∧ = ℚ_p(√p)` of degree `2` and
+  `k(x)⁺^∧ = ℤ_p[√p]`, the integral closure of `ℤ_p`, which is local; over the classical point
+  `S = 1` lie the two points `T = 1` and `T = −1`, each with `ι` bijective.
+- Two prolongations: for `f : Spa(K⟨T⟩) → Spa(K⟨S⟩)`, `S ↦ T² − T`, let `y` be the rank-two
+  specialization of the Gauss point in the direction `S = 0` (as in the Gauss-point Check of
+  R0.11). Over `y` lie the two rank-two specializations `x₀`, `x₁` of the Gauss point in the
+  directions `T = 0` and `T = 1`. Both have `k(x_i)^∧ = L`, the completion of `K(T)` for the Gauss
+  norm, a quadratic extension of the completion `F = k(y)^∧` of `K(S)`, since the residue
+  extension `K̃(T)/K̃(S)` has degree `2`. The integral closure `B` of `k(y)⁺^∧` in `L` has two
+  maximal ideals, corresponding to the two places `T = 0` and `T = 1` of `K̃(T)` over the place
+  `S = 0` of `K̃(S)`, and `k(x₀)⁺^∧`, `k(x₁)⁺^∧` are the two localizations: a single point need
+  not determine `k(x)⁺^∧` as the whole integral closure.
 
 
 ### Examples
@@ -8071,8 +8346,8 @@ foundations use Mathlib and Tau Ceti; R0.20's tilde-limit criteria use R0.7's fi
 Banach spaces of countable type. Continuous differentials (R0.15) and the lifting definitions
 (R0.16) lead to the local structure theory (R0.17), all under Huber's standing class
 (*huber-standing-class*, R0.1) in its space-level form (*locally-huber-standard*, R0.6). The theorem *affinoid-fibre-product* assumes sheafiness explicitly; this layer
-establishes that hypothesis in the noetherian case. PerfectoidSpaces P2 and P3.17a.3
-are downstream applications that establish the hypothesis for perfectoid and sousperfectoid inputs. From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
+establishes that hypothesis in the noetherian case, and the applications downstream in PerfectoidSpaces
+P2.15 and P3.17a.4 establish it for perfectoid and sousperfectoid inputs (P2.6, P3.17a.3). From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
 `spectralNorm_unique`, `MvPowerSeries.gaussNorm`, `Module.Finite`, `RingHom.Finite`,
 `RingHom.FiniteType`, `RingHom.FinitePresentation`, `Algebra.IsIntegral`, `integralClosure`,
 `moduleTopology` and `IsModuleTopology`, `UniformSpace.Completion`, `IsAdicComplete`,
@@ -8100,6 +8375,10 @@ are downstream applications that establish the hypothesis for perfectoid and sou
 `TauCeti.isProConstructible_iff_isClosed`, `TauCeti.spectralSpace_of_isClopen_generateFrom`,
 `TauCeti.IsSpectralMap.continuous_constructibleTopology`, `LinearMap.isStrictMap_of_module_finite`,
 `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`.
+
+R0.19.11–R0.19.12 use Tau Ceti's `TauCeti.Pro` and Mathlib's `Ind`; R0.21 uses AdicSpaces §§2.2, 3.1
+and 3.3–3.4 and Tau Ceti's pre-adic spaces; R0.22 uses Tau Ceti's
+`ValuationSubring.extensionEquivMaximalSpectrum`.
 
 ## Layer R1: analytification and algebraic correspondences
 
@@ -10744,6 +11023,11 @@ over a field. [PerfectoidTowers P8.21](../PerfectoidTowers/README.md#p821-zarisk
 uses R1's analytification of closed immersions and their ideal sheaves to describe closed
 adic subspaces of analytified quasi-projective varieties and their perfectoid pullbacks.
 DiamondsAndVStacks uses the Tate-ring norm and affinoid algebras.
+
+DiamondsAndVStacksPartII D7.1 uses R0.22 (*finite-morphism-completed-residue-fields*) and D7.2
+uses R0.21 (*integral-stalk-mod-pseudouniformizer*). EtaleHomotopyTypes §1.2 uses R0.19.11
+(*pro-group-monomorphism-level-injective*), and its §§0.1, 3.0a, 3.1 and 6.2 use R0.19.12
+(*pro-universe-enlargement*).
 
 ## Scope and ownership
 
