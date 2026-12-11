@@ -616,7 +616,7 @@ A proof route is as follows. Use NonordinaryCMSpecialValues NCM.4 to choose a no
 
 ### 4.6 Wiles reciprocity in dual-exponential form for every local unit
 
-Let L/Φ be a finite extension in the fixed closure with native integer ring R, and write O*=Hom_O(T,O) as in the star convention. For x∈U∞*⊗_O R and n≥0, the finite Kummer class κ_n(x)∈H¹(Φ_n,O*(1))⊗_O R is the image of x under the Kummer map of §4.2 into (lim_m H¹(Φ_m,ℤ_p(1)))⊗_ℤp O*⊗_O R, followed by the twisting isomorphism onto (lim_m H¹(Φ_m,O*(1)))⊗_O R and projection to level n. Extend δ_n and δ_χ R-linearly, as the tensor-valued derivatives of §1.5, and let ω_F be the invariant differential of F with λ′(0)=1. Then the dual exponential of κ_n(x) is π^(−n−1)δ_n(x)·ω_F, and for every finite character χ of Γ with values in L, inflated to Gal(Φ_n/Φ) with n large enough for χ as in §1.3, Σ_(g∈Gal(Φ_n/Φ)) χ(g)·exp*(g·κ_n(x))=δ_χ(x)·ω_F. This is §4.3 with its projected class replaced by an arbitrary element: no auxiliary field, CM character or CM coefficient identification enters, and §4.3 is the case of the projected class, read through the comparison that matches ω_E with ω_F.
+Let L/Φ be a finite extension in the fixed closure with native integer ring R, and write O*=Hom_O(T,O) as in the star convention. For x∈U∞*⊗_O R and n≥0, the finite Kummer class κ_n(x)∈H¹(Φ_n,O*(1))⊗_O R is the image of x, inside Ũ∞*⊗_O R, which §§0.2 and 0.4 identify with (lim_m P_m)⊗_ℤp O*⊗_O R, under the Kummer map into (lim_m H¹(Φ_m,ℤ_p(1)))⊗_ℤp O*⊗_O R, followed by the twisting isomorphism onto (lim_m H¹(Φ_m,O*(1)))⊗_O R and projection to level n. The Kummer map is the limit over m of the maps P_m→H¹(Φ_m,ℤ_p(1)) taking u to the class of g↦gα/α on compatible p-power roots α of u, which carry norms to corestrictions. Extend δ_n and δ_χ R-linearly, as the tensor-valued derivatives of §1.5, and let ω_F be the invariant differential of F with λ′(0)=1. Then the dual exponential of κ_n(x) is π^(−n−1)δ_n(x)·ω_F, and for every finite character χ of Γ with values in L, inflated to Gal(Φ_n/Φ) with n large enough for χ as in §1.3, Σ_(g∈Gal(Φ_n/Φ)) χ(g)·exp*(g·κ_n(x))=δ_χ(x)·ω_F. This is §4.3 with its projected class replaced by an arbitrary element: no auxiliary field, CM character or CM coefficient identification enters, and §4.3 is the case of the projected class, read through the comparison that matches ω_E with ω_F.
 
 (Kato93, Chapter II, Theorem 2.1.7, uncertified; BKO21, equations (3.5)–(3.6), pp.952–953.)
 
@@ -627,7 +627,7 @@ A proof route is as follows. Both sides are R-linear in x and compatible with en
 - At p=5, n=0 and χ=1 the sum runs over Δ, of order 24, which permutes the nonzero points of F[π] simply transitively. The norm identity of §1.4 gives Tr_(Φ_0/Φ)δ_0(x)=(π−1)δ(x)=−6δ(x), so the left side is π⁻¹·(−6)δ(x)·ω_F=(6/5)δ(x)ω_F, which is δ_1(x)ω_F by §1.4. The coefficient π^(−n)=1 would give −6δ(x)ω_F, and p^(−n−1)=1/5 would give −(6/5)δ(x)ω_F.
 - For σ a topological generator of Γ⁺, x=(σ−1)y and χ trivial on Γ⁺, the right side is (χ(σ)⁻¹−1)δ_χ(y)ω_F=0 by §1.3, matching the descent of §1.4; for χ with χ(σ)=ζ≠1 it is (ζ⁻¹−1)δ_χ(y)ω_F, which need not vanish. The law is a statement on U∞*⊗_O R, not only on V∞*⊗_O R.
 
-*Needs:* §4.2; §4.3; §1.1; §1.2; §1.3; §1.5; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7.
+*Needs:* §0.2; §0.4; §1.1; §1.2; §1.3; §1.5; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7.
 
 ### Examples
 
