@@ -2,7 +2,7 @@ module
 
 import Mathlib
 import TauCeti.Analysis.Calculus.Morse.Linearization
-import TauCeti.Probability.Quantile
+import TauCeti.Probability.Distributions.Gaussian.IsoperimetricProfile
 
 /-!
 # Markov diffusion operators: target signatures
@@ -33,18 +33,10 @@ Bobkov inequalities and the Bobkov inequality of a full triple (Layer 10). Their
 are stated.
 -/
 open MeasureTheory Filter
+open TauCeti.Probability (gaussianIsoperimetricProfile)
 open scoped ENNReal NNReal Topology
 
 namespace TauCetiRoadmap.MarkovDiffusionOperators
-
-/-- The Gaussian isoperimetric profile `I = φ ∘ Φ⁻¹` on `(0, 1)`, and `0` elsewhere, owned by
-GaussianIsoperimetryAndClusters §1.1 and implemented in Tau Ceti, after the pinned commit, as
-`TauCeti.Probability.gaussianIsoperimetricProfile`, with the same formula. It is restated here
-so that this file imports only `TauCeti.Probability.Quantile` for it. -/
-noncomputable def gaussianIsoperimetricProfile (v : ℝ) : ℝ :=
-  if 0 < v ∧ v < 1 then
-    ProbabilityTheory.gaussianPDFReal 0 1 ((ProbabilityTheory.gaussianReal 0 1).quantile v)
-  else 0
 
 variable {E : Type*} [MeasurableSpace E]
 
@@ -170,7 +162,8 @@ def LogSobolevInequality (T : DiffusionTriple E) (C : ℝ) : Prop :=
         2 * C * ∫ x, T.Γ f f x ∂T.μ
 
 /-- Bobkov inequality on the test algebra (BGL (8.5.9)), with constant `ρ > 0` and `I` the
-Gaussian isoperimetric profile `gaussianIsoperimetricProfile`:
+Gaussian isoperimetric profile `TauCeti.Probability.gaussianIsoperimetricProfile`
+(GaussianIsoperimetryAndClusters §1.1):
 `√ρ I(∫ f dμ) ≤ ∫ √(ρ I(f)² + Γ(f)) dμ` for `f ∈ A₀` with values in `[0, 1]`. Under `CD ρ ⊤`
 with `ρ > 0`, a full triple with probability measure satisfies it (BGL Cor. 8.5.4; `README.md`,
 Layer 10). The condition `0 < ρ` is part of the predicate: for `ρ ≤ 0`, `Real.sqrt ρ = 0` would
