@@ -13,10 +13,10 @@ import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Basic
 
 The roadmap is `README.md`; this file is not the roadmap. It states the headline theorems of
 the roadmap against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-five definitions they need: the relative class number `relativeClassNumber` of a CM-field
+seven definitions they need: the relative class number `relativeClassNumber` of a CM-field
 (README 0.4), the predicate `GRHMod` and the normal-tower predicate `HasNormalTower` (0.5), the
-least prime primitive root `leastPrimePrimitiveRoot` (0.6), and Stark's weight `starkAlpha`
-(4.7).
+least prime primitive root `leastPrimePrimitiveRoot` (0.6), the records `ZetaLogDerivRecord` and
+`EulerGammaEnclosure` of Bach's lemma (6.4), and Stark's weight `starkAlpha` (4.7).
 
 Stated here:
 
@@ -63,8 +63,10 @@ Not statable at the pins:
   `W(p, h, r)`, the sieve weights `δ_{ω,s}`, Bach's constant `c(p, x)` and Chen's criterion).
 
 Every finite verification, table or certificate a theorem rests on is a named proposition of the
-README's *Computational hypotheses*, carried as a hypothesis by the theorems that use it. None of
-the theorems stated here uses one, so none of those propositions is declared in this file.
+README's *Computational hypotheses*, carried as a hypothesis by the theorems that use it. Of the
+theorems stated here only 6.4 uses some: the two records under which ExplicitPrimeCounting §6.8
+states Bach's lemma, which neither pinned library nor their owners' signature files declare, so
+they are declared here; no other of those propositions is.
 
 The other statable targets are variants of these headlines or of a supplier's, and are README
 targets: Lee's count (2.3), whose constant differs between the two printings of the source;
@@ -255,12 +257,28 @@ theorem relativeClassNumber_le (K : Type*) [Field K] [NumberField K] [IsCMField 
 
 /-! ## Layer 6: least primitive roots -/
 
+/-- **6.4, ExplicitZetaBounds §0.4b's record of `ζ′/ζ`**, under which ExplicitPrimeCounting §6.8
+states Bach's lemma: `(ζ′/ζ)(2) = −0.569961`, `(ζ′/ζ)(3/2) = −1.505235`, `(ζ′/ζ)(−1) = 1.985054`
+and `(ζ′/ζ)′(−1) = −0.937985`, each to within `10⁻⁶`, the last being the derivative at `−1` of
+the quotient `ζ′/ζ`. -/
+def ZetaLogDerivRecord : Prop :=
+  ‖deriv riemannZeta 2 / riemannZeta 2 - (-0.569961 : ℝ)‖ ≤ (10 : ℝ)⁻¹ ^ 6 ∧
+    ‖deriv riemannZeta (3 / 2) / riemannZeta (3 / 2) - (-1.505235 : ℝ)‖ ≤ (10 : ℝ)⁻¹ ^ 6 ∧
+    ‖deriv riemannZeta (-1) / riemannZeta (-1) - (1.985054 : ℝ)‖ ≤ (10 : ℝ)⁻¹ ^ 6 ∧
+    ‖deriv (fun s : ℂ ↦ deriv riemannZeta s / riemannZeta s) (-1) - (-0.937985 : ℝ)‖ ≤
+      (10 : ℝ)⁻¹ ^ 6
+
+/-- **6.4, ExplicitPrimeCounting §1.6's enclosure of Euler's constant**, the other record under
+which ExplicitPrimeCounting §6.8 states Bach's lemma: `|γ − 0.5772156649| < 10⁻⁹`. -/
+def EulerGammaEnclosure : Prop :=
+  |eulerMascheroniConstant - 0.5772156649| < (10 : ℝ)⁻¹ ^ 9
+
 /-- **6.4, the least prime primitive root under the generalized Riemann hypothesis**
-(`mcgowntrevinotrudgian2016` Theorem 2). For a prime `p ≥ 10⁹` with `GRHMod p`,
-`ĝ(p) ≤ ((8/5)(2^{ω(p−1)} − 1) log p)²`, where `ω(p − 1)` is the number of distinct prime
-factors of `p − 1`. -/
+(`mcgowntrevinotrudgian2016` Theorem 2). For a prime `p ≥ 10⁹` with `GRHMod p`, under the two
+records of Bach's lemma, `ĝ(p) ≤ ((8/5)(2^{ω(p−1)} − 1) log p)²`, where `ω(p − 1)` is the number
+of distinct prime factors of `p − 1`. -/
 theorem leastPrimePrimitiveRoot_le_grh (p : ℕ) [NeZero p] (hp : p.Prime) (hp9 : 10 ^ 9 ≤ p)
-    (hGRH : GRHMod p) :
+    (hGRH : GRHMod p) (hζ : ZetaLogDerivRecord) (hγ : EulerGammaEnclosure) :
     (leastPrimePrimitiveRoot p : ℝ) ≤
       ((8 / 5) * (2 ^ (p - 1).primeFactors.card - 1) * Real.log p) ^ 2 := by
   sorry
