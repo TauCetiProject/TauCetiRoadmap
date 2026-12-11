@@ -2078,7 +2078,7 @@ TauCetiRoadmap StableReduction (Layer 4); Tau Ceti (affine blow-up charts).
 DeformationAndDerivedPatchingAlgebra consumes K0.1 and K0.4–K0.7 for local cohomology and K3.1
 for Rees modules. Macaulayfication is outside this roadmap's scope.
 DirectSummandsAndBigCohenMacaulay consumes K0.8 for the transport of systems of parameters along
-completion, quotients and flat maps in its §4.7.
+completion, quotients and flat maps in its §4.7, and along finite maps in its §0.4.
 
 ## Worked examples
 
