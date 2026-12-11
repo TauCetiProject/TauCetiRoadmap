@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ColemanPowerSeries","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the norm-compatible unit group, Teichmüller splitting and Tate line, Galois actions, the unramified coefficient tower and the semilocal tower","state":"partial"},{"id":"Layer 1","remaining":"Coleman norm and trace, norm-limit convergence, base and unramified Coleman interpolation","state":"partial"},{"id":"Layer 2","remaining":"cyclotomic unit series and smoothing, the raw and normalized Coleman maps, reciprocity","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"16f209bd0318958187976b3cba778403ffc4af54c452581339930d11933e6aa1","roadmap":"ColemanPowerSeries","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+# Status: ColemanPowerSeries
+
+This file documents the status of the ColemanPowerSeries roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The finite levels of the base cyclotomic tower `ℚ_p(ρ_n)` are in place, and so are the two formal tools: the Frobenius basis of `ℤ_p[[T]]` and the weighted logarithmic derivative. None of the roadmap's main theorems has been proved. Coleman's norm and trace, interpolation, the Coleman map and reciprocity have not been started, and neither has anything in Layers 3 and 4.
+
+### Named results
+
+- **The integral closure in a prime-power cyclotomic extension**: over an integrally closed domain `R` in which `p` is prime, the integral closure of `R` in a `p^k`-th cyclotomic extension of its fraction field is `R[ζ−1]`, with `Φ_{p^k}(X+1)` Eisenstein at `p` ([`IsPrimitiveRoot.integralClosure_eq_adjoin_sub_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/IntegralClosure.html#IsPrimitiveRoot.integralClosure_eq_adjoin_sub_one)). Over `ℤ_p` this gives each level the [integral power basis](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/PadicTower/Basic.html#TauCeti.padicCyclotomicField.integralPowerBasis) in `ζ_n−1`.
+- **Irreducibility of prime-power cyclotomic polynomials**: `Φ_{p^k}` is irreducible over the fraction field of any integrally closed domain in which `p` is prime, for instance `ℚ_p` or a finite unramified extension of it ([`Polynomial.irreducible_cyclotomic_prime_pow_of_prime`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/Irreducible.html#Polynomial.irreducible_cyclotomic_prime_pow_of_prime)).
+- **The Frobenius power basis**: if `R` is `p`-adically complete and `p` is a nonzerodivisor, then `R[[T]]` is free over itself through `F ↦ F((1+T)^p−1)`, with basis `(1+T)^i` for `i<p` ([`PowerSeries.frobeniusBasis`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/FrobeniusBasis.html#PowerSeries.frobeniusBasis)).
+- **Unit lifting at a finite level**: every unit of the integers of `ℚ_p(ρ_n)` is the value at `ζ_n−1` of a unit series that is a polynomial of degree below `p^n(p−1)` ([`exists_polynomial_lift_powerSeriesEval`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/PadicTower/PowerSeries.html#TauCeti.padicCyclotomicField.exists_polynomial_lift_powerSeriesEval)).
+- **Twisting of the logarithmic derivative**: substituting `(1+T)^r−1` multiplies `Δ` by `r`, for any exponent in a binomial ring, `ℤ_p` included ([`PowerSeries.mahlerLogDeriv_eq_smul_subst_binomialSeries`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/MahlerDerivation.html#PowerSeries.mahlerLogDeriv_eq_smul_subst_binomialSeries)). This is the identity the Galois-equivariance of the Coleman map rests on.
+
+### Notable definitions and infrastructure
+
+- [**The local cyclotomic tower**](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/PadicTower/Basic.html#TauCeti.padicCyclotomicField) `ℚ_p(ρ_n)` sits inside a fixed algebraic closure, built on a chosen compatible system of roots. It has relative degree `p`, minimal polynomial `X^p−ζ_n` between levels, and the signed norm formulas for `ζ_{n+1}` and `ζ_{n+1}−1`. Each integer ring is local with maximal ideal `(ζ_n−1)` and residue field `ZMod p`, and is compact in its norm topology. A [continuous relative norm](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/PadicTower/RelativeNorm.html#TauCeti.padicCyclotomicField.integralNorm) between consecutive integer rings and their units supplies the transition maps for the norm-compatible unit group.
+- [**Convergent evaluation at `ζ_n−1`**](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/PadicTower/PowerSeries.html#TauCeti.padicCyclotomicField.powerSeriesEval): a continuous `ℤ_p`-algebra map from `ℤ_p[[T]]` to the integers of each level, characterised as the unique continuous extension of polynomial evaluation.
+- [**The Mahler logarithmic derivative**](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/MahlerDerivation.html#PowerSeries.mahlerLogDeriv) `Δf=(1+T)f′/f` on units of `R[[T]]` for an arbitrary commutative ring. It comes with product, inverse and power rules, a weighted chain rule, and the fact that its kernel over a torsion-free ring is the constant units. It is the first arrow of the Coleman map.
+
+### Roadmap coverage
+
+Layer 0 is partial. Its base-tower part is in place through the finite-level structure: roots, degrees, power bases, the integral closure, reduction and the residue field, the norm topology, the relative integral norm and evaluation. The norm-compatible unit group `U∞` and everything after it are absent: residues of compatible towers, the Teichmüller splitting, the signed Tate line, Galois actions, the unramified coefficient tower `E(ρ_n)` with its Frobenius, and the semilocal tower. Layer 1 is partial. The Frobenius scalar algebra, coordinates modulo `p^r` and the Frobenius basis are done, roughly §§1.1–1.12; continuity of the coordinate assembly is not evident. The determinant norm, the trace, the norm-limit estimates and interpolation, both base and unramified, are not done. Layer 2 is partial. The logarithmic derivative and its rules are done, including the cyclotomic and binomial-exponent substitution identities. The cyclotomic unit series, smoothing, the raw and normalised Coleman maps and reciprocity are not. Layers 3 and 4 are untouched.
+
+## The frontier
+
+- **The norm-compatible unit group `U∞`** (§0.72 onward): the continuous relative norm on units is available, so the equalizer, its compactness and the residue analysis are the next step. The README specialises the carrier from IntegralIwasawaTheory §7.1.
+- **Coleman's norm and trace** (§§1.13–1.19): define them as the determinant and trace of multiplication in the Frobenius basis, and compute `N(1+T)`, `N(T)` and `τ=pψ`. The basis they need is now in place.
+- **Norm-limit convergence and interpolation** (§§1.36–1.44, 1.101): this needs the norm congruences and the unit lifting above. It also needs Weierstrass preparation from PadicMeasuresIwasawaAlgebras, which the README names as the supplier, for separation by evaluations.
+- **The unramified coefficient tower** (§0.85 onward): the levels `E(ρ_n)` and the fixed-root Frobenius `σ_n`. The irreducibility theorem above already covers its coefficient rings.
+- **The Coleman map and reciprocity** (§§2.12–2.39): the cyclotomic unit series `((1+T)^a−1)/T` and the raw map `Col₀`. These depend on interpolation and on the measures and Amice transforms supplied by PadicMeasuresIwasawaAlgebras.

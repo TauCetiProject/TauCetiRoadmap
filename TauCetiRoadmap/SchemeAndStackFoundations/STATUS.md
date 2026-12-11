@@ -1,61 +1,43 @@
-<!--tauceti-status:v1 {"roadmap":"SchemeAndStackFoundations","to_sha":"01ef2fa22fc85dd69c8d7063fa166205dadb9d5c","ts":"2026-11-26T03:46:25Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"0.9 non-affine approximation, 0.12 colimit form, 0.14 Elkik, 0.15, 0.20-0.21, 0.23a, 0.24 reflection results, 0.25-0.26","state":"partial"},{"id":"Layer 1","remaining":"effective descent along general fpqc coverings (1.1), fppf descent (1.2), quotient by an etale equivalence relation is an algebraic space (1.5) onward","state":"partial"},{"id":"Layer 2","remaining":"Leray and Cech spectral sequences (2.2), torsor pullback along morphisms of sites (2.3), ample Serre vanishing (2.6), 2.9","state":"partial"},{"id":"Layer 3","remaining":"affine-or-projective dichotomy (3.1), Riemann-Roch on curves (3.3), Weil comparison for Picard groups (3.4), 3.5 onward","state":"partial"},{"id":"Layer 4","remaining":"lifting criterion (4.1), deformation functors (4.3), formal functions and algebraization (4.9-4.10), generic flatness and Chow over Noetherian base (4.12)","state":"partial"},{"id":"Layer 5","remaining":"proper pushforward and flat pullback on Chow groups (5.2), freeness of top-dimensional Chow groups (5.1), first Chern class (5.3) onward","state":"partial"}],"readme_sha":"180774d70dd21d53dc8b9cf0fd4b56252387996f3010279b757fdbf8acc58996","roadmap":"SchemeAndStackFoundations","to_sha":"01ef2fa22fc85dd69c8d7063fa166205dadb9d5c"}-->
+<!--tauceti-status:v1 {"roadmap":"SchemeAndStackFoundations","to_sha":"dfc51369fece4ab1f97325cd589e1cb30b9400b9","ts":"2026-12-10T13:41:51Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"0.9 approximation of general qcqs schemes, 0.12 colimit form, 0.14 Elkik, 0.15, 0.20-0.21, 0.23a, affineness and integrality in 0.24, 0.25-0.26","state":"partial"},{"id":"Layer 1","remaining":"fppf descent of quasi-finite morphisms and spaces (1.2), the etale quotient theorem (1.6), stackification's universal property and 2-fibre products (1.18), most of 1.7-1.25","state":"partial"},{"id":"Layer 2","remaining":"Hilbert 90 on the small etale site (2.11), Tor-independent base change and perfect generation (2.18), duality from 2.19 on","state":"partial"},{"id":"Layer 3","remaining":"affine-or-projective (3.1), vector-bundle Riemann-Roch (3.3), Weil comparison (3.4), Pic0 as Jacobian (3.6), 3.5, 3.7, Omega^1 vs diagonal conormal in 3.8","state":"partial"},{"id":"Layer 4","remaining":"smooth iff formally smooth (4.1), deformation functors (4.3), formal functions and algebraization (4.9-4.10), 4.12 over Noetherian base, nc_to_snc (4.17)","state":"partial"},{"id":"Layer 5","remaining":"Chow-level pushforward and flat pullback (5.2), first Chern class (5.3), deformation to the normal cone and Gysin maps (5.5) onward, Hodge index in 5.10","state":"partial"}],"readme_sha":"e2d108d512025036472a46bec378aef216b245fbaf8b800f5fbd42b504d1265e","roadmap":"SchemeAndStackFoundations","to_sha":"dfc51369fece4ab1f97325cd589e1cb30b9400b9"}-->
 # Status: SchemeAndStackFoundations
 
-This file documents the status of the SchemeAndStackFoundations roadmap up until `01ef2fa` (2026-11-26T03:46:25Z). There may have been subsequent updates.
+This file documents the status of the SchemeAndStackFoundations roadmap up until `dfc5136` (2026-12-10T13:41:51Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** All six layers are partial. Descent, quasi-coherent cohomology and Chow groups each now have a recognised theorem: affine faithfully flat descent, Serre's affineness criterion and the localization sequence. None of the summit theorems (Keel–Mori, Grothendieck duality, Schlessinger, de Jong, Grothendieck–Riemann–Roch) has begun.
+**At a glance.** All six layers are partial, each with recognised theorems. No summit has been started: Keel–Mori, Grothendieck duality, Schlessinger, de Jong and Grothendieck–Riemann–Roch.
 
 ### Named results
 
-- **Faithfully flat descent of quasi-coherent modules on affine schemes**: for `R → S` faithfully flat, quasi-coherent modules on `Spec R` are equivalent to descent data along `Spec S → Spec R`, so such data are effective ([`isEquivalence_toDescentData_specMap`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Affine.html#TauCeti.AlgebraicGeometry.Descent.isEquivalence_toDescentData_specMap)).
-- **Serre's criterion for affineness**: a quasi-compact scheme on which `H¹` of every quasi-coherent module vanishes is affine ([`isAffine_of_subsingleton_cohomology_one`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Cohomology/AffinenessCriterion.html#AlgebraicGeometry.Scheme.isAffine_of_subsingleton_cohomology_one)).
-- **The localization sequence for Chow groups**: for `Z` closed in `X` with open complement `U`, over a field, `CH_n(Z) → CH_n(X) → CH_n(U) → 0` is exact ([`exact_pushforward_restrict`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Chow/Localization.html#TauCeti.AlgebraicGeometry.Chow.ChowGroup.exact_pushforward_restrict)).
-- **The divisor class comparison**: for an integral Noetherian scheme of dimension `n`, locally of finite type over a field, the Weil divisor class group is `CH_{n-1}` ([`classGroupEquivChowGroup`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Chow/DivisorClass.html#TauCeti.AlgebraicGeometry.Chow.classGroupEquivChowGroup)).
-- **Torsor classes and `H¹`**: for an abelian sheaf `F` on a site, isomorphism classes of `F`-torsors are in bijection with `H¹(F)`, compatibly with connecting maps ([`NonabelianH1.equivSheafH`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/NonabelianCohomology/SheafH.html#CategoryTheory.Sheaf.NonabelianH1.equivSheafH)).
+- **Fpqc descent of quasi-coherent modules** — quasi-coherent modules [form a stack for the fpqc topology](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Descent/QuasicoherentSheaf/Fpqc.html#TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fpqcTopology), so descent data along fpqc coverings are effective (Stacks 023T).
+- **Serre vanishing for ample line bundles** — for `X` proper over a Noetherian ring and `L` ample, [the higher cohomology of `F ⊗ L^n` vanishes for large `n`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Cohomology/Ample.html#TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple) (Stacks 0B5U).
+- **The Kummer sequence** — `0 → μ_n → 𝔾_m → 𝔾_m → 0` is exact [on the fppf site for every positive `n`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Sites/Big/Kummer.html#AlgebraicGeometry.Scheme.kummerSequence_fppf_shortExact).
+- **Line bundles are `𝔾_m`-torsors** — for any topology between Zariski and fpqc, [the frame torsor `Isom(𝒪_S, L)` gives a bijection](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/LineBundle/FrameTorsor.html#TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClass_bijective) from line bundle classes onto classes of `𝔾_m`-torsors on the big site.
+- **Riemann–Roch on a surface, without the canonical class** — [`2χ(a) = 2χ(𝒪) + a · a + λ(a)`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Chow/SurfaceIntersection/EulerCharacteristic.html#TauCeti.AlgebraicGeometry.Chow.two_mul_eulerCharBelow), where an additive form `λ` takes the place of `−K · a`.
 
 ### Notable definitions and infrastructure
 
-- **The total direct image** [`Rf_*`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/Derived/TotalDirectImage.html#AlgebraicGeometry.Scheme.Hom.totalDirectImage) on unbounded derived categories of modules is built from K-injective replacements. With [`D_QCoh`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/Derived/DQCoh.html#TauCeti.AlgebraicGeometry.Coherent.DQCoh), it is the starting point for §2.18 and the duality sections after it.
-- **Chow groups** ([`Chow.ChowGroup`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Chow/Basic.html#TauCeti.AlgebraicGeometry.Chow.ChowGroup)) now come with restriction to opens and with [flat pullback of cycles](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Chow/FlatPullback.html#TauCeti.AlgebraicGeometry.Chow.cyclesPullback), weighted by fibre lengths.
-- **The Picard groupoid** ([`picardGroupoid`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/LineBundle/PicardGroupoid.html#TauCeti.AlgebraicGeometry.picardGroupoid)) has `π₀` the Picard group and `π₁` the global units, and pullback is monoidal. Line bundles are [determined by their `𝔾_m`-frame torsors](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/LineBundle/FrameTorsor.html#TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClass_injective).
+- **Stackification.** On any site where every covering sieve contains a covering sieve generated by a `w`-small family, [the stackification of a prestack is a stack](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/Stackification/IsStack.html#TauCeti.Stack.isStack_stackification) (Stacks 02ZN). On a presheaf of types, with side conditions on sheafification, [stackification is sheafification](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/Stackification/OfPseudofunctor/Discrete.html#TauCeti.Stack.stackificationOfPseudofunctorDiscreteEquiv). Fppf stacks in groupoids are closed under [small pseudo-limits](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Stack/Limit.html#TauCeti.AlgebraicGeometry.StackInGroupoids.limit).
+- **Derived categories of `𝒪_X`-modules.** The [total direct image](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/Derived/TotalDirectImage.html#AlgebraicGeometry.Scheme.Hom.totalDirectImage) `Rf_*` has [open base change](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/Derived/BaseChange.html#AlgebraicGeometry.Scheme.Hom.restrictTotalDirectImageIso). With the [derived tensor–internal Hom adjunction](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/Derived/InternalHom.html#TauCeti.AlgebraicGeometry.Coherent.derivedTensorInternalHomAdj), this starts §2.18 and the duality sections.
+- **Conormal sheaves under base change.** For a cartesian square of immersions, the [comparison of conormal sheaves](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/NormalCone/Pullback.html#AlgebraicGeometry.Scheme.Hom.conormalPullbackHom) is always an epimorphism and an isomorphism along flat maps. It gives, for a flat group scheme, [the diagonal's conormal sheaf as the pullback of the identity section's](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/GroupScheme/Conormal.html#TauCeti.GroupScheme.conormalDiagonalIsoPullbackOne).
 
 ### Roadmap coverage
 
-All six layers are partial.
-
-- **Layer 0.** §0.5 and most of §§0.13–0.14 are complete. Perfection is functorial, preserves fibre products and is compatible with étale base change. Still open:
-  - non-affine Noetherian approximation (§0.9);
-  - the colimit form of `(R_p)^h` (§0.12) and Elkik's lifting (§0.14);
-  - essential surjectivity in §0.23a;
-  - §0.24's reflection results;
-  - §0.15, §§0.20–0.21 and §§0.25–0.26.
-- **Layer 1.** It has algebraic spaces, also over a base scheme, together with étale equivalence relations and the quotient sheaf. It also has affine faithfully flat descent, Zariski descent of quasi-coherent modules and stacks in groupoids. Still open:
-  - effective descent along general fpqc coverings (§1.1);
-  - fppf descent of spaces (§1.2);
-  - the quotient sheaf being an algebraic space (§1.5);
-  - almost everything from §1.6 on.
-- **Layer 2.** It has higher direct images and their quasi-coherence and filtered colimits. It also has Serre's criterion, torsors and `H¹`, cohomology with supports, the étale-to-Nisnevich comparison and the first derived-category foundations. Still open:
-  - the Leray and Čech spectral sequences (§2.2);
-  - pullback of torsor classes along morphisms of sites (§2.3);
-  - ample Serre vanishing (§2.6).
-- **Layer 3.** It has genus invariance, part of §3.3's degree laws and the Picard groupoid. Still open:
-  - the affine-or-projective dichotomy (§3.1);
-  - Riemann–Roch on curves (§3.3);
-  - the Weil comparison for Picard groups (§3.4);
-  - everything from §3.5 on.
-- **Layer 4.** It has thickenings, formal smoothness without the lifting criterion, the coefficient category, `Spf` and formal completion, coherent formal modules on `Spf A` as finite `A`-modules, modifications, regular schemes, and Chow's lemma over an affine base.
-- **Layer 5.** It has Chow groups, the divisor class comparison, the localization sequence, flat pullback of cycles and numerical equivalence on surfaces.
+- **Layer 0** has pseudo-coherence (§0.5), Hartogs extension (§0.6), linear Noether normalization (§0.7a), affine approximation (§0.9), the henselization strand through most of §§0.13–0.14, and most of §0.24. Still open: general Noetherian approximation, Elkik's lifting, and §§0.15, 0.20–0.21, 0.23a, 0.25–0.26.
+- **Layer 1** has §1.1 for quasi-coherent modules, presentations of algebraic spaces, quotient sheaves and representable torsors. §1.18 has stacks in groupoids, site-level stackification with its sheafification comparison, and pseudo-limits. §1.15's frame-torsor bijection is in place for sheaf torsors. Still open: the étale quotient theorem (§1.6), fppf descent of quasi-finite morphisms (§1.2), and most of §§1.7–1.25.
+- **Layer 2** has Leray, higher direct images, Serre's affineness criterion and ample vanishing, and the cohomology of projective space including top-degree duality. Also Kummer and Artin–Schreier exactness, torsor classes as `H¹`, and the start of §2.18. Still open: Hilbert 90 as a group statement (§2.11), the rest of §2.18, and duality from §2.19 on.
+- **Layer 3** has genus invariance, the Picard groupoid, Picard excision, `Pic(ℙⁿ) ≅ ℤ`, period and index (§3.6), and the conormal-sheaf step towards §3.8's invariant differentials. Still open: the affine-or-projective dichotomy (§3.1), Riemann–Roch and Serre duality for vector bundles on curves (§3.3), the Weil comparison (§3.4), `Pic⁰` as the Jacobian, §3.5, §3.7 and the rest of §3.8.
+- **Layer 4** has thickenings, `Spf`, exact completion over affine Noetherian bases, regular schemes, strict normal crossings divisors, Chow's lemma over an affine base, and the torsor of lifts with its obstruction class. Missing: the formally smooth criterion, deformation functors, formal functions, algebraization and `nc_to_snc`.
+- **Layer 5** has Chow groups, the localization sequence, normal cones of regular immersions with flat base change, degrees of zero-cycles, and Riemann–Roch and adjunction on surfaces without `K`. Missing: Chow-level pushforward and pullback, Chern classes, deformation to the normal cone, Gysin maps and Hodge index.
 
 ## The frontier
 
-- **Effective fpqc descent of quasi-coherent modules (§1.1).** The affine faithfully flat case and Zariski gluing are proved; what remains is arbitrary fpqc coverings.
-- **Proper pushforward and flat pullback on Chow groups (§5.2).** Both exist on cycles; what remains is that they preserve rational equivalence, and the base-change square.
-- **Quotients by étale equivalence relations (§1.5).** The quotient sheaf exists; what remains is that `U/R` is an algebraic space for an étale equivalence relation.
-- **The Leray spectral sequence (§2.2).** Leray acyclicity and the edge maps are in place. What remains is `H^p(D, R^q f_* F) ⇒ H^{p+q}(C, F)` itself and the Čech-to-cohomology spectral sequence.
-- **Chow's lemma over a Noetherian base (§4.12).** The affine-base case is proved; what remains is a non-affine Noetherian base, with generic flatness and flattening by blowup.
+- **Invariant differentials (§3.8).** The conormal comparison is done; `Ω¹_{G/S} ≅ f^* e^* Ω¹_{G/S}` still needs the diagonal's conormal sheaf identified with `Ω¹_{G/S}`. The abelian-variety statement and `abelJacobi_differentials` (which needs §§3.3 and 3.6) come after.
+- **Hilbert 90 (§2.11).** The line bundle–torsor bijection must still be shown to respect the group laws, and the small étale form `H¹(X_ét, 𝔾_m) ≅ Pic(X)` proved.
+- **Proper pushforward and flat pullback on Chow groups (§5.2).** Both exist on cycles; compatibility with rational equivalence and the base-change square remain.
+- **Tor-independent base change (§2.18).** Still needed beyond open base change: the general statement `Lg^* Rf_* K ≅ Rf'_* Lg'^* K` for a Tor-independent square, the projection formula, and perfect generation.
+- **The rest of §1.18.** The reports do not record `stackificationUniversal`, the `Isom`-sheafification statements, or 2-fibre products.
