@@ -48,7 +48,9 @@ containing the point and closed under S and the inverses of its elements. When t
 finite, the inverses may be dropped. Layer 0 also proves that membership in G is decided by sifting
 along a base through representatives of the basic orbits. Layer 1 defines the ten models from their
 ATLAS files and proves their orders; the planned route is the order formula, but any proof is
-acceptable. Layer 2 builds the surjections. It uses the models of Layer 1 but not their orders,
+acceptable. It also shows that the stabilizer of a point in the model of M24 has order 10200960 and
+that the number of points each of its elements fixes is determined by the element's order. Layer 2
+builds the surjections. It uses the models of Layer 1 but not their orders,
 except in its corollaries on the size of the presented group.
 
 ## Conventions
@@ -326,8 +328,9 @@ For a letter `x : Fin 24`, `MulAction.stabilizer M24 x` is the stabilizer of `x`
 letters other than `x`; for `g` in it, `Nat.card (MulAction.fixedBy (Fin 24) g)` is the number
 of letters that `g` fixes. Prove, for every `x`:
 
-- `Nat.card (MulAction.stabilizer M24 x) = 10200960 = 2⁷ · 3² · 5 · 7 · 11 · 23`;
-- every `g` in `MulAction.stabilizer M24 x` has `orderOf g` in
+- `card_stabilizer_M24`:
+  `Nat.card (MulAction.stabilizer M24 x) = 10200960 = 2⁷ · 3² · 5 · 7 · 11 · 23`;
+- `card_fixedBy_stabilizer_M24`: every `g` in `MulAction.stabilizer M24 x` has `orderOf g` in
   `{1, 2, 3, 4, 5, 6, 7, 8, 11, 14, 15, 23}` and fixes exactly the number of letters that the
   table below assigns to its order.
 
@@ -335,11 +338,12 @@ of letters that `g` fixes. Prove, for every `x`:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | letters fixed by `g` | 24 | 8 | 6 | 4 | 4 | 2 | 3 | 2 | 2 | 1 | 1 | 1 |
 
-The stabilizer is not compared here with the 23-point carrier `M23` of 1.1; comparisons of
-carriers are CFSGBasicProperties P1's, as Scope and ownership records. The route has four steps,
-each a target.
+The stabilizer is not compared here with the 23-point carrier `M23` of 1.1; its consumer does not
+need that comparison. The route has four steps, each a target.
 
-1. **Order.** `M24` is transitive on the letters (Tau Ceti `TauCeti.Sporadic.M24.isPretransitive`),
+1. **Order.** The carrier `M24` of 1.1 is Tau Ceti's `TauCeti.Sporadic.M24`: both are the closure
+   of the same two permutations (`TauCeti.Sporadic.M24_def`).
+   `M24` is transitive on the letters (Tau Ceti `TauCeti.Sporadic.M24.isPretransitive`),
    so the stabilizer has index 24 (`MulAction.index_stabilizer_of_transitive`), and
    `Subgroup.card_mul_index` with 1.2 gives `244823040 / 24 = 10200960`.
 2. **Conjugation.** For `h : Equiv.Perm (Fin 24)`, the letters fixed by `h * g * h⁻¹` are the
@@ -380,8 +384,8 @@ each a target.
    divides it (no order 12 or 28). Every order is therefore one of the twelve of the table, and
    the table holds.
 
-*Needs:* §1.1, §1.2; Tau Ceti `TauCeti.Sporadic.M24.isPretransitive`; Mathlib
-`MulAction.stabilizer`, `MulAction.fixedBy`, `MulAction.index_stabilizer_of_transitive`,
+*Needs:* §1.1, §1.2; Tau Ceti `TauCeti.Sporadic.M24_def`, `TauCeti.Sporadic.M24.isPretransitive`;
+Mathlib `MulAction.stabilizer`, `MulAction.fixedBy`, `MulAction.index_stabilizer_of_transitive`,
 `Subgroup.card_mul_index`, `MulAction.smul_fixedBy`, `Equiv.Perm.cycleType_conj`,
 `Equiv.Perm.lcm_cycleType`, `Sylow.ofCard`, `IsPGroup.iff_orderOf`, `IsPGroup.exists_le_sylow`,
 `Sylow.isPretransitive_of_finite`, `Function.minimalPeriod`,
