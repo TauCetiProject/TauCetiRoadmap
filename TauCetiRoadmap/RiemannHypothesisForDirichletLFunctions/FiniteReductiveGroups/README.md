@@ -1436,7 +1436,7 @@ class function `f` with `f(su) = f(s)` for every Jordan decomposition `g = su` �
 DeligneLusztigTheory §2.8 (b); for the products, the Mackey formula (ReductiveGroups Layer 7d) and
 cuspidality. (d) DeligneLusztigTheory §1.5 (d) for `f = b_{θ̃′}^{(n)}` and `T = T_{(n)}`.
 
-*Needs:* 1.1, 4.4 (for (d)), 5.1; ReductiveGroups Layer 7d; DeligneLusztigTheory §§1.5, 2.8 (b).
+*Needs:* 1.1, 5.1; ReductiveGroups Layer 7d; DeligneLusztigTheory §§1.5, 2.8 (b).
 
 **Checks.**
 - For `GL₂` (DeligneLusztigTheory §1.5 (c), and (d) at `θ̃′ = 1` for the Coxeter torus): `⟨Ind_B 1, 1⟩ = 1`, `⟨1 − St, 1⟩ = 1`,
@@ -1698,7 +1698,7 @@ For `GL₂`, `R_{T₁}^G(1) = 1 + St` and `R_{T_s}^G(1) = 1 − St`, of degree `
 
 Layers 0–3, with 5.1 and 5.7. From Layer 5, 4.4, 4.5, 4.7 and 4.9 use the wider form of 5.1 (the Coxeter torus
 `T_{(n)}`, its normaliser and the absence of a proper rational Levi subgroup containing it), whose route uses nothing of
-Layer 4, and 4.8 uses the definition of a label (5.7), which rests through 5.2 on 4.2–4.4, 4.7 and 4.9 and not on 4.8; so
+Layer 4, and 4.8 uses the definition of a label (5.2), which rests through 5.2 on 4.2–4.4, 4.7 and 4.9 and not on 4.8; so
 item by item the dependencies between the two layers are acyclic. ReductiveGroups Layers 7, 7a, 7b, 7c, 7d, 7C and 9E, with §7a.3 (4.1) and §§7h.2, 7i.2, 7i.3 (4.8, 4.11); DeligneLusztigTheory Layer 1 (4.1–4.11) and §§2.2, 2.4, 2.5, 2.7–2.9 (4.4, 4.5, 4.7–4.11); RepresentationTheory/CharacterTheory Layer 3; EtaleCohomologyFoundations §F.2.5a and EtaleDualityAndPerverseSheaves §7.6 (4.1, 4.2).
 
 ## Layer 5: Green's theory of `GL_n(𝔽_q)`
@@ -1837,6 +1837,10 @@ and for each of them except `(2, 6)` the first inequality fails by inspection. F
 them is `(|O| − |O'|)/N = 0`, both orbits having `n` elements. Dropping that term, the inequality at `(2, 6)` reads
 `63 ≤ 6·((2³ − 1) + (2² − 1)) = 60`, which is false. (For `n = 1` there is nothing to prove.)
 
+An irreducible character `χ` of `GL_n(𝔽_q)` **has label** `m` if `χ` is a constituent of a Harish-Chandra product
+`σ_{θ_1} × ⋯ × σ_{θ_r}` of cuspidal characters (5.2) with `m(O) = #{i : θ_i ∈ O}`; in the labelled form the label is the
+monic polynomial `∏_O P_O^{m(O)}` of degree `n` with nonzero constant term.
+
 *Needs:* 4.2–4.4, 4.7, 4.9; 5.1; 2.4(c); DeligneLusztigTheory §§1.9, 2.8 (b); Mathlib
 `GaloisField`, Fourier analysis on finite abelian groups (`AddChar`).
 
@@ -1889,7 +1893,7 @@ degree, and for every label for the multiplicativity of labels.
 
 Let `m` be a squarefree label of degree `n` over `𝔽_q` (`m(O) ≤ 1` for every `O`), with `σ_O = σ_{θ_O}` (5.2) for the
 orbits with `m(O) = 1`, `L_m = ∏_{m(O)=1} GL_{|O|}` and `σ_m = ⊠_{m(O)=1} σ_O`. Then `R_{L_m}^G(σ_m)` is an irreducible
-character; it is the only irreducible character of label `m` (5.7); it is generic; and its degree is
+character; it is the only irreducible character of label `m` (5.2); it is generic; and its degree is
 `ψ_n(q)/∏_{m(O)=1}(q^{|O|} − 1)`. For every prime `p`: if irreducible characters `χ′` of `GL_{n′}(𝔽_p)` and `χ″` of
 `GL_{n″}(𝔽_p)` have labels `m′` and `m″`, every irreducible constituent of `χ′ × χ″` has label `m′ + m″`; and every
 Harish-Chandra product of cuspidal characters has a generic irreducible constituent (4.11 (d)).
@@ -1910,7 +1914,7 @@ character; the `χ_λ` are pairwise distinct, `E_m = {χ_λ : |λ| = m}`, `E_m` 
 `⊗_O p_1`, which is also `⊗_O e_1` and `⊗_O s_{(1)}`; the degree from DeligneLusztigTheory §2.7. The multiplicativity of labels from DeligneLusztigTheory §2.6
 (b), (d); the generic constituent is 4.11 (d).
 
-*Needs:* 4.11; 5.1 (the pairs `(T_{m,ρ}, θ_{m,ρ})`), 5.2, 5.7 (the definition of the label); DeligneLusztigTheory
+*Needs:* 4.11; 5.1 (the pairs `(T_{m,ρ}, θ_{m,ρ})`), 5.2 (the cuspidal characters and the definition of the label); DeligneLusztigTheory
 §§2.6, 2.7.
 
 **Checks.**
@@ -2060,9 +2064,7 @@ every prime field. The route written here is not that proof's: it is the deducti
 characters) with DeligneLusztigTheory §2.6 (d) (the characters of a label form one Harish-Chandra series), for every clause but the
 idempotents `z_m`.
 
-An irreducible character `χ` of `GL_n(𝔽_q)` **has label** `m` if `χ` is a constituent of a Harish-Chandra product
-`σ_{θ_1} × ⋯ × σ_{θ_r}` of cuspidal characters (5.2) with `m(O) = #{i : θ_i ∈ O}`; in the labelled form the label is the
-monic polynomial `∏_O P_O^{m(O)}` of degree `n` with nonzero constant term. Over every finite field `𝔽_q`: every
+Over every finite field `𝔽_q`: every
 irreducible character of `GL_n(𝔽_q)` has exactly one label; the central idempotent `z_m` of `ℂ[GL_n(𝔽_q)]`, the sum of
 the central idempotents of the characters of label `m`, satisfies `z_m z_{m′} = 0` for `m ≠ m′` and `Σ_m z_m = 1`; and the
 series of a squarefree label has exactly one character (5.4), which is generic. For every prime `p`: every Harish-Chandra
@@ -2312,7 +2314,7 @@ read as characters of `𝔽_{(q^l)^{m/l}}^× = 𝔽_{q^m}^×`, each regular of d
 (so the product is irreducible, DeligneLusztigTheory §2.6 (d)). Then `τ∘F ≅ τ`, and there are an isomorphism `A : τ → τ∘F` (`A∘τ(g) = τ(F(g))∘A`)
 with `A^l = 1` and a sign `ε ∈ {±1}` such that `Sh_l(χ_{σ_θ})(δ) = ε·tr(τ(δ)∘A)` for every `δ ∈ GL_m(k′)`.
 (e) *Labels in prime degree.* Let `d = l` be prime, `χ` the character of a Harish-Chandra product `R_M^G(⊠_i σ_{θ_i})` of
-cuspidal representations, of label `m` (5.7), and `ρ` a representation of `G′` with `Σ_δ conj(Sh_l χ(δ))ρ(δ) ≠ 0`. Then `ρ` has
+cuspidal representations, of label `m` (5.2), and `ρ` a representation of `G′` with `Σ_δ conj(Sh_l χ(δ))ρ(δ) ≠ 0`. Then `ρ` has
 an irreducible constituent of label `m^{(l)}`.
 
 *Route.* (a) Lang's theorem for `GL_n` over `k̄` (ReductiveGroups 7a), `F` extended to the `q`-Frobenius of `GL_n(k̄)`, gives `x`
@@ -2655,7 +2657,7 @@ and that the vector comes from `π₁`.
 Let `F` be a nonarchimedean local field with residue field `k ≅ 𝔽_q`, `a, b ≥ 1`, and
 `J ⊂ GL_{a+b}(𝒪_F)` the group of the matrices whose lower left `b × a` block is `≡ 0` and whose upper left `a × a` block is
 `≡ 1` modulo `ϖ`. Let `χ` be a tamely ramified character of `F^×` with reduction `α` on `k^×`, and `f` a label of degree `a`
-over `k` in which the orbit `{α}` does not occur (in the labelled form of 5.7, `P_O` does not divide `f` for `O = {α}`).
+over `k` in which the orbit `{α}` does not occur (in the labelled form of 5.2, `P_O` does not divide `f` for `O = {α}`).
 Let `π` be an irreducible smooth representation of `GL_{a+b}(F)` with a vector `x` such that `π(h)x = α(det h̄)·x` for every
 `h ∈ J`, `h̄` the reduction of the lower right `b × b` block of `h`, and such that the series idempotent `z_f` of `f` (5.7)
 does not kill `x`: `Σ_{g∈GL_a(k)} z_f(g)·π(g̃)x ≠ 0`, with `g̃ ∈ GL_a(𝒪_F)`, in the upper left block, a lift of `g`. Then
@@ -2712,7 +2714,7 @@ Layers 1 and 5; ReductiveGroups §§7h.1, 7h.2 and DeligneLusztigTheory §2.9 (6
   Gelfand–Graev multiplicity one (2.1, 2.2), derivatives (2.4), the Gelfand–Graev kernel bound (2.5), degenerate
   Gelfand–Graev representations and the Harish-Chandra restriction of `Γ_n` (2.6), the Bessel-type decomposition and
   inequality at the level of the type primes (2.7), the multiplicities of the level in Harish-Chandra induced cuspidal
-  representations (2.8), the cuspidal characters and their values (5.2), Green's parametrisation (5.5), labels (5.7),
+  representations (2.8), the cuspidal characters and their values (5.2), Green's parametrisation (5.5), labels (5.2),
   weights, degenerate Gelfand–Graev multiplicities and Bessel-type shares (5.8), depth-zero supercuspidal representations
   and their parametrisation (6.1, 6.2), labels of depth-zero representations (6.3), representations of depth zero up
   to twist (6.4) and the local type statement (6.5); the tame labelled form of the Conventions.

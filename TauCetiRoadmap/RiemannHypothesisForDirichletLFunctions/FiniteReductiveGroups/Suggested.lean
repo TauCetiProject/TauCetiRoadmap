@@ -61,7 +61,7 @@ The other headline theorems are not statable at the pins.
   power sums to the virtual characters `R_T^G(θ)`; without these the parametrisation is only a
   bijection with Green data carrying the degree formula, a weaker statement. The statements of 5.4
   concern Harish-Chandra products of cuspidal characters, and the series idempotents `z_m` of the
-  weights are defined through the labels of 5.7, which are defined through such products: they lack
+  weights are defined through the labels of 5.2, which are defined through such products: they lack
   Harish-Chandra induction, as 4.7 (c) and 4.8 do.
 * The derivatives of the Gelfand–Graev representation (2.7 (a)) and the multiplicities of the
   Bessel-type characters in Harish-Chandra induced cuspidal representations (2.8): they lack the

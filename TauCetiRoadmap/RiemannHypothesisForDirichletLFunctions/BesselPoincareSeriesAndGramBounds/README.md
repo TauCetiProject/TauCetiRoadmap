@@ -2654,7 +2654,7 @@ Not owned here. The targets of Layer 5 before these (the row spaces, the row tow
 
 - §§2.2, 2.4, 2.5: multiplicity one of Gelfand–Graev representations, the mirabolic subgroup, the Gelfand–Graev convolution bound. Used in 5.17a.
 - The wider form of §2.6 (c), §2.7 (b), (c): degenerate Gelfand–Graev representations of `GL_n`, the Bessel-type induced representations, their decomposition and the multiplicity inequality. Used in 5.22.
-- §5.7, §5.8 (a), (c): labels and series idempotents, Gelfand–Graev weights of labels, and the shares of labels in the Bessel-type induced representations. Used in 5.22, 5.23.
+- §§5.2, 5.7, §5.8 (a), (c): labels and series idempotents, Gelfand–Graev weights of labels, and the shares of labels in the Bessel-type induced representations. Used in 5.22, 5.23.
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 

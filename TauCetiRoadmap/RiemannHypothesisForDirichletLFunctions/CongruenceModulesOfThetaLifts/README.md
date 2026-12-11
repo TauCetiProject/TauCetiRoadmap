@@ -2139,7 +2139,7 @@ ThetaChainsAndFrobeniusPrimeSums use these targets (Downstream consumers above).
 
 ### From FiniteReductiveGroups, a sub-roadmap of this family
 
-- §§5.2, 5.5 (cuspidal characters, Green's parametrisation), §5.7 (labels and series idempotents; a squarefree label carries one
+- §§5.2, 5.5 (cuspidal characters, Green's parametrisation), §§5.2, 5.7 (labels and series idempotents; a squarefree label carries one
   character, which is generic), §5.11 (Shintani descent for `GL_n`), §§6.1–6.4 (depth-zero representations, their
   parametrisation and labels), §6.5 (the local type statement), and the Conventions (the tame labelled form fixed by a
   generator of tame inertia). Used in 7.1, 7.4, 7.9, 7.10b.

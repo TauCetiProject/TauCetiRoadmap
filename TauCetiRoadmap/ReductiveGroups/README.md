@@ -3345,7 +3345,7 @@ simple components, hence is regular. (Steinberg proves 4.3–4.6 for semisimple 
 cover; the reductive case reduces to the derived group.) (Steinberg 1965, 3.1, Lemma 3.2 and Theorem 3.3, pp. 54–55,
 Lemmas 4.1, 4.3 and 4.5 and Theorem 4.6, pp. 57–59, and Remark 4.7 d), p. 60, stated there for semisimple `G`, with a
 definition that admits connected reductive `G`.) *Needs:* 7C.1–7C.5 (the positive-height filtration, the rank-two
-commutator laws and the cell coordinates); Layer 7's Borel and parabolic subgroups and their conjugacy; Layer 2's Lie
+commutator laws and the cell coordinates); §§7.1–7.3's Borel and parabolic subgroups and their conjugacy; Layer 2's Lie
 algebra and adjoint representation; Layer 3's dimension of closed subgroups; Tau Ceti's derived subgroup and simply
 connected semisimple predicate (supplier contracts).
 

@@ -482,7 +482,7 @@ isotropic, so that the space is the complement plus the hyperbolic planes spanne
 here corrects the partner `y` of an isotropic `x` by `μx` with `μ + μ̄ = −h(y, y)`, which exists over every quadratic
 étale algebra because the trace is onto `F`, where the formal proof takes `μ = −½h(y, y)`.
 
-*Corollary of:* GeometryOfNumbersAndQuadraticArithmetic §2.9.3b (the Witt decomposition `ℍ^r ⊥ V_an` of a Hermitian
+*Corollary of:* GeometryOfNumbersAndQuadraticArithmetic §2.12.1 (the Witt decomposition `ℍ^r ⊥ V_an` of a Hermitian
 space over a field with a nontrivial involution, with `r` and `V_an` unique), for a field `E`.
 
 The hyperbolic plane `H` is `E²` with Gram matrix `[[0, 1], [1, 0]]`. Prove that every isotropic
@@ -521,9 +521,9 @@ attach the quadratic form `q_h(x) = h(x, x)` on the `2n`-dimensional `F`-space `
 ([Jacobson], §2, the Theorem and formula (7), p. 267). In
 particular `h` is isotropic if and only if `q_h` is.
 
-This is GeometryOfNumbersAndQuadraticArithmetic §2.9.3c, read for the extension `E/F` in the place of `F/F₀`.
+This is GeometryOfNumbersAndQuadraticArithmetic §2.12.2, read for the extension `E/F` in the place of `F/F₀`.
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §2.9.3c.
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §2.12.2.
 
 **Checks.**
 
@@ -680,7 +680,7 @@ Over `ℚ(i)/ℚ`, `⟨1⟩ ⊥ ⟨2⟩ ≅ ⟨1⟩ ⊥ ⟨1⟩`, and `x ↦ (1 
 
 ### Dependencies
 
-Layer 0; GeometryOfNumbersAndQuadraticArithmetic §2.9, 2.9.2, 2.9.3c (1.3), 3.1.3; PotentialAutomorphyDworkMotivesPartII §0.7 (1.5); Mathlib's sesquilinear forms, trace forms and tensor products.
+Layer 0; GeometryOfNumbersAndQuadraticArithmetic §2.9, 2.9.2, 2.12.2 (1.3), 3.1.3; PotentialAutomorphyDworkMotivesPartII §0.7 (1.5); Mathlib's sesquilinear forms, trace forms and tensor products.
 
 ## Layer 2: local classification
 
@@ -698,7 +698,7 @@ proved directly, in every residue characteristic, from a basis that minimises `�
 `q`. The route written here derives the classification from the index two of the norm group, by local reciprocity, and
 from the fact that the norms together with `0` are not closed under addition.
 
-*Corollary of:* GeometryOfNumbersAndQuadraticArithmetic §2.9.4a (the classification of Hermitian spaces over a
+*Corollary of:* GeometryOfNumbersAndQuadraticArithmetic §2.12.3 (the classification of Hermitian spaces over a
 nonarchimedean local field of characteristic zero, in every residue characteristic, by dimension and determinant class,
 both classes occurring in every dimension, with isotropy in dimension at least three), for `F` of characteristic zero.
 
@@ -807,7 +807,7 @@ inert place a unit Hermitian Gram matrix `B` is written `B = k^*k` with `k` a po
 which yields an integral basis with antidiagonal Gram matrix. The route written here reads the local clauses off the
 classification 2.1 and takes the product formula from the Hilbert product formula of GlobalQuadraticForms 4.1.
 
-*Corollary of:* GeometryOfNumbersAndQuadraticArithmetic §2.9.4b (the Witt index formula over a nonarchimedean local
+*Corollary of:* GeometryOfNumbersAndQuadraticArithmetic §2.12.4 (the Witt index formula over a nonarchimedean local
 field of characteristic zero, with the normalized sign `sgn(V)`, which is `ε(V_v)`), for the local clauses in
 characteristic zero, and §2a.3 (a collection of local Hermitian spaces is coherent exactly when `∏_v sgn(V_v) = 1`),
 for the global product formula.
@@ -4269,7 +4269,7 @@ it) and the integral models of lattice stabilizers (4.6); the forms
 stated in Layers 2–3 of the classification of Hermitian spaces over nonarchimedean local fields and over number
 fields, of Landherr's theorem in both directions, of the coherence criterion in dimension one and of the Hasse
 principle for representations and isotropy, whose general theorems are GeometryOfNumbersAndQuadraticArithmetic
-§§2.9.4a, 2.9.4b and 2a.1–2a.4; the local classification in positive characteristic; compactness of local unitary
+§§2.12.3, 2.12.4 and 2a.1–2a.4; the local classification in positive characteristic; compactness of local unitary
 groups (Layers 2–3); lattices over a Dedekind domain in module form (gluing from local data,
 4.0(f), (g)), duality under orthogonal projection and intersection and the dual index of a projected
 lattice for forms over a Dedekind domain with involution (4.0a), the index of two lattices over a
@@ -4298,7 +4298,7 @@ are the local classification that
 EndoscopicTransferAndUnitaryTraceComparisonPartII takes from this roadmap, and
 3.1–3.2 are the Hasse classification and existence of global Hermitian spaces that
 PELModuliPartII takes from this roadmap and SelmerIwasawaCohomologyPartII asks of AdelicAlgebraicGroups: GeometryOfNumbersAndQuadraticArithmetic
-§2.9.4a (in characteristic zero) and §§2a.1, 2a.2 state them, and 2.1(a), 3.1 and 3.2 are their forms here.
+§2.12.3 (in characteristic zero) and §§2a.1, 2a.2 state them, and 2.1(a), 3.1 and 3.2 are their forms here.
 
 **Consumed, not restated.**
 [GeometryOfNumbersAndQuadraticArithmetic](../../GeometryOfNumbersAndQuadraticArithmetic/README.md) owns the carrier
@@ -4328,7 +4328,7 @@ group schemes.
 theorems of which sections here are corollaries (their `*Corollary of:*` lines), or which they cite for the theorem
 they state (1.3, 1.5, 4.3, 4.6 and 5.3), are owned by their homes: ReductiveGroups §9D.1;
 ReductiveGroupsPartII §RG2.3.5a; GeometryOfNumbersAndQuadraticArithmetic §§2.2.6, 2.4.7, 2.4.8, 2.5.7, 2.7.4–2.7.7,
-2.9.2, 2.9.3, 2.9.3a–2.9.3c, 2.9.4a, 2.9.4b, 2.9.6, 2a.1–2a.5, 3.1.3, 3.2.8, 3.2.9 and 4.4.13; AdelicAlgebraicGroups
+2.9.2, 2.9.3, 2.9.3a and 2.12.1–2.12.2, 2.12.3, 2.12.4, 2.9.6, 2a.1–2a.5, 3.1.3, 3.2.8, 3.2.9 and 4.4.13; AdelicAlgebraicGroups
 §§1.5a, 3.4a, 4.1a, 4.2a, 4.5a; MetaplecticAutomorphicForms §§3.2a, 6.4b; AutomorphicFormsOnReductiveGroups §7.5;
 FiniteGroupInvariants §10.2a; ThetaSeries Layer 9; PotentialAutomorphyDworkMotivesPartII §0.7.
 
@@ -4440,13 +4440,13 @@ label of 4.13.
   groups; used in 6.1a(b)–(d).
 - 4.4.13 `euclidean_dual_transference_upper`: `λ_i(L)λ_{n+1−i}(L^*) ≤ n` for a full Euclidean lattice of
   rank `n` (transference); used in 4.12, and the general theorem of which 4.12 is a corollary.
-- 2.9.3c (Jacobson's theorem, characteristic `≠ 2`): stated, as used by 3.1, in 1.3.
+- 2.12.2 (Jacobson's theorem, characteristic `≠ 2`): stated, as used by 3.1, in 1.3.
 - 2.7.5 (d) (the splitting of a lattice at a dyadic ramified place into modular lattices of rank one or two): stated
   in 4.3.
 - The general theorems of which sections here are corollaries, each named in the section's `*Corollary of:*` line:
-  2.9.3a (Witt's theorems over a field with involution, 1.1), 2.9.3b (the Witt decomposition, 1.2), 2.9.2 (the
-  determinant class, 1.4), 2.9.3 and 2.9.6 (twist and transfer, 1.6), 2.9.4a (the classification over a
-  nonarchimedean local field of characteristic zero, 2.1), 2.9.4b and 2a.3 (the Witt index and the normalized sign,
+  2.9.3a (Witt's theorems over a field with involution, 1.1), 2.12.1 (the Witt decomposition, 1.2), 2.9.2 (the
+  determinant class, 1.4), 2.9.3 and 2.9.6 (twist and transfer, 1.6), 2.12.3 (the classification over a
+  nonarchimedean local field of characteristic zero, 2.1), 2.12.4 and 2a.3 (the Witt index and the normalized sign,
   coherent collections; 2.4, 3.4), 2a.1, 2a.2, 2a.4, 2a.5 (Landherr's theorem, existence, embeddings, subspaces; 3.1,
   3.2, 3.5, 5.9), 2.2.6 and 2.7.4 (gluing, the invariants of a Hermitian lattice; 4.0), 2.5.7 (the index of two
   lattices, 4.0b), 2.7.5 (Jordan splittings, 4.1), 2.7.6 (unimodular lattices and the classification by Jordan type;

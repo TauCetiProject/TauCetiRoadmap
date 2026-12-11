@@ -1489,7 +1489,7 @@ of 2.9:
 
 - *tame condition:* read as elements of `𝔽_g^× ⊂ 𝔽̄_g^×` through the tame labelled form of
   FiniteReductiveGroups (Conventions) fixed by a topological generator of tame inertia at `w_v` (the
-  choice for which the roots of a label, FiniteReductiveGroups §5.7, are the eigenvalues of the tame generator on the Langlands
+  choice for which the roots of a label, FiniteReductiveGroups §5.2, are the eigenvalues of the tame generator on the Langlands
   parameter), every `χ_{v,j}` is a square, the `2m + 1` elements `1, χ_{v,j}, χ_{v,j}^{−1}` (`1 ≤ j ≤ m`) are distinct, and their
   prime-to-`ℓ` parts are distinct for every prime `ℓ ∉ 𝔅(r, g)` (2.7); it holds by the lemma below;
 - *the finite group:* `K(g)_v` is the principal congruence subgroup of level `g` of `Stab(L^Y_{0,v})`, and
@@ -1610,7 +1610,7 @@ Gelfand–Graev group `P_0(v)`; for `r_S ≥ 1`, `χ₂` (which involves the ent
 The lemma is elementary. The levels and the test vectors follow from [FormalProof],
 `Formalism/LocalToGlobal/Columns/FiniteSumNonzeroLargeDepth.lean` (`Formalism.L2.Col.LocE.JGsym`).
 *Needs:* 2.1–2.9; HermitianFormsAndLattices §§2.3, 5.2(d)(ii);
-FiniteReductiveGroups Conventions (tame labelled form), §5.7 (labels), §2.2 (Gelfand–Graev multiplicity
+FiniteReductiveGroups Conventions (tame labelled form), §5.2 (labels), §2.2 (Gelfand–Graev multiplicity
 one), §2.7 (b) (Bessel-type pairs).
 
 ### 2.9b Levels at the level primes
@@ -1706,7 +1706,7 @@ The levels and the test vector follow from [FormalProof],
 
 ### Dependencies
 
-FrobeniusRestrictedRieszSums §§0.1, 0.3, 0.4, 0.6, 0.8a, 0.9; HermitianFormsAndLattices §§2.1, 2.3, 3.1, 3.2, 4.2, 5.2, 5.5, 6.3; ThetaLiftsForDefiniteUnitaryGroups §§0.1, 2.5; ThetaKernelsForUnitaryDualPairs §§3.46a, 4.4a; MetaplecticAutomorphicForms §3.3; FiniteReductiveGroups (Conventions; §§2.2, 2.7, 5.7); RieszSumsOverPrimesAndExceptionalZeros §§1.7b, 2.9b; AutomorphicFormsOnReductiveGroups §2.4; DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3; ClassicalGroups §6.1 and Layer 5; BaseChangeAndGaloisRepresentationsForUnitaryGroups §6.3a; SlopesOfHermitianVectorBundles §3.5; ComplexMultiplicationAndExplicitReciprocity §§3.2, 4.3; ClassFieldTheory Layers 11–13; GlobalNumberFields (Completed) Layers 2, 8–10; Chebotarev (Completed) Layer 10; NumberFieldArithmetic (Completed); Mathlib `NumberField.exists_ideal_in_class_of_norm_le`, `Ideal.sum_ramification_inertia_eq_finrank`; ShimuraVarieties §5.9; ImaginaryQuadraticClassNumber H3.1; EllipticCurves Layer 4; and, named in the `*Corollary of:*` lines of 2.6, 2.6a and 2.7, ExplicitNumberFields §0.7, ArakelovGeometryAndAbelianHeights §1B.5 and AnalyticNumberTheoryPartI §1.7b.
+FrobeniusRestrictedRieszSums §§0.1, 0.3, 0.4, 0.6, 0.8a, 0.9; HermitianFormsAndLattices §§2.1, 2.3, 3.1, 3.2, 4.2, 5.2, 5.5, 6.3; ThetaLiftsForDefiniteUnitaryGroups §§0.1, 2.5; ThetaKernelsForUnitaryDualPairs §§3.46a, 4.4a; MetaplecticAutomorphicForms §3.3; FiniteReductiveGroups (Conventions; §§2.2, 2.7, 5.2); RieszSumsOverPrimesAndExceptionalZeros §§1.7b, 2.9b; AutomorphicFormsOnReductiveGroups §2.4; DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3; ClassicalGroups §6.1 and Layer 5; BaseChangeAndGaloisRepresentationsForUnitaryGroups §6.3a; SlopesOfHermitianVectorBundles §3.5; ComplexMultiplicationAndExplicitReciprocity §§3.2, 4.3; ClassFieldTheory Layers 11–13; GlobalNumberFields (Completed) Layers 2, 8–10; Chebotarev (Completed) Layer 10; NumberFieldArithmetic (Completed); Mathlib `NumberField.exists_ideal_in_class_of_norm_le`, `Ideal.sum_ramification_inertia_eq_finrank`; ShimuraVarieties §5.9; ImaginaryQuadraticClassNumber H3.1; EllipticCurves Layer 4; and, named in the `*Corollary of:*` lines of 2.6, 2.6a and 2.7, ExplicitNumberFields §0.7, ArakelovGeometryAndAbelianHeights §1B.5 and AnalyticNumberTheoryPartI §1.7b.
 
 ## Layer 3: The column chain on definite unitary groups
 
@@ -2910,7 +2910,7 @@ The roadmaps of the family named under Downstream consumers above use these stat
 
 ### From FiniteReductiveGroups, a sub-roadmap of this family
 
-- Conventions (the tame labelled form fixed by a generator of tame inertia), §2.2 (regular characters and Gelfand–Graev representations; multiplicity one), §2.7 (b) (the Bessel-type pairs), §5.7 (labels). Used in 2.9a.
+- Conventions (the tame labelled form fixed by a generator of tame inertia), §2.2 (regular characters and Gelfand–Graev representations; multiplicity one), §2.7 (b) (the Bessel-type pairs), §5.2 (labels). Used in 2.9a.
 
 ### From DiscreteSeriesCoefficientsAndAutomorphicMetrics, a sub-roadmap of this family
 

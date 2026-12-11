@@ -642,7 +642,7 @@ with `K(g)_v`-fixed vectors has depth zero, and its `K(g)_v`-invariants form one
 representation in the Harish-Chandra series of a cuspidal datum with blocks of sizes `(d_c)` has a nonzero vector fixed
 by the unipotent radical of type `(a, r − a)` only if its Harish-Chandra restriction to `GL_a × GL_{r−a}` is nonzero,
 which forces `a = Σ_{c∈J} d_c` for a set `J` of blocks (FiniteReductiveGroups §1.2); for the series
-of `𝔣_v` the block sizes are the degrees of the irreducible factors (FiniteReductiveGroups §5.7); for `a ≤ r/2` use (4), for `a > r/2`
+of `𝔣_v` the block sizes are the degrees of the irreducible factors (FiniteReductiveGroups §5.2); for `a ≤ r/2` use (4), for `a > r/2`
 apply (4) to `r − a`, since subset sums are closed under complements. (v) (a) A squarefree label has every multiplicity
 `m(O) = 1`, so its series has exactly one character, which is generic (FiniteReductiveGroups §5.7), and
 `W(L_v, σ_v) = ∏_OS_{m(O)}` is trivial (FiniteReductiveGroups §1.4), so `End(R_{L_v}^{GL_r}σ_v)` is one-dimensional (FiniteReductiveGroups §1.3): the induced
@@ -2534,7 +2534,7 @@ theta functions (5.4, 5.8, 5.10a).
 ### From FiniteReductiveGroups, a sub-roadmap of this family
 
 - 1.2 (Harish-Chandra series), 1.3 (endomorphism algebras), 1.4 (Hecke algebras of type A), 2.2 (regular characters and
-  Gelfand–Graev representations; multiplicity one), 5.2, 5.5 (cuspidal characters, Green's parametrisation), 5.7 (labels and
+  Gelfand–Graev representations; multiplicity one), 5.2, 5.5 (cuspidal characters, Green's parametrisation), 5.2, 5.7 (labels and
   series idempotents; a squarefree label carries one character, which is generic), 6.3 (labels of depth-zero
   representations), and the Conventions (the tame labelled form fixed by a generator of tame inertia). Used in 5.3, 5.9;
   5.7 also in 5.8e.
