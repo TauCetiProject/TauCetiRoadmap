@@ -162,9 +162,16 @@ instances of `Weighted/PreservesLimit.lean`). (Riehl, Defs 2.6, 2.7, Ex. 2.9, Re
 *Needs:* Mathlib `coend`, `Functor.weightedLimObjObj`, `Limits.weightedLim`; Tau Ceti
 `Functor.Elements.colimitWithWeight`, `Functor.Elements.mapWeightedColimit`.
 
-**2.1.2.** Prove Fubini for weighted colimits. (Standard.)
+**2.1.2.** Prove Fubini for weighted colimits: for `M` with small colimits, small categories `A` and `B`,
+weights `W : Bᵒᵖ ⥤ Type` and `V : Aᵒᵖ × B ⥤ Type`, and `X : A ⥤ M`, there is an isomorphism
+`(W ∗_B V) ∗_A X ≅ W ∗_B (V ∗_A X)`, natural in `W`, `V` and `X`. Here `W ∗_B V : Aᵒᵖ ⥤ Type` is the
+weighted colimit of `V` read as a diagram `B ⥤ (Aᵒᵖ ⥤ Type)`, and `V ∗_A X : B ⥤ M` sends `b` to
+`V(−, b) ∗_A X`. For `B` the terminal category and `W` a set `U` it reads `(U × V) ∗_A X ≅ U · (V ∗_A X)`.
+The isomorphism extends to the Leibniz products of §2.3.1: `(w ∗̂_B v) ∗̂_A f ≅ w ∗̂_B (v ∗̂_A f)` for maps
+`w : W ⟶ W'`, `v : V ⟶ V'` and `f : X ⟶ Y`. (Riehl, proof of Cor. 4.21, p. 19; Prop. 2.4 (i), p. 5, for the
+Leibniz form.)
 
-*Needs:* §2.1.1.
+*Needs:* §2.1.1, §2.3.1.
 
 ### 2.2 Projective and injective weak factorization systems
 
@@ -303,11 +310,20 @@ proof of Thm 1.6; HTT, Cor. A.2.9.15 for strict Reedy categories.)
 *Needs:* §3.1.3, §3.2.2.
 
 **3.3.3.** Prove: at an object `x`, the cell of §3.3.1 in degree `n` is an identity when the degree of `x` is
-less than `n`, and is the relative latching map of `f` at `x` when it equals `n`; under `(D→)`, when the
-degree of `x` exceeds `n`, it is a pushout of a coproduct of relative latching maps of `f` indexed by orbit
-representatives of maps of `A→` into `x` from objects of degree `n`. (Riehl, Rem. 8.1, (8.4), p. 33.)
+less than `n`, and is the coproduct of an identity with the relative latching map of `f` at `x`, hence a
+pushout of it, when it equals `n`; under `(D→)`, when the degree of `x` exceeds `n`, it is a pushout of a
+coproduct of relative latching maps of `f` indexed by orbit representatives of maps of `A→` into `x` from
+objects of degree `n`. (Riehl, Rem. 8.1, (8.4), p. 33.)
 
 *Needs:* §3.3.1, §1.1.5.
+
+**Checks.**
+
+- For the simplex category, `x = [1]` and `n = 1`, the maps `[1] ⟶ [1]` of degree 0 are the two constant
+  maps, so the cell at `[1]` is the coproduct of the identity of `Y([1]) ⊔ Y([1])` with the relative
+  latching map of `f` at `[1]`. For `f` the identity of a cosimplicial set `Y` with `Y([1])` finite and
+  non-empty, the source of the cell has three times as many elements as that of the relative latching map,
+  so the two are not isomorphic arrows.
 
 ### Dependencies
 
@@ -352,7 +368,8 @@ the Reedy structures, so its left adjoint is left Quillen and its right adjoint 
 cofibrant `X` the maps `sk_m X ⟶ sk_n X ⟶ X` are Reedy cofibrations between Reedy cofibrant objects.
 (Berger–Moerdijk, Lemma 6.4, Prop. 6.5.)
 
-*Needs:* §3.1.5, §3.3.1, §4.1.3; Part ModelCategories §2.1.1.
+*Needs:* §3.1.5, §3.3.1, §4.1.3; Part ModelCategories §2.1.1; Tau Ceti
+`Functor.LeftExtension.weightedPresheafIso`.
 
 ### 4.2 Bifunctors, colimits and realization
 
@@ -417,7 +434,7 @@ equivalences of both structures are levelwise.
 
 ### Dependencies
 
-Layers 1–3; Part ModelCategories.
+Layers 1–3; Part ModelCategories; Tau Ceti.
 
 ## Layer 5: Reedy weak factorization systems
 
