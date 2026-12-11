@@ -510,6 +510,9 @@ inversion in a sphere with its derivative, and the polar decomposition of Lebesg
 - **Hyperfunctions** owns, in its harmonic Runge step, the Newton potential of a compactly
   supported distribution in `ℝ^(2n)` and its exterior multipole expansion; 5.1 is in `ℝ³`, for
   integrable densities, with Legendre polynomials.
+- **CoulombAndRieszGases** consumes 4.1 (Newton's shell theorem) in its §1.1 (spatial means and
+  ball smearing of the Coulomb kernel) and §1.5 (Newton's theorem for radial measures); it treats
+  the planar logarithmic case itself.
 
 Not treated here: the planar case (logarithmic kernel) of Layers 2–4, the generalized Liouville
 and Bôcher theorems (Axler–Bourdon–Ramey, Theorems 9.10–9.11), Earnshaw's theorem, Newton's and

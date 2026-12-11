@@ -678,7 +678,12 @@ Proposition 4.1.6, (4.1.6)), from the spectral change of variables of §5.2 for 
 Specialize it to the circular unitary ensemble: eigenangles in `[0,2π)` with density
 `((2π)^n n!)⁻¹ ∏_{i<j}|e^{iθᵢ}-e^{iθⱼ}|²` and independent Haar eigenflags. Prove complex Schur
 triangularization and the complex Ginibre joint eigenvalue density by the Schur change of variables
-with its triangular-coordinate Jacobian. Prove the HCIZ integral for Hermitian `A, B` and real `t`,
+with its triangular-coordinate Jacobian, in exchangeable form
+(`ginibreComplex_eigenvalue_density`): for `M` of law `ginibreComplex n n` (entries of
+`E|Mᵢⱼ|² = 1`), the eigenvalues numbered by an independent uniform permutation have density
+`ϕ_n(z) = (π^n ∏_{k=1}^n k!)⁻¹ e^{-∑|zᵢ|²} ∏_{i<j}|zᵢ-zⱼ|²` on `ℂⁿ`, that is
+`E F(λ₁, …, λ_n) = ∫ F ϕ_n` for every symmetric bounded measurable `F`.
+Prove the HCIZ integral for Hermitian `A, B` and real `t`,
 with continuous extensions at repeated eigenvalues and `t = 0`:
 `∫ exp(t tr(AUBU*)) dU = c_n t^(-n(n-1)/2) det[exp(t aᵢ bⱼ)] / (Δ(a)Δ(b))`, `c_n = 1!·2!⋯(n-1)!`,
 `Δ(a) = ∏_{i<j}(aⱼ-aᵢ)`, when `t ≠ 0` and both spectra are simple, and a separate nonsingular
@@ -690,6 +695,8 @@ rank-one formula. *Needs:* §5.2; RepresentationTheory/CompactGroups.
 - HCIZ, `n = 2`: as `t → 0`, `det ≈ t(a₂-a₁)(b₂-b₁)` and the right side tends to `c_2 = 1 = ∫ 1`;
   the opposite Vandermonde sign would give `-1`.
 - Complex Ginibre, `n = 1`: density `π⁻¹ e^{-|z|²}`.
+- Complex Ginibre, `n = 2`: `∫∫ e^{-|z₁|²-|z₂|²}|z₁-z₂|² = 2π² = π² · 1! · 2!`, so `ϕ_2` has mass
+  `1`.
 
 ### Examples
 
@@ -1215,6 +1222,12 @@ the [authors' errata](https://www.wisdom.weizmann.ac.il/~zeitouni/cormat.pdf#pag
 Define logarithmic capacity (AGZ, just before Lemma 2.6.2). For `V = x²/2` identify the minimizer as
 `semicircleReal 0 1` and evaluate its energy and normalization constants. *Needs:* §9.2, §3.3.
 
+This is the case `d = 1`, `s = 0` of the equilibrium problem with an external field of
+[CoulombAndRieszGases](../CoulombAndRieszGases/README.md), which owns the general problem (its
+§1.2): with its potential `V/2`, its energy is `E_V/2`, the minimizer of §9.2 is its equilibrium
+measure, the equilibrium constant here is twice its Frostman constant, and the sets of zero
+capacity here are its polar sets (`IsGasPolar 0`). Nothing here depends on it.
+
 **Checks.**
 
 - `∫ log|x-y| d semicircleReal 0 1 (y) = x²/4 - 1/2` on `[-2,2]`, so the effective potential of
@@ -1330,6 +1343,11 @@ Layers 0–5.
   Tau Ceti's `semicircleReal` and `marchenkoPastur`, the GUE, Ginibre and Haar carriers of
   Layer 5, and the free products, transforms of measures, Weingarten and expected-moment
   interface of Layer 6.
+- [CoulombAndRieszGases](../CoulombAndRieszGases/README.md) consumes §5.4 (the Ginibre eigenvalue
+  density, for its bridge `gasMeasure_eq_ginibreEigenvalueLaw` in its §2.2). Its §2.2 proves the
+  large deviation principle for Coulomb and Riesz gases in every dimension; its case `d = 1`,
+  `s = 0` (with `V_Serfaty = V/2`) agrees with §9.3, which stays the owner of the one-dimensional
+  statement, and §§9.3, 9.4 and 10.3 are Checks there.
 
 ## Scope and ownership
 
@@ -1433,6 +1451,7 @@ Owned elsewhere and consumed here:
 
 ### From Tau Ceti
 
+- Ginibre: `ginibreComplex` (for §5.4's exchangeable eigenvalue density).
 - `TauCeti.Probability.empiricalMeasureOfFintype` and `empiricalMeasureOfFintype_toMeasure`
   (`TauCeti/Probability/Process/EmpiricalMeasure.lean`): the empirical probability measure of a
   nonempty finite family, with evaluation, integration, pushforward and measurability API.

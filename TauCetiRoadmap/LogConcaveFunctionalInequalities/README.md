@@ -572,6 +572,11 @@ Stated by other roadmaps and consumed, not restated:
   equation.
 - LogSobolevForMarkovChains treats logarithmic Sobolev inequalities for chains on finite sets;
   nothing here is about finite state spaces.
+- MarkovDiffusionOperators 9.2 owns the Poincaré and logarithmic Sobolev inequalities with
+  constant `1/ρ` for `h · N(0, ρ⁻¹ I)` with `h` log-concave, possibly vanishing or singular (for
+  instance the restriction of a strongly log-concave law to a convex set), by Ornstein–Uhlenbeck
+  regularization and the `Γ₂` proof; 2.3 and 2.4 here keep the finite-valued strongly convex
+  potentials on the whole space, with no smoothness assumed, proved by transport.
 - The Ornstein–Uhlenbeck semigroup as such (its Mehler formula, its generator on test functions,
   its Hermite eigenfunctions, hypercontractivity, and the entropy and variance decay of the
   semigroup acting on arbitrary initial laws) is not treated here. The potential `‖x‖²/2` appears
