@@ -665,9 +665,8 @@ scheme of level-three, respectively Legendre, structures on the universal curve 
 surjective over `Y₁(N)` and finite étale over the base of the rigidifier, a relative curve over
 `B`. This is the hypothesis under which the quotient-smoothness theorem of Layer 6.4 applies to
 `Y₁(N)` with its diamond action. -/
-theorem smoothOfRelativeDimension_one_yOne_structureMap (B : Scheme.{u}) (N : ℕ)
+theorem smoothOfRelativeDimension_one_yOne_structureMap (B : Scheme.{u}) (N : ℕ) [NeZero N]
     (hN : ∀ b : B, (N : B.residueField b) ≠ 0) (h4 : 4 ≤ N) :
-    letI : NeZero N := ⟨by omega⟩
     SmoothOfRelativeDimension 1 (EllObj.yOne B N).structureMap :=
   sorry
 

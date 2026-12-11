@@ -2042,7 +2042,8 @@ with their `hasProperty_etale_…`, `hasProperty_isFinite_…` and `hasProperty_
 `eq_one_of_gammaNaiveAction_hom_app_eq_self`, `EllipticCurveGeom.IsFiberwiseInjective` and
 `isFiberwiseInjective_iff_range_eq_ker`.
 
-There is no dependency on §0.8 or Layer 4.
+The statements of this section do not depend on §0.8 or Layer 4; the second Check names the
+Drinfeld problem of §4.2 only for contrast.
 
 ### 3.3 Rigidity of naive level structures
 
