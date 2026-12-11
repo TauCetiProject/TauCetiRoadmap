@@ -170,6 +170,34 @@ separation and weightwise finite-dimensional duality rather than reflexivity of
 the whole infinite-dimensional space. Finite-generation closure of the dual has
 its separate finite-theory supplier; restricted double duality is not tensor rigidity.
 
+1.3a Prove the canonical ordinary and generalized contragredient comparison
+with the trivial auxiliary-grading specialization of HLZ I, Definitions2.25/2.32,
+Theorem2.34 and equation(2.102). Retain finite maximal weight pieces,
+per-coset lower truncation and the separate global lower-bound property.
+Use L(1)-local nilpotence on V for the opposite-coordinate state expansion;
+the finite-piece L(0) Jordan nilpotence on M is a different input. Prove
+the actual restricted-dual submodule is stable under every mode, has the
+claimed maximal generalized weights and retains each stated support bound.
+
+For an all-mode map f:M→N, construct f′:N′→M′ by
+⟨f′λ,x⟩=⟨λ,fx⟩. Prove identity and reversed-composition laws, and
+δ_M:M→M′′ by ⟨δ_Mx,λ⟩=⟨λ,x⟩. Prove δ_M is an all-mode isomorphism
+and δ_N∘f=f′′∘δ_M. Obtain its inverse from weightwise finite-dimensional
+duality, with finite-support pairing on direct sums. The full product dual
+or reflexivity of the infinite-dimensional carrier is not substituted.
+
+For the matched maintained ordinary subcategory, compare the actual complex
+weight spaces, DirectSum inclusions, evaluation pairing, twisted modes and
+the residual-discharged `contragredientModule` of
+Contragredient/Modules/ContragredientClose.lean. The source supplies full
+ordinary-module Jacobi through `contragredientJacobi_holds`; its FHLGen
+file is an all-state ordinary proof, not a generalized-module provider.
+Use SelfDualContragredient.lean `ModuleForm.contraEquiv` for the genuine
+all-mode isomorphism from a fully invariant, weight-orthogonal,
+nondegenerate form. Compare its weightwise bijection and action transport.
+The source `SelfContragredient` predicate records a linear equivalence;
+the canonical self-duality target requires an actual module equivalence.
+
 1.4 For ordinary and grading-restricted generalized modules, prove finite
 generation implies finite weight cosets, and prove the lower-bound equivalences
 for finite cosets. Distinguish local nilpotence of L(1), local nilpotence of each
@@ -517,6 +545,33 @@ the maintained integer-graded comparison. Ordinary traces lie in the common
 solution space; neither equality with that space nor SL₂-stability follows
 from this statement. Those are separate trace-span/transformation targets.
 
+5.1c Compare ordinary-module contragredient traces coefficientwise before
+using any analytic evaluation. For homogeneous v∈V_k and each ordinary
+weight α, write T_M(v,α)=tr_(M_α)(o_M(v)). Using1.3's evaluation pairing,
+the actual finite weight block and the opposite-coordinate mode formula,
+prove
+
+T_(M′)(v,α)=(-1)^k Σ_(j≥0)(1/j!)T_M(L(1)^jv,α).
+
+The sum is finite by local nilpotence on V. The general graded VOA uses its
+actual nilpotence cutoff; the maintained CFT cutoff k.toNat+1 is only its
+specialization. For quasi-primary v, L(1)v=0 reduces this to
+T_(M′)(v,α)=(-1)^k T_M(v,α). Compare the exact source results in
+ContragredientCharacterClose.lean; its one-point equality is formal and
+quasi-primary, not an arbitrary-insertion analytic identity.
+Here k and L(1) use the original conformal grading. Supply5.1's
+square-coordinate comparison before combining this identity with5.1a's
+square-bracket primary MLDE; the two primary conditions are distinct.
+
+For the vacuum obtain dim(M′_α)=dim(M_α), equality of the formal graded
+dimensions and the same c/24-shifted character coefficients. Prove equality
+of complete trace evaluations on each shared convergence domain using5.1's
+growth and HasSum suppliers. Preserve the same q variable and exponential
+prefactor, and justify the finite-tower/sum interchange. Character equality
+does not identify the modules. A generalized or pseudo-trace counterpart
+requires its own Jordan/functional comparison; the ordinary source theorem
+does not supply it by renaming weights.
+
 5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
 ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
 semisimplicity of A(V) required by Zhu's theorem. Choose the finite family
@@ -807,6 +862,10 @@ supplies the whole analytic tensor theorem.
   suppliers and Li degree-zero generation. Classical freeness is downstream
   of its proved surjection and is not a prerequisite for the Li Poisson
   structure, C₂ quotient comparison, or common-MLDE branch.
+- 1.3a's restricted-dual pairing and full action precede5.1c's coefficient
+  trace comparison. Analytic equality additionally needs complete convergence;
+  neither step requires tensor rigidity, a quasi-lisse theorem or an assumed
+  equality of modules having the same character.
 - Genus-one intertwiner blocks and the Verlinde/nonzero-fusing suppliers of
   10.0 precede duality in 10.1. Categorical S identification follows duality.
 
@@ -910,6 +969,16 @@ the divided-translation convention. The generic generation theorem is Li
 Corollary4.3; source support for a presentation-level map alone does not
 replace it or an injectivity theorem.
 
+For1.3a and5.1c, read Contragredient/Modules/Contragredient.lean,
+ContragredientAction.lean, ContragredientTransport.lean,
+ContragredientClose.lean, ContragredientCharacterClose.lean and
+SelfDualContragredient.lean at the same maintained pin. The closed ordinary
+module and `ModuleForm.contraEquiv` are actual action suppliers. Formal
+graded-dimension equality and the linear `SelfContragredient` predicate
+are weaker statements. Retain the quasi-primary hypothesis of the simple
+one-point sign identity and build the full finite opposite-state tower for
+arbitrary insertions. Generalized dual closure follows its own HLZ comparison.
+
 ## References
 
 - Li, *Abelianizing vertex algebras*,
@@ -961,6 +1030,9 @@ replace it or an injectivity theorem.
   [math/0406291v3](https://arxiv.org/abs/math/0406291v3),
   Proposition 5.1, Theorem 5.2, Corollary 5.4 and Theorem 5.5.
 - Huang–Lepowsky–Zhang, logarithmic tensor-category theory:
+  [I:1012.4193v7](https://arxiv.org/abs/1012.4193v7),
+  Definitions2.25/2.32, Theorem2.34 and equation(2.102), with trivial auxiliary
+  grading for the ordinary/generalized categories here;
   [II:1012.4196](https://arxiv.org/abs/1012.4196), Definition 3.10;
   [III:1012.4197](https://arxiv.org/abs/1012.4197),
   Definition 4.15 and Propositions 4.8/4.17;
