@@ -2078,7 +2078,7 @@ TauCetiRoadmap StableReduction (Layer 4); Tau Ceti (affine blow-up charts).
 DeformationAndDerivedPatchingAlgebra consumes K0.1 and K0.4–K0.7 for local cohomology and K3.1
 for Rees modules. Macaulayfication is outside this roadmap's scope.
 DirectSummandsAndBigCohenMacaulay consumes K0.8 for the transport of systems of parameters along
-completion, quotients, finite maps and flat maps in its §4.7.
+completion, quotients and flat maps in its §4.7.
 
 ## Worked examples
 
@@ -2273,6 +2273,21 @@ existing carrier.
   `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase` without a
   finite-type hypothesis. K3.4 uses this exceptional divisor; K3.5 uses the blow-up of the
   non-affine scheme `Bl_I(Spec R)` along `J𝒪` and its charts.
+- `TauCeti.RingTheory.LocalRing.SystemOfParameters`, `TauCeti.RingTheory.AdicCompletion.LocalRing`,
+  `TauCeti.RingTheory.KrullDimension.Integral` and `TauCeti.RingTheory.KrullDimension.Fiber`, read
+  at the Tau Ceti commit `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, supply what K0.8 uses:
+  `TauCeti.IsSystemOfParameters R xs` over a local ring `R` (the length of `xs` is `dim R` and the
+  ideal `(xs)` has radical `𝔪`), `TauCeti.IsSystemOfParameters.exists_pow_le` (over a Noetherian
+  local ring some power `𝔪ⁿ` lies in `(xs)`) and
+  `TauCeti.IsSystemOfParameters.eq_nil_of_ringKrullDim_eq_zero` (in dimension `0` a system of
+  parameters is the empty list); `TauCeti.AdicCompletion.maximalIdeal_eq_map_of_le` (for a
+  finitely generated ideal `I ⊆ 𝔪` of a local ring the maximal ideal of the `I`-adic completion
+  `R̂` is `𝔪R̂`) and `TauCeti.AdicCompletion.ringKrullDim_eq` (for `R` Noetherian local and
+  `I ⊆ 𝔪`, `dim R̂ = dim R`); `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul` (an integral
+  `R`-algebra `S` with `R → S` injective has `dim S = dim R`); and
+  `TauCeti.ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal` (for a local
+  homomorphism `R → S` of local rings with going down and `S` Noetherian,
+  `dim S = dim R + dim S/𝔪S`).
 
 `Suggested.lean` imports `TauCeti.RingTheory.CohenMacaulay.Basic` and
 `TauCeti.RingTheory.Ideal.AffineBlowup.Basic`, and uses `ChartRing I a` as a type synonym for the
