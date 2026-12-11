@@ -1424,8 +1424,8 @@ The API proves the following facts.
   not adapted: its support function `|x| + |y|` is linear on each whole quadrant, not only on the
   chambers of `Σ₂`, so it gives a divisor on `X₂` that is not ample.
 
-*Needs:* §4.2; ShimuraCompactifications §§0.16–0.18; AnalyticToricGeometryPartII §§0.3, 0.5 and
-0.11; Tau Ceti toric fans and cones as consumed by those
+*Needs:* §4.2; ShimuraCompactifications §§0.16–0.18; AnalyticToricGeometryPartII §§0.3, 0.5, 0.8
+and 0.11; Tau Ceti toric fans and cones as consumed by those
 sections.
 
 ### 6.2 A nondegenerate compactification of the moment potential
@@ -2935,6 +2935,9 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 - §0.3 (the character module `S_A(D) = ⊕_{u ∈ W_Σ(D)} Aχ^u` of an invariant divisor over every
   commutative ring `A`, identified with global sections) and §0.5 (the line bundle `O(D)` on `X_{Σ,A}`
   of an integral invariant divisor on a regular fan, for every commutative ring `A`).
+- §0.8 (normal fans of lattice polytopes: for a full-dimensional lattice polytope `P ⊂ M_ℝ`, the
+  normal fan `Σ_P`, defined through `h_P(v) = min_{u ∈ P}⟨u, v⟩`, is a complete fan whose maximal
+  cones are the cones `σ_w` of the vertices `w` of `P`); §6.1 above identifies `Σ_{P_k}` with `Σ_k`.
 - §0.11 (for a full-dimensional lattice polytope `P ⊂ M_ℝ` whose normal fan `Σ_P` is regular, the
   invariant divisor `D_P = Σ_ρ −min_{u ∈ P}⟨u, v_ρ⟩·D_ρ` and every commutative ring `A`, the sections
   `χ^u`, `u ∈ P ∩ M`, of `O(D_P)` on `X_{Σ_P,A}` generate it and define a closed immersion
