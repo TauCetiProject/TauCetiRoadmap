@@ -506,8 +506,8 @@ theorem LayeredExchangeable.map_enrich (hρ : LayeredExchangeable ρ) :
 
 /-- **Relative independence** (Austin, Proposition 3.12, p. 107): under an exchangeable layered
 law, the top-level colours on the even vertices are mutually conditionally independent given the
-whole enrichment. The mutual form is needed: pairwise conditional independence does not suffice
-(Austin's random complete bipartite graph, §3.6). -/
+whole enrichment. The sampling step uses the mutual form; conditional independence of each pair
+of colours would not give it. -/
 theorem LayeredExchangeable.iCondIndepFun_topEven [∀ i, StandardBorelSpace (α i)]
     [StandardBorelSpace β] [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
     ProbabilityTheory.iCondIndepFun (MeasurableSpace.comap enrich inferInstance)
