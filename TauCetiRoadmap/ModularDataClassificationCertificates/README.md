@@ -617,6 +617,49 @@ not a congruence hypothesis; projective data still needs its exact linear
 lift. This source route neither proves the raw finite-list classification
 nor replaces §3.3.5's fusion bound and effective-enumeration obligations.
 
+
+**CRT tensor factors and the same-carrier local-level bound.**
+Make the finite-product irreducible supplier independent of a prior
+product-group classification. For each finite factor G_j, take the
+complete finite irreducible representative family supplied by the generic
+regular-module route. Inflate along actual product projections and form
+external tensor products. Character multiplication and finite-product sum
+factorization make their bilinear character pairings the identity matrix.
+Use the complex characteristic-zero FDRep.simple_iff_char_is_norm_one
+criterion, with its unnormalized sum equal to |∏G_j|, to prove simplicity;
+own the FDRep/Representation bridge. Prove the product conjugacy-class
+bijection. The resulting family count equals #ConjClasses(∏G_j), so the
+existing count-to-coverage theorem supplies all product irreducibles.
+No product irreducible classification is an input to that argument.
+
+Start the global bound with an actual finite-level factorization of the
+chosen linear representation, not just finite image or finite T-order.
+Use ZMod.chineseRemainder for coprime moduli, and
+SpecialLinearGroup.mapEquiv/prodEquiv/piEquiv for the existing ring
+and product-group equivalences. Compose the specified prime-power CRT
+and prove projection/reduction compatibility; transport the representation
+to the actual product and use finite Maschke decomposition and tensor
+intertwiners. Each nonzero local tensor
+factor has dimension at most that of its constituent, hence at most the
+original rank. Only then apply the complete-family local degree bounds;
+retain the independent model-completeness and source degree hypotheses.
+
+For a local group element g, all other coordinates are identity. Nonzero
+remaining tensor-carrier vectors and a functional taking value1 prove
+W(g)⊗id=id iff W(g)=id. Thus the restricted representation kernel equals
+the local-factor representation kernel. Direct-sum kernel intersection
+and the actual reduction/descent theorem
+then give the local exact exponent as the maximum of the constituent
+exponents. Do not replace this with a claim that arbitrary tensor scalars
+cannot cancel. Treat zero carriers, empty decompositions and exponent0
+separately; the latter is trivial level1, outside the positive-exponent
+tables. The constructed local descents and actual CRT transport give a
+factorization at N′=∏p p^(ν_p), with N′ dividing C=321253732800.
+An arbitrary original inflated level N need not divide C. These carrier, character, specified CRT composition/compatibility,
+kernel, maximum and descent proofs remain native targets;
+compatible symmetric bases, projective-to-linear lifts and the full raw
+numerical classification remain separate.
+
 For the binary factors, construct the source quadratic-module dictionary
 of PartI Sätze3–4 (printed474–475), independently of representation
 classification. Its inputs are a finite A_λ=ℤ/p^λ module, Q:M→ℚ/ℤ
