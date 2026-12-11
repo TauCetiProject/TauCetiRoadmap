@@ -439,9 +439,9 @@ V(2) has weights 2,0,−2 and dimension 3; the d=2 monomial xy has norm squared 
   `TauCeti.UniversalEnvelopingAlgebra.moduleFinite_of_isIntegral_of_span_eq_top`
   (`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Finite.lean`) make a surjective image of
   `U(L)` module-finite over central scalars `S` once the images of a finite spanning
-  family of `L` are integral over `S`, and `Subalgebra.centralSubalgebraAlgebra` with
-  `Subalgebra.isScalarTower_centralSubalgebraAlgebra`
-  (`TauCeti/Algebra/Subalgebra/Center.lean`) supply the algebra and scalar-tower
+  family of `L` are integral over `S`, and `Subalgebra.centerAlgebra`
+  (`TauCeti/Algebra/Subalgebra/Center.lean`), with Mathlib's `Subalgebra.toAlgebra` and
+  Mathlib's scalar-tower instances for subalgebras, supplies the algebra and scalar-tower
   structure of a subalgebra of the center. Remark: for a subalgebra R≤Z(U(L)) and a
   finite basis of `L` whose members satisfy monic relations with coefficients in R, these
   declarations give finiteness of `U(L)` over R, by viewing R as the subalgebra
@@ -2692,7 +2692,7 @@ Rees zero fibre.
 | killingSymmetricEquiv_lie | `TauCeti.killingSymmetricEquiv_lieModuleDerivation` |
 | LieHighestWeight.ι_injective | `TauCeti.UniversalEnvelopingAlgebra.ι_injective` |
 | LieHighestWeight.pbwBasis | `Module.Basis.pbwBasis` |
-| LieHighestWeight.module_finite_of_central_monic_relations | `TauCeti.UniversalEnvelopingAlgebra.moduleFinite_of_isIntegral_of_span_eq_top`, over a central subalgebra made a ring of scalars by `Subalgebra.centralSubalgebraAlgebra` |
+| LieHighestWeight.module_finite_of_central_monic_relations | `TauCeti.UniversalEnvelopingAlgebra.moduleFinite_of_isIntegral_of_span_eq_top`, over a central subalgebra made a ring of scalars by `Subalgebra.centerAlgebra` and Mathlib's `Subalgebra.toAlgebra` |
 | pbwSymmetrization | `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization` in each degree; the equivalence of all degrees is ScatteringDiagrams §0.4 (`exists_pbwSymmetrizationEquiv`), with its global equivariance and filtration in `pbwSymmetrization_lie_and_mem_pbwFiltration_iff` |
 | pbwSymmetrization_symbol | `TauCeti.UniversalEnvelopingAlgebra.mk_pbwHomogeneousSymmetrization` on a homogeneous element, `TauCeti.UniversalEnvelopingAlgebra.mk_pbwSymmetrization` on the symmetric power |
 | pbwSymmetrization_mem_center_iff | `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization_mem_center_iff` in each degree (with `L` free); for an arbitrary element it follows from the equivariance clause of `pbwSymmetrization_lie_and_mem_pbwFiltration_iff` and the injectivity its filtration clause gives at n = 0 |
