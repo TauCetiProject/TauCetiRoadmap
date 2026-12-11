@@ -1181,6 +1181,61 @@ conclusion. Primary context: Miyamoto, math/0209101v2, §1, pp. 1–2.
 These source proof terms and their full native closure have a separate gate
 from the canonical carrier/trace/representation transport.
 
+5.3b Transport the source-correct square-mode and slash interfaces, retaining
+the matched nonnegative/CFT specialization and the actual mode convention.
+First extend the ordinary-homogeneous square-coordinate modes linearly over
+the finite ordinary-weight decomposition of the first input. Prove equality
+with the canonical all-state square mode; no single chosen ordinary weight
+is assigned to a mixed state. Prove the full commutator
+
+`[L[0],a[j]]=(L[0]a)[j]−(j+1)a[j]`.
+
+For all square-homogeneous a∈V_[K], v∈V_[n] and every integer j, obtain
+`a[j]v∈V_[K+n−j−1]`. Retain finite coefficient-collapse/truncation suppliers
+when transferring the source proof. The earlier two-mode predicate with a
+simultaneously ordinary- and square-homogeneous first input is a consequence,
+not the full all-input statement. It does not suffice to extend slash to
+arbitrary states. The source SqModeWeight.lean supplies this stronger theorem;
+its earlier conditional graded-block interface does not show its absence.
+
+Construct the internal direct sum of natural square-weight eigenspaces,
+including its actual finite-support decomposition maps and inverse laws.
+Prove natural-weight spanning using the lower-bounded filtration and
+L[0] triangularity; pairwise eigenspace independence alone is insufficient.
+Transport the source positivity hypotheses explicitly. Preserve the separate
+general integer-graded branch if natural-weight spanning is unavailable.
+For each globally linear analytic block F define
+
+`(F|γ)(v,τ)=Σ_k (c_γτ+d_γ)^(−k)F(v_[k],γτ)`.
+
+The sum is finite for each v. Prove linearity in v and F, independence of
+presentation, the homogeneous fixed-weight slash comparison, and identity,
+composition and inverse laws with the chosen right-action/matrix convention.
+A pointwise weight-selector slash on a mixed state is not this linear map.
+Compare the actual shifted conformal vector ω−(c/24)1 and its square weight;
+the ordinary ω is generally not square-homogeneous of weight two.
+
+Using the all-input mode-weight law, prove preservation of holomorphy,
+vanishing, [−2] and ω/Serre equations. Keep the exact G₂ normalization,
+matching weights and finite mode tails. Prove analytic-block and corrected
+square-block presentations agree on the same F and homogeneous inputs.
+Restriction of the linear slash and pointwise slash to square-homogeneous
+inputs agrees, so the latter restriction lies in the image of the actual
+analytic-block space. This is the S-slash membership input of 5.3a; obtaining
+trace spanning and the finite-family representation still requires 5.3a's
+separate separation/spanning arguments.
+**Needs:** 0.2a's conformal/grading and all-state field comparisons, 5.1's
+square-coordinate coefficients and 5.1h's exact analytic blocks; direct-sum
+maps, mode coefficient collapse, finite tails and Möbius/Serre covariance.
+Source proof material: SqModeLinear.lean's sqMode_of_mem_grading;
+SqModeWeight.lean's Lsq_zero_sqMode_comm/sqMode_mem_sqWeightSpace;
+SqWeightNat.lean's sqWeightSpace_nat_spans_top; SqGradedBlock.lean's
+sqWeightSpaceNat_isInternal/sqBlockSlash_of_mem and presentation maps;
+SqGradedBlockSlash.lean's IsSqGradedBlock.sqBlockSlash;
+SqSlashBridge.lean's sqRestrict_sqBlockSlash_eq_blockSlash and
+sqRestrict_blockSlash_mem_analyticBlocks. Full carrier comparisons and source
+native closure remain separate proof gates.
+
 5.4 Build the nonsemisimple rational-weight supplier used in 5.5. For a
 one-point block, construct its lowest q/log coefficient as a symmetric linear
 functional on a sufficiently high finite-dimensional A_n(V), with the central
