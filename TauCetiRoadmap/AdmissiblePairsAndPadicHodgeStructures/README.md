@@ -140,7 +140,7 @@ Let R be a complete characteristic-zero DVR with fraction field K, algebraically
 
 For the fixed-point assertion put kGamma=C^Gamma, where Gamma acts on R preserving its maximal ideal. Require the restriction of the coefficient section to kGamma→R to be fixed pointwise by Gamma, a connected linear G/kGamma and a kGamma-defined class [mu], and gamma(t)=chi(gamma)t for a character chi:Gamma→kGamma×. For every nonzero integer m assume C(chi^m)^Gamma=0, where gamma acts on this twisted coefficient space by c↦chi(gamma)^m gamma(c). Then the Gamma-fixed good type-[mu] lattices are exactly the canonical lattices of kGamma-rational flags in Fl_[mu^-1].
 
-In the p-adic application take K0 complete discretely valued of characteristic zero with perfect residue field of characteristic p, C the completed algebraic closure of K0, R=B_dR+(C), and Gamma=Gal(K0bar/K0). PadicPeriodRings §§2.1, 2.8 give C^Gamma=K0 and the vanishing of every nonzero cyclotomic twist; §3.3 gives gamma(t)=chi_cyc(gamma)t, and §§3.1 and 7.1 give the fixed embedding K0→R. No action of this Galois group on a larger arbitrary C is presumed.
+In the p-adic application take K0 complete discretely valued of characteristic zero with perfect residue field of characteristic p, C the completed algebraic closure of K0, R=B_dR+(C), and Gamma=Gal(K0bar/K0). PadicPeriodRings §1.1 gives C with its continuous Gamma-action, §1.2 gives C^Gamma=K0 and §1.9 the vanishing of every nonzero cyclotomic twist; §3.3 gives gamma(t)=chi_cyc(gamma)t, and §§3.1 and 7.1 give the fixed embedding K0→R. No action of this Galois group on a larger arbitrary C is presumed.
 
 (HKI, arXiv v2, Proposition 3.1.7 and Example 3.1.10, pp. 22–23; HKI line 1043, HKI line 1083). The fixed-point assertion uses the twisted-invariant hypothesis above: infinite-order scaling in Proposition 3.1.7(2) alone does not suffice (HKI line 1047).
 
@@ -154,7 +154,7 @@ For the weight bound compute positive-loop weight coordinates and their truncati
 
 **Acceptance.** The fixed coefficient section and twisted-invariant vanishing are required for fixed-lattice recovery.
 
-*Needs:* §0.4; HodgeTateAndCanonicalSubgroups §2.14; PadicPeriodRings §§2.1, 2.8, 3.1–3.3 and 7.1; RelativeFarguesFontaine §4.10; RelativeFarguesFontaine §4.11; RelativeFarguesFontaine §4.12.
+*Needs:* §0.4; HodgeTateAndCanonicalSubgroups §2.14; PadicPeriodRings §§1.1–1.2, 1.9, 3.1–3.3 and 7.1; RelativeFarguesFontaine §4.10; RelativeFarguesFontaine §4.11; RelativeFarguesFontaine §4.12.
 
 ### Examples
 
@@ -164,7 +164,7 @@ For L2=t^aR the condition t^(i+a)R∩R maps nontrivially to k precisely when i+a
 
 ### Dependencies
 
-- PadicPeriodRings §§2.1, 2.8, 3.1–3.3 and 7.1.
+- PadicPeriodRings §§1.1–1.2, 1.9, 3.1–3.3 and 7.1.
 - HodgeTateAndCanonicalSubgroups §2.14.
 - RelativeFarguesFontaine §4.10.
 - RelativeFarguesFontaine §4.11.
@@ -2017,7 +2017,7 @@ PadicHodgeTheory §§5.5, 7.1 and 7.4 owns perfect-residue-field period functors
 
 ReductiveGroups Layers 1–3, 5, 6A and 7 owns representations, Lie theory, subgroups, quotients, the unipotent radical and parabolic Levi decomposition. HodgeTateAndCanonicalSubgroups §2.14 owns splitting and type of exact tensor filtrations, their stabilizers and flag schemes, including for finite-type affine groups; AdicSpacesPartII R1.3 owns their analytification. HodgeTateAndCanonicalSubgroups §5.1 owns the ordinary Igusa tower and finite étale formal models, and AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, owns full finite-level unit monodromy. Layer 6A supplies the characteristic-zero Levi complement and equivariant vector-layer central series. The adjoint-kernel and observable-quotient refinements have the extension contracts below. AInfCohomology §§AI.2.2–AI.2.3 owns BKF modules, their valid operations, its crystalline-rigidified variant and finite-free Fargues classification; its extension supplies rational rigidified modifications. FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4 owns finite-height Breuil–Kisin modules, which are a distinct category. The comparison in §2.7 consumes the BKF equivalence and is independent of Ax–Lindemann.
 
-At the library pins, Mathlib already provides one-dimensional isocrystals and their classification, the absolute de Rham completion, and the Baire theorems listed below. Tau Ceti already reconstructs points of a known Hopf algebra from tensor automorphisms, supplies finite-subcomodule exhaustion, and realizes closed subgroups with finitely generated defining ideals as exterior-line stabilizers with their subgroup characters. These are used directly. Its Frobenius quotient 𝒳 = 𝒴/φ^ℤ is an adic space when the perfect ring is the ring of integers of a valuation v on a field and its pseudo-uniformizer ϖ has 0 < v(ϖ) < 1 (`TauCeti.FarguesFontaine.spaXAdicSpace` and `TauCeti.FarguesFontaine.isSheaf_spaYPresheaf` in `TauCeti/AlgebraicGeometry/AdicSpace/FarguesFontaine/Adic.lean`, lines 224 and 158), but the pinned library has no vector bundles, modifications or period moduli on it. General Galois theory, rigid Zariski geometry and six operations retain the owners in the contracts; their lemmas are not repackaged as new theorems.
+At the library pins, Mathlib already provides one-dimensional isocrystals and their classification, the absolute de Rham completion, and the Baire theorems listed below. Tau Ceti already reconstructs points of a known Hopf algebra from tensor automorphisms, supplies finite-subcomodule exhaustion, and realizes closed subgroups with finitely generated defining ideals as exterior-line stabilizers with their subgroup characters. These are used directly. Its Frobenius quotient 𝒳 = 𝒴/φ^ℤ is an adic space when the perfect ring is the ring of integers of a valuation v on a field and its pseudo-uniformizer ϖ has 0 < v(ϖ) < 1 (`TauCeti.FarguesFontaine.spaXAdicSpace` and `TauCeti.FarguesFontaine.isSheaf_spaYPresheaf` in `TauCeti/AlgebraicGeometry/AdicSpace/FarguesFontaine/Adic.lean`, lines 226 and 174), but the pinned library has no vector bundles, modifications or period moduli on it. General Galois theory, rigid Zariski geometry and six operations retain the owners in the contracts; their lemmas are not repackaged as new theorems.
 
 ## Exact supplier contracts
 
@@ -2025,19 +2025,19 @@ All imported statements retain their supplier's hypotheses. General local coeffi
 
 ### From Mathlib
 
-Use Mathlib at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`.
+Use Mathlib at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
 
-- `WittVector.Isocrystal`, `WittVector.IsocrystalHom` and `WittVector.IsocrystalEquiv` in `Mathlib/RingTheory/WittVector/Isocrystal.lean`, lines 112, 131 and 137, give modules with a Frobenius-semilinear automorphism and Frobenius-compatible maps. The class itself imposes no finite-dimensionality; finite-dimensional objects are selected explicitly.
-- `WittVector.StandardOneDimIsocrystal` and `WittVector.StandardOneDimIsocrystal.frobenius_apply`, in that file, lines 156 and 171, use Frobenius p^m σ. `WittVector.isocrystal_classification`, line 179, requires an algebraically closed characteristic-p field and finrank = 1. Full Dieudonné–Manin classification comes from VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals.
-- `dense_iInter_of_isOpen` and `nonempty_interior_of_iUnion_of_closed` in `Mathlib/Topology/Baire/Lemmas.lean`, lines 167 and 287, require a Baire space and a countable index type; the second requires a nonempty space and a closed cover. `BaireSpace.of_completelyPseudoMetrizable` in `Mathlib/Topology/Baire/CompleteMetrizable.lean`, line 27, supplies the complete-metrizable instance.
+- `WittVector.Isocrystal`, `WittVector.IsocrystalHom` and `WittVector.IsocrystalEquiv` in `Mathlib/RingTheory/WittVector/Isocrystal.lean`, lines 111, 130 and 136, give modules with a Frobenius-semilinear automorphism and Frobenius-compatible maps. The class itself imposes no finite-dimensionality; finite-dimensional objects are selected explicitly.
+- `WittVector.StandardOneDimIsocrystal` and `WittVector.StandardOneDimIsocrystal.frobenius_apply`, in that file, lines 155 and 170, use Frobenius p^m σ. `WittVector.isocrystal_classification`, line 178, requires an algebraically closed characteristic-p field and finrank = 1. Full Dieudonné–Manin classification comes from VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals.
+- `dense_iInter_of_isOpen` and `nonempty_interior_of_iUnion_of_closed` in `Mathlib/Topology/Baire/Lemmas.lean`, lines 167 and 287, require a Baire space and a countable index type; the second requires a nonempty space and a closed cover. `BaireSpace.of_completelyPseudoMetrizable` in `Mathlib/Topology/Baire/CompleteMetrizable.lean`, line 30, supplies the complete-metrizable instance.
 - The absolute `BDeRhamPlus` completion in `Mathlib/RingTheory/Perfectoid/BDeRham.lean`, line 75, is the adic completion of p-localized Witt vectors of the pretilt at the kernel of Fontaine θ. Its signature requires a commutative p-adically complete ring with p noninvertible and p prime; it does not require a perfectoid instance and does not itself assert a geometric DVR. If p = 0 in the input it is the zero ring. It supplies a native completion carrier. Its geometric DVR hypotheses and the relative coefficient sheaves are consumed through PadicHodgeTheory and RelativeFarguesFontaine; an absolute ring is not a relative period-local-system category.
 
 ### From Tau Ceti
 
-Use Tau Ceti at `2fd255d997f47c0b5d834ee416c7015d55444ce5`. The declaration `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` in `TauCeti/Algebra/AlgebraicGroup/Representation/Tannaka/GroupFunctor.lean`, line 138, identifies a known commutative Hopf algebra's points with tensor automorphisms of scalar extension of finite comodules. It assumes a field, a commutative Hopf algebra and the indicated universe lift. The abstract-category reconstruction consumed here is MotivesAndAlgebraicCycles §§6.1–6.3.
+Use Tau Ceti at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. The declaration `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` in `TauCeti/Algebra/AlgebraicGroup/Representation/Tannaka/GroupFunctor.lean`, line 138, identifies a known commutative Hopf algebra's points with tensor automorphisms of scalar extension of finite comodules. It assumes a field, a commutative Hopf algebra and the indicated universe lift. The abstract-category reconstruction consumed here is MotivesAndAlgebraicCycles §§6.1–6.3.
 
-- `TauCeti.Subcomodule.exists_finite_subcomodule_mem` and `TauCeti.Subcomodule.iUnion_finiteSubcomodules_eq_univ` in `TauCeti/Algebra/Coalgebra/Subcomodule/Finite.lean`, lines 152 and 300, apply to a comodule over a coalgebra free as a module over a commutative semiring. Over a field, they give containment in finite-dimensional subcomodules and exhaustion by them. For the regular comodule Q_p[G], finite algebra generation gives a countable spanning set of monomials; finite sums of subcomodules containing its successive elements give an increasing countable exhaustion.
-- `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer` in `TauCeti/Algebra/AlgebraicGroup/Representation/ExteriorStabilizer/Character.lean`, line 101, assumes a field, a commutative Hopf algebra and a Hopf ideal finitely generated as an ideal. It supplies a line in an exterior power of a finite regular subcomodule, its unique subgroup character and the scheme-theoretic stabilizer equality over every commutative value algebra. For finite-type G the defining ideal is finitely generated by noetherianity; no reducedness or algebraic-closure hypothesis is added to this library input.
+- `TauCeti.Subcomodule.exists_finite_subcomodule_mem` and `TauCeti.Subcomodule.iUnion_finiteSubcomodules_eq_univ` in `TauCeti/Algebra/Coalgebra/Subcomodule/Finite.lean`, lines 112 and 276, apply to a comodule over a coalgebra projective as a module over a commutative semiring. Over a field, they give containment in finite-dimensional subcomodules and exhaustion by them. For the regular comodule Q_p[G], finite algebra generation gives a countable spanning set of monomials; finite sums of subcomodules containing its successive elements give an increasing countable exhaustion.
+- `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer` in `TauCeti/Algebra/AlgebraicGroup/Representation/ExteriorStabilizer/Character.lean`, line 98, assumes a field, a commutative Hopf algebra and a Hopf ideal finitely generated as an ideal. It supplies a line in an exterior power of a finite regular subcomodule, its unique subgroup character and the scheme-theoretic stabilizer equality over every commutative value algebra. For finite-type G the defining ideal is finitely generated by noetherianity; no reducedness or algebraic-closure hypothesis is added to this library input.
 
 ### From TauCetiRoadmap.RelativeFarguesFontaine
 
@@ -2079,9 +2079,9 @@ Consumed sections: AdicSpacesPartII R1.3 / analytification-functor.
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
-Use PadicPeriodRings §§2.1, 2.8's completion of an algebraic closure of any complete discretely valued characteristic-zero field K0 with perfect residue field of characteristic p, its continuous Galois action and `tateSen_H0`: C^G_K0=K0 and H⁰(G_K0,C(m))=0 for every nonzero integer m. Use PadicPeriodRings §§3.1–3.3's de Rham action, cyclotomic uniformizer and graded twists, and PadicPeriodRings §§3.1, 7.1's fixed coefficient embedding K0→B_dR+ reducing to K0→C.
+Use PadicPeriodRings §§1.1–1.2 and 1.9's completion of an algebraic closure of any complete discretely valued characteristic-zero field K0 with perfect residue field of characteristic p, its continuous Galois action and `tateSen_H0`: C^G_K0=K0 and H⁰(G_K0,C(m))=0 for every nonzero integer m. Use PadicPeriodRings §§3.1–3.3's de Rham action, cyclotomic uniformizer and graded twists, and PadicPeriodRings §§3.1, 7.1's fixed coefficient embedding K0→B_dR+ reducing to K0→C.
 
-Consumed sections: PadicPeriodRings §§2.1, 2.8, 3.1–3.3 and 7.1.
+Consumed sections: PadicPeriodRings §§1.1–1.2, 1.9, 3.1–3.3 and 7.1.
 
 ### From TauCetiRoadmap.VStackSheavesAndLisseCategories
 
