@@ -34,6 +34,9 @@ in its own supplier contracts.
    weighted colimits and the Leibniz calculus; latching and matching objects and the cell presentation of a
    diagram; the strict Reedy model structure; the projective and injective Reedy weak factorization systems
    and model structures on diagrams in an accessible model category; Reedy Quillen bifunctors.
+5. [**CylinderModelStructures**](CylinderModelStructures/README.md): exact cylinders and classes of left and
+   right anodyne extensions on a locally presentable category with a cofibrantly generated weak factorization
+   system; the model structure they determine; its slices; final and initial maps; proper and smooth maps.
 
 ## Scope and boundaries
 
