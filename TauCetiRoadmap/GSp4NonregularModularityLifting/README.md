@@ -410,13 +410,28 @@ The conclusion includes W≠0, not only a multiple-of-four dimension assertion. 
 
 *Needs:* §2.7; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; ArithmeticGaloisRepresentations §7.6.
 
+### 2.9 Ordinary local–global compatibility at p
+
+In §2.5, let v|p and let χv be an ordinary p-stabilization of πv, a character of its Jacquet module. The diagonal characters α,β of ρπ|G_(F⁺_v) are those that χv determines through the dual torus and local class field theory. If ρπ|G_(F⁺_v) is de Rham, then WD(ρπ|G_(F⁺_v))ss ≅ recGT(πv|ν|^(−3/2))ss. If moreover π is of general type and ρπ is pure, then WD(ρπ|G_(F⁺_v))^(F−ss) ≅ recGT(πv|ν|^(−3/2)), monodromy included. Neither statement assumes πv spherical; de Rhamness at v is a hypothesis, which §2.4 supplies only at spherical level with four distinct inverse Hecke roots.
+
+(BCGP25, Theorem 1.8.17, p.14, whose diagonal is read from the ordinary p-stabilization; Remark 1.8.20 and its argument, p.14.)
+
+Carry the stabilization along the ordinary family of §2.5: at its regular classical points the ordinary diagonal is read from the stabilization, and the identity of characters specializes. By Frobenius reciprocity πv is a constituent of the principal series induced from χv, whose constituents have the semisimplified parameter of ModularityAndLanglandsExtensions §3.5. The Weil–Deligne functor of PadicHodgeTheory §5.3 is exact on de Rham representations, so WD(ρπ|G_(F⁺_v))ss is the sum of the parameters of the four diagonal characters. The monodromy upgrade is the argument of §2.6 at v: the generic packet has holomorphic local adjoint factor at s=1 (ModularityAndLanglandsExtensions §3.5(vii)), and the pure-monodromy uniqueness of SmoothRepresentationsOfLocalGroups SR.4.5 fixes N.
+
+**Checks.**
+
+- On a geometric Frobenius, unramified α,β with values a,b give Weil–Deligne Frobenius values a, b, q_v/b, q_v/a; the paired products are q_v, the value of the multiplier ε⁻¹. Reading them on an arithmetic Frobenius inverts all four values and gives paired products q_v⁻¹.
+- For a semistable ordinary abelian surface of toric rank one at v, N has rank one; the parameter with the same Frobenius and N=0 has the same semisimplification, so only the general-type and purity upgrade recovers the rank.
+
+*Needs:* §§2.5–2.6; PadicHodgeTheory §5.3; ModularityAndLanglandsExtensions §3.5; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract).
+
 ### Examples
 
 In scalar weight two, a geometric-spin representation with Hodge–Tate multiset {0,0,1,1} becomes a coherent dual-spin representation with multiset {2,2,3,3}: duality negates the weights and twisting by ε⁻³ adds 3. Its multiplier changes from ε⁻¹ to ε⁻⁵, because duality inverts the multiplier and a rank-four scalar twist squares its character. This checks both normalizations and does not infer de Rhamness from an ordinary filtration.
 
 ### Dependencies
 
-ArithmeticGaloisRepresentations §7.6; AutomorphicBundles Layer 5; AutomorphicBundlesPartII Layers 1–3; AutomorphicBundles Layer 11; ShimuraData §§5.9–5.10, 5.18; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicGaloisRepresentationsPartII AG2.6; AutomorphicLFunctionsAndLocalFactors AL.4; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract); Layer 0; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; HodgeTateAndCanonicalSubgroups §§0.2–0.5; AutomorphicBundles Layer 10; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; IntegralHeckeAndGaloisDeterminants IHG.4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.5(vii); PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; SmoothRepresentationsOfLocalGroups SR.4.5 (the Steinberg eigenvalue contract); AutomorphicGaloisRepresentations §0.4. The subsection *Needs* lines give the statement and route inputs separately.
+ArithmeticGaloisRepresentations §7.6; AutomorphicBundles Layer 5; AutomorphicBundlesPartII Layers 1–3; AutomorphicBundles Layer 11; ShimuraData §§5.9–5.10, 5.18; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicGaloisRepresentationsPartII AG2.6; AutomorphicLFunctionsAndLocalFactors AL.4; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract); Layer 0; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; HodgeTateAndCanonicalSubgroups §§0.2–0.5; AutomorphicBundles Layer 10; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; IntegralHeckeAndGaloisDeterminants IHG.4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.5(vii); PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; SmoothRepresentationsOfLocalGroups SR.4.5 (the Steinberg eigenvalue contract); AutomorphicGaloisRepresentations §0.4. The subsection *Needs* lines give the statement and route inputs separately. Section 2.9 also uses ModularityAndLanglandsExtensions §3.5 for the semisimplified parameters of principal-series constituents.
 
 ## Layer 3: Finite-level Hasse transfer and regular Galois systems
 
@@ -1461,7 +1476,7 @@ ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; EndoscopicTransferAnd
 
 ## Downstream consumers
 
-AbelianSurfacesModularity consumes the ordinary weight-two Galois representation and its pure monodromy upgrade (§§2.5–2.6) and the seeds, support, four-chamber rank one and classical weight-two lifting of §§11.2–11.6, with all of their integral-enormousness, seed and patching hypotheses. The odd-p CG theorem and the all-p characteristic-zero theorem have distinct conclusions and premises.
+AbelianSurfacesModularity consumes the ordinary weight-two Galois representation and its pure monodromy upgrade (§§2.5–2.6) and the seeds, support, four-chamber rank one and classical weight-two lifting of §§11.2–11.6, with all of their integral-enormousness, seed and patching hypotheses. The odd-p CG theorem and the all-p characteristic-zero theorem have distinct conclusions and premises. AbelianSurfacesModularity also uses the comparison at the attaching prime of §2.9.
 
 ## Scope and ownership
 
@@ -1525,7 +1540,7 @@ Layer AL.4, local correspondence and local factors. Use the Weil–Deligne/Satak
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 
-§0.4 records, as a proposition and not a theorem, the expected de Rham and crystalline behaviour of the singular-weight coherent Galois representations of this roadmap's §2.3; §§3.2, 3.9 and 3.26 supply the classification and interpolation interfaces used above; §3.30, “The symplectic pairing through unitary descent”, supplies for weights (a,b) with a≥b≥2 and a non-Eisenstein maximal ideal of the anemic Hecke image the semisimple residual representation of CG Lemma 6.9 and, when it is absolutely irreducible, its nondegenerate alternating pairing, under its classification, unitary-descent, coefficient and polarization hypotheses; §3.5(vii) supplies the equivalence between existence of generic members in local GSp₄ packets and holomorphy at s=1 of its adjoint L-factor. The pure-monodromy uniqueness comparison is the separate SmoothRepresentationsOfLocalGroups contract. With the “GSp4ClassificationInputs” contract, use the classification of GSp₄ packets and multiplicity bookkeeping with its full real-group components, central character and transfer normalization; retain the specified twisted weighted fundamental-lemma/stabilization hypothesis wherever that source route assumes it, since unitary classification alone does not establish the GSp₄ input.
+§0.4 records, as a proposition and not a theorem, the expected de Rham and crystalline behaviour of the singular-weight coherent Galois representations of this roadmap's §2.3; §§3.2, 3.9 and 3.26 supply the classification and interpolation interfaces used above; §3.30, “The symplectic pairing through unitary descent”, supplies for weights (a,b) with a≥b≥2 and a non-Eisenstein maximal ideal of the anemic Hecke image the semisimple residual representation of CG Lemma 6.9 and, when it is absolutely irreducible, its nondegenerate alternating pairing, under its classification, unitary-descent, coefficient and polarization hypotheses; §3.5(vii) supplies the equivalence between existence of generic members in local GSp₄ packets and holomorphy at s=1 of its adjoint L-factor. The pure-monodromy uniqueness comparison is the separate SmoothRepresentationsOfLocalGroups contract. With the “GSp4ClassificationInputs” contract, use the classification of GSp₄ packets and multiplicity bookkeeping with its full real-group components, central character and transfer normalization; retain the specified twisted weighted fundamental-lemma/stabilization hypothesis wherever that source route assumes it, since unitary classification alone does not establish the GSp₄ input. Section 2.9 uses §3.5 for the semisimplified parameters of principal-series constituents.
 
 ### From TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra
 

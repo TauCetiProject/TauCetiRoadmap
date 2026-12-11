@@ -4075,6 +4075,48 @@ asserted. *Needs:* 3.9a, 3.12; StableReduction Layer 7 (`HasNodalReduction`);
   `N^{4g²}`.
 - A curve already semistable at a valuation stays semistable after the extension.
 
+### 6.15 Local constancy in `p`-adic families
+
+Let `K` be a finite extension of `ℚ_p` with ring of integers `O`, maximal ideal `m` and residue
+field `k`, let `X` be a smooth `K`-variety, `A → X` an abelian scheme with a polarisation `λ`,
+`x ∈ X(K)` and `N, n ≥ 1`. Prove that `x` has an open neighbourhood `U` in `X(K)`, for the
+`p`-adic topology, such that every `y ∈ U` satisfies:
+
+- `A_y[N] ≅ A_x[N]` as `Gal(K̄/K)`-modules, by an isomorphism carrying the Weil pairing of `λ_y`
+  to that of `λ_x`;
+- for every prime `ℓ ≠ p`, the Frobenius-semisimplified Weil–Deligne representations of
+  `V_ℓ(A_y)` and `V_ℓ(A_x)` are isomorphic; so `A_y` has good, semistable or semistable ordinary
+  (as in 6.11) reduction exactly when `A_x` does, with the same toric rank and the same local Euler
+  factor;
+- if `A` and `λ` extend to a polarised abelian scheme `𝒜` over a smooth `O`-scheme `𝒳` with
+  generic fibre `X`, `x ∈ 𝒳(O)` and `𝒜_x` has ordinary special fibre, then `y ∈ 𝒳(O)` with the
+  same reduction in `𝒳(k)`, and `𝒜_y[p^n] ≅ 𝒜_x[p^n]` as finite flat group schemes over `O`.
+
+No local constancy of `V_p(A_y)` is asserted. The first item is Krasner's lemma for the finite
+étale cover `A[N] → X` with its Weil pairing. The second is Kisin's local constancy for `ℓ ≠ p`
+(Kisin 1999, Theorem 5.1, cited by its locator); good and semistable reduction are read from the
+Weil–Deligne representation by 5.1 and 3.11, the toric rank as the rank of its monodromy, and the
+Euler factor and the Frobenius polynomial of the abelian part of the special fibre, which decides
+its ordinarity, by 3.5 and the weights of 6.10. For the third, the residue disc of `x` in `𝒳(O)`
+is open and its points have special fibre `𝒜_{x,k}`; the Serre–Tate coordinate `q` of
+`AbelianSchemesAndArithmeticModuli:A4.9–A4.10` is given on the disc by convergent power series,
+and the class of `𝒜_y[p^n]` as an extension of its étale part by its multiplicative part is the
+image of `q(y)` modulo `p^n`-th powers, which form an open subgroup of `1 + m`. *Needs:* 3.5,
+3.11, 5.1, 6.10, 6.11; `AbelianSchemesAndArithmeticModuli:A4.9–A4.10`.
+
+**Checks.**
+
+- For `p` odd and split Tate curves over `ℚ_p`, `E_p[p]` and `E_{p(1+p)}[p]` are not isomorphic:
+  their Kummer classes differ by `1 + p`, which is not a `p`-th power, and no power `p^a` with
+  `a` prime to `p` agrees with `p(1 + p)` modulo `p`-th powers. The neighbourhood depends on `N`.
+- For split Tate curves the ratio `log_p(q)/v_p(q)` is an isomorphism invariant of `V_p(E_q)`, and
+  it changes from `q` to `q(1 + p)`; `V_ℓ` is the same for both, so the second item does not
+  extend to `ℓ = p`.
+- For ordinary elliptic curves over `ℤ_p`, `p` odd, with Serre–Tate coordinate `q ∈ 1 + pℤ_p`,
+  the class of `E[p]` is `q` modulo `1 + p²ℤ_p`; the canonical lift (`q = 1`, split `E[p]`) and
+  the curve with `q = 1 + p` lie in one residue disc but have non-isomorphic `E[p]`, so the third
+  item needs more than the same special fibre.
+
 ### Examples
 
 The worked comparisons of this roadmap combines the layers on four examples, each under its own
@@ -4097,7 +4139,7 @@ ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
 §6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**; `AbelianSchemesAndArithmeticModuli:A0.1–A1`,
 `A3`, `A4.4`; CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`;
-Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
+Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. Section 6.15 also uses `AbelianSchemesAndArithmeticModuli:A4.9–A4.10`.
 
 ## Downstream consumers
 
@@ -4148,6 +4190,7 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
 - **LogicAndDefinabilityInNumberTheory** (Néron point counts of dual abelian varieties, its
   §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
   residue field 4.15.
+- **AbelianSurfacesModularity** (local points at 2 and 3): the local constancy of 6.15.
 
 ## Provenance
 
@@ -4727,7 +4770,7 @@ with the prime-to-characteristic and henselian/perfect-field restrictions stated
 Its A4.4 `exteriorCohomology` supplies `H^n_ét(A, ℤ_ℓ) ≅ Λ^n H¹_ét(A, ℤ_ℓ)` over an
 algebraically closed field, naturally in `A`, for 6.10; its A6.5 `poincareReducibility`
 supplies Poincaré complete reducibility over an arbitrary field, imperfect fields
-included, for 3.10.
+included, for 3.10. Section 6.15 uses A4.9 and A4.10 for the Serre–Tate coordinates of ordinary deformations.
 
 Tate modules and Weil pairings have one carrier. For an abelian variety `A` over a field `K`
 and a prime `ℓ ≠ char K`, the Tate module is AbelianSchemesAndArithmeticModuli A4.1's
@@ -4989,3 +5032,5 @@ formulas are consumed from FreeGroupsAndLimitGroups §2.2a.
   1976, §I, Theorem 1, for the determinant-line construction of 5.3d.
 - P. Deligne, *Le discriminant d'une courbe*, Appendix 3 to *Lettre à Quillen*,
   for the discriminant section in 5.3d–5.3e.
+- M. Kisin, *Local constancy in p-adic families of Galois representations*, Math. Z. 230 (1999),
+  569–593, DOI 10.1007/PL00004706: Theorem 5.1, for 6.15, cited by its locator.
