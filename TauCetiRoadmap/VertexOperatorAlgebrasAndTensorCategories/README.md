@@ -1297,6 +1297,80 @@ BlockSpanning.lean's rho_unique/rhoOf_mul/modularRepOf. ZhuModularityFibre
 and the canonical pinned leaf compose these interfaces; their source native
 closure and canonical comparison proofs remain separate gates.
 
+5.3d Compare each actual trace-vector with the existing integral-weight
+VVMF carriers, after 5.3a–5.3c have fixed the complete family and representation.
+For a fixed square-homogeneous v∈V_[k], set F_v(τ)=(F_i(v,τ))_i. Transport
+5.1h's component holomorphy to the native upper-half-plane manifold dictionary,
+and identify the full weight-k scalar slash law with matrix multiplication
+by this same ρ. For v=1 retain k=0 and the actual graded-dimension traces.
+Do not replace the function by its formal coefficient list or a finite sample.
+
+Prove the required exponential growth on every vertical strip above a
+positive height. Use the all-index subexponential coefficient norms and
+q-radius bound for the unprefactored sum; bound exp(2πiα_iτ) with the real
+coordinate restricted to the given strip. This gives the exact growth
+quantifiers of the weak-form carrier for complex α_i as well. For the full
+modular group, each cusp slash is the fixed finite combination ρ(γ)F_v,
+so transfer the all-cusp bounds with constants allowed to depend on γ.
+Subgroup restriction retains the actual full-group supplier or an explicit
+transported-cusp proof; it never evaluates a subgroup representation at an
+outside element. Growth does not itself assert boundedness or cuspidality.
+
+Let U_v be the span of all values F_v(τ). Prove U_v is ρ-stable and
+ρ(−I)|_(U_v)=(-1)^k id. Do not infer the scalar central equation on the whole
+ambient module-index space from this one fixed-v trace. Choose exact finite
+coordinates on U_v, including the zero-dimensional case, and transport the
+representation, functions, inclusion and coefficients. Keep the original
+module labels and their actual trace map: a smaller value span or equal
+characters does not identify irreducible-module classes. A frame theorem
+requiring scalar central compatibility may be applied to this restricted
+representation only after these comparisons. For a fixed ambient carrier,
+alternatively use K_k=ker(ρ(−I)−(-1)^k I), prove its stability and restrict
+all weight-k trace values to it; no assumption that those values span K_k
+is needed.
+
+The source T matrix is diagonal with entries exp(2πiα_i). For each i set
+λ_i=α_i−m_i with m_i∈ℤ and 0≤Re(λ_i)<1. Prove the periodic gauge is
+q^(m_i)Σ_(n≥0)c_(i,v,n)q^n and its genuine Laurent coefficients agree with
+the complete analytic function. Its lower integer cutoff is m_i; after any
+basis or value-subspace change prove the intertwining and coefficient maps,
+including finite sums that mix equal T eigenvalues with integer-separated
+lifts. No coefficient at actual exponent zero is silently discarded.
+Finite support of a formal principal part is not its analytic identification.
+Finite family size supplies a per-object common lower cutoff, not a uniform
+pole bound for unrestricted families or integer lifts.
+For comparison of two functions, use one compatible stable subspace
+containing both value spans, with the same representation and fixed gauge;
+keys in unrelated reduced coordinates are not directly comparable.
+
+This yields the general holomorphy/covariance/growth dictionary first.
+ModularFormsPartII §7.3 additionally imposes ρ(−I)=I and semisimple T: use it
+only in the matched central-trivial, even-weight subcase. An odd-weight
+trace on its compatible value subspace needs the general QSeries carrier
+or NativeWeak dictionary; §7.3's odd-weight-zero theorem is not a theorem
+about that wider signed-central branch.
+For PrincipalPartsOfVectorValuedModularForms, separately establish the exact
+weak-form submodule, central-compatible coordinates, diagonal exponent and
+actual inclusive principal map required by its headline. For the compatible-
+weight weak frame in ModularCovariantDifferentialEquations §3.6, additionally
+prove unit-modulus T eigenvalues; complex α_i alone does not give them.
+For the bounded unitary weight-zero and finite equality branches in
+VectorValuedModularFunctions, retain respectively an invariant positive
+Hermitian form/all-cusp boundedness, or the independent congruence kernel,
+pole clearing and exact strict-width coefficients. Finite image, real or
+rational exponents, unitarity and congruence kernel are distinct theorems;
+none is supplied merely by the analytic trace representation.
+**Needs:** 5.1h's complete evaluations and growth; 5.3c's pinned GL action;
+finite value-subspace/basis intertwiners, central parity, exact integer-lift
+Laurent transport and the existing integral-weight VVMF dictionary.
+Source consumers: VectorValuedModularFunctions §§1.1–1.4, 2.1 and 4.1;
+PrincipalPartsOfVectorValuedModularForms' NativeWeak/CentralCompatible,
+Exponent/gaugeCoeff/ExactPrincipalMap interfaces; ModularCovariantDifferentialEquations
+§§1.1–1.3 and 3.6. The general carrier and cusp expansion ownership remain
+with QSeriesPartitionsAndMockModularForms §§8.1/8.4a and ModularFormsPartII
+§7.3. These are comparisons to their qualified interfaces, not imports of
+another roadmap's acceptance file or claims that its targets are proved.
+
 5.4 Build the nonsemisimple rational-weight supplier used in 5.5. For a
 one-point block, construct its lowest q/log coefficient as a symmetric linear
 functional on a sufficiently high finite-dimensional A_n(V), with the central
