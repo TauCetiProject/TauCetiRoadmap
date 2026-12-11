@@ -1,0 +1,313 @@
+# Roadmap: modular data of quantum groups at roots of unity
+
+**Summary.** Compute the ribbon-trace S-matrix and twist of the semisimple
+quantum-group categories supplied by QuantumGroupsAtRootsOfUnity. Identify
+the exact Weyl-sum formula, modularity and transparent simple objects at
+all permitted roots of unity. Treat intermediate weight lattices and
+ordinary modularization with explicit additional hypotheses. Supply a
+finite type-A1 sine-matrix comparison and the field/phase dictionary.
+
+QuantumGroupsAtRootsOfUnity explicitly leaves these modular-data topics
+outside its scope. Its representation categories, tilting quotient,
+non-negligible simples, ribbon structure and fusion multiplicities are
+suppliers here. BraidedFusionAndModularData owns the generic trace,
+nondegeneracy, Verlinde and Gauss-sum identities. This roadmap owns their
+quantum-group specialization and finite root-system computations, rather
+than another quantum-group or generic modular-category construction.
+
+**Authorship and sources.** Jin-Cheng Guu (@jcguu95) selected and authorized
+this scope, continuing the original Sol 6.1-assisted roadmap project.
+This continuation is AI-assisted drafting and source review, based on the
+public textbooks and papers in References.
+
+## Conventions and input boundary
+
+Work over ℂ with finite semisimple root data; first treat a simple root
+system with full weight lattice P, then products and Q ⊆ X ⊆ P. A
+reductive datum with a nonzero torus part can have infinitely many simples;
+no fusion or modularity conclusion is made for that untruncated category.
+Use the supplier's simple objects Vλ for the interior principal alcove,
+its tensor unit λ = 0, duality λ ↦ −w₀λ and nonzero quantum dimensions.
+The allowed alcove must be nonempty and the supplier's specialization
+hypotheses must hold. A boundary Weyl module is negligible, not a new
+simple with a dimension that may be divided by.
+
+Normalize the invariant form so short roots have squared length 2; D is
+long/short squared-length ratio. L is the least positive integer clearing
+all pairings on P. L is not automatically the index [P:Q]. Let s be a
+primitive lL-th root, q = sᴸ, l = ord(q), and ℓ = ord(q²); ℓ = l for odd l
+and ℓ = l/2 for even l. The supplier uses ℓ, while Sawin uses l′ = ℓ.
+The choice sᴸ = q alone does not imply primitive order lL. Applying
+Sawin's full-weight-lattice table requires this source-compatible phase;
+other extensions require an independently proved comparison.
+
+Write powers with rational exponents as integer powers of s, using L.
+Sawin's coproduct places the E Cartan factor in the other tensor leg from
+QuantumEnvelopingAlgebras. The comparison must transport the coproduct,
+R-matrix, braiding and ribbon operator together. Pin the phase and
+orientation before identifying a trace with a displayed Weyl sum.
+
+Use unnormalized Sλμ = tr(cμλ cλμ), so S₀λ = dλ. The twist is
+θλ = s^{L(λ,λ+2ρ)}; 2ρ lies in Q even when ρ does not lie in X. Use
+T = diag(θλ⁻¹), matching BraidedFusionAndModularData. A holomorphic
+character T, a categorical twist and a scalar-normalized linear T are
+different matrices until their comparison has been proved.
+
+## Layer 1: quantum trace and the finite Weyl formula
+
+### 1.1 Trace comparison and nonzero denominators
+
+Compare the quantum trace of the supplied double braiding with the
+specialized character evaluation Sλμ = dλ χλ(Ψ(qtrμ)). Prove the
+comparison with the actual R and pivotal operators, including the
+opposite-coproduct transport. Establish nonvanishing of the Weyl
+normalizing denominator and of each alcove dimension under the stated
+specialization hypotheses before forming a quotient.
+*Needs:* QuantumGroupsAtRootsOfUnity Layers1–3 and8–9, especially its
+quantumDim, ribbon scalar zV, Weyl-filtration and simple-family contracts;
+BraidedFusionAndModularData §1.1; PivotalSpherical Layer10.
+*Source:* Sawin §1 equation(2), §2 Proposition2 and §6 Proposition7.
+
+### 1.2 Weyl alternating sum and twist
+
+In the source-compatible phase and orientation, put
+Bλμ = Σw∈W ε(w) s^{2L(λ+ρ,w(μ+ρ))}. Prove
+Sλμ = Bλμ/B₀₀, dλ = Bλ₀/B₀₀ and
+θλ = s^{L(λ,λ+2ρ)}. Derive the unit row, symmetry and duality
+formulas from the same finite sums. Compare the supplier's Weyl product
+for dλ with this ratio; neither normalization nor an overall phase may
+be chosen independently for different rows. Explain the sign/conjugation
+change if an R or orientation convention is reversed.
+*Needs:* §1.1 and the supplier's Weyl character and ribbon-scalar formulas.
+*Source:* Weyl character formula and Sawin §1 equation(2), §2 character
+calculation, §6 Proposition7. The ratio is the owned algebraic
+specialization of those formulas, not a separate generic trace theorem.
+
+### 1.3 Modular identities after nondegeneracy
+
+When Layer2 proves nondegeneracy, transport the generic identities
+S² = Dim(C) E and the Verlinde formula to the Weyl matrix and supplied
+fusion coefficients. Prove that the actual simple-label bijection and
+unit/dual labels are used in this transport. At a degenerate root the
+matrix formula still computes traces; the inverse and Verlinde
+nondegenerate conclusions are not asserted for that full category.
+*Needs:* §1.2, Layer2, BraidedFusionAndModularData §§2.1–2.2.
+
+## Layer 2: full-weight-lattice modularity at all allowed root orders
+
+### 2.1 Two affine translation lattices
+
+For full P prove the source affine translation lattice is
+M = ℓQ∨ if D divides ℓ, and M = ℓQ otherwise. The larger trace-symmetry
+group uses (l/2)Q∨. Determine the weight-preserving translations
+((l/2)Q∨ ∩ P)/M and their induced interior-alcove isometries.
+The highest-root and highest-short-root alcoves belong to the two
+branches respectively. In particular 2D divides l implies the equality
+of the two relevant symmetry groups; do not replace this condition by
+an ambiguous assertion that the level is integral.
+*Needs:* root-system affine groups and the supplier's exact alcove dictionary.
+*Source:* Sawin §2 Lemmas1–2 and §6 Proposition6.
+
+### 2.2 Extra symmetries and transparent simples
+
+Prove the full-P list in Sawin Table1, with its exact fundamental-weight
+numbering. For odd l it consists of Aₙ: λ(n+1)/2 when n is odd;
+Bₙ: λn when n is even; Cₙ: λ1; Dₙ: λ1 when n is odd and
+λ1, λ(n−1), λn when n is even; E₇: λ7. For even l the only entries
+are Bₙ: λn when D does not divide ℓ and n is odd, and
+Cₙ: λ1 when D does not divide ℓ. Types absent from the table have
+no extra generators. Identify low-rank coincident root systems through
+the chosen datum rather than counting them twice.
+
+Prove these symmetries account for proportional trace-S rows; their
+images of the unit are invertible transparent simple objects and form
+the finite group of alcove symmetries modulo the affine Weyl group.
+Compute their twists and signed dimensions from Layer1. Prove
+modularity when there are no extra generators, including the 2D|l branch.
+*Needs:* §§1.1–1.2, §2.1, supplied fusion/alcove action and generic
+nondegeneracy criterion BraidedFusionAndModularData §1.2.
+*Source:* Sawin §6 Table1, Propositions6–7 and Theorem6.
+
+The negative-dimension cases in that theorem must be retained: odd l
+with Aₙ n ≡ 1 mod4, Bₙ n ≡ 2 mod4, Cₙ, Dₙ n ≡ 2 mod4 or E₇;
+and even l with Bₙ, ℓ odd, n ≡ 1 mod4, or Cₙ with ℓ odd.
+Sawin's ordinary/spin quotient statement has exceptions here. A spin
+quotient is not declared to be an ordinary modular category; the
+ordinary quotient in Layer3 has independent Tannakian hypotheses.
+
+### 2.3 Semisimple products
+
+Compare the category and trace data for orthogonal products of root
+systems with the supplied braided Deligne product. Prove product
+formulas for simples, d, θ, S and transparent centre, and deduce
+modularity exactly from that of each factor. Transport compatible
+primitive phases factorwise. Full-P simple-factor Table1 alone does
+not settle a non-product intermediate lattice.
+*Needs:* §§1.2,2.2; FiniteTensorAndExactModuleCategories finite Deligne
+product; PivotalSpherical fusion product and inherited trace contracts.
+
+## Layer 3: intermediate lattices and ordinary modularization
+
+### 3.1 The actual X-labelled fusion subcategory
+
+For Q ⊆ X ⊆ P construct the full replete subcategory generated by
+alcove simples with λ ∈ X. Prove closure under tensor, duals and
+summands from root-lattice grading and the supplied fusion rules.
+Transport braiding and ribbon trace. Its S matrix is the restricted
+trace matrix, not the inverse or modular normalization of the full one.
+Compute its centre independently: restricting the labels can create
+new transparent objects. Do not apply full-P Table1 as a classification
+of this smaller category's centre.
+*Needs:* Layer1, supplied weight/fusion grading and
+BraidedFusionAndModularData Layer0.
+
+### 3.2 Transparency without a trace-cancellation shortcut
+
+For each λ in this subcategory prove transparency iff, for every
+allowed μ and every ν with Nλμ^ν > 0, θν = θλ θμ. Use balancing
+on each actual simple summand of Vλ⊗Vμ. This criterion uses operator
+identity rather than cancellation in a scalar trace. Derive exact
+finite lattice/phase tests and the resulting transparent subgroup or
+subcategory, retaining every root-order and intermediate-lattice case.
+A condition Sλμ = dλdμ alone is not used as an unconditional substitute
+for double-braiding identity in a nonunitary trace calculation.
+*Needs:* §3.1, supplied semisimple decompositions and ribbon balancing.
+
+### 3.3 Ordinary quotient and fixed-point resolution
+
+Under an identified full transparent centre equivalent to Rep(G),
+with the required Tannakian symmetric structure and trivial twist,
+construct ordinary modularization through the regular commutative
+algebra and the de-equivariantization supplier. Prove that the
+resulting braided category has trivial transparent centre, and hence
+is modular. Verify dimensions, tensorators, pivotal/ribbon descent
+and the quotient trace comparison. These are hypotheses to prove
+for the actual centre, not consequences of dimension1 alone.
+
+Identify quotient simples through the actual module/stabilizer
+and cocycle data, including fixed points. An orbit sum of S rows
+without fixed-point resolution is not a complete quotient S matrix.
+Compute the resulting S, twist and fusion data from the quotient.
+For centres failing these ordinary hypotheses record the obstruction;
+no ordinary modularization is inferred from a spin construction.
+*Needs:* §3.2; TensorGroupActionsAndEquivariantization de-equivariantization
+and braided descent; ConcreteFusionCategories Tannakian recognition;
+BraidedFusionAndModularData §1.2. The concrete quotient trace and
+fixed-point calculations are owned here.
+
+## Layer 4: exact fields, normalization and type A1
+
+### 4.1 Cyclotomic trace field and scalar normalization
+
+Prove raw S, d and θ lie in ℚ(s) through the integer-exponent formulas
+and nonzero B₀₀. No integrality of a ratio follows from this field
+inclusion alone. Put Δ² = Σλ dλ², choose the positive real Δ in the
+modular case via the generic global-dimension positivity theorem,
+and set sMat = S/Δ. The normalized entries lie in ℚ(s,Δ);
+claiming they already lie in ℚ(s) requires an additional proof.
+
+With τ± = Σλ θλ^±1 dλ², prove the specialized identities
+τ+τ− = Δ² and (S T)³ = τ− S². If κ³ = τ+/Δ,
+then tMat = κT satisfies (sMat tMat)³ = sMat² and sMat⁴ = I.
+The scalar root choice is explicit. Proving a finite-order scalar,
+a cyclotomic normalized field and an effective congruence conductor
+requires its own arithmetic input; an arbitrary cube root does not
+supply them. Consume the generic modular-data lift/congruence
+roadmap for those statements rather than asserting them from the
+presentation alone. Compare Galois transport with the primitive-root
+and matrix-basis conventions; ordinary entrywise conjugation does
+not automatically preserve the selected positive normalization.
+*Needs:* Layer2 or3, BraidedFusionAndModularData §§3.1–3.2;
+ModularRepresentationCertificates for exact lift/congruence interfaces.
+
+For a cyclotomic automorphism σ(s) = sᵃ, gcd(a,lL) = 1, compare the
+raw Weyl formulas with the category at the transported primitive phase.
+Prove the semilinear transport of the actual quantum-group specialization,
+trace and ribbon operators, and the induced simple-label action before
+using a signed-permutation description of normalized S. The positive
+real square root in the target need not equal σ(Δ). Fusion integers
+are compared through actual multiplicities, not through a rounded
+Verlinde sum. The generic signed-permutation arithmetic retains its
+existing modular-data owner; the root/phase realization is owned here.
+
+### 4.2 Matrix integral models and exceptional primes
+
+Construct the raw S, dimension and twist matrices over
+R = ℤ[s,s⁻¹,B₀₀⁻¹], with exact specialization to ℂ. Prove
+specialization agrees with Layer1 and that every required identity
+with denominator cleared holds over the indicated ring. For primes
+where B₀₀, the total dimension or a chosen normalization becomes
+noninvertible, state which specialization and nondegeneracy arguments
+fail. Normalized data require adjoining Δ and its inverse, with the
+selected relation and embedding. Do not infer integral S entries over
+ℤ[s] merely from cyclotomic field membership.
+
+These are integral models of the finite matrix data. A characteristic-p
+modular-category construction or an integral ribbon-category model
+requires separate categorical base-change and semisimplicity theorems;
+the matrix specialization is not their substitute.
+*Needs:* §1.2, §4.1, cyclotomic integers and localization APIs;
+QuantumEnvelopingAlgebras integral specialization for the semilinear
+operator comparison, with its exact base-change hypotheses.
+
+### 4.3 Type A1 formulas and native targets
+
+For k ∈ ℕ set ℓ = k+2, q = exp(πi/ℓ), l = 2ℓ and L = 2.
+The source-compatible s is exp(πi/(2ℓ)). Labels are a = 0,…,k.
+Prove the actual category comparison gives
+
+- dₐ = sin((a+1)π/ℓ)/sin(π/ℓ);
+- Sₐᵦ = sin((a+1)(b+1)π/ℓ)/sin(π/ℓ);
+- sMatₐᵦ = sqrt(2/ℓ) sin((a+1)(b+1)π/ℓ);
+- θₐ = exp(πi a(a+2)/(2ℓ)), and Tₐₐ = θₐ⁻¹;
+- Nₐᵦᶜ = 1 iff |a−b| ≤ c ≤ min(a+b,2k−a−b) and
+  a+b+c is even, and 0 otherwise.
+
+Prove the sine orthogonality, nonzero unit row, finite Verlinde sum
+and Tₐₐ^{4ℓ} = 1, including k = 0. Match these labels and fusion
+multiplicities to the existing rank-one root-of-unity category.
+`Suggested.lean` states `normalizedS_square`, `verlinde` and
+`inverseTwist_order` on finite Mathlib matrices. Its proofs are omitted;
+finite-matrix elaboration does not prove the general category comparison.
+*Needs:* Layers1–2; QuantumGroupsAtRootsOfUnity rank-one specialization
+and tensor rule; the finite sine specialization of §1.2.
+
+## Ownership, merge order and acceptance
+
+Root-system/quantum-algebra constructions, type-1 modules, tilting,
+negligible quotient, alcove simples and fusion rules retain their
+existing owners. Generic tensor-group actions, fusion centralizers,
+modular identities and lift/congruence theorems retain theirs. This
+roadmap owns quantum trace/formula transport, root/lattice modularity,
+concrete transparent-centre and quotient calculations, and the A1
+finite formulas. External VOA constructions are not required.
+
+Merge order: quantum-root and generic spherical/modular suppliers;
+Layer1; Layer2 and §3.1; §3.2; §3.3; Layer4. Lift/congruence arithmetic
+consumes quantum modular data after nondegeneracy and does not feed
+back into its own modularity proof. All source hypotheses, phase
+choices, quotient exceptions and intermediate-lattice obligations
+must remain explicit in statements.
+
+Acceptance requires exact native elaboration evidence for the three
+finite statements, exact source/formula and supplier checks, and
+separate proof receipts for each owned category/root-system target.
+Source drafts, omitted proofs, successful compilation and review
+approval do not constitute completion of those mathematical targets.
+
+## References
+
+- Stephen F. Sawin, *Quantum groups at roots of unity and modularity*,
+  J. Knot Theory Ramifications15(2006),1245–1277;
+  arXiv:math/0308281v2. Primary locators: §1 equation(2),
+  §2 Lemmas1–2 and Proposition2; §6 Table1, Propositions6–7,
+  Theorems5–6. Convention and modularity pages5–6,10,25–28
+  were read directly; this is not a claim that every preliminary
+  representation-theory proof was audited.
+- Chari and Pressley, *A Guide to Quantum Groups* (1994),
+  Weyl characters and root-of-unity representation conventions,
+  through the existing quantum-group suppliers.
+- Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* (2015),
+  §§8.13–8.16 and8.20, through PivotalSpherical and
+  BraidedFusionAndModularData; the generic identities remain
+  those suppliers' targets.
