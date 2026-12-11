@@ -1952,6 +1952,69 @@ by field; retain 10.2's original hypotheses outside the Nice specialization.
 **Needs:** 9.2b actual braiding; 10.1/10.1a exact pairings; canonical
 anti-monoidal dual and double-dual coherence; finite-split/all-weight APIs.
 
+10.2b Transport the full ribbon-to-pivotal producer, including its tensor,
+unit and sphericality fields. Work in a braided right-rigid category with
+chosen exact pairings. Take an actual natural twist θ with the balancing
+identity of 10.2a and θ_1=id; require θ_(X*)=(θ_X)* for sphericality and the
+ribbon conclusion. These are morphism equalities on all objects, not only
+numerical identities on simple labels. The abstract construction does not
+require a positive-dimension or VOA hypothesis. Applying it to ordinary
+VOA modules still requires the actual rigidity, braiding, twist and
+comparisons of 9.2b–10.2a under their stated hypotheses.
+
+For the nested right dual Y*⊠X* of X⊠Y construct
+`δ_(X,Y):Y*⊠X*≅(X⊠Y)*` by uniqueness of the exact pairing, and
+`δ_1:1≅1*` by the same construction. Prove their evaluation identities
+against the nested evaluation and unit unitor. Evaluation detects a map
+into a right dual; use it to prove uniqueness and the corresponding
+coevaluation identities, rather than assuming separate arbitrary dual
+comparison maps. Compare these with the canonical anti-monoidal dual
+functor and prove its associativity and unit coherence.
+
+Let u_X:X→X** be the Drinfeld morphism in the same inverse-braiding
+convention. Prove its transpose is `c_(X,X*) ≫ ε_X`; hence 10.2a's unique
+p_X is `θ_X ≫ u_X`. Keep the direction of composition explicit. The braided
+evaluation of X⊠Y against Y*⊠X* contains inverse monodromy on the dual
+strands. Prove the cap-sliding and braided evaluation identities with
+that factor, then prove that precomposing with c_(X,Y) ≫ c_(Y,X) cancels
+it. A symmetric-braiding simplification would lose this required factor.
+
+Apply transpose injectivity to the balanced twist and this corrected
+evaluation identity to prove the full tensor equation
+`p_(X⊠Y)=(p_X⊠p_Y) ≫ δ_(Y*,X*) ≫ (δ_(X,Y)^(-1))*`,
+and prove `p_1=δ_1 ≫ (δ_1^(-1))*` from θ_1=id and the unit evaluation.
+Identify these maps with 10.2a's canonical double-dual tensor/unit
+comparisons. Construct a strong pivotal structure with exactly these
+fields. Natural double-dual maps or numerical dimension multiplicativity
+alone do not supply this construction.
+
+From naturality, balancing, θ_1=id and dual compatibility, prove the
+inverse-monodromy evaluation identity and the formula for coevaluation
+of the twisted swapped pairing. They identify the left and right pivotal
+traces of every endomorphism. Thus the resulting structure is spherical;
+construct its ribbon structure with the same θ and the identity p=θu.
+Transport both traces, the unit endomorphism scalar and closed diagrams
+through the actual braided monoidal equivalence of 6.3a/10.3a. Qualify
+finite biproducts, complex-linearity and unit-scalar identification wherever
+those downstream numerical trace consumers require them.
+
+The maintained ZhuRepRibbonPivotal has actual proof bodies
+ribbonDualTensor_eval, ribbonDualUnit_eval, drinfeld_evaluation,
+monodromy_braiding_tensorDualEvaluation, twistPiv_monoidal, twistPiv_unit,
+ribbonPivotal_spherical and ribbonOfTwist. NgSchauenburgDualCoherence
+supplies dual-map uniqueness and coevaluation transport. These provide
+the stronger source construction after HuangRigidPivotal's weaker
+naturality/uniqueness record; that earlier record's missing field does not
+mean the later producer is absent. Compare every field with the canonical
+API and retain the original Huang endpoint beyond the source Nice branch.
+This construction supplies no nondegeneracy, S normalization, Bantay
+formula or finite exponent theorem by itself. Source closure and canonical
+proof transport remain separate verification obligations.
+**Needs:** 9.2b; 10.1a/10.2a; exact right-dual uniqueness and canonical
+anti-monoidal dual coherence; 6.3a's actual braided monoidal equivalence;
+10.3a/10.3b's same-pairing trace and orientation comparisons. Generic
+pivotal/ribbon API ownership remains with the canonical tensor supplier.
+
 10.3 Construct the categorical Hopf-link matrix H using the duality and
 ribbon structures of 10.1–10.2. Specify the contragredient labels and
 index conversion in Huang's closed double-braiding diagram and prove
