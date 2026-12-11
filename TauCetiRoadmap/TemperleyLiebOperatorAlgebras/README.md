@@ -75,7 +75,7 @@ Roadmaps that cite this one by the former labels A1–A7 find that material as f
 | A1 (complex fibers, reflection, traces) | 1.1; the analytic adjoint is Subfactors 3.1 |
 | A2 (cellular and path comparisons) | 1.2 and 1.4; the positive path models are Subfactors 3.3 |
 | A3 (positive Jones quotients, negligible ideals) | 1.3; the quotients `Q_n` are Subfactors 3.3 |
-| A4 (positivity at every level) | Subfactors 3.2 for `δ > 0`; 2.1 for `δ < 0` |
+| A4 (positivity at every level) | Subfactors 3.3 for `δ > 0`; 2.1 for `δ < 0` |
 | A5 (C*-tower and trace representations) | Subfactors 3.3; sign isomorphism 2.1; Bratteli diagram 2.2 |
 | A6 (the unitary Temperley–Lieb category) | Layer 3 (3.1–3.4) |
 | A7 (affine diagrams and standard modules) | Layer 4 |
@@ -113,7 +113,7 @@ Roadmaps that cite this one by the former labels A1–A7 find that material as f
   and is never confused with `†`. The Hermitian form is `H_n(x,y) = T_n(x† y)`, conjugate-linear in
   `x`. Positivity statements use the `ComplexOrder` partial order, in which `0 ≤ z` means `z` is
   real and nonnegative.
-- **Jones loop parameters.** Subfactors 3.2's `jonesLoopParameters` is `{2cos(π/m) : m ≥ 3} ∪ [2,∞)`.
+- **Jones loop parameters.** Subfactors 3.3's `jonesLoopParameters` is `{2cos(π/m) : m ≥ 3} ∪ [2,∞)`.
   A real `δ > 0` is admissible when it lies there. For `δ = 2cos(π/m)` the quantum integers
   `[1], …, [m−1]` are positive and `[m] = 0`.
 - **Quotients.** `Q_n` is Subfactors 3.3's `TL_n ⧸ R_n` for every admissible `δ`, including `δ ≥ 2`
@@ -585,7 +585,7 @@ Theorem 5.4 and Proposition 5.5, where `γ_j = c_j/√2`). The finite algebraic 
 trace, its radical quotient, its coordinate inclusions and its braid phases are targets of this
 section, in the form 1.8 uses for the cubic model; the analytic adjoint and the comparison with
 Subfactors 3.2–3.3's positive quotient and path theory are added on top of them, and nothing in
-this section is an input to the positivity proof of Subfactors 3.2.
+this section is an input to the positivity proof of Subfactors 3.3.
 
 The model, its bilinear scalar pairing, its trace radical, its coordinate inclusions and its
 braid phases use only Mathlib's `CliffordAlgebra` and Tau Ceti's `CliffordAlgebra.basis`,
@@ -910,7 +910,7 @@ The headline is `markovTrace_neg_one_pow_nonneg_iff`: for real `δ < 0`, a unit 
 `δ = −(q + q⁻¹)`, and conjugate-linear star structures on every `TL_n(ℂ, δ)` fixing the
 generators, the signed closure forms `(−1)^n T_n(x† x)` are real and nonnegative for every `n` and
 `x` exactly when `−δ ∈ {2cos(π/m) : m ≥ 3} ∪ [2,∞)`. Its proof is the trace relation, the
-*-property of `s`, and Subfactors 3.2's `markovTrace_nonneg_iff` at the positive parameter `−δ`;
+*-property of `s`, and Subfactors 3.3's `markovTrace_nonneg_iff` at the positive parameter `−δ`;
 the sign `(−1)^n` is Penneys, Facts 4.4.14 (TB6), printed p. 155. Equivalently, for real `δ ≠ 0`
 the normalised forms `τ_n(x† x)` are nonnegative at every level exactly when `|δ|` is admissible.
 Transport Subfactors 3.3's C*-tower: for `δ < 0` with `|δ|` admissible, `s` descends to
@@ -937,14 +937,13 @@ closure trace of the identity of the one-strand object is `δ < 0`.
   Jones–Wenzl projection at `1/2`.
 - `δ = 0`: `T_n = 0` for `n > 0` because every closure of a nonempty diagram contains a loop, so both
   `T_n` and `(−1)^n T_n` are trivially positive semidefinite while `0` is in neither admissible set;
-  the hypotheses `δ > 0` of Subfactors 3.2 and `δ < 0` here are both needed.
+  the hypotheses `δ > 0` of Subfactors 3.3 and `δ < 0` here are both needed.
 - A map with `s(e_i) = e_i` is not an algebra map `TL_n(δ) → TL_n(−δ)` for `δ ≠ 0`: it would send
   `e_i² = δ e_i` to `e_i² = δ e_i` in an algebra where `e_i² = −δ e_i`, forcing `2δ e_i = 0` against
   `e_ne_zero_two`.
 
 *Needs:* Tau Ceti `lift`, `lift_e`, `hom_ext`, `strandIncl_e`, `e_ne_zero_two`, `markovTrace` and
-its trace lemmas, `IsMarkovTrace.unique`, `isMarkovTrace_markovTrace`; Subfactors 3.1, 3.2
-(`markovTrace_nonneg_iff`), 3.3 (`Q_n`, the C*-tower).
+its trace lemmas, `IsMarkovTrace.unique`, `isMarkovTrace_markovTrace`; Subfactors 3.1, 3.3 (`markovTrace_nonneg_iff`, `Q_n`, the C*-tower).
 
 ### 2.2 The Bratteli diagram of the Jones tower
 
@@ -1040,7 +1039,7 @@ synonyms. Prove `End(n) ≅ Q_n` as *-algebras through 1.3.
 For `n + m` even, bend the `n + m` boundary points of `Hom(n, m)` to `End((n+m)/2)` by TemperleyLieb
 Layer 3's corner-dragging isomorphisms, and prove that the closure pairing `(f, g) ↦ tr̂(f† ≫ g)` on
 `Hom(n, m)` corresponds to the pairing `H_((n+m)/2)` on `End((n+m)/2)`, with equal radicals. Deduce
-from Subfactors 3.2's positivity theorem that the descended pairing is a definite inner product on
+from Subfactors 3.3's positivity theorem that the descended pairing is a definite inner product on
 every `Hom(n, m)` of UTL_δ. For the additive envelope `Mat_(UTL_δ)` define the trace of an
 endomorphism as the sum of the diagonal closure traces, prove positivity and faithfulness of its
 `End` forms by summing the definite component forms, and identify each `Hom(n, m)` with a corner of
@@ -1063,7 +1062,7 @@ used, and that on `End(n)` the norm is Subfactors 3.3's C*-norm on `Q_n`.
   bound `δ³`, so the value is a computation of the C*-norm, not an estimate.
 
 *Needs:* TemperleyLieb Layer 3 (corner dragging), Layer 4 (`tr̂`); Subfactors 3.2
-(`markovTrace_nonneg_iff`, `R_n`), 3.3 (the C*-lemma); 3.1; CategoricalOperatorAlgebras CA1a.
+(`R_n`), 3.3 (`markovTrace_nonneg_iff`, the C*-lemma); 3.1; CategoricalOperatorAlgebras CA1a.
 
 ### 3.3 C*-tensor structure and unitary duality
 
@@ -1559,12 +1558,11 @@ The roadmap leaves the following to named roadmaps:
   (Layer 7).
 - The analytic Temperley–Lieb theory over ℂ belongs to Subfactors Layer 3: the conjugate-linear
   adjoint on `TauCeti.TemperleyLieb ℂ δ n` for real `δ`, its uniqueness and its compatibility with
-  strand inclusions (3.1); the normal form, `f_k† = f_k` for real `δ`, the Hermitian form `H_n`,
-  the trace radical `R_n`,
-  Jones's positivity theorem `markovTrace_nonneg_iff`, the first-bad-level theorem
-  `markovTrace_nonneg_iff_lt_floor`, Cauchy–Schwarz and the pullback criterion (3.2); the positive
-  path models `π_n` on paths of the half-line and of `A_(m−1)`, the weighted trace on the path
-  model,
+  strand inclusions (3.1); the normal form, `f_k† = f_k` for real `δ`, the Hermitian form `H_n`
+  and the trace radical `R_n` (3.2); the positive path models `π_n` on paths of the half-line and
+  of `A_(m−1)`, the weighted trace on the path model, Jones's positivity theorem
+  `markovTrace_nonneg_iff`, the first-bad-level theorem `markovTrace_nonneg_iff_lt_floor`,
+  Cauchy–Schwarz and the pullback criterion,
   `ker π_n = R_n`, the structure theorem `Q_n ≅ ⊕_t M_(#paths(n,t))(ℂ)`, the injective strand maps,
   the trace-preserving expectations `E_n` with the Markov formula, the finite-dimensional
   faithful-trace C*-lemma, the C*-inductive limit `B_δ` with its faithful trace, and its GNS
@@ -1727,11 +1725,11 @@ projections are Tau Ceti's, listed above, and are not assumed of the roadmap):
   projections themselves, their uniqueness and `T_k(f_k) = [k+1]` are Tau Ceti's `jonesWenzl`,
   `existsUnique_jonesWenzl` and `markovTrace_jonesWenzl`); `T_n(x†) = conj T_n(x)`; `H_n`
   Hermitian and natural under inclusion with factor `δ`; `R_n = {x : ∀ y, T_n(xy) = 0}` a
-  `†`-stable two-sided ideal; `jonesLoopParameters`;
+  `†`-stable two-sided ideal.
+- 3.3: `jonesLoopParameters`;
   `markovTrace_nonneg_iff` (for `δ > 0`, `T_n(x† x) ≥ 0` for all `n`, `x` iff `δ` admissible);
   `markovTrace_nonneg_iff_lt_floor`; Cauchy–Schwarz and `{x : H_n(x,x) = 0} = R_n`; the pullback
-  criterion.
-- 3.3: for admissible `δ`, the path model `π_n` on `ℓ²` of the `n`-step paths from `0` on the
+  criterion; for admissible `δ`, the path model `π_n` on `ℓ²` of the `n`-step paths from `0` on the
   half-line (for `δ ≥ 2`) or on `A_(m−1)` (for `δ = 2cos(π/m)`), with `π_n(U_i)` mixing the two
   continuations of a path at a vertex `s` by the matrix `[s+1]⁻¹ v vᵀ`, `v = (√[s], √[s+2])`; the
   weighted trace `Σ_t [t+1] Tr(X_t)` on the path algebra (Subfactors writes it `τ_n`; composed with
