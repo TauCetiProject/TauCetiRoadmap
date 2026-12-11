@@ -393,6 +393,11 @@ this roadmap; OhTataru-TopClass Lemma 6.4 and line 2404).
 *Needs:* Mathlib `LieAlgebra.IsKilling.instSemisimple`, `LieAlgebra.IsSemisimple.isSimple_of_isAtom`;
 LieGroups Layer 5A; 1.1, 1.5.
 
+*In Tau Ceti:* `QuadraticMap.lieBracketNorm`, `QuadraticMap.exists_sqrt_apply_lie_eq_lieBracketNorm`,
+`QuadraticMap.lieBracketNorm_eq_sSup_div`, `QuadraticMap.lieBracketNorm_smul`,
+`QuadraticMap.lieBracketNorm_eq_zero_iff` (`γ₀` for the quadratic form `X ↦ ⟨X, X⟩`, and the first
+bullet); `QuadraticMap.lieBracketNorm_prod` (an orthogonal product of two Lie algebras, as in the third).
+
 ### Examples
 
 `U(1)`, `SU(2)` with `−tr` and its constant `γ₀ = √2`, the finite group `{±1}` and the group
@@ -417,10 +422,13 @@ and every `1 ≤ p ≤ ∞`.
 For a finite-dimensional real normed space `V`, `W^{k,p}(X; V)` is the space of `u ∈ L^p(X; V)` whose
 iterated weak derivatives of order `≤ k` (Tau Ceti `TauCeti.HasWeakFDerivOn`) exist and lie in `L^p`,
 and `W^{k,p}_loc(X; V)` the class of the `u` with `u|_B ∈ W^{k,p}(B; V)` for every ball `B` with closure
-in `X` (OhTataru-TopClass line 964–968). For `k = 1` the space is Tau Ceti's `TauCeti.WeakDerivStep`
-over `Lᵖ(X; V)` (From Tau Ceti); the orders `k ≥ 2`, the local classes, and the coordinatewise
-identification with the scalar `TauCeti.Wkp` in any basis of `V` are PDE's (gap `vector-valued-wkp`
-under Exact supplier contracts).
+in `X` (OhTataru-TopClass line 964–968). Membership in `W^{k,p}(X; V)` is Tau Ceti's `TauCeti.MemWkp`,
+and for every `k` the space is the Banach space `TauCeti.sobolevGraph` (From Tau Ceti; for `k = 1` it is
+`TauCeti.WeakDerivStep` over `Lᵖ(X; V)`). Prove that the coordinates in any basis of `V` give a
+continuous linear equivalence of `W^{k,p}(X; V)` with `dim V` copies of the scalar `TauCeti.Wkp` of
+order `k`, commuting with the iterated weak derivatives: a coordinate functional commutes with the
+integral identity that defines an iterated weak derivative (`TauCeti.hasWeakFDerivOn_iff_coordinates`
+at order one), and both graphs adjoin the same weak derivatives one order at a time.
 Define `G^{k,p}_loc(X)` as the `O ∈ W^{k,p}_loc(X; M_N(ℂ))` with
 `O(x) ∈ G` for almost every `x`, and `G^{k,p}(U)` likewise (OhTataru-TopClass (1.5), lines 283–285,
 and lines 982–989).
@@ -442,7 +450,8 @@ and lines 982–989).
 - `d = 3`, `G = U(1)`, `O = exp(iθ)` with `θ` the angle around the `x₃`-axis: `|∇O| ≈ 1/ρ`, `ρ` the
   distance to the axis, and `∫_{B₁} ρ^{−3} dx = ∞`, so `O ∉ G^{1,3}(B₁)` and `O ∉ G^{2,3/2}(B₁)`.
 
-*Needs:* Tau Ceti `TauCeti.WeakDerivStep`; gap `vector-valued-wkp` (PDE); Mathlib `MeasureTheory.Lp`; 1.1.
+*Needs:* Tau Ceti `TauCeti.MemWkp`, `TauCeti.sobolevGraph`, `TauCeti.hasWeakFDerivOn_iff_coordinates`,
+`TauCeti.Wkp`; Mathlib `MeasureTheory.Lp`; 1.1.
 
 ### 2.2 Approximation, group operations and Maurer–Cartan forms on the critical class
 
@@ -569,8 +578,8 @@ extension to the ball.
 
 ### Dependencies
 
-Layer 1; Tau Ceti's weak derivatives and Sobolev carriers; PDE §1.2, §1.4 and §1.5, and the
-vector-valued classes of gap `vector-valued-wkp`; Mathlib's homotopy and polar-coordinate API.
+Layer 1; Tau Ceti's weak derivatives and its scalar and vector-valued Sobolev carriers; PDE §1.2,
+§1.4 and §1.5; Mathlib's homotopy and polar-coordinate API.
 
 ## Layer 3: rough connections and gauge invariance
 
@@ -705,9 +714,13 @@ Prove (OhTataru-TopClass Theorem 3.11, lines 1358–1395; Uhlenbeck-LpCurvature 
 
 Route: the method of continuity along `A_t(x) = tA(tx)`, `t ∈ [0, 1]`, whose curvature norms are
 `‖F‖_{L^{d/2}(B_t)}`; openness by the implicit function theorem for the map
-`(O, A) ↦ ∂^ℓ(O·A)_ℓ` with Neumann data, through the requested `L^p` Neumann theory; closedness by the
-a priori estimate for the div–curl system `dÃ + ½[Ã ∧ Ã] = F`, `∂^ℓ Ã_ℓ = 0`, `x^ℓ Ã_ℓ = 0`, through the
-requested div–curl estimate with vanishing normal component; uniqueness
+`(O, A) ↦ ∂^ℓ(O·A)_ℓ` with Neumann data, through the `L^p` Neumann problem on `B₁`: for `1 < p < ∞`,
+`f ∈ L^p(B₁)` and `w ∈ W^{1,p}(B₁; ℝ^d)`, `Δu = f`, `∂_ν u = ν·w` with `∫_{B₁} f = ∫_{∂B₁} ν·w` has a solution `u ∈ W^{2,p}(B₁)`, unique up to
+constants, with `‖∇u‖_{W^{1,p}} ≤ C(d, p)(‖f‖_{L^p} + ‖w‖_{W^{1,p}})` (GeneralEllipticBoundaryProblems §8.2,
+the trace `ν·w` of `x·w` lying in `W^{1−1/p,p}(∂B₁)` by FunctionSpacesOnDomainsAndBoundaries §3.1, and
+the bounded inverse on `W^{2,p}(B₁)/ℝ`); closedness by the
+a priori estimate for the div–curl system `dÃ + ½[Ã ∧ Ã] = F`, `∂^ℓ Ã_ℓ = 0`, `x^ℓ Ã_ℓ = 0`, through
+§4.3's div–curl estimate with vanishing normal component; uniqueness
 because `Õ = O'O⁻¹` has `‖Õ;x‖_{W^{1,d/2}} ≲ ε₀` and solves a div–curl system with vanishing normal
 component, forcing `Õ;x = 0`; continuity by weak compactness, uniqueness and the strong convergence of
 `F[Ã_n] = Ad(O_n)F[A_n]` (OhTataru-TopClass line 1372–1395). Rescaling gives the same statement on
@@ -724,8 +737,8 @@ component, forcing `Õ;x = 0`; continuity by weak compactness, uniqueness and th
   order exactly when `Δψ = 0` in `B₁` and `∂_ν ψ = 0` on `∂B₁`, whose solutions are the constants; this is
   the infinitesimal form of the second item, and its proof uses the bound to stay in this regime.
 
-*Needs:* gap `lp-neumann-ball` (PDE); gap `lp-divcurl-normal-ball` (PDE); PDE §1.4 and §1.6; 2.3, 2.4,
-3.1; 4.3.
+*Needs:* GeneralEllipticBoundaryProblems §8.2; FunctionSpacesOnDomainsAndBoundaries §3.1; PDE §1.4 and
+§1.6; 2.3, 2.4, 3.1; 4.3.
 
 ### 4.2 Uhlenbeck's lemma on a punctured ball
 
@@ -773,8 +786,8 @@ If the original potentials also converge in the ordinary Sobolev orders
 gauge convergence to `W^{m+2,d/(m+2)}(λB)`. Thus higher derivative convergence requires
 higher derivative data, rather than only the base convergence in §4.1.
 For a ball `B ⊂ ℝ^d` and `1 < p < ∞`, define `ℓ¹W^{1,p}(B)` as the restrictions to `B`
-of `B¹_{p,1}(ℝ^d)` with the inhomogeneous partition of gap `inhomogeneous-besov-partition`
-(PDE §7.1–§7.2), with norm
+of PDE §7.2's `B¹_{p,1}(ℝ^d)`, built on PDE §7.1's inhomogeneous blocks `χ(D)` and `ψ(2^{1−j}D)`,
+`j ≥ 1`, which sum to the identity, with norm
 `inf{‖U‖_{B¹_{p,1}(ℝ^d)} : U|_B = u}`; equality on `B` is distributional.
 Use this restriction norm in every local occurrence of `ℓ¹W^{1,p}`; it is precisely the infimum
 of the extension norms used in OhTataru-TopClass Lemma 3.17, lines 1487–1496. Prove:
@@ -796,6 +809,18 @@ and PDE §2.3's Riesz transforms `R_j` (multiplier `−iξ_j/|ξ|`, applied comp
 `‖∇u‖_{L^p} ≤ C(d, p, dim V)(‖∂^k u_k‖_{L^p} + ‖du‖_{L^p})`, where `(du)_{kj} = ∂_k u_j − ∂_j u_k`. The bound
 extends to the closure of `C_c^∞` in the norm `‖∇u‖_{L^p}`, in particular to `Ẇ^{1,d/2}` and to `Ḣ¹`.
 
+On the unit ball with vanishing normal component, which §4.1 uses, prove for `d ≥ 2` and
+`1 < p < ∞`: every 1-form `a ∈ W^{1,p}(B₁; V ⊗ (ℝ^d)*)` with `x^ℓ a_ℓ = 0` on `∂B₁` in the sense of
+traces has `‖a‖_{W^{1,p}(B₁)} ≤ C(d, p, dim V)(‖∂^ℓ a_ℓ‖_{L^p(B₁)} + ‖da‖_{L^p(B₁)})`. Route: extend `a` to
+`1 < |x| < 2` by its pullback `ι*a` under the inversion `ι(x) = x/|x|²`. On `∂B₁`, `dι = I − 2νν^T`, so
+`ι*a = a` there because `x^ℓ a_ℓ = 0`, and the extension lies in `W^{1,p}(B₂)`. Since `d(ι*a) = ι*(da)`
+and `ι` is conformal, `∂^ℓ(ι*a)_ℓ` is `|x|^{−4}(∂^ℓ a_ℓ)∘ι` plus a term of order zero in `ι*a`; a
+cut-off equal to `1` on `B₁` and the whole-space estimate give the bound with `‖a‖_{L^p(B₁)}` added
+on the right. That term goes by compactness: otherwise Rellich's theorem (PDE §1.6) gives an `L^p`
+limit `a ≠ 0` with `da = 0`, `∂^ℓ a_ℓ = 0` and `x^ℓ a_ℓ = 0` on `∂B₁`; then `a = ∇φ` with
+`φ(x) = ∫₀¹ x^ℓ a_ℓ(tx) dt`, and `φ ∈ W^{2,p}(B₁)` has `Δφ = 0`, `∂_νφ = 0`, so it is constant by
+GeneralEllipticBoundaryProblems §8.2, a contradiction.
+
 **Checks.**
 
 - An abelian constant-curvature Coulomb potential has constant first derivatives and all
@@ -811,9 +836,9 @@ extends to the closure of `C_c^∞` in the norm `‖∇u‖_{L^p}`, in particula
   supported cutoff equal to `1` near the closure of `B`. Its extension by zero has a jump
   and a surface measure in its weak derivative; it is not in `W^{1,p}`, hence not in
   `B¹_{p,1}` for `p > 1`. Zero extension cannot define this norm.
-- At a frequency `|ξ| = 2`, the consistent inhomogeneous partition has low symbol
-  `χ(ξ) = 0` and `Δ_0` symbol `χ(ξ/2) − χ(ξ) = 1`, hence total `1`.
-  Omitting `Δ_0` gives total `0`; this is the missing-annulus model excluded by the supplier gap.
+- At a frequency `|ξ| = 2`, PDE §7.1's inhomogeneous blocks have symbols `χ(ξ) = 0` and, for
+  `j = 1`, `ψ(ξ) = χ(ξ/2) − χ(ξ) = 1`, hence total `1`. The blocks `ψ(2^{−j}D)`, `j ≥ 1`, would
+  omit this annulus and give total `0` there, so they could not define the norm.
 - Two smooth compactly supported extensions that differ only outside `B` restrict to the
   same element; their difference has quotient norm `0`, while a nonzero constant on `B`
   has positive quotient norm, since the quotient norm controls its `L^p(B)` norm.
@@ -829,7 +854,8 @@ extends to the closure of `C_c^∞` in the norm `‖∇u‖_{L^p}`, in particula
 
 *Needs:* PDE §2.3 (Riesz transforms and their `L^p` bounds), §1.4, §7.1–7.2; Tau Ceti
 `TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`,
-`TauCeti.exists_norm_iteratedFDeriv_le_div_pow_of_smul_eq`; gap `inhomogeneous-besov-partition` (PDE); 2.4.
+`TauCeti.exists_norm_iteratedFDeriv_le_div_pow_of_smul_eq`; GeneralEllipticBoundaryProblems §8.2; PDE §1.6
+(Rellich); 2.4.
 
 ### 4.4 The good gauge on a ball
 
@@ -857,7 +883,8 @@ pure-gauge singularity of `Φ(x/|x|)`.
 
 ### Dependencies
 
-Layers 2–3; PDE §1.4, §1.6, §2.3, §7.1–7.2; the gaps `lp-neumann-ball`, `lp-divcurl-normal-ball` and `inhomogeneous-besov-partition`.
+Layers 2–3; PDE §1.4, §1.6, §2.3, §7.1–7.2; GeneralEllipticBoundaryProblems §8.2;
+FunctionSpacesOnDomainsAndBoundaries §3.1.
 
 ## Layer 5: the good global gauge and the topological class
 
@@ -927,7 +954,7 @@ statement above assumes it on `ℝ^d`.
   the cut-off centre at `0` while claiming constants independent of `b` would lose this witness.
 - Dilation by `λ` replaces `(r, R)` by `(r/λ, R/λ)` and leaves `R/r` and the bounds unchanged.
 
-*Needs:* gap `hardy-inequality` (PDE); 2.2, 2.5, 3.3, 3.4, 4.2, 4.4, 5.1.
+*Needs:* HardyAndRellichInequalitiesInSeveralVariables §1.1; 2.2, 2.5, 3.3, 3.4, 4.2, 4.4, 5.1.
 
 **5.3 Gauges at infinity are unique up to homotopy and constants.**
 Prove (OhTataru-TopClass Proposition 1.6 and Remark 1.7, lines 397–405, proof lines 1666–1686): let
@@ -959,7 +986,7 @@ otherwise (5.1, Checks).
   Extend its angular phase smoothly across the cut-off ball; the resulting global pure gauge
   has that gauge at infinity and is gauge equivalent to `0`, as the converse asserts.
 
-*Needs:* gap `hardy-inequality` (PDE); 2.2, 2.4, 2.5, 5.1.
+*Needs:* HardyAndRellichInequalitiesInSeveralVariables §1.1; 2.2, 2.4, 2.5, 5.1.
 
 ### 5.4 The topological class, the trivial class and `Top(4, G) ≅ π₃(G)`
 
@@ -1041,7 +1068,7 @@ The two gauges at infinity of `A = 0` for `G = {±1}`; the `O(4)` reflection exc
 
 ### Dependencies
 
-Layers 1 (1.3), 2–4; AlgebraicTopology §8.3; PDE §1.4; the gap `hardy-inequality`.
+Layers 1 (1.3), 2–4; AlgebraicTopology §8.3; PDE §1.4; HardyAndRellichInequalitiesInSeveralVariables §1.1.
 
 ## Layer 6: characteristic numbers and the instanton number
 
@@ -1077,7 +1104,7 @@ For `d = 2k ≥ 4`, an `Ad(G)`-invariant symmetric `k`-linear form `f` on `𝔤`
   depend on `M`. The bound without the factor `‖η'‖_{L^∞}` would fail as `M → ∞`; with it, both sides grow
   linearly in `M`.
 
-*Needs:* gap `hardy-inequality` (PDE); 1.4, 3.2, 5.1.
+*Needs:* HardyAndRellichInequalitiesInSeveralVariables §1.1; 1.4, 3.2, 5.1.
 
 ### 6.2 Characteristic numbers depend only on the class
 
@@ -1185,7 +1212,7 @@ DifferentialGeometry Layer 10 (10.3–10.5); 1.4, 3.3, 5.6, 6.2.
 ### Dependencies
 
 Layers 1, 3 (3.2), 5; DifferentialGeometry Layer 5 and Layer 10 (10.3–10.5); AlgebraicTopology §6.5
-and §8.3; the gap `hardy-inequality`.
+and §8.3; HardyAndRellichInequalitiesInSeveralVariables §1.1.
 
 ## Layer 7: harmonic Yang–Mills connections and the ground state
 
@@ -2236,7 +2263,8 @@ Lie algebra (Conventions):
 - rough bundles and connections with `L^{d/2}_loc` curvature on open subsets of `ℝ^d`, `d ≥ 3`, their
   gauge action and patching, and the concentration radii (Layer 3);
 - Uhlenbeck's lemmas on the unit ball and the punctured ball for every compact `G`, the elliptic
-  regularity of the nonlinear div–curl system, and the good gauge on a ball (Layer 4);
+  regularity of the nonlinear div–curl system with the linear `L^p` div–curl estimates on `ℝ^d` and
+  on the unit ball, and the good gauge on a ball (Layer 4);
 - the good global gauge theorem on `ℝ^d`, the gauge at infinity, the topological class and its
   properties, and the characterisation of the trivial class (Layer 5);
 - characteristic numbers of connections with `L^{d/2}` curvature in even dimension, their
@@ -2267,13 +2295,12 @@ It leaves to named roadmaps:
   Littlewood–Paley estimates (§7.1), Besov spaces with their homogeneous versions (§7.2) and
   paraproducts (§7.3). Everything here is scalar
   there and is applied componentwise to `𝔤`-valued functions in an orthonormal basis of `𝔤`.
-  The `L^p` theory of the Neumann problem on the unit ball, the `L^p` div–curl estimate for
-  1-forms with vanishing normal component on the unit ball, Hardy's inequality on `ℝ^d`, and the
-  Sobolev classes `W^{k,p}(Ω; V)` of order `k ≥ 2` of maps into a finite-dimensional real normed
-  space `V`, with their local versions and their coordinate comparison with the scalar classes,
-  are sections PDE lacks; they are requested of PDE under Exact supplier contracts. The order-one
-  class `W^{1,p}(Ω; V)` is Tau Ceti's (From Tau Ceti). The consistent inhomogeneous partition
-  needed for the restriction-Besov norm of §4.3 is requested of PDE §7.1–§7.2 there as well.
+  The Sobolev classes `W^{k,p}(Ω; V)` of maps into a finite-dimensional real normed space `V` are
+  Tau Ceti's (From Tau Ceti); §2.1 compares them with the scalar classes.
+- **GeneralEllipticBoundaryProblems** owns the `L^p` Neumann problem (§8.2), and
+  **FunctionSpacesOnDomainsAndBoundaries** the trace theorem (§3.1); §4.1 applies both on the unit ball.
+- **HardyAndRellichInequalitiesInSeveralVariables** owns Hardy's inequality on `ℝ^d` (§1.1), which
+  §§5.2, 5.3 and 6.1 apply on `Ẇ^{1,d/2}`.
 - **SmoothBundlesConnections** owns principal connections, curvature, the gauge group and its
   left action `u·A = Ad(u)A − du·u⁻¹` (B3.1, B4.1, B4.2). Every smooth connection here is a connection
   on the trivial bundle `X × G` in its sense, and §1.3 proves that the formulas used here are its
@@ -2400,9 +2427,12 @@ At the pinned Tau Ceti; paths under `TauCeti/`.
   weak derivative of its first. `TauCeti.WeakDerivStep.toW1pL` (`ScalarProjection.lean`; for an
   additive Haar measure on a finite-dimensional inner product space) is the continuous linear map
   to the scalar `TauCeti.W1p` (`Analysis/Sobolev/W1p/Basic.lean`) given by a functional `V →L[ℝ] ℝ`.
-  `TauCeti.Wkp` (`Analysis/Sobolev/Wkp/Basic.lean`) iterates this step for real-valued functions;
-  the vector-valued orders `k ≥ 2` and the local classes are requested of PDE (gap
-  `vector-valued-wkp`).
+  `TauCeti.Wkp` (`Analysis/Sobolev/Wkp/Basic.lean`) iterates this step for real-valued functions.
+  `TauCeti.MemWkp` (`Iterated.lean`) is membership in `W^{k,p}(Ω; V)` for every `k` and complete `V`,
+  and `TauCeti.sobolevGraph` (`Iterated.lean`) its Banach space, whose values are exactly the members
+  (`TauCeti.memWkp_iff_existsUnique_sobolevGraph_value_eq`, for finite-dimensional `E`);
+  `TauCeti.hasWeakFDerivOn_iff_coordinates` (`Analysis/Sobolev/WeakDeriv/Coordinates.lean`) detects a
+  weak derivative with finite-dimensional values in the coordinates of any basis. Used in §2.1.
 - `TauCeti.W1p.morreyRepresentative` (`Analysis/Sobolev/W1p/Morrey.lean`) and
   `TauCeti.enorm_sub_le_of_mem_ball_of_finrank_lt`, used through PDE §1.4.
 - `TauCeti.D1p0` (`Analysis/Sobolev/D1p0/Basic.lean`): for a measure finite on compact sets, an open
@@ -2474,7 +2504,8 @@ At the pinned Tau Ceti; paths under `TauCeti/`.
   Lipschitz domains and the whole-space Gagliardo–Nirenberg–Sobolev inequality (§§2.2–2.5, 5.1).
 - §1.5: the Poincaré inequality on balls, `‖u − u_B‖_{L^p(B)} ≤ C(d, p) r ‖∇u‖_{L^p(B)}` for a ball `B`
   of radius `r` and `1 ≤ p < ∞`, with the constant scaling linearly in `r` (§2.2).
-- §1.6: the trace operator and the extension operator on bounded Lipschitz domains (§§2.2, 4.1).
+- §1.6: the trace operator, the extension operator and Rellich's compactness theorem on bounded
+  Lipschitz domains (§§2.2, 4.1, 4.3).
 - §2.2 and §2.3: interpolation, Calderón–Zygmund operators, the Riesz transforms `R_j` with
   multiplier `−iξ_j/|ξ|` and their `L^p` bounds for `1 < p < ∞`, and the Mihlin–Hörmander theorem.
   §4.3 derives from the Riesz transforms the whole-space div–curl estimate
@@ -2487,29 +2518,30 @@ At the pinned Tau Ceti; paths under `TauCeti/`.
   estimate for indices `j ≥ 1`; §8.1 here extends that estimate to every `k ∈ ℤ` by dilation.
   §7.2 supplies whole-space inhomogeneous Besov spaces and homogeneous Besov spaces modulo
   polynomials; §8.1 fixes their representatives in `𝒮'_h` in dimension four, and §4.3 defines the
-  restriction norm on a ball, using the consistent inhomogeneous partition requested below.
+  restriction norm on a ball, using §7.1's inhomogeneous blocks `χ(D)` and `ψ(2^{1−j}D)`, `j ≥ 1`,
+  which sum to the identity.
   §7.3 supplies the inhomogeneous Bony decomposition pattern and its
   Hölder–Besov estimates. The homogeneous `L²` product estimates needed in Layers 8–10 are the
   distinct targets of §8.1, using §7.1's Bernstein inequality.
 
-What PDE must provide (gap:lp-neumann-ball): For `1 < p < ∞`, `d ≥ 2`, `f ∈ L^p(B₁)` and `V ∈ W^{1,p}(B₁;ℝ^d)` with `∫_{B₁} f = ∫_{∂B₁} ν·V`: `Δu = f` in `B₁`, `∂_νu = ν·V` on `∂B₁` has a solution `u ∈ W^{2,p}(B₁)`, unique up to constants, with `‖∇u‖_{W^{1,p}} ≤ C(d,p)(‖f‖_{L^p} + ‖V‖_{W^{1,p}})`.
-Consumed by §4.1. It belongs in PDE Layer 5, as a new section on the `L^p` Neumann problem.
+### From TauCetiRoadmap.GeneralEllipticBoundaryProblems
 
-What PDE must provide (gap:lp-divcurl-normal-ball): For `1 < p < ∞`, `d ≥ 2` and every 1-form `a ∈ W^{1,p}(B₁;ℝ^d)` with `x^ℓa_ℓ = 0` on `∂B₁`: `‖a‖_{W^{1,p}(B₁)} ≤ C(d,p)(‖da‖_{L^p} + ‖∂^ℓa_ℓ‖_{L^p})`.
-Consumed by §4.1. It belongs in the same new section of PDE Layer 5, as its second theorem.
+- §8.2, the Neumann problem: on a bounded connected `C^{1,1}` domain and for `1 < p < ∞`,
+  `u ↦ (−Δu, ∂_ν u)` maps `W^{2,p}(Ω)` onto the pairs `(f, h) ∈ L^p(Ω) × W^{1−1/p,p}(∂Ω)` with
+  `∫_Ω f + ∫_{∂Ω} h dσ = 0`, and its kernel is the constants. Used on the unit ball in §§4.1 and 4.3.
 
-What PDE must provide (gap:hardy-inequality): For `d ≥ 2` and `1 ≤ p < d`, `‖u/|x|‖_{L^p(ℝ^d)} ≤ (p/(d−p))‖∇u‖_{L^p(ℝ^d)}` for `u ∈ C_c^∞(ℝ^d)`, with extension to the homogeneous Sobolev closure.
-Consumed by §§5.2, 5.3 and 6.1. It belongs in PDE §1.4, as a new item.
+### From TauCetiRoadmap.FunctionSpacesOnDomainsAndBoundaries
 
-What PDE must provide (gap:vector-valued-wkp): For a finite-dimensional real normed space `V`, an open `Ω ⊆ ℝ^d` and `1 ≤ p ≤ ∞`: for every integer `k ≥ 2`, the space `W^{k,p}(Ω; V)` obtained from the order-one class `TauCeti.WeakDerivStep` over `Lᵖ(Ω; V)` by adjoining one `L^p` weak derivative (`TauCeti.HasWeakFDerivOn`) per order, as `TauCeti.Wkp` does for real-valued functions, complete for its graph norm; for every `k ≥ 1`, a continuous linear equivalence of `W^{k,p}(Ω; V)` with the product of `dim V` copies of `TauCeti.Wkp` of order `k`, given by the coordinates in any basis of `V` and commuting with every iterated weak derivative (so the class does not depend on the basis); and for every `k ≥ 1`, the local class `W^{k,p}_loc(Ω; V)` of the `u` whose restriction to every ball with closure in `Ω` lies in `W^{k,p}`.
-Consumed by §2.1, and through it by Layers 2–5 and 7. It belongs in PDE Layer 1, as a new section on Sobolev classes with values in a finite-dimensional space.
+- §3.1: for a bounded Lipschitz domain and `1 < p < ∞`, the trace maps `W^{1,p}(Ω)` boundedly onto
+  `W^{1−1/p,p}(∂Ω)`. Used in §4.1 for the Neumann datum `ν·w`, the trace of `x·w` on `∂B₁`.
 
-What PDE must provide (gap:inhomogeneous-besov-partition): For every `d ≥ 1`, use the consistent inhomogeneous blocks `Δ_{−1} = χ(D)`, `Δ_j = ψ(2^{−j}D)` for `j ≥ 0`, with `Σ_{j≥−1}Δ_j = I`, and supply §7.2's complete Besov norms and cutoff independence for this partition.
-Consumed by §4.3. It belongs in PDE §§7.1–7.2, with the inhomogeneous partition and its Besov
-norms. The blocks `P_0 = χ(D)` and `P_j = ψ(2^{−j}D)`, `j ≥ 1`, written in PDE §7.1 sum to
-`1 + χ(ξ) − χ(ξ/2)`, which vanishes at `|ξ| = 2`, so they do not resolve the identity and cannot
-define an inhomogeneous Besov norm; the homogeneous blocks used in §8.1 run over all integers and
-sum to `1` at every `ξ ≠ 0`.
+### From TauCetiRoadmap.HardyAndRellichInequalitiesInSeveralVariables
+
+- §1.1 with `s = 0`: for `1 ≤ p < d` and a compactly supported continuously differentiable `u` on
+  `ℝ^d` with values in a real normed space, `∫ |u|^p |x|^{−p} ≤ (p/(d − p))^p ∫ |∇u|^p`, where `|∇u|`
+  is the operator norm of the derivative, at most its Euclidean norm. Used in §§5.2, 5.3 and 6.1
+  with `p = d/2` (constant `1`) for `b ∈ Ẇ^{1,d/2}`, to which it extends by the density of `C_c^∞`
+  (Conventions) and Fatou's lemma along an almost everywhere convergent subsequence.
 
 ### From TauCetiRoadmap.SmoothBundlesConnections
 

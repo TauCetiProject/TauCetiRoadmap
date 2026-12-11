@@ -26,12 +26,13 @@ skew-Hermitian matrices (Tau Ceti's
 The other headlines need at least one of the following.
 
 * (a) The critical gauge class `G^{2,d/2}_loc` (matrix-valued maps of local class `W^{2,d/2}` with
-  values in `G` almost everywhere) and the gauge action `O·A = Ad(O)A − (∂O)O⁻¹` on it. The
-  vector-valued classes of order two are requested of PDE (gap `vector-valued-wkp`); the
-  order-two class at the pins, `TauCeti.Wkp`, is scalar.
+  values in `G` almost everywhere) and the gauge action `O·A = Ad(O)A − (∂O)O⁻¹` on it. The pins
+  have the vector-valued classes of every order (`TauCeti.MemWkp`), not this class or its action;
+  every headline that needs (a) also needs (b).
 * (b) A general structure group: the triple `(N, G, ⟨·,·⟩)` of §1.1, with the norm of forms, the
-  characteristic number, the self-dual projection, the weak Yang–Mills equation and the structure
-  constant `γ₀`, all formed with the prescribed `Ad(G)`-invariant inner product. The pins have
+  characteristic number, the self-dual projection and the weak Yang–Mills equation, all formed with
+  the prescribed `Ad(G)`-invariant inner product (`γ₀` is Tau Ceti's `QuadraticMap.lieBracketNorm`
+  of that form). The pins have
   closed subgroups of `GL_N(ℂ)` and their Lie algebras (`TauCeti.Lie.lieSubalgebraOfSubgroup`), but
   a general-`G` statement here would rebuild Layer 1 and §7.1 as definitions. An `SU(2)` case of
   a general-`G` headline is a Check, not a substitute.
