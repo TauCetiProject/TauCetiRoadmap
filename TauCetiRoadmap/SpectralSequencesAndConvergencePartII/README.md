@@ -1319,8 +1319,9 @@ SpectralSequencesAndConvergence §1.3 and §3.4, for the two-column sequence; De
   commutative ring, placed in non-positive degrees, Tau Ceti's
   `HomologicalComplex.kunnethSpectralSequence K L` is the spectral sequence of the column filtration
   of a bicomplex built from a Cartan–Eilenberg resolution of the second variable `L` (the route
-  above resolves `K`). Its pages are counted from the first page of that filtration, so its page
-  `3` is the `E₂` here: at column `p ≥ 0` and degree `q ≥ 0`, the position `(−q − 2p, p)`, it is
+  above resolves `K`). The first page of that filtration is numbered `2` (the classical `E_r` is
+  page `r + 1`, as in the Conventions), so its page `3` is the `E₂` here: at column `p ≥ 0` and
+  degree `q ≥ 0`, the position `(−q − 2p, p)`, it is
   `⊕_{i+j=q} Tor_p(H_i K, H_j L)` (`HomologicalComplex.kunnethSpectralSequenceSecondPageXIso`, with
   Mathlib's `CategoryTheory.Tor`, derived in the second variable), which is `E₂^{−p,−q}` of 4.3. Its
   total complex computes `K ⊗ L` when every term of `K` is flat
