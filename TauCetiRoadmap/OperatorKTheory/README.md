@@ -1801,7 +1801,8 @@ Pontryagin-dual and Haar-measure APIs.
 
 ### 8.1 The bootstrap class
 
-*Needs:* 6.3–6.4; §7.4 and §§7.6–7.7; CStarAlgebras C5.4 inductive limits.
+*Needs:* 6.3–6.4; §7.4 and §§7.6–7.7; CStarAlgebras C5.4 inductive limits and C5.5 cones and
+suspensions.
 
 Fix one universe u for the C*-algebra category and define the bootstrap class N as an inductively
 generated predicate on its separable nuclear algebras, with universe-lift comparisons: the

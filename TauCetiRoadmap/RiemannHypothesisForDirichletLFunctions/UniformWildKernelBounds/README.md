@@ -505,11 +505,11 @@ character and `π^{K(M)} ≠ 0` is at most `c (M(H + 1))^A` ([FormalProof],
 ArithmeticLocallySymmetricSpaces ALS.5b.6 (for `K` totally real or CM), applied to the regular `L`-algebraic twist
 `π|det|^{(1−n)/2}`, the twist `π|det|` contributes to the cuspidal cohomology of the connected-compact locally symmetric space of level `K(3M)` with the coefficient system
 `ξ` determined by `λ`, which injects into its Betti cohomology (ALS.5b.5); by strong multiplicity one, distinct `π`
-give distinct Hecke eigensystems, so the number of `π` is at most the total dimension of that cohomology. ALS.2.4
+give distinct Hecke eigensystems, so the number of `π` is at most the total dimension of that cohomology. ALS.2.11
 gives a finite triangulation at the neat level `K(3)` whose cells lift with free action of `K(3)/K(3M)`, so the level
 `K(3M)` has `[K(3) : K(3M)] ≤ (3M)^{n²[K:ℚ]}` times as many cells, and the cohomology has dimension at most the number
 of cells times `dim ξ`. Weyl's dimension formula makes `dim ξ` polynomial in `H + 1`. This bounds the count for one
-weight; sum over the at most `(2H + 1)^{n[K:ℚ]}` weights `λ` with `|λ_{τ,i}| ≤ H`. *Needs:* ArithmeticLocallySymmetricSpaces ALS.1.5, ALS.2.4, ALS.5b.5, ALS.5b.6; AutomorphicFormsOnReductiveGroups §§5.2, 5.5; RepresentationTheory/LieHighestWeight Layer 6
+weight; sum over the at most `(2H + 1)^{n[K:ℚ]}` weights `λ` with `|λ_{τ,i}| ≤ H`. *Needs:* ArithmeticLocallySymmetricSpaces ALS.1.5, ALS.2.4, ALS.2.11, ALS.5b.5, ALS.5b.6; AutomorphicFormsOnReductiveGroups §§5.2, 5.5; RepresentationTheory/LieHighestWeight Layer 6
 (Weyl's dimension formula), or ClassicalGroups Layer 5 for `GL_n`.
 
 **Checks.**
@@ -2574,7 +2574,7 @@ ratio ([FormalProof],
 `Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/PrincipalSeriesMatching/WinUnl.lean`
 (`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.winUnl`)).
 
-*Needs:* the cited [FormalProof] development; no other section of this roadmap.
+*Needs:* the cited [FormalProof] development.
 
 ### Examples
 
@@ -4128,7 +4128,7 @@ SR.1.4 (Iwahori decompositions), SR.2.1 (smooth induction), SR.2.2 (Jacquet func
 ### From TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
 
 ALS.F.6(i) (finite dimensionality of the automorphic forms of a fixed level, `K_∞`-types and infinitesimal-character ideal), in
-the route of 3.22(g); ALS.1.5 (Betti cohomology as group cohomology); ALS.2.4 (finite triangulation at a neat level, with free lifting to smaller normal levels); ALS.5b.5 (cuspidal cohomology injects into Betti cohomology); ALS.5b.6 (for `F` totally real or CM, regular algebraic cuspidal representations of `GL_n` contribute to cohomology).
+the route of 3.22(g); ALS.1.5 (Betti cohomology as group cohomology); ALS.2.11 (finite triangulation at a neat level, with free lifting to smaller normal levels); ALS.2.4 (finiteness of Betti cohomology from that cell structure); ALS.5b.5 (cuspidal cohomology injects into Betti cohomology); ALS.5b.6 (for `F` totally real or CM, regular algebraic cuspidal representations of `GL_n` contribute to cohomology).
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 

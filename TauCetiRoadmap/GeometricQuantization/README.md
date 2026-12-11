@@ -602,7 +602,7 @@ projectivization, not an asserted ℂP^(−1) line classification.
 - For U(3), O(1) has central phase exp(−2πi/3), while O(3) has phase 1.
   For a torus the ordinary lattice is 0 and every character is in the forgetful kernel.
 
-*Needs:* §§3.1–3.3; LieGroups Layer 6's compact root datum and rank-one
+*Needs:* §§3.1–3.3 and 3.5; LieGroups Layer 6's compact root datum and rank-one
 representatives and Layers 5–8's covering, maximal-torus and complexification
 contracts; ConvexityToric Layer 1's restriction and quotient lattices;
 HamiltonianReduction R2's concrete SO(3), SU(2) and U(N) comparisons.

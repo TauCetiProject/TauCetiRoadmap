@@ -1083,7 +1083,7 @@ For any compact open product level `U=GL₂(O_v)×U^v` at a finite place v, put 
 
 **Checks.** At depth zero both groups are `GL₂(O)`; at depth one `diag(u,1)` belongs to `K₁` for every unit u, whereas `diag(1,u)` belongs only when `u≡1 mod P`. Every integral upper unipotent belongs to `K₁` at every depth; a lower unipotent with unit entry fails at positive depth. When q=2 the good-place decomposition has exactly three cosets, indexed by the three lines of the residue plane. Changing a lift by `ϖa` preserves its right coset. At Iwahori level `U_v=K₀(P_v)`, the double coset of `diag(ϖ_v,1)` has q right cosets, so the q+1 assertion requires full maximal-compact level at v.
 
-(Source: Bushnell–Henniart, §7.2, pp.50–51, Cartan decomposition and double-coset index; Casselman, pp.302–303, congruence subgroups, with the last-row convention; the coset representatives follow by reduction of column lattices to the q+1 residue-field lines. AdelicAlgebraicGroups §1.5, §4.5, §5.2 and §5.5 supply the product-level and global quotient comparisons.)
+(Source: Bushnell–Henniart, §7.2, pp.50–51, Cartan decomposition and double-coset index; Casselman, pp.302–303, congruence subgroups, with the last-row convention; the coset representatives follow by reduction of column lattices to the q+1 residue-field lines. AdelicAlgebraicGroups §§1.5, 4.5, 5.2 and 5.5 supply the product-level and global quotient comparisons.)
 
 *Needs:* AdelicAlgebraicGroups Layers 0–1 for restricted products and integral embeddings, AdelicAlgebraicGroups §1.5 for product levels, AdelicAlgebraicGroups §5.2 for the number-field level `K₁(N)`, AdelicAlgebraicGroups §5.5 for the single-place embedding `ι_v` and the product description of `K₁(N)` and AdelicAlgebraicGroups §4.5 for coset degrees; Mathlib `Matrix.GeneralLinearGroup.upperRightHom`; LocalFieldsRamification layer 0 for the valuation ring and residue field.
 
@@ -2327,7 +2327,7 @@ The finite-place representation categories, normalized parabolic induction, gene
 - AL.1.5.3, canonical rank-one comparison with LFunctions' finite-order and algebraic completions: AnalyticNumberTheoryPartI §2.3a.
 - AL.1.6.2, Hecke continuation and functional equation: AnalyticNumberTheoryPartI §2.3a.
 - AL.1.7.1–AL.1.7.2, the CM quadratic Hecke completion and its gamma logarithmic correction: AnalyticNumberTheoryPartI §2.22a.
-- AL.2.5.1, centered growth: AnalyticNumberTheoryPartI §0.29; AL.2.5.2, the paired Hadamard theorem: AnalyticNumberTheoryPartI §§0.29a–0.29b.
+- AL.2.5.1, centered growth: AnalyticNumberTheoryPartI §0.29; AL.2.5.2, the paired Hadamard theorem: AnalyticNumberTheoryPartI §§0.29a–0.29c.
 
 **Identifiers that name a target under another number.** Each identifier on the left is not a heading of this roadmap; it names the target numbered on the right, and a citation of it resolves there.
 
@@ -2431,7 +2431,7 @@ and the Schwartz-distribution measure comparison is an AL.1 target.
 - **AdelicAlgebraicGroups**, §§0.1–0.4 supplies locally normalized Haar measures,
   the restricted Haar product and its finite-factor Fubini comparison. Sections 2.2–2.3
   supply invariant quotient measures and rational quotients with Weil integration.
-  Sections 5.2 and 5.4 supply the number-field level `K₁(N)` and its local factors, which
+  Sections 5.2 and 5.5 supply the number-field level `K₁(N)` and its local factors, which
   AL.2.2.1 identifies with `U₁`.
   AL.0 proves the distribution extensions with those measures; the local and adelic
   Schwartz/Fourier/Poisson foundations are AnalyticNumberTheoryPartII §§5.3g–5.3h.

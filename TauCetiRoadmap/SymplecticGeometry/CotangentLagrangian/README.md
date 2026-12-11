@@ -1282,7 +1282,7 @@ owner, and never assumptions.
 
 **Former numbering.** Citations of the former section ids resolve as follows: C1 is now Layer 1,
 its item n being §1.n; C2 is now Layer 2, its opening paragraphs being §2.3; C2.0, C2.1 and C2.2
-are now §2.0, §2.1 and §2.2, except that items 5 and 6 of C2.1 are now items 1 and 2 of §2.4; C3
+are now §2.0, §2.1 and §2.2, except that items 5 and 6 of C2.1 resolve to items 1 and 2 of §2.4; C3
 is now Layer 3, its opening paragraphs being §3.0 and §3.0a; C3.1 is now §3.1; and C4 is now
 Layer 4, §4.1–§4.8 in the same order.
 

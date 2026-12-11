@@ -3618,7 +3618,7 @@ Establish this as follows. Import Artin’s comparison with locally constant and
 
 ### 14.4a The modular Borel–Serre pair and adic adapter
 
-**Modular Borel–Serre comparison — `modularBorelSerreComparison`.** For a torsion-free congruence group `Γ` and a chosen neat fine `GL₂/ℚ` component `Y_an≃Γ \ ℍ`, construct a compact oriented surface B with interior `Y_an` and one boundary circle at each cusp, and a finite triangulation of `(B,∂B)`. Identify this pair with the corresponding Borel–Serre component, preserving cusp stabilizers and orientation. Finite level covers extend to covers of pairs; finite families of level and Hecke maps admit compatible cellular representatives after subdivision. This supplies the boundary-compatible triangulability input of ALS.2.4 on these components.
+**Modular Borel–Serre comparison — `modularBorelSerreComparison`.** For a torsion-free congruence group `Γ` and a chosen neat fine `GL₂/ℚ` component `Y_an≃Γ \ ℍ`, construct a compact oriented surface B with interior `Y_an` and one boundary circle at each cusp, and a finite triangulation of `(B,∂B)`. Identify this pair with the corresponding Borel–Serre component, preserving cusp stabilizers and orientation. Finite level covers extend to covers of pairs; finite families of level and Hecke maps admit compatible cellular representatives after subdivision. This supplies the boundary-compatible triangulability input of ALS.2.11 on these components.
 
 For a finite free O-local system L from §14.1, put `A_n=O/πⁿ` and `L_n=L/πⁿ`. Identify the finite-coefficient ALS ordinary/support/boundary triangle with
 
@@ -3637,7 +3637,7 @@ Establish this as follows. Truncate the disjoint cusp horodiscs of FuchsianOrbif
 - Take a fine modular cover with deck group `C_ℓ`, for example a congruence cover inside `Γ(5)` obtained by a unipotent `C_ℓ` subgroup modulo an odd `ℓ≠5`. Its lifted cells are free `C_ℓ`-orbits. For constant `A_1` coefficients, trace after pullback is `ℓ=0`. At a cusp with degree-`ℓ` circle cover, pullback on `H¹` is zero although upstairs `H¹` has invariant module `A_1`. Thus descent must compare `RΓ(C_ℓ,C^•)`, not ordinary invariants of cohomology. The same equivariant diagram survives `Rlim_n`.
 - Collapsing a boundary circle with nontrivial cusp monodromy would lose the boundary complex and fails the support comparison.
 
-*Needs:* FuchsianOrbifolds Layers 2–4; ArithmeticLocallySymmetricSpaces §§ALS.F.3, ALS.1.4, ALS.2.1–ALS.2.4 and ALS.5a.3–ALS.5a.5, restricted to finite coefficient systems; ComplexComparisonPartII §§C6.1, C6.3–C6.6; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers; AlgebraicTopology Stages 2, 5 and 6; [§14.1](#141-geometric-weight-coefficient-systems).
+*Needs:* FuchsianOrbifolds Layers 2–4; ArithmeticLocallySymmetricSpaces §§ALS.F.3, ALS.1.4, ALS.2.1–ALS.2.4, ALS.2.11 and ALS.5a.3–ALS.5a.5, restricted to finite coefficient systems; ComplexComparisonPartII §§C6.1, C6.3–C6.6; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers; AlgebraicTopology Stages 2, 5 and 6; [§14.1](#141-geometric-weight-coefficient-systems).
 
 *Source:* [Borel–Serre, Corners and arithmetic groups](https://www.e-periodica.ch/iiif/com-001:1973:48::32/manifest), §7.3, p.464, §9.3, pp.475–476 (the rank-one boundary), and §11.1, p.481; [Hatcher](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), §2.2 (relative cellular chains) and §3.H (local coefficients); [Stacks, tag 07KW](https://stacks.math.columbia.edu/tag/07KW) (derived limits and Mittag–Leffler exactness).
 
@@ -4863,7 +4863,7 @@ EtaleCohomologyFoundations §§F.1–F.4 supplies `VanishingCycles.finiteCoeffic
 
 ### Arithmetic cohomology and derived limits
 
-- ArithmeticLocallySymmetricSpaces §§ALS.F.3, ALS.1.1–ALS.1.8, ALS.2.1–ALS.2.4, ALS.3.5–ALS.3.9, ALS.4.1, ALS.5a.3–ALS.5a.5 and ALS.6.1–ALS.6.3 supply the Betti/support, Hecke, adjoint and finite-cover interfaces in the table above. Section 14.4a constructs the modular finite pair and uses the topological coefficient comparison with finite coefficients before passing to adic limits.
+- ArithmeticLocallySymmetricSpaces §§ALS.F.3, ALS.1.1–ALS.1.8, ALS.2.1–ALS.2.4, ALS.2.11, ALS.3.5–ALS.3.9, ALS.4.1, ALS.5a.3–ALS.5a.5 and ALS.6.1–ALS.6.3 supply the Betti/support, Hecke, adjoint and finite-cover interfaces in the table above. Section 14.4a constructs the modular finite pair and uses the topological coefficient comparison with finite coefficients before passing to adic limits.
 - DerivedModuleAlgebra §§1.T.1 and 1.1 supply module towers, the Milnor sequence, Mittag–Leffler vanishing and derived limits for §14.4a's finite cellular models and their coefficient transitions.
 
 ### Shared Hecke eigensystems

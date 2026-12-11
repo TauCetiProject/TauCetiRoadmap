@@ -3408,10 +3408,10 @@ Mathlib `IsGroupoid`, `pullback`.
 Prove `artinBootstrap`: an fppf sheaf `F` with a map `U → F`
 from an algebraic space that is representable by algebraic spaces, flat, locally of finite
 presentation and fppf locally surjective, is an algebraic space (Stacks, Theorem 80.10.1 (04S6),
-Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)).
+Lemmas 80.11.1 (04SK), 80.11.6 (06PG), 80.11.7 (06PH)). The bootstrap does not use §1.15.
 *Needs:* for `artinBootstrap`, only §§1.4–1.6, §§1.8–1.9, §1.14, §1.2
 `quasiFiniteDescent` and §1.9a (its Lemma 80.5.3 (046K) goes through Lemma 80.5.2 (046J), which is
-`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)), and not §1.15.
+`quasiFiniteDescent` after an étale atlas, and through Proposition 67.50.2 (03XX)).
 
 Prove `spaceFppfDescent`: an fppf sheaf `F` over `S` that is an
 algebraic space fppf-locally on `S` is an algebraic space: for an fppf covering `{S_i → S}` such that

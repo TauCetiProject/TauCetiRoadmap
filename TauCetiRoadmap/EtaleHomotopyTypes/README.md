@@ -762,7 +762,7 @@ One proof route is the following. Compose the given simplicial analytic space wi
 
 For a smooth surjection U→V of smooth quasi-projective complex varieties, let U_n=U×_V⋯×_V U with n+1 factors. Prove that Sing_an(U_•)→Sing_an(V) is a weak equivalence (FGV, Example A.10, p. 311; cited by locator without text).
 
-One proof route is the following. The product charts of the smooth-chart comparison of `complexSchemeAnalytification` in ComplexComparisonPartII §C-1.1 make the analytic map a surjective submersion and supply local sections through each chosen point upstairs. The smooth quasi-projective target is Hausdorff and second countable, hence paracompact; the local-section cover is numerable. Apply Orbifolds O4-N’s Čech descent and the singular/realization comparison on this same analytic carrier.
+One proof route is the following. The product charts of the smooth-chart comparison of `complexSchemeAnalytification` in ComplexComparisonPartII §C-1.1 make the analytic map a surjective submersion and supply local sections through each chosen point upstairs. The smooth quasi-projective target is Hausdorff and second countable, hence paracompact; the local-section cover is numerable. Apply Orbifolds O4-N’s Čech descent and the singular/realization comparison of Orbifolds §4.10 (with §4.9’s generic fat/thin comparison block) on this same analytic carrier.
 
 **Checks.**
 
@@ -770,7 +770,7 @@ One proof route is the following. The product charts of the smooth-chart compari
 - For 𝔸¹_ℂ→Spec ℂ, Čech degree n is ℂ^(n+1), contractible, and the augmentation is an equivalence to a point.
 - The identity of Gₘ gives its constant Čech nerve: the augmentation induces the identity on π₁=ℤ. The map ∅→Spec ℂ is smooth but not surjective and has empty realization, so surjectivity cannot be omitted.
 
-*Needs:* §5.2; Orbifolds §4.3, item 3; ComplexComparisonPartII §C-1.1 (smooth-chart comparison of `complexSchemeAnalytification`); GeneralizedCohomology §G2.1; AlgebraicTopology Stage 8 (gap:multisimplicial-diagonal).
+*Needs:* §5.2; Orbifolds §4.3, item 3; Orbifolds §4.10, with Orbifolds §4.9 (the generic fat/thin comparison block only), for the singular/realization comparison; ComplexComparisonPartII §C-1.1 (smooth-chart comparison of `complexSchemeAnalytification`); GeneralizedCohomology §G2.1; AlgebraicTopology Stage 8 (gap:multisimplicial-diagonal).
 
 ### 5.3b Analytic descent for étale hypercovers
 
@@ -792,7 +792,7 @@ For constant 𝔸¹_ℂ the Betti type is contractible, while its discrete point
 
 ### Dependencies
 
-ComplexComparisonPartII §C-1.1; native Mathlib singular sets, diagonal and continuous-function algebra maps; Orbifolds O4-N, item 3; GeneralizedCohomology §G2.1; EnhancedDerivedSheaves §E2.6 (gap:topological-hypercover-realization); AlgebraicTopology Stage 8 (gap:multisimplicial-diagonal). The item-level Needs lines separate smooth Čech descent from étale hypercover descent.
+ComplexComparisonPartII §C-1.1; native Mathlib singular sets, diagonal and continuous-function algebra maps; Orbifolds O4-N, item 3; Orbifolds §§4.9 and 4.10; GeneralizedCohomology §G2.1; EnhancedDerivedSheaves §E2.6 (gap:topological-hypercover-realization); AlgebraicTopology Stage 8 (gap:multisimplicial-diagonal). The item-level Needs lines separate smooth Čech descent from étale hypercover descent.
 
 ## Layer 6: p-completion and Betti–étale comparison
 

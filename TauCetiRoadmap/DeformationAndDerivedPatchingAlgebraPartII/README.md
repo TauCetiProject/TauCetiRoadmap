@@ -2033,7 +2033,7 @@ for Rees modules. Macaulayfication is outside this roadmap's scope.
   `Bl_{(r₁)(r₁,r₂)} = Bl_{(r₁, r₂)}` (K3.5).
 - **Image, not tensor product.** For `R = ℤ`, `I = (2)`, `M = ℤ/2`: the Rees module is `ℤ/2` in degree `0`,
   the chart module `M_(2)` is `0`, `Bl_{(2)}(ℤ/2) = 0`, and the pullback of `tilde(ℤ/2)` to
-  `Bl_{(2)}(Spec ℤ) = Spec ℤ` is `tilde(ℤ/2) ≠ 0` (K3.1–K3.4).
+  `Bl_{(2)}(Spec ℤ) = Spec ℤ` is `tilde(ℤ/2) ≠ 0` (K3.1–K3.4, K3.7).
 - **The later index in the torsion characterization.** Over `k⟦t, u⟧`, `M = R/(u) ⊕ R` and the d-sequence
   `[t, u]`: the `tu`-torsion of `M` is `R/(u) ⊕ 0`, equal to the `u`-torsion and not to the `t`-torsion `0`
   (K1.1).

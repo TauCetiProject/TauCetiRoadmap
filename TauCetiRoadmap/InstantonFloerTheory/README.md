@@ -267,9 +267,8 @@ opposite gauge convention is transported through these definitions.
   `E_YM=8π²κ` and `E_flow=(1/(4π²))∫|∂_sA|²_B=κ`; this is the factor 2 between the spatial and the
   four-dimensional norms. The charge-one instanton on `S⁴` has `E_YM=8π²`.
 - Deck generator: a determinant-one gauge transformation of degree one on `Y` is the clutching map of
-  the mapping-torus bundle over `S¹×Y` with `κ=1`; the CS lift drops by exactly 1 and the ASD path
-  index along it is `8κ=8`, so the relative grading is `ℤ/8`; the half-period extended-gauge path of
-  §10.3 carries `κ=1/2` and index 4.
+  the mapping-torus bundle over `S¹×Y` with `κ=1`; the CS lift drops by exactly 1; the half-period
+  extended-gauge path of §10.3 carries `κ=1/2`.
 
 *Needs:* §0.3; CharacteristicClasses C3.3 (integral Pontryagin classes) and C4.1–C4.2 (Pontryagin
 forms and their integral comparison); DifferentialGeometry Layer 5 (Stokes) and Layer 6 (de Rham
@@ -1330,8 +1329,8 @@ embedded ones without this input.
 
 - A sphere class of Chern number 2 has Maslov index `2·2=4` and `Ω`-area `2/4=1/2`, since
   `c₁(M(P,δ))=4[Ω]`; this is the action drop of the half-period `J` of §10.3, of path index 4, and
-  under the unnormalized pairing the same class has area `4π²·(1/2)=2π²`. Consistently with §0.4, a
-  charge-one instanton has index 8 and action drop 1, twice both numbers.
+  under the unnormalized pairing the same class has area `4π²·(1/2)=2π²`. Consistently with §§0.4
+  and 3.3, a charge-one instanton has index 8 and action drop 1, twice both numbers.
 - `Ω(a,*a)=−(1/(4π²))∫tr₂(a∧*a)=(1/(4π²))∫B(a∧*a)=(1/(4π²))‖a‖²_B>0` for `a≠0`, and `Ω(*a,*b)=Ω(a,b)`
   since `*` is a rotation on the one-forms of a surface and `**=−1` there; so `J=*` is
   `Ω`-compatible with `J²=−1`.

@@ -1209,7 +1209,7 @@ The construction has the following API.
 - The torus is injective with the specified character and coroot lattices, root conjugation equations and big-cell chart.
 - The comparison and inverse preserve every numbered root subgroup and torus parameter, commute with represented points and have the specified differential.
 
-*Needs:* §8.1 numbered generators; ReductiveGroups §§9B, 9B.1 and 9B.9 pinned groups, root generation and isomorphism theorem; native TypeDSpinCarrier and D4Tripled contracts; native faithful even Fock action and complex double cover; native `CliffordAlgebra.pathConnectedSpace_spinGroup_of_two_le_finrank` for the whole complex-point group. Item 3 also uses Items 1–2.
+*Needs:* §8.1 numbered generators; ReductiveGroups §§9B, 9B.1, 9B.3 and 9B.9 pinned groups, root generation and isomorphism theorem; native TypeDSpinCarrier and D4Tripled contracts; native faithful even Fock action and complex double cover; native `CliffordAlgebra.pathConnectedSpace_spinGroup_of_two_le_finrank` for the whole complex-point group. Item 3 also uses Items 1–2.
 
 
 ### 8.3 Three blocks and oriented pullbacks
@@ -1377,7 +1377,7 @@ The displayed lowering tables have eight independent weights in each block. On t
 
 ### Dependencies
 
-§§2.3, 3.2, 4.1 and 5.1 as specified separately above; LieHighestWeight Layer 7, RootSystems §4.3, ReductiveGroups §§9B, 9B.1 and 9B.9 and LieGroups Layers 4–5.
+§§2.3, 3.2, 4.1 and 5.1 as specified separately above; LieHighestWeight Layer 7, RootSystems §4.3, ReductiveGroups §§9B, 9B.1, 9B.3 and 9B.9 and LieGroups Layers 4–5.
 
 ## Layer 9: Lie algebras acting through the Clifford algebra, and Kostant's isotypy corollary
 
@@ -1809,8 +1809,9 @@ with the two-fold central cover Spin(p,q)→H.
 
 Consume [ReductiveGroups §9B](../../ReductiveGroups/README.md#9b-pinned-groups-and-their-explicit-carriers)
 for the Chevalley–Demazure construction and base change, with §§9B.1 and 9B.9 for root generation
-and the isomorphism theorem for pinned split reductive groups. Layer 8 supplies the specific
-complex Clifford and tripled carriers and proves the hypotheses before applying that theorem.
+and §9B.3 for the isomorphism theorem for pinned split reductive groups. Layer 8 supplies the
+specific complex Clifford and tripled carriers and proves the hypotheses before applying that
+theorem.
 
 ### From TauCetiRoadmap.QuadraticFormInvariants
 

@@ -4651,7 +4651,8 @@ bounded by M times their frequency. Integrate using preservation. First let the 
 infinity, then remove the bad set and ε. Use upperOrbitTruncation, firstOrbitHit and greedyOrbitBlocks with
 their measurable and finite-partition APIs of §§4.11 and 4.2.
 
-*Needs:* Mathlib `birkhoffAverage`; §4.2 (finite coloring and signed convergence).
+*Needs:* Mathlib `birkhoffAverage`; §4.2 (finite coloring and signed convergence); §4.11 (truncated limsups and
+first hits).
 
 **Invariant limit and conditional expectation**. If the almost-everywhere Birkhoff limit g of an integrable f
 is integrable and invariant, the coloring/liminf argument gives ∫_A g=∫_A f for every native invariant

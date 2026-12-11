@@ -1990,7 +1990,7 @@ and `RΓ(∂X̄_K, V)` are perfect in `D(O)`: by the triangles of ALS.1.2 for
 `V/V_tors`, which is
 finite free over `O`, and the graded pieces, which are finite projective over `O/ϖ`, so that (ii) over
 `O/ϖ` and ALS.F.2 (restriction along `O → O/ϖ`, a perfect `O`-module) apply. The
-statement assumes the geometric clause's hypotheses; `K′ ⊂ K` normal for (ii); `V` finite projective
+statement assumes the hypotheses of ALS.2.11's geometric clause (`K` neat); `K′ ⊂ K` normal for (ii); `V` finite projective
 over `R` for (ii)–(iii), `R` noetherian for the finite generation in (iii), and `V` finite over the
 discrete valuation ring `O` for (iv).
 ([ACC+23, §2.1.2, proof

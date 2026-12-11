@@ -672,8 +672,9 @@ Bump, Ch. 16), by unitary diagonalization. *Needs:* Mathlib `Matrix.specialUnita
 ### E.2 The symmetric-power representations
 
 Define `TauCeti.SU2.symPowerModel n`, the representation of `SU(2)` on `Symⁿ(ℂ²)` carried to
-`EuclideanSpace ℂ (Fin (n + 1))` by the weight basis (Knapp, §IV.1, Example 4, p. 235). Their
-classification is §E.5. *Needs:* Mathlib `Matrix.specialUnitaryGroup`; §E.1.
+`EuclideanSpace ℂ (Fin (n + 1))` by the weight basis (Knapp, §IV.1, Example 4, p. 235). That
+these models exhaust the irreducible representations of `SU(2)` is §E.5. *Needs:* Mathlib
+`Matrix.specialUnitaryGroup`; §E.1.
 
 - `symPowerModel n` is irreducible (`TauCeti.SU2.isIrreducible_symPowerModel`; Knapp,
   Problem IV.1, pp. 269-270).
