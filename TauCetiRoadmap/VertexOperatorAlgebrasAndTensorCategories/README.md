@@ -1997,6 +1997,99 @@ its original hypotheses throughout.
 canonical ribbon traces and finite matrix APIs. Sources: the maintained
 HuangRigid/RepPackaging files above and 10.3's cited Huang theorem.
 
+10.3b Supply and transport the maintained dimension/symmetry producers,
+not only the residual equivalences of 10.3a. Fix the same complete actual
+simple family, vacuum label 0, normalized analytic representation and
+contragredient involution σ. Prove `σ²=id`, `σ(0)=0`,
+`N_(b,y)^0=δ_(y,σ(b))` and `S²=C_σ` from the pinned all-insertion
+modularity and actual vacuum fusion channels. Prove `S_(0,σ(b))=S_(0,b)`
+and hence the same normalized vacuum-row dimension `d_(σ(b))=d_b`.
+The source HuangModularityZhu transports a Zhu family with the same modules
+and conformal weights and identifies its repS with D.S. Compare that
+all-insertion pinning with 5.3a; equality of ordinary characters alone does
+not identify a matrix when those characters have linear relations.
+
+For the pair X=M_b, Y=M_(σ(b)), retain 10.1a's nonzero ε,η and its exact
+zig-zag scalar s≠0. Construct a vacuum retraction π with `η ≫ π=id_V`.
+Using these same universal intertwiners and the upper phase, prove
+`Y^π=μ Ω₀(Y^ε)` with μ≠0. Universal spanning then gives
+`π=μ(c_(X,Y) ≫ ε)` and `η ≫ c_(X,Y) ≫ ε=μ⁻¹ id_V`.
+Compute the trace of the unique twist-pivotal candidate using the exact
+pairing `(s⁻¹η,ε)`: for t_b=exp(2πih_b), its dimension is
+`t_b s⁻¹ μ⁻¹`. Prove that this trace can be evaluated with any exact
+pairing by the unique right-dual comparison, and transport the same
+composite through the actual braided monoidal equivalence, including its
+unit comparison. Scalars of End(V) must agree with scalars of End(1).
+
+Keep the same μ explicit in the genus-one skew/conjugation identity;
+an existential phase/eigenvalue record loses the required normalization.
+For the same B-cycle transfer matrix B prove its vacuum row identity
+`μ Σ_y S_(0,y) B_(y,z)=t_b exp(−2πih_0) S_(0,z)`.
+Identify `B_(y,z)=s N_(b,y)^z` using those very ε,η and the same evaluation
+associator, not independently normalized transfer data. Since h_0=0,
+the z=0 identity, vacuum fusion and S_00≠0 give `μ s d_b=t_b`.
+Thus the actual twist-pivotal dimension above equals d_b, uniformly for
+any choice of right duals. HuangModularityG1 proves the explicit vacuum
+row and conjugation formula; HuangModularityQDim combines them with the
+same-pairing trace and proves qdim_eq_d and huangQDimInput_holds.
+HuangModularityDim supplies the arbitrary-pairing and unit-scalar transport.
+Qualify every finite-insertion, analytic, family and source PBW input
+before identifying these source formulas with 10.0–10.2a's canonical ones.
+
+Supply S symmetry without assuming the desired categorical S comparison.
+Use the complex-linear rigid adjunction
+`Hom(X_a⊠X_x,X_y)≃Hom(X_a,X_y⊠X_x*)` and the actual identification
+`X_x*≅X_(σ(x))` to prove `N_(a,x)^y=N_(y,σ(x))^a`.
+With commutativity this gives `N_(a,x)^y=N_(a,σ(y))^(σ(x))`.
+For the finite matrices prove that common fusion eigenvectors, the vacuum
+unit row, equality of vacuum row/column, this duality and `S²=C_σ` imply
+`S_ab=S_ba`. Use the actual inverse `S⁻¹=S C_σ` and evaluate the left/right
+eigenvector identities at the vacuum; include the complete label set.
+HuangModularitySymm supplies tensorRightHomLinearEquiv, fus_dual,
+symm_of_eigen_dual and S_symm. These use the already established rigidity
+and analytic fusion eigenvectors, not the numerical modularity conclusion.
+
+Compare categorical fusion multiplicities with dimensions of the same
+VOA intertwiner spaces, using the all-mode universal products, the actual
+monoidal equivalence and semisimple Hom-dimension symmetry. For the same
+pivotal trace prove cyclicity, invariance under isomorphism and finite
+biproduct additivity, then
+`qdim(X_a⊠X_b)=Σ_c N_(a,b)^c qdim(X_c)=d_a d_b`
+from the analytic vacuum eigenvector. Separately retain 10.2a's pivotal
+tensor/unit monoidality; this finite numerical equality does not replace it.
+HuangModularityTrace proves these exact trace/decomposition identities and
+categorical balancing
+`S̃_ab t_a t_b=Σ_c N_(a,b)^c t_c qdim(X_c)`.
+The analytic balancing identity is
+`S_00 Σ_c N_(a,b)^c t_c⁻¹ d_c=t_a⁻¹ t_b⁻¹ S_ab`.
+Derive it from the same analytic fusion eigenvectors, S symmetry and
+`T S T S T=S`, explicitly cancelling the common nonzero character factor
+`T_0=exp(−2πic/24)` in `T_a=t_a T_0`.
+Use the proved real conformal weights so `conj(t_a)=t_a⁻¹` and the proved
+real dimensions qdim(X_c)=d_c. Compare the two balancing identities to
+obtain the coherent full equality
+`S_ab=S_00 conj(S̃_ab)` in the source orientation, for every a,b.
+This is a single common orientation, stronger than the pointwise
+SMatchInput disjunction. Compare its closed diagram with 10.3's H_ab
+and prove the exact orientation/dual-label conversion before asserting
+that canonical normalized matrix equality.
+
+HuangModularityAssembly supplies fusionN_eq, the dimension-to-tensor
+comparison and the common conjugate-branch proof; the later QDim/Symm
+producers discharge its dimension/symmetry residuals in the source
+Nice/IsModularData branch. The later huangModularityInput_holds and
+huangRepInput_holds are real source assembly theorems, not remaining
+abstract inputs in that branch. They still require source hypothesis,
+label, trace and stronger canonical pivotal/ribbon comparisons. Retain
+10.0–10.3's original Huang hypotheses outside Nice and the full logarithmic
+endpoint. Keep the exact supplied-data and hypothesis contract throughout;
+no source-native closure or canonical proof is certified by this roadmap
+description.
+**Needs:** 5.3a/5.3d pinning and T normalization; 5.5 real-weight suppliers;
+10.0a/10.0b analytic fusion/genus-one identities; 10.1a exact pairings;
+10.2a full canonical twist/pivotal comparison; 10.3a same-label diagrams;
+finite linear algebra, rigid adjunction and trace APIs.
+
 ## Worked examples and downstream consumers
 
 - Adjoint/zero module morphisms, quotients and restricted duals; zero Zhu-module
