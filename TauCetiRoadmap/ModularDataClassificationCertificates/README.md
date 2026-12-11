@@ -761,6 +761,57 @@ models for every n∈K_ord is a separate premise, not supplied by the restricted
 Weil construction or by conductor finiteness.
 
 
+
+**Independent irreducible-count supplier and exact-level partition.**
+To prove the generic irreducible/conjugacy-class count theorem used above,
+start with the finite-dimensional actual left regular module ℂ[G].
+Maschke and finite semisimple decomposition give finitely many distinct
+simple constituents V_i. Every irreducible V is a quotient of ℂ[G]:
+choose a nonzero v and use a↦a·v, whose image is a nonzero invariant
+subspace. Some simple constituent maps nontrivially to V and hence
+isomorphically. This proves a finite complete representative set without
+assuming the SL₂ model classification. It also proves finite-dimensionality
+of any irreducible V considered here.
+
+Their characters are independent by the existing bilinear orthogonality.
+For a class function f orthogonal to all χ_i, form the actual central
+group-algebra element z_f=Σ_g f([g⁻¹])g. Centrality makes its action
+on V_i an intertwining endomorphism, hence a scalar by complex Schur theory.
+Its trace is |G|B(f,χ_i)=0; nonzero finite-dimensional V_i implies the
+scalar is zero. Thus z_f acts as zero on every regular constituent and
+on the regular module; applying left multiplication to1 gives z_f=0,
+and coefficient extraction gives f=0. Prove the class-function pairing
+nondegenerate, using inverse-class delta functions and nonzero class
+weights. Finite-dimensional duality then turns vanishing orthogonal
+complement into spanning. The characters form a basis, proving
+`#Irr(G)=#ConjClasses(G)`. Own the finite decomposition, central element,
+trace, coefficient, duality and isomorphism-class cardinality adapters;
+Mathlib's actual regular-module equivalence, Schur endomorphism and
+character identities supply only their stated portions.
+
+For an actual surjective reduction r:G_λ→G_μ, preimages show that
+linear maps intertwine ρ∘r and σ∘r iff they intertwine ρ and σ.
+The same preimage argument identifies invariant-subspace lattices;
+inflation is fully faithful and preserves and reflects irreducibility on
+the same complex carriers. Kernel containment ker(r)⊆ker(ρ_λ) gives
+a unique same-carrier descended representation, defined by preimages
+and proved independent of their choice. Conjugation by an intertwining
+linear equivalence preserves this factorization predicate.
+
+With compatible reductions and separately defined trivial G₀, each
+irreducible of G_λ has a unique least factorization exponent μ≤λ.
+Prove the disjoint isomorphism-class partition into all exact-μ irreducibles
+inflated to G_λ. Consequently the independent generic count theorem
+makes k_λ−k_(λ−1) the exact-level count. For a specified finite model
+family, prove exact exponents and pairwise inequivalence independently;
+only then use all μ≤λ inflated models and their cumulative count to
+invoke the earlier count-to-coverage theorem. This latter route can use
+the conjugacy count directly without first classifying all irreducibles.
+The trivial exponent0, all ordinary and starred small-level models,
+selected-carrier maps and the native class-count/model-count proofs remain
+explicit. These interfaces do not prove numerical modular-data membership
+or the specified raw-list equivalence.
+
 **Finite SL₂ generation, reduction and actual linear Weil construction.**
 Nobs, Part I, pp.466–470, Sätze1–2, supplies the finite-ring
 presentation and the operator criterion for G_λ=SL₂(ℤ/p^λℤ), λ≥1.
