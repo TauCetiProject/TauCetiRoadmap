@@ -107,7 +107,7 @@ The API proves the following facts.
 
 Define λ′₁(Γ) as inf{Re⟨u,ΔΓu⟩/‖u‖₂² : u∈Dom ΔΓ∩HΓ⁰, u≠0}. Prove that this set is nonempty, bounded below by zero and has the same infimum as the closed-form Rayleigh values. Prove 0≤λ′₁(Γ).
 
-A route to the result is as follows. Dense operator domain and its constant projection give nonzero mean-zero vectors. Nonnegativity gives a lower bound. Apply the form-rayleigh-core contract to the closed quotient energy and its nonzero reducing subspace HΓ⁰. Its spectral truncations u_R=1_[0,R](ΔΓ)u lie in the operator domain, remain mean zero and converge in form norm: the discarded integral of (1+λ)d⟨u,E(λ)u⟩ tends to zero. The imported equality of operator, form and spectral infima therefore identifies the quotient infimum; establishing the quotient hypotheses is the target here.
+A route to the result is as follows. Dense operator domain and its constant projection give nonzero mean-zero vectors. Nonnegativity gives a lower bound. By UO-D06's square-root identity the form domain of the closed quotient energy q is Dom ΔΓ^(1/2), with q(u,u)=∫λ d⟨u,E(λ)u⟩ by UO-A01–UO-A03 and q(u,u)=Re⟨u,ΔΓu⟩ on the operator domain; HΓ⁰ reduces ΔΓ by §0.3. For nonzero mean-zero u in the form domain, its spectral truncations u_R=1_[0,R](ΔΓ)u lie in the operator domain, remain mean zero and converge to u in form norm: the discarded integral of (1+λ)d⟨u,E(λ)u⟩ over (R,∞) tends to zero. Their Rayleigh quotients converge to that of u, so the operator-domain and form-domain Rayleigh infima over nonzero mean-zero vectors agree.
 
 The API proves the following facts.
 
@@ -123,7 +123,7 @@ The API proves the following facts.
 
 (teschl, §4.3, Theorem 4.10, pp.118–119; teschl line 5044.)
 
-*Needs:* §§0.2–0.3; UnboundedOperators UO-D06 form-rayleigh-core contract; SelfAdjointSpectralTheory SA-E01–SA-E13; UnboundedOperators UO-A01–UO-A03, UO-D06 and §0.4 spectral truncation.
+*Needs:* §§0.2–0.3; SelfAdjointSpectralTheory SA-E01–SA-E13; UnboundedOperators UO-A01–UO-A03 and UO-D06.
 
 ### 0.5 Clipped eigenvalue convention
 
@@ -873,7 +873,7 @@ SelfAdjointSpectralTheory SA-C supplies actual partial-operator domains and adjo
 
 UO-D06 constructs the scalar-generic coercive solution itself, using Mathlib `IsCoercive.continuousLinearEquivOfBilin` in `Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean` and `InnerProductSpace.rclikeToReal` in `Mathlib/Analysis/InnerProductSpace/Basic.lean`. Its real-form comparison uses GeneralizedCohomology G5.5-RealHilbert for Hilbert complexification, inclusion and conjugation. The spectral inputs are UnboundedOperators UO-A01–UO-A03 and SelfAdjointSpectralTheory SA-E01 with its graph and resolvent interfaces; these precede UO-D06.
 
-What UnboundedOperators must provide (gap:form-rayleigh-core): for a densely defined closed nonnegative complex Hermitian form and its represented self-adjoint operator, the operator domain is a form core, and the operator-domain, form-domain and spectral Rayleigh infima agree on every nonzero reducing orthogonal complement. This is the generic spectral-truncation consequence of UO-D06's square-root identity and UO-A01–UO-A03; §0.4 applies it to the quotient and the complex constant complement (teschl, Theorem 4.10 and its form-domain observation, p.119; teschl line 5044 and line 5053).
+Section 0.4 above uses UO-D06's square-root identity and the spectral integral of UO-A01–UO-A03 to show by spectral truncation that the mean-zero vectors of the operator domain are dense, for the form norm, in the mean-zero vectors of the form domain, so that the operator-domain and form-domain Rayleigh infima over nonzero mean-zero vectors agree (teschl, Theorem 4.10 and its form-domain observation, p.119).
 
 ### From TauCetiRoadmap.AutomorphicSpectralTheory
 
