@@ -80,6 +80,32 @@ native translation covariance. Supply extensionality and zero/negative-degree AP
 their forgetful maps and basic grading/translation/vacuum theory. State the precise
 specialization at each subsequent theorem.
 
+0.2a Prove the exact comparison with the maintained graded/CFT source structures
+on the canonical formal VA carrier of 0.1. Preserve the vacuum, every integer
+state product, translation, conformal vector, central charge and each actual
+grading submodule. The field dictionary is `mode(Y(u)) n = coeff(−n−1)(Y(u))`;
+prove compatibility with the canonical Laurent/field representation and the
+full all-state Jacobi identity, rather than comparing only homogeneous states.
+Construct mutually inverse structure maps where the hypotheses coincide and
+prove their compatibility with forgetful maps.
+
+The source `GradedVertexOperatorAlgebra` has finite-dimensional integer pieces
+and a uniform integer lower bound. Its `VertexOperatorAlgebra` additionally
+has V_n=0 for n<0 and V_0=ℂ1; nonzero vacuum remains separate when required.
+Use the latter only for the CFT specialization. The source `NearVOA` has no
+finite-piece or uniform-lower-bound fields; recovering 0.1 from it requires
+both as explicit additional hypotheses. The source `VertexAlgebra` includes
+translation covariance but still retains integer grading and finite pieces.
+A bare `PreVertexAlgebra` lacks that covariance and cannot replace the
+canonical full vertex-algebra input. Its locality/creation data require the
+actual covariance/Jacobi comparison. Complex-weight super structures retain
+parity and their own lower-bound hypotheses and are not substitutions for
+this roadmap's integer-graded conformal VOA.
+
+*Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
+translation contracts; exact linear/field/grade comparison. These are
+comparison targets on existing carriers, not a second foundational library.
+
 0.3 Supply actual grading for canonical Heisenberg/Fock and affine vacuum
 constructions, including zero spaces and degenerate forms. Conformal/Sugawara
 extensions state their noncritical-level, nonzero-level or nondegeneracy hypotheses;
@@ -110,6 +136,29 @@ of L(0), construct weight intersections for stable submodules and weight images 
 quotients, preserving finite pieces and the existing lower bound. Do not add C₂ or
 semisimplicity to this formal closure theory. Any local-finiteness supplier for a
 general weak/admissible module states its own hypotheses.
+
+1.2a On each matched VOA of 0.2a, construct the source-to-canonical weak-module
+and all-mode-morphism comparison, preserving identities, composition and
+underlying linear maps. Restrict it to admissible, ordinary and generalized
+categories only after matching the particular grading/weight and truncation
+hypotheses. Prove that actual L(0)-eigenspaces, maximal generalized eigenspaces,
+finite-dimensionality and each stated support/lower-bound condition are
+preserved. A chosen generalized grading must be proved equal to the maximal
+generalized eigenspaces before applying the canonical generalized category.
+A source global lower bound does not supply equivalence with every object
+having only per-coset lower truncation.
+
+Transport stable submodules, generated submodules and quotient actions using
+the exact mode intertwining. Compare finite homogeneous lowest-weight
+families and their generation predicates separately from irreducibility or
+complete reducibility. For the matched finite-piece categories, prove that
+1.3's restricted dual commutes with this comparison, including its pairing,
+opposite-coordinate action and restricted double-dual map. This comparison
+supplies neither finite generation of every module nor tensor rigidity.
+
+*Needs:* 0.2a and 1.1–1.3; canonical submodule, quotient and restricted-dual
+maps. Formal module comparisons precede the finite C₂ and tensor-product
+branches and do not depend on their eventual existence theorems.
 
 1.3 Construct the restricted dual M′=⊕_α(M_[α])* and its contragredient action,
 transpose maps and natural restricted double-dual isomorphism. Prove the full
@@ -640,6 +689,59 @@ specialization comparison.
   prove the comparison with this roadmap's reducibility hypothesis. Source
   Nice/PseudoUnitary rigidity has additional positive-weight premises;
   Layer 10 proves the stated Huang theorem without silently adding them.
+
+### Maintained-source interfaces on the canonical roadmap
+
+The maintained [jcguu95/Lean_VOA source](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained)
+at `72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1` provides the following
+proof material for this roadmap. Preserve Popov/Rastelli's original provenance
+and Apache2.0 terms. Source definitions and proved theorem hypotheses must be
+compared to the canonical targets; the source directory layout does not add
+mathematical dependencies between layers or a third required library.
+
+| Maintained area | Canonical targets and required comparison |
+| --- | --- |
+| Foundations | 0.1–0.2a: actual all-state field, conformal, grading and translation dictionary; retain the graded/CFT distinction |
+| Modules | 1.1–1.2a and 3–4: all-mode maps, actual weight spaces, stable submodules and exact generation predicates |
+| Zhu | 2–3: the actual O(V)/O_n(V) quotients, product and bottom action; compare source ring-data records with quotient constructions |
+| Contragredient | 1.3: restricted direct-sum dual and opposite-coordinate pairing; preserve finite pieces and prove naturality |
+| Intertwining | 1.6–1.7 and 6–7: all-state Jacobi/derivative, actual log coefficients and completed evaluations |
+| Logarithmic | 1.1–1.4 and 7–9: maximal generalized weights, closure, log powers and explicitly matched lower bounds |
+| TensorCategories | 6–10: actual representing products, analytic transport, associativity and hexagons, then duality and ribbon structure |
+| Characters | 5 and 10: exact trace coefficients and q^(h−c/24), complete convergence, modular laws and categorical S/T comparisons |
+| Examples | 0.3 and the worked examples: specialize the canonical structures with each level, form and grading hypothesis; examples do not supply the generic construction |
+
+For Characters, a matched ordinary module with support in h+ℕ has coefficients
+`dim_ℂ N_(h+n)` and the exponential prefactor
+`exp(2πi(h−c/24)τ)`. Prove equality of the actual weight dimensions and
+complete HasSum evaluations using the exact module comparison. The source
+`qEvalAt` is a total tsum definition; its summability and actual-function
+identification are separate. Its C₂-to-growth module result retains a
+conformal weight and a finite homogeneous lowest-weight generating family;
+the adjoint result has a nonzero-vacuum premise. These are source inputs for
+5.1, not an unconditional theorem for every ordinary module. Integer changes
+of the evaluation start retain all removed finite coefficients; matching a
+T eigenvalue modulo integers alone does not preserve the actual character.
+
+For TensorCategories, compare actual representing objects and universal
+intertwining maps before transporting associators, braidings, evaluation and
+coevaluation. Coherence and rigidity must be transported as proved structures,
+not just dimensions or matrices. Retain Layer10's original Huang hypotheses;
+a source Nice/PseudoUnitary or positive-weight theorem does not strengthen
+them by omission. The categorical twist is exp(2πih_i), while character
+T includes −c/24; categorical S normalization and the fixed simple-label
+transport are explicit comparison theorems, not equality by naming.
+
+Selected source locators are Foundations/Core/VertexOperatorAlgebra.lean
+(`GradedVertexOperatorAlgebra`, `VertexOperatorAlgebra`, `NearVOA`),
+Foundations/Core/VertexAlgebra.lean (`PreVertexAlgebra`),
+Foundations/Core/GenuineVertexAlgebra.lean (`VertexAlgebra` and the VOA
+forgetful map), Characters/Modularity/GrowthBound.lean,
+BuhlSpanningC2.lean and ConvergenceBridge.lean. Other area entries indicate
+proof-material scope; individual theorem bodies and transitive hypotheses
+still require qualification before being used as providers. This supplement
+adds the comparisons above while preserving all existing general and
+logarithmic endpoints.
 
 ## References
 
