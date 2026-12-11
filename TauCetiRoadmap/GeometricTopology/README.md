@@ -1679,8 +1679,9 @@ subsets induced by `Diffeomorph.applyMulAction`, and read it as a subgroup of
 the rotation of a circle in the plane to an ambient isotopy; the two components of
 `Diff(S³)`.
 `Diff(S¹)` with its rotations and reflection; the reference inclusions
-`O(n + 1) → Diff(Sⁿ)`; `Diff(D¹, ∂D¹)` contractible; the three headline statements, Smale's,
-Cerf's and Watanabe's, all statable at the pins and stated in `Suggested.lean`.
+`O(n + 1) → Diff(Sⁿ)`; `Diff(D¹, ∂D¹)` contractible; the three headline statements, all
+statable at the pins: Smale's and Watanabe's, stated in `Suggested.lean`, and Cerf's, derived
+from Smale's by `TauCeti.SmaleConjecture.cerfTheorem`.
 
 ### Dependencies
 
@@ -7389,7 +7390,7 @@ distinction; the knot surface-exterior and zero-surgery route is [Powell,
 §§3–5](https://arxiv.org/html/1605.06833v3#S3).
 
 *Needs:* native `TauCeti.KnotTheory.TristramLevine.Basic`, `.Alexander`,
-`.SEquivalence`; `TauCeti.Analysis.Matrix.HermitianSignature`; Mathlib's finite
+`.SEquivalence`; `TauCeti.Analysis.Matrix.Hermitian.Signature.Basic`; Mathlib's finite
 Hermitian spectral theorem, polynomial roots and `Circle.exp`; 1.3, 1.5, Layer 2
 (including 2.1's normal-bundle statement), 4.3, 4.3.1 (the knot Arf invariant and its
 half-dimensional criterion, for item 5's Arf statement), 4.4 and 6.1; Mathlib's singular homology.
@@ -8992,7 +8993,7 @@ removed about the real points `2k + 1 − g`) with `[−1, 1]`; it is compact an
 (`TauCeti.handlebody_zero`, `TauCeti.nonempty_homeomorph_handlebody_one`), its fundamental group
 is free of rank `g` at every base point
 (`TauCeti.nonempty_fundamentalGroup_handlebody_mulEquiv_freeGroup`,
-`TauCeti.rank_fundamentalGroup_handlebody_le`), and its frontier is path connected and carries
+`TauCeti.rank_fundamentalGroup_handlebody`), and its frontier is path connected and carries
 its fundamental group (`TauCeti.isPathConnected_frontier_handlebody`,
 `TauCeti.fundamentalGroup_map_frontier_handlebody_surjective`). A splitting
 `TauCeti.HeegaardSplitting M` of a space `M` has a `genus` `g` and two subsets `left` and
@@ -10877,7 +10878,7 @@ This roadmap leaves the following to other roadmaps.
 - Graphs: `SimpleGraph` and `SimpleGraph.Connected`, for the curve graph and the pants graph of
   Layer 9.3.
 
-### From Tau Ceti (commit 2fd255d9)
+### From Tau Ceti (commit f98bd9c3)
 
 The following pinned declarations supply the carriers and results used above. Layer 1.6
 transfers the pinned compact PL comparison from coordinate spaces to finite-dimensional normed
@@ -11036,7 +11037,7 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   (`LocallyFlat/TwoSided.lean`) and
   `TauCeti.IsLocallyBicollared.isBicollared_of_not_isPreconnected_compl_range`
   (`LocallyFlat/Separation.lean`); the files of Brown's theorem and of the annulus conjecture are
-  `LocallyFlat/Sphere.lean`, `LocallyFlat/Brown.lean` and `LocallyFlat/Annulus.lean`; the
+  `LocallyFlat/Sphere.lean`, `LocallyFlat/Brown.lean` and `LocallyFlat/Annulus/`; the
   topological concordance carrier `TauCeti.TopologicalConcordance`
   (`LocallyFlat/Concordance/Basic.lean`) and the passage
   `TauCeti.SmoothEmbedding.Concordant.exists_topologicallyConcordant`
@@ -11122,7 +11123,7 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   (`SeifertMatrix/SEquivalence.lean`); the Burau representation and
   `TauCeti.MarkovBraid.burauAlexander` (`Burau/`); `TauCeti.KnotTheory.tristramLevineForm`,
   `TauCeti.KnotTheory.tristramLevineSignature` with the Hermitian signature
-  `Matrix.IsHermitian.signature` (`TristramLevine/`, `Analysis/Matrix/HermitianSignature/Basic.lean`);
+  `Matrix.IsHermitian.signature` (`TristramLevine/`, `Analysis/Matrix/Hermitian/Signature/Basic.lean`);
   `TauCeti.KnotTheory.jimboWeightedTrace` (a weighted trace, before writhe normalization),
   the Markov trace on the Temperley–Lieb algebra (`Jimbo/` and the
   `MarkovTrace` module of the `Algebra` folder).
@@ -11260,7 +11261,7 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `TauCeti.RankGenusConjecture` and `TauCeti.LiRankGenusTheorem` (`RankGenus.lean`).
   In detail: `TauCeti.planarSurface g`, `TauCeti.handlebody_zero` and
   `TauCeti.nonempty_homeomorph_handlebody_one` (`LowDimTopology/Handlebody/Basic.lean`);
-  `TauCeti.rank_fundamentalGroup_handlebody_le`, `TauCeti.isPathConnected_frontier_handlebody` and
+  `TauCeti.rank_fundamentalGroup_handlebody`, `TauCeti.isPathConnected_frontier_handlebody` and
   `TauCeti.fundamentalGroup_map_frontier_handlebody_surjective`
   (`Handlebody/FundamentalGroup.lean`); the splittings with `symm`, `transHomeomorph` and
   `ofIsClosed`, the genus `TauCeti.heegaardGenus M` under `[Nonempty (HeegaardSplitting M)]` with
@@ -11274,7 +11275,7 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `LensSpace.heegaardSplitting` and `LensSpace.heegaardGenus_eq_one`
   (`Heegaard/LensSpace/Splitting.lean`); `DehnFilling.heegaardSplitting`,
   `DehnFilling.heegaardGenus_le_one` and `TauCeti.heegaardGenus_circle_prod_sphere`
-  (`Heegaard/DehnFilling.lean`).
+  (`Heegaard/DehnFilling/Basic.lean`).
 - **Lens spaces** (`Geometry/Manifold/Instances/LensSpace.lean`,
   `AlgebraicTopology/UniversalCover/LensSpace/`): `TauCeti.lensGroup m ℓ`, the quotient
   `TauCeti.LensSpace m ℓ` of the unit sphere with its analytic manifold structure, and its fundamental
@@ -11299,7 +11300,7 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `TauCeti.vanKampen_hom_ext`, `FundamentalGroup.homeomorphMulEquivOfEq` and
   `HomotopyGroup.homeomorphMulEquivOfEq` (the isomorphisms of fundamental and higher homotopy
   groups induced by a homeomorphism carrying one base point to the other;
-  `AlgebraicTopology/FundamentalGroup/Homeomorph.lean`,
+  `AlgebraicTopology/FundamentalGroup/Homeomorph/Basic.lean`,
   `Topology/Homotopy/HomotopyGroup/Homeomorph.lean`).
 - **Mayer–Vietoris, covering spaces and the degree** (`AlgebraicTopology/Singular/MayerVietoris/`,
   `AlgebraicTopology/UniversalCover/Classification/`,
