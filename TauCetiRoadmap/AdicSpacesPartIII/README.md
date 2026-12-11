@@ -4792,7 +4792,7 @@ Admissible formal blow-ups and strict transforms are R2.2's *admissible-blow-up*
 
 **Admissible blow-ups are proper and surjective on special fibres.**
 (*admissible-blow-up-special-fibre*) Let `X` be an admissible formal `O_K`-scheme, `𝒜` a coherent
-open ideal (`ϖ^N ∈ 𝒜`) and `φ: X' → X` its admissible blow-up (*admissible-blow-up*); `φ` is proper
+open ideal as in *admissible-blow-up* and `φ: X' → X` its admissible blow-up; `φ` is proper
 and surjective on special fibres. Prove `admissibleBlowUp.isProper_surjective_specialFibre` (`φ` is
 proper, and surjective on special fibres) (BL I §2, Rem. 2.4(c), p. 301, properness and surjectivity
 on special fibres). *Needs:* *admissible-blow-up*; *rig-point*; Mathlib `AlgebraicGeometry.IsProper`.
