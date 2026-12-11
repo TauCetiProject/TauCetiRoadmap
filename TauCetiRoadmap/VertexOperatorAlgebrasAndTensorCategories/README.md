@@ -887,6 +887,75 @@ Exactness here is the actual input sequence, not rationality, a splitting,
 an assumed resolution, or an equality of characters from which exactness
 could be inferred.
 
+5.1e Build the source-qualified ordered-spanning-to-character interface on
+1.1–1.2's actual ordinary modules. Fix h∈ℂ, a finite homogeneous family
+of generators of positive integer weights w_i≥1 and a finite homogeneous
+bottom family u_j∈M_(h+β_j), with β_j∈ℕ. Require that the actual ordered
+negative-mode monomials span M, including their all-mode module action and
+weight identity. Repeated modes are allowed. Match each source weight block
+with the canonical complex weight block by a linear equivalence preserving
+its index, finite dimension and zero-mode action; compare c, h and the
+exponential gauge α=h−c/24. Identical formal coefficients without these
+maps do not provide this transport.
+
+For multiplicities μ_(i,m)∈ℕ of finite support, the ordered monomial acting
+on u_j has weight `h+β_j+Σ_(i,m)μ_(i,m)(w_i+m)`. Define its mode-depth
+size `|μ|=Σ_(i,m)μ_(i,m)(m+1)`. Since w_i≥1, size is at most the weighted
+increment. Project the homogeneous spanning family to M_(h+n); monomials
+of another weight project to zero. Restriction to the finite box of g colors
+and depths 1,…,n is injective on |μ|≤n, including n=0. With b bottom
+vectors and p_g(n) the cumulative number of colored multiplicities of total
+size at most n, prove the actual finite-dimensionality and all-index bound
+
+`a_n=dim_ℂ M_(h+n) ≤ b p_g(n)`, for every n∈ℕ.
+
+The bottom family need not be a basis. This is the VOA-owned dimension
+comparison, not a numerical coefficient estimate or an assertion that every
+ordinary module already has the required spanning data.
+
+Use a proved all-index colored-count bound
+`p_g(n)t^n≤exp(g t/(1−t)^2)` for 0<t<1 as the explicit arithmetic input
+to the convergence adapter. Its source proof uses finite multiplicity boxes,
+finite products of geometric sums and exponential bounds; no new partition
+carrier or infinite-product construction is introduced here. Keep that
+arithmetic lemma independent of module carriers. For each R>1 obtain
+`a_n≤C_R R^n`, with `C_R=max(1,b exp(g R/(R−1)^2))`. At g=0 the count
+is 1; at b=0 all weight pieces vanish; retain a_0 in all comparisons.
+
+For q=exp(2πiτ), prove complete summability at every τ∈ℍ and normal
+convergence on compact subsets of |q|<1 after removing the exponential
+prefactor. For a compact radius r<1 choose 1<R<1/r and dominate by the
+geometric series C_R(Rr)^n, treating r=0 separately. Obtain the actual
+function `exp(2πiατ)Σ_(n≥0)(a_n:ℂ)q^n` and its complete HasSum identity,
+then compare it with 5.1's vacuum trace in the same gauge. Single h+ℕ
+support is required to identify the whole graded character; otherwise retain
+the exact weight-coset decomposition. Natural coefficients and this
+convergence statement supply neither arbitrary-insertion trace-norm bounds
+nor global S covariance or candidate realization.
+
+For the C₂-cofinite adjoint specialization retain the nonzero vacuum. For
+the module specialization retain the conformal weight and finite homogeneous
+bottom family generating by the stated negative modes. Ordinary irreducibility
+does not replace that generation hypothesis. Removing it needs the separate
+finite absorption of bounded nonnegative modes from the module spanning
+argument. Non-strict ordered spanning is sufficient for this growth branch;
+it does not supply the strict mode bounds used for C_m-cofiniteness or higher
+Zhu finite-dimensionality in Layer 4.
+
+**Needs:** 1.1–1.2's actual module, grading and finite weight-block comparisons;
+4.1's ordered-spanning construction with the stated positive-generator and
+finite-bottom hypotheses; the explicit all-index colored-count lemma;
+finite homogeneous-span projection, geometric summability and normal power
+series convergence. The numerical radius-majorant specialization remains
+with CertifiedModularFunctionComputation §4.2; this interface adds no reverse
+dependency on that consumer. Proof material: maintained
+Characters/Modularity/GrowthBound.lean's `PBWSpanningData`,
+`finrank_weight_le_of_pbw` and `subexponentialCoeffs_of_pbw`,
+ConvergenceBridge.lean's `qSummable_gradedDim`, and BuhlSpanningC2.lean's
+separate adjoint and finite-bottom module results. Compare their exact
+hypotheses rather than transporting their names or file-level status labels.
+The source proofs and canonical transport have separate verification gates.
+
 5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
 ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
 semisimplicity of A(V) required by Zhu's theorem. Choose the finite family
