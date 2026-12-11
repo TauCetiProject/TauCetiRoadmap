@@ -220,6 +220,39 @@ carrier. Generic lattice classification and packing theory remain with their
 existing owners; canonical transport and transitive native qualification
 are still required.
 
+0.3d On the exact graded linear carriers of 0.3a–0.3c, identify every
+vacuum graded dimension, not only a finite prefix. Let Π(X) be the native
+ordinary partition series of QSeriesPartitionsAndMockModularForms §3.5.
+For rank-r Fock space prove Σ_n dim F_n X^n=Π(X)^r; for the affine vacuum
+of a d-dimensional Lie algebra prove Σ_n dim Vκ_n X^n=Π(X)^d. Here d is
+dim g, not rank g. Split the actual oscillator monomial multiplicities
+by color into native partitions and use the graded monomial basis;
+for the affine equality use the supplied PBW independence. A spanning
+surjection alone proves only an upper bound. These underlying graded-space
+identities include zero levels and degenerate forms, without asserting
+that a divided conformal vector exists there.
+
+For an even positive-definite lattice L of rank r, use 0.3c's actual
+charge direct sum and prove, for every n≥0,
+
+`dim(V_L)_n=Σ_(0≤j≤n) s_L(j) coeff_(n−j)(Π(X)^r)`,
+
+where s_L(j) counts the finite shell B(α,α)=2j. Its full graded series is
+Θ̂_L(X)Π(X)^r. Compare the same shells with ThetaSeries §§2.4 and 2.7's
+rational/real model dictionary; do not construct another shell or lattice
+comparison. Use the existing bounded-charge finiteness before the sum
+and tensor dimension laws. The charge cocycle affects multiplication,
+not the graded vector-space basis. Include rank zero, constant coefficient
+1 and zero negative pieces. Π is the inverse of the positive Euler tail;
+the full q-Pochhammer product at parameter1 instead has zero constant
+factor and cannot be used as its inverse.
+
+*Needs:* 0.3a–0.3c; AffineLieAlgebras A6.2 and A7.1's PBW/Fock carriers;
+QSeriesPartitionsAndMockModularForms §§1.4 and 3.5; ThetaSeries §§2.4 and
+2.7; finite graded direct sums, symmetric-algebra/polynomial bases and
+finite tensor-product dimension laws. The generic q-series, shell and
+PBW theorems retain their owners; this item identifies actual VOA pieces.
+
 ## Layer 1: modules, categories and contragredients
 
 **Needs:** Native weak actions/morphisms/restrictions/quotients use the formal VA
@@ -1329,6 +1362,51 @@ anEval_eventuallyEq/anEval_deriv and isAnalyticBlock_of_isFormalBlock;
 RhoS.lean's traceBlock_coe and BlockSpanning.lean's traceFun. Carrier and
 normalization comparisons, full source closure and destination acceptance
 proofs remain explicit obligations.
+
+5.1i For the matched self-modules of 0.3a–0.3d, give complete HasSum
+identities for the actual vacuum traces and their analytic functions.
+At τ∈ℍ put q=exp(2πiτ). Prove the oscillator trace is the analytic
+realization of Π^r, the affine trace that of Π^d, and the lattice trace
+that of Θ̂_L Π^r. Use QSeriesPartitionsAndMockModularForms §3.5's ordinary
+partition realization and ThetaSeries §§3.1 and 3.3's actual theta
+convergence/coefficient identities after its §2.4 model comparison.
+Absolute Cauchy products identify every coefficient of these same traces.
+For compact sets choose |q|<ρ<1; the positive-coefficient series at ρ
+dominates every fixed-order differentiated series. Prove local uniform
+convergence, holomorphy and differentiation, with the actual exponential
+gauge retained. No finite coefficient agreement replaces these identities.
+
+At the conformal endpoints actually established in 0.3a–0.3c, compare
+Mathlib's eta(τ)=exp(2πiτ/24)∏_(m≥1)(1−q^m), using its nonvanishing on ℍ:
+
+- Fock of rank r: exp(−2πirτ/24)Σ_n dim F_n q^n=eta(τ)^(−r).
+- Noncritical affine vacuum: exp(−2πicτ/24)Σ_n dim Vκ_n q^n
+  =exp(2πi(d−c)τ/24)eta(τ)^(−d), with c=kd/(k+h).
+- Even positive-definite lattice of rank r:
+  exp(−2πirτ/24)Σ_n dim(V_L)_n q^n=Θ_L(τ)/eta(τ)^r.
+
+Fractional shifts mean the displayed exponentials in τ, not principal
+powers of q on the punctured disc. The affine correction d−c is necessary.
+For positive-rank k=0 Fock or critical affine level retain 0.3d's graded
+identity without claiming a divided conformal trace. Rank-zero Fock and
+lattice give the unit trace1. Preserve arbitrary lattice rank: the theta
+convergence/expansion supplier does not require its separate even-rank
+automorphy hypothesis.
+
+This comparison supplies no new C₂-cofiniteness, rationality, finite MLDE
+or full-group trace-stability theorem. In particular a non-unimodular
+lattice's vacuum theta series alone is not its whole coset representation;
+actual coset modules and the separate theta automorphy/Weil comparisons
+are required for that stronger endpoint. The positive-rank Heisenberg
+identity likewise is not an application of the C₂/rational Zhu route 5.2.
+
+*Needs:* 0.3a–0.3d, the matched self-module/grading comparisons of 1.2a–1.2b,
+and 5.1's actual trace dictionary; QSeriesPartitionsAndMockModularForms
+§§1.6 and 3.5; ThetaSeries §§2.4, 3.1 and 3.3; Mathlib ModularForm.eta,
+eta_q_eq_pow and eta_ne_zero, finite products of absolutely summable
+series and compact-radius derivative bounds. Generic analytic products
+and lattice theta theory keep their owners; the same-trace comparisons
+are owned here, without a reverse dependency on candidate certificates.
 
 5.2 Let V be nonnegatively graded and C₂-cofinite, and assume every
 ℕ-gradable weak V-module is completely reducible. Use 4.2b to obtain the
