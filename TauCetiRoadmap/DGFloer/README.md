@@ -293,19 +293,26 @@ Consume Tau Ceti's degree-one Hurewicz isomorphism
 map in degree one is its negative (`HomotopyGroup.hurewiczHom_hom_one_eq_neg_hurewicz₁`); this
 roadmap uses Tau Ceti's sign. Own two extensions. First, the same isomorphism for a
 path-connected space in an arbitrary universe, by the proof of the pinned one. Second, its
-cubical form: compose with `TauCeti.singularCubicalHomologyIso`, so that a loop goes to the class
-of the same path read as a `1`-cube, with no independent sign or map, naturally in based maps.
+cubical form: compose with `TauCeti.singularCubicalHomologyIso`, naturally in based maps, with
+no independent map. A loop then goes to **minus** the class of the same path read as a `1`-cube
+(`TauCeti.HurewiczOne.hurewiczCubicalHomologyAddEquiv_ofMul_of_mk`): the cubical boundary of a
+`1`-cube `c` is `c(0) − c(1)`, while the simplicial boundary of a `1`-simplex `σ` is `σ(1) − σ(0)`,
+and the comparison carries the class of the cube to Stage 8.3's Hurewicz class
+(`GenLoop.singularCubicalHomologyIso_inv_cubicalHurewicz`), the negative of Tau Ceti's.
 The source uses it for `H₁(Ω²Q) ≅ π₃(Q)` in Proposition 5.11, whose Moore-loop form is Tau Ceti's
 `TauCeti.MooreLoopSpace.doubleFirstCubicalHomologyAddEquiv` when `π₂(Q) = 0`. *Needs:* Tau Ceti
 `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` and `TauCeti.singularCubicalHomologyIso`.
 
 **Checks.**
-- `S¹`: `π₁ = ℤ = H₁`, and the cubical image of the standard loop is the `1`-cube
-  `t ↦ e^{2πit}`, a cycle generating `H^□_1(S¹)`; a transport through Stage 8.3's map would send
-  the loop to the negative of that generator.
-- On `0`-chains Tau Ceti's comparison sends a point to the same point and on the model `1`-cube
-  the image of the identity `1`-simplex is the identity `1`-cube, so a path and its cube agree
-  in `H₁`, with no sign.
+- `S¹`: `π₁ = ℤ = H₁`, and the `1`-cube `t ↦ e^{2πit}` is a cycle generating `H^□_1(S¹)`. The
+  comparison carries its class to minus the fundamental class of `S¹`
+  (`TauCeti.singularCubicalHomologyIso_inv_cubicalHurewicz_circleGenLoop`), so the cubical
+  Hurewicz isomorphism sends the standard loop to minus that generator; a transport through Stage
+  8.3's map would send it to the generator itself.
+- Over the model `1`-cube the two boundaries differ by a sign, `∂c = c(0) − c(1)` and
+  `∂σ = σ(1) − σ(0)`, so a path and its cube have opposite classes in `H₁` under the comparison,
+  and the cubical Hurewicz homomorphism on `π₁` is minus the cubical Hurewicz isomorphism
+  (`HomotopyGroup.cubicalHurewiczHom_zero_eq_neg_hurewiczCubicalHomologyAddEquiv`).
 - `S¹ ∨ S¹`: `π₁` is free on `a, b`, `H₁ = ℤ²`, and the commutator `aba⁻¹b⁻¹` is nullhomologous
   but not nullhomotopic. Its singular `1`-simplex is homologous to `a + b − a − b = 0` by the
   relations `σ_{fg} ∼ σ_f + σ_g` and `σ_{f̄} ∼ −σ_f` of the proof of Hatcher's Theorem 2A.1
@@ -557,8 +564,9 @@ proof is the induction: start with `Z = Y`, which is 1-connected, and `n = 2`; t
 that `π_2 Y` is uniquely 2-divisible and gives a 2-connected `Z'` with `H̃_*(Z'; 𝔽₂) = 0` and
 `π_k Z' ≅ π_k Y` for `k ≥ 3`; applying it to `Z'` with `n = 3`, and so on, shows that every
 `π_i(Y)`, `i ≥ 2`, is uniquely 2-divisible, and `π_1 Y = 0`. Only this direction is used. A
-uniquely 2-divisible group has `G ⊗ ℤ/2 = 0`, which is how Layer 10 item 5 applies it. *Needs:*
-the one-step lemma.
+uniquely 2-divisible group has `G ⊗ ℤ/2 = 0`, which is how Layer 10 item 5 applies it. This is
+the statement of Dwyer's Lemma 6.2, which M. Damian (private communication, 2026) indicates as the
+repair of the source's proof of Theorem 5.15. *Needs:* the one-step lemma.
 
 **Checks (Eilenberg–MacLane spaces and mod-2 vanishing).**
 - `K(ℤ, 1) = S¹` up to weak equivalence and `K(ℤ/2, 1) = ℝP^∞`; `H̃_*(ℝP^∞; 𝔽₂) ≠ 0`, and
@@ -948,14 +956,20 @@ DGAInfinity Layer 5 (semi-free modules, derived tensor products).
   and the relative comparison, and record the finite coefficients of `a` as the Brown row `m_x`.
   Carry out this induction with the attaching and basepoint-change homotopies. An arbitrary
   choice of a matrix satisfying the Maurer–Cartan equation is not this constructor.
-- Build the comparison first on finite subcomplexes and relative cell attachments, with
-  compatible maps and homotopies under inclusions; prove independence of the paths,
-  characteristic data and representatives. Extend to arbitrary cell sets by the filtered-colimit
-  and direct-sum comparison. Each chain and differential row has finite support; no completion
-  or product over all cells is introduced. Since `R` is homologically nonnegative and cell
-  degrees are nonnegative, the base-skeleton filtration in each total degree has the bounded
-  range needed for the relative-cell comparison. Keep the separate arbitrary-cell-set colimit
-  proof, not an unstated finite-type assumption.
+- Build the comparison on an arbitrary cell set, with no finite-type assumption, and prove
+  independence of the paths, characteristic data and representatives. Tau Ceti does this
+  directly, without a colimit over finite subcomplexes: the model
+  (`TauCeti.exists_semifreeModel_pathFromChain`, chosen as `TauCeti.brownModel`) is attached
+  along the filtration of `C_*(P_b B; A)` by the skeleta of `B`, one dimension of cells at a
+  time, and is a quasi-isomorphism onto all of `C_*(P_b B; A)` because a chain on the based path
+  space lies over a finite skeleton (`TauCeti.iSup_pathFromChainSkeleton_eq_top`); two choices
+  are homologous (`TauCeti.nonempty_rowFiniteHomologous_brownModel_brownModel`). Each chain and
+  differential row has finite support; no completion or product over all cells is introduced.
+  Since `R` is homologically nonnegative and cell degrees are nonnegative, the base-skeleton
+  filtration in each total degree has the bounded range needed for the relative-cell
+  comparison. Still own the relative version over a CW pair and the compatibility of the
+  models, their maps and homotopies under subcomplex inclusions, which the direct construction
+  does not give.
 - Prove `P_B → C_*(P_b B; A)` is a quasi-isomorphism from that relative-cell construction.
   Contract `P_b B` to its constant path by rescaling and truncating Moore paths, construct the
   induced chain homotopy, and conclude that its augmentation and `P_B → A` are
@@ -3137,7 +3151,9 @@ the spectral sequence with `E²_{p,q} = SH_p(W; H_q(𝓕))`, the classical sympl
 coefficients in the local system `H_q(𝓕)` (Theorem 3.49(i)), which converges to `SH_*(W; 𝓕)`
 when either `H_*(𝓕)` is bounded below and `SH_*(W; H_q(𝓕))` is bounded below uniformly in `q`,
 or both are bounded above in the same sense (Theorem 3.49(ii), conditions (A) and (B),
-`bdho-cotangent` lines 2956–2967). *Needs:* items 3–6, Layer 7 item 5, Layer 6 item 2.
+`bdho-cotangent` lines 2956–2967). The abutment printed in the source's Theorem 3.49(ii) omits the
+coefficients; it is `SH_*(W; 𝓕)` (M. Damian, private communication, 2026). *Needs:* items
+3–6, Layer 7 item 5, Layer 6 item 2.
 
 **Checks.**
 - For `𝓕` concentrated in degree `0` this is Layer 7 item 5's symplectic homology with local
@@ -3265,7 +3281,12 @@ AlgebraicTopology §4.10.
   the source's Lemma 4.5. Part 1 of the source's Lemma 4.5, the retraction of the Moore loops of
   length `≤ L` onto the unit-speed ones, is false on the Moore carrier (conventions) and is not
   consumed by the source: its only use, in the proof of Lemma 4.15, is `geoʳ ∘ evᵣ ≃ id` on the
-  compact set `⋃_x π ∘ Im ∘ q̄_x(𝓜̄(x))`, which the compact-family lemma supplies.
+  compact set `⋃_x π ∘ Im ∘ q̄_x(𝓜̄(x))`, which the compact-family lemma supplies. M. Damian
+  (private communication, 2026) indicates another repair: the inclusion of the loops parametrized
+  proportionally to arc length is a homotopy equivalence (Anosov, Theorems 2–3; Goresky–Hingston,
+  Proposition 2.2), combined with the comparison of `H¹` and continuous loops (Chataur,
+  Proposition 2.3.1). That route works with `H¹` loops of period `1` in the `H¹` topology, which
+  this roadmap does not build, so the compact-family lemma is kept.
 
 **Checks.**
 - For `Q = S¹` the `E²` pages of both sides for `𝓕 = C_*(Ω𝓛S¹)` agree componentwise, with
@@ -4734,6 +4755,15 @@ topology, every class `A ∈ H₂(X; ℤ)` and every `k ≥ 0`:
 - G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I: Layer 2.
 - R. Palais, *Local triviality of the restriction map for embeddings*, Comment. Math. Helv. 34
   (1960): Layer 1 item 6.
+- D. V. Anosov, *Certain homotopies in the space of closed curves*, Math. USSR Izv. 17 (1981),
+  423–453, Theorems 2–4: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- M. Goresky, N. Hingston, *Loop products and closed geodesics*, Duke Math. J. 150 (2009),
+  117–209, Proposition 2.2: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- D. Chataur, *A bordism approach to string topology*, Int. Math. Res. Not. 2005, no. 46,
+  2829–2875, Proposition 2.3.1: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- W. G. Dwyer, *The centralizer decomposition of BG*, in *Algebraic Topology: New Trends in
+  Localization and Periodicity*, Progr. Math. 136, Birkhäuser, 1996, 167–184, Lemma 6.2: Layer 1
+  item 4 (mod-2 vanishing).
 - M. Audin, M. Damian, *Morse Theory and Floer Homology*, Universitext, Springer, 2014 (the
   authors' online edition), Chapters 6–11: Layer 7 items 1–4.
 - D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. 7 (1999), §§1.4–1.5, 2.4–2.7,
