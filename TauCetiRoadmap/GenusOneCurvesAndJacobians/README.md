@@ -1423,8 +1423,9 @@ Not owned here, with owners:
 `WeierstrassCurve.Affine.Point`, `slope`, `addX`, `addY`; `RatFunc`, `RatFunc.num`, `RatFunc.denom`,
 `RatFunc.num_div_denom`, `RatFunc.intDegree`, `RatFunc.finrank_eq_max_natDegree`; `Polynomial.reflect`,
 `Polynomial.natDegree_map_le`, `Polynomial.natDegree_mul_le`, `EuclideanDomain.gcd`, `IsCoprime`;
-`MvPolynomial`, `Ideal.span`, `UniqueFactorizationMonoid`; `Matrix.GeneralLinearGroup`,
-`Matrix.SpecialLinearGroup`, `Matrix.ProjGenLinGroup`, `Matrix.det`, `Matrix.PosDef`;
+`MvPolynomial`, `Ideal.span`, `IsPrincipalIdealRing`, `UniqueFactorizationMonoid`;
+`Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Matrix.ProjGenLinGroup`, `Matrix.det`,
+`Matrix.PosDef`;
 `KaehlerDifferential`; `Localization.AtPrime`, `IsFractionRing`; `NumberField.classNumber`,
 `NumberField.classNumber_eq_one_iff`.
 
@@ -1459,11 +1460,11 @@ x-degree, row-vector substitution, `27Δ = 4I³ − J²` integrally.
 From §1.5: pgl2 orbits and stabilizers of binary quartic forms, soluble binary quartic forms,
 covariants of a binary quartic, syzygy of binary quartic covariants, cubic invariant of a binary
 quartic, linear factor forms. From §1.6: quartic of a point, cubic invariant of the quartic of a
-point, binary quartic parametrization of e mod 2e. From §1.7: ternary cubic forms and their
-invariants, invariance of ternary cubic invariants, projection of a plane cubic from a rational
-point, binary quartic parametrization of two selmer. From §1.14: genus one stabilizer schemes. From
-"Supporting descent and integral realization": degree-three, four and five descent. The carrier
-`BinaryQuartic.curveIJ` is `E_{I,J}`.
+point, binary quartic parametrization of e mod 2e. From §1.7: primitive vectors extend to special
+linear matrices, ternary cubic forms and their invariants, invariance of ternary cubic invariants,
+projection of a plane cubic from a rational point, binary quartic parametrization of two selmer.
+From §1.14: genus one stabilizer schemes. From "Supporting descent and integral realization":
+degree-three, four and five descent. The carrier `BinaryQuartic.curveIJ` is `E_{I,J}`.
 
 ### From HyperellipticCurves
 
