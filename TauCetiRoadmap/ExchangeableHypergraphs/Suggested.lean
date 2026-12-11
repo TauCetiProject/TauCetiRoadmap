@@ -518,11 +518,12 @@ theorem LayeredExchangeable.iCondIndepFun_topEven [∀ i, StandardBorelSpace (α
       measurable_enrich.comap_le (fun e x => topEven x e) ρ := by
   sorry
 
-/-- **Locality** (Austin, Lemma 3.11 in the proof of Proposition 3.13): one symmetric kernel on
-local views gives, for every top-level set on the even vertices, the joint law of the enrichment
-and that set's colour. So each conditional law depends only on the set's local view. -/
-theorem LayeredExchangeable.exists_localKernel [StandardBorelSpace β] [Nonempty β]
-    [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
+/-- **Locality** (from the local form of Austin's Lemma 3.11, in the proof of his
+Proposition 3.13): one symmetric kernel on local views gives, for every top-level set on the even
+vertices, the joint law of the enrichment and that set's colour. So each conditional law depends
+only on the set's local view. -/
+theorem LayeredExchangeable.exists_localKernel [∀ i, StandardBorelSpace (α i)]
+    [StandardBorelSpace β] [Nonempty β] [IsProbabilityMeasure ρ] (hρ : LayeredExchangeable ρ) :
     ∃ P : LocalView n (Enriched α β) → ProbabilityMeasure β,
       Measurable P ∧ IsSymmetricKernel P ∧
       ∀ e : KSet (n + 1), ((ρ.map enrich).prod (volume : Measure I)).map
