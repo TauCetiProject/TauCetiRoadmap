@@ -66,6 +66,7 @@ adjunction, derived completeness and the completion reflector, simplicial-algebr
 complete flatness; §§1.E.0–1.E.1 perfect
 complexes, finite models and effectivity; §§1.M.1–1.M.2 Matlis duality. Each target's *Needs* line names the earlier sections and library
 inputs that its statement and route use.
+In Layer 3, §§1.11–1.14 give limits of flat adic systems over a weakly proregular ideal, descent of derived complete modules along cosimplicial algebras that are faithfully flat modulo the ideal and of completely flat ones along cosimplicial algebras that descend the Koszul complexes, and local cohomology through dual Koszul complexes.
 
 ## Conventions
 
@@ -2445,8 +2446,9 @@ such that
   `L₀ = A/I` and `L₁ = B⁰/IB⁰ ⊗_(A/I) B⁰/IB⁰`.
 
 For `M ∈ D(A)` form the cosimplicial complex `(M ⊗^L_A B•)^∧_I` on a K-flat model `P` of `M`: its
-`j`-th term is the derived limit over `n` of `P ⊗_A B^j ⊗_A K_A(f₁^n, …, f_r^n)` along the
-transitions of §1.4, which is the derived `I`-completion of `M ⊗^L_A B^j`. Prove that for every
+`j`-th term is the homotopy limit of §1.1 over `n` of `P ⊗_A B^j ⊗_A K_A(f₁^n, …, f_r^n)` along the
+transitions of §1.4, a complex whose image in `D(A)` is the derived limit, which is the derived
+`I`-completion of `M ⊗^L_A B^j`. Prove that for every
 derived `I`-complete `M ∈ D(A)` with `H^q(M) = 0` for all sufficiently large `q`, in particular
 every connective one, the augmentation `M → Tot((M ⊗^L_A B•)^∧_I)` is an isomorphism, where `Tot`
 is the product totalization. In particular:
@@ -2460,14 +2462,14 @@ is the product totalization. In particular:
 Objects of `D(A)` unbounded above are not covered. The statement rests on [CS24] and is not derived
 here.
 
-[CS24], proof of Lemma 5.7.1 and square-zero step of Theorem 5.7.2, pp.78, 80.
+[CS24], square-zero step of the proof of Theorem 5.7.2, p.80.
 
 *Needs:* §0.2 (Derived tensor products on module derived categories); §1.1 (Derived limits of
 towers); §1.2 (Derived ideal completeness); §1.3 (The derived completion reflector); §1.4 (The
 derived Koszul completion tower); §1.7 (Complete flatness and complete faithful flatness); Mathlib
 `CategoryTheory.CosimplicialObject.Augmented`, `CommAlgCat`, `Module.FaithfullyFlat`; Tau Ceti
 `CochainComplex.IsKFlat`, `CochainComplex.exists_quasiIso_isKFlat_moduleCat`,
-`TauCeti.ModuleTower.derivedLimit`.
+`TauCeti.ModuleTower.homotopyLimitFunctor`, `TauCeti.ModuleTower.derivedLimitFactors`.
 
 **Checks.**
 
@@ -2490,7 +2492,7 @@ a quasi-isomorphism, since each `K_A(f₁^n, …, f_r^n)` is a bounded complex o
 No flatness of the `B^j` over `A` is assumed. Prove that for every
 derived `I`-complete, `I`-completely flat `M ∈ D(A)` (§1.7) the augmentation
 `M → Tot((M ⊗^L_A B•)^∧_I)` is an isomorphism, where the cosimplicial complex is formed on a K-flat
-model of `M` and completed termwise by the derived limits of its Koszul towers (§1.4), and `Tot` is
+model of `M` and completed termwise by the homotopy limits (§1.1) of its Koszul towers (§1.4), and `Tot` is
 the product totalization. Consequently, if `M` is moreover connective and every
 `(M ⊗^L_A B^j)^∧_I` is discrete, then `M` is discrete: the product totalization of a cosimplicial
 module has no cohomology in negative degrees.
@@ -2505,16 +2507,16 @@ cohomology in `[a, c]`. So the normalized terms of `M ⊗^L_A X•` lie in `[−
 degrees `≥ m + 1 − r`, keeps cohomology in those degrees after `M ⊗^L_A −` (write it as the
 filtered colimit of its truncations). Hence in each degree both `M ⊗^L_A Tot(X•)` and
 `Tot(M ⊗^L_A X•)` agree with `Tot_(≤m)(M ⊗^L_A X•)` for `m` large, and the hypothesis gives
-`M ⊗^L_A K_A(f₁^n, …, f_r^n) ≅ Tot(M ⊗^L_A X•)`. The derived limit over `n` commutes with `Tot`.
+`M ⊗^L_A K_A(f₁^n, …, f_r^n) ≅ Tot(M ⊗^L_A X•)`. The homotopy limit over `n` commutes with `Tot`.
 
-[CS24], proof of Lemma 5.7.1 and square-zero step of Theorem 5.7.2, pp.78, 80.
+[CS24], proof of Lemma 5.7.1, p.78.
 
 *Needs:* §0.K.1 (Koszul complex of a finite sequence); §0.2 (Derived tensor products on module
 derived categories); §1.1 (Derived limits of towers); §1.2 (Derived ideal completeness); §1.3 (The
 derived completion reflector); §1.4 (The derived Koszul completion tower); §1.7 (Complete flatness
 and complete faithful flatness); Mathlib `CategoryTheory.CosimplicialObject.Augmented`; Tau Ceti
 `CochainComplex.IsKFlat`, `CochainComplex.exists_quasiIso_isKFlat_moduleCat`,
-`TauCeti.ModuleTower.derivedLimit`.
+`TauCeti.ModuleTower.homotopyLimitFunctor`, `TauCeti.ModuleTower.derivedLimitFactors`.
 
 **Checks.**
 
@@ -2534,7 +2536,11 @@ Let `T` be a commutative ring, `b = (b₁, …, b_s)` a finite sequence in `T` a
 `C_b = ⊗_i [T → T[1/b_i]]` be the complex `C_I` of §1.3 for this sequence: in degree `p` it is
 `⊕_(|S| = p) T[1/b_S]` with `b_S = ∏_(i∈S) b_i`, the extended alternating Čech complex
 `T → ⊕_i T[1/b_i] → ⊕_(i<j) T[1/b_ib_j] → ⋯ → T[1/b₁⋯b_s]`, and let `C_b → T` be the projection
-onto its degree-zero term. For `n ≥ 1` write `K_T(b^n) = K_T(b₁^n, …, b_s^n)`, reindexed
+onto its degree-zero term. For a `T`-module `M`, `C_b ⊗_T M` is Tau Ceti's extended Čech complex of
+localizations of `M` for the family `b`, with localized modules in place of the `M ⊗_T T[1/b_S]`:
+its term of degree `p ≥ 1` is `TauCeti.cechLocalizationTerm` at index `p − 1`, its first map
+`TauCeti.cechLocalizationAugmentation` and its later maps `TauCeti.cechLocalizationDifferential`;
+`M = T` gives `C_b`. For `n ≥ 1` write `K_T(b^n) = K_T(b₁^n, …, b_s^n)`, reindexed
 cohomologically, with the transitions `K_T(b^(n+1)) → K_T(b^n)` of §1.4. Prove the following. No
 hypothesis on `b`, such as weak proregularity (§1.11), is made.
 
@@ -2575,12 +2581,19 @@ For such `X` and for `L` with `I`-power-torsion cohomology,
 adjunction of §0.2, since `L ⊗^L_T T[1/b_i]` is acyclic. The remaining clauses are termwise
 identities of complexes.
 
-[StacksDual], Lemma 47.9.1; Tag 0A6R. [CS24], proof of Theorem 5.7.2, p.81.
+[StacksDual], Lemma 47.9.1; Tag 0A6R. [CS24], proof of Theorem 5.7.2, p.81, writes this local
+cohomology as a colimit of `RHom` out of the quotients by the powers of the ideal; the Koszul
+formula takes the place of that step and holds without weak proregularity.
 
 *Needs:* §0.K.1 (Koszul complex of a finite sequence); §0.2 (Derived tensor products on module
 derived categories); §1.1.1 (Unbounded module derived Hom); §1.3 (The derived completion
 reflector); §1.4 (The derived Koszul completion tower); Mathlib `Localization.Away`,
-`DerivedCategory`.
+`DerivedCategory`; Tau Ceti `TauCeti.cechLocalizationTerm`, `TauCeti.cechLocalizationAugmentation`,
+`TauCeti.cechLocalizationDifferential` (the complex `C_b ⊗_T M`),
+`TauCeti.injective_cechLocalizationAugmentation`,
+`TauCeti.exact_cechLocalizationAugmentation_differential` and
+`TauCeti.cechComplexLocalization_exact` (its exactness when the family generates the unit ideal, as
+the image of `b` does in `T[1/b_i]`).
 
 **Checks.**
 
