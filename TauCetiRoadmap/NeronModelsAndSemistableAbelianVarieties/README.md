@@ -4086,23 +4086,30 @@ field `k`, let `X` be a smooth `K`-variety, `A → X` an abelian scheme with a p
   to that of `λ_x`;
 - for every prime `ℓ ≠ p`, the Frobenius-semisimplified Weil–Deligne representations of
   `V_ℓ(A_y)` and `V_ℓ(A_x)` are isomorphic; so `A_y` has good, semistable or semistable ordinary
-  (as in 6.11) reduction exactly when `A_x` does, with the same toric rank and the same local Euler
-  factor;
+  (as in 6.11, with `B` ordinary over `k`) reduction exactly when `A_x` does, with the same local
+  Euler factor, and with the same toric rank when they are semistable;
 - if `A` and `λ` extend to a polarised abelian scheme `𝒜` over a smooth `O`-scheme `𝒳` with
   generic fibre `X`, `x ∈ 𝒳(O)` and `𝒜_x` has ordinary special fibre, then `y ∈ 𝒳(O)` with the
   same reduction in `𝒳(k)`, and `𝒜_y[p^n] ≅ 𝒜_x[p^n]` as finite flat group schemes over `O`.
 
 No local constancy of `V_p(A_y)` is asserted. The first item is Krasner's lemma for the finite
-étale cover `A[N] → X` with its Weil pairing. The second is Kisin's local constancy for `ℓ ≠ p`
-(Kisin 1999, Theorem 5.1, cited by its locator); good and semistable reduction are read from the
-Weil–Deligne representation by 5.1 and 3.11, the toric rank as the rank of its monodromy, and the
-Euler factor and the Frobenius polynomial of the abelian part of the special fibre, which decides
-its ordinarity, by 3.5 and the weights of 6.10. For the third, the residue disc of `x` in `𝒳(O)`
-is open and its points have special fibre `𝒜_{x,k}`; the Serre–Tate coordinate `q` of
-`AbelianSchemesAndArithmeticModuli:A4.9–A4.10` is given on the disc by convergent power series,
+étale cover `A[N] → X` with its Weil pairing. The second is Kisin's local constancy (Kisin 1999,
+Theorem 5.1, cited by its locator) for one prime `ℓ₀ ≠ p`; it passes to every `ℓ ≠ p` through
+the common Frobenius-semisimple parameter over `ℚ̄` of 6.10, since Weil–Deligne representations
+that become isomorphic after an extension of scalars are already isomorphic (the Noether–Deuring
+theorem). Good and semistable reduction are read from the Weil–Deligne representation by 5.1 and
+3.11, the toric rank of a semistable fibre as the rank of its monodromy, and the Euler factor and
+the Frobenius polynomial of the abelian part of the special fibre, which decides its ordinarity,
+by 3.5 and the weights of 6.10. For the third, the residue disc of `x` in `𝒳(O)` is open and its
+points have special fibre `𝒜_{x,k}`; the Serre–Tate coordinate `q` of
+`AbelianSchemesAndArithmeticModuli:A4.9–A4.10`, descended from `k̄` to `k`, takes values in the
+group of `O`-points of the formal Serre–Tate torus, on whose characters Frobenius acts through the
+étale Tate modules of `𝒜_{x,k}` and its dual; it is given on the disc by convergent power series,
 and the class of `𝒜_y[p^n]` as an extension of its étale part by its multiplicative part is the
-image of `q(y)` modulo `p^n`-th powers, which form an open subgroup of `1 + m`. *Needs:* 3.5,
-3.11, 5.1, 6.10, 6.11; `AbelianSchemesAndArithmeticModuli:A4.9–A4.10`.
+image of `q(y)` modulo `p^n`-th powers in that group, which form an open subgroup. *Needs:* 3.5,
+3.11, 5.1, 6.10, 6.11; `AbelianSchemesAndArithmeticModuli:A3.2` (`A[N]` finite étale over `X`),
+`A3.7` (the Weil pairing of `λ`), `A4.9–A4.10`; Mathlib `IsKrasner.krasner` with
+`IsKrasner.of_completeSpace_of_normal` (Krasner's lemma).
 
 **Checks.**
 
@@ -4110,12 +4117,18 @@ image of `q(y)` modulo `p^n`-th powers, which form an open subgroup of `1 + m`. 
   their Kummer classes differ by `1 + p`, which is not a `p`-th power, and no power `p^a` with
   `a` prime to `p` agrees with `p(1 + p)` modulo `p`-th powers. The neighbourhood depends on `N`.
 - For split Tate curves the ratio `log_p(q)/v_p(q)` is an isomorphism invariant of `V_p(E_q)`, and
-  it changes from `q` to `q(1 + p)`; `V_ℓ` is the same for both, so the second item does not
-  extend to `ℓ = p`.
-- For ordinary elliptic curves over `ℤ_p`, `p` odd, with Serre–Tate coordinate `q ∈ 1 + pℤ_p`,
-  the class of `E[p]` is `q` modulo `1 + p²ℤ_p`; the canonical lift (`q = 1`, split `E[p]`) and
-  the curve with `q = 1 + p` lie in one residue disc but have non-isomorphic `E[p]`, so the third
-  item needs more than the same special fibre.
+  it changes from `q` to `q(1 + p)`; `V_ℓ` is the same for both, and so is the Weil–Deligne
+  representation at `p` (6.10); only `V_p` changes, and `q(1 + p^r)` gives such pairs arbitrarily
+  close to `q`, so `V_p` itself is not locally constant.
+- For an ordinary elliptic curve `E₀` over `𝔽_p`, `p` odd, with unit Frobenius root `u`, Frobenius
+  acts on the character of the Serre–Tate torus by `u²`, and `u² ≠ 1` since `a_p = u + p/u` and
+  `|a_p| ≤ 2√p < p + 1`. The deformations over `ℤ_p` thus have coordinates `t ∈ 1 + pW(𝔽̄_p)`
+  with `σ(t) = t^{u²}` for the Frobenius `σ` of `W(𝔽̄_p)`, a group isomorphic to `ℤ_p` that
+  meets `1 + pℤ_p` only in `1`, and the class of `E[p]` is `t` modulo `p`-th powers in that
+  group. The canonical lift (`t = 1`, split `E[p]`) and a deformation whose coordinate generates
+  the group lie in one residue disc but have non-isomorphic `E[p]`, so the third item needs more
+  than the same special fibre; the untwisted coordinate `1 + p` gives a deformation over
+  `W(𝔽̄_p)`, not over `ℤ_p`.
 
 ### Examples
 
@@ -4139,7 +4152,7 @@ ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
 §6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**; `AbelianSchemesAndArithmeticModuli:A0.1–A1`,
 `A3`, `A4.4`; CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`;
-Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. Section 6.15 also uses `AbelianSchemesAndArithmeticModuli:A4.9–A4.10`.
+Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. Section 6.15 also uses `AbelianSchemesAndArithmeticModuli:A4.9–A4.10` and Mathlib's Krasner lemma `IsKrasner.krasner`.
 
 ## Downstream consumers
 
