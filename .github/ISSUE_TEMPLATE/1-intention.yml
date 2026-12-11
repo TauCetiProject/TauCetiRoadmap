@@ -63,6 +63,7 @@ body:
         - AnalyticStacks
         - AnalyticToricGeometryPartII
         - AnticyclotomicLocalUnits
+        - ApproximateNashEquilibria
         - ApproximationGuarantees
         - ApproximationSpaces
         - ArakelovGeometryAndAbelianHeights
@@ -209,6 +210,7 @@ body:
         - ConformalMappingPartII
         - CongruenceSpectralGap
         - ConjugatePriorsAndPosteriorUpdates
+        - ConnectedLayerFamilies
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
@@ -340,6 +342,7 @@ body:
         - ExponentialIntegrators
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
+        - FairDivision
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
         - FarguesFontaineDiamonds
@@ -422,6 +425,7 @@ body:
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
+        - GlauberDynamicsOfTheIsingModel
         - GlaubermanZStar
         - GlobalFields
         - GlobalGaloisDeformations
@@ -511,6 +515,7 @@ body:
         - InstantonFloerTheory
         - IntegerPolyhedraAndTotalUnimodularity
         - IntegrableDispersiveEquations
+        - IntegralClosureOfIdealsAndReductions
         - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
@@ -541,6 +546,7 @@ body:
         - KalmanFiltering
         - KatoEulerSystems
         - KazhdanLusztigCombinatorics
+        - KernelSupportVectorMachines
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
@@ -1005,6 +1011,7 @@ body:
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
+        - SupportVectorMachines
         - SurfaceGroupCharacterVarieties
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
@@ -1045,6 +1052,7 @@ body:
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
         - UMDSpaces
+        - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
         - VStackSheavesAndLisseCategories
         - VStackSheavesAndLisseCategoriesPartII

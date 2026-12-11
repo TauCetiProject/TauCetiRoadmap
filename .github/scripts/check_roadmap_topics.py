@@ -13,6 +13,10 @@ results. The progress reports say, from those modules' import headers, which res
 
     facades = ["TauCeti.NumberTheory.Chebotarev"]
 
+and its id, which `roadmap_ids.py` checks and resolves:
+
+    id = "IntegralLatticesDiscriminantForms"
+
 A roadmap in the core areas of mathematics says so; one outside them leaves the key out. Workers that
 choose a roadmap for themselves choose among the core ones unless their operator asks for all:
 
@@ -44,7 +48,7 @@ except ModuleNotFoundError:  # Python < 3.11
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_PARENTS = [ROOT / "TauCetiRoadmap", ROOT / "Completed"]
 METADATA = "metadata.toml"
-KEYS = {"topic", "facades", "core"}
+KEYS = {"topic", "facades", "id", "core"}
 # A TauCeti module name: dot-separated components after the library root, guillemets allowed.
 FACADE = re.compile(r"\ATauCeti(?:\.(?:«[^»]+»|[^\s.«»/]+))+\Z")
 TAXONOMY = "https://arxiv.org/category_taxonomy"
@@ -118,7 +122,7 @@ def problem(roadmap: pathlib.Path) -> str | None:
         return f"{rel}: not valid TOML ({e})"
     extra = sorted(set(data) - KEYS)
     if extra:
-        return f"{rel}: unknown key {', '.join(extra)}; the keys are `topic`, `facades` and `core`"
+        return f"{rel}: unknown key {', '.join(extra)}; the keys are `topic`, `facades`, `id` and `core`"
     facades = data.get("facades", [])
     if not isinstance(facades, list):
         return f"{rel}: `facades` must be a list of module names such as [\"TauCeti.NumberTheory.Foo\"]"

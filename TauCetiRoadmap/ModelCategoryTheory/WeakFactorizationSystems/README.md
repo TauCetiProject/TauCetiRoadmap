@@ -421,7 +421,7 @@ Layers 1–4; Part AccessibleLimits.
 
 ## Downstream consumers
 
-Part ModelCategories uses §1.1.1–§1.1.3, §2.1.1, §2.1.2, §3.2.1–§3.2.3, §3.3.2, §4.2.3 and §4.2.4. Part
+Part ModelCategories uses §1.1.1–§1.1.3, §2.1.1, §2.1.2, §3.2.1–§3.2.3, §4.1.1, §4.2.3 and §4.2.4. Part
 ReedyCategories uses §1.1.2, §1.2.1, §3.2.1, §4.2.3 and §4.2.4. Part CylinderModelStructures uses §1.1.1,
 §1.1.3 and §2.1.2. Part MonoidalModelCategories uses §1.2.1. Part BousfieldLocalization uses §2.1.2 and
 §2.1.3.

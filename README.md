@@ -63,6 +63,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Analytic stable maps and their implicit atlases](TauCetiRoadmap/AnalyticStableMaps/README.md)
 - [Analytic stacks and their six-functor formalisms](TauCetiRoadmap/AnalyticStacks/README.md)
 - [Analytic toric geometry, part II — nonarchimedean models and perfectoid approximation](TauCetiRoadmap/AnalyticToricGeometryPartII/README.md)
+- [Approximate Nash equilibria of bimatrix games](TauCetiRoadmap/ApproximateNashEquilibria/README.md)
 - [Approximation guarantees in combinatorial optimization](TauCetiRoadmap/ApproximationGuarantees/README.md)
 - [Approximation spaces and real interpolation of quasi-normed groups](TauCetiRoadmap/ApproximationSpaces/README.md)
 - [Approximation, deformation and rigidity of finite factors](TauCetiRoadmap/FactorRigidity/README.md)
@@ -215,6 +216,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Confluent hypergeometric functions](TauCetiRoadmap/SpecialFunctionsConfluent/README.md)
 - [Conformal mapping and the geometric theory of holomorphic functions, part II](TauCetiRoadmap/ConformalMappingPartII/README.md)
 - [Conjugate priors and posterior updates](TauCetiRoadmap/ConjugatePriorsAndPosteriorUpdates/README.md)
+- [Connected layer families and diameters of normal complexes](TauCetiRoadmap/ConnectedLayerFamilies/README.md)
 - [Connected symplectic gauge field theory and quilted sewing](TauCetiRoadmap/GaugeQuiltFieldTheory/README.md)
 - [Constructive scalar field theory on the lattice — φ⁴, Ising and their scaling limits](TauCetiRoadmap/ConstructiveFieldTheoryPhi4/README.md)
 - [Consumer theory and duality](TauCetiRoadmap/ConsumerTheoryDuality/README.md)
@@ -335,6 +337,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Exponential sums and the circle method, part II](TauCetiRoadmap/ExponentialSumsAndCircleMethodPartII/README.md)
 - [Exponential, logarithmic, error and incomplete Gamma functions](TauCetiRoadmap/SpecialFunctionsEiLiErfIncompleteGamma/README.md)
 - [Expressivity of ReLU networks](TauCetiRoadmap/ReLUNetworkExpressivity/README.md)
+- [Fair division](TauCetiRoadmap/FairDivision/README.md)
 - [Faltings finiteness, semisimplicity and isogeny theorems](TauCetiRoadmap/FaltingsFinitenessAndIsogenyTheorems/README.md)
 - [Fast and nonequispaced Fourier transforms](TauCetiRoadmap/FastAndNonequispacedFourierTransforms/README.md)
 - [Filtered local Galois groups and their solvable quotients](TauCetiRoadmap/FilteredLocalGaloisGroups/README.md)
@@ -415,6 +418,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Geometry of numbers, quadratic forms and homogeneous arithmetic](TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md)
 - [Gibbs measures and the Ising model](TauCetiRoadmap/GibbsMeasuresAndTheIsingModel/README.md)
 - [Gibbs specifications with general spins, and pseudolikelihood](TauCetiRoadmap/GibbsSpecificationsGeneralSpinAndPseudolikelihood/README.md)
+- [Glauber dynamics of the Ising model](TauCetiRoadmap/GlauberDynamicsOfTheIsingModel/README.md)
 - [Global fields, their adeles and ideles](TauCetiRoadmap/GlobalFields/README.md)
 - [Global Galois deformation rings](TauCetiRoadmap/GlobalGaloisDeformations/README.md)
 - [Global Galois deformations, part II — G-valued lifting](TauCetiRoadmap/GlobalGaloisDeformationsPartII/README.md)
@@ -506,6 +510,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Integer polyhedra and total unimodularity](TauCetiRoadmap/IntegerPolyhedraAndTotalUnimodularity/README.md)
 - [Integrable dispersive equations](TauCetiRoadmap/IntegrableDispersiveEquations/README.md)
 - [Integral `A_inf` cohomology and Breuil–Kisin–Fargues structures](TauCetiRoadmap/AInfCohomology/README.md)
+- [Integral closure of ideals, reductions and analytic spread](TauCetiRoadmap/IntegralClosureOfIdealsAndReductions/README.md)
 - [Integral currents, geometric homology and minimizing hypersurfaces](TauCetiRoadmap/GeometricCurrents/README.md)
 - [Integral geometry of convex bodies](TauCetiRoadmap/IntegralGeometryOfConvexBodies/README.md)
 - [Integral Hecke actions, determinants and interpolation](TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md)
@@ -533,6 +538,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Kakutani's fixed-point theorem and continuous games](TauCetiRoadmap/KakutaniFixedPointAndContinuousGames/README.md)
 - [Kalman filtering](TauCetiRoadmap/KalmanFiltering/README.md)
 - [Kato's Euler systems](TauCetiRoadmap/KatoEulerSystems/README.md)
+- [Kernel support vector machines](TauCetiRoadmap/KernelSupportVectorMachines/README.md)
 - [Kernels and spectral methods](TauCetiRoadmap/KernelsAndSpectralMethods/README.md)
 - [Kesten's amenability criterion and the spectral radius of random walks on groups](TauCetiRoadmap/KestenAmenabilityAndSpectralRadius/README.md)
 - [Khovanov homology of classical links](TauCetiRoadmap/KhovanovHomology/README.md)
@@ -953,6 +959,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Subadditive and multiplicative ergodic theorems](TauCetiRoadmap/SubadditiveAndMultiplicativeErgodicTheorems/README.md)
 - [Subfactors, Jones index and planar standard invariants](TauCetiRoadmap/Subfactors/README.md)
 - [Successive minima and Minkowski's theorems](TauCetiRoadmap/SuccessiveMinima/README.md)
+- [Support vector machines](TauCetiRoadmap/SupportVectorMachines/README.md)
 - [Surface group character varieties](TauCetiRoadmap/SurfaceGroupCharacterVarieties/README.md)
 - [Symbolic Method and Combinatorial Classes](TauCetiRoadmap/SymbolicMethodAndCombinatorialClasses/README.md)
 - [Symmetric chain decompositions, Sperner properties and Dedekind numbers](TauCetiRoadmap/SymmetricChainDecompositions/README.md)
@@ -1042,6 +1049,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Type-A double affine Hecke algebras and Macdonald comparison](TauCetiRoadmap/DoubleAffineHeckeAlgebras/README.md)
 - [Type-A Hecke algebras, braid traces, and positive quotients](TauCetiRoadmap/TypeAHeckeAlgebras/README.md)
 - [UMD spaces](TauCetiRoadmap/UMDSpaces/README.md)
+- [Unimodular triangulations and the Knudsen–Mumford–Waterman theorem](TauCetiRoadmap/UnimodularTriangulationsAndKnudsenMumfordWaterman/README.md)
 - [Unitary Bessel models and the Gan–Gross–Prasad period formula](TauCetiRoadmap/GanGrossPrasadUnitaryGroups/README.md)
 - [Universal approximation by one-hidden-layer networks](TauCetiRoadmap/UniversalApproximation/README.md)
 - [Variational analysis and metric regularity](TauCetiRoadmap/VariationalAnalysisAndMetricRegularity/README.md)
@@ -1330,6 +1338,17 @@ reviewers, can act on it without guessing.
   each one exports. Without the list they make no claim about what is exported. A module named here
   need not exist yet; the report says so until it does. An umbrella roadmap lists the facades of
   all its sub-roadmaps.
+- **Its id survives archival.** A roadmap's id is its directory's name unless its `metadata.toml`
+  sets another, and it does not change when the roadmap moves to `Completed/`. Ids are unique
+  across `TauCetiRoadmap/` and `Completed/`, so a roadmap that takes the directory name of an
+  archived one, or the archived one, sets an `id` of its own:
+
+  ```toml
+  topic = "math.NT"
+  id = "IntegralLatticesDiscriminantForms"
+  ```
+
+  The `build` check fails when two roadmaps share an id.
 
 ## How changes are made
 
