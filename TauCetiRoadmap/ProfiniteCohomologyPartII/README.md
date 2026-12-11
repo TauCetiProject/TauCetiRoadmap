@@ -1201,13 +1201,15 @@ HW, Lemma 5.5, p. 19.)
 
 Prove that for a nonarchimedean local field `K` and a prime `p`, `H²(K, ℤ/p) = 0` when the
 characteristic of `K` is `p`, or when it is not `p` and `μ_p(K) = 1`; in these cases every continuous
-`Γ_K → U/Z` lifts to `U`. The characteristic-`p` case is the gap declared in ProfiniteCohomology
-Layer 9 (Artin–Schreier, not Kummer theory); the other case is local duality,
+`Γ_K → U/Z` lifts to `U`. The characteristic-`p` case is Artin–Schreier, not Kummer theory:
+`H²((Spec K)_ét, ℤ/p) = 0` because `Spec K` is affine of characteristic `p`, and this group is
+`H²(K, ℤ/p)` by the étale–Galois comparison, the constant sheaf `ℤ/p` corresponding to `ℤ/p` with
+trivial action (SchemeAndStackFoundations §§2.11 and 2.15); the other case is local duality,
 `H²(K, ℤ/p) ≅ Hom(H⁰(K, μ_p), H²(K, μ_p)) = 0` (Tau Ceti
 `TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`); the lifting follows from 1.4 and the
 splitting criterion. (HW, proof of Proposition 5.3, p. 19, whose easy case lifts to `U`, the
 statement "lifts to `Z`" there being a slip.)
-*Needs:* ProfiniteCohomology Layer 9 (gap:char-p-galois-h2-vanishing); Tau Ceti
+*Needs:* SchemeAndStackFoundations §§2.11 and 2.15; ProfiniteCohomology Layer 9; Tau Ceti
 `TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`,
 `TauCeti.FiniteEmbeddingProblem.exists_isSolution_iff_obstruction_eq_zero`; 1.4;
 InverseGaloisAndArithmeticFundamentalGroups §IG.4.1.
@@ -1319,8 +1321,8 @@ proof pp. 19–21.)
 
 ### Dependencies
 
-Layer 1; ArithmeticGaloisDuality §R02.1.4; ProfiniteCohomology Layers 5, 8, 9 (with
-gap:char-p-galois-h2-vanishing) and 12; ProfiniteProPGroups Layer 5; ClassFieldTheory Layer 5 through
+Layer 1; ArithmeticGaloisDuality §R02.1.4; ProfiniteCohomology Layers 5, 8, 9 and 12;
+SchemeAndStackFoundations §§2.11 and 2.15; ProfiniteProPGroups Layer 5; ClassFieldTheory Layer 5 through
 Tau Ceti's local duality.
 
 ## Layer 8: real places and local Massey vanishing
@@ -1942,8 +1944,10 @@ It leaves to named owners, and imports:
 
 - ProfiniteCohomology, Layers 0, 1, 2, 3, 5, 6, 8, 9, 10, 11 and 12: discrete modules, the canonical
   carrier, the explicit `H⁰, H¹, H²`, the comparisons, long exact sequences, corestriction, Shapiro,
-  the low-degree and graded cups, Hilbert 90 and Kummer theory, cohomological dimension. The
-  characteristic-`p` vanishing used in Layer 7 is declared as a gap of its Layer 9.
+  the low-degree and graded cups, Hilbert 90 and Kummer theory, cohomological dimension.
+- SchemeAndStackFoundations §§2.11 and 2.15: the Artin–Schreier vanishing of `H^q(X_ét, ℤ/p)` for
+  `q ≥ 2` on affine `X` of characteristic `p`, and the comparison of the étale cohomology of `Spec K`
+  with Galois cohomology; together they give the characteristic-`p` case of 7.4.
 - DGAInfinity, Layers 1 and 8: DG algebras and DG categories, and the generic matric Massey products
   with their defining systems. Layer 0 specializes them and builds no second generic Massey theory;
   the integral independence of representatives is its §8.5.
@@ -2058,11 +2062,20 @@ roadmap supplies its finite-group and local inputs (see Downstream consumers).
   `H¹(K, μ_m) ≅ Kˣ/Kˣᵐ` for `m` invertible in `K`), Layer 10 (all-degree long exact sequences,
   corestriction with `cor ∘ res = [G : U]`, Shapiro), Layer 11 (cohomological dimension `cd_p`) and
   Layer 12 (the graded cup product with associativity and graded commutativity on cohomology).
-- What ProfiniteCohomology must provide (gap:char-p-galois-h2-vanishing): for every field `K` of
-  characteristic `p`, the second continuous cohomology `H²(Γ_K, ℤ/p)` of the trivial module vanishes,
-  so that `cd_p(Γ_K) ≤ 1`, from the Artin–Schreier sequence `0 → ℤ/p → Kˢ → Kˢ → 0` and the vanishing
-  of `H^q(Γ_K, Kˢ)` for `q ≥ 1`. HW use this fact in the proof of Proposition 5.3 (p. 19, citing
-  Koch, *Galois theory of p-extensions*, Theorem 9.1).
+
+### From TauCetiRoadmap.SchemeAndStackFoundations
+
+- §2.11, *Hilbert 90, the Kummer and Artin–Schreier sequences, finite pushforward*: in
+  characteristic `p` the sequence `0 → ℤ/p → 𝔾_a → 𝔾_a → 0` (`x ↦ x^p − x`) is exact on the small
+  étale site, and
+  `H^q(X_ét, ℤ/p) = 0` for `q ≥ 2` and every affine scheme `X` of characteristic `p`; 7.4 uses it at
+  `X = Spec K`.
+- §2.15, *Étale cohomology: Gabber, fields, limits, Hochschild–Serre*: for a field `K`, the stalk
+  functor identifies abelian sheaves on `(Spec K)_ét` with discrete `Gal(Kˢ/K)`-modules and
+  `H^q((Spec K)_ét, F)` with the continuous cohomology of the corresponding module. Applied to the
+  constant sheaf `ℤ/p`, whose module is `ℤ/p` with trivial action, the two give `H^q(Γ_K, ℤ/p) = 0`
+  for `q ≥ 2` when `K` has characteristic `p`. HW use this vanishing in the proof of Proposition 5.3
+  (p. 19, citing Koch, *Galois theory of p-extensions*, Theorem 9.1).
 
 ### From TauCetiRoadmap.DGAInfinity
 
