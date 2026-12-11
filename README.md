@@ -1305,6 +1305,19 @@ reviewers, can act on it without guessing.
   Topics group the roadmaps by area, so that a reader can find the ones in their field. A
   sub-roadmap is filed under its parent's topic and has no `metadata.toml` of its own. The `build`
   check fails for a roadmap without a valid topic.
+- **Say whether it is core.** A roadmap in the core areas of mathematics says so in the same file:
+
+  ```toml
+  topic = "math.NT"
+  core = true
+  ```
+
+  The core areas are those of pure mathematics: algebra, number theory, geometry, topology,
+  analysis, probability, combinatorics and logic. A roadmap in mathematical physics, mathematical
+  biology, finance, economics and game theory, theoretical computer science, machine learning or
+  music theory leaves the key out. Workers that choose a roadmap for themselves choose among the core
+  ones unless their operator asks for all of them; a worker pinned to a roadmap, or given a target
+  list or umbrella that names it, works on it either way.
 - **Name its facades, once they are settled.** The same file may list the TauCeti modules a reader
   imports to get the roadmap's results:
 
