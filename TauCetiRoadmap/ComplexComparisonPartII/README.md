@@ -78,12 +78,14 @@ analytic image theorems and uses them, with EtaleCohomologyFoundations §§G.1�
 refinements, to algebraize analytic subspaces and
 holomorphic maps out of proper schemes, and compares connected components and irreducibility of
 complex schemes with those of their analytifications. C5 is the
-de Rham layer, in seven parts: ordinary proper comparison (C5.1), families (C5.2), geometric Hodge
+de Rham layer, in eight parts: ordinary proper comparison (C5.1), families (C5.2), geometric Hodge
 theory (C5.3), integration over analytic cycles (C5.4), logarithmic structures (C5.5), regular
-singular connections and the Riemann–Hilbert correspondence (C5.6), and curves with the proper
-logarithmic comparison (C5.7). C6 develops stratified topology and topological coefficients,
+singular connections and the Riemann–Hilbert correspondence (C5.6), curves with the proper
+logarithmic comparison (C5.7), and Griffiths's residue description of the Hodge filtration of a
+hypersurface (C5.8). C6 develops stratified topology and topological coefficients,
 Riemann existence, finite-level ordinary/compact-support/relative Artin comparison, then adic
-comparison using the supplied normalized étale systems. C6.0–C6.5 use the finite-level
+comparison using the supplied normalized étale systems, and ends with direct images of local
+systems along fibre bundles (C6.7). C6.0–C6.5 use the finite-level
 foundations independently of adic realization. Each layer ends with its checks and dependencies.
 
 ## Conventions
@@ -1693,7 +1695,7 @@ The isomorphism `O_T→(f_T)_*O_{X_T}` (universal functions) is required after e
 
 For the proof, fppf locally on `B` obtain sections by covering from `X` and use the rigidified Picard stack; then universal functions kills its rigidified automorphisms, so the stack is an algebraic space and agrees with the relative class sheaf by the prior splitting theorem; then descend algebraic-space representability and local finite presentation; use the diagonal description for quasi-separatedness.
 
-*Needs:* AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardSheaf`, AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardBaseChange`, AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit`, §C3.2d.1 `picard_stack_algebraic`, AlgebraicModuliForArithmeticGeometry §7.3 `rigidification_gm_torsor`, SchemeAndStackFoundations §1.2 `spaceFppfDescent`, SchemeAndStackFoundations §§1.3, 1.8 and 1.9 (algebraic spaces, local finite presentation, quasi-separatedness), SchemeAndStackFoundations §1.20 `setoid_criterion`.
+*Needs:* AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardSheaf`, AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardBaseChange`, AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit`, §C3.2d.1 `picard_stack_algebraic`, AlgebraicModuliForArithmeticGeometry §7.3 `rigidification_gm_torsor`, SchemeAndStackFoundations §1.14a `spaceFppfDescent`, SchemeAndStackFoundations §§1.3, 1.8 and 1.9 (algebraic spaces, local finite presentation, quasi-separatedness), SchemeAndStackFoundations §1.20 `setoid_criterion`.
 
 **Checks.**
 
@@ -2170,11 +2172,12 @@ connected components and manifolds.
 
 ## Layer C5: de Rham–Betti comparison, Hodge theory and logarithmic comparison
 
-The de Rham layer. Its seven parts are: the ordinary comparison for proper smooth schemes (C5.1);
+The de Rham layer. Its eight parts are: the ordinary comparison for proper smooth schemes (C5.1);
 families, the Gauss–Manin connection and Ehresmann's theorem (C5.2); geometric Hodge theory (C5.3);
 integration over analytic cycles and the Chern normalisation (C5.4); logarithmic structures (C5.5);
 regular singular connections and Deligne's Riemann–Hilbert theory (C5.6); curves and the proper
-logarithmic comparison (C5.7). Throughout, de Rham complexes are complexes of sheaves of
+logarithmic comparison (C5.7); Griffiths's residue description of the Hodge filtration of a
+hypersurface (C5.8). Throughout, de Rham complexes are complexes of sheaves of
 `ℂ`-vector spaces (relative ones of `f⁻¹O_S`-modules) whose terms are coherent, and they are compared
 through differential operators, never by applying coherent GAGA to a `ℂ`-linear differential.
 
@@ -2968,7 +2971,8 @@ complex coordinate opens, retaining plurisubharmonicity and their distributional
 (Demailly, I §2.A–B, pp. 13–16, I §2.D.3, p. 19, I (3.20), p. 25; III (1.1)–(1.14),
 pp. 129–133, (1.21)–(1.22), pp. 135–136; III (2.2)–(2.3) and proof, pp. 138–140).
 *Needs:* ComplexKahlerGeometry K5a's `BundleTest`, `BundleDistribution`, density bundle,
-real/complex and chart comparisons, restriction/gluing and distributional operator action;
+real/complex and chart comparisons and restriction/gluing, and K5a.DistributionalAction's
+distributional operator action;
 DifferentialGeometry Layers 0–2 and 5 (forms, orientation, partitions of unity,
 integration and Stokes); Mathlib `TestFunction`, `Distribution`, `Distribution.lineDerivCLM`,
 `Distribution.ofFun`, `Distribution.delta`, convolution and Radon measures.
@@ -3828,6 +3832,92 @@ claimed (Qian, arXiv:2103.00106, Theorem 1.8, pp. 3–4, and Proposition 3.6 and
 *Needs:* `LogDeRham`; `logAnalytification`; `logDifferentialTransitivitySplit`; `boundedOperatorHyperGaga`;
 `DifferentialOperatorAnalytification`.
 
+### C5.8 Griffiths's residue description of the Hodge filtration of a hypersurface
+
+Prove: let `X = {f = 0}` be a smooth hypersurface of degree `d ≥ 1` in `ℙ^(m+1)_ℂ`, `m ≥ 1`, with
+`f ∈ ℂ[X₀, …, X_(m+1)]` homogeneous, let `U = ℙ^(m+1) ∖ X`, let
+`Ω₀ = Σ_i (−1)^i X_i dX₀ ∧ ⋯ ∧ dX_i^ ∧ ⋯ ∧ dX_(m+1)` (the factor `dX_i` omitted), let `h ∈ H²(X, ℂ)` be
+the image of `integralLineBundleChernClass` of the analytification of `O_X(1)`, and let
+`H^m(X, ℂ)_prim` be the kernel of `h ∪ − : H^m(X, ℂ) → H^(m+2)(X, ℂ)`, with the Hodge filtration `F`
+of `properPureHodge`. The Poincaré residue `Res : H^(m+1)(U, ℂ) → H^m(X, ℂ)` is the map on
+hypercohomology of the residue `Ω^•_(ℙ^(m+1))(log X) → Ω^(•−1)_X`, `dlog z ∧ η ↦ η|_X` for a local
+equation `z` of `X` (the convention of `logAnalytification`), read through
+`regularSingularDeRhamComparison` for `(O_U, d)` and `properDeRhamBetti` for `X`. For `0 ≤ q ≤ m` and
+`P` homogeneous of degree `(q + 1)d − m − 2`, the form `P·Ω₀/f^(q+1)` is a closed algebraic
+`(m+1)`-form on `U`; `Res` of its de Rham class lies in `F^(m−q)H^m(X, ℂ)_prim`, and the induced map
+from the degree-`((q + 1)d − m − 2)` piece of the Jacobian ring
+`ℂ[X₀, …, X_(m+1)]/(∂f/∂X₀, …, ∂f/∂X_(m+1))` to `gr_F^(m−q) H^m(X, ℂ)_prim` is an isomorphism of
+complex vector spaces. A negative degree gives the zero piece on both sides. This is Griffiths's
+theorem. Batyrev–Cox prove it for quasi-smooth ample hypersurfaces of complete simplicial toric
+varieties outside the middle degree; in the middle degree they give an exact sequence whose extra term
+vanishes when cup product with the class of the hypersurface maps the ambient cohomology of degree
+`m − 1` isomorphically onto that of degree `m + 1`, as it does on `ℙ^(m+1)` (BC, Theorem 10.13 and
+Remark 10.14, p. 34).
+
+The section also proves two inputs of its route. On `ℙ^N_ℂ`, `N ≥ 1`, the Euler sequence
+`0 → Ω¹ → O(−1)^(N+1) → O → 0` is exact: the first map sends `dg`, for `g` a homogeneous rational
+function of degree `0`, to `(∂g/∂X₀, …, ∂g/∂X_N)`, and the second, `(s_i) ↦ Σ_i X_i s_i`, kills that
+vector by Euler's identity. Its exterior powers give exact sequences
+`0 → Ω^j(k) → O(k − j)^C(N+1, j) → Ω^(j−1)(k) → 0` for `1 ≤ j ≤ N + 1`, where `Ω^(N+1) = 0`. So
+`Ω^N ≅ O(−N − 1)`, generated by the form `Ω₀` in `N + 1` variables, and descending induction on `j`,
+with the cohomology of `O(n)` of AlgebraicModuliForArithmeticGeometry §1.2, gives Bott's vanishing
+`H^i(ℙ^N, Ω^j(k)) = 0` for `i > 0` and `k > 0`, and `H^i(ℙ^N, Ω^j) = ℂ` for `i = j ≤ N`, `0` for
+`i ≠ j`. For a smooth divisor `D` of a smooth complex variety `Y`, the residue gives an exact sequence
+of complexes `0 → Ω^•_Y → Ω^•_Y(log D) → Ω^(•−1)_D → 0`, with `Ω^•_Y(log D)` as in `LogDeRham`, which
+maps `Ω^(≥p)_Y(log D)` onto `Ω^(≥p−1)_D` and satisfies `Res(β ∧ ω) = (−1)^(deg β) β|_D ∧ Res(ω)` for
+forms `β` on `Y`; and after analytification the inclusion of `Ω^•_Y(log D)`, filtered by the
+truncations `Ω^(≥p)`, into the complex of forms meromorphic along `D`, filtered by pole order (in
+degree `k`, poles of order at most `k − p + 1`), is a filtered quasi-isomorphism (Deligne, Théorie
+de Hodge II, (3.1.5.2), p. 32, and (3.1.11), p. 34).
+
+Route: `U = D_+(f)` is affine, so `regularSingularDeRhamComparison` for `(O_U, d)` computes
+`H^(m+1)(U, ℂ)` by global algebraic forms on `U`, in degree `m + 1` the forms `A·Ω₀/f^k`, and, with
+residue `0`, by the hypercohomology of `Ω^•(log X)` on `ℙ^(m+1)`. Let `H` be the class of `O(1)` on
+`ℙ^(m+1)`. By the Hodge numbers above and `chernFubiniStudyIntersection` (`∫ H^(m+1) = 1`), the
+cohomology of `ℙ^(m+1)` is spanned by the powers `H^j`, `j ≤ m + 1`, none of them zero; `H` restricts
+to `0` on `U`, where `f` trivializes `O(d)`; and `X` is connected, since `H¹(ℙ^(m+1), O(−d)) = 0`. In
+the long exact sequence of the residue sequence, the restriction `H^(m+1)(ℙ^(m+1)) → H^(m+1)(U)`
+therefore vanishes, so `Res` is injective, and the connecting map `δ` sends `1 ∈ H⁰(X)` to a nonzero
+multiple of `H`. As `h ∪ Res(α) = ±Res(H|_U ∪ α) = 0`, the image of `Res`, which is the kernel of `δ`
+on `H^m(X)` with target `H^(m+2)(ℙ^(m+1))`, zero for `m` odd and a line for `m` even, is
+`H^m(X, ℂ)_prim` (for `m` even `h ∪ h^(m/2) ≠ 0`, since `∫_X h^m = d`). The Hodge-to-de Rham
+degeneration of `relativeHodgeBundles` over a point, for `ℙ^(m+1)` and for `X`, in the long exact
+sequences of the truncated residue sequences, shows that the map from
+`H^(m+1)(ℙ^(m+1), Ω^(≥p)(log X))` to `H^(m+1)(U, ℂ)` is injective and that `Res` maps its image onto
+`F^(p−1)H^m(X, ℂ)_prim`. For the injectivity, `H^(m+1)(ℙ^(m+1), Ω^(≥p))` is zero unless `m` is odd
+and `p ≤ (m + 1)/2`, and then `δ(h^((m−1)/2)) = H^((m−1)/2) ∪ δ(1)` spans it, with `h^((m−1)/2)` in
+`F^(p−1)` because `h` has a `(1,1)` curvature representative. By the pole-order comparison and Bott's
+vanishing (every term of the truncated pole-order complex has a positive twist), with
+`boundedOperatorHyperGaga`, `H^(m+1)(ℙ^(m+1), Ω^(≥p)(log X))` is `H⁰(Ω^(m+1)((m + 2 − p)X))` modulo
+`d H⁰(Ω^m((m + 1 − p)X))`.
+For `p = m + 1 − q` its quotient by the next step is the degree-`((q + 1)d − m − 2)` piece of
+`ℂ[X₀, …, X_(m+1)]` modulo `f` times the degree-`(qd − m − 2)` piece and the image of `d`, which
+Griffiths's reduction of pole order identifies with the Jacobian ideal in that degree (`f` lies in it
+by Euler's identity), and `Res` carries this quotient isomorphically onto `gr_F^(m−q) H^m(X, ℂ)_prim`
+(BC, Theorem 10.6 and its proof, pp. 31–32).
+*Needs:* `properPureHodge`; `relativeHodgeBundles`; `regularSingularDeRhamComparison`; `LogDeRham`;
+`logAnalytification`; `properDeRhamBetti`; `multiplicativePeriodInterface`;
+`integralLineBundleChernClass`; `chernFubiniStudyIntersection`; `boundedOperatorHyperGaga`;
+AlgebraicModuliForArithmeticGeometry §1.2 (`ProjectiveBundles.projectiveBundle.projectiveSpaceCechComparison`);
+Mathlib `AlgebraicGeometry.Proj.basicOpenIsoSpec`.
+
+**Checks.**
+
+- For a smooth quartic surface (`m = 2`, `d = 4`) the Jacobian ring of four variables has Hilbert
+  series `(1 + t + t²)⁴ = 1 + 4t + 10t² + 16t³ + 19t⁴ + 16t⁵ + 10t⁶ + 4t⁷ + t⁸`; the degrees `0, 4, 8`
+  (`q = 0, 1, 2`) give `gr_F²`, `gr_F¹`, `gr_F⁰` of `H²(X)_prim` of dimensions `1, 19, 1`, which are the
+  Hodge numbers of the primitive cohomology of a K3 surface (`h^(1,1) = 20` less the hyperplane class).
+- For a smooth plane cubic (`m = 1`, `d = 3`) the degrees `0` and `3` give `gr_F¹` and `gr_F⁰` of
+  `H¹(X)`, each of dimension `1`, the genus, and the Jacobian ring `(1 + t)³` has dimension `1` in
+  both degrees.
+- For a smooth quadric (`d = 2`) the Jacobian ring is `ℂ` in degree `0`, and the degree
+  `2(q + 1) − m − 2 = 2q − m` vanishes only for `q = m/2`: for `m` even `H^m(X)_prim` is one line of
+  type `(m/2, m/2)`, and for `m` odd it is zero, as the middle cohomology `H^m` of an odd-dimensional
+  quadric is.
+- The pole order cannot be lowered: with `f^q` in place of `f^(q+1)` the case `q = 0` would ask for a
+  nonzero regular `(m+1)`-form on `ℙ^(m+1)`, and there is none, whereas `H^(m,0)(X)` is nonzero for
+  `d ≥ m + 2`.
+
 ### Examples (C5.5–C5.7)
 
 - On `P¹`, `dz/z` has residues `1` at `0` and `−1` at `∞`; on `G_m` the ordinary `H¹` is `ℂ`, its
@@ -3853,7 +3943,8 @@ type and `∂̄` API of *Exact supplier contracts* (`TauCeti.SmoothForm`, `TauCe
 `TauCeti.SmoothAlmostComplexStructure.delBar`) and the Poincaré homotopy operator
 `TauCeti.poincareHomotopy` (`TauCeti.poincareHomotopy_apply`, `StarConvex.contDiffOn_poincareHomotopy`,
 `StarConvex.extDeriv_poincareHomotopy`); Mathlib Kähler differentials, exterior powers,
-derivations, monoids and group completions, `circleIntegral`.
+derivations, monoids and group completions, `circleIntegral`. C5.8 also uses Mathlib's
+`AlgebraicGeometry.Proj.basicOpenIsoSpec`.
 
 ## Layer C6: Stratified topology, Riemann existence and Artin comparison
 
@@ -4389,6 +4480,68 @@ EnhancedDerivedSheaves §0.3 / `ClassicalDerived.inverseLimits`,
 - On `P¹`, degree two has rank one and the same Tate/orientation coordinate after comparison;
   its integral and rational traces send `c₁(O(1))` to `1`, reducing to `artinSmoothTrace` at every level.
 
+### C6.7 Direct images of local systems along fibre bundles
+
+Let `A` be `ℂ` or a finite-dimensional commutative `ℂ`-algebra. Extend the dictionary and the
+sheaf/singular comparison of §C6.1 to these coefficients: on a locally path-connected, semilocally
+simply connected space `T`, locally constant sheaves of `A`-modules correspond to the objects of
+`TauCeti.LocalCoefficientSystem A T`, stalks to fibres and parallel transport to `transport`, and on
+a locally contractible paracompact space their sheaf cohomology is the singular cohomology with
+these local coefficients. Let `f : T → S` be a smooth fibre bundle of manifolds, with fibre
+`F_s = f⁻¹(s)` over `s ∈ S`, and `V` a locally constant sheaf of finite free `A`-modules on `T`.
+Prove:
+
+- for every `q ≥ 0` the sheaf `R^q f_* V` is locally constant and the restriction map
+  `(R^q f_* V)_s → H^q(F_s, V|_{F_s})` is an isomorphism for every `s`; when `F_s` is connected and
+  aspherical, this stalk is the group cohomology `H^q(π₁(F_s, t), V_t)` for every `t ∈ F_s`;
+- for a locally constant sheaf `W` of finite free `A`-modules on `S`, the natural map
+  `R^q f_* V ⊗_A W → R^q f_*(V ⊗_A f^*W)` is an isomorphism (the projection formula).
+
+Route: over a contractible open `U ∋ s` a trivialization identifies `f⁻¹(U)` with `U × F_s`, and `V`
+with the pullback of `V|_{F_s}`, since the inclusion of `F_s` is a homotopy equivalence; by the
+homotopy invariance of cohomology with local coefficients (Hatcher, §3.H, printed pp. 333–334) the
+restriction from `f⁻¹(U′)` to `F_s` is an isomorphism for every contractible open `U′ ∋ s` in `U`, so
+`R^q f_* V` is constant on `U` with value `H^q(F_s, V|_{F_s})`. For `F_s` connected and aspherical,
+let `F̃` be its universal cover, on which `π₁(F_s, t)` acts freely by deck transformations. `F̃` is
+simply connected and the covering map is an isomorphism on `π_n` for `n ≥ 2` (UniversalCovers
+Stage 3, item 10; Tau Ceti's `IsCoveringMap.homotopyGroupMulEquiv`), so every homotopy group of `F̃`
+vanishes. By the absolute Hurewicz theorem (AlgebraicTopology §8.3; Tau Ceti's
+`HomotopyGroup.bijective_hurewicz`, and `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` in degree
+one) the reduced integral homology of `F̃` vanishes, and, the integral singular chain groups being
+free, so does its reduced homology with coefficients in `A`. The singular chains of `F̃` with
+coefficients in `A` are free over the group ring `A[π₁(F_s, t)]`, the action on singular simplices
+being free (`TauCeti.projective_singularChainsRep_X`), so they are a projective resolution of the
+trivial module `A`. The local system `V|_{F_s}` is the one associated with its monodromy
+representation on `V_t` (`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso`), and the direct
+cochains of `F_s` with values in it are the `π₁(F_s, t)`-equivariant maps from these chains to `V_t`
+(`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`), whose cohomology is the group cohomology
+`H^q(π₁(F_s, t), V_t)` (Mathlib's `groupCohomologyIso`, for this resolution). On a
+contractible `U` the sheaf `W` is isomorphic to `A^n`, both sides of the projection formula are
+`(R^q f_* V)^n` there, and the natural map is that identification. For `V` constant and `f` proper the
+first statement is the stalk description of §C5.2's `relativeBettiLocalSystem`; here `f` need not be
+proper.
+*Needs:* §C6.1; the native `TauCeti.LocalCoefficientSystem`; AlgebraicTopology Stages 2.6 and 6.1
+(cohomology with local coefficients and its homotopy invariance); UniversalCovers Stages 0–2 and
+Stage 3, item 10 (the universal cover, its deck action, and its higher homotopy groups);
+AlgebraicTopology §8.3 (the absolute Hurewicz theorem); Tau Ceti's
+`IsCoveringMap.homotopyGroupMulEquiv`, `HomotopyGroup.bijective_hurewicz`,
+`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`, `TauCeti.projective_singularChainsRep_X`,
+`TauCeti.UniversalCover.associatedLocalSystemMonodromyIso` and
+`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`; Mathlib's `groupCohomologyIso`;
+SchemeAndStackFoundations §§2.1–2.2 (direct images and their stalks).
+
+**Checks.**
+
+- For `f : ℂ^× → pt` and `V` of rank one over `A = ℂ` with monodromy `a` along the positive loop,
+  `f_* V = ker(a − 1)` and `R¹f_* V = coker(a − 1)`, the group cohomology of `ℤ`: both are `ℂ` for
+  `a = 1` and both vanish for `a ≠ 1`, whereas cohomology that ignores the monodromy would give `ℂ`
+  in degrees zero and one for every `a`.
+- Freeness of `W` is needed: for `A = ℂ[x, y]/(x, y)²`, `f : ℂ^× → pt`, `V = A` with monodromy
+  `1 + x` and `W = A/𝔪_A`, one has `f_* V = 𝔪_A` of dimension two, so `f_* V ⊗_A W = 𝔪_A/𝔪_A²` has
+  dimension two while `f_*(V ⊗_A W) = ℂ` has dimension one.
+- Properness is not needed: for the projection `f : ℂ × ℂ^× → ℂ` and `V = ℂ`, `R¹f_* V` is the
+  constant sheaf `ℂ`, although `f` is not proper.
+
 ### Examples
 
 - On `G_m`, `H¹(ℤ/n) = ℤ/n` on both sides; the Kummer class of the coordinate in `H¹(μ_n)` is
@@ -4417,6 +4570,8 @@ RealAlgebraicGeometry Layers 3, 6, AffineMorseLefschetz Layer 5 (A4.1) §5.1
 and AlgebraicTopology Stages 2.6 and 6.1 supply the specified topology. C6.1’s
 `FiniteModuleLocalSystem` restricts the native functor carrier to finite fibres.
 LefschetzPencilsAndVanishingCycles §0.8a consumes C6 for its nearby-cycle/inertia application.
+C6.7 uses §C6.1, AlgebraicTopology Stages 2.6 and 6.1 and §8.3, UniversalCovers Stages 0–2 and
+Stage 3, item 10, and SchemeAndStackFoundations §§2.1–2.2.
 
 ## Worked examples
 
@@ -4501,6 +4656,11 @@ an instance of the named targets, not a separate theorem.
   C4.5 owns; **InverseGaloisAndArithmeticFundamentalGroups** and **ModularCurvesPartII** use C4.5's
   affine-curve interfaces `affineCurveCompletionInterface`, `puncturedRiemannSurfaceConnected` and
   `affineCurveConnectedness`.
+- **MordellLawrenceVenkateshPartII §8.6** uses C5.8's residue description of the Hodge filtration of
+  a smooth projective hypersurface by the graded pieces of its Jacobian ring.
+- **MappingClassGroupsAndCanonicalRepresentations §§4.5, 5.4, 5.6, 5.7, 5.9 and 6.3** use C6.7's
+  direct images of local systems of `A`-modules along the punctured universal curve, their fibre
+  and group-cohomology descriptions and the projection formula.
 
 ## Existing formalizations outside Tau Ceti
 
@@ -4863,7 +5023,7 @@ whose kernel may be infinite-dimensional, so it is not a statement about Fredhol
 the two Riesz theorems are its complex Banach case `g = id`, `h = −K`, and the headline extends them to
 an arbitrary continuous surjection `g` between Fréchet spaces.
 The cochain and cup suppliers are in `TauCeti.AlgebraicTopology.Cohomology.Basic` and
-`TauCeti.AlgebraicTopology.Cohomology.Cup`; subdivision and the inclusion equivalence are in
+`TauCeti.AlgebraicTopology.Cohomology.Cup.Basic`; subdivision and the inclusion equivalence are in
 `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Homotopy` and
 `TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv`. The Fredholm supplier is in
 `TauCeti.Analysis.Fredholm.CompactPerturbation` and the Riesz theorems are in
@@ -4969,6 +5129,10 @@ as explained in C5.1); the two names denote the same target.
   `AlgebraicGeometry.Scheme.AffineEtale`, `Opens.grothendieckTopology`, `DerivedCategory`,
   `CategoryTheory.Functor.mapDerivedCategory` (an exact functor on derived categories),
   `CategoryTheory.IsIso`, `CategoryTheory.inv` and `CategoryTheory.asIso`.
+- Projective spectra (C5.8): `AlgebraicGeometry.Proj.basicOpenIsoSpec`, the basic open `D_+(f)` of a
+  homogeneous element of positive degree as the spectrum of the degree-zero part of the localization.
+- Group cohomology (C6.7): `groupCohomologyIso`, the group cohomology of a representation as the
+  cohomology of `Hom` from any projective resolution of the trivial representation into it.
 
 ### From Tau Ceti (pinned)
 
@@ -5158,6 +5322,22 @@ as explained in C5.1); the two names denote the same target.
   the Cartier dual of the pullback along `Spec R′ ⟶ Spec R` is the pullback of the Cartier dual).
   These are affine statements; their globalization to an arbitrary base scheme is ModularCurves
   §0B's construction, and to an algebraic-space base it is part of C3.2d.5.
+- Covers, Hurewicz and group cohomology, used by C6.7: `IsCoveringMap.homotopyGroupMulEquiv` in
+  `TauCeti.Topology.Homotopy.HomotopyGroup.Covering` (a covering map is an isomorphism on `π_n` for
+  `n ≥ 2`); `HomotopyGroup.bijective_hurewicz` in `TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute`
+  and `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` in
+  `TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Basic` (the absolute Hurewicz theorem for spaces in
+  `Type`, and its degree-one form `π₁ᵃᵇ ≅ H₁` for path-connected spaces);
+  `TauCeti.projective_singularChainsRep_X` in `TauCeti.AlgebraicTopology.Singular.ModuleChains.Resolution`
+  (the singular chains of a space with a free action of a group `G` by homeomorphisms are
+  projective representations of `G`); `TauCeti.UniversalCover.associatedLocalSystemMonodromyIso` in
+  `TauCeti.AlgebraicTopology.LocalCoefficient.UniversalCover` (on a path-connected, locally
+  path-connected, semilocally simply connected space, a local system is the one associated with its
+  monodromy representation through the universal cover); and
+  `IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj` in
+  `TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.GroupCohomology` (for the quotient covering of
+  an action of `G` and a representation `M` of `G`, the direct cochains of the base with values in the
+  associated local system are `Hom_G` from the singular chains of the cover to `M`).
 
 ### From TauCetiRoadmap roadmaps
 
@@ -5375,6 +5555,9 @@ as explained in C5.1); the two names denote the same target.
   polynomial-sign, cell decomposition and projection theory; **AlgebraicTopology** supplies
   simplicial/CW topology and ordinary constant singular coefficients. C6.0 adds triangulation;
   C6.1 adds local and stratified cochains on these existing foundations.
+- **UniversalCovers Stage 3, item 10, and AlgebraicTopology §8.3.** C6.7 uses the first (a covering
+  map is an isomorphism on `π_n` for `n ≥ 2`) and the absolute Hurewicz theorem of the second to see
+  that the universal cover of a connected aspherical manifold has vanishing reduced homology.
 
 ## References
 
@@ -5430,7 +5613,7 @@ as explained in C5.1); the two names denote the same target.
   IHÉS 35 (1968), 107–126 (<https://www.numdam.org/item/PMIHES_1968__35__107_0.pdf>).
 - P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), 5–57
   (<https://www.numdam.org/item/PMIHES_1971__40__5_0.pdf>); (3.1.2), (3.1.9) and (3.2.1),
-  pp. 31–35.
+  pp. 31–35. C5.8 cites (3.1.5.2), p. 32, and (3.1.11), p. 34.
 - P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163,
   Springer 1970 (<https://publications.ias.edu/sites/default/files/Number9.pdf>), with the author's
   1971 erratum (<https://publications.ias.edu/sites/default/files/Erratum%20to%20SLN%20163.pdf>).
@@ -5464,3 +5647,6 @@ as explained in C5.1); the two names denote the same target.
   varieties*, Ann. of Math. 186 (2017); arXiv:1511.02418v1.
 - TauCetiRoadmap: every supplier roadmap named in *Exact supplier contracts*, at the sections
   and targets cited there.
+- V. V. Batyrev and D. A. Cox, *On the Hodge structure of projective hypersurfaces in toric
+  varieties*, arXiv:alg-geom/9306011v1 (1993) (<https://arxiv.org/abs/alg-geom/9306011v1>); cited
+  as BC by theorem and page.

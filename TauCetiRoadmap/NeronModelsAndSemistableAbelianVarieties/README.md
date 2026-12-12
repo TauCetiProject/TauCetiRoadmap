@@ -2152,21 +2152,21 @@ changes the rational value by an integer), `zero_left`, `zero_right`, `functoria
 (`⟨f_* a, b⟩_B = ⟨a, (f^∨)_* b⟩_A`) and `good` (good reduction has the zero pairing on zero
 groups). Perfectness beyond the semistable case is not asserted. At the lattice level construct `LatticePairing.discriminantPairing` for finite free
 `ℤ`-modules `X,Y`, an integral pairing `u : Y →ₗ[ℤ] X →ₗ[ℤ] ℤ`, an injective adjoint
-`u♯` and finite cokernel. Its intended signature is
+`u♯` and finite cokernel. Its signature is
 `componentGroup u →+ (componentGroup u.flip →+ AddCircle (1 : ℚ))`, where the second
-cokernel uses the transpose and no symmetry of `u` is assumed. This construction and
-its comparison are README targets. Its defining evaluation theorem is
+cokernel uses the transpose and no symmetry of `u` is assumed. Its comparison is a
+README target. Its defining evaluation theorem is
 `discriminantPairing_mk`: if `u♯ y = m a` with `m ≠ 0`, the value on the specified functional
 classes `[a], [b]` is `b(y)/m` modulo `ℤ`. The rank-one classes `rankOneClass n r` and
 `rankOneDualClass n s` are the classes of the functionals `x ↦ r x` and `y ↦ s y`; their API gives zero
 at representative zero, equality after adding `n`, and nonvanishing of the class of
 `1` for `n > 1`, using Mathlib's quotient operations. In particular,
-`discriminantPairing_rankOne` gives `rs/n` for `n > 0`;
-`discriminantPairing_zero_left` and `zero_right` state vanishing on either zero class.
-`LatticePairing.exists_discriminantPairing` states existence of the biadditive pairing with
-this evaluation formula and bijective adjoint maps in both directions.
-`LatticePairing.discriminantPairing_perfect` states perfectness of the chosen pairing.
+`discriminantPairing_rankOne` gives `rs/n` for `n > 0`. The pairing vanishes on either
+zero class, both of its adjoints being additive. The biadditive pairing with this evaluation
+formula exists, and its adjoint maps in both directions are bijective: the pairing is perfect.
 These statements use the same injectivity and finite-cokernel hypotheses. *Needs:* 4.3, 4.5.
+
+*In Tau Ceti:* `TauCeti.LatticePairing.discriminantPairing`, `TauCeti.LatticePairing.discriminantPairing_mk`, `TauCeti.LatticePairing.bijective_discriminantPairing`, `TauCeti.LatticePairing.bijective_discriminantPairing_flip` (perfectness, for reflexive `X` and `Y`, which finite free modules are), `TauCeti.LatticePairing.discriminantPairing_rankOne`, `TauCeti.LatticePairing.rankOneClass`, `TauCeti.LatticePairing.rankOneDualClass`, `TauCeti.LatticePairing.rankOneClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneClass_eq_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_zero_iff`, `TauCeti.LatticePairing.rankOneDualClass_eq_iff`.
 
 The sign is fixed by Werner’s comparison, not by Theorem 11.5 alone. In Werner’s
 notation, the positive valuation form gives a Yoneda class map `σ`, and the connecting
@@ -2507,6 +2507,33 @@ these general targets. SerreWeightAndLevelOptimisation §§2.6–2.10 consumes t
 and two-place interfaces (4.14 and 6.0a). These are downstream realizations and applications; this
 roadmap takes none of them as a prerequisite.
 
+### 4.15 Perfectness of Grothendieck's pairing over a finite residue field
+
+Let `R` be a complete discrete valuation ring with fraction field `K` and finite residue field
+`k`, `A` an abelian variety over `K` with dual abelian variety `A^∨`, and `Φ_A`, `Φ_{A^∨}` the
+component groups of their Néron models (2.2). Prove that Grothendieck's pairing of 4.6 on the
+geometric component groups, `Φ_A(k̄) × Φ_{A^∨}(k̄) → ℚ/ℤ`, is perfect, with no semistability
+hypothesis: its adjoint maps `Φ_A(k̄) → Hom(Φ_{A^∨}(k̄), ℚ/ℤ)` and
+`Φ_{A^∨}(k̄) → Hom(Φ_A(k̄), ℚ/ℤ)` are isomorphisms. By the Galois equivariance of 4.6 the first
+is then an isomorphism of `Gal(k̄/k)`-modules, `σ` acting on a homomorphism `f` by
+`(σf)(x) = f(σ⁻¹x)`, and `#Φ_A(k̄) = #Φ_{A^∨}(k̄)`. For semistable `A` this is the perfectness
+proved in 4.6; for general `A` the statement is taken from the literature and is not derived in
+this section (Lorenzini, *Torsion and Tamagawa numbers*, the paragraph before Proposition 4.3,
+p. 2032, where it is credited to McCallum). For complete `R` with finite residue field this
+section thus drops the semistability hypothesis that the introduction to this layer places on
+its pairing statements and 4.6 on perfectness. *Needs:* 2.2, 4.6.
+
+**Checks.**
+
+- For `p ≥ 5` the curve `y² = x³ + p²` over `ℚ_p` has additive reduction of Kodaira type IV
+  (`v_p(Δ) = 4`), so `Φ_E(k̄) = ℤ/3`. With `E = E^∨` through the principal polarisation, the
+  statement says that the pairing is `(a, b) ↦ ±ab/3`; the zero pairing, which nothing in 4.6
+  rules out for this curve, fails it.
+- Perfectness concerns the geometric groups only. For non-split multiplicative reduction of type
+  `I₄`, Frobenius acts on `Φ_E(k̄) = ℤ/4` by `a ↦ −a`, so `Φ_E(k) = {0, 2}`, and the pairing
+  `(a, b) ↦ ab/4` takes the value `4/4 ≡ 0` at `(2, 2)`: its restriction to `Φ_E(k) × Φ_E(k)`
+  is zero. A variant asking for perfectness on rational component groups is false here.
+
 ### Examples
 
 - For a regular model with special fibre two rational curves meeting in two points: toric rank
@@ -2709,11 +2736,11 @@ both sides.
 
 ### 5.3 Period rings and the `p`-adic comparison at the residue prime
 
-Let `K` be a finite extension of `ℚ_p`, and `K₀` its maximal unramified subfield.
-Use PadicPeriodRings §§4.1–4.3's topological period carriers, invariant functors,
+Let `K` be a p-adic field in the sense of PadicPeriodRings and `K₀=W(k)[1/p]`, with `k` its perfect residue field.
+Use PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's topological period carriers, invariant functors,
 crystalline/semistable/de Rham predicates and canonical comparison maps.
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0's
-`finiteKPeriodComparison` identifies the finite-`K` crystalline/de Rham structures with
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 and R07.3.0’s
+`periodComparison` identifies the crystalline/de Rham structures with
 these same carriers, maps and predicates. Choose the logarithm branch in the shared
 `B_st → B_dR`; normalize monodromy by `ord_K(π) = 1`, so `N_K = e_K N_p` for
 `e_K = ord_K(p)` (Fontaine, Exposé III, §5.2.1, p. 158). Write `N = N_K` over `K`.
@@ -2722,7 +2749,7 @@ The filtration-index convention is `ℚ_p(1)` of weight `−1` and filtration ju
 R07.P7.1–R07.P7.5's labelled Sen weights use the opposite numeric sign, giving `+1` on
 `ℚ_p(1)`. Dualising negates either label.
 
-Import NoncommutativeAndEquivariantIwasawa §F.6's generic period-realization prefix
+Import NoncommutativeAndEquivariantIwasawa §F.6.4's generic period-realization prefix
 for finite-dimensional continuous `E`-representations `V` of `G_K`, finite `E/ℚ_p`,
 every prime `p`, and a finite Galois semistabilizing extension `F/K`. It supplies the
 actual invariant modules `D_st^F(V)`, their algebraic-unramified direct limit `D_pst(V)`,
@@ -2731,18 +2758,17 @@ nilpotent `N_p`, the admissible tensor/dual isomorphisms and filtered de Rham de
 extension and effective descent retain the coefficient action, scalar components,
 Frobenius, filtration and logarithm branch, and compose in towers.
 
-**Period-to-Weil–Deligne adapter.** Define `PadicWeilDeligneRealization` on this full
-domain as §F.6's realization followed by the transport `(r,N_p) ↦ (r,e_K N_p)`.
+**Period-to-Weil–Deligne adapter.** For finite residue field define `PadicWeilDeligneRealization` as §F.6.4’s realization followed by the transport `(r,N_p) ↦ (r,e_K N_p)`.
 The underlying Weil action and maps are those of the supplied functor; the output
 operator is `N_K = e_K N_p`. The additional comparisons are as follows.
 
 - Identify the supplied admissible invariant modules with the corresponding
   `FilteredPhiNModuleDD` objects, preserving `φ`, `N_p`, filtration, coefficient and
   semilinear descent actions. The tensor ordering agrees through tensor symmetry and
-  `finiteKPeriodComparison`; that comparison also identifies the crystalline/de Rham
+  `periodComparison`; that comparison also identifies the crystalline/de Rham
   predicates and canonical maps used by `RaynaudPeriodComparison` and `PadicComparison`.
-  Use PadicPeriodRings §4.3's semistable predicate. Prove that this identification
-  respects §F.6's supplied tensor, dual, twist and filtered descent maps.
+  Use PadicPeriodRings §7.3's semistable predicate. Prove that this identification
+  respects §F.6.4’s supplied tensor, dual, twist and filtered descent maps.
 - Identify the output with `FilteredPhiNModuleDD.weilDeligne` on those period modules,
   followed by the same transport of `N_p` to `N_K`. R07.4.27 states its interface for
   odd `p`; establish this identification on admissible period modules also at `p = 2`,
@@ -2751,12 +2777,12 @@ operator is `N_K = e_K N_p`. The additional comparisons are as follows.
   both recipes have `r(g) = g_D ∘ φ^{−a_K(g)}`, where
   `a_K(g) = [k_K:𝔽_p] α_K(g)` and `α_K(Φ_K) = 1` for arithmetic Frobenius.
   The comparison is the identity on the actual period-module component and uses
-  §F.6's coefficient extension and descent maps. Compare the resulting `(V,r,N_K)`
+  §F.6.4’s coefficient extension and descent maps. Compare the resulting `(V,r,N_K)`
   fields with ArithmeticGaloisRepresentations §2.4 and
   SmoothRepresentationsOfLocalGroups SR.5.2 before and after Frobenius semisimplification.
   The transported relation is `r(g) N_K r(g)⁻¹ = p^{a_K(g)} N_K`, giving the factor
   `q_K⁻¹` at geometric Frobenius.
-- Derive `restrict` from §F.6's restriction comparison and the normalization transport:
+- Derive `restrict` from §F.6.4’s restriction comparison and the normalization transport:
   for finite `L/K` it identifies the output for `V|G_L` with
   `(r|W_L, e(L/K) N_K)` on the common parameter field, since
   `e_L = e(L/K)e_K` and the supplied `N_p` is unchanged. Naturality, tensor/dual
@@ -2771,8 +2797,8 @@ pp. 167–170; Exposé VIII, §§1.3.5–1.3.7, pp. 329–330, §§2.3.2–2.3.7
 The semilinear cancellation formula is the one in
 FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4.27 (Savitt 2005, §2.2, Definition 2.7,
 p. 6); its use on actual period modules here covers finite `K/ℚ_p` and all primes.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 (generic period-realization prefix);
-PadicPeriodRings §§4.1–4.3;
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.4 (generic period-realization prefix);
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27;
 ArithmeticGaloisRepresentations §§2.4–2.5 (arithmetic adapters and local factors);
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`,
@@ -2799,7 +2825,7 @@ SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`,
   `φ⁻²` fails scalar linearity on `K₀`. The parameter still has rank `dim_E V`
   after selecting a scalar factor, rather than multiplying its rank by `[K₀:ℚ_p]`.
 
-**Full filtered Raynaud realization.** For semistable `A/K`, construct
+**Full filtered Raynaud realization.** For finite `K/ℚ_p` and semistable `A/K`, construct
 `RaynaudFilteredRealization` of the full `1`-motive `[Y → G]` from 3.14, independently of
 the tensor-invariant period functors. Start with split torus and lattice, then descend through
 a finite unramified splitting extension. Its cohomological carrier `H_Ray` is a `K₀`-vector
@@ -2885,7 +2911,7 @@ degree-one abelian/Raynaud targets here.
 - For dimension zero every term and map is zero; for a nonsplit torus the unramified
   descent retains its character action and the resulting Frobenius eigenvalues.
 
-**Geometric period comparison.** Construct `RaynaudPeriodComparison`: the geometric
+**Geometric period comparison.** For finite `K/ℚ_p` construct `RaynaudPeriodComparison`: the geometric
 period-integration pairing
 `T_p(A) × H¹_dR(A/K) → B_dR^+` induces a natural `G_K`-equivariant isomorphism
 `B_dR ⊗_K H¹_dR(A/K) ≅ B_dR ⊗_{ℚ_p} H¹_ét(A_K̄,ℚ_p)` and restricts to
@@ -2907,9 +2933,9 @@ rather than dimension equalities. Prove naturality under finite extensions with
 `N = e N_p` and the corresponding logarithm branch, and descend the split comparison
 and admissibility through a finite unramified splitting extension as in Fontaine Exposé
 III §1.8.6, p. 135. *Needs:* `RaynaudFilteredRealization`; the shared period core and
-PadicPeriodRings §§4.1–4.3's `B_st`, `D_st`, predicates and canonical comparison maps;
-FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0's `finiteKPeriodComparison`;
-NoncommutativeAndEquivariantIwasawa §F.6's admissible tensor/dual and filtered descent
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4's `B_st`, `D_st`, predicates and canonical comparison maps;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3.0's `periodComparison`;
+NoncommutativeAndEquivariantIwasawa §F.6.4's admissible tensor/dual and filtered descent
 comparisons, transported through `PadicWeilDeligneRealization`;
 3.14's torsion and duality.
 
@@ -2928,9 +2954,10 @@ comparisons, transported through `PadicWeilDeligneRealization`;
 
 Construct `RaynaudFilteredRealization` and `RaynaudPeriodComparison` before
 `PadicComparison`; 6.10's trace and compatible-system exports and
-SelmerIwasawaCohomology §4.26 then consume that comparison. Potential semistability from
-3.10, the comparison over a semistable extension and §F.6's supplied de Rham descent give
-`AbelianVariety.deRham` for every `A`. Prove `PadicComparison`: if `A` has good reduction then `V_p(A)` is crystalline, and if `A` has
+SelmerIwasawaCohomology §4.26 then consume that comparison. For finite `K/ℚ_p`, potential semistability from
+3.10, the comparison over a semistable extension and §F.6.4’s supplied de Rham descent give
+`AbelianVariety.deRham` for every `A/K` on this domain. Prove `PadicComparison`: over a general p-adic
+field, good reduction implies that `V_p(A)` is crystalline. For finite `K/ℚ_p`, if `A` has
 semistable reduction then `V_p(A)` is semistable, with
 `D_st(V_p(A)) ≅ RaynaudFilteredRealization(A)^*` as filtered `(φ,N)` modules.
 This is the homological dual of the full cohomological realization of `[Y → G]` in
@@ -2959,9 +2986,9 @@ For the good abelian quotient `B`, retain the crystalline/de Rham bridge constru
 `RaynaudPeriodComparison`, including for ramified `K` and `p = 2`.
 *Needs:* 1.8, 1.10, 3.1, 3.10, 3.13, 3.14;
 `RaynaudFilteredRealization`, `RaynaudPeriodComparison`;
-PadicPeriodRings §§4.1–4.3 (period carriers, invariant functors and predicates);
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period carriers, invariant functors and predicates);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0;
-NoncommutativeAndEquivariantIwasawa §F.6 (admissible period-module comparisons and descent);
+NoncommutativeAndEquivariantIwasawa §F.6.4 (admissible period-module comparisons and descent);
 `PadicWeilDeligneRealization` (normalization and filtered-module identification);
 AbelianSchemesAndArithmeticModuli A4.2–A4.3;
 CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
@@ -3322,7 +3349,7 @@ under the hypothesis; by the perfect pairing of 4.6 one may use `#Φ_A(k̄)` in 
 Layers 1, 3 and 4; ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
 §6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**;
 `AbelianSchemesAndArithmeticModuli:A3`, `A4.3`; EllipticCurves Layer 4;
-PadicPeriodRings §§4.1–4.3 (period rings, functors and predicates),
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (period rings, functors and predicates),
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a, R07.3.0 and R07.4.27,
 CrystallineCohomology CR.2.1, CR.2.3, CR.3.4 and
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`, for 5.3.
@@ -4118,6 +4145,9 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
   connected Néron torsors and localization (6.4b), isogenies and component defects (6.4c) and
   exact cotangents of semistable quotients (6.4d). Its Eisenstein-specific kernels, component maps,
   integral modular differential comparison and formal-immersion theorem remain with the consumer.
+- **LogicAndDefinabilityInNumberTheory** (Néron point counts of dual abelian varieties, its
+  §2.10): isogeny functoriality 2.5, the component pairing 4.6 and its perfectness over a finite
+  residue field 4.15.
 
 ## Provenance
 
@@ -4355,10 +4385,10 @@ It leaves to other roadmaps, and consumes from them:
   comparison to global decomposition groups. Sections G.1–G.3 supply scheme compactifications,
   Nagata existence and common refinements (`Compactification`, `nagataCompactification`,
   `compactificationCommonRefinement`) for separated finite-type morphisms over qcqs bases.
-- **PadicPeriodRings**, §§1–2 and 4.1–4.3: completed algebraic closure with Galois action,
+- **PadicPeriodRings**, §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: completed algebraic closure with Galois action,
   Tate fixed points/twists, topological `B_cris`, `B_dR`, `B_st`, their invariant functors,
   canonical comparison maps, regularity and crystalline/semistable/de Rham predicates.
-- **NoncommutativeAndEquivariantIwasawa**, §F.6, generic period-realization prefix:
+- **NoncommutativeAndEquivariantIwasawa**, §F.6.4, generic period-realization prefix:
   the potentially semistable period functor and Weil–Deligne realization on actual
   `B_st` invariants, for all finite `K/ℚ_p`, finite coefficient fields and every prime.
   It supplies nilpotent `N_p`, admissible tensor/dual comparisons, filtered de Rham
@@ -4366,7 +4396,7 @@ It leaves to other roadmaps, and consumes from them:
   Section 5.3 here transports its output by `N_K = e_K N_p` and compares it with the
   filtered-module realization and the geometric Raynaud and abelian realizations.
 - **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, §§R07.P2–R07.P5a and R07.3.0:
-  finite-`K` crystalline/de Rham structures and `finiteKPeriodComparison` with those
+  crystalline/de Rham structures and `periodComparison` with those
   foundational carriers, maps and predicates; §R07.4.27:
   `FilteredPhiNModuleDD` and `FilteredPhiNModuleDD.weilDeligne`, the arithmetic-normalized
   filtered-module construction with semilinear descent. Sections R07.P7.1–R07.P7.5 supply
@@ -4374,7 +4404,7 @@ It leaves to other roadmaps, and consumes from them:
   (`schematicClosure_flat`) is the flat schematic closure of a generic subgroup over a Dedekind
   base, whose argument 1.9a reuses for closed subschemes of an abelian scheme.
   Section 5.3 here owns `PadicWeilDeligneRealization`, the normalization transport of
-  NoncommutativeAndEquivariantIwasawa §F.6's generic realization and its identification
+  NoncommutativeAndEquivariantIwasawa §F.6.4's generic realization and its identification
   with this filtered-module construction, including at `p = 2`, and the geometric
   Raynaud realization and abelian-variety period comparison.
 - **InverseGaloisAndArithmeticFundamentalGroups**, §§IG.2.4, IG.2.6, IG.2.8: Hilbertian fields,
@@ -4528,7 +4558,7 @@ The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
 `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
-`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny.lean`, is the predicate that the underlying
+`TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
 and 5.2 states `GoodIsogeny` for it.
 The model uniqueness and flat generic-fibre extensionality suppliers are in
@@ -4598,7 +4628,7 @@ a discrete valuation ring. All over an arbitrary discrete valuation ring unless 
 
 Layer 8's low-degree cup uses
 `TauCeti.ContCohomology.explicitCup11 : H1 G M →+ H1 G N →+ H2 G P` in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product.lean`.
+`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Product/Basic.lean`.
 The input is a `G`-equivariant biadditive coefficient pairing `M →+ N →+ P`, with
 discrete coefficients in the Galois application. Section 4.12 uses it with the
 Weil pairing on `J[2]` and the class of `W[2]`; the target is the comparison with
@@ -4740,18 +4770,18 @@ These are mathematical dependency targets. Only the declarations in the Mathlib 
 Tau Ceti contracts above are asserted to exist at the pins; a carrier required from
 another roadmap is specified in this README and is not a Lean import or declaration.
 
-PadicPeriodRings §§1–2 and 4.1–4.3 supplies the completed algebraic closure, continuous
+PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supplies the completed algebraic closure, continuous
 Galois action, topological period carriers, invariant functors, canonical comparison maps,
 fixed fields, regularity and admissibility predicates. Here `B_cris`, `B_dR`, `B_st`,
 `D_cris`, `D_dR` and `D_st` denote those carriers and functors. Consume
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5a and R07.3.0's
-`finiteKPeriodComparison` to identify the finite-`K` crystalline/de Rham carriers, maps
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 and R07.3.0’s
+`periodComparison` to identify the crystalline/de Rham carriers, maps
 and predicates with these foundational ones, preserving topology, Frobenius, filtration,
 variance and logarithmic embedding. Its §§R07.P7.1–R07.P7.5 supplies the finite-coefficient
 period and Sen interfaces. Its §R07.4.27 supplies `FilteredPhiNModuleDD.weilDeligne`, and
 its §R07.1.20 `schematicClosure_flat` the flatness of the schematic closure of a generic
 subgroup over a Dedekind base, the argument 1.9a restates for closed subschemes.
-NoncommutativeAndEquivariantIwasawa §F.6's generic period-realization prefix supplies
+NoncommutativeAndEquivariantIwasawa §F.6.4's generic period-realization prefix supplies
 `D_pst` and the all-prime potentially semistable Weil–Deligne functor with `N_p`,
 admissible tensor/dual isomorphisms, filtered de Rham Galois descent, nilpotence,
 extension comparisons and coefficient descent. Section 5.3's `PadicWeilDeligneRealization`
@@ -4874,6 +4904,9 @@ formulas are consumed from FreeGroupsAndLimitGroups §2.2a.
 - A. Werner, *On Grothendieck’s pairing of component groups in the semistable reduction case*,
   J. reine angew. Math. 486 (1997), 205–215: §§3–5, pp. 209–214, Proposition 5.1,
   pp. 213–214; [public scan](https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0486/LOG_0012.pdf).
+- D. Lorenzini, *Torsion and Tamagawa numbers*, Annales de l'Institut Fourier 61 (2011),
+  1995–2037; [public text](https://aif.centre-mersenne.org/item/10.5802/aif.2664.pdf): the
+  paragraph before Proposition 4.3, p. 2032, for 4.15.
 - X. Yuan and S.-W. Zhang, *On the averaged Colmez conjecture*, Annals of Mathematics 187
   (2018), 533–638: §1.1 (p. 534), §2.3 (pp. 549–550); and their Erratum, Annals of Mathematics
   198 (2023), 867–878 (author version of 18 December 2022, pp. 1–2).

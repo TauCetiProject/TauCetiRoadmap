@@ -3,8 +3,9 @@ module
 public import Mathlib
 public import TauCeti.MeasureTheory.Integral.SchurTest
 public import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
-public import TauCeti.Analysis.SpecialFunctions.Beta
+public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 public import TauCeti.Analysis.ODE.Gronwall
+public import TauCeti.Analysis.ODE.Gronwall.Integrable
 
 /-!
 # Hardy, Hilbert and Carleman inequalities: target signatures
