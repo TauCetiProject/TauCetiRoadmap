@@ -740,7 +740,7 @@ losses.
 - `TauCeti/Analysis/Convex/Strong.lean`: `StrongConvexOn.add_add_le_of_hasFDerivWithinAt` (if
   `f` is `m`-strongly convex on `s`, `x, y ∈ s` and `f` has derivative `f'` within `s` at `x`,
   then `f x + f' (y − x) + (m / 2) ‖y − x‖² ≤ f y`).
-- `TauCeti/Analysis/Convex/Subdifferential.lean`: `TauCeti.subdifferential`,
+- `TauCeti/Analysis/Convex/Subdifferential/Basic.lean`: `TauCeti.subdifferential`,
   `TauCeti.mem_subdifferential_ite_iff` (for `x ∈ Ω`, a subgradient at `x` of `u` extended by
   `⊤` off `Ω` is a `y` with `u x + B (x' − x) y ≤ u x'` for all `x' ∈ Ω`), used in the
   Conventions only.

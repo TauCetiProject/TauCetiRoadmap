@@ -61,7 +61,7 @@ B7 is the local theory: the Banach–Mazur distance, finite representability and
 reflexivity, John's theorem and its projection constants, and Dvoretzky's theorem. B2 and B3 need
 B1, and B4 and B5 need B1–B3. B6 needs B5, and B7 needs B1, B4 and B6. B4.0 also uses the signed
 Riesz–Markov–Kakutani representation of §5.4 and the local reflexivity of §7.1, both realised in
-Tau Ceti and neither depending on B4; the trace duality of §7.1 in turn uses B4.0.
+Tau Ceti and neither depending on B4; the trace duality of §7.4 in turn uses B4.0.
 
 ## Conventions
 
@@ -1875,7 +1875,7 @@ roadmap: B1 (weak-star topology) and B5 (§§5.6, 5.8).
 
 ## B7. Local theory and Euclidean sections
 
-### 7.1 The Banach–Mazur distance, finite representability, local reflexivity and trace duality
+### 7.1 The Banach–Mazur distance, finite representability and local reflexivity
 
 Define the Banach–Mazur distance between finite-dimensional normed `𝕜`-spaces of equal dimension
 as `d(E, F) = inf ‖T‖ ‖T⁻¹‖` over `𝕜`-linear isomorphisms `T : E → F`. Prove symmetry, the
@@ -1906,33 +1906,7 @@ Conversely, derive the two-sided statement from the distortion form by adjoining
 `J_E x₀` to `V`, so that both `T` and its inverse on its range have norm at least one, and treat
 the zero space separately; this compares existence statements with changed data and tolerance.
 
-Prove trace duality for every real or complex Banach space `E` that is reflexive or has the metric
-approximation property: for every `u` in the completed `E* ⊗̂π E`, `‖u‖π` equals the supremum of
-`|⟨u, S⟩|` over `S` in the unit ball of `L(E)`. The supremum never exceeds `‖u‖π`; since the dual of
-`E* ⊗̂π E` is `L(E, E**)`, the reverse inequality is the statement that `J_E ∘ S`, `S` in the unit
-ball of `L(E)`, norms `E* ⊗̂π E`. For reflexive `E` every `T ∈ L(E, E**)` is `J_E ∘ (J_E⁻¹ ∘ T)`, so
-the supremum is attained in `L(E)`. For `E` with the metric approximation property, B4.0's metric
-criterion, proved there from the local reflexivity above, gives the stronger equality with the
-supremum over finite-rank `S` of norm at most `1`, that is `‖Θ_E u‖ = ‖u‖π` (Daws, Theorem 2.3.14,
-pp. 43–44). No form without these hypotheses is claimed: the route applies local reflexivity to the
-finite-dimensional range of `T ∘ F` and so needs the finite-rank contractions `F` of the metric
-approximation property, which reflexivity makes unnecessary. The direction from the metric
-approximation property to `‖Θ_E u‖ = ‖u‖π` in B4.0's metric criterion holds for every `E`, and B4.0
-proves it from the local reflexivity above.
-
-**Checks.**
-- For reflexive `E` the supremum over the unit ball of `L(E)` is the supremum over the unit ball
-  of `L(E, E**)`, since `J_E` is onto.
-- For `E = 𝕜`, `‖u‖π = |u|` and the supremum over `|S| ≤ 1` of `|u S|` is `|u|`.
-- For a rank-one `u = f ⊗ x` both sides are `‖f‖ ‖x‖`: take `S = φ(·) z` with `φ(x) = ‖x‖`,
-  `‖φ‖ = 1`, `‖z‖ ≤ 1` and `|f(z)| > ‖f‖ − ε`, in every Banach space.
-- The supremum over all of the unit ball of `L(E)` and the supremum over its finite-rank part
-  differ in general: Enflo's reflexive space of B4.0 fails the metric approximation property, so
-  B4.0's criterion gives some `u` with `‖Θ_E u‖ < ‖u‖π`, while reflexivity gives the full
-  supremum `‖u‖π`.
-
-*Needs:* §4.3 (completed projective tensors and their series representations); B4.0 (`Θ_E` and
-the metric criterion); Daws §2.3.
+*Needs:* B1 (the bidual and `J_E`); Mathlib Hahn–Banach, finite-dimensional normed spaces.
 
 ### 7.2 John's theorem and projection constants
 
@@ -2065,6 +2039,36 @@ qualitative theorem. For a requested `ε > 0`, use `η = min(ε/4, 1/4)` and the
 on the orthogonal group, `EuclideanSpace`; §7.1 (finite representability), §7.2 (John's
 position), B6.Cotype2 (Gaussian model).
 
+### 7.4 Trace duality
+
+Prove trace duality for every real or complex Banach space `E` that is reflexive or has the metric
+approximation property: for every `u` in the completed `E* ⊗̂π E`, `‖u‖π` equals the supremum of
+`|⟨u, S⟩|` over `S` in the unit ball of `L(E)`. The supremum never exceeds `‖u‖π`; since the dual of
+`E* ⊗̂π E` is `L(E, E**)`, the reverse inequality is the statement that `J_E ∘ S`, `S` in the unit
+ball of `L(E)`, norms `E* ⊗̂π E`. For reflexive `E` every `T ∈ L(E, E**)` is `J_E ∘ (J_E⁻¹ ∘ T)`, so
+the supremum is attained in `L(E)`. For `E` with the metric approximation property, B4.0's metric
+criterion, proved there from the local reflexivity of §7.1, gives the stronger equality with the
+supremum over finite-rank `S` of norm at most `1`, that is `‖Θ_E u‖ = ‖u‖π` (Daws, Theorem 2.3.14,
+pp. 43–44). No form without these hypotheses is claimed: the route applies local reflexivity to the
+finite-dimensional range of `T ∘ F` and so needs the finite-rank contractions `F` of the metric
+approximation property, which reflexivity makes unnecessary. The direction from the metric
+approximation property to `‖Θ_E u‖ = ‖u‖π` in B4.0's metric criterion holds for every `E`, and B4.0
+proves it from the local reflexivity of §7.1.
+
+**Checks.**
+- For reflexive `E` the supremum over the unit ball of `L(E)` is the supremum over the unit ball
+  of `L(E, E**)`, since `J_E` is onto.
+- For `E = 𝕜`, `‖u‖π = |u|` and the supremum over `|S| ≤ 1` of `|u S|` is `|u|`.
+- For a rank-one `u = f ⊗ x` both sides are `‖f‖ ‖x‖`: take `S = φ(·) z` with `φ(x) = ‖x‖`,
+  `‖φ‖ = 1`, `‖z‖ ≤ 1` and `|f(z)| > ‖f‖ − ε`, in every Banach space.
+- The supremum over all of the unit ball of `L(E)` and the supremum over its finite-rank part
+  differ in general: Enflo's reflexive space of B4.0 fails the metric approximation property, so
+  B4.0's criterion gives some `u` with `‖Θ_E u‖ < ‖u‖π`, while reflexivity gives the full
+  supremum `‖u‖π`.
+
+*Needs:* §4.3 (completed projective tensors and their series representations); B4.0 (`Θ_E` and
+the metric criterion); §7.1 (local reflexivity); Daws §2.3.
+
 ### Examples
 
 The Banach–Mazur distance `d(ℓ₁ⁿ, ℓ₂ⁿ) = √n`; the cube, the cross-polytope and the interval for
@@ -2074,7 +2078,7 @@ duality; `k = 1` for Dvoretzky.
 ### Dependencies
 
 Mathlib: convex bodies, Lebesgue and spherical measure, Gaussian measures, Hahn–Banach, normed
-quotients. Within the roadmap: B1, §4.3 and B4.0 (for §7.1), B6.Cotype2 (Gaussian model).
+quotients. Within the roadmap: B1, §4.3 and B4.0 (for §7.4), B6.Cotype2 (Gaussian model).
 
 ## Downstream consumers
 

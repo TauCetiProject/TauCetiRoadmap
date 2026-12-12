@@ -12,7 +12,7 @@ The roadmap has one layer, numbered 6 after the layer of PhiGammaModulesAndIwasa
 
 The setting of 6.4 is fixed throughout: `p` is an odd prime; `F/ℚ_p` is finite unramified of degree `n` with residue field `k_F`; `E/ℚ_p` is finite with valuation ring `O_E`, uniformizer `λ` and residue field `k`, and contains the images of the embeddings of `F(ζ_p)`; the embeddings `emb_i : F → E` are indexed by `i ∈ ℤ/n` with `emb_{i+1}∘σ = emb_i` for the arithmetic Frobenius `σ`, and `e_i` is the idempotent of `O_E⊗_{ℤ_p}W(k_F)[[π]] = ∏_{i∈ℤ/n} O_E[[π]]` of the factor of `emb_i`. For a de Rham `E`-representation `V`, `HT_i(V)` is the multiset of Hodge–Tate weights at `emb_{i−1}` (the labelled multiset of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 at `emb_{i−1}`, negated: there `χ_p` has weight `+1`), and `ℚ_p(1)` has weight `−1`. `Γ_F^{tor}` is the torsion subgroup of `Γ_F ≅ ℤ_p^×`, cyclic of order `p − 1`; `γ ∈ Γ_F` is the element with `χ(γ) = 1 + p`; `π₀ = Σ_{δ∈Γ_F^{tor}} δ(π)`, and `X ∈ k[[π]]` is its reduction. Lattice families, their height and `Γ` conditions, the operator `∇ = X^{−1}(γ − 1)` and the Sen multiplicities `sen(N_i)` are defined in 6.6, with `σ_i = ⌊Σ_{j≥0} h_{i+j+1}/p^{j+1}⌋` (indices modulo `n`).
 
-Notation and conventions not restated here are those of [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): its Conventions (the coordinate `π` with `φ(π) = (1+π)^p − 1` and `γ(π) = (1+π)^{χ(γ)} − 1`, the signed Herr complex, the Hodge–Tate convention), the integral étale realization `T ↦ D(T)` over `O_E⊗A_F` (PhiGammaModulesAndIwasawaCohomology §1.0), and the Wach modules `N(V)` over `E⊗B_F^+` and lattices `N(T) = N(V) ∩ D(T)` over `O_E⊗A_F^+` (PhiGammaModulesAndIwasawaCohomology §6.0), with `q = φ(π)/π`. Crystalline and de Rham representations, `D_cris` and `D_dR` are those of PadicPeriodRings §§4.1–4.2.
+Notation and conventions not restated here are those of [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): its Conventions (the coordinate `π` with `φ(π) = (1+π)^p − 1` and `γ(π) = (1+π)^{χ(γ)} − 1`, the signed Herr complex, the Hodge–Tate convention), the integral étale realization `T ↦ D(T)` over `O_E⊗A_F` (PhiGammaModulesAndIwasawaCohomology §1.0), and the Wach modules `N(V)` over `E⊗B_F^+` and lattices `N(T) = N(V) ∩ D(T)` over `O_E⊗A_F^+` (PhiGammaModulesAndIwasawaCohomology §6.0), with `q = φ(π)/π`. Crystalline and de Rham representations, `D_cris` and `D_dR` are those of PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.3.
 
 **Statements of the formal proof.** Where a target names [FormalProof], the form that proof establishes is recorded at the target: its
 hypotheses, ranges and constants are those of the proof, including restrictions that the route written here does not
@@ -170,7 +170,7 @@ for (4), [FormalProof], `Development/AbelianVarietyTheory/Definitions/NonGaloisD
 known to be crystalline, the last conclusion of (8), `N = N(T)`, follows from [FormalProof],
 `Formalism/SharpRestriction/LevelLetterCocycles/DeltaInvariantLattices.lean` (`Formalism.MainNotions.DeltaInvariantLattices.p10`).
 *Needs:* PhiGammaModulesAndIwasawaCohomology §§6.0–6.1; PhiGammaModulesAndIwasawaCohomology §1.0 (integral étale realization and its reduction); PhiGammaModulesAndIwasawaCohomology §3.4 (the
-prime-to-`p` torsion adapter); PadicHodgeTheory §1.5 (localisation maps at every level); PadicPeriodRings §§4.1–4.3.
+prime-to-`p` torsion adapter); PadicHodgeTheory §1.5 (localisation maps at every level); PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3.
 
 **API.**
 
@@ -603,7 +603,7 @@ models and the standard lattice, [FormalProof],
 `Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsIndependentAdmissibleCocyclesResidue.lean`
 (`GlobalTheory.ResidueBound.resBound_dsum`).
 *Needs:* 6.4–6.8; PhiGammaModulesAndIwasawaCohomology §§3.4, 3.6 (integral Herr comparison for
-finite `p`-primary modules); PadicPeriodRings §§4.1–4.3 (crystalline representations).
+finite `p`-primary modules); PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3 (crystalline representations).
 
 **API.**
 
@@ -829,7 +829,7 @@ For `F = ℚ_p` and `T = ℤ_p(−a)` with `a ≥ 0`, `N̄` is free on a vector 
 
 ### Dependencies
 
-PhiGammaModulesAndIwasawaCohomology §§0.1, 1.0, 2.2, 2.4, 2.5, 3.1, 3.4, 3.5, 3.6, 6.0 and 6.1; PadicPeriodRings §§4.1–4.3 for crystalline representations; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 for labelled Hodge–Tate weights; PadicHodgeTheory §1.5 for the localisation maps; PadicLocalLanglandsForGL2Qp §0.2 for crystalline characters of prescribed labelled weights; Mathlib power series, Laurent series, polynomials, generalized eigenspaces, determinants and exterior powers.
+PhiGammaModulesAndIwasawaCohomology §§0.1, 1.0, 2.2, 2.4, 2.5, 3.1, 3.4, 3.5, 3.6, 6.0 and 6.1; PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3 for crystalline representations; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1 for labelled Hodge–Tate weights; PadicHodgeTheory §1.5 for the localisation maps; PadicLocalLanglandsForGL2Qp §0.2 for crystalline characters of prescribed labelled weights; Mathlib power series, Laurent series, polynomials, generalized eigenspaces, determinants and exterior powers.
 
 ## Downstream consumers
 
@@ -841,7 +841,7 @@ This sub-roadmap of [RiemannHypothesisForDirichletLFunctions](../README.md) is i
 
 This roadmap owns, in the setting of 6.4: the reduction of Wach lattices modulo a uniformizer of the coefficients, their behaviour in exact sequences of lattices and the crystallinity criterion by heights and the `Γ` condition, their localisation at `ζ_p − 1` and at all levels, their Sen operator (also on the polar parts) and Sen weights modulo `p` (6.4, 6.5); the semilinear algebra of lattice families in étale `(φ,γ)`-modules over `k((X))`: comparison, gauge lemma, the operator `ψ` modulo `p` with its filtered surjectivity, polar counts and the counting theorem (6.6–6.8); position data and models of admissible modules, and the residual bound for admissible classes (6.9); the annihilators of the cokernel of the Wach lattices of a surjection of crystalline lattices, with the torsion bound for a truncated Herr complex (6.10); and the lattices induced by a reduced Wach lattice on rank-one subquotients of the reduction, with their carries (6.11).
 
-Not owned here. The theory these statements extend is owned by [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): Wach modules over `O_E⊗A_F^+` with their `q`-heights, trivial `Γ` action modulo `π`, filtered reduction modulo `π` and uniqueness for a crystalline representation, including Berger's existence theorem, are PhiGammaModulesAndIwasawaCohomology §6.0; their unramified base change, good bases and `ψ`-fixed vectors PhiGammaModulesAndIwasawaCohomology §§6.1–6.3; the integral étale realization and its reduction PhiGammaModulesAndIwasawaCohomology §1.0; linearized Frobenius modules PhiGammaModulesAndIwasawaCohomology §0.1; the module `ψ` PhiGammaModulesAndIwasawaCohomology §§2.2–2.5; Herr complexes and their integral comparison with Galois cohomology PhiGammaModulesAndIwasawaCohomology §§3.1, 3.4–3.6; the cyclotomic localisations of the unfiltered de Rham lattice PhiGammaModulesAndIwasawaCohomology §5.6a; and the Sen operator of a relative Robba module PhiGammaModulesAndIwasawaCohomology §7.2a. Crystalline representations and their period functors are owned by [PadicPeriodRings](../../PadicPeriodRings/README.md): PadicPeriodRings §§4.1–4.3. The final local theorem drawn from these statements (the Bloch–Kato form of the residual bound) and the lifting theorems with loss for finite classes are not stated here: they belong to the consumer named above, [SelmerLengthBoundsAndLocalLifting](../SelmerLengthBoundsAndLocalLifting/README.md), and so do the lattices over ramified bases that its ramified cyclotomic and tame cases need.
+Not owned here. The theory these statements extend is owned by [PhiGammaModulesAndIwasawaCohomology](../../PhiGammaModulesAndIwasawaCohomology/README.md): Wach modules over `O_E⊗A_F^+` with their `q`-heights, trivial `Γ` action modulo `π`, filtered reduction modulo `π` and uniqueness for a crystalline representation, including Berger's existence theorem, are PhiGammaModulesAndIwasawaCohomology §6.0; their unramified base change, good bases and `ψ`-fixed vectors PhiGammaModulesAndIwasawaCohomology §§6.1–6.3; the integral étale realization and its reduction PhiGammaModulesAndIwasawaCohomology §1.0; linearized Frobenius modules PhiGammaModulesAndIwasawaCohomology §0.1; the module `ψ` PhiGammaModulesAndIwasawaCohomology §§2.2–2.5; Herr complexes and their integral comparison with Galois cohomology PhiGammaModulesAndIwasawaCohomology §§3.1, 3.4–3.6; the cyclotomic localisations of the unfiltered de Rham lattice PhiGammaModulesAndIwasawaCohomology §5.6a; and the Sen operator of a relative Robba module PhiGammaModulesAndIwasawaCohomology §7.2a. Crystalline representations and their period functors are owned by [PadicPeriodRings](../../PadicPeriodRings/README.md): PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3. The final local theorem drawn from these statements (the Bloch–Kato form of the residual bound) and the lifting theorems with loss for finite classes are not stated here: they belong to the consumer named above, [SelmerLengthBoundsAndLocalLifting](../SelmerLengthBoundsAndLocalLifting/README.md), and so do the lattices over ramified bases that its ramified cyclotomic and tame cases need.
 
 ## Exact supplier contracts
 
@@ -851,7 +851,7 @@ Not owned here. The theory these statements extend is owned by [PhiGammaModulesA
 
 ### From TauCetiRoadmap.PadicPeriodRings
 
-§§4.1–4.3: the period rings `B_cris` and `B_dR`, the functors `D_cris` and `D_dR` with the Hodge filtration, and the fixed-field identities, which define crystalline and de Rham representations (6.4–6.11).
+PadicPeriodRings §§3.1–3.3, 5.1, 6.1–6.3, 7.1–7.3: the period rings `B_cris` and `B_dR`, the functors `D_cris` and `D_dR` with the Hodge filtration, and the fixed-field identities, which define crystalline and de Rham representations (6.4–6.11).
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 

@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.Topology.Algebra.RestrictedProduct.Away.Basic
 import TauCeti.Topology.Algebra.RestrictedProduct.Away.Decomposition
 import TauCeti.Topology.Algebra.RestrictedProduct.Basic
@@ -117,14 +116,14 @@ variable [∀ i, TopologicalSpace (G i)]
 theorem isOpen_forall_mem_of_eventually_eq (U V : ∀ i, Subgroup (G i))
     (hV : ∀ i, IsOpen (V i : Set (G i))) (hUV : ∀ᶠ i in cofinite, U i = V i) :
     IsOpen (integralSubgroupOf U V : Set (Πʳ i, [G i, (U i : Set (G i))])) :=
-  TauCeti.isOpen_forall_mem_of_eventually_eq U V hV hUV
+  TauCeti.isOpen_integralSubgroupOf_of_eventually_le U V hV (hUV.mono fun _ h ↦ h.le)
 
 /-- **0.1** Compactness for a second family only **eventually** inside the reference family. -/
 theorem isCompact_forall_mem_of_eventually_subset (U V : ∀ i, Subgroup (G i))
     (hV : ∀ i, IsCompact (V i : Set (G i)))
     (hUV : ∀ᶠ i in cofinite, (V i : Set (G i)) ⊆ (U i : Set (G i))) :
     IsCompact (integralSubgroupOf U V : Set (Πʳ i, [G i, (U i : Set (G i))])) :=
-  TauCeti.isCompact_forall_mem_of_eventually_subset U V hV hUV
+  TauCeti.isCompact_integralSubgroupOf_of_eventually_le U V hV hUV
 
 theorem isOpen_integralSubgroup (U : ∀ i, Subgroup (G i))
     (hU : ∀ i, IsOpen (U i : Set (G i))) :
