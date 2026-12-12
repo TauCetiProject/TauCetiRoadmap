@@ -2441,7 +2441,7 @@ completely in `E`. So 5.16 applies with `g′ = g_{1−i}`, and `D*(𝒟, 𝟙 �
 Nothing below uses the upper bound of (a).
 
 *Needs:* ThetaChainsOnDefiniteUnitaryGroups §2.9, ThetaChainsOnDefiniteUnitaryGroups §2.9a, RowTowerAndRallisIdentities §5.3, 5.16; the wider form of FiniteReductiveGroups §2.6 (c) (degenerate Gelfand–Graev representations of
-`GL_n`), §2.7 (b), (c) (the decomposition of Bessel-type induced representations, the multiplicity inequality), §5.7, §5.8 (a), (c)
+`GL_n`), §2.7 (b), (c) (the decomposition of Bessel-type induced representations, the multiplicity inequality), §§5.2, 5.7, §5.8 (a), (c)
 (Gelfand–Graev weights; shares of labels in the Bessel-type induced representations).
 (a) is an instance of FiniteReductiveGroups §5.8 (c).
 The lower bound of (a) and the Gelfand–Graev weight on squarefree labels: [FormalProof],
@@ -2540,7 +2540,7 @@ induced from the trivial subgroup; the proof is not given here.
 A second route to `𝔼 ≠ 0` goes through good forms on the definite inner form `U(W_m)` and the multiplicity
 comparison RowTowerAndRallisIdentities §5.9.
 
-*Needs:* RowTowerAndRallisIdentities §5.3, 5.16, 5.22, ThetaChainsOnDefiniteUnitaryGroups §2.7, ThetaChainsOnDefiniteUnitaryGroups §2.9, ThetaChainsOnDefiniteUnitaryGroups §2.9a; FiniteReductiveGroups §§5.7, 5.8. *Sources:* (statistics of the factorisation type of a random polynomial, as of
+*Needs:* RowTowerAndRallisIdentities §5.3, 5.16, 5.22, ThetaChainsOnDefiniteUnitaryGroups §2.7, ThetaChainsOnDefiniteUnitaryGroups §2.9, ThetaChainsOnDefiniteUnitaryGroups §2.9a; FiniteReductiveGroups §§5.2, 5.7, 5.8. *Sources:* (statistics of the factorisation type of a random polynomial, as of
 the cycle type of a random permutation).
 (i): [FormalProof], `Formalism/LocalToGlobal/GlobalTheory/ConcNP.lean` (`Formalism.L2.GlobalTheoryTheory.ConcN.delp_of_allRows`),
 `Formalism/PadicSubsetSums/CentralIdempotents/EigenbasisOfDistinctRoots.lean`
@@ -2586,7 +2586,7 @@ These instances are worked in the Checks of the targets cited.
 
 ### Dependencies
 
-ThetaChainsOnDefiniteUnitaryGroups §§2.1, 2.2, 2.3, 2.3b, 2.3c, 2.4, 2.7, 2.8, 2.9, 2.9a, 2.9b, 3.8 (the data of the chain); RowTowerAndRallisIdentities §§5.1, 5.2a, 5.3, 5.9 (the row spaces); FrobeniusRestrictedRieszSums §§0.1, 0.4, 0.9 (the hosts and the auxiliary pair); HermitianFormsAndLattices §§4.1, 4.4, 4.8–4.11, 5.1, 5.2, 5.5–5.7, 5.9, 6.0b, 6.1, 6.1a, 6.1d, 6.2–6.5; SlopesOfHermitianVectorBundles §3.2; DiscreteSeriesCoefficientsAndAutomorphicMetrics §§2.4a, 2.4b, 8.3, 9.1; TensorInductionAndFiniteGroupInputs §9.1; PositivityOfDirichletSeriesWithKernels §§7.1, 8.1, 8.2; FiniteReductiveGroups §§2.2, 2.4–2.7, 5.7, 5.8. On main: AutomorphicFormsOnReductiveGroups §2.4; AutomorphicSpectralTheory §4.5; VonNeumannAlgebras Layer 9; RealSemisimpleLieGroups §§3.2, 3.3, 4.2, 4.3; AdelicAlgebraicGroups §§2.3, 3.1, 3.4, 3.5; GeometryOfNumbersAndQuadraticArithmetic §4.4; AnalyticNumberTheoryPartI §§2.15, 2.15a; AnalyticNumberTheoryPartII §5.3k; RepresentationTheory/LieGroups Layer 9; ClassicalGroups §§6.1, 6.3–6.6; RepresentationTheory/CompactGroups Layers 2 and 4; RepresentationTheory/LieHighestWeight Layer 7. Also GanGrossPrasadUnitaryGroups 1.2, 1.3, 2.6, 3.9 and 4.1, Mathlib and Tau Ceti.
+ThetaChainsOnDefiniteUnitaryGroups §§2.1, 2.2, 2.3, 2.3b, 2.3c, 2.4, 2.7, 2.8, 2.9, 2.9a, 2.9b, 3.8 (the data of the chain); RowTowerAndRallisIdentities §§5.1, 5.2a, 5.3, 5.9 (the row spaces); FrobeniusRestrictedRieszSums §§0.1, 0.4, 0.9 (the hosts and the auxiliary pair); HermitianFormsAndLattices §§4.1, 4.4, 4.8–4.11, 5.1, 5.2, 5.5–5.7, 5.9, 6.0b, 6.1, 6.1a, 6.1d, 6.2–6.5; SlopesOfHermitianVectorBundles §3.2; DiscreteSeriesCoefficientsAndAutomorphicMetrics §§2.4a, 2.4b, 8.3, 9.1; TensorInductionAndFiniteGroupInputs §9.1; PositivityOfDirichletSeriesWithKernels §§7.1, 8.1, 8.2; FiniteReductiveGroups §§2.2, 2.4–2.7, 5.2, 5.7, 5.8. On main: AutomorphicFormsOnReductiveGroups §2.4; AutomorphicSpectralTheory §4.5; VonNeumannAlgebras Layer 9; RealSemisimpleLieGroups §§3.2, 3.3, 4.2, 4.3; AdelicAlgebraicGroups §§2.3, 3.1, 3.4, 3.5; GeometryOfNumbersAndQuadraticArithmetic §4.4; AnalyticNumberTheoryPartI §§2.15, 2.15a; AnalyticNumberTheoryPartII §5.3k; RepresentationTheory/LieGroups Layer 9; ClassicalGroups §§6.1, 6.3–6.6; RepresentationTheory/CompactGroups Layers 2 and 4; RepresentationTheory/LieHighestWeight Layer 7. Also GanGrossPrasadUnitaryGroups 1.2, 1.3, 2.6, 3.9 and 4.1, Mathlib and Tau Ceti.
 
 ## Downstream consumers
 
