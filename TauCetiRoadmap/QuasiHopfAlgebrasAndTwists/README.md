@@ -216,7 +216,7 @@ traces and link evaluations. No ribbon existence follows merely
 from an R-matrix; no arbitrary quasi-Hopf ribbon definition or raw
 matrix-trace identity without its matched pivot is asserted.
 Source: direct two-twist cancellation on the conventions of 2.1–2.2
-and [Kassel] XV.3.4–XV.3.9, pp.375–376; the ordinary antipode
+and [Kassel] XV.3.4–XV.3.9, pp. 375–376; the ordinary antipode
 formula remains the exercise target specified above. The ordinary
 R/ribbon dictionary is consumed from HopfBraidingAndDoubles §§1.1 and 2.2.
 The comparison includes the actual dual, pivot, ribbon and coherence maps.
@@ -322,7 +322,7 @@ structure from these explicit maps, with the half-braiding inversion and
 
 [GM]'s associator is the inverse of its cocycle parameter; substitute
 `ω⁻¹` throughout its formulas to match 4.1. After this substitution its
-normalization is `α=1`, `β=Σ_g ω(g,g⁻¹,g)⁻¹p_g`. Compare with 4.1
+normalization is `α_S=1`, `β_S=Σ_g ω(g,g⁻¹,g)⁻¹p_g`. Here (α_S,β_S) are the quasi-antipode elements, distinct from the cocycle parameter α. Compare with 4.1
 by `t=Σ_g ω(g,g⁻¹,g)⁻¹p_g`, including conjugation of `S`.
 [Majid]'s right-action/opposite-group presentation must be transported
 explicitly; matching the symbol `D^ω` is not a convention proof.
@@ -344,13 +344,13 @@ Specialize this example to finite G over ℂ and normalized ω:G³→U(1).
 Put α=ω⁻¹, matching 4.2's positive associator with the source parameter.
 Use §4.2's same b_a formula and twisted cocycle identity, as in
 [CGR] (5.15), printed p. 24. On C_G(a) it is a normalized group
-2-cocycle. Use InductionRestriction §§7.2–7.3's projective
+2-cocycle. Use InductionRestriction §§7.2–7.4's projective
 representations and actual twisted group algebra, not a new factor-set API.
-The literal θ denominator in [GM] v1 printed p. 3 is α(x,g,y^g), with
+The literal θ denominator in [GM] §2, printed p. 3 is α(x,g,y^g), with
 z^h=h⁻¹zh. Use the matched α(x,g^x,y) denominator in the explicit CGR
 formula instead. A normalized S₃ 3-coboundary gives −1 versus 1 in the
 printed associativity identity; prove the corrected full structure maps
-and retain the existing coproduct/anti/R and centre comparisons.
+and retain the existing coproduct, antipode, R-matrix and centre comparisons.
 
 Choose a per conjugacy class and t_x with x=t_x a t_x⁻¹. Put
 `y=g⁻¹xg`, `c=t_x⁻¹g t_y`, `u(x,g)=b_x(g,t_y)/b_x(t_x,c)`.
@@ -388,7 +388,7 @@ have stabilizer constraints. The actual operators are
 unitarity, S⁴=1 and (ST)³=S²; compare S with CGR (5.23) and
 `T_i=χ_i(a)/χ_i(1)`, with T_00=1. Compare the same matrices with the
 inverse Hopf-link trace divided by |G| and the actual twist, preserving
-quasi-antipode gauge, spherical traces and duals. No pivot1 is imported
+quasi-antipode gauge, spherical traces and duals. No pivot equal to 1 is imported
 from the ordinary double. For the congruence and Galois comparison, match [DLN]'s dual-on-i
 S and positive twist to this actual centre category. Prove that
 Δ=|G| is the positive square root of its global dimension, that
@@ -397,18 +397,16 @@ is the specified modular representation. These are this section's
 actual-category and normalization targets. Conditional on the general
 modular-category theorem [DLN] Theorem II(i)–(iv), deduce
 Γ(ord T)⊆kerρ and its signed-permutation/Galois laws on these same
-labels. That general theorem is outside this roadmap and has no
-identified supplier target on main; the certificate roadmaps take
-kernel containment and Galois laws as hypotheses. The conclusion here
-therefore requires that theorem explicitly, rather than assuming an
-existing supplier proves it. This section owns the specialization and
+labels. That general theorem is an explicit independent input outside
+this roadmap; the certificate roadmaps take kernel containment and Galois
+laws as hypotheses. The conclusion here requires that theorem itself. This section owns the specialization and
 trace/model comparison. Neither finite-order generators nor a finite
 image supplies congruence.
 
 More precisely, the independent theorem input is for a modular category
 A over an algebraically closed characteristic-zero field and an actual
 modular representation ρ:SL₂(ℤ)→GL_I(k) on its simple labels. Writing
-s=ρ(S), t=ρ(T), n=ord(t) and N=FSexp(A), it gives:
+s=ρ(S), t=ρ(T), n=ord(t) and N=FSexp(A), the Frobenius–Schur exponent (order of its category twist), it gives:
 kerρ has congruence level n with N|n|12N; ρ is defined over ℚ(ζ_n);
 G_σ=σ(s)s⁻¹ is signed-permutation and
 σ²(ρ(γ))=G_σρ(γ)G_σ⁻¹ for all γ; and, for a invertible modulo n
@@ -424,7 +422,7 @@ The C₃ twist α(a,h,g)=ζ₃^(a floor((h+g)/3)) has ord(T)=9 although
 e=3. Its complete weighted carrier and CGR (6.2)–(6.3) formulas supply
 an exact normalization control, not a general proof or analytic realization.
 
-*Needs:* §§1.2 and 4.2; InductionRestriction §§7.2–7.3;
+*Needs:* §§1.2 and 4.2; InductionRestriction §§7.2–7.4;
 PivotalSpherical §8.1; BraidedFusionAndModularData §§2.3 and 3.1;
 HopfBraidingAndDoubles §§1.1 and 2.2 for the matched ordinary convention.
 The congruence/Galois conclusion additionally assumes [DLN] Theorem II.
@@ -439,7 +437,7 @@ actual multiplicative cocycle class to this same cohomology model.
 For n=|G|, choose normalized 2-cochain d with αⁿ=δd and normalized γ
 with γ(g,h)ⁿ=d(g,h)⁻¹. Prove α′=α·δγ is cohomologous, normalized and
 μ_n-valued. The δ is necessary because γ has degree 2. Thus all normalized
-μ_n-valued3-cochains satisfying the full cocycle equations cover every
+μ_n-valued 3-cochains satisfying the full cocycle equations cover every
 U(1)-class; no unproved list of cohomology representatives is required.
 Keeping duplicates is finite; μ_n-valued coboundaries alone need not
 decide U(1)-cohomology equivalence. Prove same quasi-Hopf/module/S/T
@@ -455,8 +453,9 @@ After the first j−1 terms the remaining positive rational is at least
 1/(d₁⋯d_(j−1)); since the remaining k−j+1 terms are at most
 (k−j+1)/d_j, obtain d_j≤(k−j+1)d₁⋯d_(j−1).
 Induction gives d_j≤k^(2^(j−1)), including k=1, hence the bound.
-The untwisted specialization belongs to HopfBraidingAndDoubles;
-no not-yet-merged class-bound section is a prerequisite here.
+At α=1 this is the bound for the ordinary double D(kG) of
+HopfBraidingAndDoubles §§3.1–3.2. The proof here is the same independent
+class-equation argument for the complete projective-simple family.
 
 For every integer R≥1, prove that every pair consisting of a finite
 G and a class in H³(G,U(1)) with r_α≤R is isomorphic and cohomologous
@@ -486,14 +485,14 @@ finite-domain theorem, not a practical exhaustive-runtime claim.
 `sum_conjClasses_card_eq_card`; finite group structures and root-of-unity
 cochains on Fin n.
 
-**Acceptance and order:** generic cocycles/projective algebras → actual
+**Dependency order:** generic cocycles/projective algebras → actual
 complete double simples and phase-preserving characters → same finite
 carrier/matrices/category comparison; §4.4's class-equation bound plus cochain coverage and exact rank filter
 → finite representatives → equivalence quotients and exact matrix
 comparisons. Generic group cohomology, projective representations,
 ordinary Hopf R/ribbon and modular-category constructions retain their
 specified suppliers. The conditional [DLN] conclusion does not turn
-certificate hypotheses into a proved congruence theorem. Analytic VVMF
+certificate hypotheses into a proved congruence theorem. Analytic vector-valued modular-form (VVMF)
 realization and arbitrary modular-data classification are separate targets.
 
 ## Worked examples
@@ -553,14 +552,17 @@ antipode determinant descent are proved here.
 Sections 1.1 and 2.2 supply the ordinary R-matrix/representation and
 ribbon dictionaries; the quasi structure here specializes to those
 conventions. Sections 1.2 and 3.1–3.2 supply the ordinary `D(kG)`
-comparison of §4.2. The finite-family class bound of §4.4 is stated here
-independently of the untwisted bound's open revision.
+comparison of §4.2. Section 4.4 proves the finite-family class bound by its own class-equation
+argument, uniformly in the cocycle parameter.
 
 ### From InductionRestriction
 
-Sections 7.2–7.3 supply projective representations, normalized scalar
+Sections 7.2–7.4 supply projective representations, normalized scalar
 2-cocycles, their Schur classes and actual twisted group-algebra modules.
-The comparisons in 2.3 do not redefine or reclassify them.
+Section 7.4 supplies finite central-extension/factor-set and finite Schur-cover
+linearization comparisons; over ℂ the unrestricted ℂ× extension is not
+asserted finite. For finite-root factor sets use the corresponding finite
+central extension. The comparisons in 2.3 do not redefine or reclassify them.
 
 ### From CohomologyOfGroups
 
