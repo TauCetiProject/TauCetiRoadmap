@@ -541,6 +541,33 @@ proof chain。全 rank／一般 complex T、原 strong RH／index／kernel／
 duality、獨立極點界與分類完備性 targets 保持。
 
 
+#### Logarithmic-bundle supplier and actual holomorphic clearing
+
+**可重用的幾何 weak-frame 路線。** 另一個明列 geometry inputs 的 supplier，可不經 Röhrl 的外部 Runge／gluing 鏈。令 X=P¹_ℂ、D={0,1,∞}，給有限 rank d>0、指定 universal cover 與左 deck 同態 µ。先按 (x,v)∼(αx,µ(α)v) 定義 associated flat bundle；sections 在 horizontal-cover coordinates 滿足 f(αx)=µ(α)f(x)。把其 horizontal local system 送入 ComplexComparisonPartII C5.6 的 CanonicalLogExtension，再用 C1.9 的 projectiveComplexGaga(ii) algebraize 有限 locally free logarithmic bundle。這些是 existing roadmap 契約，未資格化為已證 native exporter；local-freeness 必須由 exact GAGA／faithfully flat stalk descent 保持。
+
+algebraic bundle 的 generic fibre 是 d-dimensional ℂ(z)-vector space。選 generic basis、spread 為 rational sections，縮到 determinant 非零的共同非空 open。P¹ curve 的補集有限；local parameters 清有限 denominators，使這些 sections 及 local inverse matrix meromorphic，det 不恆零。analytification／curve section comparison 後，在指定 horizontal-cover coordinates 以 columns 組 B，按 section 定義直接得 B(αx)=µ(α)B(x)。這是左 µ，不取 B inverse 來猜 representation；亦不消費 vector ℂ[J] freeness、surjectivity 或 index。
+
+C5.6 的共同 logarithmic frame 在這些 coordinates 給 B_c=exp(L_c Log u_c)R_c(u_c)，R_c single-valued meromorphic 至中心、det 不恆零，故 R_c inverse meromorphic。這給整個矩陣的共同 certainty／bounded-angle sector bounds，非逐 section 任選 gauges。coordinate continuation 為 exp(+2πiL_c)，connection d+L_c du_c/u_c 的 physical horizontal monodromy 為 exp(−2πiL_c)。只有指定 associated bundle、based-loop／deck multiplication 與 retained fibre maps 核對後才能認作所需 µ；不能把逐 µ(γ) inverse 默認為同一群的 homomorphism或自動dual。原 residue-strip 選擇不承諾任意 prescribed lifts。
+
+DAG：指定 µ-associated flat bundle → C5.6 logarithmic extension → projective GAGA／generic rational basis → 左 µ meromorphic B／共同 certainty → 本 §1.2f actual weak Θ → 原 §1.2d scalar-J matching。既有幾何 supplier 的 ownership 保留；原 strong RH／no-apparent-pole／中心可逆目標獨立保留，一般 complex T、allrank、index／kernel／duality範圍不變。
+
+**Actual holomorphic clearing theorem（本節已有 all-ℍ 目標的精確 adapter）。** 給 Γ 以 biholomorphisms 作用於 ℍ、weight k∈ℤ、ρ:Γ→GL_d(ℂ)，以及 exact automorphy factor j(γ,τ)^k；它對每個 γ 在全 ℍ 是 analytic unit，滿足相應 cocycle law。主應用採 Γ=SL₂(ℤ) 與 standard j(γ,τ)=cτ+d。另給 Γ-invariant holomorphic normalized scalar z=J/1728。給 Γ-stable locally discrete closed removed set A⊂ℍ；其 z-values 有限，z 在每個 a∈A 對 z(a) 的零階 m_a≥1。一般 clearing statement 另要求每個 removed value v 的全部 preimages 中，F 的最大 component pole order 有共同有限上界；有限 z-values 本身不供應此界。主應用以 finite orbits／quotient-fibre theorem 與下述 order transport 證出這個前提。F 在 ℍ∖A holomorphic，具有 exact weight-k／ρ law；每個 a 的 F 是有限 pole 的 meromorphic germ。主應用Γ=SL₂(ℤ)，normalized quotient/chart契約保證每個指定 finite z-value 的全部 preimages 是對應 orbit，elliptic ramification 對應 orders3、2。
+
+選非零 scalar polynomial P，每個 removed z-value v 的零階 M_v 足夠大，使 m_a M_v ≥ F 在 a 的最大 component pole order。若使用有限 orbit 代表選擇這些 orders，必須先證 order transport：γ是local biholomorphism，j(γ,τ)^k是analytic unit，ρ(γ)是constant invertible matrix，故向量 germ 的最大 component pole order沿整個orbit不變；不同coordinates的cancellation不損此結論，因ρ inverse給反向不等式。z invariant同樣保持 m_a。因此有限 orbit／quotient inputs給單一 P 清全部 A，而非只清代表。
+
+先只在 ℍ∖A 定義 G=P(z)F。每個 a 的 local meromorphic product 零階非負，故有唯一 holomorphic removable extension。local discreteness使局部延拓相容，holomorphic uniqueness在overlap給唯一actual Θ:ℍ→ℂ^d（matrix版本逐entry），與G在非removedopen相等。不能把meromorphic germ／normalized-zero representative的pointwise product當這個延拓：若(1/z)(0):=0，乘z後在puncture為1、0點仍0，並不holomorphic。
+
+在非removedopen，由P(z) invariant得Θ(γτ)=j(γ,τ)^kρ(γ)Θ(τ)。兩邊作為全ℍ上的holomorphic functions，在dense open相等，故對每個固定γ在所有removedpoints也相等。這同時證all-orbit延拓的相容性，不先把normalized0值代入covariance。
+
+**Cusp／determinant／同一係數。** 若F的retained diagonal-T gauge已是actual meromorphic cusp germ，且z=q⁻¹/1728+holomorphic part，則P(z)是同一q-coordinate的meromorphic scalar germ；延拓Θ在足夠高cusp區域等於原G，故gauge germ正是P(z)乘F的gauge germ。須證有限removed z-values避開足夠小cusp puncture、actual coordinate／branch與translation identity；不能由形式prefix推actualidentity。從此actual germ與其有限Laurent負支撐取得strip-uniform finite exponentialgrowth，再以全ℍholomorphy在有限高度compact strips補界，得到原NativeWeak的actualmembership。generalcomplex exponents只影響有限exponentialfactor，不加unit-circle限制。
+
+matrix版本若detF在非removedopen不恆零，非零P與非constantz給detΘ=P(z)^d detF不恆零；此identity先在denseopen成立再延拓。actualretainedT gauge C=q^(−r)Θ的det germ不恆零，否則holomorphicidentity會使detΘ全ℍ為零；adjugate／det遂给cuspmeromorphic C inverse，允許有限pole，不要求Θ全ℍpointwiseinverse或中心leadingmatrix可逆。原 §1.2d的actualrow shifts與scalar-J matching消費這個Θ，不重造normalization。
+
+在sameactualfunction/gauge/coordinate下，complete Laurent uniqueness給coeffΘ(n)=Σ_l coeffP(z)(l) coeffF(n−l)。兩邊support boundedbelow，故每個固定n只有有限l項；signedintegercutoffs、零coeff及全部componentrelations保留。此coefftransport／completeHasSum是待證actualadapter，不是把normalizedzero values或formalseries替換成函數。先證Θactualweakmembership，才允許後續nativecoefficientconsumers。
+
+*Needs／qualification:* C5.6／C1.9仍為geometryroadmapcontracts；associatedbundle／horizontalcoordinates／fixedloops、GAGA localfree descent、genericrationalsection到sameanalyticgerm、finiteallorbitordtransport與uniqueactualremovableextension、exactΔ／µ→ρ、retainedT cusp與completeLaurenttransport均未證。末端可用已核main Growth／Laurent actualproof，在其正period、holomorphy、globalgrowth／cuspmeromorphyhypotheses下使用，不重造generic theorem。沒有nativeCanonicalLogExtension／GAGA／meromorphicbundleframe exporter已資格化；精確名稱0hits不能推repositoryabsence。原所有strongRH／generalcomplexT／allrank／index／kernel／duality與原owners保持。
+
+
 ### Existing logarithmic supplier and remaining special global step
 
 ComplexComparisonPartII §C5.6 specifies `CanonicalLogExtension` for every finite-rank
